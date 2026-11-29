@@ -434,3 +434,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   only knows intervals up to 60 and said "every 60"), 1 bus (8M5 2240 from the press photos), a line to build; all 162 other
   cards byte-identical. When the owner says "in reality" or points at the pak, look at the real network and the pak's newest
   commits, not the save.
+- **29 Nov (later):** "where is the garage for the operator?" → none known: Dinarica is in no register the sheet reads, its
+  Hlídač státu fleet list is empty and the press names none; said so and offered the owner's browser. "which pid stop would you
+  say this should represent?" → Terminál 1: BusAir boards at the PC Comfort parking stand, directly in front of Terminal 1, and
+  the AE turns there in the game; "Letiště" is the AE's alighting stop. v36. A JDF stop with no terminal needs a PID stop picked
+  from where the bus really boards, not the nearest name.

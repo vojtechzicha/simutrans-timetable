@@ -1654,25 +1654,25 @@
    ]
   },
   "BusAir": {
-   "_why": "BusAir (owner, 29 Nov 2026) runs every 2 h: from Hlavní nádraží at even hours :00 (6:00–20:00), from Letiště at odd hours :00 (7:00–21:00). The shared fit searches intervals up to 60 only, so it found no exact run and fell back to every 60 (twice the service). Hand-set every 120; one bus makes the whole timetable (30–35 min each way, 25–30 min at each end).",
+   "_why": "BusAir (owner, 29 Nov 2026) runs every 2 h: from Hlavní nádraží at even hours :00 (6:00–20:00), from Terminál 1 (the airport) at odd hours :00 (7:00–21:00). The shared fit searches intervals up to 60 only, so it found no exact run and fell back to every 60 (twice the service). Hand-set every 120; one bus makes the whole timetable (30–35 min each way, 25–30 min at each end).",
    "rows": [
     {
      "o": "Hlavní nádraží",
-     "d": "Letiště",
+     "d": "Terminál 1",
      "every": 120,
      "real": [
       0
      ],
-     "why": "To Letiště every 2 h at even hours :00 (6:00–20:00), via Hradčanská (:09/:10), at Letiště :30 or :35."
+     "why": "To Terminál 1 every 2 h at even hours :00 (6:00–20:00), via Hradčanská (:09/:10), at Terminál 1 :30 or :35."
     },
     {
-     "o": "Letiště",
+     "o": "Terminál 1",
      "d": "Hlavní nádraží",
      "every": 120,
      "real": [
       60
      ],
-     "why": "Back from Letiště every 2 h at odd hours :00 (7:00–21:00), Hradčanská :20, at Hlavní nádraží :30."
+     "why": "Back from Terminál 1 every 2 h at odd hours :00 (7:00–21:00), Hradčanská :20, at Hlavní nádraží :30."
     }
    ]
   }
@@ -2326,9 +2326,10 @@
    "stop_names": {
     "Praha,,Hlavní nádraží": "Hlavní nádraží",
     "Praha,,Hradčanská": "Hradčanská",
-    "Praha,,Letiště Václava Havla": "Letiště"
+    "Praha,,Letiště Václava Havla": "Terminál 1"
    },
-   "_stop_names_why": "PID names, as on the AE card. The JDF names only the airport (Letiště Václava Havla), no terminal; BusAir stops in Opletalova while the magistrála is closed (the JDF says Hlavní nádraží)."
+   "_stop_names_why": "PID names. The JDF names only the airport (Letiště Václava Havla); BusAir boards at the PC Comfort parking stand (Ekonomický deník, 26 Oct 2026), the car park directly in front of Terminal 1 (walkway to Terminal 2), so Terminál 1, the AE's turning halt in the game (100890; owner, 29 Nov 2026: \"yes\" to Terminál 1). BusAir stops in Opletalova while the magistrála is closed (the JDF says Hlavní nádraží).",
+   "note": "Boards at the airport at the PC Comfort parking stand, directly in front of Terminal 1, so the sheet uses Terminál 1, the halt the AE turns at; at the main station in Opletalova while the magistrála is closed. Officially the line is Český Krumlov – Letiště: its Friday–Sunday trips to Český Krumlov (and the one-day 1 July trips) are not modelled, only the 16 daily Praha trips."
   }
  }
 }

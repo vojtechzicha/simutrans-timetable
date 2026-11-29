@@ -194,7 +194,8 @@ def main():
             if L in JDF:   # BusAir (29 Nov 2026): outside PID, not in the save
                 return ('<div class="game"><h4>In the game</h4><p><span class="chip st-warn">a line to build</span> '
                         f'{esc(gtfs_op(JDF[L]["operator"]))}’s line outside PID, from the CIS JŘ timetable (licence {esc(JDF[L]["licence"])}); '
-                        'the save has no line for it.</p></div>') if p.get('peak') else ''
+                        'the save has no line for it.</p>' + (f'<p>{esc(JDF[L]["note"])}</p>' if JDF[L].get('note') else '')
+                        + '</div>') if p.get('peak') else ''
             gl = XL_.get('in_game', {}).get(L)   # X9 (owner, 21 Nov 2026, screenshot): built since the save export
             if gl and p.get('peak'):
                 nb = len(OBS.get(L, {}).get('buses', []))
