@@ -18,6 +18,56 @@ import simlines
 
 WIN = (900, 1080)
 
+def jdf_trips(path, sd, names):
+    """Trips of one JDF line (a zip of its .txt files, JDF 1.10/1.11) on service date sd (YYYYMMDD), as feed_trips gives them.
+    A trip runs when its fixed codes allow the weekday (1-7, X workdays, + Sundays and holidays; holidays are not modelled) and
+    its time codes allow the date (1 runs from-to, 2 also runs, 3 runs only, 4 does not run). Odd trip numbers are one
+    direction, even the other (the JDF convention). Stop names 'town,part,place' map through names, else 'place'."""
+    z = zipfile.ZipFile(path)
+    nm = {n.lower(): n for n in z.namelist()}
+    def rows(f):
+        b = z.read(nm[f.lower()]) if f.lower() in nm else b''
+        for enc in ('cp1250', 'utf-8'):
+            try: t = b.decode(enc); break
+            except UnicodeDecodeError: pass
+        return [[x for x in r] for r in csv.reader(io.StringIO(t.replace('";\r\n', '"\n').replace('";\n', '"\n')))]
+    day = datetime.date(int(sd[:4]), int(sd[4:6]), int(sd[6:]))
+    dmy = lambda x: datetime.date(int(x[4:]), int(x[2:4]), int(x[:2])) if x else None
+    code = {r[0]: r[1] for r in rows('Pevnykod.txt')}
+    stop = {r[0]: names.get(f'{r[1]},{r[2]},{r[3]}', r[3] or r[2] or r[1]) for r in rows('Zastavky.txt')}
+    tc_stop = {r[1]: r[3] for r in rows('Zaslinky.txt')}
+    cas = collections.defaultdict(list)
+    for r in rows('Caskody.txt'): cas[r[1]].append((r[4], dmy(r[5]), dmy(r[6]) or dmy(r[5])))
+    runs = {}
+    for r in rows('Spoje.txt'):
+        sp = r[1]; syms = {code.get(c) for c in r[2:12] if c}
+        days = {str(d) for d in range(1, 8)} & syms
+        if 'X' in syms: days |= {'1', '2', '3', '4', '5'}
+        if '+' in syms: days.add('7')
+        ok = not days or str(day.isoweekday()) in days
+        cs = cas.get(sp, [])
+        if any(t == '3' for t, _, _ in cs): ok = any(t == '3' and a <= day <= b for t, a, b in cs)
+        if any(t == '1' for t, _, _ in cs): ok = ok and any(t == '1' and a <= day <= b for t, a, b in cs)
+        if any(t == '4' and a <= day <= b for t, a, b in cs): ok = False
+        if any(t == '2' and a <= day <= b for t, a, b in cs): ok = True
+        runs[sp] = ok
+    st = collections.defaultdict(list)
+    for r in rows('Zasspoje.txt'):
+        sp = r[1]
+        if not runs.get(sp): continue
+        arr, dep = r[10], r[11]
+        t = next((x for x in (dep, arr) if x.isdigit()), None)
+        if t is None: continue                       # '<' passes, '|' other route, empty: not served
+        a = next((x for x in (arr, dep) if x.isdigit()), t)
+        st[sp].append((int(r[2]), stop[tc_stop[r[2]]], int(t[:2]) * 60 + int(t[2:]), int(a[:2]) * 60 + int(a[2:])))
+    out = []
+    for sp, rs in st.items():
+        rs.sort(key=lambda x: x[0])
+        if int(sp) % 2 == 0: rs.reverse()            # even trips run against the tariff-point order
+        seq = [x[1] for x in rs]; tm = [x[2] for x in rs]
+        out.append(dict(seq=tuple(seq), tm=tm, o=seq[0], d=seq[-1], dep=rs[0][2], arr=rs[-1][3], dir='0' if int(sp) % 2 else '1'))
+    return out
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--state', required=True)
     s = state(ap.parse_args().state); g = s['gtfs']; lo, hi = s['licence_range']
@@ -95,7 +145,16 @@ def main():
             if not byx.get(rid): continue
             key = 'later:' + rid; routes[key] = rt2[rid]; lic[key] = info; by_route[key] = byx[rid]
             line_sd[rt2[rid]['route_short_name']] = GL['service_date']
-    rid_of = {routes[rid]['route_short_name']: rid for rid in lic if routes[rid]['route_type'] == '3'}
+    # lines outside PID (state jdf_lines; owner, 29 Nov 2026: "can you add the other ae line?" -> BusAir, Dinarica's airport line):
+    # one line's files of the CIS JŘ bus JDF export, read into the same trip dicts as the PID feed's
+    for L, J in (s.get('jdf_lines') or {}).items():
+        if L.startswith('_'): continue
+        key = 'jdf:' + J['licence']
+        routes[key] = dict(route_short_name=L, route_type='3', route_long_name=J['long_name'], is_night='0', is_regional='0')
+        lic[key] = dict(licence=J['licence'], operators={J['operator']})
+        by_route[key] = jdf_trips(os.path.join(RAW, J['raw']), J['service_date'], J.get('stop_names', {}))
+        line_sd[L] = J['service_date']
+    rid_of ={routes[rid]['route_short_name']: rid for rid in lic if routes[rid]['route_type'] == '3'}
     def with_companions(C, ts):
         """C's trips plus its pooled lines' trips; a through line's trip is joined to the C trip it continues (same stop, same
         minute), so it runs as one trip. Companion trips take C's direction by the terminus they leave or reach."""

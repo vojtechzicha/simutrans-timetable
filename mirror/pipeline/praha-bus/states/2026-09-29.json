@@ -1652,6 +1652,29 @@
      "why": "366 from Doubek via Křenice, hourly at :12 (17:12, 18:12; the 15:04 and 16:04 trips start at Mukařov and leave Doubek at 15:12 and 16:12)."
     }
    ]
+  },
+  "BusAir": {
+   "_why": "BusAir (owner, 29 Nov 2026) runs every 2 h: from Hlavní nádraží at even hours :00 (6:00–20:00), from Letiště at odd hours :00 (7:00–21:00). The shared fit searches intervals up to 60 only, so it found no exact run and fell back to every 60 (twice the service). Hand-set every 120; one bus makes the whole timetable (30–35 min each way, 25–30 min at each end).",
+   "rows": [
+    {
+     "o": "Hlavní nádraží",
+     "d": "Letiště",
+     "every": 120,
+     "real": [
+      0
+     ],
+     "why": "To Letiště every 2 h at even hours :00 (6:00–20:00), via Hradčanská (:09/:10), at Letiště :30 or :35."
+    },
+    {
+     "o": "Letiště",
+     "d": "Hlavní nádraží",
+     "every": 120,
+     "real": [
+      60
+     ],
+     "why": "Back from Letiště every 2 h at odd hours :00 (7:00–21:00), Hradčanská :20, at Hlavní nádraží :30."
+    }
+   ]
   }
  },
  "simlines": {
@@ -2180,6 +2203,33 @@
     "SOR NB 12",
     "Iveco Streetway 12M"
    ]
+  },
+  "BusAir": {
+   "day": "2026-10-26",
+   "seen": "press photos of the first days",
+   "source": "zdopravy.cz 25 Oct 2026, busportal.cz and ekonomickydenik.cz 26 Oct 2026 (via the pak note, tools/busrender/praha_busair.py)",
+   "_why": "BusAir is outside PID: no deployment record and no live map. Dinarica runs it with two buses, one in service and one spare; the one on every photo is the red MAN Lion's Regio 8M5 2240, bought for the airport line. The spare is not identified.",
+   "summary": "BusAir is outside PID, so there is no deployment record or live map: its bus is the red MAN Lion's Regio 8M5 2240 that Dinarica bought for the line and that is on every press photo (25–26 Oct). Dinarica keeps a second bus as a spare, not identified.",
+   "src_label": "press photos",
+   "buses": [
+    {
+     "num": "8M5 2240",
+     "operator": "Dinarica",
+     "course": "BusAir/1",
+     "note": "Plate (Dinarica numbers no fleet). On every press photo of BusAir, 25–26 Oct 2026.",
+     "vehicle": {
+      "type": "MAN Lion's Regio",
+      "length": 12.25,
+      "operator": "Dinarica",
+      "garage": "",
+      "paint": "red",
+      "year": "about 2010",
+      "pak_object": "VZ-Praha-Lions_Regio-cervena-Lions_Regio",
+      "pak_core": "Lions_Regio",
+      "livery": "cervena"
+     }
+    }
+   ]
   }
  },
  "x_lines": {
@@ -2198,9 +2248,10 @@
    "IKEA",
    "AE",
    "BB1",
-   "BB2"
+   "BB2",
+   "BusAir"
   ],
-  "_also_why": "Owner, 5 Nov 2026: \"Do include the IKEA line\": Černý Most – IKEA Černý Most – Černý Most (ARRIVA STŘEDNÍ ČECHY, licence 103116), read like the X lines. Owner, 18 Nov 2026 (\"yes, add AE and similar prague bus lines\"): AE (Airport Express, Hlavní nádraží – Letiště, DPP, licence 103120), BB1 (Budějovická – Delta, ARRIVA CITY, 103123) and BB2 (Budějovická – Filadelfie – Budějovická, ARRIVA CITY, 103103): the other daytime city bus lines of PID's 103xxx block, read like the X lines. Night lines (9xx) stay out (city rule: no night lines).",
+  "_also_why": "Owner, 5 Nov 2026: \"Do include the IKEA line\": Černý Most – IKEA Černý Most – Černý Most (ARRIVA STŘEDNÍ ČECHY, licence 103116), read like the X lines. Owner, 18 Nov 2026 (\"yes, add AE and similar prague bus lines\"): AE (Airport Express, Hlavní nádraží – Letiště, DPP, licence 103120), BB1 (Budějovická – Delta, ARRIVA CITY, 103123) and BB2 (Budějovická – Filadelfie – Budějovická, ARRIVA CITY, 103103): the other daytime city bus lines of PID's 103xxx block, read like the X lines. Night lines (9xx) stay out (city rule: no night lines). Owner, 29 Nov 2026 (\"can you add the other ae line?\", \"it's in reality (see the new item in pakset), I want to bring it to the game\"): BusAir, Dinarica's private airport line Hlavní nádraží – Hradčanská – Letiště from 26 Oct 2026, outside PID, so read from the CIS JŘ JDF export (state jdf_lines), not the PID feed.",
   "buses_note": "on the buses below: X9 on the five buses of its game line 100009 (owner, 21 November) and one more, X25 and X130 on the buses the PID live map showed on them on 2 and 3 November where no other card has them, and every other place on free buses of the types seen on the line (12 m SOR NB 12 and Iveco Streetway 12M; owner, 21 November: “X25 uses standard buses, not articulated”); the deployment records of their days could not be read (seznam-autobusu.cz refuses scripted requests since 1 November); the IKEA line runs on its own bus, 9501, seen on it on the PID live map on 1 and 2 November",
   "game_lines": {
    "100890": "AE",
@@ -2261,5 +2312,23 @@
   "220": [
    "MAN NL 323 Lion’s City L"
   ]
+ },
+ "jdf_lines": {
+  "_why": "Lines outside PID that the owner wants on this sheet, read from one line's files of the CIS JŘ bus JDF export (ftp.cisjr.cz pub/jdf/JDF.zip). Owner, 29 Nov 2026: \"can you add the other ae line?\" / \"it's in reality (see the new item in pakset), I want to bring it to the game\": BusAir, Dinarica s.r.o.'s airport line from 26 Oct 2026 (the pak's MAN Lion's Regio of commit a59a83b). Officially JDF line 332005 Český Krumlov – Praha, Letiště Václava Havla; the Praha-only trips 101–116 are BusAir (8 each way, every 2 h, daily). The long trips 201, 301–306 (Fri / Sat / Sun to Český Krumlov) and 501/502 (1 Jul only) do not run on the service date and are not modelled.",
+  "BusAir": {
+   "raw": "jdf/2026-11-23/332005.zip",
+   "export": "export of 23 Nov 2026, files of 20 Nov, inner file 11476.zip",
+   "licence": "332005",
+   "operator": "Dinarica s.r.o.",
+   "long_name": "Hlavní nádraží - Hradčanská - Letiště",
+   "service_date": "20261104",
+   "_service_date_why": "The day the X lines, IKEA and AE are read for (Wed 4 Nov); BusAir runs daily from 26 Oct.",
+   "stop_names": {
+    "Praha,,Hlavní nádraží": "Hlavní nádraží",
+    "Praha,,Hradčanská": "Hradčanská",
+    "Praha,,Letiště Václava Havla": "Letiště"
+   },
+   "_stop_names_why": "PID names, as on the AE card. The JDF names only the airport (Letiště Václava Havla), no terminal; BusAir stops in Opletalova while the magistrála is closed (the JDF says Hlavní nádraží)."
+  }
  }
 }

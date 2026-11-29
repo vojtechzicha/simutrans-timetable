@@ -113,6 +113,15 @@ Verify in a real browser (Playwright, `channel='msedge'`) at 1400 px and 390 px.
   November line may take a car that was out on the 25 Sep vehicle day, but never a car on another card or on a PID regional sheet (8711, 8713 are on 858). BB1 + BB2 is one circuit
   (asked, owner: "One line (circuit)"): one bus switches between the two shuttles all day. Before adding lines outside 100–299,
   list the PID licence blocks and say which lines count as "similar"; the PID index reads the bus sheet's lines, so it follows.
+- **Prague: lines outside PID can be city lines too** (owner, 29 Nov 2026: "can you add the other ae line?" / "it's in reality
+  (see the new item in pakset), I want to bring it to the game"): BusAir, Dinarica's private airport line Hlavní nádraží –
+  Hradčanská – Letiště (since 26 Oct 2026), has a card after the 103xxx lines. Its timetable comes from the CIS JŘ bus JDF export
+  (state `jdf_lines`: one line's files, the trips that run on the service date by fixed codes and time codes, PID stop names),
+  its bus from what is known (no PID records or live map): a car the registers lack is described in the state
+  (`observed_buses[L].buses[].vehicle`: type, length, pak object). It is a line to build; the "PID bus lines" count leaves it out.
+  A new pak object with no sheet is a hint of what the owner is about to ask for: read the pak's newest commits first.
+- **Intervals over 60 are hand-set.** `runfit` searches 1440-divisors up to 60 only; a line every 120 (BusAir) falls back to
+  "every 60" (twice the service). Use `schedule_overrides` with every 120 and check (real − 60 − 1) mod 120.
 - **A headway that divides neither 60 nor 1440** (BB1/BB2 every 7 min): use the 1440-divisor with ≤ 8 slots that stays closest
   (every 48 with 7 slots: within 1 min). On a circuit, pick the slot sets of all entries together, so each bus makes its next slot
   at the turn (separate fits put the one 6-min gap on Delta's 2-min turn and needed 4 buses for the timetable's 3).

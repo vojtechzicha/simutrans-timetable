@@ -9,7 +9,7 @@ with livery where the type has more than one; "requested" = the object is not in
 
 Usage: python 05_render.py --state 2026-09-29
 """
-import argparse, collections, html, os, re
+import argparse, collections, html, os, re, ntpath  # save paths are Windows paths; ntpath splits them on any OS (29 Nov 2026)
 from common import state, load, DER, ASSETS, PROJECT, RAW, xline, lkey
 import sticky
 
@@ -58,6 +58,9 @@ def main():
     XGL = list(XL_.get('game_lines', {}).items()); XGset = {L for _, L in XGL}
     XG = [L for L in XLN if L in XGset and L in P]; XA = [L for L in XA if L not in XGset]
     XGc = [L for L in XLN if L in XGset]
+    # lines outside PID (state jdf_lines; owner, 29 Nov 2026: BusAir, "the other ae line"): their own sentence, not the PID feed's
+    JDF = {L: J for L, J in (s.get('jdf_lines') or {}).items() if not L.startswith('_')}
+    XA = [L for L in XA if L not in JDF]; XJ = [L for L in XLN if L in JDF]
     x_txt = (f' DPP’s replacement lines {", ".join(XN)} (owner, 5 November: "All X lines are consider bprague buses")'
              + (f' and the {" and ".join(XA)} line' if XA else '') + ' follow at the end, '
              f'from the timetable of {day(G["later"]["service_date"])} ' + (XL_['buses_note'] if XL_.get('buses_note') else f'with the buses logged on {" and ".join(dm_(d) for d in XL_.get("days", []))}') + '; they are '
@@ -66,6 +69,9 @@ def main():
     if XG: x_txt += (f' With them at the end come {" and ".join(", ".join(XGc).rsplit(", ", 1))} (owner, 18 November: "add AE and similar prague bus lines"), '
                      f'the other daytime city lines of PID’s 103xxx block, on the same timetable with the buses the PID live map showed on them; '
                      f'they are checked against the save’s lines {" and ".join(", ".join(g for g, _ in XGL).rsplit(", ", 1))}.')
+    for L in XJ:
+        x_txt += (f' Last comes {esc(L)}, {esc(gtfs_op(JDF[L]["operator"]))}’s private airport line outside PID (owner, 29 November: '
+                  f'“the other ae line”), from the CIS JŘ timetable, with the bus seen on it; a line to build.')
     # state gtfs_lines_from.same: lines read from the later export only to go with a line pooled into them (195 with 158, 7 Nov 2026)
     SAME = [L for L in LATER.get('lines', []) if L in (s.get('gtfs_lines_from') or {}).get('same', [])] if LATER else []
     if SAME: LATER = dict(LATER, lines=[L for L in LATER['lines'] if L not in SAME])
@@ -80,6 +86,8 @@ def main():
                              + (f' and line {esc(", ".join(XA))} (owner, 5 Nov 2026: "Do include the IKEA line")' if XA else '')
                              + (f'; lines {esc(", ".join(XGc))} from the same export (licence ' + esc(" and ".join(", ".join(XL_.get('licences', {}).get(L, '') for L in XGc).rsplit(", ", 1)))
                                 + '; owner, 18 Nov 2026)' if XG else ''))
+    for L in XJ: method_later += (f'; {esc(L)} from the CIS JŘ bus JDF export ({esc(JDF[L]["export"])}), licence {esc(JDF[L]["licence"])}, '
+                                  f'service date {esc(JDF[L]["service_date"])} (outside PID; owner, 29 Nov 2026)')
     CMP = load(os.path.join(DER, s['name'], 'compare.json'))
     CO = load(os.path.join(DER, s['name'], 'courses.json'))
     OBJ = load(os.path.join(ASSETS, 'pak_objects.json'))
@@ -183,6 +191,10 @@ def main():
         p = P[L]
         if xline(s, L) and not rs:   # owner, 5 Nov 2026: "All X lines are consider bprague buses (ignore existing lines)" / "Do include the IKEA line"
             kind = 'DPP replacement line' if L[:1] == 'X' else 'Line'
+            if L in JDF:   # BusAir (29 Nov 2026): outside PID, not in the save
+                return ('<div class="game"><h4>In the game</h4><p><span class="chip st-warn">a line to build</span> '
+                        f'{esc(gtfs_op(JDF[L]["operator"]))}’s line outside PID, from the CIS JŘ timetable (licence {esc(JDF[L]["licence"])}); '
+                        'the save has no line for it.</p></div>') if p.get('peak') else ''
             gl = XL_.get('in_game', {}).get(L)   # X9 (owner, 21 Nov 2026, screenshot): built since the save export
             if gl and p.get('peak'):
                 nb = len(OBS.get(L, {}).get('buses', []))
@@ -330,7 +342,8 @@ def main():
     def stops_block(L):
         p = P[L]
         cols = ''.join(f'<div><h5>{esc(m["o"])} → {esc(m["d"])} ({len(m["stops"])})</h5><ol>' + ''.join(f'<li>{esc(x)}</li>' for x in m['stops']) + '</ol></div>' for m in p.get('main', []))
-        return f'<details class="stops"><summary>PID stops of the main patterns</summary><div class="pc">{cols}</div></details>' if cols else ''
+        src = 'Stops (CIS JŘ timetable, PID names)' if L in JDF else 'PID stops'
+        return f'<details class="stops"><summary>{src} of the main patterns</summary><div class="pc">{cols}</div></details>' if cols else ''
 
     # ---------- line cards ----------
     cards, net_rows, nav = [], [], []
@@ -602,7 +615,7 @@ def main():
     n_reg_game = sum(1 for r in CMP['lines'] if r.get('regional') and not xline(s, r['regional']))
     n_x_game = sum(1 for r in CMP['lines'] if xline(s, r.get('regional') or r['pid']))   # AE, BB1, BB2 (18 Nov 2026)
     x_game = (f' The {n_x_game} game lines of {" and ".join(", ".join(XGc).rsplit(", ", 1))} come from the same second export.' if n_x_game else '')
-    reg_game = (f' The {n_reg_game} game lines of the regional companions come from a second export of {esc(os.path.basename(rsrc["save_file"]))} '
+    reg_game = (f' The {n_reg_game} game lines of the regional companions come from a second export of {esc(ntpath.basename(rsrc["save_file"]))} '
                 f'(saved {esc(rsrc["save_file_mtime"][:16].replace("T", " "))}).' if rsrc else '')
     body = f'''<title>{esc(s["title"])}</title>
 {head}{sticky.CSS}
@@ -613,7 +626,7 @@ def main():
     <p class="lede">Every Prague city bus line (PID 100–299) against the save game, with the regional lines that run on a city line's buses or interleaved with one{reg_lede}. The game check below lists every game line with its buses and stops against the PID timetable of {int(G["service_date"][6:])} September 2026.{later_txt}{x_txt} It shows which lines have no vehicles, which serve other stops, and which PID lines are not built. Each line card then gives the timetable, the Simutrans schedule, the stops, and the buses that ran it on Friday {int(vd[8:])} September (seznam-autobusu.cz deployment records) with their liveries and pak128 objects, for DPP and every other operator alike. Companion to the Prague tram and trolleybus sheets.</p>
   </div>
   <div class="stats">
-    <div class="stat"><b>{len(bus)}</b><span>PID bus lines</span></div>
+    <div class="stat"><b>{len([L for L in bus if L not in JDF])}</b><span>PID bus lines</span></div>
     <div class="stat"><b>{n_lines_game}</b><span>game lines</span></div>
     <div class="stat"><b>{nfix}</b><span>to fix</span></div>
     <div class="stat"><b>{tot}</b><span>buses at peak</span></div>
@@ -622,7 +635,7 @@ def main():
 {ctrl}
 
 <h2 id="check">Game check</h2>
-<p class="lede" style="margin-bottom:6px">Save {esc(os.path.basename(gsrc["save_file"]))} (saved {esc(gsrc["save_file_mtime"][:16].replace("T", " "))}), exported with {esc(gsrc["exported_with"].split(",")[0])}. {n_lines_game - n_reg_game - n_x_game} game lines are numbered 100100–100299.{reg_game}{x_game} Of all {n_lines_game}, {n_zero} ha{"s" if n_zero == 1 else "ve"} no vehicles, {n_diff} serve stops that differ from PID, and {n_notpid} {"is" if n_notpid == 1 else "are"} no longer in the PID timetable. {len(absent)} PID bus lines have no game line, {n_absent_peak} of them with afternoon-peak trips. Stops: the game counts entries on its round trip and distinct halts; PID counts the stops of each direction's main pattern.</p>
+<p class="lede" style="margin-bottom:6px">Save {esc(ntpath.basename(gsrc["save_file"]))} (saved {esc(gsrc["save_file_mtime"][:16].replace("T", " "))}), exported with {esc(gsrc["exported_with"].split(",")[0])}. {n_lines_game - n_reg_game - n_x_game} game lines are numbered 100100–100299.{reg_game}{x_game} Of all {n_lines_game}, {n_zero} ha{"s" if n_zero == 1 else "ve"} no vehicles, {n_diff} serve stops that differ from PID, and {n_notpid} {"is" if n_notpid == 1 else "are"} no longer in the PID timetable. {len(absent)} PID bus lines have no game line, {n_absent_peak} of them with afternoon-peak trips. Stops: the game counts entries on its round trip and distinct halts; PID counts the stops of each direction's main pattern.</p>
 <div class="filter"><label><input type="checkbox" id="onlyfix" checked> Only lines to fix ({nfix})</label><span class="muted small">To fix: no vehicles, stops that differ from PID, a line no longer in PID, or a PID line with peak trips that is not built. Stop names the game abbreviates are listed but do not count as a difference.</span></div>
 <div class="tw sumt"><table class="gc onlyfix" id="gct"><thead><tr><th>Line</th><th>Game line</th><th class="num">Buses</th><th class="num">Game stops / halts</th><th class="num">PID stops</th><th>Status</th><th>Difference</th></tr></thead><tbody>{"".join(gc_rows)}</tbody></table></div>
 

@@ -96,6 +96,12 @@ def main():
         return dict(num=num, id=cid, type=v['maker_type'], length=BT['length_m'].get(v['maker_type']), operator=v['operator'],
                     garage=v['garage'], paint=v['paint'], year=v.get('year', ''), pak=pak(v),
                     **({'garage_code': True} if v.get('garage_code') else {}))   # depot code with no full name (02_register.py)
+    def given_car(num, g):
+        """A car the registers do not hold, described in the state (observed_buses[L].buses[].vehicle)."""
+        o = g['pak_object']
+        return dict(num=num, id=None, type=g['type'], length=g['length'], operator=g['operator'], garage=g.get('garage', ''),
+                    paint=g.get('paint', ''), year=g.get('year', ''),
+                    pak=dict(object=o, chain=[o], core=g['pak_core'], livery=g['livery'], mapped=None, status='in pak' if o in OBJ else 'requested'))
     def courses_of(recs):
         by = collections.defaultdict(list)
         for r in recs: by[r['course']].append(r)
@@ -215,7 +221,9 @@ def main():
         got = {}
         for i, b in enumerate(ob['buses'] + ob.get('not_needed', [])):
             spare = i >= len(ob['buses']); num = str(b['num'])
-            c = dict(course=b['course'], chain=[dict(set=num, cars=[car(num, byn.get((num, b['operator'])))], note='')], swap=False,
+            # a bus outside every register (BusAir, Dinarica, 29 Nov 2026): the state gives its type, length and pak object
+            x_ = given_car(num, b['vehicle']) if b.get('vehicle') else car(num, byn.get((num, b['operator'])))
+            c = dict(course=b['course'], chain=[dict(set=num, cars=[x_], note='')], swap=False,
                      split=False, am=[], am_only=spare, source=b.get('day', ob['day']), observed=b['note'])   # a bus's own day (X25 4103: 3 Nov)
             if ob.get('src_label'): c['src_label'] = ob['src_label']   # X9 (21 Nov 2026): the buses of its game line, not seen ones
             if spare: c['spare'] = 'seen'

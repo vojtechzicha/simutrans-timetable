@@ -424,3 +424,13 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   two town lines left out by Step 8 (stops all on 1 and 3), not the VDV lines (kept). The owner wants a town's every line number
   on the sheet even when its stops are covered: 2 every 240 and 4 a shift circuit every 480, one bus each. When a request can mean
   the sheet's own listed-but-not-modelled lines, start there.
+
+## 29 Nov — Prague BusAir ("the other AE line")
+- **29 Nov:** "can you add the other ae line?" → read first as a second AE line in the save (only 100890 [AE] there), then
+  interrupted: "it's not in game - it's in reality (see the new item in pakset), I want ot bring it to the game". The pak's newest
+  commit (a59a83b, same day) was BusAir's red MAN Lion's Regio: Dinarica's private airport line hl. n. – Hradčanská – Letiště from
+  26 Oct, outside PID. Its timetable is in the CIS JŘ JDF export as line 332005 (officially Český Krumlov – Letiště; trips
+  101–116 are the airport shuttle, 8 each way every 2 h). v35: own card after the 103xxx lines, every 120 hand-set (the fit
+  only knows intervals up to 60 and said "every 60"), 1 bus (8M5 2240 from the press photos), a line to build; all 162 other
+  cards byte-identical. When the owner says "in reality" or points at the pak, look at the real network and the pak's newest
+  commits, not the save.
