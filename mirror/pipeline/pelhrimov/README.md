@@ -23,6 +23,7 @@ schedule method (`../bus-schedule-method.md`, v4).
 | Timetable | CIS JŘ bus JDF export of 23 Nov 2026, `data/raw/jdf/2026-11-23/JDF.zip` | Every version ends 12 Dec 2026 (JR2027 not yet in the export). MHD 3 and 4 have a diversion version 1 Oct – 30 Nov (same stops, some departures 1 min later): the regular version is modelled (`regular_not_diversion`). |
 | Live vehicles | VDV live map `https://mapavdv.kr-vysocina.cz/` (Kraj Vysočina): `GET Ajax/GetPoints` (every vehicle: id, position, licence, final stop, delay; JSON, no key) and `GET Ajax/OpenInfoWindow?id=<id>` (HTML: "Linka / spoj 355003 / 16", "Číslo vozidla 3-4515") | No history: poll on the vehicle day. `scripts/01_live_poll.py` keeps every GetPoints answer (gzip) and the info window of every point on the sheet's licences. A ČSAD bus shows twice, once with its VDV number (64-10021) and once with its plate (7J84832), at the same place on the same trip: `01_live.py` pairs them. The ICOM town buses showed only the VDV number (3-4515) on 23 Nov. |
 | Fleet register | seznam-autobusu.cz lists `seznam?iddopravce=602` (ICOM transport) and `232` (ČSAD AUTOBUSY ČB), read in the owner's Chrome on 23 Nov 2026 → `data/raw/register/2026-11-23/browser_read.json` | Scripts get HTTP 429 there (see `kb/sources.md`). Kept: the Pelhřimov depot of ICOM (39 buses; the four "MHD Pelhřimov" ones are Isuzu Novociti Life, blue with a white fade) and the Pelhřimov and Humpolec depots of ČSAD ČB (Iveco Crossway LE LINE 10,8M / 12M / 14,5M in VDV paint). Neither operator has fleet numbers in the register; the join is by plate. |
+| Stands | IDOS departure boards (`idos.cz/vlakyautobusy/odjezdy/vysledky/?f=Pelhřimov,,aut.nádr.` and the MHD board `idos.cz/pelhrimov/odjezdy/...`), Mon 30 Nov, Sat 5 Dec, Sun 6 Dec 2026, read on 29 Nov → `data/raw/idos/2026-11-29/` (with the OSM geometry of the station) | The JDF export has no stand numbers (its stand field is empty in all 40 timetables). Each record carries `sStand`. |
 | pak128 | `C:/Users/vojte/Developer/simutrans-custom-czech-pak128`, `build/VZ-VDV-bus`, `build/VZ-MHDPelhrimov-bus` | Crossway LE LINE 10,8M and 14,5M exist in VDV paint. The 12M in VDV paint and the Novociti Life in ICOM blue were drawn by the art session simutrans-122-0-c1 on 23 Nov 2026 (owner: "ask the art session, I saw you doing the nearest match"), pakset main 03e77e8, installed in pak128.cs. New types after a poll go there with plates and photo links. |
 
 ## Steps (`python -X utf8 scripts/run.py`)
@@ -56,6 +57,17 @@ with `keep_awake.py <end>` beside it.
   are lines for places only they serve; 301, 320, 290, 258, 305, 324 every 120; 325 every 60 at its inbound rate; 326 every 480.
 - Need 46 (MHD 5, VDV 41). Coverage: 332 afternoon stops, 331 on a line; Vyskytná, rozcestí is an exception (roadside stop of a
   covered village). Audits: `method-check-2026-11-23.md`.
+
+## Bus station (29 Nov 2026)
+
+Owner: "research Pelhřimov autobusové nádraží - what is the platform layout and which line departs from which?", then the station drawn "as compact as possible" and "looks like the pelhřimov autobusove nadrazi", "you are free to design fork changes ... design for the best", waiting bays "2 is a must", and option C ("if bus is in stand, it waits and other go around it").
+
+- Real station: two roofed islands (terracotta canopy tops on blue steel), ICOM building on the west, stands 1–12, 14–18 and V (set-down); stands per line from IDOS.
+- Game: **stand bays**, a fork feature built for it (engine e68afcf: 170ba39 stand bays, e169a1d set-down fix, pull-out past a standing bus). A bus loads parked in a bay beside its lane, the buses behind pass, and it pulls out when its way is clear. 2 lanes × 7 tiles plus the building (pak `VZ-BusStations-road`, ICOM1 objects).
+- A stand bay takes a bus arriving in its own direction, so the bays follow the side each line comes from (south: 281, 290, 321, 324, 325, 905, 925 on lane A's east kerb; north: the rest on lane A's west kerb and lane B). The real stand numbers are kept; their order is not the real station's. Lane B is one-way on every tile.
+- Shared stands 4, 2, 9 and 10 wait first in a lane B waiting bay (Hold ending 10 min before departure); every other line waits at its own stand. No V. Town lines 1–4 pass both ways: the other way they take the free bay on the other kerb of their tile or load in the lane.
+- Checked in the engine session's harness with the real lines, sides and minutes (variant K): 49 of 50 departures 13:00–16:00 within 1 min, 0 wrong bays.
+- `authoring/set_station.py` writes `config.json → bus_station`; `06_render.py` puts the stand on each card and the station section on the page. The renderer now writes the page and pak_request.md with CRLF and falls back to the Mac pak checkout, so a Mac rebuild changes nothing else.
 
 ## Vehicles
 

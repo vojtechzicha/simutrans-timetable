@@ -1234,5 +1234,184 @@
  ],
  "coverage_exceptions": {
   "Vyskytná, rozcestí": "A roadside stop of Vyskytná (whose village stop is on 300 and 321), served in the afternoon only by 300's Jihlava :10 extras (13:10, 14:10, 15:10; one back, 14:04), which are off the pattern: three one way and one back is no branch."
+ },
+ "bus_station": {
+  "stop": "Pelhřimov, autobusové nádraží",
+  "lane_a_west": [
+   "18a",
+   "18",
+   "17a",
+   "17",
+   "5",
+   "6",
+   "3"
+  ],
+  "lane_a_east": [
+   "3",
+   "6",
+   "7",
+   "8",
+   "10",
+   "12",
+   "14"
+  ],
+  "lane_b_west": [
+   "15",
+   "4a",
+   "11",
+   "1",
+   "4",
+   "2",
+   "9"
+  ],
+  "sim": {
+   "250": {
+    "stand": "4",
+    "bay": "lane B, tile 5 from the north (southbound)",
+    "hold": true
+   },
+   "250 Humpolec": {
+    "stand": "4",
+    "bay": "lane B, tile 5 from the north (southbound)",
+    "hold": true
+   },
+   "259": {
+    "stand": "4a",
+    "bay": "lane B, tile 2 from the north (southbound)",
+    "hold": false
+   },
+   "258": {
+    "stand": "2",
+    "bay": "lane B, tile 6 from the north (southbound)",
+    "hold": true
+   },
+   "302": {
+    "stand": "2",
+    "bay": "lane B, tile 6 from the north (southbound)",
+    "hold": true
+   },
+   "280 Černovice": {
+    "stand": "9",
+    "bay": "lane B, tile 7 from the north (southbound)",
+    "hold": true
+   },
+   "280 Nová Cerekev": {
+    "stand": "9",
+    "bay": "lane B, tile 7 from the north (southbound)",
+    "hold": true
+   },
+   "281 Kamenice": {
+    "stand": "10",
+    "bay": "lane A east kerb, tile 5 from the north (northbound)",
+    "hold": true
+   },
+   "281 Libkova Voda": {
+    "stand": "10",
+    "bay": "lane A east kerb, tile 5 from the north (northbound)",
+    "hold": true
+   },
+   "290": {
+    "stand": "8",
+    "bay": "lane A east kerb, tile 4 from the north (northbound)",
+    "hold": false
+   },
+   "300 Jihlava": {
+    "stand": "1",
+    "bay": "lane B, tile 4 from the north (southbound)",
+    "hold": false
+   },
+   "300 Pacov": {
+    "stand": "5",
+    "bay": "lane A west kerb, tile 5 from the north (southbound)",
+    "hold": false
+   },
+   "301": {
+    "stand": "6",
+    "bay": "lane A west kerb, tile 6 from the north (southbound)",
+    "hold": false
+   },
+   "320": {
+    "stand": "3",
+    "bay": "lane A west kerb, tile 7 from the north (southbound)",
+    "hold": false
+   },
+   "321": {
+    "stand": "3",
+    "bay": "lane A east kerb, tile 1 from the north (northbound)",
+    "hold": false
+   },
+   "324": {
+    "stand": "6",
+    "bay": "lane A east kerb, tile 2 from the north (northbound)",
+    "hold": false
+   },
+   "325": {
+    "stand": "7",
+    "bay": "lane A east kerb, tile 3 from the north (northbound)",
+    "hold": false
+   },
+   "326": {
+    "stand": "11",
+    "bay": "lane B, tile 3 from the north (southbound)",
+    "hold": false
+   },
+   "925": {
+    "stand": "12",
+    "bay": "lane A east kerb, tile 6 from the north (northbound)",
+    "hold": false
+   },
+   "905": {
+    "stand": "14",
+    "bay": "lane A east kerb, tile 7 from the north (northbound)",
+    "hold": false
+   },
+   "1": {
+    "stand": "17",
+    "bay": "lane A west kerb, tile 4 from the north (southbound)",
+    "hold": false
+   },
+   "2": {
+    "stand": "18",
+    "bay": "lane A west kerb, tile 2 from the north (southbound)",
+    "hold": false
+   },
+   "3 via nádraží": {
+    "stand": "17a",
+    "bay": "lane A west kerb, tile 3 from the north (southbound)",
+    "hold": false
+   },
+   "3 via Pod Floriánem": {
+    "stand": "17a",
+    "bay": "lane A west kerb, tile 3 from the north (southbound)",
+    "hold": false
+   },
+   "4": {
+    "stand": "18a",
+    "bay": "lane A west kerb, tile 1 from the north (southbound)",
+    "hold": false
+   }
+  },
+  "hold_before": 10,
+  "town_lines": [
+   "1",
+   "2",
+   "3 via nádraží",
+   "3 via Pod Floriánem",
+   "4"
+  ],
+  "objects": {
+   "lane_a": "VZ-BusStations-ICOM1-Stands",
+   "lane_b": "VZ-BusStations-ICOM1-StandWait (layout with the stand on the west kerb)",
+   "building": "VZ-BusStations-ICOM1-Building",
+   "island": "VZ-BusStations-ICOM1-Island (optional, not used: least space)",
+   "package": "VZ-BusStations-road"
+  },
+  "engine": "fork e68afcf or later (stand bays, waiting bays, pull-out past a standing bus)",
+  "real_stands_source": "IDOS departure boards, Mon 30 Nov, Sat 5 Dec and Sun 6 Dec 2026",
+  "unused": {
+   "15": "PID 401 (Praha), on the PID Benešovsko sheet",
+   "16": "long-distance ICOM 350410 and Trado-Bus 760999 (no bay; not on this sheet)",
+   "13": "no departures"
+  }
  }
 }

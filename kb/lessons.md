@@ -439,3 +439,18 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   say this should represent?" → Terminál 1: BusAir boards at the PC Comfort parking stand, directly in front of Terminal 1, and
   the AE turns there in the game; "Letiště" is the AE's alighting stop. v36. A JDF stop with no terminal needs a PID stop picked
   from where the bus really boards, not the nearest name.
+
+## 29 Nov — Pelhřimov bus station (stand bays)
+- **29 Nov:** "research Pelhřimov autobusové nádraží - what is the platform layout and which line departs from which?" → the
+  JDF export has no stand numbers (stand field empty in all 40 timetables); IDOS departure boards carry `sStand` for every
+  departure (VDV board and the separate MHD board), OSM has the two islands. Stands 1–12, 14–18 and V.
+- **29 Nov:** "have the non-prague asset session draw the assets ... as compact as possible", then "so one simutrans row? Ask the
+  source code session? ... I don't believe you know how to, study" → I had proposed rows of drive-through stands from what I
+  assumed; reading the fork code (and the engine session) showed they jam. Before designing anything for the game, read how the
+  engine does it; don't recommend from assumption.
+- **29 Nov:** "you are free to design fork chagnges ... design for the best" → stand bays (170ba39) instead of a 35-tile comb:
+  15 tiles, two roofed islands like the real station. "2 is a must" (waiting bays on lane B's lawn kerb). The first harness run
+  with real lines missed 5 of 49: my schedule pattern sent every line through set-down, waiting bay and a loop; own-stand lines
+  waiting at their stand fixed it. Then the approach sides: real buses come from two sides and a bay takes one direction —
+  found by checking where the stops before and after the station are, which the synthetic test (all buses from the south)
+  could not show. "C - but why can't they pass" (a standing bus should just be driven round) → the pull-out change (e68afcf): 49 of 50 on time.

@@ -156,3 +156,16 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   (`REVIEW_BRIEF.md`) against `kb/lessons.md`; designers run without `--final` in parallel, the cross-oblast coverage pass
   runs `--final` when all are done.
 
+
+## Bus stations in the game (stand bays; owner, 29 Nov 2026)
+- A road stand is one stop tile in one travel direction. A bus drives to the exact tile its schedule names, and only a choose
+  sign moves it. Rows of plain through stands jam when many buses stand at once: a bus passes a standing bus only with the
+  oncoming lane beside it clear. Bus stations with many stands at one time (a pulse) are built with the fork's **stand bays**
+  (engine e68afcf): a bus loads parked in a bay beside its lane, the others pass, and it pulls out in front of a standing bus.
+- A stand bay takes a bus arriving in its own direction (driving on the right). Put each line's stand on the kerb facing the
+  side it comes from, read from the stops before and after the station; keep the real stand numbers (typed in the game) even
+  where their order differs from the real station.
+- Lines on one stand wait first in a waiting bay (Hold ending 10 min before departure); a line with its own stand waits in its
+  bay. No set-down stop: passengers alight at the stand. A lane with stands on one kerb is one-way on every tile.
+- Test the plan in the engine session's harness with the real lines, sides and minutes before the owner builds it (Pelhřimov:
+  synthetic lines passed, the real ones first missed 5 of 49). Stand numbers and the bay plan go on the sheet.

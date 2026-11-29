@@ -23,7 +23,11 @@ OST = json.load(open(rel(CF['other_sheets']['ostrava']['derived']), encoding='ut
 
 # ---------------------------------------------------------------- pak objects
 PAK = CF['pak']
+if not os.path.isdir(PAK['repo']):   # the config names the Windows checkout; on the Mac the pak is under ~/Developer (29 Nov 2026)
+    PAK = dict(PAK, repo=os.path.expanduser('~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128'))
 installed = {}
+BS = CF.get('bus_station', {})   # Pelhřimov bus station: stand of each Simutrans line (authoring/set_station.py, 29 Nov 2026)
+BSIM = BS.get('sim', {})
 for f in [x for pk in PAK.get('packages', [PAK['package']]) for x in glob.glob(os.path.join(PAK['repo'], 'build', pk, '*.dat'))]:
     t = open(f, encoding='utf-8', errors='replace').read()
     for m in re.finditer(r'(?im)^name=(\S+)\s*$', t):
@@ -87,6 +91,8 @@ def leg_rows(s):
     P = s['every']; rows = []
     for g in s['legs']:
         stop = f"{E(g['fr'])} <span class=\"arr\">→ {E(g['to'])}</span>"
+        st_ = BSIM.get(s['name']) if g['fr'] == BS.get('stop') else None
+        if st_: stop += f'<small class="real">stand {E(st_["stand"])}</small>'
         if g['untimed']:
             rows.append(f'<tr><td>{stop}</td><td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable (empty return; leaves on arrival), {g["rt"]} min</td></tr>')
             continue
@@ -106,6 +112,10 @@ def leg_rows(s):
         chk = ''
         if win['empty']: chk += f'<small>window slot without a real departure: {", ".join(hm(t) for t in win["empty"])}</small>'
         if P_ != P: fit += f"; written as every {P_}: its {P // P_} slots of the every-{P} line are evenly spaced"
+        if st_ and st_['hold']:
+            hb = BS['hold_before']
+            fit += (f"; <b>waits first in a lane B waiting bay</b>: a Hold entry before this one, Every {P_}, Offset {(sets[0] - hb) % P_}"
+                    + (f", Also at {' '.join(str((v - hb) % P_) for v in sets[1:])}" if sets[1:] else '') + f" ({hb} min earlier)")
         rows.append(f'<tr{" class=chk" if win["empty"] else ""}><td>{stop}</td><td class="n sv">{P_}</td><td class="n">{off}</td><td>{also}</td><td class="fit">{fit}{chk}</td></tr>')
     return ''.join(rows)
 
@@ -153,6 +163,15 @@ def card(L):
             f'<div class="cnt"><b>{need}</b><span>{"trolleybuses" if c.get("traction") == "T" else "buses"} needed</span></div></header>')
     body = f'<p class="lnote">{E(x["note"])}</p>' if x.get('note') else ''
     if x.get('core'): body += f'<p class="lnote"><b>Core points:</b> {" · ".join(E(s) for s in x["core"])}</p>'
+    bsl = [(s['name'], BSIM[s['name']]) for s in x['sim'] if s['name'] in BSIM]
+    if bsl:
+        parts = []
+        for nm, v in bsl:
+            t = f'{E(nm)}: stand {E(v["stand"])}, {E(v["bay"])}'
+            if v['hold']: t += ', after a Hold in a lane B waiting bay'
+            if nm in BS.get('town_lines', []): t += '; going the other way it takes the free bay on the other kerb of the same tile, or loads in the lane beside it'
+            parts.append(t)
+        body += f'<p class="lnote"><b>Bus station (<a href="#station">plan</a>):</b> {"; ".join(parts)}.</p>'
     for s in x['sim']:
         P = s['every']; r = ros.get(s['name'], {})
         body += (f'<div class="sched"><h4>Simutrans line {E(s["name"])} · every {P} min · {s["need"]} {"trolley" if c.get("traction") == "T" else ""}bus{"es" if s["need"] != 1 else ""}</h4>'
@@ -283,7 +302,7 @@ for _, L, nm_, v, k in units:
 pak_rows = ''.join(f'<tr><td>{E(t)}<br><span class="pak">{E(paint)}</span></td><td class="mono">{"" if pinfo[k][0]["ok"] else "≈ "}{E(o or "none")}</td><td>{E(pinfo[k][0]["liv"])}</td><td class="n">{pinfo[k][0]["length"] or ""}</td><td class="n">{n}</td></tr>'
                    for k, n in sorted(pk.items(), key=lambda x: -x[1]) for t, paint, o in [k])
 miss = [k for k in pk if not pinfo[k][0]['ok']]
-open(os.path.join(ROOT, 'pak_request.md'), 'w', encoding='utf-8').write(
+open(os.path.join(ROOT, 'pak_request.md'), 'w', encoding='utf-8', newline='\r\n').write(
     f'# Pak requests from the {CF.get("title", "ODIS regional sheet (Havířovsko, Karvinsko, Orlovsko)")} sheet\n\n' +
     ('\n'.join(f'- {k[0]} in "{k[1]}": wanted {pinfo[k][0].get("want")}, used {k[2] or "nothing"}' for k in miss) if miss else 'None: every bus has its exact pak object.\n'))
 
@@ -304,6 +323,36 @@ cov_html += ('<details><summary>Stops covered by the other sheets\' lines</summa
 
 state = ''.join(f'<div class="st"><h4><span class="tag {k}">{"modelled" if k == "in" else "left out"}</span>{E(t)}</h4><p>{E(d)}</p></div>' for k, t, d in CF['network_state'])
 
+# ---------------------------------------------------------------- bus station (stand bays, 29 Nov 2026)
+station_html = ''
+if BS:
+    def cell(stand, side):
+        ls = [nm for nm, v in BSIM.items() if v['stand'] == stand and v['bay'].startswith(side)]
+        why = BS.get('unused', {}).get(stand) if not ls else None
+        return (f'<b>{E(stand)}</b> ' + (E(', '.join(ls)) if ls else f'<small>{E(why or "unused")}</small>'))
+    rows = ''.join(f'<tr><td class="n">{i + 1}</td><td>{cell(a, "lane A west")}</td><td>{cell(b, "lane A east")}</td><td>{cell(c_, "lane B")}</td><td><small>waiting bay</small></td></tr>'
+                   for i, (a, b, c_) in enumerate(zip(BS['lane_a_west'], BS['lane_a_east'], BS['lane_b_west'])))
+    ob = BS['objects']
+    station_html = (
+        '<h2 id="station">Bus station</h2>'
+        f'<p class="sub">The real Pelhřimov bus station has two long roofed islands (terracotta canopy tops on blue steel) between the ICOM building on the west and Penny on the east, '
+        f'and stands 1–18 ({E(BS["real_stands_source"])}). In the game it is built with <b>stand bays</b>, a fork feature made for it: a bus loads parked in a bay beside its lane, '
+        f'so the buses behind drive past, and pulls out when its way is clear. Two lanes of 7 tiles plus the building, 15 tiles. Needs the fork engine with {E(BS["engine"])} '
+        f'and the pak {E(ob["package"])}. A stand bay takes a bus arriving in its own direction (driving on the right), so each line\'s stand sits on the kerb facing the side it comes '
+        f'from: lines from the south (railway station) on lane A\'s east kerb, lines from the north on lane A\'s west kerb and lane B. The stand numbers are the real ones; where a bay sits '
+        f'follows the approach side, not the real station\'s order.</p>'
+        '<div class="types"><table class="tlist"><thead><tr><th class="n">Tile from the north</th><th>Lane A west kerb (southbound)</th><th>Lane A east kerb (northbound)</th>'
+        '<th>Lane B west kerb (southbound, one-way)</th><th>Lane B east kerb</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        '<p class="sub"><b>Building it.</b> (1) Lane A: 7 × ' + E(ob['lane_a']) + ' on a two-way road running north–south. (2) Lane B, beside it on the east: 7 × ' + E(ob['lane_b'])
+        + ', with a one-way sign southbound on every tile (one at the ends is not enough: a bus turns on the spot and would reach a stand from the wrong side). (3) ' + E(ob['building'])
+        + ' west of lane A\'s south tile. (4) Roads: lane A\'s south end to Pod Náspem (buses from the south come in here), both lanes\' north ends to Říčanského, lane B\'s south end back to Pod Náspem. '
+        '(5) Type the stand numbers of the table in the stop\'s Platforms tab.</p>'
+        f'<p class="sub"><b>Schedules.</b> A line\'s entry at {E(BS["stop"])} names its stand\'s tile, with the timetable of its card; the bus waits for its departure in the bay. '
+        f'Lines that share a stand (4, 2, 9, 10) first wait in a lane B waiting bay: a Hold entry just before the stand entry, on lane B\'s north tile, ending {BS["hold_before"]} min before departure '
+        '(its values are on the card). There is no set-down stop V: passengers alight at the stand. Town lines 1–4 pass in both directions: their stand serves them one way, and the other way they take '
+        'the free bay on the other kerb of the same tile, or load in the lane beside it while the others drive round. The schedule editor names each entry "stand 7" or "waiting bay"; '
+        '"no stand bay this way" means a line reaches its stand from the wrong side.</p>')
+
 nlines = len(S); nsim = sum(len(x['sim']) for x in S.values())
 style = open(os.path.join(HOME, 'templates', 'style.html'), encoding='utf-8').read().replace('{{TITLE}}', E(CF['title']))
 page = f'''{style}
@@ -323,7 +372,7 @@ page = f'''{style}
 </header>
 <div class="controls">
   <nav class="nav lines" aria-label="Lines"><span class="lab">Lines</span>{"".join(nav)}</nav>
-  <nav class="nav dnav" aria-label="Sections"><span class="lab">Areas</span>{"".join(areanav)}<span class="lab">Depots</span>{"".join(depnav)}<a href="#checks">To check</a><a href="#coverage">Coverage</a><a href="#pak">Pak128 objects</a><a href="#method">How this was built</a></nav>
+  <nav class="nav dnav" aria-label="Sections"><span class="lab">Areas</span>{"".join(areanav)}<span class="lab">Depots</span>{"".join(depnav)}<a href="#station">Bus station</a><a href="#checks">To check</a><a href="#coverage">Coverage</a><a href="#pak">Pak128 objects</a><a href="#method">How this was built</a></nav>
   <input type="search" id="q" placeholder="Find vehicle, e.g. {E(CF["texts"]["search_example"])}" aria-label="Find vehicle number"><span id="hits" aria-live="polite"></span>
 </div>
 
@@ -338,6 +387,8 @@ page = f'''{style}
 <p class="sub"><b>Core points and knots.</b> Each line was read over the whole operating day (5:00–23:00) at its core points: terminals, knots where variants split, shared hubs. A trip counts at the time it passes a core point, wherever it starts. Where a slot is defined at a knot, the terminal departure is the knot time minus the running time, and the knot gets no timetable.</p>
 <p class="sub"><b>Variants.</b> Each destination, path or shift variant is its own Simutrans line on a longer interval (the save game's Ex4). Shift lines repeat every 480 (8 h), the longest interval allowed. Trips more than 3 min off every slot of the line are off the pattern and shown in orange.</p>
 <p class="sub"><b>Buses needed.</b> One bus followed round the line's own slots with the real running times and at least 3 min at each terminal (less where the slots chain closer, as the real timetable turns). Real buses swap lines at {E(CF["texts"]["swap_places"])} all afternoon, so per-line totals are higher than what the operators run; pooling lines would be the owner's choice and is not done.</p>
+
+{station_html}
 
 <h2 id="checks">To check</h2>
 <p class="sub">First, {(["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] + [str(i) for i in range(13, 100)])[len(CF.get("owner_checks", []))]} choices made here that you may want to flip, each with its alternative. Then the Simutrans lines whose model window has a slot without a real departure, or a real departure more than 3 min off: mostly the real timetable is irregular there, and the card says why.</p>
@@ -390,5 +441,5 @@ page = f'''{style}
 </script>
 '''
 out = os.path.join(PROJECT, CF['output_html'])
-open(out, 'w', encoding='utf-8').write(page)
+open(out, 'w', encoding='utf-8', newline='\r\n').write(page)   # CRLF as written on Windows, so a Mac rebuild doesn't rewrite every line
 print('wrote', out, len(page), 'bytes;', tot_need, 'buses', tot_seen, 'seen', tot_des, 'designed;', len(checks), 'rows to check;', len(miss), 'pak stand-ins')
