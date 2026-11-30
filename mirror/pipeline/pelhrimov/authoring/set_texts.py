@@ -3,18 +3,20 @@ page texts). Edit here and rerun: python -X utf8 authoring/set_texts.py"""
 import json, os
 P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'config.json')
 c = json.load(open(P, encoding='utf-8'))
-c['pak'] = dict(repo='C:/Users/vojte/Developer/simutrans-custom-czech-pak128', package='VZ-VDV-bus', packages=['VZ-VDV-bus', 'VZ-MHDPelhrimov-bus'],
+c['pak'] = dict(repo='C:/Users/vojte/Developer/simutrans-custom-czech-pak128', package='VZ-VDV-bus', packages=['VZ-VDV-bus', 'VZ-MHDPelhrimov-bus', 'VZ-JIKORD-bus'],
   why=('VDV regional buses (white with the green VDV chevrons) take VZ-VDV-bus, which has the Crossway LE LINE 10,8M and 14,5M; the ICOM town buses take the town '
        'package VZ-MHDPelhrimov-bus. The Crossway LE LINE 12M in VDV paint and the Isuzu Novociti Life in ICOM blue with a white fade were drawn for this sheet '
        'by the art session (simutrans-122-0-c1, pakset main 03e77e8, 23 Nov 2026) from photos of 7J0 8266; any further type goes there. ICOM\'s '
        'coaches (Setra S 415 LE business, white-blue; 350410) are in VZ-VDV-bus, the region pak: drawn by the pak session simutrans-custom-czech-pak128-2c '
-       'from photos of 7J0 8185, pakset main 1d5a6a6, 30 Nov 2026.'),
+       'from photos of 7J0 8185, pakset main 1d5a6a6, 30 Nov 2026. The Jindřichův Hradec buses on 905 take the ČSAD ČB Busem bus of '
+       'VZ-JIKORD-bus (their type is not known).'),
   types={}, paints=[], special={}, rules=[
    ['*', 'Crossway LE LINE 10,8M', 'VDV', 'VZ-VDV-Crossway_LE_Line_10_8M-vdv-Crossway_LE_Line_10_8M'],
    ['*', 'Crossway LE LINE 14,5M', 'VDV', 'VZ-VDV-Crossway_LE_Line_14_5M-vdv-Crossway_LE_Line_14_5M'],
    ['*', 'Crossway LE LINE 12M', 'VDV', 'VZ-VDV-Crossway_LE_Line_12M-vdv-Crossway_LE_Line_12M'],
    ['*', 'NOVO Citi Life', 'modrá s bílým', 'VZ-MHDPelhrimov-NovoCiti_Life-icommodra-NovoCiti_Life'],
-   ['*', 'Setra S 415 LE business', 'ICOM', 'VZ-VDV-Setra_S_415_LE_business-icom-Setra_S_415_LE_business']])
+   ['*', 'Setra S 415 LE business', 'ICOM', 'VZ-VDV-Setra_S_415_LE_business-icom-Setra_S_415_LE_business'],
+   ['*', 'Crossway LINE 10,8M', 'busem', 'VZ-JIKORD-Crossway_Line_10_8M-busem-Crossway_Line_10_8M']])
 c['lines']['1']['note'] = (
  "Pelhřimov's main town line: the silo (industrial zone, west) – bus station – Táborská / Starý Pelhřimov (housing, east), 42 trips, most of them at the shift "
  "changes (5:00–7:30, 14:00–14:45), run through the afternoon by one bus in a fixed sequence: silo 14:40 → Táborská, Táborská 15:30 → silo, silo 15:45 → Starý "
@@ -55,7 +57,8 @@ c['lines']['4'] = dict(core=[AN, SILO, OSV], sim=[dict(name='4', every=480, legs
     dict(fr=AN, to=SILO, at=['14:31']), dict(fr=SILO, to=OSV, at=['14:40']), dict(fr=OSV, to=AN, at=['15:04'])])],
   note=("Shift line for the silo (industrial zone): 5:03–6:51 in the morning, then one afternoon run, bus station 14:31 → silo, silo 14:40 → bus station "
         "→ Architekta Janáka → Osvobození I, Osvobození I 15:04 → bus station, and 22:45 from Starý Pelhřimov. One circuit every 480 (shift lines repeat "
-        "every 8 h, method v4) at the afternoon run's real minutes, one bus; the morning trips are off the pattern."))
+        "every 8 h, method v4) at the afternoon run's real minutes, one bus; the morning trips are off the pattern. Its bus: in reality 3-4500 "
+        "runs the 14:31 run between trips of 3 via nádraží (seen 14:43–15:15 on 4), so in the game it needs a fifth Novociti Life (ICOM has four)."))
 c['unmodelled'] = {}
 c['network_state'] = [
  ['in', 'MHD Pelhřimov, regular timetable', c['regular_not_diversion']['355003'].replace('of MHD 3', 'of MHD 3 and 4')],
@@ -78,9 +81,8 @@ c['texts'] = dict(
  depots=('ICOM transport, provozovna Pelhřimov (the town buses, its four Isuzu Novociti Life on MHD Pelhřimov, and the long-distance line 350410) and ČSAD '
          'AUTOBUSY České Budějovice, provozovny Oblast Pelhřimovsko and Oblast Humpolecko (the VDV lines; the register files their buses at Pelhřimov and Humpolec).'),
  search_example='64-10021',
- status_html=('<p class="sub"><b>Version 5, 30 Nov 2026: ICOM\'s long-distance line 350410 Pelhřimov – Praha, Roztyly added (one bus, every 480).</b> '
-              'Version 4 (29 Nov) gave every line its stand at the bus station; version 3 (23 Nov) added MHD 2 and 4 and every VDV line from Pelhřimov. '
-              'No real buses are named yet: the poll of Tue 24 Nov is not read into the sheet (data/raw/2026-11-24/live_compact.json is kept empty), so '
-              'the lines, typed values and bus counts come from the timetable.</p>'))
+ status_html=('<p class="sub"><b>Version 7, 30 Nov 2026: the buses.</b> Every Simutrans line has the bus the VDV live map showed on it on '
+              'Tue 24 Nov (46 of 47; line 4 needs a fifth Novociti, see To check). Buses the map shows without a plate are typed by deduction, '
+              'with the reason on each. Version 6 gave 350410 its ICOM coach, version 5 added 350410, version 4 the bus station stands.</p>'))
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('config texts written')

@@ -461,3 +461,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   24 Nov poll for the first time and put 46 buses on every card. Versions 1–4 never had them, even though the catalog said they did.
   That was rolled back to keep v5 to the one line. Before publishing a rebuild, diff it against the published page: a pipeline
   step that never ran before can change every card, and that change needs its own version and vehicle change list.
+- **30 Nov (later):** "why are there no buses on MHD Pelhřimov lines?" and then "yes ... just do your work properly", so v7 reads the
+  poll in. The VDV live map shows ICOM buses only by their VDV number, never with a plate, and on 24 Nov 31 of 91 buses had no plate.
+  Each of those got a type worked out from the register: ICOM has exactly four MHD buses, all Novocitis; every ČSAD ČB bus in the
+  register is a Crossway LE LINE in VDV paint; the 181xx numbers follow the bus type. The reason goes on each card, and the choices
+  are listed under "To check" where the owner can flip them. A card that says "type not known" is no use for building the line.

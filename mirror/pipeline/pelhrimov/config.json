@@ -1167,7 +1167,7 @@
      ]
     }
    ],
-   "note": "Shift line for the silo (industrial zone): 5:03–6:51 in the morning, then one afternoon run, bus station 14:31 → silo, silo 14:40 → bus station → Architekta Janáka → Osvobození I, Osvobození I 15:04 → bus station, and 22:45 from Starý Pelhřimov. One circuit every 480 (shift lines repeat every 8 h, method v4) at the afternoon run's real minutes, one bus; the morning trips are off the pattern."
+   "note": "Shift line for the silo (industrial zone): 5:03–6:51 in the morning, then one afternoon run, bus station 14:31 → silo, silo 14:40 → bus station → Architekta Janáka → Osvobození I, Osvobození I 15:04 → bus station, and 22:45 from Starý Pelhřimov. One circuit every 480 (shift lines repeat every 8 h, method v4) at the afternoon run's real minutes, one bus; the morning trips are off the pattern. Its bus: in reality 3-4500 runs the 14:31 run between trips of 3 via nádraží (seen 14:43–15:15 on 4), so in the game it needs a fifth Novociti Life (ICOM has four)."
   },
   "350410": {
    "core": [
@@ -1223,7 +1223,28 @@
    "The export holds no versions from 13 Dec yet (every version here ends on 12 Dec); refresh the sheet when the JR2027 timetables are published."
   ]
  ],
- "owner_checks": [],
+ "owner_checks": [
+  [
+   "1",
+   "the four MHD buses seen (3-4395, 3-4500, 3-4515, 3-4525) are taken as the Novociti Life: ICOM has exactly four MHD Pelhřimov buses, all of that type.",
+   "none needed unless a plate shows one is another type."
+  ],
+  [
+   "4",
+   "line 4 has no real bus of its own: 3-4500 runs its 14:31 run between trips of 3 via nádraží, so a fifth Novociti Life (ICOM has four) is needed for it.",
+   "give 4 no bus and run its circuit with the bus of 3 via nádraží (one line with both)."
+  ],
+  [
+   "905",
+   "the Jindřichův Hradec buses on 905 and 905 Nová Včelnice are of unknown type; the Busem Crossway LINE 10,8M is taken.",
+   "read the ČSAD ČB Jindřichův Hradec register in your browser for their real types."
+  ],
+  [
+   "324",
+   "the ČSAD ČB buses the map gives no plate for (on this sheet 64-10022 on 324 and 64-10023 on 321 Jankov) are taken as the Crossway LE LINE 12M.",
+   "the 10,8M (same paint, shorter)."
+  ]
+ ],
  "regular_not_diversion": {
   "355003": "The diversion timetable of MHD 3 (1 Oct – 30 Nov 2026) serves the same stops with some departures a minute later; it ends a week after the vehicle day, so the regular timetable is modelled (shared rule: short diversions as the regular state).",
   "355004": "The diversion timetable of MHD 4 (1 Oct – 30 Nov 2026) serves the same stops with some departures a minute later; it ends a week after the vehicle day, so the regular timetable is modelled (shared rule: short diversions as the regular state)."
@@ -1235,9 +1256,10 @@
   "package": "VZ-VDV-bus",
   "packages": [
    "VZ-VDV-bus",
-   "VZ-MHDPelhrimov-bus"
+   "VZ-MHDPelhrimov-bus",
+   "VZ-JIKORD-bus"
   ],
-  "why": "VDV regional buses (white with the green VDV chevrons) take VZ-VDV-bus, which has the Crossway LE LINE 10,8M and 14,5M; the ICOM town buses take the town package VZ-MHDPelhrimov-bus. The Crossway LE LINE 12M in VDV paint and the Isuzu Novociti Life in ICOM blue with a white fade were drawn for this sheet by the art session (simutrans-122-0-c1, pakset main 03e77e8, 23 Nov 2026) from photos of 7J0 8266; any further type goes there. ICOM's coaches (Setra S 415 LE business, white-blue; 350410) are in VZ-VDV-bus, the region pak: drawn by the pak session simutrans-custom-czech-pak128-2c from photos of 7J0 8185, pakset main 1d5a6a6, 30 Nov 2026.",
+  "why": "VDV regional buses (white with the green VDV chevrons) take VZ-VDV-bus, which has the Crossway LE LINE 10,8M and 14,5M; the ICOM town buses take the town package VZ-MHDPelhrimov-bus. The Crossway LE LINE 12M in VDV paint and the Isuzu Novociti Life in ICOM blue with a white fade were drawn for this sheet by the art session (simutrans-122-0-c1, pakset main 03e77e8, 23 Nov 2026) from photos of 7J0 8266; any further type goes there. ICOM's coaches (Setra S 415 LE business, white-blue; 350410) are in VZ-VDV-bus, the region pak: drawn by the pak session simutrans-custom-czech-pak128-2c from photos of 7J0 8185, pakset main 1d5a6a6, 30 Nov 2026. The Jindřichův Hradec buses on 905 take the ČSAD ČB Busem bus of VZ-JIKORD-bus (their type is not known).",
   "types": {},
   "paints": [],
   "special": {},
@@ -1271,6 +1293,12 @@
     "Setra S 415 LE business",
     "ICOM",
     "VZ-VDV-Setra_S_415_LE_business-icom-Setra_S_415_LE_business"
+   ],
+   [
+    "*",
+    "Crossway LINE 10,8M",
+    "busem",
+    "VZ-JIKORD-Crossway_Line_10_8M-busem-Crossway_Line_10_8M"
    ]
   ]
  },
@@ -1283,7 +1311,7 @@
   "buses": "The VDV live map (mapavdv.kr-vysocina.cz, Kraj Vysočina) polled every minute on Tuesday 24 Nov 2026 gives every bus's licence and trip number (the JDF trip) and its VDV vehicle number; the ČSAD buses also show their number plate, which joins them to the seznam-autobusu.cz register (read on 23 Nov 2026 in the owner's browser). The register lists no fleet numbers for ICOM or ČSAD, so a bus is named by its VDV vehicle number with its plate; a town bus the map shows without a plate keeps its VDV number and its type stays unknown. A bus fills one Simutrans line it ran in that line's window, by matching.",
   "depots": "ICOM transport, provozovna Pelhřimov (the town buses, its four Isuzu Novociti Life on MHD Pelhřimov, and the long-distance line 350410) and ČSAD AUTOBUSY České Budějovice, provozovny Oblast Pelhřimovsko and Oblast Humpolecko (the VDV lines; the register files their buses at Pelhřimov and Humpolec).",
   "search_example": "64-10021",
-  "status_html": "<p class=\"sub\"><b>Version 5, 30 Nov 2026: ICOM's long-distance line 350410 Pelhřimov – Praha, Roztyly added (one bus, every 480).</b> Version 4 (29 Nov) gave every line its stand at the bus station; version 3 (23 Nov) added MHD 2 and 4 and every VDV line from Pelhřimov. No real buses are named yet: the poll of Tue 24 Nov is not read into the sheet (data/raw/2026-11-24/live_compact.json is kept empty), so the lines, typed values and bus counts come from the timetable.</p>"
+  "status_html": "<p class=\"sub\"><b>Version 7, 30 Nov 2026: the buses.</b> Every Simutrans line has the bus the VDV live map showed on it on Tue 24 Nov (46 of 47; line 4 needs a fifth Novociti, see To check). Buses the map shows without a plate are typed by deduction, with the reason on each. Version 6 gave 350410 its ICOM coach, version 5 added 350410, version 4 the bus station stands.</p>"
  },
  "hubs": [
   "Pelhřimov, autobusové nádraží"
@@ -1469,5 +1497,239 @@
    "16": "long-distance ICOM 350410 (on this sheet since v5, no stand in the plan) and Trado-Bus 760999 (not on this sheet)",
    "13": "no departures"
   }
- }
+ },
+ "vdv_types": {
+  "3-4395": {
+   "type": "Isuzu NOVO Citi Life",
+   "paint": "ICOM, modrá s bílým přechodem (MHD Pelhřimov)",
+   "operator": "ICOM transport",
+   "depot": "Pelhřimov",
+   "full": "Isuzu NOVO Citi Life (by deduction: the map gives no plate)",
+   "why": "One of the four buses the map showed on MHD 1-4; ICOM has exactly four MHD Pelhřimov buses, all Novociti Life (7J0 8265, 7J0 8266, 7J8 3720, 1AM U521). Which VDV number is which plate is not known."
+  },
+  "3-4500": {
+   "type": "Isuzu NOVO Citi Life",
+   "paint": "ICOM, modrá s bílým přechodem (MHD Pelhřimov)",
+   "operator": "ICOM transport",
+   "depot": "Pelhřimov",
+   "full": "Isuzu NOVO Citi Life (by deduction: the map gives no plate)",
+   "why": "One of the four buses the map showed on MHD 1-4; ICOM has exactly four MHD Pelhřimov buses, all Novociti Life (7J0 8265, 7J0 8266, 7J8 3720, 1AM U521). Which VDV number is which plate is not known."
+  },
+  "3-4515": {
+   "type": "Isuzu NOVO Citi Life",
+   "paint": "ICOM, modrá s bílým přechodem (MHD Pelhřimov)",
+   "operator": "ICOM transport",
+   "depot": "Pelhřimov",
+   "full": "Isuzu NOVO Citi Life (by deduction: the map gives no plate)",
+   "why": "One of the four buses the map showed on MHD 1-4; ICOM has exactly four MHD Pelhřimov buses, all Novociti Life (7J0 8265, 7J0 8266, 7J8 3720, 1AM U521). Which VDV number is which plate is not known."
+  },
+  "3-4525": {
+   "type": "Isuzu NOVO Citi Life",
+   "paint": "ICOM, modrá s bílým přechodem (MHD Pelhřimov)",
+   "operator": "ICOM transport",
+   "depot": "Pelhřimov",
+   "full": "Isuzu NOVO Citi Life (by deduction: the map gives no plate)",
+   "why": "One of the four buses the map showed on MHD 1-4; ICOM has exactly four MHD Pelhřimov buses, all Novociti Life (7J0 8265, 7J0 8266, 7J8 3720, 1AM U521). Which VDV number is which plate is not known."
+  },
+  "3-4717": {
+   "type": "Setra S 415 LE business",
+   "paint": "ICOM, bílo-modrá",
+   "operator": "ICOM transport",
+   "depot": "Pelhřimov",
+   "full": "Setra S 415 LE business (by deduction: the map gives no plate)",
+   "why": "Ran 350410; 32 of ICOM's Pelhřimov coaches are Setra S 415 LE business in white-blue, the type and paint taken."
+  },
+  "3-4562": {
+   "type": "Setra S 415 LE business",
+   "paint": "ICOM, bílo-modrá",
+   "operator": "ICOM transport",
+   "depot": "Pelhřimov",
+   "full": "Setra S 415 LE business (by deduction: the map gives no plate)",
+   "why": "Ran 350410; 32 of ICOM's Pelhřimov coaches are Setra S 415 LE business in white-blue, the type and paint taken."
+  },
+  "64-18121": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE 12M (by deduction: the map gives no plate)",
+   "why": "ČSAD ČB numbers its 181xx buses by type: 18123 and 18124 are 12M, so 18121 is taken as 12M."
+  },
+  "64-10002": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-10006": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-10007": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-10009": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-10022": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-10023": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-10024": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-10045": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-10050": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-10069": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-18154": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-18155": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-18156": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-3000": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-52703": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "64-9005": {
+   "type": "Iveco Crossway LE LINE 12M",
+   "paint": "bílá & polep VDV, zelené šipky",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "full": "Iveco Crossway LE LINE, length not known (12M taken; the map gives no plate)",
+   "why": "Every ČSAD ČB bus of the Pelhřimov and Humpolec depots is a Crossway LE LINE in VDV paint; its length is not known (30 of the 60 paired are 12M, 27 10,8M), so the 12M is taken."
+  },
+  "12057": {
+   "type": "Iveco Crossway LINE 10,8M",
+   "paint": "bílá, busem",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "depot": "Jindřichův Hradec",
+   "full": "type not known: a Jindřichův Hradec (Busem) bus (Crossway LINE 10,8M in Busem white taken)",
+   "why": "Ran 905; ČSAD ČB's Jindřichův Hradec depot (brand Busem) is not in the register read, so its type is not known. The pak's ČSAD ČB Busem bus (Crossway LINE 10,8M, white) is taken."
+  },
+  "12067": {
+   "type": "Iveco Crossway LINE 10,8M",
+   "paint": "bílá, busem",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "depot": "Jindřichův Hradec",
+   "full": "type not known: a Jindřichův Hradec (Busem) bus (Crossway LINE 10,8M in Busem white taken)",
+   "why": "Ran 905; ČSAD ČB's Jindřichův Hradec depot (brand Busem) is not in the register read, so its type is not known. The pak's ČSAD ČB Busem bus (Crossway LINE 10,8M, white) is taken."
+  },
+  "12068": {
+   "type": "Iveco Crossway LINE 10,8M",
+   "paint": "bílá, busem",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "depot": "Jindřichův Hradec",
+   "full": "type not known: a Jindřichův Hradec (Busem) bus (Crossway LINE 10,8M in Busem white taken)",
+   "why": "Ran 905; ČSAD ČB's Jindřichův Hradec depot (brand Busem) is not in the register read, so its type is not known. The pak's ČSAD ČB Busem bus (Crossway LINE 10,8M, white) is taken."
+  },
+  "12089": {
+   "type": "Iveco Crossway LINE 10,8M",
+   "paint": "bílá, busem",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "depot": "Jindřichův Hradec",
+   "full": "type not known: a Jindřichův Hradec (Busem) bus (Crossway LINE 10,8M in Busem white taken)",
+   "why": "Ran 905; ČSAD ČB's Jindřichův Hradec depot (brand Busem) is not in the register read, so its type is not known. The pak's ČSAD ČB Busem bus (Crossway LINE 10,8M, white) is taken."
+  },
+  "12090": {
+   "type": "Iveco Crossway LINE 10,8M",
+   "paint": "bílá, busem",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "depot": "Jindřichův Hradec",
+   "full": "type not known: a Jindřichův Hradec (Busem) bus (Crossway LINE 10,8M in Busem white taken)",
+   "why": "Ran 905; ČSAD ČB's Jindřichův Hradec depot (brand Busem) is not in the register read, so its type is not known. The pak's ČSAD ČB Busem bus (Crossway LINE 10,8M, white) is taken."
+  },
+  "12102": {
+   "type": "Iveco Crossway LINE 10,8M",
+   "paint": "bílá, busem",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "depot": "Jindřichův Hradec",
+   "full": "type not known: a Jindřichův Hradec (Busem) bus (Crossway LINE 10,8M in Busem white taken)",
+   "why": "Ran 905; ČSAD ČB's Jindřichův Hradec depot (brand Busem) is not in the register read, so its type is not known. The pak's ČSAD ČB Busem bus (Crossway LINE 10,8M, white) is taken."
+  },
+  "12104": {
+   "type": "Iveco Crossway LINE 10,8M",
+   "paint": "bílá, busem",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "depot": "Jindřichův Hradec",
+   "full": "type not known: a Jindřichův Hradec (Busem) bus (Crossway LINE 10,8M in Busem white taken)",
+   "why": "Ran 905; ČSAD ČB's Jindřichův Hradec depot (brand Busem) is not in the register read, so its type is not known. The pak's ČSAD ČB Busem bus (Crossway LINE 10,8M, white) is taken."
+  },
+  "12112": {
+   "type": "Iveco Crossway LINE 10,8M",
+   "paint": "bílá, busem",
+   "operator": "ČSAD AUTOBUSY České Budějovice",
+   "depot": "Jindřichův Hradec",
+   "full": "type not known: a Jindřichův Hradec (Busem) bus (Crossway LINE 10,8M in Busem white taken)",
+   "why": "Ran 905; ČSAD ČB's Jindřichův Hradec depot (brand Busem) is not in the register read, so its type is not known. The pak's ČSAD ČB Busem bus (Crossway LINE 10,8M, white) is taken."
+  }
+ },
+ "vdv_types_why": "Buses the VDV live map shows without a plate, typed by deduction (authoring/set_buses.py); the reason is on each bus. config.vdv_numbers {VDV number: plate} wins once a plate is known."
 }

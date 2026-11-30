@@ -33,8 +33,14 @@ fleet = {}
 for key in live.get('plates', {}):
     pl = f2p.get(key) or (key if key in byplate else None)
     if pl and pl in byplate: fleet[key] = entry(key, byplate[pl], vdv=key if key != pl else None); continue
+    vt = C.get('vdv_types', {}).get(key)
+    if vt:
+        # a bus the map gives no plate for, typed by deduction (config.vdv_types, authoring/set_buses.py): the reason is its note
+        fleet[key] = dict(num=key, plate=key, reg_plate='', vdv=key, type=vt['type'], cat=vt['type'], full=vt['full'], len=length(vt['type']),
+                          year='', paint=vt['paint'], note=vt['why'], state='zar', depot=vt.get('depot', ''), operator=vt.get('operator', ''), car_id='')
+        continue
     fleet[key] = dict(num=key, plate=key, reg_plate='', vdv=key, type='?', cat='?', full='type not known (the live map gives no plate for this bus)',
                       len='?', year='', paint='', note='VDV vehicle number; the register (seznam-autobusu) lists plates only', state='zar',
                       depot='', operator='', car_id='')
 json.dump(fleet, open(os.path.join(ROOT, 'data', 'derived', 'fleet.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('fleet', len(fleet), 'buses seen;', sum(1 for v in fleet.values() if v['type'] != '?'), 'with their register entry')
+print('fleet', len(fleet), 'buses seen;', sum(1 for v in fleet.values() if v['reg_plate']), 'with their register entry,', sum(1 for k in fleet if k in C.get('vdv_types', {})), 'typed by deduction')

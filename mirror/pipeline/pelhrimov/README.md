@@ -78,16 +78,24 @@ Owner: "research Pelhřimov autobusové nádraží - what is the platform layout
   back, 90 min); Počátky only on Sundays. IDOS Monday board: 5:55 and 13:05 from stand 16.
 - One bus, every 480 at the afternoon pair (13:05 / 16:10 exact; the morning pair 50 and 5 min off). The live map shows 3-4717 on
   all four trips on 24 Nov. No stand in the bus station plan (stand 16 was left out on 29 Nov).
-- Built with steps 02–06 only. A full `scripts/run.py` also runs `01_live.py`, which reads the 24 Nov poll for the first time and
-  names 46 of 47 buses on every card; versions 1–5 name none (`data/raw/2026-11-24/live_compact.json` is kept with empty plates).
-  That is the next version, with its own vehicle change list.
+- Version 5 was built with steps 02–06 only, so it named no buses; version 7 reads the poll in (see Vehicles).
 
 ## Vehicles
 
-Version 1 (23 Nov) has no buses: the VDV map keeps no history and the evening of 23 Nov is not the peak. The poller runs all of
-Tue 24 Nov (05:00–20:00 every minute); version 2 names the bus on every line. Open question for v2: whether the ICOM town buses
-ever show a plate on the map; if not, they are named by VDV number with the type unknown (`config.vdv_numbers` can map a VDV
-number to its plate once known).
+The poller ran all of Tue 24 Nov (05:00–20:00 every minute), but versions 1–6 named no buses: the sheet had only ever been
+rebuilt without `01_live.py`, so `live_compact.json` was empty (the version notes that promised buses were wrong). Version 7
+(30 Nov 2026, the owner, who had built none of the buses yet) reads the poll in: 46 of 47 Simutrans buses are real buses seen on
+their line.
+
+- The map names a bus by its VDV number; 60 of 91 were paired with a plate and so with the register. The ICOM buses never show a
+  plate, and some ČSAD ones did not that day. `authoring/set_buses.py` types those 31 (`config.vdv_types`, read by `01c_fleet.py`),
+  with the reason on each card: the four MHD buses as the Novociti Life (ICOM has exactly four, all of that type); the 350410
+  coaches as the ICOM Setra S 415 LE business; ČSAD ČB VDV numbers as the Crossway LE LINE 12M (the whole Pelhřimov and Humpolec
+  register is Crossway LE LINE in VDV paint; 64-18121 is 12M by its number series, the others' length is not known); the 905 buses
+  from the Jindřichův Hradec depot (Busem, not in the register read) as the pak's ČSAD ČB Busem Crossway LINE 10,8M. The four
+  choices are in "To check". `config.vdv_numbers` {VDV number: plate} wins once a plate is known.
+- Line 4 has no bus: the real 3-4500 runs its 14:31 run between trips of 3 via nádraží, and ICOM has four MHD buses for five
+  Simutrans lines. In the game it needs a fifth Novociti Life.
 
 ## How to update
 

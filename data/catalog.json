@@ -4289,7 +4289,7 @@
    ],
    "region": "Pelhřimov · Pelhřimovsko · Vysočina",
    "kind": "fleet",
-   "summary": "Pelhřimov town lines 1–4 (ICOM transport) and every VDV regional line serving Pelhřimov (ČSAD AUTOBUSY ČB: 250, 259, 280, 281, 290, 300, 301, 302, 305, 320, 321, 324, 325, 326, 905, 925) and ICOM's long-distance line 350410 Pelhřimov – Praha, on the small-town / regional method; the buses of the Tue 24 Nov live-map poll are not read in yet.",
+   "summary": "Pelhřimov town lines 1–4 (ICOM transport) and every VDV regional line serving Pelhřimov (ČSAD AUTOBUSY ČB: 250, 259, 280, 281, 290, 300, 301, 302, 305, 320, 321, 324, 325, 326, 905, 925) and ICOM's long-distance line 350410 Pelhřimov – Praha, on the small-town / regional method; buses from the VDV live map of Tue 24 Nov (version 7).",
    "pipeline": "pipeline/pelhrimov",
    "build": "python -X utf8 scripts/run.py (sheet-local 01_live, 01c_fleet, 06_render; the ODIS regional 02/03/05/04 with --base pelhrimov)",
    "fetch": "Detached poller on the vehicle day: Start-Process python -ArgumentList '-X','utf8','01_live_poll.py','<end>' -WorkingDirectory <scripts> -WindowStyle Hidden (with keep_awake.py); JDF: curl https://portal.cisjr.cz/pub/jdf/JDF.zip into data/raw/jdf/<date>/",
@@ -4324,7 +4324,7 @@
      "note": "Stand (stanoviště) of every departure, Mon 30 Nov, Sat 5 Dec, Sun 6 Dec 2026, read on 29 Nov; the JDF export has none"
     }
    ],
-   "vehicleDay": "Tue 24 Nov 2026 (VDV live map, polled 05:00–20:00; buses in version 2)",
+   "vehicleDay": "Tue 24 Nov 2026 (VDV live map, polled 05:00–20:00; buses read in from version 7)",
    "networkDate": "24 Nov 2026 (regular timetable; MHD 3/4 diversion to 30 Nov not modelled)",
    "updateRecipe": [
     "Start the detached poller (01_live_poll.py + keep_awake.py) on a weekday before the morning.",
@@ -4332,7 +4332,7 @@
     "python -X utf8 scripts/run.py; check To check and the audits (step4_regional.py pelhrimov; AUDIT_SHEETS=pelhrimov for branch/path/passing checks).",
     "pnpm sync in the repo, commit and push (the site is where it is published); send new pak needs to the art session (simutrans-122-0-c1)."
    ],
-   "notes": "MHD: line 1 is one bus's real circuit every 120; line 3's loop directions are their own lines; 2 every 240, 4 a shift circuit every 480. VDV: 300 split at Pelhřimov; 925 as three Ex4 lines meeting at Počátky; 280/281 destination variants; small lines for places only they serve (259 Mysletín, 321 Jankov, 302, 905 Nová Včelnice). ICOM 350410 (v5, owner's request): own area, one bus every 480 at the afternoon pair 13:05 / 16:10, no stand in the station plan; coach Setra S 415 LE business in ICOM white-blue (v6, pak VZ-VDV-bus). Need 47. Coverage 333 of 334 (one roadside exception). The 24 Nov poll is kept out (live_compact.json empty; v1–v5 name no buses): scripts/run.py would read it in. Bus station (29 Nov): stand of every Simutrans line and the game build with the fork's stand bays (engine e68afcf, pak VZ-BusStations-road): 2 lanes × 7 tiles + building, bays by approach side, waiting bays for the shared stands 4, 2, 9, 10; harness 49 of 50 departures on time.",
+   "notes": "MHD: line 1 is one bus's real circuit every 120; line 3's loop directions are their own lines; 2 every 240, 4 a shift circuit every 480. VDV: 300 split at Pelhřimov; 925 as three Ex4 lines meeting at Počátky; 280/281 destination variants; small lines for places only they serve (259 Mysletín, 321 Jankov, 302, 905 Nová Včelnice). ICOM 350410 (v5, owner's request): own area, one bus every 480 at the afternoon pair 13:05 / 16:10, no stand in the station plan; coach Setra S 415 LE business in ICOM white-blue (v6, pak VZ-VDV-bus). Need 47. Coverage 333 of 334 (one roadside exception). Buses (v7): the 24 Nov poll read in for the first time (v1–v6 named none), 46 of 47 seen; buses without a plate typed by deduction (authoring/set_buses.py, reasons on the cards, four owner checks); line 4 needs a fifth Novociti. Bus station (29 Nov): stand of every Simutrans line and the game build with the fork's stand bays (engine e68afcf, pak VZ-BusStations-road): 2 lanes × 7 tiles + building, bays by approach side, waiting bays for the shared stands 4, 2, 9, 10; harness 49 of 50 departures on time.",
    "dependsOn": [
     "pipeline/odis-regional-hko",
     "pipeline/ostrava",
@@ -4383,6 +4383,11 @@
      "at": "2026-11-30T03:00:00+01:00",
      "version": 6,
      "note": "350410: its coach, Setra S 415 LE business in ICOM white-blue (new pak object in VZ-VDV-bus, pakset 1d5a6a6)."
+    },
+    {
+     "at": "2026-11-30T03:35:00+01:00",
+     "version": 7,
+     "note": "Buses: every Simutrans line has the bus seen on it on the VDV live map on Tue 24 Nov (46 of 47); line 4 needs a fifth Novociti."
     }
    ]
   }
