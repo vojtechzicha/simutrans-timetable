@@ -4332,7 +4332,7 @@
     "python -X utf8 scripts/run.py; check To check and the audits (step4_regional.py pelhrimov; AUDIT_SHEETS=pelhrimov for branch/path/passing checks).",
     "pnpm sync in the repo, commit and push (the site is where it is published); send new pak needs to the art session (simutrans-122-0-c1)."
    ],
-   "notes": "MHD: line 1 is one bus's real circuit every 120; line 3's loop directions are their own lines; 2 every 240, 4 a shift circuit every 480. VDV: 300 split at Pelhřimov; 925 as three Ex4 lines meeting at Počátky; 280/281 destination variants; small lines for places only they serve (259 Mysletín, 321 Jankov, 302, 905 Nová Včelnice). ICOM 350410 (v5, owner's request): own area, one bus every 480 at the afternoon pair 13:05 / 16:10, no stand in the station plan. Need 47. Coverage 333 of 334 (one roadside exception). The 24 Nov poll is kept out (live_compact.json empty; v1–v5 name no buses): scripts/run.py would read it in. Bus station (29 Nov): stand of every Simutrans line and the game build with the fork's stand bays (engine e68afcf, pak VZ-BusStations-road): 2 lanes × 7 tiles + building, bays by approach side, waiting bays for the shared stands 4, 2, 9, 10; harness 49 of 50 departures on time.",
+   "notes": "MHD: line 1 is one bus's real circuit every 120; line 3's loop directions are their own lines; 2 every 240, 4 a shift circuit every 480. VDV: 300 split at Pelhřimov; 925 as three Ex4 lines meeting at Počátky; 280/281 destination variants; small lines for places only they serve (259 Mysletín, 321 Jankov, 302, 905 Nová Včelnice). ICOM 350410 (v5, owner's request): own area, one bus every 480 at the afternoon pair 13:05 / 16:10, no stand in the station plan; coach Setra S 415 LE business in ICOM white-blue (v6, pak VZ-VDV-bus). Need 47. Coverage 333 of 334 (one roadside exception). The 24 Nov poll is kept out (live_compact.json empty; v1–v5 name no buses): scripts/run.py would read it in. Bus station (29 Nov): stand of every Simutrans line and the game build with the fork's stand bays (engine e68afcf, pak VZ-BusStations-road): 2 lanes × 7 tiles + building, bays by approach side, waiting bays for the shared stands 4, 2, 9, 10; harness 49 of 50 departures on time.",
    "dependsOn": [
     "pipeline/odis-regional-hko",
     "pipeline/ostrava",
@@ -4378,6 +4378,11 @@
      "at": "2026-11-30T02:30:00+01:00",
      "version": 5,
      "note": "ICOM's long-distance line 350410 Pelhřimov – Praha, Roztyly added (one bus, every 480)."
+    },
+    {
+     "at": "2026-11-30T03:00:00+01:00",
+     "version": 6,
+     "note": "350410: its coach, Setra S 415 LE business in ICOM white-blue (new pak object in VZ-VDV-bus, pakset 1d5a6a6)."
     }
    ]
   }

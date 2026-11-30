@@ -36,6 +36,8 @@ if LIC in R:
             "Pelhřimov 8:15 and 16:10, 90 min, one bus doing both round trips (on the VDV live map 3-4717 ran all four on Tue 24 Nov, 5:31–18:04). "
             "Every 480 at the afternoon pair (13:05 out, 16:10 back, both exact); the morning pair is 50 and 5 min off its repeat (5:05 / 8:10). "
             "Stops as the trips run: hotel REKREA and Pražská in Pelhřimov, Humpolec Poliklinika and bus station, Loket u Čechtic motorest. "
-            "Real stand 16 at the Pelhřimov bus station, which has no stand in the game plan."))
+            "Real stand 16 at the Pelhřimov bus station, which has no stand in the game plan. Bus: Setra S 415 LE business in ICOM white-blue "
+            "(32 of ICOM's Pelhřimov coaches are this type; the live map gives 3-4717 no plate), pak object "
+            "VZ-VDV-Setra_S_415_LE_business-icom-Setra_S_415_LE_business (VZ-VDV-bus, shown as ICOM, bílo-modrá)."))
 json.dump(c, open(P, 'w', encoding='utf-8', newline='\r\n'), ensure_ascii=False, indent=1)   # config.json is CRLF (written on Windows)
 print('350410 area written;', 'line set' if LIC in R else 'not read yet: run 02_timetable and 03_read, then this again')

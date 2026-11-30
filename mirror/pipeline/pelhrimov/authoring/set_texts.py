@@ -6,12 +6,15 @@ c = json.load(open(P, encoding='utf-8'))
 c['pak'] = dict(repo='C:/Users/vojte/Developer/simutrans-custom-czech-pak128', package='VZ-VDV-bus', packages=['VZ-VDV-bus', 'VZ-MHDPelhrimov-bus'],
   why=('VDV regional buses (white with the green VDV chevrons) take VZ-VDV-bus, which has the Crossway LE LINE 10,8M and 14,5M; the ICOM town buses take the town '
        'package VZ-MHDPelhrimov-bus. The Crossway LE LINE 12M in VDV paint and the Isuzu Novociti Life in ICOM blue with a white fade were drawn for this sheet '
-       'by the art session (simutrans-122-0-c1, pakset main 03e77e8, 23 Nov 2026) from photos of 7J0 8266; any further type goes there.'),
+       'by the art session (simutrans-122-0-c1, pakset main 03e77e8, 23 Nov 2026) from photos of 7J0 8266; any further type goes there. ICOM\'s '
+       'coaches (Setra S 415 LE business, white-blue; 350410) are in VZ-VDV-bus, the region pak: drawn by the pak session simutrans-custom-czech-pak128-2c '
+       'from photos of 7J0 8185, pakset main 1d5a6a6, 30 Nov 2026.'),
   types={}, paints=[], special={}, rules=[
    ['*', 'Crossway LE LINE 10,8M', 'VDV', 'VZ-VDV-Crossway_LE_Line_10_8M-vdv-Crossway_LE_Line_10_8M'],
    ['*', 'Crossway LE LINE 14,5M', 'VDV', 'VZ-VDV-Crossway_LE_Line_14_5M-vdv-Crossway_LE_Line_14_5M'],
    ['*', 'Crossway LE LINE 12M', 'VDV', 'VZ-VDV-Crossway_LE_Line_12M-vdv-Crossway_LE_Line_12M'],
-   ['*', 'NOVO Citi Life', 'modrá s bílým', 'VZ-MHDPelhrimov-NovoCiti_Life-icommodra-NovoCiti_Life']])
+   ['*', 'NOVO Citi Life', 'modrá s bílým', 'VZ-MHDPelhrimov-NovoCiti_Life-icommodra-NovoCiti_Life'],
+   ['*', 'Setra S 415 LE business', 'ICOM', 'VZ-VDV-Setra_S_415_LE_business-icom-Setra_S_415_LE_business']])
 c['lines']['1']['note'] = (
  "Pelhřimov's main town line: the silo (industrial zone, west) – bus station – Táborská / Starý Pelhřimov (housing, east), 42 trips, most of them at the shift "
  "changes (5:00–7:30, 14:00–14:45), run through the afternoon by one bus in a fixed sequence: silo 14:40 → Táborská, Táborská 15:30 → silo, silo 15:45 → Starý "
