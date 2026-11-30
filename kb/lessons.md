@@ -454,3 +454,10 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   waiting at their stand fixed it. Then the approach sides: real buses come from two sides and a bay takes one direction —
   found by checking where the stops before and after the station are, which the synthetic test (all buses from the south)
   could not show. "C - but why can't they pass" (a standing bus should just be driven round) → the pull-out change (e68afcf): 49 of 50 on time.
+
+## 30 Nov — Pelhřimov 350410
+- **30 Nov:** 350410 was added to the Pelhřimov sheet (v5) after the owner said to skip giving it a stand in the station plan.
+  It is the ICOM long-distance line to Praha, Roztyly: one bus every 480. The full `run.py` also ran `01_live.py`, which read the
+  24 Nov poll for the first time and put 46 buses on every card. Versions 1–4 never had them, even though the catalog said they did.
+  That was rolled back to keep v5 to the one line. Before publishing a rebuild, diff it against the published page: a pipeline
+  step that never ran before can change every card, and that change needs its own version and vehicle change list.

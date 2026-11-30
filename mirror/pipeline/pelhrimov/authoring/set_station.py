@@ -48,7 +48,7 @@ c['bus_station'] = dict(
                  package='VZ-BusStations-road'),
     engine='fork e68afcf or later (stand bays, waiting bays, pull-out past a standing bus)',
     real_stands_source='IDOS departure boards, Mon 30 Nov, Sat 5 Dec and Sun 6 Dec 2026',
-    unused={'15': 'PID 401 (Praha), on the PID Benešovsko sheet', '16': 'long-distance ICOM 350410 and Trado-Bus 760999 (no bay; not on this sheet)',
+    unused={'15': 'PID 401 (Praha), on the PID Benešovsko sheet', '16': 'long-distance ICOM 350410 (on this sheet since v5, no stand in the plan) and Trado-Bus 760999 (not on this sheet)',
             '13': 'no departures'},
 )
 json.dump(c, open(P, 'w', encoding='utf-8', newline='\r\n'), ensure_ascii=False, indent=1)   # config.json is CRLF (written on Windows)

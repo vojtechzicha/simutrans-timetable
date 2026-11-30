@@ -13,8 +13,11 @@ schedule method (`../bus-schedule-method.md`, v4).
   357xxx and Pelhřimovsko 358xxx) with a stop in Pelhřimov, plus its Jindřichův Hradec line 340905 (Jihočeský licence, numbered
   905 here): 250, 259, 280, 281, 290, 300, 301, 302, 305, 320, 321, 324, 325, 326, 905, 925. Read into one area `vdv` through
   `config.jdf.extra_lics` (the area's own prefix matches nothing), so the other 357/358 lines (Pacov, Kamenice, Počátky locals)
-  stay out. Not here: 358401 (PID 401, on the PID Benešovsko sheet) and the long-distance lines to Praha 350410 and 350804.
-- Line designs: `authoring/set_vdv_lines.py` (VDV) and `config.json` (MHD); texts and pak rules: `authoring/set_texts.py`.
+  stay out. Not here: 358401 (PID 401, on the PID Benešovsko sheet) and the other long-distance line to Praha, 350804.
+- **ICOM 350410** (Počátky – Pelhřimov – Praha, Roztyly; from version 5, owner's request 30 Nov 2026): its own area `icom`, read
+  through `config.jdf.extra_lics` and numbered 350410 (`config.jdf.line_numbers`). Designed in `authoring/set_longdistance.py`.
+- Line designs: `authoring/set_vdv_lines.py` (VDV), `authoring/set_longdistance.py` (350410) and `config.json` (MHD); texts and pak
+  rules: `authoring/set_texts.py` (run it before `set_longdistance.py`).
 
 ## Sources
 
@@ -68,6 +71,16 @@ Owner: "research Pelhřimov autobusové nádraží - what is the platform layout
 - Shared stands 4, 2, 9 and 10 wait first in a lane B waiting bay (Hold ending 10 min before departure); every other line waits at its own stand. No V. Town lines 1–4 pass both ways: the other way they take the free bay on the other kerb of their tile or load in the lane.
 - Checked in the engine session's harness with the real lines, sides and minutes (variant K): 49 of 50 departures 13:00–16:00 within 1 min, 0 wrong bays.
 - `authoring/set_station.py` writes `config.json → bus_station`; `06_render.py` puts the stand on each card and the station section on the page. The renderer now writes the page and pak_request.md with CRLF and falls back to the Mac pak checkout, so a Mac rebuild changes nothing else.
+
+## 350410 (30 Nov 2026, version 5)
+
+- JDF version of 1 Jul 2026: on workdays four trips, all from and to Pelhřimov (5:55 and 13:05 to Praha, Roztyly; 8:15 and 16:10
+  back, 90 min); Počátky only on Sundays. IDOS Monday board: 5:55 and 13:05 from stand 16.
+- One bus, every 480 at the afternoon pair (13:05 / 16:10 exact; the morning pair 50 and 5 min off). The live map shows 3-4717 on
+  all four trips on 24 Nov. No stand in the bus station plan (stand 16 was left out on 29 Nov).
+- Built with steps 02–06 only. A full `scripts/run.py` also runs `01_live.py`, which reads the 24 Nov poll for the first time and
+  names 46 of 47 buses on every card; versions 1–5 name none (`data/raw/2026-11-24/live_compact.json` is kept with empty plates).
+  That is the next version, with its own vehicle change list.
 
 ## Vehicles
 

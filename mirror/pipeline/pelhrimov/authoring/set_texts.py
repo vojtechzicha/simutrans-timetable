@@ -59,23 +59,25 @@ c['network_state'] = [
  ['in', 'VDV 250, timetable valid 28 Sep – 12 Dec 2026', 'The version of 28 Sep 2026 (CIS JŘ export of 23 Nov).'],
  ['out', 'Timetable change 13 Dec 2026', 'The export holds no versions from 13 Dec yet (every version here ends on 12 Dec); refresh the sheet when the JR2027 timetables are published.']]
 c['texts'] = dict(
- eyebrow='MHD Pelhřimov · VDV lines from Pelhřimov · vypravenost',
- lede_who=('The town buses of Pelhřimov (MHD lines 1–4, ICOM transport) and every VDV regional line serving Pelhřimov (ČSAD AUTOBUSY České Budějovice: '
-           '250, 259, 280, 281, 290, 300, 301, 302, 305, 320, 321, 324, 325, 326, 905, 925)'),
+ eyebrow='MHD Pelhřimov · VDV lines from Pelhřimov · ICOM 350410 · vypravenost',
+ lede_who=('The town buses of Pelhřimov (MHD lines 1–4, ICOM transport), every VDV regional line serving Pelhřimov (ČSAD AUTOBUSY České Budějovice: '
+           '250, 259, 280, 281, 290, 300, 301, 302, 305, 320, 321, 324, 325, 326, 905, 925) and ICOM\'s long-distance line 350410 to Praha'),
  lede_buses='Buses are the ones seen on each line on the VDV live map on Tuesday 24 Nov 2026.',
  swap_places='the Pelhřimov bus station, Počátky and Humpolec',
- scope=('MHD Pelhřimov licences 355001–355004 (ICOM transport a.s., provozovna Pelhřimov) and every regional licence of ČSAD AUTOBUSY České Budějovice with a '
-        'stop in Pelhřimov (VDV areas Humpolecko 357xxx and Pelhřimovsko 358xxx, and the Jindřichův Hradec line 340905, numbered 905 here). Not here: 401 '
-        '(358401, a PID line, on the PID Benešovsko sheet) and the long-distance lines to Praha (350410, 350804; 4 trips a day each), which are not regional'),
+ scope=('MHD Pelhřimov licences 355001–355004 (ICOM transport a.s., provozovna Pelhřimov), every regional licence of ČSAD AUTOBUSY České Budějovice with a '
+        'stop in Pelhřimov (VDV areas Humpolecko 357xxx and Pelhřimovsko 358xxx, and the Jindřichův Hradec line 340905, numbered 905 here) and ICOM\'s '
+        'long-distance licence 350410 Počátky – Pelhřimov – Praha (owner, 30 Nov 2026: "add to the sheet"), under its full number. Not here: 401 (358401, a PID '
+        'line, on the PID Benešovsko sheet) and the other long-distance line to Praha, 350804 (Kamenice – Praha)'),
  buses=("The VDV live map (mapavdv.kr-vysocina.cz, Kraj Vysočina) polled every minute on Tuesday 24 Nov 2026 gives every bus's licence and trip number (the JDF "
         "trip) and its VDV vehicle number; the ČSAD buses also show their number plate, which joins them to the seznam-autobusu.cz register (read on 23 Nov 2026 in "
         "the owner's browser). The register lists no fleet numbers for ICOM or ČSAD, so a bus is named by its VDV vehicle number with its plate; a town bus the map "
         "shows without a plate keeps its VDV number and its type stays unknown. A bus fills one Simutrans line it ran in that line's window, by matching."),
- depots=('ICOM transport, provozovna Pelhřimov (the town buses; its four Isuzu Novociti Life run MHD Pelhřimov) and ČSAD AUTOBUSY České Budějovice, provozovny '
-         'Oblast Pelhřimovsko and Oblast Humpolecko (the VDV lines; the register files their buses at Pelhřimov and Humpolec).'),
+ depots=('ICOM transport, provozovna Pelhřimov (the town buses, its four Isuzu Novociti Life on MHD Pelhřimov, and the long-distance line 350410) and ČSAD '
+         'AUTOBUSY České Budějovice, provozovny Oblast Pelhřimovsko and Oblast Humpolecko (the VDV lines; the register files their buses at Pelhřimov and Humpolec).'),
  search_example='64-10021',
- status_html=('<p class="sub"><b>Version 3, 23 Nov 2026: MHD 2 and 4 and every VDV line from Pelhřimov added; the buses come in version 4.</b> The VDV live map keeps no '
-              'history, so it is polled all day on Tuesday 24 Nov; version 4 names the real bus on every Simutrans line. The lines, typed values and bus counts '
-              'here stand unless that day shows buses pairing lines in a way the timetable hides.</p>'))
+ status_html=('<p class="sub"><b>Version 5, 30 Nov 2026: ICOM\'s long-distance line 350410 Pelhřimov – Praha, Roztyly added (one bus, every 480).</b> '
+              'Version 4 (29 Nov) gave every line its stand at the bus station; version 3 (23 Nov) added MHD 2 and 4 and every VDV line from Pelhřimov. '
+              'No real buses are named yet: the poll of Tue 24 Nov is not read into the sheet (data/raw/2026-11-24/live_compact.json is kept empty), so '
+              'the lines, typed values and bus counts come from the timetable.</p>'))
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('config texts written')
