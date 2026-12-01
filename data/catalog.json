@@ -2634,7 +2634,7 @@
    ],
    "region": "Rail — Prague region",
    "kind": "rail-design",
-   "summary": "S7, Liteňka, S6/S65, R16, S70, Příbram line, R26, S20, Ex6; cut at Rokycany / Blatná / Čimelice; 35 vehicles.",
+   "summary": "S7, Liteňka, S6/S65, R16, S70, Příbram line, R26, S20, Ex6; S65 on its 1–12 Dec 2026 works timetable from Praha-Smíchov; cut at Rokycany / Blatná / Čimelice; 35 vehicles.",
    "pipeline": "pipeline/local-rail",
    "build": "python pipeline/local-rail/build_beroun.py",
    "fetch": "python pipeline/md-cr/scripts/run.py --fetch (downloads JR<year>.zip; local-rail has no own fetch); vagonweb.py for compositions",
@@ -2657,13 +2657,19 @@
      "note": "Works PDFs (e.g. cz-k120-2026vyluka03) checked by hand, encoded in load()"
     },
     {
+     "name": "ČD works timetable 122, 1–12 Dec 2026",
+     "url": "https://www.cd.cz/jizdni-rad/tratove-jizdni-rady/files/cz-k122-2026vyluka06.pdf",
+     "role": "timetable",
+     "note": "S65 Praha-Smíchov – Rudná: Smíchov :00 / :55; linked from the PID notice pid.cz/zmena/praha-smichov-236667-9 (1 Dec 03:00 – 12 Dec 23:59)"
+    },
+    {
      "name": "PID GTFS",
      "url": "https://data.pid.cz/PID_GTFS.zip",
      "role": "timetable",
      "note": "S6/S65 workday trains checked against the 29 Sep GTFS (Wed 7 Oct)"
     }
    ],
-   "networkDate": "Workdays Mon–Fri 5–9 Oct 2026 (JR2026)",
+   "networkDate": "Workdays Mon–Fri 5–9 Oct 2026 (JR2026); S65 works timetable 1–12 Dec 2026",
    "updateRecipe": [
     "README has no per-sheet update recipe.",
     "Refresh the shared data: python pipeline/md-cr/scripts/run.py --fetch (JR<year>.zip → md-cr/data/derived/trains.json).",
@@ -2672,7 +2678,7 @@
     "The build stops on any inventory stretch neither modelled nor LISTED; fix LINES/LISTED.",
     "pnpm sync in the repo, commit and push (the site is where it is published)."
    ],
-   "notes": "ARCHIVED but updated 15 Oct. Lines cut at game track ends Rokycany, Blatná, Čimelice. S6_WORKS flag: combined S6 from Smíchov plus temporary Zlíchov copy; S65 cut at Zličín until 30 Nov; one_at_a_time() track checks; Ex6 to Rokycany. 35 vehicles.",
+   "notes": "ARCHIVED but updated 15 Oct and 1 Dec. Lines cut at game track ends Rokycany, Blatná, Čimelice. S6_WORKS flag: combined S6 from Smíchov plus temporary Zlíchov copy; S65 was cut at Zličín until 30 Nov, and from 1 to 12 Dec runs Praha-Smíchov – Rudná on the ČD works timetable cz-k122-2026vyluka06 (Smíchov out :00, in :55, 5-min turn, 2 vehicles; load() checks every Smíchov minute against the PDF). From 13 Dec JR2027: refresh. one_at_a_time() checks Zlíchov; Ex6 to Rokycany. 35 vehicles.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -2682,6 +2688,13 @@
    "sync": "Rebuilt from stored raw data by pipeline/local-rail in the working folder (shares code with pipeline/md-cr); copied here by pnpm sync, committed and pushed (the site is where it is published).",
    "kbNotes": [
     "beroun-plzen-pribram-trains"
+   ],
+   "publishes": [
+    {
+     "at": "2026-12-01T18:56:28.000Z",
+     "version": 13,
+     "note": "S65 on the 1–12 Dec works timetable from Praha-Smíchov (out :00, in :55), 2 vehicles"
+    }
    ]
   },
   {

@@ -17,8 +17,13 @@ branches (10-min turns at Zlíchov, as the real units: 847 006 + 847 018 ran Os 
 the build checks that Praha-Zlíchov and the track from Praha-Hlubočepy hold one train at a time (`one_at_a_time`).
 Final S6 (user, 15 Oct 2026: "prepare the final S6 after exclusion but with the combined line"): S6_WORKS = False.
 S6 runs from Praha-Smíchov again (from 19 Oct 2026, 21:00) as the same combined line, turning in 5 min at Smíchov
-(in :11 → out :16, in :41 → out :46) instead of 35 min on two lines; 4 vehicles. S65 stays at Praha-Zličín until
+(in :11 → out :16, in :41 → out :46) instead of 35 min on two lines; 4 vehicles. S65 stayed at Praha-Zličín until
 30 Nov. S6_WORKS = True rebuilds the Zlíchov version.
+S65 1 – 12 Dec 2026 (user, 1 Dec 2026: "there is a special timetable for Dec1 - Dec13"): ČD works timetable
+cz-k122-2026vyluka06 / PID notice "Praha-Smíchov" (1 Dec 03:00 – 12 Dec 23:59). The trains run to Praha-Smíchov again,
+Smíchov – Žvahov in 5 min instead of 18 – 19 (out :00, in :55), every other minute annual. `load()` sets the Smíchov
+minute of every line-122 train to Žvahov ∓ 5 and checks it against S65_DEC_SMICHOV (the PDF). 5-min turn at Smíchov,
+2 vehicles. From 13 Dec JR2027 applies (refresh then).
 Both S6 on one page (user, 15 Oct 2026: "why isn't there big table for S6 befor the end of works?"): with
 S6_WORKS = False the Zlíchov version is a second, 'temporary' line (s6z) on copies of the S6 trains that start and end
 at Praha-Zlíchov (keys "<train> Zlíchov", only in by_num, so the inventory sees the real trains once). It uses the
@@ -48,11 +53,24 @@ RCOPIES = []  # Ex6 trains cut at Rokycany, which they pass without stopping: (k
 _cache = []
 ZTAG = ' Zlíchov'
 ZCOPIES = []  # the workday S6 trains as they run from Praha-Zlíchov (S6_WORKS = False: for the s6z line)
+ZV = 'Praha-Žvahov'
+# S65 1 – 12 Dec 2026 (ČD works timetable cz-k122-2026vyluka06, PID "Praha-Smíchov" notice): the Praha-Smíchov minute of
+# every train in the PDF; load() sets it to Žvahov ∓ 5 min and checks it against this table
+S65_DEC_SMICHOV = {
+    '25900': '5:24', '25902': '6:00', '25904': '7:00', '25906': '8:00', '25908': '9:00', '25910': '10:00',
+    '25912': '12:00', '25914': '13:00', '25916': '14:00', '25918': '15:00', '25920': '16:00', '25922': '17:00',
+    '25924': '18:00', '25926': '19:00', '25928': '20:00', '25930': '21:00', '25932': '22:00',
+    '25901': '6:19', '25935': '6:37', '25903': '7:29', '25905': '7:55', '19733': '8:18', '25907': '8:55',
+    '25909': '9:55', '25911': '10:55', '25913': '12:55', '25915': '13:55', '25917': '14:55', '25919': '15:55',
+    '25921': '16:55', '25923': '17:55', '25925': '18:55', '25927': '19:55', '25929': '20:55', '25931': '21:55',
+    '25933': '22:55',
+}
 
 
 def load():
     """the real data, adjusted for the Praha-Smíchov works: with S6_WORKS, S6 (1006) starts and ends at Praha-Zlíchov
-    at its CIS passing minute there (the works timetable's minutes); S65 (1065) is cut at Praha-Zličín"""
+    at its CIS passing minute there (the works timetable's minutes); the line-122 trains (S65) start and end at
+    Praha-Smíchov at the 1 – 12 Dec 2026 works minutes (until 30 Nov they were cut at Praha-Zličín)"""
     if _cache:
         return _cache[0]
     by_num, wd = _load()
@@ -74,10 +92,16 @@ def load():
                     by_num[r['num'] + ZTAG] = c
                     if r['all5']:
                         ZCOPIES.append((r['num'] + ZTAG, c))
-        elif r['svc'] == '1065' and ZC in names:
-            j = names.index(ZC)
-            r['stops'] = [dict(s_) for s_ in (r['stops'][j:] if first else r['stops'][:j + 1])]
-            r['stops'][0 if first else -1]['arr' if first else 'dep'] = None
+        elif ZV in names and abs(names.index(ZV) - names.index(SM)) == 1:  # line 122 (S65, and S54 19733 from Noutonice)
+            # 1 – 12 Dec 2026 works timetable: Smíchov – Žvahov in 5 min instead of 18 – 19, every other minute annual
+            k, zv = (0, r['stops'][1]) if first else (-1, r['stops'][-2])
+            r['stops'][k] = dict(r['stops'][k])
+            if first:
+                r['stops'][k]['dep'] = float(int(zv['arr']) - 5)
+            else:
+                r['stops'][k]['arr'] = float(int(zv['dep']) + 5)
+            want = S65_DEC_SMICHOV.get(r['num'])
+            assert want is None or base.hm(r['stops'][k]['dep' if first else 'arr']) == want, (r['num'], want)
     for r in {id(r): r for r in list(by_num.values()) + wd}.values():
         names = [s_['name'] for s_ in r['stops']]
         rok = next((l for l in r['raw'] if l['name'] == 'Rokycany'), None)
@@ -133,7 +157,7 @@ def one_at_a_time(lines, station, before=None):
 LOCAL = {'1007', '1006', '1065', '1076', '1070', '3202', '1060', '3160', '3166'}
 IMP = 'important station'
 A_S7 = 'S7 Praha – Beroun and Liteňka'
-A_SM = f'{S6_END} and Praha-Zličín – Rudná – Beroun'
+A_SM = f'{S6_END} – Praha-Zličín / Rudná – Beroun'
 A_PL = 'Beroun – Rokycany'
 A_PB = 'Příbram line'
 A_KH = 'Kolín – Čáslav – Havlíčkův Brod'
@@ -171,7 +195,7 @@ LINES = [
             'Vehicles: 814 RegioNova (vagonweb 2026).',
         ],
     },
-    # --- Praha-Zlíchov / Praha-Zličín – Rudná – Beroun (Praha-Smíchov works, user 15 Oct 2026) --------------------
+    # --- Praha-Smíchov – Rudná / Beroun (Praha-Smíchov works, user 15 Oct 2026; S65 1 – 12 Dec, user 1 Dec 2026) ----
     {
         # one line for both branches: the stub at Praha-Zlíchov holds one train, and the real units alternate
         'id': 's6', 'name': 'S6', 'area': A_SM, 'svc': '1006', 'every': 60,
@@ -213,12 +237,17 @@ LINES = [
 ]) + [
     {
         'id': 's65', 'name': 'S65', 'area': A_SM, 'svc': '1065', 'every': 60,
-        'rep_out': '25920', 'rep_in': '25921',
+        'rep_out': '25920', 'rep_in': '25921', 'terminal': [SM],
+        'turns': [10, 5],  # Rudná 22 min; Praha-Smíchov in :55 → out :00, the works timetable's minutes
+        'inv_svcs': {'1065'},  # its own trains only (as S6): S7 trains from Smíchov are not Smíchov – Rudná stretches
         'wait_points': {},
         'notes': [
-            'PID S65 during the Praha-Smíchov works: Praha-Smíchov – Praha-Zličín is closed from 13 August to 30 November 2026, and those trains are cancelled without replacement (PID; ČD closure 22963). So S65 runs Praha-Zličín – Hostivice – Rudná u Prahy at its annual minutes, the same as in the PID feed. Every hour from Praha-Zličín at :19 (Rudná u Prahy :48), back from Rudná at :10 (Zličín :36).',
+            'PID S65, works timetable 1 – 12 December 2026 (ČD cz-k122-2026vyluka06; PID notice "Praha-Smíchov": the trains run to Praha-Smíchov again at changed times, to shorten the journey, while the station\'s modernisation is finished). Every hour from Praha-Smíchov at :00 (Praha-Zličín :19, Rudná u Prahy :48), back from Rudná at :10 (Zličín :36, Praha-Smíchov :55).',
+            'Only the Praha-Smíchov minutes change: Smíchov – Praha-Žvahov takes 5 min instead of 18 – 19. From Praha-Žvahov on, every minute is the annual JR2026 one. Praha-Zličín is an ordinary stop again (0 min going out, 1 min coming back), not timed.',
             'It reverses at Hostivice and stays there 9 min going out and 8 min coming back, so Hostivice is timed both ways.',
-            'Two vehicles (was 3 from Praha-Smíchov). 22 min at Rudná u Prahy and 43 min at Praha-Zličín (in :36, out :19), the real minutes. Only S65 uses Praha-Zličín, one train at a time (checked by the build).',
+            'Two vehicles, as until 30 November (from Praha-Zličín). The train turns in 5 min at Praha-Smíchov (in :55, out :00) and stands 22 min at Rudná u Prahy, the real minutes; the round trip is exactly 2 h, with no spare minute. If 5 min at Smíchov is too tight in the game, the train waits for the next :00 instead: 1 h 5 min at Smíchov and 3 vehicles. The Praha-Smíchov entry is stop type terminal.',
+            'The real trains listed below come from the annual data with the December Smíchov minutes. The works timetable also has Praha-Smíchov 6:00 → Rudná u Prahy (Os 25902) and Rudná u Prahy 10:10 → Praha-Smíchov 10:55 (Os 25911, which in the annual timetable starts at Hostivice); there is no Praha-Smíchov 11:00 and no Rudná 11:10.',
+            'From 13 December the national timetable JR2027 applies: S65 needs the JR2027 refresh then (its annual JR2026 minutes, Smíchov :47 / :09 with 3 vehicles, no longer apply).',
             'Vehicles: 810 (vagonweb 2026; 810 511 seen on 18 September).',
         ],
     },
@@ -359,7 +388,8 @@ LISTED = {
     ('Praha-Radotín', 'Praha-Smíchov'), ('Praha-Smíchov', 'Praha-Radotín'), ('Praha hl. n.', 'Praha-Radotín'),
     ('Řevnice', 'Praha hl. n.'), ('Praha hl. n.', 'Řevnice'), ('Beroun', 'Zadní Třebaň'),
     ('Zadní Třebaň', 'Liteň'), ('Liteň', 'Zadní Třebaň'), ('Beroun', 'Beroun-Závodí'),
-    ('Praha-Zličín', 'Hostivice'), ('Hostivice', 'Praha-Zličín'), ('Rudná u Prahy', 'Hostivice'),
+    ('Praha-Smíchov', 'Hostivice'), ('Hostivice', 'Praha-Smíchov'), ('Praha-Zličín', 'Hostivice'), ('Hostivice', 'Praha-Zličín'),
+    ('Praha-Zličín', 'Rudná u Prahy'), ('Rudná u Prahy', 'Hostivice'),
     ('Beroun', 'Zdice'), ('Zdice', 'Beroun'),
     ('Zdice', 'Blatná'), ('Blatná', 'Zdice'), ('Beroun', 'Březnice'), ('Březnice', 'Zdice'),
     ('Kolín', 'Kutná Hora hl. n.'), ('Kutná Hora hl. n.', 'Kolín'), ('Čáslav', 'Havlíčkův Brod'), ('Havlíčkův Brod', 'Čáslav'),
@@ -374,9 +404,9 @@ NOT_MODELLED = [
     '<b>Praha-Smíchov works (user 15 October 2026).</b> '
     + ('S6: Praha-Smíchov – Praha-Zlíchov is closed 1 July – 19 October 2026, 21:00, and every S6 train starts and ends at Praha-Zlíchov (no replacement; trams 5, 12, 15 and 94 Hlubočepy – Smíchovské nádraží). ' if S6_WORKS else
        'S6 is shown in its final state, from Praha-Smíchov after the works end on 19 October 2026, 21:00. Until then every S6 train starts and ends at the temporary stop Praha-Zlíchov (no replacement; trams 5, 12, 15 and 94 Hlubočepy – Smíchovské nádraží); S6 until 19 October gives that version in full. ')
-    + 'S65 (modelled): Praha-Smíchov – Praha-Zličín is closed 13 August – 30 November 2026, and those trains are cancelled without replacement. '
+    + 'S65 (modelled): Praha-Smíchov – Praha-Zličín was closed 13 August – 30 November 2026; from 1 to 12 December 2026 the trains run to Praha-Smíchov again on a works timetable (ČD cz-k122-2026vyluka06), and from 13 December the new national timetable JR2027 applies. '
     'Not modelled, as they last only days: the S7 and R16 works at Praha-Smíchov on 20 – 24 October, 25 – 27 October and 2 – 13 November, and the night closures there (PID).',
-    '<b>S65:</b> the trains that turn at Hostivice, from Praha-Zličín during the works (Zličín 9:19, 13:19, 21:19; Hostivice 10:31, 13:31, 21:31), and the early and late ones (Hostivice 4:33 to Zličín; Zličín 4:55 and 6:44 to Rudná; Rudná 23:10 to Hostivice). Also S54 Os 19746 Praha-Zličín 7:04 → Hostivice → Noutonice (Kladno direction, outside this sheet).',
+    '<b>S65 (1 – 12 December works timetable):</b> the trains that turn at Hostivice (Praha-Smíchov 9:00, 13:00 and 21:00 → Hostivice; Hostivice 6:07, 13:31 and 21:31 → Praha-Smíchov; Praha-Zličín 11:19 and 21:41 → Hostivice; Hostivice 11:31 and 22:04 → Praha-Zličín) and the early and late ones that start or end at Praha-Zličín or Hostivice (Hostivice 4:33 and 5:12 → Praha-Zličín; Praha-Zličín 4:55 and 6:44 → Rudná u Prahy, 6:44 → Hostivice; Rudná 23:10 → Hostivice). No train leaves Praha-Smíchov at 11:00 and none leaves Rudná at 11:10. Also S54 Os 19746 Praha-Zličín 7:04 → Hostivice → Noutonice, Os 19745 Středokluky → Praha-Zličín 6:41 and Os 19733 Noutonice → Praha-Smíchov 8:18 (Kladno direction, outside this sheet).',
     '<b>S70 and Os Hořovice – Rokycany:</b> Os 7880 Beroun 4:21 → Zdice. Every other train on Beroun – Rokycany is one of the two lines in the game, whatever its real end beyond Rokycany.',
     '<b>Březnice – Rožmitál pod Třemšínem</b> (KJŘ 204): no workday trains. It runs only on weekends and public holidays, 25 April – 28 September 2026 (Březnice 8:17, 10:43, 14:17, 16:17; Rožmitál 8:57, 11:22, 15:22, 16:57), so it is not in the game (user, 13 October).',
     '<b>S60:</b> the early trains from or to Zdice (Zdice 4:36 → Strakonice, 6:04 → Blatná; Blatná 4:11 and Březnice 3:35 → Zdice) and the late Beroun 23:15 → Březnice. On Beroun – Zdice also Os 7703 Zdice 4:36 → Beroun → Rakovník (north of Beroun, outside this sheet).',
@@ -394,9 +424,10 @@ SHARED = {
         'S6 is one line for both branches: from Praha-Zlíchov at :18 (Nučice zastávka) and :48 (Beroun), so every 30 min to Nučice zastávka; back into Zlíchov at :08 (from Beroun) and :38 (from Nučice). Corrected 15 October: until now S6 and S6 Nučice were two lines from Praha-Smíchov. The shared line follows the real units (847 006 + 847 018 ran Os 19923 from Beroun and then Os 19968 to Nučice on 4 June 2026), and it is the only way to keep Praha-Zlíchov to one train.',
     ] if S6_WORKS else [
         'S6 is one line for both branches (your choice, 15 October 2026), shown twice. S6: the final state, back at Praha-Smíchov after the works (from 19 October 2026, 21:00): from Praha-Smíchov at :16 (Nučice zastávka) and :46 (Beroun), so every 30 min to Nučice zastávka; back into Smíchov at :11 (from Beroun) and :41 (from Nučice). The train turns in 5 min at Smíchov instead of 35, and S6 needs 4 vehicles instead of 5. S6 until 19 October: the same line and vehicles from the temporary stop Praha-Zlíchov (out :18 and :48, in :08 and :38), not counted again in the totals.',
-        'S65 is still cut: Praha-Smíchov – Praha-Zličín stays closed until 30 November 2026, so S65 runs only from Praha-Zličín.',
+        'S65 runs from Praha-Smíchov again (works timetable 1 – 12 December 2026): out :00, in :55, turning in 5 min. Until 30 November it ran only from Praha-Zličín.',
     ]) + [
-        'S65 runs Praha-Zličín – Hostivice – Rudná u Prahy and meets S6 only at Rudná u Prahy.',
+        'S65 runs Praha-Smíchov – Praha-Zličín – Hostivice – Rudná u Prahy and meets S6 at Praha-Smíchov and Rudná u Prahy.',
+        'Praha-Smíchov, the trains that start and end there (1 – 12 December): S65 stands :55 – :00, S6 :11 – :16 and :41 – :46, S7 Řevnice :10 – :34 and :40 – :04. So at most two of them stand there at the same time (S7 Řevnice with S6 or with S65), on top of the S7 and R16 trains that call there on the way through.',
     ],
     A_PL: [
         'Beroun – Zdice is shared by four lines. Towards Zdice: S60 L:01, R26 S:12, S70 S:14 and R16 at :52 every hour. R26 and S70 are 2 min apart, as in reality, and part at Zdice: R26 towards Příbram, S70 towards Hořovice.',
@@ -418,7 +449,7 @@ SHARED = {
 HEAD = [
     '<title>Trains Beroun Plzeň Příbram</title>',
     '<h1>Trains west of Praha · S7 · Liteňka · S6 · S65 · Beroun – Rokycany · Příbram line · R16 · R26 · and S20 Kolín – Havlíčkův Brod</h1>',
-    '<p class="muted">Simutrans design for the workday trains west and south-west of Praha: S7 Praha – Beroun, the Liteňka, ' + ('S6 (from Praha-Zlíchov) and S65 (from Praha-Zličín) during the Praha-Smíchov works' if S6_WORKS else 'S6 from Praha-Smíchov (final state, after the works end on 19 October) and S65 from Praha-Zličín (closed to Smíchov until 30 November)') + ', R16 and the Os Beroun – Rokycany, the Příbram line (Beroun – Příbram – Blatná, Březnice – Čimelice) and R26 Praha – Čimelice. '
+    '<p class="muted">Simutrans design for the workday trains west and south-west of Praha: S7 Praha – Beroun, the Liteňka, ' + ('S6 (from Praha-Zlíchov) and S65 (from Praha-Zličín) during the Praha-Smíchov works' if S6_WORKS else 'S6 from Praha-Smíchov (final state, after the works end on 19 October) and S65 from Praha-Smíchov on its works timetable of 1 – 12 December') + ', R16 and the Os Beroun – Rokycany, the Příbram line (Beroun – Příbram – Blatná, Březnice – Čimelice) and R26 Praha – Čimelice. '
     'Also, added on 10 October, S20 Kolín – Kutná Hora – Čáslav – Světlá nad Sázavou – Havlíčkův Brod: only these trains, each to its real terminus (Havlíčkův Brod or Čáslav), without the branch lines. '
     'West of Praha: not north of Beroun (no Rakovník line) and nothing east of the Vltava except the S7 and R terminus Praha hl. n. '
     'Times are real JR2026 times from the national CIS JŘ timetable, for trains that run on all five days Mon–Fri 5–9 October 2026. Unit types are from vagonweb.cz. '
@@ -434,6 +465,7 @@ HEAD = [
     '<p class="small"><b>Changed 15 October 2026, later (your request): the final S6.</b> S6 is shown as it runs after the works, from <b>Praha-Smíchov</b> again (from 19 October, 21:00), and stays one combined line: it turns in <b>5 min</b> at Smíchov (in :11 → out :16, in :41 → out :46) instead of 35 min on two separate lines. Still 4 vehicles. The Zlíchov version for the days until then went into the S6 notes (now its own section, below). S65 is unchanged (Praha-Zličín until 30 November). 31 vehicles.</p>'
     '<p class="small"><b>Changed 15 October 2026, later still (your question):</b> the Zlíchov S6 for the days until 19 October now has its own full section, <a href="#s6z">S6 until 19 October</a>, with its entries and round trip, next to the final S6. It uses the same 4 vehicles as S6, so the total stays 31.</p>'
     if not S6_WORKS else '',
+    '<p class="small"><b>Changed 1 December 2026 (your request): S65 for 1 – 12 December.</b> From 1 December, 3:00, to 12 December S65 runs to <b>Praha-Smíchov</b> again, on a works timetable (ČD cz-k122-2026vyluka06): every hour from Praha-Smíchov at <b>:00</b>, back into Smíchov at <b>:55</b>. Smíchov – Praha-Žvahov takes 5 min instead of 18; from Žvahov on every minute is the same as before (Zličín :19 / :36, Hostivice, Rudná :48 / :10). Praha-Zličín is no longer a terminus or a timed stop. Still 2 vehicles, turning in 5 min at Smíchov. From 13 December JR2027 applies and S65 needs refreshing again. 35 vehicles.</p>',
     '<p class="small"><b>Changed 15 October 2026 (your request): Ex6 to Rokycany.</b> Two lines every 2 h, together a train every hour, at their real minutes: <a href="#ex6c">Ex6 Cheb</a> (IC Západní expres) and <a href="#ex6m">Ex6 München</a> (EC / alex), each from Praha-Vysočany via Praha hl. n. to Rokycany, where the game\'s track ends (2 + 2 vehicles). S70 is now timed at Hořovice, where Ex6 overtakes it. Rokycany then holds up to three trains. 31 → 35 vehicles.</p>',
     '<p>Notation: <b>L</b> = odd hours, <b>S</b> = even hours. Every 120: offset = minute for odd hours (L:01 → 1) and minute + 60 for even hours (S:14 → 74). Every 60: the offset is the minute of every hour. Every 30: the offset is the minute of the first departure in each half hour (16 means :16 and :46). (x) = request stop. '
     '<span class="wait">Highlighted</span> rows are timed stops with a longer stay. "Leave up to" is 30 min on every entry of the lines every 120 and automatic on the lines every 60 and 30.</p>',
@@ -441,12 +473,13 @@ HEAD = [
 
 
 def track_checks():
-    """one train at a time at the Praha ends of S6 and S65 (user, 15 Oct 2026); stops the build on a clash"""
+    """one train at a time at Praha-Zlíchov (S6 until 19 October; user, 15 Oct 2026); stops the build on a clash. Praha-Zličín
+    was checked too while S65 ended there (until 30 Nov 2026); from 1 Dec S65 only calls there"""
     by_num, wd = load()
     lines = [base.build_line(L, by_num, wd) for L in LINES]
     out, bad = [], []
     checks = [(ZL, None, 'Praha-Zlíchov'), (ZL, HL, 'The track Praha-Hlubočepy – Praha-Zlíchov and back')]  # S6 until 19 October
-    for station, before, what in checks + [(ZC, None, 'Praha-Zličín')]:
+    for station, before, what in checks:
         win, clash = one_at_a_time(lines, station, before)
         print(f'one train at a time on {what}:', 'OK' if not clash else 'CLASH')
         for a, d, ln, num in win:
@@ -457,7 +490,7 @@ def track_checks():
         occ = '; '.join(f'{base.mm(a)} – {base.mm(d)}' for a, d, _, _ in sorted({(a % 60, d % 60 + (60 if d % 60 < a % 60 else 0), ln, '') for a, d, ln, _ in win}))
         out.append(f'{what}: {occ} every hour')
     if bad:
-        sys.exit('more than one train at a time at the Praha end of S6 or S65')
+        sys.exit('more than one train at a time at Praha-Zlíchov')
     return out
 
 
