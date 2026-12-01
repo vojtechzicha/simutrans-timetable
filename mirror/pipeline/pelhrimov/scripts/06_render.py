@@ -353,6 +353,17 @@ if BS:
         'the free bay on the other kerb of the same tile, or load in the lane beside it while the others drive round. The schedule editor names each entry "stand 7" or "waiting bay"; '
         '"no stand bay this way" means a line reaches its stand from the wrong side.</p>')
 
+# ---------------------------------------------------------------- real lines by stand (tables only, 1 Dec 2026)
+stands_html = ''
+for tb in CF.get('stand_tables', []):
+    rows = ''.join(f'<tr><td class="n"><b>{E(st)}</b></td><td>{E(ln)}</td><td>{E(tw)}</td><td class="n">{E(dp)}</td></tr>' for st, ln, tw, dp in tb['rows'])
+    stands_html += (f'<h3 id="{E(tb["id"])}">{E(tb["stop"])}: lines by stand</h3>'
+                    f'<p class="sub">The real station, from {E(tb["source"])}.</p>'
+                    '<div class="types"><table class="tlist"><thead><tr><th class="n">Stand</th><th>Line</th><th>Towards</th><th class="n">Departures Mon / Sat / Sun</th></tr></thead>'
+                    f'<tbody>{rows}</tbody></table></div><p class="sub">{E(tb["note"])}</p>')
+if stands_html:
+    stands_html = '<h2 id="stands">Lines by stand</h2>' + stands_html
+
 nlines = len(S); nsim = sum(len(x['sim']) for x in S.values())
 style = open(os.path.join(HOME, 'templates', 'style.html'), encoding='utf-8').read().replace('{{TITLE}}', E(CF['title']))
 page = f'''{style}
@@ -372,7 +383,7 @@ page = f'''{style}
 </header>
 <div class="controls">
   <nav class="nav lines" aria-label="Lines"><span class="lab">Lines</span>{"".join(nav)}</nav>
-  <nav class="nav dnav" aria-label="Sections"><span class="lab">Areas</span>{"".join(areanav)}<span class="lab">Depots</span>{"".join(depnav)}<a href="#station">Bus station</a><a href="#checks">To check</a><a href="#coverage">Coverage</a><a href="#pak">Pak128 objects</a><a href="#method">How this was built</a></nav>
+  <nav class="nav dnav" aria-label="Sections"><span class="lab">Areas</span>{"".join(areanav)}<span class="lab">Depots</span>{"".join(depnav)}<a href="#station">Bus station</a><a href="#stands">Stands</a><a href="#checks">To check</a><a href="#coverage">Coverage</a><a href="#pak">Pak128 objects</a><a href="#method">How this was built</a></nav>
   <input type="search" id="q" placeholder="Find vehicle, e.g. {E(CF["texts"]["search_example"])}" aria-label="Find vehicle number"><span id="hits" aria-live="polite"></span>
 </div>
 
@@ -389,6 +400,8 @@ page = f'''{style}
 <p class="sub"><b>Buses needed.</b> One bus followed round the line's own slots with the real running times and at least 3 min at each terminal (less where the slots chain closer, as the real timetable turns). Real buses swap lines at {E(CF["texts"]["swap_places"])} all afternoon, so per-line totals are higher than what the operators run; pooling lines would be the owner's choice and is not done.</p>
 
 {station_html}
+
+{stands_html}
 
 <h2 id="checks">To check</h2>
 <p class="sub">First, {(["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] + [str(i) for i in range(13, 100)])[len(CF.get("owner_checks", []))]} choices made here that you may want to flip, each with its alternative. Then the Simutrans lines whose model window has a slot without a real departure, or a real departure more than 3 min off: mostly the real timetable is irregular there, and the card says why.</p>

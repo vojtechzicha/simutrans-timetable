@@ -72,6 +72,17 @@ Owner: "research Pelhřimov autobusové nádraží - what is the platform layout
 - Checked in the engine session's harness with the real lines, sides and minutes (variant K): 49 of 50 departures 13:00–16:00 within 1 min, 0 wrong bays.
 - `authoring/set_station.py` writes `config.json → bus_station`; `06_render.py` puts the stand on each card and the station section on the page. The renderer now writes the page and pak_request.md with CRLF and falls back to the Mac pak checkout, so a Mac rebuild changes nothing else.
 
+## Lines by stand (1 Dec 2026, version 8)
+
+Owner: "can you get the table (only the table) of pelhřimov AN to Pelhřimov sheet and also prepare the same for Pacov? No need for layout".
+
+- `authoring/set_stand_tables.py` writes `config.json → stand_tables`; `06_render.py` shows them as "Lines by stand" after the bus station section (nav link "Stands").
+- Pelhřimov: the "Lines by stand" table of the bus station plan page (29 Nov), copied as it is.
+- Pacov, aut. nádr.: `scripts/01d_idos.py "Pacov,,aut.nádr." pacov 2026-12-07 2026-12-05 2026-12-06` → `data/raw/idos/2026-12-01/pacov_{mon,sat,sun}.json`
+  (plain curl, pages through the day). Stands 1–5 and 8. The Towards texts are by hand; the counts are counted from the raw boards and every
+  departure must fall in a row. Only 300 of the Pacov lines is on this sheet; 865 is the Pacov town shuttle (railway station – Jetřichovská).
+- No layout for Pacov (owner). No line or timetable value changed.
+
 ## 350410 (30 Nov 2026, version 5)
 
 - JDF version of 1 Jul 2026: on workdays four trips, all from and to Pelhřimov (5:55 and 13:05 to Praha, Roztyly; 8:15 and 16:10

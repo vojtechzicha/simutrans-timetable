@@ -4331,10 +4331,10 @@
      "note": "Crossway LE LINE 12M (VDV) and Novociti Life (ICOM blue) drawn by the art session on 23 Nov 2026 (pakset main 03e77e8)"
     },
     {
-     "name": "IDOS departure boards (Pelhřimov,,aut.nádr. and MHD Pelhřimov)",
+     "name": "IDOS departure boards (Pelhřimov,,aut.nádr., MHD Pelhřimov, Pacov,,aut.nádr.)",
      "url": "https://idos.cz/vlakyautobusy/odjezdy/",
      "role": "other",
-     "note": "Stand (stanoviště) of every departure, Mon 30 Nov, Sat 5 Dec, Sun 6 Dec 2026, read on 29 Nov; the JDF export has none"
+     "note": "Stand (stanoviště) of every departure: Pelhřimov Mon 30 Nov, Sat 5 Dec, Sun 6 Dec 2026, read on 29 Nov; Pacov Mon 7 Dec, Sat 5 Dec, Sun 6 Dec 2026, read on 1 Dec with scripts/01d_idos.py (plain curl); the JDF export has none"
     }
    ],
    "vehicleDay": "Tue 24 Nov 2026 (VDV live map, polled 05:00–20:00; buses read in from version 7)",
@@ -4345,7 +4345,7 @@
     "python -X utf8 scripts/run.py; check To check and the audits (step4_regional.py pelhrimov; AUDIT_SHEETS=pelhrimov for branch/path/passing checks).",
     "pnpm sync in the repo, commit and push (the site is where it is published); send new pak needs to the art session (simutrans-122-0-c1)."
    ],
-   "notes": "MHD: line 1 is one bus's real circuit every 120; line 3's loop directions are their own lines; 2 every 240, 4 a shift circuit every 480. VDV: 300 split at Pelhřimov; 925 as three Ex4 lines meeting at Počátky; 280/281 destination variants; small lines for places only they serve (259 Mysletín, 321 Jankov, 302, 905 Nová Včelnice). ICOM 350410 (v5, owner's request): own area, one bus every 480 at the afternoon pair 13:05 / 16:10, no stand in the station plan; coach Setra S 415 LE business in ICOM white-blue (v6, pak VZ-VDV-bus). Need 47. Coverage 333 of 334 (one roadside exception). Buses (v7): the 24 Nov poll read in for the first time (v1–v6 named none), 46 of 47 seen; buses without a plate typed by deduction (authoring/set_buses.py, reasons on the cards, four owner checks); line 4 needs a fifth Novociti. Bus station (29 Nov): stand of every Simutrans line and the game build with the fork's stand bays (engine e68afcf, pak VZ-BusStations-road): 2 lanes × 7 tiles + building, bays by approach side, waiting bays for the shared stands 4, 2, 9, 10; harness 49 of 50 departures on time.",
+   "notes": "MHD: line 1 is one bus's real circuit every 120; line 3's loop directions are their own lines; 2 every 240, 4 a shift circuit every 480. VDV: 300 split at Pelhřimov; 925 as three Ex4 lines meeting at Počátky; 280/281 destination variants; small lines for places only they serve (259 Mysletín, 321 Jankov, 302, 905 Nová Včelnice). ICOM 350410 (v5, owner's request): own area, one bus every 480 at the afternoon pair 13:05 / 16:10, no stand in the station plan; coach Setra S 415 LE business in ICOM white-blue (v6, pak VZ-VDV-bus). Need 47. Coverage 333 of 334 (one roadside exception). Buses (v7): the 24 Nov poll read in for the first time (v1–v6 named none), 46 of 47 seen; buses without a plate typed by deduction (authoring/set_buses.py, reasons on the cards, four owner checks); line 4 needs a fifth Novociti. Bus station (29 Nov): stand of every Simutrans line and the game build with the fork's stand bays (engine e68afcf, pak VZ-BusStations-road): 2 lanes × 7 tiles + building, bays by approach side, waiting bays for the shared stands 4, 2, 9, 10; harness 49 of 50 departures on time. Lines by stand (1 Dec, owner's request, tables only): the real Pelhřimov table from the bus station plan, and the same for Pacov, aut. nádr. (stands 1–5 and 8; authoring/set_stand_tables.py).",
    "dependsOn": [
     "pipeline/odis-regional-hko",
     "pipeline/ostrava",
@@ -4357,7 +4357,8 @@
     "live/2026-11-23",
     "live/2026-11-24",
     "register/2026-11-23",
-    "idos/2026-11-29"
+    "idos/2026-11-29",
+    "idos/2026-12-01"
    ],
    "sync": "Rebuilt from stored raw data by pipeline/pelhrimov in the working folder (runs the ODIS regional scripts with --base); copied here by pnpm sync, committed and pushed (the site is where it is published).",
    "kbNotes": [],
@@ -4401,6 +4402,11 @@
      "at": "2026-11-30T03:35:00+01:00",
      "version": 7,
      "note": "Buses: every Simutrans line has the bus seen on it on the VDV live map on Tue 24 Nov (46 of 47); line 4 needs a fifth Novociti."
+    },
+    {
+     "at": "2026-12-01T20:34:34+01:00",
+     "version": 8,
+     "note": "Lines by stand: the real Pelhřimov bus station table and the same for Pacov bus station (tables only)."
     }
    ]
   }
