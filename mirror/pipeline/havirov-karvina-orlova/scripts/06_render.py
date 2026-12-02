@@ -19,7 +19,7 @@ WHY = {(a['line'], a['car']): a['why'] for a in R['added']}
 DEPN = C['depots']; DCODE = {'Havířov': 'H', 'Karviná': 'K', 'Orlová': 'O'}
 
 # ---- pak objects: the installed VZ-MHD<Town>-bus packages (names from the en tab files, lengths from the dat files)
-PR = C['pak']['repo']; OBJ = {}          # (family, livery) -> {town: dict(head, parts, len, desc)}
+PR = os.path.expanduser(C['pak']['repo']); OBJ = {}          # (family, livery) -> {town: dict(head, parts, len, desc)}
 for pkg in C['pak']['packages']:
     town = pkg.split('-')[1]                # MHDHavirov, or ODIS
     tab = os.path.join(PR, 'dist', 'text', f'en.{pkg}.tab')
@@ -414,10 +414,9 @@ for t in C['towns']:
     carried_ = [f"{L2} (on {by})" for L2, by in R.get('carried', {}).items() if town_of(L2)['name'] == t['name']]
     towns += (f'<h2 class="town" id="t-{t["id"]}">{E(t["name"])} · {len(Ls)} lines, {need} buses needed</h2>'
               f'<p class="townsub">MHD {E(t["name"])}: lines {", ".join(Ls)}{"; " + ", ".join(carried_) if carried_ else ""}. {nb} buses on the sheet ({E(DEPN[t["name"]])} and others, see each bus). '
-              f'The timetable itself chains its trips into about {ch} buses at 16:00, with buses swapping lines at the termini; as separate Simutrans lines the town needs {need}'
-              + (f', of which {off16} are on hand-set lines that do not run at 16:00 (midday, shift and evening forms on long intervals). ' if off16 else '. ')
-              + ''
-              + ('Karviná’s buses change line at almost every trip at Fryštát, so pooling some lines would be the owner’s choice; the sheet keeps one Simutrans line per real line.' if t['id'] == 'karvina' else '') + '</p>'
+              f'The real buses swap lines at the termini (about {ch} at 16:00); one Simutrans line per real line needs {need}'
+              + (f', {off16} of them on hand-set lines that don\'t run at 16:00. ' if off16 else '. ')
+              + ('Pooling lines at Fryštát, where the buses change line at almost every trip, is a choice you could make.' if t['id'] == 'karvina' else '') + '</p>'
               f'<div class="grid">{"".join(cards[L] for L in Ls)}</div>')
     townnav += f"<a href='#t-{t['id']}'>{E(t['name'])}</a>"
 
@@ -453,7 +452,7 @@ DEPNAV = ''.join(f"<a href='#d{DCODE[d]}'>{E(d)} <b>{depcount[d]}</b></a>" for d
 
 # ---- not in service: free buses of the town types, per branch
 used = {n for L in roster for u in roster[L] for n in u[1]}
-sparehead = f'<h2>Other buses of the town fleets</h2><p class="sub">Buses in the town paints (Havířov blue, Karviná white-black) or with records on these lines that are not on the sheet, per branch, with any line the live feed showed them on that day.</p>'
+sparehead = f'<h2>Other buses of the town fleets</h2><p class="sub">Town-paint buses and buses with records on these lines that are not on the sheet, with any line they were seen on.</p>'
 spsec = ''
 hist_cars = {n for L_, n, d, note in load('history.json')}
 for dname in DEPN:
@@ -516,7 +515,7 @@ for L, p, slots, band, al_ in CHECKS:
                  f"<td class='mono'>{', '.join(hm(x) for x in band) or '—'}</td><td class='n'>{slots} / {len(band)}</td><td>{slower}</td></tr>")
 cchk = ''.join(f"<tr><td><a class='badge sm' href='#l{L}'>{E(L)}</a></td><td>{E(p['fr'])} &rarr; {E(p['to'])}</td><td class='n'>every {p['every']} · Offset {p['set'][0]} · stop {p['circuit_leg']} of a circuit</td><td class='n'>{p['_miss'][0]} of {p['_miss'][1]} slots on a real departure</td></tr>" for L, p in CCHECKS)
 checks = (f'''<h2 id="checks">Approximate schedules to check ({len(CHECKS)})</h2>
-<p class="sub">These rows have an irregular real timetable, so they get an even approximate pattern with the same rate at both ends of the line. Each has more slots in its fit window than real departures, so the extra slots would run empty or spread the buses thinner. Where a slower pattern exists, it is shown with its own worst deviation. If you pick it, switch both ends of that Simutrans line together. The rows are also marked on their line cards.</p>
+<p class="sub">Rows with an irregular real timetable, set to an even pattern; where a slower option fits it is shown. Switch both ends of that line together.</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Terminus entry</th><th class="n">Set now</th><th>Real departures in the window</th><th class="n">Slots / real</th><th>Slower option</th></tr></thead><tbody>{chk_rows}</tbody></table></div>'''
           + (f'<h3 style="margin-top:18px">Circuit legs off the timetable ({len(CCHECKS)})</h3><div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Leg</th><th class="n">Set now</th><th class="n">On the timetable</th></tr></thead><tbody>{cchk}</tbody></table></div>' if CCHECKS else ''))
 
@@ -527,7 +526,7 @@ hand = ''.join(f"<tr><td><a class='badge sm' href='#l{L}'>{E(L)}</a></td><td><b>
 stoprows = ''.join(f"<tr><td>{E(st)}</td><td>{E(', '.join(ls))}</td></tr>" for st, ls in sorted(COVD.items()))
 nst = len({st for L_ in TRIPS for t in TRIPS[L_] if 780 <= t['dep'] < 1140 for st in [nm_for(L_)(x) for x in t['stops']]})
 coverage = (f'''<h2 id="coverage">Coverage</h2>
-<p class="sub">Every stop the sheet's lines serve between 13:00 and 19:00 must be on a Simutrans line. {('All ' + str(nst) + ' of them are.') if not UNC else str(len(UNC)) + ' stops are not: ' + E(', '.join(UNC))} Where the branch rule misses a place (a branch run a few times a day, a bus that rotates through several branches, a line split into halves of a ring), the line is set by hand, listed below with the real trips it carries. Each card also lists its afternoon trips that are not on one of its Simutrans lines, with the Simutrans lines that cover their stops.</p>
+<p class="sub">Stops served 13:00–19:00: {('all ' + str(nst) + ' are on a Simutrans line.') if not UNC else str(len(UNC)) + ' not on any: ' + E(', '.join(UNC))} Lines set by hand to cover a place are listed below.</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Simutrans line</th><th>Route</th><th>Timetable</th><th class="n">Buses</th><th>Why set by hand</th></tr></thead><tbody>{hand}</tbody></table></div>
 <details class="nn" style="margin:10px 0 0"><summary>Every stop and the Simutrans lines that serve it ({len(COVD)})</summary><div class="types"><table class="tlist"><thead><tr><th>Stop</th><th>Simutrans lines</th></tr></thead><tbody>{stoprows}</tbody></table></div></details>''')
 
@@ -536,7 +535,7 @@ hrows = ''.join(f"<tr><td><a class='badge sm' href='#l{L}'>{E(L)}</a></td><td><b
                 f"<td>{(f'every {a_[chr(101)+chr(118)+chr(101)+chr(114)+chr(121)]} · Offset {a_[chr(115)+chr(101)+chr(116)][0]} · up to {a_[chr(100)+chr(101)+chr(118)]} min off') if a_ else '—'}</td></tr>" for L, nm_, g, ns, band, a_ in HCHECKS)
 if HCHECKS:
     checks += (f'''<h3 style="margin-top:18px">Hand-set rows to check ({len(HCHECKS)})</h3>
-<p class="sub">Hand-set lines follow the regular run of their real departures. These legs have trips more than 3 min off that pattern, or more slots in their window than real departures. Where halving the frequency fits, the slower option is shown with its worst deviation; if you pick it, switch every leg of that Simutrans line together.</p>
+<p class="sub">Hand-set legs with trips more than 3 min off the pattern. Where halving the frequency fits, the slower option is shown; switch every leg of that line together.</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Simutrans line and leg</th><th class="n">Set now</th><th>Real departures in the window</th><th>Off the pattern</th><th class="n">Slots / real</th><th>Slower option</th></tr></thead><tbody>{hrows}</tbody></table></div>''')
 tpl = open(os.path.join(ROOT, 'templates', 'page.html'), encoding='utf-8').read()
 rep = dict(COVERAGE=coverage, CHECKS=checks, TITLE=C['title'], VEHICLE_DAY_LABEL=C['vehicle_day_label'], VEHICLE_DAY_EN=C['vehicle_day_label_en'],

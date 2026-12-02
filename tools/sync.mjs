@@ -1,6 +1,6 @@
 // Pull the sheets and pipeline code from the working folder into this repo, then rebuild data/sheets.json.
 //
-//   pnpm sync                      # source = $SIMUTRANS_SOURCE or the OneDrive project folder
+//   pnpm sync                      # source = $SIMUTRANS_SOURCE or ~/Documents/personal/transport fun/Simutrans-Timetable
 //   pnpm sync -- --dry             # report only, change nothing
 //
 // One-way: the working folder (with its 1.1 GB of raw downloads) is where pipelines run; this repo holds
@@ -8,6 +8,7 @@
 // and the catalogue the web app shows. Never copies data/raw or data/derived.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -16,8 +17,9 @@ import { builtReport } from './built.mjs';
 
 const REPO = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 // Written into data/sheets.json instead of SOURCE: never a local home path, the repo is public.
-const SOURCE_LABEL = 'D:/OneDrive/Documents/Personal/Transport Fun/Simutrans-Timetable';
-const SOURCE = process.env.SIMUTRANS_SOURCE || SOURCE_LABEL;
+const SOURCE_LABEL = 'OneDrive/Documents/Personal/Transport Fun/Simutrans-Timetable';
+// The Mac is the only machine (owner, 2 Dec 2026: the Windows PC is gone). OneDrive syncs the folder to ~/Documents/personal.
+const SOURCE = process.env.SIMUTRANS_SOURCE || path.join(os.homedir(), 'Documents', 'personal', 'transport fun', 'Simutrans-Timetable');
 const DRY = process.argv.includes('--dry');
 const SHEETS_DIR = path.join(REPO, 'public', 'sheets');
 const MIRROR = path.join(REPO, 'mirror', 'pipeline');

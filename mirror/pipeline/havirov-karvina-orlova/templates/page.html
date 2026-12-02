@@ -173,7 +173,7 @@ h2.town{font-size:34px;border-top:3px solid var(--accent);padding-top:12px}
   <div style="flex:1;min-width:min(100%,420px)">
     <p class="eyebrow">Havířov · Karviná · Orlová · autobusy MHD · vypravenost · {{VEHICLE_DAY_LABEL}}</p>
     <h1>{{TITLE}}</h1>
-    <p class="lede">Every town bus line of Havířov (401–421, 434), Karviná (511–520) and Orlová (501–505), all run by Transdev Slezsko, in the weekday afternoon peak: route, headway, departure minutes, how many buses each Simutrans line needs, and the specific buses on each line, seen in the ODIS live map on {{VEHICLE_DAY_EN}}. The network is shown as it stood on {{STATE_LABEL}}.</p>
+    <p class="lede">Every town bus line of Havířov (401–421, 434), Karviná (511–520) and Orlová (501–505), run by Transdev Slezsko. Timetable and buses of {{VEHICLE_DAY_EN}}.</p>
   </div>
   <div class="stats">
     <div class="stat"><b>{{NEED}}</b><span>buses needed at the peak</span></div>
@@ -185,12 +185,12 @@ h2.town{font-size:34px;border-top:3px solid var(--accent);padding-top:12px}
 
 <div class="controls">
   <nav class="nav lines" aria-label="Lines"><span class="lab">Lines</span>{{NAV}}</nav>
-  <nav class="nav dnav" aria-label="Sections"><span class="lab">Towns</span>{{TOWNNAV}}<span class="lab">Depots</span>{{DEPNAV}}<a href="#coverage">Coverage</a><a href="#checks">To check</a><a href="#offpeak">Not in the peak</a><a href="#pak">Pak128 objects</a><a href="#fleet">Vehicle types</a><a href="#method">How this was built</a></nav>
+  <nav class="nav dnav" aria-label="Sections"><span class="lab">Towns</span>{{TOWNNAV}}<span class="lab">Depots</span>{{DEPNAV}}<a href="#coverage">Coverage</a><a href="#checks">To check</a><a href="#offpeak">Not in the peak</a><a href="#pak">Pak128 objects</a><a href="#fleet">Vehicle types</a></nav>
   <input type="search" id="q" placeholder="Find vehicle, e.g. 40-1017" aria-label="Find vehicle number"><span id="hits" aria-live="polite"></span>
 </div>
 {{PENDING}}
 <h2>Network state, {{STATE_LABEL}}</h2>
-<p class="sub">Long-term changes are part of the model. Short works, and works that start after the vehicle day, are left out. Source: the diversion timetables in the CIS JŘ export (the ODIS changes page lists nothing for these lines).</p>
+<p class="sub">Long-term changes are modelled; short works, and works that start after the vehicle day, are left out.</p>
 <div class="state">
 {{STATE}}
 </div>
@@ -199,19 +199,19 @@ h2.town{font-size:34px;border-top:3px solid var(--accent);padding-top:12px}
 {{COVERAGE}}
 {{CHECKS}}
 <h2>How to read the line cards</h2>
-<p class="sub"><b>Branches.</b> {{BRANCHES_WHY}}</p>
-<p class="sub"><b>Buses needed.</b> “Needed” follows one bus round the Simutrans line on the schedule this sheet suggests, with the real running times and at least 3 min at each terminus (or the terminus's own shorter timetabled turnaround). A circular line (Karviná 511, 512, 516, 518, 519) is one entry, round the loop and back to its start. Lines without a timed pattern at both ends use the buses the timetable chains at the peak, at least one.</p>
-<p class="sub"><b>Peak per line.</b> Each line is modelled at its own busiest afternoon stretch: if its busiest 2 hours in 13:00–18:00 have more than one departure more than 15:00–17:00, the schedule, the need and the observation window follow that stretch. Headway and runtime come from the hour before to the hour after that anchor; “Leaves HH:xx” lists the departure minutes in the anchor hour.</p>
-<p class="sub">The Simutrans schedule holds the values to type into the Scheduling tab of each terminus entry, with the calendar switched on. “Departure every 20, Offset 3, Also at 13” gives :03 :13 :23 :33 :43 :53 (offsets count from 01:00, so every-40, -80, -90 and -120 rows show their first real clock time). Each row is the longest stretch of the afternoon that one pattern reproduces exactly, or an even approximation marked with its worst deviation. Rows marked “not scheduled” are variants with too few trips; their minutes are folded into the main row from the same terminus.</p>
-<p class="sub"><b>Departures one minute early.</b> Every terminus is set as a loop, as agreed for the tram, trolleybus and bus sheets. Each Offset and “Also at” value is 1 min before the timetable departure. The real minutes are listed under each entry.</p>
+<p class="sub"><b>Branches.</b> A terminus pair with regular afternoon trips is its own Simutrans line; short workings and depot runs are folded into the main row. Circular lines are one Simutrans line with one timed entry.</p>
+<p class="sub"><b>Buses needed.</b> Buses for the suggested schedule, with the real running times and at least 3 min at each terminus. The circular Karviná lines (511, 512, 516, 518, 519) are one entry round the loop.</p>
+<p class="sub"><b>Peak per line.</b> Each line is modelled at its own busiest afternoon stretch; “Leaves HH:xx” lists the departure minutes in that hour.</p>
+<p class="sub"><b>Typing the values.</b> Scheduling tab of each terminus entry, calendar on. “Departure every 20, Offset 3, Also at 13” gives :03 :13 :23 :33 :43 :53; offsets count from 01:00. Rows marked “not scheduled” are variants folded into the main row.</p>
+<p class="sub"><b>Departures one minute early.</b> Every terminus is a loop: each Offset and Also at value is 1 min before the timetable departure. The real minutes are under each entry.</p>
 {{TOWNS}}
 
 <h2 id="offpeak">Not in the afternoon peak</h2>
-<p class="sub">Lines of the three towns with no regular afternoon service on {{VEHICLE_DAY_EN}}: night lines, and lines with fewer than 3 trips in 13:00–19:00 whose stops other lines serve (occasional trips). They are left out of the model. A line as sparse that belongs to another line runs on it instead (503 on 504, 513 and 520 on 514). Where a few trips are a place's only service, they are bent onto a repeating slot of at most 8 hours (no daily lines).</p>
+<p class="sub">Night lines and lines with fewer than 3 afternoon trips whose stops other lines serve. 503 runs on 504, 513 and 520 on 514.</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Route</th><th>Service on the day</th></tr></thead><tbody>{{OFFPEAK}}</tbody></table></div>
 
 <h2 id="depots">Depots</h2>
-<p class="sub">Transdev Slezsko runs the three towns from its Havířov, Karviná and Orlová branches (provozovny). A seen bus counts at the branch the live feed reports for it; a designed bus at the branch of its town. {{DEPOT_SUB}}</p>
+<p class="sub">Buses by Transdev Slezsko branch and line; a designed bus says why.</p>
 <div class="depots">
 {{DEPOTS}}
 </div>
@@ -220,20 +220,14 @@ h2.town{font-size:34px;border-top:3px solid var(--accent);padding-top:12px}
 <div class="spares">{{SPARE}}</div>
 
 <h2 id="pak">Pak128 objects</h2>
-<p class="sub">Every real type and paint {{PAKSCOPE}}, with its object in the town packages VZ-MHDHavirov-bus, VZ-MHDKarvina-bus and VZ-MHDOrlova-bus ({{PAK_FILE_NOTE}}). As the pak session asked on 20 Oct 2026, town lines use these objects, never the CZ-ODIS or CZR-ODIS buses. A regional bus working a town line (kraj or ODIS paint) takes its exact object from VZ-ODIS-bus, the regional package. A bus takes the object of its own type and paint from whichever of the three packages has it, preferring its line's town. “≈” marks a nearest substitute; those are listed in pak_request.md for the pak session. Length is in car units (16 = one tile).</p>
+<p class="sub">Town lines use VZ-MHDHavirov-bus, VZ-MHDKarvina-bus and VZ-MHDOrlova-bus; a regional bus working a town line takes its object from VZ-ODIS-bus. “≈” marks a nearest substitute. Length is in car units (16 = one tile).</p>
 <div class="types"><table><thead><tr><th>Real type and paint</th><th>Pak128 object</th><th>Object livery</th><th class="n">Length</th><th class="n">{{PAKCOL}}</th></tr></thead><tbody>{{PAKS}}</tbody></table></div>
 
 <h2 id="fleet">Vehicle types</h2>
-<p class="sub">The types on the three towns' lines, from the seznam-autobusu.cz register (carrier Transdev Slezsko), with how many of each are on the sheet per branch.</p>
+<p class="sub">Bus types on the three towns' lines, per branch.</p>
 <div class="types"><table><thead><tr><th>Vehicle type</th><th class="n">Length</th><th class="n">Havířov</th><th class="n">Karviná</th><th class="n">Orlová</th><th class="n">On the sheet</th></tr></thead><tbody>{{TYPES}}</tbody></table></div>
 
-<h2 id="method">How this was built</h2>
-<div class="notes">
-<p><b>The roster comes from the live feed.</b> The ODIS live map (mpvnet.cz, the map behind mapa.kodis.cz) reports every bus with its licence, line, course, trip start and final stop, and number plate. It was polled every minute over the afternoon of {{VEHICLE_DAY_EN}} (every 10 min otherwise). Plates are joined to fleet numbers through the seznam-autobusu.cz register. {{ROSTERTXT}}</p>
-<p><b>Timetable.</b> CIS JŘ bus export ({{JDF_LABEL}}): the licences 876401–876421 and 876434 (Havířov), 877511–877520 (Karviná) and 878501–878505 (Orlová), operator Transdev Slezsko (IČO 45192081), {{NALL}} lines in all. Evaluated for {{VEHICLE_DAY_EN}} with the shared version rule (latest valid-from wins). {{NLINES}} lines run in the afternoon and are on the sheet.</p>
-<p><b>Rules.</b> The same code as the Ostrava bus sheet, imported from its pipeline so both follow the owner's rules as they change: each line at its own peak, branches by rule (including regular afternoon branches), both ends of a line at the same rate, branches interleaved at shared termini and junctions, needs sized from the suggested pattern, circuits only where they save a bus, logged surplus marked not needed.</p>
-<p>Sources: <a href="https://portal.cisjr.cz/pub/jdf/JDF.zip">CIS JŘ bus JDF</a>, <a href="https://mapa.kodis.cz/">ODIS live map</a>, <a href="https://seznam-autobusu.cz/seznam?prov=1&amp;trakce=autobus&amp;iddopravce=28&amp;vcetneSluzebnich=1">Transdev Slezsko bus register</a>, <a href="https://seznam-autobusu.cz/vypravenost/odis">ODIS vypravenost records</a>, <a href="https://www.kodis.cz/changes">ODIS changes</a>.</p>
-</div>
+
 
 <script>
 (function(){
