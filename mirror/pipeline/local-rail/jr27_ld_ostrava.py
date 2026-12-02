@@ -58,9 +58,10 @@ def legs(by):
     # Ex4 Warszawa: EC 103 (Chałupki 10:14 → Hohenau 13:06), EC 102 (Hohenau 14:54 → Chałupki 17:47)
     U.foreign(by, '103', 'EC 103 Warszawa', back=[WAW, CHA], out=[WIEN])
     U.foreign(by, '102', 'EC 102 Warszawa', back=[WIEN], out=[CHA, WAW])
-    # RegioJet Čadca: RJ 1003 (Malešice 7:14 → Čadca 12:20), RJ 1008 (Čadca 7:33 → Malešice 12:40)
-    U.foreign(by, '1003', 'RJ 1003 Čadca', out=[CAD])
-    U.foreign(by, '1008', 'RJ 1008 Čadca', back=[CAD])
+    # RegioJet Čadca: the real afternoon pair RJ 1011 (Malešice 14:14, Praha-ZM 14:21 → Čadca 19:24) and RJ 1012
+    # (Čadca 11:41 → Praha-ZM 16:32); the morning 1003 / 1008 would share RJ Opava's 15:21 slot (2 Dec 2026)
+    U.foreign(by, '1011', 'RJ 1011 Čadca', out=[CAD])
+    U.foreign(by, '1012', 'RJ 1012 Čadca', back=[CAD])
     # Leo Express Warszawa (old LE Kraków line): LE 1257 (Praha 12:23 → Zebrzydowice 16:35), LE 1264 (Zebrzydowice 14:31 → Praha 19:46)
     U.foreign(by, '1257', 'LE 1257 Warszawa', out=[WAW])
     U.foreign(by, '1264', 'LE 1264 Warszawa', back=[WAW])
@@ -177,6 +178,19 @@ LINES = [
     },
     # --- RegioJet --------------------------------------------------------------------------------------------
     {
+        # the one real pair a day (owner, 2 Dec 2026: "I miss Opava"): RJ 1013 Praha-ZM 15:21 → Opava východ 19:21,
+        # RJ 1004 Opava východ 6:33 → Praha-ZM 10:32, every 480 (the game's longest interval)
+        'id': 'rj-opava', 'name': 'RJ Opava', 'area': A_RJ, 'svc': ['RJ'], 'inv_svcs': {'RJ'}, 'every': 480, 'cat': 'RJ', 'min_turn': 0,
+        'legs': [{'raw': ('1013', 'Praha-Malešice', ZM), 'route': ['DEPOT', ZM], 'name': 'Praha-Malešice'}, '1013', '1004',
+                 {'raw': ('1004', ZM, 'Praha-Malešice'), 'route': [ZM, 'DEPOT'], 'name': 'Praha-Malešice'}],
+        'step': 60, 'turns': [0, 12, 0, 5],  # back at :33 twelve minutes after it arrives (real 6:33): its 6:33 hour would share Praha hl. n. :25 with RJ Havířov
+        'wait_points': wp((('1013', PH), IMP), (('1013', 'Ostrava-Svinov'), IMP), (('1004', 'Ostrava-Svinov'), IMP), (('1004', PH), IMP)),
+        'notes': [
+            'RegioJet Praha – Pardubice – Olomouc – Ostrava-Svinov – Opava východ: the one real pair a day, every 8 h in the game. Out from Praha hl. n. at 15:40 (Opava 19:21), as the real train.',
+            'Back from Opava at :33 (the real 6:33), but in the game 12 min after it arrives (19:33), not at 6:33: that hour would meet RJ Havířov at Praha hl. n. (:25). From and to Praha-Malešice on the real empty runs.',
+        ],
+    },
+    {
         'id': 'rj-havirov', 'name': 'RJ Havířov', 'area': A_RJ, 'svc': ['RJ'], 'inv_svcs': {'RJ'}, 'every': 240, 'cat': 'RJ', 'min_turn': 0,
         'legs': [{'raw': ('1009', 'Praha-Malešice', ZM), 'route': ['DEPOT', ZM], 'name': 'Praha-Malešice'}, '1009', '1018',
                  {'raw': ('1018', ZM, 'Praha-Malešice'), 'route': [ZM, 'DEPOT'], 'name': 'Praha-Malešice'}],
@@ -189,10 +203,10 @@ LINES = [
     },
     {
         'id': 'rj-cadca', 'name': 'RJ Čadca', 'area': A_RJ, 'svc': ['RJ'], 'inv_svcs': {'RJ'}, 'every': 240, 'cat': 'RJ', 'min_turn': 0,
-        'legs': [{'raw': ('1003', 'Praha-Malešice', ZM), 'route': ['DEPOT', ZM], 'name': 'Praha-Malešice'}, 'RJ 1003 Čadca', 'RJ 1008 Čadca',
-                 {'raw': ('1008', ZM, 'Praha-Malešice'), 'route': [ZM, 'DEPOT'], 'name': 'Praha-Malešice'}],
+        'legs': [{'raw': ('1011', 'Praha-Malešice', ZM), 'route': ['DEPOT', ZM], 'name': 'Praha-Malešice'}, 'RJ 1011 Čadca', 'RJ 1012 Čadca',
+                 {'raw': ('1012', ZM, 'Praha-Malešice'), 'route': [ZM, 'DEPOT'], 'name': 'Praha-Malešice'}],
         'turns': [0, 10, 0, 5],
-        'wait_points': wp((('RJ 1003 Čadca', PH), IMP), (('RJ 1003 Čadca', OVA), IMP), (('RJ 1008 Čadca', OVA), IMP), (('RJ 1008 Čadca', PH), IMP)),
+        'wait_points': wp((('RJ 1011 Čadca', PH), IMP), (('RJ 1011 Čadca', OVA), IMP), (('RJ 1012 Čadca', OVA), IMP), (('RJ 1012 Čadca', PH), IMP)),
         'notes': [
             'RegioJet Praha – Ostrava – Havířov – Třinec – Čadca every 4 h: Praha hl. n. :40 (7:40), Čadca in :20; back from Čadca :33, Praha :25. The real trains go on to Žilina and Košice.',
             'With RJ Havířov, Praha – Ostrava has a RegioJet every 2 h. The Návsí trains (RJ 1015, 1017; 1002, 1006) run in this line\'s slots.',
@@ -247,6 +261,7 @@ VEHICLES = {
     'ld-ex4-krakow': 'Vehicles: as in 2026 (PKP Intercity / ÖBB EC: locomotive with coaches).',
     'ld-ex4-warszawa': 'Vehicles: as in 2026 (PKP Intercity / ÖBB EC: locomotive with coaches).',
     'rj-havirov': 'Vehicles: RegioJet locomotive with RegioJet coaches.',
+    'rj-opava': 'Vehicles: RegioJet locomotive with RegioJet coaches.',
     'rj-cadca': 'Vehicles: RegioJet locomotive with RegioJet coaches.',
     'le-krakow': 'Vehicles: Leo Express FLIRT (class 480).',
     'le-bohumin': 'Vehicles: Leo Express FLIRT (class 480).',
@@ -282,8 +297,9 @@ REAL = {
     'ld-ex4-warszawa': {'EC 103 Warszawa': ({'EC-1251'}, lambda a, b: a == CHA and b == 'Hohenau'),
                         'EC 102 Warszawa': ({'4'}, lambda a, b: a == 'Hohenau' and b == CHA)},
     'rj-havirov': {'1009': ({'RJ'}, lambda a, b: b == 'Havířov'), '1018': ({'RJ'}, lambda a, b: a == 'Havířov')},
-    'rj-cadca': {'RJ 1003 Čadca': ({'RJ'}, lambda a, b: b in (CAD, 'Návsí') and a == 'Praha-Malešice'),
-                 'RJ 1008 Čadca': ({'RJ'}, lambda a, b: a in (CAD, 'Návsí') and b == 'Praha-Malešice')},
+    'rj-opava': {'1013': ({'RJ'}, lambda a, b: b == 'Opava východ'), '1004': ({'RJ'}, lambda a, b: a == 'Opava východ')},
+    'rj-cadca': {'RJ 1011 Čadca': ({'RJ'}, lambda a, b: b in (CAD, 'Návsí') and a == 'Praha-Malešice'),
+                 'RJ 1012 Čadca': ({'RJ'}, lambda a, b: a in (CAD, 'Návsí') and b == 'Praha-Malešice')},
     'le-krakow': {'out': ({'LE'}, lambda a, b: a == PH and b == 'Zebrzydowice'),
                   'in': ({'LE'}, lambda a, b: a == 'Zebrzydowice' and b == PH)},
     'le-bohumin': {'out': ({'LE'}, lambda a, b: a == PH and b == BOH), 'in': ({'LE'}, lambda a, b: a == BOH and b == PH)},
@@ -308,7 +324,7 @@ def fill_real(by, wd):
 LISTED = set()  # filled from the coverage check below: every stretch left is one of the trains in NOT_MODELLED
 NOT_MODELLED = [
     '<b>On the Praha – Brno part of this sheet:</b> the RegioJet trains to and from Břeclav and Brno and the Leo Express Bratislava trains, which share Praha – Pardubice – Olomouc – Přerov with these lines.',
-    '<b>RegioJet single patterns:</b> RJ 1005 Praha – Ostrava – Chałupki and RJ 1014 back, RJ 1013 Praha – Opava východ and RJ 1004 back, RJ 1019 Praha – Bohumín (23:14) and RJ 1000 back (4:44), the night RJ 1021 / 1022 / 1023.',
+    '<b>RegioJet single patterns:</b> RJ 1005 Praha – Ostrava – Chałupki and RJ 1014 back, RJ 1019 Praha – Bohumín (23:14) and RJ 1000 back (4:44), the night RJ 1021 / 1022 / 1023.',
     '<b>Leo Express:</b> LE 1248 Petrovice u Karviné 20:47 – Praha, LE 1250 Čadca 2:05 – Praha-Holešovice; the Brno trains LE 1240 / 1243 / 1244 / 1247 do not run every workday.',
     '<b>Ex1 and SC singles:</b> IC 546 Návsí 5:18 – Praha and IC 547 Praha 18:08 – Návsí; SC 241 Praha – Čadca and SC 240 back run in their lines\' slots or are listed with them.',
     '<b>Ex4 Warszawa – Budapest:</b> EC 131 / 130 via Kúty, one pair a day; and the night trains EN 406 / 407 Břeclav – Chałupki, EC 417.',

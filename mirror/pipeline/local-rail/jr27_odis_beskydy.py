@@ -3,7 +3,7 @@
 New design (2 Dec 2026) with ../rail-design-rules.md on JR2027, workdays Mon–Fri 11–15 Jan 2027.
 Lines: S6 Ostrava – Frýdlant nad Ostravicí (every 30) with its two branches Frýdlant – Valašské Meziříčí and
 Frýdlant – Frenštát pod Radhoštěm město, S5 Frýdlant – Ostravice, S8 Ostrava střed – Studénka – Kopřivnice – Veřovice,
-S31 Studénka – Bílovec, S32 Suchdol – Fulnek, S33 Suchdol – Odry – Vítkov (the owner: the Budišov trains end at Vítkov, 2 Dec 2026; no Budišov line), S34 Suchdol – Nový Jičín.
+S31 Studénka – Bílovec, S32 Suchdol – Fulnek, S33 Suchdol – Odry – Vítkov – Budišov 3:1 (owner, 2 Dec 2026: S33 Budišov three slots in 4 h, S33 Vítkov one), S34 Suchdol – Nový Jičín.
 """
 import os
 import sys
@@ -92,14 +92,27 @@ LINES = [
                   'Vehicles: ČD 814 RegioNova, as in the save (Os278) and on vagonweb (2026, Os 13374). Operator ČD.'],
     },
     {
-        # 13330 / 13331, not 13328 / 13329: 13328 leaves Odry (:25) before the back train arrives (:29), so the two would
-        # meet on the single track Odry – Odry-Loučky (check_track.py); the peak trains wait at Odry and cross there
-        'id': 'o-s33', 'name': 'S33', 'area': A_SU, 'svc': '8033', 'every': 60, 'min_turn': 3,
-        'rep_out': '13330', 'rep_in': '13331',
-        'wait_points': {('out', 'Odry'): 'crossing with the train to Suchdol'},
+        # 3:1 (owner, 2 Dec 2026): the real workday afternoon from Suchdol is 14:15 Budišov, 15:15 Budišov, 16:08 Vítkov,
+        # 17:08 Budišov; back from Budišov 15:38 and 16:38. S33 Budišov takes three slots in four hours, S33 Vítkov one.
+        'id': 'o-s33', 'name': 'S33 Budišov', 'area': A_SU, 'svc': '8033', 'every': 240, 'step': 60, 'also': [60, 180],
+        'rep_out': '13310', 'rep_in': '13311', 'min_turn': 15,
+        'extra_real': {'out': ['13312', '13314'], 'in': ['13313']},
+        'wait_points': {('out', 'Vítkov'): 'important station, crossing with the train to Suchdol',
+                        ('in', 'Vítkov'): 'important station'},
         'notes': [
-            'Every hour from Suchdol nad Odrou at :08 and from Vítkov at :01. The trains cross at Odry, where both wait (real peak minutes).',
-            'At Vítkov the train turns in 3 min (in :58, out :01).',
+            'Suchdol nad Odrou – Odry – Vítkov – Budišov nad Budišovkou, three trains in every 4 h, as the real workday afternoon: from Suchdol 14:15, 15:15 and 17:15 (real 17:08), back from Budišov 15:38, 16:38 and 18:38.',
+            'S33 Vítkov takes the fourth hour (the real 16:08), so Suchdol – Vítkov has a train every hour.',
+            'Turns: 15 min at Budišov (real); at Suchdol the train waits for its next slot.',
+            'Vehicles: type as in the save (Os276/1): ČD 811 with trailer. Operator ČD.',
+        ],
+    },
+    {
+        'id': 'o-s33v', 'name': 'S33 Vítkov', 'area': A_SU, 'svc': '8033', 'every': 240, 'step': 60,
+        'legs': ['13330', '13329'], 'turns': [60, 10],  # Vítkov: in 16:58, out 18:01 (the real :01 Vítkov train)
+        'wait_points': {},
+        'notes': [
+            'Suchdol nad Odrou – Odry – Vítkov in the fourth hour of S33: from Suchdol 16:08 (real), back from Vítkov at :01 (the real Vítkov – Suchdol trains, 14:01 and 15:01) an hour after it arrives.',
+            'At Vítkov it crosses S33 Budišov going out, as the real trains do.',
             'Vehicles: type as in the save (Os276/1): ČD 811 with trailer. Operator ČD.',
         ],
     },
@@ -125,7 +138,7 @@ NOT_MODELLED = [
     '<b>S6 short trains:</b> Ostrava hl. n. – Frýdek-Místek (one each way) and the early trains from Frýdek-Místek to Frenštát / Valašské Meziříčí.',
     '<b>S8 variants:</b> Ostrava střed – Štramberk, Studénka – Veřovice / Štramberk, Veřovice – Kopřivnice zastávka, and the early and late trains between Bohumín and Veřovice / Štramberk.',
     '<b>S33 Suchdol nad Odrou – Odry:</b> evening shorts (18:08, back 18:39).',
-    '<b>Vítkov – Budišov nad Budišovkou:</b> S33 ends at Vítkov; no line to Budišov.',
+    '<b>S33 weekend trains:</b> the Budišov trains at 9:38, 11:08, 11:38, 13:08 and 17:38 (back) run on weekends only, and the Ostrava – Budišov pair from March on weekends.',
 ]
 SHARED = {
     A_FR: [

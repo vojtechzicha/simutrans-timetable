@@ -4754,6 +4754,11 @@
      "at": "2026-12-02T17:35:41.000Z",
      "version": 3,
      "note": "S54 every 4 h each to Noutonice and Středokluky (one real unit) and S65 Hostivice every 2 h, as the real trains run"
+    },
+    {
+     "at": "2026-12-02T17:56:50.000Z",
+     "version": 4,
+     "note": "R49 3:1: Tábor three trains in 4 h (real 16:01, 17:01, 18:01), Olbramovice one (real 15:01); crossing at Heřmaničky"
     }
    ]
   },
@@ -4766,7 +4771,7 @@
    ],
    "region": "Rail — ODIS",
    "kind": "rail-design",
-   "summary": "The ODIS train lines of the Moravian-Silesian Region on JR2027, matched to the hand-built lines in the save. 27 lines, 53 vehicles.",
+   "summary": "The ODIS train lines of the Moravian-Silesian Region on JR2027, matched to the hand-built lines in the save. 28 lines, 55 vehicles.",
    "pipeline": "pipeline/local-rail",
    "build": "python pipeline/local-rail/build_trains.py odis",
    "fetch": "python pipeline/md-cr/scripts/01_parse.py --year 2027 (JR2027.ZIP in md-cr/data/raw/jr2027/); vagonweb in the owner's Chrome",
@@ -4833,6 +4838,11 @@
      "at": "2026-12-02T17:46:43.000Z",
      "version": 3,
      "note": "S4 Mošnov every 4 h and the real S3/S4 through unit Petrovice – Hranice / Bohumín / Suchdol every 4 h"
+    },
+    {
+     "at": "2026-12-02T17:56:50.000Z",
+     "version": 4,
+     "note": "S33 3:1: Budišov three trains in 4 h, Vítkov one (real workday afternoon)"
     }
    ]
   },
@@ -4845,7 +4855,7 @@
    ],
    "region": "Rail — long distance",
    "kind": "rail-design",
-   "summary": "The long-distance trains in the game (Ex, R, IC, Leo Express, RegioJet) on JR2027, with depot ends and foreign ends. 35 lines, 119 vehicles.",
+   "summary": "The long-distance trains in the game (Ex, R, IC, Leo Express, RegioJet) on JR2027, with depot ends and foreign ends. 36 lines, 120 vehicles.",
    "pipeline": "pipeline/local-rail",
    "build": "python pipeline/local-rail/build_trains.py long",
    "fetch": "python pipeline/md-cr/scripts/01_parse.py --year 2027 (JR2027.ZIP in md-cr/data/raw/jr2027/); vagonweb in the owner's Chrome",
@@ -4902,6 +4912,11 @@
      "at": "2026-12-02T16:22:10.000Z",
      "version": 1,
      "note": "JR2027: merged from the 2026 rail sheets; change list against the save of 2 Dec 2026"
+    },
+    {
+     "at": "2026-12-02T17:56:50.000Z",
+     "version": 2,
+     "note": "RJ Opava (the real pair, every 8 h); RJ Čadca on the real afternoon pair 1011 / 1012"
     }
    ]
   }
