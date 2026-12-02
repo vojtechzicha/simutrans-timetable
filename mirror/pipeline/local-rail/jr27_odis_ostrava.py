@@ -3,7 +3,7 @@
 New design (2 Dec 2026) with ../rail-design-rules.md on JR2027, workdays Mon–Fri 11–15 Jan 2027. ODIS lines are CIS
 line numbers 80NN (S NN) and 8061 (R61); the save's labels match (Os320 [S2], Os323 [S6] …).
 Lines: S1 Svinov – Kunčice, S2 Opava – Ostrava – Český Těšín – Mosty u Jablunkova, S4 Petrovice – Bohumín – Ostrava –
-Mošnov airport, S7 Frýdek-Místek – Český Těšín – Ostrava-Svinov, S9 Ostrava-Svinov – Český Těšín – Návsí, S21 Český
+Mošnov airport every 4 h and S3/S4 Petrovice – Hranice / Suchdol (the real through unit, every 4 h; owner 2 Dec 2026), S7 Frýdek-Místek – Český Těšín – Ostrava-Svinov, S9 Ostrava-Svinov – Český Těšín – Návsí, S21 Český
 Těšín – Cieszyn, and the unnumbered ODIS shuttle Bohumín – Chałupki.
 """
 import os
@@ -79,14 +79,32 @@ LINES = [
         ],
     },
     {
-        'id': 'o-s4', 'name': 'S4', 'area': A_KA, 'svc': '8004', 'every': 120,
+        # the real Mošnov unit: every 4 h (Petrovice 16:20 / Karviná 12:37 out; Mošnov 14:27 / 18:28 back)
+        'id': 'o-s4', 'name': 'S4 Mošnov', 'area': A_KA, 'svc': '8004', 'every': 240,
         'rep_out': '3008', 'rep_in': '3002',
         'extra_real': {'out': ['3042'], 'in': ['3045']},  # start / end at Karviná hl. n.
         'wait_points': {},
         'notes': [
-            'Every 2 h from Petrovice u Karviné at S:20 and from Mošnov, Ostrava Airport at S:27, via Karviná, Bohumín, Ostrava hl. n., Ostrava-Svinov and Studénka.',
+            'Every 4 h from Petrovice u Karviné (16:20) and from Mošnov, Ostrava Airport (14:27, 18:28), via Karviná, Bohumín, Ostrava hl. n., Ostrava-Svinov and Studénka: one unit, as the real one runs.',
+            'In the hours between, S4 runs through to Hranice na Moravě (S3/S4 Hranice).',
             'Some real trains start or end at Karviná hl. n. instead of Petrovice (12:37 out, 18:28 back).',
             'Vehicles: type as in the save (Os271/3): ČD 650 RegioPanter. Operator ČD.',
+        ],
+    },
+    {
+        # the real through unit: Os 3311 Suchdol 13:04 → Petrovice, Os 3316 Petrovice 14:15 → Hranice, Os 3319 Hranice
+        # 16:18 → Bohumín, Os 3322 Bohumín 18:12 → Suchdol; every 4 h (owner, 2 Dec 2026: fix S4, change Suchdol if needed)
+        'id': 'o-s34h', 'name': 'S3/S4 Hranice', 'area': A_KA, 'svc': ['8003', '8004'], 'every': 240, 'step': 60, 'circuit': True,
+        'legs': ['3311', '3316', '3319', '3322'],
+        'turns': [10, 41, 25, 10],
+        'wait_points': {('3316', 'Suchdol nad Odrou'): 'waits for its real minute (8 min)',
+                        ('3319', 'Suchdol nad Odrou'): 'waits for its real minute (26 min)',
+                        ('3319', 'Studénka'): 'waits for its real minute (7 min)'},
+        'notes': [
+            'The real through trains every 4 h, one unit after the other: Suchdol nad Odrou 13:04 → Ostrava → Bohumín → Petrovice u Karviné (14:05), back out at 14:15 → Bohumín → Ostrava → Studénka → Suchdol → Hranice na Moravě (15:37), back at 16:18 → Suchdol → Studénka → Ostrava → Bohumín (17:47), and at 18:12 Bohumín → Ostrava → Suchdol (18:56).',
+            'Turns: 10 min at Petrovice, 41 min at Hranice, 25 min at Bohumín (real); 2 h 8 min at Suchdol, where the next 4-hour cycle starts.',
+            'With S4 Mošnov in the other 4-hour slot, Petrovice – Ostrava – Studénka has a train every 2 h, as in reality; the S3 shuttle Studénka – Hranice runs between.',
+            'Vehicles: type as in the save (Os271/1 [S3,S4]): ČD 650 RegioPanter. Operator ČD.',
         ],
     },
     {
@@ -122,13 +140,16 @@ LISTED = {
     ('Ostrava hl. n.', 'Studénka'), ('Dětmarovice', 'Ostrava-Svinov'),
     ('Bohumín', 'Český Těšín'), ('Bohumín', 'Karviná hl. n.'),
     ('Karviná hl. n.', 'Mošnov, Ostrava Airport'), ('Mošnov, Ostrava Airport', 'Karviná hl. n.'),
+    # around the S3/S4 Hranice circuit: one-off trains on its stations
+    ('Ostrava-Svinov', 'Dětmarovice'), ('Dětmarovice', 'Studénka'), ('Ostrava hl. n.', 'Hranice na Moravě'),
+    ('Petrovice u Karviné', 'Suchdol nad Odrou'), ('Bohumín', 'Dětmarovice'),
 }
 NOT_MODELLED = [
     '<b>S9 to Český Těšín only:</b> after 16:00 the real trains from Ostrava-Svinov end at Český Těšín (16:54, 17:54, 18:54) and start back from there (18:17, 19:17).',
     '<b>S2 to Mosty u Jablunkova zastávka:</b> every other train runs one stop further and starts back from there.',
     '<b>S7 Frýdek-Místek – Hnojník:</b> one short pair (14:34, back 15:02). <b>S7 Frýdek-Místek – Český Těšín (– Cieszyn):</b> three morning and evening short trains each way. <b>Bohumín – Karviná – Český Těšín – Návsí:</b> one S7 train, Bohumín 13:45.',
     '<b>S2 off the pattern:</b> early and late trains that start or end at Ostrava-Svinov, Havířov střed, Třinec centrum or Český Těšín, and one train each way that runs on to or from Hranice na Moravě.',
-    '<b>S3 / S4 through trains:</b> about every 2–4 h a train runs Petrovice u Karviné – Karviná – Bohumín – Ostrava – Studénka – Suchdol nad Odrou / Hranice na Moravě (S4 then S3, e.g. Petrovice 14:15 → Hranice 15:37, Hranice 16:18 → Bohumín 17:47, Bohumín 18:12 → Suchdol 18:56). Their stations are served by S4 and by the S3 shuttle Studénka – Hranice. The save’s Os271/1 [S3,S4] Petrovice – Suchdol has no line on this sheet.',
+    '<b>S3 / S4 other through trains:</b> the early pair Hranice 4:18 → Petrovice and Petrovice 5:53 → Suchdol, one S2 train on to Hranice, and single trains Ostrava-Svinov / Bohumín – Dětmarovice – Návsí.',
     '<b>Through trains of other lines on Bohumín – Chałupki:</b> long-distance trains (Ex, EC, Polish trains); they are on the long-distance sheet.',
 ]
 SHARED = {

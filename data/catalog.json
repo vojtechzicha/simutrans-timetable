@@ -4766,7 +4766,7 @@
    ],
    "region": "Rail — ODIS",
    "kind": "rail-design",
-   "summary": "The ODIS train lines of the Moravian-Silesian Region on JR2027, matched to the hand-built lines in the save. 26 lines, 52 vehicles.",
+   "summary": "The ODIS train lines of the Moravian-Silesian Region on JR2027, matched to the hand-built lines in the save. 27 lines, 53 vehicles.",
    "pipeline": "pipeline/local-rail",
    "build": "python pipeline/local-rail/build_trains.py odis",
    "fetch": "python pipeline/md-cr/scripts/01_parse.py --year 2027 (JR2027.ZIP in md-cr/data/raw/jr2027/); vagonweb in the owner's Chrome",
@@ -4828,6 +4828,11 @@
      "at": "2026-12-02T17:35:41.000Z",
      "version": 2,
      "note": "No Budišov line: S33 ends at Vítkov, where the real trains end"
+    },
+    {
+     "at": "2026-12-02T17:46:43.000Z",
+     "version": 3,
+     "note": "S4 Mošnov every 4 h and the real S3/S4 through unit Petrovice – Hranice / Bohumín / Suchdol every 4 h"
     }
    ]
   },
