@@ -152,7 +152,8 @@ def main():
         if not p or not p.get('patterns'):
             r.update(status='not in the current PID timetable' if not p else 'no PID trips on the service date', aligned=False); res.append(r); continue
         pats = p['patterns']
-        if regional and regional != pid: pats = [pt for pt in pats if pt.get('via') == regional] or pats   # a companion: its own trips
+        if '/' in gl['name'].split(' ')[0]: pass   # a game line named for both (100235/236, 100111/329): every pattern of the card
+        elif regional and regional != pid: pats = [pt for pt in pats if pt.get('via') == regional] or pats   # a companion: its own trips
         elif pid in s.get('game_pid_own', []):   # the host's own game line, not a companion's trips (242: 100242L, 21 Nov 2026)
             pats = [pt for pt in pats if not pt.get('via')] or pats
         pid_names = {re.sub(r',\s+', ',', x): x for pt in pats for x in pt['stops']}
@@ -170,10 +171,16 @@ def main():
             if h not in unknown: unknown.append(h)
             return frozenset(['?' + nm])
         ents = []   # (stop set, timed) per halt entry, for circuit lines below
+        tst = set()   # timed entries of the fork's T (terminal) stop type: they depart at the real minute (owner, 2 Dec 2026)
         for e in gl['entries']:
             h = e.get('halt_name')
-            if not h or any(w in h.lower() for w in stands): continue          # layover stand, not a passenger stop
+            if not h: continue
+            if any(w in h.lower() for w in stands):          # layover stand, not a passenger stop; a timed one (102's Kobylisy stand)
+                if e.get('departure_interval_min') and ents: ents[-1] = (ents[-1][0], True)   # splits the round at the stop before it
+                continue
             g = gset(h); gseq.append(g); ents.append((g, bool(e.get('departure_interval_min'))))
+            if e.get('departure_interval_min') and e.get('stop_type') == 1: tst |= {x for x in g if not x.startswith('?')}
+        if tst: r['t_stops'] = sorted(tst)
         gseq = collapse(gseq)
         d0 = [pt for pt in pats if pt['dir'] == '0'] or pats
         d1 = [pt for pt in pats if pt['dir'] == '1']
@@ -216,8 +223,10 @@ def main():
             for a, b in zip(ti, ti[1:] + [ti[0] + len(ents)]):
                 seg = [ents[k % len(ents)][0] for k in range(a, b + 1)]
                 seg = [x for i, x in enumerate(seg) if not i or seg[i - 1] != x]
-                legs.append(max((dict(compare_half(seg, x['stops']), pattern=f"{x['o']} → {x['d']}", n=x['all_day']) for x in pats),
-                                key=lambda z: (z['score'], z['n'])))
+                ends_ok = lambda x: x['o'] in seg[0] and x['d'] in seg[-1]   # a pattern with the leg's own ends first (103: Ládví → Ďáblice)
+                legs.append(max((dict(compare_half(seg, x['stops']), pattern=f"{x['o']} → {x['d']}", n=x['all_day'], _e=ends_ok(x)) for x in pats),
+                                key=lambda z: (z['_e'], z['score'], z['n'])))
+                legs[-1].pop('_e')
             bad = lambda hs: sum(len(h['missing']) + len(h['extra']) + len(h['replaced']) + (not h['order_ok']) for h in hs)
             if bad(legs) < bad(halves): r['halves2'] = halves; halves = legs; r['split'] = 'legs'   # halves2: 05_render's game-line labels
         r['halves'] = halves

@@ -293,6 +293,9 @@ def main():
         return title, how
 
     # ---------- schedule ----------
+    # T stops in the save (stop_type 1): the entry departs at the real minute, no loop −1 (owner, 2 Dec 2026, 318 Trnová)
+    TST = collections.defaultdict(set)
+    for r in CMP['lines']: TST[str(r['pid'])] |= set(r.get('t_stops', []))
     def sched_block(L):
         p = P[L]; rows = []
         hand = p.get('schedule_rows')      # hand-set rows (state schedule_overrides, method check 25 Oct 2026) replace the main rows
@@ -307,6 +310,7 @@ def main():
             sc = m.get('schedule')
             if i in heads: rows.append(heads[i])
             if not sc: continue
+            if not sc.get('t_stop') and m['o'] in TST.get(L, ()): sc = dict(sc, set=list(sc['real']), t_stop=True)
             also = ', '.join(str(a) for a in sc['set'][1:]) or '—'
             real_o = f'<small class="real">real {sc["real"][0]}</small>'
             real_a = f'<small class="real">real {", ".join(str(x) for x in sc["real"][1:])}</small>' if len(sc['real']) > 1 else ''
@@ -535,7 +539,9 @@ def main():
   {stops_block(L)}
   {table}
 </article>''')
-        if L in FROZEN: cards[-1] = FROZEN[L]   # cards 100-108 as published (owner, 30 Oct 2026: "Never change lines 100-108")
+        # cards 100-108 as published (owner, 30 Oct 2026: "Never change lines 100-108"); superseded on 2 Dec 2026 by the built-line
+        # change detection (owner: "100-108 are not frozen"): state frozen_cards false renders them like every other card
+        if L in FROZEN and s.get('frozen_cards', True): cards[-1] = FROZEN[L]
         nav.append((f'#l{L}', L))
         nav += [(f'#l{c["line"]}', c['line']) for c in p.get('companions', [])]
         hw = ' / '.join(str(m['headway']) for m in rs if m.get('headway')) or ('–' if p.get('peak') else 'no peak')

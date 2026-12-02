@@ -50,7 +50,8 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
   Rail termini keep the real minute.
 - **T stop (the fork's terminal stop type) keeps the real minute** (owner, 2 Dec 2026, 318 Trnová: "Because it is T type, it
   uses real not offsetted departure"). The save export shows it as `stop_type` 1. A card row for such an entry gives the real
-  minute ("T stop · real minute"; Prague bus `schedule_overrides` row `t_stop`), and a change list compares it with the real minute.
+  minute ("T stop · real minute"; Prague bus: read from the save export's T stops, or a hand-set row's `t_stop`), and a change
+  list compares it with the real minute. Only where the save has a T stop: other termini keep the −1 rule.
 - Watch for text like "no loop" in source data — it once made the rule catch a through stop (Prague Nádraží Holešovice).
 
 ## Which entry carries the timetable

@@ -28,7 +28,7 @@ building the game, not a record of how it was made. The record lives in the pipe
 - Prose **inside** line cards (variant-route notes, "N Simutrans lines", why a line is on the sheet) stays unless the owner asks:
   most of it was asked for.
 - Gate every sheet with `node tools/wording-gate.mjs <before.html> <after.html>`: same cards and card hashes, identical tables
-  and headings, Prague bus cards 100–108 byte-identical, and a list of number tokens that disappeared to review. First re-render
+  and headings, and a list of number tokens that disappeared to review. First re-render
   the sheet unchanged: if that already differs from the published file, leave the sheet and say so.
 - Rail design pages hash the whole `<h3>` section, prose included. A wording change there turns every built line amber. Re-baseline
   those marks only when the gate proves that tables and headings are identical, and say so in the commit.

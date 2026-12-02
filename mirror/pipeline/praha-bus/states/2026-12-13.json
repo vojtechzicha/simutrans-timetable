@@ -2335,15 +2335,16 @@
     "254",
     "274",
     "312",
-    "318"
+    "318",
+    "101"
    ],
    "_why": "The 13 Dec 2026 timetable (PID export of 2 Dec, valid to 15 Dec; Tue 15 Dec a school weekday). Same rule as gtfs_lines_from: a line moves when its timetable changed and no works notice still running on 15 Dec causes it. New timetables from 13 Dec: 145, 210, 211, 221, 222, 242, 243, 248, 318 (180, 241, 245 changed only outside their typed values and stay). Works that ended since the data day: Euklidova a Edisonova (to 27 Nov: 154, 240, 252, 254), K Vltavě (to 22 Nov: 139, 246, 274). Without a notice: 159 every 10 (was 15), AE every 20 (the 2 Nov export had every 30), 191's Dědina trips run on to Obchodní centrum Ruzyně 13:35-17:05 (permanent change 'Úprava provozu MHD Praha' from 30 Nov). 161 and 312 are back on their 30 Sep trips (the 26 Oct timetables the sheet used were temporary; the K Tuchoměřicím works still cut 161 back to Přední Kopanina). Stay: 117, 121, 203 (Sulická works to 30 Jun 2027), 164 (Makovského works, still in the 15 Dec feed), 133, X9, X25, X95, X98 (Žižkov tram closure to 18 Dec: with the trams after it), 130/X130/246's Zmrzlík detour (K Austisu, already on the data day), 101 and 100-108 (frozen)."
   }
  ],
  "ingame": {
-  "_why": "Owner, 2 Dec 2026: an amber line on the site led to its card, which shows only the new values. The built lines whose card changed for 13 Dec, what to type, compared with the save export (game_raw). The site links an amber line to its entry here (chg-<card id>). 318 left the list (owner, 2 Dec: Trnová is a T stop in the save, real minute :08, so it is right in the game; schedule_overrides t_stop).",
+  "_why": "Owner, 2 Dec 2026: an amber line on the site led to its card, which shows only the new values. The built lines whose card changed for 13 Dec, what to type, compared with the save export (game_raw). The site links an amber line to its entry here (chg-<card id>). 318 left the list (owner, 2 Dec: Trnová is a T stop in the save, real minute :08, so it is right in the game; schedule_overrides t_stop). T stops (owner, 2 Dec): the save's stop_type 1 entries take the real minute; 242, 243 corrected, 236 and 238 added (their save has the 1-min-early value at a T stop).",
   "title": "In the game: changes for 13 December",
-  "lede": "Built lines whose card changed: what to type, compared with the save of 2 December 2026, 19:49. Each card below has the full values.",
+  "lede": "Built lines whose card changed: what to type, compared with the save of 2 December 2026, 19:49. At a T stop (the game's terminal stop type) type the real minute. Each card below has the full values.",
   "lines": [
    {
     "id": "l139",
@@ -2431,6 +2432,20 @@
     ]
    },
    {
+    "id": "l236",
+    "label": "236",
+    "items": [
+     "Nemocnice Bohnice → Podhoří (T stop, real minute): Offset 22 → 23"
+    ]
+   },
+   {
+    "id": "l238",
+    "label": "238",
+    "items": [
+     "Fashion Arena Štěrboholy → Depo Hostivař (T stop, real minute): Offset 19 → 20"
+    ]
+   },
+   {
     "id": "l240",
     "label": "240",
     "items": [
@@ -2442,7 +2457,7 @@
     "label": "242",
     "items": [
      "Zbraslavské náměstí → Dolní Černošice: Offset 20 → 19",
-     "Dolní Černošice → Zbraslavské náměstí: Offset 26 → 27",
+     "Dolní Černošice → Zbraslavské náměstí (T stop, real minute): Offset 26 → 28",
      "Buses 2 → 3: add 1907 (designed)"
     ]
    },
@@ -2450,8 +2465,8 @@
     "id": "l243",
     "label": "243",
     "items": [
-     "Radotínská lávka → Kazín: Offset 0 → 26",
-     "Kazín → Radotínská lávka: Offset 13 → 12"
+     "Radotínská lávka → Kazín (T stop, real minute): Offset 0 → 27",
+     "Kazín → Radotínská lávka (T stop): 13 stays"
     ]
    },
    {
@@ -2489,5 +2504,7 @@
     ]
    }
   ]
- }
+ },
+ "frozen_cards": false,
+ "_frozen_cards_why": "Owner, 2 Dec 2026: cards 100-108 are no longer frozen; the built-line change detection (data/built.json, amber lines with a change list) superseded the 30 Oct rule."
 }

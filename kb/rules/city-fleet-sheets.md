@@ -21,7 +21,7 @@ vehicle category per line. Accessibility is not wanted.
   vehicles in lines not affected if possible"): move only the lines that changed, from the newer export (state `gtfs_lines_from`).
   Every other line, its cards and its buses stay as they were. A line counts as changed when PID gives it a new timetable
   or a permanent change, when a diversion ended, or when the older export had left out stops the game line already serves. A difference that
-  comes from a temporary closure (even "do odvolání") stays on the older export, and so do frozen cards. A line that left the network leaves the sheet, and
+  comes from a temporary closure (even "do odvolání") stays on the older export. A line that left the network leaves the sheet, and
   the game check says to delete its game line.
   The owner can move a diverted line onto the newer timetable anyway: 161 and 312 (owner, 7 Nov 2026, "model these two properly")
   run as they do on the 26 Oct timetables, 161 cut back from Letiště to Přední Kopanina, 312 to Tuchoměřice,škola and Špejchar.
@@ -163,8 +163,10 @@ Verify in a real browser (Playwright, `channel='msedge'`) at 1400 px and 390 px.
   Under the schedule, give each line its own heading row with its entries, and its own group of vehicles. Each game line
   belongs to exactly one Simutrans line, never two. The bus need is per Simutrans line, summed (Ostrava rule: circuits where
   they save ≥ 1 bus). Check the card at 390 px: an extra counter box in the header squeezed the route text.
-- **Prague bus cards 100–108 are frozen** (owner, 30 Oct: "Never change lines 100-108"). 102 and 103 stay as published on
-  28 Oct, not split. Before publishing, diff those cards against the published sheet: they must be byte-identical.
+- **Prague bus cards 100–108 are no longer frozen** (owner, 2 Dec 2026: "100-108 are not frozen - you know have the change
+  detection rule which superseded"). The 30 Oct freeze ("Never change lines 100-108") is replaced by the built-line register:
+  they are rebuilt like every card (state `frozen_cards: false`), and a change to a built one goes on the change list.
+  The 29 Sep state keeps the freeze so it still rebuilds its published sheet. 102 and 103 are still one line each (not split).
 - **Branches sharing a terminus must interleave** as the real timetable does (owner, 20 Oct: "if the real timetable interleaves, you
   should interleave. I thought that is the whole point?"). Fit them together on one interval; scan for bunching at shared termini
   **and** at junctions/intermediate stops (23 at Rychvald, rozcestí), and across different lines on shared trunks

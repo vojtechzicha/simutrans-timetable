@@ -242,6 +242,18 @@ timetable changed and no works notice still running on 15 Dec causes it; the tes
   ("Brandýs n.L.-St.Bol., Brandýs n.Labem,Pekárny" / "…,pekárny") now match. A game line tagged `{X130}` (100130X) is checked
   against X130. Stops differ: 46 → 34. The 29 Sep state's Game check uses the same comparison now, so it no longer rebuilds v38
   byte for byte (cards and values do).
+- **T stops and 100–108 (v42/v43, same evening):** the owner: Trnová (318) is right at :08 "Because it is T type, it uses real
+  not offsetted departure". The fork's terminal stop type (`stop_type` 1 in the save export) departs at the real minute, no loop
+  −1. `03_compare.py` lists each game line's timed T stops (`t_stops`) and `05_render.py` shows those card rows at the real
+  minute ("T stop · real minute"); a hand-set row can also say `t_stop`. In the save: 101 Zentiva, 120L Pod Lochkovem, 216
+  Sídliště Baba, 318 Trnová already have the real minute; 236 Nemocnice Bohnice (22 → 23), 238 Fashion Arena (19 → 20), 242
+  Dolní Černošice (26 → 28) and 243 Radotínská lávka (0 → 27) go on the change list; 243 Kazín (13) is right.
+  Cards 100–108 are no longer frozen (owner: the change detection superseded the 30 Oct rule): state `frozen_cards: false`
+  renders them from the pipeline (101's T stop, 107's livery words; nothing to type), and 101 moves to the 2 Dec export (its
+  14 Oct route is the one the save runs: stops now match).
+  Game check, same pass: a timed layover stand (102's Kobylisy odstavné stání) splits the round at the stop before it; a leg
+  prefers a PID pattern with its own two ends (103 Ládví → Ďáblice); a game line named for two lines (100235/236, 100111/329,
+  100195/158, 100364/366) is compared with all the card's patterns. Stops differ: 31.
 
 ## Pak session hand-off
 

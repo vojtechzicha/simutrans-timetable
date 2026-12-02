@@ -3,7 +3,7 @@
 //   node tools/wording-gate.mjs <before.html> <after.html> [--rail] [--drop-heading=<text>]…
 //
 // Fails (exit 1) when a line card appears, disappears or changes (article sheets), when any table's text or any heading
-// differs, or when the frozen Prague bus cards 100–108 are not byte-identical. Always lists the number tokens (times, counts,
+// differs. Always lists the number tokens (times, counts,
 // line and fleet numbers) that disappeared from the sheet's text, for a human to review. --rail: the sheet's lines are <h3>
 // sections whose hash covers their prose, so card hashes may differ; tables and headings must still match.
 import fs from 'node:fs';
@@ -41,14 +41,8 @@ if (h0.join('\n') !== h1.join('\n')) {
   fail.push(`headings differ: gone [${gone.join(' | ')}] added [${added.join(' | ')}]`);
 }
 
-// 3. Frozen Prague bus cards (owner, 30 Oct 2026: "Never change lines 100-108")
-// Only the Prague bus sheet: other sheets have their own l101… ids (Ostrava trolleybuses).
-const praguebus = /prague[ -]bus/i.test(a + ' ' + b);
-for (let n = 100; praguebus && n <= 108; n++) {
-  const re = new RegExp(`<article\\b[^>]*\\bid="l${n}"[\\s\\S]*?</article>`);
-  const x = re.exec(before)?.[0], y = re.exec(after)?.[0];
-  if (x !== undefined && x !== y) fail.push(`frozen card ${n} is not byte-identical`);
-}
+// 3. (Prague bus cards 100–108 were checked byte-identical here until the owner lifted the freeze on 2 Dec 2026: the built-line
+// change detection replaced it.)
 
 // 4. Numbers that left the sheet's text
 const nums = (h) => new Set(textOf(clean(h)).match(/[0-9][0-9:.,/–-]*[0-9]|[0-9]+/g) ?? []);

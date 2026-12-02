@@ -547,3 +547,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   game": the save now runs 139 as one circuit and the Game check still split a round into two halves at the PID termini. v40 was
   published without opening the page. Fixed by splitting at the timed entries (and name matching for "hl.sil.", "rozc.",
   repeated towns); stops differ 46 → 34. Open the published page and read the touched cards before saying it is done.
+- **2 Dec (T stops, 100–108):** I put "318 Trnová: Offset 8 → 7" on the change list; the owner had typed 8 on purpose: "Because it
+  is T type, it uses real not offsetted departure". The save export carries the stop type, so the cards now read it: four more
+  T stops had the 1-min-early value (236, 238, 242, 243) and three already the real one (101, 120L, 216). A change list built
+  against the save must read the entry's stop type, not only its numbers. Also: "100-108 are not frozen - you know have the
+  change detection rule which superseded": a newer mechanism retires an old safeguard; the KB still said frozen, so check old
+  rules against newer ones before obeying them.
