@@ -247,7 +247,7 @@ def main():
         def label_of(k):
             r0 = p['schedule_rows'][p['simlines'][k]['rows'][0]]
             return GL.get(str(k)) or GL.get(f"{r0['o']} → {r0['d']} :{r0['schedule']['real'][0]:02d}") or GL.get(f"{r0['o']} → {r0['d']}")
-        ends = lambda r: {x for h in r.get('halves', []) for x in h['pattern'].split(' → ')}
+        ends = lambda r: {x for h in r.get('halves2', r.get('halves', [])) for x in h['pattern'].split(' → ')}   # two halves, not the legs
         al = s.get('simlines', {}).get('terminus_alias', {}).get(L, {})
         def match(o, d):
             want = {al.get(o, o), al.get(d, d)}

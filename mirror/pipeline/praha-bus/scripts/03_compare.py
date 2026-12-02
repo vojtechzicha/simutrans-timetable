@@ -48,6 +48,18 @@ def fuzzy(cand, names):
         if r > bs: best, bs = nm, r
     return best if bs >= 0.85 else None
 
+def abbrev_eq(a, b):
+    """Same stop written in full and abbreviated: "Řitka,hlavní silnice" / "Řitka,hl.sil.", "Škvorec,Náměstí" / "Škvorec,nám."."""
+    tok = lambda x: re.findall(r'[a-z0-9]+\.?', ' '.join(fold(x)))
+    ta, tb = tok(a), tok(b)
+    return len(ta) == len(tb) and ta != tb and all(x == y or (x.endswith('.') and y.startswith(x[:-1])) or (y.endswith('.') and x.startswith(y[:-1]))
+                                                   for x, y in zip(ta, tb))
+
+def tail_eq(a, b):
+    """Same town and same last part, the game repeating the town: "Brandýs n.L.-St.Bol.,Brandýs n.Labem,Pekárny" / "…,pekárny"."""
+    pa, pb = a.split(','), b.split(',')
+    return len(pa) > len(pb) >= 2 and pa[0] == pb[0] and (fold(pa[-1]) == fold(pb[-1]) or abbrev_eq(pa[-1], pb[-1]))
+
 def eq(g, x):
     return x in g            # g: frozenset of PID names a game halt may stand for
 
@@ -125,6 +137,8 @@ def main():
         if gl['_src'] == 'xline': pid = s['x_lines']['game_lines'][gl['licence_number']]
         # state game_pid: a game line checked against another PID line than its licence says (owner, 21 Nov 2026: 100242/243 → 243)
         pid = s.get('game_pid', {}).get(gl['name'].split(' ')[0], pid)
+        xt = re.search(r'\{(X\d+)\}', gl['name'])   # 100130X {X130} (built since 29 Sep): checked against X130
+        if xt and xt.group(1) in P: pid = xt.group(1)
         # a pooled city line (195 + 158, owner 7 Nov 2026) has its game line in the main export: it goes on its host card too
         regional = pid if (gl['_src'] == 'regional' or (pid in home and home[pid] != pid)) and pid in home else None
         if regional: pid = home[regional]
@@ -144,17 +158,22 @@ def main():
         pid_names = {re.sub(r',\s+', ',', x): x for pt in pats for x in pt['stops']}
         gseq, name_fix, unknown = [], {}, []
         stands = s.get('layover_stand_words', ['odstav'])
-        for h in halts:
-            if any(w in h.lower() for w in stands): continue          # layover stand, not a passenger stop
+        def gset(h):
             c = [pid_names[x] for x in cands(h) if x in pid_names]
             if not c:
                 al = [aliases[x] for x in cands(h) if x in aliases and aliases[x] in pid_names.values()]
-                fz = [f for f in (fuzzy(x, list(pid_names)) for x in cands(h)) if f]
+                fz = [f for f in (fuzzy(x, list(pid_names)) for x in cands(h)) if f] or [k for x in cands(h) for k in pid_names if abbrev_eq(x, k) or tail_eq(x, k)]
                 c = al or [pid_names[f] for f in fz]
                 if c: name_fix[h] = c[0]
-            if c: gseq.append(frozenset(c))
-            else:
-                nm = (cands(h) or [h])[-1]; gseq.append(frozenset(['?' + nm])); unknown.append(h)
+            if c: return frozenset(c + [n for n in pid_names.values() if any(abbrev_eq(n, x) for x in c)])
+            nm = (cands(h) or [h])[-1]
+            if h not in unknown: unknown.append(h)
+            return frozenset(['?' + nm])
+        ents = []   # (stop set, timed) per halt entry, for circuit lines below
+        for e in gl['entries']:
+            h = e.get('halt_name')
+            if not h or any(w in h.lower() for w in stands): continue          # layover stand, not a passenger stop
+            g = gset(h); gseq.append(g); ents.append((g, bool(e.get('departure_interval_min'))))
         gseq = collapse(gseq)
         d0 = [pt for pt in pats if pt['dir'] == '0'] or pats
         d1 = [pt for pt in pats if pt['dir'] == '1']
@@ -186,6 +205,21 @@ def main():
         else:
             halves = best[1]; r['split'] = True
 
+        # Also a plain line the two-halves split misses (224: the game turns at Dolnopočernický hřbitov, the main PID pattern
+        # starts at Vinice Dolní Počernice, so the whole round was compared with one direction).
+        # A circuit game line (one round over several PID trips, e.g. 100139 since 2 Dec 2026: Želivského → Komořany → Želivského
+        # → Sídliště Zbraslav → Želivského) has more than two timed entries. Two halves would count a whole loop as extra stops:
+        # split the round at every timed entry and compare each leg with its best PID pattern; keep it if it differs less.
+        ti = [i for i, (_, tm) in enumerate(ents) if tm]
+        if len(ti) >= 2:
+            legs = []
+            for a, b in zip(ti, ti[1:] + [ti[0] + len(ents)]):
+                seg = [ents[k % len(ents)][0] for k in range(a, b + 1)]
+                seg = [x for i, x in enumerate(seg) if not i or seg[i - 1] != x]
+                legs.append(max((dict(compare_half(seg, x['stops']), pattern=f"{x['o']} → {x['d']}", n=x['all_day']) for x in pats),
+                                key=lambda z: (z['score'], z['n'])))
+            bad = lambda hs: sum(len(h['missing']) + len(h['extra']) + len(h['replaced']) + (not h['order_ok']) for h in hs)
+            if bad(legs) < bad(halves): r['halves2'] = halves; halves = legs; r['split'] = 'legs'   # halves2: 05_render's game-line labels
         r['halves'] = halves
         r['name_fixes'] = name_fix; r['unknown_halts'] = unknown
         r['aligned'] = all(not h['missing'] and not h['extra'] and not h['replaced'] and h['order_ok'] for h in halves)

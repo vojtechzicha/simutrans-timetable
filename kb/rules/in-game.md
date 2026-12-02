@@ -42,6 +42,9 @@ session from a save export.
   line with `id="chg-<card id>"` (Prague bus and trolleybus: state `ingame`). `tools/lines.mjs` marks those lines `chg`, and the
   site opens an amber line at its entry instead of its card. Being outside the cards, the list changes no card hash. Write it
   against a save export, not only the old card: the old card can differ from the save (246 on 13 Dec: nothing to type).
+- **Look at the result before publishing.** Open the sheet (Claude in Chrome on a local copy) and read the cards the change
+  touches, the save block included: a save comparison that splits a circuit line into two halves lists whole loops as "extra in
+  the game" (Prague bus v40, 139 and 318). A save block that disagrees with the change list is a bug in one of them.
 - `pnpm built --changed` and the sync block are a floor, not the change list. Build the change list from the diff of the
   sheet: every built line whose values or vehicles moved, and anything outside the cards the owner types in (stands, vehicles).
 - A card that disappears (merged, split or renamed id) leaves an **orphan** mark. `pnpm sync` and the site list it, and the owner

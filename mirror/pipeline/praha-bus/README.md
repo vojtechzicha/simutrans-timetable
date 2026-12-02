@@ -233,6 +233,15 @@ timetable changed and no works notice still running on 15 Dec causes it; the tes
   The new save also changes each card's own game block and, where the owner renamed game lines (100109A, 100110A, 100113A/B,
   100333Z, 197, 226, 235/236, 364/366, 111/329), its game-line labels: those 112 built marks were re-baselined in
   `data/built.json` (nothing to type); the 20 lines with values to type stay amber.
+- **Game check fixes (v41, same evening; owner: 139's "extra in the game" listed the whole Komořany loop):** the save now runs
+  many cards as one circuit (139, 109, 113, 177, 195/158, 197, 226, 318, 364/366, 235/236). Two halves split at the PID termini
+  counted a whole loop as extra stops. `03_compare.py` now also splits the round at every timed entry and compares each leg with
+  its best PID pattern, keeping that when it differs less (it also fixes 224 and 376, whose rounds started away from the PID
+  origin); the old halves stay in `halves2` for the game-line labels on the Simutrans line headings. Stop names: an abbreviation
+  across word boundaries ("Řitka, hlavní silnice" / "Řitka,hl.sil.", "rozcestí" / "rozc.") and the game repeating the town
+  ("Brandýs n.L.-St.Bol., Brandýs n.Labem,Pekárny" / "…,pekárny") now match. A game line tagged `{X130}` (100130X) is checked
+  against X130. Stops differ: 46 → 34. The 29 Sep state's Game check uses the same comparison now, so it no longer rebuilds v38
+  byte for byte (cards and values do).
 
 ## Pak session hand-off
 

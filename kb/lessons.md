@@ -542,3 +542,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   The owner also asked for the bus sheet's Game check (save of 29 Sep) to be brought up to date: a stale save comparison is
   misleading once lines are built. Checking the list against the save found 246 already as the new card (nothing to type)
   and 252, 254, 274 not in the save.
+- **2 Dec (Prague v40 → v41):** "you sure of 139? what can I do for you to do the work properly?" The change list was right
+  (Komořany :05 → :04, Zbraslav :02 → :01), but the 139 card's own save block listed the whole Komořany loop as "extra in the
+  game": the save now runs 139 as one circuit and the Game check still split a round into two halves at the PID termini. v40 was
+  published without opening the page. Fixed by splitting at the timed entries (and name matching for "hl.sil.", "rozc.",
+  repeated towns); stops differ 46 → 34. Open the published page and read the touched cards before saying it is done.
