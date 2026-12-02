@@ -48,6 +48,9 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
   from each typed value (+1 at loops), never by listing fit order — that mislabelled patterns wrapping past :00.
 - Trolleybus sheets treat every terminus as a loop (block turns included). Bus sheets (Ostrava, ODIS): all termini −1.
   Rail termini keep the real minute.
+- **T stop (the fork's terminal stop type) keeps the real minute** (owner, 2 Dec 2026, 318 Trnová: "Because it is T type, it
+  uses real not offsetted departure"). The save export shows it as `stop_type` 1. A card row for such an entry gives the real
+  minute ("T stop · real minute"; Prague bus `schedule_overrides` row `t_stop`), and a change list compares it with the real minute.
 - Watch for text like "no loop" in source data — it once made the rule catch a through stop (Prague Nádraží Holešovice).
 
 ## Which entry carries the timetable

@@ -318,7 +318,7 @@ def main():
             if not p.get('peak'): fit += '<small>no trips in 15:00–17:59; fitted over the whole day</small>'
             num = ''
             if sls and sls[m['sl']]['kind'] == 'circuit': num = f'<span class="k">{sls[m["sl"]]["rows"].index(i) + 1}.</span> '
-            rows.append(f'<tr><td>{num}{esc(m["o"])} <span class="arr">→</span> {esc(m["d"])}<span class="lp">terminus · 1 min early</span></td>'
+            rows.append(f'<tr><td>{num}{esc(m["o"])} <span class="arr">→</span> {esc(m["d"])}<span class="lp">{"T stop · real minute" if sc.get("t_stop") else "terminus · 1 min early"}</span></td>'
                         f'<td class="num sv">{sc["every"]}</td><td class="num sv">{sc["set"][0]}{real_o}</td><td class="sv">{esc(also)}{real_a}</td><td class="sv">auto</td><td class="fit">{fit}</td></tr>')
         if not rows: return ''
         if sls:
