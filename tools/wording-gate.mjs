@@ -14,8 +14,9 @@ const rail = process.argv.includes('--rail');
 // Headings removed on purpose (a whole section of working notes, e.g. "How this was built").
 const dropped = process.argv.filter((x) => x.startsWith('--drop-heading=')).map((x) => x.slice(15));
 if (!a || !b) { console.error('usage: node tools/wording-gate.mjs <before.html> <after.html> [--rail]'); process.exit(2); }
-const before = fs.readFileSync(a, 'utf8');
-const after = fs.readFileSync(b, 'utf8');
+// Carriage returns don't count: sheets written on Windows are CRLF, the same render on a Mac is LF.
+const before = fs.readFileSync(a, 'utf8').replace(/\r/g, '');
+const after = fs.readFileSync(b, 'utf8').replace(/\r/g, '');
 const fail = [];
 
 const clean = (h) => h.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[\s\S]*?<\/\1>/gi, '');
@@ -41,7 +42,9 @@ if (h0.join('\n') !== h1.join('\n')) {
 }
 
 // 3. Frozen Prague bus cards (owner, 30 Oct 2026: "Never change lines 100-108")
-for (let n = 100; n <= 108; n++) {
+// Only the Prague bus sheet: other sheets have their own l101… ids (Ostrava trolleybuses).
+const praguebus = /prague[ -]bus/i.test(a + ' ' + b);
+for (let n = 100; praguebus && n <= 108; n++) {
   const re = new RegExp(`<article\\b[^>]*\\bid="l${n}"[\\s\\S]*?</article>`);
   const x = re.exec(before)?.[0], y = re.exec(after)?.[0];
   if (x !== undefined && x !== y) fail.push(`frozen card ${n} is not byte-identical`);
