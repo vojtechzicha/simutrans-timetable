@@ -37,8 +37,8 @@ Full method documents (verbatim, synced from the working folder):
 | Small towns | Havířov / Karviná / Orlová (Transdev MHD); Pelhřimov: MHD + every VDV line serving the town (ICOM, ČSAD AUTOBUSY ČB; 23 Nov 2026) | `pipeline/havirov-karvina-orlova`; `pipeline/pelhrimov` (ODIS regional scripts via `--base`) |
 | ODIS regional | Havířovsko-Karvinsko-Orlovsko, Těšínsko-Třinecko-Frýdecko, Opavsko (+ Opava trolleybuses), Novojičínsko, Bruntálsko | `pipeline/odis-regional-*` (shared scripts in `-hko`) |
 | PID regional | Benešovsko, Berounsko, Kladensko, Kolínsko, Kutnohorsko, Mělnicko, Mladoboleslavsko, Nymbursko, Praha-východ, Praha-západ, Příbramsko, Rakovnicko (+ "PID: all lines" index) | `pipeline/pid-regional` (ODIS scheduler via `--base`) |
-| Rail (active) | S9/S2/R17/R49/Ex7, S75, S5→S4, S4→S3, Ex7+R17 Veselí | `pipeline/local-rail/build_*.py` |
-| Rail (archived) | MD-CR long distance, RegioJet, Leo Express, local trains 010/062/064/260, 012/014/210/212/235, R49 Benešov, R18, S49, west of Praha | md-cr / local-rail / hand-written |
+| Rail (JR2027) | Trains: PID (S and R lines with a PID number + neighbouring regional lines), Trains: ODIS (new), Trains: long distance | `pipeline/local-rail/build_trains.py pid` / `odis` / `long` (parts `jr27_*.py`) |
+| Rail (JR2026, superseded 2 Dec 2026) | S9/S2/R17/R49/Ex7, S75, S5→S4, S4→S3, Ex7+R17 Veselí, MD-CR, RegioJet, Leo Express, local trains 010/062/064/260, 012/014/210/212/235, R49 Benešov, R18, S49, west of Praha | `local-rail/build_*.py` / md-cr / hand-written |
 | Termini (reference, 12 Sep) | Praha, Brno, Ostrava, Olomouc, Most–Litvínov tram termini | engine session, no pipeline (inputs to the tram pipelines) |
 
 ## Glossary

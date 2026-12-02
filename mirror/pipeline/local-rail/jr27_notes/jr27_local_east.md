@@ -1,0 +1,10 @@
+## JR2027: local trains 012 · 014 · 235 · 210 · 212 (jr27_local_east.py, 2 Dec 2026)
+
+Part of Trains PID. The LINES of build_012_014_235.py with these JR2027 changes (Mon–Fri 11–15 Jan 2027):
+- 014: Uhlířské Janovice leg Os 22223 (15:33) instead of Os 22225 (now 17:31, crosses an earlier train); same minutes as 2026.
+- 210 Čerčany + Čisovice: Čerčany leg Os 9015 (15:55) instead of Os 9017 (now waits only 18 min at Týnec while a
+  Čerčany – Týnec shuttle runs). Čisovice / Dobříš trains leave Praha hl. n. at :25 (no wait at Vršovice any more), so the
+  Vršovice timetable entry goes and the 2026 Vršovice-start extra trains are ordinary trains. Praha-Krč closed.
+- 235 / 235 short: Malešov stay 4 min, still the hourly crossing, kept timed as a wait point.
+- 212 Havlíčkův Brod: the Ledeč crossing now has the train to Zruč waiting :18 – :26; both Ledeč entries timed.
+- check_track.py (RAIL_YEAR=2027): no meeting outside real crossing places. 23 vehicles, as in 2026 and in the save.

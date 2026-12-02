@@ -41,13 +41,13 @@ The working folder is the source of truth for pipelines and data; this repo is t
    `publishes` list (`at` ISO time, `version`, `note`) so the board shows the new date and version.
 
 Known refresh triggers:
-- **13 Dec 2026** national timetable change (JR2027): every rail sheet; RegioJet ÚK takes over U1/U3/U32/U51/U54; most city feeds too.
+- **13 Dec 2026** national timetable change (JR2027): most city feeds. The rail sheets are already on JR2027 (Trains PID / ODIS /
+  long distance, 2 Dec 2026).
 - **18 Dec 2026** end of the Prague Nákladové nádraží Žižkov – Ohrada closure: reverse change sheet against state `2026-10-12`,
   and on the bus sheet 133 back, X9 / X25 / X95 / X98 gone (PID export covering Mon 21 Dec, about 8 Dec). The Prague bus and
   trolleybus sheets are on the 13 Dec timetable since 2 Dec (bus v39, trolleybus v10).
 - **14–17 Dec 2026** PID live map poll with bus types (`pid-regional` `01_live_poll.py --city`, launchd on the Mac): then the
   Prague bus sheet's vehicles state. The Mac must be on power with the lid open; launchd starts it at 04:55 or on the next wake.
-- Masarykovo nádraží works end 12 Dec 2026 (S5/R45/R24/S54 back from Praha-Bubny).
 - Ostrava bus 582 / TFJ 731 diversions to 30 Nov; Novojičínsko diversions to 12 Dec.
 - New pak objects installed (stand-ins `≈` can become exact): re-run the fleet/render steps.
 

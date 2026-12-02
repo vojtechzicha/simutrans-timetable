@@ -2488,11 +2488,11 @@
   {
    "file": "S9 S2 R17 R49 Ex7.html",
    "name": "S9 · S2 · R17 · R49 · Ex7",
-   "status": "active",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — Prague region",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-design",
    "summary": "Praha – Benešov – Tábor – Veselí and Praha – Lysá – Nymburk / Milovice: S9 and S2 with timing points at passing loops, R17, R49, Ex7, plus the Uhříněves – Říčany works as temporary lines.",
    "pipeline": "pipeline/local-rail",
@@ -2542,7 +2542,7 @@
     "The build stops on any inventory stretch neither modelled nor LISTED; fix LINES/LISTED.",
     "pnpm sync in the repo, commit and push (the site is where it is published)."
    ],
-   "notes": "Imports R17/Ex7 (build_ex7_r17) and R49 (build_benesov). New S9 Benešov/Milovice and S2 Kolín/Nymburk with TP timing points at passing loops. Uhříněves – Říčany works (12 Oct – 3 Nov) as temporary lines; XS9 bus every 15, 6 buses. 31 vehicles.",
+   "notes": "Imports R17/Ex7 (build_ex7_r17) and R49 (build_benesov). New S9 Benešov/Milovice and S2 Kolín/Nymburk with TP timing points at passing loops. Uhříněves – Říčany works (12 Oct – 3 Nov) as temporary lines; XS9 bus every 15, 6 buses. 31 vehicles. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -2572,11 +2572,11 @@
   {
    "file": "S75 Beroun Rakovník.html",
    "name": "S75 Beroun – Rakovník",
-   "status": "active",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — Prague region",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-design",
    "summary": "Hourly :59 / :56 with the crossing at Zbečno, 3 × 847 RegioFox.",
    "pipeline": "pipeline/local-rail",
@@ -2605,7 +2605,7 @@
     "The build stops on any inventory stretch neither modelled nor LISTED; fix LINES/LISTED.",
     "pnpm sync in the repo, commit and push (the site is where it is published)."
    ],
-   "notes": "Only S75 (CIS 1075, 847 RegioFox) every 60, Beroun :59 / Rakovník :56, crossing at Zbečno timed; 3 vehicles. Irregular off-peak trains listed as not modelled.",
+   "notes": "Only S75 (CIS 1075, 847 RegioFox) every 60, Beroun :59 / Rakovník :56, crossing at Zbečno timed; 3 vehicles. Irregular off-peak trains listed as not modelled. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -2630,11 +2630,11 @@
   {
    "file": "Trains S5 to S4.html",
    "name": "Trains S5 → S4",
-   "status": "active",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — Prague region",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-design",
    "summary": "S5, S45, R45, S50, R24, S54, S40, S44, S57, U12, U13 and branches; from Praha-Bubny during the Masarykovo closure; tracks end at Blatno u Jesenice and Most.",
    "pipeline": "pipeline/local-rail",
@@ -2673,7 +2673,7 @@
     "The build stops on any inventory stretch neither modelled nor LISTED; fix LINES/LISTED.",
     "pnpm sync in the repo, commit and push (the site is where it is published)."
    ],
-   "notes": "S5 family from Praha-Bubny (Masarykovo works), Rakovník lines (S57 cut at Blatno, U12 cut at Most, simplified hourly via check_meetings.py), U13 in full, Kralupy and Straškov lines; 4021 every 72. base.FULL extended locally. 29 vehicles.",
+   "notes": "S5 family from Praha-Bubny (Masarykovo works), Rakovník lines (S57 cut at Blatno, U12 cut at Most, simplified hourly via check_meetings.py), U13 in full, Kralupy and Straškov lines; 4021 every 72. base.FULL extended locally. 29 vehicles. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -2700,11 +2700,11 @@
   {
    "file": "Trains S4 to S3.html",
    "name": "Trains S4 → S3",
-   "status": "active",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — Prague region",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-design",
    "summary": "The lines not yet in the game: S4 with the coupled 2nd unit to Kralupy, R20, Ex5, R15, R23, S32, U32, S43, S23.",
    "pipeline": "pipeline/local-rail",
@@ -2743,7 +2743,7 @@
     "The build stops on any inventory stretch neither modelled nor LISTED; fix LINES/LISTED.",
     "pnpm sync in the repo, commit and push (the site is where it is published)."
    ],
-   "notes": "Only lines the save lacks: S4 from Praha-Bubny (Masarykovo closed to 12 Dec), S4 Ústí coupled pair, R20/Ex5/R15 cut at Ústí with Praha Jih depot runs, R23, S32, U32, S43, S23. TP wait points on S4 Ústí. 27 vehicles.",
+   "notes": "Only lines the save lacks: S4 from Praha-Bubny (Masarykovo closed to 12 Dec), S4 Ústí coupled pair, R20/Ex5/R15 cut at Ústí with Praha Jih depot runs, R23, S32, U32, S43, S23. TP wait points on S4 Ústí. 27 vehicles. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -2768,11 +2768,11 @@
   {
    "file": "Ex7 R17 Praha Veselí.html",
    "name": "Ex7 + R17 to Veselí",
-   "status": "active",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — Prague region",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-design",
    "summary": "Ex7 and R17 Praha – Tábor, ending at Veselí nad Lužnicí where the track ends; 4 + 4 vehicles.",
    "pipeline": "pipeline/local-rail",
@@ -2801,7 +2801,7 @@
     "The build stops on any inventory stretch neither modelled nor LISTED; fix LINES/LISTED.",
     "pnpm sync in the repo, commit and push (the site is where it is published)."
    ],
-   "notes": "Superseded by S9 S2 R17 R49 Ex7.html. R17 and Ex7 hourly, cut at Veselí nad Lužnicí (game track end); no depot runs in CIS JŘ. load() adds Veselí as an Ex7 stop. Lines imported by build_s9_s2.py.",
+   "notes": "Superseded by S9 S2 R17 R49 Ex7.html. R17 and Ex7 hourly, cut at Veselí nad Lužnicí (game track end); no depot runs in CIS JŘ. load() adds Veselí as an Ex7 stop. Lines imported by build_s9_s2.py. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -2826,11 +2826,11 @@
   {
    "file": "Trains Beroun Plzeň Příbram.html",
    "name": "Trains west of Praha",
-   "status": "archived",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — Prague region",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-design",
    "summary": "S7, Liteňka, S6/S65, R16, S70, Příbram line, R26, S20, Ex6; S65 on its 1–12 Dec 2026 works timetable from Praha-Smíchov; cut at Rokycany / Blatná / Čimelice; 35 vehicles.",
    "pipeline": "pipeline/local-rail",
@@ -2876,7 +2876,7 @@
     "The build stops on any inventory stretch neither modelled nor LISTED; fix LINES/LISTED.",
     "pnpm sync in the repo, commit and push (the site is where it is published)."
    ],
-   "notes": "ARCHIVED but updated 15 Oct and 1 Dec. Lines cut at game track ends Rokycany, Blatná, Čimelice. S6_WORKS flag: combined S6 from Smíchov plus temporary Zlíchov copy; S65 was cut at Zličín until 30 Nov, and from 1 to 12 Dec runs Praha-Smíchov – Rudná on the ČD works timetable cz-k122-2026vyluka06 (Smíchov out :00, in :55, 5-min turn, 2 vehicles; load() checks every Smíchov minute against the PDF). From 13 Dec JR2027: refresh. one_at_a_time() checks Zlíchov; Ex6 to Rokycany. 35 vehicles.",
+   "notes": "ARCHIVED but updated 15 Oct and 1 Dec. Lines cut at game track ends Rokycany, Blatná, Čimelice. S6_WORKS flag: combined S6 from Smíchov plus temporary Zlíchov copy; S65 was cut at Zličín until 30 Nov, and from 1 to 12 Dec runs Praha-Smíchov – Rudná on the ČD works timetable cz-k122-2026vyluka06 (Smíchov out :00, in :55, 5-min turn, 2 vehicles; load() checks every Smíchov minute against the PDF). From 13 Dec JR2027: refresh. one_at_a_time() checks Zlíchov; Ex6 to Rokycany. 35 vehicles. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -2898,11 +2898,11 @@
   {
    "file": "Local Trains 012 014 210 212 235.html",
    "name": "Local trains 012 · 014 · 210 · 212 · 235",
-   "status": "archived",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — Prague region",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-design",
    "summary": "Pečky – Kouřim, Kolín – Ledečko, Posázavský pacifik and Kutná Hora – Zruč; 23 vehicles.",
    "pipeline": "pipeline/local-rail",
@@ -2931,7 +2931,7 @@
     "The build stops on any inventory stretch neither modelled nor LISTED; fix LINES/LISTED.",
     "pnpm sync in the repo, commit and push (the site is where it is published)."
    ],
-   "notes": "ARCHIVED. Shared builder (run(), load(), inventory()) imported by every other local-rail script. 012, 014 circuit, 235 + shorts; Posázavský pacifik 210 as two circuits via Praha hl. n., 212. Reads CSS from archive/Local Trains 010 062 064 260.html.",
+   "notes": "ARCHIVED. Shared builder (run(), load(), inventory()) imported by every other local-rail script. 012, 014 circuit, 235 + shorts; Posázavský pacifik 210 as two circuits via Praha hl. n., 212. Reads CSS from archive/Local Trains 010 062 064 260.html. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -2952,11 +2952,11 @@
   {
    "file": "Local Trains R49 Benešov.html",
    "name": "R49 + Benešov local trains",
-   "status": "archived",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — Prague region",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-design",
    "summary": "R49 hourly Praha – Olbramovice, every 2 h to Tábor; Sedlčany, Vlašim and the 220 Os circuit; 11 vehicles.",
    "pipeline": "pipeline/local-rail",
@@ -2985,7 +2985,7 @@
     "The build stops on any inventory stretch neither modelled nor LISTED; fix LINES/LISTED.",
     "pnpm sync in the repo, commit and push (the site is where it is published)."
    ],
-   "notes": "ARCHIVED. R49 Tábor (every 120, even hours) + R49 Olbramovice, back via the Malešice bypass; 223, 222, 220 Os locals. Its R49 lines are reused by build_s9_s2.py.",
+   "notes": "ARCHIVED. R49 Tábor (every 120, even hours) + R49 Olbramovice, back via the Malešice bypass; 223, 222, 220 Os locals. Its R49 lines are reused by build_s9_s2.py. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -3000,11 +3000,11 @@
   {
    "file": "S49 Hostivař Roztoky.html",
    "name": "S49 Hostivař – Roztoky",
-   "status": "archived",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — Prague region",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-design",
    "summary": "One line every 30, 3 vehicles.",
    "pipeline": "pipeline/local-rail",
@@ -3033,7 +3033,7 @@
     "The build stops on any inventory stretch neither modelled nor LISTED; fix LINES/LISTED.",
     "pnpm sync in the repo, commit and push (the site is where it is published)."
    ],
-   "notes": "ARCHIVED. PID S49 (CIS 1049) every 30, 3 vehicles, via Malešice – Libeň; only termini timed. vagonweb has no S49 composition, so the unit type is open.",
+   "notes": "ARCHIVED. PID S49 (CIS 1049) every 30, 3 vehicles, via Malešice – Libeň; only termini timed. vagonweb has no S49 composition, so the unit type is open. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -3048,11 +3048,11 @@
   {
    "file": "Local Trains 010 062 064 260.html",
    "name": "Local trains 010 · 062 · 064 · 260",
-   "status": "archived",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — long distance",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-design",
    "summary": "Mladá Boleslav local lines and Kolín – Svitavy.",
    "sources": [
@@ -3064,7 +3064,7 @@
     }
    ],
    "networkDate": "workday 6 Oct 2026 (JR2026)",
-   "notes": "ARCHIVED 9 Oct 2026; no script (local-rail README). Lines 010, 010S, 062, 064, 260 Os/Sp around Mladá Boleslav and Česká Třebová. Artifact CCNUijhQeBxE244KKbKyF3. Its CSS is reused by build_012_014_235.py.",
+   "notes": "ARCHIVED 9 Oct 2026; no script (local-rail README). Lines 010, 010S, 062, 064, 260 Os/Sp around Mladá Boleslav and Česká Třebová. Artifact CCNUijhQeBxE244KKbKyF3. Its CSS is reused by build_012_014_235.py. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "sync": "Hand-written in a chat session; no pipeline. Archived — refresh means redesigning it.",
    "kbNotes": [
     "local-rail-062-064",
@@ -3075,11 +3075,11 @@
   {
    "file": "R18 Slovácký expres.html",
    "name": "R18 Slovácký expres",
-   "status": "archived",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — long distance",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-design",
    "summary": "Praha – Staré Město with the Luhačovice part as a fork coupled line; 11 vehicles.",
    "pipeline": "pipeline/local-rail",
@@ -3108,7 +3108,7 @@
     "The build stops on any inventory stretch neither modelled nor LISTED; fix LINES/LISTED.",
     "pnpm sync in the repo, commit and push (the site is where it is published)."
    ],
-   "notes": "ARCHIVED. Fork coupling: R18 primary (193 + Bmz) and R18 Luhačovice (750.7 + through coaches) coupled Praha – Staré Město. Real parity kept; depot legs to Praha Jih from raw CIS locations. 11 vehicles.",
+   "notes": "ARCHIVED. Fork coupling: R18 primary (193 + Bmz) and R18 Luhačovice (750.7 + through coaches) coupled Praha – Staré Město. Real parity kept; depot legs to Praha Jih from raw CIS locations. 11 vehicles. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -3123,11 +3123,11 @@
   {
    "file": "MD-CR.html",
    "name": "MD-CR long-distance rail",
-   "status": "archived",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — long distance",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-timetable",
    "summary": "All Czech long-distance trains grouped into clock-face lines (R9, R19, Leo Express); timetable only.",
    "pipeline": "pipeline/md-cr",
@@ -3160,7 +3160,7 @@
     "Add new abbreviated station names to assets/names.json.",
     "pnpm sync in the repo, commit and push (the site is where it is published). v3 note: re-check train numbers in assets/v3_lines.json against _corridor.txt and refresh foreign times."
    ],
-   "notes": "ARCHIVED; don't continue unless the user asks. Current design v4 (assets/v4_lines.json, 13_simple.py): clock-face lines, Ex/SC/RegioJet frozen (hidden), R9/R19 with depot ends, offsets (real − 60) mod interval (fork may count from midnight, unresolved). Its trains.json feeds local-rail.",
+   "notes": "ARCHIVED; don't continue unless the user asks. Current design v4 (assets/v4_lines.json, 13_simple.py): clock-face lines, Ex/SC/RegioJet frozen (hidden), R9/R19 with depot ends, offsets (real − 60) mod interval (fork may count from midnight, unresolved). Its trains.json feeds local-rail. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "rawSnapshots": [
     "jr2026 (JR2026.zip; folder named by timetable year, not a date)"
    ],
@@ -3172,11 +3172,11 @@
   {
    "file": "regiojet-lines.html",
    "name": "RegioJet lines",
-   "status": "archived",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — long distance",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-timetable",
    "summary": "RegioJet trains grouped by route, with depots and waiting spots. Replaced by MD-CR.",
    "sources": [
@@ -3188,7 +3188,7 @@
     }
    ],
    "networkDate": "typical Tue–Thu weekday regular state, autumn 2026 (JR2026; trips regular if on ≥ half of Tue–Thu 1 Sep – 9 Dec 2026)",
-   "notes": "No pipeline; moved to archive/ on 10 Oct 2026 (local-rail README, R18 note). RegioJet lines found in CIS JŘ, ending at the last Czech/border station; vehicle notes are general. File dated 26 Sep 2026; superseded by MD-CR.",
+   "notes": "No pipeline; moved to archive/ on 10 Oct 2026 (local-rail README, R18 note). RegioJet lines found in CIS JŘ, ending at the last Czech/border station; vehicle notes are general. File dated 26 Sep 2026; superseded by MD-CR. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "sync": "Hand-written in a chat session; no pipeline. Archived — refresh means redesigning it.",
    "kbNotes": [
     "regiojet-rail-sheet"
@@ -3198,11 +3198,11 @@
   {
    "file": "leoexpress-lines.html",
    "name": "Leo Express lines",
-   "status": "archived",
+   "status": "superseded",
    "modes": [
     "rail"
    ],
-   "region": "Rail — long distance",
+   "region": "Rail — JR2026 sheets (superseded)",
    "kind": "rail-timetable",
    "summary": "Leo Express Praha – Ostrava and Praha – Přerov – Břeclav – Bratislava. Replaced by MD-CR.",
    "sources": [
@@ -3214,7 +3214,7 @@
     }
    ],
    "networkDate": "weekday regular state (JR2026, valid 14 Dec 2025 – 12 Dec 2026)",
-   "notes": "No pipeline; moved to archive/ on 10 Oct 2026 (local-rail README, R18 note). Leo Express lines found in CIS JŘ, ending at the last Czech/border station; vehicle notes are general. File dated 26 Sep 2026; superseded by MD-CR.",
+   "notes": "No pipeline; moved to archive/ on 10 Oct 2026 (local-rail README, R18 note). Leo Express lines found in CIS JŘ, ending at the last Czech/border station; vehicle notes are general. File dated 26 Sep 2026; superseded by MD-CR. Superseded on 2 Dec 2026 by the JR2027 rail sheets (Trains PID / ODIS / long distance); its built marks were carried to them.",
    "sync": "Hand-written in a chat session; no pipeline. Archived — refresh means redesigning it.",
    "kbNotes": [
     "leoexpress-rail-sheet"
@@ -4675,6 +4675,213 @@
      "at": "2026-12-02T19:00:00+01:00",
      "version": 9,
      "note": "Plain wording: the sheet's own intro and section notes cut to what is needed to build it (owner: \"all of that bothers me\"). Cards, tables and every typed value unchanged."
+    }
+   ]
+  },
+  {
+   "file": "Trains PID.html",
+   "name": "Trains: PID",
+   "status": "active",
+   "modes": [
+    "rail"
+   ],
+   "region": "Rail — PID",
+   "kind": "rail-design",
+   "summary": "Every PID train line in the game (S and R lines with a PID number) and the regional lines of the neighbouring regions that join them, on JR2027. 69 lines, 165 vehicles.",
+   "pipeline": "pipeline/local-rail",
+   "build": "python pipeline/local-rail/build_trains.py pid",
+   "fetch": "python pipeline/md-cr/scripts/01_parse.py --year 2027 (JR2027.ZIP in md-cr/data/raw/jr2027/); vagonweb in the owner's Chrome",
+   "sources": [
+    {
+     "name": "CIS JŘ national rail timetable JR2027",
+     "url": "ftp://ftp.cisjr.cz/draha/celostatni/szdc/2027/JR2027.ZIP",
+     "role": "timetable",
+     "note": "Fetched 2 Dec 2026 (published that day); md-cr/scripts/01_parse.py --year 2027 → md-cr/data/derived/jr2027/trains.json; trains running all of Mon–Fri 11–15 Jan 2027"
+    },
+    {
+     "name": "Save-game export (autosave of 2 Dec 2026, 16:47)",
+     "role": "other",
+     "note": "Read-only export by the pak session: every rail line with its schedule entries and convoys, every rail stop in the Moravian-Silesian area (local-rail/data/raw/save/2026-12-02/*.tsv). The change lists compare each card with it."
+    },
+    {
+     "name": "vagonweb.cz compositions",
+     "url": "https://www.vagonweb.cz/razeni/",
+     "role": "compositions",
+     "note": "Read in the owner's Chrome (Claude in Chrome); scripted requests get a JavaScript check since Dec 2026. 2027 where listed, else the same train's 2026 record."
+    },
+    {
+     "name": "Engineering works: pid.cz/zmeny, ČD works timetables cz-k<KJŘ>-2027vyluka<NN>.pdf, ODIS notices",
+     "role": "timetable",
+     "note": "Checked 2 Dec 2026; long works modelled, short ones listed under Not modelled"
+    }
+   ],
+   "networkDate": "Workdays Mon–Fri 11–15 Jan 2027 (JR2027, valid from 13 Dec 2026)",
+   "updateRecipe": [
+    "Parts: pipeline/local-rail/jr27_parts/*.json (scripts jr27_*.py on the shared builder build_012_014_235.py, RAIL_YEAR=2027).",
+    "Preview one part: python pipeline/local-rail/build_trains.py part <script>.",
+    "Rebuild: python pipeline/local-rail/build_trains.py pid (or all, which also checks every 2026 built card is carried or listed as gone).",
+    "A new save export (pak session) goes to local-rail/data/raw/save/<date>/; point SAVE_DIR in build_trains.py at it.",
+    "pnpm sync, then node tools/carry-rail-marks.mjs only for marks not yet carried; commit and push."
+   ],
+   "notes": "Parts: S9 · S2 · R49 and the Benešov lines; S1, S61, R41, R42 (Praha – Kolín); S5 family, Rakovník, Kralupy and Straškov lines; S4, Mělník and Neratovice lines; S75 Beroun – Rakovník; West and south-west of Praha, and Kolín – Havlíčkův Brod; Local trains 012 · 014 · 235 · 210 · 212; S49 Praha-Hostivař – Roztoky; Mladá Boleslav and Česká Třebová local lines; Neighbouring regional lines: Ústí nad Labem region. In-game change list at the top compares every card with the save of 2 Dec 2026.",
+   "dependsOn": [
+    "pipeline/md-cr"
+   ],
+   "rawSnapshots": [
+    "md-cr/data/raw/jr2027/JR2027.zip (2 Dec 2026)",
+    "local-rail/data/raw/save/2026-12-02/",
+    "local-rail/data/raw/works/2026-12-02/"
+   ],
+   "sync": "Rebuilt from stored raw data by pipeline/local-rail in the working folder; copied here by pnpm sync, committed and pushed.",
+   "kbNotes": [],
+   "refreshTriggers": [
+    "JR2027 changes during the year (monthly CIS folders)",
+    "a new save export",
+    "JR2028, Dec 2027"
+   ],
+   "publishes": [
+    {
+     "at": "2026-12-02T16:22:10.000Z",
+     "version": 1,
+     "note": "JR2027: merged from the 2026 rail sheets; change list against the save of 2 Dec 2026"
+    }
+   ]
+  },
+  {
+   "file": "Trains ODIS.html",
+   "name": "Trains: ODIS",
+   "status": "active",
+   "modes": [
+    "rail"
+   ],
+   "region": "Rail — ODIS",
+   "kind": "rail-design",
+   "summary": "The ODIS train lines of the Moravian-Silesian Region on JR2027, matched to the hand-built lines in the save. 27 lines, 53 vehicles.",
+   "pipeline": "pipeline/local-rail",
+   "build": "python pipeline/local-rail/build_trains.py odis",
+   "fetch": "python pipeline/md-cr/scripts/01_parse.py --year 2027 (JR2027.ZIP in md-cr/data/raw/jr2027/); vagonweb in the owner's Chrome",
+   "sources": [
+    {
+     "name": "CIS JŘ national rail timetable JR2027",
+     "url": "ftp://ftp.cisjr.cz/draha/celostatni/szdc/2027/JR2027.ZIP",
+     "role": "timetable",
+     "note": "Fetched 2 Dec 2026 (published that day); md-cr/scripts/01_parse.py --year 2027 → md-cr/data/derived/jr2027/trains.json; trains running all of Mon–Fri 11–15 Jan 2027"
+    },
+    {
+     "name": "Save-game export (autosave of 2 Dec 2026, 16:47)",
+     "role": "other",
+     "note": "Read-only export by the pak session: every rail line with its schedule entries and convoys, every rail stop in the Moravian-Silesian area (local-rail/data/raw/save/2026-12-02/*.tsv). The change lists compare each card with it."
+    },
+    {
+     "name": "vagonweb.cz compositions",
+     "url": "https://www.vagonweb.cz/razeni/",
+     "role": "compositions",
+     "note": "Read in the owner's Chrome (Claude in Chrome); scripted requests get a JavaScript check since Dec 2026. 2027 where listed, else the same train's 2026 record."
+    },
+    {
+     "name": "Engineering works: pid.cz/zmeny, ČD works timetables cz-k<KJŘ>-2027vyluka<NN>.pdf, ODIS notices",
+     "role": "timetable",
+     "note": "Checked 2 Dec 2026; long works modelled, short ones listed under Not modelled"
+    }
+   ],
+   "networkDate": "Workdays Mon–Fri 11–15 Jan 2027 (JR2027, valid from 13 Dec 2026)",
+   "updateRecipe": [
+    "Parts: pipeline/local-rail/jr27_parts/*.json (scripts jr27_*.py on the shared builder build_012_014_235.py, RAIL_YEAR=2027).",
+    "Preview one part: python pipeline/local-rail/build_trains.py part <script>.",
+    "Rebuild: python pipeline/local-rail/build_trains.py odis (or all, which also checks every 2026 built card is carried or listed as gone).",
+    "A new save export (pak session) goes to local-rail/data/raw/save/<date>/; point SAVE_DIR in build_trains.py at it.",
+    "pnpm sync, then node tools/carry-rail-marks.mjs only for marks not yet carried; commit and push."
+   ],
+   "notes": "Parts: Ostrava, Havířov, Karviná, Český Těšín; Opava, Krnov, Hlučín and Studénka – Hranice; Beskydy, Studénka and Suchdol nad Odrou. In-game change list at the top compares every card with the save of 2 Dec 2026.",
+   "dependsOn": [
+    "pipeline/md-cr"
+   ],
+   "rawSnapshots": [
+    "md-cr/data/raw/jr2027/JR2027.zip (2 Dec 2026)",
+    "local-rail/data/raw/save/2026-12-02/",
+    "local-rail/data/raw/works/2026-12-02/"
+   ],
+   "sync": "Rebuilt from stored raw data by pipeline/local-rail in the working folder; copied here by pnpm sync, committed and pushed.",
+   "kbNotes": [],
+   "refreshTriggers": [
+    "JR2027 changes during the year (monthly CIS folders)",
+    "a new save export",
+    "JR2028, Dec 2027"
+   ],
+   "publishes": [
+    {
+     "at": "2026-12-02T16:22:10.000Z",
+     "version": 1,
+     "note": "JR2027: merged from the 2026 rail sheets; change list against the save of 2 Dec 2026"
+    }
+   ]
+  },
+  {
+   "file": "Trains long distance.html",
+   "name": "Trains: long distance",
+   "status": "active",
+   "modes": [
+    "rail"
+   ],
+   "region": "Rail — long distance",
+   "kind": "rail-design",
+   "summary": "The long-distance trains in the game (Ex, R, IC, Leo Express, RegioJet) on JR2027, with depot ends and foreign ends. 35 lines, 119 vehicles.",
+   "pipeline": "pipeline/local-rail",
+   "build": "python pipeline/local-rail/build_trains.py long",
+   "fetch": "python pipeline/md-cr/scripts/01_parse.py --year 2027 (JR2027.ZIP in md-cr/data/raw/jr2027/); vagonweb in the owner's Chrome",
+   "sources": [
+    {
+     "name": "CIS JŘ national rail timetable JR2027",
+     "url": "ftp://ftp.cisjr.cz/draha/celostatni/szdc/2027/JR2027.ZIP",
+     "role": "timetable",
+     "note": "Fetched 2 Dec 2026 (published that day); md-cr/scripts/01_parse.py --year 2027 → md-cr/data/derived/jr2027/trains.json; trains running all of Mon–Fri 11–15 Jan 2027"
+    },
+    {
+     "name": "Save-game export (autosave of 2 Dec 2026, 16:47)",
+     "role": "other",
+     "note": "Read-only export by the pak session: every rail line with its schedule entries and convoys, every rail stop in the Moravian-Silesian area (local-rail/data/raw/save/2026-12-02/*.tsv). The change lists compare each card with it."
+    },
+    {
+     "name": "vagonweb.cz compositions",
+     "url": "https://www.vagonweb.cz/razeni/",
+     "role": "compositions",
+     "note": "Read in the owner's Chrome (Claude in Chrome); scripted requests get a JavaScript check since Dec 2026. 2027 where listed, else the same train's 2026 record."
+    },
+    {
+     "name": "Engineering works: pid.cz/zmeny, ČD works timetables cz-k<KJŘ>-2027vyluka<NN>.pdf, ODIS notices",
+     "role": "timetable",
+     "note": "Checked 2 Dec 2026; long works modelled, short ones listed under Not modelled"
+    }
+   ],
+   "networkDate": "Workdays Mon–Fri 11–15 Jan 2027 (JR2027, valid from 13 Dec 2026)",
+   "updateRecipe": [
+    "Parts: pipeline/local-rail/jr27_parts/*.json (scripts jr27_*.py on the shared builder build_012_014_235.py, RAIL_YEAR=2027).",
+    "Preview one part: python pipeline/local-rail/build_trains.py part <script>.",
+    "Rebuild: python pipeline/local-rail/build_trains.py long (or all, which also checks every 2026 built card is carried or listed as gone).",
+    "A new save export (pak session) goes to local-rail/data/raw/save/<date>/; point SAVE_DIR in build_trains.py at it.",
+    "pnpm sync, then node tools/carry-rail-marks.mjs only for marks not yet carried; commit and push."
+   ],
+   "notes": "Parts: Ex7 · R17 Praha – Veselí nad Lužnicí; Praha – Ústí nad Labem and R23; West of Praha and R24; R18 Slovácký expres; Praha – Brno – Břeclav and Leo Express Bratislava; Praha – Ostrava, Ex2, Ex4 and R8. In-game change list at the top compares every card with the save of 2 Dec 2026.",
+   "dependsOn": [
+    "pipeline/md-cr"
+   ],
+   "rawSnapshots": [
+    "md-cr/data/raw/jr2027/JR2027.zip (2 Dec 2026)",
+    "local-rail/data/raw/save/2026-12-02/",
+    "local-rail/data/raw/works/2026-12-02/"
+   ],
+   "sync": "Rebuilt from stored raw data by pipeline/local-rail in the working folder; copied here by pnpm sync, committed and pushed.",
+   "kbNotes": [],
+   "refreshTriggers": [
+    "JR2027 changes during the year (monthly CIS folders)",
+    "a new save export",
+    "JR2028, Dec 2027"
+   ],
+   "publishes": [
+    {
+     "at": "2026-12-02T16:22:10.000Z",
+     "version": 1,
+     "note": "JR2027: merged from the 2026 rail sheets; change list against the save of 2 Dec 2026"
     }
    ]
   }

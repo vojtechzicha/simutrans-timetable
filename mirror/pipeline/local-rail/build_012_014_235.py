@@ -18,10 +18,14 @@ import sys
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-TRAINS = os.path.join(ROOT, 'pipeline', 'md-cr', 'data', 'derived', 'trains.json')
+# RAIL_YEAR=2027 (2 Dec 2026): the JR2027 data (md-cr/data/derived/jr2027/trains.json, 01_parse.py --year 2027) and the
+# ordinary week Mon–Fri 11–15 Jan 2027. Default 2026: the JR2026 sheets rebuild byte-identical.
+YEAR = os.environ.get('RAIL_YEAR', '2026')
+TRAINS = os.path.join(ROOT, 'pipeline', 'md-cr', 'data', 'derived', 'trains.json') if YEAR == '2026' else \
+    os.path.join(ROOT, 'pipeline', 'md-cr', 'data', 'derived', 'jr' + YEAR, 'trains.json')
 OUT = os.path.join(ROOT, 'archive', 'Local Trains 012 014 210 212 235.html')  # archived 9 Oct 2026
 PA = {'0001', '0028', '0029', '0030'}
-WEEK = [dt.date(2026, 10, d) for d in range(5, 10)]
+WEEK = [dt.date(2026, 10, d) for d in range(5, 10)] if YEAR == '2026' else [dt.date(2027, 1, d) for d in range(11, 16)]
 LONG_STAY = 5
 WAIT = ' class="wait"'
 MIN_TURN = 10
@@ -632,8 +636,34 @@ def run(line_defs, out, listed, along=False, inv_svcs=None, **page_kw):
                     seen.setdefault((t['stop'], (o_ + k * iv) % 240), set()).add(grp)
     clash = {k: v for k, v in seen.items() if len(v) > 1}
     print('same stop, same offset:', clash or 'none')
-    open(out, 'w', encoding='utf-8').write(page(lines, **page_kw))
+    html_ = page(lines, **page_kw)
+    if os.environ.get('RAIL_PART'):  # build_trains.py: one part of a merged sheet, as JSON (2 Dec 2026)
+        write_part(os.environ['RAIL_PART'], lines, html_, page_kw)
+        return
+    if out is None:  # a jr27_* part run on its own: checks and the summary only
+        print('part not written (run it through build_trains.py), vehicles', sum(x['vehicles'] for x in lines if not x['L'].get('temporary')))
+        return
+    open(out, 'w', encoding='utf-8').write(html_)
     print('wrote', out, 'vehicles', sum(x['vehicles'] for x in lines if not x['L'].get('temporary')))
+
+
+def write_part(path, lines, html_, page_kw):
+    """The pieces of a built page that build_trains.py puts on a merged sheet: the area sections with their line
+    cards, the coverage rows, the Not modelled items, and per line its vehicle-table row and typed entries."""
+    a = html_.index('</p>', html_.index('<p class="small muted">Vehicles = round trip')) + len('</p>')
+    c = html_.index('<h2 id="coverage">')
+    n = html_.index('<h2 id="notmodelled">')
+    cov = html_[html_.index('<tbody>', c) + len('<tbody>'):html_.index('</tbody>', c)]
+    nm = html_[html_.index('<ul>', n) + len('<ul>'):html_.rindex('</ul>')]
+    part = {'areas_html': html_[a:c].strip(), 'coverage_rows': cov, 'not_modelled_html': nm,
+            'lines': [{'id': x['L']['id'], 'name': x['L']['name'], 'area': x['L']['area'], 'A': x['A'], 'B': x['B'],
+                       'every': x['L']['every'], 'cycle': x['cycle'], 'vehicles': x['vehicles'],
+                       'temporary': x['L'].get('temporary'),
+                       'group': x['L'].get('couple_with', x['L'].get('same_vehicles_as', x['L']['name'])),
+                       'entries': [{k: t[k] for k in ('stop', 'dir', 'off', 'also', 'real', 'stay')} for t in x['entries']]}
+                      for x in lines]}
+    json.dump(part, open(path, 'w', encoding='utf-8'), ensure_ascii=False)
+    print('part', path, 'vehicles', sum(x['vehicles'] for x in lines if not x['L'].get('temporary')))
 
 
 if __name__ == '__main__':

@@ -46,7 +46,8 @@ both in full (S6 until 19 Oct).
 
 ## Game facts (what is built in the owner's save)
 - **Track ends:** Rokycany, Blatná, Čimelice (west), Veselí nad Lužnicí (Praha – Tábor line), Blatno u Jesenice, Most (U12),
-  Ústí nad Labem on the S4 corridor. Lovosice branches not built; Mšeno built but no workday trains. Treat these as hard ends.
+  Ústí nad Labem on the S4 corridor. The save export of 2 Dec 2026 has stations but no track graph: the ODIS sheet and U1 cut at
+  the last station the save has, and list the ends for the owner to confirm. Lovosice branches not built; Mšeno built but no workday trains. Treat these as hard ends.
 - East sector was built by hand by the owner: check the save's line list before adding lines (S4 sheet adds only missing lines).
   Ask the fleet desk / engine session for a headless export when the game is closed.
 - Placeholder lines without vehicles exist in the save (Ex6/1–4, Os123 [U13]).
@@ -61,7 +62,34 @@ both in full (S6 until 19 Oct).
 - Foreign ends (long distance): lines end at the first station after the border (Čadca, Chałupki, Zebrzydowice, Púchov, Kúty/Hohenau
   + 10 min per station beyond).
 
+## The JR2027 sheets (2 Dec 2026)
+The owner merged every rail sheet into three: **Trains: PID**, **Trains: ODIS** and **Trains: long distance**, on JR2027.
+- **Sorting:** PID = lines with a PID number (CIS 10xx / 11xx), plus the non-PID regional lines that were on the Prague-region
+  sheets or join them (U-lines, 010/260, 212 to Havlíčkův Brod) as "neighbouring lines"; long distance = lines with a national
+  number (Ex, R9/R16–R26, IC, LE, RJ, R8); ODIS = the Moravian-Silesian regional lines.
+- **Build:** `python pipeline/local-rail/build_trains.py pid|odis|long|all`. Each part is a `jr27_*.py` script on the shared
+  builder, built in its own process (`RAIL_YEAR=2027`, `RAIL_PART`); `jr27_parts/*.json` lists the parts, which 2026 card each
+  new card continues (`old`), the 2026 cards that disappear (`gone`) and the save lines each card stands for (`save`).
+  `build_trains.py all` stops if a 2026 card marked built is on no new card and not in `gone`.
+  `build_trains.py part <script>` previews one part. The 2026 scripts (`build_*.py`) still rebuild the old sheets byte-identical.
+- **Data:** JR2027 (`01_parse.py --year 2027` → `md-cr/data/derived/jr2027/trains.json`), ordinary week Mon–Fri 11–15 Jan 2027.
+  `jr_diff.py <old script>` lists what JR2027 does to each modelled 2026 train; `jr27_list.py` lists trains by line or station.
+- **The save check:** every card names its line(s) in the save (`save` in the fragment). The change list on each sheet compares
+  the card's typed values with the save export of 2 Dec 2026 (`local-rail/data/raw/save/2026-12-02/`, made read-only by the pak
+  session from the owner's autosave), stop by stop, plus the vehicle count. It found, e.g., S75 with 2 trains in the save
+  against the 3 its round trip needs. For a line built from a 2026 sheet the change list is "save → 2027"; the old card's
+  values are kept in `_logs/<key>.changes.json`.
+- **Marks:** `node tools/carry-rail-marks.mjs` (after `pnpm sync`) carries each built mark to the new card: with the new hash
+  when nothing is to be typed, with the old hash ("changed since") when the card or the save differs. The owner presses
+  Entered after typing.
+- **Owner additions in the save are kept:** extra timing points the owner typed (Pardubice and Zámrsk on 010, Svitavy on 260)
+  go on the card at the 2027 minute; game-only entries such as depot sidings go in the fragment's `save_keep` and the change list
+  says "keep your entry at …" with the new offset. A save line that only duplicates another goes in `save_delete`.
+- **Vehicles:** vagonweb only through the owner's Chrome, one tab, a few seconds between pages: five parallel lookups on
+  2 Dec 2026 got "Access denied" for a while. 2027 first (still sparse in December), else the same train's 2026 record.
+
 ## Refresh
-The rail data is JR2026 (`ftp.cisjr.cz/draha/celostatni/szdc/2026/JR2026.zip`, parsed by `md-cr/scripts/01_parse.py` into
-`md-cr/data/derived/trains.json`). The national timetable changes on **13 Dec 2026** (JR2027): every rail sheet needs a refresh then
-(RegioJet ÚK takes over U1/U3/U32/U51/U54).
+The rail data is JR2027 (`ftp.cisjr.cz/draha/celostatni/szdc/2027/JR2027.ZIP`, fetched 2 Dec 2026, parsed by
+`md-cr/scripts/01_parse.py --year 2027`). The 2026 sheets stay on JR2026 (`md-cr/data/derived/trains.json`) and are superseded.
+Monthly folders on the FTP (`2027/2026-12/` …) hold cancellations and works variants; they are not read. Next full change:
+JR2028, December 2027.

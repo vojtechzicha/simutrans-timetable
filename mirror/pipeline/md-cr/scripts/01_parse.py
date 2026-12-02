@@ -9,8 +9,15 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 _Y = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))['service_day'][:4]
+# --year 2027 (2 Dec 2026): parse another year's zip into data/derived/jr<year>/trains.json; without it, the
+# config year goes to data/derived/trains.json as before (the JR2026 sheets keep rebuilding from that file).
+if '--year' in sys.argv:
+    _Y = sys.argv[sys.argv.index('--year') + 1]
+    OUT = os.path.join(ROOT, 'data', 'derived', 'jr' + _Y, 'trains.json')
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+else:
+    OUT = os.path.join(ROOT, 'data', 'derived', 'trains.json')
 ZIP = os.path.join(ROOT, 'data', 'raw', 'jr' + _Y, 'JR' + _Y + '.zip')
-OUT = os.path.join(ROOT, 'data', 'derived', 'trains.json')
 
 
 def tmin(timing):

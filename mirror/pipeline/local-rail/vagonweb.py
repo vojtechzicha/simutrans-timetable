@@ -53,9 +53,10 @@ def main():
     cat = sys.argv[3] if len(sys.argv) > 3 else 'Os'
     name = sys.argv[4] if len(sys.argv) > 4 else ''
     zeme = sys.argv[5] if len(sys.argv) > 5 else 'ČD'  # the operator code on vagonweb, e.g. ARV for Arriva (R26)
+    year = sys.argv[6] if len(sys.argv) > 6 else '2026'  # 2027: the JR2027 compositions (2 Dec 2026)
     curl('https://www.vagonweb.cz/razeni/', 'https://www.vagonweb.cz/')  # session cookie
     for n in nums:
-        r, p, s = train(n, relace, cat=cat, name=name, zeme=zeme)
+        r, p, s = train(n, relace, year=year, cat=cat, name=name, zeme=zeme)
         print(f'{cat} {n}: {r}\n   planned: {p}\n   seen: ' + '; '.join(f"{d} {','.join(u) or '?'}" for d, u in s[:10]))
         time.sleep(0.7)
 

@@ -487,6 +487,22 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   differs from the published file is a content change: summarise it per sheet and ask before publishing, even with nothing built.
   "windows pc will never come back, finish it": pak paths were repointed to the Mac checkout (`kb/related-projects.md`).
 
+## 2 Dec — the rail sheets on JR2027, in three
+- **2 Dec:** "Bring the train sheets into PID, ODIS and long-distance. Bring them into 2027 using all sources and for the built ones
+  use the change mechanism to track. Be precise" → asked which structure: "Merge into 3 sheets" (Trains PID / ODIS / long distance),
+  ODIS as a new design of every ODIS S/R line. Sorting: PID number → PID sheet (with the neighbouring regional lines), national
+  number → long distance. "Redesign RJ/LE fully": nothing on the old RegioJet / Leo Express sheets binds a redesign.
+- JR2027 was on the CIS FTP the same day. Before designing, every 2026 script was rebuilt on JR2026 and compared with the
+  published sheet (no drift, CRLF only), and `jr_diff.py` matched each modelled train to JR2027. Rank candidates by line number
+  and station overlap before minutes: by minutes alone S2 Kolín looked replaced by R41, while it was only renumbered (25837 → 5837).
+  A number can also be reused for another train (S9 9147 no longer reaches Milovice).
+- The owner closed the game for a read-only save export, and every change list compares the card with the save, not only with
+  the old sheet. It found what the sheets alone could not: S75 with 2 trains instead of 3, R45 every 210, S40 Slaný never moved
+  to 91, 062 / 064 offsets in the wrong hour, missing entries. The owner's own additions in the save (timing points at Pardubice,
+  Zámrsk, Svitavy; Kolín sidings on S2, R23, R42) are kept with 2027 values, not "fixed" away.
+- "Use CiC": vagonweb now blocks scripts with a JavaScript check; it reads fine in the owner's Chrome. Five parallel tabs got
+  "Access denied" for a while ("vagonweb works for me" — it recovered): one tab, slowly.
+
 ## 2 Dec — Prague MHD on the 13 Dec timetable, the bus-types poll
 - **2 Dec:** "Update the Prague MHD sheets for the new timetable and setup the job to get the bus types" → today's PID export already
   runs to 15 Dec, so the 13 Dec timetable could be read before it starts (Tue 15 Dec). The 9 Dec vs 15 Dec diff showed what 13 Dec

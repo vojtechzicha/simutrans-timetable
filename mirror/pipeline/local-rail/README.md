@@ -6,7 +6,259 @@ Os/Sp lines designed with `../rail-design-rules.md`. Data: `../md-cr/data/derive
 
 `check_track.py` (25 Oct 2026) lays a sheet's lines out as the game runs them and flags trains that meet where the real timetable never has a meeting (single-track conflicts); see its docstring. `check_followers.py` (same day) lists, for every timing point, the closest faster real train behind it (the follower check of the S9 sheet, which had been only in a scratchpad).
 
-## S9 · S2 · R49 · R17 · Ex7 (16 Oct 2026, current)
+## JR2027: Trains PID · Trains ODIS · Trains long distance (2 Dec 2026, current)
+
+The owner merged every rail sheet into three sheets on JR2027 (valid from 13 Dec 2026): `python pipeline/local-rail/build_trains.py pid|odis|long|all`
+writes `Trains PID.html`, `Trains ODIS.html`, `Trains long distance.html` in the project root. The 2026 sheets below are superseded; their
+scripts still rebuild them byte-identical (JR2026 is the default year).
+
+- **Data:** `../md-cr/scripts/01_parse.py --year 2027` → `../md-cr/data/derived/jr2027/trains.json` (JR2027.ZIP of 2 Dec 2026, sha256
+  0ccad3d9…). `RAIL_YEAR=2027` switches the shared builder to it and to the week Mon–Fri 11–15 Jan 2027.
+- **Parts:** each `jr27_*.py` script is one part (the shared builder, its own `load()` adjustments, its own process). `jr27_parts/*.json` lists
+  the parts per sheet, and per new card the 2026 card it continues (`old`), the 2026 cards that disappear (`gone`), the save lines it stands for
+  (`save`), owner additions kept (`save_keep`) and save lines to delete (`save_delete`). `build_trains.py all` stops if a 2026 card marked built
+  (`built_2026-12-02.json`) is on no new card and not in `gone`. `build_trains.py part <script>` previews one part into `_logs/`.
+- **Change list:** each sheet starts with "In the game": per line what to type into the save, from the save export of 2 Dec 2026
+  (`data/raw/save/2026-12-02/`, read-only, pak session): stops, timed entries (paired by nearest offset), vehicles. `jr27_changes/<sheet>.json`
+  says per card whether something is to be typed; the repo's `tools/carry-rail-marks.mjs` carries the built marks with it.
+- **Tools:** `jr_diff.py <2026 script>` (what JR2027 does to each modelled 2026 train), `jr27_list.py --svc N --at Station` (JR2027 trains).
+- **Vehicles:** vagonweb in the owner's Chrome (scripts get a JavaScript check since Dec 2026; one tab, slowly); 2027 where listed, else 2026.
+- **Works:** ČD works timetables of 2027 in `data/raw/works/2026-12-02/` (S11/S12 buses all year, Ex5 Mondays to Děčín, short ones listed).
+
+Per-part notes follow (from `jr27_notes/`). `jr27_s75.py`: S75 unchanged from 2026 (same trains, Beroun :59, Zbečno :26, Rakovník :56, 3 vehicles; the save has 2).
+
+### JR2027: S9 · S2 · R49 and the Benešov lines (jr27_s9_s2.py, 2 Dec 2026)
+
+Part of Trains PID. From build_s9_s2.py and build_benesov.py; JR2027 week Mon–Fri 11–15 Jan 2027; save export of
+2 Dec 2026 16:47 (data/raw/save/2026-12-02) for the save check.
+
+- **S9 restructured in JR2027.** 25xx now run Milovice – Praha hl. n. – Benešov every 30 (2026 S9 Benešov minutes south
+  of Praha); 91xx run only Praha hl. n. – Strančice every 30. Fewest moves against the save (Os221/2 Milovice – Strančice
+  7 trains, Os221/1 Praha – Benešov 4): card s9m "S9 Milovice" (Os221/2) is extended to Benešov, 8 vehicles (rep 2553 /
+  2548); card s9b, now "S9 Strančice" (Os221/1), is cut at Strančice, 3 vehicles (rep 9147 / 9146, real 6-min turn at
+  Praha hl. n.: in :25, out :31). Both 9142 and 9144 arrive at :28 / :56 and would need a 4th vehicle.
+- S9 Milovice timing points: the 2026 sets of both lines, minus Praha-Vysočany and Praha-Vršovice going out (IC 560
+  3½ min and long-distance trains 3 min behind, check_followers.py on JR2027); Praha hl. n. timed both ways (2 min).
+- **S2 Kolín:** Os 25837 / 25840 are Os 5837 / 5840 in JR2027 (same pattern, Praha :56, Kolín :32). **S2 Nymburk:** same
+  legs 5831 / 5838 / 5843 / 5850, Praha :27 every hour (was :19), 3 vehicles.
+- **R49:** same trains, Holešovice :01 (was :05). R49 Olbramovice returns on Sp 2482 (Olbramovice 16:36 via Praha-Malešice)
+  instead of Sp 2474 (via hl. n.): 2474 now stands 11 min at hl. n. and reaches Holešovice 2 min before the next
+  departure (3 vehicles). turns [60, 10] as in 2026 (the other hour at Olbramovice is R49 Tábor's). 2 vehicles.
+- 223, 222 unchanged; 220 ±3 min.
+- Works cards s9mv, r49v, r49ov, xs9 gone (works ended 3 Nov 2026; XS9 in the save is line 100909 without buses).
+- JR2027 names Praha-Horní Počernice "P.-Hor. Počernice": base.FULL maps it back, as the 2026 script did.
+- check_track.py: only the known false flag Praha-Hostivař – Rokytka odbočka (R49 out via hl. n., back via Malešice).
+
+### S1, S61, R41, R42 (JR2027, `jr27_s61.py`, Trains PID)
+
+PID lines on the Kolín / Nymburk tracks built by hand in the save, on no 2026 sheet; designed 2 Dec 2026 on JR2027.
+- S1 Český Brod (Os 8635 / 8636) every 30: Masarykovo :01 / :31, Český Brod :24 / :54. 4 vehicles.
+- S1 Poříčany (Os 9341 / 9340) every 30: Masarykovo :11 / :41, Poříčany :06 / :36. 4 vehicles.
+- S61 (RegioJet, Os 28245 / 28248 / 28247 / 28246): one line every 60 through both hourly round trips (Praha :20 and :52,
+  Úvaly :15 and :42), so every departure is real. 3 vehicles.
+- R41 Kolín (1521 / 1524) every 60: Praha :55, Kolín :32; Pečky timed; the save's timing points at Praha-Libeň, Český Brod and
+  Poříčany kept at the 2027 real minutes. 3 vehicles.
+- R41 Kutná Hora (1523 / 1526) every 60: Praha :28, Kutná Hora :47 (real 7-min turn); Kolín, Poříčany, and the save's timing
+  points. 3 vehicles.
+- R42 (2431 / 2432) every 60: Masarykovo :47, Kolín :59 (real 6-min turn); Nymburk timed. Afternoon peak direction is outbound
+  (back only 14:59 – 16:59). 3 vehicles; the save's Kolín sidings variant (4 vehicles) noted on the card.
+- Save lines: Os011/2 = 2058, Os011/1 = 65, Os011/3 = 2126, Sp011/2 = 2627, Sp011/1 = 2059, Sp231 = 2055.
+
+### jr27_s5 — S5 family, S54 / S65 Hostivice, Rakovník, Kralupy and Straškov lines (PID sheet)
+Sources: CIS JŘ JR2027 (published 2 Dec 2026), workdays 11–15 Jan 2027; save export of 2 Dec 2026 16:47 (save check);
+pid.cz/zmeny of 2 Dec 2026 (no works on these lines into 2027). vagonweb could not be read (Cloudflare block on
+2 Dec 2026): vehicle types are the 2026 ones.
+- Masarykovo nádraží reopens 13 Dec 2026: S5 + S45 (9822 / 9829, :30 / :19) and R45 (1570 / 1577, S:00 / L:53) run
+  from Masarykovo on their annual minutes; the 2026 Bubny / Výstaviště adjustments are dropped. R45 keeps 1 vehicle
+  with the real 7-min Masarykovo turn.
+- S45 shuttle renumbered 17148 / 17149 (Kladno L:44, Ostrovec S:04).
+- S54: the JR2027 S54 trains start at Praha-Smíchov as S65 numbers (25954, 25958 out; 25959, 25963 back). Card s54
+  stays the Hostivice circuit (cut legs at Hostivice, 1 vehicle): Hostivice L:54 to Noutonice, L:05 to Středokluky
+  (real 18:05, moved an hour by step 60). New card s65h: S65 Smíchov :24 → Hostivice :49, back :52 → :20, 1 vehicle
+  (real 3/4-min turns) — the hourly S65 short that feeds S54.
+- Straškov circuit: 12314 → 12312. Roudnice – Bříza: turn 3 at Bříza (arrival 14:42½) keeps 1 vehicle.
+- Unchanged trains: S50, S57 (16716 cut / 16773), U12 (6718 / 6711 cut, Die Länderbahn), U13 (6519 / 6520, RegioJet ÚK),
+  Lužná – Jirkov (Jirkov turn 4 min), S40 Louny, S40, S44.
+
+### jr27_s4 — S4, S32, U32, S43, S23 (PID sheet)
+Sources as jr27_s5. ČD 2027 works PDFs exist only for KJŘ 090 Ex5 (Monday works to Dresden 14 Dec 2026 – 8 Nov 2027;
+Zürich coaches) — long-distance sheet.
+- S4 back at Masarykovo (9636 / 9635: :10 / :45; 6918 / 6917: :40 / :15); the Bubny minutes are unchanged, so every
+  timing point keeps its real minute (Roudnice towards Ústí :02, Bohušovice :40, Nelahozeves :29 / :26).
+- S4 Ústí 2nd unit: coupled at Masarykovo (5 min) and at Kralupy towards Praha (10 min), as in 2026.
+- S32 on 6416 (Lysá 16:18, keeps S:18) / 6413; Sebuzín is a new stop. U32 renumbered 6443 / 6446 (Štětí S:05).
+- S43, S23 the same trains.
+
+### jr27_west — S7, S7 Řevnice, S76, S6, S65, S70, Hořovice – Rokycany, S60, Březnice – Čimelice, S20 (PID sheet)
+Sources as jr27_s5. Track ends Rokycany, Blatná, Čimelice unchanged.
+- S6 final state from Praha-Smíchov; card s6z (works until 19 Oct 2026) is gone.
+- S65 regular: Smíchov :00 / :52 (25920 / 25921), Rudná :47 / :10; real 7-min Smíchov turn (arrival :52½) keeps
+  2 vehicles. Hostivice is timed both ways (reverses, 9 and 6 min).
+- S76: Zadní Třebaň S:33; Všeradice timed both ways (in 2027 the train to Lochovice waits there).
+- S20: Kolín :36; S20 Čáslav back on 5956 (Čáslav L:03).
+- R16, R26, Ex6 left to the long-distance sheet; the Rokycany copies of Ex6 and the S65 December works logic dropped.
+
+### JR2027: local trains 012 · 014 · 235 · 210 · 212 (jr27_local_east.py, 2 Dec 2026)
+
+Part of Trains PID. The LINES of build_012_014_235.py with these JR2027 changes (Mon–Fri 11–15 Jan 2027):
+- 014: Uhlířské Janovice leg Os 22223 (15:33) instead of Os 22225 (now 17:31, crosses an earlier train); same minutes as 2026.
+- 210 Čerčany + Čisovice: Čerčany leg Os 9015 (15:55) instead of Os 9017 (now waits only 18 min at Týnec while a
+  Čerčany – Týnec shuttle runs). Čisovice / Dobříš trains leave Praha hl. n. at :25 (no wait at Vršovice any more), so the
+  Vršovice timetable entry goes and the 2026 Vršovice-start extra trains are ordinary trains. Praha-Krč closed.
+- 235 / 235 short: Malešov stay 4 min, still the hourly crossing, kept timed as a wait point.
+- 212 Havlíčkův Brod: the Ledeč crossing now has the train to Zruč waiting :18 – :26; both Ledeč entries timed.
+- check_track.py (RAIL_YEAR=2027): no meeting outside real crossing places. 23 vehicles, as in 2026 and in the save.
+
+### JR2027: S49 (jr27_s49.py, 2 Dec 2026)
+
+Part of Trains PID. Same trains 28144 / 28145; Praha-Hostivař :04 / :34 (was :03), Roztoky :15 / :45. 3 vehicles.
+
+### jr27_local_mb — 062, 064, 064N, 010S, 010, 260 Os, 260 Sp (PID sheet, neighbouring lines)
+Port of the hand-written "Local Trains 010 062 064 260.html" (3 Oct 2026) to the shared builder, same ids.
+- 062 (6044 / 6051), 064 (8534 / 8533), 064N (legs 8544 shifted +60, 8529, 6045 with MB hl. n. as a mid boundary):
+  JR2027 = JR2026. MB hl. n. towards Nymburk now S:38 (98; was 101), because 8529 reaches MB at :35.
+- 010S (5015 / 5020), 010 (5021 / 5022, real 4-min Česká Třebová turn): Kolín :46. Timed: Přelouč, Choceň, Česká
+  Třebová, Záboří (towards Kolín); Zámrsk dropped (1 min in 2027).
+- 260 Os (4771 / 4778): Česká Třebová L:04. 260 Sp (1757 / 1754): S:49 / S:33; no Opatov stop.
+- First full inventory of these lines: town shuttles and single trains listed.
+
+### Ústí nad Labem region: U1 (JR2027, `jr27_ustecky.py`, Trains PID)
+
+Redesign of the old RegioJet sheet's U-lines (owner, 2 Dec 2026: not binding). Save of 2 Dec 2026: rail stations only at Ústí
+hl. n., Ústí západ, Most, Třebušice, Jirkov zastávka, Chomutov město, Chomutov (and an empty U1 line over those); none at
+Děčín, Teplice, Bílina, Litvínov, Kadaň or between Ústí západ and Most.
+- U1 (CIS 4001, RegioJet from 13 Dec 2026; Os 6828 / 6829 reduced to the built stations): Ústí hl. n. :58, Most :00 / :05
+  (9 min, timed), Chomutov :34 (11-min turn joining two real trains); 61 min at Ústí. 4 vehicles.
+- U3 (4003) and U5 (4005): no built stations beyond Ústí / before Most; not modelled. U51 (4051) also has an empty save line.
+- To check: whether the track Ústí západ – Most exists (the 14 Oct 2026 sheets said the S4 corridor track ends at Ústí).
+
+### Trains ODIS (JR2027, 2 Dec 2026): jr27_odis_ostrava.py, jr27_odis_opava.py, jr27_odis_beskydy.py
+
+New sheet, nothing built from a sheet before. Design by `../rail-design-rules.md` on JR2027, workdays Mon–Fri 11–15 Jan 2027.
+
+- **Line numbers:** ODIS lines are CIS 80NN = S NN, 8061 = R61, 8066 = R66 (weekends only). The save's labels follow the
+  same scheme; some changed meaning in JR2027 (save S9 Kunčice shuttle = 2027 S1; save R61 Návsí – Svinov = 2027 S9;
+  2027 R61 = Ostrava-Svinov – Opava – Krnov; 2027 S2 runs through Opava – Ostrava – Český Těšín – Mosty u Jablunkova).
+- **Bohumín – Chałupki:** MSK-ordered shuttle without a line number, modelled every 120 on Os 2958 / 2961 (approximate:
+  real departures up to 16 min off). Listed for the owner to check.
+- **Rep trains:** S1 12851/12854, S2 3421/3430, S4 3008/3002 (+ Karviná 3042/3045), S7 2918/2923 (reverses at Český
+  Těšín), S9 2873/2874, S21 12866/12867, Chałupki 2958/2961, R61 1614/1617, S10 3468/3473, S11 13423/13422,
+  S12 13473/13472, S13 23474/23475, S19 cut 3524/3525 at Valšov, S17 cut 13510/13515 at Nové Heřminovy, S3 3314/3317,
+  S6 3124/3169 (every 30), S6 Valašské Meziříčí 13126/13129, S6 Frenštát 13128/13131, S5 12926/12927,
+  S8 3370/3377, S31 23322/23323, S32 23362/23363, S33 13330/13331 (cross at Odry; 13328 would meet the back train
+  on Odry – Odry-Loučky, check_track.py), S33 Budišov cut 13312/13313 Vítkov – Budišov, S34 13374/13375.
+- **Track ends (save of 2 Dec 2026, 16:47; no track graph):** a station that exists in the save is taken as reachable.
+  Not in the save: Krnov – Jindřichov ve Slezsku – Jeseník (S15; only a waypoint past Krnov), Třemešná – Osoblaha
+  (S16), Nové Heřminovy – Vrbno (S17 cut at Nové Heřminovy; the save's empty Os313 ends there), Valšov – Rýmařov (S19
+  cut at Valšov; the save's Os310/1 also turns at Valšov), Bruntál – Malá Morávka (S18, weekends only anyway).
+  The save's S11 line (Os317/1, no trains) ends at Kozmice plus waypoints though Hlučín station exists: S11 is
+  designed to Hlučín. Klokočov (between Vítkov and Budišov) has no stop in the save.
+- **Works:** cz-k317-2027vyluka01: buses replace S11 and S12 for the whole JR2027 year (13 Dec 2026 – 11 Dec 2027, except
+  22 – 25 Jul) → S11 NAD / S12 NAD synthetic bus legs (hourly, PDF minutes) and the train cards marked temporary
+  "after the works". Short works listed only: cz-k271-2027vyluka01 and cz-k321-2027vyluka01 (14 – 15 Dec 2026),
+  cz-k323-2027vyluka01 (14 – 18 Dec 2026). PDFs in data/raw/works/2026-12-02/.
+- **Vehicles:** vagonweb could not be read (rate-limited in the owner's Chrome); types are those of the save's existing
+  ODIS lines ("type as in the save"), operator from JR2027 ResponsibleRU.
+- **Single track:** check_track.py: no real flags after the S33 fix. Remaining flags are different routes between the
+  same two locations (S7 via Karviná vs S9 via Havířov; S1 via Vítkovice vs S2 via Ostrava hl. n.) and S6 × S8 near
+  Ostrava hl. n. (assumed double track; to check).
+
+### JR2027: Ex7 · R17 to Veselí nad Lužnicí (jr27_ld_south.py, 2 Dec 2026)
+
+Part of Trains long distance. Same trains as 2026 (R 721 / 712, IC 537 / 530; R 326 / 324 from Gmünd as extra real
+trains). R17 Praha :45 (was :46), Benešov back :32, Tábor back :01; Ex7 Praha :20 (was :21). Veselí track end; Ex7
+gets Veselí at its passing minute (load()). The two cards of the Ex7 · R17 sheet are duplicates of the S9-sheet cards
+(one line each in the save: R17/1, Ex7/1) and go to "gone".
+
+### Praha – Ústí nad Labem and R23 (JR2027, `jr27_ld_north.py`, Trains long distance)
+
+From build_s4.py, same structure; JR2027 Mon–Fri 11–15 Jan 2027.
+- R20 (R 684 / 685, depot R 684 / 695): Praha :47, Ústí :42; Kralupy and Lovosice timed; depot out :24, in :35. 5 vehicles.
+- Ex5 (EC 176 / 173, Tue–Fri and Monday records merged as before): Praha S:31, Ústí S:13; depot out S:04, in L:51. 2 vehicles.
+  Monday works in Germany 14 Dec 2026 – 8 Nov 2027 (ČD cz-k090-2027vyluka01): ends at Děčín, Praha – Ústí unchanged.
+- R15 (R 610 / 613): Praha L:31, Ústí L:14. JR2027 has real R15 depot runs (R 606 from the depot L:09, R 613 to it S:31 → S:39),
+  replacing the 2026 copy of Ex5's minutes; turns [10, 10, 5, 10]. 2 vehicles.
+- R23 (R 1306 / 1311): Kolín L:26 (was L:20), Ústí S:24 (was S:33); designed stabling at Ústí západ (hl. n. L:41 → západ L:44,
+  západ S:11 → hl. n. S:14). 3 vehicles. The save also has a Kolín sidings run (owner's); the card says how to keep it.
+- Depot: JR2027 raw names "Vl.01435 PHAjih odj." / "vj."; the cards use the game's halt name "Praha ONJ - skupina C".
+- Save lines: R20/2 = 112, Ex5/1 = 47, R15/1 = 109 (0 vehicles), R23 = 436.
+
+### West of Praha and R24 (JR2027, `jr27_ld_west.py`, Trains long distance)
+
+From build_beroun.py and build_s5.py; JR2027 Mon–Fri 11–15 Jan 2027.
+- R16 (R 762 / 771) cut at Rokycany: Praha :04 (was :05), Rokycany :33; Beroun timed. 3 vehicles.
+- Ex6 Cheb (IC 560 / 561, cut at the Rokycany passing minute): Vysočany S:15, Praha S:35, Rokycany S:10. 2 vehicles.
+- Ex6 München (EC 352 / alex 357): from JR2027 the trains start and end at Praha-Holešovice, not Vysočany; CIS line 36 or none,
+  so load() builds the Rokycany copies by train number (35x / 36x, 55x / 56x). Holešovice L:16, Praha L:35, Rokycany L:10. 2 vehicles.
+- R26 (R 1172 / 1171, Malešice depot runs from raw): Malešice L:02 → Praha L:13, out L:22; back Praha S:29 → Malešice S:48.
+  The depot run now meets the next departure: 3 vehicles (2026: 4).
+- R24 (R 1226 / 1229): back to Praha Masarykovo nádraží (L:00, in S:53, real 7-min turn); no Výstaviště stop. 2 vehicles.
+- Save lines: R16/1 = 91 (Beroun towards Rokycany typed 2, sheet 52), Ex6/2 = 107, Ex6/1 = 2649, R26 = 224 (0 vehicles), R24 = 145.
+
+### R18 Slovácký expres on JR2027 (jr27_ld_r18.py, Trains long distance)
+
+- Same design as build_r18.py: R18 (RAILL 193 + Staré Město Bmz, primary) and R18 Luhačovice (750.7 + 5 through coaches, "Couple with R18, wait up to 10 min" at the Praha depot entry and at Staré Město towards Praha). Rep trains unchanged: R 891 / R 884; 5 + 6 vehicles.
+- JR2027 names the Praha Jih depot location "Vl.01435 PHAjih odj." (was "Praha Jih"): the depot legs read that name.
+- Minute changes: Praha depot S:34 → S:33, Vršovice S:47 → S:48, Pardubice out S:02 → S:08 (now a 7-min stop), back Pardubice L:00 → L:56, Praha hl. n. L:11 → L:09, Vršovice → depot L:21 → L:18, Luhačovice S:31 → S:29, Uherský Brod S:57 → S:56. Přerov towards Praha is now a 3-min stop: its timed entry goes.
+- Save (2 Dec 2026 export): R18/1 = line 2643 (Luhačovice), R18/2 = 2642. The save has no timetable at Praha hl. n. towards Praha nor at Vršovice towards the depot (the 2026 sheet had both).
+- Not modelled: the R18s at :44 from Vršovice (887, 889, 893) run in the R 891 slots; Zlín, Veselí nad Moravou and the single early/late trains.
+
+### Praha – Brno – Břeclav and LE Bratislava on JR2027 (jr27_ld_brno.py, Trains long distance)
+
+Helpers in jr27_ld_util.py (own process only): FULL names for JR2027 abbreviations (Brno-Kr. Pole, Žďár n.S. …), commercial categories, pseudo line numbers 'RJ' / 'LE' / 'EC-<carrier>' for trains without a CIS line number (coverage scoping), foreign() (foreign end as the game has it: real time at the data's first foreign point, +10 min per further game station; points the game lacks — Hohenau, Zebrzydowice, Lúky pod Makytou — are left out but their time is the base) and depot() (synthetic 15-min depot runs).
+
+| Line | Trains | Every | Vehicles |
+|---|---|---|---|
+| R9 (built) | R 1417 / 1434, RegioJet from 13 Dec 2026; depot ends 15 min (no depot runs in JR2027) | 120 | 5 (was 6) |
+| R9 Havlíčkův Brod – Brno (built) | R 1447 / 1442, real 4-min Havlíčkův Brod turn | 240 | 1 (was 2) |
+| R19 (built) | R 869 / 866, real Praha Jih runs | 120 | 5 |
+| Ex3 Budapest | EC 281 / 278, Praha Jih runs, Kúty – Bratislava – Budapest | 120 | 5 |
+| Ex3 Wien | rj 255 / 252, Praha Jih runs, Wien Hbf from Břeclav | 120 | 5 |
+| RJ Budapest | RJ 1035 / 1034, Praha-Malešice runs, Wien – Budapest-Déli | 240 | 3 |
+| RJ Bratislava | RJ 1043 / 1048, Praha-Malešice runs | 240 | 3 |
+| LE Bratislava (built) | LE 1245 / 1246, Praha turn 20 min (return later than real) | 480 | 2 |
+
+- R9 in JR2027: RegioJet, Praha hl. n. :02 every hour alternating Brno (odd hours) and Jihlava (even hours; Jihlava not in the save: not modelled). R9 no longer stops at Křižanov (the save line has it as a stop).
+- The stop before Brno hl. n. is timed on every leg into Brno (owner rule); Brno keeps its real stay.
+- Save lines: R09/1 = 50, R09/2 = 2639, R19/1 = 35, Ex3/2 = 2636 (Budapest) and 1897 (Wien), RJ2/1 = 1899, RJ2/2 = 2637, LE2/1 = 2638. The save's depot stops are "Praha ONJ - skupina A/C" and "Brno - odstavné nádraží Jih, koleje A" (the save check does not equate them with the card's names).
+- Works: none found for these trains (CIS 2027/2026-12 change files; no 2027 ČD works PDFs for KJŘ 010, 250, 260, 300, 330, 340 on 2 Dec 2026).
+
+### Praha – Ostrava, Ex2, Ex4 and R8 on JR2027 (jr27_ld_ostrava.py, Trains long distance)
+
+Built: LE Kraków (card le-krakow, now the Leo Express Warszawa trains LE 1251 / 1257 / 1265 and 1252 / 1260 / 1264) and LE Bohumín. The rest is a free redesign (owner, 2 Dec 2026), mapped to the save's lines.
+
+| Line | Trains | Every | Vehicles | Save |
+|---|---|---|---|---|
+| Ex1 Čadca | EC 145 / 142, Praha Jih runs | 240 | 4 | Ex1/1 (23) |
+| Ex1 Warszawa | EC 117 / 116 via Chałupki, Praha Jih runs | 240 | 4 | Ex1/2 (2618) |
+| R Ostrava – Čadca | R 347 / 346 | 240 | 2 | Ex1/7 (792) |
+| SC | SC 505 / 506, Praha Jih runs | 120 | 4 | — |
+| Ex2 | EC 127 / 126, Praha Jih runs, Púchov | 120 | 6 | Ex2/1 (29) |
+| Ex2 until 8 April | EC 127 / 126 cut at Vsetín (works) | 120 | (6, the same) | — |
+| Ex4 Kraków | EC 205 / 204 (via Chałupki in the game) | 240 | 3 | Ex4/2 (2624) |
+| Ex4 Warszawa | EC 103 / 102 (+ EC 107 / 106) | 240 | 3 | Ex4/1 (2157) |
+| RJ Havířov | RJ 1009 / 1018, Praha-Malešice runs | 240 | 3 | RJ1/1 (2634) |
+| RJ Čadca | RJ 1003 / 1008, Praha-Malešice runs | 240 | 4 | RJ1/2 (9) |
+| LE Warszawa (built) | LE 1257 / 1264, Praha turn 20 min | 240 | 3 | LE1/1 (12) |
+| LE Bohumín (built) | LE 1253 / 1254, real 10-min Praha turn | 480 | 2 | LE1/2 (2635) |
+| LE Čadca | LE 1255 / 1258, Praha turn 20 min | 480 | 2 | — |
+| R8 | R 1113 / 1120 (RegioJet) | 60 | 7 | R08 (710) |
+
+- Game geography from the save: Poland only via Bohumín – Chałupki (LE1/1 runs Bohumín – Warszawa Wschodnia directly); Zebrzydowice is not built, so the Kraków trains are cut at Bohumín and Chałupki / Kraków are 10 / 20 min from the Zebrzydowice time. Wien Hbf from Břeclav (no Hohenau). Čadca via Karviná – Třinec – Návsí. Púchov via Horní Lideč.
+- Works: ČD works timetable cz-k280-2027vyluka01: Vsetín – Horní Lideč closed for the Ex2 13 Dec 2026 – 8 Apr 2027, buses Vsetín – Púchov, Púchov – Žilina cancelled. Modelled as "Ex2 until 8 April" (Praha – Vsetín), the final Ex2 next to it. cz-k280-2027vyluka02 (13 – 18 Dec, Os/Sp only) does not touch these lines.
+- Ex4/3 (2625, Warszawa – Budapest) in the save has no card: the real EC 131 / 130 run once a day (listed).
+- LE Bohumín no longer calls at Přerov in JR2027 (the save times Přerov both ways).
+
+---
+
+eal EC 131 / 130 run once a day (listed).
+- LE Bohumín no longer calls at Přerov in JR2027 (the save times Přerov both ways).
+
+---
+
+# The JR2026 sheets (superseded 2 Dec 2026)
+
+## S9 · S2 · R49 · R17 · Ex7 (16 Oct 2026)
 
 `python pipeline/local-rail/build_s9_s2.py` writes `S9 S2 R17 R49 Ex7.html` in the project root. Artifact: https://claude.ai/artifact/KRDg2WHmtB5D5SV88D8Ptp
 
@@ -36,7 +288,7 @@ User (14 Oct 2026): "Research Ex7 and R17 - but for both the track ends in Vesel
 - Vehicles: loco + coaches; RAILL 193 since 14 June 2026, ČD 380 before (vagonweb). R17 "Lužnice" trains to České Velenice change to a 754 at Veselí.
 - 25 Oct 2026 (method check): R17 `extra_real` lists R 326 / 324 Gmünd – Praha (Veselí 12:38 / 18:38, the line's minutes; no CIS line number at their first stop). SC 500 (Praha 20:31 → ČB, stops at Veselí) and the Praha-approach trains added to Not modelled; works re-checked on pid.cz. No entry or vehicle changes.
 
-## Trains from S4 to the S3 corridor (14 Oct 2026, current)
+## Trains from S4 to the S3 corridor (14 Oct 2026)
 
 `python pipeline/local-rail/build_s4.py` writes `Trains S4 to S3.html` in the project root.
 
@@ -102,7 +354,7 @@ Scope (user, 14 Oct 2026): "Now do the S5 (included) to S4 corridor (excluded)".
 - **S40 corrected (method check, 25 Oct 2026):** `rep_in` 9735 (Slaný 16:29) → 9711 (Slaný 14:31). With :29 the back train left Kralupy předměstí (:56) before the S:54 from Kralupy (Os 9712) got there (:57½), so they met on the single track Kralupy – předměstí (`check_meetings.py 9712 9735 "Kralupy n.V." Slaný 120`: CONFLICT; 9712 × 9711: cross at předměstí, as every real pair does). In-game change: S40 Slaný entry offset 89 → 91 (S:29 → S:31); still 2 vehicles, 29 in all. Also listed: S54 bus 26 – 30 Oct (pid.cz), Os 19746.
 - Not modelled: R45 Praha-Bubny peak trains (incl. Sp 1576 to Blatno), single Sp to/from Blatno, S5/S45/S50 off-pattern and morning trains, S54 Bubny pair and weekend Slaný extension, S40 16–19 peak extras, shorts on 4012/4014/4021/4022, no-workday branches (Kralovice, Kolešovice, 4105, Zlonice – Straškov).
 
-## S75 Beroun – Křivoklát – Rakovník (13 Oct 2026, current)
+## S75 Beroun – Křivoklát – Rakovník (13 Oct 2026)
 
 `python pipeline/local-rail/build_s75.py` writes `S75 Beroun Rakovník.html` in the project root. Artifact: https://claude.ai/artifact/8Ci1ZEfk4aNP89HntfvTbH
 

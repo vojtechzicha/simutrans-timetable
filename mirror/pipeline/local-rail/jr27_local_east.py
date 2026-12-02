@@ -1,0 +1,108 @@
+"""JR2027 part: local trains 012, 014, 235 and the Posázavský pacifik 210 / 212. On the Trains PID sheet.
+
+From build_012_014_235.py (5 and 8 Oct 2026); the designs are its LINES, with the JR2027 changes (Mon–Fri
+11–15 Jan 2027):
+- 014: the Uhlířské Janovice leg is Os 22223 (15:33) instead of Os 22225, which moved to 17:31 and crosses an earlier
+  train; 22223 runs the 2026 minutes (Ratboř :59 – :02 crossing).
+- 210 Čerčany + Čisovice: the Čerčany leg is Os 9015 (Praha 15:55) instead of Os 9017, which in JR2027 waits only
+  18 min at Týnec (:15 – :33); every other Čerčany train keeps Týnec :15 – :53 and Čerčany :09. The Čisovice and
+  Dobříš trains leave Praha hl. n. at :25 (were :15 with a wait at Praha-Vršovice to :30), so the Vršovice starts of
+  2026 are ordinary Praha hl. n. trains now (no extra_real).
+- 235, 235 short: Malešov stay 4 min (was 5) but still the hourly crossing: kept timed as a wait point.
+- 212 Havlíčkův Brod: the Ledeč crossing now has the train to Zruč waiting (:18 – :26) for the train to Havlíčkův Brod
+  (:23 – :24); both Ledeč entries timed.
+check_track.py (RAIL_YEAR=2027) on these lines: no meeting outside real crossing places.
+"""
+import copy
+import os
+import sys
+
+os.environ.setdefault('RAIL_YEAR', '2027')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_012_014_235 as base  # noqa: E402
+
+LINES = copy.deepcopy(base.LINES)
+by_id = {L['id']: L for L in LINES}
+
+L = by_id['l014']
+L['legs'] = ['22212', '22213', '22222', '22223']
+L['wait_points'] = {('22213', 'Ratboř'): 'crossing with the train to Ledečko',
+                    ('22223', 'Ratboř'): 'crossing with the train to Uhlířské Janovice'}
+
+L = by_id['l210c']
+L['legs'] = ['19013', '19020', '9015', '9018']
+L.pop('extra_real', None)
+L['wait_points'] = {('9015', 'Týnec nad Sázavou'): 'crossing with the train to Praha',
+                    ('9018', 'Jílové u Prahy'): 'crossing with the train to Čerčany'}
+by_id['l210d'].pop('extra_real', None)
+
+for i in ('l235', 'l235z'):
+    by_id[i]['wait_points'] = {**by_id[i]['wait_points'], ('in', 'Malešov'): 'crossing with the train going out'}
+by_id['l212h']['wait_points'] = {('out', 'Ledeč nad Sázavou'): 'timing point, crossing with the train to Zruč nad Sázavou',
+                                 ('in', 'Ledeč nad Sázavou'): 'crossing with the train to Havlíčkův Brod'}
+
+NOTES = {
+    'l012': ['Every 2 h from Pečky at S:14 to Kouřim; 012 short runs the other hours to Bošice, so Pečky has a train every hour at :14.',
+             'Crosses 012 short at Plaňany, where the train to Pečky waits 2 min.',
+             'Vehicles: ČD 810.'],
+    'l012b': ['Every 2 h from Pečky at L:14 to Bošice, between the Kouřim trains.',
+              'Crosses 012 at Plaňany, where the train to Pečky waits 2 min.',
+              'Vehicles: ČD 810.'],
+    'l014': ['One line for both branches, as the real units run: Kolín S:47 to Ledečko, L:47 to Uhlířské Janovice. Both Kolín entries are stop type terminal.',
+             'The trains cross at Ratboř every hour; the train to Kolín waits there 3 min.',
+             'Waits: 1 h 04 min at Uhlířské Janovice, 15 min at Ledečko (real minutes).',
+             'Vehicles: ČD 814 RegioNova.'],
+    'l235': ['Every 2 h from Kutná Hora hl. n. at L:08 to Zruč nad Sázavou; 235 short runs the other hours to Zbraslavice.',
+             'Single track: the train to Kutná Hora waits 20 min at Zbraslavice and 4 min at Malešov for the trains going out.',
+             'Vehicles: ČD 814 / 810.'],
+    'l235z': ['Every 2 h from Kutná Hora hl. n. at S:08 to Zbraslavice, so Kutná Hora – Zbraslavice has a train every hour.',
+              'Crosses the 235 train to Zruč at Malešov, where the train to Kutná Hora waits 4 min.',
+              'Vehicles: ČD 814 RegioNova.'],
+    'l235m': ['Shuttle Kutná Hora hl. n. – Kutná Hora město every 2 h: hl. n. L:17, město S:35.',
+              'Its own line: the shuttles run their own 810s.',
+              'Vehicles: ČD 810.'],
+    'l210c': ['A circuit through Praha hl. n.: in from Čerčany at :04, out to Čisovice at :25; in from Čisovice at :34, out to Čerčany at :55. Both Praha hl. n. entries are stop type terminal.',
+              'Every 240 with Also at: three hours in four; the fourth belongs to 210 Čerčany + Dobříš.',
+              'Single track to Čerčany: the train to Čerčany waits 38 min at Týnec nad Sázavou, the train to Praha 12 min at Jílové u Prahy.',
+              'Waits: 1 h 16 min at Čisovice, 8 min at Čerčany (real minutes).',
+              'Vehicles: ČD 847 RegioFox.'],
+    'l210d': ['The same circuit as 210 Čerčany + Čisovice in the fourth hour: Praha hl. n. :25 to Dobříš, back in at :34, out to Čerčany at :55.',
+              'One train on the Dobříš branch.',
+              'Vehicles: ČD 847 RegioFox.'],
+    'l212': ['Every 2 h from Čerčany at L:16 to Zruč nad Sázavou; 212 Sázava runs the other hours, so Čerčany – Sázava has a train every hour.',
+             'Single track: the train to Čerčany waits 6 min at Ledečko and 4 min at Samechov for the trains going out.',
+             'Vehicles: ČD 810.'],
+    'l212s': ['Every 2 h from Čerčany at S:16 to Sázava.',
+              'Crosses the 212 train to Zruč at Samechov, where the train to Čerčany waits 4 min.',
+              'Vehicles: ČD 814 RegioNova.'],
+    'l212h': ['Every hour from Zruč nad Sázavou at :57 and from Havlíčkův Brod at :34.',
+              'The trains cross at Ledeč nad Sázavou: the train to Zruč waits 8 min there.',
+              'Turns: 5 min at Zruč, 24 min at Havlíčkův Brod (real minutes).',
+              'Vehicles: ČD 841.'],
+}
+for L in LINES:
+    L['notes'] = NOTES[L['id']]
+
+LISTED = base.LISTED
+NOT_MODELLED = [
+    '<b>012:</b> the short trains Pečky – Plaňany / Plaňany zastávka; the line slots cover them.',
+    '<b>014:</b> the early through trains between Kolín and Sázava (line 212), and the Uhlířské Janovice train at 17:31, which crosses at another hour.',
+    '<b>235 město:</b> the extra shuttles at other minutes and the Kutná Hora město – Kolín through trains.',
+    '<b>235:</b> Os 19215 Kolín – Kutná Hora hl. n. – Zbraslavice (one train), and the runs on to Zruč nad Sázavou zastávka.',
+    '<b>210:</b> the short trains to Davle, Jílové u Prahy and Týnec nad Sázavou, and Os 9017 Praha 16:55, which waits at Týnec only 18 min while a Čerčany – Týnec shuttle runs.',
+    '<b>210 Dobříš:</b> the real Dobříš trains run in other hours than the game\'s (Praha 14:25 and 17:25); the game runs one in four hours.',
+    '<b>212:</b> the once-a-day moves of the 814s around 14:00 (Kácov, Ledečko), the early and late Čerčany – Ledečko trains, and the Zruč – Zruč zastávka shuttles.',
+    '<b>212 Havlíčkův Brod:</b> the short trains to and from Ledeč nad Sázavou and Světlá nad Sázavou.',
+    '<b>Shared stretches only:</b> the main-line trains on Praha hl. n. – Praha-Vršovice and Světlá nad Sázavou – Havlíčkův Brod.',
+]
+SHARED = {
+    'Kolín area': ['012 and 012 short alternate hours from Pečky (:14); 014 starts at Kolín.'],
+    'Kutná Hora area': ['From Kutná Hora hl. n.: L:08 235 to Zruč, S:08 235 short to Zbraslavice, L:17 235 město.'],
+    'Posázavský pacifik': [
+        'Both 210 lines are circuits through Praha hl. n.: in from Čerčany :04, out to Čisovice or Dobříš :25; in from there :34, out to Čerčany :55.',
+        '212 and 212 Sázava alternate hours from Čerčany (:16). At Zruč nad Sázavou 212, 212 Havlíčkův Brod and 235 meet; none runs through.',
+    ],
+}
+
+if __name__ == '__main__':
+    base.run(LINES, None, LISTED, shared=SHARED, not_modelled=NOT_MODELLED)

@@ -45,6 +45,10 @@ session from a save export.
   HttpOnly cookie. Saving commits `data/built.json` through the GitHub contents API (`GITHUB_TOKEN`: a fine-grained token for this
   repo with Contents read and write). Each save is one commit and redeploys the board. Under `pnpm dev` with no token, saving
   writes the local file.
+- **Merging sheets:** when built cards move to a new sheet (the rail merge of 2 Dec 2026), `tools/carry-rail-marks.mjs` carries
+  each mark to the new card: with the new card's hash when nothing is to be typed, with the old hash ("changed since") when the
+  card or the save differs. The rail sheets' change lists compare each card with a save export, so they say what to type into
+  the game as it really is; the owner presses Entered after typing.
 - Sessions don't edit `data/built.json` by hand except to carry marks across a card rename the owner has confirmed, or to
   re-baseline a change that is wording only, with nothing to enter in the game (Prague bus v37 intro). When you do, say so in the commit.
 

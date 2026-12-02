@@ -97,8 +97,10 @@ export const REGION_ORDER = [
   'ODIS regional',
   'Most · Litvínov',
   'Pardubice',
-  'Rail — Prague region',
+  'Rail — PID',
+  'Rail — ODIS',
   'Rail — long distance',
+  'Rail — JR2026 sheets (superseded)',
 ];
 
 export const MODE_LABEL: Record<Mode, string> = {
