@@ -526,5 +526,10 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   this again" → the first JR2027 S5 part kept S54 as the old Hostivice circuit (to match the save, "fewest moves") and added a
   separate S65 Smíchov – Hostivice card, although JR2027 runs the same trains Smíchov – Hostivice (reverse) – Noutonice /
   Středokluky. Fewest moves never outranks the real structure: when the real trains change (here they now start at Smíchov),
-  model the real trains and put the move on the change list. Same check for every other part: S6 Ostrava – Frenštát through
-  trains in the evening peak and the S33 Suchdol – Budišov through trains were also split.
+  model the real trains and put the move on the change list.
+- **2 Dec (later still):** I then over-applied it ("never split through trains", S6 to be run through to Frenštát, a Suchdol –
+  Budišov line) and the owner stopped it: "STOP, that's all wrong". Intent: the real peak structure as it is. S6's real peak is
+  Ostrava – Frýdlant with separate Frýdlant – whatever trains (the few evening through trains don't make the pattern); the
+  Budišov trains really end at Vítkov, so no Budišov line and no invented shuttle. S54: "2 hour Smíchov → Hostivice, 4 hour
+  Smíchov → Středokluky and 4 hour Smíchov → Noutonice". Don't turn one correction into a sweeping rule; check each line against
+  its real trains.

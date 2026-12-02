@@ -5,7 +5,7 @@ Rokycany, S60, Os Březnice – Čimelice) and S20 Kolín – Čáslav – Havl�
 From build_beroun.py (10 – 15 Oct 2026, S65 works 1 Dec 2026). JR2027 (11–15 Jan 2027) against JR2026:
 - The Praha-Smíchov works are over: S6 runs from Praha-Smíchov (the 2026 final state); its Zlíchov card is gone.
 - S65 regular timetable: Praha-Smíchov :00 → Rudná u Prahy :47, back :10 → Smíchov :52 (the December works minutes
-  became the annual ones, Smíchov :55 → :52). The hourly Smíchov :24 trains run through Hostivice as S54 (S5 part).
+  became the annual ones, Smíchov :55 → :52). The hourly Smíchov :24 trains are S54 and S65 Hostivice (S5 part).
 - S76: Zadní Třebaň S:33 (was :32); the Všeradice crossing now holds the train to Lochovice (:54 – :56), so Všeradice
   is timed both ways.
 - S20: Kolín :36 (was :34); S20 Čáslav back on Os 5956 (Čáslav L:03, was S:58).
@@ -81,7 +81,7 @@ LINES = [
         'wait_points': {},
         'notes': [
             'Praha-Smíchov – Praha-Zličín – Hostivice (reverses) – Rudná u Prahy: every hour from Smíchov at :00 and from Rudná at :10.',
-            'Turns: 23 min at Rudná, 8 min at Smíchov (real minutes). The hourly Smíchov :24 trains run on through Hostivice as S54.',
+            'Turns: 23 min at Rudná, 8 min at Smíchov (real minutes). The hourly Smíchov :24 trains are S54 and S65 Hostivice.',
             'Vehicles: 810.',
         ],
     },
@@ -172,7 +172,7 @@ SHARED = {
         'S7 and S7 Řevnice share Praha-Smíchov – Řevnice: a train every 15 min in the peak. S76 meets S7 at Zadní Třebaň.',
     ],
     A_SM: [
-        'S6, S65 and S54 start at Praha-Smíchov: S6 at :16 and :46, S65 at :00, S54 at :24.',
+        'S6, S65, S54 and S65 Hostivice start at Praha-Smíchov: S6 at :16 and :46, S65 at :00, S54 / S65 Hostivice at :24.',
     ],
     A_PL: [
         'S70 and Os Hořovice – Rokycany share Hořovice – Rokycany in alternate hours. R16 and Ex6 (long-distance sheet) use the same line to Rokycany.',

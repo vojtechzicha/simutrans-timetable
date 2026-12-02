@@ -3,7 +3,7 @@
 New design (2 Dec 2026) with ../rail-design-rules.md on JR2027, workdays Mon–Fri 11–15 Jan 2027.
 Lines: S6 Ostrava – Frýdlant nad Ostravicí (every 30) with its two branches Frýdlant – Valašské Meziříčí and
 Frýdlant – Frenštát pod Radhoštěm město, S5 Frýdlant – Ostravice, S8 Ostrava střed – Studénka – Kopřivnice – Veřovice,
-S31 Studénka – Bílovec, S32 Suchdol – Fulnek, S33 Suchdol – Odry – Vítkov (+ Vítkov – Budišov), S34 Suchdol – Nový Jičín.
+S31 Studénka – Bílovec, S32 Suchdol – Fulnek, S33 Suchdol – Odry – Vítkov (the owner: the Budišov trains end at Vítkov, 2 Dec 2026; no Budišov line), S34 Suchdol – Nový Jičín.
 """
 import os
 import sys
@@ -103,16 +103,6 @@ LINES = [
             'Vehicles: type as in the save (Os276/1): ČD 811 with trailer. Operator ČD.',
         ],
     },
-    {
-        'id': 'o-s33b', 'name': 'S33 Budišov', 'area': A_SU, 'svc': '8033', 'every': 120,
-        'legs': [{'cut': ('13312', 'Vítkov', 'Budišov nad Budišovkou')}, {'cut': ('13313', 'Budišov nad Budišovkou', 'Vítkov')}],
-        'cut_at': ['Vítkov'],
-        'wait_points': {},
-        'notes': [
-            'The real trains to Budišov nad Budišovkou run through from Suchdol about every 2 h (14:15, 15:15, 17:08; back 15:38, 16:38), at irregular hours. In the game they are a shuttle Vítkov – Budišov on the real minutes beyond Vítkov (S:01 out, S:38 back), and S33 runs every hour to Vítkov.',
-            'Vehicles: no line in the save yet; the S33 type (ČD 811). Operator ČD.',
-        ],
-    },
 ]
 
 LISTED = {
@@ -135,6 +125,7 @@ NOT_MODELLED = [
     '<b>S6 short trains:</b> Ostrava hl. n. – Frýdek-Místek (one each way) and the early trains from Frýdek-Místek to Frenštát / Valašské Meziříčí.',
     '<b>S8 variants:</b> Ostrava střed – Štramberk, Studénka – Veřovice / Štramberk, Veřovice – Kopřivnice zastávka, and the early and late trains between Bohumín and Veřovice / Štramberk.',
     '<b>S33 Suchdol nad Odrou – Odry:</b> evening shorts (18:08, back 18:39).',
+    '<b>Vítkov – Budišov nad Budišovkou:</b> S33 ends at Vítkov; no line to Budišov.',
 ]
 SHARED = {
     A_FR: [
@@ -143,7 +134,6 @@ SHARED = {
     A_KO: ['S8 shares Ostrava-Svinov – Studénka with S4 and the long-distance trains, then has the Kopřivnice line to itself.'],
     A_SU: [
         'S32, S33 and S34 leave Suchdol nad Odrou in three directions; S31 leaves Studénka for Bílovec.',
-        'S33 and S33 Budišov meet at Vítkov.',
     ],
 }
 INV = {'8005', '8006', '8008', '8031', '8032', '8033', '8034'}

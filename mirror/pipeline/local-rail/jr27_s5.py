@@ -7,10 +7,10 @@ From build_s5.py (14 Oct 2026, corrected 25 Oct). JR2027 (11–15 Jan 2027) agai
   minutes (S5 :30 / :19, R45 S:00 / L:53). The Bubny / Výstaviště adjustments of 2026 are gone.
 - R45 turns in the real 7 min at Masarykovo (in L:53, out S:00) to stay one vehicle.
 - S45 shuttle renumbered (17148 / 17149), Kladno L:44, Ostrovec S:04.
-- S54 trains now start at Praha-Smíchov as S65 trains and reverse at Hostivice. The owner (2 Dec 2026): real trains,
-  run through. Two lines on real pairs, alternate hours: S54 Noutonice (25960 / 25965, even hours) and S54 Středokluky
-  (25958 / 25963, odd hours), 1 unit each, real turns. They replace the 2026 Hostivice circuit (s54) and the first
-  JR2027 draft's split at Hostivice (s65h).
+- S54 trains now start at Praha-Smíchov as S65 trains and reverse at Hostivice. Owner (2 Dec 2026): real trains, run
+  through; "2 hour Smíchov → Hostivice, 4 hour Smíchov → Středokluky and 4 hour Smíchov → Noutonice". Two lines, as the
+  real units run: S54 a circuit every 240 (25954 / 25959 Noutonice, then 25958 / 25963 Středokluky, odd hours, 1 unit)
+  and S65 Hostivice every 120 (25952 out, 25957 back after an hour at Hostivice, even hours, 1 unit).
 - Straškov circuit: Os 12314 → Os 12312 (Vraňany 14:40); the rest within 1 – 3 min.
 Track ends unchanged: Blatno u Jesenice (S57), Most (U12).
 """
@@ -79,26 +79,33 @@ LINES = [
         ],
     },
     {
-        # the real through trains Praha-Smíchov – Hostivice (reverses) – Noutonice, same unit out and back
-        'id': 's54', 'name': 'S54 Noutonice', 'area': A_S5, 'svc': ['1054', '1065'], 'every': 120, 'min_turn': 4,
-        'rep_out': '25960', 'rep_in': '25965',
-        'wait_points': {('out', HO): 'reverses, the driver changes cabs', ('in', HO): 'reverses, the driver changes cabs'},
+        # one real unit: Os 25954 Smíchov 15:24 → Noutonice, Os 25959 back (Smíchov 17:20), Os 25958 17:24 → Středokluky,
+        # Os 25963 back (Smíchov 19:20): Noutonice and Středokluky every 4 h each, in the odd hours (owner, 2 Dec 2026)
+        'id': 's54', 'name': 'S54', 'area': A_S5, 'svc': ['1054', '1065'], 'every': 240, 'step': 60, 'circuit': True,
+        'legs': ['25954', '25959', '25958', '25963'],
+        'turns': [5, 4, 9, 4],
+        'terminal': ['Praha-Smíchov'],
+        'wait_points': {('25954', HO): 'reverses, the driver changes cabs', ('25959', HO): 'reverses, the driver changes cabs',
+                        ('25958', HO): 'reverses, waits for the train from Noutonice to clear the single track',
+                        ('25963', HO): 'reverses, the driver changes cabs'},
         'notes': [
-            'The real through trains: from Praha-Smíchov at S:24 (Os 25960, 18:24) via Praha-Zličín to Hostivice, where they reverse, and on via Středokluky to Noutonice; back from Noutonice at L:21 (Os 25965, 19:21) to Smíchov :17.',
-            'Hostivice is timed both ways: the train stands there 5 min going out and 8 min coming back while the driver changes cabs.',
-            'Turns: 5 min at Noutonice, 7 min at Praha-Smíchov (real minutes).',
+            'The real through trains from Praha-Smíchov via Praha-Zličín to Hostivice, where they reverse, and on to Noutonice or Středokluky. One unit runs them in turn, as the real one does: from Smíchov at 15:24 to Noutonice (back 16:21, Smíchov 17:20), then at 17:24 to Středokluky (back 18:29, Smíchov 19:20), and again.',
+            'So Smíchov – Noutonice and Smíchov – Středokluky each run every 4 h, in the odd hours; S65 Hostivice takes the even hours.',
+            'At Hostivice the train to Středokluky waits 16 min for the train from Noutonice to clear the single track (real).',
+            'Both Praha-Smíchov entries are stop type terminal. Turns: 5 min at Noutonice, 9 min at Středokluky, 4 min at Smíchov (real).',
             'Vehicles: 810.',
         ],
     },
     {
-        'id': 's54s', 'name': 'S54 Středokluky', 'area': A_S5, 'svc': ['1054', '1065'], 'every': 120, 'min_turn': 4,
-        'rep_out': '25958', 'rep_in': '25963',
-        'wait_points': {('out', HO): 'reverses, the driver changes cabs; waits for S54 Noutonice coming back',
-                        ('in', HO): 'reverses, the driver changes cabs'},
+        # the real Smíchov :24 – Hostivice trains: out Os 25952 (14:24), back Os 25957 (Hostivice 15:52); the real unit
+        # waits about an hour at Hostivice (Os 25956 in 16:49, Os 25961 out 17:52)
+        'id': 's65h', 'name': 'S65 Hostivice', 'area': A_S5, 'svc': '1065', 'every': 120, 'step': 60,
+        'rep_out': '25952', 'rep_in': '25957', 'turns': [60, 4],
+        'wait_points': {},
         'notes': [
-            'The real through trains: from Praha-Smíchov at L:24 (Os 25958, 17:24) to Hostivice, where they reverse and wait 16 min for the train from Noutonice to clear the single track, then to Středokluky (:20); back from Středokluky at :29 (Os 25963, 18:29) to Smíchov :20.',
-            'Turns: 9 min at Středokluky, 4 min at Praha-Smíchov (real minutes).',
-            'With S54 Noutonice in the even hours, a train leaves Smíchov for Hostivice and beyond every hour at :24, as in the real afternoon peak (15:24 Noutonice, 17:24 and 19:24 Středokluky, 18:24 Noutonice).',
+            'The real S65 trains that end at Hostivice: from Praha-Smíchov at S:24 (14:24, 16:24), back from Hostivice at L:52 (15:52, 17:52).',
+            'The train waits 1 h 3 min at Hostivice (in :49, out :52 an hour later), as the real unit does; 4 min at Smíchov.',
+            'With S54 in the odd hours, a train leaves Smíchov for Hostivice every hour at :24.',
             'Vehicles: 810.',
         ],
     },
@@ -235,7 +242,7 @@ NOT_MODELLED = [
     '<b>S45 extra 17:09</b> Kladno – Kladno-Ostrovec.',
     '<b>Single trains:</b> the night S5 Praha hl. n. 0:30 → Kladno-Ostrovec and the evening S50 Rakovník západ 22:19 → Praha hl. n. (both via Praha-Bubny); Kralupy – Louny město; U12 Louny 6:36 → Chomutov; Chomutov 7:48 → Jirkov; the early U13 Žatec 4:34 → Most and the late Most – Žatec.',
     '<b>S54 outside the through pattern:</b> the peak pair to and from Praha-Bubny (16:42 → Středokluky, 17:44 → Bubny); the morning trains Praha Masarykovo nádraží 6:08 → Noutonice and Středokluky 4:22 → Masarykovo; the Hostivice – Středokluky shuttles (5:10, 5:55; back 5:28, 20:28). Once-a-day workings, not a pattern.',
-    '<b>S65 Praha-Smíchov – Hostivice only:</b> the :24 trains that end at Hostivice (13:24, 14:24, 16:24; back from Hostivice 13:52, 14:52, 15:52, 17:52). In the game every :24 train runs through as S54; the real 15:24 goes to Noutonice, in the game the odd hours go to Středokluky.',
+    '<b>S65 and S54 off the 2-hour pattern:</b> the real 13:24 to Hostivice and 18:24 to Noutonice run in the game as S54 (Středokluky) and S65 Hostivice; the Hostivice – Smíchov trains at 13:52 and 14:52 and the :00 / :29 Hostivice trains around noon.',
     '<b>S57 at other minutes:</b> the real afternoon has three trains every 2 h each way (Rakovník S:01, S:48, L:31; Blatno L:12, S:26, S:53); the game runs :48 and :53 every hour. Everything beyond Blatno u Jesenice is outside the game\'s track.',
     '<b>U12 at other minutes:</b> the Rakovník :19 trains (same minutes from Hřivice on), the Most – Hřivice shorts, the Louny město – Most / Osek město trains, morning and evening trains. Most – Osek město is beyond the game\'s track.',
     '<b>U13 evening trains</b> at other minutes. R25, U52 and the 4011 trains also use parts of the line; not on this sheet.',
@@ -248,7 +255,7 @@ SHARED = {
     A_S5: [
         'S5 + S45 and R45 share Praha Masarykovo nádraží – Hostivice – Kladno – Kladno-Ostrovec; S50 continues from Kladno to Rakovník (R24, on the long-distance sheet, too). From Masarykovo: R45 S:00, S5 :30 every hour.',
         'At Kladno-Ostrovec S5 + S45, R45 and the S45 shuttle meet.',
-        'At Hostivice S5, S65 and S54 meet. S54 comes in from Praha-Smíchov at :49 and reverses: out at :54 to Noutonice (even hours) or at :05 to Středokluky (odd hours); back in at :44, out to Smíchov at :52.',
+        'From Praha-Smíchov a train leaves at :24 every hour: S54 in the odd hours (to Noutonice and Středokluky in turn) and S65 Hostivice in the even hours. All reverse at Hostivice (in :49); S54 goes on at :54 (Noutonice) or :05 (Středokluky), and comes back through Hostivice at :44 – :52. S65 Rudná is there :23 – :33.',
     ],
     A_RK: [
         'S57, U12 and the Jirkov line start at Rakovník or Lužná u Rakovníka, on the S50 line. U13 starts at Most, where U12 ends.',

@@ -4749,6 +4749,11 @@
      "at": "2026-12-02T17:22:22.000Z",
      "version": 2,
      "note": "S54 as the real through trains from Praha-Smíchov (Noutonice / Středokluky); the split at Hostivice is gone"
+    },
+    {
+     "at": "2026-12-02T17:35:41.000Z",
+     "version": 3,
+     "note": "S54 every 4 h each to Noutonice and Středokluky (one real unit) and S65 Hostivice every 2 h, as the real trains run"
     }
    ]
   },
@@ -4761,7 +4766,7 @@
    ],
    "region": "Rail — ODIS",
    "kind": "rail-design",
-   "summary": "The ODIS train lines of the Moravian-Silesian Region on JR2027, matched to the hand-built lines in the save. 27 lines, 53 vehicles.",
+   "summary": "The ODIS train lines of the Moravian-Silesian Region on JR2027, matched to the hand-built lines in the save. 26 lines, 52 vehicles.",
    "pipeline": "pipeline/local-rail",
    "build": "python pipeline/local-rail/build_trains.py odis",
    "fetch": "python pipeline/md-cr/scripts/01_parse.py --year 2027 (JR2027.ZIP in md-cr/data/raw/jr2027/); vagonweb in the owner's Chrome",
@@ -4818,6 +4823,11 @@
      "at": "2026-12-02T16:22:10.000Z",
      "version": 1,
      "note": "JR2027: new sheet, every ODIS train line; change list against the save of 2 Dec 2026"
+    },
+    {
+     "at": "2026-12-02T17:35:41.000Z",
+     "version": 2,
+     "note": "No Budišov line: S33 ends at Vítkov, where the real trains end"
     }
    ]
   },

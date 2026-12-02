@@ -12,13 +12,13 @@ New sheet, nothing built from a sheet before. Design by `../rail-design-rules.md
   S12 13473/13472, S13 23474/23475, S19 cut 3524/3525 at Valšov, S17 cut 13510/13515 at Nové Heřminovy, S3 3314/3317,
   S6 3124/3169 (every 30), S6 Valašské Meziříčí 13126/13129, S6 Frenštát 13128/13131, S5 12926/12927,
   S8 3370/3377, S31 23322/23323, S32 23362/23363, S33 13330/13331 (cross at Odry; 13328 would meet the back train
-  on Odry – Odry-Loučky, check_track.py), S33 Budišov cut 13312/13313 Vítkov – Budišov, S34 13374/13375.
+  on Odry – Odry-Loučky, check_track.py), S34 13374/13375.
 - **Track ends (save of 2 Dec 2026, 16:47; no track graph):** a station that exists in the save is taken as reachable.
   Not in the save: Krnov – Jindřichov ve Slezsku – Jeseník (S15; only a waypoint past Krnov), Třemešná – Osoblaha
   (S16), Nové Heřminovy – Vrbno (S17 cut at Nové Heřminovy; the save's empty Os313 ends there), Valšov – Rýmařov (S19
   cut at Valšov; the save's Os310/1 also turns at Valšov), Bruntál – Malá Morávka (S18, weekends only anyway).
   The save's S11 line (Os317/1, no trains) ends at Kozmice plus waypoints though Hlučín station exists: S11 is
-  designed to Hlučín. Klokočov (between Vítkov and Budišov) has no stop in the save.
+  designed to Hlučín. No Budišov line: the owner says the real trains end at Vítkov (2 Dec 2026); the S6 peak is Ostrava – Frýdlant with separate Frýdlant trains, as designed.
 - **Works:** cz-k317-2027vyluka01: buses replace S11 and S12 for the whole JR2027 year (13 Dec 2026 – 11 Dec 2027, except
   22 – 25 Jul) → S11 NAD / S12 NAD synthetic bus legs (hourly, PDF minutes) and the train cards marked temporary
   "after the works". Short works listed only: cz-k271-2027vyluka01 and cz-k321-2027vyluka01 (14 – 15 Dec 2026),
