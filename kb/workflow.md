@@ -70,6 +70,8 @@ Known refresh triggers:
 
 ## The web app
 - `pnpm dev` — local preview; `pnpm build` — static build (Next.js App Router, all pages prerendered).
+- On the Mac, run sync with `SIMUTRANS_SOURCE=~/Documents/personal/transport\ fun/Simutrans-Timetable`. The mirror then shows
+  CRLF-only changes: `git add mirror` normalises them away. Never `git checkout -- mirror`, which also drops real changes.
 - `pnpm sync` — copy sheets + pipeline code from the working folder, rebuild `data/sheets.json`; prints new/changed/removed sheets and
   sheets missing a catalogue entry. `SIMUTRANS_SOURCE=<path>` overrides the folder; `pnpm sync -- --dry` reports only.
 - `pnpm built [sheet] [--changed]` — what the owner has built in the save (`data/built.json`). The owner ticks lines on each

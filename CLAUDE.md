@@ -37,6 +37,7 @@ dates, and a knowledge base (`kb/`) holding every rule and lesson from the sessi
   (old → new values, vehicles in/out). Not built on a recorded sheet: free to redesign. Not recorded: treat every line as built.
 - Engine repo `simutrans-122.0`: hands off, ask an engine session. Pak objects: ask the fleet desk session. Save renames: the engine's
   rename service only. Find live sessions with ListAgents.
+- A sheet's own text follows `kb/rules/sheet-wording.md`: short and plain, no working notes (owner, 2 Dec 2026).
 - When a rule changes, update `kb/rules/*` and append to `kb/lessons.md` in the same commit.
 - No claude.ai artifacts (owner, 23 Nov 2026): publishing = `pnpm sync`, commit, push, done without asking. The site links no
   artifact; `pnpm sync` rewrites old artifact links in sheets to `/sheet/<slug>`.

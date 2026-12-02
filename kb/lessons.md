@@ -474,3 +474,11 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   "changed since" until the owner marks the change entered. Lines not built on a recorded sheet are free to redesign. A sheet not
   recorded still counts as all built, and so do the old pre-fork lines in the save: they only count as built once the owner rebuilds
   and ticks them ([rules/in-game.md](rules/in-game.md)).
+
+## 2 Dec — the sheets' own wording
+- **2 Dec:** on the Prague bus sheet's intro: "this is terrible", then on every sheet's intros and section notes: "all of that
+  bothers me". The text outside the cards read like the building sessions' notes: method narration, data-source mechanics,
+  owner quotes with dates, file and export names, version history. → [rules/sheet-wording.md](rules/sheet-wording.md): an intro
+  of one or two sentences, how to type the values, legends, To check, Not modelled, change lists; the rest goes to the README and
+  the KB. Changed in the render scripts and configs, re-rendered from stored data and gated with `tools/wording-gate.mjs`
+  (cards, tables and headings unchanged). The site's sheet panel shows dates, what is built and source links only.
