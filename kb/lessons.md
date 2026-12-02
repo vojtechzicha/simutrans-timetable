@@ -522,3 +522,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   `SetThreadExecutionState`: the poller starts `caffeinate -i -s`. A launchd job may not read OneDrive (`Operation not permitted`
   on a script in `~/Library/CloudStorage`), so the job runs a copy from `~/Library/Application Support/pid-live-poll/` and copies each
   day into the working folder; tested from launchd itself before relying on it. The map numbers only ~25 of ~400 trams.
+- **2 Dec (later):** "the s65 should through run with středokluky - do I see that?" then "I WANT REAL TRAINs why are we breaking
+  this again" → the first JR2027 S5 part kept S54 as the old Hostivice circuit (to match the save, "fewest moves") and added a
+  separate S65 Smíchov – Hostivice card, although JR2027 runs the same trains Smíchov – Hostivice (reverse) – Noutonice /
+  Středokluky. Fewest moves never outranks the real structure: when the real trains change (here they now start at Smíchov),
+  model the real trains and put the move on the change list. Same check for every other part: S6 Ostrava – Frenštát through
+  trains in the evening peak and the S33 Suchdol – Budišov through trains were also split.

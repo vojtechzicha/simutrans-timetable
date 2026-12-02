@@ -12,7 +12,9 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   stretch is modelled or listed under Not modelled **before** the design is shown. `inventory()` in
   `local-rail/build_012_014_235.py` enforces it.
 - **Model the real structure:** one Simutrans line per real train pattern; join only where trains really run through; never extend
-  past a real terminus (010 stays Kolín – Svitavy). Partial through trains get their own line in alternate hours. Trains the owner
+  past a real terminus (010 stays Kolín – Svitavy). Never split real through trains either (owner, 2 Dec 2026: "I WANT REAL
+  TRAINs"): not at a reversal (S54 at Hostivice), not at a junction (S6 at Frýdlant), and not to keep a line as it is in the
+  save. "Fewest moves" applies to lines whose real trains did not change. Partial through trains get their own line in alternate hours. Trains the owner
   cares about are modelled even if short-lived — ask before dropping.
 - Lines on a shared section alternate hours; uneven combined headways are fine ("don't fix, I like it uneven").
 - **Frequency** comes from the afternoon peak in the peak direction (R49 is hourly Praha–Benešov). Don't average the day.
