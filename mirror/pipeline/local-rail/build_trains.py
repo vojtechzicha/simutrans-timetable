@@ -454,6 +454,13 @@ def changes_for(key, built_parts, new_cards):
                    'from': src, 'refs': refs}
             if x['id'] in SAVE:
                 rec['save'], rec['save_items'], rec['save_notes'] = save_check(nc, SAVE[x['id']], KEEP.get(x['id']))
+                # the save check compares stops without direction: a route change in one direction (R49 back via
+                # Praha-Malešice instead of Praha hl. n.) only shows in the card diff, so carry it over
+                route = [i for i in items if i.startswith(('stops added (', 'stops removed (', 'stop order changed (', 'route changed'))]
+                rest = [i for i in rec['save_items'] if i not in route]
+                if route:  # the per-direction list replaces the direction-blind one
+                    rest = [i for i in rest if not i.startswith(('stops on the card that the save line lacks', 'stops in the save line that the card lacks'))]
+                rec['save_items'] = route + rest
             lines.append(rec)
     gone = []
     for ref, (sk, todo) in GONE.items():
