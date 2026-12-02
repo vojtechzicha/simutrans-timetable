@@ -262,7 +262,11 @@ timetable changed and no works notice still running on 15 Dec causes it; the tes
 - **312 (owner asked whether Špejchar only is right):** in 15:00–17:59 312 also runs 15:00 to Středokluky, 15:30 to Lichoceves and
   17:30 to the komerční zóna (back 15:39, 16:06, 18:22); 16:00–17:29 is all Špejchar. Owner: keep Špejchar if other lines cover
   those stops. Středokluky,u školy has 414, 342, 429 and Lichoceves 350, 356, 622; Tuchoměřice,komerční zóna has only 312.
-  Kept on Špejchar; the komerční zóna question is with the owner.
+  Owner: "Do it as real - komerční zóna must be served" (v45): new Simutrans line 312K Bořislavka ⇄ Tuchoměřice,komerční zóna
+  (one stop past Špejchar; only 312 serves it), every 150: out 15:00 and 17:30, back 15:42 as the timetable (the 18:22 comes at
+  18:12; the 16:12 from Lichoceves is left out), 1 bus (4534, 161's course 7). The 15:00 runs on to Středokluky and 15:30 to
+  Lichoceves in reality: other lines serve those. New state keys: `simlines.names` (a line's name by its first entry) and rows
+  with an interval that does not divide 60 show their real departures as clock times (also 187 every 90, BusAir every 120).
 
 ## Pak session hand-off
 

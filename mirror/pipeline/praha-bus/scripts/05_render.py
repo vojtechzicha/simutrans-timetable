@@ -229,6 +229,11 @@ def main():
             gms = _sl_game(L)[0]
             own = [m.group(1) if m else None for m in (re.match(r'game line (\S+)', t) for t in gms)]
             lab = [regs.get(g) if g else None for g in own]
+            # state simlines.names: a name set by hand, keyed by the line's first entry "o → d" (312K, 2 Dec 2026)
+            nm = s.get('simlines', {}).get('names', {}).get(L, {})
+            for k_, x in enumerate(sls):
+                r0 = P[L]['schedule_rows'][x['rows'][0]] if P[L].get('schedule_rows') else None
+                if r0 and nm.get(f"{r0['o']} → {r0['d']}"): lab[k_] = nm[f"{r0['o']} → {r0['d']}"]
             rest = [k_ for k_ in range(len(sls)) if not lab[k_]]
             for i, k_ in enumerate(rest): lab[k_] = L + 'ABCDEFGH'[i] if len(rest) > 1 else L
             _labels[L] = lab
@@ -316,8 +321,11 @@ def main():
             if not sc: continue
             if not sc.get('t_stop') and m['o'] in TST.get(L, ()): sc = dict(sc, set=list(sc['real']), t_stop=True)
             also = ', '.join(str(a) for a in sc['set'][1:]) or '—'
-            real_o = f'<small class="real">real {sc["real"][0]}</small>'
-            real_a = f'<small class="real">real {", ".join(str(x) for x in sc["real"][1:])}</small>' if len(sc['real']) > 1 else ''
+            # an interval that does not divide 60 (312K every 150): the real minute is a clock time, shown as such in 15:00-17:59
+            rl = (lambda r: str(r)) if 60 % sc['every'] == 0 or sc['every'] < 60 else \
+                 (lambda r: ', '.join(f'{x // 60}:{x % 60:02d}' for x in range(r, 1440, sc['every']) if 900 <= x < 1080) or str(r))
+            real_o = f'<small class="real">real {rl(sc["real"][0])}</small>'
+            real_a = f'<small class="real">real {", ".join(rl(x) for x in sc["real"][1:])}</small>' if len(sc['real']) > 1 else ''
             fit = (f'exact {hm(sc["first"])}–{hm(sc["last"])} ({sc["n"]} departures)' if sc['exact'] else f'approximate, up to {sc["max_dev"]} min off')
             if sc.get('override'):
                 fit = (f'set by hand' + (', approximate' if sc.get('approx') else '') + (f', exact {hm(sc["first"])}–{hm(sc["last"])} ({sc["n"]} departures)' if sc['n'] >= 4 else '') +

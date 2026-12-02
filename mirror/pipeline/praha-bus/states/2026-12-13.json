@@ -1208,7 +1208,7 @@
      "real": [
       0
      ],
-     "why": "312 to Tuchoměřice,Špejchar every 30 at :00 and :30 (16:00–17:00; 15:00 runs on to Středokluky, 15:30 to the komerční zóna, 17:30 ends at Tuchoměřice)."
+     "why": "312 to Tuchoměřice,Špejchar every 30 at :00 and :30 (16:00–17:00). 15:00 to Středokluky and 17:30 to the komerční zóna run on 312K; 15:30 to Lichoceves is left to 350 and 356 there."
     },
     {
      "o": "Tuchoměřice,Špejchar",
@@ -1218,8 +1218,27 @@
       14
      ],
      "why": "312 from Tuchoměřice,Špejchar every 30 at :14 and :44 (15:14–17:44)."
+    },
+    {
+     "o": "Bořislavka",
+     "d": "Tuchoměřice,komerční zóna",
+     "every": 150,
+     "real": [
+      0
+     ],
+     "why": "312K to Tuchoměřice,komerční zóna (via Špejchar) every 150: 15:00 and 17:30, as the timetable. The 15:00 runs on to Středokluky,u školy (414, 342, 429 serve it)."
+    },
+    {
+     "o": "Tuchoměřice,komerční zóna",
+     "d": "Bořislavka",
+     "every": 150,
+     "real": [
+      42
+     ],
+     "why": "312K from the komerční zóna every 150: 15:42 as the timetable (the trip from Středokluky); the evening 18:22 comes at 18:12. The 16:12 from Lichoceves also passes it: left out, so one bus runs the line."
     }
-   ]
+   ],
+   "_why_312K": "Owner, 2 Dec 2026: \"Do it as real - komerční zóna must be served\". Only 312 serves Tuchoměřice,komerční zóna, one stop past Špejchar; in 15:00–17:59 the trips through it are 15:00 (to Středokluky), 17:30 (to the zóna) and back 15:42, 16:12, 18:22."
   },
   "229": {
    "_why": "Owner, 21 Nov 2026: 229 on its own card and its own line; 364 and 366 are one circuit on the next card.",
@@ -1736,7 +1755,8 @@
    },
    "161": {
     "Bořislavka → Přední Kopanina": "game line 100161P; 100161 (Bořislavka – Letiště, 1 bus) is not needed while 161 is diverted: its trips run on 161 and 312",
-    "Bořislavka → Tuchoměřice,Špejchar": "game line 100312 (back to Tuchoměřice,Špejchar every 30: the 26 Oct škola / Špejchar circuit is over)"
+    "Bořislavka → Tuchoměřice,Špejchar": "game line 100312 (back to Tuchoměřice,Špejchar every 30: the 26 Oct škola / Špejchar circuit is over)",
+    "Bořislavka → Tuchoměřice,komerční zóna": "a new line (312K): build it"
    },
    "195": {
     "0": "one line in place of 100195 + 100158 (100158 is then not needed)"
@@ -1770,6 +1790,10 @@
     [
      2,
      3
+    ],
+    [
+     4,
+     5
     ]
    ],
    "318": [
@@ -1817,6 +1841,7 @@
   "group_modes": {
    "161": [
     "separate",
+    "auto",
     "auto"
    ],
    "_why": "161 + 312 (owner, 7 Nov 2026): 161 its own line (owner, 5 Nov: split); 312's two hourly variants (škola :00, Špejchar :30) sized by the auto rule within game line 100312.",
@@ -1835,6 +1860,12 @@
    "103": [
     5
    ]
+  },
+  "names": {
+   "_why": "A Simutrans line's name set by hand, keyed by its first entry.",
+   "161": {
+    "Bořislavka → Tuchoměřice,komerční zóna": "312K"
+   }
   }
  },
  "regional": {
@@ -2410,7 +2441,8 @@
      "100312: delete the two Tuchoměřice,škola entries (Bořislavka → škola and back)",
      "100312, Bořislavka → Tuchoměřice,Špejchar: Every 60 → 30, Offset 29 stays",
      "100312, Tuchoměřice,Špejchar → Bořislavka: Every 60 → 30, Offset 8 → 13",
-     "100312 keeps its 3 buses; stops as on the card"
+     "100312 keeps its 3 buses; stops as on the card",
+     "New line 312K Bořislavka ⇄ Tuchoměřice,komerční zóna (via Špejchar, stops as on the card): Every 150, Bořislavka Offset 89 (15:00, 17:30), komerční zóna Offset 131 (15:42); 1 bus: 4534"
     ]
    },
    {
