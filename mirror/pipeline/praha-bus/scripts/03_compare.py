@@ -106,7 +106,8 @@ def main():
     RG = s.get('regional', {})
     home = {R: C for how in ('through', 'pooled') for C, Rs in RG.get(how, {}).items() for R in Rs}
     home.update({R: R for R in RG.get('interleaved', {})})
-    glines = [dict(gl, _src='main') for gl in G['lines']]
+    # an export of the whole PID block (100100-100999, from 29 Nov 2026) serves as both exports: the city check keeps 100100-100299
+    glines = [dict(gl, _src='main') for gl in G['lines'] if 100100 <= int(str(gl['licence_number'])[:6]) <= 100299]
     G2 = None
     if RG.get('game_raw'):
         G2 = load(os.path.join(RAW, 'game', RG['game_raw'], 'lines.json'))
@@ -115,6 +116,8 @@ def main():
         # BB2 as 100890, 100921, 100922): checked like the city lines; a pooled one (BB2) goes on its host card
         XG = (s.get('x_lines') or {}).get('game_lines', {})
         glines += [dict(gl, _src='xline') for gl in G2['lines'] if str(gl['licence_number']) in XG]
+    seen = set()   # one export serving as both (2 Dec 2026): a pooled city line (158) would come in twice
+    glines = [gl for gl in glines if not (gl['line_id'] in seen or seen.add(gl['line_id']))]
     res = []
     for gl in glines:
         gl['licence_number'] = str(gl['licence_number'])

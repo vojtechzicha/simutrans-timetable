@@ -406,6 +406,15 @@ def main():
            '%%N_DEPOTS%%': str(len([d for d in dep_summ if d[0] not in s.get('museum_depots', [])])), '%%CROSSCHECK%%': crosscheck, '%%METRO%%': metro_rows, '%%PAK_COMMIT%%': PK['pak_commit'],
            '%%SERVICE_DATE%%': TT['service_date'], '%%GTFS_RAW%%': TT['gtfs_raw'], '%%NETWORK%%': net, '%%NOTMODELLED%%': notmod,
            '%%N_RECORDS%%': str(nrec), '%%N_REGISTER%%': str(len(V) - len(s.get('vehicle_overrides', {}))), '%%OSM_RAW%%': OW['osm']}
+    # state ingame (2 Dec 2026): the built lines whose card changed, what to type; each entry has id chg-<card id>, and the site
+    # links an amber line there
+    IG = s.get('ingame')
+    rep['%%INGAMENAV%%'] = '<a href="#changes">In the game</a>' if IG else ''
+    rep['%%INGAME%%'] = ('<style>ul.chg{margin:0 0 8px;padding-left:20px;max-width:900px}ul.chg>li{margin:6px 0;padding:4px 8px;border-radius:6px;scroll-margin-top:120px}'
+                         'ul.chg>li:target{background:var(--warn-soft)}ul.chg ul{margin:2px 0 0;padding-left:20px}</style>\n'
+                         f'<h2 id="changes">{esc(IG["title"])}</h2>\n<p class="lede" style="margin-bottom:6px">{esc(IG["lede"])}</p>\n<ul class="chg">' +
+                         ''.join(f'<li id="chg-{esc(x["id"])}"><a href="#{esc(x["id"])}"><b>{esc(x["label"])}</b></a><ul>' + ''.join(f'<li>{esc(i)}</li>' for i in x['items']) + '</ul></li>'
+                                 for x in IG['lines']) + '</ul>\n') if IG else ''
     # state page_replace: [old, new] pairs for the page text of a state whose day differs per line (each old text exactly once)
     for old, new in s.get('page_replace', []):
         assert tpl.count(old) == 1, ('page_replace text not found once', old[:60])

@@ -223,6 +223,16 @@ timetable changed and no works notice still running on 15 Dec causes it; the tes
 - The "How this was built" section left the page (sheet wording rule); this README keeps the method.
 - New buses: the PID live map poll of 14–17 Dec (`../pid-regional/scripts/01_live_poll.py --city`, launchd job on the Mac) reads the
   vehicle window of every bus on the city lines too: type, operator and course ("#4160 na 109/1"). That is the next vehicles state.
+- **Game check and change list (v40, same evening):** `game_raw` and `regional.game_raw` are both `2026-12-02`, a read-only export
+  by the pak session of FORK-CZR-VZ-regions.sve saved 19:49 (the owner's game still running). It holds the whole PID block
+  100100–100999 (and the trolleybuses), so one file serves as both exports: `03_compare.py` keeps 100100–100299 for the city
+  check and drops a line met twice (158, pooled into 195); `05_render.py` drops the second-export wording when both are the same.
+  State `ingame` puts the change list on the sheet ("In the game: changes for 13 December", one entry `chg-<card id>` per amber
+  line; the site opens an amber line there). It is written against the save, not the old card: 318 was mostly typed in already
+  (Trnová back has 8, the card 7), 246 already ends at Poliklinika Modřany in the save, and 252, 254, 274 are not in the save.
+  The new save also changes each card's own game block and, where the owner renamed game lines (100109A, 100110A, 100113A/B,
+  100333Z, 197, 226, 235/236, 364/366, 111/329), its game-line labels: those 112 built marks were re-baselined in
+  `data/built.json` (nothing to type); the 20 lines with values to type stay amber.
 
 ## Pak session hand-off
 

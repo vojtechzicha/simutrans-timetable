@@ -65,9 +65,15 @@ function cardTitle(card) {
 }
 
 /**
- * @returns {{ id: string, label: string, title: string | null, aliases: string[], hash: string }[]}
+ * @returns {{ id: string, label: string, title: string | null, aliases: string[], hash: string, chg?: true }[]}
  */
-export const extractLines = (rawHtml) => scan(rawHtml).lines;
+export const extractLines = (rawHtml) => {
+  const { html, lines } = scan(rawHtml);
+  // A change-list entry outside the cards (id="chg-<card id>", Prague bus 13 Dec): the site links an amber line there.
+  const chg = new Set([...html.matchAll(/\bid="chg-([^"]+)"/gi)].map((m) => m[1]));
+  for (const l of lines) if (chg.has(l.id)) l.chg = true;
+  return lines;
+};
 
 function scan(rawHtml) {
   const html = strip(rawHtml);

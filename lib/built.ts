@@ -11,6 +11,8 @@ export interface LineInfo {
   title: string | null;
   aliases: string[];
   hash: string;
+  /** the sheet has a change-list entry for this line (id="chg-<id>") */
+  chg?: boolean;
 }
 
 export interface Mark {

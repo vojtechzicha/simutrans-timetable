@@ -536,3 +536,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **2 Dec (R49 3:1):** I held R49 2 min at Heřmaničky on a `check_track.py` flag; the owner: "R49 no single track and heřmaničky
   is not a station". The checker only infers single track from real trains never meeting there; check the line (or ask)
   before changing real minutes on its word.
+- **2 Dec (Prague change list):** the 13 Dec change list was only in the session's chat report; on the site an amber line opens
+  its card, which shows the new values only, so the owner found nothing to type ("When I click 139 I don't see what to change").
+  Every change list now goes on the sheet itself, with an entry per amber line that the site links to (`kb/rules/in-game.md`).
+  The owner also asked for the bus sheet's Game check (save of 29 Sep) to be brought up to date: a stale save comparison is
+  misleading once lines are built. Checking the list against the save found 246 already as the new card (nothing to type)
+  and 252, 254, 274 not in the save.

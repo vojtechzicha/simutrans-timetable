@@ -40,7 +40,7 @@
   "_161_why": "Owner, 7 Nov 2026 (\"yes, please, model these two properly\"): 161 and 312 move to the 26 Oct timetables (2 Nov export) and are modelled as they run, although 161 is on a diversion (Bořislavka – Letiště cut back to Přední Kopanina) and 312 on a Tuchoměřice diversion until further notice."
  },
  "output_html": "Prague Bus Lines Check.html",
- "game_raw": "2026-09-29",
+ "game_raw": "2026-12-02",
  "halt_aliases": {
   "Výzkumné Ústavy Běchovice": "VÚ Běchovice"
  },
@@ -1816,7 +1816,7 @@
  },
  "regional": {
   "_why": "Owner, 30 Oct 2026: \"Now could you do the companion PID lines ...\" / \"Definitley include those that share buses so we have a full list. Also those that are \"proložené\" like 113/333.\" / \"I am 100% sure 301/352 are continuations of 174\" / \"Pool if they pool in real live\" / \"Include if they are interleaved in the real timetiable\". through: every trip of the regional line starts or ends at the minute a city trip ends or starts at the same stop (GTFS, 30 Sep): one through trip. pooled: the city line's courses also run the regional line (vehicle records, 25 Sep: 111 courses 2, 3, 4, 6, 7 -> 329; 161 courses 1, 2, 3, 5, 6 -> 312; 229 courses 1-9, 11 -> 364 and 366): the regional trips join the city card. interleaved: own buses, a shared stretch where the regional trips fall in the city line's gaps; own card after the city line. Left out (owner): 157/327, 157/331, 215/326 and 161/355 (one bus on one day).",
-  "game_raw": "2026-10-30-regional",
+  "game_raw": "2026-12-02",
   "through": {
    "174": [
     "301",
@@ -2338,5 +2338,162 @@
    ],
    "_why": "The 13 Dec 2026 timetable (PID export of 2 Dec, valid to 15 Dec; Tue 15 Dec a school weekday). Same rule as gtfs_lines_from: a line moves when its timetable changed and no works notice still running on 15 Dec causes it. New timetables from 13 Dec: 145, 210, 211, 221, 222, 242, 243, 248, 318 (180, 241, 245 changed only outside their typed values and stay). Works that ended since the data day: Euklidova a Edisonova (to 27 Nov: 154, 240, 252, 254), K Vltavě (to 22 Nov: 139, 246, 274). Without a notice: 159 every 10 (was 15), AE every 20 (the 2 Nov export had every 30), 191's Dědina trips run on to Obchodní centrum Ruzyně 13:35-17:05 (permanent change 'Úprava provozu MHD Praha' from 30 Nov). 161 and 312 are back on their 30 Sep trips (the 26 Oct timetables the sheet used were temporary; the K Tuchoměřicím works still cut 161 back to Přední Kopanina). Stay: 117, 121, 203 (Sulická works to 30 Jun 2027), 164 (Makovského works, still in the 15 Dec feed), 133, X9, X25, X95, X98 (Žižkov tram closure to 18 Dec: with the trams after it), 130/X130/246's Zmrzlík detour (K Austisu, already on the data day), 101 and 100-108 (frozen)."
   }
- ]
+ ],
+ "ingame": {
+  "_why": "Owner, 2 Dec 2026: an amber line on the site led to its card, which shows only the new values. The built lines whose card changed for 13 Dec, what to type, compared with the save export (game_raw). The site links an amber line to its entry here (chg-<card id>).",
+  "title": "In the game: changes for 13 December",
+  "lede": "Built lines whose card changed: what to type, compared with the save of 2 December 2026, 19:49. Each card below has the full values.",
+  "lines": [
+   {
+    "id": "l139",
+    "label": "139",
+    "items": [
+     "100139, Komořany → Želivského: Offset 4 → 3",
+     "100139, Sídliště Zbraslav → Želivského: Offset 1 → 0"
+    ]
+   },
+   {
+    "id": "l145",
+    "label": "145",
+    "items": [
+     "Dejvická → Sídliště Čimice: Offset 3 → 1, Also at 10 → 8",
+     "Buses 9 → 10: add 5551"
+    ]
+   },
+   {
+    "id": "l154",
+    "label": "154",
+    "items": [
+     "Strašnická → Sídliště Libuš: Offset 10 → 8",
+     "Sídliště Libuš → Strašnická: Offset 6 → 4",
+     "Buses 10 → 11: add 3001"
+    ]
+   },
+   {
+    "id": "l159",
+    "label": "159",
+    "items": [
+     "Letňany → Vinoř: Every 15 → 10, Offset 0 → 1",
+     "Vinoř → Letňany: Every 15 → 10, Offset 1 → 7",
+     "Buses 4 → 5: add 2337"
+    ]
+   },
+   {
+    "id": "l161",
+    "label": "161 + 312",
+    "items": [
+     "100161, Přední Kopanina → Bořislavka: Offset 9 → 5, Also at 19 → 15",
+     "100312: delete the two Tuchoměřice,škola entries (Bořislavka → škola and back)",
+     "100312, Bořislavka → Tuchoměřice,Špejchar: Every 60 → 30, Offset 29 stays",
+     "100312, Tuchoměřice,Špejchar → Bořislavka: Every 60 → 30, Offset 8 → 13",
+     "100312 keeps its 3 buses; stops as on the card"
+    ]
+   },
+   {
+    "id": "l191",
+    "label": "191",
+    "items": [
+     "Delete 100191D (Dědina): its trips run on to Obchodní centrum Ruzyně",
+     "100191R, Na Knížecí → Obchodní centrum Ruzyně: Every 60 → 20, Offset 11, Also at 38, 58 → 18",
+     "100191R, Obchodní centrum Ruzyně → Na Knížecí: Every 60 → 20, Offset 0, Also at 27, 47 → 7",
+     "100191R buses 5 → 10: the five buses of 100191D move over",
+     "100191 (Letiště) unchanged"
+    ]
+   },
+   {
+    "id": "l210",
+    "label": "210",
+    "items": [
+     "Blatov sever → Nádraží Klánovice: Offset 25 → 27"
+    ]
+   },
+   {
+    "id": "l211",
+    "label": "211",
+    "items": [
+     "Nádraží Klánovice → Sídliště Rohožník: Offset 26 → 27, Also at 36, 56 → 36, 57",
+     "Sídliště Rohožník → Nádraží Klánovice: Offset 22 → 24, Also at 42, 52 → 43, 54"
+    ]
+   },
+   {
+    "id": "l221",
+    "label": "221",
+    "items": [
+     "100221, Klánovice → Černý Most: Offset 26 → 27"
+    ]
+   },
+   {
+    "id": "l222",
+    "label": "222",
+    "items": [
+     "VÚ Běchovice → Černý Most: Offset 26 → 27"
+    ]
+   },
+   {
+    "id": "l240",
+    "label": "240",
+    "items": [
+     "Háje → Černý Most: Offset 10 → 9"
+    ]
+   },
+   {
+    "id": "l242",
+    "label": "242",
+    "items": [
+     "Zbraslavské náměstí → Dolní Černošice: Offset 20 → 19",
+     "Dolní Černošice → Zbraslavské náměstí: Offset 26 → 27",
+     "Buses 2 → 3: add 1907 (designed)"
+    ]
+   },
+   {
+    "id": "l243",
+    "label": "243",
+    "items": [
+     "Radotínská lávka → Kazín: Offset 0 → 26",
+     "Kazín → Radotínská lávka: Offset 13 → 12"
+    ]
+   },
+   {
+    "id": "l248",
+    "label": "248",
+    "items": [
+     "Nádraží Radotín: Offset 13 → 23"
+    ]
+   },
+   {
+    "id": "l318",
+    "label": "318",
+    "items": [
+     "100318, Trnová → Smíchovské nádraží: Offset 8 → 7 (the rest of 318 is in the save as the card)"
+    ]
+   },
+   {
+    "id": "lAE",
+    "label": "AE",
+    "items": [
+     "100890, Hlavní nádraží → Letiště: Every 30 → 20, Offset 29 → 19",
+     "100890, Letiště (Terminál 1) → Hlavní nádraží: Every 30 → 20, Offset 29 → 2",
+     "Buses 4 → 5: add 4607"
+    ]
+   },
+   {
+    "id": "l246",
+    "label": "246",
+    "items": [
+     "Nothing to type: the card is back on Poliklinika Modřany, as the save already runs it"
+    ]
+   },
+   {
+    "id": "l252",
+    "label": "252, 254, 274",
+    "items": [
+     "Nothing to type: these school lines are not in the save; only their end stop changed (Jakobiho → Morseova, Čechova čtvrť → Poliklinika Modřany)"
+    ],
+    "also": [
+     "l254",
+     "l274"
+    ]
+   }
+  ]
+ }
 }

@@ -600,7 +600,18 @@ def main():
 
     tot = sum(per_class_total.values())
     cls_rows = ''.join(f'<tr><td><span class="cls u-{k}">{esc(n)}</span></td><td>{esc(l)}</td><td class="num">{per_class_total[k]}</td></tr>' for k, n, l in CLASSES if per_class_total[k])
-    ctrl = sticky.controls(nav, [(k, t, n) for k, t, n in dep_nav], [('#check', 'Game check'), ('#network', 'Network'), ('#pak', 'Pak128 objects')], '3012', 'Garages and operators')
+    # state ingame (2 Dec 2026): the built lines whose card changed, what to type against the save; each entry has id chg-<card id>,
+    # and the site links an amber line there
+    IG = s.get('ingame')
+    ingame = ''
+    if IG:
+        ingame = ('<style>ul.chg{margin:0 0 8px;padding-left:20px;max-width:900px}ul.chg>li{margin:6px 0;padding:4px 8px;border-radius:6px}'
+                  'ul.chg>li:target{background:var(--warn-soft)}ul.chg ul{margin:2px 0 0;padding-left:20px}</style>\n' +
+                  f'<h2 id="changes">{esc(IG["title"])}</h2>\n<p class="lede" style="margin-bottom:6px">{esc(IG["lede"])}</p>\n<ul class="chg">' +
+                  ''.join(f'<li id="chg-{esc(x["id"])}">' + ''.join(f'<span id="chg-{esc(a)}"></span>' for a in x.get('also', [])) +
+                          f'<a href="#{esc(x["id"])}"><b>{esc(x["label"])}</b></a><ul>' + ''.join(f'<li>{esc(i)}</li>' for i in x['items']) + '</ul></li>'
+                          for x in IG['lines']) + '</ul>\n')
+    ctrl = sticky.controls(nav, [(k, t, n) for k, t, n in dep_nav], ([('#changes', 'In the game')] if IG else []) + [('#check', 'Game check'), ('#network', 'Network'), ('#pak', 'Pak128 objects')], '3012', 'Garages and operators')
     ctrl = ctrl.replace('<nav class="nav" aria-label="Lines">', '<nav class="nav lines" aria-label="Lines">', 1)
     head = open(os.path.join(ASSETS, 'page_head.html'), encoding='utf-8').read()
     gsrc = GAME['source']
@@ -613,10 +624,11 @@ def main():
     reg_lede = (f' ({", ".join(sorted(inside_ls, key=int))} are part of their city line\'s card; {", ".join(sorted(inter, key=int))} have their own card after it)'
                 if RG else '')
     rsrc = CMP.get('regional_source')
+    one_export = bool(rsrc) and rsrc.get('save_file_mtime') == gsrc.get('save_file_mtime')   # one export of the whole block (2 Dec 2026)
     n_reg_game = sum(1 for r in CMP['lines'] if r.get('regional') and not xline(s, r['regional']))
     n_x_game = sum(1 for r in CMP['lines'] if xline(s, r.get('regional') or r['pid']))   # AE, BB1, BB2 (18 Nov 2026)
-    x_game = (f' The {n_x_game} game lines of {" and ".join(", ".join(XGc).rsplit(", ", 1))} come from the same second export.' if n_x_game else '')
-    reg_game = (f' The {n_reg_game} game lines of the regional companions come from a second export of {esc(ntpath.basename(rsrc["save_file"]))} '
+    x_game = '' if one_export else (f' The {n_x_game} game lines of {" and ".join(", ".join(XGc).rsplit(", ", 1))} come from the same second export.' if n_x_game else '')
+    reg_game = '' if one_export else (f' The {n_reg_game} game lines of the regional companions come from a second export of {esc(ntpath.basename(rsrc["save_file"]))} '
                 f'(saved {esc(rsrc["save_file_mtime"][:16].replace("T", " "))}).' if rsrc else '')
     body = f'''<title>{esc(s["title"])}</title>
 {head}{sticky.CSS}
@@ -635,8 +647,8 @@ def main():
 </header>
 {ctrl}
 
-<h2 id="check">Game check</h2>
-<p class="lede" style="margin-bottom:6px">Compared with the save of {int(gsrc["save_file_mtime"][8:10])} {MON[int(gsrc["save_file_mtime"][5:7])]} {gsrc["save_file_mtime"][:4]}{" (the regional, AE and BB lines: " + str(int(rsrc["save_file_mtime"][8:10])) + " " + MON[int(rsrc["save_file_mtime"][5:7])] + ")" if rsrc else ""}. Of its {n_lines_game} lines, {n_zero} ha{"s" if n_zero == 1 else "ve"} no vehicles, {n_diff} serve different stops and {n_notpid} {"is" if n_notpid == 1 else "are"} no longer in PID; {len(absent)} PID bus lines have no game line, {n_absent_peak} of them with afternoon-peak trips.</p>
+{ingame}<h2 id="check">Game check</h2>
+<p class="lede" style="margin-bottom:6px">Compared with the save of {int(gsrc["save_file_mtime"][8:10])} {MON[int(gsrc["save_file_mtime"][5:7])]} {gsrc["save_file_mtime"][:4]}{" (the regional, AE and BB lines: " + str(int(rsrc["save_file_mtime"][8:10])) + " " + MON[int(rsrc["save_file_mtime"][5:7])] + ")" if rsrc and not one_export else ""}. Of its {n_lines_game} lines, {n_zero} ha{"s" if n_zero == 1 else "ve"} no vehicles, {n_diff} serve different stops{f" and {n_notpid} " + ("is" if n_notpid == 1 else "are") + " no longer in PID" if n_notpid else ""}; {len(absent)} PID bus lines have no game line, {n_absent_peak} of them with afternoon-peak trips.</p>
 <div class="filter"><label><input type="checkbox" id="onlyfix" checked> Only lines to fix ({nfix})</label><span class="muted small">To fix: no vehicles, different stops, no longer in PID, or not built. Abbreviated stop names don't count.</span></div>
 <div class="tw sumt"><table class="gc onlyfix" id="gct"><thead><tr><th>Line</th><th>Game line</th><th class="num">Buses</th><th class="num">Game stops / halts</th><th class="num">PID stops</th><th>Status</th><th>Difference</th></tr></thead><tbody>{"".join(gc_rows)}</tbody></table></div>
 

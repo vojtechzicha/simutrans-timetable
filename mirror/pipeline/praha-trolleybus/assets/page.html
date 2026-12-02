@@ -233,11 +233,11 @@ code{font-family:var(--font-mono);font-size:12.5px;background:var(--surface2);pa
 
 <div class="controls">
   <nav class="nav lines" aria-label="Lines"><span class="lab">Lines</span>%%LINENAV%%</nav>
-  <nav class="nav dnav" aria-label="Garages"><span class="lab">Garages</span>%%DEPNAV%%<a href="#network">Network</a><a href="#pak">Pak128 objects</a></nav>
+  <nav class="nav dnav" aria-label="Garages"><span class="lab">Garages</span>%%DEPNAV%%%%INGAMENAV%%<a href="#network">Network</a><a href="#pak">Pak128 objects</a></nav>
   <input type="search" id="q" placeholder="Find vehicle, e.g. 413" aria-label="Find vehicle number" inputmode="numeric"><span id="hits" aria-live="polite"></span>
 </div>
 
-<h2 id="network">Network at the peak</h2>
+%%INGAME%%<h2 id="network">Network at the peak</h2>
 <p class="lede" style="margin-bottom:10px">Every trolleybus line with a peak service. Off-wire: the share of the route run on battery; each card names the stretches.</p>
 <div class="tw sumt"><table class="nw"><thead><tr><th>Line</th><th>Route</th><th>Every (16:00)</th><th>Runtime</th><th>Vehicle category</th><th>Off-wire</th><th class="num">Needed</th><th class="num">Trolleybuses</th></tr></thead><tbody>%%NETWORK%%</tbody></table></div>
 

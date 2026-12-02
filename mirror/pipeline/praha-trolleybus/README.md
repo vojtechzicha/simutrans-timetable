@@ -54,6 +54,9 @@ seznam-autobusu.cz returns 403 to plain curl, so use `common.fetch` (full browse
 29 Sep and stay. 51: Hradčanská every 6 at real :04 (was :02). 53: `schedule_override` with `slots: 2` (new, `common.best_slots`):
 every 15 with two slots, approximate (one departure an hour a minute off), instead of the exact every 60 with eight slots the fit
 gives. Vehicles unchanged (live map of 3 Nov); the 14–17 Dec poll will read the trolleybuses again.
+State `ingame` (and the `%%INGAME%%` / `%%INGAMENAV%%` markers in `assets/page.html`, empty for older states) puts the change list
+on the sheet, checked against the save export of 2 Dec 19:49 (`../praha-bus/data/raw/game/2026-12-02/lines.json`,
+`trolleybus_lines`: 100051–100059): 51 Hradčanská has Offset 2 in the save (the old card said 1), 53 Stadion Strahov 1 / 8.
 
 ## Method check 25 Oct 2026
 

@@ -37,6 +37,11 @@ session from a save export.
 - A mark also keeps a hash of the sheet's text **outside** the cards: station stand tables, rail vehicle sections and depot notes.
   Pelhřimov v8 changed only the stands, and no card. That hash moves on most publishes (header counts, version lines), so the site
   shows it as a softer "check the rest of the sheet" note with a **Checked** button, and `pnpm sync` lists it separately.
+- **The change list goes on the sheet**, outside the cards, not only in the session's report (owner, 2 Dec 2026: an amber line
+  led to its card, which shows only the new values). A section "In the game: changes for …" near the top, one entry per amber
+  line with `id="chg-<card id>"` (Prague bus and trolleybus: state `ingame`). `tools/lines.mjs` marks those lines `chg`, and the
+  site opens an amber line at its entry instead of its card. Being outside the cards, the list changes no card hash. Write it
+  against a save export, not only the old card: the old card can differ from the save (246 on 13 Dec: nothing to type).
 - `pnpm built --changed` and the sync block are a floor, not the change list. Build the change list from the diff of the
   sheet: every built line whose values or vehicles moved, and anything outside the cards the owner types in (stands, vehicles).
 - A card that disappears (merged, split or renamed id) leaves an **orphan** mark. `pnpm sync` and the site list it, and the owner

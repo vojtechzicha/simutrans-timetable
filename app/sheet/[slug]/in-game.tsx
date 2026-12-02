@@ -47,6 +47,8 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
 
   const game = useMemo(() => sheetGame({ lines, textHash, outsideHash }, entry), [lines, textHash, outsideHash, entry]);
   const href = (id: string) => `/sheets/${slug}.html#${id}`;
+  /** an amber line opens at its entry in the sheet's change list when there is one, else at its card */
+  const lineHref = (l: { id: string; state: string; chg?: boolean }) => href(l.state === 'changed' && l.chg ? `chg-${l.id}` : l.id);
 
   function startEdit() {
     setDraft(new Set(Object.keys(entry?.lines ?? {})));
@@ -128,7 +130,7 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
           <ul>
             {game.lines.filter((l) => l.state === 'changed').map((l) => (
               <li key={l.id}>
-                <a href={href(l.id)} target={frame} className={styles.lineLink}>{l.label}</a>
+                <a href={lineHref(l)} target={frame} className={styles.lineLink}>{l.label}</a>
                 <span className={styles.small}>built {fmtDate(l.at)}</span>
                 {canEdit && <button className={styles.mini} disabled={busy} onClick={() => confirm([l.id])}>Entered</button>}
               </li>
@@ -166,7 +168,7 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
           {game.lines.map((l) => (
             <li key={l.id}>
               <a
-                href={href(l.id)}
+                href={lineHref(l)}
                 target={frame}
                 className={`${styles.line} ${styles[l.state]}`}
                 title={[l.title, l.aliases.length ? `with ${l.aliases.join(', ')}` : null, l.state === 'not-built' ? 'not built' : `built ${fmtDate(l.at)}${l.state === 'changed' ? ', changed since' : ''}`].filter(Boolean).join(' · ')}
