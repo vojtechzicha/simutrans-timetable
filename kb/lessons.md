@@ -486,3 +486,23 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   the owner chose "Publish all five" after a per-sheet summary (buses, Simutrans lines, retimed lines). A sheet's re-render that
   differs from the published file is a content change: summarise it per sheet and ask before publishing, even with nothing built.
   "windows pc will never come back, finish it": pak paths were repointed to the Mac checkout (`kb/related-projects.md`).
+
+## 2 Dec — Prague MHD on the 13 Dec timetable, the bus-types poll
+- **2 Dec:** "Update the Prague MHD sheets for the new timetable and setup the job to get the bus types" → today's PID export already
+  runs to 15 Dec, so the 13 Dec timetable could be read before it starts (Tue 15 Dec). The 9 Dec vs 15 Dec diff showed what 13 Dec
+  itself changes (11 city bus lines, no tram or trolleybus line); the diff against each sheet's own data day showed far more, mostly
+  works that ended or still run. Each difference was put to one test, the 2 Nov rule: is it caused by a works notice still running on
+  the service day? (pid.cz notices read for every line.) Bus v39 moved 20 lines on a second later export (`gtfs_lines_later`) and kept
+  156 cards byte-identical; trolleybus v10 moved 51 and 53. Trams stay: nothing changes for them on 13 Dec, and the Žižkov closure
+  ends on 18 Dec, after the export's last day — the reverse change sheet needs the export that covers Mon 21 Dec.
+- A probe with every line on the new export is a candidate list, not the answer: hand-set rows (`schedule_overrides`) never follow
+  the feed, so 211, 221, 318, 139, 161 + 312 and 191 looked unchanged until their rows were re-read by hand; the probe's bus swaps
+  (203) and its new X line (X399, a Kladno regional express) were side effects. A line whose new export still carries a detour after
+  the notice's end date (164, Makovského) is still on works: compare with a day inside the notice before moving it.
+- The auto rules redesign a built line when its minutes move (191 became one 15-bus circuit, 318's branch circuit two plain lines and
+  a bus more). For a built line keep the structure unless the new one saves a bus: `simlines.separate` and `group_modes` hold it.
+- The bus types: the PID live map's vehicle window gives type, operator and course for every bus, but the poller skipped Prague city
+  lines (the Prague sheet had seznam-autobusu records then). `01_live_poll.py --city` reads them too. The Mac has no
+  `SetThreadExecutionState`: the poller starts `caffeinate -i -s`. A launchd job may not read OneDrive (`Operation not permitted`
+  on a script in `~/Library/CloudStorage`), so the job runs a copy from `~/Library/Application Support/pid-live-poll/` and copies each
+  day into the working folder; tested from launchd itself before relying on it. The map numbers only ~25 of ~400 trams.

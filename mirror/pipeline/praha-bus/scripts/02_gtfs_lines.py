@@ -154,6 +154,19 @@ def main():
         lic[key] = dict(licence=J['licence'], operators={J['operator']})
         by_route[key] = jdf_trips(os.path.join(RAW, J['raw']), J['service_date'], J.get('stop_names', {}))
         line_sd[L] = J['service_date']
+    # lines moved on to a still later export (state gtfs_lines_later, a list; 2 Dec 2026: the 13 Dec 2026 timetable): the same
+    # rule as gtfs_lines_from (lines whose timetable changed and not because of a works notice still running), applied after it,
+    # so a line already on the 2 Nov export (161, 312, 240, AE) can move on; a listed line must have trips there
+    for GX in s.get('gtfs_lines_later') or []:
+        z3 = zipfile.ZipFile(os.path.join(RAW, 'gtfs', GX['raw'], 'gtfs.zip'))
+        rd3 = lambda n, z3=z3: csv.DictReader(io.TextIOWrapper(z3.open(n), encoding='utf-8-sig'))
+        r3 = {r['route_short_name']: r['route_id'] for r in rd3('routes.txt') if r['route_type'] == '3' and r['route_short_name'] in GX['lines']}
+        by3 = feed_trips(rd3, GX['service_date'], set(r3.values()))
+        for rid in list(lic):
+            L = routes[rid]['route_short_name']
+            if L not in GX['lines'] or routes[rid]['route_type'] != '3': continue
+            if not by3.get(r3.get(L)): raise SystemExit(f'gtfs_lines_later: {L} has no trips on {GX["service_date"]} in export {GX["raw"]}')
+            by_route[rid] = by3[r3[L]]; line_sd[L] = GX['service_date']
     rid_of ={routes[rid]['route_short_name']: rid for rid in lic if routes[rid]['route_type'] == '3'}
     def with_companions(C, ts):
         """C's trips plus its pooled lines' trips; a through line's trip is joined to the C trip it continues (same stop, same
@@ -324,7 +337,9 @@ def main():
         out[Rl]['interleave'] = rows
         for r_ in rows:
             if r_['city'] in out: out[r_['city']].setdefault('interleaved_by', []).append(dict(r_, line=Rl, long_name=out[Rl]['long_name'], operators=out[Rl]['operators']))
-    save(dict(lines=out, service_date=sd, gtfs_raw=g['raw'], later=dict(GL, lines=sorted(line_sd), gone=gone) if GL else None), os.path.join(DER, s['name'], 'gtfs_lines.json'))
+    save(dict(lines=out, service_date=sd, gtfs_raw=g['raw'], later=dict(GL, lines=sorted(line_sd), gone=gone) if GL else None,
+              later_more=[dict(raw=GX['raw'], service_date=GX['service_date'], lines=sorted(L for L in GX['lines'] if line_sd.get(L) == GX['service_date']))
+                          for GX in s.get('gtfs_lines_later') or []]), os.path.join(DER, s['name'], 'gtfs_lines.json'))
     print(len(out), 'lines;', sum(1 for r in out.values() if r.get('peak')), 'with peak trips;',
           sum(1 for r in out.values() if not r.get('trips')), 'without trips on', sd)
 

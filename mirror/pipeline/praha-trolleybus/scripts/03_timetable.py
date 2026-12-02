@@ -17,7 +17,7 @@ For every tram line on the service date:
 Usage: python 03_timetable.py --state 2026-09-27
 """
 import argparse, collections, math, os, statistics
-from common import state, load, save, RAW, DER, ASSETS, gtfs_trips, chain_at, runfit, best_offset, loop_shift, cycle_need, pool_need
+from common import state, load, save, RAW, DER, ASSETS, gtfs_trips, chain_at, runfit, best_offset, best_slots, loop_shift, cycle_need, pool_need
 
 WIN = (900, 1080)          # 15:00-17:59, the peak window shown on the sheet
 
@@ -72,7 +72,9 @@ def main():
             loop = kinds.get(o, {}).get('kind') == 'loop'
             ov = s.get('schedule_override', {}).get(L)
             if ov:   # one-vehicle lines with irregular gaps: approximate pattern at a given interval, deviation over 15:00-17:59
-                I = ov['every']; off, dev = best_offset(alld, I, lo=WIN[0], hi=WIN[1]); R = [off]; exact = False
+                I = ov['every']; exact = False
+                if ov.get('slots', 1) > 1: R, dev = best_slots(alld, I, ov['slots'], lo=WIN[0], hi=WIN[1])
+                else: off, dev = best_offset(alld, I, lo=WIN[0], hi=WIN[1]); R = [off]
                 f = dict(first=deps[0], last=deps[-1], n=len(deps))
             elif f:
                 I, R = f['I'], f['R']; exact = True; dev = 0

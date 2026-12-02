@@ -199,6 +199,31 @@ interleaved in the real timetiable". State `regional`:
   06:17, 06:52). No own branch: 3 trips out, none back in 13:00–19:00. Game line 100329 runs the detour both ways; 111B keeps 4 buses.
 - Cards 100–108 are byte-identical to v11 (owner: "Never change lines 100-108").
 
+## State 2026-12-13 (the 13 Dec 2026 timetable, 2 Dec 2026)
+
+`python scripts/run.py --state 2026-12-13` writes the published sheet (v39). It is 2026-09-29 plus `gtfs_lines_later`: a list of
+later exports, each with the lines that move onto it, applied after `gtfs_lines_from` (so a line already on the 2 Nov export can
+move on). The 2 Dec export (valid to 15 Dec), service date Tue 15 Dec. The rule is the same as on 2 Nov: a line moves when its
+timetable changed and no works notice still running on 15 Dec causes it; the test is its typed values or bus need, not a trip diff.
+- **Moved:** new timetables from 13 Dec 145, 210, 211, 221, 222, 242, 243, 248, 318; works that have ended since the data day
+  (Euklidova a Edisonova to 27 Nov: 154, 240, 252, 254; K Vltavě to 22 Nov: 139, 246, 274); 159 every 10 and AE every 20 (no notice);
+  191 (from 30 Nov its Dědina trips run on to Obchodní centrum Ruzyně: the Dědina and OC Ruzyně lines become one line every 20,
+  `simlines.separate` keeps the Letiště line as it is, 6 + 10 buses as before); 161 and 312 (their 30 Sep trips again: the
+  26 Oct timetables were temporary; 312 is one line every 30 to Tuchoměřice,Špejchar).
+- **Hand-set rows re-read** on 15 Dec: 139, 161 (+ 312), 191, 211, 221, 318 (`schedule_overrides`; a moved line's override rows
+  never follow the feed by themselves). 318 keeps its Řitka / Trnová circuit (`simlines.groups` + `group_modes` circuit): the
+  auto rule would have made two plain lines and one bus more.
+- **Stayed:** 117, 121, 203 (Sulická works 25 Nov 2026 – 30 Jun 2027; the owner may want them as run), 164 (the 15 Dec feed still
+  has the Makovského detour, notice to 11 Dec), 133, X9, X25, X95, X98 (Žižkov tram closure to 18 Dec: they go with the tram
+  reverse change sheet), 130 / X130 / 246's Zmrzlík detour (K Austisu, already on the data day), 180, 241, 245 (changed only
+  outside their typed values), 100–108 (frozen).
+- **Buses:** unchanged except: 145, 154, 159 count one more of their logged courses; AE counts 4607 (seen 3 Nov) as its fifth bus;
+  242 needs 3, so it gets designed 1907 (an Erduman Sprinter, the type the live map showed on 242) and still gives course 1 (1108)
+  to 243 (`records_move_first` courses never count towards their own line now, 04_courses.py).
+- The "How this was built" section left the page (sheet wording rule); this README keeps the method.
+- New buses: the PID live map poll of 14–17 Dec (`../pid-regional/scripts/01_live_poll.py --city`, launchd job on the Mac) reads the
+  vehicle window of every bus on the city lines too: type, operator and course ("#4160 na 109/1"). That is the next vehicles state.
+
 ## Pak session hand-off
 
 `06_pak_request.py` writes, for the pak session (simutrans-custom-czech-pak128-bd):
@@ -211,7 +236,8 @@ When the pak session reports new objects, run `00_pak_objects.py` (or `run.py`) 
 
 1. Ask the save-game session for a new export → `data/raw/game/<date>/lines.json`, then set `game_raw`.
    Also ask for the regional lines (100300 and up) → `data/raw/game/<date>-regional/lines.json`, then set `regional.game_raw`.
-2. New timetable: set `gtfs.raw` and `gtfs.service_date` (a normal weekday on the feed).
+2. New timetable: set `gtfs.raw` and `gtfs.service_date` (a normal weekday on the feed), or, for a built sheet, add an entry to
+   `gtfs_lines_later` with only the lines that changed (state 2026-12-13) and re-read their `schedule_overrides` rows by hand.
 3. New vehicles: set `vehicle_date`, `extra_days_non_dpp` and `register_raw`.
 4. Run `python scripts/run.py --state <new> --fetch`.
 5. Check the printed counts (courses by source, designed lines, requested objects), then `pnpm sync` in the repo, commit and push (no artifact, owner 23 Nov 2026).

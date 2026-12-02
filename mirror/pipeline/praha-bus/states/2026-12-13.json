@@ -1,0 +1,2342 @@
+{
+ "title": "Prague Bus Lines Check",
+ "licence_range": [
+  100100,
+  100299
+ ],
+ "gtfs": {
+  "raw": "2026-09-29",
+  "url": "https://data.pid.cz/PID_GTFS.zip",
+  "service_date": "20260930",
+  "_why": "Today's PID export (valid 29 Sep - 12 Oct 2026); Wednesday 30 Sep is a normal weekday on it."
+ },
+ "gtfs_lines_from": {
+  "raw": "2026-11-02",
+  "url": "https://data.pid.cz/PID_GTFS.zip",
+  "service_date": "20261104",
+  "lines": [
+   "112",
+   "131",
+   "149",
+   "158",
+   "166",
+   "167",
+   "176",
+   "234",
+   "240",
+   "195",
+   "161",
+   "312"
+  ],
+  "_why": "Owner, 2 Nov 2026: \"You're okay for changed lines to move to 2 Nov network, do not move vehicles in lines not affected if possible\". These lines come from the 2 Nov export (valid 2-15 Nov), Wednesday 4 Nov; every other line stays on 30 Sep. 131 and 176: gone from 2 Nov 04:00, their trips run as trolleybuses 51 and 53 (PID permanent change \"Posílení trolejbusů v Praze\"). 112 and 234: new timetables from 2 Nov. 240: the Dubeč - Běchovice diversion of 20 Aug - 2 Nov is over. 149, 158, 166, 167: the 30 Sep export left out Karlštejnská and Butovická, Toužimská, Nemocnice Bulovka and Zahradníčkova; the game lines already stop there. Kept on 30 Sep: 101 (route changed 14 Oct, but cards 100-108 are frozen); 133 (+2 min from the Žižkov tram closure, 11 Oct - 18 Dec); 209 (Druhanická temporarily closed from 1 Nov); 232 (same trips, only the export now calls it a trolleybus).",
+  "gone_why": {
+   "131": "its trips run as trolleybus 51 from 2 Nov: delete game line 100131",
+   "176": "its trips run as trolleybus 53 from 2 Nov: delete game line 100176"
+  },
+  "_195_why": "195 is read from the 2 Nov export so that it and its pooled 158 come from one timetable day; its 224 trips are identical in the 30 Sep and 2 Nov exports, so nothing on 195 changes from this.",
+  "same": [
+   "195"
+  ],
+  "_161_why": "Owner, 7 Nov 2026 (\"yes, please, model these two properly\"): 161 and 312 move to the 26 Oct timetables (2 Nov export) and are modelled as they run, although 161 is on a diversion (Bořislavka – Letiště cut back to Přední Kopanina) and 312 on a Tuchoměřice diversion until further notice."
+ },
+ "output_html": "Prague Bus Lines Check.html",
+ "game_raw": "2026-09-29",
+ "halt_aliases": {
+  "Výzkumné Ústavy Běchovice": "VÚ Běchovice"
+ },
+ "vehicle_date": "2026-09-25",
+ "extra_days_non_dpp": [
+  "2026-09-21",
+  "2026-09-22",
+  "2026-09-23",
+  "2026-09-24",
+  "2026-09-29"
+ ],
+ "register_raw": "2026-09-29",
+ "history_since": "2026-09-01",
+ "_history_why": "user, 29 Sep: designed buses must carry real car numbers from the line history (cars that ran the line since 1 Sep, active, not out anywhere on the vehicle date)",
+ "history_fallback_since": "2025-01-01",
+ "history_fallback_pages": 3,
+ "holidays": [
+  "2026-09-28"
+ ],
+ "schedule_overrides": {
+  "_why": "Hand-set terminus rows (02_gtfs_lines.py applies them, 05_render.py shows them instead of the main-pattern rows) for lines where the shared fit broke the rules: the two ends at different rates, more slots than real departures, or a pair made of two different routes. Each line's _why says what was wrong.",
+  "102": {
+   "_why": "Method check 25 Oct 2026: the card paired Šimůnkova → Sídliště Bohnice with Sídliště Bohnice → Kobylisy, the long line and its short working. The buses interwork them: Šimůnkova → Kobylisy → Sídliště Bohnice, then the short working Sídliště Bohnice → Kobylisy → Sídliště Bohnice, then back to Šimůnkova (60 min round, 4 buses, as the need). One Simutrans circuit line with Sídliště Bohnice twice and Kobylisy three times in the schedule; these four rows are its timed entries, every 15.",
+   "rows": [
+    {
+     "o": "Šimůnkova",
+     "d": "Sídliště Bohnice",
+     "every": 15,
+     "real": [
+      4
+     ],
+     "why": "Long line via Kobylisy, every 15 at :04."
+    },
+    {
+     "o": "Sídliště Bohnice",
+     "d": "Kobylisy",
+     "every": 15,
+     "real": [
+      9
+     ],
+     "why": "Short working, the same buses 4 min after they arrive from Šimůnkova: every 15 at :09 (15:01 is an extra trip).",
+     "extra": [
+      "15:01"
+     ]
+    },
+    {
+     "o": "Kobylisy",
+     "d": "Sídliště Bohnice",
+     "every": 15,
+     "real": [
+      3
+     ],
+     "why": "Short working, every 15 at :03 (the bus turns at Kobylisy as it arrives)."
+    },
+    {
+     "o": "Sídliště Bohnice",
+     "d": "Šimůnkova",
+     "every": 15,
+     "real": [
+      1
+     ],
+     "why": "Long line back via Kobylisy, the same buses 3 min after the short working arrives: every 15 at :01."
+    }
+   ]
+  },
+  "103": {
+   "_why": "Method check 25 Oct 2026: the card paired Ládví → Březiněves with Ďáblice → Ládví, the ends of two different routes. 103 is the Březiněves line and its short working to Ďáblice (own Simutrans line), each every 15 from 16:00 and interleaved at Ládví (:05 Ďáblice, :13 Březiněves).",
+   "rows": [
+    {
+     "o": "Ládví",
+     "d": "Březiněves",
+     "every": 15,
+     "real": [
+      13
+     ],
+     "why": "Březiněves line, every 15 at :13. Before 16:00 the timetable runs 15:07, 15:37, 15:57."
+    },
+    {
+     "o": "Březiněves",
+     "d": "Ládví",
+     "every": 15,
+     "real": [
+      7
+     ],
+     "why": "Březiněves line, every 15 at :07. Before 16:00: 15:16, 15:46, 16:06."
+    },
+    {
+     "o": "Ládví",
+     "d": "Ďáblice",
+     "every": 15,
+     "real": [
+      5
+     ],
+     "why": "Short working to Ďáblice, every 15 at :05. Before 16:00: 15:17, 15:27, 15:47."
+    },
+    {
+     "o": "Ďáblice",
+     "d": "Ládví",
+     "every": 15,
+     "real": [
+      2
+     ],
+     "why": "Short working from Ďáblice, every 15 at :02. Before 16:00: 15:09, 15:29, 15:39, 15:59."
+    }
+   ]
+  },
+  "107": {
+   "_why": "Method check 25 Oct 2026: the fit gave Dejvická every 30 with 7 slots (14 an hour, from 8 departures 16:09–16:39) against every 5 from Suchdol (12 an hour); the two ends must run at one rate. 107 runs irregularly 2–7 min apart, busiest 15:00–17:00 (31 departures from Suchdol, 15.5 an hour).",
+   "rows": [
+    {
+     "o": "Suchdol",
+     "d": "Dejvická",
+     "every": 4,
+     "real": [
+      1
+     ],
+     "why": "Every 4 (15 an hour), approximate: 47 departures 15:00–17:59, 2–7 min apart; 19 on a slot minute, the rest at most 2 min off. Slower option: every 5 at :00 (12 an hour), exact only 16:00–16:45.",
+     "approx": true
+    },
+    {
+     "o": "Dejvická",
+     "d": "Suchdol",
+     "every": 4,
+     "real": [
+      3
+     ],
+     "why": "Every 4 (15 an hour), approximate: 45 departures 15:00–17:59, 2–7 min apart; 16 on a slot minute, the rest at most 2 min off; no bus at 16:31 and 17:55. Slower option: every 5 (12 an hour).",
+     "approx": true
+    }
+   ]
+  },
+  "109": {
+   "_why": "Owner, 28 Oct 2026: every branch with 3 or more peak trips gets its own rows (method check 25 Oct, open item). 109 is the Dolní Počernice line (3 per 30 min) and the VÚ Běchovice line every 30, interleaved at Palmovka as the timetable runs them (:02 :09 :17 :24).",
+   "rows": [
+    {
+     "o": "Palmovka",
+     "d": "Dolní Počernice",
+     "every": 30,
+     "real": [
+      2,
+      17,
+      24
+     ],
+     "why": "Dolní Počernice line at :02, :17 and :24 every 30 (17:55 runs 1 min late)."
+    },
+    {
+     "o": "Dolní Počernice",
+     "d": "Palmovka",
+     "every": 30,
+     "real": [
+      9,
+      16,
+      24
+     ],
+     "why": "Dolní Počernice line at :09, :16 and :24 every 30; from 17:41 the evening timetable starts."
+    },
+    {
+     "o": "Palmovka",
+     "d": "VÚ Běchovice",
+     "every": 30,
+     "real": [
+      9
+     ],
+     "why": "VÚ Běchovice line, every 30 at :09 and :39, the gap in the Dolní Počernice slots."
+    },
+    {
+     "o": "VÚ Běchovice",
+     "d": "Palmovka",
+     "every": 30,
+     "real": [
+      23
+     ],
+     "why": "VÚ Běchovice line, every 30 at :23 and :53."
+    }
+   ]
+  },
+  "110": {
+   "_why": "Method check 25 Oct 2026: the fit gave Obchodní centrum Čakovice every 60 with three slots against every 15 from Hloubětín. The gaps are the trips to and from Třeboradický hřbitov. Owner, 30 Oct 2026: \"The 110 line does not have a branch to Třebovice. Either model it as a real life or for it to use 1 vehicle\": the branch runs about hourly 13:00–19:00 (6 out, 5 back; the 20 Oct afternoon-branch rule) as an extension of the :30 Čakovice trip past Obchodní centrum Čakovice, so it gets its own rows and the Čakovice rows keep the other three slots.",
+   "rows": [
+    {
+     "o": "Hloubětín",
+     "d": "Obchodní centrum Čakovice",
+     "every": 60,
+     "real": [
+      0,
+      15,
+      45
+     ],
+     "why": "Every 15 at :00, :15 and :45; the :30 bus goes on to Třeboradický hřbitov (15:30, 17:30; 16:30 runs to Čakovice only, 13:03/14:03/14:43 are on a 20/40 pattern)."
+    },
+    {
+     "o": "Obchodní centrum Čakovice",
+     "d": "Hloubětín",
+     "every": 60,
+     "real": [
+      5,
+      35,
+      50
+     ],
+     "why": "Every 15 at :05, :35 and :50; the :20 slot is the bus back from Třeboradický hřbitov (15:12, 16:12), which passes Obchodní centrum Čakovice."
+    },
+    {
+     "o": "Hloubětín",
+     "d": "Třeboradický hřbitov",
+     "every": 60,
+     "real": [
+      30
+     ],
+     "why": "Třeboradice branch, every 60 at :30 via Obchodní centrum Čakovice (real 15:30, 17:30, 18:30; 13:23 and 14:23 run 7 min earlier, 16:30 does not run)."
+    },
+    {
+     "o": "Třeboradický hřbitov",
+     "d": "Hloubětín",
+     "every": 60,
+     "real": [
+      12
+     ],
+     "why": "Třeboradice branch back, every 60 at :12 (real 14:12, 15:12, 16:12, 18:12; 17:12 does not run, 19:07 is 5 min earlier)."
+    }
+   ]
+  },
+  "111": {
+   "_why": "Method check 25 Oct 2026: the card paired Skalka → Koloděje with Dubeč → Skalka, the ends of two different routes (1 an hour against 2). 111 is the Koloděje line, hourly, and its short working to Dubeč (own Simutrans line) every 30, interleaved at Skalka (:19 :34 :49). Owner, 30 Oct 2026: 329 runs on 111's buses (pooled in real life), so its Škvorec trips are rows here too. Owner, 30 Oct 2026 (later): two Simutrans lines, Dubeč and Koloděje + 329 (simlines.groups).",
+   "rows": [
+    {
+     "o": "Skalka",
+     "d": "Koloděje",
+     "every": 60,
+     "real": [
+      34
+     ],
+     "why": "Koloděje line, hourly at :34 (14:34–16:34, 17:34). The extra peak trips 16:49 and 17:04 are listed, not modelled (16:49 takes the Dubeč slot).",
+     "extra": [
+      "16:49",
+      "17:04"
+     ]
+    },
+    {
+     "o": "Koloděje",
+     "d": "Skalka",
+     "every": 60,
+     "real": [
+      11
+     ],
+     "why": "Koloděje line, hourly at :11 (15:11–17:11). The extra peak trips 17:26 and 17:41 are listed, not modelled.",
+     "extra": [
+      "17:26",
+      "17:41"
+     ]
+    },
+    {
+     "o": "Skalka",
+     "d": "Dubeč",
+     "every": 30,
+     "real": [
+      19
+     ],
+     "why": "Short working to Dubeč, every 30 at :19 and :49 (14:19–16:19, 17:19); no Dubeč bus at 16:49 and 17:49."
+    },
+    {
+     "o": "Dubeč",
+     "d": "Skalka",
+     "every": 30,
+     "real": [
+      4
+     ],
+     "why": "Short working from Dubeč, every 30 at :04 and :34 (15:04–17:04); no bus at 17:34."
+    },
+    {
+     "o": "Skalka",
+     "d": "Škvorec,nám.",
+     "every": 60,
+     "real": [
+      4
+     ],
+     "why": "329 to Škvorec on 111's buses, hourly at :04 (15:04, 16:04; 13:49 and 17:49 run off the hour). Via Květnice: 15:04 and 16:04 run Sibřina,Na Paloučku – Květnice – Dobročovice – Květnice – Sluštice (54 min, the running time used here), 13:49 via Květnice without Dobročovice, 17:49 direct (45 min). Owner, 1 Nov 2026: modelled as it runs, no own Květnice branch (3 trips out, none back in 13:00–19:00)."
+    },
+    {
+     "o": "Škvorec,nám.",
+     "d": "Skalka",
+     "every": 60,
+     "real": [
+      23
+     ],
+     "why": "329 back from Škvorec, hourly at :23 (15:23, 16:23; 14:08 and 17:38 run off the hour). Direct Sluštice – Sibřina – Koloděje (47 min): no afternoon trip back runs via Květnice (only 06:17 and 06:52). Game line 100329 runs the Květnice + Dobročovice detour back as well (about 58 min): the bus reaches Skalka at :21 instead of :10, still before its :34 to Koloděje, so 111B keeps 4 buses. Drop the detour on the way back to match the timetable."
+    }
+   ]
+  },
+  "113": {
+   "_why": "Owner, 28 Oct 2026: every branch with 3 or more peak trips gets its own rows (method check 25 Oct, open item). 113 is three Simutrans lines from Kačerov: Sídliště Písnice every 15, Točná every 30 and Písnice every 30, interleaved as the timetable runs them (:01 Točná, :10 Sídliště Písnice, :16 Písnice, :25 Sídliště Písnice).",
+   "rows": [
+    {
+     "o": "Kačerov",
+     "d": "Sídliště Písnice",
+     "every": 15,
+     "real": [
+      10
+     ],
+     "why": "Sídliště Písnice line, every 15 at :10."
+    },
+    {
+     "o": "Sídliště Písnice",
+     "d": "Kačerov",
+     "every": 15,
+     "real": [
+      14
+     ],
+     "why": "Sídliště Písnice line, every 15 at :14."
+    },
+    {
+     "o": "Kačerov",
+     "d": "Točná",
+     "every": 30,
+     "real": [
+      1
+     ],
+     "why": "Točná line, every 30 at :01 and :31."
+    },
+    {
+     "o": "Točná",
+     "d": "Kačerov",
+     "every": 30,
+     "real": [
+      22
+     ],
+     "why": "Točná line, every 30 at :22 and :52."
+    },
+    {
+     "o": "Kačerov",
+     "d": "Písnice",
+     "every": 30,
+     "real": [
+      16
+     ],
+     "why": "Písnice line, every 30 at :16 and :46."
+    },
+    {
+     "o": "Písnice",
+     "d": "Kačerov",
+     "every": 30,
+     "real": [
+      16
+     ],
+     "why": "Písnice line, every 30 at :16 and :46."
+    }
+   ]
+  },
+  "120": {
+   "_why": "Owner, 28 Oct 2026: every branch with 3 or more peak trips gets its own rows (method check 25 Oct, open item). 120 is the Pod Lochkovem line and the Nádraží Radotín line, each every 30, interleaved at Na Knížecí (:14 Pod Lochkovem, :29 Nádraží Radotín).",
+   "rows": [
+    {
+     "o": "Na Knížecí",
+     "d": "Pod Lochkovem",
+     "every": 30,
+     "real": [
+      14
+     ],
+     "why": "Pod Lochkovem line, every 30 at :14 and :44."
+    },
+    {
+     "o": "Pod Lochkovem",
+     "d": "Na Knížecí",
+     "every": 30,
+     "real": [
+      7
+     ],
+     "why": "Pod Lochkovem line, every 30 at :07 and :37."
+    },
+    {
+     "o": "Na Knížecí",
+     "d": "Nádraží Radotín",
+     "every": 30,
+     "real": [
+      29
+     ],
+     "why": "Nádraží Radotín line, every 30 at :29 and :59."
+    },
+    {
+     "o": "Nádraží Radotín",
+     "d": "Na Knížecí",
+     "every": 30,
+     "real": [
+      15
+     ],
+     "why": "Nádraží Radotín line, every 30 at :15 and :45."
+    }
+   ]
+  },
+  "122": {
+   "_why": "Method check 25 Oct 2026: the fit gave Újezd u Průhonic every 45 from 2 departures (1.3 an hour) against hourly from Opatov. One bus, hourly both ways.",
+   "rows": [
+    {
+     "o": "Opatov",
+     "d": "Újezd u Průhonic",
+     "every": 60,
+     "real": [
+      45
+     ],
+     "why": "Hourly at :45, as the timetable 13:45–19:45."
+    },
+    {
+     "o": "Újezd u Průhonic",
+     "d": "Opatov",
+     "every": 60,
+     "real": [
+      24
+     ],
+     "why": "Hourly at :24 (13:24–16:24, 19:24). The 17:09 and 18:09 departures run 15 min before the slot."
+    }
+   ]
+  },
+  "138": {
+   "_why": "Owner, 28 Oct 2026: every branch with 3 or more peak trips gets its own rows (method check 25 Oct, open item). 138 is the Skalka (Michelangelova) line, 3 per 30 min, and the Sídliště Skalka line every 30, interleaved at Ústavy Akademie věd (:02 :10 :17 :25).",
+   "rows": [
+    {
+     "o": "Michelangelova",
+     "d": "Ústavy Akademie věd",
+     "every": 30,
+     "real": [
+      2,
+      9,
+      24
+     ],
+     "why": "Skalka line at :02, :09 and :24 every 30."
+    },
+    {
+     "o": "Ústavy Akademie věd",
+     "d": "Skalka",
+     "every": 30,
+     "real": [
+      2,
+      10,
+      25
+     ],
+     "why": "Skalka line at :02, :10 and :25 every 30; at 17:40 and 17:47 the two lines swap slots."
+    },
+    {
+     "o": "Ústavy Akademie věd",
+     "d": "Sídliště Skalka",
+     "every": 30,
+     "real": [
+      17
+     ],
+     "why": "Sídliště Skalka line, every 30 at :17 and :47; the last peak trip leaves at 17:40, 7 min early (the Skalka line takes 17:47)."
+    },
+    {
+     "o": "Sídliště Skalka",
+     "d": "Ústavy Akademie věd",
+     "every": 30,
+     "real": [
+      14
+     ],
+     "why": "Sídliště Skalka line, every 30 at :14 and :44 from 15:44; 15:21 runs 7 min late."
+    }
+   ]
+  },
+  "139": {
+   "_why": "Method check 25 Oct 2026: the card paired Želivského → Komořany with Sídliště Zbraslav → Želivského, the ends of two different routes. 139 is the Sídliště Zbraslav line and its short working to Komořany (own Simutrans line), each every 15 and interleaved at Želivského (:06 Komořany, :14 Zbraslav).",
+   "rows": [
+    {
+     "o": "Želivského",
+     "d": "Komořany",
+     "every": 15,
+     "real": [
+      6
+     ],
+     "why": "Short working to Komořany, every 15 at :06."
+    },
+    {
+     "o": "Komořany",
+     "d": "Želivského",
+     "every": 15,
+     "real": [
+      4
+     ],
+     "why": "Short working from Komořany, every 15 at :04 (from 17:35 the evening timetable)."
+    },
+    {
+     "o": "Želivského",
+     "d": "Sídliště Zbraslav",
+     "every": 15,
+     "real": [
+      14
+     ],
+     "why": "Zbraslav line, every 15 at :14."
+    },
+    {
+     "o": "Sídliště Zbraslav",
+     "d": "Želivského",
+     "every": 15,
+     "real": [
+      1
+     ],
+     "why": "Zbraslav line, every 15 at :01 (from 17:32 the evening timetable)."
+    }
+   ],
+   "_why_2026_12_13": "Rows re-read on the 13 Dec timetable (Tue 15 Dec), 2 Dec 2026."
+  },
+  "143": {
+   "_why": "Method check 25 Oct 2026: the fit gave Dejvická every 45 with 7 slots (9.3 an hour) against every 15 with 2 slots from Stadion Strahov (8 an hour). 143 runs every 7–8 min (8 an hour) plus one extra bus an hour.",
+   "rows": [
+    {
+     "o": "Dejvická",
+     "d": "Stadion Strahov",
+     "every": 15,
+     "real": [
+      4,
+      12
+     ],
+     "why": "Every 15 at :04 and :12 (8 an hour): :04 :12 :19 :27 :34 :42 :49 are the timetable's own minutes every hour; its :57 slot runs as two buses, :55 and :59 (the extra bus, listed, not modelled)."
+    },
+    {
+     "o": "Stadion Strahov",
+     "d": "Dejvická",
+     "every": 15,
+     "real": [
+      0,
+      7
+     ],
+     "why": "Every 15 at :00 and :07 (8 an hour), as before; the extra bus an hour (15:05/15:09, 16:05/16:11/16:16, 17:29/17:34/17:39) is up to 4 min off."
+    }
+   ]
+  },
+  "146": {
+   "_why": "Owner, 28 Oct 2026: every branch with 3 or more peak trips gets its own rows (method check 25 Oct, open item). 146 is the Habrová line, 2 per 30 min, and the Vinice Hrdlořezy line every 30, interleaved at Želivského (:00 Vinice Hrdlořezy, :08 and :15 Habrová).",
+   "rows": [
+    {
+     "o": "Želivského",
+     "d": "Habrová",
+     "every": 30,
+     "real": [
+      8,
+      15
+     ],
+     "why": "Habrová line at :08 and :15 every 30."
+    },
+    {
+     "o": "Habrová",
+     "d": "Želivského",
+     "every": 30,
+     "real": [
+      15,
+      22
+     ],
+     "why": "Habrová line at :15 and :22 every 30."
+    },
+    {
+     "o": "Želivského",
+     "d": "Vinice Hrdlořezy",
+     "every": 30,
+     "real": [
+      0
+     ],
+     "why": "Vinice Hrdlořezy line, every 30 at :00 and :30."
+    },
+    {
+     "o": "Vinice Hrdlořezy",
+     "d": "Želivského",
+     "every": 30,
+     "real": [
+      27
+     ],
+     "why": "Vinice Hrdlořezy line, every 30 at :27 and :57."
+    }
+   ]
+  },
+  "157": {
+   "_why": "Method check 25 Oct 2026: the fit gave Násirovo náměstí every 60 with 7 slots (7 an hour, 9 departures 15:40–16:48) against every 15 with 2 slots from Kačerov (8 an hour). Both ends now every 15 with 2 slots.",
+   "rows": [
+    {
+     "o": "Kačerov",
+     "d": "Násirovo náměstí",
+     "every": 15,
+     "real": [
+      2,
+      9
+     ],
+     "why": "Every 15 at :02 and :09 (8 an hour), the timetable's own pattern 15:09–18:02."
+    },
+    {
+     "o": "Násirovo náměstí",
+     "d": "Kačerov",
+     "every": 15,
+     "real": [
+      3,
+      10
+     ],
+     "why": "Every 15 at :03 and :10 (8 an hour): exact 15:10–15:48 and 16:40–17:33. In between the timetable has one bus fewer (15:56, 16:04, 16:12, 16:21, 16:30, up to 3 min off; no bus in the 16:18, 16:25 and 16:33 slots). It has 21 departures 15:00–17:59 here against 24 from Kačerov. No regular slower option: 7 an hour would need every 60 with 7 slots, which repeats only 15:40–16:48."
+    }
+   ]
+  },
+  "160": {
+   "_why": "Owner, 28 Oct 2026: every branch with 3 or more peak trips gets its own rows (method check 25 Oct, open item). 160 is the hourly Lysolaje line and the hourly Výhledy line from Dejvická (:25 Výhledy, :55 Lysolaje).",
+   "rows": [
+    {
+     "o": "Dejvická",
+     "d": "Lysolaje",
+     "every": 60,
+     "real": [
+      55
+     ],
+     "why": "Lysolaje line, hourly at :55."
+    },
+    {
+     "o": "Lysolaje",
+     "d": "Dejvická",
+     "every": 60,
+     "real": [
+      14
+     ],
+     "why": "Lysolaje line, hourly at :14."
+    },
+    {
+     "o": "Dejvická",
+     "d": "Výhledy",
+     "every": 60,
+     "real": [
+      25
+     ],
+     "why": "Výhledy line, hourly at :25."
+    },
+    {
+     "o": "Výhledy",
+     "d": "Dejvická",
+     "every": 60,
+     "real": [
+      23
+     ],
+     "why": "Výhledy line, hourly at :23."
+    }
+   ]
+  },
+  "174": {
+   "_why": "Owner, 28 Oct 2026: every branch with 3 or more peak trips gets its own rows (method check 25 Oct, open item). 174 is three Simutrans lines from Kukulova (back to Vypich, the same terminus): Luka 4 an hour, Třebonice every 20 and Řeporyjské náměstí 2 an hour, interleaved as the timetable runs them (:06 :12 :19 :26 :32 :38 :46 :52 :58). Owner, 30 Oct 2026: \"I am 100% sure 301/352 are continuations of 174\": the Luka rows became the through lines 352 (Jinočany, every 20) and 301 (Chýnice, hourly).",
+   "rows": [
+    {
+     "o": "Kukulova",
+     "d": "Jinočany,náměstí",
+     "every": 20,
+     "real": [
+      12
+     ],
+     "why": "174 to Luka continuing as 352 to Jinočany (every trip, 0 min at Luka), every 20 at :12, :32 and :52 (13:52–17:52)."
+    },
+    {
+     "o": "Jinočany,náměstí",
+     "d": "Vypich",
+     "every": 20,
+     "real": [
+      16
+     ],
+     "why": "352 continuing as 174 at Luka, every 20 at :16, :36 and :56 (14:56–17:36)."
+    },
+    {
+     "o": "Kukulova",
+     "d": "Chýnice",
+     "every": 60,
+     "real": [
+      19
+     ],
+     "why": "174 to Luka continuing as 301 to Chýnice, hourly at :19 (14:19–17:19)."
+    },
+    {
+     "o": "Chýnice",
+     "d": "Vypich",
+     "every": 60,
+     "real": [
+      9
+     ],
+     "why": "301 continuing as 174 at Luka, hourly at :09 (15:09–17:09)."
+    },
+    {
+     "o": "Kukulova",
+     "d": "Třebonice",
+     "every": 20,
+     "real": [
+      6
+     ],
+     "why": "Třebonice line, every 20 at :06, :26 and :46 (15:05 and 17:25 1 min early)."
+    },
+    {
+     "o": "Třebonice",
+     "d": "Vypich",
+     "every": 20,
+     "real": [
+      10
+     ],
+     "why": "Třebonice line, every 20 at :10, :30 and :50 (15:49 1 min early)."
+    },
+    {
+     "o": "Kukulova",
+     "d": "Řeporyjské náměstí",
+     "every": 60,
+     "real": [
+      38,
+      58
+     ],
+     "why": "Řeporyjské náměstí line at :38 and :58 (16:37 1 min early)."
+    },
+    {
+     "o": "Řeporyjské náměstí",
+     "d": "Vypich",
+     "every": 60,
+     "real": [
+      3,
+      43
+     ],
+     "why": "Řeporyjské náměstí line at :03 and :43 (17:02 1 min early)."
+    }
+   ]
+  },
+  "176": {
+   "_why": "Method check 25 Oct 2026: the fit gave both ends every 60 with 7 slots (13 departures on 7 slots). 176 runs the every-7.5 pattern (every 15 with 2 slots) with about one bus an hour left out.",
+   "rows": [
+    {
+     "o": "Stadion Strahov",
+     "d": "Karlovo náměstí",
+     "every": 15,
+     "real": [
+      2,
+      9
+     ],
+     "why": "Every 15 at :02 and :09 (8 an hour), the timetable's own minutes; the timetable leaves out 15:17, 16:39 and 17:32 (7 an hour). No regular slower option: the left-out bus moves round the hour, so 7 an hour (every 60 with 7 slots) repeats only for about 1.5 h."
+    },
+    {
+     "o": "Karlovo náměstí",
+     "d": "Stadion Strahov",
+     "every": 15,
+     "real": [
+      0,
+      8
+     ],
+     "why": "Every 15 at :00 and :08 (8 an hour), the timetable's own minutes; the timetable leaves out 15:45, 17:08 and 18:00. No regular slower option, as from Stadion Strahov."
+    }
+   ]
+  },
+  "177": {
+   "_why": "Owner, 28 Oct 2026: every branch with 3 or more peak trips gets its own rows (method check 25 Oct, open item). 177 is the Poliklinika Mazurská line and the Chodov – Volha shuttle (4 stops), each 2 per 15 min. In real life the shuttle has two buses of its own (the trip numbers chain 1145, 1146, 1147, 1148 and 1260 to 1265, with 3–4 min turns at both ends). Owner, 8 Nov 2026: \"Could we make 177 one simutrans line? I like it more\" -> one circuit in game line 100177, as the save already runs it: Poliklinika Mazurská → Chodov → Volha → Chodov → Poliklinika Mazurská (simlines.circuit), every bus runs the shuttle once per round.",
+   "rows": [
+    {
+     "o": "Poliklinika Mazurská",
+     "d": "Chodov",
+     "every": 15,
+     "real": [
+      3,
+      10
+     ],
+     "why": "Mazurská line at :03 and :10 every 15 (from 17:41 every 8)."
+    },
+    {
+     "o": "Chodov",
+     "d": "Poliklinika Mazurská",
+     "every": 15,
+     "real": [
+      5,
+      13
+     ],
+     "why": "Mazurská line at :05 and :13 every 15 (before 15:28 and after 17:21 every 7–8, 1–3 min off)."
+    },
+    {
+     "o": "Chodov",
+     "d": "Volha",
+     "every": 15,
+     "real": [
+      1,
+      9
+     ],
+     "why": "Volha shuttle at :01 and :09 every 15 (before 15:31 and after 17:24, 1–4 min off). In real life two buses of their own run it; here, as the save runs it, each 100177 bus runs one shuttle round at Chodov (owner, 8 Nov 2026: one Simutrans line)."
+    },
+    {
+     "o": "Volha",
+     "d": "Chodov",
+     "every": 15,
+     "real": [
+      2,
+      9
+     ],
+     "why": "Volha shuttle at :02 and :09 every 15 (16:25 and from 17:03 on, 1–3 min late)."
+    }
+   ]
+  },
+  "186": {
+   "_why": "Owner, 28 Oct 2026: every branch with 3 or more peak trips gets its own rows (method check 25 Oct, open item). 186 is the Nádraží Satalice line, 3 an hour, and the hourly Vinoř line, interleaved at Černý Most (:02, :17 Vinoř, :32, :47). Owner, 30 Oct 2026: every Vinoř trip runs on as 396, so the Vinoř rows became the through line Černý Most – Přezletice.",
+   "rows": [
+    {
+     "o": "Černý Most",
+     "d": "Nádraží Satalice",
+     "every": 60,
+     "real": [
+      2,
+      32,
+      47
+     ],
+     "why": "Nádraží Satalice line at :02, :32 and :47 (from 16:02; the 15:02 slot has no trip)."
+    },
+    {
+     "o": "Nádraží Satalice",
+     "d": "Černý Most",
+     "every": 60,
+     "real": [
+      16,
+      31,
+      46
+     ],
+     "why": "Nádraží Satalice line at :16, :31 and :46."
+    },
+    {
+     "o": "Černý Most",
+     "d": "Přezletice,Vinořská",
+     "every": 60,
+     "real": [
+      17
+     ],
+     "why": "186 to Vinoř continuing as 396 to Přezletice (every trip, 0 min at Vinoř), hourly at :17 (14:17–17:17)."
+    },
+    {
+     "o": "Přezletice,Vinořská",
+     "d": "Černý Most",
+     "every": 60,
+     "real": [
+      36
+     ],
+     "why": "396 continuing as 186 at Vinoř, hourly at :36 (14:36–17:36)."
+    }
+   ]
+  },
+  "187": {
+   "_why": "Method check 25 Oct 2026: the fit gave every 60 with 6 slots, exact only 15:07–16:37 (9 departures). The timetable repeats every 90 min all afternoon: every 15 at :07 :22 :37 :52, plus two extra buses every 90 min (15:45 and 16:00, 17:15 and 17:30).",
+   "rows": [
+    {
+     "o": "Nádraží Holešovice",
+     "d": "Nádraží Holešovice",
+     "every": 90,
+     "real": [
+      7,
+      22,
+      37,
+      45,
+      52,
+      60,
+      67,
+      82
+     ],
+     "why": "Every 90 with 8 slots: the base every 15 (real 7, 22, 37, 52, 67, 82) and the two extra trips (real 45, 60). Simpler option: every 15 at :07 (4 an hour), leaving out the two extra trips every 90 min."
+    }
+   ]
+  },
+  "189": {
+   "_why": "Method check 25 Oct 2026: Kačerov sends a bus every 6 min (10 an hour) but Sídliště Lhotka only every 7–8 (8 an hour); in reality the extra buses return out of service. In Simutrans both ends must run at one rate.",
+   "rows": [
+    {
+     "o": "Kačerov",
+     "d": "Sídliště Lhotka",
+     "every": 6,
+     "real": [
+      5
+     ],
+     "why": "Every 6 at :x5, the timetable's own pattern 15:05–18:59."
+    },
+    {
+     "o": "Sídliště Lhotka",
+     "d": "Kačerov",
+     "every": 6,
+     "real": [
+      2
+     ],
+     "why": "Every 6 (10 an hour), approximate: the timetable leaves every 7–8 min (24 departures 15:00–17:59, up to 3 min off), so about 2 slots an hour have no real bus. Slower option for both ends: 8 an hour (every 15 with 2 slots), which leaves out 2 of Kačerov's 10.",
+     "approx": true
+    }
+   ]
+  },
+  "191": {
+   "_why": "191 is two Simutrans lines from Na Knížecí: Letiště every 20 and Obchodní centrum Ruzyně via Dědina 6 an hour, interleaved at Na Knížecí (:05 :12 :19 :25 :32 :39 :45 :52 :59). From 30 Nov 2026 (PID permanent change) the Dědina trips run on to Obchodní centrum Ruzyně in the afternoon, so the Dědina line of the 30 Sep timetable is gone at the peak.",
+   "rows": [
+    {
+     "o": "Na Knížecí",
+     "d": "Letiště",
+     "every": 20,
+     "real": [
+      5
+     ],
+     "why": "Letiště line, every 20 at :05."
+    },
+    {
+     "o": "Terminál 1",
+     "d": "Na Knížecí",
+     "every": 20,
+     "real": [
+      5
+     ],
+     "why": "Letiště line, every 20 at :05 (17:49 runs 4 min late)."
+    },
+    {
+     "o": "Na Knížecí",
+     "d": "Obchodní centrum Ruzyně",
+     "every": 20,
+     "real": [
+      12,
+      19
+     ],
+     "why": "Obchodní centrum Ruzyně line via Dědina, every 20 at :12 and :19 (:12 :19 :32 :39 :52 :59, 13:35–17:05; from 17:19 the :19, :32 and :52 end at Dědina again)."
+    },
+    {
+     "o": "Obchodní centrum Ruzyně",
+     "d": "Na Knížecí",
+     "every": 20,
+     "real": [
+      1,
+      8
+     ],
+     "why": "Obchodní centrum Ruzyně line via Dědina, every 20 at :01 and :08."
+    }
+   ]
+  },
+  "197": {
+   "_why": "Owner, 28 Oct 2026: every branch with 3 or more peak trips gets its own rows (method check 25 Oct, open item). 197 is the Roztyly line and the Sídliště Písnice line, each every 15, interleaved at Smíchovské nádraží (:03 Roztyly, :10 Sídliště Písnice).",
+   "rows": [
+    {
+     "o": "Roztyly",
+     "d": "Smíchovské nádraží",
+     "every": 15,
+     "real": [
+      8
+     ],
+     "why": "Roztyly line, every 15 at :08."
+    },
+    {
+     "o": "Smíchovské nádraží",
+     "d": "Roztyly",
+     "every": 15,
+     "real": [
+      3
+     ],
+     "why": "Roztyly line, every 15 at :03 (17:49 1 min late)."
+    },
+    {
+     "o": "Smíchovské nádraží",
+     "d": "Sídliště Písnice",
+     "every": 15,
+     "real": [
+      10
+     ],
+     "why": "Sídliště Písnice line, every 15 at :10 (17:41 and 17:56 1 min late)."
+    },
+    {
+     "o": "Sídliště Písnice",
+     "d": "Smíchovské nádraží",
+     "every": 15,
+     "real": [
+      0
+     ],
+     "why": "Sídliště Písnice line, every 15 at :00 (from 15:15; the 15:00 slot has no trip)."
+    }
+   ]
+  },
+  "207": {
+   "_why": "Method check 25 Oct 2026: the fit gave Ohrada every 36 with 6 slots (11 departures 15:38–16:38). 207 runs every 6 min both ways from about 15:30.",
+   "rows": [
+    {
+     "o": "Staroměstská",
+     "d": "Ohrada",
+     "every": 6,
+     "real": [
+      3
+     ],
+     "why": "Every 6 at :x3, exact 15:33–18:15. Before 15:30 the timetable is every 7 (up to 3 min off)."
+    },
+    {
+     "o": "Ohrada",
+     "d": "Staroměstská",
+     "every": 6,
+     "real": [
+      2
+     ],
+     "why": "Every 6 at :x2: from 15:32 every bus is on the slot except every seventh, which leaves 2 min late on a faster variant (16:10, 16:52, 17:34). Before 15:30 the timetable is every 7 (up to 3 min off)."
+    }
+   ]
+  },
+  "211": {
+   "_why": "Method check 25 Oct 2026: the fit gave Sídliště Rohožník every 30 (2 an hour) against 3 an hour from Nádraží Klánovice.",
+   "rows": [
+    {
+     "o": "Nádraží Klánovice",
+     "d": "Sídliště Rohožník",
+     "every": 60,
+     "real": [
+      28,
+      37,
+      58
+     ],
+     "why": "Hourly at :28, :37 and :58 (3 an hour), as the timetable 14:28–19:28."
+    },
+    {
+     "o": "Sídliště Rohožník",
+     "d": "Nádraží Klánovice",
+     "every": 60,
+     "real": [
+      25,
+      44,
+      55
+     ],
+     "why": "Hourly at :25, :44 and :55 (3 an hour), as the timetable 15:25–19:25; no bus at 16:44."
+    }
+   ],
+   "_why_2026_12_13": "Rows re-read on the 13 Dec timetable (Tue 15 Dec), 2 Dec 2026."
+  },
+  "221": {
+   "_why": "Owner, 28 Oct 2026: every branch with 3 or more peak trips gets its own rows (method check 25 Oct, open item). 221 is the Černý Most line and the Nádraží Klánovice-sever shuttle (6 stops), each every 30.",
+   "rows": [
+    {
+     "o": "Černý Most",
+     "d": "Klánovice",
+     "every": 30,
+     "real": [
+      19
+     ],
+     "why": "Černý Most line, every 30 at :19 and :49."
+    },
+    {
+     "o": "Klánovice",
+     "d": "Černý Most",
+     "every": 30,
+     "real": [
+      28
+     ],
+     "why": "Černý Most line, every 30 at :28 and :58."
+    },
+    {
+     "o": "Klánovice",
+     "d": "Nádraží Klánovice-sever",
+     "every": 30,
+     "real": [
+      13
+     ],
+     "why": "Klánovice-sever shuttle, every 30 at :13 and :43."
+    },
+    {
+     "o": "Nádraží Klánovice-sever",
+     "d": "Klánovice",
+     "every": 30,
+     "real": [
+      0
+     ],
+     "why": "Klánovice-sever shuttle, every 30 at :00 and :30."
+    }
+   ],
+   "_why_2026_12_13": "Rows re-read on the 13 Dec timetable (Tue 15 Dec), 2 Dec 2026."
+  },
+  "226": {
+   "_why": "Method check 25 Oct 2026: the card paired Háje → Lipany with Benice → Háje, the ends of two different routes. 226 is the hourly Benice line and its hourly short working to Lipany (own Simutrans line, one stop short), at :37 and :07 from Háje.",
+   "rows": [
+    {
+     "o": "Háje",
+     "d": "Lipany",
+     "every": 60,
+     "real": [
+      7
+     ],
+     "why": "Short working to Lipany, hourly at :07."
+    },
+    {
+     "o": "Lipany",
+     "d": "Háje",
+     "every": 60,
+     "real": [
+      55
+     ],
+     "why": "Short working from Lipany, hourly at :55."
+    },
+    {
+     "o": "Háje",
+     "d": "Benice",
+     "every": 60,
+     "real": [
+      37
+     ],
+     "why": "Benice line, hourly at :37."
+    },
+    {
+     "o": "Benice",
+     "d": "Háje",
+     "every": 60,
+     "real": [
+      20
+     ],
+     "why": "Benice line, hourly at :20."
+    }
+   ]
+  },
+  "232": {
+   "_why": "Method check 25 Oct 2026: the fit counted the peak extras at Smíchovské nádraží into every 30 with 2 slots (4 an hour) against every 30 from Na Knížecí (2 an hour). Owner, 21 Nov 2026 (\"could we model the one direction trips (by returning empty)?\"): the one-way peak trips Smíchovské nádraží → Na Knížecí are their own Simutrans line, every 30 at :01 (asked: \"Every 30 at :01\"), back to Smíchovské nádraží empty; the owner sets the empty return up in the game (\"I know how in my fork\"). Two lines, each sized on its own (the card had said 5 buses: the round-trip count took the one-way trips as buses that come back).",
+   "rows": [
+    {
+     "o": "Smíchovské nádraží",
+     "d": "Na Knížecí",
+     "every": 30,
+     "real": [
+      8
+     ],
+     "why": "Every 30 at :08 and :38, the line's all-day pattern. The one-way peak trips (15:01, 16:01, 16:31, 17:01) are the one-way line below; 15:46 is left out (listed, not modelled).",
+     "extra": [
+      "15:46"
+     ]
+    },
+    {
+     "o": "Na Knížecí",
+     "d": "Smíchovské nádraží",
+     "every": 30,
+     "real": [
+      26
+     ],
+     "why": "Every 30 at :26 and :56, as the timetable all day."
+    },
+    {
+     "o": "Smíchovské nádraží",
+     "d": "Na Knížecí",
+     "every": 30,
+     "real": [
+      1
+     ],
+     "extra": [
+      "15:46"
+     ],
+     "why": "One-way peak trips Smíchovské nádraží → Na Knížecí every 30 at :01 and :31 (real 15:01, 16:01, 16:31, 17:01; owner, 21 Nov 2026: \"Every 30 at :01\"). The fit adds 15:31, which does not run, and leaves out 15:46. They have no trip back in the timetable."
+    },
+    {
+     "o": "Na Knížecí",
+     "d": "Smíchovské nádraží",
+     "every": 30,
+     "real": [
+      14
+     ],
+     "approx": true,
+     "why": "Back to Smíchovské nádraží empty, no stops (the owner sets up the empty run in the game): leaves Na Knížecí 3 min after arriving, 10 min like 232, and waits at Smíchovské nádraží for the next :01 / :31."
+    }
+   ]
+  },
+  "161": {
+   "_why": "161 and 312 on the 13 Dec timetable (Tue 15 Dec), which has their 30 Sep trips again: 161 still cut back to Přední Kopanina by the K Tuchoměřicím works, 312 every 30 to Tuchoměřice,Špejchar. 312 runs on 161's buses in real life (PID live map 3 Nov) and is its own line here (owner, 5 Nov).",
+   "rows": [
+    {
+     "o": "Bořislavka",
+     "d": "Přední Kopanina",
+     "every": 30,
+     "real": [
+      10,
+      20
+     ],
+     "why": "161 to Přední Kopanina at :10, :20, :40 and :50 (14:40–18:20)."
+    },
+    {
+     "o": "Přední Kopanina",
+     "d": "Bořislavka",
+     "every": 30,
+     "real": [
+      6,
+      16
+     ],
+     "why": "161 from Přední Kopanina at :06, :16, :36 and :46 (15:06–18:16)."
+    },
+    {
+     "o": "Bořislavka",
+     "d": "Tuchoměřice,Špejchar",
+     "every": 30,
+     "real": [
+      0
+     ],
+     "why": "312 to Tuchoměřice,Špejchar every 30 at :00 and :30 (16:00–17:00; 15:00 runs on to Středokluky, 15:30 to the komerční zóna, 17:30 ends at Tuchoměřice)."
+    },
+    {
+     "o": "Tuchoměřice,Špejchar",
+     "d": "Bořislavka",
+     "every": 30,
+     "real": [
+      14
+     ],
+     "why": "312 from Tuchoměřice,Špejchar every 30 at :14 and :44 (15:14–17:44)."
+    }
+   ]
+  },
+  "229": {
+   "_why": "Owner, 21 Nov 2026: 229 on its own card and its own line; 364 and 366 are one circuit on the next card.",
+   "rows": [
+    {
+     "o": "Depo Hostivař",
+     "d": "Královice",
+     "every": 30,
+     "real": [
+      4
+     ],
+     "why": "229 to Královice, every 30 at :04 and :34 (14:04–18:34)."
+    },
+    {
+     "o": "Královice",
+     "d": "Depo Hostivař",
+     "every": 30,
+     "real": [
+      16
+     ],
+     "why": "229 from Královice, every 30 at :16 and :46 (14:46–18:16)."
+    }
+   ]
+  },
+  "318": {
+   "_why": "Owner, 30 Oct 2026: interleaved companion of 129 (own buses, ČSAD Benešov). The fit gave every 30 with 3 slots out and every 60 with 7 slots back, which cannot run. The Jíloviště line runs 6 an hour each way; the Řitka and Trnová trips are its afternoon branches (≥ 3 each way 13:00–19:00).",
+   "rows": [
+    {
+     "o": "Smíchovské nádraží",
+     "d": "Jíloviště",
+     "every": 30,
+     "real": [
+      3,
+      10,
+      25
+     ],
+     "why": "Jíloviště line at :03, :10, :25, :33, :40 and :55 (15:03–17:55)."
+    },
+    {
+     "o": "Jíloviště",
+     "d": "Smíchovské nádraží",
+     "every": 30,
+     "real": [
+      7,
+      22,
+      30
+     ],
+     "why": "Jíloviště line at :00, :07, :22, :30, :37 and :52 (15:00–17:52); the other :15 and :45 trips are listed, not modelled."
+    },
+    {
+     "o": "Smíchovské nádraží",
+     "d": "Řitka",
+     "every": 60,
+     "real": [
+      48
+     ],
+     "why": "Řitka branch, hourly at :48 (15:48–17:48; 14:18 runs earlier)."
+    },
+    {
+     "o": "Řitka",
+     "d": "Smíchovské nádraží",
+     "every": 60,
+     "real": [
+      26
+     ],
+     "why": "Řitka branch back, hourly at :26 (15:26; 13:24, 14:24 and 16:59 run at other minutes).",
+     "approx": true
+    },
+    {
+     "o": "Smíchovské nádraží",
+     "d": "Trnová",
+     "every": 60,
+     "real": [
+      18
+     ],
+     "why": "Trnová branch, hourly at :18 (15:18, 16:18; 13:48 runs 30 min later)."
+    },
+    {
+     "o": "Trnová",
+     "d": "Smíchovské nádraží",
+     "every": 60,
+     "real": [
+      8
+     ],
+     "why": "Trnová branch back at :08 (16:08, 18:08; 13:06 and 14:06 at :06)."
+    }
+   ],
+   "_why_2026_12_13": "Rows re-read on the 13 Dec timetable (Tue 15 Dec), 2 Dec 2026."
+  },
+  "363": {
+   "_why": "Owner, 30 Oct 2026: interleaved companion of 122 (own buses, ČSAD Polkost). The card's main pair mixed the Čestlice and Todice branches. Three branches from Opatov, each fitted to its own minutes.",
+   "rows": [
+    {
+     "o": "Opatov",
+     "d": "Velké Popovice,Todice",
+     "every": 60,
+     "real": [
+      0
+     ],
+     "why": "Todice line, hourly at :00 (14:00–19:00)."
+    },
+    {
+     "o": "Velké Popovice,Todice",
+     "d": "Opatov",
+     "every": 60,
+     "real": [
+      12
+     ],
+     "why": "Todice line, hourly at :12 (13:12–18:13)."
+    },
+    {
+     "o": "Opatov",
+     "d": "Čestlice",
+     "every": 60,
+     "real": [
+      15
+     ],
+     "why": "Čestlice branch, hourly at :15 (15:15–18:15; the extra 14:30 and 15:30 are listed, not modelled)."
+    },
+    {
+     "o": "Čestlice",
+     "d": "Opatov",
+     "every": 60,
+     "real": [
+      56
+     ],
+     "approx": true,
+     "why": "Čestlice branch back, hourly at :56 (14:56, 15:56; 15:26 and 16:26 are extra, then 17:11 and 18:12 run 15 min later): the back trips are irregular, to check."
+    },
+    {
+     "o": "Opatov",
+     "d": "Popovičky,Chomutovice",
+     "every": 60,
+     "real": [
+      30
+     ],
+     "why": "Chomutovice branch, hourly at :30 (16:30, 17:30; 13:28 earlier)."
+    },
+    {
+     "o": "Popovičky,Chomutovice",
+     "d": "Opatov",
+     "every": 60,
+     "real": [
+      12
+     ],
+     "why": "Chomutovice branch back, hourly at :12 (17:12, 18:12; 13:40 and 14:10 earlier)."
+    }
+   ]
+  },
+  "333": {
+   "_why": "Owner, 30 Oct 2026: interleaved companion of 113 (own buses, Umbrella City Lines). Two branches from Kačerov, each every 30 (together every 15): the Zvole branch has 6 peak trips each way, so it gets its own rows (owner, 28 Oct: no branch left without values).",
+   "rows": [
+    {
+     "o": "Kačerov",
+     "d": "Březová-Oleško,Oleško",
+     "every": 30,
+     "real": [
+      19
+     ],
+     "why": "Oleško branch, every 30 at :19 and :49 (14:20–18:19)."
+    },
+    {
+     "o": "Březová-Oleško,Oleško",
+     "d": "Kačerov",
+     "every": 30,
+     "real": [
+      23
+     ],
+     "why": "Oleško branch, every 30 at :23 and :53 (14:23–17:53)."
+    },
+    {
+     "o": "Kačerov",
+     "d": "Zvole,Nová Zvole",
+     "every": 30,
+     "real": [
+      4
+     ],
+     "why": "Zvole branch, every 30 at :04 and :34 (14:34–18:34)."
+    },
+    {
+     "o": "Zvole,Nová Zvole",
+     "d": "Kačerov",
+     "every": 30,
+     "real": [
+      14
+     ],
+     "why": "Zvole branch, every 30 at :14 and :44 (14:14–18:14)."
+    }
+   ]
+  },
+  "130": {
+   "_why": "Owner, 2 Nov 2026: \"is it fair to do the full run or not\". The timetable in force since 29 Aug 2026 (still the same in the 2 Nov feed) runs 130 to Filmové ateliéry Barrandov only 05:10–08:05 and 12:35–16:00. From 15:38 it is the short turn Zličín – Řeporyjské náměstí, and X130 (licence 101130, not on this sheet) runs Filmové ateliéry – Slivenec. So the peak is the short turn.",
+   "rows": [
+    {
+     "o": "Zličín",
+     "d": "Řeporyjské náměstí",
+     "every": 30,
+     "real": [
+      8
+     ],
+     "why": "Short turn, every 30 at :08 from 15:38 (16 min). Until 15:08 the :08 and :38 run on to Filmové ateliéry Barrandov (40 min); from 15:38 X130 runs Filmové ateliéry – Slivenec instead. Game line 100130 still runs the full route with 3 buses: end it at Řeporyjské náměstí, turning on the second stand as 100174R does (2 buses). No stop loses its game buses: Nádraží Řeporyje, Ořešská and Mrákovská keep 301 and 352, Za Farou 104, Škola Slivenec – Návětrná and Opálová 120, Högerova 170, Slavínského and Filmové ateliéry 105."
+    },
+    {
+     "o": "Řeporyjské náměstí",
+     "d": "Zličín",
+     "every": 30,
+     "real": [
+      15
+     ],
+     "why": "Short turn, every 30 at :15 from 16:15 (15 min). Until 16:00 the buses come from Filmové ateliéry Barrandov (15:20 is the last)."
+    }
+   ]
+  },
+  "195": {
+   "_why": "Owner, 7 Nov 2026: 158 runs on 195's buses (pooled in real life), so its rows join the 195 card. Values as published for each line.",
+   "rows": [
+    {
+     "o": "Sídliště Letňany",
+     "d": "Jesenická",
+     "every": 15,
+     "real": [
+      0,
+      7
+     ],
+     "why": "195 to Jesenická at :00, :07, :15, :22, :30, :37, :45, :52 (14:07–17:07)."
+    },
+    {
+     "o": "Jesenická",
+     "d": "Sídliště Letňany",
+     "every": 15,
+     "real": [
+      7,
+      14
+     ],
+     "why": "195 from Jesenická at :07, :14, :22, :29, :37, :44, :52, :59 (15:52–17:37)."
+    },
+    {
+     "o": "Sídliště Letňany",
+     "d": "Letňany",
+     "every": 30,
+     "real": [
+      1,
+      9,
+      17,
+      24
+     ],
+     "why": "158 (in real life on 195's buses) to Letňany at :01, :09, :17, :24, :31, :39, :47, :54 (14:31–17:47)."
+    },
+    {
+     "o": "Letňany",
+     "d": "Sídliště Letňany",
+     "every": 15,
+     "real": [
+      6,
+      13
+     ],
+     "why": "158 back from Letňany at :06, :13, :21, :28 … every 7–8 min (14:43–18:28)."
+    }
+   ]
+  },
+  "BB1": {
+   "_why": "Owner, 18 Nov 2026: BB1 + BB2 as one circuit. Both shuttles run every 7 min 15:46–18:00 (every 10–15 before); 7 does not divide 1440, so every 48 with 7 slots (6 gaps of 7, one of 6) is the closest, within 1 min of every 7-min departure from about 15:45 (up to 3 min off the 10-min trips before). The three slot sets are chosen together so every bus makes its next slot (2 min at Delta, 2 and 5 at Budějovická): 3 buses on a 21 min round, as in the timetable; the separate fits of each row needed 4. Simpler option (owner check): every 15 with 2 slots (8 an hour instead of 8.6), up to 4 min off.",
+   "rows": [
+    {
+     "o": "Budějovická",
+     "d": "Delta",
+     "every": 48,
+     "real": [
+      1,
+      8,
+      15,
+      22,
+      28,
+      35,
+      42
+     ],
+     "approx": true,
+     "why": "BB1 to Delta every 7 min from 15:46 (:46, :53, :00, :07 …; every 10 before); every 48 with 7 slots is within 1 min 15:46–17:59, up to 3 min off the earlier trips."
+    },
+    {
+     "o": "Delta",
+     "d": "Budějovická",
+     "every": 48,
+     "real": [
+      6,
+      13,
+      20,
+      27,
+      33,
+      40,
+      47
+     ],
+     "approx": true,
+     "why": "BB1 back from Delta every 7 min from 15:37 (:37, :44, :51, :58 …; every 10 before); every 48 with 7 slots is within 1 min 15:44–17:57, up to 3 min off the earlier trips."
+    },
+    {
+     "o": "Budějovická",
+     "d": "Budějovická",
+     "every": 48,
+     "real": [
+      4,
+      11,
+      18,
+      25,
+      32,
+      38,
+      45
+     ],
+     "approx": true,
+     "why": "BB2 round Filadelfie every 7 min from 15:42 (:42, :49, :56, :03 …; every 10 before); every 48 with 7 slots is within 1 min 15:49–17:55, up to 3 min off the earlier trips."
+    }
+   ]
+  },
+  "236": {
+   "_why": "235 + 236 one circuit (owner, 21 Nov 2026), four rows in running order from Zámky; both lines every 30 all afternoon. Podhoří departures 1 min after the timetable (see simlines._circuit_236_why).",
+   "rows": [
+    {
+     "o": "Zámky",
+     "d": "Podhoří",
+     "every": 30,
+     "real": [
+      8
+     ],
+     "why": "236 from Zámky every 30 at :08 and :38 (14 min, at Podhoří :22 / :52)."
+    },
+    {
+     "o": "Podhoří",
+     "d": "Nemocnice Bohnice",
+     "every": 30,
+     "real": [
+      24
+     ],
+     "why": "235 to Nemocnice Bohnice every 30 at :24 and :54, 1 min after the timetable's :23 / :53: the bus arrives from Zámky at :22 / :52 and needs 2 min in the game (17 min)."
+    },
+    {
+     "o": "Nemocnice Bohnice",
+     "d": "Podhoří",
+     "every": 30,
+     "real": [
+      23
+     ],
+     "why": "235 from Nemocnice Bohnice every 30 at :23 and :53 (14 min, at Podhoří :37 / :07)."
+    },
+    {
+     "o": "Podhoří",
+     "d": "Zámky",
+     "every": 30,
+     "real": [
+      9
+     ],
+     "why": "236 to Zámky every 30 at :09 and :39, 1 min after the timetable's :08 / :38: the bus arrives from Nemocnice Bohnice at :07 / :37 and needs 2 min in the game (13 min)."
+    }
+   ]
+  },
+  "364": {
+   "_why": "364 + 366 one circuit (owner, 21 Nov 2026), rows in running order from Depo Hostivař: out on 364 and back, out on 366 and back.",
+   "rows": [
+    {
+     "o": "Depo Hostivař",
+     "d": "Doubek",
+     "every": 60,
+     "real": [
+      19
+     ],
+     "why": "364 to Doubek, hourly at :19 (14:19–17:19)."
+    },
+    {
+     "o": "Doubek",
+     "d": "Depo Hostivař",
+     "every": 60,
+     "real": [
+      41
+     ],
+     "why": "364 from Doubek, hourly at :41 (14:41–17:41; 17:12 is 366's)."
+    },
+    {
+     "o": "Depo Hostivař",
+     "d": "Doubek",
+     "every": 60,
+     "real": [
+      49
+     ],
+     "why": "366 to Doubek via Křenice, hourly at :49 (15:49–17:49; 14:49 runs on to Mukařov)."
+    },
+    {
+     "o": "Doubek",
+     "d": "Depo Hostivař",
+     "every": 60,
+     "real": [
+      12
+     ],
+     "why": "366 from Doubek via Křenice, hourly at :12 (17:12, 18:12; the 15:04 and 16:04 trips start at Mukařov and leave Doubek at 15:12 and 16:12)."
+    }
+   ]
+  },
+  "BusAir": {
+   "_why": "BusAir (owner, 29 Nov 2026) runs every 2 h: from Hlavní nádraží at even hours :00 (6:00–20:00), from Terminál 1 (the airport) at odd hours :00 (7:00–21:00). The shared fit searches intervals up to 60 only, so it found no exact run and fell back to every 60 (twice the service). Hand-set every 120; one bus makes the whole timetable (30–35 min each way, 25–30 min at each end).",
+   "rows": [
+    {
+     "o": "Hlavní nádraží",
+     "d": "Terminál 1",
+     "every": 120,
+     "real": [
+      0
+     ],
+     "why": "To Terminál 1 every 2 h at even hours :00 (6:00–20:00), via Hradčanská (:09/:10), at Terminál 1 :30 or :35."
+    },
+    {
+     "o": "Terminál 1",
+     "d": "Hlavní nádraží",
+     "every": 120,
+     "real": [
+      60
+     ],
+     "why": "Back from Terminál 1 every 2 h at odd hours :00 (7:00–21:00), Hradčanská :20, at Hlavní nádraží :30."
+    }
+   ]
+  }
+ },
+ "simlines": {
+  "_why": "Owner, 28 Oct 2026: cards with branches show each Simutrans line on its own, sized from its own schedule, as the Ostrava sheet does (scripts/simlines.py); from 109 on the Ostrava rule decides: separate branch lines, or circuits where they save >= 1 bus (lib.circuitize). Owner, 30 Oct 2026: \"Never change lines 100-108\": 102 and 103 keep their published one-line cards, so no circuit entries here.",
+  "circuit": {
+   "195": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "177": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "BB1": [
+    0,
+    1,
+    2
+   ],
+   "236": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "364": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "auto": [
+   "110",
+   "109",
+   "111",
+   "113",
+   "120",
+   "138",
+   "139",
+   "146",
+   "160",
+   "174",
+   "186",
+   "191",
+   "197",
+   "221",
+   "226",
+   "161",
+   "318",
+   "363",
+   "333",
+   "232"
+  ],
+  "terminus_alias": {
+   "138": {
+    "Michelangelova": "Skalka"
+   },
+   "174": {
+    "Vypich": "Kukulova"
+   },
+   "191": {
+    "Terminál 1": "Letiště"
+   },
+   "161": {
+    "Lichoceves": "Tuchoměřice,Špejchar"
+   },
+   "364": {
+    "Mukařov": "Doubek"
+   }
+  },
+  "game_label": {
+   "_why": "Owner, 30 Oct 2026: a plain Simutrans line whose trips the save runs on another game line says so instead of 'not in the game'. Keys: the Simutrans line's index, or its first entry \"o → d\", or \"o → d :mm\" with its first real minute (two lines with the same ends, 229).",
+   "177": {
+    "0": "game line 100177, as the save already runs it (Volha as its extension); every bus runs the Volha shuttle once per round. Owner's choice (8 Nov 2026): 1 bus more than two lines (24 against 21 + 2)"
+   },
+   "186": {
+    "Černý Most → Přezletice,Vinořská": "one line in place of 100186 + 100396: every Vinoř trip runs on as 396",
+    "Černý Most → Nádraží Satalice": "game line 100186S"
+   },
+   "161": {
+    "Bořislavka → Přední Kopanina": "game line 100161P; 100161 (Bořislavka – Letiště, 1 bus) is not needed while 161 is diverted: its trips run on 161 and 312",
+    "Bořislavka → Tuchoměřice,Špejchar": "game line 100312 (back to Tuchoměřice,Špejchar every 30: the 26 Oct škola / Špejchar circuit is over)"
+   },
+   "195": {
+    "0": "one line in place of 100195 + 100158 (100158 is then not needed)"
+   },
+   "BB1": {
+    "0": "one line in place of 100921 + 100922 (100922 is then not needed)"
+   },
+   "232": {
+    "1": "a new line: one-way Smíchovské nádraží → Na Knížecí in service, back empty (owner, 21 Nov 2026); not in the game yet"
+   }
+  },
+  "groups": {
+   "_why": "Row indices per Simutrans-line group, each sized on its own by the rule above (simlines.py). Owner, 30 Oct 2026: \"the 111 seems to stretched. Could we have two variants?\" / \"Is it really best for 329 to have its own circuit?\" -> only for 111: of the groupings with at most two branches per circuit, the fewest buses and then the shortest circuit is Dubeč on its own + Koloděje with 329 (Škvorec), 3 + 4 buses; 329 is the Koloděje branch extended (22 shared stops). The single circuit of all three needed 6 but ran 8 entries.",
+   "111": [
+    [
+     2,
+     3
+    ],
+    [
+     0,
+     1,
+     4,
+     5
+    ]
+   ],
+   "161": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "318": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3,
+     4,
+     5
+    ]
+   ]
+  },
+  "bus_by_record": [
+   "111"
+  ],
+  "_bus_by_record_why": "Cards whose buses go on their Simutrans lines by the records first: a course logged \"přejezd na linku R\" goes on the line that runs R's trips (owner, 30 Oct 2026, 329: \"I don't think NB 12s are so used on 329\"; 329 ran on 111's SOR BN 12s 4516, 4517, 4522, 4523, 4528).",
+  "_separate_why": "Owner, 3 Nov 2026, for 138 and above: \"if originally it was two lines and you suggest collapsing, do it when there is bus saved and something more (closer to reality, only one additional loop, limited spaces at terminal, etc.)\". 138: one circuit saved 1 bus (12 -> 11) but ran 8 entries (three extra loops) -> two lines again. 161 + 312: the circuit saved nothing (7 = 4 + 3) -> two lines again (owner, 5 Nov: split). 139, 197, 226 keep their circuits (merge_why). 186 + 396 stays one through line (owner, 5 Nov: keep; every Vinoř trip runs on as 396). 318 and 363 extend one game line, so nothing is collapsed.",
+  "separate": [
+   "138",
+   "161",
+   "232",
+   "191"
+  ],
+  "merge_why": {
+   "139": "saves 1 bus (17 → 16) with only one additional loop: each bus alternates the two branches",
+   "197": "saves 1 bus (12 → 11) with only one additional loop: each bus alternates the two branches",
+   "226": "saves 1 bus (4 → 3) with only one additional loop: each bus alternates the two branches"
+  },
+  "keep_buses": {
+   "195": {
+    "_why": "Fewest moves (owner, 2 Nov 2026: \"do not move vehicles in lines not affected if possible\"): the five buses on 100158 (courses 18–22 of 195) stay; of 195's own 15, one is parked, as the pool needs 19.",
+    "0": [
+     "18",
+     "19",
+     "20",
+     "21",
+     "22"
+    ]
+   }
+  },
+  "_circuit_195_why": "Owner, 7 Nov 2026: \"I see 158 uses 195 buses - design these together then\" and, asked, \"I meant as one line\": one circuit Sídliště Letňany → Jesenická → Sídliště Letňany → Letňany → Sídliště Letňany, in place of 100195 + 100158. It needs 19 buses (143 min round, waits 5, 7, 8, 7 min), the same as the two lines on their own (195 14 + 158 5); the owner chose the one line, as in real life, over the from-138 rule.",
+  "group_modes": {
+   "161": [
+    "separate",
+    "auto"
+   ],
+   "_why": "161 + 312 (owner, 7 Nov 2026): 161 its own line (owner, 5 Nov: split); 312's two hourly variants (škola :00, Špejchar :30) sized by the auto rule within game line 100312.",
+   "318": [
+    "auto",
+    "circuit"
+   ]
+  },
+  "_circuit_BB1_why": "Owner, 18 Nov 2026 (asked: one line or two): one circuit Budějovická → Delta → Budějovická → Filadelfie → Budějovická in place of 100921 + 100922, as the real bus switches between the shuttles.",
+  "_circuit_236_why": "Owner, 21 Nov 2026: 235 + 236 as one circuit, as they run (\"One circuit line\"), with four rows like every other combined line (owner: \"why does it not have four rows like all the other combine lines?\"). In the timetable the bus changes line at Podhoří within 1 min, below the 2-min game minimum: with the timetable minutes there the round takes 150 min (5 buses). The two Podhoří departures are set 1 min after the timetable (235 :24 / :54 for :23 / :53, 236 :09 / :39 for :08 / :38), which keeps the 90-min round and 3 buses, as real life."
+ },
+ "regional": {
+  "_why": "Owner, 30 Oct 2026: \"Now could you do the companion PID lines ...\" / \"Definitley include those that share buses so we have a full list. Also those that are \"proložené\" like 113/333.\" / \"I am 100% sure 301/352 are continuations of 174\" / \"Pool if they pool in real live\" / \"Include if they are interleaved in the real timetiable\". through: every trip of the regional line starts or ends at the minute a city trip ends or starts at the same stop (GTFS, 30 Sep): one through trip. pooled: the city line's courses also run the regional line (vehicle records, 25 Sep: 111 courses 2, 3, 4, 6, 7 -> 329; 161 courses 1, 2, 3, 5, 6 -> 312; 229 courses 1-9, 11 -> 364 and 366): the regional trips join the city card. interleaved: own buses, a shared stretch where the regional trips fall in the city line's gaps; own card after the city line. Left out (owner): 157/327, 157/331, 215/326 and 161/355 (one bus on one day).",
+  "game_raw": "2026-10-30-regional",
+  "through": {
+   "174": [
+    "301",
+    "352"
+   ],
+   "186": [
+    "396"
+   ]
+  },
+  "pooled": {
+   "111": [
+    "329"
+   ],
+   "161": [
+    "312"
+   ],
+   "195": [
+    "158"
+   ],
+   "BB1": [
+    "BB2"
+   ],
+   "236": [
+    "235"
+   ],
+   "364": [
+    "366"
+   ]
+  },
+  "interleaved": {
+   "333": [
+    "113"
+   ],
+   "318": [
+    "129"
+   ],
+   "363": [
+    "122"
+   ],
+   "325": [
+    "228"
+   ],
+   "376": [
+    "182",
+    "209"
+   ],
+   "378": [
+    "182",
+    "209"
+   ],
+   "364": [
+    "229"
+   ]
+  },
+  "notes": {
+   "174": "301 and 352 continue 174's Luka trips: every 301 and 352 trip leaves Luka the minute a 174 bus arrives there, and every one arriving at Luka leaves again as 174 (28 + 68 trips on 30 Sep, no exception). They are modelled as through lines Kukulova – Chýnice (301) and Kukulova – Jinočany (352), as the save already runs them.",
+   "186": "396 continues 186's Vinoř trips: every 396 trip leaves Vinoř (or Nádraží Satalice) the minute a 186 bus arrives, and returns into a 186 trip (35 trips on 30 Sep, no exception). The Vinoř trips are modelled as one through line Černý Most – Přezletice.",
+   "111": "329 Skalka – Škvorec runs on 111's buses: on 25 Sep courses 2, 3, 4, 6 and 7 of 111 also ran 329 (přejezd na linku 329). Its trips are rows of this card and share its Simutrans lines.",
+   "161": "312 Bořislavka – Tuchoměřice runs on 161's buses: on 25 Sep courses 1, 2, 3, 5 and 6 of 161 also ran 312, and on the PID live map of 3 Nov buses 4531–4541 switch between the two lines. Its :00 and :30 departures fill 161's gaps at Bořislavka (together every 10). Both are on the 26 Oct timetables (owner, 7 Nov 2026): 161 is diverted (its Bořislavka – Letiště route ends at Přední Kopanina), and 312 runs hourly to Tuchoměřice,škola at :00 and hourly to Tuchoměřice,Špejchar at :30.",
+   "195": "158 (Sídliště Letňany – Letňany) runs on 195's buses: on 25 Sep 21 of 195's 24 logged courses go over to 158 (přejezd na linku 158), and 158 has no record of its own. Owner, 7 Nov 2026: \"design these together\" / \"I meant as one line\". So both are one Simutrans line: each bus runs 195 to Jesenická and back, then 158 to Letňany and back. It needs 19 buses (143 min round), the same as two separate lines (195 14 + 158 5; the published cards had 15 + 5); it replaces game lines 100195 and 100158.",
+   "BB1": "BB2 (Budějovická – Filadelfie – Budějovická) runs on BB1's buses: on the PID live map one ARRIVA CITY bus switches between the two shuttles all day (9043 on Mon 2 Nov, 9016 on Tue 3 Nov; the map tracked 43 of 134 BB1 and 26 of 73 BB2 trips). Owner, 18 Nov 2026: one Simutrans line (circuit) for both.",
+   "236": "235 Nemocnice Bohnice – Podhoří runs on 236's buses: every 236 course is logged going over to 235, 235 has no records of its own, and on the PID live map of 2 and 3 Nov each of three Solaris Urbino 8,9 LE midibuses alternates a 236 round trip to Zámky and a 235 round trip to Nemocnice Bohnice, turning at Podhoří, all day. One circuit line (owner, 21 Nov 2026: \"One circuit line\").",
+   "364": "366 (Doubek via Křenice) runs on the same buses as 364: on the PID live map of 2 and 3 Nov the buses alternate 364 and 366 trips (and 229 trips) at Depo Hostivař all day, and on 25 Sep ten of 229's eleven courses are logged going over to 364 and 366. One circuit line in place of 100364 + 100366 (owner, 21 Nov 2026)."
+  },
+  "_pooled_195_why": "Owner, 7 Nov 2026: \"I see 158 uses 195 buses - design these together then\". On 25 Sep 21 of 195's 24 logged courses are logged \"přejezd na linku 158\", and 158 has no record of its own. 158 (Sídliště Letňany – Letňany) runs on 195's first stretch from Sídliště Letňany, at the same 7–8 min headway, so its trips become rows of the 195 card and share its Simutrans lines.",
+  "_pooled_236_why": "Owner, 21 Nov 2026 (\"why would on 235 be a 18m bus?\" → asked, \"One circuit line\"): 235 has no records of its own; every 236 course is logged going over to 235, and on the PID live map of 2 and 3 Nov each of three Solaris Urbino 8,9 LE alternates a 236 round trip (Podhoří ⇄ Zámky) and a 235 round trip (Podhoří ⇄ Nemocnice Bohnice) all day.",
+  "own_card": {
+   "_why": "Owner, 21 Nov 2026: \"the 229 since the vehicles are not shared it seem, split into separate cards (the 36x being listed right after 229)\"; the live map shows 229, 364 and 366 sharing buses, and asked, the owner wanted to know whether sharing saves buses (\"Check if sharing saves buses\"): 9 as three lines, 8 with 364 + 366 as one circuit and 229 apart, 8 with all three in one 8-entry circuit. Then \"229 still shows three curcites?\": done as 229 alone and 364 + 366 one circuit on the next card.",
+   "364": {
+    "city": "364 and 366 run on 229’s buses in real life (the live map of 2–3 Nov shows the buses switching between the three lines at Depo Hostivař). On the sheet 229 is its own line and 364 + 366 are one circuit line on the next card: 3 + 5 buses, against 9 as three separate lines (owner, 21 November).",
+    "own": "364 and 366 share their buses, and in real life 229’s too (the PID live map of 2–3 Nov shows the buses switching between the three lines at Depo Hostivař). Here 364 + 366 are one circuit line, out on 364 and back, then out on 366 and back, and 229 is its own line on its card: 3 + 5 buses, against 9 as three separate lines; one circuit of all three would also need 8 with eight entries (owner, 21 November)."
+   }
+  }
+ },
+ "observed_buses": {
+  "318": {
+   "day": "2026-11-02",
+   "seen": "PID live map, Mon 2 Nov",
+   "source": "PID live map (mapa.pid.cz), polled by session simutrans-timetable-4d: pipeline/pid-regional/data/derived/318_observed_2026-11-02.json",
+   "_why": "Owner, 1 Nov 2026 (relayed): \"I am sure 318 runs some articulated buses - either now or when you have evidence, tell it to rewrite to use articulated buses\". No deployment record of 318 exists, so the 11 buses were designed (Setra S 415 LE business). On Mon 2 Nov 19 buses ran 318; the 11 counted are 10 on 318 at 16:00 plus 7922 for 7965 (not in the register), each on the Simutrans line of the branch it ran most in the peak. 317 is not pooled: of the peak buses only 7952 went over to 317.",
+   "summary": "Buses seen on 318 on Monday 2 November (PID live map): 19 buses on 83 trips 13:00–19:00, all ČSAD Benešov or Martin Uher. In 15:00–17:59, 13 of 48 trips ran articulated (Citaro C2 GÜ 8, Urbino 18 IV 5). Of the 11 counted, 10 were on 318 at 16:00; 7922 (on 318 from 16:36) stands in for 7965, which also ran 318 all peak but is not in the register, so its type is not known (course 317/6 is in 317's articulated block). 3 of the 11 are articulated. They carry course numbers of the 317 rotation, but in the peak they stay on 318: only 7952 went over to 317, so 317 is not pooled here. The other buses seen on 318 are listed as not needed.",
+   "buses": [
+    {
+     "num": 7921,
+     "operator": "ČSAD Benešov",
+     "course": "317/59",
+     "note": "Seen on 318 on Mon 2 Nov (7 trips, 14:25–18:25; in 15:00–17:59: 5 Jíloviště). Course 317/59 of the 317 rotation."
+    },
+    {
+     "num": 1161,
+     "operator": "MARTIN UHER",
+     "course": "317/13",
+     "note": "Seen on 318 on Mon 2 Nov (7 trips, 14:40–18:33; in 15:00–17:59: 5 Jíloviště). Course 317/13 of the 317 rotation."
+    },
+    {
+     "num": 7909,
+     "operator": "ČSAD Benešov",
+     "course": "317/60",
+     "note": "Seen on 318 on Mon 2 Nov (9 trips, 13:18–18:59; in 15:00–17:59: 4 Jíloviště). Course 317/60 of the 317 rotation."
+    },
+    {
+     "num": 7913,
+     "operator": "ČSAD Benešov",
+     "course": "317/47",
+     "note": "Seen on 318 on Mon 2 Nov (7 trips, 13:33–18:03; in 15:00–17:59: 4 Jíloviště). Course 317/47 of the 317 rotation."
+    },
+    {
+     "num": 7923,
+     "operator": "ČSAD Benešov",
+     "course": "317/57",
+     "note": "Seen on 318 on Mon 2 Nov (8 trips, 14:03–18:44; in 15:00–17:59: 4 Jíloviště). Course 317/57 of the 317 rotation."
+    },
+    {
+     "num": 7922,
+     "operator": "ČSAD Benešov",
+     "course": "317/54",
+     "note": "Seen on 318 on Mon 2 Nov (4 trips, 16:36–18:49; in 15:00–17:59: 3 Jíloviště); also ran 320, 449 that afternoon. Course 317/54 of the 317 rotation."
+    },
+    {
+     "num": 7908,
+     "operator": "ČSAD Benešov",
+     "course": "317/52",
+     "note": "Seen on 318 on Mon 2 Nov (3 trips, 14:18–17:06; in 15:00–17:59: 2 Jíloviště); also ran 314, 449, 748 that afternoon. Course 317/52 of the 317 rotation."
+    },
+    {
+     "num": 7819,
+     "operator": "ČSAD Benešov",
+     "course": "317/56",
+     "note": "Seen on 318 on Mon 2 Nov (6 trips, 13:03–18:54; in 15:00–17:59: 2 Trnová, 1 Řitka). Course 317/56 of the 317 rotation."
+    },
+    {
+     "num": 7955,
+     "operator": "ČSAD Benešov",
+     "course": "317/10",
+     "note": "Seen on 318 on Mon 2 Nov (5 trips, 13:07–18:07; in 15:00–17:59: 1 Jíloviště, 1 Trnová). Course 317/10 of the 317 rotation."
+    },
+    {
+     "num": 7958,
+     "operator": "ČSAD Benešov",
+     "course": "317/11",
+     "note": "Seen on 318 on Mon 2 Nov (4 trips, 14:33–16:58; in 15:00–17:59: 2 Řitka, 1 Jíloviště); also ran 320 that afternoon. Course 317/11 of the 317 rotation."
+    },
+    {
+     "num": 7882,
+     "operator": "ČSAD Benešov",
+     "course": "317/40",
+     "note": "Seen on 318 on Mon 2 Nov (1 trip, 15:28; in 15:00–17:59: 1 Řitka); also ran 314, 748 that afternoon. Course 317/40 of the 317 rotation."
+    }
+   ],
+   "not_needed": [
+    {
+     "num": 7901,
+     "operator": "ČSAD Benešov",
+     "course": "317/58",
+     "note": "Seen on 318 on Mon 2 Nov (2 trips, 16:10–16:51; in 15:00–17:59: 2 Jíloviště). Course 317/58 of the 317 rotation."
+    },
+    {
+     "num": 7959,
+     "operator": "ČSAD Benešov",
+     "course": "317/3",
+     "note": "Seen on 318 on Mon 2 Nov (2 trips, 17:03–17:44; in 15:00–17:59: 2 Jíloviště); also ran 317, 320 that afternoon. Course 317/3 of the 317 rotation."
+    },
+    {
+     "num": 7952,
+     "operator": "ČSAD Benešov",
+     "course": "317/7",
+     "note": "Seen on 318 on Mon 2 Nov (2 trips, 14:07–17:48; in 15:00–17:59: 1 Řitka); also ran 317 that afternoon. Course 317/7 of the 317 rotation."
+    },
+    {
+     "num": 7897,
+     "operator": "ČSAD Benešov",
+     "course": "317/51",
+     "note": "Seen on 318 on Mon 2 Nov (5 trips, 13:29–18:30; in 15:00–17:59: 1 Jíloviště). Course 317/51 of the 317 rotation."
+    },
+    {
+     "num": 7926,
+     "operator": "ČSAD Benešov",
+     "course": "317/49",
+     "note": "Seen on 318 on Mon 2 Nov (4 trips, 14:28–18:40; in 15:00–17:59: 1 Jíloviště); also ran 320, 748 that afternoon. Course 317/49 of the 317 rotation."
+    },
+    {
+     "num": 7915,
+     "operator": "ČSAD Benešov",
+     "course": "317/48",
+     "note": "Seen on 318 on Mon 2 Nov (1 trip, 13:28; in 15:00–17:59: none); also ran 314, 320, 748 that afternoon. Course 317/48 of the 317 rotation."
+    },
+    {
+     "num": 7917,
+     "operator": "ČSAD Benešov",
+     "course": "317/53",
+     "note": "Seen on 318 on Mon 2 Nov (1 trip, 14:48; in 15:00–17:59: none); also ran 314, 449, 748 that afternoon. Course 317/53 of the 317 rotation."
+    },
+    {
+     "num": 7965,
+     "operator": "ARRIVA STŘEDNÍ ČECHY s.r.o.",
+     "course": "317/6",
+     "note": "Seen on 318 on Mon 2 Nov (5 trips, 15:03–17:40; in 15:00–17:59: 5 Jíloviště); also ran 317 that afternoon. Course 317/6 of the 317 rotation. Not in the 29 Sep register (no type), so not counted."
+    }
+   ]
+  },
+  "IKEA": {
+   "day": "2026-11-02",
+   "seen": "PID live map, Sun 1 and Mon 2 Nov",
+   "source": "PID live map (mapa.pid.cz), polled by the PID regional session: pipeline/pid-regional/data/raw/live/2026-11-0{1,2}/vehicles.jsonl",
+   "_why": "The IKEA line has no deployment record that could be read (seznam-autobusu.cz refuses scripted requests since 1 Nov). Its own bus, ARRIVA STŘEDNÍ ČECHY 9501 (Conecto LF II in the IKEA wrap; fleet desk, 5 Nov 2026), ran it on the live map on Sun 1 Nov evening and Mon 2 Nov morning.",
+   "summary": "9501, the IKEA line's own bus (Mercedes-Benz Conecto LF II in the IKEA wrap), on the PID live map on the line on Sun 1 Nov (19:54) and Mon 2 Nov (08:16). On Monday other ARRIVA buses (9607, 9883, 9902) also ran single trips of it between their own lines.",
+   "buses": [
+    {
+     "num": 9501,
+     "operator": "ARRIVA STŘEDNÍ ČECHY",
+     "course": "IKEA/1",
+     "note": "Seen on the IKEA line on the PID live map on Sun 1 Nov and Mon 2 Nov; the line's own bus (fleet desk)."
+    }
+   ],
+   "not_needed": []
+  },
+  "AE": {
+   "day": "2026-11-02",
+   "seen": "PID live map, Mon 2 and Tue 3 Nov",
+   "source": "PID live map (mapa.pid.cz), polled by the PID regional session: pipeline/pid-regional/data/raw/live/2026-11-0{2,3}/polls.jsonl",
+   "_why": "AE has no deployment record that could be read (seznam-autobusu.cz refuses scripted requests since 1 Nov). On the PID live map four DPP Crossway LE CITY 14.5M buses ran AE all day on Mon 2 Nov (4605, 4606, 4608, 4609; courses 290/1–4) and on Tue 3 Nov (4605, 4607, 4608, 4609), and no other bus.",
+   "summary": "Buses seen on AE (PID live map): Mon 2 Nov 4605, 4606, 4608 and 4609, Tue 3 Nov 4605, 4607, 4608 and 4609, all DPP Iveco Crossway LE CITY 14.5M from Řepy, each on AE only, 05:00–23:00 (69 trips seen on Monday). All five are counted: AE runs every 20 on the 13 Dec timetable.",
+   "buses": [
+    {
+     "num": 4605,
+     "operator": "DPP",
+     "course": "AE/1",
+     "note": "Seen on AE all day on the PID live map on Mon 2 Nov and Tue 3 Nov, on no other line."
+    },
+    {
+     "num": 4606,
+     "operator": "DPP",
+     "course": "AE/2",
+     "note": "Seen on AE all day on the PID live map on Mon 2 Nov, on no other line."
+    },
+    {
+     "num": 4608,
+     "operator": "DPP",
+     "course": "AE/3",
+     "note": "Seen on AE all day on the PID live map on Mon 2 Nov and Tue 3 Nov, on no other line."
+    },
+    {
+     "num": 4609,
+     "operator": "DPP",
+     "course": "AE/4",
+     "note": "Seen on AE all day on the PID live map on Mon 2 Nov and Tue 3 Nov, on no other line."
+    },
+    {
+     "num": 4607,
+     "operator": "DPP",
+     "course": "AE/5",
+     "note": "Seen on AE all day on the PID live map on Tue 3 Nov, on no other line; the fifth bus that every 20 needs (13 Dec timetable)."
+    }
+   ],
+   "not_needed": [],
+   "_why_2026_12_13": "The 13 Dec timetable (Tue 15 Dec) runs AE every 20, so it needs 5 buses: 4607, seen on 3 Nov, is the fifth, not a designed bus."
+  },
+  "BB1": {
+   "day": "2026-11-02",
+   "seen": "PID live map, Mon 2 and Tue 3 Nov",
+   "source": "PID live map (mapa.pid.cz), polled by the PID regional session: pipeline/pid-regional/data/raw/live/2026-11-0{2,3}/polls.jsonl",
+   "_why": "BB1 and BB2 have no deployment record that could be read. On the PID live map one ARRIVA CITY bus ran both shuttles all day: 9043 (SOR BN 9.5, in an advert wrap, shown on the normal livery; owner, 3 Nov: no wraps) on Mon 2 Nov, 9016 (SOR ICN 9.5) on Tue 3 Nov. 9016 is already a designed bus of 220 and stays there; the other places are designed. The map also showed '92' and '93' (no type, not in the register) on single trips.",
+   "summary": "Buses seen on BB1 and BB2 (PID live map): Mon 2 Nov 9043 (SOR BN 9.5) on both shuttles 07:00–18:00, Tue 3 Nov 9016 (SOR ICN 9.5) the same; the map tracked only a third of the trips (43 of 134 BB1, 26 of 73 BB2 on Monday), so the other buses are not known. 9043 is counted; 9016 is already on 220's card, so it stays there.",
+   "buses": [
+    {
+     "num": 9043,
+     "operator": "ARRIVA CITY",
+     "course": "BB/1",
+     "note": "Seen on BB1 and BB2 all day on the PID live map on Mon 2 Nov (07:18–18:00, alternating). Advert wrap in real life; shown on the normal SOR BN 9.5 object (no wraps)."
+    }
+   ],
+   "not_needed": [],
+   "prefer_types": [
+    "SOR BN 9,5",
+    "SOR ICN 9,5"
+   ],
+   "_prefer_types_why": "The designed places take free ARRIVA CITY buses of the two types seen on the shuttles (9043 SOR BN 9.5, 9016 SOR ICN 9.5) first."
+  },
+  "X9": {
+   "day": "2026-11-21",
+   "src_label": "in game 100009",
+   "seen": "the buses of game line 100009 (X9)",
+   "source": "Owner's screenshot of game line 100009 (X9), 21 Nov 2026: 4058, 3723, 3672 (Kačerov), 3959, 4157 (Hostivař)",
+   "_why": "Owner, 21 Nov 2026: \"but X9 please follow if possible - if not, use yours\" (with a screenshot of the game line). The five game buses are all 12 m and in the register, so the card follows the game, although each is also on a card from the 25 Sep records (those cards stay as they are). The timetable needs 6 at 16:00: the sixth is designed from the types seen on X9.",
+   "summary": "X9 follows the game: line 100009 (X9) runs 4058, 3723 and 3672 from Kačerov and 3959 and 4157 from Hostivař, all 12 m (owner, 21 Nov: “X9 please follow if possible”). Each of them is also on another card from the 25 September records (4058 on 134, 3723 on 244, 3672 on 232, 3959 on 133, 4157 on 207); those cards are left as they are. The timetable needs 6 buses at 16:00, one more than the game line has: the sixth is a free bus of a type the PID live map showed on X9 on 2 and 3 November (SOR NB 12, Iveco Streetway 12M; only 12 m buses were seen on it).",
+   "buses": [
+    {
+     "num": 4058,
+     "operator": "DPP",
+     "course": "X9/1",
+     "note": "In game line 100009 (X9) (owner’s screenshot, 21 Nov). Also on line 134’s card from the 25 Sep records."
+    },
+    {
+     "num": 3723,
+     "operator": "DPP",
+     "course": "X9/2",
+     "note": "In game line 100009 (X9) (owner’s screenshot, 21 Nov). Also on line 244’s card from the 25 Sep records."
+    },
+    {
+     "num": 3672,
+     "operator": "DPP",
+     "course": "X9/3",
+     "note": "In game line 100009 (X9) (owner’s screenshot, 21 Nov). Also on line 232’s card from the 25 Sep records."
+    },
+    {
+     "num": 3959,
+     "operator": "DPP",
+     "course": "X9/4",
+     "note": "In game line 100009 (X9) (owner’s screenshot, 21 Nov). Also on line 133’s card from the 25 Sep records."
+    },
+    {
+     "num": 4157,
+     "operator": "DPP",
+     "course": "X9/5",
+     "note": "In game line 100009 (X9) (owner’s screenshot, 21 Nov). Also on line 207’s card from the 25 Sep records."
+    }
+   ],
+   "not_needed": [],
+   "prefer_types": [
+    "SOR NB 12",
+    "Iveco Streetway 12M"
+   ]
+  },
+  "X25": {
+   "day": "2026-11-02",
+   "seen": "PID live map, Mon 2 and Tue 3 Nov",
+   "source": "PID live map (mapa.pid.cz), polled by the PID regional session: pipeline/pid-regional/data/raw/live/2026-11-0{2,3}/polls.jsonl",
+   "_why": "Owner, 21 Nov 2026: \"X25 uses standard buses, not articulated\". The live map showed only 12 m buses on X25. A seen bus is counted only where no other card has it (city rule: never a car on another card).",
+   "summary": "Buses seen on X25 on the PID live map in 15:00–17:59: Mon 2 Nov 3981, 3975, 3986, 4104, 3803, 4094, 4096, 3739; Tue 3 Nov 3815, 3887, 3901, 4103, 3991, 3954, 3971, 4098. All are 12 m (SOR NB 12, Iveco Streetway 12M; owner, 21 Nov: “X25 uses standard buses, not articulated”). Counted are the two that are on no other card, 3739 and 4103; the others are on cards from the 25 September records and stay there. The other places are designed: free buses of the types seen.",
+   "buses": [
+    {
+     "num": 3739,
+     "operator": "DPP",
+     "course": "X25/1",
+     "note": "Seen on X25 on Mon 2 Nov (3 trips in 15:00–17:59)."
+    },
+    {
+     "num": 4103,
+     "operator": "DPP",
+     "course": "X25/2",
+     "note": "Seen on X25 on Tue 3 Nov (6 trips in 15:00–17:59).",
+     "day": "2026-11-03"
+    }
+   ],
+   "not_needed": [],
+   "prefer_types": [
+    "SOR NB 12",
+    "Iveco Streetway 12M"
+   ]
+  },
+  "X130": {
+   "day": "2026-11-02",
+   "seen": "PID live map, Mon 2 and Tue 3 Nov",
+   "source": "PID live map (mapa.pid.cz), polled by the PID regional session: pipeline/pid-regional/data/raw/live/2026-11-0{1,2,3}/polls.jsonl",
+   "_why": "Owner, 21 Nov 2026, on X130 being articulated (\"I'm pretty sure X130 is midibus\") and, shown the live map, chose \"Standard, as seen\". All four weekday buses are on other cards, so the places are designed from the seen type.",
+   "summary": "Buses seen on X130 on the PID live map: Mon 2 Nov 3854 and 3825, Tue 3 Nov 3824 and 3742, all SOR NB 12 (12 m), two at a time all day; on Sunday evening, 1 Nov, a midibus (Solaris Urbino 8,9 LE 2060). All four weekday buses are on cards from the 25 September records (105, 154, 126, 213) and stay there, so the places are designed: free buses of the type seen (owner, 21 Nov: standard, as seen).",
+   "buses": [],
+   "not_needed": [],
+   "prefer_types": [
+    "SOR NB 12",
+    "Iveco Streetway 12M"
+   ]
+  },
+  "BusAir": {
+   "day": "2026-10-26",
+   "seen": "press photos of the first days",
+   "source": "zdopravy.cz 25 Oct 2026, busportal.cz and ekonomickydenik.cz 26 Oct 2026 (via the pak note, tools/busrender/praha_busair.py)",
+   "_why": "BusAir is outside PID: no deployment record and no live map. Dinarica runs it with two buses, one in service and one spare; the one on every photo is the red MAN Lion's Regio 8M5 2240, bought for the airport line. The spare is not identified.",
+   "summary": "BusAir is outside PID, so there is no deployment record or live map: its bus is the red MAN Lion's Regio 8M5 2240 that Dinarica bought for the line and that is on every press photo (25–26 Oct). Dinarica keeps a second bus as a spare, not identified.",
+   "src_label": "press photos",
+   "buses": [
+    {
+     "num": "8M5 2240",
+     "operator": "Dinarica",
+     "course": "BusAir/1",
+     "note": "Plate (Dinarica numbers no fleet). On every press photo of BusAir, 25–26 Oct 2026.",
+     "vehicle": {
+      "type": "MAN Lion's Regio",
+      "length": 12.25,
+      "operator": "Dinarica",
+      "garage": "",
+      "paint": "red",
+      "year": "about 2010",
+      "pak_object": "VZ-Praha-Lions_Regio-cervena-Lions_Regio",
+      "pak_core": "Lions_Regio",
+      "livery": "cervena"
+     }
+    }
+   ]
+  }
+ },
+ "x_lines": {
+  "_why": "Owner, 5 Nov 2026: \"All X lines are consider bprague buses (ignore existing lines)\". DPP's X lines (replacement buses, licence 101xxx) from the 2 Nov export, Wednesday 4 Nov: X130, X25, X9, X94, X95, X98. They are temporary and leave the sheet when the export drops them. Not the save's lines: each card is a line to build. Regional X lines (X384, X390, X391) and the rail replacements (XS, XR) are not Prague city lines.",
+  "prefix": "X",
+  "licence_range": [
+   101001,
+   101999
+  ],
+  "days": [
+   "2026-11-04",
+   "2026-11-03"
+  ],
+  "_days_why": "Their buses come from the deployment records of Wed 4 Nov (the timetable day), then Tue 3 Nov; the 25 Sep records predate X9, X95 and X98.",
+  "also": [
+   "IKEA",
+   "AE",
+   "BB1",
+   "BB2",
+   "BusAir"
+  ],
+  "_also_why": "Owner, 5 Nov 2026: \"Do include the IKEA line\": Černý Most – IKEA Černý Most – Černý Most (ARRIVA STŘEDNÍ ČECHY, licence 103116), read like the X lines. Owner, 18 Nov 2026 (\"yes, add AE and similar prague bus lines\"): AE (Airport Express, Hlavní nádraží – Letiště, DPP, licence 103120), BB1 (Budějovická – Delta, ARRIVA CITY, 103123) and BB2 (Budějovická – Filadelfie – Budějovická, ARRIVA CITY, 103103): the other daytime city bus lines of PID's 103xxx block, read like the X lines. Night lines (9xx) stay out (city rule: no night lines). Owner, 29 Nov 2026 (\"can you add the other ae line?\", \"it's in reality (see the new item in pakset), I want to bring it to the game\"): BusAir, Dinarica's private airport line Hlavní nádraží – Hradčanská – Letiště from 26 Oct 2026, outside PID, so read from the CIS JŘ JDF export (state jdf_lines), not the PID feed.",
+  "buses_note": "on the buses below: X9 on the five buses of its game line 100009 (owner, 21 November) and one more, X25 and X130 on the buses the PID live map showed on them on 2 and 3 November where no other card has them, and every other place on free buses of the types seen on the line (12 m SOR NB 12 and Iveco Streetway 12M; owner, 21 November: “X25 uses standard buses, not articulated”); the deployment records of their days could not be read (seznam-autobusu.cz refuses scripted requests since 1 November); the IKEA line runs on its own bus, 9501, seen on it on the PID live map on 1 and 2 November",
+  "game_lines": {
+   "100890": "AE",
+   "100921": "BB1",
+   "100922": "BB2"
+  },
+  "_game_lines_why": "Owner, 18 Nov 2026: AE, BB1 and BB2 are already game lines in the save (regional export of 30 Oct: 100890 [AE], 100921 [BB1], 100922 [BB2], all without buses), so their cards check the save like the city lines, unlike the X lines (\"ignore existing lines\") and IKEA.",
+  "licences": {
+   "AE": "103120",
+   "BB1": "103123",
+   "BB2": "103103"
+  },
+  "in_game": {
+   "X9": "100009"
+  },
+  "_in_game_why": "Owner, 21 Nov 2026 (screenshot): the save has line 100009 (X9) Praha,Voz.Žižkov – Praha,Nákl.nádraží Žižkov with 5 buses. The save export predates it, so the card says it is built but does not check its stops or schedule."
+ },
+ "game_pid": {
+  "100242/243": "243"
+ },
+ "_game_pid_why": "Game line -> PID line where the licence number says otherwise (owner, 21 Nov 2026): the save's 100242/243 runs Zbraslavské náměstí – Lipence – Kazín, 243's old route, so it is checked on 243's card (its Zbraslav end becomes Radotínská lávka); 100242L stays on 242's card.",
+ "records_move_first": {
+  "242": [
+   "1"
+  ]
+ },
+ "_records_move_first_why": "Owner, 21 Nov 2026: \"so on 242/243 no bus switches lines, no continuation? if yes, split the cards\". Yes: on the PID live map of 2 and 3 Nov 1108 ran 243 all day (04:40 – about 21:00; one late 242 trip on Monday) and 1106, 1109, 1912 only 242. 242's course 1, logged every day going over to 243, is the 243 bus, so it is the course released first when 242 has more courses than it needs, and the přejezd rule moves it onto 243 in place of a designed bus. Separate cards, as before v28.",
+ "hold_from_picks": {
+  "_why": "Fewest moves (owner, 2 Nov 2026: \"do not move vehicles in lines not affected if possible\"). 232 needs 2 buses, not 5, since 21 Nov 2026 (one-way line): its former designed buses 3670 and 3676 stay out of every other card's designed picks, so X9 (3681) and X130 (3688, 3689, 3691) keep theirs. 235's designed SOR NB 18 5033 likewise, since 235 + 236 are one circuit (21 Nov 2026). Arriva City 9016, which 220 no longer needs after the 220/211 swap (21 Nov 2026), so 146 and BB1 keep 9017 and 8712.",
+  "DPP": [
+   "3670",
+   "3676",
+   "5033"
+  ],
+  "ARRIVA CITY": [
+   "9016"
+  ]
+ },
+ "fallback_types": {
+  "_why": "Owner, 21 Nov 2026 (\"why would on 235 be a 18m bus?\" → fix \"Only the clear ones\"): designed buses on a line with no history took the operator's most common type; these take the types the PID live map showed on the line on 2–3 Nov first. Owner, 21 Nov 2026 (\"swap 220/221\", read as 220/211, the pair named in the question): 211 takes the 12 m types it runs on the live map (SOR NS 12, MAN Lion’s City 12C hybrid), so its two MAN Lion’s City L go to 220, which runs only those.",
+  "378": [
+   "SOR BN 12",
+   "Iveco Streetway 12M"
+  ],
+  "243": [
+   "Dekstra LF 38",
+   "SOR NB 12",
+   "SOR BN 12",
+   "Iveco Crossway LE LINE 12M"
+  ],
+  "236": [
+   "Solaris Urbino 8,9 LE"
+  ],
+  "211": [
+   "SOR NS 12",
+   "MAN NL 280 Lion’s City 12C EfficientHybrid"
+  ],
+  "220": [
+   "MAN NL 323 Lion’s City L"
+  ]
+ },
+ "jdf_lines": {
+  "_why": "Lines outside PID that the owner wants on this sheet, read from one line's files of the CIS JŘ bus JDF export (ftp.cisjr.cz pub/jdf/JDF.zip). Owner, 29 Nov 2026: \"can you add the other ae line?\" / \"it's in reality (see the new item in pakset), I want to bring it to the game\": BusAir, Dinarica s.r.o.'s airport line from 26 Oct 2026 (the pak's MAN Lion's Regio of commit a59a83b). Officially JDF line 332005 Český Krumlov – Praha, Letiště Václava Havla; the Praha-only trips 101–116 are BusAir (8 each way, every 2 h, daily). The long trips 201, 301–306 (Fri / Sat / Sun to Český Krumlov) and 501/502 (1 Jul only) do not run on the service date and are not modelled.",
+  "BusAir": {
+   "raw": "jdf/2026-11-23/332005.zip",
+   "export": "export of 23 Nov 2026, files of 20 Nov, inner file 11476.zip",
+   "licence": "332005",
+   "operator": "Dinarica s.r.o.",
+   "long_name": "Hlavní nádraží - Hradčanská - Letiště",
+   "service_date": "20261104",
+   "_service_date_why": "The day the X lines, IKEA and AE are read for (Wed 4 Nov); BusAir runs daily from 26 Oct.",
+   "stop_names": {
+    "Praha,,Hlavní nádraží": "Hlavní nádraží",
+    "Praha,,Hradčanská": "Hradčanská",
+    "Praha,,Letiště Václava Havla": "Terminál 1"
+   },
+   "_stop_names_why": "PID names. The JDF names only the airport (Letiště Václava Havla); BusAir boards at the PC Comfort parking stand (Ekonomický deník, 26 Oct 2026), the car park directly in front of Terminal 1 (walkway to Terminal 2), so Terminál 1, the AE's turning halt in the game (100890; owner, 29 Nov 2026: \"yes\" to Terminál 1). BusAir stops in Opletalova while the magistrála is closed (the JDF says Hlavní nádraží).",
+   "note": "Boards at the airport at the PC Comfort parking stand, directly in front of Terminal 1, so the sheet uses Terminál 1, the halt the AE turns at; at the main station in Opletalova while the magistrála is closed. Officially the line is Český Krumlov – Letiště: its Friday–Sunday trips to Český Krumlov (and the one-day 1 July trips) are not modelled, only the 16 daily Praha trips."
+  }
+ },
+ "gtfs_lines_later": [
+  {
+   "raw": "2026-12-02",
+   "url": "https://data.pid.cz/PID_GTFS.zip",
+   "service_date": "20261215",
+   "lines": [
+    "AE",
+    "139",
+    "145",
+    "154",
+    "159",
+    "161",
+    "191",
+    "210",
+    "211",
+    "221",
+    "222",
+    "240",
+    "242",
+    "243",
+    "246",
+    "248",
+    "252",
+    "254",
+    "274",
+    "312",
+    "318"
+   ],
+   "_why": "The 13 Dec 2026 timetable (PID export of 2 Dec, valid to 15 Dec; Tue 15 Dec a school weekday). Same rule as gtfs_lines_from: a line moves when its timetable changed and no works notice still running on 15 Dec causes it. New timetables from 13 Dec: 145, 210, 211, 221, 222, 242, 243, 248, 318 (180, 241, 245 changed only outside their typed values and stay). Works that ended since the data day: Euklidova a Edisonova (to 27 Nov: 154, 240, 252, 254), K Vltavě (to 22 Nov: 139, 246, 274). Without a notice: 159 every 10 (was 15), AE every 20 (the 2 Nov export had every 30), 191's Dědina trips run on to Obchodní centrum Ruzyně 13:35-17:05 (permanent change 'Úprava provozu MHD Praha' from 30 Nov). 161 and 312 are back on their 30 Sep trips (the 26 Oct timetables the sheet used were temporary; the K Tuchoměřicím works still cut 161 back to Přední Kopanina). Stay: 117, 121, 203 (Sulická works to 30 Jun 2027), 164 (Makovského works, still in the 15 Dec feed), 133, X9, X25, X95, X98 (Žižkov tram closure to 18 Dec: with the trams after it), 130/X130/246's Zmrzlík detour (K Austisu, already on the data day), 101 and 100-108 (frozen)."
+  }
+ ]
+}

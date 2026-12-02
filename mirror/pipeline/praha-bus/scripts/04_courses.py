@@ -249,7 +249,10 @@ def main():
         if p['route_type'] != '3' or not p.get('need'): continue
         if isx(L): taken |= x_ids
         got = logged.get(L, {})
-        short = p['need'] - sum(1 for c in got.values() if not c['am_only'])
+        # a course in state records_move_first is another line's bus (242's course 1 runs 243): it never counts towards this
+        # line's need, so a line that needs all its logged courses gets a designed bus instead (242 on the 13 Dec timetable)
+        mv1 = {str(x) for x in s.get('records_move_first', {}).get(L, [])}
+        short = p['need'] - sum(1 for k, c in got.items() if not c['am_only'] and k.split('#')[0] not in mv1)
         if short <= 0: continue
         # designed, not recorded: real cars from the line's history, free on the vehicle date. Every type in the line's roster
         # (history + logged) is represented among the used cars first (user, 29 Sep); the free cars left over are listed as
@@ -319,7 +322,8 @@ def main():
     typ = lambda c: ' + '.join(x['type'] for x in c['chain'][-1]['cars'])
     for L, cs in by_line.items():
         need = P[L].get('need') or 0
-        if not need or len(cs) <= need: continue
+        mv1_ = {str(x) for x in s.get('records_move_first', {}).get(L, [])}
+        if not need or len([c for c in cs if str(c['course']) not in mv1_]) <= need and not any(str(c['course']) in mv1_ for c in cs): continue
         # state simlines.keep_buses[L] (owner, 7 Nov 2026, 195 + 158 on one card): the courses a Simutrans line already runs in the
         # game are kept first, so pooling two published cards moves no bus that can stay
         kept = {str(x) for v in s.get('simlines', {}).get('keep_buses', {}).get(L, {}).values() if isinstance(v, list) for x in v}
@@ -328,7 +332,8 @@ def main():
         out1 = {str(x) for x in s.get('records_move_first', {}).get(L, [])}
         order = sorted(cs, key=lambda c: (str(c['course']) in out1, str(c['course']) not in kept, c['source'] != vd, ckey(c['course'])))      # best to keep first
         keep = []
-        for ty, _ in collections.Counter(typ(c) for c in cs).most_common():
+        order = [c for c in order if str(c['course']) not in out1]       # always released (243's bus, 2 Dec 2026)
+        for ty, _ in collections.Counter(typ(c) for c in order).most_common():
             if len(keep) >= need: break
             keep.append(next(c for c in order if typ(c) == ty))
         for c in order:

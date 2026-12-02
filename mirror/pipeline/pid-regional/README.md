@@ -50,7 +50,7 @@ The PID live map observes every bus on every line instead, on two working days.
 ## Steps (`scripts/`, stdlib Python, run with `-X utf8` from the pipeline folder or here)
 | Script | Does |
 |---|---|
-| `01_live_poll.py <until>` | The live-map poller (start detached; asks Windows not to sleep). `keep_awake.py <until>` is a second guard that also keeps the display on (Modern Standby). |
+| `01_live_poll.py [--city] [--out DIR] <until>` | The live-map poller (start detached; asks Windows not to sleep, on the Mac runs `caffeinate -i -s`). `--city` (2 Dec 2026) also reads the vehicle window of buses on the Prague city lines 100–299 (type, operator, course) for the Prague bus sheet, and writes the few trams the map numbers to `trams.jsonl`. `keep_awake.py <until>` is a second guard on Windows that also keeps the display on (Modern Standby). Mac job: launchd agent `cz.vz.pid-live-poll` runs `~/Library/Application Support/pid-live-poll/run.sh` (copy: `scripts/run_live_poll_mac.sh`; launchd may not read OneDrive, so the poller runs from a copy there and copies each day to `data/raw/live/<day>/` at 23:05). Set up for Mon 14 – Thu 17 Dec 2026, the 13 Dec timetable. |
 | `02_gtfs.py` | GTFS → `data/derived/lines.json` (every route, oblast and why), `ends.json`, `city_stops.json`, `stop_okres.json`, `stop_lines.json`; per oblast `oblasti/<id>/data/derived/trips.json`, `line_class.json`, `versions.json` in the ODIS regional schema. **Do not run while designers work** (it rewrites every trips.json). |
 | `00_config.py <id> [--final]` | `oblasti/<id>/lines.json` (the hand design) + shared settings → `oblasti/<id>/config.json` for the ODIS scripts. `--final` adds every sibling sheet's coverage (only when no designer is running). |
 | `03_read.py <id>` | The whole-day reading per line (`reading/<L>.txt`): core points, paths in full names, every trip at the core points, the stops only this line serves, the 0–5 min chain test at the ends, and (after the poll) each bus seen and the afternoon bus chains. |
@@ -94,7 +94,8 @@ per oblast, and `audit-passing-2026-11-03-before.txt` / `-after.txt` for the who
 ## How to update
 1. New timetable: download the GTFS into `data/raw/gtfs/<date>/`, set `config.gtfs` (a school weekday), run `02_gtfs.py`, then
    per oblast `run_oblast.py <id>` and read the changed lines' readings; adjust `oblasti/<id>/lines.json`.
-2. New vehicles: run `01_live_poll.py` detached over a weekday (with `keep_awake.py`), set `config.live.days`, run
+2. New vehicles: run `01_live_poll.py` detached over a weekday (with `keep_awake.py` on Windows; on the Mac the poller holds
+   `caffeinate` itself and `scripts/run_live_poll_mac.sh` + `cz.vz.pid-live-poll.plist` are the launchd job), set `config.live.days`, run
    `03_read.py` per oblast and `04_vehicles.py`.
 3. `run_oblast.py <id> --final` for every oblast (cross-sheet coverage), `05b_game.py`, `06_render.py`, `07_index.py`.
 4. Republish each sheet to its artifact URL; copy each `roster.json` to `roster_published.json`; `pnpm sync` in the repo; give the

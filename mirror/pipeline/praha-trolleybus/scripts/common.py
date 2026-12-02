@@ -197,6 +197,17 @@ def best_offset(deps, I, lo=900, hi=990):
         if best is None or k < best[0]: best = (k, o, max(dev))
     return best[1], best[2]
 
+def best_slots(deps, I, k, lo=900, hi=990):
+    """Approximate fit with k slots per interval I (2 Dec 2026, 53 on the 13 Dec timetable: every 15 with two slots, one
+    departure a minute off, instead of an exact every 60 with eight): the slot set of least total, then largest, deviation."""
+    import itertools
+    ds = [t for t in deps if lo <= t < hi]; best = None
+    for R in itertools.combinations(range(I), k):
+        dev = [min(min((t - r) % I, (r - t) % I) for r in R) for t in ds]
+        key = (sum(dev), max(dev))
+        if best is None or key < best[0]: best = (key, list(R), max(dev))
+    return best[1], best[2]
+
 def loop_shift(I, R, loop):
     """Values to type in. R are departure times mod I counted from midnight; the fork counts its offsets from 01:00 (owner,
     3 Oct 2026; kb/rules/fork-schedule.md), so typed = (real - 60) mod I, and a loop terminus is entered 1 min early. For
