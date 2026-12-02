@@ -10,6 +10,9 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { extractLines, sheetTextHash } from './lines.mjs';
+import { builtReport } from './built.mjs';
 
 const REPO = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SOURCE = process.env.SIMUTRANS_SOURCE || 'D:/OneDrive/Documents/Personal/Transport Fun/Simutrans-Timetable';
@@ -107,6 +110,10 @@ function main() {
       provs.push({ firstSeen: at[0], firstPublished: at[0], lastPublished: at.at(-1), publishCount: own.length,
         latestVersion: Math.max(...own.map((p) => p.version ?? 0)), artifactUrls: cat.artifactUrl ? [cat.artifactUrl] : [], sessions: [] });
     }
+    // Line index: one entry per line card, with a hash of its text, so built-in-game marks (data/built.json) can tell
+    // when a line the owner already built has changed on the sheet.
+    const html0 = s.buf.toString('utf8');
+    const lines = extractLines(html0);
     const min = (k) => provs.map((p) => p[k]).filter(Boolean).sort()[0] ?? null;
     const max = (k) => provs.map((p) => p[k]).filter(Boolean).sort().at(-1) ?? null;
     sheets.push({
@@ -119,6 +126,8 @@ function main() {
       sourceModified: s.mtime,
       contentChangedAt: prev && prev.sha256 === hash ? prev.contentChangedAt ?? syncedAt : syncedAt,
       syncedAt,
+      textHash: sheetTextHash(html0),
+      lines,
       history: provs.length
         ? {
             firstSeen: min('firstSeen'),
@@ -180,6 +189,19 @@ function main() {
   if (report.uncatalogued.length) console.log(`Not in data/catalog.json (add an entry):\n  ${report.uncatalogued.join('\n  ')}`);
   if (missing.length) console.log(`In catalog.json but no file in the source:\n  ${missing.join('\n  ')}`);
   if (unlinked.length) console.log(`Artifact links with no sheet here (link removed):\n  ${[...new Set(unlinked)].join('\n  ')}`);
+  // 4. Lines the owner has built in the game (data/built.json, ticked on the site) whose card is no longer what they built
+  const built = readJson(path.join(REPO, 'data', 'built.json'), { sheets: {} });
+  const rep = builtReport(built, sheets);
+  if (rep.changed.length || rep.orphans.length) {
+    console.log('\nBuilt in the game and changed since (give the owner the in-game change list; they confirm each line on the site):');
+    for (const r of rep.changed) console.log(`  ~ ${r.sheet}: ${r.lines.join(', ')}`);
+    for (const r of rep.orphans) console.log(`  ? ${r.sheet}: marked built but no such card on the sheet any more: ${r.lines.join(', ')}`);
+  }
+  try {
+    execFileSync('git', ['-C', REPO, 'fetch', '--quiet', 'origin', 'main'], { stdio: 'ignore', timeout: 20000 });
+    const behind = execFileSync('git', ['-C', REPO, 'rev-list', '--count', 'HEAD..origin/main', '--', 'data/built.json']).toString().trim();
+    if (behind !== '0') console.log(`\nThe owner marked lines on the site since this checkout (${behind} commit(s) on origin/main): git pull before you commit.`);
+  } catch { /* offline: nothing to compare */ }
   console.log(`Pipeline mirror: ${stats.files} files${stats.skipped.length ? `, skipped large: ${stats.skipped.join(', ')}` : ''}`);
 }
 

@@ -1,9 +1,13 @@
 import { createdAt, fmtDate, REGION_ORDER, sheetName, sheets, shortDay, sourceFolder, syncedAt, updatedAt } from '@/lib/data';
+import { gameChanged, gameSummary, sheetGame } from '@/lib/built';
+import { bundledRegister } from '@/lib/built-data';
 import SheetBoard, { type BoardRow } from './sheet-board';
 import styles from './page.module.css';
 
 export default function Home() {
-  const rows: BoardRow[] = sheets.map((s) => ({
+  const rows: BoardRow[] = sheets.map((s) => {
+    const g = sheetGame(s, bundledRegister.sheets[s.slug]);
+    return {
     slug: s.slug,
     name: sheetName(s),
     file: s.file,
@@ -20,7 +24,12 @@ export default function Home() {
     publishCount: s.history?.latestVersion ?? 0,
     pipeline: s.pipeline ?? null,
     sourceCount: s.sources?.length ?? 0,
-  }));
+    game: gameSummary(g),
+    gameBuilt: g.kind === 'lines' ? g.built : null,
+    gameTotal: g.kind === 'lines' ? g.total : null,
+    gameChanged: gameChanged(g),
+  };
+  });
   const regions = [...REGION_ORDER, ...new Set(rows.map((r) => r.region).filter((r) => !REGION_ORDER.includes(r)))];
   const count = (st: string) => rows.filter((r) => r.status === st).length;
   const pipelines = new Set(sheets.map((s) => s.pipeline).filter(Boolean)).size;

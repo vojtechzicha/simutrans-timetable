@@ -1,0 +1,50 @@
+# What is built in the game
+
+The owner builds the sheets by hand in their live save. Since 2 Dec 2026 they record which lines they have built: on each
+sheet's page on the site ("In the game", after signing in at `/owner`), stored in `data/built.json`. That register decides how
+carefully a sheet may be changed.
+
+## Read it before you change a sheet
+`git pull` first: every save on the site is a commit to `data/built.json` on `main`. Then:
+
+```
+pnpm built <sheet>        # line by line: built / changed / not built
+pnpm built                # every sheet
+pnpm built --changed      # built lines whose card changed since the owner built them
+```
+
+| State | Meaning | What you may do |
+|---|---|---|
+| **built** | In the save as the card shows it | Fewest moves: keep its vehicles (`keep_roster`, `04b_rebase.py`), change only what is wrong, and give the in-game change list (line, entry, old → new Every / Offset / Also at, vehicles in/out). |
+| **changed** | Built, but the card has changed since. The game still has the old values | The owner has a change to enter. Put it on the change list until they mark it entered on the site. |
+| **not built** | On a recorded sheet: not in the save | Free to redesign. No change list needed; still say what changed. |
+| **not recorded** | The sheet is not in the register yet | Treat every line as **built**. An empty register is never permission. |
+| **not used** | Reference sheet, e.g. tram termini | Not built itself, but the tram pipelines read it: a change there can still change built tram lines. |
+
+A sheet with no line cards (Leo Express, RegioJet, the PID index, the first Pardubice sheet, the termini) is marked as one unit.
+
+"Built" means *rebuilt from the sheet*, not "exists in the save". The pre-fork ODIS lines (800xxx) exist in the save and are wrong
+([notes/odis-save-old-lines.md](../notes/odis-save-old-lines.md)): they are "not built". Only the owner marks lines, never a
+session from a save export.
+
+## How it works
+- `tools/lines.mjs` reads each sheet's line cards when `pnpm sync` runs: every `<article id>` (city, bus, ODIS, PID) or rail `<h3 id>`
+  section. Depot cards (`d-…`, `depot-…`), Pardubice battery notes and Ostrava's mirror cards of Opavsko lines are skipped. Each
+  line has a hash of the card's visible text. `data/sheets.json` keeps `lines` and `textHash` per sheet.
+- A mark stores the card id, its label, the date and the hash the owner built from. If a rebuild changes a built card, the hashes
+  differ: the site shows the line amber ("changed since"), `pnpm sync` lists it, and the owner presses **Entered** after typing the
+  change in.
+- A card that disappears (merged, split or renamed id) leaves an **orphan** mark. `pnpm sync` and the site list it, and the owner
+  re-ticks the new card. Merging or splitting a built card is therefore an in-game change too: put it on the change list.
+- The site is static except `app/api/built` and `app/api/owner`. The sign-in is one password (`OWNER_PASSWORD`, Vercel env) and an
+  HttpOnly cookie. Saving commits `data/built.json` through the GitHub contents API (`GITHUB_TOKEN`: a fine-grained token for this
+  repo with Contents read and write). Each save is one commit and redeploys the board. Under `pnpm dev` with no token, saving
+  writes the local file.
+- Sessions don't edit `data/built.json` by hand except to carry marks across a card rename the owner has confirmed. When you do,
+  say so in the commit.
+
+## Seed (owner, 2 Dec 2026)
+Built: Prague bus (all but BB1 + BB2), Prague trams, Prague trolleybuses, Brno trams (both sheets), Ostrava buses, trams and
+trolleybuses, every rail sheet, Pelhřimov MHD 1–4 and 350410, PID Benešovsko 382, 383 and 401. Not built: Brno buses and
+trolleybuses, Plzeň, Olomouc, ODIS regional, Most, Pardubice, the other PID sheets. Not used: the five termini sheets.
+Not recorded: Havířov / Karviná / Orlová MHD.

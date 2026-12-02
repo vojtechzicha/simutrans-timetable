@@ -11,11 +11,14 @@
 | What the app shows (generated) | `data/sheets.json` (`pnpm sync`) | yes |
 | Rules, lessons, notes | `kb/` | yes |
 | The owner's view of each sheet | this web app only (no claude.ai artifacts since 23 Nov 2026) | — |
+| Lines built in the save (ticked by the owner on the site) | `data/built.json`, read with `pnpm built` | yes (the site commits it) |
 
 The working folder is the source of truth for pipelines and data; this repo is the source of truth for rules and the catalogue.
 **Sync is one-way: working folder → repo.** Never edit `public/sheets/*.html` or `mirror/` by hand; change the pipeline and rebuild.
 
 ## Refresh an existing sheet ("make it up to date")
+0. `git pull`, then `pnpm built <sheet>`: built lines get fewest moves and the in-game change list; lines not built on a recorded
+   sheet are free to redesign; a sheet not recorded counts as all built ([rules/in-game.md](rules/in-game.md)).
 1. Open the sheet in the app: check its **data day** (vehicle day / network date), sources and the pipeline's update recipe
    (`mirror/pipeline/<x>/README.md` → "How to update"). Decide what's stale: timetable (new GTFS/JDF/JR), vehicles (new peak
    day), or pak objects.
@@ -30,7 +33,8 @@ The working folder is the source of truth for pipelines and data; this repo is t
    - No claude.ai artifacts (owner, 23 Nov 2026): never publish a sheet, report or anything else with the Artifact tool, and never
      link one from the site. Old artifact links inside sheets are rewritten to `/sheet/<slug>` by `pnpm sync` (it lists any it
      cannot map); old ones in the KB render as links to the sheet's page or as plain text.
-7. Tell the owner what changed **and the in-game change list**: line, entry, old → new Every/Offset/Also at, vehicles in/out.
+7. Check the "Built in the game and changed since" block that `pnpm sync` prints: every line in it goes on the change list.
+   Tell the owner what changed **and the in-game change list**: line, entry, old → new Every/Offset/Also at, vehicles in/out.
 8. Update `data/catalog.json` (dataDay, status, notes) and, if a rule changed, `kb/rules/*` + an entry in `kb/lessons.md`.
    A publish made from a session in this repo is not mined (the miner skips this project folder): append it to the sheet's
    `publishes` list (`at` ISO time, `version`, `note`) so the board shows the new date and version.
@@ -61,12 +65,15 @@ Known refresh triggers:
 - [ ] Approximate rows and owner choices listed in "To check" with the slower option.
 - [ ] Bunching scan at shared termini, junctions and trunks (bus); engineering works checked (rail); track ends respected (rail).
 - [ ] Sticky bar works at 390 px and 1400 px (fleet sheets).
-- [ ] In-game change list prepared (if the sheet was already published).
+- [ ] In-game change list prepared for every built line that changed (`pnpm built --changed`; a sheet not recorded counts as all built).
 
 ## The web app
 - `pnpm dev` — local preview; `pnpm build` — static build (Next.js App Router, all pages prerendered).
 - `pnpm sync` — copy sheets + pipeline code from the working folder, rebuild `data/sheets.json`; prints new/changed/removed sheets and
   sheets missing a catalogue entry. `SIMUTRANS_SOURCE=<path>` overrides the folder; `pnpm sync -- --dry` reports only.
+- `pnpm built [sheet] [--changed]` — what the owner has built in the save (`data/built.json`). The owner ticks lines on each
+  sheet's page after signing in at `/owner`; each save is a commit on `main`, so `git pull` before reading or committing.
+  Vercel needs `OWNER_PASSWORD` and `GITHUB_TOKEN` (fine-grained, this repo, Contents read and write) for that.
 - `python -I tools/mine_transcripts.py` — refresh `data/provenance.json` (first/last publish, and the artifact URLs of the old publishes, used to map old links) from local transcripts;
   run before `pnpm sync` when sheets were published from another folder's sessions.
 - Deploy: push to `main` on GitHub → Vercel builds automatically.

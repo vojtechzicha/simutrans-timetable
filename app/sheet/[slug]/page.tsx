@@ -5,7 +5,9 @@ import {
   createdAt, fmtDate, getSheet, MODE_LABEL, repoFileUrl, sheetName, sheets, STATUS_LABEL, type Mode, type Status,
 } from '@/lib/data';
 import { docHref, listDocs } from '@/lib/docs';
+import { bundledRegister } from '@/lib/built-data';
 import Frame from './frame';
+import InGame from './in-game';
 import styles from './sheet.module.css';
 
 export function generateStaticParams() {
@@ -40,6 +42,8 @@ export default async function SheetPage({ params }: PageProps<'/sheet/[slug]'>) 
         {superseded && (
           <p className={styles.callout}>Superseded by <Link href={`/sheet/${superseded.slug}`}>{sheetName(superseded)}</Link>.</p>
         )}
+
+        <InGame slug={s.slug} lines={s.lines ?? []} textHash={s.textHash ?? ''} initial={bundledRegister.sheets[s.slug]} frame="sheet" />
 
         <h2>Dates</h2>
         <dl className={styles.facts}>
@@ -100,7 +104,7 @@ export default async function SheetPage({ params }: PageProps<'/sheet/[slug]'>) 
           <li><Link href={docHref('kb/workflow')}>Workflow: refreshing a sheet</Link></li>
         </ul>
       </aside>
-      <Frame src={`/sheets/${s.slug}.html`} title={sheetName(s)} />
+      <Frame src={`/sheets/${s.slug}.html`} title={sheetName(s)} name="sheet" />
     </main>
   );
 }

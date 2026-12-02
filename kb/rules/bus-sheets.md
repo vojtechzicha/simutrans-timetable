@@ -78,6 +78,8 @@ No every 1440 / 720 — max 480 ("we can bend the reality a bit"). Shift-change 
   end); a knot may mix trips that start on the line's own path, never trips of another branch. Pick the town end the slot
   trips use (314: Revoluční, not the station). Run `pipeline/audit/branch_check.py` and `path_check.py` after any change;
   every flag is fixed or explained on the card (`pipeline/audit/branch-check-2026-10-25.md`).
+- Whether a line is in the game is in `data/built.json` (`pnpm built <sheet>`, [in-game.md](in-game.md)). A sheet not recorded
+  counts as all built.
 - A sheet the owner may already have in the game is rebuilt with `keep_roster` (Ostrava bus; regional sheets' shared
   04_roster step 6): published buses stay on their line wherever they are still evidence for it.
 - A hand anchor never hides an approximation (3 Nov 2026, 369): if the builder's own window shows an empty slot, the row is

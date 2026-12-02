@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "sync": "node tools/sync.mjs",
-    "provenance": "python -I tools/mine_transcripts.py"
+    "provenance": "python -I tools/mine_transcripts.py",
+    "built": "node tools/built.mjs"
   },
   "dependencies": {
     "marked": "^18.1.1",

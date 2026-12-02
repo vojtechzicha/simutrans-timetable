@@ -4,7 +4,7 @@ import { useState } from 'react';
 import styles from './sheet.module.css';
 
 /** The sheet itself, untouched, in its own document so its styles and scripts stay its own. */
-export default function Frame({ src, title }: { src: string; title: string }) {
+export default function Frame({ src, title, name }: { src: string; title: string; name: string }) {
   const [wide, setWide] = useState(false);
   return (
     <section className={`${styles.frameWrap} ${wide ? styles.wide : ''}`}>
@@ -15,7 +15,7 @@ export default function Frame({ src, title }: { src: string; title: string }) {
           <a href={src} target="_blank" rel="noreferrer">Open sheet ↗</a>
         </span>
       </div>
-      <iframe src={src} title={title} className={styles.frame} />
+      <iframe src={src} title={title} name={name} className={styles.frame} />
     </section>
   );
 }

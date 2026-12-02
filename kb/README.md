@@ -15,6 +15,7 @@ their rules, memories and lessons.
    - [rules/bus-sheets.md](rules/bus-sheets.md) — big-city vs regional/small-town bus rules, coverage, hand review
    - [rules/rail-sheets.md](rules/rail-sheets.md) — rail method, game track ends, engineering works, CIS JŘ conventions
    - [rules/pak-objects.md](rules/pak-objects.md) — VZ object naming, stand-ins, fleet desk
+   - [rules/in-game.md](rules/in-game.md) — which lines the owner has built in the save (`pnpm built`); read before changing any sheet
 4. [sources.md](sources.md) — every data feed with its quirks (WAF headers, live APIs without history…).
 5. [lessons.md](lessons.md) — the owner's corrections in order, with quotes. Skim before presenting anything.
 6. [related-projects.md](related-projects.md) — engine fork, pak repo, save game, rename service, other sessions.

@@ -466,3 +466,11 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   Each of those got a type worked out from the register: ICOM has exactly four MHD buses, all Novocitis; every ČSAD ČB bus in the
   register is a Crossway LE LINE in VDV paint; the 181xx numbers follow the bus type. The reason goes on each card, and the choices
   are listed under "To check" where the owner can flip them. A card that says "type not known" is no use for building the line.
+
+## 2 Dec — what is built in the game
+- **2 Dec:** "I'd like to mark which lines I've already rebuilt. So you know if you have to be careful with changes or not." → each
+  sheet page has an "In the game" panel where the owner ticks built lines (signed in; the site commits `data/built.json`), and
+  `pnpm built` shows the same in the terminal. Each mark keeps a hash of the card it was built from, so a rebuilt card shows as
+  "changed since" until the owner marks the change entered. Lines not built on a recorded sheet are free to redesign. A sheet not
+  recorded still counts as all built, and so do the old pre-fork lines in the save: they only count as built once the owner rebuilds
+  and ticks them ([rules/in-game.md](rules/in-game.md)).

@@ -218,6 +218,8 @@ Verify in a real browser (Playwright, `channel='msedge'`) at 1400 px and 390 px.
 - Owner type choices override observations when given (Ostrava bus `config.owner_types`: Urbino 10 on 50 and 40C).
 
 ## Changing a published sheet (the owner has already built it in the game)
+- **Check what is built first**: `pnpm built <sheet>` ([in-game.md](in-game.md)). The rules below apply to built lines and to
+  sheets that are not recorded. Lines the owner has not built may be redesigned freely.
 - **Fewest moves.** Rebase on the published roster and swap only what's wrong (`ostrava/scripts/04b_rebase.py`,
   `praha/scripts/04b_rebase.py`). When needs drop, mark extras "not needed (park it)" rather than reshuffling.
 - **Change sheets** for network changes (Prague, 13 Oct): keep the trams already in the game, move as few as possible, show what changed

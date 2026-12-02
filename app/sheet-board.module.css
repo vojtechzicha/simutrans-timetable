@@ -29,7 +29,7 @@
 .sort select { font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--rule); border-radius: 3px; padding: 4px 6px; }
 
 .head, .row {
-  display: grid; grid-template-columns: minmax(0, 1fr) 190px 110px 150px; gap: 16px; align-items: baseline;
+  display: grid; grid-template-columns: minmax(0, 1fr) 180px 104px 140px 104px; gap: 16px; align-items: baseline;
 }
 .head {
   padding: 14px 10px 6px; font-family: var(--font-display); font-weight: 700; font-size: 13px; text-transform: uppercase;
@@ -57,11 +57,19 @@
 .summary { font-size: 13.5px; color: var(--ink-2); line-height: 1.4; }
 .cell { font-size: 13px; color: var(--ink-2); }
 .cell small { color: var(--muted); }
+.game { display: flex; flex-direction: column; gap: 3px; }
+.meter { display: block; height: 4px; width: 72px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--ok); }
+.gameMuted { color: var(--muted); }
+.gameUnknown { color: var(--muted); font-style: italic; }
+.gameWarn { color: var(--warn) !important; font-weight: 600; }
+.chip.on[data-game="in"] { background: var(--ok); border-color: var(--ok); }
+.chip.on[data-game="changed"] { background: var(--warn); border-color: var(--warn); }
 .empty { padding: 40px 10px; color: var(--muted); }
 
 @media (max-width: 860px) {
   .head { display: none; }
-  .row { grid-template-columns: 1fr 1fr 1fr; gap: 6px 12px; }
+  .row { grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px 12px; }
   .main { grid-column: 1 / -1; }
   .cell::before { content: attr(data-label); display: block; font-family: var(--font-display); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
   .controls { top: 56px; }
