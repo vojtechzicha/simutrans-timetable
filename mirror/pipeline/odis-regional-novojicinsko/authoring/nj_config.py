@@ -32,7 +32,7 @@ A['mhd-studenka'].update(operator='Transdev Morava', note='Town bus in the town 
 ODIS, NJ, ST = 'VZ-ODIS-', 'VZ-MHDNovyJicin-', 'VZ-MHDStudenka-'
 def o(pre, core, liv): return f'{pre}{core}-{liv}-{core}'
 c['pak'] = dict(
-    repo='C:/Users/vojte/Developer/simutrans-custom-czech-pak128', package='VZ-ODIS-bus',
+    repo='~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128', package='VZ-ODIS-bus',
     packages=['VZ-ODIS-bus', 'VZ-MHDNovyJicin-bus', 'VZ-MHDStudenka-bus'],
     why="VZ-ODIS-bus holds the ODIS regional fleet; Transdev Morava's white with the red Transdev logo is transdev, Z-Group's white with the kraj logo bila, BORS Břeclav's yellow-blue borszlutomodra. The Nový Jičín and Studénka town buses take their town packages. Objects confirmed by the pak fleet desk on 21 Oct 2026; the Z-Group-livery Crossway LE Line (21 Oct) and ARRIVA's red-black SOR BN 10,5 no. 7577 (22 Oct; its layout is unverified, as no photo after the 2025 repaint exists) were drawn for this sheet.",
     types={}, paints=[], special={},

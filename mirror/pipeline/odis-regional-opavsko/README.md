@@ -19,10 +19,10 @@ This folder holds only the sheet's config, data and authoring scripts. The pipel
   on 292 Strahovice, 24-1116 out), plus 246's way back listed through Dolní Životice and the shared 05 stop-list fix for legs
   read at a knot (stops and "Passes" text only). `authoring/` builds v9; `keep_roster` = `data/published/roster_v8.json`,
   and v9's own roster is `data/published/roster_v9.json`.
-- **Held, not published:** the check of the rest of the sheet (below; the regional A/B/C question, built as option B): 72
-  Simutrans lines (285 Dobroslavice folded into 285), 133 buses, 7 more than 126. Its authoring (with the 292 split) is in
-  `held/option-B-2026-10-25/` (`opa_spec.py`, `opa_notes.py`, `opa_config.py`, `config.json`): copy those three .py files
-  into `authoring/` (and `opa_config.py`'s keep_roster to roster_v9.json) to rebuild it once the owner answers.
+- **Published v10 (2 Dec 2026) = the held option B** (owner, 2 Dec: "Publish all five", with the other ODIS sheets' 25 Oct checks
+  and the plain wording): 73 Simutrans lines (285 Dobroslavice folded into 285), 133 buses (115 seen, 18 designed), 7 more than
+  v9. `authoring/` now holds option B (copied from `held/option-B-2026-10-25/`), with `keep_roster` = `data/published/roster_v9.json`;
+  the v9 authoring is in the repo history (mirror). The pak path is the Mac checkout (`~/Developer/github-vojtechzicha/…`).
 - Not modelled (`config.unmodelled`): 214, 256, 275 (sparse / shift, stops on other lines), 283 (two trips), 228 and 229 (night lines).
 - Lines shared with other sheets (the sheet with most trips models them): 615, 620, 691, 692, 693 are on the Novojičínsko/Bílovecko sheet; this sheet models 260 and 920 (also Bruntálsko/Rýmařovsko licences), 261, 263, 270, 285, 678 (also Novojičínsko/Bílovecko licences) and 555 (904555; the HKO sheet lists it).
 

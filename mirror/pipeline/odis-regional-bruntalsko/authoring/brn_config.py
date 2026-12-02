@@ -29,7 +29,7 @@ A['mhd-bruntal'].update(note='On the vehicle day the two Bruntál town loops wer
 ODIS, KR = 'VZ-ODIS-', 'VZ-MHDKrnov-'
 def o(pre, core, liv): return f'{pre}{core}-{liv}-{core}'
 c['pak'] = dict(
-    repo='C:/Users/vojte/Developer/simutrans-custom-czech-pak128', package='VZ-ODIS-bus',
+    repo='~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128', package='VZ-ODIS-bus',
     packages=['VZ-ODIS-bus', 'VZ-MHDKrnov-bus'],
     why="Regional buses take VZ-ODIS-bus; Transdev Morava's white with the red Transdev logo and the kraj logo is the transdev livery. Krnov's town buses take the town package VZ-MHDKrnov-bus (krnovbila). A regional bus lent to a town line keeps its VZ-ODIS-bus object. The pak fleet desk confirmed every object on 21 Oct 2026 (transdev is Transdev Morava's white with the red Transdev figure and the kraj ring; krnovbila is the Krnov white with blue-yellow chevrons); nothing new is needed.",
     types={}, paints=[], special={},

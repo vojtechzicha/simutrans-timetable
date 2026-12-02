@@ -1733,7 +1733,7 @@
    ],
    "region": "ODIS regional",
    "kind": "fleet",
-   "summary": "Regional lines of the Havířov, Karviná and Orlová area; 67 buses. Build it before the other ODIS sheets: they leave its buses out.",
+   "summary": "Regional lines of the Havířov, Karviná and Orlová area; 63 buses. Build it before the other ODIS sheets: they leave its buses out.",
    "pipeline": "pipeline/odis-regional-hko",
    "build": "python scripts/run.py (run with -X utf8)",
    "fetch": "No own download: needs the havirov-karvina-orlova poller (13:00–19:30, whole region) and its JDF; 01_live.py compacts the poll into data/raw/<date>/live_compact.json",
@@ -1789,6 +1789,13 @@
    "refreshTriggers": [
     "Vehicles come from a live feed with no history: a refresh needs a new poll on a weekday peak",
     "582 diversion ends 30 Nov 2026"
+   ],
+   "publishes": [
+    {
+     "at": "2026-12-02T21:00:00+01:00",
+     "version": 4,
+     "note": "The 25 Oct line-by-line check: 20 lines retimed onto real departures, 63 buses (was 67); plain wording; pak read again (Mac)."
+    }
    ]
   },
   {
@@ -1800,7 +1807,7 @@
    ],
    "region": "ODIS regional",
    "kind": "fleet",
-   "summary": "Českotěšínsko, Frýdecko-Místecko, Frýdlantsko, Jablunkovsko–Třinecko + MHD Český Těšín, Frýdek-Místek, Třinec; 142 buses.",
+   "summary": "Českotěšínsko, Frýdecko-Místecko, Frýdlantsko, Jablunkovsko–Třinecko + MHD Český Těšín, Frýdek-Místek, Třinec; 150 buses.",
    "pipeline": "pipeline/odis-regional-tfj",
    "build": "From ../odis-regional-hko/scripts: python -X utf8 run.py --base odis-regional-tfj",
    "fetch": "No own download of JDF/live (havirov-karvina-orlova poller and JDF); 01b_plates.py looks up ARRIVA plates into data/raw/2026-10-20/plates.json (--refresh)",
@@ -1862,6 +1869,13 @@
    "refreshTriggers": [
     "Vehicles come from a live feed with no history: a refresh needs a new poll on a weekday peak",
     "731 Stonava diversion ends 30 Nov 2026"
+   ],
+   "publishes": [
+    {
+     "at": "2026-12-02T21:00:00+01:00",
+     "version": 6,
+     "note": "Plain wording; pak read again (Mac). Lines and values unchanged."
+    }
    ]
   },
   {
@@ -1874,7 +1888,7 @@
    ],
    "region": "ODIS regional",
    "kind": "fleet",
-   "summary": "Regional 902/903/904 + MHD Opava buses and trolleybuses (201–204, 204 off-wire with battery/diesel cars only).",
+   "summary": "Regional 902/903/904 + MHD Opava buses and trolleybuses (201–204, 204 off-wire with battery/diesel cars only); 133 buses.",
    "pipeline": "pipeline/odis-regional-opavsko",
    "build": "From ../odis-regional-hko/scripts: python -X utf8 run.py --base odis-regional-opavsko (then python -X utf8 06_render.py --base odis-regional-opavsko)",
    "fetch": "01c_fleet.py (registers, carriers 240, 28, 338, 7546); 01b_plates.py then authoring/fix_plates.py; Overpass files fetched by hand into data/raw/osm/<date>/ (--osm <date>); JDF/live from havirov-karvina-orlova",
@@ -1969,6 +1983,11 @@
      "at": "2026-10-25T16:30:00.000Z",
      "version": 9,
      "note": "292 split by destination: 292 (Chuchelná) and 292 Strahovice, each every 160 (owner)"
+    },
+    {
+     "at": "2026-12-02T21:00:00+01:00",
+     "version": 10,
+     "note": "The held 25 Oct check, option B (owner: \"Publish all five\"): 73 Simutrans lines (285 Dobroslavice folded into 285), 133 buses (was 126), 34 lines retimed; plain wording; pak read again (Mac)."
     }
    ]
   },
@@ -2037,6 +2056,13 @@
    "refreshTriggers": [
     "Vehicles come from a live feed with no history: a refresh needs a new poll on a weekday peak",
     "Diversions to 12 Dec 2026 are modelled as run"
+   ],
+   "publishes": [
+    {
+     "at": "2026-12-02T21:00:00+01:00",
+     "version": 6,
+     "note": "The 25 Oct line-by-line check: 47 lines retimed onto real departures, 108 buses as before; plain wording; pak read again (Mac)."
+    }
    ]
   },
   {
@@ -2104,6 +2130,13 @@
    ],
    "refreshTriggers": [
     "Vehicles come from a live feed with no history: a refresh needs a new poll on a weekday peak"
+   ],
+   "publishes": [
+    {
+     "at": "2026-12-02T21:00:00+01:00",
+     "version": 3,
+     "note": "The 25 Oct line-by-line check: 24 lines retimed onto real departures, 63 buses as before; plain wording; pak read again (Mac)."
+    }
    ]
   },
   {

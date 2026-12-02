@@ -25,7 +25,7 @@ A['mhd-fm'].update(note='Town buses take the town pak VZ-MHDFrydekMistek-bus; re
 ODIS, TR, CT, FM = 'VZ-ODIS-', 'VZ-MHDTrinec-', 'VZ-MHDCeskyTesin-', 'VZ-MHDFrydekMistek-'
 def o(pre, core, liv): return f'{pre}{core}-{liv}-{core}'
 c['pak'] = dict(
-    repo='C:/Users/vojte/Developer/simutrans-custom-czech-pak128', package='VZ-ODIS-bus',
+    repo='~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128', package='VZ-ODIS-bus',
     packages=['VZ-ODIS-bus', 'VZ-MHDTrinec-bus', 'VZ-MHDCeskyTesin-bus', 'VZ-MHDFrydekMistek-bus'],
     why="Pak session f3, 20 Oct 2026: regional buses take VZ-ODIS-bus; the town buses of Třinec, Český Těšín and Frýdek-Místek take their town packages. A regional bus (kraj logo) lent to a town line keeps its VZ-ODIS-bus object. Transdev Slezsko's 3ČSAD white-green (with or without the kraj logo) is 3csadbilozelena, the red-black ODIS scheme odiscervenocerna.",
     types={}, paints=[], special={},

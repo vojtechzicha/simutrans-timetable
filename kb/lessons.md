@@ -482,3 +482,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   of one or two sentences, how to type the values, legends, To check, Not modelled, change lists; the rest goes to the README and
   the KB. Changed in the render scripts and configs, re-rendered from stored data and gated with `tools/wording-gate.mjs`
   (cards, tables and headings unchanged). The site's sheet panel shows dates, what is built and source links only.
+- **2 Dec:** the five ODIS sheets had the 25 Oct line-by-line check (and Opavsko's held option B) waiting since 25 Oct; asked,
+  the owner chose "Publish all five" after a per-sheet summary (buses, Simutrans lines, retimed lines). A sheet's re-render that
+  differs from the published file is a content change: summarise it per sheet and ask before publishing, even with nothing built.
+  "windows pc will never come back, finish it": pak paths were repointed to the Mac checkout (`kb/related-projects.md`).
