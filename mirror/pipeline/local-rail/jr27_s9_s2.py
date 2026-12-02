@@ -30,37 +30,6 @@ TP = 'timing point, waits for its real minute'
 A_S9 = 'S9 Milovice – Praha – Benešov u Prahy / Strančice'
 A_S2 = 'S2 Praha – Lysá nad Labem – Nymburk / Kolín'
 A_R49 = 'R49 Praha – Tábor'
-
-# R49 Tábor 3:1 (owner, 2 Dec 2026): with three Tábor trains each way in 4 h, an R49 going out meets one coming back on
-# the single track Heřmaničky – Ješetice, which the real trains never do (check_track.py). The train going out waits
-# at Heřmaničky for it (in :27, out :29 instead of :27); every later time is 2 min later (Tábor :52). Copy '2483 R49'.
-_load = base.load
-HOLD = 2
-
-
-def load():
-    by_num, wd = _load()
-    r = by_num['2483']
-
-    def later(seq, after):
-        out, on = [], False
-        for x in seq:
-            x = dict(x)
-            if on:
-                for k in ('arr', 'dep'):
-                    if x.get(k) is not None:
-                        x[k] = x[k] + HOLD
-            if x['name'] == after:
-                if x.get('dep') is not None:
-                    x['dep'] = x['dep'] + HOLD
-                on = True
-            out.append(x)
-        return out
-    by_num['2483 R49'] = dict(r, stops=later(r['stops'], 'Heřmaničky'), raw=later(r['raw'], 'Heřmaničky'))
-    return by_num, wd
-
-
-base.load = load
 A_LOC = 'Local trains around Benešov'
 
 # not Praha-Vysočany (IC 560 follows 3½ min behind) nor Praha-Vršovice (long-distance trains 3 min behind) going out
@@ -124,13 +93,11 @@ LINES = [
         # Tábor. R49 Tábor takes three slots in four hours (Also at), R49 Olbramovice the fourth.
         'id': 'r49', 'name': 'R49 Tábor', 'area': A_R49, 'svc': '1149', 'every': 240, 'step': 60, 'also': [60, 120], 'cat': 'Sp',
         'inv_svcs': {'1149'},
-        'rep_out': '2483 R49', 'rep_in': '2478',
+        'rep_out': '2483', 'rep_in': '2478',
         'extra_real': {'out': ['2475'], 'in': ['2470', '2472']},
-        'wait_points': {('out', PH): IMP, ('out', 'Benešov u Prahy'): IMP, ('in', 'Benešov u Prahy'): IMP,
-                        ('out', 'Heřmaničky'): 'crossing with R49 Tábor coming back (single track)'},
+        'wait_points': {('out', PH): IMP, ('out', 'Benešov u Prahy'): IMP, ('in', 'Benešov u Prahy'): IMP},
         'notes': [
             'Three trains in every 4 h from Praha-Holešovice (via Praha hl. n.) to Tábor, as the real 16:01, 17:01 and 18:01; R49 Olbramovice takes the fourth hour (the real 15:01), so Praha – Benešov – Olbramovice has an R49 every hour.',
-            'Single track beyond Votice: going out the train waits 2 min at Heřmaničky (in :27, out :29) for the R49 coming back, so it reaches Tábor at :52 (real :50).',
             'Back from Tábor at :05 via Praha-Malešice and Praha-Libeň to Praha-Holešovice (:36), not via Praha hl. n., as the real afternoon trains run.',
             'Vehicles: a ČD 362 with four or five coaches.',
         ],

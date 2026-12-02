@@ -533,3 +533,6 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   Budišov trains really end at Vítkov, so no Budišov line and no invented shuttle. S54: "2 hour Smíchov → Hostivice, 4 hour
   Smíchov → Středokluky and 4 hour Smíchov → Noutonice". Don't turn one correction into a sweeping rule; check each line against
   its real trains.
+- **2 Dec (R49 3:1):** I held R49 2 min at Heřmaničky on a `check_track.py` flag; the owner: "R49 no single track and heřmaničky
+  is not a station". The checker only infers single track from real trains never meeting there; check the line (or ask)
+  before changing real minutes on its word.

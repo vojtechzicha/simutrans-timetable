@@ -53,6 +53,9 @@ both in full (S6 until 19 Oct).
 - **Track ends:** Rokycany, Blatná, Čimelice (west), Veselí nad Lužnicí (Praha – Tábor line), Blatno u Jesenice, Most (U12),
   Ústí nad Labem on the S4 corridor. The save export of 2 Dec 2026 has stations but no track graph: the ODIS sheet and U1 cut at
   the last station the save has, and list the ends for the owner to confirm. Lovosice branches not built; Mšeno built but no workday trains. Treat these as hard ends.
+- **Praha – Benešov – Tábor is double track** (owner, 2 Dec 2026); Heřmaničky is a halt, not a station, so nothing can be
+  timed to wait there. `check_track.py` infers single track wherever real trains never meet on open line: on a line the owner
+  says is double track, its open-line flags are false; ask before acting on a flag on an unknown line.
 - East sector was built by hand by the owner: check the save's line list before adding lines (S4 sheet adds only missing lines).
   Ask the fleet desk / engine session for a headless export when the game is closed.
 - Placeholder lines without vehicles exist in the save (Ex6/1–4, Os123 [U13]).
