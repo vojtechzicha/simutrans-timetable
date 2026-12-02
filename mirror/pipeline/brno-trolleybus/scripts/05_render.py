@@ -50,7 +50,7 @@ w(re.sub(r'<title>.*?</title>', f"<title>{E(S['title'])}</title>", style))
 w(open(os.path.join(ASSETS, 'extra.css.html'), encoding='utf-8').read())
 nav = [('network', 'Network at 16:00'), ('battery', 'Battery sections'), ('schedule', 'Simutrans schedule'),
        ('lines', 'Trolleybuses by line'), ('pak', 'Pak128 objects'), ('depots', 'Depots'), ('termini', 'Termini at 16:00'),
-       ('excluded', 'Not counted'), ('method', 'Method')]
+       ('excluded', 'Not counted')]
 w(f'''<header class="top"><div class="intro"><div class="eyebrow">{E(X['eyebrow'])}</div>
 <h1>{E(S['title'])}</h1>
 <p class="lede">{E(X['lede'])}</p></div>
@@ -66,7 +66,7 @@ w('<div class="controls"><nav class="nav lines" aria-label="Lines"><span class="
   + '<input type="search" id="q" placeholder="Find vehicle, e.g. 3618" aria-label="Find vehicle number" inputmode="numeric"><span id="hits" aria-live="polite"></span></div>')
 
 # ---- network ------------------------------------------------------------------------------------------
-w('<h2 id="network">Network at 16:00</h2><p class="sub">The trolleybus timetable in force from Tue 29 Sep 2026 (IDS JMK GTFS, the same on 25 Sep and 2 Oct). Departures are the trips starting from each terminus between 16:00 and 16:59. Headway is the median gap between 15:00 and 18:00, and runtime is the average scheduled time from first to last stop. Depot runs and patterns with fewer than 3 trips in 15:00–18:00 are left out. 26 is worked by 25 kurzy, and 35 and 38 by 39 kurzy, so those lines show their vehicles under the Simutrans pool.</p>')
+w('<h2 id="network">Network at 16:00</h2><p class="sub">The trolleybus timetable from Tue 29 Sep 2026. Leaves at: departures 16:00–16:59. Every: the usual gap 15:00–18:00. Runtime: first to last stop. Patterns with fewer than 3 trips in 15:00–18:00 are left out. 26 is worked by 25 kurzy, and 35 and 38 by 39 kurzy, so their vehicles are under the Simutrans pool.</p>')
 w('<div class="scroll"><table><tr><th>Line</th><th>From</th><th>To</th><th>Every</th><th>Leaves at (16:xx)</th><th>Runtime</th><th>Battery</th><th>Simutrans line</th></tr>')
 for l in S['line_order']:
     t = [x for x in NET[l] if x['n3h'] >= 3]
@@ -82,7 +82,7 @@ for l in S['line_order']:
 w('</table></div>')
 
 # ---- battery ------------------------------------------------------------------------------------------
-w('<h2 id="battery">Battery sections</h2><p class="sub">Stretches run off the wire, on the traction battery. In the pak, every trolleybus object is a road vehicle with electric traction, so the game needs no wire and the sections are information only. Battery-capable types in this peak: ' + ', '.join(E(t) for t in sorted(BATT)) + ' (marked <span class="batmark" style="margin:0">battery</span> in the vehicle lists).</p><div class="batgrid">')
+w('<h2 id="battery">Battery sections</h2><p class="sub">Stretches run on the traction battery, off the wire. Every trolleybus object in the pak is an electric road vehicle, so the game needs no wire and these sections are information only. Battery-capable types in this peak: ' + ', '.join(E(t) for t in sorted(BATT)) + ' (marked <span class="batmark" style="margin:0">battery</span> in the vehicle lists).</p><div class="batgrid">')
 for l, b in S['battery'].items():
     tys = collections.Counter(u['type'] for s in sl_of[l] for u in LINES[s])
     w(f'<article class="batcard"><h3><span class="badge">{l}</span><small class="muted">Simutrans {E(", ".join(sl_of[l]))}</small></h3><div class="sec">{E(b["section"])}</div><p>{E(b["detail"])}</p>'
@@ -90,7 +90,7 @@ for l, b in S['battery'].items():
 w(f'</div><p class="sub">{E(S["no_battery_note"])}</p>')
 
 # ---- Simutrans schedule ---------------------------------------------------------------------------------
-w('<h2 id="schedule">Simutrans schedule</h2><p class="sub">Values to type into the fork’s Scheduling tab, on the stop entries listed for each Simutrans line. Units are calendar minutes; the offset counts from 01:00, as the fork does: minutes after 01:00 modulo the interval (the same as after midnight for every interval that divides 60). Leave up to stays automatic (half the gap). <b>Every terminus here is a turning loop or a turn around a block, so every departure is set 1 min before the timetable departure, letting the trolleybus clear the loop on time.</b> Offset and each Also at value are the real minute − 1 (mod the interval; the interval is unchanged), with the real minutes shown underneath. This follows the Brno and Prague tram sheets and the Prague trolleybus sheet: a block turn counts as a loop. Put the timetable on the entry the trolleybus leaves from. Branches are separate lines, because Also at cannot change the route. The two DPMB pools (25 + 26, and 35 + 38 + 39) are one Simutrans line each, running the whole circuit, with some stops entered twice. Each Simutrans line is fitted at one rate: every entry sends the same number of vehicles an hour, or they would pile up at one end. Depot runs are not modelled.</p>')
+w('<h2 id="schedule">Simutrans schedule</h2><p class="sub">Type these into the fork’s Scheduling tab, on the stop entries listed for each Simutrans line (the entry the trolleybus leaves from). <b>Every terminus here is a loop or a turn around a block, so each value is the real minute − 1 (mod the interval), letting the trolleybus clear the loop on time.</b> The real minute is under each value. Offsets count from 01:00. Leave up to stays automatic. Branches are separate lines. The two DPMB pools (25 + 26, and 35 + 38 + 39) are one Simutrans line each, running the whole circuit, with some stops entered twice. Each Simutrans line runs at one rate, so vehicles don’t pile up at one end. Depot runs are not modelled.</p>')
 w('<div class="scroll"><table class="sched"><tr><th>Line</th><th>Stop entry</th><th>Departure every</th><th>Offset</th><th>Also at</th><th>Terminus</th><th>Leave up to</th><th>Per hour</th><th>Matches real timetable</th><th>Vehicles</th></tr>')
 for s in SCHED:
     n = len(s['rows']); ne = s['need']
@@ -116,10 +116,10 @@ for s in SCHED:
         w('</tr>')
     if s['note']: w(f'<tr><td></td><td colspan="9" class="note">{E(s["note"])}</td></tr>')
 w('</table></div>')
-w('<p class="sub" style="margin-top:12px">Surplus vehicles are marked <span class="chip spare">not needed</span> (dimmed at the bottom of each card): where more were logged than the line needs, exactly the need stays counted, chosen so that every vehicle type of the line stays represented, and afternoon-only kurzy (then the highest kurz numbers) are dropped first. Not-needed vehicles are left out of every count, the depots and the pak totals (user rule, 29 Sep). Vehicles by timetable cycle: follow a vehicle leaving the first entry around 16:00 through every leg of its line, taking at each terminus the first departure at least 3 min after arriving, or less where the timetable itself turns faster (at Černého, Barvičova, Preslova and Pálavské náměstí the arrival and the next departure fall in the same minute). The empty run from Kamenný vrch to Nemocnice Bohunice is taken as 5 min. The 25 + 26 circuit lasts over six hours, longer than the peak, so it is followed on the peak pattern repeated every 20 min. Where more vehicles were out than the need, the surplus is marked not needed (above).</p>')
+w('<p class="sub" style="margin-top:12px"><span class="chip spare">not needed</span>: vehicles beyond the line’s need, dimmed at the bottom of its card and left out of all counts. Need: a vehicle followed round its line from 16:00 with at least 3 min at each terminus (less where the timetable turns faster).</p>')
 
 # ---- vehicles by line ---------------------------------------------------------------------------------------
-w(f'<h2 id="lines">Trolleybuses by line</h2><p class="sub">One row per kurz out between about 15:00 and 17:00 on {E(nice(S["vehicles_date"]))}, grouped by Simutrans line. Each vehicle shows its number and depot (<span class="dot kom"></span>Komín, <span class="dot hus"></span>Husovice, <span class="dot sla"></span>Slatina), its full type and length, and the pak128 core. Kurz numbers are DPMB’s, per record line: 25 for the 25 + 26 pool, 39 for the 35 + 38 + 39 pool. Buses that worked a trolleybus kurz are listed with a <span class="chip bus">bus</span> mark and are not counted as trolleybuses.</p><div class="grid">')
+w(f'<h2 id="lines">Trolleybuses by line</h2><p class="sub">One row per kurz out about 15:00–17:00 on {E(nice(S["vehicles_date"]))}, grouped by Simutrans line. Each vehicle: number and depot (<span class="dot kom"></span>Komín, <span class="dot hus"></span>Husovice, <span class="dot sla"></span>Slatina), type and length, pak128 core. Kurz numbers are per record line: 25 for the 25 + 26 pool, 39 for the 35 + 38 + 39 pool. <span class="chip bus">bus</span>: a bus that worked a trolleybus kurz, not counted as a trolleybus.</p><div class="grid">')
 for s in SCHED:
     o = sorted(LINES[s['id']], key=lambda u: (bool(u.get('spare')), u['kurz'])); sl = SL[s['id']]
     oc = [u for u in o if not u.get('spare')]
@@ -142,7 +142,7 @@ for s in SCHED:
 w('</div>')
 
 # ---- pak -------------------------------------------------------------------------------------------------
-w(f'<h2 id="pak">Pak128 objects</h2><p class="sub">Each type in the peak, mapped to the objects of the custom Czech pak128: VZ-DPBrno-trolleybus.pak for trolleybuses, VZ-DPBrno-bus.pak for the two buses. The lists above show only the pak core, the last part of the object name; full names follow VZ-DPBrno-&lt;type&gt;-&lt;livery&gt;-&lt;core&gt;. An articulated trolleybus is two objects that the depot builds as one vehicle (front, then -B); the lists show the first core only. Length is in car units per vehicle (16 = one tile). The pak has one livery per type (DPMB white-red, dpmbbilocervena), so the real livery never changes the object. {E(PAK["_source"])}</p>')
+w('<h2 id="pak">Pak128 objects</h2><p class="sub">The pak128 objects for each type: VZ-DPBrno-trolleybus.pak for trolleybuses, VZ-DPBrno-bus.pak for the two buses. The cards show only the core, the last part of the name; full names are VZ-DPBrno-&lt;type&gt;-&lt;livery&gt;-&lt;core&gt;. An articulated trolleybus is two objects built as one vehicle (front, then -B); the cards show the first core. Length: car units per vehicle (16 = one tile). One livery per type, whatever the real livery.</p>')
 w('<div class="scroll"><table><tr><th>Type</th><th>Length</th><th>Pak core</th><th>Vehicles in the peak</th><th>Real liveries (vehicles)</th><th>Pak128 objects, in order</th><th>Car units</th><th>Status</th></tr>')
 for t in sorted({u['type'] for u in units}, key=lambda t: (t not in LEN or LEN[t], t)):
     pk = PAK.get(t); us = [u for u in units if u['type'] == t]
@@ -156,7 +156,7 @@ w('</table></div>')
 
 # ---- depots ------------------------------------------------------------------------------------------------
 sla_lines = sorted({SL[s['id']]['records'] for s in SCHED for u in LINES[s['id']] if u['depot'] == 'Slatina' and not u['bus']}, key=int)
-w('<h2 id="depots">Depots</h2><p class="sub">By the BMHD fleet register (evidence DPMB), read on ' + E(nice(S['register_date'])) + '. Komín and Husovice are trolleybus depots. Slatina is a bus garage that also keeps Škoda 32 Tr trolleybuses; on Friday they worked kurzy of ' + ', '.join(sla_lines) + '. DPMB’s trolleybus kurz numbers do not encode the depot the way odd and even tram kurzy do, so the register is the only view. Both buses came from Slatina.</p><div class="depots">')
+w('<h2 id="depots">Depots</h2><p class="sub">By the depot each vehicle is registered to. Komín and Husovice are trolleybus depots. Slatina is a bus garage that also keeps Škoda 32 Tr trolleybuses; on Friday they worked kurzy of ' + ', '.join(sla_lines) + '. Both buses came from Slatina.</p><div class="depots">')
 for dep in S['depots']:
     rows = collections.defaultdict(list)
     for s in SCHED:
@@ -176,7 +176,7 @@ for dep in S['depots']:
 w('</div>')
 
 # ---- termini -------------------------------------------------------------------------------------------------
-w('<h2 id="termini">Termini at 16:00</h2><p class="sub">Every terminus served between 16:00 and 16:59, with its layout as far as the sources show it (Wikipedia, the BMHD wire map, bmhd.cz articles; “inferred” where the sources are indirect). Busiest first.</p>')
+w('<h2 id="termini">Termini at 16:00</h2><p class="sub">Every terminus served 16:00–16:59, busiest first, with its layout (“inferred” where the sources are indirect).</p>')
 dep16 = collections.defaultdict(list)
 for l in S['line_order']:
     for x in NET[l]:
@@ -196,18 +196,7 @@ for x in FL['excluded']:
     w(f'<tr><td class="n">{x["line"]}/{x["kurz"]}</td><td>{cell(u)}</td><td class="note">{E(x["why"])}</td></tr>')
 w('</table></div>')
 
-# ---- method ------------------------------------------------------------------------------------------------------
-vd = S['vehicles_date']
-w(f'''<h2 id="method">Method and sources</h2><div class="notes">
-<p><b>Which day.</b> The network is the timetable in force from Tue 29 Sep 2026. Vehicles are from Fri 25 Sep, the last weekday before it (28 Sep was a public holiday), as on the Brno tram sheet. The timetable did not change between the two days.</p>
-<p><b>Vehicles.</b> BMHD.cz vypravenost for {E(nice(vd))}, one page per line (<a href="https://www.bmhd.cz/vypravenost/vypravenost.php?datum={vd}&amp;linka=25">line 25</a>). <i>Ráno</i>, <i>ranní kurz</i> and <i>pouze ranní služba</i> mark morning-only duties. <i>Odpoledne</i> and <i>odpolední kurz</i> mark the afternoon car, and <i>ráno i odpoledne</i> a split duty. The row class tells a trolleybus from a bus. Thu 24 and Tue 29 Sep have the same number of records per line, so the gaps in kurz numbering are DPMB’s, not missing records.</p>
-<p><b>Pools and splits.</b> 26 has no records of its own on weekdays: 25 kurzy work it. Likewise 35 and 38 are worked by 39 kurzy (bmhd.cz “Kurzy a nasazení”; jrbrno.cz combined 25 + 26 timetable). Lines 30 and 37 have two branches each, and which kurz ran which branch is not recorded, so the split is a stated choice sized by the timetable cycle.</p>
-<p><b>Types and depots.</b> BMHD fleet register (evidence DPMB), exact type, depot and livery as read on {E(nice(S["register_date"]))}. Lengths: 12 m for Škoda 26 Tr, 32 Tr and SOR TNS 12; 18 m for the articulated Škoda 27 Tr and 31 Tr.</p>
-<p><b>Timetable.</b> IDS JMK GTFS (kordis-jmk.cz/gtfs/gtfs.zip, exported 25 Sep, stored {E(nice(S["gtfs_date"]))}), trolleybus routes (route_type 800), service day {E(nice(S["service_date"]))}. The feed has no vehicle blocks, so the 25 + 26 and 35 + 38 + 39 circuits come from matching arrivals and departures at each terminus. Line 33 sends 9 an hour out and brings 6 back, and the feed has no trip for the other 3.</p>
-<p><b>Simutrans schedule.</b> Fitted to the afternoon peak in whole calendar minutes with the fork’s Departure every / Offset / Also at fields, using the shared rule in pipeline/README.md (core 15:30–16:30, longest exact run, simplest pattern), at one rate per Simutrans line. Every terminus is treated as a loop (−1 min), block turns included.</p>
-<p><b>Battery sections.</b> dpmb.cz (21, since 18 May 2026) and Wikipedia’s list of Brno trolleybus lines (30, since 27 Apr 2024). The rest of the network is under wire.</p>
-<p><b>Rebuild.</b> This sheet is generated by pipeline/brno-trolleybus (state “{E(S["name"])}”), which imports the tram pipeline’s helpers from pipeline/brno; see pipeline/brno-trolleybus/README.md.</p>
-</div>''')
+# No method section on the page: how the sheet is made is in README.md (kb/rules/sheet-wording.md).
 w('''<script>
 (function(){
   var c=document.querySelector('.controls'); function h(){document.documentElement.style.setProperty('--stick',(c.offsetHeight+8)+'px')} h(); addEventListener('resize',h);

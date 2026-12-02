@@ -67,7 +67,7 @@ Python 3, standard library only.
    - `register_date`;
    - `vehicles_date` to the latest complete Friday in `data/derived/day_counts.json`. Fetch its lists with `python 01_fetch.py --vehicles <date>`.
 3. Run `python 03_timetable.py --state <new>` and check the printed schedule. If a line's peak pattern moved, adjust `fit.core`. Check line 4's branch structure too.
-4. Run `python run.py --state <new>`. Update `texts` (dates in the eyebrow, lede and method) and the swap notes in `fleet.note_extra`.
+4. Run `python run.py --state <new>`. Update `texts` (dates in the eyebrow, lede and method) and the swap notes in `fleet.note_extra`. `texts.method` is the record of sources and method and is not shown on the sheet; the page texts stay short (see the KB rule `kb/rules/sheet-wording.md` in the simutrans-timetable repo).
 5. If the pak changed, update `pak` from the pak128 session.
 6. Re-publish to the artifact URL above.
 

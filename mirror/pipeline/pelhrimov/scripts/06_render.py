@@ -247,8 +247,7 @@ for a in AREAS:
     areanav.append(f'<a href="#a-{a["id"]}">{E(a["name"])} <b>{need}</b></a>')
     nav += [f'<a class="badge sm" href="#l-{L}">{L}</a>' for L in mod]
     areas_html += (f'<h2 class="town" id="a-{a["id"]}">{E(a["name"])}</h2><p class="townsub">{E(a.get("licences", "Licences " + a["prefix"] + "xxx"))}, {E(a.get("operator", "Transdev Slezsko"))} {E(a["depot"])}{(" (fleet numbers " + ", ".join(p + "-" for p in a["fleet"]) + ")") if a["fleet"] else ""}. '
-                   f'{len(mod)} lines on this sheet as {nsim} Simutrans lines, {need} buses: {seen} seen on the VDV live map, {des} designed. '
-                   f'At 16:00 {E(a.get("operator_short") or a.get("operator", "Transdev Slezsko").split()[0])} had {on_road(mod)} {"trolleybuses" if a.get("traction") == "T" else "buses"} on the road on these lines: the real buses swap lines at the terminals, while each Simutrans line here has its own (pooling would be the owner’s choice).'
+                   f'{len(mod)} lines as {nsim} Simutrans lines, {need} buses.'
                    + (' 553 is here with its Orlovsko licence; its Karvinsko licence (873553) is the same line.' if a['id'] == 'orlovsko' else '')
                    + (' 553 (licence 873553) is with Orlovsko.' if a['id'] == 'karvinsko' else '') + (' ' + E(a['note']) if a.get('note') else '') + '</p>')
     areas_html += '<div class="grid">' + ''.join(card(L) for L in mod) + '</div>'
@@ -313,9 +312,8 @@ type_rows = ''.join(f'<tr><td>{E(t)}</td><td class="n">{E(l)}</td>' + ''.join(f'
                     for (t, l), cnt in sorted(tys.items(), key=lambda x: -sum(x[1].values())))
 
 # ---------------------------------------------------------------- coverage
-cov_html = (f'<h2 id="coverage">Coverage</h2><p class="sub">Every stop that this sheet\'s lines serve in 13:00–19:00 on {E(CF["vehicle_day_label_en"])} is on a modelled Simutrans line '
-            f'(owner, 20 Oct 2026: "501 is the only line running to Dětmarovice, how can we not model that?"). {COV["served"]} stops: {COV["here"]} on this sheet\'s Simutrans lines, '
-            f'{len(COV["elsewhere"])} on lines of the other sheets, {len(COV["uncovered"])} uncovered.</p>')
+cov_html = (f'<h2 id="coverage">Coverage</h2><p class="sub">Stops served 13:00–19:00: {COV["served"]}. On this sheet\'s Simutrans lines {COV["here"]}, '
+            f'on other sheets {len(COV["elsewhere"])}, not covered {len(COV["uncovered"])}.</p>')
 if COV['uncovered']:
     cov_html += '<div class="types"><table class="tlist"><tbody>' + ''.join(f'<tr><td>{E(s)}</td><td>{", ".join(v["lines"])}</td><td>{E(v["why"])}</td></tr>' for s, v in COV['uncovered'].items()) + '</tbody></table></div>'
 cov_html += ('<details><summary>Stops covered by the other sheets\' lines</summary><div class="types"><table class="tlist"><thead><tr><th>Stop</th><th>Served here by</th><th>Modelled on</th></tr></thead><tbody>'
@@ -335,12 +333,10 @@ if BS:
     ob = BS['objects']
     station_html = (
         '<h2 id="station">Bus station</h2>'
-        f'<p class="sub">The real Pelhřimov bus station has two long roofed islands (terracotta canopy tops on blue steel) between the ICOM building on the west and Penny on the east, '
-        f'and stands 1–18 ({E(BS["real_stands_source"])}). In the game it is built with <b>stand bays</b>, a fork feature made for it: a bus loads parked in a bay beside its lane, '
-        f'so the buses behind drive past, and pulls out when its way is clear. Two lanes of 7 tiles plus the building, 15 tiles. Needs the fork engine with {E(BS["engine"])} '
-        f'and the pak {E(ob["package"])}. A stand bay takes a bus arriving in its own direction (driving on the right), so each line\'s stand sits on the kerb facing the side it comes '
-        f'from: lines from the south (railway station) on lane A\'s east kerb, lines from the north on lane A\'s west kerb and lane B. The stand numbers are the real ones; where a bay sits '
-        f'follows the approach side, not the real station\'s order.</p>'
+        f'<p class="sub">Built with <b>stand bays</b>: a bus loads in a bay beside its lane and the buses behind drive past. Two lanes of 7 tiles plus the building. '
+        f'Needs the fork engine with {E(BS["engine"])} and the pak {E(ob["package"])}. A stand bay takes a bus arriving in its own direction (driving on the right), so each line\'s stand '
+        f'sits on the kerb facing the side it comes from: lines from the south (railway station) on lane A\'s east kerb, lines from the north on lane A\'s west kerb and lane B. '
+        f'The stand numbers are the real ones; where a bay sits follows the approach side.</p>'
         '<div class="types"><table class="tlist"><thead><tr><th class="n">Tile from the north</th><th>Lane A west kerb (southbound)</th><th>Lane A east kerb (northbound)</th>'
         '<th>Lane B west kerb (southbound, one-way)</th><th>Lane B east kerb</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
         '<p class="sub"><b>Building it.</b> (1) Lane A: 7 × ' + E(ob['lane_a']) + ' on a two-way road running north–south. (2) Lane B, beside it on the east: 7 × ' + E(ob['lane_b'])
@@ -358,7 +354,6 @@ stands_html = ''
 for tb in CF.get('stand_tables', []):
     rows = ''.join(f'<tr><td class="n"><b>{E(st)}</b></td><td>{E(ln)}</td><td>{E(tw)}</td><td class="n">{E(dp)}</td></tr>' for st, ln, tw, dp in tb['rows'])
     stands_html += (f'<h3 id="{E(tb["id"])}">{E(tb["stop"])}: lines by stand</h3>'
-                    f'<p class="sub">The real station, from {E(tb["source"])}.</p>'
                     '<div class="types"><table class="tlist"><thead><tr><th class="n">Stand</th><th>Line</th><th>Towards</th><th class="n">Departures Mon / Sat / Sun</th></tr></thead>'
                     f'<tbody>{rows}</tbody></table></div><p class="sub">{E(tb["note"])}</p>')
 if stands_html:
@@ -371,7 +366,7 @@ page = f'''{style}
   <div style="flex:1;min-width:min(100%,420px)">
     <p class="eyebrow">{E(CF["texts"]["eyebrow"])} · {E(CF["vehicle_day_label_en"])}</p>
     <h1>{E(CF["title"])}</h1>
-    <p class="lede">{E(CF.get("texts", {}).get("lede_who", "The ODIS regional bus lines of three contract areas run by Transdev Slezsko (Havířovsko, Karvinsko, Orlovsko)"))}, set as Simutrans lines with the owner's regional method: each line read over the whole day at its core points, a repeating interval, destination and shift variants on their own longer intervals (at most 480 min), timetables at the terminals worked back from the knots, every afternoon stop on a line, buses sized from the pattern. {E(CF["texts"]["lede_buses"])}</p>
+    <p class="lede">{E(CF["texts"]["lede_who"])}. {E(CF["texts"]["lede_buses"])}</p>
   </div>
   <div class="stats">
     <div class="stat"><b>{tot_need}</b><span>buses needed</span></div>
@@ -383,7 +378,7 @@ page = f'''{style}
 </header>
 <div class="controls">
   <nav class="nav lines" aria-label="Lines"><span class="lab">Lines</span>{"".join(nav)}</nav>
-  <nav class="nav dnav" aria-label="Sections"><span class="lab">Areas</span>{"".join(areanav)}<span class="lab">Depots</span>{"".join(depnav)}<a href="#station">Bus station</a><a href="#stands">Stands</a><a href="#checks">To check</a><a href="#coverage">Coverage</a><a href="#pak">Pak128 objects</a><a href="#method">How this was built</a></nav>
+  <nav class="nav dnav" aria-label="Sections"><span class="lab">Areas</span>{"".join(areanav)}<span class="lab">Depots</span>{"".join(depnav)}<a href="#station">Bus station</a><a href="#stands">Stands</a><a href="#checks">To check</a><a href="#coverage">Coverage</a><a href="#pak">Pak128 objects</a></nav>
   <input type="search" id="q" placeholder="Find vehicle, e.g. {E(CF["texts"]["search_example"])}" aria-label="Find vehicle number"><span id="hits" aria-live="polite"></span>
 </div>
 
@@ -394,17 +389,15 @@ page = f'''{style}
 
 <h2>How to read the line cards</h2>
 {CF["texts"].get("status_html", "")}
-<p class="sub"><b>Typing the timetable.</b> Values go into the Scheduling tab of the terminal entry, with the calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is set as a loop, so each value is (real departure − 61) mod interval; the real clock minute is under every value. A row with Every 0 has no timetable: the bus leaves on arrival.</p>
-<p class="sub"><b>Core points and knots.</b> Each line was read over the whole operating day (5:00–23:00) at its core points: terminals, knots where variants split, shared hubs. A trip counts at the time it passes a core point, wherever it starts. Where a slot is defined at a knot, the terminal departure is the knot time minus the running time, and the knot gets no timetable.</p>
-<p class="sub"><b>Variants.</b> Each destination, path or shift variant is its own Simutrans line on a longer interval (the save game's Ex4). Shift lines repeat every 480 (8 h), the longest interval allowed. Trips more than 3 min off every slot of the line are off the pattern and shown in orange.</p>
-<p class="sub"><b>Buses needed.</b> One bus followed round the line's own slots with the real running times and at least 3 min at each terminal (less where the slots chain closer, as the real timetable turns). Real buses swap lines at {E(CF["texts"]["swap_places"])} all afternoon, so per-line totals are higher than what the operators run; pooling lines would be the owner's choice and is not done.</p>
+<p class="sub"><b>Typing the values.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure − 61 (mod the interval); the real minute is under each value. Every 0: no timetable, the bus leaves on arrival.</p>
+<p class="sub"><b>Reading a card.</b> Each destination or shift variant is its own Simutrans line; shift lines repeat every 480. Orange: a trip more than 3 min off the pattern. Buses swap lines in reality, so the totals here are higher than the operators run.</p>
 
 {station_html}
 
 {stands_html}
 
 <h2 id="checks">To check</h2>
-<p class="sub">First, {(["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] + [str(i) for i in range(13, 100)])[len(CF.get("owner_checks", []))]} choices made here that you may want to flip, each with its alternative. Then the Simutrans lines whose model window has a slot without a real departure, or a real departure more than 3 min off: mostly the real timetable is irregular there, and the card says why.</p>
+<p class="sub">Choices you may want to flip, with the alternative; then rows whose pattern misses a real departure by more than 3 min.</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Simutrans line</th><th>Entry</th><th>Pattern</th><th>In the window</th></tr></thead><tbody>{chk_rows}</tbody></table></div>
 
 {areas_html}
@@ -416,19 +409,13 @@ page = f'''{style}
 <div class="depots">{dep_html}</div>
 
 <h2 id="pak">Pak128 objects</h2>
-<p class="sub">{E(PAK["why"])} Objects are read from the installed pak ({E(", ".join(PAK.get("packages", [PAK["package"]])))}); “≈” marks a stand-in, listed in pak_request.md. Length is in car units (16 = one tile).</p>
+<p class="sub">{E(CF["texts"].get("pak") or PAK["why"])} “≈” marks a stand-in. Length is in car units (16 = one tile).</p>
 <div class="types"><table><thead><tr><th>Real type and paint</th><th>Pak128 object</th><th>Livery</th><th class="n">Length</th><th class="n">Buses</th></tr></thead><tbody>{pak_rows}</tbody></table></div>
 
 <h2 id="fleet">Vehicle types</h2>
 <div class="types"><table><thead><tr><th>Vehicle type</th><th class="n">Length</th>{"".join(f'<th class="n">{E(b)}</th>' for b in branches)}<th class="n">On the sheet</th></tr></thead><tbody>{type_rows}</tbody></table></div>
 
-<h2 id="method">How this was built</h2>
-<div class="notes">
-<p><b>Scope.</b> {E(CF["texts"]["scope"])} in the CIS JŘ bus export ({E(CF["jdf"]["export_label"])}), evaluated for {E(CF["vehicle_day_label_en"])} with the shared version rule. {len(C)} lines; {nlines} are modelled here, the rest are listed with the reason.</p>
-<p><b>Method.</b> pipeline/bus-schedule-method.md (v4, the owner's rules for regional lines and small towns): whole-day reading at core points, repeating interval, Ex4 variants, timing at terminals worked back from knots, no daily lines (at most every 480), every afternoon stop on a line, buses from the pattern, every line checked by hand. Each line's choices are in config.json → lines and in the README.</p>
-<p><b>Buses.</b> {E(CF["texts"]["buses"])}</p>
-<p>Sources: <a href="https://portal.cisjr.cz/pub/jdf/JDF.zip">CIS JŘ bus JDF</a>, <a href="https://mapavdv.kr-vysocina.cz/">VDV live map (Kraj Vysočina)</a>, <a href="https://seznam-autobusu.cz/seznam?prov=1&amp;trakce=autobus&amp;iddopravce=602&amp;vcetneSluzebnich=1">ICOM transport register</a>, <a href="https://seznam-autobusu.cz/seznam?prov=1&amp;trakce=autobus&amp;iddopravce=232&amp;vcetneSluzebnich=1">ČSAD AUTOBUSY České Budějovice register</a>.</p>
-</div>
+
 <script>
 (function(){{
   var c=document.querySelector('.controls'); function h(){{document.documentElement.style.setProperty('--stick',(c.offsetHeight+8)+'px')}} h(); addEventListener('resize',h);

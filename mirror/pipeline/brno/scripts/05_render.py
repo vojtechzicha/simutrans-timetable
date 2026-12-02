@@ -51,7 +51,7 @@ w('<style>@media (max-width:700px){  /* phones: keep the sticky bar short, badge
 w('<style>tr.spare td{opacity:.55}.chip.spare{background:var(--surface2);color:var(--muted)}</style>')
 nav = ([('changes', 'What changes')] if S.get('compare_with') else []) + [
     ('network', X['nav_network']), ('schedule', 'Simutrans schedule'), ('lines', 'Trams by line'), ('pak', 'Pak128 objects'),
-    ('depots', 'Depots'), ('termini', 'Termini at 16:00'), ('excluded', 'Not counted'), ('method', 'Method')]
+    ('depots', 'Depots'), ('termini', 'Termini at 16:00'), ('excluded', 'Not counted')]
 w(f'''<header class="top"><div class="intro"><div class="eyebrow">{E(X['eyebrow'])}</div>
 <h1>{E(S['title'])}</h1>
 <p class="lede">{E(X['lede'])}</p></div>
@@ -66,7 +66,7 @@ if S.get('compare_with'):
     old = {s['id']: s for s in load(os.path.join(DER, S['compare_with'], 'timetable.json'))['schedule']}
     txt = lambda r: f"every {r['every']} · offset {r['set'][0]}" + (f" · also {','.join(map(str, r['set'][1:]))}" if r['set'][1:] else '')
     why = X.get('changes_why', {})
-    w('<h2 id="changes">What changes</h2><p class="sub">Starting from the Simutrans model of the previous sheet, these are all the edits for this timetable. Values are the ones to type in, with the loop −1 rule already applied. Every schedule entry not listed stays as it is.</p>')
+    w('<h2 id="changes">What changes</h2><p class="sub">Every edit to the model of the previous sheet, with the loop −1 rule already applied. Entries not listed stay as they are.</p>')
     w('<div class="scroll"><table class="sched"><tr><th>Line</th><th>Stop entry</th><th>Now</th><th>New</th><th>Why</th></tr>')
     for s in TT['schedule']:
         orow = {r['stop']: r for r in old.get(s['id'], {}).get('rows', [])}
@@ -90,7 +90,7 @@ if S.get('compare_with'):
         w('</table></div>')
 
 # ---- network ---------------------------------------------------------------------------------
-w(f'<h2 id="network">{E(X["network_heading"])}</h2><p class="sub">{E(X["network_intro"])} Departures are the trips starting from each terminus between 16:00 and 16:59. Headway is the median gap between 15:00 and 18:00. Runtime is the average scheduled time from first to last stop. Depot runs are left out.</p>')
+w(f'<h2 id="network">{E(X["network_heading"])}</h2><p class="sub">{E(X["network_intro"])} Leaves at: departures 16:00–16:59. Every: the usual gap 15:00–18:00. Runtime: first to last stop.</p>')
 w('<div class="scroll"><table><tr><th>Line</th><th>From</th><th>To</th><th>Every</th><th>Leaves at (16:xx)</th><th>Runtime</th><th>Trams</th><th>State</th></tr>')
 for l in ORDER:
     t = [x for x in NET[l] if x['n3h'] >= 3]
@@ -108,9 +108,8 @@ w('</table></div>')
 
 # ---- Simutrans schedule --------------------------------------------------------------------------
 nl = S['nonloop']
-w('<h2 id="schedule">Simutrans schedule</h2><p class="sub">Values to type into the fork’s Scheduling tab, on the two terminus entries of each line. Units are calendar minutes. The offset counts from 01:00, as the fork does: minutes after 01:00 modulo the interval (the same as after midnight for every interval that divides 60). Leave up to stays automatic (half the gap). <b>Loop terminus: every departure is set 1 min before the timetable departure, so the tram clears the loop on time. The fork counts offsets from 01:00, so on an interval that does not divide 60 the typed value is (real − 60 − 1) mod the interval: the real minute is under each value.</b> Offset and each Also at value are the real minute − 1 (mod the interval; the interval is unchanged). The real minutes are shown underneath. '
-  + E(X['schedule_extra']) + ' Put the timetable on the entry the tram leaves from: where a loop has a separate alighting stop set to All off, use the boarding (departure) entry. ' + E(X['schedule_exact'])
-  + ' Short workings are separate lines, because Also at cannot change the route. Lines do not coordinate slots with each other, so their offsets are chosen to interleave. Depot runs are not modelled.</p>')
+w('<h2 id="schedule">Simutrans schedule</h2><p class="sub">Type these into the fork’s Scheduling tab, on the two terminus entries of each line; where a loop has a separate All off stop, use the boarding entry. <b>At a loop terminus each value is the real minute − 1 (mod the interval), so the tram clears the loop on time. Offsets count from 01:00, so on an interval that does not divide 60 the value is (real − 61) mod the interval.</b> The real minute is under each value. '
+  + ' '.join(E(t) for t in (X['schedule_extra'], X['schedule_exact']) if t) + ' Leave up to stays automatic. Short workings are separate lines. Depot runs are not modelled.</p>')
 w('<div class="scroll"><table class="sched"><tr><th>Line</th><th>Stop entry</th><th>Departure every</th><th>Offset</th><th>Also at</th><th>Terminus</th><th>Leave up to</th><th>Per hour</th><th>Matches real timetable</th><th>Trams</th></tr>')
 sl_count = collections.Counter(u['sline'] for l in ORDER for u in LINES[l])
 cyc = TT.get('cycle_need', {})
@@ -136,7 +135,7 @@ w('</table></div>')
 
 # ---- trams by line -------------------------------------------------------------------------------
 split_of = {sp['line']: sid for sid, sp in FLc.get('splits', {}).items()}
-w('<h2 id="lines">Trams by line</h2><p class="sub">One row per kurz out between about 15:00 and 17:00 on Friday, with the cars in the order they were coupled. Where more trams were logged than a Simutrans line needs by its timetable cycle, exactly the need is counted, keeping every tram type of the line, and the rest are listed at the bottom of the card as <span class="chip spare">not needed</span> (afternoon-only kurzy first; user rule, 29 Sep). The dot before each car number is its depot in the BMHD fleet register: <span class="dot pis"></span>Pisárky, <span class="dot med"></span>Medlánky. <span class="flagmark">◆</span> marks a Medlánky-registered car that ran an odd-numbered kurz, which is a Pisárky kurz; see Depots.</p><div class="grid">')
+w('<h2 id="lines">Trams by line</h2><p class="sub">One row per kurz out about 15:00–17:00 on Friday, cars in coupling order. Trams beyond a line’s need are at the bottom of its card as <span class="chip spare">not needed</span> and are not counted. The dot before a car number is its depot in the fleet register: <span class="dot pis"></span>Pisárky, <span class="dot med"></span>Medlánky. <span class="flagmark">◆</span>: a Medlánky car that ran an odd (Pisárky) kurz; see Depots.</p><div class="grid">')
 for l in ORDER:
     o = sorted(LINES[l], key=lambda u: (u['sline'] != l, u['kurz']))
     a_, b_ = NET[l][0]['o'], NET[l][0]['d']
@@ -165,7 +164,7 @@ w('</div>')
 
 # ---- pak table -------------------------------------------------------------------------------------
 used_types = sorted({FULL(c) for l in ORDER for u in LINES[l] for c in u['cars']})
-w('<h2 id="pak">Pak128 objects</h2><p class="sub">Each DPMB type in the peak, mapped to the vehicle objects in VZ-DPBrno-tram.pak of the custom Czech pak128. The lists above show only the pak core, the last part of the object name. The full names below all follow VZ-DPBrno-&lt;type&gt;-&lt;livery&gt;-&lt;core&gt;. A multi-section tram is several objects that the depot builds as one vehicle, in the order listed; the lists show its first core only. Length is in car units per object (16 = one tile). The pak has one livery per type, so the real livery never changes the object: newer types carry the DPMB white-red livery (dpmbbilocervena), the rest the grey-white-red one (dpmbsedobilocervena).</p><div class="scroll"><table><tr><th>Type</th><th>Pak core</th><th>Cars in the peak</th><th>Real liveries (cars)</th><th>Pak128 objects, in order</th><th>Length</th><th>Status</th></tr>')
+w('<h2 id="pak">Pak128 objects</h2><p class="sub">The pak128 objects for each tram type, in VZ-DPBrno-tram.pak. The cards show only the core, the last part of the name. A multi-section tram is several objects built as one vehicle, in the order listed; the cards show its first core. Length: car units per object (16 = one tile). One livery per type, whatever the real livery.</p><div class="scroll"><table><tr><th>Type</th><th>Pak core</th><th>Cars in the peak</th><th>Real liveries (cars)</th><th>Pak128 objects, in order</th><th>Length</th><th>Status</th></tr>')
 for t in used_types:
     pk = PAKT[t]; n = sum(1 for l in ORDER for u in LINES[l] for c in u['cars'] if FULL(c) == t)
     lvc = collections.Counter(veh[c]['livery'] for l in ORDER for u in LINES[l] for c in u['cars'] if FULL(c) == t)
@@ -208,7 +207,7 @@ def depot_block(mode):
             s.append('</table></div></div>')
         s.append('</article>'); res.append(''.join(s))
     return ''.join(res)
-w('<h2 id="depots">Depots</h2><p class="sub">Brno has two tram depots in service, Pisárky and Medlánky; Komín holds trolleybuses only. The kurz numbers and the fleet register disagree for 20 cars, so there are two views. <b>By kurz</b> uses the DPMB numbering. On this Friday every Pisárky-registered car ran an odd kurz and every even kurz ran with Medlánky cars. <b>By fleet register</b> uses the BMHD register. The 20 cars marked <span class="flagmark">◆</span> are registered to Medlánky but ran only odd kurzy: Pragoimex EVO 2 1822–1835, Pragoimex T3R.EV 1531, 1560, 1562 and 1569, and Škoda 13T6 1940. 1835 runs coupled with 1839, which the register moved to Pisárky in 9/2025. For where these trams start from, the kurz view is the better guess.</p>')
+w('<h2 id="depots">Depots</h2><p class="sub">Two tram depots, Pisárky and Medlánky. <b>By kurz</b>: odd kurzy are Pisárky, even kurzy Medlánky. <b>By fleet register</b>: the depot each car is registered to. The two disagree for the 20 cars marked <span class="flagmark">◆</span>, registered to Medlánky but run on odd kurzy: Pragoimex EVO 2 1822–1835, Pragoimex T3R.EV 1531, 1560, 1562 and 1569, and Škoda 13T6 1940. For where a tram starts, the kurz view is the better guess.</p>')
 w('<div class="seg" role="group" aria-label="Group depots by"><button type="button" id="by-kurz" aria-pressed="true">By kurz (odd = Pisárky)</button><button type="button" id="by-reg" aria-pressed="false">By fleet register</button></div>')
 w('<div class="depots" id="dep-kurz">' + depot_block('kurz') + '</div><div class="depots" id="dep-reg" hidden>' + depot_block('reg') + '</div>')
 
@@ -232,22 +231,10 @@ for x in EXC:
     w(f'<tr><td><span class="badge">{x["line"]}</span></td><td class="n">{x["kurz"]}</td><td>{cell(x["cars"].split("+"))}</td><td class="note">{E(x["why"])}</td></tr>')
 w('</table></div>')
 
-# ---- method -----------------------------------------------------------------------------------------------
-vd = S['vehicles_date']
-byl = collections.defaultdict(list)
-for t_, m_ in FLc['length_m'].items(): byl[m_].append(t_)
-lengths = ', '.join(('15 m per car for ' if m_ == 15 else f'{m_} m: ') + ', '.join(sorted(ts)) for m_, ts in sorted(byl.items(), reverse=True))
-w(f'''<h2 id="method">Method and sources</h2><div class="notes">
-<p><b>Vehicles.</b> BMHD.cz vypravenost for {nice(vd)}, lines 1–12, one page per line (<a href="https://www.bmhd.cz/vypravenost/vypravenost.php?datum={vd}&amp;linka=1">line 1</a>). The records come mostly automatically from DPMB/KORDIS vehicle positions. <i>Ráno</i> and <i>ranní kurz</i> mark morning-only duties. <i>Odpoledne</i> marks the afternoon car, and <i>ráno i odpoledne</i> a split duty that works both peaks.</p>
-<p><b>Swaps.</b> The notes <i>před výměnou</i> and <i>po výměně</i> carry no time. Swaps settled by where the cars turned up later: {" and ".join(FLc["resolved_swaps"])}. For the others the sheet lists the replacement car and names the replaced one in the note.</p>
-<p><b>Types and depots.</b> BMHD fleet register (evidence DPMB), exact subtype, depot and livery as read on {nice(S["register_date"])}. Lengths for the model: {E(lengths)}.</p>
-<p><b>Timetable.</b> IDS JMK GTFS (kordis-jmk.cz/gtfs/gtfs.zip, stored {nice(S["gtfs_date"])}), tram trips of service day {day_short(S["service_date"][:4]+"-"+S["service_date"][4:6]+"-"+S["service_date"][6:])}. Trams per line: the minimum by runtime, and the number a tram followed through its round trip at 16:00 needs (timetable cycle, at least 3 min layover at each end).</p>
-<p><b>Simutrans schedule.</b> Fitted to the afternoon peak in whole calendar minutes with the fork’s Departure every / Offset / Also at fields (shared rule in pipeline/README.md). Loop terminus: set 1 min before the timetable departure so the tram clears the loop on time; {E(X["schedule_extra"][0].lower() + X["schedule_extra"][1:])}</p>
-{X.get("method_extra", "")}
-{X["method_state"]}
-<p><b>Rebuild.</b> This sheet is generated by pipeline/brno (state “{E(S["name"])}”); see pipeline/brno/README.md.</p>
-</div>
-<script>
+# ---- depot toggle ----------------------------------------------------------------------------------------
+# No method section on the page: how the sheet is made is in README.md (kb/rules/sheet-wording.md). The state's
+# method_state / method_extra / removed_intro texts stay as the record.
+w(f'''<script>
 (function(){{
   var bk=document.getElementById('by-kurz'), br=document.getElementById('by-reg'), dk=document.getElementById('dep-kurz'), dr=document.getElementById('dep-reg');
   function set(reg){{ bk.setAttribute('aria-pressed',String(!reg)); br.setAttribute('aria-pressed',String(reg)); dk.hidden=reg; dr.hidden=!reg; try{{localStorage.setItem('brno-depot-view',reg?'reg':'kurz')}}catch(e){{}} }}

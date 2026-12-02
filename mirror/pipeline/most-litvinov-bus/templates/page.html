@@ -173,7 +173,7 @@ ul.plain{margin:6px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink2)}
   <div style="flex:1;min-width:min(100%,420px)">
     <p class="eyebrow">Most–Litvínov · autobusy · vypravenost · {{VEHICLE_DAY_LABEL}} · {{PEAK}}</p>
     <h1>{{TITLE}}</h1>
-    <p class="lede">Every DPmML city bus line in the weekday afternoon peak, and the replacement buses that run the closed Litvínov tram section: route, headway, departure minutes, how many buses each Simutrans line needs, and a bus with a real fleet number for every place. The network is the timetable in force on {{STATE_LABEL}}.</p>
+    <p class="lede">Every DPmML city bus line at the weekday afternoon peak, and the replacement buses for the closed Litvínov tram section: headway, minutes, buses needed per Simutrans line, and a real fleet number for every place. Timetable in force on {{STATE_LABEL}}.</p>
   </div>
   <div class="stats">
     <div class="stat"><b>{{NEED}}</b><span>buses needed at 16:00</span></div>
@@ -186,14 +186,14 @@ ul.plain{margin:6px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink2)}
 
 <div class="controls">
   <nav class="nav lines" aria-label="Lines"><span class="lab">Lines</span>{{NAV}}</nav>
-  <nav class="nav dnav" aria-label="Garages and sections"><span class="lab">Garages</span>{{DEPNAV}}<a href="#summary">Lines at a glance</a><a href="#reserve">Reserve</a><a href="#offpeak">Not in the peak</a><a href="#evidence">Evidence</a><a href="#pak">Pak128 objects</a><a href="#fleet">Vehicle types</a><a href="#method">How this was built</a></nav>
+  <nav class="nav dnav" aria-label="Garages and sections"><span class="lab">Garages</span>{{DEPNAV}}<a href="#summary">Lines at a glance</a><a href="#reserve">Reserve</a><a href="#offpeak">Not in the peak</a><a href="#evidence">Evidence</a><a href="#pak">Pak128 objects</a><a href="#fleet">Vehicle types</a></nav>
   <input type="search" id="q" placeholder="Find bus, e.g. 196" aria-label="Find vehicle number" inputmode="numeric"><span id="hits" aria-live="polite"></span>
 </div>
 
-<div class="pending"><b>What is observed and what is designed.</b> Nothing is logged for the vehicle day. seznam-autobusu.cz has no record of any DPmML bus line on {{VEHICLE_DAY_EN}} or on any weekday of 2026 (only {{NREC}} records exist for these lines, {{NREC23}} of them from 2023), and DPmML publishes no vehicle positions. So <b>all {{NDES}} buses on this sheet are designed</b>, each with a real fleet number, and each says why. {{NHIST}} come from the line's own history: a record, or a photo whose destination display shows the line ({{NPHL}} photos read). {{NGAR}} come from the line's home garage where the history ran short. {{NCOV}} are placed so that every type and livery of the fleet is on a line (user rule, 29 Sep): {{COVTXT}}. {{NSP}} more history buses are shown as “not needed”. The timetables, needs and Simutrans schedules are the real ones.</div>
+<div class="pending"><b>All {{NDES}} buses are designed.</b> No DPmML bus is logged for {{VEHICLE_DAY_EN}}, so each place gets a real fleet number: {{NHIST}} from the line's history, {{NGAR}} from its home garage, {{NCOV}} placed so that every type and livery of the fleet is on a line. Each bus says why. The timetables, needs and schedules are real.</div>
 
 <h2 id="summary">Lines at a glance</h2>
-<p class="sub">Every line gets exactly the buses it needs. Nothing is logged, so every assigned bus is designed; “not needed” buses are shown on the line card but not counted.</p>
+<p class="sub">Every line gets exactly the buses it needs. “Not needed” buses are on the card but not counted.</p>
 <div class="types"><table class="lt"><thead><tr><th>Line</th><th>Route</th><th>Simutrans lines</th><th class="n">Buses needed</th><th class="n">Assigned (logged / designed)</th><th class="n">Not needed</th></tr></thead><tbody>{{LINETABLE}}</tbody></table></div>
 
 <h2>Network state, {{STATE_LABEL}}</h2>
@@ -201,55 +201,44 @@ ul.plain{margin:6px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink2)}
 <div class="state">
 {{STATE}}
 </div>
-<div class="legend"><span>Each bus shows its number and garage, full type and length, and pak128 core name. <b style="color:var(--warn)">Dashed amber border</b>: designed from the line's history, with the evidence and its date. <b>Dashed grey border</b>: designed from the line's home garage, with the reason. <b style="color:var(--vp)">Dashed blue border</b>: placed so that every fleet type and livery is on a line (user rule, 29 Sep). <b>Dimmed, dotted</b>: not needed, a bus from the line's history that was free that day, shown but not counted. <span class="req">requested</span>: the pak object is being made.</span></div>
+<div class="legend"><span>Each bus shows its number and garage, full type and length, and pak128 core name. <b style="color:var(--warn)">Dashed amber border</b>: designed from the line's history, with the evidence and its date. <b>Dashed grey border</b>: designed from the line's home garage, with the reason. <b style="color:var(--vp)">Dashed blue border</b>: placed so that every fleet type and livery is on a line. <b>Dimmed, dotted</b>: not needed, a bus from the line's history that was free that day, shown but not counted. <span class="req">requested</span>: the pak object is being made.</span></div>
 
 <h2>Lines</h2>
-<p class="sub"><b>Branches.</b> {{BRANCHES_WHY}}</p>
-<p class="sub"><b>Buses needed.</b> “Needed” follows one bus round the branch from a departure around 16:00, with 3 min layovers or the terminus's own shorter timetabled turnaround, and counts the departures until it is back. A loop line counts the same way at its one terminus. A round trip that would wait more than 30 min (or 1.5 headways) for its next trip is skipped. The line is then topped up to the most buses on the road at once in 16:00–16:59 (each trip holds its bus until arrival plus that layover), so extensions and short workings keep their buses. Lines with no complete round trip around 16:00 use the chained count, at least one bus.</p>
-<p class="sub">Headway and runtime come from the timetable for 15:00–17:00. “Leaves 16:xx” lists that terminus's real departure minutes in the 16 o'clock hour.</p>
-<p class="sub">The Simutrans schedule holds the values to type into the Scheduling tab of each terminus entry, with the calendar switched on. “Departure every 30, Offset 6” gives :06 :36. Each row is the longest stretch around the peak that one pattern reproduces exactly (“exact from–to”). Rows marked “not scheduled” are variants with too few trips; their minutes are folded into the main row from the same terminus. On sparse lines a terminus with no pattern keeps “Departure every 0” (no timetable) and lists its real departures.</p>
-<p class="sub"><b>Departures one minute early.</b> Every terminus is set as a loop, including turning points, as agreed for the tram, trolleybus and bus sheets. Each Offset and “Also at” value is 1 min before the timetable departure, so the bus clears the terminus on time. The real minutes are listed under each entry.</p>
+<p class="sub"><b>Branches.</b> {{SHEET_BRANCHES}}</p>
+<p class="sub"><b>Buses needed.</b> One bus followed round the branch from about 16:00, with 3 min at each terminus or the timetable's shorter turn, topped up to the most buses on the road at once in 16:00–16:59. Headway and runtime: 15:00–17:00. “Leaves 16:xx”: the real minutes in the 16 o'clock hour.</p>
+<p class="sub"><b>Typing the values.</b> Scheduling tab of each terminus entry, calendar on: “Departure every 30, Offset 6” gives :06 :36. Every terminus is set as a loop, so Offset and Also at are 1 min before the timetable, with the real minutes under each entry. “Not scheduled” rows are variants folded into the main row. “Departure every 0”: no timetable, the real departures are listed.</p>
 <div class="grid">
 {{CARDS}}
 </div>
 
 <h2 id="offpeak">Not in the afternoon peak</h2>
-<p class="sub">DPmML bus lines in the timetable with nothing on the road between 16:00 and 16:59 on the modelled day. They are left out of the model, following the rule for morning-only, school and shift lines. Night line 40 is on the tram sheet's list (at night it is all replacement buses).</p>
+<p class="sub">Lines with no bus on the road in 16:00–16:59, left out. Night line 40 is on the tram sheet's list.</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Route</th><th>Service on the day</th></tr></thead><tbody>{{OFFPEAK}}</tbody></table></div>
 
 <h2 id="depots">Garages</h2>
-<p class="sub">DPmML keeps its city buses at two garages: Most (register code Mos) and Litvínov (Lit). Each garage lists the buses it sends to each line, with why each bus was chosen.</p>
+<p class="sub">Most (register code Mos) and Litvínov (Lit), with the buses each sends to each line and why each bus was chosen.</p>
 <div class="depots">
 {{DEPOTS}}
 </div>
 
 <h2 id="reserve">Not in service at {{PEAK}}</h2>
-<p class="sub">The rest of the city fleet of each garage, by type. “Not needed on line …” marks a bus with history on that line that the line did not need.</p>
+<p class="sub">The rest of each garage's city fleet, by type. “Not needed on line …”: a bus with history on that line that the line didn't need.</p>
 <div class="spares">{{SPARE}}</div>
 <p class="sub" style="margin-top:14px">Not city buses (left out of everything above):</p>
 <ul class="plain">{{NOTCITY}}</ul>
 
 <h2 id="evidence">Evidence: what is observed</h2>
-<p class="sub">Every bus with evidence on a line, newest first, with the dates. The evidence is the seznam-autobusu.cz records ({{NREC}} for these lines, found by plate or car page) and the destination displays in the newest photos of every city bus ({{NPH}} photos looked at, {{NPHL}} with a line). “Tram replacement” is the replacement bus service for the closed tram section (náhradní autobusová doprava); its buses show the tram line number.</p>
+<p class="sub">Every bus seen on a line in records or photos of its destination display, newest first, with the dates. “Tram replacement” buses show the tram line number.</p>
 <div class="types"><table class="ev"><thead><tr><th>Line</th><th>Buses seen on it (dates)</th></tr></thead><tbody>{{EVROWS}}</tbody></table></div>
 
 <h2 id="pak">Pak128 objects</h2>
-<p class="sub">Every real type on the sheet at {{PEAK}}, with its object in VZ-DPMostLitvinov-bus (custom Czech pak128, main {{PAK_COMMIT}}). The vehicle cells show only the core name. <span class="req">requested</span> marks an object that does not exist yet and has been asked for; no stand-in from another city is used. Length is in car units (16 = one tile).</p>
+<p class="sub">Every type on the sheet at {{PEAK}}, with its object in VZ-DPMostLitvinov-bus; the cards show the core name. <span class="req">requested</span>: the object isn't built yet, and no stand-in is used. Length in car units (16 = one tile).</p>
 <div class="types"><table><thead><tr><th>Real type</th><th>Pak128 object</th><th>Object livery</th><th class="n">Length</th><th class="n">Buses at {{PEAK}}</th></tr></thead><tbody>{{PAKS}}</tbody></table></div>
 
 <h2 id="fleet">Vehicle types</h2>
-<p class="sub">The city fleet in the seznam-autobusu.cz register ({{NCITY}} of the {{NREG}} numbered DPmML buses; coaches, contract, driving-school, service, museum and weekend-only buses are left out). Length classes follow the city sheet rule: 12 m and 18 m (articulated).</p>
+<p class="sub">The city fleet: {{NCITY}} of the {{NREG}} numbered DPmML buses (coaches, contract, driving-school, service, museum and weekend-only buses left out).</p>
 <div class="types"><table><thead><tr><th>Vehicle type</th><th class="n">Length</th><th>Drive</th><th class="n">Most</th><th class="n">Litvínov</th><th class="n">At {{PEAK}}</th></tr></thead><tbody>{{TYPES}}</tbody></table></div>
 
-<h2 id="method">How this was built</h2>
-<div class="notes">
-<p><b>No logged vehicles.</b> The vehicle day is {{VEHICLE_DAY_EN}}, the day of the tram sheet. seznam-autobusu.cz logs JDF-numbered lines under its nationwide section (/vypravenost/cr), and its day overview for that Friday lists no 575xxx or 576xxx line. The per-line lists hold {{NREC}} records in all, nearly all by registration plate in September 2023; the plates are matched to fleet numbers through the register. The city's live map layer is empty (see the tram sheet), and there is no other source. The sheet is therefore designed, and says so on every bus.</p>
-<p><b>Designed roster (shared rule, user 29 Sep 2026).</b> A line's history is every bus with a record on it or a photo showing its number. Each bus belongs first to the line of its newest evidence. Lines are filled from the largest need down. Picks first cover every type in the line's history that the picked buses lack, then go by recency: first buses whose newest evidence is this line, then other free buses with history on it. Where the history runs out, the line takes free buses of its home garage and main type, those with no evidence anywhere first. No bus is used twice, and no bus was logged anywhere that day. History buses left over are shown as “not needed”, dimmed and not counted. Then every type and livery of the active fleet must be on a line at 16:00 (user rule, 29 Sep): a missing one takes the place of a designed bus of a fitting line (its own evidence line, else a line of its garage; articulated buses only where articulated buses run), preferring a bus of the same type, then a garage pick, then the oldest evidence; the displaced bus becomes “not needed”. This puts one weekend-only double-decker on its own line 16, marked “normally weekends only”.</p>
-<p><b>Tram replacement buses.</b> {{NAD_WHY}} The trips are the Chempark – Citadela part of the tram trips of lines 1, 3 and 4 in the city export ({{TRAM_LABEL}}), at the tram's minutes. The photos of 2026 show SOR NB 18 articulated buses (191, 193, 194, 196, 199), the Urbanway 99 and the NB 12 38 on it.</p>
-<p><b>Timetable.</b> CIS JŘ bus export ({{BUS_LABEL}}): every line numbered 575xxx or 576xxx whose operator is DPmML (IČO 62242504), found by scanning the export, {{NALL}} lines in all with the replacement service. No other operator runs a city line under these numbers. Evaluated for {{SERVICE_DAY}} with the shared version rule. {{NLINES}} have buses on the road at 16:00 and are on the sheet.</p>
-<p><b>Machinery.</b> The Most–Litvínov tram pipeline's JDF reader (JDF 1.11), round-trip sizing (cycle_need with the Ostrava trolleybus sheet's 30-minute guard) and the schedule fit (runfit), imported read-only.</p>
-<p>Sources: <a href="https://portal.cisjr.cz/pub/jdf/JDF.zip">CIS JŘ bus JDF</a>, <a href="https://portal.cisjr.cz/pub/draha/mestske/JDF.zip">CIS JŘ city JDF</a>, <a href="https://seznam-autobusu.cz/seznam?prov=1&amp;trakce=autobus&amp;iddopravce=399&amp;vcetneSluzebnich=1">DPmML bus register</a>, <a href="https://seznam-autobusu.cz/vypravenost/cr">seznam-autobusu.cz records</a>, <a href="https://www.dpmost.cz/doprava-zmeny">DPmML changes</a>, <a href="https://www.dpmost.cz/zvd2026001">tram closure notice</a>.</p>
-</div>
 
 <script>
 (function(){

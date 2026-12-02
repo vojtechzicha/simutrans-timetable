@@ -129,7 +129,7 @@ tr.brh td{font:600 12px var(--font-display);letter-spacing:.04em;color:var(--acc
   <div style="flex:1;min-width:min(100%,420px)">
     <p class="eyebrow">Most a Litvínov · tramvaje · vypravenost · {{VEHICLE_DAY_LABEL}} · 16:00</p>
     <h1>{{TITLE}}</h1>
-    <p class="lede">Every DPmML tram line as it ran on the Friday afternoon peak: route, headway and departure minutes, the Simutrans schedule, and the specific trams on each line with their pak128 objects. The network is shown as it stood on {{STATE_LABEL}}.</p>
+    <p class="lede">Every DPmML tram line at the afternoon peak of {{VEHICLE_DAY_EN}}: route, headway, the Simutrans schedule and the trams with their pak128 objects. Network of {{STATE_LABEL}}. No DPmML tram is logged anywhere, so the trams are designed from real fleet numbers.</p>
   </div>
   <div class="stats">
     <div class="stat"><b>{{TOT}}</b><span>trams out (units)</span></div>
@@ -146,18 +146,17 @@ tr.brh td{font:600 12px var(--font-display);letter-spacing:.04em;color:var(--acc
 <div class="state">
 {{STATE}}
 </div>
-<div class="legend"><span>Each vehicle shows its number, full type and pak128 core name. Coupled cars are joined with “ + ”. All trams belong to the one DPmML tram depot in Most.</span></div>
+<div class="legend"><span>Each vehicle shows its number, full type and pak128 core name. Coupled cars are joined with “ + ”.</span></div>
 
 <h2>Lines</h2>
-<p class="sub">Headway, runtime and departure minutes are for the hour around each line’s peak moment. {{PEAK_WHY}} The count is the number of vehicle units at that moment; a coupled T3M.3 pair counts as one unit.</p>
-<p class="sub"><b>Tram counts.</b> {{BRANCHES_WHY}} Each line card shows how many trams are assigned and how many the line needs. “Needed” follows one tram round the line at its peak moment, with 3 min layovers or the terminus’s own shorter timetabled turnaround. “Minimum by runtime” is the two running times divided by the headway. <b>Shared pools:</b> {{POOLS}}</p>
-<p class="sub">The Simutrans schedule holds the values to type into the Scheduling tab of each terminus entry, with the calendar switched on. Each branch is its own Simutrans line. Each row is the longest stretch around the peak that one pattern reproduces exactly (shown as “exact from–to”). Among stretches of similar length the simplest pattern wins, and intervals that divide 60 come first. <b>Loop departures one minute early:</b> every DPmML terminus is a loop (smyčka), so each Offset and “Also at” value is set 1 min before the timetable departure, and the real minutes are listed under each entry. If a loop is built with a separate all-off arrival stop and a boarding stop, put the timetable on the boarding entry. “Leave up to” stays on automatic.</p>
+<p class="sub">{{SHEET_PEAK}} A coupled T3M.3 pair counts as one tram. “Needed”: one tram followed round the line at its peak, with 3 min at each terminus or the timetable's shorter turn.</p>
+<p class="sub"><b>Typing the values.</b> Scheduling tab of each terminus entry, calendar on; “Leave up to” stays automatic. Every DPmML terminus is a loop, so Offset and Also at are 1 min before the timetable, with the real minutes under each entry. Where a loop has a separate arrival stop, put the timetable on the boarding entry.</p>
 <div class="grid">
 {{CARDS}}
 </div>
 
 <h2 id="depots">Depot</h2>
-<p class="sub">DPmML has one tram depot, in the operator's yard at the Most, Dopravní podnik loop. Every line runs from it.</p>
+<p class="sub">One depot, in the operator's yard at the Most, Dopravní podnik loop. Every line runs from it.</p>
 <div class="depots"><section class="depot" id="d-most" data-depot="most"><header><h3>Vozovna Most (Dopravní podnik)</h3><div class="cnt"><b>{{TOT}}</b><span>units out at the peak</span></div></header>
 <div class="tw0"><table class="dt"><thead><tr><th>Vehicle</th><th>Status</th></tr></thead><tbody>{{DEPOT}}</tbody></table></div></section></div>
 
@@ -165,14 +164,6 @@ tr.brh td{font:600 12px var(--font-display);letter-spacing:.04em;color:var(--acc
 <div class="spares"><div class="sp">{{SPARE}}</div></div>
 
 <h2 id="pak">Pak128 objects</h2>
-<p class="sub">Every real type in the DPmML fleet, with its object chain in VZ-DPMostLitvinov-tram.pak (custom Czech pak128). All objects come in the one DPmML yellow-red livery. Length is in car units (16 = one tile). Different types never couple with each other; T3M.3 and VarioLFR.S can couple with the same type, and EVO2 can run as two coupled sets.</p>
+<p class="sub">Every DPmML type with its objects in VZ-DPMostLitvinov-tram.pak, all in the yellow-red livery. Length in car units (16 = one tile). Different types never couple; T3M.3 and VarioLFR.S couple with their own type, and EVO2 can run as two coupled sets.</p>
 <div class="types"><table><thead><tr><th>Real type</th><th>Pak128 object</th><th>Object livery</th><th class="n">Length</th><th class="n">Cars at the peak</th></tr></thead><tbody>{{PAKS}}</tbody></table></div>
 
-<h2 id="method">How this was built</h2>
-<div class="notes">
-<p><b>The roster is designed, not observed.</b> Nobody publishes which DPmML car ran which turn. seznam-autobusu.cz has no allocation records for any DPmML tram. The city's live vehicle map (mapy.mesto-most.cz, “Poloha vozidel MHD”) returned an empty layer, and dpmost.cz shows no vehicle positions. The trams were therefore placed by the operator's own rules and the timetable, as below.</p>
-<p><b>How many trams.</b> CIS JŘ timetable ({{JDF_LABEL}}, lines 575001–575004, versions {{VERSIONS}}), evaluated for {{VEHICLE_DAY_EN}}. Trips were cut at Záluží, Chempark, where the trams now turn. They were then chained into vehicle turns at their termini (layover up to 40 min), and the turns running at the peak moment were counted.</p>
-<p><b>Which trams.</b></p><ul>{{ROSTER_WHY}}</ul><p>Only cars the register lists as active are used. {{INACTIVE_NOTE}}</p>
-<p><b>pak128 objects.</b> Matched with the pak128 session to VZ-DPMostLitvinov-tram.pak. All five DPmML types have an exact object. Advertising-wrapped cars appear in the standard yellow-red livery, the only one in the pak.</p>
-<p>Sources: <a href="https://portal.cisjr.cz/pub/draha/mestske/JDF.zip">CIS JŘ JDF</a>, <a href="https://seznam-autobusu.cz/typy/dopravni-podnik-mest-mostu-a-litvinova/tramvaje">DPmML fleet register</a>, <a href="https://www.dpmost.cz/zvd2026001">DPmML: modernisation closure from 1 Mar 2026</a>, <a href="https://www.dpmost.cz/doprava-zmeny">DPmML changes</a>, <a href="https://mapy.mesto-most.cz/app/mhd/">Most live map</a>.</p>
-</div>

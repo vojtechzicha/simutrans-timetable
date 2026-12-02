@@ -564,6 +564,12 @@
       "Night trolleybus lines, not in the afternoon peak."
     ]
   ],
+  "sheet_network_state": {
+    "Lines 106 (and 22, night 113), Dědičná street repair": "5–16 Oct 2026: one direction was diverted via Jaklovecká and Stadion Bazaly. It has ended, so line 106 keeps its regular route."
+  },
+  "sheet_who": "DPO's duties move trolleybuses between lines during the day; Simutrans keeps a vehicle on one line, so each trolleybus is on the line it was working at the peak.",
+  "sheet_branches": "Lines 101 and 107 each have a branch under the wire to Hranečník (A) and a battery branch beyond it (B: 101 to Radvanice, Ludvíkova every 30 min; 107 to Bartovice, Ještěrka every 20 min). Each branch is its own Simutrans line, with the real minutes, so they interleave on the shared section.",
+  "sheet_pools": "107 buses to Hranečník continue as 101, and 105 buses continue as 103 at Koblov; the depot table shows each bus's later lines. No Simutrans line spans two DPO lines.",
   "line_notes": {
     "101": "Two Simutrans lines: 101A Hlavní nádraží – Hranečník (:00 :20 :30 :50 from Hlavní nádraží) and 101B to Radvanice, Ludvíkova on battery beyond Hranečník (:10 :40). Together they give a 10-minute trunk. The 27Tr courses 801/802 come from the 104 duty group.",
     "102": "Every 10 min: Hlavní nádraží – Přívoz – Nová radnice – Českobratrská – Mariánské Hory – Hulváky, the direct route.",

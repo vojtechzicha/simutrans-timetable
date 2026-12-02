@@ -360,13 +360,11 @@ def hubrow(L, odis):
     who = OD['meta'][L]['operator'] if odis else 'DPO'
     return (f"<tr><td><a class='badge sm' href='#l{L}'>{E(L)}</a></td><td>{E(title(L))}</td><td>{E(who)}</td>"
             f"<td class='n'>{len(bs)}</td><td class='n'>{nd}</td><td>{'below' if odis else 'in Lines above'}</td></tr>")
-ODISVEH = (f"They are not in DPO&#x27;s live feed. Their buses are the ones seen on the ODIS live map (mpvnet.cz) on {E(ODLV['label'])}, a different day from the DPO cards: "
-           f"{E(ODLV['source'])}. Each bus at the line&#x27;s peak gives its exact trip (the map&#x27;s trip number is the timetable&#x27;s), and it goes to the Simutrans line whose slot that trip runs, "
-           f"so the 442/441 circuit holds buses seen on 441. {len([n for n, o in OBSO.items() if not o['spare']])} buses are seen; "
-           f"{sum(1 for a in OD['added'])} more are designed where none was seen, a real bus from the line&#x27;s own records, not seen on the map that afternoon." if ODLV else
-           "They are not in DPO&#x27;s live feed, and seznam-autobusu.cz holds no record of them for the vehicle day (mostly weekend and holiday records), so every bus is designed: a real bus from the line&#x27;s own records, active in the operator&#x27;s register, covering the line&#x27;s types.")
+ODISVEH = (f"Their buses were seen on the ODIS live map on {E(ODLV['label'])}, not on DPO&#x27;s day"
+           f"{(', except ' + str(len(OD['added'])) + ' designed where none was seen') if OD['added'] else ''}." if ODLV else
+           "None was seen, so every bus is designed from the line&#x27;s own records.")
 hub = (f'''<h2 id="hranecnik">All lines at Hranečník ({len(hub_dpo) + len(ODO)})</h2>
-<p class="sub">Every bus line with a stop at Hranečník on {E(C['vehicle_day_label_en'])}: the {len(hub_dpo)} DPO lines (their cards are in Lines above) and {len(ODO)} ODIS lines of other operators, whose cards follow in the same style. ODIS lines: CIS JŘ national JDF (the same export as the DPO lines), versions valid on the day; schedule, branches and needs by the same rules as the DPO lines. {ODISVEH} Their pak objects are in VZ-ODIS-bus (installed 20 Oct 2026): each bus has its own type in its real livery, 3ČSAD white-green or Havířovsko white. Trams 4, 10, 12, 13 and trolleybuses 101, 107 also serve Hranečník; they are on the tram and trolleybus sheets.</p>
+<p class="sub">Every bus line with a stop at Hranečník: the {len(hub_dpo)} DPO lines (cards in Lines above) and {len(ODO)} ODIS lines of other operators, whose cards follow. {ODISVEH} Their objects are in VZ-ODIS-bus, each in its real livery (3ČSAD white-green or Havířovsko white). Trams 4, 10, 12, 13 and trolleybuses 101, 107 also serve Hranečník (their own sheets).</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Route</th><th>Operator</th><th class="n">Simutrans lines</th><th class="n">Needed</th><th>Card</th></tr></thead><tbody>{''.join(hubrow(L, False) for L in hub_dpo)}{''.join(hubrow(L, True) for L in ODO)}</tbody></table></div>
 <div class="grid" style="margin-top:18px">{''.join(ocards)}</div>''') if OD else ''
 
@@ -444,7 +442,7 @@ for H in HB:
     unrows = ''.join(f"<tr><td><span class='badge sm' style='background:var(--muted)'>{E(x['line'])}</span></td><td>{E(x['name'])}</td><td>{E(x['operator'])}</td><td>{E(x.get('reason', 'on no regional sheet'))}"
                      + (f" (<a href=\"{E(x['home']['url'])}\">{E(short_sheet(x['home']))} sheet</a>)" if x.get('home') else '') + '</td></tr>' for x in rest)
     hubs_html += (f'''<h2 id="{H['id']}">All lines at {E(H['name'])} ({len(dpo) + len(H['dpo_off']) + len(H['odis'])})</h2>
-<p class="sub">Every bus line with a stop at {E(H['stop'])}: the {len(dpo)} DPO lines of the afternoon (their cards are in Lines above), {len(H['dpo_off'])} DPO line{'s' if len(H['dpo_off']) != 1 else ''} outside it, and {len(H['odis'])} ODIS lines of other operators, found by scanning the national JDF ({E(H['snapshot'])}). Unlike the Hranečník lines, which are modelled on this sheet, every ODIS line here was already on a regional sheet, with its buses: {E('; '.join(f'{k}: {", ".join(v)}' for k, v in bysheet.items()))}. Lines shared between sheets are listed and linked, not repeated. So the cards below show each line as its home sheet sets it (typed values, real minutes, buses), read from that sheet&#x27;s data; its buses are counted there, not in this sheet&#x27;s totals, depots or line bar, and no bus is on two sheets. Those sheets model {E(mods[0]['home']['day'] if mods else '')} with the ODIS live map, not DPO&#x27;s 30 Sep. The column “At {E(H['name'])}” gives the minutes each leg leaves, passes or reaches the stop: the slot plus the median running time of the leg&#x27;s own trips, against the real times in the model hours.{(' ' + E(oth[0].upper() + oth[1:]) + ' also stop here (their own sheets).') if oth else ''}{(' No ' + ' or '.join(m.rstrip('s') for m in nott) + ' stops here.') if nott else ''}</p>
+<p class="sub">Every bus line with a stop at {E(H['stop'])}: the {len(dpo)} DPO lines of the afternoon (cards in Lines above), {len(H['dpo_off'])} DPO line{'s' if len(H['dpo_off']) != 1 else ''} outside it, and {len(H['odis'])} ODIS lines of other operators. The ODIS lines are modelled on their regional sheets ({E('; '.join(f'{k}: {", ".join(v)}' for k, v in bysheet.items()))}). The cards below show them as those sheets set them, for {E(mods[0]['home']['day'] if mods else '')}; their buses are counted there, not here. “At {E(H['name'])}”: the minutes each leg leaves, passes or reaches the stop, against the real times.{(' ' + E(oth[0].upper() + oth[1:]) + ' also stop here (their own sheets).') if oth else ''}{(' No ' + ' or '.join(m.rstrip('s') for m in nott) + ' stops here.') if nott else ''}</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Route</th><th>Operator</th><th class="n">Simutrans lines</th><th class="n">Needed</th><th>Card</th></tr></thead><tbody>{''.join(hubrow(L, False) for L in dpo)}{offr}{''.join(hrow(x) for x in H['odis'])}</tbody></table></div>
 <div class="grid" style="margin-top:18px">{''.join(mirror_card(H, x) for x in mods)}</div>'''
                   + (f'<h3 style="margin-top:22px">Not modelled</h3><div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Route</th><th>Operator</th><th>Why (home sheet)</th></tr></thead><tbody>{unrows}</tbody></table></div>' if rest else ''))
@@ -532,7 +530,10 @@ def rng(xs): xs = sorted(set(xs)); return str(xs[0]) if len(xs) == 1 else f'{xs[
 def captxt(t): s = cap.get(t); return f"{rng(a for a, b in s)} + {rng(b for a, b in s)}" if s else '—'
 dc = collections.Counter((c['cat'], c['depot_code']) for c in active.values())
 trows = ''.join(f"<tr><td><b>{E(v[0])}</b></td><td class='n'>{v[1]}</td><td>{E(v[2])}</td><td class='n'>{captxt(k)}</td><td class='n'>{dc[(k, 'AH')]}</td><td class='n'>{dc[(k, 'AP')]}</td><td class='n'>{'—' if PENDING else pertype.get(k, 0)}</td></tr>" for k, v in C['types'].items())
-state = '\n'.join(f'  <div class="st"><h4><span class="tag {io}">{"modelled" if io == "in" else "not modelled"}</span>{E(h)}</h4><p>{E(p)}</p></div>' for io, h, p in C['network_state'])
+# Owner, 2 Dec 2026: the sheet says what to build, not how it was made (kb/rules/sheet-wording.md). network_state and
+# branches_why keep the record; the page shows the short sheet_network_state (per heading) and sheet_branches.
+SNS = C.get('sheet_network_state', {})
+state = '\n'.join(f'  <div class="st"><h4><span class="tag {io}">{"modelled" if io == "in" else "not modelled"}</span>{E(h)}</h4><p>{E(SNS.get(h, p))}</p></div>' for io, h, p in C['network_state'])
 need = sum(b['need'] for L in order for b in BR[L])
 PROVTXT = (f"<b>Provisional roster.</b> {E(C['live']['provisional']['why'])} {len(OBS)} buses were on their lines at {W[0]}–{W[1]} on {E(LDAY)}. "
            f"The rest of each line's need is designed from the line's record history (Mar–Jun 2026) with real car numbers, marked “designed, not recorded”. "
@@ -562,10 +563,10 @@ chk_rows = ''.join(
 cchk_rows = ''.join(f"<tr><td><a class='badge sm' href='#l{L}'>{E(L)}</a></td><td>{E(p['fr'])} &rarr; {E(p['to'])}{(' (' + E(p['note']) + ')') if p.get('note') else ''}</td>"
                     f"<td class='n'>every {p['every']} · Offset {p['set'][0]} · stop {p['circuit_leg']} of a circuit</td><td class='n'>{p['_miss'][0]} of {p['_miss'][1]} slots on a real departure</td><td>{'none: a merged row serves one path only' if p.get('paths') else f'separate branch lines: {p[chr(115)+chr(101)+chr(112)]} buses'}</td></tr>" for L, p in CCHECKS)
 cchecks = (f'''<h3 style="margin-top:18px">Circuit legs off the timetable ({len(CCHECKS)})</h3>
-<p class="sub">Circuits across branches (or across two paths) run on the line&#x27;s fitted slots. These legs have slots more than 3 min from any real departure in the line&#x27;s window, because the real timetable is irregular there. The alternative is the separate branch lines, at the bus count shown.</p>
+<p class="sub">These circuit legs have slots more than 3 min from any real departure, because the real timetable is irregular there. The alternative is the separate branch lines, at the bus count shown.</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Leg</th><th class="n">Set now</th><th class="n">On the timetable</th><th>Alternative</th></tr></thead><tbody>{cchk_rows}</tbody></table></div>''') if CCHECKS else ''
 checks = (f'''<h2 id="checks">Approximate schedules to check ({len(CHECKS)})</h2>
-<p class="sub">These rows have an irregular real timetable, so they get an even approximate pattern with the same rate at both ends of the line. Every approximate row is listed. Where a row has more slots in its line&#x27;s window than real departures (Slots / real), the extra slots would run empty or spread the buses thinner; the others are as many slots as real departures, a few minutes off. Where a slower pattern exists, it is shown with its own worst deviation and bus count. If you pick it, switch both ends of that Simutrans line together. The rows are also marked on their line cards.</p>
+<p class="sub">Rows with an irregular real timetable get an even pattern, at the same rate at both ends of the line; each is also marked on its card. More slots than real departures (Slots / real) means the extra slots run empty or spread the buses thinner. Where a slower pattern exists, it is shown with its worst deviation and bus count; if you pick it, switch both ends of that Simutrans line together.</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Terminus entry</th><th class="n">Set now</th><th>Real departures in the line&#x27;s window</th><th class="n">Slots / real</th><th>Slower option</th></tr></thead><tbody>{chk_rows}</tbody></table></div>''' + cchecks) if CHECKS else cchecks
 # stop coverage (owner rule, 20 Oct 2026, via the Havířov/Karviná/Orlová sheet: "501 is the only line running to Dětmarovice,
 # how can we not model that?"): every stop the sheet's lines serve 13:00-19:00 is on a modelled Simutrans line, or listed here
@@ -595,8 +596,7 @@ def uncrow(s_, v):
            f"{len(ts)} trip{'s' if len(ts) > 1 else ''} in 13:00–19:00, outside the line&#x27;s afternoon peak pattern; local lines are modelled at their afternoon peak")
     return f"<tr><td>{E(s_)}</td><td>{badges}</td><td>{trips_}</td><td>{why}</td></tr>"
 cov_head = (f'<h2 id="coverage">Stop coverage</h2>\n<p class="sub">{len(SRV)} stops are served by the sheet&#x27;s lines between 13:00 and 19:00. '
-            f'{len(SRV) - len(UNC)} of them are on a modelled Simutrans line, including every path of the lines that alternate between two '
-            '(28, 32, 49 and ODIS 531) and the Havířov Město loop of ODIS 441. ')
+            f'{len(SRV) - len(UNC)} of them are on a modelled Simutrans line. ')
 if UNC:
     coverage = (cov_head + f'The {len(UNC)} below are only on single trips.</p>\n<div class="types"><table class="tlist"><thead><tr><th>Stop</th>'
                 '<th>Line</th><th>Trips 13:00–19:00</th><th>Why not modelled</th></tr></thead><tbody>'
@@ -604,7 +604,7 @@ if UNC:
 else:
     coverage = cov_head + 'Every one of them is on a modelled line.</p>'
 rep = dict(HUB=hub + hubs_html, HUBNAV=HUBNAV, CHECKS=checks + coverage, TITLE=C['title'], VEHICLE_DAY_LABEL=C['vehicle_day_label'], VEHICLE_DAY_EN=C['vehicle_day_label_en'], PEAK=PEAK,
-           STATE_LABEL=C['network_state_label'], STATE=state, BRANCHES_WHY=E(C['branches_why']), CARDS='\n'.join(cards),
+           STATE_LABEL=C['network_state_label'], STATE=state, BRANCHES_WHY=E(C.get('sheet_branches') or C['branches_why']), CARDS='\n'.join(cards),
            DEPOTS=dsec, DEPNAV=DEPNAV, SPARE=spsec, SPAREHEAD=sparehead, PAKS=paks, TYPES=trows, NEED=str(need),
            NOBS='pending' if PENDING else str(len(OBS)), NOBSLAB=('seen ' + PL + '–' + W[1]) if PROV else 'observed live at the peak', NLINES=str(len(order)), NSIM=str(sum(len(BR[L]) for L in order)),
            NAV=''.join(f"<a href='#l{L}' class='badge sm'>{L}</a>" for L in order), PAK_FILE_NOTE=PK['file'].split('(')[1].rstrip(')'),

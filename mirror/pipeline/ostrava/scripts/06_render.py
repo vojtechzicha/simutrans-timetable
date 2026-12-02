@@ -200,14 +200,17 @@ for n, c in sorted(fleet.items()):
     spare[c['depot']][st].append(f'{n} {fullname(n)}')
 spsec = ''.join(f"<div class='sp'><h4>{E(d)}</h4>" + ''.join(f"<p><b>{E(k)}</b> ({len(v)}) <span>{' · '.join(E(x) for x in v)}</span></p>" for k, v in spare[d].items()) + '</div>' for d in DEPS)
 trows = ''.join(f"<tr><td><b>{E(v[0])}</b></td><td class='n'>{v[1]}</td><td>{E(v[2])}</td><td class='n'>{v[3]}</td><td class='n'>{v[4]}</td><td class='n'>{pertype.get(k, 0)}</td></tr>" for k, v in C['types'].items())
-state = '\n'.join(f'  <div class="st"><h4><span class="tag {io}">{"modelled" if io == "in" else "not modelled"}</span>{E(h)}</h4><p>{E(p)}</p></div>' for io, h, p in C['network_state'])
+# Owner, 2 Dec 2026: the sheet says what to build, not how it was made (kb/rules/sheet-wording.md). network_state, branches_why
+# and shared_pools keep the record; the page shows the short sheet_* texts.
+SNS = C.get('sheet_network_state', {})
+state = '\n'.join(f'  <div class="st"><h4><span class="tag {io}">{"modelled" if io == "in" else "not modelled"}</span>{E(h)}</h4><p>{E(SNS.get(h, p))}</p></div>' for io, h, p in C['network_state'])
 
 tpl = open(os.path.join(ROOT, 'templates', 'page.html'), encoding='utf-8').read()
-rep = dict(BRANCHES_WHY=E(C['branches_why']), POOLS=E(C['shared_pools']), NADDED=str(sum(1 for L in roster for u in roster[L] if u[2] == 'added')), TITLE=C['title'], VEHICLE_DAY_LABEL=C['vehicle_day_label'], VEHICLE_DAY_EN=C['vehicle_day_label_en'], PEAK=PEAK, PEAK_HH=PEAK[:2], STATE_LABEL=C['network_state_label'],
+rep = dict(BRANCHES_WHY=E(C.get('sheet_branches') or C['branches_why']), POOLS=E(C.get('sheet_pools') or C['shared_pools']), TT_LABEL=C['timetable']['label'], NADDED=str(sum(1 for L in roster for u in roster[L] if u[2] == 'added')), TITLE=C['title'], VEHICLE_DAY_LABEL=C['vehicle_day_label'], VEHICLE_DAY_EN=C['vehicle_day_label_en'], PEAK=PEAK, PEAK_HH=PEAK[:2], STATE_LABEL=C['network_state_label'],
            STATE=state, LIVE_LABEL=C['live']['label'], JDF_LABEL=C['jdf']['export_label'], NREC=f'{round(len(recs), -2):,}',
            PAK_FILE_NOTE=PK['file'].split('(')[1].rstrip(')') if '(' in PK['file'] else PK['file'],
            PAKS=paks, CARDS='\n'.join(cards), DEPOTS=dsec, SPARE=spsec, TYPES=trows, TOT=str(sum(perdepot.values())), NLINES=str(len(order)),
-           VP=str(perdepot[DEPS[0]]), VMO=str(perdepot[DEPS[1]]), CONTROLS=sticky.controls(sorted([(f'#l{L}', m) for L in order for m in mem(L)], key=lambda x: int(x[1])), [(d, d, perdepot[d]) for d in DEPS], [('#pak', 'Pak128 objects'), ('#fleet', 'Vehicle types'), ('#method', 'How this was built')], str(roster[order[0]][0][1][0])), LIVE=str(len(LIVE)))
+           VP=str(perdepot[DEPS[0]]), VMO=str(perdepot[DEPS[1]]), CONTROLS=sticky.controls(sorted([(f'#l{L}', m) for L in order for m in mem(L)], key=lambda x: int(x[1])), [(d, d, perdepot[d]) for d in DEPS], [('#pak', 'Pak128 objects'), ('#fleet', 'Vehicle types')], str(roster[order[0]][0][1][0])), LIVE=str(len(LIVE)))
 for k, v in rep.items(): tpl = tpl.replace('{{' + k + '}}', v)
 tpl = tpl.replace('</style>', '</style>\n' + sticky.CSS, 1)
 tpl = tpl.replace('</body>', sticky.SCRIPT + '\n</body>') if '</body>' in tpl else tpl + '\n' + sticky.SCRIPT

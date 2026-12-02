@@ -109,3 +109,7 @@ Each is marked "(requested)" until the object is in the pak build. seznam-autobu
 ## Not needed (29 Sep 2026, session simutrans-timetable-5a)
 
 Under the user's roster rule (`../README.md`, "Roster coverage and spares"), logged units beyond each Simutrans line's need at 16:00 are marked `uncertain = 'spare'`. A Simutrans line here is a line, a branch of `splits`, or a pool. The kept units cover every type on the line first (most frequent first), then recorded before added or designed, then the lowest course numbers. The spares are dimmed, and left out of counts, depots and pak totals. The code is at the end of `scripts/04_courses.py`, with the `'spare'` handling in `05_render.py`. Result on the 27 Sep state: 47 not needed, 380 counted. That includes 2/12, the designed Pankrác 15T: line 2 needs 11.
+
+## Sheet wording
+
+Sheet wording (2 Dec 2026, `kb/rules/sheet-wording.md` in the timetable repo): the page keeps a short intro, how to type the values, legends and facts to act on; how it was built lives here, not on the page. Done in `assets/page_changes.html` (the published 12 Oct change sheet) and the state's `changes.short_closure` / `changes.verification`; "How this was built" was dropped. `assets/page.html` (27 Sep state) still has the old long text.

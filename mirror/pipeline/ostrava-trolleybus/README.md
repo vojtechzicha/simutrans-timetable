@@ -51,6 +51,7 @@ JDF reader and version rule, `blocks`, `cycle_need`, `runfit`, `loop_shift`, `pl
 - **Branches:** 101 (A Hranečník / B Radvanice, Ludvíkova, battery) and 107 (A Hranečník / B Bartovice, Ještěrka, battery) are two Simutrans lines each. The other lines have one branch; their depot runs to Vozovna trolejbusů are pull-ins (`pullin_branches`).
 - **Interlining:** the duty groups hand buses between lines (1xx: 101/106/107, 2xx: 102/103/105/108/109, 8xx: 104 and 101). Each bus goes on the line it was working at the peak. No shared pools.
 - **All termini are loops**, including the battery termini, so the schedule is set 1 min early everywhere.
+- **Sheet wording (owner, 2 Dec 2026; `kb/rules/sheet-wording.md`):** the page says what to build, not how it was made. `network_state`, `who_text`, `branches_why` and `interlining` stay as the record; the page shows the short `sheet_network_state` (per heading), `sheet_who`, `sheet_branches` and `sheet_pools`. The "How this was built" section is gone: the method (observed roster, why not the Friday records, designed buses, pak liveries) lives in this README.
 - **Pak livery:** the pak has 26Tr/27Tr/36Tr only in dpotyrkysova and the Trollino 12 only in dpomodrozluta; other real paints are listed as nearest in the pak table. SOR TNB 12 has no object (≈ SolarisTrollino_12AC).
 - **Stop names:** tram expansions plus trolleybus ones (Hornická poliklinika, Revírní bratrská pokladna, Léčebna dlouhodobě nemocných, …).
 

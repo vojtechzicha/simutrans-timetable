@@ -31,7 +31,7 @@ w(f'''<header class="top"><div class="intro"><div class="eyebrow">{E(X['eyebrow'
 <p class="lede">{E(X['lede'])}</p></div>
 <div class="stats"><div class="stat"><b>{len(ORDER)}</b><span>lines</span></div><div class="stat"><b>{tot}</b><span>trams out</span></div><div class="stat"><b>{cars}</b><span>cars</span></div><div class="stat"><b>1</b><span>depot</span></div></div></header>
 {sticky.controls([(f'#line-{l}', l) for l in ORDER], [(S['depot'], S['depot'], tot)],
-                 [('#network', X['nav_network']), ('#schedule', 'Simutrans schedule'), ('#pak', 'Pak128 objects'), ('#excluded', 'Not counted'), ('#method', 'Method')], '378')}
+                 [('#network', X['nav_network']), ('#schedule', 'Simutrans schedule'), ('#pak', 'Pak128 objects'), ('#excluded', 'Not counted')], '378')}
 ''')
 # network
 w(f'<h2 id="network">{E(X["network_heading"])}</h2><p class="sub">{E(X["network_intro"])}</p>')
@@ -46,7 +46,7 @@ for l in ORDER:
         w('</tr>')
 w('</table></div>')
 # schedule
-w('<h2 id="schedule">Simutrans schedule</h2><p class="sub">Values to type into the fork’s Scheduling tab, on the terminus entries of each line. Units are calendar minutes. The offset counts from 01:00, as the fork does: minutes after 01:00 modulo the interval (the same as after midnight for every interval that divides 60); every interval divides 1440, so the pattern runs unchanged all day. Leave up to stays automatic (half the gap). <b>Loop terminus: every departure is set 1 min before the timetable departure, so the tram clears the loop on time. The fork counts offsets from 01:00, so on an interval that does not divide 60 the typed value is (real − 60 − 1) mod the interval: the real minute is under each value.</b> Every Plzeň terminus is a loop, so every offset is the real minute − 1 (mod the interval); the real minutes are shown underneath. Put the timetable on the entry the tram leaves from: where a loop has a separate alighting stop set to All off, use the boarding (departure) entry. Each pattern reproduces the real departures exactly over the span shown. Depot runs are not modelled.</p>')
+w('<h2 id="schedule">Simutrans schedule</h2><p class="sub">Type these into the fork’s Scheduling tab on each line’s terminus entry, in calendar minutes; Leave up to stays automatic. <b>Every Plzeň terminus is a loop, so each value is set 1 min early: the real minute − 1, mod the interval.</b> Offsets count from 01:00, so on an interval that does not divide 60 the value is (real − 61) mod the interval. The real minute is under each value. Where a loop has a separate All off stop, put the timetable on the boarding entry. Depot runs are not modelled.</p>')
 w('<div class="scroll"><table class="sched"><tr><th>Line</th><th>Stop entry</th><th>Departure every</th><th>Offset</th><th>Also at</th><th>Terminus</th><th>Leave up to</th><th>Per hour</th><th>Matches real timetable</th><th>Trams</th></tr>')
 vd = S['vehicles_date']
 for s in TT['schedule']:
@@ -63,7 +63,7 @@ for s in TT['schedule']:
     if s['note']: w(f'<tr><td></td><td colspan="9" class="note">{E(s["note"])}</td></tr>')
 w('</table></div>')
 # lines
-w(f'<h2 id="lines">Trams by line</h2><p class="sub">One row per kurz out between about 15:00 and 17:00 on {datetime.date(*map(int, vd.split("-"))).strftime("%a")} {int(vd[8:])} Sep, with the cars in the order they were coupled. Each cell gives the car numbers and depot, the full types, and the pak core. Kurzy 21 and up are peak-only split duties. Where more trams were logged than a line needs (the larger of its timetable cycle and the most trams on the road at once, 16:00–16:59), exactly the need is counted, keeping every tram type of the line, and the rest are listed at the bottom of the card as <span class="chip spare">not needed</span>, afternoon-only kurzy first (user rule, 29 Sep).</p><div class="grid">')
+w(f'<h2 id="lines">Trams by line</h2><p class="sub">One row per kurz out between about 15:00 and 17:00 on {datetime.date(*map(int, vd.split("-"))).strftime("%a")} {int(vd[8:])} Sep, cars in coupling order. Kurzy 21 and up are peak-only split duties. Trams beyond a line’s need at 16:00 are at the bottom of the card as <span class="chip spare">not needed</span> and are not counted.</p><div class="grid">')
 for l in ORDER:
     o = sorted(byline[l], key=lambda q: q['kurz'])
     mix = collections.Counter(' + '.join(q['types']) for q in o)
@@ -103,7 +103,7 @@ w('</article></div>')
 w(f'<h2 id="excluded">Not counted</h2><p class="sub">Records from {int(vd[8:])} Sep left out of the afternoon count: morning-only duties and cars replaced during the day.</p><div class="scroll"><table><tr><th>Line</th><th>Kurz</th><th>Tram · type · pak object</th><th>Why</th></tr>')
 for x in exc: w(f'<tr><td><span class="badge">{x["line"]}</span></td><td class="n">{x["kurz"]}</td><td>{cell(x["cars"], x["types"])}</td><td class="note">{E(x["why"])}</td></tr>')
 w('</table></div>')
-w('<h2 id="method">Method and sources</h2><div class="notes">\n' + '\n'.join(X['method']) + '\n</div>')
+# texts.method in the state is the record of sources and method; it is not shown on the sheet (kb/rules/sheet-wording.md).
 w(sticky.SCRIPT)
 dest = os.path.join(PROJECT, S['output']); open(dest, 'w', encoding='utf-8').write(''.join(out).replace('<nav class="nav" aria-label="Lines">', '<nav class="nav lines" aria-label="Lines">', 1))
 print('rendered', dest, tot, 'trams', cars, 'cars')

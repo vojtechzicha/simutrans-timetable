@@ -222,7 +222,7 @@ code{font-family:var(--font-mono);font-size:12.5px;background:var(--surface2);pa
   <div>
     <div class="eyebrow">Praha · trolejbusy · odpolední špička · vypravenost</div>
     <h1>Prague Trolleybus Peak Fleet</h1>
-    <p class="lede">The Prague trolleybus network as of Sunday 27 September 2026 (PID timetable of Tuesday 29 September). It lists every trolleybus at the afternoon peak by line and by garage, with the battery (off-wire) sections of each route, the Simutrans schedule for every terminus, and the matching objects of the custom Czech pak128 set. Vehicles are those that ran on Friday 25 September (seznam-autobusu.cz deployment records). Companion to the Prague Tram Peak Fleet sheet, built the same way.</p>
+    <p class="lede">Prague trolleybuses at the afternoon peak, on the network of Sunday 27 September 2026 (timetable of Tuesday 29 September). Vehicles of Friday 25 September.</p>
   </div>
   <div class="stats">
     <div class="stat"><b>%%N_LINES%%</b><span>lines</span></div>
@@ -238,7 +238,7 @@ code{font-family:var(--font-mono);font-size:12.5px;background:var(--surface2);pa
 </div>
 
 <h2 id="network">Network at the peak</h2>
-<p class="lede" style="margin-bottom:10px">Every trolleybus line with a peak service. All of them ran with trolleybuses only: no bus was recorded on a trolleybus line on 25 September. Off-wire is the share of the route run on battery (in-motion charging), taken from the GTFS route shape against the OpenStreetMap overhead wire. Each line card names the stretches.</p>
+<p class="lede" style="margin-bottom:10px">Every trolleybus line with a peak service. Off-wire: the share of the route run on battery; each card names the stretches.</p>
 <div class="tw sumt"><table class="nw"><thead><tr><th>Line</th><th>Route</th><th>Every (16:00)</th><th>Runtime</th><th>Vehicle category</th><th>Off-wire</th><th class="num">Needed</th><th class="num">Trolleybuses</th></tr></thead><tbody>%%NETWORK%%</tbody></table></div>
 
 <h2>Fleet by line</h2>
@@ -246,39 +246,27 @@ code{font-family:var(--font-mono);font-size:12.5px;background:var(--surface2);pa
   <div class="tw sumt"><table><thead><tr><th>Line</th><th class="num">Trolleybuses</th>%%CLSHEAD%%</tr></thead><tbody>%%SUMROWS%%</tbody></table></div>
   <div>
     <div class="tw sumt"><table><thead><tr><th>Class</th><th>Vehicle</th><th>Length</th><th>Floor and power</th></tr></thead><tbody>%%CLSLEGEND%%</tbody></table></div>
-    <p class="muted small" style="margin-top:10px;max-width:60ch">One trolleybus means one vehicle on one course. When a vehicle was replaced during the day, both appear on the course, but only the replacement is counted. A bus on a trolleybus line would go in the “Bus” column, never in the trolleybus classes.</p>
+    <p class="muted small" style="margin-top:10px;max-width:60ch">One trolleybus is one vehicle on one course; a vehicle replaced during the day counts once.</p>
   </div>
 </div>
 
 <h2 id="pak">Pak128 objects</h2>
-<p class="lede" style="margin-bottom:10px">The one place with full object names from the custom Czech pak128 set (VZ-DPPraha-trolleybus.pak). Elsewhere each vehicle shows only the core of the name. An articulated trolleybus is several objects that the depot builds as one vehicle, in the order shown. Length is in carunits (16 = one tile). All the objects are road vehicles with an electric engine. The game does not need an overhead wire, so the battery sections are for information only.</p>
+<p class="lede" style="margin-bottom:10px">Full object names in VZ-DPPraha-trolleybus.pak; the cards show only the core. An articulated trolleybus is several objects, built in the order shown. Length in carunits (16 = one tile). The objects need no overhead wire, so the battery sections are for information only.</p>
 <div class="tw sumt"><table class="pt"><thead><tr><th>Real type</th><th>Livery</th><th>Core</th><th>Objects, in order</th><th class="num">Length</th><th>Match</th><th class="num">Vehicles at peak</th></tr></thead><tbody>%%PAKROWS%%</tbody></table></div>
 
 <h2 id="lines">Lines</h2>
-<p class="lede">One row per course (kurz) with the vehicle that ran it in the afternoon. Each vehicle shows three lines: number · garage, full type · length, and the pak128 core. Routes list the patterns of the afternoon peak with their 16:00–17:00 headway and runtime. The count under the route is the number of trolleybuses the line needs at 16:00 (runtime both ways plus turnaround).</p>
+<p class="lede">One row per course with the trolleybus that ran it (number · garage, type · length, pak128 core). Routes show the 16:00–17:00 headway and runtime; the count is the trolleybuses needed at 16:00.</p>
+<p class="muted small" style="max-width:90ch"><b>Typing the values.</b> Scheduling tab of the departure stand, calendar on. Every terminus is a turn (a loop, a bus-station circuit or a block), so Offset and Also at are 1 minute before the timetable, with the real minute under each value.</p>
 <div class="legend"><span><span class="flag swap">swap</span> vehicle exchanged, time not recorded; all vehicles shown in order, the last one counts</span><span>“then”: the next vehicle on the same course after a swap</span><span><span class="lp">loop · 1 min early</span> Simutrans values set 1 minute before the timetable</span></div>
 <div class="grid">%%LINES%%</div>
 
 <h2 id="depots">Garages</h2>
-<p class="lede">Each garage and every trolleybus it ran at the peak, line by line, in the same three-line cell. The garage is the one in the seznam-autobusu.cz fleet register.</p>
+<p class="lede">Each garage and its trolleybuses at the peak, line by line.</p>
 <div class="grid">%%DEPOTS%%</div>
 
 <h2 id="notmodelled">Lines not modelled</h2>
 <div class="notes"><ul>%%NOTMODELLED%%</ul></div>
 
-<h2>How this was built</h2>
-<div class="notes"><ul>
-  <li><b>Network and day.</b> Chosen the same way as for the Prague tram sheet. The network is the one in force on Sunday 27 September 2026. The timetable is PID's for Tuesday 29 September, the first weekday on that network (28 September is a public holiday). The vehicles come from the last weekday before it, Friday 25 September.</li>
-  <li><b>Vehicles.</b> seznam-autobusu.cz, <code>vypravenost/pid/vypis?datum=2026-09-25&amp;linka=N</code> for lines 51, 52, 53, 58, 59 and 275: %%N_RECORDS%% records, each with a course, a vehicle and a note. “náhrada za / nahrazen vozem” records a swap (no time given). Coverage is checked against every day since 14 September. Courses 52/9, 59/6 and 59/14 run on other weekdays but are missing on 25 September. The recorded vehicles still cover the round-trip need on every line, so no trolleybus is designed.</li>
-  <li><b>Garages and types.</b> Every vehicle is matched to its garage, type and paint in the seznam-autobusu.cz register for DPP trolleybuses (<code>trakce=trolejbus</code>). The register has %%N_REGISTER%% vehicles: Klíčov (SOR TNS 18 for line 58), Řepy (Škoda-Solaris 24m, SOR TNS 12, Bozankaya SNG 12T and Škoda 36Tr) and the Střešovice museum.</li>
-  <li><b>Trolleybuses needed.</b> Follow a trolleybus leaving around 16:00 round the line, taking the first departure at least 3 minutes after each arrival. The departures in that round trip are the number needed. Branches are counted separately. Line 51 uses the timetable's own 2-minute turnaround at Hradčanská.</li>
-  <li><b>Branches.</b> Lines 52 and 58 each have two branches that run all week, and the course numbers do not say which course runs which. Each branch is its own Simutrans line, because Also at cannot change the route, and each is sized by its round trip. The courses are split in course order as a stated choice. The line card also gives how many trolleybuses a single line alternating the branches would need.</li>
-  <li><b>Simutrans schedule.</b> The values go on the Scheduling tab of your fork (calendar on). The fit follows the shared rule in <code>pipeline/README.md</code>: the longest exact run of one Departure every / Offset / Also at pattern, in whole minutes, with at most 8 slots. The core is the 16:00 reference hour, not 15:30–16:30: line 58's inbound 12-minute pattern starts at 16:20, and the earlier window gave a 40-minute pattern fitted to only four departures. Lines 51 and 53 run one trolleybus each with irregular gaps, so they get an hourly pattern with its largest deviation shown. <b>Every terminus is set 1 minute early.</b> A trolleybus cannot reverse. It arrives at one stand, turns by a loop, a bus-station circuit or a block, and leaves from another stand; block loops count as loops, as in the Prague tram sheet. Offset and Also at are the timetable minute minus 1 (modulo the interval), with the real minute printed under each. Put the values on the departure stand.</li>
-  <li><b>Battery sections.</b> Each route's GTFS shape (PID <code>shapes.txt</code>) is sampled every 10 m and compared with the OpenStreetMap ways tagged <code>trolley_wire=yes</code> (Overpass, data of %%OSM_RAW%%, 25 m tolerance). A stop-to-stop section counts as off-wire when less than a third of it runs under the wire. OpenStreetMap is volunteer data, so a newly built or removed section of wire may be missing. The pak128 objects run with or without wire.</li>
-  <li><b>Pak128 objects.</b> VZ-DPPraha-trolleybus.pak, pak128 main %%PAK_COMMIT%% (build/VZ-DPPraha-trolleybus in the pak checkout). Every peak type has its own object, in the PID grey-red livery that all the peak vehicles wear.</li>
-  <li><b>Routes.</b> PID GTFS (<code>data.pid.cz/PID_GTFS.zip</code>, export %%GTFS_RAW%%, route type 11 = trolleybus), service date %%SERVICE_DATE%%. The airport terminus is one loop: trips end at Letiště and start at Terminál 1, so both are merged as Terminál 1.</li>
-  <li><b>Rebuilding.</b> This page is generated by <code>pipeline/praha-trolleybus</code> (<code>python scripts/run.py --state 2026-09-27</code>) from the raw data stored there. <code>pipeline/praha-trolleybus/README.md</code> explains how to update it when the timetable changes.</li>
-</ul></div>
 
 <script>
 (function(){

@@ -255,6 +255,7 @@
   "60": "Lit",
   "NAD": "Lit"
  },
+ "sheet_branches": "A line with two Simutrans lines has them lettered A and B, the busiest first. Extensions and short workings are not lines of their own: their minutes are folded into the main row from the same terminus, and their buses are added to the main branch.",
  "branches_why": "Branches are found by rule, as on the Ostrava bus sheet. Within 15:00–18:00, each pair of termini a line serves is its own Simutrans line when it has at least 6 trips (about 3 each way; a loop line that starts and ends at one stop needs 3), a departure in the 16 o'clock hour and no garage at either end. The busiest pair always counts. Smaller pairs (extensions, short workings) are not separate lines, because “Also at” cannot change the route; their minutes are folded into the main row from the same terminus, and their buses are added to the main branch. Where a line has two Simutrans lines, they are lettered A and B by trips.",
  "line_titles": {
   "NAD": "Tram replacement bus: Litvínov, Záluží, Chempark – Litvínov, Citadela"

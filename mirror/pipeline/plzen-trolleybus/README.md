@@ -73,4 +73,4 @@ Imports, read only (never modified here):
 2. Copy the state to `states/<new>.json`. Set `vehicles_date` (the latest complete weekday, preferably a Friday), `register_date`, `gtfs_date`, `service_date`, `osm_date`. Fetch the lists of the new day: `python 01_fetch.py --vehicles <date> --lines 10 11 12 13 14 15 16 18 22 49`.
 3. `python 03_timetable.py --state <new>`: check the rates, the approximate entries and `not modelled`. If a branch pattern changed, run `propose.py --route-type 11 --groups …` and update `simutrans_lines`.
 4. `python run.py --state <new>`. If a line is short, `04_fleet.py` designs vehicles from `data/derived/history.json`: fetch the line history first (`01_fetch.py --history <line> --since <date>`).
-5. Update the texts (`texts`, `battery_text`) for the new dates. Then do the bus sheet (`../plzen-bus/README.md`).
+5. Update the texts (`texts`, `battery_text`) for the new dates. Then do the bus sheet (`../plzen-bus/README.md`). `texts.method` is the record of sources and method and is not shown on the sheet; the page texts stay short (KB rule `kb/rules/sheet-wording.md` in the simutrans-timetable repo). The same holds for the bus state.

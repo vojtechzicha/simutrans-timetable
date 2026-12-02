@@ -96,3 +96,12 @@ Python 3, standard library only.
 - **From 29 Sep:** the earlier tram moves (3/21 and 3/24 to line 12, 3/7 to reserve) are dropped. Line 12 is covered by its own 14 logged trams (need 14), and line 3's surplus over its need of 12 is marked not needed. This supersedes the "keep the operator's slack" ruling.
 - **5S designed tram:** 5S needs 5 (every 10 min, 61-min round trip) and 4 were logged. By the roster rule, a real car from its own history, free that day, is added and marked 'designed, not recorded' (`fleet.designed`, checked in 04_fleet.py against the day's records and the register). The only free car in the 5S history (line 5 kurzy 21+, 16–24 Sep, raw pages in data/raw/vypravenost) is **1088** (Pragoimex VarioLF2R.E; 5S on 24 and 17 Sep). The logged 4 already cover both 5S types, and there are no other free history cars to mark not needed.
 - Result: closure 151 counted (incl. 1 designed) + 23 not needed; from 29 Sep 150 + 24.
+
+## Sheet wording (2 Dec 2026)
+
+The sheets carry no "Method and sources" section any more (kb/rules/sheet-wording.md); this README is the record. The state's `method_state`, `method_extra` and `removed_intro` texts are kept but not rendered. The closure sheet (Brno Tram Peak Fleet) was not re-rendered: its stored HTML predates the 01:00-offset wording, so a re-render would change it.
+
+**Brno Tram Termini.html** (hand-written, no pipeline) lost its source notes from the page. They were:
+- Timetable: IDS JMK GTFS exported 11 Sep 2026 (valid to 20 Oct 2026), tram routes, Wed 16 Sep 2026 (identical 14–30 Sep except line 9 on 15 Sep).
+- Tracks: the DPMB track plan on bmhd.cz (state May 2015), cross-checked against OpenStreetMap (Sep 2026) and published sources for Ústřední hřbitov (rebuilt 2020), Nemocnice Bohunice (2022), Královo Pole, Technologický park, Náměstí Míru, Stará osada (2025) and Ečerova (2026).
+- Vehicle types: bmhd.cz vypravenost of 8–10 Sep 2026, typed by number range from the fleet register (13T 1901–1949, 45T 1760–1799, KT8D5R.N2/N 1701–1738, K3R-N 1751–1754, EVO2 1822–1862, Anitra 1807–1817, VarioLF2R.E 1069–1132, VarioLFR.E 1497–1630 by list, T6A5 1201–1247, T3 family 1517–1666). Counts are afternoon-peak duties on the latest day; a kurz that swaps vehicles at midday counts with its afternoon vehicle.

@@ -226,7 +226,7 @@ ltab += (f"<tr class='tot'><td></td><td><b>All lines</b></td><td>{sum(len(BR[L])
 nsp = sum(len(v) for v in spares.values())
 tpl = open(os.path.join(ROOT, 'templates', 'page.html'), encoding='utf-8').read()
 rep = dict(TITLE=C['title'], VEHICLE_DAY_LABEL=C['vehicle_day_label'], VEHICLE_DAY_EN=C['vehicle_day_label_en'], PEAK=PEAK,
-           STATE_LABEL=C['network_state_label'], STATE=state, BRANCHES_WHY=E(C['branches_why']), CARDS='\n'.join(cards),
+           STATE_LABEL=C['network_state_label'], STATE=state, BRANCHES_WHY=E(C['branches_why']), SHEET_BRANCHES=E(C['sheet_branches']), CARDS='\n'.join(cards),
            DEPOTS=dsec, DEPNAV=DEPNAV, SPARE=spsec, NOTCITY=notcity, PAKS=paks, TYPES=trows, NEED=str(need), NDES=str(len(used)),
            NHIST=str(nhist), NGAR=str(ngar), NCOV=str(ncov), COVTXT=E(COVTXT), LINETABLE=ltab, NSP=str(nsp), NLINES=str(len(order)), NSIM=str(sum(len(BR[L]) for L in order)),
            NAV=''.join(f"<a href='#l{L}' class='badge sm{' nad' if L == C['nad']['label'] else ''}'>{C['nad'].get('badge', 'Tram replacement') if L == C['nad']['label'] else L}</a>" for L in order),

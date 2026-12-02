@@ -66,7 +66,7 @@ w(f'''<header class="top"><div class="intro"><div class="eyebrow">{E(X['eyebrow'
 <div class="stats"><div class="stat"><b>{len(sl_of)}</b><span>bus lines</span></div><div class="stat"><b>{len(SCHED)}</b><span>Simutrans lines</span></div><div class="stat"><b>{len(units)}</b><span>buses needed</span></div><div class="stat"><b>{nlog}</b><span>logged</span></div><div class="stat"><b>{ndes}</b><span>designed</span></div><div class="stat"><b>{NSP}</b><span>not needed</span></div></div></header>
 ''')
 nav = [('day', 'Which day'), ('network', 'Network at 16:00'), ('schedule', 'Simutrans schedule'), ('lines', 'Buses by line'), ('pak', 'Pak128 objects'),
-       ('depots', 'Depot'), ('termini', 'Termini at 16:00'), ('notcounted', 'Not counted'), ('method', 'Method')]
+       ('depots', 'Depot'), ('termini', 'Termini at 16:00'), ('notcounted', 'Not counted')]
 w('<div class="controls"><nav class="nav lines" aria-label="Lines"><span class="lab">Lines</span>'
   + ''.join(f'<a class="badge" href="#{aid(s["id"])}">{E(s["id"])}</a>' for s in SCHED) + '</nav>'
   + '<nav class="nav dnav" aria-label="Depot and sections"><span class="lab">Depot</span>'
@@ -82,7 +82,7 @@ for d, c in sorted(COV.items(), reverse=True):
     if not nb and not c['tram'] and d not in (VD, '2026-09-25'): continue
     lbl = E(nice(d)) + (' <span class="chip ok">used</span>' if d == VD else '')
     w(f'<tr><td>{lbl}</td><td class="n">{"<b>%d</b>" % nb if d == VD else nb}</td><td class="note">{" ".join(f"{E(k)} ({v})" for k, v in c["bus"].items()) or "–"}</td><td class="n">{c["tram"]}</td></tr>')
-w('</table></div><p class="sub" style="margin-top:8px">Weekdays of September 2026 with at least one record (seznam-autobusu.cz day overviews, MHD Olomouc). Records carry no time of day and no kurz for DPMO buses.</p>')
+w('</table></div><p class="sub" style="margin-top:8px">Weekdays of September 2026 with at least one record.</p>')
 
 # ---- network ---------------------------------------------------------------------------------------------------------
 w(f'<h2 id="network">Network at 16:00</h2><p class="sub">{X["network"]}</p>')
@@ -103,7 +103,7 @@ w('<p class="sub" style="margin-top:12px"><b>Not in the afternoon peak.</b> ' + 
     f'{E(l)} ({E(S["not_peak"].get(l, "no departure 16:00–16:59"))}; {NET[l]["trips"]} trips, {hm(NET[l]["first"])}–{hm(NET[l]["last"])})' for l in nopeak) + '.</p>')
 nm_ = [x for x in TT['not_modelled']]
 if nm_:
-    w('<p class="sub"><b>Not modelled</b> (15:00–18:00; short workings, garage runs and odd variants with fewer than 3 trips; their buses are counted by the on-the-road rule): '
+    w('<p class="sub"><b>Not modelled</b> (15:00–18:00: short workings, garage runs and variants with fewer than 3 trips): '
       + '; '.join(f'{E(x["line"])} {E(x["o"])} → {E(x["d"])} ({x["n"]}{", garage" if x["depot"] else ""})' for x in nm_) + '.</p>')
 
 def match(r):
@@ -219,7 +219,7 @@ for s in SCHED:
 w('</table></div>')
 
 # ---- method --------------------------------------------------------------------------------------------------------------------
-w(f'<h2 id="method">Method and sources</h2><div class="notes">' + ''.join(f'<p>{t}</p>' for t in X['method']) + '</div>')
+# texts.method in the state is the record of sources and method; it is not shown on the sheet (kb/rules/sheet-wording.md).
 w('''<script>
 (function(){
   var c=document.querySelector('.controls'); function h(){document.documentElement.style.setProperty('--stick',(c.offsetHeight+8)+'px')} h(); addEventListener('resize',h);

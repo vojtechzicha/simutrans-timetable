@@ -65,7 +65,7 @@ w(open(BRNO_EXTRA, encoding='utf-8').read())
 w(open(os.path.join(ASSETS, 'page_extra.css.html'), encoding='utf-8').read())
 nav = [('network', 'Network at 16:00'), ('schedule', 'Simutrans schedule'), ('lines', 'Vehicles by line'), ('pak', 'Pak128 objects'),
        ('depots', 'Depot'), ('battery', 'Battery sections'), ('stops', 'Stops and lines'), ('termini', 'Termini'),
-       ('specials', 'Specials and closures'), ('excluded', 'Not counted'), ('method', 'Method')]
+       ('specials', 'Specials and closures'), ('excluded', 'Not counted')]
 w(f'''<header class="top"><div class="intro"><div class="eyebrow">{E(X['eyebrow'])}</div>
 <h1>{E(S['title'])}</h1>
 <p class="lede">{X['lede']}</p></div>
@@ -203,7 +203,7 @@ for grp in S['groups']:
     w('</div>')
 
 # ---- pak -------------------------------------------------------------------------------------------------------------
-w(f'<h2 id="pak">Pak128 objects</h2><p class="sub">{X["pak"]} Read from the pak checkout at {E(INST["commit"])}.</p>')
+w(f'<h2 id="pak">Pak128 objects</h2><p class="sub">{X["pak"]}</p>')
 w('<div class="scroll"><table><tr><th>Type · livery</th><th>Length</th><th>Pak core</th><th>Vehicles at 16:00</th><th>Real paint (vehicles)</th><th>Pak128 object</th><th>Car units</th><th>Status</th></tr>')
 key = lambda u: (u['pak']['obj'], u['type'])
 for (obj, t), us in sorted(collections.defaultdict(list, {k: [u for u in units if key(u) == k] for k in {key(u) for u in units}}).items(), key=lambda kv: (PM['types'][kv[0][1]]['mode'] != 'trolleybus', -len(kv[1]), kv[0][0])):
@@ -280,12 +280,11 @@ for x in FL['excluded']:
     u['pak'].update(obj=None)
     w(f'<tr><td class="n">{E(x["line"])}/{E(x["kurz"])}</td><td><div class="vb"><span class="vn"><span class="veh">{E(u["num"])}</span> <span class="vd">· {E(DEPOT_NAME.get(u["depot"], u["depot"]))}</span></span><span class="vt">{E(u["pak"]["full"])} <span class="muted">· {length(u)}</span></span></div></td><td class="note">{E(x["why"])}</td></tr>')
 w('</table></div>')
-w(f'<p class="sub" style="margin-top:16px"><b>DPMP lines left out of the model</b> (earlier user decisions, kept):</p><div class="scroll"><table><tr><th>Line</th><th>Why</th></tr>')
+w(f'<p class="sub" style="margin-top:16px"><b>DPMP lines left out of the model:</b></p><div class="scroll"><table><tr><th>Line</th><th>Why</th></tr>')
 for L, why in S['left_out'].items(): w(f'<tr><td><span class="badge sm off">{E(L)}</span></td><td class="note">{why}</td></tr>')
 w('</table></div>')
 
 # ---- method -------------------------------------------------------------------------------------------------------------
-w(f'<h2 id="method">Method and sources</h2><div class="notes">' + ''.join(f'<p>{p}</p>' for p in X['method']) + '</div>')
 w('''<script>
 (function(){
   var c=document.querySelector('.controls'); function h(){document.documentElement.style.setProperty('--stick',(c.offsetHeight+8)+'px')} h(); addEventListener('resize',h);

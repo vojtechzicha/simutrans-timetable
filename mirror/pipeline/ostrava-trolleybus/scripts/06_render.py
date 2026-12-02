@@ -209,7 +209,10 @@ for n, c in sorted(fleet.items()):
 spsec = "<div class='sp'>" + ''.join(f"<p><b>{E(k)}</b> ({len(v)}) <span>{' · '.join(E(x) for x in v)}</span></p>" for k, v in spare.items()) + '</div>'
 act = collections.Counter(fleet[n]['cat'] for n in active)
 trows = ''.join(f"<tr><td><b>{E(v[0])}</b></td><td class='n'>{v[1]}</td><td>{E(v[2])}</td><td class='n'>{v[3]}</td><td class='n'>{act.get(k, 0)}</td><td class='n'>{pertype.get(k, 0)}</td></tr>" for k, v in C['types'].items())
-state = '\n'.join(f'  <div class="st"><h4><span class="tag {io}">{"modelled" if io == "in" else "not modelled"}</span>{E(h)}</h4><p>{E(p)}</p></div>' for io, h, p in C['network_state'])
+# Owner, 2 Dec 2026: the sheet says what to build, not how it was made (kb/rules/sheet-wording.md). network_state, who_text,
+# branches_why and interlining keep the record; the page shows the short sheet_* texts.
+SNS = C.get('sheet_network_state', {})
+state = '\n'.join(f'  <div class="st"><h4><span class="tag {io}">{"modelled" if io == "in" else "not modelled"}</span>{E(h)}</h4><p>{E(SNS.get(h, p))}</p></div>' for io, h, p in C['network_state'])
 battrows = ''
 for L, br, stretch, which, since in C['battery_sections']:
     bi = next((i for i, b in enumerate(BR[L]) if brname(b) == br), None)
@@ -224,8 +227,8 @@ nbat = sum(1 for n in used if fleet[n]['battery'])
 
 tpl = open(os.path.join(ROOT, 'templates', 'page.html'), encoding='utf-8').read()
 rep = dict(TITLE=C['title'], VEHICLE_DAY_LABEL=C['vehicle_day_label'], VEHICLE_DAY_EN=C['vehicle_day_label_en'], PEAK=PEAK,
-           STATE_LABEL=C['network_state_label'], STATE=state, BATTROWS=battrows, WHO=E(C['who_text']),
-           BRANCHES_WHY=E(C['branches_why']), POOLS=E(C['interlining']), CARDS='\n'.join(cards), DEPOTS=dsec, SPARE=spsec,
+           STATE_LABEL=C['network_state_label'], STATE=state, BATTROWS=battrows, WHO=E(C.get('sheet_who') or C['who_text']),
+           BRANCHES_WHY=E(C.get('sheet_branches') or C['branches_why']), POOLS=E(C.get('sheet_pools') or C['interlining']), CARDS='\n'.join(cards), DEPOTS=dsec, SPARE=spsec,
            PAKS=paks, TYPES=trows, TOT=str(tot), NOBS=str(len(OBS)), NLINES=str(len(order)), NBAT=str(nbat),
            NAV=''.join(f"<a href='#l{L}' class='badge sm'>{L}</a>" for L in order), DEPNAV=f"<a href='#depots'>{E(DEPOT)} <b>{tot}</b></a>", PAK_FILE_NOTE=PK['file'].split('(')[1].rstrip(')'),
            UNUSED=E(', '.join(PK['unused_objects'])), WIN=f"{W[0]} and {W[1]}", NEED=str(need), JDF_LABEL=C['jdf']['export_label'],

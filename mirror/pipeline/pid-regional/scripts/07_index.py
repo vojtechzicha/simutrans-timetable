@@ -102,7 +102,7 @@ page = f'''{style}
 <style>.tag.ok{{background:var(--ok);color:#fff}}.tag.warn{{background:var(--warn);color:#000}}.tag.muted{{background:var(--muted);color:#fff}}.tag{{padding:1px 6px;border-radius:4px;font-size:12px}}h2 small{{font-weight:400;color:var(--muted);font-size:14px}}</style>
 <header class="top"><div style="flex:1;min-width:min(100%,420px)">
 <p class="eyebrow">PID · every line of the feed · {E(SH["network_state_label"])}</p><h1>PID: all lines</h1>
-<p class="lede">Every route in the PID GTFS of 1 Nov 2026 (service day Mon 2 Nov) and the sheet it is modelled on, or why it is not. Regional buses are on one sheet per oblast (okres), by licence prefix; Prague-licensed and other kraje's lines go to the okres of their outer end.</p></div>
+<p class="lede">Every PID line on Mon 2 Nov 2026 and the sheet it is on, or why it isn't. Regional buses are on the sheet of their okres; Prague lines and other kraje's lines on the sheet of the okres where they end.</p></div>
 <div class="stats"><div class="stat"><b>{len(L)}</b><span>PID lines</span></div><div class="stat"><b>{cnt["modelled"]}</b><span>modelled</span></div><div class="stat"><b>{cnt["listed"] + cnt["out"]}</b><span>listed with the reason</span></div><div class="stat"><b>{cnt["gap"] + cnt["pending"]}</b><span>no sheet yet</span></div></div></header>
 <div class="controls"><nav class="nav dnav">{nav}</nav></div>
 {body}

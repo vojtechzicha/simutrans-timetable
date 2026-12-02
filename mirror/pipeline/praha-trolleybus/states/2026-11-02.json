@@ -304,56 +304,8 @@
  },
  "page_replace": [
   [
-   "The Prague trolleybus network as of Sunday 27 September 2026 (PID timetable of Tuesday 29 September).",
-   "The Prague trolleybus network as of Monday 2 November 2026. Lines 51 and 53 are on the 2 November network (PID timetable of Wednesday 4 November): from that day they run every trip of bus lines 131 and 176. Lines 52, 58 and 59 did not change and stay as published for Sunday 27 September (PID timetable of Tuesday 29 September)."
-  ],
-  [
-   "Vehicles are those that ran on Friday 25 September (seznam-autobusu.cz deployment records).",
-   "Vehicles on 52, 58 and 59 are those that ran on Friday 25 September (seznam-autobusu.cz deployment records). Vehicles on 51 and 53 are from the PID live map of Tuesday 3 November, except the ones the 52 card already has."
-  ],
-  [
-   "no bus was recorded on a trolleybus line on 25 September.",
-   "no bus was recorded on a trolleybus line on 25 September, and the live map showed none on 51 or 53 on 3 November."
-  ],
-  [
-   "The vehicles come from the last weekday before it, Friday 25 September.</li>",
-   "The vehicles come from the last weekday before it, Friday 25 September. Lines 51 and 53 changed on Monday 2 November (PID permanent change “Posílení trolejbusů v Praze”: every trip of bus 131 runs as trolleybus 51, every trip of bus 176 as trolleybus 53). Only those two lines moved to the 2 November network; the others keep their 27 September cards and trolleybuses.</li>"
-  ],
-  [
-   "The recorded vehicles still cover the round-trip need on every line, so no trolleybus is designed.</li>",
-   "The recorded vehicles still cover the round-trip need on every line, so no trolleybus is designed. Lines 51 and 53 have no deployment record after the change: seznam-autobusu.cz refuses every scripted request since 1 November. Their trolleybuses come from the PID live map (<code>mapa.pid.cz</code>), polled every minute on Tuesday 3 November by the PID regional sheets. The map gives each vehicle its course and type, but it drops vehicles for minutes at a time and showed 53 poorly (58 of its 230 trips). Trolleybuses the 52 card already has stay there, so each line takes the map’s other trolleybuses first, then the one it already has in the game, then free trolleybuses of its type seen in service that week (marked designed). Each car’s note gives what the map showed.</li>"
-  ],
-  [
-   "and the Střešovice museum.</li>",
-   "and the Střešovice museum. Cars 515, 516, 518 and 542–544 were delivered after the register was read (29 September); their type is from the live map (516 and 518: the map gives none, and every typed car of the 515–544 series is a Bozankaya SNG 12T).</li>"
-  ],
-  [
-   " Line 51 uses the timetable's own 2-minute turnaround at Hradčanská.",
-   ""
-  ],
-  [
-   " Lines 51 and 53 run one trolleybus each with irregular gaps, so they get an hourly pattern with its largest deviation shown.",
-   ""
-  ],
-  [
-   "in the PID grey-red livery that all the peak vehicles wear.",
-   "in the PID grey-red livery, except 509, which wears DPP’s purple “90 years of Prague trolleybuses” paint and has its own object."
-  ],
-  [
-   "service date %%SERVICE_DATE%%.",
-   "service date %%SERVICE_DATE%%; lines 51 and 53 from the export of 2026-11-02, service date 20261104."
-  ],
-  [
-   "<code>python scripts/run.py --state 2026-09-27</code>",
-   "<code>python scripts/run.py --state 2026-11-02</code>"
-  ],
-  [
-   "Lines 52 and 58 each have two branches that run all week, and the course numbers do not say which course runs which. Each branch is its own Simutrans line, because Also at cannot change the route, and each is sized by its round trip. The courses are split in course order as a stated choice. The line card also gives how many trolleybuses a single line alternating the branches would need.",
-   "Lines 52 and 58 each have two branches. A line runs as one Simutrans line over both branches where that needs fewer trolleybuses than one line per branch, and as one line per branch otherwise (owner, 7 November: “if it needs more, keep it as two lines”). 58 is one line (13 against 7 + 7); on the PID live map of Tuesday 3 November its trolleybuses run both branches. 52 is two lines (5 + 3; one line would need 9), although every 52 trolleybus alternates the branches in real life; its courses are split in course order, a choice. Each card says up front how many Simutrans lines it is."
-  ],
-  [
-   " Branches are counted separately.",
-   " A line per branch is counted on its own; a line over both branches is followed round all four of its entries."
+   ", on the network of Sunday 27 September 2026 (timetable of Tuesday 29 September). Vehicles of Friday 25 September.",
+   ". Lines 51 and 53 are on the network of Monday 2 November 2026 (timetable of Wednesday 4 November): from that day they run every trip of bus lines 131 and 176. Their vehicles are from the PID live map of Tuesday 3 November. Lines 52, 58 and 59 are unchanged from 27 September (timetable of Tuesday 29 September), with the vehicles of Friday 25 September."
   ]
  ],
  "_splits_old": {

@@ -93,3 +93,5 @@ Fetching: plain browser User-Agent, ~1.2 s between requests.
 2. New vehicles: `01_fetch.py --overviews <from> <to>`, pick the weekday with the most bus records (prefer the last one before
    the network date), set `vehicle_date`, then `run.py --fetch` (add `--refresh` to 01_fetch for pages already stored).
 3. `python run.py --state <new>`; check shortfalls, designed picks and `pak_request.md`; send new requests to the pak session via the user.
+4. Update `texts` for the new dates. `texts.method` is the record of sources and method and is not shown on the sheet; the page
+   texts stay short (KB rule `kb/rules/sheet-wording.md` in the simutrans-timetable repo).

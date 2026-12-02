@@ -57,7 +57,8 @@ Shared rules for all cities are in `../README.md`; this file holds only what is 
 - **Stop names:** every JDF abbreviation is expanded (`stop_name_expansions`), for example Mor. → Moravská Ostrava and NH → Nová huť.
 - **pak mapping:** full type → object family, liveries, parts and whether it is exact. The livery follows the register's paint (`paint_rules`: blue with white stripe → dpotyrkysova; blue-white-yellow and the old yellow-door scheme → dpomodrozluta; silver-gold → stribrna). Advertising wraps use the type's first livery and are listed as nearest.
 - **Line notes and network-state cards:** hand-written in `line_notes` and `network_state`.
-- **The roster is designed, not observed:** no public record for 25 Sep exists. The method text says so; edit `templates/page.html` if the situation changes (for example, when an observed live day replaces it).
+- **The roster is designed, not observed:** no public record for 25 Sep exists. The sheet's intro says so; edit `templates/page.html` if the situation changes (for example, when an observed live day replaces it).
+- **Sheet wording (owner, 2 Dec 2026; `kb/rules/sheet-wording.md`):** the page says what to build, not how it was made. `network_state`, `branches_why` and `shared_pools` stay as the record; the page shows the short `sheet_network_state` (per heading), `sheet_branches` and `sheet_pools`. The "How this was built" section is gone: the method lives in this README.
 
 ## Roster coverage and spares (user rule of 29 Sep 2026, applied by session simutrans-timetable-b5)
 

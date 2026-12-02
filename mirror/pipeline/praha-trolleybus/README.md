@@ -77,8 +77,8 @@ network, do not move vehicles in lines not affected if possible".
   live map's type (516 and 518: no type on the map, taken as SNG 12T like every typed car of the 515–544 series).
 - **Pak**: pak128 main c6f4b44. 509 (purple "90 let trolejbusů") runs 51/2 and uses `VZ-DPPraha-36Tr-fialova-36Tr`; 36Tr is now a
   two-livery type, so its core names the livery.
-- **Page text** (`page_replace` in the state, applied by `05_render.py`): the lede and "How this was built" say which lines are on
-  which day, so `assets/page.html` still renders the 29 Sep state unchanged.
+- **Page text** (`page_replace` in the state, applied by `05_render.py`): the lede says which lines are on which day, so
+  `assets/page.html` still renders the 29 Sep state.
 
 ## 52 two lines, 58 one line (published 7 Nov 2026, v8)
 
@@ -105,3 +105,7 @@ The rule now: one Simutrans line over both branches only where it needs fewer tr
 ## Spares (29 Sep 2026)
 
 The user's roster rule is in `../README.md` under "Roster coverage and spares". Under it, logged surplus is marked "not needed": dimmed, and left out of the counts, garages and pak totals. Each Simutrans line (a branch of 52/58, or a whole line) keeps exactly its need. It keeps one vehicle of every type first, then recorded before added, then the lowest course numbers. Result: 52/10 (SNG 12T, surplus to both 52 branches) and 59/17 (Škoda-Solaris 24m, 15 logged against 14 needed), so 38 trolleybuses are counted. The code is at the end of `scripts/04_courses.py`, with `uncertain = 'spare'` in `05_render.py`.
+
+## Sheet wording
+
+Sheet wording (2 Dec 2026, `kb/rules/sheet-wording.md` in the timetable repo): the page keeps a short intro, how to type the values, legends and facts to act on; how it was built lives here, not on the page. The "How this was built" section was dropped from `assets/page.html`.

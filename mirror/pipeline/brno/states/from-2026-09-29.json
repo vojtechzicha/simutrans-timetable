@@ -422,13 +422,13 @@
  },
  "texts": {
   "eyebrow": "Brno · tramvaje · DPMB · od úterý 29. 9. 2026 · odpolední špička",
-  "lede": "The Brno tram network after the Kníničská closure: the weekday timetable in force from Tue 29 Sep 2026, with the fleet of the Friday 25 Sep afternoon peak adjusted to it. The first table lists exactly what to change in the Simutrans model built from the 27 Sep sheet; everything below is the complete new state.",
+  "lede": "Brno trams from Tue 29 Sep 2026: the weekday timetable (service day Fri 2 Oct) with the trams that ran on Fri 25 Sep. What changes lists the edits to the model built from the 27 Sep sheet; the rest is the full new state.",
   "nav_network": "Network from 29 Sep",
   "network_heading": "Network from 29 Sep 2026",
-  "network_intro": "The weekday timetable in force from Tue 29 Sep (IDS JMK GTFS exported 25 Sep; every weekday from 29 Sep to at least 6 Oct is identical, service day used: Fri 2 Oct).",
-  "termini_intro": "The termini from the Brno Termini sheet in their state from 29 Sep: track count and layout, and the lines leaving each one between 16:00 and 16:59. From 29 Sep line 10 is back on the Komín loop (boarding stop Komín, smyčka); Sochorova is no longer a terminus.",
+  "network_intro": "Weekday timetable from Tue 29 Sep (service day Fri 2 Oct).",
+  "termini_intro": "Track count, layout and departures 16:00–16:59 at each terminus. Line 10 is back on the Komín loop (boarding stop Komín, smyčka); Sochorova is no longer a terminus.",
   "schedule_extra": "Stub termini (Mifkova, Nemocnice Bohunice) keep the real minute.",
-  "schedule_exact": "Each pattern is fitted to the afternoon peak core and reproduces the real departures exactly over the span shown. Line 12 uses a 14-min interval; 14 does not divide 1440, so the fork restarts the pattern at midnight, which does not affect the day.",
+  "schedule_exact": "Line 12 runs every 14, so the 01:00 rule applies to it.",
   "method_state": "<p><b>From 29 Sep.</b> The IDS JMK feed switches to a new tram timetable on Tue 29 Sep: line 10 back to Komín, lines 1, 3 and 12 retimed, 2, 7 and 9 shifted by a minute; lines 4, 5, 6 and 8 are unchanged. Trams per line come from the timetable cycle at 16:00 on Fri 2 Oct compared with Fri 25 Sep (a tram followed through its round trip with at least 3 min layover); the vehicles are still the ones recorded on Fri 25 Sep. Where a line logged more trams than its new need (line 3: 16 against 12), the surplus is marked not needed (user rule, 29 Sep); line 12 is covered by its own 14 logged trams, so the earlier suggestion to move three trams off line 3 is dropped.</p><p><b>Compared with the closure sheet.</b> This sheet is the state from 29 Sep; the Brno Tram Peak Fleet sheet keeps the closure state of 27 Sep.</p>",
   "changes_why": {
    "1": "Timetable shifted after the double track on Kníničská is back.",

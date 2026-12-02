@@ -90,8 +90,8 @@ inactive = [f'{n} ({fullname(n)})' for n, c in sorted(fleet.items()) if c['state
 import datetime
 versions = ' and '.join(datetime.date.fromisoformat(x).strftime('%-d %b %Y') if os.name != 'nt' else datetime.date.fromisoformat(x).strftime('%#d %b %Y') for x in sorted(set(v['valid_from'] for v in VER.values())))
 tpl = open(os.path.join(ROOT, 'templates', 'page.html'), encoding='utf-8').read()
-rep = dict(PEAK_WHY=E(C['peak_why'] + ' ' + C['peak_rule']), BRANCHES_WHY=E(C['branches_why'] + ' ' + C['fit_why']), POOLS=E(C['shared_pools']), TITLE=C['title'], VEHICLE_DAY_LABEL=C['vehicle_day_label'], VEHICLE_DAY_EN=C['vehicle_day_label_en'], STATE_LABEL=C['network_state_label'], STATE=state,
-           CONTROLS=sticky.controls([(f'#l{L}', L) for L in ORDER], [('most', 'Most (Dopravní podnik)', sum(len(roster[L]) for L in roster))], [('#pak', 'Pak128 objects'), ('#method', 'How this was built')], str(roster[ORDER[0]][0][0])),
+rep = dict(SHEET_PEAK=E(C['sheet_peak']), PEAK_WHY=E(C['peak_why'] + ' ' + C['peak_rule']), BRANCHES_WHY=E(C['branches_why'] + ' ' + C['fit_why']), POOLS=E(C['shared_pools']), TITLE=C['title'], VEHICLE_DAY_LABEL=C['vehicle_day_label'], VEHICLE_DAY_EN=C['vehicle_day_label_en'], STATE_LABEL=C['network_state_label'], STATE=state,
+           CONTROLS=sticky.controls([(f'#l{L}', L) for L in ORDER], [('most', 'Most (Dopravní podnik)', sum(len(roster[L]) for L in roster))], [('#pak', 'Pak128 objects')], str(roster[ORDER[0]][0][0])),
            JDF_LABEL=C['jdf']['export_label'], VERSIONS='valid from ' + versions, CARDS='\n'.join(cards), DEPOT=depot, SPARE=spsec, PAKS=paks,
            TOT=str(sum(len(roster[L]) for L in roster)), CARS=str(len(used)), ROSTER_WHY=why,
            INACTIVE_NOTE=('In the workshops: ' + ', '.join(inactive) + '.') if inactive else '')

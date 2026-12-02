@@ -171,7 +171,7 @@ details.nn ul.vs{padding:6px 0 4px}
   <div style="flex:1;min-width:min(100%,420px)">
     <p class="eyebrow">Ostrava · autobusy · vypravenost · {{VEHICLE_DAY_LABEL}} · {{PEAK}}</p>
     <h1>{{TITLE}}</h1>
-    <p class="lede">Every DPO bus line in the weekday afternoon peak: route, headway, departure minutes, how many buses each Simutrans line needs, and the specific buses on each line, seen in DPO's live feed on {{VEHICLE_DAY_EN}}. City and suburban lines alike; the network is shown as it stood on {{STATE_LABEL}}.</p>
+    <p class="lede">DPO city and suburban buses in the weekday afternoon peak: headway, departure minutes, buses needed per Simutrans line and the buses on each line, seen in DPO’s live feed on {{VEHICLE_DAY_EN}}. Timetable and network of the same day.</p>
   </div>
   <div class="stats">
     <div class="stat"><b>{{NEED}}</b><span>buses needed at 16:00</span></div>
@@ -183,34 +183,32 @@ details.nn ul.vs{padding:6px 0 4px}
 
 <div class="controls">
   <nav class="nav lines" aria-label="Lines"><span class="lab">Lines</span>{{NAV}}</nav>
-  <nav class="nav dnav" aria-label="Depots"><span class="lab">Depots</span>{{DEPNAV}}<a href="#checks">To check</a><a href="#coverage">Coverage</a><a href="#hranecnik">Hranečník</a>{{HUBNAV}}<a href="#offpeak">Not in the peak</a><a href="#pak">Pak128 objects</a><a href="#fleet">Vehicle types</a><a href="#method">How this was built</a></nav>
+  <nav class="nav dnav" aria-label="Depots"><span class="lab">Depots</span>{{DEPNAV}}<a href="#checks">To check</a><a href="#coverage">Coverage</a><a href="#hranecnik">Hranečník</a>{{HUBNAV}}<a href="#offpeak">Not in the peak</a><a href="#pak">Pak128 objects</a><a href="#fleet">Vehicle types</a></nav>
   <input type="search" id="q" placeholder="Find vehicle, e.g. 7866" aria-label="Find vehicle number" inputmode="numeric"><span id="hits" aria-live="polite"></span>
 </div>
 {{PENDING}}
 <h2>Network state, {{STATE_LABEL}}</h2>
-<p class="sub">Long-term changes are part of the model, and the September timetables already run them. Short works, and works that start after the vehicle day, are left out.</p>
+<p class="sub">Long-term works are modelled (the September timetables already run them); short ones are left out.</p>
 <div class="state">
 {{STATE}}
 </div>
-<div class="legend"><span>Each vehicle shows its number and depot, full type and length, and pak128 core name. <b style="color:var(--ok)">Green border</b>: seen on this line in the live feed at the peak. <b style="color:var(--vp)">Blue border</b>: seen on this line in the evening before, not yet confirmed at the peak. <b style="color:var(--warn)">Dashed border</b>: designed, not recorded, with the reason. <b style="color:var(--warn)">Thick orange border</b>: the owner's choice of type, in place of a bus seen there. <b>Dimmed, dotted</b>: not needed, a bus from the line's history that was free that day, shown but not counted.</span></div>
+<div class="legend"><span>Each bus: number and depot, full type and length, pak128 core name. <b style="color:var(--ok)">Green border</b>: seen on this line in the live feed at the peak. <b style="color:var(--vp)">Blue border</b>: seen on this line the evening before, not yet confirmed at the peak. <b style="color:var(--warn)">Dashed border</b>: designed, not seen, with the reason. <b style="color:var(--warn)">Thick orange border</b>: a type chosen by hand, in place of the bus seen there. <b>Dimmed, dotted</b>: not needed, shown but not counted.</span></div>
 
 {{CHECKS}}
 <h2>Lines</h2>
 <p class="sub"><b>Branches.</b> {{BRANCHES_WHY}}</p>
-<p class="sub"><b>Buses needed.</b> “Needed” follows one bus round the branch at 16:00, with 3 min layovers or the terminus's own shorter timetabled turnaround. A round trip that would wait longer than 30 min, or 1.5 headways on a sparse line, for a return trip is skipped, because by then the buses leave as another line. Where a line has extensions or short workings that are not separate Simutrans lines, its main branch is topped up to the number of buses the timetable chains together at 16:00, so their buses are not lost. Lines with no complete round trip around 16:00 use the chained count, and at least one bus.</p>
-<p class="sub">Headway and runtime come from the timetable for 15:00–17:00. “Leaves 16:xx” lists that terminus's departure minutes in the 16 o'clock hour.</p>
-<p class="sub">The Simutrans schedule holds the values to type into the Scheduling tab of each terminus entry, with the calendar switched on. “Departure every 20, Offset 3, Also at 13” gives :03 :13 :23 :33 :43 :53. Each row is the longest stretch of the afternoon around the peak that one pattern reproduces exactly (shown as “exact from–to”). Bus timetables are often irregular, so many rows use a 60-minute cycle with several “Also at” values, and some are exact for only an hour. Rows marked “not scheduled” are variants with too few trips, or depot runs; their minutes are folded into the main row from the same terminus.</p>
-<p class="sub"><b>Departures one minute early.</b> Every terminus is set as a loop, including block turns and turning points, as agreed for the tram, trolleybus and bus sheets. Each Offset and “Also at” value is 1 min before the timetable departure, so the bus clears the terminus on time. The real minutes are listed under each entry, and the “Leaves 16:xx” column shows the real timetable.</p>
+<p class="sub"><b>Reading a card.</b> Each line is modelled at its own afternoon peak, shown on its card (most at 16:00, some earlier). “Needed”: one bus followed round the line’s schedule slots, with the real running times and at least the terminus layover. Headway and runtime are from the timetable around that peak; “Leaves 16:xx” (or the line’s own hour) lists the real departure minutes in that hour.</p>
+<p class="sub"><b>Typing the values.</b> Scheduling tab of each terminus entry, calendar on. “Departure every 20, Offset 3, Also at 13” gives :03 :13 :23 :33 :43 :53. Every terminus is set as a loop, block turns and turning points included, so each Offset and Also at value is 1 min before the timetable departure; the real minute is under each value. “exact from–to”: the part of the afternoon the row matches exactly; irregular timetables often need a 60-minute cycle with several Also at values. Rows marked “not scheduled” are variants with too few trips, or depot runs: their minutes are in the main row from the same terminus.</p>
 <div class="grid">
 {{CARDS}}
 </div>
 
 <h2 id="offpeak">Not in the afternoon peak</h2>
-<p class="sub">DPO bus lines in the timetable that have no trip between 13:00 and 19:00 on {{VEHICLE_DAY_EN}}. They are left out of the model, following the rule for morning-only, night and weekend service.</p>
+<p class="sub">DPO bus lines with no trip between 13:00 and 19:00 on {{VEHICLE_DAY_EN}}: morning-only, night or weekend service, not modelled.</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Route</th><th>Service on the day</th></tr></thead><tbody>{{OFFPEAK}}</tbody></table></div>
 
 <h2 id="depots">Depots</h2>
-<p class="sub">DPO keeps its buses at two garages: Hranečník (register code AH) and Poruba (AP). {{DEPOT_SUB}}</p>
+<p class="sub">Two garages, Hranečník and Poruba. {{DEPOT_SUB}}</p>
 <div class="depots">
 {{DEPOTS}}
 </div>
@@ -219,21 +217,13 @@ details.nn ul.vs{padding:6px 0 4px}
 <div class="spares">{{SPARE}}</div>
 
 <h2 id="pak">Pak128 objects</h2>
-<p class="sub">Every real type {{PAKSCOPE}}, with the matching object in VZ-DPOstrava-bus ({{PAK_FILE_NOTE}}). The vehicle cells show only the core name, the object's last segment. “≈” marks a nearest substitute. Length is in car units (16 = one tile). The electric Urbino 12 IV object has engine_type battery (no wire needed, 85 passengers, in the depot from March 2022 game time). The other bus objects have engine_type diesel: CNG drive is not modelled.</p>
+<p class="sub">Each real type {{PAKSCOPE}} and its object in VZ-DPOstrava-bus. Vehicle cells show only the core name, the object’s last segment. “≈”: nearest substitute. Length in car units (16 = one tile). The electric Urbino 12 IV object is a battery bus (no wire needed, 85 passengers, available from March 2022 game time); the other objects are diesel, as CNG drive is not modelled.</p>
 <div class="types"><table><thead><tr><th>Real type</th><th>Pak128 object</th><th>Object livery</th><th class="n">Length</th><th class="n">{{PAKCOL}}</th></tr></thead><tbody>{{PAKS}}</tbody></table></div>
 
 <h2 id="fleet">Vehicle types</h2>
-<p class="sub">Seats and standing places are as DPO's live feed reports them. Length classes follow the city sheet rule: 12 m, 18 m (articulated), and midi or smaller.</p>
+<p class="sub">Seats and standing places as DPO’s live feed reports them. Length classes: 12 m, 18 m (articulated), and midi or smaller.</p>
 <div class="types"><table><thead><tr><th>Vehicle type</th><th class="n">Length</th><th>Drive</th><th class="n">Seats + standing</th><th class="n">Hranečník</th><th class="n">Poruba</th><th class="n">At {{PEAK}}</th></tr></thead><tbody>{{TYPES}}</tbody></table></div>
 
-<h2 id="method">How this was built</h2>
-<div class="notes">
-<p><b>The roster comes from the live feed.</b> DPO's live feed (dashboard.dpo.cz, vehicleType “bus”) is polled every minute over the afternoon of {{VEHICLE_DAY_EN}}. Each bus's line and course come from its first sighting between {{WIN}}. The feed keeps no history, and seznam-autobusu.cz has almost no DPO bus records (3 on Fri 25 Sep), so the observation is the only per-vehicle source. {{ROSTERTXT}}</p>
-<p><b>Timetable.</b> CIS JŘ bus export ({{JDF_LABEL}}): every line numbered 915xxx whose operator is DPO, found by scanning the export, {{NALL}} lines in all. Evaluated for {{VEHICLE_DAY_EN}} with the shared version rule. {{NLINES}} lines run in the afternoon and are on the sheet. The others are listed under “Not in the afternoon peak”.</p>
-<p><b>Machinery.</b> The same code as the Ostrava tram and trolleybus sheets: the JDF reader, round-trip sizing (cycle_need with the 30-minute guard from the trolleybus sheet) and the schedule fit (runfit).</p>
-<p><b>pak128 objects.</b> Each bus is matched to its object in VZ-DPOstrava-bus. The Urbino objects come in generations: s3 is the third generation, in blue-yellow (dpomodrozluta), and s4 the fourth, in turquoise (dpotyrkysova). Urbino 12 III CNG and Urbino 18 III CNG have their own CNG objects, and Urbino 12 III CNG and Urbino 18 III also come in turquoise for the cars repainted in DPO's blue with white stripe. The Urbino 10 is blue-yellow only. The 24 electric Urbino 12 IV (5008–5031) use their own battery object, SolarisUrbino12_s4_electric, in turquoise. It has been installed since 10 Oct 2026. Real paints the object does not have, and advertising wraps, are listed as nearest in the Pak128 objects table.</p>
-<p>Sources: <a href="https://portal.cisjr.cz/pub/jdf/JDF.zip">CIS JŘ bus JDF</a>, <a href="https://dashboard.dpo.cz/">DPO live dashboard</a>, <a href="https://seznam-autobusu.cz/seznam?prov=1&amp;trakce=autobus&amp;iddopravce=133&amp;vcetneSluzebnich=1">DPO bus register</a>, <a href="https://seznam-autobusu.cz/seznam?prov=1&amp;trakce=elektrobus&amp;iddopravce=133&amp;vcetneSluzebnich=1">DPO electric bus register</a>, <a href="https://www.dpo.cz/aktualne/vyluky.html">DPO výluky</a>.</p>
-</div>
 
 {{HUB}}
 

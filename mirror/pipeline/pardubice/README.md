@@ -111,3 +111,7 @@ New decisions (29 Sep 2026):
    - Check `pool_text` and `short_text` against the new counts.
 3. **Pak:** when the pak session reports new objects, run `run.py --pak`. Requested marks disappear on their own; send any new `pak_request.md` to the session.
 4. `python run.py --state <new>`, check the page with Playwright at 1400 and 390 px (sticky bar about 120 px at 390, no horizontal scroll), and republish to the artifact URL above.
+
+## Sheet wording
+
+Sheet wording (2 Dec 2026, `kb/rules/sheet-wording.md` in the timetable repo): the page keeps a short intro, how to type the values, legends and facts to act on; how it was built lives here, not on the page. The page shows the state's `texts`; the longer texts used before, including the "Method and sources" section, are kept in `_texts_record`.

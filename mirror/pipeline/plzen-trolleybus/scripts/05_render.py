@@ -66,7 +66,7 @@ w(f'<style>:root{{--accent:{ac["light"][0]};--accent-soft:{ac["light"][1]}}}@med
 bat = S['traction'] == 'trolleybus'
 nav = [('network', 'Network at 16:00')] + ([('battery', 'Battery sections')] if bat else []) + [
        ('schedule', 'Simutrans schedule'), ('lines', W['Vehicles'] + ' by line'), ('pak', 'Pak128 objects'), ('depots', 'Depots'),
-       ('termini', 'Termini at 16:00'), ('excluded', 'Not counted'), ('method', 'Method')]
+       ('termini', 'Termini at 16:00'), ('excluded', 'Not counted')]
 stats = [(len(S['line_order']), 'PMDP lines'), (len(SCHED), 'Simutrans lines'), (len(units), W['vehicles'] + ' counted'),
          (NDES, 'designed'), (NSP, 'not needed')]
 if len(ops) > 1: stats.insert(3, (len(units) - ops.get('PMDP', 0), 'other operators'))
@@ -219,7 +219,7 @@ for s in SCHED:
 w('</div>')
 
 # ---- pak ----------------------------------------------------------------------------------------------
-w(f'<h2 id="pak">Pak128 objects</h2><p class="sub">{E(X["pak"])} {E(PAK["_source"])}</p>')
+w(f'<h2 id="pak">Pak128 objects</h2><p class="sub">{E(X["pak"])}</p>')
 w(f'<div class="scroll"><table><tr><th>Operator · type</th><th>Length</th><th>Pak core</th><th>{W["Vehicles"]} counted</th><th>Real liveries ({W["vehicles"]})</th><th>Pak128 objects, in order</th><th>Car units</th><th>Status</th></tr>')
 keyf = lambda u: (u['operator'], u['type'])
 for (op, t), n in sorted(collections.Counter(keyf(u) for u in units).items(), key=lambda kv: (kv[0][0] != 'PMDP', TYPES.get(kv[0][1], {}).get('m', 0), kv[0][1])):
@@ -273,7 +273,7 @@ for x in sorted(FL['excluded'], key=lambda x: (len(x['line']), x['line'], str(x[
 w('</table></div>')
 
 # ---- method -----------------------------------------------------------------------------------------------
-w('<h2 id="method">Method and sources</h2><div class="notes">' + ''.join(f'<p><b>{E(k)}.</b> {v}</p>' for k, v in X['method']) + '</div>')
+# texts.method in the state is the record of sources and method; it is not shown on the sheet (kb/rules/sheet-wording.md).
 w('''<script>
 (function(){
   var c=document.querySelector('.controls'); function h(){document.documentElement.style.setProperty('--stick',(c.offsetHeight+8)+'px')} h(); addEventListener('resize',h);

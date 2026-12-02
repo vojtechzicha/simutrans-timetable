@@ -188,11 +188,11 @@
  },
  "texts": {
   "eyebrow": "Plzeň · tramvaje · PMDP · pátek 18. 9. 2026 · odpolední špička",
-  "lede": "The trams on each kurz in the Friday afternoon peak, set on the tram network as it stood on Sun 27 Sep 2026, for the Simutrans model: line list, schedule, fleet and pak objects. The vehicles are from Fri 18 Sep 2026, because Plzeň has no records at all for 23–25 Sep; 18 Sep is the latest complete Friday. The timetable is the PMDP one in force on 27 Sep.",
+  "lede": "Plzeň trams (PMDP) in the Friday afternoon peak, for the Simutrans model. Timetable of the network of Sun 27 Sep 2026; trams of Fri 18 Sep 2026.",
   "nav_network": "Network 27 Sep",
   "network_heading": "Network on 27 Sep 2026",
-  "network_intro": "The weekday timetable in force on 27 Sep (PMDP GTFS, valid from 22 Sep; service day Fri 25 Sep). Departures are the trips starting from each terminus between 16:00 and 16:59. Headway is the median gap between 15:00 and 18:00, runtime the average scheduled time from first to last stop. Depot runs are left out. All termini are loops: the whole fleet except the Tatra KT8D5 is single-ended.",
-  "pak_intro": "The pak owner is adding the whole PMDP fleet to VZ-PMDP-tram.pak in the PMDP yellow-grey-white livery (pmdpzlutosedobila). Every type in the peak now has its own object (pak128 main 6547eb6): T3R.PLF, VarioLFR.S / VarioLF plus (one object), KT8D5R.N2P, EVO2, 40T (one object for 40T0/1/2) and VarioLF2/2 IN. There are no stand-ins left. The lists above show only the pak core, the last part of the object name.",
+  "network_intro": "The weekday timetable in force on 27 Sep: departures from each terminus at 16:00–16:59, the usual headway and the runtime end to end. Depot runs are left out. Every terminus is a loop.",
+  "pak_intro": "Every type in the peak has its own object in VZ-PMDP-tram.pak, in the PMDP yellow-grey-white livery. Elsewhere each tram shows only the pak core, the last part of the object name.",
   "method": [
    "<p><b>Vehicles.</b> seznam-autobusu.cz vypravenost for MHD Plzeň, Fri 18 Sep 2026, lines 1, 2 and 4 (<a href=\"https://seznam-autobusu.cz/vypravenost/mhd-plzen/vypis?datum=2026-09-18&amp;linka=1\">line 1</a>). The site has no Plzeň tram records for 23, 24 or 25 Sep; Mon 21 and Tue 22 Sep are complete too and show the same kurz structure. <i>Ráno</i> marks a morning-only car, <i>odpoledne</i> the afternoon car, <i>ráno i odpoledne</i> a split duty, <i>výměna za X</i> a car replaced by X, and <i>náhrada za Y</i> the replacement.</p>",
    "<p><b>Cross-check.</b> Chaining the Fri 25 Sep timetable gives 14, 14 and 22 trams in service at 16:00 on lines 1, 2 and 4, against 14, 15 and 22 kurzy recorded on 18 Sep. One line 2 split duty is probably already back in the depot at 16:00.</p>",

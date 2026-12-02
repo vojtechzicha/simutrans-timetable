@@ -44,6 +44,7 @@ reader, version rule, `blocks`, `runfit`, `plans` and `make_nm`, and the trolley
 - **All 57 DPO bus lines** are scanned. 47 run in the afternoon and are on the sheet. The rest (25, 43, 74, 92, 201 morning only; 71, 73, 77 night; 72 and 21x none on a weekday) are listed under "Not in the afternoon peak".
 - **Branches by rule**, not by hand (config `branch_rule`). `terminus_alias` merges Přívoz, sad Boženy Němcové into Moravská Ostrava, Vozovna trolejbusů: lines 49 and 54 arrive at one stop and leave from the next.
 - **Stop names:** the tram and trolleybus expansions, plus bus ones such as rozcestí, autobusové nádraží, průmyslová zóna, Vysoká škola báňská – Technická univerzita Ostrava and Nábřeží Svazu protifašistických bojovníků. Company names (OKD, OZO, TAXI, AVION, STAV-IZOL) stay.
+- **Sheet wording (owner, 2 Dec 2026; `kb/rules/sheet-wording.md`):** the page says what to build, not how it was made. `network_state` and `branches_why` stay as the record; the page shows the short `sheet_network_state` (per heading) and `sheet_branches`. The hub and "to check" intros in `06_render.py` are short too. The "How this was built" section is gone: the method (live-feed roster, timetable scan, pak generations, the ODIS live-map read) lives in this README.
 
 ## How to update
 

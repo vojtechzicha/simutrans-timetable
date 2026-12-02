@@ -61,3 +61,7 @@ Shared rules for all cities are in `../README.md`.
 ## Data snapshot
 
 `data/raw/2026-09-28/`: JDF.zip (the export of 25 Sep 2026), fleet/p1.html and live/ (one empty poll).
+
+## Sheet wording
+
+Sheet wording (2 Dec 2026, `kb/rules/sheet-wording.md` in the timetable repo): the page keeps a short intro, how to type the values, legends and facts to act on; how it was built lives here, not on the page. The Lines section shows `config.sheet_peak`; `peak_why`, `peak_rule`, `fit_why` and `roster.*.why` stay as the record.
