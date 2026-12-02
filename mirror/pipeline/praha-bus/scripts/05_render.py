@@ -289,6 +289,10 @@ def main():
             far = list(dict.fromkeys(r['d'] for r in rr if r['o'] == hub))
             how = (f'one circuit of {len(rr)} entries, typed in this order: one round takes {x["cycle"]} min, a bus every {x["period"]} min '
                    f'→ {x["need"]} bus{"es" if x["need"] != 1 else ""}')
+            if x.get('need_rule'):   # owner's count (state simlines.need): the timetable's own short turns
+                how = (f'one circuit of {len(rr)} entries, typed in this order: one round takes {x["need"] * x["period"]} min with the '
+                       f'timetable’s short turns, a bus every {x["period"]} min → {x["need"]} buses, as the save runs it '
+                       f'(with at least 2 min at every turn it would take {x["cycle"]} min and {x["need_rule"]} buses)')
             title = f'{hub} ⇄ {" / ".join(far)}'
         return title, how
 

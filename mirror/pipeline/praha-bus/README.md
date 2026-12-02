@@ -254,6 +254,15 @@ timetable changed and no works notice still running on 15 Dec causes it; the tes
   Game check, same pass: a timed layover stand (102's Kobylisy odstavné stání) splits the round at the stop before it; a leg
   prefers a PID pattern with its own two ends (103 Ládví → Ďáblice); a game line named for two lines (100235/236, 100111/329,
   100195/158, 100364/366) is compared with all the card's patterns. Stops differ: 31.
+- **102 and 103 as the save runs them (v44; owner: "align 102 and 103"):** each is one circuit in the save with the cards' own
+  values (100102: Šimůnkova → Sídliště Bohnice → Kobylisy stand → Sídliště Bohnice → Šimůnkova; 100103: Ládví → Březiněves →
+  Ládví → Ďáblice → Ládví), so `simlines.circuit` shows them so, in the save's entry order. The 2-min turn rule would size them at
+  5 and 7 buses (0-min turns at Kobylisy and Ládví); the owner keeps the real 4 and 5: `simlines.need` (new in 02_gtfs_lines.py)
+  sets a Simutrans line's count and the heading gives both rounds.
+- **312 (owner asked whether Špejchar only is right):** in 15:00–17:59 312 also runs 15:00 to Středokluky, 15:30 to Lichoceves and
+  17:30 to the komerční zóna (back 15:39, 16:06, 18:22); 16:00–17:29 is all Špejchar. Owner: keep Špejchar if other lines cover
+  those stops. Středokluky,u školy has 414, 342, 429 and Lichoceves 350, 356, 622; Tuchoměřice,komerční zóna has only 312.
+  Kept on Špejchar; the komerční zóna question is with the owner.
 
 ## Pak session hand-off
 

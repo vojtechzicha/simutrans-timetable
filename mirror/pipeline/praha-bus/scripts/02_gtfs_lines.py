@@ -305,6 +305,10 @@ def main():
             rec['need_cycle'] = rec.get('need'); rec['need_on_road'] = occ
             rec['need'] = max(rec.get('need') or 0, occ)
         if rec.get('simlines'):   # a card with Simutrans lines needs what its lines need, each run on its own buses
+            # state simlines.need: the owner's count for a line the 2-min turn rule would size up (102, 103: 0-min turns that the
+            # save runs on the real 4 and 5 buses; owner, 2 Dec 2026)
+            for k, n in enumerate(((s.get('simlines') or {}).get('need') or {}).get(L) or []):
+                if n and k < len(rec['simlines']): rec['simlines'][k]['need_rule'] = rec['simlines'][k]['need']; rec['simlines'][k]['need'] = n
             rec['need'] = sum(x['need'] for x in rec['simlines'])
         out[L] = rec
     # interleaved companions: the longest stretch a regional line's peak pattern shares with one of its city line's, touching the

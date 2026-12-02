@@ -166,7 +166,9 @@ Verify in a real browser (Playwright, `channel='msedge'`) at 1400 px and 390 px.
 - **Prague bus cards 100–108 are no longer frozen** (owner, 2 Dec 2026: "100-108 are not frozen - you know have the change
   detection rule which superseded"). The 30 Oct freeze ("Never change lines 100-108") is replaced by the built-line register:
   they are rebuilt like every card (state `frozen_cards: false`), and a change to a built one goes on the change list.
-  The 29 Sep state keeps the freeze so it still rebuilds its published sheet. 102 and 103 are still one line each (not split).
+  The 29 Sep state keeps the freeze so it still rebuilds its published sheet. 102 and 103 are one circuit each, as the save runs
+  them, on the real 4 and 5 buses (owner, 2 Dec 2026): a bus count the owner sets over the 2-min turn rule goes in `simlines.need`
+  and the card says what the rule would give.
 - **Branches sharing a terminus must interleave** as the real timetable does (owner, 20 Oct: "if the real timetable interleaves, you
   should interleave. I thought that is the whole point?"). Fit them together on one interval; scan for bunching at shared termini
   **and** at junctions/intermediate stops (23 at Rychvald, rozcestí), and across different lines on shared trunks
