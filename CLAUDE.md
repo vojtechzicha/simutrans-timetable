@@ -8,7 +8,8 @@ dates, and a knowledge base (`kb/`) holding every rule and lesson from the sessi
 ## Before doing anything
 - `git pull` (the site commits `data/built.json` when the owner ticks lines), then read `kb/README.md`, then `kb/workflow.md`. For any sheet work read the matching `kb/rules/*.md` and skim `kb/lessons.md`.
 - The pipelines and their 1.1 GB of raw data live in the **working folder**
-  `D:/OneDrive/Documents/Personal/Transport Fun/Simutrans-Timetable/` (= `~/Documents/personal/transport fun/Simutrans-Timetable`).
+  `~/Documents/personal/transport fun/Simutrans-Timetable/` (OneDrive). The Mac is the only machine since 2 Dec 2026 (the
+  Windows PC is gone); old `C:/` and `D:/` paths in pipelines and notes are from it (`kb/related-projects.md`).
   Run pipelines there, never from `mirror/` (it has no data). Then `pnpm sync` here.
 - Per-sheet facts (sources, data day, pipeline, build command, status) are in `data/catalog.json`; generated
   `data/sheets.json` adds file hashes and publish history.

@@ -3,7 +3,7 @@
 ## Where things live
 | What | Where | In git? |
 |---|---|---|
-| Working folder (pipelines run here, raw data 1.1 GB) | `D:/OneDrive/Documents/Personal/Transport Fun/Simutrans-Timetable/` | no |
+| Working folder (pipelines run here, raw data 1.1 GB) | `~/Documents/personal/transport fun/Simutrans-Timetable/` (OneDrive) | no |
 | Sheets as built | working folder root (active) and `archive/` | copied to `public/sheets/<slug>.html` |
 | Pipeline code, configs, READMEs | working folder `pipeline/<x>/` | mirrored to `mirror/pipeline/` (no `data/`) |
 | Per-sheet metadata (hand-written) | `data/catalog.json` | yes |
@@ -70,8 +70,8 @@ Known refresh triggers:
 
 ## The web app
 - `pnpm dev` — local preview; `pnpm build` — static build (Next.js App Router, all pages prerendered).
-- On the Mac, run sync with `SIMUTRANS_SOURCE=~/Documents/personal/transport\ fun/Simutrans-Timetable`. The mirror then shows
-  CRLF-only changes: `git add mirror` normalises them away. Never `git checkout -- mirror`, which also drops real changes.
+- `pnpm sync` reads `~/Documents/personal/transport fun/Simutrans-Timetable` by default. The mirror then shows
+  CRLF-only and mode-only changes (files written on the old Windows PC): `git add mirror` normalises them away. Never `git checkout -- mirror`, which also drops real changes.
 - `pnpm sync` — copy sheets + pipeline code from the working folder, rebuild `data/sheets.json`; prints new/changed/removed sheets and
   sheets missing a catalogue entry. `SIMUTRANS_SOURCE=<path>` overrides the folder; `pnpm sync -- --dry` reports only.
 - `pnpm built [sheet] [--changed]` — what the owner has built in the save (`data/built.json`). The owner ticks lines on each

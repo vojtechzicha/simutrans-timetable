@@ -1,6 +1,6 @@
 # Pak128 vehicle objects (the owner's custom Czech pak)
 
-Every vehicle on a fleet sheet maps to an object in the owner's custom pak (`C:\Users\vojte\Developer\simutrans-custom-czech-pak128`,
+Every vehicle on a fleet sheet maps to an object in the owner's custom pak (`~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128`,
 built objects readable under `build/VZ-<City>-<mode>/`). Owner, 28 Sep 2026: "Ask the pak128 custom set which trams it has from each
 city and show me clearly which."
 

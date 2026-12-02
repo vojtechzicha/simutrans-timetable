@@ -3,7 +3,7 @@
 Every sheet ends in values the owner types by hand into their own fork of Simutrans 122.0. There is no import.
 These are the facts about the fork and the conversion rules every sheet (city, bus, rail) follows.
 
-Source of the engine facts: the engine sessions (`simutrans-122-0-*`, repo `C:\Users\vojte\Developer\simutrans-122.0`,
+Source of the engine facts: the engine sessions (`simutrans-122-0-*`, repo `~/Developer/github-vojtechzicha/simutrans-122.0`,
 its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an engine session, never to the pak session.
 
 ## The fields (per stop entry, Scheduling tab)

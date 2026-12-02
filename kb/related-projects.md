@@ -4,14 +4,14 @@ The timetable work is one of three Simutrans projects on this machine. Work was 
 with SendMessage; session names change between days, so find the live ones with **ListAgents** before messaging.
 
 ## The game
-- **Engine fork:** `C:\Users\vojte\Developer\simutrans-122.0` (Simutrans 122.0 fork with timetables, coupling, terminal stop type,
+- **Engine fork:** `~/Developer/github-vojtechzicha/simutrans-122.0` (Simutrans 122.0 fork with timetables, coupling, terminal stop type,
   departure boards…). Its `CLAUDE.md` documents the schedule features ("Coupling trains"). **Hands off:** never edit/commit it or run
   `steam-fork.sh`; ask an engine session (`simutrans-122-0-*`). Engine questions go there, not to the pak session.
   Claude memory: `~/.claude/projects/C--Users-vojte-Developer-simutrans-122-0/memory/`.
-- **Pak:** `C:\Users\vojte\Developer\simutrans-custom-czech-pak128` (VZ vehicle families, signals, stations). Built objects:
+- **Pak:** `~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128` (VZ vehicle families, signals, stations). Built objects:
   `build/VZ-<City>-<mode>/`. Requests go through the **fleet desk** session (see [rules/pak-objects.md](rules/pak-objects.md)).
   Claude memory: `~/.claude/projects/C--Users-vojte-Developer-simutrans-custom-czech-pak128/memory/`.
-- **Save game:** `D:\OneDrive\Documents\Simutrans\save\` — current save `FORK-CZR-VZ.sve` (~400 MB, migrated from the CZR pak to VZ
+- **Save game:** `~/Library/CloudStorage/OneDrive-Personal/Documents/Simutrans/save/` — current save `FORK-CZR-VZ.sve` (~400 MB, migrated from the CZR pak to VZ
   objects by binary name rewrite). Only the engine's save session touches it.
 
 ## Services other sessions provide
@@ -32,5 +32,14 @@ trams, 10 Ostrava/Most trams, 3a Brno bus/trolleybus, 5a Prague trolleybus/bus, 
 trolleybus/bus, a4 Havířov/Karviná/Orlová, 6b ODIS regional, b2 MD-CR. All of that now lives in this repo's KB.
 
 ## Files outside the repo that matter
-- `D:/OneDrive/Documents/Personal/Transport Fun/Simutrans-Timetable/` — the **working folder**: sheets + `pipeline/` with raw data.
+- `~/Documents/personal/transport fun/Simutrans-Timetable/` — the **working folder** (OneDrive): sheets + `pipeline/` with raw data.
+
+## Only the Mac (since 2 Dec 2026)
+The Windows PC is gone for good (owner, 2 Dec 2026). Paths written on it (`C:/Users/vojte/…`, `D:/OneDrive/…`) still sit in
+pipeline configs and old notes. The pak repo path matters where a step reads the pak checkout (`00_pak_objects.py`, `04b_pak.py`,
+`06_render.py`, `config.pak.repo`); point it at `~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128` with
+`os.path.expanduser` when you next run that pipeline (done: havirov-karvina-orlova). Still on `C:/` on 2 Dec: the five
+odis-regional configs (and their `authoring/*_config.py`), pelhrimov, pid-regional, plzen-bus, plzen-trolleybus, brno-bus,
+brno-trolleybus, olomouc-bus, most-litvinov-bus, pardubice and praha-bus. Sheets render unchanged from their stored
+`pak_objects` files; only a pak refresh needs the path. Files written on Windows are CRLF; the same render on the Mac is LF.
 - `~/Documents/personal/transport fun/Trains.md`, `Train Durations.md` — older personal notes on trains (not used by pipelines).
