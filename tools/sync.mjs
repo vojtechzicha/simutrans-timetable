@@ -203,7 +203,11 @@ function main() {
     console.log(`  ${rep.outside.join(', ')}`);
   }
   try {
-    execFileSync('git', ['-C', REPO, 'fetch', '--quiet', 'origin', 'main'], { stdio: 'ignore', timeout: 20000 });
+    // BatchMode + SIGKILL: a stale SSH connection must not hang the sync (2 Dec 2026).
+    execFileSync('git', ['-C', REPO, 'fetch', '--quiet', 'origin', 'main'], {
+      stdio: 'ignore', timeout: 20000, killSignal: 'SIGKILL',
+      env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_SSH_COMMAND: 'ssh -o BatchMode=yes -o ConnectTimeout=10' },
+    });
     const behind = execFileSync('git', ['-C', REPO, 'rev-list', '--count', 'HEAD..origin/main', '--', 'data/built.json']).toString().trim();
     if (behind !== '0') console.log(`\nThe owner marked lines on the site since this checkout (${behind} commit(s) on origin/main): git pull before you commit.`);
   } catch { /* offline: nothing to compare */ }

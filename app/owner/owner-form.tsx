@@ -38,7 +38,7 @@ export default function OwnerForm() {
   if (state.owner)
     return (
       <div className={styles.card}>
-        <p>You are signed in on this browser.</p>
+        <p>You are signed in.</p>
         <div className={styles.row}>
           <Link href={back} className={styles.primary}>Back</Link>
           <button className={styles.button} onClick={signOut}>Sign out</button>
@@ -46,7 +46,7 @@ export default function OwnerForm() {
       </div>
     );
   if (!state.configured)
-    return <p className={styles.err}>Sign-in is not set up on this server: OWNER_PASSWORD is missing.</p>;
+    return <p className={styles.err}>Sign-in isn&apos;t set up yet.</p>;
   return (
     <form className={styles.card} onSubmit={signIn}>
       <label htmlFor="pw">Password</label>

@@ -10,8 +10,7 @@ export default function OwnerPage() {
     <main className={`wrap ${styles.page}`}>
       <h1 className="display">Owner sign-in</h1>
       <p className={styles.lede}>
-        Signed in, each sheet page lets you tick the lines you have built in your save. Everyone else sees the same marks,
-        read-only. One password, kept on the server; this browser stays signed in for a year.
+        Sign in to tick the lines you have built in the game.
       </p>
       <Suspense>
         <OwnerForm />

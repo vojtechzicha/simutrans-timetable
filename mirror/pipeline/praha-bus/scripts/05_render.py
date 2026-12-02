@@ -624,7 +624,7 @@ def main():
   <div>
     <div class="eyebrow">Praha · autobusy MHD · linky 100–299 a příměstské linky s nimi · hra proti jízdnímu řádu PID</div>
     <h1>{esc(s["title"])}</h1>
-    <p class="lede">Every Prague city bus line (PID 100–299) against the save game, with the regional lines that run on a city line's buses or interleaved with one{reg_lede}. The game check below lists every game line with its buses and stops against the PID timetable of {int(G["service_date"][6:])} September 2026.{later_txt}{x_txt} It shows which lines have no vehicles, which serve other stops, and which PID lines are not built. Each line card then gives the timetable, the Simutrans schedule, the stops, and the buses that ran it on Friday {int(vd[8:])} September (seznam-autobusu.cz deployment records) with their liveries and pak128 objects, for DPP and every other operator alike. Companion to the Prague tram and trolleybus sheets.</p>
+    <p class="lede">Every Prague city bus line (PID 100–299), with the regional lines that run on their buses and the other city lines that go with them. Each card gives the Simutrans schedule and the buses. PID timetable of {int(G["service_date"][6:])} September 2026{" (some lines " + day(LATER["service_date"]) + ")" if LATER else ""}; buses as they ran on Friday {int(vd[8:])} September.</p>
   </div>
   <div class="stats">
     <div class="stat"><b>{len([L for L in bus if L not in JDF])}</b><span>PID bus lines</span></div>

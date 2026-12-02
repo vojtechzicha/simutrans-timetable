@@ -1,4 +1,4 @@
-import { createdAt, fmtDate, REGION_ORDER, sheetName, sheets, shortDay, sourceFolder, syncedAt, updatedAt } from '@/lib/data';
+import { createdAt, fmtDate, REGION_ORDER, sheetName, sheets, shortDay, updatedAt } from '@/lib/data';
 import { gameChanged, gameSummary, sheetGame } from '@/lib/built';
 import { bundledRegister } from '@/lib/built-data';
 import SheetBoard, { type BoardRow } from './sheet-board';
@@ -32,8 +32,7 @@ export default function Home() {
   });
   const regions = [...REGION_ORDER, ...new Set(rows.map((r) => r.region).filter((r) => !REGION_ORDER.includes(r)))];
   const count = (st: string) => rows.filter((r) => r.status === st).length;
-  const pipelines = new Set(sheets.map((s) => s.pipeline).filter(Boolean)).size;
-  const publishes = sheets.reduce((n, s) => n + (s.history?.publishCount ?? 0), 0);
+  const inGame = rows.reduce((n, r) => n + (r.gameBuilt ?? 0), 0);
 
   return (
     <main className="wrap">
@@ -45,19 +44,14 @@ export default function Home() {
           </h1>
           <p className={styles.lede}>
             Real Czech timetables and vehicle allocations, turned into the values typed into the Simutrans fork — one sheet per city,
-            mode or rail corridor. Each sheet keeps its own design; this board adds its sources, how it is rebuilt, and its dates.
+            mode or rail corridor, with its dates and what is already built in the game.
           </p>
         </div>
         <dl className={styles.stats}>
           <div><dt>Sheets</dt><dd className="mono">{rows.length}</dd></div>
           <div><dt>Active</dt><dd className="mono">{count('active')}</dd></div>
           <div><dt>Archived</dt><dd className="mono">{count('archived') + count('superseded')}</dd></div>
-          <div><dt>Pipelines</dt><dd className="mono">{pipelines}</dd></div>
-          <div><dt>Publishes</dt><dd className="mono">{publishes}</dd></div>
-          <div className={styles.wide}>
-            <dt>Last sync</dt>
-            <dd className="mono" title={sourceFolder}>{fmtDate(syncedAt, true)}</dd>
-          </div>
+          <div><dt>Lines in game</dt><dd className="mono">{inGame}</dd></div>
         </dl>
       </section>
       <SheetBoard rows={rows} regions={regions} />

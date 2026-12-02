@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return Response.json({ error: 'Cross-site request refused.' }, { status: 403 });
-  if (!ownerConfigured()) return Response.json({ error: 'Sign-in is not set up: OWNER_PASSWORD is missing on the server.' }, { status: 503 });
+  if (!ownerConfigured()) return Response.json({ error: "Sign-in isn't set up yet." }, { status: 503 });
   let given = '';
   try {
     given = String((await request.json())?.password ?? '');

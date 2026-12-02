@@ -45,8 +45,8 @@ session from a save export.
   HttpOnly cookie. Saving commits `data/built.json` through the GitHub contents API (`GITHUB_TOKEN`: a fine-grained token for this
   repo with Contents read and write). Each save is one commit and redeploys the board. Under `pnpm dev` with no token, saving
   writes the local file.
-- Sessions don't edit `data/built.json` by hand except to carry marks across a card rename the owner has confirmed. When you do,
-  say so in the commit.
+- Sessions don't edit `data/built.json` by hand except to carry marks across a card rename the owner has confirmed, or to
+  re-baseline a change that is wording only, with nothing to enter in the game (Prague bus v37 intro). When you do, say so in the commit.
 
 ## Seed (owner, 2 Dec 2026)
 Built: Prague bus (all but BB1 + BB2), Prague trams, Prague trolleybuses, Brno trams (both sheets), Ostrava buses, trams and

@@ -9,7 +9,7 @@ export default function Frame({ src, title, name }: { src: string; title: string
   return (
     <section className={`${styles.frameWrap} ${wide ? styles.wide : ''}`}>
       <div className={styles.frameBar}>
-        <span className="mono">{src}</span>
+        <span>{title}</span>
         <span className={styles.frameActions}>
           <button onClick={() => setWide((w) => !w)}>{wide ? 'Show details' : 'Full width'}</button>
           <a href={src} target="_blank" rel="noreferrer">Open sheet ↗</a>

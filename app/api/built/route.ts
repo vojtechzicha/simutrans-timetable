@@ -42,7 +42,7 @@ function describe(prev: BuiltEntry | undefined, next: BuiltEntry, labels: Map<st
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return Response.json({ error: 'Cross-site request refused.' }, { status: 403 });
   if (!isOwner(request.cookies.get(OWNER_COOKIE)?.value)) return Response.json({ error: 'Sign in first.' }, { status: 401 });
-  if (!storeWritable()) return Response.json({ error: 'Saving is not set up: GITHUB_TOKEN is missing on the server.' }, { status: 503 });
+  if (!storeWritable()) return Response.json({ error: "Saving isn't set up yet." }, { status: 503 });
 
   let edit: BuiltEdit;
   try {

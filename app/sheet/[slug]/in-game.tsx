@@ -69,7 +69,7 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
       if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
       setEntry((j.register as Register).sheets[slug]);
       setEditing(false);
-      setMsg({ ok: true, text: 'Saved to the register. The list of all sheets catches up after the redeploy (a minute or two).' });
+      setMsg({ ok: true, text: 'Saved. The list of sheets updates in a minute or two.' });
     } catch (e) {
       setMsg({ ok: false, text: `Not saved: ${e instanceof Error ? e.message : String(e)}` });
     } finally {
@@ -98,15 +98,12 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
 
       {/* ——— summary ——— */}
       {game.kind === 'unrecorded' && (
-        <p className={styles.unrecorded}>
-          <b>Not recorded yet.</b> Until you go through this sheet, every line on it counts as built: any change comes with the
-          in-game change list.
-        </p>
+        <p className={styles.unrecorded}><b>Not recorded yet.</b> Tick the lines you have built.</p>
       )}
       {game.kind === 'reference' && <p className={styles.lede}><b>Not used in the game.</b> {game.note}</p>}
       {game.kind === 'whole' && (
         <p className={styles.lede}>
-          {game.state === 'not-built' ? <b>Not built in the game.</b> : <><b>Built in the game</b> as one unit (the sheet has no line cards){game.at && <>, {fmtDate(game.at)}</>}.</>}
+          {game.state === 'not-built' ? <b>Not built.</b> : <><b>Built</b>{game.at && <>, {fmtDate(game.at)}</>}.</>}
         </p>
       )}
       {game.kind === 'lines' && !editing && (
@@ -122,15 +119,12 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
           </div>
         </>
       )}
-      {'checked' in game && game.checked && <p className={styles.small}>Checked by you on {fmtDate(game.checked)}.</p>}
+      {'checked' in game && game.checked && <p className={styles.small}>Checked {fmtDate(game.checked)}</p>}
 
       {/* ——— changed since built ——— */}
       {!editing && game.kind === 'lines' && game.changed > 0 && (
         <div className={styles.alert}>
-          <p>
-            These cards changed after you built them. The game still has the old values: enter the change, then mark it
-            entered.
-          </p>
+          <p>Changed since you built them:</p>
           <ul>
             {game.lines.filter((l) => l.state === 'changed').map((l) => (
               <li key={l.id}>
@@ -149,25 +143,19 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
       )}
       {!editing && game.kind === 'whole' && game.state === 'changed' && (
         <div className={styles.alert}>
-          <p>The sheet changed after you built it ({fmtDate(game.at)}). Enter the change in the game, then mark it entered.</p>
+          <p>Changed since you built it ({fmtDate(game.at)}).</p>
           {canEdit && <button className={styles.mini} disabled={busy} onClick={() => save([], [CONFIRM_WHOLE], { whole: true, reference: false })}>Entered</button>}
         </div>
       )}
       {!editing && game.kind === 'lines' && game.outsideChanged && (
         <div className={styles.alert}>
-          <p>
-            The sheet outside the line cards changed since you checked it on {fmtDate(game.outsideAt)}: station stands, plans or
-            vehicle sections, or often just the counts. Check whether anything there is in the game.
-          </p>
+          <p>Other parts of the sheet changed since {fmtDate(game.outsideAt)} (stands, vehicles or just the totals).</p>
           {canEdit && <button className={styles.mini} disabled={busy} onClick={() => confirm([CONFIRM_OUTSIDE])}>Checked</button>}
         </div>
       )}
       {game.kind === 'lines' && game.orphans.length > 0 && (
         <div className={styles.alert}>
-          <p>
-            Marked built, but the sheet no longer has these cards (merged, split or renamed). Check them in the game and mark
-            the card that replaced them.
-          </p>
+          <p>Built, but no longer on the sheet (merged or renamed). Tick the line that replaced them:</p>
           <ul>{game.orphans.map((o) => <li key={o.id}><b>{o.label}</b> <span className={styles.small}>built {fmtDate(o.at)}</span></li>)}</ul>
         </div>
       )}
@@ -192,7 +180,7 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
       {game.kind === 'lines' && !editing && (
         <p className={styles.legend}>
           <span className={`${styles.key} ${styles.built}`} /> built <span className={`${styles.key} ${styles.changed}`} /> changed since{' '}
-          <span className={`${styles.key} ${styles['not-built']}`} /> not built · click a line to open its card
+          <span className={`${styles.key} ${styles['not-built']}`} /> not built
         </p>
       )}
 
@@ -202,7 +190,7 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
           {!reference && lines.length > 0 && (
             <>
               <p className={styles.small}>
-                Tick every line you have built in the save. <b className="mono">{lines.filter((l) => draft.has(l.id)).length}</b> of {lines.length} ticked.
+                <b className="mono">{lines.filter((l) => draft.has(l.id)).length}</b> of {lines.length} ticked
               </p>
               <div className={styles.row}>
                 <button className={styles.mini} onClick={() => setDraft(new Set([...draft, ...lines.map((l) => l.id)]))}>All</button>
@@ -224,7 +212,7 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
               </ul>
               {game.kind === 'lines' && game.orphans.length > 0 && (
                 <>
-                  <p className={styles.small}>Marks on cards that are gone (untick to drop):</p>
+                  <p className={styles.small}>No longer on the sheet (untick to remove):</p>
                   <ul className={styles.lines}>
                     {game.orphans.map((o) => (
                       <li key={o.id}>
@@ -240,11 +228,11 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
           )}
           {!reference && !lines.length && (
             <label className={styles.check}>
-              <input type="checkbox" checked={whole} onChange={(e) => setWhole(e.target.checked)} /> Built in the game (whole sheet)
+              <input type="checkbox" checked={whole} onChange={(e) => setWhole(e.target.checked)} /> Built
             </label>
           )}
           <label className={styles.check}>
-            <input type="checkbox" checked={reference} onChange={(e) => setReference(e.target.checked)} /> Not used in the game (a reference sheet)
+            <input type="checkbox" checked={reference} onChange={(e) => setReference(e.target.checked)} /> Not used in the game
           </label>
           <div className={styles.row}>
             <button className={styles.primary} disabled={busy} onClick={() => save([...draft], [], { whole, reference })}>
@@ -259,14 +247,14 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
       {!editing && canEdit && (
         <div className={styles.row}>
           <button className={styles.primary} onClick={startEdit}>
-            {game.kind === 'unrecorded' ? 'Go through this sheet' : 'Mark built lines'}
+            Edit
           </button>
         </div>
       )}
-      {owner && !live.writable && <p className={styles.small}>Saving is not set up on this server (GITHUB_TOKEN).</p>}
+      {owner && !live.writable && <p className={styles.small}>Saving isn&apos;t set up yet.</p>}
       {!owner && (
         <p className={styles.small}>
-          <Link href={`/owner?next=/sheet/${slug}`}>Sign in</Link> to mark lines.
+          <Link href={`/owner?next=/sheet/${slug}`}>Sign in</Link> to edit
         </p>
       )}
       {msg && <p className={msg.ok ? styles.ok : styles.err} role="status">{msg.text}</p>}
