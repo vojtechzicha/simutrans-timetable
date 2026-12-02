@@ -33,7 +33,8 @@ The working folder is the source of truth for pipelines and data; this repo is t
    - No claude.ai artifacts (owner, 23 Nov 2026): never publish a sheet, report or anything else with the Artifact tool, and never
      link one from the site. Old artifact links inside sheets are rewritten to `/sheet/<slug>` by `pnpm sync` (it lists any it
      cannot map); old ones in the KB render as links to the sheet's page or as plain text.
-7. Check the "Built in the game and changed since" block that `pnpm sync` prints: every line in it goes on the change list.
+7. Check the "Built in the game and changed since" block that `pnpm sync` prints. Every line in it goes on the change list, but it
+   is only a floor: build the list from the sheet's diff, including parts outside the cards (stands, vehicle sections).
    Tell the owner what changed **and the in-game change list**: line, entry, old → new Every/Offset/Also at, vehicles in/out.
 8. Update `data/catalog.json` (dataDay, status, notes) and, if a rule changed, `kb/rules/*` + an entry in `kb/lessons.md`.
    A publish made from a session in this repo is not mined (the miner skips this project folder): append it to the sheet's

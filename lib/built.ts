@@ -25,6 +25,8 @@ export interface BuiltEntry {
   note?: string;
   lines?: Record<string, Mark>;
   whole?: Mark;
+  /** The sheet's text outside its cards (stands, station plans, vehicle sections) when the owner last checked it. */
+  outside?: { at: string; hash: string };
 }
 
 export interface Register {
@@ -43,10 +45,22 @@ export type SheetGame =
   | { kind: 'unrecorded' }
   | { kind: 'reference'; checked: string | null; note: string | null }
   | { kind: 'whole'; checked: string | null; state: LineState; at: string | null }
-  | { kind: 'lines'; checked: string | null; lines: GameLine[]; orphans: { id: string; label: string; at: string }[]; built: number; changed: number; total: number };
+  | {
+      kind: 'lines'; checked: string | null; lines: GameLine[]; orphans: { id: string; label: string; at: string }[];
+      built: number; changed: number; total: number;
+      /** text outside the cards changed since the owner last checked it (often only counts; sometimes stands) */
+      outsideChanged: boolean; outsideAt: string | null;
+    };
+
+/** The parts of a sheet's index the register is checked against (data/sheets.json). */
+export interface SheetIndex {
+  lines?: LineInfo[];
+  textHash?: string;
+  outsideHash?: string;
+}
 
 /** The game state of one sheet, from its line index and its register entry. */
-export function sheetGame(sheet: { lines?: LineInfo[]; textHash?: string }, entry: BuiltEntry | undefined): SheetGame {
+export function sheetGame(sheet: SheetIndex, entry: BuiltEntry | undefined): SheetGame {
   if (!entry) return { kind: 'unrecorded' };
   const checked = entry.checked ?? null;
   if (entry.reference) return { kind: 'reference', checked, note: entry.note ?? null };
@@ -66,7 +80,8 @@ export function sheetGame(sheet: { lines?: LineInfo[]; textHash?: string }, entr
     .map(([id, m]) => ({ id, label: m.label ?? id, at: m.at }));
   const changed = lines.filter((l) => l.state === 'changed').length;
   const built = lines.filter((l) => l.state === 'built').length + changed;
-  return { kind: 'lines', checked, lines, orphans, built, changed, total: lines.length };
+  const outsideChanged = built > 0 && !!entry.outside && entry.outside.hash !== sheet.outsideHash;
+  return { kind: 'lines', checked, lines, orphans, built, changed, total: lines.length, outsideChanged, outsideAt: entry.outside?.at ?? null };
 }
 
 /** One-word summary for the board and filters. */
@@ -79,12 +94,17 @@ export function gameSummary(g: SheetGame): GameSummary {
 export const gameChanged = (g: SheetGame) =>
   (g.kind === 'lines' ? g.changed + g.orphans.length : g.kind === 'whole' && g.state === 'changed' ? 1 : 0);
 
+/** confirm tokens that are not line ids */
+export const CONFIRM_WHOLE = '*';
+export const CONFIRM_OUTSIDE = '*outside';
+
 /** What the owner sends when saving a sheet. */
 export interface BuiltEdit {
   slug: string;
   /** Line ids to keep or mark built (orphaned marks included when kept). */
   built: string[];
-  /** Built line ids whose change the owner has entered in the game: their mark takes the card's current text. */
+  /** Built line ids whose change the owner has entered in the game: their mark takes the card's current text.
+   *  CONFIRM_WHOLE for a sheet without cards, CONFIRM_OUTSIDE for the text outside the cards. */
   confirm: string[];
   /** Sheets without line cards: the whole sheet is built. */
   whole?: boolean;
@@ -95,7 +115,7 @@ export interface BuiltEdit {
 /** The register entry after the owner's edit. Pure: the server applies it to the live register. */
 export function applyEdit(
   prev: BuiltEntry | undefined,
-  sheet: { lines?: LineInfo[]; textHash?: string },
+  sheet: SheetIndex,
   edit: BuiltEdit,
   today: string,
 ): BuiltEntry {
@@ -115,7 +135,10 @@ export function applyEdit(
     next.reference = true;
     if (prev?.note) next.note = prev.note;
   } else if (!index.size && edit.whole) {
-    next.whole = prev?.whole && !confirm.has('*') ? prev.whole : { at: today, hash: sheet.textHash ?? '' };
+    next.whole = prev?.whole && !confirm.has(CONFIRM_WHOLE) ? prev.whole : { at: today, hash: sheet.textHash ?? '' };
+  }
+  if (Object.keys(lines).length && sheet.outsideHash) {
+    next.outside = prev?.outside && !confirm.has(CONFIRM_OUTSIDE) ? prev.outside : { at: today, hash: sheet.outsideHash };
   }
   if (!edit.reference && prev?.note && !prev.reference) next.note = prev.note;
   return next;

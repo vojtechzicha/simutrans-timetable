@@ -60,6 +60,7 @@ export interface Sheet {
   lastUpdated?: string | null;
   // line index from tools/lines.mjs (pnpm sync)
   textHash?: string;
+  outsideHash?: string;
   lines?: LineInfo[];
 }
 

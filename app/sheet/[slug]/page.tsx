@@ -43,7 +43,7 @@ export default async function SheetPage({ params }: PageProps<'/sheet/[slug]'>) 
           <p className={styles.callout}>Superseded by <Link href={`/sheet/${superseded.slug}`}>{sheetName(superseded)}</Link>.</p>
         )}
 
-        <InGame slug={s.slug} lines={s.lines ?? []} textHash={s.textHash ?? ''} initial={bundledRegister.sheets[s.slug]} frame="sheet" />
+        <InGame slug={s.slug} lines={s.lines ?? []} textHash={s.textHash ?? ''} outsideHash={s.outsideHash ?? ''} initial={bundledRegister.sheets[s.slug]} frame="sheet" />
 
         <h2>Dates</h2>
         <dl className={styles.facts}>

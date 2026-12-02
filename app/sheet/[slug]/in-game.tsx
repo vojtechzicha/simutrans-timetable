@@ -3,13 +3,14 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { fmtDate } from '@/lib/format';
-import { sheetGame, type BuiltEntry, type LineInfo, type Register } from '@/lib/built';
+import { CONFIRM_OUTSIDE, CONFIRM_WHOLE, sheetGame, type BuiltEntry, type LineInfo, type Register } from '@/lib/built';
 import styles from './in-game.module.css';
 
 interface Props {
   slug: string;
   lines: LineInfo[];
   textHash: string;
+  outsideHash: string;
   initial: BuiltEntry | undefined;
   /** name of the iframe the sheet is shown in, so a line opens at its card */
   frame: string;
@@ -21,7 +22,7 @@ interface Live {
 }
 
 /** "In the game": which lines of this sheet the owner has built in the save, and ticking them. */
-export default function InGame({ slug, lines, textHash, initial, frame }: Props) {
+export default function InGame({ slug, lines, textHash, outsideHash, initial, frame }: Props) {
   const [entry, setEntry] = useState<BuiltEntry | undefined>(initial);
   const [live, setLive] = useState<Live>({ owner: false, writable: false });
   const [editing, setEditing] = useState(false);
@@ -44,7 +45,7 @@ export default function InGame({ slug, lines, textHash, initial, frame }: Props)
     return () => { gone = true; };
   }, [slug]);
 
-  const game = useMemo(() => sheetGame({ lines, textHash }, entry), [lines, textHash, entry]);
+  const game = useMemo(() => sheetGame({ lines, textHash, outsideHash }, entry), [lines, textHash, outsideHash, entry]);
   const href = (id: string) => `/sheets/${slug}.html#${id}`;
 
   function startEdit() {
@@ -149,7 +150,16 @@ export default function InGame({ slug, lines, textHash, initial, frame }: Props)
       {!editing && game.kind === 'whole' && game.state === 'changed' && (
         <div className={styles.alert}>
           <p>The sheet changed after you built it ({fmtDate(game.at)}). Enter the change in the game, then mark it entered.</p>
-          {canEdit && <button className={styles.mini} disabled={busy} onClick={() => save([], ['*'], { whole: true, reference: false })}>Entered</button>}
+          {canEdit && <button className={styles.mini} disabled={busy} onClick={() => save([], [CONFIRM_WHOLE], { whole: true, reference: false })}>Entered</button>}
+        </div>
+      )}
+      {!editing && game.kind === 'lines' && game.outsideChanged && (
+        <div className={styles.alert}>
+          <p>
+            The sheet outside the line cards changed since you checked it on {fmtDate(game.outsideAt)}: station stands, plans or
+            vehicle sections, or often just the counts. Check whether anything there is in the game.
+          </p>
+          {canEdit && <button className={styles.mini} disabled={busy} onClick={() => confirm([CONFIRM_OUTSIDE])}>Checked</button>}
         </div>
       )}
       {game.kind === 'lines' && game.orphans.length > 0 && (

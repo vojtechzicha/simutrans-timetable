@@ -34,6 +34,11 @@ session from a save export.
 - A mark stores the card id, its label, the date and the hash the owner built from. If a rebuild changes a built card, the hashes
   differ: the site shows the line amber ("changed since"), `pnpm sync` lists it, and the owner presses **Entered** after typing the
   change in.
+- A mark also keeps a hash of the sheet's text **outside** the cards: station stand tables, rail vehicle sections and depot notes.
+  Pelhřimov v8 changed only the stands, and no card. That hash moves on most publishes (header counts, version lines), so the site
+  shows it as a softer "check the rest of the sheet" note with a **Checked** button, and `pnpm sync` lists it separately.
+- `pnpm built --changed` and the sync block are a floor, not the change list. Build the change list from the diff of the
+  sheet: every built line whose values or vehicles moved, and anything outside the cards the owner types in (stands, vehicles).
 - A card that disappears (merged, split or renamed id) leaves an **orphan** mark. `pnpm sync` and the site list it, and the owner
   re-ticks the new card. Merging or splitting a built card is therefore an in-game change too: put it on the change list.
 - The site is static except `app/api/built` and `app/api/owner`. The sign-in is one password (`OWNER_PASSWORD`, Vercel env) and an

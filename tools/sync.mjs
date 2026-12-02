@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { extractLines, sheetTextHash } from './lines.mjs';
+import { extractLines, outsideTextHash, sheetTextHash } from './lines.mjs';
 import { builtReport } from './built.mjs';
 
 const REPO = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -127,6 +127,7 @@ function main() {
       contentChangedAt: prev && prev.sha256 === hash ? prev.contentChangedAt ?? syncedAt : syncedAt,
       syncedAt,
       textHash: sheetTextHash(html0),
+      outsideHash: outsideTextHash(html0),
       lines,
       history: provs.length
         ? {
@@ -196,6 +197,10 @@ function main() {
     console.log('\nBuilt in the game and changed since (give the owner the in-game change list; they confirm each line on the site):');
     for (const r of rep.changed) console.log(`  ~ ${r.sheet}: ${r.lines.join(', ')}`);
     for (const r of rep.orphans) console.log(`  ? ${r.sheet}: marked built but no such card on the sheet any more: ${r.lines.join(', ')}`);
+  }
+  if (rep.outside.length) {
+    console.log('Changed outside the line cards since the owner checked (stands, station plans, vehicle sections; often only counts):');
+    console.log(`  ${rep.outside.join(', ')}`);
   }
   try {
     execFileSync('git', ['-C', REPO, 'fetch', '--quiet', 'origin', 'main'], { stdio: 'ignore', timeout: 20000 });

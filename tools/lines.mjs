@@ -67,9 +67,12 @@ function cardTitle(card) {
 /**
  * @returns {{ id: string, label: string, title: string | null, aliases: string[], hash: string }[]}
  */
-export function extractLines(rawHtml) {
+export const extractLines = (rawHtml) => scan(rawHtml).lines;
+
+function scan(rawHtml) {
   const html = strip(rawHtml);
   const lines = [];
+  const ranges = []; // every card's [start, end), line or not, for outsideTextHash
 
   // 1. <article id="…"> cards (every city, bus, ODIS and PID sheet)
   const art = /<article\b[^>]*\bid="([^"]+)"[^>]*>/gi;
@@ -77,6 +80,7 @@ export function extractLines(rawHtml) {
     const end = elementEnd(html, m.index, 'article');
     const card = html.slice(m.index, end);
     art.lastIndex = end;
+    ranges.push([m.index, end]);
     // Not line cards: depot summaries (d-…, depot-…), Pardubice battery notes, and Ostrava bus "mirror" copies of lines
     // that are counted on another sheet (the Opavsko HSAD lines at sad Boženy Němcové).
     const cls = /\bclass="([^"]*)"/i.exec(m[0])?.[1] ?? '';
@@ -92,7 +96,7 @@ export function extractLines(rawHtml) {
       hash: hashText(textOf(card)),
     });
   }
-  if (lines.length) return lines;
+  if (lines.length) return { html, lines, ranges };
 
   // 2. Rail design pages: <h3 id="…">S4 Ústí · Praha-Bubny – Ústí nad Labem hl. n. · 5 vehicles</h3>, up to the next h2/h3.
   const heads = [...html.matchAll(/<h3\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h3>/gi)];
@@ -103,9 +107,26 @@ export function extractLines(rawHtml) {
     const end = Math.min(nm ? nm.index : html.length, heads[i + 1]?.index ?? html.length);
     const head = textOf(m[2]);
     const [label, ...rest] = head.split(' · ');
+    ranges.push([m.index, end]);
     lines.push({ id: m[1], label: label.trim(), title: rest.join(' · ') || null, aliases: [], hash: hashText(textOf(html.slice(m.index, end))) });
   }
-  return lines;
+  return { html, lines, ranges };
+}
+
+/**
+ * Hash of the sheet's text outside its cards: station stand tables, rail vehicle sections, depot notes. The owner types some of
+ * that into the game too (Pelhřimov v8 changed only the stands), so a mark also keeps this hash.
+ */
+export function outsideTextHash(rawHtml) {
+  const { html, ranges } = scan(rawHtml);
+  let out = '';
+  let at = 0;
+  for (const [a, b] of ranges.sort((x, y) => x[0] - y[0])) {
+    if (a < at) continue;
+    out += html.slice(at, a) + ' ';
+    at = b;
+  }
+  return hashText(textOf(out + html.slice(at)));
 }
 
 /** Hash of a whole sheet's visible text, for sheets with no line cards (marked as one unit). */

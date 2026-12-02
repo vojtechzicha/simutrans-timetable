@@ -33,6 +33,7 @@ function describe(prev: BuiltEntry | undefined, next: BuiltEntry, labels: Map<st
   if (next.whole && !prev?.whole) parts.push('whole sheet built');
   if (!next.whole && prev?.whole) parts.push('whole sheet not built');
   if (next.whole && prev?.whole && next.whole !== prev.whole) parts.push('changes entered');
+  if (next.outside && prev?.outside && next.outside !== prev.outside) parts.push('checked outside the cards');
   if (next.reference && !prev?.reference) parts.push('not used in the game');
   if (!prev) parts.push('first recorded');
   return parts.join('; ') || 'checked, no change';
