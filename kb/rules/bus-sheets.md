@@ -174,6 +174,10 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   real game - aka have there scheduled stop"): the lines passing it get a timed entry there at the real minute (a through stop,
   no loop rule), worked from the slot plus the running time to it (`lines.json` `timed_stops`; the stop must be a core point).
   The card shows it as its own row; the stand layout comes from the village / engine session (stand bays, below).
+- **Stands at a transfer stop** (owner, 3 Dec 2026): each card row at the stop names its stand, and the sheet lists every stand
+  with its lines. Lines may share a stand only where they never meet there ("we can reuse those if they don't meet"); a
+  terminating line waits in a layover bay, not on a stand ("the terminating lines have layover bay, so count with that"), and
+  sets down on a stand that is free at that minute.
 
 ## Bus stations in the game (stand bays; owner, 29 Nov 2026)
 - A road stand is one stop tile in one travel direction. A bus drives to the exact tile its schedule names, and only a choose

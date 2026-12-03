@@ -1147,8 +1147,8 @@
    ],
    "stands": {
     "Divišov, náměstí": {
-     "*": "Divišov A4",
-     "arrive": "Divišov A4 (from the waiting bay)"
+     "*": "Divišov A3",
+     "arrive": "sets down at stand Divišov B1 (:10), then waits in a layover bay"
     }
    }
   },
@@ -1185,7 +1185,7 @@
    "stands": {
     "Divišov, náměstí": {
      "*": "Divišov A3",
-     "arrive": "Divišov A3 (from the waiting bay)"
+     "arrive": "sets down at stand Divišov B2 (:35), then waits in a layover bay"
     }
    }
   },
@@ -2133,7 +2133,7 @@
    "stands": {
     "Ostředek": {
      "*": "Ostředek 6",
-     "arrive": "Ostředek 6"
+     "arrive": "arrives at stand Ostředek 6"
     }
    }
   },
@@ -2637,7 +2637,7 @@
     {
      "id": "Ostředek 1",
      "where": "2898,2473, west kerb (southbound)",
-     "line": "770 to Benešov; also 770 Ostředek leaving for Benešov (14:00, 16:00)"
+     "line": "770 to Benešov; 770 Ostředek leaving for Benešov (even hours: they never meet)"
     },
     {
      "id": "Ostředek 2",
@@ -2652,7 +2652,7 @@
     {
      "id": "Ostředek 4",
      "where": "2898,2475, east kerb (northbound)",
-     "line": "770 to Uhlířské Janovice; also 770 Ostředek arriving from Benešov (14:00, 16:00)"
+     "line": "770 to Uhlířské Janovice; 770 Ostředek arriving from Benešov (even hours: they never meet)"
     },
     {
      "id": "Ostředek 5",
@@ -2673,25 +2673,25 @@
   },
   {
    "name": "Divišov, náměstí",
-   "intro": "6 stands and 2 waiting bays, one line per stand.",
+   "intro": "5 stands and 2 layover bays. Lines share a stand only where they never meet there.",
    "rows": [
     {
      "dir": "Towards Vlašim and Uhlířské Janovice (real stand A)",
-     "stands": 4,
-     "lines": "791 (:15), 406 (:16), 790 (:20), 789 (:25, odd hours)"
+     "stands": 3,
+     "lines": "791 (:15), 406 (:16); 790 (:20) and 789 (:25, odd hours) one after the other"
     },
     {
      "dir": "Towards Benešov and Praha (real stand B)",
      "stands": 2,
-     "lines": "791 (:45), 406 (:46)"
+     "lines": "791 (:45), 406 (:46); 789 sets down at :10 and 790 at :35, when they are free"
     },
     {
-     "dir": "Waiting bays",
+     "dir": "Layover bays",
      "stands": 2,
-     "lines": "789 (in :10, to its stand for :25) and 790 (in :35, to its stand for :20): both wait at :10–:20"
+     "lines": "789 (:10–:25) and 790 (:35–:20)"
     }
    ],
-   "note": "Tiles not chosen yet; not tried in the game. One stand more than the village session counted: it let 790 and 789 share a stand (790 leaves :20, 789 comes :25) and set down on a B stand.",
+   "note": "Tiles not chosen yet; not tried in the game.",
    "stand_list": [
     {
      "id": "Divišov A1",
@@ -2706,22 +2706,17 @@
     {
      "id": "Divišov A3",
      "where": "towards Vlašim",
-     "line": "790 (passengers alight here too, then it leaves at :20)"
-    },
-    {
-     "id": "Divišov A4",
-     "where": "towards Vlašim",
-     "line": "789 (passengers alight here too, then it leaves at :25)"
+     "line": "790 (leaves :20), then 789 (leaves :25, odd hours): 789 comes off its layover bay only after 790 has left"
     },
     {
      "id": "Divišov B1",
      "where": "towards Benešov",
-     "line": "791 to Benešov"
+     "line": "791 to Benešov (:45); 789 sets down here at :10"
     },
     {
      "id": "Divišov B2",
      "where": "towards Benešov",
-     "line": "406 to Praha"
+     "line": "406 to Praha (:46); 790 sets down here at :35"
     }
    ]
   }

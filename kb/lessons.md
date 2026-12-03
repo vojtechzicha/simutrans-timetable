@@ -583,3 +583,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   branches of 406?" → the values were right (checked trip by trip: Vlašim 13:20 → Divišov 13:46 → Ostředek 14:00), but the rows
   were in core-point order and each listed its own clock times from 12:00, so the pairs could not be read. Timing-point rows now
   follow the route and show the same buses' times as the leg's terminal row.
+- **3 Dec (later):** "can you mark each line which takes which stand? Just so I don't accidently put more than one line to one?" →
+  stands numbered (Ostředek 1–7, Divišov A/B) on every card row at the stop and listed per stop. Then "the terminating lines have
+  layover bay, so count with that - and yes to 770, we can reuse those if they don't meet": lines that never meet may share a
+  stand (Divišov back to 5: 790 then 789 on A3, their set-downs on free B stands).

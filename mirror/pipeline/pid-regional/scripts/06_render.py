@@ -110,7 +110,7 @@ def leg_rows(s, timed=(), stands=None):
         # which stand the line uses at a transfer stop (lines.json stands; owner, 3 Dec 2026: "mark each line which takes which
         # stand ... so I don't accidently put more than one line to one")
         if stand_of(g['fr'], g['to']): stop += f'<br><small><b>stand {E(stand_of(g["fr"], g["to"]))}</b></small>'
-        if stand_of(g['to'], g['fr']) and stands.get(g['to'], {}).get('arrive'): stop += f'<br><small><b>arrives at stand {E(stands[g["to"]]["arrive"])}</b></small>'
+        if stands.get(g['to'], {}).get('arrive'): stop += f'<br><small><b>{E(stands[g["to"]]["arrive"])}</b></small>'
         if g['untimed']:
             rows.append(f'<tr><td>{stop}</td><td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable (empty return; leaves on arrival), {g["rt"]} min</td></tr>')
             continue
@@ -350,7 +350,7 @@ for st in CF.get('stations') or []:
                 + ''.join(f'<tr><td>{E(r["dir"])}</td><td class="n">{E(str(r["stands"]))}</td><td>{E(r["lines"])}</td></tr>' for r in st['rows'])
                 + '</tbody></table></div>' + (f'<p class="sub">{E(st["note"])}</p>' if st.get('note') else ''))
     if st.get('stand_list'):
-        st_html += ('<div class="types"><table class="tlist"><thead><tr><th>Stand</th><th>Where</th><th>Line (one per stand)</th></tr></thead><tbody>'
+        st_html += ('<div class="types"><table class="tlist"><thead><tr><th>Stand</th><th>Where</th><th>Lines (shared only where they never meet)</th></tr></thead><tbody>'
                     + ''.join(f'<tr><td><b>{E(x["id"])}</b></td><td>{E(x["where"])}</td><td>{E(x["line"])}</td></tr>' for x in st['stand_list'])
                     + '</tbody></table></div>')
 if st_html: st_html = '<h2 id="stations">Transfer stops</h2>' + st_html
