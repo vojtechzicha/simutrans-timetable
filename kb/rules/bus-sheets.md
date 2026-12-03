@@ -182,6 +182,11 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   PID's own (owner: "we don't invent, but present the actual stand numbers and layout"): `08c_real_stands.py` lists each PID
   stand with its lines, the buses on it at once and where it lies; the cards' Stand column gives the line's PID stand. The
   earlier rules below (waiting lines only; own stand per waiting line) are superseded by this.
+  **A bay holds one bus** (owner, 4 Dec 2026: "how can ostředek use 1 stand with multiple buses? That's why we had A1, A2 - I've
+  tried"): a PID stand where buses stand at once becomes a row of bays (A → A1, A2; 2 → 2a, 2b; 1 = reached last, for the bus
+  that comes in first); lines that never meet there share a bay. Judge each stop by what it is ("Loket is a točna, so no
+  directions. Use your knowledge of the situation"): a turning loop with one PID stand is one row of bays; Ostředek and Divišov
+  keep the owner's tested marks (hand-set `stations` entries with `hand`).
 - **Only where a bus waits** (owner, 3 Dec 2026: "The waiting one should only count. Aka at least one line is waiting
   (different arrival / departure)"): a guaranteed connection alone is not a transfer stop. A line gets a timing point there only
   if it waits (arrival before departure on at least half its afternoon trips); a line passing on its minute gets none (524 at

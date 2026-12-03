@@ -602,3 +602,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   makes changes work although 770 / 798 show no wait. Then the intent: find real hubs with the waiting test, time every line at a
   hub at its real minute (no holding later), and use PID's real stands instead of invented ones. 35 hubs, 115 PID stands; 401,
   406, 337 (built) and 333 (Prague) on the change lists.
+- **4 Dec (later):** "the stands are wrong again - how can ostředek use 1 stand with multiple buses? That's why we had A1, A2 -
+  I've tried", then "Loket is a točna, so no directions. Use your knowledge of the situation" → PID's stand numbers are kept,
+  but a stand with several buses at once is a row of bays; turning loops are one row; the owner's tested marks win. A mechanical
+  direction test (prev/next stop) flagged loops and bus stations falsely: judge the kind of stop instead.
