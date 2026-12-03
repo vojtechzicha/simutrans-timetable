@@ -750,7 +750,7 @@
    "stands": {
     "Beroun, autobusové nádraží": {
      "Všeradice, zámek": "2",
-     "arrive": "arrives at Beroun, autobusové nádraží, stand 5",
+     "arrive": "arrives at Beroun, autobusové nádraží, stand 5b",
      "Nižbor, Šnárová": "4"
     }
    }
@@ -1066,7 +1066,7 @@
      "Broumy, radnice": "3",
      "Branov": "3",
      "Skryje": "3",
-     "Liteň, náměstí": "5"
+     "Liteň, náměstí": "5a"
     }
    }
   },
@@ -1611,8 +1611,8 @@
      "direction": "arrivals",
      "stands": [
       {
-       "stand": "stand 1",
-       "note": "1 bus at once · 10 m south-east",
+       "stand": "1",
+       "note": "PID stand 1 · 10 m south-east",
        "lines": [
         "637 ends here",
         "638 ends here",
@@ -1626,8 +1626,8 @@
      "direction": "towards Všeradice and Zdice",
      "stands": [
       {
-       "stand": "stand 2",
-       "note": "1 bus at once · 10 m south-west",
+       "stand": "2",
+       "note": "PID stand 2 · 10 m south-west",
        "lines": [
         "631 ends here",
         "631 → Všeradice :00",
@@ -1640,8 +1640,8 @@
      "direction": "towards Nový Jáchymov and Kublov",
      "stands": [
       {
-       "stand": "stand 3",
-       "note": "1 bus at once · 25 m south-west",
+       "stand": "3",
+       "note": "PID stand 3 · 25 m south-west",
        "lines": [
         "637 ends here",
         "637 → Kublov :00",
@@ -1657,8 +1657,8 @@
      "direction": "towards Kladno and Nižbor",
      "stands": [
       {
-       "stand": "stand 4",
-       "note": "1 bus at once · in the middle",
+       "stand": "4",
+       "note": "PID stand 4 · in the middle",
        "lines": [
         "630 → Kladno",
         "630 → Unhošť",
@@ -1674,12 +1674,18 @@
      "direction": "towards Beroun and Liteň",
      "stands": [
       {
-       "stand": "stand 5",
-       "note": "2 buses at once · 15 m west",
+       "stand": "5a",
+       "note": "PID stand 5 · 15 m west",
        "lines": [
         "630 → Beroun",
-        "631 ends here",
         "638 Liteň → Liteň 13:01, 15:01, 17:01, 19:01"
+       ]
+      },
+      {
+       "stand": "5b",
+       "note": "",
+       "lines": [
+        "631 ends here"
        ]
       }
      ]
@@ -1688,8 +1694,8 @@
      "direction": "towards Liteň and Tetín",
      "stands": [
       {
-       "stand": "stand 6",
-       "note": "1 bus at once · 30 m west",
+       "stand": "6",
+       "note": "PID stand 6 · 30 m west",
        "lines": [
         "633 → Liteň",
         "633 → Tetín",

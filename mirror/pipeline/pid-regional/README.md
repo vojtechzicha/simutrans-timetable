@@ -157,3 +157,7 @@ The vehicles can remain from 2026 roster where possible, we'll do a sanity check
   its real minute; lines that end or start there are timed by their terminal row), `08c_real_stands.py` (PID's own stands:
   lines, buses at once, position; the Stand column). Run order after a design change: run_oblast (all, --final), 08b, run_oblast
   again, prune rows the cards do not show, 08c, 00_config, 06_render. 333 is timed on the Prague bus sheet (state `ingame`).
+- **Bays** (owner, 4 Dec 2026): a stand bay holds one bus, so `08c_real_stands.py` splits a PID stand with buses at once into
+  bays (interval colouring of its lines' calls; lines that never meet share a bay; 1 = the bay reached last). A stop with one PID
+  stand (a turning point: Loket, Kněžmost, Žižice, Žehušice) is one row of bays. Ostředek and Divišov are hand-set (`hand: true`
+  in benesovsko / kutnohorsko `stations`): the owner's tested marks, left alone by the script.

@@ -381,9 +381,10 @@ for st in CF.get('stations') or []:
                     + f'<td><b>{E(sd.split(chr(10))[0])}</b>' + (f'<br><small>{E(sd.split(chr(10))[1])}</small>' if chr(10) in sd else '') + f'</td><td>{"<br>".join(E(x) for x in ls)}</td></tr>')
 if _trs:
     st_html = ('<p class="sub">The hubs: stops where buses meet on purpose (a bus waits there on the timetable for its connection). '
-               'Every line of the connections there has a timed entry at its real minute, so the buses can meet in the game. The stands '
-               'are PID\'s own, with where each lies at the stop and how many buses stand on it at the same time (13:00–19:00); '
-               'each card gives its stand in the Stand column.</p>'
+               'Every line of the connections there has a timed entry at its real minute, so the buses can meet in the game. A bay '
+               'holds one bus: PID\'s stands keep their numbers, and a stand where buses stand at once is a row of bays (A1, A2 or 2a, '
+               '2b; 1 is the bay reached last, for the bus that comes in first). Lines that never meet there share a bay. Each card '
+               'gives its bay in the Stand column.</p>'
                '<div class="types"><table class="tlist"><thead><tr><th>Stop</th><th>Direction</th><th>Stand</th><th>Lines</th></tr></thead><tbody>'
                + ''.join(_trs) + '</tbody></table></div>')
 if st_html: st_html = '<h2 id="stations">Transfer stops</h2>' + st_html

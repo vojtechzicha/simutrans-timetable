@@ -460,7 +460,7 @@
    ],
    "stands": {
     "Kralupy nad Vltavou, železniční stanice": {
-     "Praha, Kobylisy": "3",
+     "Praha, Kobylisy": "3b",
      "arrive": "arrives at Kralupy nad Vltavou, železniční stanice, stand 6"
     }
    }
@@ -499,7 +499,7 @@
    ],
    "stands": {
     "Kralupy nad Vltavou, železniční stanice": {
-     "Praha, Kobylisy": "3",
+     "Praha, Kobylisy": "3b",
      "arrive": "arrives at Kralupy nad Vltavou, železniční stanice, stand 6"
     }
    }
@@ -694,8 +694,8 @@
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Nová Ves, u dálnice": {
-     "Litoměřice, autobusové nádraží": "A",
-     "Praha, Letňany": "B"
+     "Litoměřice, autobusové nádraží": "A4",
+     "Praha, Letňany": "B2"
     }
    }
   },
@@ -766,7 +766,7 @@
    ],
    "stands": {
     "Kralupy nad Vltavou, železniční stanice": {
-     "Úžice, logistické centrum": "3",
+     "Úžice, logistické centrum": "3a",
      "arrive": "arrives at Kralupy nad Vltavou, železniční stanice, stand 6"
     }
    }
@@ -885,7 +885,7 @@
     "Kralupy nad Vltavou, železniční stanice": {
      "arrive": "arrives at Kralupy nad Vltavou, železniční stanice, stand 1",
      "Kralupy nad Vltavou, obchodní centrum": "1",
-     "Mělník, autobusové nádraží": "3"
+     "Mělník, autobusové nádraží": "3a"
     }
    }
   },
@@ -983,7 +983,7 @@
    ],
    "stands": {
     "Kralupy nad Vltavou, železniční stanice": {
-     "Neratovice, Kojetická": "3",
+     "Neratovice, Kojetická": "3a",
      "arrive": "arrives at Kralupy nad Vltavou, železniční stanice, stand 6"
     }
    }
@@ -1132,12 +1132,12 @@
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Nová Ves, u dálnice": {
-     "Kralupy nad Vltavou, železniční stanice": "A",
-     "Mělník, autobusové nádraží": "B"
+     "Kralupy nad Vltavou, železniční stanice": "A3",
+     "Mělník, autobusové nádraží": "B1"
     },
     "Kralupy nad Vltavou, železniční stanice": {
      "arrive": "arrives at Kralupy nad Vltavou, železniční stanice, stand 2",
-     "Mělník, autobusové nádraží": "3"
+     "Mělník, autobusové nádraží": "3a"
     }
    }
   },
@@ -1824,8 +1824,8 @@
      "direction": "towards Kralupy n.Vlt. and Velvary",
      "stands": [
       {
-       "stand": "stand 1",
-       "note": "1 bus at once · 25 m east",
+       "stand": "1",
+       "note": "PID stand 1 · 25 m east",
        "lines": [
         "466 ends here",
         "466 → Kralupy nad Vltavou, obchodní centrum :03",
@@ -1840,8 +1840,8 @@
      "direction": "towards Kralupy n.Vlt. and Kladno",
      "stands": [
       {
-       "stand": "stand 2",
-       "note": "1 bus at once · in the middle",
+       "stand": "2",
+       "note": "PID stand 2 · in the middle",
        "lines": [
         "620 → Kladno :25",
         "646 ends here",
@@ -1856,18 +1856,26 @@
      "direction": "towards Praha and Mělník",
      "stands": [
       {
-       "stand": "stand 3",
-       "note": "2 buses at once · 30 m north-east",
+       "stand": "3a",
+       "note": "PID stand 3 · 30 m north-east",
        "lines": [
         "370 → Praha 12:16, 14:16, 16:16, 18:16, 12:56, 14:56, 16:56, 18:56, 13:26, 15:26, 17:26, 19:26, 13:56, 15:56, 17:56, 19:56",
-        "372 → Praha 12:55, 14:55, 16:55, 18:55",
         "466 → Mělník :55",
         "470 → Mělník",
-        "470 → Obříství",
         "473 → Neratovice 12:55, 14:55, 16:55, 18:55",
         "646 → Mělník :40",
         "663 Úžice → Úžice 17:26",
         "663 → Odolena Voda"
+       ]
+      },
+      {
+       "stand": "3b",
+       "note": "",
+       "lines": [
+        "370 → Praha 12:16, 14:16, 16:16, 18:16, 12:56, 14:56, 16:56, 18:56, 13:26, 15:26, 17:26, 19:26, 13:56, 15:56, 17:56, 19:56",
+        "372 → Praha 12:55, 14:55, 16:55, 18:55",
+        "466 → Mělník :55",
+        "470 → Obříství"
        ]
       }
      ]
@@ -1876,8 +1884,8 @@
      "direction": "towards Praha",
      "stands": [
       {
-       "stand": "stand 5",
-       "note": "1 bus at once · 25 m north",
+       "stand": "5",
+       "note": "PID stand 5 · 25 m north",
        "lines": [
         "316 Kralupy → Praha :28",
         "316 ends here"
@@ -1889,8 +1897,8 @@
      "direction": "arrivals",
      "stands": [
       {
-       "stand": "stand 6",
-       "note": "1 bus at once · 35 m south-west",
+       "stand": "6",
+       "note": "PID stand 6 · 35 m south-west",
        "lines": [
         "370 ends here",
         "372 ends here",
@@ -1914,17 +1922,35 @@
      "direction": "towards Kralupy n.Vlt. and Roudnice n.L.",
      "stands": [
       {
-       "stand": "stand A",
-       "note": "4 buses at once · 10 m north-west",
+       "stand": "A1",
+       "note": "PID stand A · 10 m north-west",
        "lines": [
-        "413 → Litoměřice :02",
         "466 ends here",
         "466 → Kralupy n.Vlt.",
         "466 → Mělník",
         "466 → Spomyšl",
-        "617 → Kladno :02",
-        "617 → Roudnice nad Labem :02",
+        "617 → Roudnice nad Labem :02"
+       ]
+      },
+      {
+       "stand": "A2",
+       "note": "",
+       "lines": [
+        "617 → Kladno :02"
+       ]
+      },
+      {
+       "stand": "A3",
+       "note": "",
+       "lines": [
         "646 → Kralupy nad Vltavou :02"
+       ]
+      },
+      {
+       "stand": "A4",
+       "note": "",
+       "lines": [
+        "413 → Litoměřice :02"
        ]
       }
      ]
@@ -1933,14 +1959,20 @@
      "direction": "towards Mělník and Praha",
      "stands": [
       {
-       "stand": "stand B",
-       "note": "2 buses at once · 10 m south-east",
+       "stand": "B1",
+       "note": "PID stand B · 10 m south-east",
        "lines": [
-        "413 → Praha :02",
         "466 → Kralupy n.Vlt.",
         "466 → Mělník",
         "466 → Spomyšl",
         "646 → Mělník :02"
+       ]
+      },
+      {
+       "stand": "B2",
+       "note": "",
+       "lines": [
+        "413 → Praha :02"
        ]
       }
      ]
