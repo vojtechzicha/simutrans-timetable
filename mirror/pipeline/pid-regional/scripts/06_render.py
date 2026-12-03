@@ -99,10 +99,18 @@ def slot_clock(P, r):
     if P >= 240: return ' · '.join(hm(t) for t in ts)
     return ' · '.join(hm(t) for t in ts if 720 <= t < 1200) + ' …'
 
-def leg_rows(s, timed=()):
+def leg_rows(s, timed=(), stands=None):
+    stands = stands or {}
+    def stand_of(stop, to):
+        d = stands.get(stop) or {}
+        return d.get(to) or d.get('*')
     P = s['every']; rows = []
     for g in s['legs']:
         stop = f"{E(g['fr'])} <span class=\"arr\">→ {E(g['to'])}</span>"
+        # which stand the line uses at a transfer stop (lines.json stands; owner, 3 Dec 2026: "mark each line which takes which
+        # stand ... so I don't accidently put more than one line to one")
+        if stand_of(g['fr'], g['to']): stop += f'<br><small><b>stand {E(stand_of(g["fr"], g["to"]))}</b></small>'
+        if stand_of(g['to'], g['fr']) and stands.get(g['to'], {}).get('arrive'): stop += f'<br><small><b>arrives at stand {E(stands[g["to"]]["arrive"])}</b></small>'
         if g['untimed']:
             rows.append(f'<tr><td>{stop}</td><td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable (empty return; leaves on arrival), {g["rt"]} min</td></tr>')
             continue
@@ -142,7 +150,8 @@ def leg_rows(s, timed=()):
             koff = f'<span class="sv">{kt[0]}</span><small class="real">{kclock(kr[0])}</small>'
             kal = ' '.join(f'<span class="sv">{v}</span><small class="real">{kclock(r)}</small>' for v, r in zip(kt[1:], kr[1:])) or '–'
             dev = max(k.get('dev') or [0])
-            rows.append(f'<tr><td>{E(k["stop"])} <span class="arr">→ {E(g["to"])}</span><br><small>timing point on the way, real minute</small></td>'
+            _sl = stand_of(k['stop'], g['to'])
+            rows.append(f'<tr><td>{E(k["stop"])} <span class="arr">→ {E(g["to"])}</span><br><small>timing point on the way, real minute' + (f'; <b>stand {E(_sl)}</b>' if _sl else '') + '</small></td>'
                         f'<td class="n sv">{tp}</td><td class="n">{koff}</td><td>{kal}</td><td class="fit">{k["rt"]} min after {E(g["fr"].split(", ")[-1])}; '
                         + (f'on the real minute' if dev == 0 else f'up to {dev} min off the real departures') + '</td></tr>')
     return ''.join(rows)
@@ -217,7 +226,7 @@ def card(L):
         P = s['every']; r = ros.get(s['name'], {})
         body += (f'<div class="sched"><h4>Simutrans line {E(s["name"])} · every {P} min · {s["need"]} bus{"es" if s["need"] != 1 else ""}</h4>'
                  + (f'<p class="lnote">{E(s["why"])}</p>' if s.get('why') else '')
-                 + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{leg_rows(s, CF['lines'].get(L, {}).get('timed_stops', ()))}</tbody></table></div>')
+                 + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{leg_rows(s, CF['lines'].get(L, {}).get('timed_stops', ()), CF['lines'].get(L, {}).get('stands'))}</tbody></table></div>')
         dets = []
         for g in s['legs']:
             if g['untimed']: continue
@@ -340,6 +349,10 @@ for st in CF.get('stations') or []:
                 + '<div class="types"><table class="tlist"><thead><tr><th>Direction</th><th class="n">Stands</th><th>Buses at the same time</th></tr></thead><tbody>'
                 + ''.join(f'<tr><td>{E(r["dir"])}</td><td class="n">{E(str(r["stands"]))}</td><td>{E(r["lines"])}</td></tr>' for r in st['rows'])
                 + '</tbody></table></div>' + (f'<p class="sub">{E(st["note"])}</p>' if st.get('note') else ''))
+    if st.get('stand_list'):
+        st_html += ('<div class="types"><table class="tlist"><thead><tr><th>Stand</th><th>Where</th><th>Line (one per stand)</th></tr></thead><tbody>'
+                    + ''.join(f'<tr><td><b>{E(x["id"])}</b></td><td>{E(x["where"])}</td><td>{E(x["line"])}</td></tr>' for x in st['stand_list'])
+                    + '</tbody></table></div>')
 if st_html: st_html = '<h2 id="stations">Transfer stops</h2>' + st_html
 if _ig.get('items'):
     chg_html = (f'<h2 id="changes">{E(_ig.get("title", "In the game: changes"))}</h2>'
