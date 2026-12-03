@@ -140,5 +140,6 @@ The vehicles can remain from 2026 roster where possible, we'll do a sanity check
   at the same time. Ostředek (7 stands) and Divišov, náměstí (5 stands + 2 waiting bays), counts from the village session
   (engine session simutrans-122-0-49, 3 Dec 2026); its Ostředek area export is in `data/raw/game/ostredek-2026-12-03/`.
   Owner, 3 Dec: one stop at a time, 406 first; no other PID transfer stop until the owner says go.
-- Each stop in `stations` can carry `image` (a downscaled JPEG in `assets/stations/`, embedded in the sheet) with
-  `image_caption`: the village session's labelled screenshots of the owner's game (originals there too, 3 Dec 2026).
+- Stand assignments at the transfer stops are pending: the owner marks them in the game (rows of bays A1, A2… from the top, A1
+  the stand reached last), and the village session passes the marks on. The labelled previews were taken off (owner, 3 Dec 2026);
+  `stations` still supports `image` / `stand_list` and lines `stands` for when the marks come.

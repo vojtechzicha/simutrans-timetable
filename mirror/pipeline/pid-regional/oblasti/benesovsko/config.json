@@ -169,19 +169,7 @@
     "Ostředek",
     "Divišov, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: the transfer stops of 406 keep a scheduled stop in the game: Ostředek (the :00 pulse with 483, 770, 798) and Divišov, náměstí (with 789, 790, 791: guaranteed connections in the PID data); one at a time, 406 first.",
-   "stands": {
-    "Ostředek": {
-     "Vlašim, Terminál": "Ostředek 5",
-     "Pacov, autobusové nádraží": "Ostředek 5",
-     "Praha, Roztyly": "Ostředek 7"
-    },
-    "Divišov, náměstí": {
-     "Vlašim, Terminál": "Divišov A2",
-     "Pacov, autobusové nádraží": "Divišov A2",
-     "Praha, Roztyly": "Divišov B2"
-    }
-   }
+   "timed_stops_why": "Owner, 3 Dec 2026: the transfer stops of 406 keep a scheduled stop in the game: Ostředek (the :00 pulse with 483, 770, 798) and Divišov, náměstí (with 789, 790, 791: guaranteed connections in the PID data); one at a time, 406 first."
   },
   "401": {
    "core": [
@@ -1048,14 +1036,7 @@
    "timed_stops": [
     "Divišov, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: Divišov, náměstí is a transfer stop (guaranteed connections with 406, 789, 790); a scheduled stop in the game.",
-   "stands": {
-    "Divišov, náměstí": {
-     "Uhlířské Janovice, náměstí": "Divišov A1",
-     "Český Šternberk, Čejkovice": "Divišov A1",
-     "Benešov, Terminál": "Divišov B1"
-    }
-   }
+   "timed_stops_why": "Owner, 3 Dec 2026: Divišov, náměstí is a transfer stop (guaranteed connections with 406, 789, 790); a scheduled stop in the game."
   },
   "796": {
    "core": [
@@ -1121,13 +1102,7 @@
    "timed_stops": [
     "Ostředek"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: Ostředek is a transfer terminal (the hourly :00 pulse of 406, 770, 798 and 483) and keeps a scheduled stop in the game; the stand layout comes from the village session.",
-   "stands": {
-    "Ostředek": {
-     "Sázava, autobusové stanoviště": "Ostředek 2",
-     "Benešov, Terminál": "Ostředek 3"
-    }
-   }
+   "timed_stops_why": "Owner, 3 Dec 2026: Ostředek is a transfer terminal (the hourly :00 pulse of 406, 770, 798 and 483) and keeps a scheduled stop in the game; the stand layout comes from the village session."
   },
   "799": {
    "core": [
@@ -1191,13 +1166,7 @@
      ],
      "why": "Vlašim 16:08 → Divišov, náměstí (58 min, via Psáře and Drahňovice), Divišov 15:25 → Vlašim (57 min). 2 buses."
     }
-   ],
-   "stands": {
-    "Divišov, náměstí": {
-     "*": "Divišov A2 (after 406)",
-     "arrive": "sets down at stand Divišov B2 (:10), then waits in a waiting bay (W1 / W2)"
-    }
-   }
+   ]
   },
   "790": {
    "core": [
@@ -1228,13 +1197,7 @@
      ],
      "why": "Vlašim :06 → Divišov, náměstí (29 min), Divišov :20 → Vlašim (30 min). 2 buses."
     }
-   ],
-   "stands": {
-    "Divišov, náměstí": {
-     "*": "Divišov A1 (after 791)",
-     "arrive": "sets down at stand Divišov B2 (:35), then waits in a waiting bay (W1 / W2)"
-    }
-   }
+   ]
   },
   "792": {
    "core": [
@@ -2176,13 +2139,7 @@
      ],
      "why": "Ostředek :01 → Vranov, Vranovská Lhota (30 min, read at Chocerady), Vranovská Lhota :32 → Ostředek (27 min) timed so the bus passes Chocerady at :48. One bus."
     }
-   ],
-   "stands": {
-    "Ostředek": {
-     "*": "Ostředek 6",
-     "arrive": "arrives at stand Ostředek 6"
-    }
-   }
+   ]
   },
   "485": {
    "core": [
@@ -2758,7 +2715,7 @@
  "stations": [
   {
    "name": "Ostředek",
-   "intro": "The :00 transfer: 7 stands in use and 1 spare, each bus its own. A stand bay takes the bus on its driving side, so stands go by the direction the bus drives through.",
+   "intro": "The :00 transfer: 7 stands, each bus its own. A stand bay takes the bus on its driving side, so stands go by the direction the bus drives through.",
    "rows": [
     {
      "dir": "Southbound (from Vodslivy and the D1)",
@@ -2771,60 +2728,16 @@
      "lines": "406 to Praha (:00), 770 to Uhlířské Janovice (:00), 798 to Sázava (:00), 483 (in :59, out :01, no turn)"
     }
    ],
-   "note": "On today's stop tiles, no new road, one-way signs unchanged. Tried for two hours on a copy of the save: every bus in its own bay, every departure on its minute. 770 and 770 Ostředek are one PID line and never meet, so they share 770's stands.",
-   "stand_list": [
-    {
-     "id": "Ostředek 1",
-     "where": "2898,2473, west kerb, southbound",
-     "line": "770 to Benešov (:00); 770 Ostředek leaving for Benešov"
-    },
-    {
-     "id": "Ostředek 2",
-     "where": "2898,2473, east kerb, northbound",
-     "line": "798 to Sázava (:00)"
-    },
-    {
-     "id": "Ostředek 3",
-     "where": "2898,2475, west kerb, southbound",
-     "line": "798 to Benešov (:00)"
-    },
-    {
-     "id": "Ostředek 4",
-     "where": "2898,2475, east kerb, northbound",
-     "line": "770 to Uhlířské Janovice (:00); 770 Ostředek arriving from Benešov"
-    },
-    {
-     "id": "Ostředek 5",
-     "where": "2897,2473, west loop, southbound",
-     "line": "406 to Vlašim / Pacov (:02)"
-    },
-    {
-     "id": "Ostředek 6",
-     "where": "2899,2475, east loop, northbound",
-     "line": "483 (in :59, out :01)"
-    },
-    {
-     "id": "Ostředek 7",
-     "where": "2900,2475, east loop, northbound",
-     "line": "406 to Praha (:00)"
-    },
-    {
-     "id": "Ostředek 8",
-     "where": "2899,2473, east loop, southbound",
-     "line": "spare (for example the short 770 / 798 trips)"
-    }
-   ],
-   "image": "assets/stations/ostredek-stands-1100.jpg",
-   "image_caption": "Blue: buses from Vodslivy and the D1 (southbound). Orange: from Mžižovice, Čakov and Třemošnice (northbound)."
+   "note": "Which line takes which stand: pending, the owner marks them in the game. Each row of bays is named A1, A2, A3… from the top: A1 is the stand a bus reaches last after entering the row, the highest number the first one reached. 770 and 770 Ostředek are one PID line and never meet, so they may share 770's stands."
   },
   {
    "name": "Divišov, náměstí",
-   "intro": "4 stands and 2 waiting bays. The square is a one-way ring: the north lane runs westbound, the south lane eastbound, the main road both ways between them.",
+   "intro": "5 stands and 2 waiting bays. Lines share a stand only where they never meet there.",
    "rows": [
     {
      "dir": "Towards Vlašim and Uhlířské Janovice (real stand A)",
-     "stands": 2,
-     "lines": "791 (:15), 406 (:16); then 790 (:20) and, odd hours, 789 (:25) on the same stands"
+     "stands": 3,
+     "lines": "791 (:15), 406 (:16), 790 (:20), 789 (:25, odd hours)"
     },
     {
      "dir": "Towards Benešov and Praha (real stand B)",
@@ -2837,36 +2750,7 @@
      "lines": "790 (:35–:20), 789 (:10–:25)"
     }
    ],
-   "note": "Not tried with buses yet: 790 and 789 take A1 / A2 5 and 9 minutes after 791 and 406 leave (2 minutes did not fit at Pelhřimov; 5–9 probably does). A third A stand at 2925,2519 needs the old stop removed first.",
-   "stand_list": [
-    {
-     "id": "Divišov A1",
-     "where": "2930,2518, south kerb",
-     "line": "791 to Uhlířské Janovice / Český Šternberk, Čejkovice (:15), then 790 (:20)"
-    },
-    {
-     "id": "Divišov A2",
-     "where": "2930,2519, south kerb (stand with waiting bay)",
-     "line": "406 to Vlašim / Pacov (:16), then 789 (:25, odd hours)"
-    },
-    {
-     "id": "Divišov B1",
-     "where": "2930,2518, north kerb",
-     "line": "791 to Benešov (:45)"
-    },
-    {
-     "id": "Divišov B2",
-     "where": "2930,2517, north kerb (stand with waiting bay)",
-     "line": "406 to Praha (:46); 789 sets down at :10, 790 at :35"
-    },
-    {
-     "id": "W1, W2",
-     "where": "the waiting bays of A2 and B2",
-     "line": "790 waits :35–:20, 789 :10–:25"
-    }
-   ],
-   "image": "assets/stations/divisov-stands-1100.jpg",
-   "image_caption": "Blue: towards Vlašim (A). Orange: towards Benešov and Praha (B). Green: waiting bays."
+   "note": "Which line takes which stand: pending, the owner marks them in the game. Each row of bays is named A1, A2, A3… from the top: A1 is the stand a bus reaches last after entering the row, the highest number the first one reached."
   }
  ]
 }
