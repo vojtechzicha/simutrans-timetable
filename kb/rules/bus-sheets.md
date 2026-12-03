@@ -201,6 +201,14 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   terminating line waits in a layover bay, not on a stand ("the terminating lines have layover bay, so count with that"), and
   sets down on a stand that is free at that minute.
 
+- **Through buses** (owner, 4 Dec 2026: "model all based on all modeling rules you know of"): PID's GTFS `block_id` links the
+  trips one bus runs; a trip of line A followed at the same stop by line B is a through bus
+  (`transfer_plan_2026-12-03/through_pairs.json`). A through Simutrans line only where the buses run through both ways (3+
+  afternoon trips each way) and every bus of that Simutrans line does: 340 ⇄ 359, 631 ⇄ 649, MHD Benešov 2 ⇄ 4 (343 ⇄ 344 and
+  389 ⇄ 589 already were). One-way through running is a sentence on the card; a one-way through line would need empty runs
+  back (Příbram 393 → 472 / 521: +4 to +7 buses), against "no empty returns". Lines on two sheets (354 ⇄ 662) stay two
+  lines: a leg reads only its own oblast's trips. Hub chain after any design change: `scripts/08_hubs_all.py`.
+
 ## Bus stations in the game (stand bays; owner, 29 Nov 2026)
 - A road stand is one stop tile in one travel direction. A bus drives to the exact tile its schedule names, and only a choose
   sign moves it. Rows of plain through stands jam when many buses stand at once: a bus passes a standing bus only with the

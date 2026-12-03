@@ -613,3 +613,6 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **4 Dec:** checking 406 against a fresh save export, I took the game's midnight count for a fault ("NAAH, I count differently
   than the game - you know this from rules"). The sheets' 01:00 count is the owner's own convention; only the typed values are
   compared. The real find was one typed value: 406's Ostředek entry towards Praha at 0 instead of 60.
+- **4 Dec:** "PID has some direct buses (at Dobříš and Příbram) - can you find them?" → PID's `block_id` (408 line pairs). "model
+  all based on all modeling rules you know of" → by the rules only two-way through running makes a through line (6 pairs, 4
+  changed); the owner's own examples (Příbram, Dobříš) are one-way and stay notes, with the bus cost of the alternative.
