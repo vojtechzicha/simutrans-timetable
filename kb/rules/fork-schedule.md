@@ -28,6 +28,10 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
   With interval 120, offset 4 = L:04 (odd hours), offset 66 = S:06 (even hours). User-confirmed for 120 and 240 (8:08 → 188).
 - `mirror/pipeline/README.md` still says offsets "count from midnight": that wording predates the owner's 3 Oct correction —
   **this page wins**.
+- **The game itself counts from midnight; the owner counts from 01:00 on purpose** (owner, 4 Dec 2026: "I count differently
+  than the game - you know this from rules"). So a departure board in the game shows every-120 / 240 / 480 slots an hour off the
+  sheet's real-minute labels (Offset 2 every 120 = 00:02, 02:02 … on the board). That is expected: compare a save or a board
+  with the sheet's typed values, never with its clock labels, and do not report the hour shift as a fault.
 - City sheets with intervals dividing 60 are unaffected. A 20 Oct 2026 bug in the shared Ostrava `loop_shift` ignored the 01:00
   origin for intervals like 40/45/80/90/120 — check any sheet using such intervals.
 - **Every city pipeline uses `(real − 60 − 1 at loops) mod interval`** (fixed 25 Oct 2026 in the Brno, Olomouc, Plzeň, Praha and

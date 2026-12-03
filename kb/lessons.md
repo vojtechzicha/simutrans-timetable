@@ -610,3 +610,6 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   design had the circuit turn at Roztyly in 0 minutes (lay 0) to fit 4 buses, but the real buses stand about 2 hours there
   between the branches (2 Nov live map: 7930, 7927, 7852), and in the game a bus a minute late misses a 0-minute turn and waits
   for the next slot. 406 needs 6 buses. A `lay: 0` is only for a turn the real buses make (check the bus chains), never to save a bus.
+- **4 Dec:** checking 406 against a fresh save export, I took the game's midnight count for a fault ("NAAH, I count differently
+  than the game - you know this from rules"). The sheets' 01:00 count is the owner's own convention; only the typed values are
+  compared. The real find was one typed value: 406's Ostředek entry towards Praha at 0 instead of 60.
