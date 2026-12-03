@@ -109,11 +109,7 @@
      ],
      "why": "Benešov, Terminál :10 / :25 / :55 → Vlašim, Vlašim :05 / :20 / :35 → Benešov, 30 min, via Postupice, Jemniště, rozcestí and Chotýšany, Křemení (stops only 426 serves). With 426 the game runs every 15 minutes between Benešov and Vlašim, as in reality."
     }
-   ],
-   "timed_stops": [
-    "Benešov, Terminál"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "406": {
    "core": [
@@ -170,10 +166,10 @@
     }
    ],
    "timed_stops": [
-    "Ostředek",
-    "Divišov, náměstí"
+    "Divišov, náměstí",
+    "Ostředek"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: the transfer stops of 406 keep a scheduled stop in the game: Ostředek (the :00 pulse with 483, 770, 798) and Divišov, náměstí (with 789, 790, 791: guaranteed connections in the PID data); one at a time, 406 first.",
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
    "stands": {
     "Ostředek": {
      "Vlašim, Terminál": "A3",
@@ -515,11 +511,7 @@
      ],
      "why": "Pyšely, náměstí 14:55 → Nespeky (via hotel Doly, 7 min), Nespeky 15:48 → Pyšely (8 min): the two trips of the 337 through bus. One bus."
     }
-   ],
-   "timed_stops": [
-    "Senohraby, železniční stanice"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "488": {
    "core": [
@@ -585,11 +577,7 @@
      ],
      "why": "Benešov 14:35 → Jankov, Odlochovice (51 min), Odlochovice 15:30 → Benešov (49 min, via Popovice); 2-minute turn at Odlochovice as in the timetable. One bus."
     }
-   ],
-   "timed_stops": [
-    "Jankov"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "558": {
    "core": [
@@ -847,11 +835,7 @@
      ],
      "why": "Benešov 15:05 → Rabyně, Měřín, zotavovna (55 min: Neveklov, Stranný, Blažim, Nebřich, Kelce, Jablonná, Měřín, as the 17:00 runs), zotavovna 16:01 → Benešov (56 min), passing Rabyně, Měřín at 16:05 for the real 16:02 (3 min late: the real bus turns at Měřín, the game bus first runs the 4 minutes to the zotavovna, the only stop of this line no other line serves). One bus."
     }
-   ],
-   "timed_stops": [
-    "Neveklov"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "756": {
    "core": [
@@ -1062,10 +1046,6 @@
      "why": "Benešov :45 even hours → Český Šternberk, Čejkovice (42 min), Čejkovice :34 even hours → Benešov (38 min). 2 buses (the bus waits 67 min at Čejkovice, as in the timetable)."
     }
    ],
-   "timed_stops": [
-    "Divišov, náměstí"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: Divišov, náměstí is a transfer stop (guaranteed connections with 406, 789, 790); a scheduled stop in the game.",
    "stands": {
     "Divišov, náměstí": {
      "Uhlířské Janovice, náměstí": "A1",
@@ -1103,11 +1083,7 @@
      ],
      "why": "Benešov :35 → Pyšely, náměstí (46 min), Pyšely :56 → Benešov (48 min), one path. 3 buses."
     }
-   ],
-   "timed_stops": [
-    "Čerčany, železniční stanice"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "798": {
    "core": [
@@ -1140,10 +1116,6 @@
      "why": "Benešov 16:15 → Sázava, autobusové stanoviště (72 min), Sázava 15:31 → Benešov (70 min). 2 buses."
     }
    ],
-   "timed_stops": [
-    "Ostředek"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: Ostředek is a transfer terminal (the hourly :00 pulse of 406, 770, 798 and 483) and keeps a scheduled stop in the game; the stand layout comes from the village session.",
    "stands": {
     "Ostředek": {
      "Sázava, autobusové stanoviště": "B3",
@@ -1566,7 +1538,11 @@
      ],
      "why": "Dolní Kralovice :17 → Ledeč nad Sázavou, Husovo náměstí (41 min), Ledeč :01 → Dolní Kralovice (41 min). 2 buses."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Loket, u dálnice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
   },
   "847": {
    "core": [
@@ -2014,12 +1990,7 @@
      ],
      "why": "Vlašim :17 → Votice, Beztahov (49 min; 16:17 ends at Votice, železniční stanice and runs on), Beztahov :53 → Vlašim (56 min via Zvěstov, Roudný as the 16:53 runs). 3 buses."
     }
-   ],
-   "timed_stops": [
-    "Votice, železniční stanice",
-    "Jankov"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "554": {
    "core": [
@@ -2402,11 +2373,7 @@
      ],
      "why": "Ježov 14:22 → Buřenice (34 min, read at Košetice, Malá strana: the 16:22 ends there), Buřenice 15:03 → Ježov (34 min) timed so the bus passes Košetice at :09. One bus."
     }
-   ],
-   "timed_stops": [
-    "Hořice, kulturní dům"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "205001": {
    "core": [
@@ -2466,7 +2433,11 @@
      ],
      "why": "Benešov, Terminál :20 → Albert (13 min, via Dukelská, Pražská, Nemocnice, Lidl and Kaufland), Albert :26 → Terminál (13 min). 2 buses; their real buses come from and go on as MHD Benešov 2 at Terminál (pooling option, not applied: 2 buses instead of 3)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Benešov, Terminál"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
   },
   "205002": {
    "core": [
@@ -2529,7 +2500,11 @@
      ],
      "why": "MŠ Úsměv :30 → Mariánovice (22 min, via Terminál, Černoleská and Černý les), Mariánovice :06 → MŠ Úsměv (23 min). One bus."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Benešov, Terminál"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
   },
   "205003": {
    "core": [
@@ -2751,7 +2726,7 @@
  "sheet_good_to_know": [
   "Outstation lines 339, 382 and 755 (the buses sleep at the far end) run at the inbound rate; their extra outbound departures are listed on the card.",
   "X390 Rabyně – Slapy replaces 390 over the Slapy dam until 31 Dec 2027.",
-  "Ostředek and Divišov, náměstí are timing points: 406, 770 and 798 have a timed entry at Ostředek (the :00 transfer with 483), 406 and 791 at Divišov (with 789 and 790, which end there); real minutes, the cards give the values."
+  "Ostředek and Divišov, náměstí: 406 waits there for its connections, so it has a timed entry at each (real minute, on its card); the other lines pass on their minute."
  ],
  "sheet_options": [
   "426's Prague trips with its Benešov short trips (they turn into each other at Vlašim)",

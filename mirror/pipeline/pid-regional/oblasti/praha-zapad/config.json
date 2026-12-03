@@ -257,11 +257,7 @@
      ],
      "why": "Smíchovské nádraží 15:10, 15:40, 16:10 (every 120) → Jíloviště, Klínec, Líšnice, Řitka, Mníšek pod Brdy → Stříbrná Lhota, 40 min; Stříbrná Lhota 16:07, 16:37, 17:07 back, 40 min. 3 buses (17 min at Stříbrná Lhota, 23 at Smíchovské nádraží)."
     }
-   ],
-   "timed_stops": [
-    "Mníšek pod Brdy, Pražská"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "326": {
    "core": [
@@ -540,7 +536,8 @@
     "Zlatníky-Hodkovice, Břežanská",
     "Zlatníky-Hodkovice, u hasičárny",
     "Libeř",
-    "Jílové u Prahy, náměstí"
+    "Jílové u Prahy, náměstí",
+    "Dolní Břežany, náměstí"
    ],
    "note": "Praha, Obchodní náměstí – Modřany – Cholupice – Točná – Dolní Břežany – Zlatníky-Hodkovice – Libeř – Jílové u Prahy. A fixed hourly rotation all afternoon, exact: Obchodní náměstí :07 to Libeř, :22 and :52 to Dolní Břežany, obecní úřad, :37 to Jílové; back Libeř :09, Dolní Břežany :16 / :46, Jílové :29. Three Simutrans lines, one per destination (Ex4): 341 (Jílové), 341 Libeř and 341 Dolní Břežany. Off the pattern: the Zlatníky-Hodkovice, Na Drahách evening trips and the Točná short trips.",
    "sim": [
@@ -623,10 +620,9 @@
     }
    ],
    "timed_stops": [
-    "Zlatníky-Hodkovice, Břežanská",
-    "Zlatníky-Hodkovice, u hasičárny"
+    "Dolní Břežany, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
   },
   "347": {
    "core": [
@@ -960,10 +956,9 @@
     }
    ],
    "timed_stops": [
-    "Štěchovice",
-    "Slapy, Motorest"
+    "Štěchovice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
   },
   "409": {
    "core": [
@@ -1184,7 +1179,8 @@
     "Jílové u Prahy, náměstí",
     "Okrouhlo, Zahořany",
     "Vrané nad Vltavou, železniční stanice",
-    "Březová-Oleško, Oleško"
+    "Březová-Oleško, Oleško",
+    "Zvole"
    ],
    "note": "Jílové u Prahy – Okrouhlo, Zahořany – Zvole – Vrané nad Vltavou, železniční stanice – Vrané – Březová-Oleško, Oleško, hourly: Jílové :48 or :45 (Zahořany :08), Oleško :10 (12:10–17:10); and an hourly shuttle Zahořany :38 → Vrané, Vrané :03 back, so Zahořany – Vrané is every 30. Two Simutrans lines: 445 and 445 Vrané. Jílové has two paths: 12:48, 16:48, 18:48 via Pražská and Za Humny (the game path), 14:45, 15:45 via učiliště, Kovo and Průmyslová, 3 minutes earlier.",
    "sim": [
@@ -1249,9 +1245,10 @@
     }
    ],
    "timed_stops": [
-    "Vrané nad Vltavou, železniční stanice"
+    "Vrané nad Vltavou, železniční stanice",
+    "Zvole"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
   },
   "446": {
    "core": [
@@ -1334,11 +1331,7 @@
      ],
      "why": "Náměstí 14:11 → kaple, Kytín → Voznice, Chouzavá, 15 min; Chouzavá 14:29 back, 16 min; náměstí 14:46 → Pražská, Čisovická, u hřbitova, železniční stanice → OPS Magdaléna, 6 min; OPS Magdaléna 14:52 back, 8 min. Turns as in the timetable: 3 min at Chouzavá, 1 min at náměstí (14:45 → 14:46), 0 min at OPS Magdaléna. One bus. The 16:46 / 16:52 repeat of the OPS Magdaléna round stands for the real 16:46 / 16:51 železniční stanice shuttle, which ends one stop short."
     }
-   ],
-   "timed_stops": [
-    "Mníšek pod Brdy, Pražská"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "448": {
    "core": [
@@ -1406,11 +1399,7 @@
      ],
      "why": "Mníšek 15:35, 16:38 → Čisovice, u školy, Bojov, Višňovka, Bojov, Bojov, železniční stanice → Líšnice, Spálený Mlýn, 16 min (the real trips go on to Jíloviště); Spálený Mlýn 15:30, 16:40 back, 16 min (the real trips come from Jíloviště and Řitka). 2 buses."
     }
-   ],
-   "timed_stops": [
-    "Mníšek pod Brdy, Pražská"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "632": {
    "core": [
@@ -1582,12 +1571,7 @@
      ],
      "why": "Mníšek :15 / :45 → Rymaně, Zahořany, Nová Ves pod Pleší, nemocnice, Malá Hraštice → Nový Knín, 29 min (the direct trips take 25); Nový Knín 14:30, 14:55, 15:26, 15:55 back via the hospital, 30 min (direct 26). 3 buses."
     }
-   ],
-   "timed_stops": [
-    "Mníšek pod Brdy, Pražská",
-    "Nová Ves pod Pleší"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "748": {
    "core": [
@@ -1619,11 +1603,7 @@
      ],
      "why": "Mníšek 16:07 → Čisovice, pod horou, Čisovice, železniční stanice → Bratřínov, 13 min; Bratřínov 16:40 back, 13 min. One bus (20 min at Bratřínov)."
     }
-   ],
-   "timed_stops": [
-    "Mníšek pod Brdy, Pražská"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   },
   "762": {
    "core": [
@@ -1655,12 +1635,7 @@
      ],
      "why": "Jesenice :17 → Břežanská, Slunečná, u prodejny, náves, u hasičárny → Na Drahách, 10 min; Na Drahách :39 back direct, 6 min. One bus."
     }
-   ],
-   "timed_stops": [
-    "Zlatníky-Hodkovice, Břežanská",
-    "Zlatníky-Hodkovice, u hasičárny"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
+   ]
   }
  },
  "unmodelled": {

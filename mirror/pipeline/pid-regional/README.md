@@ -143,3 +143,8 @@ The vehicles can remain from 2026 roster where possible, we'll do a sanity check
 - Stand assignments at the transfer stops: per direction a row, 1 the stand reached last, the highest number the first (the
   owner's naming, relayed by the village session on 3 Dec 2026, which also gave the line for each stand). The labelled previews were taken off (owner, 3 Dec 2026);
   `stations` still supports `image` / `stand_list` and lines `stands` for when the marks come.
+- **Only where a bus waits** (owner, 3 Dec 2026: "The waiting one should only count. Aka at least one line is waiting
+  (different arrival / departure)"): `scripts/08a_waiting_timed.py` keeps a timed row only for a line that waits at a
+  guaranteed-connection stop (arrival before departure on at least half its trips 13:00-19:00; `waiting_stops.json`): 44 stops,
+  61 line-stop timing points (5 more are the line's terminal anyway). Held for the owner: 401 at Loket, u dálnice and Křelovice
+  (built), 333 at Dolní Břežany, náměstí (Prague bus sheet). The stand layouts follow for these stops only.

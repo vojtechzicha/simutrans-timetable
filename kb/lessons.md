@@ -590,3 +590,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **3 Dec (later):** "Think of the format - I need STOP NAME - direction - stand and list of lines and number of stand at each
   timing point. Currently it was hard" → the transfer stops are one table, Stop | Direction | Stand | Lines (a row per stand,
   grouped), and each card's entry table has a Stand column next to the entry, so the stand is beside the values typed there.
+- **3 Dec (later):** the network rollout first timed every line of every guaranteed connection (604 rows at ~160 stops). Asked for
+  the smallest examples, the owner: "that one does not need timed. The waiting one should only count. Aka at least one line is
+  waiting (different arrival / departure)" → 61 timing points at 44 stops. Showing the smallest real case before a bulk change
+  is what caught it.
