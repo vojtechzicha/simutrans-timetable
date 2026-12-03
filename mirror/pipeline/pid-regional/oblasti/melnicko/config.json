@@ -735,7 +735,13 @@
    "timed_stops": [
     "Nová Ves, u dálnice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Nová Ves, u dálnice": {
+     "Litoměřice, autobusové nádraží": "A3",
+     "Praha, Letňany": "B2"
+    }
+   }
   },
   "658": {
    "core": [
@@ -912,7 +918,14 @@
    "timed_stops": [
     "Kralupy nad Vltavou, železniční stanice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Kralupy nad Vltavou, železniční stanice": {
+     "Mělník, autobusové nádraží": "A1",
+     "Kralupy nad Vltavou, obchodní centrum": "A1",
+     "arrive": "sets down at Kralupy nad Vltavou, železniční stanice B1, then a waiting bay"
+    }
+   }
   },
   "468": {
    "core": [
@@ -1148,7 +1161,13 @@
    "timed_stops": [
     "Nová Ves, u dálnice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Nová Ves, u dálnice": {
+     "Kralupy nad Vltavou, železniční stanice": "A2",
+     "Mělník, autobusové nádraží": "B1"
+    }
+   }
   },
   "668": {
    "core": [
@@ -1585,7 +1604,13 @@
    "timed_stops": [
     "Kralupy nad Vltavou, železniční stanice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Kralupy nad Vltavou, železniční stanice": {
+     "Zákolany": "A3",
+     "Kralupy nad Vltavou, obchodní centrum": "A3"
+    }
+   }
   },
   "377": {
    "core": [
@@ -1893,5 +1918,118 @@
   "857 with 857 Minice",
   "466 with 466 Nelahozeves (the shuttles run on the Mělník buses)",
   "349 with 369 (the :45 / :12 trips run on 349 buses)"
+ ],
+ "stations": [
+  {
+   "name": "Kralupy nad Vltavou, železniční stanice",
+   "rows": [
+    {
+     "direction": "towards Kralupy n.Vlt., obchodní centrum and Kralupy n.Vlt., Zeměchy",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "466 → Mělník :55",
+        "466 → Kralupy nad Vltavou, obchodní centrum :03"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "856 → Velvary :25"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A3",
+       "lines": [
+        "857 → Zákolany 12:55, 14:55, 16:55, 18:55",
+        "857 → Kralupy nad Vltavou, obchodní centrum 12:55, 14:55, 16:55, 18:55"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A4",
+       "lines": [
+        "620 → Kladno :25"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "arrivals from Kralupy n.Vlt.,městský úřad",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "620 sets down here, then waits in a waiting bay",
+        "857 sets down here",
+        "466 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 2,
+   "note": "",
+   "pid": "Kralupy n.Vlt.,žel.st."
+  },
+  {
+   "name": "Nová Ves, u dálnice",
+   "rows": [
+    {
+     "direction": "towards Kralupy n.Vlt. and Litoměřice",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "617 → Kladno :02",
+        "617 → Roudnice nad Labem :02"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "646 → Kralupy nad Vltavou :02"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A3",
+       "lines": [
+        "413 → Litoměřice :02"
+       ],
+       "waiting": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Mělník and Praha",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "646 → Mělník :02"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "413 → Praha :02"
+       ],
+       "waiting": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 0,
+   "note": "",
+   "pid": "Nová Ves,u dálnice"
+  }
  ]
 }

@@ -62,7 +62,13 @@
      ],
      "why": "Benešov, Terminál :10 / :25 / :55 → Vlašim, Vlašim :05 / :20 / :35 → Benešov, 30 min, via Postupice, Jemniště, rozcestí and Chotýšany, Křemení (stops only 426 serves). With 426 the game runs every 15 minutes between Benešov and Vlašim, as in reality."
     }
-   ]
+   ],
+   "stands": {
+    "Benešov, Terminál": {
+     "arrive": "sets down at Benešov, Terminál A1, then a waiting bay",
+     "Vlašim, Terminál": "C1"
+    }
+   }
   },
   "406": {
    "core": [
@@ -141,7 +147,8 @@
     "Pelhřimov, autobusové nádraží",
     "Košetice",
     "Loket, u dálnice",
-    "Praha, Roztyly"
+    "Praha, Roztyly",
+    "Křelovice"
    ],
    "note": "Pelhřimov – Červená Řečice – Košetice – Čechtice – Loket, u dálnice – Praha, Roztyly (Vysočina operator). Exactly hourly all day: Roztyly :30, Pelhřimov :35. The Pelhřimov 15:35 and 17:35 trips end at Loket, u dálnice; they are read there and run to Prague in the game. Pelhřimov, Červená Řečice and Čechtice, Malá Paseka have no other line.",
    "sim": [
@@ -167,7 +174,22 @@
      ],
      "why": "Roztyly :30 → Pelhřimov, autobusové nádraží (115 min), Pelhřimov :35 → Roztyly (110 min), one path via the D1 and Loket, u dálnice. Waits 5 min at Roztyly, 10 at Pelhřimov."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Křelovice",
+    "Loket, u dálnice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Křelovice": {
+     "Praha, Roztyly": "A1",
+     "Pelhřimov, autobusové nádraží": "B1"
+    },
+    "Loket, u dálnice": {
+     "Praha, Roztyly": "A2",
+     "Pelhřimov, autobusové nádraží": "B2"
+    }
+   }
   },
   "408": {
    "core": [
@@ -268,7 +290,18 @@
      ],
      "why": "Every 120 with two slots each way: Jílové u Prahy, náměstí 15:30 and 16:30 → Neveklov (48 min, via Kamenný Přívoz, Krhanice, most and Lešany; the Jílové entry is every 60 at :30, so 17:30 and 18:30 are the pattern's own repeats), Neveklov 15:51 and 16:46 → Jílové (56 and 61 min; the line runs the Dalešice road as the 16:46 does), both exact. 3 buses."
     }
-   ]
+   ],
+   "stands": {
+    "Jílové u Prahy, náměstí": {
+     "Neveklov": "A1",
+     "arrive": "sets down at Jílové u Prahy, náměstí B1, then a waiting bay",
+     "Praha, Budějovická": "B1"
+    },
+    "Neveklov": {
+     "Jílové u Prahy, náměstí": "A1",
+     "arrive": "sets down at Neveklov B2, then a waiting bay"
+    }
+   }
   },
   "337": {
    "core": [
@@ -593,7 +626,13 @@
      ],
      "why": "Benešov :30 → Votice, autobusové stanoviště (52 min), Votice :35 → Benešov (52 min), one path via Bystřice, Nesvačily, Drachkov and Vrchotovy Janovice. 2 buses."
     }
-   ]
+   ],
+   "stands": {
+    "Benešov, Terminál": {
+     "Votice, autobusové stanoviště": "A1",
+     "arrive": "sets down at Benešov, Terminál B3, then a waiting bay"
+    }
+   }
   },
   "750": {
    "core": [
@@ -623,7 +662,13 @@
      ],
      "why": "Benešov 16:35 → Louňovice pod Blaníkem (40 min, via Postupice and Veliš), Louňovice 15:40 → Benešov (40 min). One bus."
     }
-   ]
+   ],
+   "stands": {
+    "Benešov, Terminál": {
+     "arrive": "sets down at Benešov, Terminál A1, then a waiting bay",
+     "Louňovice pod Blaníkem": "C1"
+    }
+   }
   },
   "752": {
    "core": [
@@ -692,7 +737,17 @@
      ],
      "why": "Benešov 14:25 and 15:30 → Týnec nad Sázavou, železniční stanice (23 min, via Bukovany and Chlístov, Racek, osada as the 14:25 runs), Týnec 15:25 and 16:05 → Benešov (20 min, via Bukovany). 2 buses."
     }
-   ]
+   ],
+   "stands": {
+    "Benešov, Terminál": {
+     "arrive": "sets down at Benešov, Terminál A1, then a waiting bay",
+     "Jílové u Prahy, náměstí": "D1"
+    },
+    "Jílové u Prahy, náměstí": {
+     "Benešov, Terminál": "A2",
+     "arrive": "sets down at Jílové u Prahy, náměstí B2, then a waiting bay"
+    }
+   }
   },
   "753": {
    "core": [
@@ -788,7 +843,13 @@
      ],
      "why": "Benešov 15:05 → Rabyně, Měřín, zotavovna (55 min: Neveklov, Stranný, Blažim, Nebřich, Kelce, Jablonná, Měřín, as the 17:00 runs), zotavovna 16:01 → Benešov (56 min), passing Rabyně, Měřín at 16:05 for the real 16:02 (3 min late: the real bus turns at Měřín, the game bus first runs the 4 minutes to the zotavovna, the only stop of this line no other line serves). One bus."
     }
-   ]
+   ],
+   "stands": {
+    "Neveklov": {
+     "Benešov, Terminál": "A1",
+     "arrive": "sets down at Neveklov A1, then a waiting bay"
+    }
+   }
   },
   "756": {
    "core": [
@@ -944,7 +1005,14 @@
      ],
      "why": "Neveklov 12:47 → Křečovice, Strážovice (23 min, via Zderadice, Maršovice, Strnadice, Šebáňovice, rozcestí, Sedlečko, rozcestí, Hodětice and Hořetice), Strážovice 13:21 → Neveklov (23 min): the real midday round, every 240. One bus."
     }
-   ]
+   ],
+   "stands": {
+    "Neveklov": {
+     "arrive": "sets down at Neveklov A1, then a waiting bay",
+     "Křečovice, Strážovice": "B2",
+     "Benešov, Terminál": "B2"
+    }
+   }
   },
   "791": {
    "core": [
@@ -1036,7 +1104,13 @@
      ],
      "why": "Benešov :35 → Pyšely, náměstí (46 min), Pyšely :56 → Benešov (48 min), one path. 3 buses."
     }
-   ]
+   ],
+   "stands": {
+    "Benešov, Terminál": {
+     "arrive": "sets down at Benešov, Terminál A1, then a waiting bay",
+     "Pyšely, náměstí": "E1"
+    }
+   }
   },
   "798": {
    "core": [
@@ -1073,6 +1147,10 @@
     "Ostředek": {
      "Sázava, autobusové stanoviště": "B3",
      "Benešov, Terminál": "A2"
+    },
+    "Benešov, Terminál": {
+     "arrive": "sets down at Benešov, Terminál A1, then a waiting bay",
+     "Sázava, autobusové stanoviště": "C1"
     }
    }
   },
@@ -1459,7 +1537,13 @@
      ],
      "why": "Vlašim :41 → Loket, u dálnice (44 min), Loket :35 → Vlašim (43 min), via Trhový Štěpánov, Sedmpány and Keblov. 2 buses."
     }
-   ]
+   ],
+   "stands": {
+    "Loket, u dálnice": {
+     "arrive": "sets down at Loket, u dálnice A3, then a waiting bay",
+     "Vlašim, Terminál": "B3"
+    }
+   }
   },
   "846": {
    "core": [
@@ -1495,7 +1579,13 @@
    "timed_stops": [
     "Loket, u dálnice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Loket, u dálnice": {
+     "Dolní Kralovice": "A1",
+     "Ledeč nad Sázavou, Husovo náměstí": "B1"
+    }
+   }
   },
   "847": {
    "core": [
@@ -1778,7 +1868,13 @@
      ],
      "why": "Mladá Vožice :30 → Olbramovice, železniční stanice (40 min, via Neustupov and Votice), Olbramovice :45 → Mladá Vožice (41 min). 2 buses."
     }
-   ]
+   ],
+   "stands": {
+    "Olbramovice, železniční stanice": {
+     "arrive": "sets down at Olbramovice, železniční stanice A1, then a waiting bay",
+     "Mladá Vožice, autobusové stanoviště": "B1"
+    }
+   }
   },
   "459": {
    "core": [
@@ -2390,7 +2486,13 @@
    "timed_stops": [
     "Benešov, Terminál"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Benešov, Terminál": {
+     "Benešov, Albert": "A1",
+     "arrive": "sets down at Benešov, Terminál A1, then a waiting bay"
+    }
+   }
   },
   "205002": {
    "core": [
@@ -2457,7 +2559,13 @@
    "timed_stops": [
     "Benešov, Terminál"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Benešov, Terminál": {
+     "Benešov, MŠ Úsměv": "A1",
+     "arrive": "sets down at Benešov, Terminál A1, then a waiting bay"
+    }
+   }
   },
   "205003": {
    "core": [
@@ -2490,7 +2598,13 @@
      ],
      "why": "Benešov, Terminál :40 → Vidlákova Lhota (21 min, via Pomněnice, Žabovřesky, Zbožnice and Buková Lhota), Vidlákova Lhota :01 → Terminál (18 min direct); 0-minute turn at Vidlákova Lhota as in the timetable. One bus."
     }
-   ]
+   ],
+   "stands": {
+    "Benešov, Terminál": {
+     "arrive": "sets down at Benešov, Terminál A1, then a waiting bay",
+     "Benešov, Vidlákova Lhota": "B3"
+    }
+   }
   },
   "569": {
    "core": [
@@ -2569,7 +2683,13 @@
      ],
      "why": "Benešov, Terminál 16:21 → Konopiště, informační centrum (6 min), back 16:33 (5 min). One bus."
     }
-   ]
+   ],
+   "stands": {
+    "Benešov, Terminál": {
+     "Benešov, Konopiště, informační centrum": "A1",
+     "arrive": "sets down at Benešov, Terminál B3, then a waiting bay"
+    }
+   }
   }
  },
  "unmodelled": {
@@ -2599,27 +2719,17 @@
   "MHD Benešov 1 Terminál with MHD Benešov 2: 2 buses instead of 3"
  ],
  "ingame_changes": {
-  "title": "In the game: changes for 13 December",
-  "lede": "Built lines whose card changed, against the cards they were built from (the 2 Nov timetable). Each card below has the full values. 382, 383 and 401 are unchanged: nothing to type.",
+  "title": "In the game: changes for the transfer stops",
+  "lede": "Built lines that get a timing point where their bus waits for a guaranteed connection. Type the new entry at the stop; nothing else on the line changes. The card below has the values in its rows.",
   "items": [
    {
-    "card": "337",
-    "label": "337",
+    "card": "401",
+    "label": "401",
     "lines": [
-     "Praha, Budějovická → Benešov, Terminál: type Every 60, Offset 36 (real :37) instead of Every 120, Offset 34, Also at 96. Still one bus an hour: the old entry needed two values because the departures alternated :35 / :37; from 13 Dec they are all :37.",
-     "Benešov, Terminál → Praha, Budějovická: no change (Every 60, Offset 49)",
-     "Stops towards Praha, Budějovická: after Sulice, Želivec the route is Sulice, Želivec, Mandava – Sulice, Na Křížkách; take out Kamenice, Štiřín, u rybníka – Kamenice, Štiřín – Kamenice, Všedobrovice – Petříkov – Křížkový Újezdec (the one-way detour of 2 Nov has ended; both directions now run via Mandava)",
-     "Buses: no change (9938, 9366, 9364)"
-    ]
-   },
-   {
-    "card": "339",
-    "label": "339",
-    "lines": [
-     "Týnec nad Sázavou, železniční stanice → Praha, Budějovická: Offset 39 → 34 (real :35)",
-     "Praha, Budějovická → Týnec nad Sázavou: no change (Every 60, Offset 19)",
-     "Stops towards Praha, Budějovická: after Sulice, Želivec the route is Sulice, Želivec, Mandava – Sulice, Na Křížkách; take out Kamenice, Štiřín, u rybníka – Kamenice, Štiřín – Kamenice, Všedobrovice – Petříkov – Křížkový Újezdec (the one-way detour of 2 Nov has ended; both directions now run via Mandava)",
-     "Buses: no change (9936, 9942, 9939)"
+     "Praha, Roztyly → Pelhřimov: new timing point at Loket, u dálnice, stand B2: Every 60, Offset 30 (:30)",
+     "Praha, Roztyly → Pelhřimov: new timing point at Křelovice, stand B1: Every 60, Offset 3 (:03)",
+     "Pelhřimov → Praha, Roztyly: new timing point at Křelovice, stand A1: Every 60, Offset 0 (:00)",
+     "Pelhřimov → Praha, Roztyly: new timing point at Loket, u dálnice, stand A2: Every 60, Offset 30 (:30)"
     ]
    }
   ]
@@ -2734,6 +2844,346 @@
     "789: sets down at row B :10, waits to :25",
     "790: sets down at row B :35, waits to :20"
    ]
+  },
+  {
+   "name": "Benešov, Terminál",
+   "rows": [
+    {
+     "direction": "towards Praha and Benešov, U Náhonu",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "426 → Praha",
+        "564 → Votice :30",
+        "754 → Příbram :35",
+        "MHD Benešov 2 → Benešov, MŠ Úsměv :00/:40",
+        "426 sets down here, then waits in a waiting bay",
+        "MHD Benešov 1 → Benešov, Albert :40",
+        "MHD 1 sets down here, then waits in a waiting bay",
+        "796 sets down here, then waits in a waiting bay",
+        "752 sets down here, then waits in a waiting bay",
+        "MHD Benešov 4 → Benešov, Konopiště, informační centrum 12:21, 14:21, 16:21, 18:21",
+        "798 sets down here, then waits in a waiting bay",
+        "MHD 2 sets down here, then waits in a waiting bay",
+        "750 sets down here, then waits in a waiting bay",
+        "MHD 3 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Benešov, MŠ Úsměv and Benešov, Albert",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "MHD Benešov 2 ends and starts here → Benešov, MŠ Úsměv :00/:40",
+        "MHD Benešov 2 → Benešov, MŠ Úsměv :00/:40"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "MHD Benešov 1 → Benešov, Albert :40"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B3",
+       "lines": [
+        "754 sets down here, then waits in a waiting bay",
+        "564 sets down here, then waits in a waiting bay",
+        "MHD Benešov 3 → Benešov, Vidlákova Lhota :40",
+        "MHD 4 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Vlašim and Louňovice p.Blaníkem",
+     "stands": [
+      {
+       "stand": "C1",
+       "lines": [
+        "426 Benešov → Vlašim :10/:25/:55",
+        "750 → Louňovice pod Blaníkem 12:35, 14:35, 16:35, 18:35",
+        "798 → Sázava 12:15, 14:15, 16:15, 18:15"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Jílové u Prahy and Týnec n.Sáz.",
+     "stands": [
+      {
+       "stand": "D1",
+       "lines": [
+        "752 ends and starts here → Jílové u Prahy :00",
+        "752 → Jílové u Prahy :00"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Pyšely",
+     "stands": [
+      {
+       "stand": "E1",
+       "lines": [
+        "796 → Pyšely :35"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 9,
+   "note": "First cut: a bus station where many lines start, lay it out by platform if you prefer.",
+   "pid": "Benešov,Terminál"
+  },
+  {
+   "name": "Jílové u Prahy, náměstí",
+   "rows": [
+    {
+     "direction": "towards Neveklov and Benešov",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "332 Neveklov → Neveklov 12:30, 14:30, 16:30, 18:30, 13:30, 15:30, 17:30, 19:30",
+        "332 sets down here, then waits in a waiting bay"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "752 → Benešov :10",
+        "752 ends and starts here → Benešov :10"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "332 → Praha :02",
+        "332 sets down here, then waits in a waiting bay"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "752 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 3,
+   "note": "",
+   "pid": "Jílové u Prahy,náměstí"
+  },
+  {
+   "name": "Křelovice",
+   "rows": [
+    {
+     "direction": "towards Praha and Zruč n.Sáz.",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "401 → Praha :00"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "845 → Zruč nad Sázavou 13:05, 15:05, 17:05, 19:05"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Pelhřimov",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "401 → Pelhřimov :03"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "845 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 1,
+   "note": "",
+   "pid": "Křelovice"
+  },
+  {
+   "name": "Loket, u dálnice",
+   "rows": [
+    {
+     "direction": "towards Dolní Kralovice and Praha",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "846 → Dolní Kralovice :32"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "401 → Praha :30",
+        "401 sets down here"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A3",
+       "lines": [
+        "844 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Pelhřimov and Ledeč n.Sáz.",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "846 sets down here, then waits in a waiting bay",
+        "846 → Ledeč nad Sázavou :32"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "401 → Pelhřimov :30"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B3",
+       "lines": [
+        "844 → Vlašim :35"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 2,
+   "note": "",
+   "pid": "Loket,u dálnice"
+  },
+  {
+   "name": "Neveklov",
+   "rows": [
+    {
+     "direction": "towards Příbram and Praha",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "332 → Praha",
+        "754 → Příbram :57",
+        "332 Neveklov → Jílové u Prahy 12:46, 14:46, 16:46, 18:46, 13:51, 15:51, 17:51, 19:51",
+        "332 ends and starts here → Praha",
+        "755 → Benešov 13:15, 15:15, 17:15, 19:15",
+        "755 → Rabyně",
+        "755 sets down here, then waits in a waiting bay",
+        "759 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Benešov and Křečovice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "754 → Benešov :45"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "759 Strážovice → Křečovice 12:47, 16:47",
+        "759 → Benešov 12:02, 14:02, 16:02, 18:02, 12:57, 14:57, 16:57, 18:57",
+        "755 → Benešov 13:15, 15:15, 17:15, 19:15",
+        "332 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 3,
+   "note": "",
+   "pid": "Neveklov"
+  },
+  {
+   "name": "Olbramovice, železniční stanice",
+   "rows": [
+    {
+     "direction": "arrivals from Olbramovice,Veselka",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "452 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Mladá Vožice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "452 → Mladá Vožice :45"
+       ],
+       "waiting": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 1,
+   "note": "",
+   "pid": "Olbramovice,žel.st."
   }
  ]
 }

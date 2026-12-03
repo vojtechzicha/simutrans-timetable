@@ -485,7 +485,13 @@
      ],
      "why": "Brandýs, nádraží :26 → autobusové stanoviště, Skorkov (via Otradovice, as the 12:56 and 13:56 trips: the only service of Skorkov, Otradovice; the :26 trips run straight on), Tuřice, Předměřice → Benátky nad Jizerou, about 38 min; Benátky :15 back direct, 32 min. 1 bus."
     }
-   ]
+   ],
+   "stands": {
+    "Benátky nad Jizerou, autobusové stanoviště": {
+     "Brandýs n.L.-St.Bol., nádraží": "A3",
+     "arrive": "sets down at Benátky nad Jizerou, autobusové stanoviště B2, then a waiting bay"
+    }
+   }
   },
   "669": {
    "core": [
@@ -1169,7 +1175,13 @@
      ],
      "why": "The only service of Jirny, LE&CO (besides the 17:00 / 17:45 Mochov trips that pass it): Černý Most 17:10 → Jirny, Logistický park → LE&CO, 18 min; LE&CO 17:35 back, 19 min (the real round). 1 bus."
     }
-   ]
+   ],
+   "stands": {
+    "Mochov": {
+     "arrive": "sets down at Mochov A2, then a waiting bay",
+     "Praha, Černý Most": "B2"
+    }
+   }
   },
   "391": {
    "core": [
@@ -1986,7 +1998,13 @@
      ],
      "why": "Kostelec 15:20 → sanatorium, Svatbínská, Brník, Vitice, Dobré Pole, Oleška → Krymlov, 25 min; Krymlov 16:17 back, 25 min. 1 bus."
     }
-   ]
+   ],
+   "stands": {
+    "Kostelec nad Černými lesy, náměstí": {
+     "Oleška, Krymlov": "A2",
+     "arrive": "sets down at Kostelec nad Černými lesy, náměstí B1, then a waiting bay"
+    }
+   }
   },
   "653": {
    "core": [
@@ -2201,7 +2219,12 @@
    "timed_stops": [
     "Říčany, nádraží"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Říčany, nádraží": {
+     "Říčany, Strašín": "A1"
+    }
+   }
   },
   "289002": {
    "core": [
@@ -2238,7 +2261,12 @@
    "timed_stops": [
     "Říčany, nádraží"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Říčany, nádraží": {
+     "Říčany, OÁZA": "A1"
+    }
+   }
   },
   "289003": {
    "core": [
@@ -2274,7 +2302,12 @@
    "timed_stops": [
     "Říčany, nádraží"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Říčany, nádraží": {
+     "Říčany, Pacov": "A1"
+    }
+   }
   },
   "289007": {
    "core": [
@@ -2310,7 +2343,12 @@
    "timed_stops": [
     "Říčany, nádraží"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Říčany, nádraží": {
+     "Říčany, Srnčí": "A1"
+    }
+   }
   },
   "289009": {
    "core": [
@@ -2347,7 +2385,12 @@
    "timed_stops": [
     "Říčany, nádraží"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Říčany, nádraží": {
+     "Říčany, Olivovna": "A1"
+    }
+   }
   }
  },
  "unmodelled": {
@@ -2397,5 +2440,260 @@
  "sheet_options": [
   "482 hourly at :08 / :53 instead: 4 buses, the six extra trips listed",
   "328 with 328 Čestlice, 302 with 302 Vinořská, 823 with 823 Škvorec: about one bus fewer each"
+ ],
+ "stations": [
+  {
+   "name": "Benátky nad Jizerou, autobusové stanoviště",
+   "rows": [
+    {
+     "direction": "towards Praha and Brandýs n.L.-St.Bol.",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "431 → Lysá nad Labem 12:21, 14:21, 16:21, 18:21"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "315 → Praha :12"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A3",
+       "lines": [
+        "403 → Praha",
+        "667 → Brandýs n.L.-St.Bol. :15",
+        "768 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Mnichovo Hradiště and Dobrovice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "315 → Mnichovo Hradiště :10"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "403 → Dobrovice",
+        "403 → Dolní Bousov",
+        "403 → Žerčice",
+        "434 sets down here, then waits in a waiting bay",
+        "667 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Kropáčova Vrutice and Byšice",
+     "stands": [
+      {
+       "stand": "C1",
+       "lines": [
+        "431 → Skalsko 12:49, 14:49, 16:49, 18:49"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "C2",
+       "lines": [
+        "768 Byšice → Byšice 13:15, 15:15, 17:15, 19:15",
+        "768 → Kropáčova Vrutice 12:15, 14:15, 16:15, 18:15"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Nymburk and Milovice",
+     "stands": [
+      {
+       "stand": "D1",
+       "lines": [
+        "434 → Nymburk :33"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 3,
+   "note": "First cut: a bus station where many lines start, lay it out by platform if you prefer.",
+   "pid": "Benátky n.Jiz.,aut.st."
+  },
+  {
+   "name": "Kostelec nad Černými lesy, náměstí",
+   "rows": [
+    {
+     "direction": "towards Český Brod and Čáslav",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "659 → Český Brod :20"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "381 → Čáslav",
+        "387 → Uhlířské Janovice",
+        "652 → Oleška 13:20, 15:20, 17:20, 19:20",
+        "381 → Zásmuky"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Stříbrná Skalice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "381 → Praha",
+        "659 → Stříbrná Skalice :25",
+        "387 → Praha",
+        "652 sets down here, then waits in a waiting bay",
+        "659 sets down here"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 1,
+   "note": "",
+   "pid": "Kostelec n.Č.l.,nám."
+  },
+  {
+   "name": "Mochov",
+   "rows": [
+    {
+     "direction": "towards Poděbrady and Kouřim",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "662 → Kounice",
+        "662 → Kouřim :14"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "398 → Poděbrady",
+        "398 → Sadská",
+        "354 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Čelákovice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "662 → Čelákovice :14",
+        "662 sets down here, then waits in a waiting bay"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "354 → Praha :31",
+        "398 → Praha",
+        "354 ends and starts here → Praha :31"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 2,
+   "note": "",
+   "pid": "Mochov"
+  },
+  {
+   "name": "Říčany, nádraží",
+   "rows": [
+    {
+     "direction": "towards Říčany, Kuří and Říčany, Jažlovice",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "MHD Říčany 1 → Říčany, Strašín :18",
+        "MHD Říčany 2 → Říčany, OÁZA :03",
+        "MHD Říčany 3 → Říčany, Pacov :18",
+        "MHD Říčany 9 → Říčany, Olivovna :03",
+        "MHD Říčany 7 → Říčany, Srnčí :33"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Říčany, Olivovna and Říčany, Strašín, Pastelkov",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "MHD Říčany 2 → Říčany, OÁZA :03"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "MHD Říčany 9 → Říčany, Olivovna :03"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B3",
+       "lines": [
+        "MHD Říčany 3 → Říčany, Pacov :18"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B4",
+       "lines": [
+        "MHD Říčany 1 → Říčany, Strašín :18"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B5",
+       "lines": [
+        "MHD Říčany 7 → Říčany, Srnčí :33"
+       ],
+       "waiting": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 0,
+   "note": "",
+   "pid": "Říčany,nádraží"
+  }
  ]
 }

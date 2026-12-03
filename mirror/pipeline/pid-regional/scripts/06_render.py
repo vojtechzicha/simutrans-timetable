@@ -380,9 +380,10 @@ for st in CF.get('stations') or []:
                     + (f'<td rowspan="{ndir}">{E(dr)}</td>' if first_dir else '')
                     + f'<td class="n"><b>{E(sd)}</b></td><td>{"<br>".join(E(x) for x in ls)}</td></tr>')
 if _trs:
-    st_html = ('<p class="sub">Each direction is a row of stands: 1 is the stand a bus reaches last (it comes in first and leaves first), the '
-               'highest number the one reached first. Lines share a stand only where they never meet there; terminating lines wait in a '
-               'waiting bay. Each card gives the stand in its Stand column.</p>'
+    st_html = ('<p class="sub">The stops where a bus waits for its connection. Each direction is a row of stands: a line that waits there '
+               'has a stand of its own; the lines that only stop share the last one. 1 is the stand a bus reaches last (it comes in '
+               'first and leaves first). Terminating lines set down and wait in a waiting bay. Each card gives the stand in its Stand '
+               'column.</p>'
                '<div class="types"><table class="tlist"><thead><tr><th>Stop</th><th>Direction</th><th class="n">Stand</th><th>Lines</th></tr></thead><tbody>'
                + ''.join(_trs) + '</tbody></table></div>')
 if st_html: st_html = '<h2 id="stations">Transfer stops</h2>' + st_html

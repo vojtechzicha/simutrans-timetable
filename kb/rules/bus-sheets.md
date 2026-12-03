@@ -178,6 +178,11 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   (different arrival / departure)"): a guaranteed connection alone is not a transfer stop. A line gets a timing point there only
   if it waits (arrival before departure on at least half its afternoon trips); a line passing on its minute gets none (524 at
   Hvožďany, 770 / 798 at Ostředek, 791 at Divišov). 44 of 195 connection stops qualify.
+- **Only waiting lines get a stand of their own** (owner, 3 Dec 2026: "only waiting lines need custom stand, all others can
+  share"): per direction, a stand for each line that waits there, then one shared stand for every line that only stops; the
+  waiting lines take the low numbers (reached last), the shared stand the last. `pid-regional/scripts/08_stands.py` builds this
+  from the village session's direction rows. Built lines that get a new timing point go on the sheet's change list (401 at
+  Loket and Křelovice; 333 at Dolní Břežany on the Prague bus sheet).
 - **Stands at a transfer stop** (owner, 3 Dec 2026): each card row at the stop names its stand, and the sheet lists every stand
   with its lines. Lines may share a stand only where they never meet there ("we can reuse those if they don't meet"); a
   terminating line waits in a layover bay, not on a stand ("the terminating lines have layover bay, so count with that"), and

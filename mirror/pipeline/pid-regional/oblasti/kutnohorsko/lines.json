@@ -69,7 +69,13 @@
       "17:00"
      ]
     }
-   ]
+   ],
+   "stands": {
+    "Zásmuky, náměstí": {
+     "arrive": "sets down at Zásmuky, náměstí A2, then a waiting bay",
+     "Praha, Háje": "B2"
+    }
+   }
   },
   "387": {
    "core": [
@@ -142,7 +148,13 @@
    "timed_stops": [
     "Zbraslavice, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Zbraslavice, náměstí": {
+     "Čáslav, autobusové stanoviště": "A1",
+     "Praha, Roztyly": "B1"
+    }
+   }
   },
   "801": {
    "core": [
@@ -439,7 +451,13 @@
    "timed_stops": [
     "Žehušice, škola"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Žehušice, škola": {
+     "Čáslav, autobusové stanoviště": "A1",
+     "Kutná Hora, autobusové stanoviště": "A1"
+    }
+   }
   },
   "782": {
    "core": [
@@ -1387,7 +1405,13 @@
      ],
      "why": "Zruč nad Sázavou :51 of odd hours → Loket → Dolní Kralovice → Hořice → Křelovice (64 min); Křelovice :05 of odd hours → Zruč (62 min). Two buses."
     }
-   ]
+   ],
+   "stands": {
+    "Křelovice": {
+     "Zruč nad Sázavou, Sázavan": "A2",
+     "arrive": "sets down at Křelovice B2, then a waiting bay"
+    }
+   }
   },
   "778": {
    "core": [
@@ -1476,5 +1500,250 @@
  "sheet_options": [
   "783 with its Žehušice short trips: 2 buses instead of 3",
   "801 with 801 Vrchlice: 6 buses instead of 7"
+ ],
+ "stations": [
+  {
+   "name": "Ostředek",
+   "note": "The :00 transfer.",
+   "rows": [
+    {
+     "direction": "southbound, from Vodslivy and the D1",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "770 → Benešov :00"
+       ]
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "798 → Benešov :00"
+       ]
+      },
+      {
+       "stand": "A3",
+       "lines": [
+        "406 → Vlašim / Pacov :02"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "northbound, from Mžižovice, Čakov and Třemošnice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "406 → Praha :00"
+       ]
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "770 → Uhlířské Janovice :00",
+        "770 Ostředek, arriving from Benešov"
+       ]
+      },
+      {
+       "stand": "B3",
+       "lines": [
+        "798 → Sázava :00"
+       ]
+      },
+      {
+       "stand": "B4",
+       "lines": [
+        "483 in :59, out :01"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Křelovice",
+   "rows": [
+    {
+     "direction": "towards Praha and Zruč n.Sáz.",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "401 → Praha :00"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "845 → Zruč nad Sázavou 13:05, 15:05, 17:05, 19:05"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Pelhřimov",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "401 → Pelhřimov :03"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "845 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 1,
+   "note": "",
+   "pid": "Křelovice"
+  },
+  {
+   "name": "Zbraslavice, náměstí",
+   "rows": [
+    {
+     "direction": "towards Ledeč n.Sáz. and Kolín",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "402 → Čáslav 12:01, 14:01, 16:01, 18:01"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "805 → Kolín",
+        "687 → Ledeč n.Sáz.",
+        "805 sets down here"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Uhlířské Janovice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "402 → Praha 12:01, 14:01, 16:01, 18:01"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "687 → Uhlířské Janovice",
+        "805 → Zruč n.Sáz."
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 0,
+   "note": "",
+   "pid": "Zbraslavice,nám."
+  },
+  {
+   "name": "Zásmuky, náměstí",
+   "rows": [
+    {
+     "direction": "towards Čáslav and Žiželice",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "706 → Žiželice :40"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "381 → Čáslav",
+        "381 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Uhlířské Janovice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "706 → Uhlířské Janovice :22"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "381 Zásmuky → Praha :21"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 1,
+   "note": "",
+   "pid": "Zásmuky,nám."
+  },
+  {
+   "name": "Žehušice, škola",
+   "rows": [
+    {
+     "direction": "towards Čáslav and Vrdy",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "783 ends and starts here → Čáslav 13:10, 15:10, 17:10, 19:10",
+        "783 → Čáslav 13:10, 15:10, 17:10, 19:10",
+        "783 → Kutná Hora 13:10, 15:10, 17:10, 19:10"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "782 → Horka I",
+        "782 → Vrdy"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Kutná Hora",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "782 → Kutná Hora"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 0,
+   "note": "",
+   "pid": "Žehušice,škola"
+  }
  ]
 }

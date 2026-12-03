@@ -1399,7 +1399,7 @@
      "real": [
       19
      ],
-     "why": "Oleško branch, every 30 at :19 and :49 (14:20–18:19)."
+     "why": "Oleško branch, every 30 at :19 and :49 (14:20–18:19). Timing point at Dolní Břežany, náměstí, stand A1 (the bus waits there for its connection): Every 30, Offset 15 (real :15 / :45)."
     },
     {
      "o": "Březová-Oleško,Oleško",
@@ -1417,7 +1417,7 @@
      "real": [
       4
      ],
-     "why": "Zvole branch, every 30 at :04 and :34 (14:34–18:34)."
+     "why": "Zvole branch, every 30 at :04 and :34 (14:34–18:34). Timing point at Dolní Břežany, náměstí, stand A1 (the bus waits there for its connection): Every 30, Offset 0 (real :00 / :30)."
     },
     {
      "o": "Zvole,Nová Zvole",
@@ -1428,7 +1428,8 @@
      ],
      "why": "Zvole branch, every 30 at :14 and :44 (14:14–18:14)."
     }
-   ]
+   ],
+   "_timing_why": "Owner, 3 Dec 2026: a timing point where a bus waits for a guaranteed connection (PID regional transfer stops); 333 waits 2-3 min at Dolní Břežany, náměstí on its trips from Kačerov. Stand from the village session (PID Praha-západ sheet, Transfer stops)."
   },
   "130": {
    "_why": "Owner, 2 Nov 2026: \"is it fair to do the full run or not\". The timetable in force since 29 Aug 2026 (still the same in the 2 Nov feed) runs 130 to Filmové ateliéry Barrandov only 05:10–08:05 and 12:35–16:00. From 15:38 it is the short turn Zličín – Řeporyjské náměstí, and X130 (licence 101130, not on this sheet) runs Filmové ateliéry – Slivenec. So the peak is the short turn.",
@@ -2555,6 +2556,13 @@
     "also": [
      "l254",
      "l274"
+    ]
+   },
+   {
+    "id": "l333",
+    "label": "333",
+    "items": [
+     "New timing point at Dolní Břežany, náměstí, stand A1 (the bus waits there for its connection): Kačerov → Oleško entry Every 30, Offset 15 (:15 / :45); Kačerov → Zvole entry Every 30, Offset 0 (:00 / :30). Nothing else changes."
     ]
    }
   ]

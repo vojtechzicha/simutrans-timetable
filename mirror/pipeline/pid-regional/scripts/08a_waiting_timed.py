@@ -41,7 +41,9 @@ for r in rd('stop_times.txt'):
 want = collections.defaultdict(set); held = []
 for (g, o, L), ns in names.items():
     lab = C[o][L].get('label', L)
-    if lab in built and lab != '406': held.append((g, lab, 'built')); continue
+    # owner, 3 Dec 2026: "you can do all hold back, just mark as changed because of this": built lines are timed too and go on
+    # the sheet's in-game change list
+    if lab in built and lab != '406': held.append((g, lab, 'built: on the change list'))
     if lab in prague: held.append((g, lab, 'Prague bus sheet')); continue
     if L in H[o]['lines']: want[(o, L)].add(ns.most_common(1)[0][0])
 want[('benesovsko', '406')] = {'Ostředek', 'Divišov, náměstí'}

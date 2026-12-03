@@ -594,3 +594,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   the smallest examples, the owner: "that one does not need timed. The waiting one should only count. Aka at least one line is
   waiting (different arrival / departure)" → 61 timing points at 44 stops. Showing the smallest real case before a bulk change
   is what caught it.
+- **3 Dec (later):** "you can do all hold back, just mark as changed because of this. All the sheets need the description/table
+  with the list of stands", then "You realize that only waiting lines need custom stand, all others can share, right?" → every
+  PID sheet has a Transfer stops table; a stand of its own only for a waiting line, one shared stand per direction for the rest
+  (185 stands at 42 stops instead of the session's 209); 401 and 333 on the change lists.

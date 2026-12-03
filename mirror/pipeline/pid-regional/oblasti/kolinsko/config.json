@@ -240,7 +240,13 @@
    "timed_stops": [
     "Týnec nad Labem, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Týnec nad Labem, náměstí": {
+     "Kolín, nádraží": "A1",
+     "Labské Chrčice": "B1"
+    }
+   }
   },
   "535": {
    "core": [
@@ -385,7 +391,13 @@
    "timed_stops": [
     "Kostelec nad Černými lesy, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Kostelec nad Černými lesy, náměstí": {
+     "Český Brod, železniční stanice": "A1",
+     "Stříbrná Skalice, náměstí": "B1"
+    }
+   }
   },
   "660": {
    "core": [
@@ -507,7 +519,13 @@
    "timed_stops": [
     "Mochov"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Mochov": {
+     "Kouřim": "A1",
+     "Čelákovice, Toušeňská": "B1"
+    }
+   }
   },
   "675": {
    "core": [
@@ -747,7 +765,13 @@
    "timed_stops": [
     "Zásmuky, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Zásmuky, náměstí": {
+     "Žiželice, náměstí": "A1",
+     "Uhlířské Janovice, náměstí": "B1"
+    }
+   }
   },
   "707": {
    "core": [
@@ -1501,5 +1525,198 @@
  ],
  "sheet_options": [
   "pooling the OAD Kolín and POLKOST lines, whose buses swap lines at Český Brod and Kolín all day"
+ ],
+ "stations": [
+  {
+   "name": "Kostelec nad Černými lesy, náměstí",
+   "rows": [
+    {
+     "direction": "towards Český Brod and Čáslav",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "659 → Český Brod :20"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "381 → Čáslav",
+        "387 → Uhlířské Janovice",
+        "652 → Oleška 13:20, 15:20, 17:20, 19:20",
+        "381 → Zásmuky"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Stříbrná Skalice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "381 → Praha",
+        "659 → Stříbrná Skalice :25",
+        "387 → Praha",
+        "652 sets down here, then waits in a waiting bay",
+        "659 sets down here"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 1,
+   "note": "",
+   "pid": "Kostelec n.Č.l.,nám."
+  },
+  {
+   "name": "Mochov",
+   "rows": [
+    {
+     "direction": "towards Poděbrady and Kouřim",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "662 → Kounice",
+        "662 → Kouřim :14"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "398 → Poděbrady",
+        "398 → Sadská",
+        "354 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Čelákovice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "662 → Čelákovice :14",
+        "662 sets down here, then waits in a waiting bay"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "354 → Praha :31",
+        "398 → Praha",
+        "354 ends and starts here → Praha :31"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 2,
+   "note": "",
+   "pid": "Mochov"
+  },
+  {
+   "name": "Týnec nad Labem, náměstí",
+   "rows": [
+    {
+     "direction": "towards Kutná Hora and Kolín",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "534 → Kolín 13:25, 15:25, 17:25, 19:25"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "533 → Kutná Hora"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Chlumec n.Cidl. and Labské Chrčice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "534 → Labské Chrčice 13:37, 15:37, 17:37, 19:37"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "533 → Chlumec n.Cidl."
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 0,
+   "note": "",
+   "pid": "Týnec n.L.,nám."
+  },
+  {
+   "name": "Zásmuky, náměstí",
+   "rows": [
+    {
+     "direction": "towards Čáslav and Žiželice",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "706 → Žiželice :40"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "381 → Čáslav",
+        "381 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Uhlířské Janovice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "706 → Uhlířské Janovice :22"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "381 Zásmuky → Praha :21"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 1,
+   "note": "",
+   "pid": "Zásmuky,nám."
+  }
  ]
 }

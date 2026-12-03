@@ -622,7 +622,13 @@
    "timed_stops": [
     "Dolní Břežany, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Dolní Břežany, náměstí": {
+     "Praha, Obchodní náměstí": "A2",
+     "Jílové u Prahy, náměstí": "B1"
+    }
+   }
   },
   "347": {
    "core": [
@@ -958,7 +964,14 @@
    "timed_stops": [
     "Štěchovice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Štěchovice": {
+     "Štěchovice, Třebenice": "A1",
+     "arrive": "sets down at Štěchovice A1, then a waiting bay",
+     "Praha, Smíchovské nádraží": "B1"
+    }
+   }
   },
   "409": {
    "core": [
@@ -1101,7 +1114,13 @@
      "why": "Štěchovice :12 → Nad Horou, Masečín, Chrástky → Masečín, 7 min; Masečín :25 back, 7 min. One bus."
     }
    ],
-   "anchor": "14:30"
+   "anchor": "14:30",
+   "stands": {
+    "Štěchovice": {
+     "Štěchovice, Masečín": "A2",
+     "arrive": "sets down at Štěchovice B2, then a waiting bay"
+    }
+   }
   },
   "441": {
    "core": [
@@ -1248,7 +1267,18 @@
     "Vrané nad Vltavou, železniční stanice",
     "Zvole"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Vrané nad Vltavou, železniční stanice": {
+     "Březová-Oleško, Oleško": "A1",
+     "arrive": "sets down at Vrané nad Vltavou, železniční stanice B1, then a waiting bay",
+     "Jílové u Prahy, náměstí": "B1"
+    },
+    "Zvole": {
+     "Jílové u Prahy, náměstí": "A1",
+     "Březová-Oleško, Oleško": "B1"
+    }
+   }
   },
   "446": {
    "core": [
@@ -1571,7 +1601,13 @@
      ],
      "why": "Mníšek :15 / :45 → Rymaně, Zahořany, Nová Ves pod Pleší, nemocnice, Malá Hraštice → Nový Knín, 29 min (the direct trips take 25); Nový Knín 14:30, 14:55, 15:26, 15:55 back via the hospital, 30 min (direct 26). 3 buses."
     }
-   ]
+   ],
+   "stands": {
+    "Nový Knín": {
+     "arrive": "sets down at Nový Knín A1, then a waiting bay",
+     "Mníšek pod Brdy, náměstí": "B2"
+    }
+   }
   },
   "748": {
    "core": [
@@ -1762,5 +1798,242 @@
   "Every 340 trip to Roztoky, nádraží goes on as the 359 round to Levý Hradec: modelled as Simutrans line 340 Masarykova.",
   "301, 312, 318, 333 and 352 are on the Prague bus sheet; 407 and 428 on the Příbramsko sheet."
  ],
- "sheet_options": []
+ "sheet_options": [],
+ "stations": [
+  {
+   "name": "Dolní Břežany, náměstí",
+   "rows": [
+    {
+     "direction": "towards Praha and Březová-Oleško",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "333 → Březová-Oleško",
+        "333 → Zvole"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "341 → Praha :00"
+       ],
+       "waiting": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Libeř",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "341 → Jílové u Prahy :00"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "333 → Praha"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 0,
+   "note": "",
+   "pid": "Dolní Břežany,náměstí"
+  },
+  {
+   "name": "Nový Knín",
+   "rows": [
+    {
+     "direction": "towards Dobříš",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "688 → Dobříš",
+        "688 ends and starts here → Dobříš",
+        "688 sets down here, then waits in a waiting bay"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "361 → Dobříš :12"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A3",
+       "lines": [
+        "439 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Mníšek p.Brdy and Praha",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "361 → Praha :25",
+        "361 sets down here, then waits in a waiting bay"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "688 → Mníšek pod Brdy 12:30, 14:30, 16:30, 18:30, 12:55, 14:55, 16:55, 18:55, 13:26, 15:26, 17:26, 19:26, 13:55, 15:55, 17:55, 19:55"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B3",
+       "lines": [
+        "439 → Chotilsko 12:35, 14:35, 16:35, 18:35"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 2,
+   "note": "",
+   "pid": "Nový Knín"
+  },
+  {
+   "name": "Vrané nad Vltavou, železniční stanice",
+   "rows": [
+    {
+     "direction": "towards Březová-Oleško",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "445 → Březová-Oleško :33",
+        "445 sets down here, then waits in a waiting bay"
+       ],
+       "waiting": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Jílové u Prahy and Okrouhlo",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "445 → Jílové u Prahy :33",
+        "445 sets down here, then waits in a waiting bay"
+       ],
+       "waiting": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 2,
+   "note": "",
+   "pid": "Vrané n.Vlt.,žel.st."
+  },
+  {
+   "name": "Zvole",
+   "rows": [
+    {
+     "direction": "towards Březová-Oleško and Zvole, Nová Zvole",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "333 → Březová-Oleško",
+        "445 → Jílové u Prahy :40",
+        "333 → Zvole, Nová Zvole"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Vrané n.Vlt.",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "445 → Březová-Oleško :17"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "333 → Praha"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 0,
+   "note": "",
+   "pid": "Zvole"
+  },
+  {
+   "name": "Štěchovice",
+   "rows": [
+    {
+     "direction": "towards Sedlčany and Štěchovice, Třebenice",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "390 → Štěchovice, Třebenice :02",
+        "390 sets down here, then waits in a waiting bay"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "360 → Sedlčany",
+        "440 → Štěchovice, Masečín :12"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "390 → Praha :25",
+        "390 ends and starts here → Praha :25"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "360 → Praha",
+        "440 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 2,
+   "note": "",
+   "pid": "Štěchovice"
+  }
+ ]
 }

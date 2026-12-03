@@ -746,7 +746,14 @@
    "timed_stops": [
     "Beroun, autobusové nádraží"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Beroun, autobusové nádraží": {
+     "Nižbor, Šnárová": "A1",
+     "arrive": "sets down at Beroun, autobusové nádraží B1, then a waiting bay",
+     "Všeradice, zámek": "B1"
+    }
+   }
   },
   "633": {
    "core": [
@@ -932,7 +939,14 @@
      ],
      "why": "Beroun 14:05 → Řevnice, nádraží via Tetín, Koněprusy, Liteň, Skuhrov and Svinaře (with Svinaře, Halouny), 48 min; Řevnice 15:14 → Beroun, 45 min; every 120. 1 bus."
     }
-   ]
+   ],
+   "stands": {
+    "Beroun, autobusové nádraží": {
+     "Kublov, Slovanka": "A1",
+     "Řevnice, nádraží": "A1",
+     "arrive": "sets down at Beroun, autobusové nádraží B2, then a waiting bay"
+    }
+   }
   },
   "638": {
    "core": [
@@ -1568,5 +1582,53 @@
   "649 with 631's u lípy trips (one bus runs both): 2 buses instead of 3",
   "the three 638 ends: 1 bus fewer, Branov and Skryje every 4 h",
   "lines meeting at Beroun, Hořovice and Zdice"
+ ],
+ "stations": [
+  {
+   "name": "Beroun, autobusové nádraží",
+   "rows": [
+    {
+     "direction": "towards Nižbor and Kublov",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "637 → Kublov :00",
+        "637 ends and starts here → Kublov :00",
+        "631 → Nižbor :02",
+        "631 sets down here, then waits in a waiting bay",
+        "637 Řevnice → Řevnice 12:05, 14:05, 16:05, 18:05",
+        "631 ends and starts here → Nižbor :02",
+        "637 Řevnice ends and starts here → Řevnice 12:05, 14:05, 16:05, 18:05"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Všeradice and Tmaň",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "631 → Všeradice :00",
+        "631 sets down here, then waits in a waiting bay"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "637 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 2,
+   "note": "",
+   "pid": "Beroun,autobusové nádraží"
+  }
  ]
 }

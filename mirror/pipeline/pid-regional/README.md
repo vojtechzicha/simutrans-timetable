@@ -148,3 +148,7 @@ The vehicles can remain from 2026 roster where possible, we'll do a sanity check
   guaranteed-connection stop (arrival before departure on at least half its trips 13:00-19:00; `waiting_stops.json`): 44 stops,
   61 line-stop timing points (5 more are the line's terminal anyway). Held for the owner: 401 at Loket, u dálnice and Křelovice
   (built), 333 at Dolní Břežany, náměstí (Prague bus sheet). The stand layouts follow for these stops only.
+- **Stands** (owner, 3 Dec 2026: "only waiting lines need custom stand, all others can share"): `scripts/08_stands.py` reads the
+  village session's `stands_answer_waiting.json` (42 stops, its direction rows) and writes per direction one stand per waiting line
+  and one shared stand, into each sheet's `stations` and every line's `stands` (Stand column). 401 (built) at Loket and Křelovice
+  and 333 (Prague bus sheet, state 2026-12-13 `ingame`) are on the change lists.

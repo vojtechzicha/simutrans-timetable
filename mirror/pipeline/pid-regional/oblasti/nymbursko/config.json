@@ -150,7 +150,13 @@
    "timed_stops": [
     "Milovice, železniční stanice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Milovice, železniční stanice": {
+     "Lipník": "A3",
+     "Lysá nad Labem, železniční stanice": "B1"
+    }
+   }
   },
   "432": {
    "core": [
@@ -189,7 +195,13 @@
    "timed_stops": [
     "Milovice, železniční stanice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Milovice, železniční stanice": {
+     "Mladá Boleslav, autobusové stanoviště": "A1",
+     "Lysá nad Labem, železniční stanice": "B2"
+    }
+   }
   },
   "433": {
    "core": [
@@ -285,7 +297,17 @@
    "timed_stops": [
     "Milovice, železniční stanice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Benátky nad Jizerou, autobusové stanoviště": {
+     "arrive": "sets down at Benátky nad Jizerou, autobusové stanoviště B2, then a waiting bay",
+     "Nymburk, hl.nádraží": "D1"
+    },
+    "Milovice, železniční stanice": {
+     "Nymburk, hl.nádraží": "A2",
+     "Benátky nad Jizerou, autobusové stanoviště": "B3"
+    }
+   }
   },
   "436": {
    "core": [
@@ -357,7 +379,13 @@
    "timed_stops": [
     "Sadská"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Sadská": {
+     "Čelákovice, Toušeňská": "A1",
+     "Nymburk, hl.nádraží": "A1"
+    }
+   }
   },
   "463": {
    "core": [
@@ -670,7 +698,13 @@
    "timed_stops": [
     "Úmyslovice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Úmyslovice": {
+     "Záhornice, u Tylů": "A1",
+     "Poděbrady, železniční stanice": "B1"
+    }
+   }
   },
   "541": {
    "core": [
@@ -733,7 +767,13 @@
    "timed_stops": [
     "Úmyslovice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips)."
+   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "stands": {
+    "Úmyslovice": {
+     "Nymburk, hl.nádraží": "A2",
+     "Dlouhopolsko": "B2"
+    }
+   }
   },
   "542": {
    "core": [
@@ -1260,7 +1300,14 @@
      ],
      "why": "Nymburk 13:34 → Hořátev → Sadská, 33 min (the real 13:34); Sadská 14:39 → Písty → Nymburk, 40 min (the real 14:39): the afternoon round, repeated every 480. 1 bus."
     }
-   ]
+   ],
+   "stands": {
+    "Sadská": {
+     "Nymburk, hl.nádraží": "A2",
+     "arrive": "sets down at Sadská A2, then a waiting bay",
+     "Pečky, železniční stanice": "B1"
+    }
+   }
   },
   "853": {
    "core": [
@@ -1439,5 +1486,252 @@
  ],
  "sheet_options": [
   "433's Nymburk town trips and 434 as one ring"
+ ],
+ "stations": [
+  {
+   "name": "Benátky nad Jizerou, autobusové stanoviště",
+   "rows": [
+    {
+     "direction": "towards Praha and Brandýs n.L.-St.Bol.",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "431 → Lysá nad Labem 12:21, 14:21, 16:21, 18:21"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "315 → Praha :12"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A3",
+       "lines": [
+        "403 → Praha",
+        "667 → Brandýs n.L.-St.Bol. :15",
+        "768 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Mnichovo Hradiště and Dobrovice",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "315 → Mnichovo Hradiště :10"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "403 → Dobrovice",
+        "403 → Dolní Bousov",
+        "403 → Žerčice",
+        "434 sets down here, then waits in a waiting bay",
+        "667 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Kropáčova Vrutice and Byšice",
+     "stands": [
+      {
+       "stand": "C1",
+       "lines": [
+        "431 → Skalsko 12:49, 14:49, 16:49, 18:49"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "C2",
+       "lines": [
+        "768 Byšice → Byšice 13:15, 15:15, 17:15, 19:15",
+        "768 → Kropáčova Vrutice 12:15, 14:15, 16:15, 18:15"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Nymburk and Milovice",
+     "stands": [
+      {
+       "stand": "D1",
+       "lines": [
+        "434 → Nymburk :33"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 3,
+   "note": "First cut: a bus station where many lines start, lay it out by platform if you prefer.",
+   "pid": "Benátky n.Jiz.,aut.st."
+  },
+  {
+   "name": "Milovice, železniční stanice",
+   "rows": [
+    {
+     "direction": "towards Lipník and Nymburk",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "432 → Mladá Boleslav 12:27, 14:27, 16:27, 18:27"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "434 → Nymburk :54",
+        "434 sets down here"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A3",
+       "lines": [
+        "430 → Lipník :57",
+        "430 sets down here"
+       ],
+       "waiting": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Lysá n.L. and Benátky n.Jiz.",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "430 → Lysá nad Labem :24",
+        "430 ends and starts here → Lysá nad Labem :24",
+        "430 sets down here, then waits in a waiting bay"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "432 → Lysá nad Labem 12:54, 14:54, 16:54, 18:54"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B3",
+       "lines": [
+        "434 → Benátky nad Jizerou :55"
+       ],
+       "waiting": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 1,
+   "note": "",
+   "pid": "Milovice,žel.st."
+  },
+  {
+   "name": "Sadská",
+   "rows": [
+    {
+     "direction": "towards Poděbrady and Nymburk",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "443 → Čelákovice :27",
+        "443 → Nymburk :32"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "833 Nymburk → Nymburk 14:39",
+        "398 sets down here",
+        "398 → Poděbrady",
+        "833 sets down here, then waits in a waiting bay"
+       ],
+       "shared": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Pečky",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "398 → Praha",
+        "833 → Pečky 12:33, 14:33, 16:33, 18:33, 13:33, 15:33, 17:33, 19:33"
+       ],
+       "shared": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 2,
+   "note": "",
+   "pid": "Sadská"
+  },
+  {
+   "name": "Úmyslovice",
+   "rows": [
+    {
+     "direction": "towards Nymburk and Záhornice",
+     "stands": [
+      {
+       "stand": "A1",
+       "lines": [
+        "540 → Záhornice :32"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "A2",
+       "lines": [
+        "541 → Nymburk 12:33, 14:33, 16:33, 18:33"
+       ],
+       "waiting": true
+      }
+     ]
+    },
+    {
+     "direction": "towards Poděbrady and Městec Králové",
+     "stands": [
+      {
+       "stand": "B1",
+       "lines": [
+        "540 → Poděbrady :37"
+       ],
+       "waiting": true
+      },
+      {
+       "stand": "B2",
+       "lines": [
+        "541 → Dlouhopolsko 12:33, 14:33, 16:33, 18:33"
+       ],
+       "waiting": true
+      }
+     ]
+    }
+   ],
+   "waiting_bays": 0,
+   "note": "",
+   "pid": "Úmyslovice"
+  }
  ]
 }
