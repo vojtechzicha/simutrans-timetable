@@ -606,3 +606,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   I've tried", then "Loket is a točna, so no directions. Use your knowledge of the situation" → PID's stand numbers are kept,
   but a stand with several buses at once is a row of bays; turning loops are one row; the owner's tested marks win. A mechanical
   direction test (prev/next stop) flagged loops and bus stations falsely: judge the kind of stop instead.
+- **4 Dec:** 406 in the game: two buses for the same 06:00, one 21 min late, "I usually see 2/4 buses standing at Roztyly" → the
+  design had the circuit turn at Roztyly in 0 minutes (lay 0) to fit 4 buses, but the real buses stand about 2 hours there
+  between the branches (2 Nov live map: 7930, 7927, 7852), and in the game a bus a minute late misses a 0-minute turn and waits
+  for the next slot. 406 needs 6 buses. A `lay: 0` is only for a turn the real buses make (check the bus chains), never to save a bus.
