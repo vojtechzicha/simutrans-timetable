@@ -109,10 +109,10 @@ def leg_rows(s, timed=(), stands=None, L_=None):
         stop = f"{E(g['fr'])} <span class=\"arr\">→ {E(g['to'])}</span>"
         # which stand the line uses at a transfer stop (lines.json stands; owner, 3 Dec 2026: "mark each line which takes which
         # stand ... so I don't accidently put more than one line to one")
-        if stand_of(g['fr'], g['to']): stop += f'<br><small><b>stand {E(stand_of(g["fr"], g["to"]))}</b></small>'
-        if stands.get(g['to'], {}).get('arrive'): stop += f'<br><small><b>{E(stands[g["to"]]["arrive"])}</b></small>'
+        if stands.get(g['to'], {}).get('arrive'): stop += f'<br><small>{E(stands[g["to"]]["arrive"])}</small>'
+        stc = (f'<td class="n"><b>{E(stand_of(g["fr"], g["to"]) or "")}</b></td>' if stands else '')
         if g['untimed']:
-            rows.append(f'<tr><td>{stop}</td><td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable (empty return; leaves on arrival), {g["rt"]} min</td></tr>')
+            rows.append(f'<tr><td>{stop}</td>{stc}<td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable (empty return; leaves on arrival), {g["rt"]} min</td></tr>')
             continue
         sets = g['set']; P_ = P
         # written at the shortest interval the slots repeat at (3 Dec 2026, 370 / 340: every 120 at 19, 56, 79, 116 is every 60 at
@@ -130,7 +130,7 @@ def leg_rows(s, timed=(), stands=None, L_=None):
         if g.get('joint'): fit += f"; set {g['joint']['moved']} min off its best fit ({slot_clock(P, g['joint']['fit'])}) so the buses turn in the shortest round"
         chk = f'<small>window slot without a real departure: {", ".join(hm(t) for t in win["empty"])}</small>' if win['empty'] else ''
         if P_ != P: fit += f"; written as every {P_}: its slots repeat every {P_} min within the every-{P} line"
-        rows.append(f'<tr{" class=chk" if win["empty"] else ""}><td>{stop}</td><td class="n sv">{P_}</td><td class="n">{off}</td><td>{also}</td><td class="fit">{fit}{chk}</td></tr>')
+        rows.append(f'<tr{" class=chk" if win["empty"] else ""}><td>{stop}</td>{stc}<td class="n sv">{P_}</td><td class="n">{off}</td><td>{also}</td><td class="fit">{fit}{chk}</td></tr>')
         # a timing point on the way (lines.json timed_stops; owner, 3 Dec 2026, Ostředek: "have there scheduled stop"): the bus
         # leaves it at the real minute (a through stop keeps the real minute, no loop rule): slot + running time to it
         # in route order (owner, 3 Dec 2026: "Ostředek and Divišov in the wrong order for the back trip"), and each row's clock
@@ -168,8 +168,8 @@ def leg_rows(s, timed=(), stands=None, L_=None):
             kal = ' '.join(f'<span class="sv">{v}</span><small class="real">{kclock(r)}</small>' for v, r in zip(kt[1:], kr[1:])) or '–'
             dev = max(k.get('dev') or [0])
             _sl = stand_of(k['stop'], g['to'])
-            rows.append(f'<tr><td>{E(k["stop"])} <span class="arr">→ {E(g["to"])}</span><br><small>timing point on the way, real minute' + (f'; <b>stand {E(_sl)}</b>' if _sl else '') + '</small></td>'
-                        f'<td class="n sv">{tp}</td><td class="n">{koff}</td><td>{kal}</td><td class="fit">{k["rt"]} min after {E(g["fr"].split(", ")[-1])}; '
+            rows.append(f'<tr><td>{E(k["stop"])} <span class="arr">→ {E(g["to"])}</span><br><small>timing point on the way, real minute</small></td>'
+                        + (f'<td class="n"><b>{E(_sl or "")}</b></td>' if stands else '') + f'<td class="n sv">{tp}</td><td class="n">{koff}</td><td>{kal}</td><td class="fit">{k["rt"]} min after {E(g["fr"].split(", ")[-1])}; '
                         + (f'on the real minute' if dev == 0 else f'up to {dev} min off the real minute (as the slot at the terminal)') + '</td></tr>')
     return ''.join(rows)
 
@@ -243,7 +243,7 @@ def card(L):
         P = s['every']; r = ros.get(s['name'], {})
         body += (f'<div class="sched"><h4>Simutrans line {E(s["name"])} · every {P} min · {s["need"]} bus{"es" if s["need"] != 1 else ""}</h4>'
                  + (f'<p class="lnote">{E(s["why"])}</p>' if s.get('why') else '')
-                 + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{leg_rows(s, CF['lines'].get(L, {}).get('timed_stops', ()), CF['lines'].get(L, {}).get('stands'), L)}</tbody></table></div>')
+                 + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th>{'<th class="n">Stand</th>' if CF['lines'].get(L, {}).get('stands') else ''}<th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{leg_rows(s, CF['lines'].get(L, {}).get('timed_stops', ()), CF['lines'].get(L, {}).get('stands'), L)}</tbody></table></div>')
         dets = []
         for g in s['legs']:
             if g['untimed']: continue
@@ -361,24 +361,30 @@ chg_html = ''
 # transfer stops and their stands (lines.json stations; owner, 3 Dec 2026: Ostředek and Divišov, náměstí for 406, counts from
 # the village session): per stop, a row per direction with its stands and the lines on them
 st_html = ''
+# transfer stops (lines.json stations; owner, 3 Dec 2026: "I need STOP NAME - direction - stand and list of lines"): one table,
+# a row per stand, grouped by stop and direction (each direction a row of stands, 1 = the stand a bus reaches last)
+_trs = []
 for st in CF.get('stations') or []:
-    st_html += (f'<h3>{E(st["name"])}</h3>' + (f'<p class="sub">{E(st["intro"])}</p>' if st.get('intro') else '')
-                + '<div class="types"><table class="tlist"><thead><tr><th>Direction</th><th class="n">Stands</th><th>Buses at the same time</th></tr></thead><tbody>'
-                + ''.join(f'<tr><td>{E(r["dir"])}</td><td class="n">{E(str(r["stands"]))}</td><td>{E(r["lines"])}</td></tr>' for r in st['rows'])
-                + '</tbody></table></div>' + (f'<p class="sub">{E(st["note"])}</p>' if st.get('note') else ''))
-    # a labelled preview from the owner's game (owner, 3 Dec 2026: "so it is clear which stand is which line"), embedded so
-    # the sheet stays one file; the downscaled copy lives in assets/stations/
-    if st.get('image'):
-        import base64
-        _ip = os.path.join(HOME, st['image'])
-        if os.path.exists(_ip):
-            st_html += (f'<figure style="margin:8px 0"><img alt="{E(st["name"])}: stands" style="max-width:100%;height:auto;border-radius:6px" '
-                        f'src="data:image/jpeg;base64,{base64.b64encode(open(_ip, "rb").read()).decode()}">'
-                        + (f'<figcaption class="sub">{E(st["image_caption"])}</figcaption>' if st.get('image_caption') else '') + '</figure>')
-    if st.get('stand_list'):
-        st_html += ('<div class="types"><table class="tlist"><thead><tr><th>Stand</th><th>Where</th><th>Lines (shared only where they never meet)</th></tr></thead><tbody>'
-                    + ''.join(f'<tr><td><b>{E(x["id"])}</b></td><td>{E(x["where"])}</td><td>{E(x["line"])}</td></tr>' for x in st['stand_list'])
-                    + '</tbody></table></div>')
+    rows_ = [(d['direction'], s_['stand'], s_['lines']) for d in st['rows'] for s_ in d['stands']]
+    if st.get('waiting_bays'): rows_.append(('waiting bays', str(st['waiting_bays']), st.get('waiting_note', [])))
+    for i_, (dr, sd, ls) in enumerate(rows_):
+        first_dir = i_ == 0 or rows_[i_ - 1][0] != dr
+        ndir = sum(1 for r_ in rows_[i_:] if r_[0] == dr) if first_dir else 0
+        # count only the run of this direction from here
+        if first_dir:
+            ndir = 0
+            for r_ in rows_[i_:]:
+                if r_[0] != dr: break
+                ndir += 1
+        _trs.append('<tr>' + (f'<td rowspan="{len(rows_)}"><b>{E(st["name"])}</b>' + (f'<br><small>{E(st["note"])}</small>' if st.get('note') else '') + '</td>' if i_ == 0 else '')
+                    + (f'<td rowspan="{ndir}">{E(dr)}</td>' if first_dir else '')
+                    + f'<td class="n"><b>{E(sd)}</b></td><td>{"<br>".join(E(x) for x in ls)}</td></tr>')
+if _trs:
+    st_html = ('<p class="sub">Each direction is a row of stands: 1 is the stand a bus reaches last (it comes in first and leaves first), the '
+               'highest number the one reached first. Lines share a stand only where they never meet there; terminating lines wait in a '
+               'waiting bay. Each card gives the stand in its Stand column.</p>'
+               '<div class="types"><table class="tlist"><thead><tr><th>Stop</th><th>Direction</th><th class="n">Stand</th><th>Lines</th></tr></thead><tbody>'
+               + ''.join(_trs) + '</tbody></table></div>')
 if st_html: st_html = '<h2 id="stations">Transfer stops</h2>' + st_html
 if _ig.get('items'):
     chg_html = (f'<h2 id="changes">{E(_ig.get("title", "In the game: changes"))}</h2>'

@@ -587,3 +587,6 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   stands numbered (Ostředek 1–7, Divišov A/B) on every card row at the stop and listed per stop. Then "the terminating lines have
   layover bay, so count with that - and yes to 770, we can reuse those if they don't meet": lines that never meet may share a
   stand (Divišov back to 5: 790 then 789 on A3, their set-downs on free B stands).
+- **3 Dec (later):** "Think of the format - I need STOP NAME - direction - stand and list of lines and number of stand at each
+  timing point. Currently it was hard" → the transfer stops are one table, Stop | Direction | Stand | Lines (a row per stand,
+  grouped), and each card's entry table has a Stand column next to the entry, so the stand is beside the values typed there.
