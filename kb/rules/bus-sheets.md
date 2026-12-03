@@ -174,6 +174,14 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   real game - aka have there scheduled stop"): the lines passing it get a timed entry there at the real minute (a through stop,
   no loop rule), worked from the slot plus the running time to it (`lines.json` `timed_stops`; the stop must be a core point).
   The card shows it as its own row; the stand layout comes from the village / engine session (stand bays, below).
+- **Hubs, not dependencies** (owner, 4 Dec 2026, an intent rather than a rule: "use the 'anything timed' rule to just find the
+  real hubs (not random dependencies) ... if we picked hub, all lines should be timed for there to be a chance for them to meet",
+  "Don't hold later"): a stop is a hub where a bus waits on the timetable and another guaranteed line meets it in 3+ afternoon
+  hours (35 in PID, `transfer_plan_2026-12-03/hubs.json`; dropped as random: Křelovice, Velvary, Mladá Boleslav, Jílové …).
+  At a hub every bus line of its guaranteed connections gets a timed row at its real minute (`08b_hub_timed.py`). Stands are
+  PID's own (owner: "we don't invent, but present the actual stand numbers and layout"): `08c_real_stands.py` lists each PID
+  stand with its lines, the buses on it at once and where it lies; the cards' Stand column gives the line's PID stand. The
+  earlier rules below (waiting lines only; own stand per waiting line) are superseded by this.
 - **Only where a bus waits** (owner, 3 Dec 2026: "The waiting one should only count. Aka at least one line is waiting
   (different arrival / departure)"): a guaranteed connection alone is not a transfer stop. A line gets a timing point there only
   if it waits (arrival before departure on at least half its afternoon trips); a line passing on its minute gets none (524 at

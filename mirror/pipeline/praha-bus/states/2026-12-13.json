@@ -1399,7 +1399,7 @@
      "real": [
       19
      ],
-     "why": "Oleško branch, every 30 at :19 and :49 (14:20–18:19). Timing point at Dolní Břežany, náměstí, stand A1 (the bus waits there for its connection): Every 30, Offset 15 (real :15 / :45)."
+     "why": "Oleško branch, every 30 at :19 and :49 (14:20–18:19). Timing points (hubs, real minute): Dolní Břežany, náměstí stand A, Every 30, Offset 15 (:15 / :45); Zvole stand A, Every 30, Offset 25 (:25 / :55)."
     },
     {
      "o": "Březová-Oleško,Oleško",
@@ -1408,7 +1408,7 @@
      "real": [
       23
      ],
-     "why": "Oleško branch, every 30 at :23 and :53 (14:23–17:53)."
+     "why": "Oleško branch, every 30 at :23 and :53 (14:23–17:53). Timing points (hubs, real minute): Zvole stand B, Every 30, Offset 2 (:02 / :32); Dolní Břežany, náměstí stand B, Every 30, Offset 15 (:15 / :45)."
     },
     {
      "o": "Kačerov",
@@ -1417,7 +1417,7 @@
      "real": [
       4
      ],
-     "why": "Zvole branch, every 30 at :04 and :34 (14:34–18:34). Timing point at Dolní Břežany, náměstí, stand A1 (the bus waits there for its connection): Every 30, Offset 0 (real :00 / :30)."
+     "why": "Zvole branch, every 30 at :04 and :34 (14:34–18:34). Timing points (hubs, real minute): Dolní Břežany, náměstí stand A, Every 30, Offset 0 (:00 / :30); Zvole stand A, Every 30, Offset 10 (:10 / :40)."
     },
     {
      "o": "Zvole,Nová Zvole",
@@ -1426,10 +1426,10 @@
      "real": [
       14
      ],
-     "why": "Zvole branch, every 30 at :14 and :44 (14:14–18:14)."
+     "why": "Zvole branch, every 30 at :14 and :44 (14:14–18:14). Timing points (hubs, real minute): Zvole stand B, Every 30, Offset 17 (:17 / :47); Dolní Břežany, náměstí stand B, Every 30, Offset 0 (:00 / :30)."
     }
    ],
-   "_timing_why": "Owner, 3 Dec 2026: a timing point where a bus waits for a guaranteed connection (PID regional transfer stops); 333 waits 2-3 min at Dolní Břežany, náměstí on its trips from Kačerov. Stand from the village session (PID Praha-západ sheet, Transfer stops)."
+   "_timing_why": "Owner, 4 Dec 2026: at a hub (a stop where buses meet on purpose) every line of its guaranteed connections is timed at its real minute; 333 meets 341 at Dolní Břežany, náměstí and 445 at Zvole. Stands are PID's (A out of Praha, B towards Praha)."
   },
   "130": {
    "_why": "Owner, 2 Nov 2026: \"is it fair to do the full run or not\". The timetable in force since 29 Aug 2026 (still the same in the 2 Nov feed) runs 130 to Filmové ateliéry Barrandov only 05:10–08:05 and 12:35–16:00. From 15:38 it is the short turn Zličín – Řeporyjské náměstí, and X130 (licence 101130, not on this sheet) runs Filmové ateliéry – Slivenec. So the peak is the short turn.",
@@ -2562,7 +2562,11 @@
     "id": "l333",
     "label": "333",
     "items": [
-     "New timing point at Dolní Břežany, náměstí, stand A1 (the bus waits there for its connection): Kačerov → Oleško entry Every 30, Offset 15 (:15 / :45); Kačerov → Zvole entry Every 30, Offset 0 (:00 / :30). Nothing else changes."
+     "Kačerov → Březová-Oleško,Oleško: new timing points Dolní Břežany, náměstí stand A, Every 30, Offset 15 (:15 / :45); Zvole stand A, Every 30, Offset 25 (:25 / :55).",
+     "Březová-Oleško,Oleško → Kačerov: new timing points Zvole stand B, Every 30, Offset 2 (:02 / :32); Dolní Břežany, náměstí stand B, Every 30, Offset 15 (:15 / :45).",
+     "Kačerov → Zvole,Nová Zvole: new timing points Dolní Břežany, náměstí stand A, Every 30, Offset 0 (:00 / :30); Zvole stand A, Every 30, Offset 10 (:10 / :40).",
+     "Zvole,Nová Zvole → Kačerov: new timing points Zvole stand B, Every 30, Offset 17 (:17 / :47); Dolní Břežany, náměstí stand B, Every 30, Offset 0 (:00 / :30).",
+     "Nothing else changes."
     ]
    }
   ]

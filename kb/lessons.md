@@ -598,3 +598,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   with the list of stands", then "You realize that only waiting lines need custom stand, all others can share, right?" → every
   PID sheet has a Transfer stops table; a stand of its own only for a waiting line, one shared stand per direction for the rest
   (185 stands at 42 stops instead of the session's 209); 401 and 333 on the change lists.
+- **4 Dec:** "how does Ostředek work in reality?" → a timed hub at :00, two PID stands, the guarantee (drivers wait 10–15 min)
+  makes changes work although 770 / 798 show no wait. Then the intent: find real hubs with the waiting test, time every line at a
+  hub at its real minute (no holding later), and use PID's real stands instead of invented ones. 35 hubs, 115 PID stands; 401,
+  406, 337 (built) and 333 (Prague) on the change lists.

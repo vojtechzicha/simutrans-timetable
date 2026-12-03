@@ -70,10 +70,20 @@
      ]
     }
    ],
+   "timed_stops": [
+    "Kostelec nad Černými lesy, náměstí",
+    "Zásmuky, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
+    "Kostelec nad Černými lesy, náměstí": {
+     "Čáslav, obchodní centrum": "A",
+     "Praha, Háje": "B"
+    },
     "Zásmuky, náměstí": {
-     "arrive": "sets down at Zásmuky, náměstí A2, then a waiting bay",
-     "Praha, Háje": "B2"
+     "Čáslav, obchodní centrum": "A",
+     "arrive": "arrives at Zásmuky, náměstí, stand A",
+     "Praha, Háje": "B"
     }
    }
   },
@@ -108,7 +118,17 @@
      ],
      "why": "Háje :10 → Uhlířské Janovice :29 (79 min); Uhlířské Janovice 15:57, 17:12 (and 13:12, 13:57 a period earlier) → Háje (78 min). The :57 of 13:57 and the :12 of 15:12 have no real trip: the line runs at the rate of its trips towards Prague."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Kostelec nad Černými lesy, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Kostelec nad Černými lesy, náměstí": {
+     "Uhlířské Janovice, náměstí": "A",
+     "Praha, Háje": "B"
+    }
+   }
   },
   "402": {
    "core": [
@@ -148,11 +168,11 @@
    "timed_stops": [
     "Zbraslavice, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Zbraslavice, náměstí": {
-     "Čáslav, autobusové stanoviště": "A1",
-     "Praha, Roztyly": "B1"
+     "Čáslav, autobusové stanoviště": "1",
+     "Praha, Roztyly": "2"
     }
    }
   },
@@ -315,7 +335,17 @@
      ],
      "why": "Kolín 14:57 → Kutná Hora (Kaňk, Sedlec, Hlouška, Karlov) → Červené Janovice → Zbraslavice → Zruč nad Sázavou 16:30 (93 min); Zruč 14:36 → Kolín 16:13 (97 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Zbraslavice, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Zbraslavice, náměstí": {
+     "Kolín, nádraží": "1",
+     "Zruč nad Sázavou, Sázavan": "2"
+    }
+   }
   },
   "785": {
    "core": [
@@ -451,11 +481,12 @@
    "timed_stops": [
     "Žehušice, škola"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Žehušice, škola": {
-     "Čáslav, autobusové stanoviště": "A1",
-     "Kutná Hora, autobusové stanoviště": "A1"
+     "Čáslav, autobusové stanoviště": "A",
+     "arrive": "arrives at Žehušice, škola, stand A",
+     "Kutná Hora, autobusové stanoviště": "A"
     }
    }
   },
@@ -519,7 +550,17 @@
      ],
      "why": "Kutná Hora :41 of odd hours → Horka I, Svobodná Ves → Vrdy :36 (55 min, the 13:46 and 15:41 path); Vrdy :43 of even hours → Kutná Hora (47 min). One bus."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Žehušice, škola"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Žehušice, škola": {
+     "Vrdy, kulturní dům": "A",
+     "Kutná Hora, autobusové stanoviště": "A"
+    }
+   }
   },
   "533": {
    "core": [
@@ -555,7 +596,17 @@
      ],
      "why": "Kutná Hora 15:02 → Chlumec nad Cidlinou 16:20 (78 min); Chlumec 14:40 → Kutná Hora 15:58 (78 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Týnec nad Labem, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Týnec nad Labem, náměstí": {
+     "Chlumec nad Cidlinou, železniční stanice": "A",
+     "Kutná Hora, autobusové stanoviště": "B"
+    }
+   }
   },
   "786": {
    "core": [
@@ -1111,7 +1162,17 @@
      ],
      "why": "Uhlířské Janovice 15:38 → Bohdaneč → Bohdaneč, Sáhy → Ledeč nad Sázavou, Husovo náměstí 16:42 (64 min); Ledeč :06 → Uhlířské Janovice, shown via Habrek and Obrvaň, the path of the 13:03 trip (the 13:06 slot, 79 min), so those two stops are on a line; the 15:06 and 17:06 run direct (76 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Zbraslavice, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Zbraslavice, náměstí": {
+     "Uhlířské Janovice, náměstí": "3",
+     "Ledeč nad Sázavou, Husovo náměstí": "4"
+    }
+   }
   },
   "770": {
    "core": [
@@ -1172,11 +1233,19 @@
      "why": "Benešov 15:28 → Ostředek 16:00 (32 min); Ostředek 16:00 → Benešov 16:32: 0-minute turn as in the timetable (4 of 5 arrivals). One bus every 120."
     }
    ],
+   "timed_stops": [
+    "Ostředek"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
+    "Benešov, Terminál": {
+     "Uhlířské Janovice, náměstí": "10",
+     "arrive": "arrives at Benešov, Terminál, stand 15"
+    },
     "Ostředek": {
-     "Benešov, Terminál": "A1",
-     "Uhlířské Janovice, náměstí": "B2",
-     "arrive": "arrives at Ostředek B2"
+     "Uhlířské Janovice, náměstí": "1",
+     "arrive": "arrives at Ostředek, stand 1",
+     "Benešov, Terminál": "2"
     }
    }
   },
@@ -1405,13 +1474,7 @@
      ],
      "why": "Zruč nad Sázavou :51 of odd hours → Loket → Dolní Kralovice → Hořice → Křelovice (64 min); Křelovice :05 of odd hours → Zruč (62 min). Two buses."
     }
-   ],
-   "stands": {
-    "Křelovice": {
-     "Zruč nad Sázavou, Sázavan": "A2",
-     "arrive": "sets down at Křelovice B2, then a waiting bay"
-    }
-   }
+   ]
   },
   "778": {
    "core": [
@@ -1448,7 +1511,13 @@
      ],
      "why": "Zruč nad Sázavou 14:30 → Pertoltice → Bohdaneč → Zbraslavice 15:20 (50 min; its 16:30 repeat is the real 16:30 Bohdaneč trip run on); Zbraslavice 15:30 → Zruč 16:20 (50 min). One bus."
     }
-   ]
+   ],
+   "stands": {
+    "Zbraslavice, náměstí": {
+     "arrive": "arrives at Zbraslavice, náměstí, stand 1",
+     "Zruč nad Sázavou, Sázavan": "2"
+    }
+   }
   },
   "776": {
    "core": [
@@ -1503,158 +1572,414 @@
  ],
  "stations": [
   {
-   "name": "Ostředek",
-   "note": "The :00 transfer.",
+   "name": "Benešov, Terminál",
    "rows": [
     {
-     "direction": "southbound, from Vodslivy and the D1",
+     "direction": "towards Praha",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand 1",
+       "note": "1 bus at once · 35 m north-west",
        "lines": [
-        "770 → Benešov :00"
-       ]
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "798 → Benešov :00"
-       ]
-      },
-      {
-       "stand": "A3",
-       "lines": [
-        "406 → Vlašim / Pacov :02"
+        "408 → Praha",
+        "426 ends here",
+        "426 → Praha :20"
        ]
       }
      ]
     },
     {
-     "direction": "northbound, from Mžižovice, Čakov and Třemošnice",
+     "direction": "towards Praha and Nespeky",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand 2",
+       "note": "1 bus at once · 15 m north-west",
        "lines": [
-        "406 → Praha :00"
+        "337 → Praha :50"
        ]
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "770 → Uhlířské Janovice :00",
-        "770 Ostředek, arriving from Benešov"
-       ]
-      },
-      {
-       "stand": "B3",
-       "lines": [
-        "798 → Sázava :00"
-       ]
-      },
-      {
-       "stand": "B4",
-       "lines": [
-        "483 in :59, out :01"
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Křelovice",
-   "rows": [
-    {
-     "direction": "towards Praha and Zruč n.Sáz.",
-     "stands": [
-      {
-       "stand": "A1",
-       "lines": [
-        "401 → Praha :00"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "845 → Zruč nad Sázavou 13:05, 15:05, 17:05, 19:05"
-       ],
-       "shared": true
       }
      ]
     },
     {
-     "direction": "towards Pelhřimov",
+     "direction": "towards Benešov",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand 3",
+       "note": "2 buses at once · 10 m south-west",
        "lines": [
-        "401 → Pelhřimov :03"
-       ],
-       "waiting": true
-      },
+        "MHD Benešov 1 ends here",
+        "MHD Benešov 1 → Benešov, Albert :40",
+        "MHD Benešov 2 → Benešov, MŠ Úsměv :00/:40",
+        "MHD Benešov 3 ends here",
+        "MHD Benešov 3 → Benešov, Vidlákova Lhota :40",
+        "MHD Benešov 4 ends here"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Benešov",
+     "stands": [
       {
-       "stand": "B2",
+       "stand": "stand 4",
+       "note": "3 buses at once · 30 m south",
        "lines": [
-        "845 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "MHD Benešov 1 ends here",
+        "MHD Benešov 1 → Benešov, Albert :40",
+        "MHD Benešov 2 ends here",
+        "MHD Benešov 2 → Benešov, MŠ Úsměv :00/:40",
+        "MHD Benešov 3 ends here",
+        "MHD Benešov 4 ends here",
+        "MHD Benešov 4 → Benešov, Konopiště, informační centrum 12:21, 14:21, 16:21, 18:21"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Jílové u Prahy and Týnec n.Sáz.",
+     "stands": [
+      {
+       "stand": "stand 6",
+       "note": "2 buses at once · in the middle",
+       "lines": [
+        "752 → Jílové u Prahy :00",
+        "753 → Neveklov 14:30, 18:30"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Votice and Jankov",
+     "stands": [
+      {
+       "stand": "stand 7",
+       "note": "1 bus at once · in the middle",
+       "lines": [
+        "553 → Jankov 12:35, 14:35, 16:35, 18:35",
+        "558 → Votice",
+        "564 → Votice :30",
+        "757 → Bystřice 13:20, 17:20"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Louňovice p.Blaníkem and Český Šternberk",
+     "stands": [
+      {
+       "stand": "stand 8",
+       "note": "1 bus at once · 10 m south",
+       "lines": [
+        "750 → Louňovice pod Blaníkem 12:35, 14:35, 16:35, 18:35",
+        "791 → Uhlířské Janovice 13:45, 15:45, 17:45, 19:45",
+        "798 → Sázava 12:15, 14:15, 16:15, 18:15"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Neveklov and Příbram",
+     "stands": [
+      {
+       "stand": "stand 9",
+       "note": "2 buses at once · 15 m south",
+       "lines": [
+        "488 → Štěchovice 12:05, 14:05, 16:05, 18:05, 12:50, 14:50, 16:50, 18:50",
+        "754 → Příbram :35",
+        "755 Měřín → Rabyně 13:05, 15:05, 17:05, 19:05",
+        "755 → Neveklov 12:20, 14:20, 16:20, 18:20",
+        "759 → Neveklov 12:04, 14:04, 16:04, 18:04, 13:04, 15:04, 17:04, 19:04"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Pyšely and Uhlířské Janovice",
+     "stands": [
+      {
+       "stand": "stand 10",
+       "note": "1 bus at once · 20 m south",
+       "lines": [
+        "770 → Uhlířské Janovice 12:28, 14:28, 16:28, 18:28",
+        "796 → Pyšely :35"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Vlašim and Postupice",
+     "stands": [
+      {
+       "stand": "stand 11",
+       "note": "1 bus at once · 25 m south",
+       "lines": [
+        "758 → Postupice 14:50, 17:50",
+        "799 → Vlašim :49"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "arrivals",
+     "stands": [
+      {
+       "stand": "stand 15",
+       "note": "2 buses at once · 30 m north",
+       "lines": [
+        "MHD Benešov 2 ends here",
+        "337 ends here",
+        "488 ends here",
+        "553 ends here",
+        "558 ends here",
+        "564 ends here",
+        "750 ends here",
+        "752 ends here",
+        "753 ends here",
+        "754 ends here",
+        "755 ends here",
+        "757 ends here",
+        "758 ends here",
+        "759 ends here",
+        "770 ends here",
+        "791 ends here",
+        "796 ends here",
+        "798 ends here",
+        "799 ends here"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Vlašim and Tábor",
+     "stands": [
+      {
+       "stand": "stand 16",
+       "note": "2 buses at once · 45 m north",
+       "lines": [
+        "408 → Olbramovice",
+        "408 → Tábor",
+        "426 → Vlašim :40"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 1,
    "note": "",
-   "pid": "Křelovice"
+   "pid": "Benešov,Terminál",
+   "real": true
+  },
+  {
+   "name": "Kostelec nad Černými lesy, náměstí",
+   "rows": [
+    {
+     "direction": "towards Český Brod and Čáslav",
+     "stands": [
+      {
+       "stand": "stand A",
+       "note": "3 buses at once · 10 m south-west",
+       "lines": [
+        "381 → Čáslav :45",
+        "387 → Uhlířské Janovice 12:55, 14:55, 16:55, 18:55, 13:55, 15:55, 17:55, 19:55",
+        "492 ends here",
+        "652 ends here",
+        "652 → Oleška 13:20, 15:20, 17:20, 19:20",
+        "659 → Český Brod :20",
+        "660 ends here"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Černé Voděrady",
+     "stands": [
+      {
+       "stand": "stand B",
+       "note": "2 buses at once · 10 m north-east",
+       "lines": [
+        "381 → Praha :15",
+        "387 → Praha 12:30, 14:30, 16:30, 18:30, 13:45, 15:45, 17:45, 19:45",
+        "492 → Černé Voděrady :54",
+        "659 ends here",
+        "659 → Stříbrná Skalice :25",
+        "660 Doubravčice → Doubravčice 15:20",
+        "660 → Český Brod :57"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "pid": "Kostelec n.Č.l.,nám.",
+   "real": true
+  },
+  {
+   "name": "Loket, u dálnice",
+   "rows": [
+    {
+     "direction": "towards Dolní Kralovice and Pelhřimov",
+     "stands": [
+      {
+       "stand": "stand A",
+       "note": "4 buses at once · in the middle",
+       "lines": [
+        "401 ends here",
+        "401 → Pelhřimov :30",
+        "401 → Praha :30",
+        "844 ends here",
+        "844 → Vlašim :35",
+        "845 → Dolní Kralovice",
+        "845 → Křelovice",
+        "845 → Zruč n.Sáz.",
+        "846 ends here",
+        "846 → Dolní Kralovice :32",
+        "846 → Ledeč nad Sázavou :32",
+        "851 ends here"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "pid": "Loket,u dálnice",
+   "real": true
+  },
+  {
+   "name": "Ostředek",
+   "rows": [
+    {
+     "direction": "towards Sázava and Uhlířské Janovice",
+     "stands": [
+      {
+       "stand": "stand 1",
+       "note": "3 buses at once · 35 m south-west",
+       "lines": [
+        "406 → Pacov 13:02, 15:02, 17:02, 19:02",
+        "406 → Vlašim 12:02, 14:02, 16:02, 18:02",
+        "483 ends here",
+        "770 ends here",
+        "770 → Uhlířské Janovice 13:00, 15:00, 17:00, 19:00",
+        "798 → Sázava 13:00, 15:00, 17:00, 19:00"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Benešov and Praha",
+     "stands": [
+      {
+       "stand": "stand 2",
+       "note": "2 buses at once · 35 m north-east",
+       "lines": [
+        "406 → Praha 12:00, 14:00, 16:00, 18:00",
+        "483 → Vranov :01",
+        "770 → Benešov 13:00, 15:00, 17:00, 19:00",
+        "798 ends here",
+        "798 → Benešov 12:00, 14:00, 16:00, 18:00"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "pid": "Ostředek",
+   "real": true
+  },
+  {
+   "name": "Týnec nad Labem, náměstí",
+   "rows": [
+    {
+     "direction": "towards Labské Chrčice and Hlavečník",
+     "stands": [
+      {
+       "stand": "stand A",
+       "note": "2 buses at once · 10 m east",
+       "lines": [
+        "533 → Chlumec nad Cidlinou 13:36, 15:36, 17:36, 19:36",
+        "534 → Labské Chrčice 13:37, 15:37, 17:37, 19:37",
+        "535 → Hlavečník"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Kolín and Kutná Hora",
+     "stands": [
+      {
+       "stand": "stand B",
+       "note": "2 buses at once · 10 m west",
+       "lines": [
+        "533 → Kutná Hora 13:24, 15:24, 17:24, 19:24",
+        "534 → Kolín 13:25, 15:25, 17:25, 19:25",
+        "535 → Kolín"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "pid": "Týnec n.L.,nám.",
+   "real": true
   },
   {
    "name": "Zbraslavice, náměstí",
    "rows": [
     {
-     "direction": "towards Ledeč n.Sáz. and Kolín",
+     "direction": "towards Kolín and Čáslav",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand 1",
+       "note": "1 bus at once · 30 m south-east",
        "lines": [
-        "402 → Čáslav 12:01, 14:01, 16:01, 18:01"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "805 → Kolín",
-        "687 → Ledeč n.Sáz.",
-        "805 sets down here"
-       ],
-       "shared": true
+        "402 → Čáslav 12:01, 14:01, 16:01, 18:01",
+        "778 ends here",
+        "805 ends here",
+        "805 → Kolín 13:06, 15:06, 17:06, 19:06"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Praha and Uhlířské Janovice",
+     "direction": "towards Zruč n.Sáz. and Praha",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand 2",
+       "note": "2 buses at once · 30 m south",
        "lines": [
-        "402 → Praha 12:01, 14:01, 16:01, 18:01"
-       ],
-       "waiting": true
-      },
+        "402 → Praha 12:01, 14:01, 16:01, 18:01",
+        "778 → Zruč nad Sázavou 13:30, 15:30, 17:30, 19:30",
+        "805 → Zruč nad Sázavou 12:00, 14:00, 16:00, 18:00"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Uhlířské Janovice",
+     "stands": [
       {
-       "stand": "B2",
+       "stand": "stand 3",
+       "note": "1 bus at once · 35 m north",
        "lines": [
-        "687 → Uhlířské Janovice",
-        "805 → Zruč n.Sáz."
-       ],
-       "shared": true
+        "687 → Uhlířské Janovice 12:00, 14:00, 16:00, 18:00"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Ledeč n.Sáz.",
+     "stands": [
+      {
+       "stand": "stand 4",
+       "note": "1 bus at once · 25 m north",
+       "lines": [
+        "687 → Ledeč nad Sázavou 12:00, 14:00, 16:00, 18:00"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 0,
    "note": "",
-   "pid": "Zbraslavice,nám."
+   "pid": "Zbraslavice,nám.",
+   "real": true
   },
   {
    "name": "Zásmuky, náměstí",
@@ -1663,87 +1988,73 @@
      "direction": "towards Čáslav and Žiželice",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "2 buses at once · 20 m south-east",
        "lines": [
+        "381 ends here",
+        "381 → Čáslav :09",
         "706 → Žiželice :40"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "381 → Čáslav",
-        "381 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+       ]
       }
      ]
     },
     {
-     "direction": "towards Praha and Uhlířské Janovice",
+     "direction": "towards Praha",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand B",
+       "note": "1 bus at once · in the middle",
        "lines": [
-        "706 → Uhlířské Janovice :22"
-       ],
-       "waiting": true
-      },
+        "381 → Praha :51"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Uhlířské Janovice and Bečváry",
+     "stands": [
       {
-       "stand": "B2",
+       "stand": "stand C",
+       "note": "2 buses at once · 25 m north",
        "lines": [
-        "381 Zásmuky → Praha :21"
-       ],
-       "shared": true
+        "460 ends here",
+        "460 → Bečváry",
+        "460 → Dolní Chvatliny",
+        "460 → Polní Voděrady",
+        "460 → Třebovle",
+        "706 → Uhlířské Janovice :22"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 1,
    "note": "",
-   "pid": "Zásmuky,nám."
+   "pid": "Zásmuky,nám.",
+   "real": true
   },
   {
    "name": "Žehušice, škola",
    "rows": [
     {
-     "direction": "towards Čáslav and Vrdy",
+     "direction": "towards Kutná Hora and Čáslav",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "2 buses at once · in the middle",
        "lines": [
-        "783 ends and starts here → Čáslav 13:10, 15:10, 17:10, 19:10",
-        "783 → Čáslav 13:10, 15:10, 17:10, 19:10",
-        "783 → Kutná Hora 13:10, 15:10, 17:10, 19:10"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "782 → Horka I",
-        "782 → Vrdy"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Kutná Hora",
-     "stands": [
-      {
-       "stand": "B1",
-       "lines": [
-        "782 → Kutná Hora"
-       ],
-       "shared": true
+        "782 → Kutná Hora 12:06, 14:06, 16:06, 18:06",
+        "782 → Vrdy 13:03, 15:03, 17:03, 19:03",
+        "783 ends here",
+        "783 → Kutná Hora 13:10, 15:10, 17:10, 19:10",
+        "783 → Čáslav 13:10, 15:10, 17:10, 19:10"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 0,
    "note": "",
-   "pid": "Žehušice,škola"
+   "pid": "Žehušice,škola",
+   "real": true
   }
  ]
 }

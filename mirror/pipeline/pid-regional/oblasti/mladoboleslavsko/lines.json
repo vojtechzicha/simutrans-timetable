@@ -38,13 +38,23 @@
     }
    ],
    "timed_stops": [
-    "Benátky nad Jizerou, autobusové stanoviště"
+    "Bakov nad Jizerou, železniční zastávka",
+    "Benátky nad Jizerou, autobusové stanoviště",
+    "Mnichovo Hradiště, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
+    "Mnichovo Hradiště, náměstí": {
+     "Praha, Černý Most": "A",
+     "Mnichovo Hradiště, dopravní terminál": "B"
+    },
     "Benátky nad Jizerou, autobusové stanoviště": {
-     "Praha, Černý Most": "A2",
-     "Mnichovo Hradiště, dopravní terminál": "B1"
+     "Praha, Černý Most": "2",
+     "Mnichovo Hradiště, dopravní terminál": "5"
+    },
+    "Bakov nad Jizerou, železniční zastávka": {
+     "Mnichovo Hradiště, dopravní terminál": "A",
+     "Praha, Černý Most": "B"
     }
    }
   },
@@ -81,18 +91,13 @@
     }
    ],
    "timed_stops": [
-    "Mladá Boleslav, autobusové stanoviště",
     "Mnichovo Hradiště, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
-    "Mladá Boleslav, autobusové stanoviště": {
-     "Liberec, autobusové nádraží": "A1",
-     "Praha, Černý Most": "C1"
-    },
     "Mnichovo Hradiště, náměstí": {
-     "Praha, Černý Most": "A1",
-     "Liberec, autobusové nádraží": "B1"
+     "Praha, Černý Most": "A",
+     "Liberec, autobusové nádraží": "B"
     }
    }
   },
@@ -228,13 +233,13 @@
     }
    ],
    "timed_stops": [
-    "Dobrovice, autobusové stanoviště"
+    "Benátky nad Jizerou, autobusové stanoviště"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
-    "Dobrovice, autobusové stanoviště": {
-     "Dolní Bousov, náměstí": "A1",
-     "Praha, Černý Most": "B1"
+    "Benátky nad Jizerou, autobusové stanoviště": {
+     "Praha, Černý Most": "2",
+     "Dolní Bousov, náměstí": "5"
     }
    }
   },
@@ -278,7 +283,16 @@
      ],
      "why": "Mnichovo Hradiště 15:25 → Mimoň, Žitavská by its real path round Horní Rokytá and Ralsko, Ploužnice, školka and Hvězdov (65 min); Mimoň, Žitavská 16:35 → Mnichovo Hradiště via Mimoň, železniční stanice, the 17:50 trip’s path (47 min). Those detours are the only afternoon service of Horní Rokytá, otočka, Hvězdov and the station."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mnichovo Hradiště, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Mnichovo Hradiště, náměstí": {
+     "Mimoň, Žitavská": "A"
+    }
+   }
   },
   "431": {
    "core": [
@@ -361,11 +375,11 @@
    "timed_stops": [
     "Benátky nad Jizerou, autobusové stanoviště"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Benátky nad Jizerou, autobusové stanoviště": {
-     "Lysá nad Labem, železniční stanice": "A1",
-     "Skalsko, náves": "C1"
+     "Skalsko, náves": "4",
+     "Lysá nad Labem, železniční stanice": "4"
     }
    }
   },
@@ -663,13 +677,13 @@
    "timed_stops": [
     "Kněžmost, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Kněžmost, náměstí": {
-     "Mladá Boleslav, autobusové stanoviště": "A2",
-     "arrive": "sets down at Kněžmost, náměstí B2, then a waiting bay",
-     "Sobotka, škola": "B2",
-     "Kněžmost, Srbsko": "B2"
+     "Sobotka, škola": "A",
+     "arrive": "arrives at Kněžmost, náměstí, stand A",
+     "Mladá Boleslav, autobusové stanoviště": "A",
+     "Kněžmost, Srbsko": "A"
     }
    }
   },
@@ -726,10 +740,18 @@
      "why": "Mnichovo Hradiště, dopravní terminál :45 even hours → Žďár, Žehrov (30 min); Žehrov :38 odd hours → Mnichovo Hradiště (28 min)."
     }
    ],
+   "timed_stops": [
+    "Mnichovo Hradiště, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
+    "Mnichovo Hradiště, náměstí": {
+     "Bakov nad Jizerou, železniční zastávka": "A",
+     "Žďár, Žehrov": "B"
+    },
     "Bakov nad Jizerou, železniční zastávka": {
-     "arrive": "sets down at Bakov nad Jizerou, železniční zastávka A2, then a waiting bay",
-     "Žďár, Žehrov": "B2"
+     "arrive": "arrives at Bakov nad Jizerou, železniční zastávka, stand B",
+     "Žďár, Žehrov": "B"
     }
    }
   },
@@ -783,7 +805,16 @@
      ],
      "why": "The Sychrov loop alone: dopravní terminál :47 odd hours → náměstí, za zámkem, Podolí, Dolení Kruhy, Hoření Kruhy → Sychrov, Pazderna, u rybníka, Sychrov and back the same way → dopravní terminál, 34 min (the real 13:47, 15:50, 17:45; 15:50 is 3 and 17:45 is 2 min off). One bus. With the Mužský round’s pass through Sychrov (15:26 and 17:26 in the game) Sychrov has a bus about every hour, as in reality."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mnichovo Hradiště, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Mnichovo Hradiště, náměstí": {
+     "Boseň, Mužský": "B"
+    }
+   }
   },
   "717": {
    "core": [
@@ -814,7 +845,16 @@
      ],
      "why": "Mnichovo Hradiště :50 even hours → Turnov, Na Lukách (37 min); Turnov :32 even hours → Mnichovo Hradiště (33 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mnichovo Hradiště, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Mnichovo Hradiště, náměstí": {
+     "Turnov, Na Lukách": "A"
+    }
+   }
   },
   "718": {
    "core": [
@@ -852,11 +892,11 @@
    "timed_stops": [
     "Kněžmost, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Kněžmost, náměstí": {
-     "Sobotka, náměstí": "A1",
-     "Mnichovo Hradiště, dopravní terminál": "B3"
+     "Sobotka, náměstí": "A",
+     "Mnichovo Hradiště, dopravní terminál": "A"
     }
    }
   },
@@ -1012,7 +1052,16 @@
      ],
      "why": "Mnichovo Hradiště :33 → Český Dub (50 min); Český Dub :42 → Mnichovo Hradiště (48 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mnichovo Hradiště, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Mnichovo Hradiště, náměstí": {
+     "Český Dub, náměstí": "A"
+    }
+   }
   },
   "723": {
    "core": [
@@ -1076,7 +1125,17 @@
      ],
      "why": "Mladá Boleslav :30 odd hours → Libáň (47 min); Libáň :30 even hours → Mladá Boleslav (51 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Řitonice, Domousnická"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Řitonice, Domousnická": {
+     "Mladá Boleslav, autobusové stanoviště": "A",
+     "Libáň, autobusové stanoviště": "B"
+    }
+   }
   },
   "725": {
    "core": [
@@ -1354,7 +1413,16 @@
      ],
      "why": "Circuit every 120: Mnichovo Hradiště :22 even → Turnov (73 min), Turnov :35 odd → Vlastibořice, obec (27 min, 0-minute turn as in the timetable), Vlastibořice :04 even → Turnov (27 min), Turnov :35 even → Mnichovo Hradiště (70 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mnichovo Hradiště, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Mnichovo Hradiště, náměstí": {
+     "Turnov, Na Lukách": "A"
+    }
+   }
   },
   "734": {
    "core": [
@@ -1439,11 +1507,11 @@
    "timed_stops": [
     "Řitonice, Domousnická"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Řitonice, Domousnická": {
-     "Kopidlno, náměstí": "A1",
-     "Dolní Bousov, náměstí": "B1"
+     "Dolní Bousov, náměstí": "A",
+     "Kopidlno, náměstí": "B"
     }
    }
   },
@@ -1483,11 +1551,11 @@
    "timed_stops": [
     "Kněžmost, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Kněžmost, náměstí": {
-     "Mladá Boleslav, autobusové stanoviště": "A3",
-     "Dolní Bousov, náměstí": "B1"
+     "Mladá Boleslav, autobusové stanoviště": "A",
+     "Dolní Bousov, náměstí": "A"
     }
    }
   },
@@ -1553,13 +1621,7 @@
      ],
      "why": "Mladá Boleslav :00 → Bělá by the direct road, not through Čistá (27 min); Bělá :00 → Mladá Boleslav direct (30 min)."
     }
-   ],
-   "stands": {
-    "Mladá Boleslav, autobusové stanoviště": {
-     "arrive": "sets down at Mladá Boleslav, autobusové stanoviště A2, then a waiting bay",
-     "Bělá pod Bezdězem, Atmos": "B1"
-    }
-   }
+   ]
   },
   "738": {
    "core": [
@@ -1592,7 +1654,16 @@
      ],
      "why": "Mnichovo Hradiště :15 odd hours → Mukařov, Vicmanov (30 min); Vicmanov :05 even hours → Mnichovo Hradiště (27 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mnichovo Hradiště, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Mnichovo Hradiště, náměstí": {
+     "Mukařov, Vicmanov": "A"
+    }
+   }
   },
   "739": {
    "core": [
@@ -1631,11 +1702,15 @@
    "timed_stops": [
     "Bakov nad Jizerou, železniční zastávka"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
+    "Kněžmost, náměstí": {
+     "arrive": "arrives at Kněžmost, náměstí, stand A",
+     "Bělá pod Bezdězem, Dřevařská": "A"
+    },
     "Bakov nad Jizerou, železniční zastávka": {
-     "Kněžmost, náměstí": "A1",
-     "Bělá pod Bezdězem, Dřevařská": "B1"
+     "Kněžmost, náměstí": "A",
+     "Bělá pod Bezdězem, Dřevařská": "B"
     }
    }
   },
@@ -1859,9 +1934,9 @@
    ],
    "stands": {
     "Benátky nad Jizerou, autobusové stanoviště": {
-     "arrive": "sets down at Benátky nad Jizerou, autobusové stanoviště A3, then a waiting bay",
-     "Byšice": "C2",
-     "Kropáčova Vrutice, Kojovice": "C2"
+     "arrive": "arrives at Benátky nad Jizerou, autobusové stanoviště, stand 2",
+     "Byšice": "3",
+     "Kropáčova Vrutice, Kojovice": "3"
     }
    }
   },
@@ -1981,19 +2056,14 @@
      "direction": "towards Mnichovo Hradiště and Kněžmost",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "2 buses at once · 15 m north-east",
        "lines": [
+        "315 → Mnichovo Hradiště :02",
+        "715 ends here",
+        "739 ends here",
         "739 → Kněžmost 13:01, 15:01, 17:01, 19:01"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "315 → Mnichovo Hradiště",
-        "715 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+       ]
       }
      ]
     },
@@ -2001,82 +2071,53 @@
      "direction": "towards Praha and Bělá p.Bezd.",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand B",
+       "note": "2 buses at once · 20 m south-west",
        "lines": [
-        "739 ends and starts here → Bělá pod Bezdězem 12:49, 14:49, 16:49, 18:49",
-        "739 → Bělá pod Bezdězem 12:49, 14:49, 16:49, 18:49"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
+        "315 → Praha :18",
+        "715 ends here",
         "715 → Žďár 13:40, 15:40, 17:40, 19:40",
-        "715 ends and starts here → Žďár 13:40, 15:40, 17:40, 19:40",
-        "315 → Praha",
-        "315 → Tuřice",
-        "315 → Benátky n.Jiz."
-       ],
-       "shared": true
+        "719 → Bakov n.Jiz.",
+        "719 → Mladá Boleslav",
+        "739 → Bělá pod Bezdězem 12:49, 14:49, 16:49, 18:49"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 1,
    "note": "",
-   "pid": "Bakov n.Jiz.,žel.zast."
+   "pid": "Bakov n.Jiz.,žel.zast.",
+   "real": true
   },
   {
    "name": "Benátky nad Jizerou, autobusové stanoviště",
    "rows": [
     {
-     "direction": "towards Praha and Brandýs n.L.-St.Bol.",
+     "direction": "towards Lysá n.L. and Nymburk",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand 1",
+       "note": "1 bus at once · 30 m south-east",
        "lines": [
-        "431 → Lysá nad Labem 12:21, 14:21, 16:21, 18:21"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "315 → Praha :12"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A3",
-       "lines": [
-        "403 → Praha",
-        "667 → Brandýs n.L.-St.Bol. :15",
-        "768 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "434 → Nymburk :33",
+        "442 → Lysá n.L.",
+        "775 → Mladá Boleslav"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Mnichovo Hradiště and Dobrovice",
+     "direction": "towards Praha and Brandýs n.L.-St.Bol.",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand 2",
+       "note": "1 bus at once · 15 m south-west",
        "lines": [
-        "315 → Mnichovo Hradiště :10"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "403 → Dobrovice",
-        "403 → Dolní Bousov",
-        "403 → Žerčice",
-        "434 sets down here, then waits in a waiting bay",
-        "667 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "315 → Praha :12",
+        "403 → Praha 14:31",
+        "667 → Brandýs n.L.-St.Bol. :15",
+        "768 ends here"
+       ]
       }
      ]
     },
@@ -2084,340 +2125,186 @@
      "direction": "towards Kropáčova Vrutice and Byšice",
      "stands": [
       {
-       "stand": "C1",
-       "lines": [
-        "431 → Skalsko 12:49, 14:49, 16:49, 18:49"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "C2",
+       "stand": "stand 3",
+       "note": "1 bus at once · 35 m north-west",
        "lines": [
         "768 Byšice → Byšice 13:15, 15:15, 17:15, 19:15",
-        "768 → Kropáčova Vrutice 12:15, 14:15, 16:15, 18:15"
-       ],
-       "shared": true
+        "768 → Kropáčova Vrutice 12:15, 14:15, 16:15, 18:15",
+        "775 ends here"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Nymburk and Milovice",
+     "direction": "towards Předměřice n.Jiz. and Lysá n.L.",
      "stands": [
       {
-       "stand": "D1",
+       "stand": "stand 4",
+       "note": "1 bus at once · 15 m north",
        "lines": [
-        "434 → Nymburk :33"
-       ],
-       "shared": true
-      }
-     ]
-    }
-   ],
-   "waiting_bays": 3,
-   "note": "First cut: a bus station where many lines start, lay it out by platform if you prefer.",
-   "pid": "Benátky n.Jiz.,aut.st."
-  },
-  {
-   "name": "Dobrovice, autobusové stanoviště",
-   "rows": [
-    {
-     "direction": "towards Mcely and Městec Králové",
-     "stands": [
-      {
-       "stand": "A1",
-       "lines": [
-        "403 → Dolní Bousov 17:32"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "463 → Městec Králové",
-        "764 → Mcely",
-        "463 → Rožďalovice",
-        "763 → Dobrovice, Chloumek"
-       ],
-       "shared": true
+        "431 → Lysá nad Labem 12:21, 14:21, 16:21, 18:21",
+        "431 → Skalsko 12:49, 14:49, 16:49, 18:49"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Mladá Boleslav and Praha",
+     "direction": "towards Mnichovo Hradiště and Mladá Boleslav",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand 5",
+       "note": "1 bus at once · 20 m east",
        "lines": [
-        "463 → Mladá Boleslav",
-        "403 ends and starts here → Praha 13:59",
-        "764 → Mladá Boleslav",
-        "763 → Mladá Boleslav",
-        "763 ends and starts here → Mladá Boleslav"
-       ],
-       "shared": true
+        "315 → Mnichovo Hradiště :10",
+        "403 → Dolní Bousov 16:55",
+        "434 ends here",
+        "442 ends here",
+        "442 → Mladá Boleslav"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "arrivals",
+     "stands": [
+      {
+       "stand": "stand Z",
+       "note": "1 bus at once · 10 m north-east",
+       "lines": [
+        "667 ends here"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 0,
    "note": "",
-   "pid": "Dobrovice,aut.st."
+   "pid": "Benátky n.Jiz.,aut.st.",
+   "real": true
   },
   {
    "name": "Kněžmost, náměstí",
    "rows": [
     {
-     "direction": "towards Mladá Boleslav and Sobotka",
+     "direction": "towards Mladá Boleslav and Mnichovo Hradiště",
      "stands": [
       {
-       "stand": "A1",
-       "lines": [
-        "718 → Sobotka :35"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "714 → Mladá Boleslav 13:35, 17:35",
-        "714 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A3",
-       "lines": [
-        "736 → Mladá Boleslav 12:35, 14:35, 16:35, 18:35",
-        "736 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Mnichovo Hradiště and Kněžmost, Srbsko",
-     "stands": [
-      {
-       "stand": "B1",
-       "lines": [
-        "736 → Dolní Bousov 12:28, 14:28, 16:28, 18:28",
-        "736 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
+       "stand": "stand A",
+       "note": "4 buses at once · in the middle",
        "lines": [
         "714 Sobotka → Sobotka 13:37",
+        "714 ends here",
         "714 → Kněžmost, Srbsko 15:00, 19:00",
-        "714 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B3",
-       "lines": [
-        "718 ends and starts here → Mnichovo Hradiště :35",
-        "718 → Mnichovo Hradiště :35"
-       ],
-       "waiting": true
+        "714 → Mladá Boleslav 13:35, 17:35",
+        "718 ends here",
+        "718 → Mnichovo Hradiště :35",
+        "718 → Sobotka :35",
+        "736 ends here",
+        "736 → Dolní Bousov 12:28, 14:28, 16:28, 18:28",
+        "736 → Mladá Boleslav 12:35, 14:35, 16:35, 18:35",
+        "739 ends here",
+        "739 → Bělá pod Bezdězem 12:35, 14:35, 16:35, 18:35"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 3,
    "note": "",
-   "pid": "Kněžmost,nám."
-  },
-  {
-   "name": "Mladá Boleslav, autobusové stanoviště",
-   "rows": [
-    {
-     "direction": "towards Liberec and Mnichovo Hradiště",
-     "stands": [
-      {
-       "stand": "A1",
-       "lines": [
-        "345 → Liberec :15",
-        "345 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "737 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Bělá p.Bezd. and Čistá",
-     "stands": [
-      {
-       "stand": "B1",
-       "lines": [
-        "737 → Bělá pod Bezdězem :30"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Praha",
-     "stands": [
-      {
-       "stand": "C1",
-       "lines": [
-        "345 → Praha :45",
-        "345 sets down here"
-       ],
-       "waiting": true
-      }
-     ]
-    }
-   ],
-   "waiting_bays": 3,
-   "note": "First cut: a bus station where many lines start, lay it out by platform if you prefer.",
-   "pid": "Mladá Boleslav,aut.st."
+   "pid": "Kněžmost,nám.",
+   "real": true
   },
   {
    "name": "Mnichovo Hradiště, náměstí",
    "rows": [
     {
-     "direction": "towards Mnichovo Hradiště, dopravní terminál and Praha",
+     "direction": "towards Mnichovo Hradiště and Praha",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "3 buses at once · 25 m west",
        "lines": [
-        "717 → Mnichovo Hradiště, dopravní terminál",
-        "315 → Mnichovo Hradiště, dopravní terminál",
-        "715 → Mnichovo Hradiště, dopravní terminál",
-        "716 → Boseň",
+        "315 → Praha :08",
         "345 → Praha :23",
-        "733 sets down here",
-        "733 → Mnichovo Hradiště, dopravní terminál",
-        "721 → Mnichovo Hradiště, dopravní terminál",
-        "722 → Mnichovo Hradiště, dopravní terminál",
-        "738 → Mnichovo Hradiště, dopravní terminál",
-        "716 → Mnichovo Hradiště, dopravní terminál",
-        "427 → Mnichovo Hradiště, dopravní terminál"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Praha and Český Dub",
-     "stands": [
-      {
-       "stand": "B1",
-       "lines": [
-        "345 sets down here",
-        "345 → Liberec :35"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "315 → Praha",
-        "715 → Bakov n.Jiz.",
-        "715 → Žďár",
-        "717 → Turnov",
-        "315 → Tuřice",
-        "315 → Benátky n.Jiz.",
-        "716 → Boseň",
-        "738 → Horní Bukovina",
-        "738 → Mukařov",
-        "427 → Ralsko",
-        "427 → Mimoň",
-        "733 → Turnov",
+        "427 → Mimoň 13:30, 15:30, 17:30, 19:30",
+        "715 → Bakov nad Jizerou 12:54, 14:54, 16:54, 18:54",
+        "715 → Žďár 12:00, 14:00, 16:00, 18:00",
+        "716 → Boseň 13:10, 15:10, 17:10, 19:10",
+        "717 → Turnov 12:55, 14:55, 16:55, 18:55",
+        "718 → Mnichovo Hradiště",
         "721 → Český Dub",
-        "722 → Český Dub",
-        "716 → Mnichovo Hradiště, dopravní terminál",
-        "734 → Sezemice"
-       ],
-       "shared": true
+        "722 → Český Dub :38",
+        "733 ends here",
+        "733 → Turnov 12:27, 14:27, 16:27, 18:27",
+        "734 → Sezemice",
+        "738 → Mukařov 13:20, 15:20, 17:20, 19:20"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Žďár",
+     "direction": "towards Mnichovo Hradiště and Liberec",
      "stands": [
       {
-       "stand": "C1",
+       "stand": "stand B",
+       "note": "3 buses at once · 25 m east",
        "lines": [
-        "715 → Žďár"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Bakov n.Jiz.",
-     "stands": [
-      {
-       "stand": "D1",
-       "lines": [
-        "715 → Bakov n.Jiz."
-       ],
-       "shared": true
+        "315 → Mnichovo Hradiště, dopravní terminál :13",
+        "345 ends here",
+        "345 → Liberec :35",
+        "427 → Mimoň 13:30, 15:30, 17:30, 19:30",
+        "715 → Žďár 12:00, 14:00, 16:00, 18:00",
+        "716 → Boseň 13:10, 15:10, 17:10, 19:10",
+        "717 → Turnov 12:55, 14:55, 16:55, 18:55",
+        "718 → Kněžmost",
+        "718 → Sobotka",
+        "721 → Mnichovo Hradiště",
+        "722 → Český Dub :38",
+        "727 → Mnichovo Hradiště",
+        "733 → Turnov 12:27, 14:27, 16:27, 18:27",
+        "738 → Mukařov 13:20, 15:20, 17:20, 19:20"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 0,
-   "note": "First cut: a bus station where many lines start, lay it out by platform if you prefer.",
-   "pid": "Mnichovo Hradiště,nám."
+   "note": "",
+   "pid": "Mnichovo Hradiště,nám.",
+   "real": true
   },
   {
    "name": "Řitonice, Domousnická",
    "rows": [
     {
-     "direction": "towards Libáň and Kopidlno",
+     "direction": "towards Dolní Bousov and Mladá Boleslav",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "2 buses at once · in the middle",
        "lines": [
-        "735 → Kopidlno 15:10, 19:10"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "724 → Libáň",
-        "724 → Veselice"
-       ],
-       "shared": true
+        "403 → Dolní Bousov",
+        "724 → Mladá Boleslav 12:47, 14:47, 16:47, 18:47",
+        "735 → Dolní Bousov 14:54, 18:54"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Mladá Boleslav and Dolní Bousov",
+     "direction": "towards Libáň and Kopidlno",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand B",
+       "note": "2 buses at once · in the middle",
        "lines": [
-        "735 → Dolní Bousov 14:54, 18:54"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "724 → Mladá Boleslav"
-       ],
-       "shared": true
+        "403 → Prodašice",
+        "724 → Libáň 12:03, 14:03, 16:03, 18:03",
+        "735 → Kopidlno 15:10, 19:10"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 0,
    "note": "",
-   "pid": "Řitonice,Domousnická"
+   "pid": "Řitonice,Domousnická",
+   "real": true
   }
  ]
 }

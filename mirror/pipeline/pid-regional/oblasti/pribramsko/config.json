@@ -214,10 +214,18 @@
      "why": "Smíchovské nádraží 14:45, 15:45 → Sedlčany, autobusové stanoviště by the one path via Davle, Štěchovice, Nové Dvory, Korkyně, Chotilsko and Nalžovice (85 min); Sedlčany 16:20, 17:15 back (84 min). Every 120, the real hourly minutes: Sedlčany leaves at :20 until 16:20 and at :15 from 17:15. The 16:20 reaches Smíchovské nádraží at 17:44 and its bus takes the 17:45 out (a 1-minute turn); 3 buses."
     }
    ],
+   "timed_stops": [
+    "Štěchovice"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Sedlčany, autobusové stanoviště": {
-     "arrive": "sets down at Sedlčany, autobusové stanoviště A3, then a waiting bay",
-     "Praha, Smíchovské nádraží": "B2"
+     "Praha, Smíchovské nádraží": "1",
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V"
+    },
+    "Štěchovice": {
+     "Sedlčany, autobusové stanoviště": "A",
+     "Praha, Smíchovské nádraží": "B"
     }
    }
   },
@@ -259,11 +267,11 @@
    "timed_stops": [
     "Nový Knín"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Nový Knín": {
-     "Dobříš, náměstí": "A2",
-     "Praha, Smíchovské nádraží": "B1"
+     "Dobříš, náměstí": "A",
+     "Praha, Smíchovské nádraží": "B"
     }
    }
   },
@@ -596,7 +604,17 @@
      ],
      "why": "Nový Knín 13:10 → Korkyně → Čím → Korkyně, Křížov → Nové Dvory, Krámy → Nové Dvory → Slapy, Na Polesí → Štěchovice (29 min in the model; the 13:10 runs this road via Čím in 32); Štěchovice 14:00 → Slapy → Buš → Nové Dvory → Korkyně → Nový Knín (39 min; the real trip starts at Hradištko, zámek 13:55). Every 120."
     }
-   ]
+   ],
+   "stands": {
+    "Nový Knín": {
+     "arrive": "arrives at Nový Knín, stand A",
+     "Štěchovice": "B"
+    },
+    "Štěchovice": {
+     "Nový Knín": "A",
+     "arrive": "arrives at Štěchovice, stand B"
+    }
+   }
   },
   "438": {
    "core": [
@@ -675,8 +693,8 @@
    ],
    "stands": {
     "Nový Knín": {
-     "arrive": "sets down at Nový Knín A3, then a waiting bay",
-     "Chotilsko, Živohošť": "B3"
+     "arrive": "arrives at Nový Knín, stand A",
+     "Chotilsko, Živohošť": "B"
     }
    }
   },
@@ -807,12 +825,12 @@
    "timed_stops": [
     "Sedlčany, autobusové stanoviště"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Sedlčany, autobusové stanoviště": {
-     "Petrovice [PB 2]": "A1",
-     "Milevsko, autobusové stanoviště": "A1",
-     "arrive": "sets down at Sedlčany, autobusové stanoviště B2, then a waiting bay"
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V",
+     "Petrovice [PB 2]": "2",
+     "Milevsko, autobusové stanoviště": "2"
     }
    }
   },
@@ -932,8 +950,8 @@
    ],
    "stands": {
     "Sedlčany, autobusové stanoviště": {
-     "Tábor, autobusové nádraží": "A3",
-     "arrive": "sets down at Sedlčany, autobusové stanoviště B2, then a waiting bay"
+     "Tábor, autobusové nádraží": "5",
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V"
     }
    }
   },
@@ -1055,13 +1073,7 @@
      ],
      "why": "Příbram 12:00 → Březnice → Drahenice → Uzenice → Myštice → Blatná → Sedlice → Radomyšl → Strakonice (130 min); Strakonice 14:25 back (116 min): the one through round, every 480."
     }
-   ],
-   "stands": {
-    "Březnice, autobusové stanoviště": {
-     "Příbram, autobusové nádraží": "A1",
-     "arrive": "sets down at Březnice, autobusové stanoviště A1, then a waiting bay"
-    }
-   }
+   ]
   },
   "477": {
    "core": [
@@ -1179,13 +1191,7 @@
      ],
      "why": "Mirovice, náměstí 16:00 → Ohař → Boješice → Řeteč → Chraštičky → Chraštice (14 min); Chraštice 16:15 back the same way (14 min, a 1-minute turn as in the timetable): every 480."
     }
-   ],
-   "stands": {
-    "Chraštice": {
-     "Mirovice, náměstí": "A1",
-     "arrive": "sets down at Chraštice A1, then a waiting bay"
-    }
-   }
+   ]
   },
   "486": {
    "core": [
@@ -1232,7 +1238,7 @@
    ],
    "stands": {
     "Sedlčany, autobusové stanoviště": {
-     "Osečany": "B2"
+     "Osečany": "1"
     }
    }
   },
@@ -1347,19 +1353,7 @@
      ],
      "why": "Březnice 15:30 → Počaply → Plíškovice → Mirovice, náměstí (14 min); Mirovice 14:15 back (14 min). Every 120, 1 bus."
     }
-   ],
-   "stands": {
-    "Březnice, autobusové stanoviště": {
-     "Rožmitál pod Třemšínem, autobusové stanoviště": "A1",
-     "arrive": "sets down at Březnice, autobusové stanoviště C1, then a waiting bay",
-     "Mirovice, náměstí": "C1"
-    },
-    "Rožmitál pod Třemšínem, autobusové stanoviště": {
-     "Nepomuk, sídliště": "A1",
-     "arrive": "sets down at Rožmitál pod Třemšínem, autobusové stanoviště B2, then a waiting bay",
-     "Březnice, autobusové stanoviště": "B2"
-    }
-   }
+   ]
   },
   "496": {
    "core": [
@@ -1457,13 +1451,7 @@
      ],
      "why": "Březnice 14:40 → Hudčice → Koupě → Bělčice → Záhrobí (23 min) and Záhrobí 15:05 back (20 min); Březnice 15:40 → Hudčice → Koupě (10 min) and Koupě 15:55 back (10 min); Březnice 17:05 → Koupě and 17:20 back (10 min each). The one-bus sequence, every 240."
     }
-   ],
-   "stands": {
-    "Březnice, autobusové stanoviště": {
-     "Blatná, Sádlov": "A1",
-     "arrive": "sets down at Březnice, autobusové stanoviště B1, then a waiting bay"
-    }
-   }
+   ]
   },
   "500": {
    "core": [
@@ -2065,16 +2053,7 @@
      ],
      "why": "Tochovice, ObÚ 13:10 → Hořejany (4 min) and 13:15 back (4 min): the one afternoon trip to Hořejany (1.4 km from the next stop), every 480."
     }
-   ],
-   "timed_stops": [
-    "Chraštice"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
-   "stands": {
-    "Chraštice": {
-     "Příbram, autobusové nádraží": "B1"
-    }
-   }
+   ]
   },
   "512": {
    "core": [
@@ -2208,8 +2187,8 @@
    ],
    "stands": {
     "Sedlčany, autobusové stanoviště": {
-     "Dublovice, Zvírotice": "A3",
-     "arrive": "sets down at Sedlčany, autobusové stanoviště B2, then a waiting bay"
+     "Dublovice, Zvírotice": "3",
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V"
     }
    }
   },
@@ -2276,8 +2255,8 @@
    ],
    "stands": {
     "Sedlčany, autobusové stanoviště": {
-     "Křečovice, Hořetice": "A3",
-     "arrive": "sets down at Sedlčany, autobusové stanoviště B2, then a waiting bay"
+     "Křečovice, Hořetice": "4",
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V"
     }
    }
   },
@@ -2313,8 +2292,8 @@
    ],
    "stands": {
     "Sedlčany, autobusové stanoviště": {
-     "Votice, autobusové stanoviště": "A3",
-     "arrive": "sets down at Sedlčany, autobusové stanoviště B2, then a waiting bay"
+     "Votice, autobusové stanoviště": "4",
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V"
     }
    }
   },
@@ -2445,18 +2424,7 @@
      ],
      "why": "Příbram, autobusové nádraží 15:36 (odd hours :36; Březové Hory :45) → Rožmitál → Starý Rožmitál → Věšín, Buková (36 min); Věšín 16:55 back (39 min). Every 120."
     }
-   ],
-   "timed_stops": [
-    "Rožmitál pod Třemšínem, autobusové stanoviště"
-   ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
-   "stands": {
-    "Rožmitál pod Třemšínem, autobusové stanoviště": {
-     "Věšín, Buková": "A1",
-     "arrive": "sets down at Rožmitál pod Třemšínem, autobusové stanoviště A1, then a waiting bay",
-     "Příbram, autobusové nádraží": "B1"
-    }
-   }
+   ]
   },
   "522": {
    "core": [
@@ -2489,13 +2457,7 @@
      ],
      "why": "Rožmitál 14:35 → Voltuš → Hutě, Zadní → Roželov → Hvožďany (27 min, the direct path of the 14:35, set by hand; the 16:05 and 19:05 run via Starý Smolivec, I, Pozdyně and Planiny in 38 min); Hvožďany 15:07 back via Pozdyně, Planiny, Mýta and Starý Smolivec, II (38 min). Every 180, 1 bus."
     }
-   ],
-   "stands": {
-    "Rožmitál pod Třemšínem, autobusové stanoviště": {
-     "arrive": "sets down at Rožmitál pod Třemšínem, autobusové stanoviště A1, then a waiting bay",
-     "Hvožďany": "B3"
-    }
-   }
+   ]
   },
   "523": {
    "core": [
@@ -2597,13 +2559,7 @@
      ],
      "why": "One bus every 480 on its five afternoon trips: Březnice 14:40 → Volenice → Pročevily → Hvožďany → Leletice (24 min), Leletice 15:05 back (25 min); Březnice 15:30 → Volenice, Bubovice, Zliv → Hvožďany (18 min; it leaves the moment the 15:05 arrives, as in the timetable), Hvožďany 16:45 back via Zliv (18 min); Březnice 17:10 → Leletice (24 min); Leletice 20:41 back (25 min; the real 4:41 in the 8-hour repeat)."
     }
-   ],
-   "stands": {
-    "Březnice, autobusové stanoviště": {
-     "Hvožďany, Leletice": "A1",
-     "arrive": "sets down at Březnice, autobusové stanoviště B1, then a waiting bay"
-    }
-   }
+   ]
   },
   "525": {
    "core": [
@@ -2628,7 +2584,12 @@
      ],
      "why": "Nový Knín 15:05 / 16:00 → Libčice → Borotice, Dražetice → Chramiště → Kozí Hory → mlýn → Pod Sady → Nový Knín, one circle. Every 120; 17:05 is a trip to Libčice only, run round the circle in the game."
     }
-   ]
+   ],
+   "stands": {
+    "Nový Knín": {
+     "Nový Knín": "B"
+    }
+   }
   },
   "530": {
    "core": [
@@ -2698,8 +2659,8 @@
    ],
    "stands": {
     "Sedlčany, autobusové stanoviště": {
-     "Klučenice": "A3",
-     "arrive": "sets down at Sedlčany, autobusové stanoviště B2, then a waiting bay"
+     "Klučenice": "6",
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V"
     }
    }
   },
@@ -2739,8 +2700,8 @@
    "anchor": "13:30",
    "stands": {
     "Sedlčany, autobusové stanoviště": {
-     "Krásná Hora nad Vltavou": "A3",
-     "arrive": "sets down at Sedlčany, autobusové stanoviště B2, then a waiting bay"
+     "Krásná Hora nad Vltavou": "6",
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V"
     }
    }
   },
@@ -2777,8 +2738,8 @@
    ],
    "stands": {
     "Sedlčany, autobusové stanoviště": {
-     "Kamýk nad Vltavou": "A3",
-     "arrive": "sets down at Sedlčany, autobusové stanoviště B2, then a waiting bay"
+     "Kamýk nad Vltavou": "6",
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V"
     }
    }
   },
@@ -2812,7 +2773,13 @@
      ],
      "why": "Sedlčany 15:10 → Kosova Hora → Heřmaničky, železniční stanice → Sedlec-Prčice, rozcestí Mrákotice → u Milotů → Sedlec-Prčice (35 min); Sedlec-Prčice 15:45 back via Mrákotice, Chotětice, Divišovice, Heřmaničky and Kosova Hora, Vysoká (48 min), a 0-minute turn as in the timetable (arrives 15:45, leaves 15:45). Every 120."
     }
-   ]
+   ],
+   "stands": {
+    "Sedlčany, autobusové stanoviště": {
+     "Sedlec-Prčice, náměstí": "4",
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V"
+    }
+   }
   },
   "559": {
    "core": [
@@ -2869,8 +2836,8 @@
    ],
    "stands": {
     "Sedlčany, autobusové stanoviště": {
-     "Sedlec-Prčice, náměstí": "A3",
-     "arrive": "sets down at Sedlčany, autobusové stanoviště B2, then a waiting bay"
+     "Sedlec-Prčice, náměstí": "2",
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V"
     }
    }
   },
@@ -2974,20 +2941,20 @@
     "Neveklov",
     "Sedlčany, autobusové stanoviště"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Benešov, Terminál": {
-     "Příbram, autobusové nádraží": "A1",
-     "arrive": "sets down at Benešov, Terminál B3, then a waiting bay"
-    },
-    "Neveklov": {
-     "Příbram, autobusové nádraží": "A1",
-     "Benešov, Terminál": "B1"
+     "Příbram, autobusové nádraží": "9",
+     "arrive": "arrives at Benešov, Terminál, stand 15"
     },
     "Sedlčany, autobusové stanoviště": {
-     "Benešov, Terminál": "A2",
-     "Příbram, autobusové nádraží": "A2",
-     "arrive": "sets down at Sedlčany, autobusové stanoviště C1, then a waiting bay"
+     "Benešov, Terminál": "2",
+     "Příbram, autobusové nádraží": "3",
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V"
+    },
+    "Neveklov": {
+     "Příbram, autobusové nádraží": "A",
+     "Benešov, Terminál": "B"
     }
    }
   }
@@ -3132,71 +3099,63 @@
    "name": "Benešov, Terminál",
    "rows": [
     {
-     "direction": "towards Praha and Benešov, U Náhonu",
+     "direction": "towards Praha",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand 1",
+       "note": "1 bus at once · 35 m north-west",
        "lines": [
-        "426 → Praha",
-        "564 → Votice :30",
-        "754 → Příbram :35",
-        "MHD Benešov 2 → Benešov, MŠ Úsměv :00/:40",
-        "426 sets down here, then waits in a waiting bay",
+        "408 → Praha",
+        "426 ends here",
+        "426 → Praha :20"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Nespeky",
+     "stands": [
+      {
+       "stand": "stand 2",
+       "note": "1 bus at once · 15 m north-west",
+       "lines": [
+        "337 → Praha :50"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Benešov",
+     "stands": [
+      {
+       "stand": "stand 3",
+       "note": "2 buses at once · 10 m south-west",
+       "lines": [
+        "MHD Benešov 1 ends here",
         "MHD Benešov 1 → Benešov, Albert :40",
-        "MHD 1 sets down here, then waits in a waiting bay",
-        "796 sets down here, then waits in a waiting bay",
-        "752 sets down here, then waits in a waiting bay",
-        "MHD Benešov 4 → Benešov, Konopiště, informační centrum 12:21, 14:21, 16:21, 18:21",
-        "798 sets down here, then waits in a waiting bay",
-        "MHD 2 sets down here, then waits in a waiting bay",
-        "750 sets down here, then waits in a waiting bay",
-        "MHD 3 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Benešov, MŠ Úsměv and Benešov, Albert",
-     "stands": [
-      {
-       "stand": "B1",
-       "lines": [
-        "MHD Benešov 2 ends and starts here → Benešov, MŠ Úsměv :00/:40",
-        "MHD Benešov 2 → Benešov, MŠ Úsměv :00/:40"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "MHD Benešov 1 → Benešov, Albert :40"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B3",
-       "lines": [
-        "754 sets down here, then waits in a waiting bay",
-        "564 sets down here, then waits in a waiting bay",
+        "MHD Benešov 2 → Benešov, MŠ Úsměv :00/:40",
+        "MHD Benešov 3 ends here",
         "MHD Benešov 3 → Benešov, Vidlákova Lhota :40",
-        "MHD 4 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "MHD Benešov 4 ends here"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Vlašim and Louňovice p.Blaníkem",
+     "direction": "towards Benešov",
      "stands": [
       {
-       "stand": "C1",
+       "stand": "stand 4",
+       "note": "3 buses at once · 30 m south",
        "lines": [
-        "426 Benešov → Vlašim :10/:25/:55",
-        "750 → Louňovice pod Blaníkem 12:35, 14:35, 16:35, 18:35",
-        "798 → Sázava 12:15, 14:15, 16:15, 18:15"
-       ],
-       "shared": true
+        "MHD Benešov 1 ends here",
+        "MHD Benešov 1 → Benešov, Albert :40",
+        "MHD Benešov 2 ends here",
+        "MHD Benešov 2 → Benešov, MŠ Úsměv :00/:40",
+        "MHD Benešov 3 ends here",
+        "MHD Benešov 4 ends here",
+        "MHD Benešov 4 → Benešov, Konopiště, informační centrum 12:21, 14:21, 16:21, 18:21"
+       ]
       }
      ]
     },
@@ -3204,141 +3163,134 @@
      "direction": "towards Jílové u Prahy and Týnec n.Sáz.",
      "stands": [
       {
-       "stand": "D1",
+       "stand": "stand 6",
+       "note": "2 buses at once · in the middle",
        "lines": [
-        "752 ends and starts here → Jílové u Prahy :00",
-        "752 → Jílové u Prahy :00"
-       ],
-       "shared": true
+        "752 → Jílové u Prahy :00",
+        "753 → Neveklov 14:30, 18:30"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Pyšely",
+     "direction": "towards Votice and Jankov",
      "stands": [
       {
-       "stand": "E1",
+       "stand": "stand 7",
+       "note": "1 bus at once · in the middle",
        "lines": [
+        "553 → Jankov 12:35, 14:35, 16:35, 18:35",
+        "558 → Votice",
+        "564 → Votice :30",
+        "757 → Bystřice 13:20, 17:20"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Louňovice p.Blaníkem and Český Šternberk",
+     "stands": [
+      {
+       "stand": "stand 8",
+       "note": "1 bus at once · 10 m south",
+       "lines": [
+        "750 → Louňovice pod Blaníkem 12:35, 14:35, 16:35, 18:35",
+        "791 → Uhlířské Janovice 13:45, 15:45, 17:45, 19:45",
+        "798 → Sázava 12:15, 14:15, 16:15, 18:15"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Neveklov and Příbram",
+     "stands": [
+      {
+       "stand": "stand 9",
+       "note": "2 buses at once · 15 m south",
+       "lines": [
+        "488 → Štěchovice 12:05, 14:05, 16:05, 18:05, 12:50, 14:50, 16:50, 18:50",
+        "754 → Příbram :35",
+        "755 Měřín → Rabyně 13:05, 15:05, 17:05, 19:05",
+        "755 → Neveklov 12:20, 14:20, 16:20, 18:20",
+        "759 → Neveklov 12:04, 14:04, 16:04, 18:04, 13:04, 15:04, 17:04, 19:04"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Pyšely and Uhlířské Janovice",
+     "stands": [
+      {
+       "stand": "stand 10",
+       "note": "1 bus at once · 20 m south",
+       "lines": [
+        "770 → Uhlířské Janovice 12:28, 14:28, 16:28, 18:28",
         "796 → Pyšely :35"
-       ],
-       "shared": true
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Vlašim and Postupice",
+     "stands": [
+      {
+       "stand": "stand 11",
+       "note": "1 bus at once · 25 m south",
+       "lines": [
+        "758 → Postupice 14:50, 17:50",
+        "799 → Vlašim :49"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "arrivals",
+     "stands": [
+      {
+       "stand": "stand 15",
+       "note": "2 buses at once · 30 m north",
+       "lines": [
+        "MHD Benešov 2 ends here",
+        "337 ends here",
+        "488 ends here",
+        "553 ends here",
+        "558 ends here",
+        "564 ends here",
+        "750 ends here",
+        "752 ends here",
+        "753 ends here",
+        "754 ends here",
+        "755 ends here",
+        "757 ends here",
+        "758 ends here",
+        "759 ends here",
+        "770 ends here",
+        "791 ends here",
+        "796 ends here",
+        "798 ends here",
+        "799 ends here"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Vlašim and Tábor",
+     "stands": [
+      {
+       "stand": "stand 16",
+       "note": "2 buses at once · 45 m north",
+       "lines": [
+        "408 → Olbramovice",
+        "408 → Tábor",
+        "426 → Vlašim :40"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 9,
-   "note": "First cut: a bus station where many lines start, lay it out by platform if you prefer.",
-   "pid": "Benešov,Terminál"
-  },
-  {
-   "name": "Březnice, autobusové stanoviště",
-   "rows": [
-    {
-     "direction": "towards Příbram and Rožmitál p.Tř.",
-     "stands": [
-      {
-       "stand": "A1",
-       "lines": [
-        "495 → Rožmitál pod Třemšínem 12:50, 14:50, 16:50, 18:50, 13:40, 15:40, 17:40, 19:40",
-        "496 → Blatná 13:00",
-        "472 ends and starts here → Příbram 12:25, 14:25, 16:25, 18:25, 13:05, 15:05, 17:05, 19:05",
-        "472 → Uzenice",
-        "524 ends and starts here → Hvožďany 14:40",
-        "472 → Příbram 12:25, 14:25, 16:25, 18:25, 13:05, 15:05, 17:05, 19:05",
-        "495 sets down here, then waits in a waiting bay",
-        "472 → Blatná",
-        "472 sets down here, then waits in a waiting bay",
-        "524 → Hvožďany 14:40"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "arrivals from Volenice,Bubovice",
-     "stands": [
-      {
-       "stand": "B1",
-       "lines": [
-        "524 sets down here, then waits in a waiting bay",
-        "496 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Mirovice and Počaply",
-     "stands": [
-      {
-       "stand": "C1",
-       "lines": [
-        "495 Mirovice → Mirovice 13:30, 15:30, 17:30, 19:30",
-        "495 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Rožmitál p.Tř.",
-     "stands": [
-      {
-       "stand": "D1",
-       "lines": [
-        "495 → Rožmitál pod Třemšínem 12:50, 14:50, 16:50, 18:50, 13:40, 15:40, 17:40, 19:40"
-       ],
-       "waiting": true
-      }
-     ]
-    }
-   ],
-   "waiting_bays": 4,
-   "note": "First cut: a bus station where many lines start, lay it out by platform if you prefer.",
-   "pid": "Březnice,aut.st."
-  },
-  {
-   "name": "Chraštice",
-   "rows": [
-    {
-     "direction": "towards Mirovice",
-     "stands": [
-      {
-       "stand": "A1",
-       "lines": [
-        "478 Chraštice → Mirovice 16:15",
-        "511 sets down here, then waits in a waiting bay",
-        "478 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Příbram and Zbenice",
-     "stands": [
-      {
-       "stand": "B1",
-       "lines": [
-        "511 → Příbram 12:29, 16:29, 15:24, 19:24"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "478 Chraštice → Mirovice 16:15",
-        "478 → Příbram",
-        "478 → Zbenice"
-       ],
-       "shared": true
-      }
-     ]
-    }
-   ],
-   "waiting_bays": 2,
    "note": "",
-   "pid": "Chraštice"
+   "pid": "Benešov,Terminál",
+   "real": true
   },
   {
    "name": "Neveklov",
@@ -3347,18 +3299,19 @@
      "direction": "towards Příbram and Praha",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "2 buses at once · in the middle",
        "lines": [
-        "332 → Praha",
-        "754 → Příbram :57",
         "332 Neveklov → Jílové u Prahy 12:46, 14:46, 16:46, 18:46, 13:51, 15:51, 17:51, 19:51",
-        "332 ends and starts here → Praha",
+        "332 → Praha",
+        "753 → Benešov 15:57, 19:57",
+        "754 → Příbram :57",
+        "755 Měřín → Rabyně 13:25, 15:25, 17:25, 19:25",
+        "755 ends here",
         "755 → Benešov 13:15, 15:15, 17:15, 19:15",
-        "755 → Rabyně",
-        "755 sets down here, then waits in a waiting bay",
-        "759 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "756 → Křečovice 14:12, 18:12",
+        "759 ends here"
+       ]
       }
      ]
     },
@@ -3366,28 +3319,24 @@
      "direction": "towards Benešov and Křečovice",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand B",
+       "note": "2 buses at once · in the middle",
        "lines": [
-        "754 → Benešov :45"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "759 Strážovice → Křečovice 12:47, 16:47",
-        "759 → Benešov 12:02, 14:02, 16:02, 18:02, 12:57, 14:57, 16:57, 18:57",
+        "332 ends here",
+        "753 ends here",
+        "754 → Benešov :45",
         "755 → Benešov 13:15, 15:15, 17:15, 19:15",
-        "332 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "756 ends here",
+        "759 Strážovice → Křečovice 12:47, 16:47",
+        "759 → Benešov 12:02, 14:02, 16:02, 18:02, 12:57, 14:57, 16:57, 18:57"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 3,
    "note": "",
-   "pid": "Neveklov"
+   "pid": "Neveklov",
+   "real": true
   },
   {
    "name": "Nový Knín",
@@ -3396,203 +3345,204 @@
      "direction": "towards Dobříš",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "2 buses at once · 10 m south-west",
        "lines": [
-        "688 → Dobříš",
-        "688 ends and starts here → Dobříš",
-        "688 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "361 → Dobříš :12"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A3",
-       "lines": [
-        "439 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "361 → Dobříš :12",
+        "437 ends here",
+        "439 ends here",
+        "525 ends here",
+        "688 ends here",
+        "688 → Dobříš"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Mníšek p.Brdy and Praha",
+     "direction": "towards Mníšek p.Brdy and Nový Knín",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand B",
+       "note": "2 buses at once · 10 m north-east",
        "lines": [
+        "361 ends here",
         "361 → Praha :25",
-        "361 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
+        "437 → Štěchovice 13:10, 15:10, 17:10, 19:10",
+        "439 → Chotilsko 12:35, 14:35, 16:35, 18:35",
+        "525 → Nový Knín 12:00, 14:00, 16:00, 18:00, 13:05, 15:05, 17:05, 19:05",
         "688 → Mníšek pod Brdy 12:30, 14:30, 16:30, 18:30, 12:55, 14:55, 16:55, 18:55, 13:26, 15:26, 17:26, 19:26, 13:55, 15:55, 17:55, 19:55"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B3",
-       "lines": [
-        "439 → Chotilsko 12:35, 14:35, 16:35, 18:35"
-       ],
-       "shared": true
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 2,
    "note": "",
-   "pid": "Nový Knín"
-  },
-  {
-   "name": "Rožmitál pod Třemšínem, autobusové stanoviště",
-   "rows": [
-    {
-     "direction": "towards Nepomuk and Věšín",
-     "stands": [
-      {
-       "stand": "A1",
-       "lines": [
-        "495 Nepomuk → Nepomuk 13:40, 15:40, 17:40, 19:40",
-        "521 Věšín → Věšín 12:10, 14:10, 16:10, 18:10",
-        "495 sets down here, then waits in a waiting bay",
-        "522 sets down here, then waits in a waiting bay",
-        "521 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Příbram and Březnice",
-     "stands": [
-      {
-       "stand": "B1",
-       "lines": [
-        "521 → Příbram 12:08, 14:08, 16:08, 18:08, 13:38, 15:38, 17:38, 19:38"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "495 → Březnice 12:35, 14:35, 16:35, 18:35, 13:40, 15:40, 17:40, 19:40",
-        "495 → Počaply",
-        "495 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B3",
-       "lines": [
-        "522 → Hvožďany 14:35, 17:35"
-       ],
-       "shared": true
-      }
-     ]
-    }
-   ],
-   "waiting_bays": 4,
-   "note": "",
-   "pid": "Rožmitál p.Tř.,aut.st."
+   "pid": "Nový Knín",
+   "real": true
   },
   {
    "name": "Sedlčany, autobusové stanoviště",
    "rows": [
     {
-     "direction": "towards Příbram and Votice",
+     "direction": "towards Praha and Osečany",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand 1",
+       "note": "1 bus at once · 10 m east",
        "lines": [
+        "360 → Praha 12:20, 14:20, 16:20, 18:20, 13:15, 15:15, 17:15, 19:15",
+        "450 ends here",
+        "486 → Osečany 13:15"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Benešov and Petrovice",
+     "stands": [
+      {
+       "stand": "stand 2",
+       "note": "3 buses at once · in the middle",
+       "lines": [
+        "360 ends here",
+        "450 Milevsko → Milevsko 16:15",
         "450 → Petrovice [PB 2] 12:50, 14:50, 16:50, 18:50",
-        "450 ends and starts here → Petrovice [PB 2] 12:50, 14:50, 16:50, 18:50",
-        "450 Milevsko → Milevsko 16:15"
-       ],
-       "waiting": true
-      },
+        "559 → Sedlec-Prčice 15:15",
+        "754 → Benešov :15"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Příbram and Dublovice",
+     "stands": [
       {
-       "stand": "A2",
+       "stand": "stand 3",
+       "note": "2 buses at once · 10 m north-east",
        "lines": [
-        "754 → Benešov :15",
+        "516 → Dublovice 13:25, 15:25, 17:25, 19:25",
+        "754 ends here",
         "754 → Příbram :30"
-       ],
-       "waiting": true
-      },
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Votice and Křečovice",
+     "stands": [
       {
-       "stand": "A3",
+       "stand": "stand 4",
+       "note": "1 bus at once · in the middle",
        "lines": [
-        "552 → Kamýk nad Vltavou 13:15, 15:15, 17:15, 19:15",
         "518 → Křečovice 12:15, 13:45, 15:15, 16:45, 18:15, 19:45",
         "519 → Votice :15",
-        "454 ends and starts here → Tábor 12:15, 14:15, 16:15, 18:15",
+        "556 → Sedlec-Prčice 13:10, 15:10, 17:10, 19:10"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Tábor and Sedlec-Prčice",
+     "stands": [
+      {
+       "stand": "stand 5",
+       "note": "1 bus at once · 15 m north-east",
+       "lines": [
         "454 → Tábor 12:15, 14:15, 16:15, 18:15",
-        "513 → Sedlec-Prčice",
+        "513 → Sedlec-Prčice"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Krásná Hora n.Vlt. and Kamýk n.Vlt.",
+     "stands": [
+      {
+       "stand": "stand 6",
+       "note": "2 buses at once · 10 m north-west",
+       "lines": [
+        "360 ends here",
         "549 → Klučenice 12:15, 15:15, 18:15",
-        "552 ends and starts here → Kamýk nad Vltavou 13:15, 15:15, 17:15, 19:15",
-        "559 → Sedlec-Prčice 15:15",
-        "516 → Dublovice 13:25, 15:25, 17:25, 19:25",
         "551 → Krásná Hora nad Vltavou 13:15, 15:15, 17:15, 19:15",
-        "360 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "552 → Kamýk nad Vltavou 13:15, 15:15, 17:15, 19:15"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Benešov and Praha",
+     "direction": "arrivals",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand V",
+       "note": "2 buses at once · 20 m south-west",
        "lines": [
-        "754 → Benešov :15",
-        "754 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "486 → Osečany 13:15",
-        "360 → Praha 12:20, 14:20, 16:20, 18:20, 13:15, 15:15, 17:15, 19:15",
-        "519 sets down here, then waits in a waiting bay",
-        "454 sets down here, then waits in a waiting bay",
-        "549 sets down here, then waits in a waiting bay",
-        "559 sets down here, then waits in a waiting bay",
-        "551 sets down here, then waits in a waiting bay",
-        "450 sets down here, then waits in a waiting bay",
-        "516 sets down here, then waits in a waiting bay",
-        "518 sets down here, then waits in a waiting bay",
-        "552 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "arrivals from Sedlčany,koupaliště",
-     "stands": [
-      {
-       "stand": "C1",
-       "lines": [
-        "754 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "360 ends here",
+        "450 ends here",
+        "454 ends here",
+        "516 ends here",
+        "518 ends here",
+        "519 ends here",
+        "549 ends here",
+        "551 ends here",
+        "552 ends here",
+        "556 ends here",
+        "559 ends here",
+        "754 ends here"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 8,
-   "note": "First cut: a bus station where many lines start, lay it out by platform if you prefer.",
-   "pid": "Sedlčany,aut.st."
+   "note": "",
+   "pid": "Sedlčany,aut.st.",
+   "real": true
+  },
+  {
+   "name": "Štěchovice",
+   "rows": [
+    {
+     "direction": "towards Sedlčany and Štěchovice",
+     "stands": [
+      {
+       "stand": "stand A",
+       "note": "1 bus at once · 10 m south",
+       "lines": [
+        "360 → Sedlčany 12:20, 14:20, 16:20, 18:20, 13:20, 15:20, 17:20, 19:20",
+        "361 → Dobříš",
+        "361 → Nový Knín",
+        "390 → Štěchovice, Třebenice :02",
+        "437 → Nový Knín 12:00, 14:00, 16:00, 18:00",
+        "488 ends here"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Hradištko",
+     "stands": [
+      {
+       "stand": "stand B",
+       "note": "2 buses at once · 10 m north",
+       "lines": [
+        "338 ends here",
+        "338 → Hradištko",
+        "338 → Praha",
+        "360 → Praha 12:05, 14:05, 16:05, 18:05, 13:10, 15:10, 17:10, 19:10",
+        "361 → Praha",
+        "390 ends here",
+        "390 → Praha :25",
+        "437 ends here",
+        "440 ends here",
+        "440 → Štěchovice, Masečín :12",
+        "488 → Benešov 12:15, 14:15, 16:15, 18:15, 13:15, 15:15, 17:15, 19:15"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "pid": "Štěchovice",
+   "real": true
   }
  ]
 }

@@ -746,12 +746,12 @@
    "timed_stops": [
     "Beroun, autobusové nádraží"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Beroun, autobusové nádraží": {
-     "Nižbor, Šnárová": "A1",
-     "arrive": "sets down at Beroun, autobusové nádraží B1, then a waiting bay",
-     "Všeradice, zámek": "B1"
+     "Všeradice, zámek": "2",
+     "arrive": "arrives at Beroun, autobusové nádraží, stand 5",
+     "Nižbor, Šnárová": "4"
     }
    }
   },
@@ -942,9 +942,9 @@
    ],
    "stands": {
     "Beroun, autobusové nádraží": {
-     "Kublov, Slovanka": "A1",
-     "Řevnice, nádraží": "A1",
-     "arrive": "sets down at Beroun, autobusové nádraží B2, then a waiting bay"
+     "arrive": "arrives at Beroun, autobusové nádraží, stand 6",
+     "Kublov, Slovanka": "3",
+     "Řevnice, nádraží": "6"
     }
    }
   },
@@ -1059,7 +1059,16 @@
      ],
      "why": "Beroun 17:01 → Liteň, náměstí via Koněprusy, jeskyně and Vinařice, 29 min; Liteň 17:34 → Beroun, 29 min; every 120 (13:59 / 14:30 and 14:57 / 15:42 off the pattern). 1 bus."
     }
-   ]
+   ],
+   "stands": {
+    "Beroun, autobusové nádraží": {
+     "arrive": "arrives at Beroun, autobusové nádraží, stand 3",
+     "Broumy, radnice": "3",
+     "Branov": "3",
+     "Skryje": "3",
+     "Liteň, náměstí": "5"
+    }
+   }
   },
   "639": {
    "core": [
@@ -1241,7 +1250,13 @@
      ],
      "why": "Beroun :02 → Hořovice, nemocnice via Levín, farma, Zdice, Černín and Zdice, škola (the road of the 14:02), 51 min, timed so the bus passes Zdice, náměstí at :25 (15:07 and 17:07 really leave 5 min later by the Levín road and pass Zdice at :25 too); Hořovice :20 → Beroun via Levín, 51 min (15:20 runs via Zdice, škola and Levín, farma in 60). 3 buses."
     }
-   ]
+   ],
+   "stands": {
+    "Beroun, autobusové nádraží": {
+     "arrive": "arrives at Beroun, autobusové nádraží, stand 1",
+     "Hořovice, nemocnice": "2"
+    }
+   }
   },
   "642": {
    "core": [
@@ -1461,7 +1476,12 @@
      ],
      "why": "Loop from Beroun, autobusové nádraží at 14:04 (13:16 and 14:52 stand for 13:14 and 14:54), 22 min, every 48. 1 bus."
     }
-   ]
+   ],
+   "stands": {
+    "Beroun, autobusové nádraží": {
+     "Beroun, autobusové nádraží": "4"
+    }
+   }
   }
  },
  "unmodelled": {
@@ -1588,47 +1608,101 @@
    "name": "Beroun, autobusové nádraží",
    "rows": [
     {
-     "direction": "towards Nižbor and Kublov",
+     "direction": "arrivals",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand 1",
+       "note": "1 bus at once · 10 m south-east",
        "lines": [
-        "637 → Kublov :00",
-        "637 ends and starts here → Kublov :00",
-        "631 → Nižbor :02",
-        "631 sets down here, then waits in a waiting bay",
-        "637 Řevnice → Řevnice 12:05, 14:05, 16:05, 18:05",
-        "631 ends and starts here → Nižbor :02",
-        "637 Řevnice ends and starts here → Řevnice 12:05, 14:05, 16:05, 18:05"
-       ],
-       "shared": true
+        "637 ends here",
+        "638 ends here",
+        "641 ends here",
+        "861 ends here"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Všeradice and Tmaň",
+     "direction": "towards Všeradice and Zdice",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand 2",
+       "note": "1 bus at once · 10 m south-west",
        "lines": [
+        "631 ends here",
         "631 → Všeradice :00",
-        "631 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
+        "641 → Hořovice :02"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Nový Jáchymov and Kublov",
+     "stands": [
       {
-       "stand": "B2",
+       "stand": "stand 3",
+       "note": "1 bus at once · 25 m south-west",
        "lines": [
-        "637 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "637 ends here",
+        "637 → Kublov :00",
+        "638 Branov → Branov 13:30, 16:30, 19:30",
+        "638 Skryje → Skryje 12:25, 15:25, 18:25",
+        "638 ends here",
+        "638 → Broumy 14:30, 17:30"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Kladno and Nižbor",
+     "stands": [
+      {
+       "stand": "stand 4",
+       "note": "1 bus at once · in the middle",
+       "lines": [
+        "630 → Kladno",
+        "630 → Unhošť",
+        "631 ends here",
+        "631 → Nižbor :02",
+        "633 → Beroun",
+        "861 → Beroun, autobusové nádraží 12:28, 13:16, 14:04, 14:52, 15:40, 16:28, 17:16, 18:04, 18:52, 19:40"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Beroun and Liteň",
+     "stands": [
+      {
+       "stand": "stand 5",
+       "note": "2 buses at once · 15 m west",
+       "lines": [
+        "630 → Beroun",
+        "631 ends here",
+        "638 Liteň → Liteň 13:01, 15:01, 17:01, 19:01"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Liteň and Tetín",
+     "stands": [
+      {
+       "stand": "stand 6",
+       "note": "1 bus at once · 30 m west",
+       "lines": [
+        "633 → Liteň",
+        "633 → Tetín",
+        "637 ends here",
+        "637 Řevnice → Řevnice 12:05, 14:05, 16:05, 18:05"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 2,
    "note": "",
-   "pid": "Beroun,autobusové nádraží"
+   "pid": "Beroun,autobusové nádraží",
+   "real": true
   }
  ]
 }

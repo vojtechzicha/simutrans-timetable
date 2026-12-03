@@ -154,7 +154,13 @@
      ],
      "why": "Slaný :18 / Rakovník :38, every 60, one path via Mšec, Řevničov and Krušovice; 65 min each way."
     }
-   ]
+   ],
+   "stands": {
+    "Rakovník, autobusové stanoviště": {
+     "Slaný, autobusové nádraží": "15",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
+    }
+   }
   },
   "586": {
    "core": [
@@ -267,11 +273,11 @@
    "timed_stops": [
     "Srbeč"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Srbeč": {
-     "Milý, Bor": "A1",
-     "Slaný, autobusové nádraží": "B1"
+     "Slaný, autobusové nádraží": "A",
+     "Milý, Bor": "B"
     }
    }
   },
@@ -375,11 +381,11 @@
    "timed_stops": [
     "Žižice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Žižice": {
-     "Slaný, autobusové nádraží": "A1",
-     "Velvary, železniční stanice": "B2"
+     "Velvary, železniční stanice": "A",
+     "Slaný, autobusové nádraží": "A"
     }
    }
   },
@@ -451,7 +457,17 @@
      ],
      "why": "Slaný :25 at odd hours the short way via Zlonice (21 min); Jarpice :47 at odd hours back the long way via Šlapanice, Poštovice, Hospozín and Hobšovice (38 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Žižice"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Žižice": {
+     "Jarpice": "A",
+     "Slaný, autobusové nádraží": "A"
+    }
+   }
   },
   "595": {
    "core": [
@@ -625,7 +641,17 @@
      ],
      "why": "Kladno :55 / Louny :45 at even hours, every 120, via Stochov, Nové Strašecí, Řevničov, Vinařice and Cítoliby; 79 min out, 76 min back."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Stochov, Slovanka"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Stochov, Slovanka": {
+     "Kladno, autobusové nádraží": "A",
+     "Louny, autobusové nádraží": "B"
+    }
+   }
   },
   "617": {
    "core": [
@@ -661,18 +687,13 @@
     }
    ],
    "timed_stops": [
-    "Nová Ves, u dálnice",
-    "Velvary, náměstí"
+    "Nová Ves, u dálnice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Nová Ves, u dálnice": {
-     "Kladno, autobusové nádraží": "A1",
-     "Roudnice nad Labem, železniční stanice": "A1"
-    },
-    "Velvary, náměstí": {
-     "Kladno, autobusové nádraží": "A1",
-     "Roudnice nad Labem, železniční stanice": "B1"
+     "Roudnice nad Labem, železniční stanice": "A",
+     "Kladno, autobusové nádraží": "A"
     }
    }
   },
@@ -769,7 +790,17 @@
      ],
      "why": "Kladno :35 at even hours → Třtice → Řevničov → Ročov (79 min, the 14:35); Ročov :27 at even hours back (77 min, the 16:27)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Stochov, Slovanka"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Stochov, Slovanka": {
+     "Kladno, autobusové nádraží": "A",
+     "Ročov": "B"
+    }
+   }
   },
   "620": {
    "core": [
@@ -805,8 +836,8 @@
    ],
    "stands": {
     "Kralupy nad Vltavou, železniční stanice": {
-     "Kladno, autobusové nádraží": "A4",
-     "arrive": "sets down at Kralupy nad Vltavou, železniční stanice B1, then a waiting bay"
+     "Kladno, autobusové nádraží": "2",
+     "arrive": "arrives at Kralupy nad Vltavou, železniční stanice, stand 6"
     }
    }
   },
@@ -876,15 +907,11 @@
    "timed_stops": [
     "Žižice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
-    "Velvary, náměstí": {
-     "Kladno, autobusové nádraží": "A2",
-     "arrive": "sets down at Velvary, náměstí B1, then a waiting bay"
-    },
     "Žižice": {
-     "Velvary, náměstí": "A2",
-     "Kladno, autobusové nádraží": "B1"
+     "Velvary, náměstí": "A",
+     "Kladno, autobusové nádraží": "A"
     }
    }
   },
@@ -924,11 +951,15 @@
    "timed_stops": [
     "Stochov, Slovanka"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
+    "Rakovník, autobusové stanoviště": {
+     "Kladno, autobusové nádraží": "16",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
+    },
     "Stochov, Slovanka": {
-     "Rakovník, autobusové stanoviště": "A1",
-     "Kladno, autobusové nádraží": "B1"
+     "Kladno, autobusové nádraží": "A",
+     "Rakovník, autobusové stanoviště": "B"
     }
    }
   },
@@ -1064,7 +1095,17 @@
      ],
      "why": "Kladno :35 → Řevničov, ObÚ → Řevničov, železniční stanice (69 min); back from the station :18, Řevničov, ObÚ :24 (66 min to Kladno), via Kačice, Drnek, Mšec and Srbeč."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Srbeč"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands": {
+    "Srbeč": {
+     "Kladno, autobusové nádraží": "A",
+     "Řevničov, železniční stanice": "B"
+    }
+   }
   },
   "650": {
    "core": [
@@ -1174,14 +1215,10 @@
    "timed_stops": [
     "Kralupy nad Vltavou, železniční stanice"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Kralupy nad Vltavou, železniční stanice": {
-     "Velvary, náměstí": "A2"
-    },
-    "Velvary, náměstí": {
-     "arrive": "sets down at Velvary, náměstí A2, then a waiting bay",
-     "Kralupy nad Vltavou, Zeměchy": "B1"
+     "Velvary, náměstí": "1"
     }
    }
   },
@@ -1288,11 +1325,11 @@
    "timed_stops": [
     "Unhošť, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Unhošť, náměstí": {
-     "Beroun, Jarov, náves": "A2",
-     "Kladno, autobusové nádraží": "A2"
+     "Beroun, Jarov, náves": "2",
+     "Kladno, autobusové nádraží": "3"
     }
    }
   },
@@ -1453,12 +1490,12 @@
    "timed_stops": [
     "Unhošť, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Unhošť, náměstí": {
-     "Praha, Zličín": "A3",
-     "Kladno, autobusové nádraží": "A3",
-     "arrive": "sets down at Unhošť, náměstí B2, then a waiting bay"
+     "Praha, Zličín": "1",
+     "Kladno, autobusové nádraží": "4",
+     "arrive": "arrives at Unhošť, náměstí, stand 4"
     }
    }
   },
@@ -1530,13 +1567,19 @@
     }
    ],
    "timed_stops": [
+    "Stochov, Slovanka",
     "Unhošť, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Unhošť, náměstí": {
-     "Praha, Motol": "A1",
-     "Stochov, náměstí": "B1"
+     "Praha, Motol": "2",
+     "Stochov, náměstí": "4",
+     "arrive": "arrives at Unhošť, náměstí, stand 4"
+    },
+    "Stochov, Slovanka": {
+     "Praha, Motol": "A",
+     "Stochov, náměstí": "B"
     }
    }
   },
@@ -1660,10 +1703,15 @@
      "why": "Zličín :35 / Unhošť :16, every 60, the shorts via Rudná and Červený Újezd; 35 min out, 36 min back."
     }
    ],
+   "timed_stops": [
+    "Unhošť, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Unhošť, náměstí": {
-     "Praha, Zličín": "A4",
-     "arrive": "sets down at Unhošť, náměstí C1, then a waiting bay"
+     "Praha, Zličín": "1",
+     "Kladno, autobusové nádraží": "3",
+     "arrive": "arrives at Unhošť, náměstí, stand 6"
     }
    }
   },
@@ -1728,7 +1776,13 @@
      ],
      "why": "Nádraží Veleslavín :35 / Unhošť :32, every 60, via the airport, Kněževes, Hostouň and Pavlov; 46 min out, 47 min back."
     }
-   ]
+   ],
+   "stands": {
+    "Unhošť, náměstí": {
+     "Praha, Nádraží Veleslavín": "1",
+     "arrive": "arrives at Unhošť, náměstí, stand 1"
+    }
+   }
   },
   "306": {
    "core": [
@@ -2511,89 +2565,214 @@
  ],
  "stations": [
   {
-   "name": "Kralupy nad Vltavou, železniční stanice",
+   "name": "Beroun, autobusové nádraží",
    "rows": [
     {
-     "direction": "towards Kralupy n.Vlt., obchodní centrum and Kralupy n.Vlt., Zeměchy",
+     "direction": "arrivals",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand 1",
+       "note": "1 bus at once · 10 m south-east",
        "lines": [
-        "466 → Mělník :55",
-        "466 → Kralupy nad Vltavou, obchodní centrum :03"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "856 → Velvary :25"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A3",
-       "lines": [
-        "857 → Zákolany 12:55, 14:55, 16:55, 18:55",
-        "857 → Kralupy nad Vltavou, obchodní centrum 12:55, 14:55, 16:55, 18:55"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A4",
-       "lines": [
-        "620 → Kladno :25"
-       ],
-       "shared": true
+        "637 ends here",
+        "638 ends here",
+        "641 ends here",
+        "861 ends here"
+       ]
       }
      ]
     },
     {
-     "direction": "arrivals from Kralupy n.Vlt.,městský úřad",
+     "direction": "towards Všeradice and Zdice",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand 2",
+       "note": "1 bus at once · 10 m south-west",
        "lines": [
-        "620 sets down here, then waits in a waiting bay",
-        "857 sets down here",
-        "466 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "631 ends here",
+        "631 → Všeradice :00",
+        "641 → Hořovice :02"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Nový Jáchymov and Kublov",
+     "stands": [
+      {
+       "stand": "stand 3",
+       "note": "1 bus at once · 25 m south-west",
+       "lines": [
+        "637 ends here",
+        "637 → Kublov :00",
+        "638 Branov → Branov 13:30, 16:30, 19:30",
+        "638 Skryje → Skryje 12:25, 15:25, 18:25",
+        "638 ends here",
+        "638 → Broumy 14:30, 17:30"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Kladno and Nižbor",
+     "stands": [
+      {
+       "stand": "stand 4",
+       "note": "1 bus at once · in the middle",
+       "lines": [
+        "630 → Kladno",
+        "630 → Unhošť",
+        "631 ends here",
+        "631 → Nižbor :02",
+        "633 → Beroun",
+        "861 → Beroun, autobusové nádraží 12:28, 13:16, 14:04, 14:52, 15:40, 16:28, 17:16, 18:04, 18:52, 19:40"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Beroun and Liteň",
+     "stands": [
+      {
+       "stand": "stand 5",
+       "note": "2 buses at once · 15 m west",
+       "lines": [
+        "630 → Beroun",
+        "631 ends here",
+        "638 Liteň → Liteň 13:01, 15:01, 17:01, 19:01"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Liteň and Tetín",
+     "stands": [
+      {
+       "stand": "stand 6",
+       "note": "1 bus at once · 30 m west",
+       "lines": [
+        "633 → Liteň",
+        "633 → Tetín",
+        "637 ends here",
+        "637 Řevnice → Řevnice 12:05, 14:05, 16:05, 18:05"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 2,
    "note": "",
-   "pid": "Kralupy n.Vlt.,žel.st."
+   "pid": "Beroun,autobusové nádraží",
+   "real": true
+  },
+  {
+   "name": "Kralupy nad Vltavou, železniční stanice",
+   "rows": [
+    {
+     "direction": "towards Kralupy n.Vlt. and Velvary",
+     "stands": [
+      {
+       "stand": "stand 1",
+       "note": "1 bus at once · 25 m east",
+       "lines": [
+        "466 ends here",
+        "466 → Kralupy nad Vltavou, obchodní centrum :03",
+        "856 → Velvary :25",
+        "857 ends here",
+        "857 → Kralupy nad Vltavou, obchodní centrum 12:55, 14:55, 16:55, 18:55"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Kralupy n.Vlt. and Kladno",
+     "stands": [
+      {
+       "stand": "stand 2",
+       "note": "1 bus at once · in the middle",
+       "lines": [
+        "620 → Kladno :25",
+        "646 ends here",
+        "856 → Velvary :25",
+        "857 → Kralupy nad Vltavou, obchodní centrum 12:55, 14:55, 16:55, 18:55",
+        "857 → Zákolany 12:55, 14:55, 16:55, 18:55"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Mělník",
+     "stands": [
+      {
+       "stand": "stand 3",
+       "note": "2 buses at once · 30 m north-east",
+       "lines": [
+        "370 → Praha 12:16, 14:16, 16:16, 18:16, 12:56, 14:56, 16:56, 18:56, 13:26, 15:26, 17:26, 19:26, 13:56, 15:56, 17:56, 19:56",
+        "372 → Praha 12:55, 14:55, 16:55, 18:55",
+        "466 → Mělník :55",
+        "470 → Mělník",
+        "470 → Obříství",
+        "473 → Neratovice 12:55, 14:55, 16:55, 18:55",
+        "646 → Mělník :40",
+        "663 Úžice → Úžice 17:26",
+        "663 → Odolena Voda"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha",
+     "stands": [
+      {
+       "stand": "stand 5",
+       "note": "1 bus at once · 25 m north",
+       "lines": [
+        "316 Kralupy → Praha :28",
+        "316 ends here"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "arrivals",
+     "stands": [
+      {
+       "stand": "stand 6",
+       "note": "1 bus at once · 35 m south-west",
+       "lines": [
+        "370 ends here",
+        "372 ends here",
+        "470 ends here",
+        "473 ends here",
+        "620 ends here",
+        "663 ends here"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "pid": "Kralupy n.Vlt.,žel.st.",
+   "real": true
   },
   {
    "name": "Nová Ves, u dálnice",
    "rows": [
     {
-     "direction": "towards Kralupy n.Vlt. and Litoměřice",
+     "direction": "towards Kralupy n.Vlt. and Roudnice n.L.",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "4 buses at once · 10 m north-west",
        "lines": [
+        "413 → Litoměřice :02",
+        "466 ends here",
+        "466 → Kralupy n.Vlt.",
+        "466 → Mělník",
+        "466 → Spomyšl",
         "617 → Kladno :02",
-        "617 → Roudnice nad Labem :02"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
+        "617 → Roudnice nad Labem :02",
         "646 → Kralupy nad Vltavou :02"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A3",
-       "lines": [
-        "413 → Litoměřice :02"
-       ],
-       "waiting": true
+       ]
       }
      ]
     },
@@ -2601,156 +2780,376 @@
      "direction": "towards Mělník and Praha",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand B",
+       "note": "2 buses at once · 10 m south-east",
        "lines": [
+        "413 → Praha :02",
+        "466 → Kralupy n.Vlt.",
+        "466 → Mělník",
+        "466 → Spomyšl",
         "646 → Mělník :02"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "413 → Praha :02"
-       ],
-       "waiting": true
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 0,
    "note": "",
-   "pid": "Nová Ves,u dálnice"
+   "pid": "Nová Ves,u dálnice",
+   "real": true
+  },
+  {
+   "name": "Rakovník, autobusové stanoviště",
+   "rows": [
+    {
+     "direction": "towards Podbořany and Kryry",
+     "stands": [
+      {
+       "stand": "stand 1",
+       "note": "1 bus at once · 35 m west",
+       "lines": [
+        "560 → Kryry 13:00, 15:00, 17:00, 19:00",
+        "760 → Podbořany :30"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Mutějovice and Vinařice",
+     "stands": [
+      {
+       "stand": "stand 4",
+       "note": "1 bus at once · 35 m south-east",
+       "lines": [
+        "584 → Mutějovice 13:15, 15:15, 17:15, 19:15",
+        "584 → Vinařice"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Mutějovice",
+     "stands": [
+      {
+       "stand": "stand 5",
+       "note": "1 bus at once · 50 m south-east",
+       "lines": [
+        "563 → Mutějovice 14:30, 17:30"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Rakovník and Nezabudice",
+     "stands": [
+      {
+       "stand": "stand 8",
+       "note": "1 bus at once · 40 m south-east",
+       "lines": [
+        "578 → Rakovník, autobusové stanoviště 14:45, 18:45"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Skryje and Slabce",
+     "stands": [
+      {
+       "stand": "stand 9",
+       "note": "1 bus at once · 25 m south-east",
+       "lines": [
+        "576 → Skryje 14:40, 18:40"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Krakovec and Zvíkovec",
+     "stands": [
+      {
+       "stand": "stand 10",
+       "note": "1 bus at once · 10 m south",
+       "lines": [
+        "572 → Krakovec 13:00, 15:00, 17:00, 19:00",
+        "572 → Zvíkovec"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Slabce and Pavlíkov",
+     "stands": [
+      {
+       "stand": "stand 11",
+       "note": "1 bus at once · 20 m west",
+       "lines": [
+        "575 → Zvíkovec 12:11, 14:35, 16:59, 19:23"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Kralovice and Rakovník",
+     "stands": [
+      {
+       "stand": "stand 12",
+       "note": "2 buses at once · 35 m west",
+       "lines": [
+        "404 → Kralovice :30",
+        "570 → Kralovice",
+        "571 → Břežany",
+        "571 → Chříč 14:50"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Slaný and Louny",
+     "stands": [
+      {
+       "stand": "stand 15",
+       "note": "1 bus at once · 30 m north-east",
+       "lines": [
+        "580 → Slaný :38",
+        "711 → Louny"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Kladno",
+     "stands": [
+      {
+       "stand": "stand 16",
+       "note": "1 bus at once · 20 m north",
+       "lines": [
+        "625 → Kladno :40"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Rakovník and Senomaty",
+     "stands": [
+      {
+       "stand": "stand 17",
+       "note": "2 buses at once · 25 m north-west",
+       "lines": [
+        "561 ends here",
+        "561 → Kolešovice 14:30, 18:30",
+        "562 Lubná → Lubná 15:30, 19:30",
+        "562 → Olešná"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Stochov",
+     "stands": [
+      {
+       "stand": "stand 18",
+       "note": "1 bus at once · 35 m north-west",
+       "lines": [
+        "304 → Praha 12:00, 14:00, 16:00, 18:00, 12:40, 14:40, 16:40, 18:40, 13:30, 15:30, 17:30, 19:30",
+        "560 ends here",
+        "577 → Stochov 12:35, 16:35"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha",
+     "stands": [
+      {
+       "stand": "stand 19",
+       "note": "1 bus at once · 30 m north",
+       "lines": [
+        "404 → Praha :30",
+        "575 ends here"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Lišany and Nové Strašecí",
+     "stands": [
+      {
+       "stand": "stand 20",
+       "note": "1 bus at once · 35 m north-east",
+       "lines": [
+        "581 Nové Strašecí → Nové Strašecí 12:30, 16:30",
+        "581 → Lišany 13:30, 15:30, 17:30, 19:30"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Senomaty and Lubná",
+     "stands": [
+      {
+       "stand": "stand 24",
+       "note": "2 buses at once · 75 m east",
+       "lines": [
+        "581 Senomaty → Senomaty 13:10, 17:10",
+        "711 → Rakovník"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "arrivals",
+     "stands": [
+      {
+       "stand": "stand 30",
+       "note": "3 buses at once · 85 m west",
+       "lines": [
+        "304 ends here",
+        "404 ends here",
+        "560 ends here",
+        "561 ends here",
+        "562 ends here",
+        "563 ends here",
+        "570 ends here",
+        "571 ends here",
+        "572 ends here",
+        "575 ends here",
+        "576 ends here",
+        "577 ends here",
+        "578 ends here",
+        "580 ends here",
+        "581 ends here",
+        "584 ends here",
+        "625 ends here",
+        "711 ends here",
+        "760 ends here"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "pid": "Rakovník,aut.st.",
+   "real": true
   },
   {
    "name": "Srbeč",
    "rows": [
     {
-     "direction": "towards Milý and Řevničov",
+     "direction": "towards Slaný and Kladno",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "2 buses at once · 10 m south",
        "lines": [
-        "588 → Milý :16"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "628 → Řevničov"
-       ],
-       "shared": true
+        "588 → Slaný :40",
+        "628 → Kladno :39"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Slaný and Kladno",
+     "direction": "towards Milý and Řevničov",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand B",
+       "note": "2 buses at once · 10 m north",
        "lines": [
-        "588 → Slaný :40"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "628 → Kladno"
-       ],
-       "shared": true
+        "588 → Milý :16",
+        "628 → Řevničov :24"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 0,
    "note": "",
-   "pid": "Srbeč"
+   "pid": "Srbeč",
+   "real": true
   },
   {
    "name": "Stochov, Slovanka",
    "rows": [
     {
-     "direction": "towards Stochov, nám. and Třtice",
+     "direction": "towards Kladno and Praha",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "3 buses at once · 10 m south",
        "lines": [
-        "600 → Louny",
-        "600 → Vinařice",
-        "365 → Stochov, nám.",
-        "619 → Třtice",
-        "625 → Rakovník :41",
-        "619 → Ročov"
-       ],
-       "shared": true
+        "365 → Praha :27",
+        "417 → Praha",
+        "600 → Kladno 13:37, 15:37, 17:37, 19:37",
+        "618 → Kladno",
+        "619 → Kladno 13:20, 15:20, 17:20, 19:20",
+        "625 → Kladno :26"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Kladno and Praha",
+     "direction": "towards Stochov and Kačice",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand B",
+       "note": "2 buses at once · 10 m north",
        "lines": [
-        "625 → Kladno :26"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "619 → Kladno",
-        "600 → Kladno",
-        "365 → Praha"
-       ],
-       "shared": true
+        "365 → Stochov, náměstí :27",
+        "417 → Mšec",
+        "417 → Nové Strašecí",
+        "600 → Louny 13:21, 15:21, 17:21, 19:21",
+        "618 → Kačice",
+        "618 → Stochov",
+        "619 → Ročov 13:02, 15:02, 17:02, 19:02",
+        "625 → Rakovník :41"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 0,
    "note": "",
-   "pid": "Stochov,Slovanka"
+   "pid": "Stochov,Slovanka",
+   "real": true
   },
   {
    "name": "Unhošť, náměstí",
    "rows": [
     {
-     "direction": "towards Praha and Beroun",
+     "direction": "towards Praha",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand 1",
+       "note": "1 bus at once · 15 m west",
+       "lines": [
+        "307 → Praha :46",
+        "386 → Praha :50",
+        "429 ends here",
+        "429 → Praha :32"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Beroun and Praha",
+     "stands": [
+      {
+       "stand": "stand 2",
+       "note": "1 bus at once · in the middle",
        "lines": [
         "365 → Praha :57",
-        "365 ends and starts here → Praha :57"
-       ],
-       "waiting": true
-      },
+        "630 → Beroun :47"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Kladno",
+     "stands": [
       {
-       "stand": "A2",
+       "stand": "stand 3",
+       "note": "1 bus at once · 10 m south-west",
        "lines": [
-        "630 → Beroun :47",
-        "630 sets down here",
+        "307 → Kladno :40",
+        "630 ends here",
         "630 → Kladno :45"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A3",
-       "lines": [
-        "386 → Praha :50",
-        "386 → Kladno :42"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A4",
-       "lines": [
-        "307 Unhošť → Praha :16",
-        "307 Unhošť ends and starts here → Praha :16"
-       ],
-       "shared": true
+       ]
       }
      ]
     },
@@ -2758,141 +3157,58 @@
      "direction": "towards Stochov and Kladno",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand 4",
+       "note": "2 buses at once · 15 m south-west",
        "lines": [
-        "365 → Stochov :01"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "386 → Kladno :42",
-        "386 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
+        "365 ends here",
+        "365 → Stochov :01",
+        "386 ends here",
+        "386 → Kladno :42"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Kladno",
+     "direction": "arrivals",
      "stands": [
       {
-       "stand": "C1",
+       "stand": "stand 6",
+       "note": "1 bus at once · 40 m east",
        "lines": [
-        "307 → Kladno",
-        "307 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "307 ends here"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 2,
-   "note": "First cut: a bus station where many lines start, lay it out by platform if you prefer.",
-   "pid": "Unhošť,nám."
-  },
-  {
-   "name": "Velvary, náměstí",
-   "rows": [
-    {
-     "direction": "towards Kladno",
-     "stands": [
-      {
-       "stand": "A1",
-       "lines": [
-        "617 → Kladno :24"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "623 → Kladno 13:10, 15:10, 17:10, 19:10",
-        "856 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Roudnice n.L. and Kralupy n.Vlt.",
-     "stands": [
-      {
-       "stand": "B1",
-       "lines": [
-        "617 → Roudnice nad Labem :40",
-        "856 → Kralupy nad Vltavou :43",
-        "623 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
-      }
-     ]
-    }
-   ],
-   "waiting_bays": 2,
    "note": "",
-   "pid": "Velvary,nám."
+   "pid": "Unhošť,nám.",
+   "real": true
   },
   {
    "name": "Žižice",
    "rows": [
     {
-     "direction": "towards Slaný and Velvary",
+     "direction": "towards Velvary and Slaný",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "4 buses at once · in the middle",
        "lines": [
-        "593 → Slaný 12:19, 14:19, 16:19, 18:19"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
+        "593 → Slaný 12:19, 14:19, 16:19, 18:19",
+        "593 → Velvary 13:24, 15:24, 17:24, 19:24",
+        "594 Zlonice → Slaný 12:13, 14:13, 16:13, 18:13",
+        "594 → Jarpice 12:23, 14:23, 16:23, 18:23",
+        "623 → Kladno 13:24, 15:24, 17:24, 19:24",
         "623 → Velvary 13:24, 15:24, 17:24, 19:24"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A3",
-       "lines": [
-        "594 → Slaný"
-       ],
-       "shared": true
-      }
-     ]
-    },
-    {
-     "direction": "towards Velvary and Kladno",
-     "stands": [
-      {
-       "stand": "B1",
-       "lines": [
-        "623 → Kladno 13:24, 15:24, 17:24, 19:24"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "593 → Velvary 13:24, 15:24, 17:24, 19:24"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B3",
-       "lines": [
-        "594 → Jarpice"
-       ],
-       "shared": true
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 0,
    "note": "",
-   "pid": "Žižice"
+   "pid": "Žižice",
+   "real": true
   }
  ]
 }

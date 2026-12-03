@@ -39,8 +39,8 @@
    ],
    "stands": {
     "Rakovník, autobusové stanoviště": {
-     "arrive": "sets down at Rakovník, autobusové stanoviště A3, then a waiting bay",
-     "Praha, Kukulova": "B3"
+     "Praha, Kukulova": "18",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
     }
    }
   },
@@ -81,11 +81,11 @@
    "timed_stops": [
     "Hořovičky"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Hořovičky": {
-     "Praha, Zličín": "A2",
-     "Karlovy Vary, terminál": "B2"
+     "Praha, Zličín": "1",
+     "Karlovy Vary, terminál": "2"
     }
    }
   },
@@ -127,11 +127,11 @@
    "timed_stops": [
     "Rakovník, autobusové stanoviště"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Rakovník, autobusové stanoviště": {
-     "Kralovice": "A2",
-     "Praha, Zličín": "B2"
+     "Kralovice": "12",
+     "Praha, Zličín": "19"
     }
    }
   },
@@ -311,8 +311,8 @@
    ],
    "stands": {
     "Rakovník, autobusové stanoviště": {
-     "Kryry, Strojetice, křižovatka": "A3",
-     "arrive": "sets down at Rakovník, autobusové stanoviště B3, then a waiting bay"
+     "Kryry, Strojetice, křižovatka": "1",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
     }
    }
   },
@@ -346,7 +346,13 @@
      ],
      "why": "Rakovník 16:35 → Stochov, Slovanka II via Nový Dům, Ruda, osada Brejl and Lány (32 min; the real trip goes on to Stochov, náměstí); Stochov, Slovanka II 14:46 back (33 min)."
     }
-   ]
+   ],
+   "stands": {
+    "Rakovník, autobusové stanoviště": {
+     "Stochov, Slovanka II": "18",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
+    }
+   }
   },
   "760": {
    "core": [
@@ -387,11 +393,15 @@
    "timed_stops": [
     "Hořovičky"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
+    "Rakovník, autobusové stanoviště": {
+     "Podbořany, autobusové nádraží": "1",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
+    },
     "Hořovičky": {
-     "Rakovník, autobusové stanoviště": "A1",
-     "Podbořany, autobusové nádraží": "B1"
+     "Rakovník, autobusové stanoviště": "1",
+     "Podbořany, autobusové nádraží": "2"
     }
    }
   },
@@ -437,11 +447,11 @@
    "timed_stops": [
     "Rakovník, autobusové stanoviště"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Rakovník, autobusové stanoviště": {
-     "Kolešovice": "A1",
-     "arrive": "sets down at Rakovník, autobusové stanoviště B1, then a waiting bay"
+     "Kolešovice": "17",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
     }
    }
   },
@@ -499,7 +509,13 @@
      ],
      "why": "Autobusové stanoviště 15:30 → garáže, Průhon → Lubná, závod direct (21 min); Lubná, závod 15:54 → autobusové stanoviště, the same bus after a 3-min turn (the real trip runs on to Olešná)."
     }
-   ]
+   ],
+   "stands": {
+    "Rakovník, autobusové stanoviště": {
+     "Lubná, závod": "17",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
+    }
+   }
   },
   "563": {
    "core": [
@@ -539,8 +555,8 @@
    ],
    "stands": {
     "Rakovník, autobusové stanoviště": {
-     "Mutějovice": "A3",
-     "arrive": "sets down at Rakovník, autobusové stanoviště B3, then a waiting bay"
+     "Mutějovice": "5",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
     }
    }
   },
@@ -573,7 +589,13 @@
      ],
      "why": "Rakovník 14:50 → Chříč via Lubná, Příčina, Petrovice, Zavidov, Všesulov and Šípy (37 min); Chříč 15:30 back after the real 3-min turn (40 min)."
     }
-   ]
+   ],
+   "stands": {
+    "Rakovník, autobusové stanoviště": {
+     "Chříč": "12",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
+    }
+   }
   },
   "572": {
    "core": [
@@ -640,8 +662,8 @@
    ],
    "stands": {
     "Rakovník, autobusové stanoviště": {
-     "Krakovec": "A3",
-     "arrive": "sets down at Rakovník, autobusové stanoviště B3, then a waiting bay"
+     "Krakovec": "10",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
     }
    }
   },
@@ -705,8 +727,8 @@
    ],
    "stands": {
     "Hořovičky": {
-     "Čistá": "A3",
-     "arrive": "sets down at Hořovičky A3, then a waiting bay"
+     "arrive": "arrives at Hořovičky, stand 2",
+     "Čistá": "2"
     }
    }
   },
@@ -781,8 +803,8 @@
    ],
    "stands": {
     "Rakovník, autobusové stanoviště": {
-     "Zvíkovec": "A3",
-     "arrive": "sets down at Rakovník, autobusové stanoviště B3, then a waiting bay"
+     "Zvíkovec": "11",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
     }
    }
   },
@@ -818,8 +840,8 @@
    ],
    "stands": {
     "Rakovník, autobusové stanoviště": {
-     "Skryje": "A3",
-     "arrive": "sets down at Rakovník, autobusové stanoviště B3, then a waiting bay"
+     "Skryje": "9",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
     }
    }
   },
@@ -848,7 +870,12 @@
      ],
      "why": "Rakovník 14:45 round via Pavlíkov, Všetaty, Nezabudice, Křivoklát, Městečko and Nový Dům back to Rakovník (77 min)."
     }
-   ]
+   ],
+   "stands": {
+    "Rakovník, autobusové stanoviště": {
+     "Rakovník, autobusové stanoviště": "8"
+    }
+   }
   },
   "579": {
    "core": [
@@ -988,7 +1015,15 @@
      ],
      "why": "Rakovník 17:10 → Lubná, Hostokryje, Brant → Senomaty on 581 (21 min); Senomaty 17:33 → Zákonův mlýn, nemocnice → Rakovník on 561's trip (12 min)."
     }
-   ]
+   ],
+   "stands": {
+    "Rakovník, autobusové stanoviště": {
+     "Lišany, u rybníka": "20",
+     "Nové Strašecí, Pecínov": "20",
+     "Senomaty": "24",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
+    }
+   }
   },
   "584": {
    "core": [
@@ -1048,8 +1083,8 @@
    ],
    "stands": {
     "Rakovník, autobusové stanoviště": {
-     "Mutějovice, Lhota p.Džbánem": "A3",
-     "arrive": "sets down at Rakovník, autobusové stanoviště B3, then a waiting bay"
+     "Mutějovice, Lhota p.Džbánem": "4",
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30"
     }
    }
   },
@@ -1151,147 +1186,314 @@
      "direction": "towards Rakovník and Praha",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand 1",
+       "note": "2 buses at once · 10 m south",
        "lines": [
+        "305 → Praha :44",
+        "560 ends here",
+        "560 → Rakovník",
         "760 → Rakovník :57"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "305 → Praha :44"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A3",
-       "lines": [
-        "573 ends and starts here → Čistá 13:08, 15:08, 17:08, 19:08",
-        "573 → Čistá 13:08, 15:08, 17:08, 19:08",
-        "573 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+       ]
       }
      ]
     },
     {
-     "direction": "towards Podbořany and Karlovy Vary",
+     "direction": "towards Karlovy Vary and Podbořany",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand 2",
+       "note": "2 buses at once · 10 m north",
        "lines": [
+        "305 → Karlovy Vary :08",
+        "560 → Kryry",
+        "573 ends here",
+        "573 → Čistá 13:08, 15:08, 17:08, 19:08",
         "760 → Podbořany :08"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "305 → Karlovy Vary :08"
-       ],
-       "waiting": true
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 1,
    "note": "",
-   "pid": "Hořovičky"
+   "pid": "Hořovičky",
+   "real": true
   },
   {
    "name": "Rakovník, autobusové stanoviště",
    "rows": [
     {
-     "direction": "towards Mutějovice and Kralovice",
+     "direction": "towards Podbořany and Kryry",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand 1",
+       "note": "1 bus at once · 35 m west",
        "lines": [
-        "561 → Kolešovice 14:30, 18:30",
-        "561 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
+        "560 → Kryry 13:00, 15:00, 17:00, 19:00",
+        "760 → Podbořany :30"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Mutějovice and Vinařice",
+     "stands": [
       {
-       "stand": "A2",
-       "lines": [
-        "404 → Kralovice :30",
-        "404 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A3",
+       "stand": "stand 4",
+       "note": "1 bus at once · 35 m south-east",
        "lines": [
         "584 → Mutějovice 13:15, 15:15, 17:15, 19:15",
-        "560 → Kryry 13:00, 15:00, 17:00, 19:00",
-        "572 → Krakovec 13:00, 15:00, 17:00, 19:00",
-        "560 ends and starts here → Kryry 13:00, 15:00, 17:00, 19:00",
-        "570 sets down here, then waits in a waiting bay",
-        "572 → Zvíkovec",
-        "584 → Vinařice",
-        "575 → Zvíkovec 12:11, 14:35, 16:59, 19:23",
-        "576 → Skryje 14:40, 18:40",
-        "563 → Mutějovice 14:30, 17:30",
-        "575 ends and starts here → Zvíkovec 12:11, 14:35, 16:59, 19:23",
-        "304 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "584 → Vinařice"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Praha and Rakovník, Šamotka",
+     "direction": "towards Mutějovice",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand 5",
+       "note": "1 bus at once · 50 m south-east",
        "lines": [
+        "563 → Mutějovice 14:30, 17:30"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Rakovník and Nezabudice",
+     "stands": [
+      {
+       "stand": "stand 8",
+       "note": "1 bus at once · 40 m south-east",
+       "lines": [
+        "578 → Rakovník, autobusové stanoviště 14:45, 18:45"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Skryje and Slabce",
+     "stands": [
+      {
+       "stand": "stand 9",
+       "note": "1 bus at once · 25 m south-east",
+       "lines": [
+        "576 → Skryje 14:40, 18:40"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Krakovec and Zvíkovec",
+     "stands": [
+      {
+       "stand": "stand 10",
+       "note": "1 bus at once · 10 m south",
+       "lines": [
+        "572 → Krakovec 13:00, 15:00, 17:00, 19:00",
+        "572 → Zvíkovec"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Slabce and Pavlíkov",
+     "stands": [
+      {
+       "stand": "stand 11",
+       "note": "1 bus at once · 20 m west",
+       "lines": [
+        "575 → Zvíkovec 12:11, 14:35, 16:59, 19:23"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Kralovice and Rakovník",
+     "stands": [
+      {
+       "stand": "stand 12",
+       "note": "2 buses at once · 35 m west",
+       "lines": [
+        "404 → Kralovice :30",
+        "570 → Kralovice",
+        "571 → Břežany",
+        "571 → Chříč 14:50"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Slaný and Louny",
+     "stands": [
+      {
+       "stand": "stand 15",
+       "note": "1 bus at once · 30 m north-east",
+       "lines": [
+        "580 → Slaný :38",
+        "711 → Louny"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Kladno",
+     "stands": [
+      {
+       "stand": "stand 16",
+       "note": "1 bus at once · 20 m north",
+       "lines": [
+        "625 → Kladno :40"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Rakovník and Senomaty",
+     "stands": [
+      {
+       "stand": "stand 17",
+       "note": "2 buses at once · 25 m north-west",
+       "lines": [
+        "561 ends here",
         "561 → Kolešovice 14:30, 18:30",
-        "561 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
+        "562 Lubná → Lubná 15:30, 19:30",
+        "562 → Olešná"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Praha and Stochov",
+     "stands": [
       {
-       "stand": "B2",
-       "lines": [
-        "404 → Praha :30",
-        "404 sets down here"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B3",
+       "stand": "stand 18",
+       "note": "1 bus at once · 35 m north-west",
        "lines": [
         "304 → Praha 12:00, 14:00, 16:00, 18:00, 12:40, 14:40, 16:40, 18:40, 13:30, 15:30, 17:30, 19:30",
-        "560 sets down here, then waits in a waiting bay",
-        "576 sets down here, then waits in a waiting bay",
-        "575 sets down here, then waits in a waiting bay",
-        "304 ends and starts here → Praha 12:00, 14:00, 16:00, 18:00, 12:40, 14:40, 16:40, 18:40, 13:30, 15:30, 17:30, 19:30",
-        "584 sets down here, then waits in a waiting bay",
-        "572 sets down here, then waits in a waiting bay",
-        "563 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "560 ends here",
+        "577 → Stochov 12:35, 16:35"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Kralovice",
+     "direction": "towards Praha",
      "stands": [
       {
-       "stand": "C1",
+       "stand": "stand 19",
+       "note": "1 bus at once · 30 m north",
        "lines": [
-        "570 → Kralovice"
-       ],
-       "shared": true
+        "404 → Praha :30",
+        "575 ends here"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Lišany and Nové Strašecí",
+     "stands": [
+      {
+       "stand": "stand 20",
+       "note": "1 bus at once · 35 m north-east",
+       "lines": [
+        "581 Nové Strašecí → Nové Strašecí 12:30, 16:30",
+        "581 → Lišany 13:30, 15:30, 17:30, 19:30"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Senomaty and Lubná",
+     "stands": [
+      {
+       "stand": "stand 24",
+       "note": "2 buses at once · 75 m east",
+       "lines": [
+        "581 Senomaty → Senomaty 13:10, 17:10",
+        "711 → Rakovník"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "arrivals",
+     "stands": [
+      {
+       "stand": "stand 30",
+       "note": "3 buses at once · 85 m west",
+       "lines": [
+        "304 ends here",
+        "404 ends here",
+        "560 ends here",
+        "561 ends here",
+        "562 ends here",
+        "563 ends here",
+        "570 ends here",
+        "571 ends here",
+        "572 ends here",
+        "575 ends here",
+        "576 ends here",
+        "577 ends here",
+        "578 ends here",
+        "580 ends here",
+        "581 ends here",
+        "584 ends here",
+        "625 ends here",
+        "711 ends here",
+        "760 ends here"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 6,
-   "note": "First cut: a bus station where many lines start, lay it out by platform if you prefer.",
-   "pid": "Rakovník,aut.st."
+   "note": "",
+   "pid": "Rakovník,aut.st.",
+   "real": true
+  },
+  {
+   "name": "Stochov, Slovanka",
+   "rows": [
+    {
+     "direction": "towards Kladno and Praha",
+     "stands": [
+      {
+       "stand": "stand A",
+       "note": "3 buses at once · 10 m south",
+       "lines": [
+        "365 → Praha :27",
+        "417 → Praha",
+        "600 → Kladno 13:37, 15:37, 17:37, 19:37",
+        "618 → Kladno",
+        "619 → Kladno 13:20, 15:20, 17:20, 19:20",
+        "625 → Kladno :26"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Stochov and Kačice",
+     "stands": [
+      {
+       "stand": "stand B",
+       "note": "2 buses at once · 10 m north",
+       "lines": [
+        "365 → Stochov, náměstí :27",
+        "417 → Mšec",
+        "417 → Nové Strašecí",
+        "600 → Louny 13:21, 15:21, 17:21, 19:21",
+        "618 → Kačice",
+        "618 → Stochov",
+        "619 → Ročov 13:02, 15:02, 17:02, 19:02",
+        "625 → Rakovník :41"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "pid": "Stochov,Slovanka",
+   "real": true
   }
  ]
 }

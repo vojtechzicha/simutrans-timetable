@@ -152,3 +152,8 @@ The vehicles can remain from 2026 roster where possible, we'll do a sanity check
   village session's `stands_answer_waiting.json` (42 stops, its direction rows) and writes per direction one stand per waiting line
   and one shared stand, into each sheet's `stations` and every line's `stands` (Stand column). 401 (built) at Loket and Křelovice
   and 333 (Prague bus sheet, state 2026-12-13 `ingame`) are on the change lists.
+- **Hubs** (owner, 4 Dec 2026, supersedes the two items above): `hubs.json` (35 stops: a bus waits on the timetable and another
+  guaranteed line meets it in 3+ afternoon hours), `08b_hub_timed.py` (every bus line of a hub's guaranteed connections timed at
+  its real minute; lines that end or start there are timed by their terminal row), `08c_real_stands.py` (PID's own stands:
+  lines, buses at once, position; the Stand column). Run order after a design change: run_oblast (all, --final), 08b, run_oblast
+  again, prune rows the cards do not show, 08c, 00_config, 06_render. 333 is timed on the Prague bus sheet (state `ingame`).

@@ -189,11 +189,11 @@
    "timed_stops": [
     "Týnec nad Labem, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Týnec nad Labem, náměstí": {
-     "Kolín, nádraží": "A1",
-     "Labské Chrčice": "B1"
+     "Labské Chrčice": "A",
+     "Kolín, nádraží": "B"
     }
    }
   },
@@ -340,11 +340,11 @@
    "timed_stops": [
     "Kostelec nad Černými lesy, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Kostelec nad Černými lesy, náměstí": {
-     "Český Brod, železniční stanice": "A1",
-     "Stříbrná Skalice, náměstí": "B1"
+     "Český Brod, železniční stanice": "A",
+     "Stříbrná Skalice, náměstí": "B"
     }
    }
   },
@@ -397,7 +397,14 @@
      ],
      "why": "Kostelec nad Černými lesy 15:20 → u křížku → Trativody → na Skalce → Kozojedy, rozcestí → Štíhlice → Doubravčice 15:37, 17 min (the real 15:20; 13:45 is off); back to Kostelec untimed (19 min, the 7:15 morning trip's path): on the 2 Nov live map the bus (1595) came from 652 and went back to it. Every 480, 1 bus: the only service of Štíhlice."
     }
-   ]
+   ],
+   "stands": {
+    "Kostelec nad Černými lesy, náměstí": {
+     "arrive": "arrives at Kostelec nad Černými lesy, náměstí, stand A",
+     "Český Brod, železniční stanice": "B",
+     "Doubravčice": "B"
+    }
+   }
   },
   "661": {
    "core": [
@@ -468,11 +475,11 @@
    "timed_stops": [
     "Mochov"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Mochov": {
-     "Kouřim": "A1",
-     "Čelákovice, Toušeňská": "B1"
+     "Čelákovice, Toušeňská": "B",
+     "Kouřim": "C"
     }
    }
   },
@@ -714,11 +721,11 @@
    "timed_stops": [
     "Zásmuky, náměstí"
    ],
-   "timed_stops_why": "Owner, 3 Dec 2026: a timing point only where the bus waits for a guaranteed connection (arrival before departure on most trips).",
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Zásmuky, náměstí": {
-     "Žiželice, náměstí": "A1",
-     "Uhlířské Janovice, náměstí": "B1"
+     "Žiželice, náměstí": "A",
+     "Uhlířské Janovice, náměstí": "C"
     }
    }
   },
@@ -1395,67 +1402,56 @@
      "direction": "towards Český Brod and Čáslav",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "3 buses at once · 10 m south-west",
        "lines": [
-        "659 → Český Brod :20"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "381 → Čáslav",
-        "387 → Uhlířské Janovice",
+        "381 → Čáslav :45",
+        "387 → Uhlířské Janovice 12:55, 14:55, 16:55, 18:55, 13:55, 15:55, 17:55, 19:55",
+        "492 ends here",
+        "652 ends here",
         "652 → Oleška 13:20, 15:20, 17:20, 19:20",
-        "381 → Zásmuky"
-       ],
-       "shared": true
+        "659 → Český Brod :20",
+        "660 ends here"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Praha and Stříbrná Skalice",
+     "direction": "towards Praha and Černé Voděrady",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand B",
+       "note": "2 buses at once · 10 m north-east",
        "lines": [
-        "381 → Praha",
+        "381 → Praha :15",
+        "387 → Praha 12:30, 14:30, 16:30, 18:30, 13:45, 15:45, 17:45, 19:45",
+        "492 → Černé Voděrady :54",
+        "659 ends here",
         "659 → Stříbrná Skalice :25",
-        "387 → Praha",
-        "652 sets down here, then waits in a waiting bay",
-        "659 sets down here"
-       ],
-       "shared": true
+        "660 Doubravčice → Doubravčice 15:20",
+        "660 → Český Brod :57"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 1,
    "note": "",
-   "pid": "Kostelec n.Č.l.,nám."
+   "pid": "Kostelec n.Č.l.,nám.",
+   "real": true
   },
   {
    "name": "Mochov",
    "rows": [
     {
-     "direction": "towards Poděbrady and Kouřim",
+     "direction": "towards Poděbrady and Sadská",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "1 bus at once · 10 m north-east",
        "lines": [
-        "662 → Kounice",
-        "662 → Kouřim :14"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "398 → Poděbrady",
-        "398 → Sadská",
-        "354 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+        "354 ends here",
+        "398 → Poděbrady :13"
+       ]
       }
      ]
     },
@@ -1463,74 +1459,72 @@
      "direction": "towards Praha and Čelákovice",
      "stands": [
       {
-       "stand": "B1",
-       "lines": [
-        "662 → Čelákovice :14",
-        "662 sets down here, then waits in a waiting bay"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
+       "stand": "stand B",
+       "note": "3 buses at once · 15 m north",
        "lines": [
         "354 → Praha :31",
-        "398 → Praha",
-        "354 ends and starts here → Praha :31"
-       ],
-       "shared": true
+        "398 → Praha :13",
+        "662 ends here",
+        "662 → Čelákovice :14"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Kounice and Kouřim",
+     "stands": [
+      {
+       "stand": "stand C",
+       "note": "2 buses at once · 25 m south",
+       "lines": [
+        "354 ends here",
+        "662 → Kounice",
+        "662 → Kouřim :14",
+        "677 → Úvaly"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 2,
    "note": "",
-   "pid": "Mochov"
+   "pid": "Mochov",
+   "real": true
   },
   {
    "name": "Týnec nad Labem, náměstí",
    "rows": [
     {
-     "direction": "towards Kutná Hora and Kolín",
+     "direction": "towards Labské Chrčice and Hlavečník",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "2 buses at once · 10 m east",
        "lines": [
-        "534 → Kolín 13:25, 15:25, 17:25, 19:25"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "533 → Kutná Hora"
-       ],
-       "shared": true
+        "533 → Chlumec nad Cidlinou 13:36, 15:36, 17:36, 19:36",
+        "534 → Labské Chrčice 13:37, 15:37, 17:37, 19:37",
+        "535 → Hlavečník"
+       ]
       }
      ]
     },
     {
-     "direction": "towards Chlumec n.Cidl. and Labské Chrčice",
+     "direction": "towards Kolín and Kutná Hora",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand B",
+       "note": "2 buses at once · 10 m west",
        "lines": [
-        "534 → Labské Chrčice 13:37, 15:37, 17:37, 19:37"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "B2",
-       "lines": [
-        "533 → Chlumec n.Cidl."
-       ],
-       "shared": true
+        "533 → Kutná Hora 13:24, 15:24, 17:24, 19:24",
+        "534 → Kolín 13:25, 15:25, 17:25, 19:25",
+        "535 → Kolín"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 0,
    "note": "",
-   "pid": "Týnec n.L.,nám."
+   "pid": "Týnec n.L.,nám.",
+   "real": true
   },
   {
    "name": "Zásmuky, náměstí",
@@ -1539,45 +1533,106 @@
      "direction": "towards Čáslav and Žiželice",
      "stands": [
       {
-       "stand": "A1",
+       "stand": "stand A",
+       "note": "2 buses at once · 20 m south-east",
        "lines": [
+        "381 ends here",
+        "381 → Čáslav :09",
         "706 → Žiželice :40"
-       ],
-       "waiting": true
-      },
-      {
-       "stand": "A2",
-       "lines": [
-        "381 → Čáslav",
-        "381 sets down here, then waits in a waiting bay"
-       ],
-       "shared": true
+       ]
       }
      ]
     },
     {
-     "direction": "towards Praha and Uhlířské Janovice",
+     "direction": "towards Praha",
      "stands": [
       {
-       "stand": "B1",
+       "stand": "stand B",
+       "note": "1 bus at once · in the middle",
        "lines": [
-        "706 → Uhlířské Janovice :22"
-       ],
-       "waiting": true
-      },
+        "381 → Praha :51"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Uhlířské Janovice and Bečváry",
+     "stands": [
       {
-       "stand": "B2",
+       "stand": "stand C",
+       "note": "2 buses at once · 25 m north",
        "lines": [
-        "381 Zásmuky → Praha :21"
-       ],
-       "shared": true
+        "460 ends here",
+        "460 → Bečváry",
+        "460 → Dolní Chvatliny",
+        "460 → Polní Voděrady",
+        "460 → Třebovle",
+        "706 → Uhlířské Janovice :22"
+       ]
       }
      ]
     }
    ],
-   "waiting_bays": 1,
    "note": "",
-   "pid": "Zásmuky,nám."
+   "pid": "Zásmuky,nám.",
+   "real": true
+  },
+  {
+   "name": "Říčany, nádraží",
+   "rows": [
+    {
+     "direction": "towards Říčany and Praha",
+     "stands": [
+      {
+       "stand": "stand A",
+       "note": "3 buses at once · in the middle",
+       "lines": [
+        "MHD Říčany 1 → Říčany, Strašín :18",
+        "MHD Říčany 2 → Říčany, OÁZA :03",
+        "MHD Říčany 3 → Říčany, Pacov :18",
+        "MHD Říčany 7 → Říčany, Srnčí :33",
+        "MHD Říčany 9 → Říčany, Olivovna :03",
+        "385 → Praha",
+        "435 → Říčany",
+        "469 → Strančice",
+        "494 → Strančice",
+        "582 → Strančice",
+        "582 → Všestary",
+        "686 → Úvaly",
+        "765 → Jesenice"
+       ]
+      }
+     ]
+    },
+    {
+     "direction": "towards Říčany and Zvánovice",
+     "stands": [
+      {
+       "stand": "stand B",
+       "note": "2 buses at once · in the middle",
+       "lines": [
+        "MHD Říčany 1 → Říčany, Strašín :18",
+        "MHD Říčany 2 → Říčany, OÁZA :03",
+        "MHD Říčany 3 → Říčany, Pacov :18",
+        "MHD Říčany 7 → Říčany, Srnčí :33",
+        "MHD Říčany 9 → Říčany, Olivovna :03",
+        "385 → Mukařov",
+        "385 → Zvánovice",
+        "385 → Říčany",
+        "435 → Klučov",
+        "469 → Říčany",
+        "494 → Říčany",
+        "582 → Říčany",
+        "686 → Říčany",
+        "765 → Sibřina"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "",
+   "pid": "Říčany,nádraží",
+   "real": true
   }
  ]
 }

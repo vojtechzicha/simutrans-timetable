@@ -365,7 +365,7 @@ st_html = ''
 # a row per stand, grouped by stop and direction (each direction a row of stands, 1 = the stand a bus reaches last)
 _trs = []
 for st in CF.get('stations') or []:
-    rows_ = [(d['direction'], s_['stand'], s_['lines']) for d in st['rows'] for s_ in d['stands']]
+    rows_ = [(d['direction'], s_['stand'] + (f"\n{s_['note']}" if s_.get('note') else ''), s_['lines']) for d in st['rows'] for s_ in d['stands']]
     if st.get('waiting_bays'): rows_.append(('waiting bays', str(st['waiting_bays']), st.get('waiting_note', [])))
     for i_, (dr, sd, ls) in enumerate(rows_):
         first_dir = i_ == 0 or rows_[i_ - 1][0] != dr
@@ -378,13 +378,13 @@ for st in CF.get('stations') or []:
                 ndir += 1
         _trs.append('<tr>' + (f'<td rowspan="{len(rows_)}"><b>{E(st["name"])}</b>' + (f'<br><small>{E(st["note"])}</small>' if st.get('note') else '') + '</td>' if i_ == 0 else '')
                     + (f'<td rowspan="{ndir}">{E(dr)}</td>' if first_dir else '')
-                    + f'<td class="n"><b>{E(sd)}</b></td><td>{"<br>".join(E(x) for x in ls)}</td></tr>')
+                    + f'<td><b>{E(sd.split(chr(10))[0])}</b>' + (f'<br><small>{E(sd.split(chr(10))[1])}</small>' if chr(10) in sd else '') + f'</td><td>{"<br>".join(E(x) for x in ls)}</td></tr>')
 if _trs:
-    st_html = ('<p class="sub">The stops where a bus waits for its connection. Each direction is a row of stands: a line that waits there '
-               'has a stand of its own; the lines that only stop share the last one. 1 is the stand a bus reaches last (it comes in '
-               'first and leaves first). Terminating lines set down and wait in a waiting bay. Each card gives the stand in its Stand '
-               'column.</p>'
-               '<div class="types"><table class="tlist"><thead><tr><th>Stop</th><th>Direction</th><th class="n">Stand</th><th>Lines</th></tr></thead><tbody>'
+    st_html = ('<p class="sub">The hubs: stops where buses meet on purpose (a bus waits there on the timetable for its connection). '
+               'Every line of the connections there has a timed entry at its real minute, so the buses can meet in the game. The stands '
+               'are PID\'s own, with where each lies at the stop and how many buses stand on it at the same time (13:00–19:00); '
+               'each card gives its stand in the Stand column.</p>'
+               '<div class="types"><table class="tlist"><thead><tr><th>Stop</th><th>Direction</th><th>Stand</th><th>Lines</th></tr></thead><tbody>'
                + ''.join(_trs) + '</tbody></table></div>')
 if st_html: st_html = '<h2 id="stations">Transfer stops</h2>' + st_html
 if _ig.get('items'):
