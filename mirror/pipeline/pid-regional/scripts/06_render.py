@@ -332,6 +332,15 @@ _nd = CF.get('network_day_label_en') or CF['vehicle_day_label_en']
 # id="chg-<card id>" per line, which the site opens for an amber line (lines.json ingame_changes)
 _ig = CF.get('ingame_changes') or {}
 chg_html = ''
+# transfer stops and their stands (lines.json stations; owner, 3 Dec 2026: Ostředek and Divišov, náměstí for 406, counts from
+# the village session): per stop, a row per direction with its stands and the lines on them
+st_html = ''
+for st in CF.get('stations') or []:
+    st_html += (f'<h3>{E(st["name"])}</h3>' + (f'<p class="sub">{E(st["intro"])}</p>' if st.get('intro') else '')
+                + '<div class="types"><table class="tlist"><thead><tr><th>Direction</th><th class="n">Stands</th><th>Buses at the same time</th></tr></thead><tbody>'
+                + ''.join(f'<tr><td>{E(r["dir"])}</td><td class="n">{E(str(r["stands"]))}</td><td>{E(r["lines"])}</td></tr>' for r in st['rows'])
+                + '</tbody></table></div>' + (f'<p class="sub">{E(st["note"])}</p>' if st.get('note') else ''))
+if st_html: st_html = '<h2 id="stations">Transfer stops</h2>' + st_html
 if _ig.get('items'):
     chg_html = (f'<h2 id="changes">{E(_ig.get("title", "In the game: changes"))}</h2>'
                 + (f'<p class="sub">{E(_ig["lede"])}</p>' if _ig.get('lede') else '')
@@ -356,11 +365,12 @@ page = f'''{style}
 </header>
 <div class="controls">
   <nav class="nav lines" aria-label="Lines"><span class="lab">Lines</span>{nav}</nav>
-  <nav class="nav dnav" aria-label="Sections">{'<a href="#changes">Changes in the game</a>' if chg_html else ''}<a href="#checks">To check</a><a href="#game">In the game</a>{'<a href="#prague">On the Prague sheet</a>' if comp else ''}{'<a href="#unmodelled">Not modelled</a>' if unm else ''}<a href="#coverage">Coverage</a><span class="lab">Operators</span>{"".join(depnav)}<a href="#pak">Pak128 objects</a></nav>
+  <nav class="nav dnav" aria-label="Sections">{'<a href="#changes">Changes in the game</a>' if chg_html else ''}{'<a href="#stations">Transfer stops</a>' if st_html else ''}<a href="#checks">To check</a><a href="#game">In the game</a>{'<a href="#prague">On the Prague sheet</a>' if comp else ''}{'<a href="#unmodelled">Not modelled</a>' if unm else ''}<a href="#coverage">Coverage</a><span class="lab">Operators</span>{"".join(depnav)}<a href="#pak">Pak128 objects</a></nav>
   <input type="search" id="q" placeholder="Find vehicle, e.g. 9513" aria-label="Find vehicle number"><span id="hits" aria-live="polite"></span>
 </div>
 
 {chg_html}
+{st_html}
 <h2>How to read the line cards</h2>
 <p class="sub"><b>Typing the values.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure − 61 (mod the interval); the real minute is under each value. Every 0: no timetable, the bus leaves on arrival. Where the timetable turns a bus in 0 minutes, the row keeps the real minute and the entry's automatic Leave up to lets it go.</p>
 <p class="sub"><b>Reading a card.</b> Each destination or shift variant is its own Simutrans line; shift lines repeat every 480. Orange: a trip more than 3 min off the pattern. Buses swap lines in reality, so the totals here are higher than the operators run. The game block compares the line with the save of {E(GAMEDAY)}.</p>

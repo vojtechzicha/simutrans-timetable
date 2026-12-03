@@ -2711,5 +2711,46 @@
     ]
    }
   ]
- }
+ },
+ "stations": [
+  {
+   "name": "Ostředek",
+   "intro": "The :00 transfer: 7 stands, each bus its own. A stand bay takes the bus on its driving side, so stands are counted by the direction the bus drives through.",
+   "rows": [
+    {
+     "dir": "Southbound (from Vodslivy and the D1)",
+     "stands": 3,
+     "lines": "406 to Vlašim / Pacov (:02), 770 to Benešov (:00), 798 to Benešov (:00)"
+    },
+    {
+     "dir": "Northbound (from Mžižovice, Čakov, Třemošnice)",
+     "stands": 4,
+     "lines": "406 to Praha (:00), 770 to Uhlířské Janovice (:00), 798 to Sázava (:00), 483 (in :59, out :01, no turn)"
+    }
+   ],
+   "note": "The 770 trips that end at Ostředek (14:00, 16:00) and the 798 that ends and starts there at 14:00 take the place of a through bus: no extra stand. Proposed in the save, on today's stop tiles with no new road: 2898,2473 (west kerb 770 to Benešov, east kerb 798 to Sázava), 2898,2475 (west 798 to Benešov, east 770 to Uhlířské Janovice), 2897,2473 (406 to Vlašim), 2899,2475 (483), 406 to Praha on 2899,2473 or 2900,2475 (not settled). One stand spare. Checked only in a short run."
+  },
+  {
+   "name": "Divišov, náměstí",
+   "intro": "5 stands and 2 waiting bays.",
+   "rows": [
+    {
+     "dir": "Towards Vlašim and Uhlířské Janovice (real stand A)",
+     "stands": 3,
+     "lines": "791 (:15), 406 (:16), then 790 (:20) and, odd hours, 789 (:25) from their waiting bays"
+    },
+    {
+     "dir": "Towards Benešov and Praha (real stand B)",
+     "stands": 2,
+     "lines": "791 (:45), 406 (:46)"
+    },
+    {
+     "dir": "Waiting bays",
+     "stands": 2,
+     "lines": "789 (in :10 on a B stand, waits to :25) and 790 (in :35, waits to :20): both wait at :10–:20"
+    }
+   ],
+   "note": "Not tried in the game yet."
+  }
+ ]
 }

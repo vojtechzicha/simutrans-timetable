@@ -84,7 +84,7 @@ for oid in (sys.argv[1:] or list(OB)):
         lines=H.get('lines', {}), unmodelled=unm, owner_checks=H.get('owner_checks', []), notes=H.get('notes', ''),
         other_sheets=other, hubs=H.get('hubs', []))
     # the sheet's own text (owner, 2 Dec 2026, kb/rules/sheet-wording.md), kept in lines.json so a rebuild keeps it
-    for k in ('sheet_intro', 'sheet_good_to_know', 'sheet_options', 'ingame_changes'):
+    for k in ('sheet_intro', 'sheet_good_to_know', 'sheet_options', 'ingame_changes', 'stations'):
         if k in H: cfg[k] = H[k]
     tmp = os.path.join(base, f'config.json.{os.getpid()}.tmp')
     json.dump(cfg, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, os.path.join(base, 'config.json'))

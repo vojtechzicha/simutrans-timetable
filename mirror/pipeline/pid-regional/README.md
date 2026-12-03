@@ -136,3 +136,7 @@ The vehicles can remain from 2026 roster where possible, we'll do a sanity check
 - **Timing points on the way** (owner, 3 Dec 2026, Ostředek): `lines.json` `timed_stops` on a line (the stop must be in its
   `core`) gives each leg passing it a row at the real minute (slot + running time to the knot; 06_render `leg_rows`).
   406, 770 and 798 at Ostředek; the stand layout is asked of the village session.
+- **Transfer stops** (`lines.json` `stations`, rendered as "Transfer stops"): stands per driving direction and the buses on them
+  at the same time. Ostředek (7 stands) and Divišov, náměstí (5 stands + 2 waiting bays), counts from the village session
+  (engine session simutrans-122-0-49, 3 Dec 2026); its Ostředek area export is in `data/raw/game/ostredek-2026-12-03/`.
+  Owner, 3 Dec: one stop at a time, 406 first; no other PID transfer stop until the owner says go.
