@@ -3,9 +3,14 @@
   "381": {
    "core": [
     "Praha, Háje",
+    "Kostelec nad Černými lesy, náměstí",
+    "Kostelec nad Černými lesy, sanatorium",
+    "Ždánice, u Jánů",
     "Zásmuky, náměstí",
+    "Suchdol",
     "Kutná Hora, hlavní nádraží",
     "Čáslav, železniční stanice",
+    "Čáslav, autobusové stanoviště",
     "Čáslav, obchodní centrum"
    ],
    "note": "Praha, Háje – Říčany – Kostelec nad Černými lesy – Zásmuky – Kutná Hora – Čáslav, obchodní centrum, with every other afternoon bus turning at Zásmuky. In Kostelec nad Černými lesy it now runs náměstí – u křížku – Trativody – na Skalce (no longer Dobrovského and Jevanská). Read at Zásmuky, náměstí, the line runs every 30 min 14:00–18:00: towards Zásmuky :09 (on to Čáslav) and :39 (ending there: Háje 14:30, 15:30, 16:30, 17:30); towards Prague :51 (from Čáslav) and :21 (14:21, 15:21, 16:21: the Kutná Hora, hlavní nádraží 13:40 and 14:40 and the Zásmuky 16:21). Two Simutrans lines: 381 hourly Háje :00 → Čáslav, obchodní centrum :48 → Háje, and 381 Zásmuky hourly Háje :30 → Zásmuky, náměstí :21 → Háje. On the 2 Nov live map the buses switch between the two ends at Háje (1683 and 9373 came in from Čáslav and went out to Zásmuky at 16:30 and 17:30; 9372 ran Háje 14:30 → Zásmuky and back at 16:21). Off the pattern: Háje 18:00 and 19:00 (to Čáslav, autobusové stanoviště and Kutná Hora), the morning Zásmuky starts 4:21, 4:51 and the 0:05 to Zásmuky (the garage), Kutná Hora 11:10, 22:11 → Háje.",
@@ -64,7 +69,16 @@
       "17:00"
      ]
     }
-   ]
+   ],
+   "timed_stops": [
+    "Suchdol",
+    "Zásmuky, náměstí",
+    "Ždánice, u Jánů",
+    "Kostelec nad Černými lesy, sanatorium",
+    "Kostelec nad Černými lesy, náměstí",
+    "Čáslav, autobusové stanoviště"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "387": {
    "core": [
@@ -97,10 +111,17 @@
      ],
      "why": "Háje :10 → Uhlířské Janovice :29 (79 min); Uhlířské Janovice 15:57, 17:12 (and 13:12, 13:57 a period earlier) → Háje (78 min). The :57 of 13:57 and the :12 of 15:12 have no real trip: the line runs at the rate of its trips towards Prague."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Kostelec nad Černými lesy, náměstí"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "402": {
    "core": [
+    "Červené Janovice",
+    "Štipoklasy",
+    "Tehov, náves",
     "Praha, Roztyly",
     "Zruč nad Sázavou, Sázavan",
     "Zbraslavice, náměstí",
@@ -130,7 +151,14 @@
      ],
      "why": "Roztyly 14:20 → Zruč nad Sázavou 15:40 → Čáslav 16:24 (124 min); Čáslav 15:36 → Roztyly 17:40 (124 min). Every 2 h as all day."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Zbraslavice, náměstí",
+    "Štipoklasy",
+    "Červené Janovice",
+    "Tehov, náves"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "801": {
    "core": [
@@ -222,7 +250,11 @@
      ],
      "why": "hlavní nádraží :35 of even hours → old town → Vrchlice, V Cihelně :02 (27 min); V Cihelně :13 of odd hours → Táborská → Fučíkova → Kamenná kašna → hlavní nádraží :40 (27 min). One bus."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Kutná Hora, hlavní nádraží"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "802": {
    "core": [
@@ -260,6 +292,7 @@
     "Kolín, nádraží",
     "Kutná Hora, Hlouška, Na Špici",
     "Kutná Hora, Karlov, celní úřad",
+    "Štipoklasy",
     "Zbraslavice, náměstí",
     "Zruč nad Sázavou, Sázavan"
    ],
@@ -290,10 +323,16 @@
      ],
      "why": "Kolín 14:57 → Kutná Hora (Kaňk, Sedlec, Hlouška, Karlov) → Červené Janovice → Zbraslavice → Zruč nad Sázavou 16:30 (93 min); Zruč 14:36 → Kolín 16:13 (97 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Zbraslavice, náměstí",
+    "Štipoklasy"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "785": {
    "core": [
+    "Malešov",
     "Kolín, nádraží",
     "Kutná Hora, autobusové stanoviště",
     "Kutná Hora, Poličany",
@@ -326,11 +365,17 @@
      ],
      "why": "Kolín :25 of odd hours → Kutná Hora → Malešov → Chlístovice → Kácov (88 min, the 13:25 trip's time; shown via Chlístovice, Všesoky, the 15:25 trip's path, 5 min longer); Kácov :55 → Kolín (100 min, via Čestín, Čenovice)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Malešov"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "783": {
    "core": [
     "Kutná Hora, autobusové stanoviště",
+    "Horka I, Svobodná Ves, horní",
+    "Žehušice",
     "Žehušice, škola",
     "Čáslav, autobusové stanoviště",
     "Chvaletice, u městského úřadu",
@@ -419,13 +464,22 @@
      ],
      "why": "Kutná Hora 15:06 → Malín → Chvaletice 15:38 (32 min); Chvaletice 14:21 → Kutná Hora 14:53 (32 min). One bus, exactly every 2 h."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Žehušice",
+    "Žehušice, škola",
+    "Horka I, Svobodná Ves, horní"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "782": {
    "core": [
     "Kutná Hora, autobusové stanoviště",
+    "Kutná Hora, hlavní nádraží",
+    "Žehušice",
     "Horka I, Svobodná Ves, střed",
     "Žehušice, škola",
+    "Horka I, Svobodná Ves, horní",
     "Vrdy, kulturní dům"
    ],
    "note": "Kutná Hora – Žehušice – Bílé Podolí – Vrdy, hourly: Kutná Hora :41 (:46 until 14:46 and at 18:46), Vrdy :43 (13:48). Odd hours run via Horka I, Svobodná Ves (55 min), even hours direct (45 min), so two Simutrans lines every 120: 782 (direct) and 782 Horka. The 14:39 and 16:34 trips start at Žižkov, Fučíkova and are read at the bus station. Off the pattern: 12:46, 13:46, 14:46, 18:46 and 13:48 (5 min); Kutná Hora 17:41 to Horka I only.",
@@ -478,7 +532,14 @@
      ],
      "why": "Kutná Hora :41 of odd hours → Horka I, Svobodná Ves → Vrdy :36 (55 min, the 13:46 and 15:41 path); Vrdy :43 of even hours → Kutná Hora (47 min). One bus."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Kutná Hora, hlavní nádraží",
+    "Žehušice",
+    "Žehušice, škola",
+    "Horka I, Svobodná Ves, horní"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "533": {
    "core": [
@@ -514,7 +575,12 @@
      ],
      "why": "Kutná Hora 15:02 → Chlumec nad Cidlinou 16:20 (78 min); Chlumec 14:40 → Kutná Hora 15:58 (78 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Žiželice, náměstí",
+    "Týnec nad Labem, náměstí"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "786": {
    "core": [
@@ -557,6 +623,7 @@
   },
   "788": {
    "core": [
+    "Červené Janovice",
     "Kutná Hora, autobusové stanoviště",
     "Třebětín"
    ],
@@ -583,7 +650,11 @@
      ],
      "why": "Kutná Hora :10 of odd hours → Třebětín (56 min); Třebětín :13 of even hours → Kutná Hora (56 min). One bus, turning in 1 minute at Kutná Hora as the timetable does (15:09 in, 15:10 out)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Červené Janovice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "481": {
    "core": [
@@ -622,6 +693,8 @@
    "core": [
     "Chrudim, autobusové stanoviště",
     "Heřmanův Městec, nádraží",
+    "Bílé Podolí",
+    "Vrdy, Dolní Bučice",
     "Čáslav, železniční stanice"
    ],
    "note": "Chrudim (Pardubický kraj) – Heřmanův Městec, nádraží – Bílé Podolí – Vrdy – Čáslav, železniční stanice. Hourly: Chrudim :42, Čáslav :18 (no Chrudim 16:42, no Čáslav 13:18, 16:18); every trip now serves Heřmanův Městec, nádraží (the square is not served on 15 Dec). Modelled at 14:40 (the 16:00 window would leave 16:42 empty). Off the pattern: the Chrudim – Heřmanův Městec shorts (12:42) and the morning Podhořany trips.",
@@ -648,11 +721,18 @@
      ],
      "why": "Chrudim :42 → Heřmanův Městec, nádraží → Čáslav, železniční stanice :42 (60 min); Čáslav :18 → Heřmanův Městec, nádraží → Chrudim (59 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Vrdy, Dolní Bučice",
+    "Bílé Podolí"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "740": {
    "core": [
+    "Čáslav, autobusové stanoviště",
     "Čáslav, železniční stanice",
+    "Tupadly [KH]",
     "Okřesaneč",
     "Golčův Jeníkov, náměstí TGM"
    ],
@@ -680,7 +760,12 @@
      ],
      "why": "Čáslav, železniční stanice 16:13 → Okřesaneč → Golčův Jeníkov 16:55 (42 min); Golčův Jeníkov 15:00 → Čáslav 15:44 (42 min). One bus, the real round (5-minute turn at Golčův Jeníkov)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Čáslav, autobusové stanoviště",
+    "Tupadly [KH]"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "781": {
    "core": [
@@ -726,6 +811,8 @@
   },
   "741": {
    "core": [
+    "Tupadly [KH]",
+    "Čáslav, železniční stanice",
     "Čáslav, autobusové stanoviště",
     "Potěhy",
     "Zbýšov, Chlum"
@@ -757,10 +844,15 @@
      ],
      "why": "Čáslav 15:00 → Adamov → Potěhy → Vlkaneč → Zbýšov, Chlum 15:53 (53 min; the 12:30 and 17:15 take 48); Chlum 16:00 → Adamov → Čáslav 16:55 (55 min; the leg's median is 58). One bus, the real round."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Tupadly [KH]"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "742": {
    "core": [
+    "Čáslav, železniční stanice",
     "Čáslav, autobusové stanoviště",
     "Zbýšov",
     "Dobrovítov, Dědice",
@@ -823,10 +915,16 @@
      ],
      "why": "Čáslav 13:43 (from zem.škola 13:38) → Zbýšov → Dobrovítov, Dědice 14:15; back 14:18 via Šebestěnice → Čáslav 14:50. Every 480, one bus, the only service of Dobrovítov, Dědice."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Čáslav, železniční stanice",
+    "Zbýšov"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "749": {
    "core": [
+    "Zbýšov",
     "Čáslav, zem.škola",
     "Souňov",
     "Petrovice I"
@@ -871,7 +969,11 @@
      ],
      "why": "Čáslav, zem.škola 14:17 → Krchleby → Souňov → Třebonín → Zbýšov → Petrovice I 15:13 (749, 56 min); Petrovice I 15:19 → Souňov 15:56 (749, 37 min); Souňov 15:56 → Kluky → Močovice → Čáslav, zem.škola 16:17 (743, 21 min, the 15:56 trip's own time). 0-minute turn at Souňov as in the timetable; at zem.škola the game bus turns where the real 743 trip runs on to the bus station (16:21) and another bus starts the real 16:17, so the ring is one bus."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Zbýšov"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "743": {
    "core": [
@@ -921,6 +1023,7 @@
   "746": {
    "core": [
     "Uhlířské Janovice, náměstí",
+    "Malešov",
     "Kluky [KH]",
     "Čáslav, autobusové stanoviště"
    ],
@@ -959,7 +1062,11 @@
      ],
      "why": "Uhlířské Janovice 13:10 and 15:18 (from the school 15:16) → Chlístovice → Vidice, Roztěž → Malešov, Albrechtice, Polánka → Kluky → Čáslav (75 min, the 13:10's path; the 15:16 runs via Vidice, Roztěž, Golf in 69 from the school); Čáslav 15:35 and 18:05 → Kluky → Malešov → Vidice, Roztěž, Golf → Uhlířské Janovice (67 min, the 18:05's path; the 15:35 runs via Polánka in 75). Every 240, two buses, the real 13:10 / 15:35 and 15:16 / 18:05 pairs."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Malešov"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "780": {
    "core": [
@@ -993,6 +1100,7 @@
   },
   "784": {
    "core": [
+    "Bílé Podolí",
     "Horka I, Svobodná Ves, horní",
     "Vrdy, Dolní Bučice",
     "Čáslav, autobusové stanoviště"
@@ -1023,12 +1131,18 @@
      ],
      "why": "Horka I, Svobodná Ves 14:20 and 15:25 → Vrdy → Čáslav (26 min, the 14:20 trip's time; the 15:25 runs via Semtěš to the railway station in 28); Čáslav 14:45 and 16:20 (from the railway station 16:18) → Horka (32 min). Two buses every 180, as the real line runs."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Vrdy, Dolní Bučice",
+    "Bílé Podolí"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "687": {
    "core": [
     "Uhlířské Janovice, náměstí",
     "Zbraslavice, náměstí",
+    "Štipoklasy",
     "Bohdaneč",
     "Ledeč nad Sázavou, Husovo náměstí"
    ],
@@ -1058,7 +1172,12 @@
      ],
      "why": "Uhlířské Janovice 15:38 → Bohdaneč → Bohdaneč, Sáhy → Ledeč nad Sázavou, Husovo náměstí 16:42 (64 min); Ledeč :06 → Uhlířské Janovice, shown via Habrek and Obrvaň, the path of the 13:03 trip (the 13:06 slot, 79 min), so those two stops are on a line; the 15:06 and 17:06 run direct (76 min)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Zbraslavice, náměstí",
+    "Štipoklasy"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "770": {
    "core": [
@@ -1330,6 +1449,7 @@
     "Zruč nad Sázavou, Sázavan",
     "Loket, Všebořice",
     "Dolní Kralovice",
+    "Hořice, kulturní dům",
     "Křelovice"
    ],
    "note": "Zruč nad Sázavou – Loket – Dolní Kralovice – Hořice – Senožaty – Křelovice (Kraj Vysočina). Exactly every 2 h: Zruč :51 of odd hours, Křelovice :05 of odd hours (11:05–17:05). Modelled every 120, exact. Off the pattern, all on the line's stops: the Zruč – Dolní Kralovice shorts (13:13, 14:20, 18:23) and Dolní Kralovice – Křelovice shorts (13:05, 14:27).",
@@ -1355,7 +1475,11 @@
      ],
      "why": "Zruč nad Sázavou :51 of odd hours → Loket → Dolní Kralovice → Hořice → Křelovice (64 min); Křelovice :05 of odd hours → Zruč (62 min). Two buses."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Hořice, kulturní dům"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "778": {
    "core": [

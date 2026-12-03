@@ -99,7 +99,7 @@ def slot_clock(P, r):
     if P >= 240: return ' · '.join(hm(t) for t in ts)
     return ' · '.join(hm(t) for t in ts if 720 <= t < 1200) + ' …'
 
-def leg_rows(s, timed=(), stands=None):
+def leg_rows(s, timed=(), stands=None, L_=None):
     stands = stands or {}
     def stand_of(stop, to):
         d = stands.get(stop) or {}
@@ -138,6 +138,23 @@ def leg_rows(s, timed=(), stands=None):
         lead = sorted({t % 1440 for r in g['real'] for t in range(r, r + 1440, P) if 720 <= t % 1440 < 1200})
         for k in sorted(g.get('knots', []), key=lambda k: k['rt']):
             if k['stop'] not in timed or k['stop'] in (g['fr'], g['to']): continue
+            # timed from the trips the window slots stand for, each at its own minute at the stop (3 Dec 2026: a median
+            # running time put 38 rows 1-3 min off and 113 rows on minutes no slot trip has); a stop no slot trip passes
+            # at a repeating minute gets no row (a timing point there would hold the bus for a departure that does not exist)
+            TI = {(x['lic'], x['sp']): x for x in T.get(L_, [])}
+            offs = []
+            for s_ in g['window']['slots']:
+                cand_ = [x for x in g.get('trips', []) if min((x['d'] - s_) % P, (s_ - x['d']) % P) <= 3]
+                if not cand_: continue
+                tt = TI.get((min(cand_, key=lambda x: min((x['d'] - s_) % P, (s_ - x['d']) % P))['lic'],
+                             min(cand_, key=lambda x: min((x['d'] - s_) % P, (s_ - x['d']) % P))['sp']))
+                x_ = min(cand_, key=lambda x: min((x['d'] - s_) % P, (s_ - x['d']) % P))
+                if tt and k['stop'] in tt['stops']:
+                    ts_ = tt['times'][tt['stops'].index(k['stop'])]; offs.append((ts_ - x_['d'], s_, ts_))
+            if not offs or max(o_[0] for o_ in offs) - min(o_[0] for o_ in offs) > 3: continue
+            rt_ = max({o_[0] for o_ in offs}, key=lambda v: sum(1 for o_ in offs if o_[0] == v))
+            # how far the typed minute (slot + running time) is from each slot trip's real minute there
+            k = dict(k, rt=rt_, dev=[max(min((o_[1] + rt_ - o_[2]) % P, (o_[2] - o_[1] - rt_) % P) for o_ in offs)])
             ks = sorted({(r + k['rt']) % P for r in g['real']})
             tp = P
             for p_ in range(1, P):
@@ -153,7 +170,7 @@ def leg_rows(s, timed=(), stands=None):
             _sl = stand_of(k['stop'], g['to'])
             rows.append(f'<tr><td>{E(k["stop"])} <span class="arr">→ {E(g["to"])}</span><br><small>timing point on the way, real minute' + (f'; <b>stand {E(_sl)}</b>' if _sl else '') + '</small></td>'
                         f'<td class="n sv">{tp}</td><td class="n">{koff}</td><td>{kal}</td><td class="fit">{k["rt"]} min after {E(g["fr"].split(", ")[-1])}; '
-                        + (f'on the real minute' if dev == 0 else f'up to {dev} min off the real departures') + '</td></tr>')
+                        + (f'on the real minute' if dev == 0 else f'up to {dev} min off the real minute (as the slot at the terminal)') + '</td></tr>')
     return ''.join(rows)
 
 def day_line(g):
@@ -226,7 +243,7 @@ def card(L):
         P = s['every']; r = ros.get(s['name'], {})
         body += (f'<div class="sched"><h4>Simutrans line {E(s["name"])} · every {P} min · {s["need"]} bus{"es" if s["need"] != 1 else ""}</h4>'
                  + (f'<p class="lnote">{E(s["why"])}</p>' if s.get('why') else '')
-                 + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{leg_rows(s, CF['lines'].get(L, {}).get('timed_stops', ()), CF['lines'].get(L, {}).get('stands'))}</tbody></table></div>')
+                 + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{leg_rows(s, CF['lines'].get(L, {}).get('timed_stops', ()), CF['lines'].get(L, {}).get('stands'), L)}</tbody></table></div>')
         dets = []
         for g in s['legs']:
             if g['untimed']: continue

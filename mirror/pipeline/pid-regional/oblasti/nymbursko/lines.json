@@ -2,6 +2,8 @@
  "lines": {
   "398": {
    "core": [
+    "Velenka",
+    "Mochov",
     "Praha, Černý Most",
     "Sadská",
     "Poděbrady, železniční stanice"
@@ -30,7 +32,13 @@
      ],
      "why": "Poděbrady :08 / :38 → Praha, Černý Most via Poděbrady, Oáza, 63 min; Černý Most :15 / :45 → Poděbrady by the same road without Oáza, 63 min. 5 buses (waits 4 at Černý Most, 20 at Poděbrady)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mochov",
+    "Velenka",
+    "Sadská"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "425": {
    "core": [
@@ -66,6 +74,7 @@
   },
   "430": {
    "core": [
+    "Milovice, železniční stanice",
     "Lysá nad Labem, železniční stanice",
     "Milovice, Park Mirakulum",
     "Milovice, Balonka",
@@ -94,13 +103,20 @@
      ],
      "why": "Lysá :36 → Lipník via Milovice, Letecká and Balonka, skipping Tyršova, Sportovní and Park Mirakulum (the :36 trips' path), 36 min; Lipník :06 → Lysá via Park Mirakulum, 41 min."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Milovice, železniční stanice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "432": {
    "core": [
     "Lysá nad Labem, železniční stanice",
+    "Luštěnice, Brodecká",
     "Milovice, Park Mirakulum",
+    "Milovice, železniční stanice",
     "Vlkava, náves",
+    "Luštěnice",
     "Mladá Boleslav, autobusové stanoviště"
    ],
    "note": "Lysá nad Labem – Milovice – Kostomlaty nad Labem, rozcestí Vápensko – Vlkava – Luštěnice – Mladá Boleslav. Every 2 h in the afternoon, exact: Lysá :03 (16:03, 18:03, 20:03) and Mladá Boleslav :01 (14:01, 16:01, 18:01); hourly at :45 / :49 until 13:45. Off the pattern: Lysá 11:45, 12:45, 13:45, Mladá Boleslav 11:49, 12:49, 14:31, 19:31 (to Milovice, Park Mirakulum) and the morning.",
@@ -126,7 +142,13 @@
      ],
      "why": "Lysá 16:03 → Mladá Boleslav (in the town via Viničná and náměstí Republiky), 76 min; Mladá Boleslav 16:01 → Lysá (via Jaselská VZP and Česana), 76 min."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Milovice, železniční stanice",
+    "Vlkava, náves",
+    "Luštěnice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "433": {
    "core": [
@@ -218,12 +240,17 @@
      ],
      "why": "Nymburk :23 → Benátky, 52 min; Benátky :33 → Nymburk, 53 min (the 16:33 slot is the short trip to Milovice, run on to Nymburk in the game)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Milovice, železniční stanice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "436": {
    "core": [
     "Nymburk, hl.nádraží",
     "Vlkava, náves",
+    "Čachovice, železniční stanice",
     "Lipník"
    ],
    "note": "Nymburk – Všechlapy – Krchleby – Jizbice – Vlkava – Čachovice – Lipník. Hourly from Nymburk :20 (15:20 – 20:20; the 17:20 and 19:20 run only to Vlkava, náves; :07 before 15:00), back from Lipník alternately :22 and :17 (14:22, 15:17, 16:22, 17:17, 18:22). Every 120 with two slots each way, exact. Off the pattern: Nymburk 12:07, 13:07, 14:07, Lipník 13:13, 12:04 and 14:45 (via Všejany, whose stops are on 432) and the morning.",
@@ -252,7 +279,12 @@
      ],
      "why": "Nymburk :20 → Lipník, 34 min (the 17:20 slot is the short trip to Vlkava, run on to Lipník in the game); Lipník 16:22 and 17:17, every 120 (:22 at even hours, :17 at odd hours) → Nymburk, 34 min."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Čachovice, železniční stanice",
+    "Vlkava, náves"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "443": {
    "core": [
@@ -285,12 +317,18 @@
      ],
      "why": "Nymburk :02 → Čelákovice, Toušeňská, 59 min; Toušeňská :55 → Nymburk, 60 min; one path. 3 buses (waits 54 at Toušeňská, 7 at Nymburk)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Sadská",
+    "Čelákovice, železniční stanice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "463": {
    "core": [
     "Městec Králové, náměstí",
     "Rožďalovice, náměstí",
+    "Dobrovice, autobusové stanoviště",
     "Mladá Boleslav, autobusové stanoviště",
     "Rožďalovice, Hasina"
    ],
@@ -340,7 +378,11 @@
      ],
      "why": "Rožďalovice, náměstí 14:31 → ústav → Stará Hasina → Hasina, 5 min (the real 14:31); Hasina 14:40 → Rožďalovice, náměstí, 7 min (the real 6:40 Hasina → Městec, 8 h later on the every-480 pattern). 1 bus."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Dobrovice, autobusové stanoviště"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "493": {
    "core": [
@@ -426,7 +468,11 @@
      ],
      "why": "Nymburk 14:18 → Kamenné Zboží, 15 min; Kamenné Zboží 14:33 → Nymburk, 16 min (0-minute turn as in the timetable): the real afternoon round, repeated every 480. 1 bus."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Kostomlaty nad Labem, železniční stanice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "498": {
    "core": [
@@ -555,6 +601,7 @@
   },
   "540": {
    "core": [
+    "Úmyslovice",
     "Poděbrady, železniční stanice",
     "Pátek, u váhy",
     "Dymokury",
@@ -592,10 +639,15 @@
      ],
      "why": "Poděbrady :08 → Záhornice via Poděbrady, Jeronýmova and Chotěšice, Nová Ves (the 16:08 path), 54 min; Záhornice :07 → Poděbrady by the direct road past Nová Ves (the 14:07–17:07 path), 49 min, 15 to Dymokury. 2 buses (waits 5 at Záhornice, 12 at Poděbrady)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Úmyslovice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "541": {
    "core": [
+    "Úmyslovice",
     "Nymburk, hl.nádraží",
     "Městec Králové, náměstí",
     "Dlouhopolsko"
@@ -650,7 +702,11 @@
      ],
      "why": "Nymburk :09 even hours → Dlouhopolsko, 69 min; Dlouhopolsko :46 odd hours → Nymburk, 70 min; Nymburk :09 odd hours → Městec, 50 min; Městec 16:15 town loop via Sloveč, Sloveč, Kamilov, Sloveč, Střihov and Městec Králové, Nový, 20 min (the real 16:15); Městec :05 odd hours → Nymburk, 51 min. 3 buses, round 360 min (waits 28 at Dlouhopolsko, 13 twice at Nymburk, 16 and 30 at Městec)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Úmyslovice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "542": {
    "core": [
@@ -781,6 +837,7 @@
   },
   "598": {
    "core": [
+    "Dlouhopolsko",
     "Poděbrady, železniční stanice",
     "Městec Králové, náměstí",
     "Kněžice, Dubečno",
@@ -830,7 +887,11 @@
      ],
      "why": "Poděbrady :15 even hours → Chotěšice, Nová Ves, 63 min; Nová Ves :39 odd hours → Poděbrady, 63 min; Poděbrady :15 odd hours → Kněžice, Dubečno, 60 min (the 17:15 slot is the Městec short trip, run on in the game); Dubečno :47 even hours → Poděbrady (not via Hradčany), 55 min. 3 buses, round 360 min (waits 21 at Nová Ves, 32 at Dubečno, 33 twice at Poděbrady)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Dlouhopolsko"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "599": {
    "core": [
@@ -997,6 +1058,7 @@
     "Poděbrady, železniční stanice",
     "Oseček",
     "Cerhenice, Náměstí Míru",
+    "Cerhenice, škola",
     "Pečky, železniční stanice"
    ],
    "note": "Poděbrady – Kluk – Oseček – Sokoleč – Cerhenice – Dobřichov – Pečky. Every 2 h in the afternoon, exact: Poděbrady :05 at even hours (8:05–18:05) and Pečky :17 at odd hours (9:17–17:17); more often in the morning. Off the pattern: Pečky 18:17 and the morning extras; Pečky 20:17 → Cerhenice is listed.",
@@ -1022,7 +1084,11 @@
      ],
      "why": "Poděbrady :05 even hours → Pečky via Poděbrady, Kluk, Hájenka, 40 min; Pečky :17 odd hours → Poděbrady, 40 min. 1 bus (waits 32 at Pečky, 8 at Poděbrady)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Cerhenice, škola"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "679": {
    "core": [

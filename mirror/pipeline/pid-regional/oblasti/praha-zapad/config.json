@@ -226,6 +226,7 @@
   "320": {
    "core": [
     "Praha, Smíchovské nádraží",
+    "Mníšek pod Brdy, Pražská",
     "Mníšek pod Brdy, náměstí",
     "Mníšek pod Brdy, Stříbrná Lhota"
    ],
@@ -256,7 +257,11 @@
      ],
      "why": "Smíchovské nádraží 15:10, 15:40, 16:10 (every 120) → Jíloviště, Klínec, Líšnice, Řitka, Mníšek pod Brdy → Stříbrná Lhota, 40 min; Stříbrná Lhota 16:07, 16:37, 17:07 back, 40 min. 3 buses (17 min at Stříbrná Lhota, 23 at Smíchovské nádraží)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mníšek pod Brdy, Pražská"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "326": {
    "core": [
@@ -532,6 +537,8 @@
    "core": [
     "Praha, Obchodní náměstí",
     "Dolní Břežany, obecní úřad",
+    "Zlatníky-Hodkovice, Břežanská",
+    "Zlatníky-Hodkovice, u hasičárny",
     "Libeř",
     "Jílové u Prahy, náměstí"
    ],
@@ -614,7 +621,12 @@
      ],
      "why": "Obchodní náměstí :22 / :52 → Cholupice, Točná, Na Spálence, Nad Mlýnem → Dolní Břežany, obecní úřad, 19 min; back :16 / :46, 20 min. 2 buses (5 min at Dolní Břežany)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Zlatníky-Hodkovice, Břežanská",
+    "Zlatníky-Hodkovice, u hasičárny"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "347": {
    "core": [
@@ -885,6 +897,7 @@
     "Praha, Smíchovské nádraží",
     "Davle, obec",
     "Štěchovice",
+    "Slapy, Motorest",
     "Štěchovice, Třebenice"
    ],
    "note": "Praha, Smíchovské nádraží – Zbraslav – Davle – Štěchovice – Slapy – Štěchovice, Třebenice. Two Simutrans lines. 390 runs to Třebenice hourly from 15:25 (Smíchovské nádraží :25, Třebenice :11; 13:35 and 14:35 run 10 minutes later, 17:06 back 5 minutes earlier), timed in the hours of its own pattern, 15:00–17:00. 390 Štěchovice is the short working that turns at Štěchovice: Smíchovské nádraží 13:55, 15:35, 16:35, 17:35 and Štěchovice 13:55, 14:35, 15:35, 17:35, four each way and hourly at :35 from 15:35. It is modelled every 2 hours (15:35 and 17:35 exact both ways) because Štěchovice has no 16:35 departure for an hourly pattern to stand on. Off the pattern: on 390 Smíchovské nádraží 14:35 and 18:40, Třebenice 13:56; on 390 Štěchovice 13:55 both ways, Smíchovské nádraží 16:35 and Štěchovice 14:35. The short trips’ buses run 440 between them (9 of 9 short departures follow a 440 arrival). Pooling 390 Štěchovice with 440 is an option (not applied), since its buses wait about 85 minutes at each end.",
@@ -945,7 +958,12 @@
      ],
      "why": "Smíchovské nádraží :35 odd hours → Zbraslav, Davle → Štěchovice, 35 min; Štěchovice :35 odd hours → Smíchovské nádraží, 34 min. 15:35 and 17:35 are real both ways (window 15:00–17:00 by hand). An hourly pattern would have no real Štěchovice departure at 16:35 and fails Step 4. 2 buses, with about 85 min of waiting at each end."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Štěchovice",
+    "Slapy, Motorest"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "409": {
    "core": [
@@ -1229,7 +1247,11 @@
      ],
      "why": "Okrouhlo, Zahořany :38 → Zvole → Vrané nad Vltavou, železniční stanice, 17 min; Vrané :03 back, 13 min. One bus."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Vrané nad Vltavou, železniční stanice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "446": {
    "core": [
@@ -1267,6 +1289,7 @@
   },
   "447": {
    "core": [
+    "Mníšek pod Brdy, Pražská",
     "Mníšek pod Brdy, náměstí",
     "Mníšek pod Brdy, železniční stanice",
     "Mníšek pod Brdy, OPS Magdaléna",
@@ -1311,7 +1334,11 @@
      ],
      "why": "Náměstí 14:11 → kaple, Kytín → Voznice, Chouzavá, 15 min; Chouzavá 14:29 back, 16 min; náměstí 14:46 → Pražská, Čisovická, u hřbitova, železniční stanice → OPS Magdaléna, 6 min; OPS Magdaléna 14:52 back, 8 min. Turns as in the timetable: 3 min at Chouzavá, 1 min at náměstí (14:45 → 14:46), 0 min at OPS Magdaléna. One bus. The 16:46 / 16:52 repeat of the OPS Magdaléna round stands for the real 16:46 / 16:51 železniční stanice shuttle, which ends one stop short."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mníšek pod Brdy, Pražská"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "448": {
    "core": [
@@ -1350,6 +1377,7 @@
   "449": {
    "core": [
     "Mníšek pod Brdy, náměstí",
+    "Mníšek pod Brdy, Pražská",
     "Čisovice, Bojov",
     "Líšnice, Spálený Mlýn"
    ],
@@ -1378,7 +1406,11 @@
      ],
      "why": "Mníšek 15:35, 16:38 → Čisovice, u školy, Bojov, Višňovka, Bojov, Bojov, železniční stanice → Líšnice, Spálený Mlýn, 16 min (the real trips go on to Jíloviště); Spálený Mlýn 15:30, 16:40 back, 16 min (the real trips come from Jíloviště and Řitka). 2 buses."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mníšek pod Brdy, Pražská"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "632": {
    "core": [
@@ -1507,7 +1539,9 @@
   "688": {
    "core": [
     "Mníšek pod Brdy, náměstí",
+    "Mníšek pod Brdy, Pražská",
     "Zahořany",
+    "Nová Ves pod Pleší",
     "Malá Hraštice",
     "Nový Knín"
    ],
@@ -1548,10 +1582,16 @@
      ],
      "why": "Mníšek :15 / :45 → Rymaně, Zahořany, Nová Ves pod Pleší, nemocnice, Malá Hraštice → Nový Knín, 29 min (the direct trips take 25); Nový Knín 14:30, 14:55, 15:26, 15:55 back via the hospital, 30 min (direct 26). 3 buses."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mníšek pod Brdy, Pražská",
+    "Nová Ves pod Pleší"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "748": {
    "core": [
+    "Mníšek pod Brdy, Pražská",
     "Mníšek pod Brdy, náměstí",
     "Čisovice, železniční stanice",
     "Bratřínov"
@@ -1579,10 +1619,16 @@
      ],
      "why": "Mníšek 16:07 → Čisovice, pod horou, Čisovice, železniční stanice → Bratřínov, 13 min; Bratřínov 16:40 back, 13 min. One bus (20 min at Bratřínov)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Mníšek pod Brdy, Pražská"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "762": {
    "core": [
+    "Zlatníky-Hodkovice, Břežanská",
+    "Zlatníky-Hodkovice, u hasičárny",
     "Jesenice [PZ]",
     "Zlatníky-Hodkovice, Na Drahách"
    ],
@@ -1609,7 +1655,12 @@
      ],
      "why": "Jesenice :17 → Břežanská, Slunečná, u prodejny, náves, u hasičárny → Na Drahách, 10 min; Na Drahách :39 back direct, 6 min. One bus."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Zlatníky-Hodkovice, Břežanská",
+    "Zlatníky-Hodkovice, u hasičárny"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   }
  },
  "unmodelled": {

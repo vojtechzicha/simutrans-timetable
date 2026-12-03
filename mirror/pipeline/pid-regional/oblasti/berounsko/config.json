@@ -97,6 +97,8 @@
     "Praha, Zličín",
     "Králův Dvůr, u zámku",
     "Zdice, náměstí",
+    "Bavoryně, rozcestí",
+    "Žebrák, náměstí",
     "Hořovice, náměstí B.Němcové"
    ],
    "note": "Praha, Zličín – Loděnice – Beroun – Králův Dvůr – Zdice (– Žebrák – Tlustice – Hořovice). Out of Zličín every 30: :50 to Zdice (13:50–18:50) and :20 to Hořovice (13:20, 14:20, 16:20, 18:20, 19:20; 15:20 and 17:20 end at Králův Dvůr, Počaply; 17:50 extra); into Prague every 30 at Zdice: :48 from Zdice (13:48–17:48, also 14:18) and :18 from Hořovice (Hořovice :52, 14:52–18:52). Two Simutrans lines, one per destination, each hourly and exact. Listed: Zdice → Hořovice 15:54 and 17:59 (they bring the buses for Hořovice 16:52 and 18:52), Hořovice → Zdice 13:34, Zličín 12:00, 13:00; their stops are on the two 384 lines.",
@@ -146,7 +148,13 @@
      ],
      "why": "Zličín :20 → Hořovice, náměstí B.Němcové via Zdice, Žebrák and Tlustice, 67 min; Hořovice :52 back via Zdice and Levín (timed at Zdice :18), 73 min. The 15:20 and 17:20 slots are the Zličín → Králův Dvůr, Počaply shorts (via Počaply, škola); in the game the bus runs on to Hořovice; the 17:20 game trip has no real Hořovice counterpart (it stands for the 17:20 Počaply short and the 17:59 Zdice → Hořovice short together). No other hourly row fits: the real Hořovice departure after 16:20 is 17:50, 30 min later, and every 120 out against the hourly :52 back would break the same rate at both ends. 3 buses."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Zdice, náměstí",
+    "Bavoryně, rozcestí",
+    "Žebrák, náměstí"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "394": {
    "core": [
@@ -182,6 +190,7 @@
   "526": {
    "core": [
     "Zdice, náměstí",
+    "Bavoryně, rozcestí",
     "Žebrák, náměstí",
     "Bzová",
     "Zdice, Knížkovice"
@@ -279,6 +288,7 @@
   },
   "528": {
    "core": [
+    "Hořovice, Sklenářka",
     "Hořovice, náměstí B.Němcové",
     "Březová",
     "Broumy, radnice"
@@ -306,7 +316,11 @@
      ],
      "why": "Hořovice :15 → Broumy, radnice, 40 min; Broumy :02 back, 43 min. 2 buses (waits 7 at Broumy, 30 at Hořovice)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Hořovice, Sklenářka"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "529": {
    "core": [
@@ -342,6 +356,7 @@
    "core": [
     "Hořovice, železniční stanice",
     "Hořovice, náměstí B.Němcové",
+    "Jince, náměstí",
     "Jince, sokolovna",
     "Příbram, autobusové nádraží"
    ],
@@ -372,7 +387,12 @@
      ],
      "why": "Hořovice, železniční stanice :57 → Příbram via Felbabka, rozcestí and Křešín (the path of the 15:57 and 17:57; 16:57 and 18:57 go direct), 65 min; Příbram :57 → Hořovice direct, 58 min (2-minute turn at Hořovice as in the timetable; 15:51 from Archiv runs via Křešín too). 3 buses (55-min wait at Příbram)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Hořovice, náměstí B.Němcové",
+    "Jince, náměstí"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "544": {
    "core": [
@@ -445,10 +465,15 @@
       "15:30"
      ]
     }
-   ]
+   ],
+   "timed_stops": [
+    "Komárov"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "545": {
    "core": [
+    "Hořovice, železniční stanice",
     "Hořovice, náměstí B.Němcové",
     "Komárov, Buzuluk",
     "Zaječov",
@@ -514,11 +539,16 @@
      ],
      "why": "Hořovice 16:35 → Zaječov via Hořovice, železniční stanice and Letná, 24 min; Zaječov 18:00 → Hořovice, 25 min (the real bus waits there 61 min too); every 120, window 16:30–18:30, where the Zaječov trips run. 1 bus."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Hořovice, železniční stanice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "546": {
    "core": [
     "Hořovice, náměstí B.Němcové",
+    "Hořovice, železniční stanice",
     "Komárov",
     "Strašice, ObÚ",
     "Rokycany, autobusové nádraží"
@@ -546,7 +576,12 @@
      ],
      "why": "Hořovice :09 → Rokycany, autobusové nádraží, 66 min; Rokycany :40 back, 66 min. 3 buses (waits 25 at Rokycany, 23 at Hořovice)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Komárov",
+    "Hořovice, železniční stanice"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "547": {
    "core": [
@@ -582,6 +617,7 @@
    "core": [
     "Hořovice, nemocnice",
     "Hořovice, železniční stanice",
+    "Hořovice, Sklenářka",
     "Cerhovice, náměstí",
     "Zbiroh, náměstí",
     "Praskolesy"
@@ -662,7 +698,11 @@
      ],
      "why": "Praskolesy 15:00 → Kotopeky → Hořovice, nemocnice 15:07 (the timed knot) → Zbiroh, náměstí, 47 min (the real through trip); Zbiroh 15:55 → nemocnice and on to Praskolesy by the 17:55 trip's road (stops set by hand: the 14:12 detours via Cerhovice, škola), 43 min (the real 15:55 ends at nemocnice, the game bus runs 7 min on, as the real 17:55 does); every 120, window 14:30–16:30; the 17:07 repeat at nemocnice is a nemocnice start in reality (the game bus starts 7 min earlier at Praskolesy). 1 bus."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Hořovice, Sklenářka"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "631": {
    "core": [
@@ -734,7 +774,11 @@
      ],
      "why": "Beroun, autobusové nádraží :28 → Brožíkova, Eternitka, Hýskov → Nižbor, u lípy, 23 min (the 13:25 and 14:21 start at Králův Dvůr, u zámku 7 min earlier and pass Beroun at :32 and :28); u lípy :09 back to Beroun, 22 min (13:14 and 14:14 are 5 min later). The Šnárová trips are kept out (notvia). The bus waits 18 min at u lípy, which the same bus fills with the 649 round to Žloukovice."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Beroun, autobusové nádraží"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "633": {
    "core": [
@@ -1117,6 +1161,7 @@
   },
   "640": {
    "core": [
+    "Jince, náměstí",
     "Zdice, náměstí",
     "Lochovice, náměstí",
     "Hostomice, náměstí",
@@ -1148,7 +1193,12 @@
      ],
      "why": "Zdice :30 → Jince, sokolovna via Lochovice and Hostomice, 52 min; Jince :31 → Zdice, 41 min; the 16:31 (and 13:31, 18:31) end at Hostomice, in the game the bus runs on to Zdice. 2 buses."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Jince, náměstí",
+    "Lochovice, náměstí"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "641": {
    "core": [
@@ -1214,7 +1264,11 @@
      ],
      "why": "Beroun :02 → Hořovice, nemocnice via Levín, farma, Zdice, Černín and Zdice, škola (the road of the 14:02), 51 min, timed so the bus passes Zdice, náměstí at :25 (15:07 and 17:07 really leave 5 min later by the Levín road and pass Zdice at :25 too); Hořovice :20 → Beroun via Levín, 51 min (15:20 runs via Zdice, škola and Levín, farma in 60). 3 buses."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Zdice, náměstí"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: transfer stops with guaranteed connections (PID data, garantovaný přestup) keep a scheduled stop in the game; real minute."
   },
   "642": {
    "core": [
