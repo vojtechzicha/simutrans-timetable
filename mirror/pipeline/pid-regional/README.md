@@ -133,3 +133,6 @@ The vehicles can remain from 2026 roster where possible, we'll do a sanity check
 - The pak path is the Mac checkout (`~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128`); the rebuild on 2 Nov
   data matched the published sheets except for pak objects the fleet desk added since (requested → exact, IDOL / DÚK / Příbram
   red-black paints).
+- **Timing points on the way** (owner, 3 Dec 2026, Ostředek): `lines.json` `timed_stops` on a line (the stop must be in its
+  `core`) gives each leg passing it a row at the real minute (slot + running time to the knot; 06_render `leg_rows`).
+  406, 770 and 798 at Ostředek; the stand layout is asked of the village session.

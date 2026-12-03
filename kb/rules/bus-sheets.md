@@ -170,6 +170,11 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   runs `--final` when all are done.
 
 
+- **A transfer terminal on the way is a timing point** (owner, 3 Dec 2026, Ostředek: "a transfer terminal. I'd like to keep it in
+  real game - aka have there scheduled stop"): the lines passing it get a timed entry there at the real minute (a through stop,
+  no loop rule), worked from the slot plus the running time to it (`lines.json` `timed_stops`; the stop must be a core point).
+  The card shows it as its own row; the stand layout comes from the village / engine session (stand bays, below).
+
 ## Bus stations in the game (stand bays; owner, 29 Nov 2026)
 - A road stand is one stop tile in one travel direction. A bus drives to the exact tile its schedule names, and only a choose
   sign moves it. Rows of plain through stands jam when many buses stand at once: a bus passes a standing bus only with the

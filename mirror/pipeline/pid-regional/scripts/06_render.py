@@ -99,7 +99,7 @@ def slot_clock(P, r):
     if P >= 240: return ' · '.join(hm(t) for t in ts)
     return ' · '.join(hm(t) for t in ts if 720 <= t < 1200) + ' …'
 
-def leg_rows(s):
+def leg_rows(s, timed=()):
     P = s['every']; rows = []
     for g in s['legs']:
         stop = f"{E(g['fr'])} <span class=\"arr\">→ {E(g['to'])}</span>"
@@ -123,6 +123,21 @@ def leg_rows(s):
         chk = f'<small>window slot without a real departure: {", ".join(hm(t) for t in win["empty"])}</small>' if win['empty'] else ''
         if P_ != P: fit += f"; written as every {P_}: its slots repeat every {P_} min within the every-{P} line"
         rows.append(f'<tr{" class=chk" if win["empty"] else ""}><td>{stop}</td><td class="n sv">{P_}</td><td class="n">{off}</td><td>{also}</td><td class="fit">{fit}{chk}</td></tr>')
+        # a timing point on the way (lines.json timed_stops; owner, 3 Dec 2026, Ostředek: "have there scheduled stop"): the bus
+        # leaves it at the real minute (a through stop keeps the real minute, no loop rule): slot + running time to it
+        for k in g.get('knots', []):
+            if k['stop'] not in timed or k['stop'] in (g['fr'], g['to']): continue
+            ks = sorted({(r + k['rt']) % P for r in g['real']})
+            tp = P
+            for p_ in range(1, P):
+                if P % p_ == 0 and len(ks) >= 2 and {(x + p_) % P for x in ks} == set(ks): tp = p_; break
+            kr = sorted({x % tp for x in ks}); kt = [(x - 60) % tp for x in kr]
+            koff = f'<span class="sv">{kt[0]}</span><small class="real">{slot_clock(tp, kr[0])}</small>'
+            kal = ' '.join(f'<span class="sv">{v}</span><small class="real">{slot_clock(tp, r)}</small>' for v, r in zip(kt[1:], kr[1:])) or '–'
+            dev = max(k.get('dev') or [0])
+            rows.append(f'<tr><td>{E(k["stop"])} <span class="arr">→ {E(g["to"])}</span><br><small>timing point on the way, real minute</small></td>'
+                        f'<td class="n sv">{tp}</td><td class="n">{koff}</td><td>{kal}</td><td class="fit">{k["rt"]} min after {E(g["fr"].split(", ")[-1])}; '
+                        + (f'on the real minute' if dev == 0 else f'up to {dev} min off the real departures') + '</td></tr>')
     return ''.join(rows)
 
 def day_line(g):
@@ -195,7 +210,7 @@ def card(L):
         P = s['every']; r = ros.get(s['name'], {})
         body += (f'<div class="sched"><h4>Simutrans line {E(s["name"])} · every {P} min · {s["need"]} bus{"es" if s["need"] != 1 else ""}</h4>'
                  + (f'<p class="lnote">{E(s["why"])}</p>' if s.get('why') else '')
-                 + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{leg_rows(s)}</tbody></table></div>')
+                 + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{leg_rows(s, CF['lines'].get(L, {}).get('timed_stops', ()))}</tbody></table></div>')
         dets = []
         for g in s['legs']:
             if g['untimed']: continue

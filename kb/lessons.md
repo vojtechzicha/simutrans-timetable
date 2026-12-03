@@ -573,3 +573,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   changes went on the sheet's change list. `git pull` again before publishing: the register moves while a session works.
 - A new line since the poll (X399, 697) shows "N more buses to come" instead of silently fewer buses; the save check now matches
   the feed's abbreviations ("Jiřičky, st.sil.") with the save's full names, which had shown built 401 as missing a stop.
+- **3 Dec (later):** "337 changed from every 60 to every 30 but I don't think so?" → it hadn't: the change list wrote "Every 120 → 60"
+  for an entry whose two values (:35 / :37) became one (:37). Say what the service does ("still one bus an hour"), not only the field.
+- **3 Dec (later):** "The ostředek is a transfer terminal … have there scheduled stop … ask the village session to export you
+  Ostředek and propose layout changes so all buses have their own stand" → 406, 770 and 798 get a timed Ostředek entry at the
+  real minute (`timed_stops`); the village session (an engine session) exports the area and tests a stand-bay layout for the
+  seven buses of the :00 pulse (real station: 2 stands).

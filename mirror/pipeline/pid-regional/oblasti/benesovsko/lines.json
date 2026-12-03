@@ -67,6 +67,7 @@
   "406": {
    "core": [
     "Praha, Roztyly",
+    "Ostředek",
     "Divišov, náměstí",
     "Vlašim, Terminál",
     "Pacov, autobusové nádraží"
@@ -116,7 +117,11 @@
      ],
      "why": "One circuit every 120: Roztyly 15:30 → Vlašim (70 min) → Vlašim 17:20 → Roztyly (70 min) → Roztyly 16:30 (18:30) → Pacov, autobusové nádraží (127 min) → Pacov 15:23 (17:23) → Roztyly (127 min). Every slot is a real departure; the buses leave Roztyly on arrival (0-minute turn as in the timetable)."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Ostředek"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: Ostředek is a transfer terminal (the hourly :00 pulse of 406, 770, 798 and 483) and keeps a scheduled stop in the game; the stand layout comes from the village session."
   },
   "401": {
    "core": [
@@ -1040,7 +1045,11 @@
      ],
      "why": "Benešov 16:15 → Sázava, autobusové stanoviště (72 min), Sázava 15:31 → Benešov (70 min). 2 buses."
     }
-   ]
+   ],
+   "timed_stops": [
+    "Ostředek"
+   ],
+   "timed_stops_why": "Owner, 3 Dec 2026: Ostředek is a transfer terminal (the hourly :00 pulse of 406, 770, 798 and 483) and keeps a scheduled stop in the game; the stand layout comes from the village session."
   },
   "799": {
    "core": [
@@ -2520,7 +2529,8 @@
  "sheet_intro": "With the Prague lines from Budějovická (332, 337, 339), Háje (382, 383) and Roztyly (401, 406, 408, 426), and the lines from the Jihočeský kraj and Vysočina that reach the okres.",
  "sheet_good_to_know": [
   "Outstation lines 339, 382 and 755 (the buses sleep at the far end) run at the inbound rate; their extra outbound departures are listed on the card.",
-  "X390 Rabyně – Slapy replaces 390 over the Slapy dam until 31 Dec 2027."
+  "X390 Rabyně – Slapy replaces 390 over the Slapy dam until 31 Dec 2027.",
+  "Ostředek is a timing point: 406, 770 and 798 have a timed entry there (the :00 transfer with 483, real minute); their cards give its values."
  ],
  "sheet_options": [
   "426's Prague trips with its Benešov short trips (they turn into each other at Vlašim)",
