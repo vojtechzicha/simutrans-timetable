@@ -349,6 +349,15 @@ for st in CF.get('stations') or []:
                 + '<div class="types"><table class="tlist"><thead><tr><th>Direction</th><th class="n">Stands</th><th>Buses at the same time</th></tr></thead><tbody>'
                 + ''.join(f'<tr><td>{E(r["dir"])}</td><td class="n">{E(str(r["stands"]))}</td><td>{E(r["lines"])}</td></tr>' for r in st['rows'])
                 + '</tbody></table></div>' + (f'<p class="sub">{E(st["note"])}</p>' if st.get('note') else ''))
+    # a labelled preview from the owner's game (owner, 3 Dec 2026: "so it is clear which stand is which line"), embedded so
+    # the sheet stays one file; the downscaled copy lives in assets/stations/
+    if st.get('image'):
+        import base64
+        _ip = os.path.join(HOME, st['image'])
+        if os.path.exists(_ip):
+            st_html += (f'<figure style="margin:8px 0"><img alt="{E(st["name"])}: stands" style="max-width:100%;height:auto;border-radius:6px" '
+                        f'src="data:image/jpeg;base64,{base64.b64encode(open(_ip, "rb").read()).decode()}">'
+                        + (f'<figcaption class="sub">{E(st["image_caption"])}</figcaption>' if st.get('image_caption') else '') + '</figure>')
     if st.get('stand_list'):
         st_html += ('<div class="types"><table class="tlist"><thead><tr><th>Stand</th><th>Where</th><th>Lines (shared only where they never meet)</th></tr></thead><tbody>'
                     + ''.join(f'<tr><td><b>{E(x["id"])}</b></td><td>{E(x["where"])}</td><td>{E(x["line"])}</td></tr>' for x in st['stand_list'])

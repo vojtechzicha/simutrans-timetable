@@ -1147,8 +1147,8 @@
    ],
    "stands": {
     "Divišov, náměstí": {
-     "*": "Divišov A3",
-     "arrive": "sets down at stand Divišov B1 (:10), then waits in a layover bay"
+     "*": "Divišov A2 (after 406)",
+     "arrive": "sets down at stand Divišov B2 (:10), then waits in a waiting bay (W1 / W2)"
     }
    }
   },
@@ -1184,8 +1184,8 @@
    ],
    "stands": {
     "Divišov, náměstí": {
-     "*": "Divišov A3",
-     "arrive": "sets down at stand Divišov B2 (:35), then waits in a layover bay"
+     "*": "Divišov A1 (after 791)",
+     "arrive": "sets down at stand Divišov B2 (:35), then waits in a waiting bay (W1 / W2)"
     }
    }
   },
@@ -2619,7 +2619,7 @@
  "stations": [
   {
    "name": "Ostředek",
-   "intro": "The :00 transfer: 7 stands, each bus its own. A stand bay takes the bus on its driving side, so stands are counted by the direction the bus drives through.",
+   "intro": "The :00 transfer: 7 stands in use and 1 spare, each bus its own. A stand bay takes the bus on its driving side, so stands go by the direction the bus drives through.",
    "rows": [
     {
      "dir": "Southbound (from Vodslivy and the D1)",
@@ -2632,93 +2632,102 @@
      "lines": "406 to Praha (:00), 770 to Uhlířské Janovice (:00), 798 to Sázava (:00), 483 (in :59, out :01, no turn)"
     }
    ],
-   "note": "The 770 trips that end at Ostředek (14:00, 16:00) and the 798 that ends and starts there at 14:00 take the place of a through bus: no extra stand. On today's stop tiles with no new road; one stand spare. Checked only in a short run. 770 and 770 Ostředek are one PID line: the short trips run when the through bus does not, so its two stands are free for them.",
+   "note": "On today's stop tiles, no new road, one-way signs unchanged. Tried for two hours on a copy of the save: every bus in its own bay, every departure on its minute. 770 and 770 Ostředek are one PID line and never meet, so they share 770's stands.",
    "stand_list": [
     {
      "id": "Ostředek 1",
-     "where": "2898,2473, west kerb (southbound)",
-     "line": "770 to Benešov; 770 Ostředek leaving for Benešov (even hours: they never meet)"
+     "where": "2898,2473, west kerb, southbound",
+     "line": "770 to Benešov (:00); 770 Ostředek leaving for Benešov"
     },
     {
      "id": "Ostředek 2",
-     "where": "2898,2473, east kerb (northbound)",
-     "line": "798 to Sázava"
+     "where": "2898,2473, east kerb, northbound",
+     "line": "798 to Sázava (:00)"
     },
     {
      "id": "Ostředek 3",
-     "where": "2898,2475, west kerb (southbound)",
-     "line": "798 to Benešov"
+     "where": "2898,2475, west kerb, southbound",
+     "line": "798 to Benešov (:00)"
     },
     {
      "id": "Ostředek 4",
-     "where": "2898,2475, east kerb (northbound)",
-     "line": "770 to Uhlířské Janovice; 770 Ostředek arriving from Benešov (even hours: they never meet)"
+     "where": "2898,2475, east kerb, northbound",
+     "line": "770 to Uhlířské Janovice (:00); 770 Ostředek arriving from Benešov"
     },
     {
      "id": "Ostředek 5",
-     "where": "2897,2473 (southbound)",
-     "line": "406 to Vlašim / Pacov"
+     "where": "2897,2473, west loop, southbound",
+     "line": "406 to Vlašim / Pacov (:02)"
     },
     {
      "id": "Ostředek 6",
-     "where": "2899,2475 (northbound)",
-     "line": "483 (arrives and leaves here)"
+     "where": "2899,2475, east loop, northbound",
+     "line": "483 (in :59, out :01)"
     },
     {
      "id": "Ostředek 7",
-     "where": "2899,2473 or 2900,2475 (northbound; not settled)",
-     "line": "406 to Praha"
+     "where": "2900,2475, east loop, northbound",
+     "line": "406 to Praha (:00)"
+    },
+    {
+     "id": "Ostředek 8",
+     "where": "2899,2473, east loop, southbound",
+     "line": "spare (for example the short 770 / 798 trips)"
     }
-   ]
+   ],
+   "image": "assets/stations/ostredek-stands-1100.jpg",
+   "image_caption": "Blue: buses from Vodslivy and the D1 (southbound). Orange: from Mžižovice, Čakov and Třemošnice (northbound)."
   },
   {
    "name": "Divišov, náměstí",
-   "intro": "5 stands and 2 layover bays. Lines share a stand only where they never meet there.",
+   "intro": "4 stands and 2 waiting bays. The square is a one-way ring: the north lane runs westbound, the south lane eastbound, the main road both ways between them.",
    "rows": [
     {
      "dir": "Towards Vlašim and Uhlířské Janovice (real stand A)",
-     "stands": 3,
-     "lines": "791 (:15), 406 (:16); 790 (:20) and 789 (:25, odd hours) one after the other"
+     "stands": 2,
+     "lines": "791 (:15), 406 (:16); then 790 (:20) and, odd hours, 789 (:25) on the same stands"
     },
     {
      "dir": "Towards Benešov and Praha (real stand B)",
      "stands": 2,
-     "lines": "791 (:45), 406 (:46); 789 sets down at :10 and 790 at :35, when they are free"
+     "lines": "791 (:45), 406 (:46); 789 sets down at :10 and 790 at :35"
     },
     {
-     "dir": "Layover bays",
+     "dir": "Waiting bays",
      "stands": 2,
-     "lines": "789 (:10–:25) and 790 (:35–:20)"
+     "lines": "790 (:35–:20), 789 (:10–:25)"
     }
    ],
-   "note": "Tiles not chosen yet; not tried in the game.",
+   "note": "Not tried with buses yet: 790 and 789 take A1 / A2 5 and 9 minutes after 791 and 406 leave (2 minutes did not fit at Pelhřimov; 5–9 probably does). A third A stand at 2925,2519 needs the old stop removed first.",
    "stand_list": [
     {
      "id": "Divišov A1",
-     "where": "towards Vlašim",
-     "line": "791 to Uhlířské Janovice / Český Šternberk, Čejkovice"
+     "where": "2930,2518, south kerb",
+     "line": "791 to Uhlířské Janovice / Český Šternberk, Čejkovice (:15), then 790 (:20)"
     },
     {
      "id": "Divišov A2",
-     "where": "towards Vlašim",
-     "line": "406 to Vlašim / Pacov"
-    },
-    {
-     "id": "Divišov A3",
-     "where": "towards Vlašim",
-     "line": "790 (leaves :20), then 789 (leaves :25, odd hours): 789 comes off its layover bay only after 790 has left"
+     "where": "2930,2519, south kerb (stand with waiting bay)",
+     "line": "406 to Vlašim / Pacov (:16), then 789 (:25, odd hours)"
     },
     {
      "id": "Divišov B1",
-     "where": "towards Benešov",
-     "line": "791 to Benešov (:45); 789 sets down here at :10"
+     "where": "2930,2518, north kerb",
+     "line": "791 to Benešov (:45)"
     },
     {
      "id": "Divišov B2",
-     "where": "towards Benešov",
-     "line": "406 to Praha (:46); 790 sets down here at :35"
+     "where": "2930,2517, north kerb (stand with waiting bay)",
+     "line": "406 to Praha (:46); 789 sets down at :10, 790 at :35"
+    },
+    {
+     "id": "W1, W2",
+     "where": "the waiting bays of A2 and B2",
+     "line": "790 waits :35–:20, 789 :10–:25"
     }
-   ]
+   ],
+   "image": "assets/stations/divisov-stands-1100.jpg",
+   "image_caption": "Blue: towards Vlašim (A). Orange: towards Benešov and Praha (B). Green: waiting bays."
   }
  ]
 }
