@@ -579,3 +579,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   Ostředek and propose layout changes so all buses have their own stand" → 406, 770 and 798 get a timed Ostředek entry at the
   real minute (`timed_stops`); the village session (an engine session) exports the area and tests a stand-bay layout for the
   seven buses of the :00 pulse (real station: 2 stands).
+- **3 Dec (later):** "don't you have Ostředek and Divišov in the wrong order for the back trip? Are you sure you didn't mix the
+  branches of 406?" → the values were right (checked trip by trip: Vlašim 13:20 → Divišov 13:46 → Ostředek 14:00), but the rows
+  were in core-point order and each listed its own clock times from 12:00, so the pairs could not be read. Timing-point rows now
+  follow the route and show the same buses' times as the leg's terminal row.

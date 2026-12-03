@@ -125,15 +125,22 @@ def leg_rows(s, timed=()):
         rows.append(f'<tr{" class=chk" if win["empty"] else ""}><td>{stop}</td><td class="n sv">{P_}</td><td class="n">{off}</td><td>{also}</td><td class="fit">{fit}{chk}</td></tr>')
         # a timing point on the way (lines.json timed_stops; owner, 3 Dec 2026, Ostředek: "have there scheduled stop"): the bus
         # leaves it at the real minute (a through stop keeps the real minute, no loop rule): slot + running time to it
-        for k in g.get('knots', []):
+        # in route order (owner, 3 Dec 2026: "Ostředek and Divišov in the wrong order for the back trip"), and each row's clock
+        # times are those of the same buses as the terminal row (13:20 → 13:46 → 14:00), not a list of its own from 12:00
+        lead = sorted({t % 1440 for r in g['real'] for t in range(r, r + 1440, P) if 720 <= t % 1440 < 1200})
+        for k in sorted(g.get('knots', []), key=lambda k: k['rt']):
             if k['stop'] not in timed or k['stop'] in (g['fr'], g['to']): continue
             ks = sorted({(r + k['rt']) % P for r in g['real']})
             tp = P
             for p_ in range(1, P):
                 if P % p_ == 0 and len(ks) >= 2 and {(x + p_) % P for x in ks} == set(ks): tp = p_; break
             kr = sorted({x % tp for x in ks}); kt = [(x - 60) % tp for x in kr]
-            koff = f'<span class="sv">{kt[0]}</span><small class="real">{slot_clock(tp, kr[0])}</small>'
-            kal = ' '.join(f'<span class="sv">{v}</span><small class="real">{slot_clock(tp, r)}</small>' for v, r in zip(kt[1:], kr[1:])) or '–'
+            def kclock(r_):
+                if 60 % tp == 0: return ':%02d' % (r_ % 60)
+                ts = [(x + k['rt']) % 1440 for x in lead if (x + k['rt']) % tp == r_ % tp]
+                return ' · '.join(hm(x) for x in ts) + (' …' if tp < 240 else '')
+            koff = f'<span class="sv">{kt[0]}</span><small class="real">{kclock(kr[0])}</small>'
+            kal = ' '.join(f'<span class="sv">{v}</span><small class="real">{kclock(r)}</small>' for v, r in zip(kt[1:], kr[1:])) or '–'
             dev = max(k.get('dev') or [0])
             rows.append(f'<tr><td>{E(k["stop"])} <span class="arr">→ {E(g["to"])}</span><br><small>timing point on the way, real minute</small></td>'
                         f'<td class="n sv">{tp}</td><td class="n">{koff}</td><td>{kal}</td><td class="fit">{k["rt"]} min after {E(g["fr"].split(", ")[-1])}; '
