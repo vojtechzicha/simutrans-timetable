@@ -14,6 +14,11 @@ O = sys.argv[1]
 tm = lambda s: int(s.split(':')[0]) * 60 + int(s.split(':')[1]); hm = lambda t: '%d:%02d' % (t // 60 % 24, t % 60)
 SH = json.load(open(os.path.join(HOME, 'config.json'), encoding='utf-8'))
 LIVE = os.path.join(HOME, SH['live']['dir'])
+
+# the polls of config.live.trips_frozen days name trips of an older feed: read them through 02b_live_map.py's map (3 Dec 2026)
+_FZ = SH['live'].get('trips_frozen') or {}
+_TMAP = json.load(open(os.path.join(HOME, 'data', 'derived', 'live_tid_map.json'), encoding='utf-8')) if _FZ and os.path.exists(os.path.join(HOME, 'data', 'derived', 'live_tid_map.json')) else {}
+def live_tid(day, tid): return _TMAP.get(tid, 'old:' + tid) if day in _FZ.get('days', []) else tid
 import datetime   # working days only: the sheets are the working-day timetable
 DAYS = sys.argv[2:] or sorted(d for d in os.listdir(LIVE) if os.path.exists(os.path.join(LIVE, d, 'polls.jsonl'))
                              and datetime.date.fromisoformat(d).weekday() < 5)
@@ -48,6 +53,7 @@ for day in DAYS:
     for ln in open(os.path.join(LIVE, day, 'polls.jsonl'), encoding='utf-8'):
         r = json.loads(ln); t = tm(r['t'][11:16])
         for v, route, tid, stp, *_ in r['buses']:
+            tid = live_tid(day, tid)
             if stp in ('on_track', 'at_stop') and (v, tid) not in seen: seen[(v, tid)] = t
     seq = collections.defaultdict(list); by_tid = collections.defaultdict(list)
     for (v, tid), t in seen.items(): seq[v].append((t, tid)); by_tid[tid].append(v)

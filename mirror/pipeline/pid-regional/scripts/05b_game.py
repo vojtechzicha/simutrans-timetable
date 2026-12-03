@@ -51,6 +51,17 @@ for L, c in C.items():
                 for cnd in cmp_.cands(h):
                     f = cmp_.fuzzy(cnd, list(day))
                     if f: hit = f; fixes[h] = day[f]; break
+            if not hit:
+                # the feed's own abbreviations ("Jiřičky, st.sil.") against a game halt written in full ("Jiřičky, státní
+                # silnice"), 3 Dec 2026: each abbreviated token a prefix of the game's token in the same place
+                for cnd in cmp_.cands(h):
+                    gt = re.findall(r'\w+\.?', re.sub(r'\s*\[[^\]]*\]', '', cnd).lower())
+                    ab = lambda a, b: a == b or (a.endswith('.') and b.rstrip('.').startswith(a[:-1])) or (b.endswith('.') and a.rstrip('.').startswith(b[:-1]))
+                    for k in day:
+                        mt = re.findall(r'\w+\.?', k.lower())
+                        if len(mt) == len(gt) and all(ab(a, b) for a, b in zip(mt, gt)):
+                            hit = k; fixes[h] = day[k]; break
+                    if hit: break
             if hit: matched.add(hit)
             else: extra.append(h)
         missing = [model[k] for k in model if k not in matched and not model[k].startswith('Praha, ')]

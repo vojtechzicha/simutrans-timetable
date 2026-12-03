@@ -31,6 +31,11 @@ SH = json.load(open(os.path.join(HOME, 'config.json'), encoding='utf-8'))
 LIVE = os.path.join(HOME, SH['live']['dir']); DAYS = SH['live']['days']
 hm = lambda t: '%d:%02d' % (t // 60 % 24, t % 60)
 
+# the polls of config.live.trips_frozen days name trips of an older feed: read them through 02b_live_map.py's map (3 Dec 2026)
+_FZ = SH['live'].get('trips_frozen') or {}
+_TMAP = json.load(open(os.path.join(DER, 'live_tid_map.json'), encoding='utf-8')) if _FZ and os.path.exists(os.path.join(DER, 'live_tid_map.json')) else {}
+def live_tid(day, tid): return _TMAP.get(tid, 'old:' + tid) if day in _FZ.get('days', []) else tid
+
 # ---------------------------------------------------------------- live map
 def read_day(day):
     seen = collections.defaultdict(list); busy = collections.defaultdict(list); info = {}
@@ -41,6 +46,7 @@ def read_day(day):
         r = json.loads(ln); t = int(r['t'][11:13]) * 60 + int(r['t'][14:16])
         for v, route, tid, stp, *_ in r['buses']:
             if stp not in ('on_track', 'at_stop'): continue          # before / after the trip: the bus is not on it yet
+            tid = live_tid(day, tid)
             k = (v, tid)
             if k not in span: span[k] = [t, t, route]
             else: span[k][1] = t
@@ -74,7 +80,7 @@ def tlen(ty):
     return f"{m.group(1)}.{m.group(2)} m" if m.lastindex and m.lastindex >= 2 and m.group(2) else f"{m.group(1)} m"
 
 # ---------------------------------------------------------------- pak objects
-PAKDIR = os.path.join(SH['pak']['repo'], 'build')
+PAKDIR = os.path.join(os.path.expanduser(SH['pak']['repo']), 'build')
 INST = {}
 for pk in SH['pak']['packages']:
     for f in glob.glob(os.path.join(PAKDIR, pk, '*.dat')):
@@ -195,21 +201,27 @@ for k, ev in EV.items():
 for v in cand: cand[v].sort()
 owner = {}
 # 6. the published roster first (keep_roster): (oblast, PID line, Simutrans line name) -> its seen and designed buses
-PUB = {}; PUBWHY = {}
+PUB = {}; PUBWHY = {}; PUBSEEN = {}
 for o in SH['oblasti']:
     pp = os.path.join(HOME, 'oblasti', o['id'], 'data', 'derived', 'roster_published.json')
     if os.path.exists(pp):
         for L_, rs in json.load(open(pp, encoding='utf-8'))['lines'].items():
             for r in rs:
                 PUB[(o['id'], L_, r['name'])] = ([b['num'] for b in r.get('seen', [])], [b['num'] for b in r.get('designed', [])])
+                for b in r.get('seen', []): PUBSEEN[(o['id'], L_, r['name'], b['num'])] = b.get('seen', '')
                 for b in r.get('designed', []): PUBWHY[(o['id'], L_, r['name'], b['num'])] = b.get('why', '').removeprefix('kept from the published sheet: ')
-KEPT = set()
+KEPT = set(); KEEP_ALWAYS = SH['live'].get('keep_published') == 'always'
 for k in K:
     pub = PUB.get((k[0], k[1], SM[k]['name']))
     if not pub: continue
     j = 0
     for n in pub[0]:
         v = int(n) if n.isdigit() else n
+        # config.live.keep_published "always" (3 Dec 2026, the 13 Dec timetable read before the next poll; owner: "The vehicles
+        # can remain from 2026 roster where possible"): a published bus stays on its line also where the new trips no longer
+        # carry its 2 Nov evidence, up to the line's need
+        if v not in EV[k] and KEEP_ALWAYS and not prague_bus(v) and v not in owner.values() and j < NEED[k]:
+            EV[k][v] = (60, PUBSEEN.get((k[0], k[1], SM[k]['name'], n), '') or 'kept from the published sheet')
         if v in EV[k] and v not in owner.values() and j < NEED[k]: owner[(k, j)] = v; KEPT.add(v); j += 1
 # published buses of a PID line that its changed Simutrans lines no longer hold (340 split into 340 + 340 Masarykova): offered
 # first to the line's other Simutrans lines, so the owner moves those buses instead of adding others
@@ -228,7 +240,7 @@ for k in K:
     for n in pub[1]:
         v = int(n) if n.isdigit() else n
         # busy in the window only on its own PID line's trips is no reason to drop it (340 Masarykova's buses run 340 trips)
-        if v not in RES and v not in KEPT and not prague_bus(v) and not any(f < W[1] and l > W[0] and r != k[1] for f, l, r, *_ in BUSY.get(v, [])):
+        if v not in RES and v not in KEPT and not prague_bus(v) and (KEEP_ALWAYS or not any(f < W[1] and l > W[0] and r != k[1] for f, l, r, *_ in BUSY.get(v, []))):
             RES[v] = k; cand.pop(v, None)
 def try_assign(v, vis):
     for dd, k in cand[v]:

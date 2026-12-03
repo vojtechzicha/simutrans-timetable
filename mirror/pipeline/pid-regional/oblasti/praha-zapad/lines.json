@@ -8,7 +8,7 @@
     "Kosoř",
     "Praha, Nádraží Radotín"
    ],
-   "note": "Praha, Zličín – Chrášťany – Jinočany – Dobříč – Tachlovice – Chýnice – Vysoký Újezd, Kuchař – Roblín, Kuchařík – Třebotov – Kosoř – Praha, Nádraží Radotín. Every 2 hours by one bus: Zličín :22 at odd hours (13:22, 15:22, 17:22, 19:23), Radotín :13 at even hours (10:13–20:13), exact. Off the pattern: Zličín 8:53, 12:14, 21:26; Radotín 5:43, 7:13; Kosoř 4:30 and Tachlovice 22:40 (stops on the path of 309).",
+   "note": "Praha, Zličín – Chrášťany – Jinočany – Dobříč – Tachlovice – Chýnice – Vysoký Újezd, Kuchař – Roblín, Kuchařík – Choteč – Třebotov – Kosoř – Praha, Nádraží Radotín. Every 2 hours by one bus: Zličín :18 at odd hours (13:18, 15:18, 17:18, 19:19), Radotín :13 at even hours (10:13–20:13), exact. Off the pattern: Zličín 8:48, 12:18; Radotín 5:43, 7:13; Kosoř 4:26 and Tachlovice 22:37 (stops on the path of 309).",
    "sim": [
     {
      "name": "309",
@@ -18,7 +18,7 @@
        "fr": "Praha, Zličín",
        "to": "Praha, Nádraží Radotín",
        "at": [
-        "15:22"
+        "15:18"
        ]
       },
       {
@@ -29,7 +29,7 @@
        ]
       }
      ],
-     "why": "Zličín :22 at odd hours → Jinočany, Tachlovice, Chýnice, Vysoký Újezd, Kuchař, Roblín, Kuchařík, Třebotov, Kosoř → Nádraží Radotín, 47 min; Radotín :13 at even hours back the same way, 47 min. One bus, the real one's round (4 min at Radotín, 22 at Zličín)."
+     "why": "Zličín :18 at odd hours → Jinočany, Tachlovice, Chýnice, Vysoký Újezd, Kuchař, Roblín, Kuchařík, Choteč, Třebotov, Kosoř → Nádraží Radotín, 52 min; Radotín :13 at even hours back the same way, 51 min. One bus (3 min at Radotín, 14 at Zličín)."
     }
    ]
   },
@@ -74,7 +74,7 @@
     "Mořina",
     "Řevnice, nádraží"
    ],
-   "note": "Praha, Zličín – Chrášťany – Rudná – Nučice – Mezouň – Vysoký Újezd – Lužce – Bubovice – Mořina – Mořinka – Lety – Dobřichovice – Lety – Řevnice, nádraží. Hourly all day and exact: Zličín :45 to Řevnice (7:45–18:45), Řevnice :12 back. In the afternoon peak Mořina short trips run between them (Zličín 15:15, 16:15, 17:15, Mořina 16:19, 17:19; their buses sleep at Mořina), so Zličín – Mořina is every 30: two Simutrans lines, 311 and 311 Mořina. Off the pattern: Řevnice 5:22, 6:25, 10:05 and the morning, evening and Mořinka trips.",
+   "note": "Praha, Zličín – Chrášťany – Rudná – Nučice – Mezouň – Vysoký Újezd – Lužce – Bubovice – Mořina – Mořinka – Lety – Dobřichovice – Lety – Řevnice, nádraží. Hourly all day and exact: Zličín :45 to Řevnice (7:45–18:45), Řevnice :11 back. In the afternoon peak Mořina short trips run between them (Zličín 15:15, 16:15, 17:15, Mořina 16:19, 17:19; their buses sleep at Mořina), so Zličín – Mořina is every 30: two Simutrans lines, 311 and 311 Mořina. Off the pattern: Řevnice 5:22, 6:25, 10:05 and the morning, evening and Mořinka trips.",
    "sim": [
     {
      "name": "311",
@@ -91,11 +91,11 @@
        "fr": "Řevnice, nádraží",
        "to": "Praha, Zličín",
        "at": [
-        12
+        11
        ]
       }
      ],
-     "why": "Zličín :45 → Rudná, Nučice, Mezouň, Vysoký Újezd, Bubovice, Mořina, Mořinka, Lety, Dobřichovice → Řevnice, nádraží, 77 min; Řevnice :12 back, 79 min. 3 buses (10 min at Řevnice, 14 at Zličín)."
+     "why": "Zličín :45 → Rudná, Nučice, Mezouň, Vysoký Újezd, Bubovice, Mořina, Mořinka, Lety, Dobřichovice → Řevnice, nádraží, 78 min; Řevnice :11 back, 80 min. 3 buses (8 min at Řevnice, 14 at Zličín)."
     },
     {
      "name": "311 Mořina",
@@ -122,7 +122,7 @@
        ]
       }
      ],
-     "why": "The afternoon short trips: Zličín :15 → Mořina by the road without Bubovice, 43 min; Mořina :19 back, 44 min (real 15:15–17:15 out, 16:19 and 17:19 back). 2 buses (21 min at Mořina, 12 at Zličín)."
+     "why": "The afternoon short trips: Zličín :15 → Mořina by the road without Bubovice, 44 min; Mořina :19 back, 44 min (real 15:15–17:15 out, 16:19 and 17:19 back). 2 buses (20 min at Mořina, 12 at Zličín)."
     }
    ]
   },
@@ -134,7 +134,7 @@
     "Roblín",
     "Černošice, železniční zastávka"
    ],
-   "note": "Praha, Nádraží Radotín – Kosoř – Třebotov – Choteč – Roblín – Solopisky – Černošice, železniční zastávka. Radotín :43 every hour all day (to Černošice, Roblín or only Choteč); towards Radotín hourly at Choteč :19 (14:19–18:19), from Choteč, Černošice or Roblín, and the buses turn at Radotín in 3 min (:40 → :43). One Simutrans line to Černošice: the trips that end at Choteč or Roblín run on in the game. Off the pattern: the Choteč short trips Radotín 13:13, 15:13, 17:13, 19:13 (one bus every 2 hours, back from Choteč 14:19, 16:19, 18:19, which are three of the hourly :19 back slots, so only the way out is off), the Černošice – Roblín shuttle 16:46 / 16:58 and Roblín 18:33.",
+   "note": "Praha, Nádraží Radotín – Kosoř – Třebotov – Choteč – Roblín – Solopisky – Černošice, železniční zastávka. Radotín :43 every hour all day (to Černošice, Roblín or only Choteč); towards Radotín hourly at Choteč :19 (14:19–18:19), from Choteč, Černošice or Roblín, and the buses turn at Radotín in 3 min (:40 → :43). One Simutrans line to Černošice: the trips that end at Choteč or Roblín run on in the game. Off the pattern: the Choteč short trips Radotín 13:13, 15:13, 17:13, 19:13 (one bus every 2 hours, back from Choteč 14:19, 16:19, 18:19, which are three of the hourly :19 back slots, so only the way out is off), the Černošice – Roblín shuttle 16:46 / 16:58 and Roblín 18:37.",
    "sim": [
     {
      "name": "313",
@@ -147,7 +147,7 @@
        "at": [
         43
        ],
-       "rt": 55
+       "rt": 51
       },
       {
        "fr": "Černošice, železniční zastávka",
@@ -156,11 +156,11 @@
        "knot_at": [
         19
        ],
-       "knot_rt": 24,
-       "rt": 43
+       "knot_rt": 20,
+       "rt": 39
       }
      ],
-     "why": "Radotín :43 → Kosoř, Třebotov, Choteč, Roblín, Kuchařík, Vysoký Újezd, Kuchař, Vysoký Újezd, Kozolupy, Mořina, Trněný Újezd, Roblín, Kala, Solopisky → Černošice, železniční zastávka, 55 min, the path of the 13:43 and 15:43 trips (14:43 goes direct by Roblín, Kuchařík in 45 min). Back from Černošice :55 so as to pass Choteč at :19, 43 min, the path and times of the 14:57 trip (knot running time 24 min, set by hand to that trip's own; the morning trips take 27). 2 buses. The card's knot check shows Choteč 3 min off on the way back: it uses the median running time of all Černošice trips (27 min), not the 24 set here."
+     "why": "Radotín :43 → Kosoř, Třebotov, Choteč, Roblín, Kuchařík, Vysoký Újezd, Kuchař, Vysoký Újezd, Kozolupy, Mořina, Trněný Újezd, Roblín, Kala, Solopisky → Černošice, železniční zastávka, 51 min, the path of the 13:43 and 15:43 trips (14:43 goes direct by Roblín, Kuchařík in 41 min). Back from Černošice :59 so as to pass Choteč at :19, 39 min, the path and times of the 15:01 trip (knot running time 20 min, set by hand to that trip's own; the real 15:01 passes Choteč at 15:21). 2 buses."
     }
    ]
   },
@@ -170,7 +170,7 @@
     "Mníšek pod Brdy, náměstí",
     "Mníšek pod Brdy, Stříbrná Lhota"
    ],
-   "note": "Praha, Smíchovské nádraží – Lahovice – Jíloviště – Klínec – Líšnice – Řitka – Mníšek pod Brdy, náměstí – sídliště – Stříbrná Lhota. Smíchovské nádraží every 30 in the afternoon (:10 / :40, 14:10–18:40); from Stříbrná Lhota hourly at :06 with 16:36 extra. The buses sleep at Stříbrná Lhota (first trips 4:47–7:58 start there), so the afternoon is an outflow: the line is timed both ways at its inbound rate, three slots per 2 hours each way, exact. The out slots are the departures whose buses turn at Stříbrná Lhota in 15 min (15:10, 15:40, 16:10); 14:40, 16:40 and 18:40 (buses going home) are off the pattern, as are 12:00, 13:00 and 19:15 and the Mníšek pod Brdy, náměstí short trips.",
+   "note": "Praha, Smíchovské nádraží – Lahovice – Jíloviště – Klínec – Líšnice – Řitka – Mníšek pod Brdy, náměstí – sídliště – Stříbrná Lhota. Smíchovské nádraží every 30 in the afternoon (:10 / :40, 14:10–18:40); from Stříbrná Lhota hourly at :07 (14:07–17:07) with 16:37 extra. The buses sleep at Stříbrná Lhota (first trips 4:54–7:59 start there), so the afternoon is an outflow: the line is timed both ways at its inbound rate, three slots per 2 hours each way, exact. The out slots are the departures whose buses turn at Stříbrná Lhota in 17 min (15:10, 15:40, 16:10); 14:40, 16:40 and 18:40 (buses going home) are off the pattern, as are 12:00, 13:00 and 19:15 and the Mníšek pod Brdy, náměstí short trips.",
    "sim": [
     {
      "name": "320",
@@ -189,13 +189,13 @@
        "fr": "Mníšek pod Brdy, Stříbrná Lhota",
        "to": "Praha, Smíchovské nádraží",
        "at": [
-        "16:06",
-        "16:36",
-        "17:06"
+        "16:07",
+        "16:37",
+        "17:07"
        ]
       }
      ],
-     "why": "Smíchovské nádraží 15:10, 15:40, 16:10 (every 120) → Jíloviště, Klínec, Líšnice, Řitka, Mníšek pod Brdy → Stříbrná Lhota, 41 min; Stříbrná Lhota 16:06, 16:36, 17:06 back, 41 min. 3 buses (15 min at Stříbrná Lhota, 23 at Smíchovské nádraží)."
+     "why": "Smíchovské nádraží 15:10, 15:40, 16:10 (every 120) → Jíloviště, Klínec, Líšnice, Řitka, Mníšek pod Brdy → Stříbrná Lhota, 40 min; Stříbrná Lhota 16:07, 16:37, 17:07 back, 40 min. 3 buses (17 min at Stříbrná Lhota, 23 at Smíchovské nádraží)."
     }
    ]
   },
@@ -331,7 +331,7 @@
     "Hostivice, Ve Vilkách",
     "Jeneč, Lidická"
    ],
-   "note": "Praha, Zličín – Chýně – Hostivice, Břve – Hostivice, centrum – Hostivice, Ve Vilkách – Jeneč, Lidická. Every 20 to Jeneč from 14:53 to 17:13 (Zličín :13 / :33 / :53), back from Jeneč :07 / :27 / :47 (15:06–17:47), the buses turning at Jeneč in 3 min; midday and evening hourly to Hostivice, Ve Vilkách only (Zličín :20, Ve Vilkách :07). Modelled at the every-20 peak. Off the pattern: the midday and evening Ve Vilkách trips and 13:05, 13:29, 13:59, 14:28 (every 30 before the peak).",
+   "note": "Praha, Zličín – Chýně – Hostivice, Břve – Hostivice, centrum – Hostivice, Ve Vilkách – Jeneč, Lidická. Every 20 to Jeneč from 14:53 to 17:13 (Zličín :13 / :33 / :53), back from Jeneč :07 / :27 / :47 (15:06–17:47), the buses turning at Jeneč in 3 min; until 12:07 hourly to Hostivice, Ve Vilkách only (Zličín :20, Ve Vilkách :07); in the evening the 19:30 still runs to Jeneč, the 20:22 and 21:22 to Ve Vilkách. Modelled at the every-20 peak. Off the pattern: the midday and evening trips and 13:05, 13:29, 13:59, 14:28 (every 30 before the peak).",
    "sim": [
     {
      "name": "336",
@@ -364,7 +364,7 @@
     "Hradištko, zámek",
     "Hradištko, Pikovice, most"
    ],
-   "note": "Praha, Smíchovské nádraží – Zbraslav – Strnady – Měchenice – Davle – Štěchovice – Hradištko – Hradištko, Pikovice, most. Hourly in the afternoon: Smíchovské nádraží :58 (14:58–17:58), Pikovice :29 (14:29, 15:29, 16:29; 17:34). Anchor set to 15:30: at 16:00 the second Pikovice slot of the window falls on 17:34, five minutes off; at 15:00–17:00 the line's own hourly pattern runs (the 282 rule). Off the pattern: Smíchovské nádraží 13:20, 14:25, 18:25, 19:20; Pikovice 17:34; the Hradištko, zámek and Štěchovice short trips.",
+   "note": "Praha, Smíchovské nádraží – Zbraslav – Strnady – Měchenice – Davle – Štěchovice – Hradištko – Hradištko, Pikovice, most. Hourly in the afternoon: Smíchovské nádraží :55 (14:55–17:55), Pikovice :29 (14:29, 15:29, 16:29; 17:34). Anchor set to 15:30: at 16:00 the second Pikovice slot of the window falls on 17:34, five minutes off; at 15:00–17:00 the line's own hourly pattern runs (the 282 rule). Off the pattern: Smíchovské nádraží 13:20, 14:25, 18:25, 19:20; Pikovice 17:34; the Hradištko, zámek and Štěchovice short trips.",
    "sim": [
     {
      "name": "338",
@@ -374,7 +374,7 @@
        "fr": "Praha, Smíchovské nádraží",
        "to": "Hradištko, Pikovice, most",
        "at": [
-        58
+        55
        ]
       },
       {
@@ -385,7 +385,7 @@
        ]
       }
      ],
-     "why": "Smíchovské nádraží :58 → Zbraslav, Davle, Štěchovice, Hradištko, zámek, osada → Pikovice, most, 49 min; Pikovice :29 back, 50 min. 3 buses (42 min at Pikovice, 39 at Smíchovské nádraží, as in the real timetable)."
+     "why": "Smíchovské nádraží :55 → Zbraslav, Davle, Štěchovice, Hradištko, zámek, osada → Pikovice, most, 49 min; Pikovice :29 back, 50 min. 3 buses (45 min at Pikovice, 36 at Smíchovské nádraží, as in the real timetable)."
     }
    ],
    "anchor": "15:30"
@@ -393,7 +393,7 @@
   "340": {
    "core": [
     "Praha, Dejvická",
-    "Roztoky, nádraží [PZ]",
+    "Roztoky, nádraží",
     "Roztoky, Levý Hradec"
    ],
    "note": "Praha, Dejvická – Podbaba – Sedlecký přívoz – Roztoky, nádraží – Tyršovo náměstí – rozcestí Žalov – Přemyslovská / Levý Hradec (buses arrive at Přemyslovská and leave from Levý Hradec). In the afternoon peak Dejvická sends 8 an hour: :11 :17 :23 :41 :47 :53 to Přemyslovská by the direct road, and :29 :59 to Roztoky, nádraží, where the bus goes on at once as 359 round the town (17. listopadu, Masarykova, Solníky, Obránců míru) to Levý Hradec; 6 an hour come back (Levý Hradec :02 :09 :24 :32 :54 by the direct road, and Roztoky, nádraží :50, the 359 bus that left Levý Hradec at :39 round the town). The afternoon is an outflow (8 out, 6 back), so the line is timed both ways at the inbound rate, six slots an hour, and the :23 / :53 departures are off the pattern. They are peak extras whose buses come back empty, not buses going home: on the live map 8880 (2 Nov) or 8801 (3 Nov) ran the 15:23, 16:23 and 17:23 and 1468 the 15:53 and 16:53, and four of those five times the bus was back at Dejvická for its next run with no 340 trip; the sheet has no empty returns just for frequency. Two Simutrans lines, one per path: 340 by the direct road (:11 :17 :41 :47, back :02 :09 :32 and nádraží :50) and 340 Masarykova, the :29 / :59 trips round the town to Levý Hradec with the :24 / :54 returns by the direct road (on 2 Nov buses 8800 and 8814 each ran one of these hourly cycles). Off the pattern besides the :23 / :53: Dejvická 13:05, 13:55, 14:25 and Levý Hradec 13:49, 14:16, 18:18, single minutes outside the peak.",
@@ -405,7 +405,7 @@
       {
        "fr": "Praha, Dejvická",
        "to": "Roztoky, Levý Hradec",
-       "core_to": "Roztoky, nádraží [PZ]",
+       "core_to": "Roztoky, nádraží",
        "at": [
         11,
         17,
@@ -419,7 +419,7 @@
       {
        "fr": "Roztoky, Levý Hradec",
        "to": "Praha, Dejvická",
-       "knot": "Roztoky, nádraží [PZ]",
+       "knot": "Roztoky, nádraží",
        "knot_at": [
         10,
         17,
@@ -437,7 +437,7 @@
      "legs": [
       {
        "fr": "Praha, Dejvická",
-       "to": "Roztoky, nádraží [PZ]",
+       "to": "Roztoky, nádraží",
        "at": [
         29,
         59
@@ -447,7 +447,7 @@
        ]
       },
       {
-       "fr": "Roztoky, nádraží [PZ]",
+       "fr": "Roztoky, nádraží",
        "to": "Roztoky, Levý Hradec",
        "lines": [
         "359"
@@ -457,7 +457,7 @@
       {
        "fr": "Roztoky, Levý Hradec",
        "to": "Praha, Dejvická",
-       "knot": "Roztoky, nádraží [PZ]",
+       "knot": "Roztoky, nádraží",
        "knot_at": [
         2,
         32
@@ -793,7 +793,7 @@
   "359": {
    "core": [
     "Praha, Suchdol",
-    "Roztoky, nádraží [PZ]",
+    "Roztoky, nádraží",
     "Roztoky, Maxmiliánka"
    ],
    "note": "Praha, Suchdol – Únětice – Roztoky (rozcestí Žalov, Obránců míru, Solníky, Masarykova, 17. listopadu, nádraží, Tiché údolí) – Maxmiliánka, hourly: Suchdol :55 (13:25–17:55), Maxmiliánka :00 (13:00–18:00). The other half of 359 is the Roztoky town round Roztoky, nádraží – Levý Hradec (nádraží :13 / :43 every 30, Levý Hradec :39 hourly), run every time by the 340 buses: every 340 arrival at nádraží goes on as 359 and every 359 departure from nádraží follows a 340 arrival (18 of 18). The round out of nádraží is modelled as the Simutrans line 340 Masarykova (Dejvická :29 / :59 → nádraží → round the town → Levý Hradec), so 17. listopadu, Masarykova, Solníky and Obránců míru have their three buses an hour towards Levý Hradec as in reality; the hourly :39 round back from Levý Hradec is carried by 340's :42 slot (nádraží :50 → Dejvická) on the direct road, so towards nádraží those four stops have only this line's hourly service in the game. Off the pattern: the evening Únětice trips and Maxmiliánka 19:00–22:00. At Suchdol every 359 bus goes on as 107 (11 of 11).",
@@ -1075,7 +1075,8 @@
     "Petrov",
     "Davle, obec"
    ],
-   "note": "Kamenice, kulturní dům – Kamenice, Těptín – Pohoří – Jílové u Prahy, náměstí – Petrov – Davle, Sázava – Davle, obec. Through trips Kamenice → Davle hourly at :29 (14:29–17:29, plus 14:59); towards Kamenice Davle :26 / :27 hourly, but only 15:26 goes through, the others end at Jílové (Jílové → Kamenice runs at other minutes: 13:55, 14:37, 16:34, 17:04). One Simutrans line Kamenice – Davle, read to Jílové on the way back. Off the pattern: Davle 13:16, 14:20, 15:56, 18:40; Kamenice 14:59, 18:44; the Jílové – Kamenice trips and the Kamenice – Těptín short trips (stops on 444).",
+   "anchor": "16:00",
+   "note": "Kamenice, kulturní dům – Kamenice, Těptín – Pohoří – Jílové u Prahy, náměstí – Petrov – Davle, Sázava – Davle, obec. Through trips Kamenice → Davle hourly at :29 (14:29–17:29, plus 14:59); towards Kamenice Davle :26 / :27 hourly, but only 15:26 goes through, the others end at Jílové (Jílové → Kamenice runs at other minutes: 14:02, 14:36, 16:18, 17:04). One Simutrans line Kamenice – Davle, read to Jílové on the way back, modelled at 16:00 (14:00–16:00 is busier only by those Jílové – Kamenice trips). Off the pattern: Davle 13:16, 14:20, 15:56, 18:40; Kamenice 14:59, 18:44; the Jílové – Kamenice trips and the Kamenice – Těptín short trips (stops on 444).",
    "sim": [
     {
      "name": "444",
@@ -1177,7 +1178,7 @@
     "Kytín, náves"
    ],
    "anchor": "16:00",
-   "note": "Mníšek pod Brdy, kaple – Kytín, u hřbitova – Kytín, náves, a 5-minute shuttle: from 15:12 kaple :12 / :52 and Kytín :04 / :44, exact. Anchor set to 16:00: 13:00–15:00 is busier only by school extras on the same stops (14:22, 14:40 out; 14:08, 14:15, 14:34 back), the 282 rule. Listed: the Dobříš trips 13:48, 14:48, 18:03 (their Dobříš and Voznice stops and Mníšek pod Brdy, rozcestí Kytín are on 317 and 319, Příbramsko sheet).",
+   "note": "Mníšek pod Brdy, kaple – Kytín, u hřbitova – Kytín, náves, a 5-minute shuttle: from 15:10 kaple :10 / :55–:56 and Kytín :00–:01 / :45–:47, modelled at kaple :10 / :56 and Kytín :01 / :45, the minutes of the afternoon. Anchor set to 16:00: 14:00–15:00 is busier only by school extras on the same stops (kaple 14:25, 14:40; Kytín 14:16, 14:31). Listed: the Dobříš trips 13:48, 14:50, 18:03 (their Dobříš and Voznice stops and Mníšek pod Brdy, rozcestí Kytín are on 317 and 319, Příbramsko sheet).",
    "sim": [
     {
      "name": "446",
@@ -1187,20 +1188,21 @@
        "fr": "Mníšek pod Brdy, kaple",
        "to": "Kytín, náves",
        "at": [
-        12,
-        52
+        10,
+        56
        ]
       },
       {
        "fr": "Kytín, náves",
        "to": "Mníšek pod Brdy, kaple",
        "at": [
-        4,
-        44
-       ]
+        1,
+        45
+       ],
+       "lay": 0
       }
      ],
-     "why": "Mníšek pod Brdy, kaple :12 / :52 → Kytín, u hřbitova → Kytín, náves, 5 min; Kytín :04 / :44 back, 5 min. One bus (3 min at kaple; 27 and 7 at Kytín)."
+     "why": "Mníšek pod Brdy, kaple :10 / :56 → Kytín, u hřbitova → Kytín, náves, 5 min; Kytín :01 / :45 back, 5 min. One bus: the :56 bus turns at Kytín at once (0-minute turn as in the timetable, 16:56 → 17:01 → 17:01); 6 min at kaple before the :56, 30 at Kytín after the :10."
     }
    ]
   },
@@ -1211,7 +1213,7 @@
     "Mníšek pod Brdy, OPS Magdaléna",
     "Voznice, Chouzavá"
    ],
-   "note": "Mníšek pod Brdy, náměstí – Pražská – Čisovická – u hřbitova – železniční stanice (– OPS Magdaléna), and by kaple and Kytín to Voznice, Chouzavá: one bus on irregular single trips, náměstí 14:03 (Chouzavá), 14:46 (OPS Magdaléna), 15:11 (Chouzavá), 16:46, 18:30 (železniční stanice). Modelled as one circuit every 120 on the real 14:03–15:00 round: náměstí → Chouzavá → náměstí → OPS Magdaléna → náměstí, both turns 0 min as in the timetable. Off the pattern: 15:11 / 15:29 to Chouzavá and the železniční stanice shuttles 13:16, 18:30, 19:40 (stops on the OPS Magdaléna leg); the 16:46 / 16:51 shuttle is what the OPS Magdaléna repeat 16:46 / 16:52 stands for.",
+   "note": "Mníšek pod Brdy, náměstí – Pražská – Čisovická – u hřbitova – železniční stanice (– OPS Magdaléna), and by kaple and Kytín to Voznice, Chouzavá: one bus on irregular single trips, náměstí 14:11 (Chouzavá), 14:46 (OPS Magdaléna), 15:11 (Chouzavá), 16:46, 18:30 (železniční stanice). Modelled as one circuit every 120 on the real 14:11–15:00 round: náměstí → Chouzavá → náměstí → OPS Magdaléna → náměstí. Off the pattern: 15:11 / 15:29 to Chouzavá and the železniční stanice shuttles 13:16, 18:30, 19:35 (stops on the OPS Magdaléna leg); the 16:46 / 16:52 repeat of the OPS Magdaléna round stands for the 16:46 / 16:51 shuttle.",
    "sim": [
     {
      "name": "447",
@@ -1221,23 +1223,23 @@
        "fr": "Mníšek pod Brdy, náměstí",
        "to": "Voznice, Chouzavá",
        "at": [
-        "14:03"
+        "14:11"
        ]
       },
       {
        "fr": "Voznice, Chouzavá",
        "to": "Mníšek pod Brdy, náměstí",
        "at": [
-        "14:20"
-       ],
-       "lay": 0
+        "14:29"
+       ]
       },
       {
        "fr": "Mníšek pod Brdy, náměstí",
        "to": "Mníšek pod Brdy, OPS Magdaléna",
        "at": [
         "14:46"
-       ]
+       ],
+       "lay": 1
       },
       {
        "fr": "Mníšek pod Brdy, OPS Magdaléna",
@@ -1248,7 +1250,7 @@
        "lay": 0
       }
      ],
-     "why": "Náměstí 14:03 → kaple, Kytín → Voznice, Chouzavá, 17 min; Chouzavá 14:20 back, 17 min; náměstí 14:46 → Pražská, Čisovická, u hřbitova, železniční stanice → OPS Magdaléna, 6 min; OPS Magdaléna 14:52 back, 8 min. 0-minute turns at Chouzavá and OPS Magdaléna as in the timetable. One bus. The 16:46 / 16:52 repeat of the OPS Magdaléna round stands for the real 16:46 / 16:51 železniční stanice shuttle, which ends one stop short."
+     "why": "Náměstí 14:11 → kaple, Kytín → Voznice, Chouzavá, 15 min; Chouzavá 14:29 back, 16 min; náměstí 14:46 → Pražská, Čisovická, u hřbitova, železniční stanice → OPS Magdaléna, 6 min; OPS Magdaléna 14:52 back, 8 min. Turns as in the timetable: 3 min at Chouzavá, 1 min at náměstí (14:45 → 14:46), 0 min at OPS Magdaléna. One bus. The 16:46 / 16:52 repeat of the OPS Magdaléna round stands for the real 16:46 / 16:51 železniční stanice shuttle, which ends one stop short."
     }
    ]
   },
@@ -1259,7 +1261,7 @@
     "Dobřichovice, rozcestí Karlík",
     "Lety, K Libří"
    ],
-   "note": "Mníšek pod Brdy, náměstí – Kovohutě – Řitka – Černolice – Všenory – Dobřichovice – Lety, K Libří. Mníšek :04 hourly 10:04–15:04 (then 16:28, 17:34, 19:04); Lety 13:00, 13:46, 14:56, 15:46, then 18:26. Modelled at the line's anchor 13:30 (window 13:00–15:00) as every 120: Mníšek :04 every hour, Lety 13:46 and 14:56 (every 60 at :46 leaves 14:46 without a trip). Off the pattern: Mníšek 16:28, 17:34; Lety 13:00, 18:26; Dobřichovice, pošta 17:03.",
+   "note": "Mníšek pod Brdy, náměstí – Kovohutě – Řitka – Černolice – Všenory – Dobřichovice – Lety, K Libří. Mníšek about hourly 12:06–15:08 (12:06, 13:06, 14:06, 15:08, then 16:38 to Dobřichovice, 17:38, 19:08); Lety 12:58, 13:58, 15:02, 15:44, then 18:24. Modelled at the line's anchor 14:20 (window 13:50–15:50) as every 120: Mníšek 14:06 and 15:08, Lety 15:02 and 15:44. Off the pattern: Mníšek 16:38, 17:38; Lety 12:58, 13:58, 18:24; Dobřichovice, pošta 17:08. Listed: the Mníšek → Řitka short trips 13:14, 14:14, 15:15, whose buses go on at Řitka as 318 or 449 (stops on 448).",
    "sim": [
     {
      "name": "448",
@@ -1269,52 +1271,53 @@
        "fr": "Mníšek pod Brdy, náměstí",
        "to": "Lety, K Libří",
        "at": [
-        "13:04",
-        "14:04"
+        "14:06",
+        "15:08"
        ]
       },
       {
        "fr": "Lety, K Libří",
        "to": "Mníšek pod Brdy, náměstí",
        "at": [
-        "13:46",
-        "14:56"
+        "15:02",
+        "15:44"
        ]
       }
      ],
-     "why": "Mníšek :04 (13:04, 14:04) → Kovohutě, Řitka, Černolice, Všenory, Dobřichovice, nádraží, Dobřichovice, rozcestí Karlík → Lety, K Libří, 37 min; Lety 13:46, 14:56 back, 35 min. 2 buses."
+     "why": "Mníšek 14:06, 15:08 → Kovohutě, Řitka, Černolice, Všenory, Dobřichovice, nádraží, Dobřichovice, rozcestí Karlík → Lety, K Libří, 33 min (31 for 15:08); Lety 15:02, 15:44 back, 28–30 min. 2 buses."
     }
    ]
   },
   "449": {
    "core": [
     "Mníšek pod Brdy, náměstí",
-    "Řitka",
-    "Čisovice, Bojov"
+    "Čisovice, Bojov",
+    "Líšnice, Spálený Mlýn"
    ],
-   "anchor": "15:00",
-   "note": "Mníšek pod Brdy, náměstí – Čisovice – Řitka – Líšnice – Klínec – Čisovice, Bojov, železniční stanice – Bojov, by one bus that turns at Bojov in 4 minutes: Mníšek 12:49, 14:05, 15:35, 17:20, 18:45; Bojov 13:25, 14:40, 16:10, 17:55. Every 90 at the 14:05–16:40 rounds (anchor set to 15:00: the 16:00 window holds the two Jíloviště trips, whose buses come from and go on as 318 at Jíloviště). Listed: Jíloviště 15:19 → Mníšek, Mníšek 16:05, 16:35 → Jíloviště (stops on 318 and 449); off the pattern 12:49, 17:20, 18:45, 13:25, 17:55.",
+   "note": "Mníšek pod Brdy, náměstí – Čisovice – Čisovice, u školy – Bojov, Višňovka – Bojov – Bojov, železniční stanice – Líšnice, Spálený Mlýn, and on by Klínec to Jíloviště, or by Klínec and Líšnice to Řitka. About hourly at no fixed minute: Mníšek 14:11 (to Klínec), 14:35 (Řitka), 15:35, 16:38 (Jíloviště), 17:35 (Spálený Mlýn), 18:45 (Řitka); back from Řitka 13:25, Klínec 14:37, Jíloviště 15:18, Řitka 16:25, Spálený Mlýn 18:11. The Simutrans line ends at Spálený Mlýn, the last stop only 449 serves (Klínec, Líšnice, Řitka and Jíloviště are on 318), every 120 with two slots each way: Mníšek 15:35, 16:38 and Spálený Mlýn 15:30, 16:40. Off the pattern: Mníšek 14:11, 18:45; Spálený Mlýn 13:40, 18:11.",
    "sim": [
     {
      "name": "449",
-     "every": 90,
+     "every": 120,
      "legs": [
       {
        "fr": "Mníšek pod Brdy, náměstí",
-       "to": "Čisovice, Bojov",
+       "to": "Líšnice, Spálený Mlýn",
        "at": [
-        "15:35"
+        "15:35",
+        "16:38"
        ]
       },
       {
-       "fr": "Čisovice, Bojov",
+       "fr": "Líšnice, Spálený Mlýn",
        "to": "Mníšek pod Brdy, náměstí",
        "at": [
-        "16:10"
+        "15:30",
+        "16:40"
        ]
       }
      ],
-     "why": "Mníšek :05 / :35 every 90 (14:05, 15:35) → Čisovice, Řitka, Líšnice, Klínec, Spálený Mlýn, Bojov, železniční stanice → Čisovice, Bojov, 31 min; Bojov 14:40, 16:10 back, 30 min. One bus."
+     "why": "Mníšek 15:35, 16:38 → Čisovice, u školy, Bojov, Višňovka, Bojov, Bojov, železniční stanice → Líšnice, Spálený Mlýn, 16 min (the real trips go on to Jíloviště); Spálený Mlýn 15:30, 16:40 back, 16 min (the real trips come from Jíloviště and Řitka). 2 buses."
     }
    ]
   },
@@ -1324,7 +1327,8 @@
     "Osov, železniční zastávka",
     "Hostomice, náměstí"
    ],
-   "note": "Řevnice, nádraží – Svinaře – Skuhrov – Podbrdy – Vižina – Osov – Velký Chlumec – Hostomice, náměstí (mostly okres Beroun). Hourly and exact: Řevnice :05 (14:05–18:05), Hostomice :24 (13:24–16:24, 17:25). Some 311 buses go on at Řevnice as 632 (5 of 11 departures follow a 311 arrival at :02); kept as two lines.",
+   "anchor": "15:30",
+   "note": "Řevnice, nádraží – Svinaře – Skuhrov – Všeradice, zámek – Nesvačily – Podbrdy – Vižina – Osov – Velký Chlumec – Hostomice, náměstí (mostly okres Beroun). Hourly: Řevnice :05 (14:05–18:05), Hostomice :16 (13:16–16:16), both via Nesvačily, modelled at 15:30 where the line's own pattern runs. The last trip, Hostomice 17:25, runs by the direct road in 33 min, 9 min after its slot: off the pattern. Some 311 buses go on at Řevnice as 632; kept as two lines.",
    "sim": [
     {
      "name": "632",
@@ -1341,11 +1345,11 @@
        "fr": "Hostomice, náměstí",
        "to": "Řevnice, nádraží",
        "at": [
-        24
+        16
        ]
       }
      ],
-     "why": "Řevnice :05 → Svinaře, Skuhrov, Podbrdy, Vižina, Osov, Velký Chlumec → Hostomice, náměstí, 37 min; Hostomice :24 back, 33 min. 2 buses (42 min at Hostomice)."
+     "why": "Řevnice :05 → Svinaře, Skuhrov, Všeradice, zámek, Nesvačily, Podbrdy, Vižina, Osov, Velký Chlumec → Hostomice, náměstí, 46 min; Hostomice :16 back the same way, 42 min. 2 buses (7 min at Řevnice, 25 at Hostomice)."
     }
    ]
   },
@@ -1448,54 +1452,42 @@
     "Malá Hraštice",
     "Nový Knín"
    ],
-   "note": "Mníšek pod Brdy, náměstí – Rymaně – Zahořany – Nová Ves pod Pleší – Malá Hraštice – Velká Hraštice – Nový Knín. Every 30 from 14:15 to 17:15: Mníšek :15 by the direct road and :45 via Nová Ves pod Pleší, nemocnice; Nový Knín :30 direct and :55 via the hospital (until 15:55). The buses alternate the two paths, so the line is one circuit every 60, out via the hospital and back direct, then out direct and back via the hospital (each turn 15–16 min, as in reality). Listed: the Dobříš trips (their Starý Knín, Mokrovraty and Stará Huť stops are on 361, Příbramsko sheet) and the Malá Hraštice short trips.",
+   "note": "Mníšek pod Brdy, náměstí – Rymaně – Zahořany – Nová Ves pod Pleší (– nemocnice) – Malá Hraštice – Velká Hraštice – Nový Knín. Every 30 from 13:45 to 16:45: Mníšek :15 / :45, mostly via Nová Ves pod Pleší, nemocnice (14:15, 15:15, 15:45, 16:45), the others by the direct road (13:45, 14:45, 16:15); back from Nový Knín 14:30, 14:55, 15:26, 15:55, then 16:40, 17:00, 17:25 (14:55, 15:55, 17:00 and 17:25 via the hospital). One Simutrans line every 120 with four slots each way, all via the hospital: Mníšek :15 / :45 and Nový Knín 14:30, 14:55, 15:26, 15:55. Off the pattern: Nový Knín 16:40, 17:00, 19:00; Mníšek 19:05, 20:05. Listed: the Dobříš trips (their Starý Knín, Mokrovraty and Stará Huť stops are on 361, Příbramsko sheet) and the Malá Hraštice short trips.",
    "sim": [
     {
      "name": "688",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Mníšek pod Brdy, náměstí",
        "to": "Nový Knín",
-       "via": [
+       "stops_via": [
         "Nová Ves pod Pleší, nemocnice"
        ],
        "at": [
-        45
-       ]
+        "14:45",
+        "15:15",
+        "15:45",
+        "16:15"
+       ],
+       "rt": 29
       },
       {
        "fr": "Nový Knín",
        "to": "Mníšek pod Brdy, náměstí",
-       "notvia": [
+       "stops_via": [
         "Nová Ves pod Pleší, nemocnice"
        ],
        "at": [
-        30
-       ]
-      },
-      {
-       "fr": "Mníšek pod Brdy, náměstí",
-       "to": "Nový Knín",
-       "notvia": [
-        "Nová Ves pod Pleší, nemocnice"
+        "14:30",
+        "14:55",
+        "15:26",
+        "15:55"
        ],
-       "at": [
-        15
-       ]
-      },
-      {
-       "fr": "Nový Knín",
-       "to": "Mníšek pod Brdy, náměstí",
-       "via": [
-        "Nová Ves pod Pleší, nemocnice"
-       ],
-       "at": [
-        55
-       ]
+       "rt": 30
       }
      ],
-     "why": "Mníšek :45 → Rymaně, Zahořany, Nová Ves pod Pleší, nemocnice, Malá Hraštice → Nový Knín, 29 min; Nový Knín :30 back by the direct road, 26 min; Mníšek :15 direct, 25 min; Nový Knín :55 back via the hospital, 30 min. 3 buses."
+     "why": "Mníšek :15 / :45 → Rymaně, Zahořany, Nová Ves pod Pleší, nemocnice, Malá Hraštice → Nový Knín, 29 min (the direct trips take 25); Nový Knín 14:30, 14:55, 15:26, 15:55 back via the hospital, 30 min (direct 26). 3 buses."
     }
    ]
   },
@@ -1505,7 +1497,7 @@
     "Čisovice, železniční stanice",
     "Bratřínov"
    ],
-   "note": "Mníšek pod Brdy, náměstí – Čisovice, pod horou – Čisovice, železniční stanice – Bratřínov, by one bus: Mníšek 12:37, 13:37, 14:37, 16:07 → Bratřínov; Bratřínov 12:22, 13:51, 16:40 back. Every 120 at the 13:37 / 13:51 round (1-minute turn as in the timetable). Listed: the Mníšek → Řitka short trips 13:19, 14:19, 15:19 (their buses go on as 318; stops on 320 and 448).",
+   "note": "Mníšek pod Brdy, náměstí – Čisovice, pod horou – Čisovice, železniční stanice – Bratřínov: Mníšek 12:40, 13:37, 14:37, 16:07 → Bratřínov; Bratřínov 12:23, 14:08, 16:40, 19:38 back. Every 120 at the 16:07 / 16:40 round, the line's anchor. Off the pattern: Mníšek 12:40, 13:37, 14:37; Bratřínov 12:23, 14:08, 19:38.",
    "sim": [
     {
      "name": "748",
@@ -1515,18 +1507,18 @@
        "fr": "Mníšek pod Brdy, náměstí",
        "to": "Bratřínov",
        "at": [
-        "13:37"
+        "16:07"
        ]
       },
       {
        "fr": "Bratřínov",
        "to": "Mníšek pod Brdy, náměstí",
        "at": [
-        "13:51"
+        "16:40"
        ]
       }
      ],
-     "why": "Mníšek 13:37 → Čisovice, pod horou, Čisovice, železniční stanice → Bratřínov, 13 min; Bratřínov 13:51 back, 13 min. One bus."
+     "why": "Mníšek 16:07 → Čisovice, pod horou, Čisovice, železniční stanice → Bratřínov, 13 min; Bratřínov 16:40 back, 13 min. One bus (20 min at Bratřínov)."
     }
    ]
   },
@@ -1581,7 +1573,19 @@
   "Praha, Zadní Jiviny": "A Prague stop with no city line: served 13:00–19:00 by 365 (Kladensko sheet, every 60, towards Stochov; 10 passings); on this sheet only 347's Motol trip 14:19 passes it, which is listed (Step 8).",
   "Praha, Na Hůrce": "A Prague stop with no city line: served about every 15 minutes 13:00–19:00 by 365 and 386 (Kladensko sheet); on this sheet only 347's two Motol trips (8:50, 14:19) pass it, which are listed (Step 8)."
  },
- "owner_checks": [],
- "notes": "PID Praha-západ (okres Praha-západ, licences 290xxx and 297xxx, and the Prague lines whose first stop inwards from the outer end is in the okres). Timetable: PID GTFS of 1 Nov 2026, service day Mon 2 Nov 2026 (school day). Every terminus is treated as a loop (typed = real − 61 mod every). Most lines here are Prague lines (from Zličín, Stodůlky, Smíchovské nádraží, Nádraží Radotín, Opatov, Obchodní náměstí, Dejvická, Bořislavka, Suchdol); they are timed at both terminals and their Prague stops are covered by the Prague bus sheet. Regular afternoon destination variants get their own Simutrans line (Ex4); sparse variants whose stops other lines serve are listed on their cards. Through running seen in the 0–5 minute chain test: every 340 trip to Roztoky, nádraží goes on as the 359 round to Levý Hradec (18 of 18), modelled as the Simutrans line 340 Masarykova; every 359 bus at Suchdol goes on as 107 (11 of 11); the 390 Štěchovice short trips run 440 in between (9 of 9); the 449 Jíloviště trips and the 748 Řitka trips are 318 buses (4 of 4, 3 of 3); the 362 buses come from and go on as 332 at Jílové (5 of 5). Partial: 311 → 632 at Řevnice (5 of 11), 664 → the 419 Mokropsy round at Černošice (6 of 14), 326 ↔ 331 at Opatov (13 of 38), the 310 Nučice short trips → 308 (2 of 2), 762 → 327 at Jesenice (6 of 6, two operators). Open for the 2 Nov live map, more than half of the trips in the chain test: 334 ↔ 317 at Smíchovské nádraží (22 of 25 departures follow a 317 arrival, same operator) and 331 ↔ 385 at Opatov (20 of 30 arrivals). The live map of 2 Nov will confirm them all. 0-minute turns as in the timetable (441 at Luka p.Medníkem, nádraží; 447 at Voznice, Chouzavá and OPS Magdaléna): the departure is typed 1 min early by the loop rule and a bus arriving on the real minute leaves within the entry's Leave up to (automatic, half the gap); to be confirmed with an engine session. On other sheets: 301, 312, 318, 333, 352 (Prague bus sheet, companions); 407 and 428 are on the Příbramsko sheet.",
- "artifact_url": "https://claude.ai/artifact/CDDnFgXhcNaKqBa9BuLbmJ"
+ "owner_checks": [
+  [
+   "632",
+   "632 runs hourly from Hostomice at :16 (13:16–16:16 exact), 2 buses; the day's last trip 17:25 (direct road) leaves 9 min after the 17:16 slot.",
+   "Every 120 with Hostomice 16:16 and 17:25 exact (the game then leaves at 13:25 and 15:25 for the real 13:16 and 15:16): 3 buses (+1)."
+  ]
+ ],
+ "notes": "PID Praha-západ (okres Praha-západ, licences 290xxx and 297xxx, and the Prague lines whose first stop inwards from the outer end is in the okres). Timetable: PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (school day, the timetable from 13 Dec). Every terminus is treated as a loop (typed = real − 61 mod every). Most lines here are Prague lines (from Zličín, Stodůlky, Smíchovské nádraží, Nádraží Radotín, Opatov, Obchodní náměstí, Dejvická, Bořislavka, Suchdol); they are timed at both terminals and their Prague stops are covered by the Prague bus sheet. Regular afternoon destination variants get their own Simutrans line (Ex4); sparse variants whose stops other lines serve are listed on their cards. Through running seen in the 0–5 minute chain test: every 340 trip to Roztoky, nádraží goes on as the 359 round to Levý Hradec (18 of 18), modelled as the Simutrans line 340 Masarykova; every 359 bus at Suchdol goes on as 107 (11 of 11); the 390 Štěchovice short trips run 440 in between (9 of 9); the 449 Jíloviště trips and the 448 Řitka short trips are 318 buses (4 of 4, 3 of 3); the 362 buses come from and go on as 332 at Jílové (5 of 5). Partial: 311 → 632 at Řevnice (5 of 11), 664 → the 419 Mokropsy round at Černošice (6 of 14), 326 ↔ 331 at Opatov (13 of 38), the 310 Nučice short trips → 308 (2 of 2), 762 → 327 at Jesenice (6 of 6, two operators). Open for the 2 Nov live map, more than half of the trips in the chain test: 334 ↔ 317 at Smíchovské nádraží (22 of 25 departures follow a 317 arrival, same operator) and 331 ↔ 385 at Opatov (20 of 30 arrivals). The live map of 2 Nov will confirm them all. 0-minute turns as in the timetable (441 at Luka p.Medníkem, nádraží; 446 at Kytín, náves; 447 at OPS Magdaléna): the departure is typed 1 min early by the loop rule and a bus arriving on the real minute leaves within the entry's Leave up to (automatic, half the gap); to be confirmed with an engine session. On other sheets: 301, 312, 318, 333, 352 (Prague bus sheet, companions); 407 and 428 are on the Příbramsko sheet.",
+ "artifact_url": "https://claude.ai/artifact/CDDnFgXhcNaKqBa9BuLbmJ",
+ "sheet_intro": "Licences 290xxx and 297xxx and the Prague lines whose outer end is here. Most are Prague lines, timed at both ends; their Prague stops are on the Prague bus sheet.",
+ "sheet_good_to_know": [
+  "Every 340 trip to Roztoky, nádraží goes on as the 359 round to Levý Hradec: modelled as Simutrans line 340 Masarykova.",
+  "301, 312, 318, 333 and 352 are on the Prague bus sheet; 407 and 428 on the Příbramsko sheet."
+ ],
+ "sheet_options": []
 }

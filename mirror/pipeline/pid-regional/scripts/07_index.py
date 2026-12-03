@@ -91,7 +91,9 @@ for g in order + sorted(set(rows) - set(order)):
              '<div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Route</th><th>Sheet</th><th>Status</th></tr></thead><tbody>')
     for v, st, sheet, why in rs:
         url = IX['sheets'].get(sheet, {}).get('url') if sheet else None
-        sh_ = (f'<a href="{E(url)}">{E(sheet)}</a>' if url else E(sheet)) if sheet else '–'
+        slug = IX['sheets'].get(sheet, {}).get('slug') if sheet else None
+        # a sheet with no artifact URL (since 23 Nov 2026) links to its page on the site, in the whole window
+        sh_ = (f'<a href="{E(url)}">{E(sheet)}</a>' if url else f'<a href="/sheet/{E(slug)}" target="_top">{E(sheet)}</a>' if slug else E(sheet)) if sheet else '–'
         cl, lab = CHIP[st]
         body += (f'<tr><td><b>{E(v.get("label") or v["short"])}</b></td><td>{E(v["long"])}</td><td>{sh_}</td>'
                  f'<td><span class="tag {cl}">{lab}</span> {E(why)}</td></tr>')
@@ -102,7 +104,7 @@ page = f'''{style}
 <style>.tag.ok{{background:var(--ok);color:#fff}}.tag.warn{{background:var(--warn);color:#000}}.tag.muted{{background:var(--muted);color:#fff}}.tag{{padding:1px 6px;border-radius:4px;font-size:12px}}h2 small{{font-weight:400;color:var(--muted);font-size:14px}}</style>
 <header class="top"><div style="flex:1;min-width:min(100%,420px)">
 <p class="eyebrow">PID · every line of the feed · {E(SH["network_state_label"])}</p><h1>PID: all lines</h1>
-<p class="lede">Every PID line on Mon 2 Nov 2026 and the sheet it is on, or why it isn't. Regional buses are on the sheet of their okres; Prague lines and other kraje's lines on the sheet of the okres where they end.</p></div>
+<p class="lede">Every PID line on {E(SH.get("network_day_short", "Mon 2 Nov 2026"))} and the sheet it is on, or why it isn't. Regional buses are on the sheet of their okres; Prague lines and other kraje's lines on the sheet of the okres where they end.</p></div>
 <div class="stats"><div class="stat"><b>{len(L)}</b><span>PID lines</span></div><div class="stat"><b>{cnt["modelled"]}</b><span>modelled</span></div><div class="stat"><b>{cnt["listed"] + cnt["out"]}</b><span>listed with the reason</span></div><div class="stat"><b>{cnt["gap"] + cnt["pending"]}</b><span>no sheet yet</span></div></div></header>
 <div class="controls"><nav class="nav dnav">{nav}</nav></div>
 {body}

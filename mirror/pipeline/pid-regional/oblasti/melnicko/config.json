@@ -9,11 +9,23 @@
  "snapshot": "2026-11-02",
  "vehicle_day": "2026-11-02",
  "vehicle_day_label_en": "Monday 2 Nov 2026",
- "network_state_label": "2 Nov 2026",
+ "network_state_label": "15 Dec 2026",
+ "network_day_label_en": "Tuesday 15 Dec 2026",
  "gtfs": {
-  "zip": "data/raw/gtfs/2026-11-01/gtfs.zip",
-  "service_date": "20261102",
-  "why": "PID GTFS downloaded Sun 1 Nov 2026 (feed 1-14 Nov). Service day Mon 2 Nov 2026 (the first live-map poll day), a normal school weekday (28 Oct was a holiday and 29-30 Oct autumn school holidays; regional lines run many school-day-only trips)."
+  "zip": "data/raw/gtfs/2026-12-03/gtfs.zip",
+  "service_date": "20261215",
+  "why": "PID GTFS downloaded Thu 3 Dec 2026 (feed 3-16 Dec). Service day Tue 15 Dec 2026, a school weekday on the timetable valid from Sun 13 Dec 2026 (the same day as the Prague bus sheet; Wed 16 Dec has identical regional trips).",
+  "trips_from_frozen": {
+   "dir": "data/derived/trips_2026-11-02",
+   "lines": {
+    "benesovsko": [
+     "532",
+     "553",
+     "564"
+    ]
+   },
+   "why": "The export of 3 Dec 2026 holds only about 2 weekday trips a day from 14 Dec on the Votice lines 532, 550, 553, 554, 564, 566 and 569, while pid.cz publishes their full timetables valid from 13 Dec. For 532, 553 and 564 those timetables are the same as on Mon 2 Nov 2026, so their 2 Nov trips are used; 550, 554, 566 and 569 changed and are set by hand from the pid.cz timetables (Benešovsko method-check-2026-12-03.md). Drop this when an export holds their trips."
+  }
  },
  "areas": [
   {
@@ -37,16 +49,17 @@
   "Straškov-Vodochody, škola": "one afternoon passing (413 14:10, at the school 14:41; also 12:10); 380 m from Straškov-Vodochody, served hourly by 413",
   "Vraňany": "two afternoon passings (466 12:50 and 14:50, at 13:17 and 15:17); 230 m from Vraňany, škola on 464, which also serves Vraňany, železniční stanice and u nadjezdu",
   "Řepín, Libeňská": "two afternoon passings (668 15:15 → Mělnické Vtelno at 15:56, 16:20 back at 16:32); 660 m from Řepín, served by 668",
-  "Kostelec nad Labem, u váhy": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:41 loop",
-  "Kostelec nad Labem, závod": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:41 loop",
-  "Kostelec nad Labem, Jiřice": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:41 loop",
-  "Neratovice, sídliště": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:41 loop",
-  "Libiš, Ke Spolaně": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:41 loop and two 473 trips",
-  "Libiš, Spolana 3": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:41 loop and two 473 trips",
-  "Libiš, Spolana 4": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:41 loop and two 473 trips",
-  "Neratovice, Lobkovice, škola": "one afternoon trip (480 13:41); 350 m from Neratovice, Lobkovice, hřbitov, served by 482 every 30 (Praha-východ sheet)",
-  "Neratovice, Lobkovice, V Lukách": "one afternoon trip (480 13:41, 13:48 here); 350 m from Neratovice, Lobkovice, hřbitov, served by 482 every 30 (Praha-východ sheet)",
-  "Neratovice, Lobkovice, statek": "one afternoon trip (480 13:41); 540 m from Neratovice, Lobkovice, hřbitov, served by 482 every 30 (Praha-východ sheet)"
+  "Kostelec nad Labem, u váhy": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:10 and 13:46 Kostelec – Neratovice trips",
+  "Kostelec nad Labem, závod": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:10 and 13:46 Kostelec – Neratovice trips",
+  "Kostelec nad Labem, Jiřice": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:10 and 13:46 Kostelec – Neratovice trips",
+  "Neratovice, sídliště": "on 482 every 30 (Praha-východ sheet, on its game path); here only on 480's 13:10 and 13:46 Kostelec – Neratovice trips",
+  "Libiš, Ke Spolaně": "on 482 every 30 (Praha-východ sheet, on its game path); here only on two 473 trips",
+  "Libiš, Spolana 3": "on 482 every 30 (Praha-východ sheet, on its game path); here only on two 473 trips",
+  "Libiš, Spolana 4": "on 482 every 30 (Praha-východ sheet, on its game path); here only on two 473 trips",
+  "Neratovice, Lobkovice, škola": "one afternoon trip (480 13:46 Neratovice → Kostelec); 350 m from Neratovice, Lobkovice, hřbitov, served by 482 every 30 (Praha-východ sheet)",
+  "Neratovice, Lobkovice, V Lukách": "one afternoon trip (480 13:46 Neratovice → Kostelec); 350 m from Neratovice, Lobkovice, hřbitov, served by 482 every 30 (Praha-východ sheet)",
+  "Neratovice, Lobkovice, statek": "one afternoon trip (480 13:46 Neratovice → Kostelec); 540 m from Neratovice, Lobkovice, hřbitov, served by 482 every 30 (Praha-východ sheet)",
+  "Neratovice, Lobkovice, hřbitov": "two afternoon trips (480 13:10 Kostelec → Neratovice and 13:46 back); served by 482 every 30 (Praha-východ sheet)"
  },
  "lines": {
   "348": {
@@ -56,7 +69,7 @@
     "Libiš, obec",
     "Obříství"
    ],
-   "note": "Praha, Ládví – Líbeznice – Kojetice – Neratovice, U Vojtěcha (– Libiš, obec – Obříství). Ládví every 15 minutes from 14:06 to 19:06: :06 to Libiš, obec, :21 and :51 to Neratovice, U Vojtěcha, :36 to Obříství. Back at U Vojtěcha every 15 minutes too, but the Libiš and U Vojtěcha starts swap from hour to hour (Libiš 16:36 and 17:21, U Vojtěcha 15:36, 15:51, 16:21, 16:51), so each end is its own Simutrans line and the two Neratovice ones run every 120 with the window's real trips. Off: Ládví 13:15, 13:51 (Obříství), 12:15, 12:45 (Libiš), 13:36 (U Vojtěcha); back Obříství 12:49, 14:12; Libiš 13:24, 13:54, 14:46, 18:17, 18:54; U Vojtěcha 12:28, 14:36, 18:36.",
+   "note": "Praha, Ládví – Líbeznice – Kojetice – Neratovice, U Vojtěcha (– Libiš, obec – Obříství). Ládví every 15 minutes from 14:06 to 19:06: :06 to Libiš, obec, :21 and :51 to Neratovice, U Vojtěcha, :36 to Obříství. Back at U Vojtěcha every 15 minutes too, but the Libiš and U Vojtěcha starts swap from hour to hour (Libiš 16:37 and 17:22, U Vojtěcha 15:37, 15:52, 16:22, 16:52), so each end is its own Simutrans line and the two Neratovice ones run every 120 with the window's real trips. Off: Ládví 13:15, 13:51 (Obříství), 12:15, 12:45 (Libiš), 13:36 (U Vojtěcha); back Obříství 12:50, 14:13; Libiš 13:25, 13:55, 14:48, 18:18, 18:55; U Vojtěcha 12:29, 14:37, 18:37.",
    "sim": [
     {
      "name": "348 Obříství",
@@ -73,11 +86,11 @@
        "fr": "Obříství",
        "to": "Praha, Ládví",
        "at": [
-        57
+        58
        ]
       }
      ],
-     "why": "Ládví :36 → Neratovice, U Vojtěcha → Libiš → Obříství, 47 min; Obříství :57 back the same way, 47 min; exact 14:36–18:36 and 14:57–17:57. 3 buses (waits 34 at Obříství, 52 at Ládví)."
+     "why": "Ládví :36 → Neratovice, U Vojtěcha → Libiš → Obříství, 45 min; Obříství :58 back the same way, 44 min; exact 14:36–18:36 and 14:58–17:58. 3 buses (waits 37 at Obříství, 54 at Ládví)."
     },
     {
      "name": "348 Libiš",
@@ -101,12 +114,12 @@
         "Obříství"
        ],
        "at": [
-        "16:32",
-        "17:17"
+        "16:33",
+        "17:18"
        ]
       }
      ],
-     "why": "Ládví 16:06 and 17:06 (hourly :06, written as every 120) → Libiš, obec, 40 min; Libiš 16:32 and 17:17 → Ládví, 42 min, the two real departures of the window. `notvia` Obříství keeps the Obříství trips out. 3 buses."
+     "why": "Ládví 16:06 and 17:06 (hourly :06, written as every 120) → Libiš, obec, 38 min; Libiš 16:33 and 17:18 → Ládví, 39 min, the two real departures of the window. `notvia` Obříství keeps the Obříství trips out. 3 buses."
     },
     {
      "name": "348",
@@ -132,14 +145,14 @@
         "Libiš, obec"
        ],
        "at": [
-        "15:36",
-        "15:51",
-        "16:21",
-        "16:51"
+        "15:37",
+        "15:52",
+        "16:22",
+        "16:52"
        ]
       }
      ],
-     "why": "Ládví :21 and :51 → Neratovice, U Vojtěcha, 35 min; U Vojtěcha 15:36, 15:51, 16:21, 16:51 → Ládví (every 120, four slots), 38 min. `notvia` Libiš, obec keeps the Libiš and Obříství trips out. 4 buses."
+     "why": "Ládví :21 and :51 → Neratovice, U Vojtěcha, 33 min; U Vojtěcha 15:37, 15:52, 16:22, 16:52 → Ládví (every 120, four slots), 35 min. `notvia` Libiš, obec keeps the Libiš and Obříství trips out. 4 buses."
     }
    ]
   },
@@ -183,7 +196,7 @@
     "Předboj",
     "Kojetice, Tůmovka"
    ],
-   "note": "Praha, Ládví – Líbeznice – Bašť – Předboj (– Kojetice, Tůmovka). Ládví :15, :33, :55 (15:15–17:33), Předboj back every 20 minutes at :12, :32, :52 (14:52–16:52). The :15 and :33 trips until 16:15 run one stop on to Kojetice, Tůmovka and turn there at once (13 of 13 arrivals, a 0-minute turn): they are read at Předboj, and Tůmovka is on 348 and 369. Off: Ládví 12:08, 13:23, 13:50, 18:45; Předboj 12:45, 13:37, 14:00, 18:04, 18:36, 19:20; listed: the evening Líbeznice, II – Předboj shuttles and the 13:07 and 14:02 Líbeznice, II → Zlonín school trips (Zlonín, okres Praha-východ, is on 656 on the Praha-východ sheet).",
+   "note": "Praha, Ládví – Líbeznice – Bašť – Předboj (– Kojetice, Tůmovka). Ládví :15, :34, :55 (15:15–17:34), Předboj back every 20 minutes at :12, :32, :52 (14:52–16:52). The :15 and :34 trips until 16:15 run one stop on to Kojetice, Tůmovka and turn there within 1–3 minutes (13 of 13 arrivals): they are read at Předboj, and Tůmovka is on 348 and 369. Off: Ládví 12:08, 13:23, 13:50, 18:45; Předboj 12:45, 13:37, 14:00, 18:04, 18:36, 19:20; listed: the evening Líbeznice, II – Předboj shuttles and the 13:07 and 14:02 Líbeznice, II → Zlonín school trips (Zlonín, okres Praha-východ, is on 656 on the Praha-východ sheet).",
    "sim": [
     {
      "name": "368",
@@ -194,7 +207,7 @@
        "to": "Předboj",
        "at": [
         15,
-        33,
+        34,
         55
        ]
       },
@@ -208,7 +221,7 @@
        ]
       }
      ],
-     "why": "Ládví :15, :33, :55 → Líbeznice → Bašť → Předboj, 28 min; Předboj :12, :32, :52 → Ládví, 27 min (every 60 with three slots; the back entry folds to every 20). 4 buses."
+     "why": "Ládví :15, :34, :55 → Líbeznice → Bašť → Předboj, 27 min; Předboj :12, :32, :52 → Ládví, 27 min (every 60 with three slots; the back entry folds to every 20). 4 buses."
     }
    ]
   },
@@ -426,11 +439,11 @@
     "Chvatěruby",
     "Kralupy nad Vltavou, železniční stanice"
    ],
-   "note": "Praha, Kobylisy – Zdiby – Klecany – Odolena Voda – Postřižín – Veltrusy or Chvatěruby – Kralupy nad Vltavou. Modelled at its anchor 14:40 (window 14:10–16:10). To Kralupy :20 and :58, all via Veltrusy; from Kralupy :16 and :56, all via Chvatěruby: so 370 is one circuit, out via Veltrusy and back via Chvatěruby. The Odolena Voda and Postřižín, u kapličky trips are 370 Postřižín, an outstation row (8 out and 4 back in the window; the buses sleep at Odolena Voda). Off (Kralupy): out 12:36, 13:00, 13:35, 13:43, 16:15, 18:25, 19:15, 19:45; back 12:31, 13:25, 13:49 (the express via Klecany, D8 Park), 15:25, 16:25, 17:25 (the hourly trips back via Veltrusy).",
+   "note": "Praha, Kobylisy – Zdiby – Klecany – Odolena Voda – Postřižín – Veltrusy or Chvatěruby and Kozomín – Kralupy nad Vltavou. Modelled at its anchor 14:40 (window 14:10–16:10). To Kralupy :20 and :57 (14:20–17:20), all via Veltrusy; from Kralupy 14:16, 14:56, 15:26 and 15:56 via Chvatěruby and Kozomín, so 370 is one circuit, out via Veltrusy and back via Chvatěruby, every 120 with four slots each way. From 16:25 the trips back run via Veltrusy at :25 (16:25, 17:25) and via Chvatěruby at :56 (17:56, 18:56), and the Chvatěruby trips out (16:14, 18:15) are single. The Odolena Voda and Postřižín, u kapličky trips are 370 Postřižín, an outstation row (8 out and 4 back in the window), timed at the inbound rate. The extra buses mostly come back to Kobylisy empty and go out again (on 2 and 3 Nov 8198 after the 14:45, 1241 after the 16:45), not buses going home; no empty returns just for frequency. Off the circuit: to Kralupy 12:33, 12:53, 13:35, 13:45, 16:14, 18:15 (via Chvatěruby), 18:45; from Kralupy 12:31, 15:32, 16:25 (via Veltrusy) and the 14:15 from Klecany, D8 Park.",
    "sim": [
     {
      "name": "370",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Praha, Kobylisy",
@@ -439,8 +452,10 @@
         "Veltrusy"
        ],
        "at": [
-        20,
-        58
+        "14:20",
+        "14:57",
+        "15:20",
+        "15:57"
        ]
       },
       {
@@ -450,12 +465,14 @@
         "Chvatěruby"
        ],
        "at": [
-        16,
-        56
+        "14:16",
+        "14:56",
+        "15:26",
+        "15:56"
        ]
       }
      ],
-     "why": "Kobylisy :20 and :58 → Odolena Voda → Postřižín → Kozomín → Veltrusy → Kralupy nad Vltavou, železniční stanice, 46 min (the :58 trips run via Odolena Voda, závod and Klecany, D8 Park, skip the town centre and take 42 min); Kralupy :16 and :56 → Kovošrot → Chvatěruby → Zlončice → Postřižín, u kapličky → Odolena Voda → Kobylisy, 51 min. 4 buses."
+     "why": "Kobylisy 14:20, 14:57, 15:20, 15:57 → Odolena Voda → Postřižín → Kozomín, rozcestí → Veltrusy → Kralupy nad Vltavou, železniční stanice, 46 min (the :57 trips run via Odolena Voda, závod, skip the town centre and take 42 min); Kralupy 14:16, 14:56, 15:26, 15:56 → Kovošrot → Chvatěruby → Zlončice → Kozomín → Postřižín → Odolena Voda → Klecany, D8 Park → Kobylisy, 51 min. Every 120 with four slots each way (Kobylisy :20 and :57 hourly; Kralupy :56 hourly and 14:16, 15:26)."
     },
     {
      "name": "370 Postřižín",
@@ -469,10 +486,10 @@
         "Kralupy nad Vltavou, železniční stanice"
        ],
        "at": [
-        "14:13",
-        "14:35",
-        "15:15",
-        "15:28"
+        "14:14",
+        "14:37",
+        "15:14",
+        "15:37"
        ]
       },
       {
@@ -483,14 +500,14 @@
         "14:30",
         "14:50",
         "15:10",
-        "16:05"
+        "16:07"
        ],
        "notvia": [
         "Kralupy nad Vltavou, železniční stanice"
        ]
       }
      ],
-     "why": "Kobylisy 14:13, 14:35, 15:15, 15:28 → Odolena Voda, Dolní náměstí → Postřižín, u kapličky, 27 min (the trips ending at Odolena Voda run on one stop); back from u kapličky 14:25, 14:45, 15:05, 16:00, timed at Odolena Voda, Dolní náměstí 14:30, 14:50, 15:10, 16:05 (two of them start at Odolena Voda), 30 min. Every 120 at the inbound rate: 14:28, 14:45, 15:35, 15:45 out are left off, chosen by the shortest waits (to confirm with the 2 Nov live map). The 13:28 Kozomín, rozcestí trip read at Odolena Voda is off the pattern. 3 buses."
+     "why": "Kobylisy 14:14, 14:37, 15:14, 15:37 (:14 and :37 hourly) → Odolena Voda, Dolní náměstí → Postřižín, u kapličky, 27 min (the trips ending at Odolena Voda run on one stop); back from u kapličky 14:25, 14:45, 15:05, 16:02, timed at Odolena Voda, Dolní náměstí 14:30, 14:50, 15:10, 16:07 (two of them start at Odolena Voda), 30 min. Every 120 at the inbound rate: 14:28, 14:47, 15:28, 15:47 out are left off. The 13:10 Postřižín trip via Klecany, D8 Park is off the pattern. 3 buses."
     }
    ]
   },
@@ -527,80 +544,6 @@
     }
    ]
   },
-  "377": {
-   "core": [
-    "Praha, Letňany",
-    "Praha, Čakovice",
-    "Sluhy",
-    "Brázdim, Nový Brázdim",
-    "Kostelec nad Labem, Martinská"
-   ],
-   "note": "Praha, Letňany – Čakovice – Miškovice – Veleň – Sluhy and Mratín, or Brázdim and Polerady – Kostelec nad Labem. The two paths alternate trip by trip both ways. Letňany every 12 minutes 15:22–16:58 (via Sluhy :22, :46; via Brázdim :34, :58), otherwise :25, :40, :55; Kostelec every 15 minutes at :26, :41, :56. One Simutrans line per path, each every 120 at its inbound rate (three back per 2 hours); the fourth departure out of Letňany per path is off the pattern, chosen by the shortest waits: in the peak Letňany leaves every 12 minutes and Kostelec every 15, so 8 leave Prague against 6 coming back in 15:30–17:30 (20 against 18 in 13:00–19:00 at Veleň, Mírovice). Off: see the rows; Kostelec 12:24, 12:44, 15:00, 19:25.",
-   "sim": [
-    {
-     "name": "377",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Praha, Letňany",
-       "to": "Kostelec nad Labem, Martinská",
-       "via": [
-        "Sluhy"
-       ],
-       "at": [
-        "15:46",
-        "16:46",
-        "17:25"
-       ]
-      },
-      {
-       "fr": "Kostelec nad Labem, Martinská",
-       "to": "Praha, Letňany",
-       "via": [
-        "Sluhy"
-       ],
-       "at": [
-        "15:41",
-        "16:26",
-        "16:56"
-       ]
-      }
-     ],
-     "why": "Via Sluhy and Mratín: Letňany 15:46, 16:46, 17:25 → Kostelec nad Labem, Martinská, 33 min; Kostelec 15:41, 16:26, 16:56 → Letňany, 34 min. 16:22 is left off. 3 buses."
-    },
-    {
-     "name": "377 Brázdim",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Praha, Letňany",
-       "to": "Kostelec nad Labem, Martinská",
-       "notvia": [
-        "Sluhy"
-       ],
-       "at": [
-        "15:34",
-        "16:34",
-        "16:58"
-       ]
-      },
-      {
-       "fr": "Kostelec nad Labem, Martinská",
-       "to": "Praha, Letňany",
-       "notvia": [
-        "Sluhy"
-       ],
-       "at": [
-        "15:56",
-        "16:41",
-        "17:26"
-       ]
-      }
-     ],
-     "why": "Via Veleň, u pomníku, Brázdim and Polerady, rozcestí: Letňany 15:34, 16:34, 16:58, 33 min; Kostelec 15:56, 16:41, 17:26, 34 min. 15:58 is left off. 3 buses."
-    }
-   ]
-  },
   "400": {
    "core": [
     "Praha, Letňany",
@@ -611,7 +554,7 @@
     "Varnsdorf, autobusové nádraží",
     "Rumburk, železniční stanice"
    ],
-   "note": "Praha, Letňany – Mělník – Liběchov – Dubá – Česká Lípa – Nový Bor – Varnsdorf – Rumburk (ČSAD Liberec and ČSAD Střední Čechy). Letňany :30 hourly to Nový Bor via Dubá (13:30–17:30) and :10 hourly to Varnsdorf direct via Medonosy (14:10–17:10); back Nový Bor 12:25, 13:25, 13:55, 16:25 and Varnsdorf 14:28, 16:28, 17:58, 18:58 (via Dubá); Rumburk 13:13. Fewer trips come back to Prague than leave it (at Česká Lípa, 13:00–19:00: 6 towards Prague, 10 away), so each end is timed at its inbound rate, one trip per 2 hours, and the other departures out of Prague are off the pattern; some of those buses do return (the 14:10 and 15:10 come back as the 17:58 and 18:58 from Varnsdorf). The Rumburk stops (Ústecký kraj) have only the 13:13: their own line every 480.",
+   "note": "Praha, Letňany – Mělník – Liběchov – Dubá – Česká Lípa – Nový Bor – Varnsdorf – Rumburk (ČSAD Liberec and ČSAD Střední Čechy). Letňany :30 hourly to Nový Bor via Dubá (13:30–17:30) and :10 hourly to Varnsdorf direct via Medonosy (14:10–17:10; beyond Nový Bor via Svor, Jiřetín pod Jedlovou, Lesné and Dolní Podluží); back Nový Bor 12:25, 13:55, 16:25 and Varnsdorf 12:45, 14:45 and 16:45 (these two via Dubá), 17:45; Rumburk 13:30. Fewer trips come back to Prague than leave it (at Česká Lípa, 13:00–19:00: 7 towards Prague, 10 away), so each end is timed at its inbound rate, one trip per 2 hours, and the other departures out of Prague are off the pattern. Listed: the Nový Bor – Varnsdorf local trips (15:05, 15:45), over stops of 400 Varnsdorf. The Rumburk stops (Ústecký kraj) have only the 13:30: their own line every 480.",
    "sim": [
     {
      "name": "400",
@@ -671,11 +614,11 @@
         "Rumburk, železniční stanice"
        ],
        "at": [
-        "16:28"
+        "16:45"
        ]
       }
      ],
-     "why": "Letňany 16:10 (14:10) → Mělník → Medonosy → Česká Lípa → Nový Bor → Kamenický Šenov → Chřibská → Jiřetín p.Jedlovou → Varnsdorf, 167 min (direct, not via Dubá); Varnsdorf 16:28 (14:28) → Nový Bor → Česká Lípa → Dubá → Letňany, 172 min. 4 buses."
+     "why": "Letňany 16:10 (14:10) → Mělník → Medonosy → Česká Lípa → Nový Bor → Svor → Jiřetín pod Jedlovou, Lesné → Dolní Podluží → Varnsdorf, 155 min (direct, not via Dubá); Varnsdorf 16:45 (14:45, 12:45) → Nový Bor → Česká Lípa → Dubá → Letňany, 155 min. 4 buses."
     },
     {
      "name": "400 Rumburk",
@@ -685,7 +628,7 @@
        "fr": "Rumburk, železniční stanice",
        "to": "Praha, Letňany",
        "at": [
-        "13:13"
+        "13:30"
        ]
       },
       {
@@ -694,7 +637,7 @@
        "untimed": true
       }
      ],
-     "why": "Rumburk, železniční stanice 13:13 → Varnsdorf → Nový Bor → Dubá → Letňany (the real 13:13), 192 min; back untimed, an empty return allowed because Rumburk, Bytex 01, Krásnolipská and Varnsdorf, Studánka have no other line (the real trips out are 8:40 and 18:40). Every 480. 1 bus."
+     "why": "Rumburk, železniční stanice 13:30 → Varnsdorf → Nový Bor → Česká Lípa → Letňany (the real 13:30), 175 min; back untimed, an empty return allowed because Rumburk, Bytex 01, Krásnolipská and Varnsdorf, Studánka have no other line (the real trips out are 9:30 and 18:40). Every 480. 1 bus."
     }
    ]
   },
@@ -708,7 +651,7 @@
     "Mimoň, Žitavská",
     "Jablonné v Podj., železniční stanice"
    ],
-   "note": "Jablonné v Podj. – Mimoň – Ralsko – Doksy – Dubá – Mělník – Praha, Letňany (ČSAD Liberec, Liberecký kraj licence). Afternoon: Letňany 12:30 → Mimoň, 15:00 and 17:00 → Mimoň, Žitavská; Mimoň, Žitavská 14:27 → Letňany; Jablonné 14:40 → Doksy. Every stop beyond Dubá is in Liberecký kraj and only on 410, so two lines every 480 hold one real round each.",
+   "note": "Jablonné v Podj. – Mimoň – Ralsko – Doksy – Dubá – Mělník – Praha, Letňany (ČSAD Liberec, Liberecký kraj licence). Afternoon: Letňany 12:30 → Mimoň, 15:00 and 17:00 → Mimoň, Žitavská; Mimoň, Žitavská 14:26 → Letňany; Jablonné 14:40 → Doksy. Every stop beyond Dubá is in Liberecký kraj and only on 410, so two lines every 480 hold one real round each.",
    "sim": [
     {
      "name": "410",
@@ -725,11 +668,11 @@
        "fr": "Mimoň, Žitavská",
        "to": "Praha, Letňany",
        "at": [
-        "14:27"
+        "14:26"
        ]
       }
      ],
-     "why": "Letňany 17:00 → Mělník → Dubá → Nový Berštejn → Doksy → Hradčany → Boreček → Mimoň, Žitavská, 125 min; Mimoň, Žitavská 14:27 → Letňany, 133 min: the real round of one bus (14:27 in, 16:40 → 17:00 out). Every 480; 12:30 and 15:00 out are off. 1 bus."
+     "why": "Letňany 17:00 → Mělník → Dubá → Nový Berštejn → Doksy → Hradčany → Boreček → Mimoň, Žitavská, 120 min; Mimoň, Žitavská 14:26 → Letňany, 129 min: the real round of one bus (14:26 in, 16:35 → 17:00 out). Every 480; 12:30 and 15:00 out are off. 1 bus."
     },
     {
      "name": "410 Jablonné",
@@ -748,7 +691,7 @@
        "untimed": true
       }
      ],
-     "why": "Jablonné v Podj., železniční stanice 14:40 → Stráž p.Ralskem → Brniště → Noviny p.Ralskem → Mimoň → Ralsko → Doksy, Bílá Labuť → Doksy, autobusové nádraží (the real trip, once a day), 59 min; back untimed, an empty return allowed because the Jablonné, Stráž, Brniště and Noviny stops have no other line (the real return is 7:10 from Doksy, železniční stanice). Every 480. 1 bus."
+     "why": "Jablonné v Podj., železniční stanice 14:40 → Stráž p.Ralskem → Brniště → Noviny p.Ralskem → Mimoň → Ralsko → Doksy, Bílá Labuť → Doksy, autobusové nádraží (the real trip, once a day), 54 min; back untimed, an empty return allowed because the Jablonné, Stráž, Brniště and Noviny stops have no other line (the real return is 7:15 from Doksy, autobusové nádraží). Every 480. 1 bus."
     }
    ]
   },
@@ -826,7 +769,7 @@
     "Odolena Voda, Dolní náměstí",
     "Úžice, logistické centrum"
    ],
-   "note": "Kralupy nad Vltavou – Chvatěruby – Postřižín, u kapličky – Odolena Voda (– Úžice, logistické centrum). Afternoon: Kralupy 12:56, 13:56, 14:36, 16:26 → Odolena Voda; Odolena Voda 14:31, 15:13 → Kralupy; Kralupy 17:26 → Úžice, logistické centrum and 18:15 back. The Odolena Voda trips are listed (Step 8): every stop they serve is on 370 (Kralupy, Třebízského – U Dýhárny – Kovošrot – Chvatěruby – Zlončice – Postřižín, u kapličky – Odolena Voda) and 370 Postřižín. Úžice, logistické centrum has no other line: 663 Úžice every 480.",
+   "note": "Kralupy nad Vltavou – Chvatěruby – Postřižín, u kapličky – Odolena Voda (– Úžice, logistické centrum). Afternoon: Kralupy 12:56, 13:56, 14:36, 16:26 → Odolena Voda; Odolena Voda 14:31, 15:13 → Kralupy; Kralupy 17:26 → Úžice, logistické centrum and 18:15 back. The Odolena Voda trips are listed (Step 8): every stop they serve is on 370 (Kralupy, Třebízského – U Dýhárny – Kovošrot – Chvatěruby – Zlončice – Kozomín – Postřižín, u kapličky – Odolena Voda) and 370 Postřižín. Úžice, logistické centrum has no other line: 663 Úžice every 480.",
    "sim": [
     {
      "name": "663 Úžice",
@@ -847,7 +790,7 @@
        ]
       }
      ],
-     "why": "Kralupy 17:26 → Kovošrot → Chvatěruby → Zlončice → Úžice, logistické centrum, 22 min; back 18:15 direct, 12 min: the real once-a-day pair (shift workers). Every 480. 1 bus."
+     "why": "Kralupy 17:26 → Kovošrot → Chvatěruby → Zlončice → Kozomín → Úžice, logistické centrum, 19 min; back 18:15 by the same villages, 18 min: the real once-a-day pair (shift workers). Every 480. 1 bus."
     }
    ]
   },
@@ -896,7 +839,7 @@
     "Kralupy nad Vltavou, železniční stanice",
     "Kralupy nad Vltavou, obchodní centrum"
    ],
-   "note": "Mělník – Hořín – Býkev – Spomyšl – Nová Ves – Nelahozeves – Kralupy nad Vltavou. Hourly both ways: Mělník :55 (12:50, 14:50 at :50), Kralupy, obchodní centrum :45 (železniční stanice :55; the 17:55 starts at the station); at odd hours the trips back end at Spomyšl and their buses go on as 464 to Mělník (14:45, 16:45). The Kralupy end is obchodní centrum: 5 of the 6 afternoon departures start there and the 16:55 from Mělník ends there (the 14:50 and 15:55 end at the station, 10 min before it). Two roads through Nová Ves: by Nové Ouholice (the :55 out trips) or by Veltrusy – Staré Ouholice – Vepřek (the odd-hour trips back, and the 12:50 / 14:50 out via Vraňany village). The way back takes the second road, whose stops are only on 466 (the 14:45, 16:45 and 17:55 run direct via Nové Ouholice); Vraňany (village) is a coverage exception (230 m from Vraňany, škola on 464). 466 Nelahozeves is the Kralupy – Nelahozeves short working: železniční stanice :25 → Nelahozeves, u starého mostu :44 (15:25 on to Veltrusy, 16:25, 17:25, and the 18:15 from obchodní centrum) and u starého mostu :11 → železniční stanice :30 (16:06 from Veltrusy, 17:11, 18:11), hourly 3 each way, read at u starého mostu, where the road is served every 30 minutes from 15:14; the Mělník buses run it in their Kralupy layover (2 Nov live map: 8058, 8081). Listed: the 12:50 and 14:50.",
+   "note": "Mělník – Hořín – Býkev – Spomyšl – Nová Ves – Nelahozeves – Kralupy nad Vltavou. Hourly both ways: Mělník :55 (12:50, 14:50 at :50), Kralupy, obchodní centrum :45 (železniční stanice :55; the 17:55 starts at the station); at odd hours the trips back end at Spomyšl and their buses go on as 464 to Mělník via Vraňany and Lužec nad Vltavou (14:45, 16:45). The Kralupy end is obchodní centrum: 5 of the 6 afternoon departures start there and the 16:55 from Mělník ends there (the 14:50 and 15:55 end at the station, 10 min before it). Two roads through Nová Ves: by Nové Ouholice (the :55 out trips) or by Veltrusy – Staré Ouholice – Vepřek (the odd-hour trips back, and the 12:50 / 14:50 out via Vraňany village). The way back takes the second road, whose stops are only on 466, and from Spomyšl the road through Vraňany and Lužec nad Vltavou that the 12:45 and 14:45 take (the 16:45 and 17:55 run direct via Nové Ouholice); Vraňany (village) is a coverage exception (230 m from Vraňany, škola on 464). 466 Nelahozeves is the Kralupy – Nelahozeves short working: železniční stanice :25 → Nelahozeves, u starého mostu :44 (15:25 on to Veltrusy, 16:25, 17:25, and the 18:15 from obchodní centrum) and u starého mostu :11 → železniční stanice :30 (16:06 from Veltrusy, 17:11, 18:11), hourly 3 each way, read at u starého mostu, where the road is served every 30 minutes from 15:14; the Mělník buses run it in their Kralupy layover (2 Nov live map: 8058, 8081). Listed: the 12:50 and 14:50.",
    "sim": [
     {
      "name": "466",
@@ -921,10 +864,10 @@
        "knot_at": [
         55
        ],
-       "rt": 81
+       "rt": 95
       }
      ],
-     "why": "Mělník :55 → Hořín → Býkev → Spomyšl → Nová Ves, Nové Ouholice → Nelahozeves → Kralupy, železniční stanice (:01) → městský úřad → kulturní dům → obchodní centrum, 77 min (the :55 slot trips' road; the 14:50 and 15:55 end at the station and the game bus runs on); obchodní centrum :45 → železniční stanice (:55, the timed knot) → Veltrusy → Staré Ouholice → Vepřek → Spomyšl → Býkev → Mělník by the 13:45 and 15:45 road, 81 min set by hand (their 59 min to Spomyšl, where the real trips end and the game bus runs on, plus the 16:45's 22 min Spomyšl → Mělník; the builder's median mixed the trips that go round by Lužec). The 14:45, 16:45 and 17:55 run direct via Nové Ouholice (70 min) and are listed by the passing audit. 4 buses."
+     "why": "Mělník :55 → Hořín → Býkev → Spomyšl → Nová Ves, Nové Ouholice → Nelahozeves → Kralupy, železniční stanice (:01) → městský úřad → kulturní dům → obchodní centrum, 77 min (the :55 slot trips' road; the 14:50 and 15:55 end at the station and the game bus runs on); obchodní centrum :45 → železniční stanice (:55, the timed knot) → Veltrusy → Staré Ouholice → Vepřek → Spomyšl → Vraňany → Lužec nad Vltavou → Býkev → Mělník, 95 min set by hand to the 14:45's own time (the 13:45 and 15:45 take the same road: to Spomyšl, then on as 464 via Vraňany and Lužec). The 16:45 and 17:55 run direct via Nové Ouholice (70 min) and are listed by the passing audit. 4 buses."
     },
     {
      "name": "466 Nelahozeves",
@@ -1117,42 +1060,6 @@
       }
      ],
      "why": "Mělník :50 → Dolní Beřkovice → Horní Počaply, 25 min; Horní Počaply :40 → Dolní Beřkovice → Hořín, Brozánky → Mělník, 26 min (the 15:40's road; from 16:40 the way back calls at Hořín, Brozánky, Staré Brozánky). 2 buses (waits 25 at Horní Počaply, 44 at Mělník)."
-    }
-   ]
-  },
-  "476": {
-   "core": [
-    "Mělník, autobusové nádraží",
-    "Kly, Větrušice",
-    "Všetaty, železniční stanice",
-    "Kostelec nad Labem, náměstí",
-    "Nedomice, křížek",
-    "Brandýs n.L.-St.Bol., nádraží"
-   ],
-   "anchor": "15:00",
-   "note": "Mělník – Kly – Tuhaň – Všetaty – Tišice – Kostelec nad Labem – Nedomice (– Borek – Brandýs nad Labem). Mělník :27 hourly (12:27–16:27, then 17:15); back through Kostelec nad Labem, náměstí :32 hourly (13:32–15:32 from Brandýs, 16:32 from Kostelec, 17:32, 18:32 from Nedomice), read at Kostelec. Anchor set to 15:00 by hand: the automatic 16:00 window holds the last trip 17:15, 12 min off the hourly :27 (the 305 precedent). Off: 17:15; listed: the Brandýs extension (13:03, 14:03, 15:03 and one out; its stops are in okres Praha-východ).",
-   "sim": [
-    {
-     "name": "476",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Mělník, autobusové nádraží",
-       "to": "Nedomice, křížek",
-       "at": [
-        27
-       ]
-      },
-      {
-       "fr": "Nedomice, křížek",
-       "to": "Mělník, autobusové nádraží",
-       "knot": "Kostelec nad Labem, náměstí",
-       "knot_at": [
-        32
-       ]
-      }
-     ],
-     "why": "Mělník :27 → Kly → Tuhaň → Všetaty, železniční stanice → Tišice → Kostelec nad Labem → Nedomice, křížek, 55 min; Nedomice :24 → Kostelec :32 → Mělník, 47 min (2-minute turn at Nedomice as in the timetable). The 15:24 slot is a Brandýs trip, which the game bus starts at Nedomice. 2 buses."
     }
    ]
   },
@@ -1495,7 +1402,7 @@
     "Kokořín",
     "Mšeno"
    ],
-   "note": "Mělník – Lhotka – Střemy, Štampach – Vysoká, Harasov – Kokořínský Důl – Mšeno. Afternoon: Mšeno 13:13 → Mělník, Mělník 14:00, 16:15 → Mšeno, and a Mšeno – Kokořín – Mšeno loop 14:53 / 15:20 (one bus). The Kokořínský Důl and Romanov stops have no other line: every 480 on 16:15 out and 13:15 back.",
+   "note": "Mělník – Lhotka – Střemy, Štampach – Vysoká, Harasov – Kokořínský Důl – Mšeno. Afternoon: Mělník 14:00, 16:15 → Mšeno and a Mšeno – Kokořín – Mšeno loop 14:53 / 15:20 (one bus); no trip comes back to Mělník after 8:33. The Kokořínský Důl stops, Mšeno, Vojtěchov, Střemy, Štampach, Nebužely, Kroužek and Vysoká, Harasov have no other line: every 480 on 16:15 out and 6:35 back (the morning trip, which repeats at 14:35 and 22:35).",
    "sim": [
     {
      "name": "695",
@@ -1512,11 +1419,11 @@
        "fr": "Mšeno",
        "to": "Mělník, autobusové nádraží",
        "at": [
-        "13:15"
+        "6:35"
        ]
       }
      ],
-     "why": "Mělník 16:15 → Velký Borek → Lhotka → Kokořínský Důl → Mšeno, 44 min; Mšeno 13:15 → Kokořínský Důl → Lhotka → Mělník, 45 min (the slot stands for the real 13:13 from Mšeno, železniční stanice, read at Mšeno). Every 480; 14:00 out is off. 1 bus."
+     "why": "Mělník 16:15 → Velký Borek → Lhotka → Kokořínský Důl → Mšeno, 44 min; Mšeno 6:35 → Kokořínský Důl → Lhotka → Mělník, 45 min (the real morning trip, which runs on to Mělník, Fibichova; in the 8-hour repeat 14:35 and 22:35). Every 480; 14:00 out is off. 1 bus."
     }
    ]
   },
@@ -1564,7 +1471,7 @@
     "Byšice",
     "Všetaty, železniční stanice"
    ],
-   "note": "Mělník – Velký Borek – Hostín – Byšice – Čečelice – Všetaty (– Konětopy – Křenek). Mělník :05 hourly (to Všetaty, Hostín or Konětopy), back from Všetaty :10 hourly 14:10–18:10, through Byšice :23 (13:23 starts at Byšice). Modelled at its anchor 13:50 (window 13:20–15:20). The short trips (Hostín 16:05, 19:05; Byšice) are read where they end, the way back at Byšice. Off: 12:55; listed: 18:05, 20:05 → Slovany, the Všetaty – Byšice shuttles, and the Konětopy and Křenek trips (14:05 runs on to Konětopy; 13:30 Všetaty → Křenek; okres Praha-východ).",
+   "note": "Mělník – Velký Borek – Hostín – Byšice – Čečelice – Všetaty (– Nedomice – Ovčáry – Konětopy – Křenek). Mělník :05 hourly 13:05–19:05 (to Všetaty, Hostín, Konětopy or Mělník, Slovany), back from Všetaty :15 hourly 15:15–18:15 (14:10 the one before), through Byšice :28. Modelled at 16:00 (window 15:30–17:30), set by hand: the line's own hourly pattern runs there, while the busiest two hours by count (13:20–15:20) hold the Byšice and Křenek shuttles and the 14:10. The short trips (Hostín 16:05, 19:05; Byšice) are read where they end, the way back at Byšice. Off: Všetaty 14:10 and the 13:23 from Byšice (5 min off the :28); listed: 18:05 → Slovany, the Všetaty – Byšice shuttles, and the Konětopy and Křenek trips (14:05 runs on via Nedomice and Ovčáry to Konětopy; 13:30 Všetaty → Křenek; okres Praha-východ).",
    "sim": [
     {
      "name": "747",
@@ -1583,13 +1490,14 @@
        "to": "Mělník, autobusové nádraží",
        "knot": "Byšice",
        "knot_at": [
-        23
+        28
        ]
       }
      ],
-     "why": "Mělník :05 → Slovany → Velký Borek → Hostín → Byšice → Čečelice → Všetaty, železniční stanice, 48 min; Všetaty :10 → Byšice :23 → Mělník, 46 min. The 14:05 slot trip runs on to Konětopy; the game bus turns at Všetaty. 2 buses."
+     "why": "Mělník :05 → Slovany → Velký Borek → Hostín → Byšice → Čečelice → Všetaty, železniční stanice, 48 min; Všetaty :15 → Byšice :28 → Mělník, 46 min. The 14:05 slot trip runs on to Konětopy; the game bus turns at Všetaty. 2 buses."
     }
-   ]
+   ],
+   "anchor": "16:00"
   },
   "857": {
    "core": [
@@ -1599,7 +1507,7 @@
     "Holubice",
     "Zákolany"
    ],
-   "note": "Zákolany – Otvovice – Holubice – Tursko – Dolany – Kralupy nad Vltavou, Minice – town centre – železniční stanice – obchodní centrum. Two Simutrans lines, both every 120, together hourly in the town as in reality. 857: Zákolany :16 and Kralupy, obchodní centrum :43 at even hours (12:16, 14:16, 16:16 and 12:43, 14:43, 16:43). 857 Minice: in the odd hours the Kralupy town trips run obchodní centrum :43 → Minice (13:43, 15:43, 17:43) and Minice :42 → obchodní centrum (13:42, 15:42, 17:42), exact; the 13:43 runs one stop on to Dolany nad Vltavou, Debrno and the 17:42 on to Kralupy, Synthos. Minice – železniční stanice also has 316 Kralupy hourly. The same buses run both on the 2 Nov live map (7309: Zákolany 14:16 → obchodní centrum 15:08, obchodní centrum 15:43 → Minice), so pooling 857 with 857 Minice is the owner's option.",
+   "note": "Zákolany – Otvovice – Holubice – Tursko – Dolany – Kralupy nad Vltavou, Minice – town centre – železniční stanice – obchodní centrum. Two Simutrans lines, both every 120, together hourly in the town as in reality. 857: Zákolany :16 and Kralupy, obchodní centrum :43 at even hours (12:16, 14:16, 16:16 and 12:43, 14:43, 16:43). 857 Minice: in the odd hours the Kralupy town trips run obchodní centrum :43 → Minice (13:43, 15:43, 17:43) and Minice :42 → obchodní centrum (15:42, 17:42), exact; the 13:43 runs one stop on to Dolany nad Vltavou, Debrno and the 17:42 on to Kralupy, Synthos. Minice – železniční stanice also has 316 Kralupy hourly. The same buses run both on the 2 Nov live map (7309: Zákolany 14:16 → obchodní centrum 15:08, obchodní centrum 15:43 → Minice), so pooling 857 with 857 Minice is the owner's option.",
    "sim": [
     {
      "name": "857",
@@ -1647,28 +1555,210 @@
        ]
       }
      ],
-     "why": "Kralupy, obchodní centrum 15:43 (also 13:43, 17:43) → Revoluční → železniční stanice → poliklinika → Čechova → Minice, 24 min; Minice 15:42 (13:42, 17:42) → the same stops back → obchodní centrum, 26 min. `notvia` Zákolany keeps the Zákolany trips out. 2 buses."
+     "why": "Kralupy, obchodní centrum 15:43 (also 13:43, 17:43) → Revoluční → železniční stanice → poliklinika → Čechova → Minice, 24 min; Minice 15:42 (17:42) → the same stops back → obchodní centrum, 26 min. `notvia` Zákolany keeps the Zákolany trips out. 2 buses."
+    }
+   ]
+  },
+  "377": {
+   "core": [
+    "Praha, Letňany",
+    "Praha, Čakovice",
+    "Sluhy",
+    "Brázdim, Nový Brázdim",
+    "Kostelec nad Labem, náměstí"
+   ],
+   "note": "Praha, Letňany – Čakovice – Miškovice – Veleň – Sluhy and Mratín, or Brázdim and Polerady – Kostelec nad Labem, náměstí. The two paths alternate trip by trip both ways. Letňany every 12 minutes 15:22–16:58 (via Sluhy :22, :46; via Brázdim :34, :58), otherwise :25, :40, :55; Kostelec every 15 minutes at :25, :40, :55. One Simutrans line per path, each every 120 at its inbound rate (three back per 2 hours); the fourth departure out of Letňany per path is off the pattern, chosen by the shortest waits: in the peak Letňany leaves every 12 minutes and Kostelec every 15, so 8 leave Prague against 6 coming back in 15:30–17:30. Off: see the rows; Kostelec 12:13, 12:43, 13:10, 14:59, 19:24. The Martinská and náměstí stands are now one stop, Kostelec nad Labem, náměstí, between the two; 476 and 480 end there too.",
+   "sim": [
+    {
+     "name": "377",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Praha, Letňany",
+       "to": "Kostelec nad Labem, náměstí",
+       "via": [
+        "Sluhy"
+       ],
+       "at": [
+        "15:46",
+        "16:46",
+        "17:25"
+       ]
+      },
+      {
+       "fr": "Kostelec nad Labem, náměstí",
+       "to": "Praha, Letňany",
+       "via": [
+        "Sluhy"
+       ],
+       "at": [
+        "15:40",
+        "16:25",
+        "16:55"
+       ]
+      }
+     ],
+     "why": "Via Sluhy and Mratín: Letňany 15:46, 16:46, 17:25 → Kostelec nad Labem, náměstí, 33 min; Kostelec 15:40, 16:25, 16:55 → Letňany, 35 min. 16:22 is left off. 3 buses."
+    },
+    {
+     "name": "377 Brázdim",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Praha, Letňany",
+       "to": "Kostelec nad Labem, náměstí",
+       "notvia": [
+        "Sluhy"
+       ],
+       "at": [
+        "15:34",
+        "16:34",
+        "16:58"
+       ]
+      },
+      {
+       "fr": "Kostelec nad Labem, náměstí",
+       "to": "Praha, Letňany",
+       "notvia": [
+        "Sluhy"
+       ],
+       "at": [
+        "15:55",
+        "16:40",
+        "17:25"
+       ]
+      }
+     ],
+     "why": "Via Veleň, u pomníku, Brázdim and Polerady, rozcestí: Letňany 15:34, 16:34, 16:58, 33 min; Kostelec 15:55, 16:40, 17:25, 35 min. 15:58 is left off. 3 buses."
+    }
+   ]
+  },
+  "476": {
+   "core": [
+    "Mělník, autobusové nádraží",
+    "Kly, Záboří",
+    "Všetaty, železniční stanice",
+    "Kostelec nad Labem, náměstí"
+   ],
+   "anchor": "13:30",
+   "note": "Mělník – Kly – Tuhaň – Všetaty – Tišice – Kostelec nad Labem, náměstí; the line no longer runs to Nedomice and Brandýs (480 serves Nedomice and Ovčáry). Kostelec nad Labem, náměstí is the one stop that replaces the Martinská and náměstí stands. Afternoon: Mělník 12:29, 13:24, 17:15 → Kostelec; Kostelec 14:42, 16:42, 18:32 → Mělník; and Kostelec – Kly, Záboří shuttles (Kostelec 13:42, 15:42; Záboří 14:38, 16:08). Kostelec leaves at :42 every hour, to Záboří in odd hours and to Mělník in even hours. 476: every 120, Mělník 13:24 and Kostelec 14:42, the real round of one bus (13:24 → 14:10, 14:42 → 15:24). Model hours 13:00–15:00, one trip of each kind and as many departures as any two hours. Off: Mělník 12:29, 17:15; Kostelec 18:32 (16:42 is on the slot). Listed: the Záboří shuttles; their stops are all on 476.",
+   "sim": [
+    {
+     "name": "476",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Mělník, autobusové nádraží",
+       "to": "Kostelec nad Labem, náměstí",
+       "at": [
+        "13:24"
+       ],
+       "stops_via": [
+        "Tuhaň"
+       ]
+      },
+      {
+       "fr": "Kostelec nad Labem, náměstí",
+       "to": "Mělník, autobusové nádraží",
+       "at": [
+        "14:42"
+       ],
+       "stops_via": [
+        "Tuhaň"
+       ]
+      }
+     ],
+     "why": "Mělník 13:24 → Kly, Záboří → Větrušice → Tuhaň → Všetaty, železniční stanice → Tišice → Kostelec nad Labem, náměstí, 46 min; Kostelec 14:42 back the same way by Tuhaň and Větrušice (42 min; the 16:42 runs direct past Kly, Záboří). Every 120, 2 buses (one waits two hours in Mělník: the 15:24 slot has no real trip): the only line of Tišice, Tuhaň, Kly, Záboří and Všetaty, Přívory."
+    }
+   ]
+  },
+  "480": {
+   "core": [
+    "Kostelec nad Labem, náměstí",
+    "Nedomice, křížek",
+    "Všetaty, železniční stanice"
+   ],
+   "note": "Kostelec nad Labem, náměstí – U Starého Labe – Ovčáry – Nedomice – Všetaty (and a few trips Kostelec – Lobkovice – Neratovice – Libiš). It is now the only line of Nedomice and Ovčáry, which 476 no longer serves (747's 14:05 to Konětopy passes them once). Afternoon: Kostelec :45 → Všetaty 13:45–16:45 hourly, then 18:00; Všetaty 13:29, 14:29 → Kostelec; Kostelec 13:10 → Neratovice and Neratovice 13:46 → Kostelec. 480: every 60, Všetaty :29 and Kostelec :45, its busiest hours (13:10–15:10); the bus turns at Kostelec in 0 minutes as in the timetable. Off: Kostelec 18:00. Listed: the Neratovice trips, over stops of 482 (Praha-východ sheet) and the Lobkovice coverage exceptions.",
+   "sim": [
+    {
+     "name": "480",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Všetaty, železniční stanice",
+       "to": "Kostelec nad Labem, náměstí",
+       "at": [
+        29
+       ]
+      },
+      {
+       "fr": "Kostelec nad Labem, náměstí",
+       "to": "Všetaty, železniční stanice",
+       "at": [
+        45
+       ],
+       "lay": 0
+      }
+     ],
+     "why": "Všetaty, železniční stanice :29 → Nedomice, křížek → Nedomice, škola → Ovčáry → U Starého Labe → Kostelec nad Labem, náměstí, 16 min; Kostelec :45 back the same way, 14 min, a 0-minute turn as in the timetable (13:29 → 13:45 → 13:45, 14:29 → 14:45 → 14:45). Every 60, 1 bus. After 14:29 nothing comes back from Všetaty; the bus keeps the hourly :45 from Kostelec."
+    }
+   ]
+  },
+  "697": {
+   "core": [
+    "Mšeno",
+    "Dubá, autobusové nádraží"
+   ],
+   "anchor": "15:00",
+   "note": "Mšeno – Olešno – Blatce – Ždírec – Nedamov – Dubá (Liberecký kraj beyond Mšeno, Olešno), not in the 2 Nov timetable. Four trips a day each way, two afternoon rounds of one bus: Mšeno, škola 13:15 and 15:19 → Dubá, Dubá 14:15 and 16:15 → Mšeno. 697: every 240, Mšeno 13:16 and 15:20 (passing Mšeno from the school stop), Dubá 14:15 and 16:15, all four exact; the only service of Mšeno, Olešno and the Blatce, Ždírec and Nedamov stops. Listed: the 7:18 Dubá → Mšeno via Křenov and Rozprechtice.",
+   "sim": [
+    {
+     "name": "697",
+     "every": 240,
+     "legs": [
+      {
+       "fr": "Mšeno",
+       "to": "Dubá, autobusové nádraží",
+       "at": [
+        "13:16",
+        "15:20"
+       ]
+      },
+      {
+       "fr": "Dubá, autobusové nádraží",
+       "to": "Mšeno",
+       "at": [
+        "14:15",
+        "16:15"
+       ]
+      }
+     ],
+     "why": "Mšeno 13:16, 15:20 → Ráj → Olešno → Blatce, Konrádov → Tubož → Blatce → Ždírec, Bořejov → Ždírec, náves → Ždírecký Důl → Dubá, Nedamov → Dubá, autobusové nádraží, 37 min; Dubá 14:15, 16:15 back the same way, 37 min. Every 240, 1 bus (the real 13:16 / 14:15 and 15:20 / 16:15 rounds)."
     }
    ]
   }
  },
  "unmodelled": {
-  "470": "Step 8, a sparse line whose afternoon stops are all on modelled lines: Kralupy 13:12, 15:20 → Mělník and 15:55, 18:55 → Obříství, Štěpánský most; Mělník 12:50, 14:42, 16:27 → Kralupy. Kralupy town and Veltrusy are on 370, 372, 466, 646; Zlosyň, Vojkovice, Hostín u Vojkovic, Dřínov, u kříže, Dřínov, u rybníka, Újezdec on 372; Chlumín, Obříství, Dušníky, Obříství on 473; Obříství, Štěpánský most, Kly and Mělník on 369 and 476. Modelled it would be every 240 (Mělník 16:27, Kralupy 15:20), 1 bus.",
-  "480": "Seven trips a day: the Nedomice – Všetaty shuttles of the 476 buses (13:23, 16:23) and 13:29 Všetaty → Ovčáry over 476's stops, and one loop Kostelec nad Labem, Martinská 13:41 → Lobkovice → Neratovice → Libiš → Všetaty 14:44. Kostelec nad Labem, u váhy / závod / Jiřice, Neratovice, sídliště and Libiš, Ke Spolaně / Spolana 3 / Spolana 4 are on 482 every 30 (Praha-východ sheet, on its game path); Neratovice, Lobkovice, škola / V Lukách / statek are coverage exceptions (Lobkovice is served at hřbitov by 482 every 30). Modelled it would be every 480 on the 13:41 with an empty return, 1 bus."
+  "470": "Step 8, a sparse line whose afternoon stops are all on modelled lines: Kralupy 13:12, 15:25 → Mělník and 15:55, 18:55 → Obříství, Štěpánský most; Mělník 12:50, 14:42, 16:27 → Kralupy. Kralupy town and Veltrusy are on 370, 372, 466, 646; Zlosyň, Vojkovice, Hostín u Vojkovic, Dřínov, u kříže, Dřínov, u rybníka, Újezdec on 372; Chlumín, Obříství, Dušníky, Obříství on 473; Obříství, Štěpánský most, Kly and Mělník on 369 and 476. Modelled it would be every 240 (Mělník 16:27, Kralupy 15:25), 1 bus."
  },
  "owner_checks": [
   [
    "413, 466, 668, 480",
-   "The sheet's roadside-stop check: six stops with one or two afternoon passings, each near a served stop of the same village, are coverage exceptions, not served: Straškov-Vodochody, škola (413 12:10 and 14:10; 380 m from Straškov-Vodochody, 413 hourly); Vraňany (466 12:50 and 14:50; 230 m from Vraňany, škola on 464); Řepín, Libeňská (the 668 Mělnické Vtelno round 15:15 / 16:20; 660 m from Řepín on 668); Neratovice, Lobkovice, škola, V Lukách and statek (480 13:41; 350, 350 and 540 m from Lobkovice, hřbitov, 482 every 30 on the Praha-východ sheet).",
-   "Serve them all: +2 buses (668 Mělnické Vtelno every 480 on the 15:15 / 16:20 round, 1 bus; 480 every 480 on the 13:41 with an empty return, 1 bus), plus 413 back via the school (every trip 5 min longer, no bus) and 466 out via Vraňany village (no bus, but that road skips Spomyšl, the line's core point)."
+   "The sheet's roadside-stop check: six stops with one or two afternoon passings, each near a served stop of the same village, are coverage exceptions, not served: Straškov-Vodochody, škola (413 12:10 and 14:10; 380 m from Straškov-Vodochody, 413 hourly); Vraňany (466 12:50 and 14:50; 230 m from Vraňany, škola on 464); Řepín, Libeňská (the 668 Mělnické Vtelno round 15:15 / 16:20; 660 m from Řepín on 668); Neratovice, Lobkovice, škola, V Lukách and statek (480 13:46 from Neratovice; 350, 350 and 540 m from Lobkovice, hřbitov, 482 every 30 on the Praha-východ sheet).",
+   "Serve them all: +2 buses (668 Mělnické Vtelno every 480 on the 15:15 / 16:20 round, 1 bus; a 480 Neratovice line every 480 on the 13:10 / 13:46 round, 1 bus), plus 413 back via the school (every trip 5 min longer, no bus) and 466 out via Vraňany village (no bus, but that road skips Spomyšl, the line's core point)."
   ],
   [
    "369",
    "Second hourly slot (Ládví :45, Mlazice :08) for the afternoon stream Ládví 15:45, 16:45, 17:45 and Podolí 14:12, 15:12, Mlazice 16:08: three each way at one minute, but it runs 14:12–17:45 only, so in the 15:30–17:30 window the :12 slot at 17:12 has no trip (approximate; exact in 14:50–16:50). On 2 Nov the six trips ran on 349 buses 8203, 8205, 8206 and 8213 between their 349 trips. 6 buses on 369, 10 with 369 Štětí.",
    "One slot only, Ládví :30 and Mlazice :53, with the :45 / :12 trips listed: 3 buses on 369 (7 with 369 Štětí), saves 3. Or keep the two slots and pool 369 with 349, whose buses run the stream (real 349 + 369 ran 16 buses on 2 Nov; the game has 7 + 10 = 17)."
+  ],
+  [
+   "476",
+   "476 is set every 120 on Mělník 13:24 and Kostelec 14:42 (and 16:42), all exact, 2 buses: the bus back in Mělník at 15:24 cannot take the 15:24 slot, which stands for no real trip (Mělník's other afternoon departures are 12:29 and 17:15).",
+   "Every 240 on the same two minutes (the real 13:24 → 14:10, 14:42 → 15:24 round of one bus): 1 bus (−1); Kostelec 16:42 off the pattern. Or, at the same 2 buses: 476 every 240 (Mělník 13:24, Kostelec 14:42, 1 bus) plus 476 Kly, Záboří every 120 (Kostelec 13:42 → Kly, Záboří, Záboří 14:38 back, 1 bus): five of the nine afternoon trips exact instead of three; loses the 16:42 to Mělník, and the Záboří slot 16:38 is 30 min from the real 16:08."
   ]
  ],
- "notes": "Mělnicko (okres Mělník, licence prefix 250), Mon 2 Nov 2026. Hubs: Mělník, autobusové nádraží (464–476, 646, 668, 691, 695, 696, 747); Kralupy nad Vltavou, železniční stanice (316, 370, 372, 466, 473, 646, 663, 857); Neratovice (348, 351, 473, 479, 658); Mšeno (668, 689, 690, 693, 695, 696); and in Prague Ládví (348, 349, 368, 369), Kobylisy (370, 372), Letňany (351, 377, 400, 410, 413) and Bořislavka (316). The Prague lines are outstation lines in the afternoon (the buses sleep in the district and run into Prague in the morning): where more leave Prague than come back, each end is timed at the trips towards Prague and the other departures are listed as off the pattern; which ones fall off was chosen by the shortest waits, to confirm with the 2 Nov live map. Through-running seen in the 0-minute chain test, to confirm with the live map (kept as separate lines): 466 Kralupy 13:45 and 15:45 → Spomyšl go on as 464 14:45 and 16:45 → Mělník, and 464 Horní Beřkovice 16:27 → Spomyšl goes on as 466 16:48 → Mělník; 692 Kokořín 15:15 → Liběchov goes on as 691 15:53 → Mělník, and 691 17:47 → Liběchov as 692 18:05 → Kokořín; 476 Mělník 12:27 and 15:27 → Nedomice go on as 480 13:23 and 16:23; 694 arrivals at Kokořín are followed by 692 departures (2 of 4); 368 turns at Kojetice, Tůmovka in 0 minutes (13 of 13). At Praha, Ládví more than half of the 348, 349, 368 and 369 arrivals are followed within 5 min by a city 103 departure, at Kobylisy most 370 arrivals by a 200 — frequent city lines, probably chance. Pooling (not applied, the owner's choice): 316 with 316 Kralupy (the 54-minute wait at Bořislavka is the :30 the Kralupy trip takes); the three 348 lines (one pool for Ládví – Neratovice); 464 with 466 through Spomyšl; 857 with 857 Minice; 466 with 466 Nelahozeves (the shuttles run on the Mělník buses in their Kralupy layover: 8058, 8081); 349 with 369 (the :45 / :12 stream runs on 349 buses: 8203, 8213, 8205, 8206). 0-minute turns as in the timetable (689 at Stránka, Ostrý; 690 at Kadlín; 693 at Okna) keep the real slots with lay 0: this assumes the fork's automatic Leave up to lets a bus that arrives on the real minute leave although the loop rule typed the departure 1 min early. Also for the live map: 475 → 747 at Mělník, autobusové nádraží (475 arrives :05, 747 leaves :05; 5 of 15 arrivals, a 0-minute chain, same operator; one pool would not save a bus); at Mělník the Praha-východ sheet's 482 follows 476 arrivals (5 of 12) and precedes 470 (2 of 3) and 747 departures (4 of 13); at Kralupy, železniční stanice 857 departures follow 856 arrivals (2 of 4); and whether 349 turns in 0 minutes at Ládví (20 of 33 arrivals followed by a 349 departure; with lay 0 it would need 6 buses, not 7).",
+ "notes": "Mělnicko (okres Mělník, licence prefix 250), service day Tue 15 Dec 2026 (timetable valid from 13 Dec). Hubs: Mělník, autobusové nádraží (464–476, 646, 668, 691, 695, 696, 747); Kostelec nad Labem, náměstí (377, 476, 480); Kralupy nad Vltavou, železniční stanice (316, 370, 372, 466, 473, 646, 663, 857); Neratovice (348, 351, 473, 479, 658); Mšeno (668, 689, 690, 693, 695, 696, 697); and in Prague Ládví (348, 349, 368, 369), Kobylisy (370, 372), Letňany (351, 377, 400, 410, 413) and Bořislavka (316). The Prague lines are outstation lines in the afternoon (the buses sleep in the district and run into Prague in the morning): where more leave Prague than come back, each end is timed at the trips towards Prague and the other departures are listed as off the pattern; which ones fall off was chosen by the shortest waits, to confirm with the 2 Nov live map. Through-running seen in the 0-minute chain test, to confirm with the live map (kept as separate lines): 466 Kralupy 13:45 and 15:45 → Spomyšl go on as 464 14:45 and 16:45 → Mělník, and 464 Horní Beřkovice 16:27 → Spomyšl goes on as 466 16:48 → Mělník; 692 Kokořín 15:15 → Liběchov goes on as 691 15:53 → Mělník, and 691 17:47 → Liběchov as 692 18:05 → Kokořín; 694 arrivals at Kokořín are followed by 692 departures (2 of 4); 368 turns at Kojetice, Tůmovka within 1–3 minutes (13 of 13). At Praha, Ládví more than half of the 348, 349, 368 and 369 arrivals are followed within 5 min by a city 103 departure, at Kobylisy most 370 arrivals by a 200 — frequent city lines, probably chance. Pooling (not applied, the owner's choice): 316 with 316 Kralupy (the 54-minute wait at Bořislavka is the :30 the Kralupy trip takes); the three 348 lines (one pool for Ládví – Neratovice); 464 with 466 through Spomyšl; 857 with 857 Minice; 466 with 466 Nelahozeves (the shuttles run on the Mělník buses in their Kralupy layover: 8058, 8081); 349 with 369 (the :45 / :12 stream runs on 349 buses: 8203, 8213, 8205, 8206). 0-minute turns as in the timetable (689 at Stránka, Ostrý; 690 at Kadlín; 693 at Okna) keep the real slots with lay 0: this assumes the fork's automatic Leave up to lets a bus that arrives on the real minute leave although the loop rule typed the departure 1 min early. Also for the live map: 475 → 747 at Mělník, autobusové nádraží (475 arrives :05, 747 leaves :05; 6 of 15 arrivals, a 0-minute chain, same operator; one pool would not save a bus); at Všetaty the 480 arrivals (:59) are followed by 747 departures (:15) from 14:59 to 18:14, and 476 arrives at Kostelec before the 480 leaves (15:10 → 15:45, 16:40 → 16:45): a possible Kostelec – Všetaty – Mělník rotation, kept as separate lines; at Kralupy, železniční stanice 857 departures follow 856 arrivals (2 of 4); and whether 349 turns in 0 minutes at Ládví (20 of 33 arrivals followed by a 349 departure; with lay 0 it would need 6 buses, not 7).",
  "other_sheets": {
   "praha_bus": {
    "lines": [],

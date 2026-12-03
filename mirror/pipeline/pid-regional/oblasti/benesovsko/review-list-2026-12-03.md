@@ -1,0 +1,34 @@
+# benesovsko: Simutrans lines changed for the 13 Dec timetable (old 2 Nov design vs new)
+
+- 337 / 337 (changed): every 120, need 3; Terminál: 49 109 | Budějovická: 34 96  →  every 120, need 3; Terminál: 49 109 | Budějovická: 36 96
+- 339 / 339 (changed): every 60, need 3; Budějovická: 19 | železniční stanice: 39  →  every 60, need 3; Budějovická: 19 | železniční stanice: 34
+- 406 / 406 (changed): every 120, need 4; Roztyly: 29 | Terminál: 19 | Roztyly: 89 | autobusové nádraží: 22  →  every 120, need 4; Roztyly: 29 | Terminál: 19 | Roztyly: 89 | autobusové nádraží: 22
+- 408 / 408 (changed): every 60, need 7; Roztyly: 29 | autobusové nádraží: 44  →  every 60, need 7; Roztyly: 29 | autobusové nádraží: 44
+- 426 / 426 (changed): every 60, need 3; Roztyly: 59 | Terminál: 49  →  every 60, need 3; Roztyly: 59 | Terminál: 49
+- 426 / 426 Benešov (changed): every 60, need 5; Terminál: 9 24 54 | Terminál: 4 19 34  →  every 60, need 5; Terminál: 9 24 54 | Terminál: 4 19 34
+- 453 / 453 Vlašim (changed): every 120, need 2; autobusové nádraží: 74 | Terminál: 54  →  every 120, need 2; autobusové nádraží: 74 | Terminál: 54
+- 456 / 456 (changed): every 120, need 1; Miličín: 9 | Rodná: 62  →  every 120, need 1; Miličín: 9 | Rodná: 62
+- 457 / 457 (changed): every 180, need 1; autobusové nádraží: 124 | Mitrovice: 178  →  every 180, need 1; autobusové nádraží: 124 | Mitrovice: 178
+- 459 / 459 (changed): every 60, need 3; autobusové nádraží: 9 | železniční stanice: 49  →  every 60, need 3; autobusové nádraží: 9 | železniční stanice: 49
+- 550 / 550 (changed): every 60, need 3; Terminál: 20 | Beztahov: 52  →  every 60, need 3; Terminál: 16 | Beztahov: 52
+- 554 / 554 (changed): every 60, need 1; autobusové stanoviště: 56 | Kaliště: 13  →  every 60, need 1; autobusové stanoviště: 59 | Kaliště: 13
+- 554 / 554 Heřmaničky (new): none  →  every 60, need 1; autobusové stanoviště: 4 | železniční stanice: 34
+- 554 / 554 Smilkov (gone): every 60, need 1; autobusové stanoviště: 4 | Smilkov: 14  →  none
+- 566 / 566 (changed): every 72, need 1; autobusové stanoviště: 39 | Vojkov: 2  →  every 120, need 1; autobusové stanoviště: 34 | Vojkov: 74
+- 569 / 569 (changed): every 120, need 1; Miličín: 14 | náměstí: 54  →  every 120, need 1; Miličín: 14
+- 750 / 750 (changed): every 120, need 1; Terminál: 94 | Kamberk: 31  →  every 120, need 1; Terminál: 94 | Louňovice pod Blaníkem: 39
+- 753 / 753 (changed): every 240, need 1; Terminál: 89 | Neveklov: 176  →  every 240, need 1; Terminál: 89 | Neveklov: 176
+- 756 / 756 (changed): every 240, need 1; Neveklov: 71 | Nová Živohošť: 117  →  every 240, need 1; Neveklov: 71 | Nová Živohošť: 117
+- 791 / 791 (changed): every 120, need 2; Terminál: 44 | náměstí: 6  →  every 120, need 2; Terminál: 44 | náměstí: 9
+- 791 / 791 Čejkovice (changed): every 120, need 2; Terminál: 104 | Čejkovice: 92  →  every 120, need 2; Terminál: 104 | Čejkovice: 93
+- 794 / 794 (changed): every 120, need 1; Terminál: 104 | náměstí: 51  →  every 120, need 1; Terminál: 104 | náměstí: 44
+- 795 / 795 (changed): every 60, need 3; Terminál: 59 | Sázavan: 34  →  every 60, need 3; Terminál: 59 | Sázavan: 39
+- 796 / 796 (changed): every 60, need 3; Terminál: 34 | náměstí: 55  →  every 60, need 3; Terminál: 34 | náměstí: 55
+- 798 / 798 (changed): every 120, need 2; Terminál: 77 | autobusové stanoviště: 30  →  every 120, need 2; Terminál: 74 | autobusové stanoviště: 30
+- 848 / 848 Zdiměřice (changed): every 480, need 1; Terminál: 314 | Zdiměřice: 354 | Načeradec: untimed | Načeradec: untimed  →  every 480, need 1; Terminál: 314 | Zdiměřice: 354 | Načeradec: untimed | Načeradec: untimed | Načeradec: untimed
+- 849 / 849 (changed): every 120, need 1; Terminál: 109 | Jeníkov: 25  →  every 120, need 1; Terminál: 104 | Pravonín: 28
+- 205001 / MHD Benešov 1 Terminál (new): none  →  every 60, need 2; Terminál: 19 | Albert: 25
+- 205002 / MHD Benešov 2 (changed): every 60, need 1; MŠ Úsměv: 9 49 | Terminál: 39 59  →  every 60, need 1; MŠ Úsměv: 9 49 | Terminál: 39 59
+- 205002 / MHD Benešov 2 Mariánovice (changed): every 60, need 1; MŠ Úsměv: 29 | Mariánovice: 5  →  every 60, need 1; MŠ Úsměv: 29 | Mariánovice: 5
+- 205004 / MHD Benešov 4 (new): none  →  every 120, need 1; Terminál: 80 | informační centrum: 92
+- 205006 / MHD Benešov 6 (gone): every 120, need 1; Terminál: 80 | informační centrum: 92  →  none

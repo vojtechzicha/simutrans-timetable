@@ -9,11 +9,23 @@
  "snapshot": "2026-11-02",
  "vehicle_day": "2026-11-02",
  "vehicle_day_label_en": "Monday 2 Nov 2026",
- "network_state_label": "2 Nov 2026",
+ "network_state_label": "15 Dec 2026",
+ "network_day_label_en": "Tuesday 15 Dec 2026",
  "gtfs": {
-  "zip": "data/raw/gtfs/2026-11-01/gtfs.zip",
-  "service_date": "20261102",
-  "why": "PID GTFS downloaded Sun 1 Nov 2026 (feed 1-14 Nov). Service day Mon 2 Nov 2026 (the first live-map poll day), a normal school weekday (28 Oct was a holiday and 29-30 Oct autumn school holidays; regional lines run many school-day-only trips)."
+  "zip": "data/raw/gtfs/2026-12-03/gtfs.zip",
+  "service_date": "20261215",
+  "why": "PID GTFS downloaded Thu 3 Dec 2026 (feed 3-16 Dec). Service day Tue 15 Dec 2026, a school weekday on the timetable valid from Sun 13 Dec 2026 (the same day as the Prague bus sheet; Wed 16 Dec has identical regional trips).",
+  "trips_from_frozen": {
+   "dir": "data/derived/trips_2026-11-02",
+   "lines": {
+    "benesovsko": [
+     "532",
+     "553",
+     "564"
+    ]
+   },
+   "why": "The export of 3 Dec 2026 holds only about 2 weekday trips a day from 14 Dec on the Votice lines 532, 550, 553, 554, 564, 566 and 569, while pid.cz publishes their full timetables valid from 13 Dec. For 532, 553 and 564 those timetables are the same as on Mon 2 Nov 2026, so their 2 Nov trips are used; 550, 554, 566 and 569 changed and are set by hand from the pid.cz timetables (Benešovsko method-check-2026-12-03.md). Drop this when an export holds their trips."
+  }
  },
  "areas": [
   {
@@ -108,7 +120,7 @@
     "Milovice, Balonka",
     "Lipník"
    ],
-   "note": "Lysá nad Labem, železniční stanice – Milovice – Lipník. Hourly, exact: Lysá :36 → Lipník by the direct road through Milovice (14:36–19:36) and Lipník :07 → Lysá via Milovice, Park Mirakulum (16:07–19:07). Off the pattern: Lysá 12:16, 13:16, 15:01 (via Park Mirakulum), Lipník 12:52, 13:52, 20:52; the Lysá – Milovice short trips (Lysá 14:01, 17:01, 19:01, 20:36; Milovice 14:30, 15:55, 17:51, 19:51) are listed, every stop of theirs is on the line. Milovice, Boží Dar has no other line. Modelled apart from 436 (gaps of 8 and 13 min at Lipník are outside the 0–5 min chain test); the 2 Nov live map agrees: no bus ran the 436 – 430 – 430 – 436 circuit in the afternoon; OAD Kolín swaps buses between 430, 432, 434, 436 and 497 at no fixed pattern (8558: 430 three times, then 436; 8566: 430, then 436).",
+   "note": "Lysá nad Labem, železniční stanice – Milovice – Lipník. Hourly, exact: Lysá :36 → Lipník by the direct road through Milovice (14:36–19:36) and Lipník :06 → Lysá via Milovice, Park Mirakulum (16:06–19:06; the 15:06 only to Milovice). Off the pattern: Lysá 12:18, 13:18, 15:03 (via Park Mirakulum), Lipník 12:51, 13:51, 20:51; the Lysá – Milovice short trips (Lysá 14:03, 17:03, 17:20, 19:03, 20:36; Milovice 14:31, 15:54, 17:50, 19:50; Lipník 15:06) are listed, every stop of theirs is on the line. Milovice, Boží Dar has no other line. Modelled apart from 436 (at Lipník 436 arrives :54 and 430 leaves :06; 430 arrives :12 and 436 leaves :17 or :22; the 0–5 min chain test finds no regular pairing); the 2 Nov live map agrees: no bus ran the 436 – 430 – 430 – 436 circuit in the afternoon; OAD Kolín swaps buses between 430, 432, 434, 436 and 497 at no fixed pattern (8558: 430 three times, then 436; 8566: 430, then 436).",
    "sim": [
     {
      "name": "430",
@@ -125,11 +137,11 @@
        "fr": "Lipník",
        "to": "Lysá nad Labem, železniční stanice",
        "at": [
-        7
+        6
        ]
       }
      ],
-     "why": "Lysá :36 → Lipník via Milovice, Letecká and Balonka, skipping Tyršova, Sportovní and Park Mirakulum (the :36 trips' path), 37 min; Lipník :07 → Lysá via Park Mirakulum, 41 min. 3 buses (waits 54 at Lipník, 48 at Lysá)."
+     "why": "Lysá :36 → Lipník via Milovice, Letecká and Balonka, skipping Tyršova, Sportovní and Park Mirakulum (the :36 trips' path), 36 min; Lipník :06 → Lysá via Park Mirakulum, 41 min."
     }
    ]
   },
@@ -140,7 +152,7 @@
     "Vlkava, náves",
     "Mladá Boleslav, autobusové stanoviště"
    ],
-   "note": "Lysá nad Labem – Milovice – Kostomlaty nad Labem, rozcestí Vápensko – Vlkava – Luštěnice – Mladá Boleslav. Every 2 h in the afternoon, exact: Lysá :01 (16:01, 18:01, 20:01) and Mladá Boleslav :03 (14:03, 16:03, 18:03); hourly at :46 / :48 until 13:46. Off the pattern: Lysá 11:46, 12:46, 13:46, Mladá Boleslav 11:48, 12:48, 14:33, 19:33 (to Milovice, Park Mirakulum) and the morning.",
+   "note": "Lysá nad Labem – Milovice – Kostomlaty nad Labem, rozcestí Vápensko – Vlkava – Luštěnice – Mladá Boleslav. Every 2 h in the afternoon, exact: Lysá :03 (16:03, 18:03, 20:03) and Mladá Boleslav :01 (14:01, 16:01, 18:01); hourly at :45 / :49 until 13:45. Off the pattern: Lysá 11:45, 12:45, 13:45, Mladá Boleslav 11:49, 12:49, 14:31, 19:31 (to Milovice, Park Mirakulum) and the morning.",
    "sim": [
     {
      "name": "432",
@@ -150,18 +162,18 @@
        "fr": "Lysá nad Labem, železniční stanice",
        "to": "Mladá Boleslav, autobusové stanoviště",
        "at": [
-        "16:01"
+        "16:03"
        ]
       },
       {
        "fr": "Mladá Boleslav, autobusové stanoviště",
        "to": "Lysá nad Labem, železniční stanice",
        "at": [
-        "16:03"
+        "16:01"
        ]
       }
      ],
-     "why": "Lysá 16:01 → Mladá Boleslav (in the town via Viničná and náměstí Republiky), 76 min; Mladá Boleslav 16:03 → Lysá (via Jaselská VZP and Česana), 75 min. 2 buses: the two cross (waits 46 at Mladá Boleslav, 43 at Lysá)."
+     "why": "Lysá 16:03 → Mladá Boleslav (in the town via Viničná and náměstí Republiky), 76 min; Mladá Boleslav 16:01 → Lysá (via Jaselská VZP and Česana), 76 min."
     }
    ]
   },
@@ -231,7 +243,7 @@
     "Milovice, železniční stanice",
     "Benátky nad Jizerou, autobusové stanoviště"
    ],
-   "note": "Nymburk, hl.nádraží – Straky – Milovice – Benátky nad Jizerou. Hourly, exact: Nymburk :24 (14:24–18:24) and Benátky :34 (14:34–18:34; the 16:34 runs only to Milovice, železniční stanice, and counts in the row). The bus waits 56 min at Nymburk (arrives :28, leaves :24); it does not run 433's town trips in that gap: of the six buses on 434 on the 2 Nov live map afternoon, only 8570 ran a 433 trip, once (Zálabí 14:00 → hl.nádraží, then 434 at 14:24), so 434 and 433 Zálabí stay apart. Off the pattern: Nymburk 12:09, 13:09, Benátky 12:49, 13:44 (to Milovice) and the morning.",
+   "note": "Nymburk, hl.nádraží – Straky – Milovice – Benátky nad Jizerou. Hourly, exact: Nymburk :23 (14:23–18:23) and Benátky :33 (14:33–18:33; the 16:33 runs only to Milovice, železniční stanice, and counts in the row). The bus waits 57 min at Nymburk (arrives :26, leaves :23); it does not run 433's town trips in that gap: of the six buses on 434 on the 2 Nov live map afternoon, only 8570 ran a 433 trip, once (Zálabí 14:00 → hl.nádraží, then 434 at 14:24), so 434 and 433 Zálabí stay apart. Off the pattern: Nymburk 12:10, 13:10, Benátky 12:48, 13:48 (to Milovice) and the morning.",
    "sim": [
     {
      "name": "434",
@@ -241,19 +253,19 @@
        "fr": "Nymburk, hl.nádraží",
        "to": "Benátky nad Jizerou, autobusové stanoviště",
        "at": [
-        24
+        23
        ]
       },
       {
        "fr": "Benátky nad Jizerou, autobusové stanoviště",
        "to": "Nymburk, hl.nádraží",
        "at": [
-        34
+        33
        ],
        "core_to": "Milovice, železniční stanice"
       }
      ],
-     "why": "Nymburk :24 → Benátky, 51 min; Benátky :34 → Nymburk, 54 min (the 16:34 slot is the short trip to Milovice, run on to Nymburk in the game). 3 buses (waits 19 at Benátky, 56 at Nymburk)."
+     "why": "Nymburk :23 → Benátky, 52 min; Benátky :33 → Nymburk, 53 min (the 16:33 slot is the short trip to Milovice, run on to Nymburk in the game)."
     }
    ]
   },
@@ -263,17 +275,18 @@
     "Vlkava, náves",
     "Lipník"
    ],
-   "note": "Nymburk – Všechlapy – Krchleby – Jizbice – Vlkava – Čachovice – Lipník. Hourly, exact: Nymburk :20 (15:20–20:20; the 17:20 and 19:20 run only to Vlkava, náves) and Lipník :21 (14:21–18:21). Off the pattern: Nymburk 12:10, 13:10, 14:10 (at :10 before 15:00), Lipník 13:15, 14:42 (via Všejany, whose stops are on 432), 15:16 and the morning.",
+   "note": "Nymburk – Všechlapy – Krchleby – Jizbice – Vlkava – Čachovice – Lipník. Hourly from Nymburk :20 (15:20 – 20:20; the 17:20 and 19:20 run only to Vlkava, náves; :07 before 15:00), back from Lipník alternately :22 and :17 (14:22, 15:17, 16:22, 17:17, 18:22). Every 120 with two slots each way, exact. Off the pattern: Nymburk 12:07, 13:07, 14:07, Lipník 13:13, 12:04 and 14:45 (via Všejany, whose stops are on 432) and the morning.",
    "sim": [
     {
      "name": "436",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Nymburk, hl.nádraží",
        "to": "Lipník",
        "at": [
-        20
+        "15:20",
+        "16:20"
        ],
        "core_to": "Vlkava, náves"
       },
@@ -281,11 +294,12 @@
        "fr": "Lipník",
        "to": "Nymburk, hl.nádraží",
        "at": [
-        21
+        "16:22",
+        "17:17"
        ]
       }
      ],
-     "why": "Nymburk :20 → Lipník, 34 min (the 17:20 slot is the short trip to Vlkava, run on to Lipník in the game); Lipník :21 → Nymburk, 35 min. 2 buses (waits 27 at Lipník, 24 at Nymburk)."
+     "why": "Nymburk :20 → Lipník, 34 min (the 17:20 slot is the short trip to Vlkava, run on to Lipník in the game); Lipník 16:22 and 17:17, every 120 (:22 at even hours, :17 at odd hours) → Nymburk, 34 min."
     }
    ]
   },
@@ -330,7 +344,7 @@
     "Rožďalovice, Hasina"
    ],
    "anchor": "16:00",
-   "note": "Městec Králové – Záhornice – Chotěšice – Rožďalovice – Seletice – Dobrovice – Mladá Boleslav. Every 2 h in the afternoon: Městec :45 (13:45, 15:45, 19:45; 17:15) and Mladá Boleslav 16:05 (to Rožďalovice only) and 18:05 (13:05 and 14:30 before). Modelled at 16:00, set by hand: the busiest stretch (13:00–15:00) is the Rožďalovice → Městec short trip, the Hasina trip and the 14:30 extra, and the line's own two-hourly pattern runs later. Off the pattern: Městec 17:15, Mladá Boleslav 13:05, 14:30 and the morning; the Rožďalovice – Hasina spur (Hasina, Stará Hasina and ústav have no other line) is its own line every 480.",
+   "note": "Městec Králové – Záhornice – Chotěšice – Rožďalovice – Seletice – Dobrovice – Mladá Boleslav. Every 2 h in the afternoon: Městec :46 (13:46, 15:46, 19:46; 17:16) and Mladá Boleslav 16:05 (to Rožďalovice only) and 18:05 (13:05 and 14:30 before). Modelled at 16:00, set by hand: the busiest stretch (13:00–15:00) is the Rožďalovice → Městec short trip, the Hasina trip and the 14:30 extra, and the line's own two-hourly pattern runs later. Off the pattern: Městec 17:16, Mladá Boleslav 13:05, 14:30 and the morning; the Rožďalovice – Hasina spur (Hasina, Stará Hasina and ústav have no other line) is its own line every 480.",
    "sim": [
     {
      "name": "463",
@@ -340,7 +354,7 @@
        "fr": "Městec Králové, náměstí",
        "to": "Mladá Boleslav, autobusové stanoviště",
        "at": [
-        "15:45"
+        "15:46"
        ]
       },
       {
@@ -352,7 +366,7 @@
        "core_to": "Rožďalovice, náměstí"
       }
      ],
-     "why": "Městec :45 odd hours → Mladá Boleslav (Rožďalovice :11), 90 min; Mladá Boleslav :05 even hours → Městec, 90 min (the 16:05 runs only to Rožďalovice, náměstí; the game bus goes on to Městec). 2 buses (waits 50 at Mladá Boleslav, 10 at Městec)."
+     "why": "Městec :46 odd hours → Mladá Boleslav (Rožďalovice :13), 89 min; Mladá Boleslav :05 even hours → Městec, 89 – 94 min (the 16:05 runs only to Rožďalovice, náměstí; the game bus goes on to Městec)."
     },
     {
      "name": "463 Hasina",
@@ -415,7 +429,7 @@
     "Kamenné Zboží"
    ],
    "anchor": "15:00",
-   "note": "Nymburk – Drahelice – Kostomlátky – Kostomlaty nad Labem – Milovice, železniční stanice. Hourly 12:40–16:40 from Nymburk (:40) and 13:25–16:25 from Milovice (:25, the arriving bus leaves at once), then the line ends; modelled at 15:00, set by hand, because the default 16:00 window takes in the 17:25 that does not run. Off the pattern: Nymburk 13:44 and the morning; the short trips Nymburk → Kostomlaty nad Labem, železniční stanice (15:14, 17:44) and Nymburk 16:00 → Kostomlátky, u kapličky → 16:25 back are listed (stops on the line). Kamenné Zboží (only 14:19 out, 14:33 back in the afternoon) has no other line and is its own line every 480.",
+   "note": "Nymburk – Drahelice – Kostomlátky – Kostomlaty nad Labem – Milovice, železniční stanice. Hourly 12:38 – 16:38 from Nymburk (:38; 13:42) and 13:27 – 16:27 from Milovice (:27, 2 min after the bus arrives), then the line ends; modelled at 15:00, set by hand, because the default 16:00 window takes in a 17:27 that does not run. Off the pattern: Nymburk 13:42 (4 min late) and the morning; the short trips Nymburk → Kostomlaty nad Labem, železniční stanice (15:14, 17:42), Milovice 12:27 → Kostomlaty and Nymburk 16:00 → Kostomlátky, u kapličky → 16:25 back are listed (stops on the line). Kamenné Zboží (only 14:18 out, 14:33 back in the afternoon) has no other line and is its own line every 480.",
    "sim": [
     {
      "name": "497",
@@ -425,19 +439,19 @@
        "fr": "Nymburk, hl.nádraží",
        "to": "Milovice, železniční stanice",
        "at": [
-        40
+        38
        ]
       },
       {
        "fr": "Milovice, železniční stanice",
        "to": "Nymburk, hl.nádraží",
        "at": [
-        25
+        27
        ],
-       "lay": 0
+       "lay": 2
       }
      ],
-     "why": "Nymburk :40 → Milovice, železniční stanice, 45 min; Milovice :25 → Nymburk, 48 min, leaving the minute the bus arrives (0-minute turn as in the timetable). 2 buses (wait 27 at Nymburk)."
+     "why": "Nymburk :38 → Milovice, železniční stanice, 47 min; Milovice :27 → Nymburk, 47 min, 2 min after the bus arrives (as in the timetable)."
     },
     {
      "name": "497 Kamenné Zboží",
@@ -447,7 +461,7 @@
        "fr": "Nymburk, hl.nádraží",
        "to": "Kamenné Zboží",
        "at": [
-        "14:19"
+        "14:18"
        ]
       },
       {
@@ -459,7 +473,7 @@
        "lay": 0
       }
      ],
-     "why": "Nymburk 14:19 → Kamenné Zboží, 14 min; Kamenné Zboží 14:33 → Nymburk, 15 min (0-minute turn as in the timetable): the real afternoon round, repeated every 480. 1 bus."
+     "why": "Nymburk 14:18 → Kamenné Zboží, 15 min; Kamenné Zboží 14:33 → Nymburk, 16 min (0-minute turn as in the timetable): the real afternoon round, repeated every 480. 1 bus."
     }
    ]
   },
@@ -470,7 +484,7 @@
     "Ratenice",
     "Pečky, železniční stanice"
    ],
-   "note": "Poděbrady – Přední Lhota – Vrbová Lhota – Ratenice – Pečky. Hourly all day, exact (12 and 13 of 14): Poděbrady :20 and Pečky :15. Off the pattern: Poděbrady 7:05, 8:50, Pečky 5:45.",
+   "note": "Poděbrady – Přední Lhota – Vrbová Lhota – Ratenice – Pečky. Hourly all day, exact (12 and 13 of 14): Poděbrady :20 and Pečky :17. Off the pattern: Poděbrady 7:05, 8:50, Pečky 4:45, 5:45.",
    "sim": [
     {
      "name": "498",
@@ -487,11 +501,11 @@
        "fr": "Pečky, železniční stanice",
        "to": "Poděbrady, železniční stanice",
        "at": [
-        15
+        17
        ]
       }
      ],
-     "why": "Poděbrady :20 → Pečky, 25 min; Pečky :15 → Poděbrady, 25 min; one path. 2 buses: the two cross (waits 30 at Pečky, 40 at Poděbrady)."
+     "why": "Poděbrady :20 → Pečky, 25 min; Pečky :17 → Poděbrady, 25 min; one path. 2 buses: the two cross (waits 32 at Pečky, 38 at Poděbrady)."
     }
    ]
   },
@@ -690,11 +704,12 @@
   "542": {
    "core": [
     "Poděbrady, železniční stanice",
+    "Pátek, Nové Mlýny",
     "Podmoky, ObÚ",
     "Dymokury",
     "Rožďalovice, náměstí"
    ],
-   "note": "Poděbrady – Choťánky – Okřínek – Vrbice – Podmoky – Činěves – Dymokury – Viničná Lhota – Rožďalovice. Every 2 h, exact: Poděbrady :15 at even hours (10:15–18:15) and Rožďalovice :44 at even hours (12:44–16:44; 8:44). Off the pattern: the morning; the Dymokury → Podmoky, ObÚ short trips (14:15, 16:15) are listed (stops on the line).",
+   "note": "Poděbrady – Choťánky – Pátek – Okřínek – Senice – Vrbice – Podmoky – Činěves – Dymokury – Viničná Lhota – Rožďalovice. Every 2 h: Poděbrady :15 at even hours (10:15 – 18:15), Rožďalovice :44 at even hours (12:44, 14:44, then 16:52; 8:44). The 10:15, the 16:15 and the 16:52 back skip the Senice loop (Senice and Okřínek, hlavní silnice, 8 min): the 16:15 reaches Rožďalovice 8 min earlier, and the 16:52 leaves 8 min later and passes Pátek, Nové Mlýny at 17:32 as the :44 trips do. The row back is timed at Pátek, Nové Mlýny (:32); the game line runs every trip by Senice and leaves Rožďalovice at :44. Rožďalovice, náměstí is moved across the square for works until 31 Dec (no timetable change). Off the pattern: the morning; the Dymokury → Podmoky, ObÚ short trips (14:15, 16:15) are listed (stops on the line).",
    "sim": [
     {
      "name": "542",
@@ -705,17 +720,25 @@
        "to": "Rožďalovice, náměstí",
        "at": [
         "16:15"
+       ],
+       "stops_via": [
+        "Senice"
        ]
       },
       {
        "fr": "Rožďalovice, náměstí",
        "to": "Poděbrady, železniční stanice",
-       "at": [
-        "16:44"
+       "knot": "Pátek, Nové Mlýny",
+       "knot_at": [
+        "17:32"
+       ],
+       "knot_rt": 48,
+       "stops_via": [
+        "Senice"
        ]
       }
      ],
-     "why": "Poděbrady :15 even hours → Rožďalovice, náměstí, 57 min; Rožďalovice :44 even hours → Poděbrady, 58 min. 2 buses: the two cross (waits 92 at Rožďalovice, 33 at Poděbrady)."
+     "why": "Poděbrady :15 even hours → Rožďalovice, náměstí by Senice, 57 min (as the 12:15, 14:15 and 18:15 run; the 16:15 skips Senice, 49 min); Rožďalovice :44 even hours → Pátek, Nové Mlýny :32 → Poděbrady by Senice, 58 min (the 16:52 skips Senice and passes Pátek at the same 17:32)."
     }
    ]
   },
@@ -763,7 +786,7 @@
     "Jičín, autobusové stanoviště",
     "Chroustov"
    ],
-   "note": "Poděbrady – Dymokury – Budčeves – Kopidlno – Vršce – Jičíněves – Jičín (Královéhradecký kraj; licences 632585 and 631585 merged). Every 3 h, exact: Poděbrady :24 (10:24, 13:24, 16:24) and Jičín :35 (13:35, 16:35); between them the bus runs Jičín 14:35 → Chroustov and Chroustov 15:16 → Jičín (Židovice and Běchary have no other line), so one circuit holds both at no extra bus. Off the pattern: Poděbrady 6:09, Jičín 6:35, 9:35; the Jičín – Kopidlno short trips (12:35, 13:02, 15:35) are listed (stops on the line) and Jičín, železniční stanice 18:30 → Chroustov is a coverage exception.",
+   "note": "Poděbrady – Dymokury – Budčeves – Kopidlno – Vršce – Jičíněves – Jičín (Královéhradecký kraj; licences 632585 and 631585 merged). Every 3 h, exact: Poděbrady :23 (10:23, 13:23, 16:23) and Jičín :35 (13:35, 16:35); between them the bus runs Jičín 14:35 → Chroustov and Chroustov 15:16 → Jičín (Židovice and Běchary have no other line), so one circuit holds both at no extra bus. Off the pattern: Poděbrady 6:08, Jičín 6:35, 9:35; the Jičín – Kopidlno short trips (12:35, 13:02, 15:35) are listed (stops on the line) and Jičín, železniční stanice 18:30 → Chroustov is a coverage exception.",
    "sim": [
     {
      "name": "585",
@@ -773,7 +796,7 @@
        "fr": "Poděbrady, železniční stanice",
        "to": "Jičín, autobusové stanoviště",
        "at": [
-        "16:24"
+        "16:23"
        ]
       },
       {
@@ -801,7 +824,7 @@
        ]
       }
      ],
-     "why": "Poděbrady :24 → Jičín via Vršce, 64 min; Jičín 14:35 → Kopidlno → Chroustov, 39 min (the real 14:35); Chroustov 15:16 → Jičín, 42 min (the real 15:16); Jičín :35 → Poděbrady via Jičíněves, Keteň, Kopidlno, Pševes and Kopidlno, žel.přejezd (the 13:35 path, 60 min; the 16:35 runs via Vršce in 58 min and those stops are on the way out). 2 buses, round 360 min (waits 7 and 37 at Jičín, 2 at Chroustov, 109 at Poděbrady)."
+     "why": "Poděbrady :23 → Jičín via Vršce, 65 min; Jičín 14:35 → Kopidlno → Chroustov, 39 min (the real 14:35); Chroustov 15:16 → Jičín, 42 min (the real 15:16); Jičín :35 → Poděbrady via Jičíněves, Keteň, Kopidlno, Pševes and Kopidlno, žel.přejezd (the 13:35 path, 62 min; the 16:35 runs via Vršce in 60 min and those stops are on the way out). 2 buses, round 360 min (waits 7 and 37 at Jičín, 2 at Chroustov, 106 at Poděbrady)."
     }
    ]
   },
@@ -864,7 +887,7 @@
     "Opočnice",
     "Dobšice, Libněves"
    ],
-   "note": "Městec Králové – Podmoky – Vrbice – Opočnice – Hradčany – Žehuň – Dobšice, Libněves. Every 2 h all day, exact (5 of 6 and 5 of 7): Městec :10 at even hours and Libněves :12 at odd hours. Its stops are all on 541, 542, 543 and 598, but it is a regular two-hourly line, not a sparse one, so it keeps its own Simutrans line.",
+   "note": "Městec Králové – Podmoky – Vrbice – Opočnice – Hradčany – Žehuň – Dobšice, Libněves. Every 2 h all day, exact (6 of 6 and 6 of 7): Městec :12 at even hours and Libněves :12 at odd hours. Its stops are all on 541, 542, 543 and 598, but it is a regular two-hourly line, not a sparse one, so it keeps its own Simutrans line.",
    "sim": [
     {
      "name": "599",
@@ -874,7 +897,7 @@
        "fr": "Městec Králové, náměstí",
        "to": "Dobšice, Libněves",
        "at": [
-        "16:10"
+        "16:12"
        ]
       },
       {
@@ -885,7 +908,7 @@
        ]
       }
      ],
-     "why": "Městec :10 even hours → Dobšice, Libněves, 27 min; Libněves :12 odd hours → Městec, 27 min. 1 bus (waits 35 at Libněves, 31 at Městec)."
+     "why": "Městec :12 even hours → Dobšice, Libněves, 27 min; Libněves :12 odd hours → Městec, 27 min. 1 bus (waits 33 at Libněves, 33 at Městec)."
     }
    ]
   },
@@ -933,7 +956,7 @@
     "Rožďalovice, náměstí",
     "Rožďalovice, železniční stanice"
    ],
-   "note": "Nymburk – Budiměřice – Vestec – Křinec – Žitovlice – Košík – Rožďalovice. Every 2 h from Nymburk :05 at even hours (8:05–20:05; the 16:05 runs only to Košík, Tuchom, the 20:05 only to Křinec), back from Rožďalovice, železniční stanice 13:48 and 15:48 (Rožďalovice, náměstí :49). The row is read at Rožďalovice, náměstí, where the buses arrive; Rožďalovice, železniční stanice is on 463. Off the pattern: Košík, Tuchom 16:59, Křinec 12:47 and the morning.",
+   "note": "Nymburk – Budiměřice – Vestec – Křinec – Žitovlice – Košík – Rožďalovice. Every 2 h from Nymburk :05 at even hours (8:05–20:05; the 16:05 runs only to Košík, Tuchom, the 20:05 only to Křinec), back from Rožďalovice, železniční stanice 13:50 and 15:50 (Rožďalovice, náměstí :51). The row is read at Rožďalovice, náměstí, where the buses arrive; Rožďalovice, železniční stanice is on 463. Off the pattern: Košík, Tuchom 17:01, Křinec 12:47 and the morning.",
    "sim": [
     {
      "name": "674",
@@ -951,11 +974,11 @@
        "fr": "Rožďalovice, náměstí",
        "to": "Nymburk, hl.nádraží",
        "at": [
-        "15:49"
+        "15:51"
        ]
       }
      ],
-     "why": "Nymburk :05 even hours → Rožďalovice, náměstí, 60 min (the 16:05 slot is the Košík, Tuchom trip, run on in the game); Rožďalovice, náměstí :49 odd hours → Nymburk, 64 min. 2 buses: the two cross (waits 44 at Rožďalovice, 72 at Nymburk)."
+     "why": "Nymburk :05 even hours → Rožďalovice, náměstí, 55 min (the 16:05 slot is the Košík, Tuchom trip, run on in the game); Rožďalovice, náměstí :51 odd hours → Nymburk, 59 min."
     }
    ]
   },
@@ -1025,7 +1048,7 @@
     "Cerhenice, Náměstí Míru",
     "Pečky, železniční stanice"
    ],
-   "note": "Poděbrady – Kluk – Oseček – Sokoleč – Cerhenice – Dobřichov – Pečky. Every 2 h in the afternoon, exact: Poděbrady :05 at even hours (8:05–18:05) and Pečky :14 at odd hours (9:14–17:14); more often in the morning. Off the pattern: Pečky 18:14 and the morning extras; Pečky 20:14 → Cerhenice is listed.",
+   "note": "Poděbrady – Kluk – Oseček – Sokoleč – Cerhenice – Dobřichov – Pečky. Every 2 h in the afternoon, exact: Poděbrady :05 at even hours (8:05–18:05) and Pečky :17 at odd hours (9:17–17:17); more often in the morning. Off the pattern: Pečky 18:17 and the morning extras; Pečky 20:17 → Cerhenice is listed.",
    "sim": [
     {
      "name": "678",
@@ -1042,11 +1065,11 @@
        "fr": "Pečky, železniční stanice",
        "to": "Poděbrady, železniční stanice",
        "at": [
-        "17:14"
+        "17:17"
        ]
       }
      ],
-     "why": "Poděbrady :05 even hours → Pečky via Poděbrady, Kluk, Hájenka, 40 min; Pečky :14 odd hours → Poděbrady, 40 min. 1 bus (waits 29 at Pečky, 11 at Poděbrady)."
+     "why": "Poděbrady :05 even hours → Pečky via Poděbrady, Kluk, Hájenka, 40 min; Pečky :17 odd hours → Poděbrady, 40 min. 1 bus (waits 32 at Pečky, 8 at Poděbrady)."
     }
    ]
   },
@@ -1057,7 +1080,7 @@
     "Velim, škola",
     "Kolín, nádraží"
    ],
-   "note": "Kolín, nádraží – Křečhoř – Velim – Pňov-Předhradí – Oseček – Sokoleč – Poděbrady. Every 2 h, one bus turning at Kolín in 2 min: Kolín :00 at even hours (10:00–18:00) and Poděbrady :10 at odd hours (11:10–19:10), exact. Off the pattern: Poděbrady 15:15 (5 min late) and the morning; the Velim, škola → Oseček short trips (13:43, 15:13) and Kolín 19:00 → Oseček are listed (stops on the line).",
+   "note": "Kolín, nádraží – Křečhoř – Velim – Pňov-Předhradí – Oseček – Sokoleč – Poděbrady. Every 2 h, one bus turning at Kolín in 2 min: Kolín :00 at even hours (10:00–18:00) and Poděbrady :10 at odd hours (11:10–19:10), exact. Off the pattern: Poděbrady 15:15 (5 min late) and the morning; the Velim, škola → Oseček short trips (13:43, 15:13) and Kolín 19:00 → Oseček are listed (stops on the line). In Kolín it runs by divadlo and poliklinika while náměstí Republiky is closed (long works).",
    "sim": [
     {
      "name": "679",
@@ -1089,7 +1112,7 @@
     "Kutná Hora, Karlov, Na Rovinách",
     "Čáslav, obchodní centrum"
    ],
-   "note": "Poděbrady – Opolany – Velký Osek – Kolín – Červené Pečky – Kutná Hora – Čáslav (licences 271705 and 270705 merged). Kolín – Čáslav is hourly both ways (Kolín :50, Čáslav, obchodní centrum :56, back at Kolín :10), and every second trip runs through to or from Poděbrady (Poděbrady 15:42, 17:41; Čáslav 14:59 to Libice, 16:56). Two Simutrans lines every 120 give the hourly Kolín – Čáslav run: 705 through Poděbrady (even hours at Kolín) and 705 Kolín (odd hours). Off the pattern and listed (stops on these lines): Poděbrady 12:52 via Kolín, PZKO-TOYOTA, Poděbrady 16:36 → Kolín, Kolín 12:40 → Poděbrady, the Kolín – Kutná Hora short trips, Čáslav 18:01 → Volárna and the Toyota trips (those stops are on the Kolín town lines).",
+   "note": "Poděbrady – Opolany – Velký Osek – Kolín – Červené Pečky – Kutná Hora – Čáslav (licences 271705 and 270705 merged). Kolín – Čáslav is hourly both ways (Kolín :50, Čáslav, obchodní centrum :56, back at Kolín :10), and every second trip runs through to or from Poděbrady (Poděbrady 15:41, 17:41; Čáslav 14:59 to Libice, 16:56). Two Simutrans lines every 120 give the hourly Kolín – Čáslav run: 705 through Poděbrady (even hours at Kolín) and 705 Kolín (odd hours). Off the pattern and listed (stops on these lines): Poděbrady 12:51 via Kolín, PZKO-TOYOTA, Poděbrady 16:36 → Kolín, Kolín 12:40 → Poděbrady, the Kolín – Kutná Hora short trips, Čáslav 18:01 → Volárna and the Toyota trips (those stops are on the Kolín town lines).",
    "sim": [
     {
      "name": "705",
@@ -1099,12 +1122,12 @@
        "fr": "Poděbrady, železniční stanice",
        "to": "Čáslav, obchodní centrum",
        "at": [
-        "15:42"
+        "15:41"
        ],
        "stops_via": [
         "Velký Osek, nádraží"
        ],
-       "rt": 139
+       "rt": 140
       },
       {
        "fr": "Čáslav, obchodní centrum",
@@ -1114,10 +1137,10 @@
         "16:10"
        ],
        "core_to": "Libice nad Cidlinou, u kostela",
-       "rt": 141
+       "rt": 142
       }
      ],
-     "why": "Poděbrady :42 odd hours → Kolín (:50) → Kutná Hora → Čáslav, obchodní centrum via Velký Osek, 139 min (the 15:42); Čáslav :56 even hours → Kolín (:10) → Poděbrady via Kutná Hora, Karlov, Na Rovinách, 141 min (the 16:56; read at Kolín, so the 14:59 to Libice nad Cidlinou and the 12:55 from Čáslav, zem.škola count). 3 buses (waits 55 at Čáslav, 25 at Poděbrady)."
+     "why": "Poděbrady :41 odd hours → Kolín (:50) → Kutná Hora → Čáslav, obchodní centrum via Velký Osek, 140 min (the 15:41); Čáslav :56 even hours → Kolín (:10) → Poděbrady via Kutná Hora, Karlov, Na Rovinách, 142 min (the 16:56; read at Kolín, so the 14:59 to Libice nad Cidlinou and the 12:55 from Čáslav, zem.škola count)."
     },
     {
      "name": "705 Kolín",
@@ -1144,7 +1167,7 @@
        ]
       }
      ],
-     "why": "Kolín :50 odd hours → Čáslav, obchodní centrum, 74 min; Čáslav :56 odd hours → Kolín, 74 min; both rows leave out the trips to and from Poděbrady (not via Libice nad Cidlinou, u kostela). 2 buses (waits 52 at Čáslav, 40 at Kolín)."
+     "why": "Kolín :50 odd hours → Čáslav, obchodní centrum, 74 min; Čáslav :56 odd hours → Kolín, 74 min; both rows leave out the trips to and from Poděbrady (not via Libice nad Cidlinou, u kostela)."
     }
    ]
   },
@@ -1244,7 +1267,7 @@
     "Stratov",
     "Kostomlaty nad Labem, železniční stanice"
    ],
-   "note": "Lysá nad Labem – Litol – Ostrá – Stratov – Kostomlaty nad Labem, železniční stanice. Every 2 h in the afternoon, exact: Lysá 13:47 and 15:47 (via Lysá nad Labem, škola, Ostrá, náves and Ostrá, Šnepov) and Kostomlaty 12:50, 14:50, 16:50; the line ends with the 16:50. Off the pattern: Kostomlaty 15:50 and the morning.",
+   "note": "Lysá nad Labem – Litol – Ostrá – Stratov – Kostomlaty nad Labem, železniční stanice. Every 2 h in the afternoon, exact: Lysá 13:48 and 15:48 (via Lysá nad Labem, škola, Ostrá, náves and Ostrá, Šnepov) and Kostomlaty 12:49, 14:49, 16:49; the line ends with the 16:49. Off the pattern: Kostomlaty 15:49 and the morning.",
    "sim": [
     {
      "name": "897",
@@ -1254,18 +1277,18 @@
        "fr": "Lysá nad Labem, železniční stanice",
        "to": "Kostomlaty nad Labem, železniční stanice",
        "at": [
-        "15:47"
+        "15:48"
        ]
       },
       {
        "fr": "Kostomlaty nad Labem, železniční stanice",
        "to": "Lysá nad Labem, železniční stanice",
        "at": [
-        "16:50"
+        "16:49"
        ]
       }
      ],
-     "why": "Lysá :47 odd hours → Kostomlaty via Lysá nad Labem, škola, Ostrá, náves and Ostrá, Šnepov, 31 min; Kostomlaty :50 even hours → Lysá by the direct road, 25 min. 1 bus (waits 32 at each end)."
+     "why": "Lysá :48 odd hours → Kostomlaty via Lysá nad Labem, škola, Ostrá, náves and Ostrá, Šnepov, 33 min; Kostomlaty :49 even hours → Lysá by the direct road, 26 min."
     }
    ]
   }
@@ -1278,7 +1301,7 @@
    "Jičín, železniční stanice: start 585's Chroustov leg there with a hop no real trip makes (0 buses, invented minutes), or its own line every 480 (+1 bus). 833 Nymburk: keep (rule), or coverage exceptions for the four stops, −1 bus."
   ]
  ],
- "notes": "PID Nymbursko: okres Nymburk (licences 270 and 271), with the Prague lines whose outer end is here (398 Poděbrady, 425 Městec Králové – Trutnov) and the Královéhradecký lines 585 (Jičín) and 853 (Nový Bydžov). Timetable: PID GTFS of 1 Nov 2026, service day Mon 2 Nov 2026, a school day. Every terminus is a loop: typed = real − 61, mod every. Real 0-minute turns (497 at Milovice, 497 Kamenné Zboží, 543 at Poděbrady) keep the real minutes, and the bus count takes the real turn: the departure is typed 1 min before the minute the bus arrives, so the entry's automatic Leave up to must let it go (the same engine question as on the Rakovnicko sheet). Through-running in the timetable's 0–5 min chains: 433's Nymburk town trips → 434 at Nymburk (:19 → :24, 4 of 11; modelled apart, the ring is an owner check), with 497 as the other candidate for 434's Nymburk gap (497 arrives :13 → 434 :24, 434 arrives :28 → 497 :40; the morning plates 8616 and 8569 run both); 497 ↔ 897 at Kostomlaty nad Labem, železniční stanice (morning 7:17, 8:50, 10:45); 538 → 541 at Městec Králové (17:01 → 17:05, 3 of 8); 432 and 897 → 442 at Lysá nad Labem (4 of 11, 4 of 7; 442 is on another sheet); 679 ↔ 821 at Kolín, nádraží (6 of 9 arrivals, 5 of 9 departures; 821 is on the Kolínsko sheet); 434 → 768 at Benátky nad Jizerou (6 of 14; 768 is on the Mladoboleslavsko sheet). Nymburk, hl.nádraží is a timed hub (443, 493, 541 and 436 arrive :50–:56, 676, 433, 493, 499 and others leave :00–:09), so its many chains are a pulse, not proof of shared buses. The 2 Nov live map will confirm or correct these. Lines every 480 (one real afternoon round kept for stops no other line serves): 463 Hasina, 497 Kamenné Zboží, 833 Nymburk. 705 runs on through okres Kolín and Kutná Hora to Čáslav; its stops there (Velký Osek, Červené Pečky, Miskovice, Kutná Hora, Neškaredice, Třebešice) have no other line on these sheets.",
+ "notes": "PID Nymbursko: okres Nymburk (licences 270 and 271), with the Prague lines whose outer end is here (398 Poděbrady, 425 Městec Králové – Trutnov) and the Královéhradecký lines 585 (Jičín) and 853 (Nový Bydžov). Timetable: PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (the timetable from 13 Dec), a school day. Every terminus is a loop: typed = real − 61, mod every. Real 0-minute turns (497 Kamenné Zboží, 543 at Poděbrady) keep the real minutes, and the bus count takes the real turn: the departure is typed 1 min before the minute the bus arrives, so the entry's automatic Leave up to must let it go (the same engine question as on the Rakovnicko sheet). Through-running in the timetable's 0–5 min chains: 433's Nymburk town trips → 434 at Nymburk (:19 → :23, 4 of 11; modelled apart, the ring is an owner check), with 497 as the other candidate for 434's Nymburk gap (497 arrives :14 → 434 :23, 434 arrives :26 → 497 :38; the morning plates 8616 and 8569 run both); 497 ↔ 897 at Kostomlaty nad Labem, železniční stanice (2 of 4 arrivals of 897, in the morning); 538 → 541 at Městec Králové (17:01 → 17:05, 3 of 10); 432 and 897 → 442 at Lysá nad Labem (4 of 11, 3 of 7; 442 is on another sheet); 679 ↔ 821 at Kolín, nádraží (6 of 9 arrivals, 5 of 9 departures; 821 is on the Kolínsko sheet); 434 → 768 at Benátky nad Jizerou (6 of 14; 768 is on the Mladoboleslavsko sheet). Nymburk, hl.nádraží is a timed hub (443, 493, 541 and 436 arrive :50–:56, 676, 433, 493, 499 and others leave :00–:09), so its many chains are a pulse, not proof of shared buses. The 2 Nov live map will confirm or correct these. Lines every 480 (one real afternoon round kept for stops no other line serves): 463 Hasina, 497 Kamenné Zboží, 833 Nymburk. 705 runs on through okres Kolín and Kutná Hora to Čáslav; its stops there (Velký Osek, Červené Pečky, Miskovice, Kutná Hora, Neškaredice, Třebešice) have no other line on these sheets.",
  "other_sheets": {
   "praha_bus": {
    "lines": [],

@@ -18,6 +18,8 @@ CF = json.load(open(os.path.join(BASE, 'config.json'), encoding='utf-8'))
 SH = json.load(open(os.path.join(HOME, 'config.json'), encoding='utf-8'))
 S = ld('schedule.json'); COV = S.pop('_coverage'); C = ld('line_class.json'); R = ld('roster.json', dict(lines={}, totals={}))
 GM = ld('game.json', {}); T = ld('trips.json')
+# the save export the game blocks compare with (config.game_regional_label; 30 Oct 2026 until 3 Dec 2026)
+GAMEDAY = json.load(open(os.path.join(HOME, 'config.json'), encoding='utf-8')).get('game_regional_label', '30 Oct 2026')
 LOOP = CF['all_termini_are_loops']
 hm = lambda t: '%d:%02d' % (t // 60 % 24, t % 60)
 LAB = lambda L: C[L].get('label', L) if L in C else L
@@ -105,9 +107,12 @@ def leg_rows(s):
             rows.append(f'<tr><td>{stop}</td><td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable (empty return; leaves on arrival), {g["rt"]} min</td></tr>')
             continue
         sets = g['set']; P_ = P
-        rs_ = sorted(((v + 60 + (1 if LOOP else 0)) % P) for v in sets)
-        if len(rs_) >= 2 and P % len(rs_) == 0 and all((rs_[(i + 1) % len(rs_)] - rs_[i]) % P == P // len(rs_) for i in range(len(rs_))):
-            P_ = P // len(rs_); sets = [sets[0] % P_]
+        # written at the shortest interval the slots repeat at (3 Dec 2026, 370 / 340: every 120 at 19, 56, 79, 116 is every 60 at
+        # 19, 56; the old rule folded only fully even sets)
+        ss = {v % P for v in sets}
+        for p in range(1, P):
+            if P % p == 0 and len(ss) >= 2 and {(x + p) % P for x in ss} == ss:
+                P_ = p; sets = sorted({v % p for v in sets}); break
         reals = [((v + 60 + (1 if LOOP else 0)) % P_) for v in sets]
         off = f'<span class="sv">{sets[0]}</span><small class="real">{slot_clock(P_, reals[0])}</small>'
         also = ' '.join(f'<span class="sv">{v}</span><small class="real">{slot_clock(P_, r)}</small>' for v, r in zip(sets[1:], reals[1:])) or '–'
@@ -116,7 +121,7 @@ def leg_rows(s):
         if g.get('knot'): fit += f"; timed at the terminal so the bus passes {E(g['knot']['stop'])} at {', '.join(slot_clock(P, r) for r in g['knot']['at'])} ({g['knot']['rt']} min on)"
         if g.get('joint'): fit += f"; set {g['joint']['moved']} min off its best fit ({slot_clock(P, g['joint']['fit'])}) so the buses turn in the shortest round"
         chk = f'<small>window slot without a real departure: {", ".join(hm(t) for t in win["empty"])}</small>' if win['empty'] else ''
-        if P_ != P: fit += f"; written as every {P_}: its {P // P_} slots of the every-{P} line are evenly spaced"
+        if P_ != P: fit += f"; written as every {P_}: its slots repeat every {P_} min within the every-{P} line"
         rows.append(f'<tr{" class=chk" if win["empty"] else ""}><td>{stop}</td><td class="n sv">{P_}</td><td class="n">{off}</td><td>{also}</td><td class="fit">{fit}{chk}</td></tr>')
     return ''.join(rows)
 
@@ -157,9 +162,9 @@ def vcell(v, kind):
 def game_block(L, sims):
     g = GM.get(L) or {}; rows = g.get('game', [])
     if not rows and LAB(L).startswith('MHD'):
-        return f'<p class="lnote"><b>In the game:</b> a town line; the save export of 30 Oct 2026 holds only the lines named 100300–100999, so check it in the game.</p>'
+        return f'<p class="lnote"><b>In the game:</b> a town line; the save export of {E(GAMEDAY)} holds only the lines named 100300–100999, so check it in the game.</p>'
     if not rows:
-        return f'<p class="lnote"><b>In the game:</b> no line {E(LAB(L))} in the save (export of 30 Oct 2026): a line to build.</p>'
+        return f'<p class="lnote"><b>In the game:</b> no line {E(LAB(L))} in the save (export of {E(GAMEDAY)}): a line to build.</p>'
     parts = []
     for r in rows:
         bits = [f"{r['convoys']} bus{'es' if r['convoys'] != 1 else ''}" if r['convoys'] else 'no buses', f"{r['stops']} stops"]
@@ -204,6 +209,9 @@ def card(L):
         body += f'<p class="need">Window {hm(s["window"][0])}–{hm(s["window"][1])}. Buses: {s["need"]}, following each bus round the slots with the real running times (waits at the terminals: {waits}).</p>'
         body += f'<details><summary>Whole day and stops</summary>{"".join(dets)}</details></div>'
         vs = ''.join(vcell(v, 'seen') for v in r.get('seen', [])) + ''.join(vcell(v, 'designed') for v in r.get('designed', []))
+        short_ = s['need'] - len(r.get('seen', [])) - len(r.get('designed', []))
+        if short_ > 0:   # a line new since the live-map days: no bus of its operator was free (3 Dec 2026, X399, 697)
+            vs += f'<li>{short_} more bus{"es" if short_ > 1 else ""} to come: no bus ran this line on {E(CF["vehicle_day_label_en"])}; the next live-map poll will name {"them" if short_ > 1 else "it"}.</li>'
         body += f'<p class="brsub">Buses on {E(s["name"])}</p><ul class="vs">{vs or "<li>pending</li>"}</ul>'
         if r.get('not_needed'):
             body += f'<details class="nn"><summary>{len(r["not_needed"])} more seen, not needed on {E(s["name"])}</summary><ul class="vs">{"".join(vcell(v, "nn") for v in r["not_needed"])}</ul></details>'
@@ -297,12 +305,24 @@ good_html = ''.join(f'<li>{E(x)}</li>' for x in CF.get('sheet_good_to_know') or 
 good_html = f'<ul class="sub" style="margin:6px 0 0;padding-left:20px">{good_html}</ul>' if good_html else ''
 opt_html = ''.join(f'<li>{E(x)}</li>' for x in CF.get('sheet_options') or [])
 opt_html = f'<p class="sub">Pooling you could choose (not applied):</p><ul class="sub" style="margin:0 0 10px;padding-left:20px">{opt_html}</ul>' if opt_html else ''
+_nd = CF.get('network_day_label_en') or CF['vehicle_day_label_en']
+# the in-game change list (kb/rules/in-game.md, owner 2 Dec 2026): built lines whose card changed, what to type; one entry
+# id="chg-<card id>" per line, which the site opens for an amber line (lines.json ingame_changes)
+_ig = CF.get('ingame_changes') or {}
+chg_html = ''
+if _ig.get('items'):
+    chg_html = (f'<h2 id="changes">{E(_ig.get("title", "In the game: changes"))}</h2>'
+                + (f'<p class="sub">{E(_ig["lede"])}</p>' if _ig.get('lede') else '')
+                + '<ul class="sub" style="padding-left:20px">' + ''.join(
+                    f'<li id="chg-l-{E(x["card"])}"><a href="#l-{E(x["card"])}"><b>{E(x.get("label", x["card"]))}</b></a><ul>'
+                    + ''.join(f'<li>{E(y)}</li>' for y in x['lines']) + '</ul></li>' for x in _ig['items']) + '</ul>')
+_days = (f'Timetable and buses of {_nd}.' if _nd == CF['vehicle_day_label_en'] else f'Timetable of {_nd}; buses as seen on {CF["vehicle_day_label_en"]}.')
 page = f'''{style}
 <header class="top">
   <div style="flex:1;min-width:min(100%,420px)">
-    <p class="eyebrow">PID regional buses · {E(CF["oblast_name"])} (okres {E(CF["okres"])}) · {E(CF["vehicle_day_label_en"])}</p>
+    <p class="eyebrow">PID regional buses · {E(CF["oblast_name"])} (okres {E(CF["okres"])}) · {E(_nd)}</p>
     <h1>{E(CF["title"])}</h1>
-    <p class="lede">PID buses of okres {E(CF["okres"])}. {E(intro)} Timetable and buses of {E(CF["vehicle_day_label_en"])}.</p>
+    <p class="lede">PID buses of okres {E(CF["okres"])}. {E(intro)} {E(_days)}</p>
   </div>
   <div class="stats">
     <div class="stat"><b>{tot_need}</b><span>buses needed</span></div>
@@ -314,13 +334,14 @@ page = f'''{style}
 </header>
 <div class="controls">
   <nav class="nav lines" aria-label="Lines"><span class="lab">Lines</span>{nav}</nav>
-  <nav class="nav dnav" aria-label="Sections"><a href="#checks">To check</a><a href="#game">In the game</a>{'<a href="#prague">On the Prague sheet</a>' if comp else ''}{'<a href="#unmodelled">Not modelled</a>' if unm else ''}<a href="#coverage">Coverage</a><span class="lab">Operators</span>{"".join(depnav)}<a href="#pak">Pak128 objects</a></nav>
+  <nav class="nav dnav" aria-label="Sections">{'<a href="#changes">Changes in the game</a>' if chg_html else ''}<a href="#checks">To check</a><a href="#game">In the game</a>{'<a href="#prague">On the Prague sheet</a>' if comp else ''}{'<a href="#unmodelled">Not modelled</a>' if unm else ''}<a href="#coverage">Coverage</a><span class="lab">Operators</span>{"".join(depnav)}<a href="#pak">Pak128 objects</a></nav>
   <input type="search" id="q" placeholder="Find vehicle, e.g. 9513" aria-label="Find vehicle number"><span id="hits" aria-live="polite"></span>
 </div>
 
+{chg_html}
 <h2>How to read the line cards</h2>
 <p class="sub"><b>Typing the values.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure − 61 (mod the interval); the real minute is under each value. Every 0: no timetable, the bus leaves on arrival. Where the timetable turns a bus in 0 minutes, the row keeps the real minute and the entry's automatic Leave up to lets it go.</p>
-<p class="sub"><b>Reading a card.</b> Each destination or shift variant is its own Simutrans line; shift lines repeat every 480. Orange: a trip more than 3 min off the pattern. Buses swap lines in reality, so the totals here are higher than the operators run. The game block compares the line with the save of 30 Oct 2026.</p>
+<p class="sub"><b>Reading a card.</b> Each destination or shift variant is its own Simutrans line; shift lines repeat every 480. Orange: a trip more than 3 min off the pattern. Buses swap lines in reality, so the totals here are higher than the operators run. The game block compares the line with the save of {E(GAMEDAY)}.</p>
 {good_html}
 
 <h2 id="checks">To check</h2>
@@ -332,7 +353,7 @@ page = f'''{style}
 <div class="grid">{cards}</div>
 
 <h2 id="game">In the game</h2>
-<p class="sub">What the save of 30 Oct 2026 needs: lines to build, and game lines whose stops, buses or timetable differ.</p>
+<p class="sub">What the save of {E(GAMEDAY)} needs: lines to build, and game lines whose stops, buses or timetable differ.</p>
 <div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Game line</th><th>To do</th></tr></thead><tbody>{gl_rows}</tbody></table></div>
 
 {comp_html}

@@ -1,0 +1,25 @@
+# pribramsko: Simutrans lines changed for the 13 Dec timetable (old 2 Nov design vs new)
+
+- 314 / 314 (changed): every 60, need 3; Smíchovské nádraží: 49 | Nová Ves pod Pleší: 6  →  every 60, need 3; Smíchovské nádraží: 49 | Nová Ves pod Pleší: 7
+- 317 / 317 (changed): every 30, need 5; Smíchovské nádraží: 29 | náměstí: 2  →  every 30, need 5; Smíchovské nádraží: 29 | náměstí: 6
+- 319 / 319 (changed): every 120, need 3; Smíchovské nádraží: 49 109 | železniční zastávka Rymaně: 37 85 | Smíchovské nádraží: 19 79 | u Šibence: 12 72  →  every 120, need 3; Smíchovské nádraží: 49 109 | železniční zastávka Rymaně: 37 85 | Smíchovské nádraží: 19 79 | u Šibence: 13 73
+- 360 / 360 (changed): every 60, need 3; Smíchovské nádraží: 44 | autobusové stanoviště: 14  →  every 120, need 3; Smíchovské nádraží: 44 104 | autobusové stanoviště: 14 79
+- 392 / 392 (changed): every 60, need 3; Smíchovské nádraží: 24 | autobusové nádraží: 45  →  every 120, need 4; Smíchovské nádraží: 24 84 | autobusové nádraží: 49 104
+- 392 / 392 Žírovy (changed): every 480, need 1; autobusové nádraží: 375 | Buková u Příbramě: 403  →  every 480, need 1; autobusové nádraží: 374 | Buková u Příbramě: 403
+- 393 / 393 (changed): every 60, need 6; Smíchovské nádraží: 14 59 | Drkolnov: 11 35  →  every 60, need 6; Smíchovské nádraží: 14 59 | Drkolnov: 12 36
+- 395 / 395 (changed): every 60, need 9; Smíchovské nádraží: 14 34 54 | Drkolnov: 23 47 59  →  every 60, need 9; Smíchovské nádraží: 14 34 54 | Drkolnov: 0 24 48
+- 420 / 420 (changed): every 480, need 1; autobusové stanoviště: 294 | Smíchovské nádraží: 4  →  every 480, need 1; autobusové stanoviště: 294 | Smíchovské nádraží: 4
+- 438 / 438 (changed): every 288, need 1; Chrást: 168 | ZVVZ: 248 | Chrást: 25 | autobusové stanoviště: 100  →  every 288, need 1; Chrást: 168 | ZVVZ: 253 | Chrást: 30 | autobusové stanoviště: 105
+- 450 / 450 (changed): every 120, need 1; autobusové stanoviště: 109 | Petrovice [PB 2]: 29 | Kuní: 34 | Petrovice [PB 2]: 49  →  every 120, need 1; autobusové stanoviště: 109 | Petrovice [PB 2]: 29 | Kuní: 34 | Petrovice [PB 2]: 49
+- 450 / 450 Obděnice (changed): every 120, need 1; autobusové stanoviště: 14 | Petrovice [PB 2]: 59  →  every 120, need 1; autobusové stanoviště: 14 | Petrovice [PB 2]: 54
+- 451 / 451 (changed): every 288, need 1; autobusové stanoviště: 133 | Klučenice: 186 | autobusové stanoviště: 273 | Krásná Hora nad Vltavou: 40  →  every 288, need 1; autobusové stanoviště: 130 | Klučenice: 183 | autobusové stanoviště: 273 | Krásná Hora nad Vltavou: 40
+- 454 / 454 (changed): every 120, need 2; autobusové nádraží: 104 | autobusové stanoviště: 74  →  every 120, need 2; autobusové nádraží: 104 | autobusové stanoviště: 74
+- 478 / 478 (changed): every 480, need 1; autobusové nádraží: 194 | autobusové nádraží: 374  →  every 480, need 1; autobusové nádraží: 184 | autobusové nádraží: 374
+- 496 / 496 (changed): every 480, need 1; autobusové stanoviště: 239 | Sádlov: 316  →  every 480, need 1; autobusové stanoviště: 239 | Sádlov: 314
+- 500 / 500 Solenice (changed): every 480, need 1; autobusové nádraží: 364 | Solenice: untimed  →  every 480, need 1; autobusové nádraží: 364 | Solenice: untimed
+- 501 / 501 (changed): every 120, need 2; Šachetní: 4 54 94 | učiliště: 29 84 119  →  every 120, need 3; Šachetní: 24 64 94 | učiliště: 64 84 119
+- 501 / 501 Bytíz (changed): every 480, need 1; Šachetní: 384 | věznice: 421  →  every 480, need 1; Šachetní: 364 | věznice: 394
+- 511 / 511 (changed): every 240, need 2; autobusové nádraží: 94 194 | autobusové stanoviště: 124 189  →  every 240, need 2; autobusové nádraží: 94 194 | autobusové stanoviště: 124 189
+- 556 / 556 (changed): every 120, need 1; autobusové stanoviště: 9 | náměstí: 54  →  every 120, need 1; autobusové stanoviště: 9 | náměstí: 44
+- 559 / 559 (changed): every 480, need 1; autobusové stanoviště: 374 | náměstí: 419 | Na Františku: 429 | náměstí: 439  →  every 480, need 1; autobusové stanoviště: 374 | náměstí: 419 | Na Františku: 429 | náměstí: 439
+- 754 / 754 (changed): every 60, need 4; autobusové nádraží: 24 | Terminál: 34  →  every 60, need 4; autobusové nádraží: 24 | Terminál: 34

@@ -100,3 +100,36 @@ per oblast, and `audit-passing-2026-11-03-before.txt` / `-after.txt` for the who
 3. `run_oblast.py <id> --final` for every oblast (cross-sheet coverage), `05b_game.py`, `06_render.py`, `07_index.py`.
 4. Republish each sheet to its artifact URL; copy each `roster.json` to `roster_published.json`; `pnpm sync` in the repo; give the
    owner the in-game change list (old → new: typed values, buses in / out).
+
+## The 13 Dec 2026 timetable (3 Dec 2026)
+Owner, 3 Dec 2026: "prepare all regional PID sheets for the new timetable with all the changes … most lines do not need changes.
+The vehicles can remain from 2026 roster where possible, we'll do a sanity check once the buses are on the road."
+- **Feed and day:** PID GTFS of Thu 3 Dec 2026 (`data/raw/gtfs/2026-12-03/`, feed 3–16 Dec), service day **Tue 15 Dec 2026**
+  (`config.gtfs`; the old one is `config.gtfs_previous`). Wed 16 Dec has identical regional trips; the Prague bus sheet uses the
+  same day. Works notices of that day: `data/raw/notices/2026-12-03/` (pid.cz RSS `feed/rss-vyluky`, with line lists and dates).
+- **Save check:** the export of 2 Dec 2026 (`config.game_regional`, the file the Prague bus sheet reads; `game_regional_label`
+  names it on the page). It holds the owner's rebuilt 382, 383 and 401, which match the new cards: nothing to type for them.
+- **How the lines were sorted:** the published design was run on both days and every line compared (typed values, need, stops,
+  audit flags; `oblasti/<id>/update-2026-12-13.md`). Designs whose legs had no trip on 15 Dec were parked in `_dead_2026_12_13`
+  and redesigned. Six designers (two oblasts each, `DESIGN_BRIEF_2026-12.md`) worked the lists; each oblast has
+  `method-check-2026-12-03.md`. **The comparison missed 1–3 min shifts:** hand-set rows keep their typed values when the real
+  minutes move, and Step 4 passes within 3 min. A second pass compared exact hits per leg with the 2 Nov run and moved every
+  afternoon slot that was no longer on its real minute (about 40 lines across the oblasts). Compare exact hits, not only
+  typed values, after a feed change.
+- **Buses:** no new poll until 14–17 Dec. The polls of 2 and 3 Nov name trips of the 1 Nov feed: `scripts/02b_live_map.py`
+  maps each to the 15 Dec trip of the same line with the same ends and the nearest departure (≤ 10 min; 94 % mapped), and
+  03_read / 04_vehicles / plates_check read the polls through it (`config.live.trips_frozen`, frozen trips in
+  `data/derived/trips_2026-11-02/`). `config.live.keep_published: "always"` keeps a published bus on its Simutrans line up to its
+  need even where the new trips no longer carry its evidence. **After the 14–17 Dec poll:** set `live.days` to the new days,
+  drop `live.trips_frozen`, set `keep_published` back to evidence (remove the key), rerun 03_read, 04_vehicles and render.
+- **Feed gap, Votice:** the 3 Dec export has only ~2 weekday trips a day from 14 Dec on 532, 550, 553, 554, 564, 566 and 569,
+  while pid.cz publishes their full timetables valid from 13 Dec. 532, 553 and 564 run as on 2 Nov: `config.gtfs.trips_from_frozen`
+  takes their 2 Nov trips. 550, 554, 566 and 569 changed and were set by hand from the pid.cz timetables (their Step 4 rows show
+  EMPTY; their cards name the source). Drop `trips_from_frozen` and recheck these four when an export holds their trips.
+- **X399** (Kladno – Nádraží Veleslavín express, licence 103399, new on 13 Dec) is not flagged regional in the feed; 02_gtfs now
+  places X lines with a regional number (X300–X999) by their outer end, so it is on the Kladensko sheet.
+- **Sheet texts** (`sheet_intro`, `sheet_good_to_know`, `sheet_options`) live in `lines.json`; 00_config copies them (they were
+  in the generated config.json, which a rebuild overwrote).
+- The pak path is the Mac checkout (`~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128`); the rebuild on 2 Nov
+  data matched the published sheets except for pak objects the fleet desk added since (requested → exact, IDOL / DÚK / Příbram
+  red-black paints).

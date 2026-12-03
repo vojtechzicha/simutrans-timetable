@@ -9,11 +9,23 @@
  "snapshot": "2026-11-02",
  "vehicle_day": "2026-11-02",
  "vehicle_day_label_en": "Monday 2 Nov 2026",
- "network_state_label": "2 Nov 2026",
+ "network_state_label": "15 Dec 2026",
+ "network_day_label_en": "Tuesday 15 Dec 2026",
  "gtfs": {
-  "zip": "data/raw/gtfs/2026-11-01/gtfs.zip",
-  "service_date": "20261102",
-  "why": "PID GTFS downloaded Sun 1 Nov 2026 (feed 1-14 Nov). Service day Mon 2 Nov 2026 (the first live-map poll day), a normal school weekday (28 Oct was a holiday and 29-30 Oct autumn school holidays; regional lines run many school-day-only trips)."
+  "zip": "data/raw/gtfs/2026-12-03/gtfs.zip",
+  "service_date": "20261215",
+  "why": "PID GTFS downloaded Thu 3 Dec 2026 (feed 3-16 Dec). Service day Tue 15 Dec 2026, a school weekday on the timetable valid from Sun 13 Dec 2026 (the same day as the Prague bus sheet; Wed 16 Dec has identical regional trips).",
+  "trips_from_frozen": {
+   "dir": "data/derived/trips_2026-11-02",
+   "lines": {
+    "benesovsko": [
+     "532",
+     "553",
+     "564"
+    ]
+   },
+   "why": "The export of 3 Dec 2026 holds only about 2 weekday trips a day from 14 Dec on the Votice lines 532, 550, 553, 554, 564, 566 and 569, while pid.cz publishes their full timetables valid from 13 Dec. For 532, 553 and 564 those timetables are the same as on Mon 2 Nov 2026, so their 2 Nov trips are used; 550, 554, 566 and 569 changed and are set by hand from the pid.cz timetables (Benešovsko method-check-2026-12-03.md). Drop this when an export holds their trips."
+  }
  },
  "areas": [
   {
@@ -34,7 +46,6 @@
  "terminus_alias": {},
  "terminus_alias_why": "",
  "coverage_exceptions": {
-  "Hřebeč, základní škola": "Two afternoon trips (306 Kladno → Zličín 12:59 and 14:59, by a variant path that skips Kladno, Showa); 357 m from Hřebeč, which 322 serves hourly. On the owner check for near stops.",
   "Malíkovice, Hvězda, rozcestí": "Roadside stop served only by the three long 587 trips (Slaný 13:15, 14:50; Libušín 14:32); 401 m from Malíkovice, Hvězda, which 580 serves hourly. On the owner check for near stops.",
   "Slaný, Želevčice, obec": "Two afternoon trips (the 708 Slaný – Zlonice shorts, 13:33 and 14:32); 406 m from Slaný, Želevčice, which 594 and 650 serve. On the owner check for near stops.",
   "Vinařice, rozcestí Třebichovice": "Roadside stop served only by the 587 school shuttles, two each way (Smečno 13:10, 14:10 → Libušín; Libušín 13:32, 14:32 → Smečno); 118 m from Vinařice, Zahr.kolonie, which 616 and 617 serve hourly. On the owner check for near stops."
@@ -589,39 +600,6 @@
     }
    ]
   },
-  "616": {
-   "core": [
-    "Kladno, Sítná",
-    "Kladno, gymnasium",
-    "Kladno, autobusové nádraží",
-    "Slaný, autobusové nádraží"
-   ],
-   "note": "Kladno, Sítná – Kladno, autobusové nádraží – Kladno, Kübeck – Vinařice – Třebichovice – Hrdlív – Slaný. Hourly from Kladno, Sítná :14 (12:14 – 16:14; 15:17), from Slaný :15 only until 15:15 (12:35, 13:15, 14:15, 15:15; then nothing back until morning). Modelled at 14:00 (window 13:30 – 15:30), where it runs hourly both ways. Off the pattern: Sítná 16:14, 18:34 and the evening trips. At Kladno, Sítná the 300 trips that end there (14:45, 22:35, 23:35 from Prague) go on within 5 min as 616.",
-   "anchor": "14:00",
-   "sim": [
-    {
-     "name": "616",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Kladno, Sítná",
-       "to": "Slaný, autobusové nádraží",
-       "at": [
-        14
-       ]
-      },
-      {
-       "fr": "Slaný, autobusové nádraží",
-       "to": "Kladno, Sítná",
-       "at": [
-        15
-       ]
-      }
-     ],
-     "why": "Kladno, Sítná :14 / Slaný :15, every 60, via Kladno, autobusové nádraží, Kübeck, Vinařice and Třebichovice; 40 min each way."
-    }
-   ]
-  },
   "617": {
    "core": [
     "Kladno, autobusové nádraží",
@@ -843,65 +821,6 @@
     }
    ]
   },
-  "624": {
-   "core": [
-    "Družec, náves",
-    "Kladno, gymnasium",
-    "Dřetovice"
-   ],
-   "note": "Družec – Doksy – Velká Dobrá – Kladno – Buštěhrad – Stehelčeves – Dřetovice, and Kladno, gymnasium – Dřetovice shorts. Through trips hourly: Družec :17 (12:17 – 18:17), Dřetovice :10 (14:10 – 17:10; 13:13, 19:10). Shorts: Kladno, gymnasium :09 (13:09 – 17:09), Dřetovice :40 (14:40, 15:40; 13:55, 18:10). Together every 30 between Kladno and Dřetovice, the buses turning at Dřetovice in 4 min. Modelled at 15:00 (window 14:30 – 16:30), where the shorts run hourly both ways (no 16:40). Off the pattern: Dřetovice 13:55, 18:10; listed: the Buštěhrad, Třinecká evening shorts and the morning Bratronice, Dolní Bezděkov trips.",
-   "anchor": "15:00",
-   "sim": [
-    {
-     "name": "624",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Družec, náves",
-       "to": "Dřetovice",
-       "at": [
-        17
-       ]
-      },
-      {
-       "fr": "Dřetovice",
-       "to": "Družec, náves",
-       "at": [
-        10
-       ]
-      }
-     ],
-     "why": "Družec :17 / Dřetovice :10, every 60, via Doksy, Velká Dobrá, Kladno, Buštěhrad, Třinecká and Stehelčeves; 49 min each way."
-    },
-    {
-     "name": "624 Kladno",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Kladno, gymnasium",
-       "to": "Dřetovice",
-       "at": [
-        9
-       ],
-       "notvia": [
-        "Družec, náves"
-       ]
-      },
-      {
-       "fr": "Dřetovice",
-       "to": "Kladno, gymnasium",
-       "at": [
-        40
-       ],
-       "notvia": [
-        "Družec, náves"
-       ]
-      }
-     ],
-     "why": "Kladno, gymnasium :09 / Dřetovice :40, every 60, the shorts via Buštěhrad; 27 min out, 28 back; 1-min turn at Kladno, gymnasium as in the timetable (15:40 → 16:08, out 16:09)."
-    }
-   ]
-  },
   "625": {
    "core": [
     "Kladno, autobusové nádraží",
@@ -943,7 +862,7 @@
     "Knovíz",
     "Velvary, náměstí"
    ],
-   "note": "Kladno – Havlíčkovo náměstí – Ronovka – Pchery – Knovíz – Podlešín – Zvoleněves – Kamenný Most – Neuměřice – Velvary, with Kladno – Pchery, Theodor shorts. Velvary trips hourly: Kladno :39 (15:39 – 18:39; 13:09, 14:34), Velvary :40 (14:40 – 18:40; 15:42; no 17:40). Theodor shorts hourly: Kladno :09 (15:09 – 18:09; :39 before), Theodor :37 (15:37 – 17:37; 14:07, 14:25). Two Simutrans lines. Off the pattern: Kladno 13:09, 14:34, 13:39, 14:04; Theodor 14:07, 14:25; listed: the evening Knovíz trips.",
+   "note": "Kladno – Havlíčkovo náměstí – Ronovka – Pchery – Knovíz – Podlešín – Zvoleněves – Kamenný Most – Neuměřice – Velvary, with Kladno – Pchery, Theodor shorts. Velvary trips hourly: Kladno :39 (14:39 – 18:39; 13:09), Velvary :42 (14:42 – 18:42; 13:10; no 17:42). Theodor shorts hourly: Kladno :09 (15:09 – 18:09; 12:39, 13:39, 14:04 before), Theodor :37 (15:37 – 17:37; 12:37, 14:07, 14:27). Two Simutrans lines. The Velvary trips serve Neuměřice, přijímací stanice and Neuměřice, rozcestí; only the 13:10 from Velvary also calls at the village stop Neuměřice, and the game line runs back that way (2 min longer) so the stop stays on a line. Off the pattern: Kladno 13:09, 12:39, 13:39, 14:04; Velvary 13:10; Theodor 12:37, 14:07, 14:27; listed: the evening Knovíz trips.",
    "sim": [
     {
      "name": "626",
@@ -960,11 +879,15 @@
        "fr": "Velvary, náměstí",
        "to": "Kladno, autobusové nádraží",
        "at": [
-        40
-       ]
+        42
+       ],
+       "stops_via": [
+        "Neuměřice"
+       ],
+       "rt": 47
       }
      ],
-     "why": "Kladno :39 / Velvary :40, every 60, via Pchery, Knovíz, Zvoleněves and Neuměřice; 47 min each way."
+     "why": "Kladno :39 / Velvary :42, every 60, via Pchery, Knovíz, Zvoleněves, Kamenný Most and Neuměřice, přijímací stanice; 45 min out, 47 min back via Neuměřice as the 13:10 runs."
     },
     {
      "name": "626 Theodor",
@@ -1000,18 +923,18 @@
     "Slaný, autobusové nádraží",
     "Smečno"
    ],
-   "note": "Slaný – Kvíc – Přelíc – Ledce – Hradečno – Smečno. Slaný 13:40, 14:40, 15:40, 17:10, 18:40; Smečno 13:07, 14:01, 14:40, 15:29, 16:45, 18:10, 19:10. Most Smečno departures are 324 buses from Prague going on to Slaný (8 of 14 leave within 5 min of a 324 arrival); 627's own bus runs Slaný 15:40 → Smečno 16:05 → 16:45 → Slaný 17:10 → 17:10 out again → 18:40: every 90, modelled at 16:00 (window 15:30 – 17:30) where it runs. Off the pattern: Slaný 13:40, 14:40; Smečno 13:07, 14:01, 14:40, 15:29, 18:10, 19:10 (mostly the 324 through trips; 324 serves Smečno – Slaný directly).",
+   "note": "Slaný – Kvíc – Přelíc – Ledce – Hradečno – Smečno. Slaný 13:40, 14:35, 15:35, 17:12, 18:40; Smečno 13:10, 14:05, 14:43, 15:31, 16:47, 18:13, 19:13. Most Smečno departures are 324 buses from Prague going on to Slaný (7 of 14 leave within 5 min of a 324 arrival; on the 2 Nov live map the 13:10, 14:05 and 14:43 buses go back to Prague as 324 from Slaný, Rabasova). 627's own bus runs Slaný 15:35 → Smečno 16:00 → 16:47 → Slaný 17:12 → 17:12 out again: every 96, modelled at 16:00 (window 15:30 – 17:30) where it runs. Off the pattern: Slaný 13:40, 14:35, 18:40; Smečno 13:10, 14:05, 14:43, 15:31, 18:13, 19:13 (mostly the 324 through trips; 324 serves Smečno – Slaný directly).",
    "anchor": "16:00",
    "sim": [
     {
      "name": "627",
-     "every": 90,
+     "every": 96,
      "legs": [
       {
        "fr": "Slaný, autobusové nádraží",
        "to": "Smečno",
        "at": [
-        "15:40"
+        "17:12"
        ],
        "lay": 0
       },
@@ -1019,11 +942,11 @@
        "fr": "Smečno",
        "to": "Slaný, autobusové nádraží",
        "at": [
-        "16:45"
+        "16:47"
        ]
       }
      ],
-     "why": "Slaný 15:40, 17:10, 18:40 / Smečno 16:45, every 90, via Kvíc, Přelíc, Ledce and Hradečno; 25 min each way. 0-minute turn at Slaný as in the timetable (17:10 in, 17:10 out)."
+     "why": "Slaný 15:36, 17:12 / Smečno 16:47, every 96, via Kvíc, Přelíc, Ledce and Hradečno; 25 min each way. 0-minute turn at Slaný as in the timetable (17:12 in, 17:12 out)."
     }
    ]
   },
@@ -1072,7 +995,7 @@
     "Litoměřice, autobusové nádraží",
     "Litoměřice, železniční stanice hor."
    ],
-   "note": "Kladno – Smečno – Slaný – Zlonice – Poštovice – Mšené-lázně – Budyně nad Ohří – Doksany – Brozany – Bohušovice – Terezín – Litoměřice. Hourly, exact: Kladno :10 (12:10 – 19:10; 15:10, 16:10 end at Litoměřice, autobusové nádraží, 17:10 – 19:10 run on to Pokratice); Litoměřice, železniční stanice horní :48 (11:48 – 16:48), then Litoměřice, autobusové nádraží 17:56, 18:56. Both legs are read at Litoměřice, autobusové nádraží (2 min short of the station), so the short trips count; the game line turns at the station. At Kladno 10 of the 15 arrivals go on within 5 min as 618.",
+   "note": "Kladno – Smečno – Slaný – Zlonice – Poštovice – Mšené-lázně – Budyně nad Ohří – Doksany – Brozany – Bohušovice – Terezín – Litoměřice. Hourly, exact: Kladno :10 (12:10 – 19:10; 15:10, 16:10 end at Litoměřice, autobusové nádraží, 17:10 – 19:10 run on to Pokratice); Litoměřice, železniční stanice horní :46 (11:46 – 16:46), then Litoměřice, autobusové nádraží 17:54, 18:54. Both legs are read at Litoměřice, autobusové nádraží (2 min short of the station), so the short trips count; the game line turns at the station. At Kladno 10 of the 15 arrivals go on within 5 min as 618.",
    "sim": [
     {
      "name": "650",
@@ -1091,11 +1014,11 @@
        "to": "Kladno, autobusové nádraží",
        "knot": "Litoměřice, autobusové nádraží",
        "knot_at": [
-        56
+        54
        ]
       }
      ],
-     "why": "Kladno :10 / Litoměřice, železniční stanice horní :48 (autobusové nádraží :56), every 60, via Smečno, Slaný, Zlonice, Budyně, Bohušovice and Terezín; 119 min out, 121 min back."
+     "why": "Kladno :10 / Litoměřice, železniční stanice horní :46 (autobusové nádraží :54), every 60, via Smečno, Slaný, Zlonice, Budyně, Bohušovice and Terezín; 120 min out, 123 min back."
     }
    ]
   },
@@ -1211,7 +1134,7 @@
     "Chyňava, u Jonášů",
     "Beroun, Jarov, náves"
    ],
-   "note": "Kladno – Pletený Újezd – Braškov – Kyšice – Unhošť – Malé Kyšice – Chyňava – Železná – Lhotka – Beroun, Jarov. Every 30, timed at Unhošť, náměstí at :17 / :47 both ways (12:47 – 18:47): Kladno :13 and :39 / :43 (the :39 trips via Braškov, Valdek, 4 min longer), Beroun :18 – :25 and :49 – :52 by four paths in Chyňava. One Simutrans line every 60 that goes round twice with different paths, so the variant villages stay on it: out at :13 direct and at :39 via Braškov, Valdek and Chyňava, Libečov (as the 14:39); back via Chyňava, Malé Přílepy (as the 15:50 and 16:50) and via Chyňava, sídliště (as the 15:18). Off the pattern: none at Unhošť 13:17 – 18:47; listed (stops on 630): Kladno – Malé Kyšice 17:43, 18:43; Kladno – Železná 16:39 (read at Chyňava, it fills its slot); Beroun 17:55 – Unhošť. The Kladno trips 12:13 – 14:13 and the Beroun trips back to 15:18 also pass Chyňava, Lhotka u Berouna, náves; the game line serves it on the way back and skips it on the way out, as the trips after 15:30 do.",
+   "note": "Kladno – Pletený Újezd – Braškov – Kyšice – Unhošť – Malé Kyšice – Chyňava – Železná – Lhotka – Beroun, Jarov. Every 30, timed at Unhošť, náměstí at :17 / :47 both ways (12:47 – 18:47): Kladno :12 and :38 / :42 (the :38 trips via Braškov, Valdek, 4 min longer), Beroun :18 – :25 and :48 – :52 by four paths in Chyňava. One Simutrans line every 60 that goes round twice with different paths, so the variant villages stay on it: out at :12 direct and at :38 via Braškov, Valdek and Chyňava, Libečov (as the 14:38); back via Chyňava, Malé Přílepy (as the 15:50 and 16:50) and via Chyňava, sídliště (as the 15:18). Off the pattern: none at Unhošť 13:17 – 18:47; listed (stops on 630): Kladno – Malé Kyšice 17:42, 18:42; Kladno – Železná 16:38 (read at Chyňava, it fills its slot); Beroun 17:55 – Unhošť. The Kladno trips 12:12 – 14:12 and the Beroun trips back to 15:18 also pass Chyňava, Lhotka u Berouna, náves; the game line serves it on the way back and skips it on the way out, as the trips after 15:30 do.",
    "sim": [
     {
      "name": "630",
@@ -1224,7 +1147,7 @@
        "knot_at": [
         47
        ],
-       "knot_rt": 34,
+       "knot_rt": 35,
        "core_to": "Chyňava, u Jonášů"
       },
       {
@@ -1246,7 +1169,7 @@
        "knot_at": [
         17
        ],
-       "knot_rt": 38,
+       "knot_rt": 39,
        "core_to": "Chyňava, u Jonášů",
        "stops_via": [
         "Braškov, Valdek",
@@ -1266,7 +1189,7 @@
        ]
       }
      ],
-     "why": "Kladno :13 → Unhošť :47 → Beroun, Jarov (direct); back via Malé Přílepy, Unhošť :47; Kladno :39 via Braškov, Valdek → Unhošť :17 → Libečov, Podkozí → Beroun; back via Chyňava, sídliště, Unhošť :17. Together every 30 at Unhošť."
+     "why": "Kladno :12 → Unhošť :47 → Beroun, Jarov (direct); back via Malé Přílepy, Unhošť :47; Kladno :38 via Braškov, Valdek → Unhošť :17 → Libečov, Podkozí → Beroun; back via Chyňava, sídliště, Unhošť :17. Together every 30 at Unhošť."
     }
    ]
   },
@@ -1278,8 +1201,7 @@
     "Hřebeč",
     "Praha, Nádraží Veleslavín"
    ],
-   "note": "Praha, Nádraží Veleslavín – Letiště – Tuchoměřice – Středokluky – Lidice – Hřebeč – Kladno, autobusové nádraží. Hourly all day: Nádraží Veleslavín :55 (12:55 – 22:55; 14:00 instead of 13:55), Kladno :27 from 14:27 to 16:27 and :37 before and after (10:37, 12:36, 13:36, 17:37 – 22:37). Modelled at 15:00 (window 14:30 – 16:30), where the afternoon :27 runs; at the automatic 16:00 the window would hold the 17:37 and no hourly row passes. Off the pattern: Kladno 13:36, 17:37 – 18:37 (10 min later), Nádraží Veleslavín 14:00 (5 min); the morning Hřebeč and Středokluky shorts.",
-   "anchor": "15:00",
+   "note": "Praha, Nádraží Veleslavín – Letiště – Tuchoměřice – Kněževes – Středokluky – Lidice – Hřebeč – Kladno, autobusové nádraží. Hourly all day: Nádraží Veleslavín :55 (13:55 – 22:55; the 12:55 ends at Kladno, Sítná), Kladno :31 from 14:31 to 16:31, :33 before (12:33, 13:33) and :41 after (17:41 – 22:44). Off the pattern: Kladno 17:41 – 18:41 (10 min later); listed: the morning Hřebeč and Středokluky shorts and Hřebeč – Kladno, Sítná 18:56.",
    "sim": [
     {
      "name": "322",
@@ -1296,11 +1218,11 @@
        "fr": "Kladno, autobusové nádraží",
        "to": "Praha, Nádraží Veleslavín",
        "at": [
-        27
+        31
        ]
       }
      ],
-     "why": "Nádraží Veleslavín :55 / Kladno :27, every 60, one path via the airport, Tuchoměřice, Středokluky, Makotřasy, Lidice and Hřebeč; 68 min out, 72 min back."
+     "why": "Nádraží Veleslavín :55 / Kladno :31, every 60, one path via the airport, Tuchoměřice, Kněževes, Středokluky, Makotřasy, Lidice and Hřebeč; 67 min out, 68 min back."
     }
    ]
   },
@@ -1499,7 +1421,7 @@
     "Lichoceves, Noutonice",
     "Kladno, OAZA"
    ],
-   "note": "Praha, Dejvická – Roztoky – Úholičky – Velké Přílepy – Svrkyně – Noutonice – Okoř – Číčovice – Buštěhrad – Kladno, OAZA, with shorts to Velké Přílepy or Noutonice. Kladno line hourly: Dejvická :35 (13:35 – 18:35), Kladno, OAZA :03 in 14:03 – 16:03 (15:00), at :15 – :20 before and after (13:20, 17:15, 18:18). The shorts leave Dejvická at :05 (14:05 and 17:05 to Noutonice, 15:05, 16:05, 18:05 to Velké Přílepy) and pass Velké Přílepy at :08 back (15:01 from Noutonice, 16:08, 17:08). Modelled at 15:00 (window 14:30 – 16:30), where both run hourly. Off the pattern: Kladno 13:20, 17:15, 18:18, 19:15 (12 – 17 min off the :03); Dejvická 12:50 (the midday :50, 15 min off the :35).",
+   "note": "Praha, Dejvická – Roztoky – Úholičky – Velké Přílepy – Svrkyně – Noutonice – Okoř – Číčovice – Buštěhrad – Kladno, OAZA, with shorts to Velké Přílepy or Noutonice. Kladno line hourly: Dejvická :35 (13:35 – 18:35), Kladno, OAZA :08 in 14:08 – 16:08 (15:05), at :20 – :25 before and after (12:25, 13:25, 17:20, 18:23, 19:20). The shorts leave Dejvická at :05 (14:05 and 17:05 to Noutonice, 15:05, 16:05, 18:05 to Velké Přílepy) and pass Velké Přílepy at :08 back (15:08 from Noutonice, 16:08, 17:08). Modelled at 15:00 (window 14:30 – 16:30), where both run hourly. Off the pattern: Kladno 13:25, 17:20, 18:23, 19:20 (12 – 17 min off the :08); Dejvická 12:50 (the midday :50, 15 min off the :35).",
    "anchor": "15:00",
    "sim": [
     {
@@ -1517,11 +1439,11 @@
        "fr": "Kladno, OAZA",
        "to": "Praha, Dejvická",
        "at": [
-        3
+        8
        ]
       }
      ],
-     "why": "Dejvická :35 / Kladno, OAZA :03, every 60, via Roztoky, Velké Přílepy, Noutonice, Okoř and Buštěhrad; 62 min out, 64 min back."
+     "why": "Dejvická :35 / Kladno, OAZA :08, every 60, via Roztoky, Velké Přílepy, Noutonice, Okoř and Buštěhrad; 62 min out, 60 min back."
     },
     {
      "name": "350 Velké Přílepy",
@@ -1560,7 +1482,7 @@
     "Kladno, gymnasium",
     "Kladno, autobusové nádraží"
    ],
-   "note": "Praha, Zličín – Chrášťany – Rudná – Úhonice – Ptice – Červený Újezd – Svárov – Unhošť – Malé Přítočno – Kladno, autobusové nádraží, with Zličín – Unhošť shorts. Kladno line: Zličín :05 (14:05, 15:05, 16:05), Kladno :17 (13:17 – 17:17). Unhošť shorts: Zličín :35 (13:10, 14:35 – 18:05 every 30 after 16:35), Unhošť :16 (13:16 – 18:16). Together every 30 at Unhošť. Modelled at 15:00 (window 14:30 – 16:30), where both run hourly; after 16:05 Zličín sends no more trips to Kladno. Off the pattern: Zličín 13:10, 17:05 (Unhošť; its bus is not seen again that day) and 18:05 (Unhošť; its bus comes back as the 19:16). Listed (stops on 307): Zličín – Červený Újezd 14:50 – 17:20 every 30, one way (no trip back); Zličín – Úhonice 13:40 / 14:16; Zličín – Kladno, U Hvězdy 18:35. The real buses alternate at Zličín (Kladno arrival :22 → Unhošť :35, Unhošť arrival :52 → Kladno :05, 13 min): as one circuit line 307 would need 4 buses instead of 5 (Zličín :05 → Kladno :17 → Zličín :35 → Unhošť :16 → Zličín); the 2 Nov live map shows exactly that (8953, 8956, 8874 and 8996 each alternate a Kladno and an Unhošť round). Pooling is an option, not applied.",
+   "note": "Praha, Zličín – Chrášťany – Rudná – Úhonice – Ptice – Červený Újezd – Svárov – Unhošť – Malé Přítočno – Kladno, autobusové nádraží, with Zličín – Unhošť shorts. Kladno line: Zličín :05 (14:05, 15:05, 16:05), Kladno :14 (13:14 – 17:14). Unhošť shorts: Zličín :35 (13:10, 14:35 – 18:05 every 30 after 16:35), Unhošť :16 (13:16 – 18:16). Together every 30 at Unhošť. Modelled at 15:00 (window 14:30 – 16:30), where both run hourly; after 16:05 Zličín sends no more trips to Kladno. Off the pattern: Zličín 13:10, 17:05 (Unhošť; its bus is not seen again that day) and 18:05 (Unhošť; its bus comes back as the 19:16). Listed (stops on 307): Zličín – Červený Újezd 14:50 – 17:20 every 30, one way (no trip back); Zličín – Úhonice 13:40 / 14:16; Zličín – Kladno, U Hvězdy 18:35. The real buses alternate at Zličín (Kladno arrival :22 → Unhošť :35, Unhošť arrival :52 → Kladno :05, 13 min): as one circuit line 307 would need 4 buses instead of 5 (Zličín :05 → Kladno :14 → Zličín :35 → Unhošť :16 → Zličín); the 2 Nov live map shows exactly that (8953, 8956, 8874 and 8996 each alternate a Kladno and an Unhošť round). Pooling is an option, not applied.",
    "anchor": "15:00",
    "sim": [
     {
@@ -1578,11 +1500,11 @@
        "fr": "Kladno, autobusové nádraží",
        "to": "Praha, Zličín",
        "at": [
-        17
+        14
        ]
       }
      ],
-     "why": "Zličín :05 / Kladno :17, every 60, via Rudná, Červený Újezd, Unhošť and Malé Přítočno; 61 min out, 65 min back."
+     "why": "Zličín :05 / Kladno :14, every 60, via Rudná, Červený Újezd, Unhošť and Malé Přítočno; 64 min out, 68 min back."
     },
     {
      "name": "307 Unhošť",
@@ -1672,75 +1594,7 @@
        ]
       }
      ],
-     "why": "Nádraží Veleslavín :35 / Unhošť :32, every 60, via the airport, Kněževes, Hostouň and Pavlov; 50 min out, 46 min back."
-    }
-   ]
-  },
-  "300": {
-   "core": [
-    "Praha, Nádraží Veleslavín",
-    "Kladno, Sítná",
-    "Kladno, u kostela",
-    "Kladno, Rozdělov",
-    "Libušín, náměstí",
-    "Smečno"
-   ],
-   "note": "Praha, Nádraží Veleslavín – Lidice – Buštěhrad – Kladno – Libušín – Svinařov – Smečno, with shorts to Kladno, Libušín and Hřebeč. Out of Nádraží Veleslavín every 15 in the afternoon: :00 Smečno (13:00 – 18:00 hourly), :15 and :45 Kladno, u kostela (14:15 – 18:40), :30 Libušín (14:30 – 16:30), plus Hřebeč 15:38 – 18:28. Towards Prague: Smečno :20 (15:20 – 18:20; 13:00, 14:00, 14:50 before), Kladno, Rozdělov 13:50, 15:25, 16:20, 17:00, 18:00, 18:20, Libušín 14:30, 14:45, 15:50, 17:08. The buses sleep in Kladno and Libušín (the first trips start there). The Kladno shorts run out of Nádraží Veleslavín about every 30 min (nine, 14:15 – 18:40) but come back from Kladno, Rozdělov about hourly (six): read at Kladno, u kostela, with the Libušín and Smečno trips that pass it, 18 buses go out and 17 come back 13:00 – 19:00, so the surplus of shorts is small. On the 2 Nov live map five shorts come back as the Rozdělov trips an hour or so later (14:15 → 15:25, 15:15 → 16:20, 16:15 → 17:00, 16:45 → 18:00, 17:20 → 18:20), the 15:45 and 18:40 go on as 324 trips, the 17:40 as a 616 and the 18:20 ends there. Two Simutrans lines: 300 to Smečno, hourly, exact; 300 Kladno at the rate of the trips back from Kladno (every 120, two slots each way). Off the pattern: Nádraží Veleslavín 15:15, 16:45, 17:20, 17:40, 18:20, 18:40 to Kladno, 13:30 to Smečno; Rozdělov 13:50, 15:25, 18:00; Smečno 13:00, 14:00, 14:50. Listed (their stops are on 300): the Libušín shorts (out 14:30, 15:30, 16:30, hourly and exact; back 14:30, 14:45, 15:50, 17:08 with no repeating minute, so there is no line; a 300 Libušín every 120, Nádraží Veleslavín 16:30 / Libušín 15:50, would stand for one bus's round), the Hřebeč shorts (one way in the afternoon) and Nádraží Veleslavín – Kladno, Sítná 14:45.",
-   "anchor": "16:00",
-   "sim": [
-    {
-     "name": "300",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Praha, Nádraží Veleslavín",
-       "to": "Smečno",
-       "at": [
-        0
-       ],
-       "stops_via": [
-        "Libušín, Důl Max"
-       ]
-      },
-      {
-       "fr": "Smečno",
-       "to": "Praha, Nádraží Veleslavín",
-       "at": [
-        20
-       ]
-      }
-     ],
-     "why": "Nádraží Veleslavín :00 / Smečno :20, every 60, via Lidice, Buštěhrad, Kladno and Libušín. The game line runs out via Libušín, Důl Max (as the 13:30 and 18:00 do; the other trips skip it, 2 min shorter) so that stop stays on a line; 62 min out, 64 min back."
-    },
-    {
-     "name": "300 Kladno",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Praha, Nádraží Veleslavín",
-       "to": "Kladno, u kostela",
-       "at": [
-        "15:45",
-        "16:15"
-       ],
-       "notvia": [
-        "Libušín, náměstí"
-       ],
-       "lay": 3
-      },
-      {
-       "fr": "Kladno, Rozdělov",
-       "to": "Praha, Nádraží Veleslavín",
-       "at": [
-        "16:20",
-        "17:00"
-       ],
-       "notvia": [
-        "Libušín, náměstí"
-       ]
-      }
-     ],
-     "why": "Nádraží Veleslavín 15:45, 16:15 → Kladno, u kostela (42 min); the bus runs on one stop to Kladno, Rozdělov and leaves there at 16:20, 17:00 (44 min to Prague), as the Kladno shorts do. Every 120 is the rate of the trips towards Prague (2 in 15:30 – 17:30); the other outbound trips (15:15, 16:45, 17:20, 17:40, 18:20, 18:40) come back an hour later or go on as 324 / 616 trips. 3 buses; `lay` 3 at Nádraží Veleslavín, because the builder's 17:44 → 17:45 chain is the 15:45 slot's repeat, not a real turn."
+     "why": "Nádraží Veleslavín :35 / Unhošť :32, every 60, via the airport, Kněževes, Hostouň and Pavlov; 46 min out, 47 min back."
     }
    ]
   },
@@ -1753,33 +1607,37 @@
     "Kladno, gymnasium",
     "Kladno, autobusové nádraží"
    ],
-   "note": "Praha, Zličín – Hostivice – Jeneč – Dobrovíz – Hostouň – Dolany – Velké Přítočno – Kladno, autobusové nádraží, with shorts to Hostivice, Ve Vilkách, Jeneč, Lidická and Hostouň. Between Zličín and Hostivice every 10 in the afternoon: out of Zličín :15 / :35 / :55 Hostivice (every 20 from 14:55 to 18:35), :05 Hostouň (15:05 – 17:05; 14:15, 16:25), :45 Kladno (13:45 – 16:45, 18:45; no 17:45), :25 Jeneč (15:25, 17:25, 18:25; 13:10, 17:45, 18:55 besides); back at Hostivice :04 / :24 / :44 (Hostivice, every 20 from 15:04 to 18:25), Hostouň :55 (14:55 – 17:56; 17:15), Kladno :10 (16:10, 17:11; 12:59, 14:08, 14:59, 18:03 around it), Jeneč :30 (15:30, 16:30; 13:20, 14:20 before). Read at Jeneč, Lidická, the Jeneč shorts are the third hourly service beside the Kladno (:08) and Hostouň (:28) trips: out :48 (15:48, 16:48, 17:48, 18:48, the 16:48 being the Hostouň 16:25) and back :30 (15:30, 16:30, 17:30, the 17:30 being the Hostouň 17:15), so Jeneč has a bus every 20 each way from 15:00 to 18:00. Four Simutrans lines, exact in 15:30 – 17:30; 306 Jeneč and 306 Hostouň are both read at Jeneč, Lidická, so that each counts its own minutes there. The Kladno trips towards Prague take four paths; the game line takes the 16:10 one (via Kladno, Showa and Hostouň, Kladenská); the 12:59 and 14:59 run via Hřebeč, základní škola. Off the pattern: Zličín 14:15 (Hostouň), 13:10, 17:45, 18:05 (to Jeneč, vysílací středisko) and 18:55 (Jeneč), the Kladno 17:45 does not run; Jeneč 13:20, 14:20; Kladno 12:59, 14:59, 18:03; Hostivice, Ve Vilkách before the every-20 stretch starts at 14:55 (Zličín 13:30, 14:00, 14:30; back 14:09, 14:39) and back 18:35 (9 min before the :44). On the 2 Nov live map the Jeneč and Hostouň shorts share buses (8774: Jeneč 15:25 and 16:30, then Hostouň 17:05 and 17:56; 8795: Jeneč 15:30, Hostouň 16:05 and 16:55, Jeneč 17:45); as one circuit the two lines would still need 4 buses, so they stay apart.",
+   "note": "Praha, Zličín – Hostivice – Jeneč – Dobrovíz – Hostouň – Dolany – Hřebeč – Kladno, autobusové nádraží, with shorts to Hostivice, Ve Vilkách, Jeneč, Lidická and Hostouň. Jeneč, nádraží is closed (works until 2028); the line is modelled as it runs. Between Zličín and Hostivice every 10 in the afternoon: out of Zličín :15 / :35 / :55 Hostivice (every 20 from 14:55 to 18:35), :05 Hostouň (15:05 – 17:05; 14:15, 16:25), :45 Kladno (13:45 – 16:45, 18:45; no 17:45), :25 Jeneč (15:25, 17:25, 18:25; 13:10, 17:45, 18:55 besides); back at Hostivice :04 / :24 / :44 (every 20 from 15:04 to 18:25), Hostouň :55 (14:55 – 17:56; 17:15), Kladno 14:04, 15:06, 15:59, 17:07, 18:00 (alternately about :06 and :59, so every 120 with two slots), Jeneč :30 (15:30, 16:30; 13:20, 14:20 before). Read at Jeneč, Lidická, the Jeneč shorts are the third hourly service beside the Kladno (:08) and Hostouň (:28) trips: out :48 (15:48, 16:48, 17:48, 18:48, the 16:48 being the Hostouň 16:25) and back :30 (15:30, 16:30, 17:30, the 17:30 being the Hostouň 17:15), so Jeneč has a bus every 20 each way from 15:00 to 18:00. Four Simutrans lines, exact in 15:30 – 17:30; 306 Jeneč and 306 Hostouň are both read at Jeneč, Lidická, so that each counts its own minutes there. Between Kladno and Hostouň the Kladno trips run two ways: by Kladno, Pražská křižovatka, Hřebeč and Netřeby (out 14:45, 15:45, 18:45; back 14:04, 17:07) or by Kladno, Showa and Velké Přítočno (out 13:45, 16:45; back 15:06, 15:59, 18:00, the 15:59 also by Hřebeč, základní škola); the game line goes out the first way and back the second, so every stop is on it. Off the pattern: Zličín 14:15 (Hostouň), 13:10, 17:45, 18:05 (to Jeneč, vysílací středisko) and 18:55 (Jeneč); Jeneč 13:20, 14:20; Kladno 12:56, 14:04; Hostivice, Ve Vilkách before the every-20 stretch starts at 14:55 (every 30 at midday: Zličín 13:30, 14:00, 14:30; back 14:09, 14:39) and back 18:35 (9 min before the :44). On the 2 Nov live map the Jeneč and Hostouň shorts share buses (8774: Jeneč 15:25 and 16:30, then Hostouň 17:05 and 17:56; 8795: Jeneč 15:30, Hostouň 16:05 and 16:55, Jeneč 17:45); as one circuit the two lines would still need 4 buses, so they stay apart.",
    "anchor": "16:00",
    "sim": [
     {
      "name": "306",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Praha, Zličín",
        "to": "Kladno, autobusové nádraží",
        "at": [
-        45
+        "15:45",
+        "16:45"
        ]
       },
       {
        "fr": "Kladno, autobusové nádraží",
        "to": "Praha, Zličín",
        "at": [
-        10
+        "15:59",
+        "17:07"
        ],
        "stops_via": [
         "Kladno, Showa",
+        "Velké Přítočno, ObÚ",
+        "Hřebeč, základní škola",
         "Hostouň, Kladenská"
        ]
       }
      ],
-     "why": "Zličín :45 / Kladno :10, every 60, out via Hostivice, Jeneč, Dobrovíz, Hostouň, Na Pohoří, Dolany, Velké Přítočno (61 min); back via Kladno, Showa, Velké Přítočno, Dolany and Hostouň, Kladenská as the 16:10 runs."
+     "why": "Zličín :45 hourly / Kladno, autobusové nádraží 15:59 and 17:07, every 120 (two slots each way). Out via Hostivice, Jeneč, Dobrovíz, Hostouň, Dolany, Hřebeč, Netřeby and Kladno, Pražská křižovatka as the 14:45, 15:45 and 18:45 run (66 min); back via Kladno, Showa, Velké Přítočno, Hřebeč, základní škola, Dolany and Hostouň, Kladenská as the 15:59 runs (76 min). The 16:45 out runs by Velké Přítočno and the 17:07 back by Hřebeč and Hostouň, Posvícenská náves, the other way round."
     },
     {
      "name": "306 Jeneč",
@@ -1876,7 +1734,7 @@
     "Slaný, autobusové nádraží",
     "Slaný, Rabasova"
    ],
-   "note": "Praha, Zličín – Lidice – Kladno – Kladno, Rozdělov – Smečno – Slaný, autobusové nádraží – Slaný, Rabasova. Every 30 in the afternoon: Zličín :05 / :35 (13:05 – 17:35; 13:35, 17:05 and 18:05 end at Smečno), Slaný, Rabasova :15 / :45 (13:45 – 17:15, then 18:15), exact. The Zličín leg is read at Smečno, so the :05 / :35 Smečno shorts count (17:05 in the window; the game bus runs on to Slaný). At Smečno 8 of the 10 arrivals of 324 go on within 5 min as 627 to Slaný. Modelled at 16:00 (the busiest stretch, 13:20 – 15:20, is the line's own pattern plus the Smečno – Slaný shuttles). Listed (stops on 324): the Smečno – Slaný shuttles (13:00, 15:00; back 13:49, 15:09), Kladno, gymnasium – Smečno 15:10 and – Slaný 13:21, Kladno, Rozdělov – Zličín 13:50, the evening Kladno shorts.",
+   "note": "Praha, Zličín – Lidice – Kladno – Kladno, Rozdělov – Smečno – Slaný, autobusové nádraží – Slaný, Rabasova. Every 30 in the afternoon: Zličín :05 / :35 (13:05 – 17:35; 13:35, 17:05 and 18:05 end at Smečno), Slaný, Rabasova :10 / :40 (13:40 – 17:10, then 18:10), exact. The Zličín leg is read at Smečno, so the :05 / :35 Smečno shorts count (17:05 in the window; the game bus runs on to Slaný). At Smečno 7 of the 10 arrivals of 324 go on within 5 min as 627 to Slaný. Modelled at 16:00 (the busiest stretch, 13:20 – 15:20, is the line's own pattern plus the Smečno – Slaný shuttles). Listed (stops on 324): the Smečno – Slaný shuttles (Slaný 14:06, 15:06; Smečno 12:06, 15:04), Kladno, gymnasium – Slaný 13:21 and – Smečno 15:12, Kladno, Rozdělov – Zličín 13:45 and 18:15, the evening Kladno shorts.",
    "anchor": "16:00",
    "sim": [
     {
@@ -1895,11 +1753,11 @@
        "fr": "Slaný, Rabasova",
        "to": "Praha, Zličín",
        "at": [
-        15
+        10
        ]
       }
      ],
-     "why": "Zličín :05 :35 / Slaný, Rabasova :15 :45, every 30, via the airport, Lidice, Buštěhrad, Kladno, Rozdělov, Smečno and Slaný, autobusové nádraží; 85 min out, 90 min back."
+     "why": "Zličín :05 :35 / Slaný, Rabasova :10 :40, every 30, via the airport, Lidice, Buštěhrad, Kladno, Rozdělov, Smečno and Slaný, autobusové nádraží; 88 min out, 93 min back."
     }
    ]
   },
@@ -1910,7 +1768,7 @@
     "Kladno, Havlíčkovo náměstí",
     "Libušín, náměstí"
    ],
-   "note": "Praha, Nádraží Veleslavín – Kladno, autobusové nádraží – Kladno, Havlíčkovo náměstí – Vinařice – Libušín (peak line, LAMER and POHL). In the afternoon every 15: out of Nádraží Veleslavín :10 / :25 / :40 / :55 from 15:10 to 16:55 (the :55 to Libušín, the others to Kladno, autobusové nádraží or Havlíčkovo náměstí), then 17:13, 17:33, 17:53 (Libušín), 18:13; towards Prague at Kladno, autobusové nádraží :08 / :23 / :38 / :53 from 14:53 to 16:23, then 16:43, 17:03, 17:23 (Libušín), 17:43. Modelled at 15:15 (window 14:45 – 16:45, where the every-15 runs; at 16:00 the window catches the change to every 20). Two Simutrans lines: 330 to Havlíčkovo náměstí (the Kladno, autobusové nádraží shorts are read at Kladno, autobusové nádraží and run on two stops in the game) and 330 Libušín, every 120 on the one real round of one bus (out 14:50, back 15:46). Off the pattern: Nádraží Veleslavín 14:20, 17:13, 17:33, 18:13, 18:33 (Vinařice), Libušín 15:55, 16:55, 17:53 (the Libušín trips out run hourly at about :55, but only 13:31, 15:46 and 17:01 come back towards Prague, at no repeating minute); towards Prague 13:28, 14:13, 14:33, 15:08, 16:43, 17:03, 17:43, Havlíčkovo náměstí 16:55 (10 min) and 17:35 (5 min), Libušín 13:31, 17:01.",
+   "note": "Praha, Nádraží Veleslavín – Kladno, Školská – Kladno, autobusové nádraží – Kladno, Havlíčkovo náměstí – Vinařice – Libušín (peak line, LAMER and POHL). In the afternoon every 15: out of Nádraží Veleslavín :10 / :25 / :40 / :55 from 15:10 to 17:55 (the :55 to Libušín, the others to Kladno, autobusové nádraží or Havlíčkovo náměstí; 14:10 and 14:40 before), then 18:10, 18:40; towards Prague at Kladno, autobusové nádraží :00 / :15 / :30 / :45 from 14:30 to 16:45 (Havlíčkovo náměstí :53 / :08 / :23 / :38), then 17:15, 17:40, 18:10. Modelled at 15:15 (window 14:45 – 16:45, where the every 15 runs). Two Simutrans lines: 330 to Havlíčkovo náměstí, three an hour each way (the Kladno, autobusové nádraží shorts are read there and run on two stops in the game), and 330 Libušín, every 120 on the one real round of one bus (out 14:40, back 15:39). The fourth departure of the hour towards Prague (Havlíčkovo náměstí :53) is the Libušín trip when there is one (15:53) and otherwise off the pattern (14:53). At Libušín 4 buses go out 13:00 – 19:00 (14:40, 15:55, 16:55, 17:55) and 3 come back (13:24, 15:39, 17:19) at no repeating minute; on the 2 Nov live map the 15:55's bus came back on the next trip from Libušín and the 16:55's bus ended its day there, so the Libušín line runs at the rate towards Prague. Off the pattern: Nádraží Veleslavín 15:55, 16:55, 17:55 (Libušín); towards Prague Havlíčkovo náměstí 14:03, 14:53, Kladno, autobusové nádraží 18:10, Libušín 13:24, 17:19.",
    "anchor": "15:15",
    "sim": [
     {
@@ -1935,16 +1793,16 @@
        "to": "Praha, Nádraží Veleslavín",
        "knot": "Kladno, autobusové nádraží",
        "knot_at": [
-        23,
-        38,
-        53
+        15,
+        30,
+        45
        ],
        "notvia": [
         "Libušín, náměstí"
        ]
       }
      ],
-     "why": "Nádraží Veleslavín :10 :25 :40 → Kladno, Havlíčkovo náměstí (40 min); back at Kladno, autobusové nádraží :23 :38 :53 (Havlíčkovo náměstí :15 :30 :45, 41 min to Prague). Every slot of 14:45 – 16:45 but one is a real trip; the slots that are Kladno, autobusové nádraží shorts (15:10, 15:40 out; 14:53, 15:23, 15:53 back) run the two extra stops to Havlíčkovo náměstí in the game."
+     "why": "Nádraží Veleslavín :10 :25 :40 → Kladno, Havlíčkovo náměstí (39 min) via Kladno, Školská and autobusové nádraží; back at Kladno, autobusové nádraží :15 :30 :45 (Havlíčkovo náměstí :08 :23 :38, 40 min to Prague). The slots that are Kladno, autobusové nádraží shorts (15:25, 16:10 out; 16:30 back) run the two extra stops to Havlíčkovo náměstí in the game."
     },
     {
      "name": "330 Libušín",
@@ -1954,18 +1812,18 @@
        "fr": "Praha, Nádraží Veleslavín",
        "to": "Libušín, náměstí",
        "at": [
-        "14:50"
+        "14:40"
        ]
       },
       {
        "fr": "Libušín, náměstí",
        "to": "Praha, Nádraží Veleslavín",
        "at": [
-        "15:46"
+        "15:39"
        ]
       }
      ],
-     "why": "Nádraží Veleslavín 14:50 → Libušín 15:41 via Kladno, Havlíčkovo náměstí and Vinařice; Libušín 15:46 → Prague (55 min): the round of one bus, 5 min turn as in the timetable. The other Libušín trips out (15:55, 16:55, 17:53) have no matching way back: of the three buses, the 15:55 returns as the 17:01, the 16:55 stays at Libušín and the 17:53 returns as the 18:46 to Kladno; the line runs at the rate towards Prague, one round every 120.",
+     "why": "Nádraží Veleslavín 14:40 → Libušín 15:30 via Kladno, Havlíčkovo náměstí and Vinařice; Libušín 15:39 → Prague (54 min): the round of one bus, 9-min turn as in the timetable. The other Libušín trips out (15:55, 16:55, 17:55) have no matching way back: on the 2 Nov live map the 15:55's bus came back on the next trip from Libušín and the 16:55's stayed there; the line runs at the rate towards Prague, one round every 120.",
      "window": [
       "14:30",
       "16:30"
@@ -1981,7 +1839,7 @@
     "Louny, ČSAD",
     "Chomutov, železniční stanice"
    ],
-   "note": "Praha, Nádraží Veleslavín – Slaný – Královice – Kvílice – Hořešovice – Panenský Týnec – Louny – Postoloprty – Chomutov. Every 2 h each: Nádraží Veleslavín :15 at odd hours to Chomutov (11:15 – 19:15) and at even hours to Hořešovice (10:15 – 18:15); Chomutov :40 at even hours (10:40 – 16:40, 18:48), Hořešovice :51 at odd hours (10:51 – 18:51); Slaný shorts Nádraží Veleslavín :45 (14:45 – 18:45) and Slaný :50 (14:50, 15:50, 16:50). All exact. Through running at Hořešovice: 8 of the 9 arrivals of 389 go on within 1 min as 589 to Louny, and 7 of the 8 departures come off a 589 from Louny; 389 Hořešovice is therefore one Simutrans line with 589 (Prague – Hořešovice – Žerotín – Louny and back), 3 buses instead of 4 for the two lines apart. Fourth Simutrans line 389 Chomutov: the Louny – Chomutov shuttles (Louny 13:34, 15:34, 17:34; Chomutov 13:40, 15:40, 17:40) that fill the other hours of the hourly service between the two towns, three each way, exact. Listed: Slaný 17:45, 18:45 (one way; the 17:45 bus comes back as the 388 of 18:36, the 18:45 ends there). The 389 buses run the Chomutov shuttles in their wait at Chomutov (2 Nov live map: 7760, 7761, 7757): one circuit 389 + 389 Chomutov would need 4 buses instead of 5; pooling is an option, not applied.",
+   "note": "Praha, Nádraží Veleslavín – Slaný – Královice – Kvílice – Hořešovice – Panenský Týnec – Louny – Postoloprty – Chomutov. Every 2 h each: Nádraží Veleslavín :15 at odd hours to Chomutov (11:15 – 19:15) and at even hours to Hořešovice (10:15 – 18:15); Chomutov :40 at even hours (10:40 – 16:40, 18:48), Hořešovice :51 at odd hours (10:51 – 18:51); Slaný shorts Nádraží Veleslavín :45 (14:45 – 18:45) and Slaný :50 (14:50, 15:50, 16:50). All exact. Through running at Hořešovice: 8 of the 9 arrivals of 389 go on within 1 min as 589 to Louny, and 8 of the 9 departures come off a 589 from Louny; 389 Hořešovice is therefore one Simutrans line with 589 (Prague – Hořešovice – Žerotín – Louny and back), 3 buses instead of 4 for the two lines apart. Fourth Simutrans line 389 Chomutov: the Louny – Chomutov shuttles (Louny 13:33, 15:33, 17:33; Chomutov 13:40, 15:40, 17:40) that fill the other hours of the hourly service between the two towns, three each way, exact. Listed: Slaný 17:45, 18:45 (one way; the 17:45 bus comes back as the 388 of 18:36, the 18:45 ends there). The 389 buses run the Chomutov shuttles in their wait at Chomutov (2 Nov live map: 7760, 7761, 7757): one circuit 389 + 389 Chomutov would need 4 buses instead of 5; pooling is an option, not applied.",
    "anchor": "16:00",
    "sim": [
     {
@@ -2003,7 +1861,7 @@
        ]
       }
      ],
-     "why": "Nádraží Veleslavín :15 at odd hours / Chomutov :40 at even hours, every 120, via Slaný, Kvílice, Hořešovice, Panenský Týnec, Louny and Postoloprty; 119 min out, 127 min back."
+     "why": "Nádraží Veleslavín :15 at odd hours / Chomutov :40 at even hours, every 120, via Slaný, Kvílice, Hořešovice, Panenský Týnec, Louny and Postoloprty; 121 min out, 127 min back."
     },
     {
      "name": "389 Hořešovice",
@@ -2034,7 +1892,7 @@
        "fr": "Louny, ČSAD",
        "to": "Hořešovice",
        "at": [
-        "16:00"
+        "15:56"
        ],
        "lines": [
         "589"
@@ -2054,7 +1912,7 @@
        ]
       }
      ],
-     "why": "Through line 389 + 589: Nádraží Veleslavín :15 at even hours → Hořešovice :08, on at :09 as 589 via Bílichov, Žerotín, Panenský Týnec, Hříškov and Smolnice to Louny, ČSAD (52 min); Louny, ČSAD :00 at even hours back the same way, via Louny, prům.zóna as the 14:00 runs, to Hořešovice (50 min), on at :51 as 389 to Prague. 1-min changes at Hořešovice as in the timetable."
+     "why": "Through line 389 + 589: Nádraží Veleslavín :15 at even hours → Hořešovice :08, on at :09 as 589 via Bílichov, Žerotín, Panenský Týnec, Hříškov and Smolnice to Louny, ČSAD (51 min); Louny, ČSAD :56 at odd hours back the same way, via Louny, prům.zóna as the 13:56 runs (the 15:56 and 17:56 go by Louny, 5.května), to Hořešovice (54 min), on at :51 as 389 to Prague. 1-min changes at Hořešovice as in the timetable."
     },
     {
      "name": "389 Slaný",
@@ -2091,7 +1949,7 @@
        "fr": "Louny, autobusové nádraží",
        "to": "Chomutov, železniční stanice",
        "at": [
-        "13:34"
+        "13:33"
        ],
        "notvia": [
         "Praha, Nádraží Veleslavín"
@@ -2108,39 +1966,7 @@
        ]
       }
      ],
-     "why": "Louny, autobusové nádraží :34 → Chomutov, železniční stanice :14 (40 min) via Postoloprty and Údlice; Chomutov :40 → Louny :23 (43 min); every 120 at odd hours. `notvia` Nádraží Veleslavín keeps the through trips out. 2 buses; the real buses run these shuttles in their wait at Chomutov, so one circuit with 389 would need 4 buses instead of 3 + 2 (an owner option, not applied)."
-    }
-   ]
-  },
-  "399": {
-   "core": [
-    "Praha, Nádraží Veleslavín",
-    "Kladno, gymnasium",
-    "Kladno, Energie"
-   ],
-   "note": "Praha, Nádraží Veleslavín – Kladno, Sítná – Kladno, náměstí Svobody – Kladno, Energie (LAMER and POHL). Every 30 at midday (:15 / :45, Energie :04 / :34), every 15 in the afternoon peak (Nádraží Veleslavín :05 / :20 / :35 / :50 from 15:05 to 17:05; Energie :06 / :21 / :36 / :51 from 14:51 to 16:21), every 20 after it (Nádraží Veleslavín 17:05 – 18:45, Energie 16:41 – 18:21). Modelled at 15:15 (window 14:45 – 16:45) where the every-15 runs both ways (the line's busiest stretch); at 16:00 the inbound side is already every 20 and no row passes. Off the pattern: the every-20 trips (Nádraží Veleslavín 17:25 – 18:45, Energie 16:41 – 18:21), 13:59, 14:19, 14:36, 14:10, 14:40. Modelled at the every-20 rate instead the line would need 6 buses.",
-   "anchor": "15:15",
-   "sim": [
-    {
-     "name": "399",
-     "every": 15,
-     "legs": [
-      {
-       "fr": "Praha, Nádraží Veleslavín",
-       "to": "Kladno, Energie",
-       "at": [
-        5
-       ]
-      },
-      {
-       "fr": "Kladno, Energie",
-       "to": "Praha, Nádraží Veleslavín",
-       "at": [
-        6
-       ]
-      }
-     ],
-     "why": "Nádraží Veleslavín :05 :20 :35 :50 / Kladno, Energie :06 :21 :36 :51, every 15, one path via Kladno, Sítná, gymnasium, náměstí Svobody and u kostela; 43 min out, 44 min back."
+     "why": "Louny, autobusové nádraží :33 → Chomutov, železniční stanice :16 (43 min) via Postoloprty and Údlice; Chomutov :40 → Louny :26 (46 min); every 120 at odd hours. 2 buses; the real buses run these shuttles in their wait at Chomutov, so one circuit with 389 would need 4 buses instead of 3 + 2; pooling is an option, not applied."
     }
    ]
   },
@@ -2151,7 +1977,7 @@
     "Koleč, zámek",
     "Želenice"
    ],
-   "note": "Praha, Nádraží Veleslavín – Letiště – Tuchoměřice – Kněževes – Středokluky – Číčovice – Okoř – Zákolany – Koleč (– Želenice). Hourly out of Nádraží Veleslavín at :15 (12:15 – 18:15; from 16:15 on to Želenice, 7 min beyond Koleč): at odd hours (13:15, 15:15, 17:15) via Středokluky, Černovičky (56 min to Koleč), at even hours direct (50 min). Back from Koleč hourly at :06 (13:06 – 17:06), except 14:12, which waits for the 13:15 via Černovičky. So the real buses run two rounds, each turning at Koleč in 1 min: direct out at even hours, back at :06; via Černovičky out at odd hours, back at :12. Two Simutrans lines every 120, together hourly at Nádraží Veleslavín, modelled at 14:00 (window 13:30 – 15:30), where both rounds run; Středokluky, Černovičky (900 m from its rozcestí) has no other line. Off the pattern: Koleč 16:06 (6 min from the :12 slot), 13:06; listed: the Tuchoměřice, Špejchar trips (12:19, 19:25), Želenice 18:19, and the Koleč – Želenice part of the 16:15 – 18:15 (Želenice is on 623 and 858).",
+   "note": "Praha, Nádraží Veleslavín – Letiště – Tuchoměřice – Kněževes – Středokluky – Číčovice – Okoř – Zákolany – Koleč (– Želenice). Hourly out of Nádraží Veleslavín at :15 (12:15 – 18:15; 13:25 instead of 13:15; from 16:15 on to Želenice, 7 min beyond Koleč): at odd hours via Středokluky, Černovičky (52 min to Koleč), at even hours direct (48 min). Back from Koleč hourly at :09 (13:09 – 17:09), then Želenice 18:22. So the real buses run two rounds every 2 hours: direct out at even hours and back at :09 at odd hours (6-min turn at Koleč); via Černovičky out at odd hours and back at :09 at even hours (2-min turn). Two Simutrans lines every 120, together hourly at Nádraží Veleslavín, modelled at 14:00 (window 13:30 – 15:30), where both rounds run; Středokluky, Černovičky (900 m from its rozcestí) has no other line. Off the pattern: Nádraží Veleslavín 13:25 (10 min after the :15); listed: the Středokluky, Černovičky shorts (11:35 and 19:25 out, 12:17 back), Želenice 18:22, and the Koleč – Želenice part of the 16:15 – 18:15 (Želenice is on 623 and 858).",
    "anchor": "14:00",
    "sim": [
     {
@@ -2172,11 +1998,11 @@
        "fr": "Koleč, zámek",
        "to": "Praha, Nádraží Veleslavín",
        "at": [
-        "15:06"
+        "15:09"
        ]
       }
      ],
-     "why": "Nádraží Veleslavín :15 at even hours direct via the airport, Tuchoměřice, Kněževes, Středokluky and Okoř to Koleč (50 min); Koleč :06 at odd hours back (53 min), 1-min turn as in the timetable (15:05 in, 15:06 out)."
+     "why": "Nádraží Veleslavín :15 at even hours direct via the airport, Tuchoměřice, Kněževes, Středokluky and Okoř to Koleč (48 min); Koleč :09 at odd hours back (50 min), 6-min turn as in the timetable (15:03 in, 15:09 out)."
     },
     {
      "name": "414 Černovičky",
@@ -2196,27 +2022,258 @@
        "fr": "Koleč, zámek",
        "to": "Praha, Nádraží Veleslavín",
        "at": [
-        "14:12"
+        "14:09"
        ]
       }
      ],
-     "why": "Nádraží Veleslavín :15 at odd hours via Středokluky, Černovičky to Koleč (56 min); Koleč :12 at even hours back (53 min), 1-min turn as in the timetable (14:11 in, 14:12 out)."
+     "why": "Nádraží Veleslavín :15 at odd hours via Středokluky, Černovičky to Koleč (52 min); Koleč :09 at even hours back (50 min), 2-min turn as in the timetable (16:07 in, 16:09 out)."
+    }
+   ]
+  },
+  "300": {
+   "core": [
+    "Praha, Nádraží Veleslavín",
+    "Kladno, u kostela",
+    "Kladno, Energie",
+    "Libušín, náměstí",
+    "Smečno"
+   ],
+   "note": "Praha, Nádraží Veleslavín – Lidice – Buštěhrad – Kladno – Libušín – Svinařov – Smečno, with shorts to Kladno, Energie, Libušín and Hřebeč. Since the Sítenský most works (16 Nov, until further notice) the Kladno shorts turn at Kladno, Energie, by Vašíčkova, instead of Kladno, Rozdělov. Out of Nádraží Veleslavín every 15 in the afternoon: :00 Smečno (13:00 – 18:00 hourly, and 13:30), :15 and :45 Kladno, Energie (14:15 – 18:45), :30 Libušín (14:30 – 16:30), Hřebeč 15:38, 16:38, 17:30, 18:30. Towards Prague: Smečno :17 (14:17 – 18:17; 12:57, 13:57, 14:47 besides), Kladno, Energie 13:46, 15:21, 16:16, 18:06, Libušín 14:42, 15:47, 16:55. At Kladno, Energie 9 shorts go out 13:00 – 19:00 and 4 come back (13:46, 15:21, 16:16, 18:06, at no repeating minute), so the Kladno shorts run at the rate of the trips back, one round every 2 hours at the model hour. The other shorts out are peak extras: on the 2 Nov live map the 14:15's bus came back as the 15:21 and the 16:45's as the next trip back (now the 18:06), the 15:45 and 18:45 went on as 324, and the 17:45 and 18:15 ended their day in Kladno. Two Simutrans lines: 300 to Smečno, hourly, exact; 300 Kladno, one round every 120. Off the pattern: Nádraží Veleslavín 13:30 (Smečno), 14:15, 15:45, 16:15, 16:45, 17:45, 18:15, 18:45 (Energie); Energie 13:46, 15:21, 18:06; Smečno 12:57, 13:57, 14:47. Listed (their stops are on 300): the Libušín shorts (out :30, back 14:42, 15:47, 16:55 at no repeating minute), the Hřebeč shorts (one way in the afternoon) and Nádraží Veleslavín – Kladno, gymnasium 14:45 (on as 616 within 5 min).",
+   "anchor": "16:00",
+   "sim": [
+    {
+     "name": "300",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Praha, Nádraží Veleslavín",
+       "to": "Smečno",
+       "at": [
+        0
+       ],
+       "stops_via": [
+        "Libušín, Důl Max"
+       ]
+      },
+      {
+       "fr": "Smečno",
+       "to": "Praha, Nádraží Veleslavín",
+       "at": [
+        17
+       ]
+      }
+     ],
+     "why": "Nádraží Veleslavín :00 / Smečno :17, every 60, via Lidice, Buštěhrad, Kladno and Libušín. The game line runs out via Libušín, Důl Max (as the 13:30 and 18:00 do; the other trips skip it, 2 min shorter) so that stop stays on a line; 65 min out, 67 min back."
+    },
+    {
+     "name": "300 Kladno",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Praha, Nádraží Veleslavín",
+       "to": "Kladno, Energie",
+       "at": [
+        "15:15"
+       ],
+       "notvia": [
+        "Libušín, náměstí"
+       ]
+      },
+      {
+       "fr": "Kladno, Energie",
+       "to": "Praha, Nádraží Veleslavín",
+       "at": [
+        "16:16"
+       ],
+       "notvia": [
+        "Libušín, náměstí"
+       ]
+      }
+     ],
+     "why": "Nádraží Veleslavín 15:15, 17:15 → Kladno, Energie (47 min) via Buštěhrad, Kladno, Sítná, náměstí Svobody, u kostela and Vašíčkova; Energie 16:16 → Prague (48 min). Every 120 is the rate of the trips towards Prague (one, the 16:16, in 15:30 – 17:30); the other shorts out (14:15, 15:45, 16:15, 16:45, 17:45 – 18:45) and back (13:46, 15:21, 18:06) are off the pattern."
+    }
+   ]
+  },
+  "399": {
+   "core": [
+    "Praha, Nádraží Veleslavín",
+    "Kladno, Sítná"
+   ],
+   "note": "Praha, Nádraží Veleslavín – Kladno, Meta – Okrsek 4 – Růžové pole – Americká – Kladno, Sítná (LAMER and POHL). Since the Sítenský most works (16 Nov, until further notice) 399 ends at Kladno, Sítná and no longer runs on to náměstí Svobody and Energie; the express X399 runs from Kladno, autobusové nádraží by Rozdělov and the motorway instead (own card). Every 30 in the afternoon, exact: Nádraží Veleslavín :20 / :50 (13:20 – 17:50), Kladno, Sítná :25 / :55 (13:55 – 18:25), the buses turning at Sítná in 5 min. Listed (their stops are on 300, 322 and 330): the trips to and from Kladno, autobusové nádraží by náměstí Svobody (from Kladno 12:21, 13:11; from Prague 18:20, 19:50) and the morning and evening trips.",
+   "sim": [
+    {
+     "name": "399",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Praha, Nádraží Veleslavín",
+       "to": "Kladno, Sítná",
+       "at": [
+        20
+       ]
+      },
+      {
+       "fr": "Kladno, Sítná",
+       "to": "Praha, Nádraží Veleslavín",
+       "at": [
+        25
+       ]
+      }
+     ],
+     "why": "Nádraží Veleslavín :20 :50 / Kladno, Sítná :25 :55, every 30, via Kladno, Meta, Okrsek 4, Růžové pole, Americká and u Kauflandu; 30 min each way, 5-min turn at Sítná as in the timetable."
+    }
+   ]
+  },
+  "616": {
+   "core": [
+    "Kladno, autobusové nádraží",
+    "Kladno, gymnasium",
+    "Slaný, autobusové nádraží"
+   ],
+   "note": "Kladno, autobusové nádraží – Kladno, gymnasium – Kübeck – Vinařice – Třebichovice – Hrdlív – Slaný. Since the Sítenský most works (16 Nov, until further notice) the line starts at Kladno, autobusové nádraží instead of Kladno, Sítná. Hourly from Kladno :14 (12:14 – 16:14; at 15:24 from Kladno, gymnasium instead), from Slaný :15 only until 15:15 (12:40, 13:15, 14:15, 15:15; then nothing back until morning). Modelled at 13:30 (window 13:00 – 15:00), where it runs hourly both ways. Off the pattern: Kladno, gymnasium 15:24 and the evening trips from Kladno, gymnasium; the 300 trips that end at Kladno, gymnasium (14:45 from Prague and the late evening ones) go on as 616 within 5 min.",
+   "anchor": "13:30",
+   "sim": [
+    {
+     "name": "616",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kladno, autobusové nádraží",
+       "to": "Slaný, autobusové nádraží",
+       "at": [
+        14
+       ]
+      },
+      {
+       "fr": "Slaný, autobusové nádraží",
+       "to": "Kladno, autobusové nádraží",
+       "at": [
+        15
+       ]
+      }
+     ],
+     "why": "Kladno, autobusové nádraží :14 / Slaný :15, every 60, via Kladno, gymnasium, náměstí Svobody, Kübeck, Vinařice and Třebichovice; 37 min each way."
+    }
+   ]
+  },
+  "624": {
+   "core": [
+    "Družec, náves",
+    "Kladno, gymnasium",
+    "Dřetovice"
+   ],
+   "note": "Družec – Doksy – Velká Dobrá – Kladno – Buštěhrad – Stehelčeves – Dřetovice. Since the Sítenský most works (16 Nov, until further notice) 624 runs through Kladno by Divadlo, Školská and Na Slovance instead of Sítná and U Hvězdy, and its Kladno, gymnasium – Dřetovice shorts run as X624 (own card). Hourly, exact: Družec :17 (12:17 – 18:17), Dřetovice :10 (14:10 – 17:10; 13:13, 19:10). With X624 a bus every 30 between Kladno and Dřetovice. Modelled at 15:00 (window 14:30 – 16:30). Listed (stops on 624): the Kladno, gymnasium – Družec shorts (11:38, 12:38, 22:37) and the morning Bratronice, Dolní Bezděkov trips.",
+   "anchor": "15:00",
+   "sim": [
+    {
+     "name": "624",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Družec, náves",
+       "to": "Dřetovice",
+       "at": [
+        17
+       ]
+      },
+      {
+       "fr": "Dřetovice",
+       "to": "Družec, náves",
+       "at": [
+        10
+       ]
+      }
+     ],
+     "why": "Družec :17 / Dřetovice :10, every 60, via Doksy, Velká Dobrá, Kladno, gymnasium, Divadlo, Školská, Na Slovance, Buštěhrad and Stehelčeves; 51 min each way."
+    }
+   ]
+  },
+  "222624": {
+   "core": [
+    "Kladno, gymnasium",
+    "Buštěhrad, Třinecká",
+    "Dřetovice"
+   ],
+   "note": "Kladno, gymnasium – Kladno, Sítná – U Hvězdy – Buštěhrad – Stehelčeves – Dřetovice: the former 624 Kladno – Dřetovice shorts, numbered X624 from 13 Dec. It keeps the way by Sítná and U Hvězdy, which 624 has left during the Sítenský most works (16 Nov, until further notice). Hourly from Kladno, gymnasium :05 (13:05 – 17:05), from Dřetovice :40 (14:40, 15:40; 13:55, 18:10 besides). Modelled at 15:00 (window 14:30 – 16:30), where it runs hourly both ways. Off the pattern: Dřetovice 13:55, 18:10; listed: the evening Kladno, gymnasium – Buštěhrad, Třinecká trips (stops on X624).",
+   "anchor": "15:00",
+   "sim": [
+    {
+     "name": "X624",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kladno, gymnasium",
+       "to": "Dřetovice",
+       "at": [
+        5
+       ]
+      },
+      {
+       "fr": "Dřetovice",
+       "to": "Kladno, gymnasium",
+       "at": [
+        40
+       ]
+      }
+     ],
+     "why": "Kladno, gymnasium :05 / Dřetovice :40, every 60, via Kladno, Sítná, U Hvězdy, Buštěhrad, Třinecká and Stehelčeves; 30 min out, 31 min back."
+    }
+   ]
+  },
+  "103399": {
+   "core": [
+    "Kladno, autobusové nádraží",
+    "Kladno, gymnasium",
+    "Praha, Nádraží Veleslavín"
+   ],
+   "note": "Kladno, autobusové nádraží – gymnasium – náměstí Svobody – u nemocnice – železniční zastávka město – u kostela – motorway – Praha, Navigátorů – Nádraží Veleslavín (LAMER and POHL): the express that runs the old 399's Kladno trips while the Sítenský most works (from 16 Nov, until further notice) cut 399 back to Kladno, Sítná. Every 30 all day, exact: Kladno, autobusové nádraží :00 / :30 (12:00, 13:00 – 18:00, then 19:00) and Nádraží Veleslavín :05 / :35 (12:05, 13:05, then 14:05 – 19:05). 42 min to Prague, 39 back. The 0 – 5 min chains at Nádraží Veleslavín (with 300 and 389) are the hub's pulse: those are other operators' lines. 399 shares LAMER and POHL but meets X399 8 – 10 min apart; as one circuit with 399 (X399 arrives :12 / :42, 399 leaves :20 / :50; 399 arrives :55 / :25, X399 leaves :05 / :35) the two would need 6 buses instead of 7, an option with no live-map evidence yet (X399 did not run on 2 Nov).",
+   "sim": [
+    {
+     "name": "X399",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Kladno, autobusové nádraží",
+       "to": "Praha, Nádraží Veleslavín",
+       "at": [
+        0
+       ]
+      },
+      {
+       "fr": "Praha, Nádraží Veleslavín",
+       "to": "Kladno, autobusové nádraží",
+       "at": [
+        5
+       ]
+      }
+     ],
+     "why": "Kladno, autobusové nádraží :00 :30 / Nádraží Veleslavín :05 :35, every 30, via Kladno, náměstí Svobody, u kostela and the motorway; 42 min to Prague, 39 min back."
     }
    ]
   }
  },
  "unmodelled": {
   "955": "Night line: the sheets model the weekday afternoon (owner, 25 Sep 2026: no night lines).",
-  "589": "Through-running with 389 at Hořešovice (8 of the 9 arrivals of 389 there go on within 1 min as 589, 7 of the 8 departures come off a 589): its Hořešovice – Louny trips (Hořešovice :09 at odd hours, Louny, ČSAD :00 at even hours) are legs of the Simutrans line 389 Hořešovice. The Louny – Žerotín shorts (13:00, 15:00, 17:00, 19:00; back 16:20) run over that line's stops (Step 8)."
+  "589": "Through-running with 389 at Hořešovice (8 of the 9 arrivals of 389 there go on within 1 min as 589, 8 of the 9 departures come off a 589): its Hořešovice – Louny trips (Hořešovice :09 at odd hours, Louny, ČSAD :56 at odd hours) are legs of the Simutrans line 389 Hořešovice. The Louny – Žerotín shorts (12:56, 14:56, 16:56, 18:56; back 16:19) run over that line's stops (Step 8)."
  },
  "owner_checks": [
   [
-   "306 587 708",
-   "Four stops are coverage exceptions instead of lines. Two are roadside stops of villages a line serves: Malíkovice, Hvězda, rozcestí (3 passings of 587's long trips; 401 m from Malíkovice, Hvězda, on 580 hourly) and Vinařice, rozcestí Třebichovice (the 587 school shuttles, two each way; 118 m from Vinařice, Zahr.kolonie, on 616 and 617 hourly). Two are village stops with two trips each, exceptions as one-off workings: Hřebeč, základní škola (306 from Kladno 12:59, 14:59 by a variant path; 357 m from Hřebeč, on 322 hourly) and Slaný, Želevčice, obec (the 708 Zlonice shorts 12:54 and 14:18; 406 m from Slaný, Želevčice, on 594 and 650).",
-   "Serve them: Malíkovice, Hvězda, rozcestí with a 587 line every 480 (1 bus); Vinařice, rozcestí Třebichovice with the 587 Smečno – Libušín shuttle hourly (1 bus); Hřebeč, základní škola with a 306 Hřebeč line every 480 (1 bus); Slaný, Želevčice, obec with a 708 Zlonice line every 480 (1 bus): 4 buses for all four."
+   "587 708",
+   "Three stops are coverage exceptions instead of lines. Two are roadside stops of villages a line serves: Malíkovice, Hvězda, rozcestí (3 passings of 587's long trips; 401 m from Malíkovice, Hvězda, on 580 hourly) and Vinařice, rozcestí Třebichovice (the 587 school shuttles, two each way; 118 m from Vinařice, Zahr.kolonie, on 616 and 617 hourly). One is a village stop with two trips, an exception as one-off workings: Slaný, Želevčice, obec (the 708 Zlonice shorts, at the stop 13:33 and 14:32; 406 m from Slaný, Želevčice, on 594 and 650).",
+   "Serve them: Malíkovice, Hvězda, rozcestí with a 587 line every 480 (1 bus); Vinařice, rozcestí Třebichovice with the 587 Smečno – Libušín shuttle hourly (1 bus); Slaný, Želevčice, obec with a 708 Zlonice line every 480 (1 bus): 3 buses for all three."
+  ],
+  [
+   "300",
+   "300 Kladno is one round every 120 (Nádraží Veleslavín 15:15 → Kladno, Energie; Energie 16:16 back), exact, 1 bus: the rate of the trips back from Energie (13:46, 15:21, 16:16, 18:06). Off the pattern: 7 of the 9 shorts out (14:15 – 18:45 every 30) and the 13:46, 15:21 and 18:06 back.",
+   "Two rounds every 120: Nádraží Veleslavín 14:15 / 15:15, Energie 15:21 / 16:16: every :15 out real, but the 17:21 slot back has no trip (the next is the 18:06): 2 buses."
+  ],
+  [
+   "616",
+   "616 is every 60, Kladno, autobusové nádraží :14 / Slaný :15, 2 buses: the line's hourly pattern 13:00 – 15:00 (anchor 13:30). After 15:15 nothing comes back from Slaný and the 15:14 is replaced by the 15:24 from Kladno, gymnasium, so the row repeats slots the line runs only two hours a day (13:00 – 19:00: 5 out, 3 back; the model 6 each way).",
+   "Every 120, Kladno 14:14 / Slaný 15:15: every trip it has is real (12:14, 14:14, 16:14 / 13:15, 15:15), half the service 13:00 – 15:00: 1 bus."
   ]
  ],
- "notes": "Kladensko: okres Kladno with Slánsko, the Prague lines whose outer end is here and the district lines from Kladno, Slaný and Velvary. Service day Mon 2 Nov 2026. Every terminus is typed as a loop (1 min early); the real minutes are shown. The Prague lines are outstation lines (their buses sleep in Kladno, Slaný, Libušín, Unhošť): the afternoon sends more buses out of Prague than come back, so each runs at the rate of its trips towards Prague and the extra outbound departures are listed as buses going home. Short workings with no stop of their own get their own Simutrans line where they run at least three times each way 13:00 – 19:00 and regularly in the model hours (306 Hostivice, 306 Jeneč, 307 and 386 Unhošť, 342 Knovíz, 350 Velké Přílepy, 365 Unhošť, 389 Slaný, 389 Chomutov, 618 Stochov, 624 Kladno, 626 Theodor; read at the stop where they turn, counting every trip that passes it, as the 3 Nov re-check asks); the others are listed on their card. Three rows keep a 0-minute turn of the real timetable (587 Byseň at Tuřany, Byseň; 588 at Milý, Bor; 627 at Slaný): typed 1 min early as every loop, the bus leaves within the entry's automatic Leave up to. Through running seen in the timetable (0 – 5 min at the terminal; the 2 Nov live map will confirm): 389 and 589 at Hořešovice (8 of 9, modelled as one Simutrans line), 324 Smečno shorts on as 627 to Slaný (8 of 10), 617 on as 620 at Kladno (9 of 15; as one circuit 617 + 620 would need 8 buses instead of 9), 622 on as 617 at Kladno (6 of 8), 650 on as 618 at Kladno (10 of 15), 618 and 630 at Kladno (12 of 22), 300 on as 616 at Kladno, Sítná (3 of 3), 580 and 588 at Slaný (5 of 12), 597 on as 626 at Velvary (2 of 4), 628 on as 417 at Mšec (2 of 2); at Praha, Nádraží Veleslavín 300, 330 and 399 (LAMER / POHL / Arriva) swap buses (19 of the 45 departures of 399 follow a 300 arrival within 5 min, 19 a 399 arrival).",
+ "notes": "Kladensko: okres Kladno with Slánsko, the Prague lines whose outer end is here and the district lines from Kladno, Slaný and Velvary. Service day Tue 15 Dec 2026 (the timetable from 13 Dec). Every terminus is typed as a loop (1 min early); the real minutes are shown. The Prague lines are outstation lines (their buses sleep in Kladno, Slaný, Libušín, Unhošť): the afternoon sends more buses out of Prague than come back, so each runs at the rate of its trips towards Prague and the extra outbound departures are listed as buses going home. Short workings with no stop of their own get their own Simutrans line where they run at least three times each way 13:00 – 19:00 and regularly in the model hours (306 Hostivice, 306 Jeneč, 307 and 386 Unhošť, 342 Knovíz, 350 Velké Přílepy, 365 Unhošť, 389 Slaný, 389 Chomutov, 618 Stochov, 626 Theodor; read at the stop where they turn, counting every trip that passes it, as the 3 Nov re-check asks); the others are listed on their card. Three rows keep a 0-minute turn of the real timetable (587 Byseň at Tuřany, Byseň; 588 at Milý, Bor; 627 at Slaný): typed 1 min early as every loop, the bus leaves within the entry's automatic Leave up to. Through running seen in the timetable (0 – 5 min at the terminal; the 2 Nov live map will confirm): 389 and 589 at Hořešovice (8 of 9, modelled as one Simutrans line), 324 Smečno shorts on as 627 to Slaný (7 of 10), 617 on as 620 at Kladno (9 of 15; as one circuit 617 + 620 would need 8 buses instead of 9), 622 on as 617 at Kladno (7 of 8), 650 on as 618 at Kladno (10 of 15), 618 and 630 at Kladno (11 of 23), 300 on as 616 at Kladno, gymnasium (3 of 3), 580 and 588 at Slaný (5 of 12), 597 on as 626 at Velvary (2 of 4), 628 on as 417 at Mšec (2 of 2); at Praha, Nádraží Veleslavín 300, 330 and 399 (LAMER / POHL / Arriva) swap buses (14 of the 24 departures of 399 follow a 330 arrival within 5 min, 13 of the 28 departures of 330 a 300 arrival).",
  "other_sheets": {
   "praha_bus": {
    "lines": [],

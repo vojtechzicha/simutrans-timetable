@@ -227,7 +227,9 @@ for rid, r in routes.items():
         ds = sorted({district(l) for l in lics} - {None})
         if ds:
             e['oblast'] = OBL[ds[0]]['id']; e['why'] = f"district licence {', '.join(l for l in lics if district(l))}"
-        elif tr and not e['regional'] and not pre in TOWNMHD:
+        # an express X line with a regional number (X399 Kladno – Nádraží Veleslavín from 13 Dec 2026) is regional although the
+        # feed does not flag it so: placed by its outer end like the other Prague-licensed lines
+        elif tr and not e['regional'] and not pre in TOWNMHD and not re.fullmatch(r'X[3-9]\d\d', sn):
             e['why'] = 'a Prague city line'
         elif tr:
             # its okres where it leaves Prague's surroundings: from the outer end inwards (the end farthest from the centre of
@@ -295,6 +297,11 @@ for o in CFG['oblasti']:
             while k in seen: t['sp'] += 100000; k = (t['lic'], t['sp'])
             seen.add(k); out.append(dict({x: t[x] for x in ('sp', 'lf', 'dep', 'arr', 'fr', 'to', 'stops', 'times', 'lic')}, tid=t['trip_id']))
         L = e['key']
+        # a line whose weekday trips the feed lacks while pid.cz publishes the same timetable as on an earlier service day
+        # (config.gtfs.trips_from_frozen, 3 Dec 2026: the Votice lines in the export of 3 Dec): that day's trips
+        FZ = G.get('trips_from_frozen') or {}
+        if L in FZ.get('lines', {}).get(o['id'], []):
+            out = json.load(open(os.path.join(HOME, FZ['dir'], o['id'] + '.json'), encoding='utf-8')).get(L, [])
         deps = [t['dep'] for t in out]
         cls_ = 'afternoon' if any(780 <= x < 1140 for x in deps) else 'day' if deps else 'none'
         C[L] = dict(cls=cls_, lics=e['licences'] or [L], areas=[o['id']], name=e['long'], label=e['label'], traction='A',

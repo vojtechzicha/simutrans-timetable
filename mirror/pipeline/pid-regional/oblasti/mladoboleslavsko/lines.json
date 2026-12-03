@@ -7,7 +7,7 @@
     "Benátky nad Jizerou, autobusové stanoviště",
     "Praha, Černý Most"
    ],
-   "note": "Praha, Černý Most – Benátky nad Jizerou – Mladá Boleslav – Kosmonosy – Bakov nad Jizerou – Mnichovo Hradiště, every 30 all afternoon: Praha, Černý Most :10 / :40 and Mnichovo Hradiště, dopravní terminál :03 / :33 (from 15:03; before that :28 / :55). Modelled at 16:00 by hand: the busier 13:20–15:20 holds the Mladá Boleslav – Mnichovo Hradiště and Mladá Boleslav – Praha short trips (13:35, 13:55, 14:05, 14:25, 14:35), whose stops are all on the line; they are listed.",
+   "note": "Praha, Černý Most – Benátky nad Jizerou – Mladá Boleslav – Kosmonosy – Bakov nad Jizerou – Mnichovo Hradiště, every 30 all afternoon: Praha, Černý Most :10 / :40 and Mnichovo Hradiště, dopravní terminál :03 / :33 (from 15:33; before that :28 / :55–:58: 13:28, 13:55, 14:28, 14:58). Modelled at 16:00 by hand: the busier 13:20–15:20 holds the Mladá Boleslav – Mnichovo Hradiště and Mladá Boleslav – Praha short trips (13:35, 13:55, 14:05, 14:25, 14:35), whose stops are all on the line; they are listed.",
    "anchor": "16:00",
    "sim": [
     {
@@ -76,7 +76,7 @@
     "Vrchlabí, autobusové stanoviště",
     "Špindlerův Mlýn, autobusové stanoviště"
    ],
-   "note": "Praha, Černý Most – Mladá Boleslav – Sobotka – Jičín – Nová Paka – Horka u Staré Paky – Vrchlabí – Špindlerův Mlýn (KAD BUS), every 2 hours: Praha :00 odd hours, Špindlerův Mlýn :00 even hours (13:55 is 5 min off). 405 Vrchlabí carries the Praha 14:35 → Vrchlabí via Dolní Branná, the only service of Dolní Branná, pošta and Studenec, Zálesní Lhota, křižovatka. Listed: Praha 19:00 → Vrchlabí, the Vrchlabí – Špindlerův Mlýn and Vrchlabí – Horka – Nová Paka short trips.",
+   "note": "Praha, Černý Most – Mladá Boleslav – Sobotka – Jičín – Nová Paka – Horka u Staré Paky – Studenec – Jilemnice – Vrchlabí – Špindlerův Mlýn (KAD BUS), every 2 hours: Praha :00 odd hours (12:55 is 5 min off), Špindlerův Mlýn :58 odd hours (13:55 is 3 min off). The trips run as on the Sukorady works (7 Dec – 30 Jun). 405 Vrchlabí carries the Praha 14:35 → Vrchlabí via Dolní Branná, the only service of Dolní Branná, pošta and Studenec, Zálesní Lhota, křižovatka. Listed: Praha 19:00 → Vrchlabí, the Vrchlabí – Špindlerův Mlýn and Vrchlabí – Horka – Nová Paka short trips.",
    "sim": [
     {
      "name": "405",
@@ -96,15 +96,15 @@
        "fr": "Špindlerův Mlýn, autobusové stanoviště",
        "to": "Praha, Černý Most",
        "at": [
-        "16:00"
+        "15:58"
        ],
        "stops_via": [
-        "Jilemnice, Vejrychovsko",
-        "Studenec, Rovnáčov"
+        "Horní Branná, Valteřice",
+        "Studenec, u Trojice"
        ]
       }
      ],
-     "why": "Praha :00 odd hours → Špindlerův Mlýn by the 11:00 trip’s path through Vrchlabí, pivovar and nemocnice (177 min); Špindlerův Mlýn :00 even hours → Praha by the 18:00 trip’s path through Jilemnice, Vejrychovsko and Studenec, Rovnáčov (180 min). Both detours are the only afternoon service of those four stops."
+     "why": "Praha :00 odd hours → Špindlerův Mlýn by the 11:00 trip’s path through Vrchlabí, pivovar and nemocnice (179 min); Špindlerův Mlýn :58 odd hours → Praha by the 15:58 trip’s path through Horní Branná, Valteřice and Studenec, u Trojice (182 min). These detours are stops only 405 serves. 5 buses, as in reality: every bus waits about two hours at each end (it reaches Špindlerův Mlýn at :59 and leaves at the next :58)."
     },
     {
      "name": "405 Vrchlabí",
@@ -129,7 +129,7 @@
        ]
       }
      ],
-     "why": "Praha 14:35 → Vrchlabí, autobusové stanoviště via Horka, Studenec, Zálesní Lhota and Dolní Branná (136 min), the real trip; empty return to Praha."
+     "why": "Praha 14:35 → Vrchlabí, autobusové stanoviště via Horka, Studenec, Zálesní Lhota and Dolní Branná (138 min), the real trip; empty return to Praha."
     }
    ]
   },
@@ -174,7 +174,7 @@
     "Rabakov",
     "Dolní Bousov, náměstí"
    ],
-   "note": "Praha, Černý Most – Benátky nad Jizerou – Luštěnice – Dobrovice (– Semčice – Žerčice – Ujkovice – Rabakov – Dolní Bousov). The afternoon is Praha 14:30 → Dobrovice / 15:30 → Praha (one bus), 16:30 → Dolní Bousov and 18:30 → Žerčice. Of this sheet’s lines only the Dolní Bousov trips serve Semčice, Žerčice, pod Kobylnicí, Ledce, Ujkovice (2), Prodašice (also on 463) and Dobrovice, Úherce, so 403 is modelled on the real 16:30 / 5:10 pair every 480; the Dobrovice round and the 18:30 run over stops of 315 and 775 and are listed.",
+   "note": "Praha, Černý Most – Benátky nad Jizerou – Dražice – Luštěnice – Dobrovice (– Semčice – Žerčice – Ujkovice, křižovatka – Rabakov – Dolní Bousov). The afternoon is Praha 14:30 → Dobrovice / 15:30 → Praha (one bus), 16:30 → Dolní Bousov and 18:30 → Žerčice. Of this sheet’s lines only the Dolní Bousov trips serve Semčice, Žerčice, pod Kobylnicí, Ledce, Prodašice (also on 463) and Dobrovice, Úherce, so 403 is modelled on the real 16:30 / 5:20 pair every 480; the Dobrovice round and the 18:30 run over stops of 315 and 775 and are listed.",
    "sim": [
     {
      "name": "403",
@@ -191,11 +191,11 @@
        "fr": "Dolní Bousov, náměstí",
        "to": "Praha, Černý Most",
        "at": [
-        "5:10"
+        "5:20"
        ]
       }
      ],
-     "why": "Praha 16:30 → Dolní Bousov via Benátky, Luštěnice, Dobrovice, Semčice and Rabakov (105 min); Dolní Bousov 5:10 → Praha (106 min), the real morning trip, which repeats at 13:10 and 21:10."
+     "why": "Praha 16:30 → Dolní Bousov via Benátky, Dražice, Luštěnice, Dobrovice, Semčice and Rabakov (94 min); Dolní Bousov 5:20 → Praha (96 min), the real morning trip, which repeats at 13:20 and 21:20."
     }
    ]
   },
@@ -248,7 +248,7 @@
     "Boreč, Žebice",
     "Skalsko, náves"
    ],
-   "note": "Lysá nad Labem – Stará Lysá – Předměřice nad Jizerou – Benátky nad Jizerou – Boreč – Skalsko (Lutan), a school line: through trips Lysá 14:02 → Skalsko, 16:07 and 18:02 → Boreč, Žebice, Skalsko 13:29 and 15:35 → Lysá, plus short trips. Modelled every 2 hours on the round Lysá 14:02 → Skalsko 15:24 / 15:35 → Lysá (window 14:00–16:00 by hand). 431 Stará Lysá is the one bus of the Lysá school trips (13:34 Byšičky loop, 15:11 → Stará Lysá via Sojovice, 15:50 back), the only service of Sojovice, Lysá nad Labem, Byšičky and Ke Karlovu. Listed: Předměřice – Benátky – Kochánky shorts, Boreč 17:35 → Předměřice, Lysá 17:17 → Kochánky and back.",
+   "note": "Lysá nad Labem – Stará Lysá – Předměřice nad Jizerou – Benátky nad Jizerou – Boreč – Skalsko (Lutan), a school line: through trips Lysá 14:05 → Skalsko, 16:05 and 18:05 → Boreč, Žebice, Skalsko 13:33 and 15:35 → Lysá, plus short trips. Modelled every 2 hours on the round Lysá 14:05 → Skalsko 15:24 / 15:35 → Lysá (window 14:00–16:00 by hand). 431 Stará Lysá is the one bus of the Lysá school trips (13:34 Byšičky loop, 15:12 → Stará Lysá via Sojovice, 15:50 back), the only service of Sojovice, Lysá nad Labem, Byšičky and Ke Karlovu. Listed: Předměřice – Benátky – Kochánky shorts, Boreč 17:37 → Předměřice, Lysá 17:18 → Kochánky and back.",
    "anchor": "14:30",
    "sim": [
     {
@@ -259,7 +259,7 @@
        "fr": "Lysá nad Labem, železniční stanice",
        "to": "Skalsko, náves",
        "at": [
-        "14:02"
+        "14:05"
        ],
        "core_to": "Boreč, Žebice"
       },
@@ -271,7 +271,7 @@
        ]
       }
      ],
-     "why": "Lysá nad Labem, železniční stanice :02 even hours → Skalsko (82 min; 16:07 and 18:02 end at Boreč, Žebice); Skalsko :35 odd hours → Lysá (83 min)."
+     "why": "Lysá nad Labem, železniční stanice :05 even hours → Skalsko (79 min; 16:05 and 18:05 end at Boreč, Žebice); Skalsko :35 odd hours → Lysá (75 min)."
     },
     {
      "name": "431 Stará Lysá",
@@ -296,7 +296,7 @@
        "fr": "Lysá nad Labem, železniční stanice",
        "to": "Stará Lysá, Čihadla",
        "at": [
-        "15:11"
+        "15:12"
        ],
        "via": [
         "Sojovice"
@@ -312,7 +312,7 @@
        "lay": 0
       }
      ],
-     "why": "One bus as in reality, every 480: Lysá 13:34 → Byšičky → 13:46 → Lysá (0-minute turn as in the timetable), Lysá 15:11 → Sojovice → Stará Lysá, Čihadla (39 min) → 15:50 → Lysá (0-minute turn)."
+     "why": "One bus as in reality, every 480: Lysá 13:34 → Byšičky → 13:46 → Lysá (0-minute turn as in the timetable), Lysá 15:12 → Sojovice → Stará Lysá, Čihadla (37 min) → 15:50 → Lysá (1-minute turn)."
     }
    ]
   },
@@ -323,7 +323,7 @@
     "Lysá nad Labem, železniční stanice",
     "Benátky nad Jizerou, Dražice, dvůr"
    ],
-   "note": "Mladá Boleslav – Benátky nad Jizerou – Milovice – Lysá nad Labem, hourly: Lysá :18 (14:18 – 19:18; 16:18 and 18:18 end at Benátky), Mladá Boleslav :31 (14:31, 15:31; 16:36, 18:38 later), modelled at its anchor 14:50. 442 Dražice is the Benátky – Dražice, dvůr shuttle, one bus all day with 1–5 min turns. Off the pattern: Mladá Boleslav 12:23, 13:23, 16:36, 18:38; Lysá 12:06, 13:01; Benátky 18:37 → Lysá. The Dražice shuttle runs by two paths, the short one (Dražická, u hřbitova) and the longer one by Husovo náměstí and Vaněčkova, at no repeating minute (out of Benátky 13:00, 13:24, 14:02, 14:38, 14:58, 15:15, 15:38, 16:08, 16:58, 17:15), so it stays one Simutrans line on the short path.",
+   "note": "Mladá Boleslav – Benátky nad Jizerou – Dražice – Milovice – Lysá nad Labem, hourly: Lysá :18 (14:18–19:18; 16:18 and 18:18 end at Benátky), Mladá Boleslav :31 (14:31, 15:31, 16:31; 18:38 later). Every trip between Mladá Boleslav and Lysá runs round Dražice (Dražická, u hřbitova, Dražice, dvůr, Na Štěpničce, závod). Off the pattern: Mladá Boleslav 12:18, 13:18, 18:38; Lysá 12:06, 13:06; Benátky 18:37 → Lysá.",
    "sim": [
     {
      "name": "442",
@@ -348,52 +348,7 @@
        ]
       }
      ],
-     "why": "Mladá Boleslav :31 → Lysá direct (58 min; 14:31 runs via Husovo náměstí, which 431 serves); Lysá :18 → Mladá Boleslav round Dražice, dvůr, Na Štěpničce and závod, the 17:18 trip’s path (59 min), závod’s only afternoon service; the 16:18 Benátky trip is run on to Mladá Boleslav."
-    },
-    {
-     "name": "442 Dražice",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Benátky nad Jizerou, autobusové stanoviště",
-       "to": "Benátky nad Jizerou, Dražice, dvůr",
-       "at": [
-        "14:38",
-        "14:58",
-        "15:15",
-        "15:38",
-        "16:08"
-       ],
-       "rt": 6,
-       "stops": [
-        "Benátky nad Jizerou, autobusové stanoviště",
-        "Benátky nad Jizerou, Dražická",
-        "Benátky nad Jizerou, u hřbitova",
-        "Benátky nad Jizerou, Dražice, Na Štěpničce",
-        "Benátky nad Jizerou, Dražice, dvůr"
-       ]
-      },
-      {
-       "fr": "Benátky nad Jizerou, Dražice, dvůr",
-       "to": "Benátky nad Jizerou, autobusové stanoviště",
-       "at": [
-        "14:26",
-        "14:48",
-        "15:05",
-        "15:26",
-        "15:55"
-       ],
-       "rt": 8,
-       "stops": [
-        "Benátky nad Jizerou, Dražice, dvůr",
-        "Benátky nad Jizerou, Dražice, Na Štěpničce",
-        "Benátky nad Jizerou, u hřbitova",
-        "Benátky nad Jizerou, Dražická",
-        "Benátky nad Jizerou, autobusové stanoviště"
-       ]
-      }
-     ],
-     "why": "Benátky nad Jizerou, autobusové stanoviště 14:38, 14:58, 15:15, 15:38, 16:08 → Dražice, dvůr (6 min, by Dražická); back 14:26, 14:48, 15:05, 15:26, 15:55 (8 min), every 120, one bus. The trips via Husovo náměstí and Vaněčkova (on 431 and 768) run the short way in the game."
+     "why": "Mladá Boleslav :31 → Benátky, round Dražice → Lysá (61 min); Lysá :18 → Benátky, round Dražice, dvůr, Na Štěpničce and závod → Mladá Boleslav (59 min); the 16:18 Benátky trip is run on to Mladá Boleslav. 3 buses."
     }
    ]
   },
@@ -756,7 +711,7 @@
     "Mnichovo Hradiště, dopravní terminál",
     "Turnov, Na Lukách"
    ],
-   "note": "Mnichovo Hradiště – Svijany – Příšovice – Turnov, exactly every 2 hours: Turnov, Na Lukách :32 even hours, Mnichovo Hradiště :50 even hours. Two buses as in reality (each waits about an hour at Turnov); its departures follow 315 arrivals at Mnichovo Hradiště (6 of 7).",
+   "note": "Mnichovo Hradiště – Svijany – Příšovice – Turnov, every 2 hours: Turnov, Na Lukách :32 even hours (14:37 is 5 min off), Mnichovo Hradiště :50 even hours. Two buses as in reality (each waits about an hour at Turnov); its departures follow 315 arrivals at Mnichovo Hradiště (6 of 7).",
    "sim": [
     {
      "name": "717",
@@ -788,7 +743,7 @@
     "Dolní Bousov, náměstí",
     "Sobotka, náměstí"
    ],
-   "note": "Mnichovo Hradiště – Kněžmost – Dolní Bousov – Sobotka, hourly: Mnichovo Hradiště :15 (14:20 is 5 min off; 17:15 runs only to Kněžmost, Malobratřice), Sobotka :03 (14:08 and 17:05 later), 2-min turns at Sobotka. Listed: Mnichovo Hradiště 18:18 → Kněžmost and back 18:35.",
+   "note": "Mnichovo Hradiště – Kněžmost – Dolní Bousov – Sobotka, hourly: Mnichovo Hradiště :15 (14:20 is 5 min off; 17:15 runs only to Kněžmost, Malobratřice), Sobotka :03 (13:05, 14:08, 15:05 and 17:05 later), 2-min turns at Sobotka. Listed: Mnichovo Hradiště 18:18 → Kněžmost and back 18:35.",
    "sim": [
     {
      "name": "718",
@@ -1031,11 +986,11 @@
   "725": {
    "core": [
     "Mladá Boleslav, autobusové stanoviště",
-    "Zelenecká Lhota, Záhuby",
-    "Sobotka, náměstí",
-    "Dolní Bousov, Vlčí Pole"
+    "Dolní Bousov, Vlčí Pole",
+    "Markvartice, pošta",
+    "Sobotka, náměstí"
    ],
-   "note": "Mladá Boleslav – Zelenecká Lhota – Markvartice – Sobotka, a school line: Mladá Boleslav 14:30 → Sobotka, Sobotka 14:03 and 16:03 → Mladá Boleslav, Mladá Boleslav 12:30 and 15:30 → Dolní Bousov, Vlčí Pole, 17:30 → Záhuby. 725 runs every 240 on the round 14:30 / 16:03; 725 Vlčí Pole every 480 on the 15:30, the only service of Vlčí Pole and Zelenecká Lhota, odbočka Záhuby. Listed: Sobotka 14:03, Mladá Boleslav 17:30, the Záhuby trips (12:23, 13:37 → Sobotka, 16:23 → Markvartice).",
+   "note": "Mladá Boleslav – Dolní Bousov – Vlčí Pole – Zelenecká Lhota – Markvartice – Sobotka, a school line: Mladá Boleslav 14:30 → Sobotka, 15:30 and 17:30 → Markvartice, pošta; Sobotka 14:03 and 16:03 → Mladá Boleslav. Every 240 on the round 14:30 / 16:03. The way out runs by Vlčí Pole and Zelenecká Lhota, the way back by Markvartice, Hřmenín and Spařence like the 14:03 (the 16:03 itself runs by Hřmenín and Vlčí Pole). The trips run as on the Sukorady works (7 Dec – 30 Jun). Listed: Sobotka 14:03; the Markvartice trips 12:25 back and 15:30, 17:30 out, with no trips back from Markvartice later in the afternoon (stops on 725).",
    "sim": [
     {
      "name": "725",
@@ -1046,6 +1001,9 @@
        "to": "Sobotka, náměstí",
        "at": [
         "14:30"
+       ],
+       "stops_via": [
+        "Dolní Bousov, Vlčí Pole"
        ]
       },
       {
@@ -1053,29 +1011,13 @@
        "to": "Mladá Boleslav, autobusové stanoviště",
        "at": [
         "16:03"
+       ],
+       "stops_via": [
+        "Markvartice, Spařence"
        ]
       }
      ],
-     "why": "Mladá Boleslav 14:30 → Sobotka via Zelenecká Lhota, Záhuby and Markvartice (75 min); Sobotka 16:03 → Mladá Boleslav (72 min); both real, every 240."
-    },
-    {
-     "name": "725 Vlčí Pole",
-     "every": 480,
-     "legs": [
-      {
-       "fr": "Mladá Boleslav, autobusové stanoviště",
-       "to": "Dolní Bousov, Vlčí Pole",
-       "at": [
-        "15:30"
-       ]
-      },
-      {
-       "fr": "Dolní Bousov, Vlčí Pole",
-       "to": "Mladá Boleslav, autobusové stanoviště",
-       "untimed": true
-      }
-     ],
-     "why": "Mladá Boleslav 15:30 → Dolní Bousov, Vlčí Pole (52 min), the real trip; empty return."
+     "why": "Mladá Boleslav 14:30 → Dolní Bousov, Vlčí Pole, Zelenecká Lhota, Markvartice → Sobotka, náměstí (55 min); Sobotka 16:03 → Markvartice, Hřmenín, Spařence, Dolní Bousov → Mladá Boleslav (72 min); both real, every 240, one bus."
     }
    ]
   },
@@ -1599,7 +1541,7 @@
     "Dobrovice, autobusové stanoviště",
     "Mcely"
    ],
-   "note": "Mladá Boleslav – Dobrovice – Smilovice – Mcely, one bus all afternoon: Mladá Boleslav 13:00, 14:35, 17:45, 19:35, Mcely 12:20, 16:25, 18:35, 20:25. Modelled every 240 on the round 14:35 → Mcely / 16:25 → Mladá Boleslav (20:25 is the same slot again). Off the pattern: 13:00, 17:45, 19:35, 18:35.",
+   "note": "Mladá Boleslav – Dobrovice – Smilovice – Mcely, one bus all afternoon: Mladá Boleslav 13:00, 14:35, 17:45, 19:35, Mcely 12:20, 16:25, 18:35, 20:25. Modelled every 240 on the round 14:35 → Mcely / 16:25 → Mladá Boleslav (20:25 is the same slot again). Off the pattern: 13:00, 17:45, 19:35, 18:35, and Mcely 13:55 → Loučeň → Chudíř → Charvatce (its Loučeň and Chudíř stops are on 499, Nymbursko sheet).",
    "sim": [
     {
      "name": "764",
@@ -1727,7 +1669,7 @@
     "Kropáčova Vrutice, Kojovice",
     "Byšice"
    ],
-   "note": "Benátky nad Jizerou – Horní Slivno – Kropáčova Vrutice, Kojovice / Byšice, hourly from Benátky, alternating: Kojovice 14:15, 16:15, 17:20, 18:15; Byšice 13:12, 15:20; back from Kojovice 13:14, 15:14, 17:19 and from Byšice 14:14, 16:19. One Simutrans line per end, each every 2 hours, offset so Benátky has one departure an hour (window 14:30–16:30 by hand). Off the pattern: Benátky 17:20 (a Kojovice trip, in the Byšice slot), 13:12.",
+   "note": "Benátky nad Jizerou – Zdětín – Sedlec – Horní Slivno – Kropáčova Vrutice, Kojovice / Byšice, hourly from Benátky at :15, alternating: Kojovice 12:15, 14:15, 16:15, 17:15, 18:15; Byšice 13:15, 15:15; back from Kojovice 13:20, 15:20, 17:20 and from Byšice 14:12, 16:17. One Simutrans line per end, each every 2 hours, offset so Benátky has one departure an hour (window 14:30–16:30 by hand). Off the pattern: Benátky 17:15 (a Kojovice trip, in the Byšice slot); Byšice 14:12.",
    "anchor": "15:00",
    "sim": [
     {
@@ -1748,14 +1690,14 @@
        "fr": "Kropáčova Vrutice, Kojovice",
        "to": "Benátky nad Jizerou, autobusové stanoviště",
        "at": [
-        "15:14"
+        "15:20"
        ],
        "notvia": [
         "Byšice"
        ]
       }
      ],
-     "why": "Benátky :15 even hours → Kropáčova Vrutice, Kojovice (52 min); Kojovice :14 odd hours → Benátky (48 min)."
+     "why": "Benátky :15 even hours → Kropáčova Vrutice, Kojovice (46 min); Kojovice :20 odd hours → Benátky (45 min). One bus."
     },
     {
      "name": "768 Byšice",
@@ -1765,18 +1707,18 @@
        "fr": "Benátky nad Jizerou, autobusové stanoviště",
        "to": "Byšice",
        "at": [
-        "15:20"
+        "15:15"
        ]
       },
       {
        "fr": "Byšice",
        "to": "Benátky nad Jizerou, autobusové stanoviště",
        "at": [
-        "16:19"
+        "16:17"
        ]
       }
      ],
-     "why": "Benátky :20 odd hours → Byšice via Kojovice (58 min); Byšice :19 even hours → Benátky (56 min), a 1-minute turn as in the timetable."
+     "why": "Benátky :15 odd hours → Byšice via Kojovice (52 min); Byšice 16:17 (:17 even hours) → Benátky (48 min; the 14:12 leaves 5 min earlier). One bus, 10 min at Byšice and at Benátky."
     }
    ]
   },
@@ -1819,7 +1761,7 @@
     "Liberec, autobusové nádraží",
     "Mladá Boleslav, autobusové stanoviště"
    ],
-   "note": "Liberec – Hodkovice nad Mohelkou – Příšovice – Mladá Boleslav (ČSAD Liberec), three trips each way, exactly 480 min apart: Liberec 4:18, 12:25, 20:25, Mladá Boleslav 6:20, 14:20, 22:15. Modelled every 480 on the 12:25 / 14:20 round, the only service of Liberec, Košická and Příšovice, hlavní silnice.",
+   "note": "Liberec – Hodkovice nad Mohelkou – Příšovice – Mladá Boleslav (ČSAD Liberec), three trips each way, exactly 480 min apart: Liberec 4:18, 12:25, 20:25, Mladá Boleslav 6:20, 14:20, 22:15. Modelled every 480 on the 12:25 / 14:20 round, the only service of Liberec, Kamenická, Liberec, Košická and Příšovice, hlavní silnice.",
    "sim": [
     {
      "name": "540345",
@@ -1856,7 +1798,8 @@
  "coverage_exceptions": {
   "Kosmonosy, Průmyslová": "Factory stop by the Škoda works, 378 m from Kosmonosy, Transcentrum (315, 714, 736); served 13:00–19:00 only by four shift trips (427 13:13, 14:36; 763 13:28; 775 14:17). On the owner checks.",
   "Horní Bukovina, odbočka": "Roadside stop 795 m from Horní Bukovina, Dolní Bukovina (738); served 13:00–19:00 only by the 738 short trip Dolní Bukovina 14:25 → Mnichovo Hradiště. On the owner checks.",
-  "Klášter Hradiště nad Jizerou, pod pivovarem": "56 m from Klášter Hradiště nad Jizerou (427, 715, 738); served 13:00–19:00 only by the 738 short trip Dolní Bukovina 14:25 → Mnichovo Hradiště. On the owner checks."
+  "Klášter Hradiště nad Jizerou, pod pivovarem": "56 m from Klášter Hradiště nad Jizerou (427, 715, 738); served 13:00–19:00 only by the 738 short trip Dolní Bukovina 14:25 → Mnichovo Hradiště. On the owner checks.",
+  "Chudíř": "Served hourly 13:00–19:00 by 499 (Nymbursko sheet: Nymburk – Loučeň – Chudíř – Mladá Boleslav); on this sheet only 764's one trip Mcely 13:55 → Charvatce passes it (14:07), which is listed (Step 8)."
  },
  "owner_checks": [
   [
@@ -1875,6 +1818,15 @@
    "Only 737 via Čistá hourly (2 buses, two fewer); the direct trips (Mladá Boleslav 14:15, 15:00, 16:00, 16:55, 17:50; Bělá 13:20, 14:10, 15:00, 16:30) listed, their stops are all on 737."
   ]
  ],
- "notes": "PID Mladoboleslavsko: okres Mladá Boleslav (licences 260xxx), the Prague lines whose outer end is here (315, 345, 403, 412) and the long lines of the Liberecký and Královéhradecký kraj placed here (405, 427, 700, 720, 721, 722, 723, 730, 733, 735, 540345); PID GTFS of 1 Nov 2026, Monday 2 Nov 2026 (a school day). Every terminus is treated as a loop (typed = real − 1); the 0-minute turns of 431 Stará Lysá and 733 are modelled as in the timetable. Most district lines are school-day lines of single trips, each bent onto one real afternoon round on one bus (every 120 to 480); nine lines run every 480 for stops no other line serves, inside or outside the kraj (403, 405 Vrchlabí, 431 Stará Lysá, 540345, 700, 714 Sobotka, 720 Semily, 725 Vlčí Pole, 730); Dětenice, Brodek is the last leg of the 735 circuit. Hand-set model hours (anchor): 315, 345, 412 and 714 at 16:00 (their busier hours are short trips over their own stops), 738 at 16:00 (its busier hours are the Dolní Bukovina short and the 13:15 / 13:50 pair, whose minutes miss its two-hourly pattern); 427, 716, 719 and 726 at 15:30, 768 at 15:00 and 431, 735 and 767 at 14:30, where their one-bus rounds run. Praha, Černý Most towards Turnov has a departure every hour at :15 from 720 (13:15, 14:15, 17:15, 18:15), 700 (15:15) and 730 (16:15). Through-running in the timetable: 699 → 769 at Chotětov and 734 → 733 at Sezemice (both modelled as one Simutrans line), 733 Turnov – Vlastibořice (modelled as a circuit), 732 → 737 at Čistá, hřiště (3 of 3), 726 → 766 at Březno, 767 → 699 at Bezno (4 of 8), 345 ↔ 540345 at Liberec and Mladá Boleslav (2 of 3); at Mnichovo Hradiště most regional departures (716, 717, 738) leave right after a 315 arrival. Open for the 2 Nov live map: whether the buses of 315, 345 and 405 turn at Praha, Černý Most in 0 minutes (the arrival minute is the departure minute; the sheet keeps at least 3 min, which costs 315 one bus, 345 one and 405 one), and the pairings 732 ↔ 737 at Čistá, hřiště (3 of 3), 767 → 699 at Bezno (4 of 8), 737 → 775 at Mladá Boleslav (5 of 15 departures), 467 → 699 (7 of 9) and 467 → 724 (5 of 10) at Mladá Boleslav, 713 ↔ 718 at Sobotka (2 of 6).",
- "artifact_url": "https://claude.ai/artifact/XnWc4U9zu5gWhBw2UZmeyj"
+ "notes": "PID Mladoboleslavsko: okres Mladá Boleslav (licences 260xxx), the Prague lines whose outer end is here (315, 345, 403, 412) and the long lines of the Liberecký and Královéhradecký kraj placed here (405, 427, 700, 720, 721, 722, 723, 730, 733, 735, 540345); PID GTFS of 3 Dec 2026, Tuesday 15 Dec 2026 (a school day, the timetable from 13 Dec). Every terminus is treated as a loop (typed = real − 1); the 0-minute turns of 431 Stará Lysá (Byšičky) and 733 are modelled as in the timetable. Most district lines are school-day lines of single trips, each bent onto one real afternoon round on one bus (every 120 to 480); eight lines run every 480 for stops no other line serves, inside or outside the kraj (403, 405 Vrchlabí, 431 Stará Lysá, 540345, 700, 714 Sobotka, 720 Semily, 730); Dětenice, Brodek is the last leg of the 735 circuit. Hand-set model hours (anchor): 315, 345, 412 and 714 at 16:00 (their busier hours are short trips over their own stops), 738 at 16:00 (its busier hours are the Dolní Bukovina short and the 13:15 / 13:50 pair, whose minutes miss its two-hourly pattern); 427, 716, 719 and 726 at 15:30, 768 at 15:00 and 431, 735 and 767 at 14:30, where their one-bus rounds run. Praha, Černý Most towards Turnov has a departure every hour at :15 from 720 (13:15, 14:15, 17:15, 18:15), 700 (15:15) and 730 (16:15). Through-running in the timetable: 699 → 769 at Chotětov and 734 → 733 at Sezemice (both modelled as one Simutrans line), 733 Turnov – Vlastibořice (modelled as a circuit), 732 → 737 at Čistá, hřiště (3 of 3), 726 → 766 at Březno, 767 → 699 at Bezno (4 of 8), 345 ↔ 540345 at Liberec and Mladá Boleslav (2 of 3); at Mnichovo Hradiště most regional departures (716, 717, 738) leave right after a 315 arrival. Open for the 2 Nov live map: whether the buses of 315 and 345 turn at Praha, Černý Most in 0 minutes (the arrival minute is the departure minute; the sheet keeps at least 3 min, which costs 315 one bus and 345 one), and the pairings 732 ↔ 737 at Čistá, hřiště (3 of 3), 767 → 699 at Bezno (4 of 8), 737 → 775 at Mladá Boleslav (5 of 15 departures), 467 → 699 (7 of 9) and 467 → 724 (5 of 10) at Mladá Boleslav, 713 ↔ 718 at Sobotka (2 of 6).",
+ "artifact_url": "https://claude.ai/artifact/XnWc4U9zu5gWhBw2UZmeyj",
+ "sheet_intro": "Licences 260xxx, the Prague lines 315, 345, 403 and 412, and the long lines of the Liberecký and Královéhradecký kraj placed here. Most district lines are school-day single trips, each on one real afternoon round.",
+ "sheet_good_to_know": [
+  "Eight lines run every 480 for stops no other line serves: 403, 405 Vrchlabí, 431 Stará Lysá, 540345, 700, 714 Sobotka, 720 Semily and 730.",
+  "699 → 769 at Chotětov and 734 → 733 at Sezemice are one Simutrans line each; 733 Turnov – Vlastibořice is a circuit.",
+  "From Praha, Černý Most towards Turnov a bus leaves every hour at :15 (720, 700, 730)."
+ ],
+ "sheet_options": [
+  "315 and 345 turning at Praha, Černý Most in 0 minutes instead of 3: one bus fewer each"
+ ]
 }

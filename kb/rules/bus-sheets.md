@@ -151,6 +151,17 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   new is added). New or changed lines take free buses or designed ones. After
   each publish, copy `roster.json` to `roster_published.json`. v1 → v2 on 3 Nov: 2 bus moves on lines that already existed
   (340's two to 340 Masarykova).
+- **A new timetable before the next poll** (13 Dec 2026, read on 3 Dec; owner: "The vehicles can remain from 2026 roster where
+  possible, we'll do a sanity check once the buses are on the road"): the old polls name trip ids of the old feed, so every bus
+  would lose its evidence. Freeze the old trips, map each to the new trip of the same line with the same ends and the nearest
+  departure (`02b_live_map.py`, `config.live.trips_frozen`), and keep published buses up to each line's need even without
+  evidence (`config.live.keep_published: "always"`, seen and designed alike). Test: no Simutrans line whose need is unchanged
+  may change a bus. A line new since the poll shows how many buses are still to come. Undo both settings at the next poll.
+- **A feed change is compared by exact hits, not only typed values.** Hand-set rows keep their typed values when the real
+  minutes move 1–3 min, and Step 4 passes within 3 min, so a diff of typed values calls such a line unchanged (3 Dec 2026: about
+  40 lines, from MHD Říčany 3 to 801 and 371). Compare each leg's exact real departures in the window with the old run and move
+  every slot that left its real minute. Also check the export is complete: the 3 Dec export lacked most weekday trips of the
+  Votice lines from 14 Dec while pid.cz had their full timetables; such lines are set from pid.cz and the card says so.
 - **A check that waits on vehicle evidence is settled by it:** when the live map confirms the sheet's choice (pooling 534+535,
   430+436, 433+434 on 2 Nov: run apart), the check becomes a sentence in the line's note naming the buses seen; it stays an
   owner check only if the evidence leaves a real choice, and a changed model is reported, never silent.

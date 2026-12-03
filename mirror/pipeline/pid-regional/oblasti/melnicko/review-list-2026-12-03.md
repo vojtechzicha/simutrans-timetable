@@ -1,0 +1,22 @@
+# melnicko: Simutrans lines changed for the 13 Dec timetable (old 2 Nov design vs new)
+
+- 348 / 348 (changed): every 120, need 4; Ládví: 20 50 80 110 | U Vojtěcha: 35 50 80 110  →  every 120, need 4; Ládví: 20 50 80 110 | U Vojtěcha: 36 51 81 111
+- 348 / 348 Libiš (changed): every 120, need 3; Ládví: 5 65 | obec: 16 91  →  every 120, need 3; Ládví: 5 65 | obec: 17 92
+- 348 / 348 Obříství (changed): every 60, need 3; Ládví: 35 | Obříství: 56  →  every 60, need 3; Ládví: 35 | Obříství: 57
+- 349 / 349 (changed): every 15, need 7; Ládví: 9 | Podolí: 13  →  every 15, need 7; Ládví: 9 | Podolí: 13
+- 368 / 368 (changed): every 60, need 4; Ládví: 14 32 54 | Předboj: 11 31 51  →  every 60, need 4; Ládví: 14 33 54 | Předboj: 11 31 51
+- 370 / 370 (changed): every 60, need 4; Kobylisy: 19 57 | železniční stanice: 15 55  →  every 120, need 4; Kobylisy: 19 56 79 116 | železniční stanice: 25 55 75 115
+- 370 / 370 Postřižín (changed): every 120, need 3; Kobylisy: 14 27 72 94 | u kapličky: 4 59 84 104  →  every 120, need 3; Kobylisy: 13 27 73 96 | u kapličky: 4 61 84 104
+- 377 / 377 (changed): every 120, need 3; Letňany: 24 45 105 | Martinská: 40 85 115  →  every 120, need 3; Letňany: 24 45 105 | náměstí: 39 84 114
+- 377 / 377 Brázdim (changed): every 120, need 3; Letňany: 33 93 117 | Martinská: 25 55 100  →  every 120, need 3; Letňany: 33 93 117 | náměstí: 24 54 99
+- 400 / 400 Rumburk (changed): every 480, need 1; železniční stanice: 252 | Letňany: untimed  →  every 480, need 1; železniční stanice: 269 | Letňany: untimed
+- 400 / 400 Varnsdorf (changed): every 120, need 4; Letňany: 69 | autobusové nádraží: 87  →  every 120, need 4; Letňany: 69 | autobusové nádraží: 104
+- 410 / 410 (changed): every 480, need 1; Letňany: 479 | Žitavská: 326  →  every 480, need 1; Letňany: 479 | Žitavská: 325
+- 410 / 410 Jablonné (changed): every 480, need 1; železniční stanice: 339 | autobusové nádraží: untimed  →  every 480, need 1; železniční stanice: 339 | autobusové nádraží: untimed
+- 466 / 466 (changed): every 60, need 4; autobusové nádraží: 54 | obchodní centrum: 44  →  every 60, need 4; autobusové nádraží: 54 | obchodní centrum: 44
+- 476 / 476 (changed): every 60, need 2; autobusové nádraží: 26 | křížek: 23  →  every 120, need 2; autobusové nádraží: 23 | náměstí: 101
+- 480 / 480 (new): none  →  every 60, need 1; železniční stanice: 28 | náměstí: 44
+- 663 / 663 Úžice (changed): every 480, need 1; železniční stanice: 25 | logistické centrum: 74  →  every 480, need 1; železniční stanice: 25 | logistické centrum: 74
+- 695 / 695 (changed): every 480, need 1; autobusové nádraží: 434 | Mšeno: 254  →  every 480, need 1; autobusové nádraží: 434 | Mšeno: 334
+- 697 / 697 (new): none  →  every 120, need 1; Mšeno: 19 | autobusové nádraží: 74
+- 747 / 747 (changed): every 60, need 2; autobusové nádraží: 4 | železniční stanice: 9  →  every 60, need 2; autobusové nádraží: 4 | železniční stanice: 14

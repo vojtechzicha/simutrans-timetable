@@ -1,0 +1,21 @@
+# praha-zapad: Simutrans lines changed for the 13 Dec timetable (old 2 Nov design vs new)
+
+- 309 / 309 (changed): every 120, need 1; Zličín: 21 | Nádraží Radotín: 72  →  every 120, need 1; Zličín: 17 | Nádraží Radotín: 72
+- 311 / 311 (changed): every 60, need 3; Zličín: 44 | nádraží: 11  →  every 60, need 3; Zličín: 44 | nádraží: 10
+- 311 / 311 Mořina (changed): every 60, need 2; Zličín: 14 | Mořina: 18  →  every 60, need 2; Zličín: 14 | Mořina: 18
+- 313 / 313 (changed): every 60, need 2; Nádraží Radotín: 42 | železniční zastávka: 54  →  every 60, need 2; Nádraží Radotín: 42 | železniční zastávka: 58
+- 320 / 320 (changed): every 120, need 3; Smíchovské nádraží: 9 39 69 | Stříbrná Lhota: 5 65 95  →  every 120, need 3; Smíchovské nádraží: 9 39 69 | Stříbrná Lhota: 6 66 96
+- 338 / 338 (changed): every 60, need 3; Smíchovské nádraží: 57 | most: 28  →  every 60, need 3; Smíchovské nádraží: 54 | most: 28
+- 340 / 340 (changed): every 60, need 4; Dejvická: 10 16 40 46 | Levý Hradec: 1 8 31 41  →  every 60, need 4; Dejvická: 10 16 40 46 | Levý Hradec: 1 8 31 41
+- 340 / 340 Masarykova (changed): every 60, need 2; Dejvická: 28 58 | nádraží [PZ]: untimed | Levý Hradec: 23 53  →  every 60, need 2; Dejvická: 28 58 | nádraží: untimed | Levý Hradec: 23 53
+- 341 / 341 (changed): every 60, need 2; Obchodní náměstí: 36 | náměstí: 28  →  every 60, need 2; Obchodní náměstí: 36 | náměstí: 28
+- 341 / 341 Dolní Břežany (changed): every 30, need 2; Obchodní náměstí: 21 | obecní úřad: 15  →  every 30, need 2; Obchodní náměstí: 21 | obecní úřad: 15
+- 341 / 341 Libeř (changed): every 60, need 2; Obchodní náměstí: 6 | Libeř: 8  →  every 60, need 2; Obchodní náměstí: 6 | Libeř: 8
+- 359 / 359 (changed): every 60, need 2; Suchdol: 54 | Maxmiliánka: 59  →  every 60, need 2; Suchdol: 54 | Maxmiliánka: 59
+- 446 / 446 (changed): every 60, need 1; kaple: 11 51 | náves: 3 43  →  every 60, need 1; kaple: 9 55 | náves: 0 46
+- 447 / 447 (changed): every 120, need 1; náměstí: 62 | Chouzavá: 79 | náměstí: 105 | OPS Magdaléna: 111  →  every 120, need 1; náměstí: 70 | Chouzavá: 88 | náměstí: 105 | OPS Magdaléna: 111
+- 448 / 448 (changed): every 120, need 2; náměstí: 3 63 | K Libří: 45 115  →  every 120, need 2; náměstí: 7 65 | K Libří: 1 43
+- 449 / 449 (changed): every 90, need 1; náměstí: 64 | Bojov: 9  →  every 120, need 2; náměstí: 34 97 | Spálený Mlýn: 29 99
+- 632 / 632 (changed): every 60, need 2; nádraží: 4 | náměstí: 23  →  every 120, need 3; nádraží: 4 64 | náměstí: 24 75
+- 688 / 688 (changed): every 60, need 3; náměstí: 44 | Nový Knín: 29 | náměstí: 14 | Nový Knín: 54  →  every 120, need 3; náměstí: 14 44 74 104 | Nový Knín: 25 54 89 114
+- 748 / 748 (changed): every 120, need 1; náměstí: 36 | Bratřínov: 50  →  every 120, need 1; náměstí: 66 | Bratřínov: 99

@@ -9,11 +9,23 @@
  "snapshot": "2026-11-02",
  "vehicle_day": "2026-11-02",
  "vehicle_day_label_en": "Monday 2 Nov 2026",
- "network_state_label": "2 Nov 2026",
+ "network_state_label": "15 Dec 2026",
+ "network_day_label_en": "Tuesday 15 Dec 2026",
  "gtfs": {
-  "zip": "data/raw/gtfs/2026-11-01/gtfs.zip",
-  "service_date": "20261102",
-  "why": "PID GTFS downloaded Sun 1 Nov 2026 (feed 1-14 Nov). Service day Mon 2 Nov 2026 (the first live-map poll day), a normal school weekday (28 Oct was a holiday and 29-30 Oct autumn school holidays; regional lines run many school-day-only trips)."
+  "zip": "data/raw/gtfs/2026-12-03/gtfs.zip",
+  "service_date": "20261215",
+  "why": "PID GTFS downloaded Thu 3 Dec 2026 (feed 3-16 Dec). Service day Tue 15 Dec 2026, a school weekday on the timetable valid from Sun 13 Dec 2026 (the same day as the Prague bus sheet; Wed 16 Dec has identical regional trips).",
+  "trips_from_frozen": {
+   "dir": "data/derived/trips_2026-11-02",
+   "lines": {
+    "benesovsko": [
+     "532",
+     "553",
+     "564"
+    ]
+   },
+   "why": "The export of 3 Dec 2026 holds only about 2 weekday trips a day from 14 Dec on the Votice lines 532, 550, 553, 554, 564, 566 and 569, while pid.cz publishes their full timetables valid from 13 Dec. For 532, 553 and 564 those timetables are the same as on Mon 2 Nov 2026, so their 2 Nov trips are used; 550, 554, 566 and 569 changed and are set by hand from the pid.cz timetables (Benešovsko method-check-2026-12-03.md). Drop this when an export holds their trips."
+  }
  },
  "areas": [
   {
@@ -37,11 +49,7 @@
  "terminus_alias_why": "304: buses towards Prague end at Praha, Vypich and leave for Rakovník from Praha, Kukulova, the next stop of the turn (both trips pass Šafránecká); one terminus, timetabled at Kukulova.",
  "coverage_exceptions": {
   "Kněževes, železniční zastávka": "Served 13:00–19:00 only by 560's Hořovičky 18:00 → Rakovník, whose way back via the railway halt and Rakovník, nemocnice skips Hokov and Heřmanov (560's own stops); 380 m from Kněževes, u mlýna, which 560, 560 Kolešovice and 760 serve.",
-  "Pustověty": "Served only by the rail replacement bus XS75 (992075) for the works on the Beroun – Rakovník railway; in the regular network the train serves it.",
-  "Roztoky, nádraží [RA]": "Served only by the rail replacement bus XS75 (992075); a railway station, served by the train in the regular network.",
-  "Rakovník": "Rakovník railway station: served only by the rail replacement bus XS75 (992075); the train serves it in the regular network.",
-  "Chbany, Poláky, točna": "Turning loop of Chbany, Poláky, 110 m from Chbany, Poláky, which 415 serves on the way back; served 13:00–19:00 only by 415 Kadaň 14:47 → Praha, Zličín.",
-  "Chlum u Rakovníka": "Served only by the rail replacement bus XS75 (992075); a railway station, served by the train in the regular network."
+  "Chbany, Poláky, točna": "Turning loop of Chbany, Poláky, 110 m from Chbany, Poláky, which 415 serves on the way back; served 13:00–19:00 only by 415 Kadaň 14:47 → Praha, Zličín."
  },
  "lines": {
   "304": {
@@ -52,7 +60,7 @@
     "Praha, Zličín",
     "Praha, Kukulova"
    ],
-   "note": "Rakovník – Lužná – Ruda – Nové Strašecí – Stochov – Praha, Zličín – Praha, Vypich, where the buses arrive, and Praha, Kukulova, where they leave (one terminus). The buses sleep in Rakovník (the first trips of the day start there, and at Kukulova). Between 13:00 and 15:00 Rakovník sends seven buses to Prague (13:00, 13:20, 13:40, 14:00, 14:20, 14:40, 15:00) and Prague sends three back (Kukulova 13:18, 14:08, 14:38); from 15:30 to 17:30 the two ends are level: Rakovník 15:30 (to Zličín only), 16:00, 16:40 and Kukulova 15:58, 16:28, 16:53, 17:23. Timed at three slots each way every 120, the rate of that second stretch; Kukulova 16:28, the Rakovník departures 13:00–15:00 (their buses come back from Kukulova between 14:38 and 16:53) and Kukulova 12:48, 13:18, 14:08, 14:38, 18:05 are off the pattern, and the Prague-only trips (Kukulova → Zličín 13:39, 15:45; Zličín → Stochov 16:30) are listed. The three Rakovník – Zličín trips (13:20, 14:00, 15:30) are not a branch: their buses go on from Zličín as the 305 of 15:05 to Karlovy Vary (13:20) and as the 404 of 15:40 and 17:40 to Kralovice (14:00, 15:30).",
+   "note": "Rakovník – Lužná – Ruda – Nové Strašecí – Stochov – Praha, Zličín – Praha, Vypich, where the buses arrive, and Praha, Kukulova, where they leave (one terminus). The buses sleep in Rakovník (the first trips of the day start there, and at Kukulova). Between 13:00 and 15:30 Rakovník sends six buses to Prague (13:10, 13:30, 13:50 to Zličín only, 14:10, 14:35, 15:00) and Prague sends four back (Kukulova 13:20, 14:08, 14:38, 15:08); from 15:30 to 17:30 the two ends are level: Rakovník 15:30, 16:00, 16:40 and Kukulova 16:00, 16:38, 17:08. Timed at three slots each way every 120, the rate of that second stretch; Rakovník 13:10, 13:50, 14:10, 14:35, 15:00, 17:35, 18:35 and Kukulova 13:20, 14:08, 18:08 are off the pattern (the extra Rakovník departures before 15:30 are peak extras: their buses come back from Kukulova (14:38, 16:00) or run on from Zličín as 404 (15:40 to Kralovice, 16:10 to Rakovník)), and the Prague-only trips (Kukulova → Zličín 13:40, 15:45, 17:18; Stochov → Zličín 15:18; Zličín → Stochov 16:30) are listed.",
    "sim": [
     {
      "name": "304",
@@ -72,13 +80,13 @@
        "fr": "Praha, Kukulova",
        "to": "Rakovník, autobusové stanoviště",
        "at": [
-        "15:58",
-        "16:53",
-        "17:23"
+        "16:00",
+        "16:38",
+        "17:08"
        ]
       }
      ],
-     "why": "Rakovník 15:30, 16:00, 16:40 and Kukulova 15:58, 16:53, 17:23 via Lužná, Ruda, Nové Strašecí and Stochov, Slovanka II: 69 min to Vypich, 78 min back. The 15:30 is a Rakovník – Zličín trip that the game bus runs on to Kukulova."
+     "why": "Rakovník 15:30, 16:00, 16:40 and Kukulova 16:00, 16:38, 17:08 via Lužná, Ruda, Nové Strašecí and Stochov, Slovanka II: 72 min to Vypich, 78 min back."
     }
    ]
   },
@@ -127,31 +135,29 @@
     "Kralovice"
    ],
    "anchor": "15:00",
-   "note": "Praha, Zličín – Ruda, u rybníka – Rakovník – Lubná – Petrovice – Čistá – Břežany – Kralovice. Out of Zličín every 30 from 14:10 to 18:10 (:40 to Kralovice, :10 to Rakovník only), into Prague hourly only until 15:45 (Rakovník 13:30, 14:35; Kralovice 14:40, 15:45): the buses sleep in Rakovník. Timed at the rate towards Prague: Zličín every 60 at :40 (14:40 is a Rakovník trip, run on to Kralovice) and Kralovice 14:40, 15:45; the :10 departures from Zličín are buses going home, off the pattern (the Step 4 audit's FEWER row).",
+   "note": "Praha, Zličín – Ruda, u rybníka – Rakovník – Lubná – Petrovice – Čistá – Břežany – Kralovice. Out of Zličín every 30 from 14:40 to 18:10 (:40 to Kralovice, :10 to Rakovník only; also 13:10 to Rakovník and 14:05 to Kralovice), into Prague hourly only until 15:40 (Rakovník 13:30, 14:30; Kralovice 14:40, 15:40): the buses sleep in Rakovník. Timed at the rate towards Prague: Zličín every 60 at :40 (14:40 is a Rakovník trip, run on to Kralovice) and Kralovice :40; the :10 departures from Zličín are buses going home, off the pattern, and so is Zličín 14:05.",
    "sim": [
     {
      "name": "404",
-     "every": 120,
+     "every": 60,
      "legs": [
       {
        "fr": "Praha, Zličín",
        "to": "Kralovice",
        "core_to": "Rakovník, autobusové stanoviště",
        "at": [
-        "14:40",
-        "15:40"
+        "14:40"
        ]
       },
       {
        "fr": "Kralovice",
        "to": "Praha, Zličín",
        "at": [
-        "14:40",
-        "15:45"
+        "14:40"
        ]
       }
      ],
-     "why": "Zličín :40 and Kralovice 14:40 / 15:45 by the motorway via Ruda, u rybníka, then Rakovník, Plzeňská, Lubná, Petrovice, Všesulov, Čistá, Břežany and Kožlany: 95 min out, 93 min back."
+     "why": "Zličín :40 and Kralovice :40 by the motorway via Ruda, u rybníka, then Rakovník, Plzeňská, Lubná, Petrovice, Všesulov, Čistá, Břežany and Kožlany: 95 min out, 93 min back."
     }
    ]
   },
@@ -1070,7 +1076,6 @@
   }
  },
  "unmodelled": {
-  "992075": "Rail replacement bus (NAD) for engineering works on the railway: the rail sheets model the trains.",
   "570": "Step 8: three afternoon trips (Kralovice 12:40 → Rakovník, Rakovník 14:15 → Kralovice, Kralovice 15:10 → Čistá, Čistá 18:27 → Rakovník) on 404's corridor; every stop it serves 13:00–19:00 is on modelled lines: Kralovice, Kožlany, Břežany, Čistá, Všesulov, Zavidov, Petrovice, Příčina and Senomaty, Hostokryje, rozcestí on 404; Lubná, Lubná, pod vrškem and Lubná, závod on 562 Lubná and 581 Senomaty; Rakovník, zem.závod and sídliště gen.Kholla on 581 Senomaty; Rakovník, Prokopova and železniční zastávka západ on 711. Its 12:40 from Kralovice fills 404's midday gap (404 leaves Kralovice 11:40 and 14:40)."
  },
  "owner_checks": [
@@ -1080,7 +1085,7 @@
    "Serve both with their own lines, every 480 on the real trip with an untimed return (Hořovičky 18:00 → Kněževes, železniční zastávka → Rakovník; Kadaň 14:47 → Chbany, Poláky, točna → Praha, Zličín): +2 buses."
   ]
  ],
- "notes": "PID Rakovnicko: okres Rakovník (licences 310xxx) and the PID lines whose first stop inwards from the outer end lies in it; PID GTFS of 1 Nov 2026, Monday 2 Nov 2026 (a school day). Every terminus is treated as a loop (typed = real − 1). The Prague-end lines 304, 305, 404, 415 and 417 are timed at both terminals; their Prague stops are on the Prague bus sheet. Most district lines are school-day lines of single trips, each bent onto one real afternoon round on one bus (every 120 to 480); six run every 480 (571, 572 Slabce, 573 Šípy, 574, 584 Vinařice, 711 Domoušice), each kept for stops no other line serves, inside or outside the kraj (owner, 2 Nov 2026: \"Yes, serve every place\"). The 0-minute turns at Hořovičky (573), Lhota pod Džbánem and Vinařice (584) and Domoušice, Solopysky (711 Domoušice) are modelled as in the timetable; this assumes the fork's automatic \"Leave up to\" lets a bus that arrives on the real minute leave although the loop rule types the departure 1 min early. Through-running seen in the timetable: 304 and 577 at Stochov, Slovanka II; 581 and 561 at Senomaty (modelled as 581 Senomaty). On the 2 Nov live map the 304 Rakovník – Zličín trips (13:20, 14:00, 15:30) go on from Zličín as the 305 of 15:05 to Karlovy Vary (13:20) and as the 404 of 15:40 and 17:40 to Kralovice (14:00, 15:30). Open: the other 304 ↔ 404 and 304 → 306 chains at Praha, Zličín; whether 561 Šamotka 14:10 → Kolešovice 15:26 goes on as 560 Kolešovice 15:30 (one circuit would save a bus); 562 → 561 at Rakovník, střelnice and 562 → 560 at the autobusové stanoviště. Lines 580 and 625 (Kladensko sheet) also serve Rakovník. The save holds one-convoy lines 100304 … 100760 for these numbers, without timetables.",
+ "notes": "PID Rakovnicko: okres Rakovník (licences 310xxx) and the PID lines whose first stop inwards from the outer end lies in it; PID GTFS of 3 Dec 2026, Tuesday 15 Dec 2026 (a school day on the timetable from 13 Dec). Every terminus is treated as a loop (typed = real − 1). The Prague-end lines 304, 305, 404, 415 and 417 are timed at both terminals; their Prague stops are on the Prague bus sheet. Most district lines are school-day lines of single trips, each bent onto one real afternoon round on one bus (every 120 to 480); six run every 480 (571, 572 Slabce, 573 Šípy, 574, 584 Vinařice, 711 Domoušice), each kept for stops no other line serves, inside or outside the kraj (owner, 2 Nov 2026: \"Yes, serve every place\"). The 0-minute turns at Hořovičky (573), Lhota pod Džbánem and Vinařice (584) and Domoušice, Solopysky (711 Domoušice) are modelled as in the timetable; this assumes the fork's automatic \"Leave up to\" lets a bus that arrives on the real minute leave although the loop rule types the departure 1 min early. Through-running seen in the timetable: 304 and 577 at Stochov, Slovanka II; 581 and 561 at Senomaty (modelled as 581 Senomaty). On the 2 Nov live map the 304 Rakovník – Zličín trips (13:20, 14:00, 15:30) go on from Zličín as the 305 of 15:05 to Karlovy Vary (13:20) and as the 404 of 15:40 and 17:40 to Kralovice (14:00, 15:30). Open: the other 304 ↔ 404 and 304 → 306 chains at Praha, Zličín; whether 561 Šamotka 14:10 → Kolešovice 15:26 goes on as 560 Kolešovice 15:30 (one circuit would save a bus); 562 → 561 at Rakovník, střelnice and 562 → 560 at the autobusové stanoviště. Lines 580 and 625 (Kladensko sheet) also serve Rakovník. The save holds one-convoy lines 100304 … 100760 for these numbers, without timetables.",
  "other_sheets": {
   "praha_bus": {
    "lines": [],

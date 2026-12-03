@@ -47,7 +47,7 @@ def auto_unmodelled(oid):
         elif lab.startswith(('XS', 'XR')):
             out[L] = 'Rail replacement bus (NAD) for engineering works on the railway: the rail sheets model the trains.'
         elif 'Haló' in c.get('name', ''): out[L] = 'PID Haló: an on-demand service with no fixed timetable.'
-        elif c['cls'] == 'none': out[L] = 'No trips on the service day (Mon 2 Nov 2026, a school weekday).'
+        elif c['cls'] == 'none': out[L] = f"No trips on the service day ({CFG.get('network_day_short', 'Mon 2 Nov 2026')}, a school weekday)."
     return out
 
 for oid in (sys.argv[1:] or list(OB)):
@@ -76,12 +76,16 @@ for oid in (sys.argv[1:] or list(OB)):
         output_html="PID " + unicodedata.normalize('NFKD', o['name']).encode('ascii', 'ignore').decode() + ".html",   # ASCII file names, as the ODIS sheets
         artifact_url=H.get('artifact_url'), snapshot=CFG['vehicle_day'], vehicle_day=CFG['vehicle_day'],
         vehicle_day_label_en=CFG['vehicle_day_label_en'], network_state_label=CFG['network_state_label'],
+        network_day_label_en=CFG.get('network_day_label_en', CFG['vehicle_day_label_en']),
         gtfs=CFG['gtfs'], areas=[dict(id=oid, name=o['name'], prefix=o['prefix'], kind='regional')],
         fitwin=[300, 1380], cycle_lay=3, all_termini_are_loops=True,
         stop_name_expansions=[], stop_name_fixed={}, terminus_alias=H.get('terminus_alias', {}),
         terminus_alias_why=H.get('terminus_alias_why', ''), coverage_exceptions=H.get('coverage_exceptions', {}),
         lines=H.get('lines', {}), unmodelled=unm, owner_checks=H.get('owner_checks', []), notes=H.get('notes', ''),
         other_sheets=other, hubs=H.get('hubs', []))
+    # the sheet's own text (owner, 2 Dec 2026, kb/rules/sheet-wording.md), kept in lines.json so a rebuild keeps it
+    for k in ('sheet_intro', 'sheet_good_to_know', 'sheet_options', 'ingame_changes'):
+        if k in H: cfg[k] = H[k]
     tmp = os.path.join(base, f'config.json.{os.getpid()}.tmp')
     json.dump(cfg, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, os.path.join(base, 'config.json'))
     print(f"{oid}: {len(C)} lines, {len(cfg['lines'])} designed, {len(unm)} not modelled, {len(comp)} on the Prague bus sheet ({', '.join(comp)}), siblings {len(other) - 2}")

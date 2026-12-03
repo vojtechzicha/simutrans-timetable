@@ -23,6 +23,11 @@ C = json.load(open(os.path.join(D, 'line_class.json'), encoding='utf-8'))
 AL = lambda s: CFG.get('terminus_alias', {}).get(s, s)
 hm = lambda t: '%d:%02d' % (t // 60 % 24, t % 60)
 
+# the polls of config.live.trips_frozen days name trips of an older feed: read them through 02b_live_map.py's map (3 Dec 2026)
+_FZ = SH['live'].get('trips_frozen') or {}
+_TMAP = json.load(open(os.path.join(DER, 'live_tid_map.json'), encoding='utf-8')) if _FZ and os.path.exists(os.path.join(DER, 'live_tid_map.json')) else {}
+def live_tid(day, tid): return _TMAP.get(tid, 'old:' + tid) if day in _FZ.get('days', []) else tid
+
 # ---------------------------------------------------------------- live map (if polled): trip id -> buses, bus -> trips
 seen = collections.defaultdict(list); bus_trips = collections.defaultdict(list); info = {}
 for day in SH.get('live', {}).get('days', [])[:1]:          # the vehicle day
@@ -32,6 +37,7 @@ for day in SH.get('live', {}).get('days', [])[:1]:          # the vehicle day
     for ln in open(os.path.join(pd, 'polls.jsonl'), encoding='utf-8'):
         r = json.loads(ln); t = int(r['t'][11:13]) * 60 + int(r['t'][14:16])
         for v, route, tid, stp, *_ in r['buses']:
+            tid = live_tid(day, tid)
             k = (v, tid)
             if k not in first: first[k] = [t, t, route]
             else: first[k][1] = t

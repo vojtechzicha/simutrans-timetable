@@ -1,0 +1,31 @@
+# kladensko: Simutrans lines changed for the 13 Dec timetable (old 2 Nov design vs new)
+
+- 300 / 300 (changed): every 60, need 3; Nádraží Veleslavín: 59 | Smečno: 19  →  every 60, need 3; Nádraží Veleslavín: 59 | Smečno: 16
+- 300 / 300 Kladno (changed): every 120, need 3; Nádraží Veleslavín: 44 74 | Rozdělov: 79 119  →  every 120, need 1; Nádraží Veleslavín: 14 | Energie: 75
+- 306 / 306 (changed): every 60, need 3; Zličín: 44 | autobusové nádraží: 9  →  every 120, need 3; Zličín: 44 104 | autobusové nádraží: 6 58
+- 307 / 307 (changed): every 60, need 3; Zličín: 4 | autobusové nádraží: 16  →  every 60, need 3; Zličín: 4 | autobusové nádraží: 13
+- 322 / 322 (changed): every 60, need 3; Nádraží Veleslavín: 54 | autobusové nádraží: 26  →  every 60, need 3; Nádraží Veleslavín: 54 | autobusové nádraží: 30
+- 324 / 324 (changed): every 30, need 7; Zličín: 4 | Rabasova: 14  →  every 30, need 7; Zličín: 4 | Rabasova: 9
+- 330 / 330 (changed): every 60, need 6; Nádraží Veleslavín: 9 24 39 | Havlíčkovo náměstí: 14 29 44  →  every 60, need 6; Nádraží Veleslavín: 9 24 39 | Havlíčkovo náměstí: 7 22 37
+- 330 / 330 Libušín (changed): every 120, need 1; Nádraží Veleslavín: 109 | náměstí: 45  →  every 120, need 1; Nádraží Veleslavín: 99 | náměstí: 38
+- 350 / 350 (changed): every 60, need 3; Dejvická: 34 | OAZA: 2  →  every 60, need 3; Dejvická: 34 | OAZA: 7
+- 350 / 350 Velké Přílepy (changed): every 60, need 2; Dejvická: 4 | Velké Přílepy: 7  →  every 60, need 2; Dejvická: 4 | Velké Přílepy: 7
+- 388 / 388 (changed): every 30, need 4; Nádraží Veleslavín: 29 | Arbesova: 20  →  every 30, need 4; Nádraží Veleslavín: 29 | Arbesova: 20
+- 389 / 389 (changed): every 120, need 3; Nádraží Veleslavín: 14 | železniční stanice: 99  →  every 120, need 3; Nádraží Veleslavín: 14 | železniční stanice: 99
+- 389 / 389 Chomutov (changed): every 120, need 2; autobusové nádraží: 33 | železniční stanice: 39  →  every 120, need 2; autobusové nádraží: 32 | železniční stanice: 39
+- 389 / 389 Hořešovice (changed): every 120, need 3; Nádraží Veleslavín: 74 | Hořešovice: 8 | ČSAD: 59 | Hořešovice: 110  →  every 120, need 3; Nádraží Veleslavín: 74 | Hořešovice: 8 | ČSAD: 55 | Hořešovice: 110
+- 399 / 399 (changed): every 15, need 7; Nádraží Veleslavín: 4 | Energie: 5  →  every 30, need 3; Nádraží Veleslavín: 19 | Sítná: 24
+- 414 / 414 (changed): every 120, need 1; Nádraží Veleslavín: 74 | zámek: 5  →  every 120, need 1; Nádraží Veleslavín: 74 | zámek: 8
+- 414 / 414 Černovičky (changed): every 120, need 1; Nádraží Veleslavín: 14 | zámek: 71  →  every 120, need 1; Nádraží Veleslavín: 14 | zámek: 68
+- 429 / 429 (changed): every 60, need 2; Nádraží Veleslavín: 34 | náměstí: 31  →  every 60, need 2; Nádraží Veleslavín: 34 | náměstí: 31
+- 586 / 586 (changed): every 60, need 3; autobusové nádraží: 23 | Palackého: 53  →  every 60, need 3; autobusové nádraží: 23 | Palackého: 53
+- 587 / 587 Byseň (changed): every 120, need 1; autobusové nádraží: 49 | Byseň: 66  →  every 120, need 1; autobusové nádraží: 49 | Byseň: 66
+- 616 / 616 (changed): every 60, need 2; Sítná: 13 | autobusové nádraží: 14  →  every 60, need 2; autobusové nádraží: 13 | autobusové nádraží: 14
+- 624 / 624 (changed): every 60, need 2; náves: 16 | Dřetovice: 9  →  every 60, need 2; náves: 16 | Dřetovice: 9
+- 624 / 624 Kladno (gone): every 60, need 1; gymnasium: 8 | Dřetovice: 39  →  none
+- 626 / 626 (changed): every 60, need 2; autobusové nádraží: 38 | náměstí: 39  →  every 60, need 2; autobusové nádraží: 38 | náměstí: 41
+- 627 / 627 (changed): every 90, need 1; autobusové nádraží: 69 | Smečno: 44  →  every 96, need 1; autobusové nádraží: 11 | Smečno: 82
+- 650 / 650 (changed): every 60, need 5; autobusové nádraží: 9 | železniční stanice hor.: 47  →  every 60, need 5; autobusové nádraží: 9 | železniční stanice hor.: 45
+- 103399 / X399 (new): none  →  every 30, need 4; autobusové nádraží: 29 | Nádraží Veleslavín: 4
+- 220630 / 630 (changed): every 60, need 7; autobusové nádraží: 12 | náves: 49 | autobusové nádraží: 38 | náves: 17  →  every 60, need 7; autobusové nádraží: 11 | náves: 49 | autobusové nádraží: 37 | náves: 17
+- 222624 / X624 (new): none  →  every 60, need 2; gymnasium: 4 | Dřetovice: 39

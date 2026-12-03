@@ -1,0 +1,29 @@
+# praha-vychod: Simutrans lines changed for the 13 Dec timetable (old 2 Nov design vs new)
+
+- 303 / 303 (changed): every 30, need 4; Černý Most: 2 | Křenice: 6  →  every 30, need 4; Černý Most: 2 | Křenice: 6
+- 335 / 335 (changed): every 120, need 3; Budějovická: 19 65 | kulturní dům: 8 83  →  every 120, need 4; Budějovická: 4 65 | kulturní dům: 86 116
+- 343 / 343 Zeleneč (changed): every 480, need 1; Nádraží Klánovice-sever: 244 | Svémyslice: 268  →  every 480, need 1; Nádraží Klánovice-sever: 249 | Svémyslice: 273
+- 371 / 371 (changed): every 30, need 3; Kobylisy: 14 | závod: 4  →  every 30, need 3; Kobylisy: 14 | závod: 5
+- 371 / 371 Astrapark (changed): every 120, need 2; Kobylisy: 7 22 | Astrapark: 32 62  →  every 120, need 2; Kobylisy: 7 22 | Astrapark: 33 63
+- 371 / 371 Klecánky (changed): every 120, need 2; Kobylisy: 37 97 | Klecánky: 1 85  →  every 120, need 2; Kobylisy: 37 97 | Klecánky: 2 86
+- 371 / 371 Vodochody (changed): every 480, need 1; Kobylisy: 307 | Hoštice: 334  →  every 480, need 1; Kobylisy: 307 | Hoštice: 335
+- 373 / 373 (changed): every 120, need 3; Kobylisy: 31 71 111 | Ke Stadionu: 10 37 83  →  every 120, need 3; Kobylisy: 31 71 111 | Veliká Ves: 11 36 82
+- 374 / 374 (changed): every 60, need 3; Kobylisy: 29 59 | Máslovice: 10 37  →  every 60, need 3; Kobylisy: 29 59 | Máslovice: 11 38
+- 391 / 391 (changed): every 60, need 2; Nádraží Klánovice: 6 | OC Pražská: 49  →  every 60, need 2; Nádraží Klánovice: 6 | OC Pražská: 47
+- 411 / 411 (changed): every 60, need 1; Kobylisy: 54 | Holosmetky: 15  →  every 60, need 1; Kobylisy: 54 | Holosmetky: 10
+- 411 / 411 Brnky (changed): every 60, need 1; Kobylisy: 24 | Brnky: 41  →  every 60, need 1; Kobylisy: 24 | Brnky: 47
+- 461 / 461 (changed): every 60, need 2; železniční stanice: 6 | kulturní dům: 49  →  every 60, need 1; železniční stanice: 13 | kulturní dům: 44
+- 461 / 461 Velké Popovice (changed): every 60, need 2; železniční stanice: 36 | pivovar: 31  →  every 60, need 1; železniční stanice: 43 | pivovar: 26
+- 462 / 462 (changed): every 240, need 1; železniční stanice: 114 | SŠŘ: 127 | železniční stanice: 156 | Všešímy: 183  →  every 240, need 1; železniční stanice: 103 | SŠŘ: 120 | železniční stanice: 133 | Všešímy: 176
+- 469 / 469 (changed): every 120, need 1; železniční stanice: 66 | Olivovna: 1  →  every 120, need 1; železniční stanice: 63 | Olivovna: 1
+- 482 / 482 (changed): every 30, need 6; autobusové stanoviště: 8 | autobusové nádraží: 14  →  every 30, need 7; autobusové stanoviště: 7 | autobusové nádraží: 22
+- 482 / 482 Rožkovo údolí (changed): every 480, need 1; autobusové nádraží: 360 | Rožkovo údolí: 392  →  every 480, need 1; autobusové nádraží: 387 | Rožkovo údolí: 400
+- 490 / 490 (changed): every 120, need 3; železniční stanice: 1 33 63 | náměstí: 12 72 102  →  every 60, need 2; železniční stanice: 13 | náměstí: 32
+- 490 / 490 Ondřejov (new): none  →  every 60, need 1; železniční stanice: 43 | náměstí: 17
+- 582 / 582 (changed): every 120, need 1; železniční stanice: 93 | Olivovna: 53  →  every 120, need 1; železniční stanice: 93 | Olivovna: 43
+- 653 / 653 (changed): every 120, need 1; náměstí: 49 | Poddubí: 106  →  every 120, need 1; náměstí: 49 | Poddubí: 96
+- 685 / 685 (changed): every 60, need 1; železniční stanice: 31 | Černé Voděrady: 57  →  every 120, need 1; železniční stanice: 73 | Černé Voděrady: 114
+- 686 / 686 (changed): every 60, need 2; Wolkerova: 59 | železniční stanice: 10  →  every 60, need 2; Wolkerova: 2 | železniční stanice: 12
+- 761 / 761 (changed): every 60, need 1; Todice: 54  →  every 120, need 1; Todice: 4 58
+- 765 / 765 (changed): every 60, need 3; Jesenice [PZ]: 44 | škola: 16  →  every 60, need 3; Jesenice [PZ]: 44 | škola: 16
+- 289003 / MHD Říčany 3 (changed): every 30, need 2; Jažlovice: 1 | Pacov: 1  →  every 30, need 2; Jažlovice: 1 | Pacov: 3

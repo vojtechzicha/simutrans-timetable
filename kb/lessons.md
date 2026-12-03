@@ -553,3 +553,23 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   against the save must read the entry's stop type, not only its numbers. Also: "100-108 are not frozen - you know have the
   change detection rule which superseded": a newer mechanism retires an old safeguard; the KB still said frozen, so check old
   rules against newer ones before obeying them.
+
+## 3 Dec — the PID regional sheets on the 13 Dec timetable
+- **3 Dec:** "if I build 406 now, will it be to 2027 timetable?" → no, every regional PID sheet was on the 2 Nov timetable. Then
+  "prepare all regional PID sheets for the new timetable with all the changes … most lines do not need changes. The vehicles can
+  remain from 2026 roster where possible, we'll do a sanity check once the buses are on the road." The 3 Dec export (to 16 Dec),
+  service day Tue 15 Dec, as the Prague bus sheet.
+- First the whole pipeline was rebuilt on the old data on the Mac: no timetable or bus drift; only pak objects the fleet desk had
+  added since. That rebuild also showed the 2 Dec wording lived in a generated file (moved to `lines.json`).
+- The published design was run on both days and sorted per line; designs whose legs had no trip went to designers, six of them
+  (two oblasts each), then three independent reviewers on Fable. **A typed-value diff misses 1–3 min shifts** (hand-set rows keep
+  their values, Step 4 passes within 3 min): every designer found lines the sort had called unchanged. Compare exact hits per
+  leg after a feed change (`rules/bus-sheets.md`). The review then found no wrong typed minute but about 50 card texts that quoted
+  2 Nov running times or minutes, and four slots off by 1–4 min.
+- **The export can be incomplete:** from 14 Dec it lacked most weekday trips of seven Votice lines while pid.cz had their 13 Dec
+  timetables. Check a line whose trips collapse against pid.cz before redesigning it.
+- **A one-way detour on the old data day:** on 2 Nov every 337 / 339 trip towards Prague ran via Štiřín and Petříkov (no current
+  notice names it); on 15 Dec all run via Mandava. The owner ticked 337 and 339 as built during the work, so the route and minute
+  changes went on the sheet's change list. `git pull` again before publishing: the register moves while a session works.
+- A new line since the poll (X399, 697) shows "N more buses to come" instead of silently fewer buses; the save check now matches
+  the feed's abbreviations ("Jiřičky, st.sil.") with the save's full names, which had shown built 401 as missing a stop.

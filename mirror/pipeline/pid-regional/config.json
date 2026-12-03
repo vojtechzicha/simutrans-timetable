@@ -1,10 +1,21 @@
 {
  "gtfs": {
-  "zip": "data/raw/gtfs/2026-11-01/gtfs.zip",
-  "service_date": "20261102",
-  "why": "PID GTFS downloaded Sun 1 Nov 2026 (feed 1-14 Nov). Service day Mon 2 Nov 2026 (the first live-map poll day), a normal school weekday (28 Oct was a holiday and 29-30 Oct autumn school holidays; regional lines run many school-day-only trips)."
+  "zip": "data/raw/gtfs/2026-12-03/gtfs.zip",
+  "service_date": "20261215",
+  "why": "PID GTFS downloaded Thu 3 Dec 2026 (feed 3-16 Dec). Service day Tue 15 Dec 2026, a school weekday on the timetable valid from Sun 13 Dec 2026 (the same day as the Prague bus sheet; Wed 16 Dec has identical regional trips).",
+  "trips_from_frozen": {
+   "dir": "data/derived/trips_2026-11-02",
+   "lines": {
+    "benesovsko": [
+     "532",
+     "553",
+     "564"
+    ]
+   },
+   "why": "The export of 3 Dec 2026 holds only about 2 weekday trips a day from 14 Dec on the Votice lines 532, 550, 553, 554, 564, 566 and 569, while pid.cz publishes their full timetables valid from 13 Dec. For 532, 553 and 564 those timetables are the same as on Mon 2 Nov 2026, so their 2 Nov trips are used; 550, 554, 566 and 569 changed and are set by hand from the pid.cz timetables (Benešovsko method-check-2026-12-03.md). Drop this when an export holds their trips."
+  }
  },
- "game_regional": "praha-bus/data/raw/game/2026-10-30-regional/lines.json",
+ "game_regional": "praha-bus/data/raw/game/2026-12-02/lines.json",
  "game_city": "praha-bus/data/raw/game/2026-09-29/lines.json",
  "obce": "data/raw/obce/2026-11-01",
  "town_mhd": {
@@ -89,9 +100,9 @@
  ],
  "vehicle_day": "2026-11-02",
  "vehicle_day_label_en": "Monday 2 Nov 2026",
- "network_state_label": "2 Nov 2026",
+ "network_state_label": "15 Dec 2026",
  "praha_bus": {
-  "state": "praha-bus/states/2026-09-29.json",
+  "state": "praha-bus/states/2026-12-13.json",
   "url": "https://claude.ai/artifact/BvCHHf2Wb56SsjMuQgA9ZF",
   "live_buses": {
    "why": "318 on the Prague bus sheet v19 (2 Nov live map, session simutrans-timetable-13): 318A and 318B",
@@ -117,7 +128,17 @@
    "2026-11-03"
   ],
   "note": "PID live map (mapa.pid.cz getData.php), polled every minute 12:00-20:00 (every 3 min 5:00-12:00 and 20:00-23:00) on Mon 2 Nov 2026, and on Tue 3 Nov 2026 so far only 5:00-7:20 (this version, 3 Nov morning: the Tuesday trips fill only designed buses and missing types; the evening version adds the whole Tuesday), by scripts/01_live_poll.py; each bus once per line through getVehicleWindow.php (operator, type, course).",
-  "note_full": "PID live map (mapa.pid.cz getData.php), polled every minute 12:00-20:00 (every 3 min 5:00-12:00 and 20:00-23:00) on Mon 2 and Tue 3 Nov 2026 by scripts/01_live_poll.py; each bus once per line through getVehicleWindow.php (operator, type, course)."
+  "note_full": "PID live map (mapa.pid.cz getData.php), polled every minute 12:00-20:00 (every 3 min 5:00-12:00 and 20:00-23:00) on Mon 2 and Tue 3 Nov 2026 by scripts/01_live_poll.py; each bus once per line through getVehicleWindow.php (operator, type, course).",
+  "trips_frozen": {
+   "dir": "data/derived/trips_2026-11-02",
+   "days": [
+    "2026-11-02",
+    "2026-11-03"
+   ],
+   "why": "The live-map polls of 2 and 3 Nov name trips of the 1 Nov feed. scripts/02b_live_map.py maps each of those trips to the trip of the current feed on the same PID line with the same ends and the nearest departure (within 10 min), so a bus seen on 2 Nov counts for the trip that runs at about the same time on 15 Dec (owner, 3 Dec 2026: \"The vehicles can remain from 2026 roster where possible\")."
+  },
+  "keep_published": "always",
+  "_keep_published_why": "Owner, 3 Dec 2026, on the 13 Dec timetable: \"The vehicles can remain from 2026 roster where possible, we'll do a sanity check once the buses are on the road.\" A published bus stays on its Simutrans line up to its need even where the 15 Dec trips no longer carry its 2 Nov evidence; set back to \"evidence\" for the next poll."
  },
  "index": {
   "sheets": {
@@ -129,31 +150,6 @@
    },
    "Prague Trolleybus Peak Fleet": {
     "url": "https://claude.ai/artifact/7P7BZSczRixGop15Fd6zmX"
-   },
-   "S9 S2 R17 R49 Ex7": {
-    "url": "https://claude.ai/artifact/KRDg2WHmtB5D5SV88D8Ptp",
-    "mode": "rail",
-    "file": "S9 S2 R17 R49 Ex7.html"
-   },
-   "S75 Beroun Rakovník": {
-    "url": "https://claude.ai/artifact/8Ci1ZEfk4aNP89HntfvTbH",
-    "mode": "rail",
-    "file": "S75 Beroun Rakovník.html"
-   },
-   "Trains S4 to S3": {
-    "url": "https://claude.ai/artifact/UkDVhoRyabQp2EPeQNMKeD",
-    "mode": "rail",
-    "file": "Trains S4 to S3.html"
-   },
-   "Trains S5 to S4": {
-    "url": "https://claude.ai/artifact/9V24sqWFpnjztqobgL1CLP",
-    "mode": "rail",
-    "file": "Trains S5 to S4.html"
-   },
-   "Ex7 R17 Praha Veselí": {
-    "url": "https://claude.ai/artifact/Efb4CMZVvtNDZj7rsB5Wr5",
-    "mode": "rail",
-    "file": "Ex7 R17 Praha Veselí.html"
    },
    "PID Benešovsko": {
     "url": "https://claude.ai/artifact/LHA5oGkvV95SvhwYH77ekU",
@@ -202,15 +198,26 @@
    "PID Rakovnicko": {
     "url": "https://claude.ai/artifact/3cugFHCZkHEaNjpFymVHfH",
     "file": "PID Rakovnicko.html"
+   },
+   "Trains PID": {
+    "slug": "trains-pid",
+    "mode": "rail",
+    "file": "Trains PID.html"
+   },
+   "Trains long distance": {
+    "slug": "trains-long-distance",
+    "mode": "rail",
+    "file": "Trains long distance.html"
    }
   },
   "other_city": {},
   "url": "https://claude.ai/artifact/KSHcamNtjkpPVahiQvbfVU",
   "prague_bus_lines": "praha-bus/data/derived/2026-09-29/gtfs_lines.json",
-  "_prague_bus_lines_why": "The Prague bus sheet's lines outside 100-299 (X lines and IKEA from 5 Nov 2026; AE, BB1 and BB2 from 18 Nov 2026) are read from its own derived data, so the index follows the sheet."
+  "_prague_bus_lines_why": "The Prague bus sheet's lines outside 100-299 (X lines and IKEA from 5 Nov 2026; AE, BB1 and BB2 from 18 Nov 2026) are read from its own derived data, so the index follows the sheet.",
+  "_rail_why": "3 Dec 2026: the rail sheets were merged on 2 Dec into Trains PID / ODIS / long distance (JR2027); the superseded ones are no longer read. A sheet with no artifact URL links by its site slug."
  },
  "pak": {
-  "repo": "C:/Users/vojte/Developer/simutrans-custom-czech-pak128",
+  "repo": "~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128",
   "packages": [
    "VZ-PID-bus",
    "VZ-Praha-bus",
@@ -771,5 +778,14 @@
    "1469": "schéma PID, šedá s červenými svislými pruhy"
   },
   "paint_by_vehicle_why": "3 Nov 2026, fleet desk: register paint for buses the sheets' register lookup (by live-map car id) did not find; used only where the register entry has no paint. A paint that is no PID scheme makes the bus requested until the fleet desk names its object."
- }
+ },
+ "gtfs_previous": {
+  "zip": "data/raw/gtfs/2026-11-01/gtfs.zip",
+  "service_date": "20261102",
+  "why": "PID GTFS downloaded Sun 1 Nov 2026 (feed 1-14 Nov). Service day Mon 2 Nov 2026 (the first live-map poll day), a normal school weekday (28 Oct was a holiday and 29-30 Oct autumn school holidays; regional lines run many school-day-only trips)."
+ },
+ "network_day_label_en": "Tuesday 15 Dec 2026",
+ "network_day_short": "Tue 15 Dec 2026",
+ "game_regional_label": "2 Dec 2026",
+ "_game_regional_why": "The read-only export of FORK-CZR-VZ-regions.sve saved 2 Dec 2026 19:49 (pak session; the same file the Prague bus sheet reads): the whole PID block 100100–100999, with the owner's rebuilt 382, 383 and 401."
 }

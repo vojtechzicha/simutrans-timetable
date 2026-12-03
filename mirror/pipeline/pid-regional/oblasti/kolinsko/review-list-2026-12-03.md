@@ -1,0 +1,35 @@
+# kolinsko: Simutrans lines changed for the 13 Dec timetable (old 2 Nov design vs new)
+
+- 435 / 435 (changed): every 60, need 3; Skramníky: 36 | Wolkerova: 59  →  every 60, need 3; Skramníky: 36 | Wolkerova: 2
+- 460 / 460 (changed): every 240, need 1; Červený Hrádek: 61 | Miškovice: 144  →  every 240, need 1; Červený Hrádek: 61 | Miškovice: 144
+- 460 / 460 Radim (changed): every 480, need 1; Červený Hrádek: 181 | Miškovice: 271  →  every 480, need 1; Červený Hrádek: 181 | Miškovice: 271
+- 487 / 487 (changed): every 120, need 3; nádraží: 32 | Terminál: 114  →  every 120, need 3; nádraží: 34 | Terminál: 112
+- 491 / 491 (changed): every 60, need 2; železniční stanice: 29 | Mukařov [PH]: 31  →  every 60, need 2; železniční stanice: 29 | Mukařov [PH]: 31
+- 534 / 534 (changed): every 120, need 2; nádraží: 5 | Labské Chrčice: 12  →  every 120, need 2; nádraží: 6 | Labské Chrčice: 12
+- 535 / 535 (changed): every 120, need 2; nádraží: 74 | Hlavečník: 68  →  every 120, need 2; nádraží: 74 | Hlavečník: 71
+- 537 / 537 (changed): every 80, need 1; nádraží: 54 | Jestřabí Lhota: 10  →  every 80, need 1; nádraží: 57 | Jestřabí Lhota: 10
+- 660 / 660 (changed): every 60, need 2; železniční stanice: 59 | náměstí: 1  →  every 60, need 2; železniční stanice: 59 | náměstí: 56
+- 660 / 660 Doubravčice (changed): every 480, need 1; náměstí: 379 | Doubravčice: untimed  →  every 480, need 1; náměstí: 379 | Doubravčice: untimed
+- 675 / 675 (changed): every 120, need 1; nádraží: 2 | železniční stanice: 73  →  every 120, need 1; nádraží: 2 | železniční stanice: 76
+- 675 / 675 Cerhenice (changed): every 480, need 1; nádraží: 422 | Náměstí Míru: 29  →  every 480, need 1; nádraží: 422 | Náměstí Míru: 31
+- 681 / 681 (changed): every 60, need 2; nádraží: 6 | náměstí: 59  →  every 60, need 2; nádraží: 6 | náměstí: 59
+- 681 / 681 Petrovice (changed): every 480, need 1; náměstí: 279 389 | Losiny: 305 415  →  every 480, need 1; náměstí: 279 389 | Losiny: 307 417
+- 698 / 698 (changed): every 120, need 1; železniční stanice: 4 | střed: 23 | železniční stanice: 64 | Velenka: 81  →  every 120, need 1; železniční stanice: 4 | střed: 23 | železniční stanice: 64 | Velenka: 81
+- 702 / 702 (changed): every 60, need 1; nádraží: 1 | Suchdol: 34  →  every 60, need 1; nádraží: 1 | Suchdol: 34
+- 706 / 706 (changed): every 60, need 4; náměstí: 2 | náměstí: 11  →  every 60, need 4; náměstí: 2 | náměstí: 11
+- 707 / 707 (changed): every 60, need 1; nádraží: 56  →  every 60, need 1; nádraží: 56
+- 821 / 821 (changed): every 120, need 2; nádraží: 61 | autobusové stanoviště: 78  →  every 120, need 2; nádraží: 61 | autobusové stanoviště: 78
+- 821 / 821 Kouřim (changed): every 120, need 1; nádraží: 1 | Kouřim: 74  →  every 120, need 1; nádraží: 1 | Kouřim: 74
+- 822 / 822 (changed): every 60, need 4; nádraží: 18 | železniční stanice: 29  →  every 60, need 4; nádraží: 23 | železniční stanice: 29
+- 824 / 824 (changed): every 60, need 2; nádraží: 31 | Ždánice: 30  →  every 60, need 2; nádraží: 31 | Ždánice: 30
+- 889 / 889 Chotutice (changed): every 480, need 1; železniční stanice: 191 | Kouřim: 218  →  every 480, need 1; železniční stanice: 194 | Kouřim: 221
+- 235001 / MHD Kolín 1 (changed): every 20, need 4; Za Jízdárnou: 2 | II: 16  →  every 20, need 4; Za Jízdárnou: 2 | Na Kopečku: 17
+- 235002 / MHD Kolín 2 (changed): every 20, need 3; Štítary: 15 | Šťáralka: 14  →  every 20, need 3; Štítary: 16 | Šťáralka: 14
+- 235003 / MHD Kolín 3 (changed): every 60, need 1; U Vodárny: 34 | zimní stadion: 4  →  every 60, need 1; U Vodárny: 34 | Zimní stadion: 4
+- 235003 / MHD Kolín 3 Atletický stadion (changed): every 60, need 1; U Vodárny: 4 | zimní stadion: 34  →  every 60, need 1; U Vodárny: 4 | Zimní stadion: 34
+- 235004 / MHD Kolín 4 (changed): every 60, need 2; Tesco: 46 | Retailpark Ovčáry: 29  →  every 60, need 2; V Kasárnách: 46 | Retailpark Ovčáry: 30
+- 235005 / MHD Kolín 5 (changed): every 480, need 1; Polepy: 283 363 463 | Silo: 36 322 402  →  every 480, need 1; Polepy: 283 363 453 | Vinice: 36 322 402
+- 235006 / MHD Kolín 6 (changed): every 480, need 1; Tesco: 256 | PZKO-TOYOTA: 289  →  every 480, need 1; V Kasárnách: 256 | PZKO-TOYOTA: 282 | PZKO CEVA: 339 | PZKO-TOYOTA: 344
+- 235007 / MHD Kolín 7 (changed): every 480, need 1; U Vodárny: 239 | PZKO-TOYOTA: 309  →  every 480, need 1; U Vodárny: 238 | PZKO-TOYOTA: 309
+- 235008 / MHD Kolín 8 (changed): every 60, need 1; Karlovo náměstí: 19  →  every 60, need 1; Karlovo náměstí: 19
+- 235009 / MHD Kolín 9 (changed): every 60, need 2; Štítary: 45 | Na Návsi: 19  →  every 80, need 1; Štítary: 60 | Spálenka: 21

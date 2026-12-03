@@ -1,0 +1,25 @@
+# kutnohorsko: Simutrans lines changed for the 13 Dec timetable (old 2 Nov design vs new)
+
+- 381 / 381 (changed): every 60, need 5; Háje: 59 | obchodní centrum: 47  →  every 60, need 5; Háje: 59 | obchodní centrum: 47
+- 381 / 381 Zásmuky (changed): every 60, need 3; Háje: 29 | náměstí: 20  →  every 60, need 3; Háje: 29 | náměstí: 20
+- 387 / 387 (changed): every 120, need 4; Háje: 9 69 | náměstí: 11 56  →  every 120, need 4; Háje: 9 69 | náměstí: 11 56
+- 402 / 402 (changed): every 120, need 3; Roztyly: 79 | autobusové stanoviště: 35  →  every 120, need 3; Roztyly: 79 | autobusové stanoviště: 35
+- 481 / 481 (changed): every 240, need 2; autobusové stanoviště: 68 193 | náměstí: 89 208  →  every 240, need 2; autobusové stanoviště: 68 193 | náměstí: 91 211
+- 533 / 533 (changed): every 120, need 2; autobusové stanoviště: 115 | železniční stanice: 99  →  every 120, need 2; autobusové stanoviště: 1 | železniční stanice: 99
+- 687 / 687 (changed): every 120, need 2; náměstí: 37 | Husovo náměstí: 0  →  every 120, need 2; náměstí: 37 | Husovo náměstí: 5
+- 710 / 710 (changed): every 60, need 3; autobusové stanoviště: 41 | železniční stanice: 17  →  every 60, need 3; autobusové stanoviště: 41 | železniční stanice: 17
+- 741 / 741 (changed): every 120, need 1; autobusové stanoviště: 119 | Chlum: 59  →  every 120, need 1; autobusové stanoviště: 119 | Chlum: 59
+- 746 / 746 (changed): every 240, need 2; náměstí: 7 135 | autobusové stanoviště: 64 154  →  every 240, need 2; náměstí: 9 137 | autobusové stanoviště: 64 154
+- 771 / 771 (changed): every 240, need 1; náměstí: 239 | Soběšín: 39 | autobusové stanoviště: 89 | Soběšín: 169  →  every 240, need 1; náměstí: 239 | Soběšín: 34 | autobusové stanoviště: 89 | Soběšín: 144
+- 773 / 773 (changed): every 120, need 1; náměstí: 9 | autobusové stanoviště: 69  →  every 120, need 1; náměstí: 4 | autobusové stanoviště: 64
+- 784 / 784 (changed): every 180, need 1; horní: 79 144 | autobusové stanoviště: 19 106  →  every 180, need 1; horní: 79 144 | autobusové stanoviště: 19 105
+- 785 / 785 (changed): every 120, need 2; nádraží: 24 | náměstí: 114  →  every 120, need 2; nádraží: 24 | náměstí: 114
+- 786 / 786 (changed): every 120, need 2; autobusové stanoviště: 74 | ObÚ: 23  →  every 120, need 1; autobusové stanoviště: 74 | ObÚ: 17
+- 787 / 787 (changed): every 180, need 1; náměstí: 149 | Sázavan: 36  →  every 180, need 1; náměstí: 149 | Sázavan: 29
+- 788 / 788 (changed): every 240, need 2; autobusové stanoviště: 14 129 | Třebětín: 76 191  →  every 120, need 1; autobusové stanoviště: 9 | Třebětín: 72
+- 801 / 801 (changed): every 120, need 4; hlavní nádraží: 4 19 34 64 79 | poliklinika: 28 58 73 88 118  →  every 120, need 4; hlavní nádraží: 4 19 34 64 79 | poliklinika: 0 30 60 75 90
+- 801 / 801 Starý Kolín (changed): every 60, need 2; poliklinika: 43 | železniční zastávka: 34  →  every 60, need 2; poliklinika: 45 | železniční zastávka: 34
+- 801 / 801 Vrchlice (changed): every 120, need 1; hlavní nádraží: 94 | V Cihelně: 10  →  every 120, need 1; hlavní nádraží: 94 | V Cihelně: 12
+- 802 / 802 (changed): every 60, need 1; poliklinika: 9 | Čechova: 35  →  every 60, need 1; poliklinika: 8 | Čechova: 33
+- 805 / 805 (changed): every 120, need 2; nádraží: 116 | Sázavan: 95  →  every 120, need 2; nádraží: 116 | Sázavan: 95
+- 845 / 845 (changed): every 120, need 2; Sázavan: 50 | Křelovice: 4  →  every 120, need 2; Sázavan: 50 | Křelovice: 4
