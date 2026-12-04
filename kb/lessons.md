@@ -625,3 +625,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   "half and half? based on the return trips?" The real bus alternates (13:06 / 15:01 to Vranov, 14:01 / 16:01 to Chocerady),
   so the Plzeň 4 form fits: one line every 120 with Ostředek twice. Before extending every trip over a thin branch, check
   whether the bus alternates.
+- **4 Dec:** 842 "departs in very uneven interval from Vlašim": its Čechtice short was built on the one odd trip (15:30)
+  because one bus could turn it, which put it 15 min behind the :15 Dolní Kralovice bus every 2 hours (gaps 15 / 105).
+  The regular shorts (:20 / :22 in even hours) interleave with the main line as in reality, for 1 bus more. When a line
+  has two Simutrans lines every 120 on one stretch, check the combined departures there are as even as the real ones.
