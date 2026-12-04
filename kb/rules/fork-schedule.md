@@ -82,6 +82,9 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
 
 - Short workings and branches are **separate Simutrans lines** (Also at can't change the route); their offsets interleave.
 - Exception: a line whose vehicles alternate between branches is one line with the shared terminus in the schedule twice (Plzeň 4).
+  This also covers a branch too thin for the branch rule (under 3 each way 13:00–19:00) when the one bus alternates: PID
+  483 (owner, 4 Dec 2026, "half and half?"): Vranovská Lhota in odd hours, Chocerady only in even hours, every 120 — not every
+  trip extended to the branch end. Closer to the real service, and the short hour gives the bus its slack.
 - Path variants (one direction, two paths, alternating) → one circuit line out on one path, back on the other (`lib.path_variants`).
 - **Depot runs are never modelled** (except rail depot ends the owner asked for, e.g. Praha/Brno odstavné nádraží 15 min).
 - Through-running is one line only if every vehicle runs through.

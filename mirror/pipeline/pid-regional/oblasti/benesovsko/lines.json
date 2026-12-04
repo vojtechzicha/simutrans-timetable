@@ -2264,32 +2264,48 @@
     "Chocerady",
     "Vranov, Vranovská Lhota"
    ],
-   "note": "Ostředek – Vodslivy – Chocerady – Komorní Hrádek – Vranov, Vranovská Lhota. One bus all day: Ostředek :01 every hour to Chocerady, every other one on to Vranovská Lhota (13:06, 15:01); back at Chocerady :48 every hour (from Vranovská Lhota at 13:32, 15:32). In the game every trip runs to Vranovská Lhota (the bus has the time: real 1- and 2-minute turns). Off: Chocerady 12:53, 14:28.",
+   "note": "Ostředek – Vodslivy – Chocerady – Komorní Hrádek – Vranov, Vranovská Lhota. One bus all day: Ostředek :01 every hour; in the afternoon it alternates, to Vranovská Lhota in odd hours (13:06, 15:01, back 13:32, 15:32) and to Chocerady only in even hours (back at :48). The game alternates all day (Vranovská Lhota 17:01 has no real trip).",
    "sim": [
     {
      "name": "483",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Ostředek",
        "to": "Vranov, Vranovská Lhota",
        "at": [
-        1
-       ],
-       "core_to": "Chocerady",
-       "lay": 2
+        "15:01"
+       ]
       },
       {
        "fr": "Vranov, Vranovská Lhota",
        "to": "Ostředek",
-       "knot": "Chocerady",
-       "knot_at": [
-        48
+       "at": [
+        "15:32"
+       ]
+      },
+      {
+       "fr": "Ostředek",
+       "to": "Chocerady",
+       "at": [
+        "16:01"
        ],
-       "lay": 1
+       "notvia": [
+        "Vranov, Vranovská Lhota"
+       ]
+      },
+      {
+       "fr": "Chocerady",
+       "to": "Ostředek",
+       "at": [
+        "16:48"
+       ],
+       "notvia": [
+        "Vranov, Vranovská Lhota"
+       ]
       }
      ],
-     "why": "Ostředek :01 → Vranov, Vranovská Lhota (30 min, read at Chocerady), Vranovská Lhota :32 → Ostředek (27 min) timed so the bus passes Chocerady at :48. One bus."
+     "why": "One circuit every 120, Ostředek in it twice (the bus alternates, as the real one does in the afternoon): Ostředek 15:01 → Vranovská Lhota, 15:32 → Ostředek, 16:01 → Chocerady, 16:48 → Ostředek. It stands 36 min at Chocerady every other hour. One bus."
     }
    ],
    "stands": {

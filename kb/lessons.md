@@ -621,3 +621,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   same at both ends (65 / 70 min, sheet 5 / 10). A "0-minute turn as in the timetable" from matching arrivals to departures
   is not evidence: read the turns of the real buses (BUS column in the reading) before setting `lay` or a bus count. A
   timed stop on the way needs a wide Leave up to (30 at every 60), or a slightly late bus waits a whole interval.
+- **4 Dec:** 483 ran every trip on to Vranovská Lhota because its branch had only 2 trips each way in the afternoon. The owner:
+  "half and half? based on the return trips?" The real bus alternates (13:06 / 15:01 to Vranov, 14:01 / 16:01 to Chocerady),
+  so the Plzeň 4 form fits: one line every 120 with Ostředek twice. Before extending every trip over a thin branch, check
+  whether the bus alternates.
