@@ -19,7 +19,7 @@
        "at": [
         0
        ],
-       "lay": 0
+       "lay": 60
       },
       {
        "fr": "Vlašim, Terminál",
@@ -29,7 +29,7 @@
        ]
       }
      ],
-     "why": "Praha, Roztyly :00 → Vlašim, Terminál, Vlašim :50 → Roztyly, 70 min each way via Benešov, Terminál (Prague 40 min). At Roztyly the arriving bus leaves on the same minute (0-minute turn as in the timetable, 13 of 15)."
+     "why": "Praha, Roztyly :00 → Vlašim, Terminál, Vlašim :50 → Roztyly, 70 min each way via Benešov, Terminál (Prague 40 min). The real buses stand an hour at Roztyly (2 Nov: 13 of 15 turns 60 min), not 0, so each bus waits there for the next hour."
     },
     {
      "name": "426 Benešov",
@@ -164,7 +164,8 @@
        "to": "Pelhřimov, autobusové nádraží",
        "at": [
         30
-       ]
+       ],
+       "lay": 65
       },
       {
        "fr": "Pelhřimov, autobusové nádraží",
@@ -172,10 +173,11 @@
        "at": [
         35
        ],
-       "core_to": "Loket, u dálnice"
+       "core_to": "Loket, u dálnice",
+       "lay": 70
       }
      ],
-     "why": "Roztyly :30 → Pelhřimov, autobusové nádraží (115 min), Pelhřimov :35 → Roztyly (110 min), one path via the D1 and Loket, u dálnice. Waits 5 min at Roztyly, 10 at Pelhřimov."
+     "why": "Roztyly :30 → Pelhřimov, autobusové nádraží (115 min), Pelhřimov :35 → Roztyly (110 min), one path via the D1 and Loket, u dálnice. The real buses stand 65 min at Roztyly and 70 at Pelhřimov (2 Nov, 7 of 10 and 10 of 11 turns), so each bus waits there for the next hour."
     }
    ],
    "timed_stops": [
@@ -2866,14 +2868,15 @@
     "lines": [
      "Praha, Roztyly → Pelhřimov: new timing point at Loket, u dálnice, bay A3: Every 60, Offset 30 (:30)",
      "Pelhřimov → Praha, Roztyly: new timing point at Loket, u dálnice, bay A4: Every 60, Offset 30 (:30)",
-     "Loket is a turning loop with one PID stand: one row of bays A1–A4. Nothing else changes (Křelovice is not a hub)."
+     "Loket is a turning loop with one PID stand: one row of bays A1–A4. Nothing else changes (Křelovice is not a hub).",
+     "Buses 4 → 6: add 18155 and 18156 (Iveco Crossway LE LINE 14,5M, the same as the four on the line). The sheet had the buses turn in 5 min at Roztyly and 10 at Pelhřimov; the real ones stand an hour at each end, so 4 buses run late all day. No typed value changes"
     ]
    },
    {
     "card": "406",
     "label": "406",
     "lines": [
-     "Vlašim, Terminál → Praha, Roztyly: the Ostředek entry (#37 in the save) has Offset 0; type 60. With 0 it shares the Pacov leg's hours, so the bus from Vlašim waits an hour at Ostředek and meets the Pacov bus (the two 06:00 departures on the board). Checked against the save of 3 Dec 22:32; every other 406 entry matches the sheet.",
+     "Vlašim, Terminál → Praha, Roztyly: the Ostředek entry (#37 in the save) has Offset 0; type 60. With 0 it shares the Pacov leg's hours, so the bus from Vlašim waits an hour at Ostředek and meets the Pacov bus (the two 06:00 departures on the board). Still 0 in the save of 4 Dec 08:24; the 6 buses are in, and every other 406 entry matches the sheet.",
      "Buses 4 → 6: add 7728 (Setra S 415 LE business) and 7919 (Setra S 515 LE). The sheet had the buses turn at Roztyly in 0 minutes; real ones (and the game's) stand about 2 hours there between the branches, so 4 buses could not cover the line",
      "Stands back to your own marks: Ostředek A3 towards Vlašim / Pacov and B1 towards Praha; Divišov A2 and B2",
      "No typed value changes"
@@ -2885,6 +2888,15 @@
     "lines": [
      "Benešov, Terminál (a hub) is shown with PID's stands: 337 leaves from 2; arrives at Benešov, Terminál, stand 15a",
      "No typed value changes"
+    ]
+   },
+   {
+    "card": "426",
+    "label": "426",
+    "lines": [
+     "Benešov, Terminál towards Vlašim (#5 in the save, Offset 40): Leave up to 7 → 30. With 7 a bus more than 7 min late misses the slot and stands 53+ min for the next hour (the 44 min you saw at 08:56)",
+     "Buses 3 → 4: add 7897 (Setra S 415 LE business). The sheet had the buses turn at Roztyly in 0 min; the real ones stand an hour there, so any late arrival at Roztyly went straight onto the next trip. No typed value changes",
+     "Optional, same reason: Leave up to 7 → 30 at Vlašim, Terminál (426 #28, 426B #24)"
     ]
    }
   ]

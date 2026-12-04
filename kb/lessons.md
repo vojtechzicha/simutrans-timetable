@@ -616,3 +616,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **4 Dec:** "PID has some direct buses (at Dobříš and Příbram) - can you find them?" → PID's `block_id` (408 line pairs). "model
   all based on all modeling rules you know of" → by the rules only two-way through running makes a through line (6 pairs, 4
   changed); the owner's own examples (Příbram, Dobříš) are one-way and stay notes, with the bus cost of the alternative.
+- **4 Dec:** 426 stood 44 min at Benešov (a timed stop): the bus left Roztyly 6 late because the sheet had a 0-minute turn
+  there, and the typed Leave up to 7 turned that into an hour's wait. The real buses (2 Nov) stand an hour at Roztyly; 401 the
+  same at both ends (65 / 70 min, sheet 5 / 10). A "0-minute turn as in the timetable" from matching arrivals to departures
+  is not evidence: read the turns of the real buses (BUS column in the reading) before setting `lay` or a bus count. A
+  timed stop on the way needs a wide Leave up to (30 at every 60), or a slightly late bus waits a whole interval.
