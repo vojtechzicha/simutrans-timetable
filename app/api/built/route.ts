@@ -8,9 +8,12 @@ import { Conflict, readRegister, storeWritable, writeRegister } from '@/lib/regi
 
 export async function GET(request: NextRequest) {
   const owner = isOwner(request.cookies.get(OWNER_COOKIE)?.value);
+  // ?slug=: the sheet's text hash in this deployment, so a page opened before the sheet changed can tell it is out of date.
+  const slug = request.nextUrl.searchParams.get('slug');
+  const textHash = slug ? getSheet(slug)?.textHash ?? null : undefined;
   try {
     const { register, live } = await readRegister();
-    return Response.json({ owner, writable: owner && storeWritable(), live, register }, { headers: { 'Cache-Control': 'no-store' } });
+    return Response.json({ owner, writable: owner && storeWritable(), live, register, textHash }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (e) {
     return Response.json({ owner, writable: false, live: false, error: String(e) }, { status: 502 });
   }
@@ -45,15 +48,21 @@ export async function POST(request: NextRequest) {
   if (!storeWritable()) return Response.json({ error: "Saving isn't set up yet." }, { status: 503 });
 
   let edit: BuiltEdit;
+  let seen: unknown;
   try {
     const b = await request.json();
     if (typeof b?.slug !== 'string' || !isIds(b.built) || !isIds(b.confirm)) throw new Error();
     edit = { slug: b.slug, built: b.built, confirm: b.confirm, whole: b.whole === true, reference: b.reference === true };
+    seen = b.textHash;
   } catch {
     return Response.json({ error: 'Malformed request.' }, { status: 400 });
   }
   const sheet = getSheet(edit.slug);
   if (!sheet) return Response.json({ error: `No sheet ${edit.slug}.` }, { status: 404 });
+  // Marks take the sheet's current text: refuse a page that shows older text, or the owner would confirm what they never saw.
+  if (typeof seen === 'string' && seen !== (sheet.textHash ?? '')) {
+    return Response.json({ error: 'This sheet changed after you opened the page. Reload it and check again.', stale: true }, { status: 409 });
+  }
   const labels = new Map((sheet.lines ?? []).map((l) => [l.id, l.label]));
 
   // Read, apply to this sheet only, write against the sha we read; another save in between means read again.

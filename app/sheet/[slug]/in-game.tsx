@@ -31,19 +31,22 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
   const [reference, setReference] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  /** the site has a newer version of this sheet than the one this page was loaded with */
+  const [stale, setStale] = useState(false);
 
   useEffect(() => {
     let gone = false;
-    fetch('/api/built', { cache: 'no-store' })
+    fetch(`/api/built?slug=${encodeURIComponent(slug)}`, { cache: 'no-store' })
       .then((r) => r.json())
-      .then((j: Live & { register?: Register; live?: boolean }) => {
+      .then((j: Live & { register?: Register; live?: boolean; textHash?: string | null }) => {
         if (gone) return;
         setLive({ owner: !!j.owner, writable: !!j.writable });
+        if (j.textHash && j.textHash !== textHash) setStale(true);
         if (j.live && j.register) setEntry(j.register.sheets[slug]);
       })
       .catch(() => {});
     return () => { gone = true; };
-  }, [slug]);
+  }, [slug, textHash]);
 
   const game = useMemo(() => sheetGame({ lines, textHash, outsideHash }, entry), [lines, textHash, outsideHash, entry]);
   const href = (id: string) => `/sheets/${slug}.html#${id}`;
@@ -65,9 +68,10 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
       const r = await fetch('/api/built', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug, built, confirm, ...opts }),
+        body: JSON.stringify({ slug, built, confirm, textHash, ...opts }),
       });
       const j = await r.json();
+      if (j.stale) setStale(true);
       if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
       setEntry((j.register as Register).sheets[slug]);
       setEditing(false);
@@ -92,11 +96,18 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
     });
 
   const owner = live.owner;
-  const canEdit = owner && live.writable;
+  const canEdit = owner && live.writable && !stale;
 
   return (
     <section className={styles.game} aria-labelledby="in-game">
       <h2 id="in-game">In the game</h2>
+
+      {stale && (
+        <div className={styles.alert}>
+          <p>This sheet changed after you opened the page, so the marks below may be wrong. Reload to see the new version.</p>
+          <button className={styles.mini} onClick={() => location.reload()}>Reload</button>
+        </div>
+      )}
 
       {/* ——— summary ——— */}
       {game.kind === 'unrecorded' && (
@@ -253,7 +264,7 @@ export default function InGame({ slug, lines, textHash, outsideHash, initial, fr
           </button>
         </div>
       )}
-      {owner && !live.writable && <p className={styles.small}>Saving isn&apos;t set up yet.</p>}
+      {owner && !live.writable && !stale && <p className={styles.small}>Saving isn&apos;t set up yet.</p>}
       {!owner && (
         <p className={styles.small}>
           <Link href={`/owner?next=/sheet/${slug}`}>Sign in</Link> to edit

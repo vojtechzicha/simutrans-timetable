@@ -629,3 +629,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   because one bus could turn it, which put it 15 min behind the :15 Dolní Kralovice bus every 2 hours (gaps 15 / 105).
   The regular shorts (:20 / :22 in even hours) interleave with the main line as in reality, for 1 bus more. When a line
   has two Simutrans lines every 120 on one stretch, check the combined departures there are as even as the real ones.
+- **4 Dec:** 846 stayed amber however often the owner pressed Entered: their page was opened before the 846 stand change was
+  published (old card hash), while the server stamps every mark with the current card's hash, so the two never met. The
+  in-game panel now compares the sheet's text hash with the live site's, asks for a reload when they differ, and the server
+  refuses a save from a page with older text (it would record a change the owner never saw as entered). If a line won't turn
+  green, reload first.
