@@ -1258,13 +1258,13 @@
    ],
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
-    "Ostředek": {
-     "Sázava, autobusové stanoviště": "B3",
-     "Benešov, Terminál": "A2"
-    },
     "Benešov, Terminál": {
      "Sázava, autobusové stanoviště": "8",
      "arrive": "arrives at Benešov, Terminál, stand 15a"
+    },
+    "Ostředek": {
+     "Sázava, autobusové stanoviště": "A2",
+     "Benešov, Terminál": "B3"
     }
    }
   },
@@ -3063,7 +3063,7 @@
    "note": "Your marks, tried in the game: PID's two stands hold up to 3 buses at once, so a row of bays per direction.",
    "rows": [
     {
-     "direction": "southbound, from Vodslivy and the D1",
+     "direction": "A side",
      "stands": [
       {
        "stand": "A1",
@@ -3074,7 +3074,7 @@
       {
        "stand": "A2",
        "lines": [
-        "798 → Benešov :00"
+        "798 → Sázava :00"
        ]
       },
       {
@@ -3086,7 +3086,7 @@
      ]
     },
     {
-     "direction": "northbound, from Mžižovice, Čakov and Třemošnice",
+     "direction": "B side (also Chocerady, the same way as Divišov)",
      "stands": [
       {
        "stand": "B1",
@@ -3104,7 +3104,7 @@
       {
        "stand": "B3",
        "lines": [
-        "798 → Sázava :00"
+        "798 → Benešov :00"
        ]
       },
       {
