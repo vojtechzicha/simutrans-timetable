@@ -634,3 +634,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   in-game panel now compares the sheet's text hash with the live site's, asks for a reload when they differ, and the server
   refuses a save from a page with older text (it would record a change the owner never saw as entered). If a line won't turn
   green, reload first.
+- **6 Dec:** "The 453 timetable calls for COMETT Plus vehicle, but I can't find it … Prefer creating a new one over reusing a
+  wrong one." The PID regional type rules match by substring, first hit wins, so "Crossway LE LINE 12M ELEC" fell into the
+  diesel "Crossway LE LINE 12M" object; and that object's text never named COMETT PLUS. The pak session drew
+  `VZ-PID-Crossway_LE_Line_12M_ELEC-pidsedocervena` (battery) and added COMETT PLUS to the diesel object's text. A variant of
+  a type (ELEC, Hybrid, NP, CNG) needs its own rule ahead of the base type, and a wrong drive or variant is a missing object:
+  request it, don't reuse the near one (`rules/pak-objects.md`).

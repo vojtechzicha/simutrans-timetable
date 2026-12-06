@@ -38,5 +38,9 @@ city and show me clearly which."
 - Each pipeline keeps its open requests in `pak_request.md` (type × livery × car numbers); `pak_objects.json` files are read from
   the pak build so "requested" marks clear by themselves.
 - Impossible sets (missing objects, couplings that don't work) are the pak's job to fix: ask, don't work around.
+- A different drive or variant of a type (ELEC battery, Hybrid, NP/CNG) is a different object. Owner, 6 Dec 2026: "Prefer
+  creating a new one over reusing a wrong one." Type rules that match by substring need the variant's rule ahead of the base
+  type (pid-regional `pak.rules`: `Crossway LE LINE 12M ELEC` before `Crossway LE LINE 12M`). If the owner can't find an
+  object in the game, check that its en/cz text names the operator.
 - Renames of objects that the save uses go through the save-migration flow on the pak side; renames of save objects (stops, lines)
   go through the engine's rename service (see [../related-projects.md](../related-projects.md)).
