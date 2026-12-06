@@ -2715,7 +2715,7 @@
     "Benešov, Terminál",
     "Benešov, Konopiště, informační centrum"
    ],
-   "note": "MHD Benešov 4 (pink) runs what lines 6 and 5 ran: Terminál – Konopiště, informační centrum every 2 hours all day (Terminál :21 even hours, Konopiště :33), and the Křižíkova trips (Terminál 13:21, Křižíkova 13:33 and 14:33; stops on 408, 553, 564 and 759), listed. The only service of Konopiště, informační centrum. Every trip is run by the bus of MHD Benešov 2's Terminál short trips in its wait at Terminál (in at :19, out as 4 at :21; back at :38, out as 2 at :40), so the two are one Simutrans line, on this card: 1 bus instead of 2.",
+   "note": "MHD Benešov 4 (pink) runs what lines 5 and 6 ran: Terminál – Konopiště, informační centrum every 2 hours all day (Terminál :21 in even hours, Konopiště :33), and the Křižíkova trips (Terminál 13:21, Křižíkova 13:33 and 14:33; their stops are on 408, 553, 564 and 759), listed. The only service of Konopiště, informační centrum. The Konopiště trips are through buses with MHD Benešov 2 (MŠ Úsměv – Terminál – Konopiště and back; you stay on at Terminál), and the same bus runs 2's Terminál short trips, so they are one Simutrans line on this card: 1 bus instead of 2.",
    "sim": [
     {
      "name": "MHD Benešov 2 + 4",
@@ -2732,7 +2732,8 @@
        ],
        "notvia": [
         "Benešov, Mariánovice"
-       ]
+       ],
+       "through": true
       },
       {
        "fr": "Benešov, Terminál",
@@ -2746,7 +2747,8 @@
        "to": "Benešov, Terminál",
        "at": [
         "16:33"
-       ]
+       ],
+       "through": true
       },
       {
        "fr": "Benešov, Terminál",
@@ -2840,7 +2842,7 @@
        ]
       }
      ],
-     "why": "One bus runs the MHD Benešov 2 Terminál short trips all day and every MHD Benešov 4 trip in its wait at Terminál: MŠ Úsměv :10 → Terminál :19, out as 4 at :21 (even hours) → Konopiště, informační centrum (6 min), back :33 → Terminál :38, out as 2 at :40 → MŠ Úsměv; then MŠ Úsměv :50 → Terminál, :00 → MŠ Úsměv, :10 → Terminál, :40 → MŠ Úsměv (the odd hour, with a 21-min wait at Terminál instead of the Konopiště round), :50 → Terminál, :00 → MŠ Úsměv. 9 min each way between MŠ Úsměv and Terminál; 1-minute turns at MŠ Úsměv and 2-minute turns at Terminál as in the timetable. Every 120."
+     "why": "One bus. In even hours it is a through bus: MŠ Úsměv :10 → Konopiště, informační centrum (MHD Benešov 2 to Terminál, on as 4), back :33 → MŠ Úsměv (4 to Terminál, on as 2). Then MHD Benešov 2's Terminál short trips: MŠ Úsměv :50 → Terminál, :00 → MŠ Úsměv, :10 → Terminál, :40 → MŠ Úsměv, :50 → Terminál, :00 → MŠ Úsměv. 9 min each way between MŠ Úsměv and Terminál; 1-minute turns at MŠ Úsměv as in the timetable. Every 120."
     }
    ],
    "anchor": "16:00",

@@ -99,18 +99,31 @@ def slot_clock(P, r):
     if P >= 240: return ' · '.join(hm(t) for t in ts)
     return ' · '.join(hm(t) for t in ts if 720 <= t < 1200) + ' …'
 
+def through_legs(L, s):
+    """indexes of legs marked "through" in lines.json: the real bus goes on as the next leg's line at the leg's end without a
+    timetable there, so the card shows the two legs as one entry (owner, 6 Dec 2026, MHD Benešov 2 + 4: "Do not put Terminál
+    if it is a through bus, only in the stop list mark which part is 2 and which is 4")"""
+    sp = next((x for x in CF['lines'].get(L, {}).get('sim', []) if x.get('name') == s['name']), None)
+    if not sp or len(sp['legs']) != len(s['legs']): return set()
+    lg = s['legs']
+    return {i for i, x in enumerate(sp['legs']) if x.get('through') and i + 1 < len(lg) and lg[i]['to'] == lg[i + 1]['fr']
+            and not lg[i]['untimed'] and not lg[i + 1]['untimed']}
+
 def leg_rows(s, timed=(), stands=None, L_=None):
     stands = stands or {}
     def stand_of(stop, to):
         d = stands.get(stop) or {}
         return d.get(to) or d.get('*')
-    P = s['every']; rows = []
-    for g in s['legs']:
-        stop = f"{E(g['fr'])} <span class=\"arr\">→ {E(g['to'])}</span>"
+    P = s['every']; rows = []; thr = through_legs(L_, s)
+    for i, g in enumerate(s['legs']):
+        if i - 1 in thr: continue          # the second half of a through bus: shown in the row before
+        h = s['legs'][i + 1] if i in thr else None
+        end = h['to'] if h else g['to']
+        stop = f"{E(g['fr'])} <span class=\"arr\">→ {E(end)}</span>"
         # which stand the line uses at a transfer stop (lines.json stands; owner, 3 Dec 2026: "mark each line which takes which
         # stand ... so I don't accidently put more than one line to one")
-        if stands.get(g['to'], {}).get('arrive'): stop += f'<br><small>{E(stands[g["to"]]["arrive"])}</small>'
-        stc = (f'<td class="n"><b>{E(stand_of(g["fr"], g["to"]) or "")}</b></td>' if stands else '')
+        if stands.get(end, {}).get('arrive'): stop += f'<br><small>{E(stands[end]["arrive"])}</small>'
+        stc = (f'<td class="n"><b>{E(stand_of(g["fr"], end) or stand_of(g["fr"], g["to"]) or "")}</b></td>' if stands else '')
         if g['untimed']:
             rows.append(f'<tr><td>{stop}</td>{stc}<td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable (empty return; leaves on arrival), {g["rt"]} min</td></tr>')
             continue
@@ -126,6 +139,10 @@ def leg_rows(s, timed=(), stands=None, L_=None):
         also = ' '.join(f'<span class="sv">{v}</span><small class="real">{slot_clock(P_, r)}</small>' for v, r in zip(sets[1:], reals[1:])) or '–'
         st = g['stat']; win = g['window']
         fit = f"{st['exact']} of {st['n']} real departures on the minute, {st['w3']} within 3 min; {g['rt']} min to {E(g['to'].split(', ')[-1])}"
+        if h:   # a through bus: no departure time at the stop where it changes line number (owner, 6 Dec 2026, MHD Benešov 2 + 4)
+            tot = (h['real'][0] - g['real'][0]) % P + h['rt']
+            fit = (f"{st['exact']} of {st['n']} real departures on the minute, {st['w3']} within 3 min; {tot} min to {E(end.split(', ')[-1])}; "
+                   f"through bus: {E(LAB(g['lines'][0]))} to {E(g['to'].split(', ')[-1])}, on as {E(LAB(h['lines'][0]))}")
         if g.get('knot'): fit += f"; timed at the terminal so the bus passes {E(g['knot']['stop'])} at {', '.join(slot_clock(P, r) for r in g['knot']['at'])} ({g['knot']['rt']} min on)"
         if g.get('joint'): fit += f"; set {g['joint']['moved']} min off its best fit ({slot_clock(P, g['joint']['fit'])}) so the buses turn in the shortest round"
         chk = f'<small>window slot without a real departure: {", ".join(hm(t) for t in win["empty"])}</small>' if win['empty'] else ''
@@ -244,16 +261,27 @@ def card(L):
         body += (f'<div class="sched"><h4>Simutrans line {E(s["name"])} · every {P} min · {s["need"]} bus{"es" if s["need"] != 1 else ""}</h4>'
                  + (f'<p class="lnote">{E(s["why"])}</p>' if s.get('why') else '')
                  + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th>{'<th class="n">Stand</th>' if CF['lines'].get(L, {}).get('stands') else ''}<th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{leg_rows(s, CF['lines'].get(L, {}).get('timed_stops', ()), CF['lines'].get(L, {}).get('stands'), L)}</tbody></table></div>')
-        dets = []
-        for g in s['legs']:
+        dets = []; thr = through_legs(L, s)
+        for i, g in enumerate(s['legs']):
             if g['untimed']: continue
+            if g['window']['empty'] or any(t['dev'] > 3 and s['window'][0] <= t['d'] < s['window'][1] for t in g.get('trips', [])):
+                checks.append((L, s['name'], g, s))
+            if i - 1 in thr: continue
             kt = knot_text(g, P)
+            if i in thr:   # a through bus: one stop list, each part marked with its line
+                h = s['legs'][i + 1]; kh = knot_text(h, P)
+                hs = h['stops'][1:] if h['stops'] and h['stops'][0] == g['stops'][-1] else h['stops']
+                stops = (f'<b>{E(LAB(g["lines"][0]))}:</b> {" – ".join(E(z) for z in g["stops"])} · '
+                         f'<b>{E(LAB(h["lines"][0]))}:</b> {" – ".join(E(z) for z in hs)}')
+                dets.append(f'<p><b>{E(g["fr"].split(", ")[-1])} →</b> real departures, whole day (at the terminal; bold = on the minute, orange = off the pattern, min off in superscript): {day_line(g)}</p>'
+                            + (f'<p class="win">Passes: {"; ".join(x for x in (kt, kh) if x)}</p>' if kt or kh else '') + f'<p class="win">Stops: {stops}</p>')
+                continue
             dets.append(f'<p><b>{E(g["fr"].split(", ")[-1])} →</b> real departures, whole day (at the terminal; bold = on the minute, orange = off the pattern, min off in superscript'
                         + (f'; [brackets] = a trip that starts beyond the terminal, at its time at {E(g["knot"]["stop"])}' if g.get('knot') else '') + f'): {day_line(g)}</p>'
                         + (f'<p class="win">Passes: {kt}</p>' if kt else '') + f'<p class="win">Stops: {" – ".join(E(z) for z in g["stops"])}</p>')
-            if g['window']['empty'] or any(t['dev'] > 3 and s['window'][0] <= t['d'] < s['window'][1] for t in g.get('trips', [])):
-                checks.append((L, s['name'], g, s))
-        waits = '; '.join(f"{E(k.split(', ')[-1] if isinstance(k, str) else k)} {', '.join(str(w) for w in v)} min" for k, v in s['waits'].items())
+        # a through bus does not wait at the stop where it changes line number as at a terminal
+        nowait = {f"{s['legs'][i + 1]['fr']} ({i + 2})" for i in thr}
+        waits = '; '.join(f"{E(k.split(', ')[-1] if isinstance(k, str) else k)} {', '.join(str(w) for w in v)} min" for k, v in s['waits'].items() if k not in nowait)
         body += f'<p class="need">Window {hm(s["window"][0])}–{hm(s["window"][1])}. Buses: {s["need"]}, following each bus round the slots with the real running times (waits at the terminals: {waits}).</p>'
         body += f'<details><summary>Whole day and stops</summary>{"".join(dets)}</details></div>'
         vs = ''.join(vcell(v, 'seen') for v in r.get('seen', [])) + ''.join(vcell(v, 'designed') for v in r.get('designed', []))
