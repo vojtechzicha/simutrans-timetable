@@ -2518,7 +2518,7 @@
     "Benešov, Nemocnice Rudolfa a Stefanie",
     "Benešov, Albert"
    ],
-   "note": "MHD Benešov 1 (orange): U Náhonu – Terminál – Nemocnice – Čerčanská – Albert. Hourly: U Náhonu :30, Albert :06, 1-minute turn at U Náhonu. In the afternoon the Albert end loops: out via Neumannova, K Tužince, Čerčanská, Nezvalova and Tylova, back direct via Tyršova (the morning trips run both ways round). Short trips Terminál – Albert (direct, not round Čerčanská): Terminál 15:20, 16:20, 17:20 and Albert :26 (13:26–18:26, not 14:26), as MHD Benešov 1 Terminál; their buses come from and go on as MHD Benešov 2 at Terminál (0–1 minute). Off: Terminál 15:00, 16:00; Albert 15:46.",
+   "note": "MHD Benešov 1 (orange): U Náhonu – Terminál – Nemocnice – Čerčanská – Albert. Hourly: U Náhonu :30, Albert :06, 1-minute turn at U Náhonu. In the afternoon the Albert end loops: out via Neumannova, K Tužince, Čerčanská, Nezvalova and Tylova, back direct via Tyršova (the morning trips run both ways round). Short trips Terminál – Albert (direct, not round Čerčanská): Terminál :20 and Albert :26 (13:26–18:26, not 14:26). Their buses come from and go on as MHD Benešov 3 at Terminál, so they are on MHD Benešov 3's card, one Simutrans line with 3. Off: Terminál 15:00, 16:00; Albert 15:46.",
    "sim": [
     {
      "name": "MHD Benešov 1",
@@ -2541,33 +2541,6 @@
       }
      ],
      "why": "Benešov, U Náhonu :30 → Albert (29 min, via Terminál, Nemocnice, Čerčanská, Nezvalova, Tylova and Kaufland), Albert :06 → U Náhonu (23 min, via Lidl and Tyršova); 1-minute turn at U Náhonu as in the timetable. One bus."
-    },
-    {
-     "name": "MHD Benešov 1 Terminál",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Benešov, Terminál",
-       "to": "Benešov, Albert",
-       "at": [
-        20
-       ],
-       "notvia": [
-        "Benešov, U Náhonu"
-       ]
-      },
-      {
-       "fr": "Benešov, Albert",
-       "to": "Benešov, Terminál",
-       "at": [
-        26
-       ],
-       "notvia": [
-        "Benešov, U Náhonu"
-       ]
-      }
-     ],
-     "why": "Benešov, Terminál :20 → Albert (13 min, via Dukelská, Pražská, Nemocnice, Lidl and Kaufland), Albert :26 → Terminál (13 min). The Albert trips arrive at Terminál :39 and the bus goes on as MHD Benešov 3 at :40 (13:39 and 15:39–18:39); only two buses come back from 3 into 1 (15:20, 16:20), so the lines stay apart."
     }
    ],
    "timed_stops": [
@@ -2576,8 +2549,7 @@
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Benešov, Terminál": {
-     "Benešov, Albert": "3b",
-     "arrive": "arrives at Benešov, Terminál, stand 4a"
+     "Benešov, Albert": "3b"
     }
    }
   },
@@ -2629,10 +2601,10 @@
     "Benešov, Vidlákova Lhota"
    ],
    "anchor": "15:00",
-   "note": "MHD Benešov 3 (blue): Terminál – Purkyňova – Pomněnice – Žabovřesky – Zbožnice – Buková Lhota – Vidlákova Lhota. Hourly: Terminál :40, Vidlákova Lhota :01 until 16:01 (the bus leaves on arrival), :06 from 17:06. Model hour set by hand to 15:00, where the :01 pattern runs; 17:06–22:06 are 5 min off. Its :40 departures from Terminál are the MHD Benešov 1 buses from Albert going on (13:40 and 15:40–18:40); only one way, so 3 is its own line.",
+   "note": "MHD Benešov 3 (blue): Terminál – Purkyňova – Pomněnice – Žabovřesky – Zbožnice – Buková Lhota – Vidlákova Lhota. Hourly: Terminál :40, Vidlákova Lhota :01 until 16:01 (the bus leaves on arrival), :06 from 17:06. Model hour set by hand to 15:00, where the :01 pattern runs; 17:06–22:06 are 5 min off. The buses run through at Terminál with MHD Benešov 1's Terminál – Albert short trips (Albert :26 → on as 3 at :40; Vidlákova Lhota :01 → on as 1 at :20), so the two are one Simutrans line on this card: 2 buses instead of 3.",
    "sim": [
     {
-     "name": "MHD Benešov 3",
+     "name": "MHD Benešov 3 + 1 Terminál",
      "every": 60,
      "legs": [
       {
@@ -2649,15 +2621,42 @@
         1
        ],
        "lay": 0
+      },
+      {
+       "fr": "Benešov, Terminál",
+       "to": "Benešov, Albert",
+       "at": [
+        20
+       ],
+       "notvia": [
+        "Benešov, U Náhonu"
+       ],
+       "lines": [
+        "205001"
+       ]
+      },
+      {
+       "fr": "Benešov, Albert",
+       "to": "Benešov, Terminál",
+       "at": [
+        26
+       ],
+       "notvia": [
+        "Benešov, U Náhonu"
+       ],
+       "lines": [
+        "205001"
+       ]
       }
      ],
-     "why": "Benešov, Terminál :40 → Vidlákova Lhota (21 min, via Pomněnice, Žabovřesky, Zbožnice and Buková Lhota), Vidlákova Lhota :01 → Terminál (18 min direct); 0-minute turn at Vidlákova Lhota as in the timetable. One bus."
+     "why": "Two buses, every 60, as the real buses run: Terminál :40 → Vidlákova Lhota (21 min, as 3, via Pomněnice, Žabovřesky, Zbožnice and Buková Lhota), Vidlákova Lhota :01 → Terminál (18 min direct, 0-minute turn as in the timetable), on as 1 at :20 → Albert (13 min, via Dukelská, Pražská, Nemocnice, Lidl and Kaufland), Albert :26 → Terminál (13 min), on as 3 at :40. Each bus goes round once in 2 hours, with its long wait at Albert."
     }
    ],
    "stands": {
     "Benešov, Terminál": {
      "Benešov, Vidlákova Lhota": "3b",
-     "arrive": "arrives at Benešov, Terminál, stand 4b"
+     "arrive": "arrives at Benešov, Terminál: from Vidlákova Lhota at stand 4b, from Albert at stand 4a",
+     "Benešov, Albert": "3b"
     }
    }
   },
@@ -2863,7 +2862,7 @@
  "terminus_alias_why": "",
  "coverage_exceptions": {},
  "owner_checks": [],
- "notes": "Okres Benešov with its Prague lines (332, 337, 339 from Budějovická; 382, 383 from Háje; 406, 426, 401, 408 from Roztyly) and the lines from the Jihočeský kraj and Vysočina that reach it (401, 408, 453, 455, 456, 457, 459, 846, 865, 866, 867). Every terminus is a loop: each typed value is the real minute − 1. Outstation lines (339, 382, 755: the buses sleep at the far end) are timed both ways at the inbound rate; their extra departures towards the far end are listed, as the owner set on 25 Oct 2026. Where the real timetable sends the arriving bus straight back (426 and 406 at Roztyly, 453 at Tábor and Mladá Vožice, 840, 841, MHD Benešov 3, 848 Zdiměřice), the leg has a 0-minute wait so the bus count follows the real turn; this assumes the fork's automatic Leave up to lets a bus that arrives on the real minute leave although the loop rule typed it 1 min earlier (an engine question, still to confirm). Vlašim, Terminál is a timed pulse at :50, when 426 leaves for Prague and 790, 455, 842 and others arrive (their 0-minute chains to 426 are this connection, not through buses). Through-running seen in the timetable, to confirm on the live map of 2 Nov: 337's Benešov – Nespeky shorts run on as 651 to Pyšely (all of them); 408 and 459 buses go on as 453 at Tábor (9 of 16, 5 of 11); the Sulice, Želivec shorts of 339 follow 335 arrivals (7 of 7); MHD Benešov 4 runs on the bus of 2's Terminál short trips (modelled as one line, MHD Benešov 2 + 4); MHD Benešov 1's Albert trips go on as 3 at Terminál (one way). Pooling (not applied): 426's Prague trips and its Benešov shorts turn into each other at Vlašim in about 10 minutes; 791's two ends alternate at Benešov (3 buses as one circuit instead of 4); 752 Týnec's shorts fit in the Jílové buses' 55-minute layover at Benešov (752 and 752 Týnec, 5 buses, about 3 pooled); 453 Vlašim runs with 453 at Tábor and Mladá Vožice (4 buses, 3 pooled). X390 (Rabyně – Slapy) replaces line 390's closed section over the Slapy dam until 31 Dec 2027 and is modelled as it runs. Alternative to 651 Nespeky, if the real working should show: one circuit 651 Benešov every 120 (Benešov 15:29 → Nespeky as 337, on at 15:48 → Pyšely as 651, Pyšely 14:55 → Nespeky, on at 15:02 → Benešov as 337), 1 bus, the same as now. Owner, 2 Nov 2026: places whose only afternoon service is PID Haló (on demand) get a Simutrans line from their fixed trips, at most every 480 (here 848 Zdiměřice, which also runs Haló 887's Novotinky and Býkovice loops). 865 Pacov (the odd-hour town shuttle) runs in the layover of the 865 buses at Pacov on the 2 Nov live map (18101, 18104): pooled with 865, 2 buses instead of 3 (not applied).",
+ "notes": "Okres Benešov with its Prague lines (332, 337, 339 from Budějovická; 382, 383 from Háje; 406, 426, 401, 408 from Roztyly) and the lines from the Jihočeský kraj and Vysočina that reach it (401, 408, 453, 455, 456, 457, 459, 846, 865, 866, 867). Every terminus is a loop: each typed value is the real minute − 1. Outstation lines (339, 382, 755: the buses sleep at the far end) are timed both ways at the inbound rate; their extra departures towards the far end are listed, as the owner set on 25 Oct 2026. Where the real timetable sends the arriving bus straight back (426 and 406 at Roztyly, 453 at Tábor and Mladá Vožice, 840, 841, MHD Benešov 3, 848 Zdiměřice), the leg has a 0-minute wait so the bus count follows the real turn; this assumes the fork's automatic Leave up to lets a bus that arrives on the real minute leave although the loop rule typed it 1 min earlier (an engine question, still to confirm). Vlašim, Terminál is a timed pulse at :50, when 426 leaves for Prague and 790, 455, 842 and others arrive (their 0-minute chains to 426 are this connection, not through buses). Through-running seen in the timetable, to confirm on the live map of 2 Nov: 337's Benešov – Nespeky shorts run on as 651 to Pyšely (all of them); 408 and 459 buses go on as 453 at Tábor (9 of 16, 5 of 11); the Sulice, Želivec shorts of 339 follow 335 arrivals (7 of 7); MHD Benešov 4 runs on the bus of 2's Terminál short trips (modelled as one line, MHD Benešov 2 + 4); MHD Benešov 1's Terminál – Albert short trips and 3 run through at Terminál both ways (modelled as one line, MHD Benešov 3 + 1 Terminál). Pooling (not applied): 426's Prague trips and its Benešov shorts turn into each other at Vlašim in about 10 minutes; 791's two ends alternate at Benešov (3 buses as one circuit instead of 4); 752 Týnec's shorts fit in the Jílové buses' 55-minute layover at Benešov (752 and 752 Týnec, 5 buses, about 3 pooled); 453 Vlašim runs with 453 at Tábor and Mladá Vožice (4 buses, 3 pooled). X390 (Rabyně – Slapy) replaces line 390's closed section over the Slapy dam until 31 Dec 2027 and is modelled as it runs. Alternative to 651 Nespeky, if the real working should show: one circuit 651 Benešov every 120 (Benešov 15:29 → Nespeky as 337, on at 15:48 → Pyšely as 651, Pyšely 14:55 → Nespeky, on at 15:02 → Benešov as 337), 1 bus, the same as now. Owner, 2 Nov 2026: places whose only afternoon service is PID Haló (on demand) get a Simutrans line from their fixed trips, at most every 480 (here 848 Zdiměřice, which also runs Haló 887's Novotinky and Býkovice loops). 865 Pacov (the odd-hour town shuttle) runs in the layover of the 865 buses at Pacov on the 2 Nov live map (18101, 18104): pooled with 865, 2 buses instead of 3 (not applied).",
  "artifact_url": "https://claude.ai/artifact/LHA5oGkvV95SvhwYH77ekU",
  "sheet_intro": "With the Prague lines from Budějovická (332, 337, 339), Háje (382, 383) and Roztyly (401, 406, 408, 426), and the lines from the Jihočeský kraj and Vysočina that reach the okres.",
  "sheet_good_to_know": [
@@ -2877,8 +2876,7 @@
   "752 with 752 Týnec: about 3 buses instead of 5",
   "453 Vlašim with 453: 3 buses instead of 4",
   "865 Pacov with 865: 2 buses instead of 3",
-  "651 Nespeky as one circuit with 337's Nespeky trips (1 bus, as now)",
-  "MHD Benešov 1 Terminál with MHD Benešov 3 (the 1 buses from Albert go on as 3 at Terminál, one way): 2 buses instead of 3"
+  "651 Nespeky as one circuit with 337's Nespeky trips (1 bus, as now)"
  ],
  "ingame_changes": {
   "title": "In the game: changes for the hubs",
@@ -3073,8 +3071,8 @@
        "stand": "3a",
        "note": "PID stand 3 · 10 m south-west",
        "lines": [
-        "MHD Benešov 1 ends here",
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
+        "MHD Benešov 3 + 1 Terminál ends here",
         "MHD Benešov 4 ends here"
        ]
       },
@@ -3083,8 +3081,9 @@
        "note": "",
        "lines": [
         "MHD Benešov 1 → Benešov, Albert :40",
-        "MHD Benešov 3 ends here",
-        "MHD Benešov 3 → Benešov, Vidlákova Lhota :40"
+        "MHD Benešov 3 + 1 Terminál ends here",
+        "MHD Benešov 3 + 1 Terminál → Benešov, Albert :20",
+        "MHD Benešov 3 + 1 Terminál → Benešov, Vidlákova Lhota :40"
        ]
       }
      ]
@@ -3096,10 +3095,10 @@
        "stand": "4a",
        "note": "PID stand 4 · 30 m south",
        "lines": [
-        "MHD Benešov 1 ends here",
         "MHD Benešov 1 → Benešov, Albert :40",
         "MHD Benešov 2 + 4 → Benešov, Konopiště, informační centrum 12:21, 14:21, 16:21, 18:21",
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
+        "MHD Benešov 3 + 1 Terminál ends here",
         "MHD Benešov 4 ends here"
        ]
       },
@@ -3107,7 +3106,7 @@
        "stand": "4b",
        "note": "",
        "lines": [
-        "MHD Benešov 3 ends here"
+        "MHD Benešov 3 + 1 Terminál ends here"
        ]
       },
       {
