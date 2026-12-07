@@ -646,3 +646,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   2 Dec works folder had no line-120 or 091 notice for 2027. First answer was a confident "yes" from the
   annual data: when the owner doubts a works fact, check the carriers' notices before answering. S4 and S5 + S45 are cut at
   Bubny again (the save already had it, so S4 needs nothing typed). `rules/rail-sheets.md` → Engineering works.
+- **7 Dec:** "how to solve the r24 arriva?" … "what about arriva eshop? we know 12 Dec can't run so test". The Arriva shop on
+  10 Dec sold R24 only from Praha-Dejvice (control passed); on Wed 13 Jan 2027 R 1226 leaves Masarykovo 15:00 and R 1229
+  arrives 16:53, only R 1225 has "přesun MHD". R24 keeps Masarykovo on the long-distance sheet. A ticket shop tested on a
+  known closure day is a valid works source when no notice exists (`rules/rail-sheets.md`).

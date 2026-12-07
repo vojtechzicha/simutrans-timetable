@@ -50,10 +50,13 @@ leave the regular timetable for works ending within weeks; list both kinds. When
 both in full (S6 until 19 Oct).
 The end date of a works notice is not the end of the works: before dropping long works at a timetable change, look for the
 follow-on notice (PID 237441 picked up where 219822 ended: Masarykovo stays closed to S4 all day and to S5 / S54 7:00 – 18:00
-from 13 Dec 2026 to 31 Aug 2027; R45 runs to Masarykovo again except a few peak extras, and no notice was found for
-Arriva's R24 on 7 Dec, while ČD's own Sp R24 trains are partly cut). Check three places: `pid.cz/zmeny/?type=vlaky`,
+from 13 Dec 2026 to 31 Aug 2027; R45 runs to Masarykovo again except a few peak extras; Arriva's R24 too, except R 1225). Check three places: `pid.cz/zmeny/?type=vlaky`,
 ČD's notices `https://www.cd.cz/jizdni-rad/omezeni-provozu/vyluka/<id>` (filter by trať), and the works PDFs, now named
-`cz-k<KJŘ>-2027vyluka<NN>.pdf`. Recheck them on the day before publishing a sheet for a new timetable year.
+`cz-k<KJŘ>-2027vyluka<NN>.pdf`. Recheck them on the day before publishing a sheet for a new timetable year. For a carrier without a notice, search its
+ticket shop for a day inside a known closure first (control: does it already show the cut?), then for the modelled day.
+Arriva's `shop.arriva.cz` passed that test on 7 Dec 2026 (10 Dec: R24 only from Praha-Dejvice) and showed works for 2027:
+R 1225 marked "přesun MHD", ČD's Sp 1572 missing from Masarykovo. The CIS monthly folders lag behind (no Masarykovo
+variants on 7 Dec).
 
 ## Game facts (what is built in the owner's save)
 - **Track ends:** Rokycany, Blatná, Čimelice (west), Veselí nad Lužnicí (Praha – Tábor line), Blatno u Jesenice, Most (U12),
