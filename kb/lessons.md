@@ -641,8 +641,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   a type (ELEC, Hybrid, NP, CNG) needs its own rule ahead of the base type, and a wrong drive or variant is a missing object:
   request it, don't reuse the near one (`rules/pak-objects.md`).
 - **7 Dec:** "you say in pid sheet that s4 train goes to masarykovo - well are you sure?" and then a ČD notice (26270): S4
-  is cut at Praha-Bubny from 13 Dec 2026 to 31 Aug 2027, and PID 237441 (published that day) adds S5 / S54 7:00 – 18:00. The
+  is cut at Praha-Bubny from 13 Dec 2026 to 31 Aug 2027, and PID 237441 (updated that day) adds S5 / S54 7:00 – 18:00. The
   JR2027 sheet had read the 12 Dec end of the old notice as the end of the works and sent S4 and S5 back to Masarykovo; the
-  2 Dec works check had only the CIS annual data and the 2027 PDFs then online. First answer was a confident "yes" from the
+  2 Dec works folder had no line-120 or 091 notice for 2027. First answer was a confident "yes" from the
   annual data: when the owner doubts a works fact, check the carriers' notices before answering. S4 and S5 + S45 are cut at
   Bubny again (the save already had it, so S4 needs nothing typed). `rules/rail-sheets.md` → Engineering works.

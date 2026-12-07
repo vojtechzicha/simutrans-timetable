@@ -241,6 +241,7 @@ LISTED = {
     (HO, 'Praha-Bubny'), ('Praha-Bubny', HO), ('Středokluky', HO), (HO, 'Středokluky'), (HO, 'Noutonice'),
 }
 NOT_MODELLED = [
+    '<b>Praha times below</b> are the annual ones. From 13 December 2026 to 31 August 2027 the S5 and S54 trains listed "from" or "to Praha Masarykovo nádraží" between 7:00 and 18:00 start and end at Praha-Bubny; R45 keeps Masarykovo except the 15:17.',
     '<b>R45 peak trains from Praha:</b> Masarykovo L:17 (15:17, 17:17, 18:17 to Kladno-Ostrovec, 16:17 to Blatno u Jesenice; the 15:17 starts at Praha-Bubny 15:21 until 31 August 2027). They run only out of Praha in the afternoon; their units come back in the morning peak.',
     '<b>R45 and Sp to and from Blatno u Jesenice:</b> single trains in the morning and the 16:17 in the afternoon; Rakovník – Blatno is covered by S57.',
     '<b>S5, S45 and S50 outside the pattern:</b> morning and evening trains that start or end at Kladno, Kladno-Ostrovec or Kladno-Dubí; the early S45 Kladno – Kralupy trains; the S50 trains through to Praha (mornings, evening) and from Rakovník západ.',
