@@ -41,6 +41,11 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
 - Use Also at (interval 240) for uneven hourly patterns before adding lines.
 - Prefer one uniform pattern on real trains that cross at real crossing stations (S57/U12); check with `local-rail/check_meetings.py`.
 - Station capacity limits from the owner: Praha-Bubny max 4 trains; Rokycany up to 3.
+- **Praha-Bubny in the save** (engine session, 7 Dec 2026, export of autosave01 of 6 Dec, two 8-hour test runs on a copy):
+  tracks 1 + 2 connect north only to Výstaviště / Dejvice, tracks 3 + 4 only to Podbaba; the south ladder reaches Masarykovo
+  from all four. 2027 use: S4 Kralupy track 4, S4 Ústí pair track 3, S5 track 1, R45 / R24 passing on track 2 (schedule tile
+  2510,2021). No track changes needed; at most 3 trains there at once. The choose signal at 2512,2032 (from Masarykovo) can
+  offer tracks 3 / 4, which have no way west: if a through R ever lands there, make it a plain signal.
 
 ## Engineering works (14 Oct 2026)
 CIS JŘ annual data has **no výluky**. Before presenting a rail sheet check `pid.cz/zmeny/?type=vlaky` and the carrier's notices;
