@@ -3,8 +3,10 @@
 Straškov lines. On the Trains PID sheet (build_trains.py pid). R24 is on the long-distance sheet.
 
 From build_s5.py (14 Oct 2026, corrected 25 Oct). JR2027 (11–15 Jan 2027) against JR2026:
-- Masarykovo nádraží is open again from 13 Dec 2026: S5 + S45 and R45 start and end there again, on their annual
-  minutes (S5 :30 / :19, R45 S:00 / L:53). The Bubny / Výstaviště adjustments of 2026 are gone.
+- Masarykovo nádraží works go on from 13 Dec 2026 to 31 Aug 2027 (PID notice 237441, ČD works timetable
+  cz-k120-2027vyluka01, read 7 Dec 2026; raw/works/2026-12-07/): S5 and S54 trains between 7:00 and 18:00 start and end
+  at Praha-Bubny, on their annual Bubny minutes (S5 out :34, in :16). S5 + S45 is cut at Bubny again, as in 2026. R45
+  keeps Masarykovo (S:00 / L:53); of its L:17 peak trains only the 15:17 starts at Bubny (15:21).
 - R45 turns in the real 7 min at Masarykovo (in L:53, out S:00) to stay one vehicle.
 - S45 shuttle renumbered (17148 / 17149), Kladno L:44, Ostrovec S:04.
 - S54 trains now start at Praha-Smíchov as S65 trains and reverse at Hostivice. Owner (2 Dec 2026): real trains, run
@@ -28,6 +30,7 @@ IMP = 'important station'
 REV = 'reverses, the driver changes cabs'
 BL = 'Blatno u Jesenice'
 PM, KO, KD, KR, HO = 'Praha Masarykovo nádraží', 'Kladno-Ostrovec', 'Kladno-Dubí', 'Kralupy nad Vltavou', 'Hostivice'
+PB = 'Praha-Bubny'
 SM = 'Praha-Smíchov'
 A_S5 = 'Praha – Kladno – Rakovník (S5 family) and S54'
 A_RK = 'Rakovník lines'
@@ -38,12 +41,13 @@ LINES = [
     # --- S5 family ---------------------------------------------------------------------------------------------
     {
         'id': 's5', 'name': 'S5 + S45', 'area': A_S5, 'svc': ['1005', '1045'], 'every': 60,
-        'rep_out': '9822', 'rep_in': '9829',
+        'legs': [{'cut': ('9822', PB, KR)}, {'cut': ('9829', KR, PB)}], 'cut_at': [PB],
         'wait_points': {('out', 'Kladno'): IMP, ('in', 'Kladno'): IMP},
         'notes': [
             'S5 Praha – Kladno – Kladno-Ostrovec and S45 on to Kralupy nad Vltavou run as one train on workdays, every hour.',
-            'Every hour from Praha Masarykovo nádraží at :30 (Kladno :23 – :25, Kralupy :04) and from Kralupy at :49 (Kladno :28 – :31, Masarykovo :19).',
-            'Turns: 11 min at Masarykovo, 45 min at Kralupy (real minutes). Kladno is timed both ways.',
+            'Every hour from Praha-Bubny at :34 (Kladno :23 – :25, Kralupy :04) and from Kralupy at :49 (Kladno :28 – :31, Praha-Bubny :16).',
+            'Masarykovo nádraží is closed to daytime S5 trains from 13 December 2026 to 31 August 2027, so the line starts and ends at Praha-Bubny.',
+            'Turns: 18 min at Praha-Bubny, 45 min at Kralupy (real minutes). Kladno is timed both ways.',
             'Vehicles: 814 RegioNova, usually two units.',
         ],
     },
@@ -233,10 +237,11 @@ LISTED = {
     ('Straškov', 'Roudnice nad Labem'), ('Bříza obec', 'Straškov'),
     ('Praha-Bubny', KO), ('Kladno', 'Praha-Bubny'), ('Louny', 'Louny město'), ('Chomutov město', 'Chomutov'),
     ('Chomutov', 'Jirkov'), ('Žatec', 'Most'), ('Most', 'Žatec'),
+    (KO, PB), (KD, PB), (PB, 'Kladno'), (PB, KD),
     (HO, 'Praha-Bubny'), ('Praha-Bubny', HO), ('Středokluky', HO), (HO, 'Středokluky'), (HO, 'Noutonice'),
 }
 NOT_MODELLED = [
-    '<b>R45 peak trains from Praha:</b> Masarykovo L:17 (15:17, 17:17, 18:17 to Kladno-Ostrovec, 16:17 to Blatno u Jesenice). They run only out of Praha in the afternoon; their units come back in the morning peak.',
+    '<b>R45 peak trains from Praha:</b> Masarykovo L:17 (15:17, 17:17, 18:17 to Kladno-Ostrovec, 16:17 to Blatno u Jesenice; the 15:17 starts at Praha-Bubny 15:21 until 31 August 2027). They run only out of Praha in the afternoon; their units come back in the morning peak.',
     '<b>R45 and Sp to and from Blatno u Jesenice:</b> single trains in the morning and the 16:17 in the afternoon; Rakovník – Blatno is covered by S57.',
     '<b>S5, S45 and S50 outside the pattern:</b> morning and evening trains that start or end at Kladno, Kladno-Ostrovec or Kladno-Dubí; the early S45 Kladno – Kralupy trains; the S50 trains through to Praha (mornings, evening) and from Rakovník západ.',
     '<b>S45 extra 17:09</b> Kladno – Kladno-Ostrovec.',
@@ -253,7 +258,7 @@ NOT_MODELLED = [
 ]
 SHARED = {
     A_S5: [
-        'S5 + S45 and R45 share Praha Masarykovo nádraží – Hostivice – Kladno – Kladno-Ostrovec; S50 continues from Kladno to Rakovník (R24, on the long-distance sheet, too). From Masarykovo: R45 S:00, S5 :30 every hour.',
+        'S5 + S45 and R45 share Praha-Bubny – Hostivice – Kladno – Kladno-Ostrovec; S50 continues from Kladno to Rakovník (R24, on the long-distance sheet, too). R45 runs from Masarykovo at S:00 (Bubny :04), S5 from Bubny at :34 every hour. S5 turns at Bubny with the two S4 lines.',
         'At Kladno-Ostrovec S5 + S45, R45 and the S45 shuttle meet.',
         'From Praha-Smíchov a train leaves at :24 every hour: S54 in the odd hours (to Noutonice and Středokluky in turn) and S65 Hostivice in the even hours. All reverse at Hostivice (in :49); S54 goes on at :54 (Noutonice) or :05 (Středokluky), and comes back through Hostivice at :44 – :52. S65 Rudná is there :23 – :33.',
     ],

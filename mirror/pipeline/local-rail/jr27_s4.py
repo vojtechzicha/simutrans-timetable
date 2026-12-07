@@ -2,8 +2,10 @@
 (build_trains.py pid). R20, Ex5, R15 and R23 are on the long-distance sheet.
 
 From build_s4.py (14 – 15 Oct 2026, checked 25 Oct). JR2027 (11–15 Jan 2027) against JR2026:
-- Masarykovo nádraží is open again from 13 Dec 2026: S4 starts and ends there again (Kralupy trains out :10 / in :45,
-  Ústí trains out :40 / in :15); every minute from Praha-Bubny on is the 2026 one. The Bubny legs of 2026 are gone.
+- Masarykovo nádraží works go on: S4 starts and ends at Praha-Bubny all day from 13 Dec 2026 to 31 Aug 2027 (PID notice
+  237441, ČD notice 26270, both read 7 Dec 2026; raw/works/2026-12-07/). The notice prints the annual Bubny minutes
+  (Kralupy trains out :14 / in :42, Ústí trains out :44 / in :12), so the 2026 Bubny legs are back. Until 7 Dec this part
+  wrongly ran S4 from Masarykovo (the 12 Dec end of the 2026 notice is not the end of the works).
 - S32: Os 6416 (Lysá 16:18) keeps the 2026 Lysá minute S:18 (Os 6414 at 14:16 runs 2 min earlier); back Os 6413.
 - U32 renumbered: Os 6443 (Ústí západ 15:03) and Os 6446 (Štětí 16:05, a minute later than in 2026).
 - S43, S23: the same trains, within 2 min.
@@ -31,37 +33,38 @@ A_NR = 'Kralupy – Neratovice – Čelákovice'
 LINES = [
     {
         'id': 's4', 'name': 'S4', 'area': A_S4, 'svc': '1004', 'every': 60,
-        'rep_out': '9636', 'rep_in': '9635',
+        'legs': [{'cut': ('9636', PB, KR)}, {'cut': ('9635', KR, PB)}], 'cut_at': [PB],
         'wait_points': {},
         'notes': [
-            'The S4 trains that end at Kralupy nad Vltavou: every hour from Praha Masarykovo nádraží at :10 (Kralupy :45) and from Kralupy at :12 (Masarykovo :45).',
-            'With S4 Ústí (:40 from Masarykovo, :42 from Kralupy) this is the real half-hourly S4 Praha – Kralupy.',
-            'Turns: 27 min at Kralupy, 25 min at Masarykovo (real minutes).',
+            'The S4 trains that end at Kralupy nad Vltavou: every hour from Praha-Bubny at :14 (Kralupy :45) and from Kralupy at :12 (Praha-Bubny :42).',
+            'Masarykovo nádraží is closed to S4 from 13 December 2026 to 31 August 2027, so every S4 starts and ends at Praha-Bubny.',
+            'With S4 Ústí (:44 from Bubny, :42 from Kralupy) this is the real half-hourly S4 Praha – Kralupy.',
+            'Turns: 27 min at Kralupy, 32 min at Praha-Bubny (real minutes).',
             'Vehicles: ČD 471 CityElefant.',
         ],
     },
     {
         'id': 's4u', 'name': 'S4 Ústí', 'area': A_S4, 'svc': ['1004', '4004'], 'every': 60,
-        'rep_out': '6918', 'rep_in': '6917',
+        'legs': [{'cut': ('6918', PB, UL)}, {'cut': ('6917', UL, PB)}], 'cut_at': [PB],
         'wait_points': {('out', 'Lovosice'): IMP, ('in', 'Lovosice'): IMP,
                         ('out', 'Nelahozeves'): TP, ('out', 'Vraňany'): TP, ('out', 'Hněvice'): TP, ('out', 'Roudnice nad Labem'): TP,
                         ('in', 'Bohušovice nad Ohří'): TP, ('in', 'Roudnice nad Labem'): TP, ('in', 'Hněvice'): TP,
                         ('in', 'Vraňany'): TP, ('in', 'Nelahozeves'): TP},
         'notes': [
-            'The S4 trains through to Ústí nad Labem (U4 in the Ústí region): every hour from Praha Masarykovo nádraží at :40 (Kralupy :15 – :23, Lovosice :23 – :29, Ústí :51) and from Ústí at :05 (Lovosice :27 – :31, Kralupy :33 – :42, Masarykovo :15).',
+            'The S4 trains through to Ústí nad Labem (U4 in the Ústí region): every hour from Praha-Bubny at :44 (Kralupy :15 – :23, Lovosice :23 – :29, Ústí :51) and from Ústí at :05 (Lovosice :27 – :31, Kralupy :33 – :42, Praha-Bubny :12).',
             'Kralupy (R20 overtakes there) and Lovosice are timed both ways. The other timed stations are timing points at the real minute, so the faster game train does not arrive early; each is a station with more than one track and no faster train follows closely.',
-            'Turns: 14 min at Ústí nad Labem hl. n., 25 min at Masarykovo (real minutes).',
+            'Turns: 14 min at Ústí nad Labem hl. n., 32 min at Praha-Bubny (real minutes).',
             'Vehicles: one ČD 640.2 RegioPanter; the second unit Praha – Kralupy is the coupled line below.',
         ],
     },
     {
         'id': 's4k', 'name': 'S4 Ústí 2nd unit', 'area': A_S4, 'svc': ['1004', '4004'], 'every': 60, 'couple_with': 'S4 Ústí',
-        'legs': [{'cut': ('6918', PM, KR)}, {'cut': ('6917', KR, PM)}], 'cut_at': [PM, KR],
-        'couple': {('out', PM): ('S4 Ústí', 5), ('in', KR): ('S4 Ústí', 10)},
+        'legs': [{'cut': ('6918', PB, KR)}, {'cut': ('6917', KR, PB)}], 'cut_at': [PB, KR],
+        'couple': {('out', PB): ('S4 Ústí', 5), ('in', KR): ('S4 Ústí', 10)},
         'wait_points': {},
         'notes': [
             'The second RegioPanter of the S4 Ústí trains between Praha and Kralupy, as on the real workday afternoon trains, run with the fork coupling: this line joins, S4 Ústí is the primary.',
-            'From Masarykovo at :40 the pair runs coupled; at Kralupy (in :15) they part, because S4 Ústí goes on. This unit waits at Kralupy for the next S4 Ústí from Ústí (in :33), couples, and the pair leaves at :42. At Masarykovo both go on to the same next stop, so the pair stays coupled through the turn.',
+            'From Praha-Bubny at :44 the pair runs coupled; at Kralupy (in :15) they part, because S4 Ústí goes on. This unit waits at Kralupy for the next S4 Ústí from Ústí (in :33), couples, and the pair leaves at :42. At Praha-Bubny both go on to the same next stop, so the pair stays coupled through the turn.',
             'Vehicles: ČD 640.2 RegioPanter.',
         ],
     },
@@ -110,15 +113,16 @@ LINES = [
 
 LISTED = {
     ('Praha-Podbaba', KR), (KR, 'Praha-Podbaba'), ('Praha-Podbaba', UL), (UL, 'Praha-Holešovice'), ('Praha-Holešovice', UL),
-    (UL, 'Roudnice nad Labem'), ('Roudnice nad Labem', UL), ('Lovosice', UL), (UL, 'Lovosice'), ('Roudnice nad Labem', PM),
+    (UL, 'Roudnice nad Labem'), ('Roudnice nad Labem', UL), ('Lovosice', UL), (UL, 'Lovosice'), ('Roudnice nad Labem', PB),
     (KR, UL), ('Lovosice', 'Hněvice'), ('Hněvice', UL), (KR, 'Vraňany'), ('Vraňany', KR), (KR, 'Roudnice nad Labem'),
-    ('Roudnice nad Labem', KR), (PM, 'Vraňany'),
+    ('Roudnice nad Labem', KR), (PB, 'Vraňany'),
     ('Litoměřice město', UZ), (UZ, 'Litoměřice město'), (UZ, 'Mělník'), ('Mělník', 'Lysá nad Labem'), ('Mělník', UZ),
     ('Ústí nad Labem-Střekov', 'Litoměřice město'),
     ('Brandýs nad Labem', 'Čelákovice'), ('Čelákovice', 'Brandýs nad Labem'), ('Brandýs nad Labem', 'Neratovice'),
     ('Neratovice', 'Brandýs nad Labem'),
 }
 NOT_MODELLED = [
+    '<b>Praha times below</b> are the annual ones. From 13 December 2026 to 31 August 2027 the S4 trains listed "from Praha Masarykovo nádraží" start and end at Praha-Bubny instead.',
     '<b>Fast trains on the S4 line</b> (R20, Ex5, R15) and R23 on the right bank: on the long-distance sheet.',
     '<b>Other trains on this track:</b> S49 Praha-Podbaba – Roztoky (its own part), the S40 pair Sp 1494 / 1495 via Praha-Holešovice, R49 on Praha hl. n. – Praha-Holešovice, and U52 Lovosice – Ústí (it comes off the Libochovice branch, which is not built in the game).',
     '<b>U4 Roudnice – Ústí shorts</b> (mornings, midday, Os 6951 Ústí 18:05 → Roudnice, evening), the U54 Sp trains Lovosice / Roudnice – Ústí, and the early trains.',
@@ -128,7 +132,7 @@ NOT_MODELLED = [
 ]
 SHARED = {
     A_S4: [
-        'S4 and S4 Ústí share Praha Masarykovo nádraží – Kralupy: from Masarykovo :10 and :40, from Kralupy :12 and :42, the real half-hourly S4.',
+        'S4 and S4 Ústí share Praha-Bubny – Kralupy: from Bubny :14 and :44, from Kralupy :12 and :42, the real half-hourly S4. Both S4 lines and S5 turn at Praha-Bubny, at most two at a time.',
         'The fast trains R20, Ex5 and R15 (long-distance sheet) use the same line to Ústí; R20 overtakes S4 Ústí at Kralupy towards Praha, R15 / Ex5 at Lovosice towards Ústí.',
     ],
     A_LB: [

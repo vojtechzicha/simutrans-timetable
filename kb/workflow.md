@@ -44,6 +44,8 @@ Known refresh triggers:
 - **13 Dec 2026** national timetable change (JR2027): most city feeds. The rail sheets are already on JR2027 (Trains PID / ODIS /
   long distance, 2 Dec 2026), the twelve PID regional sheets on the 13 Dec timetable since 3 Dec (Tue 15 Dec, buses of 2 Nov kept).
   When an export holds the Votice lines' weekday trips (532, 550, 553, 554, 564, 566, 569), recheck them (`pid-regional` README).
+- **31 Aug 2027** end of the Masarykovo nádraží works (PID 237441): S4 and S5 + S45 back to Masarykovo on Trains PID
+  (`jr27_s4.py`, `jr27_s5.py`); check for a follow-on notice first.
 - **18 Dec 2026** end of the Prague Nákladové nádraží Žižkov – Ohrada closure: reverse change sheet against state `2026-10-12`,
   and on the bus sheet 133 back, X9 / X25 / X95 / X98 gone (PID export covering Mon 21 Dec, about 8 Dec). The Prague bus and
   trolleybus sheets are on the 13 Dec timetable since 2 Dec (bus v39, trolleybus v10).

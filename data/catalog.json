@@ -5296,9 +5296,9 @@
      "note": "Read in the owner's Chrome (Claude in Chrome); scripted requests get a JavaScript check since Dec 2026. 2027 where listed, else the same train's 2026 record."
     },
     {
-     "name": "Engineering works: pid.cz/zmeny, ČD works timetables cz-k<KJŘ>-2027vyluka<NN>.pdf, ODIS notices",
+     "name": "Engineering works: pid.cz/zmeny, ČD notices (cd.cz/jizdni-rad/omezeni-provozu), ČD works timetables cz-k<KJŘ>-2027vyluka<NN>.pdf, ODIS notices",
      "role": "timetable",
-     "note": "Checked 2 Dec 2026; long works modelled, short ones listed under Not modelled"
+     "note": "Checked 2 Dec 2026; Masarykovo nádraží works rechecked 7 Dec 2026 (PID 237441, ČD 26270, cz-k120-2027vyluka01; local-rail/data/raw/works/2026-12-07/): S4 all day and S5 7:00 – 18:00 at Praha-Bubny until 31 Aug 2027. Long works modelled, short ones listed under Not modelled"
     }
    ],
    "networkDate": "Workdays Mon–Fri 11–15 Jan 2027 (JR2027, valid from 13 Dec 2026)",
@@ -5316,11 +5316,13 @@
    "rawSnapshots": [
     "md-cr/data/raw/jr2027/JR2027.zip (2 Dec 2026)",
     "local-rail/data/raw/save/2026-12-02/",
-    "local-rail/data/raw/works/2026-12-02/"
+    "local-rail/data/raw/works/2026-12-02/",
+    "local-rail/data/raw/works/2026-12-07/"
    ],
    "sync": "Rebuilt from stored raw data by pipeline/local-rail in the working folder; copied here by pnpm sync, committed and pushed.",
    "kbNotes": [],
    "refreshTriggers": [
+    "31 Aug 2027: end of the Masarykovo nádraží works (S4, S5 + S45 back to Masarykovo)",
     "JR2027 changes during the year (monthly CIS folders)",
     "a new save export",
     "JR2028, Dec 2027"
@@ -5355,6 +5357,11 @@
      "at": "2026-12-02T18:35:34.000Z",
      "version": 6,
      "note": "In the game: route changes in one direction listed (e.g. R49 Olbramovice back via Praha-Malešice)"
+    },
+    {
+     "at": "2026-12-07T19:10:50.000Z",
+     "version": 7,
+     "note": "S4, S4 Ústí, S4 Ústí 2nd unit and S5 + S45 start and end at Praha-Bubny again: Masarykovo nádraží works go on to 31 Aug 2027"
     }
    ]
   },

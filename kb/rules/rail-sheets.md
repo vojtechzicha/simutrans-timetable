@@ -48,6 +48,11 @@ CIS JŘ annual data has **no výluky**. Before presenting a rail sheet check `pi
 coordinates). Model works lasting many months (Masarykovo nádraží closed 1 Jun – 12 Dec 2026 → S5/R45/R24/S54 end at Praha-Bubny);
 leave the regular timetable for works ending within weeks; list both kinds. When a line has a works state and a final state, show
 both in full (S6 until 19 Oct).
+The end date of a works notice is not the end of the works: before dropping long works at a timetable change, look for the
+follow-on notice (PID 237441 picked up where 219822 ended: Masarykovo stays closed to S4 all day and to S5 / S54 7:00 – 18:00
+from 13 Dec 2026 to 31 Aug 2027; R45 and R24 run to Masarykovo again). Check three places: `pid.cz/zmeny/?type=vlaky`,
+ČD's notices `https://www.cd.cz/jizdni-rad/omezeni-provozu/vyluka/<id>` (filter by trať), and the works PDFs, now named
+`cz-k<KJŘ>-2027vyluka<NN>.pdf`. Recheck them on the day before publishing a sheet for a new timetable year.
 
 ## Game facts (what is built in the owner's save)
 - **Track ends:** Rokycany, Blatná, Čimelice (west), Veselí nad Lužnicí (Praha – Tábor line), Blatno u Jesenice, Most (U12),
