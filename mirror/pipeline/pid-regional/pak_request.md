@@ -4,6 +4,6 @@ From pipeline/pid-regional/scripts/04_vehicles.py (2026-11-02 live map). Buses o
 
 | Real type | Wanted object | Buses | Operators | Paint (register) | Example numbers | Sheets |
 |---|---|---|---|---|---|---|
-| ? | ? (paint unknown) | 5 | Okresní autobusová doprava Kolín 2, ARRIVA STŘEDNÍ ČECHY 1, ČSAD Benešov 1, ČSAD AUTOBUSY České Budějovice 1 | paint not in the register 5 | 17265, 7965, 7966, 8610, 8624 | kolinsko, nymbursko, pribramsko |
-| ? | ? (schéma PID, šedá s červenými svislými pruhy) | 3 | ARRIVA CITY 3 | schéma PID, šedá s červenými svislými pruhy 3 | 1466, 1468, 1469 | praha-zapad |
+| ? | ? (paint unknown) | 3 | ARRIVA STŘEDNÍ ČECHY 1, ČSAD Benešov 1, ČSAD AUTOBUSY České Budějovice 1 | paint not in the register 3 | 17265, 7965, 7966 | pribramsko |
 | Iveco Crossway LE LINE 14,5M | VZ-PID-Crossway_LE_Line_14_5M-<bílá & polep VDV, zelené šipky> (Iveco Crossway LE LINE 14,5M) | 2 | ABOUT ME 2 | bílá & polep VDV, zelené šipky 2 | 18155, 18156 | benesovsko |
+| ? | ? (schéma PID, šedá s červenými svislými pruhy) | 2 | ARRIVA CITY 2 | schéma PID, šedá s červenými svislými pruhy 2 | 1466, 1469 | praha-zapad |

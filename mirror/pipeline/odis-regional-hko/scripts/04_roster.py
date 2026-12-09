@@ -167,7 +167,8 @@ for L, i, s in sims:
         if short <= 0: continue
     # (c) a free bus of the area fleet, then the nearest areas' (config areas[].near: fleet-number prefixes in order)
     near = area[0].get('near') or {'havirovsko': ['42', '43', '52', '51', '73'], 'karvinsko': ['52', '51', '73', '42', '43'], 'orlovsko': ['51', '52', '73', '42', '43']}.get(area[0]['id'], [p for a in area for p in a['fleet']])
-    pool = [n for n, f in fleet.items() if n[:2] in near and n[2:3] == '-' and f.get('state') == 'zar' and f.get('plate') and free_in(f['plate'], W)]
+    taken = {info(p)['num'] for p in used}     # a bus whose register plate differs from its live one is still one bus (22-1014, 10 Dec 2026)
+    pool = [n for n, f in fleet.items() if n not in taken and n[:2] in near and n[2:3] == '-' and f.get('state') == 'zar' and f.get('plate') and free_in(f['plate'], W)]
     pool.sort(key=lambda n: (near.index(n[:2]), -tys.get(fleet[n].get('cat') or fleet[n].get('type'), 0), n))
     for n in pool[:short]:
         pl = fleet[n]['plate']

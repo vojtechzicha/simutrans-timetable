@@ -336,7 +336,11 @@ def card(L):
         vs = ''.join(vcell(v, 'seen') for v in r.get('seen', [])) + ''.join(vcell(v, 'designed') for v in r.get('designed', []))
         short_ = s['need'] - len(r.get('seen', [])) - len(r.get('designed', []))
         if short_ > 0:   # a line new since the live-map days: no bus of its operator was free (3 Dec 2026, X399, 697)
-            vs += f'<li>{short_} more bus{"es" if short_ > 1 else ""} to come: no bus ran this line on {E(CF["vehicle_day_label_en"])}; the next live-map poll will name {"them" if short_ > 1 else "it"}.</li>'
+            # a bus that did run it but is counted on another line: name it and its type (10 Dec 2026, 597 / 623 said "no bus ran")
+            ran = [v for v in r.get('not_needed', []) if v.get('elsewhere')]
+            more = f'{short_} more bus{"es" if short_ > 1 else ""}'
+            if ran: vs += f'<li>{more} needed: {E(ran[0]["num"])} ran it, but is counted on {E(ran[0]["elsewhere"].split(" ", 1)[-1])}. Take another {E(btype(ran[0]))}.</li>'
+            else: vs += f'<li>{more} needed: no {"other " if short_ < s["need"] else ""}bus has been seen on this line yet.</li>'
         body += f'<p class="brsub">Buses on {E(s["name"])}</p><ul class="vs">{vs or "<li>pending</li>"}</ul>'
         if r.get('not_needed'):
             body += f'<details class="nn"><summary>{len(r["not_needed"])} more seen, not needed on {E(s["name"])}</summary><ul class="vs">{"".join(vcell(v, "nn") for v in r["not_needed"])}</ul></details>'

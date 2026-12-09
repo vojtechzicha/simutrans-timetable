@@ -148,10 +148,13 @@ def pak_of(ty, paint, town, op='', num=None):
 def opn(o):
     """one spelling per operator: the live map writes some with the legal form ('ČSAD Benešov s.r.o.'), most without"""
     return re.sub(r',?\s*(spol\. s r\.\s*o\.|s\.\s*r\.\s*o\.|a\.\s*s\.)\s*$', '', (o or '').strip()).strip(' ,')
+_R2 = os.path.join(HOME, 'data', 'derived', 'register_2026-11-22.json')
+REG2 = json.load(open(_R2, encoding='utf-8')) if os.path.exists(_R2) else {}
 def info(v, town=None):
     w = INFO.get(v, {}); r = REG.get(w.get('car_id') or '', {})
-    ty = w.get('type') or r.get('maker_type') or ''
     op = opn(w.get('operator') or r.get('operator', ''))
+    # the 22 Nov register by fleet number, for a bus whose live-map window names no type (8610, 8624 OAD Kolín; 10 Dec 2026)
+    ty = w.get('type') or r.get('maker_type') or REG2.get(f'num:{op}|{v}', {}).get('maker_type') or ''
     note = ''
     if not ty and op in SH['pak'].get('untyped', {}) and town:
         # MHD Kolín: the live map gives no type; the fleet desk's fleet list (17 Conecto LF II, 2 NovoCiti Life, all white)

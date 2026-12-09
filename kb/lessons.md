@@ -655,3 +655,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   the two roads and the stops in typing order, and wanted the page to say that. A line that takes different roads out and back,
   or changes number on the way, gets `route_map` and `stop_list` in `lines.json`, and a note that only says which road each
   service takes. After a split, rerun 04_vehicles and only then render.
+- **10 Dec:** the same stale bus lists on other sheets: the Havířovsko and Novojičínsko rosters were older than their schedules
+  (redesigned 25 Oct, roster of 22 Oct), so 16 lines had a bus too many or too few, and 662's fourth bus was not on its page.
+  Compare buses listed with buses needed on every line before publishing, and rerun the roster step after every redesign.
+  A line whose only bus is counted elsewhere says so and names the type, not "no bus ran this line".
