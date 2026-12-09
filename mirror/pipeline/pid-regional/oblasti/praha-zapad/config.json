@@ -456,7 +456,7 @@
     "Roztoky, nádraží",
     "Roztoky, Levý Hradec"
    ],
-   "note": "Praha, Dejvická – Podbaba – Sedlecký přívoz – Roztoky, nádraží – Tyršovo náměstí – rozcestí Žalov – Přemyslovská / Levý Hradec (buses arrive at Přemyslovská and leave from Levý Hradec). In the afternoon peak Dejvická sends 8 an hour: :11 :17 :23 :41 :47 :53 to Přemyslovská by the direct road, and :29 :59 to Roztoky, nádraží, where the bus goes on at once as 359 round the town (17. listopadu, Masarykova, Solníky, Obránců míru) to Levý Hradec; 6 an hour come back (Levý Hradec :02 :09 :24 :32 :54 by the direct road, and Roztoky, nádraží :50, the 359 bus that left Levý Hradec at :39 round the town; it is the :17 bus from Dejvická). The afternoon is an outflow (8 out, 6 back), so the line is timed both ways at the inbound rate, six slots an hour, and the :23 / :53 departures are off the pattern. They are peak extras whose buses come back empty, not buses going home: on the live map 8880 (2 Nov) or 8801 (3 Nov) ran the 15:23, 16:23 and 17:23 and 1468 the 15:53 and 16:53, and four of those five times the bus was back at Dejvická for its next run with no 340 trip; the sheet has no empty returns just for frequency. Three Simutrans lines, one per bus cycle: 340 by the direct road both ways (:11 :41 :47, back :02 :09 :32); 340 Masarykova, the :29 / :59 trips that go on round the town as 359 to Levý Hradec and come back by the direct road (:24 / :54); 340 Masarykova back, the :17 by the direct road that comes back round the town as 359 (Levý Hradec :39) and on from nádraží :50 as 340. Each of these is one bus going round on the 2 Nov live map (8760, 1469, 1896; 8800, 8814; 8835, 8830). Off the pattern besides the :23 / :53: Dejvická 13:05, 13:55, 14:25 and Levý Hradec 13:49, 14:16, 18:18, 18:46, single minutes outside the peak.",
+   "note": "Three services between Dejvická and Levý Hradec. Between Roztoky, nádraží and rozcestí Žalov there are two roads: the direct road (u rybníčku) and the town road (17. listopadu, Masarykova, Solníky, Obránců míru). 340 takes the direct road both ways. 340 Masarykova goes out by the town road and comes back by the direct road. 340 Masarykova back goes out by the direct road and comes back by the town road. On the town road the real bus is numbered 359; in the game it stays on the same line and nothing changes. Left out: Dejvická :23 and :53, extra buses that come back empty, and the single trips Dejvická 13:05, 13:55, 14:25 and Levý Hradec 13:49, 14:16, 18:18, 18:46.",
    "sim": [
     {
      "name": "340",
@@ -487,7 +487,81 @@
        "lay": 0
       }
      ],
-     "why": "Dejvická :11 :41 :47 → Podbaba, Sedlecký přívoz, Roztoky, nádraží, Tyršovo náměstí, u rybníčku, rozcestí Žalov → Přemyslovská, 21 min; back from Levý Hradec :02 :09 :32 via rozcestí Žalov and nádraží, 21 min. 0-minute turns at Levý Hradec as in the timetable: the :11 and :41 buses arrive :32 and :02 and leave at once (2 Nov: 8760, 1469), the :47 bus turns in 1 min (1896)."
+     "why": "The direct road both ways. At Levý Hradec the bus turns round and goes straight back.",
+     "route_map": {
+      "start": "Dejvická",
+      "split": "Roztoky, nádraží",
+      "join": "rozcestí Žalov",
+      "end": "Levý Hradec",
+      "upper": [
+       "Tyršovo náměstí – 17. listopadu –",
+       "Masarykova – Solníky – Obránců míru"
+      ],
+      "lower": [
+       "Tyršovo náměstí – u rybníčku"
+      ],
+      "out": "lower",
+      "back": "lower",
+      "upper_number": "359",
+      "lower_number": "340"
+     },
+     "stop_list": true
+    },
+    {
+     "name": "340 Masarykova",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Praha, Dejvická",
+       "to": "Roztoky, nádraží",
+       "at": [
+        29
+       ],
+       "notvia": [
+        "Roztoky, Tyršovo náměstí"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Roztoky, nádraží",
+       "to": "Roztoky, Levý Hradec",
+       "at": [
+        13
+       ],
+       "lines": [
+        "359"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Roztoky, Levý Hradec",
+       "to": "Praha, Dejvická",
+       "knot": "Roztoky, nádraží",
+       "knot_at": [
+        2
+       ],
+       "lay": 1
+      }
+     ],
+     "why": "Out by the town road, back by the direct road. The real bus is numbered 359 from Roztoky, nádraží to Levý Hradec; there it turns round and goes back to Dejvická as 340.",
+     "route_map": {
+      "start": "Dejvická",
+      "split": "Roztoky, nádraží",
+      "join": "rozcestí Žalov",
+      "end": "Levý Hradec",
+      "upper": [
+       "Tyršovo náměstí – 17. listopadu –",
+       "Masarykova – Solníky – Obránců míru"
+      ],
+      "lower": [
+       "Tyršovo náměstí – u rybníčku"
+      ],
+      "out": "upper",
+      "back": "lower",
+      "upper_number": "359",
+      "lower_number": "340"
+     },
+     "stop_list": true
     },
     {
      "name": "340 Masarykova back",
@@ -512,7 +586,8 @@
        ],
        "lines": [
         "359"
-       ]
+       ],
+       "through": true
       },
       {
        "fr": "Roztoky, nádraží",
@@ -523,47 +598,25 @@
        "lay": 0
       }
      ],
-     "why": "The :17 buses, which come back round Roztoky as 359: Dejvická :17 by the direct road → Přemyslovská, 21 min; Levý Hradec :39 as 359 → rozcestí Žalov, Obránců míru, Solníky, Masarykova, 17. listopadu → Roztoky, nádraží :50, 11 min; on at once as 340 → Dejvická, 13 min (the same bus: 8835 and 8830 on 2 Nov, 14:15–17:52)."
-    },
-    {
-     "name": "340 Masarykova",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Praha, Dejvická",
-       "to": "Roztoky, nádraží",
-       "at": [
-        29,
-        59
-       ],
-       "notvia": [
-        "Roztoky, Tyršovo náměstí"
-       ]
-      },
-      {
-       "fr": "Roztoky, nádraží",
-       "to": "Roztoky, Levý Hradec",
-       "at": [
-        13,
-        43
-       ],
-       "lines": [
-        "359"
-       ],
-       "lay": 0
-      },
-      {
-       "fr": "Roztoky, Levý Hradec",
-       "to": "Praha, Dejvická",
-       "knot": "Roztoky, nádraží",
-       "knot_at": [
-        2,
-        32
-       ],
-       "lay": 1
-      }
-     ],
-     "why": "The :29 / :59 trips, which go on round Roztoky as 359: Dejvická → Podbaba, Sedlecký přívoz → Roztoky, nádraží, 14 min; on at once as 359 at :13 / :43 (the same bus: 8800 and 8814 on 2 Nov) → Tyršovo náměstí, 17. listopadu, Masarykova, Solníky, Obránců míru, rozcestí Žalov, Přemyslovská → Levý Hradec, 10 min; back Levý Hradec :24 / :54 by the direct road → Dejvická, 21 min. 1-minute turn at Levý Hradec as in the timetable (the round arrives :23 / :53, the 340 trip leaves :24 / :54)."
+     "why": "Out by the direct road, back by the town road. The real bus turns round at Levý Hradec, is numbered 359 from there to Roztoky, nádraží, and goes on to Dejvická as 340.",
+     "route_map": {
+      "start": "Dejvická",
+      "split": "Roztoky, nádraží",
+      "join": "rozcestí Žalov",
+      "end": "Levý Hradec",
+      "upper": [
+       "17. listopadu –",
+       "Masarykova – Solníky – Obránců míru"
+      ],
+      "lower": [
+       "Tyršovo náměstí – u rybníčku"
+      ],
+      "out": "lower",
+      "back": "upper",
+      "upper_number": "359",
+      "lower_number": "340"
+     },
+     "stop_list": true
     }
    ]
   },

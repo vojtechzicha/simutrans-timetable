@@ -208,6 +208,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   389 ⇄ 589 already were). One-way through running is a sentence on the card; a one-way through line would need empty runs
   back (Příbram 393 → 472 / 521: +4 to +7 buses), against "no empty returns". Lines on two sheets (354 ⇄ 662) stay two
   lines: a leg reads only its own oblast's trips. Hub chain after any design change: `scripts/08_hubs_all.py`.
+  The stop where the number changes gets no time (`through`), and a service with different roads out and back gets a route map
+  and its stops in typing order on the card (`route_map`, `stop_list` in `lines.json`; owner, 10 Dec 2026, 340).
 
 ## Bus stations in the game (stand bays; owner, 29 Nov 2026)
 - A road stand is one stop tile in one travel direction. A bus drives to the exact tile its schedule names, and only a choose

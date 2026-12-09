@@ -242,6 +242,53 @@ def game_block(L, sims):
     if len(sims) > len(rows): extra = f' The card has {len(sims)} Simutrans lines and the save {len(rows)}: the others are lines to build (or the owner may extend a game line).'
     return f'<p class="lnote"><b>In the game:</b> ' + ' · '.join(parts) + E(extra) + '</p>'
 
+def sim_spec(L, s):
+    return next((x for x in CF['lines'].get(L, {}).get('sim', []) if x.get('name') == s['name']), {})
+
+def route_map(m):
+    """lines.json route_map: a line whose two directions take different roads (340 Roztoky; owner, 10 Dec 2026). The way out is
+    red, the way back blue, a road this service does not use dashed grey."""
+    Y = dict(upper=44, lower=126)
+    def path(road, dy, col, rev):
+        y = Y[road] + dy
+        pts = [(10, 85 + dy), (125, 85 + dy), (150, y), (330, y), (352, 85 + dy), (430, 85 + dy)]
+        if rev: pts = pts[::-1]
+        ax, d = (236, -1) if rev else (244, 1)
+        return (f'<polyline points="{" ".join(f"{a},{b}" for a, b in pts)}" fill="none" stroke="{col}" stroke-width="2.5" stroke-linejoin="round"/>'
+                f'<path d="M{ax + 7 * d} {y} l{-9 * d} -5 v10 z" fill="{col}"/>')
+    o, b = m['out'], m['back']; out = ''
+    for r in ('upper', 'lower'):
+        if r not in (o, b): out += f'<polyline points="125,85 150,{Y[r]} 330,{Y[r]} 352,85" fill="none" stroke="var(--rule2)" stroke-width="2" stroke-dasharray="4 4"/>'
+    out += path(o, -3, 'var(--accent)', False) + path(b, 3, 'var(--vp)', True)
+    def tx(x, y, t, anchor='middle', col='var(--ink)', w=500): return f'<text x="{x}" y="{y}" text-anchor="{anchor}" fill="{col}" font-weight="{w}">{E(t)}</text>'
+    for x in (10, 125, 352, 430): out += f'<circle cx="{x}" cy="85" r="5.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>'
+    out += tx(4, 71, m['start'], 'start', w=600) + tx(116, 106, m['split'], 'end', w=600) + tx(361, 71, m['join'], 'start', w=600) + tx(436, 106, m['end'], 'end', w=600)
+    for i, t in enumerate(m['upper']): out += tx(240, 31 - 13 * (len(m['upper']) - 1 - i), t, col='var(--ink2)')
+    for i, t in enumerate(m['lower']): out += tx(240, 147 + 13 * i, t, col='var(--ink2)')
+    for r, y in (('upper', 65), ('lower', 115)):
+        w = [x for x, on in (('out', o == r), ('back', b == r)) if on]
+        if w: out += tx(240, y, f'{" and ".join(w)}, numbered {m[r + "_number"]}', col='var(--accent)' if w == ['out'] else 'var(--vp)' if w == ['back'] else 'var(--ink)', w=600)
+    return (f'<svg viewBox="0 0 440 158" role="img" aria-label="Route map" style="display:block;width:100%;max-width:560px;margin:6px 0 4px;font:500 11.5px var(--font-body)">{out}</svg>')
+
+def stop_list(L, s):
+    """lines.json stop_list: the Simutrans line's whole round as one numbered list, the order the stops are typed in (owner, 10 Dec
+    2026). A stop with a typed time is bold; a through bus's change of number is marked, with no time there."""
+    thr = through_legs(L, s); li = []; P = s['every']
+    for i, g in enumerate(s['legs']):
+        num = LAB(g['lines'][0]); prev = LAB(s['legs'][i - 1]['lines'][0])
+        for j, z in enumerate(g['stops'][:-1]):
+            if j: li.append(f'<li>{E(z)}</li>'); continue
+            note = ''
+            if i - 1 in thr: note = f'no time; numbered {num} from here'
+            elif g['untimed']: note = 'no time'
+            else:
+                note = f'every {P}, Offset {g["set"][0]}' + (f', Also at {", ".join(str(v) for v in g["set"][1:])}' if len(g['set']) > 1 else '')
+                if i: note += '; turns round' + (f', numbered {num} from here' if num != prev else '')
+            li.append(f'<li><b>{E(z)}</b> <small style="color:var(--ink2)">({E(note)})</small></li>' if i - 1 not in thr else f'<li>{E(z)} <small style="color:var(--ink2)">({E(note)})</small></li>')
+    last = s['legs'][-1]['stops'][-1].split(', ')[-1]
+    return (f'<p style="font-size:13px;margin-top:8px"><b>Stops to type, in order</b></p><ol style="margin:2px 0 4px;padding-left:28px;font-size:13px;columns:2 210px;column-gap:24px">{"".join(li)}</ol>'
+            f'<p style="font-size:13px;color:var(--ink2)">Then {E(last)} again, stop 1.</p>')
+
 checks = []
 def card(L):
     x = S[L]; c = C[L]; ros = {r['name']: r for r in R['lines'].get(L, [])}
@@ -260,7 +307,9 @@ def card(L):
         P = s['every']; r = ros.get(s['name'], {})
         body += (f'<div class="sched"><h4>Simutrans line {E(s["name"])} · every {P} min · {s["need"]} bus{"es" if s["need"] != 1 else ""}</h4>'
                  + (f'<p class="lnote">{E(s["why"])}</p>' if s.get('why') else '')
-                 + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th>{'<th class="n">Stand</th>' if CF['lines'].get(L, {}).get('stands') else ''}<th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{leg_rows(s, CF['lines'].get(L, {}).get('timed_stops', ()), CF['lines'].get(L, {}).get('stands'), L)}</tbody></table></div>')
+                 + (route_map(sim_spec(L, s)['route_map']) if sim_spec(L, s).get('route_map') else '')
+                 + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th>{'<th class="n">Stand</th>' if CF['lines'].get(L, {}).get('stands') else ''}<th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{leg_rows(s, CF['lines'].get(L, {}).get('timed_stops', ()), CF['lines'].get(L, {}).get('stands'), L)}</tbody></table></div>'
+                 + (stop_list(L, s) if sim_spec(L, s).get('stop_list') else ''))
         dets = []; thr = through_legs(L, s)
         for i, g in enumerate(s['legs']):
             if g['untimed']: continue
@@ -280,7 +329,7 @@ def card(L):
                         + (f'; [brackets] = a trip that starts beyond the terminal, at its time at {E(g["knot"]["stop"])}' if g.get('knot') else '') + f'): {day_line(g)}</p>'
                         + (f'<p class="win">Passes: {kt}</p>' if kt else '') + f'<p class="win">Stops: {" – ".join(E(z) for z in g["stops"])}</p>')
         # a through bus does not wait at the stop where it changes line number as at a terminal
-        nowait = {f"{s['legs'][i + 1]['fr']} ({i + 2})" for i in thr}
+        nowait = {f"{s['legs'][i + 1]['fr']} ({i + 2})" for i in thr} | {s['legs'][i + 1]['fr'] for i in thr if sum(g['fr'] == s['legs'][i + 1]['fr'] for g in s['legs']) == 1}
         waits = '; '.join(f"{E(k.split(', ')[-1] if isinstance(k, str) else k)} {', '.join(str(w) for w in v)} min" for k, v in s['waits'].items() if k not in nowait)
         body += f'<p class="need">Window {hm(s["window"][0])}–{hm(s["window"][1])}. Buses: {s["need"]}, following each bus round the slots with the real running times (waits at the terminals: {waits}).</p>'
         body += f'<details><summary>Whole day and stops</summary>{"".join(dets)}</details></div>'

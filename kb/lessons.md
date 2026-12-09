@@ -650,3 +650,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   10 Dec sold R24 only from Praha-Dejvice (control passed); on Wed 13 Jan 2027 R 1226 leaves Masarykovo 15:00 and R 1229
   arrives 16:53, only R 1225 has "přesun MHD". R24 keeps Masarykovo on the long-distance sheet. A ticket shop tested on a
   known closure day is a valid works source when no notice exists (`rules/rail-sheets.md`).
+- **10 Dec:** 340 (Praha-západ) had no bus on one service and its card could not be understood: the page was rendered before
+  04_vehicles reran, and the note told the design's history in one long paragraph. The owner understood it at once from a map of
+  the two roads and the stops in typing order, and wanted the page to say that. A line that takes different roads out and back,
+  or changes number on the way, gets `route_map` and `stop_list` in `lines.json`, and a note that only says which road each
+  service takes. After a split, rerun 04_vehicles and only then render.
