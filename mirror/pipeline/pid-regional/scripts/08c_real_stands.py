@@ -56,6 +56,19 @@ for tid, sq in seq.items():
 def card_of(c):
     """(oblast, key) of the call's trip on a sheet, if any"""
     x = TR.get(c['tid']); return (x[0], x[1]) if x and x[1] in H[x[0]]['lines'] else None
+# which leg of which Simutrans line a real trip stands for (10 Dec 2026: the stand was given by the trip's destination town, first
+# line that passes it, so a short service or a town bus (341 Libeř, MHD Říčany) had its stand put on another line's row and none
+# of its own: 35 blank rows)
+TLEG = collections.defaultdict(list)
+for o in OB:
+    for k, x in S[o].items():
+        if k.startswith('_'): continue
+        tid_ = {(t['lic'], t['sp']): t['tid'] for (oo, LL, t) in TR.values() if oo == o}
+        for s_ in x['sim']:
+            for g_ in s_['legs']:
+                for t in g_.get('trips', []):
+                    i_ = tid_.get((t['lic'], t['sp']))
+                    if i_: TLEG[i_].append((s_['name'], g_['fr'], g_['to']))
 def legs_at(o, k, stop):
     ts = H[o]['lines'][k].get('timed_stops', [])
     for s in S[o].get(k, {}).get('sim', []):
@@ -131,7 +144,13 @@ for hub in HUBS:
             cl = card_of(c); txt = None
             if cl:
                 o, k = cl; sheets.add(o); lab = C[o][k].get('label', k)
-                for s_, g, kd, ms, P in legs_at(o, k, stop):
+                own = TLEG.get(c['tid'], []); cand_ = list(legs_at(o, k, stop))
+                mine = [x_ for x_ in cand_ if (x_[0]['name'], x_[1]['fr'], x_[1]['to']) in own]
+                for s_, g, kd, ms, P in mine or cand_:
+                    if c['kind'] != 'ends' and kd == 'dep' and mine:
+                        name = s_['name']
+                        txt = f"{name} → {g['to'].split(', ')[0] if town(g['to']) != town(stop) else g['to']} {minutes(ms, P)}".strip()
+                        marks[o][k].setdefault(stop, {}).setdefault(g['to'], collections.Counter())[bl] += 1; break
                     if c['kind'] == 'ends' and kd == 'arr':
                         txt = f"{lab} ends here"; marks[o][k].setdefault(stop, {})['arrive'] = f"arrives at {stop}, stand {bl}"; break
                     if c['kind'] != 'ends' and kd == 'dep' and (same(town(g['to']), dest) or any(same(town(y), dest) for y in g['stops'][g['stops'].index(stop) + 1:] if stop in g['stops'])):
@@ -149,6 +168,36 @@ for hub in HUBS:
     entry = dict(name=stop, rows=rows, note='', pid=hub, real=True)
     for o in sheets: new_st[o].append(entry)
 print(dict(stats), {o: len(v) for o, v in new_st.items()})
+if '--diff' in sys.argv:
+    for o in OB:
+        for k, x in H[o]['lines'].items():
+            for stop in sorted(set(x.get('stands', {})) | set(marks[o].get(k, {}))):
+                a = x.get('stands', {}).get(stop, {}); b = {to: (v if isinstance(v, str) else v.most_common(1)[0][0]) for to, v in marks[o].get(k, {}).get(stop, {}).items()}
+                if a != b: print('DIFF', o, k, stop, a, '=>', {to: (v if isinstance(v, str) else dict(v)) for to, v in marks[o].get(k, {}).get(stop, {}).items()})
+if '--merge' in sys.argv:
+    # fill in the stands that are missing and correct the ones that contradict the trips, keep every other entry (hand-set ones
+    # too); the filled ones are listed in the line's stands_new, which the card shows yellow (owner, 10 Dec 2026: "mark yellow")
+    KEEP = {('benesovsko', '205003')}; hubs_hit = set()
+    for o in OB:
+        for k, mk in marks[o].items():
+            if (o, k) in KEEP: continue
+            x = H[o]['lines'][k]; cur = x.setdefault('stands', {})
+            for stop, m in mk.items():
+                if stop in {'Ostředek', 'Divišov, náměstí'}: continue
+                for to, v in m.items():
+                    if to == 'arrive': continue
+                    top = v.most_common(); best = top[0][0]; old = cur.get(stop, {}).get(to)
+                    if old == best or (old and len(top) > 1 and top[0][1] <= 2 * v.get(old, 0)): continue
+                    cur.setdefault(stop, {})[to] = best; hubs_hit.add(stop)
+                    n_ = x.setdefault('stands_new', {}).setdefault(stop, [])
+                    if to not in n_: n_.append(to)
+                    print('SET', o, k, stop, '->', to, old, '=>', best, dict(v))
+            if not cur: x.pop('stands')
+    for o in OB:
+        h = H[o]; fresh = {e['name']: e for e in new_st.get(o, [])}
+        h['stations'] = [fresh[e['name']] if e['name'] in hubs_hit and e['name'] in fresh and not e.get('hand') else e for e in h.get('stations', [])]
+        json.dump(h, open(os.path.join(HOME, 'oblasti', o, 'lines.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    sys.exit()
 if '--dry' not in sys.argv:
     for o in OB:
         h = H[o]; hubnames = {e['name'] for v in new_st.values() for e in v}

@@ -125,13 +125,19 @@
    "stands": {
     "Kostelec nad Černými lesy, náměstí": {
      "Čáslav, obchodní centrum": "A1",
-     "Praha, Háje": "B1"
+     "Praha, Háje": "B1",
+     "Zásmuky, náměstí": "A1"
     },
     "Zásmuky, náměstí": {
      "Čáslav, obchodní centrum": "A2",
      "arrive": "arrives at Zásmuky, náměstí, stand A2",
      "Praha, Háje": "B"
     }
+   },
+   "stands_new": {
+    "Kostelec nad Černými lesy, náměstí": [
+     "Zásmuky, náměstí"
+    ]
    }
   },
   "387": {
@@ -1292,8 +1298,14 @@
     },
     "Benešov, Terminál": {
      "Uhlířské Janovice, náměstí": "10",
-     "arrive": "arrives at Benešov, Terminál, stand 15a"
+     "arrive": "arrives at Benešov, Terminál, stand 15a",
+     "Ostředek": "10"
     }
+   },
+   "stands_new": {
+    "Benešov, Terminál": [
+     "Ostředek"
+    ]
    }
   },
   "771": {
@@ -1804,9 +1816,11 @@
        "stand": "3a",
        "note": "PID stand 3 · 10 m south-west",
        "lines": [
-        "MHD Benešov 1 ends here",
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
-        "MHD Benešov 4 ends here"
+        "MHD Benešov 3 + 1 Terminál ends here",
+        "MHD Benešov 4 ends here",
+        "MHD Benešov 2 Mariánovice → Benešov, MŠ Úsměv :20",
+        "MHD Benešov 2 + 4 → Benešov, MŠ Úsměv :00/:40"
        ]
       },
       {
@@ -1814,8 +1828,9 @@
        "note": "",
        "lines": [
         "MHD Benešov 1 → Benešov, Albert :40",
-        "MHD Benešov 3 ends here",
-        "MHD Benešov 3 → Benešov, Vidlákova Lhota :40"
+        "MHD Benešov 3 + 1 Terminál ends here",
+        "MHD Benešov 3 + 1 Terminál → Benešov, Albert :20",
+        "MHD Benešov 3 + 1 Terminál → Benešov, Vidlákova Lhota :40"
        ]
       }
      ]
@@ -1827,18 +1842,18 @@
        "stand": "4a",
        "note": "PID stand 4 · 30 m south",
        "lines": [
-        "MHD Benešov 1 ends here",
-        "MHD Benešov 1 → Benešov, Albert :40",
         "MHD Benešov 2 + 4 → Benešov, Konopiště, informační centrum 12:21, 14:21, 16:21, 18:21",
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
-        "MHD Benešov 4 ends here"
+        "MHD Benešov 3 + 1 Terminál ends here",
+        "MHD Benešov 4 ends here",
+        "MHD Benešov 1 → Benešov, U Náhonu :21"
        ]
       },
       {
        "stand": "4b",
        "note": "",
        "lines": [
-        "MHD Benešov 3 ends here"
+        "MHD Benešov 3 + 1 Terminál ends here"
        ]
       },
       {
@@ -1858,7 +1873,8 @@
        "note": "PID stand 6 · in the middle",
        "lines": [
         "752 → Jílové u Prahy :00",
-        "753 → Neveklov 14:30, 18:30"
+        "753 → Neveklov 14:30, 18:30",
+        "752 Týnec → Týnec nad Sázavou 12:25, 14:25, 16:25, 18:25, 13:30, 15:30, 17:30, 19:30"
        ]
       },
       {
@@ -1894,7 +1910,8 @@
        "lines": [
         "750 → Louňovice pod Blaníkem 12:35, 14:35, 16:35, 18:35",
         "791 → Uhlířské Janovice 13:45, 15:45, 17:45, 19:45",
-        "798 → Sázava 12:15, 14:15, 16:15, 18:15"
+        "798 → Sázava 12:15, 14:15, 16:15, 18:15",
+        "791 Čejkovice → Český Šternberk 12:45, 14:45, 16:45, 18:45"
        ]
       }
      ]
@@ -1930,7 +1947,8 @@
        "note": "PID stand 10 · 20 m south",
        "lines": [
         "770 → Uhlířské Janovice 12:28, 14:28, 16:28, 18:28",
-        "796 → Pyšely :35"
+        "796 → Pyšely :35",
+        "770 Ostředek → Ostředek 13:28, 15:28, 17:28, 19:28"
        ]
       }
      ]
@@ -2025,6 +2043,7 @@
        "stand": "A1",
        "note": "PID stand A · 10 m south-west",
        "lines": [
+        "381 Zásmuky → Zásmuky :15",
         "381 → Čáslav :45",
         "387 → Uhlířské Janovice 12:55, 14:55, 16:55, 18:55, 13:55, 15:55, 17:55, 19:55",
         "652 ends here",
@@ -2055,6 +2074,7 @@
        "stand": "B1",
        "note": "PID stand B · 10 m north-east",
        "lines": [
+        "381 Zásmuky → Praha :45",
         "381 → Praha :15",
         "387 → Praha 12:30, 14:30, 16:30, 18:30, 13:45, 15:45, 17:45, 19:45",
         "492 → Černé Voděrady :54",

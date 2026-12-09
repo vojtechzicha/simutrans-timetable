@@ -364,8 +364,14 @@
    "stands": {
     "Rakovník, autobusové stanoviště": {
      "Kryry, Strojetice, křižovatka": "1",
-     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30c"
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30c",
+     "Kolešovice": "1"
     }
+   },
+   "stands_new": {
+    "Rakovník, autobusové stanoviště": [
+     "Kolešovice"
+    ]
    }
   },
   "577": {
@@ -715,8 +721,14 @@
    "stands": {
     "Rakovník, autobusové stanoviště": {
      "Krakovec": "10",
-     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30a"
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30a",
+     "Slabce, pošta": "10"
     }
+   },
+   "stands_new": {
+    "Rakovník, autobusové stanoviště": [
+     "Slabce, pošta"
+    ]
    }
   },
   "573": {
@@ -1136,8 +1148,14 @@
    "stands": {
     "Rakovník, autobusové stanoviště": {
      "Mutějovice, Lhota p.Džbánem": "4",
-     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30a"
+     "arrive": "arrives at Rakovník, autobusové stanoviště, stand 30a",
+     "Vinařice [pásmo 7 2]": "4"
     }
+   },
+   "stands_new": {
+    "Rakovník, autobusové stanoviště": [
+     "Vinařice [pásmo 7 2]"
+    ]
    }
   },
   "711": {
@@ -1377,6 +1395,7 @@
        "stand": "1",
        "note": "PID stand 1 · 35 m west",
        "lines": [
+        "560 Kolešovice → Kolešovice 12:00, 14:00, 16:00, 18:00",
         "560 → Kryry 13:00, 15:00, 17:00, 19:00",
         "760 → Podbořany :30"
        ]
@@ -1390,8 +1409,8 @@
        "stand": "4",
        "note": "PID stand 4 · 35 m south-east",
        "lines": [
-        "584 → Mutějovice 13:15, 15:15, 17:15, 19:15",
-        "584 → Vinařice"
+        "584 Vinařice → Vinařice [pásmo 7 2] 14:30",
+        "584 → Mutějovice 13:15, 15:15, 17:15, 19:15"
        ]
       }
      ]
@@ -1439,8 +1458,8 @@
        "stand": "10",
        "note": "PID stand 10 · 10 m south",
        "lines": [
-        "572 → Krakovec 13:00, 15:00, 17:00, 19:00",
-        "572 → Zvíkovec"
+        "572 Slabce → Slabce 18:30",
+        "572 → Krakovec 13:00, 15:00, 17:00, 19:00"
        ]
       }
      ]

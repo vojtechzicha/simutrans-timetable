@@ -2228,8 +2228,15 @@
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Říčany, nádraží": {
-     "Říčany, Strašín": "A2"
+     "Říčany, Strašín": "B1",
+     "Říčany, Kuří": "A2"
     }
+   },
+   "stands_new": {
+    "Říčany, nádraží": [
+     "Říčany, Kuří",
+     "Říčany, Strašín"
+    ]
    }
   },
   "289002": {
@@ -2270,8 +2277,15 @@
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Říčany, nádraží": {
-     "Říčany, OÁZA": "B1"
+     "Říčany, OÁZA": "A1",
+     "Říčany, Strašín, Pastelkov": "B1"
     }
+   },
+   "stands_new": {
+    "Říčany, nádraží": [
+     "Říčany, OÁZA",
+     "Říčany, Strašín, Pastelkov"
+    ]
    }
   },
   "289003": {
@@ -2311,8 +2325,15 @@
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Říčany, nádraží": {
-     "Říčany, Pacov": "A3"
+     "Říčany, Pacov": "B2",
+     "Říčany, Jažlovice": "A3"
     }
+   },
+   "stands_new": {
+    "Říčany, nádraží": [
+     "Říčany, Jažlovice",
+     "Říčany, Pacov"
+    ]
    }
   },
   "289007": {
@@ -2352,8 +2373,14 @@
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Říčany, nádraží": {
-     "Říčany, Srnčí": "A3"
+     "Říčany, Srnčí": "A3",
+     "Říčany, Olivovna": "B1"
     }
+   },
+   "stands_new": {
+    "Říčany, nádraží": [
+     "Říčany, Olivovna"
+    ]
    }
   },
   "289009": {
@@ -2394,8 +2421,14 @@
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Říčany, nádraží": {
-     "Říčany, Olivovna": "B2"
+     "Říčany, Olivovna": "B2",
+     "Říčany, Obchodní": "A2"
     }
+   },
+   "stands_new": {
+    "Říčany, nádraží": [
+     "Říčany, Obchodní"
+    ]
    }
   }
  },
@@ -2550,6 +2583,7 @@
        "stand": "A1",
        "note": "PID stand A · 10 m south-west",
        "lines": [
+        "381 Zásmuky → Zásmuky :15",
         "381 → Čáslav :45",
         "387 → Uhlířské Janovice 12:55, 14:55, 16:55, 18:55, 13:55, 15:55, 17:55, 19:55",
         "652 ends here",
@@ -2580,6 +2614,7 @@
        "stand": "B1",
        "note": "PID stand B · 10 m north-east",
        "lines": [
+        "381 Zásmuky → Praha :45",
         "381 → Praha :15",
         "387 → Praha 12:30, 14:30, 16:30, 18:30, 13:45, 15:45, 17:45, 19:45",
         "492 → Černé Voděrady :54",
@@ -2695,8 +2730,8 @@
        "stand": "A2",
        "note": "",
        "lines": [
-        "MHD Říčany 1 → Říčany, Strašín :18",
-        "MHD Říčany 9 → Říčany, Olivovna :03",
+        "MHD Říčany 1 → Říčany, Kuří :18",
+        "MHD Říčany 9 → Říčany, Obchodní :03",
         "435 → Říčany"
        ]
       },
@@ -2704,7 +2739,7 @@
        "stand": "A3",
        "note": "",
        "lines": [
-        "MHD Říčany 3 → Říčany, Pacov :18",
+        "MHD Říčany 3 → Říčany, Jažlovice :18",
         "MHD Říčany 7 → Říčany, Srnčí :33"
        ]
       }
@@ -2718,8 +2753,8 @@
        "note": "PID stand B · in the middle",
        "lines": [
         "MHD Říčany 1 → Říčany, Strašín :18",
-        "MHD Říčany 2 → Říčany, OÁZA :03",
-        "MHD Říčany 7 → Říčany, Srnčí :33",
+        "MHD Říčany 2 → Říčany, Strašín, Pastelkov :03",
+        "MHD Říčany 7 → Říčany, Olivovna :51",
         "385 → Mukařov",
         "385 → Říčany",
         "435 → Klučov",

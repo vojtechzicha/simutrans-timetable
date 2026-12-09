@@ -758,8 +758,14 @@
    "stands": {
     "Benešov, Terminál": {
      "Jílové u Prahy, náměstí": "6a",
-     "arrive": "arrives at Benešov, Terminál, stand 15a"
+     "arrive": "arrives at Benešov, Terminál, stand 15a",
+     "Týnec nad Sázavou, železniční stanice": "6a"
     }
+   },
+   "stands_new": {
+    "Benešov, Terminál": [
+     "Týnec nad Sázavou, železniční stanice"
+    ]
    }
   },
   "753": {
@@ -1134,8 +1140,14 @@
     },
     "Benešov, Terminál": {
      "Uhlířské Janovice, náměstí": "8",
-     "arrive": "arrives at Benešov, Terminál, stand 15b"
+     "arrive": "arrives at Benešov, Terminál, stand 15b",
+     "Český Šternberk, Čejkovice": "8"
     }
+   },
+   "stands_new": {
+    "Benešov, Terminál": [
+     "Český Šternberk, Čejkovice"
+    ]
    }
   },
   "796": {
@@ -2549,8 +2561,14 @@
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Benešov, Terminál": {
-     "Benešov, Albert": "3b"
+     "Benešov, Albert": "3b",
+     "Benešov, U Náhonu": "4a"
     }
+   },
+   "stands_new": {
+    "Benešov, Terminál": [
+     "Benešov, U Náhonu"
+    ]
    }
   },
   "205002": {
@@ -2590,8 +2608,14 @@
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Benešov, Terminál": {
-     "Benešov, Mariánovice": "3a"
+     "Benešov, Mariánovice": "3a",
+     "Benešov, MŠ Úsměv": "3a"
     }
+   },
+   "stands_new": {
+    "Benešov, Terminál": [
+     "Benešov, MŠ Úsměv"
+    ]
    }
   },
   "205003": {
@@ -2848,8 +2872,14 @@
    "stands": {
     "Benešov, Terminál": {
      "arrive": "arrives at Benešov, Terminál, stand 4a",
-     "Benešov, Konopiště, informační centrum": "4a"
+     "Benešov, Konopiště, informační centrum": "4a",
+     "Benešov, MŠ Úsměv": "3a"
     }
+   },
+   "stands_new": {
+    "Benešov, Terminál": [
+     "Benešov, MŠ Úsměv"
+    ]
    }
   }
  },
@@ -2879,9 +2909,41 @@
   "651 Nespeky as one circuit with 337's Nespeky trips (1 bus, as now)"
  ],
  "ingame_changes": {
-  "title": "In the game: changes for the hubs",
-  "lede": "Built lines touched by the hubs (stops where buses meet on purpose). The cards below have the values in their rows.",
+  "title": "In the game: changes",
+  "lede": "Built lines to change in the game. The cards below have the values in their rows.",
   "items": [
+   {
+    "card": "752",
+    "label": "752",
+    "lines": [
+     "752 Týnec leaves Benešov, Terminál from stand 6a (the Stand cell was blank)",
+     "No typed value changes"
+    ]
+   },
+   {
+    "card": "791",
+    "label": "791",
+    "lines": [
+     "791 Čejkovice leaves Benešov, Terminál from stand 8 (the Stand cell was blank)",
+     "No typed value changes"
+    ]
+   },
+   {
+    "card": "205002",
+    "label": "MHD Benešov 2",
+    "lines": [
+     "MHD Benešov 2 Mariánovice: at Benešov, Terminál towards MŠ Úsměv, stand 3a (the Stand cell was blank)",
+     "No typed value changes"
+    ]
+   },
+   {
+    "card": "205004",
+    "label": "MHD Benešov 4",
+    "lines": [
+     "MHD Benešov 2 + 4: leaves Benešov, Terminál for MŠ Úsměv from stand 3a (the Stand cell was blank)",
+     "No typed value changes"
+    ]
+   },
    {
     "card": "401",
     "label": "401",
@@ -3073,7 +3135,9 @@
        "lines": [
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
         "MHD Benešov 3 + 1 Terminál ends here",
-        "MHD Benešov 4 ends here"
+        "MHD Benešov 4 ends here",
+        "MHD Benešov 2 Mariánovice → Benešov, MŠ Úsměv :20",
+        "MHD Benešov 2 + 4 → Benešov, MŠ Úsměv :00/:40"
        ]
       },
       {
@@ -3095,11 +3159,11 @@
        "stand": "4a",
        "note": "PID stand 4 · 30 m south",
        "lines": [
-        "MHD Benešov 1 → Benešov, Albert :40",
         "MHD Benešov 2 + 4 → Benešov, Konopiště, informační centrum 12:21, 14:21, 16:21, 18:21",
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
         "MHD Benešov 3 + 1 Terminál ends here",
-        "MHD Benešov 4 ends here"
+        "MHD Benešov 4 ends here",
+        "MHD Benešov 1 → Benešov, U Náhonu :21"
        ]
       },
       {
@@ -3126,7 +3190,8 @@
        "note": "PID stand 6 · in the middle",
        "lines": [
         "752 → Jílové u Prahy :00",
-        "753 → Neveklov 14:30, 18:30"
+        "753 → Neveklov 14:30, 18:30",
+        "752 Týnec → Týnec nad Sázavou 12:25, 14:25, 16:25, 18:25, 13:30, 15:30, 17:30, 19:30"
        ]
       },
       {
@@ -3162,7 +3227,8 @@
        "lines": [
         "750 → Louňovice pod Blaníkem 12:35, 14:35, 16:35, 18:35",
         "791 → Uhlířské Janovice 13:45, 15:45, 17:45, 19:45",
-        "798 → Sázava 12:15, 14:15, 16:15, 18:15"
+        "798 → Sázava 12:15, 14:15, 16:15, 18:15",
+        "791 Čejkovice → Český Šternberk 12:45, 14:45, 16:45, 18:45"
        ]
       }
      ]
@@ -3198,7 +3264,8 @@
        "note": "PID stand 10 · 20 m south",
        "lines": [
         "770 → Uhlířské Janovice 12:28, 14:28, 16:28, 18:28",
-        "796 → Pyšely :35"
+        "796 → Pyšely :35",
+        "770 Ostředek → Ostředek 13:28, 15:28, 17:28, 19:28"
        ]
       }
      ]

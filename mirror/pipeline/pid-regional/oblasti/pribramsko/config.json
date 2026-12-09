@@ -951,8 +951,14 @@
    "stands": {
     "Sedlčany, autobusové stanoviště": {
      "Tábor, autobusové nádraží": "5",
-     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V1"
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V1",
+     "Sedlec-Prčice, náměstí": "5"
     }
+   },
+   "stands_new": {
+    "Sedlčany, autobusové stanoviště": [
+     "Sedlec-Prčice, náměstí"
+    ]
    }
   },
   "471": {
@@ -2950,12 +2956,18 @@
     "Sedlčany, autobusové stanoviště": {
      "Benešov, Terminál": "2c",
      "Příbram, autobusové nádraží": "3b",
-     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V1"
+     "arrive": "arrives at Sedlčany, autobusové stanoviště, stand V1",
+     "Sedlčany, Sestrouň": "2a"
     },
     "Neveklov": {
      "Příbram, autobusové nádraží": "A1",
      "Benešov, Terminál": "B1"
     }
+   },
+   "stands_new": {
+    "Sedlčany, autobusové stanoviště": [
+     "Sedlčany, Sestrouň"
+    ]
    }
   }
  },
@@ -3131,9 +3143,11 @@
        "stand": "3a",
        "note": "PID stand 3 · 10 m south-west",
        "lines": [
-        "MHD Benešov 1 ends here",
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
-        "MHD Benešov 4 ends here"
+        "MHD Benešov 3 + 1 Terminál ends here",
+        "MHD Benešov 4 ends here",
+        "MHD Benešov 2 Mariánovice → Benešov, MŠ Úsměv :20",
+        "MHD Benešov 2 + 4 → Benešov, MŠ Úsměv :00/:40"
        ]
       },
       {
@@ -3141,8 +3155,9 @@
        "note": "",
        "lines": [
         "MHD Benešov 1 → Benešov, Albert :40",
-        "MHD Benešov 3 ends here",
-        "MHD Benešov 3 → Benešov, Vidlákova Lhota :40"
+        "MHD Benešov 3 + 1 Terminál ends here",
+        "MHD Benešov 3 + 1 Terminál → Benešov, Albert :20",
+        "MHD Benešov 3 + 1 Terminál → Benešov, Vidlákova Lhota :40"
        ]
       }
      ]
@@ -3154,18 +3169,18 @@
        "stand": "4a",
        "note": "PID stand 4 · 30 m south",
        "lines": [
-        "MHD Benešov 1 ends here",
-        "MHD Benešov 1 → Benešov, Albert :40",
         "MHD Benešov 2 + 4 → Benešov, Konopiště, informační centrum 12:21, 14:21, 16:21, 18:21",
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
-        "MHD Benešov 4 ends here"
+        "MHD Benešov 3 + 1 Terminál ends here",
+        "MHD Benešov 4 ends here",
+        "MHD Benešov 1 → Benešov, U Náhonu :21"
        ]
       },
       {
        "stand": "4b",
        "note": "",
        "lines": [
-        "MHD Benešov 3 ends here"
+        "MHD Benešov 3 + 1 Terminál ends here"
        ]
       },
       {
@@ -3185,7 +3200,8 @@
        "note": "PID stand 6 · in the middle",
        "lines": [
         "752 → Jílové u Prahy :00",
-        "753 → Neveklov 14:30, 18:30"
+        "753 → Neveklov 14:30, 18:30",
+        "752 Týnec → Týnec nad Sázavou 12:25, 14:25, 16:25, 18:25, 13:30, 15:30, 17:30, 19:30"
        ]
       },
       {
@@ -3221,7 +3237,8 @@
        "lines": [
         "750 → Louňovice pod Blaníkem 12:35, 14:35, 16:35, 18:35",
         "791 → Uhlířské Janovice 13:45, 15:45, 17:45, 19:45",
-        "798 → Sázava 12:15, 14:15, 16:15, 18:15"
+        "798 → Sázava 12:15, 14:15, 16:15, 18:15",
+        "791 Čejkovice → Český Šternberk 12:45, 14:45, 16:45, 18:45"
        ]
       }
      ]
@@ -3257,7 +3274,8 @@
        "note": "PID stand 10 · 20 m south",
        "lines": [
         "770 → Uhlířské Janovice 12:28, 14:28, 16:28, 18:28",
-        "796 → Pyšely :35"
+        "796 → Pyšely :35",
+        "770 Ostředek → Ostředek 13:28, 15:28, 17:28, 19:28"
        ]
       }
      ]
@@ -3486,8 +3504,10 @@
        "note": "PID stand 2 · in the middle",
        "lines": [
         "450 Milevsko → Milevsko 16:15",
+        "450 Milevsko → Milevsko 18:15",
+        "450 Obděnice → Petrovice [PB 2] 13:15, 15:15, 17:15, 19:15",
         "450 → Petrovice [PB 2] 12:50, 14:50, 16:50, 18:50",
-        "754 → Benešov :15"
+        "754 Sestrouň → Sedlčany, Sestrouň 13:10, 15:10, 17:10, 19:10"
        ]
       },
       {
@@ -3548,6 +3568,7 @@
        "stand": "5",
        "note": "PID stand 5 · 15 m north-east",
        "lines": [
+        "454 Sedlec-Prčice → Sedlec-Prčice 13:15, 15:15, 17:15, 19:15",
         "454 → Tábor 12:15, 14:15, 16:15, 18:15",
         "513 → Sedlec-Prčice"
        ]

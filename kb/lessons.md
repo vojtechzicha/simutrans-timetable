@@ -659,3 +659,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   (redesigned 25 Oct, roster of 22 Oct), so 16 lines had a bus too many or too few, and 662's fourth bus was not on its page.
   Compare buses listed with buses needed on every line before publishing, and rerun the roster step after every redesign.
   A line whose only bus is counted elsewhere says so and names the type, not "no bus ran this line".
+- **10 Dec:** 341 Libeř had a timing point at Dolní Břežany with no stand, and 32 other rows too. `08c_real_stands.py` gave a
+  trip's stand to the first Simutrans line of the PID line that passes the trip's destination *town*: a short service (Libeř lies
+  on the way to Jílové) or a town bus (every MHD Říčany trip ends in Říčany) left its stand on another row, some of them wrong.
+  It now matches each trip to its own leg (`--merge` fills in and corrects, keeps hand-set stands). A blank Stand cell at a hub
+  is a fault: check for one before publishing. Stands filled in later are yellow (`stands_new` in `lines.json`).

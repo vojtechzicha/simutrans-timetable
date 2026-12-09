@@ -947,8 +947,14 @@
     "Kralupy nad Vltavou, železniční stanice": {
      "arrive": "arrives at Kralupy nad Vltavou, železniční stanice, stand 1",
      "Kralupy nad Vltavou, obchodní centrum": "1",
-     "Mělník, autobusové nádraží": "3a"
+     "Mělník, autobusové nádraží": "3a",
+     "Nelahozeves, u starého mostu": "3a"
     }
+   },
+   "stands_new": {
+    "Kralupy nad Vltavou, železniční stanice": [
+     "Nelahozeves, u starého mostu"
+    ]
    }
   },
   "468": {
@@ -1642,8 +1648,14 @@
    "stands": {
     "Kralupy nad Vltavou, železniční stanice": {
      "Kralupy nad Vltavou, obchodní centrum": "1",
-     "Zákolany": "2"
+     "Zákolany": "2",
+     "Kralupy nad Vltavou, Minice": "2"
     }
+   },
+   "stands_new": {
+    "Kralupy nad Vltavou, železniční stanice": [
+     "Kralupy nad Vltavou, Minice"
+    ]
    }
   },
   "377": {
@@ -1965,8 +1977,10 @@
        "note": "PID stand 1 · 25 m east",
        "lines": [
         "466 ends here",
+        "466 → Kralupy n.Vlt.",
         "466 → Kralupy nad Vltavou, obchodní centrum :03",
         "856 → Velvary :25",
+        "857 Minice → Kralupy nad Vltavou, obchodní centrum 13:55, 15:55, 17:55, 19:55",
         "857 ends here",
         "857 → Kralupy nad Vltavou, obchodní centrum 12:55, 14:55, 16:55, 18:55"
        ]
@@ -1982,8 +1996,9 @@
        "lines": [
         "620 → Kladno :25",
         "646 ends here",
+        "856 → Kralupy nad Vltavou, Zeměchy :25",
         "856 → Velvary :25",
-        "857 → Kralupy nad Vltavou, obchodní centrum 12:55, 14:55, 16:55, 18:55",
+        "857 Minice → Kralupy nad Vltavou, Minice 13:55, 15:55, 17:55, 19:55",
         "857 → Zákolany 12:55, 14:55, 16:55, 18:55"
        ]
       }
@@ -1997,6 +2012,7 @@
        "note": "PID stand 3 · 30 m north-east",
        "lines": [
         "370 → Praha 12:16, 14:16, 16:16, 18:16, 12:56, 14:56, 16:56, 18:56, 13:26, 15:26, 17:26, 19:26, 13:56, 15:56, 17:56, 19:56",
+        "466 Nelahozeves → Nelahozeves :25",
         "466 → Mělník :55",
         "470 → Mělník",
         "473 → Neratovice 12:55, 14:55, 16:55, 18:55",
@@ -2011,7 +2027,7 @@
        "lines": [
         "370 → Praha 12:16, 14:16, 16:16, 18:16, 12:56, 14:56, 16:56, 18:56, 13:26, 15:26, 17:26, 19:26, 13:56, 15:56, 17:56, 19:56",
         "372 → Praha 12:55, 14:55, 16:55, 18:55",
-        "466 → Mělník :55",
+        "466 Nelahozeves → Nelahozeves :25",
         "470 → Obříství"
        ]
       }

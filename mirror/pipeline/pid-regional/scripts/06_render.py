@@ -114,6 +114,8 @@ def leg_rows(s, timed=(), stands=None, L_=None):
     def stand_of(stop, to):
         d = stands.get(stop) or {}
         return d.get(to) or d.get('*')
+    snew = CF['lines'].get(L_, {}).get('stands_new', {})     # stands filled in since the last build: yellow (owner, 10 Dec 2026)
+    def yel(stop, *to): return ' style="background:#ffd84d;color:#201b1c"' if any(t in snew.get(stop, []) for t in to) else ''
     P = s['every']; rows = []; thr = through_legs(L_, s)
     for i, g in enumerate(s['legs']):
         if i - 1 in thr: continue          # the second half of a through bus: shown in the row before
@@ -123,7 +125,7 @@ def leg_rows(s, timed=(), stands=None, L_=None):
         # which stand the line uses at a transfer stop (lines.json stands; owner, 3 Dec 2026: "mark each line which takes which
         # stand ... so I don't accidently put more than one line to one")
         if stands.get(end, {}).get('arrive'): stop += f'<br><small>{E(stands[end]["arrive"])}</small>'
-        stc = (f'<td class="n"><b>{E(stand_of(g["fr"], end) or stand_of(g["fr"], g["to"]) or "")}</b></td>' if stands else '')
+        stc = (f'<td class="n"{yel(g["fr"], end, g["to"])}><b>{E(stand_of(g["fr"], end) or stand_of(g["fr"], g["to"]) or "")}</b></td>' if stands else '')
         if g['untimed']:
             rows.append(f'<tr><td>{stop}</td>{stc}<td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable (empty return; leaves on arrival), {g["rt"]} min</td></tr>')
             continue
@@ -186,7 +188,7 @@ def leg_rows(s, timed=(), stands=None, L_=None):
             dev = max(k.get('dev') or [0])
             _sl = stand_of(k['stop'], g['to'])
             rows.append(f'<tr><td>{E(k["stop"])} <span class="arr">→ {E(g["to"])}</span><br><small>timing point on the way, real minute</small></td>'
-                        + (f'<td class="n"><b>{E(_sl or "")}</b></td>' if stands else '') + f'<td class="n sv">{tp}</td><td class="n">{koff}</td><td>{kal}</td><td class="fit">{k["rt"]} min after {E(g["fr"].split(", ")[-1])}; '
+                        + (f'<td class="n"{yel(k["stop"], g["to"])}><b>{E(_sl or "")}</b></td>' if stands else '') + f'<td class="n sv">{tp}</td><td class="n">{koff}</td><td>{kal}</td><td class="fit">{k["rt"]} min after {E(g["fr"].split(", ")[-1])}; '
                         + (f'on the real minute' if dev == 0 else f'up to {dev} min off the real minute (as the slot at the terminal)') + '</td></tr>')
     return ''.join(rows)
 
@@ -465,7 +467,7 @@ if _trs:
                'Every line of the connections there has a timed entry at its real minute, so the buses can meet in the game. A bay '
                'holds one bus: PID\'s stands keep their numbers, and a stand where buses stand at once is a row of bays (A1, A2 or 2a, '
                '2b; 1 is the bay reached last, for the bus that comes in first). Lines that never meet there share a bay. Each card '
-               'gives its bay in the Stand column.</p>'
+               'gives its bay in the Stand column.' + (' A yellow stand was filled in or corrected on 10 December.' if any(x_.get('stands_new') for x_ in CF['lines'].values()) else '') + '</p>'
                '<div class="types"><table class="tlist"><thead><tr><th>Stop</th><th>Direction</th><th>Stand</th><th>Lines</th></tr></thead><tbody>'
                + ''.join(_trs) + '</tbody></table></div>')
 if st_html: st_html = '<h2 id="stations">Transfer stops</h2>' + st_html
