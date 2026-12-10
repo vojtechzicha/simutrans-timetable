@@ -4,8 +4,10 @@ Praha – Přerov – Břeclav – Bratislava. On the Trains long distance sheet
 Built lines (ported from MD-CR v4, archive "MD-CR.html"): R9, R9 Havlíčkův Brod – Brno, R19, LE Bratislava. Fewest moves:
 the same structure, retimed to JR2027.
 - R9 is run by RegioJet from 13 Dec 2026 (trains 14xx). Praha – Brno every 2 h (Praha hl. n. L:02, Brno L:20); the
-  other hours now go Praha – Jihlava (not built in the game, not modelled). No depot runs in the data any more: the
-  depot ends keep the R9 / R19 rule (15 min beyond the real terminus at both cities).
+  other hours go Praha – Jihlava město (owner, 10 Dec 2026: the full R9 belongs on the sheet, although the save of 2 Dec
+  has no train to Jihlava): its own card, R9 Jihlava. The depot ends keep the R9 / R19 rule (15 min beyond the real
+  terminus): the daytime trains have no depot run in the data (only R 1401 / 1403 in the morning and R 1432 / 1436 in the
+  evening run from and to Praha-Malešice).
 - R19 keeps its trains (R 869 / R 866) and its real Praha Jih runs.
 New on this sheet (in the save from older MD-CR versions, free redesign): Ex3 Budapest, Ex3 Wien (real Praha Jih runs),
 RegioJet Budapest via Wien and RegioJet Bratislava (real Praha-Malešice runs). Foreign ends as the game has them
@@ -42,6 +44,9 @@ def legs(by):
     # R9 Havlíčkův Brod – Brno: R 1447 Havlíčkův Brod 16:01 → Brno 17:43, R 1442 Brno 18:20 → Havlíčkův Brod 19:57
     U.depot(by, 'R9 HB Brno in', BH, BO, t_a=U.at(by, '1447', BH, 'arr'))
     U.depot(by, 'R9 HB Brno out', BO, BH, t_b=U.at(by, '1442', BH))
+    # R9 Jihlava (RegioJet): out R 1419 Praha-Vršovice 13:52 → Jihlava město 16:26; back R 1426 15:32 → 18:03
+    U.depot(by, 'R9 Jihlava depot out', PO, PV, t_b=U.at(by, '1419', PV))
+    U.depot(by, 'R9 Jihlava depot in', PV, PO, t_a=U.at(by, '1426', PV, 'arr'))
     # R19: R 869 / R 866, real Praha Jih runs; Brno depot 15 min
     U.depot(by, 'R19 Brno in', BH, BO, t_a=U.at(by, '869', BH, 'arr'))
     U.depot(by, 'R19 Brno out', BO, BH, t_b=U.at(by, '866', BH))
@@ -67,6 +72,8 @@ def wp(pairs):
 
 
 R9_OUT, R9_IN = '1417', '1434'
+JI_OUT, JI_IN = '1419', '1426'
+JI = 'Jihlava město'
 LE_OUT, LE_IN = 'LE 1245 Bratislava', 'LE 1246 Bratislava'
 
 LINES = [
@@ -83,6 +90,20 @@ LINES = [
             'RegioJet runs R9 from 13 December 2026. Praha – Havlíčkův Brod – Brno every 2 h: Praha hl. n. L:02, Brno in S:40; back from Brno L:20, Praha hl. n. S:59.',
             'Depot ends: Praha odstavné nádraží 15 min before the Praha-Vršovice departure and 15 min after its arrival; Brno odstavné nádraží 15 min after the Brno arrival and before the departure. Brno keeps its real stay.',
             'Timed: the termini, Praha hl. n., Kolín, Havlíčkův Brod and Tišnov both ways, Brno-Královo Pole (the stop before Brno hl. n.).',
+        ],
+    },
+    {
+        'id': 'r9-jihlava', 'name': 'R9 Jihlava', 'area': A_R, 'svc': '9', 'inv_svcs': {'9'}, 'every': 120, 'cat': 'R', 'min_turn': 0,
+        'B': JI,
+        'legs': ['R9 Jihlava depot out', JI_OUT, JI_IN, 'R9 Jihlava depot in'],
+        'turns': [0, 10, 0, 5],
+        'wait_points': wp([((JI_OUT, PH), IMP), ((JI_OUT, 'Kolín'), IMP), ((JI_OUT, 'Havlíčkův Brod'), IMP),
+                           ((JI_IN, 'Havlíčkův Brod'), IMP), ((JI_IN, 'Kolín'), IMP), ((JI_IN, PH), IMP)]),
+        'notes': [
+            'Praha – Havlíčkův Brod – Jihlava město every 2 h, in the hours between the Brno trains: Praha hl. n. S:02, Jihlava město in S:26; back from Jihlava město L:32, Praha hl. n. L:59. With R9 to Brno there is a train every hour Praha – Havlíčkův Brod.',
+            'Praha end as on R9 (Praha odstavné nádraží 15 min beyond Praha-Vršovice). Jihlava město keeps the real 1 h 06 min stay.',
+            'The save of 2 December 2026 has no train to Jihlava: it needs the track Havlíčkův Brod – Jihlava – Jihlava město with both stations.',
+            'Timed: the termini, Praha hl. n., Kolín and Havlíčkův Brod both ways.',
         ],
     },
     {
@@ -194,6 +215,7 @@ LE = {
 LINES.append(LE)
 VEHICLES = {
     'r9': 'Vehicles: RegioJet from 13 December 2026 (locomotive with RegioJet coaches; the exact type is to confirm).',
+    'r9-jihlava': 'Vehicles: as R9 (RegioJet).',
     'r9-hb': 'Vehicles: as R9 (RegioJet).',
     'r19': 'Vehicles: as in 2026 (ČD: locomotive with coaches).',
     'ld-ex3-budapest': 'Vehicles: as in 2026 (ČD, ZSSK and MÁV EC / rj: locomotive with coaches).',
@@ -210,14 +232,15 @@ def both(*pairs):
     return {p for a, b in pairs for p in ((a, b), (b, a))}
 
 
-LISTED = both(('Praha-Vršovice', 'Havlíčkův Brod'), ('Žďár nad Sázavou', 'Praha-Vršovice'), ('Žďár nad Sázavou', 'Havlíčkův Brod'),
+LISTED = both(('Žďár nad Sázavou', 'Praha-Vršovice'), ('Žďár nad Sázavou', 'Havlíčkův Brod'),
               ('Česká Třebová', 'Březová nad Svitavou'), ('Letovice', 'Brno hl. n.'), ('Praha-Vršovice', 'Česká Třebová'),
               ('Pardubice hl. n.', 'Kolín'), ('Pardubice hl. n.', 'Praha hl. n.'), ('Česká Třebová', 'Pardubice hl. n.'),
               ('Česká Třebová', 'Praha hl. n.'), ('Břeclav', 'Brno hl. n.'), ('Kúty', 'Břeclav'), ('Brno hl. n.', 'Kúty'),
               ('Břeclav', 'Pardubice hl. n.'), ('Pardubice hl. n.', 'Praha-Zahradní Město'), ('Brno hl. n.', 'Brno-Židenice'),
               ('Praha hl. n.', 'Olomouc hl. n.'), ('Praha hl. n.', 'Přerov'), ('Olomouc hl. n.', 'Kolín'), ('Česká Třebová', 'Břeclav'))
+LISTED.add(('Havlíčkův Brod', 'Praha-Vršovice'))  # R 1402 Žďár nad Sázavou – Praha, seen from R9 Jihlava
 NOT_MODELLED = [
-    '<b>R9 Praha – Havlíčkův Brod – Jihlava město:</b> the R9 trains in the even hours from Praha (hl. n. S:02) and back from Jihlava město at L:32. Jihlava is not built in the game.',
+    '<b>Other trains at Jihlava:</b> R11 Brno – Jihlava – České Budějovice and the local trains (Havlíčkův Brod – Jihlava, Třebíč, Tábor, Slavonice, Znojmo).',
     '<b>Single R9 and R19 trains:</b> R 1402 Žďár nad Sázavou 4:29 – Praha-Vršovice; R 877 Praha-Vršovice 19:48 – Česká Třebová; the R19 Česká Třebová – Brno train.',
     '<b>Ex3 single trains:</b> rj 271 Brno 6:18 – Kúty, rj 578 Brno 7:25 – Praha-Vršovice, rj 579 Praha 0:01 – Brno, rj 50 Břeclav 22:41 – Brno, rj 577 / 576 at night; rj 251 / 250 Bad Schandau – Praha – Břeclav run in Ex3 Wien\'s slots south of Praha.',
     '<b>RegioJet Praha – Brno only:</b> RJ 1049 and 1053 Praha-Zahradní Město – Brno (18:05, 20:05), RJ 1040 and 1042 Brno – Praha (5:03, 6:08).',
@@ -226,6 +249,7 @@ NOT_MODELLED = [
 SHARED = {
     A_R: [
         'R9 and R19 share Praha-Vršovice – Kolín and Brno: R9 leaves Praha hl. n. at L:02, R19 at L:58. Each line\'s depot ends are its own (Praha and Brno odstavné nádraží).',
+        'R9 and R9 Jihlava share Praha – Havlíčkův Brod: from Praha hl. n. L:02 to Brno, S:02 to Jihlava. At Havlíčkův Brod the Jihlava train and the branch to Brno both leave at S:01 (every 4 h), as in reality.',
         'R9 and R9 Havlíčkův Brod – Brno share Havlíčkův Brod – Brno: towards Brno R9 in odd hours, the branch S:01 every 4 h.',
     ],
     A_EX: [
@@ -238,6 +262,7 @@ SHARED = {
 # real trains of each line, from the data: (leg, line numbers, from, to, must end at `to`)
 REAL = {
     'r9': [(R9_OUT, {'9'}, PV, 'Brno-Královo Pole', False), (R9_IN, {'9'}, BH, PV, True)],
+    'r9-jihlava': [(JI_OUT, {'9'}, PV, JI, True), (JI_IN, {'9'}, JI, PV, False)],
     'r9-hb': [('1447', {'9'}, 'Havlíčkův Brod', BH, True, 'Havlíčkův Brod'), ('1442', {'9'}, BH, 'Havlíčkův Brod', True)],
     'r19': [('869', {'19'}, PH, BH, True), ('866', {'19'}, BH, PH, False)],
     'ld-ex3-budapest': [('EC 281 Budapest', EX3, PH, KU, True), ('EC 278 Budapest', EX3, KU, PH, False)],

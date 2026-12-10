@@ -673,3 +673,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **10 Dec:** "can you make sure this is included in our sheets?" with a link to PID's Facebook post (Brandýs, 4 Jan 2027). The post
   names only highlights; pid.cz's notice and article list every line, with draft PDFs. The sheets took the drafts at once
   (`rules/bus-sheets.md`), with the recheck on the trigger list.
+- **10 Dec:** "where is R9 to Jihlava? I expect full R9 to be in". Half of R9's trains sat under Not modelled because no train in the
+  save goes to Jihlava yet. A missing station in the save is something to build, not a reason to drop half a line
+  (`rules/rail-sheets.md`). Same message: the München trains still said Ex6, though the JR2027 data numbers them 36. At a timetable
+  change, check every card's name against the line number in the data.

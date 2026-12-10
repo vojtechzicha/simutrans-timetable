@@ -75,6 +75,8 @@ variants on 7 Dec).
 - **Track ends:** Rokycany, Blatná, Čimelice (west), Veselí nad Lužnicí (Praha – Tábor line), Blatno u Jesenice, Most (U12),
   Ústí nad Labem on the S4 corridor. The save export of 2 Dec 2026 has stations but no track graph: the ODIS sheet and U1 cut at
   the last station the save has, and list the ends for the owner to confirm. Lovosice branches not built; Mšeno built but no workday trains. Treat these as hard ends.
+- **"No train in the save goes there" is not a track end** for a line the owner is building: model it to its real terminus and say
+  on the card what has to be built (R9 to Jihlava město, owner, 10 Dec 2026).
 - **Praha – Benešov – Tábor is double track** (owner, 2 Dec 2026); Heřmaničky is a halt, not a station, so nothing can be
   timed to wait there. `check_track.py` infers single track wherever real trains never meet on open line: on a line the owner
   says is double track, its open-line flags are false; ask before acting on a flag on an unknown line.
@@ -96,7 +98,7 @@ variants on 7 Dec).
 The owner merged every rail sheet into three: **Trains: PID**, **Trains: ODIS** and **Trains: long distance**, on JR2027.
 - **Sorting:** PID = lines with a PID number (CIS 10xx / 11xx), plus the non-PID regional lines that were on the Prague-region
   sheets or join them (U-lines, 010/260, 212 to Havlíčkův Brod) as "neighbouring lines"; long distance = lines with a national
-  number (Ex, R9/R16–R26, IC, LE, RJ, R8); ODIS = the Moravian-Silesian regional lines.
+  number (Ex, R9/R16–R26, IC, LE, RJ, R8; a card's name is the number in the data: Ex36, not Ex6, to München); ODIS = the Moravian-Silesian regional lines.
 - **Build:** `python pipeline/local-rail/build_trains.py pid|odis|long|all`. Each part is a `jr27_*.py` script on the shared
   builder, built in its own process (`RAIL_YEAR=2027`, `RAIL_PART`); `jr27_parts/*.json` lists the parts, which 2026 card each
   new card continues (`old`), the 2026 cards that disappear (`gone`) and the save lines each card stands for (`save`).

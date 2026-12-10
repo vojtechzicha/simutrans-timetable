@@ -5618,7 +5618,7 @@
    ],
    "region": "Rail — long distance",
    "kind": "rail-design",
-   "summary": "The long-distance trains in the game (Ex, R, IC, Leo Express, RegioJet) on JR2027, with depot ends and foreign ends. 36 lines, 120 vehicles.",
+   "summary": "The long-distance trains in the game (Ex, R, IC, Leo Express, RegioJet) on JR2027, with depot ends and foreign ends. 37 lines, 124 vehicles.",
    "pipeline": "pipeline/local-rail",
    "build": "python pipeline/local-rail/build_trains.py long",
    "fetch": "python pipeline/md-cr/scripts/01_parse.py --year 2027 (JR2027.ZIP in md-cr/data/raw/jr2027/); vagonweb in the owner's Chrome",
@@ -5685,6 +5685,11 @@
      "at": "2026-12-02T18:35:34.000Z",
      "version": 3,
      "note": "In the game: route changes in one direction listed (e.g. R49 Olbramovice back via Praha-Malešice)"
+    },
+    {
+     "at": "2026-12-10T18:38:34.000Z",
+     "version": 4,
+     "note": "New line R9 Jihlava (Praha – Jihlava město every 2 h, 4 vehicles); the München trains are called Ex36"
     }
    ]
   }

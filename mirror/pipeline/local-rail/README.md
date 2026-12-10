@@ -194,7 +194,7 @@ From build_s4.py, same structure; JR2027 Mon–Fri 11–15 Jan 2027.
 From build_beroun.py and build_s5.py; JR2027 Mon–Fri 11–15 Jan 2027.
 - R16 (R 762 / 771) cut at Rokycany: Praha :04 (was :05), Rokycany :33; Beroun timed. 3 vehicles.
 - Ex6 Cheb (IC 560 / 561, cut at the Rokycany passing minute): Vysočany S:15, Praha S:35, Rokycany S:10. 2 vehicles.
-- Ex6 München (EC 352 / alex 357): from JR2027 the trains start and end at Praha-Holešovice, not Vysočany; CIS line 36 or none,
+- Ex36 München (EC 352 / alex 357; card id ex6m, Ex6/1 in the save; named Ex36 since 10 Dec 2026): from JR2027 the trains start and end at Praha-Holešovice, not Vysočany; CIS line 36 or none,
   so load() builds the Rokycany copies by train number (35x / 36x, 55x / 56x). Holešovice L:16, Praha L:35, Rokycany L:10. 2 vehicles.
 - R26 (R 1172 / 1171, Malešice depot runs from raw): Malešice L:02 → Praha L:13, out L:22; back Praha S:29 → Malešice S:48.
   The depot run now meets the next departure: 3 vehicles (2026: 4).
@@ -216,6 +216,7 @@ Helpers in jr27_ld_util.py (own process only): FULL names for JR2027 abbreviatio
 | Line | Trains | Every | Vehicles |
 |---|---|---|---|
 | R9 (built) | R 1417 / 1434, RegioJet from 13 Dec 2026; depot ends 15 min (no depot runs in JR2027) | 120 | 5 (was 6) |
+| R9 Jihlava (new, 10 Dec 2026) | R 1419 / 1426, real 66-min Jihlava město turn; Praha depot end as R9 | 120 | 4 |
 | R9 Havlíčkův Brod – Brno (built) | R 1447 / 1442, real 4-min Havlíčkův Brod turn | 240 | 1 (was 2) |
 | R19 (built) | R 869 / 866, real Praha Jih runs | 120 | 5 |
 | Ex3 Budapest | EC 281 / 278, Praha Jih runs, Kúty – Bratislava – Budapest | 120 | 5 |
@@ -224,7 +225,7 @@ Helpers in jr27_ld_util.py (own process only): FULL names for JR2027 abbreviatio
 | RJ Bratislava | RJ 1043 / 1048, Praha-Malešice runs | 240 | 3 |
 | LE Bratislava (built) | LE 1245 / 1246, Praha turn 20 min (return later than real) | 480 | 2 |
 
-- R9 in JR2027: RegioJet, Praha hl. n. :02 every hour alternating Brno (odd hours) and Jihlava (even hours; Jihlava not in the save: not modelled). R9 no longer stops at Křižanov (the save line has it as a stop).
+- R9 in JR2027: RegioJet, Praha hl. n. :02 every hour alternating Brno (odd hours) and Jihlava (even hours; the card R9 Jihlava, owner 10 Dec 2026: "I expect full R9 to be in"; no train in the save of 2 Dec goes to Jihlava, Os225 and Os224/1 are empty placeholders). RegioJet's only R9 empty runs are Praha-Vršovice – Praha-Malešice (R 1401, 1403 in the morning, 1432, 1436 in the evening, 7 min); Praha Jih has ČD trains only; R 1401 and 1421 end at Brno dolní nádraží. The depot end (ONJ, the owner's rule) is open: the owner asked on 10 Dec where RegioJet waits, to solve later. R9 no longer stops at Křižanov (the save line has it as a stop).
 - The stop before Brno hl. n. is timed on every leg into Brno (owner rule); Brno keeps its real stay.
 - Save lines: R09/1 = 50, R09/2 = 2639, R19/1 = 35, Ex3/2 = 2636 (Budapest) and 1897 (Wien), RJ2/1 = 1899, RJ2/2 = 2637, LE2/1 = 2638. The save's depot stops are "Praha ONJ - skupina A/C" and "Brno - odstavné nádraží Jih, koleje A" (the save check does not equate them with the card's names).
 - Works: none found for these trains (CIS 2027/2026-12 change files; no 2027 ČD works PDFs for KJŘ 010, 250, 260, 300, 330, 340 on 2 Dec 2026).

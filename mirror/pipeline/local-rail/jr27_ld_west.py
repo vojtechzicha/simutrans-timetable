@@ -1,11 +1,11 @@
-"""JR2027 part: long-distance trains west of Praha (R16, Ex6 Cheb, Ex6 München, R26) and R24 Praha – Kladno – Rakovník.
+"""JR2027 part: long-distance trains west of Praha (R16, Ex6 Cheb, Ex36 München, R26) and R24 Praha – Kladno – Rakovník.
 On the Trains long distance sheet (build_trains.py long).
 
 From build_beroun.py (10–15 Oct 2026) and build_s5.py (14 Oct 2026), same structure:
 - R16 cut at Rokycany (game track end), joining the real :26 in / :33 out there (R 762 / R 771).
-- Ex6 Cheb (IC 560 / 561) and Ex6 München (EC 352 / alex RE 357) cut at Rokycany, which they pass without stopping
+- Ex6 Cheb (IC 560 / 561) and Ex36 München (EC 352 / alex RE 357) cut at Rokycany, which they pass without stopping
   (copies cut at the passing minute). JR2027: the München trains start and end at Praha-Holešovice instead of
-  Praha-Vysočany, and carry CIS line 36 (EC) or none (alex); the Cheb trains still use Praha-Vysočany (line 6).
+  Praha-Vysočany, and carry CIS line 36 (EC; hence the card's name Ex36, owner 10 Dec 2026; the id stays ex6m for the built mark) or none (alex); the Cheb trains still use Praha-Vysočany (line 6).
 - R26 cut at Čimelice, from and to the depot Praha-Malešice on the real empty runs of R 1172 / R 1171.
 - R24: Masarykovo nádraží is open again from 13 Dec 2026, so R24 runs Praha Masarykovo nádraží – Rakovník on R 1226 /
   R 1229 (2026: from Praha-Bubny during the closure); 7-min turn at Masarykovo (in :53, out :00), as in reality.
@@ -94,7 +94,7 @@ LINES = [
         ],
     },
     {
-        'id': 'ex6m', 'name': 'Ex6 München', 'area': A_PL, 'svc': 'ex6m', 'every': 120, 'inv_svcs': {'-'},
+        'id': 'ex6m', 'name': 'Ex36 München', 'area': A_PL, 'svc': 'ex6m', 'every': 120, 'inv_svcs': {'-'},
         'legs': ['352' + RTAG, '357' + RTAG], 'cut_at': [ROK],
         'turns': [21, 10],
         'wait_points': {},
@@ -150,16 +150,16 @@ def ex6_real():
 
 LISTED = set()
 NOT_MODELLED = [
-    '<b>Beyond the game\'s track ends:</b> R16 and Ex6 beyond Rokycany (Plzeň, Klatovy, Železná Ruda, Cheb, München); R26 beyond Čimelice (Písek – České Budějovice, also the Písek – České Budějovice shorts R 1160, 1162, 1163, 1168 and 1175); R24\'s R 1590 Praha 11:00 → Rakovník → Bečov nad Teplou beyond Rakovník.',
+    '<b>Beyond the game\'s track ends:</b> R16, Ex6 and Ex36 beyond Rokycany (Plzeň, Klatovy, Železná Ruda, Cheb, München); R26 beyond Čimelice (Písek – České Budějovice, also the Písek – České Budějovice shorts R 1160, 1162, 1163, 1168 and 1175); R24\'s R 1590 Praha 11:00 → Rakovník → Bečov nad Teplou beyond Rakovník.',
     '<b>Through trains Plzeň – Praha – Ostrava / Bohumín</b> (SC / IC 503, 504, 512, 515): once or twice a day, at other minutes.',
-    '<b>Ex6 Cheb trains that start or end at Praha hl. n.</b> (IC 551, 553, 564, 565, 566, 567, 550) and the Ex6 München trains outside the pattern (362 Holešovice 5:13, 365 Plzeň 7:00, 364 Holešovice 19:16 → Plzeň); the München trains leave Holešovice at :06 – :19, so the game uses the :16 of EC 352.',
+    '<b>Ex6 Cheb trains that start or end at Praha hl. n.</b> (IC 551, 553, 564, 565, 566, 567, 550) and the Ex36 München trains outside the pattern (362 Holešovice 5:13, 365 Plzeň 7:00, 364 Holešovice 19:16 → Plzeň); the München trains leave Holešovice at :06 – :19, so the game uses the :16 of EC 352.',
     '<b>R16 at other minutes:</b> R 751 Plzeň 4:22 → Praha and R 748 Praha 23:44 → Plzeň.',
     '<b>R24 at other minutes:</b> R 1221 Rakovník 5:16 and R 1223 Rakovník 7:25.',
     '<b>Engineering works</b> (pid.cz and ČD works timetables, checked 2 December 2026): none long-term on these lines in JR2027; the Praha-Radotín – Beroun and Praha-Smíchov works of November 2026 are over.',
 ]
 SHARED = {
     A_PL: [
-        'From Praha hl. n.: R16 every hour at :04, Ex6 Cheb S:35, Ex6 München L:35. Ex6 passes Beroun without stopping.',
+        'From Praha hl. n.: R16 every hour at :04, Ex6 Cheb S:35, Ex36 München L:35. Ex6 and Ex36 pass Beroun without stopping.',
     ],
     A_PB: [
         'R26 shares Praha – Beroun with R16 and Beroun – Příbram with S60 (Trains PID sheet).',

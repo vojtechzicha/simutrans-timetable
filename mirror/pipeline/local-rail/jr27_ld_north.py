@@ -155,7 +155,7 @@ NOT_MODELLED = [
     '<b>R15 at other minutes:</b> early R 601 (Teplice 4:50), R 603 (Klášterec 4:37), R 618 (Praha 5:22) and R 620 (Ústí 4:48 → Cheb); late R 602 (Praha 21:47 → Teplice) and R 600 (Praha 22:47 → Ústí).',
     '<b>R20:</b> R 670 Praha hl. n. 23:42; the morning and evening empty runs at other minutes.',
     '<b>R23 at other minutes:</b> R 1301 Ústí 4:29, R 1303 Ústí 6:32 and R 1314 Kolín 21:26.',
-    '<b>alex trains from Furth im Wald</b> run on Praha hl. n. – Praha-Holešovice: they are the Ex6 München line (west of Praha).',
+    '<b>alex trains from Furth im Wald</b> run on Praha hl. n. – Praha-Holešovice: they are the Ex36 München line (west of Praha).',
     '<b>Engineering works</b> (pid.cz and ČD works timetables, checked 2 December 2026): Mondays 14 December 2026 – 8 November 2027, Ex5 ends at Děčín (no change to Ústí, modelled as is); Roudnice – Ústí day works 14 – 17 December 2026 touch only the S4 / U4 locals. Nothing else long-term on these lines.',
 ]
 SHARED = {
