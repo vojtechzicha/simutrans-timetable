@@ -297,7 +297,11 @@ def entry_diff(old, new):
             if a[2] != b[2]:
                 parts.append(f'also at {a[2] or "none"} → {b[2] or "none"}')
             ch.append(f'{where}: ' + ', '.join(parts))
-    lo, ln = stop_legs(old['stations']), stop_legs(new['stations'])
+    # the same station under two spellings (hlavní nádraží / hl. n.) is no change, and a depot is no stop
+    real_ = lambda legs: [[n for n in leg if not re.search(r'odstavn|ONJ|Praha Jih', n)] for leg in legs]
+    ln = real_(stop_legs(new['stations']))
+    spell = {norm(n): n for leg in ln for n in leg}
+    lo = [[spell.get(norm(n), n) for n in leg] for leg in real_(stop_legs(old['stations']))]
     if lo != ln:
         if len(lo) == len(ln):  # the same legs: compare each direction
             for k, (a, b) in enumerate(zip(lo, ln)):
@@ -311,7 +315,7 @@ def entry_diff(old, new):
                 if set(a) == set(b):
                     ch.append(f'stop order changed ({where}): ' + ' – '.join(b))
         else:
-            so, sn = stop_list(old['stations']), stop_list(new['stations'])
+            so, sn = [list(dict.fromkeys(n for leg in x for n in leg)) for x in (lo, ln)]
             ch.append('route changed: ' + ' / '.join(' – '.join(leg) for leg in ln))
             if set(sn) - set(so):
                 ch.append('stops added: ' + ', '.join(n for n in sn if n not in so))

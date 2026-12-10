@@ -6,7 +6,7 @@ Helpers in jr27_ld_util.py (own process only): FULL names for JR2027 abbreviatio
 |---|---|---|---|
 | R9 (built) | R 1417 / 1434, RegioJet from 13 Dec 2026; Praha-Malešice (empty runs of R 1401 out, R 1438 in), Brno odstavné nádraží 15 min | 120 | 5 (was 6) |
 | R9 Jihlava (new, 10 Dec 2026) | R 1419 / 1426, real 66-min Jihlava město turn; Praha-Malešice (empty runs of R 1403 out, R 1432 in) | 120 | 4 |
-| R9 Havlíčkův Brod – Brno (built) | R 1447 / 1442, real 4-min Havlíčkův Brod turn | 240 | 1 (was 2) |
+| R9 Havlíčkův Brod (built, card r9-hb) | R 1447 / 1442, real 4-min Havlíčkův Brod turn | 240 | 1 (was 2) |
 | R19 (built) | R 869 / 866, real Praha Jih runs | 120 | 5 |
 | Ex3 Budapest | EC 281 / 278, Praha Jih runs, Kúty – Bratislava – Budapest | 120 | 5 |
 | Ex3 Wien | rj 255 / 252, Praha Jih runs, Wien Hbf from Břeclav | 120 | 5 |

@@ -91,6 +91,7 @@ LINES = [
                            ((R9_IN, 'Tišnov'), IMP), ((R9_IN, 'Havlíčkův Brod'), IMP), ((R9_IN, 'Kolín'), IMP),
                            ((R9_IN, PH), IMP)]),
         'notes': [
+            'The trains no longer stop at Křižanov. In the save of 2 December no other line with trains stops there.',
             'RegioJet runs R9 from 13 December 2026. Praha – Havlíčkův Brod – Brno every 2 h: Praha hl. n. L:02, Brno in S:40; back from Brno L:20, Praha hl. n. S:59.',
             'Praha end: Praha-Malešice, on RegioJet\'s real empty runs: out S:39, Praha-Vršovice S:46; back Praha-Vršovice L:08, Malešice L:15. Brno end: Brno odstavné nádraží, 15 min each way, until RegioJet\'s real place is known.',
             'Timed: the termini, Praha hl. n., Kolín, Havlíčkův Brod and Tišnov both ways, Brno-Královo Pole (the stop before Brno hl. n.).',
@@ -111,8 +112,8 @@ LINES = [
         ],
     },
     {
-        'id': 'r9-hb', 'name': 'R9', 'area': A_R, 'svc': '9', 'inv_svcs': {'9'}, 'every': 240, 'cat': 'R', 'min_turn': 0,
-        'B': 'Brno odstavné nádraží',
+        'id': 'r9-hb', 'name': 'R9 Havlíčkův Brod', 'area': A_R, 'svc': '9', 'inv_svcs': {'9'}, 'every': 240, 'cat': 'R', 'min_turn': 0,
+        'B': BH,
         'legs': ['1447', 'R9 HB Brno in', 'R9 HB Brno out', '1442'],
         'turns': [0, 5, 0, 4],  # Havlíčkův Brod: the real 4-min turn (R 1440 in 15:57, R 1447 out 16:01)
         'extra_real': {'1442': ['1440', '1430', '1444']},
@@ -218,9 +219,9 @@ LE = {
 }
 LINES.append(LE)
 VEHICLES = {
-    'r9': 'Vehicles: RegioJet from 13 December 2026 (locomotive with RegioJet coaches; the exact type is to confirm).',
+    'r9': 'Vehicles: RegioJet 362.2 or 388.2 with six RegioJet coaches, until its new units arrive in 2027. The save of 2 December still has ČD trains here.',
     'r9-jihlava': 'Vehicles: as R9 (RegioJet).',
-    'r9-hb': 'Vehicles: as R9 (RegioJet).',
+    'r9-hb': 'Vehicles: as R9 (RegioJet; the save of 2 December still has ČD trains here).',
     'r19': 'Vehicles: as in 2026 (ČD: locomotive with coaches).',
     'ld-ex3-budapest': 'Vehicles: as in 2026 (ČD, ZSSK and MÁV EC / rj: locomotive with coaches).',
     'ld-ex3-wien': 'Vehicles: as in 2026 (ČD / ÖBB railjet).',
@@ -253,8 +254,8 @@ NOT_MODELLED = [
 SHARED = {
     A_R: [
         'R9 and R19 share Praha-Vršovice – Kolín and Brno: R9 leaves Praha hl. n. at L:02, R19 at L:58. In Praha the R9 trains go to Praha-Malešice and R19 to Praha odstavné nádraží; in Brno both go to Brno odstavné nádraží.',
-        'R9 and R9 Jihlava share Praha – Havlíčkův Brod: from Praha hl. n. L:02 to Brno, S:02 to Jihlava. At Havlíčkův Brod the Jihlava train and the branch to Brno both leave at S:01 (every 4 h), as in reality.',
-        'R9 and R9 Havlíčkův Brod – Brno share Havlíčkův Brod – Brno: towards Brno R9 in odd hours, the branch S:01 every 4 h.',
+        'R9 and R9 Jihlava share Praha – Havlíčkův Brod: from Praha hl. n. L:02 to Brno, S:02 to Jihlava. Every 4 h R9 Jihlava and R9 Havlíčkův Brod leave Havlíčkův Brod together at S:01, as in reality.',
+        'R9 and R9 Havlíčkův Brod share Havlíčkův Brod – Brno: from Havlíčkův Brod R9 at L:01, R9 Havlíčkův Brod at S:01 every 4 h.',
     ],
     A_EX: [
         'From Praha hl. n. towards Brno: Ex3 Budapest L:36, Ex3 Wien S:36, RegioJet every 2 h between them (Budapest and Bratislava alternate).',

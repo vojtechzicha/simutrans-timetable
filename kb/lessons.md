@@ -679,3 +679,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   change, check every card's name against the line number in the data.
 - **10 Dec:** "The odstavné nádraží is ČD, is it not?" R9 had passed to RegioJet and kept ČD's depot. The data had the answer: only
   ČD trains run to Praha Jih, and RegioJet's empty runs all go to Praha-Malešice, where its lines in the save wait already.
+- **10 Dec:** "So the rest of R9 is now working, well named etc?" The times were right, the page around them was not: two cards
+  both called R9, and a change list that told the owner to remove "Praha hlavní nádraží" and Brno odstavné nádraží because the 2026
+  sheet spelled stops differently and listed depots. Read the change list as the person typing it in, and when a line changes
+  carrier, say that its trains change.

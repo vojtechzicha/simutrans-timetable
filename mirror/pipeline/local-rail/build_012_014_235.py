@@ -406,7 +406,8 @@ def build_line(L, by_num, workday):
                 return False
             return (o in cut_at or nm[0] == o) and (de in cut_at or nm[-1] == de)
         rs = [r for r in workday if r['svc'] in svcs and match(r)]
-        rs += [by_num[n] for n in ex.get(legs_n[k], [])]
+        have = {r['num'] for r in rs}  # a train named in extra_real that the data already found counts once
+        rs += [by_num[n] for n in dict.fromkeys(ex.get(legs_n[k], [])) if by_num[n]['num'] not in have]
         real.append((o, de, sorted(rs, key=lambda r: r['stops'][0]['dep'])))
     pl = [t for t in legs if not t.get('depot')]  # passenger legs
     A = pl[0]['stops'][0]['name']
