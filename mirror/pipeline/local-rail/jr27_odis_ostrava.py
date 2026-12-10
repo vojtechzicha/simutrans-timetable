@@ -19,19 +19,51 @@ base.FULL.update({
 })
 base.CATS.update({'84': 'Os', '122': 'Sp'})
 
+MO, MZ = 'Mosty u Jablunkova', 'Mosty u Jablunkova zastávka'
+_load = base.load
+
+
+def load():
+    """S2 to Mosty u Jablunkova zastávka (owner, 10 Dec 2026): no train may stand there (both tracks are the main line, Ex1 /
+    R / LE to Čadca pass), so, as the save's Os320/2 does, it drops everyone at the zastávka, waits empty on track 1 at Mosty
+    and goes back to pick up. 'S2 zast out' = Os 3419 + Mosty :53 – :00 + zastávka; 'S2 zast back' = zastávka S:04, Mosty
+    :06, then the minutes of Os 3430 an hour earlier (on time again at Bystřice :26). Mosty :00 and zastávka :04 are the
+    save's own entries; the :53 and :03 are the real 3 min between the two stations."""
+    by_num, wd = _load()
+
+    def st(name, arr, dep, **kw):
+        return dict({'name': name, 'arr': arr, 'dep': dep, 'req': False}, **kw)
+    out, back = by_num['3419'], by_num['3430']
+    z = out['stops'][-1]['arr']  # 15:50 at the zastávka
+    assert out['stops'][-1]['name'] == MZ and back['stops'][0]['name'] == MO and int(z) == 950, 'S2 changed: redo the zastávka legs'
+    by_num['S2 zast out'] = dict(out, num='3419 with the wait at Mosty u Jablunkova', stops=out['stops'][:-1] + [
+        st(MZ, z, z + 1), st(MO, z + 3, 960, note='track 1, stop type all off'), st(MZ, 963, None)])
+    m = back['stops'][0]['dep'] - 60  # 16:06 at Mosty
+    by_num['S2 zast back'] = dict(back, num='3430 an hour earlier from the zastávka', stops=[
+        st(MZ, None, 964, note='picks up, goes back'), st(MO, m, m)] + [
+        dict(s, arr=s['arr'] - 60, dep=None if s['dep'] is None else s['dep'] - 60) for s in back['stops'][1:]])
+    return by_num, wd
+
+
+base.load = load
+
 A_OV = 'Ostrava – Havířov – Český Těšín – Třinec'
 A_KA = 'Bohumín – Karviná and the airport'
 REV = 'reverses, the driver changes cabs'
 
 LINES = [
     {
-        'id': 'o-s2', 'name': 'S2', 'area': A_OV, 'svc': '8002', 'every': 60,
-        'rep_out': '3421', 'rep_in': '3430',
+        'id': 'o-s2', 'name': 'S2', 'area': A_OV, 'svc': '8002', 'every': 120,
+        # one double-length line: the trains that reach Mosty in odd hours go on to the zastávka, the others turn at Mosty
+        'legs': ['S2 zast out', 'S2 zast back', '3421', '3430'],
+        'turns': [0, 10, 10, 10],
+        'circuit': True, 'B': 'Mosty u Jablunkova / zastávka',
         'wait_points': {},
         'notes': [
             'Replaces the save’s Os320/1 and Os320/2 [S2] (Mosty – Ostrava-Svinov) and Os321/1 [S1,S9] (Český Těšín – Opava): since JR2027 S2 runs through from Opava to Mosty.',
-            'Every hour from Opava východ at :43 and from Mosty u Jablunkova at :06, the real afternoon pattern.',
-            'Every other real train runs one stop further, to Mosty u Jablunkova zastávka, and starts back from there; in the game every S2 turns at Mosty u Jablunkova.',
+            'Hourly from Opava východ at :43. Every second train goes on to Mosty u Jablunkova zastávka, the others turn at Mosty u Jablunkova. It is one Simutrans line of two round trips, so the same 5 trains do both.',
+            'At the zastávka the train must not stand: both tracks are the main line to Čadca. Enter it as in Os320/2: zastávka (all off, no timetable), Mosty u Jablunkova track 1 (all off, every 120, offset 60), zastávka (picks up, every 120, offset 64), Mosty u Jablunkova towards Opava (no timetable).',
+            'It leaves Mosty u Jablunkova track 1 at S:00 so that Leo Express, at the zastávka at 15:59 every 8 h, is through first. The Ex1 and R trains to Čadca pass at S:50, when no S2 goes to the zastávka.',
             'It stands 6–7 min at Ostrava-Svinov towards Český Těšín (real).',
             'Vehicles: type as in the save (Os320/1, Os320/2): ČD 471 CityElefant. Operator ČD.',
         ],
@@ -120,8 +152,7 @@ LINES = [
 ]
 
 LISTED = {
-    # S2 one stop past Mosty u Jablunkova; Opava – Svinov / Návsí – Český Těšín shorts
-    ('Mosty u Jablunkova', 'Mosty u Jablunkova zastávka'), ('Mosty u Jablunkova zastávka', 'Mosty u Jablunkova'),
+    # Opava – Svinov / Návsí – Český Těšín shorts
     ('Ostrava-Svinov', 'Český Těšín'), ('Český Těšín', 'Ostrava-Svinov'),
     ('Návsí', 'Český Těšín'), ('Český Těšín', 'Návsí'),
     ('Frýdek-Místek', 'Hnojník'), ('Hnojník', 'Frýdek-Místek'),
@@ -146,7 +177,7 @@ LISTED = {
 }
 NOT_MODELLED = [
     '<b>S9 to Český Těšín only:</b> after 16:00 the real trains from Ostrava-Svinov end at Český Těšín (16:54, 17:54, 18:54) and start back from there (18:17, 19:17).',
-    '<b>S2 to Mosty u Jablunkova zastávka:</b> every other train runs one stop further and starts back from there.',
+    '<b>S2 to Mosty u Jablunkova zastávka:</b> the real trains end there at 5:54, 13:50, 14:54 and 15:50 and start at 6:04, 14:00, 15:02 and 16:00; the game goes there every 2 h all day. One early train from Čadca (zastávka 4:51) and one late to Čadca (22:48) also stop there.',
     '<b>S7 Frýdek-Místek – Hnojník:</b> one short pair (14:34, back 15:02). <b>S7 Frýdek-Místek – Český Těšín (– Cieszyn):</b> three morning and evening short trains each way. <b>Bohumín – Karviná – Český Těšín – Návsí:</b> one S7 train, Bohumín 13:45.',
     '<b>S2 off the pattern:</b> early and late trains that start or end at Ostrava-Svinov, Havířov střed, Třinec centrum or Český Těšín, and one train each way that runs on to or from Hranice na Moravě.',
     '<b>S3 / S4 other through trains:</b> the early pair Hranice 4:18 → Petrovice and Petrovice 5:53 → Suchdol, one S2 train on to Hranice, and single trains Ostrava-Svinov / Bohumín – Dětmarovice – Návsí.',

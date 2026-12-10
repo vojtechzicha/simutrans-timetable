@@ -664,3 +664,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   on the way to Jílové) or a town bus (every MHD Říčany trip ends in Říčany) left its stand on another row, some of them wrong.
   It now matches each trip to its own leg (`--merge` fills in and corrects, keeps hand-set stands). A blank Stand cell at a hub
   is a fault: check for one before publishing. Stands filled in later are yellow (`stands_new` in `lines.json`).
+- **10 Dec:** "How will you … handle the Mosty u Jablunkova zastávka stop?" The sheet had dropped it (S2's note said every other
+  train goes there, the data says four a day, three of them in the afternoon peak), though the save's Os320/2 serves it and
+  nothing else does. The first fix let the train stand 12 min at the zastávka: "have you checked if it can stand on
+  zastávka? won't it block?" It would, on the main line. The answer was in the save: Os320/2 drops everyone, waits on Mosty
+  track 1 and returns to pick up. Before dropping or redesigning a stop, read what the owner built there, entry by entry
+  (stop types, platforms), and before any stay at a halt list the trains that pass it (`rules/rail-sheets.md`).

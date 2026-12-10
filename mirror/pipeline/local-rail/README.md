@@ -141,6 +141,12 @@ New sheet, nothing built from a sheet before. Design by `../rail-design-rules.md
   2027 R61 = Ostrava-Svinov – Opava – Krnov; 2027 S2 runs through Opava – Ostrava – Český Těšín – Mosty u Jablunkova).
 - **Bohumín – Chałupki:** MSK-ordered shuttle without a line number, modelled every 120 on Os 2958 / 2961 (approximate:
   real departures up to 16 min off). Listed for the owner to check.
+- **S2 at Mosty u Jablunkova zastávka (owner, 10 Dec 2026):** one double-length line every 120 (10 h, 5 vehicles). The trains
+  that reach Mosty in odd hours go on to the zastávka, the others turn at Mosty. No train stands at the zastávka: both
+  tracks are the main line (Ex1 / R to Čadca there S:50, LE 15:59 every 8 h). As in the save's Os320/2 it drops everyone, waits
+  on Mosty track 1 (120 / 60) and goes back to pick up (120 / 64). `load()` in jr27_odis_ostrava.py makes the two
+  synthetic legs from Os 3419 and 3430; a stop's `note` is its Stay text. Untested: the RJ from Čadca passes the
+  zastávka about 15:49 every 4 h, just before the train gets there.
 - **Rep trains:** S1 12851/12854, S2 3421/3430, S4 3008/3002 (+ Karviná 3042/3045), S7 2918/2923 (reverses at Český
   Těšín), S9 2873/2874, S21 12866/12867, Chałupki 2958/2961, R61 1614/1617, S10 3468/3473, S11 13423/13422,
   S12 13473/13472, S13 23474/23475, S19 cut 3524/3525 at Valšov, S17 cut 13510/13515 at Nové Heřminovy, S3 3314/3317,

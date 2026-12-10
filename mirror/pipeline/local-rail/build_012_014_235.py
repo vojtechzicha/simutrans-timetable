@@ -376,6 +376,8 @@ def build_line(L, by_num, workday):
             add(o, d, dep, f"{mid[o]}, arrives {mm(prev_arr)}, {int(dep) - int(prev_arr)} min" + cp, True)
         elif t.get('depot') and o not in DEPOTS:  # the real arrival minute at the terminus, then to the depot
             add(o, d, dep, f"arrives {mm(prev_arr)}, leaves for {t['stops'][-1]['name']} after {int(dep) - int(prev_arr)} min" + tt + cp, True)
+        elif t['stops'][0].get('note'):  # a synthetic leg's own words for its first stop (S2 at Mosty u Jablunkova zastávka)
+            add(o, d, dep, t['stops'][0]['note'] + cp, True)
         else:
             add(o, d, dep, 'terminus' + tt + f', {int(dep) - int(prev_arr)} min' + cp, True)
         for s_ in t['stops'][1:-1]:
@@ -386,7 +388,7 @@ def build_line(L, by_num, workday):
             if (t['num'], s_['name']) in wp:
                 add(s_['name'], d, s_['dep'] + sh, f"{wp[(t['num'], s_['name'])]}, arrives {mm(s_['arr'] + sh)}, {st}" + cp, stay >= LONG_STAY)
             elif stay >= LONG_STAY or cp:
-                add(s_['name'], d, s_['dep'] + sh, f"arrives {mm(s_['arr'] + sh)}, {st}" + cp, True)
+                add(s_['name'], d, s_['dep'] + sh, (f"{s_['note']}, " if s_.get('note') else '') + f"arrives {mm(s_['arr'] + sh)}, {st}" + cp, True)
     timed_names = {x['stop'] for x in entries}
     # real trains of each leg pattern in the data
     ex = {alias.get(k, k): v for k, v in L.get('extra_real', {}).items()}

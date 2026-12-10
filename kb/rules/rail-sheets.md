@@ -40,6 +40,14 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   (210 at Praha hl. n.). Decide one-off workings yourself ("model what happens in reasonable matters").
 - Use Also at (interval 240) for uneven hourly patterns before adding lines.
 - Prefer one uniform pattern on real trains that cross at real crossing stations (S57/U12); check with `local-rail/check_meetings.py`.
+- **No stays at a halt on the main line** (owner, 10 Dec 2026, Mosty u Jablunkova zastávka: "won't it block?"). Before a train
+  turns or stands at a halt, list the trains that pass it in those minutes (the sheets' own long-distance cards included).
+  If it would block, it drops everyone (all off), waits empty at the nearest station with a spare track and goes back to pick
+  up. Check the save first: the owner may have built that already (Os320/2).
+- **A stop the save serves never just disappears:** "stops in the save line that the card lacks" on a change list is a question to
+  answer (another line serves it, or no real train stops there), not an instruction.
+- **Every second train to a further terminus costs no vehicle** as one double-length line (both round trips, interval doubled);
+  two separate lines can, because each round trip rounds up to the doubled interval.
 - Station capacity limits from the owner: Praha-Bubny max 4 trains; Rokycany up to 3.
 - **Praha-Bubny in the save** (engine session, 7 Dec 2026, export of autosave01 of 6 Dec, two 8-hour test runs on a copy):
   tracks 1 + 2 connect north only to Výstaviště / Dejvice, tracks 3 + 4 only to Podbaba; the south ladder reaches Masarykovo
