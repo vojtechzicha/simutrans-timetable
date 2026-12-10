@@ -268,6 +268,11 @@ timetable changed and no works notice still running on 15 Dec causes it; the tes
   Lichoceves in reality: other lines serve those. New state keys: `simlines.names` (a line's name by its first entry) and rows
   with an interval that does not divide 60 show their real departures as clock times (also 187 every 90, BusAir every 120).
 
+- **376 and 378 from 4 January 2027 (10 Dec):** 376 is cancelled and left `regional.interleaved`; 378 runs every 30 to Svémyslice
+  (3 buses). PID's export does not reach January, so `01d_draft_feed.py` writes 378's draft timetable as a small export
+  (`data/raw/gtfs/2027-01-04-drafts`), read by `gtfs_lines_later` (its `long_names` sets the new route name). Both are on the change
+  list. Replace by PID's export once it covers a school weekday from 4 Jan.
+
 ## Pak session hand-off
 
 `06_pak_request.py` writes, for the pak session (simutrans-custom-czech-pak128-bd):

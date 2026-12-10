@@ -1914,10 +1914,6 @@
    "325": [
     "228"
    ],
-   "376": [
-    "182",
-    "209"
-   ],
    "378": [
     "182",
     "209"
@@ -2393,12 +2389,24 @@
     "101"
    ],
    "_why": "The 13 Dec 2026 timetable (PID export of 2 Dec, valid to 15 Dec; Tue 15 Dec a school weekday). Same rule as gtfs_lines_from: a line moves when its timetable changed and no works notice still running on 15 Dec causes it. New timetables from 13 Dec: 145, 210, 211, 221, 222, 242, 243, 248, 318 (180, 241, 245 changed only outside their typed values and stay). Works that ended since the data day: Euklidova a Edisonova (to 27 Nov: 154, 240, 252, 254), K Vltavě (to 22 Nov: 139, 246, 274). Without a notice: 159 every 10 (was 15), AE every 20 (the 2 Nov export had every 30), 191's Dědina trips run on to Obchodní centrum Ruzyně 13:35-17:05 (permanent change 'Úprava provozu MHD Praha' from 30 Nov). 161 and 312 are back on their 30 Sep trips (the 26 Oct timetables the sheet used were temporary; the K Tuchoměřicím works still cut 161 back to Přední Kopanina). Stay: 117, 121, 203 (Sulická works to 30 Jun 2027), 164 (Makovského works, still in the 15 Dec feed), 133, X9, X25, X95, X98 (Žižkov tram closure to 18 Dec: with the trams after it), 130/X130/246's Zmrzlík detour (K Austisu, already on the data day), 101 and 100-108 (frozen)."
+  },
+  {
+   "raw": "2027-01-04-drafts",
+   "url": "https://pid.cz/zmeny-v-provozu-autobusu-na-brandysku-od-4-1-2027/",
+   "service_date": "20270105",
+   "lines": [
+    "378"
+   ],
+   "long_names": {
+    "378": "Praha,Letňany - Svémyslice - Zápy"
+   },
+   "_why": "Permanent changes around Brandýs from Mon 4 Jan 2027 (PID's draft timetable, as GTFS by 01d_draft_feed.py): 378 runs every 30 to Svémyslice, some trips to Zápy; 376 is cancelled (353 and 378 replace it) and left regional.interleaved. Replace by PID's own export once it covers a school weekday from 4 Jan."
   }
  ],
  "ingame": {
   "_why": "Owner, 2 Dec 2026: an amber line on the site led to its card, which shows only the new values. The built lines whose card changed for 13 Dec, what to type, compared with the save export (game_raw). The site links an amber line to its entry here (chg-<card id>). 318 left the list (owner, 2 Dec: Trnová is a T stop in the save, real minute :08, so it is right in the game; schedule_overrides t_stop). T stops (owner, 2 Dec): the save's stop_type 1 entries take the real minute; 242, 243 corrected, 236 and 238 added (their save has the 1-min-early value at a T stop).",
-  "title": "In the game: changes for 13 December",
-  "lede": "Built lines whose card changed: what to type, compared with the save of 2 December 2026, 19:49. At a T stop (the game's terminal stop type) type the real minute. Each card below has the full values.",
+  "title": "In the game: changes for 13 December and 4 January",
+  "lede": "Built lines whose card changed: what to type, compared with the save of 2 December 2026, 19:49. At a T stop (the game's terminal stop type) type the real minute. Each card below has the full values. Lines marked 4 January wait for that day.",
   "lines": [
    {
     "id": "l139",
@@ -2567,6 +2575,20 @@
      "Kačerov → Zvole,Nová Zvole: new timing points Dolní Břežany, náměstí stand A, Every 30, Offset 0 (:00 / :30); Zvole stand A, Every 30, Offset 10 (:10 / :40).",
      "Zvole,Nová Zvole → Kačerov: new timing points Zvole stand B, Every 30, Offset 17 (:17 / :47); Dolní Břežany, náměstí stand B, Every 30, Offset 0 (:00 / :30).",
      "Nothing else changes."
+    ]
+   },
+   {
+    "id": "l378",
+    "also": [
+     "l376"
+    ],
+    "label": "376 and 378 (4 January)",
+    "items": [
+     "Delete 100376: 353 and 378 replace it; its buses 8128 and 8027 come out",
+     "100378 runs on to Svémyslice: after Jenštejn,Hradní stop at Radonice, Jenštejn,Dehtáry and Svémyslice, the same back; take out Radonice,Spojovací",
+     "Letňany → Svémyslice: Every 60 → 30, Offset 13 → 10",
+     "Svémyslice → Letňany: Every 30, Offset 12 (at Radonice,Spojovací it was every 60, Offset 38)",
+     "Buses 2 → 3: add 4527 (designed)"
     ]
    }
   ]

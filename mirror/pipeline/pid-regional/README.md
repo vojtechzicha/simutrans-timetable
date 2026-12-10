@@ -161,3 +161,14 @@ The vehicles can remain from 2026 roster where possible, we'll do a sanity check
   bays (interval colouring of its lines' calls; lines that never meet share a bay; 1 = the bay reached last). A stop with one PID
   stand (a turning point: Loket, Kněžmost, Žižice, Žehušice) is one row of bays. Ostředek and Divišov are hand-set (`hand: true`
   in benesovsko / kutnohorsko `stations`): the owner's tested marks, left alone by the script.
+
+## The Brandýs changes of 4 January 2027 (10 Dec 2026)
+Owner, 10 Dec 2026, on PID's post: "can you make sure this is included in our sheets?" PID's export reaches two weeks, so the lines
+302, 321, 343, 346, 353, 367, 375, 377, 378, 379, 655, 666, 667, 669 and 670 run on PID's draft timetables (PDF):
+- `config.drafts`: date, folder, lines per oblast, names, cancelled lines (376), hub stands. `scripts/02c_drafts.py` reads the PDFs
+  by word position and replaces those lines' trips in trips.json. **Run it after every 02_gtfs.py** while the block is there, then
+  `02b_live_map.py` (so the polled buses find the new trips). `08c_real_stands.py` leaves the old trips out.
+- The design, old → new: `oblasti/praha-vychod/method-check-2027-01-04.md`.
+- 376 (cancelled) and 378 are on the Prague bus sheet (`../praha-bus` state 2026-12-13, `01d_draft_feed.py`).
+- **Recheck** when the export covers a school weekday from 4 Jan (about 21–23 Dec): remove `config.drafts`, run 02_gtfs.py, compare
+  exact hits, and remove the Prague bus state's `2027-01-04-drafts` entry in favour of the export.

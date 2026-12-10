@@ -167,6 +167,7 @@ def main():
             if L not in GX['lines'] or routes[rid]['route_type'] != '3': continue
             if not by3.get(r3.get(L)): raise SystemExit(f'gtfs_lines_later: {L} has no trips on {GX["service_date"]} in export {GX["raw"]}')
             by_route[rid] = by3[r3[L]]; line_sd[L] = GX['service_date']
+            if GX.get('long_names', {}).get(L): routes[rid] = dict(routes[rid], route_long_name=GX['long_names'][L])   # a new route has a new name (378, 4 Jan 2027)
     rid_of ={routes[rid]['route_short_name']: rid for rid in lic if routes[rid]['route_type'] == '3'}
     def with_companions(C, ts):
         """C's trips plus its pooled lines' trips; a through line's trip is joined to the C trip it continues (same stop, same

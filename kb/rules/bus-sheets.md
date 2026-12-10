@@ -162,6 +162,10 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   40 lines, from MHD Říčany 3 to 801 and 371). Compare each leg's exact real departures in the window with the old run and move
   every slot that left its real minute. Also check the export is complete: the 3 Dec export lacked most weekday trips of the
   Votice lines from 14 Dec while pid.cz had their full timetables; such lines are set from pid.cz and the card says so.
+- **A change the export doesn't reach yet** (4 Jan 2027, Brandýs; read on 10 Dec): PID's article links draft timetable PDFs. Read them
+  into the pipeline (`pid-regional` `config.drafts`, `02c_drafts.py`; Prague bus `01d_draft_feed.py`), say on the sheet which lines
+  run on drafts, and put the recheck date in `workflow.md`. Compare the PDFs' trips with the export before trusting the
+  announcement: 302 was announced as new times only, its timetable also has a new route.
 - **A check that waits on vehicle evidence is settled by it:** when the live map confirms the sheet's choice (pooling 534+535,
   430+436, 433+434 on 2 Nov: run apart), the check becomes a sentence in the line's note naming the buses seen; it stays an
   owner check only if the evidence leaves a real choice, and a changed model is reported, never silent.

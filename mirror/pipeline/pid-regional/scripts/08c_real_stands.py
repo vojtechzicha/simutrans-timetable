@@ -41,6 +41,9 @@ routes = {r['route_id']: r for r in rd('routes.txt')}
 stops = {r['stop_id']: r for r in rd('stops.txt')}
 hub_ids = {sid: s['stop_name'] for sid, s in stops.items() if s['stop_name'] in HUBS and s.get('location_type', '0') in ('', '0')}
 trips = {t['trip_id']: t for t in rd('trips.txt') if act(t['service_id']) and routes[t['route_id']]['route_type'] == '3'}
+# config.drafts (4 Jan 2027, Brandýs): the export still has the old trips of these lines; their calls come from the drafts below
+DR = SH.get('drafts') or {}; GONE_ = {l for v in DR.get('lines', {}).values() for l in v} | set(DR.get('cancelled', []))
+trips = {i: t for i, t in trips.items() if routes[t['route_id']]['route_short_name'] not in GONE_}
 seq = collections.defaultdict(list)
 for r in rd('stop_times.txt'):
     if r['trip_id'] in trips: seq[r['trip_id']].append((int(r['stop_sequence']), r['stop_id'], r['arrival_time'], r['departure_time']))
@@ -52,6 +55,16 @@ for tid, sq in seq.items():
             calls[hub_ids[sid]].append(dict(tid=tid, sid=sid, code=stops[sid].get('platform_code') or '–', line=routes[trips[tid]['route_id']]['route_short_name'],
                                             head=trips[tid].get('trip_headsign', ''), arr=tm(a), dep=tm(d),
                                             kind='ends' if i == len(sq) - 1 else 'starts' if i == 0 else 'through'))
+
+for hub, per in DR.get('hub_stands', {}).items():   # {hub: {line: {"stop": sheet name, "ids": {code: destination town or "*"}}}}
+    for L_, spec in per.items():
+        for tid, (o_, k_, t_) in TR.items():
+            if k_ != L_ or spec['stop'] not in t_['stops']: continue
+            i = t_['stops'].index(spec['stop']); d = t_['times'][i]
+            if not 780 <= d <= 1140: continue
+            code = spec['codes'].get(town(t_['to']), spec['codes']['*'])
+            calls[hub].append(dict(tid=tid, sid=None, code=code, line=L_, head=t_['to'], arr=d, dep=d,
+                                   kind='ends' if i == len(t_['stops']) - 1 else 'starts' if i == 0 else 'through'))
 
 def card_of(c):
     """(oblast, key) of the call's trip on a sheet, if any"""

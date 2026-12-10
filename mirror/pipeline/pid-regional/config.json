@@ -791,5 +791,96 @@
  "network_day_label_en": "Tuesday 15 Dec 2026",
  "network_day_short": "Tue 15 Dec 2026",
  "game_regional_label": "2 Dec 2026",
- "_game_regional_why": "The read-only export of FORK-CZR-VZ-regions.sve saved 2 Dec 2026 19:49 (pak session; the same file the Prague bus sheet reads): the whole PID block 100100–100999, with the owner's rebuilt 382, 383 and 401."
+ "_game_regional_why": "The read-only export of FORK-CZR-VZ-regions.sve saved 2 Dec 2026 19:49 (pak session; the same file the Prague bus sheet reads): the whole PID block 100100–100999, with the owner's rebuilt 382, 383 and 401.",
+ "drafts": {
+  "date": "2027-01-04",
+  "dir": "data/raw/drafts/2027-01-04",
+  "why": "Permanent bus changes around Brandýs nad Labem from Mon 4 Jan 2027 (pid.cz article of 1 Dec 2026, draft timetables; notice 237475). The GTFS export of 3 Dec ends 16 Dec. Drop this block and rerun 02_gtfs.py when an export covers a school weekday from 4 Jan.",
+  "lines": {
+   "praha-vychod": [
+    "302",
+    "321",
+    "343",
+    "346",
+    "353",
+    "367",
+    "375",
+    "378",
+    "379",
+    "655",
+    "666",
+    "667",
+    "669",
+    "670"
+   ],
+   "melnicko": [
+    "377"
+   ]
+  },
+  "other": [],
+  "licences": {
+   "302": "100302",
+   "321": "100321",
+   "343": "100343",
+   "346": "100346",
+   "353": "100353",
+   "367": "100367",
+   "375": "100375",
+   "377": "100377",
+   "378": "100378",
+   "379": "100379",
+   "655": "280655",
+   "666": "280666",
+   "667": "280667",
+   "669": "280669",
+   "670": "280670"
+  },
+  "stop_names": {
+   "Horoušany,Horoušánky,Za Panskou": "Horoušany, Horoušánky, Za Panskou zahradou",
+   "Lhota": "Lhota [PH]",
+   "Lázně Toušeň,zast.": "Lázně Toušeň, zastávka",
+   "Brandýs n.L.-St.Bol.,nem.": "Brandýs n.L.-St.Bol., nemocnice",
+   "Brandýs n.L.-St.Bol.,sídl.u nádr.": "Brandýs n.L.-St.Bol., sídliště u nádraží",
+   "Čelákovice,Záluží,Cihelna": "Čelákovice, Záluží, Cihelna"
+  },
+  "names": {
+   "302": "Praha,Letňany - Veleň, U Pomníku",
+   "321": "Praha,Letňany - Mratín - Brandýs nad Labem-Stará Boleslav - Čelákovice",
+   "343": "Praha,Nádraží Klánovice-sever - Nehvizdy/Svémyslice",
+   "346": "Praha,Černý Most - Brandýs nad Labem-Stará Boleslav - Horky nad Jizerou",
+   "353": "Praha,Černý Most - Svémyslice - Brandýs nad Labem-Stará Boleslav",
+   "367": "Praha,Černý Most - Radonice - Brandýs nad Labem-Stará Boleslav - Radonice - Praha,Černý Most",
+   "375": "Praha,Českomoravská - Brandýs nad Labem-Stará Boleslav",
+   "379": "Praha,Černý Most - Brandýs nad Labem-Stará Boleslav",
+   "655": "Čelákovice - Úvaly",
+   "666": "Brandýs nad Labem-Stará Boleslav - Káraný",
+   "667": "Brandýs nad Labem-Stará Boleslav - Mladá Boleslav",
+   "669": "Brandýs nad Labem-Stará Boleslav - Dřísy - Mečeříž",
+   "670": "Brandýs nad Labem-Stará Boleslav - Sudovo Hlavno - Mečeříž",
+   "377": "Praha,Letňany - Kostelec nad Labem",
+   "378": "Praha,Letňany - Svémyslice - Zápy"
+  },
+  "cancelled": [
+   "376"
+  ],
+  "hub_stands": {
+   "Benátky n.Jiz.,aut.st.": {
+    "346": {
+     "stop": "Benátky nad Jizerou, autobusové stanoviště",
+     "codes": {
+      "Praha": "2",
+      "*": "Z"
+     },
+     "why": "346 takes over 667's path; stands as 667 had them in the export"
+    }
+   }
+  },
+  "why_here": {
+   "321": "licence 100321; outer end Čelákovice (okres Praha-východ)",
+   "343": "licence 100343; outer end Nehvizdy, škola (okres Praha-východ)",
+   "346": "licence 100346; its Brandýs lines are on this sheet (the outer end, Benátky nad Jizerou, is in okres Mladá Boleslav)",
+   "353": "licence 100353; outer end Brandýs nad Labem (okres Praha-východ)",
+   "367": "licence 100367; outer end Brandýs nad Labem (okres Praha-východ)"
+  }
+ }
 }

@@ -670,3 +670,6 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   zastávka? won't it block?" It would, on the main line. The answer was in the save: Os320/2 drops everyone, waits on Mosty
   track 1 and returns to pick up. Before dropping or redesigning a stop, read what the owner built there, entry by entry
   (stop types, platforms), and before any stay at a halt list the trains that pass it (`rules/rail-sheets.md`).
+- **10 Dec:** "can you make sure this is included in our sheets?" with a link to PID's Facebook post (Brandýs, 4 Jan 2027). The post
+  names only highlights; pid.cz's notice and article list every line, with draft PDFs. The sheets took the drafts at once
+  (`rules/bus-sheets.md`), with the recheck on the trigger list.

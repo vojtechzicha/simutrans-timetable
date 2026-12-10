@@ -50,16 +50,17 @@
   "Vyšehořovice": "Served all afternoon by 662 (Kolínsko sheet, about 25 passings 13:00–19:00); here only by the one-way school line 677 (not modelled).",
   "Vyšehořovice, Kozovazy": "Served all afternoon by 662 (Kolínsko sheet); here only by the one-way school line 677 (not modelled).",
   "Vyšehořovice, Vyšehořovičky": "Served all afternoon by 662 (Kolínsko sheet); here only by the one-way school line 677 (not modelled).",
-  "Neratovice, Lobkovice, škola": "Okres Mělník: a coverage exception of the Mělnicko sheet (one afternoon trip of 480, 14:00; 350 m from Neratovice, Lobkovice, hřbitov, which 482 serves every 30). Here only on the school line 876 (14:05, not modelled)."
+  "Neratovice, Lobkovice, škola": "Okres Mělník: a coverage exception of the Mělnicko sheet (one afternoon trip of 480, 14:00; 350 m from Neratovice, Lobkovice, hřbitov, which 482 serves every 30). Here only on the school line 876 (14:05, not modelled).",
+  "Přezletice, Panská pole": "The school stop of Přezletice; from 4 January 2027 only the one-way school line 671 (not modelled) stops there. Přezletice is served by 302."
  },
  "lines": {
   "302": {
    "core": [
     "Praha, Letňany",
-    "Přezletice, Vinořská",
+    "Přezletice, Kocanda",
     "Veleň, u pomníku"
    ],
-   "note": "Praha, Letňany – Kbely – Přezletice, Vinořská (short trips) and on to Veleň, u pomníku. Out of Letňany every 20 in the afternoon: :01 to Veleň (15:01–19:04, hourly all day from 9:04), :24 and :44 to Vinořská (14:24–18:44); back from Veleň :32 (hourly, 12:36–19:35) and from Vinořská :12 and :52 (14:54–19:12). Two Simutrans lines, one per destination, both exact at 16:00.",
+   "note": "Praha, Letňany – Kbely – Vinoř – Přezletice, Kocanda (short trips) and on to Veleň, u pomníku. From 4 January 2027 it runs via Vinoř (Mladějovská, Vinořský zámek, Vinořský hřbitov, Moravanská) and Přezletice, Vinořská. Out of Letňany every 20: :09 to Veleň (15:09–19:09), :29 and :49 to Kocanda; back from Veleň :36 (13:36–19:36) and from Kocanda :00 and :20. Two Simutrans lines, one per destination.",
    "sim": [
     {
      "name": "302",
@@ -69,50 +70,47 @@
        "fr": "Praha, Letňany",
        "to": "Veleň, u pomníku",
        "at": [
-        1
+        9
        ]
       },
       {
        "fr": "Veleň, u pomníku",
        "to": "Praha, Letňany",
        "at": [
-        32
-       ],
-       "stops_via": [
-        "Přezletice, Panská pole"
+        36
        ]
       }
      ],
-     "why": "Letňany :01 → Veleň, u pomníku via Kbely and Přezletice (Vinořská passed at :21), 29 min; Veleň :32 back via Přezletice, Panská pole (as the 7:32 trip and the 13:04 / 14:00 out; the other trips skip it) and Vinořská, about 32 min. Veleň turns in 2 min as in the timetable; at Letňany the real bus goes on as 158, so the game bus waits 59 min there (2 buses)."
+     "why": "Letňany :09 → Kbely, Vinoř, Přezletice → Veleň, u pomníku, 21 min; Veleň :36 back, 22 min. 1 bus."
     },
     {
-     "name": "302 Vinořská",
+     "name": "302 Kocanda",
      "every": 60,
      "legs": [
       {
        "fr": "Praha, Letňany",
-       "to": "Přezletice, Vinořská",
+       "to": "Přezletice, Kocanda",
        "at": [
-        24,
-        44
+        29,
+        49
        ],
        "notvia": [
         "Veleň, u pomníku"
        ]
       },
       {
-       "fr": "Přezletice, Vinořská",
+       "fr": "Přezletice, Kocanda",
        "to": "Praha, Letňany",
        "at": [
-        12,
-        52
+        0,
+        20
        ],
        "notvia": [
         "Veleň, u pomníku"
        ]
       }
      ],
-     "why": "Letňany :24 and :44 → Přezletice, Vinořská (via Dolní náves), 20 min; Vinořská :12 and :52 back, 22 min."
+     "why": "Letňany :29 and :49 → Přezletice, Kocanda, 17 min; Kocanda :00 and :20 back, 18 min."
     }
    ]
   },
@@ -123,7 +121,7 @@
     "Brandýs n.L.-St.Bol., náměstí",
     "Praha, Českomoravská"
    ],
-   "note": "Brandýs nad Labem, železniční stanice – autobusové stanoviště – náměstí – Dřevčice – Vinoř – Kbely – Praha, Českomoravská. Every 15 minutes from 13:13 to 17:48 out of Brandýs (:03 / :18 / :33 / :48) and from 13:00 to 18:30 out of Českomoravská (:00 / :15 / :30 / :45), every 30 at midday and in the evening. One path both ways (Pražská and autobusové stanoviště only towards Prague, Školní only towards Brandýs).",
+   "note": "Brandýs nad Labem, železniční stanice – autobusové stanoviště – náměstí – Dřevčice – Vinoř – Kbely – Praha, Českomoravská. Every 15 minutes from 13:53 to 17:53 out of Brandýs (:08 / :23 / :38 / :53) and from 13:35 to 18:20 out of Českomoravská (:05 / :20 / :35 / :50), every 20 at midday (from 4 January 2027; it was every 30). One path both ways (Pražská and autobusové stanoviště only towards Prague, Školní only towards Brandýs).",
    "sim": [
     {
      "name": "375",
@@ -133,18 +131,18 @@
        "fr": "Brandýs n.L.-St.Bol., železniční stanice",
        "to": "Praha, Českomoravská",
        "at": [
-        3
+        8
        ]
       },
       {
        "fr": "Praha, Českomoravská",
        "to": "Brandýs n.L.-St.Bol., železniční stanice",
        "at": [
-        0
+        5
        ]
       }
      ],
-     "why": "Brandýs, železniční stanice :03 / :18 / :33 / :48 → Českomoravská, 51 min; Českomoravská :00 / :15 / :30 / :45 back, 47 min. At Českomoravská most buses go on as city line 152 (the 0-minute chain test: 46 of 61 departures follow a 152 arrival)."
+     "why": "Brandýs, železniční stanice :08 / :23 / :38 / :53 → Českomoravská, 51 min; Českomoravská :05 / :20 / :35 / :50 back, 47 min. At Českomoravská most buses go on as city line 152."
     }
    ]
   },
@@ -153,55 +151,121 @@
     "Praha, Letňany",
     "Veleň, u pomníku",
     "Mratín",
-    "Brandýs n.L.-St.Bol., Pražská",
-    "Brandýs n.L.-St.Bol., nádraží"
+    "Brandýs n.L.-St.Bol., nádraží",
+    "Lázně Toušeň",
+    "Čelákovice, železniční stanice"
    ],
-   "note": "Praha, Letňany – Čakovice – Veleň – Brázdim – Sluhy – Mratín – Polerady – Brandýs nad Labem. Hourly: Brandýs, Pražská :04 towards Letňany (14:04–18:04; 11:10–13:10 at :10) and Letňany :11 towards Brandýs, nádraží (14:11–17:11; 13:05, 18:21, 19:18). The buses arrive at Brandýs, nádraží and leave from Pražská, two stops apart on the same street. The morning Mratín and Polerady shorts are listed (their stops are on the line).",
+   "note": "Praha, Letňany – Čakovice – Veleň – Brázdim – Sluhy – Mratín – Polerady – Brandýs nad Labem – Lázně Toušeň – Čelákovice, železniční stanice (to Čelákovice from 4 January 2027). Hourly the whole way: Letňany :55 (14:55–16:55; 12:55, then 17:45, 18:45), Čelákovice :58 (12:58–17:58). Between Brandýs and Čelákovice an hourly short trip: Brandýs, nádraží :21 (12:21, 13:21, 15:21–17:21), Čelákovice :18 (14:18–17:18, 18:58). Two Simutrans lines.",
    "sim": [
     {
      "name": "321",
      "every": 60,
      "legs": [
       {
-       "fr": "Brandýs n.L.-St.Bol., Pražská",
-       "to": "Praha, Letňany",
+       "fr": "Praha, Letňany",
+       "to": "Čelákovice, železniční stanice",
        "at": [
-        4
+        55
        ]
       },
       {
-       "fr": "Praha, Letňany",
-       "to": "Brandýs n.L.-St.Bol., nádraží",
+       "fr": "Čelákovice, železniční stanice",
+       "to": "Praha, Letňany",
        "at": [
-        11
+        58
        ]
       }
      ],
-     "why": "Brandýs, Pražská :04 → Polerady, Mratín, Sluhy, Brázdim, Veleň, Čakovice → Letňany, 47 min; Letňany :11 back to Brandýs, nádraží, 46 min; the bus then takes the two stops to Pražská. 2 buses."
+     "why": "Letňany :55 → Veleň, Mratín, Polerady, Brandýs (nádraží :41), Lázně Toušeň → Čelákovice, 66 min; Čelákovice :58 back via Brandýs, Pražská, 69 min."
+    },
+    {
+     "name": "321 Čelákovice",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Brandýs n.L.-St.Bol., nádraží",
+       "to": "Čelákovice, železniční stanice",
+       "at": [
+        21
+       ],
+       "notvia": [
+        "Mratín"
+       ]
+      },
+      {
+       "fr": "Čelákovice, železniční stanice",
+       "to": "Brandýs n.L.-St.Bol., nádraží",
+       "at": [
+        18
+       ],
+       "notvia": [
+        "Mratín"
+       ]
+      }
+     ],
+     "why": "Brandýs, nádraží :21 → Lázně Toušeň → Čelákovice, 20 min; Čelákovice :18 back, 21 min."
     }
    ]
   },
   "346": {
    "core": [
     "Praha, Černý Most",
-    "Brandýs n.L.-St.Bol., Pražská",
-    "Brandýs n.L.-St.Bol., nemocnice"
+    "Brandýs n.L.-St.Bol., autobusové stanoviště",
+    "Skorkov",
+    "Benátky nad Jizerou, autobusové stanoviště",
+    "Benátky nad Jizerou, Husovo náměstí"
    ],
-   "note": "A one-way loop: Praha, Černý Most – Zápy, Tesco – Brandýs, Vrábí – Pražská – nemocnice – u soudu – pekárny – Černý Most. Every 30 from 12:55 to 18:55 (:25 / :55), hourly before and after. The morning Pražská → Černý Most trips and the evening Černý Most → nemocnice trips are listed (their stops are on the loop).",
+   "note": "From 4 January 2027: Praha, Černý Most – Brandýs, pekárny – most – autobusové stanoviště, every second trip on to Skorkov, Předměřice and Benátky nad Jizerou, Husovo náměstí (the old 667). Every 30 in the afternoon: Černý Most :10 to Benátky (14:10–19:10; before that 12:40, 13:40) and :40 to Brandýs (14:40–18:40); back from Benátky :15 (autobusové stanoviště :19, 14:19–18:19) and from Brandýs, autobusové stanoviště :16 (15:16–18:16; the 16:16 comes from Benátky). Two trips start at Horky nad Jizerou (13:03, 15:01). Two Simutrans lines.",
    "sim": [
     {
      "name": "346",
-     "every": 30,
+     "every": 60,
      "legs": [
       {
        "fr": "Praha, Černý Most",
+       "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
+       "at": [
+        40
+       ],
+       "notvia": [
+        "Skorkov"
+       ]
+      },
+      {
+       "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
        "to": "Praha, Černý Most",
        "at": [
-        25
+        16
        ]
       }
      ],
-     "why": "Černý Most :25 / :55 round the loop through Brandýs (Vrábí, Pražská, nemocnice, u soudu, pekárny) and back to Černý Most, 42 min. 2 buses."
+     "why": "Černý Most :40 → Brandýs, pekárny, u soudu, most → autobusové stanoviště, 18 min; :16 back, 19 min."
+    },
+    {
+     "name": "346 Benátky",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Praha, Černý Most",
+       "to": "Benátky nad Jizerou, Husovo náměstí",
+       "at": [
+        10
+       ],
+       "core_to": "Benátky nad Jizerou, autobusové stanoviště",
+       "stops_via": [
+        "Skorkov, Otradovice"
+       ]
+      },
+      {
+       "fr": "Benátky nad Jizerou, Husovo náměstí",
+       "to": "Praha, Černý Most",
+       "knot": "Benátky nad Jizerou, autobusové stanoviště",
+       "knot_at": [
+        19
+       ]
+      }
+     ],
+     "why": "Černý Most :10 → Brandýs, Skorkov (via Otradovice, as the 12:40 and 13:40 trips: the only service of Skorkov, Otradovice), Tuřice, Předměřice → Benátky, Husovo náměstí, about 53 min; Husovo náměstí :15 back, 50 min."
     }
    ]
   },
@@ -210,7 +274,7 @@
     "Brandýs n.L.-St.Bol., autobusové stanoviště",
     "Praha, Černý Most"
    ],
-   "note": "Brandýs nad Labem, autobusové stanoviště – Sídliště – Na panském – Praha, Černý Most (fast, by the expressway). Every 30 in the afternoon: Brandýs :14 / :44 (14:14–17:44), Černý Most :15 / :45 (13:45–19:15); morning every 15–20 into Prague. No trips between 9:00 and 13:45. At Brandýs three afternoon buses run on as 666 to Káraný (arriving 15:31, 16:31 and 18:01, out at 15:35, 16:35 and 18:03) and two come back into 379 (16:14, 17:14); not every bus, so the lines stay separate.",
+   "note": "Brandýs nad Labem, autobusové stanoviště – Sídliště – Na panském – Praha, Černý Most (fast, by the expressway). Every 30 in the afternoon: Brandýs :07 / :37 (15:07–18:07; 13:42, 14:12, 14:42 before), Černý Most :00 / :30 (13:30–19:30); morning every 15–20 into Prague. At Brandýs most of the buses run on as 666 to Káraný; not every bus, so the lines stay separate.",
    "sim": [
     {
      "name": "379",
@@ -220,28 +284,29 @@
        "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
        "to": "Praha, Černý Most",
        "at": [
-        14
+        7
        ]
       },
       {
        "fr": "Praha, Černý Most",
        "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
        "at": [
-        15
+        0
        ]
       }
      ],
-     "why": "Brandýs, autobusové stanoviště :14 / :44 → Černý Most, 18 min; Černý Most :15 / :45 back, 16 min. 2 buses."
+     "why": "Brandýs, autobusové stanoviště :07 / :37 → Černý Most, 18 min; Černý Most :00 / :30 back, 16 min. 2 buses."
     }
    ]
   },
   "367": {
    "core": [
-    "Brandýs n.L.-St.Bol., autobusové stanoviště",
+    "Praha, Černý Most",
     "Jenštejn",
-    "Praha, Černý Most"
+    "Brandýs n.L.-St.Bol., nemocnice",
+    "Brandýs n.L.-St.Bol., Pražská"
    ],
-   "note": "Praha, Černý Most – Radonice – Jenštejn – Dřevčice – Brandýs nad Labem, autobusové stanoviště. Every 30 in the afternoon: Černý Most :05 / :35 (13:05–19:05), Brandýs :17 / :47 (13:47–17:47; hourly :50 after). Towards Brandýs the buses skip Pražská; the evening trips (18:05, 19:45 on) also skip Radonice, Penny Market.",
+   "note": "A loop from Praha, Černý Most: Radonice – Jenštejn – Dřevčice – Brandýs nad Labem, Vrábí – Pražská – sídliště u nádraží – nemocnice – náměstí – Pražská and back the same road. From 4 January 2027 it no longer crosses the Labe. Every 30 in the afternoon (:20 / :50, 12:50–18:20). The 18:50 trip ends at nemocnice.",
    "sim": [
     {
      "name": "367",
@@ -249,20 +314,13 @@
      "legs": [
       {
        "fr": "Praha, Černý Most",
-       "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
-       "at": [
-        5
-       ]
-      },
-      {
-       "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
        "to": "Praha, Černý Most",
        "at": [
-        17
+        20
        ]
       }
      ],
-     "why": "Černý Most :05 / :35 → Radonice, Penny Market, Jenštejn, Dřevčice → Brandýs, autobusové stanoviště, 27 min; Brandýs :17 / :47 back via Pražská, 32 min. 3 buses."
+     "why": "Černý Most :20 / :50 → Radonice, Jenštejn, Dřevčice, Brandýs (nemocnice 28 min later, náměstí, Pražská) → back at Černý Most after 56 min. 2 buses."
     }
    ]
   },
@@ -272,76 +330,31 @@
     "Praha, Čertousy",
     "Zeleneč",
     "Svémyslice",
-    "Brandýs n.L.-St.Bol., nádraží"
+    "Brandýs n.L.-St.Bol., nádraží",
+    "Brandýs n.L.-St.Bol., autobusové stanoviště"
    ],
-   "note": "Praha, Černý Most – Horní Počernice – Čertousy – Zeleneč – Svémyslice, every second trip on to Zápy and Brandýs nad Labem, nádraží. Out of Černý Most every 30 all afternoon at :13 / :43 (12:53–18:43): to Brandýs 13:43, 15:13, 16:13, 18:13, to Svémyslice the others. Back from Brandýs hourly :22 (13:22–17:22, Svémyslice :40) and from Svémyslice hourly :10 (13:10–19:10; 14:55, 18:40, 19:40 extra). Two Simutrans lines: 353 to Svémyslice (:43 / :10) and 353 Brandýs (:13 / :22). The Černý Most – Čertousy trips (15:28, 15:58, 16:58, 17:28 out; 16:04, 16:34 back) run inside Prague and are listed. Three trips a day run to Horoušany, Horoušánky via Mstětice: 353 Mstětice.",
+   "note": "Praha, Černý Most – Horní Počernice – Čertousy – Zeleneč – Svémyslice – Zápy, Tesco – Brandýs nad Labem, nádraží – náměstí – autobusové stanoviště. From 4 January 2027 every trip in the afternoon runs through to Brandýs, every 30: Černý Most :10 / :40 (13:10–18:40), Brandýs :15 / :45 (13:15–18:15). Out of Brandýs the bus runs via Pražská, not nádraží. The Černý Most – Čertousy trips (15:25, 15:55, 16:55, 17:25, 17:55 out; 16:02, 16:32 back) and the 16:25 to Zeleneč, which goes on as 343 to Horoušánky, are listed.",
    "sim": [
     {
      "name": "353",
-     "every": 60,
+     "every": 30,
      "legs": [
       {
        "fr": "Praha, Černý Most",
-       "to": "Svémyslice",
-       "at": [
-        43
-       ]
-      },
-      {
-       "fr": "Svémyslice",
-       "to": "Praha, Černý Most",
+       "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
        "at": [
         10
-       ],
-       "notvia": [
-        "Brandýs n.L.-St.Bol., nádraží"
-       ]
-      }
-     ],
-     "why": "Černý Most :43 → Horní Počernice, Čertousy, Zeleneč → Svémyslice, 20 min; Svémyslice :10 back, 22 min. The 13:43 slot is a Brandýs trip read at Svémyslice. 2 buses."
-    },
-    {
-     "name": "353 Brandýs",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Praha, Černý Most",
-       "to": "Brandýs n.L.-St.Bol., nádraží",
-       "at": [
-        13
-       ],
-       "core_to": "Svémyslice"
-      },
-      {
-       "fr": "Brandýs n.L.-St.Bol., nádraží",
-       "to": "Praha, Černý Most",
-       "at": [
-        22
-       ]
-      }
-     ],
-     "why": "Černý Most :13 → Zeleneč, Svémyslice, Zápy, Brandýs, Královice, fakulta, náměstí → nádraží, 37 min (the real 14:13 and 17:13 turn at Svémyslice; the game bus runs on to Brandýs); Brandýs, nádraží :22 back via Zápy, PREFA, 40 min. 2 buses."
-    },
-    {
-     "name": "353 Mstětice",
-     "every": 480,
-     "legs": [
-      {
-       "fr": "Praha, Černý Most",
-       "to": "Horoušany, Horoušánky, U Tří svatých",
-       "at": [
-        "16:28"
        ]
       },
       {
-       "fr": "Horoušany, Horoušánky, U Tří svatých",
+       "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
        "to": "Praha, Černý Most",
        "at": [
-        "7:24"
+        15
        ]
       }
      ],
-     "why": "The only service of Zeleneč, Mstětice: Černý Most 16:28 → Zeleneč, Mstětice, Jirny → Horoušany, Horoušánky, 30 min (the real 16:28); Horoušánky 15:24 back, which stands for the real 7:24 (one period earlier; the line has no afternoon trip back), 33 min. 1 bus."
+     "why": "Černý Most :10 / :40 → Horní Počernice, Zeleneč, Svémyslice, Zápy, Brandýs, nádraží, náměstí → autobusové stanoviště, 41 min; :15 / :45 back via Pražská, 45 min."
     }
    ]
   },
@@ -411,14 +424,14 @@
   },
   "655": {
    "core": [
-    "Horoušany, Horoušánky, U Tří svatých",
     "Úvaly, železniční stanice",
+    "Horoušany, Horoušánky, U Tří svatých",
     "Jirny",
     "Nehvizdy",
     "Čelákovice, železniční stanice",
-    "Brandýs n.L.-St.Bol., nádraží"
+    "Čelákovice, Toušeňská"
    ],
-   "note": "Úvaly – Horoušánky – Jirny – Nehvizdy – Čelákovice – Lázně Toušeň – Zápy – Brandýs nad Labem, nádraží. Hourly the whole way: Úvaly :35 (8:29–17:35), Brandýs :38 (8:38–17:39). Between Brandýs and Čelákovice an hourly short trip in between: Brandýs :21 (13:21–17:21), Čelákovice :55 (13:55–16:55). Two Simutrans lines. The evening Brandýs – Nehvizdy, škola trips (18:39, 19:39, back 19:17) are listed.",
+   "note": "Úvaly – Horoušánky – Jirny – Nehvizdy – Čelákovice, železniční stanice – Toušeňská. From 4 January 2027 it ends in Čelákovice; 321 runs on to Brandýs. Hourly: Úvaly :45 (12:45–18:45), Čelákovice, Toušeňská :37 (12:37, 15:37–17:37; 13:52, 14:52 and 18:52 are 15 min later). The school trips Čelákovice – Nehvizdy, škola (13:01, 13:41, back 13:47, 15:07) are listed; some of their buses run on as 321.",
    "sim": [
     {
      "name": "655",
@@ -426,51 +439,23 @@
      "legs": [
       {
        "fr": "Úvaly, železniční stanice",
-       "to": "Brandýs n.L.-St.Bol., nádraží",
+       "to": "Čelákovice, Toušeňská",
        "at": [
-        35
+        45
        ]
       },
       {
-       "fr": "Brandýs n.L.-St.Bol., nádraží",
+       "fr": "Čelákovice, Toušeňská",
        "to": "Úvaly, železniční stanice",
        "at": [
-        38
+        37
        ]
       }
      ],
-     "why": "Úvaly :35 → Jirny, Nehvizdy, Čelákovice, Lázně Toušeň, Zápy → Brandýs, nádraží, 52 min; Brandýs :38 back the same way (also Zápy, PREFA), 51 min. 2 buses."
-    },
-    {
-     "name": "655 Čelákovice",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Brandýs n.L.-St.Bol., nádraží",
-       "to": "Čelákovice, železniční stanice",
-       "at": [
-        21
-       ],
-       "notvia": [
-        "Úvaly, železniční stanice",
-        "Nehvizdy, škola"
-       ]
-      },
-      {
-       "fr": "Čelákovice, železniční stanice",
-       "to": "Brandýs n.L.-St.Bol., nádraží",
-       "at": [
-        55
-       ],
-       "notvia": [
-        "Úvaly, železniční stanice",
-        "Nehvizdy, škola"
-       ]
-      }
-     ],
-     "why": "Brandýs, nádraží :21 → Zápy, Lázně Toušeň → Čelákovice, železniční stanice, 20 min; Čelákovice :55 back, 21 min. 1 bus."
+     "why": "Úvaly :45 → Jirny, Nehvizdy, Čelákovice, železniční stanice → Toušeňská, 35 min; Toušeňská :37 back, 32 min. 2 buses."
     }
-   ]
+   ],
+   "anchor": "16:00"
   },
   "666": {
    "core": [
@@ -478,7 +463,7 @@
     "Nový Vestec",
     "Káraný, pošta"
    ],
-   "note": "Brandýs nad Labem, autobusové stanoviště – Nový Vestec – Káraný. In the afternoon out at 13:05, 14:05, 15:35, 16:35, 18:03, 19:03, each bus back from Káraný 17 min later (13:22, 14:22, 15:52, 16:52, 18:22, 19:22): pairs of hourly trips with 90-min gaps. Modelled at 16:00: hourly Brandýs :35 / Káraný :52; the 13:05, 14:05, 18:03, 19:03 pairs are 30 min off the pattern. The 15:35, 16:35 and 18:03 are 379 buses from Černý Most going on, and the 15:52 and 16:52 go back as 379 at 16:14 and 17:14; the other trips are the line's own bus, so 666 stays its own line.",
+   "note": "Brandýs nad Labem, autobusové stanoviště – Nový Vestec – Káraný. Hourly: Brandýs :17 (14:17–19:17; 13:07), Káraný :51 (14:51–18:51; 13:26). Most trips are 379 buses from Černý Most going on; not all, so 666 stays its own line.",
    "sim": [
     {
      "name": "666",
@@ -488,18 +473,18 @@
        "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
        "to": "Káraný, pošta",
        "at": [
-        35
+        17
        ]
       },
       {
        "fr": "Káraný, pošta",
        "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
        "at": [
-        52
+        51
        ]
       }
      ],
-     "why": "Brandýs, autobusové stanoviště :35 → škola, Sokolovská, Vosí hnízdo, Vestecká, Nový Vestec → Káraný, pošta, 12 min; Káraný :52 back, 15 min. 1 bus."
+     "why": "Brandýs, autobusové stanoviště :17 → škola, Sokolovská, Vosí hnízdo, Vestecká, Nový Vestec → Káraný, pošta, 12 min; Káraný :51 back, 15 min. 1 bus."
     }
    ]
   },
@@ -507,44 +492,34 @@
    "core": [
     "Brandýs n.L.-St.Bol., nádraží",
     "Brandýs n.L.-St.Bol., autobusové stanoviště",
-    "Skorkov",
-    "Benátky nad Jizerou, autobusové stanoviště",
-    "Horky nad Jizerou"
+    "Mladá Boleslav, Jičínská",
+    "Mladá Boleslav, autobusové stanoviště"
    ],
-   "anchor": "16:00",
-   "note": "Brandýs nad Labem, nádraží – autobusové stanoviště – Skorkov – Tuřice – Předměřice – Benátky nad Jizerou. Hourly from 14:26 out of Brandýs (:26 to 19:26; 12:56 and 13:56 via Skorkov, Otradovice) and from 16:15 out of Benátky (:15 to 18:15; also 14:15, 15:45). Two trips start further at Horky nad Jizerou (12:55, 14:57). Modelled at 16:00 by hand: the busiest stretch (13:50–15:50) is the Otradovice and Horky trips; the line's own hourly pattern runs from 14:26.",
+   "note": "From 4 January 2027: Brandýs nad Labem, nádraží – autobusové stanoviště – by the motorway – Mladá Boleslav. A trial until 30 June 2027, four trips each way on school days: Brandýs 4:45, 6:55, 14:05, 15:35; Mladá Boleslav 6:10, 13:27, 14:57, 16:27. In the afternoon that is every 90 minutes, both ways.",
    "sim": [
     {
      "name": "667",
-     "every": 60,
+     "every": 90,
      "legs": [
       {
        "fr": "Brandýs n.L.-St.Bol., nádraží",
-       "to": "Benátky nad Jizerou, autobusové stanoviště",
+       "to": "Mladá Boleslav, autobusové stanoviště",
        "at": [
-        26
-       ],
-       "stops_via": [
-        "Skorkov, Otradovice"
+        "14:05"
        ]
       },
       {
-       "fr": "Benátky nad Jizerou, autobusové stanoviště",
+       "fr": "Mladá Boleslav, autobusové stanoviště",
        "to": "Brandýs n.L.-St.Bol., nádraží",
        "at": [
-        15
+        "13:27"
        ]
       }
      ],
-     "why": "Brandýs, nádraží :26 → autobusové stanoviště, Skorkov (via Otradovice, as the 12:56 and 13:56 trips: the only service of Skorkov, Otradovice; the :26 trips run straight on), Tuřice, Předměřice → Benátky nad Jizerou, about 38 min; Benátky :15 back direct, 32 min. 1 bus."
+     "why": "Brandýs, nádraží 14:05, 15:35 → Mladá Boleslav, 40 min; Mladá Boleslav 13:27, 14:57, 16:27 back, 36 min (it turns in 2 min at Brandýs, as in the timetable). 1 bus."
     }
    ],
-   "stands": {
-    "Benátky nad Jizerou, autobusové stanoviště": {
-     "Brandýs n.L.-St.Bol., nádraží": "2",
-     "arrive": "arrives at Benátky nad Jizerou, autobusové stanoviště, stand Z"
-    }
-   }
+   "anchor": "14:57"
   },
   "669": {
    "core": [
@@ -554,7 +529,7 @@
     "Kostelní Hlavno, u kostela",
     "Mečeříž"
    ],
-   "note": "Brandýs nad Labem, autobusové stanoviště – Borek – Lhota – Dřísy – Konětopy – Sudovo Hlavno, some trips on to Kostelní Hlavno and Mečeříž. In the afternoon Brandýs → Sudovo Hlavno every 30 from 15:05 to 17:35 (15:35 and 17:35 via Dřísy, železniční stanice and Křenek), but back from Sudovo Hlavno only 15:33, 16:18, 16:48, 17:33, 18:13: the buses sleep in the villages (first trips 4:18–6:06 start there). At the inbound rate: every 120 with three slots each way, all exact: out 15:05, 15:35, 16:05 (17:05, 17:35 on the repeat), back 15:33, 16:18, 16:48; 16:35 out is the departure left off, chosen by the waits (2 buses; 15:35, 16:05, 16:35 would need 3). The Mečeříž trips (out 12:20, 14:35 to Kostelní Hlavno, 18:35; back 13:43, 14:50, 19:05) are 669 Mečeříž.",
+   "note": "Brandýs nad Labem, autobusové stanoviště – Borek – Lhota – Dřísy – Konětopy – Sudovo Hlavno, some trips on to Kostelní Hlavno and Mečeříž. In the afternoon Brandýs → Sudovo Hlavno every 30 from 15:05 to 17:35 (15:35 and 17:35 via Dřísy, železniční stanice and Křenek), but back from Sudovo Hlavno only 15:33, 16:18, 16:48, 17:33, 18:13: the buses sleep in the villages (first trips 4:18–6:06 start there). At the inbound rate: every 120 with three slots each way, all exact: out 15:05, 15:35, 16:05 (17:05, 17:35 on the repeat), back 15:33, 16:18, 16:48; 16:35 out is the departure left off, chosen by the waits (2 buses; 15:35, 16:05, 16:35 would need 3). The Mečeříž trips (out 12:20, 14:35 to Kostelní Hlavno, 18:35; back 13:43, 14:50, 19:05) are 669 Mečeříž. From 4 January 2027 an articulated bus runs at peak times. From 4 January 2027 an articulated bus runs at peak times.",
    "sim": [
     {
      "name": "669",
@@ -1026,12 +1001,14 @@
    "core": [
     "Praha, Nádraží Klánovice-sever",
     "Šestajovice, Balkán",
+    "Zeleneč",
     "Jirny",
     "Jirny, Nové Jirny, hájovna",
+    "Horoušany, Horoušánky, U Tří svatých",
     "Horoušany, u rybníka",
     "Nehvizdy, škola"
    ],
-   "note": "Praha, Nádraží Klánovice-sever – Šestajovice – Jirny – Nové Jirny, hájovna, hourly (Klánovice-sever :10 from 14:10, hájovna :36 from 14:36). The line's other part, Horoušany, u rybníka – Nehvizdy, škola (Horoušany :50 / Nehvizdy :00 hourly; extra Horoušany 13:15, 14:20, 15:20 and Nehvizdy 13:30, 14:30, 15:30, none after 15:30), is run by the 344 buses: every one of those trips meets a 344 bus at Horoušany within 0–5 minutes (9 of 9 arrivals, 8 of 9 departures), so it is modelled inside the 344 circuit. Two midday trips run Klánovice-sever – Zeleneč – Svémyslice (13:10, back 13:34; 12:15 / 12:49): 343 Zeleneč, the only service of Zeleneč, železniční zastávka.",
+   "note": "Praha, Nádraží Klánovice-sever – Šestajovice – Jirny – Nové Jirny, hájovna, hourly (Klánovice-sever :10 from 14:10, hájovna :36 from 14:36). The line's other part, Horoušany, u rybníka – Nehvizdy, škola (Horoušany :50 / Nehvizdy :00 hourly; extra Horoušany 13:15, 14:20, 15:20 and Nehvizdy 13:30, 14:30, 15:30, none after 15:30), is run by the 344 buses: every one of those trips meets a 344 bus at Horoušany within 0–5 minutes (9 of 9 arrivals, 8 of 9 departures), so it is modelled inside the 344 circuit. Two midday trips run Klánovice-sever – Zeleneč – Svémyslice (13:05, back 13:29; 12:15 / 12:49): 343 Zeleneč, the only service of Zeleneč, železniční zastávka. From 4 January 2027 the school trips Zeleneč – Mstětice – Horoušánky are 343 (they were 353): 14:06 and 16:42 out, 7:24 back: 343 Mstětice.",
    "sim": [
     {
      "name": "343",
@@ -1062,18 +1039,39 @@
        "fr": "Praha, Nádraží Klánovice-sever",
        "to": "Svémyslice",
        "at": [
-        "13:10"
+        "13:05"
        ]
       },
       {
        "fr": "Svémyslice",
        "to": "Praha, Nádraží Klánovice-sever",
        "at": [
-        "13:34"
+        "13:29"
        ]
       }
      ],
-     "why": "The only service of Zeleneč, železniční zastávka: Klánovice-sever 13:10 → Šestajovice, Za Stodolami, Zeleneč, železniční zastávka, Zeleneč → Svémyslice, 14 min; Svémyslice 13:34 back, 16 min (the real 13:10 / 13:34 round). 1 bus."
+     "why": "The only service of Zeleneč, železniční zastávka: Klánovice-sever 13:05 → Šestajovice, Za Stodolami, Zeleneč, železniční zastávka, Zeleneč → Svémyslice, 14 min; Svémyslice 13:29 back, 16 min (the real 13:05 / 13:29 round). 1 bus."
+    },
+    {
+     "name": "343 Mstětice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Zeleneč",
+       "to": "Horoušany, Horoušánky, U Tří svatých",
+       "at": [
+        "16:42"
+       ]
+      },
+      {
+       "fr": "Horoušany, Horoušánky, U Tří svatých",
+       "to": "Zeleneč",
+       "at": [
+        "7:24"
+       ]
+      }
+     ],
+     "why": "The only service of Zeleneč, Mstětice: Zeleneč 16:42 → Zeleneč, Mstětice, Jirny → Horoušánky, 13 min; Horoušánky 15:24 back, which stands for the real 7:24 (one period earlier; there is no afternoon trip back), 16 min. 1 bus."
     }
    ]
   },
@@ -2490,12 +2488,13 @@
   "958": "Night line: the sheets model the weekday afternoon (owner, 25 Sep 2026: no night lines).",
   "959": "Night line: the sheets model the weekday afternoon (owner, 25 Sep 2026: no night lines).",
   "876": "School line Brandýs nad Labem, autobusové stanoviště – Kostelec nad Labem – Neratovice, Lobkovice, škola, one trip each way (8:08 out, 14:05 back). Step 8: its stops are on 482 (Brandýs, náměstí, Pražská, nádraží, Kostelec nad Labem, u váhy), and Neratovice, Lobkovice, škola (okres Mělník) is a coverage exception of the Mělnicko sheet (one afternoon trip; 350 m from Neratovice, Lobkovice, hřbitov, which 482 serves every 30).",
-  "671": "School line: in the afternoon only trips out of Přezletice, Panská pole (13:30–17:10, to Jenštejn, Hradní or Dehtáry and to Veleň – Brázdim – Polerady – Záryby), none back (its three back trips run at 7:19–7:30). Step 8: every stop it serves 13:00–19:00 is on modelled lines: Přezletice, Panská pole on 302 (its way to Veleň runs via Panská pole), Podolanka on 375, Jenštejn on 367, Jenštejn, Hradní, Dehtáry and Domov seniorů on 376, 378 and 396 (Prague bus sheet), Veleň, Brázdim and Polerady on 321, Záryby on 482, Polerady, rozcestí on 377 Brázdim (Mělnicko sheet; a coverage exception here).",
+  "671": "School line: in the afternoon only trips out of Přezletice, Panská pole (13:30–17:10, to Jenštejn, Hradní or Dehtáry and to Veleň – Brázdim – Polerady – Záryby), none back (its three back trips run at 7:19–7:30). Step 8: every stop it serves 13:00–19:00 is on modelled lines: Podolanka on 375, Jenštejn on 367, Jenštejn, Hradní, Dehtáry and Domov seniorů on 378 and 396 (Prague bus sheet), Veleň, Brázdim and Polerady on 321, Záryby on 482, Polerady, rozcestí on 377 Brázdim (Mělnicko sheet; a coverage exception here).",
   "677": "School line from Nehvizdy, škola: in the afternoon only one way (Nehvizdy 13:00, 14:05, 15:15, 16:20 → Mochov – Vyšehořovice – Tuklaty → Úvaly; 12:05 to Vyšehořovičky), no trip back after 7:18. Step 8: every stop it serves 13:00–19:00 is on modelled lines: Nehvizdy on 655 and 354, Mochov on 354, Tuklaty and Úvaly on 484 and 655; the three Vyšehořovice stops are served all afternoon by 662 (about every 20 min, modelled on the Kolínsko sheet; coverage exceptions here, checked in the cross-sheet pass).",
   "397": "Shift line of the Modletice warehouses (Opatov – D1 – Modletice, Kaufland / Doubravice): in the afternoon out of Opatov 13:30, 14:20, 16:20, 17:50 and back 14:53, 15:23, 15:53 from Doubravice and 16:45, 17:20, 18:12 from Kaufland, no repeating pattern and twice as many trips back as out. Step 8: every stop it serves 13:00–19:00 (Modletice, Doubravice, rozcestí, V hůrce, Kaufland) is on modelled lines: Modletice, Doubravice, V hůrce and Kaufland on 328 and 765, Modletice, rozcestí on 363 (Prague bus sheet).",
   "557": "School line: in the afternoon only Louňovice, I.hráz → Mukařov → Tehovec → Svojetice → Svojetice, na vyhlídce (12:34, 13:29, 14:24, 15:49, 16:44) and one Světice, škola → Mukařov trip (15:10); no trip back after 7:32. Step 8: every stop it serves 13:00–19:00 is on modelled lines: Louňovice, Mukařov and Svojetice on 489, Tehovec, Svojetice, K Tehovci and Svojetice, na vyhlídce on 385, Klokočná on 489, Všestary on 489, 494 and 582, Světice, škola on 494.",
   "289091": "No afternoon trip: one morning trip (Obchodní 7:23 → Srnčí → Radošovice → Olivovna), a school run; its stops are on MHD Říčany 2, 3, 7 and 9 and 385.",
-  "289092": "No afternoon trip: two morning trips (7:36 Pod Lihovarem → Strašín, Pampelišková; 8:08 back), a school run; its stops are on MHD Říčany 1, 2 and 9."
+  "289092": "No afternoon trip: two morning trips (7:36 Pod Lihovarem → Strašín, Pampelišková; 8:08 back), a school run; its stops are on MHD Říčany 1, 2 and 9.",
+  "376": "Cancelled from 4 January 2027: 353 (to Brandýs) and 378 (to Svémyslice, Prague bus sheet) replace it."
  },
  "owner_checks": [
   [
@@ -2523,7 +2522,6 @@
     "363",
     "364",
     "366",
-    "376",
     "378",
     "396"
    ],
@@ -2618,7 +2616,7 @@
   }
  },
  "hubs": [],
- "sheet_intro": "The regional lines around Brandýs nad Labem, Úvaly, Říčany and Strančice, the Prague lines whose outer end is here, and the Říčany town lines.",
+ "sheet_intro": "The regional lines around Brandýs nad Labem, Úvaly, Říčany and Strančice, the Prague lines whose outer end is here, and the Říčany town lines. The Brandýs lines 302, 321, 343, 346, 353, 367, 375, 379, 655, 666, 667, 669 and 670 are on the timetable from 4 January 2027 (PID's drafts).",
  "sheet_good_to_know": [
   "Outstation ends run at the inbound rate with the extra departures listed: 335 at Kamenice, 371 at Klecany, 669 in the Sudovo Hlavno villages.",
   "344 runs as one circuit with 343's Horoušany – Nehvizdy trips: 3 buses instead of 4.",
@@ -2627,7 +2625,7 @@
  ],
  "sheet_options": [
   "482 hourly at :08 / :53 instead: 4 buses, the six extra trips listed",
-  "328 with 328 Čestlice, 302 with 302 Vinořská, 823 with 823 Škvorec: about one bus fewer each"
+  "328 with 328 Čestlice, 302 with 302 Kocanda, 823 with 823 Škvorec: about one bus fewer each"
  ],
  "stations": [
   {
@@ -2648,7 +2646,7 @@
      ]
     },
     {
-     "direction": "towards Praha and Brandýs n.L.-St.Bol.",
+     "direction": "towards Praha",
      "stands": [
       {
        "stand": "2",
@@ -2656,7 +2654,7 @@
        "lines": [
         "315 → Praha :12",
         "403 → Praha 14:31",
-        "667 → Brandýs n.L.-St.Bol. :15",
+        "346 Benátky → Praha :19",
         "768 ends here"
        ]
       }
@@ -2706,13 +2704,13 @@
      ]
     },
     {
-     "direction": "arrivals",
+     "direction": "towards Husovo náměstí",
      "stands": [
       {
        "stand": "Z",
        "note": "PID stand Z · 10 m north-east",
        "lines": [
-        "667 ends here"
+        "346 Benátky → Husovo náměstí"
        ]
       }
      ]

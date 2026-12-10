@@ -46,6 +46,9 @@ Known refresh triggers:
   When an export holds the Votice lines' weekday trips (532, 550, 553, 554, 564, 566, 569), recheck them (`pid-regional` README).
 - **31 Aug 2027** end of the Masarykovo nádraží works (PID 237441): S4 and S5 + S45 back to Masarykovo on Trains PID
   (`jr27_s4.py`, `jr27_s5.py`); check for a follow-on notice first.
+- **About 21–23 Dec 2026** PID's export reaches Mon 4 Jan 2027 (Brandýs changes): the Praha-východ lines, 377 and 378 run on PID's
+  draft PDFs until then. Drop `pid-regional` `config.drafts` and the Prague bus state's `2027-01-04-drafts`, compare exact hits,
+  give 669 its articulated bus; PID promised details in the week of 14 Dec, read them first. 667's trial ends 30 Jun 2027.
 - **18 Dec 2026** end of the Prague Nákladové nádraží Žižkov – Ohrada closure: reverse change sheet against state `2026-10-12`,
   and on the bus sheet 133 back, X9 / X25 / X95 / X98 gone (PID export covering Mon 21 Dec, about 8 Dec). The Prague bus and
   trolleybus sheets are on the 13 Dec timetable since 2 Dec (bus v39, trolleybus v10).
