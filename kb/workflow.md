@@ -55,6 +55,8 @@ Known refresh triggers:
 - **14–17 Dec 2026** PID live map poll with bus types (`pid-regional` `01_live_poll.py --city`, launchd on the Mac): then the
   Prague bus sheet's vehicles state, and the PID regional sheets' buses (undo `live.trips_frozen` and `keep_published` first).
   The Mac must be on power with the lid open; launchd starts it at 04:55 or on the next wake.
+- **Open: where RegioJet's R9 waits in Brno** (from 13 Dec 2026; the sheet uses Brno odstavné nádraží until it is known). When the
+  owner finds out, change both R9 cards that end in Brno (`jr27_ld_brno.py`).
 - Ostrava bus 582 / TFJ 731 diversions to 30 Nov; Novojičínsko diversions to 12 Dec.
 - New pak objects installed (stand-ins `≈` can become exact): re-run the fleet/render steps.
 

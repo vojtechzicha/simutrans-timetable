@@ -33,7 +33,9 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
 - Keep stays at big main-line stations short (Kolín, Pečky, Kutná Hora hl. n., Praha hl. n. — "not more than 10–20 minutes";
   Leo Express turns at Praha hl. n. in ≤ 20 min).
 - Depot runs only with concrete evidence (CIS empty runs / raw locations), e.g. R26 Malešice, R23 stabled at Ústí západ, R20/Ex5/R15
-  to Praha Jih (= Praha odstavné nádraží), R9/R19 from odstavné nádraží 15 min beyond hl. n. (owner rule). No invented dwells.
+  to Praha Jih (= Praha odstavné nádraží), R19 from odstavné nádraží 15 min beyond hl. n. (owner rule). No invented dwells.
+- **Praha odstavné nádraží is ČD's** (owner, 10 Dec 2026): RegioJet trains, R9 included since 13 Dec 2026, wait at Praha-Malešice.
+  R9 in Brno: odstavné nádraží for now, never Brno hl. n. Check the carrier when a line changes hands: its depot changes too.
 - Share one Simutrans line between long and short runs **only if the same vehicles run both** — check vagonweb řazení
   (`local-rail/vagonweb.py`; needs `zeme=%C4%8CD`, a PHPSESSID cookie and a referer).
 - Offer the realistic variant (sidings, empty runs) but expect the owner may prefer the simpler line once both are shown

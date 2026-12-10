@@ -677,3 +677,5 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   save goes to Jihlava yet. A missing station in the save is something to build, not a reason to drop half a line
   (`rules/rail-sheets.md`). Same message: the München trains still said Ex6, though the JR2027 data numbers them 36. At a timetable
   change, check every card's name against the line number in the data.
+- **10 Dec:** "The odstavné nádraží is ČD, is it not?" R9 had passed to RegioJet and kept ČD's depot. The data had the answer: only
+  ČD trains run to Praha Jih, and RegioJet's empty runs all go to Praha-Malešice, where its lines in the save wait already.

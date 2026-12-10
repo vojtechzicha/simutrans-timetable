@@ -5,9 +5,11 @@ Built lines (ported from MD-CR v4, archive "MD-CR.html"): R9, R9 Havlíčkův Br
 the same structure, retimed to JR2027.
 - R9 is run by RegioJet from 13 Dec 2026 (trains 14xx). Praha – Brno every 2 h (Praha hl. n. L:02, Brno L:20); the
   other hours go Praha – Jihlava město (owner, 10 Dec 2026: the full R9 belongs on the sheet, although the save of 2 Dec
-  has no train to Jihlava): its own card, R9 Jihlava. The depot ends keep the R9 / R19 rule (15 min beyond the real
-  terminus): the daytime trains have no depot run in the data (only R 1401 / 1403 in the morning and R 1432 / 1436 in the
-  evening run from and to Praha-Malešice).
+  has no train to Jihlava): its own card, R9 Jihlava.
+  Praha end (owner, 10 Dec 2026): Praha-Malešice, RegioJet's depot, not Praha odstavné nádraží, which is ČD's. On the
+  minutes of the only R9 empty runs in the data: R 1401 / 1403 out in the morning, R 1438 / 1432 in at night.
+  Brno end: Brno odstavné nádraží 15 min beyond Brno hl. n. for now (the owner rules out waiting at Brno hl. n.; where
+  RegioJet really waits is not known yet). Jihlava: the train waits at Jihlava město.
 - R19 keeps its trains (R 869 / R 866) and its real Praha Jih runs.
 New on this sheet (in the save from older MD-CR versions, free redesign): Ex3 Budapest, Ex3 Wien (real Praha Jih runs),
 RegioJet Budapest via Wien and RegioJet Bratislava (real Praha-Malešice runs). Foreign ends as the game has them
@@ -24,6 +26,7 @@ PO, BO = 'Praha odstavné nádraží', 'Brno odstavné nádraží'
 PV, PH, BH, BR, KU = 'Praha-Vršovice', 'Praha hl. n.', 'Brno hl. n.', 'Břeclav', 'Kúty'
 JIH_O, JIH_V = 'Vl.01435 PHAjih odj.', 'Vl.01435 PHAjih vj.'
 BA, BUD_N, BUD_D, WIEN = 'Bratislava hlavná stanica', 'Budapest-Nyugati pu', 'Budapest-Déli pu', 'Wien Hbf'
+MAL = 'Praha-Malešice'
 IMP = 'important station'
 BEFORE = 'stop before Brno hl. n.'
 FOREIGN = 'first station after the border'
@@ -36,17 +39,12 @@ EX3 = {'3', 'EC-1156', 'EC-1181', 'EC-2480'}
 @U.fix
 def legs(by):
     # R9 (RegioJet): out R 1417 Praha-Vršovice 12:52 → Brno 16:40; back R 1434 Brno 17:20 → Praha-Vršovice 21:03.
-    # Depot ends 15 min beyond the terminus (no depot run in the data).
-    U.depot(by, 'R9 depot out', PO, PV, t_b=U.at(by, '1417', PV))
+    # Brno depot end 15 min beyond the terminus (no depot run in the data).
     U.depot(by, 'R9 Brno in', BH, BO, t_a=U.at(by, '1417', BH, 'arr'))
     U.depot(by, 'R9 Brno out', BO, BH, t_b=U.at(by, '1434', BH))
-    U.depot(by, 'R9 depot in', PV, PO, t_a=U.at(by, '1434', PV, 'arr'))
     # R9 Havlíčkův Brod – Brno: R 1447 Havlíčkův Brod 16:01 → Brno 17:43, R 1442 Brno 18:20 → Havlíčkův Brod 19:57
     U.depot(by, 'R9 HB Brno in', BH, BO, t_a=U.at(by, '1447', BH, 'arr'))
     U.depot(by, 'R9 HB Brno out', BO, BH, t_b=U.at(by, '1442', BH))
-    # R9 Jihlava (RegioJet): out R 1419 Praha-Vršovice 13:52 → Jihlava město 16:26; back R 1426 15:32 → 18:03
-    U.depot(by, 'R9 Jihlava depot out', PO, PV, t_b=U.at(by, '1419', PV))
-    U.depot(by, 'R9 Jihlava depot in', PV, PO, t_a=U.at(by, '1426', PV, 'arr'))
     # R19: R 869 / R 866, real Praha Jih runs; Brno depot 15 min
     U.depot(by, 'R19 Brno in', BH, BO, t_a=U.at(by, '869', BH, 'arr'))
     U.depot(by, 'R19 Brno out', BO, BH, t_b=U.at(by, '866', BH))
@@ -71,6 +69,12 @@ def wp(pairs):
     return {k: v for k, v in pairs}
 
 
+def malesice(num, out):
+    """the real empty run of R9 train `num` between Praha-Malešice and Praha-Vršovice"""
+    a, b = (MAL, PV) if out else (PV, MAL)
+    return {'raw': (num, a, b), 'route': ['DEPOT', PV] if out else [PV, 'DEPOT'], 'name': MAL}
+
+
 R9_OUT, R9_IN = '1417', '1434'
 JI_OUT, JI_IN = '1419', '1426'
 JI = 'Jihlava město'
@@ -79,7 +83,7 @@ LE_OUT, LE_IN = 'LE 1245 Bratislava', 'LE 1246 Bratislava'
 LINES = [
     {
         'id': 'r9', 'name': 'R9', 'area': A_R, 'svc': '9', 'inv_svcs': {'9'}, 'every': 120, 'cat': 'R', 'min_turn': 0,
-        'legs': ['R9 depot out', R9_OUT, 'R9 Brno in', 'R9 Brno out', R9_IN, 'R9 depot in'],
+        'legs': [malesice('1401', True), R9_OUT, 'R9 Brno in', 'R9 Brno out', R9_IN, malesice('1438', False)],
         'turns': [0, 0, 5, 0, 0, 5],
         'extra_real': {R9_OUT: ['1409', '1413', '1421', '1425', '1429'], R9_IN: ['1416', '1420', '1424', '1428']},
         'wait_points': wp([((R9_OUT, PH), IMP), ((R9_OUT, 'Kolín'), IMP), ((R9_OUT, 'Havlíčkův Brod'), IMP),
@@ -88,20 +92,20 @@ LINES = [
                            ((R9_IN, PH), IMP)]),
         'notes': [
             'RegioJet runs R9 from 13 December 2026. Praha – Havlíčkův Brod – Brno every 2 h: Praha hl. n. L:02, Brno in S:40; back from Brno L:20, Praha hl. n. S:59.',
-            'Depot ends: Praha odstavné nádraží 15 min before the Praha-Vršovice departure and 15 min after its arrival; Brno odstavné nádraží 15 min after the Brno arrival and before the departure. Brno keeps its real stay.',
+            'Praha end: Praha-Malešice, on RegioJet\'s real empty runs: out S:39, Praha-Vršovice S:46; back Praha-Vršovice L:08, Malešice L:15. Brno end: Brno odstavné nádraží, 15 min each way, until RegioJet\'s real place is known.',
             'Timed: the termini, Praha hl. n., Kolín, Havlíčkův Brod and Tišnov both ways, Brno-Královo Pole (the stop before Brno hl. n.).',
         ],
     },
     {
         'id': 'r9-jihlava', 'name': 'R9 Jihlava', 'area': A_R, 'svc': '9', 'inv_svcs': {'9'}, 'every': 120, 'cat': 'R', 'min_turn': 0,
         'B': JI,
-        'legs': ['R9 Jihlava depot out', JI_OUT, JI_IN, 'R9 Jihlava depot in'],
+        'legs': [malesice('1403', True), JI_OUT, JI_IN, malesice('1432', False)],
         'turns': [0, 10, 0, 5],
         'wait_points': wp([((JI_OUT, PH), IMP), ((JI_OUT, 'Kolín'), IMP), ((JI_OUT, 'Havlíčkův Brod'), IMP),
                            ((JI_IN, 'Havlíčkův Brod'), IMP), ((JI_IN, 'Kolín'), IMP), ((JI_IN, PH), IMP)]),
         'notes': [
             'Praha – Havlíčkův Brod – Jihlava město every 2 h, in the hours between the Brno trains: Praha hl. n. S:02, Jihlava město in S:26; back from Jihlava město L:32, Praha hl. n. L:59. With R9 to Brno there is a train every hour Praha – Havlíčkův Brod.',
-            'Praha end as on R9 (Praha odstavné nádraží 15 min beyond Praha-Vršovice). Jihlava město keeps the real 1 h 06 min stay.',
+            'Praha end: Praha-Malešice, on RegioJet\'s real empty runs: out L:34, Praha-Vršovice L:44; back Praha-Vršovice S:14, Malešice S:21. The train waits at Jihlava město for the real 1 h 06 min.',
             'The save of 2 December 2026 has no train to Jihlava: it needs the track Havlíčkův Brod – Jihlava – Jihlava město with both stations.',
             'Timed: the termini, Praha hl. n., Kolín and Havlíčkův Brod both ways.',
         ],
@@ -248,7 +252,7 @@ NOT_MODELLED = [
 ]
 SHARED = {
     A_R: [
-        'R9 and R19 share Praha-Vršovice – Kolín and Brno: R9 leaves Praha hl. n. at L:02, R19 at L:58. Each line\'s depot ends are its own (Praha and Brno odstavné nádraží).',
+        'R9 and R19 share Praha-Vršovice – Kolín and Brno: R9 leaves Praha hl. n. at L:02, R19 at L:58. In Praha the R9 trains go to Praha-Malešice and R19 to Praha odstavné nádraží; in Brno both go to Brno odstavné nádraží.',
         'R9 and R9 Jihlava share Praha – Havlíčkův Brod: from Praha hl. n. L:02 to Brno, S:02 to Jihlava. At Havlíčkův Brod the Jihlava train and the branch to Brno both leave at S:01 (every 4 h), as in reality.',
         'R9 and R9 Havlíčkův Brod – Brno share Havlíčkův Brod – Brno: towards Brno R9 in odd hours, the branch S:01 every 4 h.',
     ],
