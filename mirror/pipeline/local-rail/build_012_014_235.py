@@ -404,6 +404,8 @@ def build_line(L, by_num, workday):
             nm = [s_['name'] for s_ in r['stops']]
             if o not in nm or de not in nm or nm.index(o) > nm.index(de):
                 return False
+            if L.get('real_cat') and cat_of(r, L) != L['real_cat']:  # 225: the Sp share the Os trains' ends and svc None
+                return False
             return (o in cut_at or nm[0] == o) and (de in cut_at or nm[-1] == de)
         rs = [r for r in workday if r['svc'] in svcs and match(r)]
         have = {r['num'] for r in rs}  # a train named in extra_real that the data already found counts once
@@ -592,7 +594,7 @@ def inventory(lines, workday, listed=None, along=None, svcs=None):
         # on a stretch that is not a modelled leg, the trains of modelled lines and the others get separate rows
         rows = []
         for (a, b), rs in groups.items():
-            if (a, b) in covered:
+            if (a, b) in covered and not x['L'].get('real_cat'):  # real_cat: only the line's own trains count as modelled
                 rows.append((a, b, rs, 'modelled'))
                 continue
             mod = [r for r in rs if r['num'] in real_nums]

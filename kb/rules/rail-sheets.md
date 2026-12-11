@@ -79,6 +79,7 @@ variants on 7 Dec).
   the last station the save has, and list the ends for the owner to confirm. Lovosice branches not built; Mšeno built but no workday trains. Treat these as hard ends.
 - **"No train in the save goes there" is not a track end** for a line the owner is building: model it to its real terminus and say
   on the card what has to be built (R9 to Jihlava město, owner, 10 Dec 2026).
+- **Havlíčkův Brod – Jihlava – Jihlava město is built** (owner, 11 Dec 2026): 225 Jihlava on Trains PID, R9 Jihlava on the long-distance sheet.
 - **Praha – Benešov – Tábor is double track** (owner, 2 Dec 2026); Heřmaničky is a halt, not a station, so nothing can be
   timed to wait there. `check_track.py` infers single track wherever real trains never meet on open line: on a line the owner
   says is double track, its open-line flags are false; ask before acting on a flag on an unknown line.

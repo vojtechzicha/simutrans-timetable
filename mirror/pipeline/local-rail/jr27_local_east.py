@@ -1,4 +1,4 @@
-"""JR2027 part: local trains 012, 014, 235 and the Posázavský pacifik 210 / 212. On the Trains PID sheet.
+"""JR2027 part: local trains 012, 014, 235, the Posázavský pacifik 210 / 212 and 225 Jihlava. On the Trains PID sheet.
 
 From build_012_014_235.py (5 and 8 Oct 2026); the designs are its LINES, with the JR2027 changes (Mon–Fri
 11–15 Jan 2027):
@@ -11,6 +11,9 @@ From build_012_014_235.py (5 and 8 Oct 2026); the designs are its LINES, with th
 - 235, 235 short: Malešov stay 4 min (was 5) but still the hourly crossing: kept timed as a wait point.
 - 212 Havlíčkův Brod: the Ledeč crossing now has the train to Zruč waiting (:18 – :26) for the train to Havlíčkův Brod
   (:23 – :24); both Ledeč entries timed.
+- 225 Jihlava (new, owner 11 Dec 2026: the track Havlíčkův Brod – Jihlava město is built): the Os trains that run only
+  Havlíčkův Brod – Jihlava město. Back leg Os 8376, which leaves Šlapanov at :10 (Os 8372 at :09), so it also clears the
+  Sp that pass Šlapanov at :10 in odd hours. real_cat Os keeps the Sp with the same ends out of the line's trains.
 check_track.py (RAIL_YEAR=2027) on these lines: no meeting outside real crossing places.
 """
 import copy
@@ -40,6 +43,14 @@ for i in ('l235', 'l235z'):
     by_id[i]['wait_points'] = {**by_id[i]['wait_points'], ('in', 'Malešov'): 'crossing with the train going out'}
 by_id['l212h']['wait_points'] = {('out', 'Ledeč nad Sázavou'): 'timing point, crossing with the train to Zruč nad Sázavou',
                                  ('in', 'Ledeč nad Sázavou'): 'crossing with the train to Havlíčkův Brod'}
+
+LINES.append({
+    'id': 'l225', 'name': '225 Jihlava', 'area': 'Havlíčkův Brod – Jihlava', 'svc': None, 'every': 60, 'real_cat': 'Os',
+    'rep_out': '8373', 'rep_in': '8376',
+    'wait_points': {('out', 'Šlapanov'): 'crossing with the fast train to Havlíčkův Brod',
+                    ('in', 'Dobronín'): 'crossing with the train to Jihlava město',
+                    ('in', 'Šlapanov'): 'crossing with the fast train to Jihlava město'},
+})
 
 NOTES = {
     'l012': ['Every 2 h from Pečky at S:14 to Kouřim; 012 short runs the other hours to Bošice, so Pečky has a train every hour at :14.',
@@ -79,11 +90,17 @@ NOTES = {
               'The trains cross at Ledeč nad Sázavou: the train to Zruč waits 8 min there.',
               'Turns: 5 min at Zruč, 24 min at Havlíčkův Brod (real minutes).',
               'Vehicles: ČD 841.'],
+    'l225': ['Every hour from Havlíčkův Brod at :38 and from Jihlava město at :44.',
+             'Single track: the two trains cross at Dobronín, where the train to Havlíčkův Brod waits 2 min. At Šlapanov each train waits 2 min for a fast train the other way (R9 Jihlava).',
+             'Turns: 31 min at Jihlava město, 18 min at Havlíčkův Brod (real minutes). Jihlava město needs two tracks: R9 Jihlava stands there from S:26 to L:32.',
+             'Vehicles: ČD 650.2 RegioPanter.'],
 }
 for L in LINES:
     L['notes'] = NOTES[L['id']]
 
-LISTED = base.LISTED
+LISTED = base.LISTED | {
+    ('Havlíčkův Brod', 'Jihlava město'), ('Jihlava město', 'Havlíčkův Brod'), ('Dobronín', 'Jihlava město'),
+    ('Jihlava město', 'Dobronín'), ('Jihlava', 'Jihlava město'), ('Jihlava město', 'Jihlava')}
 NOT_MODELLED = [
     '<b>012:</b> the short trains Pečky – Plaňany / Plaňany zastávka; the line slots cover them.',
     '<b>014:</b> the early through trains between Kolín and Sázava (line 212), and the Uhlířské Janovice train at 17:31, which crosses at another hour.',
@@ -93,6 +110,8 @@ NOT_MODELLED = [
     '<b>210 Dobříš:</b> the real Dobříš trains run in other hours than the game\'s (Praha 14:25 and 17:25); the game runs one in four hours.',
     '<b>212:</b> the once-a-day moves of the 814s around 14:00 (Kácov, Ledečko), the early and late Čerčany – Ledečko trains, and the Zruč – Zruč zastávka shuttles.',
     '<b>212 Havlíčkův Brod:</b> the short trains to and from Ledeč nad Sázavou and Světlá nad Sázavou.',
+    '<b>225 Jihlava:</b> the Sp Havlíčkův Brod – Jihlava – Telč, Dačice and Slavonice (two pairs a day end at Jihlava město), and the early Os Čáslav – Jihlava město.',
+    '<b>On the 225 track:</b> R9 Jihlava (long-distance sheet); R11, the Os to Tábor, Horní Cerekev and Pelhřimov, and the single trains to and from Dobronín.',
     '<b>Shared stretches only:</b> the main-line trains on Praha hl. n. – Praha-Vršovice and Světlá nad Sázavou – Havlíčkův Brod.',
 ]
 SHARED = {
@@ -101,6 +120,9 @@ SHARED = {
     'Posázavský pacifik': [
         'Both 210 lines are circuits through Praha hl. n.: in from Čerčany :04, out to Čisovice or Dobříš :25; in from there :34, out to Čerčany :55.',
         '212 and 212 Sázava alternate hours from Čerčany (:16). At Zruč nad Sázavou 212, 212 Havlíčkův Brod and 235 meet; none runs through.',
+    ],
+    'Havlíčkův Brod – Jihlava': [
+        'R9 Jihlava (long-distance sheet) uses the same track: from Havlíčkův Brod at S:01, from Jihlava město at L:32.',
     ],
 }
 

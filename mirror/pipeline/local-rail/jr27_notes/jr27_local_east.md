@@ -7,4 +7,9 @@ Part of Trains PID. The LINES of build_012_014_235.py with these JR2027 changes 
   Vršovice timetable entry goes and the 2026 Vršovice-start extra trains are ordinary trains. Praha-Krč closed.
 - 235 / 235 short: Malešov stay 4 min, still the hourly crossing, kept timed as a wait point.
 - 212 Havlíčkův Brod: the Ledeč crossing now has the train to Zruč waiting :18 – :26; both Ledeč entries timed.
-- check_track.py (RAIL_YEAR=2027): no meeting outside real crossing places. 23 vehicles, as in 2026 and in the save.
+- 225 Jihlava (new, 11 Dec 2026; the owner built Havlíčkův Brod – Jihlava město): the Os that run only on that track (13 + 14 a
+  workday), Os 8373 / 8376, every 60, 2 vehicles; save line Os225 (1519, empty on 2 Dec). Single track: Os × Os at Dobronín,
+  Os × R9 / Sp at Šlapanov. Back leg 8376 because it leaves Šlapanov at :10 (8372 :09), so it also clears the Sp. Vehicles ČD 650.2
+  (vagonweb 2026, Os 8368). ČD lists no works on line 225 (11 Dec). `real_cat: 'Os'` (shared builder) keeps the Sp out of its trains.
+  Not added: the Sp, two pairs a day end at Jihlava město (from Havlíčkův Brod 9:03 and 11:03, back 10:33 and 12:33).
+- check_track.py (RAIL_YEAR=2027): no meeting outside real crossing places. 25 vehicles (23 without 225, as in 2026 and in the save).

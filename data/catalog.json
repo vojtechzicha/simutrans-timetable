@@ -5423,7 +5423,7 @@
    ],
    "region": "Rail — PID",
    "kind": "rail-design",
-   "summary": "Every PID train line in the game (S and R lines with a PID number) and the regional lines of the neighbouring regions that join them, on JR2027. 69 lines, 165 vehicles.",
+   "summary": "Every PID train line in the game (S and R lines with a PID number) and the regional lines of the neighbouring regions that join them, on JR2027. 70 lines, 167 vehicles.",
    "pipeline": "pipeline/local-rail",
    "build": "python pipeline/local-rail/build_trains.py pid",
    "fetch": "python pipeline/md-cr/scripts/01_parse.py --year 2027 (JR2027.ZIP in md-cr/data/raw/jr2027/); vagonweb in the owner's Chrome",
@@ -5459,7 +5459,7 @@
     "A new save export (pak session) goes to local-rail/data/raw/save/<date>/; point SAVE_DIR in build_trains.py at it.",
     "pnpm sync, then node tools/carry-rail-marks.mjs only for marks not yet carried; commit and push."
    ],
-   "notes": "Parts: S9 · S2 · R49 and the Benešov lines; S1, S61, R41, R42 (Praha – Kolín); S5 family, Rakovník, Kralupy and Straškov lines; S4, Mělník and Neratovice lines; S75 Beroun – Rakovník; West and south-west of Praha, and Kolín – Havlíčkův Brod; Local trains 012 · 014 · 235 · 210 · 212; S49 Praha-Hostivař – Roztoky; Mladá Boleslav and Česká Třebová local lines; Neighbouring regional lines: Ústí nad Labem region. In-game change list at the top compares every card with the save of 2 Dec 2026.",
+   "notes": "Parts: S9 · S2 · R49 and the Benešov lines; S1, S61, R41, R42 (Praha – Kolín); S5 family, Rakovník, Kralupy and Straškov lines; S4, Mělník and Neratovice lines; S75 Beroun – Rakovník; West and south-west of Praha, and Kolín – Havlíčkův Brod; Local trains 012 · 014 · 235 · 210 · 212 · 225; S49 Praha-Hostivař – Roztoky; Mladá Boleslav and Česká Třebová local lines; Neighbouring regional lines: Ústí nad Labem region. In-game change list at the top compares every card with the save of 2 Dec 2026.",
    "dependsOn": [
     "pipeline/md-cr"
    ],
@@ -5512,6 +5512,11 @@
      "at": "2026-12-07T19:10:50.000Z",
      "version": 7,
      "note": "S4, S4 Ústí, S4 Ústí 2nd unit and S5 + S45 start and end at Praha-Bubny again: Masarykovo nádraží works go on to 31 Aug 2027"
+    },
+    {
+     "at": "2026-12-11T06:34:01.000Z",
+     "version": 8,
+     "note": "New line 225 Jihlava (Os Havlíčkův Brod – Jihlava město, hourly, 2 vehicles)"
     }
    ]
   },
@@ -5700,6 +5705,11 @@
      "at": "2026-12-10T18:50:15.000Z",
      "version": 6,
      "note": "The Havlíčkův Brod – Brno line is called R9 Havlíčkův Brod; change list without false stop changes; R9 vehicles are RegioJet's"
+    },
+    {
+     "at": "2026-12-11T06:34:01.000Z",
+     "version": 7,
+     "note": "R9 Jihlava: the note about the missing track to Jihlava is gone"
     }
    ]
   }

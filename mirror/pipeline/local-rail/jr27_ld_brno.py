@@ -107,7 +107,6 @@ LINES = [
         'notes': [
             'Praha – Havlíčkův Brod – Jihlava město every 2 h, in the hours between the Brno trains: Praha hl. n. S:02, Jihlava město in S:26; back from Jihlava město L:32, Praha hl. n. L:59. With R9 to Brno there is a train every hour Praha – Havlíčkův Brod.',
             'Praha end: Praha-Malešice, on RegioJet\'s real empty runs: out L:34, Praha-Vršovice L:44; back Praha-Vršovice S:14, Malešice S:21. The train waits at Jihlava město for the real 1 h 06 min.',
-            'The save of 2 December 2026 has no train to Jihlava: it needs the track Havlíčkův Brod – Jihlava – Jihlava město with both stations.',
             'Timed: the termini, Praha hl. n., Kolín and Havlíčkův Brod both ways.',
         ],
     },
@@ -245,7 +244,7 @@ LISTED = both(('Žďár nad Sázavou', 'Praha-Vršovice'), ('Žďár nad Sázavo
               ('Praha hl. n.', 'Olomouc hl. n.'), ('Praha hl. n.', 'Přerov'), ('Olomouc hl. n.', 'Kolín'), ('Česká Třebová', 'Břeclav'))
 LISTED.add(('Havlíčkův Brod', 'Praha-Vršovice'))  # R 1402 Žďár nad Sázavou – Praha, seen from R9 Jihlava
 NOT_MODELLED = [
-    '<b>Other trains at Jihlava:</b> R11 Brno – Jihlava – České Budějovice and the local trains (Havlíčkův Brod – Jihlava, Třebíč, Tábor, Slavonice, Znojmo).',
+    '<b>Other trains at Jihlava:</b> R11 Brno – Jihlava – České Budějovice and the local trains (Třebíč, Tábor, Slavonice, Znojmo).',
     '<b>Single R9 and R19 trains:</b> R 1402 Žďár nad Sázavou 4:29 – Praha-Vršovice; R 877 Praha-Vršovice 19:48 – Česká Třebová; the R19 Česká Třebová – Brno train.',
     '<b>Ex3 single trains:</b> rj 271 Brno 6:18 – Kúty, rj 578 Brno 7:25 – Praha-Vršovice, rj 579 Praha 0:01 – Brno, rj 50 Břeclav 22:41 – Brno, rj 577 / 576 at night; rj 251 / 250 Bad Schandau – Praha – Břeclav run in Ex3 Wien\'s slots south of Praha.',
     '<b>RegioJet Praha – Brno only:</b> RJ 1049 and 1053 Praha-Zahradní Město – Brno (18:05, 20:05), RJ 1040 and 1042 Brno – Praha (5:03, 6:08).',
