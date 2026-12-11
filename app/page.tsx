@@ -2,6 +2,7 @@ import { createdAt, fmtDate, REGION_ORDER, sheetName, sheets, shortDay, updatedA
 import { gameChanged, gameSummary, sheetGame } from '@/lib/built';
 import { bundledRegister } from '@/lib/built-data';
 import SheetBoard, { type BoardRow } from './sheet-board';
+import Kraje from './kraje';
 import styles from './page.module.css';
 
 export default function Home() {
@@ -54,6 +55,7 @@ export default function Home() {
           <div><dt>Lines in game</dt><dd className="mono">{inGame}</dd></div>
         </dl>
       </section>
+      <Kraje />
       <SheetBoard rows={rows} regions={regions} />
     </main>
   );

@@ -1,6 +1,7 @@
 # Plan: one set of sheets per kraj
 
-Dry run of 11 Dec 2026, approved by the owner the same day with three pilots first. Nothing is built or published from it. Every line and train with its sheet:
+Dry run of 11 Dec 2026, approved by the owner the same day with three pilots first. The three pilots (Benešovsko, Olomouc,
+Svitavsko) were approved on 11 Dec 2026 ("approve, start doing the full republic"): the rollout runs by the order of work below. Nothing is built or published from it. Every line and train with its sheet:
 working folder `pipeline/cr-plan/data/dry-run-lines.tsv` (scripts in `cr-plan/scripts`).
 
 91 sheets, about 3,900 lines: 30 sheets are designed, one partly, 60 are new with about 2,600 lines to design.
@@ -218,6 +219,6 @@ working folder `pipeline/cr-plan/data/dry-run-lines.tsv` (scripts in `cr-plan/sc
    **Svitavsko** (new region with no vehicle source known: town buses, a coach, trains built only in part).
 2. The kraj home page.
 3. The designed sheets move to the new structure, built marks included.
-4. New sheets, one kraj at a time: a designer, a verifier per sheet, then a cross-verifier per kraj (a line on two sheets, a stop on none,
+4. New sheets, one kraj at a time, Pardubický first (Svitavsko and Pardubice are done): a designer, a verifier per sheet, then a cross-verifier per kraj (a line on two sheets, a stop on none,
    a bus used twice, trains at the kraj border) and one at the end for the whole country.
 

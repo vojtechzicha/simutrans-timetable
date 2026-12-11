@@ -36,6 +36,7 @@ export interface Sheet {
   modes?: Mode[];
   region?: string;
   kind?: string;
+  planId?: string;
   summary?: string;
   pipeline?: string | null;
   build?: string | null;
