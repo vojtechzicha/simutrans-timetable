@@ -63,6 +63,12 @@ search (`#q`) highlighting every `[data-v]`. Anchors use `scroll-margin-top: var
 script on load/resize (a fixed margin hides headings on phones). Drop-in: `pipeline/brno/scripts/sticky.py`.
 Verify in a real browser (Playwright, `channel='msedge'`) at 1400 px and 390 px.
 
+## Every line lists its stops (owner, 11 Dec 2026)
+"Your Olomouc sheet don't have the full stop list … I am building from it (because otherwise I would not know which variant you
+choose)": every card of every sheet lists all its stops in the order they are typed, both ways, for the one route variant the
+Simutrans line runs: the variant the row's own minutes belong to. The other variants are named with their times. Before a sheet
+is built from, check that its timetable is still the one in force (the Olomouc buses were on September's, eight lines had moved).
+
 ## Sizing: how many vehicles a line needs
 - **Size from the pattern the sheet suggests**, for every line (owner, 20 Oct: "You should always size it from the pattern you are
   suggesting - for all lines"). Follow a vehicle round the suggested slots with real running times and the minimum layover

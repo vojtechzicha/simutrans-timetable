@@ -687,3 +687,14 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   timed on the way, because their 1 – 2 min at Hostivice are under the 5-min rule. Both get Hostivice entries at the real minutes.
   "where is R24?" → R24 was left for a later question because its card is on the long-distance sheet. A station rule covers every
   PID train that stops there, whichever sheet its card is on.
+
+## 11 Dec — one set of sheets per kraj
+- **11 Dec:** "I like the structure PER KRAJ … each kraj should have a sheet or set of sheets" → `kb/plan-per-kraj.md` (dry run, three
+  pilots for approval first). On the plan: "yes, use CiC and seznam autobusu wherever possible; if you truly have no record of
+  the real ones, then you decide. At the end we should have a list of all bus types and liveries we can give to assets session …
+  If coach has more than one Czech stop, it should be in", then "each transport agency has different length of bus; for the busy
+  lines use the longest buses" → `rules/bus-sheets.md`.
+- **11 Dec:** "Your Olomouc sheet don't have the full stop list", "I am building from it (because otherwise I would not know which
+  variant you choose)" → city cards had never listed stops. Adding them showed that the sheet's timetable was out of date (DPMO changed it
+  on 22 Nov), and that "the most common trip" is the wrong way to pick a variant: 25's commonest trip runs via Holice, while the typed :26
+  runs via Týnecká. The variant is the one the typed minute belongs to (`rules/city-fleet-sheets.md`).

@@ -1,0 +1,387 @@
+"""One sheet of the per-kraj set, in the PID look:  python3 kraj/build.py <spec name>  ->  "<spec.output>" in the working folder.
+
+kraj/sheets/<name>.json says which cards go on the sheet and in which group. Bus cards of the PID / ODIS family are taken
+as they are (same text, so the same hash and built mark); city tram / bus cards and train sections are turned into the same card.
+Every card carries data-src="<sheet>#<card>" and data-hash (tools/lines.mjs hash of the card it comes from): the page reads the
+register (/api/built, or the copy baked in here) and shows Built / Changed / Not built on the card and on its line badge.
+"""
+import hashlib, html, json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE); ROOT = os.path.dirname(PIPE)
+REPO = os.path.expanduser('~/Developer/github-vojtechzicha/simutrans-timetable')
+E = lambda s: html.escape(str(s), quote=True)
+IDX = {s['slug']: s for s in json.load(open(os.path.join(REPO, 'data', 'sheets.json'), encoding='utf-8'))['sheets']}
+REG = json.load(open(os.path.join(REPO, 'data', 'built.json'), encoding='utf-8'))['sheets']
+
+def text_of(h):
+    h = re.sub(r'<!--[\s\S]*?-->', ' ', h); h = re.sub(r'<(script|style|template)\b[\s\S]*?</\1>', ' ', h, flags=re.I)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+def thash(h): return hashlib.sha256(text_of(h).encode()).hexdigest()[:16]
+def inner(tag, h, cls=None):
+    m = re.search(rf'<{tag}\b' + (rf'[^>]*class="(?:[^"]*\s)?{cls}(?:\s[^"]*)?"' if cls else '') + r'[^>]*>([\s\S]*?)</' + tag + '>', h)
+    return m.group(1) if m else ''
+def element(h, start, tag):
+    d = 0
+    for m in re.finditer(rf'<(/?){tag}\b[^>]*>', h[start:]):
+        d += -1 if m.group(1) else 1
+        if d == 0: return h[start:start + m.end()]
+    return h[start:]
+
+class Src:
+    def __init__(s, slug):
+        s.slug = slug; s.file = IDX[slug]['file']
+        s.html = open(os.path.join(ROOT, s.file), encoding='utf-8').read()
+        s.lines = {l['id']: l for l in IDX[slug]['lines']}
+    def article(s, cid):
+        m = re.search(rf'<article\b[^>]*\bid="{re.escape(cid)}"[^>]*>', s.html)
+        return element(s.html, m.start(), 'article') if m else None
+    def section(s, cid):           # rail: <h3 id> to the next h2/h3
+        m = re.search(rf'<h3\b[^>]*\bid="{re.escape(cid)}"[^>]*>', s.html)
+        e = re.search(r'<h[23]\b', s.html[m.end():]); return s.html[m.start():m.end() + (e.start() if e else 0)]
+    def h2(s, hid):                # <h2 id> to the next h2
+        m = re.search(rf'<h2\b[^>]*\bid="{re.escape(hid)}"[^>]*>', s.html)
+        if not m: return ''
+        e = re.search(r'<h2\b|<script|</main>', s.html[m.end():]); return s.html[m.start():m.end() + (e.start() if e else len(s.html))]
+_S = {}
+def src(slug): return _S.setdefault(slug, Src(slug)) if slug in _S or slug in IDX else None
+
+# ---------------------------------------------------------------------------- one card from each kind of sheet
+MODE = {'bus': '', 'town': ' m-town', 'coach': ' m-coach', 'tram': ' m-tram', 'trolley': ' m-trol', 'rail': ' m-rail'}
+def article(cid, mode, badge, title, sub, n, unit, body, data=''):
+    return (f'<article class="card{MODE[mode]}" id="{E(cid)}" {data}><header><a class="badge{MODE[mode]}" href="#{E(cid)}">{E(badge)}</a>'
+            f'<div class="hd"><h3>{title}</h3><p>{sub}</p></div><div class="cnt"><b>{E(n)}</b><span>{E(unit)}</span></div></header>{body}</article>')
+
+def bus_card(h, mode, data):
+    """an ODIS / PID card, kept word for word; only attributes are added"""
+    return re.sub(r'<article class="card"', f'<article class="card{MODE[mode]}" {data}', h, count=1)
+
+def rows_of(table):
+    out = []
+    for tr in re.findall(r'<tr[^>]*>([\s\S]*?)</tr>', table): out.append(re.findall(r'<t[dh][^>]*>([\s\S]*?)</t[dh]>', tr))
+    return out
+
+def rail_entries(table):
+    """Timetable entries table -> the PID entry table. Columns are read by heading (Also at is not always there)."""
+    R = rows_of(table); hd = [text_of(x) for x in R[0]]; ix = {k: i for i, k in enumerate(hd)}
+    al = 'Also at' in ix and any(len(r) > ix['Also at'] and r[ix['Also at']].strip() for r in R[1:])
+    out = ''; last = None
+    for r in R[1:]:
+        g = lambda k: r[ix[k]] if k in ix and ix[k] < len(r) else ''
+        dirn = text_of(g('Direction')).replace('towards ', '')
+        if dirn != last: out += f'<tr class="brh"><td colspan="{5 if al else 4}">→ {E(dirn)}</td></tr>'; last = dirn
+        out += (f'<tr><td>{g("Stop")}</td><td class="n sv">{g("Departure every")}</td><td class="n sv">{g("Offset")}</td>'
+                + (f'<td class="sv">{g("Also at").strip() or "–"}</td>' if al else '') + f'<td class="fit">{g("Real time")}<br>{g("Stay")}</td></tr>')
+    return ('<div class="tw0"><table class="st2 rl"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th>' + ('<th>Also at</th>' if al else '')
+            + f'<th>Real time and stay</th></tr></thead><tbody>{out}</tbody></table></div>')
+
+def rail_parts(sec):
+    head = text_of(inner('h3', sec)).split(' · ')
+    st = re.search(r'<p class="stations">([\s\S]*?)</p>', sec); st = st.group(1) if st else ''
+    blocks = []                                     # (h4 text, html up to the next h4)
+    ms = list(re.finditer(r'<h4>([\s\S]*?)</h4>', sec))
+    for i, m in enumerate(ms): blocks.append((text_of(m.group(1)), sec[m.end():ms[i + 1].start() if i + 1 < len(ms) else len(sec)]))
+    ent = next((b for b in blocks if b[0].startswith('Timetable entries')), ('', ''))
+    trip = next((b for b in blocks if b[0].startswith('Round trip')), ('', ''))
+    tail = sec[ms[-1].end():] if ms else sec
+    tail = re.sub(r'^[\s\S]*?</table></div>', '', tail, count=1)
+    notes = re.findall(r'<li>([\s\S]*?)</li>', inner('ul', tail) or '')
+    real = re.findall(r'<p class="small muted">([\s\S]*?)</p>', tail)
+    return dict(name=head[0], route=head[1] if len(head) > 1 else '', n=re.sub(r'\D', '', head[-1]) or '?', stations=st,
+                entries=inner('table', ent[1]) and re.search(r'<table>[\s\S]*?</table>', ent[1]).group(0), trip=trip,
+                notes=notes, real=real)
+
+def rail_sched(p, label=None):
+    t = re.search(r'<table>[\s\S]*?</table>', p['trip'][1]); t = t.group(0) if t else ''
+    t = t.replace('<table>', '<table class="st2">')
+    # the note on vehicles goes to the vehicle line; the rest reads as the card's text
+    notes = [x for x in p['notes'] if not text_of(x).startswith('Vehicles:')]
+    return (f'<div class="sched{" built" if label == "Built part" else ""}"><h4>{(E(label) + " · ") if label else ""}{E(p["route"])} · {E(p["n"])} vehicles</h4>'
+            + ''.join(f'<p class="lnote">{x}</p>' for x in notes)
+            + rail_entries(p['entries'])
+            + f'<details><summary>Round trip and stations</summary><p>{E(p["trip"][0])}</p><div class="tw0">{t}</div>'
+            + f'<p class="win">{p["stations"]}</p>' + ''.join(f'<p class="win">{x}</p>' for x in p['real']) + '</details></div>')
+
+def rail_card(slug, cid, data, full=None):
+    p = rail_parts(src(slug).section(cid))
+    veh = next((text_of(x)[len('Vehicles:'):].strip() for x in p['notes'] if text_of(x).startswith('Vehicles:')), '')
+    f = full and rail_parts(full)
+    body = ''
+    if f:
+        body += ('<p class="lnote"><b>Partly built.</b> The game has the track only for the built part; its values are the ones to type now. '
+                 'The full line is the real train, for when the rest of the track is there.</p>'
+                 + rail_sched(p, 'Built part') + rail_sched(f, 'Full line'))
+    else: body += rail_sched(p)
+    if veh: body += f'<p class="brsub">Vehicles</p><ul class="vs"><li class="v seen"><span class="vt">{E(veh)}</span></li></ul>'
+    return article(f't-{cid}', 'rail', p['name'], E(f['route'] if f else p['route']), 'full line ' + E(f['n']) + ' trains' if f else E(re.sub(r'^.*(every \d+)(?: min)?.*$', r'\1 min', p['trip'][0])) if 'every' in p['trip'][0] else 'train', p['n'], 'trains needed', body, data + (' data-part="1"' if f else ''))
+
+def tram_stops(stops, cid):
+    L = (stops or {}).get(cid, []); by = {}
+    for g in L: by.setdefault(g['line'], []).append(g)
+    return ''.join((f'<p class="need"><b>Line {E(k)}</b></p>' if len(by) > 1 else '') + stops_html(chain(v)) for k, v in by.items())
+def chain(legs):
+    """legs in running order: each starts where the one before ends"""
+    left = list(legs); out = [left.pop(0)] if left else []
+    while left:
+        k = next((i for i, g in enumerate(left) if g['fr'] == out[-1]['to']), 0); out.append(left.pop(k))
+    return out
+def stops_html(legs):
+    """the whole round of one Simutrans line as a numbered list, the order the stops are typed in; termini bold, a stop only some
+    trips make is named below"""
+    if not legs: return ''
+    li = ''; notes = []
+    for i, g in enumerate(legs):
+        seq = g['stops'][:-1] if i + 1 < len(legs) or g['to'] == legs[0]['fr'] else g['stops']
+        for j, z in enumerate(seq): li += f'<li>{("<b>" + E(z) + "</b>") if j == 0 else E(z)}</li>'
+        for o in g.get('other', []):
+            bit = ([f'skip {", ".join(o["without"])}'] if o['without'] else []) + ([f'also stop at {", ".join(o["also"])}'] if o['also'] else [])
+            notes.append(f'Not this variant: {g["fr"]} {", ".join(o["times"])}, which {" and ".join(bit)}')
+    n = li.count('<li>')
+    closed = legs[-1]['to'] == legs[0]['fr']
+    return (f'<div class="stops"><h5>Stops to build, in order ({n})</h5><ol>{li}</ol>' + (f'<p>Then {E(legs[0]["fr"])} again, stop 1.</p>' if closed else '')
+            + ''.join(f'<p>{E(x)}.</p>' for x in notes) + '</div>')
+
+def city_tram_card(h, cid, data, mode='tram', stops=None):
+    """Olomouc / Brno / Praha tram article (class lc) -> PID card"""
+    lb = text_of(inner('span', h, 'lb')); n = text_of(inner('b', inner('div', h, 'cnt'))) ; unit = text_of(inner('span', inner('div', h, 'cnt')))
+    routes = re.findall(r'<li>([\s\S]*?)</li>', inner('ul', h, 'routes'))
+    title = '<br>'.join(E(text_of(re.search(r'<b>([\s\S]*?)</b>', r).group(1))) if len(routes) == 1 else E(text_of(r).split(' · ')[0]) for r in routes)
+    sub = E('; '.join(text_of(re.sub(r'<b>[\s\S]*?</b>', '', r)).lstrip('· ') for r in routes) if len(routes) == 1 else '')
+    need = text_of(inner('span', h, 'need')); call = ''.join(f'<p class="lnote">{x}</p>' for x in re.findall(r'<p class="callout[^"]*">([\s\S]*?)</p>', h))
+    st = re.search(r'<table class="st">[\s\S]*?</table>', h); R = rows_of(st.group(0)); hd = [text_of(x) for x in R[0]]; ix = {k: i for i, k in enumerate(hd)}
+    out = ''
+    for r in R[1:]:
+        g = lambda k: r[ix[k]] if k in ix and ix[k] < len(r) else ''
+        ent = re.sub(r'<span class="lp st">(?!no loop)[\s\S]*?</span>', '', g('Terminus entry')); lp = text_of(' '.join(re.findall(r'<span class="lp[^"]*">([\s\S]*?)</span>', ent)))
+        ent = re.sub(r'<span class="lp[^"]*">[\s\S]*?</span>', '', ent)
+        ln = text_of(g('Line'))
+        out += (f'<tr><td>{f"<b>{E(ln)}</b> " if ln else ""}{ent}<br><small>{E(lp)}</small></td><td class="n sv">{g("Departure every")}</td><td class="n sv">{g("Offset")}</td>'
+                f'<td class="sv">{g("Also at")}</td><td class="fit">{g("Fit")}</td></tr>')
+    lpn = [x for x in re.findall(r'<p class="lpn">([\s\S]*?)</p>', h) if not text_of(x).startswith('Loop terminus')]
+    body = call + f'<div class="sched"><h4>Simutrans line {E(lb)} · {E(n)} {E(unit)}</h4>' + ''.join(f'<p class="lnote">{x}</p>' for x in lpn) + \
+        f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{out}</tbody></table></div><p class="need">{E(need)}</p>' + tram_stops(stops, cid) + '</div>'
+    ct = re.search(r'<table class="ct">[\s\S]*?</table>', h); used = spare = ''
+    if ct:
+        for tr in re.findall(r'<tr\b[^>]*>[\s\S]*?</tr>', ct.group(0))[1:]:
+            c = re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr)
+            if len(c) < 2: continue
+            for u in re.findall(r'<div class="unit[^"]*">([\s\S]*?)</div>', c[1]):
+                v = re.search(r'<span class="veh" data-v="([^"]*)">([\s\S]*?)</span></span>', u) or re.search(r'<span class="veh" data-v="([^"]*)">([\s\S]*?)</span>', u)
+                li = (f'<li class="v {"spare" if "spare" in tr or "not needed" in tr else "seen"}"><span class="num veh" data-v="{v.group(1)}"><b>{E(text_of(v.group(2)))}</b></span>'
+                      f'<span class="vt">{inner("span", u, "vt")}</span><span class="pak">{inner("span", u, "pk")}</span>'
+                      + (f'<span class="addn" style="color:var(--muted)">course {E(text_of(c[0]))}{(" · " + E(text_of(c[2]))) if len(c) > 2 and text_of(c[2]) else ""}</span>') + '</li>')
+                if 'not needed' in tr or 'spare' in tr: spare += li
+                else: used += li
+    ns = spare.count('<li')
+    body += f'<p class="brsub">Trams on {E(lb)}</p><ul class="vs">{used}</ul>' + (f'<details class="nn"><summary>{ns} more, not needed</summary><ul class="vs">{spare}</ul></details>' if spare else '')
+    return article(cid, mode, lb, title, sub, n, f'{unit} needed', body, data)
+
+
+def city_bus_schedules(s):
+    """the city bus sheets keep the schedule in one table: {card id: [(line label small text, entry rows html, need text)]}"""
+    sec = s.h2('schedule'); out = {}; cur = None; left = 0
+    R = re.findall(r'<tr[^>]*>([\s\S]*?)</tr>', sec); hd = [text_of(x) for x in re.findall(r'<th[^>]*>([\s\S]*?)</th>', R[0])]
+    for tr in R[1:]:
+        cells = re.findall(r'<td([^>]*)>([\s\S]*?)</td>', tr)
+        if not cells: continue
+        if 'sl' in re.findall(r'class="([^"]*)"', cells[0][0])[:1] or 'class="sl"' in cells[0][0]:
+            cid = re.search(r'href="#([^"]+)"', cells[0][1]).group(1); small = text_of(inner('small', cells[0][1]))
+            left = int((re.search(r'rowspan="(\d+)"', cells[0][0]) or [0, '1'])[1])
+            cur = dict(label=text_of(inner('span', cells[0][1], 'badge')), route=small, rows=[], need=cells[-1][1]); out.setdefault(cid, []).append(cur)
+            cells = cells[1:-1]
+        if len(cells) < 8: cur['note'] = cur.get('note', '') + ' '.join(text_of(c[1]) for c in cells); continue
+        cur['rows'].append([c[1] for c in cells[:8]])
+    return out
+
+def city_bus_card(s, cid, data, mode='bus', scheds=None, stops=None):
+    h = s.article(cid); lb = text_of(inner('span', h, 'badge')); n = text_of(inner('b', inner('div', h, 'count'))); unit = text_of(inner('span', inner('div', h, 'count')))
+    title = inner('h3', h); pool = re.findall(r'<p class="pooltext">([\s\S]*?)</p>', h)
+    pool = [re.sub(r'^\s*<span class="chip[^"]*">([\s\S]*?)</span>\s*', r'<b>\1:</b> ', x) for x in pool]
+    body = ''.join(f'<p class="lnote">{x}</p>' for x in pool)
+    for g in (scheds or {}).get(cid, []):
+        out = ''
+        for c in g['rows']:
+            # stop entry, every, offset, also at, stop type, leave up to, per hour, match
+            ent = re.sub(r'<br>\s*<span class="muted">to ([\s\S]*?)</span>', r' <span class="arr">→ \1</span>', c[0], count=1)
+            out += (f'<tr><td>{ent}<br><small>{text_of(c[4])}</small></td><td class="n sv">{c[1]}</td><td class="n sv">{c[2]}</td><td class="sv">{c[3]}</td><td class="fit">{c[7]}</td></tr>')
+        ndt = re.sub(r'<br>', '; ', g['need'])
+        body += (f'<div class="sched"><h4>Simutrans line {E(g["label"])} · {E(g["route"])}</h4><div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{out}</tbody></table></div>'
+                 f'<p class="need">{text_of(ndt)}{("<br>" + E(g["note"])) if g.get("note") else ""}</p>' + stops_html(chain((stops or {}).get(cid, []))) + '</div>')
+    used = spare = ''
+    tb = re.search(r'<table>[\s\S]*?</table>', h)
+    for tr in re.findall(r'<tr\b[^>]*>[\s\S]*?</tr>', tb.group(0))[1:] if tb else []:
+        c = re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr)
+        if len(c) < 2: continue
+        v = re.search(r'<span class="veh" data-v="([^"]*)">([\s\S]*?)</span>', c[1]); vd = text_of(inner('span', c[1], 'vd'))
+        sp = '<tr class="spare"' in tr; des = 'chip des' in c[0]
+        vt = re.search(r'<span class="vt">([\s\S]*?)</span></span>|<span class="vt">([\s\S]*?)</span>', c[1]); vp = re.search(r'<span class="vp">([\s\S]*)</span>\s*</div>', c[1])
+        nt = text_of(c[2]) if len(c) > 2 else ''
+        li = (f'<li class="v {"spare" if sp else "added" if des else "seen"}"><span class="num veh" data-v="{v.group(1) if v else ""}"><b>{E(text_of(v.group(2)) if v else "?")}</b> {E(vd)}</span>'
+              f'<span class="vt">{text_of(vt.group(0)) if vt else ""}</span><span class="pak">{text_of(vp.group(1)) if vp else ""}</span>'
+              f'<span class="addn"{"" if des or sp else " style=" + chr(34) + "color:var(--ok)" + chr(34)}>{E(nt.replace("not needed Free, not needed:", "free:"))}</span></li>')
+        if sp: spare += li
+        else: used += li
+    ns = spare.count('<li')
+    body += f'<p class="brsub">Buses on {E(lb)}</p><ul class="vs">{used}</ul>' + (f'<details class="nn"><summary>{ns} more, not needed</summary><ul class="vs">{spare}</ul></details>' if spare else '')
+    return article(cid, mode, lb, title, '', n, f'{unit} needed', body, data)
+
+# ---------------------------------------------------------------------------- the page
+CSS = """<style>
+.badge.m-tram,.card.m-tram .badge{background:#7a2e8e}.badge.m-rail,.card.m-rail .badge{background:#1f4e8c}.badge.m-town,.card.m-town .badge{background:#1f6f5c}
+.badge.m-coach,.card.m-coach .badge{background:#8a5a12}.badge.m-trol,.card.m-trol .badge{background:#2f7d4f}
+.card.m-rail .badge,.card.m-tram .badge{white-space:nowrap}
+.card .badge{color:#fff}
+.sched.built{outline:2px solid var(--ok)}
+.gs{display:inline-block;font:600 11px var(--font-display);text-transform:uppercase;letter-spacing:.07em;padding:2px 8px;border-radius:999px;margin-top:5px;border:1px solid transparent}
+.gs.built{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);border-color:var(--ok)}
+.gs.changed{background:var(--warn-soft,#fbefd9);color:var(--warn);border-color:var(--warn)}
+.gs.none{color:var(--muted);border-color:var(--rule2)}
+.gs.unrec{color:var(--ink2);border-color:var(--rule2);border-style:dashed}
+.nav.lines a[data-st="none"]{opacity:.45}.nav.lines a[data-st="changed"]{box-shadow:0 0 0 2px var(--warn)}.nav.lines a[data-st="built"]{box-shadow:inset 0 -3px 0 rgba(255,255,255,.75)}
+.gfilter{display:flex;gap:4px;flex-wrap:wrap}.gfilter button{font:600 13px var(--font-display);padding:4px 10px;border:1px solid var(--rule2);border-radius:999px;background:var(--surface);color:var(--ink2);cursor:pointer}
+.gfilter button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+article.card[hidden]{display:none}
+h2.grp{border-top:3px solid var(--rule2);padding-top:12px}
+h2.grp small{font:500 15px var(--font-body);color:var(--muted);margin-left:8px}
+.st2 td.sv small.real,.st2 small.real{display:block}
+.controls .nav.lines .lab{flex-shrink:0;margin-left:10px}.controls .nav.lines .lab:first-child{margin-left:0}
+.chgbox{display:none;margin:4px 16px 0;padding:8px 12px;background:var(--warn-soft,#fbefd9);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;font-size:13px;color:var(--ink)}
+.chgbox p{font:600 12px var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--warn)}.chgbox ul{margin:4px 0 0;padding-left:18px}
+article.card[data-st="changed"] .chgbox{display:block}
+.st2.rl td:first-child{min-width:130px}tr.brh td{border-bottom:1px solid var(--rule2)}.st2 tr.brh td{background:transparent;padding-top:10px}
+.nav.dnav a.grpl{background:var(--ink);color:var(--bg)}.nav.dnav a.grpl b{color:inherit;opacity:.7}
+.stops{margin:8px 0 4px;padding-top:8px;border-top:1px solid var(--rule2)}.stops h5{margin:0 0 4px;font:600 12px var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.stops ol{margin:0;padding-left:30px;font-size:13px;columns:2 190px;column-gap:22px}.stops li{break-inside:avoid}.stops p{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.scroll,.tw{overflow-x:auto;max-width:100%}.st2 td:first-child{min-width:104px}
+.sub.how{max-width:86ch;margin:14px 0 0;color:var(--ink2)}
+.demo{border-left:3px solid var(--warn);padding-left:10px}
+</style>"""
+JS = r"""<script>
+(function(){
+  var snap=JSON.parse(document.getElementById('gamereg').textContent);
+  var NAME={built:'built',changed:'changed',none:'not built',unrec:'not recorded'};
+  function paint(reg){
+    var counts={built:0,changed:0,none:0,unrec:0};
+    document.querySelectorAll('article.card[data-src]').forEach(function(c){
+      var k=c.dataset.src.split('#'),e=reg[k[0]],m=e&&e.lines&&e.lines[k[1]],st=!e?'unrec':!m?'none':(m.hash===c.dataset.hash?'built':'changed');
+      c.dataset.st=st;counts[st]++;
+      var g=c.querySelector('.gs');if(!g){g=document.createElement('span');c.querySelector('.hd').appendChild(g)}
+      g.className='gs '+st;var pt=c.dataset.part&&m;g.textContent=(pt?'partly built'+(st==='changed'?', changed':''):NAME[st])+(m&&st!=='none'?' · '+m.at:'');
+      document.querySelectorAll('.nav.lines a[href="#'+CSS.escape(c.id)+'"],.nav.lines a[href="#'+c.id+'"]').forEach(function(a){a.dataset.st=st;a.title=NAME[st]});
+    });
+    ['built','changed','none','unrec'].forEach(function(s){var b=document.querySelector('.gfilter [data-f="'+s+'"]');if(b){b.hidden=!counts[s];b.textContent=NAME[s]+' '+counts[s]}});
+    var t=document.getElementById('nbuilt');if(t)t.textContent=counts.built+counts.changed;
+  }
+  paint(snap);
+  fetch('/api/built',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.register&&j.register.sheets)paint(j.register.sheets)}).catch(function(){});
+  var bs=[].slice.call(document.querySelectorAll('.gfilter button'));
+  bs.forEach(function(b){b.addEventListener('click',function(){
+    bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});var f=b.dataset.f;
+    document.querySelectorAll('article.card[data-src]').forEach(function(c){c.hidden=f!=='all'&&c.dataset.st!==f});
+    document.querySelectorAll('h2.grp').forEach(function(h){var g=h.nextElementSibling;while(g&&!g.classList.contains('grid'))g=g.nextElementSibling;h.style.display=g&&g.querySelector('article:not([hidden])')?'':'none'});
+  })});
+})();
+</script>"""
+OLD_JS = re.search(r'<script>[\s\S]*?</script>\s*$', open(os.path.join(ROOT, 'PID Benesovsko.html'), encoding='utf-8').read().rstrip()).group(0)
+
+def build(name):
+    sp = json.load(open(os.path.join(HERE, 'sheets', name + '.json'), encoding='utf-8'))
+    style = open(os.path.join(PIPE, 'pid-regional', 'scripts', 'style.html'), encoding='utf-8').read().replace('{{TITLE}}', E(sp['page_title']))
+    stops_ = json.load(open(os.path.join(HERE, 'data', sp['stops']), encoding='utf-8')) if sp.get('stops') else None
+    nav = body = ''; seen = []; used = {}; total = 0; reg = {}
+    for g in sp['groups']:
+        cards = ''; badges = ''
+        for c in g['cards']:
+            slug, cid = c[0], c[1]; opt = c[2] if len(c) > 2 else {}
+            s = src(slug); info = s.lines[cid]; reg[slug] = REG.get(slug)
+            data = f'data-src="{E(slug)}#{E(cid)}" data-hash="{E(info["hash"])}"'
+            if opt.get('file'): h = open(os.path.join(HERE, opt['file']), encoding='utf-8').read()
+            elif g['mode'] == 'rail':
+                full = None
+                if opt.get('full'):
+                    d = json.load(open(os.path.join(HERE, 'data', opt['full']['json']), encoding='utf-8'))['areas_html']
+                    m = re.search(rf'<h3 id="{opt["full"]["id"]}">', d); e = re.search(r'<h[23]\b', d[m.end():]); full = d[m.start():m.end() + (e.start() if e else len(d))]
+                h = rail_card(slug, cid, data, full); out_id = f't-{cid}'
+            elif g['mode'] in ('tram',) : h = city_tram_card(s.article(cid), cid, data, stops=stops_); out_id = cid
+            elif opt.get('city_bus') or g.get('city_bus'):
+                sc = _SCHED.setdefault(slug, city_bus_schedules(s)); h = city_bus_card(s, cid, data, g['mode'], sc, stops_)
+            else: h = bus_card(s.article(cid), g['mode'], data)
+            ch = _CHG.setdefault(slug, change_items(slug)).get(cid)
+            if ch: h = h.replace('</header>', f'</header><!--chg--><div class="chgbox"><p>Changed since you built it. To type:</p>{ch}</div><!--/chg-->', 1)
+            cid_out = re.search(r'\bid="([^"]+)"', h).group(1)
+            assert cid_out not in seen, (cid_out, 'twice'); seen.append(cid_out); total += 1
+            lab = text_of(inner('a', h, 'badge')); badges += f'<a class="badge sm{MODE[g["mode"]]}" href="#{E(cid_out)}">{E(lab)}</a>'
+            cards += h
+            if g['mode'] != 'rail':
+                # a card converted from a city sheet must keep its text's numbers: the hash of the source card travels as data-hash only
+                if not opt.get('city_bus') and not g.get('city_bus') and g['mode'] != 'tram': assert thash(re.sub(r'<!--chg-->[\s\S]*?<!--/chg-->', '', h)) == info['hash'], (slug, cid, 'text changed')
+        nav += f'<span class="lab">{E(g["label"])}</span>{badges}'
+        body += f'<h2 class="grp" id="g-{E(g["id"])}">{E(g["title"])}<small>{len(g["cards"])}</small></h2>' + (f'<p class="sub">{g["sub"]}</p>' if g.get('sub') else '') + f'<div class="grid">{cards}</div>'
+    secs = ''; snav = ''
+    for x in sp.get('sections', []):
+        if 'html' in x: h = x['html']
+        else:
+            h = src(x['from']).h2(x['id'])
+            if x.get('only_cards'):      # a change list with one <li> per card: keep this sheet's cards
+                h = only_items(h, x['only_cards'], x.get('rename', ''), x.get('title'))
+            if not h: continue
+        if x.get('new_id'): h = re.sub(r'<h2([^>]*?) id="[^"]*"', rf'<h2\1 id="{x["new_id"]}"', h, count=1)
+        x['_h'] = h
+    for x in sp.get('sections', []):
+        if '_h' in x: snav += f'<a href="#{E(x.get("new_id") or x["id"])}">{E(x["nav"])}</a>'
+    snav = ''.join(f'<a class="grpl" href="#g-{E(g["id"])}">{E(g["label"])} <b>{len(g["cards"])}</b></a>' for g in sp['groups']) + snav
+    top = ''.join(x['_h'] for x in sp['sections'] if x.get('_h') and x.get('place') == 'top'); bot = ''.join(x['_h'] for x in sp['sections'] if x.get('_h') and x.get('place') != 'top')
+    stats = ''.join(f'<div class="stat"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in sp.get('stats', [])) + f'<div class="stat"><b id="nbuilt">–</b><span>of {total} cards in the game</span></div>'
+    page = f"""{style}
+{CSS}
+<header class="top"><div style="flex:1;min-width:min(100%,420px)"><p class="eyebrow">{E(sp['eyebrow'])}</p><h1>{E(sp['title'])}</h1><p class="lede">{sp['lede']}</p></div><div class="stats">{stats}</div></header>
+<div class="controls">
+  <nav class="nav lines" aria-label="Lines">{nav}</nav>
+  <nav class="nav dnav" aria-label="Sections">{snav}</nav>
+  <div class="gfilter" role="group" aria-label="In the game"><button data-f="all" aria-pressed="true">all {total}</button><button data-f="built"></button><button data-f="changed"></button><button data-f="none"></button><button data-f="unrec"></button></div>
+  <input type="search" id="q" placeholder="Find vehicle, e.g. 9513" aria-label="Find vehicle number"><span id="hits" aria-live="polite"></span>
+</div>
+{''.join('<p class="sub how">' + x + '</p>' for x in sp.get('how', []))}
+{top}
+{body}
+{bot}
+<script type="application/json" id="gamereg">{json.dumps({k: {'lines': {i: {'at': m.get('at'), 'hash': m['hash']} for i, m in (v.get('lines') or {}).items()}} for k, v in reg.items() if v}, ensure_ascii=False).replace('<', chr(92) + 'u003c')}</script>
+{JS}
+{OLD_JS}
+"""
+    page = page.replace('</head>', '')
+    out = os.path.join(ROOT, sp['output']); open(out, 'w', encoding='utf-8').write(page)
+    print(name, '->', sp['output'], total, 'cards', {g['id']: len(g['cards']) for g in sp['groups']}, len(page))
+_SCHED = {}
+
+def change_items(slug):
+    """{card id: <ul> of what to type} from a sheet's own change list"""
+    h = src(slug).h2('changes'); out = {}
+    if '<ul' not in h: return out
+    lst = h[h.index('<ul'):]; d = 0
+    for m in re.finditer(r'<(/?)(ul|li)\b[^>]*>', lst):
+        if m.group(2) == 'ul': d += -1 if m.group(1) else 1
+        elif not m.group(1) and d == 1:
+            li = element(lst, m.start(), 'li')
+            k = re.search(r'id="chg-([^"]+)"', li[:200]) or re.search(r'href="#([^"]+)"', li)
+            u = re.search(r'<ul>[\s\S]*</ul>', li)
+            if k and u: out[k.group(1)] = u.group(0)
+    return out
+_CHG = {}
+
+def only_items(h, cards, prefix, title):
+    """a change-list section cut to the entries of this sheet's cards (entries keyed by id="chg-<card>" or by href="#<card>")"""
+    hd = re.match(r'<h2[^>]*>[\s\S]*?</h2>', h).group(0); items = []
+    lst = h[h.index('<ul'):]; st = [m.start() for m in re.finditer(r'<li\b', lst)]
+    d = 0; pos = re.search(r'<ul[^>]*>', lst).end()
+    # top-level <li> elements
+    for m in re.finditer(r'<(/?)(ul|li)\b[^>]*>', lst):
+        if m.group(2) == 'ul': d += -1 if m.group(1) else 1
+        elif not m.group(1) and d == 1:
+            li = element(lst, m.start(), 'li'); items.append(li)
+    keep = []
+    for li in items:
+        k = re.search(r'id="chg-([^"]+)"', li[:200]); k = k.group(1) if k else (re.search(r'href="#([^"]+)"', li) or [0, ''])[1]
+        if k in cards: keep.append(re.sub(r'(href="#)([^"]+)"', rf'\g<1>{prefix}\2"', li, count=1))
+    if not keep: return ''
+    return f'<h2 id="chg">{E(title) if title else text_of(hd)}</h2><ul class="sub" style="padding-left:20px">{"".join(keep)}</ul>'
+
+if __name__ == '__main__':
+    for n in sys.argv[1:]: build(n)

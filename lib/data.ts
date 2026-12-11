@@ -2,7 +2,7 @@ import sheetsJson from '@/data/sheets.json';
 import type { LineInfo } from './built';
 
 export type Mode = 'tram' | 'trolleybus' | 'bus' | 'metro' | 'rail' | 'ferry';
-export type Status = 'active' | 'archived' | 'reference' | 'superseded';
+export type Status = 'active' | 'archived' | 'reference' | 'superseded' | 'pilot';
 
 export interface Source {
   name: string;
@@ -88,6 +88,7 @@ export function shortDay(text: string | null | undefined) {
 }
 
 export const REGION_ORDER = [
+  'Pilots to approve',
   'Praha',
   'Brno',
   'Plzeň',
@@ -117,6 +118,7 @@ export const STATUS_LABEL: Record<Status, string> = {
   archived: 'Archived',
   reference: 'Reference',
   superseded: 'Superseded',
+  pilot: 'Pilot',
 };
 
 export { fmtDate } from './format';

@@ -1,0 +1,170 @@
+{
+ "page_title": "Pilot: Olomouc",
+ "output": "Pilot Olomouc.html",
+ "title": "Olomouc",
+ "eyebrow": "Olomoucký kraj · city sheet · timetable of Tuesday 15 Dec 2026",
+ "lede": "The trams and city buses of Olomouc, in the afternoon peak. Timetable of Tuesday 15 Dec 2026; vehicles as they ran on Tuesday 29 Sep 2026. Each card lists its stops in the order to build them.",
+ "stats": [],
+ "groups": [
+  {
+   "id": "tram",
+   "label": "Trams",
+   "title": "Trams",
+   "mode": "tram",
+   "cards": [
+    [
+     "olomouc-tram-peak-fleet",
+     "l1"
+    ],
+    [
+     "olomouc-tram-peak-fleet",
+     "l2"
+    ],
+    [
+     "olomouc-tram-peak-fleet",
+     "l3-5"
+    ],
+    [
+     "olomouc-tram-peak-fleet",
+     "l4"
+    ],
+    [
+     "olomouc-tram-peak-fleet",
+     "l6"
+    ],
+    [
+     "olomouc-tram-peak-fleet",
+     "l7"
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Buses",
+   "mode": "bus",
+   "city_bus": true,
+   "cards": [
+    [
+     "olomouc-bus-peak-fleet",
+     "line-11R"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-11Z"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-11L"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-12"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-13"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-14"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-15"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-16"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-17"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-18"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-19"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-20"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-21"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-22"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-25"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-26"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-27"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-28"
+    ],
+    [
+     "olomouc-bus-peak-fleet",
+     "line-31"
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>12 and 19 at Holice:</b> both turn at Holice. Many of their buses really go two stops further, to Keplerova and Průmyslová, which no other line serves. Running 12 to Průmyslová costs 1 more bus (5 instead of 4).</li><li><b>42</b> (Nová Ulice – FN, Ortopedie – Fakultní nemocnice – Nová Ulice, one bus) is left out because its last bus leaves at 15:44. Four stops are only on it: Tyfloservis, FN, Ortopedie, FN, Centrální příjem and FN, Zdravotníků.</li><li><b>Three stops with no bus here:</b> Droždín, dolní konec (three trips of 11 before 14:10), Kafkova (one trip of 28 each way, 13:10 and 13:36) and Kaufland (25, next to Hlavní nádraží).</li></ul>"
+  },
+  {
+   "from": "olomouc-bus-peak-fleet",
+   "id": "pak",
+   "nav": "Pak objects: buses",
+   "new_id": "pak-bus"
+  },
+  {
+   "from": "olomouc-tram-peak-fleet",
+   "id": "pak",
+   "nav": "Pak objects: trams",
+   "new_id": "pak-tram"
+  },
+  {
+   "from": "olomouc-bus-peak-fleet",
+   "id": "depots",
+   "nav": "Depot: buses",
+   "new_id": "dep-bus"
+  },
+  {
+   "from": "olomouc-tram-peak-fleet",
+   "id": "depots",
+   "nav": "Depot: trams",
+   "new_id": "dep-tram"
+  },
+  {
+   "from": "olomouc-bus-peak-fleet",
+   "id": "notcounted",
+   "nav": "Not counted",
+   "new_id": "nc-bus"
+  }
+ ],
+ "how": [
+  "<b>Typing the values.</b> Offsets count from 01:00. Where the vehicle turns on a loop the value is 1 min early, with the real minute under it; stubs and through stops keep the real minute. Leave up to stays automatic.",
+  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
+ ],
+ "stops": "olomouc_stops.json"
+}

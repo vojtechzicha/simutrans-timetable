@@ -46,7 +46,10 @@ export default async function SheetPage({ params }: PageProps<'/sheet/[slug]'>) 
           <p className={styles.callout}>Superseded by <Link href={`/sheet/${superseded.slug}`}>{sheetName(superseded)}</Link>.</p>
         )}
 
-        <InGame slug={s.slug} lines={s.lines ?? []} textHash={s.textHash ?? ''} outsideHash={s.outsideHash ?? ''} initial={bundledRegister.sheets[s.slug]} frame="sheet" />
+        {s.status === 'pilot' && (
+          <p className={styles.callout}>A pilot to approve. Its built marks come from the sheets in use now, so tick lines there.</p>
+        )}
+        {s.status !== 'pilot' && <InGame slug={s.slug} lines={s.lines ?? []} textHash={s.textHash ?? ''} outsideHash={s.outsideHash ?? ''} initial={bundledRegister.sheets[s.slug]} frame="sheet" />}
 
         <h2>Data as of</h2>
         <dl className={styles.facts}>

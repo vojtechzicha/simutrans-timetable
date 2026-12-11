@@ -1,0 +1,221 @@
+# Plan: one set of sheets per kraj
+
+Dry run of 11 Dec 2026, approved by the owner the same day with three pilots first. Nothing is built or published from it. Every line and train with its sheet:
+working folder `pipeline/cr-plan/data/dry-run-lines.tsv` (scripts in `cr-plan/scripts`).
+
+91 sheets, about 3,900 lines: 30 sheets are designed, one partly, 60 are new with about 2,600 lines to design.
+
+## Rules
+- **Region:** an okres or two neighbouring ones; Žďár nad Sázavou and Šumperk are split. A line goes by its licence. In kraje not
+  designed yet, a line with 60 % of its stops in another okres goes there.
+- **City:** own sheet from 15 lines, trams, trolleybuses and buses together. Counted: lines with 4 or more workday trips, one of them in
+  the afternoon. This keeps school lines out; with them counted, Jablonec (14, or 18) and Česká Lípa (14, or 16) would be cities too.
+  Praha, Brno and Ostrava have two sheets: rails, buses.
+- **Regional buses on a city sheet:** only by the Prague rules (through, pooled, interleaved), decided when that sheet is designed.
+- **Trains:** on the regional sheet, one card each. A local train goes where most of its stops are, a Prague S or R line to its outer end,
+  a long-distance train to its end away from Praha, or to the region it mainly serves on the way (R8 Přerovsko, R9 Havlíčkobrodsko, R19 Svitavsko).
+- **Coaches:** the sheet of the end away from Praha. One that crosses the border is in when it has more than one stop in Czechia (owner, 11 Dec), customs points not counted.
+
+## The page
+- One look for every sheet, the PID one: sticky line bar, one card per line, search for vehicles.
+- The line bar is grouped: trams, trolleybuses, town buses, regional buses, coaches, trains.
+- Every card says **built**, **changed** or **not built**, read from the register.
+- A train card has two parts when the save has only some of its track: **Full line** (the real train, end to end) and **Built part**
+  (the values for the track there is now). Its state is full, partly built or not built.
+- The home page is a list of kraje with their sheets, and how much of each is built.
+
+## The sheets
+"Built" counts the cards ticked in the game. Train counts for new sheets are rough.
+
+
+### Praha: 2 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Praha: trams, trolleybuses, metro, ferries | 34 | – | 1 | 34 | 34 | designed |
+| Praha: buses | 175 | – | 0 | 175 | 174 | designed |
+
+### Středočeský: 12 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Benešovsko | 63 | – | 10 | 73 | 68 | designed |
+| Berounsko · Rakovnicko | 48 | – | 10 | 58 | 10 | designed |
+| Kladensko | 47 | – | 6 | 52 | 5 | designed |
+| Kolínsko | 32 | – | 8 | 40 | 4 | designed |
+| Kutnohorsko | 33 | – | 6 | 38 | 5 | designed |
+| Mělnicko | 36 | – | 6 | 42 | 6 | designed |
+| Mladoboleslavsko | 45 | – | 5 | 48 | 3 | designed |
+| Nymbursko | 31 | – | 3 | 32 | 1 | designed |
+| Praha-východ | 50 | – | 2 | 52 | 1 | designed |
+| Praha-západ | 36 | – | 4 | 40 | 18 | designed |
+| Příbramsko | 58 | – | 3 | 61 | 3 | designed |
+| Mladá Boleslav (city) | 21 | 0 | 0 | 0 | – | new |
+
+### Jihočeský: 9 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| České Budějovice (city) | 22 | 0 | 0 | 0 | – | new |
+| Tábor (city) | 16 | 0 | 0 | 0 | – | new |
+| Českobudějovicko | 64 | 7 | 4 | 2 | 2 | new |
+| Českokrumlovsko | 36 | 3 | 2 | 0 | – | new |
+| Jindřichohradecko | 53 | 0 | 2 | 0 | – | new |
+| Písecko | 42 | 1 | 3 | 1 | 1 | new |
+| Prachaticko | 46 | 8 | 1 | 0 | – | new |
+| Strakonicko | 40 | 0 | 3 | 0 | – | new |
+| Táborsko | 39 | 1 | 3 | 0 | – | new |
+
+### Plzeňský: 6 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Plzeň (city) | 39 | – | 0 | 37 | 0 | designed |
+| Plzeň-sever · Rokycansko | 67 | 1 | 7 | 0 | – | new |
+| Plzeň-jih | 47 | 0 | 4 | 0 | – | new |
+| Domažlicko | 38 | 0 | 4 | 1 | 1 | new |
+| Klatovsko | 59 | 2 | 3 | 1 | 1 | new |
+| Tachovsko | 36 | 0 | 2 | 0 | – | new |
+
+### Karlovarský: 4 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Karlovy Vary (city) | 19 | 0 | 0 | 0 | – | new |
+| Karlovarsko | 40 | 3 | 8 | 1 | 1 | new |
+| Chebsko | 44 | 2 | 8 | 1 | 1 | new |
+| Sokolovsko | 30 | 0 | 9 | 0 | – | new |
+
+### Ústecký: 7 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Ústí nad Labem (city) | 23 | 0 | 0 | 0 | – | new |
+| Most · Litvínov (city) | 21 | – | 0 | 21 | 0 | designed |
+| Chomutov · Jirkov (city) | 19 | 0 | 0 | 0 | – | new |
+| Děčínsko · Ústecko | 45 | 1 | 5 | 2 | 2 | new |
+| Litoměřicko | 46 | 1 | 9 | 4 | 4 | new |
+| Lounsko · Chomutovsko | 60 | 4 | 6 | 3 | 3 | new |
+| Teplicko · Mostecko | 50 | 5 | 4 | 1 | 0 | new |
+
+### Liberecký: 5 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Liberec (city) | 36 | 0 | 0 | 0 | – | new |
+| Liberecko · Frýdlantsko | 44 | 5 | 6 | 0 | – | new |
+| Jablonecko | 42 | 1 | 5 | 0 | – | new |
+| Českolipsko | 50 | 0 | 4 | 0 | – | new |
+| Semilsko | 50 | 5 | 3 | 0 | – | new |
+
+### Královéhradecký: 5 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Hradec Králové (city) | 27 | 0 | 0 | 0 | – | new |
+| Hradecko · Jičínsko | 54 | 4 | 8 | 0 | – | new |
+| Náchodsko | 39 | 3 | 5 | 0 | – | new |
+| Rychnovsko | 49 | 0 | 4 | 0 | – | new |
+| Trutnovsko | 50 | 7 | 7 | 0 | – | new |
+
+### Pardubický: 5 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Pardubice (city) | 37 | – | 0 | 37 | 0 | designed |
+| Pardubicko | 34 | 0 | 7 | 1 | 1 | new |
+| Chrudimsko | 46 | 0 | 4 | 0 | – | new |
+| Svitavsko | 45 | 1 | 7 | 4 | 4 | new |
+| Orlickoústecko | 49 | 0 | 13 | 0 | – | new |
+
+### Vysočina: 7 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Jihlava (city) | 21 | 0 | 0 | 0 | – | new |
+| Jihlavsko | 45 | 3 | 5 | 0 | – | new |
+| Havlíčkobrodsko | 57 | 0 | 6 | 5 | 4 | new |
+| Pelhřimovsko | 48 | 5 | 2 | 22 | 5 | partly |
+| Třebíčsko | 49 | 2 | 4 | 0 | – | new |
+| Žďársko | 44 | 2 | 3 | 0 | – | new |
+| Velkomeziříčsko · Bystřicko | 30 | 0 | 0 | 0 | – | new |
+
+### Jihomoravský: 7 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Brno: trams, trolleybuses | 24 | – | 0 | 24 | 11 | designed |
+| Brno: buses | 55 | – | 0 | 42 | 0 | designed |
+| Blanensko · Boskovicko | 46 | 0 | 2 | 0 | – | new |
+| Brno-venkov | 57 | 1 | 8 | 5 | 1 | new |
+| Břeclavsko · Hodonínsko | 60 | 0 | 9 | 2 | 0 | new |
+| Vyškovsko | 33 | 0 | 2 | 0 | – | new |
+| Znojemsko | 40 | 1 | 2 | 0 | – | new |
+
+### Olomoucký: 6 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Olomouc (city) | 24 | – | 0 | 24 | 0 | designed |
+| Olomoucko | 57 | 2 | 7 | 0 | – | new |
+| Prostějovsko | 52 | 1 | 1 | 0 | – | new |
+| Přerovsko | 59 | 1 | 2 | 1 | 0 | new |
+| Šumpersko · Jesenicko | 44 | 4 | 7 | 0 | – | new |
+| Zábřežsko · Mohelnicko | 31 | 0 | 1 | 0 | – | new |
+
+### Zlínský: 5 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Zlín · Otrokovice (city) | 35 | 0 | 0 | 0 | – | new |
+| Zlínsko | 59 | 12 | 4 | 0 | – | new |
+| Kroměřížsko | 39 | 0 | 2 | 0 | – | new |
+| Uherskohradišťsko | 53 | 0 | 5 | 2 | 2 | new |
+| Vsetínsko · Valašsko | 55 | 1 | 5 | 2 | 0 | new |
+
+### Moravskoslezský: 11 sheets
+
+| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
+|---|---:|---:|---:|---:|---|---|
+| Ostrava: trams, trolleybuses | 22 | – | 0 | 22 | 22 | designed |
+| Ostrava: buses | 55 | – | 0 | 55 | 55 | designed |
+| Havířov (city) | 19 | – | 0 | 19 | 19 not recorded | designed |
+| Frýdek-Místek (city) | 16 | – | 0 | 16 | 0 | designed |
+| Třinec (city) | 13 | – | 0 | 13 | 0 | designed |
+| Opava (city) | 15 | – | 0 | 15 | 0 | designed |
+| Karvinsko · Orlovsko · Havířovsko | 43 | – | 13 | 54 | 2 + 16 not recorded | designed |
+| Frýdecko · Těšínsko | 50 | – | 7 | 57 | 7 not recorded | designed |
+| Novojičínsko | 63 | – | 8 | 71 | 8 not recorded | designed |
+| Opavsko · Hlučínsko | 44 | – | 7 | 51 | 6 not recorded | designed |
+| Bruntálsko | 43 | – | 6 | 43 | 3 not recorded | designed |
+
+## Outside 35–60 lines
+55 of the 67 regional sheets have 35–60 lines (33 have 40–50). The other twelve stay as they are for now:
+- Designed already, so a new cut only moves cards: Benešovsko 63, Novojičínsko 63, Kolínsko 32, Kutnohorsko 33, Nymbursko 31.
+- Large: Plzeň-sever · Rokycansko 67, Českobudějovicko 64. They shrink when Plzeň and České Budějovice take their regional lines.
+- Small, with no small neighbour in the kraj: Sokolovsko 30, Velkomeziříčsko · Bystřicko 30, Zábřežsko · Mohelnicko 31, Vyškovsko 33,
+  Pardubicko 34.
+
+## What was checked
+- All 1,407 existing cards have one new sheet. Of 456 built marks, only Prague bus 376 has no card, and its card was gone before.
+- 8,551 of the 8,553 trains of an ordinary workday have a sheet (the other two are Praha-Radotín – Praha-Smíchov). Ten numbered regional
+  lines sit in another kraj than the one that orders them; all ten cross the border.
+- No licence is on two sheets.
+- On the Moravian-Silesian sheets 82 timetable lines have no card. 70 are named somewhere on those sheets, mostly as not modelled (not read one by
+  one); 12 are not named at all, eight of them in Ostrava. To look at when those sheets move.
+
+## Known gaps
+- About 220 lines have no timetable from 13 Dec in the national export of 9 Dec (Brno city, Jindřichův Hradec, part of Liberec). The old
+  one was counted; design them from a newer export.
+- Vehicles: live maps are known for PID, ODIS and Vysočina. The other kraje were not looked into yet, and the vehicle records site
+  refuses scripts. New liveries need objects from the fleet desk.
+- The 14–17 Dec vehicle poll and the 18 and 21 Dec changes write to the PID and Prague sheets, so those move after 21 Dec.
+
+## Order of work
+1. Three pilots for approval, one per type: **Benešovsko** (regional, mostly built: town buses, 10 trains), **Olomouc** (city),
+   **Svitavsko** (new region with no vehicle source known: town buses, a coach, trains built only in part).
+2. The kraj home page.
+3. The designed sheets move to the new structure, built marks included.
+4. New sheets, one kraj at a time: a designer, a verifier per sheet, then a cross-verifier per kraj (a line on two sheets, a stop on none,
+   a bus used twice, trains at the kraj border) and one at the end for the whole country.
+

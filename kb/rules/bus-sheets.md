@@ -227,3 +227,16 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   bay. No set-down stop: passengers alight at the stand. A lane with stands on one kerb is one-way on every tile.
 - Test the plan in the engine session's harness with the real lines, sides and minutes before the owner builds it (Pelhřimov:
   synthetic lines passed, the real ones first missed 5 of 49). Stand numbers and the bay plan go on the sheet.
+
+## The whole country, per kraj (owner, 11 Dec 2026; plan in `kb/plan-per-kraj.md`)
+- **Where the real bus comes from:** seznam-autobusu.cz read in the owner's Chrome (Claude in Chrome), wherever it has the line:
+  `/vypravenost/cr` (regional lines of every kraj by licence), the town pages (`/vypravenost/mhd-…`) and the operators' fleet
+  lists; then the live maps. Only a line with no record at all gets a designed bus.
+- **A designed bus fits how busy its line is** (owner: "each transport agency has different length of bus; for the busy lines use
+  the longest buses, etc. so it makes sense even if we do not now the real ones"): take the types and lengths the line's own operator
+  really has (its garage there), and hand them out by line: the longest to the busiest lines, the shortest to the quiet
+  ones. Busy is read from the afternoon peak (departures an hour, then the line's length and the towns it joins). A type seen on the
+  line always wins, and a line keeps one length unless its records show several.
+- **Coaches:** every long-distance or international coach with more than one stop in Czechia is on a sheet; a customs point (CLO)
+  is not a stop. A coach with one Czech stop stays out.
+- **The art list:** at the end one list of every bus type and livery the sheets use that the pak lacks, for the art session.

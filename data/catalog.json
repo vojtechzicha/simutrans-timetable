@@ -1278,7 +1278,7 @@
    "kind": "fleet",
    "summary": "DPMO buses, vehicles of Tue 29 Sep.",
    "pipeline": "pipeline/olomouc-bus",
-   "build": "cd pipeline/olomouc-bus/scripts && python run.py --state 2026-09-29",
+   "build": "python3 scripts/new_state_2026_12_15.py && python3 scripts/run.py --state 2026-12-15",
    "fetch": "python run.py --state 2026-09-29 --fetch; python 01_fetch.py --state <s> --overviews 2026-09-01 2026-09-30 (01_fetch.py --day --refresh to re-fetch)",
    "sources": [
     {
@@ -1318,7 +1318,7 @@
     }
    ],
    "vehicleDay": "Tue 29 Sep 2026 (the network day; records may still grow)",
-   "networkDate": "Tue 29 Sep 2026",
+   "networkDate": "Tue 15 Dec 2026 (DPMO timetable valid from 22 Nov 2026)",
    "updateRecipe": [
     "New GTFS: download into data/raw/gtfs/<version date>/gtfs.zip (or rely on ../olomouc); set gtfs.raw / service_date in a copied state; run propose.py on changed lines; review simutrans_lines, alias, fit.overrides, not_peak.",
     "New vehicles: 01_fetch.py --overviews <from> <to>, pick the weekday with most bus records, set vehicle_date, then run.py --fetch (add --refresh to 01_fetch for stored pages).",
@@ -1351,6 +1351,11 @@
      "at": "2026-12-02T19:00:00+01:00",
      "version": 3,
      "note": "Plain wording: the sheet's own intro and section notes cut to what is needed to build it (owner: \"all of that bothers me\"). Cards, tables and every typed value unchanged."
+    },
+    {
+     "at": "2026-12-11T18:30:00.000Z",
+     "version": 4,
+     "note": "DPMO timetable of 22 Nov 2026: 11 (ZOO trips their own line), 15, 17, 18 (to Skrbeň), 20, 21, 25, 27 and 31 (to Týneček)"
     }
    ]
   },
@@ -5720,6 +5725,54 @@
      "at": "2026-12-11T09:54:12.000Z",
      "version": 8,
      "note": "R24 timed at Hostivice both ways, for the transfers"
+    }
+   ]
+  },
+  {
+   "file": "Pilot Benesovsko.html",
+   "name": "Pilot: Benešovsko",
+   "status": "pilot",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Pilots to approve",
+   "kind": "kraj",
+   "summary": "Town buses, regional buses and trains of okres Benešov on one page. R17 and Ex7 show a partly built train.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 kraj/build.py benesovsko; python3 kraj/check.py (same name)",
+   "vehicleDay": "Mon 2 Nov 2026",
+   "networkDate": "Tue 15 Dec 2026",
+   "notes": "Pilot of the per-kraj sheets (kb/plan-per-kraj.md): cards taken from the sheets in use, in the PID look.",
+   "publishes": [
+    {
+     "at": "2026-12-11T18:30:00.000Z",
+     "version": 1,
+     "note": "first pilot"
+    }
+   ]
+  },
+  {
+   "file": "Pilot Olomouc.html",
+   "name": "Pilot: Olomouc",
+   "status": "pilot",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "region": "Pilots to approve",
+   "kind": "kraj",
+   "summary": "Trams and buses of Olomouc on one page, with the stops of every line in the order to build them.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 kraj/build.py olomouc; python3 kraj/check.py (same name)",
+   "vehicleDay": "Tue 29 Sep 2026",
+   "networkDate": "Tue 15 Dec 2026",
+   "notes": "Pilot of the per-kraj sheets (kb/plan-per-kraj.md): cards taken from the sheets in use, in the PID look.",
+   "publishes": [
+    {
+     "at": "2026-12-11T18:30:00.000Z",
+     "version": 1,
+     "note": "first pilot"
     }
    ]
   }
