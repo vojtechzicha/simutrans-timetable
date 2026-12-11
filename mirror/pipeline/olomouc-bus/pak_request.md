@@ -6,7 +6,7 @@ Package VZ-DPOlomouc-bus. Status is read from the local pak checkout (assets/pak
 | Type | Livery | Length | Objects | Status | Buses counted in the peak | Not needed (shown dimmed) |
 |---|---|---|---|---|---|---|
 | SOR NS 12 electric | DPMO white-blue-red | 12 m (8 car units) | `VZ-DPOlomouc-SOR_NS_12_electric-dpmobilomodrocervena-SOR_NS_12_electric` | installed | 501 | - |
-| Solaris Alpino 8.6 | DPMO white-blue-red | 8.6 m (6 car units) | `VZ-DPOlomouc-Alpino_8_6-dpmobilomodrocervena-Alpino_8_6` | installed | 552 | 551 |
+| Solaris Alpino 8.6 | DPMO white-blue-red | 8.6 m (6 car units) | `VZ-DPOlomouc-Alpino_8_6-dpmobilomodrocervena-Alpino_8_6` | installed | 551, 552 | - |
 | Solaris Urbino 12 II | white | 12 m (8 car units) | `VZ-DPOlomouc-Urbino_12-bila-Urbino_12` | **requested** | - | 615 |
 | Solaris Urbino 12 II | lime green | 12 m (8 car units) | `VZ-DPOlomouc-Urbino_12-zelena-Urbino_12` | installed | 616, 617, 618 | - |
 | Solaris Urbino 12 III | DPMO white-blue-red | 12 m (8 car units) | `VZ-DPOlomouc-Urbino_12-dpmobilomodrocervena-Urbino_12` | installed | 619, 622, 629, 631, 634, 635, 637, 638, 640, 642, 643, 644 | 620, 621, 623, 626, 627, 628, 630, 632, 633, 636, 639, 641 |

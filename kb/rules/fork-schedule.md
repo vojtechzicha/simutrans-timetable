@@ -89,6 +89,11 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
 - **Depot runs are never modelled** (except rail depot ends the owner asked for, e.g. Praha/Brno odstavné nádraží 15 min).
 - Through-running is one line only if every vehicle runs through.
 
+- **The two directions of a line need not join up** (owner, 11 Dec 2026: "two halves btw do not have to join up - there is always
+  possibility of no passengers change - I am open to it if it is realistic"): a bus may end at one stop, let everyone off and run empty
+  to the stop it starts from (Olomouc 28 ends at Tržnice, plocha and starts at Tržnice). Use it where the real buses do so, and only
+  if no stop loses its only service in one direction. The card's stop list marks the last stop "everyone gets off".
+
 ## Daily lines: forbidden for regional buses
 
 - Owner, 20 Oct 2026: "I don't like 1440 lines - in game that is not found. 8 hrs should be the very maximal interval (still not

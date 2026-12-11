@@ -56,8 +56,8 @@ for sl in S['simutrans_lines']:
         keys = [tuple(e[:3])] + [tuple(x) for x in (e[3].get('merge', []) if len(e) > 3 else [])]
         return [t for t in trips if (t['line'], t['o'], t['d']) in keys]
     hour = {i: sorted(t['dep_fit'] for t in entry_trips(e) if 960 <= t['dep_fit'] < 1020) for i, e in enumerate(E)}
-    cnt = collections.Counter(len(h) for h in hour.values() if h); top = max(cnt.values())
-    rate = sl.get('rate') or min(r for r, n in cnt.items() if n == top)
+    cnt = collections.Counter(len(h) for h in hour.values() if h); top = max(cnt.values(), default=0)
+    rate = sl.get('rate') or min((r for r, n in cnt.items() if n == top), default=1)   # 42 has no 16:xx departure
     def pattern_hour(I, R): return sorted(m for m in range(960, 1020) if m % I in R)
     rows = []
     for i, e in enumerate(E):
@@ -65,6 +65,7 @@ for sl in S['simutrans_lines']:
         xs = entry_trips(e); D = sorted(set(t['dep_fit'] for t in xs))
         used |= {t['id'] for t in xs}
         H = hour[i]; key = '|'.join([sl['id'], o])
+        if key + '|' + d in F['overrides']: key += '|' + d     # a stop the line leaves twice (31)
         if key in F['overrides']:
             ov = F['overrides'][key]; f = dict(I=ov['I'], R=ov['R'], first=ov['first'], last=ov['last'])
         else:

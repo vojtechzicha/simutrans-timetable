@@ -24,10 +24,20 @@ s['fit']['overrides']['21|Aquapark'].update(R=[20],first=890,last=950,_why='ever
 ov=s['fit']['overrides']
 for x in s['simutrans_lines']:
     if x['id']=='31':
-        x['entries']=[['31','Hlavní nádraží','Týneček'],['31','Týneček','Hlavní nádraží']]; x['name']='31 Hlavní nádraží – Týneček'; x['rate']=1
-        x['text']='31 runs to Týneček (three trips each way in the afternoon) and to Sigma (three more). The Simutrans line goes to Týneček and calls at Sigma and AŽD on the way back, as the 15:09 does, so every stop has its bus with one bus. The trips that only go to Sigma (14:34, 15:38, 16:09) are left out.'
-ov['31|Hlavní nádraží']={'I':60,'R':[55],'first':1015,'last':1015,'_why':'16:55 (14:56 is 1 min later)'}
-ov['31|Týneček']={'I':60,'R':[9],'first':909,'last':1029,'_why':'15:09 and 17:09'}
+        x['entries']=[['31','Hlavní nádraží','Sigma'],['31','Hlavní nádraží','Týneček']]; x['name']='31 Hlavní nádraží – Sigma / Týneček'; x['rate']=1; x['need']=[1,60]
+        x['text']='31 has two ends, Sigma and Týneček, three trips each way to both in the afternoon, and one bus that runs them in turn (14:34 Sigma, 14:56 Týneček). The Simutrans line does the same: Hlavní nádraží – Sigma – Hlavní nádraží – Týneček – Hlavní nádraží, every hour. Only the two departures from Hlavní nádraží are timed; the bus turns straight back at Sigma and Týneček (no timetable there).'
+    if x['id']=='25':
+        x['entries']=[['25','Kaufland','Nový Dvůr'],['25','Nový Dvůr','Kaufland']]; x['name']='25 Kaufland – Nový Dvůr'; x['need']=[2,120]
+        x['text']='25 is an hourly, irregular line: Kaufland – Hlavní nádraží – Hamerská – Nový Dvůr. Most buses in the afternoon start and end at Kaufland, two stops before Hlavní nádraží, which no other line serves. The short trips (to Hamerská, Holice and Kaufland, sklad) are left out. The real buses turn in no time at both ends; the Simutrans line has 2 buses, so each can wait.'
+s['simutrans_lines'].append(dict(id='42',records='42',name='42 Nová Ulice – Fakultní nemocnice – Nová Ulice',entries=[['42','Nová Ulice','Nová Ulice']],chip='circular',need=[1,36],text='The hospital shuttle: a loop from Nová Ulice round Fakultní nemocnice, about every 35 min until 15:44 (every 36 here, which divides the day). Four stops are only on it.'))
+s['lines']=s['lines']; s['not_peak'].pop('42',None)
+s['alias']['25']={'Hlavní nádraží':'Kaufland'}
+s['turn']=s.get('turn',[])+['31|Hlavní nádraží']
+ov['31|Hlavní nádraží|Sigma']={'I':60,'R':[34],'first':874,'last':874,'_why':'14:34 (15:38 is 4 min later)'}
+ov['31|Hlavní nádraží|Týneček']={'I':60,'R':[55],'first':1015,'last':1015,'_why':'16:55 (14:56 is 1 min later)'}
+ov['25|Kaufland']={'I':60,'R':[22],'first':982,'last':982,'_why':'16:22 (15:20 is 2 min earlier)'}
+ov['25|Nový Dvůr']={'I':60,'R':[50],'first':950,'last':1010,'_why':'15:50 and 16:50 (14:51 is 1 min later)'}
+ov['42|Nová Ulice']={'I':36,'R':[9],'first':874,'last':944,'_why':'14:34, 15:09 and 15:44 within 1 min'}
 ov['18|Tržnice']={'I':60,'R':[33],'first':873,'last':933,'_why':'14:33 and 15:33; the 16:38 is 5 min later'}
 ov['18|Skrbeň']={'I':60,'R':[56],'first':956,'last':956,'_why':'15:56 (14:58 and 17:01 are 2 and 5 min later)'}
 ov['20|'+CG]={'I':60,'R':[25,50],'first':985,'last':1010,'_why':'16:25 and 16:50; from 15:10 to 15:55 the buses run every 22 or 23 min'}

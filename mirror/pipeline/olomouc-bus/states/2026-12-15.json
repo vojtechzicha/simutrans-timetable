@@ -361,21 +361,25 @@
   {
    "id": "25",
    "records": "25",
-   "name": "25 Hlavní nádraží – Nový Dvůr",
+   "name": "25 Kaufland – Nový Dvůr",
    "entries": [
     [
      "25",
-     "Hlavní nádraží",
+     "Kaufland",
      "Nový Dvůr"
     ],
     [
      "25",
      "Nový Dvůr",
-     "Hlavní nádraží"
+     "Kaufland"
     ]
    ],
    "chip": "irregular",
-   "text": "25 is an hourly, irregular line: Hlavní nádraží (or Kaufland next door) – Hamerská – Holice – Nový Dvůr, with short trips to Hamerská, Holice and Kaufland, sklad. The Simutrans line is Hlavní nádraží – Nový Dvůr; the short trips are not modelled and their bus is counted by the on-the-road rule."
+   "text": "25 is an hourly, irregular line: Kaufland – Hlavní nádraží – Hamerská – Nový Dvůr. Most buses in the afternoon start and end at Kaufland, two stops before Hlavní nádraží, which no other line serves. The short trips (to Hamerská, Holice and Kaufland, sklad) are left out. The real buses turn in no time at both ends; the Simutrans line has 2 buses, so each can wait.",
+   "need": [
+    2,
+    120
+   ]
   },
   {
    "id": "26",
@@ -431,22 +435,44 @@
   {
    "id": "31",
    "records": "31",
-   "name": "31 Hlavní nádraží – Týneček",
+   "name": "31 Hlavní nádraží – Sigma / Týneček",
    "entries": [
     [
      "31",
      "Hlavní nádraží",
-     "Týneček"
+     "Sigma"
     ],
     [
      "31",
-     "Týneček",
-     "Hlavní nádraží"
+     "Hlavní nádraží",
+     "Týneček"
     ]
    ],
    "chip": "variants",
-   "text": "31 runs to Týneček (three trips each way in the afternoon) and to Sigma (three more). The Simutrans line goes to Týneček and calls at Sigma and AŽD on the way back, as the 15:09 does, so every stop has its bus with one bus. The trips that only go to Sigma (14:34, 15:38, 16:09) are left out.",
-   "rate": 1
+   "text": "31 has two ends, Sigma and Týneček, three trips each way to both in the afternoon, and one bus that runs them in turn (14:34 Sigma, 14:56 Týneček). The Simutrans line does the same: Hlavní nádraží – Sigma – Hlavní nádraží – Týneček – Hlavní nádraží, every hour. Only the two departures from Hlavní nádraží are timed; the bus turns straight back at Sigma and Týneček (no timetable there).",
+   "rate": 1,
+   "need": [
+    1,
+    60
+   ]
+  },
+  {
+   "id": "42",
+   "records": "42",
+   "name": "42 Nová Ulice – Fakultní nemocnice – Nová Ulice",
+   "entries": [
+    [
+     "42",
+     "Nová Ulice",
+     "Nová Ulice"
+    ]
+   ],
+   "chip": "circular",
+   "need": [
+    1,
+    36
+   ],
+   "text": "The hospital shuttle: a loop from Nová Ulice round Fakultní nemocnice, about every 35 min until 15:44 (every 36 here, which divides the day). Four stops are only on it."
   }
  ],
  "depot_stops": [
@@ -461,7 +487,7 @@
    "Průmyslová": "Holice"
   },
   "25": {
-   "Kaufland": "Hlavní nádraží"
+   "Hlavní nádraží": "Kaufland"
   },
   "28": {
    "Tržnice, plocha": "Tržnice"
@@ -495,7 +521,16 @@
     "last": 987,
     "_why": "every 20 as the real timetable runs 13:47-16:27 (9 departures in a row); at 16:47 the bus runs only to Hlavní nádraží, then the line goes every 30. Method check 25 Oct 2026."
    },
-   "31|Hlavní nádraží": {
+   "31|Hlavní nádraží|Sigma": {
+    "I": 60,
+    "R": [
+     34
+    ],
+    "first": 874,
+    "last": 874,
+    "_why": "14:34 (15:38 is 4 min later)"
+   },
+   "31|Hlavní nádraží|Týneček": {
     "I": 60,
     "R": [
      55
@@ -504,14 +539,32 @@
     "last": 1015,
     "_why": "16:55 (14:56 is 1 min later)"
    },
-   "31|Týneček": {
+   "25|Kaufland": {
     "I": 60,
+    "R": [
+     22
+    ],
+    "first": 982,
+    "last": 982,
+    "_why": "16:22 (15:20 is 2 min earlier)"
+   },
+   "25|Nový Dvůr": {
+    "I": 60,
+    "R": [
+     50
+    ],
+    "first": 950,
+    "last": 1010,
+    "_why": "15:50 and 16:50 (14:51 is 1 min later)"
+   },
+   "42|Nová Ulice": {
+    "I": 36,
     "R": [
      9
     ],
-    "first": 909,
-    "last": 1029,
-    "_why": "15:09 and 17:09"
+    "first": 874,
+    "last": 944,
+    "_why": "14:34, 15:09 and 15:44 within 1 min"
    },
    "18|Tržnice": {
     "I": 60,
@@ -564,12 +617,13 @@
  },
  "turnaround_default": 3,
  "through": [],
- "turn": [],
+ "turn": [
+  "31|Hlavní nádraží"
+ ],
  "not_peak": {
   "10": "last departure 15:55",
   "24": "last departure 15:20",
   "29": "morning only",
-  "42": "last departure 15:44",
   "50": "night line",
   "51": "night line",
   "52": "night line"

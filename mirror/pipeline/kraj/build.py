@@ -129,8 +129,11 @@ def stops_html(legs):
     if not legs: return ''
     li = ''; notes = []
     for i, g in enumerate(legs):
-        seq = g['stops'][:-1] if i + 1 < len(legs) or g['to'] == legs[0]['fr'] else g['stops']
-        for j, z in enumerate(seq): li += f'<li>{("<b>" + E(z) + "</b>") if j == 0 else E(z)}</li>'
+        nx = legs[(i + 1) % len(legs)]; last = g['stops'][-1]; joins = nx['stops'][0] == last and (i + 1 < len(legs) or g['to'] == legs[0]['fr'])
+        seq = g['stops'][:-1] if joins else g['stops']
+        for j, z in enumerate(seq):
+            end = j == len(seq) - 1 and not joins and len(legs) > 1
+            li += f'<li>{("<b>" + E(z) + "</b>") if j == 0 else E(z)}{" <small>(everyone gets off)</small>" if end else ""}</li>'
         for o in g.get('other', []):
             bit = ([f'skip {", ".join(o["without"])}'] if o['without'] else []) + ([f'also stop at {", ".join(o["also"])}'] if o['also'] else [])
             notes.append(f'Not this variant: {g["fr"]} {", ".join(o["times"])}, which {" and ".join(bit)}')

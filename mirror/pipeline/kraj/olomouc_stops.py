@@ -15,8 +15,8 @@ def full(x):
 hm = lambda m: '%d:%02d' % (m // 60, m % 60)
 out = {}; bad = []
 # a stop no other line serves, on some trips of this row: the row takes the variant that stops there (no extra bus)
-PREFER = {('line-15', 'Hlavní nádraží'): 'Bystrovany, Lidl sklad', ('line-15', 'Bukovany'): 'Bystrovany, Lidl sklad', ('line-13', 'Šlechtitelů'): 'Zora',
-          ('line-20', 'Chomoutov, škola'): 'Horka, areál Delta', ('line-31', 'Týneček'): 'Sigma', ('line-25', 'Nový Dvůr'): 'Olma'}
+PREFER = {('line-12', 'Řepčín, železárny'): 'Keplerova', ('line-12', 'Průmyslová'): 'Keplerova', ('line-15', 'Bukovany'): 'Bystrovany, Lidl sklad', ('line-13', 'Šlechtitelů'): 'Zora',
+          ('line-20', 'Chomoutov, škola'): 'Horka, areál Delta'}
 def row(cid, line, fr, to, every, real, merged=()):
     """real = the row's real minutes (mod every, from midnight)"""
     na = st.norm(AL.get(fr, fr)); al = S['alias'].get(line, {})
@@ -37,15 +37,16 @@ def row(cid, line, fr, to, every, real, merged=()):
                 if w: P.append((tuple(x for x, _ in t) + tuple(x for x, _ in w[1:]), t[0][1]))
         to = 'Tržnice'
     if not P: bad.append((cid, line, fr, to)); return
+    allP = P
     pf = PREFER.get((cid, fr)); Q = [x for x in P if pf in x[0]] if pf else P
     W = [(s, m) for s, m in Q if 840 <= m < 1080] or [(s, m) for s, m in Q if 780 <= m < 1140] or Q
     hit = [(s, m) for s, m in W if any((m - r) % every in (0, 1, every - 1) for r in real)] or W
     c = collections.Counter(s for s, _ in hit); top = max(c.values())
     best = min((x for x in hit if c[x[0]] == top), key=lambda x: abs(x[1] - 975))[0]
     other = collections.defaultdict(list)
-    for s, m in P:
+    for s, m in allP:
         if s != best and 780 <= m < 1140: other[s].append(hm(m))
-    ch = [hm(m) for s, m in sorted(P, key=lambda x: x[1]) if s == best and 780 <= m < 1140]
+    ch = [hm(m) for s, m in sorted(allP, key=lambda x: x[1]) if s == best and 780 <= m < 1140]
     out.setdefault(cid, []).append(dict(line=line, fr=fr, to=to, stops=[full(x) for x in best], times=ch,
         other=[dict(times=sorted(v, key=lambda x: int(x.split(':')[0]) * 60 + int(x[-2:])), without=[full(x) for x in best if x not in s], also=[full(x) for x in s if x not in best]) for s, v in other.items()]))
 for x in b.IDX['olomouc-tram-peak-fleet']['lines']:
@@ -57,10 +58,19 @@ for x in b.IDX['olomouc-tram-peak-fleet']['lines']:
         offs = [int(re.match(r'\d+', b.text_of(r[ix['Offset']])).group(0))] + [int(y) for y in re.findall(r'\d+', re.sub(r'<small[\s\S]*?</small>', '', r[ix['Also at']]))]
         row(cid, b.text_of(r[ix['Line']]) if 'Line' in ix else lb, a, d, ev, [(o + 60 + loop) % ev for o in offs])
 for s in T['schedule']:
+    if s['id'] == '31':   # one bus, two ends in turn: the four real trips 14:34, 14:41, 14:56, 15:09
+        for fr, to, at in (('Hlavní nádraží', 'Sigma', 874), ('Sigma', 'Hlavní nádraží', 881), ('Hlavní nádraží', 'Týneček', 896), ('Týneček', 'Hlavní nádraží', 909)):
+            t = next(t for t in R['31'] if t[0] == (fr, at) and t[-1][0] == to)
+            out.setdefault('line-31', []).append(dict(line='31', fr=fr, to=to, stops=[full(x) for x, _ in t], times=[hm(at)], other=[]))
+        continue
     for r in s['rows']: row('line-' + s['id'], r['line'], r['stop'], r['to'], r['every'], r['real'], r['merged'])
 for k, v in out.items():
     for x in v: print(k, x['line'], x['fr'], '->', x['to'], len(x['stops']), 'stops; leaves', ' '.join(x['times'][:8]), '| other:', [(o['times'], '-', o['without'], '+', o['also']) for o in x['other']])
 print('NOT FOUND', bad)
+# the legs of a line must join up: each ends at the stop the next one starts from
+for k, v in out.items():
+    for g in v:
+        if not (st.norm(g['stops'][0]) == st.norm(g['fr']) and st.norm(g['stops'][-1]) == st.norm(g['to'])): print('ENDS DO NOT MATCH', k, g['fr'], '->', g['to'], '| list runs', g['stops'][0], '->', g['stops'][-1])
 # coverage: every stop any city line serves on the afternoon of the day is on one modelled line
 srv = collections.defaultdict(set)
 for L, ts in R.items():

@@ -700,3 +700,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   runs via Týnecká. The variant is the one the typed minute belongs to (`rules/city-fleet-sheets.md`).
 - **11 Dec:** asked whether Olomouc 12 should run on to Průmyslová (one more bus, two stops nobody else serves): "12 what your rules
   tell you is the answer". The coverage rule decides it; a choice a rule already makes is never a question, also when it costs a bus.
+- **11 Dec:** "no branching in 12? I don't know Olomouc so I must trust you (I know Prague/PID so I could challenge you), now you are
+  responsible for this" → outside Prague nobody catches a wrong choice, so every line is read against every rule before it is shown: all
+  afternoon trips by pair of ends, both ways. For Olomouc that moved 25 (its real end is Kaufland), 31 (two ends in turn with one bus,
+  instead of dropping one) and 42 (four stops only it serves). 12 has no branch: its trips to Průmyslová come out as 19 and go back as 12.
