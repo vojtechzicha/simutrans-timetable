@@ -31,7 +31,7 @@ for t in raw:
     trips.append(dict(t, o=o, d=al.get(t['d'], t['d']), o_real=t['o'], d_real=t['d'], dep_fit=fit))
 alltrips = trips
 trips = [t for t in trips if not ({t['o'], t['d']} & DEP)]
-peak_lines = [sl['records'] for sl in S['simutrans_lines']]
+peak_lines = [x for sl in S['simutrans_lines'] for x in [sl['records']] + sl.get('pool', [])]
 
 # ---- network table: 15:00-18:00 trips per terminus pair, for every bus line of the day ----------------------
 network = {}

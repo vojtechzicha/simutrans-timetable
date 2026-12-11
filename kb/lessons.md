@@ -704,3 +704,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   responsible for this" → outside Prague nobody catches a wrong choice, so every line is read against every rule before it is shown: all
   afternoon trips by pair of ends, both ways. For Olomouc that moved 25 (its real end is Kaufland), 31 (two ends in turn with one bus,
   instead of dropping one) and 42 (four stops only it serves). 12 has no branch: its trips to Průmyslová come out as 19 and go back as 12.
+- **11 Dec:** "arrive by 19, leave as 12 is just the fun thing I'd love the sheets to consider (notice 158/195 in Prague)", "look across
+  the republic where it makes sense; that's the logic I expect of you - all the previous rules and this one as well" → Olomouc 12 + 19 are
+  one circuit (9 buses, as many as apart); a standard step on every sheet (`rules/bus-sheets.md`). I had seen the buses change line and
+  filed it as the reason *not* to model something; a real oddity of the network is what the owner wants to see in the game.

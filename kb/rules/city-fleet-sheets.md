@@ -90,6 +90,8 @@ is built from, check that its timetable is still the one in force (the Olomouc b
 - Buses with branches: need = max(round-trip need, buses on the road 16:00–16:59 with the cycle layover)
   (Prague 191: 6 vs 15 on the road).
 - Keep the operator's slack only when carrying a recorded surplus into a new timetable; otherwise the spares rule applies.
+- **Two lines that swap buses are one circuit when it costs no bus** (owner, 11 Dec 2026, Olomouc 12 + 19; [bus-sheets.md](bus-sheets.md)
+  "Buses that change line"). This comes before the next rule and the Prague one below; it needs evidence that the buses really do it.
 - **Shortest terminal wait by default** (owner, 18 Oct): don't model interworking/line swaps at the peak if each line turns faster on
   its own (Ostrava 1 + 2 stay separate). Model a cross-line circuit only when the weekday peak is observed doing it.
 - Cross-branch circuits for star lines only where they save ≥ 1 vehicle ("where it significantly shortens wait, do it", 20 Oct).

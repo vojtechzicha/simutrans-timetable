@@ -106,14 +106,51 @@
    "text": "The Lošov end of line 11 as its own Simutrans line (see 11 Radíkov). No bus of line 11 was logged for this end, so all of its buses are designed."
   },
   {
-   "id": "12",
+   "id": "12+19",
    "records": "12",
-   "name": "12 Řepčín, železárny – Průmyslová",
+   "pool": [
+    "19"
+   ],
+   "name": "12+19 Řepčín – Holice – Tabulový vrch – Průmyslová – Řepčín",
+   "rate": 3,
+   "need": [
+    9,
+    180
+   ],
+   "chip": "one circuit",
    "entries": [
     [
      "12",
      "Řepčín, železárny",
-     "Průmyslová"
+     "Holice",
+     {
+      "merge": [
+       [
+        "12",
+        "Řepčín, železárny",
+        "Průmyslová"
+       ]
+      ]
+     }
+    ],
+    [
+     "19",
+     "Holice",
+     "Tabulový vrch"
+    ],
+    [
+     "19",
+     "Tabulový vrch",
+     "Průmyslová",
+     {
+      "merge": [
+       [
+        "19",
+        "Tabulový vrch",
+        "Holice"
+       ]
+      ]
+     }
     ],
     [
      "12",
@@ -121,13 +158,7 @@
      "Řepčín, železárny"
     ]
    ],
-   "chip": "terminus",
-   "text": "Real buses of 12 and 19 end at Holice or run two stops further, to Keplerova and Průmyslová. 12 runs to Průmyslová here, so that those stops have a bus; 19 ends at Holice.",
-   "rate": 3,
-   "need": [
-    5,
-    100
-   ]
+   "text": "12 and 19 are one line in the game, as the real buses run them: a bus comes to Holice as 12 and leaves as 19, comes to Průmyslová as 19 and leaves as 12. Every stop of both lines is on it, at the real minutes, with 9 buses, as many as the two lines apart."
   },
   {
    "id": "13",
@@ -254,25 +285,6 @@
     ]
    ],
    "rate": 1
-  },
-  {
-   "id": "19",
-   "records": "19",
-   "name": "19 Holice / Průmyslová – Tabulový vrch",
-   "entries": [
-    [
-     "19",
-     "Holice",
-     "Tabulový vrch"
-    ],
-    [
-     "19",
-     "Tabulový vrch",
-     "Holice"
-    ]
-   ],
-   "chip": "terminus",
-   "text": "Holice and Průmyslová are one terminus here: half the trips from Tabulový vrch run on from Holice to Průmyslová (two stops). The Simutrans line ends at Holice."
   },
   {
    "id": "20",
@@ -480,12 +492,6 @@
   "Na Střelnici"
  ],
  "alias": {
-  "12": {
-   "Holice": "Průmyslová"
-  },
-  "19": {
-   "Průmyslová": "Holice"
-  },
   "25": {
    "Hlavní nádraží": "Kaufland"
   },
@@ -511,15 +517,6 @@
     "first": 890,
     "last": 950,
     "_why": "every 30 as in the peak (14:50–15:50; 16:22 is 2 min later); the 16:52 runs to the garage (Ladova) in reality, so the Simutrans line keeps one more return trip than the timetable"
-   },
-   "12|Řepčín, železárny": {
-    "I": 20,
-    "R": [
-     7
-    ],
-    "first": 827,
-    "last": 987,
-    "_why": "every 20 as the real timetable runs 13:47-16:27 (9 departures in a row); at 16:47 the bus runs only to Hlavní nádraží, then the line goes every 30. Method check 25 Oct 2026."
    },
    "31|Hlavní nádraží|Sigma": {
     "I": 60,
@@ -604,21 +601,52 @@
     "last": 1000,
     "_why": "two of the three real departures an hour (every 20 min, 14:20 to 16:40), as many as leave the other end; the 15:20, 16:00 and 16:20 really end at Tržnice"
    },
-   "12|Průmyslová": {
+   "12+19|Řepčín, železárny": {
+    "I": 20,
+    "R": [
+     7
+    ],
+    "first": 827,
+    "last": 987,
+    "_why": "every 20 from 13:47 to 16:27"
+   },
+   "12+19|Holice": {
+    "I": 20,
+    "R": [
+     17
+    ],
+    "first": 877,
+    "last": 1037,
+    "_why": "every 20 from 14:37 to 17:17"
+   },
+   "12+19|Tabulový vrch": {
+    "I": 20,
+    "R": [
+     0
+    ],
+    "first": 780,
+    "last": 1020,
+    "_why": "every 20 from 13:00 to 17:00; half of them end at Holice"
+   },
+   "12+19|Průmyslová": {
     "I": 20,
     "R": [
      3
     ],
     "first": 863,
     "last": 983,
-    "_why": "the real buses from Průmyslová (14:23, 14:43, 15:03, 16:03, 16:23); they pass Holice at the same minutes as those that start there"
+    "_why": "14:23, 14:43, 15:03, 16:03 and 16:23; the others start at Holice, at the same minutes there"
    }
   }
  },
  "turnaround_default": 3,
  "through": [],
  "turn": [
-  "31|Hlavní nádraží"
+  "31|Hlavní nádraží",
+  "12+19|Řepčín, železárny",
+  "12+19|Holice",
+  "12+19|Tabulový vrch",
+  "12+19|Průmyslová"
  ],
  "not_peak": {
   "10": "last departure 15:55",

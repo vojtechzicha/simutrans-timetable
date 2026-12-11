@@ -63,7 +63,9 @@ def unit(car, **kw):
 # ---- 1. logged buses ------------------------------------------------------------------------------------------------
 lines = {sl['id']: [] for sl in SL}
 main_of = {}
-for sl in SL: main_of.setdefault(sl['records'], sl['id'])
+for sl in SL:
+    main_of.setdefault(sl['records'], sl['id'])
+    for x in sl.get('pool', []): main_of.setdefault(x, sl['id'])     # two real lines on one circuit (12 + 19)
 used = set()
 for rl, rs in REC.items():
     if rl not in main_of:
@@ -86,6 +88,9 @@ for L, rs in HIST.items():
     for r in rs:
         if r['date'] and weekday(r['date']) and r['date'] < D:
             for c in r['car'].split('+'): aff[L][c].append(r['date'])
+for sl in SL:      # a pooled line's records count for the circuit
+    for x in sl.get('pool', []):
+        for c, ds in aff[x].items(): aff[sl['records']][c] = sorted(set(aff[sl['records']][c]) | set(ds))
 def roster(L):
     rec = {c: [d for d in ds if d >= '2026-01-01'] for c, ds in aff[L].items() if c in V}
     if sum(len(x) for x in rec.values()) < 5:

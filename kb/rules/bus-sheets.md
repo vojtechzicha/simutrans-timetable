@@ -237,6 +237,15 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   really has (its garage there), and hand them out by line: the longest to the busiest lines, the shortest to the quiet
   ones. Busy is read from the afternoon peak (departures an hour, then the line's length and the towns it joins). A type seen on the
   line always wins, and a line keeps one length unless its records show several.
+- **Buses that change line** (owner, 11 Dec 2026: "\"arrive by 19, leave as 12\" is just the fun thing I'd love the sheets to consider
+  (notice 158/195 in Prague, that's just fun)", then "look across the republic where it makes sense; that's the logic I expect of you -
+  all the previous rules and this one as well"): on every sheet, town or region, look at each terminus for buses that come in as one line
+  and go out as another. Evidence: `Navaznosti.txt` `M` rows and GTFS `block_id` (the same bus runs on), arrivals of A followed by
+  departures of B at a constant wait, a stop where A only arrives and B only leaves, "přejezd" notes and the same bus recorded on
+  both lines on one day. Where they do it all afternoon, both ways round, model **one circuit over both lines if it needs no more
+  buses than the two apart** (it used to need a bus saved, or the owner asking). The stop list says where the number changes; the
+  card gives both bus counts. One-way or occasional changes are a sentence on the card; no empty runs to make one fit. A pair on two
+  sheets goes on the sheet of the line with more stops. National scan: `pipeline/audit/interline.py`.
 - **Coaches:** every long-distance or international coach with more than one stop in Czechia is on a sheet; a customs point (CLO)
   is not a stop. A coach with one Czech stop stays out.
 - **The art list:** at the end one list of every bus type and livery the sheets use that the pak lacks, for the art session.

@@ -15,7 +15,7 @@ def full(x):
 hm = lambda m: '%d:%02d' % (m // 60, m % 60)
 out = {}; bad = []
 # a stop no other line serves, on some trips of this row: the row takes the variant that stops there (no extra bus)
-PREFER = {('line-12', 'Řepčín, železárny'): 'Keplerova', ('line-12', 'Průmyslová'): 'Keplerova', ('line-15', 'Bukovany'): 'Bystrovany, Lidl sklad', ('line-13', 'Šlechtitelů'): 'Zora',
+PREFER = {('line-15', 'Bukovany'): 'Bystrovany, Lidl sklad', ('line-13', 'Šlechtitelů'): 'Zora',
           ('line-20', 'Chomoutov, škola'): 'Horka, areál Delta'}
 def row(cid, line, fr, to, every, real, merged=()):
     """real = the row's real minutes (mod every, from midnight)"""

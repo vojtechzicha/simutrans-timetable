@@ -45,15 +45,24 @@ ov['20|Chomoutov, škola']={'I':60,'R':[20,40],'first':860,'last':1000,'_why':'t
 for x in s['simutrans_lines']:
     if x['id']=='20': x['entries'][1].append({'merge':[['20','Chomoutov, škola','Tržnice']]}); x['rate']=2
     if x['id']=='18': x['rate']=1
-# 12 runs on to Průmyslová: Keplerova and Průmyslová are on no other modelled line (owner, 11 Dec 2026: "what your rules tell you is the answer")
-s['alias']['12']={'Holice':'Průmyslová'}
+# 12 and 19 hand their buses to each other all afternoon: out to Průmyslová as 19, back as 12 (owner, 11 Dec 2026: "arrive by 19, leave as 12
+# is just the fun thing I'd love the sheets to consider"). One circuit, 9 buses, as many as the two lines apart (5 + 4).
+new=[]
 for x in s['simutrans_lines']:
+    if x['id']=='19': continue
     if x['id']=='12':
-        x['entries']=[['12','Řepčín, železárny','Průmyslová'],['12','Průmyslová','Řepčín, železárny']]; x['name']='12 Řepčín, železárny – Průmyslová'
-        x['need']=[5,100]   # by the pattern: out :07 to :46, back :03 to :42, next :47 = 100 min every 20
-        x['text']='Real buses of 12 and 19 end at Holice or run two stops further, to Keplerova and Průmyslová. 12 runs to Průmyslová here, so that those stops have a bus; 19 ends at Holice.'
-del ov['12|Holice']
-ov['12|Průmyslová']={'I':20,'R':[3],'first':863,'last':983,'_why':'the real buses from Průmyslová (14:23, 14:43, 15:03, 16:03, 16:23); they pass Holice at the same minutes as those that start there'}
+        x=dict(id='12+19',records='12',pool=['19'],name='12+19 Řepčín – Holice – Tabulový vrch – Průmyslová – Řepčín',rate=3,need=[9,180],chip='one circuit',
+               entries=[['12','Řepčín, železárny','Holice',{'merge':[['12','Řepčín, železárny','Průmyslová']]}],['19','Holice','Tabulový vrch'],['19','Tabulový vrch','Průmyslová',{'merge':[['19','Tabulový vrch','Holice']]}],['12','Průmyslová','Řepčín, železárny']],
+               text='12 and 19 are one line in the game, as the real buses run them: a bus comes to Holice as 12 and leaves as 19, comes to Průmyslová as 19 and leaves as 12. Every stop of both lines is on it, at the real minutes, with 9 buses, as many as the two lines apart.')
+    new.append(x)
+s['simutrans_lines']=new
+for k in ('12|Řepčín, železárny','12|Holice'): ov.pop(k,None)
+s['alias'].pop('12',None); s['alias'].pop('19',None)
+s['turn']+=['12+19|'+z for z in ('Řepčín, železárny','Holice','Tabulový vrch','Průmyslová')]
+ov['12+19|Řepčín, železárny']={'I':20,'R':[7],'first':827,'last':987,'_why':'every 20 from 13:47 to 16:27'}
+ov['12+19|Holice']={'I':20,'R':[17],'first':877,'last':1037,'_why':'every 20 from 14:37 to 17:17'}
+ov['12+19|Tabulový vrch']={'I':20,'R':[0],'first':780,'last':1020,'_why':'every 20 from 13:00 to 17:00; half of them end at Holice'}
+ov['12+19|Průmyslová']={'I':20,'R':[3],'first':863,'last':983,'_why':'14:23, 14:43, 15:03, 16:03 and 16:23; the others start at Holice, at the same minutes there'}
 R=[('Timetable of Tue 29 Sep 2026; buses logged that day','Timetable of Tue 15 Dec 2026; buses logged on Tue 29 Sep 2026'),('The bus timetable of Tue 29 Sep 2026','The bus timetable of Tue 15 Dec 2026')]
 def walk(v):
     if isinstance(v,str):
