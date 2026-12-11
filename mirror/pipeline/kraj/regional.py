@@ -8,13 +8,15 @@ hm = lambda t: '%d:%02d' % (t // 60 % 24, t % 60)
 BUILT = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(PAK, 'VZ-*', '*.dat'))}
 TYPES = {'SOR CN 12,3': 'SOR_CN_12_3', 'SOR CN 12': 'SOR_CN_12', 'SOR CN 10,5': 'SOR_CN_10_5', 'SOR ICN 10,5': 'SOR_ICN_10_5', 'Isuzu NOVO Citi Life': 'NovoCiti_Life',
          'Iveco Crossway LE LINE 12M': 'Crossway_LE_Line_12M', 'Iveco Crossway LE LINE 10,8M': 'Crossway_LE_Line_10_8M', 'Iveco Crossway LE LINE 13M': 'Crossway_LE_Line_13M',
-         'Irisbus Crossway 12,8M Récréo': 'Crossway_Recreo_12_8M', 'Rošero-P First FCLEI': 'Rosero_First', 'SOR C 10,5': 'SOR_C_10_5'}
+         'Irisbus Crossway 12,8M Récréo': 'Crossway_Recreo_12_8M', 'Rošero-P First FCLEI': 'Rosero_First', 'SOR C 10,5': 'SOR_C_10_5', 'Iveco Daily 50C15': 'Iveco_Daily_50C15', 'Irisbus Crossway LE 12M': 'Irisbus_Crossway_LE_12M', 'MAN Lion’s Intercity LE 12': 'Lions_Intercity_LE_12'}
 PAINT = {'white': 'bilapk', 'ZDAR white-blue': 'zdarbilomodra', 'BORS yellow-blue': 'bors', 'green': 'buslinezelena', 'Arriva turquoise-cream': 'arrivatyrkysova',
          'Wrocław red-yellow': 'wroclawcervenozluta', 'brown metallic': 'hneda', 'ICOM white-blue': 'icombilomodra', 'PID red-white-blue': 'pidcervenomodrobila'}
 def pak(v):
     t = TYPES.get(v['type'], v['type'].replace(' ', '_'))
     if v['paint'] == 'PID grey-red': o = f'VZ-PID-{t}-pidsedocervena'
+    elif v['operator'] == 'Zlatovánek' and t == 'Iveco_Daily_50C15': o = 'VZ-MHDPolicka-Iveco_Daily_50C15-sedametaliza'
     elif v['paint'] == 'MHD Litomyšl red': o = f'VZ-MHDLitomysl-{t}-litomysl'
+    elif t in ('Irisbus_Crossway_LE_12M', 'Lions_Intercity_LE_12') and v['paint'] == 'white': o = f'VZ-IREDO-{t}-bila'
     elif v['operator'] == 'RETROBUS': o = f'VZ-CR-{t}-bila'
     else: o = f"VZ-IREDO-{t}-{PAINT.get(v['paint'], re.sub(r'[^a-z]+', '', v['paint'].lower()))}"
     return o, o in BUILT
@@ -29,17 +31,20 @@ def full(x):
     for a, b in FULL: x = x.replace(a, b)
     x = re.sub(r'\s*-\s*', ' – ', x); x = re.sub(r',(?=\S)', ', ', x); return re.sub(r'\s+', ' ', x)
 
+OPER = lambda o: 'ZDAR' if o.startswith('ZDAR') else 'Zlatovánek' if 'Zlatov' in o else 'RETROBUS Line' if 'RETRO' in o else 'BusLine Pardubicko'
 class Region:
     def __init__(s, folder):
         D = os.path.join(PIPE, folder, 'data', 'derived'); ld = lambda n: json.load(open(os.path.join(D, n), encoding='utf-8'))
         s.S = ld('schedule.json'); s.cov = s.S.pop('_coverage'); s.C = ld('line_class.json'); s.R = ld('roster.json')
         s.CF = json.load(open(os.path.join(PIPE, folder, 'config.json'), encoding='utf-8')); s.lab = s.CF.get('line_labels', {}); s.pk = collections.Counter(); s.units = []
+        s.off = {v: k for k, v in s.CF.get('terminus_alias', {}).items()}; s.SC = {l: x for x in json.load(open(os.path.join(PIPE, folder, 'scope.json'), encoding='utf-8'))['lines'] for l in x['lic']}
     def L(s, l): return s.lab.get(l, l)
+    def end(s, g): return s.off[g['to']] if g['to'] in s.off and not g['lines'][0].startswith('685') else g['to']
     def rows(s, x):
         P = x['every']; loop = 1 if s.CF['all_termini_are_loops'] else 0; out = ''; multi = len({l for g in x['legs'] for l in g['lines']}) > 1
         for g in x['legs']:
-            ent = f'{E(g["fr"])} <span class="arr">→ {E(g["to"])}</span>' + (f'<br><small>as {E(s.L(g["lines"][0]))}</small>' if multi else '')
-            if g['untimed']: out += f'<tr><td>{ent}</td><td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable, leaves on arrival; {g["rt"]} min</td></tr>'; continue
+            ent = f'{E(g["fr"])} <span class="arr">→ {E(s.end(g))}</span>' + (f'<br><small>as {E(s.L(g["lines"][0]))}</small>' if multi else '')
+            if g['untimed']: out += f'<tr><td>{ent}</td><td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable, leaves on arrival{(": " + E(g["note"])) if g.get("note") else ""}; {g["rt"]} min</td></tr>'; continue
             sets = sorted(g['set']); Q = P; ss = {v % P for v in sets}
             for p in range(1, P):
                 if P % p == 0 and len(ss) >= 2 and {(v + p) % P for v in ss} == ss: Q = p; sets = sorted({v % p for v in sets}); break
@@ -51,15 +56,15 @@ class Region:
     def stops(s, x):
         li = ''; L = x['legs']; multi = len({l for g in L for l in g['lines']}) > 1; n = 0
         for i, g in enumerate(L):
-            nx = L[(i + 1) % len(L)]; joins = nx['stops'][0] == g['stops'][-1] and len(L) > 1
-            seq = g['stops'][:-1] if joins else g['stops']
+            nx = L[(i + 1) % len(L)]; full_ = g['stops'][:-1] + [s.end(g)]; joins = nx['stops'][0] == full_[-1]
+            seq = g['stops'][:-1] if joins else full_
             for j, z in enumerate(seq):
                 n += 1; tag = ''
                 if j == 0 and multi and L[i - 1]['lines'][0] != g['lines'][0]: tag = f' <small>(numbered {E(s.L(g["lines"][0]))} from here)</small>'
-                if j == len(seq) - 1 and not joins and len(L) > 1: tag = ' <small>(everyone gets off)</small>'
-                li += f'<li>{"<b>" + E(z) + "</b>" if j == 0 and not g["untimed"] else E(z)}{tag}</li>'
+                if j == len(seq) - 1 and not joins: tag = ' <small>(everyone gets off)</small>'
+                z = re.sub(r' \d\.\d$', '', z); li += f'<li>{"<b>" + E(z) + "</b>" if j == 0 and not g["untimed"] else E(z)}{tag}</li>'
         s.maxstops = max(getattr(s, 'maxstops', 0), n); assert n < 256, (x['name'], n, 'stops')
-        return f'<div class="stops"><h5>Stops to build, in order ({n}) · bold = timed</h5><ol>{li}</ol>' + (f'<p>Then {E(L[0]["stops"][0])} again, stop 1.</p>' if L[-1]['stops'][-1] == L[0]['stops'][0] else '') + '</div>'
+        return f'<div class="stops"><h5>Stops to build, in order ({n}) · bold = timed</h5><ol>{li}</ol>' + (f'<p>Then {E(L[0]["stops"][0])} again, stop 1.</p>' if joins or s.end(L[-1]) != L[-1]['stops'][-1] else '') + '</div>'
     def day(s, g):
         return ' '.join((f'<b>{hm(t["d"])}</b>' if t['dev'] == 0 else hm(t['d']) if t['dev'] <= 3 else f'<span class="warn">{hm(t["d"])}</span>') for t in sorted(g.get('trips', []), key=lambda t: t['d']) if 300 <= t['d'] < 1380)
     def bus(s, v, name):
@@ -69,7 +74,7 @@ class Region:
                 f'<span class="vt">{E(v["type"])} · {E(v["paint"])}</span><span class="pak{"" if ok else " subst"}">{"" if ok else "requested: "}{E(core)}</span>'
                 f'<span class="addn"{" style=" + chr(34) + "color:var(--ok)" + chr(34) if v["src"] == "seen" else ""}>{E(v["why"])}</span></li>')
     def card(s, l, title=None):
-        x = s.S[l]; c = s.C[l]; need = sum(y['need'] for y in x['sim']); ops = sorted({v['operator'] for y in x['sim'] for v in s.R['lines'][y['name']]})
+        x = s.S[l]; c = s.C[l]; need = sum(y['need'] for y in x['sim']); ops = sorted({OPER(s.SC[k]['operator']) for k in c['lics'] if k in s.SC})
         b = f'<p class="lnote"><b>{len(x["sim"])} Simutrans line{"s" if len(x["sim"]) > 1 else ""}:</b> ' + '; '.join(f'{E(y["name"])} every {y["every"]}, {y["need"]} bus{"es" if y["need"] > 1 else ""}' for y in x['sim']) + '.</p>'
         if x.get('note'): b += f'<p class="lnote">{E(x["note"])}</p>'
         for y in x['sim']:

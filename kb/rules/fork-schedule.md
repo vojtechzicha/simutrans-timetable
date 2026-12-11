@@ -108,6 +108,11 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
   where their next stops differ. Only the joining line carries "Couple with". Coupling ignores pak constraints.
 - Reference designs: R18 + R18 Luhačovice (`local-rail/build_r18.py`), S4 Ústí + 2nd unit to Kralupy (`build_s4.py`). The unit
   line must list the same stops as the line it rides with (next-stop rule) and coupling offsets must match.
+- **A train waits for its partner whenever it stands alone at a coupling entry**, whether or not one is due: the joining line at its
+  own entry, and the other line at any entry at that station with the same next stop. So both lines get **the same interval**. Where
+  one runs more often than the other, type its whole round over the longer interval and set "Couple with" only at the one entry where
+  the partner really comes (018 Vysoké Mýto with 018 Litomyšl, both every 180). Read in the engine code on 11 Dec 2026, not yet
+  tried in the game.
 - In the game, all-stops trains run faster than reality: give long all-stops runs intermediate timing points at stations with
   passing tracks.
 

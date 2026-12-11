@@ -69,7 +69,7 @@ for l in lines:
     # new kraje only: a line with 60 % of its stops in another okres of its kraj goes there
     if l['sheet'] and l['sheet'] in S and not c and l['cls']!='long' and S[l['sheet']]['kraj'] not in('STC','MSK','PHA') and l['okmix']:
         t=sum(n for _,n in l['okmix']); o,n=l['okmix'][0]; x=OK.get(o)
-        if t and n/t>=.6 and x and S[x]['kraj']==S[l['sheet']]['kraj'] and x not in('brno-bus','plzen') : l['sheet']=x
+        if t and n/t>=.6 and x and S[x]['kraj'] not in('STC','MSK','PHA') and x not in('brno-bus','plzen') : l['sheet']=x   # another kraj too (plan-per-kraj.md; 842141)
     if l['sheet'] and l['sheet']!='PID': S[l['sheet']]['lines'].append(l)
 noh=[l for l in lines if not l['sheet'] and l.get('why')!='international']
 # ---- trains

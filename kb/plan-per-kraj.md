@@ -127,7 +127,7 @@ working folder `pipeline/cr-plan/data/dry-run-lines.tsv` (scripts in `cr-plan/sc
 | Pardubice (city) | 37 | – | 0 | 37 | 0 | designed |
 | Pardubicko | 34 | 0 | 7 | 1 | 1 | new |
 | Chrudimsko | 46 | 0 | 4 | 0 | – | new |
-| Svitavsko | 45 | 1 | 7 | 4 | 4 | new |
+| Svitavsko | 46 | 1 | 7 | 4 | 4 | new |
 | Orlickoústecko | 49 | 0 | 13 | 0 | – | new |
 
 ### Vysočina: 7 sheets

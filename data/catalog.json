@@ -5820,6 +5820,30 @@
      "note": "After the independent check: 3 + 5 in turn, 15, 20, 21, two more stops"
     }
    ]
+  },
+  {
+   "file": "Pilot Svitavsko.html",
+   "name": "Pilot: Svitavsko",
+   "status": "pilot",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Pilots to approve",
+   "kind": "kraj",
+   "summary": "A region designed from nothing: the town buses, regional buses, a coach and the trains of okres Svitavy on one page.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 svitavsko/scripts/run.py; python3 svitavsko/scripts/roster.py; RAIL_YEAR=2027 RAIL_PART=kraj/data/svitavsko_rail.json python3 local-rail/jr27_svitavsko.py; python3 kraj/build.py svitavsko; python3 kraj/check.py svitavsko",
+   "vehicleDay": "Fri 11 Dec 2026 (register)",
+   "networkDate": "Tue 15 Dec 2026 (trains: 11–15 Jan 2027)",
+   "notes": "Pilot of the per-kraj sheets (kb/plan-per-kraj.md), the first region with no older sheet. Cards are drawn by kraj/regional.py.",
+   "publishes": [
+    {
+     "at": "2026-12-11T19:35:00.000Z",
+     "version": 1,
+     "note": "first pilot, after the independent check"
+    }
+   ]
   }
  ]
 }

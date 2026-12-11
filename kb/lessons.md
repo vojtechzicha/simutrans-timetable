@@ -720,3 +720,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   round in one part and reported as a remark. A fault found in a shared tool is fixed in the tool, at once, and every sheet built from it
   rebuilt and compared: here no typed value changed, a few early and late trains joined the cards' lists, and EC 175 / 174 showed up as
   through trains Bad Schandau – Praha – Kúty.
+- **11 Dec:** "you will work on the long-distance sheet? Which part of my original prompt gives you that idea?" None: trains go on the regional
+  sheets, so there will be no long-distance sheet to work on. Check a plan against the owner's own words before stating it.
+- **11 Dec:** the independent check of Svitavsko found, before the owner saw it: a train line that would have waited for a partner that was not
+  coming (an hourly line coupled with a three-hourly one); the real last stop missing at Polička (the pipeline's `terminus_alias` hid it and the
+  coverage check could not see it); 880 and 882, whose buses swap in all four afternoon rounds; a change list that told the owner to remove a
+  correct stop; and a sentence read as a stop name. A stop merged for the pipeline's sake still goes in the stop list.

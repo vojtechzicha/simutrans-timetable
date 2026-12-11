@@ -49,6 +49,7 @@ def src(slug): return _S.setdefault(slug, Src(slug)) if slug in _S or slug in ID
 # ---------------------------------------------------------------------------- one card from each kind of sheet
 MODE = {'bus': '', 'town': ' m-town', 'coach': ' m-coach', 'tram': ' m-tram', 'trolley': ' m-trol', 'rail': ' m-rail'}
 def article(cid, mode, badge, title, sub, n, unit, body, data=''):
+    if str(n) == '1': unit = re.sub(r'^(bus|tram|train|trolleybus|vehicle)(?:es|s) ', r'\1 ', unit)
     return (f'<article class="card{MODE[mode]}" id="{E(cid)}" {data}><header><a class="badge{MODE[mode]}" href="#{E(cid)}">{E(badge)}</a>'
             f'<div class="hd"><h3>{title}</h3><p>{sub}</p></div><div class="cnt"><b>{E(n)}</b><span>{E(unit)}</span></div></header>{body}</article>')
 
@@ -96,7 +97,7 @@ def rail_sched(p, label=None):
     t = t.replace('<table>', '<table class="st2">')
     # the note on vehicles goes to the vehicle line; the rest reads as the card's text
     notes = [x for x in p['notes'] if not text_of(x).startswith('Vehicles:')]
-    return (f'<div class="sched{" built" if label == "Built part" else ""}"><h4>{(E(label) + " · ") if label else ""}{E(p["route"])} · {E(p["n"])} vehicles</h4>'
+    return (f'<div class="sched{" built" if label == "Built part" else ""}"><h4>{(E(label) + " · ") if label else ""}{E(p["route"])} · {E(p["n"])} vehicle{"" if str(p["n"]) == "1" else "s"}</h4>'
             + ''.join(f'<p class="lnote">{x}</p>' for x in notes)
             + rail_entries(p['entries'])
             + f'<details><summary>Round trip and stations</summary><p>{E(p["trip"][0])}</p><div class="tw0">{t}</div>'

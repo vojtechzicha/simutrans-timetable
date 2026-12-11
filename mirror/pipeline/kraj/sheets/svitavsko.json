@@ -1,0 +1,337 @@
+{
+ "slug": "pilot-svitavsko",
+ "page_title": "Pilot: Svitavsko",
+ "output": "Pilot Svitavsko.html",
+ "title": "Svitavsko",
+ "eyebrow": "Pardubický kraj · okres Svitavy · timetable of Tuesday 15 Dec 2026",
+ "lede": "The town buses of Polička and Litomyšl, the regional buses, a coach and the trains of okres Svitavy. Nothing here was designed before except four trains.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Polička:</b> the regional buses set everyone down at the railway station and start at the bus station beside it, so both are in the stop lists. The time is typed at the bus station.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@svitavsko",
+     "l-685001",
+     {
+      "label": "MHD Polička 1 + 2 + 3"
+     }
+    ],
+    [
+     "@svitavsko",
+     "l-685010"
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@svitavsko",
+     "l-036",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-141",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-800",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-801",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-802",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-803",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-804",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-805",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-808",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-809",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-811",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-814",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-816",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-818",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-819",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-824",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-825",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-827",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-828",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-830",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-833",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-834",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-835",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-839",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-840",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-850",
+     {
+      "label": "850 + 851"
+     }
+    ],
+    [
+     "@svitavsko",
+     "l-852",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-853",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-861",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-862",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-864",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-865",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-880",
+     {
+      "label": "880 + 882"
+     }
+    ],
+    [
+     "@svitavsko",
+     "l-881",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-883",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-884",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-901",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-910",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-921",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coach",
+   "title": "Coach",
+   "mode": "coach",
+   "cards": [
+    [
+     "@svitavsko",
+     "l-721852"
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-long-distance",
+     "r19"
+    ],
+    [
+     "trains-pid",
+     "l010s"
+    ],
+    [
+     "trains-pid",
+     "l260os"
+    ],
+    [
+     "trains-pid",
+     "l260sp"
+    ],
+    [
+     "@svitavsko_rail",
+     "l261",
+     {
+      "lead": "The game has none of this line's own track yet."
+     }
+    ],
+    [
+     "@svitavsko_rail",
+     "l261z",
+     {
+      "lead": "The game has none of this line's own track yet."
+     }
+    ],
+    [
+     "@svitavsko_rail",
+     "l017",
+     {
+      "lead": "The game has none of this line's own track yet."
+     }
+    ],
+    [
+     "@svitavsko_rail",
+     "l018",
+     {
+      "lead": "The game has none of this line's own track yet."
+     }
+    ],
+    [
+     "@svitavsko_rail",
+     "l018v",
+     {
+      "lead": "The game has none of this line's own track yet."
+     }
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "checks",
+   "nav": "Approximate",
+   "place": "top",
+   "html": "<h2 id=\"checks\">Approximate</h2><p class=\"sub\">The real buses have no regular pattern here, so some typed departures have no real bus.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>036:</b> every hour from both ends, 4 buses. Svitavy has no bus at 16:05 and none after 17:05; every two hours would take 2 buses.</li><li><b>880 + 882:</b> Svitavy has no 17:03. <b>881:</b> Nová Ves has no 17:08.</li><li><b>800, 801, 816:</b> every hour; some real buses are up to 10 minutes off.</li></ul>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Choceň, kino:</b> two late trips of 818 stop there; six lines of the neighbouring sheets serve it all afternoon.</li><li><b>On the sheets of the neighbours,</b> whose lines they are: Třebařov, Koruna and Rychnov na Moravě (860, 870), Němčice Zhoř and Člupek (930), three Litomyšl stops (933), Sloupnice lihovar (932, 940): Orlickoústecko. Rozhraní and Chrastová Lhota (728273), part of Jevíčko, Jaroměřice and Slatina (728272, 729290, 729291): Blanensko. Korouhev (842135): Žďársko. Pustá Kamenice (680832, 620770) and one stop in Borová (680831): Chrudimsko. Gruna Žipotín and a Borušov stop (933251, 933241): Zábřežsko.</li><li><b>Coach Brno – Hradec Králové (721371):</b> on the Brno bus sheet.</li><li><b>Kornice, Končiny:</b> no bus until 31 May 2027, while 901 runs on its detour.</li><li><b>261:</b> the trains to Borová u Poličky (early, late and one at 14:13), the pair to Čachnov (Svitavy 14:02, back 16:00), the school-day pair to Polička, and the stretch on to Žďárec u Skutče (one train a day each way).</li><li><b>Česká Třebová 12:04 – Svitavy – Skuteč:</b> one train a day, one way.</li><li><b>017:</b> the first and last trains Moravská Třebová – Třebovice v Čechách, a Friday train (Moravská Třebová 12:54), and the weekend trains on to Chornice and Dzbel.</li><li><b>018:</b> Česká Třebová 14:27 – Litomyšl, one train a day.</li><li><b>260:</b> the short trains Letovice – Březová nad Svitavou, Letovice – Svitavy and Česká Třebová – Svitavy, and Letovice 6:31 – Ústí nad Orlicí.</li><li><b>Long distance at Svitavy:</b> single early and late trains to and from Praha (ČD and RegioJet), and Leo Express Praha – Brno, which starts on 1 March 2027.</li><li><b>No passenger trains:</b> Jevíčko.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "svitavsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "svitavsko"
+  }
+ ]
+}

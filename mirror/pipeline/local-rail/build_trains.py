@@ -111,6 +111,9 @@ def load_save():
 SAVE_LINES, SAVE_ENT = load_save() if os.path.isdir(SAVE_DIR) else ({}, {})
 
 
+SAME_STATION = {'Svitavy-Lačnov': 'Opatovec'}  # the save's name -> the timetable's, where the spelling is too far apart to see
+
+
 def save_check(card, line_ids, keep=None):
     """the save's timed entries of these lines against the card's, stop by stop: what to type into the save.
     keep: entries the owner added in the game that the design keeps (depot sidings): {stop name start: what to type}"""
@@ -191,6 +194,9 @@ def save_check(card, line_ids, keep=None):
                 if nm not in exact_save and len(prim) > 5 and difflib.SequenceMatcher(None, norm(n), prim).ratio() >= 0.85:
                     named[n] = nm
                     break
+        for nm, n in SAME_STATION.items():
+            if n in card_stops and n not in exact_card and any(x == nm for _, _, x in save_stops):
+                named[n] = nm
         add = [n for n in card_stops if n not in exact_card and n not in named]
         rem = list(dict.fromkeys(nm for ns, _, nm in save_stops if nm not in exact_save and nm not in named.values()))
         if named:
@@ -251,6 +257,7 @@ def stop_legs(text):
     t = re.sub(r'\s*\(x\)', '', text)
     t = re.sub(r'^Stations(,? in order)?:\s*', '', t.strip())
     same_back = bool(re.search(r'then the same back', t))
+    t = re.sub(r'(then the same back)\.\s+[A-ZÁ-Ž].*$', r'\1', t)  # a sentence after the list (260 Sp: "All are normal stops") is no stop
     t = re.sub(r',? then the same back\.?|; and again\.?|; and so on\.?', '', t)
     legs = []
     for chunk in re.split(r'\s*(?:Back:|; then |, and back)\s*', t):
