@@ -14,6 +14,8 @@ working folder `pipeline/cr-plan/data/dry-run-lines.tsv` (scripts in `cr-plan/sc
 - **Regional buses on a city sheet:** only by the Prague rules (through, pooled, interleaved), decided when that sheet is designed.
 - **Trains:** on the regional sheet, one card each. A local train goes where most of its stops are, a Prague S or R line to its outer end,
   a long-distance train to its end away from Praha, or to the region it mainly serves on the way (R8 Přerovsko, R9 Havlíčkobrodsko, R19 Svitavsko).
+- **Through vehicles:** trains that split or join, buses that change number and buses that switch lines are always modelled, up to 255
+  schedule entries a line.
 - **Coaches:** the sheet of the end away from Praha. One that crosses the border is in when it has more than one stop in Czechia (owner, 11 Dec), customs points not counted.
 
 ## The page

@@ -58,6 +58,14 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   2510,2021). No track changes needed; at most 3 trains there at once. The choose signal at 2512,2032 (from Masarykovo) can
   offer tracks 3 / 4, which have no way west: if a through R ever lands there, make it a plain signal.
 
+## Through coaches, splitting and joining (owner, 11 Dec 2026)
+"I am interested in přímé vozy across trains (splitting/uncoupling) and must be models." Every train that splits or joins on its way, or
+hands coaches to another train, is modelled with the fork's coupling ([fork-schedule.md](fork-schedule.md) "Coupling"; worked designs:
+R18 + R18 Luhačovice, S4 Ústí + 2nd unit), not as two trains that only meet. Ask it of every train line before designing: which
+units or coaches go to another end than the rest? Where to look: the planned composition on vagonweb (read in the owner's Chrome), the
+carrier's timetable notes, and trains in JR data that share a path and the same minutes and then part. A card says which part couples,
+where, how long it waits, and which unit goes where. The limit is fewer than 256 schedule entries per line.
+
 ## Engineering works (14 Oct 2026)
 CIS JŘ annual data has **no výluky**. Before presenting a rail sheet check `pid.cz/zmeny/?type=vlaky` and the carrier's notices;
 ČD works PDFs: `https://www.cd.cz/jizdni-rad/tratove-jizdni-rady/files/cz-k<KJŘ>-2026vyluka<NN>.pdf` (read with pymupdf word

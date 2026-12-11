@@ -15,6 +15,8 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
 | **Also at (min)** | Up to **7** extra offsets → at most **8 departures per cycle**. Cannot change the route. |
 | **Leave up to (min late)** | Default automatic (half the gap). Rail sheets use 30 at headways over 60. |
 
+- **Fewer than 256 entries in one line's schedule** (owner, 11 Dec 2026), both directions and waypoints counted. Check it on every long
+  circuit and through line.
 - Only works with the calendar on (`minutes_per_month`; the owner plays at 480).
 - Whole calendar minutes only. Never show ½ minutes; round down like the printed timetable.
 - Use an interval that divides 1440, or the pattern restarts at midnight. Prefer intervals dividing 60.

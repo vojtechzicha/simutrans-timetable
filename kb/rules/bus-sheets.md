@@ -205,7 +205,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   terminating line waits in a layover bay, not on a stand ("the terminating lines have layover bay, so count with that"), and
   sets down on a stand that is free at that minute.
 
-- **Through buses** (owner, 4 Dec 2026: "model all based on all modeling rules you know of"): PID's GTFS `block_id` links the
+- **Through buses** (the 11 Dec 2026 rule "Through vehicles are modelled, always" below now comes first: one-way and two-sheet pairs are
+  modelled too). As ruled before (owner, 4 Dec 2026: "model all based on all modeling rules you know of"): PID's GTFS `block_id` links the
   trips one bus runs; a trip of line A followed at the same stop by line B is a through bus
   (`transfer_plan_2026-12-03/through_pairs.json`). A through Simutrans line only where the buses run through both ways (3+
   afternoon trips each way) and every bus of that Simutrans line does: 340 ⇄ 359, 631 ⇄ 649, MHD Benešov 2 ⇄ 4 (343 ⇄ 344 and
@@ -237,15 +238,22 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   really has (its garage there), and hand them out by line: the longest to the busiest lines, the shortest to the quiet
   ones. Busy is read from the afternoon peak (departures an hour, then the line's length and the towns it joins). A type seen on the
   line always wins, and a line keeps one length unless its records show several.
-- **Buses that change line** (owner, 11 Dec 2026: "\"arrive by 19, leave as 12\" is just the fun thing I'd love the sheets to consider
-  (notice 158/195 in Prague, that's just fun)", then "look across the republic where it makes sense; that's the logic I expect of you -
-  all the previous rules and this one as well"): on every sheet, town or region, look at each terminus for buses that come in as one line
-  and go out as another. Evidence: `Navaznosti.txt` `M` rows and GTFS `block_id` (the same bus runs on), arrivals of A followed by
-  departures of B at a constant wait, a stop where A only arrives and B only leaves, "přejezd" notes and the same bus recorded on
-  both lines on one day. Where they do it all afternoon, both ways round, model **one circuit over both lines if it needs no more
-  buses than the two apart** (it used to need a bus saved, or the owner asking). The stop list says where the number changes; the
-  card gives both bus counts. One-way or occasional changes are a sentence on the card; no empty runs to make one fit. A pair on two
-  sheets goes on the sheet of the line with more stops. National scan: `pipeline/audit/interline.py`.
+- **Through vehicles are modelled, always** (owner, 11 Dec 2026: "I am interested in přímé vozy across trains (splitting/uncoupling)
+  and must be models, přímé vozy across buses (when one line changes the number) and these switching. Only limit - the number of stops
+  must be less than 256"; before it: "\"arrive by 19, leave as 12\" is just the fun thing", "look across the republic where it makes
+  sense"). Three kinds:
+  - *trains* that split or join on the way, with through coaches: [rail-sheets.md](rail-sheets.md);
+  - *through buses*: the bus runs on and only the line number changes (PID 340 / 359, Prague 186 / 396);
+  - *switching*: buses come in as one line and leave as another (Olomouc 12 + 19, Prague 158 + 195).
+  On every sheet, town or region, look for them at each terminus. Evidence: `Navaznosti.txt` `M` rows and GTFS `block_id` (the same bus
+  runs on), arrivals of A followed by departures of B at a constant wait, a stop where A only arrives and B only leaves, "přejezd"
+  notes, the same bus recorded on both lines on one day. National scan: `pipeline/audit/interline.py` (candidates; some are chance).
+  Where the buses really do it, regularly in the afternoon, the lines become **one Simutrans line**. The bus count is not a limit any
+  more, nor are two sheets (it goes on the sheet of the part with more stops); **the limit is fewer than 256 schedule entries in the
+  Simutrans line**, waypoints included. A line over it is split at a stop where everyone changes anyway. The stop list says where the
+  number changes, and the card gives both bus counts. Where only one direction does it, close the round the way the real bus gets
+  back, if need be empty (fork-schedule.md, directions need not join up). A pair with no evidence stays apart: never invent one.
+  Built lines: the change goes on the change list, never in silence.
 - **Coaches:** every long-distance or international coach with more than one stop in Czechia is on a sheet; a customs point (CLO)
   is not a stop. A coach with one Czech stop stays out.
 - **The art list:** at the end one list of every bus type and livery the sheets use that the pak lacks, for the art session.

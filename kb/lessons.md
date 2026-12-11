@@ -708,3 +708,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   the republic where it makes sense; that's the logic I expect of you - all the previous rules and this one as well" → Olomouc 12 + 19 are
   one circuit (9 buses, as many as apart); a standard step on every sheet (`rules/bus-sheets.md`). I had seen the buses change line and
   filed it as the reason *not* to model something; a real oddity of the network is what the owner wants to see in the game.
+- **11 Dec:** "mark that I am interested in přímé vozy across trains (splitting/uncoupling) and must be models, přímé vozy across buses
+  (when one line changes the number) and these switching. Only limit - the number of stops must be less than 256" → `rules/bus-sheets.md`
+  "Through vehicles are modelled, always", `rules/rail-sheets.md`. It overrides the older limits (a saved bus, both ways, one sheet); the
+  one-way pairs left as notes on 4 Dec (Příbram 393 → 472 / 521, 354 ⇄ 662 …) are to be taken up when their sheets are next done.
