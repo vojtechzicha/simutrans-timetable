@@ -25,6 +25,7 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
 - **Offsets odd hours first:** offset = (real − 60) mod interval. Leave up to 30.
 - **Timed stops:** termini, every stay ≥ 5 min, every wait/crossing/overtake point, per direction; each timed departure after the
   arrival. The stop before Brno hl. n. gets a timed entry, but Brno's own stay is **never** moved onto it.
+  Hostivice is timed both ways on every PID train through it, for the transfers, however short the stay (owner, 11 Dec 2026).
 - **Vehicles:** full clock round trip, rounded up to a multiple of the interval; vehicles = round trip ÷ interval.
 - Whole minutes only.
 - **Page:** plain, chat-like tables ("I don't love MD-CR - keep it simple as you did here in chat"). Don't restyle city sheets.

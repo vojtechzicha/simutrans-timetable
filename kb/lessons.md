@@ -683,3 +683,5 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   both called R9, and a change list that told the owner to remove "Praha hlavní nádraží" and Brno odstavné nádraží because the 2026
   sheet spelled stops differently and listed depots. Read the change list as the person typing it in, and when a line changes
   carrier, say that its trains change.
+- **11 Dec:** "The PID trains passing through Hostivice due to transfers should be timed" → S5 + S45 and R45 only had Kladno
+  timed on the way, because their 1 – 2 min at Hostivice are under the 5-min rule. Both get Hostivice entries at the real minutes.

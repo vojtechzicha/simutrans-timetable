@@ -27,6 +27,7 @@ base.FULL.update({'Kralupy n.V.': 'Kralupy nad Vltavou', 'Praha Masaryk. n.': 'P
 
 INV = {'1005', '1045', '1145', '1050', '1054', '1040', '4040', '1144', '1044', '1057', None, '4012', '4013', '4014', '4021', '4022'}
 IMP = 'important station'
+TR = 'transfers'  # owner, 11 Dec 2026: the trains through Hostivice are timed there for the transfers
 REV = 'reverses, the driver changes cabs'
 BL = 'Blatno u Jesenice'
 PM, KO, KD, KR, HO = 'Praha Masarykovo nádraží', 'Kladno-Ostrovec', 'Kladno-Dubí', 'Kralupy nad Vltavou', 'Hostivice'
@@ -42,12 +43,12 @@ LINES = [
     {
         'id': 's5', 'name': 'S5 + S45', 'area': A_S5, 'svc': ['1005', '1045'], 'every': 60,
         'legs': [{'cut': ('9822', PB, KR)}, {'cut': ('9829', KR, PB)}], 'cut_at': [PB],
-        'wait_points': {('out', 'Kladno'): IMP, ('in', 'Kladno'): IMP},
+        'wait_points': {('out', HO): TR, ('in', HO): TR, ('out', 'Kladno'): IMP, ('in', 'Kladno'): IMP},
         'notes': [
             'S5 Praha – Kladno – Kladno-Ostrovec and S45 on to Kralupy nad Vltavou run as one train on workdays, every hour.',
-            'Every hour from Praha-Bubny at :34 (Kladno :23 – :25, Kralupy :04) and from Kralupy at :49 (Kladno :28 – :31, Praha-Bubny :16).',
+            'Every hour from Praha-Bubny at :34 (Hostivice :01 – :02, Kladno :23 – :25, Kralupy :04) and from Kralupy at :49 (Kladno :28 – :31, Hostivice :49 – :51, Praha-Bubny :16).',
             'Masarykovo nádraží is closed to daytime S5 trains from 13 December 2026 to 31 August 2027, so the line starts and ends at Praha-Bubny.',
-            'Turns: 18 min at Praha-Bubny, 45 min at Kralupy (real minutes). Kladno is timed both ways.',
+            'Turns: 18 min at Praha-Bubny, 45 min at Kralupy (real minutes). Hostivice (transfers) and Kladno are timed both ways.',
             'Vehicles: 814 RegioNova, usually two units.',
         ],
     },
@@ -64,9 +65,9 @@ LINES = [
     {
         'id': 'r45', 'name': 'R45', 'area': A_S5, 'svc': '1145', 'every': 120, 'inv_svcs': {'1145'},
         'rep_out': '1570', 'rep_in': '1577', 'turns': [10, 7],  # Masarykovo: in L:53, out S:00 (the real 7 min)
-        'wait_points': {('out', 'Kladno'): IMP, ('in', 'Kladno'): IMP},
+        'wait_points': {('out', HO): TR, ('in', HO): TR, ('out', 'Kladno'): IMP, ('in', 'Kladno'): IMP},
         'notes': [
-            'Every 2 h from Praha Masarykovo nádraží at S:00 (Kladno S:41 – S:43, Kladno-Ostrovec S:49) and from Kladno-Ostrovec at L:06 (Kladno L:12 – L:14, Masarykovo L:53).',
+            'Every 2 h from Praha Masarykovo nádraží at S:00 (Hostivice S:26 – S:28, Kladno S:41 – S:43, Kladno-Ostrovec S:49) and from Kladno-Ostrovec at L:06 (Kladno L:12 – L:14, Hostivice L:27 – L:28, Masarykovo L:53).',
             'Turns: 17 min at Kladno-Ostrovec and the real 7 min at Masarykovo, so one vehicle is enough.',
             'Vehicles: 814.2 RegioNova Trio, sometimes two units.',
         ],
