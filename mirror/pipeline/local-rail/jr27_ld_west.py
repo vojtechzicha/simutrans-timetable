@@ -124,10 +124,11 @@ LINES = [
     {
         'id': 'r24', 'name': 'R24', 'area': A_KL, 'svc': '24', 'every': 120, 'inv_svcs': {'24'},
         'rep_out': '1226', 'rep_in': '1229', 'turns': [10, 7],
-        'wait_points': {('out', 'Kladno'): IMP, ('in', 'Kladno'): IMP},
+        # Hostivice: owner, 11 Dec 2026, timed for the transfers
+        'wait_points': {('out', 'Hostivice'): 'transfers', ('in', 'Hostivice'): 'transfers', ('out', 'Kladno'): IMP, ('in', 'Kladno'): IMP},
         'notes': [
             'Arriva R24 Praha Masarykovo nádraží – Kladno – Rakovník. From 13 December it starts and ends at Masarykovo nádraží again, and no longer stops at Praha-Výstaviště.',
-            'Every 2 h from Praha Masarykovo nádraží at L:00 and from Rakovník at L:22. Kladno is timed both ways.',
+            'Every 2 h from Praha Masarykovo nádraží at L:00 and from Rakovník at L:22. Hostivice (transfers) and Kladno are timed both ways.',
             'Turns: 54 min at Rakovník and 7 min at Masarykovo nádraží (in :53, out :00), the real minutes.',
             'Vehicles: Arriva 845, often two units.',
         ],

@@ -685,3 +685,5 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   carrier, say that its trains change.
 - **11 Dec:** "The PID trains passing through Hostivice due to transfers should be timed" → S5 + S45 and R45 only had Kladno
   timed on the way, because their 1 – 2 min at Hostivice are under the 5-min rule. Both get Hostivice entries at the real minutes.
+  "where is R24?" → R24 was left for a later question because its card is on the long-distance sheet. A station rule covers every
+  PID train that stops there, whichever sheet its card is on.
