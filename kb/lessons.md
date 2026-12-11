@@ -716,3 +716,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   feed's trip ids, and found what the author had missed: 15 and 20 typed to the wrong trips (trips that pass a terminus, or end short of it,
   were left out or counted as full ones), and trams 3 and 5, whose card said "one alternating circulation cannot work" while four of the
   six real trams do exactly that. A "cannot" on a sheet is a claim to check like any minute. Every sheet gets such a check before it is shown.
+- **11 Dec:** "will you solve the bug?" (the rail loader that dropped trains published as separate Mon–Thu and Fri records). It had been worked
+  round in one part and reported as a remark. A fault found in a shared tool is fixed in the tool, at once, and every sheet built from it
+  rebuilt and compared: here no typed value changed, a few early and late trains joined the cards' lists, and EC 175 / 174 showed up as
+  through trains Bad Schandau – Praha – Kúty.

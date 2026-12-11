@@ -232,7 +232,7 @@ article.card[data-st="changed"] .chgbox{display:block}
   function paint(reg){
     var counts={built:0,changed:0,none:0,unrec:0};
     document.querySelectorAll('article.card[data-src]').forEach(function(c){
-      var k=c.dataset.src.split('#'),e=reg[k[0]],m=e&&e.lines&&e.lines[k[1]],st=!e?'unrec':!m?'none':(m.hash===c.dataset.hash?'built':'changed');
+      var k=c.dataset.src.split('#'),e=reg[k[0]],m=e&&e.lines&&e.lines[k[1]],st=!e?(c.dataset.new?'none':'unrec'):!m?'none':(m.hash===c.dataset.hash?'built':'changed');
       c.dataset.st=st;counts[st]++;
       var g=c.querySelector('.gs');if(!g){g=document.createElement('span');c.querySelector('.hd').appendChild(g)}
       g.className='gs '+st;var pt=c.dataset.part&&m;g.textContent=(pt?'partly built'+(st==='changed'?', changed':''):NAME[st])+(m&&st!=='none'?' · '+m.at:'');

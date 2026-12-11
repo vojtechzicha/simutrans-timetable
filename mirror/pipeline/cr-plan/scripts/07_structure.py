@@ -95,12 +95,25 @@ def runs(t,day):
     return 0<=i<len(t['bitmap']) and t['bitmap'][i]=='1'
 D=[dt.date(2027,1,11)+dt.timedelta(i) for i in range(5)]
 ST={'0001','0028','0029','0030'}
+# one workday train can be several records, Mon-Thu and Fri (see local-rail/build_012_014_235.py merge_variants): the record of
+# four or more of the five days stands for it
+WORKDAY=set(); _v=collections.defaultdict(list)
+for t in T:
+    n=next((l['num'] for l in t['locs'] if ST&set(l['act'])),None); d={x for x in D if runs(t,x)}
+    if len(d)==5: WORKDAY.add(id(t)); _v[n].append((d,t))
+    elif d and n: _v[n].append((d,t))
+for n,vs in _v.items():
+    if any(len(d)==5 for d,_ in vs) or set().union(*(d for d,_ in vs))!=set(D): continue
+    _b=collections.defaultdict(list)
+    for d,t in vs: _b[tuple((l['name'],l.get('arr'),l.get('dep')) for l in t['locs'] if ST&set(l['act']))].append((d,t))
+    g=max(_b.values(),key=lambda g:len(set().union(*(d for d,_ in g))))
+    if len(set().union(*(d for d,_ in g)))>=4: WORKDAY.add(id(max(g,key=lambda x:len(x[0]))[1]))
 NAT={'1':'karvinsko','2':'valassko','3':'brnensko','4':'breclavsko-hodoninsko','5':'decinsko-ustecko','6':'chebsko','7':'ceskobudejovicko','8':'prerovsko','9':'havlickobrodsko','10':'trutnovsko','11':'jihlavsko','12':'zabrezsko','13':'olomoucko','14':'liberecko','15':'karlovarsko','16':'klatovsko','17':'ceskobudejovicko','18':'slovacko','19':'svitavsko','20':'decinsko-ustecko','21':'jablonecko','22':'ceskolipsko','23':'litomericko','24':'berounsko-rakovnicko','25':'plzensko-sever','26':'pisecko','27':'bruntalsko','31':'strakonicko','32':'orlickoustecko','33':'chebsko','36':'domazlicko','94':'ceskolipsko','3201':'plzen-jih','5231':'nachodsko','8017':'bruntalsko','1001':'kolinsko','1003':'melnicko','1004':'melnicko','1006':'berounsko-rakovnicko','1007':'berounsko-rakovnicko','1008':'benesovsko','1009':'benesovsko','1061':'praha-vychod','1049':'praha-zapad','1065':'praha-zapad','1144':'kladensko','1145':'kladensko','1088':'pribramsko','8006':'frydecko-tesinsko','8001':'frydecko-tesinsko','1098':'benesovsko','1034':'praha-koleje','8007':'frydecko-tesinsko','8002':'frydecko-tesinsko'}
 KR2={'St':'STC','Ji':None}
 num_=re.compile(r'^\d+$')
 g=collections.defaultdict(list); unk=collections.Counter()
 for t in T:
-    if not all(runs(t,d) for d in D): continue
+    if id(t) not in WORKDAY: continue
     L=[l for l in t['locs'] if ST&set(l['act'])]
     if len(L)<2: continue
     sv=collections.Counter(l['svc'] for l in t['locs']).most_common(1)[0][0]

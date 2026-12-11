@@ -1,0 +1,92 @@
+"""The bus cards of a region that has no sheet yet:  cards(<pipeline folder>) -> {card id: (group, html)}, plus the pak table.
+Reads <folder>/data/derived/{schedule,line_class,roster,trips}.json and config.json (05_schedule of odis-regional-hko with --base)."""
+import collections, glob, html, json, os, re
+HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE)
+PAK = os.path.expanduser('~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128/build')
+E = lambda s: html.escape(str(s), quote=True)
+hm = lambda t: '%d:%02d' % (t // 60 % 24, t % 60)
+BUILT = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(PAK, 'VZ-*', '*.dat'))}
+TYPES = {'SOR CN 12,3': 'SOR_CN_12_3', 'SOR CN 12': 'SOR_CN_12', 'SOR CN 10,5': 'SOR_CN_10_5', 'SOR ICN 10,5': 'SOR_ICN_10_5', 'Isuzu NOVO Citi Life': 'NovoCiti_Life',
+         'Iveco Crossway LE LINE 12M': 'Crossway_LE_Line_12M', 'Iveco Crossway LE LINE 10,8M': 'Crossway_LE_Line_10_8M', 'Iveco Crossway LE LINE 13M': 'Crossway_LE_Line_13M',
+         'Irisbus Crossway 12,8M Récréo': 'Crossway_Recreo_12_8M', 'Rošero-P First FCLEI': 'Rosero_First', 'SOR C 10,5': 'SOR_C_10_5'}
+PAINT = {'white': 'bilapk', 'ZDAR white-blue': 'zdarbilomodra', 'BORS yellow-blue': 'bors', 'green': 'buslinezelena', 'Arriva turquoise-cream': 'arrivatyrkysova',
+         'Wrocław red-yellow': 'wroclawcervenozluta', 'brown metallic': 'hneda', 'ICOM white-blue': 'icombilomodra', 'PID red-white-blue': 'pidcervenomodrobila'}
+def pak(v):
+    t = TYPES.get(v['type'], v['type'].replace(' ', '_'))
+    if v['paint'] == 'PID grey-red': o = f'VZ-PID-{t}-pidsedocervena'
+    elif v['paint'] == 'MHD Litomyšl red': o = f'VZ-MHDLitomysl-{t}-litomysl'
+    elif v['operator'] == 'RETROBUS': o = f'VZ-CR-{t}-bila'
+    else: o = f"VZ-IREDO-{t}-{PAINT.get(v['paint'], re.sub(r'[^a-z]+', '', v['paint'].lower()))}"
+    return o, o in BUILT
+def clock(P, r):
+    if 60 % P == 0: return ' '.join(':%02d' % x for x in range(r % 60, 60, P))
+    ts = sorted(t % 1440 for t in range(r, r + 1440, P))
+    if P >= 240: return ' · '.join(hm(t) for t in ts)
+    return ' · '.join(hm(t) for t in ts if 720 <= t < 1200) + ' …'
+
+FULL = [('n.Svit.', 'nad Svitavou'), ('n.Orl.', 'nad Orlicí'), ('n.Loučnou', 'nad Loučnou'), ('Sk.', 'Skutče'), ('Mor.', 'Moravská '), ('aut.st.', 'autobusová stanice'), ('Smetanovo nám.', 'Smetanovo náměstí')]
+def full(x):
+    for a, b in FULL: x = x.replace(a, b)
+    x = re.sub(r'\s*-\s*', ' – ', x); x = re.sub(r',(?=\S)', ', ', x); return re.sub(r'\s+', ' ', x)
+
+class Region:
+    def __init__(s, folder):
+        D = os.path.join(PIPE, folder, 'data', 'derived'); ld = lambda n: json.load(open(os.path.join(D, n), encoding='utf-8'))
+        s.S = ld('schedule.json'); s.cov = s.S.pop('_coverage'); s.C = ld('line_class.json'); s.R = ld('roster.json')
+        s.CF = json.load(open(os.path.join(PIPE, folder, 'config.json'), encoding='utf-8')); s.lab = s.CF.get('line_labels', {}); s.pk = collections.Counter(); s.units = []
+    def L(s, l): return s.lab.get(l, l)
+    def rows(s, x):
+        P = x['every']; loop = 1 if s.CF['all_termini_are_loops'] else 0; out = ''; multi = len({l for g in x['legs'] for l in g['lines']}) > 1
+        for g in x['legs']:
+            ent = f'{E(g["fr"])} <span class="arr">→ {E(g["to"])}</span>' + (f'<br><small>as {E(s.L(g["lines"][0]))}</small>' if multi else '')
+            if g['untimed']: out += f'<tr><td>{ent}</td><td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable, leaves on arrival; {g["rt"]} min</td></tr>'; continue
+            sets = sorted(g['set']); Q = P; ss = {v % P for v in sets}
+            for p in range(1, P):
+                if P % p == 0 and len(ss) >= 2 and {(v + p) % P for v in ss} == ss: Q = p; sets = sorted({v % p for v in sets}); break
+            cell = lambda v: f'<span class="sv">{v}</span><small class="real">{clock(Q, (v + 60 + loop) % Q)}</small>'
+            st = g['stat']; emp = g['window']['empty']
+            fit = f'{st["exact"]} of {st["n"]} real departures on the minute, {st["w3"]} within 3 min; {g["rt"]} min' + (f'<small>no real bus at {", ".join(hm(t) for t in emp)}</small>' if emp else '')
+            out += f'<tr><td>{ent}</td><td class="n sv">{Q}</td><td class="n">{cell(sets[0])}</td><td>{" ".join(cell(v) for v in sets[1:]) or "–"}</td><td class="fit">{fit}</td></tr>'
+        return out
+    def stops(s, x):
+        li = ''; L = x['legs']; multi = len({l for g in L for l in g['lines']}) > 1; n = 0
+        for i, g in enumerate(L):
+            nx = L[(i + 1) % len(L)]; joins = nx['stops'][0] == g['stops'][-1] and len(L) > 1
+            seq = g['stops'][:-1] if joins else g['stops']
+            for j, z in enumerate(seq):
+                n += 1; tag = ''
+                if j == 0 and multi and L[i - 1]['lines'][0] != g['lines'][0]: tag = f' <small>(numbered {E(s.L(g["lines"][0]))} from here)</small>'
+                if j == len(seq) - 1 and not joins and len(L) > 1: tag = ' <small>(everyone gets off)</small>'
+                li += f'<li>{"<b>" + E(z) + "</b>" if j == 0 and not g["untimed"] else E(z)}{tag}</li>'
+        s.maxstops = max(getattr(s, 'maxstops', 0), n); assert n < 256, (x['name'], n, 'stops')
+        return f'<div class="stops"><h5>Stops to build, in order ({n}) · bold = timed</h5><ol>{li}</ol>' + (f'<p>Then {E(L[0]["stops"][0])} again, stop 1.</p>' if L[-1]['stops'][-1] == L[0]['stops'][0] else '') + '</div>'
+    def day(s, g):
+        return ' '.join((f'<b>{hm(t["d"])}</b>' if t['dev'] == 0 else hm(t['d']) if t['dev'] <= 3 else f'<span class="warn">{hm(t["d"])}</span>') for t in sorted(g.get('trips', []), key=lambda t: t['d']) if 300 <= t['d'] < 1380)
+    def bus(s, v, name):
+        o, ok = pak(v); s.pk[(v['type'], v['paint'], o, ok)] += 1; s.units.append((v['operator'], v['garage'], v, name))
+        core = '-'.join(o.split('-')[2:])
+        return (f'<li class="v {"seen" if v["src"] == "seen" else "added"}"><span class="num veh" data-v="{E(v["num"])}"><b>{E(v["num"])}</b> · {E(v["operator"])}{" · " + E(v["garage"]) if v["garage"] else ""}</span>'
+                f'<span class="vt">{E(v["type"])} · {E(v["paint"])}</span><span class="pak{"" if ok else " subst"}">{"" if ok else "requested: "}{E(core)}</span>'
+                f'<span class="addn"{" style=" + chr(34) + "color:var(--ok)" + chr(34) if v["src"] == "seen" else ""}>{E(v["why"])}</span></li>')
+    def card(s, l, title=None):
+        x = s.S[l]; c = s.C[l]; need = sum(y['need'] for y in x['sim']); ops = sorted({v['operator'] for y in x['sim'] for v in s.R['lines'][y['name']]})
+        b = f'<p class="lnote"><b>{len(x["sim"])} Simutrans line{"s" if len(x["sim"]) > 1 else ""}:</b> ' + '; '.join(f'{E(y["name"])} every {y["every"]}, {y["need"]} bus{"es" if y["need"] > 1 else ""}' for y in x['sim']) + '.</p>'
+        if x.get('note'): b += f'<p class="lnote">{E(x["note"])}</p>'
+        for y in x['sim']:
+            waits = '; '.join(f'{E(k.split(", ")[0] + (", " + k.split(", ")[1] if ", " in k else ""))} {", ".join(map(str, v))} min' for k, v in y['waits'].items())
+            b += (f'<div class="sched"><h4>Simutrans line {E(y["name"])} · every {y["every"]} min · {y["need"]} bus{"es" if y["need"] > 1 else ""}</h4>' + (f'<p class="lnote">{E(y["why"])}</p>' if y.get('why') else '')
+                  + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{s.rows(y)}</tbody></table></div>'
+                  + f'<p class="need">Waits at the ends: {waits}.</p>' + s.stops(y)
+                  + '<details><summary>Real departures, whole day</summary>' + ''.join(f'<p><b>{E(g["fr"])} →</b> {s.day(g)}</p>' for g in y['legs'] if not g['untimed']) + '<p class="win">Bold = on the minute, orange = more than 3 min off.</p></details></div>')
+            b += f'<p class="brsub">Buses on {E(y["name"])}</p><ul class="vs">{"".join(s.bus(v, y["name"]) for v in s.R["lines"][y["name"]])}</ul>'
+        return title or s.L(l), E(full(re.sub(r'^MHD [^:]*: ?', '', c['name']))), f'{E(", ".join(ops))} · licence {", ".join(sorted(set(c["lics"]) | {k for y in x["sim"] for g in y["legs"] for q in g["lines"] for k in s.C[q]["lics"]}))} · {c["trips"]} trips on the day, {c["first"]}–{c["last"]}', need, b
+    def pak_html(s):
+        r = ''.join(f'<tr><td>{E(t)}<br><span class="pak">{E(p)}</span></td><td class="mono">{E(o) if ok else "to draw: " + E(o)}</td><td class="n">{n}</td></tr>' for (t, p, o, ok), n in sorted(s.pk.items(), key=lambda x: (x[0][3], -x[1])))
+        return f'<h2 id="pak">Pak128 objects</h2><p class="sub">"To draw" objects do not exist yet; they go on the list for the art session.</p><div class="types"><table class="tlist"><thead><tr><th>Type and paint</th><th>Object</th><th class="n">Buses</th></tr></thead><tbody>{r}</tbody></table></div>'
+    def ops_html(s):
+        g = collections.defaultdict(list)
+        for op, ga, v, n in s.units: g[(op, ga)].append((v, n))
+        h = ''
+        for (op, ga), us in sorted(g.items(), key=lambda x: -len(x[1])):
+            h += f'<div class="depot"><header><h3>{E(op)}<small>{E("garage " + ga) if ga else "garage not in the register"}</small></h3><b class="core">{len(us)}</b></header><ul class="vs">' + ''.join(f'<li class="v {"seen" if v["src"] == "seen" else "added"}"><span class="num veh" data-v="{E(v["num"])}"><b>{E(v["num"])}</b> · line {E(n)}</span><span class="vt">{E(v["type"])}</span></li>' for v, n in sorted(us, key=lambda u: u[0]['num'])) + '</ul></div>'
+        return f'<h2 id="depots">Operators</h2><div class="depots">{h}</div>'

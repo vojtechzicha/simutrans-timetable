@@ -6,6 +6,8 @@ Every card carries data-src="<sheet>#<card>" and data-hash (tools/lines.mjs hash
 register (/api/built, or the copy baked in here) and shows Built / Changed / Not built on the card and on its line badge.
 """
 import hashlib, html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import regional
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE); ROOT = os.path.dirname(PIPE)
 REPO = os.path.expanduser('~/Developer/github-vojtechzicha/simutrans-timetable')
 E = lambda s: html.escape(str(s), quote=True)
@@ -100,11 +102,11 @@ def rail_sched(p, label=None):
             + f'<details><summary>Round trip and stations</summary><p>{E(p["trip"][0])}</p><div class="tw0">{t}</div>'
             + f'<p class="win">{p["stations"]}</p>' + ''.join(f'<p class="win">{x}</p>' for x in p['real']) + '</details></div>')
 
-def rail_card(slug, cid, data, full=None):
-    p = rail_parts(src(slug).section(cid))
+def rail_card(slug, cid, data, full=None, sec=None, lead=''):
+    p = rail_parts(sec or src(slug).section(cid))
     veh = next((text_of(x)[len('Vehicles:'):].strip() for x in p['notes'] if text_of(x).startswith('Vehicles:')), '')
     f = full and rail_parts(full)
-    body = ''
+    body = f'<p class="lnote">{lead}</p>' if lead else ''
     if f:
         body += ('<p class="lnote"><b>Partly built.</b> The game has the track only for the built part; its values are the ones to type now. '
                  'The full line is the real train, for when the rest of the track is there.</p>'
@@ -267,7 +269,7 @@ JS = r"""<script>
   function paint(reg){
     var counts={built:0,changed:0,none:0,unrec:0};
     document.querySelectorAll('article.card[data-src]').forEach(function(c){
-      var k=c.dataset.src.split('#'),e=reg[k[0]],m=e&&e.lines&&e.lines[k[1]],st=!e?'unrec':!m?'none':(m.hash===c.dataset.hash?'built':'changed');
+      var k=c.dataset.src.split('#'),e=reg[k[0]],m=e&&e.lines&&e.lines[k[1]],st=!e?(c.dataset.new?'none':'unrec'):!m?'none':(m.hash===c.dataset.hash?'built':'changed');
       c.dataset.st=st;counts[st]++;
       var g=c.querySelector('.gs');if(!g){g=document.createElement('span');c.querySelector('.hd').appendChild(g)}
       g.className='gs '+st;var pt=c.dataset.part&&m;g.textContent=(pt?'partly built'+(st==='changed'?', changed':''):NAME[st])+(m&&st!=='none'?' · '+m.at:'');
@@ -297,6 +299,17 @@ def build(name):
         cards = ''; badges = ''
         for c in g['cards']:
             slug, cid = c[0], c[1]; opt = c[2] if len(c) > 2 else {}
+            if slug.startswith('@'):        # a line that has no sheet yet: drawn here, its home is this sheet
+                data = f'data-src="{E(sp["slug"])}#{E(("t-" if g["mode"] == "rail" else "") + cid)}" data-hash="HASH" data-new="1"'
+                if g['mode'] == 'rail':
+                    d = json.load(open(os.path.join(HERE, 'data', slug[1:] + '.json'), encoding='utf-8'))['areas_html']
+                    m = re.search(rf'<h3 id="{cid}">', d); e = re.search(r'<h[23]\b', d[m.end():]); h = rail_card(slug, cid, data, sec=d[m.start():m.end() + (e.start() if e else len(d))], lead=opt.get('lead', ''))
+                else:
+                    reg_ = _REG.setdefault(slug[1:], regional.Region(slug[1:])); lab_, title_, sub_, n_, body_ = reg_.card(cid[2:], opt.get('label'))
+                    h = article(cid, g['mode'], lab_, title_, sub_, n_, 'buses needed', body_, data)
+                h = h.replace('data-hash="HASH"', f'data-hash="{thash(h)}"', 1)
+                cid_out = re.search(r'\bid="([^"]+)"', h).group(1); assert cid_out not in seen, cid_out
+                seen.append(cid_out); total += 1; lab = text_of(inner('a', h, 'badge')); badges += f'<a class="badge sm{MODE[g["mode"]]}" href="#{E(cid_out)}">{E(lab)}</a>'; cards += h; continue
             s = src(slug); info = s.lines[cid]; reg[slug] = REG.get(slug)
             data = f'data-src="{E(slug)}#{E(cid)}" data-hash="{E(info["hash"])}"'
             if opt.get('file'): h = open(os.path.join(HERE, opt['file']), encoding='utf-8').read()
@@ -323,7 +336,9 @@ def build(name):
         body += f'<h2 class="grp" id="g-{E(g["id"])}">{E(g["title"])}<small>{len(g["cards"])}</small></h2>' + (f'<p class="sub">{g["sub"]}</p>' if g.get('sub') else '') + f'<div class="grid">{cards}</div>'
     secs = ''; snav = ''
     for x in sp.get('sections', []):
+        if x.get('region') and x['id'] == 'depots': x['id_fn'] = 'ops'
         if 'html' in x: h = x['html']
+        elif 'region' in x: h = getattr(_REG[x['region']], x.get('id_fn', x['id']) + '_html')()
         else:
             h = src(x['from']).h2(x['id'])
             if x.get('only_cards'):      # a change list with one <li> per card: keep this sheet's cards
@@ -356,7 +371,7 @@ def build(name):
     page = page.replace('</head>', '')
     out = os.path.join(ROOT, sp['output']); open(out, 'w', encoding='utf-8').write(page)
     print(name, '->', sp['output'], total, 'cards', {g['id']: len(g['cards']) for g in sp['groups']}, len(page))
-_SCHED = {}
+_SCHED = {}; _REG = {}
 
 def change_items(slug):
     """{card id: <ul> of what to type} from a sheet's own change list"""

@@ -16,7 +16,7 @@ for name in sys.argv[1:]:
     for g in sp['groups']:
         for c in g['cards']:
             slug, cid = c[:2]
-            if slug not in b.IDX: continue
+            if slug.startswith('@') or slug not in b.IDX: continue
             s = b.src(slug)
             if g['mode'] == 'rail':
                 new = C['t-' + cid]; p = b.rail_parts(s.section(cid)); R = b.rows_of(p['entries']); hd = [b.text_of(x) for x in R[0]]

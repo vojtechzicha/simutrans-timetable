@@ -103,6 +103,10 @@ variants on 7 Dec).
   Long-distance grouping uses `CZPassengerServiceNumber`.
 - Carrier = ResponsibleRU: 1154 ČD, 3246 RegioJet, 3752 RegioJet ÚK, 3616 Leo Express, 3736 Trilex. Passenger stop =
   TrainActivityType 0001/0028/0029/0030 (0030 = request stop).
+- **A workday train can be several records** (Mon–Thu and Fri, or Mon and Tue–Fri; 143 trains in JR2027). The shared `load()` of
+  `build_012_014_235.py` dropped them without a word until 11 Dec 2026. Now `merge_variants()` takes the record of four or more of
+  the five days, and names on stderr any train it still leaves out (only 1124). A new script reads trains through `base.load()`,
+  never with its own "runs all five days" test.
 - Foreign ends (long distance): lines end at the first station after the border (Čadca, Chałupki, Zebrzydowice, Púchov, Kúty/Hohenau
   + 10 min per station beyond).
 

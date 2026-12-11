@@ -274,21 +274,57 @@ def e(s):
     return html.escape(str(s), quote=False)
 
 
+def merge_variants(T, by_num, workday):
+    """One workday train can be several records in the data, each for some of the five days. The Friday (or Monday) record is
+    often the same train with the same minutes, or the same train that runs further. Found 11 Dec 2026: load() took a train
+    only when ONE record ran on all five days, so it dropped 143 trains without a word. Now the record of four or more of the
+    five days is the train (with equal records, all their days count together). A train with no such record stays out, and
+    is named on stderr. JR2027 only: the 2026 sheets are archived and stay as they were."""
+    var = {}
+    for t in T:
+        st = [l for l in t['locs'] if PA & set(l['act'])]
+        if not st or by_num[st[0]['num']]['all5']:
+            continue
+        days = {d for d in WEEK if runs(t, d)}
+        if days:
+            key = tuple((l['name'], l.get('arr'), l.get('dep'), '0030' in l['act']) for l in st)
+            var.setdefault(st[0]['num'], {}).setdefault(key, []).append((days, t))
+    for num, vs in var.items():
+        days = {k: set().union(*(d for d, _ in v)) for k, v in vs.items()}
+        if set().union(*days.values()) != set(WEEK):
+            continue
+        key = max(days, key=lambda k: len(days[k]))
+        if len(days[key]) < 4:
+            print(f'train {num}: several date records, none of them on four days; left out', file=sys.stderr)
+            continue
+        _, t = max(vs[key], key=lambda v: len(v[0]))
+        rec = record(t, True)
+        by_num[num] = rec
+        workday.append(rec)
+
+
+def record(t, all5):
+    stops = [l for l in t['locs'] if PA & set(l['act'])]
+    rec = {'num': stops[0]['num'], 'svc': stops[0]['svc'], 'all5': all5, 'raw': t['locs'],
+           'stops': [{'name': full(l['name']), 'arr': l.get('arr'), 'dep': l.get('dep'), 'req': '0030' in l['act']} for l in stops]}
+    rec['stops'][0]['arr'] = None
+    rec['stops'][-1]['dep'] = None
+    return rec
+
+
 def load():
     T = json.load(open(TRAINS, encoding='utf-8'))
     by_num, workday = {}, []
     for t in T:
-        stops = [l for l in t['locs'] if PA & set(l['act'])]
-        if not stops:
+        if not any(PA & set(l['act']) for l in t['locs']):
             continue
-        rec = {'num': stops[0]['num'], 'svc': stops[0]['svc'], 'all5': all(runs(t, d) for d in WEEK), 'raw': t['locs'],
-               'stops': [{'name': full(l['name']), 'arr': l.get('arr'), 'dep': l.get('dep'), 'req': '0030' in l['act']} for l in stops]}
-        rec['stops'][0]['arr'] = None
-        rec['stops'][-1]['dep'] = None
+        rec = record(t, all(runs(t, d) for d in WEEK))
         if rec['all5'] or rec['num'] not in by_num:  # a number can have several date variants; keep the workday one
             by_num[rec['num']] = rec
         if rec['all5']:
             workday.append(rec)
+    if YEAR != '2026':
+        merge_variants(T, by_num, workday)
     return by_num, workday
 
 

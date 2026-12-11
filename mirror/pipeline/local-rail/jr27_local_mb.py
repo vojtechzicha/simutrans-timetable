@@ -111,14 +111,14 @@ LINES = [
 
 LISTED = {
     (MBM, MB), (MB, MBM), (NY, MB), (MB, 'Sobotka'), ('Sobotka', MB), (MB, 'Řepov'), ('Řepov', MB), (NY, 'Řepov'),
-    ('Řepov', NY), (ML, NY), ('Kolín', 'Pardubice hl. n.'), (SV, 'Ústí nad Orlicí'), (CT, 'Ústí nad Orlicí'),
+    ('Řepov', NY), (ML, NY), ('Kolín', 'Pardubice hl. n.'), ('Kolín', 'Choceň'), (SV, 'Ústí nad Orlicí'), (CT, 'Ústí nad Orlicí'),
     ('Březová nad Svitavou', LE), (LE, SV), (LE, 'Březová nad Svitavou'),
 }
 NOT_MODELLED = [
     '<b>062 / 064:</b> the Sobotka short workings (MB hl. n. 12:14 and 18:14, back from Sobotka 13:52 and 19:03), the trains through to and from Všetaty (Os 8521, 8523, 8530, 8537), Nymburk 12:34 and MB město 13:36. The summer-only Mladějov – Lomnice nad Popelkou.',
     '<b>Single trains and shuttles:</b> the Mladá Boleslav město – hl. n. shuttles (Os 8581, 8510, 8585, 8587, and evening trains of other lines); Nymburk 21:04 → Řepov and Řepov 22:19 → Nymburk; Mladějov 5:31 → Poděbrady and the early Nymburk – Mladějov trains; Kolín → Pardubice hl. n. (6:32, 18:46, 22:41); Letovice 6:31 → Ústí nad Orlicí; the Letovice – Březová nad Svitavou / Svitavy shorts.',
     '<b>On Nymburk – Mladá Boleslav:</b> Arriva R22 Kolín – Rumburk (long-distance; not on these sheets) and the S35 Sp to Turnov.',
-    '<b>010 / 260:</b> the early Česká Třebová – Svitavy shorts, Os 15302 Česká Třebová – Svitavy – Skuteč, Svitavy 20:38 → Česká Třebová, and the trains outside the 2-hour pattern (Česká Třebová 11:59 – 13:59 and 17:59 – 18:59 hourly back to Kolín; Kolín 12:46 to Svitavy and 13:46, 15:46, 17:46 to Česká Třebová).',
+    '<b>010 / 260:</b> the early Česká Třebová – Svitavy shorts, Os 15302 Česká Třebová – Svitavy – Skuteč, Svitavy 20:38 → Česká Třebová, and the trains outside the 2-hour pattern (Česká Třebová 11:59 – 13:59 and 17:59 – 18:59 hourly back to Kolín; Kolín 12:46 to Svitavy, 13:46, 15:46, 17:46 to Česká Třebová and 21:46 to Choceň).',
     '<b>Long-distance trains</b> on Kolín – Česká Třebová – Letovice (Ex1, Ex2, R18, R19, Leo Express, RegioJet): on the long-distance sheet.',
     '<b>Line 076</b> (Mladá Boleslav – Mšeno – Mělník): no workday trains.',
 ]

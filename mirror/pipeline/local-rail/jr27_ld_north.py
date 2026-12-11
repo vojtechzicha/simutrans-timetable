@@ -34,43 +34,12 @@ R23_D1, R23_D2 = 'empty R23 Ústí nad Labem hl. n. – Ústí nad Labem západ'
 # designed: 9 min at hl. n. after arriving :32 (leaves :41, a minute before R20 :42 towards Praha), 3 min to západ;
 # back from západ S:11 (hl. n. S:14, out S:24)
 R23_RUNS = [(R23_D1, UL, 15 * 60 + 41, UZ, 15 * 60 + 44), (R23_D2, UZ, 16 * 60 + 11, UL, 16 * 60 + 14)]
-EX5 = ['170', '171', '172', '173', '174', '175', '176', '177', '178', '179', '382', '383', '384', '385', '386', '387', '458', '459']
 _load = base.load
 
 
 def load():
-    """the real data; the EC Praha – Bad Schandau / Děčín trains whose Monday record has the same Praha-Holešovice – Ústí
-    minutes as the Tue–Fri one are merged into one workday train; the designed R23 stabling runs"""
+    """the real data and the designed R23 stabling runs (the EC trains with their own Monday record: base.merge_variants)"""
     by_num, wd = _load()
-    T = json.load(open(base.TRAINS, encoding='utf-8'))
-    var = {}
-    for t in T:
-        st = [l for l in t['locs'] if base.PA & set(l['act'])]
-        if st and st[0]['num'] in EX5:
-            days = {d for d in base.WEEK if base.runs(t, d)}
-            if days:
-                var.setdefault(st[0]['num'], []).append((days, t, st))
-    for num, vs in var.items():
-        if any(len(d) == 5 for d, _, _ in vs) or set().union(*(d for d, _, _ in vs)) != set(base.WEEK):
-            continue
-
-        def seg(st):
-            nm = [base.full(l['name']) for l in st]
-            if 'Praha-Holešovice' not in nm or UL not in nm:
-                return None
-            a, b = sorted((nm.index('Praha-Holešovice'), nm.index(UL)))
-            return [(nm[i], st[i].get('arr') if i > a else None, st[i].get('dep') if i < b else None) for i in range(a, b + 1)]
-        segs = [seg(st) for _, _, st in vs]
-        if None in segs or any(s_ != segs[0] for s_ in segs):
-            print('Ex5 variants not merged:', num)
-            continue
-        days, t, st = max(vs, key=lambda v: len(v[0]))
-        rec = {'num': num, 'svc': st[0]['svc'], 'all5': True, 'raw': t['locs'],
-               'stops': [{'name': base.full(l['name']), 'arr': l.get('arr'), 'dep': l.get('dep'), 'req': '0030' in l['act']} for l in st]}
-        rec['stops'][0]['arr'] = None
-        rec['stops'][-1]['dep'] = None
-        by_num[num] = rec
-        wd.append(rec)
     for num, a, t0, b, t1 in R23_RUNS:
         by_num[num] = {'num': num, 'svc': None, 'all5': True, 'depot': True, 'raw': [],
                        'stops': [{'name': a, 'arr': None, 'dep': t0, 'req': False}, {'name': b, 'arr': t1, 'dep': None, 'req': False}]}
