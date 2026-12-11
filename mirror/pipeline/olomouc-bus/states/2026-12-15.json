@@ -108,22 +108,26 @@
   {
    "id": "12",
    "records": "12",
-   "name": "12 Řepčín, železárny – Holice / Průmyslová",
+   "name": "12 Řepčín, železárny – Průmyslová",
    "entries": [
     [
      "12",
      "Řepčín, železárny",
-     "Holice"
+     "Průmyslová"
     ],
     [
      "12",
-     "Holice",
+     "Průmyslová",
      "Řepčín, železárny"
     ]
    ],
    "chip": "terminus",
-   "text": "Holice and Průmyslová are one terminus here: 12 turns at Holice or runs on two stops to Průmyslová (5 of the 7 departures back to Řepčín start at Průmyslová). The Simutrans line ends at Holice; a trip from Průmyslová is read at Holice, 4 min after it starts. So read, 12 runs every 20 min both ways from 13:47 to 16:27 (:07 :27 :47 at both ends); at 16:47 one bus runs only to Hlavní nádraží and one goes to the garage, and from 17:00 the line runs every 30. The Simutrans line keeps every 20 (method check 25 Oct 2026; it had been set at 2 an hour from the 16:00–16:59 departures alone). The 4 buses the line needs hold every 20.",
-   "rate": 3
+   "text": "Real buses of 12 and 19 end at Holice or run two stops further, to Keplerova and Průmyslová. 12 runs to Průmyslová here, so that those stops have a bus; 19 ends at Holice.",
+   "rate": 3,
+   "need": [
+    5,
+    100
+   ]
   },
   {
    "id": "13",
@@ -451,7 +455,7 @@
  ],
  "alias": {
   "12": {
-   "Průmyslová": "Holice"
+   "Holice": "Průmyslová"
   },
   "19": {
    "Průmyslová": "Holice"
@@ -490,15 +494,6 @@
     "first": 827,
     "last": 987,
     "_why": "every 20 as the real timetable runs 13:47-16:27 (9 departures in a row); at 16:47 the bus runs only to Hlavní nádraží, then the line goes every 30. Method check 25 Oct 2026."
-   },
-   "12|Holice": {
-    "I": 20,
-    "R": [
-     7
-    ],
-    "first": 827,
-    "last": 987,
-    "_why": "every 20 as the real timetable runs 13:47-16:27 read at Holice (the Průmyslová trips pass Holice 4 min after they start); the 16:47 runs to the garage, then every 30. Method check 25 Oct 2026."
    },
    "31|Hlavní nádraží": {
     "I": 60,
@@ -555,6 +550,15 @@
     "first": 860,
     "last": 1000,
     "_why": "two of the three real departures an hour (every 20 min, 14:20 to 16:40), as many as leave the other end; the 15:20, 16:00 and 16:20 really end at Tržnice"
+   },
+   "12|Průmyslová": {
+    "I": 20,
+    "R": [
+     3
+    ],
+    "first": 863,
+    "last": 983,
+    "_why": "the real buses from Průmyslová (14:23, 14:43, 15:03, 16:03, 16:23); they pass Holice at the same minutes as those that start there"
    }
   }
  },

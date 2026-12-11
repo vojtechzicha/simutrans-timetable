@@ -698,3 +698,5 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   variant you choose)" → city cards had never listed stops. Adding them showed that the sheet's timetable was out of date (DPMO changed it
   on 22 Nov), and that "the most common trip" is the wrong way to pick a variant: 25's commonest trip runs via Holice, while the typed :26
   runs via Týnecká. The variant is the one the typed minute belongs to (`rules/city-fleet-sheets.md`).
+- **11 Dec:** asked whether Olomouc 12 should run on to Průmyslová (one more bus, two stops nobody else serves): "12 what your rules
+  tell you is the answer". The coverage rule decides it; a choice a rule already makes is never a question, also when it costs a bus.

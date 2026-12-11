@@ -35,6 +35,15 @@ ov['20|Chomoutov, škola']={'I':60,'R':[20,40],'first':860,'last':1000,'_why':'t
 for x in s['simutrans_lines']:
     if x['id']=='20': x['entries'][1].append({'merge':[['20','Chomoutov, škola','Tržnice']]}); x['rate']=2
     if x['id']=='18': x['rate']=1
+# 12 runs on to Průmyslová: Keplerova and Průmyslová are on no other modelled line (owner, 11 Dec 2026: "what your rules tell you is the answer")
+s['alias']['12']={'Holice':'Průmyslová'}
+for x in s['simutrans_lines']:
+    if x['id']=='12':
+        x['entries']=[['12','Řepčín, železárny','Průmyslová'],['12','Průmyslová','Řepčín, železárny']]; x['name']='12 Řepčín, železárny – Průmyslová'
+        x['need']=[5,100]   # by the pattern: out :07 to :46, back :03 to :42, next :47 = 100 min every 20
+        x['text']='Real buses of 12 and 19 end at Holice or run two stops further, to Keplerova and Průmyslová. 12 runs to Průmyslová here, so that those stops have a bus; 19 ends at Holice.'
+del ov['12|Holice']
+ov['12|Průmyslová']={'I':20,'R':[3],'first':863,'last':983,'_why':'the real buses from Průmyslová (14:23, 14:43, 15:03, 16:03, 16:23); they pass Holice at the same minutes as those that start there'}
 R=[('Timetable of Tue 29 Sep 2026; buses logged that day','Timetable of Tue 15 Dec 2026; buses logged on Tue 29 Sep 2026'),('The bus timetable of Tue 29 Sep 2026','The bus timetable of Tue 15 Dec 2026')]
 def walk(v):
     if isinstance(v,str):

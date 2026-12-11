@@ -110,6 +110,7 @@ for sl in S['simutrans_lines']:
     wait = max(30, max(r['every'] for r in rows))
     need = circuit_need(own, klegs, lay=lay, maxwait=wait)
     how = 'round trip'
+    if sl.get('need'): need = tuple(sl['need'])          # [vehicles, minutes] by the row's own pattern, where real trips turn at two ends (12)
     if not need:                                         # no complete round trip near 16:00: buses of the line at 16:00
         need = (1, None); how = 'at least one bus'
     sched.append(dict(id=sl['id'], name=sl['name'], records=sl['records'], rate=rate, note=sl.get('note', ''), text=sl.get('text', ''),
