@@ -220,7 +220,8 @@
      "Bukovany",
      "Hlavní nádraží"
     ]
-   ]
+   ],
+   "text": "Two or three trips in the early afternoon come from Černovír or run on there; that is too few for a branch."
   },
   {
    "id": "16",
@@ -351,7 +352,7 @@
    ],
    "rate": 2,
    "chip": "post-peak change",
-   "text": "21 runs Hlavní nádraží – Aquapark every 30 min until 16:21; from 16:42 it runs every hour and some trips turn at Tabulový vrch or run to the garage. The Tabulový vrch trips are folded into the rows; Aquapark is set every 30 as in the peak (the real 16:51 runs to the garage)."
+   "text": "21 runs Hlavní nádraží – Aquapark every 30 min until 16:12; after that some trips turn at Tabulový vrch or run to the garage. Those are folded into the rows."
   },
   {
    "id": "22",
@@ -512,11 +513,11 @@
    "21|Aquapark": {
     "I": 30,
     "R": [
-     20
+     22
     ],
-    "first": 890,
-    "last": 950,
-    "_why": "every 30 as in the peak (14:50–15:50; 16:22 is 2 min later); the 16:52 runs to the garage (Ladova) in reality, so the Simutrans line keeps one more return trip than the timetable"
+    "first": 982,
+    "last": 1012,
+    "_why": "16:22 and 16:52, when a bus that left at :12 or :42 is there (14:50, 15:20 and 15:50 are 2 min earlier); the 16:52 really runs to the garage (Ladova)"
    },
    "31|Hlavní nádraží|Sigma": {
     "I": 60,
@@ -594,12 +595,21 @@
    "20|Chomoutov, škola": {
     "I": 60,
     "R": [
-     20,
+     0,
      40
     ],
-    "first": 860,
+    "first": 900,
     "last": 1000,
-    "_why": "two of the three real departures an hour (every 20 min, 14:20 to 16:40), as many as leave the other end; the 15:20, 16:00 and 16:20 really end at Tržnice"
+    "_why": "two of the three real departures an hour (every 20 min, 14:20 to 16:40), as many as leave the other end: the ones that really run on past Tržnice at :40, and at :00 (15:00; the 16:00 ends at Tržnice)"
+   },
+   "15|Hlavní nádraží": {
+    "I": 30,
+    "R": [
+     19
+    ],
+    "first": 890,
+    "last": 979,
+    "_why": "14:50, 15:19, 15:49 and 16:19 within 1 min (the 14:24 and 15:19 come through from Černovír)"
    },
    "12+19|Řepčín, železárny": {
     "I": 20,

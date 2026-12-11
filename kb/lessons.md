@@ -712,3 +712,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   (when one line changes the number) and these switching. Only limit - the number of stops must be less than 256" → `rules/bus-sheets.md`
   "Through vehicles are modelled, always", `rules/rail-sheets.md`. It overrides the older limits (a saved bus, both ways, one sheet); the
   one-way pairs left as notes on 4 Dec (Příbram 393 → 472 / 521, 354 ⇄ 662 …) are to be taken up when their sheets are next done.
+- **11 Dec:** an independent agent was set on the finished Olomouc page to prove it wrong. It confirmed 12 + 19 from the course numbers in the
+  feed's trip ids, and found what the author had missed: 15 and 20 typed to the wrong trips (trips that pass a terminus, or end short of it,
+  were left out or counted as full ones), and trams 3 and 5, whose card said "one alternating circulation cannot work" while four of the
+  six real trams do exactly that. A "cannot" on a sheet is a claim to check like any minute. Every sheet gets such a check before it is shown.

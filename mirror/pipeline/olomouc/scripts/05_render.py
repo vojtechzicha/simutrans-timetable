@@ -88,6 +88,8 @@ def main():
             for k, (li, o, d) in enumerate(pool['legs']):
                 r = next((x for x in TT['lines'].get(li, {}).get('schedule', []) if x['o'] == o and x['d'] == d), None)
                 if r: order.append((li, r, f'stop {k + 1} of the circulation'))
+        elif any(b.get('rows') for b in brs.values()):
+            order = [(r['line'], r, lab) for lab, b in brs.items() for r in b['rows']]
         else:
             order = [(i, r, brlabel(r, i)) for i in ids for r in TT['lines'].get(i, {}).get('schedule', [])]
         for i, r, sub in order:
@@ -124,7 +126,7 @@ def main():
                     f'At Nádraží Holešovice the tram only changes its number (through stop, no loop, no shift). '
                     f'Round trip about {pool["cycle"]} min, so {pool["need"]} trams at an 8-minute interval (at least 3 min turnaround at each timed stop).</p>')
         elif brs:
-            head = '<p class="lpn"><b>' + str(len(brs)) + ' separate Simutrans lines</b>, one per branch: ' + '; '.join(f'{esc(l)} needs {b["need"]} trams (round trip about {b["cycle"]} min)' for l, b in brs.items()) + '.</p>'
+            head = '<p class="lpn"><b>' + str(len(brs)) + ' separate Simutrans lines</b>' + (': ' if any(b.get('rows') for b in brs.values()) else ', one per branch: ') + '; '.join(f'{esc(l)} needs {b["need"]} trams (round trip about {b["cycle"]} min)' for l, b in brs.items()) + '.</p>'
         nt = f'<details class="nm"><summary>Not modelled in 15:00–17:59 ({len(notes)})</summary><ul>{"".join(notes)}</ul></details>' if notes else ''
         return (f'<div class="sch"><h4>Simutrans schedule</h4><p class="lpn">Loop terminus: Offset and Also at are set 1 min before the timetable departure, so the tram clears the loop on time. Stub, triangle and through termini keep the timetable minute. Put the values on the boarding stop the tram departs from, not on the arrival stop.</p>'
                 f'{head}<div class="tw"><table class="st"><thead><tr>{lh}<th>Terminus entry</th><th class="num">Departure every</th><th class="num">Offset</th><th>Also at</th><th>Leave up to</th><th>Fit</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>{nt}</div>')

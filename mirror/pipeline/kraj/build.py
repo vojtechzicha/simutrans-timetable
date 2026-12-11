@@ -115,8 +115,8 @@ def rail_card(slug, cid, data, full=None):
 
 def tram_stops(stops, cid):
     L = (stops or {}).get(cid, []); by = {}
-    for g in L: by.setdefault(g['line'], []).append(g)
-    return ''.join((f'<p class="need"><b>Line {E(k)}</b></p>' if len(by) > 1 else '') + stops_html(chain(v)) for k, v in by.items())
+    for g in L: by.setdefault(g.get('sim') or g['line'], []).append(g)
+    return ''.join((f'<p class="need"><b>{E(k)}</b></p>' if len(by) > 1 else '') + stops_html(chain(v)) for k, v in by.items())
 def chain(legs):
     """legs in running order: each starts where the one before ends"""
     left = list(legs); out = [left.pop(0)] if left else []
@@ -134,13 +134,13 @@ def stops_html(legs):
         for j, z in enumerate(seq):
             end = j == len(seq) - 1 and not joins and len(legs) > 1
             num = f' <small>(numbered {E(g["line"])} from here)</small>' if j == 0 and len({x['line'] for x in legs}) > 1 and legs[i - 1]['line'] != g['line'] else ''
-            li += f'<li>{("<b>" + E(z) + "</b>") if j == 0 else E(z)}{num}{" <small>(everyone gets off)</small>" if end else ""}</li>'
+            li += f'<li>{("<b>" + E(z) + "</b>") if j == 0 and not g.get("untimed") else E(z)}{num}{" <small>(everyone gets off)</small>" if end else ""}</li>'
         for o in g.get('other', []):
             bit = ([f'skip {", ".join(o["without"])}'] if o['without'] else []) + ([f'also stop at {", ".join(o["also"])}'] if o['also'] else [])
             notes.append(f'Not this variant: {g["fr"]} {", ".join(o["times"])}, which {" and ".join(bit)}')
     n = li.count('<li>')
     closed = legs[-1]['to'] == legs[0]['fr']
-    return (f'<div class="stops"><h5>Stops to build, in order ({n})</h5><ol>{li}</ol>' + (f'<p>Then {E(legs[0]["fr"])} again, stop 1.</p>' if closed else '')
+    return (f'<div class="stops"><h5>Stops to build, in order ({n}) · bold = timed</h5><ol>{li}</ol>' + (f'<p>Then {E(legs[0]["fr"])} again, stop 1.</p>' if closed else '')
             + ''.join(f'<p>{E(x)}.</p>' for x in notes) + '</div>')
 
 def city_tram_card(h, cid, data, mode='tram', stops=None):
@@ -151,12 +151,15 @@ def city_tram_card(h, cid, data, mode='tram', stops=None):
     sub = E('; '.join(text_of(re.sub(r'<b>[\s\S]*?</b>', '', r)).lstrip('· ') for r in routes) if len(routes) == 1 else '')
     need = text_of(inner('span', h, 'need')); call = ''.join(f'<p class="lnote">{x}</p>' for x in re.findall(r'<p class="callout[^"]*">([\s\S]*?)</p>', h))
     st = re.search(r'<table class="st">[\s\S]*?</table>', h); R = rows_of(st.group(0)); hd = [text_of(x) for x in R[0]]; ix = {k: i for i, k in enumerate(hd)}
+    cur = None
     out = ''
     for r in R[1:]:
         g = lambda k: r[ix[k]] if k in ix and ix[k] < len(r) else ''
         ent = re.sub(r'<span class="lp st">(?!no loop)[\s\S]*?</span>', '', g('Terminus entry')); lp = text_of(' '.join(re.findall(r'<span class="lp[^"]*">([\s\S]*?)</span>', ent)))
         ent = re.sub(r'<span class="lp[^"]*">[\s\S]*?</span>', '', ent)
         ln = text_of(g('Line'))
+        sm = [x for x in re.findall(r'<span class="lp st">([\s\S]*?)</span>', g('Terminus entry')) if not x.startswith('no loop')]
+        if sm and sm[0] != cur: out += f'<tr class="brh"><td colspan="5">{E(text_of(sm[0]))}</td></tr>'; cur = sm[0]
         out += (f'<tr><td>{f"<b>{E(ln)}</b> " if ln else ""}{ent}<br><small>{E(lp)}</small></td><td class="n sv">{g("Departure every")}</td><td class="n sv">{g("Offset")}</td>'
                 f'<td class="sv">{g("Also at")}</td><td class="fit">{g("Fit")}</td></tr>')
     lpn = [x for x in re.findall(r'<p class="lpn">([\s\S]*?)</p>', h) if not text_of(x).startswith('Loop terminus')]

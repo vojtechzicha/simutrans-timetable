@@ -101,6 +101,12 @@ def main():
     branches = {}
     for key, brs in s.get('splits', {}).items():
         for br in brs:
+            if br.get('hand'):     # two lines that swap trams (3 + 5, 11 Dec 2026): rows set by hand from the feed's course numbers
+                h = br['hand']; rows = []
+                for r in h['rows']:
+                    loop = kinds.get(r['o'], {}).get('kind') == 'loop'
+                    rows.append(dict(r, set=loop_shift(r['every'], r['real'], loop), loop=loop, exact=True, extra=[], missing=[], outside=[], max_dev=0))
+                branches.setdefault(key, {})[br['label']] = dict(need=h['need'], cycle=h['cycle'], route=br['route'], line=br['line'], rows=rows); continue
             x, y = br['route']; ts = by_line[br.get('line', key)]
             cs = [c for c in (cycle_need(ts, x, y), cycle_need(ts, y, x)) if c]
             branches.setdefault(key, {})[br['label']] = dict(need=max(c[0] for c in cs) if cs else None,

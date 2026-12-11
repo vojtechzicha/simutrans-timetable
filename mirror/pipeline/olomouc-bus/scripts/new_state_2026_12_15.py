@@ -20,7 +20,7 @@ for x in s['simutrans_lines']:
         out.append(dict(id='11Z',records='11',name='11 Hlavní nádraží – Svatý Kopeček, ZOO',entries=[['11','Hlavní nádraží','Svatý Kopeček, ZOO'],['11','Svatý Kopeček, ZOO','Hlavní nádraží']],chip='split, a choice',text='The trips of line 11 that end at Svatý Kopeček, ZOO as their own Simutrans line (see 11 Radíkov). Its buses are designed.'))
     out.append(x)
 s['simutrans_lines']=out
-s['fit']['overrides']['21|Aquapark'].update(R=[20],first=890,last=950,_why='every 30 as in the peak (14:50–15:50; 16:22 is 2 min later); the 16:52 runs to the garage (Ladova) in reality, so the Simutrans line keeps one more return trip than the timetable')
+s['fit']['overrides']['21|Aquapark'].update(R=[22],first=982,last=1012,_why='16:22 and 16:52, when a bus that left at :12 or :42 is there (14:50, 15:20 and 15:50 are 2 min earlier); the 16:52 really runs to the garage (Ladova)')
 ov=s['fit']['overrides']
 for x in s['simutrans_lines']:
     if x['id']=='31':
@@ -41,8 +41,11 @@ ov['42|Nová Ulice']={'I':36,'R':[9],'first':874,'last':944,'_why':'14:34, 15:09
 ov['18|Tržnice']={'I':60,'R':[33],'first':873,'last':933,'_why':'14:33 and 15:33; the 16:38 is 5 min later'}
 ov['18|Skrbeň']={'I':60,'R':[56],'first':956,'last':956,'_why':'15:56 (14:58 and 17:01 are 2 and 5 min later)'}
 ov['20|'+CG]={'I':60,'R':[25,50],'first':985,'last':1010,'_why':'16:25 and 16:50; from 15:10 to 15:55 the buses run every 22 or 23 min'}
-ov['20|Chomoutov, škola']={'I':60,'R':[20,40],'first':860,'last':1000,'_why':'two of the three real departures an hour (every 20 min, 14:20 to 16:40), as many as leave the other end; the 15:20, 16:00 and 16:20 really end at Tržnice'}
+ov['20|Chomoutov, škola']={'I':60,'R':[0,40],'first':900,'last':1000,'_why':'two of the three real departures an hour (every 20 min, 14:20 to 16:40), as many as leave the other end: the ones that really run on past Tržnice at :40, and at :00 (15:00; the 16:00 ends at Tržnice)'}
+ov['15|Hlavní nádraží']={'I':30,'R':[19],'first':890,'last':979,'_why':'14:50, 15:19, 15:49 and 16:19 within 1 min (the 14:24 and 15:19 come through from Černovír)'}
 for x in s['simutrans_lines']:
+    if x['id']=='15': x['text']='Two or three trips in the early afternoon come from Černovír or run on there; that is too few for a branch.'
+    if x['id']=='21': x['text']='21 runs Hlavní nádraží – Aquapark every 30 min until 16:12; after that some trips turn at Tabulový vrch or run to the garage. Those are folded into the rows.'
     if x['id']=='20': x['entries'][1].append({'merge':[['20','Chomoutov, škola','Tržnice']]}); x['rate']=2
     if x['id']=='18': x['rate']=1
 # 12 and 19 hand their buses to each other all afternoon: out to Průmyslová as 19, back as 12 (owner, 11 Dec 2026: "arrive by 19, leave as 12

@@ -15,9 +15,9 @@ def full(x):
 hm = lambda m: '%d:%02d' % (m // 60, m % 60)
 out = {}; bad = []
 # a stop no other line serves, on some trips of this row: the row takes the variant that stops there (no extra bus)
-PREFER = {('line-15', 'Bukovany'): 'Bystrovany, Lidl sklad', ('line-13', 'Šlechtitelů'): 'Zora',
+PREFER = {('line-28', 'Technologický park'): 'Kafkova', ('line-11Z', 'Svatý Kopeček, ZOO'): 'Droždín, dol. konec', ('line-15', 'Bukovany'): 'Bystrovany, Lidl sklad', ('line-13', 'Šlechtitelů'): 'Zora',
           ('line-20', 'Chomoutov, škola'): 'Horka, areál Delta'}
-def row(cid, line, fr, to, every, real, merged=()):
+def row(cid, line, fr, to, every, real, merged=(), sim=None):
     """real = the row's real minutes (mod every, from midnight)"""
     na = st.norm(AL.get(fr, fr)); al = S['alias'].get(line, {})
     ends = {st.norm(AL.get(to, to))} | {st.norm(k) for k, v in al.items() if v == to}
@@ -47,7 +47,7 @@ def row(cid, line, fr, to, every, real, merged=()):
     for s, m in allP:
         if s != best and 780 <= m < 1140: other[s].append(hm(m))
     ch = [hm(m) for s, m in sorted(allP, key=lambda x: x[1]) if s == best and 780 <= m < 1140]
-    out.setdefault(cid, []).append(dict(line=line, fr=fr, to=to, stops=[full(x) for x in best], times=ch,
+    out.setdefault(cid, []).append(dict(sim=sim or line, line=line, fr=fr, to=to, stops=[full(x) for x in best], times=ch,
         other=[dict(times=sorted(v, key=lambda x: int(x.split(':')[0]) * 60 + int(x[-2:])), without=[full(x) for x in best if x not in s], also=[full(x) for x in s if x not in best]) for s, v in other.items()]))
 for x in b.IDX['olomouc-tram-peak-fleet']['lines']:
     cid = x['id']; h = b.src('olomouc-tram-peak-fleet').article(cid); lb = b.text_of(b.inner('span', h, 'lb'))
@@ -56,14 +56,17 @@ for x in b.IDX['olomouc-tram-peak-fleet']['lines']:
         e = re.sub(r'<span class="lp[^"]*">[\s\S]*?</span>', '', r[ix['Terminus entry']]); a, d = [y.strip() for y in b.text_of(e).split('→')]
         ev = int(b.text_of(r[ix['Departure every']])); loop = 'loop · 1 min' in b.text_of(r[ix['Terminus entry']])
         offs = [int(re.match(r'\d+', b.text_of(r[ix['Offset']])).group(0))] + [int(y) for y in re.findall(r'\d+', re.sub(r'<small[\s\S]*?</small>', '', r[ix['Also at']]))]
-        row(cid, b.text_of(r[ix['Line']]) if 'Line' in ix else lb, a, d, ev, [(o + 60 + loop) % ev for o in offs])
+        sm = [x for x in re.findall(r'<span class="lp st">([\s\S]*?)</span>', r[ix['Terminus entry']]) if not x.startswith('no loop')]
+        row(cid, b.text_of(r[ix['Line']]) if 'Line' in ix else lb, a, d, ev, [(o + 60 + loop) % ev for o in offs], sim=sm[0] if sm else None)
 for s in T['schedule']:
     if s['id'] == '31':   # one bus, two ends in turn: the four real trips 14:34, 14:41, 14:56, 15:09
         for fr, to, at in (('Hlavní nádraží', 'Sigma', 874), ('Sigma', 'Hlavní nádraží', 881), ('Hlavní nádraží', 'Týneček', 896), ('Týneček', 'Hlavní nádraží', 909)):
             t = next(t for t in R['31'] if t[0] == (fr, at) and t[-1][0] == to)
-            out.setdefault('line-31', []).append(dict(line='31', fr=fr, to=to, stops=[full(x) for x, _ in t], times=[hm(at)], other=[]))
+            out.setdefault('line-31', []).append(dict(line='31', untimed=fr != 'Hlavní nádraží', fr=fr, to=to, stops=[full(x) for x, _ in t], times=[hm(at)], other=[]))
         continue
     for r in s['rows']: row('line-' + s['id'], r['line'], r['stop'], r['to'], r['every'], r['real'], r['merged'])
+# 28 back: the route of 13:36 (Kafkova and Centrum Haná are on no other line), ending where the peak trips end
+x = out['line-28'][1]; x['stops'][-1] = 'Tržnice, plocha'; x['other'] = [dict(times=['14:40', '15:47', '16:32'], without=['Kafkova', 'Centrum Haná'], also=[])]
 for k, v in out.items():
     for x in v: print(k, x['line'], x['fr'], '->', x['to'], len(x['stops']), 'stops; leaves', ' '.join(x['times'][:8]), '| other:', [(o['times'], '-', o['without'], '+', o['also']) for o in x['other']])
 print('NOT FOUND', bad)

@@ -1206,7 +1206,7 @@
    "kind": "fleet",
    "summary": "DPMO trams from the Fri 18 Sep records (25 Sep was too sparse); 3 + 5 as two lines from one pool.",
    "pipeline": "pipeline/olomouc",
-   "build": "python scripts/run.py --state 2026-09-27",
+   "build": "python3 scripts/run.py --state 2026-12-15",
    "fetch": "python scripts/run.py --state <new> --fetch",
    "sources": [
     {
@@ -1240,7 +1240,7 @@
     }
    ],
    "vehicleDay": "Fri 18 Sep 2026 (25 Sep has only 7 sets; shown as cross-check)",
-   "networkDate": "27 Sep 2026 (GTFS service date 18 Sep, identical trip by trip to 29 Sep)",
+   "networkDate": "Tue 15 Dec 2026 (DPMO timetable valid from 22 Nov 2026)",
    "updateRecipe": [
     "Save new DPMO GTFS in data/raw/gtfs/<version date>/gtfs.zip (or set gtfs.raw and run 01_fetch.py).",
     "Copy states/2026-09-27.json to states/<new date>.json; set network_date, gtfs.raw, gtfs.service_date; for new vehicles check day overviews for a complete weekday and set vehicle_date.",
@@ -1264,6 +1264,11 @@
      "at": "2026-12-02T19:00:00+01:00",
      "version": 6,
      "note": "Plain wording: the sheet's own intro and section notes cut to what is needed to build it (owner: \"all of that bothers me\"). Cards, tables and every typed value unchanged."
+    },
+    {
+     "at": "2026-12-11T20:05:00.000Z",
+     "version": 7,
+     "note": "After the independent check: 3 + 5 in turn, 15, 20, 21, two more stops"
     }
    ]
   },
@@ -1371,6 +1376,11 @@
      "at": "2026-12-11T19:35:00.000Z",
      "version": 7,
      "note": "12 and 19 as one circuit, 9 buses"
+    },
+    {
+     "at": "2026-12-11T20:05:00.000Z",
+     "version": 8,
+     "note": "After the independent check: 3 + 5 in turn, 15, 20, 21, two more stops"
     }
    ]
   },
@@ -5803,6 +5813,11 @@
      "at": "2026-12-11T19:35:00.000Z",
      "version": 4,
      "note": "12 and 19 as one circuit, 9 buses"
+    },
+    {
+     "at": "2026-12-11T20:05:00.000Z",
+     "version": 5,
+     "note": "After the independent check: 3 + 5 in turn, 15, 20, 21, two more stops"
     }
    ]
   }
