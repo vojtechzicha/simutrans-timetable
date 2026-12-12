@@ -1198,7 +1198,7 @@
   {
    "file": "Olomouc Tram Peak Fleet.html",
    "name": "Olomouc trams",
-   "status": "active",
+   "status": "superseded",
    "modes": [
     "tram"
    ],
@@ -1270,12 +1270,13 @@
      "version": 7,
      "note": "After the independent check: 3 + 5 in turn, 15, 20, 21, two more stops"
     }
-   ]
+   ],
+   "supersededBy": "olomouc"
   },
   {
    "file": "Olomouc Bus Peak Fleet.html",
    "name": "Olomouc buses",
-   "status": "active",
+   "status": "superseded",
    "modes": [
     "bus"
    ],
@@ -1382,7 +1383,8 @@
      "version": 8,
      "note": "After the independent check: 3 + 5 in turn, 15, 20, 21, two more stops"
     }
-   ]
+   ],
+   "supersededBy": "olomouc"
   },
   {
    "file": "Olomouc Tram Termini.html",
@@ -2468,7 +2470,7 @@
   {
    "file": "Pardubice MHD Peak Sheet.html",
    "name": "Pardubice trolleybuses + buses",
-   "status": "active",
+   "status": "superseded",
    "modes": [
     "trolleybus",
     "bus"
@@ -2554,7 +2556,8 @@
      "version": 5,
      "note": "Plain wording: the sheet's own intro and section notes cut to what is needed to build it (owner: \"all of that bothers me\"). Cards, tables and every typed value unchanged."
     }
-   ]
+   ],
+   "supersededBy": "pardubice"
   },
   {
    "file": "pardubice-mhd.html",
@@ -5779,14 +5782,14 @@
    "planId": "benesovsko"
   },
   {
-   "file": "Pilot Olomouc.html",
-   "name": "Pilot: Olomouc",
-   "status": "pilot",
+   "file": "Olomouc.html",
+   "name": "Olomouc",
+   "status": "active",
    "modes": [
     "tram",
     "bus"
    ],
-   "region": "Pilots to approve",
+   "region": "Olomoucký kraj",
    "kind": "kraj",
    "summary": "Trams and buses of Olomouc on one page, with the stops of every line in the order to build them.",
    "pipeline": "pipeline/kraj",
@@ -5819,19 +5822,27 @@
      "at": "2026-12-11T20:05:00.000Z",
      "version": 5,
      "note": "After the independent check: 3 + 5 in turn, 15, 20, 21, two more stops"
+    },
+    {
+     "at": "2026-12-12T00:30:00.000Z",
+     "version": 6,
+     "note": "approved: the regular Olomouc page"
     }
    ],
-   "planId": "olomouc"
+   "planId": "olomouc",
+   "previousFiles": [
+    "Pilot Olomouc.html"
+   ]
   },
   {
-   "file": "Pilot Svitavsko.html",
-   "name": "Pilot: Svitavsko",
-   "status": "pilot",
+   "file": "Svitavsko.html",
+   "name": "Svitavsko",
+   "status": "active",
    "modes": [
     "bus",
     "rail"
    ],
-   "region": "Pilots to approve",
+   "region": "Pardubický kraj",
    "kind": "kraj",
    "summary": "A region designed from nothing: the town buses, regional buses, a coach and the trains of okres Svitavy on one page.",
    "pipeline": "pipeline/kraj",
@@ -5844,9 +5855,117 @@
      "at": "2026-12-11T19:35:00.000Z",
      "version": 1,
      "note": "first pilot, after the independent check"
+    },
+    {
+     "at": "2026-12-12T00:30:00.000Z",
+     "version": 2,
+     "note": "approved: a regular page; 910 by Rudoltice moved to Orlickoústecko (910 + 870)"
     }
    ],
-   "planId": "svitavsko"
+   "planId": "svitavsko",
+   "previousFiles": [
+    "Pilot Svitavsko.html"
+   ]
+  },
+  {
+   "file": "Pardubicko.html",
+   "name": "Pardubicko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Pardubický kraj",
+   "kind": "kraj",
+   "planId": "pardubicko",
+   "summary": "Regional buses, the Přelouč town line, a coach and the trains of okres Pardubice.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 pardubicko/scripts/run.py --audits; python3 kraj/roster.py <sheet> registers/PAK/2026-12-11 --after <sheets before>; python3 kraj/new_spec.py <sheet> --force; python3 kraj/build.py <sheet>; python3 kraj/check.py <sheet>",
+   "vehicleDay": "Fri 11 Dec 2026 (records)",
+   "networkDate": "Tue 15 Dec 2026 (trains: 11–15 Jan 2027)",
+   "notes": "Per-kraj sheet (kb/plan-per-kraj.md): designed with the bus method, checked alone and with the other sheets of the kraj.",
+   "publishes": [
+    {
+     "at": "2026-12-12T00:30:00.000Z",
+     "version": 1,
+     "note": "first page of the Pardubický kraj, after the independent and kraj checks"
+    }
+   ]
+  },
+  {
+   "file": "Chrudimsko.html",
+   "name": "Chrudimsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Pardubický kraj",
+   "kind": "kraj",
+   "planId": "chrudimsko",
+   "summary": "Town buses of Chrudim, regional buses and trains of okres Chrudim.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 chrudimsko/scripts/run.py --audits; python3 kraj/roster.py <sheet> registers/PAK/2026-12-11 --after <sheets before>; python3 kraj/new_spec.py <sheet> --force; python3 kraj/build.py <sheet>; python3 kraj/check.py <sheet>",
+   "vehicleDay": "Fri 11 Dec 2026 (records)",
+   "networkDate": "Tue 15 Dec 2026 (trains: 11–15 Jan 2027)",
+   "notes": "Per-kraj sheet (kb/plan-per-kraj.md): designed with the bus method, checked alone and with the other sheets of the kraj.",
+   "publishes": [
+    {
+     "at": "2026-12-12T00:30:00.000Z",
+     "version": 1,
+     "note": "first page of the Pardubický kraj, after the independent and kraj checks"
+    }
+   ]
+  },
+  {
+   "file": "Orlickoústecko.html",
+   "name": "Orlickoústecko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Pardubický kraj",
+   "kind": "kraj",
+   "planId": "orlickoustecko",
+   "summary": "Town buses of Ústí nad Orlicí, regional buses and trains of okres Ústí nad Orlicí.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 orlickoustecko/scripts/run.py --audits; python3 kraj/roster.py <sheet> registers/PAK/2026-12-11 --after <sheets before>; python3 kraj/new_spec.py <sheet> --force; python3 kraj/build.py <sheet>; python3 kraj/check.py <sheet>",
+   "vehicleDay": "Fri 11 Dec 2026 (records)",
+   "networkDate": "Tue 15 Dec 2026 (trains: 11–15 Jan 2027)",
+   "notes": "Per-kraj sheet (kb/plan-per-kraj.md): designed with the bus method, checked alone and with the other sheets of the kraj.",
+   "publishes": [
+    {
+     "at": "2026-12-12T00:30:00.000Z",
+     "version": 1,
+     "note": "first page of the Pardubický kraj, after the independent and kraj checks"
+    }
+   ]
+  },
+  {
+   "file": "Pardubice.html",
+   "name": "Pardubice",
+   "status": "active",
+   "modes": [
+    "trolleybus",
+    "bus"
+   ],
+   "region": "Pardubický kraj",
+   "kind": "kraj",
+   "planId": "pardubice",
+   "summary": "Trolleybuses and buses of Pardubice (DPMP), on the timetable of 15 Dec 2026, each line with its stops.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 pardubice/scripts/run.py --state 2026-12-15; python3 kraj/pardubice_stops.py; python3 kraj/build.py pardubice; python3 kraj/check.py pardubice",
+   "vehicleDay": "Fri 25 Sep 2026",
+   "networkDate": "Tue 15 Dec 2026 (trains: 11–15 Jan 2027)",
+   "notes": "Per-kraj sheet (kb/plan-per-kraj.md): designed with the bus method, checked alone and with the other sheets of the kraj.",
+   "publishes": [
+    {
+     "at": "2026-12-12T00:30:00.000Z",
+     "version": 1,
+     "note": "first page of the Pardubický kraj, after the independent and kraj checks"
+    }
+   ]
   }
  ]
 }

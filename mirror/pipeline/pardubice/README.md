@@ -7,6 +7,7 @@ One sheet for both modes: trolleybus lines and bus lines are separate groups, an
 | State file | Network | Vehicles | Built |
 |---|---|---|---|
 | `states/2026-09-29.json` | Tue 29 Sep 2026 (CIS JŘ JDF export of 28 Sep) | Fri 25 Sep 2026 | 29 Sep 2026, session simutrans-timetable-a2 |
+| `states/2026-12-15.json` | Tue 15 Dec 2026 (JDF exports of 11 Dec in `../cr-plan/data/raw/jdf/2026-12-11`; line 90 Fri 18 Dec) | Fri 25 Sep 2026 (no newer records) | 11 Dec 2026, written by `scripts/new_state_2026_12_15.py`; feeds the per-kraj page `Pardubice.html` (`../kraj/sheets/pardubice.json`) |
 
 ```
 cd pipeline/pardubice/scripts
@@ -115,3 +116,23 @@ New decisions (29 Sep 2026):
 ## Sheet wording
 
 Sheet wording (2 Dec 2026, `kb/rules/sheet-wording.md` in the timetable repo): the page keeps a short intro, how to type the values, legends and facts to act on; how it was built lives here, not on the page. The page shows the state's `texts`; the longer texts used before, including the "Method and sources" section, are kept in `_texts_record`.
+
+## 15 Dec 2026 state (per-kraj page)
+
+`scripts/new_state_2026_12_15.py` writes it from the 29 Sep state; its docstring lists every change. Run the scripts with `python3 -I`
+(they read downloaded exports). Both states write `Pardubice MHD Peak Sheet.html`: run 29 Sep first if you need it, 15 Dec last.
+Script additions, all inert for the 29 Sep state (it rebuilds byte-identical): `circuits` and `need_overrides` (03), `pin_units` (04),
+`reference_patch` and clock-time "real" labels for intervals that do not divide 60 (05).
+- Timetable: 13 back over the provisional bridge (Ohrazenice :05); 12 to Úhřetice again; 90 Fridays/Sundays (Fri 18 Dec used);
+  small stop changes on 6, 9, 16; renamed stops. Other lines have the same trips.
+- Rules of 11 Dec applied: new Simutrans lines 3U, 30Oh, 12U, 18Z, 28V and the 10N circuit (Nemošice / Ostřešany, park in turn);
+  no every-1440 rows (16 every 180, 22 and 24 hourly, 23, 25 and 90 every 480); 15 every 36 and 28 every 45 (sized by
+  `pattern_need`, the old rows needed 4 buses for 2); 12 Černá rows re-set (16:38 is an Úhřetice trip).
+- Sizing (`size_from_pattern`, after the independent check): every Simutrans line from its typed slots with `pattern_need` (no turn under
+  2 min); the main line keeps at least the on-road count less its branches; 88 set to 1 by hand. 13 = 7, 2 = 2, 12 = 1 + 2 on road. Total 90.
+- After the check: 33R removed (Stavební škola is school days only); 902 and 906 modelled (in the 15 Dec export; only the old sheet says
+  they ended); 8S :31/:51; 6H :17; 12 Černá hourly :03 / :36; 12M stays :51 (at :50 it needs 2 buses); 406 and 409 on line 3.
+- Vehicles: 25 Sep records; a line whose need is unchanged keeps its cars; 406 and 409 on line 3 (pin_units); 18 and 18Z take
+  line 30's logged surplus battery trolleybuses (`records_of` 18 -> 30, a choice: 18 has no record as a trolleybus line).
+- Switching: none regular (8 + 88 FIFO 3 hand-overs, 23 -> 25 once; hub constant waits are pulses). Details in the state script docstring.
+- Stop lists: `../kraj/pardubice_stops.py` -> `../kraj/data/pardubice_stops.json`.

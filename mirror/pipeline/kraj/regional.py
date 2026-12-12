@@ -31,7 +31,9 @@ def full(x):
     for a, b in FULL: x = x.replace(a, b)
     x = re.sub(r'\s*-\s*', ' – ', x); x = re.sub(r',(?=\S)', ', ', x); return re.sub(r'\s+', ' ', x)
 
-OPER = lambda o: 'ZDAR' if o.startswith('ZDAR') else 'Zlatovánek' if 'Zlatov' in o else 'RETROBUS Line' if 'RETRO' in o else 'BusLine Pardubicko'
+def OPER(o):
+    """the operator as the timetable names it, without the legal form"""
+    return re.sub(r',?\s*(spol\.\s*)?(s\.?\s*r\.\s*o\.|a\.\s*s\.|Sp\. z o\.o\.)\s*$', '', o).strip()
 class Region:
     def __init__(s, folder):
         D = os.path.join(PIPE, folder, 'data', 'derived'); ld = lambda n: json.load(open(os.path.join(D, n), encoding='utf-8'))
@@ -90,8 +92,9 @@ class Region:
         return f'<h2 id="pak">Pak128 objects</h2><p class="sub">"To draw" objects do not exist yet; they go on the list for the art session.</p><div class="types"><table class="tlist"><thead><tr><th>Type and paint</th><th>Object</th><th class="n">Buses</th></tr></thead><tbody>{r}</tbody></table></div>'
     def ops_html(s):
         g = collections.defaultdict(list)
-        for op, ga, v, n in s.units: g[(op, ga)].append((v, n))
+        for op, ga, v, n in s.units: g[(op, 'extra' if v['num'].startswith('extra ') else ga)].append((v, n))
+        nx = sum(1 for _, _, v, _ in s.units if v['num'].startswith('extra '))
         h = ''
         for (op, ga), us in sorted(g.items(), key=lambda x: -len(x[1])):
-            h += f'<div class="depot"><header><h3>{E(op)}<small>{E("garage " + ga) if ga else "garage not in the register"}</small></h3><b class="core">{len(us)}</b></header><ul class="vs">' + ''.join(f'<li class="v {"seen" if v["src"] == "seen" else "added"}"><span class="num veh" data-v="{E(v["num"])}"><b>{E(v["num"])}</b> · line {E(n)}</span><span class="vt">{E(v["type"])}</span></li>' for v, n in sorted(us, key=lambda u: u[0]['num'])) + '</ul></div>'
-        return f'<h2 id="depots">Operators</h2><div class="depots">{h}</div>'
+            h += f'<div class="depot"><header><h3>{E(op)}<small>{"extra buses: no free bus of the operator was left, so these are buses it does not have" if ga == 'extra' else E("garage " + ga) if ga else "garage not in the register"}</small></h3><b class="core">{len(us)}</b></header><ul class="vs">' + ''.join(f'<li class="v {"seen" if v["src"] == "seen" else "added"}"><span class="num veh" data-v="{E(v["num"])}"><b>{E(v["num"])}</b> · line {E(n)}</span><span class="vt">{E(v["type"])}</span></li>' for v, n in sorted(us, key=lambda u: u[0]['num'])) + '</ul></div>'
+        return f'<h2 id="depots">Operators</h2>' + (f'<p class="sub">{nx} buses are extra: the game runs every line all day, which takes more buses than the operator has. Each is its commonest type.</p>' if nx else '') + f'<div class="depots">{h}</div>'

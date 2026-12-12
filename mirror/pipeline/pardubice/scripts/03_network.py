@@ -136,6 +136,12 @@ for grp, L in order:
         rts = [t['arr'] - t['dep'] for t in ts]
         brs.append(dict(a=a, b=b, loop=len(p) == 1, need=cn[0], cycle=cn[1], how=how, trips=len(ts),
                         runtime=round(sum(rts) / len(rts)) if rts else None))
+    # hand-set circuits (state.circuits, added 11 Dec 2026): one bus that runs two ends of a line in turn (Plzeň 4 / Olomouc 31
+    # rule), e.g. Hlavní nádraží – Nemošice – Hlavní nádraží – Ostřešany, park; its legs in typing order, its need set by hand
+    for c in [c for c in S.get('circuits', []) if c['line'] == L]:
+        brs.append(dict(a=c['legs'][0][0], b=c['legs'][0][1], loop=False, legs=[tuple(x) for x in c['legs']], need=c['need'],
+                        cycle=c.get('cycle'), how=c.get('how', 'circuit'), trips=0, runtime=None, cid=c['id'], cname=c['name']))
+        for x in c['legs']: chosen.append((frozenset(x), []))
     # on the road at once in the reference hour (brief rule d)
     rt_ = [t for t in tr if not ({t['o'], t['d']} & DEPOTS)]
     onroad = max(sum(1 for t in rt_ if t['dep'] <= m < t['arr'] + lay.get(t['d'], S['layover'])) for m in range(t0, t0 + 60))
@@ -148,6 +154,9 @@ for grp, L in order:
         far = b['b'] if not b['loop'] else b['a']
         b['id'] = L if i == 0 else S.get('branch_ids', {}).get(f"{L}|{far}", L + far[0])
         b['name'] = f"{b['a']} – {b['b']}" if not b['loop'] else f"{b['a']} (loop)"
+        if b.get('cid'): b['id'], b['name'] = b['cid'], b['cname']
+        no = S.get('need_overrides', {}).get(b['id'])
+        if no: b['need'], b['need_why'] = no[0], no[1]; b.pop('onroad_extra', None); b.pop('min_one', None)
     # --- not modelled patterns (not in any chosen pair), and merged minutes per origin
     chosen_p = [p for p, _ in chosen]
     notm = []
@@ -156,7 +165,7 @@ for grp, L in order:
         notm.append(dict(o=a, d=b_, n=len(ts), deps=sorted(hhmm(t['dep']) for t in ts), depot=bool({a, b_} & DEPOTS)))
     # --- schedule rows
     for i, b in enumerate(brs):
-        ents = [(b['a'], b['b'])] if b['loop'] else [(b['a'], b['b']), (b['b'], b['a'])]
+        ents = b['legs'] if b.get('legs') else [(b['a'], b['b'])] if b['loop'] else [(b['a'], b['b']), (b['b'], b['a'])]
         rows = []
         for o, d in ents:
             own = sorted(t['dep'] for t in tr if t['o'] == o and t['d'] == d)
@@ -190,7 +199,29 @@ for grp, L in order:
                 row = dict(stop=o, to=d, every=None, hour=[x % 60 for x in real16], deps=[hhmm(x) for x in allm if W[0] <= x < W[1]])
             rows.append(row)
         b['rows'] = rows
-        sim.append(dict(id=b['id'], line=L, group=grp, main=i == 0, **{k: v for k, v in b.items() if k != 'id'}))
+        if not S.get('size_from_pattern'): sim.append(dict(id=b['id'], line=L, group=grp, main=i == 0, **{k: v for k, v in b.items() if k != 'id'}))
+    if S.get('size_from_pattern'):
+        # (state flag, 11 Dec 2026) every Simutrans line is sized from its typed slots with the shared pattern_need (a vehicle followed
+        # round the slots, real running times, no turn under the 2-min game minimum); the main line still gets at least the most of the
+        # DPMP line's trips on the road at once less its branches' needs (brief rule d); a need set by hand (need_overrides) wins
+        from common import tl
+        import statistics
+        def run(o, d):
+            for lo, hi in ((t0 - 60, t0 + 120), (t0 - 180, t0 + 180), (0, 2000)):
+                r = [t['arr'] - t['dep'] for t in tr if t['o'] == o and t['d'] == d and lo <= t['dep'] < hi]
+                if r: return int(round(statistics.median(r)))
+        for b in brs:
+            R_ = b['rows']
+            n, cyc, _w = tl.pattern_need([dict(every=r['every'], real=set(r['real'])) for r in R_], [run(r['stop'], r['to']) for r in R_],
+                                         [max(2, lay.get(r['stop'], S['layover'])) for r in R_], t0)
+            for k in ('onroad_extra', 'min_one'): b.pop(k, None)
+            b.update(need=n, cycle=cyc, how='typed slots', pattern=n)
+        extra = onroad - sum(b['need'] for b in brs)
+        if extra > 0: brs[0]['need'] += extra; brs[0]['onroad_extra'] = extra
+        for b in brs:
+            no = S.get('need_overrides', {}).get(b['id'])
+            if no: b['need'], b['need_why'] = no[0], no[1]; b.pop('onroad_extra', None)
+        for i, b in enumerate(brs): sim.append(dict(id=b['id'], line=L, group=grp, main=i == 0, **{k: v for k, v in b.items() if k != 'id'}))
     out[L] = dict(group=grp, traction=T[L]['traction'], day=T[L]['day'], t0=t0, variants=V, simutrans=[b['id'] for b in brs],
                   not_modelled=notm, onroad=onroad)
     print(f"{L:>3} {grp[:5]:5} on-road {onroad:2}  " + '  '.join(f"{b['id']}: {b['a'][:14]}–{b['b'][:14]} need {b['need']} ({b['how'][:10]}{', +%d on road' % b['onroad_extra'] if b.get('onroad_extra') else ''})" for b in brs))

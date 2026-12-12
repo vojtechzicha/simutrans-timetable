@@ -1,0 +1,320 @@
+{
+ "slug": "orlickoustecko",
+ "page_title": "Orlickoústecko",
+ "output": "Orlickoústecko.html",
+ "title": "Orlickoústecko",
+ "eyebrow": "Pardubický kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded up to 11 Dec · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses and trains of Orlickoústecko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@orlickoustecko",
+     "l-705100",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@orlickoustecko",
+     "l-243",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-860",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-870",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-900",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-902",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-903",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-904",
+     {
+      "label": "904 + 907"
+     }
+    ],
+    [
+     "@orlickoustecko",
+     "l-905",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-906",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-911",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-912",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-913",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-920",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-922",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-923",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-924",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-925",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-926",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-927",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-930",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-931",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-932",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-933",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-934",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-935",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-940",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-943",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-950",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-951",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-953",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-954",
+     {
+      "label": "954 + 950"
+     }
+    ],
+    [
+     "@orlickoustecko",
+     "l-961",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-962",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-963",
+     {
+      "label": "963 + 960"
+     }
+    ],
+    [
+     "@orlickoustecko",
+     "l-964",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-970",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-971",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-972",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-973",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-980",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-982",
+     {}
+    ],
+    [
+     "@orlickoustecko",
+     "l-991",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@orlickoustecko_rail",
+     "l024",
+     {}
+    ],
+    [
+     "@orlickoustecko_rail",
+     "l024m",
+     {}
+    ],
+    [
+     "@orlickoustecko_rail",
+     "l025",
+     {}
+    ],
+    [
+     "@orlickoustecko_rail",
+     "lex32",
+     {
+      "lead": "In the game the line exists as Ex32/1 without trains, turning at Kolín – odstavné koleje sever; Sp024/2 is also there without trains. Build the built part below from Praha odstavné nádraží, and delete or reuse those two."
+     }
+    ],
+    [
+     "@orlickoustecko_rail",
+     "l270l",
+     {
+      "lead": "<b>In the game already</b> as Os270/2 (2 trains, on no sheet before). To type: Česká Třebová offset 6 → 8, Also at 31 → 35; Lanškroun Also at 28 → 31. Stops and trains stay."
+     }
+    ],
+    [
+     "@orlickoustecko_rail",
+     "l270z",
+     {
+      "lead": "<b>In the game already</b> as Os270/1 (1 train, on no sheet before). To type: Rudoltice v Čechách offset 78 → 83; Zábřeh na Moravě offset 11 → 10. Stops and train stay. On weekdays it does not couple with the Lanškroun trains at Rudoltice (vagonweb: only Fri – Sun)."
+     }
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">The real buses have no regular pattern on these lines; these typed departures have no real bus within 3 minutes:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>910 + 870</b> from Svitavy, autobusové nádraží: no real bus within 3 minutes of 13:05, 17:05.</li><li><b>910 + 870</b> from Lanškroun, autobusové nádraží: no real bus within 3 minutes of 12:45, 13:45, 14:45.</li><li><b>910 + 870</b> from Moravská Třebová, autobusové nádraží: no real bus within 3 minutes of 12:35, 17:35.</li><li><b>910 + 870</b> from Lanškroun, autobusové nádraží: no real bus within 3 minutes of 16:20, 17:20, 18:20.</li><li><b>860</b> from Lanškroun, autobusové nádraží: no real bus within 3 minutes of 14:40, 17:40.</li><li><b>860</b> from Moravská Třebová, autobusové nádraží: no real bus within 3 minutes of 17:45.</li><li><b>904 + 907</b> from Dolní Čermná, náměstí: no real bus within 3 minutes of 18:01.</li><li><b>904 + 907</b> from Ústí nad Orlicí, autobusové nádraží: no real bus within 3 minutes of 12:38, 15:38.</li><li><b>904 + 907</b> from Lanškroun, autobusové nádraží: no real bus within 3 minutes of 12:46, 17:46.</li><li><b>911</b> from Lanškroun, autobusové nádraží: no real bus within 3 minutes of 17:36.</li><li><b>911</b> from Letohrad, autobusové nádraží: no real bus within 3 minutes of 14:36, 17:36.</li><li><b>912</b> from Lanškroun, autobusové nádraží: no real bus within 3 minutes of 18:29.</li><li><b>913</b> from Lanškroun, autobusové nádraží: no real bus within 3 minutes of 17:36.</li><li><b>913</b> from Letohrad, autobusové nádraží: no real bus within 3 minutes of 17:41.</li><li><b>913 Dolní Čermná</b> from Lanškroun, autobusové nádraží: no real bus within 3 minutes of 16:36.</li><li><b>913 Dolní Čermná</b> from Dolní Čermná, náměstí: no real bus within 3 minutes of 17:05.</li><li><b>934</b> from Lanškroun, autobusové nádraží: no real bus within 3 minutes of 12:40, 13:35, 17:35.</li><li><b>934</b> from Česká Třebová, Terminál Jana Pernera: no real bus within 3 minutes of 12:37, 17:37.</li><li><b>935</b> from Česká Třebová, Terminál Jana Pernera: no real bus within 3 minutes of 12:33, 15:33, 17:33.</li><li><b>935</b> from Ostrov, pošta: no real bus within 3 minutes of 13:06, 16:06, 18:06.</li><li><b>964 Jablonné</b> from Jablonné nad Orlicí, autobusová stanice: no real bus within 3 minutes of 12:30, 16:30, 18:30.</li><li><b>950 + 980</b> from Lanškroun, autobusové nádraží: no real bus within 3 minutes of 13:37, 17:37.</li><li><b>950 + 980</b> from Králíky, autobusová stanice: no real bus within 3 minutes of 17:38.</li><li><b>950 + 980</b> from Králíky, autobusová stanice: no real bus within 3 minutes of 13:22, 17:22.</li><li><b>953</b> from Králíky, autobusová stanice: no real bus within 3 minutes of 17:43.</li><li><b>953</b> from Králíky, Dolní Hedeč, klášter: no real bus within 3 minutes of 17:53.</li><li><b>953</b> from Králíky, Horní Lipka, konečná: no real bus within 3 minutes of 18:21.</li><li><b>954 + 950</b> from Králíky, autobusová stanice: no real bus within 3 minutes of 16:41.</li><li><b>954 + 950</b> from Červená Voda, obecní úřad: no real bus within 3 minutes of 17:04.</li><li><b>954 + 950</b> from Králíky, autobusová stanice: no real bus within 3 minutes of 17:22.</li><li><b>961</b> from Jablonné nad Orlicí, autobusová stanice: no real bus within 3 minutes of 13:50.</li><li><b>961</b> from Jamné nad Orlicí, Na brodě: no real bus within 3 minutes of 12:35, 14:05.</li><li><b>962</b> from Jablonné nad Orlicí, autobusová stanice: no real bus within 3 minutes of 17:25.</li><li><b>962</b> from Sobkovice, kostel: no real bus within 3 minutes of 17:35.</li><li><b>962</b> from Jablonné nad Orlicí, autobusová stanice: no real bus within 3 minutes of 12:50, 16:50.</li><li><b>963 + 960</b> from Jablonné nad Orlicí, autobusová stanice: no real bus within 3 minutes of 18:10.</li><li><b>963 + 960</b> from Letohrad, autobusové nádraží: no real bus within 3 minutes of 12:32, 13:32.</li><li><b>970</b> from Letohrad, autobusové nádraží: no real bus within 3 minutes of 12:36, 14:36, 17:36.</li><li><b>970</b> from Žamberk, autobusové nádraží: no real bus within 3 minutes of 13:05, 17:05, 18:05.</li><li><b>971</b> from Letohrad, kulturní dům: no real bus within 3 minutes of 13:30, 17:30.</li><li><b>971</b> from České Petrovice, křižovatka na Adam: no real bus within 3 minutes of 12:34.</li><li><b>972</b> from Ústí nad Orlicí, autobusové nádraží: no real bus within 3 minutes of 14:51.</li><li><b>972</b> from Letohrad, autobusové nádraží: no real bus within 3 minutes of 13:32.</li><li><b>972 Žampach</b> from Ústí nad Orlicí, autobusové nádraží: no real bus within 3 minutes of 13:36, 17:36.</li><li><b>972 Žampach</b> from Letohrad, autobusové nádraží: no real bus within 3 minutes of 12:32, 14:32.</li><li><b>973</b> from Ústí nad Orlicí, autobusové nádraží: no real bus within 3 minutes of 12:41, 16:41, 17:41.</li><li><b>973</b> from Letohrad, autobusové nádraží: no real bus within 3 minutes of 12:59, 15:59, 16:59, 17:59.</li><li><b>902</b> from Rokytnice v Orlických horách, železniční stanice: no real bus within 3 minutes of 13:00, 14:00, 18:00.</li><li><b>900</b> from Česká Třebová, Terminál Jana Pernera: no real bus within 3 minutes of 18:02.</li><li><b>900</b> from Ústí nad Orlicí, autobusové nádraží: no real bus within 3 minutes of 16:18, 16:48, 17:18, 17:48, 18:18.</li><li><b>903</b> from Vysoké Mýto, autobusové nádraží: no real bus within 3 minutes of 18:15.</li><li><b>903</b> from Ústí nad Orlicí, autobusové nádraží: no real bus within 3 minutes of 18:17.</li><li><b>905</b> from Ústí nad Orlicí, autobusové nádraží: no real bus within 3 minutes of 16:16, 18:16.</li><li><b>930</b> from Litomyšl, autobusové nádraží: no real bus within 3 minutes of 13:28, 17:28.</li><li><b>930 :40</b> from Česká Třebová, Terminál Jana Pernera: no real bus within 3 minutes of 13:40.</li><li><b>930 :40</b> from Litomyšl, autobusové nádraží: no real bus within 3 minutes of 12:58, 16:58.</li><li><b>930 Svinná</b> from Litomyšl, autobusové nádraží: no real bus within 3 minutes of 12:43.</li><li><b>932</b> from Česká Třebová, Terminál Jana Pernera: no real bus within 3 minutes of 18:21.</li><li><b>932 Řetůvka</b> from Česká Třebová, Terminál Jana Pernera: no real bus within 3 minutes of 17:20.</li><li><b>932 Řetůvka</b> from Řetůvka, křižovatka: no real bus within 3 minutes of 17:50.</li><li><b>932 Sloupnice</b> from Vysoké Mýto, autobusové nádraží: no real bus within 3 minutes of 17:33.</li><li><b>932 Sloupnice</b> from Sloupnice, autobusová stanice: no real bus within 3 minutes of 18:03.</li><li><b>933</b> from Česká Třebová, Terminál Jana Pernera: no real bus within 3 minutes of 13:10.</li><li><b>MHD Ústí nad Orlicí, bus station first</b> from Ústí nad Orlicí, železniční stanice: no real bus within 3 minutes of 18:25.</li><li><b>MHD Ústí nad Orlicí, Hylváty first</b> from Ústí nad Orlicí, železniční stanice: no real bus within 3 minutes of 18:25.</li><li><b>MHD Ústí nad Orlicí, Hylváty first</b> from Ústí nad Orlicí, Kerhartice, splav: no real bus within 3 minutes of 12:41.</li><li><b>MHD Ústí nad Orlicí, Hylváty first</b> from Ústí nad Orlicí, železniční stanice: no real bus within 3 minutes of 13:47.</li><li><b>940</b> from Ústí nad Orlicí, autobusové nádraží: no real bus within 3 minutes of 12:46.</li><li><b>940 Sloupnice</b> from Choceň, kino: no real bus within 3 minutes of 16:25, 18:25.</li><li><b>940 Sloupnice</b> from Sloupnice, autobusová stanice: no real bus within 3 minutes of 17:04.</li><li><b>925</b> from Vysoké Mýto, autobusové nádraží: no real bus within 3 minutes of 17:30.</li><li><b>925</b> from Luže, autobusová stanice: no real bus within 3 minutes of 18:20.</li><li><b>927</b> from Jenišovice, obecní úřad: no real bus within 3 minutes of 12:38.</li></ul>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>241:</b> One morning trip, Žamberk 7:22 to Rokytnice through Kunvald; every stop is on 902.</li><li><b>866:</b> One evening trip, Lanškroun 22:30 to Rychnov na Moravě through Luková and Trpík; its stops are on 934, 860 and on 910 Luková of the Svitavsko sheet (Trpík).</li><li><b>915:</b> Two afternoon trips, Lanškroun 14:46 to Bystřec through Horní and Dolní Čermná, back 15:25; every stop is on 913 and 912.</li><li><b>917 Horní Heřmanice – Cotkytle – Tatenice – Lanškroun and 968 Jablonné – Sobkovice:</b> They ended on 12 December 2026. Cotkytle and Strážná are now on 871 (with 870), the Horní Heřmanice stops on 950 and 964, Sobkovice on 962; Sázava, SZP has no bus any more.</li><li><b>Also in the okres, on the sheets of their own region (licences):</b> 700703 (Chrudimsko); 650611, 650614, 650615 (Pardubicko); 780853 (Prostějovsko); 661201, 661202, 661203, 661222, 661931, 661981 (Rychnovsko); 680036, 680805, 680814, 680818, 680819, 680830, 680901, 680910, 700921 (Svitavsko); 580924 (Teplicko · Mostecko); 930279, 932273, 932287 (Zábřežsko · Mohelnicko); 930227 (Šumpersko · Jesenicko).</li><li><b>024:</b> the short trains Ústí nad Orlicí – Letohrad, – Jablonné nad Orlicí and – Králíky (early, late, and Ústí 16:41 to Králíky); the Sp Ústí nad Orlicí 8:44 – Hanušovice and Hanušovice 18:03 – Ústí nad Orlicí, one a day each way.</li><li><b>270 Lanškroun:</b> the early short trains Lanškroun – Rudoltice v Čechách and Rudoltice 14:43 – Lanškroun (one train a day).</li><li><b>270 Zábřeh:</b> the early trains Zábřeh na Moravě – Česká Třebová (4:40, 5:50), Česká Třebová 5:01 – Zábřeh na Moravě and Česká Třebová 14:27 – Zábřeh na Moravě.</li><li><b>018:</b> Vysoké Mýto město – Česká Třebová (14:36, 22:12) and Česká Třebová 22:55 – Vysoké Mýto město.</li><li><b>Ex32:</b> the Praha 8:49 and Międzylesie 16:49 trains, outside the 4-hour pattern.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "orlickoustecko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "orlickoustecko"
+  }
+ ]
+}

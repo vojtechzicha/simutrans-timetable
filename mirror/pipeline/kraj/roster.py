@@ -1,0 +1,114 @@
+"""The buses of every Simutrans line of a new regional sheet -> <folder>/data/derived/roster.json   python3 kraj/roster.py <folder> <register dir>
+(the general form of svitavsko/scripts/roster.py, 11 Dec 2026). --after <folders>: the sheets done before in the kraj; their buses are not used again. Register dir: records_cr.txt (licence: plate x times @ YYMM, from
+seznam-autobusu, read in the owner's Chrome) and fleet.txt (plate|type|operator|garage|paint).
+1. Recorded buses: as many lines as possible get buses recorded on them, and of those assignments the one with the strongest records
+   (times seen, weighted by how recent), one bus one line. Among the Simutrans lines of one public line the longest go to the busiest.
+2. The rest (owner, 11 Dec 2026: the longest buses on the busiest lines): a free bus of the line's operator, from the garage its
+   recorded buses come from (else the operator's garage with most buses on this sheet), longest first for lines with 2 or more
+   departures an hour, the shortest for lines with less than one."""
+import collections, json, os, re, sys
+H = os.path.abspath(sys.argv[1]); R = os.path.abspath(sys.argv[2]); TAKEN = set()   # --after <sheet folder> ...: buses those sheets use already
+for f in sys.argv[sys.argv.index('--after') + 1:] if '--after' in sys.argv else []:
+    TAKEN |= {b['num'] for v in json.load(open(os.path.join(os.path.abspath(f), 'data', 'derived', 'roster.json'), encoding='utf-8'))['lines'].values() for b in v}
+D = os.path.join(H, 'data', 'derived')
+ld = lambda n: json.load(open(os.path.join(D, n), encoding='utf-8'))
+S = ld('schedule.json'); S.pop('_coverage', None); C = ld('line_class.json'); BUSY = {x['sim']: x for x in ld('busy.json')}
+SC = json.load(open(os.path.join(H, 'scope.json'), encoding='utf-8'))
+F = {}; ALL = {}
+for l in open(os.path.join(R, 'fleet.txt'), encoding='utf-8'):
+    if l.strip() and not l.startswith('#'):
+        p, ty, op, g, paint = l.rstrip('\n').split('|'); ALL[p] = dict(num=p, type=ty, operator=op, garage=g, paint=paint)
+        if p not in TAKEN: F[p] = dict(num=p, type=ty, operator=op, garage=g, paint=paint)
+LEN = [('14,5M', 14.5), ('BN 8,5', 8.5), ('Travego 17', 13.9), ('Tourismo 17', 13.9), ('N 1218', 13.7), ('GT-HD', 12.9), ('S 419', 14.0), ('S 417', 13.3), ('S 416', 12.9), ('S 415', 12.2), ('Citaro', 12.1), ('Intouro', 12.1), ('T917', 13.1), ('Dekstra', 11.0), ('TEMSA MD9', 9.5),
+       ('NB 12', 12.0), ('BN 12', 12.0), ('EBN 10,5', 10.5), ('Urbanway 12M', 12.0), ('First FC', 8.0), ('Feniksbus', 7.7), ('CN 12,3', 12.3), ('CN 12', 12.0), ('LE LINE 12M', 12.0), ('LE LINE 13M', 13.0), ('Crossway LE 12M', 12.0), ('Crossway LE 13M', 13.0),
+       ('Crossway 12M', 12.0), ('Crossway 12,8M', 12.8), ('Crossway 13M', 13.0), ('Crossway 10,8M', 10.8), ('Intercity LE 12', 12.0), ('Intercity 13', 13.0),
+       ('12,8M', 12.8), ('13M', 13.0), ('12M', 12.0), ('10,8M', 10.8), ('10,5', 10.5), ('NOVO Citi', 8.0), ('Daily', 7.5), ('First FCLEI', 8.0), ('Master', 6.2), ('18M', 18.0)]
+for v in list(F.values()) + list(ALL.values()): v['len'] = next((x for k, x in LEN if k in v['type']), None)
+REC = {}
+for l in open(os.path.join(R, 'records_cr.txt'), encoding='utf-8'):
+    if l.startswith('#') or ':' not in l: continue
+    lic, rest = l.strip().split(':', 1)
+    for x in filter(None, rest.split(',')):
+        m = re.match(r'(\w{3})(\w+?)x(\d+)@(\d{4})', x)
+        if m: REC.setdefault(lic, {})[f'{m.group(1)} {m.group(2)}'] = (int(m.group(3)), int(m.group(4)))
+LIC = {l: x for x in SC['lines'] for l in x['lic']}
+def short_op(o): return re.sub(r'[^a-z]', '', re.sub(r',? (spol\. )?s\.? ?r\.? ?o\.?|,? a\.? ?s\.?$', '', o).lower())   # a key: 'CAR - TOUR spol. s r.o.' = 'CAR-TOUR'
+key2lic = {L: C[L]['lics'] for L in C}
+sims = []
+for L, x in S.items():
+    for s in x['sim']:
+        ls = sorted({l for g in s['legs'] for l in g['lines']} | {L}); lics = sorted({k for l in ls for k in key2lic.get(l, [])})
+        b = BUSY.get(s['name'], {})
+        sims.append(dict(card=L, name=s['name'], need=s['need'], lics=lics, op=short_op(LIC[key2lic[L][0]]['operator']), busy=b.get('model', 0), minutes=b.get('minutes', 0)))
+w = lambda n, d: n * (1.0 if d < 2501 else 2.0 if d < 2507 else 4.0 if d < 2601 else 6.0)
+def ok_rec(sim, p, d):   # an old record of another operator's bus (a loan, a bus now elsewhere) is no evidence (check, 11 Dec 2026)
+    return short_op(F[p]['operator']) == sim['op'] or d >= 2601
+def wt(sim, p): return max((w(*REC[l][p]) for l in sim['lics'] if p in REC.get(l, {}) and ok_rec(sim, p, REC[l][p][1])), default=0)
+used = {}
+slots = [s for s in sims for _ in range(s['need'])]; buses = sorted({p for v in REC.values() for p in v if p in F}); n = len(slots); m = len(buses) + n
+INF = float('inf'); cost = [[-(1000 + wt(s, p)) if wt(s, p) else 0 for p in buses] + [0] * n for s in slots]
+u, v_, pm, way = [0] * (n + 1), [0] * (m + 1), [0] * (m + 1), [0] * (m + 1)
+for i in range(1, n + 1):                                  # Hungarian method, minimum cost
+    pm[0] = i; j0 = 0; mn = [INF] * (m + 1); dn = [False] * (m + 1)
+    while True:
+        dn[j0] = True; i0 = pm[j0]; delta = INF; j1 = 0
+        for j in range(1, m + 1):
+            if not dn[j]:
+                cur = cost[i0 - 1][j - 1] - u[i0] - v_[j]
+                if cur < mn[j]: mn[j] = cur; way[j] = j0
+                if mn[j] < delta: delta = mn[j]; j1 = j
+        for j in range(m + 1):
+            if dn[j]: u[pm[j]] += delta; v_[j] -= delta
+            else: mn[j] -= delta
+        j0 = j1
+        if pm[j0] == 0: break
+    while j0:
+        j1 = way[j0]; pm[j0] = pm[j1]; j0 = j1
+for j in range(1, len(buses) + 1):
+    if pm[j] and cost[pm[j] - 1][j - 1]: used[buses[j - 1]] = slots[pm[j] - 1]['name']
+assign = collections.defaultdict(list)
+for p, nm in used.items(): assign[nm].append(p)
+same = collections.defaultdict(list)
+for s in sims: same[tuple(s['lics'])].append(s)
+for ss in same.values():
+    if len(ss) < 2: continue
+    pool = sorted((p for s in ss for p in assign[s['name']]), key=lambda p: (-(F[p]['len'] or 0), p)); k = {s['name']: len(assign[s['name']]) for s in ss}
+    for s in sorted(ss, key=lambda s: (-s['busy'], -s['minutes'])):
+        assign[s['name']] = [pool.pop(0) for _ in range(k[s['name']])]
+        for p in assign[s['name']]: used[p] = s['name']
+out = {s['name']: [] for s in sims}
+for s in sims:
+    for p in assign[s['name']]:
+        nn, d = max((REC[l][p] for l in s['lics'] if p in REC.get(l, {})), key=lambda x: x[1]); l = next(l for l in s['lics'] if REC.get(l, {}).get(p) == (nn, d))
+        out[s['name']].append(dict(F[p], src='seen', why=f"recorded on {C.get(l[-3:], {}).get('name') and l[-3:] or l} {nn} time{'s' if nn > 1 else ''}, last in {d % 100}/20{d // 100}"))
+# garages: where the line's recorded buses come from, else the operator's busiest garage on this sheet
+opg = collections.defaultdict(collections.Counter)
+for s in sims:
+    for v in out[s['name']]: opg[s['op']][v['garage']] += 1
+def garages(s):
+    own = collections.Counter(F[p]['garage'] for l in s['lics'] for p in REC.get(l, {}) if p in F and short_op(F[p]['operator']) == s['op'])
+    order = [g for g, _ in own.most_common()] + [g for g, _ in opg[s['op']].most_common()]
+    order += sorted({v['garage'] for v in F.values() if short_op(v['operator']) == s['op']})
+    return list(dict.fromkeys(order))
+short = []
+for s in sorted(sims, key=lambda s: (-s['busy'], -s['minutes'])):
+    for _ in range(s['need'] - len(out[s['name']])):
+        G = garages(s); g = {x: i for i, x in enumerate(G)}
+        pool = [v for p, v in F.items() if p not in used and v['garage'] in g and short_op(v['operator']) == s['op'] and v['len'] and v['len'] > 7.6]
+        if not pool:   # the register has no free bus of the operator left: one more of its most common type there (the game runs every line all day)
+            own = [v for v in ALL.values() if short_op(v['operator']) == s['op'] and v.get('len')]
+            if not own: short.append(s['name']); break
+            (ty, ga, pa, ln), _ = collections.Counter((v['type'], v['garage'], v['paint'], v['len']) for v in own).most_common(1)[0]
+            k = sum(1 for x in out.values() for b in x if b['num'].startswith('extra ')) + 1
+            out[s['name']].append(dict(num=f'extra {os.path.basename(H)} {k}', type=ty, operator=own[0]['operator'], garage='', paint=pa, len=ln, src='designed',
+                                       why=f"extra bus: {own[0]['operator']} has no free bus left in the register (the game runs every line all day), so one more {ty}, its commonest type"))
+            continue
+        L0 = next((v['len'] for t in sims if t['card'] == s['card'] for v in out[t['name']] if v['src'] == 'designed'), None)   # a public line keeps one length
+        if L0: pool.sort(key=lambda v: (abs(v['len'] - L0), g[v['garage']], v['num']))
+        elif s['busy'] >= 2: pool.sort(key=lambda v: (-v['len'], g[v['garage']], v['num']))
+        elif s['busy'] >= 1: pool.sort(key=lambda v: (g[v['garage']], -v['len'], v['num']))
+        else: pool.sort(key=lambda v: (v['len'], g[v['garage']], v['num']))
+        v = pool[0]; used[v['num']] = s['name']
+        out[s['name']].append(dict(v, src='designed', why=f"no record on the line: a free {v['len']:g} m bus of {v['operator']}, {v['garage']}, for a line with {s['busy']:g} departures an hour"))
+json.dump(dict(lines=out, short=short), open(os.path.join(D, 'roster.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('need', sum(s['need'] for s in sims), 'seen', sum(v['src'] == 'seen' for x in out.values() for v in x), 'designed', sum(v['src'] != 'seen' for x in out.values() for v in x), 'short', short)

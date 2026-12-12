@@ -1,0 +1,281 @@
+{
+ "slug": "chrudimsko",
+ "page_title": "Chrudimsko",
+ "output": "Chrudimsko.html",
+ "title": "Chrudimsko",
+ "eyebrow": "Pardubický kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded up to 11 Dec · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses and trains of Chrudimsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@chrudimsko",
+     "l-625002",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-625003",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@chrudimsko",
+     "l-037",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-238",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-604",
+     {
+      "label": "604 + 606"
+     }
+    ],
+    [
+     "@chrudimsko",
+     "l-606",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-651",
+     {
+      "label": "651 + 650652"
+     }
+    ],
+    [
+     "@chrudimsko",
+     "l-702",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-703",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-704",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-705",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-706",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-707",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-708",
+     {
+      "label": "708 + 706"
+     }
+    ],
+    [
+     "@chrudimsko",
+     "l-709",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-710",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-711",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-713",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-714",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-715",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-720",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-730",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-750",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-751",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-754",
+     {
+      "label": "754 + 750"
+     }
+    ],
+    [
+     "@chrudimsko",
+     "l-755",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-758",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-770",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-771",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-774",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-777",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-778",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-780",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-781",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-782",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-783",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-785",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-831",
+     {}
+    ],
+    [
+     "@chrudimsko",
+     "l-832",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@chrudimsko_rail",
+     "l238s",
+     {}
+    ],
+    [
+     "@chrudimsko_rail",
+     "l238sp",
+     {}
+    ],
+    [
+     "@chrudimsko_rail",
+     "l016",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\"><b>MHD Chrudim 3:</b> MHD Chrudim 3 + 5 + 1 and 3 + 5 + 4 run every 30 minutes all day with 4 buses; the real town buses run every 30 minutes only until 16:32, then 17:12 and 18:12. The other way: MHD Chrudim 3 + 5 + 4 alone, every 60 minutes, 2 buses (1 and the :02 / :42 trips of 3 and 5 not modelled).</p><p class=\"sub\">The real buses have no regular pattern on these lines; these typed departures have no real bus within 3 minutes:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>MHD Chrudim 3 + 5 + 1</b> from Chrudim, Na Větrníku: no real bus within 3 minutes of 17:02, 18:02.</li><li><b>MHD Chrudim 3 + 5 + 1</b> from Chrudim, Markovice, hřiště: no real bus within 3 minutes of 17:42.</li><li><b>MHD Chrudim 3 + 5 + 1</b> from Chrudim, Dopravní terminál: no real bus within 3 minutes of 17:48.</li><li><b>MHD Chrudim 3 + 5 + 4</b> from Chrudim, Na Větrníku: no real bus within 3 minutes of 17:32.</li><li><b>MHD Chrudim 3 + 5 + 4</b> from Chrudim, Dopravní terminál: no real bus within 3 minutes of 18:17.</li><li><b>709</b> from Chrudim, autobusová stanice: no real bus within 3 minutes of 17:47.</li><li><b>709</b> from Tuněchody: no real bus within 3 minutes of 18:01.</li><li><b>709</b> from Chrudim, autobusová stanice: no real bus within 3 minutes of 12:47, 16:47.</li><li><b>709</b> from Vejvanovice: no real bus within 3 minutes of 13:13, 17:13.</li><li><b>706</b> from Chrudim, autobusová stanice: no real bus within 3 minutes of 14:38.</li><li><b>706</b> from Seč, náměstí: no real bus within 3 minutes of 17:35.</li><li><b>710</b> from Chrudim, autobusová stanice: no real bus within 3 minutes of 12:42, 16:42.</li><li><b>710</b> from Čáslav, železniční stanice: no real bus within 3 minutes of 13:18, 16:18, 18:18.</li><li><b>751</b> from Herálec: no real bus within 3 minutes of 13:35.</li><li><b>751</b> from Hlinsko, nádraží: no real bus within 3 minutes of 18:10.</li><li><b>751</b> from Vortová, točna: no real bus within 3 minutes of 12:40.</li><li><b>755 Dědová</b> from Svratka, autobusová stanice: no real bus within 3 minutes of 12:40.</li><li><b>831</b> from Polička, autobusová stanice: no real bus within 3 minutes of 13:05, 18:05.</li><li><b>831</b> from Skuteč, Žďárec u Skutče, železniční stanice: no real bus within 3 minutes of 17:53.</li><li><b>238</b> from Skuteč, náměstí: no real bus within 3 minutes of 17:46.</li></ul>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>MHD Chrudim 6:</b> Two afternoon trips, Obce Ležáků 13:47 to Topol and Topol 14:05 to the terminal; every stop is on MHD Chrudim 2, the 3 + 5 lines or 704.</li><li><b>Also in the okres, on the sheets of their own region (licences):</b> 603163, 603164, 603165, 603166, 603171, 603174, 620757 (Havlíčkobrodsko); 610001 (Hradecko · Jičínsko); 240780 (Kutnohorsko); 700923, 700924, 700925, 700927 (Orlickoústecko); 655012 (Pardubice (city)); 620700, 620701, 620716, 650605, 650608, 650625, 650627, 650649 (Pardubicko); 680816, 680830 (Svitavsko); 843168 (Žďársko).</li><li><b>238:</b> the Os Pardubice – Havlíčkův Brod and Pardubice – Hlinsko v Čechách (morning and evening), the short trains Pardubice – Chrudim and Pardubice – Slatiňany, and Žďárec u Skutče 4:00 – Pardubice.</li><li><b>016:</b> the early through pair Chrudim 6:23 – Moravany – Holice and Holice 6:42 – Moravany – Chrudim.</li><li><b>Skuteč – Žďárec u Skutče:</b> one train a day.</li><li><b>Havlíčkův Brod – Hlinsko v Čechách:</b> on the Havlíčkobrodsko sheet. <b>Čáslav – Třemošnice:</b> on the Kutnohorsko sheet.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "chrudimsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "chrudimsko"
+  }
+ ]
+}

@@ -138,6 +138,7 @@ def stops_html(legs):
             end = j == len(seq) - 1 and not joins and len(legs) > 1
             num = f' <small>(numbered {E(g["line"])} from here)</small>' if j == 0 and len({x['line'] for x in legs}) > 1 and legs[i - 1]['line'] != g['line'] else ''
             li += f'<li>{("<b>" + E(z) + "</b>") if j == 0 and not g.get("untimed") else E(z)}{num}{" <small>(everyone gets off)</small>" if end else ""}</li>'
+        if g.get('show') and g.get('times'): notes.append(f'This variant: {g["fr"]} {", ".join(g["times"])}')
         for o in g.get('other', []):
             bit = ([f'skip {", ".join(o["without"])}'] if o['without'] else []) + ([f'also stop at {", ".join(o["also"])}'] if o['also'] else [])
             notes.append(f'Not this variant: {g["fr"]} {", ".join(o["times"])}, which {" and ".join(bit)}')
@@ -189,14 +190,18 @@ def city_bus_schedules(s):
     """the city bus sheets keep the schedule in one table: {card id: [(line label small text, entry rows html, need text)]}"""
     sec = s.h2('schedule'); out = {}; cur = None; left = 0
     R = re.findall(r'<tr[^>]*>([\s\S]*?)</tr>', sec); hd = [text_of(x) for x in re.findall(r'<th[^>]*>([\s\S]*?)</th>', R[0])]
+    pdp = 'Stop type' not in hd       # Pardubice: no Stop type column, the "turn −1 min" chip sits in the entry cell; group heading rows
     for tr in R[1:]:
         cells = re.findall(r'<td([^>]*)>([\s\S]*?)</td>', tr)
-        if not cells: continue
+        if not cells or (pdp and len(cells) == 1): continue
         if 'sl' in re.findall(r'class="([^"]*)"', cells[0][0])[:1] or 'class="sl"' in cells[0][0]:
             cid = re.search(r'href="#([^"]+)"', cells[0][1]).group(1); small = text_of(inner('small', cells[0][1]))
             left = int((re.search(r'rowspan="(\d+)"', cells[0][0]) or [0, '1'])[1])
             cur = dict(label=text_of(inner('span', cells[0][1], 'badge')), route=small, rows=[], need=cells[-1][1]); out.setdefault(cid, []).append(cur)
             cells = cells[1:-1]
+        if pdp and len(cells) == 7:
+            chip = re.search(r'<br>\s*<span class="chip loop">([\s\S]*?)</span>', cells[0][1])
+            cells = [(cells[0][0], re.sub(r'<br>\s*<span class="chip loop">[\s\S]*?</span>', '', cells[0][1]))] + cells[1:4] + [('', chip.group(1) if chip else '')] + cells[4:]
         if len(cells) < 8: cur['note'] = cur.get('note', '') + ' '.join(text_of(c[1]) for c in cells); continue
         cur['rows'].append([c[1] for c in cells[:8]])
     return out
@@ -216,12 +221,14 @@ def city_bus_card(s, cid, data, mode='bus', scheds=None, stops=None):
         body += (f'<div class="sched"><h4>Simutrans line {E(g["label"])} · {E(g["route"])}</h4><div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{out}</tbody></table></div>'
                  f'<p class="need">{text_of(ndt)}{("<br>" + E(g["note"])) if g.get("note") else ""}</p>' + stops_html(chain((stops or {}).get(cid, []))) + '</div>')
     used = spare = ''
-    tb = re.search(r'<table>[\s\S]*?</table>', h)
+    tb = re.search(r'<table>[\s\S]*?</table>', h); kz = bool(tb) and '<th>Kurz</th>' in tb.group(0)     # Pardubice: Kurz first
     for tr in re.findall(r'<tr\b[^>]*>[\s\S]*?</tr>', tb.group(0))[1:] if tb else []:
         c = re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr)
         if len(c) < 2: continue
+        if kz:
+            k_ = text_of(c[0]); c = [c[0], c[1].replace(' <span class="chip des">designed</span>', ''), ' · '.join(x for x in ((f'course {E(k_)}' if k_ != '–' else ''), c[2]) if x.strip())] + c[3:]
         v = re.search(r'<span class="veh" data-v="([^"]*)">([\s\S]*?)</span>', c[1]); vd = text_of(inner('span', c[1], 'vd'))
-        sp = '<tr class="spare"' in tr; des = 'chip des' in c[0]
+        sp = '<tr class="spare"' in tr; des = 'chip des' in c[0] or (kz and 'chip des' in tr and not sp)
         vt = re.search(r'<span class="vt">([\s\S]*?)</span></span>|<span class="vt">([\s\S]*?)</span>', c[1]); vp = re.search(r'<span class="vp">([\s\S]*)</span>\s*</div>', c[1])
         nt = text_of(c[2]) if len(c) > 2 else ''
         li = (f'<li class="v {"spare" if sp else "added" if des else "seen"}"><span class="num veh" data-v="{v.group(1) if v else ""}"><b>{E(text_of(v.group(2)) if v else "?")}</b> {E(vd)}</span>'
@@ -304,14 +311,20 @@ def build(name):
                 data = f'data-src="{E(sp["slug"])}#{E(("t-" if g["mode"] == "rail" else "") + cid)}" data-hash="HASH" data-new="1"'
                 if g['mode'] == 'rail':
                     d = json.load(open(os.path.join(HERE, 'data', slug[1:] + '.json'), encoding='utf-8'))['areas_html']
-                    m = re.search(rf'<h3 id="{cid}">', d); e = re.search(r'<h[23]\b', d[m.end():]); h = rail_card(slug, cid, data, sec=d[m.start():m.end() + (e.start() if e else len(d))], lead=opt.get('lead', ''))
+                    def sec_(i):
+                        m = re.search(rf'<h3 id="{re.escape(i)}">', d)
+                        if not m: return None
+                        e = re.search(r'<h[23]\b', d[m.end():]); return d[m.start():m.end() + (e.start() if e else len(d))]
+                    # a new line whose track is in the game only in part: its part has the id <id>-built (Built part + Full line)
+                    bp = sec_(cid + '-built')
+                    h = rail_card(slug, cid, data, full=sec_(cid), sec=bp, lead=opt.get('lead', '')) if bp else rail_card(slug, cid, data, sec=sec_(cid), lead=opt.get('lead', ''))
                 else:
                     reg_ = _REG.setdefault(slug[1:], regional.Region(slug[1:])); lab_, title_, sub_, n_, body_ = reg_.card(cid[2:], opt.get('label'))
                     h = article(cid, g['mode'], lab_, title_, sub_, n_, 'buses needed', body_, data)
                 h = h.replace('data-hash="HASH"', f'data-hash="{thash(h)}"', 1)
                 cid_out = re.search(r'\bid="([^"]+)"', h).group(1); assert cid_out not in seen, cid_out
                 seen.append(cid_out); total += 1; lab = text_of(inner('a', h, 'badge')); badges += f'<a class="badge sm{MODE[g["mode"]]}" href="#{E(cid_out)}">{E(lab)}</a>'; cards += h; continue
-            s = src(slug); info = s.lines[cid]; reg[slug] = REG.get(slug)
+            s = src(slug); info = s.lines.get(cid) or {'hash': thash(s.article(cid))}; reg[slug] = REG.get(slug)
             data = f'data-src="{E(slug)}#{E(cid)}" data-hash="{E(info["hash"])}"'
             if opt.get('file'): h = open(os.path.join(HERE, opt['file']), encoding='utf-8').read()
             elif g['mode'] == 'rail':

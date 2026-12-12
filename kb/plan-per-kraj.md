@@ -219,6 +219,8 @@ working folder `pipeline/cr-plan/data/dry-run-lines.tsv` (scripts in `cr-plan/sc
    **Svitavsko** (new region with no vehicle source known: town buses, a coach, trains built only in part).
 2. The kraj home page.
 3. The designed sheets move to the new structure, built marks included.
-4. New sheets, one kraj at a time, Pardubický first (Svitavsko and Pardubice are done): a designer, a verifier per sheet, then a cross-verifier per kraj (a line on two sheets, a stop on none,
+4. New sheets, one kraj at a time. Pardubický kraj done 12 Dec 2026 (Pardubice, Pardubicko, Chrudimsko, Svitavsko, Orlickoústecko).
+   Decisions made while designing win over the counts: `TRAIN_SHEET` / `LINE_SHEET` in `cr-plan/scripts/07_structure.py`.
+   Each kraj: a designer, a verifier per sheet, then a cross-verifier per kraj (a line on two sheets, a stop on none,
    a bus used twice, trains at the kraj border) and one at the end for the whole country.
 

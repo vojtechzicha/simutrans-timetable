@@ -111,7 +111,11 @@ for R, sims in groups.items():
     pool = [unit(r, L, k) for (L, k), r in kurz_car.items() if L == R]
     pool.sort(key=lambda u: -u['kurz'])                      # highest kurz first
     main = next(s for s in sims if s['line'] == R and s['main'])
+    # a car kept on the Simutrans line it had in the previous state (state.pin_units {Simutrans id: [numbers]}, 11 Dec 2026)
+    for s in sims:
+        for u in [u for u in pool if u['num'] in S.get('pin_units', {}).get(s['id'], [])]: units[s['id']].append(u); pool.remove(u)
     def take(s, n, low=False):
+        n -= sum(1 for u in units[s['id']] if u['num'] in S.get('pin_units', {}).get(s['id'], []))
         cand = sorted(pool, key=lambda u: (not (u['battery'] or s['id'] not in REQ), u['kurz'] if low else -u['kurz']))
         for u in cand[:n]:
             if s['id'] in REQ and not u['battery']: continue
@@ -128,6 +132,10 @@ for s in SIM:
     for u in units[s['id']]:
         if s['group'] == 'trolleybus' and u['mode'] == 'bus': u['sub'] = True
     mark_spares(units[s['id']], s['need'], type_of=lambda u: u['type'])
+    pins = set(S.get('pin_units', {}).get(s['id'], []))      # a pinned car stays counted: it swaps with the highest-kurz counted car
+    for u in [u for u in units[s['id']] if u.get('spare') and u['num'] in pins]:
+        v = max((v for v in units[s['id']] if not v.get('spare') and v['num'] not in pins and v['type'] != u['type']), key=lambda v: v['kurz'], default=None)
+        if v: v['spare'] = u.pop('spare')
 
 # ---- 5. designed vehicles from the line's history
 def hist_rows(L):

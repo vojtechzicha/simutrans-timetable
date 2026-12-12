@@ -1,0 +1,5289 @@
+{
+ "title": "Chrudimsko",
+ "output_html": "Chrudimsko.html",
+ "snapshot": "2026-12-15",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "13 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "pod žel.zast.",
+   "pod železniční zastávkou"
+  ],
+  [
+   "MěÚ",
+   "městský úřad"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "nádr.",
+   "nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka "
+  ],
+  [
+   "žel.přejezd",
+   "železniční přejezd"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "odb.",
+   "odbočka "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "has.zbroj.",
+   "hasičská zbrojnice"
+  ],
+  [
+   "dol.zast.",
+   "dolní zastávka"
+  ],
+  [
+   "hor.zast.",
+   "horní zastávka"
+  ],
+  [
+   "dol.konec",
+   "dolní konec"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "zem.škola",
+   "zemědělská škola"
+  ],
+  [
+   "zdrav.stř.",
+   "zdravotní středisko"
+  ],
+  [
+   "st.statek",
+   "státní statek"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka"
+  ],
+  [
+   "transf.",
+   "transformátor"
+  ],
+  [
+   "host.",
+   "hostinec"
+  ],
+  [
+   "nám.Jana",
+   "náměstí Jana"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "ul.17.listopadu",
+   "ulice 17. listopadu"
+  ],
+  [
+   "17.listopadu",
+   "17. listopadu"
+  ],
+  [
+   "ObÚ",
+   "obecní úřad"
+  ],
+  [
+   "Dopr.terminál",
+   "Dopravní terminál"
+  ],
+  [
+   "Dr.Malíka",
+   "Dr. Malíka"
+  ],
+  [
+   "Dr.Znojemského",
+   "Dr. Znojemského"
+  ],
+  [
+   "S.K.Neumanna",
+   "S. K. Neumanna"
+  ],
+  [
+   "hasič.stanice",
+   "hasičská stanice"
+  ],
+  [
+   "Heřm.Městce",
+   "Heřmanova Městce"
+  ],
+  [
+   "rekr.stř.",
+   "rekreační středisko"
+  ],
+  [
+   "záv.",
+   "závod"
+  ],
+  [
+   "1.díl",
+   "1. díl"
+  ],
+  [
+   "u Chr.",
+   "u Chroustovic"
+  ],
+  [
+   "T.G.Masaryka",
+   "T. G. Masaryka"
+  ],
+  [
+   "n.Doubr.",
+   "nad Doubravou"
+  ],
+  [
+   "n.Svit.",
+   "nad Svitavou"
+  ],
+  [
+   "n.Loučnou",
+   "nad Loučnou"
+  ],
+  [
+   "n.Orl.",
+   "nad Orlicí"
+  ],
+  [
+   "n.L.",
+   "nad Labem"
+  ],
+  [
+   "ins.st.",
+   "inseminační stanice"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "export_label": "CIS JŘ bus export of 9 Dec 2026",
+  "operator_ic": "NONE",
+  "why": "Scope: scope.json (45 lines, 46 licences, and 650652 of the Pardubicko sheet, whose buses run with 651). Line number = the last three digits of the licence (606 = 650606 UMBRELLA + 620606 ARRIVA, one line); the town lines keep the whole licence.",
+  "line_numbers": {
+   "625001": "625001",
+   "625002": "625002",
+   "625003": "625003",
+   "625004": "625004",
+   "625005": "625005",
+   "625006": "625006"
+  },
+  "extra_lics": {
+   "620037": "arriva",
+   "620238": "zdar",
+   "650606": "umbrella",
+   "620606": "arriva",
+   "620702": "arriva",
+   "620704": "arriva",
+   "620705": "arriva",
+   "620706": "arriva",
+   "620707": "arriva",
+   "620708": "arriva",
+   "620709": "arriva",
+   "620710": "arriva",
+   "620711": "arriva",
+   "620712": "arriva",
+   "620713": "arriva",
+   "620714": "arriva",
+   "620715": "arriva",
+   "620720": "arriva",
+   "620730": "arriva",
+   "620731": "arriva",
+   "620750": "arriva",
+   "620751": "arriva",
+   "620754": "arriva",
+   "620755": "arriva",
+   "620758": "arriva",
+   "620770": "arriva",
+   "620771": "arriva",
+   "620774": "arriva",
+   "620777": "arriva",
+   "620778": "arriva",
+   "620780": "arriva",
+   "620781": "arriva",
+   "620782": "cartour",
+   "620783": "cartour",
+   "620785": "cartour",
+   "625001": "mhdchr",
+   "625002": "mhdchr",
+   "625003": "mhdchr",
+   "625004": "mhdchr",
+   "625005": "mhdchr",
+   "625006": "mhdchr",
+   "650604": "umbrella",
+   "650651": "arriva",
+   "680831": "zdar",
+   "680832": "zdar",
+   "700703": "busline",
+   "650652": "arriva"
+  }
+ },
+ "line_labels": {
+  "625001": "MHD Chrudim 1",
+  "625002": "MHD Chrudim 2",
+  "625003": "MHD Chrudim 3",
+  "625004": "MHD Chrudim 4",
+  "625005": "MHD Chrudim 5",
+  "625006": "MHD Chrudim 6"
+ },
+ "areas": [
+  {
+   "id": "mhdchr",
+   "name": "MHD Chrudim",
+   "prefix": "NONE",
+   "kind": "mhd",
+   "ic": "25945408",
+   "town": "Chrudim",
+   "operator": "ARRIVA autobusy",
+   "operator_short": "ARRIVA",
+   "branch": "ARRIVA autobusy",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 625001, 625002, 625003, 625004, 625005, 625006"
+  },
+  {
+   "id": "arriva",
+   "name": "Regional lines, ARRIVA autobusy",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "25945408",
+   "operator": "ARRIVA autobusy",
+   "operator_short": "ARRIVA",
+   "branch": "ARRIVA autobusy",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 620037, 620606, 620702, 620704, 620705, 620706, 620707, 620708, 620709, 620710, 620711, 620712, 620713, 620714, 620715, 620720, 620730, 620731, 620750, 620751, 620754, 620755, 620758, 620770, 620771, 620774, 620777, 620778, 620780, 620781, 650651, 650652"
+  },
+  {
+   "id": "zdar",
+   "name": "Regional lines, ZDAR",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "46965815",
+   "operator": "ZDAR",
+   "operator_short": "ZDAR",
+   "branch": "ZDAR",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 620238, 680831, 680832"
+  },
+  {
+   "id": "umbrella",
+   "name": "Regional lines, UMBRELLA Coach & Buses",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "02665824",
+   "operator": "UMBRELLA Coach & Buses",
+   "operator_short": "UMBRELLA",
+   "branch": "UMBRELLA Coach & Buses",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 650604, 650606"
+  },
+  {
+   "id": "cartour",
+   "name": "Regional lines, CAR - TOUR",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "49286871",
+   "operator": "CAR - TOUR",
+   "operator_short": "CAR - TOUR",
+   "branch": "CAR - TOUR",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 620782, 620783, 620785"
+  },
+  {
+   "id": "busline",
+   "name": "Regional lines, BusLine Pardubicko",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "07783051",
+   "operator": "BusLine Pardubicko",
+   "operator_short": "BusLine",
+   "branch": "BusLine Pardubicko",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 700703"
+  }
+ ],
+ "towns": [],
+ "towns_why": "every town-line stop gets Chrudim in front",
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "",
+  "note": "No buses yet: they are assigned after the design."
+ },
+ "other_sheets": {},
+ "hubs": [],
+ "terminus_alias": {
+  "Polička, železniční stanice": "Polička, autobusová stanice"
+ },
+ "terminus_alias_why": "In Polička the buses of 831 and 832 set down at železniční stanice and leave from autobusová stanice beside it (as on the Svitavsko sheet); no trip calls at both. They are one terminus here, under the name of the stop the buses leave from; the stop lists name both.",
+ "lines": {
+  "625003": {
+   "core": [
+    "Chrudim, Na Větrníku",
+    "Chrudim, Markovice, hřiště",
+    "Chrudim, Dopravní terminál"
+   ],
+   "note": "The town buses run lines 3, 5 and 1 or 4 in turn: 3 from Na Větrníku to Markovice, 5 from Markovice through the terminal, the hospital and Na Větrníku back to the terminal, then 1 or 4 from the terminal to Na Větrníku, where the bus starts again as 3. Every 30 minutes until 16:32 (Na Větrníku :02 and :32, Markovice :12 and :42); after that 17:12, 18:12 and 19:30 from Na Větrníku. A bus that leaves Na Větrníku at :02 comes back as 1 (terminal :48), one that leaves at :32 comes back as 4 (terminal :17). Two Simutrans lines, two buses each.",
+   "sim": [
+    {
+     "name": "MHD Chrudim 3 + 5 + 1",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Chrudim, Na Větrníku",
+       "to": "Chrudim, Markovice, hřiště",
+       "at": [
+        2
+       ],
+       "stops": [
+        "Chrudim, Na Větrníku",
+        "Chrudim, Stromovka",
+        "Chrudim, Družstevní",
+        "Chrudim, V Tejnecku",
+        "Chrudim, Tyršovo náměstí",
+        "Chrudim, Myslivecký dům",
+        "Chrudim, Na Valech",
+        "Chrudim, Novoměstská",
+        "Chrudim, Dr. Malíka",
+        "Chrudim, nemocnice",
+        "Chrudim, sportovní areály",
+        "Chrudim, sídliště U Stadionu",
+        "Chrudim, Obce Ležáků",
+        "Chrudim, Škroupova",
+        "Chrudim, Dopravní terminál",
+        "Chrudim, Čáslavská",
+        "Chrudim, Na Rozhledně",
+        "Chrudim, dětský domov",
+        "Chrudim, Markovice, Vaňkova",
+        "Chrudim, Markovice, prodejna",
+        "Chrudim, Markovice, hřiště"
+       ],
+       "rt": 38
+      },
+      {
+       "fr": "Chrudim, Markovice, hřiště",
+       "to": "Chrudim, Dopravní terminál",
+       "at": [
+        42
+       ],
+       "lines": [
+        "625005"
+       ],
+       "stops": [
+        "Chrudim, Markovice, hřiště",
+        "Chrudim, Markovice, Okružní",
+        "Chrudim, Markovice, Vaňkova",
+        "Chrudim, dětský domov",
+        "Chrudim, Na Rozhledně",
+        "Chrudim, Čáslavská",
+        "Chrudim, autobusová stanice",
+        "Chrudim, Dopravní terminál",
+        "Chrudim, Kalábrie",
+        "Chrudim, Obce Ležáků",
+        "Chrudim, S. K. Neumanna",
+        "Chrudim, sídliště U Stadionu",
+        "Chrudim, sportovní areály",
+        "Chrudim, nemocnice",
+        "Chrudim, Dr. Malíka",
+        "Chrudim, Novoměstská",
+        "Chrudim, Tyršovo náměstí",
+        "Chrudim, Myslivecký dům",
+        "Chrudim, Na Valech",
+        "Chrudim, V Tejnecku",
+        "Chrudim, Topolská",
+        "Chrudim, Na Šancích",
+        "Chrudim, Na Větrníku",
+        "Chrudim, Stromovka",
+        "Chrudim, V Malecku",
+        "Chrudim, U kapličky",
+        "Chrudim, K Májovu",
+        "Chrudim, Tovární",
+        "Chrudim, Masarykovo náměstí",
+        "Chrudim, autobusová stanice",
+        "Chrudim, Dopravní terminál"
+       ],
+       "rt": 51
+      },
+      {
+       "fr": "Chrudim, Dopravní terminál",
+       "to": "Chrudim, Na Větrníku",
+       "at": [
+        48
+       ],
+       "lines": [
+        "625001"
+       ]
+      }
+     ],
+     "why": "Na Větrníku :02 as 3 to Markovice (38 minutes), Markovice :42 as 5 round the town to the terminal (51 minutes; it passes the terminal and Na Větrníku on the way without a time), terminal :48 as 1 to Na Větrníku (12 minutes). Two buses."
+    },
+    {
+     "name": "MHD Chrudim 3 + 5 + 4",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Chrudim, Na Větrníku",
+       "to": "Chrudim, Markovice, hřiště",
+       "at": [
+        32
+       ],
+       "stops": [
+        "Chrudim, Na Větrníku",
+        "Chrudim, Stromovka",
+        "Chrudim, Družstevní",
+        "Chrudim, V Tejnecku",
+        "Chrudim, Tyršovo náměstí",
+        "Chrudim, Myslivecký dům",
+        "Chrudim, Na Valech",
+        "Chrudim, Novoměstská",
+        "Chrudim, Dr. Malíka",
+        "Chrudim, nemocnice",
+        "Chrudim, sportovní areály",
+        "Chrudim, sídliště U Stadionu",
+        "Chrudim, Obce Ležáků",
+        "Chrudim, Škroupova",
+        "Chrudim, Dopravní terminál",
+        "Chrudim, Čáslavská",
+        "Chrudim, Na Rozhledně",
+        "Chrudim, dětský domov",
+        "Chrudim, Markovice, Vaňkova",
+        "Chrudim, Markovice, prodejna",
+        "Chrudim, Markovice, hřiště"
+       ],
+       "rt": 38
+      },
+      {
+       "fr": "Chrudim, Markovice, hřiště",
+       "to": "Chrudim, Dopravní terminál",
+       "at": [
+        12
+       ],
+       "lines": [
+        "625005"
+       ],
+       "stops": [
+        "Chrudim, Markovice, hřiště",
+        "Chrudim, Markovice, Okružní",
+        "Chrudim, Markovice, Vaňkova",
+        "Chrudim, dětský domov",
+        "Chrudim, Na Rozhledně",
+        "Chrudim, Čáslavská",
+        "Chrudim, autobusová stanice",
+        "Chrudim, Dopravní terminál",
+        "Chrudim, Kalábrie",
+        "Chrudim, Obce Ležáků",
+        "Chrudim, S. K. Neumanna",
+        "Chrudim, sídliště U Stadionu",
+        "Chrudim, sportovní areály",
+        "Chrudim, nemocnice",
+        "Chrudim, Dr. Malíka",
+        "Chrudim, Novoměstská",
+        "Chrudim, Tyršovo náměstí",
+        "Chrudim, Myslivecký dům",
+        "Chrudim, Na Valech",
+        "Chrudim, V Tejnecku",
+        "Chrudim, Topolská",
+        "Chrudim, Na Šancích",
+        "Chrudim, Na Větrníku",
+        "Chrudim, Stromovka",
+        "Chrudim, V Malecku",
+        "Chrudim, U kapličky",
+        "Chrudim, K Májovu",
+        "Chrudim, Tovární",
+        "Chrudim, Masarykovo náměstí",
+        "Chrudim, autobusová stanice",
+        "Chrudim, Dopravní terminál"
+       ],
+       "rt": 51
+      },
+      {
+       "fr": "Chrudim, Dopravní terminál",
+       "to": "Chrudim, Na Větrníku",
+       "at": [
+        17
+       ],
+       "lines": [
+        "625004"
+       ]
+      }
+     ],
+     "why": "Na Větrníku :32 as 3 to Markovice, Markovice :12 as 5 round the town to the terminal, terminal :17 as 4 through V Malecku to Na Větrníku (14 minutes). Two buses."
+    }
+   ]
+  },
+  "625001": {
+   "core": [
+    "Chrudim, Dopravní terminál",
+    "Chrudim, Na Větrníku"
+   ],
+   "note": "Terminal :48 to Na Větrníku through Poděbradova and Tovární, 12:48 to 16:48, and four morning trips. On the card of MHD Chrudim 3: the same buses run 3, 5 and 1 or 4 in turn.",
+   "sim": []
+  },
+  "625004": {
+   "core": [
+    "Chrudim, Dopravní terminál",
+    "Chrudim, Na Větrníku"
+   ],
+   "note": "Terminal :17 to Na Větrníku through Poděbradova, Tovární and V Malecku, hourly 7:17 to 17:17. On the card of MHD Chrudim 3: the same buses run 3, 5 and 1 or 4 in turn.",
+   "sim": []
+  },
+  "625005": {
+   "core": [
+    "Chrudim, Dopravní terminál",
+    "Chrudim, Na Větrníku"
+   ],
+   "note": "Markovice :12 and :42 round the town to the terminal, 51 minutes, until 16:42; then 17:12, 18:12 and two evening trips that end at Na Větrníku. On the card of MHD Chrudim 3: the same buses run 3, 5 and 1 or 4 in turn.",
+   "sim": []
+  },
+  "625002": {
+   "core": [
+    "Chrudim, Průmyslová II",
+    "Chrudim, Dopravní terminál",
+    "Chrudim, Na Větrníku"
+   ],
+   "note": "In the afternoon one trip each way: Průmyslová II 14:25 through the terminal, the stadium estate and the shopping centre to Na Větrníku, back from Na Větrníku 14:53 to the terminal. Průmyslová I and II, K Píšťovům and the shopping centre have no other line. The evening 17:53 and 19:00 from the terminal reach Na Větrníku in time for the 18:12 and 19:30 of line 3.",
+   "sim": [
+    {
+     "name": "MHD Chrudim 2",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, Průmyslová II",
+       "to": "Chrudim, Na Větrníku",
+       "at": [
+        "14:25"
+       ],
+       "stops": [
+        "Chrudim, Průmyslová II",
+        "Chrudim, Průmyslová I",
+        "Chrudim, Čáslavská",
+        "Chrudim, autobusová stanice",
+        "Chrudim, Dopravní terminál",
+        "Chrudim, Kalábrie",
+        "Chrudim, Obce Ležáků",
+        "Chrudim, S. K. Neumanna",
+        "Chrudim, sídliště U Stadionu",
+        "Chrudim, sportovní areály",
+        "Chrudim, K Píšťovům",
+        "Chrudim, nemocnice",
+        "Chrudim, obchodní centrum",
+        "Chrudim, Topolská",
+        "Chrudim, Na Šancích",
+        "Chrudim, Na Větrníku"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Chrudim, Na Větrníku",
+       "to": "Chrudim, Dopravní terminál",
+       "at": [
+        "14:53"
+       ],
+       "stops": [
+        "Chrudim, Na Větrníku",
+        "Chrudim, Stromovka",
+        "Chrudim, Družstevní",
+        "Chrudim, nemocnice",
+        "Chrudim, sportovní areály",
+        "Chrudim, sídliště U Stadionu",
+        "Chrudim, Obce Ležáků",
+        "Chrudim, Škroupova",
+        "Chrudim, Dopravní terminál"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Chrudim, Dopravní terminál",
+       "to": "Chrudim, Průmyslová II",
+       "note": "as the morning 5:25, no time",
+       "stops": [
+        "Chrudim, Dopravní terminál",
+        "Chrudim, Čáslavská",
+        "Chrudim, Průmyslová I",
+        "Chrudim, Průmyslová II"
+       ],
+       "rt": 7,
+       "untimed": true
+      }
+     ],
+     "why": "The real 14:25 and 14:53. No afternoon trip goes out to Průmyslová II, so the bus runs there from the terminal as the morning 5:25 does, untimed.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ]
+  },
+  "625006": {
+   "core": [
+    "Chrudim, Dopravní terminál",
+    "Chrudim, Topol"
+   ],
+   "note": "Two afternoon trips by one bus: Obce Ležáků 13:47 to Topol, Topol 14:05 to the terminal. Every stop is on another line (2, 3, 5 and 704).",
+   "sim": []
+  },
+  "037": {
+   "core": [
+    "Hlinsko, nádraží",
+    "Trhová Kamenice, náměstí",
+    "Nasavrky, náměstí",
+    "Chrudim, autobusová stanice",
+    "Pardubice, Hlavní nádraží"
+   ],
+   "note": "Fast bus Hlinsko – Trhová Kamenice – Nasavrky – Slatiňany – Chrudim – Pardubice, four pairs a day. In the afternoon Pardubice 13:40 and 17:25, Hlinsko 15:20 (and 11:45). The 13:10 from Trhová Kamenice to Chrudim is off the pattern.",
+   "sim": [
+    {
+     "name": "037",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "13:40",
+        "17:25"
+       ]
+      },
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "15:20",
+        "11:45"
+       ]
+      }
+     ],
+     "why": "The real trips of one bus: Pardubice 13:40 and 17:25 (64 to 67 minutes), Hlinsko 15:20 and 11:45 (72 minutes)."
+    }
+   ]
+  },
+  "702": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Bítovany, u rybníčka",
+    "Miřetice, autobusová stanice",
+    "Hlinsko, nádraží",
+    "Hlinsko, Srní"
+   ],
+   "note": "Chrudim – Slatiňany – Žumberk – Miřetice – Hlinsko. From Chrudim 13:21, 14:21, 15:21 and 16:35 to Hlinsko, most on to Srní, from where the bus comes back to the station as a short trip; from Hlinsko 14:20, 15:47, 16:31 and 17:28. Four buses. Short trips to and from Miřetice and Bítovany are off the pattern; their stops are on the line. Chrudim 13:51 to Lukavička through Výsonín and back 14:15 is its own line: Výsonín has no other bus.",
+   "sim": [
+    {
+     "name": "702",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Hlinsko, Srní",
+       "at": [
+        "13:21",
+        "14:21",
+        "15:21",
+        "16:35"
+       ],
+       "core_to": "Hlinsko, nádraží"
+      },
+      {
+       "fr": "Hlinsko, Srní",
+       "to": "Hlinsko, nádraží",
+       "rt": 5,
+       "note": "as the short trips from Srní",
+       "stops": [
+        "Hlinsko, Srní",
+        "Hlinsko, silo",
+        "Hlinsko, nádraží"
+       ],
+       "untimed": true
+      },
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "14:20",
+        "15:47",
+        "16:31",
+        "17:28"
+       ],
+       "stops_via": [
+        "Včelákov, Dolní Babákov"
+       ]
+      }
+     ],
+     "why": "The real afternoon trips: Chrudim 13:21, 14:21, 15:21, 16:35 to Srní (63 to 74 minutes; the 14:21 ends at the station), Srní to the station as the short trips 13:45, 14:38, 16:38 (5 minutes), Hlinsko 14:20, 15:47, 16:31, 17:28 to Chrudim through Dolní Babákov as the 15:47 (62 to 78 minutes); the 14:20 and 16:31 really go round by Tisovec.",
+     "window": [
+      "13:00",
+      "18:00"
+     ]
+    },
+    {
+     "name": "702 Lukavička",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Lukavice, Lukavička",
+       "at": [
+        "13:51"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Slatiňany, střed",
+        "Slatiňany, Sokolovo",
+        "Slatiňany, Kunčí, odbočka",
+        "Lukavice, Na Mýtě",
+        "Lukavice, Výsonín",
+        "Lukavice, škola",
+        "Lukavice",
+        "Lukavice, Lukavička"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Lukavice, Lukavička",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "14:15"
+       ],
+       "stops": [
+        "Lukavice, Lukavička",
+        "Lukavice",
+        "Slatiňany, Kunčí, odbočka",
+        "Slatiňany, Sokolovo",
+        "Slatiňany, střed",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 18
+      }
+     ],
+     "why": "Chrudim – Slatiňany – Lukavice, Výsonín – Lukavička, the real 13:51 (23 minutes) and 14:15 back (18 minutes). One bus."
+    }
+   ]
+  },
+  "750": {
+   "core": [
+    "Hlinsko, nádraží",
+    "Trhová Kamenice, náměstí",
+    "Nasavrky, náměstí",
+    "Chrudim, autobusová stanice",
+    "Pardubice, Hlavní nádraží"
+   ],
+   "note": "Hlinsko – Trhová Kamenice – Nasavrky – Slatiňany – Chrudim – Pardubice, all stops. In the afternoon Pardubice 15:15 to Hlinsko, Hlinsko 18:10 to Pardubice; Hlinsko (škola Smetanova) 14:35 to Chrudim, Chrudim 14:45 and 18:33 to Hlinsko. Shuttles Hlinsko – Trhová Kamenice run with line 754. On 750 Chrudim everyone gets off at Hlinsko, nádraží and the bus runs empty to škola Smetanova.",
+   "sim": [
+    {
+     "name": "750",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "15:15"
+       ]
+      },
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "18:10"
+       ]
+      }
+     ],
+     "why": "Pardubice – Hlinsko, the real 15:15 and 18:10, 77 to 80 minutes. One bus."
+    },
+    {
+     "name": "750 Chrudim",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hlinsko, škola Smetanova",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "14:35"
+       ]
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "18:33"
+       ],
+       "note": "everyone gets off at Hlinsko, nádraží; the bus goes on empty to škola Smetanova"
+      }
+     ],
+     "why": "Hlinsko, škola Smetanova 14:35 to Chrudim (67 minutes), Chrudim 18:33 to Hlinsko (45 minutes). One bus. The 14:45 from Chrudim is off the pattern."
+    }
+   ]
+  },
+  "754": {
+   "core": [
+    "Trhová Kamenice, náměstí",
+    "Horní Bradlo, autobusová stanice",
+    "Horní Bradlo, Vršov",
+    "Ždírec nad Doubravou, Údavy",
+    "Hlinsko, škola Smetanova"
+   ],
+   "note": "The trips of 754 and two Hlinsko shuttles of 750 fit one bus all afternoon: Vršov at 12:36 and 15:22, Hlinsko by Údavy at 13:10 and back at 14:35, as 750 to Hlinsko at 16:50 and back at 17:10, and to Horní Bradlo at 17:36. At Trhová Kamenice 750 arrives and 754 leaves within a minute (12:35 / 12:36, 17:35 / 17:36). The 16:35 Hlinsko – Údavy and 17:20 back are another bus, off the pattern.",
+   "sim": [
+    {
+     "name": "754 + 750",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Trhová Kamenice, náměstí",
+       "to": "Horní Bradlo, Vršov",
+       "at": [
+        "12:36"
+       ],
+       "stops": [
+        "Trhová Kamenice, náměstí",
+        "Trhová Kamenice, odbočka Kameničky",
+        "Trhová Kamenice, Kubatka",
+        "Horní Bradlo, Travná, most",
+        "Horní Bradlo, Travná, zvonička",
+        "Horní Bradlo, autobusová stanice",
+        "Horní Bradlo, škola",
+        "Horní Bradlo, Vršov, rekreační středisko",
+        "Horní Bradlo, Vršov"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Horní Bradlo, Vršov",
+       "to": "Trhová Kamenice, náměstí",
+       "at": [
+        "12:53"
+       ],
+       "stops": [
+        "Horní Bradlo, Vršov",
+        "Horní Bradlo, Vršov, rekreační středisko",
+        "Horní Bradlo, škola",
+        "Horní Bradlo, autobusová stanice",
+        "Horní Bradlo, Travná, zvonička",
+        "Horní Bradlo, Travná, most",
+        "Trhová Kamenice, Kubatka",
+        "Trhová Kamenice, odbočka Kameničky",
+        "Trhová Kamenice, náměstí"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Trhová Kamenice, náměstí",
+       "to": "Hlinsko, škola Smetanova",
+       "at": [
+        "13:10"
+       ],
+       "stops": [
+        "Trhová Kamenice, náměstí",
+        "Vysočina, Dřevíkov, křižovatka",
+        "Slavíkov, Dlouhý",
+        "Ždírec nad Doubravou, Údavy",
+        "Ždírec nad Doubravou, Údavy, odbočka",
+        "Všeradov",
+        "Všeradov, Milesimov",
+        "Všeradov, Králova pila",
+        "Vítanov, Stan",
+        "Vítanov",
+        "Hlinsko, mlékárna",
+        "Hlinsko, kostel",
+        "Hlinsko, nádraží",
+        "Hlinsko, pošta",
+        "Hlinsko, škola Smetanova"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Hlinsko, škola Smetanova",
+       "to": "Trhová Kamenice, náměstí",
+       "at": [
+        "14:35"
+       ],
+       "stops": [
+        "Hlinsko, škola Smetanova",
+        "Hlinsko, pošta",
+        "Hlinsko, nádraží",
+        "Hlinsko, kostel",
+        "Hlinsko, mlékárna",
+        "Vítanov",
+        "Vítanov, Stan",
+        "Všeradov, Králova pila",
+        "Všeradov, Milesimov",
+        "Všeradov",
+        "Ždírec nad Doubravou, Údavy, odbočka",
+        "Ždírec nad Doubravou, Údavy",
+        "Slavíkov, Dlouhý",
+        "Vysočina, Dřevíkov, křižovatka",
+        "Trhová Kamenice, náměstí"
+       ],
+       "rt": 32
+      },
+      {
+       "fr": "Trhová Kamenice, náměstí",
+       "to": "Horní Bradlo, Vršov",
+       "at": [
+        "15:22"
+       ],
+       "stops": [
+        "Trhová Kamenice, náměstí",
+        "Trhová Kamenice, odbočka Kameničky",
+        "Trhová Kamenice, Kubatka",
+        "Horní Bradlo, Travná, most",
+        "Horní Bradlo, Travná, zvonička",
+        "Horní Bradlo, autobusová stanice",
+        "Horní Bradlo, škola",
+        "Horní Bradlo, Vršov, rekreační středisko",
+        "Horní Bradlo, Vršov"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Horní Bradlo, Vršov",
+       "to": "Trhová Kamenice, náměstí",
+       "at": [
+        "15:40"
+       ],
+       "stops": [
+        "Horní Bradlo, Vršov",
+        "Horní Bradlo, Vršov, rekreační středisko",
+        "Horní Bradlo, škola",
+        "Horní Bradlo, autobusová stanice",
+        "Horní Bradlo, Travná, zvonička",
+        "Horní Bradlo, Travná, most",
+        "Trhová Kamenice, Kubatka",
+        "Trhová Kamenice, odbočka Kameničky",
+        "Trhová Kamenice, náměstí"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Trhová Kamenice, náměstí",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "16:50"
+       ],
+       "lines": [
+        "750"
+       ]
+      },
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Trhová Kamenice, náměstí",
+       "at": [
+        "17:10"
+       ],
+       "lines": [
+        "750"
+       ]
+      },
+      {
+       "fr": "Trhová Kamenice, náměstí",
+       "to": "Horní Bradlo, autobusová stanice",
+       "at": [
+        "17:36"
+       ],
+       "stops": [
+        "Trhová Kamenice, náměstí",
+        "Trhová Kamenice, odbočka Kameničky",
+        "Trhová Kamenice, Kubatka",
+        "Horní Bradlo, Travná, most",
+        "Horní Bradlo, Travná, zvonička",
+        "Horní Bradlo, autobusová stanice"
+       ],
+       "rt": 10
+      },
+      {
+       "fr": "Horní Bradlo, autobusová stanice",
+       "to": "Trhová Kamenice, náměstí",
+       "at": [
+        "17:47"
+       ],
+       "stops": [
+        "Horní Bradlo, autobusová stanice",
+        "Horní Bradlo, Travná, zvonička",
+        "Horní Bradlo, Travná, most",
+        "Trhová Kamenice, Kubatka",
+        "Trhová Kamenice, odbočka Kameničky",
+        "Trhová Kamenice, náměstí"
+       ],
+       "rt": 11
+      }
+     ],
+     "why": "The real afternoon of one bus as one circuit: Trhová Kamenice 12:36 to Vršov and back 12:53; 13:10 by Údavy to Hlinsko, škola Smetanova, back 14:35; 15:22 to Vršov and back 15:40; 16:50 as 750 to Hlinsko and back 17:10; 17:36 to Horní Bradlo and back 17:47.",
+     "window": [
+      "12:30",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "705": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Slatiňany, Sokolovo",
+    "Slatiňany, Trpišov",
+    "Licibořice, Šiškovice"
+   ],
+   "note": "Chrudim – Slatiňany – Svídnice – Licibořice, Šiškovice: Chrudim 13:35, 14:45, 16:05, Šiškovice 14:10, 15:36, one bus that turns at once. Each trip takes another road through Slatiňany; the line runs the first two rounds as the real ones. The 16:05 is off the pattern: more buses go out than come back.",
+   "sim": [
+    {
+     "name": "705",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Licibořice, Šiškovice",
+       "at": [
+        "13:35"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, autoservis",
+        "Slatiňany, hřebčín",
+        "Slatiňany, střed",
+        "Slatiňany, Sokolovo",
+        "Slatiňany, Škrovád",
+        "Slatiňany, Kunčí, rybník",
+        "Lukavice",
+        "Lukavice, škola",
+        "Svídnice",
+        "Svídnice, horní",
+        "Svídnice, Práčov",
+        "Slatiňany, Trpišov",
+        "Licibořice, Šiškovice"
+       ],
+       "rt": 35
+      },
+      {
+       "fr": "Licibořice, Šiškovice",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "14:10"
+       ],
+       "lay": 0,
+       "stops": [
+        "Licibořice, Šiškovice",
+        "Slatiňany, Trpišov",
+        "Lukavice, Na Mýtě",
+        "Slatiňany, Kunčí, odbočka",
+        "Slatiňany, Škrovád",
+        "Slatiňany, Sokolovo",
+        "Slatiňany, střed",
+        "Chrudim, Presy",
+        "Chrudim, Václavská-nemocnice",
+        "Chrudim, sportovní areály",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Licibořice, Šiškovice",
+       "at": [
+        "14:45"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, sídliště U Stadionu",
+        "Chrudim, sportovní areály",
+        "Chrudim, Václavská-nemocnice",
+        "Chrudim, Presy",
+        "Slatiňany, střed",
+        "Slatiňany, Sokolovo",
+        "Slatiňany, Škrovád",
+        "Slatiňany, Kunčí, rybník",
+        "Lukavice",
+        "Lukavice, škola",
+        "Svídnice",
+        "Svídnice, horní",
+        "Svídnice, Práčov",
+        "Slatiňany, Trpišov",
+        "Licibořice, Šiškovice"
+       ],
+       "rt": 40
+      },
+      {
+       "fr": "Licibořice, Šiškovice",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "15:36"
+       ],
+       "stops": [
+        "Licibořice, Šiškovice",
+        "Slatiňany, Trpišov",
+        "Lukavice, Na Mýtě",
+        "Slatiňany, Kunčí, odbočka",
+        "Slatiňany, Sokolovo",
+        "Slatiňany, střed",
+        "Slatiňany, hřebčín",
+        "Chrudim, autoservis",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 24
+      }
+     ],
+     "why": "Chrudim 13:35 by Škrovád and Lukavice (35 minutes), back 14:10 (30 minutes); Chrudim 14:45 by the hospital and Svídnice (40 minutes), back 15:36 (24 minutes). Chrudim and Šiškovice are each twice in the schedule.",
+     "window": [
+      "13:30",
+      "16:00"
+     ]
+    }
+   ]
+  },
+  "709": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Tuněchody",
+    "Vejvanovice"
+   ],
+   "note": "One bus Chrudim – Tuněchody every two hours (Chrudim :47, Tuněchody :01), and once to Vejvanovice (Chrudim 14:47, back 15:13).",
+   "sim": [
+    {
+     "name": "709",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Tuněchody",
+       "at": [
+        "15:47"
+       ],
+       "notvia": [
+        "Vejvanovice"
+       ]
+      },
+      {
+       "fr": "Tuněchody",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "16:01"
+       ],
+       "notvia": [
+        "Vejvanovice"
+       ]
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Vejvanovice",
+       "at": [
+        "14:47"
+       ]
+      },
+      {
+       "fr": "Vejvanovice",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "15:13"
+       ]
+      }
+     ],
+     "why": "One line with Chrudim twice in its schedule: to Tuněchody and back in odd hours (12 minutes), to Vejvanovice through Úhřetice and back in even hours (17 minutes). The 13:49 and 14:03 are 2 minutes off.",
+     "window": [
+      "13:30",
+      "16:30"
+     ]
+    }
+   ]
+  },
+  "704": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Přestavlky, kaple",
+    "Chrast, náměstí"
+   ],
+   "note": "Chrudim – Kočí – Přestavlky – Chrast, one bus every two hours: Chrudim 12:40, 14:50, 16:40 (and 18:40), Chrast 13:45, 15:50, 17:38. No repeating minute, so the three afternoon rounds are typed as they are, each by its own road: the 16:40 through Topol, MŠ, the 13:45 and 17:38 back by the short road through Trojovice, hřiště.",
+   "sim": [
+    {
+     "name": "704",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Chrast, náměstí",
+       "at": [
+        "12:40"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, sportovní areály",
+        "Chrudim, nemocnice",
+        "Chrudim, Novoměstská",
+        "Chrudim, Topolská",
+        "Chrudim, Topol",
+        "Kočí, hlavní silnice",
+        "Kočí, kostel",
+        "Kočí, OSEVA",
+        "Nabočany, koupaliště",
+        "Honbice, Libanice, křižovatka",
+        "Honbice, Libanice",
+        "Honbice",
+        "Trojovice, most",
+        "Přestavlky, kaple",
+        "Zájezdec",
+        "Řestoky",
+        "Rosice, cihelna",
+        "Chrast, obecní domy",
+        "Chrast, náměstí"
+       ],
+       "rt": 45
+      },
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "13:45"
+       ],
+       "stops": [
+        "Chrast, náměstí",
+        "Řestoky, prodejna",
+        "Trojovice, hřiště",
+        "Honbice",
+        "Honbice, Libanice, křižovatka",
+        "Nabočany, koupaliště",
+        "Kočí, OSEVA",
+        "Kočí, kostel",
+        "Kočí, hlavní silnice",
+        "Chrudim, Topol",
+        "Chrudim, Topolská",
+        "Chrudim, Novoměstská",
+        "Chrudim, nemocnice",
+        "Chrudim, sportovní areály",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 39
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Chrast, náměstí",
+       "at": [
+        "14:50"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, sportovní areály",
+        "Chrudim, nemocnice",
+        "Chrudim, Novoměstská",
+        "Chrudim, Topolská",
+        "Chrudim, Topol",
+        "Kočí, hlavní silnice",
+        "Kočí, kostel",
+        "Kočí, OSEVA",
+        "Nabočany, koupaliště",
+        "Honbice, Libanice, křižovatka",
+        "Honbice, Libanice",
+        "Honbice",
+        "Trojovice, most",
+        "Přestavlky, kaple",
+        "Zájezdec",
+        "Řestoky",
+        "Rosice, cihelna",
+        "Chrast, obecní domy",
+        "Chrast, náměstí"
+       ],
+       "rt": 46
+      },
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "15:50"
+       ],
+       "stops": [
+        "Chrast, náměstí",
+        "Chrast, obecní domy",
+        "Rosice, cihelna",
+        "Řestoky",
+        "Zájezdec",
+        "Přestavlky, kaple",
+        "Trojovice, most",
+        "Honbice",
+        "Honbice, Libanice, křižovatka",
+        "Nabočany, koupaliště",
+        "Kočí, OSEVA",
+        "Kočí, kostel",
+        "Kočí, hlavní silnice",
+        "Chrudim, Topol",
+        "Chrudim, Topolská",
+        "Chrudim, nemocnice",
+        "Chrudim, sportovní areály",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 40
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Chrast, náměstí",
+       "at": [
+        "16:40"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, sportovní areály",
+        "Chrudim, nemocnice",
+        "Chrudim, Topolská",
+        "Chrudim, Topol",
+        "Chrudim, Topol, MŠ",
+        "Kočí, hlavní silnice",
+        "Kočí, kostel",
+        "Kočí, OSEVA",
+        "Nabočany, koupaliště",
+        "Honbice, Libanice, křižovatka",
+        "Honbice, Libanice",
+        "Honbice, Libanice, křižovatka",
+        "Honbice",
+        "Trojovice, most",
+        "Přestavlky, kaple",
+        "Zájezdec",
+        "Řestoky",
+        "Rosice, cihelna",
+        "Chrast, obecní domy",
+        "Chrast, náměstí"
+       ],
+       "rt": 42
+      },
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "17:38"
+       ],
+       "stops": [
+        "Chrast, náměstí",
+        "Chrast, obecní domy",
+        "Rosice, cihelna",
+        "Řestoky",
+        "Trojovice, hřiště",
+        "Nabočany",
+        "Kočí, OSEVA",
+        "Kočí, kostel",
+        "Kočí, hlavní silnice",
+        "Chrudim, nemocnice",
+        "Chrudim, sportovní areály",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 30
+      }
+     ],
+     "why": "Three rounds, each trip by its real road: Chrudim 12:40 by Přestavlky (45 minutes), Chrast 13:45 by Trojovice (39), Chrudim 14:50 by Přestavlky (46), Chrast 15:50 by Přestavlky (40), Chrudim 16:40 by Topol, MŠ and Přestavlky (42), Chrast 17:38 by Trojovice and Nabočany (30). Chrudim and Chrast are each three times in the schedule.",
+     "window": [
+      "12:30",
+      "18:30"
+     ]
+    }
+   ]
+  },
+  "730": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Lukavice, Lukavička",
+    "Nasavrky, náměstí",
+    "Miřetice, autobusová stanice"
+   ],
+   "note": "Chrudim – Lukavice – Nasavrky, with shuttles from Nasavrky to Miřetice and, as line 731, to Krásné. One bus runs them in turn every afternoon: Chrudim 13:20 to Nasavrky, 731 at 14:05 to Krásné, Chlum and back, 730 at 14:48 to Miřetice and back, 731 at 15:20 to Hodonín and back, and 15:35 back to Chrudim. A second bus runs Nasavrky 13:20 through Miřetice to Chrudim and back at 14:51, then as 731 to Krásné, Chlum (15:35, off the pattern). The 16:20 from Chrudim is off the pattern.",
+   "sim": [
+    {
+     "name": "730 + 731",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Nasavrky, náměstí",
+       "at": [
+        "13:20"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, Václavská-nemocnice",
+        "Chrudim, Presy",
+        "Slatiňany, střed",
+        "Slatiňany, Sokolovo",
+        "Slatiňany, Kunčí, odbočka",
+        "Lukavice",
+        "Lukavice, Lukavička",
+        "Lukavice, Vížky",
+        "Lukavice, Vížky, Loučky",
+        "Nasavrky, Podlíšťany, dolní",
+        "Nasavrky, Podlíšťany, horní",
+        "Nasavrky, Podlíšťany, křižovatka",
+        "Nasavrky, odbočka Obořice",
+        "Ctětín, Bratroňov",
+        "Miřetice, Krupínské Paseky, odbočka",
+        "Ctětín",
+        "Ctětín, Ctětínek",
+        "Ctětín, Vranov",
+        "Ctětín, Ctětínek",
+        "Nasavrky, Nová Ves",
+        "Nasavrky, Nová Ves, křižovatka",
+        "Nasavrky, SOU",
+        "Nasavrky, náměstí"
+       ],
+       "rt": 45
+      },
+      {
+       "fr": "Nasavrky, náměstí",
+       "to": "Krásné, Chlum, zvonice",
+       "at": [
+        "14:05"
+       ],
+       "lines": [
+        "731"
+       ],
+       "lay": 0,
+       "stops": [
+        "Nasavrky, náměstí",
+        "Nasavrky, ZŠ",
+        "České Lhotice, Hradiště",
+        "České Lhotice",
+        "České Lhotice, Vedralka",
+        "Libkov",
+        "Krásné, náves",
+        "Krásné, TV vysílač",
+        "Krásné, Polánka, zvonice",
+        "Krásné, Chlum, zvonice"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Krásné, Chlum, zvonice",
+       "to": "Nasavrky, náměstí",
+       "at": [
+        "14:30"
+       ],
+       "lines": [
+        "731"
+       ],
+       "lay": 0,
+       "stops": [
+        "Krásné, Chlum, zvonice",
+        "Krásné, Polánka, zvonice",
+        "Krásné, TV vysílač",
+        "Krásné, náves",
+        "Horní Bradlo, Javorné",
+        "Hodonín",
+        "Nasavrky, náměstí"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Nasavrky, náměstí",
+       "to": "Miřetice, autobusová stanice",
+       "at": [
+        "14:48"
+       ],
+       "stops": [
+        "Nasavrky, náměstí",
+        "Nasavrky, SOU",
+        "Nasavrky, Ochoz",
+        "Nasavrky, odbočka Obořice",
+        "Nasavrky, Podlíšťany, křižovatka",
+        "Miřetice, Švihov",
+        "Miřetice, Bošov, odbočka",
+        "Miřetice, Holčí",
+        "Miřetice, autobusová stanice"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Miřetice, autobusová stanice",
+       "to": "Nasavrky, náměstí",
+       "at": [
+        "15:05"
+       ],
+       "stops": [
+        "Miřetice, autobusová stanice",
+        "Miřetice, Holčí",
+        "Miřetice, Bošov, odbočka",
+        "Miřetice, Švihov",
+        "Nasavrky, Podlíšťany, křižovatka",
+        "Nasavrky, odbočka Obořice",
+        "Nasavrky, Ochoz",
+        "Nasavrky, SOU",
+        "Nasavrky, náměstí"
+       ],
+       "rt": 14
+      },
+      {
+       "fr": "Nasavrky, náměstí",
+       "to": "Hodonín",
+       "at": [
+        "15:20"
+       ],
+       "lines": [
+        "731"
+       ],
+       "stops": [
+        "Nasavrky, náměstí",
+        "Hodonín"
+       ],
+       "rt": 3
+      },
+      {
+       "fr": "Hodonín",
+       "to": "Nasavrky, náměstí",
+       "at": [
+        "15:23"
+       ],
+       "lines": [
+        "731"
+       ],
+       "lay": 0,
+       "stops": [
+        "Hodonín",
+        "Nasavrky, náměstí"
+       ],
+       "rt": 3
+      },
+      {
+       "fr": "Nasavrky, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "15:35"
+       ],
+       "stops": [
+        "Nasavrky, náměstí",
+        "Nasavrky, SOU",
+        "Nasavrky, Nová Ves, křižovatka",
+        "Nasavrky, Nová Ves",
+        "Ctětín, Ctětínek",
+        "Ctětín, Vranov",
+        "Ctětín, Ctětínek",
+        "Ctětín",
+        "Miřetice, Krupínské Paseky, odbočka",
+        "Miřetice, Krupínské Paseky",
+        "Miřetice, Krupín",
+        "Nasavrky, Podlíšťany, křižovatka",
+        "Miřetice, Švihov",
+        "Miřetice, Bošov, odbočka",
+        "Miřetice, Bošov",
+        "Miřetice, Bošov, odbočka",
+        "Miřetice, Švihov",
+        "Nasavrky, Podlíšťany, křižovatka",
+        "Nasavrky, Podlíšťany, horní",
+        "Nasavrky, Podlíšťany, dolní",
+        "Lukavice, Vížky, Loučky",
+        "Lukavice, Vížky",
+        "Lukavice, Lukavička",
+        "Lukavice",
+        "Slatiňany, Kunčí, odbočka",
+        "Slatiňany, Sokolovo",
+        "Slatiňany, střed",
+        "Chrudim, Píšťovy",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 50
+      }
+     ],
+     "why": "The real afternoon of one bus: Chrudim 13:20 to Nasavrky (45 minutes); 14:05 as 731 to Krásné, Chlum (25 minutes) and back at 14:30; 14:48 to Miřetice and back at 15:05; 15:20 as 731 to Hodonín and back at 15:23; 15:35 to Chrudim (50 minutes). The 14:05 is typed by the road of the 15:35 to Krásné, through Vedralka, which has no other bus; the real 14:05 goes by Hodonín, which the 15:20 serves.",
+     "window": [
+      "13:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "730",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Nasavrky, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "13:20"
+       ],
+       "stops": [
+        "Nasavrky, náměstí",
+        "Nasavrky, SOU",
+        "Nasavrky, Nová Ves, křižovatka",
+        "Nasavrky, Nová Ves",
+        "Ctětín, Ctětínek",
+        "Ctětín, Vranov",
+        "Ctětín, Ctětínek",
+        "Ctětín",
+        "Miřetice, Krupínské Paseky, odbočka",
+        "Ctětín, Bratroňov",
+        "Nasavrky, odbočka Obořice",
+        "Nasavrky, Podlíšťany, křižovatka",
+        "Miřetice, Švihov",
+        "Miřetice, Bošov, odbočka",
+        "Miřetice, Bošov",
+        "Miřetice, Bošov, odbočka",
+        "Miřetice, Holčí",
+        "Miřetice, autobusová stanice",
+        "Miřetice, Holčí",
+        "Miřetice, Bošov, odbočka",
+        "Miřetice, Švihov",
+        "Nasavrky, Podlíšťany, křižovatka",
+        "Nasavrky, Podlíšťany, horní",
+        "Nasavrky, Podlíšťany, dolní",
+        "Lukavice, Vížky, Loučky",
+        "Lukavice, Vížky",
+        "Lukavice, Lukavička",
+        "Lukavice",
+        "Slatiňany, Kunčí, odbočka",
+        "Slatiňany, Sokolovo",
+        "Slatiňany, střed",
+        "Chrudim, Presy",
+        "Chrudim, Václavská-nemocnice",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 60
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Nasavrky, náměstí",
+       "at": [
+        "14:51"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, Václavská-nemocnice",
+        "Chrudim, Presy",
+        "Slatiňany, střed",
+        "Slatiňany, Sokolovo",
+        "Slatiňany, Kunčí, odbočka",
+        "Lukavice",
+        "Lukavice, Lukavička",
+        "Lukavice, Vížky",
+        "Lukavice, Vížky, Loučky",
+        "Nasavrky, Podlíšťany, dolní",
+        "Nasavrky, Podlíšťany, horní",
+        "Nasavrky, Podlíšťany, křižovatka",
+        "Nasavrky, odbočka Obořice",
+        "Ctětín, Bratroňov",
+        "Miřetice, Krupínské Paseky, odbočka",
+        "Ctětín",
+        "Ctětín, Ctětínek",
+        "Ctětín, Vranov",
+        "Ctětín, Ctětínek",
+        "Nasavrky, Nová Ves",
+        "Nasavrky, Nová Ves, křižovatka",
+        "Nasavrky, náměstí"
+       ],
+       "rt": 43
+      }
+     ],
+     "why": "The second bus: Nasavrky 13:20 through Miřetice to Chrudim (60 minutes), Chrudim 14:51 back to Nasavrky (43 minutes). At Nasavrky three buses arrive in the afternoon and two leave, so the 16:20 from Chrudim is off the pattern; the 15:35 to Krásné after the 14:51 is too."
+    }
+   ]
+  },
+  "731": {
+   "core": [
+    "Nasavrky, náměstí",
+    "Krásné, Chlum, zvonice",
+    "Hodonín"
+   ],
+   "note": "On the card of 730: one bus runs 730 and 731 in turn in the afternoon. The 15:35 to Krásné, Chlum follows the 14:51 from Chrudim (at Nasavrky 15:34); no bus leaves Krásné, Chlum again until 6:12.",
+   "sim": []
+  },
+  "706": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Bojanov, kostel",
+    "Seč, náměstí"
+   ],
+   "note": "Chrudim – Rabštejnská Lhota – Křižanovice – Bojanov – Seč every two hours: Chrudim :38 (14:43 is 5 minutes later), Seč :35. The 16:41 from Seč and the 18:15 from Chrudim are off the pattern. The two short trips Bojanov, kostel – Kovářov are run by the buses of 708 (on its card). At Seč 715 arrives 1 to 6 minutes before 706 leaves (11:29 / 11:30, 13:29 / 13:35, 16:39 / 16:41), but the 13:35 is the turn of 706's own 13:25 arrival and ARRIVA's 606 leaves 13:33 and 16:40 as well, so only the 11:30 and the 16:41 are clear: once each in the afternoon, not joined.",
+   "sim": [
+    {
+     "name": "706",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Seč, náměstí",
+       "at": [
+        "14:38"
+       ]
+      },
+      {
+       "fr": "Seč, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "15:35"
+       ]
+      }
+     ],
+     "why": "Chrudim – Seč, 47 minutes; back by Šiškovice, 53 minutes. One bus."
+    }
+   ]
+  },
+  "707": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Bojanov, kostel",
+    "Seč, náměstí",
+    "Běstvina, zámek"
+   ],
+   "note": "Chrudim – Mladoňovice – Bojanov – Seč – Běstvina. Chrudim 11:38, 14:38 and 17:35 to Seč, on to Běstvina at 12:35 and 15:32; from Běstvina only the 12:52 runs back to Chrudim, the 15:45 ends at Seč and the 17:35 stays there: at Seč three 707 buses arrive from Chrudim and one leaves for it. The Simutrans line runs out as the 14:38 (the only bus by the Seč dam and Prosíčka) and back as the 12:52. The 11:38, 12:35, 15:45 and 17:35 and the 15:45 to Bojanov, kostel and back (16:17) are off the pattern; their stops are on the line. Once a day the 14:38 bus goes on from Seč as 715 to Starý Dvůr (16:00).",
+   "sim": [
+    {
+     "name": "707",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Seč, náměstí",
+       "at": [
+        "14:38"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, Podhůra",
+        "Rabštejnská Lhota",
+        "Mladoňovice, Čejkovice",
+        "Mladoňovice, Čejkovice, Habrovka",
+        "Mladoňovice, Pohled",
+        "Mladoňovice, Deblov",
+        "Mladoňovice, Lipina",
+        "Liboměřice, Pohořalka, odbočka",
+        "Mladoňovice, Petříkovice",
+        "Liboměřice, Nové Lhotice",
+        "Bojanov, Petrkov",
+        "Bojanov, kostel",
+        "Bojanov, prodejna",
+        "Bojanov, Technolen",
+        "Bojanov, Horní Bezděkov",
+        "Seč, Prosíčka",
+        "Seč, Proseč",
+        "Seč, Proseč, odbočka Ústupky",
+        "Seč, přehrada",
+        "Seč, Veselka",
+        "Seč, náměstí"
+       ],
+       "rt": 54
+      },
+      {
+       "fr": "Seč, náměstí",
+       "to": "Běstvina, zámek",
+       "at": [
+        "15:32"
+       ],
+       "lay": 0,
+       "stops": [
+        "Seč, náměstí",
+        "Seč, u kapličky",
+        "Seč, Kamenná obec",
+        "Seč, Čáslavské chaty",
+        "Běstvina, Zbohov",
+        "Běstvina, Drhotín",
+        "Běstvina, zámek"
+       ],
+       "rt": 13
+      },
+      {
+       "fr": "Běstvina, zámek",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "12:52"
+       ],
+       "stops": [
+        "Běstvina, zámek",
+        "Běstvina, Drhotín",
+        "Běstvina, Zbohov",
+        "Seč, Čáslavské chaty",
+        "Seč, Kamenná obec",
+        "Seč, u kapličky",
+        "Seč, náměstí",
+        "Seč, Veselka",
+        "Bojanov, Horní Bezděkov, Padrťský mlýn",
+        "Bojanov, Horní Bezděkov",
+        "Bojanov, Technolen",
+        "Bojanov, prodejna",
+        "Bojanov, kostel",
+        "Bojanov, Petrkov",
+        "Liboměřice, Nové Lhotice",
+        "Mladoňovice, Petříkovice",
+        "Liboměřice, Pohořalka, odbočka",
+        "Mladoňovice, Lipina",
+        "Mladoňovice, Deblov",
+        "Mladoňovice, Pohled",
+        "Mladoňovice, Čejkovice, Habrovka",
+        "Mladoňovice, Čejkovice",
+        "Rabštejnská Lhota",
+        "Chrudim, Podhůra",
+        "Chrudim, Obce Ležáků",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 59
+      }
+     ],
+     "why": "One bus, every 8 hours: Chrudim 14:38 by Mladoňovice, Bojanov, the dam and Prosíčka to Seč (54 minutes), on to Běstvina at once (15:32, 13 minutes), back from Běstvina at 12:52 (typed 20:52, the same minute 8 hours on) through Seč and Bojanov to Chrudim (59 minutes).",
+     "window": [
+      "12:30",
+      "16:00"
+     ]
+    }
+   ]
+  },
+  "708": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Morašice, Skupice",
+    "Bojanov, Kovářov, muzeum",
+    "Bojanov, kostel"
+   ],
+   "note": "Chrudim – Morašice – Hrbokov – Bojanov, one bus: Chrudim 12:46, 14:42, 16:46, back from Kovářov 13:49, 15:44, 17:28. The bus that comes to Bojanov, kostel (13:32, 15:32) runs the short trip of line 706 round Horní Bezděkov to Kovářov (13:38, 15:33) and leaves from there as 708 (13:49, 15:44): the church is the end of the 708 trip and the start of the 706 trip, and 706 runs these two trips only. The 16:46 turns at Kovářov without the loop. The 18:37 to Kovářov, dolní is off the pattern.",
+   "sim": [
+    {
+     "name": "708 + 706",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Bojanov, kostel",
+       "at": [
+        "12:46"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Sobětuchy, Vrcha",
+        "Sobětuchy",
+        "Stolany, Na paloučku",
+        "Stolany, rybník",
+        "Morašice, Práchovna",
+        "Morašice",
+        "Morašice, Holičky",
+        "Morašice, Dubina",
+        "Morašice, Janovice, dolní",
+        "Morašice, Skupice",
+        "Morašice, Janovice, dolní",
+        "Morašice, Janovice, horní",
+        "Morašice, Zbyhněvice, Palučiny",
+        "Morašice, Zbyhněvice",
+        "Mladoňovice, Pohled",
+        "Mladoňovice, Pohled, AGRO",
+        "Mladoňovice",
+        "Mladoňovice, Rtenín",
+        "Mladoňovice, Rtenín, Zlatnice",
+        "Bojanov, Hrbokov, točna",
+        "Bojanov, Kovářov, muzeum",
+        "Bojanov, kostel"
+       ],
+       "rt": 46
+      },
+      {
+       "fr": "Bojanov, kostel",
+       "to": "Bojanov, Kovářov, muzeum",
+       "at": [
+        "13:38"
+       ],
+       "lines": [
+        "706"
+       ],
+       "stops": [
+        "Bojanov, kostel",
+        "Bojanov, prodejna",
+        "Bojanov, Technolen",
+        "Bojanov, Horní Bezděkov",
+        "Bojanov, Horní Bezděkov, Padrťský mlýn",
+        "Bojanov, Kovářov, Mezný",
+        "Bojanov, Kovářov, muzeum"
+       ],
+       "rt": 10
+      },
+      {
+       "fr": "Bojanov, Kovářov, muzeum",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "13:49"
+       ],
+       "stops": [
+        "Bojanov, Kovářov, muzeum",
+        "Bojanov, Hrbokov, točna",
+        "Mladoňovice, Rtenín, Zlatnice",
+        "Mladoňovice, Rtenín",
+        "Mladoňovice",
+        "Mladoňovice, Pohled, AGRO",
+        "Mladoňovice, Pohled",
+        "Morašice, Zbyhněvice",
+        "Morašice, Zbyhněvice, Palučiny",
+        "Morašice, Janovice, horní",
+        "Morašice, Janovice, dolní",
+        "Morašice, Skupice",
+        "Morašice, Janovice, dolní",
+        "Morašice, Dubina",
+        "Morašice",
+        "Morašice, Práchovna",
+        "Stolany, rybník",
+        "Stolany, Na paloučku",
+        "Sobětuchy",
+        "Sobětuchy, Vrcha",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 36
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Bojanov, kostel",
+       "at": [
+        "14:42"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Sobětuchy, Vrcha",
+        "Sobětuchy",
+        "Stolany, Na paloučku",
+        "Stolany, škola",
+        "Stolany, rybník",
+        "Morašice, Práchovna",
+        "Morašice",
+        "Morašice, Holičky",
+        "Morašice, Dubina",
+        "Morašice, Janovice, dolní",
+        "Morašice, Skupice",
+        "Morašice, Janovice, dolní",
+        "Morašice, Janovice, horní",
+        "Morašice, Zbyhněvice, Palučiny",
+        "Morašice, Zbyhněvice",
+        "Mladoňovice, Pohled",
+        "Mladoňovice, Pohled, AGRO",
+        "Mladoňovice",
+        "Mladoňovice, Rtenín",
+        "Mladoňovice, Rtenín, Zlatnice",
+        "Bojanov, Hrbokov, točna",
+        "Bojanov, Kovářov, muzeum",
+        "Bojanov, kostel"
+       ],
+       "rt": 50
+      },
+      {
+       "fr": "Bojanov, kostel",
+       "to": "Bojanov, Kovářov, muzeum",
+       "at": [
+        "15:33"
+       ],
+       "lines": [
+        "706"
+       ],
+       "stops": [
+        "Bojanov, kostel",
+        "Bojanov, prodejna",
+        "Bojanov, Technolen",
+        "Bojanov, Horní Bezděkov",
+        "Bojanov, Horní Bezděkov, Padrťský mlýn",
+        "Bojanov, Kovářov, Mezný",
+        "Bojanov, Kovářov, muzeum"
+       ],
+       "rt": 10
+      },
+      {
+       "fr": "Bojanov, Kovářov, muzeum",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "15:44"
+       ],
+       "stops": [
+        "Bojanov, Kovářov, muzeum",
+        "Bojanov, Hrbokov, točna",
+        "Mladoňovice, Rtenín, Zlatnice",
+        "Mladoňovice, Rtenín",
+        "Mladoňovice",
+        "Mladoňovice, Pohled, AGRO",
+        "Mladoňovice, Pohled",
+        "Morašice, Zbyhněvice",
+        "Morašice, Zbyhněvice, Palučiny",
+        "Morašice, Janovice, horní",
+        "Morašice, Janovice, dolní",
+        "Morašice, Dubina",
+        "Morašice",
+        "Morašice, Práchovna",
+        "Stolany, rybník",
+        "Stolany, Na paloučku",
+        "Sobětuchy",
+        "Sobětuchy, Vrcha",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 35
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Bojanov, Kovářov, muzeum",
+       "at": [
+        "16:46"
+       ],
+       "notvia": [
+        "Bojanov, kostel"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Sobětuchy, Vrcha",
+        "Sobětuchy",
+        "Stolany, Na paloučku",
+        "Stolany, rybník",
+        "Morašice, Práchovna",
+        "Morašice",
+        "Morašice, Holičky",
+        "Morašice, Dubina",
+        "Morašice, Janovice, dolní",
+        "Morašice, Skupice",
+        "Morašice, Janovice, dolní",
+        "Morašice, Janovice, horní",
+        "Morašice, Zbyhněvice, Palučiny",
+        "Morašice, Zbyhněvice",
+        "Mladoňovice, Pohled",
+        "Mladoňovice, Pohled, AGRO",
+        "Mladoňovice",
+        "Mladoňovice, Rtenín",
+        "Mladoňovice, Rtenín, Zlatnice",
+        "Bojanov, Hrbokov, točna",
+        "Bojanov, Kovářov, muzeum"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Bojanov, Kovářov, muzeum",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "17:28"
+       ],
+       "stops": [
+        "Bojanov, Kovářov, muzeum",
+        "Bojanov, Hrbokov, točna",
+        "Mladoňovice, Rtenín, Zlatnice",
+        "Mladoňovice, Rtenín",
+        "Mladoňovice",
+        "Mladoňovice, Pohled, AGRO",
+        "Mladoňovice, Pohled",
+        "Morašice, Zbyhněvice",
+        "Morašice, Zbyhněvice, Palučiny",
+        "Morašice, Janovice, horní",
+        "Morašice, Janovice, dolní",
+        "Stolany, rybník",
+        "Stolany, Na paloučku",
+        "Sobětuchy",
+        "Sobětuchy, Vrcha",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 32
+      }
+     ],
+     "why": "Three rounds of one bus as the real ones: Chrudim 12:46 and 14:42 to Bojanov, kostel as 708 (46 and 50 minutes), round Bojanov to Kovářov as 706 (10 minutes), back to Chrudim as 708 (35 minutes); Chrudim 16:46 to Kovářov (41 minutes) and back at 17:28 (32 minutes).",
+     "window": [
+      "12:30",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "710": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Heřmanův Městec, nádraží",
+    "Čáslav, železniční stanice"
+   ],
+   "note": "Chrudim – Heřmanův Městec – Čáslav, hourly: Chrudim :42, Čáslav :18. Chrudim has no 16:42 to Čáslav; Čáslav has no 13:18 and 16:18. Earlier buses at :42 turn at Heřmanův Městec.",
+   "sim": [
+    {
+     "name": "710",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Čáslav, železniční stanice",
+       "at": [
+        42
+       ]
+      },
+      {
+       "fr": "Čáslav, železniční stanice",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        18
+       ]
+      }
+     ],
+     "why": "Chrudim – Heřmanův Městec – Podhořany – Čáslav, 60 minutes; back 59 minutes."
+    }
+   ]
+  },
+  "711": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Dřenice",
+    "Heřmanův Městec, nádraží"
+   ],
+   "note": "Chrudim – Sobětuchy – Bylany – Čepí – Heřmanův Městec, two trips each way a day. In the afternoon Chrudim 13:20 to Dřenice and back 13:36, Chrudim 14:45 to Heřmanův Městec; the 15:05 from Heřmanův Městec leaves before the 14:45 arrives.",
+   "sim": [
+    {
+     "name": "711",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Dřenice",
+       "at": [
+        "13:20"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Sobětuchy, Vrcha",
+        "Sobětuchy, Zavadilka",
+        "Sobětuchy, Markovická",
+        "Chrudim, Markovice, prodejna",
+        "Bylany, hostinec",
+        "Třibřichy, hostinec",
+        "Třibřichy",
+        "Dřenice"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Dřenice",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "13:36"
+       ],
+       "stops": [
+        "Dřenice",
+        "Třibřichy",
+        "Třibřichy, hostinec",
+        "Bylany, hlavní silnice",
+        "Chrudim, Markovice, prodejna",
+        "Chrudim, Čáslavská",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 13
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "14:45"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Sobětuchy, Vrcha",
+        "Sobětuchy, Zavadilka",
+        "Sobětuchy, Markovická",
+        "Chrudim, Markovice, prodejna",
+        "Bylany, hostinec",
+        "Třibřichy, hostinec",
+        "Třibřichy",
+        "Dřenice",
+        "Čepí",
+        "Čepí, křižovatka",
+        "Jezbořice",
+        "Jezbořice, Na Račanech",
+        "Klešice",
+        "Heřmanův Městec, Havlíčkova",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Chrudim, autobusová stanice",
+       "note": "no time: the real 15:05 leaves before the 14:45 arrives",
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, Havlíčkova",
+        "Klešice",
+        "Jezbořice, Na Račanech",
+        "Jezbořice",
+        "Rozhovice, obecní úřad",
+        "Bylany, odbočka",
+        "Bylany, hlavní silnice",
+        "Chrudim, Markovice, prodejna",
+        "Chrudim, Čáslavská",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 23,
+       "untimed": true
+      }
+     ],
+     "why": "Chrudim 13:20 to Dřenice and back 13:36 (15 and 13 minutes); Chrudim 14:45 by Sobětuchy, Třibřichy and Čepí to Heřmanův Městec (30 minutes); back by Rozhovice as the 15:05, not timed: the bus leaves when it arrives."
+    }
+   ]
+  },
+  "713": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Heřmanův Městec, nádraží",
+    "Ronov nad Doubravou, náměstí"
+   ],
+   "note": "Chrudim – Heřmanův Městec – Načešice – Podhořany – Ronov nad Doubravou. The buses from Chrudim run the Ronov loop of line 712 when they arrive (12:42, 13:40, 15:45). The 11:46 and 14:44 then go back to Chrudim (13:36, 16:47). The 12:44 goes on from Ronov as 714 to Prachovice, as 715 to Hoješín and to Třemošnice, as 714 back to Ronov and as 713 to Chrudim at 15:50. The 13:46 to Heřmanův Městec goes on as 720 to Míčov and back, and returns as 713 at 14:52. Off the pattern: the 15:46 and 17:49 from Chrudim and the other short trips to Heřmanův Městec.",
+   "sim": [
+    {
+     "name": "713 + 712",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Ronov nad Doubravou, náměstí",
+       "at": [
+        "11:46",
+        "14:44"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Čáslavská",
+        "Chrudim, dětský domov",
+        "Chrudim, Markovice, prodejna",
+        "Bylany, hlavní silnice",
+        "Lány, dolní",
+        "Lány, horní",
+        "Morašice, Práchovna",
+        "Morašice",
+        "Heřmanův Městec, Chotěnice, náves",
+        "Heřmanův Městec, Chotěnice",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, Průhon",
+        "Načešice, obecní úřad",
+        "Načešice, MŠ",
+        "Načešice, Licomělice",
+        "Hošťalovice",
+        "Hošťalovice, Březinka",
+        "Podhořany u Ronova, Bílý Kámen",
+        "Podhořany u Ronova, hostinec",
+        "Podhořany u Ronova, Pod Zámkem",
+        "Lipovec",
+        "Bousov, Tuchov",
+        "Bousov",
+        "Ronov nad Doubravou, železniční stanice",
+        "Ronov nad Doubravou, náměstí"
+       ],
+       "rt": 53
+      },
+      {
+       "fr": "Ronov nad Doubravou, náměstí",
+       "to": "Ronov nad Doubravou, Moravany",
+       "at": [
+        "12:42",
+        "15:45"
+       ],
+       "lines": [
+        "712"
+       ],
+       "stops": [
+        "Ronov nad Doubravou, náměstí",
+        "Biskupice",
+        "Ronov nad Doubravou, náměstí",
+        "Ronov nad Doubravou, myslivna",
+        "Ronov nad Doubravou, hřbitov",
+        "Ronov nad Doubravou, Mladotice",
+        "Kněžice",
+        "Kněžice, bytovky",
+        "Ronov nad Doubravou, Moravany"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Ronov nad Doubravou, Moravany",
+       "to": "Ronov nad Doubravou, náměstí",
+       "lines": [
+        "712"
+       ],
+       "note": "no time: the bus leaves Moravany when it arrives",
+       "stops": [
+        "Ronov nad Doubravou, Moravany",
+        "Kněžice, bytovky",
+        "Kněžice",
+        "Ronov nad Doubravou, náměstí"
+       ],
+       "rt": 10,
+       "untimed": true
+      },
+      {
+       "fr": "Ronov nad Doubravou, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "13:36",
+        "16:47"
+       ],
+       "stops": [
+        "Ronov nad Doubravou, náměstí",
+        "Ronov nad Doubravou, železniční stanice",
+        "Bousov",
+        "Bousov, Tuchov",
+        "Lipovec",
+        "Podhořany u Ronova, Pod Zámkem",
+        "Podhořany u Ronova, hostinec",
+        "Podhořany u Ronova, Bílý Kámen",
+        "Hošťalovice, Březinka",
+        "Hošťalovice",
+        "Načešice, Licomělice",
+        "Načešice, MŠ",
+        "Načešice, obecní úřad",
+        "Heřmanův Městec, Průhon",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, Chotěnice",
+        "Heřmanův Městec, Chotěnice, náves",
+        "Morašice",
+        "Morašice, Práchovna",
+        "Lány, horní",
+        "Lány, dolní",
+        "Bylany, hlavní silnice",
+        "Chrudim, Markovice, prodejna",
+        "Chrudim, dětský domov",
+        "Chrudim, Čáslavská",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 59
+      }
+     ],
+     "why": "Chrudim to Ronov as 713, the loop to Moravany as 712 (12 to 18 minutes, through Biskupice except the 12:42), back to Ronov as 712 without a time (8 to 10 minutes; the real buses leave Moravany at 12:55 and 16:04, a minute after arriving), back to Chrudim as 713 (45 to 59 minutes). The real 11:46 and 14:44 (53 and 57 minutes to Ronov); the 11:46 goes by Sobětuchy and Stolany, the 14:44 by Lány. One bus.",
+     "window": [
+      "11:30",
+      "17:00"
+     ]
+    },
+    {
+     "name": "713 + 712 + 714 + 715",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Ronov nad Doubravou, náměstí",
+       "at": [
+        "12:44"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Čáslavská",
+        "Chrudim, dětský domov",
+        "Chrudim, Markovice, prodejna",
+        "Bylany, hlavní silnice",
+        "Lány, dolní",
+        "Lány, horní",
+        "Morašice, Práchovna",
+        "Morašice",
+        "Heřmanův Městec, Chotěnice, náves",
+        "Heřmanův Městec, Chotěnice",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, Průhon",
+        "Načešice, obecní úřad",
+        "Načešice, MŠ",
+        "Načešice, Licomělice",
+        "Hošťalovice",
+        "Hošťalovice, Březinka",
+        "Podhořany u Ronova, Bílý Kámen",
+        "Podhořany u Ronova, hostinec",
+        "Podhořany u Ronova, Pod Zámkem",
+        "Lipovec",
+        "Bousov, Tuchov",
+        "Bousov",
+        "Ronov nad Doubravou, železniční stanice",
+        "Ronov nad Doubravou, náměstí"
+       ],
+       "rt": 55
+      },
+      {
+       "fr": "Ronov nad Doubravou, náměstí",
+       "to": "Ronov nad Doubravou, Moravany",
+       "at": [
+        "13:40"
+       ],
+       "lines": [
+        "712"
+       ],
+       "stops": [
+        "Ronov nad Doubravou, náměstí",
+        "Biskupice",
+        "Ronov nad Doubravou, náměstí",
+        "Ronov nad Doubravou, myslivna",
+        "Ronov nad Doubravou, hřbitov",
+        "Ronov nad Doubravou, Mladotice",
+        "Kněžice",
+        "Kněžice, bytovky",
+        "Ronov nad Doubravou, Moravany"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Ronov nad Doubravou, Moravany",
+       "to": "Ronov nad Doubravou, náměstí",
+       "lines": [
+        "712"
+       ],
+       "note": "no time: the bus leaves Moravany when it arrives",
+       "stops": [
+        "Ronov nad Doubravou, Moravany",
+        "Kněžice, bytovky",
+        "Kněžice",
+        "Ronov nad Doubravou, náměstí"
+       ],
+       "rt": 8,
+       "untimed": true
+      },
+      {
+       "fr": "Ronov nad Doubravou, náměstí",
+       "to": "Prachovice, závod",
+       "at": [
+        "14:07"
+       ],
+       "lines": [
+        "714"
+       ],
+       "lay": 0,
+       "stops": [
+        "Ronov nad Doubravou, náměstí",
+        "Ronov nad Doubravou, Chvalovická",
+        "Žlebské Chvalovice, Žlebská Lhotka, odbočka",
+        "Žlebské Chvalovice",
+        "Žlebské Chvalovice, Žlebská Lhotka, odbočka",
+        "Ronov nad Doubravou, Chvalovická",
+        "Žlebské Chvalovice, železniční zastávka",
+        "Třemošnice, Závratec",
+        "Třemošnice, autobusová stanice",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, Podhradí, odbočka",
+        "Třemošnice, Starý Dvůr",
+        "Prachovice, hájovna",
+        "Prachovice, závod"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Prachovice, závod",
+       "to": "Seč, Hoješín",
+       "at": [
+        "14:31"
+       ],
+       "lines": [
+        "715"
+       ],
+       "stops": [
+        "Prachovice, závod",
+        "Prachovice, Chrudimská",
+        "Prachovice, hájovna",
+        "Třemošnice, Starý Dvůr",
+        "Třemošnice, Starý Dvůr, Peklo",
+        "Seč, Dolní Počátky",
+        "Seč, Horní Počátky",
+        "Seč, Dolní Počátky",
+        "Třemošnice, Starý Dvůr, Peklo",
+        "Seč, Kraskov",
+        "Seč, Žďárec u Seče, odbočka",
+        "Seč, Žďárec u Seče",
+        "Seč, náměstí",
+        "Seč, u kapličky",
+        "Seč, Kamenná obec",
+        "Seč, Čáslavské chaty",
+        "Seč, Javorka, rozcestí",
+        "Seč, Hoješín, Leškova Hůrka",
+        "Seč, Hoješín, odbočka Horní Ves",
+        "Seč, Hoješín"
+       ],
+       "rt": 31
+      },
+      {
+       "fr": "Seč, Hoješín",
+       "to": "Třemošnice, autobusová stanice",
+       "at": [
+        "15:18"
+       ],
+       "lines": [
+        "715"
+       ],
+       "stops": [
+        "Seč, Hoješín",
+        "Seč, Hoješín, odbočka Horní Ves",
+        "Seč, Hoješín, Leškova Hůrka",
+        "Seč, Javorka, rozcestí",
+        "Seč, Čáslavské chaty",
+        "Seč, Kamenná obec",
+        "Seč, u kapličky",
+        "Seč, náměstí",
+        "Seč, Podměstí",
+        "Seč, Žďárec u Seče, odbočka",
+        "Seč, Kraskov",
+        "Třemošnice, Starý Dvůr",
+        "Třemošnice, Podhradí, odbočka",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, autobusová stanice"
+       ],
+       "rt": 25
+      },
+      {
+       "fr": "Třemošnice, autobusová stanice",
+       "to": "Ronov nad Doubravou, náměstí",
+       "at": [
+        "15:45"
+       ],
+       "lines": [
+        "714"
+       ],
+       "stops": [
+        "Třemošnice, autobusová stanice",
+        "Třemošnice, Závratec",
+        "Žlebské Chvalovice, železniční zastávka",
+        "Ronov nad Doubravou, náměstí"
+       ],
+       "rt": 5
+      },
+      {
+       "fr": "Ronov nad Doubravou, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "15:50"
+       ],
+       "lay": 0,
+       "stops": [
+        "Ronov nad Doubravou, náměstí",
+        "Ronov nad Doubravou, železniční stanice",
+        "Bousov",
+        "Bousov, Tuchov",
+        "Lipovec",
+        "Podhořany u Ronova, Pod Zámkem",
+        "Podhořany u Ronova, hostinec",
+        "Podhořany u Ronova, Bílý Kámen",
+        "Hošťalovice, Březinka",
+        "Hošťalovice",
+        "Načešice, Licomělice",
+        "Načešice, MŠ",
+        "Načešice, obecní úřad",
+        "Heřmanův Městec, Průhon",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, Chotěnice",
+        "Heřmanův Městec, Chotěnice, náves",
+        "Morašice",
+        "Morašice, Práchovna",
+        "Lány, horní",
+        "Lány, dolní",
+        "Bylany, hlavní silnice",
+        "Chrudim, Markovice, prodejna",
+        "Chrudim, dětský domov",
+        "Chrudim, Čáslavská",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 50
+      }
+     ],
+     "why": "The real afternoon of one bus: Chrudim 12:44 to Ronov as 713 (55 minutes); 13:40 the loop to Moravany as 712 (18 minutes) and back without a time; 14:07 round Žlebské Chvalovice and through Třemošnice to Prachovice, závod as 714 (23 minutes); 14:31 by Počátky and Seč to Hoješín as 715 (31 minutes); 15:18 through Seč to Třemošnice as 715 (25 minutes); 15:45 to Ronov as 714 (5 minutes); 15:50 to Chrudim as 713 (50 minutes).",
+     "window": [
+      "12:30",
+      "17:00"
+     ]
+    },
+    {
+     "name": "713 + 720",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "13:46"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Sobětuchy, Vrcha",
+        "Sobětuchy",
+        "Stolany, Na paloučku",
+        "Stolany, rybník",
+        "Morašice, Skupice",
+        "Morašice, Práchovna",
+        "Morašice",
+        "Heřmanův Městec, Chotěnice, náves",
+        "Heřmanův Městec, Chotěnice",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Míčov-Sušice, Míčov, točna",
+       "at": [
+        "14:13"
+       ],
+       "lines": [
+        "720"
+       ],
+       "lay": 0,
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Načešice, obecní úřad",
+        "Načešice, Vlastějov",
+        "Vyžice",
+        "Míčov-Sušice, Sušice",
+        "Míčov-Sušice, Míčov, točna"
+       ],
+       "rt": 12
+      },
+      {
+       "fr": "Míčov-Sušice, Míčov, točna",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "14:25"
+       ],
+       "lines": [
+        "720"
+       ],
+       "lay": 0,
+       "stops": [
+        "Míčov-Sušice, Míčov, točna",
+        "Míčov-Sušice, Sušice",
+        "Vyžice",
+        "Heřmanův Městec, Konopáč",
+        "Heřmanův Městec, hřbitov",
+        "Heřmanův Městec, Eden",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 14
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "14:52"
+       ],
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, Chotěnice",
+        "Heřmanův Městec, Chotěnice, náves",
+        "Morašice",
+        "Morašice, Práchovna",
+        "Stolany, u Chvojků",
+        "Stolany, škola",
+        "Stolany, Na paloučku",
+        "Sobětuchy",
+        "Sobětuchy, Vrcha",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 26
+      }
+     ],
+     "why": "Chrudim 13:46 by Sobětuchy and Morašice to Heřmanův Městec as 713 (26 minutes), 14:13 through Načešice to Míčov as 720 (12 minutes), back 14:25 as 720 (14 minutes), 14:52 back to Chrudim as 713 by Stolany (26 minutes). One bus.",
+     "window": [
+      "13:30",
+      "15:30"
+     ]
+    }
+   ]
+  },
+  "712": {
+   "core": [
+    "Ronov nad Doubravou, náměstí",
+    "Ronov nad Doubravou, Moravany"
+   ],
+   "note": "Ronov – Biskupice – Kněžice – Moravany and back to Ronov: 12:42, 13:40, 15:45. On the card of 713: the buses of 713 run it.",
+   "sim": []
+  },
+  "714": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Heřmanův Městec, nádraží",
+    "Prachovice, závod",
+    "Třemošnice, autobusová stanice",
+    "Ronov nad Doubravou, náměstí"
+   ],
+   "note": "Chrudim – Heřmanův Městec – Kostelec – Prachovice – Třemošnice: Chrudim 13:10, 14:20, 15:38, 16:35, Třemošnice 13:35, 14:16, 15:15, 16:30, by two buses at no fixed minute. Ronov 14:07 round Žlebské Chvalovice to Prachovice and Třemošnice 15:45 to Ronov are on the card of 713. The trips to and from Heřmanův Městec are off the pattern. Typed by the road of the 14:20 (Rozhovice, Nová Doubrava, Třemošnice, Skoranov): the 16:35 runs Bylany, hlavní silnice – Lány – Morašice – Chotěnice instead of Rozhovice – Nová Doubrava; the 13:10, 13:35 and 14:16 go by Prachovice, hájovna instead of Třemošnice, Skoranov, and the 14:16 also by Prachovice, závod and without Rozhovice and Nová Doubrava.",
+   "sim": [
+    {
+     "name": "714",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Třemošnice, autobusová stanice",
+       "at": [
+        "13:10",
+        "14:20",
+        "15:38",
+        "16:35"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Třemošnice, autobusová stanice",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "13:35",
+        "14:16",
+        "15:15",
+        "16:30"
+       ],
+       "rt": 45
+      }
+     ],
+     "why": "Chrudim – Třemošnice, 43 to 51 minutes; back 43 to 46 minutes. The 13:35 from Třemošnice arrives at 14:20 and leaves again at once. Two buses.",
+     "window": [
+      "13:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "715": {
+   "core": [
+    "Seč, náměstí",
+    "Prachovice, závod",
+    "Třemošnice, autobusová stanice",
+    "Třemošnice, Starý Dvůr",
+    "Seč, Hoješín"
+   ],
+   "note": "Seč – Počátky – Třemošnice – Prachovice, and Hoješín. One bus runs Seč 12:55 to Prachovice and back 13:16. Prachovice 14:31 through Seč to Hoješín and Hoješín 15:18 to Třemošnice are run by a bus of 713 (on its card). The 16:00 Seč – Starý Dvůr and 16:20 back are off the pattern.",
+   "sim": [
+    {
+     "name": "715",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Seč, náměstí",
+       "to": "Prachovice, závod",
+       "at": [
+        "12:55"
+       ],
+       "lay": 0,
+       "stops": [
+        "Seč, náměstí",
+        "Seč, Žďárec u Seče",
+        "Seč, Žďárec u Seče, odbočka",
+        "Seč, Kraskov",
+        "Třemošnice, Starý Dvůr, Peklo",
+        "Seč, Dolní Počátky",
+        "Seč, Horní Počátky",
+        "Seč, Dolní Počátky",
+        "Třemošnice, Starý Dvůr, Peklo",
+        "Třemošnice, Starý Dvůr",
+        "Prachovice, hájovna",
+        "Prachovice, závod"
+       ],
+       "rt": 21
+      },
+      {
+       "fr": "Prachovice, závod",
+       "to": "Seč, náměstí",
+       "at": [
+        "13:16"
+       ],
+       "lay": 0,
+       "stops": [
+        "Prachovice, závod",
+        "Prachovice, hájovna",
+        "Třemošnice, Starý Dvůr",
+        "Seč, Kraskov",
+        "Seč, Žďárec u Seče, odbočka",
+        "Seč, Žďárec u Seče",
+        "Seč, náměstí"
+       ],
+       "rt": 13
+      }
+     ],
+     "why": "Seč 12:55 by Počátky to Prachovice (21 minutes), back 13:16 by Starý Dvůr and Žďárec (13 minutes). One bus."
+    }
+   ]
+  },
+  "720": {
+   "core": [
+    "Heřmanův Městec, nádraží",
+    "Míčov-Sušice, Míčov, točna",
+    "Třemošnice, autobusová stanice",
+    "Ronov nad Doubravou, náměstí"
+   ],
+   "note": "Heřmanův Městec – Vyžice – Míčov – Třemošnice: Heřmanův Městec 13:15 and 16:05, Třemošnice 14:30 and 17:10, and between them a trip to Míčov and back (15:15, 15:34), all one bus. The 14:13 through Načešice to Míčov and back is run by a bus of 713 (on its card); the 18:02 to Ronov also follows a 713.",
+   "sim": [
+    {
+     "name": "720",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Třemošnice, autobusová stanice",
+       "at": [
+        "13:15"
+       ],
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, Eden",
+        "Heřmanův Městec, hřbitov",
+        "Heřmanův Městec, Konopáč",
+        "Vyžice",
+        "Vyžice, Slavkovice",
+        "Míčov-Sušice, Jetonice",
+        "Míčov-Sušice, Míčov, točna",
+        "Míčov-Sušice, Zbyslavec, odbočka",
+        "Míčov-Sušice, Rudov, odbočka",
+        "Třemošnice, Podhradí, Lovětín",
+        "Třemošnice, Podhradí, Dívčí kámen",
+        "Třemošnice, Podhradí, Žižkův dub",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, autobusová stanice"
+       ],
+       "rt": 32
+      },
+      {
+       "fr": "Třemošnice, autobusová stanice",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "14:30"
+       ],
+       "stops": [
+        "Třemošnice, autobusová stanice",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, Podhradí, Žižkův dub",
+        "Třemošnice, Podhradí, Dívčí kámen",
+        "Třemošnice, Podhradí, Lovětín",
+        "Míčov-Sušice, Rudov, odbočka",
+        "Míčov-Sušice, Zbyslavec, odbočka",
+        "Míčov-Sušice, Míčov, točna",
+        "Míčov-Sušice, Sušice",
+        "Vyžice",
+        "Heřmanův Městec, Konopáč",
+        "Heřmanův Městec, hřbitov",
+        "Heřmanův Městec, Eden",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Míčov-Sušice, Míčov, točna",
+       "at": [
+        "15:15"
+       ],
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, Eden",
+        "Heřmanův Městec, hřbitov",
+        "Heřmanův Městec, Konopáč",
+        "Vyžice",
+        "Vyžice, Slavkovice",
+        "Míčov-Sušice, Jetonice",
+        "Míčov-Sušice, Míčov, točna"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Míčov-Sušice, Míčov, točna",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "15:34"
+       ],
+       "stops": [
+        "Míčov-Sušice, Míčov, točna",
+        "Míčov-Sušice, Sušice",
+        "Vyžice",
+        "Heřmanův Městec, Konopáč",
+        "Heřmanův Městec, hřbitov",
+        "Heřmanův Městec, Eden",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Třemošnice, autobusová stanice",
+       "at": [
+        "16:05"
+       ],
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, Eden",
+        "Heřmanův Městec, hřbitov",
+        "Heřmanův Městec, Konopáč",
+        "Vyžice",
+        "Vyžice, Slavkovice",
+        "Míčov-Sušice, Jetonice",
+        "Míčov-Sušice, Míčov, točna",
+        "Míčov-Sušice, Zbyslavec, odbočka",
+        "Míčov-Sušice, Rudov, odbočka",
+        "Třemošnice, Podhradí, Lovětín",
+        "Třemošnice, Podhradí, Dívčí kámen",
+        "Třemošnice, Podhradí, Žižkův dub",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, autobusová stanice"
+       ],
+       "rt": 32
+      },
+      {
+       "fr": "Třemošnice, autobusová stanice",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "17:10"
+       ],
+       "stops": [
+        "Třemošnice, autobusová stanice",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, Podhradí, Žižkův dub",
+        "Třemošnice, Podhradí, Dívčí kámen",
+        "Třemošnice, Podhradí, Lovětín",
+        "Míčov-Sušice, Rudov, odbočka",
+        "Míčov-Sušice, Zbyslavec, odbočka",
+        "Míčov-Sušice, Míčov, točna",
+        "Míčov-Sušice, Sušice",
+        "Vyžice",
+        "Heřmanův Městec, Konopáč",
+        "Heřmanův Městec, hřbitov",
+        "Heřmanův Městec, Eden",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 30
+      }
+     ],
+     "why": "The real afternoon of one bus: Heřmanův Městec 13:15 to Třemošnice (32 minutes), back 14:30 (30 minutes), 15:15 to Míčov and back 15:34, 16:05 to Třemošnice, back 17:10.",
+     "window": [
+      "13:00",
+      "17:30"
+     ]
+    }
+   ]
+  },
+  "606": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Heřmanův Městec, nádraží",
+    "Vápenný Podol",
+    "Seč, náměstí"
+   ],
+   "note": "Pardubice – Čepí – Heřmanův Městec – Vápenný Podol – Seč, run by UMBRELLA and five trips by ARRIVA. Pardubice about :20 every hour: to Seč 14:20, 15:20, 17:20, 18:28, to Heřmanův Městec 12:26, 13:20, 16:22; back from Seč 12:33, 13:33, 15:35, 18:31, from Heřmanův Městec 13:32, 15:32, 17:02. At Heřmanův Městec the UMBRELLA buses go on under another number within 2 to 5 minutes: the 12:26 and 13:20 from Pardubice leave as 604 to Třemošnice (13:02, 14:02), the 604 from Pardubice at 12:54 leaves as 606 back (13:32). Off the pattern: the 15:32 to Pardubice, Heřmanův Městec – Vápenný Podol and back (13:47, 14:14) and the 16:40 Seč – Heřmanův Městec.",
+   "sim": [
+    {
+     "name": "606",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Seč, náměstí",
+       "at": [
+        "14:20",
+        "15:20",
+        "17:20",
+        "18:28"
+       ]
+      },
+      {
+       "fr": "Seč, náměstí",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "12:33",
+        "13:33",
+        "15:35",
+        "18:31"
+       ]
+      }
+     ],
+     "why": "Pardubice – Seč, 61 to 73 minutes, the real afternoon trips: Pardubice 14:20, 15:20, 17:20, 18:28, Seč 12:33, 13:33, 15:35, 18:31. Three buses.",
+     "window": [
+      "12:30",
+      "19:00"
+     ]
+    },
+    {
+     "name": "606 + 604",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "12:26"
+       ],
+       "notvia": [
+        "Seč, náměstí"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Zborovské náměstí",
+        "Staré Jesenčany",
+        "Třebosice",
+        "Dubany",
+        "Dubany, V alejích",
+        "Čepí, prodejna",
+        "Jezbořice",
+        "Jezbořice, Na Račanech",
+        "Klešice",
+        "Heřmanův Městec, Havlíčkova",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 33
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Třemošnice, autobusová stanice",
+       "at": [
+        "13:02"
+       ],
+       "lines": [
+        "604"
+       ],
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, Pokorného",
+        "Kostelec u Heřmanova Městce, pila",
+        "Kostelec u Heřmanova Městce, obecní úřad",
+        "Kostelec u Heřmanova Městce, železniční zastávka",
+        "Kostelec u Heřmanova Městce, Tasovice",
+        "Prachovice, ZŠ",
+        "Prachovice, hájovna",
+        "Třemošnice, Starý Dvůr",
+        "Třemošnice, Podhradí, odbočka",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, autobusová stanice"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Třemošnice, autobusová stanice",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "14:28"
+       ],
+       "lines": [
+        "604"
+       ],
+       "stops": [
+        "Třemošnice, autobusová stanice",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, Podhradí, odbočka",
+        "Třemošnice, Starý Dvůr",
+        "Třemošnice, Skoranov",
+        "Prachovice, závod",
+        "Prachovice, ZŠ",
+        "Kostelec u Heřmanova Městce, Tasovice",
+        "Kostelec u Heřmanova Městce, železniční zastávka",
+        "Kostelec u Heřmanova Městce, obecní úřad",
+        "Kostelec u Heřmanova Městce, pila",
+        "Heřmanův Městec, Pokorného",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, Nová Doubrava",
+        "Rozhovice, Doubrava",
+        "Rozhovice, obecní úřad",
+        "Bylany, odbočka",
+        "Třibřichy, hostinec",
+        "Třibřichy",
+        "Dřenice",
+        "Mikulovice, Blato",
+        "Pardubice, Zborovské náměstí",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 69
+      }
+     ],
+     "why": "One bus: Pardubice 12:26 to Heřmanův Městec as 606 (33 minutes), 13:02 to Třemošnice as 604 (23 minutes), 14:28 back to Pardubice as 604 (69 minutes)."
+    },
+    {
+     "name": "606 + 604 Běstvina",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "13:20"
+       ],
+       "notvia": [
+        "Seč, náměstí"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Zborovské náměstí",
+        "Staré Jesenčany",
+        "Třebosice",
+        "Dubany",
+        "Dubany, V alejích",
+        "Čepí, prodejna",
+        "Jezbořice",
+        "Jezbořice, Na Račanech",
+        "Klešice",
+        "Heřmanův Městec, Havlíčkova",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Třemošnice, autobusová stanice",
+       "at": [
+        "14:02"
+       ],
+       "lines": [
+        "604"
+       ],
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, Pokorného",
+        "Kostelec u Heřmanova Městce, pila",
+        "Kostelec u Heřmanova Městce, obecní úřad",
+        "Kostelec u Heřmanova Městce, železniční zastávka",
+        "Kostelec u Heřmanova Městce, Tasovice",
+        "Prachovice, ZŠ",
+        "Prachovice, závod",
+        "Prachovice, hájovna",
+        "Třemošnice, Starý Dvůr",
+        "Třemošnice, Podhradí, odbočka",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, autobusová stanice"
+       ],
+       "rt": 29
+      },
+      {
+       "fr": "Třemošnice, autobusová stanice",
+       "to": "Běstvina, zámek",
+       "at": [
+        "14:56"
+       ],
+       "lines": [
+        "604"
+       ],
+       "stops": [
+        "Třemošnice, autobusová stanice",
+        "Třemošnice, Kubíkovy Duby, Skalka",
+        "Třemošnice, Kubíkovy Duby, Křížovka",
+        "Běstvina, zámek"
+       ],
+       "rt": 8
+      },
+      {
+       "fr": "Běstvina, zámek",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "16:01"
+       ],
+       "lines": [
+        "604"
+       ],
+       "stops": [
+        "Běstvina, zámek",
+        "Třemošnice, Kubíkovy Duby, Křížovka",
+        "Třemošnice, Kubíkovy Duby, Skalka",
+        "Třemošnice, autobusová stanice",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, Podhradí, odbočka",
+        "Třemošnice, Starý Dvůr",
+        "Prachovice, hájovna",
+        "Prachovice, ZŠ",
+        "Kostelec u Heřmanova Městce, Tasovice",
+        "Kostelec u Heřmanova Městce, železniční zastávka",
+        "Kostelec u Heřmanova Městce, obecní úřad",
+        "Kostelec u Heřmanova Městce, pila",
+        "Heřmanův Městec, Pokorného",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, Nová Doubrava",
+        "Rozhovice, Doubrava",
+        "Rozhovice, obecní úřad",
+        "Bylany, odbočka",
+        "Třibřichy, hostinec",
+        "Třibřichy",
+        "Dřenice",
+        "Mikulovice, Blato",
+        "Pardubice, Zborovské náměstí",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 63
+      },
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Běstvina, zámek",
+       "at": [
+        "17:25"
+       ],
+       "lines": [
+        "604"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Zborovské náměstí",
+        "Mikulovice, Blato",
+        "Dřenice",
+        "Třibřichy",
+        "Třibřichy, hostinec",
+        "Bylany, odbočka",
+        "Rozhovice, obecní úřad",
+        "Rozhovice, Doubrava",
+        "Heřmanův Městec, Nová Doubrava",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, Pokorného",
+        "Kostelec u Heřmanova Městce, pila",
+        "Kostelec u Heřmanova Městce, obecní úřad",
+        "Kostelec u Heřmanova Městce, železniční zastávka",
+        "Kostelec u Heřmanova Městce, Tasovice",
+        "Prachovice, ZŠ",
+        "Třemošnice, Skoranov",
+        "Třemošnice, Starý Dvůr",
+        "Třemošnice, Podhradí, odbočka",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, autobusová stanice",
+        "Třemošnice, Kubíkovy Duby, Skalka",
+        "Třemošnice, Kubíkovy Duby, Křížovka",
+        "Běstvina, zámek"
+       ],
+       "rt": 61
+      },
+      {
+       "fr": "Běstvina, zámek",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "18:30"
+       ],
+       "lines": [
+        "604"
+       ],
+       "stops": [
+        "Běstvina, zámek",
+        "Třemošnice, Kubíkovy Duby, Křížovka",
+        "Třemošnice, Kubíkovy Duby, Skalka",
+        "Třemošnice, autobusová stanice",
+        "Třemošnice, čerpací stanice",
+        "Třemošnice, Podhradí, odbočka",
+        "Třemošnice, Starý Dvůr",
+        "Prachovice, hájovna",
+        "Prachovice, ZŠ",
+        "Kostelec u Heřmanova Městce, Tasovice",
+        "Kostelec u Heřmanova Městce, železniční zastávka",
+        "Kostelec u Heřmanova Městce, obecní úřad",
+        "Kostelec u Heřmanova Městce, pila",
+        "Heřmanův Městec, Pokorného",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, Nová Doubrava",
+        "Rozhovice, Doubrava",
+        "Rozhovice, obecní úřad",
+        "Bylany, odbočka",
+        "Třibřichy, hostinec",
+        "Třibřichy",
+        "Dřenice",
+        "Mikulovice, Blato",
+        "Pardubice, Zborovské náměstí",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 62
+      }
+     ],
+     "why": "One bus: Pardubice 13:20 to Heřmanův Městec as 606 (37 minutes), 14:02 to Třemošnice as 604 (29 minutes), 14:56 to Běstvina (8 minutes), 16:01 to Pardubice (63 minutes), 17:25 to Běstvina (61 minutes), 18:30 back (62 minutes).",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "606 Heřmanův Městec",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "16:22"
+       ],
+       "notvia": [
+        "Seč, náměstí"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Zborovské náměstí",
+        "Staré Jesenčany",
+        "Třebosice",
+        "Dubany",
+        "Dubany, V alejích",
+        "Čepí, prodejna",
+        "Jezbořice",
+        "Jezbořice, Na Račanech",
+        "Klešice",
+        "Heřmanův Městec, Havlíčkova",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "17:02"
+       ],
+       "notvia": [
+        "Seč, náměstí"
+       ],
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, Havlíčkova",
+        "Klešice",
+        "Jezbořice, Na Račanech",
+        "Jezbořice",
+        "Čepí, prodejna",
+        "Dubany, V alejích",
+        "Dubany",
+        "Třebosice",
+        "Staré Jesenčany",
+        "Pardubice, Zborovské náměstí",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 33
+      }
+     ],
+     "why": "The short trip Pardubice 16:22 to Heřmanův Městec (37 minutes) and back 17:02 (33 minutes). One bus."
+    }
+   ]
+  },
+  "604": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Třibřichy, hostinec",
+    "Heřmanův Městec, nádraží",
+    "Třemošnice, autobusová stanice",
+    "Běstvina, zámek"
+   ],
+   "note": "Pardubice – Dřenice – Heřmanův Městec – Kostelec – Prachovice – Třemošnice – Běstvina. The trips from Heřmanův Městec at 13:02 and 14:02 and on to Třemošnice, Běstvina and Pardubice are run by buses that come in as 606: on the card of 606. The 12:54 by Dřenice to Heřmanův Městec goes back as 606 at 13:32. The 13:54 and 15:54 to Heřmanův Městec go on as 605 and the 18:02 from Heřmanův Městec comes as 627: they are drawn as 604 + 605 and 627 + 605 + 604 on the Pardubicko sheet. Off the pattern: the 14:54 and 19:25 to Třemošnice and the 12:33 from there.",
+   "sim": [
+    {
+     "name": "604 + 606",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "12:54"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Zborovské náměstí",
+        "Mikulovice, Blato",
+        "Dřenice",
+        "Třibřichy",
+        "Třibřichy, hostinec",
+        "Bylany, odbočka",
+        "Rozhovice, obecní úřad",
+        "Rozhovice, Doubrava",
+        "Heřmanův Městec, Nová Doubrava",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 36
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "13:32"
+       ],
+       "lines": [
+        "606"
+       ],
+       "notvia": [
+        "Seč, náměstí"
+       ],
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, Havlíčkova",
+        "Klešice",
+        "Jezbořice, Na Račanech",
+        "Jezbořice",
+        "Čepí, prodejna",
+        "Dubany, V alejích",
+        "Dubany",
+        "Třebosice",
+        "Staré Jesenčany",
+        "Pardubice, Zborovské náměstí",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 33
+      }
+     ],
+     "why": "One bus: Pardubice 12:54 by Dřenice and Rozhovice to Heřmanův Městec as 604 (36 minutes), 13:32 back to Pardubice by Čepí as 606 (33 minutes)."
+    }
+   ]
+  },
+  "751": {
+   "core": [
+    "Hlinsko, nádraží",
+    "Herálec",
+    "Vortová, točna"
+   ],
+   "note": "Hourly from Hlinsko at :10, to Herálec in odd hours and to Vortová in even hours, back :35 to :40. One bus. The 18:10 to Herálec is off the pattern. The 16:10 to Vortová skips Hlinsko, sídliště.",
+   "sim": [
+    {
+     "name": "751",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Herálec",
+       "at": [
+        "15:10"
+       ]
+      },
+      {
+       "fr": "Herálec",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "15:35"
+       ]
+      },
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Vortová, točna",
+       "at": [
+        "16:10"
+       ]
+      },
+      {
+       "fr": "Vortová, točna",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "16:40"
+       ]
+      }
+     ],
+     "why": "One line with Hlinsko twice in its schedule: Herálec in odd hours (22 minutes out, 25 back), Vortová in even hours (13 to 20 minutes out, 15 back)."
+    }
+   ]
+  },
+  "755": {
+   "core": [
+    "Hlinsko, nádraží",
+    "Svratka, autobusová stanice",
+    "Svratouch, horní",
+    "Krouna, kampelička",
+    "Dědová"
+   ],
+   "note": "Hlinsko – Kameničky – Svratka – Svratouch – Krouna. To Krouna 13:06, 14:20, 15:28, back 14:10 and 15:35; to Svratouch 16:20 and 18:10, back 13:00, 17:10 and 19:20; to Dědová 14:45, back 15:15, and 17:10 through Dědová and Filipov to Svratka. At Krouna three buses arrive in the afternoon and two leave; the next trip from Krouna is at 4:42, so the 15:28 is off the pattern. The 14:20 to Krouna goes without the Dědová detour (Ovčín – Dědová – Ovčín) that the line types.",
+   "sim": [
+    {
+     "name": "755 Krouna",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Krouna, kampelička",
+       "at": [
+        "13:06",
+        "14:20"
+       ]
+      },
+      {
+       "fr": "Krouna, kampelička",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "14:10",
+        "15:35"
+       ]
+      }
+     ],
+     "why": "Hlinsko – Krouna, 54 minutes; back 44 to 45 minutes. The real 13:06 / 14:10 and 14:20 / 15:35. Two buses."
+    },
+    {
+     "name": "755 Svratouch",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Svratouch, horní",
+       "at": [
+        "16:20"
+       ],
+       "stops": [
+        "Hlinsko, nádraží",
+        "Hlinsko, škola Resslova",
+        "Hlinsko, Blatno",
+        "Jeníkov, bytovka",
+        "Jeníkov",
+        "Kameničky, škola",
+        "Kameničky, pošta",
+        "Chlumětín, paseky",
+        "Chlumětín",
+        "Svratka, rozcestí Chlumětín",
+        "Svratka, škola",
+        "Svratka, autobusová stanice",
+        "Svratouch, dolní",
+        "Svratouch, střed",
+        "Svratouch, horní"
+       ],
+       "rt": 35
+      },
+      {
+       "fr": "Svratouch, horní",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "17:10"
+       ],
+       "stops": [
+        "Svratouch, horní",
+        "Svratouch, střed",
+        "Svratouch, dolní",
+        "Svratka, autobusová stanice",
+        "Svratka, škola",
+        "Svratka, rozcestí Chlumětín",
+        "Chlumětín",
+        "Chlumětín, paseky",
+        "Kameničky, pošta",
+        "Kameničky, škola",
+        "Jeníkov",
+        "Jeníkov, bytovka",
+        "Hlinsko, Blatno",
+        "Hlinsko, škola Resslova",
+        "Hlinsko, nádraží"
+       ],
+       "rt": 36
+      },
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Svratouch, horní",
+       "at": [
+        "18:10"
+       ],
+       "stops": [
+        "Hlinsko, nádraží",
+        "Hlinsko, škola Resslova",
+        "Hlinsko, Blatno",
+        "Jeníkov, bytovka",
+        "Jeníkov",
+        "Kameničky, škola",
+        "Kameničky, pošta",
+        "Chlumětín, paseky",
+        "Chlumětín",
+        "Svratka, rozcestí Chlumětín",
+        "Svratka, škola",
+        "Svratka, autobusová stanice",
+        "Svratouch, dolní",
+        "Svratouch, střed",
+        "Svratouch, horní"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Svratouch, horní",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "19:20"
+       ],
+       "stops": [
+        "Svratouch, horní",
+        "Svratouch, střed",
+        "Svratouch, dolní",
+        "Svratka, autobusová stanice",
+        "Svratka, škola",
+        "Svratka, rozcestí Chlumětín",
+        "Chlumětín",
+        "Chlumětín, paseky",
+        "Kameničky, pošta",
+        "Kameničky, škola",
+        "Jeníkov",
+        "Jeníkov, bytovka",
+        "Hlinsko, Blatno",
+        "Hlinsko, škola Resslova",
+        "Hlinsko, nádraží"
+       ],
+       "rt": 34
+      }
+     ],
+     "why": "One bus: Hlinsko 16:20 to Svratouch, back 17:10, 18:10 to Svratouch, back 19:20 (30 to 36 minutes each way).",
+     "window": [
+      "16:00",
+      "19:30"
+     ]
+    },
+    {
+     "name": "755 Dědová",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Dědová",
+       "at": [
+        "14:45"
+       ],
+       "stops": [
+        "Hlinsko, nádraží",
+        "Hlinsko, škola Smetanova",
+        "Hlinsko, škola Resslova",
+        "Hlinsko, Blatno",
+        "Jeníkov, bytovka",
+        "Jeníkov",
+        "Kameničky, škola",
+        "Kameničky, pošta",
+        "Kameničky, Filipov, dolní",
+        "Kameničky, Filipov",
+        "Kameničky, Ovčín",
+        "Dědová"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Dědová",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "15:15"
+       ],
+       "lay": 0,
+       "stops": [
+        "Dědová",
+        "Kameničky, Ovčín",
+        "Kameničky, pošta",
+        "Kameničky, škola",
+        "Jeníkov",
+        "Jeníkov, bytovka",
+        "Hlinsko, Blatno",
+        "Hlinsko, škola Resslova",
+        "Hlinsko, nádraží"
+       ],
+       "rt": 20
+      },
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Svratka, autobusová stanice",
+       "at": [
+        "17:10"
+       ],
+       "stops": [
+        "Hlinsko, nádraží",
+        "Hlinsko, škola Resslova",
+        "Hlinsko, Blatno",
+        "Jeníkov, bytovka",
+        "Jeníkov",
+        "Kameničky, škola",
+        "Kameničky, pošta",
+        "Kameničky, Filipov, dolní",
+        "Kameničky, Filipov",
+        "Kameničky, Ovčín",
+        "Dědová",
+        "Kameničky, Ovčín",
+        "Kameničky, pošta",
+        "Kameničky",
+        "Chlumětín, Krejcar",
+        "Svratka, rozcestí Chlumětín",
+        "Svratka, škola",
+        "Svratka, autobusová stanice"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Svratka, autobusová stanice",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "20:40"
+       ],
+       "stops": [
+        "Svratka, autobusová stanice",
+        "Svratka, škola",
+        "Svratka, rozcestí Chlumětín",
+        "Chlumětín",
+        "Chlumětín, paseky",
+        "Kameničky, pošta",
+        "Kameničky, škola",
+        "Jeníkov",
+        "Jeníkov, bytovka",
+        "Hlinsko, Blatno",
+        "Hlinsko, škola Resslova",
+        "Hlinsko, nádraží"
+       ],
+       "rt": 28
+      }
+     ],
+     "why": "One bus: Hlinsko 14:45 to Dědová and back 15:15, then 17:10 through Dědová, Filipov and Kameničky to Svratka (41 minutes) and back from Svratka at 20:40, the evening trip.",
+     "window": [
+      "14:30",
+      "17:30"
+     ]
+    }
+   ]
+  },
+  "758": {
+   "core": [
+    "Hlinsko, nádraží",
+    "Studnice",
+    "Krucemburk, náměstí Jana Zrzavého"
+   ],
+   "note": "Hlinsko – Studnice – Vojnův Městec – Krucemburk, one bus at no fixed minute: Hlinsko 12:10, 14:35, 16:22, Krucemburk 12:35, 15:18, 17:15. The 18:22 from Hlinsko and the short trip to Studnice (14:15, back 14:23) are off the pattern. The 12:10 and 14:35 leave Hlinsko by škola Smetanova and pošta instead of Tylovo náměstí.",
+   "sim": [
+    {
+     "name": "758",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Krucemburk, náměstí Jana Zrzavého",
+       "at": [
+        "12:10",
+        "14:35",
+        "16:22"
+       ]
+      },
+      {
+       "fr": "Krucemburk, náměstí Jana Zrzavého",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "12:35",
+        "15:18",
+        "17:15"
+       ]
+      }
+     ],
+     "why": "The real three rounds, 23 to 30 minutes each way.",
+     "window": [
+      "12:00",
+      "17:30"
+     ]
+    }
+   ]
+  },
+  "777": {
+   "core": [
+    "Hlinsko, nádraží",
+    "Pokřikov",
+    "Skuteč, náměstí"
+   ],
+   "note": "Hlinsko – Holetín – Raná – Skuteč, one bus: Hlinsko 12:40, 15:00, 17:20 (and 18:35), Skuteč 13:05, 15:45, 18:03. The 15:00 and 17:20 go by Pokřikov, as do the 13:05 and 15:45 back; the 18:03 skips it. The 12:40 / 13:05 round (25 minutes, the same bus turning in no time) and the Pokřikov trips (14:18, back 14:40) are off the pattern.",
+   "sim": [
+    {
+     "name": "777",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Skuteč, náměstí",
+       "at": [
+        "15:00",
+        "17:20"
+       ],
+       "stops_via": [
+        "Pokřikov"
+       ]
+      },
+      {
+       "fr": "Skuteč, náměstí",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "15:45",
+        "18:03"
+       ],
+       "stops_via": [
+        "Pokřikov"
+       ]
+      }
+     ],
+     "why": "The real rounds of the afternoon by Pokřikov: Hlinsko 15:00 and 17:20 (30 minutes), Skuteč 15:45 and 18:03 (25 to 33 minutes). One bus.",
+     "window": [
+      "14:30",
+      "18:30"
+     ]
+    }
+   ]
+  },
+  "778": {
+   "core": [
+    "Hlinsko, nádraží",
+    "Mrákotín, obecní úřad",
+    "Skuteč, náměstí"
+   ],
+   "note": "Hlinsko – Vojtěchov – Mrákotín – Skuteč, by two buses at no fixed minute: Hlinsko 12:25, 13:45, 14:33, 16:35, 18:15, Skuteč 12:03, 13:03, 14:28, 15:50, 17:12. Typed as they are; the 12:25, 14:33 and 18:15 also call at Skuteč, gymnázium, and the 12:03, 15:50 and 17:12 skip Prosetín, Malinné. Hlinsko – Vítanov and back (13:45, 14:10) is off the pattern: its stops are on 754 + 750.",
+   "sim": [
+    {
+     "name": "778",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Skuteč, náměstí",
+       "at": [
+        "12:25",
+        "13:45",
+        "14:33",
+        "16:35",
+        "18:15"
+       ]
+      },
+      {
+       "fr": "Skuteč, náměstí",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "12:03",
+        "13:03",
+        "14:28",
+        "15:50",
+        "17:12"
+       ]
+      }
+     ],
+     "why": "Hlinsko – Skuteč, 33 to 36 minutes; back 34 to 40 minutes.",
+     "window": [
+      "12:00",
+      "18:30"
+     ]
+    }
+   ]
+  },
+  "832": {
+   "core": [
+    "Hlinsko, nádraží",
+    "Borová, železniční stanice",
+    "Polička, autobusová stanice"
+   ],
+   "note": "Hlinsko – Krouna – Borová – Polička, one bus: Hlinsko 13:10 and 15:10, Polička 14:08 and 16:13. In Polička the buses set down at the railway station and leave from the bus station. The 12:50 from Polička, the 18:10 from Hlinsko and the short trips Hlinsko – Borová (14:20, 16:10, back 15:20) are off the pattern. The 16:13 from Polička skips Kladno.",
+   "sim": [
+    {
+     "name": "832",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hlinsko, nádraží",
+       "to": "Polička, autobusová stanice",
+       "at": [
+        "13:10",
+        "15:10"
+       ],
+       "stops": [
+        "Hlinsko, nádraží",
+        "Hlinsko, pošta",
+        "Hlinsko, škola Smetanova",
+        "Hlinsko, Čertovina",
+        "Kladno, křižovatka",
+        "Krouna, Oldřiš, odbočka",
+        "Krouna, obecní úřad",
+        "Krouna, kampelička",
+        "Krouna, pod křižovatkou",
+        "Krouna, Rychnov",
+        "Krouna, Rychnov, odbočka",
+        "Krouna, Františky",
+        "Borová, pletárna",
+        "Borová, železniční stanice",
+        "Oldřiš, Babka, II",
+        "Široký Důl, Babka",
+        "Polička, odbočka masokombinát",
+        "Polička, Starohradská",
+        "Polička, u divadla",
+        "Polička, most",
+        "Polička, železniční stanice"
+       ],
+       "rt": 52,
+       "note": "everyone gets off at Polička, železniční stanice; the bus goes on empty to the bus station"
+      },
+      {
+       "fr": "Polička, autobusová stanice",
+       "to": "Hlinsko, nádraží",
+       "at": [
+        "14:08",
+        "16:13"
+       ]
+      }
+     ],
+     "why": "Hlinsko – Polička, železniční stanice, 52 minutes; Polička, autobusová stanice – Hlinsko, 43 to 48 minutes. The real two rounds of one bus."
+    }
+   ]
+  },
+  "831": {
+   "core": [
+    "Polička, autobusová stanice",
+    "Proseč, náměstí",
+    "Skuteč, náměstí",
+    "Skuteč, Žďárec u Skutče, železniční stanice"
+   ],
+   "note": "Polička – Borová – Proseč – Zderaz – Skuteč – Žďárec u Skutče, hourly: Polička :05, Žďárec :53. In Polička the buses set down at the railway station and leave from the bus station. A second bus shuttles Proseč – Miřetín – Skuteč: Proseč 13:40, 15:05, 16:45, Skuteč 14:20, 16:10, 17:10.",
+   "sim": [
+    {
+     "name": "831",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Polička, autobusová stanice",
+       "to": "Skuteč, Žďárec u Skutče, železniční stanice",
+       "at": [
+        5
+       ]
+      },
+      {
+       "fr": "Skuteč, Žďárec u Skutče, železniční stanice",
+       "to": "Polička, autobusová stanice",
+       "at": [
+        53
+       ],
+       "stops": [
+        "Skuteč, Žďárec u Skutče, železniční stanice",
+        "Skuteč, Vítězslava Nováka",
+        "Skuteč, gymnázium",
+        "Skuteč, náměstí",
+        "Skuteč, Lažany",
+        "Předhradí",
+        "Perálec, Kutřín",
+        "Perálec",
+        "Zderaz, obecní úřad",
+        "Zderaz, lom",
+        "Proseč, Podměstí",
+        "Proseč, náměstí",
+        "Proseč, Záboří, odbočka",
+        "Proseč, Paseky, pomník",
+        "Proseč, Paseky, rozhledna",
+        "Proseč, Paseky, les",
+        "Borová, Svatá Kateřina",
+        "Borová, pletárna",
+        "Borová, železniční stanice",
+        "Oldřiš, Babka, II",
+        "Široký Důl, Babka",
+        "Polička, odbočka masokombinát",
+        "Polička, Starohradská",
+        "Polička, u divadla",
+        "Polička, most",
+        "Polička, železniční stanice"
+       ],
+       "rt": 59,
+       "note": "everyone gets off at Polička, železniční stanice; the bus goes on empty to the bus station"
+      }
+     ],
+     "why": "Polička – Proseč – Skuteč – Žďárec, železniční stanice, 54 to 61 minutes; back 54 to 59 minutes. Three buses."
+    },
+    {
+     "name": "831 Miřetín",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Proseč, náměstí",
+       "to": "Skuteč, náměstí",
+       "at": [
+        "13:40",
+        "15:05",
+        "16:45"
+       ],
+       "stops": [
+        "Proseč, náměstí",
+        "Proseč, škola",
+        "Proseč, Česká Rybná, horní",
+        "Proseč, Česká Rybná",
+        "Proseč, Miřetín, Rovinka",
+        "Proseč, Miřetín",
+        "Předhradí, Pangrotka",
+        "Předhradí",
+        "Skuteč, Lažany",
+        "Skuteč, náměstí"
+       ],
+       "rt": 21
+      },
+      {
+       "fr": "Skuteč, náměstí",
+       "to": "Proseč, náměstí",
+       "at": [
+        "14:20",
+        "16:10",
+        "17:10"
+       ],
+       "stops": [
+        "Skuteč, náměstí",
+        "Skuteč, Lažany",
+        "Předhradí",
+        "Předhradí, Pangrotka",
+        "Proseč, Miřetín",
+        "Proseč, Miřetín, Rovinka",
+        "Proseč, Česká Rybná",
+        "Proseč, Česká Rybná, horní",
+        "Proseč, škola",
+        "Proseč, náměstí"
+       ],
+       "rt": 21
+      }
+     ],
+     "why": "Proseč – Česká Rybná – Miřetín – Předhradí – Skuteč, 21 minutes, the real three rounds of one bus.",
+     "window": [
+      "13:30",
+      "17:30"
+     ]
+    }
+   ]
+  },
+  "238": {
+   "core": [
+    "Skuteč, náměstí"
+   ],
+   "note": "A loop from Skuteč through Žďárec, Prosetín and Mrákotín, 22 minutes: 13:46 and 15:46 (and 7:36).",
+   "sim": [
+    {
+     "name": "238",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Skuteč, náměstí",
+       "to": "Skuteč, náměstí",
+       "at": [
+        "15:46"
+       ]
+      }
+     ],
+     "why": "Skuteč – Žďárec – Malinné – Mrákotín – Prosetín – Skuteč. One bus."
+    }
+   ]
+  },
+  "770": {
+   "core": [
+    "Skuteč, náměstí",
+    "Skuteč, KB",
+    "Krouna, kampelička",
+    "Krouna, Čachnov, železniční stanice"
+   ],
+   "note": "Skuteč – Předhradí – Otradov – Krouna – Čachnov: one bus to Čachnov at 13:08 (from Skuteč, KB) and 14:53 (from Skuteč, náměstí, through KB), back 13:45 (by Lešany) and 15:27 to Skuteč, náměstí. After the 15:27 everyone gets off at the square and the bus runs empty to KB. Trips that turn at Krouna (12:45, 16:30, 17:30, 18:15) are off the pattern; their stops are on the line.",
+   "sim": [
+    {
+     "name": "770",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Skuteč, KB",
+       "to": "Krouna, Čachnov, železniční stanice",
+       "at": [
+        "13:08"
+       ],
+       "stops": [
+        "Skuteč, KB",
+        "Skuteč, Lažany",
+        "Předhradí",
+        "Skuteč, Lešany, hájovna",
+        "Skuteč, Lešany",
+        "Otradov, odbočka Miřetín",
+        "Otradov",
+        "Krouna, železniční přejezd",
+        "Krouna, kampelička",
+        "Krouna, pod křižovatkou",
+        "Krouna, Rychnov, odbočka",
+        "Pustá Kamenice, točna",
+        "Pustá Kamenice, Pec, odbočka",
+        "Krouna, Čachnov, železniční stanice"
+       ],
+       "rt": 31
+      },
+      {
+       "fr": "Krouna, Čachnov, železniční stanice",
+       "to": "Skuteč, náměstí",
+       "at": [
+        "13:45"
+       ],
+       "stops": [
+        "Krouna, Čachnov, železniční stanice",
+        "Pustá Kamenice, Pec, odbočka",
+        "Pustá Kamenice, točna",
+        "Krouna, Rychnov, odbočka",
+        "Krouna, pod křižovatkou",
+        "Krouna, kampelička",
+        "Krouna, železniční přejezd",
+        "Otradov",
+        "Otradov, odbočka Miřetín",
+        "Skuteč, Lešany",
+        "Skuteč, Lešany, hájovna",
+        "Předhradí",
+        "Skuteč, Lažany",
+        "Skuteč, náměstí"
+       ],
+       "rt": 31
+      },
+      {
+       "fr": "Skuteč, náměstí",
+       "to": "Krouna, Čachnov, železniční stanice",
+       "at": [
+        "14:53"
+       ],
+       "stops": [
+        "Skuteč, náměstí",
+        "Skuteč, KB",
+        "Skuteč, Lažany",
+        "Předhradí",
+        "Skuteč, Lešany, hájovna",
+        "Skuteč, Lešany",
+        "Otradov, odbočka Miřetín",
+        "Otradov",
+        "Krouna, železniční přejezd",
+        "Krouna, kampelička",
+        "Krouna, pod křižovatkou",
+        "Krouna, Rychnov, odbočka",
+        "Pustá Kamenice, točna",
+        "Pustá Kamenice, Pec, odbočka",
+        "Krouna, Čachnov, železniční stanice"
+       ],
+       "rt": 29
+      },
+      {
+       "fr": "Krouna, Čachnov, železniční stanice",
+       "to": "Skuteč, náměstí",
+       "at": [
+        "15:27"
+       ],
+       "note": "everyone gets off at Skuteč, náměstí; the bus goes on empty to Skuteč, KB",
+       "stops": [
+        "Krouna, Čachnov, železniční stanice",
+        "Pustá Kamenice, Pec, odbočka",
+        "Pustá Kamenice, točna",
+        "Krouna, Rychnov, odbočka",
+        "Krouna, pod křižovatkou",
+        "Krouna, kampelička",
+        "Krouna, železniční přejezd",
+        "Otradov",
+        "Otradov, odbočka Miřetín",
+        "Předhradí",
+        "Skuteč, Lažany",
+        "Skuteč, náměstí"
+       ],
+       "rt": 23
+      }
+     ],
+     "why": "Two rounds, each trip by its real road: Skuteč, KB 13:08 to Čachnov (31 minutes), back 13:45 by Lešany (31 minutes); Skuteč, náměstí 14:53 to Čachnov (29 minutes), back 15:27 (23 minutes).",
+     "window": [
+      "13:00",
+      "16:00"
+     ]
+    }
+   ]
+  },
+  "771": {
+   "core": [
+    "Skuteč, náměstí",
+    "Miřetice, autobusová stanice"
+   ],
+   "note": "Skuteč – Prosetín – Tisovec – Miřetice, one bus: Skuteč 12:48 and 14:28, Miřetice 13:20 and 15:01. The 12:48 skips Tisovec, the 15:01 skips Skuteč, gymnázium.",
+   "sim": [
+    {
+     "name": "771",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Skuteč, náměstí",
+       "to": "Miřetice, autobusová stanice",
+       "at": [
+        "12:48",
+        "14:28"
+       ]
+      },
+      {
+       "fr": "Miřetice, autobusová stanice",
+       "to": "Skuteč, náměstí",
+       "at": [
+        "13:20",
+        "15:01"
+       ]
+      }
+     ],
+     "why": "The real two rounds, 25 to 27 minutes each way."
+    }
+   ]
+  },
+  "774": {
+   "core": [
+    "Skuteč, KB",
+    "Hluboká, Střítež",
+    "Luže, kostel",
+    "Střemošice"
+   ],
+   "note": "Skuteč – Hluboká – Perálec – Hněvětice – Luže, one bus in the afternoon: Skuteč, KB 13:25 to Hluboká, Střítež and back 14:01, 15:15 to Luže, kostel and back 16:55 through Střemošice. The 16:50 to Luže, autobusová stanice is another bus, off the pattern.",
+   "sim": [
+    {
+     "name": "774",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Skuteč, KB",
+       "to": "Hluboká, Střítež",
+       "at": [
+        "13:25"
+       ]
+      },
+      {
+       "fr": "Hluboká, Střítež",
+       "to": "Skuteč, KB",
+       "at": [
+        "14:01"
+       ]
+      },
+      {
+       "fr": "Skuteč, KB",
+       "to": "Luže, kostel",
+       "at": [
+        "15:15"
+       ]
+      },
+      {
+       "fr": "Luže, kostel",
+       "to": "Skuteč, KB",
+       "at": [
+        "16:55"
+       ]
+      }
+     ],
+     "why": "The real afternoon of one bus: 13:25 / 14:01 to Hluboká and back (21 to 34 minutes), 15:15 to Luže (45 minutes), 16:55 back through Střemošice (32 minutes).",
+     "window": [
+      "13:00",
+      "17:30"
+     ]
+    }
+   ]
+  },
+  "780": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Chrast, náměstí",
+    "Skuteč, náměstí"
+   ],
+   "note": "Chrudim – Chrast – Skuteč. Chrudim :08 every hour to Skuteč: by Chacholice at 12:08, 14:08, 15:08 and 17:08, by Nová Ves at 13:08 and 16:10 (to Skuteč, KB). From Skuteč by Chacholice and Bítovany 13:20, 15:10, 17:05, by Nová Ves 14:14 and 18:16. Short trips Chrudim – Chrast by Slatiňany: 13:55 and 15:38, back 14:55 through Bítovany and 16:28. Three Simutrans lines; the 18:38 to Chrast and the 16:10 are off the pattern.",
+   "sim": [
+    {
+     "name": "780",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Skuteč, náměstí",
+       "at": [
+        "12:08",
+        "14:08",
+        "15:08",
+        "17:08"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, sportovní areály",
+        "Chrudim, nemocnice",
+        "Chrudim, Vlčí Hora",
+        "Chrudim, Vlčnov",
+        "Orel",
+        "Zaječice",
+        "Chrast, sokolovna",
+        "Chrast, náměstí",
+        "Chrast, Podlažice",
+        "Chrast, Podlažice, most",
+        "Chrast, Chacholice",
+        "Chrast, Skála",
+        "Vrbatův Kostelec",
+        "Leštinka",
+        "Skuteč, Skutíčko",
+        "Skuteč, koupaliště",
+        "Skuteč, náměstí"
+       ],
+       "rt": 53
+      },
+      {
+       "fr": "Skuteč, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "13:20",
+        "15:10",
+        "17:05",
+        "18:16"
+       ],
+       "stops": [
+        "Skuteč, náměstí",
+        "Skuteč, Smetanova",
+        "Skuteč, koupaliště",
+        "Skuteč, Skutíčko",
+        "Leštinka",
+        "Vrbatův Kostelec",
+        "Chrast, Skála",
+        "Chrast, Chacholice",
+        "Chrast, Podlažice, most",
+        "Chrast, Podlažice",
+        "Chrast, náměstí",
+        "Chrast, sokolovna",
+        "Zaječice",
+        "Bítovany, u rybníčka",
+        "Bítovany, MŠ",
+        "Bítovany, Bítovánky",
+        "Zaječice, škola",
+        "Orel",
+        "Chrudim, Vlčnov",
+        "Chrudim, Vlčí Hora",
+        "Chrudim, nemocnice",
+        "Chrudim, sportovní areály",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 63
+      }
+     ],
+     "why": "Chrudim – Vlčnov – Chrast – Chacholice – Skuteč at the real 12:08, 14:08, 15:08, 17:08 (47 to 53 minutes); back at 13:20, 15:10, 17:05 and 18:16, through Bítovany as the 15:10 (63 minutes). The 13:20 takes Bítovany the other way round, the 17:05 skips it and the 18:16 goes by Nová Ves. Two buses.",
+     "window": [
+      "12:00",
+      "18:30"
+     ]
+    },
+    {
+     "name": "780 Nová Ves",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Skuteč, náměstí",
+       "at": [
+        "13:08"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, sportovní areály",
+        "Chrudim, nemocnice",
+        "Chrudim, Vlčí Hora",
+        "Chrudim, Vlčnov",
+        "Orel",
+        "Zaječice",
+        "Chrast, sokolovna",
+        "Chrast, náměstí",
+        "Chrast, Podlažice",
+        "Chrast, Podlažice, odbočka Luže",
+        "Skuteč, Nová Ves, odbočka",
+        "Skuteč, Přibylov",
+        "Skuteč, Bílý Kopeček",
+        "Skuteč, Smetanova",
+        "Skuteč, náměstí"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Skuteč, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "14:14"
+       ],
+       "stops": [
+        "Skuteč, náměstí",
+        "Skuteč, Smetanova",
+        "Skuteč, Bílý Kopeček",
+        "Skuteč, Přibylov",
+        "Skuteč, Nová Ves, odbočka",
+        "Chrast, Podlažice, odbočka Luže",
+        "Chrast, Podlažice",
+        "Chrast, náměstí",
+        "Chrast, sokolovna",
+        "Zaječice",
+        "Orel",
+        "Chrudim, Vlčnov",
+        "Chrudim, Vlčí Hora",
+        "Chrudim, nemocnice",
+        "Chrudim, sportovní areály",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 39
+      }
+     ],
+     "why": "Chrudim 13:08 through Chrast and Nová Ves to Skuteč (37 minutes), back 14:14 the same road (39 minutes). One bus."
+    },
+    {
+     "name": "780 Slatiňany",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Chrast, náměstí",
+       "at": [
+        "13:55"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, autoservis",
+        "Chrudim, Píšťovy",
+        "Slatiňany, hřebčín",
+        "Slatiňany, prodejna",
+        "Orel",
+        "Zaječice",
+        "Chrast, sokolovna",
+        "Chrast, náměstí"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "14:55"
+       ],
+       "stops": [
+        "Chrast, náměstí",
+        "Chrast, sokolovna",
+        "Zaječice, škola",
+        "Bítovany, Bítovánky",
+        "Bítovany, kostel",
+        "Bítovany, u rybníčka",
+        "Zaječice, zdravotní středisko",
+        "Orel",
+        "Slatiňany, prodejna",
+        "Slatiňany, hřebčín",
+        "Chrudim, Píšťovy",
+        "Chrudim, autoservis",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 32
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Chrast, náměstí",
+       "at": [
+        "15:38"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, autoservis",
+        "Chrudim, Píšťovy",
+        "Slatiňany, hřebčín",
+        "Slatiňany, prodejna",
+        "Orel",
+        "Zaječice",
+        "Chrast, sokolovna",
+        "Chrast, náměstí"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "16:28"
+       ],
+       "stops": [
+        "Chrast, náměstí",
+        "Chrast, sokolovna",
+        "Zaječice",
+        "Orel",
+        "Chrudim, Vlčnov",
+        "Chrudim, Vlčí Hora",
+        "Chrudim, nemocnice",
+        "Chrudim, sportovní areály",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 25
+      }
+     ],
+     "why": "Chrudim – Slatiňany, prodejna – Chrast: Chrudim 13:55 (22 minutes), Chrast 14:55 through Bítovany and Slatiňany (32 minutes), Chrudim 15:38, Chrast 16:28 by Vlčnov (25 minutes). One bus."
+    }
+   ]
+  },
+  "781": {
+   "core": [
+    "Chrast, náměstí",
+    "Miřetice, autobusová stanice"
+   ],
+   "note": "Chrast – Horka – Miřetice, one bus about every hour: Chrast 12:35, 13:38, 14:38, 15:40, 16:40, Miřetice 13:04, 14:06, 15:07, 16:06. At Miřetice five buses arrive in the afternoon and four leave; the 16:40 from Chrast is off the pattern. Typed by the commonest road: the 13:04 back goes by Na Perku and Smrček instead of Dubová – Havlovice – Louka – Hlína, the 12:35 starts by Osady Ležáků instead of the railway station, the 13:38 skips Smrček.",
+   "sim": [
+    {
+     "name": "781",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Miřetice, autobusová stanice",
+       "at": [
+        "12:35",
+        "13:38",
+        "14:38",
+        "15:40"
+       ]
+      },
+      {
+       "fr": "Miřetice, autobusová stanice",
+       "to": "Chrast, náměstí",
+       "at": [
+        "13:04",
+        "14:06",
+        "15:07",
+        "16:06"
+       ]
+      }
+     ],
+     "why": "The real four rounds, 20 to 23 minutes out, 13 to 19 minutes back.",
+     "window": [
+      "12:30",
+      "16:30"
+     ]
+    }
+   ]
+  },
+  "782": {
+   "core": [
+    "Chrast, náměstí",
+    "Chroustovice, náměstí",
+    "Uhersko, železniční stanice"
+   ],
+   "note": "Chrast – Rosice – Chroustovice – Uhersko. The buses to Uhersko come from 608 at Chrast (14:05 / 14:08, 16:11 / 16:15) and go back from Uhersko at 15:15 and 17:13: drawn as 608 + 782 on the Pardubicko sheet. The 19:02 to Chroustovice, also from 608, is not modelled. Here: the two short rounds of 782 alone, Chrast 12:40 to Chroustovice and back 13:22, and Chrast 15:21 to Rosice, Bor and back 15:36.",
+   "sim": [
+    {
+     "name": "782",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Chroustovice, náměstí",
+       "at": [
+        "12:40"
+       ],
+       "stops": [
+        "Chrast, náměstí",
+        "Chrast, obecní domy",
+        "Rosice, hlavní silnice",
+        "Rosice, Plynostav",
+        "Rosice, pošta",
+        "Rosice, Synčany",
+        "Rosice, Brčekoly",
+        "Rosice, Bor u Chroustovic",
+        "Chroustovice, Lhota u Chroustovic",
+        "Chroustovice, Poděčely, odbočka",
+        "Chroustovice, zámek",
+        "Chroustovice, náměstí"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Chroustovice, náměstí",
+       "to": "Chrast, náměstí",
+       "at": [
+        "13:22"
+       ],
+       "stops": [
+        "Chroustovice, náměstí",
+        "Chroustovice, zámek",
+        "Chroustovice, Poděčely, odbočka",
+        "Chroustovice, Lhota u Chroustovic",
+        "Rosice, Bor u Chroustovic",
+        "Rosice, Synčany",
+        "Rosice, pošta",
+        "Rosice, Plynostav",
+        "Rosice, hlavní silnice",
+        "Chrast, obecní domy",
+        "Chrast, náměstí"
+       ],
+       "rt": 21
+      },
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Rosice, Bor u Chroustovic",
+       "at": [
+        "15:21"
+       ],
+       "stops": [
+        "Chrast, náměstí",
+        "Chrast, obecní domy",
+        "Rosice, hlavní silnice",
+        "Rosice, Plynostav",
+        "Rosice, pošta",
+        "Rosice, Synčany",
+        "Rosice, Bor u Chroustovic"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Rosice, Bor u Chroustovic",
+       "to": "Chrast, náměstí",
+       "at": [
+        "15:36"
+       ],
+       "stops": [
+        "Rosice, Bor u Chroustovic",
+        "Rosice, Brčekoly",
+        "Rosice, Synčany",
+        "Rosice, pošta",
+        "Rosice, Plynostav",
+        "Rosice, hlavní silnice",
+        "Chrast, obecní domy",
+        "Chrast, náměstí"
+       ],
+       "rt": 14
+      }
+     ],
+     "why": "One bus: Chrast 12:40 to Chroustovice (23 minutes), back 13:22 (21 minutes); Chrast 15:21 to Rosice, Bor (11 minutes), back 15:36 (14 minutes)."
+    }
+   ]
+  },
+  "783": {
+   "core": [
+    "Chrast, náměstí",
+    "Hrochův Týnec, náměstí",
+    "Bořice, Podbor"
+   ],
+   "note": "One bus: Hrochův Týnec 12:57 to Bořice, Podbor and back, 13:20 to Chrast, then 14:45 a loop from Chrast through Honbice, Hrochův Týnec and Rosice back to Chrast.",
+   "sim": [
+    {
+     "name": "783",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hrochův Týnec, náměstí",
+       "to": "Bořice, Podbor",
+       "at": [
+        "12:57"
+       ]
+      },
+      {
+       "fr": "Bořice, Podbor",
+       "to": "Hrochův Týnec, náměstí",
+       "at": [
+        "13:02"
+       ]
+      },
+      {
+       "fr": "Hrochův Týnec, náměstí",
+       "to": "Chrast, náměstí",
+       "at": [
+        "13:20"
+       ]
+      },
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Chrast, náměstí",
+       "at": [
+        "14:45"
+       ]
+      },
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Hrochův Týnec, náměstí",
+       "stops": [
+        "Chrast, náměstí",
+        "Hrochův Týnec, náměstí"
+       ],
+       "rt": 20,
+       "note": "everyone gets off at Chrast, náměstí; the bus runs empty to Hrochův Týnec",
+       "untimed": true
+      }
+     ],
+     "why": "The real afternoon of the bus: Hrochův Týnec 12:57 to Bořice and back 13:02, 13:20 to Chrast (23 minutes), 14:45 round the loop (40 minutes); everyone gets off at Chrast, náměstí and the bus runs empty to Hrochův Týnec."
+    }
+   ]
+  },
+  "785": {
+   "core": [
+    "Chrast, železniční stanice",
+    "Chrast, náměstí",
+    "Luže, autobusová stanice"
+   ],
+   "note": "Chrast, železniční stanice – Chrast – Bělá – Luže, one bus about every hour at no fixed minute: from the station 13:35, 14:30, 15:39, 16:35 (and 17:39, 18:32), from Luže 14:04 (to Chrast, náměstí), 15:00, 16:01 and 17:51.",
+   "sim": [
+    {
+     "name": "785",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrast, železniční stanice",
+       "to": "Luže, autobusová stanice",
+       "at": [
+        "13:35",
+        "14:30",
+        "15:39",
+        "16:35"
+       ],
+       "stops_via": [
+        "Luže, Bělá, hřbitov"
+       ]
+      },
+      {
+       "fr": "Luže, autobusová stanice",
+       "to": "Chrast, železniční stanice",
+       "at": [
+        "14:04",
+        "15:00",
+        "16:01",
+        "17:51"
+       ],
+       "core_to": "Chrast, náměstí"
+      }
+     ],
+     "why": "The real four rounds: Chrast, železniční stanice through Bělá, hřbitov as the 13:35 (20 to 22 minutes); Luže back as the 15:00 (21 to 27 minutes). The 14:04 ends at Chrast, náměstí; here it runs on to the station like the others.",
+     "window": [
+      "13:00",
+      "18:30"
+     ]
+    }
+   ]
+  },
+  "651": {
+   "core": [
+    "Skuteč, náměstí",
+    "Luže, autobusová stanice",
+    "Chroustovice, náměstí",
+    "Uhersko, železniční stanice",
+    "Dašice, náměstí"
+   ],
+   "note": "Skuteč – Luže – Jenišovice – Chroustovice – Uhersko, and Dašice. No two trips alike. The trips fit one bus: Uhersko 13:13 to Skuteč, 14:05 to Dašice, 15:08 as line 650652 to Pardubice, Hostovice and back (15:21), 15:30 by Moravany and Slepotice to Uhersko, 16:13 to Luže, 18:02 to Skuteč and 18:17 to Uhersko. The bus changes number at Dašice: in as 651, out and back as 650652, out again as 651. The other bus (Skuteč 12:13 to Dašice, the 13:40 to Hostovice, Dašice 14:05 to Skuteč, 16:05 to Chroustovice and 17:18 back) is off the pattern.",
+   "sim": [
+    {
+     "name": "651 + 650652",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uhersko, železniční stanice",
+       "to": "Skuteč, náměstí",
+       "at": [
+        "13:13"
+       ],
+       "stops": [
+        "Uhersko, železniční stanice",
+        "Chroustovice, Městec",
+        "Chroustovice, zámek",
+        "Chroustovice, náměstí",
+        "Chroustovice, zámek",
+        "Chroustovice, Pošívalka",
+        "Jenišovice, Zalažany",
+        "Jenišovice, Martinice",
+        "Jenišovice, obecní úřad",
+        "Jenišovice, Martinice",
+        "Lozice",
+        "Luže, Radim, cihelna",
+        "Luže, Radim, muzeum",
+        "Luže, Radim, odbočka Bělá",
+        "Luže, ALFA",
+        "Luže, autobusová stanice",
+        "Luže, náměstí",
+        "Luže, ALFA",
+        "Luže, Štěpánov, hájovna",
+        "Skuteč, Štěpánov",
+        "Skuteč, Botas",
+        "Skuteč, náměstí"
+       ],
+       "rt": 45
+      },
+      {
+       "fr": "Skuteč, náměstí",
+       "to": "Dašice, náměstí",
+       "at": [
+        "14:05"
+       ],
+       "lay": 0,
+       "stops": [
+        "Skuteč, náměstí",
+        "Skuteč, Botas",
+        "Skuteč, Štěpánov",
+        "Luže, Štěpánov, hájovna",
+        "Luže, ALFA",
+        "Luže, autobusová stanice",
+        "Luže, náměstí",
+        "Luže, ALFA",
+        "Luže, Radim, odbočka Bělá",
+        "Luže, Radim, muzeum",
+        "Luže, Radim, cihelna",
+        "Lozice",
+        "Jenišovice, Martinice",
+        "Jenišovice, obecní úřad",
+        "Jenišovice, Martinice",
+        "Jenišovice, Zalažany",
+        "Chroustovice, Pošívalka",
+        "Chroustovice, zámek",
+        "Chroustovice, náměstí",
+        "Chroustovice, Holešovice",
+        "Chroustovice, Březovice, odbočka",
+        "Slepotice, Lipec",
+        "Slepotice, Bělešovice, rozcestí",
+        "Slepotice",
+        "Moravany, Smetanova",
+        "Moravany, hřiště",
+        "Moravany, Moravanský",
+        "Dašice, náměstí"
+       ],
+       "rt": 62
+      },
+      {
+       "fr": "Dašice, náměstí",
+       "to": "Pardubice, Hostovice",
+       "at": [
+        "15:08"
+       ],
+       "lines": [
+        "652"
+       ],
+       "lay": 0,
+       "stops": [
+        "Dašice, náměstí",
+        "Kostěnice, obecní úřad",
+        "Kostěnice, železniční stanice",
+        "Úhřetická Lhota",
+        "Pardubice, Hostovice"
+       ],
+       "rt": 13
+      },
+      {
+       "fr": "Pardubice, Hostovice",
+       "to": "Dašice, náměstí",
+       "at": [
+        "15:21"
+       ],
+       "lines": [
+        "652"
+       ],
+       "lay": 0,
+       "stops": [
+        "Pardubice, Hostovice",
+        "Dašice, náměstí"
+       ],
+       "rt": 8
+      },
+      {
+       "fr": "Dašice, náměstí",
+       "to": "Uhersko, železniční stanice",
+       "at": [
+        "15:30"
+       ],
+       "lay": 0,
+       "stops": [
+        "Dašice, náměstí",
+        "Moravany, Moravanský",
+        "Moravany, hřiště",
+        "Moravany, Smetanova",
+        "Slepotice, křižovatka",
+        "Moravany, Turov",
+        "Slepotice",
+        "Slepotice, Bělešovice, rozcestí",
+        "Slepotice, Lipec",
+        "Chroustovice, Březovice, odbočka",
+        "Uhersko, železniční stanice"
+       ],
+       "rt": 36
+      },
+      {
+       "fr": "Uhersko, železniční stanice",
+       "to": "Luže, autobusová stanice",
+       "at": [
+        "16:13"
+       ],
+       "stops": [
+        "Uhersko, železniční stanice",
+        "Chroustovice, Městec",
+        "Chroustovice, zámek",
+        "Chroustovice, náměstí",
+        "Chroustovice, zámek",
+        "Chroustovice, Pošívalka",
+        "Jenišovice, Zalažany",
+        "Jenišovice, Martinice",
+        "Jenišovice, obecní úřad",
+        "Jenišovice, Martinice",
+        "Lozice",
+        "Luže, Radim, cihelna",
+        "Luže, Radim, muzeum",
+        "Luže, Radim, odbočka Bělá",
+        "Luže, ALFA",
+        "Luže, autobusová stanice"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Luže, autobusová stanice",
+       "to": "Skuteč, náměstí",
+       "at": [
+        "18:02"
+       ],
+       "stops": [
+        "Luže, autobusová stanice",
+        "Luže, náměstí",
+        "Luže, ALFA",
+        "Luže, Štěpánov, hájovna",
+        "Skuteč, Štěpánov",
+        "Skuteč, Botas",
+        "Skuteč, náměstí"
+       ],
+       "rt": 13
+      },
+      {
+       "fr": "Skuteč, náměstí",
+       "to": "Uhersko, železniční stanice",
+       "at": [
+        "18:17"
+       ],
+       "stops": [
+        "Skuteč, náměstí",
+        "Skuteč, Botas",
+        "Skuteč, Štěpánov",
+        "Luže, Štěpánov, hájovna",
+        "Luže, ALFA",
+        "Luže, autobusová stanice",
+        "Luže, náměstí",
+        "Luže, ALFA",
+        "Luže, Radim, odbočka Bělá",
+        "Luže, Radim, muzeum",
+        "Luže, Radim, cihelna",
+        "Lozice",
+        "Jenišovice, odbočka Martinice",
+        "Jenišovice, Zalažany",
+        "Chroustovice, Pošívalka",
+        "Chroustovice, zámek",
+        "Chroustovice, náměstí",
+        "Chroustovice, zámek",
+        "Chroustovice, Městec",
+        "Uhersko, železniční stanice"
+       ],
+       "rt": 36
+      }
+     ],
+     "why": "The real afternoon of one bus: Uhersko 13:13 to Skuteč (45 minutes), Skuteč 14:05 to Dašice (62 minutes), 15:08 as 650652 through Kostěnice to Pardubice, Hostovice (13 minutes) and back 15:21 (8 minutes), Dašice 15:30 to Uhersko (36 minutes), Uhersko 16:13 to Luže (30 minutes), Luže 18:02 to Skuteč (13 minutes), Skuteč 18:17 to Uhersko (36 minutes).",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "652": {
+   "core": [
+    "Dašice, náměstí",
+    "Pardubice, Hostovice"
+   ],
+   "note": "Line 650652 (a Pardubice licence): Dašice – Kostěnice – Pardubice, Hostovice and back, 13:40 and 15:08. Its buses are those of 651: on the card of 651.",
+   "sim": []
+  },
+  "703": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Hrochův Týnec, náměstí",
+    "Vysoké Mýto, autobusové nádraží"
+   ],
+   "note": "Chrudim – Hrochův Týnec – Chroustovice – Vysoké Mýto (BusLine), on its detour timetable valid to 30 June 2027 (through Vysoké Mýto, železniční stanice and Vraclav instead of Zámrsk, Nová Ves). Chrudim sends six buses (12:36, 13:36, 14:40, 15:36, 16:36, 17:36) and Vysoké Mýto four back (12:27, 13:27, 14:24, 16:35), so the line runs four rounds, each trip by its own road: out 13:36 by Dolní Bezděkov, Blížňovice and Čankovice, bytovky; 14:40 by Blansko, Poděčely and Mentour; 15:36 and 17:36 by the Čankovice turn (the 17:36 also without Dolní Bezděkov); back 12:27 and 13:27 by Ostrov, 14:24 by Mentour and Poděčely, 16:35 by Ostrov. The 12:36 and 16:36 from Chrudim, the 14:50 to Hrochův Týnec and the 16:05 from there are off the pattern.",
+   "sim": [
+    {
+     "name": "703",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Vysoké Mýto, autobusové nádraží",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "12:27"
+       ],
+       "stops": [
+        "Vysoké Mýto, autobusové nádraží",
+        "Vysoké Mýto, železniční stanice",
+        "Vraclav, náves",
+        "Stradouň, rozcestí Vraclav",
+        "Stradouň",
+        "Ostrov",
+        "Chroustovice, Městec, hlavní silnice",
+        "Chroustovice, zámek",
+        "Chroustovice, náměstí",
+        "Chroustovice, Holešovice",
+        "Chroustovice, Březovice, odbočka",
+        "Čankovice, kaple",
+        "Hrochův Týnec, odbočka bytovky Čankovice",
+        "Hrochův Týnec, náměstí",
+        "Nabočany, odbočka",
+        "Dolní Bezděkov, obecní úřad",
+        "Kočí, hlavní silnice",
+        "Chrudim, Novoměstská",
+        "Chrudim, nemocnice",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 59
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Vysoké Mýto, autobusové nádraží",
+       "at": [
+        "13:36"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, nemocnice",
+        "Chrudim, Novoměstská",
+        "Kočí, hlavní silnice",
+        "Dolní Bezděkov, obecní úřad",
+        "Nabočany, odbočka",
+        "Hrochův Týnec, náměstí",
+        "Čankovice, bytovky",
+        "Čankovice, kaple",
+        "Hrochův Týnec, Blížňovice, Psotnov",
+        "Hrochův Týnec, Blížňovice",
+        "Chroustovice, Březovice, odbočka",
+        "Chroustovice, Holešovice",
+        "Chroustovice, náměstí",
+        "Chroustovice, zámek",
+        "Chroustovice, Městec, hlavní silnice",
+        "Ostrov",
+        "Stradouň",
+        "Stradouň, rozcestí Vraclav",
+        "Vraclav, náves",
+        "Vysoké Mýto, železniční stanice",
+        "Vysoké Mýto, autobusové nádraží"
+       ],
+       "rt": 62
+      },
+      {
+       "fr": "Vysoké Mýto, autobusové nádraží",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "16:35"
+       ],
+       "stops": [
+        "Vysoké Mýto, autobusové nádraží",
+        "Vysoké Mýto, železniční stanice",
+        "Vraclav, náves",
+        "Stradouň, rozcestí Vraclav",
+        "Stradouň",
+        "Ostrov",
+        "Chroustovice, Městec, hlavní silnice",
+        "Chroustovice, zámek",
+        "Chroustovice, náměstí",
+        "Chroustovice, Holešovice",
+        "Chroustovice, Březovice, odbočka",
+        "Čankovice, kaple",
+        "Hrochův Týnec, odbočka bytovky Čankovice",
+        "Hrochův Týnec, náměstí",
+        "Nabočany, odbočka",
+        "Kočí, hlavní silnice",
+        "Chrudim, nemocnice",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 53
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Vysoké Mýto, autobusové nádraží",
+       "at": [
+        "17:36"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, nemocnice",
+        "Chrudim, Novoměstská",
+        "Kočí, hlavní silnice",
+        "Nabočany, odbočka",
+        "Hrochův Týnec, náměstí",
+        "Hrochův Týnec, odbočka bytovky Čankovice",
+        "Čankovice, kaple",
+        "Chroustovice, Březovice, odbočka",
+        "Chroustovice, Holešovice",
+        "Chroustovice, náměstí",
+        "Chroustovice, zámek",
+        "Chroustovice, Městec, hlavní silnice",
+        "Ostrov",
+        "Stradouň",
+        "Stradouň, rozcestí Vraclav",
+        "Vraclav, náves",
+        "Vysoké Mýto, železniční stanice",
+        "Vysoké Mýto, autobusové nádraží"
+       ],
+       "rt": 54
+      },
+      {
+       "fr": "Vysoké Mýto, autobusové nádraží",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "13:27"
+       ],
+       "stops": [
+        "Vysoké Mýto, autobusové nádraží",
+        "Vysoké Mýto, železniční stanice",
+        "Vraclav, náves",
+        "Stradouň, rozcestí Vraclav",
+        "Stradouň",
+        "Ostrov",
+        "Chroustovice, Městec, hlavní silnice",
+        "Chroustovice, zámek",
+        "Chroustovice, náměstí",
+        "Chroustovice, Holešovice",
+        "Chroustovice, Březovice, odbočka",
+        "Čankovice, kaple",
+        "Hrochův Týnec, odbočka bytovky Čankovice",
+        "Hrochův Týnec, náměstí",
+        "Nabočany, odbočka",
+        "Dolní Bezděkov, obecní úřad",
+        "Kočí, hlavní silnice",
+        "Chrudim, Novoměstská",
+        "Chrudim, nemocnice",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 61
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Vysoké Mýto, autobusové nádraží",
+       "at": [
+        "14:40"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, nemocnice",
+        "Chrudim, Novoměstská",
+        "Kočí, hlavní silnice",
+        "Nabočany, odbočka",
+        "Hrochův Týnec, náměstí",
+        "Čankovice, bytovky",
+        "Čankovice, kaple",
+        "Hrochův Týnec, Blížňovice, Psotnov",
+        "Hrochův Týnec, Blansko",
+        "Hrochův Týnec, Blížňovice, Psotnov",
+        "Hrochův Týnec, Blížňovice",
+        "Chroustovice, Březovice, odbočka",
+        "Chroustovice, Holešovice",
+        "Chroustovice, náměstí",
+        "Chroustovice, zámek",
+        "Chroustovice, Poděčely, odbočka",
+        "Chroustovice, Poděčely",
+        "Chroustovice, Mentour",
+        "Stradouň",
+        "Stradouň, rozcestí Vraclav",
+        "Vraclav, náves",
+        "Vysoké Mýto, železniční stanice",
+        "Vysoké Mýto, autobusové nádraží"
+       ],
+       "rt": 70
+      },
+      {
+       "fr": "Vysoké Mýto, autobusové nádraží",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "14:24"
+       ],
+       "stops": [
+        "Vysoké Mýto, autobusové nádraží",
+        "Vysoké Mýto, železniční stanice",
+        "Vraclav, náves",
+        "Stradouň, rozcestí Vraclav",
+        "Stradouň",
+        "Chroustovice, Mentour",
+        "Chroustovice, Poděčely",
+        "Chroustovice, Poděčely, odbočka",
+        "Chroustovice, zámek",
+        "Chroustovice, náměstí",
+        "Chroustovice, Holešovice",
+        "Chroustovice, Březovice, odbočka",
+        "Čankovice, kaple",
+        "Hrochův Týnec, náměstí",
+        "Nabočany, odbočka",
+        "Kočí, hlavní silnice",
+        "Chrudim, Novoměstská",
+        "Chrudim, nemocnice",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice"
+       ],
+       "rt": 62
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Vysoké Mýto, autobusové nádraží",
+       "at": [
+        "15:36"
+       ],
+       "stops": [
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Chrudim, nemocnice",
+        "Chrudim, Novoměstská",
+        "Kočí, hlavní silnice",
+        "Dolní Bezděkov, obecní úřad",
+        "Nabočany, odbočka",
+        "Hrochův Týnec, náměstí",
+        "Hrochův Týnec, odbočka bytovky Čankovice",
+        "Čankovice, kaple",
+        "Chroustovice, Březovice, odbočka",
+        "Chroustovice, Holešovice",
+        "Chroustovice, náměstí",
+        "Chroustovice, zámek",
+        "Chroustovice, Městec, hlavní silnice",
+        "Ostrov",
+        "Stradouň",
+        "Stradouň, rozcestí Vraclav",
+        "Vraclav, náves",
+        "Vysoké Mýto, železniční stanice",
+        "Vysoké Mýto, autobusové nádraží"
+       ],
+       "rt": 56
+      }
+     ],
+     "why": "Four rounds, as the real trips: Vysoké Mýto 12:27 (59 minutes), Chrudim 13:36 (62), Vysoké Mýto 13:27 (61), Chrudim 14:40 (70), Vysoké Mýto 14:24 (62), Chrudim 15:36 (56), Vysoké Mýto 16:35 (53), Chrudim 17:36 (54). Chrudim and Vysoké Mýto are each four times in the schedule.",
+     "window": [
+      "12:00",
+      "18:00"
+     ]
+    }
+   ]
+  }
+ },
+ "unmodelled": {
+  "625006": "Two afternoon trips, Obce Ležáků 13:47 to Topol and Topol 14:05 to the terminal; every stop is on MHD Chrudim 2, the 3 + 5 lines or 704."
+ },
+ "coverage_exceptions": {},
+ "owner_checks": [
+  [
+   "625003",
+   "MHD Chrudim 3 + 5 + 1 and 3 + 5 + 4 run every 30 minutes all day with 4 buses; the real town buses run every 30 minutes only until 16:32, then 17:12 and 18:12.",
+   "MHD Chrudim 3 + 5 + 4 alone, every 60 minutes, 2 buses (1 and the :02 / :42 trips of 3 and 5 not modelled)."
+  ]
+ ],
+ "network_state": [
+  [
+   "in",
+   "703 Vysoké Mýto – Chrudim, detour until 30 June 2027",
+   "The detour timetable is modelled: the buses run through Vysoké Mýto, železniční stanice and Vraclav instead of Zámrsk, Nová Ves."
+  ],
+  [
+   "in",
+   "Timetables valid from 13 December 2026",
+   "Every other line runs its regular timetable."
+  ]
+ ]
+}

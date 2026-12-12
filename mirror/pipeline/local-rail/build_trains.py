@@ -309,7 +309,8 @@ def entry_diff(old, new):
     ln = real_(stop_legs(new['stations']))
     spell = {norm(n): n for leg in ln for n in leg}
     lo = [[spell.get(norm(n), n) for n in leg] for leg in real_(stop_legs(old['stations']))]
-    if lo != ln:
+    shorthand = any(re.match(r'^the .*stations', n) for leg in lo for n in leg)  # an old card that named its stops by another card's
+    if lo != ln and not shorthand:
         if len(lo) == len(ln):  # the same legs: compare each direction
             for k, (a, b) in enumerate(zip(lo, ln)):
                 if a == b:

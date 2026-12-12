@@ -26,7 +26,7 @@ const MIRROR = path.join(REPO, 'mirror', 'pipeline');
 
 // Pipeline files worth versioning: code, configs, docs, templates. Everything under data/ stays behind.
 const KEEP_EXT = new Set(['.py', '.md', '.json', '.html', '.css', '.txt', '.tsv']);
-const SKIP_DIRS = new Set(['data', '_snapshots', '__pycache__', 'legacy', 'node_modules', '.git']);   // _snapshots: pre-change copies of sheets and derived data
+const SKIP_DIRS = new Set(['registers', 'data', '_snapshots', '__pycache__', 'legacy', 'node_modules', '.git']);   // _snapshots: pre-change copies of sheets and derived data
 const SKIP_FILES = new Set(['vagonweb_cookies.txt']);
 
 export function slugify(name) {

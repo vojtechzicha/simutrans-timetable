@@ -140,6 +140,22 @@ for key,V in g.items():
     rec=dict(key=key,n=len(V),sheet=tgt,ends=ends,mix=sc.most_common(3))
     if tgt: S[tgt]['trains'].append(rec)
     else: dropped.append(rec)
+# decisions made when a sheet was designed (they win over the counts above; 11 Dec 2026, Pardubický kraj)
+TRAIN_SHEET={'Pardubický kraj: Holice – Moravany':'pardubicko',          # a tie: Moravany and Holice were read as the places near Brno
+             'Pardubický kraj: Hanušovice – Lichkov':'orlickoustecko',   # 025, designed with 024 at Lichkov
+             'private: Opava východ – Praha-Zahradní Město':'opavsko',   # long distance: its end away from Praha
+             'Pardubický kraj: Kolín – Svitavy':'svitavsko',             # 010S, built, on the Svitavsko page
+             'Pardubický kraj: Choceň – Vysoké Mýto město':'svitavsko',  # 018 Vysoké Mýto, coupled with 018 Litomyšl
+             'Pardubický kraj: Moravská Třebová – Česká Třebová':'svitavsko', 'Pardubický kraj: Moravská Třebová – Třebovice v Čechách':'svitavsko',  # 017
+             'Pardubický kraj: Chrudim – Pardubice centrum':'chrudimsko', 'Pardubický kraj: Pardubice centrum – Slatiňany':'chrudimsko',
+             'Pardubický kraj: Chrudim – Pardubice hl. n.':'chrudimsko'}  # short workings of 238
+LINE_SHEET={'000174':'pardubicko','000273':'ostrava-bus','655101':'pardubicko'}
+for x in list(S.values()):
+    for t in list(x['trains']):
+        if TRAIN_SHEET.get(t['key'],x['id'])!=x['id']: x['trains'].remove(t); t['sheet']=TRAIN_SHEET[t['key']]; S[t['sheet']]['trains'].append(t)
+    for l in list(x['lines']):
+        to=next((LINE_SHEET[k] for k in l['lic'] if k in LINE_SHEET),x['id'])
+        if to!=x['id']: x['lines'].remove(l); l['sheet']=to; S[to]['lines'].append(l)
 json.dump(dict(sheets=S,unk=unk.most_common(60),dropped=dropped),open('data/derived/structure.json','w'),ensure_ascii=False,default=list)
 num=re.compile(r'^\d+$')
 for i,s in S.items():

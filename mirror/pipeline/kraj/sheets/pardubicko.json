@@ -1,0 +1,251 @@
+{
+ "slug": "pardubicko",
+ "page_title": "Pardubicko",
+ "output": "Pardubicko.html",
+ "title": "Pardubicko",
+ "eyebrow": "Pardubický kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded up to 11 Dec · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses, coaches and trains of Pardubicko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@pardubicko",
+     "l-655101",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@pardubicko",
+     "l-200",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-600",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-601",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-602",
+     {
+      "label": "602 + 635"
+     }
+    ],
+    [
+     "@pardubicko",
+     "l-603",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-605",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-607",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-608",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-609",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-610",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-612",
+     {
+      "label": "612 + 615"
+     }
+    ],
+    [
+     "@pardubicko",
+     "l-613",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-614",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-615",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-616",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-617",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-620",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-621",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-622",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-623",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-625",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-627",
+     {
+      "label": "627 + 605 + 604"
+     }
+    ],
+    [
+     "@pardubicko",
+     "l-628",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-635",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-650",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-700",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-701",
+     {}
+    ],
+    [
+     "@pardubicko",
+     "l-716",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "@pardubicko",
+     "l-000174",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-pid",
+     "l010"
+    ],
+    [
+     "@pardubicko_rail",
+     "l031s",
+     {}
+    ],
+    [
+     "@pardubicko_rail",
+     "l031p",
+     {}
+    ],
+    [
+     "@pardubicko_rail",
+     "l015",
+     {}
+    ],
+    [
+     "@pardubicko_rail",
+     "l016h",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">The real buses have no regular pattern on these lines; these typed departures have no real bus within 3 minutes:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>600</b> from Pardubice, Hlavní nádraží: no real bus within 3 minutes of 16:35.</li><li><b>600</b> from Hradec Králové, Terminál HD: no real bus within 3 minutes of 12:40, 13:40.</li><li><b>601</b> from Pardubice, Hlavní nádraží: no real bus within 3 minutes of 16:35, 17:35.</li><li><b>601</b> from Hradec Králové, Terminál HD: no real bus within 3 minutes of 12:45, 13:45, 16:45, 17:45.</li><li><b>700</b> from Pardubice, Hlavní nádraží: no real bus within 3 minutes of 13:05, 13:35, 14:05, 14:35, 15:05, 15:35, 16:05.</li><li><b>700</b> from Chrudim, autobusová stanice: no real bus within 3 minutes of 12:35, 13:05, 16:35.</li><li><b>200</b> from Pardubice, Hlavní nádraží: no real bus within 3 minutes of 18:10.</li><li><b>200</b> from Rychnov nad Kněžnou, nemocnice: no real bus within 3 minutes of 18:02.</li><li><b>609</b> from Pardubice, Hlavní nádraží: no real bus within 3 minutes of 12:35, 14:35.</li><li><b>609</b> from Horní Jelení, náměstí: no real bus within 3 minutes of 12:32, 14:32.</li><li><b>609 + 611</b> from Pardubice, Hlavní nádraží: no real bus within 3 minutes of 17:35.</li><li><b>609 + 611</b> from Ostřetín, Vysoká u Holic, motorest: no real bus within 3 minutes of 14:25, 18:25.</li><li><b>615</b> from Holice, autobusové nádraží: no real bus within 3 minutes of 12:45, 16:45.</li><li><b>615</b> from Choceň, železniční stanice: no real bus within 3 minutes of 13:35, 17:35.</li><li><b>616</b> from Holice, autobusové nádraží: no real bus within 3 minutes of 16:20, 17:50.</li><li><b>616</b> from Trusnov: no real bus within 3 minutes of 16:53, 18:23.</li><li><b>650</b> from Holice, autobusové nádraží: no real bus within 3 minutes of 13:45, 16:45, 17:45.</li><li><b>650</b> from Hradec Králové, Terminál HD: no real bus within 3 minutes of 13:25, 15:25, 17:25.</li><li><b>605</b> from Sovolusky: no real bus within 3 minutes of 13:07, 18:27.</li><li><b>605</b> from Choltice, náměstí: no real bus within 3 minutes of 13:36.</li><li><b>605</b> from Sovolusky: no real bus within 3 minutes of 13:58.</li><li><b>605 Heřmanův Městec</b> from Heřmanův Městec, náměstí: no real bus within 3 minutes of 16:50.</li><li><b>607</b> from Pardubice, Hlavní nádraží: no real bus within 3 minutes of 13:10, 18:10.</li><li><b>607</b> from Chlumec nad Cidlinou, železniční stanice: no real bus within 3 minutes of 13:45.</li><li><b>620</b> from Přelouč, autobusové nádraží: no real bus within 3 minutes of 13:40, 15:40, 17:40.</li><li><b>620</b> from Hradec Králové, Terminál HD: no real bus within 3 minutes of 12:40, 13:40, 15:40, 17:40.</li><li><b>621 Bílé Vchynice</b> from Přelouč, autobusové nádraží: no real bus within 3 minutes of 12:32, 16:32.</li><li><b>621 Bílé Vchynice</b> from Kladruby nad Labem, Bílé Vchynice, točna: no real bus within 3 minutes of 17:07.</li><li><b>621 Labské Chrčice</b> from Přelouč, autobusové nádraží: no real bus within 3 minutes of 13:23, 17:23.</li><li><b>621 Labské Chrčice</b> from Labské Chrčice: no real bus within 3 minutes of 14:12, 18:12.</li><li><b>625</b> from Podhořany u Ronova, Nový Dvůr: no real bus within 3 minutes of 12:52.</li><li><b>625</b> from Přelouč, železniční stanice: no real bus within 3 minutes of 13:25.</li><li><b>628</b> from Rohovládova Bělá, BUS terminál: no real bus within 3 minutes of 17:56.</li><li><b>628</b> from Přelouč, autobusové nádraží: no real bus within 3 minutes of 18:20.</li><li><b>628</b> from Rohovládova Bělá, BUS terminál: no real bus within 3 minutes of 12:48.</li><li><b>628</b> from Sopřeč, socha svatého Václava: no real bus within 3 minutes of 13:07.</li><li><b>628</b> from Rohovládova Bělá, BUS terminál: no real bus within 3 minutes of 13:48.</li><li><b>628</b> from Přelouč, železniční stanice: no real bus within 3 minutes of 14:22.</li><li><b>MHD Přelouč</b> from Přelouč, železniční stanice: no real bus within 3 minutes of 14:08.</li><li><b>MHD Přelouč</b> from Přelouč, Lipiny: no real bus within 3 minutes of 14:25, 17:25, 18:25.</li><li><b>MHD Přelouč</b> from Přelouč, železniční stanice: no real bus within 3 minutes of 12:54, 13:54, 17:54.</li><li><b>000174</b> from Pardubice, Hlavní nádraží: no real bus within 3 minutes of 14:00.</li><li><b>000174</b> from Praha, ÚAN Florenc: no real bus within 3 minutes of 16:30.</li></ul>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Brno, ÚAN Zvonařka</b> (000273): Coach 000273, not modelled on this sheet.</li><li><b>Olomouc, autobusové nádraží</b> (000273): Coach 000273, not modelled on this sheet.</li><li><b>Heřmanův Městec, Pokorného</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Kostelec u Heřm.Městce, pila</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Kostelec u Heřm.Městce, obecní úřad</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Kostelec u Heřm.Městce, železniční zastávka</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Kostelec u Heřm.Městce, Tasovice</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Prachovice, ZŠ</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Prachovice, hájovna</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Třemošnice, Starý Dvůr</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Třemošnice, Podhradí, odbočka</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Třemošnice, čerpací stanice</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Třemošnice, autobusová stanice</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Prachovice, záv.</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Třemošnice, Skoranov</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Třemošnice, Kubíkovy Duby, Skalka</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Třemošnice, Kubíkovy Duby, Křížovka</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Běstvina, zámek</b> (604): On 650604 of the Chrudimsko sheet.</li><li><b>Dašice, Mrazírny</b> (609): A Dašice stop on the 14:40 to Horní Jelení and the 16:27 from Dašice, which take another road through the town than the typed 609 trips; the other Dašice stops are on 609.</li><li><b>Kostěnice, obecní úřad</b> (652): On 652, which is modelled with 650651 on the Chrudimsko sheet.</li><li><b>Kostěnice, železniční stanice</b> (652): On 652, which is modelled with 650651 on the Chrudimsko sheet.</li><li><b>652:</b> Run by the buses of 650651 Dašice – Luže – Skuteč, which go to Hostovice as 652 and back between their own trips (Dašice 14:01 / 14:05, 15:07 / 15:08, 15:29 / 15:30). It is modelled with 650651 on the Chrudimsko sheet.</li><li><b>653:</b> Two morning trips (Pardubice 6:50, Dašice 8:05); its stops are on 608 and 609, Kostěnice on 652.</li><li><b>649:</b> Two trips, none in the afternoon (Luže 6:18 to Dašice, Dašice 11:57 to Chroustovice), run by a 609 bus; every stop is on the Chrudimsko lines.</li><li><b>000273:</b> On 15 December this coach calls in Czechia only at Praha, Brno, Olomouc and Ostrava, Svinov; Pardubice is on its stop list but on no trip. It belongs to the sheet of its Czech end away from Praha.</li><li><b>Also in the okres, on the sheets of their own region (licences):</b> 620037, 620710, 620711, 620750, 620782, 650604, 650606+620606, 650651, 650652 (Chrudimsko); 611109 (Hradecko · Jičínsko); 230534, 230535 (Kolínsko); 240783 (Kutnohorsko); 000219, 000457 (Náchodsko); 655001, 655002, 655003, 655004, 655005, 655006, 655007, 655008, 655009, 655010, 655011, 655012, 655013, 655014, 655015, 655016, 655017, 655018, 655020, 655021, 655022, 655023, 655024, 655025, 655027, 655028, 655029, 655030, 655033, 655088, 655098, 655099, 655902, 655906 (Pardubice (city)); 680036, 680814, 680830, 721852 (Svitavsko); 843168 (Žďársko).</li><li><b>031:</b> the Sp Pardubice – Hradec Králové – Jaroměř, the Os Pardubice – Jaroměř and the Sp to Trutnov (on the Hradecko · Jičínsko and Trutnovsko sheets), and R14 Pardubice – Liberec (Liberecko). The Os at 14:28 from Pardubice centrum and 15:04 from Hradec Králové run under two numbers on different days (6242 / 6262, 6245 / 6265); the lines run those slots too.</li><li><b>015:</b> Pardubice hl. n. 22:04 – Přelouč 22:17 – Heřmanův Městec, one train a day.</li><li><b>010:</b> the trains outside its 2-hour pattern and the short trains: Kolín – Pardubice (Os 5040, 5041, 5042, 5044, 5045, 5047), Pardubice – Česká Třebová and back (Os 5050, 5053, 5057, 2840), and the late Kolín – Choceň and Kolín – Česká Třebová (Os 5028, 5031).</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "pardubicko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "pardubicko"
+  }
+ ]
+}

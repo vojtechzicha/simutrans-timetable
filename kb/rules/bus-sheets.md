@@ -213,7 +213,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   389 ⇄ 589 already were). One-way through running is a sentence on the card; a one-way through line would need empty runs
   back (Příbram 393 → 472 / 521: +4 to +7 buses), against "no empty returns". Lines on two sheets (354 ⇄ 662) stay two
   lines: a leg reads only its own oblast's trips. Hub chain after any design change: `scripts/08_hubs_all.py`.
-  The stop where the number changes gets no time (`through`), and a service with different roads out and back gets a route map
+  The stop where the number changes gets no time (`through`) when the bus runs straight on; where it waits there (switching, Svitavsko
+  880 + 882, Orlickoústecko 904 + 907), the stop is timed like a terminus (11 Dec 2026), and a service with different roads out and back gets a route map
   and its stops in typing order on the card (`route_map`, `stop_list` in `lines.json`; owner, 10 Dec 2026, 340).
 
 ## Bus stations in the game (stand bays; owner, 29 Nov 2026)
@@ -256,4 +257,7 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   Built lines: the change goes on the change list, never in silence.
 - **Coaches:** every long-distance or international coach with more than one stop in Czechia is on a sheet; a customs point (CLO)
   is not a stop. A coach with one Czech stop stays out.
+- **One bus, one sheet:** the buses of a kraj are handed out sheet by sheet (`kraj/roster.py <sheet> <register> --after <sheets done>`),
+  so no bus is on two sheets. The register of a kraj (`pipeline/registers/<KRAJ>/<date>/records_cr.txt`, `fleet.txt`) is read in the
+  owner's Chrome: the newest page of `vypravenost/cr/vypis?linka=<licence>` per line, then the car page of every bus seen.
 - **The art list:** at the end one list of every bus type and livery the sheets use that the pak lacks, for the art session.

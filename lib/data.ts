@@ -90,6 +90,8 @@ export function shortDay(text: string | null | undefined) {
 
 export const REGION_ORDER = [
   'Pilots to approve',
+  'Pardubický kraj',
+  'Olomoucký kraj',
   'Praha',
   'Brno',
   'Plzeň',

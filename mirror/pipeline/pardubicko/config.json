@@ -1,0 +1,4697 @@
+{
+ "title": "Pardubicko",
+ "output_html": "Pardubicko.html",
+ "snapshot": "2026-12-15",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "13 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "žel.st.Dobřenice",
+   "železniční stanice Dobřenice"
+  ],
+  [
+   "nám.17.listopadu",
+   "náměstí 17. listopadu"
+  ],
+  [
+   "hl.brána",
+   "hlavní brána"
+  ],
+  [
+   "socha sv.Václava",
+   "socha svatého Václava"
+  ],
+  [
+   "Fakultní nem.",
+   "Fakultní nemocnice"
+  ],
+  [
+   "nem.",
+   "nemocnice"
+  ],
+  [
+   "pod žel.zast.",
+   "pod železniční zastávkou"
+  ],
+  [
+   "MěÚ",
+   "městský úřad"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka "
+  ],
+  [
+   "žel.přejezd",
+   "železniční přejezd"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "odb.",
+   "odbočka "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "has.zbroj.",
+   "hasičská zbrojnice"
+  ],
+  [
+   "dol.zast.",
+   "dolní zastávka"
+  ],
+  [
+   "hor.zast.",
+   "horní zastávka"
+  ],
+  [
+   "dol.konec",
+   "dolní konec"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "zem.škola",
+   "zemědělská škola"
+  ],
+  [
+   "zdrav.stř.",
+   "zdravotní středisko"
+  ],
+  [
+   "st.statek",
+   "státní statek"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka"
+  ],
+  [
+   "transf.",
+   "transformátor"
+  ],
+  [
+   "host.",
+   "hostinec"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "ul.17.listopadu",
+   "ulice 17. listopadu"
+  ],
+  [
+   "17.listopadu",
+   "17. listopadu"
+  ],
+  [
+   "ObÚ",
+   "obecní úřad"
+  ],
+  [
+   "T.G.Masaryka",
+   "T. G. Masaryka"
+  ],
+  [
+   "n.Svit.",
+   "nad Svitavou"
+  ],
+  [
+   "n.Loučnou",
+   "nad Loučnou"
+  ],
+  [
+   "n.Orl.",
+   "nad Orlicí"
+  ],
+  [
+   "n.Cidl.",
+   "nad Cidlinou"
+  ],
+  [
+   "n.Kněž.",
+   "nad Kněžnou"
+  ],
+  [
+   "n.O.",
+   "nad Orlicí"
+  ],
+  [
+   "n.L.",
+   "nad Labem"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "export_label": "CIS JŘ bus export of 9 Dec 2026",
+  "operator_ic": "NONE",
+  "why": "Scope: scope.json (41 licences; 620782 and 650604 are drawn here with 608 and 605 for Chrudimsko). Line number = the last three digits of the licence (the IREDO line number). Two IREDO lines are run by two operators under two licences each, and each is one line here: 200 (650200 CAR - TOUR, 661200 Transdev Čechy) and 607 (650607 UMBRELLA, 611607 BusLine KHK). The coach keeps its whole licence.",
+  "line_numbers": {
+   "000273": "000273",
+   "000174": "000174",
+   "655101": "655101"
+  },
+  "prefer_inner": {
+   "650614": "9490.zip"
+  },
+  "prefer_inner_why": "650614 has two versions valid 13 Dec 2026 - 11 Dec 2027; 9490.zip runs its afternoon trips every workday, 31.zip has the second round on Tuesdays only.",
+  "extra_lics": {
+   "620782": "cartour",
+   "650200": "cartour",
+   "650600": "cartour",
+   "650601": "cartour",
+   "650603": "cartour",
+   "650608": "cartour",
+   "650609": "cartour",
+   "650610": "cartour",
+   "650611": "cartour",
+   "650612": "cartour",
+   "650613": "cartour",
+   "650614": "cartour",
+   "650615": "cartour",
+   "650616": "cartour",
+   "650617": "cartour",
+   "650649": "cartour",
+   "650650": "cartour",
+   "650680": "cartour",
+   "620700": "umbrella",
+   "620701": "umbrella",
+   "620716": "umbrella",
+   "650602": "umbrella",
+   "650604": "umbrella",
+   "650605": "umbrella",
+   "650607": "umbrella",
+   "650620": "umbrella",
+   "650621": "umbrella",
+   "650622": "umbrella",
+   "650623": "umbrella",
+   "650624": "umbrella",
+   "650625": "umbrella",
+   "650627": "umbrella",
+   "650628": "umbrella",
+   "650635": "umbrella",
+   "650653": "umbrella",
+   "611607": "buslinekhk",
+   "650652": "arriva",
+   "661200": "transdev",
+   "000174": "coach",
+   "000273": "coach",
+   "655101": "mhdprelouc"
+  }
+ },
+ "line_labels": {
+  "655101": "MHD Přelouč"
+ },
+ "areas": [
+  {
+   "id": "cartour",
+   "name": "Regional lines, CAR - TOUR",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "49286871",
+   "operator": "CAR - TOUR spol. s r.o.",
+   "operator_short": "CAR - TOUR",
+   "branch": "CAR - TOUR",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 620782, 650200, 650600, 650601, 650603, 650608, 650609, 650610, 650611, 650612, 650613, 650614, 650615, 650616, 650617, 650649, 650650, 650680"
+  },
+  {
+   "id": "umbrella",
+   "name": "Regional lines, UMBRELLA",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "02665824",
+   "operator": "UMBRELLA Coach & Buses s.r.o.",
+   "operator_short": "UMBRELLA",
+   "branch": "UMBRELLA",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 620700, 620701, 620716, 650602, 650604, 650605, 650607, 650620, 650621, 650622, 650623, 650624, 650625, 650627, 650628, 650635, 650653"
+  },
+  {
+   "id": "buslinekhk",
+   "name": "Regional lines, BusLine KHK",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "05666449",
+   "operator": "BusLine KHK s.r.o.",
+   "operator_short": "BusLine KHK",
+   "branch": "BusLine KHK",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licence 611607"
+  },
+  {
+   "id": "arriva",
+   "name": "Regional lines, ARRIVA autobusy",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "25945408",
+   "operator": "ARRIVA autobusy a.s.",
+   "operator_short": "ARRIVA autobusy",
+   "branch": "ARRIVA autobusy",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licence 650652"
+  },
+  {
+   "id": "transdev",
+   "name": "Regional lines, Transdev Čechy",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "15040500",
+   "operator": "Transdev Čechy s.r.o.",
+   "operator_short": "Transdev Čechy",
+   "branch": "Transdev Čechy",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licence 661200"
+  },
+  {
+   "id": "mhdprelouc",
+   "name": "MHD Přelouč",
+   "prefix": "NONE",
+   "kind": "mhd",
+   "ic": "25945408",
+   "town": "Přelouč",
+   "operator": "ARRIVA autobusy a.s.",
+   "operator_short": "ARRIVA",
+   "branch": "ARRIVA autobusy",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licence 655101"
+  },
+  {
+   "id": "coach",
+   "name": "Coaches",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "",
+   "operator": "EASTTRANS s.r.o.; VOVA AD s.r.o.",
+   "operator_short": "EASTTRANS, VOVA AD",
+   "branch": "",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 000174, 000273"
+  }
+ ],
+ "towns": [],
+ "towns_why": "The Přelouč town line 655101 writes its stops with the town.",
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "",
+  "note": "No buses yet: they are assigned after the design."
+ },
+ "other_sheets": {},
+ "hubs": [],
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "600": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Opatovice nad Labem, Pohřebačka, odbočka železniční stanice",
+    "Hradec Králové, Terminál HD"
+   ],
+   "note": "Hourly Pardubice – Hrobice – Opatovice – Hradec Králové: Pardubice :35, Hradec Králové :40 (the 14:42 two minutes later). Extra buses leave Hradec Králové at 14:10 and 15:10 and Pardubice at 14:05; the 14:05 and the 17:35 take the faster road without Březhrad and Pohřebačka, and the next bus after 15:35 leaves at 16:50. These are off the pattern.",
+   "sim": [
+    {
+     "name": "600",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Hradec Králové, Terminál HD",
+       "at": [
+        35
+       ]
+      },
+      {
+       "fr": "Hradec Králové, Terminál HD",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        40
+       ]
+      }
+     ],
+     "why": "Pardubice – Staré Hradiště – Hrobice – Opatovice – Březhrad – Hradec Králové, 46 to 47 minutes."
+    }
+   ]
+  },
+  "601": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Kunětice",
+    "Hradec Králové, Terminál HD"
+   ],
+   "note": "About hourly Pardubice – Ráby – Dříteč – Vysoká nad Labem – Hradec Králové, at no fixed minute: Pardubice 12:35, 13:35, 14:32, 15:35, 16:40, 17:30, 18:37; Hradec Králové 12:30, 13:25, 14:45, 15:45, 16:35, 18:35. Trips differ in the villages they take in: Kunětice, Golf Resort, Bohumileč, Újezd u Sezemic and Borek on some, Ohrazenice and Staré Hradiště, obecní úřad on others. The 16:40 and 17:30 are 5 minutes off the :35, the 13:25 and 16:35 10 minutes off the :45.",
+   "sim": [
+    {
+     "name": "601",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Hradec Králové, Terminál HD",
+       "at": [
+        35
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Masarykovo náměstí",
+        "Pardubice, Terminál Univerzita",
+        "Pardubice, Poděbradská",
+        "Pardubice, Ohrazenice, škola",
+        "Staré Hradiště, Na Hledíku",
+        "Staré Hradiště, obecní úřad",
+        "Staré Hradiště, Psinek",
+        "Staré Hradiště, Brozany",
+        "Ráby, křižovatka",
+        "Kunětice",
+        "Ráby, prodejna",
+        "Ráby, Perníková chaloupka",
+        "Ráby, Kunětická hora",
+        "Němčice, chaloupky",
+        "Němčice, most",
+        "Dříteč",
+        "Dříteč, Golf Resort Kh",
+        "Rokytno, Bohumileč, Zástava",
+        "Újezd u Sezemic",
+        "Borek",
+        "Bukovina nad Labem",
+        "Bukovina nad Labem, odbočka Borek",
+        "Vysoká nad Labem, hostinec",
+        "Hradec Králové, Podzámčí",
+        "Hradec Králové, Třebeš odbočka",
+        "Hradec Králové, Fakultní nemocnice UK",
+        "Hradec Králové, Zimní stadion",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Terminál HD"
+       ],
+       "rt": 66
+      },
+      {
+       "fr": "Hradec Králové, Terminál HD",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        45
+       ],
+       "stops": [
+        "Hradec Králové, Terminál HD",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Zimní stadion",
+        "Hradec Králové, Fakultní nemocnice UK",
+        "Hradec Králové, Třebeš odbočka",
+        "Hradec Králové, Podzámčí",
+        "Vysoká nad Labem, hostinec",
+        "Bukovina nad Labem, odbočka Borek",
+        "Bukovina nad Labem",
+        "Borek",
+        "Újezd u Sezemic",
+        "Rokytno, Bohumileč, Zástava",
+        "Dříteč, Golf Resort Kh",
+        "Dříteč",
+        "Němčice, rybníček",
+        "Němčice, chaloupky",
+        "Ráby, Kunětická hora",
+        "Ráby, Perníková chaloupka",
+        "Ráby, prodejna",
+        "Ráby, křižovatka",
+        "Staré Hradiště, Brozany",
+        "Staré Hradiště, Psinek",
+        "Staré Hradiště, hostinec",
+        "Pardubice, Terminál Univerzita",
+        "Pardubice, Masarykovo náměstí",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 61
+      }
+     ],
+     "why": "Out of Pardubice as the 15:35, through Ohrazenice, Staré Hradiště, obecní úřad, Kunětice, the golf resort, Bohumileč, Újezd u Sezemic and Borek (66 minutes); back as the 15:45, through Borek, Újezd u Sezemic, Bohumileč, the golf resort and Němčice, rybníček (61 minutes)."
+    }
+   ]
+  },
+  "617": {
+   "core": [
+    "Hradec Králové, Terminál HD",
+    "Opatovice nad Labem, obecní úřad",
+    "Čeperka, obecní úřad"
+   ],
+   "note": "One afternoon bus from Hradec Králové: 13:25 to Čeperka, back at 14:00; 15:10 to Opatovice, back at 15:52.",
+   "sim": [
+    {
+     "name": "617",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hradec Králové, Terminál HD",
+       "to": "Čeperka, obecní úřad",
+       "at": [
+        "13:25"
+       ]
+      },
+      {
+       "fr": "Čeperka, obecní úřad",
+       "to": "Hradec Králové, Terminál HD",
+       "at": [
+        "14:00"
+       ]
+      },
+      {
+       "fr": "Hradec Králové, Terminál HD",
+       "to": "Opatovice nad Labem, obecní úřad",
+       "at": [
+        "15:10"
+       ],
+       "notvia": [
+        "Čeperka, obecní úřad"
+       ]
+      },
+      {
+       "fr": "Opatovice nad Labem, obecní úřad",
+       "to": "Hradec Králové, Terminál HD",
+       "at": [
+        "15:52"
+       ],
+       "notvia": [
+        "Čeperka, obecní úřad"
+       ]
+      }
+     ],
+     "why": "Hradec Králové – Libišany – Opatovice – Čeperka and back, then Hradec Králové – Opatovice and back, the real 13:25, 14:00, 15:10 and 15:52. One bus.",
+     "window": [
+      "13:20",
+      "16:20"
+     ]
+    }
+   ]
+  },
+  "700": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Chrudim, autobusová stanice"
+   ],
+   "note": "Pardubice – Chrudim about every 30 minutes, more often from Pardubice 13:00–14:00 and from Chrudim 14:00–15:00 (school extras): Pardubice 13:00, 13:15, 13:30, 13:45, 14:00, 14:45, 15:10, 15:30, 15:50, 16:10, 16:35, 17:05, 17:38, 18:02, 18:32; Chrudim 13:35, 13:50, 14:02, 14:14, 14:33, 14:38, 14:50, 15:05, 15:35, 16:05, 16:20, 16:40, 17:05, 17:35, 18:05, 18:30. From 16:30 both ends run at :05 and :35, which is the pattern here; the school extras and the 20-minute spacing at Pardubice 15:10–16:10 are off the pattern.",
+   "sim": [
+    {
+     "name": "700",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        5
+       ]
+      },
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        5
+       ]
+      }
+     ],
+     "why": "Pardubice – Mikulovice – Chrudim, 25 to 26 minutes, every 30 minutes from both ends."
+    }
+   ],
+   "anchor": "17:00"
+  },
+  "701": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Pardubice, zdravotnická škola"
+   ],
+   "note": "Every four hours: Chrudim 13:18, 17:18, 21:18 and Pardubice, zdravotnická škola 14:16, 18:16, 22:16 (in the morning 5:18, 7:20 and 6:16, 7:51). The 14:43 arrival at Chrudim goes on as 700 at 14:50.",
+   "sim": [
+    {
+     "name": "701",
+     "every": 240,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Pardubice, zdravotnická škola",
+       "at": [
+        "13:18"
+       ]
+      },
+      {
+       "fr": "Pardubice, zdravotnická škola",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "14:16"
+       ]
+      }
+     ],
+     "why": "Chrudim – Mikulovice – Ostřešany – Nemošice – Pardubice, zdravotnická škola, 23 to 27 minutes. One bus."
+    }
+   ]
+  },
+  "716": {
+   "core": [
+    "Chrudim, autobusová stanice",
+    "Rybitví, Uma"
+   ],
+   "note": "One afternoon trip each way: Chrudim 13:05 to Rybitví, back at 14:16 (in the morning 5:05 and 6:40). The bus comes to Chrudim as 700 (12:57) and leaves again as 700 at 15:05.",
+   "sim": [
+    {
+     "name": "716",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chrudim, autobusová stanice",
+       "to": "Rybitví, Uma",
+       "at": [
+        "13:05"
+       ]
+      },
+      {
+       "fr": "Rybitví, Uma",
+       "to": "Chrudim, autobusová stanice",
+       "at": [
+        "14:16"
+       ]
+      }
+     ],
+     "why": "Chrudim – Pardubice – Semtín – Rybitví, Uma, the real 13:05 and 14:16, 35 and 39 minutes."
+    }
+   ]
+  },
+  "200": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Holice, autobusové nádraží",
+    "Borohrádek, autobusová stanice",
+    "Rychnov nad Kněžnou, nemocnice"
+   ],
+   "note": "Every two hours Pardubice – Holice – Borohrádek – Kostelec nad Orlicí – Rychnov nad Kněžnou, run in turn by CAR - TOUR (650200) and Transdev (661200): Pardubice 12:05, 14:07, 16:10, 18:07; Rychnov 12:02, 14:02, 16:02, 18:09. The trips take 107 to 118 minutes. The 17:02 from Rychnov goes only to Borohrádek; the 14:07 skips Borohrádek, železniční stanice and the 18:07 ends at Rychnov, střed.",
+   "sim": [
+    {
+     "name": "200",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Rychnov nad Kněžnou, nemocnice",
+       "at": [
+        10
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Na Drážce",
+        "Pardubice, Dubina, centrum",
+        "Sezemice, zámostí",
+        "Sezemice, Havlíčkova",
+        "Časy",
+        "Choteč, škola",
+        "Dolní Ředice, odbočka Drahoš",
+        "Dolní Ředice, samoobsluha",
+        "Dolní Ředice, Holická",
+        "Horní Ředice, kostel",
+        "Horní Ředice, obecní úřad",
+        "Horní Ředice, Kladno",
+        "Holice, Podhráz",
+        "Holice, autobusové nádraží",
+        "Holice, Na Trandě",
+        "Holice, Staroholická",
+        "Holice, Staré Holice, hostinec",
+        "Holice, Staré Holice, MŠ",
+        "Holice, Staré Holice, K Zastávce",
+        "Veliny, horní zastávka",
+        "Veliny, obecní úřad",
+        "Veliny, dolní zastávka",
+        "Borohrádek, autobusová stanice",
+        "Borohrádek, železniční stanice",
+        "Borohrádek, Šachov",
+        "Zdelov, obecní úřad",
+        "Kostelec nad Orlicí, Na Skále škola",
+        "Kostelec nad Orlicí, železniční zastávka",
+        "Kostelec nad Orlicí, náměstí",
+        "Kostelec nad Orlicí, Povidlov",
+        "Doudleby nad Orlicí, u hřbitova",
+        "Doudleby nad Orlicí, u váhy",
+        "Vamberk, náměstí",
+        "Vamberk, most",
+        "Lupenice, horní",
+        "Rychnov nad Kněžnou, Pod Budínem",
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, nemocnice"
+       ],
+       "rt": 107
+      },
+      {
+       "fr": "Rychnov nad Kněžnou, nemocnice",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        2
+       ],
+       "stops": [
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, Pod Budínem",
+        "Lupenice, horní",
+        "Vamberk, most",
+        "Vamberk, náměstí",
+        "Doudleby nad Orlicí, u váhy",
+        "Doudleby nad Orlicí, u hřbitova",
+        "Kostelec nad Orlicí, Povidlov",
+        "Kostelec nad Orlicí, náměstí",
+        "Kostelec nad Orlicí, železniční zastávka",
+        "Kostelec nad Orlicí, Na Skále škola",
+        "Zdelov, obecní úřad",
+        "Borohrádek, Šachov",
+        "Borohrádek, železniční stanice",
+        "Borohrádek, autobusová stanice",
+        "Veliny, dolní zastávka",
+        "Veliny, obecní úřad",
+        "Veliny, horní zastávka",
+        "Holice, Staré Holice, K Zastávce",
+        "Holice, Staré Holice, MŠ",
+        "Holice, Staré Holice, hostinec",
+        "Holice, Staroholická",
+        "Holice, Na Trandě",
+        "Holice, autobusové nádraží",
+        "Holice, Podhráz",
+        "Horní Ředice, Kladno",
+        "Horní Ředice, obecní úřad",
+        "Horní Ředice, kostel",
+        "Dolní Ředice, Holická",
+        "Dolní Ředice, samoobsluha",
+        "Dolní Ředice, odbočka Drahoš",
+        "Choteč, škola",
+        "Časy",
+        "Sezemice, Havlíčkova",
+        "Sezemice, zámostí",
+        "Pardubice, Dubina, centrum",
+        "Pardubice, Na Drážce",
+        "Pardubice, k nemocnici",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 113
+      }
+     ],
+     "why": "Pardubice :10 as the 16:10 (107 minutes), Rychnov nad Kněžnou, nemocnice :02 as the 16:02 (113 minutes), through Sezemice, Holice, Borohrádek, Kostelec and Vamberk. Two buses, one of each operator in real life."
+    }
+   ]
+  },
+  "603": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Sezemice, zámostí",
+    "Sezemice, pošta",
+    "Býšť, škola",
+    "Býšť, Bělečko",
+    "Vysoké Chvojno, Soběslavova"
+   ],
+   "note": "The same buses run 603 and the Sezemice loop 680. A bus goes out of Pardubice to Býšť and its villages, comes back as far as Sezemice, runs the 680 loop through Koloděje, Veská and Počaply (the short loop goes out to Počaply, Chalupy and back to Sezemice, zámostí) and then goes back to Pardubice. Each 680 trip starts within a few minutes of a 603 arrival at Sezemice (13:39 / 13:40, 14:36 / 14:40, 15:29 / 15:35, 17:30 / 17:42) and is followed by a 603 departure (13:08 / 13:10, 14:06 / 14:10, 14:59 / 15:07, 15:58 / 16:03, 17:59 / 18:05). Three buses do this in the afternoon, each its own sequence of trips; each is a Simutrans line that repeats every eight hours.",
+   "sim": [
+    {
+     "name": "603 + 680",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Vysoké Chvojno, Soběslavova",
+       "at": [
+        "13:47"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Na Drážce",
+        "Pardubice, Dubina, centrum",
+        "Sezemice, zámostí",
+        "Sezemice, pošta",
+        "Sezemice, Severní",
+        "Choteč, odbočka",
+        "Rokytno, Bohumileč, kanál",
+        "Rokytno, střed",
+        "Rokytno, Bohumileč, hřiště",
+        "Rokytno, Bohumileč",
+        "Újezd u Sezemic",
+        "Borek",
+        "Býšť, Hrachoviště",
+        "Býšť, Svoboda",
+        "Býšť, střed",
+        "Býšť, hostinec",
+        "Býšť, škola",
+        "Chvojenec, Střídeň",
+        "Chvojenec, obecní úřad",
+        "Chvojenec, rybníček",
+        "Vysoké Chvojno, Soběslavova"
+       ],
+       "rt": 57
+      },
+      {
+       "fr": "Vysoké Chvojno, Soběslavova",
+       "to": "Sezemice, pošta",
+       "at": [
+        "14:55"
+       ],
+       "stops": [
+        "Vysoké Chvojno, Soběslavova",
+        "Chvojenec, rybníček",
+        "Chvojenec, obecní úřad",
+        "Chvojenec, Střídeň",
+        "Býšť, škola",
+        "Býšť, hostinec",
+        "Býšť, střed",
+        "Býšť, Svoboda",
+        "Býšť, Hrachoviště",
+        "Borek",
+        "Újezd u Sezemic",
+        "Rokytno, Bohumileč",
+        "Rokytno, Bohumileč, hřiště",
+        "Rokytno, Bohumileč, odbočka Dražkov",
+        "Sezemice, Dražkov",
+        "Sezemice, Lukovna",
+        "Sezemice, pošta"
+       ],
+       "rt": 32
+      },
+      {
+       "fr": "Sezemice, pošta",
+       "to": "Sezemice, pošta",
+       "at": [
+        "15:35"
+       ],
+       "lines": [
+        "680"
+       ],
+       "stops": [
+        "Sezemice, pošta",
+        "Sezemice, Havlíčkova",
+        "Sezemice, Kladina",
+        "Sezemice, Velké Koloděje",
+        "Sezemice, Malé Koloděje",
+        "Sezemice, Veská, Dětské centrum",
+        "Sezemice, Veská, most",
+        "Sezemice, zámostí",
+        "Sezemice, Počaply, Chalupy",
+        "Sezemice, zámostí",
+        "Sezemice, Počaply, točna",
+        "Sezemice, Počaply, rozcestí",
+        "Sezemice, Havlíčkova",
+        "Sezemice, pošta"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Sezemice, pošta",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "16:03"
+       ],
+       "stops": [
+        "Sezemice, pošta",
+        "Pardubice, k nemocnici",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Býšť, Bělečko",
+       "at": [
+        "16:18"
+       ],
+       "lay": 0,
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Na Drážce",
+        "Pardubice, Dubina, centrum",
+        "Sezemice, zámostí",
+        "Sezemice, pošta",
+        "Sezemice, Severní",
+        "Choteč, odbočka",
+        "Rokytno, Bohumileč, kanál",
+        "Rokytno, střed",
+        "Rokytno, les",
+        "Chvojenec, odbočka Svoboda",
+        "Býšť, Svoboda",
+        "Býšť, střed",
+        "Býšť, hostinec",
+        "Býšť, Koliba, vysílač",
+        "Býšť, Hoděšovice",
+        "Býšť, Hoděšovice, hájovna",
+        "Býšť, Bělečko"
+       ],
+       "rt": 50
+      },
+      {
+       "fr": "Býšť, Bělečko",
+       "to": "Sezemice, pošta",
+       "at": [
+        "17:08"
+       ],
+       "lay": 0,
+       "stops": [
+        "Býšť, Bělečko",
+        "Býšť, škola",
+        "Býšť, hostinec",
+        "Býšť, střed",
+        "Býšť, Svoboda",
+        "Chvojenec, odbočka Svoboda",
+        "Rokytno, les",
+        "Rokytno, střed",
+        "Rokytno, Bohumileč, kanál",
+        "Choteč, odbočka",
+        "Sezemice, Severní",
+        "Sezemice, pošta"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Sezemice, pošta",
+       "to": "Sezemice, zámostí",
+       "at": [
+        "17:42"
+       ],
+       "lines": [
+        "680"
+       ],
+       "stops": [
+        "Sezemice, pošta",
+        "Sezemice, Havlíčkova",
+        "Sezemice, Kladina",
+        "Sezemice, Velké Koloděje",
+        "Sezemice, Malé Koloděje",
+        "Sezemice, Veská, Dětské centrum",
+        "Sezemice, Veská, most",
+        "Sezemice, zámostí",
+        "Sezemice, Počaply, Chalupy",
+        "Sezemice, zámostí"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Sezemice, zámostí",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "18:05"
+       ],
+       "stops": [
+        "Sezemice, zámostí",
+        "Pardubice, Dubina, centrum",
+        "Pardubice, Na Drážce",
+        "Pardubice, k nemocnici",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Býšť, hostinec",
+       "at": [
+        "18:22"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Na Drážce",
+        "Pardubice, Dubina, centrum",
+        "Sezemice, zámostí",
+        "Sezemice, pošta",
+        "Sezemice, Severní",
+        "Choteč, odbočka",
+        "Rokytno, Bohumileč, kanál",
+        "Rokytno, střed",
+        "Rokytno, les",
+        "Chvojenec, odbočka Svoboda",
+        "Býšť, Svoboda",
+        "Býšť, střed",
+        "Býšť, hostinec"
+       ],
+       "rt": 31
+      },
+      {
+       "fr": "Býšť, hostinec",
+       "to": "Sezemice, pošta",
+       "at": [
+        "18:55"
+       ],
+       "stops": [
+        "Býšť, hostinec",
+        "Býšť, střed",
+        "Býšť, Svoboda",
+        "Rokytno, střed",
+        "Choteč, odbočka",
+        "Sezemice, Severní",
+        "Sezemice, pošta"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Sezemice, pošta",
+       "to": "Pardubice, Hlavní nádraží",
+       "untimed": true,
+       "stops": [
+        "Sezemice, pošta",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 18,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "Pardubice 13:47 to Vysoké Chvojno, back at 14:55 to Sezemice, the long 680 loop at 15:35, Sezemice 16:03 to Pardubice; Pardubice 16:18 to Bělečko, back at 17:08 to Sezemice, the short 680 loop at 17:42, Sezemice, zámostí 18:05 to Pardubice; Pardubice 18:22 to Býšť, hostinec, back at 18:55 to Sezemice, then empty to Pardubice. All real minutes. One bus.",
+     "window": [
+      "13:40",
+      "19:10"
+     ]
+    },
+    {
+     "name": "603 + 680 Bukovina",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Sezemice, pošta",
+       "to": "Sezemice, zámostí",
+       "at": [
+        "12:50"
+       ],
+       "lines": [
+        "680"
+       ],
+       "stops": [
+        "Sezemice, pošta",
+        "Sezemice, Havlíčkova",
+        "Sezemice, škola",
+        "Sezemice, Kladina",
+        "Sezemice, Velké Koloděje",
+        "Sezemice, Malé Koloděje",
+        "Sezemice, Veská, Dětské centrum",
+        "Sezemice, Veská, most",
+        "Sezemice, zámostí",
+        "Sezemice, Počaply, Chalupy",
+        "Sezemice, zámostí"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Sezemice, zámostí",
+       "to": "Bukovina nad Labem",
+       "at": [
+        "13:10"
+       ],
+       "stops": [
+        "Sezemice, zámostí",
+        "Sezemice, Havlíčkova",
+        "Sezemice, škola",
+        "Sezemice, Lukovna",
+        "Sezemice, Dražkov",
+        "Dříteč",
+        "Bukovina nad Labem"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Bukovina nad Labem",
+       "to": "Sezemice, pošta",
+       "at": [
+        "13:27"
+       ],
+       "stops": [
+        "Bukovina nad Labem",
+        "Dříteč",
+        "Sezemice, Dražkov",
+        "Sezemice, Lukovna",
+        "Sezemice, pošta"
+       ],
+       "rt": 12
+      },
+      {
+       "fr": "Sezemice, pošta",
+       "to": "Sezemice, pošta",
+       "at": [
+        "13:40"
+       ],
+       "lines": [
+        "680"
+       ],
+       "stops": [
+        "Sezemice, pošta",
+        "Sezemice, škola",
+        "Sezemice, Kladina",
+        "Sezemice, Velké Koloděje",
+        "Sezemice, Malé Koloděje",
+        "Sezemice, Veská, Dětské centrum",
+        "Sezemice, Veská, most",
+        "Sezemice, zámostí",
+        "Sezemice, Počaply, Chalupy",
+        "Sezemice, zámostí",
+        "Sezemice, Počaply, točna",
+        "Sezemice, Počaply, rozcestí",
+        "Sezemice, pošta"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Sezemice, pošta",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "14:10"
+       ],
+       "stops": [
+        "Sezemice, pošta",
+        "Sezemice, zámostí",
+        "Pardubice, Dubina, centrum",
+        "Pardubice, Na Drážce",
+        "Pardubice, k nemocnici",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Býšť, Bělečko",
+       "at": [
+        "14:50"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Na Drážce",
+        "Pardubice, Dubina, centrum",
+        "Sezemice, zámostí",
+        "Sezemice, Havlíčkova",
+        "Sezemice, Severní",
+        "Choteč, odbočka",
+        "Rokytno, Bohumileč, kanál",
+        "Rokytno, střed",
+        "Rokytno, les",
+        "Chvojenec, odbočka Svoboda",
+        "Býšť, Svoboda",
+        "Býšť, střed",
+        "Býšť, hostinec",
+        "Býšť, Koliba, vysílač",
+        "Býšť, Hoděšovice",
+        "Býšť, Hoděšovice, hájovna",
+        "Býšť, Bělečko"
+       ],
+       "rt": 47
+      },
+      {
+       "fr": "Býšť, Bělečko",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "15:48"
+       ],
+       "stops": [
+        "Býšť, Bělečko",
+        "Býšť, Hoděšovice, hájovna",
+        "Býšť, škola",
+        "Býšť, hostinec",
+        "Býšť, střed",
+        "Býšť, Svoboda",
+        "Býšť, Hrachoviště",
+        "Borek",
+        "Újezd u Sezemic",
+        "Rokytno, Bohumileč",
+        "Rokytno, Bohumileč, hřiště",
+        "Rokytno, střed",
+        "Rokytno, Bohumileč, kanál",
+        "Choteč, odbočka",
+        "Sezemice, Severní",
+        "Sezemice, pošta",
+        "Sezemice, zámostí",
+        "Pardubice, Dubina, centrum",
+        "Pardubice, Na Drážce",
+        "Pardubice, k nemocnici",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 53
+      },
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "17:22"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Na Drážce",
+        "Pardubice, Dubina, centrum",
+        "Sezemice, zámostí",
+        "Sezemice, pošta",
+        "Sezemice, Lukovna",
+        "Sezemice, Dražkov",
+        "Rokytno, Bohumileč, odbočka Dražkov",
+        "Rokytno, Bohumileč, kanál",
+        "Rokytno, střed",
+        "Rokytno, les",
+        "Chvojenec, odbočka Drahoš",
+        "Chvojenec, hřiště",
+        "Chvojenec, obecní úřad",
+        "Chvojenec, rybníček",
+        "Vysoké Chvojno, Soběslavova",
+        "Holice, autobusové nádraží"
+       ],
+       "rt": 43
+      },
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Sezemice, pošta",
+       "untimed": true,
+       "stops": [
+        "Holice, autobusové nádraží",
+        "Sezemice, pošta"
+       ],
+       "rt": 25,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "The 680 loop at 12:50 to Sezemice, zámostí, 13:10 to Bukovina, back at 13:27, the long 680 loop at 13:40, Sezemice 14:10 to Pardubice; Pardubice 14:50 to Bělečko, back at 15:48 to Pardubice; Pardubice 17:22 through Vysoké Chvojno to Holice, then empty to Sezemice. All real minutes. One bus.",
+     "window": [
+      "12:45",
+      "18:05"
+     ]
+    },
+    {
+     "name": "603 + 680 Býšť",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Býšť, škola",
+       "at": [
+        "12:22"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Na Drážce",
+        "Pardubice, Dubina, centrum",
+        "Sezemice, zámostí",
+        "Sezemice, Havlíčkova",
+        "Sezemice, škola",
+        "Sezemice, Lukovna",
+        "Sezemice, Dražkov",
+        "Rokytno, Bohumileč, odbočka Dražkov",
+        "Rokytno, Bohumileč, kanál",
+        "Rokytno, střed",
+        "Rokytno, les",
+        "Chvojenec, odbočka Svoboda",
+        "Býšť, Svoboda",
+        "Býšť, střed",
+        "Býšť, hostinec",
+        "Býšť, škola"
+       ],
+       "rt": 36
+      },
+      {
+       "fr": "Býšť, škola",
+       "to": "Sezemice, pošta",
+       "at": [
+        "13:12"
+       ],
+       "stops": [
+        "Býšť, škola",
+        "Býšť, hostinec",
+        "Býšť, střed",
+        "Býšť, Svoboda",
+        "Býšť, Hrachoviště",
+        "Borek",
+        "Újezd u Sezemic",
+        "Rokytno, Bohumileč",
+        "Rokytno, Bohumileč, hřiště",
+        "Choteč, odbočka",
+        "Sezemice, Severní",
+        "Sezemice, pošta"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Sezemice, Havlíčkova",
+       "to": "Býšť, škola",
+       "at": [
+        "13:40"
+       ],
+       "stops": [
+        "Sezemice, Havlíčkova",
+        "Sezemice, škola",
+        "Sezemice, Lukovna",
+        "Sezemice, Dražkov",
+        "Dříteč",
+        "Bukovina nad Labem",
+        "Borek",
+        "Býšť, Hrachoviště",
+        "Býšť, Svoboda",
+        "Býšť, střed",
+        "Býšť, hostinec",
+        "Býšť, škola"
+       ],
+       "rt": 28
+      },
+      {
+       "fr": "Býšť, škola",
+       "to": "Sezemice, Havlíčkova",
+       "at": [
+        "14:11"
+       ],
+       "stops": [
+        "Býšť, škola",
+        "Býšť, hostinec",
+        "Býšť, střed",
+        "Býšť, Svoboda",
+        "Býšť, Hrachoviště",
+        "Borek",
+        "Újezd u Sezemic",
+        "Rokytno, Bohumileč",
+        "Rokytno, Bohumileč, hřiště",
+        "Rokytno, Bohumileč, odbočka Dražkov",
+        "Sezemice, Dražkov",
+        "Sezemice, Lukovna",
+        "Sezemice, pošta",
+        "Sezemice, Havlíčkova"
+       ],
+       "rt": 25
+      },
+      {
+       "fr": "Sezemice, Havlíčkova",
+       "to": "Sezemice, zámostí",
+       "at": [
+        "14:40"
+       ],
+       "lines": [
+        "680"
+       ],
+       "stops": [
+        "Sezemice, Havlíčkova",
+        "Sezemice, škola",
+        "Sezemice, Kladina",
+        "Sezemice, Velké Koloděje",
+        "Sezemice, Malé Koloděje",
+        "Sezemice, Veská, Dětské centrum",
+        "Sezemice, Veská, most",
+        "Sezemice, zámostí",
+        "Sezemice, Počaply, Chalupy",
+        "Sezemice, zámostí"
+       ],
+       "rt": 19
+      },
+      {
+       "fr": "Sezemice, zámostí",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "15:07"
+       ],
+       "stops": [
+        "Sezemice, zámostí",
+        "Pardubice, Dubina, centrum",
+        "Pardubice, Na Drážce",
+        "Pardubice, k nemocnici",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 12
+      },
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "15:20"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Na Drážce",
+        "Pardubice, Dubina, centrum",
+        "Sezemice, zámostí",
+        "Sezemice, pošta",
+        "Sezemice, Lukovna",
+        "Sezemice, Dražkov",
+        "Rokytno, Bohumileč, odbočka Dražkov",
+        "Rokytno, Bohumileč, hřiště",
+        "Rokytno, Bohumileč",
+        "Újezd u Sezemic",
+        "Borek",
+        "Býšť, Hrachoviště",
+        "Býšť, Svoboda",
+        "Býšť, střed",
+        "Býšť, hostinec",
+        "Býšť, škola",
+        "Chvojenec, Střídeň",
+        "Chvojenec, obecní úřad",
+        "Holice, autobusové nádraží"
+       ],
+       "rt": 53
+      },
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Pardubice, Hlavní nádraží",
+       "untimed": true,
+       "stops": [
+        "Holice, autobusové nádraží",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 35,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "Pardubice 12:22 to Býšť, škola; the school trips Býšť 13:12 to Sezemice, pošta, Sezemice, Havlíčkova 13:40 back to Býšť and 14:11 to Havlíčkova; the 680 loop at 14:40 to Sezemice, zámostí, 15:07 to Pardubice; Pardubice 15:20 to Holice, then empty to Pardubice. All real minutes. One bus. Between the 13:35 arrival at Sezemice, pošta and the 13:40 from Havlíčkova the bus moves one stop.",
+     "window": [
+      "12:20",
+      "16:15"
+     ]
+    }
+   ]
+  },
+  "680": {
+   "core": [
+    "Sezemice, pošta",
+    "Sezemice, zámostí"
+   ],
+   "note": "On the card of 603: the same buses run both.",
+   "sim": []
+  },
+  "608": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Hrochův Týnec, Stíčany, hostinec",
+    "Chrast, náměstí"
+   ],
+   "note": "Hourly Pardubice – Úhřetická Lhota – Hrochův Týnec – Rosice – Chrast in the early afternoon: Pardubice :10 (13:10 to 16:10, then 18:10), Chrast :50 (12:50, 13:50, 14:50, then 16:52). Every trip takes in a different set of villages between Dvakačovice and Chrast (the 16:10 also through Rosice, škola and pošta). The buses of the odd hours go on at Chrast as 782 (CAR - TOUR, Chrudimsko) to Uhersko and back: 14:05 / 14:08 and 16:11 / 16:15, back at Chrast 15:46 and 17:41; the 18:10 goes on at 19:02 as 782 to Chroustovice, and the 782 from Chroustovice (13:43) goes back at 13:50 as 608.",
+   "sim": [
+    {
+     "name": "608",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Chrast, náměstí",
+       "at": [
+        "14:10"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Karla IV.",
+        "Pardubice, Štrossova",
+        "Pardubice, nemocnice",
+        "Pardubice, Zámeček",
+        "Pardubice, Černá za Bory, silo",
+        "Pardubice, Černá za Bory, STK",
+        "Pardubice, Černá za Bory",
+        "Pardubice, Žižín",
+        "Pardubice, Hostovice",
+        "Úhřetická Lhota",
+        "Dvakačovice",
+        "Úhřetice",
+        "Vejvanovice",
+        "Hrochův Týnec, Stíčany, hostinec",
+        "Hrochův Týnec, Stíčany, odbočka železniční stanice",
+        "Hrochův Týnec, městský úřad",
+        "Trojovice, obecní úřad",
+        "Trojovice, most",
+        "Přestavlky, kaple",
+        "Zájezdec",
+        "Řestoky",
+        "Rosice, cihelna",
+        "Chrast, obecní domy",
+        "Chrast, náměstí"
+       ],
+       "rt": 57
+      },
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "12:50"
+       ],
+       "stops": [
+        "Chrast, náměstí",
+        "Chrast, obecní domy",
+        "Rosice, škola",
+        "Rosice, pošta",
+        "Rosice, Plynostav",
+        "Rosice, hlavní silnice",
+        "Rosice, cihelna",
+        "Řestoky",
+        "Zájezdec",
+        "Přestavlky, zámek",
+        "Hrochův Týnec, náměstí",
+        "Hrochův Týnec, Stíčany, odbočka železniční stanice",
+        "Hrochův Týnec, Stíčany, hostinec",
+        "Vejvanovice",
+        "Dvakačovice",
+        "Úhřetická Lhota",
+        "Pardubice, Hostovice",
+        "Pardubice, Žižín",
+        "Pardubice, Černá za Bory",
+        "Pardubice, Černá za Bory, STK",
+        "Pardubice, Černá za Bory, silo",
+        "Pardubice, Zámeček",
+        "Pardubice, nemocnice",
+        "Pardubice, Štrossova",
+        "Pardubice, Karla IV.",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 58
+      }
+     ],
+     "why": "Pardubice in even hours through Úhřetice, Vejvanovice, Stíčany, Trojovice, Přestavlky, kaple, Zájezdec and Řestoky as the 14:10 (57 minutes); Chrast in even hours through Rosice, škola, Řestoky, Zájezdec, Přestavlky, zámek, Hrochův Týnec and Stíčany as the 12:50 (58 minutes). Two buses."
+    },
+    {
+     "name": "608 + 782",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Chrast, náměstí",
+       "at": [
+        "13:10",
+        "15:10"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Karla IV.",
+        "Pardubice, Štrossova",
+        "Pardubice, nemocnice",
+        "Pardubice, Zámeček",
+        "Pardubice, Černá za Bory, silo",
+        "Pardubice, Černá za Bory, STK",
+        "Pardubice, Černá za Bory",
+        "Pardubice, Žižín",
+        "Pardubice, Hostovice",
+        "Úhřetická Lhota",
+        "Dvakačovice",
+        "Vejvanovice, prodejna",
+        "Dolní Bezděkov, kaple",
+        "Dolní Bezděkov",
+        "Hrochův Týnec, náměstí",
+        "Trojovice, obecní úřad",
+        "Trojovice, hřiště",
+        "Řestoky",
+        "Rosice, cihelna",
+        "Chrast, obecní domy",
+        "Chrast, náměstí"
+       ],
+       "rt": 55
+      },
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Uhersko, železniční stanice",
+       "at": [
+        "14:08",
+        "16:15"
+       ],
+       "lines": [
+        "782"
+       ],
+       "stops": [
+        "Chrast, náměstí",
+        "Chrast, obecní domy",
+        "Rosice, hlavní silnice",
+        "Rosice, Plynostav",
+        "Rosice, pošta",
+        "Rosice, Synčany",
+        "Rosice, Brčekoly",
+        "Rosice, Bor u Chroustovic",
+        "Chroustovice, Lhota u Chr.",
+        "Chroustovice, Poděčely, odbočka",
+        "Chroustovice, zámek",
+        "Chroustovice, náměstí",
+        "Chroustovice, zámek",
+        "Chroustovice, Městec",
+        "Uhersko, železniční stanice"
+       ],
+       "rt": 33
+      },
+      {
+       "fr": "Uhersko, železniční stanice",
+       "to": "Chrast, náměstí",
+       "at": [
+        "15:15",
+        "17:13"
+       ],
+       "lines": [
+        "782"
+       ],
+       "stops": [
+        "Uhersko, železniční stanice",
+        "Chroustovice, Městec",
+        "Chroustovice, zámek",
+        "Chroustovice, náměstí",
+        "Chroustovice, zámek",
+        "Chroustovice, Poděčely, odbočka",
+        "Chroustovice, Lhota u Chr.",
+        "Rosice, Bor u Chroustovic",
+        "Rosice, Synčany",
+        "Rosice, pošta",
+        "Rosice, Plynostav",
+        "Rosice, hlavní silnice",
+        "Chrast, obecní domy",
+        "Chrast, náměstí"
+       ],
+       "rt": 28
+      },
+      {
+       "fr": "Chrast, náměstí",
+       "to": "Pardubice, Hlavní nádraží",
+       "untimed": true,
+       "stops": [
+        "Chrast, náměstí",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 45,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "Pardubice 13:10 and 15:10 as 608 through Dolní Bezděkov, Hrochův Týnec, náměstí, Trojovice, hřiště and Řestoky (55 to 61 minutes); on at Chrast at 14:08 and 16:15 as 782 through Rosice, Bor u Chroustovic and Chroustovice to Uhersko (33 to 34 minutes), back at 15:15 and 17:13 (28 to 31 minutes); then empty from Chrast to Pardubice. All real minutes. Two buses.",
+     "window": [
+      "13:00",
+      "17:50"
+     ]
+    }
+   ]
+  },
+  "782": {
+   "core": [
+    "Chrast, náměstí",
+    "Uhersko, železniční stanice"
+   ],
+   "note": "On the card of 608: the 608 buses run its Uhersko trips; its other trips are on the Chrudimsko sheet.",
+   "sim": []
+  },
+  "609": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Dašice, náměstí",
+    "Ostřetín, Vysoká u Holic, motorest",
+    "Horní Jelení, náměstí"
+   ],
+   "note": "Pardubice – Dašice – Dolní Roveň – Ostřetín – Jaroslav – Horní Jelení. Out of Pardubice hourly at :35: in even hours to Horní Jelení (14:40, 16:35) or only to Jaroslav (12:35, 18:37), in odd hours to Jaroslav or Ostřetín (13:35, 15:35). Back from Horní Jelení every two hours (12:40, 14:38, 16:32, 18:32). The buses of the odd hours do not come back: the 13:35 ends at Jaroslav at 14:27 and goes on at 14:29 as 611 to Holice, the 15:35 ends at Ostřetín at 16:24 and goes on at 16:25 as 611 to Holice. In the morning two buses come from Holice as 611 and go on as 609 (Ostřetín 5:08 / 5:09, Jaroslav 5:34 / 5:35). Short trips: Dašice 13:40 and 16:27 to Pardubice. The 14:40 goes through Dašice, Mrazírny instead of Lány u Dašic.",
+   "sim": [
+    {
+     "name": "609",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Horní Jelení, náměstí",
+       "at": [
+        "16:35"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Slovany, Spojilská",
+        "Pardubice, Černá za Bory, odbočka železniční zastávka",
+        "Dašice, Pod Dubem",
+        "Dašice, Zminný",
+        "Dašice, Malolánské",
+        "Lány u Dašic",
+        "Dašice, Velkolánské",
+        "Dašice, náměstí",
+        "Dašice, odbočka Prachovice",
+        "Dolní Roveň, Komárov",
+        "Dolní Roveň, u Novákových",
+        "Dolní Roveň, železniční zastávka",
+        "Dolní Roveň, škola",
+        "Dolní Roveň, Horní Roveň, hasičská zbrojnice",
+        "Dolní Roveň, Horní Roveň, u Čihákových",
+        "Dolní Roveň, Litětiny",
+        "Ostřetín, Vysoká u Holic, motorest",
+        "Jaroslav, náves",
+        "Jaroslav, nádrž",
+        "Horní Jelení, škola",
+        "Horní Jelení, náměstí"
+       ],
+       "rt": 58
+      },
+      {
+       "fr": "Horní Jelení, náměstí",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "16:32"
+       ]
+      }
+     ],
+     "why": "Pardubice – Dašice – Lány u Dašic – Dolní Roveň – Ostřetín – Jaroslav – Horní Jelení as the 16:35 (58 minutes), back as the 16:32 (53 minutes); Pardubice and Horní Jelení in even hours. The 12:35 and 18:37 at this minute end at Jaroslav; the 12:40 and 14:38 back are 8 and 6 minutes off. Two buses."
+    },
+    {
+     "name": "609 + 611",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Ostřetín, Vysoká u Holic, motorest",
+       "at": [
+        "15:35"
+       ],
+       "notvia": [
+        "Horní Jelení, náměstí"
+       ]
+      },
+      {
+       "fr": "Ostřetín, Vysoká u Holic, motorest",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "16:25"
+       ],
+       "lines": [
+        "611"
+       ]
+      },
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Pardubice, Hlavní nádraží",
+       "untimed": true,
+       "stops": [
+        "Holice, autobusové nádraží",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 35,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "Pardubice in odd hours to Ostřetín, Vysoká u Holic, motorest (49 minutes), on as 611 to Holice (9 minutes), then empty back to Pardubice. One bus. Jaroslav, where the 13:35 really ends, is on the line above."
+    }
+   ]
+  },
+  "610": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Sezemice, pošta",
+    "Holice, autobusové nádraží",
+    "Horní Jelení, náměstí"
+   ],
+   "note": "Pardubice – Sezemice – Holice, some trips on to Horní Jelení. From Pardubice to Holice 12:32, 13:32, 14:32, 17:07, to Horní Jelení 13:02, 15:02, 15:32, 16:32, 17:37, 18:37; from Holice 13:47, 14:17, 15:49, 16:20, 16:50, from Horní Jelení 12:30, 14:30, 18:04. One bus runs Pardubice 12:32 to Holice, the town line 613 to Poběžovice and back (13:15, 13:30), Holice 13:47 to Pardubice, Pardubice 14:32 to Holice, 611 to Vysoké Mýto and back (15:16, 15:46) and Holice 16:20 to Pardubice. The Horní Jelení buses of 16:32 and 18:37 go on there as 615 to Holice (17:30 / 17:34, 19:30 / 19:35); the 15:32 goes on as 615 to Choceň (16:30 / 16:31), comes back at 17:30 and returns at 18:04 as 610. Five morning trips start at Horní Jelení. The Holice trips go through Sezemice, Havlíčkova and Časy, the Horní Jelení trips through Sezemice, pošta and Choteč (the 15:32, 17:37 and 18:37 do not stop at Sezemice, pošta).",
+   "sim": [
+    {
+     "name": "610 + 613 + 611",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "12:32"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Na Drážce",
+        "Pardubice, Dubina, centrum",
+        "Sezemice, zámostí",
+        "Sezemice, Havlíčkova",
+        "Časy",
+        "Choteč, škola",
+        "Dolní Ředice, odbočka Drahoš",
+        "Dolní Ředice, samoobsluha",
+        "Dolní Ředice, Holická",
+        "Horní Ředice, kostel",
+        "Horní Ředice, obecní úřad",
+        "Horní Ředice, Kladno",
+        "Holice, Podhráz",
+        "Holice, autobusové nádraží"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Poběžovice u Holic, točna",
+       "at": [
+        "13:15"
+       ],
+       "lines": [
+        "613"
+       ],
+       "stops": [
+        "Holice, autobusové nádraží",
+        "Holice, kulturní dům",
+        "Holice, Husova",
+        "Holice, Pod Homolí",
+        "Holice, Podlesí",
+        "Holice, Kamenec",
+        "Poběžovice u Holic, závodiště",
+        "Poběžovice u Holic, točna"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Poběžovice u Holic, točna",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "13:30"
+       ],
+       "lines": [
+        "613"
+       ],
+       "stops": [
+        "Poběžovice u Holic, točna",
+        "Poběžovice u Holic, závodiště",
+        "Holice, Kamenec",
+        "Holice, Podlesí",
+        "Holice, Pod Homolí",
+        "Holice, Husova",
+        "Holice, autobusové nádraží"
+       ],
+       "rt": 9
+      },
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "13:47"
+       ],
+       "stops": [
+        "Holice, autobusové nádraží",
+        "Holice, Podhráz",
+        "Horní Ředice, Kladno",
+        "Horní Ředice, obecní úřad",
+        "Horní Ředice, kostel",
+        "Dolní Ředice, Holická",
+        "Dolní Ředice, samoobsluha",
+        "Dolní Ředice, odbočka Drahoš",
+        "Choteč, škola",
+        "Choteč",
+        "Choteč, odbočka",
+        "Sezemice, Severní",
+        "Sezemice, pošta",
+        "Sezemice, zámostí",
+        "Pardubice, Dubina, centrum",
+        "Pardubice, Na Drážce",
+        "Pardubice, k nemocnici",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 39
+      },
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "14:32"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Na Drážce",
+        "Pardubice, Dubina, centrum",
+        "Sezemice, zámostí",
+        "Sezemice, Havlíčkova",
+        "Časy",
+        "Choteč, škola",
+        "Dolní Ředice, odbočka Drahoš",
+        "Dolní Ředice, samoobsluha",
+        "Dolní Ředice, Holická",
+        "Horní Ředice, kostel",
+        "Horní Ředice, obecní úřad",
+        "Horní Ředice, Kladno",
+        "Holice, Podhráz",
+        "Holice, autobusové nádraží"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Vysoké Mýto, autobusové nádraží",
+       "at": [
+        "15:16"
+       ],
+       "lines": [
+        "611"
+       ]
+      },
+      {
+       "fr": "Vysoké Mýto, autobusové nádraží",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "15:46"
+       ],
+       "lines": [
+        "611"
+       ]
+      },
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "16:20"
+       ],
+       "stops": [
+        "Holice, autobusové nádraží",
+        "Holice, Podhráz",
+        "Horní Ředice, Kladno",
+        "Horní Ředice, obecní úřad",
+        "Horní Ředice, kostel",
+        "Dolní Ředice, Holická",
+        "Dolní Ředice, samoobsluha",
+        "Dolní Ředice, odbočka Drahoš",
+        "Choteč, škola",
+        "Časy",
+        "Sezemice, Havlíčkova",
+        "Sezemice, zámostí",
+        "Pardubice, Dubina, centrum",
+        "Pardubice, Na Drážce",
+        "Pardubice, k nemocnici",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 36
+      }
+     ],
+     "why": "The real sequence of one bus, 12:32 to 16:56: Pardubice 12:32 to Holice (41 minutes), 613 13:15 to Poběžovice and 13:30 back, Holice 13:47 to Pardubice (39 minutes), Pardubice 14:32 to Holice, 611 15:16 to Vysoké Mýto and 15:46 back, Holice 16:20 to Pardubice (36 minutes). One bus.",
+     "window": [
+      "12:30",
+      "17:00"
+     ]
+    },
+    {
+     "name": "610 Horní Jelení",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Horní Jelení, náměstí",
+       "at": [
+        "13:02",
+        "15:02"
+       ]
+      },
+      {
+       "fr": "Horní Jelení, náměstí",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "12:30",
+        "14:30"
+       ]
+      }
+     ],
+     "why": "Pardubice 13:02 and 15:02 to Horní Jelení (58 minutes), Horní Jelení 12:30 and 14:30 to Pardubice (56 minutes), the real trips. Two buses.",
+     "window": [
+      "12:30",
+      "15:30"
+     ]
+    },
+    {
+     "name": "610 + 615",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Horní Jelení, náměstí",
+       "at": [
+        "16:32",
+        "18:37"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Pardubice, Na Drážce",
+        "Pardubice, Dubina, centrum",
+        "Sezemice, zámostí",
+        "Sezemice, pošta",
+        "Sezemice, Severní",
+        "Choteč, odbočka",
+        "Choteč",
+        "Choteč, škola",
+        "Dolní Ředice, odbočka Drahoš",
+        "Dolní Ředice, samoobsluha",
+        "Dolní Ředice, Holická",
+        "Horní Ředice, kostel",
+        "Horní Ředice, obecní úřad",
+        "Horní Ředice, Kladno",
+        "Holice, Podhráz",
+        "Holice, autobusové nádraží",
+        "Ostřetín",
+        "Ostřetín, u Vosáhlů",
+        "Ostřetín, bytovky",
+        "Ostřetín, pomník",
+        "Ostřetín, u Vlachých",
+        "Ostřetín, u Hubáčků",
+        "Horní Jelení, Miroslavská",
+        "Horní Jelení, náměstí"
+       ],
+       "rt": 56
+      },
+      {
+       "fr": "Horní Jelení, náměstí",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "17:34",
+        "19:35"
+       ],
+       "lines": [
+        "615"
+       ],
+       "lay": 1,
+       "stops": [
+        "Horní Jelení, náměstí",
+        "Horní Jelení, Miroslavská",
+        "Ostřetín, u Hubáčků",
+        "Ostřetín, u Vlachých",
+        "Ostřetín, bytovky",
+        "Ostřetín, u Vosáhlů",
+        "Ostřetín",
+        "Holice, autobusové nádraží"
+       ],
+       "rt": 13
+      },
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Pardubice, Hlavní nádraží",
+       "untimed": true,
+       "stops": [
+        "Holice, autobusové nádraží",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 35,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "Pardubice 16:32 and 18:37 to Horní Jelení as 610 (58 and 53 minutes; typed as 56; the 18:37 goes through Sezemice, Havlíčkova and Časy), on as 615 at 17:34 and 19:35 to Holice (13 minutes), then empty to Pardubice. One bus.",
+     "window": [
+      "16:30",
+      "19:50"
+     ]
+    }
+   ]
+  },
+  "611": {
+   "core": [
+    "Holice, autobusové nádraží",
+    "Vysoké Mýto, autobusové nádraží"
+   ],
+   "note": "On the cards of 610 and 609: the Holice 15:16 to Vysoké Mýto and 15:46 back is run by a 610 bus (arrives at Holice 15:13), the Jaroslav 14:29 and Ostřetín 16:25 to Holice by 609 buses.",
+   "sim": []
+  },
+  "612": {
+   "core": [
+    "Holice, autobusové nádraží",
+    "Borohrádek, železniční stanice",
+    "Horní Jelení, náměstí"
+   ],
+   "note": "One afternoon bus: Holice 13:46 through Borohrádek, Zdelov and Čermná to Horní Jelení (14:55), back to Holice as 615 at 15:00, then Holice 15:46 to Borohrádek, železniční stanice and back at 16:22. The school trips to Holice, Koudelka run at midday.",
+   "sim": [
+    {
+     "name": "612 + 615",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Horní Jelení, náměstí",
+       "at": [
+        "13:46"
+       ]
+      },
+      {
+       "fr": "Horní Jelení, náměstí",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "15:00"
+       ],
+       "lines": [
+        "615"
+       ],
+       "notvia": [
+        "Choceň, železniční stanice"
+       ]
+      },
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Borohrádek, železniční stanice",
+       "at": [
+        "15:46"
+       ]
+      },
+      {
+       "fr": "Borohrádek, železniční stanice",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "16:22"
+       ]
+      }
+     ],
+     "why": "The real sequence of the bus: Holice 13:46 to Horní Jelení as 612 (69 minutes), back at 15:00 as 615 (15 minutes), Holice 15:46 to Borohrádek and back at 16:22. One bus."
+    }
+   ]
+  },
+  "613": {
+   "core": [
+    "Holice, autobusové nádraží",
+    "Poběžovice u Holic, točna"
+   ],
+   "note": "Hourly in the afternoon: Holice 13:15, 14:18, 15:22, 16:20, 17:18, Poběžovice 13:30, 14:35, 15:33, 16:35, 17:35. The 13:15 round is run by a 610 bus (on the card of 610). The 14:35, 16:35 and 17:35 from Poběžovice skip Podlesí and Pod Homolí.",
+   "sim": [
+    {
+     "name": "613",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Poběžovice u Holic, točna",
+       "at": [
+        "14:18",
+        "15:22",
+        "16:20",
+        "17:18"
+       ]
+      },
+      {
+       "fr": "Poběžovice u Holic, točna",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "14:35",
+        "15:33",
+        "16:35",
+        "17:35"
+       ],
+       "lay": 0,
+       "stops": [
+        "Poběžovice u Holic, točna",
+        "Poběžovice u Holic, závodiště",
+        "Holice, Kamenec",
+        "Holice, Husova",
+        "Holice, autobusové nádraží"
+       ],
+       "rt": 7
+      }
+     ],
+     "why": "Holice – Podlesí – Poběžovice u Holic, točna and back at the real 14:18 / 14:35, 15:22 / 15:33, 16:20 / 16:35 and 17:18 / 17:35, 7 to 11 minutes; at Poběžovice the 15:22 turns in the same minute. One bus.",
+     "window": [
+      "14:15",
+      "17:45"
+     ]
+    }
+   ]
+  },
+  "614": {
+   "core": [
+    "Horní Jelení, náměstí",
+    "Jaroslav, náves",
+    "Radhošť, Sedlíšťka"
+   ],
+   "note": "One afternoon bus from Horní Jelení: 14:02 through Jaroslav, Týnišťko and Radhošť to Sedlíšťka, back at 14:26 (11 minutes); 15:58 to Jaroslav, back at 16:06. The bus comes as 610 (Horní Jelení 14:00) and leaves at 14:38 as 609.",
+   "sim": [
+    {
+     "name": "614",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Horní Jelení, náměstí",
+       "to": "Radhošť, Sedlíšťka",
+       "at": [
+        "14:02"
+       ],
+       "stops": [
+        "Horní Jelení, náměstí",
+        "Horní Jelení, škola",
+        "Jaroslav, nádrž",
+        "Jaroslav, náves",
+        "Týnišťko, náves",
+        "Radhošť",
+        "Radhošť, Sedlíšťka"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Radhošť, Sedlíšťka",
+       "to": "Horní Jelení, náměstí",
+       "at": [
+        "14:26"
+       ],
+       "lay": 0,
+       "stops": [
+        "Radhošť, Sedlíšťka",
+        "Jaroslav, náves",
+        "Horní Jelení, náměstí"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Horní Jelení, náměstí",
+       "to": "Jaroslav, náves",
+       "at": [
+        "15:58"
+       ],
+       "stops": [
+        "Horní Jelení, náměstí",
+        "Horní Jelení, škola",
+        "Jaroslav, nádrž",
+        "Jaroslav, náves"
+       ],
+       "rt": 7
+      },
+      {
+       "fr": "Jaroslav, náves",
+       "to": "Horní Jelení, náměstí",
+       "at": [
+        "16:06"
+       ],
+       "stops": [
+        "Jaroslav, náves",
+        "Jaroslav, nádrž",
+        "Horní Jelení, škola",
+        "Horní Jelení, náměstí"
+       ],
+       "rt": 7
+      }
+     ],
+     "why": "Horní Jelení – Jaroslav – Týnišťko – Radhošť – Sedlíšťka (24 minutes) and back (11 minutes), then Horní Jelení – Jaroslav and back, the real 14:02, 14:26, 15:58 and 16:06. At Sedlíšťka the bus turns in the same minute, as in the timetable. One bus."
+    }
+   ]
+  },
+  "615": {
+   "core": [
+    "Holice, autobusové nádraží",
+    "Horní Jelení, náměstí",
+    "Choceň, železniční stanice"
+   ],
+   "note": "Holice – Ostřetín – Horní Jelení – Újezd u Chocně – Choceň about every two hours: Holice 12:50 and 14:45, Choceň 13:45, 15:35 and 17:30 (the 17:30 ends at Horní Jelení). Short trips Horní Jelení – Holice (15:00, 17:34, 19:35) and Horní Jelení – Choceň (16:31) are buses of 612 and 610 that change number at Horní Jelení: the 15:00 is on the card of 612, the 17:34 and 19:35 on the card of 610.",
+   "sim": [
+    {
+     "name": "615",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Choceň, železniční stanice",
+       "at": [
+        "14:45"
+       ]
+      },
+      {
+       "fr": "Choceň, železniční stanice",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "15:35"
+       ]
+      }
+     ],
+     "why": "Holice – Horní Jelení – Choceň, železniční stanice, 40 to 44 minutes, at the real 14:45 and 15:35. One bus.",
+     "window": [
+      "13:40",
+      "15:40"
+     ]
+    }
+   ]
+  },
+  "616": {
+   "core": [
+    "Holice, autobusové nádraží",
+    "Uhersko",
+    "Trusnov"
+   ],
+   "note": "Holice – Dolní Roveň – Uhersko – Trusnov: Holice 13:20 and 14:50, Trusnov 13:50 and 15:23. Other afternoon trips: Holice 12:20 to Moravany, Čeradice and back at 13:03; Uhersko, železniční stanice 13:18 to Holice; Holice 16:20 to Uhersko, on to Dašice at 16:41.",
+   "sim": [
+    {
+     "name": "616",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Trusnov",
+       "at": [
+        "14:50"
+       ],
+       "stops": [
+        "Holice, autobusové nádraží",
+        "Holice, Roveňsko, hřiště",
+        "Holice, Roveňsko, kaple",
+        "Dolní Roveň, obecní úřad",
+        "Dolní Roveň, škola",
+        "Dolní Roveň, Horní Roveň, škola",
+        "Dolní Roveň, Horní Roveň, hasičská zbrojnice",
+        "Dolní Roveň, Horní Roveň, u Čihákových",
+        "Dolní Roveň, Litětiny",
+        "Uhersko",
+        "Uhersko, železniční stanice-přejezd",
+        "Trusnov, Opočno, odbočka",
+        "Trusnov"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Trusnov",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "15:23"
+       ]
+      }
+     ],
+     "why": "Holice – Roveňsko – Dolní Roveň – Uhersko – Trusnov, out as the 14:50 (30 minutes), back without Roveňsko as the 15:23 (21 minutes). One bus."
+    },
+    {
+     "name": "616 Čeradice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Moravany, Čeradice",
+       "at": [
+        "12:20"
+       ],
+       "stops": [
+        "Holice, autobusové nádraží",
+        "Holice, Roveňsko, hřiště",
+        "Holice, Roveňsko, kaple",
+        "Dolní Roveň, obecní úřad",
+        "Dolní Roveň, škola",
+        "Dolní Roveň, Horní Roveň, škola",
+        "Dolní Roveň, Horní Roveň, hasičská zbrojnice",
+        "Dolní Roveň, Horní Roveň, u Čihákových",
+        "Dolní Roveň, Litětiny",
+        "Uhersko",
+        "Trusnov",
+        "Trusnov, Opočno, odbočka",
+        "Uhersko, železniční stanice-přejezd",
+        "Moravany, Čeradice"
+       ],
+       "rt": 40
+      },
+      {
+       "fr": "Moravany, Čeradice",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        "13:03"
+       ],
+       "stops": [
+        "Moravany, Čeradice",
+        "Uhersko, železniční stanice-přejezd",
+        "Uhersko",
+        "Dolní Roveň, Litětiny",
+        "Dolní Roveň, Horní Roveň, u Čihákových",
+        "Dolní Roveň, Horní Roveň, hasičská zbrojnice",
+        "Dolní Roveň, Horní Roveň, škola",
+        "Dolní Roveň, škola",
+        "Dolní Roveň, obecní úřad",
+        "Holice, autobusové nádraží"
+       ],
+       "rt": 26
+      }
+     ],
+     "why": "Holice – Uhersko – Moravany, Čeradice, the real 12:20 (40 minutes) and 13:03 (26 minutes). One bus."
+    }
+   ]
+  },
+  "650": {
+   "core": [
+    "Holice, autobusové nádraží",
+    "Býšť, hostinec",
+    "Hradec Králové, Terminál HD",
+    "Dašice, náměstí"
+   ],
+   "note": "Hourly Holice – Vysoké Chvojno – Býšť – Hradec Králové in the early afternoon: Holice 12:45, 14:45, 15:45 (the 13:45 only to Býšť, Koliba), Hradec Králové 14:25, 15:35, 16:25. The 12:45 and 13:45 also go round Bělečko and Hoděšovice (these stops are on 603). Hradec Králové 12:25 and 18:25 run on through Holice to Dašice; short trips Holice – Býšť (16:35, back 17:00) and Holice – Dašice (15:30). The 12:25 reaches Dašice at 13:35 and goes on as 609 at 13:40.",
+   "sim": [
+    {
+     "name": "650",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Holice, autobusové nádraží",
+       "to": "Hradec Králové, Terminál HD",
+       "at": [
+        45
+       ],
+       "stops": [
+        "Holice, autobusové nádraží",
+        "Holice, ZŠ",
+        "Holice, Muška",
+        "Vysoké Chvojno, V Chalupách",
+        "Vysoké Chvojno, Pod Kopcem",
+        "Vysoké Chvojno, Soběslavova",
+        "Chvojenec, rybníček",
+        "Chvojenec, obecní úřad",
+        "Chvojenec, hřiště",
+        "Chvojenec, odbočka Drahoš",
+        "Rokytno, les",
+        "Býšť, Svoboda",
+        "Býšť, střed",
+        "Býšť, hostinec",
+        "Býšť, Koliba, vysílač",
+        "Hradec Králové, Nový Hradec Králové",
+        "Hradec Králové, Na Brně",
+        "Hradec Králové, Hotel Garni",
+        "Hradec Králové, Zimní stadion",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Terminál HD"
+       ],
+       "rt": 53
+      },
+      {
+       "fr": "Hradec Králové, Terminál HD",
+       "to": "Holice, autobusové nádraží",
+       "at": [
+        25
+       ]
+      }
+     ],
+     "why": "Holice – ZŠ – Vysoké Chvojno – Chvojenec – Býšť – Koliba – Nový Hradec Králové – Hradec Králové as the 15:45 (53 minutes); back as the 16:25 (48 minutes). The 14:45 skips Nový Hradec Králové. Three buses."
+    }
+   ]
+  },
+  "602": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Staré Ždánice, střed",
+    "Dobřenice, bytovky",
+    "Syrovátka, železniční stanice Dobřenice"
+   ],
+   "note": "Pardubice – Stéblová – Staré Ždánice – Dobřenice. One bus runs the afternoon: Pardubice 11:45 and 13:40 to Dobřenice, back at 12:33 and 14:35; Pardubice 15:16 to Syrovátka, where it goes on at 15:57 as 635 to Rohovládova Bělá; back from there at 16:48 as 635 and on from Syrovátka at 17:00 as 602 to Pardubice. Every 602 trip to or from Syrovátka runs on as 635 (also 4:55 / 5:00 and 6:50 / 6:53 in the morning). The 17:10 from Pardubice also goes on at 18:00 as 635 to Rohovládova Bělá, where the bus ends its day. The 18:45 to Stéblová and back is off the pattern. Back at Pardubice at 19:23 the bus goes on as 650604 to Třemošnice.",
+   "sim": [
+    {
+     "name": "602 + 635",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Dobřenice, bytovky",
+       "at": [
+        "11:45"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Masarykovo náměstí",
+        "Pardubice, Terminál Univerzita",
+        "Staré Hradiště, hostinec",
+        "Staré Hradiště, Hradiště na Písku",
+        "Srch, točna",
+        "Srch, obecní úřad",
+        "Stéblová, odbočka",
+        "Stéblová, obecní úřad",
+        "Stéblová, železniční stanice",
+        "Čeperka, Malá Čeperka, Diton",
+        "Staré Ždánice, Lihovar",
+        "Staré Ždánice, křižovatka",
+        "Staré Ždánice, střed",
+        "Staré Ždánice, hřiště",
+        "Plch",
+        "Osice, kostel",
+        "Osičky, Agrodružstvo",
+        "Syrovátka, cukrovar",
+        "Syrovátka, železniční stanice Dobřenice",
+        "Dobřenice, škola",
+        "Dobřenice, bytovky"
+       ],
+       "rt": 46
+      },
+      {
+       "fr": "Dobřenice, bytovky",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "12:33"
+       ],
+       "stops": [
+        "Dobřenice, bytovky",
+        "Dobřenice, škola",
+        "Syrovátka, železniční stanice Dobřenice",
+        "Syrovátka, cukrovar",
+        "Osičky, Agrodružstvo",
+        "Osice, kostel",
+        "Plch",
+        "Staré Ždánice, hřiště",
+        "Staré Ždánice, střed",
+        "Staré Ždánice, křižovatka",
+        "Staré Ždánice, Lihovar",
+        "Čeperka, Malá Čeperka, Diton",
+        "Stéblová, železniční stanice",
+        "Stéblová, obecní úřad",
+        "Stéblová, odbočka",
+        "Srch, obecní úřad",
+        "Srch, točna",
+        "Staré Hradiště, Hradiště na Písku",
+        "Staré Hradiště, hostinec",
+        "Pardubice, Terminál Univerzita",
+        "Pardubice, Masarykovo náměstí",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 49
+      },
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Dobřenice, bytovky",
+       "at": [
+        "13:40"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Masarykovo náměstí",
+        "Pardubice, Terminál Univerzita",
+        "Pardubice, Poděbradská",
+        "Pardubice, Ohrazenice, škola",
+        "Staré Hradiště, Na Hledíku",
+        "Staré Hradiště, obecní úřad",
+        "Staré Hradiště, Hradiště na Písku",
+        "Srch, točna",
+        "Srch, obecní úřad",
+        "Stéblová, odbočka",
+        "Stéblová, obecní úřad",
+        "Stéblová, železniční stanice",
+        "Čeperka, Malá Čeperka, Diton",
+        "Staré Ždánice, Lihovar",
+        "Staré Ždánice, křižovatka",
+        "Staré Ždánice, střed",
+        "Staré Ždánice, hřiště",
+        "Plch",
+        "Osice, kostel",
+        "Osičky, Agrodružstvo",
+        "Syrovátka, cukrovar",
+        "Syrovátka, železniční stanice Dobřenice",
+        "Dobřenice, škola",
+        "Dobřenice, bytovky"
+       ],
+       "rt": 54
+      },
+      {
+       "fr": "Dobřenice, bytovky",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "14:35"
+       ],
+       "stops": [
+        "Dobřenice, bytovky",
+        "Dobřenice, škola",
+        "Osičky, Agrodružstvo",
+        "Osice, kostel",
+        "Plch",
+        "Staré Ždánice, hřiště",
+        "Staré Ždánice, střed",
+        "Staré Ždánice, křižovatka",
+        "Staré Ždánice, Lihovar",
+        "Čeperka, Malá Čeperka, Diton",
+        "Stéblová, železniční stanice",
+        "Stéblová, odbočka",
+        "Srch, obecní úřad",
+        "Srch, točna",
+        "Staré Hradiště, Hradiště na Písku",
+        "Staré Hradiště, hostinec",
+        "Pardubice, Terminál Univerzita",
+        "Pardubice, Masarykovo náměstí",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 39
+      },
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Syrovátka, železniční stanice Dobřenice",
+       "at": [
+        "15:16"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Masarykovo náměstí",
+        "Pardubice, Terminál Univerzita",
+        "Staré Hradiště, hostinec",
+        "Staré Hradiště, Hradiště na Písku",
+        "Srch, točna",
+        "Srch, obecní úřad",
+        "Stéblová, odbočka",
+        "Stéblová, obecní úřad",
+        "Stéblová, železniční stanice",
+        "Čeperka, Malá Čeperka, Diton",
+        "Staré Ždánice, Lihovar",
+        "Staré Ždánice, křižovatka",
+        "Staré Ždánice, střed",
+        "Staré Ždánice, hřiště",
+        "Plch",
+        "Osice, kostel",
+        "Osičky, Agrodružstvo",
+        "Syrovátka, cukrovar",
+        "Syrovátka, železniční stanice Dobřenice"
+       ],
+       "rt": 40
+      },
+      {
+       "fr": "Syrovátka, železniční stanice Dobřenice",
+       "to": "Rohovládova Bělá, BUS terminál",
+       "at": [
+        "15:57"
+       ],
+       "lines": [
+        "635"
+       ],
+       "stops": [
+        "Syrovátka, železniční stanice Dobřenice",
+        "Dobřenice, škola",
+        "Dobřenice, bytovky",
+        "Pravy",
+        "Kasalice",
+        "Rohovládova Bělá, BUS terminál"
+       ],
+       "rt": 13
+      },
+      {
+       "fr": "Rohovládova Bělá, BUS terminál",
+       "to": "Syrovátka, železniční stanice Dobřenice",
+       "at": [
+        "16:48"
+       ],
+       "lines": [
+        "635"
+       ],
+       "stops": [
+        "Rohovládova Bělá, BUS terminál",
+        "Kasalice",
+        "Pravy",
+        "Dobřenice, bytovky",
+        "Dobřenice, škola",
+        "Syrovátka, železniční stanice Dobřenice"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Syrovátka, železniční stanice Dobřenice",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "17:00"
+       ],
+       "stops": [
+        "Syrovátka, železniční stanice Dobřenice",
+        "Syrovátka, cukrovar",
+        "Osičky, Agrodružstvo",
+        "Osice, kostel",
+        "Plch",
+        "Staré Ždánice, hřiště",
+        "Staré Ždánice, střed",
+        "Staré Ždánice, křižovatka",
+        "Staré Ždánice, Lihovar",
+        "Čeperka, Malá Čeperka, Diton",
+        "Stéblová, železniční stanice",
+        "Stéblová, odbočka",
+        "Srch, obecní úřad",
+        "Srch, točna",
+        "Staré Hradiště, Hradiště na Písku",
+        "Staré Hradiště, hostinec",
+        "Pardubice, Terminál Univerzita",
+        "Pardubice, Masarykovo náměstí",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 39
+      }
+     ],
+     "why": "The real sequence of the bus, 11:45 to 17:39, Dobřenice twice, then through to Rohovládova Bělá as 635 and back. One bus.",
+     "window": [
+      "11:40",
+      "17:40"
+     ]
+    }
+   ]
+  },
+  "635": {
+   "core": [
+    "Lázně Bohdaneč, autobusové nádraží",
+    "Rohovládova Bělá, BUS terminál",
+    "Dobřenice, škola",
+    "Syrovátka, železniční stanice Dobřenice"
+   ],
+   "note": "Lázně Bohdaneč – Neratov – Přelovice – Vlčí Habřina – Rohovládova Bělá – Kasalice – Pravy – Dobřenice. One bus at midday: Lázně Bohdaneč 12:40 to Dobřenice, škola, back at 13:16; Lázně Bohdaneč 14:36 to Syrovátka and on at 15:12 to Rohovládova Bělá. The trips Syrovátka – Rohovládova Bělá at 15:57, 16:48 and 18:00 are 602 buses: on the card of 602.",
+   "sim": [
+    {
+     "name": "635",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Lázně Bohdaneč, autobusové nádraží",
+       "to": "Dobřenice, škola",
+       "at": [
+        "12:40"
+       ],
+       "stops": [
+        "Lázně Bohdaneč, autobusové nádraží",
+        "Lázně Bohdaneč, Na Pískách",
+        "Neratov, odbočka Novinsko",
+        "Neratov, obecní úřad",
+        "Přelovice",
+        "Přelovice, odbočka",
+        "Vlčí Habřina, hostinec",
+        "Vlčí Habřina",
+        "Rohovládova Bělá, BUS terminál",
+        "Kasalice",
+        "Pravy",
+        "Dobřenice, bytovky",
+        "Dobřenice, škola"
+       ],
+       "rt": 35
+      },
+      {
+       "fr": "Dobřenice, škola",
+       "to": "Lázně Bohdaneč, autobusové nádraží",
+       "at": [
+        "13:16"
+       ],
+       "stops": [
+        "Dobřenice, škola",
+        "Dobřenice, bytovky",
+        "Pravy",
+        "Kasalice",
+        "Rohovládova Bělá, BUS terminál",
+        "Vlčí Habřina",
+        "Vlčí Habřina, hostinec",
+        "Přelovice, odbočka",
+        "Přelovice",
+        "Neratov, obecní úřad",
+        "Neratov, odbočka Novinsko",
+        "Lázně Bohdaneč, Na Pískách",
+        "Lázně Bohdaneč, autobusové nádraží"
+       ],
+       "rt": 34
+      },
+      {
+       "fr": "Lázně Bohdaneč, autobusové nádraží",
+       "to": "Syrovátka, železniční stanice Dobřenice",
+       "at": [
+        "14:36"
+       ],
+       "stops": [
+        "Lázně Bohdaneč, autobusové nádraží",
+        "Lázně Bohdaneč, Na Pískách",
+        "Neratov, odbočka Novinsko",
+        "Neratov, obecní úřad",
+        "Přelovice",
+        "Přelovice, odbočka",
+        "Vlčí Habřina, hostinec",
+        "Vlčí Habřina",
+        "Rohovládova Bělá, BUS terminál",
+        "Kasalice",
+        "Pravy",
+        "Dobřenice, bytovky",
+        "Dobřenice, škola",
+        "Syrovátka, železniční stanice Dobřenice"
+       ],
+       "rt": 36
+      },
+      {
+       "fr": "Syrovátka, železniční stanice Dobřenice",
+       "to": "Rohovládova Bělá, BUS terminál",
+       "at": [
+        "15:12"
+       ],
+       "lay": 0,
+       "stops": [
+        "Syrovátka, železniční stanice Dobřenice",
+        "Dobřenice, škola",
+        "Dobřenice, bytovky",
+        "Pravy",
+        "Kasalice",
+        "Rohovládova Bělá, BUS terminál"
+       ],
+       "rt": 13
+      },
+      {
+       "fr": "Rohovládova Bělá, BUS terminál",
+       "to": "Lázně Bohdaneč, autobusové nádraží",
+       "untimed": true,
+       "stops": [
+        "Rohovládova Bělá, BUS terminál",
+        "Lázně Bohdaneč, autobusové nádraží"
+       ],
+       "rt": 20,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "The real 12:40, 13:16, 14:36 and 15:12, 13 to 36 minutes; then empty back to Lázně Bohdaneč. At Syrovátka the bus turns in the same minute. One bus.",
+     "window": [
+      "12:30",
+      "15:30"
+     ]
+    }
+   ]
+  },
+  "605": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Choltice, náměstí",
+    "Sovolusky",
+    "Heřmanův Městec, nádraží"
+   ],
+   "note": "Pardubice – Barchov – Bezděkov – Choltice, then on to Sovolusky through Lipoltice or to Heřmanův Městec through Svojšice and Stojice. From Pardubice 13:05, 14:37, 17:15 to Sovolusky and 15:40 to Heřmanův Městec; to Pardubice from Heřmanův Městec 12:50 and 14:32, from Sovolusky 14:03 and 16:38. Short trips at Choltice: Sovolusky 15:47 to Choltice and back at 16:16. The 14:32 and the 16:35 (to Choltice) from Heřmanův Městec, nádraží are run by the buses of 650604 (Chrudimsko) from Pardubice: they arrive at 14:30 and 16:30. The 13:51 Choltice – Svojšice and back is a 627 bus: on the card of 627.",
+   "sim": [
+    {
+     "name": "605",
+     "every": 160,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Sovolusky",
+       "at": [
+        "14:37"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Zborovské náměstí",
+        "Staré Jesenčany",
+        "Třebosice",
+        "Dubany",
+        "Starý Mateřov, točna",
+        "Starý Mateřov, náves",
+        "Barchov, Veselá",
+        "Barchov, obecní úřad",
+        "Bezděkov, obecní úřad",
+        "Bezděkov, Luhy",
+        "Choltice, Větrná",
+        "Choltice, náměstí",
+        "Choltice, škola",
+        "Chrtníky, zvonička",
+        "Chrtníky, Cihelna",
+        "Choltice, Ledec, odbočka",
+        "Svojšice",
+        "Choltice, odbočka Podhorky",
+        "Poběžovice u Přelouče, rozcestí",
+        "Lipoltice, stará hasičská zbrojnice",
+        "Lipoltice, hřbitov",
+        "Urbanice, odbočka",
+        "Turkovice, obecní úřad",
+        "Turkovice, Bumbalka",
+        "Turkovice, obecní úřad",
+        "Turkovice, odbočka Sovolusky",
+        "Sovolusky"
+       ],
+       "rt": 66
+      },
+      {
+       "fr": "Sovolusky",
+       "to": "Choltice, náměstí",
+       "at": [
+        "15:47"
+       ],
+       "stops": [
+        "Sovolusky",
+        "Lipoltice, Sovoluská Lhota, rybník",
+        "Lipoltice, Sovoluská Lhota",
+        "Lipoltice, Pelechov, odbočka",
+        "Lipoltice, stará hasičská zbrojnice",
+        "Poběžovice u Přelouče, rozcestí",
+        "Choltice, odbočka Podhorky",
+        "Choltice, škola",
+        "Choltice, náměstí"
+       ],
+       "rt": 12
+      },
+      {
+       "fr": "Choltice, náměstí",
+       "to": "Sovolusky",
+       "at": [
+        "16:16"
+       ],
+       "stops": [
+        "Choltice, náměstí",
+        "Choltice, škola",
+        "Choltice, odbočka Podhorky",
+        "Poběžovice u Přelouče, rozcestí",
+        "Lipoltice, stará hasičská zbrojnice",
+        "Lipoltice, hřbitov",
+        "Urbanice, odbočka",
+        "Turkovice, odbočka Sovolusky",
+        "Sovolusky"
+       ],
+       "rt": 13
+      },
+      {
+       "fr": "Sovolusky",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "16:38"
+       ],
+       "stops": [
+        "Sovolusky",
+        "Lipoltice, Sovoluská Lhota, rybník",
+        "Lipoltice, Sovoluská Lhota",
+        "Lipoltice, Pelechov, odbočka",
+        "Lipoltice, stará hasičská zbrojnice",
+        "Poběžovice u Přelouče, rozcestí",
+        "Choltice, odbočka Podhorky",
+        "Choltice, škola",
+        "Choltice, náměstí",
+        "Choltice, Pardubická",
+        "Bezděkov, Luhy",
+        "Bezděkov, obecní úřad",
+        "Barchov, obecní úřad",
+        "Barchov, Veselá",
+        "Starý Mateřov, odbočka",
+        "Pardubice, K Letišti",
+        "Pardubice, závodiště",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 35
+      }
+     ],
+     "why": "Pardubice 14:37 through Staré Jesenčany, Choltice, Svojšice and Lipoltice to Sovolusky (66 minutes), Sovolusky 15:47 to Choltice, Choltice 16:16 back to Sovolusky, Sovolusky 16:38 through Choltice and Starý Mateřov to Pardubice (35 minutes). All real minutes; the next round from Pardubice is 17:17 (real 17:15). One bus.",
+     "window": [
+      "14:30",
+      "17:15"
+     ]
+    },
+    {
+     "name": "605 Heřmanův Městec",
+     "every": 240,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Heřmanův Městec, náměstí",
+       "at": [
+        "15:40"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Zborovské náměstí",
+        "Staré Jesenčany",
+        "Třebosice",
+        "Dubany",
+        "Starý Mateřov, točna",
+        "Starý Mateřov, náves",
+        "Barchov, Veselá",
+        "Barchov, obecní úřad",
+        "Bezděkov, obecní úřad",
+        "Bezděkov, Luhy",
+        "Choltice, Větrná",
+        "Choltice, náměstí",
+        "Choltice, škola",
+        "Chrtníky, zvonička",
+        "Chrtníky, Cihelna",
+        "Choltice, Ledec",
+        "Choltice, Ledec, odbočka",
+        "Svojšice",
+        "Stojice, hřbitov",
+        "Stojice, hlavní silnice",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, náměstí"
+       ],
+       "rt": 57
+      },
+      {
+       "fr": "Heřmanův Městec, náměstí",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "12:50"
+       ],
+       "stops": [
+        "Heřmanův Městec, náměstí",
+        "Heřmanův Městec, nádraží",
+        "Stojice, hlavní silnice",
+        "Stojice, hřbitov",
+        "Svojšice",
+        "Choltice, Ledec, odbočka",
+        "Chrtníky, Cihelna",
+        "Chrtníky, zvonička",
+        "Choltice, škola",
+        "Choltice, náměstí",
+        "Choltice, Pardubická",
+        "Choltice, Cyklos",
+        "Jeníkovice",
+        "Choltice, Cyklos",
+        "Bezděkov, Luhy",
+        "Bezděkov, obecní úřad",
+        "Barchov, obecní úřad",
+        "Barchov, Veselá",
+        "Starý Mateřov, odbočka",
+        "Pardubice, K Letišti",
+        "Pardubice, závodiště",
+        "Pardubice, Teplého",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 55
+      }
+     ],
+     "why": "Pardubice 15:40 through Staré Jesenčany, Choltice, Svojšice and Stojice to Heřmanův Městec (57 minutes); Heřmanův Městec 12:50 through Stojice, Jeníkovice, závodiště and Teplého to Pardubice (55 minutes). One bus.",
+     "window": [
+      "12:40",
+      "16:40"
+     ]
+    },
+    {
+     "name": "604 + 605",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "13:54"
+       ],
+       "lines": [
+        "604"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Zborovské náměstí",
+        "Mikulovice, Blato",
+        "Dřenice",
+        "Třibřichy",
+        "Třibřichy, hostinec",
+        "Bylany, odbočka",
+        "Rozhovice, obecní úřad",
+        "Rozhovice, Doubrava",
+        "Heřmanův Městec, Nová Doubrava",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 36
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "14:32"
+       ],
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Stojice, hlavní silnice",
+        "Stojice, hřbitov",
+        "Svojšice",
+        "Choltice, Ledec, odbočka",
+        "Chrtníky, Cihelna",
+        "Chrtníky, zvonička",
+        "Choltice, škola",
+        "Choltice, náměstí",
+        "Choltice, Pardubická",
+        "Choltice, Cyklos",
+        "Jeníkovice",
+        "Choltice, Cyklos",
+        "Veselí, pomník",
+        "Bezděkov, Luhy",
+        "Bezděkov, obecní úřad",
+        "Barchov, obecní úřad",
+        "Barchov, Veselá",
+        "Starý Mateřov, odbočka",
+        "Pardubice, K Letišti",
+        "Pardubice, závodiště",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 58
+      },
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "15:54"
+       ],
+       "lines": [
+        "604"
+       ],
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Zborovské náměstí",
+        "Mikulovice, Blato",
+        "Dřenice",
+        "Třibřichy",
+        "Třibřichy, hostinec",
+        "Bylany, odbočka",
+        "Rozhovice, obecní úřad",
+        "Rozhovice, Doubrava",
+        "Heřmanův Městec, Nová Doubrava",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 36
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Choltice, náměstí",
+       "at": [
+        "16:35"
+       ],
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Stojice, hlavní silnice",
+        "Stojice, hřbitov",
+        "Svojšice",
+        "Choltice, Ledec, odbočka",
+        "Chrtníky, Cihelna",
+        "Chrtníky, zvonička",
+        "Choltice, škola",
+        "Choltice, náměstí"
+       ],
+       "rt": 14
+      },
+      {
+       "fr": "Choltice, náměstí",
+       "to": "Pardubice, Hlavní nádraží",
+       "untimed": true,
+       "stops": [
+        "Choltice, náměstí",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 25,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "Pardubice 13:54 to Heřmanův Městec, nádraží as 650604 through Mikulovice, Třibřichy and Rozhovice (36 minutes), on at 14:32 as 605 through Stojice, Choltice and Starý Mateřov to Pardubice (58 minutes); Pardubice 15:54 again as 650604, on at 16:35 as 605 through Stojice and Svojšice to Choltice (14 minutes), then empty to Pardubice. All real minutes. One bus.",
+     "window": [
+      "13:50",
+      "17:15"
+     ]
+    }
+   ]
+  },
+  "604": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Heřmanův Městec, nádraží"
+   ],
+   "note": "On the cards of 605 and 627: the Pardubice 13:54 and 15:54 to Heřmanův Městec go on there as 605, and the 18:02 from Heřmanův Městec is the 627 bus from Přelouč. Its other trips are on the Chrudimsko sheet.",
+   "sim": []
+  },
+  "607": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Lázně Bohdaneč, autobusové nádraží",
+    "Rohovládova Bělá, BUS terminál",
+    "Chlumec nad Cidlinou, železniční stanice"
+   ],
+   "note": "Hourly Pardubice – Lázně Bohdaneč – Rohovládova Bělá – Vápno – Chlumec nad Cidlinou, run by UMBRELLA (650607) and BusLine KHK (611607): Pardubice :10 to :13 (14:10, 15:10, 16:13, 17:13), Chlumec :45 (12:45, 14:45, 15:45, 16:45, 17:45). The 16:45 from Chlumec ends at Rohovládova Bělá, the 13:13 from Pardubice at Vápno (back at 14:07). In the morning the 6:00 from Pardubice runs on from Chlumec at 7:10 as 611151 to Nový Bydžov.",
+   "sim": [
+    {
+     "name": "607",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Chlumec nad Cidlinou, železniční stanice",
+       "at": [
+        10
+       ],
+       "stops_via": [
+        "Křičeň"
+       ]
+      },
+      {
+       "fr": "Chlumec nad Cidlinou, železniční stanice",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        45
+       ],
+       "core_to": "Rohovládova Bělá, BUS terminál"
+      }
+     ],
+     "why": "Pardubice – Semtín – Lázně Bohdaneč – Křičeň – Bukovka – Rohovládova Bělá – Vápno – Chlumec, out through Křičeň as the 17:13 (66 minutes), back without it (65 minutes). Every hour the bus runs the whole way, also where the real 16:45 ends at Rohovládova Bělá. Three buses."
+    }
+   ]
+  },
+  "620": {
+   "core": [
+    "Přelouč, autobusové nádraží",
+    "Lázně Bohdaneč, autobusové nádraží",
+    "Hradec Králové, Terminál HD"
+   ],
+   "note": "Přelouč – Lázně Bohdaneč – Dolany – Staré Ždánice – Hradec Králové, at no fixed minute: Přelouč 12:40, 14:33, 15:25, 16:40, 18:30; Hradec Králové 12:35, 14:40, 15:45, 16:40, 18:45. The 15:25 and 16:40 from Přelouč go through Lohenice and Mělice, the others through Břehy and Přelovice. Short trips: Přelouč 13:38 to Lázně Bohdaneč, back at 14:23 through Živanice, Dědek; Přelouč 14:10 to Mělice and back at 14:21.",
+   "sim": [
+    {
+     "name": "620",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Hradec Králové, Terminál HD",
+       "at": [
+        40
+       ],
+       "stops_via": [
+        "Přelouč, Mělice"
+       ]
+      },
+      {
+       "fr": "Hradec Králové, Terminál HD",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        40
+       ]
+      }
+     ],
+     "why": "Přelouč – Lohenice – Mělice – Živanice – Lázně Bohdaneč – Hradec Králové (56 minutes), back through Přelovice, hájovna and Břehy (54 minutes). Hourly at :40 from both ends, near the real minutes but not on them; the 14:33 counted on the 14:40 goes through Břehy and Přelovice. Two buses."
+    },
+    {
+     "name": "620 Lázně Bohdaneč",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Lázně Bohdaneč, autobusové nádraží",
+       "at": [
+        "13:44"
+       ],
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Břehy, hostinec",
+        "Břehy, Festovna",
+        "Břehy, Výrov",
+        "Přelovice, hájovna",
+        "Živanice, odbočka Mělice",
+        "Živanice, odbočka Nerad",
+        "Živanice, sokolovna",
+        "Živanice, Dědek, křižovatka",
+        "Lázně Bohdaneč, autobusové nádraží"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Lázně Bohdaneč, autobusové nádraží",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "14:23"
+       ],
+       "stops": [
+        "Lázně Bohdaneč, autobusové nádraží",
+        "Živanice, Dědek",
+        "Živanice, sokolovna",
+        "Živanice, odbočka Nerad",
+        "Živanice, odbočka Mělice",
+        "Přelovice, hájovna",
+        "Břehy, Výrov",
+        "Břehy, Festovna",
+        "Břehy, hostinec",
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 19
+      }
+     ],
+     "why": "Přelouč, autobusové nádraží 13:44 (the real 13:38 from Jaselská) to Lázně Bohdaneč, back at 14:23 through Živanice, Dědek to the bus station, the real trips. One bus.",
+     "window": [
+      "13:30",
+      "14:45"
+     ]
+    }
+   ]
+  },
+  "621": {
+   "core": [
+    "Přelouč, železniční stanice",
+    "Kladruby nad Labem, hřebčín",
+    "Kladruby nad Labem, Bílé Vchynice, točna",
+    "Labské Chrčice"
+   ],
+   "note": "Přelouč – Semín – Kladruby nad Labem, then on to Bílé Vchynice (through Tetov and Hlavečník) or to Labské Chrčice (through Řečany or Selmice). From Přelouč 14:25, 16:25 to Bílé Vchynice, 15:21, 17:25 to Labské Chrčice, 18:25 to Hlavečník; back from Bílé Vchynice 13:07, 15:07, 17:00, from Labské Chrčice 14:54, 16:12, 17:54. Short trips around Řečany and Selmice (Řečany 12:40, 13:40, 14:40; Selmice 14:10) are run by buses that also run 623: the 623 to Zdechovice arrives at Řečany at 14:36 and the bus leaves as 621 at 14:40.",
+   "sim": [
+    {
+     "name": "621 Bílé Vchynice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Kladruby nad Labem, Bílé Vchynice, točna",
+       "at": [
+        "14:32"
+       ],
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Břehy, obecní úřad",
+        "Semín, Vyhnálov",
+        "Semín, U štiky",
+        "Semín, obecní úřad",
+        "Kladruby nad Labem, Semínská Vrata",
+        "Kladruby nad Labem, hostinec U Černého koně",
+        "Kladruby nad Labem, hřebčín",
+        "Kladruby nad Labem, Chaloupky",
+        "Kladruby nad Labem, Kolesa",
+        "Tetov, hostinec",
+        "Hlavečník",
+        "Tetov, hostinec",
+        "Kladruby nad Labem, Bílé Vchynice, hasičská zbrojnice",
+        "Kladruby nad Labem, Bílé Vchynice, točna"
+       ],
+       "rt": 33
+      },
+      {
+       "fr": "Kladruby nad Labem, Bílé Vchynice, točna",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "15:07"
+       ],
+       "stops": [
+        "Kladruby nad Labem, Bílé Vchynice, točna",
+        "Kladruby nad Labem, Bílé Vchynice, hasičská zbrojnice",
+        "Tetov, prodejna",
+        "Kladruby nad Labem, Kolesa",
+        "Kladruby nad Labem, Komárov",
+        "Újezd u Přelouče",
+        "Kladruby nad Labem, Komárov",
+        "Kladruby nad Labem, Kolesa",
+        "Kladruby nad Labem, Chaloupky",
+        "Kladruby nad Labem, hřebčín",
+        "Kladruby nad Labem, hostinec U Černého koně",
+        "Kladruby nad Labem, Semínská Vrata",
+        "Semín, obecní úřad",
+        "Semín, U štiky",
+        "Semín, Vyhnálov",
+        "Břehy, obecní úřad",
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 38
+      }
+     ],
+     "why": "Přelouč, autobusové nádraží 14:32 through Semín, Kladruby, Tetov and Hlavečník to Bílé Vchynice; back at 15:07 through Tetov, Újezd u Přelouče and Komárov to Přelouč, autobusové nádraží (38 minutes). The real 14:25 starts at Jaselská and passes the railway station at 14:27. One bus."
+    },
+    {
+     "name": "621 Labské Chrčice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Labské Chrčice",
+       "at": [
+        "15:23"
+       ],
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Břehy, obecní úřad",
+        "Semín, Vyhnálov",
+        "Semín, U štiky",
+        "Semín, obecní úřad",
+        "Kladruby nad Labem, Semínská Vrata",
+        "Kladruby nad Labem, hostinec U Černého koně",
+        "Kladruby nad Labem, hřebčín",
+        "Řečany nad Labem, křižovatka",
+        "Kladruby nad Labem, stará váha",
+        "Selmice",
+        "Labské Chrčice"
+       ],
+       "rt": 33
+      },
+      {
+       "fr": "Labské Chrčice",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "16:12"
+       ],
+       "stops": [
+        "Labské Chrčice",
+        "Selmice",
+        "Kladruby nad Labem, hřebčín",
+        "Kladruby nad Labem, hostinec U Černého koně",
+        "Kladruby nad Labem, Semínská Vrata",
+        "Semín, obecní úřad",
+        "Semín, U štiky",
+        "Semín, Vyhnálov",
+        "Břehy, obecní úřad",
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 26
+      }
+     ],
+     "why": "Přelouč, autobusové nádraží 15:23 (the real 15:21 from the railway station) through Semín, Kladruby, Řečany, stará váha and Selmice to Labské Chrčice; back at 16:12 through Selmice and Kladruby to the bus station (26 minutes). One bus.",
+     "window": [
+      "15:15",
+      "17:15"
+     ]
+    }
+   ]
+  },
+  "622": {
+   "core": [
+    "Přelouč, autobusové nádraží",
+    "Újezd u Přelouče",
+    "Chlumec nad Cidlinou, železniční stanice"
+   ],
+   "note": "Hourly Přelouč – Strašov – Újezd u Přelouče – Chlumec nad Cidlinou in the early afternoon, two buses in turn: Přelouč 12:40, 13:45 (13:40 from Jaselská), 14:46; Chlumec 12:40, 13:40, 14:40, 16:40. The bus that reaches Chlumec at 15:27 goes to Káranice at 15:37, back at 16:04, and leaves Chlumec at 16:40 for Přelouč. Later only short trips Přelouč – Újezd u Přelouče (15:46, 17:42).",
+   "sim": [
+    {
+     "name": "622",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Chlumec nad Cidlinou, železniční stanice",
+       "at": [
+        "12:40"
+       ],
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice",
+        "Břehy, obecní úřad",
+        "Sopřeč, odbočka Strašov",
+        "Strašov, křižovatka",
+        "Strašov, Na Rozkoši",
+        "Vápno",
+        "Přepychy",
+        "Újezd u Přelouče",
+        "Klamoš, Štít",
+        "Klamoš, Štít, Chárovna",
+        "Chlumec nad Cidlinou, Lučice",
+        "Chlumec nad Cidlinou, Kladruby",
+        "Chlumec nad Cidlinou, náměstí",
+        "Chlumec nad Cidlinou, sokolovna",
+        "Chlumec nad Cidlinou, Kovoplast",
+        "Chlumec nad Cidlinou, železniční stanice"
+       ],
+       "rt": 43
+      },
+      {
+       "fr": "Chlumec nad Cidlinou, železniční stanice",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "13:40"
+       ],
+       "stops": [
+        "Chlumec nad Cidlinou, železniční stanice",
+        "Chlumec nad Cidlinou, sokolovna",
+        "Chlumec nad Cidlinou, náměstí",
+        "Chlumec nad Cidlinou, Kladruby",
+        "Chlumec nad Cidlinou, Lučice",
+        "Klamoš, Štít, Chárovna",
+        "Chlumec nad Cidlinou, Pamětník",
+        "Klamoš, Štít, Chárovna",
+        "Klamoš, Štít",
+        "Újezd u Přelouče",
+        "Přepychy",
+        "Vápno",
+        "Strašov, Na Rozkoši",
+        "Strašov, křižovatka",
+        "Sopřeč, odbočka Strašov",
+        "Břehy, obecní úřad",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 42
+      },
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Chlumec nad Cidlinou, železniční stanice",
+       "at": [
+        "14:46"
+       ],
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice",
+        "Břehy, obecní úřad",
+        "Sopřeč, odbočka Strašov",
+        "Strašov, křižovatka",
+        "Strašov, Na Rozkoši",
+        "Vápno",
+        "Přepychy",
+        "Újezd u Přelouče",
+        "Klamoš, Štít",
+        "Klamoš, Štít, Chárovna",
+        "Chlumec nad Cidlinou, Lučice",
+        "Chlumec nad Cidlinou, Kladruby",
+        "Chlumec nad Cidlinou, náměstí",
+        "Chlumec nad Cidlinou, sokolovna",
+        "Chlumec nad Cidlinou, Kovoplast",
+        "Chlumec nad Cidlinou, železniční stanice"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Chlumec nad Cidlinou, železniční stanice",
+       "to": "Káranice, železniční stanice",
+       "at": [
+        "15:37"
+       ]
+      },
+      {
+       "fr": "Káranice, železniční stanice",
+       "to": "Chlumec nad Cidlinou, železniční stanice",
+       "at": [
+        "16:04"
+       ]
+      },
+      {
+       "fr": "Chlumec nad Cidlinou, železniční stanice",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "16:40"
+       ],
+       "stops": [
+        "Chlumec nad Cidlinou, železniční stanice",
+        "Chlumec nad Cidlinou, sokolovna",
+        "Chlumec nad Cidlinou, náměstí",
+        "Chlumec nad Cidlinou, Kladruby",
+        "Chlumec nad Cidlinou, Lučice",
+        "Klamoš, Štít, Chárovna",
+        "Chlumec nad Cidlinou, Pamětník",
+        "Klamoš, Štít, Chárovna",
+        "Klamoš, Štít",
+        "Újezd u Přelouče",
+        "Přepychy",
+        "Vápno",
+        "Strašov, Na Rozkoši",
+        "Strašov, křižovatka",
+        "Sopřeč, odbočka Strašov",
+        "Břehy, obecní úřad",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 42
+      }
+     ],
+     "why": "One bus: Přelouč 12:40, 14:46 and Chlumec 13:40 through Vápno and Přepychy, then Káranice and back (15:37, 16:04) through Nové Město, Stará Voda and Chudeřice, and Chlumec 16:40 to Přelouč. All real minutes.",
+     "window": [
+      "12:35",
+      "17:25"
+     ]
+    },
+    {
+     "name": "622 Jaselská",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Chlumec nad Cidlinou, železniční stanice",
+       "to": "Přelouč, Jaselská",
+       "at": [
+        "12:40"
+       ],
+       "stops": [
+        "Chlumec nad Cidlinou, železniční stanice",
+        "Chlumec nad Cidlinou, sokolovna",
+        "Chlumec nad Cidlinou, náměstí",
+        "Chlumec nad Cidlinou, Kladruby",
+        "Chlumec nad Cidlinou, Lučice",
+        "Klamoš, Štít, Chárovna",
+        "Chlumec nad Cidlinou, Pamětník",
+        "Klamoš, Štít, Chárovna",
+        "Klamoš, Štít",
+        "Újezd u Přelouče",
+        "Přepychy",
+        "Vápno",
+        "Strašov, Na Rozkoši",
+        "Strašov, křižovatka",
+        "Sopřeč, odbočka Strašov",
+        "Břehy, obecní úřad",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice",
+        "Přelouč, Jaselská"
+       ],
+       "rt": 46
+      },
+      {
+       "fr": "Přelouč, Jaselská",
+       "to": "Chlumec nad Cidlinou, železniční stanice",
+       "at": [
+        "13:40"
+       ],
+       "stops": [
+        "Přelouč, Jaselská",
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží",
+        "Břehy, obecní úřad",
+        "Semín, Vyhnálov",
+        "Semín, U štiky",
+        "Semín, obecní úřad",
+        "Strašov, křižovatka",
+        "Strašov, Na Rozkoši",
+        "Újezd u Přelouče",
+        "Klamoš, Štít",
+        "Klamoš, Štít, Chárovna",
+        "Chlumec nad Cidlinou, Lučice",
+        "Chlumec nad Cidlinou, Kladruby",
+        "Chlumec nad Cidlinou, náměstí",
+        "Chlumec nad Cidlinou, sokolovna",
+        "Chlumec nad Cidlinou, Kovoplast",
+        "Chlumec nad Cidlinou, železniční stanice"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Chlumec nad Cidlinou, železniční stanice",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "14:40"
+       ],
+       "stops": [
+        "Chlumec nad Cidlinou, železniční stanice",
+        "Chlumec nad Cidlinou, sokolovna",
+        "Chlumec nad Cidlinou, náměstí",
+        "Chlumec nad Cidlinou, Kladruby",
+        "Chlumec nad Cidlinou, Lučice",
+        "Klamoš, Štít, Chárovna",
+        "Chlumec nad Cidlinou, Pamětník",
+        "Klamoš, Štít, Chárovna",
+        "Klamoš, Štít",
+        "Újezd u Přelouče",
+        "Přepychy",
+        "Vápno",
+        "Strašov, Na Rozkoši",
+        "Strašov, křižovatka",
+        "Sopřeč, odbočka Strašov",
+        "Břehy, obecní úřad",
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 44
+      },
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Chlumec nad Cidlinou, železniční stanice",
+       "untimed": true,
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Chlumec nad Cidlinou, železniční stanice"
+       ],
+       "rt": 35,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "The other bus: Chlumec 12:40 to Přelouč, Jaselská, Jaselská 13:40 through Semín to Chlumec, Chlumec 14:40 to Přelouč, then empty to Chlumec. All real minutes.",
+     "window": [
+      "12:35",
+      "15:25"
+     ]
+    }
+   ]
+  },
+  "623": {
+   "core": [
+    "Přelouč, železniční stanice",
+    "Zdechovice",
+    "Chvaletice, u parkoviště",
+    "Řečany nad Labem, křižovatka",
+    "Pardubice, Staré Čívice, Průmyslová zóna"
+   ],
+   "note": "Řečany – Chvaletice – Zdechovice – Přelouč, with shift trips on to the Pardubice, Staré Čívice industrial zone. One bus in the afternoon: Přelouč 12:00 to Řečany, Řečany 12:43 to Staré Čívice, Staré Čívice 14:12 through Kojice to Řečany, Řečany 15:30 to Přelouč, Přelouč 16:25 to Chvaletice. Chvaletice 18:52 to Přelouč. The 18:25 from Přelouč to Chvaletice and the Zdechovice shuttle at 14:24 (a 621 bus) are off the pattern.",
+   "sim": [
+    {
+     "name": "623",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Přelouč, železniční stanice",
+       "to": "Řečany nad Labem, křižovatka",
+       "at": [
+        "12:00"
+       ],
+       "stops": [
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, Pardubická-centrum",
+        "Přelouč, Pražská",
+        "Přelouč, Lhota",
+        "Zdechovice, Spytovice",
+        "Zdechovice",
+        "Zdechovice, lom",
+        "Chvaletice, Hornická Čtvrť",
+        "Chvaletice, u městského úřadu",
+        "Chvaletice, elektrárna",
+        "Trnávka",
+        "Řečany nad Labem, křižovatka"
+       ],
+       "rt": 33
+      },
+      {
+       "fr": "Řečany nad Labem, křižovatka",
+       "to": "Pardubice, Staré Čívice, Průmyslová zóna",
+       "at": [
+        "12:43"
+       ],
+       "stops": [
+        "Řečany nad Labem, křižovatka",
+        "Trnávka",
+        "Chvaletice, elektrárna",
+        "Chvaletice, u městského úřadu",
+        "Chvaletice, Hornická Čtvrť",
+        "Zdechovice, lom",
+        "Morašice",
+        "Zdechovice",
+        "Zdechovice, Spytovice",
+        "Přelouč, Lhota",
+        "Přelouč, Pražská",
+        "Přelouč, Masarykovo náměstí",
+        "Přelouč, Pernštýnské náměstí",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice",
+        "Přelouč, Jaselská",
+        "Valy, Pardubická",
+        "Pardubice, Kokešov",
+        "Pardubice, Staré Čívice, Panasonic",
+        "Pardubice, Staré Čívice, Acurion",
+        "Pardubice, Staré Čívice, KYB",
+        "Pardubice, Staré Čívice, Průmyslová zóna"
+       ],
+       "rt": 59
+      },
+      {
+       "fr": "Pardubice, Staré Čívice, Průmyslová zóna",
+       "to": "Řečany nad Labem, křižovatka",
+       "at": [
+        "14:12"
+       ],
+       "stops": [
+        "Pardubice, Staré Čívice, Průmyslová zóna",
+        "Pardubice, Staré Čívice, KYB",
+        "Pardubice, Staré Čívice, Acurion",
+        "Pardubice, Staré Čívice, Panasonic",
+        "Pardubice, Kokešov",
+        "Valy, Pardubická",
+        "Přelouč, Jaselská",
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, Pardubická-centrum",
+        "Přelouč, Pražská",
+        "Přelouč, Lhota",
+        "Zdechovice, Spytovice",
+        "Zdechovice",
+        "Morašice",
+        "Zdechovice, lom",
+        "Chvaletice, Hornická Čtvrť",
+        "Chvaletice, u městského úřadu",
+        "Chvaletice, u parkoviště",
+        "Kojice",
+        "Chvaletice, u parkoviště",
+        "Chvaletice, elektrárna",
+        "Trnávka",
+        "Řečany nad Labem, křižovatka"
+       ],
+       "rt": 73
+      },
+      {
+       "fr": "Řečany nad Labem, křižovatka",
+       "to": "Přelouč, železniční stanice",
+       "at": [
+        "15:30"
+       ],
+       "stops": [
+        "Řečany nad Labem, křižovatka",
+        "Trnávka",
+        "Chvaletice, elektrárna",
+        "Chvaletice, u městského úřadu",
+        "Chvaletice, Hornická Čtvrť",
+        "Zdechovice, lom",
+        "Zdechovice",
+        "Zdechovice, Spytovice",
+        "Přelouč, Lhota",
+        "Přelouč, Pražská",
+        "Přelouč, Masarykovo náměstí",
+        "Přelouč, Pernštýnské náměstí",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice"
+       ],
+       "rt": 32
+      },
+      {
+       "fr": "Přelouč, železniční stanice",
+       "to": "Chvaletice, u parkoviště",
+       "at": [
+        "16:25"
+       ],
+       "stops": [
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, Pardubická-centrum",
+        "Přelouč, Pražská",
+        "Přelouč, Lhota",
+        "Zdechovice, Spytovice",
+        "Zdechovice",
+        "Morašice",
+        "Zdechovice, lom",
+        "Chvaletice, Hornická Čtvrť",
+        "Chvaletice, u městského úřadu",
+        "Chvaletice, u parkoviště"
+       ],
+       "rt": 32
+      },
+      {
+       "fr": "Chvaletice, u parkoviště",
+       "to": "Přelouč, železniční stanice",
+       "at": [
+        "18:52"
+       ],
+       "stops": [
+        "Chvaletice, u parkoviště",
+        "Chvaletice, u městského úřadu",
+        "Chvaletice, Hornická Čtvrť",
+        "Zdechovice, lom",
+        "Zdechovice",
+        "Zdechovice, Spytovice",
+        "Přelouč, Lhota",
+        "Přelouč, Pražská",
+        "Přelouč, Masarykovo náměstí",
+        "Přelouč, Pernštýnské náměstí",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice"
+       ],
+       "rt": 23
+      }
+     ],
+     "why": "The real 12:00, 12:43, 14:12, 15:30, 16:25 and 18:52, 23 to 73 minutes. At Chvaletice the bus waits until 18:52. One bus.",
+     "window": [
+      "12:00",
+      "19:20"
+     ]
+    }
+   ]
+  },
+  "625": {
+   "core": [
+    "Přelouč, železniční stanice",
+    "Přelouč, autobusové nádraží",
+    "Litošice",
+    "Sovolusky",
+    "Podhořany u Ronova, Nový Dvůr"
+   ],
+   "note": "Village loops south of Přelouč. One bus runs from the railway station at :25 every hour from 15:23: 15:23 to Podhořany and back at 15:52, 16:25 a loop through Jankovice, Litošice, Sovolusky, Lipoltice and Mokošín, 17:25 the same loop the other way through Podhořany and Semtěš, 18:25 to Podhořany. Other afternoon trips: 12:55 to Podhořany, 12:56 to Urbanice (back at 13:17), 14:10 from Jaselská to Semtěš (back at 14:40), 14:22 from Jaselská a long loop through Brloh, Podhořany and Sovolusky, 15:25 to Lipoltice (back at 15:42); and 624 to Brloh, Benešovice (13:50, back 13:57) and Valy (15:00, back 15:12). The bus from Semtěš reaches the bus station at 14:57 and leaves at 15:00 as 624; back at the railway station at 15:17, it leaves at 15:23 as 625 to Podhořany.",
+   "sim": [
+    {
+     "name": "625",
+     "every": 180,
+     "legs": [
+      {
+       "fr": "Přelouč, železniční stanice",
+       "to": "Podhořany u Ronova, Nový Dvůr",
+       "at": [
+        "15:23"
+       ],
+       "stops": [
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, Pardubická-centrum",
+        "Přelouč, Lipiny",
+        "Jankovice, rozcestí Kozašice",
+        "Jankovice, obecní úřad",
+        "Jankovice, rozcestí Seník",
+        "Litošice",
+        "Sovolusky",
+        "Turkovice, obecní úřad",
+        "Podhořany u Ronova, Nový Dvůr"
+       ],
+       "rt": 28
+      },
+      {
+       "fr": "Podhořany u Ronova, Nový Dvůr",
+       "to": "Přelouč, železniční stanice",
+       "at": [
+        "15:52"
+       ],
+       "stops": [
+        "Podhořany u Ronova, Nový Dvůr",
+        "Turkovice, obecní úřad",
+        "Sovolusky",
+        "Litošice",
+        "Jankovice, rozcestí Seník",
+        "Jankovice, obecní úřad",
+        "Jankovice, rozcestí Kozašice",
+        "Přelouč, Lipiny",
+        "Přelouč, Masarykovo náměstí",
+        "Přelouč, Pernštýnské náměstí",
+        "Přelouč, železniční stanice"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Přelouč, železniční stanice",
+       "to": "Přelouč, železniční stanice",
+       "at": [
+        "16:25"
+       ],
+       "stops": [
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, Pardubická-centrum",
+        "Přelouč, Pražská",
+        "Přelouč, Škudly",
+        "Jankovice, Kozašice",
+        "Jankovice, rozcestí Kozašice",
+        "Jankovice, obecní úřad",
+        "Jankovice, rozcestí Seník",
+        "Litošice",
+        "Sovolusky",
+        "Turkovice, obecní úřad",
+        "Urbanice, odbočka",
+        "Lipoltice, hřbitov",
+        "Lipoltice, nová hasičská zbrojnice",
+        "Přelouč, Tupesy, Podvrdy",
+        "Mokošín",
+        "Přelouč, Račanská",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice"
+       ],
+       "rt": 44
+      },
+      {
+       "fr": "Přelouč, železniční stanice",
+       "to": "Přelouč, železniční stanice",
+       "at": [
+        "17:25"
+       ],
+       "stops": [
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, Račanská",
+        "Mokošín",
+        "Brloh",
+        "Přelouč, Tupesy, Podvrdy",
+        "Lipoltice, nová hasičská zbrojnice",
+        "Lipoltice, hřbitov",
+        "Urbanice, odbočka",
+        "Turkovice, obecní úřad",
+        "Podhořany u Ronova, Nový Dvůr",
+        "Podhořany u Ronova, hostinec",
+        "Podhořany u Ronova, Pod Zámkem",
+        "Semtěš, za křižovatkou",
+        "Litošice",
+        "Jankovice, rozcestí Seník",
+        "Jankovice, obecní úřad",
+        "Jankovice, rozcestí Kozašice",
+        "Přelouč, Lipiny",
+        "Přelouč, Masarykovo náměstí",
+        "Přelouč, Pernštýnské náměstí",
+        "Přelouč, železniční stanice"
+       ],
+       "rt": 53
+      }
+     ],
+     "why": "Podhořany and back (15:23, 15:52), the loop through Jankovice and Sovolusky (16:25, 44 minutes), the loop the other way through Podhořany and Semtěš (17:25, 53 minutes). All real minutes; the next round starts 18:23 (real 18:25). One bus.",
+     "window": [
+      "15:20",
+      "18:20"
+     ]
+    },
+    {
+     "name": "625 + 624",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Přelouč, železniční stanice",
+       "to": "Urbanice",
+       "at": [
+        "12:56"
+       ],
+       "stops": [
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, Račanská",
+        "Mokošín",
+        "Brloh",
+        "Přelouč, Tupesy, Podvrdy",
+        "Lipoltice, nová hasičská zbrojnice",
+        "Lipoltice, hřbitov",
+        "Urbanice, odbočka",
+        "Urbanice"
+       ],
+       "rt": 21
+      },
+      {
+       "fr": "Urbanice",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "13:17"
+       ],
+       "lay": 0,
+       "stops": [
+        "Urbanice",
+        "Urbanice, odbočka",
+        "Lipoltice, hřbitov",
+        "Lipoltice, Pelechov, hřiště",
+        "Brloh",
+        "Mokošín",
+        "Přelouč, Račanská",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Brloh, Benešovice",
+       "at": [
+        "13:50"
+       ],
+       "lines": [
+        "624"
+       ]
+      },
+      {
+       "fr": "Brloh, Benešovice",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "13:57"
+       ],
+       "lines": [
+        "624"
+       ]
+      },
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Semtěš, za křižovatkou",
+       "at": [
+        "14:15"
+       ],
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Přelouč, Pardubická-centrum",
+        "Přelouč, Pražská",
+        "Přelouč, Lhota",
+        "Přelouč, Škudly",
+        "Jankovice, Kozašice",
+        "Jankovice, rozcestí Kozašice",
+        "Jankovice, obecní úřad",
+        "Litošice, Krasnice",
+        "Jankovice, rozcestí Seník",
+        "Litošice",
+        "Semtěš, za křižovatkou"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Semtěš, za křižovatkou",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "14:40"
+       ],
+       "stops": [
+        "Semtěš, za křižovatkou",
+        "Litošice",
+        "Jankovice, rozcestí Seník",
+        "Jankovice, obecní úřad",
+        "Jankovice, rozcestí Kozašice",
+        "Přelouč, Lipiny",
+        "Přelouč, Masarykovo náměstí",
+        "Přelouč, Pernštýnské náměstí",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Valy, Veselská",
+       "at": [
+        "15:00"
+       ],
+       "lines": [
+        "624"
+       ]
+      },
+      {
+       "fr": "Valy, Veselská",
+       "to": "Přelouč, železniční stanice",
+       "at": [
+        "15:12"
+       ],
+       "lines": [
+        "624"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Přelouč, železniční stanice",
+       "to": "Lipoltice, stará hasičská zbrojnice",
+       "at": [
+        "15:25"
+       ],
+       "stops": [
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, Račanská",
+        "Mokošín",
+        "Brloh",
+        "Lipoltice, Pelechov, hřiště",
+        "Lipoltice, stará hasičská zbrojnice"
+       ],
+       "rt": 16
+      },
+      {
+       "fr": "Lipoltice, stará hasičská zbrojnice",
+       "to": "Přelouč, železniční stanice",
+       "at": [
+        "15:42"
+       ],
+       "stops": [
+        "Lipoltice, stará hasičská zbrojnice",
+        "Poběžovice u Přelouče",
+        "Jedousov, Loděnice",
+        "Mokošín",
+        "Přelouč, Račanská",
+        "Přelouč, železniční stanice"
+       ],
+       "rt": 16
+      }
+     ],
+     "why": "The other afternoon trips of 625 and 624 put together for one bus: Urbanice (12:56, 13:17), as 624 Brloh, Benešovice (13:50, 13:57), Semtěš (14:15 from the bus station, 14:40), as 624 Valy (15:00, 15:12), Lipoltice (15:25, 15:42). All real minutes. At Urbanice and Valy the bus turns in the same minute. The 12:55 to Podhořany and the 14:22 long loop are off the pattern; their stops are on these lines. One bus.",
+     "window": [
+      "12:50",
+      "16:00"
+     ]
+    }
+   ]
+  },
+  "624": {
+   "core": [
+    "Přelouč, autobusové nádraží",
+    "Valy, Veselská",
+    "Brloh, Benešovice"
+   ],
+   "note": "On the card of 625: its afternoon trips are run between 625 trips.",
+   "sim": []
+  },
+  "627": {
+   "core": [
+    "Přelouč, autobusové nádraží",
+    "Choltice, náměstí",
+    "Heřmanův Městec, náměstí"
+   ],
+   "note": "One bus runs Přelouč – Choltice – Svinčany – Heřmanův Městec from 12:28 to 17:57: Přelouč 12:28, 14:26, 16:01, 17:30, Heřmanův Městec 13:00, 15:14, 17:02; later Heřmanův Městec 19:02 and Přelouč 19:30. In between, Přelouč 13:35 to Choltice, where the bus runs to Svojšice and back as 605 (13:51, 14:00) and returns at 14:07 to Přelouč. The 17:30 ends at Heřmanův Městec, nádraží at 17:57 and goes on at 18:02 as 650604 (Chrudimsko) to Pardubice.",
+   "sim": [
+    {
+     "name": "627 + 605 + 604",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Heřmanův Městec, náměstí",
+       "at": [
+        "12:28"
+       ],
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice",
+        "Přelouč, Jaselská",
+        "Přelouč, Chrudimská",
+        "Přelouč, Štěpánov",
+        "Jedousov, Horecký Dvůr",
+        "Jedousov, kaple",
+        "Choltice, náměstí",
+        "Choltice, Pardubická",
+        "Choltice, Cyklos",
+        "Svinčany",
+        "Svinčany, Horní Raškovice",
+        "Svinčany, Dolní Raškovice",
+        "Svinčany, Dolní Raškovice, odbočka",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, náměstí"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Heřmanův Městec, náměstí",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "13:00"
+       ],
+       "stops": [
+        "Heřmanův Městec, náměstí",
+        "Heřmanův Městec, nádraží",
+        "Klešice, Nákle",
+        "Svinčany, Dolní Raškovice, odbočka",
+        "Svinčany, Dolní Raškovice",
+        "Svinčany, Horní Raškovice",
+        "Svinčany",
+        "Choltice, Cyklos",
+        "Choltice, hřbitov",
+        "Choltice, náměstí",
+        "Choltice, Pardubická",
+        "Veselí, pomník",
+        "Přelouč, Klenovka",
+        "Přelouč, Chrudimská",
+        "Přelouč, Jaselská",
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 33
+      },
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Choltice, náměstí",
+       "at": [
+        "13:35"
+       ],
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice",
+        "Přelouč, Jaselská",
+        "Přelouč, Chrudimská",
+        "Přelouč, Klenovka",
+        "Veselí, pomník",
+        "Choltice, Větrná",
+        "Choltice, náměstí"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Choltice, náměstí",
+       "to": "Svojšice",
+       "at": [
+        "13:51"
+       ],
+       "lines": [
+        "605"
+       ],
+       "stops": [
+        "Choltice, náměstí",
+        "Choltice, škola",
+        "Chrtníky, zvonička",
+        "Chrtníky, Cihelna",
+        "Choltice, Ledec, odbočka",
+        "Svojšice"
+       ],
+       "rt": 8
+      },
+      {
+       "fr": "Svojšice",
+       "to": "Choltice, náměstí",
+       "at": [
+        "14:00"
+       ],
+       "lines": [
+        "605"
+       ],
+       "stops": [
+        "Svojšice",
+        "Choltice, Ledec, odbočka",
+        "Chrtníky, Cihelna",
+        "Chrtníky, zvonička",
+        "Choltice, škola",
+        "Choltice, náměstí"
+       ],
+       "rt": 6
+      },
+      {
+       "fr": "Choltice, náměstí",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "14:07"
+       ],
+       "stops": [
+        "Choltice, náměstí",
+        "Jedousov, kaple",
+        "Jedousov, Horecký Dvůr",
+        "Přelouč, Štěpánov",
+        "Přelouč, Chrudimská",
+        "Přelouč, hřbitov",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 14
+      },
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Heřmanův Městec, náměstí",
+       "at": [
+        "14:26"
+       ],
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice",
+        "Přelouč, Jaselská",
+        "Přelouč, Chrudimská",
+        "Přelouč, Štěpánov",
+        "Jedousov, Horecký Dvůr",
+        "Jedousov, kaple",
+        "Choltice, náměstí",
+        "Choltice, Pardubická",
+        "Choltice, Cyklos",
+        "Svinčany",
+        "Svinčany, Horní Raškovice",
+        "Svinčany, Dolní Raškovice",
+        "Svinčany, Dolní Raškovice, odbočka",
+        "Klešice, Nákle",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, náměstí"
+       ],
+       "rt": 39
+      },
+      {
+       "fr": "Heřmanův Městec, náměstí",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "15:14"
+       ],
+       "stops": [
+        "Heřmanův Městec, náměstí",
+        "Heřmanův Městec, nádraží",
+        "Klešice, Nákle",
+        "Svinčany, Dolní Raškovice, odbočka",
+        "Svinčany, Dolní Raškovice",
+        "Svinčany, Horní Raškovice",
+        "Svinčany",
+        "Choltice, Cyklos",
+        "Choltice, hřbitov",
+        "Choltice, náměstí",
+        "Choltice, Pardubická",
+        "Veselí, pomník",
+        "Přelouč, Klenovka",
+        "Přelouč, Chrudimská",
+        "Přelouč, Jaselská",
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 34
+      },
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Heřmanův Městec, náměstí",
+       "at": [
+        "16:01"
+       ],
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice",
+        "Přelouč, Jaselská",
+        "Přelouč, Chrudimská",
+        "Přelouč, Klenovka",
+        "Veselí, pomník",
+        "Choltice, Větrná",
+        "Choltice, náměstí",
+        "Choltice, Pardubická",
+        "Choltice, Cyklos",
+        "Svinčany",
+        "Svinčany, Horní Raškovice",
+        "Svinčany, Dolní Raškovice",
+        "Svinčany, Dolní Raškovice, odbočka",
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, náměstí"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Heřmanův Městec, náměstí",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "17:02"
+       ],
+       "stops": [
+        "Heřmanův Městec, náměstí",
+        "Heřmanův Městec, nádraží",
+        "Klešice, Nákle",
+        "Svinčany",
+        "Choltice, Cyklos",
+        "Choltice, hřbitov",
+        "Choltice, náměstí",
+        "Jedousov, kaple",
+        "Jedousov, Horecký Dvůr",
+        "Přelouč, Štěpánov",
+        "Přelouč, Chrudimská",
+        "Přelouč, hřbitov",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 28
+      },
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Heřmanův Městec, nádraží",
+       "at": [
+        "17:30"
+       ],
+       "lay": 0,
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice",
+        "Přelouč, Jaselská",
+        "Přelouč, Chrudimská",
+        "Přelouč, Klenovka",
+        "Veselí, pomník",
+        "Choltice, Větrná",
+        "Choltice, náměstí",
+        "Choltice, Pardubická",
+        "Choltice, Cyklos",
+        "Svinčany",
+        "Klešice, Nákle",
+        "Heřmanův Městec, nádraží"
+       ],
+       "rt": 27
+      },
+      {
+       "fr": "Heřmanův Městec, nádraží",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "18:02"
+       ],
+       "lines": [
+        "604"
+       ],
+       "stops": [
+        "Heřmanův Městec, nádraží",
+        "Heřmanův Městec, bažantnice",
+        "Heřmanův Městec, Nový Dvůr",
+        "Heřmanův Městec, Nová Doubrava",
+        "Rozhovice, Doubrava",
+        "Rozhovice, obecní úřad",
+        "Bylany, odbočka",
+        "Třibřichy, hostinec",
+        "Třibřichy",
+        "Dřenice",
+        "Mikulovice, Blato",
+        "Pardubice, Zborovské náměstí",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 32
+      },
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Přelouč, autobusové nádraží",
+       "untimed": true,
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 25,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "The real sequence 12:28 to 18:34: Heřmanův Městec four times, through Jedousov or through Veselí, the Choltice – Svojšice trip as 605, and from Heřmanův Městec, nádraží at 18:02 as 650604 to Pardubice; then empty to Přelouč. 28 to 39 minutes a trip. One bus.",
+     "window": [
+      "12:20",
+      "18:40"
+     ]
+    }
+   ]
+  },
+  "628": {
+   "core": [
+    "Přelouč, autobusové nádraží",
+    "Sopřeč, socha svatého Václava",
+    "Rohovládova Bělá, BUS terminál"
+   ],
+   "note": "Přelouč – Břehy – Sopřeč – Žáravice – Vyšehněvice – Rohovládova Bělá. One bus runs the afternoon: Přelouč 14:30, 15:20, 17:22, Rohovládova Bělá 14:56, 16:48 to Přelouč and 15:48, 18:05 to Sopřeč (back from Sopřeč at 16:07; the 18:05 ends at Sopřeč, where the first morning trip starts at 4:48). Earlier Přelouč 12:20 and Rohovládova Bělá 13:06.",
+   "sim": [
+    {
+     "name": "628",
+     "every": 180,
+     "legs": [
+      {
+       "fr": "Rohovládova Bělá, BUS terminál",
+       "to": "Přelouč, autobusové nádraží",
+       "at": [
+        "14:56"
+       ],
+       "stops": [
+        "Rohovládova Bělá, BUS terminál",
+        "Vyšehněvice",
+        "Žáravice",
+        "Sopřeč, hřiště",
+        "Sopřeč, socha svatého Václava",
+        "Sopřeč, odbočka Strašov",
+        "Břehy, obecní úřad",
+        "Břehy, hostinec",
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Přelouč, autobusové nádraží",
+       "to": "Rohovládova Bělá, BUS terminál",
+       "at": [
+        "15:20"
+       ],
+       "stops": [
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice",
+        "Břehy, hostinec",
+        "Břehy, obecní úřad",
+        "Sopřeč, odbočka Strašov",
+        "Sopřeč, socha svatého Václava",
+        "Sopřeč, hřiště",
+        "Žáravice",
+        "Vyšehněvice",
+        "Rohovládova Bělá, BUS terminál"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Rohovládova Bělá, BUS terminál",
+       "to": "Sopřeč, socha svatého Václava",
+       "at": [
+        "15:48"
+       ],
+       "stops": [
+        "Rohovládova Bělá, BUS terminál",
+        "Vlčí Habřina",
+        "Vlčí Habřina, hostinec",
+        "Vyšehněvice",
+        "Žáravice",
+        "Sopřeč, hřiště",
+        "Sopřeč, socha svatého Václava"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Sopřeč, socha svatého Václava",
+       "to": "Rohovládova Bělá, BUS terminál",
+       "at": [
+        "16:07"
+       ],
+       "stops": [
+        "Sopřeč, socha svatého Václava",
+        "Sopřeč, hřiště",
+        "Žáravice",
+        "Vyšehněvice",
+        "Rohovládova Bělá, BUS terminál"
+       ],
+       "rt": 10
+      },
+      {
+       "fr": "Rohovládova Bělá, BUS terminál",
+       "to": "Přelouč, železniční stanice",
+       "at": [
+        "16:48"
+       ],
+       "stops": [
+        "Rohovládova Bělá, BUS terminál",
+        "Vlčí Habřina",
+        "Vlčí Habřina, hostinec",
+        "Vyšehněvice",
+        "Žáravice",
+        "Sopřeč, hřiště",
+        "Sopřeč, socha svatého Václava",
+        "Sopřeč, odbočka Strašov",
+        "Břehy, obecní úřad",
+        "Břehy, hostinec",
+        "Přelouč, autobusové nádraží",
+        "Přelouč, železniční stanice"
+       ],
+       "rt": 29
+      },
+      {
+       "fr": "Přelouč, železniční stanice",
+       "to": "Rohovládova Bělá, BUS terminál",
+       "at": [
+        "17:22"
+       ],
+       "stops": [
+        "Přelouč, železniční stanice",
+        "Přelouč, autobusové nádraží",
+        "Břehy, hostinec",
+        "Břehy, obecní úřad",
+        "Sopřeč, odbočka Strašov",
+        "Sopřeč, socha svatého Václava",
+        "Sopřeč, hřiště",
+        "Žáravice",
+        "Vyšehněvice",
+        "Rohovládova Bělá, BUS terminál"
+       ],
+       "rt": 21
+      }
+     ],
+     "why": "Rohovládova Bělá 14:56 to Přelouč, 15:20 back, 15:48 to Sopřeč, 16:07 back, 16:48 to Přelouč, železniční stanice, 17:22 back. All real minutes; 17 to 29 minutes a trip. One bus.",
+     "window": [
+      "14:50",
+      "17:50"
+     ]
+    }
+   ]
+  },
+  "655101": {
+   "core": [
+    "Přelouč, železniční stanice",
+    "Přelouč, Lipiny"
+   ],
+   "note": "One bus runs the town line all day. Each hour from 13:08: the railway station :08 through náměstí 17. listopadu, Pražská and Čáslavská to Lipiny, back at :25 (or :33) through Jihlavská and Kladenská škola, and at :54 a short round through the centre (Masarykovo and Pernštýnské náměstí). Some hours go to Štěpánov, hřbitov or Mělice instead (13:41, 15:39, 16:39; Mělice 12:48).",
+   "sim": [
+    {
+     "name": "MHD Přelouč",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Přelouč, železniční stanice",
+       "to": "Přelouč, Lipiny",
+       "at": [
+        8
+       ],
+       "stops": [
+        "Přelouč, železniční stanice",
+        "Přelouč, Račanská",
+        "Přelouč, náměstí 17. listopadu",
+        "Přelouč, Kladenská MŠ",
+        "Přelouč, Pardubická-centrum",
+        "Přelouč, Pražská",
+        "Přelouč, Čáslavská",
+        "Přelouč, Lipiny"
+       ],
+       "rt": 14
+      },
+      {
+       "fr": "Přelouč, Lipiny",
+       "to": "Přelouč, železniční stanice",
+       "at": [
+        25
+       ],
+       "stops": [
+        "Přelouč, Lipiny",
+        "Přelouč, Jihlavská",
+        "Přelouč, Pražská",
+        "Přelouč, Kladenská škola",
+        "Přelouč, Kladenská MŠ",
+        "Přelouč, náměstí 17. listopadu",
+        "Přelouč, Račanská",
+        "Přelouč, železniční stanice"
+       ],
+       "rt": 14
+      },
+      {
+       "fr": "Přelouč, železniční stanice",
+       "to": "Přelouč, železniční stanice",
+       "at": [
+        54
+       ],
+       "stops": [
+        "Přelouč, železniční stanice",
+        "Přelouč, Račanská",
+        "Přelouč, náměstí 17. listopadu",
+        "Přelouč, Kladenská MŠ",
+        "Přelouč, Pardubická-centrum",
+        "Přelouč, Masarykovo náměstí",
+        "Přelouč, Pernštýnské náměstí",
+        "Přelouč, železniční stanice"
+       ],
+       "rt": 12
+      }
+     ],
+     "why": "Railway station :08 to Lipiny (14 minutes), Lipiny :25 back (14 minutes), railway station :54 round the centre (12 minutes); each leg as the 16:08, 16:25 and 14:54. One bus."
+    }
+   ]
+  },
+  "000174": {
+   "core": [
+    "Pardubice, Hlavní nádraží",
+    "Hradec Králové, Terminál HD",
+    "Praha, ÚAN Florenc"
+   ],
+   "note": "Coach Praha – Hradec Králové – Pardubice – Poland – Ukraine, once a day each way; its stops in Czechia are Praha, Florenc and Černý Most, Hradec Králové and Pardubice. Pardubice 6:00 to Praha (8:30), Praha 8:30 to Pardubice (11:10), where it goes on abroad.",
+   "sim": [
+    {
+     "name": "000174",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Pardubice, Hlavní nádraží",
+       "to": "Praha, ÚAN Florenc",
+       "at": [
+        "6:00"
+       ]
+      },
+      {
+       "fr": "Praha, ÚAN Florenc",
+       "to": "Pardubice, Hlavní nádraží",
+       "at": [
+        "8:30"
+       ],
+       "lay": 0
+      }
+     ],
+     "why": "The real 6:00 from Pardubice (150 minutes) and 8:30 from Praha (160 minutes); the afternoon repeats are 14:00 and 16:30. One coach.",
+     "window": [
+      "6:00",
+      "11:30"
+     ]
+    }
+   ]
+  }
+ },
+ "unmodelled": {
+  "652": "Run by the buses of 650651 Dašice – Luže – Skuteč, which go to Hostovice as 652 and back between their own trips (Dašice 14:01 / 14:05, 15:07 / 15:08, 15:29 / 15:30). It is modelled with 650651 on the Chrudimsko sheet.",
+  "653": "Two morning trips (Pardubice 6:50, Dašice 8:05); its stops are on 608 and 609, Kostěnice on 652.",
+  "649": "Two trips, none in the afternoon (Luže 6:18 to Dašice, Dašice 11:57 to Chroustovice), run by a 609 bus; every stop is on the Chrudimsko lines.",
+  "000273": "On 15 December this coach calls in Czechia only at Praha, Brno, Olomouc and Ostrava, Svinov; Pardubice is on its stop list but on no trip. It belongs to the sheet of its Czech end away from Praha."
+ },
+ "coverage_exceptions": {
+  "Kostěnice, obecní úřad": "On 652, which is modelled with 650651 on the Chrudimsko sheet.",
+  "Kostěnice, železniční stanice": "On 652, which is modelled with 650651 on the Chrudimsko sheet.",
+  "Dašice, Mrazírny": "A Dašice stop on the 14:40 to Horní Jelení and the 16:27 from Dašice, which take another road through the town than the typed 609 trips; the other Dašice stops are on 609.",
+  "Brno, ÚAN Zvonařka": "Coach 000273, not modelled on this sheet.",
+  "Olomouc, autobusové nádraží": "Coach 000273, not modelled on this sheet.",
+  "Heřmanův Městec, bažantnice": "On 650604 of the Chrudimsko sheet.",
+  "Heřmanův Městec, Nový Dvůr": "On 650604 of the Chrudimsko sheet.",
+  "Heřmanův Městec, Nová Doubrava": "On 650604 of the Chrudimsko sheet.",
+  "Rozhovice, Doubrava": "On 650604 of the Chrudimsko sheet.",
+  "Rozhovice, obecní úřad": "On 650604 of the Chrudimsko sheet.",
+  "Bylany, odbočka": "On 650604 of the Chrudimsko sheet.",
+  "Třibřichy, hostinec": "On 650604 of the Chrudimsko sheet.",
+  "Třibřichy": "On 650604 of the Chrudimsko sheet.",
+  "Dřenice": "On 650604 of the Chrudimsko sheet.",
+  "Mikulovice, Blato": "On 650604 of the Chrudimsko sheet.",
+  "Heřmanův Městec, Pokorného": "On 650604 of the Chrudimsko sheet.",
+  "Kostelec u Heřm.Městce, pila": "On 650604 of the Chrudimsko sheet.",
+  "Kostelec u Heřm.Městce, obecní úřad": "On 650604 of the Chrudimsko sheet.",
+  "Kostelec u Heřm.Městce, železniční zastávka": "On 650604 of the Chrudimsko sheet.",
+  "Kostelec u Heřm.Městce, Tasovice": "On 650604 of the Chrudimsko sheet.",
+  "Prachovice, ZŠ": "On 650604 of the Chrudimsko sheet.",
+  "Prachovice, hájovna": "On 650604 of the Chrudimsko sheet.",
+  "Třemošnice, Starý Dvůr": "On 650604 of the Chrudimsko sheet.",
+  "Třemošnice, Podhradí, odbočka": "On 650604 of the Chrudimsko sheet.",
+  "Třemošnice, čerpací stanice": "On 650604 of the Chrudimsko sheet.",
+  "Třemošnice, autobusová stanice": "On 650604 of the Chrudimsko sheet.",
+  "Prachovice, záv.": "On 650604 of the Chrudimsko sheet.",
+  "Třemošnice, Skoranov": "On 650604 of the Chrudimsko sheet.",
+  "Třemošnice, Kubíkovy Duby, Skalka": "On 650604 of the Chrudimsko sheet.",
+  "Třemošnice, Kubíkovy Duby, Křížovka": "On 650604 of the Chrudimsko sheet.",
+  "Běstvina, zámek": "On 650604 of the Chrudimsko sheet.",
+  "Chroustovice, Poděčely, odbočka": "On 620782 of the Chrudimsko sheet.",
+  "Chroustovice, Lhota u Chr.": "On 620782 of the Chrudimsko sheet.",
+  "Rosice, Bor u Chroustovic": "On 620782 of the Chrudimsko sheet.",
+  "Rosice, Synčany": "On 620782 of the Chrudimsko sheet.",
+  "Rosice, Brčekoly": "On 620782 of the Chrudimsko sheet.",
+  "Chroustovice, Městec": "On 620782 of the Chrudimsko sheet."
+ },
+ "owner_checks": [],
+ "network_state": [
+  [
+   "in",
+   "Timetables valid from 13 December 2026",
+   "Every line runs its regular timetable; no diversion is in force on 15 December."
+  ]
+ ]
+}

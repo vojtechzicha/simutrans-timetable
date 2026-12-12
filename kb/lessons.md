@@ -726,3 +726,11 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   coming (an hourly line coupled with a three-hourly one); the real last stop missing at Polička (the pipeline's `terminus_alias` hid it and the
   coverage check could not see it); 880 and 882, whose buses swap in all four afternoon rounds; a change list that told the owner to remove a
   correct stop; and a sentence read as a stop name. A stop merged for the pipeline's sake still goes in the stop list.
+- **11 Dec (Pardubický kraj):** each new sheet had a designer, then an independent verifier, then one check across the kraj. The verifiers found
+  on every sheet something the owner would have built wrong (ghost trips and two buses on one real trip on Pardubicko's 610, lines already in
+  the save shown as new on Orlickoústecko, an outstation line timed at the outbound rate on Chrudimsko). The kraj check found what no single
+  sheet could: a bus that switches line across two sheets typed on neither, a line on no sheet (Přelouč town line), and plan ties that would
+  have put a designed train on a second sheet. Keep all three checks for every kraj.
+- **11 Dec:** the roster labelled every operator but three as BusLine Pardubicko, and gave each sheet its buses alone, so a bus could be on two
+  sheets. Operators now come from the timetable; buses are handed out sheet by sheet (`--after`), and where an operator has no free bus left
+  the page says "extra" and counts them.
