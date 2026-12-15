@@ -98,6 +98,8 @@ variants on 7 Dec).
   anchors, a run of the whole timetable on the copy, then the result beside the owner's saves under a new name, never over one.
 - **Pardubice centrum counts as built** (owner, 15 Dec 2026: "I'll build Pardubice centrum before using this sheet, count as existing"): no built part ends at
   Pardubice hl. n. for its sake any more. It has two tracks, as in reality; how the trains fit is in `mirror/pipeline/local-rail/jr27_notes/trutnovsko.md`.
+- **Holding a train until the next station has a free track** (owner's question, 15 Dec 2026; tested, no code change): P at the platform it leaves, an LT at **both** ends of the track in
+  between, no other signal on the way. With an LT only at the far station the train leaves and waits in front of it. The station that holds needs spare platforms for trains coming back.
 - **Praha – Benešov – Tábor is double track** (owner, 2 Dec 2026); Heřmaničky is a halt, not a station, so nothing can be
   timed to wait there. `check_track.py` infers single track wherever real trains never meet on open line: on a line the owner
   says is double track, its open-line flags are false; ask before acting on a flag on an unknown line.

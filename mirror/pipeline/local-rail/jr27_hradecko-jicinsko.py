@@ -58,7 +58,7 @@ LINES = [
         'id': 'l031j', 'name': '031 Jaroměř', 'area': A_031, 'svc': [None, '5206'], 'every': 120, 'inv_svcs': {None, '5206'},
         'rep_out': '2830', 'rep_in': '2835', 'min_turn': 5,  # Jaroměř: in :57, out :02
         'wait_points': {('out', SM): 'crossing with 032 to Hradec Králové', ('in', SM): 'crossing with 032 from Hradec Králové'},
-        'notes': ['In the save it is Sp031 (Pardubice hl. n. – Hradec Králové, no timetable, no trains). Put Pardubice centrum first and keep both Pardubice hl. n. entries as ordinary stops without a timetable. After Hradec Králové add Předměřice nad Labem, Lochenice, Smiřice, Černožice, Semonice, Jaroměř and the same back, with a second Hradec Králové entry. Minimum load 0 everywhere.',
+        'notes': ['In the save it is Sp031 (Pardubice hl. n. – Hradec Králové, no timetable, no trains). Put Pardubice centrum first. Move both Pardubice hl. n. entries from tracks 2 and 36, which end in the station, to through tracks (6 out, 8 back), as ordinary stops without a timetable. After Hradec Králové add Předměřice nad Labem, Lochenice, Smiřice, Černožice, Semonice, Jaroměř and the same back, with a second Hradec Králové entry. Minimum load 0 everywhere.',
                   'Every 2 h from Pardubice centrum at S:05 (Sp) and from Jaroměř at L:02 (Os). One train, as in reality.',
                   'It stands 10 min at Hradec Králové going out and 7 min coming back.',
                   'Turns: 5 min at Jaroměř, 13 min at Pardubice centrum.',
