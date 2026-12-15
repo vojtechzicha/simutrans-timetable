@@ -734,3 +734,13 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **11 Dec:** the roster labelled every operator but three as BusLine Pardubicko, and gave each sheet its buses alone, so a bus could be on two
   sheets. Operators now come from the timetable; buses are handed out sheet by sheet (`--after`), and where an operator has no free bus left
   the page says "extra" and counts them.
+
+## 15 Dec — Trutnovsko, first part
+- **15 Dec:** "Do we have R10 2027?" → a draft existed in the working folder while "PID: all lines" said R10 was modelled on Trains PID: the index counts a
+  line as modelled when a rail sheet's text names it, and the S2 notes do. On a per-kraj page only card names count. Check a claim on an index page
+  against the card itself.
+- **15 Dec:** "Could you do skeleton railway from Hradec Králové to Jaroměř … the skeleton you built yourself for Jihlava … we could try coupling/uncoupling"
+  → track, sheet and coupling in one go. The drafts said "no split proven" because only the timetable data had been read; vagonweb showed two. Read it
+  before a design is called finished. Test a timetable with every line that shares the track, at real train counts, not with one train.
+- **15 Dec:** the working folder holds the sheets of the paused kraj rollout, and `pnpm sync` would have published all of them. Run `pnpm sync -- --dry` first; to
+  publish one sheet, sync in a fresh clone and take over only its files and its entry in `data/sheets.json`.

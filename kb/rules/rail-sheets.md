@@ -63,7 +63,10 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
 hands coaches to another train, is modelled with the fork's coupling ([fork-schedule.md](fork-schedule.md) "Coupling"; worked designs:
 R18 + R18 Luhačovice, S4 Ústí + 2nd unit), not as two trains that only meet. Ask it of every train line before designing: which
 units or coaches go to another end than the rest? Where to look: the planned composition on vagonweb (read in the owner's Chrome), the
-carrier's timetable notes, and trains in JR data that share a path and the same minutes and then part. A card says which part couples,
+carrier's timetable notes, and trains in JR data that share a path and the same minutes and then part. JR data does not show coaches that stay
+behind, nor the second train of a pair before it parts: R10 (four coaches Praha – Trutnov, the rest only to Hradec Králové) and Sp 032 (a Svoboda
+and a Broumov unit to Starkoč) were both invisible there and plain on vagonweb. Coaches that stay behind get a line of their own with the engine of
+their part, coupled with the through train (R10 Hradec coaches with R10 Trutnov). A card says which part couples,
 where, how long it waits, and which unit goes where. The limit is fewer than 256 schedule entries per line.
 
 ## Engineering works (14 Oct 2026)
@@ -89,6 +92,10 @@ variants on 7 Dec).
 - **"No train in the save goes there" is not a track end** for a line the owner is building: model it to its real terminus and say
   on the card what has to be built (R9 to Jihlava město, owner, 10 Dec 2026).
 - **Havlíčkův Brod – Jihlava – Jihlava město is built** (owner, 11 Dec 2026): 225 Jihlava on Trains PID, R9 Jihlava on the long-distance sheet.
+- **Hradec Králové – Jaroměř is built as a skeleton** (owner's request, 15 Dec 2026; save `Hradec-Jaromer`): single track with wires, 3 tracks at
+  Předměřice nad Labem and Smiřice, 4 platform tracks at Jaroměř, where the track now ends. Built by script into a copy of the save:
+  `simutrans-map/tools/hradec-jaromer/gen.py` (as `tools/r9-jihlava`): private engine clone with the harness patch, route and stations from the corridor
+  anchors, a run of the whole timetable on the copy, then the result beside the owner's saves under a new name, never over one.
 - **Praha – Benešov – Tábor is double track** (owner, 2 Dec 2026); Heřmaničky is a halt, not a station, so nothing can be
   timed to wait there. `check_track.py` infers single track wherever real trains never meet on open line: on a line the owner
   says is double track, its open-line flags are false; ask before acting on a flag on an unknown line.

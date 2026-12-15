@@ -113,6 +113,9 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
   one runs more often than the other, type its whole round over the longer interval and set "Couple with" only at the one entry where
   the partner really comes (018 Vysoké Mýto with 018 Litomyšl, both every 180). Read in the engine code on 11 Dec 2026, not yet
   tried in the game.
+- **Tried on a copy of the save** (15 Dec 2026, R10 Trutnov + R10 Hradec coaches, 21 game hours): the pair parts at Hradec Králové, the coaches wait there and
+  leave with the next through train on time, although that train comes in from the other side and onto another track (the game moves the coaches behind
+  it, so that track must hold both).
 - In the game, all-stops trains run faster than reality: give long all-stops runs intermediate timing points at stations with
   passing tracks.
 

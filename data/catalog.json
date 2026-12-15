@@ -5966,6 +5966,30 @@
      "note": "first page of the Pardubický kraj, after the independent and kraj checks"
     }
    ]
+  },
+  {
+   "file": "Trutnovsko.html",
+   "name": "Trutnovsko (trains, first part)",
+   "status": "active",
+   "modes": [
+    "rail"
+   ],
+   "region": "Královéhradecký kraj",
+   "kind": "kraj",
+   "planId": "trutnovsko",
+   "summary": "The trains that run now that the track reaches Jaroměř: R10 with its coupled Hradec coaches, 031, R14 (Arriva), 032, and 020 and V41 around Chlumec nad Cidlinou.",
+   "pipeline": "pipeline/kraj",
+   "build": "RAIL_YEAR=2027 RAIL_PART=<W>/pipeline/kraj/data/<part>_rail.json python3 local-rail/jr27_<part>.py for trutnovsko, hradecko-jicinsko, r14; python3 kraj/build.py trutnovsko; python3 kraj/check.py trutnovsko",
+   "vehicleDay": "2026 compositions (vagonweb, read 15 Dec 2026)",
+   "networkDate": "11–15 Jan 2027",
+   "notes": "First part of the per-kraj sheet (kb/plan-per-kraj.md), trains only. 020, 031 Jaroměř, 031 Os and V41 move to Hradecko · Jičínsko and R14 to Liberecko when those sheets come; carry their marks. The track Hradec Králové – Jaroměř is in the save Hradec-Jaromer.",
+   "publishes": [
+    {
+     "at": "2026-12-15T18:10:00.000Z",
+     "version": 1,
+     "note": "R10, 031, R14, 032, 020 and V41"
+    }
+   ]
   }
  ]
 }

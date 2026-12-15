@@ -1,0 +1,103 @@
+{
+ "slug": "trutnovsko",
+ "page_title": "Trutnovsko",
+ "output": "Trutnovsko.html",
+ "title": "Trutnovsko",
+ "eyebrow": "Královéhradecký kraj · trains: timetable of 11–15 Jan 2027",
+ "lede": "The first part of Trutnovsko: the trains you can run now that the track reaches Jaroměř, and the trains between Hradec Králové, Chlumec nad Cidlinou and Kolín. The buses and the other trains of the okres come later.",
+ "stats": [],
+ "how": [
+  "<b>Typing the trains.</b> Scheduling tab, calendar on: Departure every, Offset. Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120, automatic on 020. L = odd hours, S = even hours."
+ ],
+ "groups": [
+  {
+   "id": "r10",
+   "label": "R10",
+   "title": "Praha – Hradec Králové – Trutnov",
+   "mode": "rail",
+   "cards": [
+    [
+     "@trutnovsko_rail",
+     "r10t",
+     {}
+    ],
+    [
+     "@trutnovsko_rail",
+     "r10k",
+     {}
+    ],
+    [
+     "@trutnovsko_rail",
+     "r10h",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "jar",
+   "label": "Jaroměř",
+   "title": "Pardubice – Hradec Králové – Jaroměř",
+   "mode": "rail",
+   "sub": "The Os Pardubice – Hradec Králové every hour are 031 Stéblová and 031 Pohřebačka on <a href=\"/sheet/pardubicko\" target=\"_top\">Pardubicko</a>.",
+   "cards": [
+    [
+     "@hradecko-jicinsko_rail",
+     "l031j",
+     {}
+    ],
+    [
+     "@hradecko-jicinsko_rail",
+     "l031h",
+     {}
+    ],
+    [
+     "@r14_rail",
+     "r14",
+     {}
+    ],
+    [
+     "@trutnovsko_rail",
+     "l032",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "chl",
+   "label": "Chlumec",
+   "title": "Hradec Králové – Chlumec nad Cidlinou – Kolín",
+   "mode": "rail",
+   "cards": [
+    [
+     "@hradecko-jicinsko_rail",
+     "l020",
+     {}
+    ],
+    [
+     "@hradecko-jicinsko_rail",
+     "l040",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "game",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"game\">In the game</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Track Hradec Králové – Jaroměř:</b> single track with wires, 100 km/h, from your stub north of Hradec Králové. Předměřice nad Labem and Smiřice have 3 tracks, so trains can pass; Lochenice, Černožice and Semonice have one platform. Jaroměř has 4 platform tracks (3, 1, 2, 4 from the north) and 4 sidings, and a stub towards Trutnov and Liberec. It is in its own save, <b>Hradec-Jaromer</b>.</li><li><b>Order for R10:</b> set up R10/1 (R10 Trutnov) first, then R10/1a (R10 Hradec coaches), because R10/1a couples with R10/1.</li><li><b>Trains:</b> R10 Trutnov 3, R10 Hradec coaches 2, R10 Hradec 2, 031 Jaroměř 1, 031 Os 1, R14 1, 032 1, V41 2; 020 keeps its 2.</li><li><b>Hradec Králové hl. n.:</b> trains to Jaroměř cannot use the short track N1A/1 (it ends in the station); 020 and the Os to Pardubice can.</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Vehicles</b> are the trains of 2026; the 2027 ones are not published yet.</li><li><b>R10 Hradec coaches</b> wait at the platform in Hradec Králové, not at your odstavné nádraží: the train they join comes in 5 min after they do.</li><li><b>V41</b> has no real train that ends at Chlumec nad Cidlinou: until the track reaches Trutnov its 2 trains wait 1 h 13 min there and 1 h 40 min at Kolín. You can leave it out until then.</li></ul>"
+  },
+  {
+   "id": "notmodelled",
+   "nav": "Not modelled",
+   "html": "<h2 id=\"notmodelled\">Not modelled</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>R10:</b> Hradec Králové 6:03 – Trutnov (early).</li><li><b>031:</b> the Sp Pardubice centrum – Hradec Králové only, 6:35, 7:35 and 20:05.</li><li><b>032:</b> the evening Sp Hradec Králové 21:04 and 22:04 – Trutnov and Trutnov 20:43 – Hradec Králové; Svoboda nad Úpou 5:24 – Pardubice centrum; the early Os.</li><li><b>Sp Hradec Králové 14:20 – Meziměstí</b> and Meziměstí 5:56 – Hradec Králové, once a day each.</li><li><b>020:</b> the Os Hradec Králové – Týniště nad Orlicí (– Borohrádek), 5 out and 5 back a day.</li><li><b>V41:</b> Chlumec nad Cidlinou 9:32 – Trutnov, Velký Osek 6:58 – Trutnov, Trutnov 6:15 and 18:21 – Chlumec, and the early Os Chlumec – Velký Osek – Dobšice nad Cidlinou.</li></ul>"
+  }
+ ]
+}

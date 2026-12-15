@@ -3,7 +3,7 @@
 The owner, 1 Nov 2026: "all PID lines should be in". Every route of the PID GTFS (data/derived/lines.json, all modes) is
 listed with where it is modelled: an oblast sheet of this pipeline (modelled, or listed with the reason), the Prague bus
 sheet (city lines 100-299, its regional companions, and its extra city lines: X lines, IKEA, AE, BB1, BB2), the Prague tram sheet (trams, metro, ferries, funicular), the
-Prague trolleybus sheet, a rail sheet (a line is taken as on a rail sheet when the sheet's page names it), or no sheet,
+Prague trolleybus sheet, a rail sheet (a line is taken as on a rail sheet when the sheet's page names it; on a per-kraj page when a card is named after it), or no sheet,
 with the reason. Sheet links are the artifact URLs in config.index.sheets.
 """
 import collections, html, json, os, re
@@ -34,9 +34,15 @@ for name, sh in IX['sheets'].items():
     if sh.get('mode') != 'rail' or not sh.get('file'): continue
     p = os.path.join(PROJECT, sh['file'])
     if not os.path.exists(p): continue
-    t = re.sub(r'<[^>]+>', ' ', open(p, encoding='utf-8').read())
+    h = open(p, encoding='utf-8').read()
+    if sh.get('by_card'):  # a per-kraj page: only the lines its cards are named after, and then no other sheet that just mentions the line (R10)
+        t = ' | '.join(re.findall(r'<a class="badge[^"]*" href="#t-[^"]+">([^<]*)</a>', h))
+    else: t = re.sub(r'<[^>]+>', ' ', h)
     for v in L.values():
         if v['mode'] == 'rail' and re.search(r'(?<![\w/])' + re.escape(v['short']) + r'(?![\w])', t): rail_on[v['short']].append(name)
+for k, v in rail_on.items():
+    own = [n for n in v if IX['sheets'][n].get('by_card')]
+    if own: rail_on[k] = own
 
 def where(v):
     """(status, sheet name or None, text)"""
