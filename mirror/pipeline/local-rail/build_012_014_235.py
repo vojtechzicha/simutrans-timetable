@@ -440,7 +440,9 @@ def build_line(L, by_num, workday):
             nm = [s_['name'] for s_ in r['stops']]
             if o not in nm or de not in nm or nm.index(o) > nm.index(de):
                 return False
-            if L.get('real_cat') and cat_of(r, L) != L['real_cat']:  # 225: the Sp share the Os trains' ends and svc None
+            rc = L.get('real_cat')  # 225: the Sp share the Os trains' ends and svc None; a dict gives it per leg (238: Os and Sp on one circuit)
+            rc = rc.get(legs_n[k]) if isinstance(rc, dict) else rc
+            if rc and cat_of(r, L) != rc:
                 return False
             return (o in cut_at or nm[0] == o) and (de in cut_at or nm[-1] == de)
         rs = [r for r in workday if r['svc'] in svcs and match(r)]

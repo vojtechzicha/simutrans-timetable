@@ -5,16 +5,18 @@ Part JSON: `RAIL_YEAR=2027 RAIL_PART=<W>/pipeline/kraj/data/chrudimsko_rail.json
 
 | Card | Route | Every | Round trip | Vehicles | Trains | In the save |
 |---|---|---|---|---|---|---|
-| 238 Skuteč (l238s) | Pardubice centrum – Chrudim – Žďárec u Skutče – Skuteč | 60 | 3 h | 3 | Os 5341 / 5342 | part: Pardubice hl. n. – Medlešice (Os238/1, empty) |
-| 238 Sp (l238sp) | Pardubice centrum – Chrudim – Hlinsko v Čechách – Havlíčkův Brod | 60 | 5 h | 5 | Sp 2811 / 2814 | part (to Medlešice, where it does not stop): no built part |
+| 238 (l238) | Pardubice centrum – Skuteč – Pardubice centrum – Havlíčkův Brod – Pardubice centrum (one circuit) | 60 each branch | 7 h | 7 | Os 5341 / 5342, Sp 2811 / 2814 | part: Pardubice hl. n. – Medlešice (Os238/1, empty) |
 | 016 (l016) | Chrudim – Moravany | 120 | 2 h | 1 | Os 25050 / 25051 | not built (Moravany only) |
 
-Built part l238s-built: Pardubice hl. n. – Medlešice (Os 5341 / 5342 cut), every 60, 2 vehicles for a 15-min run: it waits 40 min at Medlešice
+Built part l238-built: Pardubice hl. n. – Medlešice (Os 5341 / 5342 cut), every 60, 2 vehicles for a 15-min run: it waits 40 min at Medlešice
 and 49 min at Pardubice hl. n. Recommended only if the owner wants Pardubice závodiště, Staré Jesenčany and Medlešice served before the line goes on.
 
 No built card moves here.
 
 #### Design
+- **15 Dec 2026: 238 Skuteč and 238 Sp are one circuit** (owner: yes). Pardubice centrum has two tracks, and as two lines the trains waited 41 and 47 min there; in turn they
+  wait 15 (:39 – :54) and 13 min (:07 – :20). Both are single 847 units (vagonweb 2026: Sp 1456, 1457, Os 5336, 5341). No typed value changed, 7 vehicles instead of 8.
+  The swap is inferred from the minutes. Below, "238 Skuteč" and "238 Sp" are the two halves.
 - **238 Skuteč:** Pardubice centrum :20, Skuteč :27 (the real :27 / :30 alternate; all leave Chrast u Chrudimi at :00). Real 5-min turn at
   Skuteč (min_turn 4: the arrival is :22½). Single track from Pardubice-Rosice: crossings timed at Chrudim (238 Sp both ways), Chrast u
   Chrudimi (the two 238 Skuteč trains; the train to Pardubice waits 10 min) and Žďárec u Skutče (238 Sp to Pardubice). The train to
@@ -67,6 +69,5 @@ On this part's cards 40 (238 Skuteč 11, 238 Sp 15, 016 14); elsewhere 68; not m
 Not checked (no browser here). To check: ČD notices for 238, 016.
 
 #### Vehicles to look up (vagonweb, 2026 pages)
-- 238 Skuteč: Os 5341 / 5342 (Pardubice 15:20, Skuteč 16:27); also whether the unit runs on as 261 Os 15309 to Svitavy.
-- 238 Sp: Sp 2811 / 2814 (Pardubice 15:54, Havlíčkův Brod 16:10); whether Sp and Os units swap at Pardubice.
+- 238: done, 847 (15 Dec 2026). Still open: whether the unit runs on as 261 Os 15309 to Svitavy.
 - 016: Os 25050 / 25051 (Chrudim 14:23, Moravany 15:05).

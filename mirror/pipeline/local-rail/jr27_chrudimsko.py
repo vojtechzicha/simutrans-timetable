@@ -1,19 +1,16 @@
 """JR2027 part: the trains of okres Chrudim for the Chrudimsko sheet (11 Dec 2026), built like jr27_svitavsko.py.
 
-New cards: 238 Skuteč (Os Pardubice centrum – Chrudim – Skuteč), 238 Sp (Pardubice centrum – Chrudim – Hlinsko – Havlíčkův Brod),
-016 (Chrudim – Moravany). No built card moves here. Inventory, the save's state and checks: jr27_notes/chrudimsko.md.
+New cards: 238 (one circuit Pardubice centrum – Skuteč – Pardubice centrum – Havlíčkův Brod – Pardubice centrum, Os and Sp in turn; until 15 Dec 2026 two
+lines, 238 Skuteč and 238 Sp), 016 (Chrudim – Moravany). No built card moves here. Inventory, the save's state and checks: jr27_notes/chrudimsko.md.
 
 JR2027, Mon–Fri 11–15 Jan 2027. okres_inventory() stops the build when a workday train that stops anywhere in okres Chrudim is on no
 card of this part and not in ELSEWHERE / NOT_HERE.
 
 Design:
-- 238 Skuteč: hourly in the afternoon (Pardubice centrum :20, Skuteč :27); real 5-min turn at Skuteč. 3 vehicles.
-- 238 Sp: hourly (Pardubice centrum :54, Havlíčkův Brod :10). 5 vehicles. The Os Pardubice – Havlíčkův Brod / Hlinsko run in the
-  morning and evening only; the Sp slots cover them.
+- 238: hourly on both branches (Pardubice centrum :20 and :54), 7 h round trip, 7 vehicles. One circuit because Pardubice centrum has two tracks
+  (owner, 15 Dec 2026): turns of 15 and 13 min there instead of 41 and 47. Both trains are single 847 units (vagonweb 2026).
 - 016: every 2 h (Chrudim S:23, Moravany L:05), 1 vehicle.
-The save has the 238 track from Pardubice hl. n. to Medlešice (Os238/1, an empty placeholder) and no Pardubice centrum: 238 Skuteč
-gets a Full line and a Built part (Pardubice hl. n. – Medlešice). The Sp stops at no built station beyond Pardubice-Rosice, so it has
-no Built part.
+The save has the 238 track from Pardubice hl. n. to Medlešice (Os238/1, an empty placeholder): 238 has a Full line and a Built part (Pardubice hl. n. – Medlešice).
 """
 import os
 import sys
@@ -38,40 +35,34 @@ SKUTEC = {d: [r['num'] for r in _w if base.cat_of(r, {}) == 'Os' and (r['stops']
 
 LINES = [
     {
-        'id': 'l238s', 'name': '238 Skuteč', 'area': A_238, 'svc': None, 'every': 60, 'real_cat': 'Os',
-        'rep_out': '5341', 'rep_in': '5342', 'min_turn': 4,  # Skuteč: in :22, out :27
-        'wait_points': {('out', CH): 'crossing with 238 Sp to Pardubice', ('out', CR): 'crossing with the train to Pardubice',
-                        ('out', ZD): 'crossing with 238 Sp to Pardubice',
-                        ('in', CR): 'crossing with the train to Skuteč', ('in', CH): 'crossing with 238 Sp to Havlíčkův Brod'},
-        'notes': ['Every hour from Pardubice centrum at :20 and from Skuteč at :27 (the real trains leave Skuteč at :27 or :30 and all leave Chrast u Chrudimi at :00).',
-                  'Single track from Pardubice-Rosice nad Labem. Going out it crosses 238 Sp at Chrudim and Žďárec u Skutče and the train back at Chrast u Chrudimi. Going back it waits 10 min at Chrast u Chrudimi, crosses 238 Sp at Chrudim, and waits 2 min at Cejřov hláska (between Vrbatův Kostelec and Prosetín, no passenger stop) for 238 Sp going out: that passing loop must be built.',
-                  'Turns: 5 min at Skuteč, 41 min at Pardubice centrum.',
-                  'Pardubice centrum is not in the save: it is 2 min beyond Pardubice hl. n.',
-                  'Vehicles: ČD 847 RegioFox, one unit.', LEAVE[60]],
-    },
-    {
-        'id': 'l238s-built', 'name': '238 Skuteč (built part)', 'area': A_238, 'svc': 'none', 'every': 60,
-        'legs': [{'cut': ('5341', PH, ME)}, {'cut': ('5342', ME, PH)}], 'cut_at': [PH, ME], 'extra_real': SKUTEC,
-        'temporary': 'built part', 'same_vehicles_as': '238 Skuteč', 'inv_svcs': {'built part: the full line has the inventory'},
-        'wait_points': {},
-        'notes': ['The part the save has now: Pardubice hl. n. – Medlešice (Os238/1, no trains yet). Every hour on the real minutes of 238 Skuteč.',
-                  'It waits 40 min at Medlešice and 49 min at Pardubice hl. n., so 2 trains for a 15-min run. Build it only if you want the three stations served before the line goes on to Chrudim.',
-                  'Vehicles: ČD 847 RegioFox, one unit.', LEAVE[60]],
-    },
-    {
-        'id': 'l238sp', 'name': '238 Sp', 'area': A_238, 'svc': None, 'every': 60, 'real_cat': 'Sp',
-        'rep_out': '2811', 'rep_in': '2814',
-        'wait_points': {('out', CH): 'crossing with 238 Skuteč to Pardubice', ('out', CR): 'crossing with the train to Pardubice',
-                        ('out', 'Chotěboř'): 'crossing with the train to Pardubice',
-                        ('in', 'Chotěboř'): 'crossing with the train to Havlíčkův Brod', ('in', HL): 'crossing with the train to Havlíčkův Brod',
-                        ('in', CR): 'crossing with the train to Havlíčkův Brod',
-                        ('in', ZD): 'crossing with 238 Skuteč to Skuteč', ('in', CH): 'crossing with 238 Skuteč to Skuteč'},
-        'notes': ['Every hour from Pardubice centrum at :54 and from Havlíčkův Brod at :10.',
-                  'Single track: the Sp trains cross each other at Chrast u Chrudimi, Hlinsko v Čechách (6 min going out, 3 min going back) and Chotěboř, and 238 Skuteč at Chrudim, Žďárec u Skutče and the Cejřov hláska passing loop (no stop).',
-                  'Turns: 20 min at Havlíčkův Brod, 47 min at Pardubice centrum.',
+        'id': 'l238', 'name': '238', 'area': A_238, 'svc': None, 'every': 60, 'real_cat': {'5341': 'Os', '5342': 'Os', '2811': 'Sp', '2814': 'Sp'}, 'circuit': True,
+        'legs': ['5341', '5342', '2811', '2814'],
+        'turns': [4, 5, 5, 5],  # Skuteč in :22, out :27; Pardubice centrum :39 - :54 and :07 - :20
+        'wait_points': {('5341', CH): 'crossing with the Sp to Pardubice', ('5341', CR): 'crossing with the Os to Pardubice',
+                        ('5341', ZD): 'crossing with the Sp to Pardubice',
+                        ('5342', CR): 'crossing with the Os to Skuteč', ('5342', CH): 'crossing with the Sp to Havlíčkův Brod',
+                        ('2811', CH): 'crossing with the Os to Pardubice', ('2811', CR): 'crossing with the Sp to Pardubice',
+                        ('2811', 'Chotěboř'): 'crossing with the Sp to Pardubice',
+                        ('2814', 'Chotěboř'): 'crossing with the Sp to Havlíčkův Brod', ('2814', HL): 'crossing with the Sp to Havlíčkův Brod',
+                        ('2814', CR): 'crossing with the Sp to Havlíčkův Brod',
+                        ('2814', ZD): 'crossing with the Os to Skuteč', ('2814', CH): 'crossing with the Os to Skuteč'},
+        'notes': ['One line, two round trips in turn: Pardubice centrum – Skuteč and back (Os), then Pardubice centrum – Havlíčkův Brod and back (Sp). Pardubice centrum is in the schedule twice: :20 to Skuteč, :54 to Havlíčkův Brod, each every hour.',
+                  'So the trains stand at Pardubice centrum only 15 and 13 min and fit on one of its two tracks with 031 Jaroměř and R14. As two lines they would wait 41 and 47 min and need 8 trains.',
+                  'Every hour from Skuteč at :27 (the real trains leave at :27 or :30 and all leave Chrast u Chrudimi at :00) and from Havlíčkův Brod at :10.',
+                  'Single track from Pardubice-Rosice nad Labem, with crossings at Chrudim, Chrast u Chrudimi, Žďárec u Skutče, Hlinsko v Čechách and Chotěboř. The Os from Skuteč waits 10 min at Chrast u Chrudimi, and 2 min at Cejřov hláska (between Vrbatův Kostelec and Prosetín, no passenger stop) for the Sp to Havlíčkův Brod: that passing loop must be built.',
+                  'Turns: 5 min at Skuteč, 20 min at Havlíčkův Brod, 15 and 13 min at Pardubice centrum.',
                   'The Os Pardubice – Havlíčkův Brod and Pardubice – Hlinsko v Čechách run in the morning and evening, outside these hours.',
-                  'Pardubice centrum is not in the save. The save has this track to Medlešice only, where the Sp does not stop, so it has no built part.',
-                  'Vehicles: type not known yet.', LEAVE[60]],
+                  'Vehicles: ČD 847 RegioFox, one unit.', LEAVE[60]],
+    },
+    {
+        'id': 'l238-built', 'name': '238 (built part)', 'area': A_238, 'svc': 'none', 'every': 60,
+        'legs': [{'cut': ('5341', PH, ME)}, {'cut': ('5342', ME, PH)}], 'cut_at': [PH, ME], 'extra_real': SKUTEC,
+        'temporary': 'built part', 'same_vehicles_as': '238', 'inv_svcs': {'built part: the full line has the inventory'},
+        'wait_points': {},
+        'notes': ['The part the save has now: Pardubice hl. n. – Medlešice (Os238/1, no trains yet). Every hour on the real minutes of the Os to Skuteč.',
+                  'It waits 40 min at Medlešice and 49 min at Pardubice hl. n., so 2 trains for a 15-min run. Build it only if you want the three stations served before the line goes on to Chrudim.',
+                  'Turn it at Pardubice hl. n., not at Pardubice centrum: two tracks there have no room for such a long wait.',
+                  'Vehicles: ČD 847 RegioFox, one unit.', LEAVE[60]],
     },
     {
         'id': 'l016', 'name': '016', 'area': A_016, 'svc': None, 'every': 120,
@@ -85,8 +76,7 @@ LINES = [
 ]
 
 STATE = {
-    'l238s': {'state': 'part', 'stations': [PH, RO, 'Pardubice závodiště', 'Staré Jesenčany', ME], 'save_line': 615},
-    'l238sp': {'state': 'part', 'stations': [PH, RO], 'save_line': 615, 'built_part': None},
+    'l238': {'state': 'part', 'stations': [PC, PH, RO, 'Pardubice závodiště', 'Staré Jesenčany', ME], 'save_line': 615},
     'l016': {'state': 'none', 'stations': [MO], 'save_line': None},
 }
 
@@ -154,7 +144,8 @@ LISTED = both(
     # 238: the Sp and the Os to Havlíčkův Brod / Hlinsko share Pardubice centrum – Žďárec u Skutče with 238 Skuteč;
     # the short trains end at Chrudim or Slatiňany; 261 (Svitavsko) runs Skuteč – Žďárec u Skutče
     (PC, ZD), (PC, CH), (PC, 'Slatiňany'), (PH, CH), (ZD, PC), (SK, ZD), (PC, RO), (PH, RO),
-    # 238 Sp: the Os Havlíčkův Brod – Pardubice / Hlinsko, and Havlíčkův Brod – Hlinsko (Havlíčkobrodsko)
+    # 238: the morning and evening Os Pardubice – Havlíčkův Brod / Hlinsko, and Havlíčkův Brod – Hlinsko (Havlíčkobrodsko)
+    (PC, HB), (PC, HL),
     (HB, ZD), (HB, HL), (ZD, HL), (CH, 'Slatiňany'),
     # the Sp Trutnov – Pardubice (Trutnovsko) on Pardubice hl. n. – Pardubice centrum
     (PH, PC),
@@ -166,8 +157,8 @@ NOT_MODELLED = [
     '<b>Havlíčkův Brod – Hlinsko v Čechách:</b> on the Havlíčkobrodsko sheet. <b>Čáslav – Třemošnice:</b> on the Kutnohorsko sheet.',
 ]
 SHARED = {
-    A_238: ['From Pardubice centrum every hour: :20 238 Skuteč, :54 238 Sp. Back into Pardubice centrum at :39 and :07.',
-            'At Skuteč 238 Skuteč meets 261 from Svitavy (Svitavsko).'],
+    A_238: ['From Pardubice centrum every hour: :20 to Skuteč (Os), :54 to Havlíčkův Brod (Sp). Back into Pardubice centrum at :39 and :07.',
+            'At Skuteč the Os meets 261 from Svitavy (Svitavsko).'],
     A_016: ['Moravany is on the 010 line and is where 016 Holice (Pardubicko) starts.'],
 }
 

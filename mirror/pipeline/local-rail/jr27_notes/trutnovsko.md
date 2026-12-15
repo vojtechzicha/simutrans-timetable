@@ -105,7 +105,7 @@ Real: one island platform, two 140 m edges, tracks 10a and 12a, both going on 30
 With each arrival taking the next departure of the same unit type it fits: **edge one** 031 Os (in :31, out :28, 640.1, 57 min); **edge two** 238 Sp in :07 → 238 Os
 out :20, 238 Os in :39 → 238 Sp out :54 (both a single 847, vagonweb 2026), 031 Jaroměř in L:52 → out S:05, R14 in S:55 → out L:03. The only clash is L:52 – L:54: the 847 (42 m)
 fits behind the 640.1 (78 m) on edge one. Inferred from the minutes, not recorded.
-**238 (Chrudimsko):** 238 Skuteč and 238 Sp should then be one circuit (7 h, 7 units) instead of 3 + 5 units waiting 41 and 47 min at centrum, which needs more tracks.
+**238 (Chrudimsko):** one circuit since 15 Dec 2026 (7 h, 7 units), as this needs.
 **Signals, tested in a small world** (`simutrans-map/tools/hradec-jaromer/gen.py` is the track; the signal worlds are `sig_gen.py`, `sig_gen2.py` there): with an LT at both ends of the
 track to Centrum the train is held at the hl. n. platform ("No free track at …"); with an LT only at Centrum, or plain signals, it leaves and waits on the line. The real
 minutes ran 8 hours with two link tracks, all departures from hl. n. on time; with one link track 3 – 6 min late at times. Pardubice hl. n. tracks 2 and 36 (y 2155, 2154) are bays.
