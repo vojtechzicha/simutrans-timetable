@@ -50,34 +50,26 @@ LINES = [
         'wait_points': {('out', 'Káranice'): 'crossing with the train to Hradec Králové', ('in', 'Káranice'): 'crossing with the train to Chlumec nad Cidlinou'},
         'notes': ['In the game already as Os020/1 (2 trains). To type: Káranice, both directions, every 60, offset 59 towards Chlumec nad Cidlinou and 0 towards Hradec Králové (new timing points). Hradec Králové 35 and Chlumec nad Cidlinou 50 stay; stops and trains stay.',
                   'Every hour from Hradec Králové at :35 and from Chlumec nad Cidlinou at :50.',
-                  'The real trains leave Hradec Králové at :35 in odd hours and at :32 in even hours (3 min earlier). From Chlumec nad Cidlinou there is no train at 13:50 and 17:50.',
+                  'The real trains leave Hradec Králové at :35 in odd hours and at :32 in even hours (3 min earlier). Between 12:00 and 20:00 there is no train from Chlumec nad Cidlinou at 13:50, 17:50 and 19:50 (and 12:29 instead of 12:50), and none from Hradec Králové at 12:35 and 19:35.',
                   'Turns: 7 min at Hradec Králové, 42 min at Chlumec nad Cidlinou.',
                   V020, LEAVE[60]],
     },
     {
         'id': 'l031j', 'name': '031 Jaroměř', 'area': A_031, 'svc': [None, '5206'], 'every': 120, 'inv_svcs': {None, '5206'},
         'rep_out': '2830', 'rep_in': '2835', 'min_turn': 5,  # Jaroměř: in :57, out :02
-        'wait_points': {('out', SM): 'crossing with 032 to Hradec Králové', ('in', SM): 'crossing with R10 to Trutnov'},
-        'notes': ['Every 2 h from Pardubice centrum at S:05 (Sp) and from Jaroměř at L:02 (Os). One train, as in reality.',
+        'wait_points': {('out', SM): 'crossing with 032 to Hradec Králové', ('in', SM): 'crossing with 032 from Hradec Králové'},
+        'notes': ['In the save it is Sp031 (Pardubice hl. n. – Hradec Králové, no timetable, no trains). Put Pardubice centrum first and keep both Pardubice hl. n. entries as ordinary stops without a timetable. After Hradec Králové add Předměřice nad Labem, Lochenice, Smiřice, Černožice, Semonice, Jaroměř and the same back, with a second Hradec Králové entry. Minimum load 0 everywhere.',
+                  'Every 2 h from Pardubice centrum at S:05 (Sp) and from Jaroměř at L:02 (Os). One train, as in reality.',
                   'It stands 10 min at Hradec Králové going out and 7 min coming back.',
                   'Turns: 5 min at Jaroměř, 13 min at Pardubice centrum.',
                   V031, LEAVE[120]],
     },
     {
-        'id': 'l031j-built', 'name': '031 Jaroměř (built part)', 'area': A_031, 'svc': 'none', 'every': 120, 'min_turn': 5,
-        'legs': [{'cut': ('2830', PH, JA)}, {'cut': ('2835', JA, PH)}], 'cut_at': [PH, JA],
-        'temporary': 'built part', 'same_vehicles_as': '031 Jaroměř', 'inv_svcs': {'built part: the full line has the inventory'},
-        'wait_points': {(f'2830 {PH} – {JA}', SM): 'crossing with 032 to Hradec Králové', (f'2835 {JA} – {PH}', SM): 'crossing with R10 to Trutnov'},
-        'notes': ['In the save it is Sp031 (Pardubice hl. n. – Hradec Králové, no timetable, no trains): add the stops from Hradec Králové to Jaroměř and back.',
-                  'Only Pardubice centrum is missing; it is 2 min beyond Pardubice hl. n. The train waits 21 min at Pardubice hl. n.',
-                  V031, LEAVE[120]],
-    },
-    {
         'id': 'l031h', 'name': '031 Os', 'area': A_031, 'svc': '5206', 'every': 120, 'real_cat': 'Os', 'inv_svcs': {'5206'},
         'rep_out': '6272', 'rep_in': '6277', 'min_turn': 5,  # Jaroměř: in :57, out :03
-        'wait_points': {('out', SM): 'crossing with 032 to Hradec Králové', ('in', SM): 'crossing with R10 to Trutnov'},
+        'wait_points': {('out', SM): 'crossing with R10 to Praha', ('in', SM): 'crossing with R10 to Trutnov'},
         'notes': ['A new line in the save.',
-                  'Every 2 h from Hradec Králové at L:33 and from Jaroměř at S:03, between the Sp of 031 Jaroměř, so Hradec Králové – Jaroměř has a train every hour.',
+                  'Every 2 h from Hradec Králové at L:33 and from Jaroměř at S:03, between the Sp of 031 Jaroměř, so Hradec Králové – Jaroměř has a train every hour. The real 14:03 from Jaroměř leaves at 14:26.',
                   'Turns: 6 min at Jaroměř, 1 h 06 min at Hradec Králové.',
                   V031, LEAVE[120]],
     },
@@ -113,8 +105,9 @@ LINES = [
         'legs': [{'cut': ('1811', KO, CH)}, {'cut': ('1818', CH, KO)}], 'cut_at': [CH],
         'temporary': 'built part', 'same_vehicles_as': 'V41 (040)', 'inv_svcs': {'built part: the full line has the inventory'},
         'wait_points': {(f'1811 {KO} – {CH}', 'Velký Osek'): 'crossing with the train to Kolín, before the single track'},
-        'notes': ['In the save it is Sp040, with these stops, no timetable and no trains. To type: Kolín every 120, offset 108; Chlumec nad Cidlinou every 120, offset 94; Velký Osek towards Chlumec every 120, offset 118. Trains 0 → 2.',
-                  'It waits 1 h 13 min at Chlumec nad Cidlinou, where the Full line goes on to Trutnov, and 1 h 40 min at Kolín as the real train does.',
+        'notes': ['In the save it is Sp040 (no timetable, no trains). To type: Kolín 108 on the first Kolín entry, Velký Osek 118 on the first Velký Osek entry, Chlumec nad Cidlinou 94 on the second Chlumec entry; keep your waypoint between the two Chlumec entries. Minimum load 0 everywhere. Trains 0 → 2.',
+                  'The real train stands 1 h 40 min at Kolín. To keep the platform free, let it wait at Kolín – odstavné koleje střed, as R23 does: put that stop first in place of the waypoint there now (All off, every 120, offset 98), make the last Kolín entry All off and take out the last waypoint. The table below is without it.',
+                  'It waits 1 h 13 min at Chlumec nad Cidlinou, where the Full line goes on to Trutnov.',
                   V040, LEAVE[120]],
     },
     {
@@ -162,7 +155,7 @@ LINES = [
 STATE = {
     'l020': {'state': 'full', 'stations': [HK, 'Hradec Králové-Kukleny', 'Praskačka', 'Lhota pod Libčany', 'Dobřenice', 'Kratonohy', 'Káranice',
                                            'Nové Město nad Cidlinou', CH], 'save_line': 602},
-    'l031j': {'state': 'part', 'stations': [PH, 'Pardubice-Rosice nad Labem', HK, 'Předměřice nad Labem', 'Lochenice', SM, 'Černožice', 'Semonice', JA], 'save_line': 606},
+    'l031j': {'state': 'full', 'stations': [PC, PH, 'Pardubice-Rosice nad Labem', HK, 'Předměřice nad Labem', 'Lochenice', SM, 'Černožice', 'Semonice', JA], 'save_line': 606},
     'l031h': {'state': 'none', 'stations': [HK], 'save_line': None},
     'l041t': {'state': 'none', 'stations': [HK, JI, TU], 'save_line': 607},  # Os041/1, empty
     'l041j': {'state': 'none', 'stations': [HK, JI], 'save_line': 668},  # Os041/2, empty

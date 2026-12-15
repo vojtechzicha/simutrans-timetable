@@ -5281,7 +5281,7 @@
    "updateRecipe": [
     "Rebuild after the oblast sheets: scripts/07_index.py; republish."
    ],
-   "notes": "Rail lines count as on a rail sheet when the sheet page names them.",
+   "notes": "Rail lines count as on a rail sheet when the sheet page names them; on a per-kraj page only when a card is named after them.",
    "dependsOn": [
     "pipeline/pid-regional"
    ],
@@ -5321,6 +5321,11 @@
      "at": "2026-12-10T15:49:57.000Z",
      "version": 6,
      "note": "Brandýs changes of 4 January 2027; line and bus counts brought up to date"
+    },
+    {
+     "at": "2026-12-15T19:00:00.000Z",
+     "version": 7,
+     "note": "R10 and V41 on Trutnovsko"
     }
    ],
    "artifactUrl": "https://claude.ai/artifact/KSHcamNtjkpPVahiQvbfVU"

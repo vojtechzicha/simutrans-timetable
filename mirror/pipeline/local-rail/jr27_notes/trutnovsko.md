@@ -10,8 +10,17 @@
   a built part to Jaroměř (3 vehicles).
 - **032 is two 847 units**, parting at Starkoč (svc 5203 HK – Starkoč – Broumov – Meziměstí rides with 5204). In the built part one train. For the full line
   make the Broumov unit its own line, joining 032 at Hradec and at Starkoč (both 4 h, 2 vehicles), and take those trains off Náchodsko's 026 Broumov.
-- **Tested** on a copy of the save: 12 + 9 game hours with every card's line at its real minutes and train count; no train stuck, coupling on time.
-- **Works (15 Dec 2026):** the closure Hradec Králové – Jaroměř ended 12 Dec; ČD has no 2027 works timetable for 031, 032, 040; 020 only Sun 20 Dec 2026.
+- **Tested** on a copy of the save: 12 + 9 game hours with every card's line at its real minutes and train count; none of the new trains stuck (only they were watched), coupling on time. A third run (13 h) used the
+  save's own entries with the changes the cards tell (R10/1, R10/1a, R10/2, Sp031, Sp040 with Kolín – odstavné koleje střed). R14A's yard at Pardubice (3737–3747, 2155–2159,
+  30 tiles) has no track to the station in the save, so the card drops those entries.
+- **Independent check (15 Dec 2026):** all typed values right; it found R10/2's Hradec Králové departure set to All off in the save (nobody boards; on the card now), unclear copy
+  instructions and stop type names, and missing Leave up to values. The test runs could not see boarding.
+- **Pardubice centrum counts as built** (owner, 15 Dec 2026, builds it first): 031 Jaroměř is a full line and R14's built part starts there. The test runs turned both at Pardubice hl. n.; the
+  turns at centrum (13 and 8 min) are real but not run in the game.
+- **Owner's game of 15 Dec 19:25** (Hradec-Jaromer loaded and played on): Hradec Králové – odstavné nádraží removed; the R10 cards no longer use it.
+- **Works (15 Dec 2026):** the closure Hradec Králové – Jaroměř (1 Oct – 12 Dec) was a stage of the rebuilding of Hradec Králové hl. n. (Správa železnic H-17, 11/2025 – 12/2031), so more
+  will come. ČD has no 2027 works timetable for 031, 032, 040, 030, 041; 020 only Sun 20 Dec 2026. ČD's omezení-provozu page shows nothing for Jan 2027, but not the known Kolín
+  works either: not filled in yet. PID 237552 (13 Dec 2026 – 11 Dec 2027): S2 skips Kolín-Zálabí and Veltruby 6:00 – 20:00; V41 is not named. Nothing found at Arriva for R14.
 
 Sheet Trutnovsko, okres Trutnov. JR2027 (copy of 2 Dec 2026), Mon–Fri 11–15 Jan 2027. Save export of 2 Dec 2026. Built like Orlickoústecko.
 Part JSON: `RAIL_YEAR=2027 RAIL_PART=<W>/pipeline/kraj/data/trutnovsko_rail.json python3 jr27_trutnovsko.py`. Not registered in `jr27_parts/`.
@@ -90,3 +99,10 @@ Not checked (no browser here). To check: ČD notices for R10, 032, 040, 042, 044
 R 933 / 924 and 949 / 944 (R10: locomotive and coaches, any through coaches at Hradec Králové); Sp 2088 / 2093 (032); Os 5474 / 5475 (044) together
 with Sp 1811 / 1818 (the Trutnov through-running question); Os 15741 / 15742 (047); Os 5742 / 5745 (040 Vrchlabí); Os 25720 – 25722 (042); Os 25410 /
 25411 (043, Koleje Dolnośląskie).
+
+#### Pardubice centrum on two tracks (15 Dec 2026)
+Real: one island platform, two 140 m edges, tracks 10a and 12a, both going on 300 – 400 m to the east (OSM). JR2027 has no empty runs there (moves inside the station are never in it).
+With each arrival taking the next departure of the same unit type it fits: **edge one** 031 Os (in :31, out :28, 640.1, 57 min); **edge two** 238 Sp in :07 → 238 Os
+out :20, 238 Os in :39 → 238 Sp out :54 (both a single 847, vagonweb 2026), 031 Jaroměř in L:52 → out S:05, R14 in S:55 → out L:03. The only clash is L:52 – L:54: the 847 (42 m)
+fits behind the 640.1 (78 m) on edge one. Inferred from the minutes, not recorded.
+**238 (Chrudimsko):** 238 Skuteč and 238 Sp should then be one circuit (7 h, 7 units) instead of 3 + 5 units waiting 41 and 47 min at centrum, which needs more tracks.

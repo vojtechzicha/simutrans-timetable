@@ -8728,16 +8728,16 @@
    "sha256": "863edb4da6b47715",
    "sourceModified": "2026-12-15T17:59:40.452Z",
    "contentChangedAt": "2026-12-15T18:00:11.056Z",
-   "syncedAt": "2026-12-15T18:00:40.254Z",
+   "syncedAt": "2026-12-15T19:59:00.516Z",
    "textHash": "c8c9c1dc4b0f96c2",
    "outsideHash": "c8c9c1dc4b0f96c2",
    "lines": [],
    "history": {
     "firstSeen": "2026-11-02T20:12:29+01:00",
     "firstPublished": "2026-11-02T20:12:29+01:00",
-    "lastPublished": "2026-12-10T15:49:57.000Z",
-    "publishCount": 6,
-    "latestVersion": 6,
+    "lastPublished": "2026-12-15T19:00:00.000Z",
+    "publishCount": 7,
+    "latestVersion": 7,
     "artifactUrls": [
      "https://claude.ai/artifact/KSHcamNtjkpPVahiQvbfVU"
     ],
@@ -8772,7 +8772,7 @@
    "updateRecipe": [
     "Rebuild after the oblast sheets: scripts/07_index.py; republish."
    ],
-   "notes": "Rail lines count as on a rail sheet when the sheet page names them.",
+   "notes": "Rail lines count as on a rail sheet when the sheet page names them; on a per-kraj page only when a card is named after them.",
    "dependsOn": [
     "pipeline/pid-regional"
    ],
@@ -8812,6 +8812,11 @@
      "at": "2026-12-10T15:49:57.000Z",
      "version": 6,
      "note": "Brandýs changes of 4 January 2027; line and bus counts brought up to date"
+    },
+    {
+     "at": "2026-12-15T19:00:00.000Z",
+     "version": 7,
+     "note": "R10 and V41 on Trutnovsko"
     }
    ],
    "artifactUrl": "https://claude.ai/artifact/KSHcamNtjkpPVahiQvbfVU"
@@ -20522,55 +20527,55 @@
    "file": "Trutnovsko.html",
    "location": "root",
    "title": "Trutnovsko",
-   "bytes": 77904,
-   "sha256": "df9811abafa059a4",
-   "sourceModified": "2026-12-15T17:59:01.395Z",
-   "contentChangedAt": "2026-12-15T18:00:11.056Z",
-   "syncedAt": "2026-12-15T18:00:40.254Z",
-   "textHash": "d5edca3ee090f2ae",
-   "outsideHash": "ba5d20ca4ffc895d",
+   "bytes": 77110,
+   "sha256": "a5b124206f860c7f",
+   "sourceModified": "2026-12-15T19:59:00.405Z",
+   "contentChangedAt": "2026-12-15T19:59:00.516Z",
+   "syncedAt": "2026-12-15T19:59:00.516Z",
+   "textHash": "e727901bd060a772",
+   "outsideHash": "5ffc3c5412c03fa7",
    "lines": [
     {
      "id": "t-r10t",
      "label": "R10 Trutnov (built part)",
      "title": "Praha hl. n. – Trutnov hl. n.",
      "aliases": [],
-     "hash": "76af1ff496afb251"
+     "hash": "bed798cdac84dc0c"
     },
     {
      "id": "t-r10k",
      "label": "R10 Hradec coaches",
      "title": "Praha hl. n. – Hradec Králové hl. n.",
      "aliases": [],
-     "hash": "a4a9ac095564b55b"
+     "hash": "f74c6e84e61f2f93"
     },
     {
      "id": "t-r10h",
      "label": "R10 Hradec",
      "title": "Praha hl. n. – Hradec Králové hl. n.",
      "aliases": [],
-     "hash": "0e18e9d046b92dad"
+     "hash": "47a70b6f069bceed"
     },
     {
      "id": "t-l031j",
-     "label": "031 Jaroměř (built part)",
+     "label": "031 Jaroměř",
      "title": "Pardubice centrum – Jaroměř",
      "aliases": [],
-     "hash": "5fd40f337189d2c5"
+     "hash": "d7127473ee69a3f7"
     },
     {
      "id": "t-l031h",
      "label": "031 Os",
      "title": "Hradec Králové hl. n. – Jaroměř",
      "aliases": [],
-     "hash": "03944024e24b500f"
+     "hash": "0203b3fca30e59d0"
     },
     {
      "id": "t-r14",
      "label": "R14 (built part)",
      "title": "Pardubice centrum – Liberec",
      "aliases": [],
-     "hash": "6e4a6221deb8377a"
+     "hash": "934f9c3ac6cfd57c"
     },
     {
      "id": "t-l032",
@@ -20584,14 +20589,14 @@
      "label": "020",
      "title": "Hradec Králové hl. n. – Chlumec nad Cidlinou",
      "aliases": [],
-     "hash": "5026714c715dc8aa"
+     "hash": "0ea8567167a7903b"
     },
     {
      "id": "t-l040",
      "label": "V41 (040) (built part)",
      "title": "Kolín – Trutnov hl. n.",
      "aliases": [],
-     "hash": "8cd965f5fd03a728"
+     "hash": "96426ea563f63563"
     }
    ],
    "history": {

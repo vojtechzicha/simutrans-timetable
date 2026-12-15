@@ -744,3 +744,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   before a design is called finished. Test a timetable with every line that shares the track, at real train counts, not with one train.
 - **15 Dec:** the working folder holds the sheets of the paused kraj rollout, and `pnpm sync` would have published all of them. Run `pnpm sync -- --dry` first; to
   publish one sheet, sync in a fresh clone and take over only its files and its entry in `data/sheets.json`.
+- **15 Dec:** the independent check found what 34 game hours of test runs could not: the save's R10/2 had its Hradec Králové departure as All off, so nobody would ever board.
+  A test shows that trains run, not that people ride: compare the stop types of every entry the card keeps. Call stop types by the game's names (Terminal, All off, Regular).
+- **15 Dec:** "I think Pardubice centrum in real life has only two platforms … can you try to imagine how the operations go?" → I had asked for 3 – 4 tracks by letting every
+  line wait for its own next departure. With each arrival taking the next departure of the same unit type, two tracks work, and one unit is saved. When the waits
+  need more tracks than the real station has, the units change lines there: look for that before asking the owner for more track.
