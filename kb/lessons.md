@@ -755,3 +755,4 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   sheets is fine (owner), but say on the card itself where the rest of the line is.
 - **16 Dec:** "the diesel part is running in front of the electric part. I'd like it the other way around" → swapping the roles looked right in the engine's notes and in a first run; it failed
   once every train kept its real minutes. Test a coupling change with the card's own "Leave up to" values and until trains have gone round twice. Say on a card which part leads.
+- **16 Dec:** "the 238 needs a point in Pardubice-Rosice, because there is úvrať" → added both ways on the full line and the built part; rule in `rules/rail-sheets.md`.

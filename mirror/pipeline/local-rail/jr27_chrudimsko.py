@@ -28,6 +28,7 @@ PC, PH, RO, ME = 'Pardubice centrum', 'Pardubice hl. n.', 'Pardubice-Rosice nad 
 CH, CR, ZD, SK, HL, HB = 'Chrudim', 'Chrast u Chrudimi', 'Žďárec u Skutče', 'Skuteč', 'Hlinsko v Čechách', 'Havlíčkův Brod'
 MO = 'Moravany'
 A_238, A_016 = 'Pardubice – Chrudim – Skuteč / Havlíčkův Brod', 'Chrudim – Moravany'
+UV = 'the train reverses here (úvrať)'
 LEAVE = {60: 'Leave up to: automatic.', 120: 'Leave up to: 30 min.'}
 _b, _w = base.load()
 SKUTEC = {d: [r['num'] for r in _w if base.cat_of(r, {}) == 'Os' and (r['stops'][0]['name'], r['stops'][-1]['name']) == e]
@@ -45,11 +46,13 @@ LINES = [
                         ('2811', 'Chotěboř'): 'crossing with the Sp to Pardubice',
                         ('2814', 'Chotěboř'): 'crossing with the Sp to Havlíčkův Brod', ('2814', HL): 'crossing with the Sp to Havlíčkův Brod',
                         ('2814', CR): 'crossing with the Sp to Havlíčkův Brod',
-                        ('2814', ZD): 'crossing with the Os to Skuteč', ('2814', CH): 'crossing with the Os to Skuteč'},
+                        ('2814', ZD): 'crossing with the Os to Skuteč', ('2814', CH): 'crossing with the Os to Skuteč',
+                        ('5341', RO): UV, ('5342', RO): UV, ('2811', RO): UV, ('2814', RO): UV},
         'notes': ['One line, two round trips in turn: Pardubice centrum – Skuteč and back (Os), then Pardubice centrum – Havlíčkův Brod and back (Sp). Pardubice centrum is in the schedule twice: :20 to Skuteč, :54 to Havlíčkův Brod, each every hour.',
                   'So the trains stand at Pardubice centrum only 15 and 13 min and fit on one of its two tracks with 031 Jaroměř and R14. As two lines they would wait 41 and 47 min and need 8 trains.',
                   'Every hour from Skuteč at :27 (the real trains leave at :27 or :30 and all leave Chrast u Chrudimi at :00) and from Havlíčkův Brod at :10.',
                   'Single track from Pardubice-Rosice nad Labem, with crossings at Chrudim, Chrast u Chrudimi, Žďárec u Skutče, Hlinsko v Čechách and Chotěboř. The Os from Skuteč waits 10 min at Chrast u Chrudimi, and 2 min at Cejřov hláska (between Vrbatův Kostelec and Prosetín, no passenger stop) for the Sp to Havlíčkův Brod: that passing loop must be built.',
+                  'Every train reverses at Pardubice-Rosice nad Labem (úvrať) and stands there 3 min, both ways.',
                   'Turns: 5 min at Skuteč, 20 min at Havlíčkův Brod, 15 and 13 min at Pardubice centrum.',
                   'The Os Pardubice – Havlíčkův Brod and Pardubice – Hlinsko v Čechách run in the morning and evening, outside these hours.',
                   'Vehicles: ČD 847 RegioFox, one unit.', LEAVE[60]],
@@ -58,7 +61,7 @@ LINES = [
         'id': 'l238-built', 'name': '238 (built part)', 'area': A_238, 'svc': 'none', 'every': 60,
         'legs': [{'cut': ('5341', PH, ME)}, {'cut': ('5342', ME, PH)}], 'cut_at': [PH, ME], 'extra_real': SKUTEC,
         'temporary': 'built part', 'same_vehicles_as': '238', 'inv_svcs': {'built part: the full line has the inventory'},
-        'wait_points': {},
+        'wait_points': {(f'5341 {PH} – {ME}', RO): UV, (f'5342 {ME} – {PH}', RO): UV},
         'notes': ['The part the save has now: Pardubice hl. n. – Medlešice (Os238/1, no trains yet). Every hour on the real minutes of the Os to Skuteč.',
                   'It waits 40 min at Medlešice and 49 min at Pardubice hl. n., so 2 trains for a 15-min run. Build it only if you want the three stations served before the line goes on to Chrudim.',
                   'Turn it at Pardubice hl. n., not at Pardubice centrum: two tracks there have no room for such a long wait.',
