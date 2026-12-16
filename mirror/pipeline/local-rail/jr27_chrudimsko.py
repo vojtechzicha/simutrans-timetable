@@ -59,12 +59,15 @@ LINES = [
     },
     {
         'id': 'l238-built', 'name': '238 (built part)', 'area': A_238, 'svc': 'none', 'every': 60,
-        'legs': [{'cut': ('5341', PH, ME)}, {'cut': ('5342', ME, PH)}], 'cut_at': [PH, ME], 'extra_real': SKUTEC,
+        # back on the minutes of Os 5358 (the slot of the Sp to Pardubice), so one train does it and uses centrum :07 - :20 like the full line
+        'legs': [{'cut': ('5341', PC, ME)}, {'cut': ('5358', ME, PC)}], 'cut_at': [ME], 'min_turn': 5, 'extra_real': {'out': SKUTEC['out'], 'in': SKUTEC['in'] + ['5356']},
         'temporary': 'built part', 'same_vehicles_as': '238', 'inv_svcs': {'built part: the full line has the inventory'},
-        'wait_points': {(f'5341 {PH} – {ME}', RO): UV, (f'5342 {ME} – {PH}', RO): UV},
-        'notes': ['The part the save has now: Pardubice hl. n. – Medlešice (Os238/1, no trains yet). Every hour on the real minutes of the Os to Skuteč.',
-                  'It waits 40 min at Medlešice and 49 min at Pardubice hl. n., so 2 trains for a 15-min run. Build it only if you want the three stations served before the line goes on to Chrudim.',
-                  'Turn it at Pardubice hl. n., not at Pardubice centrum: two tracks there have no room for such a long wait.',
+        'wait_points': {(f'5341 {PC} – {ME}', RO): UV, (f'5358 {ME} – {PC}', RO): UV},
+        'notes': ['The part the game has now: Pardubice centrum – Medlešice. In the save it is Os238/1 (stops only, no trains): put Pardubice centrum first.',
+                  'One train every hour: 8 min at Medlešice, 13 min at Pardubice centrum.',
+                  'It stands at Pardubice centrum from :07 to :20, as in the full line, so it shares the track with 031 Jaroměř and R14.',
+                  'At Pardubice hl. n. it needs a through track both ways, as an ordinary stop without a timetable.',
+                  'Back from Medlešice it has the minutes of the real Os at 12:47; the afternoon Os leave at :19.',
                   'Vehicles: ČD 847 RegioFox, one unit.', LEAVE[60]],
     },
     {

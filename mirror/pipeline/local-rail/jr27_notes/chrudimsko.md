@@ -5,11 +5,12 @@ Part JSON: `RAIL_YEAR=2027 RAIL_PART=<W>/pipeline/kraj/data/chrudimsko_rail.json
 
 | Card | Route | Every | Round trip | Vehicles | Trains | In the save |
 |---|---|---|---|---|---|---|
-| 238 (l238) | Pardubice centrum – Skuteč – Pardubice centrum – Havlíčkův Brod – Pardubice centrum (one circuit) | 60 each branch | 7 h | 7 | Os 5341 / 5342, Sp 2811 / 2814 | part: Pardubice hl. n. – Medlešice (Os238/1, empty) |
+| 238 (l238) | Pardubice centrum – Skuteč – Pardubice centrum – Havlíčkův Brod – Pardubice centrum (one circuit) | 60 each branch | 7 h | 7 | Os 5341 / 5342, Sp 2811 / 2814 | part: Pardubice centrum – Medlešice (Os238/1, empty) |
 | 016 (l016) | Chrudim – Moravany | 120 | 2 h | 1 | Os 25050 / 25051 | not built (Moravany only) |
 
-Built part l238-built: Pardubice hl. n. – Medlešice (Os 5341 / 5342 cut), every 60, 2 vehicles for a 15-min run: it waits 40 min at Medlešice
-and 49 min at Pardubice hl. n. Recommended only if the owner wants Pardubice závodiště, Staré Jesenčany and Medlešice served before the line goes on.
+Built part l238-built (16 Dec 2026, the owner has built Pardubice centrum): Pardubice centrum – Medlešice, every 60, 1 vehicle. Out as Os 5341, back on the minutes of
+Os 5358 (Medlešice :47, the slot of the Sp to Pardubice): 8 min at Medlešice, centrum :07 – :20 as in the full line. Before: Pardubice hl. n. – Medlešice with
+Os 5341 / 5342, 2 vehicles waiting 40 and 49 min. Not run in the game: no save with centrum yet.
 
 No built card moves here.
 
@@ -48,7 +49,7 @@ On this part's cards 40 (238 Skuteč 11, 238 Sp 15, 016 14); elsewhere 68; not m
 - The passing loop Cejřov hláska (Vrbatův Kostelec – Prosetín). Crossing stations: Chrudim, Chrast u Chrudimi, Žďárec u Skutče, Hlinsko v
   Čechách, Chotěboř.
 - Skuteč: two trains at once (261 from Svitavy stands 1 h 13 min; 238 Skuteč turns :22 – :27).
-- Pardubice centrum (031 and both 238 lines end there; the save does not have it).
+- Pardubice centrum (031 and both 238 lines end there; built by the owner, 16 Dec 2026).
 
 #### For the owner
 - **Čáslav – Třemošnice (1027):** the dry run puts it on Kutnohorsko. Its stops are 5 in okres Chrudim (Třemošnice, Závratec, Žlebské

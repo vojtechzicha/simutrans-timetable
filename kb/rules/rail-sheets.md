@@ -105,6 +105,7 @@ variants on 7 Dec).
   Předměřice nad Labem and Smiřice, 4 platform tracks at Jaroměř, where the track now ends. Built by script into a copy of the save:
   `simutrans-map/tools/hradec-jaromer/gen.py` (as `tools/r9-jihlava`): private engine clone with the harness patch, route and stations from the corridor
   anchors, a run of the whole timetable on the copy, then the result beside the owner's saves under a new name, never over one.
+- **Pardubice centrum is built** (owner, 16 Dec 2026). Built parts that ended at Pardubice hl. n. because of it run to centrum now (238 done).
 - **Pardubice centrum counts as built** (owner, 15 Dec 2026: "I'll build Pardubice centrum before using this sheet, count as existing"): no built part ends at
   Pardubice hl. n. for its sake any more. It has two tracks, as in reality; how the trains fit is in `mirror/pipeline/local-rail/jr27_notes/trutnovsko.md`.
 - **Holding a train until the next station has a free track** (owner's question, 15 Dec 2026; tested, no code change): P at the platform it leaves, an LT at **both** ends of the track in
