@@ -116,6 +116,14 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
 - **Tried on a copy of the save** (15 Dec 2026, R10 Trutnov + R10 Hradec coaches, 21 game hours): the pair parts at Hradec Králové, the coaches wait there and
   leave with the next through train on time, although that train comes in from the other side and onto another track (the game moves the coaches behind
   it, so that track must hold both).
+- **The primary always leads, the joining line always rides behind it**, in both directions (reversing at a terminus does not swap them). Wanted order
+  "electric, its coaches, diesel, its coaches" = the electric line is the primary and the diesel line carries "Couple with" (R18).
+- **R10 cannot have that order yet** (tried on a copy of the save, 16 Dec 2026). With the diesel line joining at Hradec Králové, the returning train comes in
+  before the outgoing one has left, gets another platform, and the two then stand out the whole max wait and leave separately. R18 does not meet this: its
+  returning train comes an hour later. Also, once a primary has left alone, the next joining train takes its missed slot and leaves at once beside a waiting partner, every
+  round from then on. Needs an engine change, or a return that arrives after the outgoing train has left.
+- **"Leave up to" must be typed where a train waits long**: without it a slot stays open for half the interval (60 min on every 120). R10/1 reaches Jaroměř 38 min after
+  a slot, took it and left after 1 min instead of 83; with 30 it waits (same test).
 - In the game, all-stops trains run faster than reality: give long all-stops runs intermediate timing points at stations with
   passing tracks.
 

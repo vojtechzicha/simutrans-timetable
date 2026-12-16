@@ -69,6 +69,11 @@ and a Broumov unit to Starkoč) were both invisible there and plain on vagonweb.
 their part, coupled with the through train (R10 Hradec coaches with R10 Trutnov). A card says which part couples,
 where, how long it waits, and which unit goes where. The limit is fewer than 256 schedule entries per line.
 
+## Line numbers in the JR data
+The line code (`svc`) is stored per station, so a train can have it on only a part of its run: 5206 = V6, 5204 = V4, 5210 = V10, 5241 = V41, 10 = R10. 031 Jaroměř is V6 only
+Hradec Králové – Jaroměř and has no number Pardubice – Hradec Králové; the Os Pardubice – Hradec Králové have none. `record()` keeps only the first
+stop's code: read `raw` to see a change (16 Dec 2026).
+
 ## Engineering works (14 Oct 2026)
 CIS JŘ annual data has **no výluky**. Before presenting a rail sheet check `pid.cz/zmeny/?type=vlaky` and the carrier's notices;
 ČD works PDFs: `https://www.cd.cz/jizdni-rad/tratove-jizdni-rady/files/cz-k<KJŘ>-2026vyluka<NN>.pdf` (read with pymupdf word

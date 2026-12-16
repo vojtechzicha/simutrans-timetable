@@ -749,3 +749,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **15 Dec:** "I think Pardubice centrum in real life has only two platforms … can you try to imagine how the operations go?" → I had asked for 3 – 4 tracks by letting every
   line wait for its own next departure. With each arrival taking the next departure of the same unit type, two tracks work, and one unit is saved. When the waits
   need more tracks than the real station has, the units change lines there: look for that before asking the owner for more track.
+
+## 16 Dec — R10 order, 031 on two sheets
+- **16 Dec:** "I am seeing 013 Jaroměř as every 120 minut" → the two Os that make 031 hourly are on Pardubicko; the only pointer was one line above the cards. Splitting the
+  sheets is fine (owner), but say on the card itself where the rest of the line is.
+- **16 Dec:** "the diesel part is running in front of the electric part. I'd like it the other way around" → swapping the roles looked right in the engine's notes and in a first run; it failed
+  once every train kept its real minutes. Test a coupling change with the card's own "Leave up to" values and until trains have gone round twice. Say on a card which part leads.
