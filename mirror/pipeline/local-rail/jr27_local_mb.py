@@ -1,4 +1,4 @@
-"""JR2027 part: the local lines around Mladá Boleslav (062, 064, 064N) and Česká Třebová (010S, 010, 260 Os, 260 Sp).
+"""JR2027 part: the local lines around Mladá Boleslav (062, 064, 064N) and Česká Třebová (010, 260 Os, 260 Sp).
 On the Trains PID sheet (build_trains.py pid), in the neighbouring lines.
 
 Port of the hand-written "Local Trains 010 062 064 260.html" (3 Oct 2026, the owner's approved designs on which
@@ -7,7 +7,7 @@ rail-design-rules.md was written) to the shared builder, keeping its structure a
   (Nymburk L:32, the 10-min wait at Mladá Boleslav hl. n.), back from Mladějov at L:34 (Os 8529's minutes) and from
   Mladá Boleslav hl. n. to Nymburk on Os 6045's minutes. Trains from Mladějov now reach MB hl. n. at :35 (2026: :38),
   so the real :38 departure to Nymburk works again (2026: :41).
-- 010S / 010: Kolín :46 (was :44). Timed stops follow the real stays: Choceň (8 and 17 min) instead of Zámrsk (now
+- 010 (17 Dec 2026: 010S and 010 merged into one circuit, 6 trains instead of 7): Kolín :46 (was :44). Timed stops follow the real stays: Choceň (8 and 17 min) instead of Zámrsk (now
   1 min); Záboří nad Labem now 0 min. 010 turns at Česká Třebová in the real 4 min (in :55, out :59).
 - 260 Os: Česká Třebová L:04 (was L:07), Letovice S:09. 260 Sp: Česká Třebová S:49 (was S:48), Letovice S:33; the Sp
   no longer stops at Opatov.
@@ -63,27 +63,17 @@ LINES = [
         ],
     },
     {
-        'id': 'l010s', 'name': '010S', 'area': A_CT, 'svc': ['1010', None], 'every': 120,
-        'rep_out': '5015', 'rep_in': '5020', 'turns': [10, 10],
-        'wait_points': {('out', CT): 'important station', ('in', CT): 'important station',
-                        ('out', 'Pardubice hl. n.'): TPO, ('in', 'Pardubice hl. n.'): TPO,
-                        ('out', 'Zámrsk'): TPO, ('in', 'Zámrsk'): TPO},
-        'notes': [
-            'The Kolín – Pardubice – Česká Třebová – Svitavy through trains, every 2 h: from Kolín at L:46 and from Svitavy at L:38, in the hours 260 Os does not use south of Česká Třebová.',
-            'Timed: Přelouč, Choceň and Česká Třebová (long real stays), Pardubice hl. n. and Zámrsk (timing points at the real minute).',
-            'Turns: 1 h 17 min at Svitavy, 1 h 34 min at Kolín.',
-            'Vehicles: ČD 650 RegioPanter.',
-        ],
-    },
-    {
+        # 17 Dec 2026, approved by the owner: the former 010S (Kolín – Svitavy) and 010 (Kolín – Česká Třebová) as one
+        # circuit, so a train no longer stands 1 h 34 min at Kolín. Departures unchanged.
         'id': 'l010', 'name': '010', 'area': A_CT, 'svc': ['1010', None], 'every': 120,
-        'rep_out': '5021', 'rep_in': '5022', 'turns': [4, 10],  # Česká Třebová: in :55, out :59
-        'wait_points': {('out', 'Pardubice hl. n.'): TPO, ('in', 'Pardubice hl. n.'): TPO,
-                        ('out', 'Zámrsk'): TPO, ('in', 'Zámrsk'): TPO},
+        'legs': ['5015', '5020', '5021', '5022'], 'turns': [10, 10, 4, 10],  # Česká Třebová: the real 4 min (in :55, out :59)
+        'wait_points': {('5015', CT): 'important station', ('5020', CT): 'important station',
+                        **{(n, st): TPO for n in ('5015', '5020', '5021', '5022') for st in ('Pardubice hl. n.', 'Zámrsk')}},
         'notes': [
-            'Kolín – Pardubice – Česká Třebová, every 2 h from Kolín at S:46 and from Česká Třebová at S:59; with 010S, Kolín – Česká Třebová has a train every hour.',
-            'Timed: Přelouč and Choceň (long real stays), Pardubice hl. n. and Zámrsk (timing points at the real minute).',
-            'Turns: the real 4 min at Česká Třebová (in :55, out :59); the long stops on the way back win time back if it leaves late. 1 h 34 min at Kolín.',
+            'Kolín – Pardubice – Česká Třebová – Svitavy and Kolín – Česká Třebová on one line, the trains alternating: Kolín L:46 to Svitavy, back from Svitavy L:38; Kolín S:46 to Česká Třebová, back from Česká Třebová S:59. Kolín – Česká Třebová has a train every hour each way.',
+            'Line number: S10 (PID) only Kolín – Přelouč; no line number from Přelouč through Pardubice and Česká Třebová to Svitavy. The real trains are numbered the same way.',
+            'Timed: Přelouč, Choceň and Česká Třebová (long real stays), Pardubice hl. n. and Zámrsk (timing points at the real minute).',
+            'Turns: 1 h 17 min at Svitavy (the 17-min turn would take 260 Os\'s slot), the real 4 min at Česká Třebová, 34 min at Kolín each time.',
             'Vehicles: ČD 650 RegioPanter.',
         ],
     },
@@ -92,7 +82,7 @@ LINES = [
         'rep_out': '4771', 'rep_in': '4778',
         'wait_points': {('out', SV): TPO, ('in', SV): TPO},
         'notes': [
-            'Česká Třebová – Svitavy – Letovice: every 2 h from Česká Třebová at L:04 and from Letovice at S:09. With 010S, Česká Třebová – Svitavy has an Os every hour.',
+            'Česká Třebová – Svitavy – Letovice: every 2 h from Česká Třebová at L:04 and from Letovice at S:09. With 010, Česká Třebová – Svitavy has an Os every hour.',
             'Turns: 18 min at Letovice, 10 min at Česká Třebová.',
             'Vehicles: ČD 650 RegioPanter.',
         ],
@@ -128,8 +118,8 @@ SHARED = {
         'MB město → Mladějov every hour at :31 (064 in odd hours, 064N in even hours); Mladějov → MB every hour at :34.',
     ],
     A_CT: [
-        'Kolín → Česká Třebová every hour at :46 (010S odd hours, 010 even hours); back every hour at :59 from Česká Třebová.',
-        'Česká Třebová → Svitavy: an Os every hour at :04 (010S in even hours, 260 Os in odd hours), plus the Sp at S:49. Svitavy – Letovice: only 260 Os and the Sp.',
+        'Kolín → Česká Třebová every hour at :46 (to Svitavy in odd hours, to Česká Třebová in even hours); back every hour at :59 from Česká Třebová.',
+        'Česká Třebová → Svitavy: an Os every hour at :04 (010 in even hours, 260 Os in odd hours), plus the Sp at S:49. Svitavy – Letovice: only 260 Os and the Sp.',
     ],
 }
 
