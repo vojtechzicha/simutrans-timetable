@@ -127,6 +127,25 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
 - In the game, all-stops trains run faster than reality: give long all-stops runs intermediate timing points at stations with
   passing tracks.
 
+## Which slot a train takes (slot slips, 17 Dec 2026)
+
+A slot is only "offset mod interval", so a train arriving at a timed stop cannot tell "5 min late for :33" from "25 min early for
+:03". Where a planned stand is at least *interval − Leave up to* (S9 Milovice: 17 min on every 30 with the automatic 15), the train
+leaves one slot early. The line then has a train too many for its slots, and somewhere a train stands a whole interval every lap
+(S9: every train 30 min at Praha-Vysočany). The state is stable: it does not end on its own. Found map-wide (12-hour run, 17 Dec).
+
+- The owner does not want a short "Leave up to" (a genuinely late train would skip its slot) and no new field to type.
+- Engine fix approved by the owner on 17 Dec 2026, for every line type (buses too, they will get timing at both ends later),
+  built by the engine session:
+  - **Rule A:** a train never takes a slot that opens at or before its own slot at the previous timed stop (S99 Benešov,
+    S45 Kladno, RJ2 Budapest).
+  - **Rule B:** at a Terminal (T) stop, when the line's trains × interval exceed the shortest circuit its offsets give (a "hidden"
+    interval, S9: 8 × 30 = 240 against 210), a train that arrives just after a slot without bringing that delay waits for the next
+    slot. A line with no hidden interval keeps leaving late, as today (R41 Kolín).
+- Both need correct train counts: a line with more or fewer trains than its card still misbehaves (S65, S75, R41 on 17 Dec). That is
+  the save, not the rule. The first lap after loading a save behaves as before (the engine does not save the anchor).
+- Sheets: long stands belong on T stops; a timed long stand on an ordinary stop is not covered by rule B.
+
 ## Terminal stop type
 
 - The fork has a terminal stop type that lets one circuit line serve a long and a short line turning at the same station

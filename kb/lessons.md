@@ -756,3 +756,14 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **16 Dec:** "the diesel part is running in front of the electric part. I'd like it the other way around" → swapping the roles looked right in the engine's notes and in a first run; it failed
   once every train kept its real minutes. Test a coupling change with the card's own "Leave up to" values and until trains have gone round twice. Say on a card which part leads.
 - **16 Dec:** "the 238 needs a point in Pardubice-Rosice, because there is úvrať" → added both ways on the full line and the built part; rule in `rules/rail-sheets.md`.
+
+## 17 Dec — slot slips, 010 merged
+- **17 Dec:** an S9 stood 18+ min at Praha-Vysočany. Cause: at Milovice it arrived 5 min after the :33 slot and left in it (automatic
+  window 15) instead of waiting for :03; the surplus train then waited 30 min at Vysočany every lap. A 12-hour run of the whole map
+  found the same on S98, S36, Ex7, S99, S45, RJ2, Ex4 and S31. A short "Leave up to" and new fields were rejected; engine rules A
+  and B were approved instead (`rules/fork-schedule.md`). To find such lines: compare per stretch the whole intervals the card's
+  round trip plans with what trains do in a run (scratch script `segj.py`, described in that rule).
+- **17 Dec:** 010S and 010 merged into one 010 circuit (6 trains, 34 min at Kolín). The real trains carry S10 (PID) only Kolín –
+  Přelouč. Pardubicko and Svitavsko still show the old cards: rebuilding them would also publish unrelated 12 Dec bus changes in the
+  working folder (requested object names; a Litomyšl town bus switched to a VZ-MHDLitomysl object that does not exist).
+
