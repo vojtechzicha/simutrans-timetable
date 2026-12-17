@@ -136,7 +136,7 @@ leaves one slot early. The line then has a train too many for its slots, and som
 
 - The owner does not want a short "Leave up to" (a genuinely late train would skip its slot) and no new field to type.
 - Engine fix approved by the owner on 17 Dec 2026, for every line type (buses too, they will get timing at both ends later),
-  built by the engine session:
+  installed the same day (engine commit 4f9bcd5; 64 scenarios pass; checked on 12-hour runs of a copy of the save):
   - **Rule A:** a train never takes a slot that opens at or before its own slot at the previous timed stop (S99 Benešov,
     S45 Kladno, RJ2 Budapest).
   - **Rule B:** at a Terminal (T) stop, when the line's trains × interval exceed the shortest circuit its offsets give (a "hidden"
