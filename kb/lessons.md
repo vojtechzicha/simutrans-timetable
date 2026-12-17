@@ -766,4 +766,6 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **17 Dec:** 010S and 010 merged into one 010 circuit (6 trains, 34 min at Kolín). The real trains carry S10 (PID) only Kolín –
   Přelouč. Pardubicko and Svitavsko still show the old cards: rebuilding them would also publish unrelated 12 Dec bus changes in the
   working folder (requested object names; a Litomyšl town bus switched to a VZ-MHDLitomysl object that does not exist).
-
+- **17 Dec:** "i'm not typing the arrival offsets on all trains - they make train wait in praha hln where there is not enough platforms" →
+  the shared builder no longer times Praha hl. n. before a depot run (rule in `rules/rail-sheets.md`); Trains: long distance and Trutnovsko rebuilt.
+  Orlickoústecko's Ex32 still shows the entry until that sheet can be rebuilt (its working copy holds unpublished bus changes).

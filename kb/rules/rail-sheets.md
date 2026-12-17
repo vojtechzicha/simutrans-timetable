@@ -73,6 +73,10 @@ where, how long it waits, and which unit goes where. The limit is fewer than 256
 Where a train reverses on the way (úvrať), that station gets a timing point both ways at the real minute, also in a built part (238 at Pardubice-Rosice nad
 Labem, 3 min; owner, 16 Dec 2026). To find them: a long stay at a station whose neighbours lie on the same side.
 
+## No timetable before a depot run at Praha hl. n.
+A train that arrives at Praha hl. n. and then runs empty to the depot (Praha odstavné nádraží / ONJ, Malešice) gets no timed entry there: a timed stand
+blocks a platform, and Praha hl. n. has too few (owner, 17 Dec 2026). The depot entry stays timed. Shared builder: `UNTIMED_BEFORE_DEPOT`.
+
 ## Line numbers in the JR data
 The line code (`svc`) is stored per station, so a train can have it on only a part of its run: 5206 = V6, 5204 = V4, 5210 = V10, 5241 = V41, 10 = R10. 031 Jaroměř is V6 only
 Hradec Králové – Jaroměř and has no number Pardubice – Hradec Králové; the Os Pardubice – Hradec Králové have none. `record()` keeps only the first

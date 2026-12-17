@@ -30,6 +30,9 @@ LONG_STAY = 5
 WAIT = ' class="wait"'
 MIN_TURN = 10
 DEPOTS = {'Praha odstavné nádraží', 'Praha-Malešice'}  # stops without passengers (depot ends; Malešice: R26)
+# no timetable where a train arrives and then runs empty to the depot: a timed stand there blocks a platform (owner, 17 Dec 2026:
+# Praha hl. n. has too few platforms). The depot entry itself stays timed.
+UNTIMED_BEFORE_DEPOT = {'Praha hl. n.'}
 
 FULL = {
     'Kutná Hora hl. n.': 'Kutná Hora hl. n.',
@@ -410,6 +413,8 @@ def build_line(L, by_num, workday):
         mid = L.get('mid', {})  # a leg boundary that is not a terminus (build_beroun.py: Rokycany on Os Hořovice – Přeštice)
         if k and o in mid:
             add(o, d, dep, f"{mid[o]}, arrives {mm(prev_arr)}, {int(dep) - int(prev_arr)} min" + cp, True)
+        elif t.get('depot') and o in UNTIMED_BEFORE_DEPOT:
+            pass  # arrives and runs on to the depot untimed
         elif t.get('depot') and o not in DEPOTS:  # the real arrival minute at the terminus, then to the depot
             add(o, d, dep, f"arrives {mm(prev_arr)}, leaves for {t['stops'][-1]['name']} after {int(dep) - int(prev_arr)} min" + tt + cp, True)
         elif t['stops'][0].get('note'):  # a synthetic leg's own words for its first stop (S2 at Mosty u Jablunkova zastávka)
