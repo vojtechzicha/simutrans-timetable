@@ -143,7 +143,8 @@ leaves one slot early. The line then has a train too many for its slots, and som
     interval, S9: 8 × 30 = 240 against 210), a train that arrives just after a slot without bringing that delay waits for the next
     slot. A line with no hidden interval keeps leaving late, as today (R41 Kolín).
 - Both need correct train counts: a line with more or fewer trains than its card still misbehaves (S65, S75, R41 on 17 Dec). That is
-  the save, not the rule. The first lap after loading a save behaves as before (the engine does not save the anchor).
+  the save, not the rule (owner: their misbehaving is proof the rule works; he corrects them in the game, so they are unmarked as
+  built). The rules work from the first lap after loading: the anchor is saved since save 122.13.
 - Sheets: long stands belong on T stops; a timed long stand on an ordinary stop is not covered by rule B.
 
 ## Terminal stop type
