@@ -2264,7 +2264,7 @@
     "Slaný, autobusové nádraží",
     "Slaný, Rabasova"
    ],
-   "note": "Praha, Zličín – Lidice – Kladno – Kladno, Rozdělov – Smečno – Slaný, autobusové nádraží – Slaný, Rabasova. Every 30 in the afternoon: Zličín :05 / :35 (13:05 – 17:35; 13:35, 17:05 and 18:05 end at Smečno), Slaný, Rabasova :10 / :40 (13:40 – 17:10, then 18:10), exact. The Zličín trips that end at Smečno go on there at once as 627 to Slaný (12:05, 13:35, 17:05, 18:05: in 13:09, 14:42, 18:12, 19:12, out 13:10, 14:43, 18:13, 19:13; 15 Dec 2026 live map 8999, 8796, 8948), so the every 30 is typed as three Simutrans lines on one cycle of 480: 324 (the :35 slots, 7 each way), 324 :05 (5 each way) and 324 + 627 (the four through rounds, back from Rabasova). The Zličín leg is read at Smečno. Modelled at 16:00. The Smečno – Slaný shuttles run on as 300 (PID's vehicle blocks): Slaný 14:06 and 15:06 are the line 324 + 300, Smečno 15:04 (in from Prague as 300 at 15:03) is 300 + 324, both on card 300; Kladno, gymnasium 15:12 → Smečno (in as X624 from Dřetovice, on as 627 at 15:31) is X624 + 324 + 627 on card X624. Listed (stops on 324): Smečno 12:06 → Slaný, Kladno, gymnasium – Slaný 13:21, Kladno, Rozdělov – Zličín 13:45 and 18:15, the evening Kladno shorts.",
+   "note": "Praha, Zličín – Lidice – Kladno – Kladno, Rozdělov – Smečno – Slaný, autobusové nádraží – Slaný, Rabasova. Every 30 in the afternoon: Zličín :05 / :35 (13:05 – 17:35; 13:35, 17:05 and 18:05 end at Smečno), Slaný, Rabasova :10 / :40 (13:40 – 17:10, then 18:10), exact. The Zličín trips that end at Smečno go on there at once as 627 to Slaný (12:05, 13:35, 17:05, 18:05: in 13:09, 14:42, 18:12, 19:12, out 13:10, 14:43, 18:13, 19:13; 15 Dec 2026 live map 8999, 8796, 8948), so the every 30 is typed as three Simutrans lines on one cycle of 480: 324 (the :35 slots, 7 each way), 324 :05 (5 each way) and 324 + 627 (the four through rounds, back to Zličín empty). The Zličín leg is read at Smečno. Modelled at 16:00. The Smečno – Slaný shuttles run on as 300 (PID's vehicle blocks): Slaný 14:06 and 15:06 are the line 324 + 300, Smečno 15:04 (in from Prague as 300 at 15:03) is 300 + 324, both on card 300; Kladno, gymnasium 15:12 → Smečno (in as X624 from Dřetovice, on as 627 at 15:31) is X624 + 324 + 627 on card X624. Off the pattern: Slaný, Rabasova 12:40, 14:10 and 15:40 → Zličín (run by buses in as 324, and at 15:40 by the 300 + 324 bus). Listed (stops on 324): Smečno 12:06 → Slaný, Kladno, gymnasium – Slaný 13:21, Kladno, Rozdělov – Zličín 13:45 and 18:15, the evening Kladno shorts.",
    "anchor": "16:00",
    "sim": [
     {
@@ -2302,7 +2302,7 @@
        ]
       }
      ],
-     "why": "Zličín :35 / Slaný, Rabasova :10, the half-hourly 324 without its through rounds (13:35 goes on at Smečno as 627, its Rabasova slot 14:10 is that round's way back): seven slots a direction every 480, via the airport, Lidice, Buštěhrad, Kladno, Rozdělov, Smečno and Slaný, autobusové nádraží; 88 min out, 93 min back."
+     "why": "Zličín :35 / Slaný, Rabasova :10, the half-hourly 324 without its through rounds (13:35 goes on at Smečno as 627, its Rabasova slot 14:10 is off the pattern): seven slots a direction every 480, via the airport, Lidice, Buštěhrad, Kladno, Rozdělov, Smečno and Slaný, autobusové nádraží; 88 min out, 93 min back."
     },
     {
      "name": "324 :05",
@@ -2335,7 +2335,7 @@
        ]
       }
      ],
-     "why": "Zličín :05 / Slaný, Rabasova :40, the other half of the half-hourly 324 (Zličín 12:05, 17:05 and 18:05 go on at Smečno as 627; Rabasova 12:40, 15:40 and 19:40 are those rounds' way back): five slots a direction every 480, the same road."
+     "why": "Zličín :05 / Slaný, Rabasova :40, the other half of the half-hourly 324 (Zličín 12:05, 17:05 and 18:05 go on at Smečno as 627; Rabasova 12:40 and 15:40 are off the pattern): five slots a direction every 480, the same road."
     },
     {
      "name": "324 + 627",
@@ -2372,25 +2372,13 @@
       },
       {
        "fr": "Slaný, autobusové nádraží",
-       "to": "Slaný, Rabasova",
-       "untimed": true
-      },
-      {
-       "fr": "Slaný, Rabasova",
        "to": "Praha, Zličín",
-       "at": [
-        "12:40",
-        "14:10",
-        "15:40",
-        "19:40"
-       ],
-       "window": [
-        "12:00",
-        "20:00"
-       ]
+       "untimed": true,
+       "rt": 78,
+       "empty": true
       }
      ],
-     "why": "One line with 627: Zličín 12:05, 13:35, 17:05 and 18:05 end at Smečno as 324 (13:09, 14:42, 18:12, 19:12) and the bus goes on at once as 627 via Hradečno, Ledce, Přelíc and Kvíc to Slaný, autobusové nádraží (25 min). The same bus on 15 Dec 2026: 8999 (12:05), 8796 (13:35 and 18:05), 8948 (17:05). The way back is a choice for the game: everyone gets off at Slaný, autobusové nádraží, the bus runs empty to Slaný, Rabasova and goes back to Zličín as 324 at 12:40, 14:10, 15:40 or 19:40, the slots the other two lines leave free (19:40 has no real trip: after 17:10 the real 324 leaves Rabasova only at 18:10 and 20:31). The real buses get back in other ways: 8796 stands at Slaný after its first round and runs 324 from Rabasova at 16:10; the others go back to Smečno (324 from Slaný 14:06, 627 18:40, 627 20:20) and on as 300 to Praha, Nádraží Veleslavín. Together the three Simutrans lines give 324 every 30 at both ends; they need 11 buses where one every-30 row needed 7 (To check).",
+     "why": "One line with 627: Zličín 12:05, 13:35, 17:05 and 18:05 end at Smečno as 324 (13:09, 14:42, 18:12, 19:12) and the bus goes on at once as 627 via Hradečno, Ledce, Přelíc and Kvíc to Slaný, autobusové nádraží (25 min). The same bus on 15 Dec 2026: 8999 (12:05), 8796 (13:35 and 18:05), 8948 (17:05). Everyone gets off at Slaný, autobusové nádraží and the bus runs back empty to Zličín (about 78 min): the real buses go back to Smečno as 627 and on as 300, or wait at Slaný, never back from Slaný, Rabasova as 324. 2 buses.",
      "window": [
       "17:00",
       "19:45"
@@ -2861,7 +2849,7 @@
        "empty": true
       }
      ],
-     "why": "One line with 324, as the real bus runs (PID's vehicle block; bus 8958 on 15 Dec 2026, the same on 2 and 3 Nov): Praha, Nádraží Veleslavín 14:00 → Smečno as 300 (15:03), on at once as 324 → Slaný, autobusové nádraží (15:12). Everyone gets off there and the bus runs back to Veleslavín empty (about 35 min; the real bus goes on as 324 from Slaný, Rabasova at 15:40, a slot of 324 + 627). Every 480, 1 bus.",
+     "why": "One line with 324, as the real bus runs (PID's vehicle block; bus 8958 on 15 Dec 2026, the same on 2 and 3 Nov): Praha, Nádraží Veleslavín 14:00 → Smečno as 300 (15:03), on at once as 324 → Slaný, autobusové nádraží (15:12). Everyone gets off there and the bus runs back to Veleslavín empty (about 35 min; the real bus goes on as 324 from Slaný, Rabasova at 15:40, off the pattern). Every 480, 1 bus.",
      "stop_list": true
     },
     {
@@ -3032,89 +3020,28 @@
     "Praha, Nádraží Veleslavín",
     "Kladno, Sítná"
    ],
-   "note": "Praha, Nádraží Veleslavín – Kladno, Meta – Okrsek 4 – Růžové pole – Americká – Kladno, Sítná (LAMER and POHL). Since the Sítenský most works (16 Nov, until further notice) 399 ends at Kladno, Sítná and no longer runs on to náměstí Svobody and Energie; the express X399 runs from Kladno, autobusové nádraží by Rozdělov and the motorway instead (own card). Every 30 in the afternoon, exact: Nádraží Veleslavín :20 / :50 (13:20 – 17:50), Kladno, Sítná :25 / :55 (13:55 – 18:25), the buses turning at Sítná in 5 min. Listed (their stops are on 300, 322 and 330): the trips to and from Kladno, autobusové nádraží by náměstí Svobody (from Kladno 12:21, 13:11; from Prague 18:20, 19:50) and the morning and evening trips. At Nádraží Veleslavín buses change line (15 Dec 2026 live map, 1281, 1284, 1264): 399 from Sítná 14:55 and 16:55 goes on as X399 at 15:35 and 17:35 to Kladno, autobusové nádraží, and X399 from Kladno 14:30 and 16:30 comes back as 399 at 15:50 and 17:50 to Sítná: the Simutrans line 399 + X399, every 480. 399 and X399 keep their other slots, every 120. Named only: 399 → X399 18:25 > 19:05, X399 → 399 18:42 > 19:50; 399 → 330 11:52 > 12:15, 17:55 > 18:40, 18:55 > 19:20; 330 → 399 18:13 > 18:20, 18:43 > 18:55. 399 + X399 waits 256 min at Kladno, autobusové nádraží between its rounds: in a waiting bay there.",
+   "note": "Praha, Nádraží Veleslavín – Kladno, Meta – Okrsek 4 – Růžové pole – Americká – Kladno, Sítná (LAMER and POHL). Since the Sítenský most works (16 Nov, until further notice) 399 ends at Kladno, Sítná and no longer runs on to náměstí Svobody and Energie; the express X399 runs from Kladno, autobusové nádraží by Rozdělov and the motorway instead (own card). Every 30 in the afternoon, exact: Nádraží Veleslavín :20 / :50 (13:20 – 17:50), Kladno, Sítná :25 / :55 (13:55 – 18:25), the buses turning at Sítná in 5 min. Listed (their stops are on 300, 322 and 330): the trips to and from Kladno, autobusové nádraží by náměstí Svobody (from Kladno 12:21, 13:11; from Prague 18:20, 19:50) and the morning and evening trips. At Nádraží Veleslavín some buses change line and everyone gets off (15 Dec 2026 live map, 1281, 1284, 1264): the 399 from Sítná 14:55 and 16:55 goes on as X399 at 15:35 and 17:35, and the X399 from Kladno 14:30 and 16:30 comes back as 399 at 15:50 and 17:50. As one line with X399 that needs 8 buses, apart 7, so 399 is its own line, every 30. Named only: 399 → X399 15:25 > 15:35, 17:25 > 17:35, 18:25 > 19:05; X399 → 399 15:12 > 15:50, 17:12 > 17:50, 18:42 > 19:50; 399 → 330 11:52 > 12:15, 17:55 > 18:40, 18:55 > 19:20; 330 → 399 18:13 > 18:20, 18:43 > 18:55.",
    "sim": [
     {
      "name": "399",
-     "every": 120,
+     "every": 30,
      "legs": [
       {
        "fr": "Praha, Nádraží Veleslavín",
        "to": "Kladno, Sítná",
        "at": [
-        "14:20",
-        "15:20",
-        "14:50"
+        "14:20"
        ]
       },
       {
        "fr": "Kladno, Sítná",
        "to": "Praha, Nádraží Veleslavín",
        "at": [
-        "14:25",
-        "15:25",
-        "15:55"
+        "14:25"
        ]
       }
      ],
-     "why": "Nádraží Veleslavín :20 every hour and :50 at even hours / Kladno, Sítná :25 every hour and :55 at odd hours, every 120, via Kladno, Meta, Okrsek 4, Růžové pole, Americká and u Kauflandu; 30 min each way."
-    },
-    {
-     "name": "399 + X399",
-     "every": 480,
-     "window": [
-      "14:30",
-      "18:30"
-     ],
-     "legs": [
-      {
-       "fr": "Kladno, Sítná",
-       "to": "Praha, Nádraží Veleslavín",
-       "at": [
-        "14:55",
-        "16:55"
-       ]
-      },
-      {
-       "fr": "Praha, Nádraží Veleslavín",
-       "to": "Kladno, autobusové nádraží",
-       "lines": [
-        "103399"
-       ],
-       "at": [
-        "15:35",
-        "17:35"
-       ],
-       "only": [
-        "15:35",
-        "17:35"
-       ]
-      },
-      {
-       "fr": "Kladno, autobusové nádraží",
-       "to": "Praha, Nádraží Veleslavín",
-       "lines": [
-        "103399"
-       ],
-       "at": [
-        "14:30",
-        "16:30"
-       ],
-       "only": [
-        "14:30",
-        "16:30"
-       ]
-      },
-      {
-       "fr": "Praha, Nádraží Veleslavín",
-       "to": "Kladno, Sítná",
-       "at": [
-        "15:50",
-        "17:50"
-       ]
-      }
-     ],
-     "why": "One line with X399, as the buses run: Kladno, Sítná 14:55 and 16:55 → Nádraží Veleslavín (15:25, 17:25), on as X399 at 15:35 and 17:35 → Kladno, autobusové nádraží (16:14, 18:14); X399 14:30 and 16:30 → Nádraží Veleslavín (15:12, 17:12), on as 399 at 15:50 and 17:50 → Kladno, Sítná (16:20, 18:20). The same bus on 15 Dec 2026: 1284 (399 14:55, X399 15:35, X399 16:30, 399 17:50), 1264 (399 16:55, X399 17:35), 1281 (X399 14:30, 399 15:50)."
+     "why": "Nádraží Veleslavín :20 / :50 → Kladno, Sítná via Kladno, Meta, Okrsek 4, Růžové pole, Americká and u Kauflandu, 30 min; Sítná :25 / :55 back, 30 min. Every 30, 3 buses."
     }
    ]
   },
@@ -3334,40 +3261,28 @@
     "Kladno, gymnasium",
     "Praha, Nádraží Veleslavín"
    ],
-   "note": "Kladno, autobusové nádraží – gymnasium – náměstí Svobody – u nemocnice – železniční zastávka město – u kostela – motorway – Praha, Navigátorů – Nádraží Veleslavín (LAMER and POHL): the express that runs the old 399's Kladno trips while the Sítenský most works (from 16 Nov, until further notice) cut 399 back to Kladno, Sítná. Every 30 all day, exact: Kladno, autobusové nádraží :00 / :30 (12:00, 13:00 – 18:00, then 19:00) and Nádraží Veleslavín :05 / :35 (12:05, 13:05, then 14:05 – 19:05). 42 min to Prague, 39 back. The 0 – 5 min chains at Nádraží Veleslavín (with 300 and 389) are the hub's pulse: those are other operators' lines. 399 and X399 share LAMER and POHL buses, and some change line at Nádraží Veleslavín (15 Dec 2026 live map, 1281, 1284, 1264): X399 from Kladno 14:30 and 16:30 comes back as 399 at 15:50 and 17:50, and 399 from Sítná goes on as X399 at 15:35 and 17:35: the Simutrans line 399 + X399 on card 399, every 480. X399 keeps its other slots, every 120. Named only: X399 → 399 18:42 > 19:50, 399 → X399 18:25 > 19:05, X399 → 330 17:42 > 17:55.",
+   "note": "Kladno, autobusové nádraží – gymnasium – náměstí Svobody – u nemocnice – železniční zastávka město – u kostela – motorway – Praha, Navigátorů – Nádraží Veleslavín (LAMER and POHL): the express that runs the old 399's Kladno trips while the Sítenský most works (from 16 Nov, until further notice) cut 399 back to Kladno, Sítná. Every 30 all day, exact: Kladno, autobusové nádraží :00 / :30 (12:00, 13:00 – 18:00, then 19:00) and Nádraží Veleslavín :05 / :35 (12:05, 13:05, then 14:05 – 19:05). 42 min to Prague, 39 back. The 0 – 5 min chains at Nádraží Veleslavín (with 300 and 389) are the hub's pulse: those are other operators' lines. 399 and X399 share LAMER and POHL buses, and some change line at Nádraží Veleslavín, everyone getting off (15 Dec 2026 live map, 1281, 1284, 1264). One line with 399 would need 8 buses, apart 7, so X399 is its own line, every 30. Named only: X399 → 399 15:12 > 15:50, 17:12 > 17:50, 18:42 > 19:50; 399 → X399 15:25 > 15:35, 17:25 > 17:35, 18:25 > 19:05; X399 → 330 17:42 > 17:55.",
    "sim": [
     {
      "name": "X399",
-     "every": 120,
+     "every": 30,
      "legs": [
       {
        "fr": "Kladno, autobusové nádraží",
        "to": "Praha, Nádraží Veleslavín",
        "at": [
-        "14:00",
-        "15:00",
-        "15:30"
-       ],
-       "skip": [
-        "14:30",
-        "16:30"
+        "14:00"
        ]
       },
       {
        "fr": "Praha, Nádraží Veleslavín",
        "to": "Kladno, autobusové nádraží",
        "at": [
-        "14:05",
-        "15:05",
-        "14:35"
-       ],
-       "skip": [
-        "15:35",
-        "17:35"
+        "14:05"
        ]
       }
      ],
-     "why": "Kladno, autobusové nádraží :00 every hour and :30 at odd hours / Nádraží Veleslavín :05 every hour and :35 at even hours, every 120, via Kladno, náměstí Svobody, u kostela and the motorway; 42 min to Prague, 39 min back."
+     "why": "Kladno, autobusové nádraží :00 / :30 → Nádraží Veleslavín via náměstí Svobody, u kostela and the motorway, 42 min; Nádraží Veleslavín :05 / :35 back, 39 min. Every 30, 4 buses."
     }
    ]
   },
@@ -3419,11 +3334,11 @@
   ],
   [
    "324",
-   "324 + 627 is its own Simutrans line, as the buses run (Zličín 12:05, 13:35, 17:05, 18:05 on as 627 to Slaný by Ledce), with the half-hourly 324 typed around it as 324 and 324 :05: 11 buses for 324 (7 before), all three every 480.",
+   "324 + 627 is its own Simutrans line, as the buses run (Zličín 12:05, 13:35, 17:05, 18:05 on as 627 to Slaný by Ledce, back to Zličín empty), with the half-hourly 324 typed around it as 324 and 324 :05: 10 buses for 324 (7 before), all three every 480; Slaný, Rabasova 12:40, 14:10 and 15:40 are off the pattern.",
    "324 every 30 as one Simutrans line (7 buses) with the four through trips named on the card: those buses then run on to Slaný, Rabasova as 324."
   ]
  ],
- "notes": "Kladensko: okres Kladno with Slánsko, the Prague lines whose outer end is here and the district lines from Kladno, Slaný and Velvary. Service day Tue 15 Dec 2026 (the timetable from 13 Dec). Every terminus is typed as a loop (1 min early); the real minutes are shown. The Prague lines are outstation lines (their buses sleep in Kladno, Slaný, Libušín, Unhošť): the afternoon sends more buses out of Prague than come back, so each runs at the rate of its trips towards Prague and the extra outbound departures are listed as buses going home. Short workings with no stop of their own get their own Simutrans line where they run at least three times each way 13:00 – 19:00 and regularly in the model hours (306 Hostivice, 306 Jeneč, 307 and 386 Unhošť, 342 Knovíz, 350 Velké Přílepy, 365 Unhošť, 389 Slaný, 389 Chomutov, 618 Stochov, 626 Theodor; read at the stop where they turn, counting every trip that passes it, as the 3 Nov re-check asks); the others are listed on their card. Three rows keep a 0-minute turn of the real timetable (587 Byseň at Tuřany, Byseň; 588 at Milý, Bor; 627 at Slaný): typed 1 min early as every loop, the bus leaves within the entry's automatic Leave up to. Through running seen in the timetable (0 – 5 min at the terminal; the 2 Nov live map will confirm): 389 and 589 at Hořešovice (8 of 9, modelled as one Simutrans line), 324 Smečno shorts on as 627 to Slaný (7 of 10), 617 on as 620 at Kladno (9 of 15; as one circuit 617 + 620 would need 8 buses instead of 9), 622 on as 617 at Kladno (7 of 8), 650 on as 618 at Kladno (10 of 15), 618 and 630 at Kladno (11 of 23), 300 on as 616 at Kladno, gymnasium (3 of 3), 580 and 588 at Slaný (5 of 12), 597 on as 626 at Velvary (2 of 4), 628 on as 417 at Mšec (2 of 2); at Praha, Nádraží Veleslavín 300, 330 and 399 (LAMER / POHL / Arriva) swap buses (14 of the 24 departures of 399 follow a 330 arrival within 5 min, 13 of the 28 departures of 330 a 300 arrival). 18 Dec 2026 (owner, 17 Dec: all pairs before publishing): 586 + 590 + 591 are the Simutrans lines 590 Klobuky and 590 (card 590; 586 and 591 have no card of their own), 324 + 627 is its own Simutrans line on card 324 (324's every 30 is typed as 324, 324 :05 and 324 + 627 over 480); 399 + X399 on card 399. The other run-ons in PID's vehicle blocks are Simutrans lines every 480 on the real minutes: 300 + 627, 300 + 324, 324 + 300, 300 + 616, 300 + 322, X624 + 324 + 627, 626 + 597, 626 + 623, 594 + 595.",
+ "notes": "Kladensko: okres Kladno with Slánsko, the Prague lines whose outer end is here and the district lines from Kladno, Slaný and Velvary. Service day Tue 15 Dec 2026 (the timetable from 13 Dec). Every terminus is typed as a loop (1 min early); the real minutes are shown. The Prague lines are outstation lines (their buses sleep in Kladno, Slaný, Libušín, Unhošť): the afternoon sends more buses out of Prague than come back, so each runs at the rate of its trips towards Prague and the extra outbound departures are listed as buses going home. Short workings with no stop of their own get their own Simutrans line where they run at least three times each way 13:00 – 19:00 and regularly in the model hours (306 Hostivice, 306 Jeneč, 307 and 386 Unhošť, 342 Knovíz, 350 Velké Přílepy, 365 Unhošť, 389 Slaný, 389 Chomutov, 618 Stochov, 626 Theodor; read at the stop where they turn, counting every trip that passes it, as the 3 Nov re-check asks); the others are listed on their card. Three rows keep a 0-minute turn of the real timetable (587 Byseň at Tuřany, Byseň; 588 at Milý, Bor; 627 at Slaný): typed 1 min early as every loop, the bus leaves within the entry's automatic Leave up to. Through running seen in the timetable (0 – 5 min at the terminal; the 2 Nov live map will confirm): 389 and 589 at Hořešovice (8 of 9, modelled as one Simutrans line), 324 Smečno shorts on as 627 to Slaný (7 of 10), 617 on as 620 at Kladno (9 of 15; as one circuit 617 + 620 would need 8 buses instead of 9), 622 on as 617 at Kladno (7 of 8), 650 on as 618 at Kladno (10 of 15), 618 and 630 at Kladno (11 of 23), 300 on as 616 at Kladno, gymnasium (3 of 3), 580 and 588 at Slaný (5 of 12), 597 on as 626 at Velvary (2 of 4), 628 on as 417 at Mšec (2 of 2); at Praha, Nádraží Veleslavín 300, 330 and 399 (LAMER / POHL / Arriva) swap buses (14 of the 24 departures of 399 follow a 330 arrival within 5 min, 13 of the 28 departures of 330 a 300 arrival). 18 Dec 2026 (owner, 17 Dec: all pairs before publishing): 586 + 590 + 591 are the Simutrans lines 590 Klobuky and 590 (card 590; 586 and 591 have no card of their own), 324 + 627 is its own Simutrans line on card 324 (324's every 30 is typed as 324, 324 :05 and 324 + 627 over 480). 399 and X399 change buses at Nádraží Veleslavín but stay apart (as one line 8 buses, apart 7). The other run-ons in PID's vehicle blocks are Simutrans lines every 480 on the real minutes: 300 + 627, 300 + 324, 324 + 300, 300 + 616, 300 + 322, X624 + 324 + 627, 626 + 597, 626 + 623, 594 + 595.",
  "other_sheets": {
   "praha_bus": {
    "lines": [],
@@ -3522,7 +3437,7 @@
  "sheet_good_to_know": [
   "The Prague lines are outstation lines (the buses sleep in Kladno, Slaný, Libušín and Unhošť): each runs at its rate towards Prague and the extra outbound departures are listed as buses going home.",
   "Short trips that run at least three times each way 13:00–19:00 have their own Simutrans line; the others are listed on their card.",
-  "Where the same bus runs on as another line, the two are one Simutrans line: 389 + 589 (389 Hořešovice), 586 + 590 + 591 (590 Klobuky and 590, card 590), 324 + 627 (card 324), 399 + X399 (card 399), and, every 480 on the real minutes, 300 + 627, 300 + 324, 324 + 300, 300 + 616, 300 + 322 (card 300), X624 + 324 + 627, 626 + 597, 626 + 623, 594 + 595.",
+  "Where the same bus runs on as another line, the two are one Simutrans line: 389 + 589 (389 Hořešovice), 586 + 590 + 591 (590 Klobuky and 590, card 590), 324 + 627 (card 324), and, every 480 on the real minutes, 300 + 627, 300 + 324, 324 + 300, 300 + 616, 300 + 322 (card 300), X624 + 324 + 627, 626 + 597, 626 + 623, 594 + 595.",
   "Lines every 480 stand for hours between rounds at the stop where they start: park them in a waiting bay beside it (out to the stop 10 min before they leave)."
  ],
  "sheet_options": [
@@ -3882,7 +3797,7 @@
        "note": "PID stand 9 · 25 m south-east",
        "lines": [
         "576 + 574 → Skryje 16:30",
-        "576 + 575 + 577 + 304 + 305 + 404 → Slabce 13:30",
+        "576 + 575 + 577 + 304 + 305 → Slabce 13:30",
         "576 → Skryje 14:40, 18:40"
        ]
       }
@@ -3989,8 +3904,7 @@
        "stand": "18",
        "note": "PID stand 18 · 35 m north-west",
        "lines": [
-        "304 + 305 + 404 Kukulova → Praha 12:10",
-        "304 + 305 + 404 → Praha 13:50",
+        "304 + 305 Rakovník → Praha 12:10",
         "304 + 404 Kralovice → Praha 16:00",
         "304 + 404 → Praha 14:10, 19:00",
         "304 B → Praha 16:40, 19:40, 13:10, 14:35, 15:00",
@@ -4003,7 +3917,7 @@
        "stand": "18b",
        "note": "a bay of its own beside 18 (not a PID stand)",
        "lines": [
-        "576 + 575 + 577 + 304 + 305 + 404 → Stochov 14:45",
+        "576 + 575 + 577 + 304 + 305 → Stochov 14:45",
         "577 → Stochov 12:35, 16:35"
        ]
       }
@@ -4307,8 +4221,8 @@
        "note": "one PID stand (a turning point): one row of bays · in the middle",
        "lines": [
         "593 → Slaný 12:19, 14:19, 16:19, 18:19",
-        "594 → Jarpice 12:23",
         "594 + 595 → Jarpice 14:23",
+        "594 → Jarpice 12:23",
         "594 → Slaný 14:13"
        ]
       },

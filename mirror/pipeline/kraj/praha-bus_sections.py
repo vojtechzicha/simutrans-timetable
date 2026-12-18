@@ -38,22 +38,20 @@ assert thr[('448', '318', 'Řitka')]['n'] == 3 and thr[('186', '396', 'Nádraž�
 # 12:00-20:00; one Simutrans line where the switches are at least 3 one way by 2 buses and a quarter of the other line's departures there (owner, 17 Dec
 # 2026: "All pairs before publishing"); the inventory with every pair is pairs/praha/inventory.md of the 18 Dec job (scratch), its bar in pipeline/praha-bus/README.md
 MRG = {k: v for k, v in json.load(open(os.path.join(D, 'praha-bus_merged.json'), encoding='utf-8')).items() if not k.startswith('_')}
-assert MRG == {'l208': 'l163', 'l203': 'l117', 'l248': 'l245', 'l229': 'l364', 'l130': 'l246', 'l249': 'l246', 'l169': 'l162', 'l231': 'l120', 'l232': 'l120'}, MRG
+assert MRG == {'l229': 'l364', 'l169': 'l162'}, MRG
 POOLS = ('<p class="sub">Buses that come in as one line and leave as another, on the PID live map of Tue 15 Dec 2026, 12:00–20:00.</p>'
          '<ul class="sub" style="padding-left:20px">'
          '<li><b>One line now</b> (each card says how): '
-         '<a href="#l163">163 + 208</a> at Depo Hostivař (163 → 208 10 times, 208 → 163 11 times; every 208 trip on a 163 bus); '
-         '<a href="#l117">117 + 203</a> at Poliklinika Budějovická (10 and 10, every bus a 117 course); '
-         '<a href="#l245">245 + 248</a> at Nádraží Radotín (9 and 7, three minibuses); '
          '<a href="#l364">364 + 366 + 229</a> at Depo Hostivař (229 → 364 4, 364 → 229 4, 229 → 366 3, 366 → 229 4; all nine buses 229 courses); '
-         '<a href="#l246">246 + 130 + 249</a> at Zličín (130’s :38 trips on 246 buses that came in at :15, its :08 trips on 2067, a 246 course; of the 246 '
-         'departures 15:23–19:23 only 17:23 came straight off a 246 trip; 249 on its own bus 2091 for most circles 15:15–18:51, the rest on 246 and 130 buses); '
          '<a href="#l162">162 + 169</a> at Kobylisy (the same four buses on both lines all afternoon, 169 → 162 6 times, 162 → 169 6 times); '
-         '<a href="#l120">120 + 231 + 232</a> at Na Knížecí (231 has no bus of its own: the 7 of its 23 trips of 13:00–19:00 that were seen all ran on 120 '
-         'courses, two straight after a round from Pod Lochkovem; 232: on 25 Sep five 120 courses were logged going over to 231 and 232, and 232’s only course '
-         'to 231, while the live map saw only 3 of its 29 afternoon trips, on one bus of a 120 course, and 120 → 232 at 12:00 → 12:26 and 19:08 → 19:26); '
          '<a href="#l211">211 + 391</a> at Nádraží Klánovice (the 391 buses 9466, 9187, 9186, 9122 run the 211 trips between their rounds: 391 → 211 13:22 → 13:37, '
          'then :20 → :28 hourly 14:22–19:20; 211 → 391 16:01 → 16:07, 18:01 → 18:07, 19:01 → 19:07; 391’s card on the Praha-východ page points here).</li>'
+         '<li><b>Typed apart: one line would need no fewer buses</b> (each card names the turn): '
+         '<a href="#l163">163</a> → <a href="#l208">208</a> at Depo Hostivař (163 → 208 10 times, 208 → 163 11 times; 9 buses either way); '
+         '<a href="#l117">117</a> → <a href="#l203">203</a> at Poliklinika Budějovická (10 and 10; 7 buses apart, 8 as one line); '
+         '<a href="#l245">245</a> ⇄ <a href="#l248">248</a> at Nádraží Radotín (9 and 7; 2 buses either way); '
+         '<a href="#l246">246</a> with <a href="#l130">130</a> and <a href="#l249">249</a> at Zličín (8 buses either way); '
+         '<a href="#l120">120</a> with <a href="#l231">231</a> and <a href="#l232">232</a> at Na Knížecí (9 buses either way).</li>'
          '<li><b>With Praha-východ, typed apart</b> (To check): '
          '302 → <a href="#l378">378</a> at Letňany (all four 378 buses, 4181, 4545, 4548 and 4554, also ran 302: 302 → 378 13:06, 16:02, 17:02, 18:02, 19:02 → :14, '
          '378 → 302 twice; both lines change on 4 January, and the card shows 378’s new timetable); '
@@ -98,8 +96,25 @@ NOTES = {
             'Klukovice; the stop lists above are of that day. Times and buses stay. Your game line 100104 lacks the new stops: see the box at the top. '
             'The In the game block below compares your save with the stops of 30 Sep, so it says they match; against these stops your save differs, '
             'and the box is right.',
-    'l117': 'On Tue 15 Dec 2026 117 and 203 run the Sulická works detour (25 Nov 2026 – 30 Jun 2027): 117 by U Labutě and Soukalova (38 min out, '
-            '41 back), 203 by U Labutě (47 and 48 min). The same slots then need 9 buses (9 ran that day). The card keeps the regular route and times of Wed 30 Sep.',
+    'l117': 'Its buses also run 203: they come in at Poliklinika Budějovická as 117 and leave as 203 about 25 min later, and back. As one line the two '
+            'would need 8 buses against 7, so they are typed apart. On Tue 15 Dec 2026 117 runs the Sulická works detour (25 Nov 2026 – 30 Jun 2027) '
+            'by U Labutě and Soukalova (38 min out, 41 back); the card keeps the regular route and times of Wed 30 Sep.',
+    'l203': 'It runs on 117’s buses: they come in at Poliklinika Budějovická as 117 and leave as 203 about 25 min later, and back (card 117). '
+            'On Tue 15 Dec 2026 203 runs the Sulická works detour by U Labutě (47 and 48 min); the card keeps the regular route and times of Wed 30 Sep.',
+    'l163': 'Its buses also run 208: they come in at Depo Hostivař as 163 and leave as 208, and back. As one line the two would need 9 buses, the '
+            'same as apart, so they are typed apart.',
+    'l208': 'It runs on 163’s buses: they come in at Depo Hostivař as 163 and leave as 208, and back (card 163).',
+    'l245': 'Its minibuses also run 248: at Nádraží Radotín they alternate a 245 circle and a 248 circle. As one line the two would need 2 buses, '
+            'the same as apart, so they are typed apart.',
+    'l248': 'It runs on 245’s minibuses, which alternate a 245 circle and a 248 circle at Nádraží Radotín (card 245).',
+    'l246': 'Its buses also run 130 and 249 at Zličín: the 130 trips at :38 leave on 246 buses that came in at :15. As one line the three would need '
+            '8 buses, the same as apart, so they are typed apart.',
+    'l130': 'It runs on 246’s buses: the 130 trips from Zličín at :38 leave on 246 buses that came in at :15 (card 246).',
+    'l249': 'In the afternoon peak it has a bus of its own; at other times it runs on 246 and 130 buses at Zličín (card 246).',
+    'l120': 'Its buses also run 231 and 232 at Na Knížecí: a bus in from Pod Lochkovem leaves as 231 14 min later (15:08 → 15:22). As one line they '
+            'would need 9 buses, the same as apart, so they are typed apart.',
+    'l231': 'It runs on 120’s buses: a bus in from Pod Lochkovem leaves as 231 14 min later, for example 15:08 → 15:22 (card 120).',
+    'l232': 'It runs on 120’s buses: a bus in from Pod Lochkovem leaves as 232, for example 12:00 → 12:26 (card 120).',
     'l170': 'On Tue 15 Dec 2026 170 runs a detour towards Jižní Město (Budějovická works, from 18 Nov until further notice): by Antala Staška and '
             'Poliklinika Budějovická instead of Krčská. The card keeps the regular route.',
     'l206': 'On Tue 15 Dec 2026 Poříčanská is closed both ways (a temporary closure since 29 Aug, until further notice). The card keeps the stop.',
@@ -114,14 +129,8 @@ items = [
     '<li><a href="#l364"><b>364 + 366 + 229</b></a>: the circuit turns at Depo Hostivař in 3 min and needs 7 buses. As the buses ran on Tue 15 Dec 2026 '
     '(about half an hour at Depo Hostivař each time) the rows go 229 :04, back :46, 366 :49, back :12, 229 :34, back :16, 364 :19, back :41, with the '
     'same values, and need 9 buses.</li>',
-    '<li><a href="#l246"><b>246 + 130 + 249</b></a>: the circuit turns at Zličín in 2 min after each 249 circle and needs 8 buses, as the three lines in your game. '
-    'As the buses ran on Tue 15 Dec 2026 (249 on its own bus in the peak), 246 + 130 as one line (246 out and back, then 130 out and back, the same values) '
-    'and 249 on its own every 15 (Offset 14) need 8 + 1 = 9.</li>',
     '<li><a href="#l162"><b>162 + 169</b></a>: the circuit turns at Dolní Chabry in 2 min and needs 3 buses. As the four buses ran on Tue 15 Dec 2026 '
     '(each line on two of them for an hour or more, 16 min at Kobylisy) the two lines need 2 + 2 = 4 with the same values.</li>',
-    '<li><a href="#l120"><b>120 + 231 + 232</b></a>: two circuits, 120A with 232 and the 231 circle at :22 and 120B with the circle at :07, need 9 buses '
-    'as the lines apart (232B 1 more), and your game lines 100120L and 100120 stay. One circuit of all of it also needs 9 but merges 100120L into 100120. '
-    'On Tue 15 Dec 2026 the buses kept no fixed order (4189 went from a 231 circle on to Nádraží Radotín).</li>',
     '<li><a href="#l378"><b>378</b></a> and 302 (Praha-východ): on Tue 15 Dec 2026 all four 378 buses also ran 302 at Letňany. Both lines change on 4 January; '
     'if a poll after that day shows the same, 302 + 378 become one line.</li>',
     '<li><a href="#l363"><b>363</b></a> with 357, 328 and 385 (Praha-východ): on Tue 15 Dec 2026 the 363 buses also ran these lines, a few changes a pair, '

@@ -37,7 +37,10 @@ def changed(cards_):
     out = []
     for c in cards_:
         slug, cid = (c[2].get('from', 'trains-pid'), c[1]) if c[0].startswith('%') else (c[0], c[1])
-        m = ((b.REG.get(slug) or {}).get('lines') or {}).get(cid)
+        # a retired source sheet's marks live in this page's own register since 18 Dec 2026 (kraj/build.py own_register); the page card's
+        # text is the source card's word for word, so its hash is the source card's hash
+        reg = slug if slug in b.REG else slug.removeprefix('pid-')
+        m = ((b.REG.get(reg) or {}).get('lines') or {}).get(cid)
         if m and m['hash'] != b.src(slug).lines[cid]['hash']: out.append((slug, cid))
     return out
 

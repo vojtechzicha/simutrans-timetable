@@ -267,6 +267,16 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   gets off, the bus leaves as another line) is one Simutrans line only where that needs fewer buses than the lines apart (the 30 Oct /
   21 Nov rule: 364 + 366 as one circuit, 8 instead of 9); otherwise the lines stay apart and the turn is named on the card. Judge it per
   switching join, by the bus counts both ways, never by eye.
+  **Built lines: a tie keeps the game (owner, 18 Dec 2026: "if in real game it is split/join and splitting/joining is toss up, keep the
+  existing state. If there is clear winner, do it as clear winner and mark as a change"):** where the lines are built, the same bus
+  count joined and apart keeps them as the save has them (Prague 195 + 158: 19 either way, one line `100195/158` since 7 Nov, stays
+  joined); fewer buses one way wins, with its in-game change list. Lines not built follow the rule above (a tie stays apart).
+  **Real turns stay (owner, 18 Dec 2026: "look at the real world (if we are not inventing unnecessary services, keep)"):** a switching
+  turn that only closes a round a through join already holds, where cutting saves no bus and only turns a passenger trip into an
+  empty run, stays when the real bus makes that turn on the poll days (2 Nov, 3 Nov, 15 Dec: the same bus number on both trips);
+  a turn no real bus makes is cut (324 + 627's return via Slaný, Rabasova: 3 → 2 buses). Separable rounds that tie still go apart.
+  A joint line counts as built only if it was on the published sheet when the line was ticked: a mark on a card that has since
+  been joined is for the separate lines (846 + 847 on 18 Dec: "how do you know i built 846 + 847? look at the running game").
   **Every Simutrans line has its buses:** a line short of buses cannot run in the game. `06_render.py` fails the build when a line has
   fewer pinned buses than it needs (594 + 595 was published with none on 18 Dec: the card split one real bus's afternoon over two
   lines). Regroup the trips the way the real buses run them (2 Nov, 3 Nov and 15 Dec polls), or give the line a designed bus.

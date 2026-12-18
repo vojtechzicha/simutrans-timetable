@@ -72,8 +72,8 @@ partners = [
  '(14:28, 16:28) runs 591 to Klobuky and back as 590 at :01 (13:01, 15:01, 17:01); 590 in at Nové Strašecí 14:23, 16:23, out as 586 at :54. '
  'Two Simutrans lines on card 590, every 120 each: 590 Klobuky and 590 (the cards 586 and 591 point there).',
  '<b>324 → 627</b> at Smečno: Zličín 12:05, 13:35, 17:05, 18:05 end at Smečno (13:09, 14:42, 18:12, 19:12) and go on at once as 627 to Slaný: one Simutrans line, '
- '324 + 627 (card 324; 324 itself is typed as 324 and 324 :05 around it, 11 buses in all, 7 as one row: To check). In the game the bus goes back from Slaný '
- 'to Zličín as 324 from Rabasova; the real buses mostly go back to Smečno and on as 300.',
+ '324 + 627 (card 324; 324 itself is typed as 324 and 324 :05 around it, 10 buses in all, 7 as one row: To check). Everyone gets off at Slaný and the game bus '
+ 'runs back to Zličín empty: the real buses go back to Smečno as 627 and on as 300, or wait at Slaný. Slaný, Rabasova 12:40, 14:10 and 15:40 → Zličín are off the pattern.',
  '<b>One Simutrans line per block run-on</b> (PID\'s vehicle blocks of Tue 15 Dec 2026, the second line leaving 12:00 – 20:00), every 480 on the real minutes, '
  'everyone off at the end and an empty run back where the real bus goes on as another line\'s slot: 300 + 627 (Smečno 14:03 > 14:05), 300 + 324 (Smečno 15:03 > 15:04), '
  '324 + 300 (Smečno 14:16 > 14:17, 15:16 > 15:17), 300 + 616 (Kladno, gymnasium 15:22 > 15:24) and 300 + 322 (Hřebeč 18:55 > 18:56) on card 300, which types 300 to '
@@ -92,8 +92,8 @@ partners = [
  '<b>Twice in the afternoon</b> (named only, the live map only): 627 → 300 at Smečno 12:55 > 12:57, 19:05 > 19:07. On the live map of Tue 15 Dec 2026, once each: 593 → 595 at Velvary, '
  'železniční stanice 13:45 > 13:50; 389 → 580, 586 → 588 and 587 → 389 at Slaný, autobusové nádraží.',
  '<b>399 ⇄ X399</b> at Praha, Nádraží Veleslavín (live map of Tue 15 Dec 2026): 399 from Sítná 14:55 and 16:55 goes on as X399 at 15:35 and 17:35 (15:25 > 15:35, '
- '17:25 > 17:35) to Kladno, autobusové nádraží, and X399 from Kladno 14:30 and 16:30 comes back as 399 at 15:50 and 17:50 (15:12 > 15:50, 17:12 > 17:50): one '
- 'Simutrans line, 399 + X399 (card 399), every 480; 399 and X399 keep their other slots, every 120. Named only: 399 → X399 18:25 > 19:05; X399 → 399 18:42 > 19:50; '
+ '17:25 > 17:35) to Kladno, autobusové nádraží, and X399 from Kladno 14:30 and 16:30 comes back as 399 at 15:50 and 17:50 (15:12 > 15:50, 17:12 > 17:50). Everyone gets off, and as one line they would need 8 buses, apart 7: '
+ '399 and X399 are each one line, every 30 (cards 399 and X399), and these changes are named only. Also named: 399 → X399 18:25 > 19:05; X399 → 399 18:42 > 19:50; '
  'X399 → 330 17:42 > 17:55; 399 → 330 11:52 > 12:15, 17:55 > 18:40, 18:55 > 19:20; 330 → 399 18:13 > 18:20, 18:43 > 18:55.',
  '<b>The same bus after a stand, no repeating minute</b> (named only): 586 → 587 at Slaný, autobusové nádraží (12:36 > 13:00, 14:31 > 14:50, 15:31 > 15:50); '
  '600 → 618 and 618 → 625 at Kladno, autobusové nádraží (15:01 > 15:20, 16:01 > 16:20; 15:13 > 15:15, 16:13 > 16:15); 628 → 619 at Řevničov; 365 → 618 at Stochov; '

@@ -797,4 +797,19 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   regrouped by the real buses (594: 7302, 594 + 595: 7303), and the render now fails on any line short of buses.
 - **18 Dec:** the owner narrowed "every run-on in PID's blocks": through joins (passengers stay on) always, switching joins only where they
   save a bus. PID's `block_id` is the through marker (1,854 of 36,330 bus trips, in pairs and threes), not a vehicle day.
+- **18 Dec:** "how do you know i built 846 + 847? look at the running game - i did not" → I read the 4 Dec marks on cards 846 and 847 as the
+  joint line being built; every Benešovsko and Praha-západ join first went on the site that day. A mark is for the card as it was then:
+  check the published sheet's history (`git log -S`) before calling a joint line built.
+- **18 Dec (evening):** the switching-join audit (5 agents, sandboxes, merged by hand): through joins stay; switching joins split where they
+  save no bus, except closing turns the real bus makes on the poll days (owner: "look at the real world"). Bus totals: Benešovsko 155 → 154,
+  Příbramsko 151 → 150, Praha-západ 95 → 90, Kladensko 174 → 172, Nymbursko 70 → 69, Rakovnicko 58 → 57, Praha-východ 135 → 134. Praha buses: five
+  pools of 17 Dec typed apart again (the save already had them apart), 195 + 158 stays joined (tie, joined in the save).
+- **18 Dec:** rebuilding Benešovsko, Příbramsko and Praha-západ after the marks moved to the page registers dropped their bus change lists:
+  `benesovsko_text.changed()` read the marks under the retired `pid-*` slugs. It now falls back to the page's own register, and
+  `build.py own_register` drops the entries of cards the register has as built with the page card's hash (those three pages only:
+  Praha buses keeps entries of ticked cards that still hold work, e.g. 104's stop to build). Check after every rebuild that each amber
+  card has its `chg-` entry.
+- **18 Dec:** a mark moves to a restored card only when the card the owner ticked (`git show dd2f128^:…`) differs from it in wording only
+  (notes, bus notes, the save comparison): Benešovsko 452, 453, 455, 457, 459, Praha-západ 309, 327, 336, 338; ten Praha bus cards were
+  byte-identical to their marks' cards.
 

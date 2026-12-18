@@ -42,21 +42,23 @@ partners = ('<h2 id="partners">Buses that run on as another line</h2>' + LI(
     '8:02 goes on as 449.',
     '<b>362 ⇄ 332 Neveklov</b> at Jílové u Prahy, náměstí: one Simutrans line, 332 Neveklov, on the Benešovsko page (card 332); 362 has no card.',
     '<b>336 ⇄ 347</b> at Praha, Zličín (5–6 min): the 347 Chýně short trips (Zličín :03, Chýně :32, 15:03–18:32) are run by 336 buses from '
-    'Jeneč, which go back to Jeneč as 336 at :53 (live map of 15 Dec, 1442 and 8808): one Simutrans line, 336 Chýně, card 336.',
+    'Jeneč, which go back to Jeneč as 336 at :53 (live map of 15 Dec, 1442 and 8808), everyone getting off: named on cards 336 and 347, '
+    'not one Simutrans line (one line would need 8 buses, apart 8). The short trips are 347 Chýně (card 347); 336 runs every 20 on its own.',
     '<b>335 ⇄ 444</b> at Kamenice, kulturní dům: the 335 buses from Budějovická by Hlubočinka (:05) go on at once as 444 at :59 (15 Dec: '
     '14:05 → 14:59 to Davle; 15:05 → 15:59, 16:06 → 16:59, 17:05 → 17:59 to Kamenice, Těptín) and come back from Těptín empty to leave '
-    'Kamenice as 335: the Těptín trips are typed on card 335 (Praha-východ page), Simutrans line 335. The :29 trips to Davle are mostly 335 '
+    'Kamenice as 335, everyone getting off at Kamenice: named, not one Simutrans line (one line would need 4 buses, apart 4); the Těptín '
+    'trips are off the pattern on card 444. The :29 trips to Davle are mostly 335 '
     'buses too, from Budějovická by Radějovice (live map of 15 Dec: 14:23 → 14:29, 15:29 → 15:29, 16:20 → 16:29, 18:39 → 18:44), and 444 '
     'buses go on as 335 (14:21 → 14:28, 14:55 → 14:57, 16:05 → 16:06, 19:31 → 19:32; the buses in at 16:05 and 19:31 go on again as '
     '339 at Sulice, Želivec, at 16:16 and 19:41); those 335 trips leave Budějovická at no repeating minute (13:34, 14:40, 15:31), so 444 is '
     'typed apart on card 444 here (not one Simutrans line): 444 runs every 60 both ways, and the 335 side is on the Praha-východ page.',
     '<b>174 ⇄ 352</b> and <b>174 ⇄ 301</b> at Praha, Luka: on the Praha: buses page.',
-    '<b>447 ⇄ 449</b> at Mníšek pod Brdy, náměstí (449 → 447 13:56 → 14:11, 14:57 → 15:11, 18:27 → 18:30; 447 → 449 13:25 → 14:11, 16:50 → 17:35; every day): each bus\'s afternoon is one Simutrans line: 447 + 449 (card 447), 449 + 447 and 447 + 449 16:46 (card 449).',
-    '<b>419 → 664</b> at Černošice (12:16 → 12:18, 15:02 → 15:18, every day): the 664 bus runs 419 too: 419 + 664, card 664. <b>419 → 309</b> (Černošice 16:02 → Radotín 16:13, 18:02 → 18:13, every day): 419 + 309, card 309.',
+    '<b>447 ⇄ 449</b> at Mníšek pod Brdy, náměstí (449 → 447 13:56 → 14:11, 14:57 → 15:11, 18:27 → 18:30; 447 → 449 13:25 → 14:11, 16:50 → 17:35; every day): 447 + 449 (card 447) and 449 + 447 (card 449) are one Simutrans line each: the bus runs straight on, or turns once to close its round. The 16:46 bus (447 → 449 16:50 → 17:35, 449 → 447 18:27 → 18:30, then 449 to Řitka) changes line with everyone getting off: named on card 449, not one Simutrans line (one line would need 1 bus, apart 0).',
+    '<b>419 → 664</b> at Černošice (12:16 → 12:18, 15:02 → 15:18, every day): the 664 bus runs 419 too, everyone getting off: named on cards 664 and 419, not one Simutrans line (one line would need 3 buses, apart 2). <b>419 → 309</b> (Černošice 16:02 → empty to Radotín → 309 16:13, 18:02 → 18:13, every day): named on cards 309 and 419, not one Simutrans line (one line would need 4 buses, apart 2).',
     '<b>446 → 688</b> at Mníšek pod Brdy (18:35 → 18:45): 446 + 688, card 688.',
-    '<b>326 / 327 / 331</b> at Praha, Opatov: the buses come in as one line and leave as another, the same trips every day (326 → 327 at 13:46, 14:45, 15:48): one Simutrans line, 326 + 327 + 331, card 326.',
-    '<b>347 → 336 → 358 → 347</b> at Praha, Zličín (347 → 336 at :07 → :13, 15:07, 16:07, 17:07 every day; 336 → 358; 358 → 347): one Simutrans line, 347 + 336 + 358, card 347; 336\'s :33 stays on 336.',
-    '<b>338 → 437</b> at Hradištko (13:37 → 13:55, every day): 338 + 437, and <b>314 → 748</b> at Bratřínov: 314 + 748, both on the Příbramsko page (cards 437 and 314).',
+    '<b>326 / 327 / 331</b> at Praha, Opatov: the buses come in as one line and leave as another, everyone getting off (326 → 327 at 13:46, 14:45, 15:48 every day): 326 and 331 are one Simutrans line, 326 + 331, card 326 (5 buses, apart 6); 327 is on its own line, named on card 327, not in that line (with it the circuit would need 8 buses, against 7).',
+    '<b>347 ⇄ 358</b> at Praha, Zličín (358 → 347 and 347 → 358): one Simutrans line, 347 + 358, card 347 (3 buses, apart 4). <b>347 → 336</b> (:07 → :13, 15:07, 16:07, 17:07 every day) and <b>336 → 358</b>: everyone gets off; named on cards 347 and 336, not one Simutrans line (with 336 in the circuit the lines need 8 buses, apart 8).',
+    '<b>338 → 437</b> at Hradištko (13:37 → 13:55, every day): named, not one Simutrans line; 437 is its own line and 338\'s 13:25 is off the pattern (Příbramsko page, card 437). <b>314 → 748</b> at Bratřínov: 314 + 748, on the Příbramsko page (card 314).',
     '<b>Not one Simutrans line:</b> 409 → 622 at Velké Přílepy (19:18 → 19:20): 409\'s 19:05 is one of the shuttle\'s every-30 slots; 622 is on the Kladensko page.',
     '<b>Not one Simutrans line:</b> 318 ⇄ 449 at Jíloviště (318 → 449 at 15:17 → 15:18, 19:16 → 19:17; 449 → 318 at 17:06 → 17:07; 318 is typed on the Praha: buses page); 338 → 440 (18:48 → 18:49, every day; 338\'s 17:55 is one of its hourly slots); 309 → 313 at Radotín and 308 / 310 / 311 at Zličín and Nučice; 317 / 318 / 320 / 314 at Smíchovské nádraží (317 and 318 on the Praha: buses page); 688 ⇄ 517 at Dobříš.'))
 PRAGUE = ['301', '312', '318', '333', '352']   # the old Prague bus sheet's artifact link -> the line's card on the Praha: buses page

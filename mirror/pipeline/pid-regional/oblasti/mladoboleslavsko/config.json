@@ -974,18 +974,23 @@
     "Mnichovo Hradiště, náměstí",
     "Turnov, Na Lukách"
    ],
-   "note": "Mnichovo Hradiště – Svijany – Příšovice – Turnov, every 2 hours: Mnichovo Hradiště :50 even hours, Turnov, Na Lukách :32 even hours (14:37 is 5 min off). Each bus from Mnichovo Hradiště goes on at Turnov as 733 round Vlastibořice and back, then as 717 again (13:27 → 13:35 to Vlastibořice, 14:31 → 14:37; 15:27 → 15:35, 16:31 → 16:32; on 15 Dec 8659 and 8603): one Simutrans line, 717, two buses as in reality; its departures follow 315 arrivals at Mnichovo Hradiště (6 of 7).",
+   "note": "Mnichovo Hradiště – Svijany – Příšovice – Turnov, every 2 hours: Mnichovo Hradiště :50 even hours, Turnov, Na Lukách :32 even hours (14:37 is 5 min off). Each bus from Mnichovo Hradiště goes on at Turnov as 733 round Vlastibořice and back, then as 717 again (13:27 → 13:35 to Vlastibořice, 14:31 → 14:37; 15:27 → 15:35, 16:31 → 16:32; on 15 Dec 8659 and 8603): one Simutrans line, 717, every 480 on these two rounds (733 runs to Vlastibořice only at 13:35 and 15:35), two buses as in reality. Off the pattern: Mnichovo Hradiště 16:50 → Turnov and Turnov 12:32 → Mnichovo Hradiště; its departures follow 315 arrivals at Mnichovo Hradiště (6 of 7).",
    "sim": [
     {
      "name": "717",
-     "every": 120,
+     "every": 480,
      "stop_list": true,
      "legs": [
       {
        "fr": "Mnichovo Hradiště, dopravní terminál",
        "to": "Turnov, Na Lukách",
        "at": [
-        "16:50"
+        "12:50",
+        "14:50"
+       ],
+       "only": [
+        "12:50",
+        "14:50"
        ]
       },
       {
@@ -995,6 +1000,11 @@
         "733"
        ],
        "at": [
+        "13:35",
+        "15:35"
+       ],
+       "only": [
+        "13:35",
         "15:35"
        ]
       },
@@ -1005,6 +1015,11 @@
         "733"
        ],
        "at": [
+        "14:04",
+        "16:04"
+       ],
+       "only": [
+        "14:04",
         "16:04"
        ]
       },
@@ -1012,11 +1027,20 @@
        "fr": "Turnov, Na Lukách",
        "to": "Mnichovo Hradiště, dopravní terminál",
        "at": [
+        "14:37",
+        "16:32"
+       ],
+       "only": [
+        "14:37",
         "16:32"
        ]
       }
      ],
-     "why": "One line with 733, as the buses run. Mnichovo Hradiště :50 even hours → Turnov, Na Lukách (37 min); on as 733 :35 odd hours → Vlastibořice, obec (28 min) and back :04 even hours → Turnov (27 min); on as 717 :32 even hours → Mnichovo Hradiště (33 min). Every 120, 2 buses (717 had 2; 733 keeps its own 2 for Mnichovo Hradiště – Turnov)."
+     "why": "One line with 733, as the buses run, on the two real rounds: Mnichovo Hradiště 12:50 and 14:50 → Turnov, Na Lukách (37 min); on as 733 at 13:35 and 15:35 → Vlastibořice, obec (28 min) and back at 14:04 and 16:04 → Turnov (27 min); on as 717 at 14:37 and 16:32 → Mnichovo Hradiště (33 min). Every 480 on the real minutes (733 runs to Vlastibořice only at 13:35 and 15:35), 2 buses.",
+     "window": [
+      "12:40",
+      "17:10"
+     ]
     }
    ],
    "timed_stops": [
@@ -1571,7 +1595,7 @@
     "Katusice",
     "Březovice"
    ],
-   "note": "Mladá Boleslav – Katusice – Březovice (– Bělá pod Bezdězem, Bezdědice): Mladá Boleslav 14:30, 15:45, 17:45, 19:45 (to Bezdědice), Březovice 15:33, 17:33 (Katusice :40; the 12:40 and 13:40 start at Katusice). The 17:45 bus goes on at Březovice as 712 18:39 to Mladá Boleslav, then runs 731 19:45 to Bezdědice and 20:31 back (PID's vehicle block; bus 9606 on 15 Dec): Simutrans line 731 + 712, every 480. 731: every 480 on the other trips' real minutes, Mladá Boleslav 14:30, 15:45 and Březovice 15:33, 17:33. Off the pattern: Katusice 12:40, 13:40; Mladá Boleslav 11:35.",
+   "note": "Mladá Boleslav – Katusice – Březovice (– Bělá pod Bezdězem, Bezdědice): Mladá Boleslav 14:30, 15:45, 17:45, 19:45 (to Bezdědice), Březovice 15:33, 17:33 (Katusice :40; the 12:40 and 13:40 start at Katusice). The 17:45 bus goes on at Březovice as 712 18:39 to Mladá Boleslav (PID's vehicle block; bus 9606 on 15 Dec): Simutrans line 731 + 712, every 480. At Mladá Boleslav everyone gets off and the same bus runs 731 19:45 to Bezdědice and 20:31 back; with that round 731 + 712 and 731 need 3 buses, apart 3 too, so the round is on 731 (named: 712 → 731 19:16 > 19:45). 731: every 480 on the real minutes, Mladá Boleslav 14:30, 15:45, 19:45 and Březovice 15:33, 17:33, Bezdědice 20:31 (Katusice 20:43). Off the pattern: Katusice 12:40, 13:40; Mladá Boleslav 11:35.",
    "sim": [
     {
      "name": "731",
@@ -1582,11 +1606,11 @@
        "to": "Březovice",
        "at": [
         "14:30",
-        "15:45"
+        "15:45",
+        "19:45"
        ],
        "skip": [
-        "17:45",
-        "19:45"
+        "17:45"
        ]
       },
       {
@@ -1595,11 +1619,12 @@
        "knot": "Katusice",
        "knot_at": [
         "15:40",
-        "17:40"
+        "17:40",
+        "20:43"
        ]
       }
      ],
-     "why": "Mladá Boleslav 14:30 and 15:45 → Březovice (42 min); Březovice 15:33 and 17:33 → Mladá Boleslav (42 min; timed at Katusice 15:40, 17:40). Every 480 on the real minutes: the 17:45 and 19:45 are on 731 + 712."
+     "why": "Mladá Boleslav 14:30, 15:45 and 19:45 → Březovice (42 min; the 19:45 runs on to Bezdědice in reality); Březovice 15:33 and 17:33 and Bezdědice 20:31 → Mladá Boleslav (42 min; timed at Katusice 15:40, 17:40, 20:43). Every 480 on the real minutes: the 17:45 is on 731 + 712."
     },
     {
      "name": "731 + 712",
@@ -1636,41 +1661,12 @@
        "lines": [
         "712"
        ]
-      },
-      {
-       "fr": "Mladá Boleslav, autobusové stanoviště",
-       "to": "Bělá pod Bezdězem, Bezdědice",
-       "at": [
-        "19:45"
-       ],
-       "only": [
-        "19:45"
-       ],
-       "window": [
-        "19:45",
-        "19:46"
-       ]
-      },
-      {
-       "fr": "Bělá pod Bezdězem, Bezdědice",
-       "to": "Mladá Boleslav, autobusové stanoviště",
-       "at": [
-        "20:31"
-       ],
-       "only": [
-        "20:31"
-       ],
-       "window": [
-        "20:31",
-        "20:32"
-       ],
-       "lay": 0
       }
      ],
-     "why": "One bus, as it runs (PID's vehicle block; bus 9606 on 15 Dec): Mladá Boleslav 17:45 → Katusice → Březovice as 731 (42 min), 12 min there, on as 712 18:39 → Mladá Boleslav (37 min); 731 19:45 → Březovice → Bělá pod Bezdězem, Bezdědice (46 min) and back at once 20:31 → Mladá Boleslav (47 min). Every 480, 1 bus.",
+     "why": "One bus, as it runs (PID's vehicle block; bus 9606 on 15 Dec): Mladá Boleslav 17:45 → Katusice → Březovice as 731 (42 min), 12 min there, on as 712 18:39 → Mladá Boleslav (37 min). Every 480, 1 bus.",
      "window": [
       "17:35",
-      "20:41"
+      "19:20"
      ]
     }
    ]

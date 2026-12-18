@@ -83,7 +83,8 @@ PLAN = {
 # ---------------------------------------------------------------- buses that run on as another line (bus-sheets.md "Through vehicles are modelled, always").
 # Evidence: kraj/data/<id>_through.json (kolinsko_through.py: PID timetable of Tue 15 Dec 2026, block_id; PID live poll of Tue 15 Dec 2026).
 # The page states what the buses do and which page types what. The joint Simutrans lines themselves are designed in the PID sheets' lines.json
-# (18 Dec 2026: 354 + 662 Kounice, 821 + 772, 662 + 822 Klášterní Skalice, 679 + 675 Cerhenice, 303 + 344, 379 + 666, 740 + 781, 783 + Žehušice); the items say where.
+# (18 Dec 2026: 354 + 662 Kounice, 821 + 772, 662 + 822 Klášterní Skalice, 379 + 666, 740 + 781, 783 + Žehušice); the items say where. Switching turns that save
+# no bus are typed apart and named (18 Dec 2026, evening: 679 → 675 at Kolín, 303 ⇄ 344 at Černý Most, 335 → 444 at Kamenice, 687 ⇄ 773 at Uhlířské Janovice).
 # 18 Dec 2026 (east, PID-planned run-ons): every pair in PID's own vehicle blocks of 15 Dec has its own item with its verdict (one Simutrans line,
 # and where; or why it stays apart): 824 + 821 Vavřinec, 461 + 462, 490 + 489, 494 + 685, 582 + 489, 670 + 669 Mečeříž, 669 + 670 Kostelní Hlavno,
 # 741 + 740 Bratčice, 743 + 746, 776 + 778 and 795 + 776 (Benešovsko) are new lines.
@@ -172,8 +173,9 @@ if sid == 'kolinsko':
                 'at 15:14, ran Kouřim 15:24 → Klášterní Skalice → Kouřim 15:34 and left as 662 at 16:14; 8584 came in at 17:14, ran the 17:24 round (back 17:34) and left at 18:14 (2 Nov: 8587 and 8591, '
                 'the same rounds). One Simutrans line: 662 Klášterní Skalice (card 662).',
                 f'<b>675 and 679 ({PAGE["nymbursko"]})</b> at Kolín, nádraží, both ways, {wr2(pr("679", "675"), pr("675", "679"))}: 679 → 675 {times(pr("679", "675"))}; 675 → 679 {times(pr("675", "679"))}. '
-                'On 15 Dec: 8620 and 8622 (OAD Kolín, courses 702/31 and 702/34) and 1648 (ČSAD POLKOST, course 702/55 on both lines). The 679 buses run every even-hour Cerhenice trip of 675: '
-                f'one Simutrans line, 679 on card 679 ({PAGE["nymbursko"]}); the two 675 → 679 returns are off its pattern.']
+                'On 15 Dec: 8620 and 8622 (OAD Kolín, courses 702/31 and 702/34) and 1648 (ČSAD POLKOST, course 702/55 on both lines). The 679 buses run every even-hour Cerhenice trip of 675, '
+                f'everyone getting off at Kolín. With those trips 679 would need 2 buses, alone 1, so they are typed apart: 679 on card 679 ({PAGE["nymbursko"]}), '
+                'and the Cerhenice trips and the two 675 → 679 returns are named on card 675.']
     THROUGH += [H765(),
                 '<b>MHD Kolín 2 → 9</b> at Kolín, nádraží (PID\'s vehicle block; bus 54981 on 15 Dec): Šťáralka 14:10 → nádraží 14:17 as 2, on at 14:18 as 9 by U Vodárny to '
                 'Štítary 14:32, then 2 again from Štítary at 14:37. Typed apart: line 2 is every 20 and its 14:15 slot from Šťáralka has no trip of its own, so this bus '
@@ -200,7 +202,7 @@ if sid == 'kutnohorsko':
                 '(13:12 from Uhlířské Janovice → Háje 14:30 → out as 387 at 15:10; 17:12 → Háje 18:30 → on as 381 at 19:00, bus 1686), and the turns come at no fixed minute.',
                 f'<b>740 → 781</b> at Okřesaneč, {times(pr("740", "781"))} (7660, 7605): one Simutrans line, 781 Okřesaneč (card 781). Once 781 → 740 at Čáslav, železniční stanice {times(pr("781", "740"))}.',
                 f'<b>687 and 773</b> at Uhlířské Janovice, náměstí: 773 → 687 after {wr(pa("773", "687"))}, {times(pa("773", "687"))} ({busl([pa("773", "687")])}); 687 → 773 after {wr(pa("687", "773"))}, '
-                f'{times(pa("687", "773"))} ({busl([pa("687", "773")])}). One Simutrans line: 687 with the 773 round (card 687).',
+                f'{times(pa("687", "773"))} ({busl([pa("687", "773")])}). Everyone gets off, and as one line they would need 3 buses, apart 3: typed apart, the changes are named.',
                 f'<b>Already one line:</b> 781 → 741 at Potěhy {times(pr("781", "741"))} (card 781); 743 → 749 at Třebonín, rozcestí Chedrbí {times(pr("743", "749"))} and '
                 f'749 → 743 at Souňov {times(pr("749", "743"))} (cards 743 and 749).',
                 f'<b>741 → 740</b> at Bratčice {times(pr("741", "740"))} (PID\'s vehicle block; 7624 on 15 Dec): the Čáslav 19:13 to Bratčice comes back at once as 740 to Čáslav, '
@@ -233,10 +235,11 @@ if sid == 'praha-vychod':
                 H765(),
                 f'<b>303, 344 and 343</b>: one pool of buses on the 303 courses (303/1–8). At Praha, Černý Most 303 → 344 {times(pr("303", "344"))} and 344 → 303 {times(pr("344", "303"))}, '
                 f'{wr2(pr("303", "344"), pr("344", "303"))}; at Horoušany, u rybníka 343 → 344 {times(pr("343", "344"))} and 344 → 343 {times(pr("344", "343"))}. '
-                f'On 15 Dec: {busl([pr("303", "344"), pr("344", "303")])}. Two Simutrans lines on card 303: 303 and 303 Nehvizdy (with the 343 round).',
+                f'On 15 Dec: {busl([pr("303", "344"), pr("344", "303")])}. 303 is one line every 30; the 343 Nehvizdy round is inside line 344 on card 344; '
+                '303 ⇄ 344 at Černý Most are switching turns, typed apart (joined 8 buses, apart 7).',
                 f'<b>335 and 444 ({PAGE["praha-zapad"]})</b> at Kamenice, kulturní dům, both ways, {wr2(pr("335", "444"), pr("444", "335"))}: 335 → 444 {times(pr("335", "444"))}; 444 → 335 {times(pr("444", "335"))}. '
                 'The Hlubočinka buses (Budějovická :05) go on at once as 444 at :59, to Davle at 14:59 and to Kamenice, Těptín at 15:59, 16:59 (in a gap of the live map) and 17:59: '
-                'one Simutrans line, 335 with the Těptín trips (card 335). The :29 trips to Davle come from 335\'s Radějovice trips, which leave Budějovická at no repeating minute, '
+                f'everyone gets off at Kamenice, and one line with 335 would need 4 buses, as many as apart, so the Těptín trips are off the pattern on card 444 ({PAGE["praha-zapad"]}). The :29 trips to Davle come from 335\'s Radějovice trips, which leave Budějovická at no repeating minute, '
                 'and 444 → 335 is at no repeating minute either: those are typed apart, 444 on Praha-západ. '
                 f'The same ARRIVA CITY buses (courses 332/5–10, 332/30, 332/31) also run 335 → 339 ({PAGE["benesovsko"]}) at Sulice, Želivec {times(pr("335", "339"))} and 339 → 335 at Praha, '
                 f'Budějovická {times(pr("339", "335"))}, and 337 → 335 after a longer stand at {"; at ".join(stop(q["stop"]) + " " + times(q) for q in [pa("337", "335", st) for st in sorted({p["stop"] for p in TL if (p["a"], p["b"]) == ("337", "335")})])}. '
@@ -254,7 +257,7 @@ if sid == 'praha-vychod':
                    f'the same buses come back as 302, 378 → 302 after {wr(pr("378", "302"))}, {times(pr("378", "302"))} ({busl([pr("378", "302")])}). '
                    'Typed apart: card 302 runs on PID\'s drafts for 4 Jan, where the Veleň round closes on itself (Letňany :09 → Veleň :30, back :36 → Letňany :58), so the 15 Dec turns '
                    'do not carry over; 378 is on Praha buses.')
-    NOTES = {   # l-335: its PID card says it (335 with the 444 Těptín trips, 18 Dec 2026)
+    NOTES = {   # l-335: its PID card says it (the 444 Těptín trips are off the pattern on card 444, 18 Dec 2026)
              # l-391: its PID card says it (391 + 211 one line on Praha buses card 211, 18 Dec 2026)
              'l-302': f'At Praha, Letňany its buses go on as 378 ({PAGE["praha-bus"]}): {times(pr("302", "378"))} (15 Dec). 378 is typed on Praha buses, apart from this line.',
              'l-346': f'At Praha, Černý Most its buses go on as 367 ({times(pa("346", "367"))}) and 367 buses come back as 346 ({times(pa("367", "346"))}) (15 Dec, the old timetable; see Buses that run on).',

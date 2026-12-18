@@ -1166,54 +1166,11 @@
     "Sibřina",
     "Křenice"
    ],
-   "note": "Praha, Černý Most – Horní Počernice – Šestajovice – Klánovice – Újezd nad Lesy – Koloděje – Sibřina – Křenice. Every 30 all afternoon: Černý Most :03 / :33 (13:03–19:03), Křenice :07 / :37 from 15:37 (13:04–15:04 at :04 / :37). Three trips each way run through Sibřina, škola and Sibřina, Na Paloučku, hourly and only until 15:16 (out Šestajovice, Za Stodolami 12:57, Černý Most 13:33 and 14:33; back 13:04, 14:04 and 15:04): after 15:33 every trip takes the direct road, so there is no peak branch to model. Sibřina, škola is on 765; Sibřina, Na Paloučku is on 329 of the Prague bus sheet. At Černý Most the buses change line every round: a 303 bus from Křenice leaves 25 min later as 344 (:23 → :48, :53 → :18) and a 344 bus from Horoušany 24 min later as 303 (:09 → :33, :39 → :03); on the 15 Dec live map eight buses ran the two lines in turn all afternoon (8020, 1012, 8063, 8145, 8040, 8073, 8029, 8146). Two Simutrans lines, each a circuit of 303 and 344 every 60: 303 (:33 / :48) and 303 Nehvizdy (:03 / :18, with the 343 round to Nehvizdy, škola inside, as the 344 buses run it).",
+   "note": "Praha, Černý Most – Horní Počernice – Šestajovice – Klánovice – Újezd nad Lesy – Koloděje – Sibřina – Křenice. Every 30 all afternoon: Černý Most :03 / :33 (13:03–19:03), Křenice :07 / :37 from 15:37 (13:04–15:04 at :04 / :37). Three trips each way run through Sibřina, škola and Sibřina, Na Paloučku, hourly and only until 15:16 (out Šestajovice, Za Stodolami 12:57, Černý Most 13:33 and 14:33; back 13:04, 14:04 and 15:04): after 15:33 every trip takes the direct road, so there is no peak branch to model. Sibřina, škola is on 765; Sibřina, Na Paloučku is on 329 of the Prague bus sheet. At Černý Most the buses change between 303 and 344 every round (everyone gets off; 15 Dec live map): a 303 bus from Křenice goes on as 344 25 min later (:23 → :48, :53 → :18), a 344 bus from Horoušany as 303 24 min later (:09 → :33, :39 → :03). Each line has its own Simutrans line; 344 is on card 344.",
    "sim": [
     {
      "name": "303",
-     "every": 60,
-     "stop_list": true,
-     "legs": [
-      {
-       "fr": "Praha, Černý Most",
-       "to": "Křenice",
-       "at": [
-        33
-       ]
-      },
-      {
-       "fr": "Křenice",
-       "to": "Praha, Černý Most",
-       "at": [
-        37
-       ]
-      },
-      {
-       "fr": "Praha, Černý Most",
-       "to": "Horoušany, u rybníka",
-       "at": [
-        48
-       ],
-       "lines": [
-        "344"
-       ]
-      },
-      {
-       "fr": "Horoušany, u rybníka",
-       "to": "Praha, Černý Most",
-       "at": [
-        37
-       ],
-       "lines": [
-        "344"
-       ]
-      }
-     ],
-     "why": "A circuit of 303 and 344: Černý Most :33 → Horní Počernice, Šestajovice, Klánovice, Újezd nad Lesy, Koloděje, Sibřina → Křenice; Křenice :37 → Černý Most (:23); 25 min later on as 344: Černý Most :48 → Šestajovice, Jirny, Horoušánky → Horoušany, u rybníka; :37 back → Černý Most (:09); 24 min later on as 303 again. 4 buses."
-    },
-    {
-     "name": "303 Nehvizdy",
-     "every": 60,
-     "stop_list": true,
+     "every": 30,
      "legs": [
       {
        "fr": "Praha, Černý Most",
@@ -1257,53 +1214,9 @@
         "Praha, Chvaly",
         "Praha, Černý Most"
        ]
-      },
-      {
-       "fr": "Praha, Černý Most",
-       "to": "Horoušany, u rybníka",
-       "at": [
-        18
-       ],
-       "lines": [
-        "344"
-       ],
-       "through": true
-      },
-      {
-       "fr": "Horoušany, u rybníka",
-       "to": "Nehvizdy, škola",
-       "at": [
-        50
-       ],
-       "lines": [
-        "343"
-       ],
-       "lay": 0
-      },
-      {
-       "fr": "Nehvizdy, škola",
-       "to": "Horoušany, u rybníka",
-       "at": [
-        0
-       ],
-       "lines": [
-        "343"
-       ],
-       "through": true
-      },
-      {
-       "fr": "Horoušany, u rybníka",
-       "to": "Praha, Černý Most",
-       "at": [
-        7
-       ],
-       "lines": [
-        "344"
-       ],
-       "lay": 0
       }
      ],
-     "why": "The same circuit with the Nehvizdy round: Černý Most :03 → Křenice; Křenice :07 → Černý Most (:53); on as 344: Černý Most :18 → Horoušany, u rybníka (:50), on at once as 343 → Nehvizdy, škola (:57); :00 back → Horoušany (:07), on at once as 344 → Černý Most (:39); on as 303 at :03. The 0-min changes of number at Horoušany get no time. 4 buses."
+     "why": "Černý Most :03 / :33 → Horní Počernice, Šestajovice, Klánovice, Újezd nad Lesy, Koloděje, Sibřina → Křenice (47 min); Křenice :07 / :37 → Černý Most (44 min). 4 buses."
     }
    ]
   },
@@ -1318,7 +1231,7 @@
     "Horoušany, u rybníka",
     "Nehvizdy, škola"
    ],
-   "note": "Praha, Nádraží Klánovice-sever – Šestajovice – Jirny – Nové Jirny, hájovna, hourly (Klánovice-sever :10 from 14:10, hájovna :36 from 14:36). The line's other part, Horoušany, u rybníka – Nehvizdy, škola (Horoušany :50 / Nehvizdy :00 hourly; extra Horoušany 13:15, 14:20, 15:20 and Nehvizdy 13:30, 14:30, 15:30, none after 15:30), is run by the 344 buses: every one of those trips meets a 344 bus at Horoušany within 0–5 minutes (9 of 9 arrivals, 8 of 9 departures), so it is typed with them: on card 303, Simutrans line 303 Nehvizdy. Two midday trips run Klánovice-sever – Zeleneč – Svémyslice (13:05, back 13:29; 12:15 / 12:49): 343 Zeleneč, the only service of Zeleneč, železniční zastávka. From 4 January 2027 the school trips Zeleneč – Mstětice – Horoušánky are 343 (they were 353; on 15 Dec the 13:55 Klánovice-sever bus went on at Zeleneč as 353, from 4 January it stays 343): 14:06 and 16:42 out, 7:24 back: 343 Mstětice.",
+   "note": "Praha, Nádraží Klánovice-sever – Šestajovice – Jirny – Nové Jirny, hájovna, hourly (Klánovice-sever :10 from 14:10, hájovna :36 from 14:36). The line's other part, Horoušany, u rybníka – Nehvizdy, škola (Horoušany :50 / Nehvizdy :00 hourly; extra Horoušany 13:15, 14:20, 15:20 and Nehvizdy 13:30, 14:30, 15:30, none after 15:30), is run by the 344 buses: every one of those trips meets a 344 bus at Horoušany within 0–5 minutes (9 of 9 arrivals, 8 of 9 departures), so it is typed with them: on card 344, Simutrans line 344. Two midday trips run Klánovice-sever – Zeleneč – Svémyslice (13:05, back 13:29; 12:15 / 12:49): 343 Zeleneč, the only service of Zeleneč, železniční zastávka. From 4 January 2027 the school trips Zeleneč – Mstětice – Horoušánky are 343 (they were 353; on 15 Dec the 13:55 Klánovice-sever bus went on at Zeleneč as 353, from 4 January it stays 343): 14:06 and 16:42 out, 7:24 back: 343 Mstětice.",
    "sim": [
     {
      "name": "343",
@@ -1395,8 +1308,69 @@
     "Horoušany, u rybníka",
     "Nehvizdy, škola"
    ],
-   "note": "Praha, Černý Most – Horní Počernice – Šestajovice – Jirny – Horoušánky – Horoušany, u rybníka, every 30 all afternoon: Černý Most :18 / :48 (13:18–18:48), Horoušany :07 / :37 (13:37–19:07). Every 344 bus goes on as 303 at Černý Most and every 303 bus as 344, and every second 344 bus runs 343 to Nehvizdy, škola and back at Horoušany: all of it is on card 303 (Simutrans lines 303 and 303 Nehvizdy). The 343 extras (Horoušany 13:15, 14:20, 15:20; Nehvizdy 13:30, 14:30, 15:30) are off the pattern; card 343 names them.",
-   "sim": []
+   "note": "Praha, Černý Most – Horní Počernice – Šestajovice – Jirny – Horoušánky – Horoušany, u rybníka, every 30 all afternoon: Černý Most :18 / :48 (13:18–18:48), Horoušany :07 / :37 (13:37–19:07). At Černý Most the buses change between 344 and 303 (everyone gets off): a 344 bus from Horoušany goes on as 303 24 min later (:09 → :33, :39 → :03), a 303 bus from Křenice as 344 25 min later (:23 → :48, :53 → :18); 303 is on card 303. Every second 344 bus runs 343 to Nehvizdy, škola and back at Horoušany, the passengers staying on: one Simutrans line 344, a circuit every 60 with Černý Most twice and the Nehvizdy round inside. The 343 extras (Horoušany 13:15, 14:20, 15:20; Nehvizdy 13:30, 14:30, 15:30) are off the pattern; card 343 names them.",
+   "sim": [
+    {
+     "name": "344",
+     "every": 60,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Praha, Černý Most",
+       "to": "Horoušany, u rybníka",
+       "at": [
+        18
+       ],
+       "through": true
+      },
+      {
+       "fr": "Horoušany, u rybníka",
+       "to": "Nehvizdy, škola",
+       "at": [
+        50
+       ],
+       "lines": [
+        "343"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Nehvizdy, škola",
+       "to": "Horoušany, u rybníka",
+       "at": [
+        0
+       ],
+       "lines": [
+        "343"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Horoušany, u rybníka",
+       "to": "Praha, Černý Most",
+       "at": [
+        7
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Praha, Černý Most",
+       "to": "Horoušany, u rybníka",
+       "at": [
+        48
+       ]
+      },
+      {
+       "fr": "Horoušany, u rybníka",
+       "to": "Praha, Černý Most",
+       "at": [
+        37
+       ]
+      }
+     ],
+     "why": "Černý Most :18 → Šestajovice, Jirny, Horoušánky → Horoušany, u rybníka (:50), on at once as 343 → Nehvizdy, škola (:57); :00 back → Horoušany (:07), on at once as 344 → Černý Most (:39); :48 → Horoušany (:20); :37 → Černý Most (:09); :18 again. The 0-min changes of number at Horoušany get no time. 3 buses."
+    }
+   ]
   },
   "354": {
    "core": [
@@ -1785,7 +1759,7 @@
     "Sulice, Želivec",
     "Kamenice, kulturní dům"
    ],
-   "note": "Praha, Budějovická – Vestec – Jesenice – Hlubočinka – Sulice / Radějovice – Křížkový Újezdec – Želivec – Kostelec u Křížků – Kamenice, kulturní dům. Out of Prague every 30 to 35 min in two alternating routes: via Hlubočinka and Sulice (14:05, 15:05, 16:06, 17:05, 18:20, 53 min) and via Radějovice and Křížkový Újezdec (13:34, 14:40, 15:31, 16:33, 17:50, 49 min). Back from Kamenice only about hourly (13:16, 14:28, 14:57, 16:27, 17:16, 18:20), through Sulice, Křížkový Újezdec and Radějovice (64 min; since 13 Dec no longer round Štiřín, Všedobrovice and Petříkov). An outstation line: the buses sleep at Kamenice and many go on there as 444 (the chain test: 10 of 20 arrivals). Modelled at its busiest two hours, 14:40–16:40, timed at the inbound rate: every 120 with two slots each way, out the two Hlubočinka trips 15:05 and 16:06 (the only route through Sulice, Hlubočinka; 17:05 exact too), back 14:57 and 16:27 (14:28 within a minute; 13:16 and 17:16 off the pattern). The Radějovice trips out (13:34, 14:40, 15:31, 16:33, 17:50) and the 18:20 are off the pattern: they are the trips whose buses stay out there. At Kamenice the Hlubočinka buses go on at once as 444 at :59 (15 Dec: 14:05 → 14:59 to Davle; 15:05 → 15:59, 16:06 → 16:59 and 17:05 → 17:59 to Kamenice, Těptín; buses 9175, 9131, 9127, 9172; the 16:59 falls in a gap of the live map) and come back from Těptín without passengers to leave Kamenice as 335 (16:27, 17:16, 18:20): Simutrans line 335 runs the Těptín trips (444 is on the Praha-západ page; its card says so). The Radějovice buses mostly go on as 444 to Davle at :29 (14:29, 15:29, 16:29), but they leave Budějovická at no repeating minute, so 444 is typed apart. Read at Hlubočinka, obchodní centrum the afternoon is 11 trips out and 6 back. The Kamenice – Sulice, Želivec shorts (13:46, 16:06, 19:32) go on as 339 and are listed.",
+   "note": "Praha, Budějovická – Vestec – Jesenice – Hlubočinka – Sulice / Radějovice – Křížkový Újezdec – Želivec – Kostelec u Křížků – Kamenice, kulturní dům. Out of Prague every 30 to 35 min in two alternating routes: via Hlubočinka and Sulice (14:05, 15:05, 16:06, 17:05, 18:20, 53 min) and via Radějovice and Křížkový Újezdec (13:34, 14:40, 15:31, 16:33, 17:50, 49 min). Back from Kamenice only about hourly (13:16, 14:28, 14:57, 16:27, 17:16, 18:20), through Sulice, Křížkový Újezdec and Radějovice (64 min; since 13 Dec no longer round Štiřín, Všedobrovice and Petříkov). An outstation line: the buses sleep at Kamenice and many go on there as 444 (the chain test: 10 of 20 arrivals). Modelled at its busiest two hours, 14:40–16:40, timed at the inbound rate: every 120 with two slots each way, out the two Hlubočinka trips 15:05 and 16:06 (the only route through Sulice, Hlubočinka; 17:05 exact too), back 14:57 and 16:27 (14:28 within a minute; 13:16 and 17:16 off the pattern). The Radějovice trips out (13:34, 14:40, 15:31, 16:33, 17:50) and the 18:20 are off the pattern: they are the trips whose buses stay out there. At Kamenice the Hlubočinka buses go on at once as 444 at :59 (15 Dec: 14:05 → 14:59 to Davle; 15:05 → 15:59, 16:06 → 16:59 and 17:05 → 17:59 to Kamenice, Těptín; buses 9175, 9131, 9127, 9172; the 16:59 falls in a gap of the live map); everyone gets off there, and the buses come back from Těptín without passengers to leave Kamenice as 335 (16:27, 17:16, 18:20). The Těptín trips are off the pattern of 444 (Praha-západ page, card 444). The Radějovice buses mostly go on as 444 to Davle at :29 (14:29, 15:29, 16:29), but they leave Budějovická at no repeating minute, so 444 is typed apart. Read at Hlubočinka, obchodní centrum the afternoon is 11 trips out and 6 back. The Kamenice – Sulice, Želivec shorts (13:46, 16:06, 19:32) go on as 339 and are listed.",
    "sim": [
     {
      "name": "335",
@@ -1800,39 +1774,7 @@
        ],
        "stops_via": [
         "Sulice, Hlubočinka"
-       ],
-       "through": true
-      },
-      {
-       "fr": "Kamenice, kulturní dům",
-       "to": "Kamenice, Těptín",
-       "lines": [
-        "444"
-       ],
-       "at": [
-        "15:59",
-        "16:59"
-       ],
-       "rt": 5,
-       "lay": 0,
-       "stops": [
-        "Kamenice, kulturní dům",
-        "Kamenice, u Dvora",
-        "Kamenice, Těptín, u Kozlího kamene",
-        "Kamenice, Těptín"
-       ],
-       "fit": "444’s trips are read on the Praha-západ page (card 444): Kamenice 15:59, 16:59 and 17:59 to Těptín, all on the minute (14:59 goes on to Davle); 5 min to Těptín"
-      },
-      {
-       "fr": "Kamenice, Těptín",
-       "to": "Kamenice, kulturní dům",
-       "untimed": true,
-       "rt": 5,
-       "stops": [
-        "Kamenice, Těptín",
-        "Kamenice, kulturní dům"
-       ],
-       "empty": true
+       ]
       },
       {
        "fr": "Kamenice, kulturní dům",
@@ -1843,7 +1785,7 @@
        ]
       }
      ],
-     "why": "Budějovická 15:05 and 16:06 → Vestec, Jesenice, Hlubočinka, Sulice, Želivec, Mandava, Kostelec u Křížků → Kamenice, kulturní dům (:58), on at once as 444 (:59) → Kamenice, u Dvora → Kamenice, Těptín (:04), 59 min; everyone gets off there and the bus runs back to Kamenice, kulturní dům empty, with no stop on the way (5 min), as the real buses do; Kamenice 14:57 and 16:27 back through Kostelec u Křížků, Želivec, Sulice, Nechánice, Křížkový Újezdec, Čenětice, Olešky, Radějovice, Hlubočinka, obchodní centrum, 64 min. The change of number at Kamenice gets no time. 4 buses.",
+     "why": "Budějovická 15:05 and 16:06 → Vestec, Jesenice, Hlubočinka, Sulice, Želivec, Mandava, Kostelec u Křížků → Kamenice, kulturní dům (:58); Kamenice 14:57 and 16:27 back through Kostelec u Křížků, Želivec, Sulice, Nechánice, Křížkový Újezdec, Čenětice, Olešky, Radějovice, Hlubočinka, obchodní centrum, 64 min. 4 buses.",
      "stop_list": true
     }
    ]
@@ -3344,7 +3286,7 @@
    "Back at Kamenice 16:27 / 17:16 instead (the 16:00 window; 13:16 exact too): 3 buses, but the 15:16 slot has no trip in the busiest two hours (the real one leaves 14:57)."
   ]
  ],
- "notes": "Okres Praha-východ: the regional lines around Brandýs nad Labem, Úvaly, Říčany and Strančice, the Prague lines whose outer end is in the okres (Černý Most, Kobylisy, Letňany, Opatov, Budějovická) and the Říčany town lines (MHD Říčany). Every slot is a real departure minute read over the whole day at the core points; where a line has several ends each end is its own Simutrans line, interleaved as the timetable interleaves them. Outstation ends (the buses sleep there and the afternoon sends more out of the town than come back) are timed at the inbound rate, the extra departures listed: 335 at Kamenice, 371 at Klecany, 669 in the Sudovo Hlavno villages. Buses that run on as another line are one Simutrans line (15 Dec 2026 live map and PID vehicle blocks): 303 and 344 at Černý Most (two circuits on card 303, 343's Horoušany – Nehvizdy trips inside the :18 one), 379 + 666 at Brandýs (card 666), 354 + the 662 Kounice round at Mochov (card 354). 482 is modelled at its afternoon peak, every 30 from 13:21 to 16:53 (window 14:30–16:30, 7 buses); hourly :08 / :53 at 16:00 would be 4 buses with the six extra trips listed. Through-running seen in the timetable, for the 2 Nov live map: 335 with 444 at Kamenice (10 of 20) and its Želivec shorts with 339, 482's extra trips with 353 and 655 at Brandýs, nádraží, 653 with 490 at Ondřejov. Real 0-minute turns (344 / 343 at Horoušany on 303 Nehvizdy, 484 at Úvaly) are typed 1 min early by the loop rule and rely on the entry's automatic Leave up to. The same holds for the 1-minute turns at Strančice, železniční stanice, where the buses arrive :13 / :43 and leave :14 / :44 (461, 461 Velké Popovice, 490, 490 Ondřejov, 462): with a 3-minute turn those lines need 5 buses more. More 0–5 minute chains for the live map: at Brandýs, autobusové stanoviště 669 departures follow a 379 arrival (12 of 19) or a 367 arrival (10 of 19) and 666 departures a 367 (8 of 14) or 379 (6 of 14) arrival: the buses from Prague run on into the villages, which is also why 669 is an outstation line; 321 → 657 at Mratín (2 of 2, the morning Mratín shorts); at Úvaly, železniční stanice 655 → 823 (6 of 15) and 391 → 484 / 823 (7 of 11); 686 → 435 at Říčany, Wolkerova (5 of 13, another sheet). For the live map's afternoon plates (not yet in the reading files when this was designed): the outstation departures left off were chosen by the waits (the 290 rule): 335 (Budějovická 14:40, 15:31, 16:33), 669 (Brandýs 16:35), 371 Astrapark (Kobylisy 15:53, 16:08, 16:23, 16:53). Pooling options seen in the timetable, not applied: 328 with 328 Čestlice at Opatov, 302 with 302 Vinořská at Letňany, 823 with 823 Škvorec at Úvaly (each about one bus fewer). Stops served here only by unmodelled school lines and all afternoon by a sibling sheet's line: Vyšehořovice (662, Kolínsko), Polerady, rozcestí (377, Mělnicko); Postřižín and Neratovice, Lobkovice, škola are those sheets' own stops.",
+ "notes": "Okres Praha-východ: the regional lines around Brandýs nad Labem, Úvaly, Říčany and Strančice, the Prague lines whose outer end is in the okres (Černý Most, Kobylisy, Letňany, Opatov, Budějovická) and the Říčany town lines (MHD Říčany). Every slot is a real departure minute read over the whole day at the core points; where a line has several ends each end is its own Simutrans line, interleaved as the timetable interleaves them. Outstation ends (the buses sleep there and the afternoon sends more out of the town than come back) are timed at the inbound rate, the extra departures listed: 335 at Kamenice, 371 at Klecany, 669 in the Sudovo Hlavno villages. Buses that run on as another line are one Simutrans line (15 Dec 2026 live map and PID vehicle blocks): 343's Horoušany – Nehvizdy trips with 344 at Horoušany (card 344), 379 + 666 at Brandýs (card 666), 354 + the 662 Kounice round at Mochov (card 354). 482 is modelled at its afternoon peak, every 30 from 13:21 to 16:53 (window 14:30–16:30, 7 buses); hourly :08 / :53 at 16:00 would be 4 buses with the six extra trips listed. Switching buses (everyone gets off) are apart where joined they save no bus: 303 and 344 at Černý Most (8 joined, 7 apart). Through-running seen in the timetable, for the 2 Nov live map: 335 with 444 at Kamenice (10 of 20; switching buses, apart since 18 Dec, joined they needed no fewer) and its Želivec shorts with 339, 482's extra trips with 353 and 655 at Brandýs, nádraží, 653 with 490 at Ondřejov. Real 0-minute turns (344 / 343 at Horoušany on 344, 484 at Úvaly) are typed 1 min early by the loop rule and rely on the entry's automatic Leave up to. The same holds for the 1-minute turns at Strančice, železniční stanice, where the buses arrive :13 / :43 and leave :14 / :44 (461, 461 Velké Popovice, 490, 490 Ondřejov, 462): with a 3-minute turn those lines need 5 buses more. More 0–5 minute chains for the live map: at Brandýs, autobusové stanoviště 669 departures follow a 379 arrival (12 of 19) or a 367 arrival (10 of 19) and 666 departures a 367 (8 of 14) or 379 (6 of 14) arrival: the buses from Prague run on into the villages, which is also why 669 is an outstation line; 321 → 657 at Mratín (2 of 2, the morning Mratín shorts); at Úvaly, železniční stanice 655 → 823 (6 of 15) and 391 → 484 / 823 (7 of 11); 686 → 435 at Říčany, Wolkerova (5 of 13, another sheet). For the live map's afternoon plates (not yet in the reading files when this was designed): the outstation departures left off were chosen by the waits (the 290 rule): 335 (Budějovická 14:40, 15:31, 16:33), 669 (Brandýs 16:35), 371 Astrapark (Kobylisy 15:53, 16:08, 16:23, 16:53). Pooling options seen in the timetable, not applied: 328 with 328 Čestlice at Opatov, 302 with 302 Vinořská at Letňany, 823 with 823 Škvorec at Úvaly (each about one bus fewer). Stops served here only by unmodelled school lines and all afternoon by a sibling sheet's line: Vyšehořovice (662, Kolínsko), Polerady, rozcestí (377, Mělnicko); Postřižín and Neratovice, Lobkovice, škola are those sheets' own stops.",
  "other_sheets": {
   "praha_bus": {
    "lines": [
@@ -3453,7 +3395,7 @@
   "Outstation ends run at the inbound rate with the extra departures listed: 335 at Kamenice, 371 at Klecany, 669 in the Sudovo Hlavno villages.",
   "482 is modelled at its afternoon peak, every 30 from 13:21 to 16:53 (7 buses).",
   "461, 462 and 490 turn at Strančice in 1 min (in :13 / :43, out :14 / :44); with a 3-minute turn they need 5 buses more.",
-  "Buses that run on as another line are one Simutrans line: 303 and 344 (two circuits on card 303, with 343's Nehvizdy round inside), 379 + 666 (card 666) and 354 with the 662 Kounice round (card 354)."
+  "Buses that run on as another line are one Simutrans line: 344 with 343's Nehvizdy round (card 344), 379 + 666 (card 666) and 354 with the 662 Kounice round (card 354)."
  ],
  "sheet_options": [
   "482 hourly at :08 / :53 instead: 4 buses, the six extra trips listed",

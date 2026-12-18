@@ -170,7 +170,7 @@ def pin_north():
         s['designed'].append(dict(rec(num, tpl), note='', why=why)); R['totals']['designed'] += 1; changed = True
         print(f'{name}: {num} in (was short)')
     for L, name, out, num, tpl, why in (
-            ('369', '349 + 369', '8209', '8202', '8209', 'designed: ran 349 and the 369 stream 13:40-18:19 on the PID live map of Tue 15 Dec 2026, on no other page (8209 was not seen that day)'),
+            ('349', '349', '8209', '8202', '8209', 'designed: ran 349 and the 369 stream 13:40-18:19 on the PID live map of Tue 15 Dec 2026, on no other page (8209 was not seen that day)'),
             ('316', '316', '8948', '8980', '8948', 'designed: ran 316 all afternoon on the PID live map of Tue 15 Dec 2026 (13:20-19:15), on no other page (8948 ran 324 / 627 on Kladensko)')):
         s = line(L, name)
         if not s: print(f'{name}: not there; nothing swapped'); continue
@@ -237,7 +237,10 @@ def pin_303():
     ran 303 and 344 on 15 Dec). 1011 (344's third published bus) stays. 8025 / 8020 go in as 04 lists a published bus moved to its line's other
     Simutrans line (designed, "kept from the published sheet, where it ran 344"): their 2 Nov evidence is on line 303's minutes. Not built: no change list."""
     p = os.path.join(H, 'oblasti', 'praha-vychod', 'data', 'derived', 'roster.json'); R = json.load(open(p, encoding='utf-8'))
-    s = next(x for x in R['lines']['303'] if x['name'] == '303 Nehvizdy'); m = next(x for x in R['lines']['303'] if x['name'] == '303')
+    # c-east, 18 Dec 2026 (evening): 303 and 344 are apart again (switching at Černý Most; joined 8 buses, apart 7). 344 has its own
+    # Simutrans line, where 04 puts 344's published buses 8025, 8020 and 1011 itself: nothing to pin.
+    s = next((x for x in R['lines'].get('303', []) if x['name'] == '303 Nehvizdy'), None); m = next((x for x in R['lines'].get('303', []) if x['name'] == '303'), None)
+    if s is None or m is None: print('303 Nehvizdy: not on card 303 (303 and 344 apart); nothing to pin'); return
     have = [b['num'] for b in s['seen']] + [b['num'] for b in s['designed']]
     if '8025' in have and '8020' in have: print('303 Nehvizdy: 8025 / 8020 already there'); return
     try:
@@ -304,7 +307,7 @@ def pin_west():
         json.dump(R, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print(f'{name}: {num} in' + (f' for {out}' if out else ' (was short)'))
     put('kladensko', '103399', 'X399', '1251', 'designed: on X399 on the PID live map of Tue 15 Dec 2026 until its 17:42 arrival, then on 330 from 17:55 (the X399 → 330 run-on named on this card)')
-    put('kladensko', '399', '399 + X399', '1264', 'designed: ran this round on the PID live map of Tue 15 Dec 2026 (399 16:55, X399 17:35), on no other line')
+    put('kladensko', '103399', 'X399', '1264', 'designed: ran X399 17:35 on the PID live map of Tue 15 Dec 2026 (after 399 16:55; north, 18 Dec: 399 and X399 apart), on no other line')
 
 pin_west()
 
@@ -391,10 +394,10 @@ def pin_west2():
             for x in ss:
                 for b in x['seen'] + x['designed']: before[b['num']] = (o, L)
     # card 305: the buses that ran its rounds on 15 Dec (the 2 Nov evidence of 8392 / 8351 no longer fits these lines)
-    place('rakovnicko', '305', '304 + 305 + 404 Kukulova', '8355', f'designed: ran this round on {D15} (304 12:10, 304 13:40, 305 14:05, 305 17:30, 404 20:00)')
-    place('rakovnicko', '305', '304 + 305 + 404', '8345', f'designed: ran this round on {D15} (304 13:50, 305 15:05, 305 18:30, 404 21:40)')
-    place('rakovnicko', '305', '576 + 575 + 577 + 304 + 305 + 404', '8387', f'designed: ran this round on {D15} (576 13:30, 575 13:53, 577 14:45, 304 15:18, 305 16:05, 305 19:30, 404 22:40)')
-    fill('rakovnicko', '305', '576 + 575 + 577 + 304 + 305 + 404', '8347', f'designed: a free Transdev Střední Čechy bus on {D15} (ran 305 10:05 and 14:30, 404 17:10)')
+    place('rakovnicko', '305', '304 + 305 Rakovník', '8355', f'designed: ran this round on {D15} (304 12:10, 304 13:40, 305 14:05, 305 17:30, 404 20:00)')
+    place('rakovnicko', '305', '305', '8345', f'designed: ran 305 15:05 and 18:30 on {D15} (in as 304 from Rakovník 13:50, home as 404 21:40; north, 18 Dec: no longer one line)')
+    place('rakovnicko', '305', '576 + 575 + 577 + 304 + 305', '8387', f'designed: ran this round on {D15} (576 13:30, 575 13:53, 577 14:45, 304 15:18, 305 16:05, 305 19:30, 404 22:40)')
+    fill('rakovnicko', '305', '576 + 575 + 577 + 304 + 305', '8347', f'designed: a free Transdev Střední Čechy bus on {D15} (ran 305 10:05 and 14:30, 404 17:10)')
     place('rakovnicko', '305', '304 + 305', '8409', f'designed: ran this round on {D15} (305 12:05 from Zličín, after the 304 from Kukulova 11:40)')
     place('rakovnicko', '305', '305', '8349', f'designed: ran 305 13:05 and 16:30 on {D15}')
     place('rakovnicko', '305', '305', '8407', f'designed: ran 305 18:05 on {D15} (in from Kadaň as 415, home at 23:09 to Hořovičky)')
@@ -729,6 +732,105 @@ def pin_south4():
 pin_east(); pin_south(); pin_east(); pin_south()
 pin_south4()
 
+def pin_north_split():
+    """North, 18 Dec 2026 (switching joins kept only where they save a bus): 399 + X399, 349 + 369, 443 + 493, 679 + 675 and the 305 rounds that went
+    home as 404 or came in as 304 were split or cut. data/pins_north_split_2026-12-18.json gives each line touched its buses: the bus that ran the
+    piece on 15 Dec (2 Nov where the card was matched then), else the line's published bus; 415 and 304 + 404 keep their published buses, which the
+    first pick had moved, and so do Kladensko 300 + 627, 300 + 324 and 324 + 300 (324 + 627 now needs 2 buses, 8994 is free). Each bus leaves every other line of every page. Not built: no change list."""
+    T = json.load(open(os.path.join(H, 'data', 'pins_north_split_2026-12-18.json'), encoding='utf-8'))['targets']
+    R = {}
+    for o in sorted(os.listdir(os.path.join(H, 'oblasti'))):
+        q = os.path.join(H, 'oblasti', o, 'data', 'derived', 'roster.json')
+        if os.path.exists(q): R[o] = (q, json.load(open(q, encoding='utf-8')))
+    for t in T:
+        s = next((x for x in R[t['oblast']][1]['lines'].get(t['line'], []) if x['name'] == t['name']), None)
+        if not s or s['need'] != len(t['seen']) + len(t['designed']):
+            print(f"pin_north_split: {t['oblast']} {t['name']} missing or need changed; nothing pinned"); return
+    nums = {b['num']: t for t in T for b in t['seen'] + t['designed']}
+    moved = set()
+    for o, (q, r) in R.items():
+        for L, ss in r['lines'].items():
+            for x in ss:
+                mine = next((t for t in T if (t['oblast'], t['line'], t['name']) == (o, L, x['name'])), None)
+                if mine:
+                    old = {b['num'] for b in x['seen'] + x['designed']}
+                    x['seen'] = [dict(b) for b in mine['seen']]; x['designed'] = [dict(b) for b in mine['designed']]
+                    new = {b['num'] for b in x['seen'] + x['designed']}
+                    x['not_needed'] = [b for b in x.get('not_needed', []) if b['num'] not in new]
+                    if old != new: print(f"pin_north_split: {o} {x['name']}: {sorted(old)} -> {sorted(new)}")
+                    moved.update(old ^ new)
+                else:
+                    for k in ('seen', 'designed'):
+                        out = [b for b in x[k] if b['num'] in nums]
+                        if out:
+                            x[k] = [b for b in x[k] if b['num'] not in nums]
+                            moved.update(b['num'] for b in out)
+                            print(f"pin_north_split: {o} {x['name']}: {[b['num'] for b in out]} out (pinned elsewhere)")
+        r['totals']['seen'] = sum(len(x['seen']) for ss in r['lines'].values() for x in ss)
+        r['totals']['designed'] = sum(len(x['designed']) for ss in r['lines'].values() for x in ss)
+    # "not needed here" notes of the buses that moved: name where each is counted now (or nowhere)
+    at = {}
+    for o, (q, r) in R.items():
+        for L, ss in r['lines'].items():
+            for x in ss:
+                for b in x['seen'] + x['designed']: at[b['num']] = (o, L, x['name'])
+    for o, (q, r) in R.items():
+        for L, ss in r['lines'].items():
+            for x in ss:
+                for y in x.get('not_needed', []):
+                    if y['num'] not in moved: continue
+                    w = at.get(y['num'])
+                    if w and w != (o, L, x['name']): y['elsewhere'] = f"{w[0]} {w[2]}"
+                    else: y.pop('elsewhere', None)
+        json.dump(r, open(q, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+pin_north_split()
+
+def pin_pribram_split():
+    """Příbramsko, 18 Dec 2026 (switching joins that save no bus split): 04 hands the free buses out again when lines are regrouped, so a line
+    that stays could lose its published bus. data/pins_pribram_split_2026-12-18.json gives each named Příbramsko line exactly its published bus,
+    and each new line the published bus of the line whose trips it runs. A bus counted on a line not named there is left, and nothing is pinned.
+    Runs after pin_merge (which frees 9870 from 739 + 714); it touches none of pin_merge's buses."""
+    q = os.path.join(H, 'data', 'pins_pribram_split_2026-12-18.json')
+    if not os.path.exists(q): return
+    T = json.load(open(q, encoding='utf-8'))['targets']
+    R = {}
+    for o in sorted(os.listdir(os.path.join(H, 'oblasti'))):
+        p = os.path.join(H, 'oblasti', o, 'data', 'derived', 'roster.json')
+        if os.path.exists(p): R[o] = json.load(open(p, encoding='utf-8'))
+    def line(o, L, name): return next((x for x in R[o]['lines'].get(L, []) if x['name'] == name), None)
+    mine = {(t['oblast'], t['line'], t['name']) for t in T}
+    want = {b['num']: (t['oblast'], t['line'], t['name']) for t in T for b in t['seen'] + t['designed']}
+    for o, r in R.items():
+        for L, ss in r['lines'].items():
+            for x in ss:
+                for b in x['seen'] + x['designed']:
+                    w = want.get(b['num'])
+                    if w and w != (o, L, x['name']) and (o, L, x['name']) not in mine:
+                        print(f"pin_pribram_split: {b['num']} is counted on {o} {x['name']}, not a line set here; nothing pinned"); return
+    for t in T:
+        s = line(t['oblast'], t['line'], t['name'])
+        if not s: print(f"pin_pribram_split: {t['name']} not there; nothing pinned"); return
+        if len(t['seen']) + len(t['designed']) != s['need']: print(f"pin_pribram_split: {t['name']} needs {s['need']}, {len(t['seen']) + len(t['designed'])} given; nothing pinned"); return
+    freed = set()
+    for t in T:
+        s = line(t['oblast'], t['line'], t['name'])
+        nums = {b['num'] for b in t['seen'] + t['designed']}; old = {b['num'] for b in s['seen'] + s['designed']}
+        freed |= old - set(want)
+        s['seen'] = [dict(b) for b in t['seen']]; s['designed'] = [dict(b) for b in t['designed']]
+        s['not_needed'] = [b for b in s.get('not_needed', []) if b['num'] not in nums]
+        if old != nums: print(f"pin_pribram_split: {t['name']}: {sorted(old)} -> {sorted(nums)}")
+    for o, r in R.items():
+        r['totals']['seen'] = sum(len(x['seen']) for ss in r['lines'].values() for x in ss)
+        r['totals']['designed'] = sum(len(x['designed']) for ss in r['lines'].values() for x in ss)
+        for L_, ss in r['lines'].items():
+            for x in ss:
+                for y in x.get('not_needed', []):
+                    if y['num'] in want and want[y['num']] != (o, L_, x['name']): y['elsewhere'] = '{} {}'.format(want[y['num']][0], want[y['num']][1])
+                    elif y['num'] in freed and y.get('elsewhere'): y.pop('elsewhere')
+        json.dump(r, open(os.path.join(H, 'oblasti', o, 'data', 'derived', 'roster.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
 def pin_merge():
     """Coordinator, 18 Dec 2026: the four areas' run-on designs were made apart; run together, 04 hands out the free buses in another order
     (oblast by oblast), so some new lines got another area's bus or none. data/pins_merge_2026-12-18.json gives each such line exactly the
@@ -773,3 +875,92 @@ def pin_merge():
         json.dump(r, open(os.path.join(H, 'oblasti', o, 'data', 'derived', 'roster.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 pin_merge()
+
+def pin_csouth_berounsko():
+    """c-south, 18 Dec 2026: with 419 + 309 split, west's pin that took 9602 back to 419 + 309 (and gave 639 + 640 9924) no longer
+    fires, so 04's 9602 stays on Berounsko 639 + 640. Put 9924 back there as published by the merged run, when 9924 is free."""
+    def rp(o): return os.path.join(H, 'oblasti', o, 'data', 'derived', 'roster.json')
+    obl = [o for o in sorted(os.listdir(os.path.join(H, 'oblasti'))) if os.path.exists(rp(o))]
+    R = {o: json.load(open(rp(o), encoding='utf-8')) for o in obl}
+    s = next((x for x in R['berounsko']['lines'].get('640', []) if x['name'] == '639 + 640'), None)
+    if not s or [b['num'] for b in s['seen'] + s['designed']] != ['9602']: print('pin_csouth_berounsko: nothing to do'); return
+    if any(b['num'] == '9924' for o in obl for ss in R[o]['lines'].values() for x in ss for b in x['seen'] + x['designed']):
+        print('pin_csouth_berounsko: 9924 counted elsewhere; not pinned'); return
+    rec = None
+    for o in obl:
+        for ss in R[o]['lines'].values():
+            for x in ss:
+                for b in x.get('not_needed', []):
+                    if b['num'] == '9924' and not rec: rec = {k: v for k, v in b.items() if k not in ('elsewhere', 'why', 'dist', 'seen')}
+    if not rec: print('pin_csouth_berounsko: no record of 9924'); return
+    old = s['designed'][0]
+    s['designed'] = [dict(rec, why='designed: a free ARRIVA STŘEDNÍ ČECHY bus on the PID live map of Tue 15 Dec 2026 (the round\'s real bus is counted on another line)')]
+    for ss in R['berounsko']['lines'].values():
+        for x in ss:
+            for y in x.get('not_needed', []):
+                if y['num'] == '9924': y['elsewhere'] = 'berounsko 640'
+    json.dump(R['berounsko'], open(rp('berounsko'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('pin_csouth_berounsko: 639 + 640: 9602 -> 9924')
+
+pin_csouth_berounsko()
+
+def pin_csouth_326():
+    """c-south, 18 Dec 2026: 326 + 331 (one circuit, 5 buses, against 6 as built: 326 4147, 5137; 331 4135, 4138, 4145, 4151) keeps
+    the published buses: 04 picks 5130 and 5141 (seen on 326, not published) for 4147 and 4138. 4145 leaves (one bus fewer)."""
+    def rp(o, f='roster.json'): return os.path.join(H, 'oblasti', o, 'data', 'derived', f)
+    obl = [o for o in sorted(os.listdir(os.path.join(H, 'oblasti'))) if os.path.exists(rp(o))]
+    R = {o: json.load(open(rp(o), encoding='utf-8')) for o in obl}
+    s = next((x for x in R['praha-zapad']['lines'].get('326', []) if x['name'] == '326 + 331'), None)
+    if not s: print('pin_csouth_326: 326 + 331 not there'); return
+    for out, num in (('5130', '4147'), ('5141', '4138')):
+        have = [b['num'] for b in s['seen'] + s['designed']]
+        if num in have or out not in have: print(f'pin_csouth_326: {out} -> {num}: nothing to do'); continue
+        if any(b['num'] == num for o in obl for ss in R[o]['lines'].values() for x in ss for b in x['seen'] + x['designed']):
+            print(f'pin_csouth_326: {num} counted elsewhere; not pinned'); continue
+        nb = next((b for b in s.get('not_needed', []) if b['num'] == num), None)
+        if not nb: print(f'pin_csouth_326: no record of {num} on the line'); continue
+        ob = next(b for b in s['seen'] + s['designed'] if b['num'] == out)
+        k = 'seen' if ob in s['seen'] else 'designed'
+        s[k] = [dict({kk: vv for kk, vv in nb.items() if kk not in ('elsewhere',)}, why='kept: published on 326 / 331, which this line joins') if b['num'] == out else b for b in s[k]]
+        s['not_needed'] = [b for b in s['not_needed'] if b['num'] != num] + [{kk: vv for kk, vv in ob.items() if kk not in ('why', 'dist')}]
+        print(f'pin_csouth_326: 326 + 331: {out} -> {num}')
+    json.dump(R['praha-zapad'], open(rp('praha-zapad'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+pin_csouth_326()
+
+def pin_csouth():
+    """c-south, 18 Dec 2026 evening: with 459 and 452 back on their own lines, 04 keeps 7859 on 459 and leaves 795 + 776 with no bus, so
+    pin_east step (6), which only swaps a bus, does not fire. 776's published 7880 (free once 756 + 755 takes back 7838) goes on 795 + 776
+    when the line is short and 7880 is counted nowhere else. Runs last."""
+    def rp(o, f='roster.json'): return os.path.join(H, 'oblasti', o, 'data', 'derived', f)
+    obl = [o for o in sorted(os.listdir(os.path.join(H, 'oblasti'))) if os.path.exists(rp(o))]
+    R = {o: json.load(open(rp(o), encoding='utf-8')) for o in obl}
+    o, L, name, num = 'benesovsko', '795', '795 + 776', '7880'
+    s = next((x for x in R[o]['lines'].get(L, []) if x['name'] == name), None)
+    if not s: print(f'pin_csouth: {name} not there'); return
+    have = [b['num'] for b in s['seen'] + s['designed']]
+    if num in have or len(have) >= s['need']: print(f'pin_csouth: {name} has {have}; nothing to do'); return
+    if any(b['num'] == num for p in obl for ss in R[p]['lines'].values() for x in ss for b in x['seen'] + x['designed']):
+        print(f'pin_csouth: {num} is counted elsewhere; not pinned'); return
+    rec = None
+    for p in obl:
+        for f in ('roster.json', 'roster_published.json'):
+            if rec or not os.path.exists(rp(p, f)): continue
+            for ss in json.load(open(rp(p, f), encoding='utf-8'))['lines'].values():
+                for x in ss:
+                    for b in x.get('not_needed', []) + x.get('seen', []) + x.get('designed', []):
+                        if b['num'] == num and not rec: rec = {k: v for k, v in b.items() if k not in ('elsewhere', 'why', 'dist', 'seen')}
+    if not rec: print(f'pin_csouth: no record of {num}'); return
+    s['designed'].append(dict(rec, why='kept: published on 776, whose 14:15 loop this line now types (Kutnohorsko card 776)'))
+    R[o]['totals']['designed'] += 1
+    s['not_needed'] = [b for b in s.get('not_needed', []) if b['num'] != num]
+    for ss in R[o]['lines'].values():
+        for x in ss:
+            for y in x.get('not_needed', []):
+                if y['num'] == num: y['elsewhere'] = f'{o} {L}'
+    json.dump(R[o], open(rp(o), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f'pin_csouth: {name} + {num}')
+
+pin_csouth()
+
+pin_pribram_split()

@@ -103,8 +103,30 @@
     "Mělník, Podolí",
     "Mělník, Mlazice"
    ],
-   "note": "Praha, Ládví – D8 – Neratovice, Byškovice – Mělník, autobusové nádraží – Mělník, Podolí (– Mlazice). Every 15 minutes both ways: Ládví :10, :25, :40, :55 from 14:40 to 18:10, Podolí :14, :29, :44, :59 from 13:44 to 17:29. The :55 trips (14:55–16:55) and 17:25, 17:55, 18:25 run on to Mělník, Mlazice; from Mlazice only 17:10 comes back (Podolí 17:14). The 349 buses also run 369's afternoon stream (Ládví :45, Podolí :12) between their 349 trips: on 15 Dec 349 → 369 at Ládví 15:25 → 15:45 and at Mlazice 15:37 → 16:08, 369 → 349 at Ládví 15:04 → 15:40 and at Podolí 16:34 → 16:44 (buses 8202, 8207, 8210). So 349 is typed on card 369, Simutrans line 349 + 369 (the card gives the stops in typing order). Off: Ládví 13:20, 13:50, 14:20; Podolí 17:49.",
-   "sim": []
+   "note": "Praha, Ládví – D8 – Neratovice, Byškovice – Mělník, autobusové nádraží – Mělník, Podolí (– Mlazice). Every 15 minutes both ways: Ládví :10, :25, :40, :55 from 14:40 to 18:10, Podolí :14, :29, :44, :59 from 13:44 to 17:29. The :55 trips (14:55–16:55) and 17:25, 17:55, 18:25 run on to Mělník, Mlazice; from Mlazice only 17:10 comes back (Podolí 17:14). The 349 buses also run 369's afternoon stream (Ládví :45, Podolí :12) between their 349 trips: on 15 Dec 349 → 369 at Ládví 15:25 → 15:45 and at Mlazice 15:37 → 16:08, 369 → 349 at Ládví 15:04 → 15:40 and at Podolí 16:34 → 16:44 (buses 8202, 8207, 8210). Everyone gets off where the number changes; as one line with the stream 349 would need 10 buses, apart 7 + 3, so they stay apart (the stream is 369 :45 on card 369). Off: Ládví 13:20, 13:50, 14:20; Podolí 17:49.",
+   "sim": [
+    {
+     "name": "349",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Praha, Ládví",
+       "to": "Mělník, Podolí",
+       "at": [
+        10
+       ]
+      },
+      {
+       "fr": "Mělník, Podolí",
+       "to": "Praha, Ládví",
+       "at": [
+        14
+       ]
+      }
+     ],
+     "why": "Ládví :10, :25, :40, :55 → D8 → Neratovice, Byškovice → Mělník, autobusové nádraží → Podolí, 38 min (the :55 trips run on to Mlazice in reality; the game bus turns at Podolí); Podolí :14, :29, :44, :59 → Ládví, 41 min. Every 15, 7 buses."
+    }
+   ]
   },
   "368": {
    "core": [
@@ -153,7 +175,7 @@
     "Mělník, Mlazice",
     "Štětí, závod"
    ],
-   "note": "Praha, Ládví – Kojetice – Libiš – Kly – Mělník – Mlazice (– Liběchov – Štětí, Ústecký kraj). Ládví every 30 minutes: :00 to Štětí, závod, :30 to Mělník, Mlazice (13:00–18:30); back at Mlazice :23 (Štětí trips) and :53 (Mlazice starts). In the afternoon a third stream runs the same road 15 minutes after the :30: Ládví 15:45 (to Mělník, Podolí), 16:45 and 17:45 (to Mlazice), back Podolí 14:12, 15:12 and Mlazice 16:08 (Podolí 16:12), hourly at every stop, 3 each way. It runs on 349 buses, which change line at both ends: on 15 Dec all six trips ran on 349 buses 8207, 8205, 8202 and 8210 (349 → 369 at Ládví 15:25 → 15:45 and at Mlazice 15:37 → 16:08; 369 → 349 at Ládví 15:04 → 15:40 and at Podolí 16:34 → 16:44; on the 2 Nov live map 8203, 8213, 8205, 8206). So 349 and the stream are one Simutrans line, 349 + 369, typed here (349 had 7 buses, the stream 3). Three Simutrans lines: 369 Štětí hourly, 369 hourly (Ládví :30, Mlazice :53) and 349 + 369. The even-hour Štětí trips out (12:00, 14:00, 16:00) and the 14:56 and 15:56 back run via Liběchov, Ješovice (5 min longer); 369 Štětí takes that path so Ješovice is on a line. Off: Mlazice 12:23. Long stands: the stream's bus stands 31 min at Mlazice (in :37, out :08) and 41 min at Ládví (in :04, out :45), long enough to take the slot before; the game's slot rules do not catch it at these two stops. Left as designed: watch these two stops.",
+   "note": "Praha, Ládví – Kojetice – Libiš – Kly – Mělník – Mlazice (– Liběchov – Štětí, Ústecký kraj). Ládví every 30 minutes: :00 to Štětí, závod, :30 to Mělník, Mlazice (13:00–18:30); back at Mlazice :23 (Štětí trips) and :53 (Mlazice starts). In the afternoon a third stream runs the same road 15 minutes after the :30: Ládví 15:45 (to Mělník, Podolí), 16:45 and 17:45 (to Mlazice), back Podolí 14:12, 15:12 and Mlazice 16:08 (Podolí 16:12), hourly at every stop, 3 each way. It runs on 349 buses, which change line at both ends: on 15 Dec all six trips ran on 349 buses 8207, 8205, 8202 and 8210 (349 → 369 at Ládví 15:25 → 15:45 and at Mlazice 15:37 → 16:08; 369 → 349 at Ládví 15:04 → 15:40 and at Podolí 16:34 → 16:44; on the 2 Nov live map 8203, 8213, 8205, 8206). Everyone gets off where the number changes, and as one line 349 and the stream need 10 buses, apart 7 + 3: they stay apart. Three Simutrans lines: 369 Štětí hourly, 369 hourly (Ládví :30, Mlazice :53) and 369 :45, the stream, hourly. The even-hour Štětí trips out (12:00, 14:00, 16:00) and the 14:56 and 15:56 back run via Liběchov, Ješovice (5 min longer); 369 Štětí takes that path so Ješovice is on a line. Off: Mlazice 12:23. Long stands: the stream's bus stands 30 min at Mlazice (in :38, out :08) and 41 min at Ládví (in :04, out :45), long enough to take the slot before; the game's slot rules do not catch it at these two stops. Left as designed: watch these two stops.",
    "sim": [
     {
      "name": "369 Štětí",
@@ -221,39 +243,21 @@
      "why": "Ládví :30 → Kojetice → Kly → Mělník → Podolí → Mlazice, 53 min; Mlazice :53 → Ládví, 56 min, timed at Mělník, Podolí :57. Exact both ways in the window. 3 buses."
     },
     {
-     "name": "349 + 369",
+     "name": "369 :45",
      "every": 60,
-     "stop_list": true,
      "legs": [
       {
        "fr": "Praha, Ládví",
-       "to": "Mělník, Podolí",
-       "lines": [
-        "349"
-       ],
-       "at": [
-        10
-       ]
-      },
-      {
-       "fr": "Mělník, Podolí",
-       "to": "Praha, Ládví",
-       "lines": [
-        "349"
-       ],
-       "at": [
-        59
-       ]
-      },
-      {
-       "fr": "Praha, Ládví",
        "to": "Mělník, Mlazice",
+       "at": [
+        45
+       ],
        "core_to": "Mělník, Podolí",
        "lines": [
-        "349"
+        "369"
        ],
-       "at": [
-        55
+       "notvia": [
+        "Štětí, závod"
        ]
       },
       {
@@ -270,72 +274,9 @@
         12
        ],
        "knot_rt": 4
-      },
-      {
-       "fr": "Praha, Ládví",
-       "to": "Mělník, Podolí",
-       "lines": [
-        "369"
-       ],
-       "notvia": [
-        "Štětí, závod"
-       ],
-       "at": [
-        45
-       ]
-      },
-      {
-       "fr": "Mělník, Podolí",
-       "to": "Praha, Ládví",
-       "lines": [
-        "349"
-       ],
-       "at": [
-        44
-       ]
-      },
-      {
-       "fr": "Praha, Ládví",
-       "to": "Mělník, Podolí",
-       "lines": [
-        "349"
-       ],
-       "at": [
-        40
-       ]
-      },
-      {
-       "fr": "Mělník, Podolí",
-       "to": "Praha, Ládví",
-       "lines": [
-        "349"
-       ],
-       "at": [
-        29
-       ]
-      },
-      {
-       "fr": "Praha, Ládví",
-       "to": "Mělník, Podolí",
-       "lines": [
-        "349"
-       ],
-       "at": [
-        25
-       ]
-      },
-      {
-       "fr": "Mělník, Podolí",
-       "to": "Praha, Ládví",
-       "lines": [
-        "349"
-       ],
-       "at": [
-        14
-       ]
       }
      ],
-     "why": "One line with 349, as the buses run; every 60, ten rows. 349 Ládví :10 → Podolí, back :59; 349 Ládví :55 → Mlazice, on as 369 from Mlazice :08 (timed at Podolí :12) → Ládví; on as 369 :45 → Podolí, on as 349 :44 → Ládví; then 349 Ládví :40, Podolí :29, Ládví :25, Podolí :14 and Ládví :10 again. Each change is one a bus made on 15 Dec: 41 min at Ládví before the :45 (8205 16:04 → 16:45, 8210 17:04 → 17:45), 31 min at Mlazice (8210 15:37 → 16:08), 10 min at Podolí (8202 16:34 → 16:44); 349's own turns are 15 min at Ládví and 11 at Podolí. 349 runs by the D8 (38 min out, 41 back), 369 through Kojetice and Kly (49 min to Podolí, 56 back from Mlazice). 10 buses (349 had 7, the 369 stream 3). The 17:08 back slot has no trip (the stream's last trip back is 16:08)."
+     "why": "The afternoon stream: Ládví :45 → Kojetice → Kly → Mělník → Podolí → Mlazice (15:45 ends at Podolí in reality), 53 min; Mlazice :08 → Ládví, timed at Podolí :12 (14:12 and 15:12 start there), 56 min. Every 60, 3 buses."
     }
    ]
   },
@@ -1616,7 +1557,7 @@
     "Kokořín, Šemanovice",
     "Kokořín"
    ],
-   "note": "Mělník, Pšovka – Liběchov – Želízy – Dolní Zimoř – Sitné – Kokořín (with Kokořín – Truskavna – Šemanovice shuttles). Pšovka 14:24, 16:24 → Kokořín; Kokořín 15:15 → Liběchov (goes on as 691 to Mělník), 19:00 → Mlazice; the shuttles 13:00, 14:00, 16:00 and back. The Pšovka trips are 691 buses from Vidim and the Kokořín 15:15 runs on as 691, so 692 is typed on card 691, Simutrans line 691 (Pšovka 16:24, Kokořín 15:15, every 240). The Kokořín – Šemanovice shuttles are run by the 694 bus (1358 on 15 Dec): the 16:00 and the 16:15 back are typed on card 694 (Simutrans line 694); the 11:00, 13:00 and 14:00 are listed. Off: 14:24, 19:00; listed: 18:05 Liběchov → Kokořín (stops on the line) and the Truskavna shuttle.",
+   "note": "Mělník, Pšovka – Liběchov – Želízy – Dolní Zimoř – Sitné – Kokořín (with Kokořín – Truskavna – Šemanovice shuttles). Pšovka 14:24, 16:24 → Kokořín; Kokořín 15:15 → Liběchov (goes on as 691 to Mělník), 19:00 → Mlazice; the shuttles 13:00, 14:00, 16:00 and back. The Pšovka trips are 691 buses from Vidim and the Kokořín 15:15 runs on as 691, so 692 is typed on card 691, Simutrans line 691 (Pšovka 16:24, Kokořín 15:15, every 240). The Kokořín – Šemanovice shuttles are run by the 694 bus (1358 on 15 Dec): the 694 from Liběchov in at 15:58 goes on as 692 at 16:00 and back at 16:15, everyone getting off at Kokořín; the shuttles are listed (11:00, 13:00, 14:00, 16:00 and back). Off: 14:24, 19:00; listed: 18:05 Liběchov → Kokořín (stops on the line) and the Truskavna shuttle.",
    "sim": []
   },
   "693": {
@@ -1637,7 +1578,7 @@
     "Vysoká, Střednice",
     "Kokořín"
    ],
-   "note": "Liběchov – Želízy – Dolní Zimoř – Vysoká, Chodeč – Strážnice – Vysoká – Kokořín. Afternoon Kokořín 14:43 → Liběchov 15:10 and Liběchov 15:30 → Kokořín (one bus), plus the 12:40 Kokořín – Strážnice school shuttle. Its Vysoká stops have no other line: every 480 on that round. The same bus runs the 692 Kokořín – Šemanovice shuttles before and after it (14:15 → 14:30, then 694 at 14:43; back 15:58, out as 692 at 16:00; on 15 Dec bus 1358 all day), so the round is one Simutrans line, 694, with the 16:00 shuttle.",
+   "note": "Liběchov – Želízy – Dolní Zimoř – Vysoká, Chodeč – Strážnice – Vysoká – Kokořín. Afternoon Kokořín 14:43 → Liběchov 15:10 and Liběchov 15:30 → Kokořín (one bus), plus the 12:40 Kokořín – Strážnice school shuttle. Its Vysoká stops have no other line: every 480 on that round. The same bus runs the 692 Kokořín – Šemanovice shuttles before and after it (14:15 → 14:30, then 694 at 14:43; back 15:58, out as 692 at 16:00; on 15 Dec bus 1358 all day). With the shuttle the line needs 1 bus, without it 1 too, so 694 runs its round alone and the shuttles are named on card 692.",
    "sim": [
     {
      "name": "694",
@@ -1657,32 +1598,9 @@
        "at": [
         "15:30"
        ]
-      },
-      {
-       "fr": "Kokořín",
-       "to": "Kokořín, Šemanovice",
-       "lines": [
-        "692"
-       ],
-       "starts": true,
-       "at": [
-        "16:00"
-       ]
-      },
-      {
-       "fr": "Kokořín, Šemanovice",
-       "to": "Kokořín",
-       "lines": [
-        "692"
-       ],
-       "starts": true,
-       "at": [
-        "16:15"
-       ],
-       "lay": 0
       }
      ],
-     "why": "Kokořín 14:43 → Liběchov, 27 min; Liběchov 15:30 → Vysoká, Strážnice → Vysoká → Kokořín, 28 min; on as 692 Kokořín 16:00 → Šemanovice, 15 min, and back 16:15 → Kokořín (0-minute turn as in the timetable). Every 480, 1 bus (bus 1358 on 15 Dec)."
+     "why": "Kokořín 14:43 → Liběchov, 27 min; Liběchov 15:30 → Vysoká, Strážnice → Vysoká → Kokořín, 28 min. Every 480, 1 bus (bus 1358 on 15 Dec). The bus goes on at Kokořín as 692 16:00 to Šemanovice and back 16:15 (named, not typed)."
     }
    ]
   },
@@ -2397,7 +2315,7 @@
    "Every 240 on the same two minutes (the real 13:24 → 14:10, 14:42 → 15:24 round of one bus): 1 bus (−1); Kostelec 16:42 off the pattern. Or, at the same 2 buses: 476 every 240 (Mělník 13:24, Kostelec 14:42, 1 bus) plus 476 Kly, Záboří every 120 (Kostelec 13:42 → Kly, Záboří, Záboří 14:38 back, 1 bus): five of the nine afternoon trips exact instead of three; loses the 16:42 to Mělník, and the Záboří slot 16:38 is 30 min from the real 16:08."
   ]
  ],
- "notes": "Mělnicko (okres Mělník, licence prefix 250), service day Tue 15 Dec 2026 (timetable valid from 13 Dec). Hubs: Mělník, autobusové nádraží (464–476, 646, 668, 691, 695, 696, 747); Kostelec nad Labem, náměstí (377, 476, 480); Kralupy nad Vltavou, železniční stanice (316, 370, 372, 466, 473, 646, 663, 857); Neratovice (348, 351, 473, 479, 658); Mšeno (668, 689, 690, 693, 695, 696, 697); and in Prague Ládví (348, 349, 368, 369), Kobylisy (370, 372), Letňany (351, 377, 400, 410, 413) and Bořislavka (316). The Prague lines are outstation lines in the afternoon (the buses sleep in the district and run into Prague in the morning): where more leave Prague than come back, each end is timed at the trips towards Prague and the other departures are listed as off the pattern; which ones fall off was chosen by the shortest waits, to confirm with the 2 Nov live map. Through-running (PID timetable and live map of 15 Dec 2026; one Simutrans line since 18 Dec where regular: 747 with 480 at Všetaty, 691 with 692, 694 with 692's Kokořín shuttles, 466's way back with 464, and 349 with 369's :45 / :12 stream on card 369): 466 Kralupy 13:45 and 15:45 → Spomyšl go on as 464 14:45 and 16:45 → Mělník, and 464 Horní Beřkovice 16:27 → Spomyšl goes on as 466 16:48 → Mělník; 692 Kokořín 15:15 → Liběchov goes on as 691 15:53 → Mělník, and 691 17:47 → Liběchov as 692 18:05 → Kokořín; 694 arrivals at Kokořín are followed by 692 departures (2 of 4); 368 turns at Kojetice, Tůmovka within 1–3 minutes (13 of 13). At Praha, Ládví more than half of the 348, 349, 368 and 369 arrivals are followed within 5 min by a city 103 departure, at Kobylisy most 370 arrivals by a 200 — frequent city lines, probably chance. Pooling of one line's own variants (not applied, the owner's choice): 316 with 316 Kralupy (the 54-minute wait at Bořislavka is the :30 the Kralupy trip takes); the three 348 lines (one pool for Ládví – Neratovice); 857 with 857 Minice; 466 with 466 Nelahozeves (the shuttles run on the Mělník buses in their Kralupy layover: 8058, 8081). 0-minute turns as in the timetable (689 at Stránka, Ostrý; 690 at Kadlín; 693 at Okna) keep the real slots with lay 0: this assumes the fork's automatic Leave up to lets a bus that arrives on the real minute leave although the loop rule typed the departure 1 min early. Also for the live map: 475 → 747 at Mělník, autobusové nádraží (475 arrives :05, 747 leaves :05; 6 of 15 arrivals, a 0-minute chain, same operator; one pool would not save a bus); at Všetaty the 480 buses go on as 747 to Mělník (14:59 → 15:15 to 18:14 → 18:15, the same bus in PID's vehicle blocks of 15 Dec): one Simutrans line, 747, since 18 Dec; 476 arriving at Kostelec before the 480 leaves (15:10 → 15:45, 16:40 → 16:45) is not the same bus; at Kralupy, železniční stanice 857 departures follow 856 arrivals (2 of 4).",
+ "notes": "Mělnicko (okres Mělník, licence prefix 250), service day Tue 15 Dec 2026 (timetable valid from 13 Dec). Hubs: Mělník, autobusové nádraží (464–476, 646, 668, 691, 695, 696, 747); Kostelec nad Labem, náměstí (377, 476, 480); Kralupy nad Vltavou, železniční stanice (316, 370, 372, 466, 473, 646, 663, 857); Neratovice (348, 351, 473, 479, 658); Mšeno (668, 689, 690, 693, 695, 696, 697); and in Prague Ládví (348, 349, 368, 369), Kobylisy (370, 372), Letňany (351, 377, 400, 410, 413) and Bořislavka (316). The Prague lines are outstation lines in the afternoon (the buses sleep in the district and run into Prague in the morning): where more leave Prague than come back, each end is timed at the trips towards Prague and the other departures are listed as off the pattern; which ones fall off was chosen by the shortest waits, to confirm with the 2 Nov live map. Through-running (PID timetable and live map of 15 Dec 2026; one Simutrans line since 18 Dec where regular: 747 with 480 at Všetaty, 691 with 692, 466's way back with 464; 349 with 369's :45 / :12 stream and 694 with 692's Kokořín shuttles change buses but stay apart, as one line they save no bus): 466 Kralupy 13:45 and 15:45 → Spomyšl go on as 464 14:45 and 16:45 → Mělník, and 464 Horní Beřkovice 16:27 → Spomyšl goes on as 466 16:48 → Mělník; 692 Kokořín 15:15 → Liběchov goes on as 691 15:53 → Mělník, and 691 17:47 → Liběchov as 692 18:05 → Kokořín; 694 arrivals at Kokořín are followed by 692 departures (2 of 4); 368 turns at Kojetice, Tůmovka within 1–3 minutes (13 of 13). At Praha, Ládví more than half of the 348, 349, 368 and 369 arrivals are followed within 5 min by a city 103 departure, at Kobylisy most 370 arrivals by a 200 — frequent city lines, probably chance. Pooling of one line's own variants (not applied, the owner's choice): 316 with 316 Kralupy (the 54-minute wait at Bořislavka is the :30 the Kralupy trip takes); the three 348 lines (one pool for Ládví – Neratovice); 857 with 857 Minice; 466 with 466 Nelahozeves (the shuttles run on the Mělník buses in their Kralupy layover: 8058, 8081). 0-minute turns as in the timetable (689 at Stránka, Ostrý; 690 at Kadlín; 693 at Okna) keep the real slots with lay 0: this assumes the fork's automatic Leave up to lets a bus that arrives on the real minute leave although the loop rule typed the departure 1 min early. Also for the live map: 475 → 747 at Mělník, autobusové nádraží (475 arrives :05, 747 leaves :05; 6 of 15 arrivals, a 0-minute chain, same operator; one pool would not save a bus); at Všetaty the 480 buses go on as 747 to Mělník (14:59 → 15:15 to 18:14 → 18:15, the same bus in PID's vehicle blocks of 15 Dec): one Simutrans line, 747, since 18 Dec; 476 arriving at Kostelec before the 480 leaves (15:10 → 15:45, 16:40 → 16:45) is not the same bus; at Kralupy, železniční stanice 857 departures follow 856 arrivals (2 of 4).",
  "artifact_url": "https://claude.ai/artifact/2PM9ugvAGcmiXr1QaT6CMR",
  "sheet_intro": "Licence prefix 250, with hubs at Mělník, Kralupy nad Vltavou, Neratovice and Mšeno, and the Prague lines from Ládví, Kobylisy, Letňany and Bořislavka. 377 is on the timetable from 4 January 2027 (PID's draft).",
  "sheet_good_to_know": [

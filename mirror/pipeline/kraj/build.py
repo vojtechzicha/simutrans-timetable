@@ -466,6 +466,17 @@ def own_register(page, sp):
         out.append(page[at:m.start()] + tag); at = m.end()
     page = ''.join(out) + page[at:]
     reg[slug] = REG.get(slug)
+    # a change-list entry of a card that the register has as built with this very card's hash is typed already (or had nothing to
+    # type): drop it, one entry per amber line (in-game.md; 18 Dec 2026, cards restored to their built form)
+    # Only the pages whose bus change list is the retired PID sheet's, cut by benesovsko_text.changed(): elsewhere an entry of a ticked
+    # card can still hold work (Praha buses 104: build the stop first), and those pages' own checks read their lists.
+    mine = (REG.get(slug) or {}).get('lines') or {} if slug in ('benesovsko', 'pribramsko', 'praha-zapad') else {}
+    for m in re.finditer(r'<article\b[^>]*\bdata-src="([^"#]+)#([^"]+)"[^>]*\bdata-hash="([^"]*)"', page):
+        if m.group(1) != slug or (mine.get(m.group(2)) or {}).get('hash') != m.group(3): continue
+        for _ in range(9):
+            k = re.search(r'<li\b[^>]*\bid="chg-' + re.escape(m.group(2)) + r'"', page)
+            if not k: break
+            el = element(page, k.start(), 'li'); page = page[:k.start()] + page[k.start() + len(el):]
     snap = json.dumps({k: {'lines': {i: {'at': m_.get('at'), 'hash': m_['hash']} for i, m_ in (v.get('lines') or {}).items()}} for k, v in reg.items() if v}, ensure_ascii=False).replace('<', chr(92) + 'u003c')
     return re.sub(r'(<script type="application/json" id="gamereg">)[\s\S]*?(</script>)', lambda m_: m_.group(1) + snap + m_.group(2), page, count=1)
 
