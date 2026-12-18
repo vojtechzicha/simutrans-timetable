@@ -791,3 +791,10 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   (same content, but their checks never saw their own edits). Two agents caught it; sandboxes now copy every folder a step runs from.
 - **18 Dec:** the owner kept ticking Mladoboleslavsko lines (699, 712, 713, 714) while the pages were redesigned; 712 and 714 had been changed as
   "not built". `git pull` again right before merging designs and before carrying marks, and give each newly built card its change list.
+- **18 Dec:** "594 595 so what am I to do?", then "how could you even put a line without a bus on?" → the bus scan had flagged 594 + 595 as short
+  (no free AKV bus) and I published it as an "open point". The card had split one real bus's afternoon (7303: 14:11 round, then 15:25 on as
+  595) over two Simutrans lines, so the page needed 3 buses where the real line uses 2. A shortfall is a design error, not an open point:
+  regrouped by the real buses (594: 7302, 594 + 595: 7303), and the render now fails on any line short of buses.
+- **18 Dec:** the owner narrowed "every run-on in PID's blocks": through joins (passengers stay on) always, switching joins only where they
+  save a bus. PID's `block_id` is the through marker (1,854 of 36,330 bus trips, in pairs and threes), not a vehicle day.
+

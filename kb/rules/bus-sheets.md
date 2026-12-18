@@ -260,6 +260,16 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   there are about 300 of them, mostly pools at big termini). A planned run-on that cannot leave its line (the receiving line runs every 30,
   or on one circuit with another line) stays apart with that reason on the card. Count the pairs yourself before asking the owner: on
   18 Dec the per-area reports said "about 20 left" where the count was 99 planned and 406 in all.
+  **Through or switching (owner, 18 Dec 2026, later the same day: "keep all through services (aka without passenger going off), but if
+  you have combined lines with passenger going off, keep it only if it saves a bus (older rule), as always combined lines with passenger
+  staying on should stay"):** a *through* join (PID links the two trips with `block_id`, so passengers stay on; PID sets it on about 5 %
+  of bus trips, in pairs and threes, never whole vehicle days) is always one Simutrans line. A *switching* join (no PID link: everyone
+  gets off, the bus leaves as another line) is one Simutrans line only where that needs fewer buses than the lines apart (the 30 Oct /
+  21 Nov rule: 364 + 366 as one circuit, 8 instead of 9); otherwise the lines stay apart and the turn is named on the card. Judge it per
+  switching join, by the bus counts both ways, never by eye.
+  **Every Simutrans line has its buses:** a line short of buses cannot run in the game. `06_render.py` fails the build when a line has
+  fewer pinned buses than it needs (594 + 595 was published with none on 18 Dec: the card split one real bus's afternoon over two
+  lines). Regroup the trips the way the real buses run them (2 Nov, 3 Nov and 15 Dec polls), or give the line a designed bus.
 - **Coaches:** every long-distance or international coach with more than one stop in Czechia is on a sheet; a customs point (CLO)
   is not a stop. A coach with one Czech stop stays out.
 - **One bus, one sheet:** the buses of a kraj are handed out sheet by sheet (`kraj/roster.py <sheet> <register> --after <sheets done>`),

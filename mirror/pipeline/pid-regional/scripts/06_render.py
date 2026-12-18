@@ -395,6 +395,7 @@ def card(L):
         body += f'<details><summary>Whole day and stops</summary>{"".join(dets)}</details></div>'
         vs = ''.join(vcell(v, 'seen') for v in r.get('seen', [])) + ''.join(vcell(v, 'designed') for v in r.get('designed', []))
         short_ = s['need'] - len(r.get('seen', [])) - len(r.get('designed', []))
+        if short_ > 0: SHORT.append(f"{L} {s['name']}: needs {s['need']}, has {s['need'] - short_}")
         if short_ > 0:   # a line new since the live-map days: no bus of its operator was free (3 Dec 2026, X399, 697)
             # a bus that did run it but is counted on another line: name it and its type (10 Dec 2026, 597 / 623 said "no bus ran")
             ran = [v for v in r.get('not_needed', []) if v.get('elsewhere')]
@@ -406,6 +407,7 @@ def card(L):
             body += f'<details class="nn"><summary>{len(r["not_needed"])} more seen, not needed on {E(s["name"])}</summary><ul class="vs">{"".join(vcell(v, "nn") for v in r["not_needed"])}</ul></details>'
     return f'<article class="card" id="l-{E(L)}">{head}{body}</article>'
 
+SHORT = []   # Simutrans lines with fewer buses than they need: the build fails (owner, 18 Dec 2026, 594 + 595: "how could you even put a line without a bus on?")
 mod = sorted(S, key=lkey)
 other = CF['other_sheets']; comp = other.get('praha_bus', {}).get('lines', [])
 unm = sorted((L for L in C if L not in S and L not in comp), key=lkey)
@@ -628,3 +630,5 @@ out = os.path.join(PROJECT, CF['output_html'])
 open(out, 'w', encoding='utf-8').write(page)
 if UNNAMED: print('WARNING garage codes on the page without a full name (add them to praha-bus assets/bus_types.json):', dict(UNNAMED))
 print('wrote', out, len(page), 'bytes;', tot_need, 'buses,', tot_seen, 'seen,', tot_des, 'designed;', len(checks), 'rows to check')
+if SHORT:   # a line with no bus cannot run in the game: regroup the trips the way the real buses run them, or give it a designed bus
+    sys.exit(f'FAIL {OID}: Simutrans lines short of buses: ' + '; '.join(SHORT))

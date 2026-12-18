@@ -417,7 +417,7 @@
     "Šlapanice",
     "Jarpice"
    ],
-   "note": "Slaný – Jarpice and back, two ways round: the long way via Žižice, Hobšovice, Hospozín, Poštovice and Šlapanice (35 min) or the short way via Zlonice and Šlapanice, Budeničky (21 – 24 min); the bus turns at Jarpice in 1 min. Slaný: 12:11 long, 13:25 short, 14:11 long, 15:25 short (on to Šlapanice), 16:11 long, 18:25 short; Jarpice: 12:47 short, 13:47 long, 14:47 short, 16:47 long, 18:47 short. Two one-bus Simutrans lines every 480 on the real minutes, each a circuit out one way and back the other: 594 out long 12:11, 14:11 / back short 12:47, 14:47; 594 Zlonice out short 13:25 / back long 13:47. The 15:25 goes on at Šlapanice as 595 to Velvary (PID's vehicle block, bus 7303 on 15 Dec 2026): the Simutrans line 594 + 595. Off the pattern: Slaný 16:11, 18:25; Jarpice 16:47, 18:47; Slaný 19:11 – Poštovice.",
+   "note": "Slaný – Jarpice and back, two ways round: the long way via Žižice, Hobšovice, Hospozín, Poštovice and Šlapanice (35 min) or the short way via Zlonice and Šlapanice, Budeničky (21 – 24 min); the bus turns at Jarpice in 1 min. Slaný: 12:11 long, 13:25 short, 14:11 long, 15:25 short (on to Šlapanice), 16:11 long, 18:25 short; Jarpice: 12:47 short, 13:47 long, 14:47 short, 16:47 long, 18:47 short. Two one-bus Simutrans lines every 480 on the real minutes, each one real bus's afternoon (2 Nov, 3 Nov and 15 Dec alike): 594 is Slaný 12:11 out long, 12:47 back short, 13:25 out short, 13:47 back long; 594 + 595 is Slaný 14:11 out long, 14:47 back short, then 15:25 the short way to Šlapanice and on as 595 to Velvary (PID links the two trips: passengers stay on). Off the pattern: Slaný 16:11, 18:25; Jarpice 16:47, 18:47; Slaný 19:11 – Poštovice.",
    "anchor": "14:00",
    "sim": [
     {
@@ -428,44 +428,29 @@
        "fr": "Slaný, autobusové nádraží",
        "to": "Jarpice",
        "at": [
-        "12:11",
-        "14:11"
+        "12:11"
        ],
        "via": [
         "Poštovice"
        ],
        "only": [
-        "12:11",
-        "14:11"
+        "12:11"
        ]
       },
       {
        "fr": "Jarpice",
        "to": "Slaný, autobusové nádraží",
        "at": [
-        "12:47",
-        "14:47"
+        "12:47"
        ],
        "notvia": [
         "Poštovice"
        ],
        "lay": 1,
        "only": [
-        "12:47",
-        "14:47"
+        "12:47"
        ]
-      }
-     ],
-     "why": "Slaný 12:11 and 14:11 out the long way via Poštovice → Jarpice (1 min there), back at 12:47 and 14:47 the short way via Zlonice. Every 480 on the real minutes.",
-     "window": [
-      "12:00",
-      "20:00"
-     ]
-    },
-    {
-     "name": "594 Zlonice",
-     "every": 480,
-     "legs": [
+      },
       {
        "fr": "Slaný, autobusové nádraží",
        "to": "Jarpice",
@@ -495,16 +480,44 @@
        ]
       }
      ],
-     "why": "Slaný 13:25 out the short way via Zlonice → Jarpice (1 min there), back at 13:47 the long way via Poštovice. Every 480 on the real minutes. Off the pattern: Slaný 16:11 and Jarpice 16:47 (both the long way), Slaný 18:25 and Jarpice 18:47 (both the short way).",
+     "why": "Slaný 12:11 out the long way via Poštovice → Jarpice, back at 12:47 the short way via Zlonice; Slaný 13:25 out the short way, back at 13:47 the long way (1 min at Jarpice). One bus, as the real one runs it (7301 on 2 Nov, 3 Nov and 15 Dec). Every 480 on the real minutes.",
      "window": [
       "12:00",
       "20:00"
-     ]
+     ],
+     "stop_list": true
     },
     {
      "name": "594 + 595",
      "every": 480,
      "legs": [
+      {
+       "fr": "Slaný, autobusové nádraží",
+       "to": "Jarpice",
+       "at": [
+        "14:11"
+       ],
+       "via": [
+        "Poštovice"
+       ],
+       "only": [
+        "14:11"
+       ]
+      },
+      {
+       "fr": "Jarpice",
+       "to": "Slaný, autobusové nádraží",
+       "at": [
+        "14:47"
+       ],
+       "notvia": [
+        "Poštovice"
+       ],
+       "lay": 1,
+       "only": [
+        "14:47"
+       ]
+      },
       {
        "fr": "Slaný, autobusové nádraží",
        "to": "Šlapanice",
@@ -551,7 +564,11 @@
        "empty": true
       }
      ],
-     "why": "One line with 595, as the real bus runs (PID's vehicle block; bus 7303 on 15 Dec 2026, the same on 2 and 3 Nov): Slaný, autobusové nádraží 15:25 → Zlonice → Šlapanice as 594 (15:51), on at once as 595 → Velvary, železniční stanice (16:12). Everyone gets off there and the bus runs back to Slaný empty (about 33 min). Every 480, 1 bus.",
+     "why": "One bus, as the real one runs (7303 on 2 Nov, 3 Nov and 15 Dec): Slaný 14:11 out the long way → Jarpice, back at 14:47 the short way; then Slaný 15:25 → Zlonice → Šlapanice as 594 (15:51) and on at once as 595 → Velvary, železniční stanice (16:12; PID links the two trips, so passengers stay on). Everyone gets off at Velvary and the bus runs back to Slaný empty (about 33 min). Every 480.",
+     "window": [
+      "12:00",
+      "20:00"
+     ],
      "stop_list": true
     }
    ],
@@ -4290,8 +4307,9 @@
        "note": "one PID stand (a turning point): one row of bays · in the middle",
        "lines": [
         "593 → Slaný 12:19, 14:19, 16:19, 18:19",
-        "594 Zlonice → Slaný 14:13",
-        "594 → Jarpice 12:23, 14:23"
+        "594 → Jarpice 12:23",
+        "594 + 595 → Jarpice 14:23",
+        "594 → Slaný 14:13"
        ]
       },
       {
