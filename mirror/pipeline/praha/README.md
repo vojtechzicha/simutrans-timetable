@@ -1,6 +1,6 @@
 # Praha (DPP trams): pipeline
 
-Output: `Prague Tram Peak Fleet.html` in the project root, published at https://claude.ai/artifact/5Dt65EJ7F8YJnMbJugLGTi.
+Output: `Prague Tram Peak Fleet.html` in the project root (an input of the per-kraj page `Praha trams and trolleybuses.html`; the old artifact link is retired).
 Maintained by session simutrans-timetable-9e. Shared rules: `../README.md`.
 
 ```
@@ -61,6 +61,25 @@ User, 13 Oct: "regenerate the file, but be smart with the changes – I'll be re
 - **Small edits:** new stop Hodkovičky on 3, 17, 20; 23 from Královka 1 min earlier. Route-order-only differences (13, 18, 31) count as unchanged.
 - **Verification:** not yet sent to the Brno session.
 - **NAD (user, 13 Oct: "add the NAD, if any, at the bottom, similar style to buses"):** `03c_nad.py` (state block `nad`) builds bus-sheet-style cards for the daytime tram replacement lines X9 (new, this closure) and X25 (Libeňský most, long-term, already on 29 Sep). It imports `pipeline/praha-bus` (its common.py and 04_courses.py) for the register, liveries, pak objects and the bus need rule (max of round trip and buses on the road, termini −1 min). Vehicles: records of Mon 12 Oct (`data/raw/vypravenost/2026-10-12/X9.html`, `X25.html`; 13 Oct as fill-in), surplus marked “not needed”. Night X lines and the short Smíchov closure's X12 are listed as not modelled.
+
+## Change state 2026-12-22 (closure ended)
+
+The closure Nákladové nádraží Žižkov – Ohrada ended on Fri 18 Dec 2026; trams run the normal routes from Sat 19 Dec. Owner, 18 Dec: "Undo the moves": fewest moves in the game. The sheet is a change sheet against state 2026-10-12, which is what the game runs (every closure card was marked built).
+
+- Rerun: the five steps of `run.py --state 2026-12-22` (`run.py` picks `04b_rebase.py`), each isolated, as they read downloaded data. From `pipeline/praha/scripts`:
+  `for s in 02_parse 03_timetable 03c_nad 04b_rebase 05_render; do PYTHONIOENCODING=utf-8 python3 -I -c "import sys, runpy; sys.path.insert(0, '.'); sys.argv = ['$s.py', '--state', '2026-12-22']; runpy.run_path('$s.py', run_name='__main__')" || break; done`
+  Then the per-kraj page (`../kraj/README.md`, Praha trams + trolleybuses). Template `assets/page_reopen.html` (made from `page_changes.html`: header, What changed with To check and Not modelled, Line back; no Small edits section).
+- **Timetable:** PID export of 18 Dec 2026 (`data/raw/gtfs/2026-12-18`, trips to Tue 29 Dec), service date Tue 22 Dec (Mon 21 Dec has the same tram trips; from Wed 23 Dec the holiday timetable runs). Only 7, 9, 10, 11 and 16 are read from it. Every other line keeps the 2026-10-12 rows word for word (`keep_lines`, new in `03_timetable.py`, with `src` per line = the export and day of the row), and so do the metro and ferry tables (`keep_lines.tables`: the summer ferries P4–P6 do not run in December). Result: the 15 cards that did not change are byte-identical to the 12 Oct sheet (same register hash).
+- **No re-roster** (`04b_rebase.py`, base 2026-10-12): `group_map` 9/10 → 9 and 10/9 → 10 (the circles become plain lines; the 9 and 10 circle trams stay); `moves` put every tram that moved on 12 Oct back on its 27 Sep course (30/1–5 → 9, 37/1–2 → 7, 37/3–8, 10/21–27 and 11/14 → 16); `restore` (new) brings 16/8 and 16/16 back from the depot; `cancelled` 30 and 37 (`cancelled_label`: "Deleted"). A base withdrawal that is not restored (26/18) stays in the depot and is off the sheet. `notes_from` gives the moved trams their 27 Sep notes back. `compare_with` 2026-09-27 proves, at every run, that every line holds the same course → tram as on 27 Sep, except 9/19, 9/24, 9/29 and 26/18.
+- **Needs on 22 Dec:** 7 = 17, 10 = 18, 11 = 12, 16 = 16: exactly the trams they get back. 9 needs 30, not 33: on 27 Sep it ran the Flora diversion of the Olšanské náměstí closure (ended 10 Oct); now it runs via Olšanská – Nákladové nádraží Žižkov, 56 min instead of 61. The three surplus are three of the eight T3 pairs leaving line 30 (30/6–8 = 9/19, 9/24, 9/29, to the depot), not three 15T off line 9: the spare rule would have dimmed 9/31–33, which costs three more moves.
+- **Kept on purpose (To check on the sheet; city-fleet-sheets.md would move a line with a new timetable, but these predate the closure's end, are works, or would add a tram to a built line):** 3, 17 and 20 leave Levského 1 min earlier (already on 15 and 18 Dec, so not the closure's end; 3 would need 16 trams); 31 leaves Spojovací 1 min earlier on Mon 21 and Tue 22 Dec (Fri 18 Dec still :02; from 23 Dec the holiday timetable, every 10) and the timetable then turns its trams in the minute they arrive (5 trams with the card's values, 6 with the new ones); 23 on 21–22 Dec runs every 32 and goes round via Těšnov – Vltavská – Náměstí Republiky from Bílá labuť (4 cars; the round is in the timetable from 19 Dec and on the holiday timetable, after New Year not known); 13 still on the Zvonařka works route; 15 has one Barrandov departure a minute late (16:27), which would flip its fit to every 40. To follow any of these, drop the line from `keep_lines.lines` and rerun.
+- **Not modelled:** 35 Vozovna Žižkov – Bílá labuť (Mon 21 and Tue 22 Dec only).
+- **NAD:** X9 is gone; the `nad` block keeps X25 only (its card is unchanged; In the game column "no change" via `nad.lines[].todo`).
+- **Trolleybuses (not this pipeline):** on 22 Dec 51, 52, 58 and 59 run the 15 Dec trips; 53 runs every 10 on Mon 21 and Tue 22 Dec (services valid those two days only, then the holiday timetable, also every 10; bus 143 to Strahov drops too). Fri 18 Dec is the same as 15 Dec. The trolleybus cards stay.
+- **Card ids:** 9, 10 and 16 get `l9`, `l10`, `l16` again (as on the 27 Sep sheet); 30 and 37 become `x30`, `x37`. The register marks on `l9-10`, `l10-9`, `x16`, `l30`, `l37` and `nX9` lose their cards. Cards 3, 17, 20, 22, 23 and 26 change text only (their closure note is gone): nothing to type.
+- `05_render.py`: the "Schedule before" line of a line that was a circle shows the circle's legs; "back from the depot" rows; `changes.to_check` and `changes.not_modelled` lists; a line label per change (`lines.<n>.label`, "Line back").
+- `python scripts/run.py --state 2026-10-12` still writes the 12 Oct sheet byte-identical (checked 18 Dec 2026 after every edit above); rerun 2026-12-22 afterwards, as both write the same file.
+- The per-kraj page "Praha: trams, trolleybuses, metro, ferries" draws the tram cards from this sheet and lists the change against the 12 Oct cards (`../kraj/README.md`).
 
 ## Method check 25 Oct 2026 (state 2026-10-12)
 

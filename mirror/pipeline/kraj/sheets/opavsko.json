@@ -1,0 +1,267 @@
+{
+ "page_title": "Opavsko · Hlučínsko",
+ "output": "Opavsko - Hlucinsko.html",
+ "title": "Opavsko · Hlučínsko",
+ "eyebrow": "Moravskoslezský kraj · okres Opava · buses: timetable of Tuesday 15 Dec 2026, vehicles of Tuesday 20 Oct 2026 · trains: 11–15 Jan 2027",
+ "lede": "The regional buses of Opavsko, Vítkovsko and Hlučínsko (ODIS) and the trains of okres Opava. Buses as seen on Tuesday 20 Oct 2026. Each card lists its stops in the order to build them.",
+ "stats": [
+  [
+   "96",
+   "buses needed"
+  ],
+  [
+   "59",
+   "bus lines in Simutrans"
+  ]
+ ],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Stops:</b> each Simutrans line lists its stops in the order to type them, for the road its own typed departures run; trips of the line on another road are named under the list.",
+  "<b>Buses:</b> as seen on the ODIS live map on Tuesday 20 Oct 2026 (green frame), or chosen from the operator's free buses that day (dashed).",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Lines that switch:</b> 252 + 255 and 236 + 237 are one Simutrans line each, as the real buses run them; the stop list says where the number changes."
+ ],
+ "groups": [
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "%opavsko",
+     "l-244"
+    ],
+    [
+     "%opavsko",
+     "l-245"
+    ],
+    [
+     "%opavsko",
+     "l-246"
+    ],
+    [
+     "%opavsko",
+     "l-247"
+    ],
+    [
+     "%opavsko",
+     "l-248"
+    ],
+    [
+     "%opavsko",
+     "l-249"
+    ],
+    [
+     "%opavsko",
+     "l-250"
+    ],
+    [
+     "%opavsko",
+     "l-251"
+    ],
+    [
+     "%opavsko",
+     "l-252"
+    ],
+    [
+     "%opavsko",
+     "l-253"
+    ],
+    [
+     "%opavsko",
+     "l-254"
+    ],
+    [
+     "%opavsko",
+     "l-257"
+    ],
+    [
+     "%opavsko",
+     "l-259"
+    ],
+    [
+     "%opavsko",
+     "l-260"
+    ],
+    [
+     "%opavsko",
+     "l-261"
+    ],
+    [
+     "%opavsko",
+     "l-262"
+    ],
+    [
+     "%opavsko",
+     "l-263"
+    ],
+    [
+     "%opavsko",
+     "l-264"
+    ],
+    [
+     "%opavsko",
+     "l-267"
+    ],
+    [
+     "%opavsko",
+     "l-270"
+    ],
+    [
+     "%opavsko",
+     "l-920"
+    ],
+    [
+     "%opavsko",
+     "l-923"
+    ],
+    [
+     "%opavsko",
+     "l-232"
+    ],
+    [
+     "%opavsko",
+     "l-233"
+    ],
+    [
+     "%opavsko",
+     "l-234"
+    ],
+    [
+     "%opavsko",
+     "l-235"
+    ],
+    [
+     "%opavsko",
+     "l-236"
+    ],
+    [
+     "%opavsko",
+     "l-238"
+    ],
+    [
+     "%opavsko",
+     "l-240"
+    ],
+    [
+     "%opavsko",
+     "l-241"
+    ],
+    [
+     "%opavsko",
+     "l-242"
+    ],
+    [
+     "%opavsko",
+     "l-243"
+    ],
+    [
+     "%opavsko",
+     "l-678"
+    ],
+    [
+     "%opavsko",
+     "l-075"
+    ],
+    [
+     "%opavsko",
+     "l-281"
+    ],
+    [
+     "%opavsko",
+     "l-282"
+    ],
+    [
+     "%opavsko",
+     "l-284"
+    ],
+    [
+     "%opavsko",
+     "l-285"
+    ],
+    [
+     "%opavsko",
+     "l-290"
+    ],
+    [
+     "%opavsko",
+     "l-292"
+    ],
+    [
+     "%opavsko",
+     "l-293"
+    ],
+    [
+     "%opavsko",
+     "l-555"
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-long-distance",
+     "rj-opava"
+    ],
+    [
+     "trains-odis",
+     "o-r61"
+    ],
+    [
+     "trains-odis",
+     "o-s11"
+    ],
+    [
+     "trains-odis",
+     "o-s12"
+    ],
+    [
+     "trains-odis",
+     "o-s11n"
+    ],
+    [
+     "trains-odis",
+     "o-s12n"
+    ],
+    [
+     "trains-odis",
+     "o-s13"
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\"><b>920:</b> three Simutrans lines: Svinov – Šumperk and Svinov – Rýmařov every 120 each (together hourly at :17 from Svinov) and Opava – Rýmařov every 480 (13:24 / 15:02); the Bruntál short trips (11:17, 12:17; back 13:03, 14:43) are off the pattern. The other way: one Svinov – Bruntál trunk every 60 with the Rýmařov and Šumperk ends as variants.</p><p class=\"sub\"><b>241 262:</b> every 120 with two exact slots each way: 241 Opava 14:14 / 15:04, Vítkov 14:51 / 15:15 (4 buses); 262 Opava 14:15 / 14:43, Bílovec 14:45 / 15:45 (3). Every real departure of the model window is on the minute; the real buses come from the Opava pool, so each line alone needs more of them. The other way: one slot each way, 3 buses fewer: 241 every 90 with Opava 15:04 / Vítkov 15:15 (2 buses) and 262 every 80 with Opava 14:43 / Bílovec 14:45 (2), both passing the slot test with one slot for two departures.</p><p class=\"sub\"><b>215 233 264:</b> exact window departures that one bus cannot run: 215 every 80 (Liliová 15:57 / 16:45, Globus 16:14 / 16:46; two buses ran it on 20 Oct, 405 and 403), 233 every 120 (Vítkov 16:15, Melč 15:45), 264 every 120 (Opava 16:44, Těškovice 16:03): 2 buses each. The other way: the earlier 1-bus rows, 3 buses fewer, approximate (their window slots are 7 min to over an hour from the real departures): 215 hourly Liliová :09 / Globus :39; 233 every 90 Vítkov 16:15 / Melč 17:00; 264 every 120 Opava 16:21 / Těškovice 17:29.</p><p class=\"sub\"><b>248:</b> hourly as hand-set (Opava :53, Heřmanice :45), approximate: the line runs hourly with gaps, and Heřmanice 13:45 / 16:45 and Opava 15:53 have no trip. The other way: every 120 with Opava 13:53 / 15:53 and Heřmanice 14:45 / 16:45: passes the slot test and needs 1 bus instead of 2, but runs every second hour (14:53, 16:53 and 15:45 off the pattern).</p><p class=\"sub\"><b>roadside:</b> eight roadside stops are left without a Simutrans line: each is served by one or two afternoon trips that run another road than the line's slots, and the place has other stops on modelled lines (Otice, statek and Slavkovská; Jezdkovice, rozcestí; Březová, Gručovice, střed; Otice, Rybníčky; Pustá Polom, Podvihovský mlýnek; Odry, Loučky, škola and u mostu; Bravantice, Lidl). The other way: give each its own Simutrans line every 480 on its real trips (217 Otice: Koupaliště 13:48 / Slavkov 14:12; 247 Jezdkovice: Opava 15:39, back as 267 16:15; 261 Gručovice; 262 Rybníčky; 264 Podvihovský mlýnek; 238 Loučky; 678 Lidl), about one more bus each.</p><p class=\"sub\">Approximate rows: these typed departures have no real bus within 3 minutes (the real buses have no regular pattern there):</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>248</b> from Svobodné Heřmanice, rozcestí: no real bus within 3 minutes of 13:45.</li><li><b>251</b> from Opava, Bílovecká TQM: no real bus within 3 minutes of 15:35.</li><li><b>254</b> from Opava, Bílovecká TQM: no real bus within 3 minutes of 14:58.</li><li><b>254</b> from Chuchelná, rehabilitační ústav: no real bus within 3 minutes of 16:00.</li><li><b>920</b> from Ostrava, Svinov, nádraží: no real bus within 3 minutes of 16:17.</li><li><b>920</b> from Šumperk, autobusová stanice: no real bus within 3 minutes of 16:35.</li><li><b>920 Rýmařov</b> from Ostrava, Svinov, nádraží: no real bus within 3 minutes of 17:17.</li><li><b>920 Rýmařov</b> from Rýmařov, autobusová stanice: no real bus within 3 minutes of 15:32.</li></ul>"
+  },
+  {
+   "id": "game",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"game\">In the game: changes for 15 Dec 2026</h2><p class=\"sub\">The lines of the ODIS Opavsko · Vítkovsko · Hlučínsko sheet (v11, timetable of 20 Oct 2026) that the timetable of 15 Dec changes. The other cards have nothing to type: same values, stops and buses.</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l-247\"><a href=\"#l-247\">247</a><ul><li><b>247</b>: stops Opava, Bílovecká TQM → Moravice, střed: add Opava, Jaktař, škola</li></ul></li><li id=\"chg-l-248\"><a href=\"#l-248\">248</a><ul><li><b>248</b>: stops Svobodné Heřmanice, rozcestí → Opava, Bílovecká TQM: add Opava, Milostovice</li></ul></li><li id=\"chg-l-250\"><a href=\"#l-250\">250</a><ul><li><b>250 Krnov</b>: stops Opava, Bílovecká TQM → Krnov, autobusová stanice: remove Krnov, Opavská; add Krnov, Opavská sídliště; stops Krnov, autobusová stanice → Opava, Bílovecká TQM: remove Krnov, Opavská; add Krnov, Opavská sídliště</li></ul></li><li id=\"chg-l-252\"><a href=\"#l-252\">252</a><ul><li><b>Build 252 + 255</b> (every 120, 2 buses): a new Simutrans line, entries and stops as on the card.</li><li><b>252</b>: Opava, Bílovecká TQM → Kobeřice, autobusová stanice: every 120, offset 79, also at 109 → <b>every 120, offset 109</b>; Kobeřice, autobusová stanice → Opava, Bílovecká TQM: every 60, offset 44 → <b>every 120, offset 44</b>; stops Opava, Bílovecká TQM → Kobeřice, autobusová stanice: remove Štěpánkovice, Albertovec; buses 3 → <b>1</b>; bus out: 22-0003 (to 252 + 255), 22-1046 (park it)</li><li><b>Delete 255</b> (its trips are on 252 + 255 now); its bus 22-1050 to 252 + 255.</li></ul></li><li id=\"chg-l-260\"><a href=\"#l-260\">260</a><ul><li><b>260</b>: Bruntál, autobusová stanice → Opava, Bílovecká TQM: every 240, offset 196 → <b>every 240, offset 195</b></li></ul></li><li id=\"chg-l-261\"><a href=\"#l-261\">261</a><ul><li><b>261</b>: stops Opava, Bílovecká TQM → Nový Jičín, autobusové nádraží: add Šenov u N.Jičína, Jeremenkova; stops Nový Jičín, autobusové nádraží → Opava, Bílovecká TQM: remove Březová, Gručovice, střed; add Šenov u N.Jičína, Jeremenkova</li></ul></li><li id=\"chg-l-262\"><a href=\"#l-262\">262</a><ul><li><b>262 Skřipov</b>: stops Opava, Bílovecká TQM → Skřipov, Hrabství, točna: remove Opava, Olbrichova · Opava, Nemocnice · Opava, Psychiatrická léčebna · Otice, střed · Otice, Rybníčky; add Opava, Hradecká</li></ul></li><li id=\"chg-l-264\"><a href=\"#l-264\">264</a><ul><li><b>264</b>: stops Těškovice, střed → Opava, Bílovecká TQM: remove Pustá Polom, Podvihovský mlýnek · Opava, Suché Lazce, Přerovec · Opava, Suché Lazce, horní · Opava, Suché Lazce, střed · Opava, Komárov, Kravařov · Opava, Komárov, Komas; add Pustá Polom, škola · Hlubočec, střed · Hlubočec, točna · Hlubočec, střed · Opava, Podvihov, Na Nové · Opava, Podvihov, hostinec · Opava, Podvihov, Kom.Chaloupky · Opava, Komárov, Balakom</li></ul></li><li id=\"chg-l-267\"><a href=\"#l-267\">267</a><ul><li><b>267</b>: stops Nové Lublice, střed → Opava, Bílovecká TQM: remove Lhotka u Litultovic, Hory, střed · Litultovice, Choltice, rozcestí · Jezdkovice, rozcestí · Dolní Životice, hor.konec · Dolní Životice, střed; add Dolní Životice, U Sušárny</li></ul></li><li id=\"chg-l-920\"><a href=\"#l-920\">920</a><ul><li><b>920</b>: stops Ostrava, Svinov, nádraží → Šumperk, autobusová stanice: add Šumperk, Jesenická; stops Šumperk, autobusová stanice → Ostrava, Svinov, nádraží: add Šumperk, Jesenická · Velké Heraltice, U Zámku</li><li><b>920 Rýmařov</b>: stops Rýmařov, autobusová stanice → Ostrava, Svinov, nádraží: add Velké Heraltice, U Zámku</li></ul></li><li id=\"chg-l-923\"><a href=\"#l-923\">923</a><ul><li><b>923</b>: Opava, Bílovecká TQM → Olomouc, autobusové nádraží: every 480, offset 322 → <b>every 480, offset 319</b>; stops Opava, Bílovecká TQM → Olomouc, autobusové nádraží: add Olomouc, Týneček · Olomouc, Chválkovická-Epava · Olomouc, Na Pile · Olomouc, Na Špici · Olomouc, Fibichova; stops Olomouc, autobusové nádraží → Opava, Bílovecká TQM: add Olomouc, Fibichova · Olomouc, Na Špici · Olomouc, Na Pile · Olomouc, Chválkovická-Epava · Olomouc, Týneček</li></ul></li><li id=\"chg-l-232\"><a href=\"#l-232\">232</a><ul><li><b>232</b>: stops Vítkov, autobusová stanice → Odry, autobusová stanice: Fulnek, Vlkovice, restaurace once (it was in the list twice)</li></ul></li><li id=\"chg-l-236\"><a href=\"#l-236\">236</a><ul><li><b>Build 236 + 237 Staré Oldřůvky</b> (every 120, 1 bus): a new Simutrans line, entries and stops as on the card.</li><li><b>Build 236 + 237 Dvorce</b> (every 120, 1 bus): a new Simutrans line, entries and stops as on the card.</li><li><b>Delete 236</b> (its trips are on 236 + 237 Staré Oldřůvky, 236 + 237 Dvorce now); its buses 23-1008 to 236 + 237 Dvorce, 23-1005 parked.</li><li><b>Delete 237</b> (its trips are on 236 + 237 Staré Oldřůvky, 236 + 237 Dvorce now); its bus 23-1007 to 236 + 237 Staré Oldřůvky.</li><li><b>Delete 237 Dvorce</b> (its trips are on 236 + 237 Staré Oldřůvky, 236 + 237 Dvorce now); its bus 4K58358 parked.</li></ul></li><li id=\"chg-l-238\"><a href=\"#l-238\">238</a><ul><li><b>238</b>: Vítkov, autobusová stanice → Odry, autobusová stanice: every 90, offset 31 → <b>every 90, offset 49</b>; stops Vítkov, autobusová stanice → Odry, autobusová stanice: remove Odry, Klokočůvek, restaurace · Odry, Loučky, škola · Odry, Loučky, u mostu; add Odry, Loučky, osada; buses 2 → <b>1</b>; bus out: 23-1009 (to 238 Klokočůvek)</li><li><b>Build 238 Klokočůvek</b> (every 240, 1 bus): a new Simutrans line, entries and stops as on the card.</li></ul></li><li id=\"chg-l-241\"><a href=\"#l-241\">241</a><ul><li><b>241</b>: stops Opava, Bílovecká TQM → Vítkov, autobusová stanice: remove Opava, Psychiatrická léčebna; stops Vítkov, autobusová stanice → Opava, Bílovecká TQM: remove Opava, Psychiatrická léčebna</li><li><b>241 Lipina</b>: stops Opava, Bílovecká TQM → Štáblovice, Lipina, střed: remove Opava, Psychiatrická léčebna; stops Štáblovice, Lipina, střed → Opava, Bílovecká TQM: remove Opava, Psychiatrická léčebna</li></ul></li><li id=\"chg-l-243\"><a href=\"#l-243\">243</a><ul><li><b>243</b>: stops Opava, Bílovecká TQM → Budišov n.Bud., autobusová stanice: remove Opava, Psychiatrická léčebna; stops Budišov n.Bud., autobusová stanice → Opava, Bílovecká TQM: remove Opava, Psychiatrická léčebna</li></ul></li><li id=\"chg-l-678\"><a href=\"#l-678\">678</a><ul><li><b>678</b>: stops Vítkov, autobusová stanice → Ostrava, Svinov, nádraží: remove Bravantice, Lidl</li></ul></li><li id=\"chg-l-285\"><a href=\"#l-285\">285</a><ul><li><b>285</b>: stops Štítina, škola → Ostrava, Poruba, Dílny DP Ostrava: add Nové Sedlice, střed</li></ul></li><li id=\"chg-l-290\"><a href=\"#l-290\">290</a><ul><li><b>290</b>: Ostrava, Přívoz, sad B.Němcové → Hať, točna: every 120, offset 23, also at 48 103 118 → <b>every 120, offset 23, also at 53 103 118</b></li></ul></li><li id=\"chg-l-555\"><a href=\"#l-555\">555</a><ul><li><b>555</b>: Bohumín, Starý Bohumín, náměstíSvobody → Ostrava, Mor.Ostrava, Náměstí Republiky: every 60, offset 0, also at 27 → <b>every 60, offset 27</b>; Ostrava, Mor.Ostrava, Náměstí Republiky → Bohumín, Starý Bohumín, náměstíSvobody: every 30, offset 19 → <b>every 60, offset 19</b>; buses 4 → <b>2</b>; bus out: 24-0006 (to 555 Mírová), 24-1002 (to 555 Mírová)</li><li><b>Build 555 Mírová</b> (every 60, 2 buses): a new Simutrans line, entries and stops as on the card.</li></ul></li></ul>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>256:</b> Opava – Dolní Benešov – Píšť / Kravaře, Kouty: 10 trips a day, in the afternoon 14:02 and 14:11 out, 14:30 and 15:10 back. Its stops are on 282, 254, 252, 253 and 257.</li><li><b>275:</b> Opava – Dolní Benešov – Hlučín: 13 trips, mostly before 8:00; in the afternoon 14:33 and 15:21 out, 14:47 back. Its stops are on 254, 252, 253, 284 and 281.</li><li><b>283:</b> Two trips a day (Kobeřice 18:48 → Ostrava, Ostrava 21:05 → Kobeřice). Its stops are on 252, 284 and 281.</li><li><b>Jezdkovice, rozcestí</b> (247, 267): one bus a day: 247 Opava 15:39 to Jezdkovice, rozcestí and back as 267 at 16:15 (and 267 in the early morning); Jezdkovice, restaurace is on 247.</li><li><b>Březová, Gručovice, střed</b> (261): one afternoon trip, 261 Březová, škola 13:14 → Fulnek (the 234 bus going on); Březová, Gručovice, rozcestí is on 242 and 261.</li><li><b>Otice, Rybníčky</b> (262): one afternoon trip, 262 Branka u Opavy, továrna 14:20 → Opava (the 245 bus going on); Otice, Rybníčky rozcestí is on 240, 242, 245, 261, 262.</li><li><b>Pustá Polom, Podvihovský mlýnek</b> (264): 264 Těškovice 12:40 and 13:30 and Opava 14:11 run this road; the 264 slots (Opava 16:44, Těškovice 16:03) run via Hlubočec. Pustá Polom has 263 and 264.</li><li><b>Odry, Loučky, škola</b> (238): 238 Vítkov 12:57 and Odry 13:40 run via Loučky, škola; the slot trips run via Loučky, osada (on 238).</li><li><b>Odry, Loučky, u mostu</b> (238): 238 Vítkov 12:57 and Odry 13:40 run via Loučky, škola; the slot trips run via Loučky, osada (on 238).</li><li><b>Bravantice, Lidl</b> (678): one afternoon trip, 678 Fulnek 14:20 → Svinov; Bravantice, rozcestí Bílovec is on 678.</li><li><b>237</b> (903237): on the card of 236. Its afternoon trips are 236 buses going round from Budišov (236 + 237 Staré Oldřůvky, 236 + 237 Dvorce); the morning school trips are off the pattern.</li><li><b>255</b> (902255): on the card of 252. Its trips are the 252 buses going on from Kobeřice (252 + 255); the Třebom trips are off the pattern (Třebom is on 281).</li><li><b>140</b> (900140, Opava – Kravaře – Chuchelná / Hlučín, 100 trips): the replacement buses for the S11 and S12 trains all through 2027, on the cards S11 NAD and S12 NAD (Opava východ :42, Hlučín :22, Chuchelná :29, as the cards say). Its Kravaře, Nádražní – Kravaře, Kouty shuttle is not on those cards.</li><li><b>615, 620, 691, 692, 693</b>: lines with a licence here and most of their trips in Novojičínsko; they are on the Novojičínsko sheet.</li><li><b>Buses going home</b>: on 20 Oct three 290 buses went out again from Ostrava as 292 to Chuchelná or Strahovice (13:26, 14:55, 15:50 from Muglinovská), and two 075 buses went on at Hlučín as 281 to Bolatice (14:40, 15:10): one-way, once a bus a day; off the pattern (no empty returns).</li></ul><p class=\"sub\">Březová, střed has no bus until 28 Feb 2027 (works: 234, 242 and 261 run their diversions, which are modelled). 241, 243 and 262 no longer stop at Opava, Psychiatrická léčebna from 13 Dec; 202, 204, 217, 246 and 267 still do.</p>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "html": "<h2 id=\"depots\">Operators</h2><p class=\"sub\">Buses as seen on the ODIS live map on Tuesday 20 Oct 2026 (registers of 22 Oct); no newer record. A green frame is a bus seen on the line, a dashed one is chosen.</p><div class=\"depots\"><div class=\"depot\"><header><h3>Z-Group, pr. Opava</h3><b class=\"core\">70</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-0001\"><b>22-0001</b> · line 254</span><span class=\"vt\">Scania Citywide Suburban LE 12,6M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-0003\"><b>22-0003</b> · line 252 + 255</span><span class=\"vt\">Scania Citywide Suburban LE 12,6M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-0004\"><b>22-0004</b> · line 252</span><span class=\"vt\">Scania Citywide Suburban LE 12,6M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-0005\"><b>22-0005</b> · line 285</span><span class=\"vt\">Scania Citywide Suburban LE 12,6M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-0006\"><b>22-0006</b> · line 246</span><span class=\"vt\">Scania Citywide Suburban LE 12,6M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-0101\"><b>22-0101</b> · line 263</span><span class=\"vt\">MAN NÜ 313 Lion’s City Ü CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-0102\"><b>22-0102</b> · line 270</span><span class=\"vt\">MAN NÜ 313 Lion’s City Ü CNG</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"22-0103\"><b>22-0103</b> · line 264</span><span class=\"vt\">MAN NÜ 313 Lion’s City Ü CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-0105\"><b>22-0105</b> · line 270</span><span class=\"vt\">MAN NÜ 313 Lion’s City Ü CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-0106\"><b>22-0106</b> · line 262</span><span class=\"vt\">MAN NÜ 313 Lion’s City Ü CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1001\"><b>22-1001</b> · line 920</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1002\"><b>22-1002</b> · line 249</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1004\"><b>22-1004</b> · line 241 Lipina</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1005\"><b>22-1005</b> · line 920</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1006\"><b>22-1006</b> · line 253</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1007\"><b>22-1007</b> · line 920 Opava</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1009\"><b>22-1009</b> · line 253 Vrbka</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1010\"><b>22-1010</b> · line 248</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1011\"><b>22-1011</b> · line 264</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1012\"><b>22-1012</b> · line 920 Rýmařov</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1014\"><b>22-1014</b> · line 247</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"22-1016\"><b>22-1016</b> · line 233</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1017\"><b>22-1017</b> · line 262 Skřipov</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1018\"><b>22-1018</b> · line 257</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1019\"><b>22-1019</b> · line 242</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1021\"><b>22-1021</b> · line 246</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1022\"><b>22-1022</b> · line 920</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1023\"><b>22-1023</b> · line 261</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1026\"><b>22-1026</b> · line 249 Tábor</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1028\"><b>22-1028</b> · line 923</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1030\"><b>22-1030</b> · line 250 Holasovice</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1031\"><b>22-1031</b> · line 251</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1032\"><b>22-1032</b> · line 253</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1035\"><b>22-1035</b> · line 920</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1036\"><b>22-1036</b> · line 920 Rýmařov</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"22-1037\"><b>22-1037</b> · line 245 zámek</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1038\"><b>22-1038</b> · line 263</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1040\"><b>22-1040</b> · line 254</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1041\"><b>22-1041</b> · line 261</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1043\"><b>22-1043</b> · line 246</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1045\"><b>22-1045</b> · line 920 Rýmařov</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"22-1048\"><b>22-1048</b> · line 260 Heřmanice</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1049\"><b>22-1049</b> · line 267</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1050\"><b>22-1050</b> · line 252 + 255</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1051\"><b>22-1051</b> · line 248</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1052\"><b>22-1052</b> · line 240</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1053\"><b>22-1053</b> · line 241</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1054\"><b>22-1054</b> · line 260</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1055\"><b>22-1055</b> · line 241</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-1201\"><b>22-1201</b> · line 259</span><span class=\"vt\">Scania Citywide LE 12M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-2002\"><b>22-2002</b> · line 240</span><span class=\"vt\">SOR CNG 10,5</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-2003\"><b>22-2003</b> · line 262</span><span class=\"vt\">SOR CNG 10,5</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"22-2004\"><b>22-2004</b> · line 250 Krnov</span><span class=\"vt\">SOR CNG 10,5</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-1002\"><b>23-1002</b> · line 242</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-1004\"><b>23-1004</b> · line 240</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-1007\"><b>23-1007</b> · line 236 + 237 Staré Oldřůvky</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-1008\"><b>23-1008</b> · line 236 + 237 Dvorce</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-1009\"><b>23-1009</b> · line 238 Klokočůvek</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-1010\"><b>23-1010</b> · line 262</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-1011\"><b>23-1011</b> · line 678</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"23-1012\"><b>23-1012</b> · line 235</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-1013\"><b>23-1013</b> · line 678</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-1020\"><b>23-1020</b> · line 232</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-2001\"><b>23-2001</b> · line 233</span><span class=\"vt\">SOR CNG 10,5</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-2002\"><b>23-2002</b> · line 241</span><span class=\"vt\">SOR CNG 10,5</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"23-2003\"><b>23-2003</b> · line 238</span><span class=\"vt\">SOR CNG 10,5</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-2005\"><b>23-2005</b> · line 243</span><span class=\"vt\">SOR CNG 10,5</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-2006\"><b>23-2006</b> · line 236 Podlesí</span><span class=\"vt\">SOR CNG 10,5</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-2007\"><b>23-2007</b> · line 234</span><span class=\"vt\">SOR CNG 10,5</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"23-2010\"><b>23-2010</b> · line 241</span><span class=\"vt\">SOR CNG 10,5</span></li></ul></div><div class=\"depot\"><header><h3>Ostrava</h3><b class=\"core\">26</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-0002\"><b>24-0002</b> · line 281</span><span class=\"vt\">Scania Citywide LE 13,7M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-0003\"><b>24-0003</b> · line 075</span><span class=\"vt\">Scania Citywide LE 13,7M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-0004\"><b>24-0004</b> · line 292 Strahovice</span><span class=\"vt\">Scania Citywide LE 13,7M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-0005\"><b>24-0005</b> · line 555</span><span class=\"vt\">Scania Citywide LE 13,7M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-0006\"><b>24-0006</b> · line 555 Mírová</span><span class=\"vt\">Scania Citywide LE 13,7M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1001\"><b>24-1001</b> · line 282</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1002\"><b>24-1002</b> · line 555 Mírová</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"24-1003\"><b>24-1003</b> · line 244</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"24-1004\"><b>24-1004</b> · line 245</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1005\"><b>24-1005</b> · line 293 ŽD</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1007\"><b>24-1007</b> · line 292</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"24-1008\"><b>24-1008</b> · line 250</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1009\"><b>24-1009</b> · line 290</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1010\"><b>24-1010</b> · line 281</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1101\"><b>24-1101</b> · line 555</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1102\"><b>24-1102</b> · line 290</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1103\"><b>24-1103</b> · line 281</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1104\"><b>24-1104</b> · line 290</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1106\"><b>24-1106</b> · line 293</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"24-1107\"><b>24-1107</b> · line 242</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1109\"><b>24-1109</b> · line 075</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1110\"><b>24-1110</b> · line 075</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1111\"><b>24-1111</b> · line 290</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1112\"><b>24-1112</b> · line 285</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1113/II\"><b>24-1113/II</b> · line 075</span><span class=\"vt\">SOR CNG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"24-1114/II\"><b>24-1114/II</b> · line 284</span><span class=\"vt\">SOR CNG 12</span></li></ul></div></div>"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "html": "<h2 id=\"pak\">Pak128 objects</h2><p class=\"sub\">The pak128 object for each bus type and paint, as on the source sheet; length in car units (16 = one tile).</p><div class=\"types\"><table><thead><tr><th>Real type and paint</th><th>Pak128 object</th><th>Livery</th><th class=\"n\">Length</th><th class=\"n\">Buses</th></tr></thead><tbody><tr><td>SOR CNG 12<br><span class=\"pak\">bílá &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-SOR_CNG_12-bila-SOR_CNG_12</td><td>bila</td><td class=\"n\">8</td><td class=\"n\">49</td></tr><tr><td>SOR CNG 12<br><span class=\"pak\">bílá &amp; červené logo Transdev &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-SOR_CNG_12-transdev-SOR_CNG_12</td><td>transdev</td><td class=\"n\">8</td><td class=\"n\">12</td></tr><tr><td>SOR CNG 10,5<br><span class=\"pak\">bílá &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-SOR_CNG_10_5-bila-SOR_CNG_10_5</td><td>bila</td><td class=\"n\">7</td><td class=\"n\">10</td></tr><tr><td>Iveco Crossway LE LINE 12M NP<br><span class=\"pak\">bílá &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-Crossway_LE_Line_12M_NP-bilacervenykruh-Crossway_LE_Line_12M_NP</td><td>bilacervenykruh</td><td class=\"n\">8</td><td class=\"n\">9</td></tr><tr><td>Scania Citywide Suburban LE 12,6M CNG<br><span class=\"pak\">bílá &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-Citywide_Suburban_LE_12_6M_CNG-bila-Citywide_Suburban_LE_12_6M_CNG</td><td>bila</td><td class=\"n\">8</td><td class=\"n\">5</td></tr><tr><td>MAN NÜ 313 Lion’s City Ü CNG<br><span class=\"pak\">bílá &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-Lions_City_U_CNG-bila-Lions_City_U_CNG</td><td>bila</td><td class=\"n\">8</td><td class=\"n\">5</td></tr><tr><td>Scania Citywide LE 13,7M CNG<br><span class=\"pak\">bílá &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-Citywide_LE_13_7M_CNG-bilacervenykruh-Citywide_LE_13_7M_CNG</td><td>bilacervenykruh</td><td class=\"n\">8</td><td class=\"n\">5</td></tr><tr><td>Scania Citywide LE 12M CNG<br><span class=\"pak\">bílá &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-Citywide_LE_12M_CNG-bila-Citywide_LE_12M_CNG</td><td>bila</td><td class=\"n\">8</td><td class=\"n\">1</td></tr></tbody></table></div>"
+  }
+ ]
+}

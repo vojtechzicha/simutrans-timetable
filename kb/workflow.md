@@ -49,9 +49,8 @@ Known refresh triggers:
 - **About 21–23 Dec 2026** PID's export reaches Mon 4 Jan 2027 (Brandýs changes): the Praha-východ lines, 377 and 378 run on PID's
   draft PDFs until then. Drop `pid-regional` `config.drafts` and the Prague bus state's `2027-01-04-drafts`, compare exact hits,
   give 669 its articulated bus; PID promised details in the week of 14 Dec, read them first. 667's trial ends 30 Jun 2027.
-- **18 Dec 2026** end of the Prague Nákladové nádraží Žižkov – Ohrada closure: reverse change sheet against state `2026-10-12`,
-  and on the bus sheet 133 back, X9 / X25 / X95 / X98 gone (PID export covering Mon 21 Dec, about 8 Dec). The Prague bus and
-  trolleybus sheets are on the 13 Dec timetable since 2 Dec (bus v39, trolleybus v10).
+- **18 Dec 2026** end of the Prague Nákladové nádraží Žižkov – Ohrada closure: done on 18 Dec (tram state `2026-12-22`, the moves of
+  13 Oct undone; X9 gone, X25 still runs; 133 unchanged). The Prague bus and trolleybus sheets are on the 13 Dec timetable since 2 Dec.
 - **14–17 Dec 2026** PID live map poll with bus types (`pid-regional` `01_live_poll.py --city`, launchd on the Mac): then the
   Prague bus sheet's vehicles state, and the PID regional sheets' buses (undo `live.trips_frozen` and `keep_published` first).
   The Mac must be on power with the lid open; launchd starts it at 04:55 or on the next wake.
@@ -87,6 +86,9 @@ Known refresh triggers:
   CRLF-only and mode-only changes (files written on the old Windows PC): `git add mirror` normalises them away. Never `git checkout -- mirror`, which also drops real changes.
 - `pnpm sync` — copy sheets + pipeline code from the working folder, rebuild `data/sheets.json`; prints new/changed/removed sheets and
   sheets missing a catalogue entry. `SIMUTRANS_SOURCE=<path>` overrides the folder; `pnpm sync -- --dry` reports only.
+  `pnpm sync -- --only "A.html,B.html" --drop "C.html"` publishes only the named sheets and keeps every other one as published (the
+  working folder holds unfinished work on other sheets); `--drop` takes sheets off the site. A catalogue entry with status `retired`
+  keeps its sheet off the site on every later sync, while its file stays in the working folder as a pipeline input.
 - `pnpm built [sheet] [--changed]` — what the owner has built in the save (`data/built.json`). The owner ticks lines on each
   sheet's page after signing in at `/owner`; each save is a commit on `main`, so `git pull` before reading or committing.
   Vercel needs `OWNER_PASSWORD` and `GITHUB_TOKEN` (fine-grained, this repo, Contents read and write) for that.

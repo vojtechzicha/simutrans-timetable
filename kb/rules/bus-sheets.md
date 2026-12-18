@@ -255,6 +255,11 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   number changes, and the card gives both bus counts. Where only one direction does it, close the round the way the real bus gets
   back, if need be empty (fork-schedule.md, directions need not join up). A pair with no evidence stays apart: never invent one.
   Built lines: the change goes on the change list, never in silence.
+  **Which pairs (owner, 18 Dec 2026):** every run-on in PID's own vehicle blocks (GTFS `block_id`; the second line leaving 12:00–20:00) is
+  one Simutrans line. Turns seen only on the live map, even the same on every poll day, stay apart and are named on the cards (in PID
+  there are about 300 of them, mostly pools at big termini). A planned run-on that cannot leave its line (the receiving line runs every 30,
+  or on one circuit with another line) stays apart with that reason on the card. Count the pairs yourself before asking the owner: on
+  18 Dec the per-area reports said "about 20 left" where the count was 99 planned and 406 in all.
 - **Coaches:** every long-distance or international coach with more than one stop in Czechia is on a sheet; a customs point (CLO)
   is not a stop. A coach with one Czech stop stays out.
 - **One bus, one sheet:** the buses of a kraj are handed out sheet by sheet (`kraj/roster.py <sheet> <register> --after <sheets done>`),

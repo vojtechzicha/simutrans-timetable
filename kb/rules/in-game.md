@@ -57,6 +57,12 @@ session from a save export.
   each mark to the new card: with the new card's hash when nothing is to be typed, with the old hash ("changed since") when the
   card or the save differs. The rail sheets' change lists compare each card with a save export, so they say what to type into
   the game as it really is; the owner presses Entered after typing.
+- **Per-kraj pages that replaced sheets** (18 Dec 2026, Praha and Středočeský): the old sheets left the site (catalog status `retired`), so
+  the 14 pages keep their own marks: `kraj/build.py` OWN_REGISTER gives every moved card data-src="<page>#<card>" and its own hash, with
+  data-from / data-fromhash naming the old card. After `pnpm sync`, `node tools/carry-kraj-marks.mjs` moves each old mark to its card
+  (built when the owner built exactly the card the page shows, else amber with the old hash; `--rebase page:card` for wording-only
+  changes), puts marks whose card was merged away on the page as marks to re-tick, and drops the retired sheets' entries. Train cards
+  that stay on Trains: PID / long distance keep their marks there. Other per-kraj pages still read the old sheets' marks (data-src).
 - Sessions don't edit `data/built.json` by hand except to carry marks across a card rename the owner has confirmed, or to
   re-baseline a change that is wording only, with nothing to enter in the game (Prague bus v37 intro). When you do, say so in the commit.
 

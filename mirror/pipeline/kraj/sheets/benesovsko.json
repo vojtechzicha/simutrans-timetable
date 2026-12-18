@@ -1,16 +1,16 @@
 {
- "page_title": "Pilot: Benešovsko",
- "output": "Pilot Benesovsko.html",
+ "page_title": "Benešovsko",
+ "output": "Benešovsko.html",
  "title": "Benešovsko",
  "eyebrow": "Středočeský kraj · okres Benešov · timetable of Tuesday 15 Dec 2026",
- "lede": "Every bus and train of okres Benešov on one page: the town buses of Benešov, the regional buses and the trains. Buses as seen on Monday 2 Nov 2026, trains of an ordinary workday in January 2027.",
+ "lede": "The town buses of Benešov and the regional buses and trains of okres Benešov; the lines of the okres that are on other pages are listed under Every line. Buses as seen on Monday 2 Nov 2026, trains of an ordinary workday in January 2027.",
  "stats": [
   [
-   "146",
+   "155",
    "buses needed"
   ],
   [
-   "75",
+   "83",
    "bus lines in Simutrans"
   ]
  ],
@@ -288,7 +288,6 @@
    "label": "Trains",
    "title": "Trains",
    "mode": "rail",
-   "sub": "Each train is on the sheet of the region it matters most to. R17 and Ex7 belong to Českobudějovicko; they are here in the pilot only, to show a train whose track is not all built.",
    "cards": [
     [
      "trains-pid",
@@ -319,80 +318,139 @@
      "s220"
     ],
     [
-     "trains-pid",
-     "l210c"
+     "%benesovsko",
+     "l210c",
+     {
+      "lead": "Two Simutrans lines share these trains: together they leave Praha hl. n. every hour, at :25 to Čisovice or Dobříš and at :55 to Čerčany. This line runs three hours in four; <b>210 Čerčany + Dobříš</b>, on the Příbramsko page, runs the fourth (Praha hl. n. 14:25 to Dobříš, 13:55 to Čerčany)."
+     }
     ],
     [
-     "trains-pid",
-     "l212"
+     "%benesovsko",
+     "l212",
+     {
+      "lead": "The rest of 212, <b>212 Havlíčkův Brod</b> (Zruč nad Sázavou – Havlíčkův Brod), is on the sheet Trains: PID until the Havlíčkobrodsko page takes it."
+     }
     ],
     [
      "trains-pid",
      "l212s"
-    ],
-    [
-     "trains-long-distance",
-     "r17",
-     {
-      "full": {
-       "json": "full_south.json",
-       "id": "r17"
-      }
-     }
-    ],
-    [
-     "trains-long-distance",
-     "ex7",
-     {
-      "full": {
-       "json": "full_south.json",
-       "id": "ex7"
-      }
-     }
     ]
    ]
   }
  ],
  "sections": [
   {
-   "from": "pid-benesovsko",
+   "id": "changes",
+   "new_id": "chg-buses",
+   "nav": "Changes: buses",
+   "place": "top",
+   "only_cards": [
+    "l-205002",
+    "l-205004",
+    "l-332",
+    "l-337",
+    "l-339",
+    "l-408",
+    "l-452",
+    "l-453",
+    "l-455",
+    "l-459",
+    "l-485",
+    "l-488",
+    "l-553",
+    "l-568",
+    "l-651",
+    "l-750",
+    "l-752",
+    "l-753",
+    "l-755",
+    "l-756",
+    "l-757",
+    "l-759",
+    "l-791",
+    "l-795",
+    "l-842",
+    "l-843",
+    "l-844",
+    "l-846",
+    "l-847",
+    "l-849",
+    "l-866"
+   ],
+   "title": "In the game: buses to change",
+   "from": "pid-benesovsko"
+  },
+  {
+   "id": "changes",
+   "new_id": "chg-trains",
+   "nav": "Changes: trains",
+   "place": "top",
+   "only_cards": [
+    "l210c",
+    "l212",
+    "l212s"
+   ],
+   "rename": "t-",
+   "title": "In the game: trains to change, against the save of 2 Dec 2026",
+   "from": "trains-pid"
+  },
+  {
    "id": "stations",
-   "nav": "Transfer stops"
+   "nav": "Transfer stops",
+   "from": "pid-benesovsko"
   },
   {
-   "from": "pid-benesovsko",
    "id": "checks",
-   "nav": "To check"
+   "nav": "To check",
+   "html": "<h2 id=\"checks\">To check</h2>\n<p class=\"sub\">Choices you may want to flip, with the alternative; then rows whose pattern misses a real departure by more than 3 min.</p>\n<p class=\"sub\">Pooling you could choose (not applied):</p><ul class=\"sub\" style=\"margin:0 0 10px;padding-left:20px\"><li>426&#x27;s Prague trips with its Benešov short trips (they turn into each other at Vlašim)</li><li>791&#x27;s two ends at Benešov: 3 buses instead of 4</li><li>752 with 752 Týnec: about 3 buses instead of 5</li><li>453 Vlašim with 453: 3 buses instead of 4</li></ul>\n<div class=\"types\"><table class=\"tlist\"><thead><tr><th>Line</th><th>Simutrans line</th><th>Entry</th><th>Pattern</th><th>In the window</th></tr></thead><tbody><tr class=\"chk\"><td><a class=\"badge sm\" href=\"#l-332\">332</a></td><td colspan=\"2\"><b>Chosen here, to confirm:</b> 332 Neveklov&#x27;s way back (Neveklov 15:51, 16:46) ends at Jílové u Prahy, náměstí (All off) and runs empty to Budějovická: the real buses go on to Prague in service as the 16:47 and 17:47 departures, which the trunk&#x27;s every-15 slot carries in the game.</td><td colspan=\"2\"><b>Alternative:</b> Run 332 Neveklov on to Budějovická in service, as the real bus does: the same 4 buses, but at 16:47 and 17:47 two buses then leave Jílové for Prague (the trunk&#x27;s :47 slot and this one), and 18 more entries.</td></tr><tr><td><a class=\"badge sm\" href=\"#l-332\">332</a></td><td>332</td><td>Jílové u Prahy, náměstí → Budějovická</td><td>every 15 at :02</td><td>slot 16:47 has no real departure</td></tr><tr><td><a class=\"badge sm\" href=\"#l-337\">337</a></td><td>337 Nespeky</td><td>Nespeky → náměstí</td><td>every 120 at 13:48 · 15:48 · 17:48 · 19:48 …</td><td>14:44 is 56 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-339\">339</a></td><td>339</td><td>Praha, Budějovická → železniční stanice</td><td>every 60 at :20</td><td>15:50 is 30 min off; 16:50 is 30 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-339\">339</a></td><td>335 + 339</td><td>Kamenice, kulturní dům → Želivec</td><td>every 480 at 0:06 · 8:06 · 16:06, 5:46 · 13:46 · 21:46</td><td>14:28 is 42 min off; 14:57 is 69 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-339\">339</a></td><td>335 + 339</td><td>Sulice, Želivec → Budějovická</td><td>every 480 at 0:16 · 8:16 · 16:16, 5:56 · 13:56 · 21:56</td><td>14:46 is 50 min off; 15:01 is 65 min off; 15:46 is 30 min off; 16:01 is 15 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-382\">382</a></td><td>382</td><td>Praha, Háje → autobusové stanoviště</td><td>every 60 at :20</td><td>15:50 is 30 min off; 16:50 is 30 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-453\">453</a></td><td>453</td><td>Tábor, autobusové nádraží → autobusové stanoviště</td><td>every 120 at 13:15 · 15:15 · 17:15 · 19:15 …, 13:45 · 15:45 · 17:45 · 19:45 …</td><td>16:45 is 30 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-453\">453</a></td><td>453</td><td>Mladá Vožice, autobusové stanoviště → autobusové nádraží</td><td>every 120 at 12:15 · 14:15 · 16:15 · 18:15 …, 13:15 · 15:15 · 17:15 · 19:15 …</td><td>15:45 is 30 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-455\">455</a></td><td>455 + 453</td><td>Mladá Vožice, autobusové stanoviště → autobusové nádraží</td><td>every 120 at 13:45 · 15:45 · 17:45 · 19:45 …</td><td>16:15 is 30 min off; 17:15 is 30 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-455\">455</a></td><td>455 + 453</td><td>Tábor, autobusové nádraží → autobusové stanoviště</td><td>every 120 at 12:45 · 14:45 · 16:45 · 18:45 …</td><td>15:45 is 60 min off; 17:15 is 30 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-483\">483</a></td><td>483</td><td>Ostředek → Vranovská Lhota</td><td>every 120 at 13:01 · 15:01 · 17:01 · 19:01 …</td><td>slot 17:01 has no real departure</td></tr><tr><td><a class=\"badge sm\" href=\"#l-483\">483</a></td><td>483</td><td>Ostředek → Chocerady</td><td>every 120 at 12:01 · 14:01 · 16:01 · 18:01 …</td><td>17:01 is 60 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-532\">532</a></td><td>532</td><td>Jankov, Bedřichovice → autobusové stanoviště</td><td>every 240 at 3:57 · 7:57 · 11:57 · 15:57 · 19:57 · 23:57</td><td>13:47 is 110 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-550\">550</a></td><td>550</td><td>Vlašim, Terminál → Beztahov</td><td>every 60 at :17</td><td>slot 16:17 has no real departure; slot 17:17 has no real departure</td></tr><tr><td><a class=\"badge sm\" href=\"#l-554\">554</a></td><td>554</td><td>Votice, autobusové stanoviště → Kaliště</td><td>every 60 at :00</td><td>slot 16:00 has no real departure; slot 17:00 has no real departure</td></tr><tr><td><a class=\"badge sm\" href=\"#l-554\">554</a></td><td>554</td><td>Votice, Kaliště → autobusové stanoviště</td><td>every 60 at :14</td><td>slot 16:14 has no real departure; slot 17:14 has no real departure</td></tr><tr><td><a class=\"badge sm\" href=\"#l-554\">554</a></td><td>554 Heřmaničky</td><td>Votice, autobusové stanoviště → železniční stanice</td><td>every 60 at :05</td><td>slot 16:05 has no real departure; slot 17:05 has no real departure</td></tr><tr><td><a class=\"badge sm\" href=\"#l-554\">554</a></td><td>554 Heřmaničky</td><td>Heřmaničky, železniční stanice → autobusové stanoviště</td><td>every 60 at :35</td><td>slot 15:35 has no real departure; slot 16:35 has no real departure</td></tr><tr><td><a class=\"badge sm\" href=\"#l-569\">569</a></td><td>569</td><td>Miličín → Miličín</td><td>every 120 at 13:15 · 15:15 · 17:15 · 19:15 …</td><td>slot 17:15 has no real departure</td></tr><tr><td><a class=\"badge sm\" href=\"#l-651\">651</a></td><td>651</td><td>Pyšely, náměstí → železniční stanice</td><td>every 120 at 13:33 · 15:33 · 17:33 · 19:33 …</td><td>16:34 is 59 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-651\">651</a></td><td>651</td><td>Senohraby, železniční stanice → náměstí</td><td>every 120 at 12:07 · 14:07 · 16:07 · 18:07 …</td><td>15:10 is 57 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-750\">750</a></td><td>750</td><td>Benešov, Terminál → Louňovice pod Blaníkem</td><td>every 120 at 12:35 · 14:35 · 16:35 · 18:35 …</td><td>15:35 is 60 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-755\">755</a></td><td>755</td><td>Benešov, Terminál → Neveklov</td><td>every 120 at 12:20 · 14:20 · 16:20 · 18:20 …</td><td>15:20 is 60 min off; 15:50 is 30 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-798\">798</a></td><td>798</td><td>Sázava, autobusové stanoviště → Terminál</td><td>every 120 at 13:31 · 15:31 · 17:31 · 19:31 …</td><td>14:31 is 60 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-842\">842</a></td><td>842 Čechtice</td><td>Vlašim, Terminál → Čechtice</td><td>every 120 at 12:20 · 14:20 · 16:20 · 18:20 …</td><td>15:30 is 50 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-848\">848</a></td><td>848</td><td>Načeradec → Terminál</td><td>every 60 at :38</td><td>14:48 is 10 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-865\">865</a></td><td>865 + 866</td><td>Pacov, železniční stanice → Jetřichovská ul.křižovatka</td><td>every 120 at 13:50 · 15:50 · 17:50 · 19:50 …</td><td>15:05 is 45 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-865\">865</a></td><td>865 + 866</td><td>Pacov, Jetřichovská ul.křižovatka → železniční stanice</td><td>every 120 at 13:58 · 15:58 · 17:58 · 19:58 …</td><td>14:46 is 48 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-205003\">MHD Benešov 3</a></td><td>MHD Benešov 3 + 1 Terminál</td><td>Benešov, Terminál → Albert</td><td>every 60 at :20</td><td>15:00 is 20 min off; 16:00 is 20 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-205003\">MHD Benešov 3</a></td><td>MHD Benešov 3 + 1 Terminál</td><td>Benešov, Albert → Terminál</td><td>every 60 at :26</td><td>15:46 is 20 min off</td></tr></tbody></table></div>\n\n"
   },
   {
-   "from": "pid-benesovsko",
    "id": "unmodelled",
-   "nav": "Not modelled"
+   "nav": "Not modelled",
+   "html": "<h2 id=\"unmodelled\">Not modelled</h2><p class=\"sub\">Lines with no Simutrans line, and why.</p><div class=\"types\"><table class=\"tlist\"><thead><tr><th>Line</th><th>Route</th><th>On the day</th><th>Why</th></tr></thead><tbody><tr><td><span class=\"badge sm\" style=\"background:var(--muted)\">851</span></td><td>Pravonín - Čechtice - Loket</td><td>9 trips, 4:32–15:28</td><td>School trips only, ending 15:51: Čechtice, škola → Loket, u dálnice 13:28 and 15:28 (its stops are on 401 and 842); its Čechtice → Pravonín → Jeníkov trips 13:35 and 15:25 are run by the 843 bus and typed on card 843 (843 + 851).</td></tr><tr><td><span class=\"badge sm\" style=\"background:var(--muted)\">886</span></td><td>Bystřicko - PID Haló</td><td>4 trips, 6:10–7:50</td><td>PID Haló: an on-demand service with no fixed timetable.</td></tr><tr><td><span class=\"badge sm\" style=\"background:var(--muted)\">887</span></td><td>Načeradecko - PID Haló</td><td>15 trips, 9:20–18:20</td><td>PID Haló: an on-demand service with no fixed timetable.</td></tr><tr><td><span class=\"badge sm\" style=\"background:var(--muted)\">MHD Benešov 5</span></td><td>MHD Benešov ŽLUTÁ Terminál - Křižíkova</td><td>0 trips</td><td>No trips on the service day Tue 15 Dec 2026: its Křižíkova trips run as MHD Benešov 4 (Terminál 13:21, Křižíkova 13:33 and 14:33); their stops are on 408, 553, 564 and 759.</td></tr><tr><td><span class=\"badge sm\" style=\"background:var(--muted)\">MHD Benešov 6</span></td><td>MHD Benešov ČERVENÁ Terminál - Konopiště, Růžová zahrada</td><td>0 trips</td><td>No trips on the service day Tue 15 Dec 2026: its Terminál – Konopiště, informační centrum trips run as MHD Benešov 4.</td></tr></tbody></table></div>\n"
   },
   {
-   "from": "pid-benesovsko",
+   "id": "trains-nm",
+   "nav": "Trains not modelled",
+   "html": "<h2 id=\"trains-nm\">Trains not modelled</h2><p class=\"sub\">From the train sheet, for the trains on this page.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S9 Praha hl. n. – Benešov u Prahy:</b> until about 14:51 from Praha and after 19:05 from Benešov the 25xx trains start or end at Praha hl. n.; in the afternoon peak they all run through to Milovice, which the game runs all day.</li><li><b>S9 at other minutes:</b> the midday Praha hl. n. – Říčany trains, the short Milovice – Lysá nad Labem shuttles, Říčany – Kolín and Benešov – Lysá nad Labem single trains, and the early and late trains.</li><li><b>R49 short trains:</b> Sp 2479 Praha-Holešovice – Benešov u Prahy (13:59), Sp 2480 Benešov – Praha-Bubny (16:19), the morning trains to and from Praha hl. n. and Votice, and Sp 2486 Tábor – Benešov (19:10).</li><li><b>223:</b> the short trains Olbramovice – Sedlčany at other minutes.</li><li><b>220:</b> the early and late trains at other minutes.</li><li><b>Other lines on this track:</b> R17 and Ex7 (Trains long distance), S8 / 210 to Čerčany, R42, R10, R22, R23, S22 and the long-distance trains to Brno and Ostrava; the branches at Benešov beyond Vlašim and at Tábor.</li><li><b>210:</b> the short trains to Davle, Jílové u Prahy and Týnec nad Sázavou, and Os 9017 Praha 16:55, which waits at Týnec only 18 min while a Čerčany – Týnec shuttle runs.</li><li><b>212:</b> the once-a-day moves of the 814s around 14:00 (Kácov, Ledečko), the early and late Čerčany – Ledečko trains, and the Zruč – Zruč zastávka shuttles.</li></ul>"
+  },
+  {
+   "id": "lines",
+   "nav": "Every line",
+   "html": "<h2 id=\"lines\">Every line of the okres</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>On this page:</b> town lines 1, 2, 3, 4; regional 332, 337, 339, 382, 383, 401, 406, 408, 426, 452, 453, 455, 456, 457, 459, 465, 483, 485, 488, 532, 550, 553, 554, 558, 564, 566, 568, 569, 651, 750, 752, 753, 755, 756, 757, 758, 759, 789, 790, 791, 792, 794, 795, 796, 798, 799, 840, 841, 842, 843, 844, 846, 847, 848, 849, 865, 866, 867, X390; trains S9 Milovice, S9 Strančice, R49 Tábor, R49 Olbramovice, 223 Sedlčany, 222 Vlašim, 220 Os, 210 Čerčany + Čisovice, 212, 212 Sázava.</li><li><b>On the Příbramsko page:</b> 454 Tábor – Sedlec-Prčice – Sedlčany, 518, 519 Sedlčany – Votice, 556 and 754 Příbram – Sedlčany – Benešov; the train 210 Čerčany + Dobříš.</li><li><b>On the Kutnohorsko page:</b> 402, 770, 771, 773, 845. <b>On the Kolínsko page:</b> 487, 821. <b>On the sheet Pelhřimov: MHD and VDV lines</b> (for Pelhřimovsko): 410 Počátky – Pelhřimov – Praha (card 350410). <b>No card yet:</b> 458 Jistebnice – Borotín (Táborsko), the coaches 804 Kamenice nad Lipou – Pelhřimov – Praha (Pelhřimovsko) and 802 Třebíč – Praha – Špindlerův Mlýn (Třebíčsko).</li><li><b>Trains elsewhere:</b> R17 and Ex7 (Trains: long distance, for Českobudějovicko), 212 Havlíčkův Brod (Trains: PID, for Havlíčkobrodsko).</li><li><b>Left out:</b> 851 Pravonín – Čechtice – Loket (school trips only, all one way; its stops are on 401, 842, 843 and 849); MHD Benešov 5 and 6 (no timetable since 13 Dec 2026: their trips are MHD Benešov 4 now); 886 and 887 (PID Haló, on demand).</li></ul>"
+  },
+  {
+   "id": "partners",
+   "nav": "Through buses",
+   "html": "<h2 id=\"partners\">Buses that run on as another line</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>MHD Benešov 2 ⇄ 4</b> at Benešov, Terminál (2 min; 12:19, 14:19, 16:19, 18:19 on as 4 to Konopiště, back 12:38, 14:38, 16:38, 18:38 on as 2): one Simutrans line, card MHD Benešov 4. The 13:19 → 13:21 and 13:38 → 13:40 are the one Křižíkova round of the day: listed (its stops are on 408, 553, 564 and 759); in the game the bus waits at Terminál then.</li><li><b>MHD Benešov 1 ⇄ 3</b> at Benešov, Terminál (1 min; 1 → 3 at 12:39, 13:39, 15:39, 16:39, 17:39, 18:39; 3 → 1 at 12:19, 15:19, 16:19): one Simutrans line with 1's Albert trips, card MHD Benešov 3. 3 → 2 at 19:19 → 19:21 (once, to Mariánovice): listed.</li><li><b>362 ⇄ 332 Neveklov</b> at Jílové u Prahy, náměstí: the 362 buses from Praha, Budějovická go on to Neveklov as 332 (arrive 15:28, 16:28, 17:28, 18:28, leave 2 min later), and come back from Neveklov to Budějovická as 332 (15:51, 16:46, through Jílové at 16:47 and 17:47; the 15:01 as 362 from Jílové 16:00): one Simutrans line, 332 Neveklov, card 332 (362 has no card). It ends its way back at Jílové (All off) and runs empty to Budějovická: the trunk's :47 departures carry those passengers on.</li><li><b>337 ⇄ 651</b> at Nespeky (0 min): one bus takes turns on the two lines (337 → 651 at 12:59, 14:44, 15:48; 651 → 337 at 12:39, 15:02): one Simutrans line, 337 Nespeky, card 337.</li><li><b>452 ⇄ 459</b> at Olbramovice, železniční stanice (35–45 min): the buses change line there every afternoon (live maps of 2 Nov, 3 Nov and 15 Dec: 452 → 459 at 15:10 → 15:50, 16:10 → 16:50, 19:10 → 19:50; 459 → 452 at 15:05 → 15:45, 16:05 → 16:45): one Simutrans line, 459 + 452, card 459.</li><li><b>865 ⇄ 866</b> at Čechtice (13–15 min): the 865 bus from Pacov runs a round of 866 to Košetice in its wait (865 → 866 at 13:08 → 13:21, 15:08 → 15:21, 17:08 → 17:23; 866 → 865 at 14:35 → 14:50, 16:35 → 16:50, 18:35 → 18:50; live map of 15 Dec), and in its wait at Pacov the same buses run the town shuttle 865 Pacov (13:50 / 13:58, 15:50 / 15:58, 17:50 / 17:58: 18101, 18104, 18106): one Simutrans line, 865 + 866, card 865, 2 buses.</li><li><b>846 ⇄ 847</b> at Dolní Kralovice: the 846 bus runs the 847 circle in its 35-minute wait (arrives :42, 847 at :44, back :11, on as 846 at :17; every day): Simutrans line 846 + 847, card 846; 847 has no line of its own. The 842 buses share that wait: 842 → 847 at 14:03 → 14:44 (then on as 846 15:17) and 18:03 → 18:04, 846 → 842 at 14:42 → 14:57, 845 → 842 at 18:59 → 19:01: not one Simutrans line. Each of those trips is a slot of a built every-120 line (842, 846 + 847), and the swaps change from hour to hour.</li><li><b>844 → 846</b> at Loket, u dálnice (18:25 → 18:32): Simutrans line 844 + 846, card 844.</li><li><b>842 → 843</b> at Čechtice (15:48, 0 min, every day) and <b>843 → 851</b> there (15:23 → 15:25; the 843 bus runs 851 between its trips): Simutrans lines 842 + 843 and 843 + 851, card 843 (851 has no card). 843's 13:12 from Čechtice, škola is another bus: Simutrans line 843 13:12.</li><li><b>776 → 795</b> at Zruč nad Sázavou, Sázavan (15:04 → 15:10): the 795 bus from Vlašim (13:10) runs the 776 loop at 14:15 and goes back as 795: Simutrans line 795 + 776, card 795 (776 is on the Kutnohorsko page).</li><li><b>455 ⇄ 453</b> at Mladá Vožice (15:39 → 15:45, 17:15 → 18:00, every day): one Simutrans line, 455 + 453, card 455.</li><li><b>755 ⇄ 756</b> at Neveklov (14:10 → 14:12, 15:15 → 15:15): Simutrans line 756 + 755, card 756. It ends at Neveklov: the 15:15 back to Benešov is 755's own slot.</li><li><b>Týnec nad Sázavou, Netvořice and Rabyně:</b> the 485 trips are run by 488, 752 and 753 buses. 488 → 485 → 755 → 485 → 753 (Benešov 13:50 → Měřín → Týnec → Benešov 16:05) and 752 → 485 → 488 (Benešov 14:25 → Nová Rabyně → Benešov 16:24): card 485; 752 → 485 → 752 (Benešov 15:30, Chářovice): card 752; 488 → 485 (19:10): card 488; 753 → 752 (Týnec 13:30 → Neveklov → Týnec → Benešov 15:45; Benešov 16:35 → Netvořice → Týnec → Benešov 18:23; Neveklov 15:57 → Benešov 17:25, then 752 17:35 to Týnec): card 753.</li><li><b>759 → 757</b> at Maršovice (16:07 → 16:10; the bus came from Neveklov as 756 15:35): Simutrans line 756 + 759 + 757, card 757.</li><li><b>568 ⇄ 459</b> at Miličín (14:17 → 14:18, 14:40 → 14:45): Simutrans line 568 + 459, card 568.</li><li><b>335 → 339</b> at Sulice, Želivec (13:56, 16:16, 19:41, 0 min): Simutrans lines 335 + 339 and 444 + 335 + 339 (the 19:41 bus comes from Jílové as 444), card 339; 335 is on the Praha-východ page, 444 on the Praha-západ page.</li><li><b>457 ⇄ 454</b> at Tábor: one bus runs 457, 454 and 457 again (12:40 → 19:00): Simutrans line 457 + 454, card 454 on the Příbramsko page.</li><li><b>Not one Simutrans line:</b> 426 → 842 at Vlašim, Terminál (15:25 → 15:30, 18:40 → 18:40) and 426 → 848 (14:25 → 14:48, 17:25 → 17:50): the 426 trips are slots of 426 Benešov (three an hour); the 15:30 goes on as 843 and is typed on 842 + 843 (card 843); 408 → 452 at Olbramovice, u svatých (18:33 → 18:34, once a day): 408's 17:30 from Roztyly is 408's hourly :30 slot and the 18:34 is the 18:45 slot of 459 + 452; 332 ⇄ 339 at Praha, Budějovická (waits of 20–40 min; 332 runs every 15, 339 every 60).</li></ul>"
+  },
+  {
    "id": "coverage",
-   "nav": "Coverage"
+   "nav": "Coverage",
+   "from": "pid-benesovsko"
   },
   {
-   "from": "pid-benesovsko",
    "id": "game",
-   "nav": "In the game"
+   "nav": "In the game",
+   "from": "pid-benesovsko"
   },
   {
-   "from": "pid-benesovsko",
    "id": "depots",
-   "nav": "Operators"
+   "nav": "Operators",
+   "from": "pid-benesovsko"
   },
   {
-   "from": "pid-benesovsko",
    "id": "pak",
-   "nav": "Pak128 objects"
+   "nav": "Pak128 objects",
+   "from": "pid-benesovsko"
   }
  ],
  "how": [
-  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it.",
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it. A timing point on the way has no −1: its value is the real time minus 60.",
+  "<b>Reading a bus card.</b> Each destination or shift variant is its own Simutrans line; shift lines repeat every 480. Every 0: no timetable, the bus leaves on arrival (an empty run back). Where the timetable turns a bus in 0 minutes, the row keeps the real minute and the entry's automatic Leave up to lets it go. Orange: a real trip more than 3 min off the pattern. The stop list under a row is the one its own departures run.",
   "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others. L = odd hours, S = even hours, (x) = request stop.",
-  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
- ]
+  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it. The game block on a card and the In the game section compare with the save of 2 Dec 2026; each change list says what it compares with (the save of 2 Dec 2026, or the card as you built it where you built the line after that save)."
+ ],
+ "slug": "benesovsko",
+ "status": "active"
 }

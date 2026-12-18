@@ -6,19 +6,33 @@ PAK = os.path.expanduser('~/Developer/github-vojtechzicha/simutrans-custom-czech
 E = lambda s: html.escape(str(s), quote=True)
 hm = lambda t: '%d:%02d' % (t // 60 % 24, t % 60)
 BUILT = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(PAK, 'VZ-*', '*.dat'))}
-TYPES = {'SOR CN 12,3': 'SOR_CN_12_3', 'SOR CN 12': 'SOR_CN_12', 'SOR CN 10,5': 'SOR_CN_10_5', 'SOR ICN 10,5': 'SOR_ICN_10_5', 'Isuzu NOVO Citi Life': 'NovoCiti_Life',
+TYPES = {'Isuzu NOVO Citi Life Class II.': 'NovoCiti_Life', 'ROŠERO - P First FCLLI': 'Rosero_First', 'ROŠERO - P First FCLEI': 'Rosero_First', 'SOR CN 12,3': 'SOR_CN_12_3', 'SOR CN 12': 'SOR_CN_12', 'SOR CN 10,5': 'SOR_CN_10_5', 'SOR ICN 10,5': 'SOR_ICN_10_5', 'Isuzu NOVO Citi Life': 'NovoCiti_Life',
          'Iveco Crossway LE LINE 12M': 'Crossway_LE_Line_12M', 'Iveco Crossway LE LINE 10,8M': 'Crossway_LE_Line_10_8M', 'Iveco Crossway LE LINE 13M': 'Crossway_LE_Line_13M',
          'Irisbus Crossway 12,8M Récréo': 'Crossway_Recreo_12_8M', 'Rošero-P First FCLEI': 'Rosero_First', 'SOR C 10,5': 'SOR_C_10_5', 'Iveco Daily 50C15': 'Iveco_Daily_50C15', 'Irisbus Crossway LE 12M': 'Irisbus_Crossway_LE_12M', 'MAN Lion’s Intercity LE 12': 'Lions_Intercity_LE_12'}
 PAINT = {'white': 'bilapk', 'ZDAR white-blue': 'zdarbilomodra', 'BORS yellow-blue': 'bors', 'green': 'buslinezelena', 'Arriva turquoise-cream': 'arrivatyrkysova',
          'Wrocław red-yellow': 'wroclawcervenozluta', 'brown metallic': 'hneda', 'ICOM white-blue': 'icombilomodra', 'PID red-white-blue': 'pidcervenomodrobila'}
-def pak(v):
-    t = TYPES.get(v['type'], v['type'].replace(' ', '_'))
+SYSTEM = {'PAK': 'IREDO', 'HKK': 'IREDO', 'OLK': 'IDSOK', 'ZLK': 'IDZK', 'VYS': 'VDV', 'LBK': 'IDOL', 'ULK': 'DUK', 'JHC': 'JIKORD', 'PLK': 'IDPK',
+          'KVK': 'IDOK', 'JMK': 'IDSJMK', 'MSK': 'ODIS', 'STC': 'PID', 'PHA': 'PID'}   # the integrated system's name in pak object names
+CITY_PAK = {'hradec': 'DPHradecKralove', 'zlin': 'DSZO', 'jihlava': 'DPJihlava', 'pardubice': 'DPPardubice', 'olomouc': 'DPOlomouc', 'liberec': 'DPMLJ',
+            'usti': 'DPUL', 'ceske-budejovice': 'DPmCB', 'karlovy-vary': 'DPKV', 'chomutov-jirkov': 'DPChJ', 'tabor': 'COMETTabor', 'mlada-boleslav': 'DPMladaBoleslav'}
+def ascii_(x):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFKD', x) if not unicodedata.combining(c))
+def pak(v, kraj='PAK', town=None, city=None):
+    """the pak128 object of a bus: VZ-<system or town or city company>-<type>-<paint>"""
+    t = TYPES.get(v['type']) or re.sub(r'_+', '_', re.sub(r'[^A-Za-z0-9]+', '_', ascii_(v['type']).replace('ROSERO - P ', 'Rosero_'))).strip('_')
+    paint = PAINT.get(v['paint'], re.sub(r'[^a-z]+', '', ascii_(v['paint']).lower()))
+    if paint == 'bilapk' and kraj != 'PAK': paint = 'bila'
     if v['paint'] == 'PID grey-red': o = f'VZ-PID-{t}-pidsedocervena'
     elif v['operator'] == 'Zlatovánek' and t == 'Iveco_Daily_50C15': o = 'VZ-MHDPolicka-Iveco_Daily_50C15-sedametaliza'
     elif v['paint'] == 'MHD Litomyšl red': o = f'VZ-MHDLitomysl-{t}-litomysl'
-    elif t in ('Irisbus_Crossway_LE_12M', 'Lions_Intercity_LE_12') and v['paint'] == 'white': o = f'VZ-IREDO-{t}-bila'
+    elif t in ('Irisbus_Crossway_LE_12M', 'Lions_Intercity_LE_12') and v['paint'] == 'white' and kraj == 'PAK': o = f'VZ-IREDO-{t}-bila'
     elif v['operator'] == 'RETROBUS': o = f'VZ-CR-{t}-bila'
-    else: o = f"VZ-IREDO-{t}-{PAINT.get(v['paint'], re.sub(r'[^a-z]+', '', v['paint'].lower()))}"
+    elif city: o = f'VZ-{city}-{t}-{paint}'
+    elif town:
+        cand = 'MHD' + re.sub(r'[^A-Za-z]', '', ascii_(town).title()); have = {x.split('-')[1].lower(): x.split('-')[1] for x in BUILT}
+        o = f"VZ-{have.get(cand.lower(), cand)}-{t}-{paint}"
+    else: o = f"VZ-{SYSTEM.get(kraj, 'CR')}-{t}-{paint}"
     return o, o in BUILT
 def clock(P, r):
     if 60 % P == 0: return ' '.join(':%02d' % x for x in range(r % 60, 60, P))
@@ -39,6 +53,9 @@ class Region:
         D = os.path.join(PIPE, folder, 'data', 'derived'); ld = lambda n: json.load(open(os.path.join(D, n), encoding='utf-8'))
         s.S = ld('schedule.json'); s.cov = s.S.pop('_coverage'); s.C = ld('line_class.json'); s.R = ld('roster.json')
         s.CF = json.load(open(os.path.join(PIPE, folder, 'config.json'), encoding='utf-8')); s.lab = s.CF.get('line_labels', {}); s.pk = collections.Counter(); s.units = []
+        ST_ = json.load(open(os.path.join(PIPE, 'cr-plan', 'data', 'derived', 'structure.json'), encoding='utf-8'))['sheets'].get(folder, {})
+        s.kraj = ST_.get('kraj', 'PAK'); s.city = CITY_PAK.get(folder) if folder in CITY_PAK else None
+        s.mode = {k: l.get('mode', 'A') for l in ST_.get('lines', []) for k in l['lic']}
         s.off = {v: k for k, v in s.CF.get('terminus_alias', {}).items()}; s.SC = {l: x for x in json.load(open(os.path.join(PIPE, folder, 'scope.json'), encoding='utf-8'))['lines'] for l in x['lic']}
     def L(s, l): return s.lab.get(l, l)
     def end(s, g): return s.off[g['to']] if g['to'] in s.off and not g['lines'][0].startswith('685') else g['to']
@@ -69,8 +86,13 @@ class Region:
         return f'<div class="stops"><h5>Stops to build, in order ({n}) · bold = timed</h5><ol>{li}</ol>' + (f'<p>Then {E(L[0]["stops"][0])} again, stop 1.</p>' if joins or s.end(L[-1]) != L[-1]['stops'][-1] else '') + '</div>'
     def day(s, g):
         return ' '.join((f'<b>{hm(t["d"])}</b>' if t['dev'] == 0 else hm(t['d']) if t['dev'] <= 3 else f'<span class="warn">{hm(t["d"])}</span>') for t in sorted(g.get('trips', []), key=lambda t: t['d']) if 300 <= t['d'] < 1380)
-    def bus(s, v, name):
-        o, ok = pak(v); s.pk[(v['type'], v['paint'], o, ok)] += 1; s.units.append((v['operator'], v['garage'], v, name))
+    def town_of(s, L):
+        k = s.C[L]['lics'][0]; x = s.SC.get(k, {})
+        if s.city or x.get('kind') != 'mhd': return None
+        m = re.match(r'MHD\s+(.+?)(?:\s+\d.*)?$', s.lab.get(L, '')) or re.match(r'\s*MHD\s+([^:,-]+?)\s*[:,-]', s.C[L]['name'])
+        return m.group(1) if m else None
+    def bus(s, v, name, L=None):
+        o, ok = pak(v, s.kraj, s.town_of(L) if L else None, s.city); s.pk[(v['type'], v['paint'], o, ok)] += 1; s.units.append((v['operator'], v['garage'], v, name))
         core = '-'.join(o.split('-')[2:])
         return (f'<li class="v {"seen" if v["src"] == "seen" else "added"}"><span class="num veh" data-v="{E(v["num"])}"><b>{E(v["num"])}</b> · {E(v["operator"])}{" · " + E(v["garage"]) if v["garage"] else ""}</span>'
                 f'<span class="vt">{E(v["type"])} · {E(v["paint"])}</span><span class="pak{"" if ok else " subst"}">{"" if ok else "requested: "}{E(core)}</span>'
@@ -85,7 +107,7 @@ class Region:
                   + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{s.rows(y)}</tbody></table></div>'
                   + f'<p class="need">Waits at the ends: {waits}.</p>' + s.stops(y)
                   + '<details><summary>Real departures, whole day</summary>' + ''.join(f'<p><b>{E(g["fr"])} →</b> {s.day(g)}</p>' for g in y['legs'] if not g['untimed']) + '<p class="win">Bold = on the minute, orange = more than 3 min off.</p></details></div>')
-            b += f'<p class="brsub">Buses on {E(y["name"])}</p><ul class="vs">{"".join(s.bus(v, y["name"]) for v in s.R["lines"][y["name"]])}</ul>'
+            b += f'<p class="brsub">Buses on {E(y["name"])}</p><ul class="vs">{"".join(s.bus(v, y["name"], l) for v in s.R["lines"][y["name"]])}</ul>'
         return title or s.L(l), E(full(re.sub(r'^MHD [^:]*: ?', '', c['name']))), f'{E(", ".join(ops))} · licence {", ".join(sorted(set(c["lics"]) | {k for y in x["sim"] for g in y["legs"] for q in g["lines"] for k in s.C[q]["lics"]}))} · {c["trips"]} trips on the day, {c["first"]}–{c["last"]}', need, b
     def pak_html(s):
         r = ''.join(f'<tr><td>{E(t)}<br><span class="pak">{E(p)}</span></td><td class="mono">{E(o) if ok else "to draw: " + E(o)}</td><td class="n">{n}</td></tr>' for (t, p, o, ok), n in sorted(s.pk.items(), key=lambda x: (x[0][3], -x[1])))

@@ -57,8 +57,9 @@ def build(L, ts, rows, s):
         return dict(kind='plain', entries=ents, need=n, waits={k: v for k, v in w.items()}, rts=[ert(e) for e in ents], period=P,
                     cycle=sum(l[3] * len(l[2]) for l in legs) + sum(sum(v) for v in w.values()))
     def circuit(ents):
-        n, cyc, w = obl.pattern_need([dict(every=e['every'], real=e['real']) for e in ents], [rt(e['o'], e['d']) for e in ents], [ly(e['o']) for e in ents])
-        return dict(kind='circuit', entries=ents, need=n, cycle=cyc, waits=w, rts=[rt(e['o'], e['d']) for e in ents], period=ents[0]['every'])
+        # a row's own running time (state row "rt") where two lines share both ends (245 + 248, circles from Nádraží Radotín, 18 Dec 2026)
+        n, cyc, w = obl.pattern_need([dict(every=e['every'], real=e['real']) for e in ents], [ert(e) for e in ents], [ly(e['o']) for e in ents])
+        return dict(kind='circuit', entries=ents, need=n, cycle=cyc, waits=w, rts=[ert(e) for e in ents], period=ents[0]['every'])
 
     # state simlines.groups[L] = row indices per group: each group is sized on its own (the rule above runs inside it), so a pooled
     # regional line can stay its own Simutrans line (owner, 30 Oct 2026, 111 + 329: "the 111 seems to stretched. Could we have two variants?")

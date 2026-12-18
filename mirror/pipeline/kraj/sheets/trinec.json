@@ -1,0 +1,100 @@
+{
+ "slug": "trinec",
+ "page_title": "Třinec",
+ "output": "Třinec.html",
+ "title": "Třinec",
+ "eyebrow": "Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026",
+ "lede": "The town buses of Třinec (ARRIVA autobusy) on the timetable of Tuesday 15 Dec 2026; buses as seen on Tuesday 20 Oct 2026. Each card lists its stops in the order to build them.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Stops.</b> Each Simutrans line lists its stops in the order to type them, both ways: the route its own typed minutes run. Other routes of the same trips are named under the list with their times. Bold = a timed entry.",
+  "<b>Buses.</b> As seen on the ODIS live map on Tuesday 20 Oct 2026 (no newer poll), each kept on its line where it ran the same trip; “designed” buses are chosen from the operator’s fleet."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town buses",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "%trinec",
+     "l-701"
+    ],
+    [
+     "%trinec",
+     "l-702"
+    ],
+    [
+     "%trinec",
+     "l-703"
+    ],
+    [
+     "%trinec",
+     "l-704"
+    ],
+    [
+     "%trinec",
+     "l-706"
+    ],
+    [
+     "%trinec",
+     "l-707"
+    ],
+    [
+     "%trinec",
+     "l-708"
+    ],
+    [
+     "%trinec",
+     "l-709"
+    ],
+    [
+     "%trinec",
+     "l-712"
+    ],
+    [
+     "%trinec",
+     "l-713"
+    ],
+    [
+     "%trinec",
+     "l-714"
+    ],
+    [
+     "%trinec",
+     "l-715"
+    ],
+    [
+     "%trinec",
+     "l-716"
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "tocheck",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"tocheck\">To check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>702</b>: every 90 with four slots each way, two buses: the only pattern that passes the method check on the 13:00–15:00 departures. <i>Slower option:</i> one bus every 40: two of its six afternoon slots have no real departure (one bus less).</li><li><b>703</b>: the works line is every 480 with two slots each way (bus station 13:18, 13:30; Konská, PZ 14:03, 14:08), two buses. <i>Slower option:</i> one bus every 480 (bus station 13:18, PZ 14:08), the 13:30 / 14:03 round off the pattern (one bus less).</li><li><b>706</b>: Kojkovice and Osůvky are two lines every 120 with two slots each, as they run until 15:00. <i>Slower option:</i> model the later shape: one line every 60 via Borek and Osůvky to Kojkovice (bus station :35, Kojkovice :00; one bus instead of two).</li><li><b>708</b>: every 30 as it runs 14:45–17:09 (bus station :15 / :45, Kamionka :09 / :39), two buses. <i>Slower option:</i> one bus every 60 (bus station :45, Kamionka :09): 16:15 out and 15:39 / 16:39 back off the pattern (one bus less).</li></ul>"
+  },
+  {
+   "id": "chg",
+   "nav": "Changes",
+   "place": "top",
+   "html": "<h2 id=\"chg\">Changes from the sheet of 25 Oct 2026</h2><p class=\"sub\">The register has none of these lines in the game. If you built from the earlier sheet, this is what to type: old → new values per entry, and buses.</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l-704\"><a href=\"#l-704\">704</a><ul><li><b>704</b>: Třinec, autobusová stanice: every 120, Offset 34, Also at 104 → every 120, Offset 9, Also at 34, 79, 104; Konská, Podlesí konečná: every 120, Offset 51, Also at 119 → every 120, Offset 3, Also at 26, 53, 96; buses 1 → 2</li></ul></li><li id=\"chg-l-709\"><a href=\"#l-709\">709</a><ul><li><b>709</b>: Konská, válcovna C: every 480, Offset 308 → every 480, Offset 305</li></ul></li><li id=\"chg-l-716\"><a href=\"#l-716\">716</a><ul><li><b>716</b>: Třinec, autobusová stanice: every 120, Offset 34, Also at 79 → every 480, Offset 324; Guty, konečná: every 120, Offset 69, Also at 114 → every 480, Offset 359; buses 2 → 1; stops in: Konská, Podlesí Neboranka, Konská, válcovna C; stops out: Guty, škola, Kanada, střed, Kanada, školy</li></ul></li></ul>"
+  },
+  {
+   "id": "leftout",
+   "nav": "Left out",
+   "html": "<h2 id=\"leftout\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>705</b> Třinec town loop every 15 min 8:00–12:30 (shopping hours), in the afternoon only 15:52, 17:28 and 19:45. Its stops are on other Třinec lines.</li><li><b>710</b> Třinec works shift trips (4:58–7:05 and 14:08–14:13). Its stops are on other Třinec lines.</li><li><b>711</b> Třinec, Sosna nemocnice shift trips (3:50–7:35 and 14:17). Its stops are on 701, 715 and other Třinec lines.</li></ul>"
+  },
+  {
+   "id": "notes",
+   "nav": "Notes",
+   "html": "<h2 id=\"notes\">Notes</h2><ul class=\"sub\" style=\"padding-left:20px\"><li>At Třinec, Dolní Líštná, Sosna nemocnice the 701 and 715 buses sometimes swap (the live map of 20 Oct: 8 swaps, most buses stayed on one line all afternoon), so they stay two lines. Třinec, autobusová stanice and Třinec, autobusová stanice pod Kanadou are two stands of the bus station; the stop lists show which one a trip uses.</li></ul>"
+  }
+ ]
+}

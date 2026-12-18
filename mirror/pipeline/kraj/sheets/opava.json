@@ -1,0 +1,130 @@
+{
+ "page_title": "Opava",
+ "output": "Opava.html",
+ "title": "Opava",
+ "eyebrow": "Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026, vehicles of Tuesday 20 Oct 2026",
+ "lede": "The trolleybuses and town buses of Opava (Městský dopravní podnik Opava). Timetable of Tuesday 15 Dec 2026; buses as seen on Tuesday 20 Oct 2026. Each card lists its stops in the order to build them.",
+ "stats": [
+  [
+   "34",
+   "vehicles needed"
+  ],
+  [
+   "15",
+   "Simutrans lines"
+  ]
+ ],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Stops:</b> each Simutrans line lists its stops in the order to type them, for the road its own typed departures run; trips of the line on another road are named under the list.",
+  "<b>Buses:</b> as seen on the ODIS live map on Tuesday 20 Oct 2026 (green frame), or chosen from the operator's free buses that day (dashed).",
+  "<b>Trolleybuses:</b> each trolleybus card has an Overhead wire table; 204 runs off the wire in two places."
+ ],
+ "groups": [
+  {
+   "id": "trol",
+   "label": "Trolleybuses",
+   "title": "Trolleybuses",
+   "mode": "trolley",
+   "cards": [
+    [
+     "%opava",
+     "l-201"
+    ],
+    [
+     "%opava",
+     "l-202"
+    ],
+    [
+     "%opava",
+     "l-203"
+    ],
+    [
+     "%opava",
+     "l-204"
+    ]
+   ]
+  },
+  {
+   "id": "town",
+   "label": "Town buses",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "%opava",
+     "l-211"
+    ],
+    [
+     "%opava",
+     "l-212"
+    ],
+    [
+     "%opava",
+     "l-213"
+    ],
+    [
+     "%opava",
+     "l-215"
+    ],
+    [
+     "%opava",
+     "l-216"
+    ],
+    [
+     "%opava",
+     "l-217"
+    ],
+    [
+     "%opava",
+     "l-218"
+    ],
+    [
+     "%opava",
+     "l-219"
+    ],
+    [
+     "%opava",
+     "l-220"
+    ],
+    [
+     "%opava",
+     "l-222"
+    ],
+    [
+     "%opava",
+     "l-223"
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\"><b>215 233 264:</b> exact window departures that one bus cannot run: 215 every 80 (Liliová 15:57 / 16:45, Globus 16:14 / 16:46; two buses ran it on 20 Oct, 405 and 403), 233 every 120 (Vítkov 16:15, Melč 15:45), 264 every 120 (Opava 16:44, Těškovice 16:03): 2 buses each. The other way: the earlier 1-bus rows, 3 buses fewer, approximate (their window slots are 7 min to over an hour from the real departures): 215 hourly Liliová :09 / Globus :39; 233 every 90 Vítkov 16:15 / Melč 17:00; 264 every 120 Opava 16:21 / Těškovice 17:29.</p><p class=\"sub\"><b>roadside:</b> eight roadside stops are left without a Simutrans line: each is served by one or two afternoon trips that run another road than the line's slots, and the place has other stops on modelled lines (Otice, statek and Slavkovská; Jezdkovice, rozcestí; Březová, Gručovice, střed; Otice, Rybníčky; Pustá Polom, Podvihovský mlýnek; Odry, Loučky, škola and u mostu; Bravantice, Lidl). The other way: give each its own Simutrans line every 480 on its real trips (217 Otice: Koupaliště 13:48 / Slavkov 14:12; 247 Jezdkovice: Opava 15:39, back as 267 16:15; 261 Gručovice; 262 Rybníčky; 264 Podvihovský mlýnek; 238 Loučky; 678 Lidl), about one more bus each.</p><p class=\"sub\"><b>217:</b> the hourly Koupaliště – Slavkov pattern (:04 / :25) is the line; the early-afternoon trips Divadlo – Slavkov (about every 32 min, Divadlo 14:38–16:13) are off the pattern, and so are the two trips via Otice (Koupaliště 13:48, Slavkov 14:12): Otice, Slavkovská and Otice, statek have no other bus. The other way: add 217 Divadlo every 480 with four slots (Divadlo 14:38, 15:10, 15:43, 16:13; Slavkov 14:12, 14:53, 15:25, 15:58), one more bus; its 14:12 from Slavkov runs via Otice, so Otice, Slavkovská and statek get a bus.</p><p class=\"sub\">Approximate rows: these typed departures have no real bus within 3 minutes (the real buses have no regular pattern there):</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>217</b> from Opava, Koupaliště: no real bus within 3 minutes of 15:04, 16:04.</li><li><b>217</b> from Slavkov: no real bus within 3 minutes of 15:25.</li></ul>"
+  },
+  {
+   "id": "game",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"game\">In the game: changes for 15 Dec 2026</h2><p class=\"sub\">The lines of the ODIS Opavsko · Vítkovsko · Hlučínsko sheet (v11, timetable of 20 Oct 2026) that the timetable of 15 Dec changes. The other cards have nothing to type: same values, stops and buses.</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l-216\"><a href=\"#l-216\">216</a><ul><li><b>216</b>: stops Opava, Dolní náměstí → Opava, Vávrovice, Držkovice: remove Opava, Vávrovice, pošta · Opava, Vávrovice, OPAVIA; add Opava, Vávrovice, dům služeb; stops Opava, Vávrovice, Držkovice → Opava, Dolní náměstí: remove Opava, Vávrovice, pošta; add Opava, Vávrovice, OPAVIA · Opava, Vávrovice, dům služeb</li></ul></li><li id=\"chg-l-217\"><a href=\"#l-217\">217</a><ul><li><b>217</b>: stops Opava, Koupaliště → Slavkov: remove Otice, kaple · Otice, Slavkovská · Otice, statek; add Slavkov, Latarna</li></ul></li></ul>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>214:</b> Shift trips Dobrovského → Komárov, TEVA 2 (5:03, 5:30, 6:30, 13:03; one back at 6:15). Its stops are on other town lines (211, 220, 203, 213); TEVA 2 is on 223.</li><li><b>228:</b> Night line (Divadlo – Kylešovice, 23:20 – 0:57); no afternoon trips.</li><li><b>229:</b> Night line (23:33 – 3:15); no afternoon trips.</li><li><b>Otice, statek</b> (217): 217 Koupaliště 13:48 and Slavkov 14:12 run via Otice (and 7:04); Otice has 219.</li><li><b>Otice, Slavkovská</b> (217): 217 Koupaliště 13:48 and Slavkov 14:12 run via Otice (and 7:04); Otice has 219.</li></ul><p class=\"sub\">Line 204 runs as the regular trolleybus line (it ran with replacement buses during the Vrchní street works in October); its trolleybuses have a traction battery or a diesel generator for the two stretches without wire.</p>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "html": "<h2 id=\"depots\">Operators</h2><p class=\"sub\">Buses as seen on the ODIS live map on Tuesday 20 Oct 2026 (registers of 22 Oct); no newer record. A green frame is a bus seen on the line, a dashed one is chosen.</p><div class=\"depots\"><div class=\"depot\"><header><h3>MDPO</h3><b class=\"core\">34</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"155\"><b>155</b> · line 220</span><span class=\"vt\">Irisbus Citelis 12M</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"156\"><b>156</b> · line 216</span><span class=\"vt\">Irisbus Citelis 12M</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"158\"><b>158</b> · line 217</span><span class=\"vt\">Irisbus Citelis 12M</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"159\"><b>159</b> · line 218</span><span class=\"vt\">Irisbus Citelis 12M</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"160\"><b>160</b> · line 212</span><span class=\"vt\">Irisbus Citelis 12M</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"163\"><b>163</b> · line 213</span><span class=\"vt\">Iveco Urbanway 10,5M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"165\"><b>165</b> · line 216</span><span class=\"vt\">Iveco Urbanway 10,5M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"167\"><b>167</b> · line 213</span><span class=\"vt\">Iveco Urbanway 10,5M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"169\"><b>169</b> · line 219</span><span class=\"vt\">Iveco Urbanway 12M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"171\"><b>171</b> · line 220</span><span class=\"vt\">Iveco Urbanway 12M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"173\"><b>173</b> · line 211</span><span class=\"vt\">Iveco Urbanway 12M CNG</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"178\"><b>178</b> · line 218</span><span class=\"vt\">SOR NSG 12</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"179\"><b>179</b> · line 215</span><span class=\"vt\">SOR NSG 12</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"181\"><b>181</b> · line 219</span><span class=\"vt\">SOR NSG 12</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"305\"><b>305</b> · line 204</span><span class=\"vt\">Škoda 26 Tr</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"307\"><b>307</b> · line 201</span><span class=\"vt\">Škoda 26 Tr</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"308\"><b>308</b> · line 202</span><span class=\"vt\">Škoda 26 Tr</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"310\"><b>310</b> · line 201</span><span class=\"vt\">Škoda 26 Tr</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"314\"><b>314</b> · line 204</span><span class=\"vt\">Škoda 32 Tr</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"315\"><b>315</b> · line 204</span><span class=\"vt\">Škoda 32 Tr</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"317\"><b>317</b> · line 203</span><span class=\"vt\">Škoda 32 Tr</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"318\"><b>318</b> · line 203</span><span class=\"vt\">Škoda 32 Tr</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"319\"><b>319</b> · line 204</span><span class=\"vt\">Škoda 32 Tr</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"320\"><b>320</b> · line 202</span><span class=\"vt\">Škoda 32 Tr</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"321\"><b>321</b> · line 203</span><span class=\"vt\">Škoda 32 Tr</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"322\"><b>322</b> · line 203</span><span class=\"vt\">Škoda 32 Tr</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"323\"><b>323</b> · line 204</span><span class=\"vt\">Škoda 32 Tr</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"324\"><b>324</b> · line 201</span><span class=\"vt\">Škoda 32 Tr</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"326\"><b>326</b> · line 202</span><span class=\"vt\">Škoda 32 Tr</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"331\"><b>331</b> · line 201</span><span class=\"vt\">Škoda 36 Tr T'CITY</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"403\"><b>403</b> · line 223</span><span class=\"vt\">SOR NS 12 electric</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"405\"><b>405</b> · line 222</span><span class=\"vt\">SOR NS 12 electric</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"407\"><b>407</b> · line 215</span><span class=\"vt\">SOR NS 12 electric</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"408 (MDPO)\"><b>408 (MDPO)</b> · line 212</span><span class=\"vt\">SOR NS 12 electric</span></li></ul></div></div>"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "html": "<h2 id=\"pak\">Pak128 objects</h2><p class=\"sub\">The pak128 object for each bus type and paint, as on the source sheet; length in car units (16 = one tile).</p><div class=\"types\"><table><thead><tr><th>Real type and paint</th><th>Pak128 object</th><th>Livery</th><th class=\"n\">Length</th><th class=\"n\">Buses</th></tr></thead><tbody><tr><td>Škoda 32 Tr<br><span class=\"pak\">MDPO, bílo-červená</span></td><td class=\"mono\">VZ-DPOpava-32Tr-mdpobilocervena-32Tr_battery</td><td>mdpobilocervena</td><td class=\"n\">8</td><td class=\"n\">9</td></tr><tr><td>Irisbus Citelis 12M<br><span class=\"pak\">městské schéma, červeno-bílá</span></td><td class=\"mono\">VZ-DPOpava-Citelis_12M-mdpobilocervena-Citelis_12M</td><td>mdpobilocervena</td><td class=\"n\">8</td><td class=\"n\">5</td></tr><tr><td>SOR NS 12 electric<br><span class=\"pak\">MDPO, bílá s červenou grafikou &quot;elektrobus&quot;</span></td><td class=\"mono\">VZ-DPOpava-SOR_NS_12_electric-mdpobilagrafika-SOR_NS_12_electric</td><td>mdpobilagrafika</td><td class=\"n\">8</td><td class=\"n\">4</td></tr><tr><td>Škoda 26 Tr<br><span class=\"pak\">MDPO, bílo-červená</span></td><td class=\"mono\">VZ-DPOpava-26Tr-mdpobilocervena-26Tr</td><td>mdpobilocervena</td><td class=\"n\">8</td><td class=\"n\">3</td></tr><tr><td>Iveco Urbanway 12M CNG<br><span class=\"pak\">městské schéma, bílo-červená</span></td><td class=\"mono\">VZ-DPOpava-Urbanway_12M-mdpobilocervena-Urbanway_12M</td><td>mdpobilocervena</td><td class=\"n\">8</td><td class=\"n\">3</td></tr><tr><td>Iveco Urbanway 10,5M CNG<br><span class=\"pak\">městské schéma, bílo-červená</span></td><td class=\"mono\">VZ-DPOpava-Urbanway_10_5M-mdpobilocervena-Urbanway_10_5M</td><td>mdpobilocervena</td><td class=\"n\">7</td><td class=\"n\">3</td></tr><tr><td>SOR NSG 12<br><span class=\"pak\">MDPO, bílo-červená</span></td><td class=\"mono\">VZ-DPOpava-SOR_NSG_12-mdpobilocervena-SOR_NSG_12</td><td>mdpobilocervena</td><td class=\"n\">8</td><td class=\"n\">3</td></tr><tr><td>Škoda 32 Tr<br><span class=\"pak\">MDPO, bílo-červená</span></td><td class=\"mono\">VZ-DPOpava-32Tr-mdpobilocervena-32Tr</td><td>mdpobilocervena</td><td class=\"n\">8</td><td class=\"n\">2</td></tr><tr><td>Škoda 36 Tr T&#x27;CITY<br><span class=\"pak\">MDPO, bílo-červená</span></td><td class=\"mono\">VZ-DPOpava-36Tr-mdpobilocervena-36Tr</td><td>mdpobilocervena</td><td class=\"n\">8</td><td class=\"n\">1</td></tr><tr><td>Škoda 32 Tr<br><span class=\"pak\">CVR SFC Opava, modrá</span></td><td class=\"mono\">VZ-DPOpava-32Tr-mdpobilocervena-32Tr_battery</td><td>mdpobilocervena</td><td class=\"n\">8</td><td class=\"n\">9</td></tr><tr><td>Škoda 32 Tr<br><span class=\"pak\">CVR Kovošrot OPAMETAL, žlutá se zelenou grafikou</span></td><td class=\"mono\">VZ-DPOpava-32Tr-mdpobilocervena-32Tr_battery</td><td>mdpobilocervena</td><td class=\"n\">8</td><td class=\"n\">9</td></tr><tr><td>Škoda 32 Tr<br><span class=\"pak\">CVR LLC klinika, hnědá s polepy</span></td><td class=\"mono\">VZ-DPOpava-32Tr-mdpobilocervena-32Tr_battery</td><td>mdpobilocervena</td><td class=\"n\">8</td><td class=\"n\">9</td></tr><tr><td>Škoda 26 Tr<br><span class=\"pak\">MDPO, bílo-červená</span></td><td class=\"mono\">VZ-DPOpava-26Tr-mdpobilocervena-26TrDG</td><td>mdpobilocervena</td><td class=\"n\">8</td><td class=\"n\">1</td></tr></tbody></table></div>"
+  }
+ ]
+}

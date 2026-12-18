@@ -109,6 +109,22 @@ def through_legs(L, s):
     return {i for i, x in enumerate(sp['legs']) if x.get('through') and i + 1 < len(lg) and lg[i]['to'] == lg[i + 1]['fr']
             and not lg[i]['untimed'] and not lg[i + 1]['untimed']}
 
+# Oblasti rendered with the 18 Dec 2026 fixes (south fixer). (1) Timing rows use the slot's own trip: the old pick took the day's
+# first trip (every trip is 0 min off the slot mod 60 on an every-60 line), so a trip ending at the stop or an early trip timed the
+# row; on the other oblasti it also changes Kladensko 365 / 619 / 625, Mělnicko 466, Mladoboleslavsko 315 / 718 / 736, Nymbursko
+# 430 / 434 and Rakovnicko 404. (2) The stop list writes each timed stop at the shortest interval its slots repeat at, as the
+# table does (332 Neveklov said "every 120, Offset 52, Also at 112" where the table says "every 60, Offset 52"), and an empty
+# return's first stop is marked by the lines.json leg key `empty` (west's). Add an oblast here once its built cards have change lists for what moves.
+FIX_18DEC = {'benesovsko', 'pribramsko', 'praha-zapad', 'berounsko', 'rakovnicko', 'kladensko', 'melnicko', 'mladoboleslavsko',
+             'nymbursko', 'kolinsko', 'kutnohorsko', 'praha-vychod'}   # all oblasti since 18 Dec 2026 (owner session, change lists on the cards)
+# Built cards kept on the old pick (fewest moves): 315 was built on 18 Dec from the old values; its Bakov / Mnichovo Hradiště rows are
+# 87 / 98 min after Černý Most, real for the 13:40 and 14:40 trips (the new pick, 82 / 93 min, fits 15:40-17:40). Both are real minutes.
+FIX_18DEC_KEEP = {('mladoboleslavsko', '315')}
+def fix18(line): return OID in FIX_18DEC and (OID, str(line)) not in FIX_18DEC_KEEP
+# stop 1 of a stop list says 'numbered X from here' when the round's last leg has another number (north review, 18 Dec 2026: 443, 599, 694,
+# 737 + 412). Opt-in per oblast: on the other oblasti it would change their joint lines' cards (built ones included); add them with change lists.
+NORTH_STOP1 = {'melnicko', 'mladoboleslavsko', 'nymbursko'}
+
 def leg_rows(s, timed=(), stands=None, L_=None):
     stands = stands or {}
     def stand_of(stop, to):
@@ -127,7 +143,8 @@ def leg_rows(s, timed=(), stands=None, L_=None):
         if stands.get(end, {}).get('arrive'): stop += f'<br><small>{E(stands[end]["arrive"])}</small>'
         stc = (f'<td class="n"{yel(g["fr"], end, g["to"])}><b>{E(stand_of(g["fr"], end) or stand_of(g["fr"], g["to"]) or "")}</b></td>' if stands else '')
         if g['untimed']:
-            rows.append(f'<tr><td>{stop}</td>{stc}<td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable (empty return; leaves on arrival), {g["rt"]} min</td></tr>')
+            lab_ = 'leaves on arrival; takes passengers at every stop' if leg_spec(L_, s, i).get('board') else 'empty return; leaves on arrival'
+            rows.append(f'<tr><td>{stop}</td>{stc}<td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable ({lab_}), {g["rt"]} min</td></tr>')
             continue
         sets = g['set']; P_ = P
         # written at the shortest interval the slots repeat at (3 Dec 2026, 370 / 340: every 120 at 19, 56, 79, 116 is every 60 at
@@ -149,6 +166,7 @@ def leg_rows(s, timed=(), stands=None, L_=None):
         if g.get('joint'): fit += f"; set {g['joint']['moved']} min off its best fit ({slot_clock(P, g['joint']['fit'])}) so the buses turn in the shortest round"
         chk = f'<small>window slot without a real departure: {", ".join(hm(t) for t in win["empty"])}</small>' if win['empty'] else ''
         if P_ != P: fit += f"; written as every {P_}: its slots repeat every {P_} min within the every-{P} line"
+        if leg_spec(L_, s, i).get('fit'): fit = E(leg_spec(L_, s, i)['fit']); chk = ''; win = dict(win, empty=[])
         rows.append(f'<tr{" class=chk" if win["empty"] else ""}><td>{stop}</td>{stc}<td class="n sv">{P_}</td><td class="n">{off}</td><td>{also}</td><td class="fit">{fit}{chk}</td></tr>')
         # a timing point on the way (lines.json timed_stops; owner, 3 Dec 2026, Ostředek: "have there scheduled stop"): the bus
         # leaves it at the real minute (a through stop keeps the real minute, no loop rule): slot + running time to it
@@ -161,10 +179,23 @@ def leg_rows(s, timed=(), stands=None, L_=None):
             # running time put 38 rows 1-3 min off and 113 rows on minutes no slot trip has); a stop no slot trip passes
             # at a repeating minute gets no row (a timing point there would hold the bus for a departure that does not exist)
             TI = {(x['lic'], x['sp']): x for x in T.get(L_, [])}
+            if leg_spec(L_, s, i).get('only'):   # west fix 2: a joint leg (opt-in key `only`) runs other lines' trips: read them too
+                TI = {(x['lic'], x['sp']): x for l_ in dict.fromkeys([L_] + list(g.get('lines') or [])) for x in T.get(l_, [])}
             offs = []
             for s_ in g['window']['slots']:
                 cand_ = [x for x in g.get('trips', []) if min((x['d'] - s_) % P, (s_ - x['d']) % P) <= 3]
                 if not cand_: continue
+                if fix18(L_):
+                    # the slot's own trip: nearest by the minute of the interval, then by the clock; a trip that ends at the stop does
+                    # not leave it (18 Dec 2026: on every-60 lines every trip of the day is 0 min off the slot mod 60, so the day's
+                    # first trip timed the row: 846's 5:17, which ends at Loket at :27, while the buses leave Loket at :32)
+                    # 18 Dec 2026 (846 + 847): when the nearest trip ends at the stop (17:17 ends at Loket), the next nearest on the same slot
+                    # that passes it times the row (13:17, 15:17)
+                    for x_ in sorted(cand_, key=lambda x: (min((x['d'] - s_) % P, (s_ - x['d']) % P), abs(x['d'] - s_))):
+                        tt = TI.get((x_['lic'], x_['sp']))
+                        if tt and k['stop'] in tt['stops'][:-1]:
+                            ts_ = tt['times'][tt['stops'].index(k['stop'])]; offs.append((ts_ - x_['d'], s_, ts_)); break
+                    continue
                 tt = TI.get((min(cand_, key=lambda x: min((x['d'] - s_) % P, (s_ - x['d']) % P))['lic'],
                              min(cand_, key=lambda x: min((x['d'] - s_) % P, (s_ - x['d']) % P))['sp']))
                 x_ = min(cand_, key=lambda x: min((x['d'] - s_) % P, (s_ - x['d']) % P))
@@ -181,6 +212,8 @@ def leg_rows(s, timed=(), stands=None, L_=None):
             kr = sorted({x % tp for x in ks}); kt = [(x - 60) % tp for x in kr]
             def kclock(r_):
                 if 60 % tp == 0: return ':%02d' % (r_ % 60)
+                # every 480: all three clock times, as the terminal row (one time of 12:00-20:00 read as 12:55 for a 20:55 passing)
+                if tp >= 480 and fix18(L_): return slot_clock(tp, r_)
                 ts = [(x + k['rt']) % 1440 for x in lead if (x + k['rt']) % tp == r_ % tp]
                 return ' · '.join(hm(x) for x in ts) + (' …' if tp < 240 else '')
             koff = f'<span class="sv">{kt[0]}</span><small class="real">{kclock(kr[0])}</small>'
@@ -247,6 +280,11 @@ def game_block(L, sims):
 def sim_spec(L, s):
     return next((x for x in CF['lines'].get(L, {}).get('sim', []) if x.get('name') == s['name']), {})
 
+def leg_spec(L, s, i):
+    """the lines.json leg behind schedule leg i (18 Dec 2026: the opt-in keys board / empty / fit)"""
+    lg = (next((x for x in CF['lines'].get(L, {}).get('sim', []) if x.get('name') == s['name']), {}) or {}).get('legs', [])
+    return lg[i] if len(lg) == len(s['legs']) else {}
+
 def route_map(m):
     """lines.json route_map: a line whose two directions take different roads (340 Roztoky; owner, 10 Dec 2026). The way out is
     red, the way back blue, a road this service does not use dashed grey."""
@@ -282,10 +320,18 @@ def stop_list(L, s):
             if j: li.append(f'<li>{E(z)}</li>'); continue
             note = ''
             if i - 1 in thr: note = f'no time; numbered {num} from here'
-            elif g['untimed']: note = 'no time'
+            elif g['untimed']:
+                sp_ = leg_spec(L, s, i)
+                note = 'no time' + (f'; numbered {num} from here' if sp_.get('board') and num != prev else '') + ('; everyone gets off' if sp_.get('empty') else '')
             else:
-                note = f'every {P}, Offset {g["set"][0]}' + (f', Also at {", ".join(str(v) for v in g["set"][1:])}' if len(g['set']) > 1 else '')
+                P_, sets = P, g['set']
+                if fix18(L):
+                    ss = {v % P for v in sets}
+                    for p_ in range(1, P):
+                        if P % p_ == 0 and len(ss) >= 2 and {(x + p_) % P for x in ss} == ss: P_ = p_; sets = sorted({v % p_ for v in sets}); break
+                note = f'every {P_}, Offset {sets[0]}' + (f', Also at {", ".join(str(v) for v in sets[1:])}' if len(sets) > 1 else '')
                 if i: note += '; turns round' + (f', numbered {num} from here' if num != prev else '')
+                elif num != prev and OID in NORTH_STOP1: note += f'; numbered {num} from here'
             li.append(f'<li><b>{E(z)}</b> <small style="color:var(--ink2)">({E(note)})</small></li>' if i - 1 not in thr else f'<li>{E(z)} <small style="color:var(--ink2)">({E(note)})</small></li>')
     last = s['legs'][-1]['stops'][-1].split(', ')[-1]
     return (f'<p style="font-size:13px;margin-top:8px"><b>Stops to type, in order</b></p><ol style="margin:2px 0 4px;padding-left:28px;font-size:13px;columns:2 210px;column-gap:24px">{"".join(li)}</ol>'
@@ -300,7 +346,9 @@ def card(L):
             + (f' (busiest {hm(an["busiest"][0])}–{hm(an["busiest"][1])})' if an.get('busiest') and an.get('moved') else '') + '</p></div>'
             f'<div class="cnt"><b>{need}</b><span>buses needed</span></div></header>')
     n = len(x['sim'])
-    body = f'<p class="lnote"><b>{n} Simutrans line{"s" if n != 1 else ""}:</b> ' + '; '.join(f"{E(s['name'])} every {s['every']}, {s['need']} bus{'es' if s['need'] != 1 else ''}" for s in x['sim']) + '.</p>'
+    # a card whose trips are all typed on another card's Simutrans line (18 Dec 2026: 344, 379, 440, 866, 480, 692, 493, 538, 391) says so
+    if n == 0: body = '<p class="lnote"><b>0 Simutrans lines:</b> its trips are typed on another card’s Simutrans line (the note says which).</p>'
+    else: body = f'<p class="lnote"><b>{n} Simutrans line{"s" if n != 1 else ""}:</b> ' + '; '.join(f"{E(s['name'])} every {s['every']}, {s['need']} bus{'es' if s['need'] != 1 else ''}" for s in x['sim']) + '.</p>'
     if not c.get('why', '').startswith('district'): body += f'<p class="lnote"><b>Why on this sheet:</b> {E(c.get("why", ""))}.</p>'
     if x.get('note'): body += f'<p class="lnote">{E(x["note"])}</p>'
     if x.get('core'): body += f'<p class="lnote"><b>Core points:</b> {" · ".join(E(s) for s in x["core"])}</p>'
@@ -315,7 +363,8 @@ def card(L):
         dets = []; thr = through_legs(L, s)
         for i, g in enumerate(s['legs']):
             if g['untimed']: continue
-            if g['window']['empty'] or any(t['dev'] > 3 and s['window'][0] <= t['d'] < s['window'][1] for t in g.get('trips', [])):
+            if leg_spec(L, s, i).get('fit'): pass
+            elif g['window']['empty'] or any(t['dev'] > 3 and (g.get('win') or s['window'])[0] <= t['d'] < (g.get('win') or s['window'])[1] for t in g.get('trips', [])):  # west fix 2: a leg's own window
                 checks.append((L, s['name'], g, s))
             if i - 1 in thr: continue
             kt = knot_text(g, P)
@@ -328,7 +377,7 @@ def card(L):
                             + (f'<p class="win">Passes: {"; ".join(x for x in (kt, kh) if x)}</p>' if kt or kh else '') + f'<p class="win">Stops: {stops}</p>')
                 continue
             dets.append(f'<p><b>{E(g["fr"].split(", ")[-1])} →</b> real departures, whole day (at the terminal; bold = on the minute, orange = off the pattern, min off in superscript'
-                        + (f'; [brackets] = a trip that starts beyond the terminal, at its time at {E(g["knot"]["stop"])}' if g.get('knot') else '') + f'): {day_line(g)}</p>'
+                        + (f'; [brackets] = a trip that starts beyond the terminal, at its time at {E(g["knot"]["stop"])}' if g.get('knot') else '') + f'): {day_line(g) or E(leg_spec(L, s, i).get('fit', ''))}</p>'
                         + (f'<p class="win">Passes: {kt}</p>' if kt else '') + f'<p class="win">Stops: {" – ".join(E(z) for z in g["stops"])}</p>')
         # a through bus does not wait at the stop where it changes line number as at a terminal
         nowait = {f"{s['legs'][i + 1]['fr']} ({i + 2})" for i in thr} | {s['legs'][i + 1]['fr'] for i in thr if sum(g['fr'] == s['legs'][i + 1]['fr'] for g in s['legs']) == 1}
@@ -376,6 +425,7 @@ chk_rows = ''.join(f'<tr class="chk"><td>{chk_badge(L)}</td><td colspan="2"><b>C
                    for L, t, alt in CF.get('owner_checks', []))
 for L, name, g, s in checks:
     P = s['every']; W = s['window']
+    W = g.get('win') or s['window']   # a leg's own window (west fix 2)
     off = [t for t in g['trips'] if t['dev'] > 3 and W[0] <= t['d'] < W[1]]
     chk_rows += (f'<tr><td><a class="badge sm" href="#l-{E(L)}">{E(LAB(L))}</a></td><td>{E(name)}</td><td>{E(g["fr"])} → {E(g["to"].split(", ")[-1])}</td>'
                  f'<td>every {P} at {", ".join(slot_clock(P, r) for r in g["real"])}</td><td>'
@@ -386,10 +436,20 @@ gl_rows = ''
 for L in mod:
     g = GM.get(L, {}); rows = g.get('game', [])
     if not rows and LAB(L).startswith('MHD'): gl_rows += f'<tr><td><a class="badge sm" href="#l-{E(L)}">{E(LAB(L))}</a></td><td>not in the export (town line)</td><td>check it in the game</td></tr>'; continue
+    if not rows and not S[L]['sim']: gl_rows += f'<tr><td><a class="badge sm" href="#l-{E(L)}">{E(LAB(L))}</a></td><td>none</td><td>nothing to build: its trips are on another card’s Simutrans line</td></tr>'; continue
+    if not rows and CF['lines'].get(L, {}).get('game_none'): gl_rows += f'<tr><td><a class="badge sm" href="#l-{E(L)}">{E(LAB(L))}</a></td><td>none</td><td>{E(CF["lines"][L]["game_none"])}</td></tr>'; continue   # south3, 18 Dec 2026
     if not rows: gl_rows += f'<tr><td><a class="badge sm" href="#l-{E(L)}">{E(LAB(L))}</a></td><td>none</td><td>build {len(S[L]["sim"])} Simutrans line{"s" if len(S[L]["sim"]) > 1 else ""}</td></tr>'; continue
+    gtodo = CF['lines'].get(L, {}).get('game_todo', {})
     for r in rows:
         todo = (['add buses'] if not r['convoys'] else []) + (['stops differ'] if r['missing'] or r['extra'] else []) + ['set the timetable']
+        if not S[L]['sim']: todo = ['nothing to set for this card: its trips are typed on another card’s Simutrans line (the card says which)']
+        if r['name'] in gtodo: todo = [gtodo[r['name']]]
         gl_rows += f'<tr><td><a class="badge sm" href="#l-{E(L)}">{E(LAB(L))}</a></td><td>{E(r["name"])} ({r["convoys"]} buses, {E(r["state"])})</td><td>{E(", ".join(todo))}</td></tr>'
+    # a save line whose PID line has no card (Not modelled, or typed on this card's line): its row under this card (lines.json game_extra,
+    # 18 Dec 2026: 100649 under 631, 100570 under 404), so every bus in the save has an instruction
+    for gname, gtext in CF['lines'].get(L, {}).get('game_extra', {}).items():
+        r = next((r for x in GM.values() for r in x.get('game', []) if r['name'] == gname), None)
+        if r: gl_rows += f'<tr><td><a class="badge sm" href="#l-{E(L)}">{E(LAB(L))}</a></td><td>{E(r["name"])} ({r["convoys"]} buses, {E(r["state"])})</td><td>{E(gtext)}</td></tr>'
 
 # operators, types, pak
 units = []

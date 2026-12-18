@@ -1,0 +1,423 @@
+{
+ "slug": "novojicinsko",
+ "page_title": "Novojičínsko",
+ "output": "Novojičínsko.html",
+ "title": "Novojičínsko",
+ "eyebrow": "Moravskoslezský kraj · okres Nový Jičín · buses: timetable of Tuesday 15 Dec 2026, vehicles seen on Tue 20 Oct 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Nový Jičín and Studénka, the regional buses of Novojičínsko and Bílovecko, and the trains of okres Nový Jičín.",
+ "stats": [
+  [
+   "107",
+   "buses needed"
+  ],
+  [
+   "72",
+   "bus lines in Simutrans"
+  ]
+ ],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> the buses seen on each line on Tuesday 20 Oct 2026 (ODIS live map), as on the sheet of that day; there is no newer record. \"Park\" = not needed on the new timetable."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "%novojicinsko",
+     "l-601",
+     {
+      "label": "601–604"
+     }
+    ],
+    [
+     "%novojicinsko",
+     "l-611",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "%novojicinsko",
+     "l-286",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-287",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-288",
+     {
+      "label": "288 + 679 + 674"
+     }
+    ],
+    [
+     "%novojicinsko",
+     "l-370",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-371",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-374",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-376",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-379",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-613",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-614",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-615",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-616",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-618",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-619",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-620",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-621",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-622",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-623",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-625",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-626",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-628",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-629",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-632",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-634",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-635",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-638",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-641",
+     {
+      "label": "641 + 373"
+     }
+    ],
+    [
+     "%novojicinsko",
+     "l-643",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-644",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-646",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-653",
+     {
+      "label": "653 + 663"
+     }
+    ],
+    [
+     "%novojicinsko",
+     "l-655",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-656",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-657",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-659",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-660",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-661",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-662",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-665",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-667",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-670",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-671",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-672",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-673",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-677",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-689",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-690",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-691",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-692",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-693",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-696",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-697",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-698",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-699",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-908",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-927",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-929",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-987",
+     {}
+    ],
+    [
+     "%novojicinsko",
+     "l-988",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-odis",
+     "o-s34h"
+    ],
+    [
+     "trains-odis",
+     "o-s3"
+    ],
+    [
+     "trains-odis",
+     "o-s8"
+    ],
+    [
+     "trains-odis",
+     "o-s31"
+    ],
+    [
+     "trains-odis",
+     "o-s32"
+    ],
+    [
+     "trains-odis",
+     "o-s34"
+    ],
+    [
+     "trains-odis",
+     "o-s33"
+    ],
+    [
+     "trains-odis",
+     "o-s33v"
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\"><b>601:</b> the Nový Jičín town lines are one Simutrans line, 601–604, with three buses running 602, 601, 604 and 603 in turn, as ARRIVA ran them on 20 Oct (three buses leave the bus station at :10 every hour). The other way: four separate town lines, one bus each (a fourth bus, which ARRIVA does not run).</p><p class=\"sub\"><b>698:</b> every 120 with four slots each way, all on the minute (Nový Jičín 13:10, 13:30, 14:20, 14:45; Kopřivnice 13:15, 13:35, 14:15, 14:35), the busiest hours 13:10–15:10 around the Tatra shift change; four buses, as four were seen. The other way: one slot each way every 60, two buses; most shift-change departures then fall off the pattern.</p><p class=\"sub\"><b>618:</b> every 120 with three slots each way, all on the minute (Fulnek 14:10, 14:45, 15:25; Nový Jičín 14:00, 14:35, 15:12): the three rounds of 62-1010, 62-3007 and 62-1005; three buses. The other way: every 72 with one slot each way (Fulnek 14:10, 15:22; Nový Jičín 14:00, 15:12), two buses; 14:45 and 14:35 fall off the pattern.</p><p class=\"sub\"><b>620 Pohoř:</b> every 180 with one slot each way, on the minute (Nový Jičín 15:15, Pohoř 13:20), one bus as published; 14:00 and 14:48 are off the pattern. The other way: every 120 with two slots each way, all on the minute (Nový Jičín 14:00, 15:15; Pohoř 13:20, 14:48), three buses.</p><p class=\"sub\"><b>370:</b> every 90 with one slot each way (Dubina 16:19, Řepiště 16:02), two buses. The other way: every 240 (Dubina 16:19, Řepiště 17:02), one bus; Řepiště then gets a bus every 4 h.</p><p class=\"sub\"><b>653:</b> 653 Kopřivnice is the Kopřivnice town loop (station – Kolonie – Družební – station) every 30, line 663 since 13 Dec. The other way: leave the loop out (its stops are on other Kopřivnice lines only in part).</p><p class=\"sub\"><b>626:</b> Studénka, Butovice, Vagónka hl.vrát. (the works gate) is left out: its four afternoon trips (623, 626) are at irregular times, none on the typed minutes; Vagónka vrát.2 beside it is on 611. The other way: a line 626 Vagónka every 480 (Nový Jičín 14:05 → Bílovec past the gate), one more bus.</p><p class=\"sub\"><b>655:</b> 655 and 659 stay two lines (655 every 120 with three slots each way, two buses; 659 every 120 with two slots, one bus), although the 655 buses run the 659 trips between their own. The other way: one line 655 + 659 every 160 (u škol → točna → u škol → Ráztoka → u škol), one bus for 659 and one 655 round; the 655 trips it does not carry stay on 655.</p><p class=\"sub\">Typed departures with no real bus within 3 minutes in the model hours:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>601–604</b> from Nový Jičín, autobusové nádraží: no real bus within 3 minutes of 17:10.</li><li><b>601–604</b> from Nový Jičín, autobusové nádraží: no real bus within 3 minutes of 17:10.</li></ul>"
+  },
+  {
+   "id": "changes",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"changes\">In the game: changes since the sheet of 20 Oct 2026</h2><p class=\"sub\">What to type for the lines already in the game. Lines not named here need nothing.</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l-286\"><a href=\"#l-286\">286</a><ul><li><b>286</b>: stops točna → Svinov, nádraží: remove Ostrava, Poruba, Opavská; stops Svinov, nádraží → točna: remove Ostrava, Poruba, Opavská.</li></ul></li><li id=\"chg-l-287\"><a href=\"#l-287\">287</a><ul><li><b>287</b>: stops has.zbroj. → Svinov, nádraží: add Ostrava, Poruba, Opavská after Velká Polom, autobusová stanice.</li></ul></li><li id=\"chg-l-288\"><a href=\"#l-288\">288</a><ul><li><b>288 + 679</b>: typed into your game line 288; retype the schedule as the card shows: 4 entries, every 240 (Svinov, nádraží every 240, offset 124, střed every 240, offset 164, Svinov, nádraží every 240, offset 219, střed every 240, offset 64); it was 2 entries (střed every 120, offset 59, Svinov, nádraží every 120, offset 3); stops: new Olbramice, kostel, Olbramice, hostinec, Klimkovice, Josefovice, Jednota, Klimkovice, Josefovice, rozcestí, Klimkovice, centrum, Klimkovice, starý hřbitov, Vřesina, Mexiko, Vřesina, u potoka, Vřesina, kaple, Vřesina, samoobsluha, Vřesina, hřbitov, Ostrava, Poruba, Vřesinská, Ostrava, Poruba, Fakultní nemocnice, Ostrava, Poruba, VŠB-TUO.</li><li><b>674 + 288</b>: typed into your game line 679; retype the schedule as the card shows: 2 entries, every 240 (Svinov, nádraží every 240, offset 43, also at 173, střed every 240, offset 79, also at 209); it was 2 entries (střed every 180, offset 164, Svinov, nádraží every 180, offset 39); stops: new Ostrava, Poruba, PZ, Klimkovice, Václavovice, Klimkovice, hřbitov, Čavisov, obecní úřad, Dolní Lhota,, Dolní Lhota, has.zbroj., Dolní Lhota, křižovatka, Velká Polom, kaple, Velká Polom, autobusová stanice, Ostrava, Poruba, Opavská, Ostrava, Pustkovec, Pustkovecká; no longer Klimkovice, starý hřbitov, Vřesina, Mexiko, Vřesina, u potoka, Vřesina, kaple, Vřesina, samoobsluha, Vřesina, hřbitov, Ostrava, Poruba, Vřesinská.</li><li>Card 679 is gone: 679 is part of the Simutrans lines 288 + 679 and 674 + 288 (the buses switch at Zbyslavice).</li></ul></li><li id=\"chg-l-374\"><a href=\"#l-374\">374</a><ul><li><b>374</b>: Svinov, mosty → požární zbrojnice: every 120, offset 24, also at 80 → every 60, offset 29; požární zbrojnice → Svinov, mosty: every 120, offset 31, also at 94 → every 60, offset 34.</li></ul></li><li id=\"chg-l-613\"><a href=\"#l-613\">613</a><ul><li><b>613</b>: stops náměstí → železniční stanice: remove Fulnek, Děrné, střed; remove Fulnek, Jílovec, střed.</li><li><b>613 Jílovec</b>: a new Simutrans line, every 480, 1 bus: build it as the card shows (30 stops).</li></ul></li><li id=\"chg-l-614\"><a href=\"#l-614\">614</a><ul><li><b>614</b>: stops autobusová stanice → autobusové nádraží: add Šenov u N.Jičína, Jeremenkova after Šenov u N.Jičína, autoservis; stops autobusové nádraží → autobusová stanice: add Šenov u N.Jičína, Jeremenkova after Nový Jičín, autobusové nádraží.</li></ul></li><li id=\"chg-l-615\"><a href=\"#l-615\">615</a><ul><li><b>615</b>: stops autobusové nádraží → Heltinov: add Šenov u N.Jičína, Jeremenkova after Nový Jičín, autobusové nádraží; add Odry, Tř.Osvobození after Odry, autobusová stanice; remove Odry, Dobešov, dolní konec, Odry, Dobešov, restaurace; stops Heltinov → autobusové nádraží: add Odry, Dobešov, restaurace, Odry, Dobešov, dolní konec after Spálov, pod kopcem; remove Odry, Tř.Osvobození, Odry, ZŠ Komenského; add Šenov u N.Jičína, Jeremenkova after Šenov u N.Jičína, autoservis.</li></ul></li><li id=\"chg-l-618\"><a href=\"#l-618\">618</a><ul><li><b>618</b>: stops železniční stanice → autobusové nádraží: add Šenov u N.Jičína, Jeremenkova after Šenov u N.Jičína, autoservis; stops autobusové nádraží → železniční stanice: add Šenov u N.Jičína, Jeremenkova after Nový Jičín, autobusové nádraží.</li></ul></li><li id=\"chg-l-620\"><a href=\"#l-620\">620</a><ul><li><b>620</b>: stops autobusové nádraží → autobusová stanice: add Šenov u N.Jičína, Jeremenkova after Nový Jičín, autobusové nádraží; stops autobusová stanice → autobusové nádraží: add Odry, ZŠ Komenského after Odry, autobusová stanice; add Vražné, Emauzy, Vražné, Hynčice, Vražné, U hřiště, Vražné, pošta, Vražné, restaurace after Odry, náměstí; remove Mankovice, kafilerie; add Šenov u N.Jičína, Jeremenkova after Šenov u N.Jičína, autoservis.</li><li><b>620 Pohoř</b>: stops autobusové nádraží → Pohoř, dolní konec: add Šenov u N.Jičína, Jeremenkova after Nový Jičín, autobusové nádraží; stops Pohoř, dolní konec → autobusové nádraží: add Šenov u N.Jičína, Jeremenkova after Šenov u N.Jičína, autoservis.</li></ul></li><li id=\"chg-l-621\"><a href=\"#l-621\">621</a><ul><li><b>621</b>: autobusové nádraží → Frýdek, autobusové nádraží: every 160, offset 56, also at 86 → every 160, offset 51, also at 81; stops autobusové nádraží → Frýdek, autobusové nádraží: add Nový Jičín, Suvorovova Tech.služby, Příbor, Šibeňák after Nový Jičín, Suvorovova Správa silnic; Frýdek, autobusové nádraží → autobusové nádraží: every 160, offset 15, also at 145 → every 160, offset 15, also at 150; stops Frýdek, autobusové nádraží → autobusové nádraží: add Příbor, Šibeňák after Příbor, u kostela.</li><li><b>621 Ostrava</b>: stops autobusové nádraží → Mor.Ostrava, Náměstí Republiky: add Příbor, Šibeňák after Nový Jičín, Suvorovova Tech.služby; remove Nový Jičín, Hasičská zbrojnice, Nový Jičín, průmyslový park; remove Hukvaldy, Rychaltice, pod mostem; Mor.Ostrava, Náměstí Republiky → autobusové nádraží: every 120, offset 17 → every 120, offset 14; stops Mor.Ostrava, Náměstí Republiky → autobusové nádraží: add Příbor, Šibeňák, Sedlnice, Borovec, Libhošť, Malá Vídeň, Libhošť, u kovárny, Libhošť, restaurace u Leidů, Libhošť, transformátor, Nový Jičín, Sirné lázně, Nový Jičín, průmyslový park, Nový Jičín, Hasičská zbrojnice, Nový Jičín, Suvorovova Tech.služby after Příbor, u kostela.</li></ul></li><li id=\"chg-l-623\"><a href=\"#l-623\">623</a><ul><li><b>623</b>: stops Dělnický dům → autobusové nádraží: remove Studénka, Butovice, Vagónka hl.vrát..</li></ul></li><li id=\"chg-l-625\"><a href=\"#l-625\">625</a><ul><li><b>625</b>: stops autobusové nádraží → restaurace Beseda: add Šenov u N.Jičína, Jeremenkova after Nový Jičín, autobusové nádraží; stops restaurace Beseda → autobusové nádraží: add Šenov u N.Jičína, Jeremenkova after Šenov u N.Jičína, autoservis.</li><li><b>625 Tísek</b>: stops autobusové nádraží → obecní úřad: add Šenov u N.Jičína, Jeremenkova after Nový Jičín, autobusové nádraží; add Bílovec, Údolí mladých, Bílovec, Lubojaty, dvůr, Bílovec, Lubojaty, rozcestí Bílovec, Bílovec, Lubojaty, Niva after Bílovec, požární zbrojnice; remove Tísek, u kostela; stops obecní úřad → autobusové nádraží: add Šenov u N.Jičína, Jeremenkova after Šenov u N.Jičína, autoservis.</li></ul></li><li id=\"chg-l-626\"><a href=\"#l-626\">626</a><ul><li><b>626</b>: stops autobusové nádraží → restaurace Beseda: add Šenov u N.Jičína, Jeremenkova after Nový Jičín, autobusové nádraží; stops restaurace Beseda → autobusové nádraží: add Šenov u N.Jičína, Jeremenkova after Šenov u N.Jičína, autoservis.</li></ul></li><li id=\"chg-l-628\"><a href=\"#l-628\">628</a><ul><li><b>628</b>: stops železniční stanice → Dubina: add Bravantice, transformátor, Bravantice, u mostu after Bravantice, rozcestí Bílovec.</li></ul></li><li id=\"chg-l-629\"><a href=\"#l-629\">629</a><ul><li><b>629</b>: restaurace Beseda → autobusové nádraží: every 180, offset 37 → every 180, offset 47; stops restaurace Beseda → autobusové nádraží: add Šenov u N.Jičína, Jeremenkova after Šenov u N.Jičína, autoservis; stops autobusové nádraží → restaurace Beseda: add Šenov u N.Jičína, Jeremenkova after Nový Jičín, autobusové nádraží.</li></ul></li><li id=\"chg-l-634\"><a href=\"#l-634\">634</a><ul><li><b>634</b>: stops u škol → autobusové nádraží: add Kopřivnice, Lubina, rozcestí after Kopřivnice, Vlčovice, Zábřežky; remove Kopřivnice, Erich Jaeger, Kopřivnice, DURA, Kopřivnice, Tatra vrát.2.</li></ul></li><li id=\"chg-l-638\"><a href=\"#l-638\">638</a><ul><li><b>638</b>: retype the schedule as the card shows: 2 entries, every 120 (autobusové nádraží every 120, offset 42, Rychaltice, pod mostem every 120, offset 78); it was 2 entries (autobusové nádraží every 180, offset 133, Dolní Sklenov, rozcestí every 180, offset 170); stops: new Příbor, Hájov, U Matulů, Příbor, Hájov, Brus, Příbor, Hájov, rozcestí, Hukvaldy, Rychaltice, pod mostem; no longer Kopřivnice, náměstí, Kopřivnice, restaurace Pod kaštany, Kopřivnice, Alšova, Hukvaldy, Drážky, Hukvaldy, hotel, Hukvaldy, Dolní Sklenov, rozcestí.</li></ul></li><li id=\"chg-l-641\"><a href=\"#l-641\">641</a><ul><li><b>373 + 641</b>: typed into your game line 373; retype the schedule as the card shows: 2 entries, every 60 (autobusové nádraží every 60, offset 37, Dubina every 60, offset 44); it was 2 entries (Dubina every 60, offset 19, autobusové nádraží every 120, offset 42, also at 97); stops: new Petřvald, kino, Petřvald, Vysocký, Petřvald, Dvorek, Mošnov, kulturní dům, Mošnov, mlýn, Skotnice, Skorotín, Skotnice, Stikovec, Skotnice, na dálnici, Příbor, u Volného, Příbor, Štramberská, Příbor, kolonie, Příbor, točna, Závišice, Paseky, Závišice, rozcestí Příbor Palička, Kopřivnice, kolonie; buses 3 → 2; park 6Z9 6492.</li><li><b>641 + 373</b>: typed into your game line 641; retype the schedule as the card shows: 2 entries, every 60 (autobusové nádraží every 60, offset 24, Dubina every 60, offset 19); it was 2 entries (autobusové nádraží every 60, offset 24, Dubina every 60, offset 59); stops: new Petřvald, škola, Trnávka, požární zbrojnice, Trnávka, Jednota, Trnávka, dvorek, Kateřinice, u dubu, Kateřinice, požární zbrojnice, Kateřinice, garáž ČSAD, Kateřinice, horní konec, Příbor, Hájov, rozcestí, Příbor, Hájov, Brus, Příbor, Hájov, U Matulů, Příbor, Hájov, kaple, Příbor, Hájov, ČSSS, Příbor, Tatra, Příbor, železniční stanice, Kopřivnice, Lubina, Na Holotě, Kopřivnice, Lubina, rozcestí, Kopřivnice, Čs.armády; buses 3 → 2; park 63-1333.</li><li>Card 373 is gone: 373 is part of 641 + 373 and 373 + 641 (the buses switch at Dubina and Kopřivnice).</li></ul></li><li id=\"chg-l-643\"><a href=\"#l-643\">643</a><ul><li><b>643</b>: stops autobusové nádraží → rozcestí k pískovně: add Příbor, Štramberská after Příbor, kolonie; add Příbor, Šibeňák after Příbor, u škol; stops obecní úřad → autobusové nádraží: add Příbor, Šibeňák after Sedlnice, ZD; add Příbor, Štramberská after Příbor, u škol.</li></ul></li><li id=\"chg-l-653\"><a href=\"#l-653\">653</a><ul><li><b>653</b>: retype the schedule as the card shows: 2 entries, every 120 (autobusové nádraží every 120, offset 14, u škol every 120, offset 54); it was 3 entries (autobusové nádraží every 120, offset 14, železniční stanice every 0, u škol every 120, offset 54); stops: new Kopřivnice, Erich Jaeger, Kopřivnice, DURA, Kopřivnice, Tatra vrát.2; no longer Frenštát p.Radh., Continental, Frenštát p.Radh., železniční stanice; buses 2 → 1.</li><li><b>653 Continental</b>: a new Simutrans line, every 480, 1 bus: build it as the card shows (36 stops).</li><li><b>653 Kopřivnice</b>: nothing to type: since 13 Dec the trips run as line 663.</li></ul></li><li id=\"chg-l-656\"><a href=\"#l-656\">656</a><ul><li><b>656</b>: stops u škol → Bystré, Maralův kopec: add Frenštát p.Radh., Bezručova, Frenštát p.Radh., mech.stř., Trojanovice, restaurace u Balitů, Trojanovice, hotel Beskyd, Trojanovice, pod Dílem after Frenštát p.Radh., železniční stanice; remove Frenštát p.Radh., u Braunů; stops Bystré, Maralův kopec → u škol: add Frenštát p.Radh., u Braunů after Trojanovice, u Bartoňů; remove Trojanovice, pod Dílem, Trojanovice, hotel Beskyd, Trojanovice, restaurace u Balitů, Frenštát p.Radh., mech.stř., Frenštát p.Radh., Bezručova.</li></ul></li><li id=\"chg-l-657\"><a href=\"#l-657\">657</a><ul><li><b>657</b>: stops u škol → zahradnictví: Pstruží, rozcestí Frýdlant is now called Pstruží, rozcestí (same place; rename it or leave it); stops zahradnictví → u škol: Pstruží, rozcestí Frýdlant is now called Pstruží, rozcestí (same place; rename it or leave it).</li><li><b>657 Kunčice</b>: železniční stanice → u škol: every 120, offset 5 → every 120, offset 105; stops železniční stanice → u škol: add Kunčice p.Ondřejníkem, Rákovec, Kunčice p.Ondřejníkem, kostel, Kunčice p.Ondřejníkem, Hučadlo, Kunčice p.Ondřejníkem, u lávky, Tichá, u mostu, Tichá, u Adamce, Tichá, kulturní dům, Tichá, restaurace Fojtství, Tichá, u hřbitova, Frenštát p.Radh., Místecká after Frenštát p.Radh., Žuchov; remove Frenštát p.Radh., Na špici, Frenštát p.Radh., požární zbrojnice.</li></ul></li><li id=\"chg-l-662\"><a href=\"#l-662\">662</a><ul><li><b>662</b>: retype the schedule as the card shows: 2 entries, every 90 (Frýdek, autobusové nádraží every 90, offset 62, autobusové nádraží every 90, offset 16); it was 2 entries (autobusové nádraží every 120, offset 102, Frýdek, autobusové nádraží every 120, offset 62).</li></ul></li><li id=\"chg-l-667\"><a href=\"#l-667\">667</a><ul><li><b>667</b>: stops Heřmanice, točna → autobusové nádraží: remove Jeseník n.Odrou, Blahutovice, restaurace.</li></ul></li><li id=\"chg-l-670\"><a href=\"#l-670\">670</a><ul><li><b>670</b>: autobusové nádraží → Dubina: every 120, offset 4, also at 54 → every 120, offset 4, also at 49; stops autobusové nádraží → Dubina: add Mošnov, Malá Strana, Mošnov, u kruháče after Mošnov, PZ BEHR; add Petřvald, Vysocký, Petřvald, kino, Petřvald, náměstí, Petřvald, u Ševčíků, Petřvald, u Klimků after Mošnov, Airport nádraží.</li></ul></li><li id=\"chg-l-671\"><a href=\"#l-671\">671</a><ul><li><b>671</b>: stops U Kostela → Svinov, mosty: add Bílovec, Lubojaty, rozcestí Bílovec after Bílovec, Lubojaty, Niva.</li></ul></li><li id=\"chg-l-677\"><a href=\"#l-677\">677</a><ul><li><b>677</b>: stops autobusové nádraží → Svinov, nádraží: add Šenov u N.Jičína, Jeremenkova after Nový Jičín, autobusové nádraží; stops Svinov, nádraží → autobusové nádraží: add Klimkovice, Josefovice, rozcestí after Klimkovice, centrum; remove Klimkovice, u rybníčku, Olbramice, rozcestí, Bravantice, hřbitov, Bravantice, u mostu, Bravantice, transformátor; add Šenov u N.Jičína, Jeremenkova after Šenov u N.Jičína, autoservis.</li></ul></li><li id=\"chg-l-690\"><a href=\"#l-690\">690</a><ul><li><b>690</b>: autobusové nádraží → Tymphany: every 96, offset 29 → every 120, offset 49; Tymphany → autobusové nádraží: every 96, offset 75 → every 120, offset 99.</li></ul></li><li id=\"chg-l-691\"><a href=\"#l-691\">691</a><ul><li><b>691</b>: restaurace Beseda → Veselí, horní konec: every 480, offset 285 → every 480, offset 292.</li></ul></li><li id=\"chg-l-697\"><a href=\"#l-697\">697</a><ul><li><b>697</b>: stops autobusové nádraží → autobusové nádraží: Hodslavice, nákupní středisko is now called Hodslavice, rod.dům Fr.Palackého (same place; rename it or leave it); stops autobusové nádraží → autobusové nádraží: Hodslavice, nákupní středisko is now called Hodslavice, rod.dům Fr.Palackého (same place; rename it or leave it).</li></ul></li><li id=\"chg-l-698\"><a href=\"#l-698\">698</a><ul><li><b>698</b>: stops autobusové nádraží → autobusové nádraží: add Kopřivnice, Čs.armády after Kopřivnice, kolonie; remove Kopřivnice, železniční stanice, Kopřivnice, Kaufland; stops autobusové nádraží → autobusové nádraží: add Nový Jičín, Hasičská zbrojnice, Nový Jičín, Suvorovova Tech.služby, Nový Jičín, Suvorovova Správa silnic, Nový Jičín, Autopal after Nový Jičín, průmyslový park; remove Nový Jičín, Hřbitovní domov důchodců, Nový Jičín, Hřbitovní nákupní středisko, Nový Jičín, Riegrova, Nový Jičín, Bezručova.</li></ul></li><li id=\"chg-l-927\"><a href=\"#l-927\">927</a><ul><li><b>927</b>: retype the schedule as the card shows: 4 entries, every 360 (autobusové nádraží every 360, offset 0, autobusová stanice every 360, offset 53, autobusové nádraží every 360, offset 180, autobusová stanice every 360, offset 239); it was 2 entries (autobusové nádraží every 180, offset 0, autobusová stanice every 180, offset 59); stops: new Nový Jičín, Palackého gymnázium, Nový Jičín, Palackého garáže, Nový Jičín, Loučka, Koruna; no longer Hranice, Tř.1.máje, Hranice, Slávie.</li></ul></li><li id=\"chg-l-929\"><a href=\"#l-929\">929</a><ul><li><b>929</b>: stops autobusová stanice → CTP zadní brána: remove Hranice, pošta.</li></ul></li><li id=\"chg-l-987\"><a href=\"#l-987\">987</a><ul><li><b>987</b>: stops autobusové nádraží → autobusová stanice: Hodslavice, nákupní středisko is now called Hodslavice, rod.dům Fr.Palackého (same place; rename it or leave it); stops autobusová stanice → autobusové nádraží: Hodslavice, nákupní středisko is now called Hodslavice, rod.dům Fr.Palackého (same place; rename it or leave it).</li></ul></li><li id=\"chg-l-988\"><a href=\"#l-988\">988</a><ul><li><b>988</b>: stops autobusová stanice → autobusové nádraží: add Starý Jičín, náměstí after Starý Jičín, škola.</li></ul></li></ul>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Studénka, Butovice, Vagónka hl.vrát.</b> (623, 626): the main gate of the Vagónka works: four afternoon trips of 623 and 626 (13:08, 13:31, 14:05, 14:17), none at the typed minutes; Vagónka vrát.2 beside it is on 611 (To check).</li><li><b>Frýdek-Místek, Místek, Bezručova</b> (980): 980 is on the Frýdecko · Těšínsko sheet, which models it with its Frýdek-Místek stops.</li><li><b>265:</b> Opava – Hradec – Skřipov – Bílovec: three trips each way a day (13:32, 15:32 from Opava; 14:20 from Bílovec). Skřipov is on 671, the Opava end on the Opavsko lines.</li><li><b>331:</b> Shift line Ostrava, Přívoz – Mošnov, Airport (4:50, 5:40, 12:50, 20:55; back 14:10). Its stops are on 632, 670 and the Ostrava lines.</li><li><b>372:</b> Shift trips Brušperk – Ostrava, Náměstí Republiky (4:40, 5:10, 12:40, 20:37; back 6:32, 14:35, 22:42). Its stops are on 371, 374 and 376.</li><li><b>633:</b> Kopřivnice – Veřovice – Bordovice – Frenštát: 8 trips, 3 in the afternoon at irregular times (13:00, 14:03, back 14:52). Its stops are on 634, 690 and 696.</li><li><b>636:</b> Two trips a day (Kopřivnice – Tichá – Kozlovice). Its stops are on 637 and 653.</li><li><b>637:</b> Kopřivnice – Tichá – Kozlovice – Lhotka: 10 trips a day at irregular times (13:13, 15:03, 16:32, 17:13 in the afternoon). Its stops are on 653, 371 and the Frýdecko lines.</li><li><b>639:</b> One morning trip (7:00).</li><li><b>645:</b> Ženklava – Štramberk: 7 trips, two in the afternoon (12:53, 14:28). Its stops are on 644 and 646.</li><li><b>649:</b> Bílovec – Studénka – Příbor – Kopřivnice: 12 trips at irregular times. Its stops are on 626, 643 and 699.</li><li><b>664:</b> Four trips a day (Frenštát – Kopřivnice – Příbor – Mošnov – Ostrava; 15:32 from Ostrava in the afternoon). Its stops are on 653, 641 and 670.</li><li><b>666:</b> Three trips a day, none in the afternoon (Nový Jičín – Starý Jičín, Heřmanice). Heřmanice is on 667.</li><li><b>675:</b> Shift line Skřipov – Těškovice – Klimkovice – Ostrava, Vítkovice (4:07, 12:10, 20:10; back 6:38, 14:30, 22:37). Its stops are on 671 and the Ostrava lines.</li><li><b>695:</b> Two morning trips (6:35, 6:46).</li><li><b>373:</b> on the card of 641. 373 is part of 641 + 373 and 373 + 641 (the buses switch at Dubina and Kopřivnice).</li><li><b>602:</b> on the card of 601. part of 601–604.</li><li><b>603:</b> on the card of 601. part of 601–604.</li><li><b>604:</b> on the card of 601. part of 601–604.</li><li><b>651:</b> on the card of 657. 651 is carried by 657 Kunčice.</li><li><b>663:</b> on the card of 653. 663 is the Kopřivnice town loop, 653 Kopřivnice (licence 883653 until 12 Dec, 883663 since 13 Dec).</li><li><b>674:</b> on the card of 288. 674 is part of 674 + 288 (its buses go back from Zbyslavice as 288).</li><li><b>679:</b> on the card of 288. 679 is part of the Simutrans lines 288 + 679 and 674 + 288 (the buses switch at Zbyslavice).</li><li><b>Lines on other sheets:</b> 351, 355, 980 and 985 are Frýdecko-Místecko lines on the Frýdecko · Těšínsko sheet (since 13 Dec 351 and 355 have no Novojičínsko licence at all). 261, 263, 270, 285 and 678 are on the Opavsko sheet. 655 is modelled here.</li><li><b>261:</b> on the card of 261 (Opavsko sheet); its 6 Transdev trips Nový Jičín – Fulnek (882261) are on no card yet.</li><li><b>678:</b> on the card of 678 (Opavsko sheet); its 17 Transdev trips Fulnek / Vítkov – Ostrava, Svinov (884678) are on no card yet.</li><li><b>355:</b> on the card of 355 (Frýdecko · Těšínsko sheet); since 13 Dec it has only the Frýdek-Místek licence 863355.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "html": "<h2 id=\"depots\">Operators</h2><div class=\"depots\"><div class=\"depot\"><header><h3>Z-Group, pr. Kopřivnice</h3><b class=\"core\">50</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1002\"><b>63-1002</b> · line 670</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1003\"><b>63-1003</b> · line 635</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1004\"><b>63-1004</b> · line 699</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1006\"><b>63-1006</b> · line 376</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1007\"><b>63-1007</b> · line 646</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1008\"><b>63-1008</b> · line 370</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1010\"><b>63-1010</b> · line 638</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1201\"><b>63-1201</b> · line 644</span><span class=\"vt\">Scania Citywide LE 12M CNG · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1203\"><b>63-1203</b> · line 655</span><span class=\"vt\">Scania Citywide LE 12M CNG · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1204\"><b>63-1204</b> · line 634</span><span class=\"vt\">Scania Citywide LE 12M CNG · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1206\"><b>63-1206</b> · line 670</span><span class=\"vt\">Scania Citywide LE 12M CNG · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1207\"><b>63-1207</b> · line 656</span><span class=\"vt\">Scania Citywide LE 12M CNG · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1211\"><b>63-1211</b> · line 927</span><span class=\"vt\">Scania Citywide LE 12M CNG · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1303\"><b>63-1303</b> · line 660</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1304\"><b>63-1304</b> · line 657 Kunčice</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1305\"><b>63-1305</b> · line 659</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1306\"><b>63-1306</b> · line 376</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1307\"><b>63-1307</b> · line 634</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1310\"><b>63-1310</b> · line 641 + 373</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1311\"><b>63-1311</b> · line 646</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1312\"><b>63-1312</b> · line 635</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1314\"><b>63-1314</b> · line 653 Kopřivnice</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1316\"><b>63-1316</b> · line 621 Ostrava</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1318\"><b>63-1318</b> · line 662</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1321\"><b>63-1321</b> · line 379</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1322\"><b>63-1322</b> · line 698</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1323\"><b>63-1323</b> · line 621 Ostrava</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1324\"><b>63-1324</b> · line 670</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1325\"><b>63-1325</b> · line 657</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1327\"><b>63-1327</b> · line 696</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1329\"><b>63-1329</b> · line 373 + 641</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1330\"><b>63-1330</b> · line 370</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1331\"><b>63-1331</b> · line 661</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1332\"><b>63-1332</b> · line 698</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1334\"><b>63-1334</b> · line 621</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1335\"><b>63-1335</b> · line 373 + 641</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1336\"><b>63-1336</b> · line 371</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1338\"><b>63-1338</b> · line 374</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1340\"><b>63-1340</b> · line 698</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1341\"><b>63-1341</b> · line 646</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1344\"><b>63-1344</b> · line 690</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1346\"><b>63-1346</b> · line 374</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1347\"><b>63-1347</b> · line 655</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1348\"><b>63-1348</b> · line 699</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1349\"><b>63-1349</b> · line 698</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1350\"><b>63-1350</b> · line 643</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1351\"><b>63-1351</b> · line 653 Continental</span><span class=\"vt\">Setra S 415 LE business · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1401\"><b>63-1401</b> · line 653</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1402\"><b>63-1402</b> · line 632</span><span class=\"vt\">SOR CNG 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1403\"><b>63-1403</b> · line 641 + 373</span><span class=\"vt\">SOR CNG 12 · 12 m</span></li></ul></div><div class=\"depot\"><header><h3>Transdev Morava, pr. Nový Jičín</h3><b class=\"core\">36</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1002\"><b>62-1002</b> · line 667</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1004\"><b>62-1004</b> · line 677</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1005\"><b>62-1005</b> · line 908</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1006\"><b>62-1006</b> · line 615</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1007\"><b>62-1007</b> · line 626</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1008\"><b>62-1008</b> · line 615</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1010\"><b>62-1010</b> · line 618</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1011\"><b>62-1011</b> · line 625</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1012\"><b>62-1012</b> · line 696</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1013\"><b>62-1013</b> · line 987</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1015\"><b>62-1015</b> · line 614</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1017\"><b>62-1017</b> · line 988</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1018\"><b>62-1018</b> · line 929</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1019\"><b>62-1019</b> · line 620</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1020\"><b>62-1020</b> · line 621</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1021\"><b>62-1021</b> · line 620 Pohoř</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1023\"><b>62-1023</b> · line 625 Tísek</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1024\"><b>62-1024</b> · line 987</span><span class=\"vt\">SOR CN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1101\"><b>62-1101</b> · line 677</span><span class=\"vt\">SOR CNG 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1103\"><b>62-1103</b> · line 697</span><span class=\"vt\">SOR CNG 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1104\"><b>62-1104</b> · line 696</span><span class=\"vt\">SOR CNG 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1106\"><b>62-1106</b> · line 620</span><span class=\"vt\">SOR CNG 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-1108\"><b>62-1108</b> · line 622</span><span class=\"vt\">SOR CNG 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-3002\"><b>62-3002</b> · line 689</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-3003\"><b>62-3003</b> · line 691</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-3004\"><b>62-3004</b> · line 697</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-3005\"><b>62-3005</b> · line 618</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-3006\"><b>62-3006</b> · line 665</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-3007\"><b>62-3007</b> · line 618</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-3009\"><b>62-3009</b> · line 988</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-3010\"><b>62-3010</b> · line 619</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-3011\"><b>62-3011</b> · line 625</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-3012\"><b>62-3012</b> · line 623</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-3014\"><b>62-3014</b> · line 616</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"62-9904\"><b>62-9904</b> · line 611</span><span class=\"vt\">SOR BN 12 · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-1010\"><b>83-1010</b> · line 614</span><span class=\"vt\">SOR CN 12 · 12 m</span></li></ul></div><div class=\"depot\"><header><h3>Transdev Morava, pr. Ostrava</h3><b class=\"core\">17</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-0002\"><b>64-0002</b> · line 287</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-0003\"><b>64-0003</b> · line 286 Hradec</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-1001\"><b>64-1001</b> · line 628</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-1004\"><b>64-1004</b> · line 286</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-1005\"><b>64-1005</b> · line 288 + 679</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-1009\"><b>64-1009</b> · line 672</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-1010\"><b>64-1010</b> · line 286</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-1012\"><b>64-1012</b> · line 629</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-1016\"><b>64-1016</b> · line 671</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-1018\"><b>64-1018</b> · line 692</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-1019\"><b>64-1019</b> · line 287 Pustá Polom</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 12 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-2003\"><b>64-2003</b> · line 674 + 288</span><span class=\"vt\">SOR CN 10,5 · 10.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-2103\"><b>64-2103</b> · line 613</span><span class=\"vt\">SOR CNG 10,5 · 10.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-2107\"><b>64-2107</b> · line 671</span><span class=\"vt\">SOR CNG 10,5 · 10.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-3001\"><b>64-3001</b> · line 613</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-3002\"><b>64-3002</b> · line 673</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"64-3004\"><b>64-3004</b> · line 693</span><span class=\"vt\">SOR CN 9,5 · 9.5 m</span></li></ul></div><div class=\"depot\"><header><h3>ARRIVA busy Nový Jičín</h3><b class=\"core\">3</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"02\"><b>02</b> · line 601–604</span><span class=\"vt\">SOR EBN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"03\"><b>03</b> · line 601–604</span><span class=\"vt\">SOR EBN 9,5 · 9.5 m</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"7577\"><b>7577</b> · line 601–604</span><span class=\"vt\">SOR BN 10,5 · 10.5 m</span></li></ul></div></div>"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "html": "<h2 id=\"pak\">Pak128 objects</h2><p class=\"sub\">Package VZ-ODIS-bus for the regional buses, VZ-MHDNovyJicin-bus and VZ-MHDStudenka-bus for the town buses, as on the sheet of 20 Oct.</p><div class=\"types\"><table class=\"tlist\"><thead><tr><th>Type</th><th>Object</th><th class=\"n\">Buses</th></tr></thead><tbody><tr><td>Setra S 415 LE business</td><td class=\"mono\">Setra_S_415_LE_business · bila</td><td class=\"n\">34</td></tr><tr><td>SOR CN 12</td><td class=\"mono\">SOR_CN_12 · transdev</td><td class=\"n\">19</td></tr><tr><td>SOR CN 9,5</td><td class=\"mono\">SOR_CN_9_5 · transdev</td><td class=\"n\">14</td></tr><tr><td>Iveco Crossway LE LINE 12M</td><td class=\"mono\">Crossway_LE_Line_12M · transdev</td><td class=\"n\">11</td></tr><tr><td>Iveco Crossway LE CITY 12M NP</td><td class=\"mono\">Crossway_LE_City_12M · bila</td><td class=\"n\">7</td></tr><tr><td>Scania Citywide LE 12M CNG</td><td class=\"mono\">Citywide_LE_12M_CNG · bila</td><td class=\"n\">6</td></tr><tr><td>SOR CNG 12</td><td class=\"mono\">SOR_CNG_12 · transdev</td><td class=\"n\">5</td></tr><tr><td>SOR CNG 10,5</td><td class=\"mono\">SOR_CNG_10_5 · transdev</td><td class=\"n\">2</td></tr><tr><td>SOR CNG 12</td><td class=\"mono\">SOR_CNG_12 · bila</td><td class=\"n\">2</td></tr><tr><td>SOR EBN 9,5</td><td class=\"mono\">SOR_EBN_9_5 · cervenametaliza</td><td class=\"n\">2</td></tr><tr><td>SOR CN 10,5</td><td class=\"mono\">SOR_CN_10_5 · transdev</td><td class=\"n\">1</td></tr><tr><td>SOR CN 12</td><td class=\"mono\">SOR_CN_12 · borszlutomodra</td><td class=\"n\">1</td></tr><tr><td>SOR BN 10,5</td><td class=\"mono\">SOR_BN_10_5 · cervenocerna</td><td class=\"n\">1</td></tr><tr><td>SOR BN 12</td><td class=\"mono\">SOR_BN_12 · transdevbila</td><td class=\"n\">1</td></tr></tbody></table></div>"
+  }
+ ]
+}

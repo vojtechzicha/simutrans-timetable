@@ -1,0 +1,250 @@
+{
+ "slug": "nymbursko",
+ "page_title": "Nymbursko",
+ "output": "Nymbursko.html",
+ "title": "Nymbursko",
+ "eyebrow": "Středočeský kraj · okres Nymburk · buses: timetable of Tuesday 15 Dec 2026 · trains: workdays 11–15 Jan 2027",
+ "lede": "The regional buses and the trains of okres Nymburk, with the Prague lines 398 (Poděbrady) and 425 (Městec Králové – Trutnov) and the Královéhradecký lines 585 and 853. Buses: PID timetable of Tuesday 15 Dec 2026, buses as seen on the PID live map on Monday 2 Nov 2026. Trains: JR2027, an ordinary workday 11–15 Jan 2027. Each card lists its stops in the order to build them.",
+ "stats": [
+  [
+   "70",
+   "buses needed"
+  ],
+  [
+   "36",
+   "bus lines in Simutrans"
+  ],
+  [
+   "7",
+   "trains needed"
+  ]
+ ],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others. L = odd hours, S = even hours, (x) = request stop.",
+  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
+ ],
+ "groups": [
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "pid-nymbursko",
+     "l-398"
+    ],
+    [
+     "pid-nymbursko",
+     "l-425"
+    ],
+    [
+     "pid-nymbursko",
+     "l-430"
+    ],
+    [
+     "pid-nymbursko",
+     "l-432"
+    ],
+    [
+     "pid-nymbursko",
+     "l-433"
+    ],
+    [
+     "pid-nymbursko",
+     "l-434"
+    ],
+    [
+     "pid-nymbursko",
+     "l-436"
+    ],
+    [
+     "pid-nymbursko",
+     "l-443"
+    ],
+    [
+     "pid-nymbursko",
+     "l-463"
+    ],
+    [
+     "pid-nymbursko",
+     "l-493"
+    ],
+    [
+     "pid-nymbursko",
+     "l-497"
+    ],
+    [
+     "pid-nymbursko",
+     "l-498"
+    ],
+    [
+     "pid-nymbursko",
+     "l-499"
+    ],
+    [
+     "pid-nymbursko",
+     "l-538"
+    ],
+    [
+     "pid-nymbursko",
+     "l-539"
+    ],
+    [
+     "pid-nymbursko",
+     "l-540"
+    ],
+    [
+     "pid-nymbursko",
+     "l-541"
+    ],
+    [
+     "pid-nymbursko",
+     "l-542"
+    ],
+    [
+     "pid-nymbursko",
+     "l-543"
+    ],
+    [
+     "pid-nymbursko",
+     "l-585"
+    ],
+    [
+     "pid-nymbursko",
+     "l-598"
+    ],
+    [
+     "pid-nymbursko",
+     "l-599"
+    ],
+    [
+     "pid-nymbursko",
+     "l-673"
+    ],
+    [
+     "pid-nymbursko",
+     "l-674"
+    ],
+    [
+     "pid-nymbursko",
+     "l-676"
+    ],
+    [
+     "pid-nymbursko",
+     "l-678"
+    ],
+    [
+     "pid-nymbursko",
+     "l-679"
+    ],
+    [
+     "pid-nymbursko",
+     "l-705"
+    ],
+    [
+     "pid-nymbursko",
+     "l-833"
+    ],
+    [
+     "pid-nymbursko",
+     "l-853"
+    ],
+    [
+     "pid-nymbursko",
+     "l-897"
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-pid",
+     "s2n",
+     {
+      "file": "data/nymbursko_t-s2n.html"
+     }
+    ],
+    [
+     "@nymbursko_rail",
+     "s12",
+     {
+      "lead": "<b>In your save</b> as Os060 [S12] Nymburk hl.n. - Poříčany: 1 change to type, listed under <a href=\"#rail-game\">In the game: train lines you built</a>."
+     }
+    ],
+    [
+     "@nymbursko_rail",
+     "s21",
+     {
+      "lead": "<b>In your save</b> as Os061/1 [S21] Nymburk hl.n. - Jičín, Os061/2 [S21] Nymburk hl.n. - Jičín: 2 changes to type, listed under <a href=\"#rail-game\">In the game: train lines you built</a>."
+     }
+    ]
+   ],
+   "sub": "S2 Kolín is on Kolínsko and S9 Milovice (Lysá nad Labem – Milovice) on Benešovsko; 062 and 064N (Nymburk – Mladá Boleslav) on <a href=\"/sheet/mladoboleslavsko\" target=\"_top\">Mladoboleslavsko</a>, S32 (Lysá nad Labem – Ústí) on Litoměřicko."
+  }
+ ],
+ "sections": [
+  {
+   "id": "rail-game",
+   "nav": "Trains you built by hand",
+   "place": "top",
+   "html": "<h2 id=\"rail-game\">In the game: train lines you built that now have a card</h2><p class=\"sub\">Compared with the save of 2 Dec 2026, stop by stop. The cards have the full values.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><a href=\"#t-s12\"><b>S12</b></a> (in the save as Os060 [S12] Nymburk hl.n. - Poříčany):<ul><li>Nymburk hl. n. (towards Poříčany): offset 32 → 34</li></ul></li><li><a href=\"#t-s21\"><b>S21</b></a> (in the save as Os061/1 [S21] Nymburk hl.n. - Jičín, Os061/2 [S21] Nymburk hl.n. - Jičín):<ul><li>Staré Místo u Jičína (Os061/1, towards Nymburk hl. n.): add the stop between Jičín and Nemyčeves (the Jičín S:40 trains stop there on request, 14:44 and 16:44)</li><li>Merge your two lines into one: copy all 29 stops of Os061/2 (Nymburk hl. n. at S:04 to Jičín, then Jičín at L:40 back to Veleliby) to the end of Os061/1, after its last stop (Veleliby), with their timetables as they are (offsets 64, 89, 108, 40, 66, 85); Nymburk hl. n. and Jičín stay Terminal. Then delete Os061/2 and move one of its two units to Os061/1 (3 units); the other is spare</li></ul></li></ul>"
+  },
+  {
+   "id": "rail-checks",
+   "nav": "Trains: to check",
+   "place": "top",
+   "html": "<h2 id=\"rail-checks\">Trains: to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Vehicles of S12 and S21</b> are the ones in your save (ČD 814 + 914 Regionova); the 2027 train compositions were not read.</li><li><b>S21 as your two lines:</b> keep Os061/1 and Os061/2 as two lines (4 units; only the Staré Místo u Jičína stop to add on Os061/1), and each unit stands 80 min at Nymburk hl. n. between its trains. The card is one line with 3 units, as the real units run.</li></ul>"
+  },
+  {
+   "from": "pid-nymbursko",
+   "id": "stations",
+   "nav": "Transfer stops"
+  },
+  {
+   "from": "pid-nymbursko",
+   "id": "checks",
+   "nav": "To check"
+  },
+  {
+   "id": "lines",
+   "nav": "Every line",
+   "html": "<h2 id=\"lines\">Every line of the okres</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Cards on this page:</b> 398, 425, 430, 432, 433, 434, 436, 443, 463, 493, 497, 498, 499, 538, 539, 540, 541, 542, 543, 585, 598, 599, 673, 674, 676, 678, 679, 705, 833, 853, 897.</li><li><b>Also here, as on the PID sheets:</b> 398, 425: Prague lines, by their outer end; 585, 853: lines of other kraje or okresy, by where their stops in Středočeský kraj lie.</li><li><b>493</b> (270493): on card 443, Simutrans line 443 (on 15 Dec 3 of its 7 afternoon rounds started with a 443 bus from Toušeňská; the game runs every round on the 443 line).</li><li><b>538</b> (270538): on card 599, Simutrans line 599 (from 17:49 the 599 bus runs 538).</li><li><b>675's Cerhenice trips</b> (Kolín :03 at even hours; 675 is on <a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>): on card 679, Simutrans line 679 (the 679 buses from Poděbrady run them).</li><li><b>Trains:</b><ul><li><b>Cards here:</b> S2 Nymburk, S12 and S21.</li><li><b>Elsewhere:</b> S2 Kolín on <a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>; S9 Milovice on <a href=\"/sheet/benesovsko\" target=\"_top\">Benešovsko</a>; 062 and 064N on <a href=\"/sheet/mladoboleslavsko\" target=\"_top\">Mladoboleslavsko</a>; S32 on Litoměřicko. Long-distance and through trains: R23 Kolín – Nymburk – Mělník – Ústí nad Labem (card R23 on Trains: long distance, planned on Litoměřicko); R10 Praha – Hradec Králové – Trutnov (cards R10 Trutnov, R10 Hradec and R10 Hradec coaches) and V41 Kolín – Chlumec nad Cidlinou – Trutnov (card V41 (040), plan line 5241) on the <a href=\"/sheet/trutnovsko\" target=\"_top\">Trutnovsko</a> page; with no page yet: R22 Kolín – Nymburk – Mladá Boleslav – Česká Lípa (planned on Českolipsko).</li></ul></li></ul>"
+  },
+  {
+   "id": "partners",
+   "nav": "Buses that run on",
+   "html": "<h2 id=\"partners\">Buses that run on as another line</h2><p class=\"sub\">The same bus runs both lines, as seen on Tuesday 15 Dec 2026 (PID timetable and live map; the live map has gaps 11:30–12:11, 16:34–17:22 and 19:37–19:52).</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>443 → 493</b> at Nymburk, hl.nádraží: 443 buses in at :55 go on as 493 to Poděbrady (14:55 → 15:04, 16:55 → 17:04, 17:55 → 18:04: 3 of the 7 afternoon 493 rounds; 13:04 and 14:04 were a bus on 493 alone, 16:04 a bus off 436, 19:04 the 18:04 bus again); both lines are hourly: one Simutrans line, 443 (card 443), closed at Nymburk (the real buses do not go back to 443: they went on as 434 or 433, or ran 493 again).</li><li><b>599 → 538</b> at Městec Králové, náměstí: from 17:39 the 599 bus goes on as 538 to Křinec (17:39 → 17:49, 19:39 → 19:49): one Simutrans line, 599 (card 599).</li><li><b>679 → 675</b> (<a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>) at Kolín, nádraží: every 679 bus from Poděbrady goes on as 675 to Cerhenice (13:58 → 14:03, 16:03, 17:58 → 18:03; Kolín is timed at :03) and gets back to Kolín empty: one Simutrans line, 679 (card 679). Back the other way only at 17:59 → 18:00 and 18:59 → 19:00 (named).</li><li><b>354</b> (Praha-východ) <b>⇄ 398</b> at Praha, Černý Most: 354 → 398 13:41 → 14:15, 15:11 → 15:45; 398 → 354 17:41 → 18:15 (layovers of 34 min).</li><li><b>463 → 541</b> at Městec Králové, náměstí 16:04 → 16:15: the 463 bus from Mladá Boleslav runs the 541 town loop and goes back as 463 17:16: one Simutrans line, 463 + 541 (card 463).</li><li><b>497 → 897</b> at Kostomlaty nad Labem, železniční stanice: 12:46 → 12:49 (from Milovice; the bus then runs 897 all afternoon and goes home as 430 17:20 to Milovice): Simutrans line 497 + 897 (card 897); 15:38 → 15:49 (the Kamenné Zboží bus from Nymburk): Simutrans line 497 Kamenné Zboží + 897 (card 497).</li><li><b>735</b> (<a href=\"/sheet/mladoboleslavsko\" target=\"_top\">Mladoboleslavsko</a>) <b>→ 585</b> at Kopidlno 12:50 → 13:02: Simutrans line 735 + 585 (card 735 on the Mladoboleslavsko page).</li><li><b>In PID's blocks but named only</b> (slots of hourly lines on both sides): 430 ⇄ 436 at Lipník, 430 → 436 18:12 → 18:22 and 436 → 430 18:54 → 19:06; 433 → 434 at Nymburk 14:19 → 14:23 (how bus 8570 starts its 434 afternoon).</li><li><b>Named only</b> (not in PID's vehicle blocks): 833 → 433 at Nymburk 12:52 → 13:04 and 15:19 → 15:34; 493 → 434 at Nymburk 14:55 → 15:23 and 15:55 → 16:23; 436 → 497 at Nymburk 12:47 → 13:42 and 15:28 → 16:00 (layovers); 430 → 436 at Lipník 14:01 → 14:22; 539 ⇄ 543 at Poděbrady; the other Nymburk changes of 433, 434, 436, 497, 673, 674 and 676, once each.</li></ul>"
+  },
+  {
+   "from": "pid-nymbursko",
+   "id": "coverage",
+   "nav": "Coverage"
+  },
+  {
+   "from": "pid-nymbursko",
+   "id": "game",
+   "nav": "In the game"
+  },
+  {
+   "from": "pid-nymbursko",
+   "id": "depots",
+   "nav": "Operators"
+  },
+  {
+   "from": "pid-nymbursko",
+   "id": "pak",
+   "nav": "Pak128 objects"
+  },
+  {
+   "id": "rail-notmodelled",
+   "nav": "Trains not modelled",
+   "html": "<h2 id=\"rail-notmodelled\">Trains not modelled (new cards)</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S12:</b> the early trains every 30 min (before 8:00) and the late ones at other minutes.</li><li><b>S21:</b> the short trains Nymburk – Rožďalovice (12:04, 10:04, 21:10; back 6:22, 11:16, 13:16, 22:19), Nymburk 6:40 – Kopidlno and back 7:34, Kopidlno 5:48 – Jičín (okres Jičín), and the early and late trains at other minutes.</li><li><b>S35:</b> the early Turnov – Nymburk trains (via Mladá Boleslav; Mladoboleslavsko).</li></ul>"
+  }
+ ]
+}

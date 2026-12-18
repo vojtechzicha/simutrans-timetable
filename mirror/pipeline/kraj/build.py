@@ -14,6 +14,32 @@ E = lambda s: html.escape(str(s), quote=True)
 IDX = {s['slug']: s for s in json.load(open(os.path.join(REPO, 'data', 'sheets.json'), encoding='utf-8'))['sheets']}
 REG = json.load(open(os.path.join(REPO, 'data', 'built.json'), encoding='utf-8'))['sheets']
 
+def _live_lines(fn):
+    """tools/lines.mjs's card index of a working-folder sheet: every <article id> with the hash of its visible text"""
+    h = open(os.path.join(ROOT, fn), encoding='utf-8').read()
+    hs = re.sub(r'<!--[\s\S]*?-->|<(script|style|template)\b[\s\S]*?</\1>', lambda m: ' ' * len(m.group(0)), h)
+    out = []; at = 0
+    for m in re.finditer(r'<article\b[^>]*\bid="([^"]+)"[^>]*>', hs):
+        if m.start() < at: continue
+        el = element(hs, m.start(), 'article'); at = m.start() + len(el)
+        cls = (re.search(r'\bclass="([^"]*)"', m.group(0)) or [0, ''])[1]
+        if re.match(r'(?:d|depot)-', m.group(1)) or re.search(r'\b(?:mirror|batcard)\b', cls): continue   # not line cards (tools/lines.mjs)
+        lb = re.search(r'<(?:a|span|b)\b[^>]*class="(?:[^"]*\s)?(?:lb|badge)(?:\s[^"]*)?"[^>]*>([\s\S]*?)</(?:a|span|b)>', el)   # tools/lines.mjs cardLabel
+        out.append({'id': m.group(1), 'hash': thash(el), 'label': text_of(lb.group(1)) if lb and text_of(lb.group(1)) else re.sub(r'^(?:line-|l-?)', '', m.group(1))})
+    return out
+
+def _live_index():
+    """Sheets retired from the site (catalog status "retired", 18 Dec 2026: the old PID and Prague sheets under the Praha and
+    Středočeský pages) are no longer in the repo index but stay pipeline inputs: index them from their working-folder file.
+    KRAJ_LIVE=1 does the same for every source sheet (before a sync, when the working folder is ahead of the repo)."""
+    cat = json.load(open(os.path.join(REPO, 'data', 'catalog.json'), encoding='utf-8'))['sheets']
+    for c in cat:
+        slug = c.get('slug') or re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', ''.join(ch for ch in __import__('unicodedata').normalize('NFD', c['file'][:-5]) if not __import__('unicodedata').combining(ch)).lower()))
+        live = c.get('status') == 'retired' or os.environ.get('KRAJ_LIVE') == '1'
+        if live and os.path.exists(os.path.join(ROOT, c['file'])) and (slug not in IDX or os.environ.get('KRAJ_LIVE') == '1'):
+            ll = _live_lines(c['file'])
+            if ll: IDX[slug] = dict(IDX.get(slug, {}), slug=slug, file=c['file'], lines=ll)   # rail pages (h3 sections) keep the repo index
+
 def text_of(h):
     h = re.sub(r'<!--[\s\S]*?-->', ' ', h); h = re.sub(r'<(script|style|template)\b[\s\S]*?</\1>', ' ', h, flags=re.I)
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
@@ -27,6 +53,8 @@ def element(h, start, tag):
         d += -1 if m.group(1) else 1
         if d == 0: return h[start:start + m.end()]
     return h[start:]
+
+_live_index()
 
 class Src:
     def __init__(s, slug):
@@ -307,6 +335,13 @@ def build(name):
         cards = ''; badges = ''
         for c in g['cards']:
             slug, cid = c[0], c[1]; opt = c[2] if len(c) > 2 else {}
+            if slug.startswith('%'):        # a card drawn by a sheet's own adapter: kraj/adapters/<name>.py card(cid, opt, spec, group) -> article html
+                import importlib
+                mod = importlib.import_module('adapters.' + slug[1:])
+                h = mod.card(cid, opt, sp, g)
+                h = h.replace('data-hash="HASH"', f'data-hash="{thash(h)}"', 1)
+                cid_out = re.search(r'\bid="([^"]+)"', h).group(1); assert cid_out not in seen, cid_out
+                seen.append(cid_out); total += 1; lab = text_of(inner('a', h, 'badge')); badges += f'<a class="badge sm{MODE[g["mode"]]}" href="#{E(cid_out)}">{E(lab)}</a>'; cards += h; continue
             if slug.startswith('@'):        # a line that has no sheet yet: drawn here, its home is this sheet
                 data = f'data-src="{E(sp["slug"])}#{E(("t-" if g["mode"] == "rail" else "") + cid)}" data-hash="HASH" data-new="1"'
                 if g['mode'] == 'rail':
@@ -355,6 +390,8 @@ def build(name):
         elif 'region' in x: h = getattr(_REG[x['region']], x.get('id_fn', x['id']) + '_html')()
         else:
             h = src(x['from']).h2(x['id'])
+            for cid_ in x.get('drop_vl', []):   # a line gone from the page (18 Dec 2026: X9): its rows in a carried garage / pak list
+                while (i_ := h.find(f'<div class="vl"><a class="lb sm" href="#{cid_}">')) >= 0: h = h[:i_] + h[i_ + len(element(h, i_, 'div')):]
             if x.get('only_cards'):      # a change list with one <li> per card: keep this sheet's cards
                 h = only_items(h, x['only_cards'], x.get('rename', ''), x.get('title'))
             if not h: continue
@@ -383,9 +420,54 @@ def build(name):
 {OLD_JS}
 """
     page = page.replace('</head>', '')
+    if sp.get('register') or name in OWN_REGISTER: page = own_register(page, dict(sp, register=sp.get('register') or site_slug(sp['output'])))
     out = os.path.join(ROOT, sp['output']); open(out, 'w', encoding='utf-8').write(page)
     print(name, '->', sp['output'], total, 'cards', {g['id']: len(g['cards']) for g in sp['groups']}, len(page))
 _SCHED = {}; _REG = {}
+
+# Pages that keep their own built marks (the sheets they replaced left the site on 18 Dec 2026). Their register name is the site
+# slug of the output file, as tools/sync.mjs makes it.
+OWN_REGISTER = {'praha-koleje', 'praha-bus', 'mlada-boleslav', 'benesovsko', 'pribramsko', 'praha-zapad', 'berounsko-rakovnicko',
+                'kladensko', 'melnicko', 'mladoboleslavsko', 'nymbursko', 'kolinsko', 'kutnohorsko', 'praha-vychod'}
+def site_slug(fn):
+    import unicodedata
+    t = ''.join(ch for ch in unicodedata.normalize('NFD', re.sub(r'\.html$', '', fn, flags=re.I)) if not unicodedata.combining(ch))
+    return re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', t.lower()))
+
+def as_source(page):
+    """A page with its own register read as if its cards still pointed at their sources (for the check scripts, which prove each
+    card against its source card): data-src / data-hash become data-from / data-fromhash where a card has them."""
+    def one(m):
+        t = m.group(0); f = re.search(r'\sdata-from="([^"]*)"', t); fh = re.search(r'\sdata-fromhash="([^"]*)"', t)
+        if not f: return t
+        t = re.sub(r'\sdata-src="[^"]*"', f' data-src="{f.group(1)}"', t, count=1)
+        t = re.sub(r'\sdata-hash="[^"]*"', f' data-hash="{fh.group(1) if fh else ""}"', t, count=1)
+        return re.sub(r'\sdata-from(?:hash)?="[^"]*"', '', t)
+    return re.sub(r'<article\b[^>]*\bdata-from="[^"]*"[^>]*>', one, page)
+
+def own_register(page, sp):
+    """The page keeps its own built marks (spec key `register` = its site slug; 18 Dec 2026, when the Praha and Středočeský
+    pages replaced the old sheets on the site). Every card whose source sheet is not in `keep_register` (default: the rail sheets
+    that stay on the site) reads its mark from this page's register entry under its own card id: data-src="<register>#<id>",
+    data-hash = the card's own text hash (tools/lines.mjs). data-from / data-fromhash keep where it came from and that card's hash:
+    the repo's tools/carry-kraj-marks.mjs moves the owner's old marks over with them."""
+    slug = sp['register']; keep = set(sp.get('keep_register', ['trains-pid', 'trains-long-distance']))
+    out = []; at = 0; reg = {}
+    for m in re.finditer(r'<article\b[^>]*\bdata-src="([^"]+)"[^>]*>', page):
+        if m.start() < at: continue
+        src_ = html.unescape(m.group(1)); sslug = src_.split('#')[0]
+        if sslug in keep: reg[sslug] = REG.get(sslug); continue
+        cid = re.search(r'\bid="([^"]+)"', m.group(0)).group(1)
+        el = element(page, m.start(), 'article')
+        oh = re.search(r'\bdata-hash="([^"]*)"', m.group(0)); oh = oh.group(1) if oh else ''
+        tag = re.sub(r'\sdata-src="[^"]*"', f' data-src="{E(slug)}#{E(cid)}"', m.group(0), count=1)
+        tag = re.sub(r'\sdata-hash="[^"]*"', f' data-hash="{thash(el)}"', tag, count=1)
+        if sslug != slug: tag = tag[:-1] + f' data-from="{E(src_)}" data-fromhash="{E(oh)}">'
+        out.append(page[at:m.start()] + tag); at = m.end()
+    page = ''.join(out) + page[at:]
+    reg[slug] = REG.get(slug)
+    snap = json.dumps({k: {'lines': {i: {'at': m_.get('at'), 'hash': m_['hash']} for i, m_ in (v.get('lines') or {}).items()}} for k, v in reg.items() if v}, ensure_ascii=False).replace('<', chr(92) + 'u003c')
+    return re.sub(r'(<script type="application/json" id="gamereg">)[\s\S]*?(</script>)', lambda m_: m_.group(1) + snap + m_.group(2), page, count=1)
 
 def change_items(slug):
     """{card id: <ul> of what to type} from a sheet's own change list"""

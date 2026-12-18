@@ -22,6 +22,11 @@ import collections, statistics
 from lib import CONFIG, load, save, nm, AL, hm, loop_shift, pattern_need, line_anchor, tmin, buslib
 
 T = load('trips.json'); C = load('line_class.json')
+# config cross_trips {line: trips.json path, relative to the sheet}: a line of another sheet whose trips a leg here runs (`lines`),
+# read for matching legs only, never listed or covered here (PID 332 Neveklov runs 362's Praha-západ trips; 18 Dec 2026)
+import json as _json
+from lib import rel as _rel
+XT = {L: _json.load(open(_rel(p_), encoding='utf-8')).get(L, []) for L, p_ in (CONFIG.get('cross_trips') or {}).items()}
 LOOP = CONFIG['all_termini_are_loops']; LAY = CONFIG['cycle_lay']; FW = CONFIG['fitwin']
 ALLOWED = [d for d in range(10, 481) if 1440 % d == 0]
 ALLOWED_AUTO = [10, 12, 15, 20, 30, 40, 60, 90, 120, 180, 240, 480]   # 'auto': the plain intervals the owner uses
@@ -34,7 +39,7 @@ def match(L, leg):
     železniční stanice, short of the Podlesí terminal) still counts, with full=False."""
     fr, to = leg['fr'], leg.get('core_to', leg['to']); out = []   # via / notvia are checked on the whole trip
     for l in leg.get('lines', [L]):
-        for t in T.get(l, []):
+        for t in T.get(l) or XT.get(l, []):
             st = [AL(nm(x)) for x in t['stops']]
             if fr not in st: continue
             i = st.index(fr)
@@ -63,6 +68,12 @@ def prep(L, lg, P):
     kk = [x['times'][x['st'].index(ra)] - x['d'] for x in mt if ra in x['st']] if ra != fr else [0]
     kr = lg.get('knot_rt', med(kk) or 0)
     cand = [dict(x, d0=x['d'] - kr) for x in match(L, dict(lg, fr=ra))]
+    # opt-in (west fix 2, 18 Dec 2026): `only` / `skip` ['H:MM'] pick a joint line's own trips by their departure at fr
+    if lg.get('only') or lg.get('skip'):
+        _on = {tmin(v) % 1440 for v in lg.get('only', [])}; _sk = {tmin(v) % 1440 for v in lg.get('skip', [])}
+        _ok = lambda d: (not _on or round(d) % 1440 in _on) and round(d) % 1440 not in _sk
+        cand = [x for x in cand if _ok(x['d0'])]
+        if lg.get('only'): mt = [x for x in mt if _ok(x['d'])] or mt; g['mt'] = mt
     if lg.get('at') == 'auto':
         # the slot on the minute the afternoon's real departures hit most, then within 3 min, then the whole day (Step 4)
         A_ = [x['d0'] for x in cand if 780 <= x['d0'] < 1140] or [x['d0'] for x in cand]
@@ -106,9 +117,11 @@ def finish(L, sl, legs, W, anchor):
         g['stat'] = dict(n=len(D), exact=sum(1 for _, v in D if v == 0), w1=sum(1 for _, v in D if v <= 1), w3=sum(1 for _, v in D if v <= 3),
                          worst=max((v for _, v in D), default=0))
         g['off'] = sorted(d for d, v in D if v > 3)
-        ws = [t for t in range(W[0], W[1]) if t % P in g['real']]
+        Wg = [tmin(x) for x in g['spec']['window']] if g['spec'].get('window') else W   # opt-in per-leg window (west fix 2)
+        if g['spec'].get('window'): g['win'] = Wg
+        ws = [t for t in range(Wg[0], Wg[1]) if t % P in g['real']]
         wd = [x['d0'] for x in own]
-        g['window'] = dict(slots=ws, deps=sorted(d for d in wd if W[0] <= d < W[1]), empty=[s for s in ws if not any(abs(s - d) <= 3 for d in wd)])
+        g['window'] = dict(slots=ws, deps=sorted(d for d in wd if Wg[0] <= d < Wg[1]), empty=[s for s in ws if not any(abs(s - d) <= 3 for d in wd)])
         g['_own'] = own
         g['trips'] = [dict(line=x['line'], lic=x['lic'], sp=x['sp'], d=x['d0'], dk=x['d'], fr0=x['fr0'], to0=x['to0'], dep0=x['dep0'],
                            dev=min(cd(x['d0'], r, P) for r in g['real'])) for x in own]

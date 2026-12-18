@@ -39,10 +39,13 @@ export const kraje: Kraj[] = plan.map((k) => {
     let cards: number, built: number;
     const fromCards = p.cards.filter(([slug, id]) => builtOf(slug, id)).length;
     if (page) {
-      // a new page's cards are the old ones (their marks stay on the old sheets until the page replaces them)
+      // A page's own marks, plus the marks its cards still read from the sheets they came from (train cards keep their marks on
+      // Trains: PID; pages that have not taken over their marks yet read every moved card there). A card marked in both counts once.
       const g = sheetGame(page, bundledRegister.sheets[page.slug]);
+      const own = new Set(g.kind === 'lines' ? g.lines.filter((l) => l.state !== 'not-built').map((l) => l.id) : []);
+      const elsewhere = p.cards.filter(([slug, id]) => builtOf(slug, id) && !own.has(id) && !own.has(`t-${id}`)).length;
       cards = page.lines?.length ?? 0;
-      built = Math.max(g.kind === 'lines' ? g.built : 0, fromCards);
+      built = own.size + elsewhere;
     } else {
       cards = p.cards.length;
       built = fromCards;

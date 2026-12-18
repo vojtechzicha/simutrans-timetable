@@ -400,11 +400,16 @@
     "Chvaletice, u městského úřadu",
     "Bernardov"
    ],
-   "note": "Kutná Hora – Bernardov – Žehušice – Chotusice – Čáslav, with Čáslav – Žehušice shorts and Kutná Hora – Chvaletice (Pardubický kraj). Kutná Hora → Čáslav 12:16, 14:16, 16:06, 18:11, back 12:48, 14:48, 16:43; the shorts make Čáslav – Žehušice hourly (Čáslav 13:48, 15:43, 17:43; Žehušice 14:10, 16:05, 18:05); Chvaletice exactly every 2 h (Kutná Hora 13:06, 15:06; Chvaletice 14:21, 16:21). Three Simutrans lines every 120. Pooling option (not applied): the trunk and the Žehušice shorts chain at Čáslav with 12- and 21-minute turns (Kutná Hora 14:16 → Čáslav 15:31, 15:43 → Žehušice, 16:05 → Čáslav 16:22, 16:43 → Kutná Hora), one circuit, 2 buses instead of 3. Off the pattern: Kutná Hora 16:06 (10 min), 18:11 (5 min), Čáslav 16:43, the Bernardov shorts (11:21, 12:27, 17:06; Bernardov is on 783) and the morning Horka trips.",
+   "note": "Kutná Hora – Bernardov – Žehušice – Chotusice – Čáslav, with Čáslav – Žehušice shorts and Kutná Hora – Chvaletice (Pardubický kraj). Kutná Hora → Čáslav 12:16, 14:16, 16:06, 18:11, back 12:48, 14:48, 16:43; the shorts make Čáslav – Žehušice hourly (Čáslav 13:48, 15:43, 17:43; Žehušice 14:10, 16:05, 18:05); Chvaletice exactly every 2 h (Kutná Hora 13:06, 15:06; Chvaletice 14:21, 16:21). The trunk and the Žehušice shorts are one circuit, as the buses run them (15 Dec live map: 7642 ran Kutná Hora 14:16 → Čáslav 15:31, then the 15:43 to Žehušice; 7658 the 13:48 to Žehušice, then Čáslav 14:48 → Kutná Hora): Simutrans line 783, every 120, 2 buses; the Žehušice :10 slot stands for 14:10 (16:05 and 18:05 leave 5 min earlier). 783 Chvaletice apart. Off the pattern: Kutná Hora 16:06 (10 min), 18:11 (5 min), Čáslav 16:43, the Bernardov shorts (11:21, 12:27, 17:06; Bernardov is on 783) and the morning Horka trips.",
    "sim": [
     {
      "name": "783",
      "every": 120,
+     "window": [
+      "14:00",
+      "16:00"
+     ],
+     "stop_list": true,
      "legs": [
       {
        "fr": "Kutná Hora, autobusové stanoviště",
@@ -413,24 +418,6 @@
         "14:16"
        ]
       },
-      {
-       "fr": "Čáslav, autobusové stanoviště",
-       "to": "Kutná Hora, autobusové stanoviště",
-       "at": [
-        "14:48"
-       ]
-      }
-     ],
-     "window": [
-      "14:00",
-      "16:00"
-     ],
-     "why": "Kutná Hora 14:16 → Bernardov → Žehušice → Chotusice → Čáslav 15:31 (78 min); Čáslav 14:48 → Kutná Hora 16:03 (75 min)."
-    },
-    {
-     "name": "783 Žehušice",
-     "every": 120,
-     "legs": [
       {
        "fr": "Čáslav, autobusové stanoviště",
        "to": "Žehušice, škola",
@@ -445,18 +432,21 @@
        "fr": "Žehušice, škola",
        "to": "Čáslav, autobusové stanoviště",
        "at": [
-        "16:05"
+        "14:10"
        ],
        "notvia": [
         "Kutná Hora, autobusové stanoviště"
        ]
+      },
+      {
+       "fr": "Čáslav, autobusové stanoviště",
+       "to": "Kutná Hora, autobusové stanoviště",
+       "at": [
+        "14:48"
+       ]
       }
      ],
-     "window": [
-      "15:30",
-      "17:30"
-     ],
-     "why": "Čáslav :43 of odd hours → Chotusice → Žehušice, škola :04 (21 min); Žehušice :05 → Čáslav :22 (17 min), the real 1-minute turn. One bus."
+     "why": "One circuit, as the buses run it (15 Dec live map: 7642 and 7658): Kutná Hora :16 even hours → Bernardov → Žehušice → Chotusice → Čáslav (:31); Čáslav :43 → Chotusice → Žehušice, škola (:04); Žehušice :10 even hours → Čáslav (:27); Čáslav :48 → Kutná Hora (:03). 2 buses."
     },
     {
      "name": "783 Chvaletice",
@@ -621,7 +611,7 @@
     "Petrovice I",
     "Paběnice, ObÚ"
    ],
-   "note": "Kutná Hora – Karlov – Úmonín – Červené Janovice – Petrovice I – Paběnice. Kutná Hora :15 of even hours (12:15–18:15), Paběnice 13:13, 15:18. Modelled every 120 at 14:15 / 15:18 (14:00–16:00, set by hand: the 16:00 window has no Paběnice departure). Off the pattern: Paběnice 13:13 (5 min).",
+   "note": "Kutná Hora – Karlov – Úmonín – Červené Janovice – Petrovice I – Paběnice. Kutná Hora :15 of even hours (12:15–18:15), Paběnice 13:13, 15:18. Modelled every 120 at 14:15 / 15:18 (14:00–16:00, set by hand: the 16:00 window has no Paběnice departure). The 14:15 bus comes in as 782 from Žižkov, Fučíkova (14:08, PID's vehicle block); 14:15 is a slot of this line, so the short 782 trip stays apart. Off the pattern: Paběnice 13:13 (5 min).",
    "sim": [
     {
      "name": "786",
@@ -759,7 +749,7 @@
     "Okřesaneč",
     "Golčův Jeníkov, náměstí TGM"
    ],
-   "note": "Čáslav, železniční stanice – Tupadly – Bratčice – Okřesaneč – Golčův Jeníkov (Kraj Vysočina). Čáslav :13 hourly: even hours to Golčův Jeníkov (14:13, 16:13, 18:13), odd hours to Okřesaneč (13:13, 15:13); Golčův Jeníkov back at 13:00, 15:00, 17:05. Modelled every 120 to Golčův Jeníkov, exact but for 17:05. The Okřesaneč trips are two afternoon rounds whose buses come back after 3 min as 781 via Žleby (13:44 → 13:47, 15:44 → 15:47): listed with 781, as every stop of that ring is on 740 and 781 Potěhy. Off the pattern: Golčův Jeníkov 17:05 (5 min), Čáslav 20:13 to Okřesaneč, the morning Okřesaneč and Chotěboř trips.",
+   "note": "Čáslav, železniční stanice – Tupadly – Bratčice – Okřesaneč – Golčův Jeníkov (Kraj Vysočina). Čáslav :13 hourly: even hours to Golčův Jeníkov (14:13, 16:13, 18:13), odd hours to Okřesaneč (13:13, 15:13); Golčův Jeníkov back at 13:00, 15:00, 17:05. Modelled every 120 to Golčův Jeníkov, exact but for 17:05. The Okřesaneč trips (13:13, 15:13) go on after 3 min as 781 via Žleby back to Čáslav (13:47, 15:47): on card 781 (Simutrans line 781 Okřesaneč). Bratčice 19:49 → Čáslav is the 741 bus coming back: on card 741 (741 + 740 Bratčice). Off the pattern: Golčův Jeníkov 17:05 (5 min), Čáslav 20:13 to Okřesaneč, the morning Okřesaneč and Chotěboř trips.",
    "anchor": "15:00",
    "sim": [
     {
@@ -792,7 +782,7 @@
     "Žleby, Kamenné Mosty",
     "Potěhy"
    ],
-   "note": "Čáslav – Vrdy – Žleby – Kamenné Mosty – Hostovlice – Potěhy, a line of linked trips. Čáslav 12:45, 14:45, 16:45 → Potěhy, where every one goes on within 2 min as 741 to Čáslav (3 of 3); the Okřesaneč → Čáslav trips (13:47, 15:47) are the 740 Okřesaneč buses coming back (2 afternoon rounds, listed: their stops are on 740 and 781 Potěhy). Modelled as the 781 Potěhy ring every 120. Off the pattern, all on these rings: the Kamenné Mosty trips (12:40, 18:18, 19:00), the Žleby shorts 15:50 / 17:08 and the Čáslav – Vrdy 13:18 / 13:34 pair.",
+   "note": "Čáslav – Vrdy – Žleby – Kamenné Mosty – Hostovlice – Potěhy, a line of linked trips. Čáslav 12:45, 14:45, 16:45 → Potěhy, where every one goes on within 2 min as 741 to Čáslav (3 of 3); the Okřesaneč → Čáslav trips (13:47, 15:47) are the 740 buses from Čáslav (13:13, 15:13) going on 3 min after they reach Okřesaneč: Simutrans line 781 Okřesaneč runs both. The rest is the 781 Potěhy ring every 120. Off the pattern, all on these rings: the Kamenné Mosty trips (12:40, 18:18, 19:00), the Žleby shorts 15:50 / 17:08 and the Čáslav – Vrdy 13:18 / 13:34 pair.",
    "sim": [
     {
      "name": "781 Potěhy",
@@ -824,6 +814,38 @@
       "16:30"
      ],
      "why": "Čáslav 14:45 → Vrdy → Žleby → Kamenné Mosty → Hostovlice → Potěhy 15:26 (781, 41 min); Potěhy :27 → Tupadly → Schořov → Drobovice → Čáslav (741, 25 min): exact at 13:27 and 17:27, the 15:28 one minute later. One bus every 120, as the real 12:45, 14:45 and 16:45 buses run."
+    },
+    {
+     "name": "781 Okřesaneč",
+     "every": 120,
+     "window": [
+      "13:00",
+      "15:00"
+     ],
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Čáslav, železniční stanice",
+       "to": "Okřesaneč",
+       "at": [
+        "13:13"
+       ],
+       "lines": [
+        "740"
+       ],
+       "notvia": [
+        "Golčův Jeníkov, náměstí TGM"
+       ]
+      },
+      {
+       "fr": "Okřesaneč",
+       "to": "Čáslav, železniční stanice",
+       "at": [
+        "13:47"
+       ]
+      }
+     ],
+     "why": "Čáslav, železniční stanice :13 odd hours as 740 → Tupadly → Potěhy → Bratčice → Okřesaneč (:44); 3 min later on as 781 → Žleby → Vrdy → Čáslav, autobusové stanoviště → železniční stanice (:27). The real 13:13 and 15:13. 1 bus (46 min at Čáslav)."
     }
    ]
   },
@@ -835,7 +857,7 @@
     "Potěhy",
     "Zbýšov, Chlum"
    ],
-   "note": "Čáslav – Drobovice – Tupadly – Potěhy – Vlkaneč – Zbýšov, Chlum. One bus a round of about 2 h 20: Čáslav 12:30, 15:00, 17:15, Chlum 12:10, 13:55, 16:00; both ways now via Adamov. Modelled every 120 at 15:00 / 16:00 (its 14:30–16:30 round). The Potěhy → Čáslav trips (13:27, 15:28, 17:27) are the 781 buses coming back and are on 781 Potěhy. Off the pattern: Čáslav 12:30, 17:15; Chlum 12:10, 13:55 (5 min); the 19:13 to Bratčice.",
+   "note": "Čáslav – Drobovice – Tupadly – Potěhy – Vlkaneč – Zbýšov, Chlum. One bus a round of about 2 h 20: Čáslav 12:30, 15:00, 17:15, Chlum 12:10, 13:55, 16:00; both ways now via Adamov. Modelled every 120 at 15:00 / 16:00 (its 14:30–16:30 round). The Potěhy → Čáslav trips (13:27, 15:28, 17:27) are the 781 buses coming back and are on 781 Potěhy. Off the pattern: Čáslav 12:30, 17:15; Chlum 12:10, 13:55 (5 min). The 19:13 to Bratčice comes back at once as 740 (PID's vehicle block): Simutrans line 741 + 740 Bratčice.",
    "sim": [
     {
      "name": "741",
@@ -861,6 +883,77 @@
       "16:30"
      ],
      "why": "Čáslav 15:00 → Adamov → Potěhy → Vlkaneč → Zbýšov, Chlum 15:53 (53 min; the 12:30 and 17:15 take 48); Chlum 16:00 → Adamov → Čáslav 16:55 (55 min; the leg's median is 58). One bus, the real round."
+    },
+    {
+     "name": "741 + 740 Bratčice",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Čáslav, železniční stanice",
+       "to": "Bratčice",
+       "at": [
+        "19:13"
+       ],
+       "rt": 36,
+       "stops": [
+        "Čáslav, železniční stanice",
+        "Čáslav, autobusové stanoviště",
+        "Čáslav, Hudební škola",
+        "Čáslav, nemocnice",
+        "Drobovice, rozcestí",
+        "Drobovice",
+        "Tupadly [KH]",
+        "Tupadly, V Lipách",
+        "Schořov",
+        "Zbýšov, Zbudovice",
+        "Tupadly, V Lipách",
+        "Tupadly [KH]",
+        "Adamov",
+        "Tupadly [KH]",
+        "Potěhy, škola",
+        "Potěhy",
+        "Horky, křižovatka",
+        "Horky",
+        "Bratčice"
+       ],
+       "window": [
+        "19:13",
+        "19:14"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Bratčice",
+       "to": "Čáslav, železniční stanice",
+       "at": [
+        "19:49"
+       ],
+       "lines": [
+        "740"
+       ],
+       "rt": 20,
+       "stops": [
+        "Bratčice",
+        "Bratčice, rozcestí Potěhy",
+        "Potěhy",
+        "Potěhy, škola",
+        "Tupadly [KH]",
+        "Drobovice",
+        "Drobovice, rozcestí",
+        "Čáslav, nemocnice",
+        "Čáslav, Hudební škola",
+        "Čáslav, autobusové stanoviště",
+        "Čáslav, železniční stanice"
+       ],
+       "window": [
+        "19:49",
+        "19:50"
+       ],
+       "lay": 0
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7624 on 15 Dec; the live map shows the same run on 2 and 3 Nov): Čáslav, železniční stanice 19:13 → Drobovice → Tupadly → Adamov → Potěhy → Horky → Bratčice 19:49 as 741 (36 min), on at once as 740 → Potěhy → Drobovice → Čáslav, železniční stanice 20:09 (20 min). Bratčice gets no time where the number changes. Every 480, 1 bus."
     }
    ]
   },
@@ -986,7 +1079,7 @@
     "Petrovice I",
     "Třebonín, rozcestí Chedrbí"
    ],
-   "note": "Čáslav – Močovice – Kluky – Souňov – Paběnice – Petrovice I, run together with 749. Čáslav 12:40, 14:55, 16:40 → Petrovice I; Petrovice I 13:39, 15:49 → Třebonín, rozcestí Chedrbí, where the bus goes on at once as 749 to Čáslav (13:54, 16:04; 2 of 2). Modelled as that ring, every 120. The Souňov → Čáslav trips (13:56, 15:56) are the 749 buses coming back and are on 749. Off the pattern: Čáslav 14:55 (15 min), Petrovice I 13:39; the 13:22 Čáslav – Kluky trip, which runs on as 746 to Uhlířské Janovice.",
+   "note": "Čáslav – Močovice – Kluky – Souňov – Paběnice – Petrovice I, run together with 749. Čáslav 12:40, 14:55, 16:40 → Petrovice I; Petrovice I 13:39, 15:49 → Třebonín, rozcestí Chedrbí, where the bus goes on at once as 749 to Čáslav (13:54, 16:04; 2 of 2). Modelled as that ring, every 120. The Souňov → Čáslav trips (13:56, 15:56) are the 749 buses coming back and are on 749. Off the pattern: Čáslav 14:55 (15 min), Petrovice I 13:39; the 13:22 Čáslav – Kluky trip, which runs on as 746 to Uhlířské Janovice: on card 746, Simutrans line 743 + 746.",
    "sim": [
     {
      "name": "743",
@@ -1032,18 +1125,21 @@
     "Kluky [KH]",
     "Čáslav, autobusové stanoviště"
    ],
-   "note": "Uhlířské Janovice – Chlístovice – Vidice – Malešov – Kluky – Čáslav. Uhlířské Janovice 11:18, 13:10, 15:18 (from the school 15:16); Čáslav 15:35, 18:05; and the 743 trip Čáslav 13:22 → Kluky runs on as 746 at 13:48 (2 of 2). Modelled every 240 with two slots each way, the real pairs of the two buses (13:10 / 15:35 and 15:16 / 18:05): all four afternoon trips and the 11:18 exact; the repeats 17:10 and 14:05 have no trip. Off the pattern: the Kluky 13:48 through trip.",
+   "note": "Uhlířské Janovice – Chlístovice – Vidice – Malešov – Kluky – Čáslav. Uhlířské Janovice 11:18, 13:10, 15:18 (from the school 15:16); Čáslav 15:35, 18:05; and the 743 trip Čáslav 13:22 → Kluky runs on as 746 at 13:48 (PID's vehicle block). That bus (7615 on 15 Dec) comes back from Uhlířské Janovice at 15:18: one Simutrans line, 743 + 746, every 480. The other two afternoon trips, 13:10 out and 15:35 back, are one bus: 746 every 240. Off the pattern: Čáslav 18:05 (its bus, 7619 on 15 Dec, came from 749 and goes on at Uhlířské Janovice as 481 at 19:32).",
    "sim": [
     {
      "name": "746",
      "every": 240,
+     "window": [
+      "14:30",
+      "16:30"
+     ],
      "legs": [
       {
        "fr": "Uhlířské Janovice, náměstí",
        "to": "Čáslav, autobusové stanoviště",
        "at": [
-        "13:10",
-        "15:18"
+        "13:10"
        ],
        "stops_via": [
         "Malešov, Polánka"
@@ -1053,19 +1149,149 @@
        "fr": "Čáslav, autobusové stanoviště",
        "to": "Uhlířské Janovice, náměstí",
        "at": [
-        "15:35",
-        "18:05"
+        "15:35"
        ],
        "stops_via": [
-        "Vidice, Roztěž, Golf"
+        "Malešov, Polánka"
        ]
       }
      ],
-     "window": [
-      "14:30",
-      "16:30"
+     "why": "Uhlířské Janovice 13:10 → Chlístovice → Vidice, Roztěž → Malešov, Polánka → Kluky → Čáslav 14:25 (75 min); Čáslav 15:35 → Kluky → Malešov → Vidice, Roztěž → Uhlířské Janovice 16:50 (75 min, the same road). Every 240, one bus, the real 13:10 / 15:35 pair."
+    },
+    {
+     "name": "743 + 746",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Čáslav, železniční stanice",
+       "to": "Kluky [KH]",
+       "at": [
+        "13:22"
+       ],
+       "lines": [
+        "743"
+       ],
+       "rt": 26,
+       "stops": [
+        "Čáslav, železniční stanice",
+        "Čáslav, autobusové stanoviště",
+        "Čáslav, Hudební škola",
+        "Čáslav, B.Smetany",
+        "Čáslav, zem.škola",
+        "Čáslav, Zahradní",
+        "Čáslav, U Čápa",
+        "Čáslav, Žacká",
+        "Čáslav, Za Rybníkem",
+        "Močovice, u váhy",
+        "Močovice, na návsi",
+        "Vodranty",
+        "Močovice, na návsi",
+        "Kluky [KH]"
+       ],
+       "window": [
+        "13:22",
+        "13:23"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Kluky [KH]",
+       "to": "Uhlířské Janovice, náměstí",
+       "at": [
+        "13:48"
+       ],
+       "rt": 62,
+       "stops": [
+        "Kluky [KH]",
+        "Křesetice",
+        "Křesetice, u rybníku",
+        "Křesetice, Bykánec",
+        "Malešov, železniční stanice",
+        "Malešov",
+        "Malešov, Polánka",
+        "Malešov, Albrechtice, rozcestí",
+        "Vidice, Roztěž",
+        "Vidice, Nová Lhota",
+        "Vidice, Tuchotice",
+        "Vidice, Karlov, rozcestí",
+        "Vidice, Tuchotice, rozcestí",
+        "Vidice",
+        "Košice, rozcestí",
+        "Košice",
+        "Nepoměřice",
+        "Nepoměřice, rozcestí Kraličky",
+        "Chlístovice, Kraličky",
+        "Chlístovice, Kralice",
+        "Chlístovice, Svatý Jan",
+        "Chlístovice, Pivnisko, rozcestí",
+        "Chlístovice, Pivnisko",
+        "Chlístovice, Žandov",
+        "Sudějov",
+        "Uhlířské Janovice, náměstí"
+       ],
+       "window": [
+        "13:48",
+        "13:49"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Uhlířské Janovice, náměstí",
+       "to": "Čáslav, autobusové stanoviště",
+       "at": [
+        "15:18"
+       ],
+       "rt": 67,
+       "stops": [
+        "Uhlířské Janovice, náměstí",
+        "Sudějov",
+        "Chlístovice, Žandov",
+        "Chlístovice, Pivnisko",
+        "Chlístovice, Pivnisko, rozcestí",
+        "Chlístovice, Svatý Jan",
+        "Chlístovice, Kralice",
+        "Chlístovice, Kraličky",
+        "Nepoměřice, rozcestí Kraličky",
+        "Nepoměřice",
+        "Košice",
+        "Košice, rozcestí",
+        "Vidice",
+        "Vidice, Tuchotice, rozcestí",
+        "Vidice, Karlov, rozcestí",
+        "Vidice, Tuchotice",
+        "Vidice, Nová Lhota",
+        "Vidice, Roztěž, Golf",
+        "Malešov",
+        "Malešov, železniční stanice",
+        "Křesetice, Bykánec",
+        "Křesetice, u rybníku",
+        "Křesetice",
+        "Kluky [KH]",
+        "Močovice, u váhy",
+        "Čáslav, u mostu",
+        "Čáslav, Balkán",
+        "Čáslav, železniční stanice",
+        "Čáslav, autobusové stanoviště"
+       ],
+       "window": [
+        "15:18",
+        "15:19"
+       ]
+      },
+      {
+       "fr": "Čáslav, autobusové stanoviště",
+       "to": "Čáslav, železniční stanice",
+       "untimed": true,
+       "rt": 3,
+       "stops": [
+        "Čáslav, autobusové stanoviště",
+        "Čáslav, železniční stanice"
+       ],
+       "empty": true
+      }
      ],
-     "why": "Uhlířské Janovice 13:10 and 15:18 (from the school 15:16) → Chlístovice → Vidice, Roztěž → Malešov, Albrechtice, Polánka → Kluky → Čáslav (75 min, the 13:10's path; the 15:16 runs via Vidice, Roztěž, Golf in 69 from the school); Čáslav 15:35 and 18:05 → Kluky → Malešov → Vidice, Roztěž, Golf → Uhlířské Janovice (67 min, the 18:05's path; the 15:35 runs via Polánka in 75). Every 240, two buses, the real 13:10 / 15:35 and 15:16 / 18:05 pairs."
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7615 on 15 Dec): Čáslav, železniční stanice 13:22 → Močovice → Vodranty → Kluky 13:48 as 743 (26 min), on at once as 746 → Křesetice → Malešov → Vidice → Chlístovice → Uhlířské Janovice 14:50 (62 min); 28 min there, back as 746 at 15:18 (from the school 15:16) → Vidice, Roztěž, Golf → Malešov → Kluky → Čáslav, autobusové stanoviště 16:25 (67 min). Everyone gets off there and the bus runs empty to the railway station (about 3 min). Every 480, 1 bus."
     }
    ]
   },
@@ -1074,7 +1300,7 @@
     "Čáslav, železniční stanice",
     "Třemošnice, autobusové stanoviště"
    ],
-   "note": "Čáslav, železniční stanice – Žleby – Ronov nad Doubravou – Třemošnice. Exactly every 2 h, one bus: Čáslav :18 of even hours, Třemošnice :03 of odd hours (12:18–18:18). Modelled every 120, exact. Off the pattern: the Čáslav 13:50 / Třemošnice 14:45 pair via Vrdy and Vinaře (from and to the bus station), whose stops are on 781, 782 and 784.",
+   "note": "Čáslav, železniční stanice – Žleby – Ronov nad Doubravou – Třemošnice. Exactly every 2 h, one bus: Čáslav :18 of even hours, Třemošnice :03 of odd hours (12:18–18:18). Modelled every 120, exact. Čáslav 18:18 is a 749 bus from Petrovice I (17:19, PID's vehicle block); both are slots of their lines (749's ring, 780 every 120), so they are typed apart. Off the pattern: the Čáslav 13:50 / Třemošnice 14:45 pair via Vrdy and Vinaře (from and to the bus station), whose stops are on 781, 782 and 784.",
    "sim": [
     {
      "name": "780",
@@ -1142,11 +1368,12 @@
     "Bohdaneč",
     "Ledeč nad Sázavou, Husovo náměstí"
    ],
-   "note": "Uhlířské Janovice – Zbraslavice – Bohdaneč – Ledeč nad Sázavou (Kraj Vysočina). Every 2 h: Uhlířské Janovice :38 of odd hours (11:38–17:38), Ledeč nad Sázavou, Husovo náměstí 13:03, 15:06, 17:06 (15:06 starts at Podolí 15:04). Modelled every 120 at :38 and :06. Off the pattern: Ledeč 19:18; the morning Bohdaneč trip.",
+   "note": "Uhlířské Janovice – Zbraslavice – Bohdaneč – Ledeč nad Sázavou (Kraj Vysočina). Every 2 h: Uhlířské Janovice :38 of odd hours (11:38–17:38), Ledeč nad Sázavou, Husovo náměstí 13:03, 15:06, 17:06 (15:06 starts at Podolí 15:04). Modelled every 120 at :38 and :06. At Uhlířské Janovice buses change between 687 and 773: on the 15 Dec live map 7555 came in on 773 at 12:52, left as 687 at 13:38, came back at 16:22 and left as 773 at 17:05, and 7549 ran 773 until 16:52, then 687 at 17:38. One Simutrans line, 687 with the 773 round (the 773 trips are typed here; card 773 has no line of its own). Off the pattern: Ledeč 19:18; the morning Bohdaneč trip.",
    "sim": [
     {
      "name": "687",
      "every": 120,
+     "stop_list": true,
      "legs": [
       {
        "fr": "Uhlířské Janovice, náměstí",
@@ -1164,9 +1391,29 @@
        "stops_via": [
         "Ledeč nad Sázavou, Obrvaň"
        ]
+      },
+      {
+       "fr": "Uhlířské Janovice, náměstí",
+       "to": "Sázava, autobusové stanoviště",
+       "at": [
+        "15:05"
+       ],
+       "lines": [
+        "773"
+       ]
+      },
+      {
+       "fr": "Sázava, autobusové stanoviště",
+       "to": "Uhlířské Janovice, náměstí",
+       "at": [
+        "16:05"
+       ],
+       "lines": [
+        "773"
+       ]
       }
      ],
-     "why": "Uhlířské Janovice 15:38 → Bohdaneč → Bohdaneč, Sáhy → Ledeč nad Sázavou, Husovo náměstí 16:42 (64 min); Ledeč :06 → Uhlířské Janovice, shown via Habrek and Obrvaň, the path of the 13:03 trip (the 13:06 slot, 79 min), so those two stops are on a line; the 15:06 and 17:06 run direct (76 min)."
+     "why": "One circuit of 687 and 773, as 7555 ran it on 15 Dec (773 → 687 seen at 13:38 and 17:38, 687 → 773 at 17:05; 7549 ran 773 twice before going on as 687, 7634 only 687): Uhlířské Janovice 15:38 → Bohdaneč → Bohdaneč, Sáhy → Ledeč nad Sázavou, Husovo náměstí 16:42 (64 min); Ledeč :06 → Uhlířské Janovice (:22), shown via Habrek and Obrvaň, the path of the 13:03 trip (the 13:06 slot, 79 min), so those two stops are on a line; the 15:06 and 17:06 run direct (76 min). 43 min later on as 773: Uhlířské Janovice :05 of odd hours → Úžice → Talmberk → Sázava (47 min); Sázava :05 of even hours → Uhlířské Janovice (:52), 46 min later on as 687 again. 3 buses, as many as the two lines apart (2 + 1)."
     }
    ],
    "timed_stops": [
@@ -1178,6 +1425,10 @@
      "Uhlířské Janovice, náměstí": "3",
      "Ledeč nad Sázavou, Husovo náměstí": "4"
     }
+   },
+   "game_todo": {
+    "100687 Uhl.Janovice-Ledeč n.S.,Podolí": "card 687 has one Simutrans line, 687 with the 773 round, and it needs 3 buses; the save has 1 here and 1 on 100687P: make this line the card's 687 (stops differ, set the timetable), move the bus of 100687P to it and add a third",
+    "100687P Uhl.Janovice-Ledeč n.S.,s.Plácky": "not needed: card 687 has one Simutrans line; move its bus to 100687 (which then has 2 of the 3 it needs) and delete this line"
    }
   },
   "770": {
@@ -1347,33 +1598,8 @@
     "Vavřinec",
     "Horní Kruty"
    ],
-   "note": "Uhlířské Janovice – Vavřinec – Skvrňov – Uhlířské Janovice (a loop) and Horní Kruty – Skvrňov – Vavřinec. The loop runs 11:00, 12:30, 13:10; the Horní Kruty – Vavřinec shuttle exactly every 2 h (Horní Kruty 14:21, 16:21; Vavřinec 15:21, 17:21). Two Simutrans lines: 772 (the shuttle, every 120) and 772 okruh (the loop at 13:10, every 480), the only service of Vavřinec, Žíšov and Chmeliště. Off the pattern: the 12:30 loop.",
+   "note": "Uhlířské Janovice – Vavřinec – Skvrňov – Uhlířské Janovice (a loop) and Horní Kruty – Skvrňov – Vavřinec. The loop runs 11:00, 12:30, 13:10: 772 okruh (every 480), the only service of Vavřinec, Žíšov and Chmeliště. The Horní Kruty – Vavřinec shuttle (Horní Kruty 14:21, 16:21; Vavřinec 15:21, 17:21) is run by the 821 buses from Kolín, which go on as 772 at Horní Kruty and come back as 821: on card 821 of the Kolínsko page (Simutrans lines 824 + 821 Vavřinec and 821 Vavřinec). Off the pattern: the 12:30 loop.",
    "sim": [
-    {
-     "name": "772",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Horní Kruty",
-       "to": "Vavřinec",
-       "at": [
-        "14:21"
-       ]
-      },
-      {
-       "fr": "Vavřinec",
-       "to": "Horní Kruty",
-       "at": [
-        "15:21"
-       ]
-      }
-     ],
-     "window": [
-      "14:00",
-      "16:00"
-     ],
-     "why": "Horní Kruty 14:21 → Skvrňov → Vavřinec 14:39; Vavřinec 15:21 → Horní Kruty 15:39 (18 min each way). One bus every 120."
-    },
     {
      "name": "772 okruh",
      "every": 480,
@@ -1392,37 +1618,22 @@
      ],
      "why": "Uhlířské Janovice 13:10 → Kolínská → Žíšov → Chmeliště → Bláto → Skvrňov → Církvice → Vavřinec → Uhlířské Janovice 13:40 (30 min, a loop). Every 480, one bus."
     }
-   ]
+   ],
+   "game_todo": {
+    "100772H Horní Kruty-Vavřinec": "not needed: both Horní Kruty rounds are typed on card 821 (Kolínsko page: 824 + 821 Vavřinec and 821 Vavřinec); leave it until those lines run, then delete it"
+   }
   },
   "773": {
    "core": [
     "Uhlířské Janovice, náměstí",
     "Sázava, autobusové stanoviště"
    ],
-   "note": "Uhlířské Janovice – Staňkovice – Úžice – Talmberk – Sázava. Exactly every 2 h, one bus: Uhlířské Janovice :05 of odd hours, Sázava :05 of even hours (12:05–17:05). Modelled every 120, exact. The route now runs through Úžice village and Talmberk (Úžice, Chrastná, rozcestí is no longer on the line; 387 serves it). Off the pattern: Uhlířské Janovice 6:55 via Horní Kruty.",
-   "sim": [
-    {
-     "name": "773",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Uhlířské Janovice, náměstí",
-       "to": "Sázava, autobusové stanoviště",
-       "at": [
-        "15:05"
-       ]
-      },
-      {
-       "fr": "Sázava, autobusové stanoviště",
-       "to": "Uhlířské Janovice, náměstí",
-       "at": [
-        "16:05"
-       ]
-      }
-     ],
-     "why": "Uhlířské Janovice :05 of odd hours → Úžice → Talmberk → Sázava (47 min); Sázava :05 of even hours → Uhlířské Janovice (47 min). One bus."
-    }
-   ]
+   "note": "Uhlířské Janovice – Staňkovice – Úžice – Talmberk – Sázava. Exactly every 2 h: Uhlířské Janovice :05 of odd hours, Sázava :05 of even hours (12:05–17:05). At Uhlířské Janovice two of its buses went on as 687 46 min later (12:52 → 13:38, 16:52 → 17:38) and one 687 bus came back as 773 (16:22 → 17:05) (15 Dec live map: 7555, 7549): all of it is typed on card 687 (Simutrans line 687). The route now runs through Úžice village and Talmberk (Úžice, Chrastná, rozcestí is no longer on the line; 387 serves it). Off the pattern: Uhlířské Janovice 6:55 via Horní Kruty.",
+   "sim": [],
+   "game_todo": {
+    "100773 Sázava-Uhl.Janovice": "not needed: the 773 round is typed on 687 (card 687); leave it until that line runs, then delete it",
+    "100773C Sázava-Sázava,Čeřenice": "leave it as it is: its stops (Sázava, Bělokozly and Čeřenice) are not on the 773 trips of 15 Dec"
+   }
   },
   "787": {
    "core": [
@@ -1463,7 +1674,7 @@
     "Hořice, kulturní dům",
     "Křelovice"
    ],
-   "note": "Zruč nad Sázavou – Loket – Dolní Kralovice – Hořice – Senožaty – Křelovice (Kraj Vysočina). Exactly every 2 h: Zruč :51 of odd hours, Křelovice :05 of odd hours (11:05–17:05). Modelled every 120, exact. Off the pattern, all on the line's stops: the Zruč – Dolní Kralovice shorts (13:13, 14:20, 18:23) and Dolní Kralovice – Křelovice shorts (13:05, 14:27).",
+   "note": "Zruč nad Sázavou – Loket – Dolní Kralovice – Hořice – Senožaty – Křelovice (Kraj Vysočina). Exactly every 2 h: Zruč :51 of odd hours, Křelovice :05 of odd hours (11:05–17:05). Modelled every 120, exact. Off the pattern, all on the line's stops: the Zruč – Dolní Kralovice shorts (13:13, 14:20, 18:23; the 18:23 bus goes on at Dolní Kralovice as 842 at 19:01, PID's vehicle block, a slot of 842 every 120 on the Benešovsko page, so they are typed apart) and Dolní Kralovice – Křelovice shorts (13:05, 14:27).",
    "sim": [
     {
      "name": "845",
@@ -1495,7 +1706,7 @@
     "Bohdaneč",
     "Zbraslavice, náměstí"
    ],
-   "note": "Zruč nad Sázavou – Dolní Pohleď – Pertoltice – Bohdaneč – Zbraslavice. Afternoon: Zruč 14:30 → Zbraslavice, 15:30 → Zruč, 16:30 → Bohdaneč; Zbraslavice 12:45 → Zruč; Pertoltice 17:15 → Zruč. Modelled every 120 at the real 14:30 / 15:30 round (the 16:30 Bohdaneč trip counted as the next slot). Off the pattern: Zbraslavice 12:45, Pertoltice 17:15 (the 776 bus), Pertoltice 11:15.",
+   "note": "Zruč nad Sázavou – Dolní Pohleď – Pertoltice – Bohdaneč – Zbraslavice. Afternoon: Zruč 14:30 → Zbraslavice, 15:30 → Zruč, 16:30 → Bohdaneč; Zbraslavice 12:45 → Zruč; Pertoltice 17:15 → Zruč. Modelled every 120 at the real 14:30 / 15:30 round (the 16:30 Bohdaneč trip counted as the next slot). Off the pattern: Zbraslavice 12:45, Pertoltice 17:15 (the 776 bus: on card 776, Simutrans line 776 + 778), Pertoltice 11:15.",
    "sim": [
     {
      "name": "778",
@@ -1537,27 +1748,73 @@
     "Pertoltice",
     "Vlastějovice"
    ],
-   "note": "Zruč nad Sázavou – Horka II – Vlastějovice – Pertoltice – Dolní Pohleď – Zruč nad Sázavou (a loop; the morning loops run the other way round) and Zruč – Horka II – Vlastějovice – Pertoltice. Afternoon: the 14:15 loop, and Zruč 16:35 → Pertoltice 17:09, where the bus goes on as 778 at 17:15 to Zruč (2 of 2). Modelled as the 14:15 loop every 480, the only service of Vlastějovice and Pertoltice, Machovice. Off the pattern: the 16:35 to Pertoltice (its stops are on the loop).",
+   "note": "Zruč nad Sázavou – Horka II – Vlastějovice – Pertoltice – Dolní Pohleď – Zruč nad Sázavou (a loop; the morning loops run the other way round) and Zruč – Horka II – Vlastějovice – Pertoltice. Afternoon: the 14:15 loop, and Zruč 16:35 → Pertoltice 17:09, where the bus goes on as 778 at 17:15 to Zruč. Both are run by buses that change line (PID's vehicle blocks): the 16:35 and its 778 return are one Simutrans line here, 776 + 778; the 14:15 loop is run by a 795 bus from Vlašim (in 13:10 → Zruč 14:00, out after the loop as 795 at 15:10) and is typed on card 795 of the Benešovsko page, Simutrans line 795 + 776.",
    "sim": [
     {
-     "name": "776",
+     "name": "776 + 778",
      "every": 480,
+     "stop_list": true,
      "legs": [
       {
        "fr": "Zruč nad Sázavou, Sázavan",
+       "to": "Pertoltice",
+       "at": [
+        "16:35"
+       ],
+       "rt": 34,
+       "stops": [
+        "Zruč nad Sázavou, Sázavan",
+        "Zruč nad Sázavou, Na Pohoří",
+        "Zruč nad Sázavou, náměstí",
+        "Horka II, Buda",
+        "Horka II, Onšovec, rozcestí",
+        "Horka II, Čejtice, rozcestí",
+        "Vlastějovice, Milošovice, rozcestí",
+        "Vlastějovice, Kounice",
+        "Vlastějovice, Skala",
+        "Vlastějovice",
+        "Vlastějovice, Volavá Lhota",
+        "Vlastějovice, Pavlovice",
+        "Pertoltice, Machovice",
+        "Pertoltice"
+       ],
+       "window": [
+        "16:35",
+        "16:36"
+       ]
+      },
+      {
+       "fr": "Pertoltice",
        "to": "Zruč nad Sázavou, Sázavan",
        "at": [
-        "14:15"
+        "17:15"
+       ],
+       "lines": [
+        "778"
+       ],
+       "rt": 15,
+       "stops": [
+        "Pertoltice",
+        "Pertoltice, Laziště, rozcestí",
+        "Dolní Pohleď, Měchonice",
+        "Dolní Pohleď, závod",
+        "Dolní Pohleď",
+        "Zruč nad Sázavou, náměstí",
+        "Zruč nad Sázavou, Na Pohoří",
+        "Zruč nad Sázavou, Sázavan"
+       ],
+       "window": [
+        "17:15",
+        "17:16"
        ]
       }
      ],
-     "window": [
-      "14:00",
-      "16:00"
-     ],
-     "why": "Zruč nad Sázavou 14:15 → Horka II → Vlastějovice → Pertoltice, Machovice → Pertoltice → Dolní Pohleď → Zruč 15:04 (49 min, a loop; the morning loops run the other way round). Every 480, one bus."
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7635 on 15 Dec, 2 Nov and 3 Nov): Zruč nad Sázavou 16:35 → Horka II → Vlastějovice → Pertoltice, Machovice → Pertoltice 17:09 as 776 (34 min); 6 min there, back as 778 at 17:15 → Dolní Pohleď → Zruč 17:30 (15 min). Every 480, 1 bus."
     }
-   ]
+   ],
+   "game_todo": {
+    "100776 Zruč n.Sáz.,Sázavan okružní": "not needed once 795 + 776 runs: the 14:15 loop is typed on card 795 of the Benešovsko page; leave it until that line runs, then delete it"
+   }
   }
  },
  "unmodelled": {},
@@ -1571,15 +1828,15 @@
    "+1 bus: a line 805 Kutná Hora every 120, Kolín 13:57 / autobusové stanoviště 15:26 (typed 56 / 25), at the inbound rate, exact in 13:45–15:45 and 30 min off elsewhere; 15:27, 16:27, 17:53, 18:57 from Kolín then buses going home."
   ]
  ],
- "notes": "PID Kutnohorsko (okres Kutná Hora, licences 240xxx), with the Prague lines whose outer end is here (381, 387, 402) and 710 Chrudim – Čáslav (Pardubický licence). Timetable: PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (school day, timetable valid from 13 Dec). Every terminus is treated as a loop (typed = real − 61 mod every). Most district lines are single trips every 2 h or rarer; each is modelled at one real afternoon round. Rings from the timetable's 0-minute chains (bus goes on at once as another number), modelled: 781 → 741 at Potěhy, 749 → 743 at Souňov and 743 → 749 at Třebonín, rozcestí Chedrbí; the live map of 2 Nov will confirm them. Other through-running seen in the timetable: 740 → 781 at Okřesaneč (2 of 2, two afternoon rounds, listed); 533 ↔ 783 and 481 ↔ 783 at Kutná Hora, autobusové stanoviště (3–4 of 7 / 3 of 5 trips); 481 → 771 and 481 → 687 at Uhlířské Janovice (3 of 9); 743 → 746 at Kluky (2 of 2, the 13:22 Čáslav – Kluky – Uhlířské Janovice); 776 → 778 at Pertoltice (2 of 2); 805 → 782 at Na Špici (2 of 3); 801 ↔ 381 at Kutná Hora, hlavní nádraží (2 of 4). For the live map of 2 Nov also: the 749 ring turns its bus at Čáslav, zem.škola, where in reality the 743 runs on to the bus station and a third bus starts the 16:17; 783's trunk and Žehušice shorts chain at Čáslav with 12- and 21-minute turns (one circuit would need 2 buses instead of 3); one 801 trunk bus waits 117 min at hlavní nádraží where the real bus runs the Vrchlice round (801 pooled with 801 Vrchlice: 6 buses instead of 7). Pooling is offered, not applied.",
+ "notes": "PID Kutnohorsko (okres Kutná Hora, licences 240xxx), with the Prague lines whose outer end is here (381, 387, 402) and 710 Chrudim – Čáslav (Pardubický licence). Timetable: PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (school day, timetable valid from 13 Dec). Every terminus is treated as a loop (typed = real − 61 mod every). Most district lines are single trips every 2 h or rarer; each is modelled at one real afternoon round. Rings from the timetable's 0-minute chains (bus goes on at once as another number), modelled: 781 → 741 at Potěhy, 749 → 743 at Souňov and 743 → 749 at Třebonín, rozcestí Chedrbí; the live map of 2 Nov will confirm them. Also one Simutrans line, as the buses run them (15 Dec live map): 740 → 781 at Okřesaneč (781 Okřesaneč), 783 with its Žehušice shorts, 687 with 773 at Uhlířské Janovice (card 687), and 772's Horní Kruty – Vavřinec trips with 821 (Kolínsko card 821). Other through-running seen in the timetable: 533 ↔ 783 and 481 ↔ 783 at Kutná Hora, autobusové stanoviště (3–4 of 7 / 3 of 5 trips); 481 → 771 and 481 → 687 at Uhlířské Janovice (3 of 9); 743 → 746 at Kluky (2 of 2, the 13:22 Čáslav – Kluky – Uhlířské Janovice); 776 → 778 at Pertoltice (2 of 2); 805 → 782 at Na Špici (2 of 3); 801 ↔ 381 at Kutná Hora, hlavní nádraží (2 of 4). For the live map of 2 Nov also: the 749 ring turns its bus at Čáslav, zem.škola, where in reality the 743 runs on to the bus station and a third bus starts the 16:17; one 801 trunk bus waits 117 min at hlavní nádraží where the real bus runs the Vrchlice round (801 pooled with 801 Vrchlice: 6 buses instead of 7). Pooling is offered, not applied.",
  "artifact_url": "https://claude.ai/artifact/9tUWDoKxLkKS7y5wT22THk",
  "sheet_intro": "Licences 240xxx with the Prague lines 381, 387 and 402 and 710 Chrudim – Čáslav. Most district lines are single trips every 2 h or rarer, each modelled on one real afternoon round.",
  "sheet_good_to_know": [
-  "Rings, as the timetable chains them: 781 → 741 at Potěhy, 749 → 743 at Souňov and 743 → 749 at Třebonín.",
-  "Ostředek and Divišov, náměstí: 406 waits there for its connections, so it has a timed entry at each (real minute, on its card); the other lines pass on their minute."
+  "Rings, as the timetable and the buses chain them: 781 → 741 at Potěhy, 749 → 743 at Souňov and 743 → 749 at Třebonín, 740 → 781 at Okřesaneč (781 Okřesaneč), 783 with its Žehušice shorts (783), 687 and 773 at Uhlířské Janovice (687).",
+  "Ostředek and Divišov, náměstí: 406 waits there for its connections, so it has a timed entry at each (real minute, on its card); the other lines pass on their minute.",
+  "The Horní Kruty – Vavřinec trips of 772 are run by the 821 buses: on Kolínsko card 821 (821 Vavřinec)."
  ],
  "sheet_options": [
-  "783 with its Žehušice short trips: 2 buses instead of 3",
   "801 with 801 Vrchlice: 6 buses instead of 7"
  ],
  "stations": [
@@ -1667,6 +1924,7 @@
        "stand": "2",
        "note": "PID stand 2 · 15 m north-west",
        "lines": [
+        "337 Nespeky → Nespeky 13:29, 15:29, 17:29, 19:29",
         "337 → Praha :50"
        ]
       }
@@ -1679,11 +1937,11 @@
        "stand": "3a",
        "note": "PID stand 3 · 10 m south-west",
        "lines": [
+        "MHD Benešov 2 + 4 → Benešov, MŠ Úsměv :00/:40",
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
-        "MHD Benešov 3 + 1 Terminál ends here",
-        "MHD Benešov 4 ends here",
         "MHD Benešov 2 Mariánovice → Benešov, MŠ Úsměv :20",
-        "MHD Benešov 2 + 4 → Benešov, MŠ Úsměv :00/:40"
+        "MHD Benešov 3 + 1 Terminál ends here",
+        "MHD Benešov 4 ends here"
        ]
       },
       {
@@ -1705,11 +1963,11 @@
        "stand": "4a",
        "note": "PID stand 4 · 30 m south",
        "lines": [
+        "MHD Benešov 1 → Benešov, U Náhonu :21",
         "MHD Benešov 2 + 4 → Benešov, Konopiště, informační centrum 12:21, 14:21, 16:21, 18:21",
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
         "MHD Benešov 3 + 1 Terminál ends here",
-        "MHD Benešov 4 ends here",
-        "MHD Benešov 1 → Benešov, U Náhonu :21"
+        "MHD Benešov 4 ends here"
        ]
       },
       {
@@ -1735,17 +1993,18 @@
        "stand": "6a",
        "note": "PID stand 6 · in the middle",
        "lines": [
+        "752 + 485 + 488 → Týnec nad Sázavou 14:25",
+        "752 + 485 → Týnec nad Sázavou 15:30",
         "752 → Jílové u Prahy :00",
-        "753 → Neveklov 14:30, 18:30",
-        "752 Týnec → Týnec nad Sázavou 12:25, 14:25, 16:25, 18:25, 13:30, 15:30, 17:30, 19:30"
+        "753 + 752 → Neveklov 14:30",
+        "753 + 752 → Týnec nad Sázavou 17:35",
+        "753 Netvořice → Netvořice 16:35"
        ]
       },
       {
        "stand": "6b",
        "note": "",
-       "lines": [
-        "753 → Neveklov 14:30, 18:30"
-       ]
+       "lines": []
       }
      ]
     },
@@ -1772,9 +2031,9 @@
        "note": "PID stand 8 · 10 m south",
        "lines": [
         "750 → Louňovice pod Blaníkem 12:35, 14:35, 16:35, 18:35",
+        "791 Čejkovice → Český Šternberk 12:45, 14:45, 16:45, 18:45",
         "791 → Uhlířské Janovice 13:45, 15:45, 17:45, 19:45",
-        "798 → Sázava 12:15, 14:15, 16:15, 18:15",
-        "791 Čejkovice → Český Šternberk 12:45, 14:45, 16:45, 18:45"
+        "798 → Sázava 12:15, 14:15, 16:15, 18:15"
        ]
       }
      ]
@@ -1786,10 +2045,12 @@
        "stand": "9a",
        "note": "PID stand 9 · 15 m south",
        "lines": [
+        "488 + 485 + 755 → Netvořice 13:50",
         "488 → Štěchovice 12:05, 14:05, 16:05, 18:05, 12:50, 14:50, 16:50, 18:50",
         "754 → Příbram :35",
         "755 Měřín → Rabyně 13:05, 15:05, 17:05, 19:05",
         "755 → Neveklov 12:20, 14:20, 16:20, 18:20",
+        "756 + 755 → Neveklov 13:50",
         "759 → Neveklov 12:04, 14:04, 16:04, 18:04, 13:04, 15:04, 17:04, 19:04"
        ]
       },
@@ -1797,6 +2058,7 @@
        "stand": "9b",
        "note": "",
        "lines": [
+        "488 + 485 → Netvořice 19:10",
         "488 → Štěchovice 12:05, 14:05, 16:05, 18:05, 12:50, 14:50, 16:50, 18:50"
        ]
       }
@@ -1809,9 +2071,9 @@
        "stand": "10",
        "note": "PID stand 10 · 20 m south",
        "lines": [
+        "770 Ostředek → Ostředek 13:28, 15:28, 17:28, 19:28",
         "770 → Uhlířské Janovice 12:28, 14:28, 16:28, 18:28",
-        "796 → Pyšely :35",
-        "770 Ostředek → Ostředek 13:28, 15:28, 17:28, 19:28"
+        "796 → Pyšely :35"
        ]
       }
      ]
@@ -1837,11 +2099,14 @@
        "note": "PID stand 15 · 30 m north",
        "lines": [
         "337 ends here",
+        "488 + 485 + 755 ends here",
         "488 ends here",
         "553 ends here",
         "558 ends here",
         "564 ends here",
         "750 ends here",
+        "752 + 485 + 488 ends here",
+        "752 + 485 ends here",
         "752 ends here",
         "754 ends here",
         "755 ends here",
@@ -1856,7 +2121,9 @@
        "stand": "15b",
        "note": "",
        "lines": [
-        "753 ends here",
+        "753 + 752 ends here",
+        "753 Netvořice ends here",
+        "753 Týnec ends here",
         "791 ends here",
         "796 ends here",
         "799 ends here"
@@ -1970,20 +2237,23 @@
        "stand": "A1",
        "note": "one PID stand (a turning point): one row of bays · in the middle",
        "lines": [
+        "844 + 846 ends here",
         "844 ends here",
         "844 → Vlašim :35",
         "845 → Dolní Kralovice",
         "845 → Křelovice",
-        "846 ends here",
-        "846 → Ledeč nad Sázavou :32"
+        "846 + 847 → Ledeč nad Sázavou 13:32, 15:32, 17:32, 19:32",
+        "846 → Ledeč nad Sázavou 12:32, 14:32, 16:32, 18:32"
        ]
       },
       {
        "stand": "A2",
        "note": "",
        "lines": [
+        "844 + 846 → Dolní Kralovice 18:32",
         "845 → Zruč n.Sáz.",
-        "846 → Dolní Kralovice :32",
+        "846 + 847 → Dolní Kralovice 12:32, 14:32, 16:32, 18:32",
+        "846 → Dolní Kralovice 13:32, 15:32, 17:32, 19:32",
         "851 ends here"
        ]
       },
@@ -2207,6 +2477,7 @@
        "stand": "A2",
        "note": "",
        "lines": [
+        "783 → Čáslav 12:10, 14:10, 16:10, 18:10",
         "783 → Čáslav 13:10, 15:10, 17:10, 19:10"
        ]
       }

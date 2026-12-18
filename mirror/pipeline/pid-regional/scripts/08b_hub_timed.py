@@ -56,7 +56,9 @@ for (g, o, L), ns in names.items():
 added = removed = 0
 for o in OB:
     for L, x in H[o]['lines'].items():
-        old = set(x.get('timed_stops', [])); new = want.get((o, L), set())
+        # lines.json timed_stops_keep (west fix 2, 18 Dec 2026): a hub a joint line of this card passes although the card's own line
+        # has no guaranteed connection there (304 + 404 Kralovice at Rakovník)
+        old = set(x.get('timed_stops', [])); new = want.get((o, L), set()) | set(x.get('timed_stops_keep', []))
         removed += len(old - new); added += len(new - old)
         for s in new:
             if s not in x['core']: x['core'].append(s)   # route order is only needed for the reading; the knot is computed anyway

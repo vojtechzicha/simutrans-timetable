@@ -4,7 +4,7 @@
   {
    "file": "Prague Tram Peak Fleet.html",
    "name": "Prague trams",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "tram",
     "metro",
@@ -99,12 +99,14 @@
      "version": 27,
      "note": "Plain wording: the sheet's own intro and section notes cut to what is needed to build it (owner: \"all of that bothers me\"). Cards, tables and every typed value unchanged."
     }
-   ]
+   ],
+   "supersededBy": "praha-trams-and-trolleybuses",
+   "retired": "2026-12-18: its cards moved to the per-kraj page praha-trams-and-trolleybuses; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "Prague Trolleybus Peak Fleet.html",
    "name": "Prague trolleybuses",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "trolleybus"
    ],
@@ -215,12 +217,14 @@
    ],
    "dependsOn": [
     "pipeline/pid-regional"
-   ]
+   ],
+   "supersededBy": "praha-trams-and-trolleybuses",
+   "retired": "2026-12-18: its cards moved to the per-kraj page praha-trams-and-trolleybuses; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "Prague Bus Lines Check.html",
    "name": "Prague bus lines check",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -525,7 +529,9 @@
    "refreshTriggers": [
     "Žižkov – Ohrada tram closure ends 18 Dec 2026: 133 back to normal, X9 / X25 / X95 / X98 gone (export covering Mon 21 Dec, about 8 Dec)",
     "PID live map poll 14–17 Dec 2026 (pid-regional/data/raw/live/<day>/, with --city bus types and courses): new vehicles state"
-   ]
+   ],
+   "supersededBy": "praha-buses",
+   "retired": "2026-12-18: its cards moved to the per-kraj page praha-buses; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "Prague Tram Termini.html",
@@ -3323,7 +3329,7 @@
   {
    "file": "PID Benesovsko.html",
    "name": "PID Benešovsko",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -3563,12 +3569,14 @@
      "note": "Missing stands at the transfer stops filled in, wrong ones corrected (yellow)"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/LHA5oGkvV95SvhwYH77ekU"
+   "artifactUrl": "https://claude.ai/artifact/LHA5oGkvV95SvhwYH77ekU",
+   "supersededBy": "benesovsko",
+   "retired": "2026-12-18: its cards moved to the per-kraj page benesovsko; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID Berounsko.html",
    "name": "PID Berounsko",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -3713,12 +3721,14 @@
      "note": "Missing stands at the transfer stops filled in, wrong ones corrected (yellow)"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/6574bcYazwXHe3zKYKyE6h"
+   "artifactUrl": "https://claude.ai/artifact/6574bcYazwXHe3zKYKyE6h",
+   "supersededBy": "berounsko-rakovnicko",
+   "retired": "2026-12-18: its cards moved to the per-kraj page berounsko-rakovnicko; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID Kladensko.html",
    "name": "PID Kladensko",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -3863,12 +3873,14 @@
      "note": "Missing stands at the transfer stops filled in, wrong ones corrected (yellow)"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/USfta9raPAmHs8RXHibiwi"
+   "artifactUrl": "https://claude.ai/artifact/USfta9raPAmHs8RXHibiwi",
+   "supersededBy": "kladensko",
+   "retired": "2026-12-18: its cards moved to the per-kraj page kladensko; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID Kolinsko.html",
    "name": "PID Kolínsko",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -4013,12 +4025,14 @@
      "note": "Missing stands at the transfer stops filled in, wrong ones corrected (yellow)"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/DwZ6PwMMR5qwPwcsd3FrcH"
+   "artifactUrl": "https://claude.ai/artifact/DwZ6PwMMR5qwPwcsd3FrcH",
+   "supersededBy": "kolinsko",
+   "retired": "2026-12-18: its cards moved to the per-kraj page kolinsko; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID Kutnohorsko.html",
    "name": "PID Kutnohorsko",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -4188,12 +4202,14 @@
      "note": "Missing stands at the transfer stops filled in, wrong ones corrected (yellow)"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/9tUWDoKxLkKS7y5wT22THk"
+   "artifactUrl": "https://claude.ai/artifact/9tUWDoKxLkKS7y5wT22THk",
+   "supersededBy": "kutnohorsko",
+   "retired": "2026-12-18: its cards moved to the per-kraj page kutnohorsko; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID Melnicko.html",
    "name": "PID Mělnicko",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -4348,12 +4364,14 @@
      "note": "377 on the timetable from 4 January 2027 (PID's draft)"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/2PM9ugvAGcmiXr1QaT6CMR"
+   "artifactUrl": "https://claude.ai/artifact/2PM9ugvAGcmiXr1QaT6CMR",
+   "supersededBy": "melnicko",
+   "retired": "2026-12-18: its cards moved to the per-kraj page melnicko; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID Mladoboleslavsko.html",
    "name": "PID Mladoboleslavsko",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -4493,12 +4511,14 @@
      "note": "Benátky stands: 346 instead of 667 from 4 January 2027"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/XnWc4U9zu5gWhBw2UZmeyj"
+   "artifactUrl": "https://claude.ai/artifact/XnWc4U9zu5gWhBw2UZmeyj",
+   "supersededBy": "mladoboleslavsko",
+   "retired": "2026-12-18: its cards moved to the per-kraj page mladoboleslavsko; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID Nymbursko.html",
    "name": "PID Nymbursko",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -4643,12 +4663,14 @@
      "note": "Benátky stands: 346 instead of 667 from 4 January 2027"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/RKJK8GTGiQz7tjVLnQpbPA"
+   "artifactUrl": "https://claude.ai/artifact/RKJK8GTGiQz7tjVLnQpbPA",
+   "supersededBy": "nymbursko",
+   "retired": "2026-12-18: its cards moved to the per-kraj page nymbursko; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID Praha-vychod.html",
    "name": "PID Praha-východ",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -4793,12 +4815,14 @@
      "note": "Brandýs lines on the timetable from 4 January 2027 (PID's drafts): 321 to Čelákovice, 346 to Benátky, 353 to Stará Boleslav, 367, 655, 667 to Mladá Boleslav, 376 cancelled"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/HGUoRK7t8C3PzT9qDq77x6"
+   "artifactUrl": "https://claude.ai/artifact/HGUoRK7t8C3PzT9qDq77x6",
+   "supersededBy": "praha-vychod",
+   "retired": "2026-12-18: its cards moved to the per-kraj page praha-vychod; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID Praha-zapad.html",
    "name": "PID Praha-západ",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -4963,12 +4987,14 @@
      "note": "Missing stands at the transfer stops filled in, wrong ones corrected (yellow)"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/CDDnFgXhcNaKqBa9BuLbmJ"
+   "artifactUrl": "https://claude.ai/artifact/CDDnFgXhcNaKqBa9BuLbmJ",
+   "supersededBy": "praha-zapad",
+   "retired": "2026-12-18: its cards moved to the per-kraj page praha-zapad; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID Pribramsko.html",
    "name": "PID Příbramsko",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -5103,12 +5129,14 @@
      "note": "Missing stands at the transfer stops filled in, wrong ones corrected (yellow)"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/RAWhd2p3iFLibqfRhP9LFH"
+   "artifactUrl": "https://claude.ai/artifact/RAWhd2p3iFLibqfRhP9LFH",
+   "supersededBy": "pribramsko",
+   "retired": "2026-12-18: its cards moved to the per-kraj page pribramsko; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID Rakovnicko.html",
    "name": "PID Rakovnicko",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -5248,12 +5276,14 @@
      "note": "Missing stands at the transfer stops filled in, wrong ones corrected (yellow)"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/3cugFHCZkHEaNjpFymVHfH"
+   "artifactUrl": "https://claude.ai/artifact/3cugFHCZkHEaNjpFymVHfH",
+   "supersededBy": "berounsko-rakovnicko",
+   "retired": "2026-12-18: its cards moved to the per-kraj page berounsko-rakovnicko; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "PID All Lines.html",
    "name": "PID: all lines",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus",
     "tram",
@@ -5328,7 +5358,9 @@
      "note": "R10 and V41 on Trutnovsko"
     }
    ],
-   "artifactUrl": "https://claude.ai/artifact/KSHcamNtjkpPVahiQvbfVU"
+   "artifactUrl": "https://claude.ai/artifact/KSHcamNtjkpPVahiQvbfVU",
+   "supersededBy": null,
+   "retired": "2026-12-18: its cards moved to the per-kraj pages (the kraj home page lists them); the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "MHD Pelhrimov.html",
@@ -5764,7 +5796,7 @@
   {
    "file": "Pilot Benesovsko.html",
    "name": "Pilot: Benešovsko",
-   "status": "pilot",
+   "status": "retired",
    "modes": [
     "bus",
     "rail"
@@ -5784,7 +5816,9 @@
      "note": "first pilot"
     }
    ],
-   "planId": "benesovsko"
+   "planId": "benesovsko",
+   "supersededBy": "benesovsko",
+   "retired": "2026-12-18: its cards moved to the per-kraj page benesovsko; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "Olomouc.html",
@@ -5998,6 +6032,356 @@
      "at": "2026-12-15T18:10:00.000Z",
      "version": 1,
      "note": "R10, 031, R14, 032, 020 and V41"
+    }
+   ]
+  },
+  {
+   "file": "Praha trams and trolleybuses.html",
+   "name": "Praha: trams, trolleybuses, metro, ferries",
+   "status": "active",
+   "modes": [
+    "tram",
+    "trolleybus",
+    "rail"
+   ],
+   "region": "Hlavní město Praha",
+   "kind": "kraj",
+   "planId": "praha-koleje",
+   "summary": "The Prague tram and trolleybus sheets on one page; the trams back on their lines after the Žižkov – Ohrada closure, with the change list. 376 trams needed, 49 trolleybuses needed.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 praha/scripts/run.py --state 2026-12-22; python3 kraj/praha_koleje_spec.py; python3 kraj/build.py praha-koleje; python3 kraj/check.py praha-koleje; python3 kraj/praha_koleje_check.py",
+   "vehicleDay": "Trams: the 27 Sep cars, moved back after the Žižkov – Ohrada closure (trams from Sat 19 Dec 2026); trolleybuses: 13 Dec state",
+   "networkDate": "PID GTFS of 18 Dec 2026, service day Tue 22 Dec 2026 (trams); 13 Dec timetable (trolleybuses)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Praha buses.html",
+   "name": "Praha: buses",
+   "status": "active",
+   "modes": [
+    "bus",
+    "coach"
+   ],
+   "region": "Hlavní město Praha",
+   "kind": "kraj",
+   "planId": "praha-bus",
+   "summary": "The Prague city buses with the regional lines that share their buses, X lines and coaches; the switching pools as one line each. 150 city lines, 6 regional lines, 7 other city lines, 5 coaches.",
+   "pipeline": "pipeline/kraj",
+   "build": "praha-bus pipeline (state 2026-12-13); kraj: praha-bus_trips.py, _stops.py, _coaches.py, _switch.py, _feedcheck.py, _sections.py (all -I), praha-bus_spec.py, build.py praha-bus, praha-bus_check.py",
+   "vehicleDay": "PID live map of 15 Dec 2026 and records (city buses)",
+   "networkDate": "PID timetable of Wed 30 Sep 2026 with the lines changed by 4 Nov, 15 Dec 2026 and 5 Jan 2027",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Mladá Boleslav.html",
+   "name": "Mladá Boleslav (town buses)",
+   "status": "active",
+   "modes": [
+    "bus"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "mlada-boleslav",
+   "summary": "The town buses of Dopravní podnik Mladá Boleslav, new design. 20 Simutrans lines, 25 buses needed.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 mlada-boleslav/scripts/run.py --audits; python3 -I kraj/roster.py mlada-boleslav registers/STC/2026-12-17; python3 kraj/mlada-boleslav_spec.py --force; python3 kraj/build.py mlada-boleslav; python3 kraj/check.py mlada-boleslav; python3 kraj/mlada-boleslav_check.py",
+   "vehicleDay": "seznam-autobusu.cz records up to 17 Dec 2026",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Benešovsko.html",
+   "name": "Benešovsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "benesovsko",
+   "summary": "The regional buses, town buses and trains of Benešovsko; buses that run on as another line are one Simutrans line where PID plans them so. 155 buses needed, 83 bus lines in Simutrans.",
+   "pipeline": "pipeline/kraj + pipeline/pid-regional",
+   "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for benesovsko; then the kraj page: its spec script, python3 kraj/build.py benesovsko, python3 kraj/check.py benesovsko and its own check (kraj/README.md)",
+   "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Příbramsko.html",
+   "name": "Příbramsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "pribramsko",
+   "summary": "The regional buses, town buses and trains of Příbramsko; buses that run on as another line are one Simutrans line where PID plans them so. 151 buses needed, 101 bus lines in Simutrans.",
+   "pipeline": "pipeline/kraj + pipeline/pid-regional",
+   "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for pribramsko; then the kraj page: its spec script, python3 kraj/build.py pribramsko, python3 kraj/check.py pribramsko and its own check (kraj/README.md)",
+   "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Praha-západ.html",
+   "name": "Praha-západ",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "praha-zapad",
+   "summary": "The regional buses, town buses and trains of Praha-západ; buses that run on as another line are one Simutrans line where PID plans them so. 95 buses needed, 50 bus lines in Simutrans.",
+   "pipeline": "pipeline/kraj + pipeline/pid-regional",
+   "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for praha-zapad; then the kraj page: its spec script, python3 kraj/build.py praha-zapad, python3 kraj/check.py praha-zapad and its own check (kraj/README.md)",
+   "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Berounsko · Rakovnicko.html",
+   "name": "Berounsko · Rakovnicko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "berounsko-rakovnicko",
+   "summary": "The regional buses, town buses and trains of Berounsko · Rakovnicko; buses that run on as another line are one Simutrans line where PID plans them so. 135 buses needed, 95 bus lines in Simutrans.",
+   "pipeline": "pipeline/kraj + pipeline/pid-regional",
+   "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for berounsko, rakovnicko; then the kraj page: its spec script, python3 kraj/build.py berounsko-rakovnicko, python3 kraj/check.py berounsko-rakovnicko and its own check (kraj/README.md)",
+   "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Kladensko.html",
+   "name": "Kladensko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "kladensko",
+   "summary": "The regional buses, town buses and trains of Kladensko; buses that run on as another line are one Simutrans line where PID plans them so. 216 buses and coaches needed, 93 bus lines in Simutrans.",
+   "pipeline": "pipeline/kraj + pipeline/pid-regional",
+   "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for kladensko; then the kraj page: its spec script, python3 kraj/build.py kladensko, python3 kraj/check.py kladensko and its own check (kraj/README.md)",
+   "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Mělnicko.html",
+   "name": "Mělnicko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "melnicko",
+   "summary": "The regional buses, town buses and trains of Mělnicko; buses that run on as another line are one Simutrans line where PID plans them so. 124 buses needed, 52 + 1 bus lines in Simutrans, 15 trains needed.",
+   "pipeline": "pipeline/kraj + pipeline/pid-regional",
+   "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for melnicko; then the kraj page: its spec script, python3 kraj/build.py melnicko, python3 kraj/check.py melnicko and its own check (kraj/README.md)",
+   "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Mladoboleslavsko.html",
+   "name": "Mladoboleslavsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "mladoboleslavsko",
+   "summary": "The regional buses, town buses and trains of Mladoboleslavsko; buses that run on as another line are one Simutrans line where PID plans them so. 107 buses needed, 68 bus lines in Simutrans, 9 trains needed.",
+   "pipeline": "pipeline/kraj + pipeline/pid-regional",
+   "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for mladoboleslavsko; then the kraj page: its spec script, python3 kraj/build.py mladoboleslavsko, python3 kraj/check.py mladoboleslavsko and its own check (kraj/README.md)",
+   "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Nymbursko.html",
+   "name": "Nymbursko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "nymbursko",
+   "summary": "The regional buses, town buses and trains of Nymbursko; buses that run on as another line are one Simutrans line where PID plans them so. 70 buses needed, 36 bus lines in Simutrans, 7 trains needed.",
+   "pipeline": "pipeline/kraj + pipeline/pid-regional",
+   "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for nymbursko; then the kraj page: its spec script, python3 kraj/build.py nymbursko, python3 kraj/check.py nymbursko and its own check (kraj/README.md)",
+   "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Kolínsko.html",
+   "name": "Kolínsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "kolinsko",
+   "summary": "The regional buses, town buses and trains of Kolínsko; buses that run on as another line are one Simutrans line where PID plans them so. 70 buses needed, 39 bus lines in Simutrans, 24 trains needed.",
+   "pipeline": "pipeline/kraj + pipeline/pid-regional",
+   "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for kolinsko; then the kraj page: its spec script, python3 kraj/build.py kolinsko, python3 kraj/check.py kolinsko and its own check (kraj/README.md)",
+   "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Kutnohorsko.html",
+   "name": "Kutnohorsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "kutnohorsko",
+   "summary": "The regional buses, town buses and trains of Kutnohorsko; buses that run on as another line are one Simutrans line where PID plans them so. 66 buses needed, 41 bus lines in Simutrans, 11 trains needed.",
+   "pipeline": "pipeline/kraj + pipeline/pid-regional",
+   "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for kutnohorsko; then the kraj page: its spec script, python3 kraj/build.py kutnohorsko, python3 kraj/check.py kutnohorsko and its own check (kraj/README.md)",
+   "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Praha-východ.html",
+   "name": "Praha-východ",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Středočeský kraj",
+   "kind": "kraj",
+   "planId": "praha-vychod",
+   "summary": "The regional buses, town buses and trains of Praha-východ; buses that run on as another line are one Simutrans line where PID plans them so. 135 buses needed, 72 bus lines in Simutrans, 5 trains needed.",
+   "pipeline": "pipeline/kraj + pipeline/pid-regional",
+   "build": "pid-regional: full chain (README \"How to update\"; scripts/04c_pins.py and 08e_hand_rows.py after 04 / 08c) for praha-vychod; then the kraj page: its spec script, python3 kraj/build.py praha-vychod, python3 kraj/check.py praha-vychod and its own check (kraj/README.md)",
+   "vehicleDay": "PID live map of Mon 2 Nov 2026 (15 Dec poll for the run-ons and the buses of new joint lines)",
+   "networkDate": "PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). It keeps its own built marks (kraj/build.py OWN_REGISTER); the marks of the sheets it replaced were carried over on 18 Dec 2026 (tools/carry-kraj-marks.mjs).",
+   "publishes": [
+    {
+     "at": "2026-12-18T19:00:00.000Z",
+     "version": 1,
+     "note": "first publish: replaces the old PID and Prague sheets"
     }
    ]
   }

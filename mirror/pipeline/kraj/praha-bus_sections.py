@@ -1,0 +1,156 @@
+"""This page's own sections for "Praha: buses" -> data/praha-bus_sections.json (read by praha-bus_spec.py and adapters/praha-bus.py).
+    python3 -I kraj/praha-bus_sections.py   (after praha-bus_switch.py, praha-bus_coaches.py, praha-bus_feedcheck.py)
+through: buses that run on as another line, from PID's block ids of Tue 15 Dec 2026 (data/praha-bus_switch.json) and the cards. The owner,
+  17 Dec 2026: 448 -> 318 at Ritka is one line on card 318 (the praha-bus pipeline, state regional.through_block, with its change list
+  entry); 186 -> 396 at Nadrazi Satalice is already in the owner's game, not modelled;
+tocheck: the choices and checks before building (312K's interval, the lines to recheck on pid.cz);
+ingame: the published sheet's own change list ("In the game", with 318 + 448 and 161's corrected 312K bus since 17 Dec 2026) with one entry
+  of this page: 104 (stops of Tue 15 Dec 2026, no works notice, so a changed line by kb/rules/city-fleet-sheets.md); the card still shows
+  as built, so it also gets a box of its own (pin, adapters/praha-bus.py);
+notes / chg_notes: card notes on the 15 Dec differences (data/praha-bus_feedcheck.json; works from PID's notices of 3 Dec 2026,
+pipeline/pid-regional/data/raw/notices/2026-12-03/vyluky.json, read only: a temporary change keeps the regular route on the card,
+kb/rules/city-fleet-sheets.md) and on a change box that disagrees with its card;
+leftout: the coaches the plan gives this page (data/praha-bus_coaches_decisions.json).
+Evidence for 448 -> 318 (on card 318 since 17 Dec 2026, in service from Ritka to Mnisek as 448; block ids 448_351 / 448_352 / 448_353, the same in the PID exports of 2 and 3 Dec 2026 for Tue 15 and
+Wed 16 Dec): 448 Mnisek p.Brdy,namesti 13:14 / 14:14 / 15:15 -> Ritka 13:23 / 14:23 / 15:23, on as 318 Ritka 13:24 / 14:24 / 15:26 ->
+Smichovske nadrazi. The way back from Ritka to Mnisek: blocks 318_776 (318 Smichov 6:40 -> Ritka 7:22, on as 448 Ritka 7:23 -> Mnisek 7:31)
+and 318_792 (22:21 -> 23:02, on as 448 23:03 -> 23:10); no afternoon trip runs it (448 has no other Ritka -> Mnisek trip). The joint line
+keeps 318B's round at 240 min (Smichov :48 -> Ritka :32, 8 min to Mnisek in service, :14 -> Ritka :23 -> Smichov :08, Trnova leg
+as now), so 4 buses as now. 100318 in the saves of 2 Dec 19:49 and 4 Dec 08:24: Ritka arrival All off (no time), a second Ritka entry All off
+with Every 60 / Offset 25, then Ritka Regular (no time). Praha-zapad's 448 types only Mnisek <-> Lety (every 120) and lists the short trips.
+Klinec (the village stop) is served 13:00-19:00 only by these trips and by 449, whose Simutrans line on Praha-zapad ends at Spaleny Mlyn.
+186 -> 396 at Nadrazi Satalice: blocks 186_644, 186_636, 186_1077 (Cerny Most 13:08, 13:58, 15:47 -> Satalice 13:22, 14:12, 16:01, on as 396
+-> Svemyslice 13:42, 14:32, 16:21); each block ends at Svemyslice. Its stops on this page's stop lists: Satalice, Satalicka obora (201);
+Radonice, Jenstejn,Hradni, Jenstejn,Dehtary, Svemyslice (378, timetable of 5 Jan 2027)."""
+import html, json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, 'data'); sys.path.insert(0, HERE)
+import build as b
+E = lambda s: html.escape(str(s), quote=False)
+SW = json.load(open(os.path.join(D, 'praha-bus_switch.json'), encoding='utf-8'))
+DEC = json.load(open(os.path.join(D, 'praha-bus_coaches_decisions.json'), encoding='utf-8'))
+FC = json.load(open(os.path.join(D, 'praha-bus_feedcheck.json'), encoding='utf-8'))
+NAME = {'brno-bus': 'Brno: buses', 'plzen': 'Plzeň (city)', 'karvinsko': 'Karvinsko · Orlovsko · Havířovsko', 'hradecko-jicinsko': 'Hradecko · Jičínsko',
+        'krumlovsko': 'Českokrumlovsko', 'olomoucko': 'Olomoucko', 'frydecko-tesinsko': 'Frýdecko · Těšínsko'}
+thr = {(x['a'], x['b'], x['stop']): x for x in SW['through']}
+def t(a, c, s): x = thr.get((a, c, s)); return f'{x["n"]} trip{"s" if x["n"] > 1 else ""} ({", ".join(sorted(x["times"])[:6])}{" …" if x["n"] > 6 else ""})' if x else 'none'
+assert thr[('448', '318', 'Řitka')]['n'] == 3 and thr[('186', '396', 'Nádraží Satalice')]['n'] == 3
+# buses that change line at a terminus, from the PID live poll of Tue 15 Dec 2026 (pid-regional/data/raw/live/2026-12-15: bus, trip, course label),
+# 12:00-20:00; one Simutrans line where the switches are at least 3 one way by 2 buses and a quarter of the other line's departures there (owner, 17 Dec
+# 2026: "All pairs before publishing"); the inventory with every pair is pairs/praha/inventory.md of the 18 Dec job (scratch), its bar in pipeline/praha-bus/README.md
+MRG = {k: v for k, v in json.load(open(os.path.join(D, 'praha-bus_merged.json'), encoding='utf-8')).items() if not k.startswith('_')}
+assert MRG == {'l208': 'l163', 'l203': 'l117', 'l248': 'l245', 'l229': 'l364', 'l130': 'l246', 'l249': 'l246', 'l169': 'l162', 'l231': 'l120', 'l232': 'l120'}, MRG
+POOLS = ('<p class="sub">Buses that come in as one line and leave as another, on the PID live map of Tue 15 Dec 2026, 12:00–20:00.</p>'
+         '<ul class="sub" style="padding-left:20px">'
+         '<li><b>One line now</b> (each card says how): '
+         '<a href="#l163">163 + 208</a> at Depo Hostivař (163 → 208 10 times, 208 → 163 11 times; every 208 trip on a 163 bus); '
+         '<a href="#l117">117 + 203</a> at Poliklinika Budějovická (10 and 10, every bus a 117 course); '
+         '<a href="#l245">245 + 248</a> at Nádraží Radotín (9 and 7, three minibuses); '
+         '<a href="#l364">364 + 366 + 229</a> at Depo Hostivař (229 → 364 4, 364 → 229 4, 229 → 366 3, 366 → 229 4; all nine buses 229 courses); '
+         '<a href="#l246">246 + 130 + 249</a> at Zličín (130’s :38 trips on 246 buses that came in at :15, its :08 trips on 2067, a 246 course; of the 246 '
+         'departures 15:23–19:23 only 17:23 came straight off a 246 trip; 249 on its own bus 2091 for most circles 15:15–18:51, the rest on 246 and 130 buses); '
+         '<a href="#l162">162 + 169</a> at Kobylisy (the same four buses on both lines all afternoon, 169 → 162 6 times, 162 → 169 6 times); '
+         '<a href="#l120">120 + 231 + 232</a> at Na Knížecí (231 has no bus of its own: the 7 of its 23 trips of 13:00–19:00 that were seen all ran on 120 '
+         'courses, two straight after a round from Pod Lochkovem; 232: on 25 Sep five 120 courses were logged going over to 231 and 232, and 232’s only course '
+         'to 231, while the live map saw only 3 of its 29 afternoon trips, on one bus of a 120 course, and 120 → 232 at 12:00 → 12:26 and 19:08 → 19:26); '
+         '<a href="#l211">211 + 391</a> at Nádraží Klánovice (the 391 buses 9466, 9187, 9186, 9122 run the 211 trips between their rounds: 391 → 211 13:22 → 13:37, '
+         'then :20 → :28 hourly 14:22–19:20; 211 → 391 16:01 → 16:07, 18:01 → 18:07, 19:01 → 19:07; 391’s card on the Praha-východ page points here).</li>'
+         '<li><b>With Praha-východ, typed apart</b> (To check): '
+         '302 → <a href="#l378">378</a> at Letňany (all four 378 buses, 4181, 4545, 4548 and 4554, also ran 302: 302 → 378 13:06, 16:02, 17:02, 18:02, 19:02 → :14, '
+         '378 → 302 twice; both lines change on 4 January, and the card shows 378’s new timetable); '
+         '328, 357 and 385 with <a href="#l363">363</a> at Opatov and Čestlice (6 of the eleven 363 buses also ran 357, 6 ran 328 and 4 ran 385, 2–3 changes '
+         'a pair in 13:00–19:00, the partners changing every round: no two of these lines share all their buses).</li>'
+         '<li><b>With Praha-západ, typed apart:</b> <a href="#l318">318</a> and the other lines of its operator’s courses at Smíchovské nádraží '
+         '(318 → 314 14:08 → 14:50, 16:10 → 16:50, 17:32 → 17:50; 318 → 317 13:08 → 13:30, 14:38 → 15:30, 18:10 → 18:30; 320 → 318 twice): waits of 18–52 min.</li>'
+         '<li><b>Seen, not one line</b> (in each, most buses run only one of the lines): 129 ⇄ 241 at Smíchovské nádraží 3 and 2 times in 13:00–19:00 '
+         '(3 of the 7 129 buses, 3 of the 6 241 buses); 130 → X130 twice (130’s trips to Filmové ateliéry, which end at 16:00); IKEA → 412 twice (IKEA’s own bus 9501 runs IKEA); 112 ⇄ 234, '
+         '188 → 199 and 226 ⇄ 227 once or twice in the evening, by one or two buses.</li></ul>')
+through = ('<h2 id="through">Through buses</h2><p class="sub">Buses that run on as another line, on Tue 15 Dec 2026, 13:00–19:00.</p>'
+           '<ul class="sub" style="padding-left:20px">'
+           f'<li><b>On the cards:</b> <a href="#l174">174</a> → 352 at Luka {t("174", "352", "Luka")}, back {t("352", "174", "Luka")}; 174 → 301 at Luka '
+           f'{t("174", "301", "Luka")}, back {t("301", "174", "Luka")} (Simutrans lines 352 and 301 on card 174). <a href="#l186">186</a> → 396 at Vinoř '
+           f'{t("186", "396", "Vinoř")}, back {t("396", "186", "Vinoř")} (Simutrans line 186B). Lines that share their buses: 111 + 329, 161 + 312, 195 + 158, '
+           '236 + 235, 364 + 366 + 229, BB1 + BB2 (each card says how).</li>'
+           f'<li><b>On card <a href="#l318">318</a>:</b> 448 → 318 at Řitka, {t("448", "318", "Řitka")}: the 448 trips from Mníšek p.Brdy,náměstí '
+           '(13:14, 14:14, 15:15) go on at Řitka as 318 to Smíchovské nádraží. Simutrans line 318B runs on from Řitka to Mníšek as 448 and back, '
+           'with its 4 buses; 448’s own line is on Praha-západ.</li>'
+           f'<li><b>Not modelled:</b> 186 → 396 at Nádraží Satalice, {t("186", "396", "Nádraží Satalice")}: already in your game.</li>'
+           '<li><b>One bus in PID’s plan, typed apart:</b> 264 → <a href="#l211">211</a> at Sudějovická (12:49 → 12:49 and 13:49 → 13:49): the '
+           'midday 264 bus goes on as 211, whose trips run on one circuit with 391, so a single trip cannot leave it; <a href="#l318">318</a> → 449 at '
+           'Jíloviště (15:17 → 15:18, 19:16 → 19:17) and 449 → 318 (17:03 → 17:06): 318’s Jíloviště line runs every 30, so a single trip cannot leave '
+           'its pattern; 449’s trips are on its own line on Praha-západ.</li></ul>' + POOLS)
+cz = [d for d in DEC if d['decision'] == 'card here']; other = [d for d in DEC if d['decision'] == 'other sheet']; out = [d for d in DEC if d['decision'] == 'left out']
+by = {}
+for d in other: by.setdefault(d['sheet'][0], []).append(d)
+leftout = ('<h2 id="leftout">Coaches</h2><p class="sub">International coaches licensed in Praha. A coach is on the sheet of its end in Czechia away from Praha.</p>'
+           '<ul class="sub" style="padding-left:20px">'
+           + '<li><b>On this page</b> (all their stops in Czechia are in Praha; nobody may travel between those stops in real life): ' + ', '.join('<a href="#' + d['cid'] + '">' + E(d['lic']) + '</a> ' + E(d['name']) for d in cz) + '.</li>'
+           + ''.join(f'<li><b>On {E(NAME.get(s, s))}, not designed yet:</b> ' + '; '.join(f'{E(d["lic"])} {E(d["name"])}: to {E(d["why"].replace("its Czech end away from Praha is ", "").replace(" (other", "; other").rstrip(")"))}' for d in v) + '.</li>'
+                     for s, v in sorted(by.items(), key=lambda kv: -len(kv[1])))
+           + ''.join(f'<li><b>Left out:</b> {E(d["lic"])} {E(d["name"])}: one stop in Czechia (Praha, ÚAN Florenc; Bohumín is a customs point).</li>' for d in out)
+           + '</ul>')
+
+# the 15 Dec differences of the cards on the 30 Sep timetable, as the feed check found them
+fc = {(x['card'], x['row']): x for x in FC}
+assert fc[('l104', 'Klukovice -> Na Hvězdárně')]['stops_new'] == ['Pod Trpcem'] and fc[('l104', 'Na Hvězdárně -> Klukovice')]['stops_new'] == ['Pod Trpcem', 'Do Chuchle']
+assert fc[('l170', 'Pražská čtvrť -> Jižní Město')]['stops_gone'] == ['Krčská'] and fc[('l206', 'Bazén Hloubětín -> Dolní Počernice')]['stops_gone'] == ['Poříčanská']
+NOTES = {
+    'l104': 'On Tue 15 Dec 2026 104 also stops at Pod Trpcem both ways (next to Do Chuchle), and at Do Chuchle towards '
+            'Klukovice; the stop lists above are of that day. Times and buses stay. Your game line 100104 lacks the new stops: see the box at the top. '
+            'The In the game block below compares your save with the stops of 30 Sep, so it says they match; against these stops your save differs, '
+            'and the box is right.',
+    'l117': 'On Tue 15 Dec 2026 117 and 203 run the Sulická works detour (25 Nov 2026 – 30 Jun 2027): 117 by U Labutě and Soukalova (38 min out, '
+            '41 back), 203 by U Labutě (47 and 48 min). The same slots then need 9 buses (9 ran that day). The card keeps the regular route and times of Wed 30 Sep.',
+    'l170': 'On Tue 15 Dec 2026 170 runs a detour towards Jižní Město (Budějovická works, from 18 Nov until further notice): by Antala Staška and '
+            'Poliklinika Budějovická instead of Krčská. The card keeps the regular route.',
+    'l206': 'On Tue 15 Dec 2026 Poříčanská is closed both ways (a temporary closure since 29 Aug, until further notice). The card keeps the stop.',
+}
+CHG_NOTES = {}
+items = [
+    '<li><a href="#l161"><b>161</b></a>, Simutrans line 312K: Every 150 does not divide a day, so the pattern restarts at midnight. The same trips on '
+    'Every 480: Bořislavka Offset 359, Also at 29 (15:00, 17:30); Tuchoměřice,komerční zóna Offset 401, Also at 81 (15:42, 18:22). Still 1 bus.</li>',
+    '<li><a href="#l107"><b>107</b></a>, <a href="#l180"><b>180</b></a>, <a href="#l184"><b>184</b></a>: check on pid.cz that they run on Tue 15 Dec '
+    'as the cards show. 107 may not run that day at all; 180 may lose 15 of its 90 trips of 13:00–19:00 (16:02 and 16:09 from Obchodní centrum '
+    'Zličín among them), and 184 7 of its 80.</li>',
+    '<li><a href="#l364"><b>364 + 366 + 229</b></a>: the circuit turns at Depo Hostivař in 3 min and needs 7 buses. As the buses ran on Tue 15 Dec 2026 '
+    '(about half an hour at Depo Hostivař each time) the rows go 229 :04, back :46, 366 :49, back :12, 229 :34, back :16, 364 :19, back :41, with the '
+    'same values, and need 9 buses.</li>',
+    '<li><a href="#l246"><b>246 + 130 + 249</b></a>: the circuit turns at Zličín in 2 min after each 249 circle and needs 8 buses, as the three lines in your game. '
+    'As the buses ran on Tue 15 Dec 2026 (249 on its own bus in the peak), 246 + 130 as one line (246 out and back, then 130 out and back, the same values) '
+    'and 249 on its own every 15 (Offset 14) need 8 + 1 = 9.</li>',
+    '<li><a href="#l162"><b>162 + 169</b></a>: the circuit turns at Dolní Chabry in 2 min and needs 3 buses. As the four buses ran on Tue 15 Dec 2026 '
+    '(each line on two of them for an hour or more, 16 min at Kobylisy) the two lines need 2 + 2 = 4 with the same values.</li>',
+    '<li><a href="#l120"><b>120 + 231 + 232</b></a>: two circuits, 120A with 232 and the 231 circle at :22 and 120B with the circle at :07, need 9 buses '
+    'as the lines apart (232B 1 more), and your game lines 100120L and 100120 stay. One circuit of all of it also needs 9 but merges 100120L into 100120. '
+    'On Tue 15 Dec 2026 the buses kept no fixed order (4189 went from a 231 circle on to Nádraží Radotín).</li>',
+    '<li><a href="#l378"><b>378</b></a> and 302 (Praha-východ): on Tue 15 Dec 2026 all four 378 buses also ran 302 at Letňany. Both lines change on 4 January; '
+    'if a poll after that day shows the same, 302 + 378 become one line.</li>',
+    '<li><a href="#l363"><b>363</b></a> with 357, 328 and 385 (Praha-východ): on Tue 15 Dec 2026 the 363 buses also ran these lines, a few changes a pair, '
+    'partners changing every round. Typed apart; one line of all four would need a fixed order, which the buses did not keep.</li>',
+]
+tocheck = ('<h2 id="tocheck">To check</h2><p class="sub">Choices and checks before you build. What to type is in the next list.</p>'
+           '<ul class="sub" style="padding-left:20px">' + ''.join(items) + '</ul>')
+
+# In the game: the published sheet's change list, with this page's entry for a line that still shows as built
+PIN = {
+    'l104': '<ul><li>Pod Trpcem is not in your game yet: build the stop first</li>'
+            '<li>100104, Klukovice → Na Hvězdárně: add Pod Trpcem after Do Chuchle</li>'
+            '<li>100104, Na Hvězdárně → Klukovice: add Pod Trpcem and Do Chuchle after Pacoldova vápenka</li>'
+            '<li>Times and buses stay.</li></ul>',
+}
+ig = b.src('prague-bus-lines-check').h2('changes')
+assert ig.count('<ul class="chg">') == 1 and '<li id="chg-l139">' in ig and '<li id="chg-l333">' in ig and 'chg-l104' not in ig and '<li id="chg-l318">' in ig
+lede_end = 'Lines marked 4 January wait for that day.'
+assert lede_end in ig
+ig = ig.replace(lede_end, lede_end + ' 104 still shows as built, but has something to type.', 1)
+ENDED_X9 = ('<li id="chg-lX9"><b>X9</b> (gone: the trams run again from 19 December)<ul><li>Delete its Simutrans line (100009 in your save) and its '
+            'stops that no other line uses.</li><li>Its buses leave it: 4058, 3723, 3672 (Kačerov, SOR NB 12), 3959 (Hostivař, SOR NB 12), 4157 (Hostivař, '
+            'Iveco Streetway 12M), and 3681 (Kačerov, SOR NB 12) if you gave it a sixth bus. 4058, 3723, 3959 and 4157 stay on 134, 244, 133 and 207 as their '
+            'cards show; the others go to the garage.</li></ul></li>')
+_x9 = ig.find('<li id="chg-lX9">')      # the sheet's own X9 entry (a bus note) gives way to the entry for the line's end
+if _x9 >= 0: ig = ig[:_x9] + ig[_x9 + len(b.element(ig, _x9, 'li')):]
+ig = ig.replace('<li id="chg-l139">', ENDED_X9 + '<li id="chg-l139">', 1)
+ig = ig.replace('<li id="chg-l139">', '<li id="chg-l104"><a href="#l104"><b>104</b></a> (its stops of 15 December)' + PIN['l104'] + '</li><li id="chg-l139">', 1)
+json.dump(dict(through=through, leftout=leftout, tocheck=tocheck, ingame=ig, pin=PIN, notes=NOTES, chg_notes=CHG_NOTES,
+               coach_sub='International coaches whose stops in Czechia are all in Praha: the part in Czechia, every 480 at the real minutes.'),
+          open(os.path.join(D, 'praha-bus_sections.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+print('sections: through, leftout, tocheck', len(items), 'items, in the game (+104); notes on', ', '.join(sorted(NOTES)))

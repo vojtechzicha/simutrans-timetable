@@ -1,0 +1,1250 @@
+{
+ "title": "Kladensko",
+ "output_html": "Kladensko.html",
+ "snapshot": "2026-12-15",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "15 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "nám.Svobody",
+   "náměstí Svobody"
+  ],
+  [
+   "Nám.Svobody",
+   "náměstí Svobody"
+  ],
+  [
+   "žel.zast.město",
+   "železniční zastávka město"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "rozc.",
+   "rozcestí"
+  ],
+  [
+   "nám.Starosty Pavla",
+   "náměstí Starosty Pavla"
+  ],
+  [
+   "zdrav.stř.",
+   "zdravotní středisko"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "křiž.",
+   "křižovatka"
+  ],
+  [
+   "sídl.",
+   "sídliště"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "export_label": "CIS JŘ bus export of 9 Dec 2026",
+  "operator_ic": "NONE",
+  "why": "Scope: scope.json (12 licences of MHD Kladno, ARRIVA CITY a.s.), all in the bus export (none in the city-transport export). Each line keeps its whole licence as its key; the JDF has no LinExt, so the labels use the last three digits as the plan does (601 for 225601).",
+  "line_numbers": {
+   "225601": "225601",
+   "225602": "225602",
+   "225603": "225603",
+   "225604": "225604",
+   "225605": "225605",
+   "225606": "225606",
+   "225608": "225608",
+   "225609": "225609",
+   "225610": "225610",
+   "225612": "225612",
+   "225613": "225613",
+   "225614": "225614",
+   "225607": "225607",
+   "225611": "225611"
+  },
+  "extra_lics": {
+   "225601": "mhdkladno",
+   "225602": "mhdkladno",
+   "225603": "mhdkladno",
+   "225604": "mhdkladno",
+   "225605": "mhdkladno",
+   "225606": "mhdkladno",
+   "225608": "mhdkladno",
+   "225609": "mhdkladno",
+   "225610": "mhdkladno",
+   "225612": "mhdkladno",
+   "225613": "mhdkladno",
+   "225614": "mhdkladno",
+   "225607": "mhdkladno",
+   "225611": "mhdkladno"
+  }
+ },
+ "line_labels": {
+  "225601": "MHD Kladno 601",
+  "225602": "MHD Kladno 602",
+  "225603": "MHD Kladno 603",
+  "225604": "MHD Kladno 604",
+  "225605": "MHD Kladno 605",
+  "225606": "MHD Kladno 606",
+  "225608": "MHD Kladno 608",
+  "225609": "MHD Kladno 609",
+  "225610": "MHD Kladno 610",
+  "225612": "MHD Kladno 612",
+  "225613": "MHD Kladno 613",
+  "225614": "MHD Kladno 614",
+  "225607": "MHD Kladno 607",
+  "225611": "MHD Kladno 611"
+ },
+ "areas": [
+  {
+   "id": "mhdkladno",
+   "name": "MHD Kladno (Arriva City)",
+   "prefix": "NONE",
+   "kind": "mhd",
+   "ic": "27229131",
+   "town": "Kladno",
+   "operator": "ARRIVA CITY a.s.",
+   "operator_short": "Arriva City",
+   "branch": "Arriva City Kladno",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 225601, 225602, 225603, 225604, 225605, 225606, 225608, 225609, 225610, 225612, 225613, 225614"
+  }
+ ],
+ "towns": [
+  "Kladno"
+ ],
+ "towns_why": "MHD Kladno writes every stop with its town (Kladno, Kladno-…), so nothing is added.",
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "",
+  "note": "No buses yet: the coordinator picks them."
+ },
+ "other_sheets": {},
+ "hubs": [],
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "225601": {
+   "core": [
+    "Kladno, Smečenská",
+    "Kladno, Rakovnická",
+    "Kladno, náměstí Svobody",
+    "Kladno, Okrsek 0",
+    "Kladno, OAZA"
+   ],
+   "note": "Most of the day two buses run across the town, read at náměstí Svobody: west at :02 and :32, east at :19 and :51 (Rakovnická :13, Smečenská :44). From 14:40 to 17:15 the line is busiest and has no regular minute: from náměstí Svobody west 15:37, 15:57, 16:17, 16:25, 16:37, 16:47, 17:07, east 15:36, 15:51, 16:16, 16:34, 16:51, 17:06, 17:19. It is timed there (the busiest two hours), as it runs: each west end its own Simutrans line, every 120 with the real departures of the two hours. The east end changes from trip to trip: Smečenská trips run to OAZA (15:44, 16:44, 16:59; the 16:09 turns at Okrsek 0) and back from Okrsek 0 (15:40, 16:30, 16:50; the 16:04 starts at OAZA); they are read where they pass Okrsek 0, and the line runs round OAZA, as the 16:04, so Pražská and Meta keep a bus both ways. Rakovnická trips run Okrsek 0 – Rakovnická (16:00, 16:20; back 16:28, 17:13). The short trips náměstí Svobody – OAZA (13:05, 14:05, 15:05; back 13:27, 14:27, 15:30) are run by 602 buses: they are on card MHD Kladno 602, Simutrans line 602 + 601. The 15:44 to OAZA is a 612 bus, once a day. One circuit over both west ends (Okrsek 0 twice in the schedule) would need 5 buses too: the waits at the east end stay the same. 601 Smečenská and 602 + 601 run the same road between náměstí Svobody and OAZA a minute or two apart, once an hour: towards OAZA in odd hours (602 + 601 out of náměstí Svobody at :05, 601 Smečenská past it at :06; real: 13:05 and 15:05 the 602 + 601 bus, 17:06 the Smečenská trip), and back in even hours (601 Smečenská out of OAZA at :26, 602 + 601 at :27; real: 14:27 the 602 + 601 bus, 16:30 a Smečenská trip from Okrsek 0, 12:26 and 18:26 none). Each time the real timetable has one bus at most, so the two typed buses stand for one: 601 Smečenská keeps its round to OAZA, and 602 + 601 runs every hour. Diversion for the Sítenský most works (since 16 Nov): no stop at C.Boudy (between Sítná and gymnasium).",
+   "sim": [
+    {
+     "name": "601 Smečenská",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Kladno, Smečenská",
+       "to": "Kladno, OAZA",
+       "at": [
+        "15:44",
+        "16:09",
+        "16:44",
+        "16:59"
+       ],
+       "core_to": "Kladno, Okrsek 0",
+       "stops": [
+        "Kladno, Smečenská",
+        "Kladno, Rozdělov",
+        "Kladno, u kostela",
+        "Kladno, Vítězná",
+        "Kladno, železniční zastávka město",
+        "Kladno, u nemocnice",
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Sítná",
+        "Kladno, U Hvězdy",
+        "Kladno, Vodárenská",
+        "Kladno, Pražská křižovatka",
+        "Kladno, Okrsek 0",
+        "Kladno, Pražská",
+        "Kladno, Meta",
+        "Kladno, OAZA"
+       ],
+       "rt": 25
+      },
+      {
+       "fr": "Kladno, OAZA",
+       "to": "Kladno, Smečenská",
+       "knot": "Kladno, Okrsek 0",
+       "knot_at": [
+        "15:40",
+        "16:08",
+        "16:30",
+        "16:50"
+       ],
+       "knot_rt": 4,
+       "stops": [
+        "Kladno, OAZA",
+        "Kladno, Meta",
+        "Kladno, Pražská",
+        "Kladno, Okrsek 0",
+        "Kladno, Wednesbury",
+        "Kladno, Pražská křižovatka",
+        "Kladno, Vodárenská",
+        "Kladno, U Hvězdy",
+        "Kladno, J.Kociána",
+        "Kladno, Sítná",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody",
+        "Kladno, u nemocnice",
+        "Kladno, železniční zastávka město",
+        "Kladno, Vítězná",
+        "Kladno, u kostela",
+        "Kladno, Rozdělov",
+        "Kladno, Smečenská"
+       ],
+       "rt": 28
+      }
+     ],
+     "why": "Smečenská – Rozdělov – náměstí Svobody – Sítná – Okrsek 0 – Meta – OAZA, 25 minutes, and back from OAZA, 28 minutes; four departures each way in two hours, at the real minutes."
+    },
+    {
+     "name": "601 Rakovnická",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Kladno, Okrsek 0",
+       "to": "Kladno, Rakovnická",
+       "at": [
+        "16:00",
+        "16:20"
+       ],
+       "stops": [
+        "Kladno, Okrsek 0",
+        "Kladno, Wednesbury",
+        "Kladno, Pražská křižovatka",
+        "Kladno, Vodárenská",
+        "Kladno, U Hvězdy",
+        "Kladno, J.Kociána",
+        "Kladno, Sítná",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody",
+        "Kladno, u nemocnice",
+        "Kladno, železniční zastávka město",
+        "Kladno, Vítězná",
+        "Kladno, u kostela",
+        "Kladno, Rozdělov",
+        "Kladno, Rakovnická"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Kladno, Rakovnická",
+       "to": "Kladno, Okrsek 0",
+       "at": [
+        "16:28",
+        "17:13"
+       ],
+       "stops": [
+        "Kladno, Rakovnická",
+        "Kladno, Rozdělov",
+        "Kladno, u kostela",
+        "Kladno, Vítězná",
+        "Kladno, železniční zastávka město",
+        "Kladno, u nemocnice",
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Sítná",
+        "Kladno, U Hvězdy",
+        "Kladno, Vodárenská",
+        "Kladno, Pražská křižovatka",
+        "Kladno, Okrsek 0"
+       ],
+       "rt": 20
+      }
+     ],
+     "why": "Okrsek 0 – Sítná – náměstí Svobody – Rozdělov – Rakovnická, 24 minutes, back 20 minutes; two departures each way in two hours, at the real minutes."
+    }
+   ]
+  },
+  "225602": {
+   "core": [
+    "Kladno, náměstí Svobody",
+    "Kladno, Ronovka"
+   ],
+   "note": "Every 12 minutes all afternoon: náměstí Svobody :05 :17 :29 :41 :53, Ronovka :00 :12 :24 :36 :48, 18 minutes each way. One bus an hour runs as 602 and 601 in turn: from Ronovka :46 it comes in at náměstí Svobody at :04, goes on at :05 as 601 to OAZA, back from OAZA at :27 as 601 to náměstí Svobody (:45), and leaves there as 602 to Ronovka (13:48, 14:46, 15:52). The timetable joins these trips (13:04 > 13:05, 13:45 > 13:48; 14:04 > 14:05, 14:45 > 14:46; 15:04 > 15:05, 15:51 > 15:52; in the morning at 6:04, 7:04 and 8:04 too). That is the Simutrans line 602 + 601; the other four departures an hour each way are the Simutrans line 602. The joint line leaves náměstí Svobody at :49, within 3 minutes of all three. It needs 2 buses: its round takes two hours, so its bus waits 40 minutes at Ronovka (the real one goes on there with a 602 trip; the timetable does not say which). Giving the joint line one more 602 round (Ronovka :12, back from náměstí Svobody :17) would make it 3 buses and 602 3, 6 in all instead of 7. From 16:00 the round to OAZA has no real trip, and the real :41 from náměstí Svobody runs 8 minutes before the joint line's :49; Ronovka :48 is the joint line's :46. The joint line and 601 Smečenská (card MHD Kladno 601) run the same road between náměstí Svobody and OAZA a minute or two apart, once an hour: towards OAZA in odd hours (this bus out at :05, 601 Smečenská past at :06; real: 13:05 and 15:05 this bus, 17:06 a Smečenská trip) and back in even hours (601 Smečenská out of OAZA at :26, this bus at :27; real: 14:27 this bus, 16:30 a Smečenská trip from Okrsek 0, none at 12:27 and 18:27). Each time the real timetable has one bus at most, so the two typed buses stand for one. In the joint line's whole-day lists, \"on as 601\" and \"on from 601\" mark the joined trips; the other times are 602 trips nearest its minute.",
+   "sim": [
+    {
+     "name": "602",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kladno, náměstí Svobody",
+       "to": "Kladno, Ronovka",
+       "at": [
+        5,
+        17,
+        29,
+        53
+       ]
+      },
+      {
+       "fr": "Kladno, Ronovka",
+       "to": "Kladno, náměstí Svobody",
+       "at": [
+        0,
+        12,
+        24,
+        36
+       ],
+       "lay": 3
+      }
+     ],
+     "why": "náměstí Svobody – autobusové nádraží – Havlíčkovo náměstí – Ronovka, 18 minutes each way; the four departures an hour of each end that run only as 602."
+    },
+    {
+     "name": "602 + 601",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kladno, Ronovka",
+       "to": "Kladno, náměstí Svobody",
+       "at": [
+        46
+       ],
+       "stops": [
+        "Kladno, Ronovka",
+        "Kladno, Hnidousy",
+        "Kladno, Havlíčkovo náměstí",
+        "Kladno, Na Kopci",
+        "Kladno, u hřbitovů",
+        "Kladno, autobusové nádraží",
+        "Kladno, Divadlo",
+        "Kladno, Central",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Kladno, náměstí Svobody",
+       "to": "Kladno, OAZA",
+       "starts": true,
+       "note": "runs on as 601 (in at :04 as 602, out at :05)",
+       "lines": [
+        "225601"
+       ],
+       "stops": [
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Sítná",
+        "Kladno, U Hvězdy",
+        "Kladno, Vodárenská",
+        "Kladno, Pražská křižovatka",
+        "Kladno, Okrsek 0",
+        "Kladno, Pražská",
+        "Kladno, Meta",
+        "Kladno, OAZA"
+       ],
+       "rt": 18,
+       "untimed": true
+      },
+      {
+       "fr": "Kladno, OAZA",
+       "to": "Kladno, náměstí Svobody",
+       "at": [
+        27
+       ],
+       "starts": true,
+       "notvia": [
+        "Kladno, u nemocnice"
+       ],
+       "lines": [
+        "225601"
+       ],
+       "stops": [
+        "Kladno, OAZA",
+        "Kladno, Meta",
+        "Kladno, Pražská",
+        "Kladno, Okrsek 0",
+        "Kladno, Wednesbury",
+        "Kladno, Pražská křižovatka",
+        "Kladno, Vodárenská",
+        "Kladno, U Hvězdy",
+        "Kladno, J.Kociána",
+        "Kladno, Sítná",
+        "Kladno, náměstí Svobody"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Kladno, náměstí Svobody",
+       "to": "Kladno, Ronovka",
+       "at": [
+        49
+       ],
+       "stops": [
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Central",
+        "Kladno, Divadlo",
+        "Kladno, autobusové nádraží",
+        "Kladno, u hřbitovů",
+        "Kladno, Na Kopci",
+        "Kladno, Havlíčkovo náměstí",
+        "Kladno, Hnidousy",
+        "Kladno, Ronovka"
+       ],
+       "rt": 18
+      }
+     ],
+     "why": "Ronovka – náměstí Svobody, on as 601 to OAZA, back as 601 to náměstí Svobody, on as 602 to Ronovka: one bus, as the timetable joins the trips (13:00–16:00 and 6:00–9:00). It passes náměstí Svobody without a stop in the timetable when it changes to 601 (in at :04, out at :05) and waits there from :45 to :49 when it changes back to 602.",
+     "window": [
+      "13:00",
+      "16:00"
+     ]
+    }
+   ]
+  },
+  "225603": {
+   "core": [
+    "Kladno, OAZA",
+    "Kladno, náměstí Svobody",
+    "Kladno, V.Lanny",
+    "Kladno, Okrsek 4"
+   ],
+   "note": "Every 12 minutes from OAZA (:06 :18 :30 :42 :54) and from V.Lanny (:00 :12 :24 :36 :48) until 17:00; the :42 runs one stop on to hřbitovy, which has no other line, and comes back past V.Lanny at :12. Buses arrive at Okrsek 4 and leave from OAZA, the next stop, so the stop list ends at Okrsek 4 (everyone gets off) and starts again at OAZA. After 17:00 the hřbitovy trips stop and the :42 runs to V.Lanny. Diversion for the Sítenský most works (since 16 Nov): no stop at C.Boudy (between Sítná and gymnasium).",
+   "sim": [
+    {
+     "name": "603",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kladno, OAZA",
+       "to": "Kladno, V.Lanny",
+       "at": [
+        6,
+        18,
+        30,
+        54
+       ],
+       "stops": [
+        "Kladno, OAZA",
+        "Kladno, Okrsek 4",
+        "Kladno, Růžové pole",
+        "Kladno, Americká",
+        "Kladno, Tesco",
+        "Kladno, u Kauflandu",
+        "Kladno, J.Kociána",
+        "Kladno, Sítná",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody",
+        "Kladno, u nemocnice",
+        "Kladno, železniční zastávka město",
+        "Kladno, L.Zápotockého",
+        "Kladno, Bresson",
+        "Kladno, A.Škváry",
+        "Kladno, Ostrovec",
+        "Kladno, V.Lanny"
+       ],
+       "rt": 25
+      },
+      {
+       "fr": "Kladno, V.Lanny",
+       "to": "Kladno, Okrsek 4",
+       "at": [
+        0,
+        24,
+        36,
+        48
+       ],
+       "stops": [
+        "Kladno, V.Lanny",
+        "Kladno, Ostrovec",
+        "Kladno, A.Škváry",
+        "Kladno, Bresson",
+        "Kladno, Tylova",
+        "Kladno, u nemocnice",
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Sítná",
+        "Kladno, u Kauflandu",
+        "Kladno, Tesco",
+        "Kladno, Americká",
+        "Kladno, Růžové pole",
+        "Kladno, Okrsek 4"
+       ],
+       "rt": 24
+      }
+     ],
+     "why": "OAZA – Sítná – náměstí Svobody – Ostrovec – V.Lanny, 25 minutes; back to Okrsek 4, 24 minutes. Four departures an hour from each end."
+    },
+    {
+     "name": "603 hřbitovy",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kladno, OAZA",
+       "to": "Kladno, hřbitovy",
+       "at": [
+        42
+       ],
+       "core_to": "Kladno, V.Lanny",
+       "stops": [
+        "Kladno, OAZA",
+        "Kladno, Okrsek 4",
+        "Kladno, Růžové pole",
+        "Kladno, Americká",
+        "Kladno, Tesco",
+        "Kladno, u Kauflandu",
+        "Kladno, J.Kociána",
+        "Kladno, Sítná",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody",
+        "Kladno, u nemocnice",
+        "Kladno, železniční zastávka město",
+        "Kladno, L.Zápotockého",
+        "Kladno, Bresson",
+        "Kladno, A.Škváry",
+        "Kladno, Ostrovec",
+        "Kladno, V.Lanny",
+        "Kladno, hřbitovy"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Kladno, hřbitovy",
+       "to": "Kladno, Okrsek 4",
+       "knot": "Kladno, V.Lanny",
+       "knot_at": [
+        12
+       ],
+       "knot_rt": 2,
+       "stops": [
+        "Kladno, hřbitovy",
+        "Kladno, V.Lanny",
+        "Kladno, Ostrovec",
+        "Kladno, A.Škváry",
+        "Kladno, Bresson",
+        "Kladno, Tylova",
+        "Kladno, u nemocnice",
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Sítná",
+        "Kladno, u Kauflandu",
+        "Kladno, Tesco",
+        "Kladno, Americká",
+        "Kladno, Růžové pole",
+        "Kladno, Okrsek 4"
+       ],
+       "rt": 26
+      }
+     ],
+     "why": "The fifth bus of the hour: OAZA :42 – V.Lanny – hřbitovy, 26 minutes; back from hřbitovy :10 to Okrsek 4, 26 minutes."
+    }
+   ],
+   "anchor": "13:00"
+  },
+  "225604": {
+   "core": [
+    "Kladno, U zvonečku",
+    "Kladno, náměstí Svobody",
+    "Kladno, sokolovna",
+    "Kladno, Dvorská"
+   ],
+   "note": "Every 20 minutes between náměstí Svobody and Dvorská from 13:30 to 17:30 (náměstí Svobody :13 :33 :53, Dvorská :17 :37 :57), the trips in turn running on to U zvonečku or starting and ending at náměstí Svobody: each kind every 40 minutes. The 17:17 from Dvorská, in the slot of the short trips, runs on to U zvonečku. Off the pattern: U zvonečku 14:45 and 17:55, Dvorská 13:25, 13:55, 17:37 (to U zvonečku), 17:55. Once a day, in the morning, a 601 bus runs on as 604: in at náměstí Svobody 4:30 from Meta, out 4:34 to Dvorská; not modelled.",
+   "sim": [
+    {
+     "name": "604",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Kladno, U zvonečku",
+       "to": "Kladno, Dvorská",
+       "knot": "Kladno, náměstí Svobody",
+       "knot_at": [
+        "15:13"
+       ],
+       "stops": [
+        "Kladno, U zvonečku",
+        "Kladno, Doberská",
+        "Kladno, u kostela",
+        "Kladno, Vítězná",
+        "Kladno, železniční zastávka město",
+        "Kladno, u nemocnice",
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Central",
+        "Kladno, Divadlo",
+        "Kladno, U Bondyho",
+        "Kladno, Dělnická",
+        "Kladno, Kročehlavská",
+        "Kladno, Kovošrot",
+        "Kladno, Ininova",
+        "Kladno, Na Šestém",
+        "Kladno, pod mostem",
+        "Kladno, úřadovna",
+        "Kladno, sokolovna",
+        "Kladno, učiliště",
+        "Kladno, VHS",
+        "Kladno, kolonie",
+        "Kladno, Dvorská"
+       ],
+       "rt": 28
+      },
+      {
+       "fr": "Kladno, Dvorská",
+       "to": "Kladno, U zvonečku",
+       "at": [
+        "15:37"
+       ],
+       "core_to": "Kladno, náměstí Svobody",
+       "stops": [
+        "Kladno, Dvorská",
+        "Kladno, kolonie",
+        "Kladno, VHS",
+        "Kladno, učiliště",
+        "Kladno, sokolovna",
+        "Kladno, úřadovna",
+        "Kladno, Na Šestém",
+        "Kladno, Ininova",
+        "Kladno, Kovošrot",
+        "Kladno, Kročehlavská",
+        "Kladno, Dělnická",
+        "Kladno, U Bondyho",
+        "Kladno, Divadlo",
+        "Kladno, Central",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody",
+        "Kladno, u nemocnice",
+        "Kladno, železniční zastávka město",
+        "Kladno, Vítězná",
+        "Kladno, u kostela",
+        "Kladno, Doberská",
+        "Kladno, U zvonečku"
+       ],
+       "rt": 28
+      }
+     ],
+     "why": "U zvonečku – náměstí Svobody – Kročehlavy – sokolovna – Dvorská, 28 minutes each way."
+    },
+    {
+     "name": "604 náměstí Svobody",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Kladno, náměstí Svobody",
+       "to": "Kladno, Dvorská",
+       "at": [
+        "15:33"
+       ],
+       "stops": [
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Central",
+        "Kladno, Divadlo",
+        "Kladno, U Bondyho",
+        "Kladno, Dělnická",
+        "Kladno, Kročehlavská",
+        "Kladno, Kovošrot",
+        "Kladno, Ininova",
+        "Kladno, Na Šestém",
+        "Kladno, pod mostem",
+        "Kladno, úřadovna",
+        "Kladno, sokolovna",
+        "Kladno, učiliště",
+        "Kladno, VHS",
+        "Kladno, kolonie",
+        "Kladno, Dvorská"
+       ],
+       "rt": 20
+      },
+      {
+       "fr": "Kladno, Dvorská",
+       "to": "Kladno, náměstí Svobody",
+       "at": [
+        "15:17"
+       ],
+       "stops": [
+        "Kladno, Dvorská",
+        "Kladno, kolonie",
+        "Kladno, VHS",
+        "Kladno, učiliště",
+        "Kladno, sokolovna",
+        "Kladno, úřadovna",
+        "Kladno, Na Šestém",
+        "Kladno, Ininova",
+        "Kladno, Kovošrot",
+        "Kladno, Kročehlavská",
+        "Kladno, Dělnická",
+        "Kladno, U Bondyho",
+        "Kladno, Divadlo",
+        "Kladno, Central",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody"
+       ],
+       "rt": 21
+      }
+     ],
+     "why": "náměstí Svobody – Kročehlavy – sokolovna – Dvorská, 20 minutes out, 21 back."
+    }
+   ]
+  },
+  "225605": {
+   "core": [
+    "Kladno, Okrsek 0",
+    "Kladno, u Kauflandu",
+    "Kladno, náměstí Svobody",
+    "Kladno, aquapark"
+   ],
+   "note": "Every 15 minutes all afternoon. Until 15:46 Okrsek 0 :01 :16 :31 :46 and aquapark :04 :19 :34 :49; from 15:56 ten minutes later (Okrsek 0 :11 :26 :41 :56, aquapark :14 :29 :44 :59). The line is timed at 16:00, so the 13:01–15:46 departures are 5 minutes off. The buses come in at Okrsek 0 two minutes before they leave again; with nothing to show that the same bus turns so fast, the need counts the usual 3 minutes there.",
+   "sim": [
+    {
+     "name": "605",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Kladno, Okrsek 0",
+       "to": "Kladno, aquapark",
+       "at": [
+        11
+       ],
+       "lay": 3,
+       "stops": [
+        "Kladno, Okrsek 0",
+        "Kladno, Wednesbury",
+        "Kladno, Okrsek 2",
+        "Kladno, Holandská",
+        "Kladno, u Kauflandu",
+        "Kladno, Na kovárně",
+        "Kladno, u Penny",
+        "Kladno, Svépomoc",
+        "Kladno, U Meisnerů",
+        "Kladno, Dlouhá",
+        "Kladno, J.Hory",
+        "Kladno, Divadlo",
+        "Kladno, autobusové nádraží",
+        "Kladno, náměstí Svobody",
+        "Kladno, nemocnice",
+        "Kladno, Stadion Fr.Kloze",
+        "Kladno, aquapark"
+       ],
+       "rt": 25
+      },
+      {
+       "fr": "Kladno, aquapark",
+       "to": "Kladno, Okrsek 0",
+       "at": [
+        14
+       ],
+       "stops": [
+        "Kladno, aquapark",
+        "Kladno, Stadion Fr.Kloze",
+        "Kladno, nemocnice",
+        "Kladno, náměstí Svobody",
+        "Kladno, autobusové nádraží",
+        "Kladno, Divadlo",
+        "Kladno, J.Hory",
+        "Kladno, Dlouhá",
+        "Kladno, U Meisnerů",
+        "Kladno, Svépomoc",
+        "Kladno, Na kovárně",
+        "Kladno, u Kauflandu",
+        "Kladno, Holandská",
+        "Kladno, Okrsek 2",
+        "Kladno, Pražská křižovatka",
+        "Kladno, Okrsek 0"
+       ],
+       "rt": 25
+      }
+     ],
+     "why": "Okrsek 0 – Okrsek 2 – u Kauflandu – Svépomoc – Divadlo – náměstí Svobody – aquapark, 25 minutes; back through Pražská křižovatka, 25 minutes."
+    }
+   ]
+  },
+  "225606": {
+   "core": [
+    "Kladno, OAZA",
+    "Kladno, náměstí Svobody",
+    "Kladno, Energie",
+    "Kladno, Okrsek 4"
+   ],
+   "note": "Every 12 minutes all afternoon: OAZA :00 :12 :24 :36 :48, Energie :08 :20 :32 :44 :56, 24 minutes out, 23 back. Buses arrive at Okrsek 4 and leave from OAZA, the next stop: the stop list ends at Okrsek 4 (everyone gets off) and starts again at OAZA.",
+   "sim": [
+    {
+     "name": "606",
+     "every": 12,
+     "legs": [
+      {
+       "fr": "Kladno, OAZA",
+       "to": "Kladno, Energie",
+       "at": [
+        0
+       ],
+       "stops": [
+        "Kladno, OAZA",
+        "Kladno, Okrsek 4",
+        "Kladno, Růžové pole",
+        "Kladno, zdravotní středisko",
+        "Kladno, Pražská křižovatka",
+        "Kladno, Na Slovance",
+        "Kladno, Školská",
+        "Kladno, U Bondyho",
+        "Kladno, Divadlo",
+        "Kladno, Central",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody",
+        "Kladno, u nemocnice",
+        "Kladno, železniční zastávka město",
+        "Kladno, Vítězná",
+        "Kladno, u kostela",
+        "Kladno, Vašíčkova",
+        "Kladno, Energie"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Kladno, Energie",
+       "to": "Kladno, Okrsek 4",
+       "at": [
+        8
+       ],
+       "stops": [
+        "Kladno, Energie",
+        "Kladno, Vašíčkova",
+        "Kladno, u kostela",
+        "Kladno, Vítězná",
+        "Kladno, železniční zastávka město",
+        "Kladno, u nemocnice",
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Central",
+        "Kladno, Divadlo",
+        "Kladno, U Bondyho",
+        "Kladno, Školská",
+        "Kladno, Na Slovance",
+        "Kladno, Pražská křižovatka",
+        "Kladno, u tržnice",
+        "Kladno, zdravotní středisko",
+        "Kladno, Růžové pole",
+        "Kladno, Okrsek 4"
+       ],
+       "rt": 23
+      }
+     ],
+     "why": "OAZA – Pražská křižovatka – Divadlo – náměstí Svobody – u kostela – Energie, back to Okrsek 4."
+    }
+   ]
+  },
+  "225609": {
+   "core": [
+    "Kladno, Tylova",
+    "Kladno, náměstí Svobody",
+    "Kladno, Barré",
+    "Kladno, železniční zastávka město"
+   ],
+   "note": "Every 30 minutes: Tylova :24 :54, Barré :18 :48, 21 minutes there and 20 back. Buses arrive at železniční zastávka město and leave from Tylova, the stop after it: the stop list ends at železniční zastávka město (everyone gets off) and starts again at Tylova.",
+   "sim": [
+    {
+     "name": "609",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Kladno, Tylova",
+       "to": "Kladno, Barré",
+       "at": [
+        24
+       ],
+       "stops": [
+        "Kladno, Tylova",
+        "Kladno, u nemocnice",
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Central",
+        "Kladno, Divadlo",
+        "Kladno, autobusové nádraží",
+        "Kladno, Pod Zámkem",
+        "Kladno, Poldi",
+        "Kladno, Průmyslová",
+        "Kladno, Kübeck",
+        "Kladno, U Knotků",
+        "Kladno, Husova",
+        "Kladno, J.Opletala",
+        "Kladno, Barré"
+       ],
+       "rt": 21
+      },
+      {
+       "fr": "Kladno, Barré",
+       "to": "Kladno, železniční zastávka město",
+       "at": [
+        18
+       ],
+       "stops": [
+        "Kladno, Barré",
+        "Kladno, Svojsíkova",
+        "Kladno, Husova",
+        "Kladno, U Knotků",
+        "Kladno, Kübeck",
+        "Kladno, Průmyslová",
+        "Kladno, Poldi",
+        "Kladno, Pod Zámkem",
+        "Kladno, autobusové nádraží",
+        "Kladno, Divadlo",
+        "Kladno, Central",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody",
+        "Kladno, u nemocnice",
+        "Kladno, železniční zastávka město"
+       ],
+       "rt": 20
+      }
+     ],
+     "why": "Tylova – náměstí Svobody – autobusové nádraží – Poldi – Barré, back to železniční zastávka město."
+    }
+   ]
+  },
+  "225610": {
+   "core": [
+    "Kladno, tržnice",
+    "Kladno, Sítná",
+    "Kladno, Zádušní"
+   ],
+   "note": "Every 30 minutes until 18:33: tržnice :05 :35, Zádušní :03 :33, 18 minutes there and 16 back. Diversion for the Sítenský most works (since 16 Nov): towards Zádušní the line runs Sítná – J.Hory – Vrbenského – náměstí Starosty Pavla instead of via C.Boudy, Central, Divadlo and autobusové nádraží (Central, Divadlo and autobusové nádraží keep 602 and 614; C.Boudy has no bus during the works).",
+   "sim": [
+    {
+     "name": "610",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Kladno, tržnice",
+       "to": "Kladno, Zádušní",
+       "at": [
+        5
+       ],
+       "stops": [
+        "Kladno, tržnice",
+        "Kladno, Pražská křižovatka",
+        "Kladno, Vodárenská",
+        "Kladno, U Hvězdy",
+        "Kladno, J.Kociána",
+        "Kladno, Sítná",
+        "Kladno, J.Hory",
+        "Kladno, Vrbenského",
+        "Kladno, náměstí Starosty Pavla",
+        "Kladno, Zádušní"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Kladno, Zádušní",
+       "to": "Kladno, tržnice",
+       "at": [
+        3
+       ],
+       "stops": [
+        "Kladno, Zádušní",
+        "Kladno, náměstí Starosty Pavla",
+        "Kladno, autobusové nádraží",
+        "Kladno, Divadlo",
+        "Kladno, J.Hory",
+        "Kladno, Sítná",
+        "Kladno, U Hvězdy",
+        "Kladno, Vodárenská",
+        "Kladno, tržnice"
+       ],
+       "rt": 15
+      }
+     ],
+     "why": "tržnice – Sítná – J.Hory – Zádušní, back through autobusové nádraží."
+    }
+   ]
+  },
+  "225612": {
+   "core": [
+    "Kladno, náměstí Svobody",
+    "Kladno, Pražská křižovatka",
+    "Kladno, Belgická"
+   ],
+   "note": "Hourly from 15:57: náměstí Svobody :57 (15:57, 16:57, 18:00), Belgická :22 (16:22 to 19:22). Before that the trips follow the shifts of the industrial zone (náměstí Svobody 13:17, 14:27, 14:55; Belgická 14:02, 14:12, 15:02, 15:20); they are off the pattern, and the line is timed at 16:00. At náměstí Svobody the same bus runs on twice a day: 612 in 15:43, out as 601 at 15:44 to OAZA; 614 from Dříň 17:43 in 17:59, out as 612 at 18:00 to Belgická (timetable links; named only). Diversion for the Sítenský most works (since 16 Nov): no stop at C.Boudy (between Sítná and gymnasium).",
+   "sim": [
+    {
+     "name": "612",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kladno, náměstí Svobody",
+       "to": "Kladno, Belgická",
+       "at": [
+        57
+       ],
+       "stops": [
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Sítná",
+        "Kladno, U Hvězdy",
+        "Kladno, Vodárenská",
+        "Kladno, Pražská křižovatka",
+        "Kladno, u tržnice",
+        "Kladno, zdravotní středisko",
+        "Kladno, Dr.Oetker",
+        "Kladno, celnice",
+        "Kladno, Billundská",
+        "Kladno, Kožovská",
+        "Kladno, pekárna",
+        "Kladno, Belgická"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Kladno, Belgická",
+       "to": "Kladno, náměstí Svobody",
+       "at": [
+        22
+       ],
+       "stops": [
+        "Kladno, Belgická",
+        "Kladno, pekárna",
+        "Kladno, Kožovská",
+        "Kladno, Billundská",
+        "Kladno, celnice",
+        "Kladno, Dr.Oetker",
+        "Kladno, zdravotní středisko",
+        "Kladno, Pražská křižovatka",
+        "Kladno, Vodárenská",
+        "Kladno, U Hvězdy",
+        "Kladno, J.Kociána",
+        "Kladno, Sítná",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody"
+       ],
+       "rt": 23
+      }
+     ],
+     "why": "náměstí Svobody – Sítná – Pražská křižovatka – Dr.Oetker – Billundská – Belgická, 23 minutes each way."
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "225614": {
+   "core": [
+    "Kladno, Dříň",
+    "Kladno, sokolovna",
+    "Kladno, náměstí Svobody",
+    "Kladno, u Tesca",
+    "Kladno, Belgická"
+   ],
+   "note": "Every 30 minutes from Dříň in the afternoon: at about :17 to Belgická (13:15, 14:19, 15:15, 16:17, 17:17, 18:17) and at :43, which runs to Belgická too (12:43, 13:43, 16:43, 18:43) except 14:45 and 15:43 (they end at u Tesca) and 17:43 (it ends at náměstí Svobody, 17:59, and the bus goes on as 612 at 18:00 to Belgická, once a day; named only). Back hourly from Belgická at :07 (14:02; 13:42 and 14:42 extra) and from u Tesca at :47 (12:47, then from 15:47). So the :43 bus reaches Belgická at :16 and has no trip back from there: it lets everyone off and runs empty to u Tesca (5 minutes) for the :47. The buses turn at Dříň in 2 to 3 minutes (in from Belgická at :40, out at :43; in from u Tesca at :15, out at :17), so it is one Simutrans line with Dříň twice in its schedule. In the hours it is timed for (15:30–17:30) the :43 runs once each way, 15:43 to u Tesca and 16:43 to Belgická; over the afternoon (12:30–18:30) 4 of the 7 run to Belgická, so the line follows them. Before 15:00 the line also runs short trips u Tesca – sokolovna (13:02 to 15:02 hourly) and extra trips for the shifts at Belgická; their stops are on the line, so it is timed at 16:00.",
+   "sim": [
+    {
+     "name": "614",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kladno, Dříň",
+       "to": "Kladno, Belgická",
+       "at": [
+        17
+       ],
+       "core_to": "Kladno, u Tesca",
+       "stops": [
+        "Kladno, Dříň",
+        "Kladno, Lidická",
+        "Kladno, Kovošrot",
+        "Kladno, Ininova",
+        "Kladno, Na Šestém",
+        "Kladno, sokolovna",
+        "Kladno, úřadovna",
+        "Kladno, Dubská",
+        "Kladno, Újezd",
+        "Kladno, Poldi",
+        "Kladno, autobusové nádraží",
+        "Kladno, Divadlo",
+        "Kladno, Central",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody",
+        "Kladno, nemocnice",
+        "Kladno, zimní stadion",
+        "Kladno, Vaníčkova",
+        "Kladno, ČSAD",
+        "Kladno, Na garážích",
+        "Kladno, u Kauflandu",
+        "Kladno, u Tesca",
+        "Kladno, celnice",
+        "Kladno, Showa",
+        "Kladno, Kožovská",
+        "Kladno, pekárna",
+        "Kladno, Belgická"
+       ],
+       "rt": 33
+      },
+      {
+       "fr": "Kladno, Belgická",
+       "to": "Kladno, Dříň",
+       "knot": "Kladno, u Tesca",
+       "knot_at": [
+        12
+       ],
+       "knot_rt": 5,
+       "stops": [
+        "Kladno, Belgická",
+        "Kladno, pekárna",
+        "Kladno, Kožovská",
+        "Kladno, Billundská",
+        "Kladno, celnice",
+        "Kladno, u Tesca",
+        "Kladno, u Kauflandu",
+        "Kladno, Na garážích",
+        "Kladno, ČSAD",
+        "Kladno, Vaníčkova",
+        "Kladno, zimní stadion",
+        "Kladno, nemocnice",
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Central",
+        "Kladno, Divadlo",
+        "Kladno, autobusové nádraží",
+        "Kladno, Poldi",
+        "Kladno, Újezd",
+        "Kladno, Dubská",
+        "Kladno, úřadovna",
+        "Kladno, sokolovna",
+        "Kladno, Na Šestém",
+        "Kladno, Ininova",
+        "Kladno, Kovošrot",
+        "Kladno, Lidická",
+        "Kladno, Dříň"
+       ],
+       "rt": 33
+      },
+      {
+       "fr": "Kladno, Dříň",
+       "to": "Kladno, Belgická",
+       "at": [
+        43
+       ],
+       "core_to": "Kladno, u Tesca",
+       "stops": [
+        "Kladno, Dříň",
+        "Kladno, Lidická",
+        "Kladno, Kovošrot",
+        "Kladno, Ininova",
+        "Kladno, Na Šestém",
+        "Kladno, sokolovna",
+        "Kladno, úřadovna",
+        "Kladno, Dubská",
+        "Kladno, Újezd",
+        "Kladno, Poldi",
+        "Kladno, autobusové nádraží",
+        "Kladno, Divadlo",
+        "Kladno, Central",
+        "Kladno, gymnasium",
+        "Kladno, náměstí Svobody",
+        "Kladno, nemocnice",
+        "Kladno, zimní stadion",
+        "Kladno, Vaníčkova",
+        "Kladno, ČSAD",
+        "Kladno, Na garážích",
+        "Kladno, u Kauflandu",
+        "Kladno, u Tesca",
+        "Kladno, celnice",
+        "Kladno, Showa",
+        "Kladno, Kožovská",
+        "Kladno, pekárna",
+        "Kladno, Belgická"
+       ],
+       "rt": 33
+      },
+      {
+       "fr": "Kladno, u Tesca",
+       "to": "Kladno, Dříň",
+       "at": [
+        47
+       ],
+       "stops": [
+        "Kladno, u Tesca",
+        "Kladno, u Kauflandu",
+        "Kladno, Na garážích",
+        "Kladno, ČSAD",
+        "Kladno, Vaníčkova",
+        "Kladno, zimní stadion",
+        "Kladno, nemocnice",
+        "Kladno, náměstí Svobody",
+        "Kladno, gymnasium",
+        "Kladno, Central",
+        "Kladno, Divadlo",
+        "Kladno, autobusové nádraží",
+        "Kladno, Poldi",
+        "Kladno, Újezd",
+        "Kladno, Dubská",
+        "Kladno, úřadovna",
+        "Kladno, sokolovna",
+        "Kladno, Na Šestém",
+        "Kladno, Ininova",
+        "Kladno, Kovošrot",
+        "Kladno, Lidická",
+        "Kladno, Dříň"
+       ],
+       "rt": 28
+      }
+     ],
+     "why": "Dříň – sokolovna – autobusové nádraží – náměstí Svobody – u Tesca – Belgická, 33 minutes, and back, 33 minutes; again Dříň – Belgická (everyone gets off there), then empty to u Tesca and back from there to Dříň, 28 minutes."
+    }
+   ],
+   "anchor": "16:00"
+  }
+ },
+ "unmodelled": {
+  "225613": "Three round trips in the early afternoon (OAZA 13:18, 14:01, 14:54; sokolovna 14:09, 14:32, 15:25), on the diversion for the Sítenský most works (via J.Hory, no stop at C.Boudy or Central). Every stop is on 603, 605, 609, 610 or 614.",
+  "225608": "Two trips a day (u Kauflandu 5:06 → Belgická, Belgická 22:24 → u Kauflandu), none in the afternoon. Its stops are on 603, 612 and 614.",
+  "225607": "No trips from 14 to 21 December 2026 (the version valid then).",
+  "225611": "No trips from 14 to 21 December 2026: the version valid then (31 Aug – 31 Dec 2026) runs on no date at all."
+ },
+ "coverage_exceptions": {},
+ "owner_checks": [
+  [
+   "225601",
+   "601 is timed at its busiest two hours (15:30–17:30), every 120 with the real departures: Smečenská 4 each way, Rakovnická 2 each way, exact.",
+   "the pattern of the rest of the day: two Simutrans lines every 60 (Rakovnická :13, back past Okrsek 0 at :45; Smečenská :44, back past Okrsek 0 at :15), exact 9:00–14:30 and after 17:30, but 2 departures an hour each way where the busiest hours have 3 to 4; 2 buses."
+  ]
+ ],
+ "network_state": [
+  [
+   "in",
+   "Diversion timetables valid from 16 Nov 2026 (works on Sítenský most) on 601, 603, 610, 612, 613; from 25 Sep on 614; from 31 Aug on 605",
+   "These versions are the ones valid on Tuesday 15 Dec 2026 and are modelled as they run. Kladno, C.Boudy has no bus during the works; 610 and 613 run via J.Hory instead of Central."
+  ],
+  [
+   "out",
+   "607 Okrsek 4 – Zimní stadion and 611 Okrsek 0 – Průmyslová",
+   "No trips on a Tuesday."
+  ]
+ ],
+ "doubles": [
+  {
+   "a": "601 Smečenská",
+   "b": "602 + 601",
+   "where": "náměstí Svobody – OAZA, both ways",
+   "why": "towards OAZA in odd hours (602 + 601 out of náměstí Svobody :05, 601 Smečenská past :06; real 13:05, 15:05 the 602 + 601 bus, 17:06 the Smečenská trip) and back in even hours (601 Smečenská from OAZA :26, 602 + 601 :27; real 14:27 the 602 + 601 bus, 16:30 the Smečenská trip from Okrsek 0, 12:26 and 18:26 none): one real bus at most each time; said on cards 601 and 602"
+  }
+ ]
+}

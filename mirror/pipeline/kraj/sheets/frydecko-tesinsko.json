@@ -1,0 +1,331 @@
+{
+ "slug": "frydecko-tesinsko",
+ "page_title": "Frýdecko · Těšínsko",
+ "output": "Frýdecko · Těšínsko.html",
+ "title": "Frýdecko · Těšínsko",
+ "eyebrow": "Moravskoslezský kraj · okresy Frýdek-Místek and Karviná (Těšínsko) · timetable of Tuesday 15 Dec 2026",
+ "lede": "The regional buses of Frýdecko-Místecko, Frýdlantsko, Jablunkovsko–Třinecko and Českotěšínsko, the town buses of Český Těšín and the trains of the area. Buses: timetable of Tuesday 15 Dec 2026, vehicles as seen on Tuesday 20 Oct 2026; trains: 11–15 Jan 2027.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Stops.</b> Each Simutrans line lists its stops in the order to type them, both ways: the route its own typed minutes run. Other routes of the same trips are named under the list with their times. Bold = a timed entry.",
+  "<b>Buses.</b> As seen on the ODIS live map on Tuesday 20 Oct 2026 (no newer poll), each kept on its line where it ran the same trip; “designed” buses are chosen from the operator’s fleet."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses of Český Těšín",
+   "mode": "town",
+   "cards": [
+    [
+     "%frydecko-tesinsko",
+     "l-721"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-722"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-723"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-724"
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Regional buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "%frydecko-tesinsko",
+     "l-340"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-341"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-342"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-343"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-344"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-345"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-346"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-347"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-348"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-349"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-351"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-354"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-357"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-358"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-365",
+     {
+      "home": "odis-regional-havirovsko-karvinsko-orlovsko"
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-371",
+     {
+      "home": "odis-novojicinsko-bilovecko"
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l383",
+     {
+      "from": "ostrava-bus-vypravenost",
+      "keep_hash": true
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l387",
+     {
+      "from": "ostrava-bus-vypravenost",
+      "keep_hash": true
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-662",
+     {
+      "home": "odis-novojicinsko-bilovecko"
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-731"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-732"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-733"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-734"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-735"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-736"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-738"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-739"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-743"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-745"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-747"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-750"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-754"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-764"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-766"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-768"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-769"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-770"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-771"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-772"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-773"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-781"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-782"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-783"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-784"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-786"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-787"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-788"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-980"
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-985"
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-odis",
+     "o-s1"
+    ],
+    [
+     "trains-odis",
+     "o-s2"
+    ],
+    [
+     "trains-odis",
+     "o-s5"
+    ],
+    [
+     "trains-odis",
+     "o-s6"
+    ],
+    [
+     "trains-odis",
+     "o-s6v"
+    ],
+    [
+     "trains-odis",
+     "o-s6f"
+    ],
+    [
+     "trains-odis",
+     "o-s7"
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "tocheck",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"tocheck\">To check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>770</b>: every 180 with two exact slots each way (station 13:45, 14:51; Paseky 13:30, 15:05), the real afternoon rate, two buses. <i>Slower option:</i> one bus every 120 (station 13:45, Paseky 15:05): one bus fewer, half the real afternoon rate.</li><li><b>722</b>: every 180 with five slots (13:22, 14:01, 14:25, 14:55, 15:15), exact, two buses. <i>Slower option:</i> every 40, one bus (one fewer); two of its three slots in 13:20–15:20 have no real trip.</li><li><b>346 Paseky</b>: the loop runs both ways: 346 every 90 one way, 346 Paseky every 480 the other way (13:50, 15:24), two buses. <i>Slower option:</i> one bus every 90 for both, as until 12 Dec; 13:50 and 15:24 then run the wrong way round, and křižovatka and Paseky lose their line.</li><li><b>786</b>: the one afternoon round, Jablunkov 13:38 → Třinec and Třinec 14:33 → Jablunkov, on the real minutes: two buses. <i>Slower option:</i> one bus, Třinec 14:38 (5 min late) instead of 14:33.</li><li><b>980</b>: every 30 as before (Ostrava :23 / :53, Rožnov :05 / :35), seven buses; approximate out of Ostrava: the 13:53 slot stands for the real 13:40 (13 min off). <i>Slower option:</i> every 120 with four slots each way (Ostrava 13:40, 14:23, 14:53, 15:23; Rožnov every 30), also seven buses: it passes the method check but adds a :40 departure to every odd hour and takes 8 typed values instead of 2.</li><li><b>985</b>: the Frenštát short trips are the afternoon burst as the buses ran it: 985 every 480 and 985B out only (empty return). <i>Slower option:</i> one two-way line every 90 (two buses), the burst trips off the pattern.</li></ul>"
+  },
+  {
+   "id": "chg",
+   "nav": "Changes",
+   "place": "top",
+   "html": "<h2 id=\"chg\">Changes from the sheet of 25 Oct 2026</h2><p class=\"sub\">The register has none of these lines in the game. If you built from the earlier sheet, this is what to type: old → new values per entry, and buses.</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l-340\"><a href=\"#l-340\">340</a><ul><li><b>340</b>: Mor.Ostrava, Náměstí Republiky: every 480, Offset 311 → every 480, Offset 314</li></ul></li><li id=\"chg-l-343\"><a href=\"#l-343\">343</a><ul><li><b>343</b>: stops in: rozcestí; stops out: rozcestí Frýdlant</li><li><b>343 Podolánky</b>: Frýdlant n.Ost., železniční stanice: every 480, Offset 359 → every 480, Offset 199; Podolánky, Plucnarka: every 480, Offset 394 → every 480, Offset 234; stops in: rozcestí; stops out: rozcestí Frýdlant</li></ul></li><li id=\"chg-l-345\"><a href=\"#l-345\">345</a><ul><li><b>345 Hutě</b>: no longer a line of its own; delete it in the game</li></ul></li><li id=\"chg-l-346\"><a href=\"#l-346\">346</a><ul><li><b>346</b>: Frýdlant n.Ost., železniční stanice: every 90, Offset 53, Also at 81 → every 90, Offset 81; stops in: rozcestí; stops out: Žáček</li><li><b>346 Paseky</b>: a line to build, 1 bus: Frýdlant n.Ost., železniční stanice every 480, Offset 289, Also at 383</li></ul></li><li id=\"chg-l-351\"><a href=\"#l-351\">351</a><ul><li><b>351</b>: Lipové: every 120, Offset 85 → every 120, Offset 84; buses 3 → 2</li><li><b>351 Bebek</b>: Mor.Ostrava, Náměstí Republiky: every 180, Offset 101 → every 180, Offset 103; Bebek: every 180, Offset 137 → every 180, Offset 136</li></ul></li><li id=\"chg-l-357\"><a href=\"#l-357\">357</a><ul><li><b>357</b>: Frýdek, autobusové nádraží: every 240, Offset 219 → every 480, Offset 324; křižovatka k Dobraticím: new entry, every 480, Offset 331; Nošovice, střed: new entry, every 480, Offset 349; křižovatka k Dobraticím → Frýdek, autobusové nádraží: entry no longer in the line; buses 1 → 2; stops in: PZ - jih, PZ - sever, PZ Hyundai - hlavní brána; stops out: Frýdek, železniční stanice</li></ul></li><li id=\"chg-l-358\"><a href=\"#l-358\">358</a><ul><li><b>358</b>: no longer a line of its own; delete it in the game</li></ul></li><li id=\"chg-l-365\"><a href=\"#l-365\">365</a><ul><li><b>365</b>: Podlesí, autobusové nádraží: new entry, no timetable (Departure every 0); Podlesí, Těšínská: new entry, every 80, Offset 64; Podlesí, autobusové nádraží → Místek, Anenská: entry no longer in the line; stops in: Podlesí, Těšínská</li></ul></li><li id=\"chg-l-662\"><a href=\"#l-662\">662</a><ul><li><b>662</b>: Kopřivnice, autobusové nádraží: every 120, Offset 102 → every 120, Offset 106</li></ul></li><li id=\"chg-l-721\"><a href=\"#l-721\">721</a><ul><li><b>721</b>: Český Těšín, železniční stanice: every 120, Offset 30, Also at 74, 110 → every 120, Offset 30, Also at 79, 110; buses 1 → 2; stops in: Hřbitovní, centrální hřbitov; stops out: Lípová prům.zóna</li></ul></li><li id=\"chg-l-732\"><a href=\"#l-732\">732</a><ul><li><b>732</b>: Třinec, autobusová stanice: every 180, Offset 24, Also at 114 → every 120, Offset 34, Also at 69, 84, 119; Město, železniční stanice: every 180, Offset 51, Also at 86 → every 120, Offset 21, Also at 56, 86, 116; buses 2 → 6</li></ul></li><li id=\"chg-l-733\"><a href=\"#l-733\">733</a><ul><li><b>733</b>: Český Těšín, autobusová stanice: every 120, Offset 109 → every 180, Offset 30, Also at 150; Hradiště, U Stonávky: every 120, Offset 28 → every 180, Offset 53, Also at 178</li></ul></li><li id=\"chg-l-734\"><a href=\"#l-734\">734</a><ul><li><b>734</b>: Třinec, autobusová stanice: every 180, Offset 79, Also at 149 → every 120, Offset 29; Český Těšín, autobusová stanice: every 180, Offset 4, Also at 124 → every 120, Offset 79</li></ul></li><li id=\"chg-l-735\"><a href=\"#l-735\">735</a><ul><li><b>735</b>: Český Těšín, autobusová stanice: every 96, Offset 85 → every 120, Offset 50, Also at 110; Těrlicko, střed: every 96, Offset 87 → every 120, Offset 53, Also at 108</li></ul></li><li id=\"chg-l-736\"><a href=\"#l-736\">736</a><ul><li><b>736</b>: Český Těšín, autobusová stanice: every 160, Offset 4, Also at 114 → every 80, Offset 6, Also at 36; hájenka: every 160, Offset 24, Also at 134 → every 80, Offset 27, Also at 57; buses 1 → 2</li></ul></li><li id=\"chg-l-738\"><a href=\"#l-738\">738</a><ul><li><b>738</b>: Fryštát, autobusové nádraží: every 90, Offset 3, Also at 21, 41, 68 → every 90, Offset 3, Also at 21, 41, 63</li></ul></li><li id=\"chg-l-743\"><a href=\"#l-743\">743</a><ul><li><b>743</b>: škola polská: every 180, Offset 13 → every 480, Offset 255; Řeka, konečná: every 180, Offset 34 → every 480, Offset 274</li><li><b>743 Střítež</b>: a line to build, 1 bus: Obecní úřad every 480, Offset 4, Also at 64, 124, 184, 304, 364, 424; Řeka, konečná every 480, Offset 34, Also at 94, 154, 214, 334, 394, 454</li></ul></li><li id=\"chg-l-745\"><a href=\"#l-745\">745</a><ul><li><b>745 Třanovice</b>: Komorní Lhotka, konečná: every 120, Offset 30 → every 120, Offset 36, Also at 106; křižovatka: every 120, Offset 65 → every 120, Offset 4, Also at 64; buses 1 → 2</li><li><b>745</b>: no longer a line of its own; delete it in the game</li></ul></li><li id=\"chg-l-747\"><a href=\"#l-747\">747</a><ul><li><b>747</b>: Český Těšín, autobusová stanice: every 60, Offset 44 → every 60, Offset 34; Obecní úřad: every 60, Offset 14 → every 60, Offset 9</li></ul></li><li id=\"chg-l-750\"><a href=\"#l-750\">750</a><ul><li><b>750</b>: Třinec, autobusová stanice: every 180, Offset 49, Also at 79 → every 60, Offset 34; Frýdek, autobusové nádraží: every 180, Offset 109, Also at 159 → every 60, Offset 29; buses 2 → 3; stops in: Frýdek, železniční stanice</li></ul></li><li id=\"chg-l-754\"><a href=\"#l-754\">754</a><ul><li><b>754</b>: Třinec, autobusová stanice: every 144, Offset 5, Also at 44, 81 → every 120, Offset 35, Also at 65, 80; Český Těšín, autobusová stanice: every 144, Offset 39, Also at 79, 129 → every 120, Offset 24, Also at 44, 84; buses 2 → 3</li></ul></li><li id=\"chg-l-773\"><a href=\"#l-773\">773</a><ul><li><b>773</b>: Střelmá: every 480, Offset 221 → every 480, Offset 224</li></ul></li><li id=\"chg-l-783\"><a href=\"#l-783\">783</a><ul><li><b>783</b>: Třinec, autobusová stanice: every 180, Offset 27, Also at 74, 132 → every 180, Offset 27, Also at 75, 132</li></ul></li><li id=\"chg-l-786\"><a href=\"#l-786\">786</a><ul><li><b>786</b>: Jablunkov, autobusová stanice: new entry, every 480, Offset 277; Třinec, autobusová stanice: new entry, every 480, Offset 332; Jablunkov, autobusová stanice → Na Paseky: entry no longer in the line; Na Paseky → Jablunkov, autobusová stanice: entry no longer in the line; buses 1 → 2; stops in: Bystřice, železniční stanice, Centrum, Lyžbice, náměstíT.G.Masaryka, Moržol, Na Černovském, Silnička, Třinec, autobusová stanice</li></ul></li><li id=\"chg-l-787\"><a href=\"#l-787\">787</a><ul><li><b>787</b>: Třinec, autobusová stanice: new entry, every 240, Offset 24; Jablunkov, autobusová stanice: new entry, every 240, Offset 114; Na Paseky → Jablunkov, autobusová stanice: entry no longer in the line; Jablunkov, autobusová stanice → Na Paseky: entry no longer in the line; stops in: Bystřice, železniční stanice, Centrum, Lyžbice, náměstíT.G.Masaryka, Moržol, Na Černovském, Silnička, Třinec, autobusová stanice</li><li><b>787 Košařiska</b>: a line to build, 2 buses: Bystřice, železniční stanice every 480, Offset 350, Also at 373, 468; Milíř every 480, Offset 37, Also at 382, 397</li><li><b>787 Třinec</b>: no longer a line of its own; delete it in the game</li></ul></li><li id=\"chg-l-980\"><a href=\"#l-980\">980</a><ul><li><b>980</b>: stops in: Místek, Bezručova; stops out: Místek, Kino P. Bezruče</li></ul></li><li id=\"chg-l-985\"><a href=\"#l-985\">985</a><ul><li><b>985 Rožnov</b>: stops in: Místek, Bezručova; stops out: Místek, Kino P. Bezruče</li></ul></li><li><a href=\"#l-743\">748</a><ul><li><b>748</b> (Střítež – Řeka): since 13 Dec numbered 743; rename it to 743 Střítež (rename service) and type the values on the 743 card. Line 748 itself has one round a day and no line of its own.</li></ul></li></ul>"
+  },
+  {
+   "id": "leftout",
+   "nav": "Left out",
+   "html": "<h2 id=\"leftout\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>317</b> No timetable valid on 15 Dec 2026 in the CIS JŘ export of 11 Dec (the version of 14 Dec 2025 ended on 12 Dec): to recheck.</li><li><b>331</b> Ostrava – Mošnov (863331 with 883331, 884331): on the Novojičínsko page (per-kraj plan).</li><li><b>352</b> Ostrava – Vratimov – Frýdek-Místek: 6 trips a day at irregular times (13:28 from Frýdek; 17:27, 18:17 from Ostrava in the afternoon). Its stops are on 351, 354, the Frýdek-Místek town lines and the Ostrava DPO lines.</li><li><b>379</b> Ostrava, Zábřeh – Krmelín – Stará Ves – Petřvald (863379 with 883379): on the Karvinsko · Orlovsko · Havířovsko page (per-kraj plan).</li><li><b>385</b> Shift line Ostrava, Náměstí Republiky – Nošovice, Hyundai (4:54, 12:54, 20:54; back 6:18, 14:15, 22:18, each in two buses). Its stops are all on other lines.</li><li><b>386</b> Shift line Ostrava, Svinov – Nošovice, Hyundai (4:40, 12:40, 20:40; back 6:23, 14:19, 22:23). Its stops are on other lines; the Ostrava ones on DPO lines.</li><li><b>398</b> No timetable valid on 15 Dec 2026 in the CIS JŘ export of 11 Dec (the version of 14 Jun 2026 ended on 12 Dec): to recheck.</li><li><b>670</b> Nový Jičín – Mošnov – Ostrava (863670 with 883670, 884670): on the Novojičínsko page (per-kraj plan).</li><li><b>690</b> Nový Jičín – Štramberk – Kopřivnice (863690 with 883690): on the Novojičínsko page (per-kraj plan).</li><li><b>698</b> Nový Jičín – Rybí – Kopřivnice (863698 with 883698): on the Novojičínsko page (per-kraj plan).</li><li><b>725</b> Český Těšín shift trips to Nová Tovární (5:41, 6:05, 13:52, 14:07). Nová Tovární is on 721 Mosty and 721/722 (diversion via Nová Tovární).</li><li><b>730</b> Express Jablunkov – Třinec – Český Těšín – Havířov: one round a day (Jablunkov 6:30, Havířov 14:35). Its stops are on 732, 783 and the Havířov lines.</li><li><b>740</b> Shift line Karviná – Český Těšín – Nošovice, Hyundai, every 8 h (Karviná 4:28, 12:28, 20:28; back 6:25, 14:27, 22:25), as 741 by another road. Its stops are all on other lines (738, 358 and the Karviná lines).</li><li><b>741</b> Shift line Karviná – Český Těšín – Nošovice, Hyundai (Karviná 4:34, 12:34, 20:34; back 6:25, 14:25, 22:25). Its stops are all on other lines.</li><li><b>746</b> Komorní Lhotka – Hnojník – Třanovice – Český Těšín: two trips a day (7:00, 11:51), none in the afternoon.</li><li><b>748</b> Třinec – Nebory – Ropice – Střítež – Řeka: one afternoon round (Třinec 14:25, Řeka 15:05). Its stops are on 750, 754 and 743. The Střítež – Řeka shuttle that was 748 until 12 Dec is 743 Střítež since 13 Dec.</li><li><b>751</b> Třinec – Hnojník – Třanovice – Dobrá – Frýdek-Místek: 2 trips each way in the afternoon (Třinec 14:30, 15:35; Frýdek 13:25, 14:30), at irregular times. Its stops are on 750, 745, 739 and the Frýdek-Místek lines.</li><li><b>752</b> Třinec – Frýdek-Místek express: in the afternoon 2 out of Třinec (14:10, 15:20) and 4 back from Místek, Anenská (13:15, 14:35, 15:35, 16:40), at irregular times. Every stop is on 750, 751, 739 or the Frýdek-Místek lines.</li><li><b>763</b> Třinec – Vendryně, Záolší: 5 trips a day (Třinec 12:37 and 13:37 out, school trips in the morning and at 15:06). Its stops are on 769 and the Třinec lines.</li><li><b>776</b> Shift line Jablunkov – Třinec – Nošovice, Hyundai (Jablunkov 4:20, 12:20, 20:20; back 6:25, 14:25, 22:25). Its stops are all on other lines.</li></ul>"
+  },
+  {
+   "id": "notes",
+   "nav": "Through buses",
+   "html": "<h2 id=\"notes\">Through and switching buses</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>348 and 349</b> at Bílá, zámeček: the 349 rounds are run by 348 buses (zámeček 15:25 → 349 15:26 → back 16:02 → 348 16:06 to Ostravice; 16:36 → 16:50 → 17:06 the same; the timetable links them and the live map of 20 Oct showed it). Still two lines here: to be designed as one.</li><li><b>357 → 358</b> at Nošovice, střed: 357’s way back (Vojkovice 14:32) runs on as 358 14:50 to Frýdek; modelled on 357.</li><li><b>340 → 351</b> at Frýdek, Revoluční: the 14:15 from Ostrava runs on as 351 15:00 to Morávka, Lipové (once a day; 352 17:27 → 351 18:00 the same).</li><li><b>Into other sheets:</b> 365 with 366 / 369 at Havířov (Havířov sheet), 371 with 374 / 376 at Ostrava, Dubina (Novojičínsko), 980 with 985 at Ostrava, Náměstí Republiky (both here).</li></ul>"
+  },
+  {
+   "from": "odis-tesinsko-trinecko-frydecko",
+   "id": "pak",
+   "nav": "Pak128 objects"
+  },
+  {
+   "from": "odis-tesinsko-trinecko-frydecko",
+   "id": "depots",
+   "nav": "Operators"
+  }
+ ]
+}

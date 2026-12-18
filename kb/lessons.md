@@ -769,3 +769,25 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **17 Dec:** "i'm not typing the arrival offsets on all trains - they make train wait in praha hln where there is not enough platforms" →
   the shared builder no longer times Praha hl. n. before a depot run (rule in `rules/rail-sheets.md`); Trains: long distance and Trutnovsko rebuilt.
   Orlickoústecko's Ex32 still shows the entry until that sheet can be rebuilt (its working copy holds unpublished bus changes).
+
+## 17–18 Dec — Praha and Středočeský onto per-kraj pages
+- **17 Dec:** 448 → 318 at Řitka: "joint" → one Simutrans line on card 318 (Praha: buses), with its change list. 186 → 396 at Nádraží
+  Satalice: "I have that already" → not on a card, the page says so. 161's change box named 312K's bus 4534 while the card has 3942:
+  "correct and mark as change" → corrected, with a correction item on the change list.
+- **17 Dec:** "All pairs before publishing" → an overnight multi-agent run modelled most through pairs; network drops cut several steps and
+  its scratch folder went with /tmp. Every step's report survived in the run journal (session folder `subagents/workflows/<run>/journal.jsonl`)
+  and the files it wrote in Write calls can be read back from the agents' transcripts.
+- **18 Dec:** asked which pairs still to model, the first count ("about 20", from the runs' reports) was wrong: counted directly, 406 pairs met
+  the bar, 99 of them in PID's own blocks. "Planned blocks only" → the rule in `rules/bus-sheets.md`. Count before asking.
+- **18 Dec:** "do not keep the old sheets around on published site", "respect the built status of legacy sheets" → the twelve PID regional
+  sheets, PID: all lines, the Prague bus, tram and trolleybus sheets and Pilot Benešovsko left the site (catalog status `retired`; their files
+  stay pipeline inputs). The 14 pages keep their own built marks (`kraj/build.py` OWN_REGISTER), and `tools/carry-kraj-marks.mjs` moved the
+  marks over: unchanged cards built, changed ones amber with their change list. `pnpm sync -- --only … --drop …` publishes only named sheets.
+- **18 Dec:** the 06_render timing-row fix (a row timed from the slot's own trip) was on for three oblasti only; now on for all, with 315 kept
+  on its old values: built that day, and both minutes are real for some of its trips (fewest moves).
+- **18 Dec:** the Žižkov – Ohrada tram closure ended (trams from 19 Dec): "undo the moves" → the trams that moved on 13 Oct go back to their
+  lines of 27 Sep, values from the 22 Dec timetable; 30, 37 and X9 go; line 35 (two days only) left out.
+- **18 Dec:** design agents worked in sandboxes whose `odis-regional-hko` was a symlink; run_oblast's relative paths then ran in the working folder
+  (same content, but their checks never saw their own edits). Two agents caught it; sandboxes now copy every folder a step runs from.
+- **18 Dec:** the owner kept ticking Mladoboleslavsko lines (699, 712, 713, 714) while the pages were redesigned; 712 and 714 had been changed as
+  "not built". `git pull` again right before merging designs and before carrying marks, and give each newly built card its change list.

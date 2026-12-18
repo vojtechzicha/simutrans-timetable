@@ -274,30 +274,8 @@
     "Brandýs n.L.-St.Bol., autobusové stanoviště",
     "Praha, Černý Most"
    ],
-   "note": "Brandýs nad Labem, autobusové stanoviště – Sídliště – Na panském – Praha, Černý Most (fast, by the expressway). Every 30 in the afternoon: Brandýs :07 / :37 (15:07–18:07; 13:42, 14:12, 14:42 before), Černý Most :00 / :30 (13:30–19:30); morning every 15–20 into Prague. At Brandýs most of the buses run on as 666 to Káraný; not every bus, so the lines stay separate.",
-   "sim": [
-    {
-     "name": "379",
-     "every": 30,
-     "legs": [
-      {
-       "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
-       "to": "Praha, Černý Most",
-       "at": [
-        7
-       ]
-      },
-      {
-       "fr": "Praha, Černý Most",
-       "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
-       "at": [
-        0
-       ]
-      }
-     ],
-     "why": "Brandýs, autobusové stanoviště :07 / :37 → Černý Most, 18 min; Černý Most :00 / :30 back, 16 min. 2 buses."
-    }
-   ]
+   "note": "Brandýs nad Labem, autobusové stanoviště – Sídliště – Na panském – Praha, Černý Most (fast, by the expressway). From 4 January 2027 (PID drafts) every 30 in the afternoon: Brandýs :07 / :37 (15:07–18:07; 13:42, 14:12, 14:42 before), Černý Most :00 / :30 (13:30–19:30). The :00 buses go on at Brandýs as 666 to Káraný and come back as 379 at :07: every 379 trip of the afternoon is on card 666 (Simutrans line 379 + 666).",
+   "sim": []
   },
   "367": {
    "core": [
@@ -372,7 +350,7 @@
     "Mělník, Rožkovo údolí"
    ],
    "anchor": "15:00",
-   "note": "Brandýs nad Labem, autobusové stanoviště – Zápy – Pražská – nemocnice – Záryby – Kostelec nad Labem – Neratovice – Libiš – Kly – Mělník. Hourly most of the day (Brandýs :08, Mělník :53); in the afternoon peak every 30: extra trips start at Brandýs, Pražská (13:51, 14:51, 15:51) and end at Brandýs, nádraží (Mělník 14:23, 15:23) or Neratovice (16:23). So at Pražská every 30 from 13:21 to 16:21 (:21 / :51) and at Mělník every 30 from 14:23 to 16:53 (:23 / :53). Modelled at its own afternoon peak, 15:00 (window 14:30–16:30, 4 departures each way, all on the pattern); hourly :08 / :53 at 16:00 would be 4 buses instead of 7, with the six extra trips listed. The Pražská trips and the 16:08 run via Tuhaň and Tuhaň, Červená Píska (9 min longer; 476 of the Mělnicko sheet serves both stops). Two trips a day run on in Mělník to Rožkovo údolí (out 12:08, 14:08; back 14:41, 15:41): 482 Rožkovo údolí.",
+   "note": "Brandýs nad Labem, autobusové stanoviště – Zápy – Pražská – nemocnice – Záryby – Kostelec nad Labem – Neratovice – Libiš – Kly – Mělník. Hourly most of the day (Brandýs :08, Mělník :53); in the afternoon peak every 30: extra trips start at Brandýs, Pražská (13:51, 14:51, 15:51) and end at Brandýs, nádraží (Mělník 14:23, 15:23) or Neratovice (16:23). So at Pražská every 30 from 13:21 to 16:21 (:21 / :51) and at Mělník every 30 from 14:23 to 16:53 (:23 / :53). Modelled at its own afternoon peak, 15:00 (window 14:30–16:30, 4 departures each way, all on the pattern); hourly :08 / :53 at 16:00 would be 4 buses instead of 7, with the six extra trips listed. The Pražská trips and the 16:08 run via Tuhaň and Tuhaň, Červená Píska (9 min longer; 476 of the Mělnicko sheet serves both stops). Two trips a day run on in Mělník to Rožkovo údolí (out 12:08, 14:08; back 14:41, 15:41): 482 Rožkovo údolí. Kostelec nad Labem, náměstí 14:10 → Brandýs nad Labem, nádraží is a 480 bus from Neratovice going on (PID's vehicle block): typed on card 480 (Mělnicko page), Simutrans line 480 + 482.",
    "sim": [
     {
      "name": "482",
@@ -463,28 +441,73 @@
     "Nový Vestec",
     "Káraný, pošta"
    ],
-   "note": "Brandýs nad Labem, autobusové stanoviště – Nový Vestec – Káraný. Hourly: Brandýs :17 (14:17–19:17; 13:07), Káraný :51 (14:51–18:51; 13:26). Most trips are 379 buses from Černý Most going on; not all, so 666 stays its own line.",
+   "note": "Brandýs nad Labem, autobusové stanoviště – Nový Vestec – Káraný. From 4 January 2027 (PID drafts): Brandýs :17 (14:17–19:17; 13:07), Káraný :51 (14:51–18:51; 13:26). The afternoon 666 trips are 379 buses from Černý Most: from Brandýs 14:17–19:17 the bus goes on 1 min after it reaches Brandýs (379 in :16, 666 out :17), and from Káraný until 18:51 it comes back as 379 (666 in :06, 379 out :07). The Brandýs 13:07 and the Káraný 19:56 fit no 379 turn: off the pattern. On 15 Dec (the old timetable) 379 buses ran the 666 trips from 15:35 (1249, 8120, 1240, 1247), and 367 buses ran 13:05 and 14:05 (8284, 8293, back as 367 at 14:17 and 15:17). One Simutrans line runs 379 and 666 together: 379 + 666.",
    "sim": [
     {
-     "name": "666",
+     "name": "379 + 666",
      "every": 60,
+     "stop_list": true,
      "legs": [
+      {
+       "fr": "Praha, Černý Most",
+       "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
+       "at": [
+        0
+       ],
+       "lines": [
+        "379"
+       ],
+       "through": true
+      },
       {
        "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
        "to": "Káraný, pošta",
        "at": [
         17
-       ]
+       ],
+       "lay": 0
       },
       {
        "fr": "Káraný, pošta",
        "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
        "at": [
         51
+       ],
+       "through": true
+      },
+      {
+       "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
+       "to": "Praha, Černý Most",
+       "at": [
+        7
+       ],
+       "lines": [
+        "379"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Praha, Černý Most",
+       "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
+       "at": [
+        30
+       ],
+       "lines": [
+        "379"
+       ]
+      },
+      {
+       "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
+       "to": "Praha, Černý Most",
+       "at": [
+        37
+       ],
+       "lines": [
+        "379"
        ]
       }
      ],
-     "why": "Brandýs, autobusové stanoviště :17 → škola, Sokolovská, Vosí hnízdo, Vestecká, Nový Vestec → Káraný, pošta, 12 min; Káraný :51 back, 15 min. 1 bus."
+     "why": "One circuit of 379 and 666: Černý Most :00 → Na panském, Sídliště → Brandýs, autobusové stanoviště (:16), on as 666 → Nový Vestec → Káraný, pošta (:29); Káraný :51 → Brandýs (:06), on as 379 → Černý Most (:25); Černý Most :30 → Brandýs (:46); Brandýs :37 → Černý Most (:55); :00 again. The 1-min changes at Brandýs get no time. 3 buses, as 379 and 666 apart need."
     }
    ]
   },
@@ -529,7 +552,7 @@
     "Kostelní Hlavno, u kostela",
     "Mečeříž"
    ],
-   "note": "Brandýs nad Labem, autobusové stanoviště – Borek – Lhota – Dřísy – Konětopy – Sudovo Hlavno, some trips on to Kostelní Hlavno and Mečeříž. In the afternoon Brandýs → Sudovo Hlavno every 30 from 15:05 to 17:35 (15:35 and 17:35 via Dřísy, železniční stanice and Křenek), but back from Sudovo Hlavno only 15:33, 16:18, 16:48, 17:33, 18:13: the buses sleep in the villages (first trips 4:18–6:06 start there). At the inbound rate: every 120 with three slots each way, all exact: out 15:05, 15:35, 16:05 (17:05, 17:35 on the repeat), back 15:33, 16:18, 16:48; 16:35 out is the departure left off, chosen by the waits (2 buses; 15:35, 16:05, 16:35 would need 3). The Mečeříž trips (out 12:20, 14:35 to Kostelní Hlavno, 18:35; back 13:43, 14:50, 19:05) are 669 Mečeříž. From 4 January 2027 an articulated bus runs at peak times. From 4 January 2027 an articulated bus runs at peak times.",
+   "note": "Brandýs nad Labem, autobusové stanoviště – Borek – Lhota – Dřísy – Konětopy – Sudovo Hlavno, some trips on to Kostelní Hlavno and Mečeříž. In the afternoon Brandýs → Sudovo Hlavno every 30 from 15:05 to 17:35 (15:35 and 17:35 via Dřísy, železniční stanice and Křenek), but back from Sudovo Hlavno only 15:33, 16:18, 16:48, 17:33, 18:13: the buses sleep in the villages (first trips 4:18–6:06 start there). At the inbound rate: every 120 with three slots each way, all exact: out 15:05, 15:35, 16:05 (17:05, 17:35 on the repeat), back 15:33, 16:18, 16:48; 16:35 out is the departure left off, chosen by the waits (2 buses; 15:35, 16:05, 16:35 would need 3). The Mečeříž and Kostelní Hlavno trips are run by buses that change between 669 and 670 (PID's vehicle blocks of 15 Dec; the drafts keep the minutes): 670 Brandýs, nádraží 12:58 → Mečeříž, back as 669 at 13:43, 669 14:35 → Kostelní Hlavno, u kostela, back as 670 at 15:07 (Simutrans line 670 + 669 Mečeříž); 669 Brandýs, nádraží 12:56 → Kostelní Hlavno, u kostela, back as 670 at 13:40 (669 + 670 Kostelní Hlavno). Off the pattern: Brandýs 12:20 and 18:35 to Mečeříž, Mečeříž 14:50 and 19:05. From 4 January 2027 an articulated bus runs at peak times.",
    "sim": [
     {
      "name": "669",
@@ -565,18 +588,35 @@
      "why": "Brandýs, autobusové stanoviště 15:05, 15:35, 16:05 (17:05, 17:35, 18:05 …) → Proboštská jezera, Borek, Lhota, Dřísy, Konětopy → Sudovo Hlavno, 18 min (the real 15:35 detours via Dřísy, železniční stanice and Křenek, 31 min; those stops are on 669 Mečeříž); Sudovo Hlavno 15:33, 16:18, 16:48 back, 19 min. 16:35 out is left off (the inbound rate; with these three slots the buses turn in 8–28 min): 2 buses."
     },
     {
-     "name": "669 Mečeříž",
-     "every": 240,
+     "name": "670 + 669 Mečeříž",
+     "every": 480,
+     "stop_list": true,
      "legs": [
       {
-       "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
+       "fr": "Brandýs n.L.-St.Bol., nádraží",
        "to": "Mečeříž",
        "at": [
-        "14:35"
+        "12:58"
        ],
-       "core_to": "Kostelní Hlavno, u kostela",
-       "stops_via": [
-        "Křenek"
+       "lines": [
+        "670"
+       ],
+       "rt": 26,
+       "stops": [
+        "Brandýs n.L.-St.Bol., nádraží",
+        "Brandýs n.L.-St.Bol., náměstí",
+        "Brandýs n.L.-St.Bol., most",
+        "Brandýs n.L.-St.Bol., u brány",
+        "Brandýs n.L.-St.Bol., autobusové stanoviště",
+        "Brandýs n.L.-St.Bol., Sídliště",
+        "Brandýs n.L.-St.Bol., Na panském",
+        "Hlavenec",
+        "Kostelní Hlavno, u pomníku",
+        "Mečeříž"
+       ],
+       "window": [
+        "12:58",
+        "12:59"
        ]
       },
       {
@@ -584,10 +624,164 @@
        "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
        "at": [
         "13:43"
+       ],
+       "rt": 27,
+       "stops": [
+        "Mečeříž",
+        "Kostelní Hlavno, u kostela",
+        "Sudovo Hlavno",
+        "Sudovo Hlavno, Konětopská",
+        "Sudovo Hlavno, rozcestí k háj.",
+        "Konětopy",
+        "Dřísy",
+        "Dřísy, u vily",
+        "Lhota [PH]",
+        "Borek",
+        "Brandýs n.L.-St.Bol., Proboštská jezera",
+        "Brandýs n.L.-St.Bol., u hřbitova",
+        "Brandýs n.L.-St.Bol., autobusové stanoviště"
+       ],
+       "window": [
+        "13:43",
+        "13:44"
        ]
+      },
+      {
+       "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
+       "to": "Kostelní Hlavno, u kostela",
+       "at": [
+        "14:35"
+       ],
+       "rt": 22,
+       "stops": [
+        "Brandýs n.L.-St.Bol., autobusové stanoviště",
+        "Brandýs n.L.-St.Bol., Proboštská jezera",
+        "Borek",
+        "Lhota [PH]",
+        "Dřísy, u vily",
+        "Dřísy",
+        "Konětopy",
+        "Sudovo Hlavno, rozcestí k háj.",
+        "Sudovo Hlavno, Konětopská",
+        "Sudovo Hlavno",
+        "Kostelní Hlavno, u kostela"
+       ],
+       "window": [
+        "14:35",
+        "14:36"
+       ]
+      },
+      {
+       "fr": "Kostelní Hlavno, u kostela",
+       "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
+       "at": [
+        "15:07"
+       ],
+       "lines": [
+        "670"
+       ],
+       "rt": 12,
+       "stops": [
+        "Kostelní Hlavno, u kostela",
+        "Kostelní Hlavno, u pomníku",
+        "Hlavenec",
+        "Brandýs n.L.-St.Bol., Na panském",
+        "Brandýs n.L.-St.Bol., Sídliště",
+        "Brandýs n.L.-St.Bol., autobusové stanoviště"
+       ],
+       "window": [
+        "15:07",
+        "15:08"
+       ]
+      },
+      {
+       "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
+       "to": "Brandýs n.L.-St.Bol., nádraží",
+       "untimed": true,
+       "rt": 8,
+       "stops": [
+        "Brandýs n.L.-St.Bol., autobusové stanoviště",
+        "Brandýs n.L.-St.Bol., nádraží"
+       ],
+       "empty": true
       }
      ],
-     "why": "Brandýs 14:35 → Dřísy, Sudovo Hlavno → Kostelní Hlavno, u kostela → Mečeříž, 27 min (the real 14:35 turns at Kostelní Hlavno and the 18:35 runs to Mečeříž); Mečeříž 17:43 back, which is the real 13:43 one period later (the 19:05 would leave before the bus arrives), 27 min. Out via Dřísy, železniční stanice and Křenek (as the 15:35, 17:35 and 19:35 trips, about 13 min longer), back by the direct road. The only service of Kostelní Hlavno, u kostela besides two 670 short trips. 1 bus."
+     "why": "One bus, as the real one runs (PID's vehicle blocks of 15 Dec; bus 8076 that day, and the same run on 2 and 3 Nov; the drafts of 4 Jan keep these minutes): Brandýs, nádraží 12:58 → autobusové stanoviště → Hlavenec → Kostelní Hlavno, u pomníku → Mečeříž 13:24 as 670 (26 min); 19 min there, back as 669 at 13:43 → Kostelní Hlavno, u kostela → Sudovo Hlavno → Dřísy → Borek → Brandýs, autobusové stanoviště 14:10 (27 min); 669 14:35 → Sudovo Hlavno → Kostelní Hlavno, u kostela 14:57 (22 min); 10 min there, back as 670 at 15:07 → Hlavenec → Brandýs, autobusové stanoviště 15:19 (12 min). Everyone gets off there and the bus runs empty to nádraží (about 8 min). Every 480, 1 bus."
+    },
+    {
+     "name": "669 + 670 Kostelní Hlavno",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Brandýs n.L.-St.Bol., nádraží",
+       "to": "Kostelní Hlavno, u kostela",
+       "at": [
+        "12:56"
+       ],
+       "rt": 42,
+       "stops": [
+        "Brandýs n.L.-St.Bol., nádraží",
+        "Brandýs n.L.-St.Bol., náměstí",
+        "Brandýs n.L.-St.Bol., most",
+        "Brandýs n.L.-St.Bol., u brány",
+        "Brandýs n.L.-St.Bol., autobusové stanoviště",
+        "Brandýs n.L.-St.Bol., Proboštská jezera",
+        "Borek",
+        "Lhota [PH]",
+        "Dřísy, u vily",
+        "Dřísy, železniční stanice",
+        "Křenek",
+        "Dřísy, železniční stanice",
+        "Dřísy",
+        "Konětopy",
+        "Sudovo Hlavno, rozcestí k háj.",
+        "Sudovo Hlavno, Konětopská",
+        "Sudovo Hlavno",
+        "Kostelní Hlavno, u kostela"
+       ],
+       "window": [
+        "12:56",
+        "12:57"
+       ]
+      },
+      {
+       "fr": "Kostelní Hlavno, u kostela",
+       "to": "Brandýs n.L.-St.Bol., autobusové stanoviště",
+       "at": [
+        "13:40"
+       ],
+       "lines": [
+        "670"
+       ],
+       "rt": 12,
+       "stops": [
+        "Kostelní Hlavno, u kostela",
+        "Kostelní Hlavno, u pomníku",
+        "Hlavenec",
+        "Brandýs n.L.-St.Bol., Na panském",
+        "Brandýs n.L.-St.Bol., Sídliště",
+        "Brandýs n.L.-St.Bol., autobusové stanoviště"
+       ],
+       "window": [
+        "13:40",
+        "13:41"
+       ],
+       "lay": 2
+      },
+      {
+       "fr": "Brandýs n.L.-St.Bol., autobusové stanoviště",
+       "to": "Brandýs n.L.-St.Bol., nádraží",
+       "untimed": true,
+       "rt": 8,
+       "stops": [
+        "Brandýs n.L.-St.Bol., autobusové stanoviště",
+        "Brandýs n.L.-St.Bol., nádraží"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block of 15 Dec; bus 1242 that day and on 2 and 3 Nov; the drafts keep these minutes): Brandýs, nádraží 12:56 → autobusové stanoviště → Borek → Lhota → Dřísy, železniční stanice → Křenek → Dřísy → Sudovo Hlavno → Kostelní Hlavno, u kostela 13:38 as 669 (42 min); 2 min there, on as 670 at 13:40 → Hlavenec → Brandýs, autobusové stanoviště 13:52 (12 min). Everyone gets off there and the bus runs empty to nádraží (about 8 min). The only service of Křenek and Dřísy, železniční stanice besides the 15:35 and 17:35 trips. Every 480, 1 bus."
     }
    ]
   },
@@ -598,7 +792,7 @@
     "Kostelní Hlavno, u pomníku",
     "Mečeříž"
    ],
-   "note": "Brandýs nad Labem, autobusové stanoviště – Hlavenec – Kostelní Hlavno – Mečeříž (direct road). Afternoon Brandýs 15:37, 16:37, 18:05; Mečeříž 16:02, 17:02, 18:32; short trips from Kostelní Hlavno, u kostela 13:40 and 15:07 and Sudovo Hlavno 14:28 (the 669 bus coming back), and from Brandýs, nádraží 12:58 and 14:01. Hourly at 16:00: Brandýs :37, Mečeříž :02.",
+   "note": "Brandýs nad Labem, autobusové stanoviště – Hlavenec – Kostelní Hlavno – Mečeříž (direct road). Afternoon Brandýs 15:37, 16:37, 18:05; Mečeříž 16:02, 17:02, 18:32; short trips from Sudovo Hlavno 14:28 (the 669 bus coming back) and from Brandýs, nádraží 14:01. The trips from Kostelní Hlavno, u kostela 13:40 and 15:07 and Brandýs, nádraží 12:58 → Mečeříž are run by 669 buses (PID's vehicle blocks): on card 669, Simutrans lines 670 + 669 Mečeříž and 669 + 670 Kostelní Hlavno. Hourly at 16:00: Brandýs :37, Mečeříž :02.",
    "sim": [
     {
      "name": "670",
@@ -972,11 +1166,54 @@
     "Sibřina",
     "Křenice"
    ],
-   "note": "Praha, Černý Most – Horní Počernice – Šestajovice – Klánovice – Újezd nad Lesy – Koloděje – Sibřina – Křenice. Every 30 all afternoon: Černý Most :03 / :33 (13:03–19:03), Křenice :07 / :37 from 15:37 (13:04–15:04 at :04 / :37). Three trips each way run through Sibřina, škola and Sibřina, Na Paloučku, hourly and only until 15:16 (out Šestajovice, Za Stodolami 12:57, Černý Most 13:33 and 14:33; back 13:04, 14:04 and 15:04): after 15:33 every trip takes the direct road, so there is no peak branch to model. Sibřina, škola is on 765; Sibřina, Na Paloučku is on 329 of the Prague bus sheet.",
+   "note": "Praha, Černý Most – Horní Počernice – Šestajovice – Klánovice – Újezd nad Lesy – Koloděje – Sibřina – Křenice. Every 30 all afternoon: Černý Most :03 / :33 (13:03–19:03), Křenice :07 / :37 from 15:37 (13:04–15:04 at :04 / :37). Three trips each way run through Sibřina, škola and Sibřina, Na Paloučku, hourly and only until 15:16 (out Šestajovice, Za Stodolami 12:57, Černý Most 13:33 and 14:33; back 13:04, 14:04 and 15:04): after 15:33 every trip takes the direct road, so there is no peak branch to model. Sibřina, škola is on 765; Sibřina, Na Paloučku is on 329 of the Prague bus sheet. At Černý Most the buses change line every round: a 303 bus from Křenice leaves 25 min later as 344 (:23 → :48, :53 → :18) and a 344 bus from Horoušany 24 min later as 303 (:09 → :33, :39 → :03); on the 15 Dec live map eight buses ran the two lines in turn all afternoon (8020, 1012, 8063, 8145, 8040, 8073, 8029, 8146). Two Simutrans lines, each a circuit of 303 and 344 every 60: 303 (:33 / :48) and 303 Nehvizdy (:03 / :18, with the 343 round to Nehvizdy, škola inside, as the 344 buses run it).",
    "sim": [
     {
      "name": "303",
-     "every": 30,
+     "every": 60,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Praha, Černý Most",
+       "to": "Křenice",
+       "at": [
+        33
+       ]
+      },
+      {
+       "fr": "Křenice",
+       "to": "Praha, Černý Most",
+       "at": [
+        37
+       ]
+      },
+      {
+       "fr": "Praha, Černý Most",
+       "to": "Horoušany, u rybníka",
+       "at": [
+        48
+       ],
+       "lines": [
+        "344"
+       ]
+      },
+      {
+       "fr": "Horoušany, u rybníka",
+       "to": "Praha, Černý Most",
+       "at": [
+        37
+       ],
+       "lines": [
+        "344"
+       ]
+      }
+     ],
+     "why": "A circuit of 303 and 344: Černý Most :33 → Horní Počernice, Šestajovice, Klánovice, Újezd nad Lesy, Koloděje, Sibřina → Křenice; Křenice :37 → Černý Most (:23); 25 min later on as 344: Černý Most :48 → Šestajovice, Jirny, Horoušánky → Horoušany, u rybníka; :37 back → Černý Most (:09); 24 min later on as 303 again. 4 buses."
+    },
+    {
+     "name": "303 Nehvizdy",
+     "every": 60,
+     "stop_list": true,
      "legs": [
       {
        "fr": "Praha, Černý Most",
@@ -990,10 +1227,83 @@
        "to": "Praha, Černý Most",
        "at": [
         7
+       ],
+       "stops": [
+        "Křenice",
+        "Křenice, K Sibřině",
+        "Sibřina, Zahradní",
+        "Sibřina",
+        "Sibřina, Zahradní",
+        "Sibřina, Stupice",
+        "Praha, Koloděje",
+        "Praha, Kvasinská",
+        "Praha, Ježovická",
+        "Praha, Pošta Újezd nad Lesy",
+        "Praha, Újezd nad Lesy",
+        "Praha, Hulická",
+        "Praha, Nádraží Klánovice-sever",
+        "Praha, Smiřická",
+        "Praha, Smržovská",
+        "Praha, Bazar",
+        "Šestajovice, Pražská",
+        "Šestajovice, Balkán",
+        "Šestajovice, Za Stodolami",
+        "Praha, Sychrov",
+        "Praha, Na Kovárně",
+        "Praha, Divadlo Horní Počernice",
+        "Praha, Lukavecká",
+        "Praha, Nádraží Horní Počernice",
+        "Praha, Vojická",
+        "Praha, Chvaly",
+        "Praha, Černý Most"
        ]
+      },
+      {
+       "fr": "Praha, Černý Most",
+       "to": "Horoušany, u rybníka",
+       "at": [
+        18
+       ],
+       "lines": [
+        "344"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Horoušany, u rybníka",
+       "to": "Nehvizdy, škola",
+       "at": [
+        50
+       ],
+       "lines": [
+        "343"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Nehvizdy, škola",
+       "to": "Horoušany, u rybníka",
+       "at": [
+        0
+       ],
+       "lines": [
+        "343"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Horoušany, u rybníka",
+       "to": "Praha, Černý Most",
+       "at": [
+        7
+       ],
+       "lines": [
+        "344"
+       ],
+       "lay": 0
       }
      ],
-     "why": "Černý Most :03 / :33 → Horní Počernice, Šestajovice, Praha, Nádraží Klánovice, Újezd nad Lesy, Koloděje, Sibřina → Křenice, 47 min; Křenice :07 / :37 back (via Nádraží Klánovice-sever), 44 min. 4 buses."
+     "why": "The same circuit with the Nehvizdy round: Černý Most :03 → Křenice; Křenice :07 → Černý Most (:53); on as 344: Černý Most :18 → Horoušany, u rybníka (:50), on at once as 343 → Nehvizdy, škola (:57); :00 back → Horoušany (:07), on at once as 344 → Černý Most (:39); on as 303 at :03. The 0-min changes of number at Horoušany get no time. 4 buses."
     }
    ]
   },
@@ -1008,7 +1318,7 @@
     "Horoušany, u rybníka",
     "Nehvizdy, škola"
    ],
-   "note": "Praha, Nádraží Klánovice-sever – Šestajovice – Jirny – Nové Jirny, hájovna, hourly (Klánovice-sever :10 from 14:10, hájovna :36 from 14:36). The line's other part, Horoušany, u rybníka – Nehvizdy, škola (Horoušany :50 / Nehvizdy :00 hourly; extra Horoušany 13:15, 14:20, 15:20 and Nehvizdy 13:30, 14:30, 15:30, none after 15:30), is run by the 344 buses: every one of those trips meets a 344 bus at Horoušany within 0–5 minutes (9 of 9 arrivals, 8 of 9 departures), so it is modelled inside the 344 circuit. Two midday trips run Klánovice-sever – Zeleneč – Svémyslice (13:05, back 13:29; 12:15 / 12:49): 343 Zeleneč, the only service of Zeleneč, železniční zastávka. From 4 January 2027 the school trips Zeleneč – Mstětice – Horoušánky are 343 (they were 353): 14:06 and 16:42 out, 7:24 back: 343 Mstětice.",
+   "note": "Praha, Nádraží Klánovice-sever – Šestajovice – Jirny – Nové Jirny, hájovna, hourly (Klánovice-sever :10 from 14:10, hájovna :36 from 14:36). The line's other part, Horoušany, u rybníka – Nehvizdy, škola (Horoušany :50 / Nehvizdy :00 hourly; extra Horoušany 13:15, 14:20, 15:20 and Nehvizdy 13:30, 14:30, 15:30, none after 15:30), is run by the 344 buses: every one of those trips meets a 344 bus at Horoušany within 0–5 minutes (9 of 9 arrivals, 8 of 9 departures), so it is typed with them: on card 303, Simutrans line 303 Nehvizdy. Two midday trips run Klánovice-sever – Zeleneč – Svémyslice (13:05, back 13:29; 12:15 / 12:49): 343 Zeleneč, the only service of Zeleneč, železniční zastávka. From 4 January 2027 the school trips Zeleneč – Mstětice – Horoušánky are 343 (they were 353; on 15 Dec the 13:55 Klánovice-sever bus went on at Zeleneč as 353, from 4 January it stays 343): 14:06 and 16:42 out, 7:24 back: 343 Mstětice.",
    "sim": [
     {
      "name": "343",
@@ -1085,66 +1395,8 @@
     "Horoušany, u rybníka",
     "Nehvizdy, škola"
    ],
-   "note": "Praha, Černý Most – Horní Počernice – Šestajovice – Jirny – Horoušánky – Horoušany, u rybníka, every 30 all afternoon: Černý Most :18 / :48 (13:18–18:48), Horoušany :07 / :37 (13:37–19:07). Every second bus goes on as 343 to Nehvizdy, škola and back (the 0-minute chain test: 9 of 9 343 trips there leave on a 344 arrival, 8 of 9 come back to a 344 departure): the :18 from Černý Most reaches Horoušany :50, runs 343 to Nehvizdy (:57, back :00) and leaves Horoušany :07 as 344. Modelled as one circuit with Černý Most twice: the Nehvizdy round fills the bus's wait at Horoušany, so 344 and the Nehvizdy trips need 3 buses together (344 alone needs 3, a separate Nehvizdy shuttle 1 more). The 343 extras (Horoušany 13:15, 14:20, 15:20; Nehvizdy 13:30, 14:30, 15:30) are listed: the second bus does the Nehvizdy round only until 15:30, and the 16:00 peak has one round an hour.",
-   "sim": [
-    {
-     "name": "344",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Praha, Černý Most",
-       "to": "Horoušany, u rybníka",
-       "at": [
-        18
-       ]
-      },
-      {
-       "fr": "Horoušany, u rybníka",
-       "to": "Nehvizdy, škola",
-       "at": [
-        50
-       ],
-       "lines": [
-        "343"
-       ],
-       "lay": 0
-      },
-      {
-       "fr": "Nehvizdy, škola",
-       "to": "Horoušany, u rybníka",
-       "at": [
-        0
-       ],
-       "lines": [
-        "343"
-       ]
-      },
-      {
-       "fr": "Horoušany, u rybníka",
-       "to": "Praha, Černý Most",
-       "at": [
-        7
-       ],
-       "lay": 0
-      },
-      {
-       "fr": "Praha, Černý Most",
-       "to": "Horoušany, u rybníka",
-       "at": [
-        48
-       ]
-      },
-      {
-       "fr": "Horoušany, u rybníka",
-       "to": "Praha, Černý Most",
-       "at": [
-        37
-       ]
-      }
-     ],
-     "why": "A circuit: Černý Most :18 → Horní Počernice, Šestajovice, Jirny, Horoušánky → Horoušany, u rybníka (:50), on at once as 343 to Nehvizdy, škola (:57); Nehvizdy :00 back via Nehvizdy, na kopci to Horoušany (:07) and on at once as 344 to Černý Most; then Černý Most :48 → Horoušany, Horoušany :37 → Černý Most. The two 0-minute turns at Horoušany are the real through-running. 3 buses."
-    }
-   ]
+   "note": "Praha, Černý Most – Horní Počernice – Šestajovice – Jirny – Horoušánky – Horoušany, u rybníka, every 30 all afternoon: Černý Most :18 / :48 (13:18–18:48), Horoušany :07 / :37 (13:37–19:07). Every 344 bus goes on as 303 at Černý Most and every 303 bus as 344, and every second 344 bus runs 343 to Nehvizdy, škola and back at Horoušany: all of it is on card 303 (Simutrans lines 303 and 303 Nehvizdy). The 343 extras (Horoušany 13:15, 14:20, 15:20; Nehvizdy 13:30, 14:30, 15:30) are off the pattern; card 343 names them.",
+   "sim": []
   },
   "354": {
    "core": [
@@ -1155,28 +1407,80 @@
     "Mochov"
    ],
    "anchor": "15:30",
-   "note": "Praha, Černý Most – Horní Počernice – Jirny, Logistický park – Nehvizdy – Mochov. Hourly to Mochov (Černý Most :00, 14:00–17:00; Mochov :31) and hourly to Nehvizdy, Mochovská in between (Černý Most :30, 14:30–17:35; Mochovská :06, 15:06–17:01). Modelled at 15:30 (window 15:00–17:00) by hand: the busiest stretch, 13:10–15:10, is extra trips on the line's own stops (Mochov 13:11, 13:41, 14:41, 14:51; the Jirny, LE&CO trips); the pattern runs from 14:00. Also off the pattern: Černý Most 13:15, 18:15 and 18:30 to Mochov, Mochov 17:45 and 18:13 back. At Mochov the :00 buses run on as 662 to Kounice and back, the same bus each round: out of Mochov at :27 (13:27–16:27), back into 354 at Mochov 13:41, 14:51, 15:31 and 16:31 (2 Nov live map: 1688, 8129, 8043). 662 is on the Kolínsko sheet, so the Kounice rounds are listed there and 354 turns at Mochov here; one line 354 with the Kounice round would need 1 bus more. Two trips a day serve Jirny, LE&CO (17:10 out, 17:35 back; also 13:30 / 14:20): 354 LE&CO.",
+   "note": "Praha, Černý Most – Horní Počernice – Jirny, Logistický park – Nehvizdy – Mochov. Hourly to Mochov (Černý Most :00, 13:00–17:00; Mochov :31) and hourly to Nehvizdy, Mochovská in between (Černý Most :30, 14:30–17:35; Mochovská :06, 15:06–17:01). At Mochov the :00 buses go on as 662 to Kounice and back and leave Mochov again as 354 (out 13:27–16:27, 17:33; back 13:41, 14:51, 15:31, 16:31, 17:45, 18:13; the same bus each round): Simutrans line 354 runs the whole round. Kounice – Mochov is line 662 of the Kolínsko page; its card says so. Off the pattern: the Mochov trips of the 398 buses (Černý Most 13:15, 18:15, Mochov 13:11, 14:41, 19:13: each bus does one round between 398 trips) and Černý Most 18:30. Two trips a day serve Jirny, LE&CO (17:10 out, 17:35 back; also 13:30 / 14:20): 354 LE&CO.",
    "sim": [
     {
      "name": "354",
      "every": 60,
+     "stop_list": true,
      "legs": [
       {
        "fr": "Praha, Černý Most",
-       "to": "Mochov",
+       "to": "Kounice",
+       "core_to": "Mochov",
        "at": [
         0
+       ],
+       "rt": 45,
+       "stops": [
+        "Praha, Černý Most",
+        "Praha, Chvaly",
+        "Praha, Vojická",
+        "Praha, Nádraží Horní Počernice",
+        "Praha, Lukavecká",
+        "Praha, Divadlo Horní Počernice",
+        "Praha, Na Kovárně",
+        "Praha, Sychrov",
+        "Jirny, Logistický park",
+        "Jirny, rozcestí",
+        "Nehvizdy, Na Bulánce",
+        "Nehvizdy",
+        "Nehvizdy, U Studánky",
+        "Nehvizdy, Mochovská",
+        "Mochov",
+        "Vyšehořovice, Kozovazy",
+        "Vyšehořovice",
+        "Vyšehořovice, Vyšehořovičky",
+        "Vykáň",
+        "Černíky",
+        "Kounice"
        ]
       },
       {
-       "fr": "Mochov",
+       "fr": "Kounice",
        "to": "Praha, Černý Most",
-       "at": [
+       "knot": "Mochov",
+       "knot_at": [
         31
+       ],
+       "knot_rt": 18,
+       "rt": 48,
+       "stops": [
+        "Kounice",
+        "Černíky",
+        "Vykáň",
+        "Vyšehořovice, Vyšehořovičky",
+        "Vyšehořovice",
+        "Vyšehořovice, Kozovazy",
+        "Mochov",
+        "Nehvizdy, Mochovská",
+        "Nehvizdy, U Studánky",
+        "Nehvizdy",
+        "Nehvizdy, Na Bulánce",
+        "Jirny, rozcestí",
+        "Jirny, Logistický park",
+        "Praha, Sychrov",
+        "Praha, Na Kovárně",
+        "Praha, Divadlo Horní Počernice",
+        "Praha, Lukavecká",
+        "Praha, Nádraží Horní Počernice",
+        "Praha, Vojická",
+        "Praha, Chvaly",
+        "Praha, Černý Most"
        ]
       }
      ],
-     "why": "Černý Most :00 → Horní Počernice, Sychrov, Jirny, Logistický park, Nehvizdy → Mochov, 27 min; Mochov :31 back, 30 min. 2 buses."
+     "why": "One bus runs 354 and 662 in turn: Černý Most :00 → Horní Počernice, Jirny, Nehvizdy → Mochov :27, on at once as 662 → Vyšehořovice, Vykáň, Černíky → Kounice :45; Kounice :13 → Mochov :31, on at once as 354 → Černý Most :01. Mochov is a transfer hub: the bus keeps its real minutes there (:27 on as 662, :31 on as 354). 3 buses (28 min at Kounice, 59 at Černý Most)."
     },
     {
      "name": "354 Mochovská",
@@ -1230,9 +1534,14 @@
    "stands": {
     "Mochov": {
      "arrive": "arrives at Mochov, stand C1",
-     "Praha, Černý Most": "B3"
+     "Praha, Černý Most": "B3",
+     "Kounice": "C2"
     }
-   }
+   },
+   "timed_stops": [
+    "Mochov"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute."
   },
   "391": {
    "core": [
@@ -1242,33 +1551,8 @@
     "Úvaly, železniční stanice",
     "Úvaly, OC Pražská"
    ],
-   "note": "Praha, Nádraží Klánovice – Květnice – Dobročovice – Škvorec – Úvaly, železniční stanice, hourly: Klánovice :07 (14:07–19:07), Úvaly :52 (14:52–19:52; 12:54 and 13:54 come from OC Pražská). Some trips start or end at Úvaly, OC Pražská, a loop past Elektromechanika and MŠ Pražská (out 12:37, 13:07 to OC; back 12:50, 13:50, 16:18 from OC): the Simutrans line runs every trip on round that loop, as its own trips there do (X391 serves the loop too). The back leg is read at Úvaly, železniční stanice (:52) whichever end the trip starts from.",
-   "sim": [
-    {
-     "name": "391",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Praha, Nádraží Klánovice",
-       "to": "Úvaly, OC Pražská",
-       "at": [
-        7
-       ],
-       "core_to": "Úvaly, železniční stanice",
-       "rt": 37
-      },
-      {
-       "fr": "Úvaly, OC Pražská",
-       "to": "Praha, Nádraží Klánovice",
-       "knot": "Úvaly, železniční stanice",
-       "knot_at": [
-        52
-       ]
-      }
-     ],
-     "why": "Klánovice :07 → Květnice, Dobročovice, Škvorec, Úvaly, železniční stanice (:39) → Elektromechanika → OC Pražská; OC Pražská :48 → MŠ Pražská → Úvaly, železniční stanice (:52) → Klánovice. Most real trips turn at the station; the game bus takes the OC Pražská loop every time (5 + 4 min; 37 min out). 2 buses."
-    }
-   ]
+   "note": "Praha, Nádraží Klánovice – Květnice – Dobročovice – Škvorec – Úvaly, železniční stanice (some trips via Úvaly, OC Pražská), hourly: Klánovice :07 (14:07–19:07), Úvaly :52 (14:52–19:52). Its buses also run every trip of the Prague line 211 (Nádraží Klánovice – Sídliště Rohožník) between their rounds (15 Dec live map: 9187, 9466, 9186 and 9122 ran 211 and 391 in turn): one Simutrans line, 211 + 391 on the Praha: buses page (card 211), turning at Úvaly, železniční stanice (the OC Pražská loop is X391’s).",
+   "sim": []
   },
   "287391": {
    "core": [
@@ -1501,7 +1785,7 @@
     "Sulice, Želivec",
     "Kamenice, kulturní dům"
    ],
-   "note": "Praha, Budějovická – Vestec – Jesenice – Hlubočinka – Sulice / Radějovice – Křížkový Újezdec – Želivec – Kostelec u Křížků – Kamenice, kulturní dům. Out of Prague every 30 to 35 min in two alternating routes: via Hlubočinka and Sulice (14:05, 15:05, 16:06, 17:05, 18:20, 53 min) and via Radějovice and Křížkový Újezdec (13:34, 14:40, 15:31, 16:33, 17:50, 49 min). Back from Kamenice only about hourly (13:16, 14:28, 14:57, 16:27, 17:16, 18:20), through Sulice, Křížkový Újezdec and Radějovice (64 min; since 13 Dec no longer round Štiřín, Všedobrovice and Petříkov). An outstation line: the buses sleep at Kamenice and many go on there as 444 (the chain test: 10 of 20 arrivals). Modelled at its busiest two hours, 14:40–16:40, timed at the inbound rate: every 120 with two slots each way, out the two Hlubočinka trips 15:05 and 16:06 (the only route through Sulice, Hlubočinka; 17:05 exact too), back 14:57 and 16:27 (14:28 within a minute; 13:16 and 17:16 off the pattern). The Radějovice trips out (13:34, 14:40, 15:31, 16:33, 17:50) and the 18:20 are off the pattern: they are the trips whose buses stay out there. On the 2 Nov live map the Radějovice buses went on to 444 at Kamenice (9172, 9141, 9136, 9133, 9181), while the Hlubočinka buses came back as the line's way back (9133, 9181, 9172). Read at Hlubočinka, obchodní centrum the afternoon is 11 trips out and 6 back. The Kamenice – Sulice, Želivec shorts (13:46, 16:06, 19:32) go on as 339 and are listed.",
+   "note": "Praha, Budějovická – Vestec – Jesenice – Hlubočinka – Sulice / Radějovice – Křížkový Újezdec – Želivec – Kostelec u Křížků – Kamenice, kulturní dům. Out of Prague every 30 to 35 min in two alternating routes: via Hlubočinka and Sulice (14:05, 15:05, 16:06, 17:05, 18:20, 53 min) and via Radějovice and Křížkový Újezdec (13:34, 14:40, 15:31, 16:33, 17:50, 49 min). Back from Kamenice only about hourly (13:16, 14:28, 14:57, 16:27, 17:16, 18:20), through Sulice, Křížkový Újezdec and Radějovice (64 min; since 13 Dec no longer round Štiřín, Všedobrovice and Petříkov). An outstation line: the buses sleep at Kamenice and many go on there as 444 (the chain test: 10 of 20 arrivals). Modelled at its busiest two hours, 14:40–16:40, timed at the inbound rate: every 120 with two slots each way, out the two Hlubočinka trips 15:05 and 16:06 (the only route through Sulice, Hlubočinka; 17:05 exact too), back 14:57 and 16:27 (14:28 within a minute; 13:16 and 17:16 off the pattern). The Radějovice trips out (13:34, 14:40, 15:31, 16:33, 17:50) and the 18:20 are off the pattern: they are the trips whose buses stay out there. At Kamenice the Hlubočinka buses go on at once as 444 at :59 (15 Dec: 14:05 → 14:59 to Davle; 15:05 → 15:59, 16:06 → 16:59 and 17:05 → 17:59 to Kamenice, Těptín; buses 9175, 9131, 9127, 9172; the 16:59 falls in a gap of the live map) and come back from Těptín without passengers to leave Kamenice as 335 (16:27, 17:16, 18:20): Simutrans line 335 runs the Těptín trips (444 is on the Praha-západ page; its card says so). The Radějovice buses mostly go on as 444 to Davle at :29 (14:29, 15:29, 16:29), but they leave Budějovická at no repeating minute, so 444 is typed apart. Read at Hlubočinka, obchodní centrum the afternoon is 11 trips out and 6 back. The Kamenice – Sulice, Želivec shorts (13:46, 16:06, 19:32) go on as 339 and are listed.",
    "sim": [
     {
      "name": "335",
@@ -1516,7 +1800,39 @@
        ],
        "stops_via": [
         "Sulice, Hlubočinka"
-       ]
+       ],
+       "through": true
+      },
+      {
+       "fr": "Kamenice, kulturní dům",
+       "to": "Kamenice, Těptín",
+       "lines": [
+        "444"
+       ],
+       "at": [
+        "15:59",
+        "16:59"
+       ],
+       "rt": 5,
+       "lay": 0,
+       "stops": [
+        "Kamenice, kulturní dům",
+        "Kamenice, u Dvora",
+        "Kamenice, Těptín, u Kozlího kamene",
+        "Kamenice, Těptín"
+       ],
+       "fit": "444’s trips are read on the Praha-západ page (card 444): Kamenice 15:59, 16:59 and 17:59 to Těptín, all on the minute (14:59 goes on to Davle); 5 min to Těptín"
+      },
+      {
+       "fr": "Kamenice, Těptín",
+       "to": "Kamenice, kulturní dům",
+       "untimed": true,
+       "rt": 5,
+       "stops": [
+        "Kamenice, Těptín",
+        "Kamenice, kulturní dům"
+       ],
+       "empty": true
       },
       {
        "fr": "Kamenice, kulturní dům",
@@ -1527,7 +1843,8 @@
        ]
       }
      ],
-     "why": "Budějovická 15:05 and 16:06 → Vestec, Jesenice, Hlubočinka, Sulice, Želivec, Mandava, Kostelec u Křížků → Kamenice, kulturní dům, 53 min; Kamenice 14:57 and 16:27 back through Kostelec u Křížků, Želivec, Sulice, Nechánice, Křížkový Újezdec, Čenětice, Olešky, Radějovice, Hlubočinka, obchodní centrum, 64 min. 4 buses."
+     "why": "Budějovická 15:05 and 16:06 → Vestec, Jesenice, Hlubočinka, Sulice, Želivec, Mandava, Kostelec u Křížků → Kamenice, kulturní dům (:58), on at once as 444 (:59) → Kamenice, u Dvora → Kamenice, Těptín (:04), 59 min; everyone gets off there and the bus runs back to Kamenice, kulturní dům empty, with no stop on the way (5 min), as the real buses do; Kamenice 14:57 and 16:27 back through Kostelec u Křížků, Želivec, Sulice, Nechánice, Křížkový Újezdec, Čenětice, Olešky, Radějovice, Hlubočinka, obchodní centrum, 64 min. The change of number at Kamenice gets no time. 4 buses.",
+     "stop_list": true
     }
    ]
   },
@@ -1689,7 +2006,7 @@
     "Kamenice, kulturní dům"
    ],
    "anchor": "16:00",
-   "note": "Strančice, železniční stanice – Kunice – Vidovice – Velké Popovice – Petříkov – Všedobrovice – Štiřín – Kamenice. Two hourly services, together every 30 between Strančice and Velké Popovice: to Kamenice (Strančice :14 from 15:14, Kamenice :45 from 14:45 to 17:45) and to Velké Popovice, pivovar (Strančice :44 from 14:44, mostly via Kunice, Dolní Lomnice; pivovar :27, the 14:17 and 16:21 via Dolní Lomnice, passing Kunice at :39 from 15:39). Two Simutrans lines; the way back from pivovar is read at Kunice. Each line turns at Strančice in 1 min as the timetable allows (arrivals :13 and :43). The Lojovice trips (Strančice 9:36, 19:44; back 10:18, 20:26) are listed: their stops are on 761. The Velké Popovice, Lojovice works (to 30 Jun 2027) are modelled as they run. Modelled at 16:00 by hand: both patterns run cleanly from 14:44, while 13:00–14:32 holds trips off the pattern (Strančice 13:06, 13:36 to pivovar and 14:06 to Kamenice; pivovar 13:02, 14:17, 14:32; Kamenice 13:20, 13:50).",
+   "note": "Strančice, železniční stanice – Kunice – Vidovice – Velké Popovice – Petříkov – Všedobrovice – Štiřín – Kamenice. Two hourly services, together every 30 between Strančice and Velké Popovice: to Kamenice (Strančice :14 from 15:14, Kamenice :45 from 14:45 to 17:45) and to Velké Popovice, pivovar (Strančice :44 from 14:44, mostly via Kunice, Dolní Lomnice; pivovar :27, the 14:17 and 16:21 via Dolní Lomnice, passing Kunice at :39 from 15:39). Two Simutrans lines; the way back from pivovar is read at Kunice. Each line turns at Strančice in 1 min as the timetable allows (arrivals :13 and :43). The Lojovice trips (Strančice 9:36, 19:44; back 10:18, 20:26) are listed: their stops are on 761. The Velké Popovice, Lojovice works (to 30 Jun 2027) are modelled as they run. The Kamenice 17:45 bus goes on at Strančice as 462 at 18:14 (PID's vehicle block); that trip is this line's :45 slot, so the two are typed apart. Modelled at 16:00 by hand: both patterns run cleanly from 14:44, while 13:00–14:32 holds trips off the pattern (Strančice 13:06, 13:36 to pivovar and 14:06 to Kamenice; pivovar 13:02, 14:32, and 14:17, which goes on at Strančice as 462 (card 462, Simutrans line 461 + 462); Kamenice 13:20, 13:50).",
    "sim": [
     {
      "name": "461",
@@ -1751,17 +2068,65 @@
     "Kunice, Všešímy",
     "Kunice, Všešímy, SŠŘ"
    ],
-   "note": "Strančice – Kunice – Všešímy, Pardálov, then to Kunice, Všešímy or to the school Kunice, Všešímy, SŠŘ. A few trips: Strančice 14:44 (SŠŘ), 15:14, 17:14 (Všešímy), 18:14 (SŠŘ); back SŠŘ 15:01, 18:29 and Všešímy 15:57, 17:31, each a quick turn of one bus. Modelled as that bus's afternoon round, a circuit every 240 visiting Strančice twice: 14:44 to SŠŘ, 15:01 back, 15:14 to Všešímy, 15:57 back. The 17:14 / 17:31 and 18:14 / 18:29 rounds are off the pattern. The bus turns at Strančice in 1 min (15:13 in, 15:14 out). Option: all four afternoon rounds (14:44, 15:14, 17:14, 18:14 and their ways back) fit the same bus on the same every 240 as an 8-entry circuit, every trip on its real minute: twice the service to Všešímy, no bus more, 4 more entries to type.",
+   "note": "Strančice – Kunice – Všešímy, Pardálov, then to Kunice, Všešímy or to the school Kunice, Všešímy, SŠŘ. A few trips: Strančice 14:44 (SŠŘ), 15:14, 17:14 (Všešímy), 18:14 (SŠŘ); back SŠŘ 15:01, 18:29 and Všešímy 15:57, 17:31, each a quick turn of one bus. The 14:44 bus comes in as 461 from Velké Popovice, pivovar (14:17, PID's vehicle block): one Simutrans line, 461 + 462, every 480, with all four afternoon rounds on their real minutes. The 18:14 bus also comes in as 461 (from Kamenice 17:45, PID's vehicle block), but that trip is the :45 slot of 461 every 60, so it stays on 461 and 461 + 462 starts its 18:14 round at Strančice. The only service of Všešímy, Pardálov, SŠŘ and Kunice, u hřbitova.",
    "sim": [
     {
-     "name": "462",
-     "every": 240,
+     "name": "461 + 462",
+     "every": 480,
+     "stop_list": true,
      "legs": [
+      {
+       "fr": "Velké Popovice, pivovar",
+       "to": "Strančice, železniční stanice",
+       "at": [
+        "14:17"
+       ],
+       "lines": [
+        "461"
+       ],
+       "rt": 22,
+       "stops": [
+        "Velké Popovice, pivovar",
+        "Velké Popovice, pošta",
+        "Velké Popovice",
+        "Velké Popovice, Todice",
+        "Kunice, rozcestí Vidovice",
+        "Kunice, Dolní Lomnice, Lomnická",
+        "Kunice, Dolní Lomnice",
+        "Kunice, Dolní Lomnice, Lomnická",
+        "Kunice, Vidovice, Bonavita",
+        "Kunice, Vidovice",
+        "Kunice, Vidovice, zámek",
+        "Kunice",
+        "Kunice, u dálnice",
+        "Strančice, obchodní centrum",
+        "Strančice, škola",
+        "Strančice, železniční stanice"
+       ],
+       "window": [
+        "14:17",
+        "14:18"
+       ]
+      },
       {
        "fr": "Strančice, železniční stanice",
        "to": "Kunice, Všešímy, SŠŘ",
        "at": [
         "14:44"
+       ],
+       "rt": 12,
+       "stops": [
+        "Strančice, železniční stanice",
+        "Strančice, obchodní centrum",
+        "Kunice, u dálnice",
+        "Kunice",
+        "Kunice, u hřbitova",
+        "Kunice, Všešímy, Pardálov",
+        "Kunice, Všešímy, SŠŘ"
+       ],
+       "window": [
+        "14:44",
+        "14:45"
        ]
       },
       {
@@ -1769,6 +2134,21 @@
        "to": "Strančice, železniční stanice",
        "at": [
         "15:01"
+       ],
+       "rt": 12,
+       "stops": [
+        "Kunice, Všešímy, SŠŘ",
+        "Kunice, Všešímy, Pardálov",
+        "Kunice, u hřbitova",
+        "Kunice",
+        "Kunice, u dálnice",
+        "Strančice, obchodní centrum",
+        "Strančice, škola",
+        "Strančice, železniční stanice"
+       ],
+       "window": [
+        "15:01",
+        "15:02"
        ]
       },
       {
@@ -1777,7 +2157,21 @@
        "at": [
         "15:14"
        ],
-       "rt": 16
+       "rt": 16,
+       "stops": [
+        "Strančice, železniční stanice",
+        "Strančice, obchodní centrum",
+        "Kunice, u dálnice",
+        "Kunice",
+        "Kunice, u hřbitova",
+        "Kunice, Všešímy, Pardálov",
+        "Kunice, Všešímy, SŠŘ",
+        "Kunice, Všešímy"
+       ],
+       "window": [
+        "15:14",
+        "15:15"
+       ]
       },
       {
        "fr": "Kunice, Všešímy",
@@ -1785,10 +2179,122 @@
        "at": [
         "15:57"
        ],
-       "rt": 16
+       "rt": 16,
+       "stops": [
+        "Kunice, Všešímy",
+        "Kunice, Všešímy, SŠŘ",
+        "Kunice, Všešímy, Pardálov",
+        "Kunice, u hřbitova",
+        "Kunice",
+        "Kunice, u dálnice",
+        "Strančice, obchodní centrum",
+        "Strančice, škola",
+        "Strančice, železniční stanice"
+       ],
+       "window": [
+        "15:57",
+        "15:58"
+       ]
+      },
+      {
+       "fr": "Strančice, železniční stanice",
+       "to": "Kunice, Všešímy",
+       "at": [
+        "17:14"
+       ],
+       "rt": 10,
+       "stops": [
+        "Strančice, železniční stanice",
+        "Strančice, obchodní centrum",
+        "Kunice, u dálnice",
+        "Kunice",
+        "Kunice, u hřbitova",
+        "Kunice, Všešímy, Pardálov",
+        "Kunice, Všešímy"
+       ],
+       "window": [
+        "17:14",
+        "17:15"
+       ]
+      },
+      {
+       "fr": "Kunice, Všešímy",
+       "to": "Strančice, železniční stanice",
+       "at": [
+        "17:31"
+       ],
+       "rt": 10,
+       "stops": [
+        "Kunice, Všešímy",
+        "Kunice, Všešímy, Pardálov",
+        "Kunice, u hřbitova",
+        "Kunice",
+        "Kunice, u dálnice",
+        "Strančice, obchodní centrum",
+        "Strančice, škola",
+        "Strančice, železniční stanice"
+       ],
+       "window": [
+        "17:31",
+        "17:32"
+       ]
+      },
+      {
+       "fr": "Strančice, železniční stanice",
+       "to": "Kunice, Všešímy, SŠŘ",
+       "at": [
+        "18:14"
+       ],
+       "rt": 12,
+       "stops": [
+        "Strančice, železniční stanice",
+        "Strančice, obchodní centrum",
+        "Kunice, u dálnice",
+        "Kunice",
+        "Kunice, u hřbitova",
+        "Kunice, Všešímy, Pardálov",
+        "Kunice, Všešímy, SŠŘ"
+       ],
+       "window": [
+        "18:14",
+        "18:15"
+       ]
+      },
+      {
+       "fr": "Kunice, Všešímy, SŠŘ",
+       "to": "Strančice, železniční stanice",
+       "at": [
+        "18:29"
+       ],
+       "rt": 12,
+       "stops": [
+        "Kunice, Všešímy, SŠŘ",
+        "Kunice, Všešímy, Pardálov",
+        "Kunice, u hřbitova",
+        "Kunice",
+        "Kunice, u dálnice",
+        "Strančice, obchodní centrum",
+        "Strančice, škola",
+        "Strančice, železniční stanice"
+       ],
+       "window": [
+        "18:29",
+        "18:30"
+       ]
+      },
+      {
+       "fr": "Strančice, železniční stanice",
+       "to": "Velké Popovice, pivovar",
+       "untimed": true,
+       "rt": 16,
+       "stops": [
+        "Strančice, železniční stanice",
+        "Velké Popovice, pivovar"
+       ],
+       "empty": true
       }
      ],
-     "why": "One bus: Strančice 14:44 → Kunice, Pardálov → Všešímy, SŠŘ (12 min), back 15:01; Strančice 15:14 → Pardálov → SŠŘ → Všešímy (16 min), back 15:57. The only service of Všešímy, Pardálov, SŠŘ and Kunice, u hřbitova. 1 bus."
+     "why": "One bus, as the real ones run (PID's vehicle block; bus 1639 on 15 Dec): Velké Popovice, pivovar 14:17 → Dolní Lomnice → Kunice → Strančice 14:39 as 461 (22 min), 5 min there, on as 462 at 14:44 → Pardálov → Všešímy, SŠŘ (12 min), back 15:01; Strančice 15:14 → SŠŘ → Všešímy (16 min), back 15:57; Strančice 17:14 → Všešímy (10 min), back 17:31; Strančice 18:14 → SŠŘ (12 min), back 18:29 → Strančice 18:41. Every 462 trip of the afternoon on its real minute. Everyone gets off at Strančice and the bus runs empty to Velké Popovice (about 16 min). Every 480, 1 bus."
     }
    ]
   },
@@ -1833,7 +2339,7 @@
     "Mukařov [PH]",
     "Louňovice"
    ],
-   "note": "Strančice – Všestary – Mnichovice – Struhařov – Svojetice – Klokočná – Svojetice – Mukařov – Louňovice, hourly: Strančice :44 (16:44–19:44; :34 until 15:34, 10 min before the pattern), Louňovice :29 (13:29–18:29; 14:26), the bus turning at once at Louňovice. Modelled at 16:30 by hand: the busiest two hours (13:40–15:40) are mostly the Mukařov and Mnichovice shuttles. The trips alternate between two roads through Všestary (via Vávrov or via Menčice and Všestary) and some run via Svojetice, Na Moklině or Mnichovice, požární dům: out the line takes the Vávrov road, back the Menčice road, so both are on it. The Louňovice – Mukařov shuttles (13:04, 15:14; back 13:15, 15:21) and the 18:44 to Klokočná are listed (their stops are on the line).",
+   "note": "Strančice – Všestary – Mnichovice – Struhařov – Svojetice – Klokočná – Svojetice – Mukařov – Louňovice, hourly: Strančice :44 (16:44–19:44; :34 until 15:34, 10 min before the pattern), Louňovice :29 (13:29–18:29; 14:26), the bus turning at once at Louňovice. Modelled at 16:30 by hand: the busiest two hours (13:40–15:40) are mostly the Mukařov and Mnichovice shuttles. The trips alternate between two roads through Všestary (via Vávrov or via Menčice and Všestary) and some run via Svojetice, Na Moklině or Mnichovice, požární dům: out the line takes the Vávrov road, back the Menčice road, so both are on it. The Louňovice – Mukařov shuttles (13:04, 15:14; back 13:15, 15:21) and the 18:44 to Klokočná are listed (their stops are on the line). Strančice 14:34 is a 490 bus from Stříbrná Skalice (13:43) going on (PID's vehicle block): Simutrans line 490 + 489. The Všestary – Mnichovice, požární dům pair (13:41, back 14:33) is a 582 bus: on card 582 (582 + 489).",
    "sim": [
     {
      "name": "489",
@@ -1859,6 +2365,99 @@
       }
      ],
      "why": "Strančice :44 → Všestary, Vávrov, Mnichovice, Struhařov, Svojetice, Klokočná, Mukařov, Srbín, Mukařov → Louňovice, 45 min; Louňovice :29 back (0-minute turn as in the timetable) the same way but through Všestary, Menčice, Všestary and Strančická (as the 13:29, 15:29, 18:29), 48 min. The real trips take either road in either direction (the 15:34 and 17:44 out run via Menčice, the 14:26 and 16:29 back via Vávrov); both roads are on the line. 2 buses."
+    },
+    {
+     "name": "490 + 489",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Stříbrná Skalice, náměstí",
+       "to": "Strančice, železniční stanice",
+       "at": [
+        "13:43"
+       ],
+       "lines": [
+        "490"
+       ],
+       "rt": 40,
+       "stops": [
+        "Stříbrná Skalice, náměstí",
+        "Stříbrná Skalice, V Můstkách",
+        "Stříbrná Skalice, Hrad.Střimelice",
+        "Stříbrná Skalice, Kost.Střimelice",
+        "Stříbrná Skalice, Kost.Střimelice, Skalka",
+        "Ondřejov, Dlážděná",
+        "Ondřejov, náměstí",
+        "Ondřejov, škola",
+        "Ondřejov, Turkovická",
+        "Ondřejov, Turkovice",
+        "Hrusice, na Šmejkalce",
+        "Hrusice",
+        "Hrusice, Vlčí halíř",
+        "Mnichovice, u hřbitova",
+        "Mnichovice, Závěrka",
+        "Mnichovice, požární dům",
+        "Mnichovice, náměstí",
+        "Mnichovice, zdrav.stř.",
+        "Mnichovice, bytovky",
+        "Všestary, Vávrov",
+        "Strančice, železniční stanice"
+       ],
+       "window": [
+        "13:43",
+        "13:44"
+       ]
+      },
+      {
+       "fr": "Strančice, železniční stanice",
+       "to": "Louňovice",
+       "at": [
+        "14:34"
+       ],
+       "rt": 39,
+       "stops": [
+        "Strančice, železniční stanice",
+        "Všestary, Vávrov",
+        "Mnichovice, bytovky",
+        "Mnichovice, zdrav.stř.",
+        "Mnichovice, náměstí",
+        "Mnichovice, požární dům",
+        "Mnichovice, u křížku",
+        "Struhařov [PH]",
+        "Struhařov, u hřiště",
+        "Svojetice, na vyhlídce",
+        "Svojetice, Na Moklině",
+        "Svojetice, na skalce",
+        "Svojetice, u hájenky",
+        "Klokočná, náves",
+        "Klokočná",
+        "Svojetice, u hájenky",
+        "Svojetice, na skalce",
+        "Svojetice",
+        "Mukařov, Srbín",
+        "Mukařov [PH]",
+        "Louňovice, I.hráz",
+        "Louňovice"
+       ],
+       "window": [
+        "14:34",
+        "14:35"
+       ]
+      },
+      {
+       "fr": "Louňovice",
+       "to": "Stříbrná Skalice, náměstí",
+       "untimed": true,
+       "rt": 20,
+       "stops": [
+        "Louňovice",
+        "Stříbrná Skalice, náměstí"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 1619 on 15 Dec): Stříbrná Skalice, náměstí 13:43 → Ondřejov → Hrusice → Mnichovice → Strančice 14:23 as 490 (40 min), 11 min there, on as 489 at 14:34 → Mnichovice → Struhařov → Klokočná → Mukařov → Louňovice 15:13 (39 min). Both trips are off their lines' patterns (490 Stříbrná Skalice :33, 489 Strančice :44). The real bus then runs the Mukařov shuttle and leaves Louňovice as 489 at 15:29, a slot of 489: here everyone gets off at Louňovice and the bus runs empty to Stříbrná Skalice (about 20 min). Every 480, 1 bus."
     }
    ],
    "anchor": "16:30"
@@ -1872,7 +2471,7 @@
     "Ondřejov, náměstí",
     "Stříbrná Skalice, náměstí"
    ],
-   "note": "Strančice – Mnichovice – Hrusice – Ondřejov – Stříbrná Skalice. From 15:14 every 30 out of Strančice, alternating: :14 to Stříbrná Skalice (15:14–19:14) and :44 to Ondřejov (14:34, 15:44–17:44). Back from Stříbrná Skalice :33 (16:33, 17:33, 18:33; also 13:43, 15:03) and from Ondřejov :18 (14:18, 16:18, 17:18; also 14:48). One Simutrans line per end. 3 of 8 Ondřejov departures follow a 653 arrival. Each line turns at Strančice in 1 min, as the timetable allows (in :13 / :43, out :14 / :44); with a 3-minute turn 490 needs 3 buses and 490 Ondřejov 2.",
+   "note": "Strančice – Mnichovice – Hrusice – Ondřejov – Stříbrná Skalice. From 15:14 every 30 out of Strančice, alternating: :14 to Stříbrná Skalice (15:14–19:14) and :44 to Ondřejov (14:34, 15:44–17:44). Back from Stříbrná Skalice :33 (16:33, 17:33, 18:33; also 13:43, 15:03) and from Ondřejov :18 (14:18, 16:18, 17:18; also 14:48). One Simutrans line per end. The Stříbrná Skalice 13:43 goes on at Strančice as 489 at 14:34 (PID's vehicle block): on card 489, Simutrans line 490 + 489. 3 of 8 Ondřejov departures follow a 653 arrival. Each line turns at Strančice in 1 min, as the timetable allows (in :13 / :43, out :14 / :44); with a 3-minute turn 490 needs 3 buses and 490 Ondřejov 2.",
    "sim": [
     {
      "name": "490",
@@ -1967,7 +2566,7 @@
     "Tehov",
     "Říčany, Wolkerova"
    ],
-   "note": "Strančice – Tehov – Tehov, Lada – Říčany, Wolkerova: a few trips (Strančice 14:34, back 14:41, 16:41). The only service of Tehov, Lada, so modelled every 240 on one bus's real trips.",
+   "note": "Strančice – Tehov – Tehov, Lada – Říčany, Wolkerova: a few trips (Strančice 14:34, back 14:31, 16:41). The only service of Tehov, Lada, so modelled every 240 on one bus's real trips. The 14:31 from Říčany goes on at Strančice as 685 (PID's vehicle block): on card 685, Simutrans line 494 + 685.",
    "sim": [
     {
      "name": "494",
@@ -1988,7 +2587,7 @@
        ]
       }
      ],
-     "why": "Strančice 14:34 → Tehov, Lada → Říčany, Wolkerova, 42 min; Wolkerova 16:41 back, 42 min (the 14:41 is off the pattern). 1 bus."
+     "why": "Strančice 14:34 → Tehov, Lada → Říčany, Wolkerova, 42 min; Wolkerova 16:41 back, 42 min (the 14:31 is on 494 + 685, card 685). 1 bus."
     }
    ]
   },
@@ -2000,7 +2599,7 @@
     "Všestary",
     "Říčany, Olivovna"
    ],
-   "note": "Strančice – Všestary – Tehov – Světice – Říčany, Marvánek – Na obci – Olivovna: Strančice 12:34, 16:34, 17:34, 19:04; Olivovna 12:24, 15:44, 18:14, 19:54, and an Olivovna – Všestary pair (13:10, back 14:43). Every 120 at Strančice 16:34 and Olivovna 15:44, the only service of Světice.",
+   "note": "Strančice – Všestary – Tehov – Světice – Říčany, Marvánek – Na obci – Olivovna: Strančice 12:34, 16:34, 17:34, 19:04; Olivovna 12:24, 15:44, 18:14, 19:54, and an Olivovna – Všestary pair (13:10, back 14:43), whose bus goes on as 489 to Mnichovice, požární dům and back (PID's vehicle blocks): Simutrans line 582 + 489. Every 120 at Strančice 16:34 and Olivovna 15:44, the only service of Světice.",
    "sim": [
     {
      "name": "582",
@@ -2022,6 +2621,123 @@
       }
      ],
      "why": "Strančice 16:34 → Všestary, Tehov, Hačálka, Světice, Říčany, Marvánek, Na obci → Říčany, Olivovna, 29 min; Olivovna 15:44 back the same way, 29 min. 1 bus."
+    },
+    {
+     "name": "582 + 489",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Říčany, Olivovna",
+       "to": "Všestary",
+       "at": [
+        "13:10"
+       ],
+       "rt": 30,
+       "stops": [
+        "Říčany, Olivovna",
+        "Říčany, Sídl.Olivovna",
+        "Říčany, Pivoňková",
+        "Říčany, Pod Kavčí Skálou",
+        "Říčany, 5.května",
+        "Říčany, Politických vězňů",
+        "Říčany, nádraží",
+        "Říčany, U Milána",
+        "Říčany, Masarykovo náměstí",
+        "Říčany, Na obci",
+        "Říčany, Marvánek",
+        "Světice",
+        "Tehov, Hačálka",
+        "Tehov",
+        "Tehov, Hačálka",
+        "Všestary"
+       ],
+       "window": [
+        "13:10",
+        "13:11"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Všestary",
+       "to": "Mnichovice, požární dům",
+       "at": [
+        "13:41"
+       ],
+       "lines": [
+        "489"
+       ],
+       "rt": 11,
+       "stops": [
+        "Všestary",
+        "Všestary, Menčice",
+        "Mnichovice, bytovky",
+        "Mnichovice, zdrav.stř.",
+        "Mnichovice, náměstí",
+        "Mnichovice, požární dům"
+       ],
+       "window": [
+        "13:41",
+        "13:42"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Mnichovice, požární dům",
+       "to": "Všestary",
+       "at": [
+        "14:33"
+       ],
+       "lines": [
+        "489"
+       ],
+       "rt": 10,
+       "stops": [
+        "Mnichovice, požární dům",
+        "Mnichovice, náměstí",
+        "Mnichovice, zdrav.stř.",
+        "Mnichovice, bytovky",
+        "Všestary, Menčice",
+        "Všestary"
+       ],
+       "window": [
+        "14:33",
+        "14:34"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Všestary",
+       "to": "Říčany, Olivovna",
+       "at": [
+        "14:43"
+       ],
+       "rt": 26,
+       "stops": [
+        "Všestary",
+        "Tehov",
+        "Tehov, Hačálka",
+        "Světice",
+        "Říčany, Marvánek",
+        "Říčany, Na obci",
+        "Říčany, Masarykovo náměstí",
+        "Říčany, Park A.Švehly",
+        "Říčany, nádraží",
+        "Říčany, Politických vězňů",
+        "Říčany, 5.května",
+        "Říčany, Pod Kavčí Skálou",
+        "Říčany, Pivoňková",
+        "Říčany, Sídl.Olivovna",
+        "Říčany, Olivovna"
+       ],
+       "window": [
+        "14:43",
+        "14:44"
+       ],
+       "lay": 0
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle blocks; bus 1587 on 15 Dec; the live map shows the same run on 2 and 3 Nov): Říčany, Olivovna 13:10 → Říčany, nádraží → Světice → Tehov → Všestary 13:40 as 582 (30 min), on at once as 489 → Menčice → Mnichovice, požární dům 13:52 (11 min); 41 min there, back as 489 at 14:33 → Všestary 14:43 (10 min), on at once as 582 → Tehov → Světice → Říčany → Olivovna 15:09 (26 min). Všestary gets no time where the number changes. Every 480, 1 bus."
     }
    ]
   },
@@ -2103,7 +2819,7 @@
     "Zvánovice",
     "Černé Voděrady"
    ],
-   "note": "Strančice – Mnichovice – Myšlín – Třemblat – Zvánovice – Kádov – Černé Voděrady, one bus about every 60 to 90 min: Strančice 13:32, 15:14, 16:14, 17:44, 18:44; Černé Voděrady 14:15, 15:45, 16:55, 18:15. Every 120 on the 16:14 / 16:55 round (16:14 also at 10:14 and 20:14); an hourly row would put a slot 10 min off in the 16:00 window. Off the pattern: Strančice 13:32, 15:14, 17:44, 18:44; Černé Voděrady 14:15, 15:45, 18:15.",
+   "note": "Strančice – Mnichovice – Myšlín – Třemblat – Zvánovice – Kádov – Černé Voděrady, one bus about every 60 to 90 min: Strančice 13:32, 15:14, 16:14, 17:44, 18:44; Černé Voděrady 14:15, 15:45, 16:55, 18:15. Every 120 on the 16:14 / 16:55 round (16:14 also at 10:14 and 20:14); an hourly row would put a slot 10 min off in the 16:00 window. The Strančice 15:14 is a 494 bus from Říčany (14:31) going on (PID's vehicle block); it comes back at 15:45: Simutrans line 494 + 685. Off the pattern: Strančice 13:32, 17:44, 18:44; Černé Voděrady 14:15, 18:15.",
    "sim": [
     {
      "name": "685",
@@ -2125,6 +2841,121 @@
       }
      ],
      "why": "Strančice 16:14 → Všestary, Vávrov, Mnichovice, Myšlín, hotel Myšlín, Třemblat, Zvánovice, Kádov → Černé Voděrady, 26 min; Voděrady 16:55 back, 28 min. 1 bus."
+    },
+    {
+     "name": "494 + 685",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Říčany, Wolkerova",
+       "to": "Strančice, železniční stanice",
+       "at": [
+        "14:31"
+       ],
+       "lines": [
+        "494"
+       ],
+       "rt": 42,
+       "stops": [
+        "Říčany, Wolkerova",
+        "Říčany, podhradí",
+        "Říčany, Masarykovo náměstí",
+        "Říčany, Štefánikova",
+        "Říčany, 5.května",
+        "Říčany, nádraží",
+        "Říčany, Pod Lihovarem",
+        "Říčany, Radošovice, podjezd",
+        "Říčany, Prům.areál Černokostelecká",
+        "Říčany, Obchodní",
+        "Říčany, Prům.areál Černokostelecká",
+        "Říčany, Radošovice, Větrník",
+        "Říčany, Radošovice, Haškova",
+        "Říčany, Radošovice, sokolovna",
+        "Říčany, Rychta",
+        "Říčany, Olivovna",
+        "Tehov, Lada",
+        "Tehov",
+        "Tehov, Hačálka",
+        "Světice, škola",
+        "Všestary",
+        "Všestary, Strančická",
+        "Strančice, železniční stanice"
+       ],
+       "window": [
+        "14:31",
+        "14:32"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Strančice, železniční stanice",
+       "to": "Černé Voděrady",
+       "at": [
+        "15:14"
+       ],
+       "rt": 26,
+       "stops": [
+        "Strančice, železniční stanice",
+        "Všestary, Vávrov",
+        "Mnichovice, bytovky",
+        "Mnichovice, zdrav.stř.",
+        "Mnichovice, náměstí",
+        "Mnichovice, Myšlín",
+        "Mnichovice, hotel Myšlín",
+        "Ondřejov, Třemblat, k Myšlínu",
+        "Ondřejov, Třemblat",
+        "Zvánovice",
+        "Zvánovice, Kádov",
+        "Černé Voděrady, ObÚ",
+        "Černé Voděrady"
+       ],
+       "window": [
+        "15:14",
+        "15:15"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Černé Voděrady",
+       "to": "Strančice, železniční stanice",
+       "at": [
+        "15:45"
+       ],
+       "rt": 28,
+       "stops": [
+        "Černé Voděrady",
+        "Černé Voděrady, ObÚ",
+        "Zvánovice, Kádov",
+        "Zvánovice",
+        "Ondřejov, Třemblat",
+        "Ondřejov, Třemblat, k Myšlínu",
+        "Mnichovice, hotel Myšlín",
+        "Mnichovice, Myšlín",
+        "Mnichovice, náměstí",
+        "Mnichovice, zdrav.stř.",
+        "Mnichovice, bytovky",
+        "Všestary, Vávrov",
+        "Strančice, železniční stanice"
+       ],
+       "window": [
+        "15:45",
+        "15:46"
+       ]
+      },
+      {
+       "fr": "Strančice, železniční stanice",
+       "to": "Říčany, Wolkerova",
+       "untimed": true,
+       "rt": 20,
+       "stops": [
+        "Strančice, železniční stanice",
+        "Říčany, Wolkerova"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 1632 on 15 Dec): Říčany, Wolkerova 14:31 → Tehov, Lada → Všestary → Strančice 15:13 as 494 (42 min), on at once as 685 at 15:14 → Mnichovice → Zvánovice → Černé Voděrady 15:40 (26 min), back 15:45 → Strančice 16:13 (28 min). Strančice gets no time where the number changes. All three trips are off their lines' patterns. Everyone gets off at Strančice and the bus runs empty to Říčany, Wolkerova (about 20 min). Every 480, 1 bus."
     }
    ]
   },
@@ -2163,7 +2994,7 @@
     "Sibřina",
     "Sibřina, škola"
    ],
-   "note": "Jesenice – Hlubočinka – Radějovice – Herink – Dobřejovice – Modletice – Jažlovice – Voděrádky – Říčany – Pacov – Březí – Křenice – Sluštice – Květnice – Sibřina (three licences of one line, merged). Hourly, timed at the Sibřina end: back from Sibřina :19 all afternoon (13:19–19:19; until 16:19 the trips start 2 min earlier at Sibřina, škola), out passing Křenice :53 and reaching Sibřina :02 (15:53–19:53). Until 15:45 the trips leave Jesenice at :45 and run through Říčany, Olivovna (77 min to Sibřina); from 16:52 they leave at :52 and run the shorter way (70 min). The Simutrans line takes the Olivovna way of the window trips (14:45, 15:45) and ends at Sibřina, škola. Since 13 Dec the line runs Pacov – Březí – Křenice towards Sibřina and the other way round back. The evening Jesenice – Říčany, nádraží trips via Dobřejovice and the 17:47 Modletice – Říčany short are listed.",
+   "note": "Jesenice – Hlubočinka – Radějovice – Herink – Dobřejovice – Modletice – Jažlovice – Voděrádky – Říčany – Pacov – Březí – Křenice – Sluštice – Květnice – Sibřina (three licences of one line, merged). Hourly, timed at the Sibřina end: back from Sibřina :19 all afternoon (13:19–19:19; until 16:19 the trips start 2 min earlier at Sibřina, škola), out passing Křenice :53 and reaching Sibřina :02 (15:53–19:53). Until 15:45 the trips leave Jesenice at :45 and run through Říčany, Olivovna (77 min to Sibřina); from 16:52 they leave at :52 and run the shorter way (70 min). The Simutrans line takes the Olivovna way of the window trips (14:45, 15:45) and ends at Sibřina, škola. Since 13 Dec the line runs Pacov – Březí – Křenice towards Sibřina and the other way round back. The evening Jesenice – Říčany, nádraží trips via Dobřejovice and the 17:47 Modletice – Říčany short are listed. That short is run by a 435 bus between two 435 trips (PID's vehicle block; 8666 on 15 Dec, 8653 on 2 Nov): it goes on at Říčany, Masarykovo náměstí as 435 at 18:06, the :03 slot of 435 every 60 (Kolínsko page), so it is not typed with it.",
    "sim": [
     {
      "name": "765",
@@ -2484,14 +3315,14 @@
   }
  },
  "unmodelled": {
-  "953": "Night line: the sheets model the weekday afternoon (owner, 25 Sep 2026: no night lines).",
-  "958": "Night line: the sheets model the weekday afternoon (owner, 25 Sep 2026: no night lines).",
-  "959": "Night line: the sheets model the weekday afternoon (owner, 25 Sep 2026: no night lines).",
-  "876": "School line Brandýs nad Labem, autobusové stanoviště – Kostelec nad Labem – Neratovice, Lobkovice, škola, one trip each way (8:08 out, 14:05 back). Step 8: its stops are on 482 (Brandýs, náměstí, Pražská, nádraží, Kostelec nad Labem, u váhy), and Neratovice, Lobkovice, škola (okres Mělník) is a coverage exception of the Mělnicko sheet (one afternoon trip; 350 m from Neratovice, Lobkovice, hřbitov, which 482 serves every 30).",
-  "671": "School line: in the afternoon only trips out of Přezletice, Panská pole (13:30–17:10, to Jenštejn, Hradní or Dehtáry and to Veleň – Brázdim – Polerady – Záryby), none back (its three back trips run at 7:19–7:30). Step 8: every stop it serves 13:00–19:00 is on modelled lines: Podolanka on 375, Jenštejn on 367, Jenštejn, Hradní, Dehtáry and Domov seniorů on 378 and 396 (Prague bus sheet), Veleň, Brázdim and Polerady on 321, Záryby on 482, Polerady, rozcestí on 377 Brázdim (Mělnicko sheet; a coverage exception here).",
-  "677": "School line from Nehvizdy, škola: in the afternoon only one way (Nehvizdy 13:00, 14:05, 15:15, 16:20 → Mochov – Vyšehořovice – Tuklaty → Úvaly; 12:05 to Vyšehořovičky), no trip back after 7:18. Step 8: every stop it serves 13:00–19:00 is on modelled lines: Nehvizdy on 655 and 354, Mochov on 354, Tuklaty and Úvaly on 484 and 655; the three Vyšehořovice stops are served all afternoon by 662 (about every 20 min, modelled on the Kolínsko sheet; coverage exceptions here, checked in the cross-sheet pass).",
-  "397": "Shift line of the Modletice warehouses (Opatov – D1 – Modletice, Kaufland / Doubravice): in the afternoon out of Opatov 13:30, 14:20, 16:20, 17:50 and back 14:53, 15:23, 15:53 from Doubravice and 16:45, 17:20, 18:12 from Kaufland, no repeating pattern and twice as many trips back as out. Step 8: every stop it serves 13:00–19:00 (Modletice, Doubravice, rozcestí, V hůrce, Kaufland) is on modelled lines: Modletice, Doubravice, V hůrce and Kaufland on 328 and 765, Modletice, rozcestí on 363 (Prague bus sheet).",
-  "557": "School line: in the afternoon only Louňovice, I.hráz → Mukařov → Tehovec → Svojetice → Svojetice, na vyhlídce (12:34, 13:29, 14:24, 15:49, 16:44) and one Světice, škola → Mukařov trip (15:10); no trip back after 7:32. Step 8: every stop it serves 13:00–19:00 is on modelled lines: Louňovice, Mukařov and Svojetice on 489, Tehovec, Svojetice, K Tehovci and Svojetice, na vyhlídce on 385, Klokočná on 489, Všestary on 489, 494 and 582, Světice, škola on 494.",
+  "953": "Night line: the sheets model the weekday afternoon.",
+  "958": "Night line: the sheets model the weekday afternoon.",
+  "959": "Night line: the sheets model the weekday afternoon.",
+  "876": "School line Brandýs nad Labem, autobusové stanoviště – Kostelec nad Labem – Neratovice, Lobkovice, škola, one trip each way (8:08 out, 14:05 back). Its stops are on 482 (Brandýs, náměstí, Pražská, nádraží, Kostelec nad Labem, u váhy), and Neratovice, Lobkovice, škola (okres Mělník) is a coverage exception of the Mělnicko sheet (one afternoon trip; 350 m from Neratovice, Lobkovice, hřbitov, which 482 serves every 30).",
+  "671": "School line: in the afternoon only trips out of Přezletice, Panská pole (13:30–17:10, to Jenštejn, Hradní or Dehtáry and to Veleň – Brázdim – Polerady – Záryby), none back (its three back trips run at 7:19–7:30). Every stop it serves 13:00–19:00 is on modelled lines: Podolanka on 375, Jenštejn on 367, Jenštejn, Hradní, Dehtáry and Domov seniorů on 378 and 396 (Prague bus sheet), Veleň, Brázdim and Polerady on 321, Záryby on 482, Polerady, rozcestí on 377 Brázdim (Mělnicko sheet; a coverage exception here).",
+  "677": "School line from Nehvizdy, škola: in the afternoon only one way (Nehvizdy 13:00, 14:05, 15:15, 16:20 → Mochov – Vyšehořovice – Tuklaty → Úvaly; 12:05 to Vyšehořovičky), no trip back after 7:18. Every stop it serves 13:00–19:00 is on modelled lines: Nehvizdy on 655 and 354, Mochov on 354, Tuklaty and Úvaly on 484 and 655; the three Vyšehořovice stops are served all afternoon by 662 (about every 20 min, modelled on the Kolínsko sheet; coverage exceptions here, checked in the cross-sheet pass).",
+  "397": "Shift line of the Modletice warehouses (Opatov – D1 – Modletice, Kaufland / Doubravice): in the afternoon out of Opatov 13:30, 14:20, 16:20, 17:50 and back 14:53, 15:23, 15:53 from Doubravice and 16:45, 17:20, 18:12 from Kaufland, no repeating pattern and twice as many trips back as out. Every stop it serves 13:00–19:00 (Modletice, Doubravice, rozcestí, V hůrce, Kaufland) is on modelled lines: Modletice, Doubravice, V hůrce and Kaufland on 328 and 765, Modletice, rozcestí on 363 (Prague bus sheet).",
+  "557": "School line: in the afternoon only Louňovice, I.hráz → Mukařov → Tehovec → Svojetice → Svojetice, na vyhlídce (12:34, 13:29, 14:24, 15:49, 16:44) and one Světice, škola → Mukařov trip (15:10); no trip back after 7:32. Every stop it serves 13:00–19:00 is on modelled lines: Louňovice, Mukařov and Svojetice on 489, Tehovec, Svojetice, K Tehovci and Svojetice, na vyhlídce on 385, Klokočná on 489, Všestary on 489, 494 and 582, Světice, škola on 494.",
   "289091": "No afternoon trip: one morning trip (Obchodní 7:23 → Srnčí → Radošovice → Olivovna), a school run; its stops are on MHD Říčany 2, 3, 7 and 9 and 385.",
   "289092": "No afternoon trip: two morning trips (7:36 Pod Lihovarem → Strašín, Pampelišková; 8:08 back), a school run; its stops are on MHD Říčany 1, 2 and 9.",
   "376": "Cancelled from 4 January 2027: 353 (to Brandýs) and 378 (to Svémyslice, Prague bus sheet) replace it."
@@ -2513,7 +3344,7 @@
    "Back at Kamenice 16:27 / 17:16 instead (the 16:00 window; 13:16 exact too): 3 buses, but the 15:16 slot has no trip in the busiest two hours (the real one leaves 14:57)."
   ]
  ],
- "notes": "Okres Praha-východ: the regional lines around Brandýs nad Labem, Úvaly, Říčany and Strančice, the Prague lines whose outer end is in the okres (Černý Most, Kobylisy, Letňany, Opatov, Budějovická) and the Říčany town lines (MHD Říčany). Every slot is a real departure minute read over the whole day at the core points; where a line has several ends each end is its own Simutrans line, interleaved as the timetable interleaves them. Outstation ends (the buses sleep there and the afternoon sends more out of the town than come back) are timed at the inbound rate, the extra departures listed: 335 at Kamenice, 371 at Klecany, 669 in the Sudovo Hlavno villages. One cross-line circuit: 344 with 343's Horoušany – Nehvizdy trips, which every 344 bus there runs (the 0-minute chains, 9 of 9), 3 buses instead of 4. 482 is modelled at its afternoon peak, every 30 from 13:21 to 16:53 (window 14:30–16:30, 7 buses); hourly :08 / :53 at 16:00 would be 4 buses with the six extra trips listed. 354 with 662 at Mochov is through running (the same bus each Kounice round, PID's vehicle blocks of 15 Dec) but 662 is on the Kolínsko sheet, so each stays on its own sheet. Through-running seen in the timetable, for the 2 Nov live map: 335 with 444 at Kamenice (10 of 20) and its Želivec shorts with 339, 482's extra trips with 353 and 655 at Brandýs, nádraží, 653 with 490 at Ondřejov. Real 0-minute turns (344 at Horoušany, 484 at Úvaly) are typed 1 min early by the loop rule and rely on the entry's automatic Leave up to. The same holds for the 1-minute turns at Strančice, železniční stanice, where the buses arrive :13 / :43 and leave :14 / :44 (461, 461 Velké Popovice, 490, 490 Ondřejov, 462): with a 3-minute turn those lines need 5 buses more. More 0–5 minute chains for the live map: at Brandýs, autobusové stanoviště 669 departures follow a 379 arrival (12 of 19) or a 367 arrival (10 of 19) and 666 departures a 367 (8 of 14) or 379 (6 of 14) arrival: the buses from Prague run on into the villages, which is also why 669 is an outstation line; 321 → 657 at Mratín (2 of 2, the morning Mratín shorts); at Úvaly, železniční stanice 655 → 823 (6 of 15) and 391 → 484 / 823 (7 of 11); 686 → 435 at Říčany, Wolkerova (5 of 13, another sheet). For the live map's afternoon plates (not yet in the reading files when this was designed): the outstation departures left off were chosen by the waits (the 290 rule): 335 (Budějovická 14:40, 15:31, 16:33), 669 (Brandýs 16:35), 371 Astrapark (Kobylisy 15:53, 16:08, 16:23, 16:53). Pooling options seen in the timetable, not applied: 328 with 328 Čestlice at Opatov, 302 with 302 Vinořská at Letňany, 823 with 823 Škvorec at Úvaly (each about one bus fewer). Stops served here only by unmodelled school lines and all afternoon by a sibling sheet's line: Vyšehořovice (662, Kolínsko), Polerady, rozcestí (377, Mělnicko); Postřižín and Neratovice, Lobkovice, škola are those sheets' own stops.",
+ "notes": "Okres Praha-východ: the regional lines around Brandýs nad Labem, Úvaly, Říčany and Strančice, the Prague lines whose outer end is in the okres (Černý Most, Kobylisy, Letňany, Opatov, Budějovická) and the Říčany town lines (MHD Říčany). Every slot is a real departure minute read over the whole day at the core points; where a line has several ends each end is its own Simutrans line, interleaved as the timetable interleaves them. Outstation ends (the buses sleep there and the afternoon sends more out of the town than come back) are timed at the inbound rate, the extra departures listed: 335 at Kamenice, 371 at Klecany, 669 in the Sudovo Hlavno villages. Buses that run on as another line are one Simutrans line (15 Dec 2026 live map and PID vehicle blocks): 303 and 344 at Černý Most (two circuits on card 303, 343's Horoušany – Nehvizdy trips inside the :18 one), 379 + 666 at Brandýs (card 666), 354 + the 662 Kounice round at Mochov (card 354). 482 is modelled at its afternoon peak, every 30 from 13:21 to 16:53 (window 14:30–16:30, 7 buses); hourly :08 / :53 at 16:00 would be 4 buses with the six extra trips listed. Through-running seen in the timetable, for the 2 Nov live map: 335 with 444 at Kamenice (10 of 20) and its Želivec shorts with 339, 482's extra trips with 353 and 655 at Brandýs, nádraží, 653 with 490 at Ondřejov. Real 0-minute turns (344 / 343 at Horoušany on 303 Nehvizdy, 484 at Úvaly) are typed 1 min early by the loop rule and rely on the entry's automatic Leave up to. The same holds for the 1-minute turns at Strančice, železniční stanice, where the buses arrive :13 / :43 and leave :14 / :44 (461, 461 Velké Popovice, 490, 490 Ondřejov, 462): with a 3-minute turn those lines need 5 buses more. More 0–5 minute chains for the live map: at Brandýs, autobusové stanoviště 669 departures follow a 379 arrival (12 of 19) or a 367 arrival (10 of 19) and 666 departures a 367 (8 of 14) or 379 (6 of 14) arrival: the buses from Prague run on into the villages, which is also why 669 is an outstation line; 321 → 657 at Mratín (2 of 2, the morning Mratín shorts); at Úvaly, železniční stanice 655 → 823 (6 of 15) and 391 → 484 / 823 (7 of 11); 686 → 435 at Říčany, Wolkerova (5 of 13, another sheet). For the live map's afternoon plates (not yet in the reading files when this was designed): the outstation departures left off were chosen by the waits (the 290 rule): 335 (Budějovická 14:40, 15:31, 16:33), 669 (Brandýs 16:35), 371 Astrapark (Kobylisy 15:53, 16:08, 16:23, 16:53). Pooling options seen in the timetable, not applied: 328 with 328 Čestlice at Opatov, 302 with 302 Vinořská at Letňany, 823 with 823 Škvorec at Úvaly (each about one bus fewer). Stops served here only by unmodelled school lines and all afternoon by a sibling sheet's line: Vyšehořovice (662, Kolínsko), Polerady, rozcestí (377, Mělnicko); Postřižín and Neratovice, Lobkovice, škola are those sheets' own stops.",
  "other_sheets": {
   "praha_bus": {
    "lines": [
@@ -2523,6 +3354,7 @@
     "364",
     "366",
     "378",
+    "391",
     "396"
    ],
    "label": "Prague Bus Lines Check",
@@ -2619,9 +3451,9 @@
  "sheet_intro": "The regional lines around Brandýs nad Labem, Úvaly, Říčany and Strančice, the Prague lines whose outer end is here, and the Říčany town lines. The Brandýs lines 302, 321, 343, 346, 353, 367, 375, 379, 655, 666, 667, 669 and 670 are on the timetable from 4 January 2027 (PID's drafts).",
  "sheet_good_to_know": [
   "Outstation ends run at the inbound rate with the extra departures listed: 335 at Kamenice, 371 at Klecany, 669 in the Sudovo Hlavno villages.",
-  "344 runs as one circuit with 343's Horoušany – Nehvizdy trips: 3 buses instead of 4.",
   "482 is modelled at its afternoon peak, every 30 from 13:21 to 16:53 (7 buses).",
-  "461, 462 and 490 turn at Strančice in 1 min (in :13 / :43, out :14 / :44); with a 3-minute turn they need 5 buses more."
+  "461, 462 and 490 turn at Strančice in 1 min (in :13 / :43, out :14 / :44); with a 3-minute turn they need 5 buses more.",
+  "Buses that run on as another line are one Simutrans line: 303 and 344 (two circuits on card 303, with 343's Nehvizdy round inside), 379 + 666 (card 666) and 354 with the 662 Kounice round (card 354)."
  ],
  "sheet_options": [
   "482 hourly at :08 / :53 instead: 4 buses, the six extra trips listed",
@@ -2794,7 +3626,6 @@
        "stand": "A",
        "note": "PID stand A · 10 m north-east",
        "lines": [
-        "354 ends here",
         "398 → Poděbrady :13"
        ]
       }
@@ -2807,15 +3638,15 @@
        "stand": "B1",
        "note": "PID stand B · 15 m north",
        "lines": [
-        "662 → Čelákovice :14"
+        "662 Klášterní Skalice → Čelákovice 13:14, 15:14, 17:14, 19:14",
+        "662 → Čelákovice 12:14, 14:14, 16:14, 18:14"
        ]
       },
       {
        "stand": "B2",
        "note": "",
        "lines": [
-        "398 → Praha :13",
-        "662 ends here"
+        "398 → Praha :13"
        ]
       },
       {
@@ -2834,8 +3665,8 @@
        "stand": "C1",
        "note": "PID stand C · 25 m south",
        "lines": [
-        "354 ends here",
-        "662 → Kouřim :14",
+        "662 Klášterní Skalice → Kouřim 12:14, 14:14, 16:14, 18:14",
+        "662 → Kouřim 13:14, 15:14, 17:14, 19:14",
         "677 → Úvaly"
        ]
       },
@@ -2843,7 +3674,7 @@
        "stand": "C2",
        "note": "",
        "lines": [
-        "662 → Kounice"
+        "354 → Kounice :27"
        ]
       }
      ]

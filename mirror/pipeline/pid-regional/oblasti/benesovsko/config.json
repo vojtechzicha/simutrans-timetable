@@ -246,7 +246,7 @@
     "Benešov, Terminál",
     "Praha, Roztyly"
    ],
-   "note": "Tábor – Jistebnice – Sedlec-Prčice – Votice – Bystřice – Benešov – Praha, Roztyly (two licences merged). Out of Prague hourly at :30 (12:30–16:30, 18:30); towards Prague hourly at Votice :27 (13:27–16:27), from Tábor at no fixed minute (13:05, 13:45, 15:00 take three roads north of Tábor), so the way back is timed at the Votice knot and runs the Radkov road (Radkov, Radkov, Paseka and Balkova Lhota have no other line). Listed: Roztyly → Olbramovice 17:30, → Votice 19:30; Votice 17:12; Tábor → Benešov 17:05; the Tábor – Jistebnice / Nadějkov / Chyšky shorts.",
+   "note": "Tábor – Jistebnice – Sedlec-Prčice – Votice – Bystřice – Benešov – Praha, Roztyly (two licences merged). Out of Prague hourly at :30 (12:30–16:30, 18:30); towards Prague hourly at Votice :27 (13:27–16:27), from Tábor at no fixed minute (13:05, 13:45, 15:00 take three roads north of Tábor), so the way back is timed at the Votice knot and runs the Radkov road (Radkov, Radkov, Paseka and Balkova Lhota have no other line). Listed: Roztyly → Olbramovice 17:30, → Votice 19:30; Votice 17:12; Tábor → Benešov 17:05; the Tábor – Jistebnice / Nadějkov / Chyšky shorts. The 17:30 to Olbramovice, u svatých goes on there as 452 18:34 to Mladá Vožice (PID's vehicle block): not one Simutrans line, because the 17:30 is 408's own :30 slot (to Tábor in the game) and the 18:34 is the 18:45 slot of 459 + 452 (card 459).",
    "sim": [
     {
      "name": "408",
@@ -282,7 +282,7 @@
     "Jílové u Prahy, náměstí",
     "Neveklov"
    ],
-   "note": "Praha, Budějovická – Vestec – Psáry – Jílové u Prahy, náměstí every 15 minutes (Budějovická :12, Jílové :02), and the Neveklov branch Jílové – Kamenný Přívoz – Krhanice – Lešany – Netvořice – Neveklov: from Jílové hourly at :30 (15:30–18:30; 12:57 and 13:57 run through from Prague), back 13:09, 14:06, 15:01, 15:51, 16:46 (the last two through to Prague). Two Simutrans lines: the trunk (Neveklov trips kept out) and 332 Neveklov between Jílové and Neveklov; Krhanice, most and Neveklov, Dalešice have no other line. From 15:30 the Jílové :30 departures to Neveklov are 362 buses from Praha, Budějovická going on (arriving :28); only the 15:01 from Neveklov comes back into 362 (Jílové 15:59, out 16:00), so 332 Neveklov stays its own line.",
+   "note": "Praha, Budějovická – Vestec – Psáry – Jílové u Prahy, náměstí every 15 minutes (Budějovická :12, Jílové :02), and the Neveklov branch Jílové – Kamenný Přívoz – Krhanice – Lešany – Netvořice – Neveklov: from Jílové hourly at :30 (15:30–18:30; 12:57 and 13:57 run through from Prague), back 13:09, 14:06, 15:01, 15:51, 16:46 (the last two through to Prague). Two Simutrans lines: the trunk (Neveklov trips kept out) and 332 Neveklov between Jílové and Neveklov; Krhanice, most and Neveklov, Dalešice have no other line. From 15:30 the Jílové :30 departures to Neveklov are 362 buses from Praha, Budějovická going on (arriving :28), and the Neveklov trips back (15:51, 16:46) run on to Budějovická as the trunk's 16:47 and 17:47 departures, where their buses start the next 362: so 362 and the Neveklov branch are one Simutrans line, 332 Neveklov (362 has no card of its own), which ends its way back at Jílové and runs empty to Budějovická (the trunk's :47 carries those passengers). Off the pattern: Neveklov 13:09, 14:06 (through to Prague, 40 min before the slots) and 15:01 (ends at Jílové 15:59 and goes on as 362 at 16:00).",
    "sim": [
     {
      "name": "332",
@@ -316,6 +316,29 @@
      "every": 120,
      "legs": [
       {
+       "fr": "Praha, Budějovická",
+       "to": "Jílové u Prahy, náměstí",
+       "at": [
+        "14:53",
+        "15:53"
+       ],
+       "lines": [
+        "362"
+       ],
+       "rt": 35,
+       "stops": [
+        "Praha, Budějovická",
+        "Praha, Nemocnice Krč",
+        "Praha, IKEM",
+        "Libeř",
+        "Jílové u Prahy, rozcestí Radlík",
+        "Jílové u Prahy, Radlík",
+        "Jílové u Prahy, Za Humny",
+        "Jílové u Prahy, Pražská",
+        "Jílové u Prahy, náměstí"
+       ]
+      },
+      {
        "fr": "Jílové u Prahy, náměstí",
        "to": "Neveklov",
        "at": [
@@ -333,16 +356,34 @@
        "stops_via": [
         "Neveklov, Dalešice"
        ]
+      },
+      {
+       "fr": "Jílové u Prahy, náměstí",
+       "to": "Praha, Budějovická",
+       "untimed": true,
+       "rt": 35,
+       "stops": [
+        "Jílové u Prahy, náměstí",
+        "Praha, Budějovická"
+       ],
+       "empty": true
       }
      ],
-     "why": "Every 120 with two slots each way: Jílové u Prahy, náměstí 15:30 and 16:30 → Neveklov (48 min, via Kamenný Přívoz, Krhanice, most and Lešany; the Jílové entry is every 60 at :30, so 17:30 and 18:30 are the pattern's own repeats), Neveklov 15:51 and 16:46 → Jílové (56 and 61 min; the line runs the Dalešice road as the 16:46 does), both exact. 3 buses."
+     "why": "One line with 362, as the real buses run: Praha, Budějovická :53 → Jílové u Prahy, náměstí as 362 (35 min, via Nemocnice Krč, IKEM and Libeř), 2 min there, on as 332 at :30 → Neveklov (48 min, via Kamenný Přívoz, Krhanice, most and Lešany); Neveklov 15:51 and 16:46 → Jílové as 332 (the line runs the Dalešice road as the 16:46 does). Everyone gets off at Jílové (All off) and the bus runs empty to Budějovická for its next 362: the real bus goes on to Prague in service at 16:47 and 17:47, and those are the trunk's :47 departures (every 15), so the game runs one bus there, as reality does. Every 120 with two slots each way, so hourly. 4 buses: in the afternoon each of the four 362 buses (Budějovická 14:53–17:53) goes on at Jílové to Neveklov.",
+     "stop_list": true
     }
    ],
    "stands": {
     "Neveklov": {
      "Jílové u Prahy, náměstí": "A1",
-     "arrive": "arrives at Neveklov, stand B1"
+     "arrive": "arrives at Neveklov, stand B1",
+     "Praha, Budějovická": "A1"
     }
+   },
+   "stands_new": {
+    "Neveklov": [
+     "Praha, Budějovická"
+    ]
    }
   },
   "337": {
@@ -353,7 +394,7 @@
     "Praha, Budějovická"
    ],
    "anchor": "16:00",
-   "note": "Benešov, Terminál – Poříčí nad Sázavou – Nespeky – Kamenice – Jesenice – Praha, Budějovická. Hourly: Benešov :50 (13:50–17:50), Budějovická :37 (15:37, 16:37, 18:37; 17:35 is 2 min early). Model hour set by hand to 16:00: the busiest stretch, 13:00–15:00, is the Benešov – Nespeky short trips (all on 337's own path). Those shorts (Benešov 14:25, 15:29; Nespeky 15:02) are listed: every one runs through at Nespeky as 651 to Pyšely (4 of 4 arrivals, 6 of 6 departures), see 651. Off the pattern: Benešov 18:40; Budějovická 12:45, 13:50, 14:47 (8 to 13 min off the hourly :37).",
+   "note": "Benešov, Terminál – Poříčí nad Sázavou – Nespeky – Kamenice – Jesenice – Praha, Budějovická. Hourly: Benešov :50 (13:50–17:50), Budějovická :37 (15:37, 16:37, 18:37; 17:35 is 2 min early). Model hour set by hand to 16:00: the busiest stretch, 13:00–15:00, is the Benešov – Nespeky short trips (all on 337's own path). Those shorts (Benešov 14:25, 15:29; Nespeky 12:39, 15:02) run through at Nespeky with 651 to and from Pyšely, every one of them (PID's vehicle blocks of 15 Dec; bus 7815 on the live map): they are one Simutrans line with 651's Pyšely – Nespeky trips, 337 Nespeky, on this card (337's part has 7 stops, 651's 4). Off the pattern: Benešov 18:40; Budějovická 12:45, 13:50, 14:47 (8 to 13 min off the hourly :37).",
    "sim": [
     {
      "name": "337",
@@ -375,12 +416,71 @@
       }
      ],
      "why": "Benešov, Terminál :50 → Praha, Budějovická (76 min), Budějovická :37 → Benešov (72 min), via Mrač, Poříčí nad Sázavou, Nespeky, Řehenice, Kamenice and Sulice. 3 buses."
+    },
+    {
+     "name": "337 Nespeky",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Pyšely, náměstí",
+       "to": "Nespeky",
+       "at": [
+        "14:55"
+       ],
+       "lines": [
+        "651"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Nespeky",
+       "to": "Benešov, Terminál",
+       "at": [
+        "15:02"
+       ],
+       "notvia": [
+        "Praha, Budějovická",
+        "Kamenice, kulturní dům"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Benešov, Terminál",
+       "to": "Nespeky",
+       "at": [
+        "15:29"
+       ],
+       "notvia": [
+        "Praha, Budějovická",
+        "Kamenice, kulturní dům"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Nespeky",
+       "to": "Pyšely, náměstí",
+       "at": [
+        "15:48"
+       ],
+       "lines": [
+        "651"
+       ],
+       "lay": 0
+      }
+     ],
+     "why": "One line with 651, as the real bus runs (Benešov's 337 short trips): Pyšely, náměstí :55 → hotel Doly → Nespeky as 651, on as 337 without a wait → Poříčí nad Sázavou → Mrač → Benešov, Terminál (26 min in all); Benešov :29 → Nespeky as 337, on as 651 without a wait → Pyšely (26 min). Every 120, one bus (it waits about an hour at Pyšely). 14:55 → 15:21 and 15:29 → 15:55 are the real bus; Benešov 14:25 → Pyšely 14:51 is the round an hour before (off by 4 min at Benešov, 56 at Pyšely), Pyšely 12:31 → Benešov 12:58 the round before that.",
+     "stop_list": true,
+     "window": [
+      "14:40",
+      "16:40"
+     ]
     }
    ],
    "stands": {
     "Benešov, Terminál": {
      "Praha, Budějovická": "2",
-     "arrive": "arrives at Benešov, Terminál, stand 15a"
+     "arrive": "arrives at Benešov, Terminál, stand 15a",
+     "Nespeky": "2"
     }
    }
   },
@@ -391,7 +491,7 @@
     "Kamenice, kulturní dům",
     "Týnec nad Sázavou, železniční stanice"
    ],
-   "note": "Praha, Budějovická – Jesenice – Sulice – Kamenice – Řehenice – Týnec nad Sázavou, železniční stanice. Týnec → Prague hourly at :35 (14:35–18:35); Prague → Týnec hourly at :20, every 30 (:20 / :50) 15:20–17:20. The first trips start at Týnec (4:05–6:45) and the last ones end there (20:10, 21:38, 0:19), so the line is timed both ways at its inbound rate (the outstation rule): the 15:50 and 16:50 from Prague are off the pattern (on the 2 Nov live map the 15:50 bus stays at Týnec and the 16:50 bus is the evening trip back). The Kamenice shorts are not their returns and not a branch: out of Prague 13:05 and 14:35 (2), back from Kamenice 14:41, 15:41 and 16:41 (3), fewer than 3 each way; only the 14:35 comes back as the 15:41, the 14:41 and 16:41 are run by buses that do not come from 339 (9361; 9163 from the 441). Listed: those shorts and the Sulice, Želivec shorts (13:56, 16:16; 7 of 7 follow a 335 arrival there), all on 339's path. Also off the pattern: Týnec 13:00 (25 min off the hourly :35) and Budějovická 18:05 (15 min off the :20).",
+   "note": "Praha, Budějovická – Jesenice – Sulice – Kamenice – Řehenice – Týnec nad Sázavou, železniční stanice. Týnec → Prague hourly at :35 (14:35–18:35); Prague → Týnec hourly at :20, every 30 (:20 / :50) 15:20–17:20. The first trips start at Týnec (4:05–6:45) and the last ones end there (20:10, 21:38, 0:19), so the line is timed both ways at its inbound rate (the outstation rule): the 15:50 and 16:50 from Prague are off the pattern (on the 2 Nov live map the 15:50 bus stays at Týnec and the 16:50 bus is the evening trip back). The Kamenice shorts are not their returns and not a branch: out of Prague 13:05 and 14:35 (2), back from Kamenice 14:41, 15:41 and 16:41 (3), fewer than 3 each way; only the 14:35 comes back as the 15:41, the 14:41 and 16:41 are run by buses that do not come from 339 (9361; 9163 from the 441). Listed: those shorts, all on 339's path. The Sulice, Želivec shorts (13:56, 16:16, 19:41) are 335 buses from Kamenice going on (PID's vehicle blocks): Simutrans lines 335 + 339 (13:46, 16:06 from Kamenice) and 444 + 335 + 339 (19:12 from Jílové), on this card; 335 is on the Praha-východ page and 444 on the Praha-západ page. The 16:06 bus came from Davle as 444 15:26: that trip stays on 444 (every 60), not on this line. Also off the pattern: Týnec 13:00 (25 min off the hourly :35) and Budějovická 18:05 (15 min off the :20).",
    "sim": [
     {
      "name": "339",
@@ -413,6 +513,196 @@
       }
      ],
      "why": "Budějovická :20 → Týnec nad Sázavou, železniční stanice (57 min), Týnec :35 → Budějovická (61 min), via Kamenice, Řehenice, Dařbože and Zbořený Kostelec, hrad. 3 buses."
+    },
+    {
+     "name": "335 + 339",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kamenice, kulturní dům",
+       "to": "Sulice, Želivec",
+       "at": [
+        "13:46",
+        "16:06"
+       ],
+       "lines": [
+        "335"
+       ],
+       "rt": 10,
+       "stops": [
+        "Kamenice, kulturní dům",
+        "Kamenice, u Dvora",
+        "Kamenice, Skuheř",
+        "Kostelec u Křížků",
+        "Kostelec u Křížků, škola",
+        "Sulice, Želivec"
+       ],
+       "through": true,
+       "window": [
+        "13:46",
+        "16:07"
+       ]
+      },
+      {
+       "fr": "Sulice, Želivec",
+       "to": "Praha, Budějovická",
+       "at": [
+        "13:56",
+        "16:16"
+       ],
+       "lines": [
+        "339"
+       ],
+       "rt": 35,
+       "stops": [
+        "Sulice, Želivec",
+        "Sulice, Želivec, Mandava",
+        "Sulice, Na Křížkách",
+        "Sulice, Hlubočinka",
+        "Sulice, Hlubočinka, obchodní centrum",
+        "Jesenice, Horní Jirčany, vodárna",
+        "Jesenice, Horní Jirčany",
+        "Jesenice [PZ]",
+        "Jesenice, bytovky",
+        "Vestec, Šátalka",
+        "Vestec, obchodní centrum",
+        "Vestec, Safina",
+        "Praha, Pramenná",
+        "Praha, Betáň",
+        "Praha, U Tří svatých",
+        "Praha, IKEM",
+        "Praha, Nemocnice Krč",
+        "Praha, Budějovická"
+       ],
+       "lay": 0,
+       "window": [
+        "13:56",
+        "16:17"
+       ]
+      },
+      {
+       "fr": "Praha, Budějovická",
+       "to": "Kamenice, kulturní dům",
+       "untimed": true,
+       "rt": 45,
+       "stops": [
+        "Praha, Budějovická",
+        "Kamenice, kulturní dům"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real ones run (PID's vehicle blocks): Kamenice, kulturní dům 13:46 and 16:06 → Sulice, Želivec as 335 (10 min), on at once as 339 → Jesenice → Praha, Budějovická (35 min). Everyone gets off there (All off) and the bus runs back to Kamenice empty (about 45 min). Every 480 with two slots.",
+     "stop_list": true
+    },
+    {
+     "name": "444 + 335 + 339",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Jílové u Prahy, náměstí",
+       "to": "Kamenice, kulturní dům",
+       "at": [
+        "19:12"
+       ],
+       "lines": [
+        "444"
+       ],
+       "rt": 19,
+       "stops": [
+        "Jílové u Prahy, náměstí",
+        "Jílové u Prahy, Čs.armády",
+        "Pohoří, Chotouň",
+        "Pohoří",
+        "Pohoří, Pohorka",
+        "Pohoří, Skalsko",
+        "Pohoří, Markvart",
+        "Kamenice, Těptín",
+        "Kamenice, Těptín, u Kozlího kamene",
+        "Kamenice, u Dvora",
+        "Kamenice, kulturní dům"
+       ],
+       "through": true,
+       "window": [
+        "19:12",
+        "19:13"
+       ]
+      },
+      {
+       "fr": "Kamenice, kulturní dům",
+       "to": "Sulice, Želivec",
+       "at": [
+        "19:32"
+       ],
+       "lines": [
+        "335"
+       ],
+       "rt": 9,
+       "stops": [
+        "Kamenice, kulturní dům",
+        "Kamenice, u Dvora",
+        "Kamenice, Skuheř",
+        "Kostelec u Křížků",
+        "Kostelec u Křížků, škola",
+        "Sulice, Želivec"
+       ],
+       "lay": 0,
+       "through": true,
+       "window": [
+        "19:32",
+        "19:33"
+       ]
+      },
+      {
+       "fr": "Sulice, Želivec",
+       "to": "Praha, Budějovická",
+       "at": [
+        "19:41"
+       ],
+       "lines": [
+        "339"
+       ],
+       "rt": 35,
+       "stops": [
+        "Sulice, Želivec",
+        "Sulice, Želivec, Mandava",
+        "Sulice, Na Křížkách",
+        "Sulice, Hlubočinka",
+        "Sulice, Hlubočinka, obchodní centrum",
+        "Jesenice, Horní Jirčany, vodárna",
+        "Jesenice, Horní Jirčany",
+        "Jesenice [PZ]",
+        "Jesenice, bytovky",
+        "Vestec, Šátalka",
+        "Vestec, obchodní centrum",
+        "Vestec, Safina",
+        "Praha, Pramenná",
+        "Praha, Betáň",
+        "Praha, U Tří svatých",
+        "Praha, IKEM",
+        "Praha, Nemocnice Krč",
+        "Praha, Budějovická"
+       ],
+       "lay": 0,
+       "window": [
+        "19:41",
+        "19:42"
+       ]
+      },
+      {
+       "fr": "Praha, Budějovická",
+       "to": "Jílové u Prahy, náměstí",
+       "untimed": true,
+       "rt": 50,
+       "stops": [
+        "Praha, Budějovická",
+        "Jílové u Prahy, náměstí"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block): Jílové u Prahy, náměstí 19:12 → Kamenice as 444 (19 min), on at once as 335 → Sulice, Želivec (9 min), on at once as 339 → Praha, Budějovická (35 min). Everyone gets off there (All off) and the bus runs back to Jílové empty (about 50 min). Every 480, 1 bus.",
+     "stop_list": true
     }
    ]
   },
@@ -487,7 +777,7 @@
     "Senohraby, železniční stanice",
     "Hrusice"
    ],
-   "note": "Nespeky – Pyšely – Senohraby – Hrusice (ARRIVA). One bus in a fixed sequence in the afternoon, plus the Benešov 337 bus that runs on at Nespeky to Pyšely and back (337 14:25 → Nespeky 14:44 → 651 to Pyšely 14:51 → 14:55 → Nespeky 15:02 → 337 to Benešov). Two Simutrans lines: 651 is the 14:33–16:33 round of the Pyšely bus (Hrusice and Senohraby, exact), 651 Nespeky the Pyšely – Nespeky trips (Pyšely, hotel Doly has no other line). The Senohraby stops (okres Praha-východ) have no other line. Off the pattern, one trip each with no repeating minute: Nespeky → Pyšely 14:10 and 14:44, Pyšely → Nespeky 13:52, the through trips Nespeky → Senohraby 12:59, 17:27 and 18:50, Senohraby → Nespeky 18:15 and Hrusice → Nespeky 17:00 (all on 651's stops).",
+   "note": "Nespeky – Pyšely – Senohraby – Hrusice (ARRIVA). One bus in a fixed sequence in the afternoon, plus the Benešov 337 bus that runs on at Nespeky to Pyšely and back (337 14:25 → Nespeky 14:44 → 651 to Pyšely 14:51 → 14:55 → Nespeky 15:02 → 337 to Benešov). 651 is the 14:33–16:33 round of the Pyšely bus (Hrusice and Senohraby, exact). The Pyšely – Nespeky trips of the 337 bus (Pyšely 14:55, Nespeky 15:48) are typed on card 337, Simutrans line 337 Nespeky, with the 337 short trips to Benešov they run on as (Pyšely, hotel Doly has no other line). The Senohraby stops (okres Praha-východ) have no other line. Off the pattern, one trip each with no repeating minute: Nespeky → Pyšely 14:10 and 14:44, Pyšely → Nespeky 13:52, the through trips Nespeky → Senohraby 12:59, 17:27 and 18:50, Senohraby → Nespeky 18:15 and Hrusice → Nespeky 17:00 (all on 651's stops).",
    "sim": [
     {
      "name": "651",
@@ -523,27 +813,6 @@
       }
      ],
      "why": "Circuit every 120 from Pyšely, náměstí: 14:33 → Hrusice (via Pyšely, Nová Ves, Pětihosty and Senohraby, 20 min), Hrusice 15:00 → Pyšely (20 min), Pyšely 15:33 → Senohraby, železniční stanice (via Zaječice, 12 min), Senohraby 16:07 → Pyšely (via Pětihosty and Nová Ves, 11 min); the real 16:34 is the next round. One bus."
-    },
-    {
-     "name": "651 Nespeky",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Pyšely, náměstí",
-       "to": "Nespeky",
-       "at": [
-        "14:55"
-       ]
-      },
-      {
-       "fr": "Nespeky",
-       "to": "Pyšely, náměstí",
-       "at": [
-        "15:48"
-       ]
-      }
-     ],
-     "why": "Pyšely, náměstí 14:55 → Nespeky (via hotel Doly, 7 min), Nespeky 15:48 → Pyšely (8 min): the two trips of the 337 through bus. One bus."
     }
    ]
   },
@@ -553,7 +822,7 @@
     "Netvořice, pošta",
     "Štěchovice"
    ],
-   "note": "Benešov, Terminál – Václavice – Chrášťany – Netvořice – Krňany – Štěchovice. Afternoon out of Benešov 13:10, 14:50, 16:05, 16:50, 17:50; from Štěchovice 12:25, 14:15, 16:15, 17:15. In the model hour (16:00) two departures each way: every 120 with two slots each, exact (Benešov 14:50, 16:05, 16:50; Štěchovice 14:15, 16:15, 17:15). Off: Benešov 13:10, 17:50; Štěchovice 12:25. The Netvořice shorts (13:43, 13:50, 15:53, 19:10) and the evening Štěchovice – Netvořice trips run on 488's path and are listed.",
+   "note": "Benešov, Terminál – Václavice – Chrášťany – Netvořice – Krňany – Štěchovice. Afternoon out of Benešov 13:10, 14:50, 16:05, 16:50, 17:50; from Štěchovice 12:25, 14:15, 16:15, 17:15. In the model hour (16:00) two departures each way: every 120 with two slots each, exact (Benešov 14:50, 16:05, 16:50; Štěchovice 14:15, 16:15, 17:15). Off: Benešov 13:10, 17:50; Štěchovice 12:25. The Netvořice shorts (13:43, 13:50, 15:53, 19:10) and the evening Štěchovice – Netvořice trips run on 488's path and are listed. The Netvořice shorts 13:50 and 15:53 are on card 485 (488 + 485 + 755, 752 + 485 + 488) and the 19:10 goes on as 485 to Měřín: Simutrans line 488 + 485, on this card.",
    "sim": [
     {
      "name": "488",
@@ -577,17 +846,102 @@
       }
      ],
      "why": "Benešov, Terminál 16:05 and 16:50 → Štěchovice (59 min), Štěchovice 16:15 and 17:15 → Benešov (58 min), via Netvořice, pošta and Krňany. 3 buses."
+    },
+    {
+     "name": "488 + 485",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Benešov, Terminál",
+       "to": "Netvořice, pošta",
+       "at": [
+        "19:10"
+       ],
+       "lines": [
+        "488"
+       ],
+       "rt": 28,
+       "stops": [
+        "Benešov, Terminál",
+        "Benešov, Konopišťská",
+        "Benešov, Konopiště",
+        "Václavice, Vatěkov, rozcestí",
+        "Václavice, restaurace",
+        "Václavice, statek",
+        "Chrášťany [BN]",
+        "Chrášťany, Benice",
+        "Chrášťany, Soběšovice",
+        "Netvořice, Dunávice",
+        "Chleby, rozcestí",
+        "Netvořice, Vojtěchov",
+        "Netvořice, škola",
+        "Netvořice, pošta"
+       ],
+       "through": true,
+       "window": [
+        "19:10",
+        "19:11"
+       ]
+      },
+      {
+       "fr": "Netvořice, pošta",
+       "to": "Rabyně, Měřín",
+       "at": [
+        "19:39"
+       ],
+       "lines": [
+        "485"
+       ],
+       "rt": 20,
+       "stops": [
+        "Netvořice, pošta",
+        "Netvořice, Lhota, rozcestí",
+        "Vysoký Újezd [BN]",
+        "Rabyně, Nedvězí",
+        "Rabyně, Strážovna",
+        "Rabyně, rozcestí Blaženice",
+        "Rabyně, Blaženice",
+        "Neveklov, Jablonka",
+        "Neveklov, Jablonná",
+        "Rabyně, Měřín"
+       ],
+       "lay": 0,
+       "window": [
+        "19:39",
+        "19:40"
+       ]
+      },
+      {
+       "fr": "Rabyně, Měřín",
+       "to": "Benešov, Terminál",
+       "untimed": true,
+       "rt": 30,
+       "stops": [
+        "Rabyně, Měřín",
+        "Benešov, Terminál"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7823 on 15 Dec): Benešov, Terminál 19:10 → Netvořice as 488 (28 min), on as 485 → Rabyně, Měřín (20 min). Everyone gets off there (All off) and the bus runs empty to Benešov (about 30 min). Every 480, 1 bus.",
+     "stop_list": true
     }
    ],
    "stands": {
     "Benešov, Terminál": {
      "Štěchovice": "9a",
-     "arrive": "arrives at Benešov, Terminál, stand 15a"
+     "arrive": "arrives at Benešov, Terminál, stand 15a",
+     "Netvořice, pošta": "9b"
     },
     "Štěchovice": {
      "arrive": "arrives at Štěchovice, stand A",
      "Benešov, Terminál": "B1"
     }
+   },
+   "stands_new": {
+    "Benešov, Terminál": [
+     "Netvořice, pošta"
+    ]
    }
   },
   "553": {
@@ -597,7 +951,7 @@
     "Popovice",
     "Jankov, Odlochovice"
    ],
-   "note": "Benešov, Terminál – Bystřice – Popovice – Jankov – Jankov, Odlochovice. Every 2 hours: Benešov :35 even hours (8:35–16:35), Odlochovice :30 odd hours (13:30, 15:30); the bus turns at Odlochovice in 2 minutes. Off: Benešov 19:15; Odlochovice 18:00. Minutes from the pid.cz timetable valid from 13 Dec 2026: the data export lacks this line's weekday trips.",
+   "note": "Benešov, Terminál – Bystřice – Popovice – Jankov – Jankov, Odlochovice. Every 2 hours: Benešov :35 even hours (8:35–16:35), Odlochovice :36 odd hours (9:36–15:36); the bus turns at Odlochovice in 8 minutes. Off: Benešov 19:15; Odlochovice 18:00.",
    "sim": [
     {
      "name": "553",
@@ -614,12 +968,12 @@
        "fr": "Jankov, Odlochovice",
        "to": "Benešov, Terminál",
        "at": [
-        "15:30"
+        "15:36"
        ],
-       "lay": 2
+       "rt": 53
       }
      ],
-     "why": "Benešov 14:35 → Jankov, Odlochovice (51 min), Odlochovice 15:30 → Benešov (49 min, via Popovice); 2-minute turn at Odlochovice as in the timetable. One bus."
+     "why": "Benešov 14:35 → Jankov, Odlochovice (about 50 min), Odlochovice 15:36 → Benešov (53 min, via Popovice; arrives 16:29); 8 minutes at Odlochovice and 6 at Benešov, as in the timetable. One bus."
     }
    ],
    "stands": {
@@ -741,7 +1095,7 @@
     "Krhanice",
     "Jílové u Prahy, náměstí"
    ],
-   "note": "Benešov, Terminál – Týnec nad Sázavou – Krhanice – Kamenný Přívoz – Jílové u Prahy, náměstí, with Benešov – Týnec shorts. To Jílové hourly: Benešov :00 (14:00–17:00), Jílové :10 (14:10–16:10). Shorts: Benešov 13:35, 14:25, 15:30, 17:35; Týnec 14:13, 15:25, 16:05, 18:05. Two lines: 752 (Jílové) and 752 Týnec, each with its own road (752 via Úročnice and Krusičany, the shorts via Bukovany and Chlístov, Racek, osada, stops only 752 serves). Off: Benešov 13:05, 18:05; Jílové 12:50, 17:05, 18:04.",
+   "note": "Benešov, Terminál – Týnec nad Sázavou – Krhanice – Kamenný Přívoz – Jílové u Prahy, náměstí, with Benešov – Týnec shorts. To Jílové hourly: Benešov :00 (14:00–17:00), Jílové :10 (14:10–16:10). Shorts: Benešov 13:35, 14:25, 15:30, 17:35; Týnec 14:13, 15:25, 16:05, 18:05. The shorts are run by buses that change line at Týnec (PID's vehicle blocks and the live map of 15 Dec, the same on 2 and 3 Nov): Benešov 14:25 goes on as 485 (card 485, 752 + 485 + 488), 15:30 as 485 to Chářovice and back as 752 16:05 (752 + 485, on this card), 17:35 is the 753 bus from Neveklov (card 753, 753 + 752); Týnec 15:25 and 18:05 are 753 buses going on (card 753, 753 Týnec and 753 Netvořice). The shorts run via Bukovany and Chlístov, Racek, osada, stops only they serve. Off: Benešov 13:05, 18:05; Jílové 12:50, 17:05, 18:04.",
    "sim": [
     {
      "name": "752",
@@ -765,41 +1119,109 @@
      "why": "Benešov :00 → Jílové u Prahy, náměstí (52 min, via Úročnice, Krusičany, Týnec and Krhanice), Jílové :10 → Benešov (55 min). 3 buses."
     },
     {
-     "name": "752 Týnec",
-     "every": 120,
+     "name": "752 + 485",
+     "every": 480,
      "legs": [
       {
        "fr": "Benešov, Terminál",
        "to": "Týnec nad Sázavou, železniční stanice",
        "at": [
-        "14:25",
         "15:30"
        ],
-       "notvia": [
-        "Jílové u Prahy, náměstí",
-        "Krhanice"
+       "lines": [
+        "752"
        ],
-       "stops_via": [
-        "Chlístov, Racek, osada"
+       "rt": 19,
+       "stops": [
+        "Benešov, Terminál",
+        "Benešov, Máchova",
+        "Chlístov",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Bukovany, rozcestí",
+        "Bukovany [BN]",
+        "Týnec nad Sázavou, škola",
+        "Týnec nad Sázavou, železniční stanice"
+       ],
+       "through": true,
+       "window": [
+        "15:30",
+        "15:31"
+       ]
+      },
+      {
+       "fr": "Týnec nad Sázavou, železniční stanice",
+       "to": "Chářovice, II",
+       "at": [
+        "15:50"
+       ],
+       "lines": [
+        "485"
+       ],
+       "rt": 5,
+       "stops": [
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, kulturní dům",
+        "Chářovice, I",
+        "Chářovice, II"
+       ],
+       "lay": 0,
+       "window": [
+        "15:50",
+        "15:51"
+       ]
+      },
+      {
+       "fr": "Chářovice, II",
+       "to": "Týnec nad Sázavou, železniční stanice",
+       "at": [
+        "15:55"
+       ],
+       "lines": [
+        "485"
+       ],
+       "rt": 5,
+       "stops": [
+        "Chářovice, II",
+        "Chářovice, I",
+        "Týnec nad Sázavou, kulturní dům",
+        "Týnec nad Sázavou, železniční stanice"
+       ],
+       "lay": 0,
+       "window": [
+        "15:55",
+        "15:56"
        ]
       },
       {
        "fr": "Týnec nad Sázavou, železniční stanice",
        "to": "Benešov, Terminál",
        "at": [
-        "15:25",
         "16:05"
        ],
-       "notvia": [
-        "Jílové u Prahy, náměstí",
-        "Krhanice"
+       "lines": [
+        "752"
        ],
-       "stops_via": [
-        "Bukovany [BN]"
+       "rt": 20,
+       "stops": [
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, škola",
+        "Bukovany [BN]",
+        "Bukovany, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Chlístov",
+        "Benešov, Máchova",
+        "Benešov, Terminál"
+       ],
+       "window": [
+        "16:05",
+        "16:06"
        ]
       }
      ],
-     "why": "Benešov 14:25 and 15:30 → Týnec nad Sázavou, železniční stanice (23 min, via Bukovany and Chlístov, Racek, osada as the 14:25 runs), Týnec 15:25 and 16:05 → Benešov (20 min, via Bukovany). 2 buses."
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7840 on 15 Dec): Benešov, Terminál 15:30 → Týnec nad Sázavou as 752 (19 min), on as 485 → Chářovice, II and back (15:50 → 15:55 → 16:00), on as 752 16:05 → Benešov (20 min). Every 480, 1 bus.",
+     "stop_list": true
     }
    ],
    "stands": {
@@ -822,17 +1244,76 @@
     "Netvořice",
     "Neveklov"
    ],
-   "note": "Benešov – Týnec nad Sázavou – Lešany – Kamenný Přívoz – Netvořice – Neveklov, a school line of single trips. The one afternoon round Benešov – Neveklov is 14:30 → 15:56 and Neveklov 15:57 → Benešov 17:25: every 240, one bus. It is the only service of Brodce, Zbořený Kostelec, Pecerady, Lešany, Brejlov, Kamenný Přívoz, Hostěradice and Neveklov, Ouštice. Listed: Benešov → Týnec 13:35, → Netvořice 16:35, 18:30; Týnec → Neveklov 13:30, → Benešov 14:30, 15:35; Neveklov → Týnec 14:37; Netvořice → Týnec 17:44; Netvořice → Benešov 12:43 (passes Týnec 13:05).",
+   "note": "Benešov – Týnec nad Sázavou – Lešany – Kamenný Přívoz – Netvořice – Neveklov, a school line of single trips. The one afternoon round Benešov – Neveklov is 14:30 → 15:56 and Neveklov 15:57 → Benešov 17:25: every 240, one bus. It is the only service of Brodce, Zbořený Kostelec, Pecerady, Lešany, Brejlov, Kamenný Přívoz, Hostěradice and Neveklov, Ouštice. Listed: Benešov → Týnec 13:35, → Netvořice 16:35, 18:30; Týnec → Neveklov 13:30, → Benešov 14:30, 15:35; Neveklov → Týnec 14:37; Netvořice → Týnec 17:44; Netvořice → Benešov 12:43 (passes Týnec 13:05). Its buses change line at Týnec and Benešov (PID's vehicle blocks, live map of 2 Nov, 3 Nov and 15 Dec): three Simutrans lines on this card, 753 + 752 (the afternoon round, then 752 17:35 to Týnec), 753 Týnec (Týnec 13:30 → Neveklov → Týnec, on as 752 15:25 to Benešov) and 753 Netvořice (Benešov 16:35 → Netvořice → Týnec, on as 752 18:05 to Benešov). The Týnec 15:35 → Benešov is on card 485 (488 + 485 + 755).",
    "sim": [
     {
-     "name": "753",
-     "every": 240,
+     "name": "753 + 752",
+     "every": 480,
      "legs": [
       {
        "fr": "Benešov, Terminál",
        "to": "Neveklov",
        "at": [
         "14:30"
+       ],
+       "lines": [
+        "753"
+       ],
+       "rt": 86,
+       "stops": [
+        "Benešov, Terminál",
+        "Benešov, Máchova",
+        "Chlístov",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Bukovany, rozcestí",
+        "Týnec nad Sázavou, Pecerady, železniční stanice",
+        "Týnec nad Sázavou, Pecerady, Jednota",
+        "Týnec nad Sázavou, Pecerady, hřiště",
+        "Týnec nad Sázavou, Pecerady, Podhajský ryb.",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Zbořený Kostelec",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, škola",
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, kulturní dům",
+        "Týnec nad Sázavou, pila",
+        "Týnec nad Sázavou, Podělusy",
+        "Lešany, Brejlov",
+        "Lešany, rozcestí Vazovnice",
+        "Lešany, Břežany",
+        "Lešany, Obecní úřad",
+        "Lešany",
+        "Lešany, Obecní úřad",
+        "Lešany, Břežany",
+        "Netvořice, u vrby",
+        "Netvořice, škola",
+        "Lešany, Nová Ves, rozcestí",
+        "Kamenný Přívoz, Kašparka",
+        "Kamenný Přívoz, pošta",
+        "Kamenný Přívoz, Hostěradice, dom.důch.",
+        "Kamenný Přívoz, Hostěradice",
+        "Kamenný Přívoz, Hostěradice, dom.důch.",
+        "Kamenný Přívoz, pošta",
+        "Kamenný Přívoz, Kašparka",
+        "Lešany, Nová Ves, rozcestí",
+        "Netvořice",
+        "Netvořice, rozcestí Břežany",
+        "Netvořice, Vojtěchov",
+        "Chleby, rozcestí",
+        "Netvořice, Dunávice",
+        "Chrášťany, Soběšovice",
+        "Neveklov, Ouštice",
+        "Neveklov, Borovka, rozcestí",
+        "Neveklov, Tloskov, SÚS",
+        "Neveklov, Tloskov",
+        "Neveklov"
+       ],
+       "window": [
+        "14:30",
+        "14:31"
        ]
       },
       {
@@ -840,21 +1321,383 @@
        "to": "Benešov, Terminál",
        "at": [
         "15:57"
+       ],
+       "lines": [
+        "753"
+       ],
+       "rt": 88,
+       "stops": [
+        "Neveklov",
+        "Neveklov, Tloskov",
+        "Neveklov, Tloskov, SÚS",
+        "Neveklov, Borovka, rozcestí",
+        "Neveklov, Ouštice",
+        "Chrášťany, Soběšovice",
+        "Netvořice, Dunávice",
+        "Chleby, rozcestí",
+        "Netvořice, Vojtěchov",
+        "Netvořice, škola",
+        "Netvořice",
+        "Lešany, Nová Ves, rozcestí",
+        "Kamenný Přívoz, Kašparka",
+        "Kamenný Přívoz, pošta",
+        "Kamenný Přívoz, Hostěradice, dom.důch.",
+        "Kamenný Přívoz, Hostěradice",
+        "Kamenný Přívoz, Hostěradice, dom.důch.",
+        "Kamenný Přívoz, pošta",
+        "Kamenný Přívoz, Kašparka",
+        "Lešany, Nová Ves, rozcestí",
+        "Netvořice, rozcestí Břežany",
+        "Netvořice, u vrby",
+        "Lešany, Břežany",
+        "Lešany, Obecní úřad",
+        "Lešany",
+        "Lešany, Obecní úřad",
+        "Lešany, Břežany",
+        "Lešany, rozcestí Vazovnice",
+        "Lešany, Brejlov",
+        "Týnec nad Sázavou, Podělusy",
+        "Týnec nad Sázavou, pila",
+        "Týnec nad Sázavou, kulturní dům",
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, škola",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Zbořený Kostelec",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, Pecerady, Podhajský ryb.",
+        "Týnec nad Sázavou, Pecerady, hřiště",
+        "Týnec nad Sázavou, Pecerady, Jednota",
+        "Týnec nad Sázavou, Pecerady, železniční stanice",
+        "Bukovany, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Chlístov",
+        "Benešov, Máchova",
+        "Benešov, Terminál"
+       ],
+       "lay": 1,
+       "window": [
+        "15:57",
+        "15:58"
+       ]
+      },
+      {
+       "fr": "Benešov, Terminál",
+       "to": "Týnec nad Sázavou, železniční stanice",
+       "at": [
+        "17:35"
+       ],
+       "lines": [
+        "752"
+       ],
+       "rt": 17,
+       "stops": [
+        "Benešov, Terminál",
+        "Benešov, Máchova",
+        "Chlístov",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Bukovany, rozcestí",
+        "Bukovany [BN]",
+        "Týnec nad Sázavou, škola",
+        "Týnec nad Sázavou, železniční stanice"
+       ],
+       "window": [
+        "17:35",
+        "17:36"
+       ]
+      },
+      {
+       "fr": "Týnec nad Sázavou, železniční stanice",
+       "to": "Benešov, Terminál",
+       "untimed": true,
+       "rt": 20,
+       "stops": [
+        "Týnec nad Sázavou, železniční stanice",
+        "Benešov, Terminál"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real one runs (live map of 2 Nov, 3 Nov and 15 Dec, bus 7888): Benešov, Terminál 14:30 → Týnec → Kamenný Přívoz → Neveklov as 753 (86 min), back 15:57 → Benešov (88 min), 10 min there, on as 752 17:35 → Týnec nad Sázavou (17 min). Everyone gets off there (All off) and the bus runs empty to Benešov (about 20 min). Every 480, 1 bus.",
+     "stop_list": true
+    },
+    {
+     "name": "753 Týnec",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Týnec nad Sázavou, železniční stanice",
+       "to": "Neveklov",
+       "at": [
+        "13:30"
+       ],
+       "lines": [
+        "753"
+       ],
+       "rt": 60,
+       "stops": [
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, kulturní dům",
+        "Chářovice, I",
+        "Chářovice, II",
+        "Chářovice, I",
+        "Týnec nad Sázavou, pila",
+        "Týnec nad Sázavou, Podělusy",
+        "Lešany, Brejlov",
+        "Lešany, rozcestí Vazovnice",
+        "Lešany, Břežany",
+        "Lešany, Obecní úřad",
+        "Lešany",
+        "Lešany, Obecní úřad",
+        "Lešany, Břežany",
+        "Netvořice, u vrby",
+        "Netvořice, škola",
+        "Lešany, Nová Ves, rozcestí",
+        "Kamenný Přívoz, Kašparka",
+        "Kamenný Přívoz, pošta",
+        "Kamenný Přívoz, Hostěradice, dom.důch.",
+        "Kamenný Přívoz, Hostěradice",
+        "Kamenný Přívoz, Hostěradice, dom.důch.",
+        "Kamenný Přívoz, pošta",
+        "Kamenný Přívoz, Kašparka",
+        "Lešany, Nová Ves, rozcestí",
+        "Netvořice",
+        "Netvořice, Tuchyně, rozcestí",
+        "Neveklov, Dalešice, rozcestí",
+        "Netvořice, Radějovice, rozcestí",
+        "Netvořice, Všetice",
+        "Neveklov, rozcestí Prchovka",
+        "Neveklov, Borovka",
+        "Neveklov, Tloskov, SÚS",
+        "Neveklov, Tloskov",
+        "Neveklov"
+       ],
+       "window": [
+        "13:30",
+        "13:31"
+       ]
+      },
+      {
+       "fr": "Neveklov",
+       "to": "Týnec nad Sázavou, železniční stanice",
+       "at": [
+        "14:37"
+       ],
+       "lines": [
+        "753"
+       ],
+       "rt": 41,
+       "stops": [
+        "Neveklov",
+        "Neveklov, Tloskov",
+        "Neveklov, Tloskov, SÚS",
+        "Neveklov, Borovka, rozcestí",
+        "Neveklov, Ouštice",
+        "Chrášťany, Soběšovice",
+        "Netvořice, Dunávice",
+        "Chleby, rozcestí",
+        "Netvořice, Vojtěchov",
+        "Netvořice, škola",
+        "Netvořice",
+        "Netvořice, rozcestí Břežany",
+        "Netvořice, u vrby",
+        "Lešany, Břežany",
+        "Lešany, Obecní úřad",
+        "Lešany",
+        "Lešany, Obecní úřad",
+        "Lešany, Břežany",
+        "Lešany, rozcestí Vazovnice",
+        "Lešany, Brejlov",
+        "Týnec nad Sázavou, Podělusy",
+        "Týnec nad Sázavou, pila",
+        "Týnec nad Sázavou, kulturní dům",
+        "Týnec nad Sázavou, železniční stanice"
+       ],
+       "window": [
+        "14:37",
+        "14:38"
+       ]
+      },
+      {
+       "fr": "Týnec nad Sázavou, železniční stanice",
+       "to": "Benešov, Terminál",
+       "at": [
+        "15:25"
+       ],
+       "lines": [
+        "752"
+       ],
+       "rt": 20,
+       "stops": [
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, škola",
+        "Bukovany [BN]",
+        "Bukovany, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Chlístov",
+        "Benešov, Máchova",
+        "Benešov, Terminál"
+       ],
+       "window": [
+        "15:25",
+        "15:26"
+       ]
+      },
+      {
+       "fr": "Benešov, Terminál",
+       "to": "Týnec nad Sázavou, železniční stanice",
+       "untimed": true,
+       "rt": 20,
+       "stops": [
+        "Benešov, Terminál",
+        "Týnec nad Sázavou, železniční stanice"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7857 on 15 Dec): Týnec nad Sázavou 13:30 → Kamenný Přívoz → Neveklov as 753 (60 min), 753 14:37 → Týnec (41 min), on as 752 15:25 → Benešov (20 min). Everyone gets off at Benešov (All off) and the bus runs empty to Týnec (about 20 min). Every 480, 1 bus.",
+     "stop_list": true
+    },
+    {
+     "name": "753 Netvořice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Benešov, Terminál",
+       "to": "Netvořice",
+       "at": [
+        "16:35"
+       ],
+       "lines": [
+        "753"
+       ],
+       "rt": 55,
+       "stops": [
+        "Benešov, Terminál",
+        "Benešov, Máchova",
+        "Chlístov",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Bukovany, rozcestí",
+        "Týnec nad Sázavou, Pecerady, železniční stanice",
+        "Týnec nad Sázavou, Pecerady, Jednota",
+        "Týnec nad Sázavou, Pecerady, hřiště",
+        "Týnec nad Sázavou, Pecerady, Podhajský ryb.",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Zbořený Kostelec",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, škola",
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, kulturní dům",
+        "Chářovice, I",
+        "Chářovice, II",
+        "Chářovice, I",
+        "Týnec nad Sázavou, pila",
+        "Týnec nad Sázavou, Podělusy",
+        "Lešany, Brejlov",
+        "Lešany, rozcestí Vazovnice",
+        "Lešany, Břežany",
+        "Lešany, Obecní úřad",
+        "Lešany",
+        "Lešany, Obecní úřad",
+        "Lešany, Břežany",
+        "Netvořice, u vrby",
+        "Netvořice, škola",
+        "Netvořice"
+       ],
+       "window": [
+        "16:35",
+        "16:36"
+       ]
+      },
+      {
+       "fr": "Netvořice",
+       "to": "Týnec nad Sázavou, železniční stanice",
+       "at": [
+        "17:44"
+       ],
+       "lines": [
+        "753"
+       ],
+       "rt": 21,
+       "stops": [
+        "Netvořice",
+        "Netvořice, rozcestí Břežany",
+        "Netvořice, u vrby",
+        "Lešany, Břežany",
+        "Lešany, Obecní úřad",
+        "Lešany",
+        "Lešany, Obecní úřad",
+        "Lešany, Břežany",
+        "Lešany, rozcestí Vazovnice",
+        "Lešany, Brejlov",
+        "Týnec nad Sázavou, Podělusy",
+        "Týnec nad Sázavou, pila",
+        "Týnec nad Sázavou, kulturní dům",
+        "Týnec nad Sázavou, železniční stanice"
+       ],
+       "through": true,
+       "window": [
+        "17:44",
+        "17:45"
+       ]
+      },
+      {
+       "fr": "Týnec nad Sázavou, železniční stanice",
+       "to": "Benešov, Terminál",
+       "at": [
+        "18:05"
+       ],
+       "lines": [
+        "752"
+       ],
+       "rt": 18,
+       "stops": [
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, škola",
+        "Týnec nad Sázavou, Krusičanská",
+        "Týnec nad Sázavou, Krusičany, rozcestí",
+        "Benešov, Úročnice, rozcestí Hrusice",
+        "Benešov, Úročnice",
+        "Chlístov",
+        "Benešov, Máchova",
+        "Benešov, Terminál"
+       ],
+       "lay": 0,
+       "window": [
+        "18:05",
+        "18:06"
        ]
       }
      ],
-     "why": "Benešov 14:30 → Neveklov (86 min, via Bukovany, rozcestí, Brodce, Zbořený Kostelec, Týnec, Lešany, Kamenný Přívoz, Hostěradice and Netvořice), Neveklov 15:57 → Benešov (88 min, via Netvořice, Lešany, Týnec, Pecerady). One bus."
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7855 on 15 Dec): Benešov, Terminál 16:35 → Týnec → Netvořice as 753 (55 min), 753 17:44 → Týnec (21 min), on as 752 18:05 → Benešov (18 min). Every 480, 1 bus.",
+     "stop_list": true
     }
    ],
    "stands": {
     "Benešov, Terminál": {
      "Neveklov": "6a",
-     "arrive": "arrives at Benešov, Terminál, stand 15b"
+     "arrive": "arrives at Benešov, Terminál, stand 15b",
+     "Jílové u Prahy, náměstí": "6a",
+     "Týnec nad Sázavou, železniční stanice": "6a",
+     "Netvořice": "6a"
     },
     "Neveklov": {
      "Benešov, Terminál": "A2",
-     "arrive": "arrives at Neveklov, stand B2"
+     "arrive": "arrives at Neveklov, stand B2",
+     "Týnec nad Sázavou, železniční stanice": "A1"
     }
+   },
+   "stands_new": {
+    "Neveklov": [
+     "Týnec nad Sázavou, železniční stanice"
+    ]
    }
   },
   "755": {
@@ -865,7 +1708,7 @@
     "Rabyně, Měřín",
     "Rabyně, Měřín, zotavovna"
    ],
-   "note": "Benešov, Terminál – Václavice, Vatěkov – Neveklov – Stranný – Blažim – Jablonná – Rabyně, Měřín. Benešov – Neveklov trips 13:50, 15:20, 16:20, 18:05, 18:50 out, 12:45, 15:15, 18:30 back; through to Měřín 15:05 and 17:00 (to the zotavovna) out, Měřín 13:45 and 16:02 back. The buses sleep at Neveklov and Jablonná, so the afternoon sends more out of Benešov than come back (outstation): two lines at the inbound rate, 755 (Neveklov) and 755 Měřín, together Benešov 15:05 / 16:20 and Neveklov 15:15 / 16:33 every 2 hours. Off: Benešov 13:50, 15:20, 15:50 (to Jablonná), 18:05, 18:50; Neveklov 12:45, 18:30.",
+   "note": "Benešov, Terminál – Václavice, Vatěkov – Neveklov – Stranný – Blažim – Jablonná – Rabyně, Měřín. Benešov – Neveklov trips 13:50, 15:20, 16:20, 18:05, 18:50 out, 12:45, 15:15, 18:30 back; through to Měřín 15:05 and 17:00 (to the zotavovna) out, Měřín 13:45 and 16:02 back. The buses sleep at Neveklov and Jablonná, so the afternoon sends more out of Benešov than come back (outstation): two lines at the inbound rate, 755 (Neveklov) and 755 Měřín, together Benešov 15:05 / 16:20 and Neveklov 15:15 / 16:33 every 2 hours. Off: Benešov 13:50, 15:20, 15:50 (to Jablonná), 18:05, 18:50; Neveklov 12:45, 18:30. The 13:50 out of Benešov runs on at Neveklov as 756 (card 756, 756 + 755); the bus comes back as this line's 15:15. Its Měřín – zotavovna shuttle 14:40 / 14:48 is run by the 485 bus (card 485, 488 + 485 + 755).",
    "sim": [
     {
      "name": "755",
@@ -944,35 +1787,122 @@
     "Křečovice, Nahoruby",
     "Křečovice, Nová Živohošť"
    ],
-   "note": "Neveklov – Maršovice, Vráce – Křečovice – Nahoruby – Nová Živohošť, a school line of single trips. Its one afternoon round is Neveklov 14:12 → Nová Živohošť 14:51 (via Křečovice and Nahoruby) and Nová Živohošť 14:58 → Neveklov 15:15 (via Lhotka, u Švarců and Stranný): every 240, one bus, the only service of Křečovice, Nahoruby (3 stops), Dráha, Lhotka, u Švarců, Nová Živohošť, Vráce and Řehovice, rozcestí. Listed: 15:35 Neveklov → Strážovice and the Křečovice – Nahoruby / Nová Živohošť shuttles.",
+   "note": "Neveklov – Maršovice, Vráce – Křečovice – Nahoruby – Nová Živohošť, a school line of single trips. Its one afternoon round is Neveklov 14:12 → Nová Živohošť 14:51 (via Křečovice and Nahoruby) and Nová Živohošť 14:58 → Neveklov 15:15 (via Lhotka, u Švarců and Stranný): every 240, one bus, the only service of Křečovice, Nahoruby (3 stops), Dráha, Lhotka, u Švarců, Nová Živohošť, Vráce and Řehovice, rozcestí. Listed: 15:35 Neveklov → Strážovice and the Křečovice – Nahoruby / Nová Živohošť shuttles. Its afternoon round is run by a 755 bus from Benešov (PID's vehicle blocks: 755 13:50 Benešov → Neveklov, on as 756 14:12, back 14:58, on at Neveklov as 755 15:15 → Benešov): one Simutrans line, 756 + 755, on this card; the 15:15 back is 755's own slot, so 756 + 755 ends at Neveklov.",
    "sim": [
     {
-     "name": "756",
-     "every": 240,
+     "name": "756 + 755",
+     "every": 480,
      "legs": [
+      {
+       "fr": "Benešov, Terminál",
+       "to": "Neveklov",
+       "at": [
+        "13:50"
+       ],
+       "lines": [
+        "755"
+       ],
+       "rt": 20,
+       "stops": [
+        "Benešov, Terminál",
+        "Benešov, Konopišťská",
+        "Benešov, Konopiště",
+        "Václavice, Vatěkov, rozcestí",
+        "Václavice, Vatěkov",
+        "Václavice, Vatěkov, pod Chlumem",
+        "Neveklov, Přibyšice",
+        "Neveklov, rozcestí Černíkovice",
+        "Neveklov, Neštětice, rozcestí",
+        "Neveklov, Chvojínek, rozcestí",
+        "Neveklov"
+       ],
+       "window": [
+        "13:50",
+        "13:51"
+       ]
+      },
       {
        "fr": "Neveklov",
        "to": "Křečovice, Nová Živohošť",
        "at": [
         "14:12"
        ],
-       "rt": 39
+       "lines": [
+        "756"
+       ],
+       "rt": 39,
+       "stops": [
+        "Neveklov",
+        "Neveklov, Zavadilka",
+        "Maršovice, Vráce",
+        "Maršovice, Řehovice, rozcestí",
+        "Křečovice, Hořetice",
+        "Křečovice, Strážovice",
+        "Neveklov, Zádolí",
+        "Křečovice, Vlkonice",
+        "Křečovice, rozcestí Košťálka",
+        "Křečovice, Dráha",
+        "Křečovice",
+        "Křečovice, Krchleby",
+        "Křečovice, Nahoruby, rozcestí",
+        "Křečovice, Nahoruby",
+        "Křečovice, Nahoruby, Mlačina",
+        "Křečovice, Nová Živohošť"
+       ],
+       "lay": 2,
+       "window": [
+        "14:12",
+        "14:13"
+       ]
       },
       {
        "fr": "Křečovice, Nová Živohošť",
        "to": "Neveklov",
        "at": [
         "14:58"
+       ],
+       "lines": [
+        "756"
+       ],
+       "rt": 17,
+       "stops": [
+        "Křečovice, Nová Živohošť",
+        "Křečovice, Nahoruby, Mlačina",
+        "Křečovice, Nahoruby, rozcestí",
+        "Křečovice, Lhotka, u Švarců",
+        "Stranný, rozcestí",
+        "Stranný, Břevnice",
+        "Neveklov"
+       ],
+       "window": [
+        "14:58",
+        "14:59"
        ]
+      },
+      {
+       "fr": "Neveklov",
+       "to": "Benešov, Terminál",
+       "untimed": true,
+       "rt": 22,
+       "stops": [
+        "Neveklov",
+        "Benešov, Terminál"
+       ],
+       "empty": true
       }
      ],
-     "why": "Neveklov 14:12 → Křečovice, Nová Živohošť (39 min, via Vráce, Hořetice, Strážovice, Dráha, Křečovice and Nahoruby), Nová Živohošť 14:58 → Neveklov (17 min, via Nahoruby, Mlačina and Lhotka, u Švarců). The slots stand for these two real trips. One bus."
+     "why": "One line with 755, as the real bus runs (PID's vehicle blocks; bus 7877 on 15 Dec): Benešov, Terminál 13:50 → Neveklov as 755 (20 min), on as 756 at 14:12 → Křečovice → Nová Živohošť (39 min), 7 min there, back as 756 at 14:58 → Neveklov (17 min). The real bus goes on as 755 at 15:15 to Benešov; that slot is 755's own (Neveklov :15 in odd hours), so here everyone gets off at Neveklov (All off) and the bus runs empty to Benešov (about 22 min). Every 480, 1 bus.",
+     "stop_list": true
     }
    ],
    "stands": {
     "Neveklov": {
      "Křečovice, Nová Živohošť": "A1",
      "arrive": "arrives at Neveklov, stand B1"
+    },
+    "Benešov, Terminál": {
+     "Neveklov": "9a",
+     "arrive": "arrives at Benešov, Terminál, stand 15a"
     }
    }
   },
@@ -982,7 +1912,7 @@
     "Bystřice, železniční stanice"
    ],
    "anchor": "13:40",
-   "note": "Benešov – Konopiště – Bystřice, a sparse line: Benešov 9:20, 11:00, 13:20 and 16:20 (to Tvoršovice) out, Bystřice 10:12, 12:35, 15:20 back, and one Votice – Maršovice – Benešov trip each way (6:50, 16:10). Every 240 at the real 13:20 out / 15:20 back, one bus. Model hour set by hand to 13:40: the line's only afternoon round starts at 13:20, and the 16:00 window holds only the 16:20 short to Tvoršovice, which is off the pattern. It is the only service of Benešov, Ke Stadionu, Benica, Konopiště (Šiberna, sv. Anna, sádky) and Bystřice, Jarkovice.",
+   "note": "Benešov – Konopiště – Bystřice, a sparse line: Benešov 9:20, 11:00, 13:20 and 16:20 (to Tvoršovice) out, Bystřice 10:12, 12:35, 15:20 back, and one Votice – Maršovice – Benešov trip each way (6:50, 16:10). Every 240 at the real 13:20 out / 15:20 back, one bus. Model hour set by hand to 13:40: the line's only afternoon round starts at 13:20, and the 16:00 window holds only the 16:20 short to Tvoršovice, which is off the pattern. It is the only service of Benešov, Ke Stadionu, Benica, Konopiště (Šiberna, sv. Anna, sádky) and Bystřice, Jarkovice. The Maršovice – Votice trip 16:10 is a 759 bus from Strážovice going on (PID's vehicle block; it came from Neveklov as 756 15:35): Simutrans line 756 + 759 + 757, on this card.",
    "sim": [
     {
      "name": "757",
@@ -1004,12 +1934,115 @@
       }
      ],
      "why": "Benešov 13:20 → Bystřice, železniční stanice (28 min, via Konopiště, Jarkovice, Tvoršovice and Nesvačily), Bystřice 15:20 → Benešov (26 min): the slots stand for these real trips. One bus."
+    },
+    {
+     "name": "756 + 759 + 757",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Neveklov",
+       "to": "Křečovice, Strážovice",
+       "at": [
+        "15:35"
+       ],
+       "lines": [
+        "756"
+       ],
+       "rt": 14,
+       "stops": [
+        "Neveklov",
+        "Neveklov, Zavadilka",
+        "Maršovice, Vráce",
+        "Maršovice, Řehovice, rozcestí",
+        "Křečovice, Hořetice",
+        "Křečovice, Strážovice"
+       ],
+       "through": true,
+       "window": [
+        "15:35",
+        "15:36"
+       ]
+      },
+      {
+       "fr": "Křečovice, Strážovice",
+       "to": "Maršovice",
+       "at": [
+        "15:50"
+       ],
+       "lines": [
+        "759"
+       ],
+       "rt": 17,
+       "stops": [
+        "Křečovice, Strážovice",
+        "Křečovice, Hořetice",
+        "Křečovice, Hodětice",
+        "Vrchotovy Janovice, Sedlečko, rozcestí",
+        "Vrchotovy Janovice, Šebáňovice, rozcestí",
+        "Maršovice, Strnadice",
+        "Maršovice"
+       ],
+       "lay": 0,
+       "window": [
+        "15:50",
+        "15:51"
+       ]
+      },
+      {
+       "fr": "Maršovice",
+       "to": "Votice, autobusové stanoviště",
+       "at": [
+        "16:10"
+       ],
+       "lines": [
+        "757"
+       ],
+       "rt": 28,
+       "stops": [
+        "Maršovice",
+        "Maršovice, Strnadice",
+        "Vrchotovy Janovice, Šebáňovice, rozcestí",
+        "Vrchotovy Janovice, Šebáňovice",
+        "Vrchotovy Janovice, Mrvice",
+        "Vrchotovy Janovice, ZD",
+        "Vrchotovy Janovice, u sokolovny",
+        "Olbramovice, Křešice",
+        "Olbramovice, železniční stanice",
+        "Olbramovice, parcely",
+        "Olbramovice, Ves",
+        "Votice, rozcestí Mladoušov",
+        "Votice, Srbice",
+        "Votice, Pražská",
+        "Votice, autobusové stanoviště"
+       ],
+       "window": [
+        "16:10",
+        "16:11"
+       ]
+      },
+      {
+       "fr": "Votice, autobusové stanoviště",
+       "to": "Neveklov",
+       "untimed": true,
+       "rt": 35,
+       "stops": [
+        "Votice, autobusové stanoviště",
+        "Neveklov"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7905 on 15 Dec): Neveklov 15:35 → Křečovice, Strážovice as 756 (14 min), on as 759 15:50 → Maršovice (17 min), on as 757 16:10 → Votice, autobusové stanoviště (28 min). Everyone gets off at Votice (All off) and the bus runs back to Neveklov empty (about 35 min). Every 480, 1 bus.",
+     "stop_list": true
     }
    ],
    "stands": {
     "Benešov, Terminál": {
      "Bystřice, železniční stanice": "7",
      "arrive": "arrives at Benešov, Terminál, stand 15a"
+    },
+    "Neveklov": {
+     "Křečovice, Strážovice": "B1"
     }
    }
   },
@@ -1060,7 +2093,7 @@
     "Neveklov"
    ],
    "anchor": "15:00",
-   "note": "Benešov – Bystřice – Maršovice – Neveklov, plus Neveklov – Křečovice, Strážovice shorts. Benešov :04 hourly 14:04–16:04 (then 17:39), Neveklov 13:57, 14:57, 16:02; model hour set by hand to 15:00 (the 16:00 window holds one trip each way), every 120 with two slots each way, exact. The way back runs the 14:57 road via Jírovice, Kukačka, Tvoršovice and Zderadice (stops only 759 serves); the 16:02 really runs via Bystřice town (on 408, 558, 564). 759 Strážovice is the only service of Strnadice, Šebáňovice, rozcestí, Sedlečko, rozcestí and Hodětice.",
+   "note": "Benešov – Bystřice – Maršovice – Neveklov, plus Neveklov – Křečovice, Strážovice shorts. Benešov :04 hourly 14:04–16:04 (then 17:39), Neveklov 13:57, 14:57, 16:02; model hour set by hand to 15:00 (the 16:00 window holds one trip each way), every 120 with two slots each way, exact. The way back runs the 14:57 road via Jírovice, Kukačka, Tvoršovice and Zderadice (stops only 759 serves); the 16:02 really runs via Bystřice town (on 408, 558, 564). 759 Strážovice is the only service of Strnadice, Šebáňovice, rozcestí, Sedlečko, rozcestí and Hodětice. The 15:50 Strážovice → Maršovice goes on as 757 to Votice (card 757, 756 + 759 + 757).",
    "sim": [
     {
      "name": "759",
@@ -1462,7 +2495,7 @@
     "Zruč nad Sázavou, Sázavan"
    ],
    "anchor": "17:00",
-   "note": "Vlašim – Kladruby – Trhový Štěpánov – Soutice – Hulice – Zruč nad Sázavou. Hourly from 16:00: Vlašim :00 (16:00–18:00, 19:00 to Trhový Štěpánov), Zruč :40 (16:40–18:40); before that no fixed minute (Vlašim 13:10, 14:45; Zruč 12:45, 15:10). Model hour set by hand to 17:00, where the hourly pattern runs. The Trhový Štěpánov shorts (12:10, 12:34, 14:10, 14:39) are on 795's path.",
+   "note": "Vlašim – Kladruby – Trhový Štěpánov – Soutice – Hulice – Zruč nad Sázavou. Hourly from 16:00: Vlašim :00 (16:00–18:00, 19:00 to Trhový Štěpánov), Zruč :40 (16:40–18:40); before that no fixed minute (Vlašim 13:10, 14:45; Zruč 12:45, 15:10). The Vlašim 13:10 bus runs the 776 loop at Zruč (14:15 → 15:04, Kutnohorsko page) and goes back as 795 at 15:10 (PID's vehicle block): one Simutrans line, 795 + 776. Model hour set by hand to 17:00, where the hourly pattern runs. The Trhový Štěpánov shorts (12:10, 12:34, 14:10, 14:39) are on 795's path.",
    "sim": [
     {
      "name": "795",
@@ -1485,6 +2518,125 @@
       }
      ],
      "why": "Vlašim :00 → Zruč nad Sázavou, Sázavan (50 min), Zruč :40 → Vlašim (50 min). 3 buses."
+    },
+    {
+     "name": "795 + 776",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Vlašim, Terminál",
+       "to": "Zruč nad Sázavou, Sázavan",
+       "at": [
+        "13:10"
+       ],
+       "rt": 50,
+       "stops": [
+        "Vlašim, Terminál",
+        "Vlašim, obchodní centrum",
+        "Vlašim, Spořilov",
+        "Vlašim, hřbitov",
+        "Pavlovice, rozcestí",
+        "Pavlovice",
+        "Kladruby",
+        "Kladruby, rozcestí",
+        "Kladruby, rehab.ústav",
+        "Tehov, Kostelík",
+        "Trhový Štěpánov, Vlašimská",
+        "Trhový Štěpánov, náměstí",
+        "Trhový Štěpánov, na potoce",
+        "Soutice",
+        "Soutice, Kalná",
+        "Hulice",
+        "Hulice, úpravna",
+        "Zruč nad Sázavou, Nesměřice",
+        "Zruč nad Sázavou, prům.zóna Jih",
+        "Zruč nad Sázavou, náměstí",
+        "Zruč nad Sázavou, Na Pohoří",
+        "Zruč nad Sázavou, Sázavan"
+       ],
+       "window": [
+        "13:10",
+        "13:11"
+       ]
+      },
+      {
+       "fr": "Zruč nad Sázavou, Sázavan",
+       "to": "Zruč nad Sázavou, Sázavan",
+       "at": [
+        "14:15"
+       ],
+       "lines": [
+        "776"
+       ],
+       "rt": 49,
+       "stops": [
+        "Zruč nad Sázavou, Sázavan",
+        "Zruč nad Sázavou, Na Pohoří",
+        "Zruč nad Sázavou, náměstí",
+        "Horka II, Buda",
+        "Horka II, Onšovec, rozcestí",
+        "Horka II, Čejtice, rozcestí",
+        "Vlastějovice, Milošovice, rozcestí",
+        "Vlastějovice, Kounice",
+        "Vlastějovice, Skala",
+        "Vlastějovice",
+        "Vlastějovice, Volavá Lhota",
+        "Vlastějovice, Pavlovice",
+        "Pertoltice, Machovice",
+        "Pertoltice",
+        "Pertoltice, Laziště, rozcestí",
+        "Dolní Pohleď, Měchonice",
+        "Dolní Pohleď, závod",
+        "Dolní Pohleď",
+        "Zruč nad Sázavou, náměstí",
+        "Zruč nad Sázavou, Na Pohoří",
+        "Zruč nad Sázavou, Sázavan"
+       ],
+       "window": [
+        "14:15",
+        "14:16"
+       ]
+      },
+      {
+       "fr": "Zruč nad Sázavou, Sázavan",
+       "to": "Vlašim, Terminál",
+       "at": [
+        "15:10"
+       ],
+       "rt": 50,
+       "stops": [
+        "Zruč nad Sázavou, Sázavan",
+        "Zruč nad Sázavou, Na Pohoří",
+        "Zruč nad Sázavou, náměstí",
+        "Zruč nad Sázavou, prům.zóna Jih",
+        "Zruč nad Sázavou, Nesměřice",
+        "Hulice, úpravna",
+        "Hulice",
+        "Soutice, Kalná",
+        "Soutice",
+        "Trhový Štěpánov, na potoce",
+        "Trhový Štěpánov, náměstí",
+        "Trhový Štěpánov, Vlašimská",
+        "Tehov, Kostelík",
+        "Kladruby, rehab.ústav",
+        "Kladruby, rozcestí",
+        "Kladruby",
+        "Pavlovice",
+        "Pavlovice, rozcestí",
+        "Vlašim, hřbitov",
+        "Vlašim, Spořilov",
+        "Vlašim, U kozla",
+        "Vlašim, obchodní centrum",
+        "Vlašim, Terminál"
+       ],
+       "window": [
+        "15:10",
+        "15:11"
+       ]
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7828 on 15 Dec, 2 Nov and 3 Nov): Vlašim, Terminál 13:10 → Trhový Štěpánov → Soutice → Hulice → Zruč nad Sázavou, Sázavan 14:00 as 795 (50 min); 15 min there, the 776 loop at 14:15 → Horka II → Vlastějovice → Pertoltice → Dolní Pohleď → Zruč 15:04 (49 min); 6 min there, back as 795 at 15:10 → Vlašim 16:00 (50 min). Both 795 trips are off the hourly pattern, which starts at 16:00. Every 480, 1 bus. The only service of Vlastějovice and Pertoltice, Machovice besides 776 + 778 (Kutnohorsko page)."
     }
    ]
   },
@@ -1557,7 +2709,7 @@
     "Čechtice",
     "Dolní Kralovice"
    ],
-   "note": "Vlašim – Borovnice – Čechtice – Křivsoudov – Studený – Dolní Kralovice, with Vlašim – Čechtice shorts. Roughly hourly from Vlašim, alternating: to Dolní Kralovice at :15 in odd hours (13:15–17:15), to Čechtice at :20 in even hours (14:20, 16:20; 18:40 off). Back: Dolní Kralovice :01 odd hours (17:01, 19:01; 12:57 and 14:57 four minutes off), Čechtice :22 even hours (14:22, 16:22). One line per destination. Off the pattern: Vlašim 15:30 to Čechtice.",
+   "note": "Vlašim – Borovnice – Čechtice – Křivsoudov – Studený – Dolní Kralovice, with Vlašim – Čechtice shorts. Roughly hourly from Vlašim, alternating: to Dolní Kralovice at :15 in odd hours (13:15–17:15), to Čechtice at :20 in even hours (14:20, 16:20; 18:40 off). Back: Dolní Kralovice :01 odd hours (17:01, 19:01; 12:57 and 14:57 four minutes off), Čechtice :22 even hours (14:22, 16:22). One line per destination. Off the pattern: Vlašim 15:30 to Čechtice. The 15:30 to Čechtice goes on there as 843 to Mnichovice (PID's vehicle block): Simutrans line 842 + 843, card 843. At Dolní Kralovice the buses of 842, 846 and 847 change line in a pool (PID's vehicle blocks: 846 14:01 → 842 14:57, 842 17:15 → 847 18:04; 845 18:59 → 842 19:01): not one Simutrans line, because each of those trips is a slot of a built every-120 line (842, 846 + 847) and the swaps fall in different hours.",
    "sim": [
     {
      "name": "842",
@@ -1615,28 +2767,358 @@
     "Mnichovice",
     "Čechtice"
    ],
-   "note": "Vlašim – Kuňovice – Mnichovice – Strojetice – Křivsoudov – Čechtice, a sparse line: Vlašim 6:15, 10:15, 12:15, 14:45, 18:15; Čechtice 5:03, 6:57, 8:13, 13:12 (from škola), 15:48 (to Mnichovice), 17:13. Bent onto every 240 at its afternoon round, Vlašim 14:45 → Čechtice 15:23 and Čechtice 17:13 → Vlašim (13:12 is 1 min off the 13:13 repeat): one bus, the only service of Keblov, Mnichovice and Strojetice. Off: Vlašim 6:15, 10:15, 18:15 (30 min off the repeats) and 12:15; Čechtice 15:48 to Mnichovice.",
+   "note": "Vlašim – Kuňovice – Mnichovice – Strojetice – Křivsoudov – Čechtice, a sparse line: Vlašim 6:15, 10:15, 12:15, 14:45, 18:15; Čechtice 5:03, 6:57, 8:13, 13:12 (from škola), 15:48 (to Mnichovice), 17:13; the only service of Keblov, Mnichovice and Strojetice. Its bus runs 851 (Čechtice – Jeníkov, 13:35 and 15:25) between its trips (PID's vehicle block; bus 7870 on 15 Dec): Simutrans line 843 + 851, the afternoon course 12:15 → 18:53. The 15:48 Čechtice → Mnichovice is the 842 bus from Vlašim going on (PID's vehicle block): Simutrans line 842 + 843. The 13:12 from Čechtice, škola is another bus: Simutrans line 843 13:12. Off: Vlašim 6:15, 10:15.",
    "sim": [
     {
-     "name": "843",
-     "every": 240,
+     "name": "843 + 851",
+     "every": 480,
      "legs": [
       {
        "fr": "Vlašim, Terminál",
        "to": "Čechtice",
        "at": [
-        "14:45"
+        "12:15"
+       ],
+       "lines": [
+        "843"
+       ],
+       "rt": 38,
+       "stops": [
+        "Vlašim, Terminál",
+        "Vlašim, zbrojovka",
+        "Vlašim, Obora",
+        "Vlašim, Bolinka hájovna",
+        "Vlašim, Bolinka",
+        "Vlašim, Bolina, rozcestí",
+        "Miřetice, rozcestí",
+        "Kuňovice",
+        "Mnichovice",
+        "Keblov",
+        "Strojetice",
+        "Strojetice, u kovárny",
+        "Křivsoudov, u kostela",
+        "Křivsoudov",
+        "Čechtice"
+       ],
+       "window": [
+        "12:15",
+        "12:16"
        ]
+      },
+      {
+       "fr": "Čechtice",
+       "to": "Čechtice, Jeníkov",
+       "at": [
+        "13:35"
+       ],
+       "lines": [
+        "851"
+       ],
+       "rt": 26,
+       "stops": [
+        "Čechtice",
+        "Čechtice, škola",
+        "Čechtice, Otročice, rozcestí",
+        "Borovnice, rozcestí",
+        "Kuňovice",
+        "Miřetice",
+        "Chmelná",
+        "Pravonín",
+        "Čechtice, Dobříkovice",
+        "Čechtice, Nakvasovice",
+        "Čechtice, Jeníkov"
+       ],
+       "window": [
+        "13:35",
+        "13:36"
+       ]
+      },
+      {
+       "fr": "Čechtice, Jeníkov",
+       "to": "Vlašim, Terminál",
+       "untimed": true,
+       "rt": 30,
+       "stops": [
+        "Čechtice, Jeníkov",
+        "Vlašim, Terminál"
+       ],
+       "empty": true
+      },
+      {
+       "fr": "Vlašim, Terminál",
+       "to": "Čechtice",
+       "at": [
+        "14:45"
+       ],
+       "lines": [
+        "843"
+       ],
+       "rt": 38,
+       "stops": [
+        "Vlašim, Terminál",
+        "Vlašim, zbrojovka",
+        "Vlašim, Obora",
+        "Vlašim, Bolinka hájovna",
+        "Vlašim, Bolinka",
+        "Vlašim, Bolina, rozcestí",
+        "Miřetice, rozcestí",
+        "Kuňovice",
+        "Mnichovice",
+        "Keblov",
+        "Strojetice",
+        "Strojetice, u kovárny",
+        "Křivsoudov, u kostela",
+        "Křivsoudov",
+        "Čechtice"
+       ],
+       "window": [
+        "14:45",
+        "14:46"
+       ]
+      },
+      {
+       "fr": "Čechtice",
+       "to": "Čechtice, Jeníkov",
+       "at": [
+        "15:25"
+       ],
+       "lines": [
+        "851"
+       ],
+       "rt": 26,
+       "stops": [
+        "Čechtice",
+        "Čechtice, škola",
+        "Čechtice, Otročice, rozcestí",
+        "Borovnice, rozcestí",
+        "Kuňovice",
+        "Miřetice",
+        "Chmelná",
+        "Pravonín",
+        "Čechtice, Dobříkovice",
+        "Čechtice, Nakvasovice",
+        "Čechtice, Jeníkov"
+       ],
+       "lay": 2,
+       "window": [
+        "15:25",
+        "15:26"
+       ]
+      },
+      {
+       "fr": "Čechtice, Jeníkov",
+       "to": "Čechtice",
+       "untimed": true,
+       "rt": 10,
+       "stops": [
+        "Čechtice, Jeníkov",
+        "Čechtice"
+       ],
+       "empty": true
       },
       {
        "fr": "Čechtice",
        "to": "Vlašim, Terminál",
        "at": [
         "17:13"
+       ],
+       "lines": [
+        "843"
+       ],
+       "rt": 38,
+       "stops": [
+        "Čechtice",
+        "Křivsoudov",
+        "Křivsoudov, u kostela",
+        "Strojetice, u kovárny",
+        "Strojetice",
+        "Keblov",
+        "Mnichovice",
+        "Kuňovice",
+        "Miřetice, rozcestí",
+        "Vlašim, Bolina, rozcestí",
+        "Vlašim, Bolinka",
+        "Vlašim, Bolinka hájovna",
+        "Vlašim, Obora",
+        "Vlašim, zbrojovka",
+        "Vlašim, Terminál"
+       ],
+       "window": [
+        "17:13",
+        "17:14"
+       ]
+      },
+      {
+       "fr": "Vlašim, Terminál",
+       "to": "Čechtice",
+       "at": [
+        "18:15"
+       ],
+       "lines": [
+        "843"
+       ],
+       "rt": 38,
+       "stops": [
+        "Vlašim, Terminál",
+        "Vlašim, zbrojovka",
+        "Vlašim, Obora",
+        "Vlašim, Bolinka hájovna",
+        "Vlašim, Bolinka",
+        "Vlašim, Bolina, rozcestí",
+        "Miřetice, rozcestí",
+        "Kuňovice",
+        "Mnichovice",
+        "Keblov",
+        "Strojetice",
+        "Strojetice, u kovárny",
+        "Křivsoudov, u kostela",
+        "Křivsoudov",
+        "Čechtice"
+       ],
+       "window": [
+        "18:15",
+        "18:16"
+       ]
+      },
+      {
+       "fr": "Čechtice",
+       "to": "Vlašim, Terminál",
+       "untimed": true,
+       "rt": 38,
+       "stops": [
+        "Čechtice",
+        "Vlašim, Terminál"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus with 851, as the real one runs (PID's vehicle block; bus 7870 on 15 Dec, which ran 843 12:15, 851 13:35, 843 14:45 and 851 15:25): Vlašim, Terminál 12:15 → Čechtice as 843 (38 min), 851 13:35 → Čechtice, Jeníkov (26 min), empty to Vlašim; Vlašim 14:45 → Čechtice as 843, 2 min there, on as 851 15:25 → Jeníkov, empty to Čechtice; 843 17:13 → Vlašim, 18:15 → Čechtice, everyone off, empty to Vlašim. Every 480, 1 bus.",
+     "stop_list": true
+    },
+    {
+     "name": "842 + 843",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Vlašim, Terminál",
+       "to": "Čechtice",
+       "at": [
+        "15:30"
+       ],
+       "lines": [
+        "842"
+       ],
+       "rt": 18,
+       "stops": [
+        "Vlašim, Terminál",
+        "Vlašim, zbrojovka",
+        "Vlašim, Obora",
+        "Vlašim, Bolinka hájovna",
+        "Vlašim, Bolinka",
+        "Vlašim, Bolina, rozcestí",
+        "Miřetice, rozcestí",
+        "Kuňovice",
+        "Borovnice, rozcestí",
+        "Čechtice, Otročice, rozcestí",
+        "Čechtice, škola",
+        "Čechtice"
+       ],
+       "through": true,
+       "window": [
+        "15:30",
+        "15:31"
+       ]
+      },
+      {
+       "fr": "Čechtice",
+       "to": "Mnichovice",
+       "at": [
+        "15:48"
+       ],
+       "lines": [
+        "843"
+       ],
+       "rt": 20,
+       "stops": [
+        "Čechtice",
+        "Křivsoudov",
+        "Křivsoudov, u kostela",
+        "Strojetice, u kovárny",
+        "Strojetice",
+        "Keblov",
+        "Mnichovice"
+       ],
+       "lay": 0,
+       "window": [
+        "15:48",
+        "15:49"
+       ]
+      },
+      {
+       "fr": "Mnichovice",
+       "to": "Vlašim, Terminál",
+       "untimed": true,
+       "rt": 25,
+       "stops": [
+        "Mnichovice",
+        "Vlašim, Terminál"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block, the same on the live map of 2 Nov, 3 Nov and 15 Dec): Vlašim, Terminál 15:30 → Čechtice as 842 (18 min), on at once as 843 → Strojetice → Mnichovice (20 min). Everyone gets off there (All off) and the bus runs back to Vlašim empty (about 25 min). Every 480, 1 bus. The bus comes from Benešov as 426 (14:55 → Vlašim 15:25): that trip is one of 426 Benešov's three slots an hour, so it is not on this line.",
+     "stop_list": true
+    },
+    {
+     "name": "843 13:12",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Čechtice, škola",
+       "to": "Vlašim, Terminál",
+       "at": [
+        "13:12"
+       ],
+       "lines": [
+        "843"
+       ],
+       "rt": 39,
+       "stops": [
+        "Čechtice, škola",
+        "Čechtice",
+        "Křivsoudov",
+        "Křivsoudov, u kostela",
+        "Strojetice, u kovárny",
+        "Strojetice",
+        "Keblov",
+        "Mnichovice",
+        "Kuňovice",
+        "Miřetice, rozcestí",
+        "Vlašim, Bolina, rozcestí",
+        "Vlašim, Bolinka",
+        "Vlašim, Bolinka hájovna",
+        "Vlašim, Obora",
+        "Vlašim, zbrojovka",
+        "Vlašim, Terminál"
+       ],
+       "window": [
+        "13:12",
+        "13:13"
+       ]
+      },
+      {
+       "fr": "Vlašim, Terminál",
+       "to": "Čechtice, škola",
+       "untimed": true,
+       "rt": 35,
+       "empty": true,
+       "stops": [
+        "Vlašim, Terminál",
+        "Čechtice, škola"
        ]
       }
      ],
-     "why": "Vlašim 14:45 → Čechtice (38 min), Čechtice 17:13 → Vlašim (38 min), every 240. One bus."
+     "why": "One bus, as the real one runs (live map of 15 Dec, bus 7838, which then goes on as 842 15:15 from Vlašim): Čechtice, škola 13:12 → Čechtice → Křivsoudov → Strojetice → Mnichovice → Vlašim, Terminál (39 min). Everyone gets off there (All off) and the bus runs back empty (about 35 min). Every 480, 1 bus."
     }
    ]
   },
@@ -1646,7 +3128,7 @@
     "Trhový Štěpánov, městský úřad",
     "Loket, u dálnice"
    ],
-   "note": "Vlašim – Kladruby – Trhový Štěpánov – Keblov – Loket, u dálnice. Hourly: Vlašim :41 (12:41–14:41, 16:41), Loket :35 (13:35–15:35). Modelled at its anchor (14:10). The Trhový Štěpánov – Loket trips 17:35 / 18:02 are on its path.",
+   "note": "Vlašim – Kladruby – Trhový Štěpánov – Keblov – Loket, u dálnice. Hourly: Vlašim :41 (12:41–14:41, 16:41), Loket :35 (13:35–15:35). Modelled at its anchor (14:10). The Trhový Štěpánov – Loket trip 17:35 is on its path; the 18:02 back goes on at Loket, u dálnice as 846 18:32 to Dolní Kralovice (PID's vehicle block): Simutrans line 844 + 846, on this card.",
    "sim": [
     {
      "name": "844",
@@ -1668,12 +3150,85 @@
       }
      ],
      "why": "Vlašim :41 → Loket, u dálnice (44 min), Loket :35 → Vlašim (43 min), via Trhový Štěpánov, Sedmpány and Keblov. 2 buses."
+    },
+    {
+     "name": "844 + 846",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Trhový Štěpánov, městský úřad",
+       "to": "Loket, u dálnice",
+       "at": [
+        "18:02"
+       ],
+       "lines": [
+        "844"
+       ],
+       "rt": 23,
+       "stops": [
+        "Trhový Štěpánov, městský úřad",
+        "Trhový Štěpánov, mlýn",
+        "Trhový Štěpánov, Dubějovice",
+        "Trhový Štěpánov, Sedmpány",
+        "Trhový Štěpánov, Sedmpány, háj.",
+        "Keblov, u kostela",
+        "Keblov, háj.",
+        "Loket, Němčice",
+        "Bernartice, u dálnice",
+        "Bernartice",
+        "Loket, Brzotice",
+        "Loket, u dálnice"
+       ],
+       "window": [
+        "18:02",
+        "18:03"
+       ]
+      },
+      {
+       "fr": "Loket, u dálnice",
+       "to": "Dolní Kralovice",
+       "at": [
+        "18:32"
+       ],
+       "lines": [
+        "846"
+       ],
+       "rt": 10,
+       "stops": [
+        "Loket, u dálnice",
+        "Loket, Brzotice, rozcestí I",
+        "Dolní Kralovice, Střítež, rozcestí",
+        "Tomice",
+        "Tomice, u mostu",
+        "Dolní Kralovice, závod",
+        "Dolní Kralovice"
+       ],
+       "window": [
+        "18:32",
+        "18:33"
+       ]
+      },
+      {
+       "fr": "Dolní Kralovice",
+       "to": "Trhový Štěpánov, městský úřad",
+       "untimed": true,
+       "rt": 25,
+       "stops": [
+        "Dolní Kralovice",
+        "Trhový Štěpánov, městský úřad"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7793 on 15 Dec): Trhový Štěpánov 18:02 → Keblov → Loket, u dálnice as 844 (23 min), 7 min there, on as 846 at 18:32 → Dolní Kralovice (10 min). Everyone gets off there (All off) and the bus runs back to Trhový Štěpánov empty (about 25 min). Every 480, 1 bus.",
+     "stop_list": true
     }
    ],
    "stands": {
     "Loket, u dálnice": {
      "arrive": "arrives at Loket, u dálnice, stand A1",
-     "Vlašim, Terminál": "A1"
+     "Vlašim, Terminál": "A1",
+     "Dolní Kralovice": "A2"
     }
    }
   },
@@ -1683,17 +3238,17 @@
     "Loket, u dálnice",
     "Ledeč nad Sázavou, Husovo náměstí"
    ],
-   "note": "Dolní Kralovice – Loket, u dálnice – Bernartice – Hněvkovice – Kožlí – Ledeč nad Sázavou (Vysočina). Exactly hourly: Dolní Kralovice :17 (17:17 ends at Loket, u dálnice and runs on in the game), Ledeč :01, with a 3-minute turn at Ledeč.",
+   "note": "Dolní Kralovice – Loket, u dálnice – Bernartice – Hněvkovice – Kožlí – Ledeč nad Sázavou (Vysočina). Exactly hourly: Dolní Kralovice :17 (17:17 ends at Loket, u dálnice and runs on in the game), Ledeč :01, with a 3-minute turn at Ledeč and a 35-minute wait at Dolní Kralovice. In that wait the bus runs the 847 circle every 2 hours (Dolní Kralovice :44 in even hours, back :11, on as 846 :17; live map of 2 Nov, 3 Nov and 15 Dec, PID's vehicle block): two Simutrans lines, 846 (even :17) and 846 + 847 (odd :17 with the circle). On the live map the 14:44 circle is run by the 842 bus that arrives from Vlašim at 14:03 (it then goes on as 846 15:17, as in the game), and the 846 bus arriving 14:42 leaves as 842 at 14:57: the buses of 842, 846 and 847 change line at Dolní Kralovice in a pool. 842 stays its own line: its swaps fall in different hours (14:03 → 14:44, 18:03 → 18:04 847, and 845 18:59 → 842 19:01), and on its real minutes 842 leaves Vlašim twice and Dolní Kralovice three times in the afternoon (one more back than out); those swaps stay apart: each of their trips is a slot of a built every-120 line, so a joint line would type it twice, and the swaps differ from hour to hour. The 18:32 from Loket, u dálnice is an 844 bus going on (card 844, Simutrans line 844 + 846).",
    "sim": [
     {
      "name": "846",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Dolní Kralovice",
        "to": "Ledeč nad Sázavou, Husovo náměstí",
        "at": [
-        17
+        "14:17"
        ],
        "core_to": "Loket, u dálnice"
       },
@@ -1701,11 +3256,44 @@
        "fr": "Ledeč nad Sázavou, Husovo náměstí",
        "to": "Dolní Kralovice",
        "at": [
-        1
+        "15:01"
        ]
       }
      ],
-     "why": "Dolní Kralovice :17 → Ledeč nad Sázavou, Husovo náměstí (41 min), Ledeč :01 → Dolní Kralovice (41 min). 2 buses."
+     "why": "Dolní Kralovice :17 in even hours → Loket → Bernartice → Kožlí → Ledeč nad Sázavou (41 min), Ledeč :01 in odd hours back (41 min). Every 120, 1 bus; the other hour's bus is 846 + 847."
+    },
+    {
+     "name": "846 + 847",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Dolní Kralovice",
+       "to": "Ledeč nad Sázavou, Husovo náměstí",
+       "at": [
+        "13:17"
+       ],
+       "core_to": "Loket, u dálnice"
+      },
+      {
+       "fr": "Ledeč nad Sázavou, Husovo náměstí",
+       "to": "Dolní Kralovice",
+       "at": [
+        "14:01"
+       ]
+      },
+      {
+       "fr": "Dolní Kralovice",
+       "to": "Dolní Kralovice",
+       "at": [
+        "14:44"
+       ],
+       "lines": [
+        "847"
+       ]
+      }
+     ],
+     "why": "One line with 847, as the real buses run (live map of 2 Nov, 3 Nov and 15 Dec: 7836 847 12:44 → 846 13:17, 7842 847 14:44 → 846 15:17; PID's vehicle block: 846 16:01 Ledeč → Dolní Kralovice 16:42, on as 847 16:44): Dolní Kralovice :17 in odd hours → Ledeč (41 min), Ledeč :01 in even hours back (41 min), then in the 35-minute wait at Dolní Kralovice the 847 circle at :44 (27 min, Blažejovice – Snět – Šetějovice), and on as 846 at :17. Every 120, 1 bus.",
+     "stop_list": true
     }
    ],
    "timed_stops": [
@@ -1728,23 +3316,11 @@
     "Dolní Kralovice",
     "Snět"
    ],
-   "note": "Dolní Kralovice – Blažejovice – Snět – Šetějovice – Dolní Kralovice, a one-way circle (27 min). Afternoon 12:44, 14:44, 16:44 (every 2 hours) and 18:04. One bus every 120; the only service of its seven villages.",
-   "sim": [
-    {
-     "name": "847",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Dolní Kralovice",
-       "to": "Dolní Kralovice",
-       "at": [
-        "14:44"
-       ]
-      }
-     ],
-     "why": "Circle from Dolní Kralovice at :44 even hours (27 min round Snět and Šetějovice). One bus."
-    }
-   ]
+   "note": "Dolní Kralovice – Blažejovice – Snět – Šetějovice – Dolní Kralovice, a one-way circle (27 min). Afternoon 12:44, 14:44, 16:44 (every 2 hours) and 18:04; the only service of its seven villages. The circle is run by the 846 bus in its wait at Dolní Kralovice (it arrives from Ledeč at :42 and goes on as 846 at :17): typed on card 846, Simutrans line 846 + 847. On the live map the 14:44 and 18:04 circles are run by an 842 bus from Vlašim (14:03, 18:03), which goes on as 846: the 18:04 is the 18:44 slot of 846 + 847 in the game.",
+   "sim": [],
+   "game_todo": {
+    "100847 Čechtice,škola-Čechtice": "not needed: the 847 circle runs on 846 + 847 (card 846); move its bus there as the change list says, then delete it"
+   }
   },
   "848": {
    "core": [
@@ -1881,10 +3457,10 @@
     "Načeradec",
     "Mladá Vožice, autobusové stanoviště"
    ],
-   "note": "Mladá Vožice – Vilice – Načeradec – Pravonín – Kondrac – Vlašim (Jihočeský operator). Every 2 hours all day: Vlašim :55 odd hours, Mladá Vožice :00 even hours, exact; the bus turns at Vlašim in 5 minutes. Its arrivals at Vlašim (:50) meet 426 to Prague.",
+   "note": "Mladá Vožice – Vilice – Načeradec – Pravonín – Kondrac – Vlašim (Jihočeský operator). Every 2 hours all day: Vlašim :55 odd hours, Mladá Vožice :00 even hours, exact. Its arrivals at Vlašim (:50) meet 426 to Prague. The buses run on at Mladá Vožice as 453 to Tábor and back (live map of 2 Nov, 3 Nov and 15 Dec: Vlašim 14:55 → Mladá Vožice 15:39, on as 453 15:45 → Tábor, 453 16:45 → Mladá Vožice, on as 455 18:00 → Vlašim, bus 7514; 7507 the same two hours later): one Simutrans line, 455 + 453, every 120 with 2 buses. 453 keeps its other Tábor – Mladá Vožice trips.",
    "sim": [
     {
-     "name": "455",
+     "name": "455 + 453",
      "every": 120,
      "legs": [
       {
@@ -1892,17 +3468,50 @@
        "to": "Mladá Vožice, autobusové stanoviště",
        "at": [
         "14:55"
+       ],
+       "lines": [
+        "455"
+       ]
+      },
+      {
+       "fr": "Mladá Vožice, autobusové stanoviště",
+       "to": "Tábor, autobusové nádraží",
+       "at": [
+        "15:45"
+       ],
+       "lines": [
+        "453"
+       ],
+       "notvia": [
+        "Vlašim, Terminál"
+       ]
+      },
+      {
+       "fr": "Tábor, autobusové nádraží",
+       "to": "Mladá Vožice, autobusové stanoviště",
+       "at": [
+        "16:45"
+       ],
+       "lines": [
+        "453"
+       ],
+       "notvia": [
+        "Vlašim, Terminál"
        ]
       },
       {
        "fr": "Mladá Vožice, autobusové stanoviště",
        "to": "Vlašim, Terminál",
        "at": [
-        "16:00"
+        "18:00"
+       ],
+       "lines": [
+        "455"
        ]
       }
      ],
-     "why": "Vlašim 14:55 → Mladá Vožice, autobusové stanoviště (44 min), Mladá Vožice 16:00 → Vlašim (50 min). One bus."
+     "why": "One line with 453, as the real buses run (live map of 2 Nov, 3 Nov and 15 Dec; PID's vehicle block): Vlašim, Terminál :55 in odd hours → Mladá Vožice as 455 (44 min), 6 min there, on as 453 at :45 → Tábor (30 min), 30 min there, back as 453 at :45 → Mladá Vožice (30 min), 45 min there, on as 455 at :00 → Vlašim (50 min). Every 120, 2 buses (one round is 240 min): Vlašim 12:55, 14:55, 16:55, 18:55; Mladá Vožice 14:00, 16:00, 18:00; towards Tábor 15:45, 17:45; from Tábor 14:45, 16:45.",
+     "stop_list": true
     }
    ]
   },
@@ -1914,7 +3523,7 @@
     "Vlašim, zbrojovka"
    ],
    "anchor": "16:00",
-   "note": "Tábor – Ratibořské Hory – Mladá Vožice, every 30 minutes (Tábor :15 / :45, Mladá Vožice :15 / :45), the even-hour :15 out of Tábor running on to Vlašim (14:15, 16:15) and Vlašim :55 odd hours back (15:55, 17:55, passing Mladá Vožice at the even :45). Model hour set by hand to 16:00, where this holds; before 16:00 the Vlašim trips pass Mladá Vožice at 13:45 and 15:15. Two lines: 453 (three of the four 2-hour slots, Tábor – Mladá Vožice) and 453 Vlašim (the fourth). Off: Mladá Vožice 12:45, 14:45; Vlašim 12:55, 14:25.",
+   "note": "Tábor – Ratibořské Hory – Mladá Vožice, every 30 minutes (Tábor :15 / :45, Mladá Vožice :15 / :45), the even-hour :15 out of Tábor running on to Vlašim (14:15, 16:15) and Vlašim :55 odd hours back (15:55, 17:55, passing Mladá Vožice at the even :45). Model hour set by hand to 16:00, where this holds; before 16:00 the Vlašim trips pass Mladá Vožice at 13:45 and 15:15. Two lines: 453 (three of the four 2-hour slots, Tábor – Mladá Vožice) and 453 Vlašim (the fourth). Off: Mladá Vožice 12:45, 14:45; Vlašim 12:55, 14:25. The 455 buses from Vlašim run one 453 round in their wait at Mladá Vožice (15:45 → Tábor, 16:45 → Mladá Vožice, then 18:00 as 455 to Vlašim; 17:45 / 18:45 two hours on): those two slots are typed on card 455, Simutrans line 455 + 453, and 453 keeps Tábor :15 and :45 in odd hours, Mladá Vožice :15 in odd hours and :15 in even hours.",
    "sim": [
     {
      "name": "453",
@@ -1925,8 +3534,7 @@
        "to": "Mladá Vožice, autobusové stanoviště",
        "at": [
         "13:15",
-        "13:45",
-        "14:45"
+        "13:45"
        ],
        "notvia": [
         "Vlašim, Terminál"
@@ -1938,7 +3546,6 @@
        "to": "Tábor, autobusové nádraží",
        "at": [
         "15:15",
-        "15:45",
         "16:15"
        ],
        "notvia": [
@@ -1981,30 +3588,11 @@
     "Votice, autobusové stanoviště",
     "Olbramovice, železniční stanice"
    ],
-   "note": "Mladá Vožice – Slapsko – Neustupov – Votice – Olbramovice, železniční stanice. Exactly hourly: Mladá Vožice :30, Olbramovice :45, with a 4-minute turn at Mladá Vožice.",
-   "sim": [
-    {
-     "name": "452",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Mladá Vožice, autobusové stanoviště",
-       "to": "Olbramovice, železniční stanice",
-       "at": [
-        30
-       ]
-      },
-      {
-       "fr": "Olbramovice, železniční stanice",
-       "to": "Mladá Vožice, autobusové stanoviště",
-       "at": [
-        45
-       ]
-      }
-     ],
-     "why": "Mladá Vožice :30 → Olbramovice, železniční stanice (40 min, via Neustupov and Votice), Olbramovice :45 → Mladá Vožice (41 min). 2 buses."
-    }
-   ]
+   "note": "Mladá Vožice – Slapsko – Neustupov – Votice – Olbramovice, železniční stanice. Exactly hourly: Mladá Vožice :30, Olbramovice :45, with a 4-minute turn at Mladá Vožice. Its buses change line at Olbramovice with 459 (live maps of 2 Nov, 3 Nov and 15 Dec: 452 → 459 at 15:10 → 15:50, 16:10 → 16:50, 19:10 → 19:50; 459 → 452 at 15:05 → 15:45, 16:05 → 16:45), so 452 is typed on card 459, Simutrans line 459 + 452.",
+   "sim": [],
+   "game_todo": {
+    "100452 Mladá Vožice-Benešov": "not needed: 452 runs on 459 + 452 (card 459); move its buses there as the change list says, then delete it"
+   }
   },
   "459": {
    "core": [
@@ -2013,10 +3601,10 @@
     "Votice, autobusové stanoviště",
     "Olbramovice, železniční stanice"
    ],
-   "note": "Tábor – Chotoviny – Sudoměřice – Mezno – Miličín – Votice – Olbramovice, železniční stanice. Exactly hourly: Tábor :10, Olbramovice :50. The Votice – Miličín shorts (14:18, 14:30) are on its path.",
+   "note": "Tábor – Chotoviny – Sudoměřice – Mezno – Miličín – Votice – Olbramovice, železniční stanice. Exactly hourly: Tábor :10, Olbramovice :50. The Votice – Miličín shorts (14:18, 14:30) are on its path. At Olbramovice its buses change line with 452 (see 452): one Simutrans line, 459 + 452, on this card (459 has 28 stops, 452 26).",
    "sim": [
     {
-     "name": "459",
+     "name": "459 + 452",
      "every": 60,
      "legs": [
       {
@@ -2028,13 +3616,34 @@
       },
       {
        "fr": "Olbramovice, železniční stanice",
+       "to": "Mladá Vožice, autobusové stanoviště",
+       "at": [
+        45
+       ],
+       "lines": [
+        "452"
+       ]
+      },
+      {
+       "fr": "Mladá Vožice, autobusové stanoviště",
+       "to": "Olbramovice, železniční stanice",
+       "at": [
+        30
+       ],
+       "lines": [
+        "452"
+       ]
+      },
+      {
+       "fr": "Olbramovice, železniční stanice",
        "to": "Tábor, autobusové nádraží",
        "at": [
         50
        ]
       }
      ],
-     "why": "Tábor, autobusové nádraží :10 → Olbramovice, železniční stanice (55 min), Olbramovice :50 → Tábor (53 min). 3 buses."
+     "why": "One line with 452, as the real buses run: Tábor, autobusové nádraží :10 → Chotoviny → Mezno → Miličín → Votice → Olbramovice, železniční stanice (55 min), 40 min there, on as 452 at :45 → Votice → Neustupov → Mladá Vožice (41 min), Mladá Vožice :30 → Olbramovice (40 min), 40 min there, on as 459 at :50 → Tábor (53 min). Every 60, 5 buses (452 had 2 and 459 3): each bus goes round in 5 hours. Both lines lay over at Olbramovice every hour, and in the afternoon buses change line there (in the other hours each stays on its line; in the game every bus takes the whole circuit): on the live maps of 2 Nov, 3 Nov and 15 Dec the 452 buses from Mladá Vožice go on as 459 at 15:50, 16:50 and 19:50 (15 Dec: 7774, 7898, 7846) and the 459 buses from Tábor as 452 at 15:45 and 16:45 (7922, 7880).",
+     "stop_list": true
     }
    ]
   },
@@ -2272,21 +3881,156 @@
     "Mezno"
    ],
    "anchor": "14:30",
-   "note": "Miličín – Petrovice – Nové Dvory – Mezno – Miličín, a one-way circle (32 min): 11:15, 13:45, 14:45, 15:45. Hourly :45 at its afternoon trips (model hour set by hand to 14:30; the line ends at 16:17). The only service of Mezno and seven Miličín villages.",
+   "note": "Miličín – Petrovice – Nové Dvory – Mezno – Miličín, a one-way circle (32 min): 11:15, 13:45, 14:45, 15:45. Its bus runs 459 Miličín – Votice and back between the 13:45 and 14:45 circles (PID's vehicle blocks; bus 7802 on 15 Dec): Simutrans line 568 + 459, every 480 with the three afternoon circles. The only service of Mezno and seven Miličín villages.",
    "sim": [
     {
-     "name": "568",
-     "every": 60,
+     "name": "568 + 459",
+     "every": 480,
      "legs": [
       {
        "fr": "Miličín",
        "to": "Miličín",
        "at": [
-        45
+        "13:45"
+       ],
+       "lines": [
+        "568"
+       ],
+       "rt": 32,
+       "stops": [
+        "Miličín",
+        "Miličín, Podměští",
+        "Miličín, Záhoří",
+        "Miličín, Malovice",
+        "Miličín, rozcestí Malovice",
+        "Miličín, Petrovice",
+        "Miličín, Petrovice, Loučka",
+        "Miličín, Nové Dvory",
+        "Miličín, Nasavrky",
+        "Mezno, Mitrovice",
+        "Mezno, hl.silnice",
+        "Mezno",
+        "Mezno, Lažany",
+        "Miličín"
+       ],
+       "through": true,
+       "window": [
+        "13:45",
+        "13:46"
+       ]
+      },
+      {
+       "fr": "Miličín",
+       "to": "Votice, autobusové stanoviště",
+       "at": [
+        "14:18"
+       ],
+       "lines": [
+        "459"
+       ],
+       "rt": 9,
+       "stops": [
+        "Miličín",
+        "Smilkov, Oldřichovec",
+        "Votice, Buchov",
+        "Votice, Hostišov",
+        "Votice, Lidl",
+        "Votice, autobusové stanoviště"
+       ],
+       "lay": 0,
+       "window": [
+        "14:18",
+        "14:19"
+       ]
+      },
+      {
+       "fr": "Votice, autobusové stanoviště",
+       "to": "Miličín",
+       "at": [
+        "14:30"
+       ],
+       "lines": [
+        "459"
+       ],
+       "rt": 10,
+       "stops": [
+        "Votice, autobusové stanoviště",
+        "Votice, Lidl",
+        "Votice, Hostišov",
+        "Votice, Buchov",
+        "Smilkov, Oldřichovec",
+        "Miličín"
+       ],
+       "window": [
+        "14:30",
+        "14:31"
+       ]
+      },
+      {
+       "fr": "Miličín",
+       "to": "Miličín",
+       "at": [
+        "14:45"
+       ],
+       "lines": [
+        "568"
+       ],
+       "rt": 32,
+       "stops": [
+        "Miličín",
+        "Miličín, Podměští",
+        "Miličín, Záhoří",
+        "Miličín, Malovice",
+        "Miličín, rozcestí Malovice",
+        "Miličín, Petrovice",
+        "Miličín, Petrovice, Loučka",
+        "Miličín, Nové Dvory",
+        "Miličín, Nasavrky",
+        "Mezno, Mitrovice",
+        "Mezno, hl.silnice",
+        "Mezno",
+        "Mezno, Lažany",
+        "Miličín"
+       ],
+       "window": [
+        "14:45",
+        "14:46"
+       ]
+      },
+      {
+       "fr": "Miličín",
+       "to": "Miličín",
+       "at": [
+        "15:45"
+       ],
+       "lines": [
+        "568"
+       ],
+       "rt": 32,
+       "stops": [
+        "Miličín",
+        "Miličín, Podměští",
+        "Miličín, Záhoří",
+        "Miličín, Malovice",
+        "Miličín, rozcestí Malovice",
+        "Miličín, Petrovice",
+        "Miličín, Petrovice, Loučka",
+        "Miličín, Nové Dvory",
+        "Miličín, Nasavrky",
+        "Mezno, Mitrovice",
+        "Mezno, hl.silnice",
+        "Mezno",
+        "Mezno, Lažany",
+        "Miličín"
+       ],
+       "window": [
+        "15:45",
+        "15:46"
        ]
       }
      ],
-     "why": "Circle from Miličín at :45 (32 min, via Záhoří, Malovice, Petrovice, Nové Dvory, Nasavrky and Mezno). One bus."
+     "why": "One bus, as the real one runs (PID's vehicle blocks; bus 7802 on 15 Dec): the 568 circle Miličín 13:45 → Mezno → Miličín (32 min), on as 459 14:18 → Votice (9 min), 459 14:30 → Miličín (10 min), the circle again at 14:45 and 15:45. Every 480, 1 bus.",
+     "stop_list": true
     }
    ]
   },
@@ -2385,17 +4129,260 @@
     "Rabyně, Nová Rabyně",
     "Rabyně, Měřín"
    ],
-   "note": "Týnec nad Sázavou – Chleby – Netvořice – Rabyně (Nová Rabyně or Měřín), a school line of single trips. Afternoon: Týnec 14:50 → Nová Rabyně 15:32, Nová Rabyně 15:35 → Netvořice; Netvořice 14:20 → Měřín 14:40, Měřín 14:52 → Týnec 15:33. Every 240, one bus: 485 is the only service of Chleby, Netvořice, Maskovice, Nedvězí and Strážovna; its bus returns to Týnec untimed over its own stops. Listed: the Měřín round (Netvořice 14:20 → Měřín, Měřín 14:52 → Týnec; its stops are on 485, 488, 755 Měřín and X390), the Týnec – Chářovice shuttles and Jablonná – Vysoký Újezd 16:36 / 16:50.",
+   "note": "Týnec nad Sázavou – Chleby – Netvořice – Rabyně (Nová Rabyně or Měřín), a school line of single trips; the only service of Chleby, Netvořice, Maskovice, Nedvězí and Strážovna. Its afternoon trips are run by buses that come as 752 and 488 and go on as 488, 755 and 753 (PID's vehicle blocks; live map of 15 Dec): Simutrans lines 488 + 485 + 755 (Benešov 13:50 → Netvořice → Měřín → zotavovna → Měřín → Týnec → Benešov 16:05) and 752 + 485 + 488 (Benešov 14:25 → Týnec → Nová Rabyně → Netvořice → Benešov 16:24), on this card; the Chářovice shuttle 15:50 is on card 752 (752 + 485) and the 19:39 Netvořice → Měřín on card 488 (488 + 485). Listed: Jablonná – Vysoký Újezd 16:36 / 16:50.",
    "sim": [
     {
-     "name": "485",
-     "every": 240,
+     "name": "488 + 485 + 755",
+     "every": 480,
      "legs": [
+      {
+       "fr": "Benešov, Terminál",
+       "to": "Netvořice, pošta",
+       "at": [
+        "13:50"
+       ],
+       "lines": [
+        "488"
+       ],
+       "rt": 29,
+       "stops": [
+        "Benešov, Terminál",
+        "Benešov, Konopišťská",
+        "Benešov, Konopiště",
+        "Václavice, Vatěkov, rozcestí",
+        "Václavice, restaurace",
+        "Václavice, statek",
+        "Chrášťany [BN]",
+        "Chrášťany, Benice",
+        "Chrášťany, Soběšovice",
+        "Netvořice, Dunávice",
+        "Chleby, rozcestí",
+        "Netvořice, Vojtěchov",
+        "Netvořice, škola",
+        "Netvořice, pošta"
+       ],
+       "through": true,
+       "window": [
+        "13:50",
+        "13:51"
+       ]
+      },
+      {
+       "fr": "Netvořice, pošta",
+       "to": "Rabyně, Měřín",
+       "at": [
+        "14:20"
+       ],
+       "lines": [
+        "485"
+       ],
+       "rt": 20,
+       "stops": [
+        "Netvořice, pošta",
+        "Netvořice, Lhota, rozcestí",
+        "Vysoký Újezd [BN]",
+        "Rabyně, Nedvězí",
+        "Rabyně, Strážovna",
+        "Rabyně, rozcestí Blaženice",
+        "Rabyně, Blaženice",
+        "Neveklov, Jablonka",
+        "Neveklov, Jablonná",
+        "Rabyně, Měřín"
+       ],
+       "lay": 0,
+       "through": true,
+       "window": [
+        "14:20",
+        "14:21"
+       ]
+      },
+      {
+       "fr": "Rabyně, Měřín",
+       "to": "Rabyně, Měřín, zotavovna",
+       "at": [
+        "14:40"
+       ],
+       "lines": [
+        "755"
+       ],
+       "rt": 3,
+       "stops": [
+        "Rabyně, Měřín",
+        "Rabyně, Měřín, zotavovna"
+       ],
+       "lay": 0,
+       "window": [
+        "14:40",
+        "14:41"
+       ]
+      },
+      {
+       "fr": "Rabyně, Měřín, zotavovna",
+       "to": "Rabyně, Měřín",
+       "at": [
+        "14:48"
+       ],
+       "lines": [
+        "755"
+       ],
+       "rt": 4,
+       "stops": [
+        "Rabyně, Měřín, zotavovna",
+        "Rabyně, Měřín"
+       ],
+       "through": true,
+       "window": [
+        "14:48",
+        "14:49"
+       ]
+      },
+      {
+       "fr": "Rabyně, Měřín",
+       "to": "Týnec nad Sázavou, železniční stanice",
+       "at": [
+        "14:52"
+       ],
+       "lines": [
+        "485"
+       ],
+       "rt": 41,
+       "stops": [
+        "Rabyně, Měřín",
+        "Neveklov, Jablonná",
+        "Neveklov, Jablonka",
+        "Rabyně, Blaženice",
+        "Rabyně, rozcestí Blaženice",
+        "Rabyně, Strážovna",
+        "Rabyně, Nedvězí",
+        "Vysoký Újezd [BN]",
+        "Netvořice, Lhota, rozcestí",
+        "Netvořice, pošta",
+        "Netvořice, rozcestí Břežany",
+        "Netvořice, Vojtěchov",
+        "Chleby, rozcestí",
+        "Chleby [BN]",
+        "Týnec nad Sázavou, Podělusy",
+        "Týnec nad Sázavou, pila",
+        "Chářovice, I",
+        "Chářovice, II",
+        "Chářovice, I",
+        "Týnec nad Sázavou, kulturní dům",
+        "Týnec nad Sázavou, železniční stanice"
+       ],
+       "lay": 0,
+       "window": [
+        "14:52",
+        "14:53"
+       ]
+      },
+      {
+       "fr": "Týnec nad Sázavou, železniční stanice",
+       "to": "Benešov, Terminál",
+       "at": [
+        "15:35"
+       ],
+       "lines": [
+        "753"
+       ],
+       "rt": 30,
+       "stops": [
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, škola",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Zbořený Kostelec",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, Pecerady, Podhajský ryb.",
+        "Týnec nad Sázavou, Pecerady, hřiště",
+        "Týnec nad Sázavou, Pecerady, Jednota",
+        "Týnec nad Sázavou, Pecerady, železniční stanice",
+        "Bukovany, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Chlístov",
+        "Benešov, Máchova",
+        "Benešov, Terminál"
+       ],
+       "lay": 2,
+       "window": [
+        "15:35",
+        "15:36"
+       ]
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle blocks; bus 7878 on 15 Dec, the same trips on 2 and 3 Nov): Benešov, Terminál 13:50 → Netvořice as 488 (29 min), on as 485 → Rabyně, Měřín (20 min), on as 755 to the zotavovna and back (14:40 → 14:43, 14:48 → 14:52), on as 485 → Chleby → Týnec nad Sázavou (41 min), 2 min there, back as 753 15:35 → Benešov (30 min). Every 480, 1 bus.",
+     "stop_list": true
+    },
+    {
+     "name": "752 + 485 + 488",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Benešov, Terminál",
+       "to": "Týnec nad Sázavou, železniční stanice",
+       "at": [
+        "14:25"
+       ],
+       "lines": [
+        "752"
+       ],
+       "rt": 23,
+       "stops": [
+        "Benešov, Terminál",
+        "Benešov, Máchova",
+        "Chlístov, Racek, osada",
+        "Chlístov",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Bukovany, rozcestí",
+        "Bukovany [BN]",
+        "Týnec nad Sázavou, škola",
+        "Týnec nad Sázavou, železniční stanice"
+       ],
+       "window": [
+        "14:25",
+        "14:26"
+       ]
+      },
       {
        "fr": "Týnec nad Sázavou, železniční stanice",
        "to": "Rabyně, Nová Rabyně",
        "at": [
         "14:50"
+       ],
+       "lines": [
+        "485"
+       ],
+       "rt": 42,
+       "stops": [
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, kulturní dům",
+        "Chářovice, I",
+        "Chářovice, II",
+        "Chářovice, I",
+        "Týnec nad Sázavou, pila",
+        "Týnec nad Sázavou, Podělusy",
+        "Chleby [BN]",
+        "Chleby, rozcestí",
+        "Netvořice, Vojtěchov",
+        "Netvořice, škola",
+        "Netvořice",
+        "Netvořice, Maskovice",
+        "Netvořice, pošta",
+        "Netvořice, Lhota, rozcestí",
+        "Vysoký Újezd [BN]",
+        "Rabyně, Nedvězí",
+        "Rabyně, Strážovna",
+        "Rabyně, rozcestí Blaženice",
+        "Rabyně, Loutí",
+        "Rabyně, Stromeč",
+        "Rabyně, Nová Rabyně"
+       ],
+       "lay": 2,
+       "window": [
+        "14:50",
+        "14:51"
        ]
       },
       {
@@ -2403,17 +4390,72 @@
        "to": "Netvořice, pošta",
        "at": [
         "15:35"
+       ],
+       "lines": [
+        "485"
+       ],
+       "rt": 17,
+       "stops": [
+        "Rabyně, Nová Rabyně",
+        "Rabyně, Stromeč",
+        "Rabyně, Loutí",
+        "Rabyně, rozcestí Blaženice",
+        "Rabyně, Strážovna",
+        "Rabyně, Nedvězí",
+        "Vysoký Újezd [BN]",
+        "Netvořice, Lhota, rozcestí",
+        "Netvořice, pošta"
+       ],
+       "through": true,
+       "window": [
+        "15:35",
+        "15:36"
        ]
       },
       {
        "fr": "Netvořice, pošta",
-       "to": "Týnec nad Sázavou, železniční stanice",
-       "untimed": true
+       "to": "Benešov, Terminál",
+       "at": [
+        "15:53"
+       ],
+       "lines": [
+        "488"
+       ],
+       "rt": 31,
+       "stops": [
+        "Netvořice, pošta",
+        "Netvořice, rozcestí Břežany",
+        "Netvořice, Vojtěchov",
+        "Chleby, rozcestí",
+        "Netvořice, Dunávice",
+        "Chrášťany, Soběšovice",
+        "Chrášťany, Benice",
+        "Chrášťany [BN]",
+        "Václavice, statek",
+        "Václavice, restaurace",
+        "Václavice, Vatěkov, rozcestí",
+        "Benešov, Konopiště",
+        "Benešov, Konopišťská",
+        "Benešov, Terminál"
+       ],
+       "lay": 0,
+       "window": [
+        "15:53",
+        "15:54"
+       ]
       }
      ],
-     "why": "Týnec nad Sázavou, železniční stanice 14:50 → Rabyně, Nová Rabyně (42 min, via Chleby, Netvořice, Maskovice, Nedvězí and Strážovna), Nová Rabyně 15:35 → Netvořice, pošta (17 min), then back to Týnec untimed (20 min). One bus."
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7827 on 15 Dec): Benešov, Terminál 14:25 → Týnec nad Sázavou as 752 (23 min), on as 485 14:50 → Chleby → Rabyně, Nová Rabyně (42 min), 485 15:35 → Netvořice (17 min), on as 488 → Benešov (31 min). Every 480, 1 bus.",
+     "stop_list": true
     }
-   ]
+   ],
+   "stands": {
+    "Benešov, Terminál": {
+     "Netvořice, pošta": "9a",
+     "arrive": "arrives at Benešov, Terminál, stand 15a",
+     "Týnec nad Sázavou, železniční stanice": "6a"
+    }
+   }
   },
   "200390": {
    "core": [
@@ -2453,10 +4495,10 @@
     "Lukavec",
     "Čechtice"
    ],
-   "note": "Pacov – Bratřice – Mezilesí – Lukavec – Čechtice (Vysočina), and the Pacov town shuttle (železniční stanice – autobusové nádraží – Jetřichovská křižovatka). Every 2 hours: Pacov :18 even hours to Čechtice (12:18–16:18), Čechtice :50 even hours (12:50–16:50), exact. The shuttle runs on the odd hours, železniční stanice :50 (13:50, 15:50, 17:50) and Jetřichovská křižovatka :58 (13:58, 15:58, 17:58), exact, as its own Simutrans line 865 Pacov. Off the pattern: the three school extras in the town, 14:39 from Pacov, strojírny, 14:46 from Jetřichovská křižovatka and 15:05 from železniční stanice (stops on 865). The 865 buses run the shuttle in their layover at Pacov on the 2 Nov live map (18101, 18104): pooled, 865 and 865 Pacov need 2 buses instead of 3 (option, not applied).",
+   "note": "Pacov – Bratřice – Mezilesí – Lukavec – Čechtice (Vysočina), and the Pacov town shuttle (železniční stanice – autobusové nádraží – Jetřichovská křižovatka). Every 2 hours: Pacov :18 even hours to Čechtice (12:18–16:18), Čechtice :50 even hours (12:50–16:50), exact. In the 1 h 40 min at Čechtice the bus runs a round of 866 to Košetice (in at :08, out as 866 at :23; back from Košetice at :35, out as 865 at :50; all three afternoon rounds on the live map of 15 Dec), so 865 and 866 are one Simutrans line, 865 + 866, on this card (865 has 24 stops, 866 12). The shuttle runs on the odd hours, železniční stanice :50 (13:50, 15:50, 17:50) and Jetřichovská křižovatka :58 (13:58, 15:58, 17:58), exact, by the same buses in their wait at Pacov (live map of 15 Dec), so it is part of 865 + 866 too. Off the pattern: the three school extras in the town, 14:39 from Pacov, strojírny, 14:46 from Jetřichovská křižovatka and 15:05 from železniční stanice (stops on 865).",
    "sim": [
     {
-     "name": "865",
+     "name": "865 + 866",
      "every": 120,
      "legs": [
       {
@@ -2468,18 +4510,31 @@
       },
       {
        "fr": "Čechtice",
+       "to": "Košetice",
+       "at": [
+        "15:23"
+       ],
+       "lines": [
+        "866"
+       ]
+      },
+      {
+       "fr": "Košetice",
+       "to": "Čechtice",
+       "at": [
+        "16:10"
+       ],
+       "lines": [
+        "866"
+       ]
+      },
+      {
+       "fr": "Čechtice",
        "to": "Pacov, železniční stanice",
        "at": [
         "16:50"
        ]
-      }
-     ],
-     "why": "Pacov, železniční stanice 16:18 → Čechtice (50 min), Čechtice 16:50 → Pacov (48 min). 2 buses (the bus waits 102 min at Čechtice, as in the timetable)."
-    },
-    {
-     "name": "865 Pacov",
-     "every": 120,
-     "legs": [
+      },
       {
        "fr": "Pacov, železniční stanice",
        "to": "Pacov, Jetřichovská ul.křižovatka",
@@ -2501,9 +4556,11 @@
        ]
       }
      ],
-     "why": "Pacov, železniční stanice :50 of odd hours → autobusové nádraží, Poláček → Pacov, Jetřichovská ul.křižovatka :57 (7 min); Jetřichovská :58 → škola Za branou sídliště → Pacov, železniční stanice :05 (7 min), the 1-minute turn of the timetable. 3 exact departures each way 13:00–19:00. One bus."
+     "why": "One line with 866 and the Pacov town shuttle, as the real buses run: Pacov, železniční stanice :18 even hours → Bratřice → Mezilesí → Lukavec → Čechtice (50 min), 15 min there, on as 866 at :23 → Křešín → Chýstovice → Košetice (26 min), Košetice :10 → Čechtice (25 min), 15 min there, on as 865 at :50 → Pacov (48 min); in the wait at Pacov the shuttle, železniční stanice :50 odd hours → autobusové nádraží, Poláček → Jetřichovská ul.křižovatka (7 min), :58 → škola Za branou sídliště → železniční stanice (7 min), then out again at :18. Every 120, 2 buses, each going round in 4 hours (on the live map of 15 Dec 18104, 18101 and 18106 on the 865 / 866 rounds, and the same buses on the shuttle: 18101 at 13:50 / 13:58 and 17:50 / 17:58, 18104 at 15:50, 18106 at 15:58).",
+     "stop_list": true
     }
-   ]
+   ],
+   "game_none": "nothing new to build: 865 + 866 is your 866 line extended (see 866 in the change list); tick 865 when it runs"
   },
   "866": {
    "core": [
@@ -2511,30 +4568,8 @@
     "Chýstovice",
     "Čechtice"
    ],
-   "note": "Košetice – Chýstovice – Křešín – Čechtice (Vysočina). Every 2 hours: Košetice :10 even hours (14:10–18:10), Čechtice :23 odd hours (13:23–17:23; 13:21 and 15:21 start at Čechtice, škola). Exact.",
-   "sim": [
-    {
-     "name": "866",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Košetice",
-       "to": "Čechtice",
-       "at": [
-        "14:10"
-       ]
-      },
-      {
-       "fr": "Čechtice",
-       "to": "Košetice",
-       "at": [
-        "15:23"
-       ]
-      }
-     ],
-     "why": "Košetice 14:10 → Čechtice (25 min), Čechtice 15:23 → Košetice (26 min). One bus."
-    }
-   ]
+   "note": "Košetice – Chýstovice – Křešín – Čechtice (Vysočina). Every 2 hours: Košetice :10 even hours (14:10–18:10), Čechtice :23 odd hours (13:23–17:23; 13:21 and 15:21 start at Čechtice, škola). Every afternoon 866 round is run by an 865 bus from Pacov in its wait at Čechtice, so 866 is typed on card 865, Simutrans line 865 + 866. Not in it: the Košetice – Křešín trips 12:30 / 12:45 (stops on 865 + 866).",
+   "sim": []
   },
   "867": {
    "core": [
@@ -2935,10 +4970,16 @@
   "887": "PID Haló: an on-demand service with no fixed timetable.",
   "205005": "No trips on the service day Tue 15 Dec 2026: its Křižíkova trips run as MHD Benešov 4 (Terminál 13:21, Křižíkova 13:33 and 14:33); their stops are on 408, 553, 564 and 759.",
   "205006": "No trips on the service day Tue 15 Dec 2026: its Terminál – Konopiště, informační centrum trips run as MHD Benešov 4.",
-  "851": "School trips only, ending 15:51: Čechtice, škola → Loket, u dálnice 13:28, 15:28 and Čechtice → Pravonín → Jeníkov 13:35, 15:25, all one-way. Every stop it serves 13–19 is on modelled lines: Čechtice, Křivsoudov and Loket on 401 and 842; Otročice, rozcestí, Borovnice, rozcestí, Kuňovice, Miřetice, Chmelná, Pravonín, Dobříkovice, Nakvasovice and Jeníkov on 842, 843 and 849 (Step 8)."
+  "851": "School trips only, ending 15:51: Čechtice, škola → Loket, u dálnice 13:28 and 15:28 (its stops are on 401 and 842); its Čechtice → Pravonín → Jeníkov trips 13:35 and 15:25 are run by the 843 bus and typed on card 843 (843 + 851)."
  },
- "owner_checks": [],
- "notes": "Okres Benešov with its Prague lines (332, 337, 339 from Budějovická; 382, 383 from Háje; 406, 426, 401, 408 from Roztyly) and the lines from the Jihočeský kraj and Vysočina that reach it (401, 408, 453, 455, 456, 457, 459, 846, 865, 866, 867). Every terminus is a loop: each typed value is the real minute − 1. Outstation lines (339, 382, 755: the buses sleep at the far end) are timed both ways at the inbound rate; their extra departures towards the far end are listed, as the owner set on 25 Oct 2026. Where the real timetable sends the arriving bus straight back (426 and 406 at Roztyly, 453 at Tábor and Mladá Vožice, 840, 841, MHD Benešov 3, 848 Zdiměřice), the leg has a 0-minute wait so the bus count follows the real turn; this assumes the fork's automatic Leave up to lets a bus that arrives on the real minute leave although the loop rule typed it 1 min earlier (an engine question, still to confirm). Vlašim, Terminál is a timed pulse at :50, when 426 leaves for Prague and 790, 455, 842 and others arrive (their 0-minute chains to 426 are this connection, not through buses). Through-running seen in the timetable, to confirm on the live map of 2 Nov: 337's Benešov – Nespeky shorts run on as 651 to Pyšely (all of them); 408 and 459 buses go on as 453 at Tábor (9 of 16, 5 of 11); the Sulice, Želivec shorts of 339 follow 335 arrivals (7 of 7); MHD Benešov 4 runs on the bus of 2's Terminál short trips (modelled as one line, MHD Benešov 2 + 4); MHD Benešov 1's Terminál – Albert short trips and 3 run through at Terminál both ways (modelled as one line, MHD Benešov 3 + 1 Terminál). Pooling (not applied): 426's Prague trips and its Benešov shorts turn into each other at Vlašim in about 10 minutes; 791's two ends alternate at Benešov (3 buses as one circuit instead of 4); 752 Týnec's shorts fit in the Jílové buses' 55-minute layover at Benešov (752 and 752 Týnec, 5 buses, about 3 pooled); 453 Vlašim runs with 453 at Tábor and Mladá Vožice (4 buses, 3 pooled). X390 (Rabyně – Slapy) replaces line 390's closed section over the Slapy dam until 31 Dec 2027 and is modelled as it runs. Alternative to 651 Nespeky, if the real working should show: one circuit 651 Benešov every 120 (Benešov 15:29 → Nespeky as 337, on at 15:48 → Pyšely as 651, Pyšely 14:55 → Nespeky, on at 15:02 → Benešov as 337), 1 bus, the same as now. Owner, 2 Nov 2026: places whose only afternoon service is PID Haló (on demand) get a Simutrans line from their fixed trips, at most every 480 (here 848 Zdiměřice, which also runs Haló 887's Novotinky and Býkovice loops). 865 Pacov (the odd-hour town shuttle) runs in the layover of the 865 buses at Pacov on the 2 Nov live map (18101, 18104): pooled with 865, 2 buses instead of 3 (not applied).",
+ "owner_checks": [
+  [
+   "332",
+   "332 Neveklov's way back (Neveklov 15:51, 16:46) ends at Jílové u Prahy, náměstí (All off) and runs empty to Budějovická: the real buses go on to Prague in service as the 16:47 and 17:47 departures, which the trunk's every-15 slot carries in the game.",
+   "Run 332 Neveklov on to Budějovická in service, as the real bus does: the same 4 buses, but at 16:47 and 17:47 two buses then leave Jílové for Prague (the trunk's :47 slot and this one), and 18 more entries."
+  ]
+ ],
+ "notes": "Okres Benešov with its Prague lines (332, 337, 339 from Budějovická; 382, 383 from Háje; 406, 426, 401, 408 from Roztyly) and the lines from the Jihočeský kraj and Vysočina that reach it (401, 408, 453, 455, 456, 457, 459, 846, 865, 866, 867). Every terminus is a loop: each typed value is the real minute − 1. Outstation lines (339, 382, 755: the buses sleep at the far end) are timed both ways at the inbound rate; their extra departures towards the far end are listed, as the owner set on 25 Oct 2026. Where the real timetable sends the arriving bus straight back (426 and 406 at Roztyly, 453 at Tábor and Mladá Vožice, 840, 841, MHD Benešov 3, 848 Zdiměřice), the leg has a 0-minute wait so the bus count follows the real turn; this assumes the fork's automatic Leave up to lets a bus that arrives on the real minute leave although the loop rule typed it 1 min earlier (an engine question, still to confirm). Vlašim, Terminál is a timed pulse at :50, when 426 leaves for Prague and 790, 455, 842 and others arrive (their 0-minute chains to 426 are this connection, not through buses). Through-running seen in the timetable, to confirm on the live map of 2 Nov: 337's Benešov – Nespeky shorts run on as 651 to Pyšely (all of them); 408 and 459 buses go on as 453 at Tábor (9 of 16, 5 of 11); the Sulice, Želivec shorts of 339 follow 335 arrivals (7 of 7); MHD Benešov 4 runs on the bus of 2's Terminál short trips (modelled as one line, MHD Benešov 2 + 4); MHD Benešov 1's Terminál – Albert short trips and 3 run through at Terminál both ways (modelled as one line, MHD Benešov 3 + 1 Terminál). Pooling (not applied): 426's Prague trips and its Benešov shorts turn into each other at Vlašim in about 10 minutes; 791's two ends alternate at Benešov (3 buses as one circuit instead of 4); 752 Týnec's shorts fit in the Jílové buses' 55-minute layover at Benešov (752 and 752 Týnec, 5 buses, about 3 pooled); 453 Vlašim runs with 453 at Tábor and Mladá Vožice (4 buses, 3 pooled). X390 (Rabyně – Slapy) replaces line 390's closed section over the Slapy dam until 31 Dec 2027 and is modelled as it runs. Alternative to 651 Nespeky, if the real working should show: one circuit 651 Benešov every 120 (Benešov 15:29 → Nespeky as 337, on at 15:48 → Pyšely as 651, Pyšely 14:55 → Nespeky, on at 15:02 → Benešov as 337), 1 bus, the same as now. Owner, 2 Nov 2026: places whose only afternoon service is PID Haló (on demand) get a Simutrans line from their fixed trips, at most every 480 (here 848 Zdiměřice, which also runs Haló 887's Novotinky and Býkovice loops).",
  "other_sheets": {
   "praha_bus": {
    "lines": [],
@@ -3043,9 +5084,7 @@
   "426's Prague trips with its Benešov short trips (they turn into each other at Vlašim)",
   "791's two ends at Benešov: 3 buses instead of 4",
   "752 with 752 Týnec: about 3 buses instead of 5",
-  "453 Vlašim with 453: 3 buses instead of 4",
-  "865 Pacov with 865: 2 buses instead of 3",
-  "651 Nespeky as one circuit with 337's Nespeky trips (1 bus, as now)"
+  "453 Vlašim with 453: 3 buses instead of 4"
  ],
  "ingame_changes": {
   "title": "In the game: changes",
@@ -3055,8 +5094,9 @@
     "card": "752",
     "label": "752",
     "lines": [
-     "752 Týnec leaves Benešov, Terminál from stand 6a (the Stand cell was blank)",
-     "No typed value changes"
+     "752 Týnec is replaced: its shorts are on 752 + 485 (this card), on card 485 and on card 753. Delete game line 752 Týnec once those run. 752 (Jílové) does not change",
+     "New line 752 + 485 on this card: Benešov, Terminál (stand 6a) Every 480, Offset 389 (real 15:30) → Týnec straight on as 485 → Chářovice, II Offset 414 (real 15:55) → Týnec, 752 16:05 Offset 424 → Benešov; build it from the card",
+     "752 + 485, all its typed entries (the other entries Regular, as the card's stop list): Benešov, Terminál → Chářovice, II, stand 6a: Every 480, Offset 389 (real 15:30); Chářovice, II → Týnec nad Sázavou, železniční stanice: Every 480, Offset 414 (real 15:55); Týnec nad Sázavou, železniční stanice → Benešov, Terminál: Every 480, Offset 424 (real 16:05)"
     ]
    },
    {
@@ -3108,7 +5148,9 @@
     "label": "337",
     "lines": [
      "Benešov, Terminál (a hub) is shown with PID's stands: 337 leaves from 2; arrives at Benešov, Terminál, stand 15a",
-     "No typed value changes"
+     "New Simutrans line 337 Nespeky on this card: it is the line you built from card 651 as 651 Nespeky, extended to Benešov (the save of 2 Dec predates your build, so this is written against the card). Pyšely, náměstí keeps Every 120, Offset 114 (real 14:55)",
+     "At Nespeky (Every 120, Offset 47 on the card) the bus no longer turns: take the timetable off and make the Nespeky entries Regular (it runs straight on as 337, and later as 651). Between the arrival from Pyšely and the departure back to Pyšely put, all Regular: Nespeky, Městečko; Poříčí nad Sázavou, rozcestí Nové Městečko; Poříčí nad Sázavou; Mrač, obec; Benešov, Lidl; then Benešov, Terminál, stand 2, the way your terminals are set up, with Every 120, Offset 28 (real 15:29); then Benešov, Lidl; Mrač, obec; Poříčí nad Sázavou; Poříčí nad Sázavou, rozcestí Nové Městečko; Nespeky, Městečko; Nespeky (Regular)",
+     "Its bus 7879 stays. The 337 line itself does not change"
     ]
    },
    {
@@ -3118,6 +5160,224 @@
      "Benešov, Terminál towards Vlašim (#5 in the save, Offset 40): Leave up to 7 → 30. With 7 a bus more than 7 min late misses the slot and stands 53+ min for the next hour (the 44 min you saw at 08:56)",
      "Buses 3 → 4: add 7897 (Setra S 415 LE business). The sheet had the buses turn at Roztyly in 0 min; the real ones stand an hour there, so any late arrival at Roztyly went straight onto the next trip. No typed value changes",
      "Optional, same reason: Leave up to 7 → 30 at Vlašim, Terminál (426 #28, 426B #24)"
+    ]
+   },
+   {
+    "card": "332",
+    "label": "332",
+    "lines": [
+     "332 Neveklov (game line 100332N) becomes one line with 362, Praha, Budějovická → Jílové u Prahy (362 has no card). Written against the save of 2 Dec 2026, whose values match the card: Jílové u Prahy, náměstí #0 (All off, Every 60, Offset 29), #1 (Regular), Neveklov #29–#31 (All off; All off, Every 120, Offset 50, Also at 105; Regular), the way back ending at Jílové #59 (All off)",
+     "Before #0 (after #59) add Praha, Budějovická three times, the way your terminals are set up: All off; All off with Every 60, Offset 52 (real :53); Regular. Then, all Regular: Praha, Nemocnice Krč; Praha, IKEM; Libeř; Jílové u Prahy, rozcestí Radlík; Jílové u Prahy, Radlík; Jílové u Prahy, Za Humny; Jílové u Prahy, Pražská. All are halts in the save (Budějovická [C])",
+     "#0 Jílové u Prahy, náměstí: All off → Regular, keeping Every 60, Offset 29 (the passengers from Prague ride on to Neveklov; the bus waits 2 min); #1 (Regular, no time) can go",
+     "#59 Jílové u Prahy, náměstí stays All off: everyone gets off and the bus runs empty to Budějovická (the trunk's :47 departures take the passengers on to Prague, as the real bus does). Neveklov #29–#31 do not change",
+     "Buses 3 → 4: add 9171 (Iveco Crossway LE LINE 12M, Arriva City, the same type). The 332 trunk (game line 100332) does not change"
+    ]
+   },
+   {
+    "card": "651",
+    "label": "651",
+    "lines": [
+     "651 Nespeky is now typed on card 337 as 337 Nespeky, extended to Benešov (the change is listed there); keep the line and its bus 7879. 651 itself does not change"
+    ]
+   },
+   {
+    "card": "866",
+    "label": "866",
+    "lines": [
+     "866 is now one line with 865 and the Pacov town shuttle (card 865, Simutrans line 865 + 866; 865 is not built): keep your 866 line and extend it (the save of 2 Dec predates your build, so this is written against the card). Košetice (Every 120, Offset 69) and Čechtice towards Košetice (Every 120, Offset 22) keep their values",
+     "Build the halts first: of 865's stops only Čechtice, Staré Práchňany and Čáslavsko are on a PID line in the save of 2 Dec; the other 20 on the way to Pacov, Pacov, Poláček and Pacov, železniční stanice need halts",
+     "At Čechtice, after the arrival from Košetice and before the entry with Offset 22, add: Čechtice with Every 120, Offset 109 (real 16:50; it leaves for Pacov), then, all Regular: Čechtice, Staré Práchňany; Čáslavsko, Štědrovice, rozcestí; Čáslavsko; Čáslavsko, Šebířův mlýn; Lukavec; Lukavec, závod; Lukavec, Týmova Ves, rozcestí; Lukavec, samota; Mezilesí, Zelená Ves; Mezilesí; Mezilesí, Karbanův mlýn; Salačova Lhota; Bratřice; Bratřice, rozcestí; Pacov, Jetřichovec, Hladov pila; Zhořec, Neckář; Zhořec, rozcestí Jetřichovec; Pacov, Jetřichovská ul.křižovatka; Pacov, škola Za branou sídliště; Pacov, autobusové nádraží; Pacov, škola; Pacov, strojírny",
+     "then Pacov, železniční stanice (arrival), and the town shuttle: Pacov, železniční stanice with Every 120, Offset 49 (real 13:50, odd hours); Pacov, strojírny; Pacov, škola; Pacov, autobusové nádraží; Pacov, Poláček (Regular); Pacov, Jetřichovská ul.křižovatka with Every 120, Offset 57 (real 13:58); Pacov, škola Za branou sídliště; Pacov, autobusové nádraží; Pacov, škola; Pacov, strojírny (Regular); then Pacov, železniční stanice with Every 120, Offset 77 (real 16:18, even hours) and back towards Čechtice, all Regular: Pacov, strojírny; Pacov, škola; Pacov, autobusové nádraží; Pacov, škola Za branou sídliště; Pacov, Jetřichovská ul.křižovatka; Zhořec, rozcestí Jetřichovec; Zhořec, Neckář; Pacov, Jetřichovec, Hladov pila; Bratřice, rozcestí; Bratřice; Salačova Lhota; Mezilesí, Karbanův mlýn; Mezilesí; Mezilesí, Zelená Ves; Lukavec, samota; Lukavec, Týmova Ves, rozcestí; Lukavec, závod; Lukavec; Čáslavsko, Šebířův mlýn; Čáslavsko; Čáslavsko, Štědrovice, rozcestí; Čechtice, Staré Práchňany; then Čechtice (arrival) and the Čechtice entry with Offset 22",
+     "Buses 1 → 2: add 18104 (Iveco Crossway LE LINE 10,8M, VDV paint, the same type as 18101); the two buses also run the shuttle in their wait at Pacov, so 865 Pacov needs no bus of its own",
+     "When it runs: press Entered on 866 and mark card 865 as built (its line is this one; 866 keeps a card with no line of its own)"
+    ]
+   },
+   {
+    "card": "553",
+    "label": "553",
+    "lines": [
+     "Jankov, Odlochovice → Benešov, Terminál: Offset 29 → 35 (real 13:36, 15:36: the timetable from 14 Dec; the card had 13:30, 15:30). Every 120 stays",
+     "Nothing else to type (Benešov 14:35 keeps Offset 94; bus 7830 stays); the card now gives the way back as 53 min (Odlochovice 15:36 → Benešov 16:29, 6 min there)"
+    ]
+   },
+   {
+    "card": "846",
+    "label": "846",
+    "lines": [
+     "846 every 60 → two lines every 120, each with 1 bus: written against the card as built (Dolní Kralovice Every 60, Offset 16; Ledeč Every 60, Offset 0)",
+     "846 (your line): Dolní Kralovice Every 60 → 120, Offset 16 → 76 (real :17 in even hours); Ledeč Every 60 → 120, Offset 0 → 0 (real :01 in odd hours); Loket, u dálnice towards Ledeč (bay A1) Every 60 → 120, Offset 27 → 92 (real :32 in even hours); Loket towards Dolní Kralovice (bay A2) Every 60 → 120, Offset 32 → 32 (real :32 in odd hours). Buses 2 → 1",
+     "New line 846 + 847 (the other bus): the same stops as 846, Dolní Kralovice Every 120, Offset 16 (real :17 in odd hours), Ledeč Every 120, Offset 60 (real :01 in even hours), Loket towards Ledeč Every 120, Offset 32 (real :32 in odd hours) and towards Dolní Kralovice Every 120, Offset 92 (real :32 in even hours); after the arrival at Dolní Kralovice add the 847 circle from Dolní Kralovice, Every 120, Offset 103 (real :44 in even hours): Blažejovice, Vítonice, rozcestí … Dolní Kralovice, Zahrádčice, back to Dolní Kralovice. Its bus is 847's",
+     "Buses on this card 2 → 2; in 7832; out 7836 (to another card or free; see its spare note). By line: 846: 7928; 846 + 847: 7832"
+    ]
+   },
+   {
+    "card": "459",
+    "label": "459",
+    "lines": [
+     "459 and 452 become one line, 459 + 452 (written against the cards as you built them; the save of 2 Dec predates the builds). Keep your 459 line: Tábor (Every 60, Offset 9, real :10) and Olbramovice, železniční stanice towards Tábor (Every 60, Offset 49, real :50) keep their values",
+     "At Olbramovice, železniční stanice, after the arrival from Tábor and before the entry with Offset 49, put your 452 line's whole round, as it is: Olbramovice, železniční stanice towards Mladá Vožice (Every 60, Offset 44, real :45), 452's stops to Mladá Vožice, autobusové stanoviště (Every 60, Offset 29, real :30), 452's stops back, and Olbramovice, železniční stanice (arrival). The card's stop list shows the whole line in typing order",
+     "Buses 3 → 5: move 452's 7809 and 7846 to this line (with 7774, 7931, 7859), then delete the 452 line. Nothing else changes",
+     "Nothing new to type: two spare-bus notes changed (7898 and 7834 now run 488 + 485 + 755 and 842 + 843)"
+    ]
+   },
+   {
+    "card": "452",
+    "label": "452",
+    "lines": [
+     "452 is now typed on card 459, as part of Simutrans line 459 + 452 (the change is listed there): its 2 buses (7809, 7846) move to that line, then delete the 452 line"
+    ]
+   },
+   {
+    "card": "842",
+    "label": "842",
+    "lines": [
+     "Nothing to type: only the card's notes changed (a bus note, and the Dolní Kralovice changes of line named); 842 keeps its values and buses"
+    ]
+   },
+   {
+    "card": "455",
+    "label": "455",
+    "lines": [
+     "455 becomes 455 + 453 (the 453 round is added in its wait at Mladá Vožice): written against the card as built (Vlašim, Terminál Every 120, Offset 114; Mladá Vožice Every 120, Offset 59)",
+     "At Mladá Vožice, autobusové stanoviště, after the arrival from Vlašim, add a departure for Tábor, the way your terminals are set up, Every 120, Offset 44 (real :45); then 453's stops to Tábor, autobusové nádraží (Every 120, Offset 104, real :45), 453's stops back to Mladá Vožice, and only then the existing Mladá Vožice entry towards Vlašim (Offset 59 stays). The card lists the stops in typing order",
+     "Buses on this card 1 → 2; in 7514. By line: 455 + 453: 7514, 7507"
+    ]
+   },
+   {
+    "card": "453",
+    "label": "453",
+    "lines": [
+     "453 (Tábor – Mladá Vožice): Tábor, autobusové nádraží Also at loses the even-hour :45 (Offset 14, Also at 44, 104 → Also at 44); Mladá Vožice Also at loses the odd-hour :45 (Offset 14, Also at 44, 74 → Also at 74). Those two slots are now 455 + 453's (card 455)",
+     "Buses on this card 4 → 4. By line: 453: 7528, 7509; 453 Vlašim: 7512, 7508"
+    ]
+   },
+   {
+    "card": "756",
+    "label": "756",
+    "lines": [
+     "756 becomes 756 + 755, written against the card as built (Neveklov Every 240, Offset 71; Nová Živohošť Every 240, Offset 117)",
+     "Before Neveklov, add Benešov, Terminál (stand 9a), the way your terminals are set up, Every 480, Offset 289 (real 13:50), then 755's stops to Neveklov; Neveklov: Every 240 → 480, Offset 71 → 311 (real 14:12); Nová Živohošť: Every 240 → 480, Offset 117 → 357 (real 14:58); the arrival at Neveklov becomes All off, then the bus runs empty to Benešov. The card lists the stops in typing order",
+     "Buses on this card 1 → 1. By line: 756 + 755: 7838"
+    ]
+   },
+   {
+    "card": "847",
+    "label": "847",
+    "lines": [
+     "847 has no line of its own now: its circle is on 846 + 847 (card 846). Move its bus to 846 + 847, then delete game line 100847"
+    ]
+   },
+   {
+    "card": "844",
+    "label": "844",
+    "lines": [
+     "New line 844 + 846 on this card (the 18:02 Trhový Štěpánov → Loket → Dolní Kralovice run): build it from the card's stop list; the values to type are below; ends at Dolní Kralovice (All off), then empty to Trhový Štěpánov. 844 itself does not change",
+     "Buses on this card 2 → 3; in 7836. By line: 844: 47819, 7745; 844 + 846: 7836",
+     "844 + 846, all its typed entries (the other entries Regular, as the card's stop list): Trhový Štěpánov, městský úřad → Loket, u dálnice: Every 480, Offset 61 (real 18:02); Loket, u dálnice → Dolní Kralovice, stand A2: Every 480, Offset 91 (real 18:32)"
+    ]
+   },
+   {
+    "card": "843",
+    "label": "843",
+    "lines": [
+     "843 becomes the afternoon course 843 + 851, one bus (written against the card as built: Vlašim Every 240, Offset 104; Čechtice Every 240, Offset 12). In typing order: Vlašim, Terminál Every 480, Offset 194 (real 12:15); Čechtice, 851 departure for Jeníkov Every 480, Offset 274 (real 13:35); Čechtice, Jeníkov (All off), empty to Vlašim; Vlašim Every 480, Offset 344 (real 14:45); Čechtice, on as 851 to Jeníkov: Every 480, Offset 384 (real 15:25, 2 min after the arrival); Jeníkov (All off), empty to Čechtice; Čechtice Every 480, Offset 12 (real 17:13); Vlašim Every 480, Offset 74 (real 18:15); Čechtice (All off), empty to Vlašim. Build the 851 stops from the card",
+     "New line 842 + 843 on this card, every 480, 1 bus: Vlašim, Terminál Every 480, Offset 389 (real 15:30) → 842's stops → Čechtice (Regular: straight on as 843) → Křivsoudov → Strojetice → Keblov → Mnichovice (All off), then empty to Vlašim. Build the stops from the card",
+     "New line 843 13:12 on this card, every 480, 1 bus: Čechtice, škola Every 480, Offset 251 (real 13:12) → 843's stops → Vlašim, Terminál (All off), then empty to Čechtice, škola. Build the stops from the card",
+     "Buses on this card 1 → 3; in 7834, 7816. By line: 843 + 851: 7870; 842 + 843: 7834; 843 13:12: 7816"
+    ]
+   },
+   {
+    "card": "485",
+    "label": "485",
+    "lines": [
+     "485 (Every 240: Týnec Offset 109, Nová Rabyně Offset 154, back to Týnec untimed) becomes two lines on this card, each 1 bus, Every 480: 752 + 485 + 488 (Benešov, Terminál stand 6a, Offset 324, real 14:25; Týnec Offset 349, real 14:50; Nová Rabyně Offset 394, real 15:35; Netvořice straight on as 488 to Benešov) — your 485 line with 752's and 488's stops added at the ends — and the new 488 + 485 + 755 (Benešov stand 9a, Offset 289, real 13:50; through Netvořice and Rabyně, Měřín; zotavovna Offset 347, real 14:48; Týnec Offset 394, real 15:35, then 753's stops to Benešov). Build both from the card's stop lists",
+     "752 + 485 + 488, all its typed entries (the other entries Regular, as the card's stop list): Benešov, Terminál → Týnec nad Sázavou, železniční stanice, stand 6a: Every 480, Offset 324 (real 14:25); Týnec nad Sázavou, železniční stanice → Rabyně, Nová Rabyně: Every 480, Offset 349 (real 14:50); Rabyně, Nová Rabyně → Benešov, Terminál: Every 480, Offset 394 (real 15:35)",
+     "488 + 485 + 755, all its typed entries (the other entries Regular, as the card's stop list): Benešov, Terminál → Rabyně, Měřín, stand 9a: Every 480, Offset 289 (real 13:50); Rabyně, Měřín, zotavovna → Týnec nad Sázavou, železniční stanice: Every 480, Offset 347 (real 14:48); Týnec nad Sázavou, železniční stanice → Benešov, Terminál: Every 480, Offset 394 (real 15:35)"
+    ]
+   },
+   {
+    "card": "753",
+    "label": "753",
+    "lines": [
+     "753 (Every 240, Benešov Offset 89, Neveklov Offset 176) becomes 753 + 752: Benešov Every 480, Offset 329 (real 14:30); Neveklov Every 480, Offset 416 (real 15:57); then at Benešov a 752 departure for Týnec (stand 6a), Every 480, Offset 34 (real 17:35), 752's short stops via Bukovany and Chlístov, Týnec (All off), empty back to Benešov",
+     "New lines 753 Týnec and 753 Netvořice on this card (1 bus each): build them from the card",
+     "753 Týnec, all its typed entries (the other entries Regular, as the card's stop list): Týnec nad Sázavou, železniční stanice → Neveklov: Every 480, Offset 269 (real 13:30); Neveklov → Týnec nad Sázavou, železniční stanice, stand A1: Every 480, Offset 336 (real 14:37); Týnec nad Sázavou, železniční stanice → Benešov, Terminál: Every 480, Offset 384 (real 15:25)",
+     "753 Netvořice, all its typed entries (the other entries Regular, as the card's stop list): Benešov, Terminál → Netvořice, stand 6a: Every 480, Offset 454 (real 16:35); Netvořice → Benešov, Terminál: Every 480, Offset 43 (real 17:44)"
+    ]
+   },
+   {
+    "card": "488",
+    "label": "488",
+    "lines": [
+     "New line 488 + 485 on this card (Benešov 19:10 → Netvořice → Rabyně, Měřín, All off, empty back): build it from the card. 488 itself does not change",
+     "488 + 485, all its typed entries (the other entries Regular, as the card's stop list): Benešov, Terminál → Rabyně, Měřín, stand 9b: Every 480, Offset 129 (real 19:10)"
+    ]
+   },
+   {
+    "card": "757",
+    "label": "757",
+    "lines": [
+     "New line 756 + 759 + 757 on this card (Neveklov 15:35 → Strážovice → Maršovice → Votice, All off, empty back; Every 480, Neveklov Offset 394, Strážovice Offset 409, Maršovice Offset 429): build it from the card. 757 itself does not change"
+    ]
+   },
+   {
+    "card": "568",
+    "label": "568",
+    "lines": [
+     "568 (written against the card as built: Miličín Every 60, Offset 44) becomes 568 + 459, Every 480, in typing order: Miličín Offset 284 (real 13:45), the circle; Miličín → Votice, autobusové stanoviště (459, Every 480, Offset 317, real 14:18); Votice Every 480, Offset 329 (real 14:30) → Miličín; Miličín Offset 344 (real 14:45), the circle; Miličín Offset 404 (real 15:45), the circle. Build the 459 stops from the card"
+    ]
+   },
+   {
+    "card": "339",
+    "label": "339",
+    "lines": [
+     "New lines 335 + 339 (Kamenice 13:46 and 16:06 → Sulice, Želivec → Budějovická, All off, empty back) and 444 + 335 + 339 (Jílové 19:12 → Kamenice → Želivec → Budějovická, All off, empty back) on this card, Every 480: build them from the card. 339 itself does not change",
+     "335 + 339, all its typed entries (the other entries Regular, as the card's stop list): Kamenice, kulturní dům → Praha, Budějovická: Every 480, Offset 285 (real 13:46), Also at 425 (real 16:06)",
+     "444 + 335 + 339, all its typed entries (the other entries Regular, as the card's stop list): Jílové u Prahy, náměstí → Sulice, Želivec: Every 480, Offset 131 (real 19:12)"
+    ]
+   },
+   {
+    "card": "759",
+    "label": "759",
+    "lines": [
+     "Nothing to type: a note changed (its 15:50 Strážovice → Maršovice runs on as 757, card 757)"
+    ]
+   },
+   {
+    "card": "755",
+    "label": "755",
+    "lines": [
+     "Nothing to type: only the card's note changed (its 13:50 runs on as 756, card 756; its Měřín – zotavovna shuttle runs on 488 + 485 + 755, card 485)"
+    ]
+   },
+   {
+    "card": "408",
+    "label": "408",
+    "lines": [
+     "Nothing to type: a spare-bus note changed (that bus now runs one of the new joint lines), and the card's note names the 17:30 that goes on as 452"
+    ]
+   },
+   {
+    "card": "750",
+    "label": "750",
+    "lines": [
+     "Nothing to type: a spare-bus note changed (that bus now runs one of the new joint lines)"
+    ]
+   },
+   {
+    "card": "849",
+    "label": "849",
+    "lines": [
+     "Nothing to type: a spare-bus note changed (that bus now runs one of the new joint lines)"
+    ]
+   },
+   {
+    "card": "795",
+    "label": "795",
+    "lines": [
+     "New Simutrans line 795 + 776 on this card (the bus that runs the 776 loop at Zruč between two 795 trips): Vlašim, Terminál Every 480, Offset 249 (real 13:10) → Zruč nad Sázavou, Sázavan; there Every 480, Offset 314 (real 14:15), the 776 loop → Zruč again, Every 480, Offset 369 (real 15:10) → Vlašim. Build it from the card (its stop list is in typing order)",
+     "Bus in: 7880 (Setra S 415 LE business), the bus of 776 on the Kutnohorsko page, whose loop this line now runs; game line 100776 (Zruč okružní) is not needed once this runs",
+     "795 itself (every 60, 3 buses) does not change"
     ]
    }
   ]
@@ -3260,6 +5520,7 @@
        "stand": "2",
        "note": "PID stand 2 · 15 m north-west",
        "lines": [
+        "337 Nespeky → Nespeky 13:29, 15:29, 17:29, 19:29",
         "337 → Praha :50"
        ]
       }
@@ -3272,11 +5533,11 @@
        "stand": "3a",
        "note": "PID stand 3 · 10 m south-west",
        "lines": [
+        "MHD Benešov 2 + 4 → Benešov, MŠ Úsměv :00/:40",
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
-        "MHD Benešov 3 + 1 Terminál ends here",
-        "MHD Benešov 4 ends here",
         "MHD Benešov 2 Mariánovice → Benešov, MŠ Úsměv :20",
-        "MHD Benešov 2 + 4 → Benešov, MŠ Úsměv :00/:40"
+        "MHD Benešov 3 + 1 Terminál ends here",
+        "MHD Benešov 4 ends here"
        ]
       },
       {
@@ -3298,11 +5559,11 @@
        "stand": "4a",
        "note": "PID stand 4 · 30 m south",
        "lines": [
+        "MHD Benešov 1 → Benešov, U Náhonu :21",
         "MHD Benešov 2 + 4 → Benešov, Konopiště, informační centrum 12:21, 14:21, 16:21, 18:21",
         "MHD Benešov 2 Mariánovice → Benešov, Mariánovice :41",
         "MHD Benešov 3 + 1 Terminál ends here",
-        "MHD Benešov 4 ends here",
-        "MHD Benešov 1 → Benešov, U Náhonu :21"
+        "MHD Benešov 4 ends here"
        ]
       },
       {
@@ -3328,17 +5589,18 @@
        "stand": "6a",
        "note": "PID stand 6 · in the middle",
        "lines": [
+        "752 + 485 + 488 → Týnec nad Sázavou 14:25",
+        "752 + 485 → Týnec nad Sázavou 15:30",
         "752 → Jílové u Prahy :00",
-        "753 → Neveklov 14:30, 18:30",
-        "752 Týnec → Týnec nad Sázavou 12:25, 14:25, 16:25, 18:25, 13:30, 15:30, 17:30, 19:30"
+        "753 + 752 → Neveklov 14:30",
+        "753 + 752 → Týnec nad Sázavou 17:35",
+        "753 Netvořice → Netvořice 16:35"
        ]
       },
       {
        "stand": "6b",
        "note": "",
-       "lines": [
-        "753 → Neveklov 14:30, 18:30"
-       ]
+       "lines": []
       }
      ]
     },
@@ -3365,9 +5627,9 @@
        "note": "PID stand 8 · 10 m south",
        "lines": [
         "750 → Louňovice pod Blaníkem 12:35, 14:35, 16:35, 18:35",
+        "791 Čejkovice → Český Šternberk 12:45, 14:45, 16:45, 18:45",
         "791 → Uhlířské Janovice 13:45, 15:45, 17:45, 19:45",
-        "798 → Sázava 12:15, 14:15, 16:15, 18:15",
-        "791 Čejkovice → Český Šternberk 12:45, 14:45, 16:45, 18:45"
+        "798 → Sázava 12:15, 14:15, 16:15, 18:15"
        ]
       }
      ]
@@ -3379,10 +5641,12 @@
        "stand": "9a",
        "note": "PID stand 9 · 15 m south",
        "lines": [
+        "488 + 485 + 755 → Netvořice 13:50",
         "488 → Štěchovice 12:05, 14:05, 16:05, 18:05, 12:50, 14:50, 16:50, 18:50",
         "754 → Příbram :35",
         "755 Měřín → Rabyně 13:05, 15:05, 17:05, 19:05",
         "755 → Neveklov 12:20, 14:20, 16:20, 18:20",
+        "756 + 755 → Neveklov 13:50",
         "759 → Neveklov 12:04, 14:04, 16:04, 18:04, 13:04, 15:04, 17:04, 19:04"
        ]
       },
@@ -3390,6 +5654,7 @@
        "stand": "9b",
        "note": "",
        "lines": [
+        "488 + 485 → Netvořice 19:10",
         "488 → Štěchovice 12:05, 14:05, 16:05, 18:05, 12:50, 14:50, 16:50, 18:50"
        ]
       }
@@ -3402,9 +5667,9 @@
        "stand": "10",
        "note": "PID stand 10 · 20 m south",
        "lines": [
+        "770 Ostředek → Ostředek 13:28, 15:28, 17:28, 19:28",
         "770 → Uhlířské Janovice 12:28, 14:28, 16:28, 18:28",
-        "796 → Pyšely :35",
-        "770 Ostředek → Ostředek 13:28, 15:28, 17:28, 19:28"
+        "796 → Pyšely :35"
        ]
       }
      ]
@@ -3430,11 +5695,14 @@
        "note": "PID stand 15 · 30 m north",
        "lines": [
         "337 ends here",
+        "488 + 485 + 755 ends here",
         "488 ends here",
         "553 ends here",
         "558 ends here",
         "564 ends here",
         "750 ends here",
+        "752 + 485 + 488 ends here",
+        "752 + 485 ends here",
         "752 ends here",
         "754 ends here",
         "755 ends here",
@@ -3449,7 +5717,9 @@
        "stand": "15b",
        "note": "",
        "lines": [
-        "753 ends here",
+        "753 + 752 ends here",
+        "753 Netvořice ends here",
+        "753 Týnec ends here",
         "791 ends here",
         "796 ends here",
         "799 ends here"
@@ -3499,20 +5769,23 @@
        "stand": "A1",
        "note": "one PID stand (a turning point): one row of bays · in the middle",
        "lines": [
+        "844 + 846 ends here",
         "844 ends here",
         "844 → Vlašim :35",
         "845 → Dolní Kralovice",
         "845 → Křelovice",
-        "846 ends here",
-        "846 → Ledeč nad Sázavou :32"
+        "846 + 847 → Ledeč nad Sázavou 13:32, 15:32, 17:32, 19:32",
+        "846 → Ledeč nad Sázavou 12:32, 14:32, 16:32, 18:32"
        ]
       },
       {
        "stand": "A2",
        "note": "",
        "lines": [
+        "844 + 846 → Dolní Kralovice 18:32",
         "845 → Zruč n.Sáz.",
-        "846 → Dolní Kralovice :32",
+        "846 + 847 → Dolní Kralovice 12:32, 14:32, 16:32, 18:32",
+        "846 → Dolní Kralovice 13:32, 15:32, 17:32, 19:32",
         "851 ends here"
        ]
       },
@@ -3549,13 +5822,11 @@
        "note": "PID stand A · in the middle",
        "lines": [
         "332 Neveklov → Jílové u Prahy 12:46, 14:46, 16:46, 18:46, 13:51, 15:51, 17:51, 19:51",
-        "332 → Praha",
-        "753 → Benešov 15:57, 19:57",
+        "753 Týnec → Týnec nad Sázavou 14:37",
         "754 → Příbram :57",
         "755 Měřín → Rabyně 13:25, 15:25, 17:25, 19:25",
         "755 ends here",
-        "755 → Benešov 13:15, 15:15, 17:15, 19:15",
-        "756 → Křečovice 14:12, 18:12",
+        "756 + 755 → Křečovice 14:12",
         "759 ends here"
        ]
       },
@@ -3563,7 +5834,7 @@
        "stand": "A2",
        "note": "",
        "lines": [
-        "753 → Benešov 15:57, 19:57"
+        "753 + 752 → Benešov 15:57"
        ]
       }
      ]
@@ -3577,7 +5848,8 @@
        "lines": [
         "332 ends here",
         "754 → Benešov :45",
-        "756 ends here",
+        "756 + 755 ends here",
+        "756 + 759 + 757 → Křečovice 15:35",
         "759 Strážovice → Křečovice 12:47, 16:47",
         "759 → Benešov 12:02, 14:02, 16:02, 18:02, 12:57, 14:57, 16:57, 18:57"
        ]
@@ -3586,7 +5858,9 @@
        "stand": "B2",
        "note": "",
        "lines": [
-        "753 ends here",
+        "753 + 752 ends here",
+        "753 Týnec ends here",
+        "755 Měřín → Benešov 12:30, 14:30, 16:30, 18:30",
         "755 → Benešov 13:15, 15:15, 17:15, 19:15"
        ]
       }
@@ -3607,11 +5881,14 @@
        "stand": "A",
        "note": "PID stand A · 10 m south",
        "lines": [
-        "360 → Sedlčany 12:20, 14:20, 16:20, 18:20, 13:20, 15:20, 17:20, 19:20",
+        "360 + 450 Petrovice → Sedlčany 16:20",
+        "360 + 450 → Sedlčany 14:20",
+        "360 + 549 → Sedlčany 15:20",
+        "360 Milevsko → Sedlčany 17:20",
+        "360 → Sedlčany 13:20, 14:50, 15:50, 16:50, 18:20, 19:30, 20:25",
         "361 → Dobříš",
         "361 → Nový Knín",
         "390 → Štěchovice, Třebenice :02",
-        "437 → Nový Knín 12:00, 14:00, 16:00, 18:00",
         "488 ends here"
        ]
       }
@@ -3624,13 +5901,14 @@
        "stand": "B1",
        "note": "PID stand B · 10 m north",
        "lines": [
+        "338 + 437 → Hradištko 13:25",
         "338 ends here",
         "338 → Hradištko",
         "338 → Praha",
         "361 → Praha",
-        "390 ends here",
-        "440 ends here",
-        "440 → Štěchovice, Masečín :12",
+        "390 Masečín ends here",
+        "390 Masečín → Štěchovice, Masečín 12:12, 14:12, 16:12, 18:12",
+        "390 Štěchovice → Štěchovice, Masečín 13:12, 15:12, 17:12, 19:12",
         "488 → Benešov 12:15, 14:15, 16:15, 18:15, 13:15, 15:15, 17:15, 19:15"
        ]
       },
@@ -3638,9 +5916,18 @@
        "stand": "B2",
        "note": "",
        "lines": [
-        "360 → Praha 12:05, 14:05, 16:05, 18:05, 13:10, 15:10, 17:10, 19:10",
+        "390 Štěchovice → Praha 13:35, 15:35, 17:35, 19:35",
         "390 → Praha :25",
-        "437 ends here"
+        "437 + 390 ends here",
+        "437 + 390 → Praha 13:55"
+       ]
+      },
+      {
+       "stand": "B3",
+       "note": "a bay of its own behind B2 (not a PID stand)",
+       "lines": [
+        "360 Milevsko → Praha 15:10",
+        "360 → Praha 12:55, 13:35, 14:25, 16:10, 17:10, 18:05, 19:05"
        ]
       }
      ]
@@ -3650,5 +5937,11 @@
    "pid": "Štěchovice",
    "real": true
   }
- ]
+ ],
+ "cross_trips": {
+  "362": "../praha-zapad/data/derived/trips.json",
+  "335": "../praha-vychod/data/derived/trips.json",
+  "444": "../praha-zapad/data/derived/trips.json",
+  "776": "../kutnohorsko/data/derived/trips.json"
+ }
 }

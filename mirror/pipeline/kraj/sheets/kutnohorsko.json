@@ -1,0 +1,299 @@
+{
+ "slug": "kutnohorsko",
+ "page_title": "Kutnohorsko",
+ "output": "Kutnohorsko.html",
+ "title": "Kutnohorsko",
+ "eyebrow": "Středočeský kraj · okres Kutná Hora · buses: timetable of Tuesday 15 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The buses and trains of okres Kutná Hora: the regional buses, with the Prague lines 381, 387 and 402 and 710 Chrudim – Čáslav, and the trains. Trains of the okres on other pages are named above the train cards. Buses: PID timetable of Tuesday 15 Dec 2026, buses as seen on the PID live map on Monday 2 Nov 2026. Trains: an ordinary workday of 11–15 Jan 2027.",
+ "stats": [
+  [
+   "66",
+   "buses needed"
+  ],
+  [
+   "41",
+   "bus lines in Simutrans"
+  ],
+  [
+   "11",
+   "trains needed"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "pid-kutnohorsko",
+     "l-381"
+    ],
+    [
+     "%kolinsko",
+     "l-387",
+     {
+      "from": "pid-kutnohorsko",
+      "edits": [
+       [
+        "<p class=\"lnote\"><b>Core points:</b>",
+        "<p class=\"lnote\">At Praha, Háje some of its buses go on as 381: 11:00 → 12:00, 13:30 → 14:00, 16:15 → 17:00, 18:30 → 19:00, and 381 buses run some of its trips (15 Dec; see Buses that run on).</p><p class=\"lnote\"><b>Core points:</b>"
+       ]
+      ]
+     }
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-402"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-481"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-533"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-687"
+    ],
+    [
+     "%kolinsko",
+     "l-710",
+     {
+      "from": "pid-kutnohorsko",
+      "edits": [
+       [
+        "its stops by okres: Kutná Hora 12.",
+        "its stops by okres: Kutná Hora 12. Build it from the <a href=\"/sheet/chrudimsko\" target=\"_top\">Chrudimsko</a> page, with the buses named there; the buses below are not counted on this page."
+       ]
+      ]
+     }
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-740"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-741"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-742"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-743"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-746"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-749"
+    ],
+    [
+     "%kolinsko",
+     "l-770",
+     {
+      "from": "pid-kutnohorsko",
+      "edits": [
+       [
+        "<p class=\"lnote\"><b>Core points:</b>",
+        "<p class=\"lnote\">At Ostředek bus 7847 came in on 483 (<a href=\"/sheet/benesovsko\" target=\"_top\">Benešovsko</a>) and left as 770 at 14:00, and came back at 16:00 and left as 483 at 16:01 (15 Dec). 483 is typed on Benešovsko, apart from this line.</p><p class=\"lnote\"><b>Core points:</b>"
+       ]
+      ]
+     }
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-771"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-772"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-773"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-776"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-778"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-780"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-781"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-782"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-783"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-784"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-785"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-786"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-787"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-788"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-801"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-802"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-805"
+    ],
+    [
+     "pid-kutnohorsko",
+     "l-845"
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "sub": "014 (Kolín – Uhlířské Janovice / Ledečko) is on <a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>; 212 (Čerčany – Zruč nad Sázavou) is on <a href=\"/sheet/benesovsko\" target=\"_top\">Benešovsko</a>. R9 (Kutná Hora, Čáslav) and 212 Zruč nad Sázavou – Havlíčkův Brod are planned on Havlíčkobrodsko, which has no page yet.",
+   "cards": [
+    [
+     "trains-pid",
+     "r41k",
+     {
+      "file": "data/kutnohorsko_t-r41k.html"
+     }
+    ],
+    [
+     "trains-pid",
+     "s20"
+    ],
+    [
+     "trains-pid",
+     "s20c"
+    ],
+    [
+     "trains-pid",
+     "l235"
+    ],
+    [
+     "trains-pid",
+     "l235z"
+    ],
+    [
+     "trains-pid",
+     "l235m"
+    ],
+    [
+     "@kutnohorsko_rail",
+     "s27",
+     {
+      "lead": "Not in the game yet. Your line Os236 [S27] has no stops, and no line of your save calls beyond Čáslav, so the save does not show whether the track Čáslav – Třemošnice and its stations are there: check them (Vrdy-Koudelov, Skovice, Žleby, Žleby zastávka, Ronov nad Doubravou, Ronov nad Doubravou zastávka, Žlebské Chvalovice, Závratec, Třemošnice), build what is missing, then type the entries into Os236 [S27]. The stations from Ronov nad Doubravou to Třemošnice are in okres Chrudim."
+     }
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "from": "trains-pid",
+   "id": "changes",
+   "new_id": "chg",
+   "nav": "In the game: trains",
+   "place": "top",
+   "only_cards": [
+    "r41k",
+    "s20",
+    "s20c",
+    "l235",
+    "l235z",
+    "l235m"
+   ],
+   "rename": "t-",
+   "title": "In the game: trains, against the save of 2 Dec 2026"
+  },
+  {
+   "from": "pid-kutnohorsko",
+   "id": "stations",
+   "nav": "Transfer stops"
+  },
+  {
+   "from": "pid-kutnohorsko",
+   "id": "checks",
+   "nav": "To check"
+  },
+  {
+   "from": "pid-kutnohorsko",
+   "id": "coverage",
+   "nav": "Coverage"
+  },
+  {
+   "from": "pid-kutnohorsko",
+   "id": "game",
+   "nav": "In the game: buses"
+  },
+  {
+   "id": "through",
+   "nav": "Buses that run on",
+   "html": "<h2 id=\"through\">Buses that run on as another line</h2><p class=\"sub\">The same bus runs both lines, as seen on Tuesday 15 Dec 2026 (the live map has gaps 11:30–12:11, 16:34–17:22 and 19:37–19:52). Unless an item says otherwise, the lines are typed apart.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>821 (<a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>) and 772 (<a href=\"/sheet/kutnohorsko\" target=\"_top\">Kutnohorsko</a>)</b> at Horní Kruty, 0–5 min: every afternoon trip of 772 is an 821 bus. In 14:21 (from Ždánice, u Jánů 14:00, where the bus comes in as 824 from Kolín 13:02) and 16:21 (from Kolín 15:02), on as 772 to Vavřinec; back from Vavřinec 15:21 and 17:21, on as 821 at 15:39 to Kolín (16:58) and 17:39 → 17:44 to Kouřim. On 15 Dec: 1610 (course 702/73) and 1611 (702/70), the same rounds on 2 and 3 Nov. Two Simutrans lines every 480 on card 821 (<a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>), one per bus, every trip on its real minute: 824 + 821 Vavřinec (Kolín 13:02 as 824 by Dolní Chvatliny to Ždánice, 824 → 821 at Ždánice, u Jánů 14:00, 821 → 772 at 14:21, back 15:21, 772 → 821 at 15:39 to Kolín) and 821 Vavřinec (Kolín 15:02, on as 772 at 16:21, back 17:21, on as 821 at 17:44 to Kouřim).</li><li><b>801 and 801 Vrchlice</b> at Kutná Hora, hlavní nádraží: the Vrchlice round is run by trunk buses between their 801 trips, in the wait the card names. On 15 Dec 1826, 1822 and 1825 each came in on 801, ran hlavní nádraží 12:35, 14:35 and 16:35 → Vrchlice, V Cihelně → hlavní nádraží (13:40, 15:40, 17:40) and went on as 801. Typed as two Simutrans lines (card 801).</li><li><b>783 and 783 Žehušice</b> at Čáslav, autobusové stanoviště: the trunk buses run the Žehušice shorts. On 15 Dec 7642 (course 687/26) ran Kutná Hora 14:16 → Čáslav 15:31, then Čáslav 15:43 → Žehušice, škola → Čáslav 16:22; 7658 (687/24) ran the 13:48 short (back 14:27), then Čáslav 14:48 → Kutná Hora 16:03, then the 17:43 short. One Simutrans line: 783 (card 783).</li><li><b>770 and 483 (<a href=\"/sheet/benesovsko\" target=\"_top\">Benešovsko</a>)</b> at Ostředek, 0–1 min: on 15 Dec 7847 (course 770/58) came in on 483 and left as 770 at 14:00 to Benešov, came back at 16:00 and left as 483 at 16:01. 483 is typed on Benešovsko.</li><li><b>387 and 381</b> at Praha, Háje: 387 → 381 11:00 → 12:00, 13:30 → 14:00, 16:15 → 17:00, 18:30 → 19:00 (1686, 9372, 9373, 9374), and 381 → 387 18:00 → 18:30 (9362). Typed apart: the buses are a pool with no repeating sequence. The same bus goes back out as 387 one time and on as 381 another (13:12 from Uhlířské Janovice → Háje 14:30 → out as 387 at 15:10; 17:12 → Háje 18:30 → on as 381 at 19:00, bus 1686), and the turns come at no fixed minute.</li><li><b>740 → 781</b> at Okřesaneč, 13:44 → 13:47, 15:44 → 15:47 (7660, 7605): one Simutrans line, 781 Okřesaneč (card 781). Once 781 → 740 at Čáslav, železniční stanice 13:12 → 13:13.</li><li><b>687 and 773</b> at Uhlířské Janovice, náměstí: 773 → 687 after 46 min, 12:52 → 13:38, 16:52 → 17:38 (7549, 7555); 687 → 773 after 43 min, 16:22 → 17:05 (7555). One Simutrans line: 687 with the 773 round (card 687).</li><li><b>Already one line:</b> 781 → 741 at Potěhy 13:26 → 13:27, 15:26 → 15:28, 17:26 → 17:27 (card 781); 743 → 749 at Třebonín, rozcestí Chedrbí 13:53 → 13:54, 16:03 → 16:04 and 749 → 743 at Souňov 13:56, 15:56 (cards 743 and 749).</li><li><b>741 → 740</b> at Bratčice 19:49 (PID's vehicle block; 7624 on 15 Dec): the Čáslav 19:13 to Bratčice comes back at once as 740 to Čáslav, železniční stanice 20:09. One Simutrans line, 741 + 740 Bratčice (card 741).</li><li><b>743 → 746</b> at Kluky 13:48 (PID's vehicle block; 7615 on 15 Dec): Čáslav, železniční stanice 13:22 → Kluky, on as 746 to Uhlířské Janovice 14:50, back as 746 at 15:18 → Čáslav 16:25. One Simutrans line, 743 + 746 (card 746).</li><li><b>749 → 780</b> at Čáslav, železniční stanice 18:10 → 18:18 (PID's vehicle block; 7660 on 15 Dec): Petrovice I 17:19 → Čáslav, on as 780 to Třemošnice. Typed apart: both trips are slots of their lines (Petrovice I :19 of the 749 ring, Čáslav :18 of 780 every 120), so a joint line would run them twice.</li><li><b>776 → 778</b> at Pertoltice 17:09 → 17:15 (PID's vehicle block; 7635 on 15 Dec): Zruč 16:35 → Pertoltice, back as 778 to Zruč 17:30. One Simutrans line, 776 + 778 (card 776).</li><li><b>795 (<a href=\"/sheet/benesovsko\" target=\"_top\">Benešovsko</a>) and 776</b> at Zruč nad Sázavou, Sázavan: 795 → 776 14:00 → 14:15, 776 → 795 15:04 → 15:10 (PID's vehicle block; 7828 on 15 Dec): the Vlašim 13:10 bus runs the 776 loop at 14:15 and goes back as 795 at 15:10. One Simutrans line, 795 + 776, on card 795 of the Benešovsko page.</li><li><b>782 → 786</b> at Kutná Hora, autobusové stanoviště, 14:15 (PID's vehicle block; 7629 on 15 Dec): the bus comes from Žižkov, Fučíkova (14:08, three stops) and leaves as 786. Typed apart: 14:15 is a slot of 786 every 120, so a joint line would run it twice.</li><li><b>845 → 842 (<a href=\"/sheet/benesovsko\" target=\"_top\">Benešovsko</a>)</b> at Dolní Kralovice 18:59 → 19:01 (PID's vehicle block; 7837 on 15 Dec): the Zruč 18:23 short goes on as 842 to Vlašim. Typed apart: 19:01 is the :01 slot of 842 every 120 (Benešovsko), so a joint line would run it twice.</li><li><b>Čáslav, autobusové stanoviště and železniční stanice</b>: one pool of ARRIVA buses that change between the Čáslav lines (402, 710, 740, 741, 742, 743, 746, 749, 780, 781, 783), mostly after 30–60 min at the bus station and at no repeating minute. On 15 Dec: 402 → 740 at Čáslav, autobusové stanoviště → Čáslav, železniční stanice 15:07 → 15:13 (7605); 710 → 783 at Čáslav, železniční stanice → Čáslav, autobusové stanoviště 16:42 → 16:43 (7644); 741 → 402 at Čáslav, autobusové stanoviště 13:55 → 14:33 (7605); 741 → 742 at Čáslav, autobusové stanoviště 17:55 → 18:13 (7605); 741 → 781 at Čáslav, autobusové stanoviště 14:55 → 15:50 (7620); 742 → 743 at Čáslav, autobusové stanoviště 15:55 → 16:40 (7604); 746 → 742 at Čáslav, autobusové stanoviště 16:25 → 17:13 (7615); 749 → 743 at Čáslav, autobusové stanoviště 14:07 → 14:55 (7619); 780 → 742 at Čáslav, autobusové stanoviště 15:15 → 16:13 (7637); 780 → 749 at Čáslav, železniční stanice → Čáslav, autobusové stanoviště 17:37 → 18:20 (7621); 781 → 740 at Čáslav, železniční stanice 13:12 → 13:13 (7660). Typed apart, except the items above.</li><li><b>Seen once on 15 Dec:</b> 481 → 771 at Uhlířské Janovice, náměstí 15:38 → 15:40; 746 → 481 at Uhlířské Janovice, náměstí 19:12 → 19:32; 772 → 681 (<a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>) at Uhlířské Janovice, náměstí 13:40; 785 → 787 at Čestín 14:39 → 14:42; 785 → 788 at Kutná Hora, autobusové stanoviště 15:10; 785 → 805 at Kolín, nádraží 16:35 → 16:57; 805 → 786 at Kutná Hora, autobusové stanoviště 15:54 → 16:15.</li></ul>"
+  },
+  {
+   "id": "plan",
+   "nav": "Plan lines",
+   "html": "<h2 id=\"plan\">Lines of the okres</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>710 Chrudim – Heřmanův Městec – Čáslav</b>: build it from the <a href=\"/sheet/chrudimsko\" target=\"_top\">Chrudimsko</a> page; its buses are counted there, not here.</li></ul>"
+  },
+  {
+   "id": "trainsnm",
+   "nav": "Trains not modelled",
+   "html": "<h2 id=\"trainsnm\">Trains not modelled</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>R41 and R42 outside the afternoon peak:</b> both run only in the morning and afternoon peaks (R41 from Praha 5:55 – 8:26, R42 from Praha 5:47 and 6:47; R42 back from Kolín 3:59 – 7:59), at other minutes.</li><li><b>S20 and S20 Čáslav:</b> the morning and evening trains outside the 2-hour pattern (to Žďár nad Sázavou, Jihlava, Kutná Hora; the 13:36 to Havlíčkův Brod; the extra Havlíčkův Brod – Kolín trains).</li><li><b>235 město:</b> the extra shuttles at other minutes and the Kutná Hora město – Kolín through trains.</li><li><b>235:</b> Os 19215 Kolín – Kutná Hora hl. n. – Zbraslavice (one train), and the runs on to Zruč nad Sázavou zastávka.</li><li><b>S27:</b> the morning trains off the 2-hour pattern, when a second unit runs and the trains cross at Žleby: Čáslav 4:24, 5:24 and 6:22, Třemošnice 5:12 and 7:02.</li></ul>"
+  },
+  {
+   "from": "pid-kutnohorsko",
+   "id": "depots",
+   "nav": "Operators"
+  },
+  {
+   "from": "pid-kutnohorsko",
+   "id": "pak",
+   "nav": "Pak128 objects"
+  }
+ ],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it. A timing point on the way has no −1: its value is the real time minus 60.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others. L = odd hours, S = even hours, (x) = request stop.",
+  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
+ ]
+}

@@ -14,6 +14,10 @@ For every tram line on the service date:
     round the line, taking the first departure at least 3 min after each arrival; the departures in that round
     trip = trams needed (worst of both directions). Split lines (state "splits") get one need per branch.
 
+  * keep_lines (state, optional): {"from": <base state>, "lines": [...]}: those lines keep the base state's timetable rows
+    as they are (with the base's export and day in "src"), so cards of lines a change state does not touch stay identical;
+    "tables": ["metro", "ferry"] keeps those summary tables too.
+
 Usage: python 03_timetable.py --state 2026-09-27
 """
 import argparse, collections, math, os, statistics
@@ -210,6 +214,22 @@ def main():
             ferry[L] = dict(dirs=dirs, need=max(c[0] for c in cc) if cc else None, cycle=max(c[1] for c in cc) if cc else None,
                             operators=sorted(ops.get(L, [])))
         print('ferry', {L: (v['need'], [(x['o'], x['simutrans']['every']) for x in v['dirs']]) for L, v in ferry.items()})
+    for L in out: out[L]['src'] = dict(raw=g['raw'], service_date=g['service_date'])
+    # keep_lines (change states, 18 Dec 2026): lines the change does not touch keep the base state's rows word for word (their own
+    # export and day), so a built card that did not change stays byte-identical. Pools and branches go with their lines.
+    kl = s.get('keep_lines')
+    if kl:
+        BT = load(os.path.join(DER, kl['from'], 'timetable.json'))
+        keep = set(kl['lines'])
+        for L in keep:
+            out[L] = dict(BT['lines'][L]); out[L].setdefault('src', dict(raw=BT['gtfs_raw'], service_date=BT['service_date']))
+        for k, p in s.get('pools', {}).items():
+            if set(p['lines']) <= keep: pools[k] = BT['pools'][k]
+        for k in list(branches):
+            if all(b['line'] in keep for b in branches[k].values()): branches[k] = BT['branches'][k]
+        if 'metro' in kl.get('tables', []): metro = BT['metro']
+        if 'ferry' in kl.get('tables', []): ferry = BT['ferry']      # summer ferries P4-P6 do not run in December
+        print('kept from', kl['from'], sorted(keep, key=int), kl.get('tables', []))
     print('branches', {k: {l: b['need'] for l, b in v.items()} for k, v in branches.items()})
     save(dict(lines=out, pools=pools, branches=branches, metro=metro, ferry=ferry, service_date=g['service_date'], gtfs_raw=g['raw']), os.path.join(DER, s['name'], 'timetable.json'))
     for L, v in out.items():

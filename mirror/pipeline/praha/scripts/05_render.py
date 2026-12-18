@@ -22,6 +22,7 @@ def main():
     museum = set(s.get('museum_lines', []))
     OUT = ('am', 'spare', 'withdrawn')      # logged but not counted; 'withdrawn' = back to the depot (change states)
     CH = s.get('changes')                    # change state: the sheet shows what to redo in game against CH['base']
+    CL = (CH or {}).get('cancelled_label', 'Cancelled')     # word for a line that goes ('Cancelled' for the closure, 'Deleted' after it)
     LEAVING = load(os.path.join(DER, s['name'], 'courses.json')).get('leaving', [])
     CO = [c for c in CO if c.get('change') != 'gone']
     gtitle = lambda G: s.get('pools', {}).get(G, {}).get('title') or G.replace('/', ' + ')
@@ -158,15 +159,22 @@ def main():
         BCO = load(os.path.join(DER, CH['base'], 'courses.json'))['courses']
         BT = load(os.path.join(DER, CH['base'], 'timetable.json'))
         bcount = lambda g: sum(1 for c in BCO if c['group'] == g and c['uncertain'] not in OUT)
+        BS = state(CH['base'])
         def was_sched(L):
+            bp = BS.get('pools', {}).get(L)
+            if bp and bp.get('title'):      # a circle of the base state: its legs in order
+                rs = [next((r for r in BT['lines'].get(li, {}).get('schedule', []) if (r['o'], r['d']) == (o, d)), None) for li, o, d in bp['simutrans']['legs']]
+                return '; '.join(f'{esc(r["o"])} → every {r["every"]}, offset {r["set"][0]}' + (f', also at {", ".join(str(a) for a in r["set"][1:])}' if len(r['set']) > 1 else '')
+                                 for r in rs if r)
             return '; '.join(f'{esc(r["o"])} → every {r["every"]}, offset {r["set"][0]}' + (f', also at {", ".join(str(a) for a in r["set"][1:])}' if len(r['set']) > 1 else '')
                              for r in BT['lines'].get(L, {}).get('schedule', []) if not r.get('short'))
         def leaving_row(e):
             c0 = next(c for c in BCO if c['id'] == e['id'])
             v = next(v for v in c0['veh'] if v['set'] == e['set'])
-            dest = (f'<span class="flag mv">moves to line {esc(e["to"].split("/")[0])}</span><span class="nt">as {esc(e["to"])}</span>' if e['to']
+            dest = (f'<span class="flag mv">moves to line {esc(e["to"].split("/")[0])}</span><span class="nt">as {esc(e["to"])}</span>' if e['to'] and not e.get('from_depot')
+                    else f'<span class="flag in">back from the depot</span><span class="nt">{esc(e["why"])}</span>' if e.get('from_depot')
                     else f'<span class="flag wd">back to the depot</span><span class="nt">{esc(e["why"])}</span>')
-            return f'<tr class="out"><td class="k">{esc(e["id"])}</td><td class="v">{unit_html(v["set"], v["types"], v["depot"])}</td><td class="n">{dest}</td></tr>'
+            return f'<tr class="{"in" if e.get("from_depot") else "out"}"><td class="k">{esc(e["id"])}</td><td class="v">{unit_html(v["set"], v["types"], v["depot"])}</td><td class="n">{dest}</td></tr>'
     depot = collections.defaultdict(lambda: collections.defaultdict(list))
     for G in s['line_order']:
         ids = pools[G]['lines'] if G in pools else [G]
@@ -201,7 +209,7 @@ def main():
             split = '<span class="flag pm">PM part</span>' if c['split'] else ''
             tag, rc = TAG.get(c['uncertain'], ''), ('spare' if c['uncertain'] == 'spare' else ('unc' if c['uncertain'] else ''))
             if c.get('change') == 'in':
-                tag, rc = f'<span class="flag in">moved here from {esc(c["moved_from"])}</span>', 'in'
+                tag, rc = (f'<span class="flag in">back from the depot</span>' if c['moved_from'] == 'depot' else f'<span class="flag in">moved here from {esc(c["moved_from"])}</span>'), 'in'
             elif c.get('change') == 'withdrawn':
                 tag, rc = '<span class="flag wd">back to the depot</span>', 'out'
             row = f'<tr class="{rc}"><td class="k">{c["id"]}{tr}</td><td class="v">{chain}</td><td class="n">{split}{tag}<span class="nt">{esc(c["note"])}</span></td></tr>'
@@ -227,13 +235,13 @@ def main():
             old = cl.get('was', G)
             lv = [e for e in LEAVING if e['group'] == G]
             before = bcount(old) if kind != 'new' else 0
-            KL = {'route': 'Route changed', 'new': 'New line', 'minor': 'Small edit'}[kind]
+            KL = cl.get('label') or {'route': 'Route changed', 'new': 'New line', 'minor': 'Small edit'}[kind]
             rr = ''
             if cl.get('old_route') or cl.get('new_route'):
                 rr = ('<div class="rr">' + (f'<span class="was">{esc(cl["old_route"])}</span><span class="arr">→</span>' if cl.get('old_route') else '') +
                       f'<b>{esc(cl.get("new_route", ""))}</b></div>')
             moves_in = sum(1 for c in cs if c.get('change') == 'in'); moves_out = sum(1 for e in lv if e['to']); wd_n = sum(1 for e in lv if not e['to'])
-            parts = [f'<b>Trams {before} → {n}</b>'] + ([f'{n - moves_in} stay'] if kind == 'route' else []) +                     ([f'{moves_in} come in'] if moves_in else []) + ([f'{moves_out} move to other lines'] if moves_out else []) + ([f'{wd_n} back to the depot'] if wd_n else [])
+            parts = [f'<b>Trams {before} → {n}</b>'] + ([f'{n - moves_in} stay'] if kind == 'route' else []) +                     ([f'{moves_in} come in'] if moves_in else []) + ([f'{moves_out} move{"s" if moves_out == 1 else ""} to other lines'] if moves_out else []) + ([f'{wd_n} back to the depot'] if wd_n else [])
             tt = f'<p class="tt">{" · ".join(parts)}</p>' if kind != 'minor' else ''
             ws = was_sched(old) if kind == 'route' else ''
             ws = f'<p class="muted small">Schedule before: {ws}. The new values are in the Simutrans schedule below.</p>' if ws else ''
@@ -290,6 +298,7 @@ def main():
                 elif it['u'] == 'am': st = '<span class="flag am">not counted: probably morning only</span>'
                 elif it['u'] == 'spare': st = '<span class="flag am">not needed at 16:00</span>'
                 elif it['u'] == 'withdrawn': st = '<span class="flag wd">back to the depot</span>'
+                elif it.get('moved_from') == 'depot': st = '<span class="flag mv">back from the depot</span>'
                 elif it.get('moved_from'): st = f'<span class="flag mv">moved here from {esc(it["moved_from"])}</span>'
                 elif it['u'] == 'swap': st = '<span class="flag swap">replacement, time not recorded</span>'
                 elif it['u'] == 'moved': st = '<span class="flag mv">moved from another line</span>'
@@ -473,7 +482,7 @@ def main():
         n_of = {G: n for G, _, n, _ in summ}
         out_of = collections.Counter(e['group'] for e in LEAVING if e['to']); wd_of = collections.Counter(e['group'] for e in LEAVING if not e['to'])
         in_of = collections.Counter(c['group'] for c in CO if c.get('change') == 'in')
-        KL = {'route': 'Route changed', 'new': 'New line', 'minor': 'Small edit', 'cancelled': 'Cancelled'}
+        KL = {'route': 'Route changed', 'new': 'New line', 'minor': 'Small edit', 'cancelled': CL}
         rows = []
         items = [(G, CH['lines'][G]) for G in s['line_order'] if G in CH['lines']] + list(CH.get('cancelled', {}).items())
         order = {'route': 0, 'cancelled': 1, 'new': 2, 'minor': 3}
@@ -483,23 +492,24 @@ def main():
             after = n_of.get(G, 0) if kind != 'cancelled' else 0
             todo = []
             if kind == 'route': todo.append('edit route and schedule' if G not in pools or not pools[G].get('title') else f'turn Simutrans line {old} into the circle')
-            if kind == 'new': todo.append('new line: route, schedule')
+            if kind == 'new': todo.append('build the line again: route, schedule' if cl.get('label') == 'Line back' else 'new line: route, schedule')
             if kind == 'cancelled': todo.append(f'delete Simutrans line {G}')
             if in_of[G]: todo.append(f'{in_of[G]} tram{"s" if in_of[G] > 1 else ""} come{"" if in_of[G] > 1 else "s"} in')
-            if out_of[G]: todo.append(f'{out_of[G]} trams leave to ' + ', '.join(sorted({e["to"].split("/")[0] for e in LEAVING if e["group"] == G and e["to"]}, key=int)))
+            if out_of[G]: todo.append(f'{out_of[G]} tram{"s" if out_of[G] > 1 else ""} leave{"" if out_of[G] > 1 else "s"} to ' + ', '.join(sorted({e["to"].split("/")[0] for e in LEAVING if e["group"] == G and e["to"]}, key=int)))
             if wd_of[G]: todo.append(f'{wd_of[G]} tram{"s" if wd_of[G] > 1 else ""} back to the depot')
             if kind == 'minor': todo.append(cl['what'].split('. ')[0])
             route = ((f'<span class="was">{esc(cl["old_route"])}</span> → ' if cl.get('old_route') else '') + ('<b>no service</b>' if kind == 'cancelled' else '') + (f'<b>{esc(cl["new_route"])}</b>' if cl.get('new_route') else '')) or esc(short(G))
             link = f'#l{G.replace("/", "-")}' if kind != 'cancelled' else f'#x{G}'
-            rows.append(f'<tr class="k-{kind}"><td><a class="lb sm{" gone" if kind == "cancelled" else ""}" href="{link}">{esc(gtitle(G))}</a></td><td><span class="ck sm k-{kind}">{KL[kind]}</span></td>'
+            rows.append(f'<tr class="k-{kind}"><td><a class="lb sm{" gone" if kind == "cancelled" else ""}" href="{link}">{esc(gtitle(G))}</a></td><td><span class="ck sm k-{kind}">{cl.get("label") or KL[kind]}</span></td>'
                         f'<td>{route}</td><td class="num">{before if kind != "minor" else after} → <b>{after}</b></td><td>{esc("; ".join(todo))}</td></tr>')
         if chg['NAD']:     # replacement buses go in the same table, linked to their cards at the bottom
+            todo_nad = {x['line']: x.get('todo') for x in s['nad']['lines']}     # optional per-line text for the In the game column
             for L, v in NAD['lines'].items():
                 m0 = v['main'][0]
                 rows.append(f'<tr class="k-{"new" if v["status"] == "new" else "minor"}"><td><a class="lb sm nad" href="#n{L}">{esc(L)}</a></td>'
                             f'<td><span class="ck sm k-{"new" if v["status"] == "new" else "minor"}">{"New NAD bus" if v["status"] == "new" else "NAD bus, not new"}</span></td>'
                             f'<td><b>{esc(m0["o"])} – {esc(m0["d"] if not v["circular"] else "loop via " + m0["stops"][len(m0["stops"]) // 2])}</b></td><td class="num">{"0 → " if v["status"] == "new" else ""}<b>{v["counted"]}</b></td>'
-                            f'<td>{"new bus line: route, schedule, " + str(v["counted"]) + " buses (see NAD at the bottom)" if v["status"] == "new" else "add only if your game lacks it (see NAD at the bottom)"}</td></tr>')
+                            f'<td>{esc(todo_nad[L]) if todo_nad.get(L) else "new bus line: route, schedule, " + str(v["counted"]) + " buses (see NAD at the bottom)" if v["status"] == "new" else "add only if your game lacks it (see NAD at the bottom)"}</td></tr>')
         chg['CHANGES'] = ''.join(rows)
         # one move list, grouped by destination
         mv = []
@@ -516,8 +526,9 @@ def main():
                 lead = (f'<td class="lcell" rowspan="{len(es)}">' + (f'<span class="lb sm">{esc(gtitle(next((g for g in s["line_order"] if g == d or pools.get(g, {}).get("recorded_as") == d), d)))}</span>' if d != 'depot' else '<b>Back to the depot</b>') +
                         f'<p class="muted small">{esc(why)}</p></td>') if j == 0 else ''
                 fromg = bco[e['id']]['group']
+                frm = ('depot' if e.get('from_depot') else 'line ' + (gtitle(CH.get("group_map", {}).get(fromg, fromg)) if fromg not in CH.get("cancelled", {}) else fromg + f" ({CL.lower()})"))
                 mv.append(f'<tr class="{"first" if j == 0 else ""}">{lead}<td class="v">{unit_html(v["set"], v["types"], v["depot"])}</td>'
-                          f'<td class="k">{esc(e["id"])}<span class="lsub">line {esc(gtitle(CH.get("group_map", {}).get(fromg, fromg)) if fromg not in CH.get("cancelled", {}) else fromg + " (cancelled)")}</span></td>'
+                          f'<td class="k">{esc(e["id"])}<span class="lsub">{esc(frm)}</span></td>'
                           f'<td class="k">{esc(e["to"] or "—")}</td>' + (f'<td class="n muted small">{esc(e["why"])}</td>' if not e['to'] else '<td></td>') + '</tr>')
         chg['MOVES'] = ''.join(mv); chg['N_MOVES'] = str(len(LEAVING))
         # cancelled lines: where every tram went
@@ -528,8 +539,8 @@ def main():
             gn = ''.join(f'<li>{esc(c["id"])} {esc(c["final"].replace("+", " + "))}: already marked not needed on the old sheet, so not in the game.</li>' for c in gone)
             cx.append(f'''
 <article class="lc gone" id="x{G}">
-  <header><span class="lb gone">{esc(G)}</span><div class="lh"><span class="flag wd big">cancelled</span><ul class="routes"><li><b>{esc(cl["old_route"])}</b></li></ul></div><div class="cnt"><b>0</b><span>trams</span></div></header>
-  <div class="chg k-cancelled"><span class="ck">Cancelled</span><p>{esc(cl["what"])}</p><p class="tt"><b>Trams {bcount(G)} → 0</b></p></div>
+  <header><span class="lb gone">{esc(G)}</span><div class="lh"><span class="flag wd big">{CL.lower()}</span><ul class="routes"><li><b>{esc(cl["old_route"])}</b></li></ul></div><div class="cnt"><b>0</b><span>trams</span></div></header>
+  <div class="chg k-cancelled"><span class="ck">{CL}</span><p>{esc(cl["what"])}</p><p class="tt"><b>Trams {bcount(G)} → 0</b></p></div>
   <h4 class="todo">Where each tram goes ({lr.count("<tr")})</h4>
   <div class="tw"><table class="ct"><thead><tr><th>Course</th><th>Vehicle · depot / type · length / pak128 core</th><th>Goes to</th></tr></thead><tbody>{lr}</tbody></table></div>
   {f'<ul class="muted small">{gn}</ul>' if gn else ''}
@@ -553,7 +564,8 @@ def main():
            '%%SERVICE_DATE%%': TT['service_date'], '%%GTFS_RAW%%': TT['gtfs_raw']}
     rep.update({f'%%{k}%%': v for k, v in chg.items()})
     if CH: rep.update({'%%N_LINES%%': str(len(summ) + sum(len(v) - 1 for v in s.get('splits', {}).values())),'%%CLOSURE%%': esc(CH['closure']), '%%SHORTCLOSURE%%': esc(CH.get('short_closure', '')), '%%VERIFY%%': esc(CH.get('verification', '')),
-                       '%%NOTICE%%': esc(CH.get('notice', ''))})
+                       '%%NOTICE%%': esc(CH.get('notice', '')), '%%NOTMODELLED%%': ''.join(f'<li>{esc(x)}</li>' for x in CH.get('not_modelled', [])),
+                       '%%TOCHECK%%': ''.join(f'<li>{esc(x)}</li>' for x in CH.get('to_check', []))})
     for k, v in rep.items(): tpl = tpl.replace(k, v)
     out = os.path.join(PROJECT, s['output_html'])
     open(out, 'w', encoding='utf-8').write(tpl)

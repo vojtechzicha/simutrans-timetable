@@ -1,0 +1,252 @@
+{
+ "slug": "bruntalsko",
+ "page_title": "Bruntálsko",
+ "output": "Bruntálsko.html",
+ "title": "Bruntálsko",
+ "eyebrow": "Moravskoslezský kraj · okres Bruntál · buses: timetable of Tuesday 15 Dec 2026, vehicles of 20 Oct · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Krnov and Bruntál, the regional buses of Krnovsko, Bruntálsko and Rýmařovsko, a coach and the trains of okres Bruntál. Buses on the timetable of Tue 15 Dec 2026; vehicles as seen on Tue 20 Oct 2026, the latest record. Each card lists its stops in the order to build them.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Changed since the October sheet:</b> each card that changed has an orange box with what to type; all of them are listed under In the game."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses: Krnov and Bruntál",
+   "mode": "town",
+   "cards": [
+    [
+     "%bruntalsko",
+     "l-801"
+    ],
+    [
+     "%bruntalsko",
+     "l-802"
+    ],
+    [
+     "%bruntalsko",
+     "l-805"
+    ],
+    [
+     "%bruntalsko",
+     "l-807"
+    ],
+    [
+     "%bruntalsko",
+     "l-851"
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "%bruntalsko",
+     "l-811"
+    ],
+    [
+     "%bruntalsko",
+     "l-814"
+    ],
+    [
+     "%bruntalsko",
+     "l-816"
+    ],
+    [
+     "%bruntalsko",
+     "l-817"
+    ],
+    [
+     "%bruntalsko",
+     "l-818"
+    ],
+    [
+     "%bruntalsko",
+     "l-819"
+    ],
+    [
+     "%bruntalsko",
+     "l-822"
+    ],
+    [
+     "%bruntalsko",
+     "l-824"
+    ],
+    [
+     "%bruntalsko",
+     "l-831"
+    ],
+    [
+     "%bruntalsko",
+     "l-832"
+    ],
+    [
+     "%bruntalsko",
+     "l-833"
+    ],
+    [
+     "%bruntalsko",
+     "l-861"
+    ],
+    [
+     "%bruntalsko",
+     "l-862"
+    ],
+    [
+     "%bruntalsko",
+     "l-863"
+    ],
+    [
+     "%bruntalsko",
+     "l-865",
+     {
+      "label": "865 + 866"
+     }
+    ],
+    [
+     "%bruntalsko",
+     "l-872"
+    ],
+    [
+     "%bruntalsko",
+     "l-873"
+    ],
+    [
+     "%bruntalsko",
+     "l-874"
+    ],
+    [
+     "%bruntalsko",
+     "l-877"
+    ],
+    [
+     "%bruntalsko",
+     "l-878"
+    ],
+    [
+     "%bruntalsko",
+     "l-879"
+    ],
+    [
+     "%bruntalsko",
+     "l-880"
+    ],
+    [
+     "%bruntalsko",
+     "l-885"
+    ],
+    [
+     "%bruntalsko",
+     "l-891"
+    ],
+    [
+     "%bruntalsko",
+     "l-901"
+    ],
+    [
+     "%bruntalsko",
+     "l-902"
+    ],
+    [
+     "%bruntalsko",
+     "l-907"
+    ],
+    [
+     "%bruntalsko",
+     "l-909"
+    ],
+    [
+     "%bruntalsko",
+     "l-910"
+    ],
+    [
+     "%bruntalsko",
+     "l-911"
+    ],
+    [
+     "%bruntalsko",
+     "l-912"
+    ],
+    [
+     "%bruntalsko",
+     "l-913"
+    ],
+    [
+     "%bruntalsko",
+     "l-921"
+    ],
+    [
+     "%bruntalsko",
+     "l-922"
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "%bruntalsko",
+     "l-152"
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-odis",
+     "o-s10"
+    ],
+    [
+     "trains-odis",
+     "o-s19"
+    ],
+    [
+     "trains-odis",
+     "o-s17"
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "game",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"game\">In the game: changes for 15 Dec 2026</h2><p class=\"sub\">What to type where the October sheet is built. Typed values are old → new (Departure every, Offset, Also at; the real minute in brackets). Lines not named here need nothing typed; on 814, 816, 819, 822, 824, 831 only stop names changed (each card names them).</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l-152\"><b><a href=\"#l-152\">152</a></b><ul><li>A line to build: 152.</li></ul></li><li id=\"chg-l-801\"><b><a href=\"#l-801\">801</a></b><ul><li>Simutrans line 801:<ul><li>Krnov, nemocnice → Krnov, Petrův důl: every 30, Offset 4 (real :05) → every 30, Offset 14 (real :15).</li><li>Krnov, Petrův důl → Krnov, nemocnice: every 30, Offset 4 (real :05) → every 30, Offset 11 (real :12).</li></ul></li><li>Simutrans line 801 PZ:<ul><li>Krnov, Petrův důl → Krnov, průmyslová zóna IV: every 480, Offset 244, Also at 269 304 333 381 411 (real 13:05, 13:30, 14:05, 14:34, 15:22, 15:52) → every 480, Offset 31, Also at 269 306 340 388 421 (real 17:32, 13:30, 14:07, 14:41, 15:29, 16:02).</li><li>Krnov, průmyslová zóna IV → Krnov, Petrův důl: every 480, Offset 253, Also at 280 314 341 392 424 (real 13:14, 13:41, 14:15, 14:42, 15:33, 16:05) → every 480, Offset 72, Also at 279 315 349 396 429 (real 18:13, 13:40, 14:16, 14:50, 15:37, 16:10).</li></ul></li><li>Simutrans line 801 CLO (typed into the old 806 CLO line):<ul><li>New entry Krnov, nemocnice → Krnov, st.hranice CLO: every 240, Offset 29 (real 13:30/17:30).</li><li>Krnov, st.hranice CLO → Krnov, nemocnice (was → Krnov, Cvilín točna): every 480, Offset 63 (real 18:04) → every 240, Offset 39 (real 13:40/17:40).</li><li>Stops Krnov, st.hranice CLO → Krnov, nemocnice (was → Krnov, Cvilín točna): add Krnov, Rooseveltova, Krnov, nemocnice; remove Krnov, Aut.stanoviště, Krnov, Kaufland, Krnov, Opavská škola, Krnov, Dům mládeže, Krnov, Nová Cvilínská, Krnov, U zahrádek, Krnov, Cvilín statek, Krnov, Cvilín restaurace, Krnov, Cvilín točna.</li><li>Delete entry Krnov, Albert → Krnov, st.hranice CLO.</li><li>Delete entry Krnov, Cvilín točna → Krnov, Albert.</li></ul></li></ul></li><li id=\"chg-l-802\"><b><a href=\"#l-802\">802</a></b><ul><li>Simutrans line 802:<ul><li>New entry Krnov, Cvilín točna → Krnov, Ježník, točna: every 160, Offset 34, Also at 110 (real 12:15/14:55/17:35, 13:31/16:11/18:51).</li><li>Krnov, Ježník, točna → Krnov, Cvilín točna (was → Krnov, Albert): every 160, Offset 58, Also at 109 154 (real 12:39/15:19/17:59, 13:30/16:10/18:50, 14:15/16:55/19:35) → every 160, Offset 71, Also at 154 (real 12:52/15:32/18:12, 14:15/16:55/19:35).</li><li>Stops Krnov, Ježník, točna → Krnov, Cvilín točna (was → Krnov, Albert): add Krnov, Lázně, Krnov, Čsl.armády, Krnov, Chářovská garáže, Krnov, Chářovská restaurace, Krnov, Sokolovská ul., Krnov, Kaufland, Krnov, Opavská škola, Krnov, Střelecký dům, Krnov, Nová Cvilínská, Krnov, Cvilín zahrádky, Krnov, Cvilín rozcestí Šelenburk, Krnov, Cvilín Výletní, Krnov, Cvilín točna.</li><li>Delete entry Krnov, Albert → Krnov, Ježník, točna.</li></ul></li></ul></li><li id=\"chg-l-805\"><b><a href=\"#l-805\">805</a></b><ul><li>Simutrans line 805:<ul><li>Stops Krnov, Hlubčická točna → Krnov, Chomýž, točna: add Krnov, Chomýž, rozcestí; remove Krnov, Rooseveltova, Krnov, M.Gorkého.</li><li>Krnov, Chomýž, točna → Krnov, Hlubčická točna: every 480, Offset 89, Also at 302 394 (real 18:30, 14:03, 15:35) → every 480, Offset 104, Also at 299 394 (real 18:45, 14:00, 15:35).</li><li>Stops Krnov, Chomýž, točna → Krnov, Hlubčická točna: add Krnov, Chomýž, rozcestí.</li></ul></li></ul></li><li id=\"chg-l-806\"><b>806</b><ul><li>Delete Simutrans line 806 (1 bus): no timetable from 13 Dec 2026.</li><li>Its bus 81-1003 is not needed (park it).</li></ul></li><li id=\"chg-l-807\"><b><a href=\"#l-807\">807</a></b><ul><li>Simutrans line 807:<ul><li>Krnov, Albert → Krnov, Guntramovice (was → Krnov, nemocnice): no timetable → every 480, Offset 316 (real 14:17).</li><li>Stops Krnov, Albert → Krnov, Guntramovice (was → Krnov, nemocnice): add Krnov, Lázně, Krnov, Čsl.armády, Krnov, mlékárna, Krnov, Brantická statek, Krnov, Pastýřská, Krnov, Kaprasova, Krnov, Guntramovice; remove Krnov, Nemocnice hl.brána.</li><li>Krnov, Guntramovice → Krnov, Albert: every 480, Offset 332 (real 14:33) → every 480, Offset 327 (real 14:28).</li><li>Delete entry Krnov, nemocnice → Krnov, Guntramovice.</li></ul></li></ul></li><li id=\"chg-l-811\"><b><a href=\"#l-811\">811</a></b><ul><li>Simutrans line 811:<ul><li>Stops Horní Benešov, autobusová stanice → Krnov, autobusová stanice: remove Lichnov, Dubnice, pohostinství.</li></ul></li></ul></li><li id=\"chg-l-817\"><b><a href=\"#l-817\">817</a></b><ul><li>Simutrans line 817:<ul><li>Stops Krnov, autobusová stanice → Krnov, autobusová stanice: add Krnov, Opavská kotelna, Krnov, Kaufland; remove Krnov, 9.května škola; new stop order: type them as the card lists them.</li></ul></li></ul></li><li id=\"chg-l-818\"><b><a href=\"#l-818\">818</a></b><ul><li>Simutrans line 818:<ul><li>Stops Krnov, autobusová stanice → Brumovice, Úblo, točna: add Krnov, Opavská kotelna, Úvalno, Dolní rozcestí, Úvalno, Kostel, Úvalno, K Pochni, Úvalno, Kostel, Úvalno, Dolní rozcestí; remove Úvalno, Kulturní dům.</li><li>Stops Brumovice, Úblo, točna → Krnov, autobusová stanice: add Krnov, Opavská kotelna.</li></ul></li></ul></li><li id=\"chg-l-832\"><b><a href=\"#l-832\">832</a></b><ul><li>Simutrans line 832:<ul><li>Osoblaha, autobusová stanice → Krnov, autobusová stanice: every 180, Offset 160 (real 12:41/15:41/18:41) → every 180, Offset 164 (real 12:45/15:45/18:45).</li><li>Stops Osoblaha, autobusová stanice → Krnov, autobusová stanice: remove Slezské Rudoltice, Víno; new stop order: type them as the card lists them.</li></ul></li></ul></li><li id=\"chg-l-833\"><b><a href=\"#l-833\">833</a></b><ul><li>Simutrans line 833 (typed into the old 833 Osoblaha line):<ul><li>New entry Krnov, autobusová stanice → Jindřichov, železniční stanice: every 240, Offset 84 (real 14:25/18:25).</li><li>Jindřichov, železniční stanice → Osoblaha, autobusová stanice: every 180, Offset 158 (real 12:39/15:39/18:39) → every 240, Offset 158 (real 15:39/19:39).</li><li>Stops Jindřichov, železniční stanice → Osoblaha, autobusová stanice: remove Jindřichov, škola, Vysoká, náves; new stop order: type them as the card lists them.</li><li>New entry Osoblaha, autobusová stanice → Krnov, autobusová stanice: every 240, Offset 223 (real 12:44/16:44).</li><li>Delete entry Osoblaha, autobusová stanice → Jindřichov, železniční stanice.</li></ul></li><li>Delete the old Simutrans line 833 (Krnov, autobusová stanice – Jindřichov, železniční stanice): its trips are on 833 now; its bus 83-1205 is not needed (park it).</li></ul></li><li id=\"chg-l-861\"><b><a href=\"#l-861\">861</a></b><ul><li>Simutrans line 861:<ul><li>Bruntál, železniční stanice → Karlova Studánka, Hvězda autobusová stanice (was → Vrbno p.Prad., zámeček): every 160, Offset 79, Also at 139 (real 13:00/15:40/18:20, 14:00/16:40/19:20) → every 60, Offset 39 (real :40).</li><li>Stops Bruntál, železniční stanice → Karlova Studánka, Hvězda autobusová stanice (was → Vrbno p.Prad., zámeček): add Andělská Hora, Pustá Rudná, samota, Karlovice, rozcestí; new stop order: type them as the card lists them.</li><li>New entry Karlova Studánka, Hvězda autobusová stanice → Bruntál, železniční stanice: every 60, Offset 49 (real :50).</li><li>Delete entry Vrbno p.Prad., zámeček → Bruntál, železniční stanice.</li></ul></li></ul></li><li id=\"chg-l-865\"><b><a href=\"#l-865\">865</a></b><ul><li>Simutrans line 865 + 866 (typed into the old 865 line):<ul><li>New entry Andělská Hora, autobusová stanice → Světlá Hora, Dětřichovice, točna: every 480, Offset 249 (real 13:10).</li><li>Světlá Hora, Dětřichovice, točna → Světlá Hora, autobusová stanice: every 480, Offset 396 (real 15:37) → every 480, Offset 261 (real 13:22).</li><li>New entry Světlá Hora, autobusová stanice → Světlá Hora, Podlesí: every 480, Offset 279 (real 13:40).</li><li>New entry Světlá Hora, Podlesí → Světlá Hora, autobusová stanice: every 480, Offset 293 (real 13:54).</li><li>New entry Světlá Hora, autobusová stanice → Andělská Hora, autobusová stanice: every 480, Offset 301 (real 14:02).</li><li>New entry Andělská Hora, autobusová stanice → Světlá Hora, autobusová stanice: every 480, Offset 314 (real 14:15).</li><li>New entry Světlá Hora, autobusová stanice → Světlá Hora, Podlesí: every 480, Offset 319 (real 14:20).</li><li>New entry Světlá Hora, Podlesí → Bruntál, železniční stanice: every 480, Offset 334 (real 14:35).</li><li>New entry Světlá Hora, Dětřichovice, točna → Světlá Hora, autobusová stanice: every 480, Offset 396 (real 15:37).</li><li>New entry Světlá Hora, autobusová stanice → Andělská Hora, autobusová stanice: every 480, Offset 409 (real 15:50).</li><li>New entry Andělská Hora, autobusová stanice → Bruntál, železniční stanice: every 480, Offset 474 (real 16:55).</li><li>New entry Bruntál, železniční stanice → Andělská Hora, autobusová stanice: no timetable (Departure every 0).</li><li>Delete entry Světlá Hora, autobusová stanice → Bruntál, železniční stanice.</li></ul></li></ul></li><li id=\"chg-l-866\"><b><a href=\"#l-865\">866</a></b><ul><li>866 is on the card of 865 now: one Simutrans line 865 + 866. Delete the Simutrans line 866; its buses 83-2002, 83-2003 are not needed (park them).</li></ul></li><li id=\"chg-l-874\"><b><a href=\"#l-874\">874</a></b><ul><li>Simutrans line 874:<ul><li>Stops Horní Benešov, autobusová stanice → Horní Životice, střed: add Horní Benešov, Leskovecká, Horní Benešov, RD závod, Horní Benešov, Bělidlo, Staré Heřminovy, obecní úřad, Svobodné Heřmanice, železniční stanice, Svobodné Heřmanice, rozcestí, Svobodné Heřmanice, obecní úřad, Svobodné Heřmanice, rozcestí, Horní Životice, statek; remove Horní Životice, rozcestí.</li></ul></li></ul></li><li id=\"chg-l-880\"><b><a href=\"#l-880\">880</a></b><ul><li>Simutrans line 880:<ul><li>Stops Rýmařov, autobusová stanice → Stará Ves, Anenská Huť: add Stará Ves, pila.</li><li>Stops Stará Ves, Anenská Huť → Rýmařov, autobusová stanice: add Stará Ves, pila.</li></ul></li></ul></li><li id=\"chg-l-891\"><b><a href=\"#l-891\">891</a></b><ul><li>A line to build: 891.</li></ul></li><li id=\"chg-l-901\"><b><a href=\"#l-901\">901</a></b><ul><li>Simutrans line 901:<ul><li>Stops Krnov, autobusová stanice → Zlaté Hory, autobusová stanice: add Heřmanovice, hřeben, Zlaté Hory, poutní kostel, Zlaté Hory, RD, Zlaté Hory, rozcestí k areálu BOHEMA, Zlaté Hory, Jednota.</li><li>Stops Zlaté Hory, autobusová stanice → Krnov, autobusová stanice: add Zlaté Hory, Jednota, Zlaté Hory, rozcestí k areálu BOHEMA, Zlaté Hory, RD, Zlaté Hory, poutní kostel, Heřmanovice, hřeben.</li></ul></li></ul></li><li id=\"chg-l-907\"><b><a href=\"#l-907\">907</a></b><ul><li>Simutrans line 907:<ul><li>Stops Vrbno p.Prad., železniční stanice → Zlaté Hory, autobusová stanice: add Vrbno p.Prad., rozcestí Ludvíkov, Vrbno p.Prad., Železná, rozcestí, Heřmanovice, hřeben, Zlaté Hory, poutní kostel, Zlaté Hory, RD, Zlaté Hory, rozcestí k areálu BOHEMA, Zlaté Hory, Jednota.</li><li>Stops Zlaté Hory, autobusová stanice → Vrbno p.Prad., železniční stanice: add Zlaté Hory, Jednota, Zlaté Hory, rozcestí k areálu BOHEMA, Zlaté Hory, RD, Zlaté Hory, poutní kostel, Heřmanovice, hřeben, Vrbno p.Prad., Železná, rozcestí, Vrbno p.Prad., rozcestí Ludvíkov.</li></ul></li></ul></li><li id=\"chg-l-909\"><b><a href=\"#l-909\">909</a></b><ul><li>Simutrans line 909:<ul><li>Stops Moravský Beroun, náměstí → Bruntál, železniční stanice: add Mezina, kostel, Mezina, mateřská škola.</li></ul></li><li>Simutrans line 909 Leskovec:<ul><li>Stops Leskovec n.Moravicí, rozcestí Bohdanovice → Bruntál, železniční stanice: add Mezina, kostel, Mezina, mateřská škola.</li></ul></li></ul></li><li id=\"chg-l-913\"><b><a href=\"#l-913\">913</a></b><ul><li>Simutrans line 913:<ul><li>Krnov, autobusová stanice → Olomouc, autobusové nádraží: every 480, Offset 186 (real 12:07) → every 480, Offset 179 (real 12:00).</li><li>Stops Krnov, autobusová stanice → Olomouc, autobusové nádraží: add Šternberk, Aleš, Olomouc, Týneček, Olomouc, Chválkovická-Epava, Olomouc, Na Špici, Olomouc, Fibichova.</li><li>Stops Olomouc, autobusové nádraží → Krnov, autobusová stanice: add Olomouc, Fibichova, Olomouc, Na Špici, Olomouc, Chválkovická-Epava, Olomouc, Týneček, Šternberk, Aleš.</li></ul></li></ul></li><li id=\"chg-l-921\"><b><a href=\"#l-921\">921</a></b><ul><li>Simutrans line 921:<ul><li>Stops Rýmařov, autobusová stanice → Olomouc, autobusové nádraží: add Šternberk, Aleš, Olomouc, Týneček, Olomouc, Chválkovická-Epava, Olomouc, Na Špici, Olomouc, Fibichova.</li><li>Stops Olomouc, autobusové nádraží → Rýmařov, autobusová stanice: add Olomouc, Fibichova, Olomouc, Na Špici, Olomouc, Chválkovická-Epava, Olomouc, Týneček, Šternberk, Aleš.</li></ul></li></ul></li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\"><b>877:</b> Rýmařov – Bruntál every 120 (Rýmařov 15:40, Bruntál 16:20), two buses: hourly does not fit at Bruntál, where the real 15:40 and 16:20 are 40 min apart. The other way: Rýmařov hourly at :40 (Rýmařov 15:40 and 16:40, Bruntál 15:40 and 16:20): a third bus, and the Rýmařov departures at 4:40, 12:40 and 20:40 leave together with 877 KARLA unless that entry is typed as every 480 with seven slots.</p><p class=\"sub\"><b>819:</b> Krnov – Bruntál every 160 with two departures each way (Krnov 14:35, 16:00; Bruntál 14:20, 15:40), two buses; Krnov 14:25 and Bruntál 14:40 are left off. The other way: three departures each way (adding Krnov 14:25 and Bruntál 14:40, all six on the minute): four buses.</p><p class=\"sub\"><b>863:</b> Bruntál – Ludvíkov every 120 on one afternoon round (Bruntál 14:20, Ludvíkov 14:15 and 16:15), two buses; Bruntál 15:00 and Ludvíkov 14:40 are left off. The other way: both afternoon rounds (every 120, Bruntál 14:20 and 15:00, Ludvíkov 14:15 and 14:40, all on the minute): four buses.</p><p class=\"sub\"><b>832:</b> Krnov – Osoblaha is every 180 on the real 16:20 and 15:45 with two buses, against the default shortest round. The other way: the shortest round: one bus, every departure about an hour off the real times.</p><p class=\"sub\"><b>913:</b> Krnov – Olomouc (one return a day) is every 480 with the Krnov departure at 12:00 instead of the real 5:55, so one bus works it. The other way: keep 5:55 (13:55, 21:55) and give it a second bus.</p><p class=\"sub\"><b>801:</b> the zone and border trips of 801 run as their own Simutrans lines (801 PZ, a Petrův důl – zone shuttle; 801 CLO, nemocnice – border), so the every-30 trunk is not doubled; in reality the trunk bus runs on (one bus, three Simutrans lines on those trips). The other way: one Simutrans line per end from nemocnice (801 Petrův důl, 801 zone every 480 with six slots each way, 801 border), each real trip once: more buses and the trunk no longer every 30.</p><p class=\"sub\"><b>152:</b> the coach Krnov – Brno is on both real minutes (Krnov 5:50, Brno 13:30), two coaches. The other way: one coach: Brno at 8:48 (Krnov 5:50 kept) or Krnov at 10:35 (Brno 13:30 kept).</p><p class=\"sub\">Typed departures between 12:00 and 19:30 with no real bus within 3 minutes (the pattern repeats all day; the real buses do not):</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>822</b> from Krnov, autobusová stanice: 13:05, 17:05, 18:25.</li><li><b>822</b> from Hošťálkovy, Staré Purkartice, točna: 12:15, 13:35, 17:35, 18:55.</li><li><b>831</b> from Krnov, autobusová stanice: 18:45.</li><li><b>832</b> from Krnov, autobusová stanice: 13:20, 19:20.</li><li><b>832</b> from Osoblaha, autobusová stanice: 12:45, 18:45.</li><li><b>833</b> from Krnov, autobusová stanice: 18:25.</li><li><b>833</b> from Osoblaha, autobusová stanice: 12:44.</li><li><b>913</b> from Krnov, autobusová stanice: 12:00.</li><li><b>901</b> from Krnov, autobusová stanice: 13:15, 15:15, 19:15.</li><li><b>901</b> from Zlaté Hory, autobusová stanice: 13:44.</li><li><b>902</b> from Jindřichov, železniční stanice: 13:41, 17:41.</li><li><b>902</b> from Petrovice, restaurace U hájenky: 14:06.</li><li><b>811</b> from Krnov, autobusová stanice: 12:05, 13:35, 16:35, 18:05.</li><li><b>811</b> from Horní Benešov, autobusová stanice: 12:50, 17:20, 18:50.</li><li><b>811 Sosnová</b> from Krnov, autobusová stanice: 12:40, 17:10, 18:40.</li><li><b>811 Sosnová</b> from Sosnová, Obecní úřad: 13:10, 17:40, 19:10.</li><li><b>814</b> from Krnov, autobusová stanice: 12:24, 18:24.</li><li><b>814</b> from Čaková, konečná: 12:55, 18:55.</li><li><b>816</b> from Krnov, železniční stanice: 12:10, 18:10.</li><li><b>816</b> from Krasov, točna: 12:45, 18:45.</li><li><b>817</b> from Krnov, autobusová stanice: 12:00, 13:30, 15:00, 18:00.</li><li><b>818</b> from Krnov, autobusová stanice: 13:40.</li><li><b>818</b> from Brumovice, Úblo, točna: 19:03.</li><li><b>818 Skrochovice</b> from Brumovice, Úblo, točna: 18:30.</li><li><b>818 Skrochovice</b> from Brumovice, Skrochovice, most: 18:50.</li><li><b>819</b> from Krnov, autobusová stanice: 13:20, 18:40.</li><li><b>819</b> from Bruntál, autobusová stanice: 13:00, 17:00, 18:20.</li><li><b>861</b> from Bruntál, železniční stanice: 12:40, 13:40, 14:40, 17:40, 18:40.</li><li><b>861</b> from Karlova Studánka, Hvězda autobusová stanice: 12:50, 13:50, 17:50, 18:50.</li><li><b>862</b> from Bruntál, železniční stanice: 19:15.</li><li><b>862</b> from Karlova Studánka, dolní parkoviště: 12:05, 13:15.</li><li><b>863</b> from Bruntál, autobusová stanice: 12:20, 16:20, 18:20.</li><li><b>863</b> from Vrbno p.Prad., rozcestí Ludvíkov: 12:15.</li><li><b>874</b> from Horní Benešov, autobusová stanice: 12:10, 18:10.</li><li><b>874</b> from Horní Životice, střed: 12:44, 18:44.</li><li><b>885</b> from Bruntál, železniční stanice: 12:40, 18:40.</li><li><b>873</b> from Bruntál, železniční stanice: 17:38.</li><li><b>873</b> from Václavov, dolní: 18:05.</li><li><b>877</b> from Rýmařov, autobusová stanice: 13:40.</li><li><b>877</b> from Bruntál, železniční stanice: 12:20, 14:20.</li><li><b>879</b> from Rýmařov, autobusová stanice: 17:50.</li><li><b>879</b> from Dolní Moravice, Nová Ves, konečná: 18:20.</li><li><b>880</b> from Rýmařov, autobusová stanice: 12:15, 12:59, 17:25, 18:15, 18:59.</li><li><b>880</b> from Stará Ves, Anenská Huť: 12:35, 13:15, 17:45, 18:35, 19:15.</li><li><b>909</b> from Bruntál, železniční stanice: 12:45, 16:45, 18:45.</li><li><b>909</b> from Moravský Beroun, náměstí: 13:10, 17:10, 19:10.</li><li><b>909 Leskovec</b> from Bruntál, železniční stanice: 12:10, 18:10.</li><li><b>909 Leskovec</b> from Leskovec n.Moravicí, rozcestí Bohdanovice: 15:50, 18:50.</li><li><b>910</b> from Bruntál, železniční stanice: 14:45, 18:45.</li><li><b>910</b> from Moravský Beroun, železniční stanice: 12:25, 18:25.</li><li><b>912</b> from Rýmařov, autobusová stanice: 17:40.</li><li><b>912</b> from Šternberk, Dvorská: 19:25.</li><li><b>801</b> from Krnov, nemocnice: 12:15, 12:45, 13:15, 13:45, 14:45, 15:15, 17:45, 18:45, 19:15.</li><li><b>801</b> from Krnov, Petrův důl: 12:12, 12:42, 14:12, 14:42, 17:42, 18:12, 18:42, 19:12.</li><li><b>802</b> from Krnov, Cvilín točna: 12:15, 13:31, 17:35, 18:51.</li><li><b>802</b> from Krnov, Ježník, točna: 12:52, 16:55, 18:12.</li><li><b>805</b> from Krnov, Chomýž, točna: 18:45.</li><li><b>891</b> from Malá Morávka, Ovčárna točna: 18:30.</li><li><b>891</b> from Karlova Studánka, dolní parkoviště: 17:50, 18:50.</li><li><b>152</b> from Krnov, Opavská sídliště: 13:50.</li></ul>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>151:</b> Karlova Studánka – Rýmařov – Uničov – Olomouc – Brno (coach, UMBRELLA CITY LINES): no timetable valid from 13 Dec 2026 in the export of 11 Dec; the last one (to 12 Dec) ran only Olomouc – Brno on workdays, with no stop in okres Bruntál.</li><li><b>803:</b> Krnov town line průmyslová zóna – synagoga – nemocnice – station – Albert: four trips a day (4:40, 6:37, 21:29, 22:08), none in the afternoon. Its stops are on 801 and 802.</li><li><b>806:</b> No timetable from 13 Dec 2026: the Krnov town lines were renumbered and rerouted. Its Cvilín end is now on 802 and its trips to the state border on 801 (801 CLO).</li><li><b>815:</b> Krnov – Krasov – Čaková – Zátor: three trips a day (6:10; Krasov 14:30 and Zátor, škola 15:40 back to Krnov). Its stops are on 814, 814 Zátor and 816.</li><li><b>852:</b> Bruntál town loop via Dolní: eight trips a day, in the afternoon only KARLA 15:12 and 18:27 to the station. Its stops are on 851 and the regional lines.</li><li><b>876:</b> Rýmařov – Břidličná – Lomnice: five trips a day, the last at 12:44; none in the afternoon. Its stops are on 877, 911 and 921.</li><li><b>914:</b> Bruntál – Šternberk – Olomouc: two trips a day (6:35, back 11:50), none in the afternoon. All its stops but Horní Loděnice, Nové Dvorce are on 911, 913 and 921.</li><li><b>Slezské Rudoltice, Víno</b> (832): stop with no line: one afternoon bus (832 from Slezské Pavlovice 14:23, there 15:02); Slezské Rudoltice, náměstí is on 832</li><li><b>Vysoká, náves</b> (833): stop with no line: one afternoon bus (833 from Jindřichov 13:19, there 13:33); the other Vysoká stops are on 833</li><li><b>Lichnov, Dubnice, pohostinství</b> (811): stop with no line: one afternoon bus (811 from Krnov 12:45, there 13:14); the typed 811 trips run past Dubnice, rozcestí instead, which is on the line</li><li><b>260 and 920:</b> 260 (853260) and 920 (854920) are on the cards of the Opavsko/Vítkovsko/Hlučínsko sheet, which models each line once with its Opava licence.</li><li><b>Buses that change line:</b> 865 and 866 are one line (865 + 866): one bus works both in turn all afternoon. No other pair does it regularly, so no other lines are joined. Seen once or twice (timetable notes \"bez přestupu\" and the live map of 20 Oct 2026): 833 → 831 at Osoblaha (14:12 → 14:17), 902 → 833 at Jindřichov (15:37 → 15:39), 811 ⇄ 818 at Krnov (15:00 → 15:10, 15:34 → 15:40; the other changes after an hour), 909 → 910 once each at Bruntál (18:06 → 18:25), Dvorce, náměstí (17:11 → 17:35) and Moravský Beroun, náměstí (15:21 → 16:30), 910 → 909 at Moravský Beroun, náměstí (15:08 → 15:10). The 851 bus also runs the two afternoon trips of 852 (KARLA 15:12, 18:27), which has no line of its own. Into other sheets: 910145 → 891 at Malá Morávka (one morning trip).</li><li><b>Trains S15 (Krnov – Jindřichov ve Slezsku / Jeseník), S16 (Třemešná ve Slezsku – Osoblaha) and R27 (Ostrava – Krnov – Olomouc):</b> no train card yet; R61 Ostrava – Krnov is on the Opavsko page.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "html": "<h2 id=\"depots\">Operators</h2><p class=\"sub\">Buses as seen on the ODIS live map on Tue 20 Oct 2026 (the latest record held), each on the Simutrans line it was given then; \"to come\" = a line with no bus yet.</p><div class=\"depots\"><div class=\"depot\"><header><h3>Transdev Morava, pr. Bruntál</h3><b class=\"core\">59</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"81-1001\"><b>81-1001</b> · line 801 CLO</span><span class=\"pak\">SOR_NS_12 · krnovbila</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"81-1002\"><b>81-1002</b> · line 807</span><span class=\"pak\">Streetway_12M · krnovbila</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"81-1004\"><b>81-1004</b> · line 801 PZ</span><span class=\"pak\">Streetway_12M · krnovbila</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"81-1005\"><b>81-1005</b> · line 802</span><span class=\"pak\">SOR_BN_9_5 · krnovbila</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-1001\"><b>82-1001</b> · line 832</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-1002\"><b>82-1002</b> · line 901</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-1003\"><b>82-1003</b> · line 824</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-1004\"><b>82-1004</b> · line 910</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-1005\"><b>82-1005</b> · line 833</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-1006\"><b>82-1006</b> · line 832</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-1007\"><b>82-1007</b> · line 885</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-1201\"><b>82-1201</b> · line 818 Neplachovice</span><span class=\"pak\">SOR_C_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-1202\"><b>82-1202</b> · line 831</span><span class=\"pak\">SOR_C_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-2001\"><b>82-2001</b> · line 801</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-2002\"><b>82-2002</b> · line 902 Zlaté Hory</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-2003\"><b>82-2003</b> · line 814 Zátor</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-2004\"><b>82-2004</b> · line 901</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-2005\"><b>82-2005</b> · line 902</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-2006\"><b>82-2006</b> · line 818</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"82-2007\"><b>82-2007</b> · line 811 Sosnová</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-1002\"><b>83-1002</b> · line 861</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-1004\"><b>83-1004</b> · line 861</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-1006\"><b>83-1006</b> · line 872</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-1007\"><b>83-1007</b> · line 811</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-1008\"><b>83-1008</b> · line 816</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-1011\"><b>83-1011</b> · line 801</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-1203\"><b>83-1203</b> · line 817</span><span class=\"pak\">SOR_C_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-1204\"><b>83-1204</b> · line 913</span><span class=\"pak\">SOR_C_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-1206\"><b>83-1206</b> · line 922 Uničov</span><span class=\"pak\">SOR_C_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-2001\"><b>83-2001</b> · line 851</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-2004\"><b>83-2004</b> · line 819</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-2006\"><b>83-2006</b> · line 818 Skrochovice</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-2007\"><b>83-2007</b> · line 874</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-2009\"><b>83-2009</b> · line 822</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-2010\"><b>83-2010</b> · line 805</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-2011\"><b>83-2011</b> · line 862</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-2012\"><b>83-2012</b> · line 907</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-2013\"><b>83-2013</b> · line 863</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"83-2015\"><b>83-2015</b> · line 814</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1001\"><b>84-1001</b> · line 909</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1002\"><b>84-1002</b> · line 878</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1003\"><b>84-1003</b> · line 909 Leskovec</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1004\"><b>84-1004</b> · line 912</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1005\"><b>84-1005</b> · line 819</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1006\"><b>84-1006</b> · line 862</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1008\"><b>84-1008</b> · line 877</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1009\"><b>84-1009</b> · line 863</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1010\"><b>84-1010</b> · line 865 + 866</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1012\"><b>84-1012</b> · line 909</span><span class=\"pak\">SOR_CN_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1201\"><b>84-1201</b> · line 910</span><span class=\"pak\">SOR_C_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1202\"><b>84-1202</b> · line 873</span><span class=\"pak\">SOR_C_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1204\"><b>84-1204</b> · line 921</span><span class=\"pak\">SOR_C_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-1205\"><b>84-1205</b> · line 922</span><span class=\"pak\">SOR_C_12 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-2001\"><b>84-2001</b> · line 880</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-2002\"><b>84-2002</b> · line 879</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-2004\"><b>84-2004</b> · line 877</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-2006\"><b>84-2006</b> · line 861</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-2009\"><b>84-2009</b> · line 877 KARLA</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"84-2010\"><b>84-2010</b> · line 911</span><span class=\"pak\">SOR_CN_10_5 · transdev</span></li></ul></div><div class=\"depot\"><header><h3>to come</h3><b class=\"core\">3</b></header><ul class=\"vs\"><li class=\"v added\"><span class=\"num veh\" data-v=\"\"><b>to come</b> · line 152</span><span class=\"pak\"></span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"\"><b>to come</b> · line 152</span><span class=\"pak\"></span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"\"><b>to come</b> · line 891</span><span class=\"pak\"></span></li></ul></div></div>"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "html": "<h2 id=\"pak\">Pak128 objects</h2>\n<p class=\"sub\">The pak128 object for each bus type and paint; “≈” marks a stand-in. Length is in car units (16 = one tile).</p>\n<div class=\"types\"><table><thead><tr><th>Real type and paint</th><th>Pak128 object</th><th>Livery</th><th class=\"n\">Length</th><th class=\"n\">Buses</th></tr></thead><tbody><tr><td>SOR CN 10,5<br><span class=\"pak\">bílá &amp; červené logo Transdev &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-SOR_CN_10_5-transdev-SOR_CN_10_5</td><td>transdev</td><td class=\"n\">7</td><td class=\"n\">23</td></tr><tr><td>SOR CN 12<br><span class=\"pak\">bílá &amp; červené logo Transdev &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-SOR_CN_12-transdev-SOR_CN_12</td><td>transdev</td><td class=\"n\">8</td><td class=\"n\">23</td></tr><tr><td>SOR C 12<br><span class=\"pak\">bílá &amp; červené logo Transdev &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-SOR_C_12-transdev-SOR_C_12</td><td>transdev</td><td class=\"n\">8</td><td class=\"n\">9</td></tr><tr><td>Iveco Streetway 12M<br><span class=\"pak\">bílá &amp; modro-žlutý polep Krnov</span></td><td class=\"mono\">VZ-MHDKrnov-Streetway_12M-krnovbila-Streetway_12M</td><td>krnovbila</td><td class=\"n\">8</td><td class=\"n\">2</td></tr><tr><td>SOR BN 9,5<br><span class=\"pak\">bílá &amp; modro-žlutý polep Krnov</span></td><td class=\"mono\">VZ-MHDKrnov-SOR_BN_9_5-krnovbila-SOR_BN_9_5</td><td>krnovbila</td><td class=\"n\">7</td><td class=\"n\">1</td></tr><tr><td>SOR NS 12<br><span class=\"pak\">bílá &amp; modro-žlutý polep Krnov</span></td><td class=\"mono\">VZ-MHDKrnov-SOR_NS_12-krnovbila-SOR_NS_12</td><td>krnovbila</td><td class=\"n\">8</td><td class=\"n\">1</td></tr></tbody></table></div>"
+  }
+ ]
+}

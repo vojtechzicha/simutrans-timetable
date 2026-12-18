@@ -1,0 +1,418 @@
+{
+ "slug": "kladensko",
+ "page_title": "Kladensko",
+ "output": "Kladensko.html",
+ "title": "Kladensko",
+ "eyebrow": "Středočeský kraj · okres Kladno · buses: timetable of Tuesday 15 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Kladno, the regional buses, the coach and the trains of okres Kladno on one page. Regional buses: the PID timetable of Tuesday 15 Dec 2026 (valid from 13 Dec), buses as seen on the PID live map on Monday 2 Nov 2026, designed ones from Tuesday 3 Nov. Kladno town buses and the coach: the CIS JŘ bus timetables valid on Tuesday 15 Dec 2026 (export of 9 Dec); their buses are still to be picked. Trains: an ordinary workday of 11–15 Jan 2027 (timetable 2027), compared with the save of 2 Dec 2026. Each bus card lists its stops in the order to build them.",
+ "stats": [
+  [
+   "216",
+   "buses and coaches needed"
+  ],
+  [
+   "93",
+   "bus lines in Simutrans"
+  ]
+ ],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it. Every 0 = no timetable (the bus leaves on arrival).",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others. L = odd hours, S = even hours, (x) = request stop.",
+  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Kladno town buses",
+   "mode": "town",
+   "sub": "The Kladno town lines (MHD Kladno, ARRIVA CITY a.s.) are not part of PID: timetables of Tuesday 15 Dec 2026, on the diversion versions in force then (Sítenský most). Their buses are still to be picked; each card gives how many each Simutrans line needs.",
+   "cards": [
+    [
+     "%kladensko",
+     "l-225601",
+     {
+      "label": "MHD Kladno 601",
+      "town": "225601"
+     }
+    ],
+    [
+     "%kladensko",
+     "l-225602",
+     {
+      "label": "MHD Kladno 602",
+      "town": "225602"
+     }
+    ],
+    [
+     "%kladensko",
+     "l-225603",
+     {
+      "label": "MHD Kladno 603",
+      "town": "225603"
+     }
+    ],
+    [
+     "%kladensko",
+     "l-225604",
+     {
+      "label": "MHD Kladno 604",
+      "town": "225604"
+     }
+    ],
+    [
+     "%kladensko",
+     "l-225605",
+     {
+      "label": "MHD Kladno 605",
+      "town": "225605"
+     }
+    ],
+    [
+     "%kladensko",
+     "l-225606",
+     {
+      "label": "MHD Kladno 606",
+      "town": "225606"
+     }
+    ],
+    [
+     "%kladensko",
+     "l-225609",
+     {
+      "label": "MHD Kladno 609",
+      "town": "225609"
+     }
+    ],
+    [
+     "%kladensko",
+     "l-225610",
+     {
+      "label": "MHD Kladno 610",
+      "town": "225610"
+     }
+    ],
+    [
+     "%kladensko",
+     "l-225612",
+     {
+      "label": "MHD Kladno 612",
+      "town": "225612"
+     }
+    ],
+    [
+     "%kladensko",
+     "l-225614",
+     {
+      "label": "MHD Kladno 614",
+      "town": "225614"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "pid-kladensko",
+     "l-300"
+    ],
+    [
+     "pid-kladensko",
+     "l-306"
+    ],
+    [
+     "pid-kladensko",
+     "l-307"
+    ],
+    [
+     "pid-kladensko",
+     "l-322"
+    ],
+    [
+     "pid-kladensko",
+     "l-324"
+    ],
+    [
+     "pid-kladensko",
+     "l-330"
+    ],
+    [
+     "pid-kladensko",
+     "l-342"
+    ],
+    [
+     "pid-kladensko",
+     "l-350"
+    ],
+    [
+     "pid-kladensko",
+     "l-365"
+    ],
+    [
+     "pid-kladensko",
+     "l-386"
+    ],
+    [
+     "pid-kladensko",
+     "l-388"
+    ],
+    [
+     "pid-kladensko",
+     "l-389"
+    ],
+    [
+     "pid-kladensko",
+     "l-399"
+    ],
+    [
+     "pid-kladensko",
+     "l-103399"
+    ],
+    [
+     "pid-kladensko",
+     "l-414"
+    ],
+    [
+     "pid-kladensko",
+     "l-429"
+    ],
+    [
+     "pid-kladensko",
+     "l-555"
+    ],
+    [
+     "pid-kladensko",
+     "l-580"
+    ],
+    [
+     "pid-kladensko",
+     "l-586"
+    ],
+    [
+     "pid-kladensko",
+     "l-587"
+    ],
+    [
+     "pid-kladensko",
+     "l-588"
+    ],
+    [
+     "pid-kladensko",
+     "l-590"
+    ],
+    [
+     "pid-kladensko",
+     "l-591"
+    ],
+    [
+     "pid-kladensko",
+     "l-593"
+    ],
+    [
+     "pid-kladensko",
+     "l-594"
+    ],
+    [
+     "pid-kladensko",
+     "l-595"
+    ],
+    [
+     "pid-kladensko",
+     "l-596"
+    ],
+    [
+     "pid-kladensko",
+     "l-597"
+    ],
+    [
+     "pid-kladensko",
+     "l-600"
+    ],
+    [
+     "pid-kladensko",
+     "l-616"
+    ],
+    [
+     "pid-kladensko",
+     "l-617"
+    ],
+    [
+     "pid-kladensko",
+     "l-618"
+    ],
+    [
+     "pid-kladensko",
+     "l-619"
+    ],
+    [
+     "pid-kladensko",
+     "l-620"
+    ],
+    [
+     "pid-kladensko",
+     "l-622"
+    ],
+    [
+     "pid-kladensko",
+     "l-623"
+    ],
+    [
+     "pid-kladensko",
+     "l-624"
+    ],
+    [
+     "pid-kladensko",
+     "l-222624"
+    ],
+    [
+     "pid-kladensko",
+     "l-625"
+    ],
+    [
+     "pid-kladensko",
+     "l-626"
+    ],
+    [
+     "pid-kladensko",
+     "l-627"
+    ],
+    [
+     "pid-kladensko",
+     "l-628"
+    ],
+    [
+     "pid-kladensko",
+     "l-220630"
+    ],
+    [
+     "pid-kladensko",
+     "l-650"
+    ],
+    [
+     "pid-kladensko",
+     "l-708"
+    ],
+    [
+     "pid-kladensko",
+     "l-856"
+    ],
+    [
+     "pid-kladensko",
+     "l-858"
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "%kladensko",
+     "c-183",
+     {
+      "coach": "000183"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "sub": "S50 Kladno – Rakovník and R24 Praha – Kladno – Rakovník are on the Berounsko · Rakovnicko page.",
+   "cards": [
+    [
+     "trains-pid",
+     "s5"
+    ],
+    [
+     "trains-pid",
+     "s45"
+    ],
+    [
+     "trains-pid",
+     "r45"
+    ],
+    [
+     "trains-pid",
+     "s40"
+    ],
+    [
+     "trains-pid",
+     "s40l"
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "chg",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"chg\">In the game: trains</h2><p class=\"sub\">What to type for the trains, compared with the save of 2 December 2026. Built as their cards show, nothing to type: S5 + S45 (marked on 11 Dec), S45 Kladno-Ostrovec (marked on 11 Dec), R45 (marked on 12 Dec), S40 Louny (marked on 2 Dec). S40: the change is in this list only (no box on the card). The buses of okres Kladno are not built yet (their lines in the save are listed under \"In the game: buses\"; the Kladno town lines and coach 183 are not in the save).</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-s40\"><a href=\"#t-s40\"><b>S40</b></a> (in the save as Os110/2 [S40] Kralupy n/V - Slaný; from S40 on Trains S5 to S4): Slaný (towards Kralupy nad Vltavou): offset 89 → 91</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><h3 class=\"okres\" style=\"margin:14px 0 4px\">Kladno town buses</h3><p class=\"sub\"><b>MHD Kladno 601:</b> 601 is timed at its busiest two hours (15:30–17:30), every 120 with the real departures: Smečenská 4 each way, Rakovnická 2 each way, exact. The other way: the pattern of the rest of the day: two Simutrans lines every 60 (Rakovnická :13, back past Okrsek 0 at :45; Smečenská :44, back past Okrsek 0 at :15), exact 9:00–14:30 and after 17:30, but 2 departures an hour each way where the busiest hours have 3 to 4; 2 buses.</p><p class=\"sub\">Kladno town lines: typed departures with no real bus leaving that stop within 3 minutes (13:00 – 19:00). In the hours the line is timed for:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>601 Smečenská</b> from Kladno, OAZA: 15:36 (the real trip starts at Okrsek 0 15:40), 16:26 (602 + 601 leaves at 16:27 on the same road, with no real bus either; the real trip starts at Okrsek 0 16:30), 16:46 (the real trip starts at Okrsek 0 16:50).</li><li><b>602</b> from Kladno, Ronovka: 16:00.</li><li><b>605</b> from Kladno, Okrsek 0: 15:41.</li></ul><p class=\"sub\">Outside them (the pattern repeating through the afternoon):</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>601 Rakovnická</b> from Kladno, Okrsek 0: 14:00, 14:20, 18:00, 18:20.</li><li><b>601 Rakovnická</b> from Kladno, Rakovnická: 14:28, 18:28.</li><li><b>601 Smečenská</b> from Kladno, OAZA: 13:36, 14:04, 14:26 (the real bus at 14:27 is the 602 + 601 bus, which leaves at 14:27 on the same road), 14:46, 17:36, 18:04, 18:26 (602 + 601 leaves at 18:27 on the same road, with no real bus either), 18:46.</li><li><b>601 Smečenská</b> from Kladno, Smečenská: 14:09, 14:59, 18:09, 18:44, 18:59.</li><li><b>602</b> from Kladno, Ronovka: 18:24, 18:36.</li><li><b>602</b> from Kladno, náměstí Svobody: 18:29, 18:53.</li><li><b>602 + 601</b> from Kladno, OAZA: 16:27 (601 Smečenská leaves at 16:26 on the same road, with no real bus either), 17:27, 18:27 (601 Smečenská leaves at 18:26 on the same road, with no real bus either).</li><li><b>602 + 601</b> from Kladno, náměstí Svobody: 16:49, 17:49.</li><li><b>603</b> from Kladno, V.Lanny: 17:24, 18:36.</li><li><b>603 hřbitovy</b> from Kladno, OAZA: 18:42.</li><li><b>603 hřbitovy</b> from Kladno, hřbitovy: 18:10 (the real trip starts at V.Lanny 18:14).</li><li><b>604</b> from Kladno, Dvorská: 13:37, 18:17.</li><li><b>604</b> from Kladno, U zvonečku: 13:05, 17:45, 18:25 (the real trip starts at náměstí Svobody 18:33).</li><li><b>604 náměstí Svobody</b> from Kladno, Dvorská: 13:17, 18:37.</li><li><b>604 náměstí Svobody</b> from Kladno, náměstí Svobody: 18:13, 18:53.</li><li><b>605</b> from Kladno, Okrsek 0: 13:11, 13:26, 13:41, 13:56, 14:11, 14:26, 14:41, 14:56, 15:11, 15:26, 17:56, 18:56.</li><li><b>605</b> from Kladno, aquapark: 13:14, 13:29, 13:44, 13:59, 14:14, 14:29, 14:44, 14:59, 15:14, 15:29, 17:44, 18:44, 18:59.</li><li><b>606</b> from Kladno, OAZA: 18:48.</li><li><b>609</b> from Kladno, Barré: 18:48.</li><li><b>609</b> from Kladno, Tylova: 18:24.</li><li><b>610</b> from Kladno, tržnice: 18:35.</li><li><b>612</b> from Kladno, Belgická: 13:22, 14:22.</li><li><b>612</b> from Kladno, náměstí Svobody: 13:57, 18:57.</li><li><b>614</b> from Kladno, Belgická: 14:07.</li><li><b>614</b> from Kladno, Dříň: 17:43 (the real bus at 17:43 ends at náměstí Svobody).</li></ul><h3 class=\"okres\" style=\"margin:14px 0 4px\">Regional buses</h3>\n<p class=\"sub\">Choices you may want to flip, with the alternative; then rows whose pattern misses a real departure by more than 3 min.</p>\n<p class=\"sub\">Pooling you could choose (not applied):</p><ul class=\"sub\" style=\"margin:0 0 10px;padding-left:20px\"><li>617 + 620 as one circuit: 8 buses instead of 9</li></ul>\n<div class=\"types\"><table class=\"tlist\"><thead><tr><th>Line</th><th>Simutrans line</th><th>Entry</th><th>Pattern</th><th>In the window</th></tr></thead><tbody><tr class=\"chk\"><td><a class=\"badge sm\" href=\"#l-587\">587</a></td><td colspan=\"2\"><b>Chosen here, to confirm:</b> Three stops are coverage exceptions instead of lines. Two are roadside stops of villages a line serves: Malíkovice, Hvězda, rozcestí (3 passings of 587&#x27;s long trips; 401 m from Malíkovice, Hvězda, on 580 hourly) and Vinařice, rozcestí Třebichovice (the 587 school shuttles, two each way; 118 m from Vinařice, Zahr.kolonie, on 616 and 617 hourly). One is a village stop with two trips, an exception as one-off workings: Slaný, Želevčice, obec (the 708 Zlonice shorts, at the stop 13:33 and 14:32; 406 m from Slaný, Želevčice, on 594 and 650).</td><td colspan=\"2\"><b>Alternative:</b> Serve them: Malíkovice, Hvězda, rozcestí with a 587 line every 480 (1 bus); Vinařice, rozcestí Třebichovice with the 587 Smečno – Libušín shuttle hourly (1 bus); Slaný, Želevčice, obec with a 708 Zlonice line every 480 (1 bus): 3 buses for all three.</td></tr><tr class=\"chk\"><td><a class=\"badge sm\" href=\"#l-300\">300</a></td><td colspan=\"2\"><b>Chosen here, to confirm:</b> 300 Kladno is one round every 120 (Nádraží Veleslavín 15:15 → Kladno, Energie; Energie 16:16 back), exact, 1 bus: the rate of the trips back from Energie (13:46, 15:21, 16:16, 18:06). Off the pattern: 7 of the 9 shorts out (14:15 – 18:45 every 30) and the 13:46, 15:21 and 18:06 back.</td><td colspan=\"2\"><b>Alternative:</b> Two rounds every 120: Nádraží Veleslavín 14:15 / 15:15, Energie 15:21 / 16:16: every :15 out real, but the 17:21 slot back has no trip (the next is the 18:06): 2 buses.</td></tr><tr class=\"chk\"><td><a class=\"badge sm\" href=\"#l-616\">616</a></td><td colspan=\"2\"><b>Chosen here, to confirm:</b> 616 is every 60, Kladno, autobusové nádraží :14 / Slaný :15, 2 buses: the line&#x27;s hourly pattern 13:00 – 15:00 (anchor 13:30). After 15:15 nothing comes back from Slaný and the 15:14 is replaced by the 15:24 from Kladno, gymnasium, so the row repeats slots the line runs only two hours a day (13:00 – 19:00: 5 out, 3 back; the model 6 each way).</td><td colspan=\"2\"><b>Alternative:</b> Every 120, Kladno 14:14 / Slaný 15:15: every trip it has is real (12:14, 14:14, 16:14 / 13:15, 15:15), half the service 13:00 – 15:00: 1 bus.</td></tr><tr class=\"chk\"><td><a class=\"badge sm\" href=\"#l-324\">324</a></td><td colspan=\"2\"><b>Chosen here, to confirm:</b> 324 + 627 is its own Simutrans line, as the buses run (Zličín 12:05, 13:35, 17:05, 18:05 on as 627 to Slaný by Ledce), with the half-hourly 324 typed around it as 324 and 324 :05: 11 buses for 324 (7 before), all three every 480.</td><td colspan=\"2\"><b>Alternative:</b> 324 every 30 as one Simutrans line (7 buses) with the four through trips named on the card: those buses then run on to Slaný, Rabasova as 324.</td></tr><tr><td><a class=\"badge sm\" href=\"#l-300\">300</a></td><td>300 Kladno</td><td>Praha, Nádraží Veleslavín → Energie</td><td>every 120 at 13:15 · 15:15 · 17:15 · 19:15 …</td><td>15:45 is 30 min off; 16:15 is 60 min off; 16:45 is 30 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-324\">324</a></td><td>324 + 627</td><td>Slaný, Rabasova → Zličín</td><td>every 480 at 3:40 · 11:40 · 19:40, 4:40 · 12:40 · 20:40, 6:10 · 14:10 · 22:10, 7:40 · 15:40 · 23:40</td><td>slot 19:40 has no real departure</td></tr><tr><td><a class=\"badge sm\" href=\"#l-330\">330</a></td><td>330</td><td>Kladno, Havlíčkovo náměstí → Nádraží Veleslavín</td><td>every 60 at :08, :23, :38</td><td>14:53 is 15 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-330\">330</a></td><td>330 Libušín</td><td>Praha, Nádraží Veleslavín → náměstí</td><td>every 120 at 12:40 · 14:40 · 16:40 · 18:40 …</td><td>15:55 is 45 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-555\">555</a></td><td>555</td><td>Kladno, autobusové nádraží → Újezd nad Zbečnem</td><td>every 60 at :35</td><td>16:05 is 30 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-593\">593</a></td><td>593</td><td>Velvary, železniční stanice → autobusové nádraží</td><td>every 120 at 13:55 · 15:55 · 17:55 · 19:55 …</td><td>16:55 is 60 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-600\">600</a></td><td>600</td><td>Kladno, autobusové nádraží → autobusové nádraží</td><td>every 120 at 12:55 · 14:55 · 16:55 · 18:55 …</td><td>15:55 is 60 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-619\">619</a></td><td>619</td><td>Kladno, autobusové nádraží → Ročov</td><td>every 120 at 12:35 · 14:35 · 16:35 · 18:35 …</td><td>15:35 is 60 min off</td></tr><tr><td><a class=\"badge sm\" href=\"#l-627\">627</a></td><td>627</td><td>Smečno → autobusové nádraží</td><td>every 96 at 13:35 · 15:11 · 16:47 · 18:23 · 19:59 …</td><td>15:31 is 20 min off</td></tr></tbody></table></div>\n\n"
+  },
+  {
+   "id": "stations",
+   "nav": "Transfer stops",
+   "from": "pid-kladensko"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Not modelled",
+   "html": "<h2 id=\"unmodelled\">Not modelled</h2><h3 class=\"okres\" style=\"margin:14px 0 4px\">Kladno town buses and coaches</h3><ul class=\"sub\" style=\"padding-left:20px\"><li><b>MHD Kladno 613:</b> Three round trips in the early afternoon (OAZA 13:18, 14:01, 14:54; sokolovna 14:09, 14:32, 15:25), on the diversion for the Sítenský most works (via J.Hory, no stop at C.Boudy or Central). Every stop is on 603, 605, 609, 610 or 614.</li><li><b>MHD Kladno 608:</b> Two trips a day (u Kauflandu 5:06 → Belgická, Belgická 22:24 → u Kauflandu), none in the afternoon. Its stops are on 603, 612 and 614.</li><li><b>MHD Kladno 607:</b> No trips from 14 to 21 December 2026 (the version valid then).</li><li><b>MHD Kladno 611:</b> No trips from 14 to 21 December 2026: the version valid then (31 Aug – 31 Dec 2026) runs on no date at all.</li></ul><h3 class=\"okres\" style=\"margin:14px 0 4px\">Regional buses</h3><p class=\"sub\">Lines with no Simutrans line, and why.</p><div class=\"types\"><table class=\"tlist\"><thead><tr><th>Line</th><th>Route</th><th>On the day</th><th>Why</th></tr></thead><tbody><tr><td><span class=\"badge sm\" style=\"background:var(--muted)\">589</span></td><td>Kvílice - Hořešovice - Líský - Louny</td><td>27 trips, 4:45–21:04</td><td>Through-running with 389 at Hořešovice (8 of the 9 arrivals of 389 there go on within 1 min as 589, 8 of the 9 departures come off a 589): its Hořešovice – Louny trips (Hořešovice :09 at odd hours, Louny, ČSAD :56 at odd hours) are legs of the Simutrans line 389 Hořešovice. The Louny – Žerotín shorts (12:56, 14:56, 16:56, 18:56; back 16:19) run over that line&#x27;s stops.</td></tr><tr><td><span class=\"badge sm\" style=\"background:var(--muted)\">955</span></td><td>Praha,Bořislavka - Horoměřice - Brandýsek</td><td>2 trips, 25:04–1:47</td><td>Night line: the sheets model the weekday afternoon.</td></tr></tbody></table></div>\n"
+  },
+  {
+   "id": "notmodelled",
+   "nav": "Trains not modelled",
+   "html": "<h2 id=\"notmodelled\">Trains not modelled</h2><p class=\"sub\">From the train sheet, for the lines on this page.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Praha times below</b> are the annual ones. From 13 December 2026 to 31 August 2027 the S5 and S54 trains listed \"from\" or \"to Praha Masarykovo nádraží\" between 7:00 and 18:00 start and end at Praha-Bubny; R45 keeps Masarykovo except the 15:17.</li><li><b>R45 peak trains from Praha:</b> Masarykovo L:17 (15:17, 17:17, 18:17 to Kladno-Ostrovec, 16:17 to Blatno u Jesenice; the 15:17 starts at Praha-Bubny 15:21 until 31 August 2027). They run only out of Praha in the afternoon; their units come back in the morning peak.</li><li><b>R45 and Sp to and from Blatno u Jesenice:</b> single trains in the morning and the 16:17 in the afternoon; Rakovník – Blatno is covered by S57.</li><li><b>S5, S45 and S50 outside the pattern:</b> morning and evening trains that start or end at Kladno, Kladno-Ostrovec or Kladno-Dubí; the early S45 Kladno – Kralupy trains; the S50 trains through to Praha (mornings, evening) and from Rakovník západ.</li><li><b>S45 extra 17:09</b> Kladno – Kladno-Ostrovec.</li><li><b>Single trains:</b> the night S5 Praha hl. n. 0:30 → Kladno-Ostrovec and the evening S50 Rakovník západ 22:19 → Praha hl. n. (both via Praha-Bubny); Kralupy – Louny město; U12 Louny 6:36 → Chomutov; Chomutov 7:48 → Jirkov; the early U13 Žatec 4:34 → Most and the late Most – Žatec.</li><li><b>S40 peak extras (16 – 19)</b> and the Praha-Holešovice – Slaný pair (Sp 1494 / 1495, one way each; 2494 / 2495 in the 2027 timetable, Slaný 6:26 → Praha-Vršovice and back from Praha-Vršovice 15:40).</li><li><b>Praha – Kralupy nad Vltavou (line 1144 in the timetable data):</b> 2492 (Praha hl. n. 6:50 → Kralupy 7:28), 2493 (Kralupy 8:05 → Praha-Holešovice) and 2496 (Praha-Bubny 17:29 → Kralupy 17:52): single trains one way, Monday to Friday.</li></ul>"
+  },
+  {
+   "id": "lines",
+   "nav": "Every line",
+   "html": "<h2 id=\"lines\">Every line of the okres</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Cards on this page:</b> coach 183, 555, 580, 586, 587, 588, 590, 591, 593, 594, 595, 596, 597, 600, 616, 617, 618, 619, 620, 622, 623, 624, 625, 626, 627, 628, 630, 858, MHD Kladno 601, MHD Kladno 602, MHD Kladno 603, MHD Kladno 604, MHD Kladno 605, MHD Kladno 606, MHD Kladno 609, MHD Kladno 610, MHD Kladno 612, MHD Kladno 614.</li><li><b>Also here, as on the PID sheets:</b> 300, 306, 307, 322, 324, 330, 342, 350, 365, 386, 388, 389, 399, X399, 414, 429: Prague lines, by their outer end; 650, 708: lines of other kraje, by where their stops in Středočeský kraj lie; X624, 856: by their licence.</li><li><b>589</b> (220589): on the card of 389 (Simutrans line 389 Hořešovice: the buses run on at Hořešovice, 8 of 9 a day).</li><li><b>MHD Kladno 608</b> (225608): Two trips a day (u Kauflandu 5:06 → Belgická, Belgická 22:24 → u Kauflandu), none in the afternoon. Its stops are on 603, 612 and 614.</li><li><b>MHD Kladno 613</b> (225613): Three round trips in the early afternoon (OAZA 13:18, 14:01, 14:54; sokolovna 14:09, 14:32, 15:25), on the diversion for the Sítenský most works (via J.Hory, no stop at C.Boudy or Central). Every stop is on 603, 605, 609, 610 or 614.</li><li><b>MHD Kladno 607</b> (225607): No trips from 14 to 21 December 2026 (the version valid then). Not in the plan.</li><li><b>MHD Kladno 611</b> (225611): No trips from 14 to 21 December 2026: the version valid then (31 Aug – 31 Dec 2026) runs on no date at all. Not in the plan.</li><li><b>Trains:</b><ul><li>1045 (22 trains a workday): card S45 Kladno-Ostrovec (and the S45 part of S5 + S45)</li><li>1005 (43 trains a workday): card S5 + S45</li><li>1145 (24 trains a workday): card R45</li><li>1040 (34 trains a workday): card S40</li><li>4040 (8 trains a workday): card S40 Louny</li><li>1144 (5 trains): no card. Slaný – Praha-Vršovice 2495 (Slaný 6:26) and back 2494 (Praha-Vršovice 15:40), via Praha-Holešovice: listed as not modelled with S40 (Trains: PID calls them Sp 1494 / 1495). Praha – Kralupy nad Vltavou 2492 (Praha hl. n. 6:50 → Kralupy 7:28), 2493 (Kralupy 8:05 → Praha-Holešovice) and 2496 (Praha-Bubny 17:29 → Kralupy 17:52): single trains one way, run Monday to Friday; not modelled (listed under Trains not modelled here; no other sheet names them).</li></ul></li></ul>"
+  },
+  {
+   "id": "partners",
+   "nav": "Through buses",
+   "html": "<h2 id=\"partners\">Buses that run on as another line</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>389 ⇄ 589</b> at Hořešovice: one Simutrans line, 389 Hořešovice (card 389).</li><li><b>586 → 590 → 591 → 590 → 586</b> at Nové Strašecí, Palackého and Vraný: 586 in 15:03, 16:07, 18:03 (and 14:07 from Drnek, a 587 bus going on), out as 590 at :09; at Vraný the 590 in at :28 (14:28, 16:28) runs 591 to Klobuky and back as 590 at :01 (13:01, 15:01, 17:01); 590 in at Nové Strašecí 14:23, 16:23, out as 586 at :54. Two Simutrans lines on card 590, every 120 each: 590 Klobuky and 590 (the cards 586 and 591 point there).</li><li><b>324 → 627</b> at Smečno: Zličín 12:05, 13:35, 17:05, 18:05 end at Smečno (13:09, 14:42, 18:12, 19:12) and go on at once as 627 to Slaný: one Simutrans line, 324 + 627 (card 324; 324 itself is typed as 324 and 324 :05 around it, 11 buses in all, 7 as one row: To check). In the game the bus goes back from Slaný to Zličín as 324 from Rabasova; the real buses mostly go back to Smečno and on as 300.</li><li><b>One Simutrans line per block run-on</b> (PID's vehicle blocks of Tue 15 Dec 2026, the second line leaving 12:00 – 20:00), every 480 on the real minutes, everyone off at the end and an empty run back where the real bus goes on as another line's slot: 300 + 627 (Smečno 14:03 > 14:05), 300 + 324 (Smečno 15:03 > 15:04), 324 + 300 (Smečno 14:16 > 14:17, 15:16 > 15:17), 300 + 616 (Kladno, gymnasium 15:22 > 15:24) and 300 + 322 (Hřebeč 18:55 > 18:56) on card 300, which types 300 to Smečno on its other real minutes; X624 + 324 + 627 (Dřetovice 14:40 back, Kladno, gymnasium 15:11 > 15:12, Smečno 15:30 > 15:31; card X624); 626 + 597 (Velvary, náměstí 15:24 > 15:25, 15:41 > 15:42; card 626); 626 + 623 (Kladno, autobusové nádraží 14:47 > 14:50; card 623); 594 + 595 (Šlapanice 15:51 > 15:51; card 594); 417 + 628 (Mšec 13:28 > 13:29; on the Berounsko · Rakovnicko page, card 417). The 587 bus from Slaný 13:15 goes on at Drnek 13:51 > 13:52 as 586 and as 590: line 590's Slaný 13:24 slot on card 590 stands for it.</li><li><b>602 → 601 → 602</b> at Kladno, náměstí Svobody: one bus an hour runs from Ronovka as 602, on to OAZA and back as 601, and on as 602 to Ronovka (13:04 > 13:05, 13:45 > 13:48; 14:04 > 14:05, 14:45 > 14:46; 15:04 > 15:05, 15:51 > 15:52; also 6:04, 7:04 and 8:04): one Simutrans line, 602 + 601 (card MHD Kladno 602).</li><li><b>857 (Mělnicko) → 856</b> at Kralupy nad Vltavou, železniční stanice 13:54 > 13:55 (the 13:42 from Minice, on to Nelahozeves, Lešany; PID's vehicle block): one Simutrans line, 857 + 856 (card 856). Named only (live map of 15 Dec, not in the blocks): 857 → 856 at Synthos 18:10 > 18:11 and 856 → 857 there 18:40 > 18:41.</li><li><b>620 ⇄ 857 (Mělnicko)</b> at Kralupy nad Vltavou: 620 buses from Kladno ran three 857 trips in their wait there on 15 Dec (in 13:29, out 13:43 to Debrno, back 14:25, bus 1394; in 15:29, out 15:43 to Minice, back 16:25; in 19:29, out 19:30, back 20:25, both bus 7332). Not in PID's vehicle blocks: named only.</li><li><b>Once a day</b> (named only): MHD Kladno 612 → 601 at náměstí Svobody 15:43 > 15:44; 614 → 612 at náměstí Svobody 17:59 > 18:00 (the 17:43 from Dříň, the only 614 trip that ends there, and 612 out to Belgická; linked in the timetable, no live data for the town lines); 601 → 604 in the morning, 4:30 > 4:34; 409 → 622 at Velké Přílepy 19:18 > 19:20 (after 19:00).</li><li><b>Twice in the afternoon</b> (named only, the live map only): 627 → 300 at Smečno 12:55 > 12:57, 19:05 > 19:07. On the live map of Tue 15 Dec 2026, once each: 593 → 595 at Velvary, železniční stanice 13:45 > 13:50; 389 → 580, 586 → 588 and 587 → 389 at Slaný, autobusové nádraží.</li><li><b>399 ⇄ X399</b> at Praha, Nádraží Veleslavín (live map of Tue 15 Dec 2026): 399 from Sítná 14:55 and 16:55 goes on as X399 at 15:35 and 17:35 (15:25 > 15:35, 17:25 > 17:35) to Kladno, autobusové nádraží, and X399 from Kladno 14:30 and 16:30 comes back as 399 at 15:50 and 17:50 (15:12 > 15:50, 17:12 > 17:50): one Simutrans line, 399 + X399 (card 399), every 480; 399 and X399 keep their other slots, every 120. Named only: 399 → X399 18:25 > 19:05; X399 → 399 18:42 > 19:50; X399 → 330 17:42 > 17:55; 399 → 330 11:52 > 12:15, 17:55 > 18:40, 18:55 > 19:20; 330 → 399 18:13 > 18:20, 18:43 > 18:55.</li><li><b>The same bus after a stand, no repeating minute</b> (named only): 586 → 587 at Slaný, autobusové nádraží (12:36 > 13:00, 14:31 > 14:50, 15:31 > 15:50); 600 → 618 and 618 → 625 at Kladno, autobusové nádraží (15:01 > 15:20, 16:01 > 16:20; 15:13 > 15:15, 16:13 > 16:15); 628 → 619 at Řevničov; 365 → 618 at Stochov; 593 → 594 at Slaný, autobusové nádraží (13:36 > 14:11, 15:36 > 16:11, 17:36 > 18:25); 596 → 593 at Velvary, železniční stanice (16:15 > 16:55, 18:40 > 18:55); 389 → 388 at Praha, Nádraží Veleslavín (11:47 > 12:40, 13:47 > 14:30).</li><li><b>A constant wait, but a connection, not the same bus</b> (on the live map of Tue 15 Dec 2026 no bus made these changes in the afternoon; the timetable data does not link these trips):<ul><li><b>630 → 618</b> at Kladno, autobusové nádraží (both ARRIVA CITY): 618 leaves 2 minutes after each 630 from Beroun, 8 times (13:18 > 13:20 … 18:48 > 18:50); 617 (0 min) and 650 (1 min) come in for the same 618 departures.</li><li><b>389 ⇄ 580</b> at Slaný, autobusové nádraží (both ČSAD Slaný): 389 in 15:12, 16:12, 18:12, 580 out 6 minutes later; 580 in 14:43, 15:43, 16:43, 389 out 7 minutes later.</li><li><b>588 → 580</b> at Slaný, autobusové nádraží (both ČSAD Slaný): 13:15 > 13:18, 14:15 > 14:18, 16:15 > 16:18, 17:15 > 17:18; a 588 bus goes on as 580 only in the morning and at midday (580 out of Slaný 5:08, 8:18, 12:18).</li><li><b>593 → 595</b> at Velvary, železniční stanice (both AKV bus): 15:45 > 15:50, 17:45 > 17:50.</li><li><b>617 → 620</b> at Kladno and <b>646 (Mělnicko) → 620</b> at Kralupy nad Vltavou, železniční stanice (620 leaves 6 minutes after each 646 from Mělník, 6 times, 13:19 > 13:25 … 18:19 > 18:25; other operators).</li></ul></li><li><b>Not the same bus:</b> Lounsko · Chomutovsko's 562708 and Karlovarsko's local lines (420401 – 420414) have timed connections to 589 at Panenský Týnec and to 305 at Bochov; other operators.</li></ul>"
+  },
+  {
+   "id": "coverage",
+   "nav": "Coverage",
+   "from": "pid-kladensko"
+  },
+  {
+   "id": "game",
+   "nav": "Buses in the save",
+   "html": "<h2 id=\"game\">In the game: buses</h2>\n<p class=\"sub\">What the save of 2 Dec 2026 needs: lines to build, and game lines whose stops, buses or timetable differ.</p>\n<div class=\"types\"><table class=\"tlist\"><thead><tr><th>Line</th><th>Game line</th><th>To do</th></tr></thead><tbody><tr><td><a class=\"badge sm\" href=\"#l-300\">300</a></td><td>100300 Praha,Nádr.Veleslavín-Smečno (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-306\">306</a></td><td>100306 Praha,Zličín-Kladno,aut.nádr. (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-306\">306</a></td><td>100306H Praha,Zličín-Hostivice,Ve Vilkách (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-306\">306</a></td><td>100306J Praha,Zličín-Jeneč (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-306\">306</a></td><td>100306V Praha,Zličín-Kladno,aut.nádr. (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-307\">307</a></td><td>100307 Praha,Zličín-Kladno,aut.nádr. (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-307\">307</a></td><td>100307U Praha,Zličín-Unhošť,nám. (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-322\">322</a></td><td>100322 Praha,Nádr.Veleslavín-Kladno,aut.nádr. (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-324\">324</a></td><td>100324 Praha,Zličín-Slaný,Rabasova (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-330\">330</a></td><td>100330 Praha,Nádr.Velelslavín-Libušín (0 buses, no_convoys)</td><td>add buses, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-330\">330</a></td><td>100330K Praha,Nádr.Veleslavín-Kladno (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-342\">342</a></td><td>100342 Praha,Nádr.Veleslavín-Slaný,žel.st. (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-342\">342</a></td><td>100342T Praha,Nádr.Veleslavín-Pchery,Theodor (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-350\">350</a></td><td>100350 Praha,Dejvická-Kladno,OAZA (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-350\">350</a></td><td>100350O Praha,Dejvická-Okoř (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-350\">350</a></td><td>100350P Praha,Dejvická-Velké Přílepy (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-365\">365</a></td><td>100365 Praha,Motol-Stochov,nám. (7 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-386\">386</a></td><td>100386 Praha,Zličín-Kladno,AN (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-386\">386</a></td><td>100386U Praha,Zličín-Unhošť,nám. (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-388\">388</a></td><td>100388 Praha,Nádr.Veleslavín-Slaný,Arbesova (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-389\">389</a></td><td>100389 !! Praha,Nádr.Veleslavín-Chomutov (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-389\">389</a></td><td>100389H Praha,Nádr.Veleslavín-Hořešovice (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-389\">389</a></td><td>100389S Praha,Nádr.Veleslavín-Slaný,aut.nádr. (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-399\">399</a></td><td>100399 Praha,Nádr.Veleslavín-Kladno,Energie (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-414\">414</a></td><td>100414 Praha,Nádr.Veleslavín-Praha,letiště (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-414\">414</a></td><td>100414s Středokluky,u školy-Praha,Nádr.Veleslavín (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-429\">429</a></td><td>100429 Praha,Veleslavín-Unhošť (0 buses, no_convoys)</td><td>add buses, stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-555\">555</a></td><td>100555 Kladno,AN-Roztoky,záv. (2 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-555\">555</a></td><td>100555U Zbečno-Zbečno,Újezd n.Z. (1 buses, loss)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-555\">555</a></td><td>100555Z Kladno,AN-Zbečno (2 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-580\">580</a></td><td>100580 Slaný-Rakovník (4 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-586\">586</a></td><td>100586 Slaný-Nové Strašecí (1 buses, ok)</td><td>not needed: 586 is typed on 590 Klobuky and 590 (card 590); delete it once those run</td></tr><tr><td><a class=\"badge sm\" href=\"#l-586\">586</a></td><td>100586R Řevničov-Řevničov,žel.st./Nové Strašecí (1 buses, ok)</td><td>not needed: the Řevničov trips run only in the morning and are not modelled; delete it</td></tr><tr><td><a class=\"badge sm\" href=\"#l-587\">587</a></td><td>100587 Slaný-Libušín (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-587\">587</a></td><td>100587L Libušín-Smečno (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-587\">587</a></td><td>100587T Slaný-Tuřany,Byseň (1 buses, ok)</td><td>set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-588\">588</a></td><td>100588 Slaný-Milý,Bor (3 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-590\">590</a></td><td>100590 Vraný-Nové Strašecí (4 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-591\">591</a></td><td>100591 Vraný-Klobuky (1 buses, ok)</td><td>not needed: the Klobuky round is typed on 590 Klobuky (card 590); delete it once that line runs</td></tr><tr><td><a class=\"badge sm\" href=\"#l-593\">593</a></td><td>100593 Velvary,žel.st.-Slaný (3 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-594\">594</a></td><td>100594 Slaný-Jarpice/Zlonice (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-595\">595</a></td><td>100595 Velvary,žel.st.-Peruc,žel.st. (2 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-595\">595</a></td><td>100595J Velvary,žel.st.-Jarpice (2 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-596\">596</a></td><td>100596 Velvary,žel.st.-Loucká/Černouc/St.-Vodochody (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-597\">597</a></td><td>100597 Velvary-Chržín,Budihostice (1 buses, ok)</td><td>nothing to set for this card: its trips are typed on another card’s Simutrans line (the card says which)</td></tr><tr><td><a class=\"badge sm\" href=\"#l-600\">600</a></td><td>100600 Kladno,AN-Louny (4 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-616\">616</a></td><td>100616 Kladno,Sítná-Slaný (5 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-617\">617</a></td><td>100617 Kralupy n.V.,OC-Slaný (2 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-617\">617</a></td><td>100617L Kralupy n.V.-Nelahozeves,Lešany (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-617\">617</a></td><td>100617S Kralupy n.V.,OC-Slaný (2 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-618\">618</a></td><td>100618 Kladno,AN-Kačice (4 buses, ok)</td><td>set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-619\">619</a></td><td>100619 Kladno,AN-Ročov (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-619\">619</a></td><td>100619T Kladno,AN-Třtice (3 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-620\">620</a></td><td>100620 Kladno,AN-Kralupy n.V. (4 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-620\">620</a></td><td>100620M Kralupy n.V.-Mělník (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-622\">622</a></td><td>100622 Kladno,OAZA-Okoř (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-623\">623</a></td><td>100623 Kladno,AN-Velvary (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-624\">624</a></td><td>none</td><td>build 1 Simutrans line</td></tr><tr><td><a class=\"badge sm\" href=\"#l-625\">625</a></td><td>100625 Kladno-Rakovník (4 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-626\">626</a></td><td>100626 Kladno,AN-Velvary (3 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-626\">626</a></td><td>100626T Kladno,AN-Pchery,Theodor (2 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-627\">627</a></td><td>100627 Slaný-Smečno (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-628\">628</a></td><td>100628 Kladno,AN-Řevničov,ObÚ (3 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-628\">628</a></td><td>100628 Poříčany-Semice (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-220630\">630</a></td><td>100630 Beroun,Jarov-Kladno,aut.nádr. (4 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-220630\">630</a></td><td>100630L Beroun,Jarov-Kladno,aut.nádr. (2 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-220630\">630</a></td><td>100630P Beroun,Jarov-Kladno,aut.nádr. (2 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-650\">650</a></td><td>100650 !! Slaný-Litoměřice,hor.nádr. (5 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-708\">708</a></td><td>100708 Slaný,Arbesova-Panenský Týnec (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-708\">708</a></td><td>100708Z Slaný,V Ráji-Zlonice (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-856\">856</a></td><td>100856 Kralupy n.Vltavou-Zákolany (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-858\">858</a></td><td>100858 Libčice n.V.,Letky-Slaný,Gymnázium (2 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-858\">858</a></td><td>100858B Libčice n.V.,Letky-Slaný,Gymnázium (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-858\">858</a></td><td>100858H Libčice n.V.,Letky-Holubice (1 buses, ok)</td><td>stops differ, set the timetable</td></tr><tr><td><a class=\"badge sm\" href=\"#l-103399\">X399</a></td><td>none</td><td>build 1 Simutrans line</td></tr><tr><td><a class=\"badge sm\" href=\"#l-222624\">X624</a></td><td>none</td><td>build 2 Simutrans lines</td></tr></tbody></table></div>\n\n\n"
+  },
+  {
+   "id": "depots-town",
+   "nav": "Town operators",
+   "html": "<h2 id=\"depots-town\">Kladno town buses: operator</h2><p class=\"sub\">ARRIVA CITY a.s., Kladno: 39 buses for the town lines, still to be picked (no record of the town buses yet). Each Simutrans line and its need:</p><div class=\"types\"><table class=\"tlist\"><thead><tr><th>Simutrans line</th><th class=\"n\">Every</th><th class=\"n\">Buses</th></tr></thead><tbody><tr><td>601 Smečenská</td><td class=\"n\">120</td><td class=\"n\">3</td></tr><tr><td>601 Rakovnická</td><td class=\"n\">120</td><td class=\"n\">2</td></tr><tr><td>602</td><td class=\"n\">60</td><td class=\"n\">5</td></tr><tr><td>602 + 601</td><td class=\"n\">60</td><td class=\"n\">2</td></tr><tr><td>603</td><td class=\"n\">60</td><td class=\"n\">4</td></tr><tr><td>603 hřbitovy</td><td class=\"n\">60</td><td class=\"n\">1</td></tr><tr><td>604</td><td class=\"n\">40</td><td class=\"n\">2</td></tr><tr><td>604 náměstí Svobody</td><td class=\"n\">40</td><td class=\"n\">2</td></tr><tr><td>605</td><td class=\"n\">15</td><td class=\"n\">5</td></tr><tr><td>606</td><td class=\"n\">12</td><td class=\"n\">5</td></tr><tr><td>609</td><td class=\"n\">30</td><td class=\"n\">2</td></tr><tr><td>610</td><td class=\"n\">30</td><td class=\"n\">2</td></tr><tr><td>612</td><td class=\"n\">60</td><td class=\"n\">1</td></tr><tr><td>614</td><td class=\"n\">60</td><td class=\"n\">3</td></tr></tbody></table></div>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "from": "pid-kladensko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "from": "pid-kladensko"
+  }
+ ]
+}

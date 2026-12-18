@@ -1,0 +1,311 @@
+{
+ "slug": "melnicko",
+ "page_title": "Mělnicko",
+ "output": "Mělnicko.html",
+ "title": "Mělnicko",
+ "eyebrow": "Středočeský kraj · okres Mělník · buses: timetable of Tuesday 15 Dec 2026 · trains: workdays 11–15 Jan 2027",
+ "lede": "The regional buses, a coach and the trains of okres Mělník, with the Prague lines from Ládví, Kobylisy, Letňany and Bořislavka. Buses: PID timetable of Tuesday 15 Dec 2026 (377 on PID's draft timetable from 4 January 2027), buses as seen on the PID live map on Monday 2 Nov 2026. Coach: CIS JŘ timetable of Tuesday 15 Dec 2026, no bus recorded. Trains: JR2027, an ordinary workday 11–15 Jan 2027. Each card lists its stops in the order to build them.",
+ "stats": [
+  [
+   "124",
+   "buses needed"
+  ],
+  [
+   "52 + 1",
+   "bus lines in Simutrans"
+  ],
+  [
+   "15",
+   "trains needed"
+  ]
+ ],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others. L = odd hours, S = even hours, (x) = request stop.",
+  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
+ ],
+ "groups": [
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "pid-melnicko",
+     "l-316"
+    ],
+    [
+     "pid-melnicko",
+     "l-348"
+    ],
+    [
+     "pid-melnicko",
+     "l-349"
+    ],
+    [
+     "pid-melnicko",
+     "l-351"
+    ],
+    [
+     "pid-melnicko",
+     "l-368"
+    ],
+    [
+     "pid-melnicko",
+     "l-369"
+    ],
+    [
+     "pid-melnicko",
+     "l-370"
+    ],
+    [
+     "pid-melnicko",
+     "l-372"
+    ],
+    [
+     "pid-melnicko",
+     "l-377"
+    ],
+    [
+     "pid-melnicko",
+     "l-400"
+    ],
+    [
+     "pid-melnicko",
+     "l-410"
+    ],
+    [
+     "pid-melnicko",
+     "l-413"
+    ],
+    [
+     "pid-melnicko",
+     "l-464"
+    ],
+    [
+     "pid-melnicko",
+     "l-466"
+    ],
+    [
+     "pid-melnicko",
+     "l-468"
+    ],
+    [
+     "pid-melnicko",
+     "l-473"
+    ],
+    [
+     "pid-melnicko",
+     "l-474"
+    ],
+    [
+     "pid-melnicko",
+     "l-475"
+    ],
+    [
+     "pid-melnicko",
+     "l-476"
+    ],
+    [
+     "pid-melnicko",
+     "l-479"
+    ],
+    [
+     "pid-melnicko",
+     "l-480"
+    ],
+    [
+     "pid-melnicko",
+     "l-646"
+    ],
+    [
+     "pid-melnicko",
+     "l-658"
+    ],
+    [
+     "pid-melnicko",
+     "l-663"
+    ],
+    [
+     "pid-melnicko",
+     "l-668"
+    ],
+    [
+     "pid-melnicko",
+     "l-689"
+    ],
+    [
+     "pid-melnicko",
+     "l-690"
+    ],
+    [
+     "pid-melnicko",
+     "l-691"
+    ],
+    [
+     "pid-melnicko",
+     "l-692"
+    ],
+    [
+     "pid-melnicko",
+     "l-693"
+    ],
+    [
+     "pid-melnicko",
+     "l-694"
+    ],
+    [
+     "pid-melnicko",
+     "l-695"
+    ],
+    [
+     "pid-melnicko",
+     "l-696"
+    ],
+    [
+     "pid-melnicko",
+     "l-697"
+    ],
+    [
+     "pid-melnicko",
+     "l-747"
+    ],
+    [
+     "pid-melnicko",
+     "l-857"
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "%melnicko",
+     "c-343",
+     {
+      "coach": "000343"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-pid",
+     "s44"
+    ],
+    [
+     "trains-pid",
+     "p095"
+    ],
+    [
+     "trains-pid",
+     "s4"
+    ],
+    [
+     "trains-pid",
+     "s4u"
+    ],
+    [
+     "trains-pid",
+     "s4k"
+    ],
+    [
+     "trains-pid",
+     "s43"
+    ],
+    [
+     "@melnicko_rail",
+     "s3",
+     {
+      "lead": "<b>In your save</b> as Os070/1 [S3] Praha hl.n. - Mělník: 2 changes to type, listed under <a href=\"#rail-game\">In the game: train lines you built</a>. R43 (Mladoboleslavsko) runs on the same track Praha hl. n. – Všetaty every 2 h."
+     }
+    ]
+   ],
+   "sub": "S5 + S45, S40 and S40 Louny (from Kralupy nad Vltavou) are on <a href=\"/sheet/kladensko\" target=\"_top\">Kladensko</a>, S23 (Neratovice – Čelákovice) on Praha-východ, S32 (Lysá nad Labem – Mělník – Ústí) on Litoměřicko, R43 (Praha – Všetaty – Mladá Boleslav) on <a href=\"/sheet/mladoboleslavsko\" target=\"_top\">Mladoboleslavsko</a>."
+  }
+ ],
+ "sections": [
+  {
+   "id": "rail-game",
+   "nav": "Trains you built by hand",
+   "place": "top",
+   "html": "<h2 id=\"rail-game\">In the game: train lines you built that now have a card</h2><p class=\"sub\">Compared with the save of 2 Dec 2026, stop by stop. The cards have the full values.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><a href=\"#t-s3\"><b>S3</b></a> (in the save as Os070/1 [S3] Praha hl.n. - Mělník):<ul><li>Praha-Satalice (towards Mělník): set every 60, offset 4</li><li>Neratovice (towards Praha hl. n.): set every 60, offset 35</li></ul></li></ul>"
+  },
+  {
+   "id": "rail-checks",
+   "nav": "Trains: to check",
+   "place": "top",
+   "html": "<h2 id=\"rail-checks\">Trains: to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S3 at Praha hl. n.:</b> the train stands 23 min there (the real turn), as in your save (every 60, Praha :44).</li><li><b>S3 at Malý Újezd towards Praha hl. n.:</b> your Os070/1 stops there, and the page keeps it (nothing to type). The card types Mělník :11, as the trains in odd hours, which pass Malý Újezd; the :10 in even hours (12:10, 14:10, 16:10, 18:10, 20:10) stop there. The stop costs about 1 min, which the 6 min wait at Neratovice takes up. The other way: remove Malý Újezd towards Praha hl. n.; your Os072/1 (S32 / U32) still stops there every 2 h.</li><li><b>Vehicles of S3</b> are the ones in your save (ČD 847, two units); the 2027 train compositions were not read.</li></ul>"
+  },
+  {
+   "from": "trains-pid",
+   "id": "changes",
+   "only_cards": [
+    "p095"
+   ],
+   "rename": "t-",
+   "title": "In the game: trains, changes from the 2026 sheets",
+   "nav": "Train changes",
+   "new_id": "chg-trains"
+  },
+  {
+   "from": "pid-melnicko",
+   "id": "stations",
+   "nav": "Transfer stops"
+  },
+  {
+   "from": "pid-melnicko",
+   "id": "checks",
+   "nav": "To check"
+  },
+  {
+   "from": "pid-melnicko",
+   "id": "unmodelled",
+   "nav": "Not modelled"
+  },
+  {
+   "id": "lines",
+   "nav": "Every line",
+   "html": "<h2 id=\"lines\">Every line of the okres</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Cards on this page:</b> 316, 348, 349, 351, 368, 369, 370, 372, 377, 400, 410, 413, 464, 466, 468, 473, 474, 475, 476, 479, 480, 646, 658, 663, 668, 689, 690, 691, 692, 693, 694, 695, 696, 697, 747, 857.</li><li><b>Also here, as on the PID sheets:</b> 316, 348, 349, 351, 368, 369, 370, 372, 377, 400, 413: Prague lines, by their outer end; 410: lines of other kraje or okresy, by where their stops in Středočeský kraj lie.</li><li><b>349</b> (100349): on card 369, Simutrans line 349 + 369 (the 349 buses also run 369's afternoon stream, Ládví :45 and Podolí :12, between their 349 trips).</li><li><b>480</b> (250480): on card 747, Simutrans line 747 (the 480 buses go on at Všetaty as 747 to Mělník, and the 747 buses come back to Kostelec).</li><li><b>692</b> (250692, 251692): on card 691, Simutrans line 691 (Pšovka – Kokořín – Liběchov: the 691 and 692 buses are one pool), and its Kokořín – Šemanovice shuttle 16:00 and the 16:15 back on card 694, Simutrans line 694 (its 11:00, 13:00 and 14:00 shuttles are listed on card 692).</li><li><b>693</b> (250693): its afternoon trips run on the buses of 695, 696 and 697: on card 696, Simutrans line 693 + 695 + 696, and on card 697, Simutrans lines 697 + 693 and 697 + 693 Libovice.</li><li><b>On the <a href=\"/sheet/kladensko\" target=\"_top\">Kladensko</a> page:</b> 856 Kralupy nad Vltavou – Velvary (220856, 221856), card 856.</li><li><b>On the <a href=\"/sheet/mladoboleslavsko\" target=\"_top\">Mladoboleslavsko</a> page:</b> 467 Mladá Boleslav – Mělník – Roudnice nad Labem (260467, 261467), card 467 (the PID sheets put it there by its licence).</li><li><b>470</b> Mělník – Chlumín – Kralupy nad Vltavou (250470): a sparse line whose afternoon stops are all on modelled lines (Not modelled).</li><li><b>Trains:</b><ul><li><b>Cards here:</b> S3, S4, S4 Ústí, S4 Ústí 2nd unit, S43, S44 and Os Vraňany – Straškov (U22; the other U22 trains are planned on Litoměřicko).</li><li><b>Elsewhere:</b> S5 + S45, S40 and S40 Louny on <a href=\"/sheet/kladensko\" target=\"_top\">Kladensko</a>; R43 on <a href=\"/sheet/mladoboleslavsko\" target=\"_top\">Mladoboleslavsko</a>; S23 on Praha-východ; S32 on Litoměřicko. Long-distance: R21 Praha – Neratovice – Mladá Boleslav – Tanvald (planned on Jablonecko, no page yet) and R23 Kolín – Nymburk – Všetaty – Mělník – Ústí nad Labem (card R23 on Trains: long distance, planned on Litoměřicko).</li></ul></li></ul>"
+  },
+  {
+   "id": "partners",
+   "nav": "Buses that run on",
+   "html": "<h2 id=\"partners\">Buses that run on as another line</h2><p class=\"sub\">The same bus runs both lines, as seen on Tuesday 15 Dec 2026 (PID timetable and live map; the live map has gaps 11:30–12:11, 16:34–17:22 and 19:37–19:52).</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>480 → 747</b> at Všetaty, železniční stanice: every 480 bus from Kostelec nad Labem in the afternoon goes on to Mělník as 747 (14:59 → 15:15, 15:59 → 16:15, 16:59 → 17:15, 18:14 → 18:15), and the 747 buses that reach Všetaty at :53 run on empty to Kostelec for the next :45: one Simutrans line, 747 (card 747).</li><li><b>466 → 464</b> at Spomyšl: the 466 trips from Kralupy that end there at odd hours go on as 464 to Mělník (14:44 → 14:45, 16:44 → 16:45): on the way back of the Simutrans line 466 (card 466).</li><li><b>464 → 466</b> at Spomyšl 16:43 → 16:48 (from Horní Beřkovice, on to Mělník): one Simutrans line, 464 + 466 (card 466). <b>464 → 466 → 646</b>: the 464 from Mělník 13:35 (Spomyšl 14:07) goes on as 466 14:13 to Nová Ves, u dálnice and as 646 14:32 to Kralupy: Simutrans line 466 + 646 (card 646), from Spomyšl, because the 13:35 is a slot of 464.</li><li><b>691 ⇄ 692</b> at Mělník, Pšovka and Liběchov: the buses take turns on the two lines all day (691 from Vidim in at Pšovka 14:20, 16:10, out as 692 at 14:24, 16:24; 692 from Kokořín in at Liběchov 15:52, out as 691 at once; 691 → 692 at Liběchov 12:05 and 18:05): one Simutrans line, 691 (card 691).</li><li><b>694 ⇄ 692</b> at Kokořín: one bus runs 694 and the 692 Šemanovice shuttles in turn (692 in 14:30, out as 694 14:43; 694 in 15:58, out as 692 16:00): one Simutrans line, 694, with the 16:00 shuttle (card 694).</li><li><b>349 ⇄ 369</b> at Praha, Ládví, Mělník, Podolí and Mělník, Mlazice: 369's afternoon stream (Ládví :45, Podolí :12) runs on 349 buses, which change line at both ends (349 → 369 at Ládví 15:25 → 15:45 and at Mlazice 15:37 → 16:08; 369 → 349 at Ládví 15:04 → 15:40 and at Podolí 16:34 → 16:44; all six stream trips on 349 buses): one Simutrans line, 349 + 369 (card 369).</li><li><b>480 → 482</b> (Praha-východ) at Kostelec nad Labem, náměstí: the Neratovice round (13:10, back 13:46) goes on at once as 482 14:10 to Brandýs nad Labem, nádraží: one Simutrans line, 480 + 482 (card 480).</li><li><b>At Mšeno</b> the buses of 693, 695, 696, 697, 668 and 690 run on from line to line: one Simutrans line per bus, every 480: 693 + 695 + 696 (Okna round, Kokořín loop, 696 round to Mělník; card 696), 697 + 693 (Dubá round, then the Katusice trip; card 697), 697 + 693 Libovice (the second Dubá round, then the Libovice round; card 697) and 668 + 690 (the Řepín school shuttle, then the Kadlín round 14:29; card 668).</li><li><b>857 → 856</b> (<a href=\"/sheet/kladensko\" target=\"_top\">Kladensko</a>) at Kralupy nad Vltavou, železniční stanice 13:54 → 13:55 (the 13:42 from Minice, on to Nelahozeves, Lešany): one Simutrans line, 857 + 856 (card 856 on the Kladensko page). Named only (seen on 15 Dec, not in PID's vehicle blocks): 857 → 856 at Synthos 18:10 → 18:11 (to Zeměchy) and 856 → 857 there 18:40 → 18:41 (to Zákolany).</li><li><b>620</b> (<a href=\"/sheet/kladensko\" target=\"_top\">Kladensko</a>) <b>⇄ 857</b> at Kralupy nad Vltavou: two 620 buses from Kladno ran three rounds of 857 in their wait there: in as 620 at železniční stanice 13:29, out as 857 from obchodní centrum 13:43 to Dolany nad Vltavou, Debrno, back as 620 at 14:25 (1394); in 15:29, out 15:43 to Minice, back 16:25; in 19:29, out 19:30 from železniční stanice to obchodní centrum, back 20:25 (both 7332). Not in PID's vehicle blocks: named only.</li><li><b>Named only</b> (not at a repeating minute, or a layover of 14–46 min at a bus station): 464 → 475 at Mělník (13:36 → 13:50, 15:21 → 15:50, 18:16 → 18:55); 646 → 466 at Kralupy 14:49 → 15:25; 747 → 476 at Mělník 17:01 → 17:15; 663 → 470 at Kralupy 15:04 → 15:25, 15:40 → 15:55; 473 → 663 at Kralupy 13:50 → 14:36 and 15:42 → 16:26 (layovers of 44–46 min); none of these is in PID's vehicle blocks.</li></ul>"
+  },
+  {
+   "from": "pid-melnicko",
+   "id": "coverage",
+   "nav": "Coverage"
+  },
+  {
+   "from": "pid-melnicko",
+   "id": "game",
+   "nav": "In the game"
+  },
+  {
+   "from": "pid-melnicko",
+   "id": "depots",
+   "nav": "Operators"
+  },
+  {
+   "from": "pid-melnicko",
+   "id": "pak",
+   "nav": "Pak128 objects"
+  },
+  {
+   "id": "rail-notmodelled",
+   "nav": "Trains not modelled",
+   "html": "<h2 id=\"rail-notmodelled\">Trains not modelled (new cards)</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S3:</b> the trains to and from Mladá Boleslav (Praha hl. n. 5:44, 9:46, 20:44; Neratovice 4:16), the short trains Mělník – Všetaty (13:08, 7:08, 23:05; back 10:46), Všetaty 4:45 – Kralupy nad Vltavou, Všetaty 7:42 – Praha, and the early and late trains at other minutes.</li></ul>"
+  }
+ ]
+}

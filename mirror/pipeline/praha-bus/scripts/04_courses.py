@@ -181,6 +181,9 @@ def main():
     # the 25 Sep day overview says nothing about a car's November day, so it does not bar them
     XL = s.get('x_lines', {}); isx = lambda L: bool(XL.get('days')) and xline(s, L)
     days_of = lambda L: XL['days'] if isx(L) else days
+    # state regional.pooled_records[L] (18 Dec 2026, the switching pools 246 + 130 and 364 + 366 + 229): a pooled city line with records of
+    # its own brings its logged courses onto the joint card, numbered "<line>/<course>" (its buses are the joint line's real buses)
+    PR_ = {k: v for k, v in s.get('regional', {}).get('pooled_records', {}).items() if not k.startswith('_')}
     for L, p in P.items():
         if p['route_type'] != '3': continue
         per_day = {}; days_L = days_of(L)
@@ -189,6 +192,10 @@ def main():
             recs = parse_records(path) if os.path.exists(path) else []
             if not recs and L in regional and d == vd: recs = overview_recs(d, L)
             if recs: per_day[d] = courses_of(recs)
+            for R_ in PR_.get(L, []):
+                pr = os.path.join(RAW, 'vypravenost', d, f'{R_}.html')
+                cr = courses_of(parse_records(pr)) if os.path.exists(pr) else {}
+                if cr: per_day.setdefault(d, {}).update({f'{R_}/{k}': dict(c, course=f'{R_}/{c["course"]}' if c.get('course') else f'{R_}/{k}') for k, c in cr.items()})
         got = {}
         if per_day:
             base = next(d for d in days_L if d in per_day)
@@ -258,7 +265,10 @@ def main():
         # (history + logged) is represented among the used cars first (user, 29 Sep); the free cars left over are listed as
         # "not needed".
         ops = {o for o in (reg_op(x) for x in p['operators']) if o} | {x['operator'] for c in got.values() for x in c['chain'][-1]['cars']}
-        R = roster(L, ops)
+        # state history_line[L] (18 Dec 2026, 120 + 231 + 232): a joint card whose own line has no history designs from a pooled line's
+        # history (232B's designed bus, 4059, stays as it was on card 232)
+        HL = s.get('history_line', {}).get(L, L)
+        R = roster(HL, ops)
         have = {x['type'] for c in got.values() if not c['am_only'] for x in c['chain'][-1]['cars']}
         free = sorted((e for e in R.values() if e['id'] not in taken), key=lambda e: (e['dates'][0] if e['dates'] else '', e['n']), reverse=True)
         tfreq = collections.Counter()
@@ -273,7 +283,7 @@ def main():
             if len(picks) >= short: break
             if e not in picks and e['id'] not in held: picks.append(e)
         for i, e in enumerate(picks):
-            taken.add(e['id']); out.append(designed_car(L, i, e, 'history', e['dates'][:3]))
+            taken.add(e['id']); out.append(dict(designed_car(L, i, e, 'history', e['dates'][:3]), **({'hist_line': HL} if HL != L else {})))
         n0 = len(picks)
         if n0 < short:            # no (or too little) line history: free active cars of the operator's usual city-line types
             op = next((o for o in (reg_op(x) for x in p['operators']) if o), None)
@@ -312,7 +322,7 @@ def main():
             for i, cid in enumerate(pool[:short - n0]):
                 taken.add(cid); out.append(designed_car(L, n0 + i, dict(num=V[cid]['num'], id=cid), 'fleet_seen_type' if cid in busy and pref else 'fleet', []))
         for e in free:
-            if e not in picks and e['id'] not in taken: out.append(spare_car(L, e, 'not needed'))
+            if e not in picks and e['id'] not in taken: out.append(dict(spare_car(L, e, 'not needed'), **({'hist_line': HL} if HL != L else {})))
     # logged surplus (user, 29 Sep, confirmed via the Brno session): where more courses are logged than the line needs, keep exactly
     # the need counted - one of every type among the line's vehicles first (most frequent type first), then the lowest course
     # numbers - and mark the rest "not needed" (not counted; shown dimmed). Same rule as brno-trolleybus common.mark_spares.
@@ -341,6 +351,11 @@ def main():
             if c not in keep: keep.append(c)
         for c in cs:
             if c not in keep: c['am_only'] = True; c['spare'] = 'surplus'
+        # state records_counted_on[L][course] = [line, note] (18 Dec 2026, 2337 logged on 202 and 159 on 25 Sep): a released course that another
+        # card counts is shown as counted there, with the note (one bus, one card)
+        for c in cs:
+            x = s.get('records_counted_on', {}).get(L, {}).get(str(c['course']))
+            if x and c.get('spare') == 'surplus': c['spare'] = 'moved'; c['moved_to'] = x[0]; c['moved_note'] = x[1]
     # a line's own surplus courses logged going over to another line (přejezd na linku B) are B's real buses: they replace B's designed
     # ones, course order first (owner, 30 Oct 2026: "I see all 117 written as continues to 203 - isn't there something to consider?";
     # 117's ten courses run 203 too, 203 has no record of its own). The designed picks of every other line stay as they were.

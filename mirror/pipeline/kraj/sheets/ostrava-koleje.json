@@ -1,0 +1,280 @@
+{
+ "page_title": "Ostrava: trams, trolleybuses",
+ "output": "Ostrava trams and trolleybuses.html",
+ "title": "Ostrava: trams, trolleybuses",
+ "slug": "ostrava-koleje",
+ "eyebrow": "Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026",
+ "lede": "The trams and trolleybuses of Ostrava (DPO) in the afternoon peak. Timetable of Tuesday 15 Dec 2026; trams as chosen for Friday 25 Sep 2026 (no record of that day), trolleybuses as seen on Tuesday 29 Sep 2026. Each card lists its stops in the order to build them.",
+ "stats": [
+  [
+   "93",
+   "trams needed"
+  ],
+  [
+   "44",
+   "trolleybuses needed"
+  ]
+ ],
+ "how": [
+  "<b>Typing the values.</b> Offsets count from 01:00. Every Ostrava tram and trolleybus terminus is a loop, so each value is 1 min early, with the real minute under it. Leave up to stays automatic. Lines with two ends (4, 7, 8, 17, 101, 107) are two Simutrans lines each, A and B.",
+  "<b>Battery:</b> the trolleybus branches marked battery take only trolleybuses with a traction battery. <b>Dashed:</b> designed, not seen that day. <b>Dimmed:</b> not needed.",
+  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
+ ],
+ "groups": [
+  {
+   "id": "tram",
+   "label": "Trams",
+   "title": "Trams",
+   "mode": "tram",
+   "cards": [
+    [
+     "%ostrava-koleje",
+     "l1",
+     {
+      "src": "ostrava-tram-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l2",
+     {
+      "src": "ostrava-tram-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l3",
+     {
+      "src": "ostrava-tram-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l4",
+     {
+      "src": "ostrava-tram-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l5",
+     {
+      "src": "ostrava-tram-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l7",
+     {
+      "src": "ostrava-tram-vypravenost",
+      "notes": [
+       "At Poruba, Vřesinská a 7 arrives :10 :30 :50 and a 17 leaves 4 min later, a 17 arrives :16 :36 :56 and a 7 leaves 3 min later. The trams keep their own line (courses 701–710 on 7, 751–761 on 17), so 7 and 17 stay two lines (To check)."
+      ]
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l8",
+     {
+      "src": "ostrava-tram-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l10",
+     {
+      "src": "ostrava-tram-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l11",
+     {
+      "src": "ostrava-tram-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l12",
+     {
+      "src": "ostrava-tram-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l13",
+     {
+      "src": "ostrava-tram-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l15",
+     {
+      "src": "ostrava-tram-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l17",
+     {
+      "src": "ostrava-tram-vypravenost",
+      "notes": [
+       "At Poruba, Vřesinská a 17 arrives :16 :36 :56 and a 7 leaves 3 min later, a 7 arrives :10 :30 :50 and a 17 leaves 4 min later. The trams keep their own line (courses 751–761 on 17, 701–710 on 7), so 17 and 7 stay two lines (To check)."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "id": "trol",
+   "label": "Trolleybuses",
+   "title": "Trolleybuses",
+   "mode": "trolley",
+   "cards": [
+    [
+     "%ostrava-koleje",
+     "l101",
+     {
+      "src": "ostrava-trolleybus-vypravenost",
+      "notes": [
+       "At Hlavní nádraží some trolleybuses change between 101 and 106 (on 29 Sep five did, once each, 16:56–18:13). Both lines turn there on their own in 3 min, so they stay apart. From 16:42 the 107 trolleybuses that reach Hranečník go back as 101 or to the depot (see 107)."
+      ]
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l102",
+     {
+      "src": "ostrava-trolleybus-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l103-105",
+     {
+      "circuit": 1,
+      "game_line": "103",
+      "park": [
+       3912
+      ],
+      "notes": [
+       "103 and 105 are one line in the game, as the real trolleybuses run them until 17:00: a trolleybus comes to Koblov as 103 and leaves 5 min later as 105 to Karolina U lávky, and comes back to Koblov as 105 and leaves 6 min later as 103. Each line’s own next departure there is 15–16 min away. On 29 Sep 3714 came to Koblov as 105 and left as 103 at 16:41, 3726 came as 105 and left as 103 (to the depot) at 17:03; the records of 25 Sep list 103 trolleybuses going over to 105 and 105 ones to 103. After 17:00 the real lines mostly turn on their own. Koblov is timed both ways, like a terminus.",
+       "5 trolleybuses, one fewer than the two lines apart (3 + 3). Parked: 3912, the SOR TNB 12 designed for 103 (one record there, in March); a choice: keep it and park 3726 instead."
+      ],
+      "chg": "<ul><li>Game lines 103 and 105 become one line, game line 103.</li><li>In game line 103, before its entry Koblov (the one that leaves for Moravská Ostrava, Náměstí Republiky), insert stops 14–37 of the card’s list: a new Koblov entry, Departure every 20, Offset 8 (real :09), then 105’s road to Moravská Ostrava, Karolina U lávky (every 20, Offset 13, as in game line 105) and back as far as Hrušov, Riegrova.</li><li>The old Koblov entry of game line 103 stays every 20, Offset 18; Moravská Ostrava, Náměstí Republiky stays as it is.</li><li>Trolleybuses: move 3712, 3714, 3726 from game line 105 to 103; park 3912. Delete game line 105.</li><li>Trolleybuses needed: 3 + 3 → 5.</li></ul>"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l104",
+     {
+      "src": "ostrava-trolleybus-vypravenost"
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l106",
+     {
+      "src": "ostrava-trolleybus-vypravenost",
+      "notes": [
+       "At Hlavní nádraží some trolleybuses change between 106 and 101 (on 29 Sep five did, once each, 16:56–18:13). Both lines turn there on their own in 3 min, so they stay apart."
+      ]
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l107",
+     {
+      "src": "ostrava-trolleybus-vypravenost",
+      "notes": [
+       "No 107 leaves Hranečník for Fifejdy between 16:33 and 18:19. The trolleybuses that reach Hranečník as 107 at 16:42, 17:02 and 17:22 go back as 101 or to the depot (seen on 29 Sep): the end of the peak, not modelled."
+      ]
+     }
+    ],
+    [
+     "%ostrava-koleje",
+     "l108-109",
+     {
+      "circuit": 1,
+      "game_line": "108",
+      "park": [
+       3749
+      ],
+      "notes": [
+       "108 and 109 are one line in the game, as the real trolleybuses run them: a trolleybus comes to Hulváky as 108 and leaves 7 min later as 109 to Důl Heřmanice, and comes back to Hulváky as 109 and leaves 7 min later as 108. Each line’s own next departure there is 17 min away; on 29 Sep every 108 or 109 that turned at Hulváky changed line. Hulváky is timed both ways, like a terminus.",
+       "The 102 also turns at Hulváky, on its own. 9 trolleybuses, one fewer than the two lines apart (5 + 5)."
+      ],
+      "chg": "<ul><li>Game lines 108 and 109 become one line, game line 108.</li><li>In game line 108, before its entry Hulváky (the one that leaves for Hlavní nádraží), insert stops 27–72 of the card’s list: a new Hulváky entry, Departure every 20, Offset 2 (real :03), then 109’s road to Heřmanice, Důl Heřmanice (every 20, Offset 12, as in game line 109) and back as far as Hulváky, Sokola Tůmy.</li><li>The old Hulváky entry of game line 108 stays every 20, Offset 12; Hlavní nádraží stays as it is.</li><li>Trolleybuses: move 3706, 3716, 3718, 3730 from game line 109 to 108; park 3749. Delete game line 109.</li><li>Trolleybuses needed: 5 + 5 → 9.</li></ul>"
+     }
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "chg",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"chg\">In the game: changes for 15 Dec 2026</h2><p class=\"sub\">The timetable of 13 Dec changes no typed value and no tram or trolleybus. Two pairs of trolleybus lines become one line each, because the real trolleybuses change line at the shared end. Their old cards (103, 105, 108, 109) are replaced by the cards 103 + 105 and 108 + 109, which take the place of 103 and 108; the marks of 105 and 109 go. Parked: the two trolleybuses that were designed (not seen) for 109 and 103.</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l108-109\"><a href=\"#l108-109\"><b>108 + 109</b></a>: game lines 108 and 109 become one line, game line 108.<ul><li>In game line 108, before its entry Hulváky (the one that leaves for Hlavní nádraží), insert stops 27–72 of the card’s list: a new Hulváky entry, Departure every 20, Offset 2 (real :03), then 109’s road to Heřmanice, Důl Heřmanice (every 20, Offset 12, as in game line 109) and back as far as Hulváky, Sokola Tůmy.</li><li>The old Hulváky entry of game line 108 stays every 20, Offset 12; Hlavní nádraží stays as it is.</li><li>Trolleybuses: move 3706, 3716, 3718, 3730 from game line 109 to 108; park 3749. Delete game line 109.</li><li>Trolleybuses needed: 5 + 5 → 9.</li></ul></li><li id=\"chg-l103-105\"><a href=\"#l103-105\"><b>103 + 105</b></a>: game lines 103 and 105 become one line, game line 103.<ul><li>In game line 103, before its entry Koblov (the one that leaves for Moravská Ostrava, Náměstí Republiky), insert stops 14–37 of the card’s list: a new Koblov entry, Departure every 20, Offset 8 (real :09), then 105’s road to Moravská Ostrava, Karolina U lávky (every 20, Offset 13, as in game line 105) and back as far as Hrušov, Riegrova.</li><li>The old Koblov entry of game line 103 stays every 20, Offset 18; Moravská Ostrava, Náměstí Republiky stays as it is.</li><li>Trolleybuses: move 3712, 3714, 3726 from game line 105 to 103; park 3912. Delete game line 105.</li><li>Trolleybuses needed: 3 + 3 → 5.</li></ul></li></ul>"
+  },
+  {
+   "id": "tocheck",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"tocheck\">To check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>7 and 17</b> at Poruba, Vřesinská: the timetable fits trams that come as 7 and leave as 17 (3–4 min) better than their own turns (9 and 18 min), but the records keep each tram on its own line. No weekday afternoon tram was seen live. If a weekday shows the trams switching, 7 + 17 to Vřesinská become one line (as 108 + 109).</li><li><b>1 and 2</b> share their trams through the day; at the peak each turns at Hlavní nádraží on its own in 3 min (a swap takes 8). Kept apart until a weekday afternoon shows the trams switching.</li></ul>"
+  },
+  {
+   "id": "leftout",
+   "nav": "Left out",
+   "html": "<h2 id=\"leftout\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Tram 14:</b> a few shift trips (Hlavní nádraží – Kunčice, Nová huť jižní brána, 13:xx and 14:xx), no tram at 16:00. All its stops are on other cards.</li><li><b>Night lines:</b> trams 18 and 19, trolleybuses 111, 112 and 113 (no afternoon trips).</li><li><b>Depot runs</b> to Moravská Ostrava, Plynárny (10, 13), Poruba, vozovna (5) and the Vozovna trolejbusů: folded into the line’s row, as each card says.</li></ul>"
+  },
+  {
+   "id": "network",
+   "nav": "Network state",
+   "html": "<h2 id=\"network\">Network state, 15 Dec 2026</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Hlučínská underpass closed</b> 15 Apr 2026 – 31 Oct 2027: line 8 ends alternately at Hlavní nádraží and Moravská Ostrava, Plynárny; 14 has no tram at 16:00. Modelled.</li><li><b>Náměstí Republiky</b> interchange rebuild: tram platforms reached by detour paths since 8 Dec 2026; trolleybuses 103 and 104 board at the provisional stop C on Českobratrská. Routes and running times are as in the timetable.</li><li><b>Battery operation</b> on 101 (Radvanice), 107 (Bartovice) and all of 106: see Battery sections.</li></ul>"
+  },
+  {
+   "from": "ostrava-trolleybus-vypravenost",
+   "id": "battery",
+   "nav": "Battery sections",
+   "new_id": "battery"
+  },
+  {
+   "from": "ostrava-tram-vypravenost",
+   "id": "depots",
+   "nav": "Depots: trams",
+   "new_id": "dep-tram"
+  },
+  {
+   "from": "ostrava-trolleybus-vypravenost",
+   "id": "depots",
+   "nav": "Depot: trolleybuses",
+   "new_id": "dep-trol"
+  },
+  {
+   "from": "ostrava-tram-vypravenost",
+   "id": "pak",
+   "nav": "Pak objects: trams",
+   "new_id": "pak-tram"
+  },
+  {
+   "from": "ostrava-trolleybus-vypravenost",
+   "id": "pak",
+   "nav": "Pak objects: trolleybuses",
+   "new_id": "pak-trol"
+  },
+  {
+   "from": "ostrava-tram-vypravenost",
+   "id": "fleet",
+   "nav": "Vehicle types: trams",
+   "new_id": "fleet-tram"
+  },
+  {
+   "from": "ostrava-trolleybus-vypravenost",
+   "id": "fleet",
+   "nav": "Vehicle types: trolleybuses",
+   "new_id": "fleet-trol"
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "slug": "kolinsko",
+ "page_title": "Kolínsko",
+ "output": "Kolínsko.html",
+ "title": "Kolínsko",
+ "eyebrow": "Středočeský kraj · okres Kolín · buses: timetable of Tuesday 15 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The buses and trains of okres Kolín: the Kolín town buses, the regional buses and the trains. Trains of the okres on other pages are named above the train cards. Buses: PID timetable of Tuesday 15 Dec 2026, buses as seen on the PID live map on Monday 2 Nov 2026. Trains: an ordinary workday of 11–15 Jan 2027.",
+ "stats": [
+  [
+   "70",
+   "buses needed"
+  ],
+  [
+   "39",
+   "bus lines in Simutrans"
+  ],
+  [
+   "24",
+   "trains needed"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Kolín town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "pid-kolinsko",
+     "l-235001"
+    ],
+    [
+     "pid-kolinsko",
+     "l-235002"
+    ],
+    [
+     "pid-kolinsko",
+     "l-235003"
+    ],
+    [
+     "pid-kolinsko",
+     "l-235004"
+    ],
+    [
+     "pid-kolinsko",
+     "l-235005"
+    ],
+    [
+     "pid-kolinsko",
+     "l-235006"
+    ],
+    [
+     "pid-kolinsko",
+     "l-235007"
+    ],
+    [
+     "pid-kolinsko",
+     "l-235008"
+    ],
+    [
+     "pid-kolinsko",
+     "l-235009"
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "pid-kolinsko",
+     "l-435"
+    ],
+    [
+     "pid-kolinsko",
+     "l-460"
+    ],
+    [
+     "pid-kolinsko",
+     "l-487"
+    ],
+    [
+     "pid-kolinsko",
+     "l-491"
+    ],
+    [
+     "pid-kolinsko",
+     "l-534"
+    ],
+    [
+     "pid-kolinsko",
+     "l-535"
+    ],
+    [
+     "pid-kolinsko",
+     "l-536"
+    ],
+    [
+     "pid-kolinsko",
+     "l-537"
+    ],
+    [
+     "pid-kolinsko",
+     "l-659"
+    ],
+    [
+     "pid-kolinsko",
+     "l-660"
+    ],
+    [
+     "pid-kolinsko",
+     "l-661"
+    ],
+    [
+     "pid-kolinsko",
+     "l-662"
+    ],
+    [
+     "pid-kolinsko",
+     "l-675"
+    ],
+    [
+     "pid-kolinsko",
+     "l-681"
+    ],
+    [
+     "%kolinsko",
+     "l-698",
+     {
+      "from": "pid-kolinsko",
+      "edits": [
+       [
+        "Chrást [NB] – Poříčany, škola – Poříčany, železniční stanice",
+        "Chrást [NB] – Poříčany, u Hroudů – Poříčany, železniční stanice"
+       ],
+       [
+        "and back at 17:24, 0-minute turn as in the timetable;",
+        "and back at 17:24 via Poříčany, u Hroudů (13:24 runs via Poříčany, škola), 0-minute turn as in the timetable;"
+       ]
+      ]
+     }
+    ],
+    [
+     "pid-kolinsko",
+     "l-702"
+    ],
+    [
+     "%kolinsko",
+     "l-706",
+     {
+      "from": "pid-kolinsko",
+      "edits": [
+       [
+        "Uhlířské Janovice :12 → Zásmuky → Kolín (:13) → Žiželice :57, 105 min.",
+        "Uhlířské Janovice :12 → Vavřinec → Zásmuky → Kolín (:13) → Žiželice :57, 105 min (the :17 trips, 14:17, 17:17 and 18:17, skip Vavřinec)."
+       ],
+       [
+        "Skvrňov – Církvice [KH 2] – Církvice, u mlýna",
+        "Skvrňov – Církvice [KH 2] – Vavřinec – Církvice, u mlýna"
+       ]
+      ]
+     }
+    ],
+    [
+     "pid-kolinsko",
+     "l-707"
+    ],
+    [
+     "pid-kolinsko",
+     "l-821"
+    ],
+    [
+     "pid-kolinsko",
+     "l-822"
+    ],
+    [
+     "pid-kolinsko",
+     "l-824"
+    ],
+    [
+     "pid-kolinsko",
+     "l-826"
+    ],
+    [
+     "pid-kolinsko",
+     "l-889"
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "sub": "R41 Kutná Hora, S20 and S20 Čáslav also serve Kolín; they are on <a href=\"/sheet/kutnohorsko\" target=\"_top\">Kutnohorsko</a>. 010 (Kolín – Česká Třebová) is on <a href=\"/sheet/pardubicko\" target=\"_top\">Pardubicko</a>, S12 (Poříčany) on <a href=\"/sheet/nymbursko\" target=\"_top\">Nymbursko</a>; R9 (Kolín) is planned on Havlíčkobrodsko, which has no page yet.",
+   "cards": [
+    [
+     "trains-pid",
+     "s2k",
+     {
+      "file": "data/kolinsko_t-s2k.html"
+     }
+    ],
+    [
+     "trains-pid",
+     "s1"
+    ],
+    [
+     "trains-pid",
+     "s1p"
+    ],
+    [
+     "trains-pid",
+     "r41",
+     {
+      "file": "data/kolinsko_t-r41.html"
+     }
+    ],
+    [
+     "trains-pid",
+     "r42"
+    ],
+    [
+     "trains-pid",
+     "l012"
+    ],
+    [
+     "trains-pid",
+     "l012b"
+    ],
+    [
+     "trains-pid",
+     "l014"
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "from": "trains-pid",
+   "id": "changes",
+   "new_id": "chg",
+   "nav": "In the game: trains",
+   "place": "top",
+   "only_cards": [
+    "s2k",
+    "s1",
+    "s1p",
+    "r41",
+    "r42",
+    "l012",
+    "l012b",
+    "l014"
+   ],
+   "rename": "t-",
+   "title": "In the game: trains, against the save of 2 Dec 2026"
+  },
+  {
+   "from": "pid-kolinsko",
+   "id": "stations",
+   "nav": "Transfer stops"
+  },
+  {
+   "from": "pid-kolinsko",
+   "id": "checks",
+   "nav": "To check"
+  },
+  {
+   "from": "pid-kolinsko",
+   "id": "unmodelled",
+   "nav": "Not modelled"
+  },
+  {
+   "from": "pid-kolinsko",
+   "id": "coverage",
+   "nav": "Coverage"
+  },
+  {
+   "from": "pid-kolinsko",
+   "id": "game",
+   "nav": "In the game: buses"
+  },
+  {
+   "id": "through",
+   "nav": "Buses that run on",
+   "html": "<h2 id=\"through\">Buses that run on as another line</h2><p class=\"sub\">The same bus runs both lines, as seen on Tuesday 15 Dec 2026 (the live map has gaps 11:30–12:11, 16:34–17:22 and 19:37–19:52). Unless an item says otherwise, the lines are typed apart.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>354 (<a href=\"/sheet/praha-vychod\" target=\"_top\">Praha-východ</a>) and the 662 Kounice round (<a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>)</b> at Mochov, 0 min, every round: 354 from Černý Most goes on to Kounice at 12:42, 13:27, 14:27, 15:27, 16:27, 17:33, 18:57, and comes back into 354 at 12:41, 13:41, 14:51, 15:31, 16:31, 17:45, 18:13. On 15 Dec: 1688 (course 354/11), 1684 (354/12), 8066 (354/14), 8043 (354/15), 1680 and 8040. One Simutrans line: 354 on card 354 (<a href=\"/sheet/praha-vychod\" target=\"_top\">Praha-východ</a>), every 60, Mochov :27 out and :31 back: out 13:27–16:27 on the minute (12:42 and 18:57 are 354's own off-pattern trips from Černý Most, 17:33 is 6 min late); back only 15:31 and 16:31 on the minute, the other rounds leave Kounice at no repeating minute.</li><li><b>821 (<a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>) and 772 (<a href=\"/sheet/kutnohorsko\" target=\"_top\">Kutnohorsko</a>)</b> at Horní Kruty, 0–5 min: every afternoon trip of 772 is an 821 bus. In 14:21 (from Ždánice, u Jánů 14:00, where the bus comes in as 824 from Kolín 13:02) and 16:21 (from Kolín 15:02), on as 772 to Vavřinec; back from Vavřinec 15:21 and 17:21, on as 821 at 15:39 to Kolín (16:58) and 17:39 → 17:44 to Kouřim. On 15 Dec: 1610 (course 702/73) and 1611 (702/70), the same rounds on 2 and 3 Nov. Two Simutrans lines every 480 on card 821 (<a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>), one per bus, every trip on its real minute: 824 + 821 Vavřinec (Kolín 13:02 as 824 by Dolní Chvatliny to Ždánice, 824 → 821 at Ždánice, u Jánů 14:00, 821 → 772 at 14:21, back 15:21, 772 → 821 at 15:39 to Kolín) and 821 Vavřinec (Kolín 15:02, on as 772 at 16:21, back 17:21, on as 821 at 17:44 to Kouřim).</li><li><b>662 and 822 Klášterní Skalice</b> at Kouřim: the 662 buses stand an hour at Kouřim, and two of them run the Klášterní Skalice round in it. On 15 Dec 8591 came in at 15:14, ran Kouřim 15:24 → Klášterní Skalice → Kouřim 15:34 and left as 662 at 16:14; 8584 came in at 17:14, ran the 17:24 round (back 17:34) and left at 18:14 (2 Nov: 8587 and 8591, the same rounds). One Simutrans line: 662 Klášterní Skalice (card 662).</li><li><b>675 and 679 (<a href=\"/sheet/nymbursko\" target=\"_top\">Nymbursko</a>)</b> at Kolín, nádraží, both ways, 0–5 min: 679 → 675 13:58 → 14:03, 16:03, 17:58 → 18:03; 675 → 679 17:59 → 18:00, 18:59 → 19:00. On 15 Dec: 8620 and 8622 (OAD Kolín, courses 702/31 and 702/34) and 1648 (ČSAD POLKOST, course 702/55 on both lines). The 679 buses run every even-hour Cerhenice trip of 675: one Simutrans line, 679 on card 679 (<a href=\"/sheet/nymbursko\" target=\"_top\">Nymbursko</a>); the two 675 → 679 returns are off its pattern.</li><li><b>765 (<a href=\"/sheet/praha-vychod\" target=\"_top\">Praha-východ</a>) → 435 (<a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>)</b> at Říčany, Masarykovo náměstí, 17:59 → 18:06 (PID's vehicle block; 8666 on 15 Dec, 8653 on 2 Nov): a 435 bus that came in at 16:54 runs the 765 short Modletice 17:47 → Říčany in its wait and leaves as 435 at 18:06. Typed apart: the 18:06 is the :03 slot of 435 every 60 (3 min late, from Masarykovo náměstí), so a joint line would run that trip twice; the short runs over 765's own stops and is listed on card 765.</li><li><b>MHD Kolín 2 → 9</b> at Kolín, nádraží (PID's vehicle block; bus 54981 on 15 Dec): Šťáralka 14:10 → nádraží 14:17 as 2, on at 14:18 as 9 by U Vodárny to Štítary 14:32, then 2 again from Štítary at 14:37. Typed apart: line 2 is every 20 and its 14:15 slot from Šťáralka has no trip of its own, so this bus is that slot, leaving 5 min early and coming back to Štítary by 9's road (on line MHD Kolín 9); a joint line would run it twice.</li><li><b>MHD Kolín 6 → 1</b> at Kolín, nádraží (PID's vehicle block; bus 54784 on 15 Dec): the 13:17 bus comes back from PZKO CEVA at 14:10 → nádraží 14:29 as 6 and goes on at 14:33 as 1 to Za Jízdárnou. Typed apart: the 14:33 is a start that fills line 1's every 20, and 6's 14:10 is off its pattern (line 6 types 13:17 out and 14:40 back, both real trips, the 14:40 by another bus).</li><li><b>Seen once on 15 Dec:</b> 534 → 535 at Kolín, nádraží 13:53 → 14:20; 535 → 534 at Kolín, nádraží 13:05 → 13:07; 652 (<a href=\"/sheet/praha-vychod\" target=\"_top\">Praha-východ</a>) → 660 at Kostelec nad Černými lesy, náměstí 13:42 → 13:45; 681 → 706 at Uhlířské Janovice, náměstí 16:00 → 16:12; 772 (<a href=\"/sheet/kutnohorsko\" target=\"_top\">Kutnohorsko</a>) → 681 at Uhlířské Janovice, náměstí 13:40; 824 → 487 at Kolín, nádraží 14:13 → 14:35.</li></ul>"
+  },
+  {
+   "id": "plan",
+   "nav": "Plan lines",
+   "html": "<h2 id=\"plan\">Lines of the okres</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>031 Velký Osek – Kolín</b> (licence 230031), to check: the replacement bus for the S2 trains between Kolín and Velký Osek. PID ended those works on 11 Dec 2026, and PID's timetable for Tuesday 15 Dec 2026 runs S2 through to Kolín with no replacement bus, so it is not modelled. The national bus timetable lists it as a replacement line every day from 13 Dec 2026 to 11 Dec 2027 (56 trips on Tuesday 15 Dec): before typing S2 Kolín and R42, check on pid.cz and in the ČD notices whether the works go on; if they do, both change between Kolín and Velký Osek.</li></ul>"
+  },
+  {
+   "id": "trainsnm",
+   "nav": "Trains not modelled",
+   "html": "<h2 id=\"trainsnm\">Trains not modelled</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S2 at other minutes:</b> the peak Kolín – Nymburk trains, Lysá nad Labem – Praha (Os 5834) and the morning and evening trains.</li><li><b>S1 to and from Kolín and Kutná Hora:</b> outside the peaks S1 runs Praha Masarykovo nádraží – Kolín every hour (from Praha 9:11 – 12:11 and 20:11 – 23:11, from Kolín 10:32 – 13:32 and 19:32 – 21:32), with single trains to Kutná Hora (4:41, 13:11) and a few early and late trains from Praha hl. n. In the afternoon peak S1 ends at Český Brod and Poříčany, as modelled.</li><li><b>S1 at other minutes:</b> outside the peaks the Český Brod trains run hourly at :41 (back :42), and the Poříčany trains run only in the peaks.</li><li><b>R41 and R42 outside the afternoon peak:</b> both run only in the morning and afternoon peaks (R41 from Praha 5:55 – 8:26, R42 from Praha 5:47 and 6:47; R42 back from Kolín 3:59 – 7:59), at other minutes.</li><li><b>Engineering works</b> (pid.cz, checked 2 December 2026): only short ones (Tuklaty – Rostoklaty day works 5 – 6 and 19 – 20 December, evening works Praha hl. n. – Praha-Libeň 5 December); the Kolín – Velký Osek works end on 11 December 2026.</li><li><b>012:</b> the short trains Pečky – Plaňany / Plaňany zastávka; the line slots cover them.</li><li><b>014:</b> the early through trains between Kolín and Sázava (line 212), and the Uhlířské Janovice train at 17:31, which crosses at another hour.</li></ul>"
+  },
+  {
+   "from": "pid-kolinsko",
+   "id": "depots",
+   "nav": "Operators"
+  },
+  {
+   "from": "pid-kolinsko",
+   "id": "pak",
+   "nav": "Pak128 objects"
+  }
+ ],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it. A timing point on the way has no −1: its value is the real time minus 60.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others. L = odd hours, S = even hours, (x) = request stop.",
+  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
+ ]
+}

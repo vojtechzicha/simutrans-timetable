@@ -1,0 +1,410 @@
+{
+ "slug": "praha-vychod",
+ "page_title": "Praha-východ",
+ "output": "Praha-východ.html",
+ "title": "Praha-východ",
+ "eyebrow": "Středočeský kraj · okres Praha-východ · buses: timetable of Tuesday 15 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The buses and trains of okres Praha-východ: the Říčany town buses, the regional buses around Brandýs nad Labem, Úvaly, Říčany and Strančice, the Prague lines whose outer end is here, and the trains (trains of the okres on other pages are named above the train cards). The Brandýs lines 302, 321, 343, 346, 353, 367, 375, 379, 655, 666, 667, 669 and 670 run on PID's draft timetables for Monday 4 Jan 2027. Buses: PID timetable of Tuesday 15 Dec 2026, buses as seen on the PID live map on Monday 2 Nov 2026. Trains: an ordinary workday of 11–15 Jan 2027.",
+ "stats": [
+  [
+   "135",
+   "buses needed"
+  ],
+  [
+   "72",
+   "bus lines in Simutrans"
+  ],
+  [
+   "5",
+   "trains needed"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Říčany town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "pid-praha-vychod",
+     "l-289001"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-289002"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-289003"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-289007"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-289009"
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "%kolinsko",
+     "l-302",
+     {
+      "from": "pid-praha-vychod",
+      "edits": [
+       [
+        "<p class=\"lnote\"><b>Core points:</b>",
+        "<p class=\"lnote\">At Praha, Letňany its buses go on as 378 (<a href=\"/sheet/praha-buses\" target=\"_top\">Praha buses</a>): 13:06 → 13:14, 16:02 → 16:14, 17:02 → 17:14, 18:02 → 18:14, 19:02 → 19:14, 19:14 → 19:54 (15 Dec). 378 is typed on Praha buses, apart from this line.</p><p class=\"lnote\"><b>Core points:</b>"
+       ]
+      ]
+     }
+    ],
+    [
+     "pid-praha-vychod",
+     "l-303"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-321"
+    ],
+    [
+     "%kolinsko",
+     "l-328",
+     {
+      "from": "pid-praha-vychod",
+      "edits": [
+       [
+        "<p class=\"lnote\"><b>Core points:</b>",
+        "<p class=\"lnote\">At Praha, Opatov and Čestlice its buses also run 357, 385 and 363 (<a href=\"/sheet/praha-buses\" target=\"_top\">Praha buses</a>): see Buses that run on as another line.</p><p class=\"lnote\"><b>Core points:</b>"
+       ]
+      ]
+     }
+    ],
+    [
+     "pid-praha-vychod",
+     "l-335"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-343"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-344"
+    ],
+    [
+     "%kolinsko",
+     "l-346",
+     {
+      "from": "pid-praha-vychod",
+      "edits": [
+       [
+        "<p class=\"lnote\"><b>Core points:</b>",
+        "<p class=\"lnote\">At Praha, Černý Most its buses go on as 367 (12:47 → 13:35, 15:07 → 15:35, 17:07 → 17:35, 17:37 → 18:05, 18:37 → 19:05, 19:07 → 19:45) and 367 buses come back as 346 (15:19 → 15:55, 17:49 → 18:25, 19:22 → 19:35) (15 Dec, the old timetable; see Buses that run on).</p><p class=\"lnote\"><b>Core points:</b>"
+       ]
+      ]
+     }
+    ],
+    [
+     "pid-praha-vychod",
+     "l-353"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-354"
+    ],
+    [
+     "%kolinsko",
+     "l-357",
+     {
+      "from": "pid-praha-vychod",
+      "edits": [
+       [
+        "<p class=\"lnote\"><b>Core points:</b>",
+        "<p class=\"lnote\">At Praha, Opatov and Čestlice its buses also run 328, 385 and 363 (<a href=\"/sheet/praha-buses\" target=\"_top\">Praha buses</a>): see Buses that run on as another line.</p><p class=\"lnote\"><b>Core points:</b>"
+       ]
+      ]
+     }
+    ],
+    [
+     "%kolinsko",
+     "l-367",
+     {
+      "from": "pid-praha-vychod",
+      "edits": [
+       [
+        "<p class=\"lnote\"><b>Core points:</b>",
+        "<p class=\"lnote\">At Praha, Černý Most 346 buses go on as 367 (12:47 → 13:35, 15:07 → 15:35, 17:07 → 17:35, 17:37 → 18:05, 18:37 → 19:05, 19:07 → 19:45) and its buses come back as 346 (15:19 → 15:55, 17:49 → 18:25, 19:22 → 19:35) (15 Dec, the old timetable; see Buses that run on).</p><p class=\"lnote\"><b>Core points:</b>"
+       ]
+      ]
+     }
+    ],
+    [
+     "%kolinsko",
+     "l-371",
+     {
+      "from": "pid-praha-vychod",
+      "edits": [
+       [
+        "<p class=\"lnote\"><b>Core points:</b>",
+        "<p class=\"lnote\">At Praha, Kobylisy its buses also run 374: 374 → 371 13:27 → 13:40, 15:12 → 15:38, 16:42 → 17:40, 18:48 → 19:12; 371 → 374 12:12 → 12:55, 13:12 → 14:00, 14:32 → 15:00, 16:52 → 17:00, 17:52 → 18:30 (15 Dec).</p><p class=\"lnote\"><b>Core points:</b>"
+       ]
+      ]
+     }
+    ],
+    [
+     "pid-praha-vychod",
+     "l-373"
+    ],
+    [
+     "%kolinsko",
+     "l-374",
+     {
+      "from": "pid-praha-vychod",
+      "edits": [
+       [
+        "<p class=\"lnote\"><b>Core points:</b>",
+        "<p class=\"lnote\">At Praha, Kobylisy its buses also run 371: 374 → 371 13:27 → 13:40, 15:12 → 15:38, 16:42 → 17:40, 18:48 → 19:12; 371 → 374 12:12 → 12:55, 13:12 → 14:00, 14:32 → 15:00, 16:52 → 17:00, 17:52 → 18:30 (15 Dec).</p><p class=\"lnote\"><b>Core points:</b>"
+       ]
+      ]
+     }
+    ],
+    [
+     "pid-praha-vychod",
+     "l-375"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-379"
+    ],
+    [
+     "%kolinsko",
+     "l-385",
+     {
+      "from": "pid-praha-vychod",
+      "edits": [
+       [
+        "<p class=\"lnote\"><b>Core points:</b>",
+        "<p class=\"lnote\">At Praha, Opatov its buses also run 328, 357 and 363 (<a href=\"/sheet/praha-buses\" target=\"_top\">Praha buses</a>): see Buses that run on as another line.</p><p class=\"lnote\"><b>Core points:</b>"
+       ]
+      ]
+     }
+    ],
+    [
+     "pid-praha-vychod",
+     "l-391"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-411"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-461"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-462"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-469"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-482"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-484"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-489"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-490"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-492"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-494"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-582"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-652"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-653"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-655"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-656"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-657"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-666"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-667"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-669"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-670"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-685"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-686"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-761"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-765"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-823"
+    ],
+    [
+     "pid-praha-vychod",
+     "l-287391"
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "sub": "S1 and S1 Poříčany (Úvaly) and S2 Kolín (Zeleneč, Čelákovice) are on <a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>; S9 Milovice (Čelákovice, Zeleneč, Říčany, Strančice) and S9 Strančice (Říčany, Strančice) are on <a href=\"/sheet/benesovsko\" target=\"_top\">Benešovsko</a>; S2 Nymburk (Zeleneč, Čelákovice) is on <a href=\"/sheet/nymbursko\" target=\"_top\">Nymbursko</a>; S3 and S43 are on <a href=\"/sheet/melnicko\" target=\"_top\">Mělnicko</a> (the S43 item under Trains not modelled is about S23 here).",
+   "cards": [
+    [
+     "trains-pid",
+     "s61"
+    ],
+    [
+     "trains-pid",
+     "s23"
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "from": "trains-pid",
+   "id": "changes",
+   "new_id": "chg",
+   "nav": "In the game: trains",
+   "place": "top",
+   "only_cards": [
+    "s61",
+    "s23"
+   ],
+   "rename": "t-",
+   "title": "In the game: trains, against the save of 2 Dec 2026"
+  },
+  {
+   "from": "pid-praha-vychod",
+   "id": "stations",
+   "nav": "Transfer stops"
+  },
+  {
+   "from": "pid-praha-vychod",
+   "id": "checks",
+   "nav": "To check"
+  },
+  {
+   "from": "pid-praha-vychod",
+   "id": "unmodelled",
+   "nav": "Not modelled"
+  },
+  {
+   "from": "pid-praha-vychod",
+   "id": "coverage",
+   "nav": "Coverage"
+  },
+  {
+   "from": "pid-praha-vychod",
+   "id": "game",
+   "nav": "In the game: buses"
+  },
+  {
+   "id": "prague",
+   "nav": "On the Praha: buses page",
+   "html": "<h2 id=\"prague\">On the Praha: buses page</h2><p class=\"sub\">Regional companions of the city lines (through, pooled or interleaved), modelled on the Praha: buses page with their buses. They are listed here and not repeated; their buses are counted there.</p><div class=\"types\"><table class=\"tlist\"><thead><tr><th>Line</th><th>Route</th><th>On the day</th></tr></thead><tbody><tr><td><a class=\"badge sm\" href=\"/sheet/praha-buses#l325\" target=\"_top\">325</a></td><td>Praha,Nádraží Uhříněves - Čestlice</td><td>30 trips</td></tr><tr><td><a class=\"badge sm\" href=\"/sheet/praha-buses#l329\" target=\"_top\">329</a></td><td>Praha,Skalka/Sídliště Skalka - Škvorec</td><td>22 trips</td></tr><tr><td><a class=\"badge sm\" href=\"/sheet/praha-buses#l363\" target=\"_top\">363</a></td><td>Praha,Opatov - Velké Popovice</td><td>73 trips</td></tr><tr><td><a class=\"badge sm\" href=\"/sheet/praha-buses#l364\" target=\"_top\">364</a></td><td>Praha,Depo Hostivař - Doubek</td><td>31 trips</td></tr><tr><td><a class=\"badge sm\" href=\"/sheet/praha-buses#l366\" target=\"_top\">366</a></td><td>Praha,Depo Hostivař - Mukařov</td><td>35 trips</td></tr><tr><td><a class=\"badge sm\" href=\"/sheet/praha-buses#l378\" target=\"_top\">378</a></td><td>Praha,Letňany - Svémyslice - Zápy</td><td>64 trips</td></tr><tr><td><a class=\"badge sm\" href=\"/sheet/praha-buses#l391\" target=\"_top\">391</a></td><td>Praha,Nádraží Klánovice - Úvaly</td><td>37 trips</td></tr><tr><td><a class=\"badge sm\" href=\"/sheet/praha-buses#l396\" target=\"_top\">396</a></td><td>Praha,Nádraží Satalice - Jenštejn - Praha,Vinoř - Přezletice</td><td>35 trips</td></tr></tbody></table></div>\n",
+   "edited": "pid-praha-vychod",
+   "edits": [
+    [
+     ">On the Prague bus sheet</h2>",
+     ">On the Praha: buses page</h2>"
+    ],
+    [
+     "<p class=\"sub\">regional companions of the city lines (through, pooled or interleaved), modelled on the Prague bus sheet with their buses (owner, 30 Oct 2026).",
+     "<p class=\"sub\">Regional companions of the city lines (through, pooled or interleaved), modelled on the Praha: buses page with their buses."
+    ]
+   ]
+  },
+  {
+   "id": "through",
+   "nav": "Buses that run on",
+   "html": "<h2 id=\"through\">Buses that run on as another line</h2><p class=\"sub\">The same bus runs both lines, as seen on Tuesday 15 Dec 2026 (the live map has gaps 11:30–12:11, 16:34–17:22 and 19:37–19:52). Unless an item says otherwise, the lines are typed apart.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>354 (<a href=\"/sheet/praha-vychod\" target=\"_top\">Praha-východ</a>) and the 662 Kounice round (<a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>)</b> at Mochov, 0 min, every round: 354 from Černý Most goes on to Kounice at 12:42, 13:27, 14:27, 15:27, 16:27, 17:33, 18:57, and comes back into 354 at 12:41, 13:41, 14:51, 15:31, 16:31, 17:45, 18:13. On 15 Dec: 1688 (course 354/11), 1684 (354/12), 8066 (354/14), 8043 (354/15), 1680 and 8040. One Simutrans line: 354 on card 354 (<a href=\"/sheet/praha-vychod\" target=\"_top\">Praha-východ</a>), every 60, Mochov :27 out and :31 back: out 13:27–16:27 on the minute (12:42 and 18:57 are 354's own off-pattern trips from Černý Most, 17:33 is 6 min late); back only 15:31 and 16:31 on the minute, the other rounds leave Kounice at no repeating minute.</li><li><b>379 and 666</b> at Brandýs nad Labem, autobusové stanoviště, 2–7 min: 379 → 666 15:31 → 15:35, 16:31 → 16:35, 18:01 → 18:03, 19:01 → 19:03; 666 → 379 16:07 → 16:14, 17:07 → 17:14. On 15 Dec: 1249 (course 379/12), 8120 (321/61), 1240 (379/14), 1247 (379/11). In the drafts for 4 Jan 379 arrives :16 and 666 leaves :17 (14:17–19:17); 666 arrives :06 and 379 leaves :07 (15:07–19:07). One Simutrans line: 379 + 666 on card 666. Also 367 → 666 13:02 → 13:05, 14:02 → 14:05 (8284, 8293), back 666 → 367 13:37 → 14:17, 14:37 → 15:17, on 15 Dec only: in the drafts 367 no longer reaches the bus station.</li><li><b>343 → 353</b> at Zeleneč 14:06 (PID's vehicle block of 15 Dec): the Klánovice-sever 13:55 went on as 353 to Horoušánky. In the drafts for 4 Jan that trip is 343 itself (Zeleneč 14:06 → Mstětice → Horoušánky), so there is no change of line to type.</li><li><b>765 (<a href=\"/sheet/praha-vychod\" target=\"_top\">Praha-východ</a>) → 435 (<a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>)</b> at Říčany, Masarykovo náměstí, 17:59 → 18:06 (PID's vehicle block; 8666 on 15 Dec, 8653 on 2 Nov): a 435 bus that came in at 16:54 runs the 765 short Modletice 17:47 → Říčany in its wait and leaves as 435 at 18:06. Typed apart: the 18:06 is the :03 slot of 435 every 60 (3 min late, from Masarykovo náměstí), so a joint line would run that trip twice; the short runs over 765's own stops and is listed on card 765.</li><li><b>303, 344 and 343</b>: one pool of buses on the 303 courses (303/1–8). At Praha, Černý Most 303 → 344 12:44 → 13:18, 14:23 → 14:48, 14:53 → 15:18, 15:23 → 15:48, 15:53 → 16:18, 16:23 → 16:48, 16:53 → 17:18, 17:23 → 17:48, 17:53 → 18:18, 18:23 → 18:48 and 344 → 303 14:09 → 14:33, 14:39 → 15:03, 15:39 → 16:03, 16:09 → 16:33, 16:39 → 17:03, 17:09 → 17:33, 17:39 → 18:03, 18:09 → 18:33, 18:39 → 19:03, 24–34 min; at Horoušany, u rybníka 343 → 344 13:02, 13:37, 14:07, 14:37, 15:37, 16:07, 17:07, 18:07, 19:07 and 344 → 343 12:10 → 12:17, 13:10 → 13:15, 13:50, 14:20, 15:20, 15:50, 16:50, 17:50, 18:50. On 15 Dec: 1012, 8020, 8029, 8040, 8063, 8073, 8145, 8146. Two Simutrans lines on card 303: 303 and 303 Nehvizdy (with the 343 round).</li><li><b>335 and 444 (<a href=\"/sheet/praha-zapad\" target=\"_top\">Praha-západ</a>)</b> at Kamenice, kulturní dům, both ways, 0–9 min: 335 → 444 14:23 → 14:29, 14:58 → 14:59, 15:29, 15:58 → 15:59, 16:20 → 16:29, 17:58 → 17:59, 18:39 → 18:44, 19:49; 444 → 335 14:21 → 14:28, 14:55 → 14:57, 16:05 → 16:06, 19:31 → 19:32. The Hlubočinka buses (Budějovická :05) go on at once as 444 at :59, to Davle at 14:59 and to Kamenice, Těptín at 15:59, 16:59 (in a gap of the live map) and 17:59: one Simutrans line, 335 with the Těptín trips (card 335). The :29 trips to Davle come from 335's Radějovice trips, which leave Budějovická at no repeating minute, and 444 → 335 is at no repeating minute either: those are typed apart, 444 on Praha-západ. The same ARRIVA CITY buses (courses 332/5–10, 332/30, 332/31) also run 335 → 339 (<a href=\"/sheet/benesovsko\" target=\"_top\">Benešovsko</a>) at Sulice, Želivec 13:56, 16:16, 19:41 and 339 → 335 at Praha, Budějovická 14:31 → 15:05, 16:51 → 17:05, and 337 → 335 after a longer stand at Praha, Budějovická 13:31 → 14:05; at Kamenice, kulturní dům 12:23 → 13:16. On 15 Dec: 9127, 9131, 9136, 9148, 9163, 9172, 9175. 339 and 337 are typed apart, on Benešovsko.</li><li><b>391 and 211 (<a href=\"/sheet/praha-buses\" target=\"_top\">Praha buses</a>)</b> at Praha, Nádraží Klánovice: the 391 buses run the 211 trips between their rounds. 391 → 211 13:22 → 13:37, 14:22 → 14:28, 15:20 → 15:28, 16:20 → 16:28, 17:20 → 17:28, 18:20 → 18:28, 19:20 → 19:28; 211 → 391 16:01 → 16:07, 18:01 → 18:07, 19:01 → 19:07. On 15 Dec: 9466 (course 391/35), 9187 (391/34), 9186 (391/33), 9122 (391/36). One Simutrans line, 211 + 391 on Praha buses (card 211).</li><li><b>328, 357, 385 and 363 (<a href=\"/sheet/praha-buses\" target=\"_top\">Praha buses</a>)</b> at Praha, Opatov and Čestlice: one pool of buses on the 363 and 385 courses. On 15 Dec: 328 → 385 11:34 → 12:04, 13:34 → 14:02, 14:14 → 14:32, 15:04 → 15:17, 15:34 → 16:02; 357 → 363 at Čestlice 15:06 → 15:26, 16:06 → 16:26, 18:05 → 18:12, 19:05 → 19:42; 363 → 328 12:04 → 12:19, 15:04 → 15:25, 16:49 → 16:55, 17:04 → 17:55; 363 → 357 at Čestlice 14:52 → 15:11, 15:37 → 16:11, 17:37 → 17:57, 18:36 → 19:12; 385 → 328 13:51 → 14:25, 15:11 → 15:55, 16:06 → 16:25, 18:06 → 18:25; 357 → 385 15:50 → 16:17, 16:35 → 17:02, 17:50 → 18:17; 328 → 357 14:34 → 15:15, 18:34 → 18:45; 328 → 363 16:34 → 17:00, 17:12 → 17:30; 385 → 357 15:51 → 16:15, 16:51 → 17:15; 385 → 363 11:51 → 12:30, 14:51 → 15:15; 363 → 385 13:04 → 13:34 (1617, 1620, 1621, 1623, 1633, 1642, 1721, 1722, 1723, 1725, 1726, 1728, 1730, 1731). No sequence repeats, so the lines are typed apart.</li><li><b>Strančice, železniční stanice: 461, 462, 469, 489, 490, 494, 582, 685</b>: one pool of buses on the 385 courses (385/26–38). On 15 Dec: 490 → 489 11:12 → 12:04, 14:23 → 14:34, 15:13 → 15:34; 461 → 462 14:39 → 14:44, 18:13 → 18:14; 490 → 653 at Ondřejov, náměstí 14:59 → 15:50, 18:09 → 18:46; 462 → 489 17:41 → 17:44; 462 → 582 16:13 → 16:34; 469 → 489 13:20 → 13:34; 489 → 469 13:23 → 13:34; 489 → 582 17:13 → 17:34; 489 → 582 at Všestary 14:43; 490 → 469 17:43 → 18:04; 490 → 685 13:23 → 13:32; 494 → 490 17:23 → 17:44; 494 → 685 15:13 → 15:14; 582 → 489 at Všestary 13:40 → 13:41; 582 → 685 16:13 → 16:14; 653 → 490 at Ondřejov, náměstí 14:47 → 14:48; 685 → 582 12:23 → 12:34 (1587, 1600, 1608, 1619, 1625, 1626, 1628, 1632, 1639, 1644, 1647). The turns in PID's own vehicle blocks are typed as joint lines: 461 → 462 at 14:39 → 14:44 (461 + 462, card 462, with all four 462 rounds on their real minutes); 490 → 489 at 14:23 → 14:34 (490 + 489, card 489); 494 → 685 at 15:13 → 15:14 (494 + 685, card 685); 582 → 489 at Všestary 13:40 → 13:41 and back 489 → 582 at 14:43 (582 + 489, card 582). The 461 → 462 at 18:13 → 18:14 is typed apart: the Kamenice 17:45 is the :45 slot of 461 every 60 (its 462 round is on 461 + 462 from Strančice). The other turns are the pool's own and typed apart.</li><li><b>302 and 378 (<a href=\"/sheet/praha-buses\" target=\"_top\">Praha buses</a>)</b> at Praha, Letňany: 302 → 378 after 8–40 min, 13:06 → 13:14, 16:02 → 16:14, 17:02 → 17:14, 18:02 → 18:14, 19:02 → 19:14, 19:14 → 19:54 (courses 302/1–5: 4181, 4545, 4548, 4554, 4555); the same buses come back as 302, 378 → 302 after 11–60 min, 11:23 → 12:04, 12:23 → 13:04, 13:23 → 13:34, 18:04 → 19:04, 19:03 → 19:34 (4181, 4545, 4548, 4554, 4555). Typed apart: card 302 runs on PID's drafts for 4 Jan, where the Veleň round closes on itself (Letňany :09 → Veleň :30, back :36 → Letňany :58), so the 15 Dec turns do not carry over; 378 is on Praha buses.</li><li><b>346 and 367</b> at Praha, Černý Most: 346 → 367 after 28–48 min, 12:47 → 13:35, 15:07 → 15:35, 17:07 → 17:35, 17:37 → 18:05, 18:37 → 19:05, 19:07 → 19:45 (8264, 8283, 8291, 8293, on 367 courses); 367 → 346 after 13–36 min, 15:19 → 15:55, 17:49 → 18:25, 19:22 → 19:35 (8277, 8291, 8293). Typed apart: both cards run on PID's drafts for 4 Jan, which give 346 a new route to Benátky and keep 367 south of the Labe, at new minutes, so the 15 Dec turns do not carry over.</li><li><b>371 and 374</b> at Praha, Kobylisy: 374 → 371 after 13–58 min, 13:27 → 13:40, 15:12 → 15:38, 16:42 → 17:40, 18:48 → 19:12; 371 → 374 after 8–48 min, 12:12 → 12:55, 13:12 → 14:00, 14:32 → 15:00, 16:52 → 17:00, 17:52 → 18:30 (1245, 8044, 8055, 8080, 8111, 8125): at no repeating minute, typed apart.</li><li><b>354 → 398 (<a href=\"/sheet/nymbursko\" target=\"_top\">Nymbursko</a>)</b> at Praha, Černý Most, 34 min: 13:41 → 14:15, 15:11 → 15:45 (1679, 1681); once back, 398 → 354 17:41 → 18:15 (8266). These are 398 buses running one 354 round to Mochov between their 398 trips (off 354's pattern, card 354): typed apart, 398 on Nymbursko.</li><li><b>669 and 670</b> (PID's vehicle blocks of 15 Dec; the drafts for 4 Jan keep these minutes): 669 → 670 at Kostelní Hlavno, u kostela 13:38 → 13:40, 14:57 → 15:07; 670 → 669 at Mečeříž 13:24 → 13:43. Two Simutrans lines every 480 on card 669, one per bus: 670 + 669 Mečeříž (Brandýs, nádraží 12:58 → Mečeříž as 670, back 13:43 as 669, 669 14:35 → Kostelní Hlavno, back 15:07 as 670) and 669 + 670 Kostelní Hlavno (669 12:56 → Kostelní Hlavno, back 13:40 as 670).</li><li><b>Seen once on 15 Dec:</b> 354 → 303 at Praha, Černý Most 13:11 → 13:33; 466 (<a href=\"/sheet/melnicko\" target=\"_top\">Mělnicko</a>) → 482 at Mělník, autobusové nádraží 12:36 → 12:53; 475 (<a href=\"/sheet/melnicko\" target=\"_top\">Mělnicko</a>) → 482 at Mělník, autobusové nádraží 14:07 → 14:23; 480 (<a href=\"/sheet/melnicko\" target=\"_top\">Mělnicko</a>) → 482 at Kostelec nad Labem, náměstí 14:10; 482 → 475 (<a href=\"/sheet/melnicko\" target=\"_top\">Mělnicko</a>) at Mělník, autobusové nádraží 14:27 → 14:50; 652 → 660 (<a href=\"/sheet/kolinsko\" target=\"_top\">Kolínsko</a>) at Kostelec nad Černými lesy, náměstí 13:42 → 13:45; 657 → 655 at Brandýs nad Labem, nádraží 12:36 → 12:38.</li></ul>"
+  },
+  {
+   "id": "trainsnm",
+   "nav": "Trains not modelled",
+   "html": "<h2 id=\"trainsnm\">Trains not modelled</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S61 :22 / :52:</b> before 15:00 and late in the evening the Praha departures are :22 instead of :20.</li><li><b>S43 and S23 outside the pattern:</b> the morning and evening trains at other minutes.</li></ul>"
+  },
+  {
+   "from": "pid-praha-vychod",
+   "id": "depots",
+   "nav": "Operators"
+  },
+  {
+   "from": "pid-praha-vychod",
+   "id": "pak",
+   "nav": "Pak128 objects"
+  }
+ ],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it. A timing point on the way has no −1: its value is the real time minus 60.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others. L = odd hours, S = even hours, (x) = request stop.",
+  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
+ ]
+}

@@ -65,7 +65,7 @@
     "Benátky nad Jizerou, autobusové stanoviště",
     "Praha, Černý Most"
    ],
-   "note": "Praha, Černý Most – Benátky nad Jizerou – Mladá Boleslav – Kosmonosy – Bakov nad Jizerou – Mnichovo Hradiště, every 30 all afternoon: Praha, Černý Most :10 / :40 and Mnichovo Hradiště, dopravní terminál :03 / :33 (from 15:33; before that :28 / :55–:58: 13:28, 13:55, 14:28, 14:58). Modelled at 16:00 by hand: the busier 13:20–15:20 holds the Mladá Boleslav – Mnichovo Hradiště and Mladá Boleslav – Praha short trips (13:35, 13:55, 14:05, 14:25, 14:35), whose stops are all on the line; they are listed.",
+   "note": "Praha, Černý Most – Benátky nad Jizerou – Mladá Boleslav – Kosmonosy – Bakov nad Jizerou – Mnichovo Hradiště, every 30 all afternoon: Praha, Černý Most :10 / :40 and Mnichovo Hradiště, dopravní terminál :03 / :33 (from 15:33; before that :28 / :55–:58: 13:28, 13:55, 14:28, 14:58). Modelled at 16:00 by hand: the busier 13:20–15:20 holds the Mladá Boleslav – Mnichovo Hradiště and Mladá Boleslav – Praha short trips (13:35, 13:55, 14:05, 14:25, 14:35), whose stops are all on the line; they are listed, except the 13:35 from Mladá Boleslav: its bus goes on at Mnichovo Hradiště, dopravní terminál as 738 14:05 to Dolní Bukovina and back (PID's vehicle block; bus 8549 on 15 Dec), Simutrans line 315 + 738 on card 738, every 480. Simutrans line 315 is unchanged.",
    "anchor": "16:00",
    "sim": [
     {
@@ -119,7 +119,7 @@
     "Mnichovo Hradiště, náměstí",
     "Liberec, autobusové nádraží"
    ],
-   "note": "Praha, Černý Most – Mladá Boleslav – Mnichovo Hradiště – Hodkovice nad Mohelkou – Liberec, hourly: Praha :30 (no 13:30) and Liberec, autobusové nádraží :40 (no 12:40; Mnichovo Hradiště, náměstí 13:23 fills it). Modelled at 16:00 by hand: 13:40–15:40 is busier only by the Mladá Boleslav – Mnichovo Hradiště short trips (13:43, 13:53, 14:30) and Praha 13:45 → Mladá Boleslav, all listed.",
+   "note": "Praha, Černý Most – Mladá Boleslav – Mnichovo Hradiště – Hodkovice nad Mohelkou – Liberec, hourly: Praha :30 (no 13:30) and Liberec, autobusové nádraží :40 (no 12:40; Mnichovo Hradiště, náměstí 13:23 fills it). Modelled at 16:00 by hand: 13:40–15:40 is busier only by the Mladá Boleslav – Mnichovo Hradiště short trips (13:43, 13:53, 14:30, typed on cards 734 and 733) and Praha 13:45 → Mladá Boleslav, listed. Those shorts run on 733 buses that come in at náměstí (PID's vehicle blocks): 13:43 (from Sezemice, in 13:42) and Mladá Boleslav 14:30 back on Simutrans line 734 + 733 + 345 (card 734); 13:53 (from Turnov, in 13:52) on 733 + 345 (card 733). The 17:30 from Praha goes on at Liberec as Liberec line 630 to Frýdlant (19:30; PID's vehicle block): not modelled, 630 is on no sheet yet.",
    "anchor": "16:00",
    "sim": [
     {
@@ -228,7 +228,7 @@
     "Sobotka, náměstí",
     "Jičín, autobusové stanoviště"
    ],
-   "note": "Praha, Černý Most – Mladá Boleslav – Sobotka – Jičín, every 2 hours: Praha → Jičín :55 odd hours until 13:55, then 16:00, 18:00, 20:00; Jičín → Praha :35 even hours (10:35 – 16:35). Modelled at 16:00 by hand: 13:30–15:30 is busier only by the Praha – Mladá Boleslav short trips (13:30, 14:30, 14:45, 15:45, 16:30), whose stops are on the line; they are listed. The short trips are three out of Praha (13:30, 14:45, 15:45) and two back from Mladá Boleslav (14:30, 16:30), not on one repeating minute, so they stay listed; with the Jičín trips 6 buses leave Praha and 5 arrive there between 13:00 and 19:00.",
+   "note": "Praha, Černý Most – Mladá Boleslav – Sobotka – Jičín, every 2 hours: Praha → Jičín :55 odd hours until 13:55, then 16:00, 18:00, 20:00; Jičín → Praha :35 even hours (10:35 – 16:35). Modelled at 16:00 by hand: 13:30–15:30 is busier only by the Praha – Mladá Boleslav short trips (13:30, 14:30, 14:45, 15:45, 16:30), whose stops are on the line. Two of them are typed on card 737: the 737 bus that comes in from Bělá at 14:25 runs Mladá Boleslav 14:30 → Praha and Praha 15:45 → Mladá Boleslav and goes on as 737 (Simutrans line 737 + 412, every 480, from Mladá Boleslav 14:30 to Bělá and back). The others are listed: Praha 13:30, 14:45 (its bus goes on as 737 at 15:30) and Mladá Boleslav 16:30. With the Jičín trips 6 buses leave Praha and 5 arrive there between 13:00 and 19:00. 412 itself is unchanged.",
    "anchor": "16:00",
    "sim": [
     {
@@ -608,7 +608,7 @@
     "Březovice",
     "Bělá pod Bezdězem, Atmos"
    ],
-   "note": "Mladá Boleslav – Katusice – Březovice – Bělá pod Bezdězem, Atmos, every 2 hours: Mladá Boleslav :35 even hours (14:35 → Bezdědice, 16:35 → Březovice), Bělá :15 even hours (14:15, 16:15, 20:15). Off the pattern: Mladá Boleslav 12:00 → Březovice; the Mladá Boleslav – Katusice shorts (13:10, 15:15, back 15:48) and Katusice 13:40 → Bělá are listed.",
+   "note": "Mladá Boleslav – Katusice – Březovice – Bělá pod Bezdězem, Atmos, every 2 hours: Mladá Boleslav :35 even hours (14:35 → Bezdědice, 16:35 → Březovice), Bělá :15 even hours (14:15, 16:15, 20:15). One bus runs Bělá, Atmos 12:50 → Březovice, on at once as 732 13:15 to Bělá, Bezdědice, then empty to Katusice and 712 13:40 back to Bělá, Atmos (PID's vehicle block; bus 9606 on 15 Dec): Simutrans line 712 + 732, every 480. Březovice 18:39 → Mladá Boleslav is the 731 bus going on (card 731, 731 + 712). Off the pattern: Mladá Boleslav 12:00 → Březovice; the Mladá Boleslav – Katusice shorts (13:10, 15:15, back 15:48) are listed.",
    "sim": [
     {
      "name": "712",
@@ -631,6 +631,71 @@
       }
      ],
      "why": "Mladá Boleslav :35 even hours → Bělá pod Bezdězem, Atmos (59 min; 16:35 ends at Březovice and 14:35 goes on to Bezdědice in reality); Bělá :15 even hours → Mladá Boleslav (61 min)."
+    },
+    {
+     "name": "712 + 732",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Bělá pod Bezdězem, Atmos",
+       "to": "Březovice",
+       "at": [
+        "12:50"
+       ],
+       "only": [
+        "12:50"
+       ],
+       "window": [
+        "12:50",
+        "12:51"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Březovice",
+       "to": "Bělá pod Bezdězem, Bezdědice",
+       "at": [
+        "13:15"
+       ],
+       "only": [
+        "13:15"
+       ],
+       "window": [
+        "13:15",
+        "13:16"
+       ],
+       "lines": [
+        "732"
+       ]
+      },
+      {
+       "fr": "Bělá pod Bezdězem, Bezdědice",
+       "to": "Katusice",
+       "untimed": true,
+       "rt": 15,
+       "empty": true
+      },
+      {
+       "fr": "Katusice",
+       "to": "Bělá pod Bezdězem, Atmos",
+       "at": [
+        "13:40"
+       ],
+       "only": [
+        "13:40"
+       ],
+       "window": [
+        "13:40",
+        "13:41"
+       ]
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle block; bus 9606 on 15 Dec): Bělá pod Bezdězem, Atmos 12:50 → Březovice as 712 (24 min), on at once as 732 13:15 → Bělá pod Bezdězem, Bezdědice (5 min); empty to Katusice; 712 13:40 → Březovice → Bělá, Atmos (31 min). Every 480, 1 bus.",
+     "window": [
+      "12:40",
+      "13:50"
+     ]
     }
    ]
   },
@@ -673,7 +738,7 @@
     "Dobšín",
     "Sobotka, škola"
    ],
-   "note": "Mladá Boleslav – Kosmonosy – Kněžmost – Branžež – Srbsko (– Dobšín), plus one Sobotka round. The buses sleep at Srbsko and Dobšín: out 14:30, 17:05, 19:05, back only 12:37 and 17:17 (from Dobšín 17:10), so 714 runs at the inbound rate, every 240. 714 Sobotka is the one-bus round Mladá Boleslav 13:05 → Sobotka, škola / 14:10 → Kněžmost via Podkost / Kněžmost 15:40 → Mladá Boleslav, the only service of Libošovice. Listed: the Mladá Boleslav – Kněžmost, náměstí shorts (14:00, 15:10; back 13:35, 14:05, 14:40) and Mladá Boleslav 17:05 (bus going home).",
+   "note": "Mladá Boleslav – Kosmonosy – Kněžmost – Branžež – Srbsko (– Dobšín), plus one Sobotka round. The buses sleep at Srbsko and Dobšín: out 14:30, 17:05, 19:05, back only 12:37 and 17:17 (from Dobšín 17:10), so 714 runs at the inbound rate, every 240. 714 Sobotka + 736 is the one-bus round Mladá Boleslav 13:05 → Sobotka, škola / 14:10 → Kněžmost via Podkost (14:58), on as 736 15:00 → Mladá Boleslav (PID's vehicle block; bus 1814 on 15 Dec), the only service of Libošovice. The Mladá Boleslav – Kněžmost, náměstí shorts run on 736 and 739 buses (PID's vehicle blocks): Kněžmost 13:35 → Mladá Boleslav and 14:00 back on 739 + 714 (card 739); Kněžmost 14:05 on 736 + 714 (card 736); Kněžmost 14:40, Mladá Boleslav 15:10 and Kněžmost 15:40 on 736 + 714 Dolní Bousov (card 736). On 15 Dec the 714 Sobotka bus also ran 736 15:50 → Dobšín (16:49) and 714 17:10 Dobšín → Mladá Boleslav: not in PID's blocks, both slots of 736 and 714, so named, not modelled. Listed: Mladá Boleslav 17:05 (bus going home).",
    "anchor": "16:00",
    "sim": [
     {
@@ -704,7 +769,7 @@
      "why": "Mladá Boleslav 14:30 → Kněžmost, Srbsko (40 min); Srbsko 17:17 → Mladá Boleslav (40 min; the trip starts at Dobšín 17:10). Both real, every 240."
     },
     {
-     "name": "714 Sobotka",
+     "name": "714 Sobotka + 736",
      "every": 480,
      "legs": [
       {
@@ -727,11 +792,25 @@
        "fr": "Kněžmost, náměstí",
        "to": "Mladá Boleslav, autobusové stanoviště",
        "at": [
-        "15:40"
+        "15:00"
+       ],
+       "only": [
+        "15:00"
+       ],
+       "window": [
+        "15:00",
+        "15:01"
+       ],
+       "lines": [
+        "736"
        ]
       }
      ],
-     "why": "Mladá Boleslav 13:05 → Sobotka, škola via Branžež and Libošovice (61 min); Sobotka, škola 14:10 → Kněžmost, náměstí via Podkost, hrad Kost and Dobšín (48 min); Kněžmost 15:40 → Mladá Boleslav (22 min). All real, every 480, one bus."
+     "why": "Mladá Boleslav 13:05 → Sobotka, škola via Branžež and Libošovice (61 min); Sobotka, škola 14:10 → Kněžmost, náměstí via Podkost, hrad Kost and Dobšín (48 min); 2 min there, on as 736 15:00 → Mladá Boleslav (38 min). All real (PID's vehicle block; bus 1814 on 15 Dec), every 480, one bus.",
+     "window": [
+      "12:55",
+      "15:10"
+     ]
     }
    ],
    "timed_stops": [
@@ -755,7 +834,7 @@
     "Mnichovo Hradiště, dopravní terminál",
     "Žďár, Žehrov"
    ],
-   "note": "Mladá Boleslav – Bakov nad Jizerou – Ptýrov – Mnichovo Hradiště – Žďár, Žehrov, a school line in pieces: Bakov, železniční zastávka ↔ Žďár, Žehrov every 2 hours (Bakov 15:40, 17:35; Žehrov 16:28, 18:28) and Mnichovo Hradiště ↔ Žehrov (Žehrov 15:38 → Mnichovo Hradiště, 16:45 back). Two Simutrans lines, one bus each. Listed: Mladá Boleslav 13:00 → Mnichovo Hradiště, 14:35 → Žehrov, Žehrov 12:18 → Mladá Boleslav, the Mnichovo Hradiště – Bakov trips (13:39, 15:09; 14:15 back) and Žehrov 13:18.",
+   "note": "Mladá Boleslav – Bakov nad Jizerou – Ptýrov – Mnichovo Hradiště – Žďár, Žehrov, a school line in pieces: Bakov, železniční zastávka ↔ Žďár, Žehrov every 2 hours (Bakov 15:40, 17:35; Žehrov 16:28, 18:28) and Mnichovo Hradiště ↔ Žehrov (Žehrov 15:38 → Mnichovo Hradiště, 16:45 back). Two Simutrans lines, one bus each. Listed: Mladá Boleslav 13:00 → Mnichovo Hradiště, 14:35 → Žehrov, Žehrov 12:18 → Mladá Boleslav, the Mnichovo Hradiště – Bakov trips (13:39, 15:09; 14:15 back) and Mnichovo Hradiště, náměstí 12:53 → Žehrov / 13:18 back (a 718 bus from Sobotka going on: named on card 718).",
    "sim": [
     {
      "name": "715",
@@ -895,11 +974,12 @@
     "Mnichovo Hradiště, náměstí",
     "Turnov, Na Lukách"
    ],
-   "note": "Mnichovo Hradiště – Svijany – Příšovice – Turnov, every 2 hours: Turnov, Na Lukách :32 even hours (14:37 is 5 min off), Mnichovo Hradiště :50 even hours. Two buses as in reality (each waits about an hour at Turnov); its departures follow 315 arrivals at Mnichovo Hradiště (6 of 7).",
+   "note": "Mnichovo Hradiště – Svijany – Příšovice – Turnov, every 2 hours: Mnichovo Hradiště :50 even hours, Turnov, Na Lukách :32 even hours (14:37 is 5 min off). Each bus from Mnichovo Hradiště goes on at Turnov as 733 round Vlastibořice and back, then as 717 again (13:27 → 13:35 to Vlastibořice, 14:31 → 14:37; 15:27 → 15:35, 16:31 → 16:32; on 15 Dec 8659 and 8603): one Simutrans line, 717, two buses as in reality; its departures follow 315 arrivals at Mnichovo Hradiště (6 of 7).",
    "sim": [
     {
      "name": "717",
      "every": 120,
+     "stop_list": true,
      "legs": [
       {
        "fr": "Mnichovo Hradiště, dopravní terminál",
@@ -910,13 +990,33 @@
       },
       {
        "fr": "Turnov, Na Lukách",
+       "to": "Vlastibořice, obec",
+       "lines": [
+        "733"
+       ],
+       "at": [
+        "15:35"
+       ]
+      },
+      {
+       "fr": "Vlastibořice, obec",
+       "to": "Turnov, Na Lukách",
+       "lines": [
+        "733"
+       ],
+       "at": [
+        "16:04"
+       ]
+      },
+      {
+       "fr": "Turnov, Na Lukách",
        "to": "Mnichovo Hradiště, dopravní terminál",
        "at": [
         "16:32"
        ]
       }
      ],
-     "why": "Mnichovo Hradiště :50 even hours → Turnov, Na Lukách (37 min); Turnov :32 even hours → Mnichovo Hradiště (33 min)."
+     "why": "One line with 733, as the buses run. Mnichovo Hradiště :50 even hours → Turnov, Na Lukách (37 min); on as 733 :35 odd hours → Vlastibořice, obec (28 min) and back :04 even hours → Turnov (27 min); on as 717 :32 even hours → Mnichovo Hradiště (33 min). Every 120, 2 buses (717 had 2; 733 keeps its own 2 for Mnichovo Hradiště – Turnov)."
     }
    ],
    "timed_stops": [
@@ -944,7 +1044,7 @@
     "Dolní Bousov, náměstí",
     "Sobotka, náměstí"
    ],
-   "note": "Mnichovo Hradiště – Kněžmost – Dolní Bousov – Sobotka, hourly: Mnichovo Hradiště :15 (14:20 is 5 min off; 17:15 runs only to Kněžmost, Malobratřice), Sobotka :03 (13:05, 14:08, 15:05 and 17:05 later), 2-min turns at Sobotka. Listed: Mnichovo Hradiště 18:18 → Kněžmost and back 18:35.",
+   "note": "Mnichovo Hradiště – Kněžmost – Dolní Bousov – Sobotka, hourly: Mnichovo Hradiště :15 (14:20 is 5 min off; 17:15 runs only to Kněžmost, Malobratřice), Sobotka :03 (13:05, 14:08, 15:05 and 17:05 later), 2-min turns at Sobotka. Listed: Mnichovo Hradiště 18:18 → Kněžmost and back 18:35. The 12:05 from Sobotka (Mnichovo Hradiště, náměstí 12:50) goes on as 715 12:53 to Žďár, Žehrov and 13:18 back (PID's vehicle block; bus 8660 on 15 Dec): the 12:05 is this line's :03 slot, so it is named, not one Simutrans line.",
    "sim": [
     {
      "name": "718",
@@ -1267,7 +1367,7 @@
     "Březno",
     "Žerčice"
    ],
-   "note": "Mladá Boleslav – Nová Telib – Březno – Žerčice, one bus: Mladá Boleslav 14:45 → Žerčice / 15:25 → Mladá Boleslav / 16:45 → Žerčice (12:10, 12:45 earlier; Březno shorts 12:25 / 13:02). Modelled every 2 hours (window 15:00–17:00 by hand; Žerčice has no departure after 15:25).",
+   "note": "Mladá Boleslav – Nová Telib – Březno – Žerčice, one bus: Mladá Boleslav 14:45 → Žerčice / 15:25 → Mladá Boleslav / 16:45 → Žerčice (12:10, 12:45 earlier). The Březno shorts are one bus that runs 766 in between (PID's vehicle blocks; bus 9423 on 15 Dec): Mladá Boleslav 12:25 → Březno, on as 766 12:43 to Lhotky and 12:54 back, on as 726 13:02 to Mladá Boleslav: Simutrans line 726 + 766, every 480. Modelled every 2 hours (window 15:00–17:00 by hand; Žerčice has no departure after 15:25).",
    "anchor": "15:30",
    "sim": [
     {
@@ -1290,6 +1390,82 @@
       }
      ],
      "why": "Mladá Boleslav :45 even hours → Žerčice (30 min); Žerčice :25 odd hours → Mladá Boleslav (28 min)."
+    },
+    {
+     "name": "726 + 766",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Březno",
+       "at": [
+        "12:25"
+       ],
+       "only": [
+        "12:25"
+       ],
+       "window": [
+        "12:25",
+        "12:26"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Březno",
+       "to": "Lhotky",
+       "at": [
+        "12:43"
+       ],
+       "only": [
+        "12:43"
+       ],
+       "window": [
+        "12:43",
+        "12:44"
+       ],
+       "lines": [
+        "766"
+       ]
+      },
+      {
+       "fr": "Lhotky",
+       "to": "Březno",
+       "at": [
+        "12:54"
+       ],
+       "only": [
+        "12:54"
+       ],
+       "window": [
+        "12:54",
+        "12:55"
+       ],
+       "lines": [
+        "766"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Březno",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "13:02"
+       ],
+       "only": [
+        "13:02"
+       ],
+       "window": [
+        "13:02",
+        "13:03"
+       ]
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle blocks; bus 9423 on 15 Dec): Mladá Boleslav 12:25 → Nová Telib → Březno as 726 (17 min), on at once as 766 12:43 → Lhotky (6 min), 5 min there, 12:54 back → Březno (7 min), on at once as 726 13:02 → Mladá Boleslav (16 min). Every 480, 1 bus.",
+     "window": [
+      "12:15",
+      "13:12"
+     ]
     }
    ]
   },
@@ -1395,17 +1571,22 @@
     "Katusice",
     "Březovice"
    ],
-   "note": "Mladá Boleslav – Katusice – Březovice (– Bělá pod Bezdězem, Bezdědice), every 2 hours: Mladá Boleslav :45 odd hours (15:45, 17:45, 19:45, 9:45), Březovice :33 odd hours (Katusice :40; the 12:40 and 13:40 start at Katusice). Off the pattern: Mladá Boleslav 14:30, 11:35; Katusice 12:40.",
+   "note": "Mladá Boleslav – Katusice – Březovice (– Bělá pod Bezdězem, Bezdědice): Mladá Boleslav 14:30, 15:45, 17:45, 19:45 (to Bezdědice), Březovice 15:33, 17:33 (Katusice :40; the 12:40 and 13:40 start at Katusice). The 17:45 bus goes on at Březovice as 712 18:39 to Mladá Boleslav, then runs 731 19:45 to Bezdědice and 20:31 back (PID's vehicle block; bus 9606 on 15 Dec): Simutrans line 731 + 712, every 480. 731: every 480 on the other trips' real minutes, Mladá Boleslav 14:30, 15:45 and Březovice 15:33, 17:33. Off the pattern: Katusice 12:40, 13:40; Mladá Boleslav 11:35.",
    "sim": [
     {
      "name": "731",
-     "every": 120,
+     "every": 480,
      "legs": [
       {
        "fr": "Mladá Boleslav, autobusové stanoviště",
        "to": "Březovice",
        "at": [
+        "14:30",
         "15:45"
+       ],
+       "skip": [
+        "17:45",
+        "19:45"
        ]
       },
       {
@@ -1413,11 +1594,84 @@
        "to": "Mladá Boleslav, autobusové stanoviště",
        "knot": "Katusice",
        "knot_at": [
-        "15:40"
+        "15:40",
+        "17:40"
        ]
       }
      ],
-     "why": "Mladá Boleslav :45 odd hours → Březovice (42 min); Březovice :33 odd hours → Mladá Boleslav (42 min; timed at Katusice :40)."
+     "why": "Mladá Boleslav 14:30 and 15:45 → Březovice (42 min); Březovice 15:33 and 17:33 → Mladá Boleslav (42 min; timed at Katusice 15:40, 17:40). Every 480 on the real minutes: the 17:45 and 19:45 are on 731 + 712."
+    },
+    {
+     "name": "731 + 712",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Březovice",
+       "at": [
+        "17:45"
+       ],
+       "only": [
+        "17:45"
+       ],
+       "window": [
+        "17:45",
+        "17:46"
+       ]
+      },
+      {
+       "fr": "Březovice",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "18:39"
+       ],
+       "only": [
+        "18:39"
+       ],
+       "window": [
+        "18:39",
+        "18:40"
+       ],
+       "lines": [
+        "712"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Bělá pod Bezdězem, Bezdědice",
+       "at": [
+        "19:45"
+       ],
+       "only": [
+        "19:45"
+       ],
+       "window": [
+        "19:45",
+        "19:46"
+       ]
+      },
+      {
+       "fr": "Bělá pod Bezdězem, Bezdědice",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "20:31"
+       ],
+       "only": [
+        "20:31"
+       ],
+       "window": [
+        "20:31",
+        "20:32"
+       ],
+       "lay": 0
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle block; bus 9606 on 15 Dec): Mladá Boleslav 17:45 → Katusice → Březovice as 731 (42 min), 12 min there, on as 712 18:39 → Mladá Boleslav (37 min); 731 19:45 → Březovice → Bělá pod Bezdězem, Bezdědice (46 min) and back at once 20:31 → Mladá Boleslav (47 min). Every 480, 1 bus.",
+     "window": [
+      "17:35",
+      "20:41"
+     ]
     }
    ]
   },
@@ -1428,7 +1682,7 @@
     "Čistá, hřiště",
     "Čistá, škola"
    ],
-   "note": "Bělá pod Bezdězem, Bezdědice – Březovice – Čistá, a shuttle: Bezdědice 15:24, 17:19, 18:19 (12:32 earlier), Čistá, škola 15:48, 17:43, 18:43 (Čistá, hřiště 14:44). Modelled every 2 hours on Bezdědice 17:19 / Čistá 15:48. Its trips from Čistá, hřiště meet 737 (3 of 3 within 5 min), the same buses. Off the pattern: 15:24, 18:19, 17:43, 18:43, 14:44.",
+   "note": "Bělá pod Bezdězem, Bezdědice – Březovice – Čistá, a shuttle: Bezdědice 15:24, 17:19, 18:19 (12:32 earlier), Čistá, škola 15:48, 17:43, 18:43 (Čistá, hřiště 14:44). Modelled every 2 hours on Bezdědice 17:19 / Čistá 15:48. Its trips from Čistá, hřiště are 737 buses going on: one bus runs Bezdědice 12:32 → Čistá, hřiště, on as 737 12:57 to Mladá Boleslav, back as 737 14:25 to Čistá, hřiště and on as 732 14:44 to Bezdědice (PID's vehicle blocks; bus 9590 on 15 Dec): Simutrans line 732 + 737, every 480. Off the pattern: 15:24, 18:19, 17:43, 18:43.",
    "sim": [
     {
      "name": "732",
@@ -1450,6 +1704,81 @@
       }
      ],
      "why": "Bezdědice :19 odd hours → Čistá, škola (19 min); Čistá, škola :48 odd hours → Bezdědice (19 min)."
+    },
+    {
+     "name": "732 + 737",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Bělá pod Bezdězem, Bezdědice",
+       "to": "Čistá, hřiště",
+       "at": [
+        "12:32"
+       ],
+       "only": [
+        "12:32"
+       ],
+       "window": [
+        "12:32",
+        "12:33"
+       ]
+      },
+      {
+       "fr": "Čistá, hřiště",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "12:57"
+       ],
+       "only": [
+        "12:57"
+       ],
+       "window": [
+        "12:57",
+        "12:58"
+       ],
+       "lines": [
+        "737"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Čistá, hřiště",
+       "at": [
+        "14:25"
+       ],
+       "only": [
+        "14:25"
+       ],
+       "window": [
+        "14:25",
+        "14:26"
+       ],
+       "lines": [
+        "737"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Čistá, hřiště",
+       "to": "Bělá pod Bezdězem, Bezdědice",
+       "at": [
+        "14:44"
+       ],
+       "only": [
+        "14:44"
+       ],
+       "window": [
+        "14:44",
+        "14:45"
+       ]
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle blocks; bus 9590 on 15 Dec): Bělá pod Bezdězem, Bezdědice 12:32 → Březovice → Čistá, hřiště as 732 (21 min), 4 min there, on as 737 12:57 → Mladá Boleslav (20 min); 737 14:25 → Čistá, hřiště (18 min), on at once as 732 14:44 → Bezdědice (23 min). Every 480, 1 bus.",
+     "window": [
+      "12:22",
+      "14:54"
+     ]
     }
    ]
   },
@@ -1461,7 +1790,7 @@
     "Turnov, Na Lukách",
     "Vlastibořice, obec"
    ],
-   "note": "Mnichovo Hradiště – Sezemice – Loukovec – Vlastibořice – Turnov, every 2 hours, with the Turnov – Vlastibořice round on the same bus: Mnichovo Hradiště :22 even hours → Turnov :35, Turnov :35 odd → Vlastibořice, obec → :04 even → Turnov, Turnov :35 even → Mnichovo Hradiště (0–4 min turns, 5 of 10 at Turnov). Modelled as that circuit, two buses. The Sezemice → Mnichovo Hradiště trips (13:08, 15:36, 18:08) are the way back of 734. Listed: Turnov 12:30 → Mnichovo Hradiště, náměstí, Kobyly 19:02 → Turnov.",
+   "note": "Mnichovo Hradiště – Sezemice – Loukovec – Vlastibořice – Turnov, every 2 hours: Mnichovo Hradiště :22 even hours → Turnov :35 odd, Turnov :35 even → Mnichovo Hradiště, the bus standing an hour at Turnov. The Turnov – Vlastibořice round (Turnov :35 odd hours, Vlastibořice :04 even) is run by the 717 buses from Mnichovo Hradiště, which go on as 717 afterwards (13:27 → 13:35, 14:31 → 14:37; 15:27 → 15:35, 16:31 → 16:32): it is typed on card 717, Simutrans line 717. The Sezemice → Mnichovo Hradiště trips (13:08, 15:36, 18:08) are the way back of 734. Turnov 12:30 → Mnichovo Hradiště, náměstí goes on as 345 13:53 to Mladá Boleslav (PID's vehicle block; bus 8621 on 15 Dec): Simutrans line 733 + 345, every 480. Listed: Kobyly 19:02 → Turnov. At Turnov the bus stands 60 of the 120 min (in :35, out :35), long enough to take the slot before; the game's slot rules do not catch it there. Left as designed: watch Turnov.",
    "sim": [
     {
      "name": "733",
@@ -1476,28 +1805,63 @@
       },
       {
        "fr": "Turnov, Na Lukách",
-       "to": "Vlastibořice, obec",
-       "at": [
-        "15:35"
-       ],
-       "lay": 0
-      },
-      {
-       "fr": "Vlastibořice, obec",
-       "to": "Turnov, Na Lukách",
-       "at": [
-        "16:04"
-       ]
-      },
-      {
-       "fr": "Turnov, Na Lukách",
        "to": "Mnichovo Hradiště, dopravní terminál",
        "at": [
         "16:35"
        ]
       }
      ],
-     "why": "Circuit every 120: Mnichovo Hradiště :22 even → Turnov (73 min), Turnov :35 odd → Vlastibořice, obec (27 min, 0-minute turn as in the timetable), Vlastibořice :04 even → Turnov (27 min), Turnov :35 even → Mnichovo Hradiště (70 min)."
+     "why": "Mnichovo Hradiště :22 even hours → Sezemice → Loukovec → Vlastibořice → Turnov (73 min); Turnov :35 even hours → Mnichovo Hradiště (70 min), after an hour at Turnov. Every 120, 2 buses."
+    },
+    {
+     "name": "733 + 345",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Turnov, Na Lukách",
+       "to": "Mnichovo Hradiště, náměstí",
+       "at": [
+        "12:30"
+       ],
+       "only": [
+        "12:30"
+       ],
+       "window": [
+        "12:30",
+        "12:31"
+       ]
+      },
+      {
+       "fr": "Mnichovo Hradiště, náměstí",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "13:53"
+       ],
+       "only": [
+        "13:53"
+       ],
+       "window": [
+        "13:53",
+        "13:54"
+       ],
+       "lines": [
+        "345"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Turnov, Na Lukách",
+       "untimed": true,
+       "rt": 50,
+       "empty": true
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle block; bus 8621 on 15 Dec): Turnov, Na Lukách 12:30 → Vlastibořice → Loukovec → Sezemice → Mnichovo Hradiště, náměstí as 733 (82 min), 1 min there, on as 345 13:53 → Mladá Boleslav (19 min). Everyone gets off there and the bus runs back empty to Turnov. Every 480, 1 bus.",
+     "window": [
+      "12:20",
+      "14:03"
+     ]
     }
    ],
    "timed_stops": [
@@ -1507,7 +1871,8 @@
    "stands": {
     "Mnichovo Hradiště, náměstí": {
      "Turnov, Na Lukách": "B1",
-     "Mnichovo Hradiště, dopravní terminál": "A1"
+     "Mnichovo Hradiště, dopravní terminál": "A1",
+     "Mladá Boleslav, autobusové stanoviště": "A1"
     }
    },
    "stands_new": {
@@ -1523,7 +1888,7 @@
     "Mnichovo Hradiště, náměstí",
     "Sezemice"
    ],
-   "note": "Mnichovo Hradiště – Mohelnice nad Jizerou – Chocnějovice – Sezemice: Mnichovo Hradiště 12:45, 15:10, 17:45 → Sezemice; each bus comes back at once as 733 (13:08, 15:36, 18:08 via Loukovec), 3 of 3. Modelled as that circuit every 240 on the 15:10 / 15:36. Listed: 12:45 / 13:08, 17:45 / 18:08.",
+   "note": "Mnichovo Hradiště – Mohelnice nad Jizerou – Chocnějovice – Sezemice: Mnichovo Hradiště 12:45, 15:10, 17:45 → Sezemice; each bus comes back at once as 733 (13:08, 15:36, 18:08 via Loukovec), 3 of 3. Modelled as that circuit every 240 on the 15:10 / 15:36. The 12:45 bus comes back as 733 to Mnichovo Hradiště, náměstí (13:42) and goes on as 345 13:43 to Mladá Boleslav and 14:30 back (PID's vehicle block; bus 8662 on 15 Dec): Simutrans line 734 + 733 + 345, every 480. Listed: 17:45 / 18:08.",
    "sim": [
     {
      "name": "734",
@@ -1549,8 +1914,108 @@
       }
      ],
      "why": "Mnichovo Hradiště 15:10 → Sezemice via Mohelnice and Chocnějovice (22 min); Sezemice 15:36 → Mnichovo Hradiště as 733 via Loukovec (29 min); every 240."
+    },
+    {
+     "name": "734 + 733 + 345",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Mnichovo Hradiště, dopravní terminál",
+       "to": "Sezemice",
+       "at": [
+        "12:45"
+       ],
+       "only": [
+        "12:45"
+       ],
+       "window": [
+        "12:45",
+        "12:46"
+       ],
+       "through": true
+      },
+      {
+       "fr": "Sezemice",
+       "to": "Mnichovo Hradiště, náměstí",
+       "at": [
+        "13:08"
+       ],
+       "only": [
+        "13:08"
+       ],
+       "window": [
+        "13:08",
+        "13:09"
+       ],
+       "lines": [
+        "733"
+       ]
+      },
+      {
+       "fr": "Mnichovo Hradiště, náměstí",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "13:43"
+       ],
+       "only": [
+        "13:43"
+       ],
+       "window": [
+        "13:43",
+        "13:44"
+       ],
+       "lines": [
+        "345"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mnichovo Hradiště, náměstí",
+       "at": [
+        "14:30"
+       ],
+       "only": [
+        "14:30"
+       ],
+       "window": [
+        "14:30",
+        "14:31"
+       ],
+       "lines": [
+        "345"
+       ]
+      },
+      {
+       "fr": "Mnichovo Hradiště, náměstí",
+       "to": "Mnichovo Hradiště, dopravní terminál",
+       "untimed": true,
+       "rt": 3,
+       "empty": true
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle block; bus 8662 on 15 Dec): Mnichovo Hradiště, dopravní terminál 12:45 → Mohelnice nad Jizerou → Chocnějovice → Sezemice as 734 (22 min), on at once as 733 13:08 → Loukovec → Mnichovo Hradiště, náměstí (34 min), on at once as 345 13:43 → Mladá Boleslav (19 min) and 14:30 back → náměstí (18 min); empty to the dopravní terminál. Every 480, 1 bus.",
+     "window": [
+      "12:35",
+      "14:40"
+     ]
     }
-   ]
+   ],
+   "stands": {
+    "Mnichovo Hradiště, náměstí": {
+     "Mladá Boleslav, autobusové stanoviště": "A1",
+     "Sezemice": "A3"
+    }
+   },
+   "timed_stops": [
+    "Mnichovo Hradiště, náměstí"
+   ],
+   "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
+   "stands_new": {
+    "Mnichovo Hradiště, náměstí": [
+     "Sezemice"
+    ]
+   }
   },
   "735": {
    "core": [
@@ -1560,7 +2025,7 @@
     "Dolní Bousov, náměstí",
     "Dětenice, Brodek"
    ],
-   "note": "Kopidlno – Libáň – Dětenice – Dolní Bousov (BusLine KHK): Kopidlno 14:05 → Dolní Bousov 15:00 / 15:04 → Kopidlno (one bus), Dolní Bousov 13:10 → Kopidlno, Kopidlno 16:10 → Dětenice, Brodek. One bus runs all three afternoon trips (Dolní Bousov 15:00 → 15:04 and Kopidlno 15:56 → 16:10 are real turns), so 735 is one circuit every 240 on that bus’s round (window 14:00–16:00 by hand); its last leg keeps Dětenice, Brodek on a line. Off the pattern: Dolní Bousov 13:10, the Libáň short 12:05 / 12:30.",
+   "note": "Kopidlno – Libáň – Dětenice – Dolní Bousov (BusLine KHK): Kopidlno 14:05 → Dolní Bousov 15:00 / 15:04 → Kopidlno (one bus), Dolní Bousov 13:10 → Kopidlno, Kopidlno 16:10 → Dětenice, Brodek. One bus runs all three afternoon trips (Dolní Bousov 15:00 → 15:04 and Kopidlno 15:56 → 16:10 are real turns), so 735 is one circuit every 240 on that bus’s round (window 14:00–16:00 by hand); its last leg keeps Dětenice, Brodek on a line. The Libáň short 12:05 / 12:30 goes on at Kopidlno as 585 13:02 to Jičín (PID's vehicle block; bus 7013 on 15 Dec): Simutrans line 735 + 585, every 480 (585 is on the Nymbursko page). Off the pattern: Dolní Bousov 13:10.",
    "anchor": "14:30",
    "sim": [
     {
@@ -1595,6 +2060,70 @@
       }
      ],
      "why": "Circuit every 240, one bus: Kopidlno 14:05 → Dolní Bousov (55 min); Dolní Bousov 15:04 → Kopidlno (50 min); Kopidlno 16:10 → Libáň → Dětenice, Brodek (30 min); empty return from Brodek to Kopidlno via Libáň (34 min). All three timed trips are real."
+    },
+    {
+     "name": "735 + 585",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Kopidlno, náměstí",
+       "to": "Libáň, autobusové stanoviště",
+       "at": [
+        "12:05"
+       ],
+       "only": [
+        "12:05"
+       ],
+       "window": [
+        "12:05",
+        "12:06"
+       ]
+      },
+      {
+       "fr": "Libáň, autobusové stanoviště",
+       "to": "Kopidlno, náměstí",
+       "at": [
+        "12:30"
+       ],
+       "only": [
+        "12:30"
+       ],
+       "window": [
+        "12:30",
+        "12:31"
+       ]
+      },
+      {
+       "fr": "Kopidlno, náměstí",
+       "to": "Jičín, autobusové stanoviště",
+       "at": [
+        "13:02"
+       ],
+       "only": [
+        "13:02"
+       ],
+       "window": [
+        "13:02",
+        "13:03"
+       ],
+       "lines": [
+        "585"
+       ]
+      },
+      {
+       "fr": "Jičín, autobusové stanoviště",
+       "to": "Kopidlno, náměstí",
+       "untimed": true,
+       "rt": 25,
+       "empty": true
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle block; bus 7013 on 15 Dec): Kopidlno, náměstí 12:05 → Libáň (22 min) and 12:30 back → Kopidlno as 735 (20 min); 12 min there, on as 585 13:02 → Vršce → Jičíněves → Jičín (28 min). Everyone gets off there and the bus runs back empty to Kopidlno. Every 480, 1 bus.",
+     "window": [
+      "11:55",
+      "13:12"
+     ]
     }
    ],
    "timed_stops": [
@@ -1615,30 +2144,170 @@
     "Dobšín",
     "Dolní Bousov, náměstí"
    ],
-   "note": "Mladá Boleslav – Kosmonosy – Kněžmost – Dobšín – Dolní Bousov, every 2 hours: Mladá Boleslav :50 odd hours (15:50 to Dobšín, 17:50, 19:50 to Kněžmost), back at Kněžmost :35 even hours (16:35 from Dolní Bousov 16:05, 18:35). The trips ending or starting at Kněžmost and Dobšín are run to Dolní Bousov in the game. Off the pattern: Mladá Boleslav 12:00, 13:25, 14:35; Dolní Bousov 12:15; Kněžmost 15:00; Dolní Bousov 14:05 → Kněžmost.",
+   "note": "Mladá Boleslav – Kosmonosy – Kněžmost – Dobšín – Dolní Bousov: Mladá Boleslav 12:00, 13:25, 14:35, 15:50 (to Dobšín), 17:50 and 19:50 (to Kněžmost); Dolní Bousov 12:15, 14:05 (to Kněžmost), 16:05; Kněžmost 15:00, 18:35. Most afternoon buses come from or go on to 714 and 739 (PID's vehicle blocks; live map of 15 Dec): Mladá Boleslav 13:25 → Kněžmost, on as 714 14:05 back (bus 9513): Simutrans line 736 + 714; Mladá Boleslav 12:00 → Dolní Bousov, 14:05 → Kněžmost, on as 714 14:40 → Mladá Boleslav, 15:10 → Kněžmost and 15:40 back (bus 9762): Simutrans line 736 + 714 Dolní Bousov; both every 480 on this card. Kněžmost 15:00 is the 714 Sobotka bus (card 714) and Kněžmost 18:35 the 739 from Bělá, Atmos (card 739, 739 + 736). 736: every 480 on the rest, Mladá Boleslav 15:50, 17:50 and Kněžmost 12:40, 16:35 (from Dolní Bousov 12:15, 16:05); the trips ending or starting at Kněžmost and Dobšín are run to Dolní Bousov in the game. On 15 Dec the 15:50 to Dobšín went on as 714 17:10 → Mladá Boleslav (bus 1814): not in PID's blocks, both slots, so named, not modelled. Off the pattern: Mladá Boleslav 14:35, 19:50.",
    "sim": [
     {
      "name": "736",
-     "every": 120,
+     "every": 480,
      "legs": [
       {
        "fr": "Mladá Boleslav, autobusové stanoviště",
        "to": "Dolní Bousov, náměstí",
        "at": [
-        "15:50"
+        "15:50",
+        "17:50"
        ],
-       "core_to": "Kněžmost, náměstí"
+       "core_to": "Kněžmost, náměstí",
+       "skip": [
+        "12:00",
+        "13:25"
+       ]
       },
       {
        "fr": "Dolní Bousov, náměstí",
        "to": "Mladá Boleslav, autobusové stanoviště",
        "knot": "Kněžmost, náměstí",
        "knot_at": [
+        "12:40",
         "16:35"
        ]
       }
      ],
-     "why": "Mladá Boleslav :50 odd hours → Dolní Bousov (65 min); Dolní Bousov :07 even hours → Mladá Boleslav, timed at Kněžmost :35 (66 min)."
+     "why": "Mladá Boleslav 15:50 and 17:50 → Kněžmost → Dolní Bousov (65 min; the real trips end at Dobšín and Kněžmost); Dolní Bousov 12:15 and 16:05 → Mladá Boleslav, timed at Kněžmost 12:40, 16:35 (66 min). Every 480 on the real minutes."
+    },
+    {
+     "name": "736 + 714",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Kněžmost, náměstí",
+       "at": [
+        "13:25"
+       ],
+       "only": [
+        "13:25"
+       ],
+       "window": [
+        "13:25",
+        "13:26"
+       ]
+      },
+      {
+       "fr": "Kněžmost, náměstí",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "14:05"
+       ],
+       "only": [
+        "14:05"
+       ],
+       "window": [
+        "14:05",
+        "14:06"
+       ],
+       "lines": [
+        "714"
+       ]
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle block; bus 9513 on 15 Dec): Mladá Boleslav 13:25 → Kosmonosy → Kněžmost, náměstí as 736 (38 min), 2 min there, on as 714 14:05 → Mladá Boleslav (22 min). Every 480, 1 bus.",
+     "window": [
+      "13:15",
+      "14:15"
+     ]
+    },
+    {
+     "name": "736 + 714 Dolní Bousov",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Dolní Bousov, náměstí",
+       "at": [
+        "12:00"
+       ],
+       "only": [
+        "12:00"
+       ],
+       "window": [
+        "12:00",
+        "12:01"
+       ]
+      },
+      {
+       "fr": "Dolní Bousov, náměstí",
+       "to": "Kněžmost, náměstí",
+       "at": [
+        "14:05"
+       ],
+       "only": [
+        "14:05"
+       ],
+       "window": [
+        "14:05",
+        "14:06"
+       ]
+      },
+      {
+       "fr": "Kněžmost, náměstí",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "14:40"
+       ],
+       "only": [
+        "14:40"
+       ],
+       "window": [
+        "14:40",
+        "14:41"
+       ],
+       "lines": [
+        "714"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Kněžmost, náměstí",
+       "at": [
+        "15:10"
+       ],
+       "only": [
+        "15:10"
+       ],
+       "window": [
+        "15:10",
+        "15:11"
+       ],
+       "lines": [
+        "714"
+       ]
+      },
+      {
+       "fr": "Kněžmost, náměstí",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "15:40"
+       ],
+       "only": [
+        "15:40"
+       ],
+       "window": [
+        "15:40",
+        "15:41"
+       ],
+       "lines": [
+        "714"
+       ]
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle block; bus 9762 on 15 Dec): Mladá Boleslav 12:00 → Kněžmost → Dolní Bousov as 736 (60 min); Dolní Bousov 14:05 → Dobšín → Kněžmost, náměstí (25 min); 10 min there, on as 714 14:40 → Mladá Boleslav (22 min), 15:10 → Kněžmost (22 min) and 15:40 → Mladá Boleslav (22 min). Every 480, 1 bus.",
+     "window": [
+      "11:50",
+      "15:50"
+     ]
     }
    ],
    "timed_stops": [
@@ -1658,17 +2327,23 @@
     "Čistá, hřiště",
     "Bělá pod Bezdězem, Atmos"
    ],
-   "note": "Mladá Boleslav – Čistá – Bělá pod Bezdězem, Atmos, about every 30 min in the afternoon on two paths: via Čistá, hřiště (Mladá Boleslav 13:45, 14:35, 15:30, 16:30, 17:20; Bělá 13:50, 14:30, 15:30, 17:25) and direct (Mladá Boleslav 14:15, 15:00, 16:00, 16:55, 17:50; Bělá 14:10, 15:00, 16:30). Two Simutrans lines, each hourly, interleaved at :00 / :30. Approximate (on the owner checks): the real minutes drift by 5–30 min (13:50 and 13:20 are 20 min off, the 16:30 direct trip 30).",
+   "note": "Mladá Boleslav – Čistá – Bělá pod Bezdězem, Atmos, about every 30 min in the afternoon on two paths: via Čistá, hřiště (Mladá Boleslav 13:45, 14:35, 15:30, 16:30, 17:20; Bělá 13:50, 14:30, 15:30, 17:25) and direct (Mladá Boleslav 14:15, 15:00, 16:00, 16:55, 17:50; Bělá 14:10, 15:00, 16:30). Two Simutrans lines, each hourly, interleaved at :00 / :30. Approximate (on the owner checks): the real minutes drift by 5–30 min (13:50 and 13:20 are 20 min off, the 16:30 direct trip 30). One bus runs 737 and the 412 short trips in turn: in from Bělá 13:50 (14:25), on as 412 14:30 to Praha, Černý Most, back as 412 15:45 → Mladá Boleslav 16:27, on as 737 16:30 to Bělá and back at 17:25 (on 15 Dec bus 9901; the 14:45 from Praha also goes on as 737 at 15:30, bus 9919). From Mladá Boleslav 14:30 that round is a third Simutrans line, 737 + 412, every 480; the via-Čistá line leaves its Mladá Boleslav 16:30 and Bělá 17:30 to it. The Čistá, hřiště shorts 12:57 → Mladá Boleslav and Mladá Boleslav 14:25 → Čistá, hřiště are a 732 bus's round (card 732, Simutrans line 732 + 737).",
    "sim": [
     {
      "name": "737",
-     "every": 60,
+     "every": 480,
      "legs": [
       {
        "fr": "Mladá Boleslav, autobusové stanoviště",
        "to": "Bělá pod Bezdězem, Atmos",
        "at": [
-        30
+        "10:30",
+        "11:30",
+        "12:30",
+        "13:30",
+        "14:30",
+        "15:30",
+        "17:30"
        ],
        "via": [
         "Čistá, hřiště"
@@ -1678,14 +2353,20 @@
        "fr": "Bělá pod Bezdězem, Atmos",
        "to": "Mladá Boleslav, autobusové stanoviště",
        "at": [
-        30
+        "11:30",
+        "12:30",
+        "13:30",
+        "14:30",
+        "15:30",
+        "16:30",
+        "18:30"
        ],
        "via": [
         "Čistá, hřiště"
        ]
       }
      ],
-     "why": "Mladá Boleslav :30 → Bělá via Čistá, hřiště (32 min); Bělá :30 → Mladá Boleslav via Čistá (35 min)."
+     "why": "Mladá Boleslav :30 → Bělá via Čistá, hřiště (32 min); Bělá :30 → Mladá Boleslav via Čistá (35 min); hourly, written as every 480 with seven slots each way: Mladá Boleslav 16:30 and Bělá 17:30 (the real 17:25) are on the 737 + 412 line."
     },
     {
      "name": "737 direct",
@@ -1713,6 +2394,60 @@
       }
      ],
      "why": "Mladá Boleslav :00 → Bělá by the direct road, not through Čistá (27 min); Bělá :00 → Mladá Boleslav direct (30 min)."
+    },
+    {
+     "name": "737 + 412",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Praha, Černý Most",
+       "lines": [
+        "412"
+       ],
+       "notvia": [
+        "Sobotka, náměstí"
+       ],
+       "at": [
+        "14:30"
+       ]
+      },
+      {
+       "fr": "Praha, Černý Most",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "lines": [
+        "412"
+       ],
+       "notvia": [
+        "Sobotka, náměstí"
+       ],
+       "at": [
+        "15:45"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Bělá pod Bezdězem, Atmos",
+       "via": [
+        "Čistá, hřiště"
+       ],
+       "at": [
+        "16:30"
+       ]
+      },
+      {
+       "fr": "Bělá pod Bezdězem, Atmos",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "via": [
+        "Čistá, hřiště"
+       ],
+       "at": [
+        "17:25"
+       ]
+      }
+     ],
+     "why": "One bus runs 412 and 737 in turn (on 15 Dec bus 9901): Mladá Boleslav 14:30 as 412 → Jičínská → Praha, Černý Most, 45 min; Černý Most 15:45 → Mladá Boleslav, 42 min; on as 737 16:30 → Čistá, hřiště → Bělá, 32 min; Bělá 17:25 → Čistá, hřiště → Mladá Boleslav, 35 min. Every 480: the repeats (22:30 – 1:25 and 6:30 – 9:25) have no real trip. 1 bus."
     }
    ]
   },
@@ -1721,9 +2456,10 @@
     "Mnichovo Hradiště, náměstí",
     "Mnichovo Hradiště, dopravní terminál",
     "Horní Bukovina, Dolní Bukovina",
-    "Mukařov, Vicmanov"
+    "Mukařov, Vicmanov",
+    "Bakov nad Jizerou, železniční zastávka"
    ],
-   "note": "Mnichovo Hradiště – Klášter Hradiště nad Jizerou – Horní Bukovina – Mukařov, Vicmanov: Mnichovo Hradiště 13:15, 15:25, 17:15 → Vicmanov, Vicmanov 13:50, 16:05 → Mnichovo Hradiště, and the Dolní Bukovina short 14:05 / 14:25. Modelled every 2 hours at 16:00 by hand (the busier 13:50–15:50 holds the short). Off the pattern: Mnichovo Hradiště 15:25, Vicmanov 13:50.",
+   "note": "Mnichovo Hradiště – Klášter Hradiště nad Jizerou – Horní Bukovina – Mukařov, Vicmanov: Mnichovo Hradiště 13:15, 15:25, 17:15 → Vicmanov, Vicmanov 13:50, 16:05 → Mnichovo Hradiště, and the Dolní Bukovina short 14:05 / 14:25, run by a 315 bus from Mladá Boleslav that goes on (PID's vehicle block): Simutrans line 315 + 738 on this card, every 480. Modelled every 2 hours at 16:00 by hand (the busier 13:50–15:50 holds the short). Off the pattern: Mnichovo Hradiště 15:25, Vicmanov 13:50.",
    "anchor": "16:00",
    "sim": [
     {
@@ -1746,23 +2482,103 @@
       }
      ],
      "why": "Mnichovo Hradiště :15 odd hours → Mukařov, Vicmanov (30 min); Vicmanov :05 even hours → Mnichovo Hradiště (27 min)."
+    },
+    {
+     "name": "315 + 738",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mnichovo Hradiště, dopravní terminál",
+       "at": [
+        "13:35"
+       ],
+       "only": [
+        "13:35"
+       ],
+       "window": [
+        "13:35",
+        "13:36"
+       ],
+       "lines": [
+        "315"
+       ]
+      },
+      {
+       "fr": "Mnichovo Hradiště, dopravní terminál",
+       "to": "Horní Bukovina, Dolní Bukovina",
+       "at": [
+        "14:05"
+       ],
+       "only": [
+        "14:05"
+       ],
+       "window": [
+        "14:05",
+        "14:06"
+       ],
+       "lines": [
+        "738"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Horní Bukovina, Dolní Bukovina",
+       "to": "Mnichovo Hradiště, dopravní terminál",
+       "at": [
+        "14:25"
+       ],
+       "only": [
+        "14:25"
+       ],
+       "window": [
+        "14:25",
+        "14:26"
+       ],
+       "lines": [
+        "738"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Mnichovo Hradiště, dopravní terminál",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "untimed": true,
+       "rt": 30,
+       "empty": true
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle block; bus 8549 on 15 Dec): Mladá Boleslav 13:35 → Kosmonosy → Bakov nad Jizerou → Mnichovo Hradiště, dopravní terminál as 315 (30 min), on at once as 738 14:05 → Klášter Hradiště nad Jizerou → Horní Bukovina, Dolní Bukovina (20 min) and back at once 14:25 → dopravní terminál (10 min). Everyone gets off there and the bus runs back empty to Mladá Boleslav. Every 480, 1 bus. Simutrans line 315 is unchanged.",
+     "window": [
+      "13:25",
+      "14:35"
+     ]
     }
    ],
    "timed_stops": [
+    "Bakov nad Jizerou, železniční zastávka",
     "Mnichovo Hradiště, náměstí"
    ],
    "timed_stops_why": "Owner, 4 Dec 2026: a hub (buses meet there on purpose); every line of its guaranteed connections is timed at its real minute.",
    "stands": {
     "Mnichovo Hradiště, náměstí": {
      "Mukařov, Vicmanov": "A1",
-     "Mnichovo Hradiště, dopravní terminál": "B2"
+     "Mnichovo Hradiště, dopravní terminál": "B2",
+     "Horní Bukovina, Dolní Bukovina": "A1"
+    },
+    "Bakov nad Jizerou, železniční zastávka": {
+     "Mnichovo Hradiště, dopravní terminál": "A1"
     }
    },
    "stands_new": {
     "Mnichovo Hradiště, náměstí": [
      "Mnichovo Hradiště, dopravní terminál"
     ]
-   }
+   },
+   "timed_stops_keep": [
+    "Bakov nad Jizerou, železniční zastávka"
+   ]
   },
   "739": {
    "core": [
@@ -1772,17 +2588,18 @@
     "Bělá pod Bezdězem, Atmos",
     "Bělá pod Bezdězem, Dřevařská"
    ],
-   "note": "Kněžmost – Bakov nad Jizerou – Malá Bělá – Bělá pod Bezdězem (Atmos, Dřevařská), every 2 hours: Kněžmost :35 even hours (14:43 and 12:40 later/earlier), Bělá towards Kněžmost at Bělá, náměstí :36 even hours (from Dřevařská 14:23, 16:28; Atmos 12:31). The trips to Atmos are run on to Dřevařská. Listed: the Bělá – Bakov trips (15:26, 15:57), Bělá, Atmos 17:31 → Kněžmost.",
+   "note": "Kněžmost – Bakov nad Jizerou – Malá Bělá – Bělá pod Bezdězem (Atmos, Dřevařská): Kněžmost 12:40, 14:43, 16:35, 18:35 → Bělá; Bělá → Kněžmost 12:31 (Atmos), 14:23, 16:28 (Dřevařská; Bělá, náměstí 14:36, 16:36) and 17:31 (Atmos). Two buses go on at Kněžmost (PID's vehicle blocks; live map of 15 Dec): Atmos 12:31 → Kněžmost, on as 714 13:35 → Mladá Boleslav and 14:00 back, then 739 14:43 → Atmos (bus 9087): Simutrans line 739 + 714; Atmos 17:31 → Kněžmost, on as 736 18:35 → Mladá Boleslav (bus 9062): 739 + 736; both every 480. 739: every 480 on the rest, Kněžmost 16:35, 18:35 → Dřevařská (the real trips end at Atmos; run on to Dřevařská in the game) and Dřevařská 14:23, 16:28 → Kněžmost. Listed: Kněžmost 12:40, the Bělá – Bakov trips (15:26, 15:57).",
    "sim": [
     {
      "name": "739",
-     "every": 120,
+     "every": 480,
      "legs": [
       {
        "fr": "Kněžmost, náměstí",
        "to": "Bělá pod Bezdězem, Dřevařská",
        "at": [
-        "16:35"
+        "16:35",
+        "18:35"
        ],
        "core_to": "Bělá pod Bezdězem, náměstí"
       },
@@ -1791,11 +2608,136 @@
        "to": "Kněžmost, náměstí",
        "knot": "Bělá pod Bezdězem, náměstí",
        "knot_at": [
+        "14:36",
         "16:36"
        ]
       }
      ],
-     "why": "Kněžmost :35 even hours → Bělá pod Bezdězem, Dřevařská (47 min, the real trips end at Atmos); Dřevařská :26 even hours → Kněžmost, timed at Bělá, náměstí :36 (51 min)."
+     "why": "Kněžmost 16:35 and 18:35 → Bělá pod Bezdězem, Dřevařská (47 min, the real trips end at Atmos); Dřevařská 14:23 and 16:28 → Kněžmost, timed at Bělá, náměstí 14:36, 16:36 (51 min). Every 480 on the real minutes: the Atmos 12:31 and 17:31 are on 739 + 714 and 739 + 736."
+    },
+    {
+     "name": "739 + 714",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Bělá pod Bezdězem, Atmos",
+       "to": "Kněžmost, náměstí",
+       "at": [
+        "12:31"
+       ],
+       "only": [
+        "12:31"
+       ],
+       "window": [
+        "12:31",
+        "12:32"
+       ]
+      },
+      {
+       "fr": "Kněžmost, náměstí",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "13:35"
+       ],
+       "only": [
+        "13:35"
+       ],
+       "window": [
+        "13:35",
+        "13:36"
+       ],
+       "lines": [
+        "714"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Kněžmost, náměstí",
+       "at": [
+        "14:00"
+       ],
+       "only": [
+        "14:00"
+       ],
+       "window": [
+        "14:00",
+        "14:01"
+       ],
+       "lines": [
+        "714"
+       ]
+      },
+      {
+       "fr": "Kněžmost, náměstí",
+       "to": "Bělá pod Bezdězem, Atmos",
+       "at": [
+        "14:43"
+       ],
+       "only": [
+        "14:43"
+       ],
+       "window": [
+        "14:43",
+        "14:44"
+       ]
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle block; bus 9087 on 15 Dec): Bělá pod Bezdězem, Atmos 12:31 → Bakov nad Jizerou → Kněžmost, náměstí as 739 (46 min); 18 min there, on as 714 13:35 → Mladá Boleslav (22 min) and 14:00 back → Kněžmost (22 min); 739 14:43 → Bakov → Bělá, Atmos (39 min). Every 480, 1 bus.",
+     "window": [
+      "12:21",
+      "14:53"
+     ]
+    },
+    {
+     "name": "739 + 736",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Bělá pod Bezdězem, Atmos",
+       "to": "Kněžmost, náměstí",
+       "at": [
+        "17:31"
+       ],
+       "only": [
+        "17:31"
+       ],
+       "window": [
+        "17:31",
+        "17:32"
+       ]
+      },
+      {
+       "fr": "Kněžmost, náměstí",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "18:35"
+       ],
+       "only": [
+        "18:35"
+       ],
+       "window": [
+        "18:35",
+        "18:36"
+       ],
+       "lines": [
+        "736"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Bělá pod Bezdězem, Atmos",
+       "untimed": true,
+       "rt": 35,
+       "empty": true
+      }
+     ],
+     "why": "One bus, as it runs (PID's vehicle block; bus 9062 on 15 Dec): Bělá pod Bezdězem, Atmos 17:31 → Bakov nad Jizerou → Kněžmost, náměstí as 739 (46 min); 18 min there, on as 736 18:35 → Mladá Boleslav (38 min). Everyone gets off there and the bus runs back empty to Bělá. Every 480, 1 bus.",
+     "window": [
+      "17:21",
+      "18:45"
+     ]
     }
    ],
    "timed_stops": [
@@ -1805,11 +2747,14 @@
    "stands": {
     "Kněžmost, náměstí": {
      "arrive": "arrives at Kněžmost, náměstí, stand A1",
-     "Bělá pod Bezdězem, Dřevařská": "A2"
+     "Bělá pod Bezdězem, Dřevařská": "A2",
+     "Mladá Boleslav, autobusové stanoviště": "A1",
+     "Bělá pod Bezdězem, Atmos": "A2"
     },
     "Bakov nad Jizerou, železniční zastávka": {
      "Kněžmost, náměstí": "A2",
-     "Bělá pod Bezdězem, Dřevařská": "B2"
+     "Bělá pod Bezdězem, Dřevařská": "B2",
+     "Bělá pod Bezdězem, Atmos": "B2"
     }
    }
   },
@@ -1881,7 +2826,7 @@
     "Lhotky",
     "Rabakov"
    ],
-   "note": "Rabakov – Lhotky – Březno, exactly every 2 hours: Rabakov 14:40, 16:40, Březno 15:02, 17:02 (one bus, 4-min turns at Březno). Its Březno departures follow 726 arrivals (2 of 4). Listed: Březno 12:43 → Lhotky and back.",
+   "note": "Rabakov – Lhotky – Březno, exactly every 2 hours: Rabakov 14:40, 16:40, Březno 15:02, 17:02 (one bus, 4-min turns at Březno). Its Březno departures follow 726 arrivals (2 of 4). Březno 12:43 → Lhotky and back is run by a 726 bus from Mladá Boleslav (PID's vehicle blocks): typed on card 726, Simutrans line 726 + 766.",
    "sim": [
     {
      "name": "766",
@@ -2106,7 +3051,7 @@
   }
  },
  "unmodelled": {
-  "727": "Step 8: one afternoon trip (Rokytá, Horní Rokytá, otočka 13:25 → Mnichovo Hradiště 13:47) and no stop of its own: Rokytá (Horní Rokytá, otočka, has.zbroj., Dolní Rokytá, ObÚ, ranč, rozcestí), Dolní Krupá (3), Bílá Hlína, Klášter Hradiště nad Jizerou, Habr and Mnichovo Hradiště, Klášterská are on 427 (the 15:25 trip’s path round Horní Rokytá) and 738.",
+  "727": "One afternoon trip (Rokytá, Horní Rokytá, otočka 13:25 → Mnichovo Hradiště 13:47) and no stop of its own: Rokytá (Horní Rokytá, otočka, has.zbroj., Dolní Rokytá, ObÚ, ranč, rozcestí), Dolní Krupá (3), Bílá Hlína, Klášter Hradiště nad Jizerou, Habr and Mnichovo Hradiště, Klášterská are on 427 (the 15:25 trip’s path round Horní Rokytá) and 738.",
   "769": "Carried by the Simutrans line 699: its afternoon trips Chotětov 13:10 and 15:10 → Doubravička → Mladá Boleslav are how the 699 buses (Mladá Boleslav 12:30 and 14:30 → Chotětov 13:07, 15:07) come back, 0–3 min later (2 of 3). The way back of 699 runs 769’s path, so Rokytovec, Malé Horky and Strenice, Horecká are on it."
  },
  "owner_checks": [
@@ -2122,7 +3067,7 @@
   ],
   [
    "737",
-   "Approximate: two hourly lines, 737 via Čistá (Mladá Boleslav :30, Bělá :30) and 737 direct (:00 / :00), 4 buses; the real minutes drift by 5–30 min (Mladá Boleslav 13:45, 14:15, 16:55, 17:20, 17:50; Bělá 14:10, 17:25; 13:50 and 13:20 are 20 min off, the 16:30 direct trip 30).",
+   "Approximate: two hourly lines, 737 via Čistá (Mladá Boleslav :30, Bělá :30; Mladá Boleslav 16:30 is the 737 + 412 round) and 737 direct (:00 / :00), 4 buses; the real minutes drift by 5–30 min (Mladá Boleslav 13:45, 14:15, 16:55, 17:20, 17:50; Bělá 14:10, 17:25; 13:50 and 13:20 are 20 min off, the 16:30 direct trip 30).",
    "Only 737 via Čistá hourly (2 buses, two fewer); the direct trips (Mladá Boleslav 14:15, 15:00, 16:00, 16:55, 17:50; Bělá 13:20, 14:10, 15:00, 16:30) listed, their stops are all on 737."
   ]
  ],
@@ -2223,13 +3168,55 @@
  "hubs": [],
  "sheet_intro": "Licences 260xxx, the Prague lines 315, 345, 403 and 412, and the long lines of the Liberecký and Královéhradecký kraj placed here. Most district lines are school-day single trips, each on one real afternoon round.",
  "sheet_good_to_know": [
-  "Eight lines run every 480 for stops no other line serves: 403, 405 Vrchlabí, 431 Stará Lysá, 540345, 700, 714 Sobotka, 720 Semily and 730.",
-  "699 → 769 at Chotětov and 734 → 733 at Sezemice are one Simutrans line each; 733 Turnov – Vlastibořice is a circuit.",
+  "Eight lines run every 480 for stops no other line serves: 403, 405 Vrchlabí, 431 Stará Lysá, 540345, 700, 714 Sobotka + 736, 720 Semily and 730.",
+  "Buses that run on as another line are one Simutrans line, on the card named in brackets: 699 → 769 (card 699), 734 → 733 (734, and 734 + 733 + 345), 717 with 733's Vlastibořice round (717), 737 + 412 (737), 315 + 738 (738), 712 + 732 (712), 731 + 712 (731), 732 + 737 (732), 726 + 766 (726), 733 + 345 (733), 714 Sobotka + 736 (714), 736 + 714 and 736 + 714 Dolní Bousov (736), 739 + 714 and 739 + 736 (739), 735 + 585 (735). Named only: 718 → 715 and 345 → 630 (Liberec).",
   "From Praha, Černý Most towards Turnov a bus leaves every hour at :15 (720, 700, 730)."
  ],
  "sheet_options": [
   "315 and 345 turning at Praha, Černý Most in 0 minutes instead of 3: one bus fewer each"
  ],
+ "ingame_changes": {
+  "title": "In the game: changes",
+  "lede": "Built lines to change in the game. The cards below have the values in their rows.",
+  "items": [
+   {
+    "card": "315",
+    "label": "315",
+    "lines": [
+     "Nothing to type on 315: its Simutrans line, stops and buses stay as built.",
+     "Its 13:35 short trip Mladá Boleslav → Mnichovo Hradiště, dopravní terminál is now typed as part of a new Simutrans line, 315 + 738 on card 738 (the bus goes on as 738 to Dolní Bukovina and back; not built yet): build it from that card."
+    ]
+   },
+   {
+    "card": "412",
+    "label": "412",
+    "lines": [
+     "Nothing to type on 412: its Simutrans line, stops and buses stay as built.",
+     "Two of its Praha – Mladá Boleslav short trips (Mladá Boleslav 14:30 → Praha, Praha 15:45 → Mladá Boleslav) are now typed as part of a new Simutrans line, 737 + 412 on card 737 (not built yet): build it from that card."
+    ]
+   },
+   {
+    "card": "712",
+    "label": "712",
+    "lines": [
+     "Your Simutrans line 712 stays as built (values, stops and buses).",
+     "New Simutrans line 712 + 732 on this card, every 480 (build it from the card): Bělá pod Bezdězem, Atmos 12:50 → Březovice, on at once as 732 13:15 to Bělá pod Bezdězem, Bezdědice, empty to Katusice, 712 13:40 back to Bělá, Atmos. 1 bus: 9545."
+    ]
+   },
+   {
+    "card": "714",
+    "label": "714",
+    "lines": [
+     "Your Simutrans line 714 stays as built.",
+     "Simutrans line 714 Sobotka becomes 714 Sobotka + 736: the bus no longer goes back from Kněžmost at 15:40 but runs on there as 736 at 15:00 to Mladá Boleslav (PID's vehicle block).",
+     "Kněžmost, náměstí on the way out (stand A1): becomes a timed stop, Every 480, Offset 275 (real 13:35).",
+     "Kněžmost, náměstí → Mladá Boleslav, autobusové stanoviště (stand A3): Offset 399 → 359 (real 15:40 → 15:00), and the stops of that leg are now 736's way: type them from the card's stop list.",
+     "Mladá Boleslav → Sobotka, škola (Offset 244) and Sobotka, škola → Kněžmost (Offset 309) stay. Bus 9512 stays.",
+     "The 15:40 from Kněžmost is now on 736 + 714 Dolní Bousov (card 736, not built yet)."
+    ]
+   }
+  ]
+ },
  "stations": [
   {
    "name": "Bakov nad Jizerou, železniční zastávka",
@@ -2241,6 +3228,7 @@
        "stand": "A1",
        "note": "PID stand A · 15 m north-east",
        "lines": [
+        "315 + 738 → Mnichovo Hradiště 13:52",
         "315 → Mnichovo Hradiště :02",
         "715 ends here",
         "739 ends here"
@@ -2250,7 +3238,9 @@
        "stand": "A2",
        "note": "",
        "lines": [
-        "739 → Kněžmost 13:01, 15:01, 17:01, 19:01"
+        "739 + 714 → Kněžmost 13:03",
+        "739 + 736 → Kněžmost 18:03",
+        "739 → Kněžmost 17:01, 15:01"
        ]
       }
      ]
@@ -2273,7 +3263,8 @@
        "stand": "B2",
        "note": "",
        "lines": [
-        "739 → Bělá pod Bezdězem 12:49, 14:49, 16:49, 18:49"
+        "739 + 714 → Bělá pod Bezdězem 14:57",
+        "739 → Bělá pod Bezdězem 16:49, 18:49"
        ]
       }
      ]
@@ -2385,13 +3376,17 @@
        "stand": "A1",
        "note": "one PID stand (a turning point): one row of bays · in the middle",
        "lines": [
-        "714 Sobotka → Sobotka 13:37",
+        "714 Sobotka + 736 → Sobotka 13:37",
         "714 ends here",
         "714 → Kněžmost, Srbsko 15:00, 19:00",
         "718 ends here",
+        "736 + 714 Dolní Bousov → Mladá Boleslav 14:40, 15:40",
+        "736 + 714 → Mladá Boleslav 14:05",
         "736 ends here",
-        "736 → Dolní Bousov 12:28, 14:28, 16:28, 18:28",
-        "736 → Mladá Boleslav 12:35, 14:35, 16:35, 18:35",
+        "736 → Dolní Bousov 16:28, 18:28",
+        "736 → Mladá Boleslav 16:35, 12:40",
+        "739 + 714 → Mladá Boleslav 13:35",
+        "739 + 736 → Mladá Boleslav 18:35",
         "739 ends here"
        ]
       },
@@ -2400,14 +3395,17 @@
        "note": "",
        "lines": [
         "718 → Sobotka :35",
-        "736 → Dolní Bousov 12:28, 14:28, 16:28, 18:28",
-        "739 → Bělá pod Bezdězem 12:35, 14:35, 16:35, 18:35"
+        "736 + 714 Dolní Bousov → Dolní Bousov 12:35",
+        "736 → Dolní Bousov 16:28, 18:28",
+        "739 + 714 → Bělá pod Bezdězem 14:43",
+        "739 → Bělá pod Bezdězem 16:35, 18:35"
        ]
       },
       {
        "stand": "A3",
        "note": "",
        "lines": [
+        "714 Sobotka + 736 → Mladá Boleslav 15:00",
         "714 → Mladá Boleslav 13:35, 17:35",
         "718 → Sobotka :35"
        ]
@@ -2436,6 +3434,7 @@
        "stand": "A1",
        "note": "PID stand A · 25 m west",
        "lines": [
+        "315 + 738 → Horní Bukovina 14:10",
         "315 → Praha :08",
         "345 → Praha :23",
         "427 → Mimoň 13:30, 15:30, 17:30, 19:30",
@@ -2446,7 +3445,10 @@
         "717 → Mnichovo Hradiště, dopravní terminál 13:03, 15:03, 17:03, 19:03",
         "718 → Mnichovo Hradiště",
         "721 → Český Dub",
+        "733 + 345 → Mladá Boleslav 13:53",
         "733 → Mnichovo Hradiště, dopravní terminál 13:43, 15:43, 17:43, 19:43",
+        "733 → Turnov 12:27, 14:27, 16:27, 18:27",
+        "734 + 733 + 345 → Mladá Boleslav 13:43",
         "738 → Mukařov 13:20, 15:20, 17:20, 19:20"
        ]
       },
@@ -2463,7 +3465,8 @@
        "stand": "A3",
        "note": "",
        "lines": [
-        "734 → Sezemice"
+        "734 + 733 + 345 → Sezemice 12:50",
+        "734 → Sezemice 15:15, 19:15"
        ]
       }
      ]
@@ -2478,24 +3481,27 @@
         "315 → Mnichovo Hradiště, dopravní terminál :13",
         "345 → Liberec :35",
         "715 Mnichovo Hradiště → Žďár 12:50, 14:50, 16:50, 18:50",
+        "715 → Žďár 12:00, 14:00, 16:00, 18:00",
+        "716 Sychrov → Mnichovo Hradiště, dopravní terminál 13:52, 15:52, 17:52, 19:52",
+        "716 → Boseň 13:10, 15:10, 17:10, 19:10",
         "717 → Turnov 12:55, 14:55, 16:55, 18:55",
         "718 → Kněžmost",
         "718 → Sobotka",
         "721 → Mnichovo Hradiště",
         "727 → Mnichovo Hradiště",
-        "733 → Turnov 12:27, 14:27, 16:27, 18:27",
-        "715 → Žďár 12:00, 14:00, 16:00, 18:00"
+        "733 → Turnov 12:27, 14:27, 16:27, 18:27"
        ]
       },
       {
        "stand": "B2",
        "note": "",
        "lines": [
+        "315 + 738 → Mnichovo Hradiště, dopravní terminál 14:03, 14:33",
         "345 ends here",
         "427 → Mimoň 13:30, 15:30, 17:30, 19:30",
         "427 → Mnichovo Hradiště, dopravní terminál 13:24, 15:24, 17:24, 19:24",
-        "738 → Mnichovo Hradiště, dopravní terminál 12:30, 14:30, 16:30, 18:30",
-        "738 → Mukařov 13:20, 15:20, 17:20, 19:20"
+        "734 + 733 + 345 ends here",
+        "738 → Mnichovo Hradiště, dopravní terminál 12:30, 14:30, 16:30, 18:30"
        ]
       },
       {
@@ -2560,5 +3566,8 @@
    "pid": "Řitonice,Domousnická",
    "real": true
   }
- ]
+ ],
+ "cross_trips": {
+  "585": "../nymbursko/data/derived/trips.json"
+ }
 }

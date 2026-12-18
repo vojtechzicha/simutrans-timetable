@@ -1,0 +1,97 @@
+# Claims check, Kladno town lines
+
+1. Trips within 3 min of slots of two legs: 0
+
+1b. Two typed departures for one bus (12:30-18:30): 6, not declared in config.json doubles: 0
+   OAZA -> Meta  14:26 601 Smečenská | 14:27 602 + 601: one real bus (14:27 225601/311)
+   OAZA -> Meta  16:26 601 Smečenská | 16:27 602 + 601: no real bus
+   OAZA -> Meta  18:26 601 Smečenská | 18:27 602 + 601: no real bus
+   náměstí Svobody -> gymnasium  13:04 602 + 601 | 13:06 601 Smečenská: one real bus (13:05 225601/308)
+   náměstí Svobody -> gymnasium  15:04 602 + 601 | 15:06 601 Smečenská: one real bus (15:05 225601/316)
+   náměstí Svobody -> gymnasium  17:04 602 + 601 | 17:06 601 Smečenská: one real bus (17:06 225601/260)
+
+2. Typed slots 13:00-19:00 with no real bus leaving that stop within 3 min, inside the line's own window: 5
+   601 Smečenská from OAZA 15:36   (the real trip starts at Okrsek 0 15:40)
+   601 Smečenská from OAZA 16:26   (602 + 601 leaves at 16:27 on the same road, with no real bus either; the real trip starts at Okrsek 0 16:30)
+   601 Smečenská from OAZA 16:46   (the real trip starts at Okrsek 0 16:50)
+   602 from Ronovka 16:00
+   605 from Okrsek 0 15:41
+   outside the window (the pattern repeating beyond the hours it stands for): 76
+   601 Rakovnická from Okrsek 0 14:00
+   601 Rakovnická from Okrsek 0 14:20
+   601 Rakovnická from Okrsek 0 18:00
+   601 Rakovnická from Okrsek 0 18:20
+   601 Rakovnická from Rakovnická 14:28
+   601 Rakovnická from Rakovnická 18:28
+   601 Smečenská from OAZA 13:36
+   601 Smečenská from OAZA 14:04
+   601 Smečenská from OAZA 14:26   (the real bus at 14:27 is the 602 + 601 bus, which leaves at 14:27 on the same road)
+   601 Smečenská from OAZA 14:46
+   601 Smečenská from OAZA 17:36
+   601 Smečenská from OAZA 18:04
+   601 Smečenská from OAZA 18:26   (602 + 601 leaves at 18:27 on the same road, with no real bus either)
+   601 Smečenská from OAZA 18:46
+   601 Smečenská from Smečenská 14:09
+   601 Smečenská from Smečenská 14:59
+   601 Smečenská from Smečenská 18:09
+   601 Smečenská from Smečenská 18:44
+   601 Smečenská from Smečenská 18:59
+   602 from Ronovka 18:24
+   602 from Ronovka 18:36
+   602 from náměstí Svobody 18:29
+   602 from náměstí Svobody 18:53
+   602 + 601 from OAZA 16:27   (601 Smečenská leaves at 16:26 on the same road, with no real bus either)
+   602 + 601 from OAZA 17:27
+   602 + 601 from OAZA 18:27   (601 Smečenská leaves at 18:26 on the same road, with no real bus either)
+   602 + 601 from náměstí Svobody 16:49
+   602 + 601 from náměstí Svobody 17:49
+   603 from V.Lanny 17:24
+   603 from V.Lanny 18:36
+   603 hřbitovy from OAZA 18:42
+   603 hřbitovy from hřbitovy 18:10   (the real trip starts at V.Lanny 18:14)
+   604 from Dvorská 13:37
+   604 from Dvorská 18:17
+   604 from U zvonečku 13:05
+   604 from U zvonečku 17:45
+   604 from U zvonečku 18:25   (the real trip starts at náměstí Svobody 18:33)
+   604 náměstí Svobody from Dvorská 13:17
+   604 náměstí Svobody from Dvorská 18:37
+   604 náměstí Svobody from náměstí Svobody 18:13
+   604 náměstí Svobody from náměstí Svobody 18:53
+   605 from Okrsek 0 13:11
+   605 from Okrsek 0 13:26
+   605 from Okrsek 0 13:41
+   605 from Okrsek 0 13:56
+   605 from Okrsek 0 14:11
+   605 from Okrsek 0 14:26
+   605 from Okrsek 0 14:41
+   605 from Okrsek 0 14:56
+   605 from Okrsek 0 15:11
+   605 from Okrsek 0 15:26
+   605 from Okrsek 0 17:56
+   605 from Okrsek 0 18:56
+   605 from aquapark 13:14
+   605 from aquapark 13:29
+   605 from aquapark 13:44
+   605 from aquapark 13:59
+   605 from aquapark 14:14
+   605 from aquapark 14:29
+   605 from aquapark 14:44
+   605 from aquapark 14:59
+   605 from aquapark 15:14
+   605 from aquapark 15:29
+   605 from aquapark 17:44
+   605 from aquapark 18:44
+   605 from aquapark 18:59
+   606 from OAZA 18:48
+   609 from Barré 18:48
+   609 from Tylova 18:24
+   610 from tržnice 18:35
+   612 from Belgická 13:22
+   612 from Belgická 14:22
+   612 from náměstí Svobody 13:57
+   612 from náměstí Svobody 18:57
+   614 from Belgická 14:07
+   614 from Dříň 17:43   (the real bus at 17:43 ends at náměstí Svobody)
+
+3. Schedule entries per Simutrans line (limit 255): largest ('614', 99)

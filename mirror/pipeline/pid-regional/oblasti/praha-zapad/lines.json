@@ -8,16 +8,17 @@
     "Kosoř",
     "Praha, Nádraží Radotín"
    ],
-   "note": "Praha, Zličín – Chrášťany – Jinočany – Dobříč – Tachlovice – Chýnice – Vysoký Újezd, Kuchař – Roblín, Kuchařík – Choteč – Třebotov – Kosoř – Praha, Nádraží Radotín. Every 2 hours by one bus: Zličín :18 at odd hours (13:18, 15:18, 17:18, 19:19), Radotín :13 at even hours (10:13–20:13), exact. Off the pattern: Zličín 8:48, 12:18; Radotín 5:43, 7:13; Kosoř 4:26 and Tachlovice 22:37 (stops on the path of 309).",
+   "note": "Praha, Zličín – Chrášťany – Jinočany – Dobříč – Tachlovice – Chýnice – Vysoký Újezd, Kuchař – Roblín, Kuchařík – Choteč – Třebotov – Kosoř – Praha, Nádraží Radotín. Every 2 hours by one bus: Zličín :18 at odd hours (13:18, 15:18, 17:18, 19:19), Radotín :13 at even hours (10:13–20:13), exact. Off the pattern: Zličín 8:48, 12:18; Radotín 5:43, 7:13; Kosoř 4:26 and Tachlovice 22:37 (stops on the path of 309). The 16:13 and 18:13 from Radotín are 419 buses from the Mokropsy circle (Černošice 15:45, 17:45; the same on 2 Nov, 3 Nov and 15 Dec): Simutrans line 419 + 309, on this card, with the 17:18 and 19:19 back.",
    "sim": [
     {
      "name": "309",
-     "every": 120,
+     "every": 480,
      "legs": [
       {
        "fr": "Praha, Zličín",
        "to": "Praha, Nádraží Radotín",
        "at": [
+        "13:18",
         "15:18"
        ]
       },
@@ -25,11 +26,155 @@
        "fr": "Praha, Nádraží Radotín",
        "to": "Praha, Zličín",
        "at": [
-        "16:13"
+        "12:13",
+        "14:13"
        ]
       }
      ],
-     "why": "Zličín :18 at odd hours → Jinočany, Tachlovice, Chýnice, Vysoký Újezd, Kuchař, Roblín, Kuchařík, Choteč, Třebotov, Kosoř → Nádraží Radotín, 52 min; Radotín :13 at even hours back the same way, 51 min. One bus (3 min at Radotín, 14 at Zličín)."
+     "why": "Praha, Zličín 13:18 and 15:18 → Praha, Nádraží Radotín, Radotín 12:13 and 14:13 back, on the real minutes, every 480; the buses of 16:13 / 17:18 and 18:13 / 19:19 come from 419 (419 + 309)."
+    },
+    {
+     "name": "419 + 309",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Černošice, železniční zastávka",
+       "to": "Černošice, železniční zastávka",
+       "at": [
+        "15:45",
+        "17:45"
+       ],
+       "lines": [
+        "419"
+       ],
+       "rt": 17,
+       "stops": [
+        "Černošice, železniční zastávka",
+        "Černošice, Kladenská",
+        "Černošice, Centrum Vráž",
+        "Černošice, u transformátoru",
+        "Černošice, Javorová",
+        "Černošice, Na Ladech",
+        "Černošice, u kamenného mostu",
+        "Černošice, Masopustní náměstí",
+        "Černošice, Mokropsy železniční zastávka",
+        "Černošice, škola",
+        "Černošice, Centrum Vráž",
+        "Černošice, Kladenská",
+        "Černošice, železniční zastávka"
+       ],
+       "window": [
+        "15:45",
+        "17:46"
+       ]
+      },
+      {
+       "fr": "Černošice, železniční zastávka",
+       "to": "Praha, Nádraží Radotín",
+       "untimed": true,
+       "rt": 7,
+       "stops": [
+        "Černošice, železniční zastávka",
+        "Praha, Nádraží Radotín"
+       ],
+       "empty": true
+      },
+      {
+       "fr": "Praha, Nádraží Radotín",
+       "to": "Praha, Zličín",
+       "at": [
+        "16:13",
+        "18:13"
+       ],
+       "lines": [
+        "309"
+       ],
+       "rt": 51,
+       "stops": [
+        "Praha, Nádraží Radotín",
+        "Praha, Otínská",
+        "Praha, Zderazská",
+        "Kosoř, rozcestí",
+        "Kosoř",
+        "Třebotov, pomník",
+        "Třebotov, sanatorium",
+        "Třebotov",
+        "Choteč",
+        "Roblín, Kuchařík",
+        "Vysoký Újezd, Kuchař, Ke Hřišti",
+        "Chýnice, pod radnicí",
+        "Tachlovice, Jakubská náves",
+        "Dobříč",
+        "Jinočany, nádraží",
+        "Jinočany, náměstí",
+        "Jinočany, Žižkova",
+        "Chrášťany [PZ]",
+        "Chrášťany, Protherm",
+        "Chrášťany, Scania-Label",
+        "Praha, Depo Zličín",
+        "Praha, Zličín"
+       ],
+       "window": [
+        "16:13",
+        "18:14"
+       ],
+       "lay": 1
+      },
+      {
+       "fr": "Praha, Zličín",
+       "to": "Praha, Nádraží Radotín",
+       "at": [
+        "17:18",
+        "19:19"
+       ],
+       "lines": [
+        "309"
+       ],
+       "rt": 52,
+       "stops": [
+        "Praha, Zličín",
+        "Praha, Depo Zličín",
+        "Chrášťany, Scania-Label",
+        "Chrášťany, Protherm",
+        "Chrášťany [PZ]",
+        "Jinočany, Žižkova",
+        "Jinočany, náměstí",
+        "Jinočany, nádraží",
+        "Dobříč",
+        "Tachlovice, Jakubská náves",
+        "Chýnice, pod radnicí",
+        "Vysoký Újezd, Kuchař, Ke Hřišti",
+        "Roblín, Kuchařík",
+        "Choteč",
+        "Třebotov",
+        "Třebotov, sanatorium",
+        "Třebotov, pomník",
+        "Kosoř, rozcestí",
+        "Kosoř",
+        "Praha, Nýrská",
+        "Praha, Zderazská",
+        "Praha, Otínská",
+        "Praha, Nádraží Radotín"
+       ],
+       "window": [
+        "17:18",
+        "19:20"
+       ]
+      },
+      {
+       "fr": "Praha, Nádraží Radotín",
+       "to": "Černošice, železniční zastávka",
+       "untimed": true,
+       "rt": 10,
+       "stops": [
+        "Praha, Nádraží Radotín",
+        "Černošice, železniční zastávka"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "Two buses, as the real ones run (live map of 2 Nov, 3 Nov and 15 Dec: 9562 and 9823): the 419 Mokropsy circle from Černošice, železniční zastávka at 15:45 and 17:45 (17 min), empty to Praha, Nádraží Radotín, 309 at 16:13 and 18:13 → Zličín (51 min), 309 at 17:18 and 19:19 back → Radotín (52 min), then empty to Černošice. Every 480 with two slots.",
+     "stop_list": true
     }
    ]
   },
@@ -206,10 +351,10 @@
     "Vestec, obecní úřad",
     "Jesenice, Belnická"
    ],
-   "note": "Praha, Opatov – Šeberov – Hrnčíře – Jesenice, Zdiměřice – Vestec – Jesenice – Jesenice, Belnická. Every 30 all afternoon: Opatov :03 / :33 (until 16:00 the trips start at Praha, Volha, :22 / :52), Belnická :01 / :31, exact. Modelled Opatov – Belnická; the Volha – Opatov part is in Prague (Prague bus sheet). About a third of the buses go on at Opatov as 331 and back (13 of 38).",
+   "note": "Praha, Opatov – Šeberov – Hrnčíře – Jesenice, Zdiměřice – Vestec – Jesenice – Jesenice, Belnická. Every 30 all afternoon: Opatov :03 / :33 (until 16:00 the trips start at Praha, Volha, :22 / :52), Belnická :01 / :31, exact. Modelled Opatov – Belnická; the Volha – Opatov part is in Prague (Prague bus sheet). About a third of the buses go on at Opatov as 331 and back (13 of 38). At Opatov the buses of 326, 327 and 331 come in as one line and leave as another after 10–50 min, the same trips every day (live map of 2 Nov, 3 Nov and 15 Dec): the three are one Simutrans line, 326 + 327 + 331, on card 326.",
    "sim": [
     {
-     "name": "326",
+     "name": "326 + 327 + 331",
      "every": 30,
      "legs": [
       {
@@ -217,6 +362,9 @@
        "to": "Jesenice, Belnická",
        "at": [
         3
+       ],
+       "lines": [
+        "326"
        ]
       },
       {
@@ -224,10 +372,54 @@
        "to": "Praha, Opatov",
        "at": [
         1
+       ],
+       "lines": [
+        "326"
+       ]
+      },
+      {
+       "fr": "Praha, Opatov",
+       "to": "Jesenice [PZ]",
+       "at": [
+        13
+       ],
+       "lines": [
+        "327"
+       ]
+      },
+      {
+       "fr": "Jesenice [PZ]",
+       "to": "Praha, Opatov",
+       "at": [
+        16
+       ],
+       "lines": [
+        "327"
+       ]
+      },
+      {
+       "fr": "Praha, Opatov",
+       "to": "Dolní Břežany, Zálepy",
+       "at": [
+        23
+       ],
+       "lines": [
+        "331"
+       ]
+      },
+      {
+       "fr": "Dolní Břežany, Zálepy",
+       "to": "Praha, Opatov",
+       "at": [
+        17
+       ],
+       "lines": [
+        "331"
        ]
       }
      ],
-     "why": "Opatov :03 / :33 → Šeberov, Hrnčíře, Zdiměřice, Vestec → Jesenice, Belnická, 21 min; Belnická :01 / :31 back, 21 min. 2 buses."
+     "stop_list": true,
+     "why": "One circuit of the three Opatov lines, as their buses run (live map of 2 Nov, 3 Nov and 15 Dec: a bus comes in as one line and leaves as the next, e.g. 4147 326 12:49 → 327 14:13 → 331 15:23 → 327 17:43 → 326 19:03; 326 → 327 at 13:46, 14:45, 15:48 every day): Opatov :03 / :33 → Jesenice, Belnická as 326 and back, Opatov :13 / :43 → Jesenice as 327 and back, Opatov :23 / :53 → Dolní Břežany, Zálepy as 331 and back. Every 30."
     }
    ]
   },
@@ -237,30 +429,11 @@
     "Jesenice, Zdiměřice, sportovní areál",
     "Jesenice [PZ]"
    ],
-   "note": "Praha, Opatov – Hrnčíře – Jesenice, Zdiměřice – Kocanda – Osnice – Jesenice [PZ]. Every 30 all afternoon: Opatov :13 / :43, Jesenice :16 / :46, exact; the buses turn at Opatov in 1 min (:12 → :13), as modelled.",
-   "sim": [
-    {
-     "name": "327",
-     "every": 30,
-     "legs": [
-      {
-       "fr": "Praha, Opatov",
-       "to": "Jesenice [PZ]",
-       "at": [
-        13
-       ]
-      },
-      {
-       "fr": "Jesenice [PZ]",
-       "to": "Praha, Opatov",
-       "at": [
-        16
-       ]
-      }
-     ],
-     "why": "Opatov :13 / :43 → Hrnčíře, Zdiměřice, Canadian School, Kocanda, Osnice → Jesenice [PZ], 26 min; Jesenice :16 / :46 back by the same loop, 26 min. 2 buses (1 min at Opatov as in the timetable, 7 at Jesenice)."
-    }
-   ]
+   "note": "Praha, Opatov – Hrnčíře – Jesenice, Zdiměřice – Kocanda – Osnice – Jesenice [PZ]. Every 30 all afternoon: Opatov :13 / :43, Jesenice :16 / :46, exact; the buses turn at Opatov in 1 min (:12 → :13), as modelled. At Opatov the buses of 326, 327 and 331 come in as one line and leave as another after 10–50 min, the same trips every day (live map of 2 Nov, 3 Nov and 15 Dec): the three are one Simutrans line, 326 + 327 + 331, on card 326.",
+   "sim": [],
+   "game_todo": {
+    "100327 Praha,Opatov-Jesenice": "not needed: 327 runs on 326 + 327 + 331 (card 326); delete it"
+   }
   },
   "331": {
    "core": [
@@ -268,30 +441,11 @@
     "Dolní Břežany, obecní úřad",
     "Dolní Břežany, Zálepy"
    ],
-   "note": "Praha, Opatov – Hrnčíře – Zlatníky-Hodkovice – Dolní Břežany – Ohrobec – Dolní Břežany, Zálepy. Every 30 all afternoon: Opatov :23 / :53 (13:53–18:53), Zálepy :17 / :47, exact. Out by the direct road (32 min), back via Zlatníky-Hodkovice, Inovační and Vestec, obchodní centrum and BIOCEV (45 min); the 12:29 and 13:14 trips that go out that way are off the pattern.",
-   "sim": [
-    {
-     "name": "331",
-     "every": 30,
-     "legs": [
-      {
-       "fr": "Praha, Opatov",
-       "to": "Dolní Břežany, Zálepy",
-       "at": [
-        23
-       ]
-      },
-      {
-       "fr": "Dolní Břežany, Zálepy",
-       "to": "Praha, Opatov",
-       "at": [
-        17
-       ]
-      }
-     ],
-     "why": "Opatov :23 / :53 → Zlatníky-Hodkovice, Dolní Břežany, obecní úřad, Ohrobec → Zálepy, 32 min; Zálepy :17 / :47 back via Inovační, Vestec, obchodní centrum, BIOCEV, 45 min. 4 buses (22 min at Zálepy, 21 at Opatov)."
-    }
-   ]
+   "note": "Praha, Opatov – Hrnčíře – Zlatníky-Hodkovice – Dolní Břežany – Ohrobec – Dolní Břežany, Zálepy. Every 30 all afternoon: Opatov :23 / :53 (13:53–18:53), Zálepy :17 / :47, exact. Out by the direct road (32 min), back via Zlatníky-Hodkovice, Inovační and Vestec, obchodní centrum and BIOCEV (45 min); the 12:29 and 13:14 trips that go out that way are off the pattern. At Opatov the buses of 326, 327 and 331 come in as one line and leave as another after 10–50 min, the same trips every day (live map of 2 Nov, 3 Nov and 15 Dec): the three are one Simutrans line, 326 + 327 + 331, on card 326.",
+   "sim": [],
+   "game_todo": {
+    "100331 Praha,Opatov-Dolní Břežany,Zálepy": "not needed: 331 runs on 326 + 327 + 331 (card 326); delete it"
+   }
   },
   "334": {
    "core": [
@@ -332,17 +486,17 @@
     "Hostivice, Ve Vilkách",
     "Jeneč, Lidická"
    ],
-   "note": "Praha, Zličín – Chýně – Hostivice, Břve – Hostivice, centrum – Hostivice, Ve Vilkách – Jeneč, Lidická. Every 20 to Jeneč from 14:53 to 17:13 (Zličín :13 / :33 / :53), back from Jeneč :07 / :27 / :47 (15:06–17:47), the buses turning at Jeneč in 3 min; until 12:07 hourly to Hostivice, Ve Vilkách only (Zličín :20, Ve Vilkách :07); in the evening the 19:30 still runs to Jeneč, the 20:22 and 21:22 to Ve Vilkách. Modelled at the every-20 peak. Off the pattern: the midday and evening trips and 13:05, 13:29, 13:59, 14:28 (every 30 before the peak).",
+   "note": "Praha, Zličín – Chýně – Hostivice, Břve – Hostivice, centrum – Hostivice, Ve Vilkách – Jeneč, Lidická. Every 20 to Jeneč from 14:53 to 17:13 (Zličín :13 / :33 / :53), back from Jeneč :07 / :27 / :47 (15:06–17:47), the buses turning at Jeneč in 3 min; until 12:07 hourly to Hostivice, Ve Vilkách only (Zličín :20, Ve Vilkách :07); in the evening the 19:30 still runs to Jeneč, the 20:22 and 21:22 to Ve Vilkách. Modelled at the every-20 peak. One of the three buses an hour (Jeneč :27 → Zličín :58) goes on at Zličín as 347 to Chýně, nádraží at :03 and comes back from Chýně as 336 at :53 (15:03–18:03, all four, and 19:10): it is one Simutrans line with 347's Chýně trips, 336 Chýně, on this card (336 has 17 stops, the Chýně trips 10). Off the pattern: the midday and evening trips and 13:05, 13:29, 13:59, 14:28 (every 30 before the peak). At Zličín the 347 Hostivice buses go on as 336 (:07 → :13, 15:07, 16:07, 17:07 every day), 336 buses go on as 358 and 358 buses as 347: one Simutrans line, 347 + 336 + 358, on card 347 (336's :33 stays on 336).",
    "sim": [
     {
      "name": "336",
-     "every": 20,
+     "every": 60,
      "legs": [
       {
        "fr": "Praha, Zličín",
        "to": "Jeneč, Lidická",
        "at": [
-        13
+        33
        ]
       },
       {
@@ -353,7 +507,55 @@
        ]
       }
      ],
-     "why": "Zličín :13 / :33 / :53 → Chýně, Hostivice, Břve, Hostivice, centrum, Ve Vilkách → Jeneč, Lidická, 31 min; Jeneč :07 / :27 / :47 back via Jeneč, 31 min."
+     "why": "Zličín :13 / :33 → Chýně, Hostivice, Břve, Hostivice, centrum, Ve Vilkách → Jeneč, Lidická, 31 min; Jeneč :07 / :47 back via Jeneč, 31 min. The third bus an hour (Zličín :53, Jeneč :27) is 336 Chýně."
+    },
+    {
+     "name": "336 Chýně",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Praha, Zličín",
+       "to": "Jeneč, Lidická",
+       "at": [
+        53
+       ]
+      },
+      {
+       "fr": "Jeneč, Lidická",
+       "to": "Praha, Zličín",
+       "at": [
+        27
+       ]
+      },
+      {
+       "fr": "Praha, Zličín",
+       "to": "Chýně, nádraží",
+       "at": [
+        3
+       ],
+       "lines": [
+        "347"
+       ],
+       "notvia": [
+        "Hostivice, nádraží"
+       ]
+      },
+      {
+       "fr": "Chýně, nádraží",
+       "to": "Praha, Zličín",
+       "at": [
+        32
+       ],
+       "lines": [
+        "347"
+       ],
+       "notvia": [
+        "Hostivice, nádraží"
+       ]
+      }
+     ],
+     "why": "One line with 347's Chýně short trips, as the real buses run: Zličín :53 → Jeneč, Lidická as 336 (31 min), Jeneč :27 → Zličín (31 min), 5 min there, on as 347 at :03 → Chrášťany → Chýně, nádraží (12 min), Chýně :32 → Zličín (15 min), 6 min there, on as 336 at :53. Every 60, 2 buses, each going round in 2 hours (on the live map of 15 Dec, 1442 and 8808 take turns, 15:03–19:10).",
+     "stop_list": true
     }
    ]
   },
@@ -674,10 +876,10 @@
     "Chýně, nádraží",
     "Hostivice, nádraží"
    ],
-   "note": "Praha, Zličín – Chrášťany – Chýně – Chýně, nádraží – Hostivice – Hostivice, nádraží. Hourly all day: Zličín :43 (:50 before 13:00 and after 18:00), Hostivice, nádraží :38. From 15:03 to 18:32 one bus runs short trips Zličín :03 → Chýně, nádraží, :32 back, so Zličín – Chýně is every 30. Two Simutrans lines, 347 and 347 Chýně. Listed: the Motol trips Zličín 8:50 → Praha, Motol and Motol 14:19 → Zličín; their Hostivice, Nouzov, Palouky and Průmyslová are on 365 and 386 (Kladensko sheet, about every 15 minutes), their Prague stops on the Prague bus sheet. Off the pattern: Zličín 12:50, 18:50, 19:52 and the late Hostivice, Břve trips.",
+   "note": "Praha, Zličín – Chrášťany – Chýně – Chýně, nádraží – Hostivice – Hostivice, nádraží. Hourly all day: Zličín :43 (:50 before 13:00 and after 18:00), Hostivice, nádraží :38. From 15:03 to 18:32 short trips run Zličín :03 → Chýně, nádraží, :32 back, so Zličín – Chýně is every 30. Their buses are 336 buses from Jeneč, which go back to Jeneč as 336 after each: those trips are typed on card 336, Simutrans line 336 Chýně. Listed: the Motol trips Zličín 8:50 → Praha, Motol and Motol 14:19 → Zličín; their Hostivice, Nouzov, Palouky and Průmyslová are on 365 and 386 (Kladensko sheet, about every 15 minutes), their Prague stops on the Prague bus sheet. Off the pattern: Zličín 12:50, 18:50, 19:52 and the late Hostivice, Břve trips. At Zličín the 347 Hostivice buses go on as 336 (:07 → :13, 15:07, 16:07, 17:07 every day), 336 buses go on as 358 and 358 buses as 347: one Simutrans line, 347 + 336 + 358, on card 347 (336's :33 stays on 336).",
    "sim": [
     {
-     "name": "347",
+     "name": "347 + 336 + 358",
      "every": 60,
      "legs": [
       {
@@ -685,6 +887,9 @@
        "to": "Hostivice, nádraží",
        "at": [
         43
+       ],
+       "lines": [
+        "347"
        ]
       },
       {
@@ -692,37 +897,54 @@
        "to": "Praha, Zličín",
        "at": [
         38
-       ]
-      }
-     ],
-     "why": "Zličín :43 → Chýně, nádraží, Chýně, Pivovarský dvůr, Hostivice, Litovice, Hostivice, centrum → Hostivice, nádraží, 26 min; Hostivice :38 back, 29 min. 2 buses (36 min at Zličín, 29 at Hostivice)."
-    },
-    {
-     "name": "347 Chýně",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Praha, Zličín",
-       "to": "Chýně, nádraží",
-       "notvia": [
-        "Hostivice, nádraží"
        ],
-       "at": [
-        3
+       "lines": [
+        "347"
        ]
       },
       {
-       "fr": "Chýně, nádraží",
-       "to": "Praha, Zličín",
-       "notvia": [
-        "Hostivice, nádraží"
-       ],
+       "fr": "Praha, Zličín",
+       "to": "Jeneč, Lidická",
        "at": [
-        32
+        13
+       ],
+       "lines": [
+        "336"
+       ]
+      },
+      {
+       "fr": "Jeneč, Lidická",
+       "to": "Praha, Zličín",
+       "at": [
+        47
+       ],
+       "lines": [
+        "336"
+       ]
+      },
+      {
+       "fr": "Praha, Zličín",
+       "to": "Rudná, Hořelice",
+       "at": [
+        23
+       ],
+       "lines": [
+        "358"
+       ]
+      },
+      {
+       "fr": "Rudná, Hořelice",
+       "to": "Praha, Zličín",
+       "at": [
+        1
+       ],
+       "lines": [
+        "358"
        ]
       }
      ],
-     "why": "The afternoon short trips: Zličín :03 → Chýně, nádraží, 12 min; Chýně :32 back, 15 min. One bus, the real 15:03–18:47 run."
+     "stop_list": true,
+     "why": "One circuit, as the buses run at Zličín (live map of 2 Nov, 3 Nov and 15 Dec: 347 from Hostivice :07 → 336 :13 at 15:07, 16:07, 17:07 every day; 336 → 358 and 358 → 347, e.g. 8836 358 14:32 → 347 14:43 → 336 16:13): Zličín :43 → Hostivice as 347 and back (:38), Zličín :13 → Jeneč, Lidická as 336 and back (:47), Zličín :23 → Rudná, Hořelice as 358 and back (:01). Every 60."
     }
    ]
   },
@@ -876,30 +1098,11 @@
     "Chýně, Na Vyhlídce",
     "Rudná, Hořelice"
    ],
-   "note": "Praha, Zličín – Chýně, Pivovarský dvůr – Chýně, nádraží – Chýně, Na Vyhlídce – Rudná, Hořelice. An afternoon line: Zličín :23 (13:20, 14:14, 15:23, 16:23, 17:23, 18:30), Rudná, Hořelice :01 (14:05, 15:00, 16:01, 17:01), and two trips each way in the morning peak. The real buses also run 249 from Zličín (the chain test: 5 of 7 arrivals go on as 249).",
-   "sim": [
-    {
-     "name": "358",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Praha, Zličín",
-       "to": "Rudná, Hořelice",
-       "at": [
-        23
-       ]
-      },
-      {
-       "fr": "Rudná, Hořelice",
-       "to": "Praha, Zličín",
-       "at": [
-        1
-       ]
-      }
-     ],
-     "why": "Zličín :23 → Chýně, Pivovarský dvůr, Chýně, nádraží, Chýně, Na Vyhlídce → Rudná, Hořelice, 23 min; Hořelice :01 back, 27 min."
-    }
-   ]
+   "note": "Praha, Zličín – Chýně, Pivovarský dvůr – Chýně, nádraží – Chýně, Na Vyhlídce – Rudná, Hořelice. An afternoon line: Zličín :23 (13:20, 14:14, 15:23, 16:23, 17:23, 18:30), Rudná, Hořelice :01 (14:05, 15:00, 16:01, 17:01), and two trips each way in the morning peak. The real buses also run 249 from Zličín (the chain test: 5 of 7 arrivals go on as 249). At Zličín the 347 Hostivice buses go on as 336 (:07 → :13, 15:07, 16:07, 17:07 every day), 336 buses go on as 358 and 358 buses as 347: one Simutrans line, 347 + 336 + 358, on card 347 (336's :33 stays on 336).",
+   "sim": [],
+   "game_todo": {
+    "100358 Praha,Zličín-Rudná,Hořelice": "not needed: 358 runs on 347 + 336 + 358 (card 347); delete it"
+   }
   },
   "359": {
    "core": [
@@ -940,7 +1143,7 @@
     "Slapy, Motorest",
     "Štěchovice, Třebenice"
    ],
-   "note": "Praha, Smíchovské nádraží – Zbraslav – Davle – Štěchovice – Slapy – Štěchovice, Třebenice. Two Simutrans lines. 390 runs to Třebenice hourly from 15:25 (Smíchovské nádraží :25, Třebenice :11; 13:35 and 14:35 run 10 minutes later, 17:06 back 5 minutes earlier), timed in the hours of its own pattern, 15:00–17:00. 390 Štěchovice is the short working that turns at Štěchovice: Smíchovské nádraží 13:55, 15:35, 16:35, 17:35 and Štěchovice 13:55, 14:35, 15:35, 17:35, four each way and hourly at :35 from 15:35. It is modelled every 2 hours (15:35 and 17:35 exact both ways) because Štěchovice has no 16:35 departure for an hourly pattern to stand on. Off the pattern: on 390 Smíchovské nádraží 14:35 and 18:40, Třebenice 13:56; on 390 Štěchovice 13:55 both ways, Smíchovské nádraží 16:35 and Štěchovice 14:35. The short trips’ buses run 440 between them (9 of 9 short departures follow a 440 arrival). Pooling 390 Štěchovice with 440 is an option (not applied), since its buses wait about 85 minutes at each end.",
+   "note": "Praha, Smíchovské nádraží – Zbraslav – Davle – Štěchovice – Slapy – Štěchovice, Třebenice. 390 runs to Třebenice hourly from 15:25 (Smíchovské nádraží :25, Třebenice :11; 13:35 and 14:35 run 10 minutes later, 17:06 back 5 minutes earlier), timed in the hours of its own pattern, 15:00–17:00. The short working that turns at Štěchovice (Smíchovské nádraží 15:35, 16:35, 17:35; Štěchovice 15:35, 17:35) runs through with 440, the Masečín shuttle: every short trip out goes on at Štěchovice as 440 at :12, and the 15:35 and 17:35 back to Prague are the buses of the 440 rounds :12 / :25 before them (PID's vehicle blocks of 15 Dec; on the live map 1128, 1125, 1144, 1131). So 390 Štěchovice and 390 Masečín are one line each with 440, on this card (440 has 4 stops). Off the pattern: on 390 Smíchovské nádraží 14:35 and 18:40, Třebenice 13:56; the short trips Smíchovské nádraží 13:55 → Štěchovice and Štěchovice 14:35 → back (one bus, no 440 between), and Štěchovice 13:55 → Smíchovské nádraží, the one 437 bus from Nový Knín that goes on as 390 (437 arrives 13:42).",
    "sim": [
     {
      "name": "390",
@@ -970,12 +1173,16 @@
     {
      "name": "390 Štěchovice",
      "every": 120,
+     "window": [
+      "16:00",
+      "18:00"
+     ],
      "legs": [
       {
        "fr": "Praha, Smíchovské nádraží",
        "to": "Štěchovice",
        "at": [
-        "15:35"
+        "16:35"
        ],
        "notvia": [
         "Štěchovice, Třebenice"
@@ -983,20 +1190,90 @@
       },
       {
        "fr": "Štěchovice",
+       "to": "Štěchovice, Masečín",
+       "at": [
+        "17:12"
+       ],
+       "lines": [
+        "440"
+       ]
+      },
+      {
+       "fr": "Štěchovice, Masečín",
+       "to": "Štěchovice",
+       "at": [
+        "17:25"
+       ],
+       "lines": [
+        "440"
+       ]
+      },
+      {
+       "fr": "Štěchovice",
        "to": "Praha, Smíchovské nádraží",
        "at": [
-        "15:35"
+        "17:35"
        ],
        "notvia": [
         "Štěchovice, Třebenice"
        ]
       }
      ],
+     "why": "One line with 440, as the real buses run: Smíchovské nádraží :35 in even hours → Zbraslav, Davle → Štěchovice (35 min), 2 min there, on as 440 at :12 → Nad Horou → Masečín (7 min), Masečín :25 → Štěchovice (7 min), 3 min there, on as 390 at :35 → Smíchovské nádraží (34 min). Every 120, one bus: 16:35 → 17:12 → 17:25 → 17:35 is one real bus, and so is 15:12 → 15:25 → 15:35.",
+     "stop_list": true
+    },
+    {
+     "name": "390 Masečín",
+     "every": 120,
      "window": [
-      "15:00",
-      "17:00"
+      "17:00",
+      "19:00"
      ],
-     "why": "Smíchovské nádraží :35 odd hours → Zbraslav, Davle → Štěchovice, 35 min; Štěchovice :35 odd hours → Smíchovské nádraží, 34 min. 15:35 and 17:35 are real both ways (window 15:00–17:00 by hand). An hourly pattern would have no real Štěchovice departure at 16:35 and fails Step 4. 2 buses, with about 85 min of waiting at each end."
+     "legs": [
+      {
+       "fr": "Praha, Smíchovské nádraží",
+       "to": "Štěchovice",
+       "at": [
+        "17:35"
+       ],
+       "notvia": [
+        "Štěchovice, Třebenice"
+       ]
+      },
+      {
+       "fr": "Štěchovice",
+       "to": "Štěchovice, Masečín",
+       "at": [
+        "18:12"
+       ],
+       "lines": [
+        "440"
+       ]
+      },
+      {
+       "fr": "Štěchovice, Masečín",
+       "to": "Štěchovice",
+       "at": [
+        "18:25"
+       ],
+       "lines": [
+        "440"
+       ]
+      },
+      {
+       "fr": "Štěchovice",
+       "to": "Praha, Smíchovské nádraží",
+       "untimed": true,
+       "rt": 30,
+       "stops": [
+        "Štěchovice",
+        "Praha, Smíchovské nádraží"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One line with 440 in the other hours: Smíchovské nádraží :35 in odd hours → Štěchovice (35 min), 2 min there, on as 440 at :12 in even hours → Masečín, Masečín :25 → Štěchovice. Everyone gets off at Štěchovice (All off) and the bus runs back to Smíchovské nádraží empty (about 30 min): there is no 390 back to Prague in these hours, the real bus stays at Štěchovice for the evening 440 trips. Every 120, one bus.",
+     "stop_list": true
     }
    ],
    "timed_stops": [
@@ -1007,7 +1284,8 @@
     "Štěchovice": {
      "Štěchovice, Třebenice": "A",
      "arrive": "arrives at Štěchovice, stand B1",
-     "Praha, Smíchovské nádraží": "B2"
+     "Praha, Smíchovské nádraží": "B2",
+     "Štěchovice, Masečín": "B1"
     }
    }
   },
@@ -1017,7 +1295,7 @@
     "Velké Přílepy",
     "Praha, Suchdol"
    ],
-   "note": "Úholičky, železniční zastávka – Úholičky – Velké Přílepy, a shuttle every 30 all day by two buses: Úholičky :05 / :35, Velké Přílepy :08 / :38. Four trips each way run on from Velké Přílepy to Praha, Suchdol via Statenice, Černý Vůl and Horoměřice, LIDL (Suchdol 7:54, 8:54, 14:24, 15:54; Úholičky 7:05, 8:05, 13:35, 15:05), in the shuttle's slots; they are listed (their stops are on 316, 355 and 359). Anchor set to 17:00: in 15:30–17:30 the shuttle bus is away on the Suchdol round and Velké Přílepy has no 15:38; from 16:00 the line's own pattern runs (the 282 rule).",
+   "note": "Úholičky, železniční zastávka – Úholičky – Velké Přílepy, a shuttle every 30 all day by two buses: Úholičky :05 / :35, Velké Přílepy :08 / :38. Four trips each way run on from Velké Přílepy to Praha, Suchdol via Statenice, Černý Vůl and Horoměřice, LIDL (Suchdol 7:54, 8:54, 14:24, 15:54; Úholičky 7:05, 8:05, 13:35, 15:05), in the shuttle's slots; they are listed (their stops are on 316, 355 and 359). Anchor set to 17:00: in 15:30–17:30 the shuttle bus is away on the Suchdol round and Velké Přílepy has no 15:38; from 16:00 the line's own pattern runs (the 282 rule). The 19:05 from Úholičky goes on at Velké Přílepy as 622 19:20 to Kladno (PID's vehicle block): not one Simutrans line, because the 19:05 is one of the shuttle's every-30 slots; 622 is on the Kladensko sheet.",
    "sim": [
     {
      "name": "409",
@@ -1081,7 +1359,7 @@
     "Karlík",
     "Černošice, Mokropsy železniční zastávka"
    ],
-   "note": "Two services from Černošice, železniční zastávka: hourly to Karlík (Černošice :15, Karlík :51, exact) by Kladenská, Centrum Vráž, Dobřichovice, Randova and pod vinicí, and an hourly round of Černošice-Mokropsy (Černošice :45 → Javorová, Na Ladech, Mokropsy železniční zastávka, škola → Černošice, 14:45–17:45). Two Simutrans lines: 419 and 419 Mokropsy. Listed: the Praha, Sídliště Radotín trips (7:51, 8:14, 12:01, 12:10).",
+   "note": "Two services from Černošice, železniční zastávka: hourly to Karlík (Černošice :15, Karlík :51, exact) by Kladenská, Centrum Vráž, Dobřichovice, Randova and pod vinicí, and an hourly round of Černošice-Mokropsy (Černošice :45 → Javorová, Na Ladech, Mokropsy železniční zastávka, škola → Černošice, 14:45–17:45). Two Simutrans lines: 419 and 419 Mokropsy. Listed: the Praha, Sídliště Radotín trips (7:51, 8:14, 12:01, 12:10). Its 12:10 from Sídliště Radotín and the 14:45 Mokropsy circle are run by the 664 bus (card 664, 419 + 664). The 15:45 and 17:45 Mokropsy buses go on at Radotín as 309 (16:13, 18:13; live map of 2 Nov, 3 Nov and 15 Dec): see card 309.",
    "sim": [
     {
      "name": "419",
@@ -1106,7 +1384,7 @@
     },
     {
      "name": "419 Mokropsy",
-     "every": 60,
+     "every": 480,
      "legs": [
       {
        "fr": "Černošice, železniční zastávka",
@@ -1115,11 +1393,11 @@
         "Černošice, Mokropsy železniční zastávka"
        ],
        "at": [
-        45
+        "16:45"
        ]
       }
      ],
-     "why": "Černošice :45 round Kladenská, Centrum Vráž, Javorová, Na Ladech, u kamenného mostu, Masopustní náměstí, Mokropsy železniční zastávka, škola back to Černošice, 17 min. One bus."
+     "why": "The Mokropsy circle at 16:45, every 480. The 14:45 is run by the 664 bus (card 664, 419 + 664), the 15:45 and 17:45 by the 309 buses (card 309, 419 + 309)."
     }
    ]
   },
@@ -1128,31 +1406,8 @@
     "Štěchovice",
     "Štěchovice, Masečín"
    ],
-   "note": "Štěchovice – Nad Horou – Masečín, Chrástky – Štěchovice, Masečín, a 7-minute shuttle: Štěchovice :12 (14:12–18:12), Masečín :25 (16:30 five minutes late). Anchor set to 14:30 so the window holds the line's own pattern (14:12–15:25) rather than the late 16:30. The real buses are those of the 390 Štěchovice short trips (Smíchovské nádraží – Štěchovice – Masečín – Štěchovice – Smíchovské nádraží, 9 of 9); a circuit with them was tried and fails Step 4, because the 390 short trips are irregular (no 16:35 from Štěchovice), so 440 is its own line.",
-   "sim": [
-    {
-     "name": "440",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Štěchovice",
-       "to": "Štěchovice, Masečín",
-       "at": [
-        12
-       ]
-      },
-      {
-       "fr": "Štěchovice, Masečín",
-       "to": "Štěchovice",
-       "at": [
-        25
-       ]
-      }
-     ],
-     "why": "Štěchovice :12 → Nad Horou, Masečín, Chrástky → Masečín, 7 min; Masečín :25 back, 7 min. One bus."
-    }
-   ],
-   "anchor": "14:30",
+   "note": "Štěchovice – Nad Horou – Masečín, Chrástky – Štěchovice, Masečín, a 7-minute shuttle: Štěchovice :12 (14:12–18:12), Masečín :25 (16:30 five minutes late). The 16:12, 17:12 and 18:12 rounds are run by the buses of the 390 short trips from Prague (PID's vehicle blocks of 15 Dec), and in the odd hours the bus goes back to Prague as 390 at :35; the 13:22, 14:12 and 15:12 rounds were run on 15 Dec by bus 1131, which came from Nový Knín (361, to 12:13), not from Prague. So 440 is typed on card 390, as part of Simutrans lines 390 Štěchovice (odd hours) and 390 Masečín (even hours).",
+   "sim": [],
    "stands": {
     "Štěchovice": {
      "Štěchovice, Masečín": "B1",
@@ -1205,7 +1460,7 @@
     "Davle, obec"
    ],
    "anchor": "16:00",
-   "note": "Kamenice, kulturní dům – Kamenice, Těptín – Pohoří – Jílové u Prahy, náměstí – Petrov – Davle, Sázava – Davle, obec. Through trips Kamenice → Davle hourly at :29 (14:29–17:29, plus 14:59); towards Kamenice Davle :26 / :27 hourly, but only 15:26 goes through, the others end at Jílové (Jílové → Kamenice runs at other minutes: 14:02, 14:36, 16:18, 17:04). One Simutrans line Kamenice – Davle, read to Jílové on the way back, modelled at 16:00 (14:00–16:00 is busier only by those Jílové – Kamenice trips). Off the pattern: Davle 13:16, 14:20, 15:56, 18:40; Kamenice 14:59, 18:44; the Jílové – Kamenice trips and the Kamenice – Těptín short trips (stops on 444).",
+   "note": "Kamenice, kulturní dům – Kamenice, Těptín – Pohoří – Jílové u Prahy, náměstí – Petrov – Davle, Sázava – Davle, obec. Through trips Kamenice → Davle hourly at :29 (14:29–17:29, plus 14:59); towards Kamenice Davle :26 / :27 hourly, but only 15:26 goes through, the others end at Jílové (Jílové → Kamenice runs at other minutes: 14:02, 14:36, 16:18, 17:04). One Simutrans line Kamenice – Davle, read to Jílové on the way back, modelled at 16:00 (14:00–16:00 is busier only by those Jílové – Kamenice trips). Off the pattern: Davle 13:16, 14:20, 15:56, 18:40; Kamenice 14:59, 18:44; the Jílové – Kamenice trips and the Kamenice – Těptín short trips (stops on 444; 15:59, 16:59 and 17:59 are on card 335). At Kamenice, kulturní dům the 335 buses from Praha, Budějovická :05 go on at once as 444 at :59 (15 Dec: 14:59 to Davle; 15:59, 16:59 and 17:59 to Kamenice, Těptín): the Těptín trips are typed on card 335 (Praha-východ page), Simutrans line 335. The :29 trips to Davle are mostly 335 buses too (14:29, 15:29, 16:29), but they come in on 335's Radějovice trips, which leave Budějovická at no repeating minute (13:34, 14:40, 15:31) and are off 335's pattern, and some 444 buses go on as 335, also at no repeating minute (14:28, 14:57, 16:06): so 444 is typed apart.",
    "sim": [
     {
      "name": "444",
@@ -1336,7 +1591,7 @@
     "Kytín, náves"
    ],
    "anchor": "16:00",
-   "note": "Mníšek pod Brdy, kaple – Kytín, u hřbitova – Kytín, náves, a 5-minute shuttle: from 15:10 kaple :10 / :55–:56 and Kytín :00–:01 / :45–:47, modelled at kaple :10 / :56 and Kytín :01 / :45, the minutes of the afternoon. Anchor set to 16:00: 14:00–15:00 is busier only by school extras on the same stops (kaple 14:25, 14:40; Kytín 14:16, 14:31). Listed: the Dobříš trips 13:48, 14:50, 18:03 (their Dobříš and Voznice stops and Mníšek pod Brdy, rozcestí Kytín are on 317 and 319, Příbramsko sheet).",
+   "note": "Mníšek pod Brdy, kaple – Kytín, u hřbitova – Kytín, náves, a 5-minute shuttle: from 15:10 kaple :10 / :55–:56 and Kytín :00–:01 / :45–:47, modelled at kaple :10 / :56 and Kytín :01 / :45, the minutes of the afternoon. Anchor set to 16:00: 14:00–15:00 is busier only by school extras on the same stops (kaple 14:25, 14:40; Kytín 14:16, 14:31). Listed: the Dobříš trips 13:48, 14:50, 18:03 (their Dobříš and Voznice stops and Mníšek pod Brdy, rozcestí Kytín are on 317 and 319, Příbramsko sheet). The 18:03 Dobříš → Mníšek goes on as 688 to Malá Hraštice (card 688, 446 + 688).",
    "sim": [
     {
      "name": "446",
@@ -1372,44 +1627,191 @@
     "Mníšek pod Brdy, OPS Magdaléna",
     "Voznice, Chouzavá"
    ],
-   "note": "Mníšek pod Brdy, náměstí – Pražská – Čisovická – u hřbitova – železniční stanice (– OPS Magdaléna), and by kaple and Kytín to Voznice, Chouzavá: one bus on irregular single trips, náměstí 14:11 (Chouzavá), 14:46 (OPS Magdaléna), 15:11 (Chouzavá), 16:46, 18:30 (železniční stanice). Modelled as one circuit every 120 on the real 14:11–15:00 round: náměstí → Chouzavá → náměstí → OPS Magdaléna → náměstí. Off the pattern: 15:11 / 15:29 to Chouzavá and the železniční stanice shuttles 13:16, 18:30, 19:35 (stops on the OPS Magdaléna leg); the 16:46 / 16:52 repeat of the OPS Magdaléna round stands for the 16:46 / 16:51 shuttle.",
+   "note": "Mníšek pod Brdy, náměstí – Pražská – Čisovická – u hřbitova – železniční stanice (– OPS Magdaléna), and by kaple and Kytín to Voznice, Chouzavá: one bus on irregular single trips, náměstí 14:11 (Chouzavá), 14:46 (OPS Magdaléna), 15:11 (Chouzavá), 16:46, 18:30 (železniční stanice). Modelled as one circuit every 120 on the real 14:11–15:00 round: náměstí → Chouzavá → náměstí → OPS Magdaléna → náměstí. Off the pattern: 15:11 / 15:29 to Chouzavá and the železniční stanice shuttles 13:16, 18:30, 19:35 (stops on the OPS Magdaléna leg); the 16:46 / 16:52 repeat of the OPS Magdaléna round stands for the 16:46 / 16:51 shuttle. In the afternoon the 447 and 449 buses change line at Mníšek pod Brdy, náměstí (live map of 15 Dec; PID's vehicle blocks: 449 13:56 → 447 14:11, 449 14:57 → 447 15:11): each bus's afternoon is one Simutrans line, every 480: 449 + 447 (card 449), 447 + 449 (card 447), 447 + 449 16:46 (card 449).",
    "sim": [
     {
-     "name": "447",
-     "every": 120,
+     "name": "447 + 449",
+     "every": 480,
      "legs": [
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Mníšek pod Brdy, železniční stanice",
+       "at": [
+        "13:16"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 4,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, železniční stanice"
+       ],
+       "window": [
+        "13:16",
+        "13:17"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, železniční stanice",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "13:21"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 4,
+       "stops": [
+        "Mníšek pod Brdy, železniční stanice",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "lay": 1,
+       "window": [
+        "13:21",
+        "13:22"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Klínec",
+       "at": [
+        "14:11"
+       ],
+       "lines": [
+        "449"
+       ],
+       "rt": 20,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Čisovice, pod horou",
+        "Čisovice",
+        "Čisovice, u školy",
+        "Čisovice, Bojov, Višňovka",
+        "Čisovice, Bojov",
+        "Čisovice, Bojov, železniční stanice",
+        "Líšnice, Spálený Mlýn",
+        "Klínec"
+       ],
+       "window": [
+        "14:11",
+        "14:12"
+       ]
+      },
+      {
+       "fr": "Klínec",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "14:37"
+       ],
+       "lines": [
+        "449"
+       ],
+       "rt": 20,
+       "stops": [
+        "Klínec",
+        "Líšnice, Spálený Mlýn",
+        "Čisovice, Bojov, železniční stanice",
+        "Čisovice, Bojov",
+        "Čisovice, Bojov, Višňovka",
+        "Čisovice, u školy",
+        "Čisovice",
+        "Čisovice, pod horou",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "window": [
+        "14:37",
+        "14:38"
+       ]
+      },
       {
        "fr": "Mníšek pod Brdy, náměstí",
        "to": "Voznice, Chouzavá",
        "at": [
-        "14:11"
+        "15:11"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 15,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, nad špejcharem",
+        "Mníšek pod Brdy, u Šibence",
+        "Mníšek pod Brdy, kaple",
+        "Kytín, u hřbitova",
+        "Kytín, náves",
+        "Voznice, Chouzavá"
+       ],
+       "window": [
+        "15:11",
+        "15:12"
        ]
       },
       {
        "fr": "Voznice, Chouzavá",
-       "to": "Mníšek pod Brdy, náměstí",
+       "to": "Mníšek pod Brdy, železniční stanice",
        "at": [
-        "14:29"
+        "15:29"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 21,
+       "stops": [
+        "Voznice, Chouzavá",
+        "Kytín, náves",
+        "Kytín, u hřbitova",
+        "Mníšek pod Brdy, kaple",
+        "Mníšek pod Brdy, u Šibence",
+        "Mníšek pod Brdy, nad špejcharem",
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, železniční stanice"
+       ],
+       "window": [
+        "15:29",
+        "15:30"
        ]
       },
       {
-       "fr": "Mníšek pod Brdy, náměstí",
-       "to": "Mníšek pod Brdy, OPS Magdaléna",
-       "at": [
-        "14:46"
-       ],
-       "lay": 1
-      },
-      {
-       "fr": "Mníšek pod Brdy, OPS Magdaléna",
+       "fr": "Mníšek pod Brdy, železniční stanice",
        "to": "Mníšek pod Brdy, náměstí",
        "at": [
-        "14:52"
+        "15:51"
        ],
-       "lay": 0
+       "lines": [
+        "447"
+       ],
+       "rt": 4,
+       "stops": [
+        "Mníšek pod Brdy, železniční stanice",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "lay": 1,
+       "window": [
+        "15:51",
+        "15:52"
+       ]
       }
      ],
-     "why": "Náměstí 14:11 → kaple, Kytín → Voznice, Chouzavá, 15 min; Chouzavá 14:29 back, 16 min; náměstí 14:46 → Pražská, Čisovická, u hřbitova, železniční stanice → OPS Magdaléna, 6 min; OPS Magdaléna 14:52 back, 8 min. Turns as in the timetable: 3 min at Chouzavá, 1 min at náměstí (14:45 → 14:46), 0 min at OPS Magdaléna. One bus. The 16:46 / 16:52 repeat of the OPS Magdaléna round stands for the real 16:46 / 16:51 železniční stanice shuttle, which ends one stop short."
+     "why": "One bus's afternoon, as it runs (live map of Tue 15 Dec 2026, bus 1110): 447 13:16 náměstí → železniční stanice, 447 13:21 železniční stanice → náměstí, 449 14:11 náměstí → Klínec, 449 14:37 Klínec → náměstí, 447 15:11 náměstí → Chouzavá, 447 15:29 Chouzavá → železniční stanice, 447 15:51 železniční stanice → náměstí. Every 480, 1 bus.",
+     "stop_list": true
     }
    ]
   },
@@ -1420,7 +1822,7 @@
     "Dobřichovice, rozcestí Karlík",
     "Lety, K Libří"
    ],
-   "note": "Mníšek pod Brdy, náměstí – Kovohutě – Řitka – Černolice – Všenory – Dobřichovice – Lety, K Libří. Mníšek about hourly 12:06–15:08 (12:06, 13:06, 14:06, 15:08, then 16:38 to Dobřichovice, 17:38, 19:08); Lety 12:58, 13:58, 15:02, 15:44, then 18:24. Modelled at the line's anchor 14:20 (window 13:50–15:50) as every 120: Mníšek 14:06 and 15:08, Lety 15:02 and 15:44. Off the pattern: Mníšek 16:38, 17:38; Lety 12:58, 13:58, 18:24; Dobřichovice, pošta 17:08. Listed: the Mníšek → Řitka short trips 13:14, 14:14, 15:15, whose buses go on at Řitka as 318 or 449 (stops on 448).",
+   "note": "Mníšek pod Brdy, náměstí – Kovohutě – Řitka – Černolice – Všenory – Dobřichovice – Lety, K Libří. Mníšek about hourly 12:06–15:08 (12:06, 13:06, 14:06, 15:08, then 16:38 to Dobřichovice, 17:38, 19:08); Lety 12:58, 13:58, 15:02, 15:44, then 18:24. Modelled at the line's anchor 14:20 (window 13:50–15:50) as every 120: Mníšek 14:06 and 15:08, Lety 15:02 and 15:44. Off the pattern: Mníšek 16:38, 17:38; Lety 12:58, 13:58, 18:24; Dobřichovice, pošta 17:08. The Mníšek → Řitka short trips 13:14, 14:14, 15:15 go on at Řitka as 318 to Smíchovské nádraží, all three (PID's vehicle blocks of 15 Dec; on the live map 7915, 7819, 7850): they are typed on the Praha: buses page, card 318, Simutrans line 318B. In the morning the Dobřichovice 7:47 → Řitka 8:02 goes on as 449.",
    "sim": [
     {
      "name": "448",
@@ -1454,16 +1856,17 @@
     "Čisovice, Bojov",
     "Líšnice, Spálený Mlýn"
    ],
-   "note": "Mníšek pod Brdy, náměstí – Čisovice – Čisovice, u školy – Bojov, Višňovka – Bojov – Bojov, železniční stanice – Líšnice, Spálený Mlýn, and on by Klínec to Jíloviště, or by Klínec and Líšnice to Řitka. About hourly at no fixed minute: Mníšek 14:11 (to Klínec), 14:35 (Řitka), 15:35, 16:38 (Jíloviště), 17:35 (Spálený Mlýn), 18:45 (Řitka); back from Řitka 13:25, Klínec 14:37, Jíloviště 15:18, Řitka 16:25, Spálený Mlýn 18:11. The Simutrans line ends at Spálený Mlýn, the last stop only 449 serves (Klínec, Líšnice, Řitka and Jíloviště are on 318), every 120 with two slots each way: Mníšek 15:35, 16:38 and Spálený Mlýn 15:30, 16:40. Off the pattern: Mníšek 14:11, 18:45; Spálený Mlýn 13:40, 18:11.",
+   "note": "Mníšek pod Brdy, náměstí – Čisovice – Čisovice, u školy – Bojov, Višňovka – Bojov – Bojov, železniční stanice – Líšnice, Spálený Mlýn, and on by Klínec to Jíloviště, or by Klínec and Líšnice to Řitka. About hourly at no fixed minute: Mníšek 14:11 (to Klínec), 14:35 (Řitka), 15:35, 16:38 (Jíloviště), 17:35 (Spálený Mlýn), 18:45 (Řitka); back from Řitka 13:25, Klínec 14:37, Jíloviště 15:18, Řitka 16:25, Spálený Mlýn 18:11. The Simutrans line ends at Spálený Mlýn, the last stop only 449 serves (Klínec, Líšnice, Řitka and Jíloviště are on 318), every 120 with two slots each way: Mníšek 15:35, 16:38 and Spálený Mlýn 15:30, 16:40. Off the pattern: Mníšek 14:11, 18:45; Spálený Mlýn 13:40, 18:11. Two 318 buses go on at Jíloviště as 449 (15:17 → 15:18, 19:16 → 19:17) and one 449 bus as 318 (17:06 → 17:07), and the 449 buses arriving at Mníšek 13:56 and 14:57 go on as 447 at 14:11 and 15:11: none at a repeating minute, so the lines are typed apart. In the afternoon the 447 and 449 buses change line at Mníšek pod Brdy, náměstí (live map of 15 Dec; PID's vehicle blocks: 449 13:56 → 447 14:11, 449 14:57 → 447 15:11): each bus's afternoon is one Simutrans line, every 480: 449 + 447 (card 449), 447 + 449 (card 447), 447 + 449 16:46 (card 449).",
    "sim": [
     {
      "name": "449",
-     "every": 120,
+     "every": 480,
      "legs": [
       {
        "fr": "Mníšek pod Brdy, náměstí",
        "to": "Líšnice, Spálený Mlýn",
        "at": [
+        "14:35",
         "15:35",
         "16:38"
        ]
@@ -1473,11 +1876,372 @@
        "to": "Mníšek pod Brdy, náměstí",
        "at": [
         "15:30",
-        "16:40"
+        "16:40",
+        "19:29"
        ]
       }
      ],
-     "why": "Mníšek 15:35, 16:38 → Čisovice, u školy, Bojov, Višňovka, Bojov, Bojov, železniční stanice → Líšnice, Spálený Mlýn, 16 min (the real trips go on to Jíloviště); Spálený Mlýn 15:30, 16:40 back, 16 min (the real trips come from Jíloviště and Řitka). 2 buses."
+     "why": "Mníšek pod Brdy, náměstí 14:35, 15:35 and 16:38 → Líšnice, Spálený Mlýn, Líšnice 15:30, 16:40 and 19:29 back: the trips that no 447 bus runs (their buses come from and go on to 318 at Jíloviště, on the Praha: buses page). Every 480."
+    },
+    {
+     "name": "449 + 447",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Řitka",
+       "at": [
+        "12:42"
+       ],
+       "lines": [
+        "449"
+       ],
+       "rt": 31,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Čisovice, pod horou",
+        "Čisovice",
+        "Čisovice, u školy",
+        "Čisovice, Bojov, Višňovka",
+        "Čisovice, Bojov",
+        "Čisovice, Bojov, železniční stanice",
+        "Líšnice, Spálený Mlýn",
+        "Klínec",
+        "Líšnice",
+        "Řitka, hlavní silnice",
+        "Řitka"
+       ],
+       "window": [
+        "12:42",
+        "12:43"
+       ]
+      },
+      {
+       "fr": "Řitka",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "13:25"
+       ],
+       "lines": [
+        "449"
+       ],
+       "rt": 31,
+       "stops": [
+        "Řitka",
+        "Řitka, hlavní silnice",
+        "Líšnice",
+        "Klínec",
+        "Líšnice, Spálený Mlýn",
+        "Čisovice, Bojov, železniční stanice",
+        "Čisovice, Bojov",
+        "Čisovice, Bojov, Višňovka",
+        "Čisovice, u školy",
+        "Čisovice",
+        "Čisovice, pod horou",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "window": [
+        "13:25",
+        "13:26"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Voznice, Chouzavá",
+       "at": [
+        "14:11"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 15,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, nad špejcharem",
+        "Mníšek pod Brdy, u Šibence",
+        "Mníšek pod Brdy, kaple",
+        "Kytín, u hřbitova",
+        "Kytín, náves",
+        "Voznice, Chouzavá"
+       ],
+       "window": [
+        "14:11",
+        "14:12"
+       ]
+      },
+      {
+       "fr": "Voznice, Chouzavá",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "14:29"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 16,
+       "stops": [
+        "Voznice, Chouzavá",
+        "Kytín, náves",
+        "Kytín, u hřbitova",
+        "Mníšek pod Brdy, kaple",
+        "Mníšek pod Brdy, u Šibence",
+        "Mníšek pod Brdy, nad špejcharem",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "window": [
+        "14:29",
+        "14:30"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Mníšek pod Brdy, OPS Magdaléna",
+       "at": [
+        "14:46"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 6,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, železniční stanice",
+        "Mníšek pod Brdy, OPS Magdaléna"
+       ],
+       "lay": 1,
+       "window": [
+        "14:46",
+        "14:47"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, OPS Magdaléna",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "14:52"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 8,
+       "stops": [
+        "Mníšek pod Brdy, OPS Magdaléna",
+        "Mníšek pod Brdy, železniční stanice",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "lay": 0,
+       "window": [
+        "14:52",
+        "14:53"
+       ]
+      }
+     ],
+     "why": "One bus's afternoon, as it runs (live map of Tue 15 Dec 2026, bus 1111): 449 12:42 náměstí → Řitka, 449 13:25 Řitka → náměstí, 447 14:11 náměstí → Chouzavá, 447 14:29 Chouzavá → náměstí, 447 14:46 náměstí → OPS Magdaléna, 447 14:52 OPS Magdaléna → náměstí. Every 480, 1 bus.",
+     "stop_list": true
+    },
+    {
+     "name": "447 + 449 16:46",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Mníšek pod Brdy, železniční stanice",
+       "at": [
+        "16:46"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 4,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, železniční stanice"
+       ],
+       "window": [
+        "16:46",
+        "16:47"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, železniční stanice",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "16:51"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 4,
+       "stops": [
+        "Mníšek pod Brdy, železniční stanice",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "lay": 1,
+       "window": [
+        "16:51",
+        "16:52"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Líšnice, Spálený Mlýn",
+       "at": [
+        "17:35"
+       ],
+       "lines": [
+        "449"
+       ],
+       "rt": 16,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Čisovice, pod horou",
+        "Čisovice",
+        "Čisovice, u školy",
+        "Čisovice, Bojov, Višňovka",
+        "Čisovice, Bojov",
+        "Čisovice, Bojov, železniční stanice",
+        "Líšnice, Spálený Mlýn"
+       ],
+       "window": [
+        "17:35",
+        "17:36"
+       ]
+      },
+      {
+       "fr": "Líšnice, Spálený Mlýn",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "18:11"
+       ],
+       "lines": [
+        "449"
+       ],
+       "rt": 16,
+       "stops": [
+        "Líšnice, Spálený Mlýn",
+        "Čisovice, Bojov, železniční stanice",
+        "Čisovice, Bojov",
+        "Čisovice, Bojov, Višňovka",
+        "Čisovice, u školy",
+        "Čisovice",
+        "Čisovice, pod horou",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "window": [
+        "18:11",
+        "18:12"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Mníšek pod Brdy, železniční stanice",
+       "at": [
+        "18:30"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 4,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, železniční stanice"
+       ],
+       "window": [
+        "18:30",
+        "18:31"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, železniční stanice",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "18:36"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 4,
+       "stops": [
+        "Mníšek pod Brdy, železniční stanice",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "lay": 2,
+       "window": [
+        "18:36",
+        "18:37"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Řitka",
+       "at": [
+        "18:45"
+       ],
+       "lines": [
+        "449"
+       ],
+       "rt": 31,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Čisovice, pod horou",
+        "Čisovice",
+        "Čisovice, u školy",
+        "Čisovice, Bojov, Višňovka",
+        "Čisovice, Bojov",
+        "Čisovice, Bojov, železniční stanice",
+        "Líšnice, Spálený Mlýn",
+        "Klínec",
+        "Líšnice",
+        "Řitka, hlavní silnice",
+        "Řitka"
+       ],
+       "window": [
+        "18:45",
+        "18:46"
+       ]
+      },
+      {
+       "fr": "Řitka",
+       "to": "Mníšek pod Brdy, náměstí",
+       "untimed": true,
+       "rt": 7,
+       "stops": [
+        "Řitka",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus's afternoon, as it runs (live map of Tue 15 Dec 2026, bus 1147): 447 16:46 náměstí → železniční stanice, 447 16:51 železniční stanice → náměstí*, 449 17:35 náměstí → Spálený Mlýn, 449 18:11 Spálený Mlýn → náměstí, 447 18:30 náměstí → železniční stanice, 447 18:36 železniční stanice → náměstí, 449 18:45 náměstí → Řitka. Then empty back to Mníšek pod Brdy, náměstí (about 7 min). (* a timetable trip in a gap the live map did not show) Every 480, 1 bus.",
+     "stop_list": true
     }
    ]
   },
@@ -1519,17 +2283,142 @@
     "Vonoklasy, samoobsluha",
     "Černošice, škola"
    ],
-   "note": "Černošice, železniční zastávka – Karlštejnská – Solopisky – Vonoklasy, chaty – Vonoklasy, samoobsluha, and two school rounds Černošice → Kladenská, Husova → Černošice, škola (12:51, 13:51; back 13:09, 14:09), all by one bus. Out to Vonoklasy hourly at :18; back at uneven minutes (13:39, 14:31, 15:56, 16:34, 17:56, 18:57). Modelled at the line's anchor 13:30 as one circuit every 120 on the real 13:18–14:41 round, which also serves Černošice, Husova (no other line). The 14:41 and 16:44 buses go on as the Mokropsy round of 419 (6 of 14).",
+   "note": "Černošice, železniční zastávka – Karlštejnská – Solopisky – Vonoklasy, chaty – Vonoklasy, samoobsluha, and two school rounds Černošice → Kladenská, Husova → Černošice, škola (12:51, 13:51; back 13:09, 14:09), all by one bus. Out to Vonoklasy hourly at :18; back at uneven minutes (13:39, 14:31, 15:56, 16:34, 17:56, 18:57). Modelled at the line's anchor 13:30 as one circuit every 120 on the real 13:18–14:41 round, which also serves Černošice, Husova (no other line). The 14:41 and 16:44 buses go on as the Mokropsy round of 419 (6 of 14). Its afternoon is one bus (9776 on 15 Dec) that also runs 419 (Sídliště Radotín 12:10 → Černošice, then the 664 loops, the 419 Mokropsy circle 14:45, 664 15:18): Simutrans line 419 + 664, on this card.",
    "sim": [
     {
-     "name": "664",
-     "every": 120,
+     "name": "419 + 664",
+     "every": 480,
      "legs": [
+      {
+       "fr": "Praha, Sídliště Radotín",
+       "to": "Černošice, železniční zastávka",
+       "at": [
+        "12:10"
+       ],
+       "lines": [
+        "419"
+       ],
+       "rt": 6,
+       "stops": [
+        "Praha, Sídliště Radotín",
+        "Praha, Na Viničkách",
+        "Černošice, U Vodárny",
+        "Černošice, železniční zastávka"
+       ],
+       "window": [
+        "12:10",
+        "12:11"
+       ]
+      },
+      {
+       "fr": "Černošice, železniční zastávka",
+       "to": "Vonoklasy, samoobsluha",
+       "at": [
+        "12:18"
+       ],
+       "lines": [
+        "664"
+       ],
+       "rt": 8,
+       "stops": [
+        "Černošice, železniční zastávka",
+        "Černošice, Karlštejnská",
+        "Třebotov, Solopisky",
+        "Vonoklasy, chaty",
+        "Vonoklasy",
+        "Vonoklasy, samoobsluha"
+       ],
+       "lay": 2,
+       "window": [
+        "12:18",
+        "12:19"
+       ]
+      },
+      {
+       "fr": "Vonoklasy, samoobsluha",
+       "to": "Černošice, železniční zastávka",
+       "at": [
+        "12:39"
+       ],
+       "lines": [
+        "664"
+       ],
+       "rt": 10,
+       "stops": [
+        "Vonoklasy, samoobsluha",
+        "Vonoklasy",
+        "Vonoklasy, chaty",
+        "Třebotov, Solopisky",
+        "Černošice, Karlštejnská",
+        "Černošice, železniční zastávka"
+       ],
+       "window": [
+        "12:39",
+        "12:40"
+       ]
+      },
+      {
+       "fr": "Černošice, železniční zastávka",
+       "to": "Černošice, škola",
+       "at": [
+        "12:51"
+       ],
+       "lines": [
+        "664"
+       ],
+       "rt": 7,
+       "stops": [
+        "Černošice, železniční zastávka",
+        "Černošice, Kladenská",
+        "Černošice, Husova",
+        "Černošice, škola"
+       ],
+       "lay": 2,
+       "window": [
+        "12:51",
+        "12:52"
+       ]
+      },
+      {
+       "fr": "Černošice, škola",
+       "to": "Černošice, železniční zastávka",
+       "at": [
+        "13:09"
+       ],
+       "lines": [
+        "664"
+       ],
+       "rt": 4,
+       "stops": [
+        "Černošice, škola",
+        "Černošice, železniční zastávka"
+       ],
+       "window": [
+        "13:09",
+        "13:10"
+       ]
+      },
       {
        "fr": "Černošice, železniční zastávka",
        "to": "Vonoklasy, samoobsluha",
        "at": [
         "13:18"
+       ],
+       "lines": [
+        "664"
+       ],
+       "rt": 8,
+       "stops": [
+        "Černošice, železniční zastávka",
+        "Černošice, Karlštejnská",
+        "Třebotov, Solopisky",
+        "Vonoklasy, chaty",
+        "Vonoklasy",
+        "Vonoklasy, samoobsluha"
+       ],
+       "window": [
+        "13:18",
+        "13:19"
        ]
       },
       {
@@ -1537,6 +2426,22 @@
        "to": "Černošice, železniční zastávka",
        "at": [
         "13:39"
+       ],
+       "lines": [
+        "664"
+       ],
+       "rt": 10,
+       "stops": [
+        "Vonoklasy, samoobsluha",
+        "Vonoklasy",
+        "Vonoklasy, chaty",
+        "Třebotov, Solopisky",
+        "Černošice, Karlštejnská",
+        "Černošice, železniční zastávka"
+       ],
+       "window": [
+        "13:39",
+        "13:40"
        ]
       },
       {
@@ -1545,13 +2450,39 @@
        "at": [
         "13:51"
        ],
-       "lay": 2
+       "lines": [
+        "664"
+       ],
+       "rt": 7,
+       "stops": [
+        "Černošice, železniční zastávka",
+        "Černošice, Kladenská",
+        "Černošice, Husova",
+        "Černošice, škola"
+       ],
+       "lay": 2,
+       "window": [
+        "13:51",
+        "13:52"
+       ]
       },
       {
        "fr": "Černošice, škola",
        "to": "Černošice, železniční zastávka",
        "at": [
         "14:09"
+       ],
+       "lines": [
+        "664"
+       ],
+       "rt": 4,
+       "stops": [
+        "Černošice, škola",
+        "Černošice, železniční zastávka"
+       ],
+       "window": [
+        "14:09",
+        "14:10"
        ]
       },
       {
@@ -1559,6 +2490,22 @@
        "to": "Vonoklasy, samoobsluha",
        "at": [
         "14:18"
+       ],
+       "lines": [
+        "664"
+       ],
+       "rt": 8,
+       "stops": [
+        "Černošice, železniční zastávka",
+        "Černošice, Karlštejnská",
+        "Třebotov, Solopisky",
+        "Vonoklasy, chaty",
+        "Vonoklasy",
+        "Vonoklasy, samoobsluha"
+       ],
+       "window": [
+        "14:18",
+        "14:19"
        ]
       },
       {
@@ -1566,10 +2513,141 @@
        "to": "Černošice, železniční zastávka",
        "at": [
         "14:31"
+       ],
+       "lines": [
+        "664"
+       ],
+       "rt": 10,
+       "stops": [
+        "Vonoklasy, samoobsluha",
+        "Vonoklasy",
+        "Vonoklasy, chaty",
+        "Třebotov, Solopisky",
+        "Černošice, Karlštejnská",
+        "Černošice, železniční zastávka"
+       ],
+       "window": [
+        "14:31",
+        "14:32"
+       ]
+      },
+      {
+       "fr": "Černošice, železniční zastávka",
+       "to": "Černošice, železniční zastávka",
+       "at": [
+        "14:45"
+       ],
+       "lines": [
+        "419"
+       ],
+       "rt": 17,
+       "stops": [
+        "Černošice, železniční zastávka",
+        "Černošice, Kladenská",
+        "Černošice, Centrum Vráž",
+        "Černošice, u transformátoru",
+        "Černošice, Javorová",
+        "Černošice, Na Ladech",
+        "Černošice, u kamenného mostu",
+        "Černošice, Masopustní náměstí",
+        "Černošice, Mokropsy železniční zastávka",
+        "Černošice, škola",
+        "Černošice, Centrum Vráž",
+        "Černošice, Kladenská",
+        "Černošice, železniční zastávka"
+       ],
+       "window": [
+        "14:45",
+        "14:46"
+       ]
+      },
+      {
+       "fr": "Černošice, železniční zastávka",
+       "to": "Vonoklasy, samoobsluha",
+       "at": [
+        "15:18"
+       ],
+       "lines": [
+        "664"
+       ],
+       "rt": 8,
+       "stops": [
+        "Černošice, železniční zastávka",
+        "Černošice, Karlštejnská",
+        "Třebotov, Solopisky",
+        "Vonoklasy, chaty",
+        "Vonoklasy",
+        "Vonoklasy, samoobsluha"
+       ],
+       "window": [
+        "15:18",
+        "15:19"
+       ]
+      },
+      {
+       "fr": "Vonoklasy, samoobsluha",
+       "to": "Černošice, železniční zastávka",
+       "at": [
+        "15:56"
+       ],
+       "lines": [
+        "664"
+       ],
+       "rt": 10,
+       "stops": [
+        "Vonoklasy, samoobsluha",
+        "Vonoklasy",
+        "Vonoklasy, chaty",
+        "Třebotov, Solopisky",
+        "Černošice, Karlštejnská",
+        "Černošice, železniční zastávka"
+       ],
+       "window": [
+        "15:56",
+        "15:57"
+       ]
+      },
+      {
+       "fr": "Černošice, železniční zastávka",
+       "to": "Praha, Sídliště Radotín",
+       "untimed": true,
+       "rt": 5,
+       "stops": [
+        "Černošice, železniční zastávka",
+        "Praha, Sídliště Radotín"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus's afternoon, as it runs (live map of Tue 15 Dec 2026, bus 9776): 419 12:10 Sídliště Radotín → železniční zastávka, 664 12:18 železniční zastávka → samoobsluha, 664 12:39 samoobsluha → železniční zastávka, 664 12:51 železniční zastávka → škola, 664 13:09 škola → železniční zastávka, 664 13:18 železniční zastávka → samoobsluha, 664 13:39 samoobsluha → železniční zastávka, 664 13:51 železniční zastávka → škola, 664 14:09 škola → železniční zastávka, 664 14:18 železniční zastávka → samoobsluha, 664 14:31 samoobsluha → železniční zastávka, 419 14:45 železniční zastávka → železniční zastávka, 664 15:18 železniční zastávka → samoobsluha, 664 15:56 samoobsluha → železniční zastávka. Then empty back to Praha, Sídliště Radotín (about 5 min). Every 480, 1 bus.",
+     "stop_list": true
+    },
+    {
+     "name": "664",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Černošice, železniční zastávka",
+       "to": "Vonoklasy, samoobsluha",
+       "at": [
+        "16:18",
+        "17:18",
+        "18:18",
+        "19:18"
+       ]
+      },
+      {
+       "fr": "Vonoklasy, samoobsluha",
+       "to": "Černošice, železniční zastávka",
+       "at": [
+        "16:34",
+        "17:56",
+        "18:57",
+        "19:57"
        ]
       }
      ],
-     "why": "One bus, the real 13:18–14:41 round every 120: Černošice :18 → Karlštejnská, Solopisky, Vonoklasy, chaty → Vonoklasy, samoobsluha, 8 min; back 13:39, 10 min; Černošice 13:51 → Kladenská, Husova → škola, 7 min (2-minute turn as in the timetable), and 14:09 back, 4 min (the school round, the only service of Husova); Černošice 14:18 → Vonoklasy and 14:31 back. Off the pattern: Vonoklasy 12:39, 15:56, 17:56, 18:57 (the other returns run 8–26 min off the 13:39 / 14:31 repeats)."
+     "why": "The later Černošice – Vonoklasy trips, every 480 on their real minutes: Černošice 16:18, 17:18, 18:18, 19:18; Vonoklasy 16:34, 17:56, 18:57, 19:57 (one bus, 9619 on 15 Dec)."
     }
    ],
    "anchor": "13:30"
@@ -1650,6 +2728,83 @@
       }
      ],
      "why": "Mníšek :15 / :45 → Rymaně, Zahořany, Nová Ves pod Pleší, nemocnice, Malá Hraštice → Nový Knín, 29 min (the direct trips take 25); Nový Knín 14:30, 14:55, 15:26, 15:55 back via the hospital, 30 min (direct 26). 3 buses."
+    },
+    {
+     "name": "446 + 688",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Dobříš, náměstí",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "18:03"
+       ],
+       "lines": [
+        "446"
+       ],
+       "rt": 32,
+       "stops": [
+        "Dobříš, náměstí",
+        "Dobříš, kostelíček",
+        "Dobříš, železniční stanice",
+        "Dobříš, průmyslová zóna",
+        "Dobříš, Kodetka",
+        "Voznice, polesí",
+        "Voznice",
+        "Mníšek pod Brdy, rozcestí Kytín",
+        "Kytín, u hřbitova",
+        "Kytín, náves",
+        "Kytín, u hřbitova",
+        "Mníšek pod Brdy, kaple",
+        "Mníšek pod Brdy, u Šibence",
+        "Mníšek pod Brdy, nad špejcharem",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "window": [
+        "18:03",
+        "18:04"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Malá Hraštice",
+       "at": [
+        "18:45"
+       ],
+       "lines": [
+        "688"
+       ],
+       "rt": 18,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Hladový vrch",
+        "Mníšek pod Brdy, železniční zastávka Rymaně",
+        "Zahořany",
+        "Nová Ves pod Pleší, Včelník",
+        "Nová Ves pod Pleší",
+        "Malá Hraštice"
+       ],
+       "window": [
+        "18:45",
+        "18:46"
+       ]
+      },
+      {
+       "fr": "Malá Hraštice",
+       "to": "Dobříš, náměstí",
+       "untimed": true,
+       "rt": 27,
+       "stops": [
+        "Malá Hraštice",
+        "Dobříš, náměstí"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus, as the real one runs (PID's vehicle block of 15 Dec; live map of 15 Dec): 446 18:03 náměstí → náměstí, 688 18:45 náměstí → Malá Hraštice. Everyone gets off at the end (All off) and the bus runs back empty (about 27 min). Every 480, 1 bus.",
+     "stop_list": true
     }
    ],
    "stands": {
@@ -1726,7 +2881,7 @@
  },
  "unmodelled": {
   "308": "Step 8: four afternoon trips (Zličín 13:10 → Nučice, Prokopská náves 13:32 and back at once 13:32; Nučice 14:40 and 18:40 → Zličín, the buses of 310's 14:19 and 18:18 Nučice trips) and every stop it serves 13–19 is on modelled lines: Chrášťany, Rudná (U nádraží to V Brance), Nučice, nádraží, Sokolská, Na Krahulově on 311; Nučice, Prokopská náves and Pod Vinicí on 310; Rudná, Za Panskou zahradou is on 380 (Berounsko sheet, every 30 all day).",
-  "362": "Step 8: in the afternoon only Budějovická 14:53, 15:53, 16:53, 17:53 → Jílové u Prahy and Jílové 16:00 → Budějovická (each bus arriving at Jílové :28 goes on at :30 as 332 to Neveklov; only the 16:00 comes from a 332, so the running through is one way), and every stop it serves 13–19 is on modelled lines: Jílové u Prahy, náměstí, Pražská, Za Humny, Radlík, rozcestí Radlík and Libeř on 341; Praha, IKEM, Nemocnice Krč and Budějovická on the Prague bus sheet.",
+  "362": "On card 332 (Benešovsko page): in the afternoon every 362 bus goes on at Jílové u Prahy, náměstí as 332 to Neveklov, and comes back to Budějovická as 332, so the 362 trips are the first part of Simutrans line 332 Neveklov (Budějovická :53 → Jílové :28, 14:53–17:53). Off it: the morning trips into Prague (5:35–7:46, from the 332 buses that sleep at Neveklov), Budějovická 6:14 and Jílové 16:00 (the 15:01 Neveklov bus).",
   "751": "One trip a day, at 7:08 (Mořina → Dobřichovice → Řevnice, nádraží), none in the afternoon, and no stop of its own: Mořina, Mořinka, Hlásná Třebaň, Rovina, Lety, Dobřichovice and Řevnice, nádraží are on 311 and 672."
  },
  "terminus_alias": {
@@ -1814,10 +2969,9 @@
        "stand": "A1",
        "note": "PID stand A · 10 m south-west",
        "lines": [
+        "338 + 437 ends here",
         "361 → Dobříš :12",
-        "437 ends here",
         "439 ends here",
-        "525 ends here",
         "688 → Dobříš"
        ]
       },
@@ -1839,7 +2993,7 @@
        "lines": [
         "361 ends here",
         "361 → Praha :25",
-        "437 → Štěchovice 13:10, 15:10, 17:10, 19:10",
+        "437 + 390 → Štěchovice 13:10",
         "439 → Chotilsko 12:35, 14:35, 16:35, 18:35"
        ]
       },
@@ -1847,7 +3001,8 @@
        "stand": "B2",
        "note": "",
        "lines": [
-        "525 → Nový Knín 12:00, 14:00, 16:00, 18:00, 13:05, 15:05, 17:05, 19:05"
+        "361 + 525 → Nový Knín, Libčice 17:05, 19:15",
+        "525 → Nový Knín 13:05, 14:05, 15:05, 16:00, 18:10"
        ]
       },
       {
@@ -1959,11 +3114,14 @@
        "stand": "A",
        "note": "PID stand A · 10 m south",
        "lines": [
-        "360 → Sedlčany 12:20, 14:20, 16:20, 18:20, 13:20, 15:20, 17:20, 19:20",
+        "360 + 450 Petrovice → Sedlčany 16:20",
+        "360 + 450 → Sedlčany 14:20",
+        "360 + 549 → Sedlčany 15:20",
+        "360 Milevsko → Sedlčany 17:20",
+        "360 → Sedlčany 13:20, 14:50, 15:50, 16:50, 18:20, 19:30, 20:25",
         "361 → Dobříš",
         "361 → Nový Knín",
         "390 → Štěchovice, Třebenice :02",
-        "437 → Nový Knín 12:00, 14:00, 16:00, 18:00",
         "488 ends here"
        ]
       }
@@ -1976,13 +3134,14 @@
        "stand": "B1",
        "note": "PID stand B · 10 m north",
        "lines": [
+        "338 + 437 → Hradištko 13:25",
         "338 ends here",
         "338 → Hradištko",
         "338 → Praha",
         "361 → Praha",
-        "390 ends here",
-        "440 ends here",
-        "440 → Štěchovice, Masečín :12",
+        "390 Masečín ends here",
+        "390 Masečín → Štěchovice, Masečín 12:12, 14:12, 16:12, 18:12",
+        "390 Štěchovice → Štěchovice, Masečín 13:12, 15:12, 17:12, 19:12",
         "488 → Benešov 12:15, 14:15, 16:15, 18:15, 13:15, 15:15, 17:15, 19:15"
        ]
       },
@@ -1990,9 +3149,18 @@
        "stand": "B2",
        "note": "",
        "lines": [
-        "360 → Praha 12:05, 14:05, 16:05, 18:05, 13:10, 15:10, 17:10, 19:10",
+        "390 Štěchovice → Praha 13:35, 15:35, 17:35, 19:35",
         "390 → Praha :25",
-        "437 ends here"
+        "437 + 390 ends here",
+        "437 + 390 → Praha 13:55"
+       ]
+      },
+      {
+       "stand": "B3",
+       "note": "a bay of its own behind B2 (not a PID stand)",
+       "lines": [
+        "360 Milevsko → Praha 15:10",
+        "360 → Praha 12:55, 13:35, 14:25, 16:10, 17:10, 18:05, 19:05"
        ]
       }
      ]
@@ -2002,5 +3170,78 @@
    "pid": "Štěchovice",
    "real": true
   }
- ]
+ ],
+ "ingame_changes": {
+  "title": "In the game: changes",
+  "lede": "Built lines to change in the game. The cards below have the values in their rows.",
+  "items": [
+   {
+    "card": "336",
+    "label": "336",
+    "lines": [
+     "New Simutrans line 336 Chýně on this card: it is the line you built from card 347 as 347 Chýně, extended to Jeneč (the save of 2 Dec predates your build of 336 and 347, so this is written against the cards). Its Zličín entry towards Chýně (Every 60, Offset 2) and Chýně, nádraží (Every 60, Offset 31) keep their values",
+     "At Zličín, after the arrival from Chýně and before the entry towards Chýně, add a Zličín departure for Jeneč, the way your terminals are set up, with Every 60, Offset 52 (real :53); then 336's stops, all Regular: Praha, Depo Zličín; Chrášťany, Scania-Label; Chýně, Žitná; Chýně, Pod Horou; Chýně, V Roklích; Chýně, Městský úřad; Hostivice, Břve; Hostivice, Břve, sportovní hala; Praha, Sobín; Hostivice, Na Pískách; Hostivice, centrum; Hostivice, Stadion; Hostivice, Litovice; Hostivice, Staré Litovice; Hostivice, Ve Vilkách; then Jeneč, Lidická, set up as a terminal, Every 60, Offset 26 (real :27); then Jeneč; Hostivice, Ve Vilkách; Hostivice, Staré Litovice; Hostivice, Litovice; Hostivice, Stadion; Hostivice, centrum; Hostivice, Na Pískách; Praha, Sobín; Hostivice, Břve, sportovní hala; Hostivice, Břve; Chýně, Městský úřad; Chýně, V Roklích; Chýně, Pod Horou; Chýně, Žitná; Chrášťany, Scania-Label; Praha, Depo Zličín; then Zličín's arrival and your entry towards Chýně (Offset 2)",
+     "Buses on 336 Chýně: 8885 (from 347 Chýně) and 1444 (from 336)",
+     "336 (written against the card as built: Every 20 at both entries, Zličín Offset 12, Jeneč Offset 6): Every 20 → 60, one slot each: Praha, Zličín Offset 12 → 32 (real :33); Jeneč, Lidická Offset 6 (real :07). The :13 / :47 bus is now 347 + 336 + 358's (card 347) and the :53 / :27 bus 336 Chýně's (below)",
+     "Buses on this card 5 → 4; out 8801 (to another card or free; see its spare note). By line: 336: 8836, 8818; 336 Chýně: 8885, 1444"
+    ]
+   },
+   {
+    "card": "347",
+    "label": "347",
+    "lines": [
+     "347 (Zličín Every 60, Offset 42; Hostivice Offset 37) becomes 347 + 336 + 358: after its arrival at Zličín append 336's entries with Zličín Every 60, Offset 12 (real :13) … Jeneč, Lidická Offset 46 (real :47) … Zličín, then 358's entries as built (Zličín Every 60, Offset 22 … Rudná, Hořelice Offset 0 … Zličín, as on card 358; 358 itself is not built). Build from the card's stop list",
+     "347 Chýně is unchanged (it is 336 Chýně on card 336)",
+     "Buses on this card 2 → 4; in 8801, 8882. By line: 347 + 336 + 358: 8801, 1443, 1442, 8882"
+    ]
+   },
+   {
+    "card": "355",
+    "label": "355",
+    "lines": [
+     "Buses: 4534 out (it runs 161 and 312, typed on the Praha: buses page); 4544 in (SOR BN 12, Řepy, the same type). No typed value changes"
+    ]
+   },
+   {
+    "card": "326",
+    "label": "326",
+    "lines": [
+     "326, 327 and 331 become one line 326 + 327 + 331 (written against the cards as built: 326 Opatov Every 30, Offset 2, Belnická Offset 0; 327 Opatov Offset 12, Jesenice Offset 15; 331 Opatov Offset 22, Zálepy Offset 16; all Every 30)",
+     "Keep your 326 line and append, after its arrival at Opatov, 327's entries (Opatov Every 30, Offset 12 … Jesenice Offset 15 … Opatov) and then 331's entries (Opatov Every 30, Offset 22 … Dolní Břežany, Zálepy Offset 16 … Opatov), all values as built",
+     "Delete 327 and 331 once their buses are on 326 + 327 + 331",
+     "Buses on this card 2 → 8; in 4135, 4136, 4138, 4140, 4145, 4151. By line: 326 + 327 + 331: 5137, 4151, 4147, 4145, 4140, 4138, 4136, 4135"
+    ]
+   },
+   {
+    "card": "327",
+    "label": "327",
+    "lines": [
+     "327 has no line of its own now: it runs on 326 + 327 + 331 (card 326). Move its buses there, then delete it"
+    ]
+   },
+   {
+    "card": "331",
+    "label": "331",
+    "lines": [
+     "331 has no line of its own now: it runs on 326 + 327 + 331 (card 326). Move its buses there, then delete it"
+    ]
+   },
+   {
+    "card": "309",
+    "label": "309",
+    "lines": [
+     "309 (written against the card as built: Zličín Every 120, Offset 17; Radotín Every 120, Offset 71): Every 120 → 480 at both entries: Zličín Offset 257, Also at 377 (real 13:18, 15:18); Radotín Offset 192, Also at 312 (real 12:13, 14:13)",
+     "New line 419 + 309 on this card (2 slots): Černošice, železniční zastávka, the 419 Mokropsy circle, Every 480, Offset 404, Also at 44 (real 15:45, 17:45); empty to Radotín; Radotín Every 480, Offset 432, Also at 72 (real 16:13, 18:13) → Zličín; Zličín Every 480, Offset 17, Also at 138 (real 17:18, 19:19) → Radotín; empty to Černošice. Build from the card",
+     "Buses on this card 1 → 3; in 9602, 9771. By line: 309: 9556; 419 + 309: 9771, 9602"
+    ]
+   },
+   {
+    "card": "340",
+    "label": "340",
+    "lines": [
+     "Nothing to type: a spare-bus note changed (358 has no line of its own now)"
+    ]
+   }
+  ]
+ }
 }

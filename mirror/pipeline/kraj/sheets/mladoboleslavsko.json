@@ -1,0 +1,384 @@
+{
+ "slug": "mladoboleslavsko",
+ "page_title": "Mladoboleslavsko",
+ "output": "Mladoboleslavsko.html",
+ "title": "Mladoboleslavsko",
+ "eyebrow": "Středočeský kraj · okres Mladá Boleslav · buses: timetable of Tuesday 15 Dec 2026 · trains: workdays 11–15 Jan 2027",
+ "lede": "The regional buses and the trains of okres Mladá Boleslav, with the Prague lines 315, 345, 403 and 412 and the long lines of the Liberecký and Královéhradecký kraj that reach the okres. The town buses of Mladá Boleslav are on their own page. Buses: PID timetable of Tuesday 15 Dec 2026, buses as seen on the PID live map on Monday 2 Nov 2026. Trains: JR2027, an ordinary workday 11–15 Jan 2027. Each card lists its stops in the order to build them.",
+ "stats": [
+  [
+   "107",
+   "buses needed"
+  ],
+  [
+   "68",
+   "bus lines in Simutrans"
+  ],
+  [
+   "9",
+   "trains needed"
+  ]
+ ],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real minute is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others. L = odd hours, S = even hours, (x) = request stop.",
+  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
+ ],
+ "groups": [
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "pid-mladoboleslavsko",
+     "l-315"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-345"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-403"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-405"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-412"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-427"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-431"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-442"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-467"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-699"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-700"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-712"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-713"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-714"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-715"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-716"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-717"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-718"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-719"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-720"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-721"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-722"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-723"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-724"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-725"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-726"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-728"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-729"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-730"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-731"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-732"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-733"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-734"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-735"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-736"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-737"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-738"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-739"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-763"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-764"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-766"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-767"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-768"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-775"
+    ],
+    [
+     "pid-mladoboleslavsko",
+     "l-540345"
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-pid",
+     "l062"
+    ],
+    [
+     "trains-pid",
+     "l064"
+    ],
+    [
+     "trains-pid",
+     "l064n"
+    ],
+    [
+     "@mladoboleslavsko_rail",
+     "s35",
+     {
+      "lead": "<b>In your save</b> as Os070/4 [S35] Mladá Boleslav hl.n. - Turnov: 2 changes to type, listed under <a href=\"#rail-game\">In the game: train lines you built</a>."
+     }
+    ],
+    [
+     "@mladoboleslavsko_rail",
+     "r43",
+     {
+      "lead": "<b>In your save</b> as Sp070/1 [R43] Praha hl.n. - Ml.Boleslav město: 4 changes to type, listed under <a href=\"#rail-game\">In the game: train lines you built</a>. S3 (Mělnicko) runs on the same track Praha hl. n. – Všetaty every hour."
+     }
+    ]
+   ],
+   "sub": "S3 (Praha – Neratovice – Všetaty – Mělník) is on <a href=\"/sheet/melnicko\" target=\"_top\">Mělnicko</a>; 062 and 064N run on to Nymburk (Nymbursko). The Mladá Boleslav town buses have their own page."
+  }
+ ],
+ "sections": [
+  {
+   "id": "rail-game",
+   "nav": "Trains you built by hand",
+   "place": "top",
+   "html": "<h2 id=\"rail-game\">In the game: train lines you built that now have a card</h2><p class=\"sub\">Compared with the save of 2 Dec 2026, stop by stop. The cards have the full values.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><a href=\"#t-s35\"><b>S35</b></a> (in the save as Os070/4 [S35] Mladá Boleslav hl.n. - Turnov):<ul><li>Mladá Boleslav hl. n. (towards Turnov): offset 46 → 44</li><li>Bakov nad Jizerou město (towards Mladá Boleslav hl. n.): remove the timetable (every 120, offset 58) and set it at Bakov nad Jizerou (towards Mladá Boleslav hl. n.): every 120, offset 58, where the real trains cross; skip this if your passing track is at Bakov nad Jizerou město (Trains: to check)</li></ul></li><li><a href=\"#t-r43\"><b>R43</b></a> (in the save as Sp070/1 [R43] Praha hl.n. - Ml.Boleslav město):<ul><li>Krnsko (towards Mladá Boleslav město): add the stop between Chotětov and Mladá Boleslav hl. n. (the 16:21 and 18:21 stop there on request)</li><li>Praha hl. n. (towards Mladá Boleslav město): offset 82 → 81</li><li>Praha-Vysočany (towards Praha hl. n.): set every 120, offset 33</li><li>vehicles in the save 0 → 2</li></ul></li></ul>"
+  },
+  {
+   "id": "rail-checks",
+   "nav": "Trains: to check",
+   "place": "top",
+   "html": "<h2 id=\"rail-checks\">Trains: to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S30 Všetaty – Mladá Boleslav (your Os070/2, 1 train, every 120):</b> S30 has no regular afternoon pattern (towards Mladá Boleslav: Všetaty 12:43, 14:24, 16:16; towards Všetaty: Mladá Boleslav hl. n. 12:36, 13:33, 14:39, 18:37, three of them trains through from Mladějov v Čechách and Sobotka on the 064 track, Os 8521, 8523, 8537, which the 064 card does not model), so there is no card. Your Os070/2 is the only line in the game that stops at Krnsko towards Všetaty: R43 stops there only towards Mladá Boleslav (16:21, 18:21), and the real trains that stop there towards Všetaty (12:40, and the 064 trains 13:38, 14:43, 18:41) have no card. Keep Os070/2 as it is (the page does), or delete it and Krnsko has no train towards Všetaty.</li><li><b>R43 back from Mladá Boleslav město:</b> only the 16:02 is a real train; 14:02 and 18:02 have none. The other way: every 4 h (Praha 14:21, 18:21, back 16:02), 1 unit instead of 2, every slot a real train, but only every 4 h out of Praha.</li><li><b>S35 at Bakov:</b> the real trains cross at Bakov nad Jizerou (the train to Mladá Boleslav in :52, out :58); your Os070/4 times that train at Bakov nad Jizerou město (offset 58). If your passing track is at Bakov nad Jizerou, move the timetable there (the change list); if it is at Bakov nad Jizerou město, keep your entry there and skip that change.</li><li><b>S35 at Mladá Boleslav-Debř towards Turnov:</b> the card keeps your stop and leaves Mladá Boleslav hl. n. at L:44, as the 13:44 (Os 9572; 5 of the 10 workday trains towards Turnov stop at Debř, among them 11:44 and 13:44). The 15:48 and 17:47 do not stop there and leave 4 and 3 min later. The other way: remove Debř towards Turnov and type offset 48 at Mladá Boleslav hl. n. (as the 15:48), and Debř has no train towards Turnov (Os070/4 is the only line there). Keeping Debř and offset 48 instead makes the train reach Bakov nad Jizerou about 3 min after its :57, and the train from Turnov waiting there to cross leaves late too.</li><li><b>Vehicles of S35</b> are the ones in your save (ČD 814 + 914, two sets); R43 has none in the save. The 2027 train compositions were not read.</li></ul>"
+  },
+  {
+   "from": "trains-pid",
+   "id": "changes",
+   "only_cards": [
+    "l062",
+    "l064",
+    "l064n"
+   ],
+   "rename": "t-",
+   "title": "In the game: trains, changes from the 2026 sheets",
+   "nav": "Train changes",
+   "new_id": "chg-trains"
+  },
+  {
+   "from": "pid-mladoboleslavsko",
+   "id": "changes",
+   "new_id": "chg-buses",
+   "nav": "Changes: buses",
+   "place": "top",
+   "title": "In the game: buses to change",
+   "only_cards": [
+    "l-315",
+    "l-345",
+    "l-403",
+    "l-405",
+    "l-412",
+    "l-427",
+    "l-431",
+    "l-442",
+    "l-467",
+    "l-699",
+    "l-700",
+    "l-712",
+    "l-713",
+    "l-714",
+    "l-715",
+    "l-716",
+    "l-717",
+    "l-718",
+    "l-719",
+    "l-720",
+    "l-721",
+    "l-722",
+    "l-723",
+    "l-724",
+    "l-725",
+    "l-726",
+    "l-728",
+    "l-729",
+    "l-730",
+    "l-731",
+    "l-732",
+    "l-733",
+    "l-734",
+    "l-735",
+    "l-736",
+    "l-737",
+    "l-738",
+    "l-739",
+    "l-763",
+    "l-764",
+    "l-766",
+    "l-767",
+    "l-768",
+    "l-775",
+    "l-540345"
+   ]
+  },
+  {
+   "from": "pid-mladoboleslavsko",
+   "id": "stations",
+   "nav": "Transfer stops"
+  },
+  {
+   "from": "pid-mladoboleslavsko",
+   "id": "checks",
+   "nav": "To check"
+  },
+  {
+   "from": "pid-mladoboleslavsko",
+   "id": "unmodelled",
+   "nav": "Not modelled"
+  },
+  {
+   "id": "lines",
+   "nav": "Every line",
+   "html": "<h2 id=\"lines\">Every line of the okres</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Cards on this page:</b> 315, 345, 403, 405, 412, 427, 431, 442, 467, 699, 700, 712, 713, 714, 715, 716, 717, 718, 719, 720, 721, 722, 723, 724, 725, 726, 728, 729, 730, 731, 732, 733, 734, 735, 736, 737, 738, 739, 763, 764, 766, 767, 768, 775, 540345.</li><li><b>Also here, as on the PID sheets:</b> 315, 345, 403, 412: Prague lines, by their outer end; 405, 427, 700, 720, 721, 722, 723, 730, 733, 735, 540345: lines of other kraje or okresy, by where their stops in Středočeský kraj lie; 467: by their licence.</li><li><b>769</b> (260769): on card 699, Simutrans line 699 (its afternoon trips are how the 699 buses come back from Chotětov).</li><li><b>Two 412 short trips</b>, Mladá Boleslav 14:30 → Praha and Praha 15:45 → Mladá Boleslav: on card 737, Simutrans line 737 + 412 (a 737 bus runs them between its trips). 412 itself is on card 412.</li><li><b>One 315 short trip</b>, Mladá Boleslav 13:35 → Mnichovo Hradiště: on card 738, Simutrans line 315 + 738 (its bus goes on as 738 to Dolní Bukovina). 315 itself is on card 315, unchanged.</li><li><b>The Mladá Boleslav town lines</b> (2651xx): on the <a href=\"/sheet/mlada-boleslav\" target=\"_top\">Mladá Boleslav</a> page.</li><li><b>727</b> Mnichovo Hradiště – Dolní Krupá – Rokytá (260727): one afternoon trip and no stop of its own (Not modelled).</li><li><b>Trains:</b><ul><li><b>Cards here:</b> 062, 064, 064N, S35 and R43. S30 Všetaty – Mladá Boleslav has no card (no regular train in 2027; Trains: to check).</li><li><b>Elsewhere:</b> S3 on <a href=\"/sheet/melnicko\" target=\"_top\">Mělnicko</a>. Long-distance and through trains with no page yet: R21 Praha – Mladá Boleslav – Turnov – Tanvald (planned on Jablonecko), R22 Kolín – Nymburk – Mladá Boleslav – Česká Lípa – Rumburk (planned on Českolipsko) and L4, the trains Mladá Boleslav město – Česká Lípa – Rumburk (plan line 5004, planned on Českolipsko).</li></ul></li></ul>"
+  },
+  {
+   "id": "partners",
+   "nav": "Buses that run on",
+   "html": "<h2 id=\"partners\">Buses that run on as another line</h2><p class=\"sub\">The same bus runs both lines, as seen on Tuesday 15 Dec 2026 (PID timetable and live map; the live map has gaps 11:30–12:11, 16:34–17:22 and 19:37–19:52).</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>717 ⇄ 733</b> at Turnov, Na Lukách: each 717 bus from Mnichovo Hradiště runs 733's Vlastibořice round and goes back as 717 (13:27 → 13:35, 14:31 → 14:37; 15:27 → 15:35, 16:31 → 16:32): one Simutrans line, 717 (card 717); 733 keeps its own line Mnichovo Hradiště – Turnov.</li><li><b>737 ⇄ 412</b> at Mladá Boleslav, autobusové stanoviště: one bus comes in from Bělá at 14:25, runs 412 14:30 to Praha and back 15:45 → 16:27, and goes on as 737 16:30 to Bělá and back at 17:25: from Mladá Boleslav 14:30 one Simutrans line, 737 + 412 (card 737). The 14:45 from Praha also goes on as 737 at 15:30 (named).</li><li><b>734 → 733</b> at Sezemice (13:07 → 13:08, 15:32 → 15:36, 18:07 → 18:08): one Simutrans line, 734 (card 734); the 12:45 bus also goes on at Mnichovo Hradiště, náměstí as 345 (13:42 → 13:43) to Mladá Boleslav and back: Simutrans line 734 + 733 + 345 (card 734).</li><li><b>699 → 769</b> at Chotětov (13:07 → 13:10, 15:07 → 15:10): one Simutrans line, 699 (card 699).</li><li><b>One Simutrans line each</b>, every 480, as PID's vehicle blocks of 15 Dec have them: 315 → 738 at Mnichovo Hradiště, dopravní terminál 14:05 (315 + 738, card 738); 733 → 345 at Mnichovo Hradiště, náměstí 13:52 → 13:53 (733 + 345, card 733); 712 → 732 at Březovice 13:14 → 13:15 (712 + 732, card 712); 731 → 712 there 18:27 → 18:39 (731 + 712, card 731); 732 ⇄ 737 at Čistá, hřiště 12:53 → 12:57 and 14:43 → 14:44 (732 + 737, card 732); 726 ⇄ 766 at Březno 12:42 → 12:43 and 13:01 → 13:02 (726 + 766, card 726); 714 → 736 at Kněžmost 14:58 → 15:00 (714 Sobotka + 736, card 714); 736 → 714 there 14:03 → 14:05 (736 + 714) and 14:30 → 14:40 (736 + 714 Dolní Bousov), both card 736; 739 → 714 there 13:17 → 13:35 (739 + 714) and 739 → 736 18:17 → 18:35 (739 + 736), both card 739; 735 → 585 (<a href=\"/sheet/nymbursko\" target=\"_top\">Nymbursko</a>) at Kopidlno 12:50 → 13:02 (735 + 585, card 735).</li><li><b>In PID's blocks but named only:</b> 718 → 715 at Mnichovo Hradiště, náměstí 12:50 → 12:53 (the 718 trip is a slot of the hourly 718); 345 → 630 at Liberec 19:25 → 19:30 (630 Liberec – Frýdlant is on no page yet).</li><li><b>Named only</b> (not in PID's vehicle blocks): 736 → 714 at Dobšín 16:49 → 17:10 (bus 1814; both slots of their lines); 731 → 712 at Mladá Boleslav 14:15 → 14:35 and 18:15 → 18:35 (two buses, 20 min each); 412 ⇄ 713 at Mladá Boleslav, one round of one bus (412 from Praha in 14:12, out as 713 14:25 to Sobotka, back 15:48, out as 412 16:30 to Praha); 345 → 315 at Mladá Boleslav 13:27 → 13:35 and 14:12 → 14:35; the other changes in the Mladá Boleslav and Bělá pool of 712, 731, 732, 737, 763, 775, 713, 724, 725, 726 and 728 (waits of 4–45 min, each once or at different minutes); 721 ⇄ 722, 715 → 727 → 716, 716 → 717 / 733, 717 → 738 and 427 → 718 at Mnichovo Hradiště, once each; 723 → 735 at Kopidlno 15:40 → 16:10.</li></ul>"
+  },
+  {
+   "from": "pid-mladoboleslavsko",
+   "id": "coverage",
+   "nav": "Coverage"
+  },
+  {
+   "from": "pid-mladoboleslavsko",
+   "id": "game",
+   "nav": "In the game"
+  },
+  {
+   "from": "pid-mladoboleslavsko",
+   "id": "depots",
+   "nav": "Operators"
+  },
+  {
+   "from": "pid-mladoboleslavsko",
+   "id": "pak",
+   "nav": "Pak128 objects"
+  },
+  {
+   "id": "rail-notmodelled",
+   "nav": "Trains not modelled",
+   "html": "<h2 id=\"rail-notmodelled\">Trains not modelled (new cards)</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S35:</b> the early and late trains at other minutes, the trains to and from Mladá Boleslav město (Turnov 9:27, 19:27, 22:41), the morning trains Turnov – Nymburk.</li><li><b>R43:</b> Praha hl. n. 20:21 (to Mělník) and the morning trains (Mladá Boleslav město 6:09, 8:02; Praha 8:17). The real 16:21 ends at Mladá Boleslav hl. n.</li><li><b>S30 Všetaty – Mladá Boleslav:</b> no regular pattern in the afternoon, so no round to repeat. Towards Mladá Boleslav: Všetaty 12:43 (Os 8530, on to Mladějov v Čechách), 14:24, 16:16. Towards Všetaty: Mladá Boleslav hl. n. 12:36 (on to Praha hl. n.), 13:33, 14:39, 18:37 (Os 8521, 8523, 8537: trains through from Mladějov v Čechách and Sobotka, which the 064 card does not model). The other trains: Všetaty 5:35, 20:43; Mladá Boleslav 4:37, 5:32, 6:34, 10:29, 20:29, 22:41 (several on to Praha hl. n.). See Trains: to check for your Os070/2.</li></ul>"
+  }
+ ]
+}

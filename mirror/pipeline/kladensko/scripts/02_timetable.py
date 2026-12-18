@@ -1,0 +1,101 @@
+"""JDF exports -> derived/trips.json, versions.json, line_class.json: the shared odis-regional-hko/scripts/02_timetable.py, run on this
+sheet with the Pardubicko reader's additions:
+- a stop listed twice in a row on one trip (a terminal's arrival and departure rows) is kept once; the count is printed as 'double rows';
+- a trip that crosses the border (a stop named CLO or ZOLL) is put in its tariff order (kilometres up) and cut to its part in Czechia
+  (none on this sheet: the code stays for the shared pattern);
+- every other trip's running order is checked against the tariff order (the shared reader sorts a trip's stops by time alone);
+- two trips of one licence with the same stops at the same minutes (a second bus on school days, two buses leaving together: 24 pairs)
+  are one departure: the trip that runs every workday is kept (the one also running on a summer-holiday workday), the other
+  is named in its 'twins'.
+Where two versions of a licence are valid on the same dates, config.jdf.prefer_inner names the one to read (765101, 765105, 765110).
+The trolleybus lines are read from the city-transport export (config.jdf.extra_zips), the bus lines from the bus export.
+Then the scope check: every licence of scope.json, its version valid on the service day, its trip count.
+Run:  python3 -I -X utf8 scripts/02_timetable.py      (-I: the export is untrusted data)"""
+import os, sys, runpy, collections, datetime
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); PIPE = os.path.dirname(ROOT)
+HKO = os.path.join(PIPE, 'odis-regional-hko', 'scripts')
+sys.path.insert(0, HKO); os.environ['ODIS_BASE'] = ROOT; sys.argv = sys.argv[:1]
+import lib
+
+FIXED = collections.Counter(); TWINS = collections.Counter()
+def jdf_trips(tables, d):
+    trips = lib.tramlib.jdf_trips(tables, d)             # which trips run on the day: the shared rule
+    zast = {r[0]: ','.join(x for x in r[1:4] if x) for r in tables['Zastavky']}
+    cty = {zast[r[0]]: r[5] for r in tables['Zastavky'] if len(r) > 5}
+    mins = lib.tramlib._mins; raw = collections.defaultdict(list)
+    for r in tables['Zasspoje']:
+        ia, idp = (10, 11) if len(r) >= 15 else (9, 10) if len(r) >= 12 else (8, 9)
+        a, dp = mins(r[ia]), mins(r[idp]); t = dp if dp is not None else a
+        if t is None: continue
+        raw[r[1]].append((int(r[2]), zast[r[3]], a if a is not None else t, t, int(r[9 if len(r) >= 15 else 8]) if (r[9 if len(r) >= 15 else 8] or '').isdigit() else None))
+    for tr in trips:
+        st = [x[:4] for x in raw[str(tr['sp'])]]
+        if any(x[1].endswith((',CLO', ',ZOLL')) for x in st):
+            # a cross-border trip: tariff order by kilometres, times run on past midnight, cut to the Czech side of the border
+            km = sorted(raw[str(tr['sp'])], key=lambda x: (x[4], x[0])); out, add, last = [], 0, -1
+            for n, s_, a, t, _ in km:
+                if a + add < last: add += 1440
+                out.append((n, s_, a + add, t + add + (1440 if t < a else 0))); last = out[-1][3]
+            # the part in Czechia: the stops whose country (Zastavky field 6) is CZ, customs points left out
+            out = [x for x in out if cty.get(x[1]) == 'CZ' and not x[1].endswith((',CLO', ',ZOLL'))]
+            sh = (out[0][3] // 1440) * 1440; out = [(n, s_, a - sh, t - sh) for n, s_, a, t in out]
+            new = [x[1] for x in out]; FIXED['cross-border trips cut to Czechia'] += 1
+            tr.update(stops=new, times=[x[3] for x in out], fr=new[0], to=new[-1], dep=out[0][3], arr=out[-1][2]); continue
+        ts = [x[3] for x in st]
+        if max(ts) >= 1320 and min(ts) < 240: st = [(n, s, a + (1440 if a < 240 else 0), t + (1440 if t < 240 else 0)) for n, s, a, t in st]; FIXED['past midnight'] += 1
+        st = sorted(st)                                  # tariff order
+        up = sum((y[3] > x[3]) - (y[3] < x[3]) for x, y in zip(st, st[1:]))
+        assert up != 0, (tr['sp'], st)
+        st.sort(key=lambda x: (x[3], x[0] if up > 0 else -x[0]))
+        # the order must be the tariff order or its exact reverse, or the trip's times contradict the stop list
+        nums = [x[0] for x in st]
+        if nums != sorted(nums, reverse=up < 0): FIXED['not in tariff order'] += 1; print('  trip', tr['sp'], 'is not in tariff order', nums)
+        new = [x[1] for x in st]
+        if new != tr['stops']: FIXED['trips re-ordered'] += 1
+        tr.update(stops=new, times=[x[3] for x in st], fr=new[0], to=new[-1], dep=st[0][3], arr=st[-1][2])
+        # a stop twice in a row (a terminal's arrival and departure rows): keep one
+        k = [i for i in range(len(new)) if i == 0 or new[i] != new[i - 1]]
+        if len(k) != len(new): tr.update(stops=[new[i] for i in k], times=[tr['times'][i] for i in k]); FIXED['double rows'] += 1
+    # two trips of one licence with the same stops at the same minutes (DPMJ: a second bus on school days at the same minute, or two
+    # buses leaving together): one departure, so the trip with the lower number is kept and the other is listed as its twin
+    # the trip kept is the one that also runs on an ordinary summer-holiday workday (Wed 14 Jul 2027), i.e. every workday; the school-days
+    # twin is named in 'twins' (line 2: 86 kept, 84 runs on school days only). Where both or neither run then, the lower number is kept.
+    summer = {t['sp'] for t in lib.tramlib.jdf_trips(tables, datetime.date(2027, 7, 14))}
+    seen, out = {}, []
+    for tr in sorted(trips, key=lambda t: (t['sp'] not in summer, t['sp'])):
+        k = (tuple(tr['stops']), tuple(tr['times']))
+        if k in seen: seen[k].setdefault('twins', []).append(tr['sp']); FIXED['twin trips kept once'] += 1; TWINS[tables['Linky'][0][0]] += 1; continue
+        seen[k] = tr; out.append(tr)
+    return sorted(out, key=lambda t: t['dep'])
+lib.jdf_trips = jdf_trips
+# two versions of one licence valid on the same dates (765101, 765105, 765110: both 14 Dec 2026 - 31 Dec 2027, filed the same day): the shared
+# rule takes the first; config.jdf.prefer_inner names the one to use, so the choice is fixed (see prefer_inner_why)
+PREF = lib.CONFIG['jdf'].get('prefer_inner', {}); _pick = lib.pick_version
+def pick_version(vs, d):
+    v = _pick(vs, d)
+    if v and v['lic'] in PREF:
+        alt = [x for x in vs if x['inner'] == PREF[v['lic']] and x['valid_from'] == v['valid_from'] and x['valid_to'] == v['valid_to']]
+        if alt: FIXED['version chosen by config'] += 1; return alt[0]
+    return v
+lib.pick_version = pick_version
+runpy.run_path(os.path.join(HKO, '02_timetable.py'), run_name='__main__')
+print('local fixes:', dict(FIXED))
+
+# the sheet's scope: every line of scope.json, its trips on the day as counted there
+import json
+sc = json.load(open(os.path.join(ROOT, 'scope.json'), encoding='utf-8')); C = lib.load('line_class.json'); V = lib.load('versions.json')['chosen']
+bad = []; ended = []
+for x in sc['lines']:
+    if x['day'] != sc['service_day']:
+        # counted on an older day in the dry run: the licence must have no version on the service day (it ended before it)
+        for lic in x['lic']:
+            if V.get(lic): bad.append((lic, 'runs on the day although the dry run counted it on', x['day']))
+            else: ended.append(lic)
+        continue
+    for lic in x['lic']:
+        v = V.get(lic)
+        if not v or v['trips'] + TWINS[lic] != x['trips']: bad.append((lic, x['trips'], v and v['trips'], TWINS[lic]))
+        if v and not (v['valid_from'] <= sc['service_day'] <= v['valid_to']): bad.append((lic, 'not valid on the day', v['valid_from'], v['valid_to']))
+print('scope check:', len(sc['lines']), 'lines,', 'all versions valid on', sc['service_day'], 'and trip counts equal (twins counted)' if not bad else bad,
+      '; no version on the day (ended before it):', ended, '; partners of other sheets:', [(x['lic'][0], x['partner']) for x in sc['lines'] if x.get('partner')])
+for lic, v in sorted(V.items()): print(' ', lic, v['inner'], 'city export' if v.get('zip') else 'bus export', v['valid_from'], '-', v['valid_to'], v['trips'], 'trips')

@@ -156,6 +156,10 @@ def main():
         elif regional and regional != pid: pats = [pt for pt in pats if pt.get('via') == regional] or pats   # a companion: its own trips
         elif pid in s.get('game_pid_own', []):   # the host's own game line, not a companion's trips (242: 100242L, 21 Nov 2026)
             pats = [pt for pt in pats if not pt.get('via')] or pats
+        if p.get('through_block'):   # state regional.through_block (318 -> 448, 17 Dec 2026): the joined trips of the whole day too, and only the
+            # patterns of the card's own rows: the save's legs are checked against what the card types, not against trips it leaves out
+            rod = {(r_['o'], r_['d']) for r_ in p.get('schedule_rows', [])}
+            pats = [pt for pt in pats + p.get('through_block_patterns', []) if (pt['o'], pt['d']) in rod] or pats
         pid_names = {re.sub(r',\s+', ',', x): x for pt in pats for x in pt['stops']}
         gseq, name_fix, unknown = [], {}, []
         stands = s.get('layover_stand_words', ['odstav'])

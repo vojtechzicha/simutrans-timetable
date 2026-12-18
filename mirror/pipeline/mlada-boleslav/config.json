@@ -1,0 +1,2610 @@
+{
+ "title": "Mladá Boleslav",
+ "output_html": "Mladá Boleslav.html",
+ "snapshot": "2026-12-15",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "14 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "hl.nádr.",
+   "hlavní nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusové stanoviště"
+  ],
+  [
+   "sídl.Na Slavoji",
+   "sídliště Na Slavoji"
+  ],
+  [
+   "Komenského nám.",
+   "Komenského náměstí"
+  ],
+  [
+   "Staroměstské nám.",
+   "Staroměstské náměstí"
+  ],
+  [
+   "Sahara nám.",
+   "Sahara náměstí"
+  ],
+  [
+   "nám.Míru",
+   "náměstí Míru"
+  ],
+  [
+   "nám.Republiky",
+   "náměstí Republiky"
+  ],
+  [
+   "Kosmonosy, nám.",
+   "Kosmonosy, náměstí"
+  ],
+  [
+   "rozc.Podlázky 0.5",
+   "rozcestí Podlázky"
+  ],
+  [
+   "Neuberk rozc.",
+   "Neuberk rozcestí"
+  ],
+  [
+   "rozc.",
+   "rozcestí"
+  ],
+  [
+   "hl.sil.",
+   "hlavní silnice"
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "M.Hážové",
+   "Marie Hážové"
+  ],
+  [
+   "17.listopadu",
+   "17. listopadu"
+  ],
+  [
+   "9.května",
+   "9. května"
+  ],
+  [
+   "3.vrátnice",
+   "3. vrátnice"
+  ],
+  [
+   "4.vrátnice",
+   "4. vrátnice"
+  ],
+  [
+   "14.brána",
+   "14. brána"
+  ],
+  [
+   "ŠKODA PC",
+   "ŠKODA Parts Center"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "export_label": "CIS JŘ bus export of 9 Dec 2026",
+  "operator_ic": "NONE",
+  "why": "Scope: scope.json (23 licences of Dopravní podnik Mladá Boleslav, 265101-265180). All are in the bus export; the city-transport export has none of them. Each line keeps its whole licence as its key; line_labels give DPMB's designations.",
+  "line_numbers": {
+   "265101": "265101",
+   "265102": "265102",
+   "265103": "265103",
+   "265104": "265104",
+   "265105": "265105",
+   "265112": "265112",
+   "265120": "265120",
+   "265130": "265130",
+   "265131": "265131",
+   "265133": "265133",
+   "265134": "265134",
+   "265140": "265140",
+   "265141": "265141",
+   "265142": "265142",
+   "265150": "265150",
+   "265160": "265160",
+   "265161": "265161",
+   "265162": "265162",
+   "265170": "265170",
+   "265171": "265171",
+   "265172": "265172",
+   "265173": "265173",
+   "265180": "265180"
+  },
+  "prefer_inner": {},
+  "extra_lics": {
+   "265101": "dpmb",
+   "265102": "dpmb",
+   "265103": "dpmb",
+   "265104": "dpmb",
+   "265105": "dpmb",
+   "265112": "dpmb",
+   "265120": "dpmb",
+   "265130": "dpmb",
+   "265131": "dpmb",
+   "265133": "dpmb",
+   "265134": "dpmb",
+   "265140": "dpmb",
+   "265141": "dpmb",
+   "265142": "dpmb",
+   "265150": "dpmb",
+   "265160": "dpmb",
+   "265161": "dpmb",
+   "265162": "dpmb",
+   "265170": "dpmb",
+   "265171": "dpmb",
+   "265172": "dpmb",
+   "265173": "dpmb",
+   "265180": "dpmb"
+  }
+ },
+ "line_labels": {
+  "265101": "A",
+  "265102": "B",
+  "265103": "C",
+  "265104": "RB",
+  "265105": "RA",
+  "265112": "H",
+  "265120": "20",
+  "265130": "30",
+  "265131": "31",
+  "265133": "33",
+  "265134": "34",
+  "265140": "40",
+  "265141": "41",
+  "265142": "42",
+  "265150": "50",
+  "265160": "60",
+  "265161": "61",
+  "265162": "62",
+  "265170": "70",
+  "265171": "71",
+  "265172": "72",
+  "265173": "73",
+  "265180": "80"
+ },
+ "areas": [
+  {
+   "id": "dpmb",
+   "name": "Mladá Boleslav city lines (DPMB)",
+   "prefix": "NONE",
+   "kind": "mhd",
+   "ic": "25137280",
+   "operator": "Dopravní podnik Mladá Boleslav, s.r.o.",
+   "operator_short": "DPMB",
+   "branch": "DPMB",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 265101, 265102, 265103, 265104, 265105, 265112, 265120, 265130, 265131, 265133, 265134, 265140, 265141, 265142, 265150, 265160, 265161, 265162, 265170, 265171, 265172, 265173, 265180"
+  }
+ ],
+ "towns": [],
+ "towns_why": "Every stop in the DPMB timetables carries its municipality (Mladá Boleslav, Kosmonosy, Bradlec, Plazy, Řepov, Vinec, Dalovice ...).",
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "",
+  "note": "No buses yet: they are assigned after the design."
+ },
+ "other_sheets": {},
+ "hubs": [],
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "265101": {
+   "core": [
+    "Kosmonosy, nemocnice",
+    "Mladá Boleslav, Kaufland",
+    "Mladá Boleslav, náměstí Republiky",
+    "Mladá Boleslav, hlavní nádraží"
+   ],
+   "note": "Every 30 minutes: Kosmonosy, nemocnice :00 :30, hlavní nádraží :15 :45, 40 minutes each way (38 from 17:45). Out by Opravny ŠKODA, Metoděje Vlacha and 9. května u parkoviště, back by náměstí Míru, Havlíčkova and TRIO. No bus leaves Kosmonosy at 12:30 and 18:30, nor hlavní nádraží at 15:15.",
+   "sim": [
+    {
+     "name": "A",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Kosmonosy, nemocnice",
+       "to": "Mladá Boleslav, hlavní nádraží",
+       "at": [
+        0
+       ],
+       "stops": [
+        "Kosmonosy, nemocnice",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, Opravny ŠKODA",
+        "Kosmonosy, Transcentrum",
+        "Kosmonosy, Lidl",
+        "Mladá Boleslav, Tesco",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Modrá hvězda",
+        "Mladá Boleslav, Jana Palacha",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Kaufland",
+        "Mladá Boleslav, Metoděje Vlacha",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, ŠKODA 3. vrátnice",
+        "Mladá Boleslav, ŠKODA 4. vrátnice",
+        "Mladá Boleslav, sídliště Na Slavoji",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, hlavní nádraží"
+       ],
+       "rt": 40
+      },
+      {
+       "fr": "Mladá Boleslav, hlavní nádraží",
+       "to": "Kosmonosy, nemocnice",
+       "at": [
+        15
+       ],
+       "stops": [
+        "Mladá Boleslav, hlavní nádraží",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, sídliště Na Slavoji",
+        "Mladá Boleslav, ŠKODA 4. vrátnice",
+        "Mladá Boleslav, ŠKODA 3. vrátnice",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, Havlíčkova",
+        "Mladá Boleslav, Kaufland",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Jana Palacha",
+        "Mladá Boleslav, TRIO",
+        "Mladá Boleslav, Modrá hvězda",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Tesco",
+        "Kosmonosy, Lidl",
+        "Kosmonosy, Transcentrum",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, nemocnice"
+       ],
+       "rt": 40
+      }
+     ],
+     "why": "Kosmonosy, nemocnice – Kaufland – náměstí Republiky – hlavní nádraží, 40 minutes each way. 3 buses."
+    }
+   ]
+  },
+  "265102": {
+   "core": [
+    "Mladá Boleslav, Václava Klementa",
+    "Mladá Boleslav, Kaufland",
+    "Mladá Boleslav, OLYMPIA",
+    "Mladá Boleslav, autobusové stanoviště"
+   ],
+   "note": "Every hour from Václava Klementa at :15: a loop by Kaufland and náměstí Republiky to OLYMPIA and the shops at Jičínská, back the same way, ending at autobusové stanoviště at :24 (69 minutes). Before 9:15 and from 21:15 some trips leave out Bazén Štěpánka, Electro World, Albert Jičínská or WDP Breno.",
+   "sim": [
+    {
+     "name": "B",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, Václava Klementa",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        15
+       ],
+       "stops": [
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Modrá hvězda",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, Jana Palacha",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Kaufland",
+        "Mladá Boleslav, Metoděje Vlacha",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, Bazén Štěpánka",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, Jičínská",
+        "Mladá Boleslav, OLYMPIA",
+        "Mladá Boleslav, Electro World",
+        "Mladá Boleslav, Albert Jičínská",
+        "Mladá Boleslav, WDP Breno",
+        "Mladá Boleslav, Jičínská",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, Havlíčkova",
+        "Mladá Boleslav, Kaufland",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Jana Palacha",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Modrá hvězda",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 69
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, Václava Klementa",
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, Václava Klementa"
+       ],
+       "rt": 2,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "lines": [
+        "265102"
+       ]
+      }
+     ],
+     "why": "Václava Klementa – OLYMPIA – Václava Klementa – autobusové stanoviště, 69 minutes; autobusové stanoviště is an All off stop and the bus goes on empty to Václava Klementa. 2 buses."
+    }
+   ]
+  },
+  "265103": {
+   "core": [
+    "Mladá Boleslav, Komenského náměstí",
+    "Mladá Boleslav, Městský stadion",
+    "Mladá Boleslav, Radouč PARK",
+    "Mladá Boleslav, Nový hřbitov",
+    "Mladá Boleslav, 9. května u parkoviště"
+   ],
+   "note": "Komenského náměstí at :25 every hour, a one-way loop by Městský stadion, Radouč PARK, 17. listopadu and Nový hřbitov, ending at 9. května u parkoviště 23 to 26 minutes later. Off the pattern: the trips at :55 (12:55, 13:55, 14:55, 16:55, and 5:55, 6:55 in the morning).",
+   "sim": [
+    {
+     "name": "C",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, Komenského náměstí",
+       "to": "Mladá Boleslav, 9. května u parkoviště",
+       "at": [
+        25
+       ],
+       "lay": 2,
+       "stops": [
+        "Mladá Boleslav, Komenského náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Radouč PARK",
+        "Mladá Boleslav, U Pastelky",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Modrá hvězda",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Mladá Boleslav, 9. května u parkoviště",
+       "to": "Mladá Boleslav, Komenského náměstí",
+       "stops": [
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Komenského náměstí"
+       ],
+       "rt": 2,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "lines": [
+        "265103"
+       ]
+      }
+     ],
+     "why": "Komenského náměstí – Radouč PARK – Nový hřbitov – 9. května u parkoviště, 26 minutes; 9. května u parkoviště is an All off stop and the bus goes on empty to Komenského náměstí. 1 bus."
+    }
+   ]
+  },
+  "265105": {
+   "core": [
+    "Mladá Boleslav, hlavní nádraží",
+    "Mladá Boleslav, Na výstavišti",
+    "Mladá Boleslav, U Pastelky",
+    "Mladá Boleslav, Radouč PARK",
+    "Mladá Boleslav, Albert Radouč"
+   ],
+   "note": "Two buses, each once an hour: hlavní nádraží :05 to Radouč PARK, back from Radouč PARK at :45; hlavní nádraží :25 to Albert Radouč, back from Albert Radouč at :05; 17 minutes each way. Albert Radouč has no other line. From 12:25 to 14:05 and from 18:25 the second bus runs to Radouč PARK instead (hlavní nádraží 12:25, 13:25, 18:25; Radouč PARK 13:05, 14:05, 19:05).",
+   "sim": [
+    {
+     "name": "RA",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, hlavní nádraží",
+       "to": "Mladá Boleslav, Radouč PARK",
+       "at": [
+        5
+       ],
+       "stops": [
+        "Mladá Boleslav, hlavní nádraží",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U Pastelky",
+        "Mladá Boleslav, Radouč PARK"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Mladá Boleslav, Radouč PARK",
+       "to": "Mladá Boleslav, hlavní nádraží",
+       "at": [
+        45
+       ],
+       "stops": [
+        "Mladá Boleslav, Radouč PARK",
+        "Mladá Boleslav, U Pastelky",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, hlavní nádraží"
+       ],
+       "rt": 17
+      }
+     ],
+     "why": "hlavní nádraží – Na výstavišti – Městský stadion – Radouč PARK, 17 minutes each way. 1 bus."
+    },
+    {
+     "name": "RA Albert Radouč",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, hlavní nádraží",
+       "to": "Mladá Boleslav, Albert Radouč",
+       "at": [
+        25
+       ],
+       "stops": [
+        "Mladá Boleslav, hlavní nádraží",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U Pastelky",
+        "Mladá Boleslav, Albert Radouč"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Mladá Boleslav, Albert Radouč",
+       "to": "Mladá Boleslav, hlavní nádraží",
+       "at": [
+        5
+       ],
+       "stops": [
+        "Mladá Boleslav, Albert Radouč",
+        "Mladá Boleslav, U Pastelky",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, hlavní nádraží"
+       ],
+       "rt": 17
+      }
+     ],
+     "why": "hlavní nádraží – Na výstavišti – Městský stadion – Albert Radouč, 17 minutes each way. 1 bus."
+    }
+   ]
+  },
+  "265104": {
+   "core": [
+    "Mladá Boleslav, Forum",
+    "Mladá Boleslav, Kaufland",
+    "Mladá Boleslav, Na výstavišti",
+    "Mladá Boleslav, OLYMPIA"
+   ],
+   "note": "Twice an hour each way: Forum :05 and :45, OLYMPIA :10 and :30, 25 minutes. At OLYMPIA the bus leaves in the minute it arrives.",
+   "sim": [
+    {
+     "name": "RB",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, Forum",
+       "to": "Mladá Boleslav, OLYMPIA",
+       "at": [
+        5,
+        45
+       ],
+       "stops": [
+        "Mladá Boleslav, Forum",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, Jana Palacha",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Kaufland",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, Jičínská",
+        "Mladá Boleslav, OLYMPIA"
+       ],
+       "rt": 25
+      },
+      {
+       "fr": "Mladá Boleslav, OLYMPIA",
+       "to": "Mladá Boleslav, Forum",
+       "at": [
+        10,
+        30
+       ],
+       "lay": 0,
+       "stops": [
+        "Mladá Boleslav, OLYMPIA",
+        "Mladá Boleslav, Jičínská",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, Kaufland",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Jana Palacha",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Forum"
+       ],
+       "rt": 25
+      }
+     ],
+     "why": "Forum – 17. listopadu – Kaufland – Na výstavišti – náměstí Republiky – OLYMPIA, 25 minutes each way. 2 buses."
+    }
+   ]
+  },
+  "265134": {
+   "core": [
+    "Mladá Boleslav, autobusové stanoviště",
+    "Mladá Boleslav, Dubce",
+    "Mladá Boleslav, Sahara náměstí"
+   ],
+   "note": "Every hour from 12:30 to 18:30: autobusové stanoviště :30, Sahara náměstí :00, 24 to 25 minutes; in the morning 6:45 and 7:45. School days only (not in the holidays).",
+   "sim": [
+    {
+     "name": "34",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, Sahara náměstí",
+       "at": [
+        30
+       ],
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, ŠKODA 3. vrátnice",
+        "Mladá Boleslav, ŠKODA 4. vrátnice",
+        "Mladá Boleslav, Dukelská škola",
+        "Mladá Boleslav, Jičínská",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, Bazén Štěpánka",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Sahara náměstí"
+       ],
+       "rt": 25
+      },
+      {
+       "fr": "Mladá Boleslav, Sahara náměstí",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        0
+       ],
+       "stops": [
+        "Mladá Boleslav, Sahara náměstí",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Pírkovo sanatorium",
+        "Mladá Boleslav, Bazén Štěpánka",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, sídliště Na Slavoji",
+        "Mladá Boleslav, ŠKODA 4. vrátnice",
+        "Mladá Boleslav, ŠKODA 3. vrátnice",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 24
+      }
+     ],
+     "why": "autobusové stanoviště – ŠKODA 3. vrátnice – Rozvoj – Dubce – Bezděčín – Sahara náměstí, 25 minutes; back by Pírkovo sanatorium and sídliště Na Slavoji, 24 minutes. 1 bus."
+    }
+   ]
+  },
+  "265171": {
+   "core": [
+    "Mladá Boleslav, sídliště Na Slavoji",
+    "Mladá Boleslav, Václava Klementa",
+    "Bradlec",
+    "Kosmonosy, nemocnice"
+   ],
+   "note": "A one-way loop from sídliště Na Slavoji through the centre, Kosmonosy and Bradlec and back, 56 minutes (the 14:14 61). In the afternoon it leaves at 12:34, 13:36 and 14:14, every 30 minutes from 14:54 to 16:24, then hourly at 17:04, 18:04 and 19:04 (the 14:54 and 15:54 run on school days only). No interval fits them all, so the eight from 13:36 to 18:04 are typed as they run, every 360 (6 hours on, the 18:04 falls on the real 6:04 too); the 12:34 and 19:04 are off the pattern. From 20:45 it runs from Na výstavišti only.",
+   "sim": [
+    {
+     "name": "71",
+     "every": 360,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, sídliště Na Slavoji",
+       "to": "Mladá Boleslav, sídliště Na Slavoji",
+       "at": [
+        "13:36",
+        "14:14",
+        "14:54",
+        "15:24",
+        "15:54",
+        "16:24",
+        "17:04",
+        "18:04"
+       ],
+       "stops": [
+        "Mladá Boleslav, sídliště Na Slavoji",
+        "Mladá Boleslav, Dukelská škola",
+        "Mladá Boleslav, Jičínská",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Boleslavská",
+        "Kosmonosy, Transcentrum",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, Pod Oborou",
+        "Bradlec, Sportovní",
+        "Bradlec, K Láskovu",
+        "Bradlec, Okružní",
+        "Bradlec, Obecní úřad",
+        "Bradlec",
+        "Bradlec, vodárna",
+        "Kosmonosy, Bradlecká",
+        "Kosmonosy, nemocnice",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, Opravny ŠKODA",
+        "Kosmonosy, Transcentrum",
+        "Mladá Boleslav, Boleslavská",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, sídliště Na Slavoji"
+       ],
+       "rt": 56
+      }
+     ],
+     "why": "sídliště Na Slavoji – Václava Klementa – Kosmonosy – Bradlec – Kosmonosy, nemocnice – Václava Klementa – sídliště Na Slavoji, 56 minutes; the eight afternoon loops 13:36 to 18:04, every 360. 2 buses."
+    }
+   ]
+  },
+  "265150": {
+   "core": [
+    "Mladá Boleslav, Radouč PARK",
+    "Mladá Boleslav, Městský stadion",
+    "Mladá Boleslav, AKUMA",
+    "Vinec, dolní část",
+    "Vinec, požární zbrojnice"
+   ],
+   "note": "Hourly from 12:28 to 14:28: Radouč PARK :28, Vinec, požární zbrojnice :59, 26 minutes out by 9. května u parkoviště, 24 back by Česana and Jaselská (the 12:59 by Staroměstské náměstí). Later only every two hours: Radouč PARK 15:58 (to Vinec, dolní část) and 17:58, back 16:32 (from Vinec, dolní část) and 18:29; off the pattern here.",
+   "sim": [
+    {
+     "name": "50",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, Radouč PARK",
+       "to": "Vinec, požární zbrojnice",
+       "at": [
+        28
+       ],
+       "core_to": "Vinec, dolní část",
+       "stops": [
+        "Mladá Boleslav, Radouč PARK",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, Neuberk",
+        "Vinec, dolní část",
+        "Vinec, Obecní úřad",
+        "Vinec, požární zbrojnice"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Vinec, požární zbrojnice",
+       "to": "Mladá Boleslav, Radouč PARK",
+       "at": [
+        59
+       ],
+       "stops": [
+        "Vinec, požární zbrojnice",
+        "Vinec, Obecní úřad",
+        "Vinec, dolní část",
+        "Mladá Boleslav, Neuberk",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, Česana",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Radouč PARK"
+       ],
+       "rt": 24
+      }
+     ],
+     "why": "Radouč PARK – Městský stadion – 9. května u parkoviště – AKUMA – Neuberk – Vinec, požární zbrojnice, 26 minutes; back by Česana and Jaselská Gymnázium, 24 minutes. 1 bus."
+    }
+   ]
+  },
+  "265160": {
+   "core": [
+    "Mladá Boleslav, Městský stadion",
+    "Mladá Boleslav, Staroměstské náměstí",
+    "Mladá Boleslav, Čejetice",
+    "Mladá Boleslav, Podlázky",
+    "Mladá Boleslav, Jaselská Gymnázium"
+   ],
+   "note": "From 15:42 a loop from Městský stadion through Čejetice, Dalovice and Podlázky and back, 37 minutes, every 45 minutes: 15:42, 16:27, 17:12, then 18:40 and 19:27. The 16:27 runs the loop the other way round (by Jaselská first, back by náměstí Míru). Before, the buses run parts of it: Městský stadion 12:47, 14:32, 15:22 to Podlázky, Podlázky 12:53, 15:02 back, and Městský stadion 13:45 round the loop to Václava Klementa; every stop is on the loop.",
+   "sim": [
+    {
+     "name": "60",
+     "every": 45,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, Městský stadion",
+       "to": "Mladá Boleslav, Městský stadion",
+       "at": [
+        "15:42"
+       ],
+       "stops": [
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Česana průmyslová",
+        "Mladá Boleslav, Čejetice, Koněvova",
+        "Mladá Boleslav, Čejetice",
+        "Mladá Boleslav, Čejetice, Jabloňová",
+        "Mladá Boleslav, Čejetice, hřiště",
+        "Dalovice, škola",
+        "Dalovice",
+        "Mladá Boleslav, Podlázky",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion"
+       ],
+       "rt": 37
+      }
+     ],
+     "why": "Městský stadion – 9. května u parkoviště – Staroměstské náměstí – Čejetice – Dalovice – Podlázky – V rokli – Jaselská Gymnázium – Městský stadion, 37 minutes. 1 bus.",
+     "window": [
+      "15:30",
+      "17:30"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "265161": {
+   "core": [
+    "Mladá Boleslav, autobusové stanoviště",
+    "Mladá Boleslav, Jaselská Gymnázium",
+    "Mladá Boleslav, V rokli",
+    "Mladá Boleslav, Michalovice"
+   ],
+   "note": "One bus, 50 to 80 minutes apart: autobusové stanoviště 12:05, 13:10, 14:15, 15:15, 16:05, 17:25, Michalovice 12:22, 13:38, 14:44, 15:41, 16:31, 17:40. The 13:10 and 14:15 go round by Debř, škola and Debř, u hřbitova (23 minutes instead of 16); those stops are on 62 and the 20 + 70 lines.",
+   "sim": [
+    {
+     "name": "61",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, Michalovice",
+       "at": [
+        "12:05",
+        "13:10",
+        "14:15",
+        "15:15",
+        "16:05",
+        "17:25"
+       ],
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Havlíčkova škola",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, Podlázky",
+        "Mladá Boleslav, Michalovice"
+       ],
+       "rt": 14
+      },
+      {
+       "fr": "Mladá Boleslav, Michalovice",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "12:22",
+        "13:38",
+        "14:44",
+        "15:41",
+        "16:31",
+        "17:40"
+       ],
+       "lay": 1,
+       "stops": [
+        "Mladá Boleslav, Michalovice",
+        "Mladá Boleslav, Podlázky",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, Havlíčkova škola",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 16
+      }
+     ],
+     "why": "autobusové stanoviště – Na výstavišti – Jaselská Gymnázium – V rokli – Podlázky – Michalovice, 14 to 16 minutes each way; the six afternoon trips each way as they run. 1 bus.",
+     "window": [
+      "12:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "265162": {
+   "core": [
+    "Mladá Boleslav, autobusové stanoviště",
+    "Mladá Boleslav, Radouč PARK",
+    "Mladá Boleslav, Debř, škola",
+    "Mladá Boleslav, Podlázky",
+    "Mladá Boleslav, Michalovice"
+   ],
+   "note": "A one-way loop from autobusové stanoviště by Radouč PARK, Debř, Podlázky and Michalovice and back by V rokli, 41 minutes: 12:25, 13:25, 14:40, 15:35, 16:45, 17:55, 19:05, 55 to 75 minutes apart. The 12:15 and 14:05 run the loop the other way round (by V rokli first), on a second bus. School days only.",
+   "sim": [
+    {
+     "name": "62",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "12:25",
+        "13:25",
+        "14:40",
+        "15:35",
+        "16:45",
+        "17:55",
+        "19:05"
+       ],
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Radouč PARK",
+        "Mladá Boleslav, Nad Debří",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, škola",
+        "Hrdlořezy, Přední důl",
+        "Mladá Boleslav, Debř, hlavní silnice",
+        "Mladá Boleslav, rozcestí Podlázky",
+        "Mladá Boleslav, Podlázky",
+        "Mladá Boleslav, Michalovice",
+        "Mladá Boleslav, Michalovice, Třešňovka",
+        "Mladá Boleslav, Podlázky",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 41
+      }
+     ],
+     "why": "autobusové stanoviště – Radouč PARK – Debř – Hrdlořezy, Přední důl – Podlázky – Michalovice – Podlázky – V rokli – autobusové stanoviště, 41 minutes; the seven afternoon loops as they run. 1 bus.",
+     "window": [
+      "12:00",
+      "19:30"
+     ]
+    }
+   ]
+  },
+  "265142": {
+   "core": [
+    "Mladá Boleslav, Havlíčkova FOKY",
+    "Mladá Boleslav, Václava Klementa",
+    "Mladá Boleslav, Bezděčín, rozcestí",
+    "Nepřevázka, TI Auto"
+   ],
+   "note": "One bus all afternoon between Havlíčkova FOKY and Nepřevázka, TI Auto, 26 to 32 minutes, by three roads: the 13:00 out and 14:10 back go round by Bezděčín, Industry Park and CTP (the shift change), the 17:09 out by CTP and Industry Park, the 18:08 back by CTP; the others straight. No interval fits them, so each trip is typed as it runs. Industry Park and CTP have no other line here (73 is left out).",
+   "sim": [
+    {
+     "name": "42",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, Havlíčkova FOKY",
+       "to": "Nepřevázka, TI Auto",
+       "at": [
+        "13:00"
+       ],
+       "stops": [
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Bezděčín, Industry Park",
+        "Mladá Boleslav, Bezděčín, CTP",
+        "Nepřevázka, TI Auto"
+       ],
+       "rt": 31
+      },
+      {
+       "fr": "Nepřevázka, TI Auto",
+       "to": "Mladá Boleslav, Havlíčkova FOKY",
+       "at": [
+        "14:10"
+       ],
+       "stops": [
+        "Nepřevázka, TI Auto",
+        "Mladá Boleslav, Bezděčín, Industry Park",
+        "Mladá Boleslav, Bezděčín, CTP",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Havlíčkova FOKY"
+       ],
+       "rt": 32
+      },
+      {
+       "fr": "Mladá Boleslav, Havlíčkova FOKY",
+       "to": "Nepřevázka, TI Auto",
+       "at": [
+        "14:50"
+       ],
+       "stops": [
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Nepřevázka, TI Auto"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Nepřevázka, TI Auto",
+       "to": "Mladá Boleslav, Havlíčkova FOKY",
+       "at": [
+        "15:26"
+       ],
+       "stops": [
+        "Nepřevázka, TI Auto",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Havlíčkova FOKY"
+       ],
+       "rt": 27
+      },
+      {
+       "fr": "Mladá Boleslav, Havlíčkova FOKY",
+       "to": "Nepřevázka, TI Auto",
+       "at": [
+        "15:55"
+       ],
+       "stops": [
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Nepřevázka, TI Auto"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Nepřevázka, TI Auto",
+       "to": "Mladá Boleslav, Havlíčkova FOKY",
+       "at": [
+        "16:26"
+       ],
+       "stops": [
+        "Nepřevázka, TI Auto",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Havlíčkova FOKY"
+       ],
+       "rt": 27
+      },
+      {
+       "fr": "Mladá Boleslav, Havlíčkova FOKY",
+       "to": "Nepřevázka, TI Auto",
+       "at": [
+        "17:09"
+       ],
+       "stops": [
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Bezděčín, CTP",
+        "Mladá Boleslav, Bezděčín, Industry Park",
+        "Nepřevázka, TI Auto"
+       ],
+       "rt": 31
+      },
+      {
+       "fr": "Nepřevázka, TI Auto",
+       "to": "Mladá Boleslav, Havlíčkova FOKY",
+       "at": [
+        "18:08"
+       ],
+       "stops": [
+        "Nepřevázka, TI Auto",
+        "Mladá Boleslav, Bezděčín, CTP",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Havlíčkova FOKY"
+       ],
+       "rt": 31
+      }
+     ],
+     "why": "Havlíčkova FOKY 13:00, 14:50, 15:55, 17:09; Nepřevázka, TI Auto 14:10, 15:26, 16:26, 18:08. 1 bus.",
+     "window": [
+      "13:00",
+      "18:40"
+     ]
+    }
+   ]
+  },
+  "265133": {
+   "core": [
+    "Mladá Boleslav, autobusové stanoviště",
+    "Mladá Boleslav, náměstí Republiky",
+    "Mladá Boleslav, Pírkovo sanatorium",
+    "Mladá Boleslav, Jemníky"
+   ],
+   "note": "One bus, three afternoon trips each way: autobusové stanoviště 12:58, 13:38, 15:53 to Jemníky (by Laurinova, ŠKODA 4. vrátnice and Dukelská škola, 17 to 20 minutes; the 12:58 also calls at Bazén Štěpánka), Jemníky 13:19, 13:55, 16:12 back by náměstí Republiky (15 minutes); the 13:55 ends at Na výstavišti, one stop short. The 12:58 to 13:55 trips run on school days only. In the evening 19:28 and 19:45 straight both ways, off the pattern here. Laurinova, u nadjezdu and Jemníky have no other line.",
+   "sim": [
+    {
+     "name": "33",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, Jemníky",
+       "at": [
+        "12:58",
+        "13:38",
+        "15:53"
+       ],
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, Laurinova",
+        "Mladá Boleslav, ŠKODA 4. vrátnice",
+        "Mladá Boleslav, Dukelská škola",
+        "Mladá Boleslav, Jičínská",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, Pírkovo sanatorium",
+        "Mladá Boleslav, u nadjezdu",
+        "Mladá Boleslav, Jemníky"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Mladá Boleslav, Jemníky",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "13:19",
+        "13:55",
+        "16:12"
+       ],
+       "core_to": "Mladá Boleslav, Na výstavišti",
+       "lay": 0,
+       "stops": [
+        "Mladá Boleslav, Jemníky",
+        "Mladá Boleslav, u nadjezdu",
+        "Mladá Boleslav, Pírkovo sanatorium",
+        "Mladá Boleslav, Bazén Štěpánka",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 15
+      }
+     ],
+     "why": "autobusové stanoviště – Laurinova – Dukelská škola – Rozvoj – Jemníky, 17 minutes; back by Bazén Štěpánka and náměstí Republiky, 15 minutes. 1 bus.",
+     "window": [
+      "12:30",
+      "16:30"
+     ]
+    }
+   ]
+  },
+  "265130": {
+   "core": [
+    "Dolní Stakory",
+    "Řepov",
+    "Mladá Boleslav, Václava Klementa",
+    "Mladá Boleslav, Na Radouči",
+    "Mladá Boleslav, Modrá hvězda"
+   ],
+   "note": "One bus: a loop from Dolní Stakory through Plazy and Řepov to the town ring (Městský stadion, Na Radouči, 17. listopadu, Nový hřbitov) and back, 67 to 72 minutes, at 12:51, 14:01 and 15:19 (the 15:19 also calls at ŠKODA Parts Center). No minute repeats, so the three are typed as they run. The other trips only run Řepov – town (Václava Klementa 12:17 and 17:06 to Řepov, Řepov 16:40 and 19:12 to Modrá hvězda, 18:12 round the ring); their stops are on the loop.",
+   "sim": [
+    {
+     "name": "30",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Dolní Stakory",
+       "to": "Dolní Stakory",
+       "at": [
+        "12:51",
+        "14:01",
+        "15:19"
+       ],
+       "stops": [
+        "Dolní Stakory",
+        "Plazy, Valy, křižovatka",
+        "Plazy",
+        "Řepov, prodejna",
+        "Řepov",
+        "Řepov, hlavní silnice",
+        "Mladá Boleslav, Jičínská",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Jana Palacha",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Modrá hvězda",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, U Sportu",
+        "Mladá Boleslav, náměstí Republiky",
+        "Mladá Boleslav, Rozvoj",
+        "Mladá Boleslav, Jičínská",
+        "Řepov, hlavní silnice",
+        "Řepov",
+        "Řepov, prodejna",
+        "Plazy",
+        "Plazy, Valy, křižovatka",
+        "Dolní Stakory"
+       ],
+       "rt": 67
+      }
+     ],
+     "why": "Dolní Stakory – Plazy – Řepov – Václava Klementa – Městský stadion – Na Radouči – 17. listopadu – Nový hřbitov – Václava Klementa – Řepov – Plazy – Dolní Stakory, 67 minutes; the three afternoon loops. 1 bus.",
+     "window": [
+      "12:30",
+      "16:40"
+     ]
+    }
+   ]
+  },
+  "265141": {
+   "core": [
+    "Mladá Boleslav, autobusové stanoviště",
+    "Mladá Boleslav, Na výstavišti",
+    "Mladá Boleslav, Podolec",
+    "Mladá Boleslav, Dubce",
+    "Mladá Boleslav, Sahara náměstí",
+    "Mladá Boleslav, Boleslavská",
+    "Kosmonosy, Škoda Hala M8"
+   ],
+   "note": "The bus of 40 runs 41 at the Škoda shift change: 40 comes in at autobusové stanoviště 12:18 and leaves as 41 at 12:20 to Sahara náměstí, on to Kosmonosy, Škoda Hala M8 at 12:46, back at 14:10, Sahara náměstí 14:56 to autobusové stanoviště 15:20, and from Václava Klementa 15:32 as 40 again (evening: 40 in 20:16, 41 out 20:20, Škoda Hala M8 22:10). 40 is a one-way loop from Václava Klementa by Kaufland, 9. května u parkoviště, Dubce, Letecké muzeum and Sahara náměstí back to autobusové stanoviště, 44 to 46 minutes. Run apart, 40 and this 41 bus would need 2 buses (1 each); as one line they need 1. A second 41 bus runs autobusové stanoviště 13:53 and 15:38 to Sahara náměstí and back 14:20 and 16:04 (school days only), by the same road: Simutrans line 41, 1 bus. Off the pattern: the 40 at 13:47 (its stops are on 40 + 41).",
+   "sim": [
+    {
+     "name": "40 + 41",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, Sahara náměstí",
+       "at": [
+        "12:20"
+       ],
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, Podolec",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Sahara náměstí"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Mladá Boleslav, Sahara náměstí",
+       "to": "Kosmonosy, Škoda Hala M8",
+       "at": [
+        "12:46"
+       ],
+       "lay": 1,
+       "stops": [
+        "Mladá Boleslav, Sahara náměstí",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Podolec",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Forum",
+        "Mladá Boleslav, Boleslavská",
+        "Kosmonosy, Průmyslová",
+        "Mladá Boleslav, Zalužany ŠKODA",
+        "Kosmonosy, Škoda 14. brána",
+        "Kosmonosy, Škoda Hala M8"
+       ],
+       "rt": 44
+      },
+      {
+       "fr": "Kosmonosy, Škoda Hala M8",
+       "to": "Mladá Boleslav, Sahara náměstí",
+       "at": [
+        "14:10"
+       ],
+       "stops": [
+        "Kosmonosy, Škoda Hala M8",
+        "Kosmonosy, Škoda 14. brána",
+        "Mladá Boleslav, Zalužany ŠKODA",
+        "Kosmonosy, Průmyslová",
+        "Mladá Boleslav, Boleslavská",
+        "Mladá Boleslav, Forum",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, Podolec",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Sahara náměstí"
+       ],
+       "rt": 44
+      },
+      {
+       "fr": "Mladá Boleslav, Sahara náměstí",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "14:56"
+       ],
+       "lay": 1,
+       "stops": [
+        "Mladá Boleslav, Sahara náměstí",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Podolec",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, Václava Klementa",
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, Václava Klementa"
+       ],
+       "rt": 2,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "lines": [
+        "265141"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, Václava Klementa",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "15:32"
+       ],
+       "lines": [
+        "265140"
+       ],
+       "stops": [
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Kaufland",
+        "Mladá Boleslav, Metoděje Vlacha",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, Podolec",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Letecké muzeum",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Sahara náměstí",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 46
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, Václava Klementa",
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, Václava Klementa"
+       ],
+       "rt": 2,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "lines": [
+        "265140"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, Václava Klementa",
+       "to": "Mladá Boleslav, Václava Klementa",
+       "at": [
+        "16:24"
+       ],
+       "lines": [
+        "265140"
+       ],
+       "stops": [
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Kaufland",
+        "Mladá Boleslav, Metoděje Vlacha",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, Podolec",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Letecké muzeum",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Sahara náměstí",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa"
+       ],
+       "rt": 46
+      },
+      {
+       "fr": "Mladá Boleslav, Václava Klementa",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "17:12"
+       ],
+       "lines": [
+        "265140"
+       ],
+       "lay": 1,
+       "stops": [
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Kaufland",
+        "Mladá Boleslav, Metoděje Vlacha",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, Podolec",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Letecké muzeum",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Sahara náměstí",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 46
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, Václava Klementa",
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, Václava Klementa"
+       ],
+       "rt": 2,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "lines": [
+        "265140"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, Václava Klementa",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "18:32"
+       ],
+       "lines": [
+        "265140"
+       ],
+       "stops": [
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Kaufland",
+        "Mladá Boleslav, Metoděje Vlacha",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, Podolec",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Letecké muzeum",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Sahara náměstí",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 44
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, Václava Klementa",
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, Václava Klementa"
+       ],
+       "rt": 2,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "lines": [
+        "265140"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, Václava Klementa",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "19:32"
+       ],
+       "lines": [
+        "265140"
+       ],
+       "stops": [
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Kaufland",
+        "Mladá Boleslav, Metoděje Vlacha",
+        "Mladá Boleslav, pod nemocnicí",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, Podolec",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Letecké muzeum",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Sahara náměstí",
+        "Mladá Boleslav, Neuberk rozcestí",
+        "Mladá Boleslav, Čejetičky, most",
+        "Mladá Boleslav, AKUMA",
+        "Mladá Boleslav, pod hradem",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 44
+      }
+     ],
+     "why": "One bus: 41 autobusové stanoviště 12:20 – Sahara náměstí 12:46 – Škoda Hala M8, back 14:10 – Sahara náměstí 14:56 – autobusové stanoviště; then 40 from Václava Klementa 15:32, 16:24 (round to Václava Klementa), 17:12, 18:32, 19:32, and again 41 at 20:20. Each autobusové stanoviště before Václava Klementa is an All off stop: the bus goes on empty. 1 bus.",
+     "window": [
+      "12:00",
+      "20:20"
+     ]
+    },
+    {
+     "name": "41",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, Sahara náměstí",
+       "at": [
+        "13:53",
+        "15:38"
+       ],
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, 9. května u parkoviště",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, Podolec",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Sahara náměstí"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Mladá Boleslav, Sahara náměstí",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "14:20",
+        "16:04"
+       ],
+       "lay": 2,
+       "stops": [
+        "Mladá Boleslav, Sahara náměstí",
+        "Mladá Boleslav, Na Sahaře",
+        "Mladá Boleslav, Chrást",
+        "Mladá Boleslav, Bezděčín, rozcestí",
+        "Mladá Boleslav, Na Hejtmánce",
+        "Mladá Boleslav, Podchlumí",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Dubce",
+        "Mladá Boleslav, Marie Hážové",
+        "Mladá Boleslav, Podolec",
+        "Mladá Boleslav, Staroměstské náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 24
+      }
+     ],
+     "why": "The second 41 bus: autobusové stanoviště 13:53 and 15:38 to Sahara náměstí, 24 minutes; back 14:20 and 16:04, 24 minutes. School days only. 1 bus.",
+     "window": [
+      "13:30",
+      "16:30"
+     ]
+    }
+   ]
+  },
+  "265140": {
+   "core": [
+    "Mladá Boleslav, Václava Klementa",
+    "Mladá Boleslav, autobusové stanoviště",
+    "Mladá Boleslav, Sahara náměstí"
+   ],
+   "note": "On the card of 40 + 41: the bus of 40 also runs 41 at the Škoda shift change.",
+   "sim": []
+  },
+  "265170": {
+   "core": [
+    "Mladá Boleslav, Komenského náměstí",
+    "Mladá Boleslav, Václava Klementa",
+    "Mladá Boleslav, Havlíčkova FOKY",
+    "Kosmonosy, náměstí",
+    "Mladá Boleslav, Nad Debří",
+    "Josefův Důl",
+    "Hrdlořezy, u kapličky",
+    "Mladá Boleslav, Městský stadion",
+    "Mladá Boleslav, Škoda Hala M5",
+    "Mladá Boleslav, ŠKODA Parts Center"
+   ],
+   "note": "70 runs from Komenského náměstí through Kosmonosy to Josefův Důl or on to Hrdlořezy; 20 from Městský stadion by Jaselská and V rokli to Josefův Důl; 72 from Hrdlořezy to ŠKODA Parts Center at the Škoda shift change. The buses change number on the way: at Hrdlořezy 70 comes in at 12:49 and leaves as 72 at 12:52, 72 comes back at 14:47 and leaves as 70 at 15:02 (evening: 20:44 in, 72 out 20:47); at Josefův Důl 70 comes in at 13:56 and 16:46 and leaves as 20 at 13:57 and 16:47, and 20 comes in at 17:20 and leaves as 70 at 17:20. 20's own bus runs to the Škoda halls at the shift change (Josefův Důl 12:50 to Škoda Hala M5, back 14:10). Three buses, each its own Simutrans line with its real afternoon as one circuit, every 8 hours. Run apart, the same trips would need 5 buses (20: 2, 70: 2, 72: 1). Off the pattern: 70 from Komenského náměstí 19:05 and Hrdlořezy 19:42 (the Hrdlořezy bus after 18:11).",
+   "sim": [
+    {
+     "name": "70 + 72",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, Komenského náměstí",
+       "to": "Hrdlořezy, u kapličky",
+       "at": [
+        "12:15"
+       ],
+       "stops": [
+        "Mladá Boleslav, Komenského náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Forum",
+        "Kosmonosy, Transcentrum",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, Pod Oborou",
+        "Mladá Boleslav, Nad Debří",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, u mostu",
+        "Josefův Důl",
+        "Mladá Boleslav, Debř, škola",
+        "Hrdlořezy",
+        "Hrdlořezy, u kapličky"
+       ],
+       "rt": 34
+      },
+      {
+       "fr": "Hrdlořezy, u kapličky",
+       "to": "Mladá Boleslav, ŠKODA Parts Center",
+       "at": [
+        "12:52"
+       ],
+       "lines": [
+        "265172"
+       ],
+       "stops": [
+        "Hrdlořezy, u kapličky",
+        "Hrdlořezy",
+        "Mladá Boleslav, Debř, škola",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Nad Debří",
+        "Bradlec, Sportovní",
+        "Kosmonosy, Pod Oborou",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, Opravny ŠKODA",
+        "Kosmonosy, Transcentrum",
+        "Mladá Boleslav, Boleslavská",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Jičínská",
+        "Řepov, hlavní silnice",
+        "Plazy, průmyslová",
+        "Mladá Boleslav, SAS Autosystemtechnik",
+        "Mladá Boleslav, ŠKODA Parts Center"
+       ],
+       "rt": 40
+      },
+      {
+       "fr": "Mladá Boleslav, ŠKODA Parts Center",
+       "to": "Hrdlořezy, u kapličky",
+       "at": [
+        "14:08"
+       ],
+       "lines": [
+        "265172"
+       ],
+       "stops": [
+        "Mladá Boleslav, ŠKODA Parts Center",
+        "Mladá Boleslav, SAS Autosystemtechnik",
+        "Plazy, průmyslová",
+        "Řepov, hlavní silnice",
+        "Mladá Boleslav, Jičínská",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Boleslavská",
+        "Kosmonosy, Transcentrum",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, Pod Oborou",
+        "Mladá Boleslav, Nad Debří",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, škola",
+        "Hrdlořezy",
+        "Hrdlořezy, u kapličky"
+       ],
+       "rt": 39
+      },
+      {
+       "fr": "Hrdlořezy, u kapličky",
+       "to": "Mladá Boleslav, Komenského náměstí",
+       "at": [
+        "15:02"
+       ],
+       "stops": [
+        "Hrdlořezy, u kapličky",
+        "Hrdlořezy",
+        "Mladá Boleslav, Debř, škola",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Nad Debří",
+        "Kosmonosy, Pod Oborou",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, Opravny ŠKODA",
+        "Kosmonosy, Transcentrum",
+        "Mladá Boleslav, Forum",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Komenského náměstí"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Mladá Boleslav, Komenského náměstí",
+       "to": "Hrdlořezy, u kapličky",
+       "at": [
+        "15:40"
+       ],
+       "stops": [
+        "Mladá Boleslav, Komenského náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Forum",
+        "Kosmonosy, Transcentrum",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, Pod Oborou",
+        "Mladá Boleslav, Nad Debří",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, u mostu",
+        "Josefův Důl",
+        "Mladá Boleslav, Debř, škola",
+        "Hrdlořezy",
+        "Hrdlořezy, u kapličky"
+       ],
+       "rt": 34
+      },
+      {
+       "fr": "Hrdlořezy, u kapličky",
+       "to": "Mladá Boleslav, Komenského náměstí",
+       "at": [
+        "16:22"
+       ],
+       "stops": [
+        "Hrdlořezy, u kapličky",
+        "Hrdlořezy",
+        "Mladá Boleslav, Debř, škola",
+        "Josefův Důl",
+        "Mladá Boleslav, Debř, u mostu",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Nad Debří",
+        "Kosmonosy, Pod Oborou",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, Opravny ŠKODA",
+        "Kosmonosy, Transcentrum",
+        "Mladá Boleslav, Forum",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Komenského náměstí"
+       ],
+       "rt": 35
+      },
+      {
+       "fr": "Mladá Boleslav, Komenského náměstí",
+       "to": "Hrdlořezy, u kapličky",
+       "at": [
+        "17:05"
+       ],
+       "stops": [
+        "Mladá Boleslav, Komenského náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Forum",
+        "Kosmonosy, Transcentrum",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, Pod Oborou",
+        "Mladá Boleslav, Nad Debří",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, u mostu",
+        "Josefův Důl",
+        "Mladá Boleslav, Debř, škola",
+        "Hrdlořezy",
+        "Hrdlořezy, u kapličky"
+       ],
+       "rt": 34
+      },
+      {
+       "fr": "Hrdlořezy, u kapličky",
+       "to": "Mladá Boleslav, Komenského náměstí",
+       "at": [
+        "17:42"
+       ],
+       "stops": [
+        "Hrdlořezy, u kapličky",
+        "Hrdlořezy",
+        "Mladá Boleslav, Debř, škola",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Nad Debří",
+        "Kosmonosy, Pod Oborou",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, Opravny ŠKODA",
+        "Kosmonosy, Transcentrum",
+        "Mladá Boleslav, Forum",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Komenského náměstí"
+       ],
+       "rt": 29
+      }
+     ],
+     "why": "The Hrdlořezy bus: Komenského náměstí 12:15 as 70 to Hrdlořezy, 12:52 as 72 to ŠKODA Parts Center, back 14:08, from Hrdlořezy 15:02 as 70, Komenského náměstí 15:40, Hrdlořezy 16:22, Komenského náměstí 17:05, Hrdlořezy 17:42; then again 12:15 + 8 hours = 20:15, as the real evening runs. The trips to Hrdlořezy pass Josefův Důl. 1 bus.",
+     "window": [
+      "12:00",
+      "18:15"
+     ]
+    },
+    {
+     "name": "20 + 70",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, Komenského náměstí",
+       "to": "Josefův Důl",
+       "at": [
+        "13:30"
+       ],
+       "notvia": [
+        "Hrdlořezy, u kapličky"
+       ],
+       "stops": [
+        "Mladá Boleslav, Komenského náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Forum",
+        "Kosmonosy, Transcentrum",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, Pod Oborou",
+        "Mladá Boleslav, Nad Debří",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, u mostu",
+        "Josefův Důl"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Josefův Důl",
+       "to": "Mladá Boleslav, Městský stadion",
+       "at": [
+        "13:57"
+       ],
+       "lines": [
+        "265120"
+       ],
+       "notvia": [
+        "Mladá Boleslav, Škoda Hala M5"
+       ],
+       "lay": 1,
+       "stops": [
+        "Josefův Důl",
+        "Mladá Boleslav, Debř, u mostu",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, rozcestí Podlázky",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, Havlíčkova škola",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion"
+       ],
+       "rt": 19
+      },
+      {
+       "fr": "Mladá Boleslav, Městský stadion",
+       "to": "Josefův Důl",
+       "at": [
+        "15:18"
+       ],
+       "lines": [
+        "265120"
+       ],
+       "notvia": [
+        "Mladá Boleslav, Škoda Hala M5"
+       ],
+       "stops": [
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Havlíčkova škola",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, rozcestí Podlázky",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, u mostu",
+        "Josefův Důl"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Josefův Důl",
+       "to": "Mladá Boleslav, Městský stadion",
+       "at": [
+        "15:36"
+       ],
+       "lines": [
+        "265120"
+       ],
+       "notvia": [
+        "Mladá Boleslav, Škoda Hala M5"
+       ],
+       "lay": 0,
+       "stops": [
+        "Josefův Důl",
+        "Mladá Boleslav, Debř, u mostu",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, rozcestí Podlázky",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, Havlíčkova škola",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion"
+       ],
+       "rt": 19
+      },
+      {
+       "fr": "Mladá Boleslav, Městský stadion",
+       "to": "Josefův Důl",
+       "at": [
+        "17:02"
+       ],
+       "lines": [
+        "265120"
+       ],
+       "notvia": [
+        "Mladá Boleslav, Škoda Hala M5"
+       ],
+       "stops": [
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Havlíčkova škola",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, rozcestí Podlázky",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, u mostu",
+        "Josefův Důl"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Josefův Důl",
+       "to": "Mladá Boleslav, Komenského náměstí",
+       "at": [
+        "17:20"
+       ],
+       "notvia": [
+        "Hrdlořezy, u kapličky"
+       ],
+       "lay": 0,
+       "stops": [
+        "Josefův Důl",
+        "Mladá Boleslav, Debř, u mostu",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Nad Debří",
+        "Kosmonosy, Pod Oborou",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, Opravny ŠKODA",
+        "Kosmonosy, Transcentrum",
+        "Mladá Boleslav, Forum",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Komenského náměstí"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Mladá Boleslav, Komenského náměstí",
+       "to": "Josefův Důl",
+       "at": [
+        "18:20"
+       ],
+       "notvia": [
+        "Hrdlořezy, u kapličky"
+       ],
+       "stops": [
+        "Mladá Boleslav, Komenského náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Forum",
+        "Kosmonosy, Transcentrum",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, Pod Oborou",
+        "Mladá Boleslav, Nad Debří",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, u mostu",
+        "Josefův Důl"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Josefův Důl",
+       "to": "Mladá Boleslav, Komenského náměstí",
+       "at": [
+        "18:50"
+       ],
+       "notvia": [
+        "Hrdlořezy, u kapličky"
+       ],
+       "stops": [
+        "Josefův Důl",
+        "Mladá Boleslav, Debř, u mostu",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Nad Debří",
+        "Kosmonosy, Pod Oborou",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, Opravny ŠKODA",
+        "Kosmonosy, Transcentrum",
+        "Mladá Boleslav, Forum",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Komenského náměstí"
+       ],
+       "rt": 26
+      }
+     ],
+     "why": "A Josefův Důl bus: Komenského náměstí 13:30 as 70 to Josefův Důl, 13:57 as 20 to Městský stadion; Městský stadion 15:18 as 20 to Josefův Důl and back at 15:36; Městský stadion 17:02 as 20 to Josefův Důl, 17:20 as 70 to Komenského náměstí, 18:20 as 70 to Josefův Důl and back at 18:50. 1 bus.",
+     "window": [
+      "13:00",
+      "19:20"
+     ]
+    },
+    {
+     "name": "20 + 70 Škoda",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mladá Boleslav, Městský stadion",
+       "to": "Josefův Důl",
+       "at": [
+        "12:30"
+       ],
+       "lines": [
+        "265120"
+       ],
+       "notvia": [
+        "Mladá Boleslav, Škoda Hala M5"
+       ],
+       "stops": [
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Havlíčkova škola",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, rozcestí Podlázky",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, u mostu",
+        "Josefův Důl"
+       ],
+       "rt": 20
+      },
+      {
+       "fr": "Josefův Důl",
+       "to": "Mladá Boleslav, Škoda Hala M5",
+       "at": [
+        "12:50"
+       ],
+       "lines": [
+        "265120"
+       ],
+       "lay": 0,
+       "stops": [
+        "Josefův Důl",
+        "Mladá Boleslav, Debř, u mostu",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, rozcestí Podlázky",
+        "Mladá Boleslav, Podlázky",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, Havlíčkova škola",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Jana Palacha",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Forum",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Škoda Hala M5",
+        "Mladá Boleslav, Škoda Hala V17",
+        "Mladá Boleslav, Škoda Hala M16",
+        "Mladá Boleslav, Škoda Hala M5"
+       ],
+       "rt": 44
+      },
+      {
+       "fr": "Mladá Boleslav, Škoda Hala M5",
+       "to": "Josefův Důl",
+       "at": [
+        "14:10"
+       ],
+       "lines": [
+        "265120"
+       ],
+       "stops": [
+        "Mladá Boleslav, Škoda Hala M5",
+        "Mladá Boleslav, Škoda Hala V17",
+        "Mladá Boleslav, Škoda Hala M16",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Forum",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, Jana Palacha",
+        "Mladá Boleslav, Na Radouči",
+        "Mladá Boleslav, Poliklinika U Stadionu",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Havlíčkova škola",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, Podlázky",
+        "Mladá Boleslav, rozcestí Podlázky",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, u mostu",
+        "Josefův Důl"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Josefův Důl",
+       "to": "Mladá Boleslav, autobusové stanoviště",
+       "at": [
+        "14:57"
+       ],
+       "lines": [
+        "265120"
+       ],
+       "stops": [
+        "Josefův Důl",
+        "Mladá Boleslav, Debř, u mostu",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, rozcestí Podlázky",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, Havlíčkova škola",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, autobusové stanoviště"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Mladá Boleslav, autobusové stanoviště",
+       "to": "Mladá Boleslav, Komenského náměstí",
+       "stops": [
+        "Mladá Boleslav, autobusové stanoviště",
+        "Mladá Boleslav, Komenského náměstí"
+       ],
+       "rt": 5,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "lines": [
+        "265120"
+       ]
+      },
+      {
+       "fr": "Mladá Boleslav, Komenského náměstí",
+       "to": "Josefův Důl",
+       "at": [
+        "16:20"
+       ],
+       "notvia": [
+        "Hrdlořezy, u kapličky"
+       ],
+       "stops": [
+        "Mladá Boleslav, Komenského náměstí",
+        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion",
+        "Mladá Boleslav, U hřiště",
+        "Mladá Boleslav, Havlíčkova FOKY",
+        "Mladá Boleslav, 17. listopadu",
+        "Mladá Boleslav, Forum",
+        "Kosmonosy, Transcentrum",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, Pod Oborou",
+        "Mladá Boleslav, Nad Debří",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, Debř, u mostu",
+        "Josefův Důl"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Josefův Důl",
+       "to": "Mladá Boleslav, Městský stadion",
+       "at": [
+        "16:47"
+       ],
+       "lines": [
+        "265120"
+       ],
+       "notvia": [
+        "Mladá Boleslav, Škoda Hala M5"
+       ],
+       "lay": 1,
+       "stops": [
+        "Josefův Důl",
+        "Mladá Boleslav, Debř, u mostu",
+        "Mladá Boleslav, Debř, u hřbitova",
+        "Mladá Boleslav, rozcestí Podlázky",
+        "Mladá Boleslav, V rokli",
+        "Mladá Boleslav, Havlíčkova škola",
+        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Na výstavišti",
+        "Mladá Boleslav, Václava Klementa",
+        "Mladá Boleslav, Městský stadion"
+       ],
+       "rt": 19
+      }
+     ],
+     "why": "The other Josefův Důl bus: Městský stadion 12:30 as 20 to Josefův Důl, 12:50 on to Škoda Hala M5, back 14:10, Josefův Důl 14:57 to autobusové stanoviště (All off), empty to Komenského náměstí for 70 at 16:20 to Josefův Důl, 16:47 as 20 to Městský stadion. Then again 12:30 + 8 hours = 20:30, as the real evening shift trip runs. 1 bus.",
+     "window": [
+      "12:15",
+      "17:10"
+     ]
+    }
+   ]
+  },
+  "265120": {
+   "core": [
+    "Mladá Boleslav, Městský stadion",
+    "Josefův Důl",
+    "Mladá Boleslav, Škoda Hala M5"
+   ],
+   "note": "On the card of 70: its buses change number with 70 at Josefův Důl.",
+   "sim": []
+  },
+  "265172": {
+   "core": [
+    "Hrdlořezy, u kapličky",
+    "Mladá Boleslav, ŠKODA Parts Center"
+   ],
+   "note": "On the card of 70: its bus is 70's, which changes number at Hrdlořezy.",
+   "sim": []
+  }
+ },
+ "unmodelled": {
+  "265131": "Shift line to the Škoda plants, two buses at each shift change (Václava Klementa 13:04 to Kosmonosy, Škoda 14. brána and 13:11 to SAS Autosystemtechnik, back 14:05 and 14:13; the same at 5:00 and 21:00). Every stop is on 40 + 41 (Škoda Hala M8, 14. brána), 70 + 72 (SAS, Plazy, průmyslová, ŠKODA Parts Center), 30 and B.",
+  "265173": "Shift trips autobusové stanoviště 13:27 to Bezděčín, Industry Park, back 14:11 (also 5:10, 21:27, 22:10). Every stop is on 42 (Industry Park, CTP) and 40 + 41.",
+  "265180": "School trips, two in the morning (Havlíčkova FOKY 7:16 and 7:26 to Dukelská škola), school days only.",
+  "265112": "Only on extraliga match days of the ice-hockey club (its own timetable note): Modrá hvězda 16:45 to the zimní stadion, back 10 minutes after the match. The zimní stadion stop has no other line."
+ },
+ "coverage_exceptions": {
+  "Mladá Boleslav, zimní stadion": "Served only by H, on ice-hockey match days."
+ },
+ "owner_checks": [
+  [
+   "265103",
+   "Typed every 60 at :25, 1 bus: all exact; the 12:55, 13:55, 14:55 and 16:55 left off.",
+   "every 120 with three departures (:25 every hour, :55 in every other hour), the same 1 bus: 12:55, 14:55 and 16:55 kept, only the 13:55 left off."
+  ],
+  [
+   "265150",
+   "Typed every 60 (Radouč PARK :28, Vinec, požární zbrojnice :59), 1 bus: exact from 12:28 to 14:59; from 15:28 the slots have no bus (listed below).",
+   "typed as it runs, every 480: Radouč PARK 12:28, 13:28, 14:28, 15:58 and 17:58, back 12:59, 13:59, 14:59, 16:32 and 18:29, the same 1 bus, no slot from 12:30 to 18:30 without a bus; the 15:58 and 16:32 turn at Vinec, dolní část, so they need that road of their own."
+  ],
+  [
+   "265171",
+   "Typed every 360 as its eight afternoon loops (13:36 to 18:04), 2 buses: all exact.",
+   "every 72 (13:28, 14:40, 15:52, 17:04, 18:16), 1 bus: 17:04 exact and 15:52 2 minutes before the real 15:54; the 14:14, 14:54, 15:24, 16:24 and 18:04 have no slot, and 13:28, 14:40 and 18:16 have no real loop."
+  ],
+  [
+   "265141",
+   "The second 41 bus (autobusové stanoviště 13:53 and 15:38, Sahara náměstí 14:20 and 16:04, school days) is its own Simutrans line 41, 1 bus.",
+   "leave these four trips off: 1 bus fewer; their stops are all on 40 + 41."
+  ],
+  [
+   "B + 34",
+   "Typed as two lines (B 2 buses, 34 1 bus). B comes in at autobusové stanoviště at :24 and 34 leaves at :30 every hour 12:30-18:30; the first 34 of the afternoon (12:30) has no 34 bus coming in before it, only B at 12:24. 34's own bus also comes in at :24.",
+   "B + 34 as one circuit (Václava Klementa :15 as B, autobusové stanoviště :30 as 34, Sahara náměstí :00 back, then empty to Václava Klementa), every 60, the same 3 buses."
+  ]
+ ],
+ "network_state": [
+  [
+   "in",
+   "Timetables valid from 29 June, 1 September and 5 October 2026",
+   "Every line runs its regular timetable on Tuesday 15 December 2026."
+  ],
+  [
+   "out",
+   "H Modrá hvězda – zimní stadion",
+   "Runs only on ice-hockey match days."
+  ]
+ ]
+}

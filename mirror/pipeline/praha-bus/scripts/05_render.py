@@ -269,7 +269,11 @@ def main():
         for k in circ:
             for g in gss[k]:
                 if g not in taken and sum(g in gss[j] for j in circ) == 1: taken[g] = k
-        spare = [g for k in circ for g in gss[k] if g not in taken]
+        # a game line a label of this card names as the Simutrans line's own ("game line 100120L …", 120 + 231 + 232, 18 Dec 2026) is not spare
+        named = {m.group(1) for k in range(len(p['simlines'])) for m in [re.match(r'game line (\d{6}[A-Z]?)\b', label_of(k) or '')] if m}
+        # a game line to delete (state game_delete, by PID line or game line number) is named in the label and the change list, not here
+        gdel_ = {k for k in s.get('game_delete', {}) if not k.startswith('_')}
+        spare = [g for k in circ for g in gss[k] if g not in taken and g not in named and g not in gdel_ and g[3:] not in gdel_]
         out = []
         for k, x in enumerate(p['simlines']):
             gs = gss[k]
@@ -378,6 +382,8 @@ def main():
             ls = [c['line'] for c in p['companions']]
             kind = 'city' if all(xline(s, c) or (c.isdigit() and s['licence_range'][0] - 100000 <= int(c) <= s['licence_range'][1] - 100000) for c in ls) else 'regional'   # BB2 into BB1 (18 Nov 2026) too   # 195 + 158 (7 Nov 2026): a city line pooled into another
             out.append(f'<p class="callout info"><b>With {kind} line{"s" if len(ls) > 1 else ""} {esc(" and ".join(ls))}.</b> {esc(RG.get("notes", {}).get(L, ""))}</p>')
+        for c in p.get('through_block', []):   # state regional.through_block (448 -> 318 at Řitka, 17 Dec 2026): the text is the state's
+            out.append(f'<p class="callout info"><b>One line with {esc(c["line"])}.</b> {esc(RG.get("through_block_notes", {}).get(L, ""))}</p>')
         def stretches(rr):      # one entry per shared stretch and direction: its stops and the two lines' merged spacing at its first stop
             u = collections.OrderedDict()
             for r in rr:
@@ -427,13 +433,14 @@ def main():
             if c.get('moved_from'):
                 notes.append(f'Course {c["course"]} of line {c["moved_from"]}, logged on {dm(c["source"])} going over to line {L} '
                              f'(přejezd na linku {L}); {L} has no record of its own, so its buses are these.')
-            if spare == 'moved':
-                notes.append(f'Goes over to line {c["moved_to"]} (přejezd na linku {c["moved_to"]}) and is counted there.')
+            if spare == 'moved':   # records_counted_on (18 Dec 2026): a course logged on two lines carries its own note
+                notes.append(c.get('moved_note') or f'Goes over to line {c["moved_to"]} (přejezd na linku {c["moved_to"]}) and is counted there.')
             dd = lambda ds: ', '.join(f'{int(d[8:10])} {MONTHS[int(d[5:7])]} {d[:4]}' for d in ds)
             nlog = len([x for x in cnt if x['source'] != 'designed'])
             if des and c.get('why') == 'history':
-                notes.append(f'{nlog} courses are logged against {p.get("need")} needed at 16:00. This bus ran line {L} on {dd(c["hist"])} '
-                             f'and was not out anywhere in PID on {int(vd[8:])} Sep (day overview).')
+                head_ = (f'{nlog} courses count here against {p.get("need")} needed at 16:00. This bus ran line {c["hist_line"]}' if c.get('hist_line') else
+                         f'{nlog} courses are logged against {p.get("need")} needed at 16:00. This bus ran line {L}')
+                notes.append(f'{head_} on {dd(c["hist"])} and was not out anywhere in PID on {int(vd[8:])} Sep (day overview).')
             if des and c.get('why') == 'fleet' and L[:1] == 'X' and OBS.get(L, {}).get('prefer_types'):   # X9, X25, X130 (21 Nov 2026)
                 how_ = 'from its game line' if OBS[L].get('src_label') else 'seen on the PID live map'
                 notes.append(f'{nlog} bus{"es" if nlog != 1 else ""} {how_} against {p.get("need")} needed at 16:00. A free active bus of a type seen on the line, '
@@ -450,7 +457,7 @@ def main():
             if c.get('observed'): notes.append(c['observed'])
             if spare == 'not needed':
 
-                notes.append(f'In the line\'s history (last on {dd(c["hist"])}) and free on {int(vd[8:])} Sep, but not needed at 16:00. Not counted.')
+                notes.append((f'In line {c["hist_line"]}\'s history' if c.get('hist_line') else 'In the line\'s history') + f' (last on {dd(c["hist"])}) and free on {int(vd[8:])} Sep, but not needed at 16:00. Not counted.')
             flag = ''
             if des: flag = '<span class="flag ds">designed, not recorded</span>'
             elif spare == 'moved': flag = f'<span class="flag am">counted on {esc(c["moved_to"])}</span>'
@@ -516,7 +523,19 @@ def main():
             rows = new + [rows[i] for i in range(len(rows)) if i not in used]
         extra_note = ''
         nsur = sum(1 for c in cs if c.get('spare') == 'surplus')
-        if nsur:
+        # a course counted on another card (state records_counted_on, 18 Dec 2026) is logged here too and dimmed with the rest
+        ncon = sum(1 for c in cs if c.get('spare') == 'moved' and c.get('moved_note'))
+        if ncon:
+            to_ = sorted({c['moved_to'] for c in cs if c.get('spare') == 'moved' and c.get('moved_note')})
+            nlog_ = sum(1 for c in cnt if c['source'] != 'designed')
+            ndes_ = len(cnt) - nlog_
+            what = ((f'{nsur} {"is" if nsur == 1 else "are"} marked “not needed” and ' if nsur else '')
+                    + f'{ncon} {"is" if ncon == 1 else "are"} counted on {" and ".join(to_)}' + ('; they are' if nsur else ' and') + ' dimmed at the bottom')
+            extra_note = (f'<p class="callout info">{nlog_ + nsur + ncon} courses are logged against {need} needed at 16:00. {what}'
+                          + (f', so {nlog_} count here and {ndes_} {"bus is" if ndes_ == 1 else "buses are"} designed' if ndes_ else '') + '. The counted buses '
+                          'keep one of every type on the line first, then the lowest course numbers. The records carry no times, '
+                          'so morning-only or school courses cannot be picked out.</p>')
+        elif nsur:
             extra_note = (f'<p class="callout info">{n + nsur} courses are logged against {need} needed at 16:00. {nsur} are marked “not needed” and dimmed at the '
                           'bottom. The counted buses keep one of every type on the line first, then the lowest course numbers. The records carry no times, '
                           'so morning-only or school courses cannot be picked out.</p>')
@@ -564,14 +583,21 @@ def main():
 
     # ---------- game check table ----------
     gc_rows = []; nfix = 0
+    GDEL = {k: v for k, v in s.get('game_delete', {}).items() if not k.startswith('_')}
     for r in sorted(CMP['lines'], key=lambda r: (int(r['pid']) if r['pid'].isdigit() else 999, r['variant'], r['name'])):
-        fix = needs_fix(r); nfix += fix
-        p = P.get(r['pid'])
-        pst = ' / '.join(str(len(m['stops'])) for m in p.get('main', [])) if p else '–'
         lt = r.get('regional') or r['pid']
+        # state game_delete (18 Dec 2026): a game line whose round is now on another card's joint Simutrans line is to be deleted, not compared;
+        # keyed by the PID line, or by the game line's own number where one PID line has two game lines (100232, not 100232A)
+        gd = GDEL.get(r['name'].split(' ')[0]) or GDEL.get(str(lt))
+        fix = needs_fix(r) or bool(gd); nfix += fix      # a game line to delete is a line to fix (18 Dec 2026)
+        p = P.get(r['pid'])
+        # a game line to delete has no PID stop count of its own: the host card's counts are another line's (18 Dec 2026)
+        pst = '–' if gd or not p else ' / '.join(str(len(m['stops'])) for m in p.get('main', []))
         link = f'<a class="lb sm" href="#l{lt}">{lt}</a>' if p and p['route_type'] == '3' else f'<span class="lb sm">{esc(r["pid"])}</span>'
+        st_, df_ = ((f'<span class="chip st-warn">to delete</span>', f'its round is now on the joint line of card {esc(gd)} (see the change list): '
+                     'delete it once that line runs the round') if gd else (game_status(r), diff_summary(r)))
         gc_rows.append(f'<tr class="{"fix" if fix else "ok"}"><td>{link}</td><td class="gn">{esc(r["name"])}</td><td class="num"><b>{r["convoys"]}</b></td>'
-                       f'<td class="num">{r["stop_entries"]} / {r["unique_halts"]}</td><td class="num">{pst}</td><td>{game_status(r)}</td><td class="d">{diff_summary(r)}</td></tr>')
+                       f'<td class="num">{r["stop_entries"]} / {r["unique_halts"]}</td><td class="num">{pst}</td><td>{st_}</td><td class="d">{df_}</td></tr>')
     absent = [a for a in CMP['absent_in_game'] if a['route_type'] == '3' and not xline(s, a['pid'])]   # X lines, IKEA: lines to build, not checked
     for a in sorted(absent, key=lambda a: int(a['pid'])):
         p = P[a['pid']]

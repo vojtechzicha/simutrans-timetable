@@ -43,7 +43,7 @@ def auto_unmodelled(oid):
     C = json.load(open(os.path.join(HOME, 'oblasti', oid, 'data', 'derived', 'line_class.json'), encoding='utf-8'))
     for L, c in C.items():
         lab = c.get('label', L)
-        if c.get('night'): out[L] = 'Night line: the sheets model the weekday afternoon (owner, 25 Sep 2026: no night lines).'
+        if c.get('night'): out[L] = 'Night line: the sheets model the weekday afternoon.'   # owner, 25 Sep 2026: no night lines (sheet-wording.md: no attribution on the page)
         elif lab.startswith(('XS', 'XR')):
             out[L] = 'Rail replacement bus (NAD) for engineering works on the railway: the rail sheets model the trains.'
         elif 'Haló' in c.get('name', ''): out[L] = 'PID Haló: an on-demand service with no fixed timetable.'
@@ -86,6 +86,11 @@ for oid in (sys.argv[1:] or list(OB)):
     # the sheet's own text (owner, 2 Dec 2026, kb/rules/sheet-wording.md), kept in lines.json so a rebuild keeps it
     for k in ('sheet_intro', 'sheet_good_to_know', 'sheet_options', 'ingame_changes', 'stations'):
         if k in H: cfg[k] = H[k]
+    # lines.json cross_trips {line: oblast}: trips of another oblast's line that a joint line here runs (05_schedule matches its legs
+    # with them; 18 Dec 2026, 332 Neveklov with 362)
+    if H.get('cross_trips'):
+        cfg['cross_trips'] = {L: os.path.relpath(os.path.join(HOME, 'oblasti', so, 'data', 'derived', 'trips.json'), base).replace('\\', '/')
+                              for L, so in H['cross_trips'].items()}
     tmp = os.path.join(base, f'config.json.{os.getpid()}.tmp')
     json.dump(cfg, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, os.path.join(base, 'config.json'))
     print(f"{oid}: {len(C)} lines, {len(cfg['lines'])} designed, {len(unm)} not modelled, {len(comp)} on the Prague bus sheet ({', '.join(comp)}), siblings {len(other) - 2}")

@@ -2,6 +2,10 @@
 //
 //   pnpm sync                      # source = $SIMUTRANS_SOURCE or ~/Documents/personal/transport fun/Simutrans-Timetable
 //   pnpm sync -- --dry             # report only, change nothing
+//   pnpm sync -- --only "A.html,B.html" [--drop "C.html,D.html"]
+//                                  # publish only these working-folder sheets; every other sheet keeps its published copy and
+//                                  # its index entry (the working folder may hold unfinished work on them); --drop takes sheets off
+//                                  # the site (their built marks stay in data/built.json until carried, tools/carry-kraj-marks.mjs)
 //
 // One-way: the working folder (with its 1.1 GB of raw downloads) is where pipelines run; this repo holds
 // copies of the published HTML (public/sheets/), the pipeline code and docs (mirror/pipeline/, no data),
@@ -21,6 +25,14 @@ const SOURCE_LABEL = 'OneDrive/Documents/Personal/Transport Fun/Simutrans-Timeta
 // The Mac is the only machine (owner, 2 Dec 2026: the Windows PC is gone). OneDrive syncs the folder to ~/Documents/personal.
 const SOURCE = process.env.SIMUTRANS_SOURCE || path.join(os.homedir(), 'Documents', 'personal', 'transport fun', 'Simutrans-Timetable');
 const DRY = process.argv.includes('--dry');
+const listArg = (name) => {
+  const i = process.argv.findIndex((a) => a === name || a.startsWith(name + '='));
+  if (i < 0) return null;
+  const v = process.argv[i].includes('=') ? process.argv[i].slice(name.length + 1) : process.argv[i + 1] ?? '';
+  return v.split(',').map((x) => x.trim()).filter(Boolean);
+};
+const ONLY = listArg('--only');
+const DROP = new Set(listArg('--drop') ?? []);
 const SHEETS_DIR = path.join(REPO, 'public', 'sheets');
 const MIRROR = path.join(REPO, 'mirror', 'pipeline');
 
@@ -89,9 +101,26 @@ function main() {
   const syncedAt = new Date().toISOString();
 
   // 1. Sheets
-  const found = listSheets();
+  // A sheet the catalogue marks "retired" is off the site for good (its cards moved to a per-kraj page), even when its file
+  // is still in the working folder as a pipeline input.
+  let found = listSheets().filter((s) => byFile.get(s.file)?.status !== 'retired');
+  if (ONLY) {
+    const want = new Set(ONLY);
+    const unknown = ONLY.filter((f) => !found.some((s) => s.file === f));
+    if (unknown.length) { console.error(`--only: not in the source folder: ${unknown.join(', ')}`); process.exit(1); }
+    found = found.filter((s) => want.has(s.file));
+  }
+  const dropUnknown = [...DROP].filter((f) => !prevByFile.has(f));
+  if (dropUnknown.length) { console.error(`--drop: not a published sheet: ${dropUnknown.join(', ')}`); process.exit(1); }
+  // --only: the other published sheets stay as they are (file and index entry; the catalogue entry is re-read)
+  const gone = (f) => DROP.has(f) || byFile.get(f)?.status === 'retired';
+  const kept = ONLY ? previous.sheets.filter((s) => !found.some((f) => f.file === s.file) && !gone(s.file)) : [];
   if (!DRY) {
-    fs.rmSync(SHEETS_DIR, { recursive: true, force: true });
+    if (ONLY) {
+      for (const s of previous.sheets) if (gone(s.file) || found.some((f) => f.file === s.file)) fs.rmSync(path.join(SHEETS_DIR, `${s.slug}.html`), { force: true });
+    } else {
+      fs.rmSync(SHEETS_DIR, { recursive: true, force: true });
+    }
     fs.mkdirSync(SHEETS_DIR, { recursive: true });
   }
   const report = { added: [], changed: [], unchanged: 0, removed: [], uncatalogued: [] };
@@ -150,8 +179,8 @@ function main() {
   // Sheets used to cross-link each other through claude.ai artifact URLs. The site links to no artifact (owner, 23 Nov 2026):
   // every such link in the copy becomes the sheet's page here, opened in the whole window, not inside the frame.
   const artifactToSlug = new Map();
-  for (const pass of ['catalog', 'history']) for (const x of sheets) {
-    const urls = pass === 'catalog' ? [x.artifactUrl] : x.history?.artifactUrls ?? [];
+  for (const pass of ['catalog', 'history']) for (const x of [...sheets, ...kept]) {
+    const urls = pass === 'catalog' ? [x.artifactUrl ?? byFile.get(x.file)?.artifactUrl] : x.history?.artifactUrls ?? [];
     for (const u of urls.filter(Boolean)) { const id = u.split('/').pop(); if (!artifactToSlug.has(id)) artifactToSlug.set(id, x.slug); }
   }
   const unlinked = [];
@@ -165,9 +194,14 @@ function main() {
     if (/claude\.ai\/(?:code\/)?artifact/.test(html)) unlinked.push(`${s.file}: artifact URL left outside a link`);
     if (!DRY) fs.writeFileSync(path.join(SHEETS_DIR, `${sheets[i].slug}.html`), html);
   }
-  const foundFiles = new Set(found.map((s) => s.file));
+  for (const k of kept) {
+    const { slug, file, location, title, bytes, sha256, sourceModified, contentChangedAt, syncedAt: at, textHash, outsideHash, lines, history } = k;
+    sheets.push({ slug, file, location, title, bytes, sha256, sourceModified, contentChangedAt, syncedAt: at, textHash, outsideHash, lines, history, ...(byFile.get(file) ?? {}) });
+  }
+  const foundFiles = new Set([...found.map((s) => s.file), ...kept.map((s) => s.file)]);
   report.removed = previous.sheets.filter((s) => !foundFiles.has(s.file)).map((s) => s.file);
-  const missing = catalog.sheets.filter((c) => !foundFiles.has(c.file)).map((c) => c.file);
+  if (ONLY) report.unchanged += kept.length;
+  const missing = catalog.sheets.filter((c) => !foundFiles.has(c.file) && !DROP.has(c.file) && c.status !== 'retired').map((c) => c.file);
 
   // 2. Pipeline code and docs
   const stats = { files: 0, skipped: [] };
@@ -187,7 +221,8 @@ function main() {
   }
 
   console.log(`Source: ${SOURCE}${DRY ? '  (dry run)' : ''}`);
-  console.log(`Sheets: ${found.length} (${report.added.length} new, ${report.changed.length} changed, ${report.unchanged} unchanged, ${report.removed.length} gone)`);
+  if (ONLY) console.log(`--only: ${found.length} sheet(s) from the source, ${kept.length} kept as published, ${DROP.size} dropped`);
+  console.log(`Sheets: ${found.length + kept.length} (${report.added.length} new, ${report.changed.length} changed, ${report.unchanged} unchanged, ${report.removed.length} gone)`);
   for (const f of report.added) console.log(`  + ${f}`);
   for (const f of report.changed) console.log(`  ~ ${f}`);
   for (const f of report.removed) console.log(`  - ${f}`);

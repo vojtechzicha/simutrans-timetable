@@ -268,6 +268,106 @@ timetable changed and no works notice still running on 15 Dec causes it; the tes
   Lichoceves in reality: other lines serve those. New state keys: `simlines.names` (a line's name by its first entry) and rows
   with an interval that does not divide 60 show their real departures as clock times (also 187 every 90, BusAir every 120).
 
+- **448 → 318 at Řitka as one line (owner, 17 Dec 2026; rule "Through vehicles are modelled, always"):** PID's `block_id` (2 Dec
+  export, Tue 15 Dec) puts the three afternoon 448 short trips Mníšek p.Brdy,náměstí 13:14 / 14:14 / 15:15 → Řitka (blocks 448_352,
+  448_353, 448_351) on the bus that goes on as 318 Řitka 13:24 / 14:24 / 15:26 → Smíchovské nádraží; 318B's old Řitka :26 row typed
+  exactly those trips. New state key `regional.through_block` (`{"318": ["448"]}`): `02_gtfs_lines.py` joins a companion trip to the
+  card trip of the same block at the same stop (wait up to 5 min) and leaves its other trips (448 Mníšek – Lety) on its own sheet
+  (Praha-západ, pid-regional); no companion callout or anchor, the card's callout text is `regional.through_block_notes`. 448 is read
+  from the 2 Dec export for its block ids (`gtfs_lines_later` lines; its licence is 290448 / 291448, so it is admitted by name).
+  318B's Řitka rows became Smíchovské nádraží → Mníšek p.Brdy,náměstí (:48, fitted on the Řitka trips by row `match`) and Mníšek
+  p.Brdy,náměstí → Smíchovské nádraží (:14). The way out from Řitka to Mníšek is **in service as 448**, not empty: blocks 318_776
+  (06:40 → Řitka 07:22, on as 448 07:23 → Mníšek) and 318_792 (22:21 → 23:02, on 23:03 → 23:10) run it so; no afternoon block shows
+  how the 448 buses reach Mníšek, and no empty run is seen anywhere. Řitka is untimed both ways (the number changes there). Still 4
+  buses, 240-min round (rts 50 / 55 / 35 / 32). The Mníšek row is approximate (real 13:14, 14:14, 15:15 only; 16:14 and 17:14 stand
+  for no trip); 318's own 16:59 from Řitka is not modelled. `03_compare` checks a through_block card's game lines only against the
+  patterns of its own rows, the joined trips of the whole day included (`rec['through_block_patterns']`): 100318 now shows "stops
+  differ", missing the 448 stops each way and Klínec, which is what the change list adds; once typed, the save matches. The change list (`ingame`, l318) is
+  written against the save of 2 Dec 19:49 (entries 66–68 the same in the 4 Dec 08:24 export) and adds Klínec on the way back (the
+  :14 trips run via Klínec).
+- **161's 312K bus (owner, 17 Dec 2026):** the change list named 4534; the card has 3942 on 312K (course 8) and 4534 on 312 (course 7,
+  also counted on Praha-západ's built 355). The l161 entry now says 3942 (from 100161, where the save runs it) and carries the
+  correction as an item of its own.
+- **186 → 396 at Nádraží Satalice (owner, 17 Dec 2026):** already in the owner's game; not modelled on the card.
+- **Switching pools as one line (owner, 17 Dec 2026: "All pairs before publishing"; 18 Dec 2026):** the PID live poll of Tue 15 Dec 2026
+  (`../pid-regional/data/raw/live/2026-12-15`, bus, trip and course label) shows where buses come in as one line and leave as another. The bar,
+  one rule for every pair: in 13:00–19:00 at least 3 switches one way, by at least 2 buses, at one stop (600 m), the next trip 0–40 min after
+  the arrival, and at least a quarter of the receiving line's departures there (the poll sees only part of the switches: 24 % of 195 → 158).
+  Four pools pass and are one circuit each (`regional.pooled`, `schedule_overrides`, `simlines.circuit`, `game_label`; the merged card is
+  gone): 163 + 208 (Depo Hostivař, 6 rows every 30, 9 buses as apart), 117 + 203 (Poliklinika Budějovická, 4 rows, 8 buses, 1 more than
+  apart), 245 + 248 (Nádraží Radotín, two circles, 2 buses), 364 + 366 + 229 (Depo Hostivař, 8 rows every 60, 7 buses, 1 fewer than
+  3 + 5; the order with 3-min turns: the buses on the map turned in half an hour, 9 buses, on To check). Every bus of each pool ran both
+  lines on the poll. (130 ⇄ 246 at Zličín was first kept apart here for a reason that was false; see the review fixes below.) The 30 Oct (117 / 203) and 21 Nov (229 apart) rulings, which kept them apart because a
+  joint line saved no bus, are superseded by the 11 Dec rule. Below the bar and listed on the page (Through buses): 129 ⇄ 241,
+  130 → X130, IKEA → 412, 112 ⇄ 234, 188 → 199, 226 ⇄ 227 (most buses run only one of the lines; 169 → 162, 130 / 246 / 249 and 120 / 231 / 232 are
+  one line since the review fixes below); with other pages 391 ⇄ 211,
+  302 → 378, the 328 / 357 / 385 / 363 pool (Praha-východ) and 318 with the 317 course pool at Smíchovské nádraží (Praha-západ).
+  New keys: `regional.pooled_records` (a pooled city line with records of its own brings its courses as `<line>/<course>`, 04_courses.py:
+  364 ← 229); a schedule row's own `rt` (running time) is now used by circuits too (simlines.py: 245 + 248 share both ends, 364 + 366
+  share them through the Mukařov alias). Buses, fewest moves: `simlines.keep_buses` for the five cards keeps the two old cards' counted
+  buses; `hold_from_picks` gained the buses the old 203, 208, 248 and 364 cards had picked as designed before logged courses replaced them,
+  so no other card's designed bus moves (checked: only the four joint cards change). The change list (`ingame`) is written against the
+  save of 2 Dec 19:49 (the same entries in the 4 Dec 08:24 export). 18 Dec also: X9's note on 3672 (on 231, not 232) and the two state notes
+  that still called 101 frozen.
+- **211 + 391 at Nádraží Klánovice (18 Dec 2026, the integration of the through pairs):** the 391 buses (9466, 9187, 9186, 9122, courses 391/33–36)
+  ran every 211 trip between their 391 rounds on the 15 Dec poll, so the two are one circuit on card 211: `regional.pooled["211"] = ["391"]`, 391 in
+  `gtfs_lines_later`, 8 rows every 60 (391 out :07, back from OC Pražská :48 read at Úvaly,žel.st. with `match` and `rt`; 211 :28/:44, :58/:25,
+  :37/:55), 3 buses. On card 211, not on 391 (more stops), because 100211 is built: fewest moves. Pooling 391 brings 391's line history into
+  04_courses' designed picks and moved three other cards' buses, so `observed_buses["211"]` gives the card its game line's buses (9191, 9152,
+  9484), as X9 follows its game line. pid-regional keeps 391's card on Praha-východ as a pointer (`sim: []`). Change list l211 against the save of
+  2 Dec (100211's 15 entries, no T stops; 100391 in the save has no buses and older stops: delete it). The l161 correction no longer says 4534 is
+  also on Praha-západ's 355 (it left 355: pid-regional `config.praha_bus.live_buses`).
+
+- **Review fixes (18 Dec 2026, after the independent check of the pools):** the bar's share test (a quarter of the receiving line's departures,
+  trips seen in at least 2 polls) had kept apart two pools where every bus runs both lines; the 15 Dec poll has a gap 16:34–17:22 and 10-min trips
+  are often seen once. Now one circuit each, by the same evidence as 163 + 208 (`regional.pooled`, `schedule_overrides`, `simlines.circuit`,
+  `game_label`, `keep_buses`; the merged cards are in the kraj `data/praha-bus_merged.json`):
+  - **246 + 130 + 249 at Zličín** (`pooled_records["246"] = ["130", "249"]`): on 25 Sep 246 courses 1–5 and 10 are logged "přejezd na linky 130 a 249"
+    (course 15 goes over to 274) and every 130 course goes over to 246; on 15 Dec the 130 :38 trips ran on 246 buses in at :15 (2057, 2054, 4177), the :08 ones on 2067 (246 course 5),
+    and of the 246 departures from Zličín 15:23–19:23 only 17:23 came straight off a 246 trip. The earlier reason ("from 16:30 130 runs on its own
+    bus") was false: 2067 ran only the :08 trips. 249 had its own bus 2091 (course 249/13) for most circles 15:15–18:51. Six rows every 30 in the
+    order 246 out, 246 back, 249 :00, 130 out, 130 back, 249 :15: 240 min, 8 buses (as 100246 + 100130 + 100249 in the save, no bus moves); 2-min
+    turns at Zličín after each 249 circle (the timetable's shortest turn there). 130 and 249 move to the 2 Dec export with 246 (`gtfs_lines_later`;
+    their afternoon trips are the 30 Sep ones). To check: 246 + 130 one line and 249 on its own bus, as ran, 9 buses.
+  - **162 + 169 at Kobylisy**: all four 162 courses "přejezd na linku 169" on 25 Sep, 169 has no record; on 15 Dec the same four buses ran both lines
+    (6 changes each way 12:00–20:00). Four rows every 20 with the values of the two lines apart: 60 min, 3 buses (100162 keeps 3875, 3974, 4092;
+    100169's 3901 and designed 4093 not needed; `hold_from_picks` keeps 4093 out of other picks). To check: as ran, 2 + 2 = 4.
+  - **T stops on the every-30 joint lines** (fork-schedule.md, slot slips, 17 Dec 2026: a stand of at least the interval minus the automatic Leave up to,
+    15 on every 30, is a T stop typed at the real minute; row key `t_stop`): 163 + 208 Depo Hostivař :11 (28 min) and :26 (20), 117 + 203 Poliklinika
+    Budějovická :15 and :00 (21 each), 245 + 248 Nádraží Radotín :24 (22), 246 + 130 + 249 Zličín 249 :00 and :15 (15 each) and Řeporyjské náměstí
+    :15 (21). The every-60 and every-20 joint lines stand less than that.
+  - **202 / 159 (one bus, one card):** 2337 is logged on 25 Sep as 202 course 4 and 159 course 5; on 15 Dec it ran 159 all afternoon, and 159's change
+    list adds it. `records_move_first["202"] = ["4"]` releases it on 202 (course 6, 3906, counts instead) and new `records_counted_on` (04_courses.py,
+    05_render.py) shows it there as counted on 159 with its own note. The other buses counted on two cards (2081 on 104 and 216, 4121 on 161 and 225,
+    5008 on 107 and 180, 2079 on 168 and 216, all from 25 Sep) are left for the poll job: on 15 Dec none of them ran either of its cards.
+  - **211 + 391:** the 391 rows are exact at Úvaly,žel.st. (out :07 in at :39, back :52), where every afternoon trip turns; the OC Pražská loop (8 trips
+    a day from OC Pražská and 5 to it from Nádraží Klánovice on Tue 15 Dec; 3 of them in the afternoon, 12:50, 13:50 and 16:18) is X391's, which serves it hourly on Praha-východ. Change list l211: Úvaly, železniční stanice Offset 51 (real :52).
+  - **117 + 203** keep the 30 Sep route (Sulická works 25 Nov 2026 – 30 Jun 2027, temporary); the card note gives the detour and its 9 buses.
+  - New state key `game_delete`: the Game check table says "to delete" for a game line whose round is on another card's joint line (208, 203, 248,
+    229, 130, 249, 169, 391) instead of comparing it with that card.
+  - The change lists name exact save entries (#n of the 2 Dec 19:49 export) and the stop-type changes.
+- **Second review (18 Dec 2026, 04:00–05:00; scratch `pairs/praha/fix2`):**
+  - **120 + 231 + 232 at Na Knížecí** (`regional.pooled["120"] = ["231", "232"]`, `pooled_records["120"] = ["232"]`): on 25 Sep 120 courses 1, 2, 3, 4, 5,
+    8, 9 and 11 are logged "přejezd na linku 231" (1, 3, 5, 8 and 9 "na linky 231 a 232"), 231 has no record of its own and 232's only course (12) goes
+    over to 231. On the 15 Dec poll the 7 of 23 231 trips seen in 13:00–19:00 all ran on 120 courses (120/3, 120/6, 120/10, 120/11; 15:08 → 15:22 and
+    17:38 → 17:52 straight from Pod Lochkovem). 232: only 3 of its 29 afternoon trips were seen, all on 4016 (120/10), and 4189 went 120 → 232 at
+    12:00 → 12:26 and 19:08 → 19:26 (in from Pod Lochkovem, the typed turn): 232's place in the pool rests mainly on the 25 Sep records. The first
+    fix's claim that "7 of the ten 120 buses never ran 231" was wrong: the poll saw too few 231 trips to say which buses did not. `simlines.groups["120"]` with `group_modes` circuit / circuit / separate: 120A (Pod
+    Lochkovem) + 232 out and back + the 231 circle at :22 = 150 min, 5 buses (as 3 + 1 + 1); 120B (Nádraží Radotín) + the 231 circle at :07 = 120 min,
+    4 buses (as 3 + 1); 232B, the one-way peak line with its empty run, stays its own line (`simlines.names`). One circuit of all of it needs 9 too but
+    merges 100120L into 100120, so the two keep their game lines (fewest moves; on To check). 232 at Na Knížecí is a T stop (18-min stand). Buses:
+    `keep_buses["120"]` keeps the game lines' buses; 120's course 10 (a split course whose buses are counted on 149 and 129) is in
+    `records_move_first` and `records_counted_on` (counted on 129), and new `history_line["120"] = "232"` (04_courses.py, 05_render.py) lets 232B keep
+    its designed 4059 from 232's history (232's other history buses 3660, 3670 and 3678 are listed as not needed);
+    `hold_from_picks` gets 3660 and 3678 (232's history), or X9 and X130 would move. X9's 3672 was "not needed" on card 231 and is on no other card now.
+    `game_delete` takes a 6-digit key for one game line of a PID line (100232; 100232A stays). Change list l120 against the save of 2 Dec 19:49.
+  - 05_render.py: the Game check's "to delete" rows show no PID stop count (they had the host card's); a card with a course counted on another card
+    (`records_counted_on`, 202 and 120) counts it among the logged courses; a game line that `simlines.game_label` names or `game_delete` lists stays out
+    of the "is then not needed" note.
+  - Wording: change lists 162 (buses kept), 202 (3906's reason), 211 (Květnice, K Oboře and Úvaly, U Přeložky: no PID bus line uses them in the save
+    exports of 2 and 4 Dec, build them first); Through buses "Once in 13:00–19:00" for 264 → 211, 318 → 449 and 449 → 318 (318 → 449 runs 4 times a day in the 3 Dec blocks, 449 → 318 and
+    264 → 211 twice).
+
 - **376 and 378 from 4 January 2027 (10 Dec):** 376 is cancelled and left `regional.interleaved`; 378 runs every 30 to Svémyslice
   (3 buses). PID's export does not reach January, so `01d_draft_feed.py` writes 378's draft timetable as a small export
   (`data/raw/gtfs/2027-01-04-drafts`), read by `gtfs_lines_later` (its `long_names` sets the new route name). Both are on the change

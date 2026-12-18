@@ -75,17 +75,20 @@ def main():
     # interleaved lines get their own card
     RG = s.get('regional', {})
     comp = collections.defaultdict(list)
-    for how in ('through', 'pooled'):
-        for C, Rs in RG.get(how, {}).items(): comp[C] += [(how, R) for R in Rs]
+    for how in ('through', 'pooled', 'through_block'):
+        for C, Rs in RG.get(how, {}).items():
+            if not C.startswith('_'): comp[C] += [(how, R) for R in Rs]
     inside = {R: C for C, v in comp.items() for _, R in v}
     extra = {'100' + R for R in list(inside) + list(RG.get('interleaved', {}))}
+    tb_names = {R for C, Rs in RG.get('through_block', {}).items() if not C.startswith('_') for R in Rs}   # 448: licence 290448 / 291448, by name
     z = zipfile.ZipFile(os.path.join(RAW, 'gtfs', g['raw'], 'gtfs.zip'))
     rd = lambda n: csv.DictReader(io.TextIOWrapper(z.open(n), encoding='utf-8-sig'))
     routes = {r['route_id']: r for r in rd('routes.txt')}
     lic = {}
     for r in rd('route_sub_agencies.txt'):
         n = r['route_licence_number']
-        if n.isdigit() and (lo <= int(n) <= hi or n in extra) and r['route_id'] in routes:
+        tb = r['route_id'] in routes and routes[r['route_id']]['route_short_name'] in tb_names and routes[r['route_id']]['route_type'] == '3'
+        if n.isdigit() and (lo <= int(n) <= hi or n in extra or tb) and r['route_id'] in routes:
             lic.setdefault(r['route_id'], dict(licence=n, operators=set()))['operators'].add(r['sub_agency_name'])
     sd = g['service_date']
     def feed_trips(rd, sd, rids):
@@ -109,7 +112,8 @@ def main():
             for _, sid, dt, _ in rs:
                 nm = stops[sid]
                 if not seq or seq[-1] != nm: seq.append(nm); tm.append(mins(dt))      # a stop served twice in a row (two stands) counts once
-            by[trips[tid]['route_id']].append(dict(seq=tuple(seq), tm=tm, o=seq[0], d=seq[-1], dep=mins(rs[0][2]), arr=mins(rs[-1][3]), dir=trips[tid]['direction_id']))
+            by[trips[tid]['route_id']].append(dict(seq=tuple(seq), tm=tm, o=seq[0], d=seq[-1], dep=mins(rs[0][2]), arr=mins(rs[-1][3]), dir=trips[tid]['direction_id'],
+                                                   block=trips[tid].get('block_id') or ''))   # PID's bus run (empty in the 30 Sep export)
         return by
     by_route = feed_trips(rd, sd, lic)
     # lines taken from a later feed (state gtfs_lines_from; owner, 2 Nov 2026: "You're okay for changed lines to move to 2 Nov
@@ -179,6 +183,20 @@ def main():
             rt = [dict(t, via=Rl) for t in by_route.get(rid_of.get(Rl), [])]
             for t in rt: t['dir'] = dir_from.get(t['o'], dir_to.get(t['d'], t['dir']))
             if how == 'pooled': ts += rt; continue
+            if how == 'through_block':
+                # state regional.through_block (owner, 17 Dec 2026, 448 -> 318 at Řitka): the companion's trip that PID's block_id puts
+                # on the same bus right before or after a card trip, at the same stop (a wait of up to 5 min), runs as one trip with it;
+                # the companion's other trips stay on its own sheet (448 Mníšek - Lety is on Praha-západ)
+                used = set()
+                for i, c in enumerate(ts):
+                    if c.get('via') or not c.get('block'): continue
+                    j = next((j for j, r in enumerate(rt) if j not in used and r['block'] == c['block'] and r['o'] == c['d'] and 0 <= r['dep'] - c['arr'] <= 5), None)
+                    if j is not None:
+                        r = rt[j]; used.add(j); ts[i] = dict(c, seq=c['seq'] + r['seq'][1:], tm=c['tm'] + r['tm'][1:], d=r['d'], arr=r['arr'], via=Rl); continue
+                    j = next((j for j, r in enumerate(rt) if j not in used and r['block'] == c['block'] and r['d'] == c['o'] and 0 <= c['dep'] - r['arr'] <= 5), None)
+                    if j is not None:
+                        r = rt[j]; used.add(j); ts[i] = dict(c, seq=r['seq'] + c['seq'][1:], tm=r['tm'] + c['tm'][1:], o=r['o'], dep=r['dep'], via=Rl)
+                continue
             used = set()
             for i, c in enumerate(ts):
                 if c.get('via'): continue
@@ -200,8 +218,11 @@ def main():
                    operators=sorted(info['operators']), trips=len(ts), night=R.get('is_night') == '1', regional=R.get('is_regional') == '1',
                    service_date=line_sd.get(L, sd))
         if L in comp and R['route_type'] == '3':
-            rec['companions'] = [dict(line=Rl, how=how, long_name=routes[rid_of[Rl]]['route_long_name'] if Rl in rid_of else '',
-                                      trips=sum(1 for t in ts if t.get('via') == Rl)) for how, Rl in comp[L]]
+            cs_ = [dict(line=Rl, how=how, long_name=routes[rid_of[Rl]]['route_long_name'] if Rl in rid_of else '',
+                        trips=sum(1 for t in ts if t.get('via') == Rl)) for how, Rl in comp[L]]
+            # a through_block companion keeps its own card on its own sheet: no companion callout or anchor here, only its count
+            if any(c['how'] != 'through_block' for c in cs_): rec['companions'] = [c for c in cs_ if c['how'] != 'through_block']
+            if any(c['how'] == 'through_block' for c in cs_): rec['through_block'] = [c for c in cs_ if c['how'] == 'through_block']
         if L in RG.get('interleaved', {}): rec['interleaved_with'] = RG['interleaved'][L]
         if not ts:
             rec['status'] = 'no trips on the service date'; out[L] = rec; continue
@@ -217,9 +238,15 @@ def main():
         for p in [p for p in pats if not p.get('via')] + [p for p in pats if p.get('via')]:
             main.setdefault(p['dir'], p)                   # busiest sequence per direction; the card's own line before a pooled one (195 + 158)
         rec['patterns'] = pats; rec['main'] = [main[k] for k in sorted(main)]
+        if rec.get('through_block'):   # the joined trips of the whole day (06:40 / 22:21 318 -> 448), for 03_compare once the save runs them
+            tbl = {c['line'] for c in rec['through_block']}; have = {(p_['dir'], tuple(p_['stops'])) for p_ in pats}
+            jc = collections.Counter((t['dir'], t['seq']) for t in ts if t.get('via') in tbl)
+            rec['through_block_patterns'] = [dict(dir=dr, o=sq[0], d=sq[-1], n=0, stops=list(sq), all_day=k, via=next(iter(tbl)))
+                                             for (dr, sq), k in jc.most_common() if (dr, sq) not in have]
         # headway / runtime / schedule per main direction (by terminus pair so short-turn trips don't mix in)
         for m in rec['main']:
-            deps = sorted(t['dep'] for t in ts if (t['o'], t['d']) == (m['o'], m['d']))
+            # a pooled line's trips with the same two ends (245 + 248 circles, 364 + 366; 18 Dec 2026) are not this pattern's headway
+            deps = sorted(t['dep'] for t in ts if (t['o'], t['d']) == (m['o'], m['d']) and t.get('via') == m.get('via'))
             d16 = [x for x in deps if 960 <= x < 1020]
             gaps = sorted(b - a for a, b in zip(d16, d16[1:]))
             m['headway'] = gaps[len(gaps) // 2] if gaps else None

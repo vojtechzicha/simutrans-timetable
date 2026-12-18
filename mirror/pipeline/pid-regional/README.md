@@ -172,3 +172,119 @@ Owner, 10 Dec 2026, on PID's post: "can you make sure this is included in our sh
 - 376 (cancelled) and 378 are on the Prague bus sheet (`../praha-bus` state 2026-12-13, `01d_draft_feed.py`).
 - **Recheck** when the export covers a school weekday from 4 Jan (about 21–23 Dec): remove `config.drafts`, run 02_gtfs.py, compare
   exact hits, and remove the Prague bus state's `2027-01-04-drafts` entry in favour of the export.
+
+## Through pairs as joint lines (18 Dec 2026)
+Owner, 17 Dec 2026: "All pairs before publishing" (rule bus-sheets.md "Through vehicles are modelled, always"). Every oblast's lines.json has
+the joint lines its card notes describe; the pairs left apart are named on the cards and the kraj pages ("not one Simutrans line yet").
+- 391 + 211: one line on the Prague bus sheet's card 211 (praha-bus state `regional.pooled`); 391's card here has `sim: []` and says so.
+- A card whose trips are all on another card's line keeps its card with `sim: []` (344, 379, 391, 440, 866, 480, 692, 493, 538); 06_render says
+  "0 Simutrans lines: its trips are typed on another card's Simutrans line". 586 and 591 are pointer cards too since the west review (18 Dec 2026), so their save lines get a row in "In the game"; 589 and 649 stay in Not modelled (no kraje.json entry).
+- `lines[L].game_extra` {game line name: text} (06_render, 18 Dec 2026): a save line with buses whose PID line has no card gets its row in "In the game" under card L (100649 under 631, 100570 under 404).
+- `lines[L].game_todo` {game line name: text}: what the In the game table says for a game line whose round is typed on another card
+  (100662K → 354, 100772H → 821 Vavřinec).
+- 335 + the 444 Těptín trips (east review, 18 Dec 2026): the Budějovická :05 buses go on at Kamenice as 444 at :59 (15:59–17:59 to Těptín); 335's line
+  carries them as a through leg (`lines: ["444"]`, `fit`: 444's trips are Praha-západ data) and an `empty` run back to Kamenice. 303 Nehvizdy: the
+  0-min changes at Horoušany, u rybníka are `through` (no time); its Křenice leg has hand-set `stops` (the 3–3 tie of the two Sibřina paths).
+- `config.praha_bus.live_buses` + 4534 (on Praha buses' 312 all afternoon of 15 Dec): 04 never keeps it on 355.
+- **Hand edits that 08c undoes** (`python3 -I scripts/08e_hand_rows.py .` after every `08c --merge` that regenerates these
+  hubs and after `hub_refresh`, then run_oblast --final, 06, 07): Mochov (08c types 354 → Praha at the Kounice start :13, not :31 at Mochov, keeps
+  "662 → Kounice", now 354's :27 from C2, "354 ends here", and "662 ends here" on B2: the Kounice trips run on as 354 from B3); Neveklov ("755 → Neveklov" with no times is 755's arrival); Beroun stand 2
+  (640 Beroun :07 at even hours: 08c cannot see the line); Štěchovice, Sedlčany, Benešov Terminál, Žehušice škola (rows of 360 / 360
+  Milevsko, 390 Štěchovice / 390 Masečín, 337 Nespeky and 783 written from the cards; 08c --merge keeps the stored entry there).
+  354 has a hand-set `stands.Mochov.Kounice = "C2"`.
+- **South fixes after the review (18 Dec 2026, south fixer):**
+  - `scripts/02d_trip_patches.py` (run after every `02_gtfs.py`, before run_oblast): 553's two trips changed from 14 Dec (Jankov, Odlochovice
+    13:36 and 15:36, `553_281/282_261214`) set from the export over the frozen 2 Nov trips (553 stays in `config.gtfs.trips_from_frozen`: those
+    two are the export's only trips of the new timetable, so 02_gtfs.py writes 13:30 / 15:30 again; the "export lacks" note on 553 was wrong for
+    those two minutes; pid.cz not rechecked).
+  - `lines.json` `cross_trips {line: oblast}` → `config.cross_trips` (00_config) → `odis-regional-hko/scripts/05_schedule.py` matches a leg's
+    `lines` with that oblast's trips (only for matching; never listed or covered). Benešovsko: `{"362": "praha-zapad"}` for 332 Neveklov (the leg key `fit` above only replaces the text; this reads the real trips), whose
+    Budějovická row read "0 of 0 real departures". Without the key 05_schedule is unchanged for every other pipeline.
+  - `06_render.py` `FIX_18DEC` (Benešovsko, Příbramsko, Praha-západ only): a timing row is timed from the slot's own trip, not the day's first
+    trip that is 0 min off mod the interval, and never from a trip that ends at the stop (846 Loket 27 → 32, 361 Nový Knín 12 → 15); the stop
+    list folds its values as the table does; an every-480 timing row shows all three clock
+    times. The other oblasti keep the old pick: on them it would change Kladensko 365 / 619 / 625, Mělnicko 466, Mladoboleslavsko 315 / 718 /
+    736, Nymbursko 430 / 434 and Rakovnicko 404 (315 is built) — add them to `FIX_18DEC` with change lists.
+  - Designs: 332 Neveklov ends its way back at Jílové (All off) and runs empty to Budějovická (the trunk's :47 carries the passengers; no double
+    trip); 360 every 480 on the real minutes both ways (08e's Štěchovice / Sedlčany rows follow); 393 Rožmitál every 120 (even hours) and 393
+    Věšín every 120 (odd hours, back on 521's Věšín :55, empty from Příbram), replacing 521 Věšín (no double :34 / :36 bus Příbram → Rožmitál);
+    865 + 866 also runs the Pacov town shuttle in its wait at Pacov (2 buses, 865 Pacov gone).
+- **South fix 3 (18 Dec 2026): all pairs of Benešovsko, Příbramsko and Praha-západ.**
+  - Run-on lines: every GTFS vehicle block of 15 Dec (and every poll link the same on 2 Nov, 3 Nov and 15 Dec) whose trips change line is one
+    Simutrans line, every 480, its legs the real trips (`lines`, `rt`, a leg `window` on its own slots so the other trips of the relation are
+    not listed as off), closed the way the real bus goes on or by an `empty` leg. A trip that was an explicit slot of a base line leaves it;
+    a periodic base line that loses a trip either ends the run-on line before it (All off, as 332 Neveklov and 756 + 755) or is retyped on
+    its real minutes (360, 309, 449, 525, 419 Mokropsy).
+  - Pools: where the buses change line between almost every trip (ARRIVA Příbram / Březnice / Rožmitál: 472, 478, 495, 496, 511, 522, 524,
+    567; 504 / 509 / 512; the Mníšek 447 / 449 buses; 9776 on 419 + 664; 7505, 7529), each bus's afternoon on the 15 Dec live map is one line
+    (`course` in the south3 scratch scripts), trimmed to fit 480 min with its empty return (a gap the live map missed is filled with the timetable trip, marked * on the card);
+    the pool lines' own Simutrans lines go. 521 is on its real minutes, and its buses 9587 and 9557 that run a 495 round at Rožmitál are lines of their own (521 + 495 Nepomuk / Pňovice). Where the lines run at one rate, the pool is one circuit:
+    326 + 327 + 331 (Opatov, every 30) and 347 + 336 + 358 (Zličín, every 60, 336 keeps :33).
+  - Merges at the lines' own interval: 455 + 453 (Mladá Vožice), 846 + 847 (Dolní Kralovice, 846 split into its two every-120 cycles; 847
+    `sim: []`), 754 + 516 (Sedlčany).
+  - Typed apart for now (open, named on the kraj pages): 426 → 842 / 848, 502 → 507, 565 → 507, 408 → 452, 338 → 440, 335 ⇄ 444 :29,
+    842's swaps at Dolní Kralovice, 309 → 313, the Budějovická, Smíchov / Drkolnov and Dobříš pools; 318 ⇄ 449 and 308 are typed on the
+    Praha: buses page.
+  - `scripts/04c_pins.py` `pin_south`: 7859 back on 459 + 452 and 7838 on 756 + 755 (built; 04 moved them); free ČSAD Benešov / COMETT buses on the new lines 04 left short; 393 Březnice gets free
+    Crossway LE LINE 14,5M buses (9913, 9908), the real buses' type. `scripts/06_render.py` reads `lines[L].game_none` (865's In the game row).
+    `scripts/08e_hand_rows.py`: Štěchovice rows for the new 360 minutes and run-on lines, and 360 → Praha on its own bay B3 (it met 390 at
+    B2 at 13:35 and 14:25). After a rebuild: `hub_refresh.py` for Štěchovice, Sedlčany, Nový Knín, Benešov Terminál, Neveklov and Loket,
+    u dálnice, then 08e. 08e keeps the other lines' rows on those hubs as they were before south3 (SOUTH3_KEEP) and rewrites only the south3 lines' rows.
+- **355's third bus is set by hand after 04** (no pin exists): 4544, the bus on 355 all day on 15 Dec (04 would pick 4141, a 326 / 327 / 331 bus).
+  Every 04 run undoes it: `python3 -I scripts/04c_pins.py .` after 04, then 05b / 06 / 07.
+- **349 + 369** (Mělnicko, review of 18 Dec): 369's :45 / :12 stream runs on 349 buses that change line at Ládví, Podolí and Mlazice (15 Dec poll),
+  so 349 and the stream are one Simutrans line on card 369 (349 has `sim: []`). 04 keeps card 369's published buses in its own order;
+  `04c_pins.py` also puts 8213 (Crossway 14.5, seen on a stream trip) on 349 + 369 and 8275 (Lion's City 18C, seen on 369 :30) on 369.
+- **West fix 2 (18 Dec 2026, after the cross review):**
+  - Opt-in leg keys (`odis-regional-hko/scripts/05_schedule.py`, `06_render.py`; without them nothing changes): `only` ['H:MM'] (the leg reads only
+    the real trips leaving at these minutes: a joint line's own trips, so its checks and lists hold no other buses' trips), `skip` ['H:MM'] (the
+    leg leaves out trips typed on another card's joint line), `window` ['H:MM', 'H:MM'] (the leg's own model window, for joint lines every 480 whose
+    legs lie in different hours). A leg with `only` also gets timing rows at hubs from its other lines' trips (06_render). lines.json
+    `timed_stops_keep` (08b): a hub a joint line of the card passes although the card's own line is not timed there (304 at Rakovník).
+  - Rakovnicko: 305 is two lines every 480, 304 + 305 + 404 (the three 305 buses that come in on 304 and go home as 404: Zličín 14:05, 15:05,
+    16:05; in on the 304 road from Rakovník 12:10, 13:50, 15:00) and 305 (the rest); 304 + 404 Kralovice (the third 304 → 404 bus, 8408; in on the
+    13:10 from Rakovník, off 304's pattern, because 304 types the 16:00); 404 every 480 on its Kralovice trips (`via` Kralovice, `skip` 17:40);
+    581 Nové Strašecí carries the Pecínov 14:07 on to Senomaty and back as 561 15:13; 581 Senomaty every 480 with 11:45 and 17:10.
+  - Kladensko: 399 + X399 every 480 (Sítná 14:55, 16:55 → X399 15:35, 17:35; X399 14:30, 16:30 → 399 15:50, 17:50), 399 and X399 every 120 around it.
+  - Berounsko: 640 Beroun starts at Hořovice (641 :20 at even hours → Beroun :11 → :07 → Zdice, škola → 640), empty back from Zdice to
+    Hořovice; 641 every 120 at odd hours (no more :02 slots in even hours beside 640 Beroun's :07).
+  - `08e_hand_rows.py`: Beroun stand 1 (640 Beroun in from Hořovice) and Rakovník stands 18, 12a, 30b (304 + 305 + 404, 304 + 404 Kralovice,
+    304 + 404: 08c does not see legs that run another card's trips). Hub refresh after a change: Rakovník, Beroun, Hořovičky.
+  - `04c_pins.py` `pin_west`: 1251 on X399, 1264 on 399 + X399, 9406 on 640 Beroun, 8371 on 304 + 404 (15 Dec 2026 poll; 04 reads 2 Nov).
+    Run it after every 04, as pin_355.
+- **06_render leg keys** (opt-in, lines.json legs): `board` (an untimed leg with passengers: 747 Všetaty → Kostelec; "numbered 480 from here"),
+  `empty` (an untimed empty run: 679's Cerhenice → Kolín; "everyone gets off"), `fit` (a timed leg whose trips are on another oblast's
+  sheet: 679's 675 leg, timed at Kolín :03 because the real bus waits 5 min there; no check row; Step 4 still counts it EMPTY, a false flag).
+- **06_render stop 1** (`NORTH_STOP1`: Mělnicko, Mladoboleslavsko, Nymbursko; north review, 18 Dec 2026): where a round's last leg has another
+  number than its first (443 after 493, 599 after 538, 694 after 692, 737 + 412 after 737), stop 1 of the stop list says "numbered X from here".
+  The other oblasti keep the old list: on them it would change their joint lines' cards (built ones included); add them with change lists.
+- **687 + 773** (Kutnohorsko, east fix of 18 Dec 2026): the 687 and 773 buses swap lines at Uhlířské Janovice (15 Dec poll: 7555 ran 773 → 687 → 773,
+  7549 773 → 687; on 2 Nov 7546 and 7548 were seen on both lines), so card 687's Simutrans line 687 also carries the 773 round (legs with
+  `lines: ["773"]`; 3 buses, as 2 + 1 apart); 773 has `sim: []` and a `game_todo` for 100773. 387 / 381 at Praha, Háje stay apart: a pool with no
+  repeating sequence (387 → 381 after 30–60 min four times, 381 → 387 after 30, 100 and 190 min), named on the Kutnohorsko page.
+- `04c_pins.py` `pin_303`: 344's published buses 8025 and 8020 go to 303 Nehvizdy, which carries 344's trips now (8063 and the designed 8071 out);
+  04 moves a published bus only within its own PID line's Simutrans lines, and 344 has none. Run after every 04, like pin_355 / pin_369.
+- **Recheck on the January poll** (the first full poll day of a school week after 4 Jan 2027): 302 → 378, 346 ⇄ 367, 666 → 367 and the joint
+  line 379 + 666 rest on the 15 Dec poll and the drafts of 4 Jan. Read the new day with `kraj/kolinsko_through.py` (its `DAY` and `LIVE`), then
+  redo the 379 + 666 line and the Praha-východ items "Buses that run on as another line" from it.
+
+## PID-planned run-ons on every oblast; the merge (18 Dec 2026, owner session)
+Owner, 18 Dec 2026: "planned blocks only" — every run-on in PID's own vehicle blocks (GTFS `block_id`, 3 Dec export, Tue 15 Dec, second line
+leaving 12:00–20:00) is one Simutrans line; turns seen only on the live map stay named (repo `kb/rules/bus-sheets.md`). 99 candidate pairs were
+designed by area (east, south, north, west, each in its own sandbox) and merged here; each card and kraj page says per pair: modelled, already
+modelled, or why not (the receiving trip is a slot of a periodic line, a garage run, a line on no page).
+- `scripts/04c_pins.py`: the areas' pin functions (`pin_east`, `pin_south4`, `pin_north_first`, `pin_north_restore`, `pin_north`, `pin_west2`) and,
+  last, `pin_merge()` with `data/pins_merge_2026-12-18.json`: run together, 04 hands out the free buses in another order than each area saw, so
+  that file gives the lines whose picks moved exactly the buses their area chose (and 732 + 737 / 739 + 714 free ARRIVA buses 9790 / 9608 that ran
+  737 courses on 15 Dec; 714 Sobotka + 736 keeps 9512, which the owner built on 714 Sobotka on 18 Dec). After any 04: `04c_pins.py .`.
+- `scripts/08e_hand_rows.py`: north's and west's Transfer-stop rows of joint lines 08c cannot see; after a rebuild `hub_refresh` for Kralupy, Nová Ves
+  u dálnice, Milovice, Mnichovo Hradiště nám., Kněžmost nám., Bakov žel. zast., Rakovník, Hořovičky, Stochov Slovanka, Beroun, Žižice and Srbeč, then
+  the steps hand / oblast / pins / game / render / index.
+- `scripts/06_render.py`: `FIX_18DEC` on every oblast, with `FIX_18DEC_KEEP` = Mladoboleslavsko 315 (built that day on the old rows; both minutes are
+  real for some trips); a timing row whose nearest slot trip ends at the stop takes the next trip of the same slot that passes it (846 + 847's
+  Loket row from the 13:17 / 15:17, not the 17:17 that ends there).
+- Built cards changed by the run-ons carry `ingame_changes` entries (Benešovsko, Praha-západ, Mladoboleslavsko 712 and 714, built by the owner
+  during the session).
+- Sandboxes for design work must hold real copies of `odis-regional-hko` and `audit`: run_oblast starts their scripts with cwd there and a relative
+  `--base pid-regional/...`, which through a symlink resolves into the working folder (18 Dec 2026: sandbox runs rewrote schedule.json here).
+- The PID sheets (`PID *.html`) left the site on 18 Dec 2026 (repo catalog status `retired`); they stay the inputs of the per-kraj pages.
