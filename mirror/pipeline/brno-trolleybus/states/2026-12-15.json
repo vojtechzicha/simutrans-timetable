@@ -1,0 +1,520 @@
+{
+ "title": "Brno trolleybuses, timetable of 15 Dec 2026",
+ "output": "pipeline/brno-trolleybus/data/derived/2026-12-15/Brno trolleybuses 15 Dec.html",
+ "vehicles_date": "2026-09-25",
+ "register_date": "2026-09-29",
+ "gtfs_date": "2026-12-18-workday",
+ "service_date": "20261215",
+ "line_order": [
+  "21",
+  "25",
+  "26",
+  "27",
+  "30",
+  "31",
+  "32",
+  "33",
+  "34",
+  "35",
+  "36",
+  "37",
+  "38",
+  "39"
+ ],
+ "depots": [
+  "Komín",
+  "Husovice",
+  "Slatina"
+ ],
+ "battery": {
+  "21": {
+   "section": "Řípská – Letiště Tuřany, terminál",
+   "detail": "Hlavní nádraží – Řípská runs under line 31's wire, and the rest to the airport terminal runs on battery. Partial trolleybus line since 18 May 2026, worked by battery Škoda 32 Tr.",
+   "source": "https://www.dpmb.cz/brno-pokracuje-v-rozvoji-ciste-mobility-parcialni-trolejbusy-nove-propoji-centrum-mesta-s-letistem"
+  },
+  "30": {
+   "section": "Královo Pole, nádraží – Klarisky and – Sadová",
+   "detail": "The poles come down at Semilasso going out. Both branches beyond Královo Pole, nádraží (5.8 km to Klarisky) run on battery. Partial trolleybus line since 27 Apr 2024, worked by battery Škoda 32 Tr and 26 Tr.",
+   "source": "https://cs.wikipedia.org/wiki/Seznam_trolejbusov%C3%BDch_linek_v_Brn%C4%9B"
+  }
+ },
+ "no_battery_note": "Every other line runs under the wire from end to end.",
+ "lengths": {
+  "Škoda 26 Tr": 12,
+  "Škoda 32 Tr": 12,
+  "SOR TNS 12": 12,
+  "Škoda 27 Tr": 18,
+  "Škoda 31 Tr": 18,
+  "Iveco Urbanway 12M CNG": 12,
+  "Irisbus Citelis 12M CNG": 12
+ },
+ "battery_types": [
+  "Škoda 26 Tr",
+  "Škoda 32 Tr"
+ ],
+ "fleet": {
+  "morning_notes": [
+   "ráno",
+   "ranní kurz",
+   "pouze ranní služba",
+   "ráno, před výměnou",
+   "ráno, po výměně"
+  ],
+  "afternoon_notes": [
+   "odpoledne",
+   "odpolední kurz"
+  ],
+  "both_notes": [
+   "ráno i odpoledne"
+  ],
+  "resolved_swaps": {},
+  "note_overrides": {}
+ },
+ "fit": {
+  "core": [
+   930,
+   990
+  ],
+  "overrides": {
+   "37N|37|Mendlovo náměstí|Nemocnice Bohunice": {
+    "I": 15,
+    "R": [
+     3
+    ],
+    "first": 1008,
+    "last": 1083
+   },
+   "34|34|Česká|Vychodilova": {
+    "I": 10,
+    "R": [
+     8
+    ],
+    "first": 878,
+    "last": 988,
+    "no_trip": [
+     908
+    ],
+    "off": [
+     988
+    ],
+    "approx": "every 10 at :08; 15:08 has no trip, 16:28 is 2 min before the real 16:30 (largest miss 2 min); exact 15:18–16:18"
+   },
+   "34|34|Vychodilova|Česká": {
+    "I": 10,
+    "R": [
+     0
+    ],
+    "first": 880,
+    "last": 990,
+    "no_trip": [
+     890,
+     920,
+     980
+    ],
+    "off": [
+     880,
+     970
+    ],
+    "approx": "every 10 at :00; 14:50, 15:20 and 16:20 have no trip, 14:40 and 16:10 are 2 min before the real 14:42 and 16:12 (largest miss 2 min); exact 15:30–16:00"
+   },
+   "36|36|Česká|Komín, sídliště": {
+    "I": 30,
+    "R": [
+     6,
+     13,
+     25
+    ],
+    "first": 985,
+    "last": 1075
+   },
+   "33|33|Hlavní nádraží|Slatina, sídliště": {
+    "I": 20,
+    "R": [
+     1,
+     7
+    ],
+    "first": 867,
+    "last": 1067
+   }
+  }
+ },
+ "turnaround_default": 3,
+ "links": {
+  "Kamenný vrch": [
+   "Nemocnice Bohunice",
+   5
+  ]
+ },
+ "nonloop": {},
+ "simutrans_lines": [
+  {
+   "id": "21",
+   "name": "21 Hlavní nádraží – Letiště Tuřany",
+   "records": "21",
+   "entries": [
+    [
+     "21",
+     "Hlavní nádraží",
+     "Letiště Tuřany - terminál"
+    ],
+    [
+     "21",
+     "Letiště Tuřany - terminál",
+     "Hlavní nádraží"
+    ]
+   ]
+  },
+  {
+   "id": "25+26",
+   "name": "25 + 26 Osová – Jírova, Štefánikova čtvrť – Kamenný vrch",
+   "records": "25",
+   "pool": true,
+   "period": 20,
+   "pool_text": "DPMB runs 25 and 26 as one circulation, and 25 kurzy work every 26 trip: jrbrno.cz publishes a combined 25 + 26 timetable, and bmhd.cz files weekday 26 cars under 25. The five 25 legs run every 20 min and 26 leaves Štefánikova čtvrť every 10, so one Simutrans line reproduces it exactly.",
+   "entries": [
+    [
+     "25",
+     "Osová",
+     "Jírova"
+    ],
+    [
+     "25",
+     "Jírova",
+     "Nemocnice Bohunice"
+    ],
+    [
+     "25",
+     "Nemocnice Bohunice",
+     "Štefánikova čtvrť"
+    ],
+    [
+     "26",
+     "Štefánikova čtvrť",
+     "Kamenný vrch",
+     {
+      "mod": 20,
+      "keep": [
+       4
+      ]
+     }
+    ],
+    [
+     "26",
+     "Kamenný vrch",
+     "Štefánikova čtvrť"
+    ],
+    [
+     "26",
+     "Štefánikova čtvrť",
+     "Kamenný vrch",
+     {
+      "mod": 20,
+      "keep": [
+       14
+      ]
+     }
+    ],
+    [
+     "25",
+     "Nemocnice Bohunice",
+     "Pálavské náměstí"
+    ],
+    [
+     "25",
+     "Pálavské náměstí",
+     "Osová"
+    ]
+   ],
+   "note": "One circuit: Osová → Jírova → Nemocnice Bohunice → Štefánikova čtvrť (as 25) → Kamenný vrch → Štefánikova čtvrť → Kamenný vrch (as 26) → about 5 min empty to Nemocnice Bohunice → Pálavské náměstí → Osová (as 25). Štefánikova čtvrť appears twice in the schedule, and so do Kamenný vrch and Nemocnice Bohunice. The empty run from Kamenný vrch to Nemocnice Bohunice is not a stop entry. Joined against apart: 25 brings 3 trolleybuses an hour to Štefánikova čtvrť and has no departure there, and 26 sends 6 an hour to Kamenný vrch and brings 3 back. Joined, every real trip is typed and the only empty move is the 5 min from Kamenný vrch to Nemocnice Bohunice: 20 trolleybuses. Apart, with empty runs Štefánikova čtvrť – Nemocnice Bohunice and Kamenný vrch – Štefánikova čtvrť (timed as the trips the other way), 25 would need 16 and 26 7: 23. The timetable turns in 1 min at Nemocnice Bohunice (from Jírova) and in the same minute at Pálavské náměstí, with no vehicle block to show the same trolleybus going on; with the game’s 2-min turn the line needs 20, 18 at the timetable’s turns."
+  },
+  {
+   "id": "27",
+   "name": "27 Jírova – Stará osada",
+   "records": "27",
+   "entries": [
+    [
+     "27",
+     "Jírova",
+     "Stará osada"
+    ],
+    [
+     "27",
+     "Stará osada",
+     "Jírova"
+    ]
+   ]
+  },
+  {
+   "id": "30K",
+   "name": "30 Černého – Klarisky",
+   "records": "30",
+   "kurzy": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+   ],
+   "entries": [
+    [
+     "30",
+     "Černého",
+     "Klarisky"
+    ],
+    [
+     "30",
+     "Klarisky",
+     "Černého"
+    ]
+   ],
+   "note": "Both 30 branches are back on their route via Lísky and Podveská (diverted via Branka, Vozovna Komín and Hlavní 1 Sep – 12 Dec) and leave Černého 2 min later."
+  },
+  {
+   "id": "30S",
+   "name": "30 Černého – Sadová",
+   "records": "30",
+   "kurzy": [
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29
+   ],
+   "entries": [
+    [
+     "30",
+     "Černého",
+     "Sadová"
+    ],
+    [
+     "30",
+     "Sadová",
+     "Černého"
+    ]
+   ],
+   "through": [
+    "Sadová"
+   ],
+   "note": "At Sadová the trolleybus runs straight on: on 15 Dec the timetable still turns it in the same minute, and the IDS JMK vehicle blocks of 28 Sep (the diverted timetable of then; the December feed has no blocks) ran every afternoon Černého – Sadová – Černého round as one trolleybus. Sized at that turn."
+  },
+  {
+   "id": "31",
+   "name": "31 Hlavní nádraží – Šlapanice, Kalvodova",
+   "records": "31",
+   "entries": [
+    [
+     "31",
+     "Hlavní nádraží",
+     "Šlapanice, Kalvodova"
+    ],
+    [
+     "31",
+     "Šlapanice, Kalvodova",
+     "Hlavní nádraží"
+    ]
+   ],
+   "note": "At Šlapanice, Kalvodova the timetable turns in 1 min and no vehicle block shows the same trolleybus going on. With the game’s 2-min turn the line needs 9, so the CNG bus 7010 that ran 31/7 counts; 8 would do at the 1-min turn."
+  },
+  {
+   "id": "32",
+   "name": "32 Česká – Srbská",
+   "records": "32",
+   "entries": [
+    [
+     "32",
+     "Česká",
+     "Srbská"
+    ],
+    [
+     "32",
+     "Srbská",
+     "Česká"
+    ]
+   ]
+  },
+  {
+   "id": "33",
+   "name": "33 Hlavní nádraží – Slatina, sídliště",
+   "records": "33",
+   "entries": [
+    [
+     "33",
+     "Hlavní nádraží",
+     "Slatina, sídliště"
+    ],
+    [
+     "33",
+     "Slatina, sídliště",
+     "Hlavní nádraží"
+    ]
+   ],
+   "note": "6 an hour each way, as in the national timetable: Hlavní nádraží :01 :07 :21 :27 :41 :47, Slatina, sídliště :05 :18 :25 :38 :45 :58. The 14:34 to Slatina, sídliště is a one-way trolleybus trip, off the pattern. The buses 14:54–17:55 (ten trips, :14 :34 :54) are on the Brno buses page, card 33B."
+  },
+  {
+   "id": "34",
+   "name": "34 Česká – Vychodilova",
+   "records": "34",
+   "entries": [
+    [
+     "34",
+     "Česká",
+     "Vychodilova"
+    ],
+    [
+     "34",
+     "Vychodilova",
+     "Česká"
+    ]
+   ],
+   "note": "Typed on the line’s busiest two hours (14:38–16:37), every 10, approximate: four slots have no trip (Česká 15:08, Vychodilova 14:50, 15:20, 16:20) and three are 2 min before the real trip. From 16:18 the line runs 4 an hour, exactly every 30 at :00 and :18 from Česká (16:18–18:00), which needs 3 (on To check)."
+  },
+  {
+   "id": "36",
+   "name": "36 Česká – Komín, sídliště",
+   "records": "36",
+   "entries": [
+    [
+     "36",
+     "Česká",
+     "Komín, sídliště"
+    ],
+    [
+     "36",
+     "Komín, sídliště",
+     "Česká"
+    ]
+   ],
+   "note": "Česká is set every 30 at :06, :13 and :25 (exact 16:25–17:55), the hours of Komín’s :10, :17 and :29 (15:59–17:40). Before 16:14 both ends run every 10."
+  },
+  {
+   "id": "37N",
+   "name": "37 Mendlovo náměstí – Nemocnice Bohunice",
+   "records": "37",
+   "kurzy": [
+    1,
+    3,
+    4,
+    6,
+    8,
+    9
+   ],
+   "entries": [
+    [
+     "37",
+     "Mendlovo náměstí",
+     "Nemocnice Bohunice"
+    ],
+    [
+     "37",
+     "Nemocnice Bohunice",
+     "Mendlovo náměstí"
+    ]
+   ],
+   "note": "Mendlovo náměstí is set every 15 at :03, the form 37 runs from 16:48 (exact 16:48–18:03), so it alternates with 37J (:11 :26 :41 :56) every 7–8 min as in reality; before 16:33 the two branches leave irregularly (13, 13, 20, 14 min on this branch)."
+  },
+  {
+   "id": "37J",
+   "name": "37 Mendlovo náměstí – Jírovcova",
+   "records": "37",
+   "kurzy": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "entries": [
+    [
+     "37",
+     "Mendlovo náměstí",
+     "Jírovcova"
+    ],
+    [
+     "37",
+     "Jírovcova",
+     "Mendlovo náměstí"
+    ]
+   ],
+   "note": "At Mendlovo náměstí one trolleybus comes in as 35 from Barvičova (17:38) and goes on as 37 to Jírovcova (17:41), once a day (a through trip of the IDS JMK timetable of 28 Sep): not modelled."
+  },
+  {
+   "id": "35+38+39",
+   "name": "35 + 38 + 39 Preslova – Komenského náměstí – Barvičova – Mendlovo náměstí",
+   "records": "39",
+   "pool": true,
+   "pool_text": "DPMB has kurzy only for 39. The same cars and drivers work 35, 38 and 39 (bmhd.cz: “existují proto jen kurzy linky 39”), and 35 and 38 have no records of their own. All three run every 15 min, so they form one circuit.",
+   "entries": [
+    [
+     "38",
+     "Preslova",
+     "Komenského náměstí"
+    ],
+    [
+     "39",
+     "Komenského náměstí",
+     "Barvičova"
+    ],
+    [
+     "35",
+     "Barvičova",
+     "Mendlovo náměstí"
+    ],
+    [
+     "35",
+     "Mendlovo náměstí",
+     "Barvičova"
+    ],
+    [
+     "39",
+     "Barvičova",
+     "Komenského náměstí"
+    ],
+    [
+     "38",
+     "Komenského náměstí",
+     "Preslova"
+    ]
+   ],
+   "note": "One circuit: Preslova → Komenského náměstí (38) → Barvičova (39) → Mendlovo náměstí → Barvičova (35) → Komenského náměstí (39) → Preslova (38). Barvičova and Komenského náměstí each appear twice. The real cars may not follow this order, but the circuit has the same trips and needs the same number of cars. Joined it needs 7 trolleybuses; apart 35, 38 and 39 would need 3 + 3 + 3 = 9 (with the game’s 2-min turn: no vehicle block shows a 0-min turn at Preslova or Barvičova; at the timetable’s turns 6 against 2 + 2 + 2 = 6). At Mendlovo náměstí one trolleybus goes on from 35 to 37 once a day (17:38 → 17:41, a through trip of 28 Sep): not modelled."
+  }
+ ],
+ "splits_text": {
+  "30": "Line 30 has two branches from Černého, to Klarisky and to Sadová, each every 15 min. The timetable turns every car back onto its own branch at Černého. The records carry only odd kurzy (1–29) and don’t say which branch each kurz ran. Kurzy 1–13 go to Klarisky and 15–27 to Sadová, 7 each. By the typed slots Klarisky needs 6 and Sadová 5; the surplus is marked not needed. This split is a choice.",
+  "37": "Line 37 has two branches from Mendlovo náměstí: to Nemocnice Bohunice via Kamenný vrch, and to Jírovcova, each every 15 min. By the typed slots Nemocnice Bohunice needs 4 cars and Jírovcova 3, and 10 were out. The records don’t name the branch, so the four afternoon-only kurzy (10–13) go to Jírovcova and the other six to Nemocnice Bohunice; the surplus is marked not needed. This split is a choice."
+ },
+ "termini": {
+  "Hlavní nádraží": "Trolleybus loop at the railway station (platform 11)",
+  "Letiště Tuřany - terminál": "One-way road loop at the terminal (inferred: Letiště - služební vstup is served outbound only)",
+  "Osová": "Loop",
+  "Jírova": "Loop with three tracks plus a return track (2019)",
+  "Nemocnice Bohunice": "Loop (2007)",
+  "Štefánikova čtvrť": "Loop around the Kohoutova roundabout, with passing and layover tracks",
+  "Kamenný vrch": "Loop",
+  "Pálavské náměstí": "Turn around a block (2015 wire map)",
+  "Stará osada": "Loop (2015 wire map; stop rebuilt 2024–25)",
+  "Černého": "Loop",
+  "Klarisky": "Battery section; probably a one-way loop via Rozárka (inferred)",
+  "Sadová": "Battery section; layout not documented (jrbrno.cz ends these trips at Moskalykova, the next stop)",
+  "Šlapanice, Kalvodova": "Loop",
+  "Česká": "Around a block (the Masaryk University rectorate block via Brandlova)",
+  "Srbská": "Loop",
+  "Slatina, sídliště": "Loop",
+  "Vychodilova": "Loop",
+  "Komín, sídliště": "Loop",
+  "Mendlovo náměstí": "Long single-track circuit round the square and the Výstavní blocks; 35 lays over in Veletržní",
+  "Jírovcova": "Loop",
+  "Barvičova": "Loop",
+  "Komenského náměstí": "Around a block (1981)",
+  "Preslova": "Loop"
+ },
+ "texts": {
+  "eyebrow": "DPMB trolleybuses · afternoon peak · timetable of 15 Dec 2026",
+  "lede": "Brno trolleybuses on the timetable of Tue 15 Dec 2026, with the trolleybuses DPMB ran in the afternoon peak of Fri 25 Sep (no later records)."
+ },
+ "size_from_pattern": true,
+ "min_turn": 2
+}

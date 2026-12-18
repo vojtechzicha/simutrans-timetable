@@ -6,6 +6,7 @@ The Brno tram sheets are built from stored raw data by the scripts in this folde
 |---|---|---|---|
 | `states/closure-2026-09-27.json` | 27 Sep 2026, Kníničská closure (line 10 at Sochorova) | Brno Tram Peak Fleet.html | https://claude.ai/artifact/5ntT3kwFmuEU3Bo3RbvvZD |
 | `states/from-2026-09-29.json` | from Tue 29 Sep 2026 (line 10 back to Komín) | Brno Tram Fleet from 29 Sep.html | https://claude.ai/artifact/3ps2U3Ac81p5h3ABRwgQVg |
+| `states/2026-12-15.json` | Tue 15 Dec 2026 (timetable from 13 Dec; same afternoon trips as from 29 Sep) | `data/derived/2026-12-15/Brno trams 15 Dec.html` (working render only; the page is `Brno trams and trolleybuses.html`, `../kraj/sheets/brno-koleje.json`) | – |
 
 Rebuild everything offline:
 
@@ -105,3 +106,25 @@ The sheets carry no "Method and sources" section any more (kb/rules/sheet-wordin
 - Timetable: IDS JMK GTFS exported 11 Sep 2026 (valid to 20 Oct 2026), tram routes, Wed 16 Sep 2026 (identical 14–30 Sep except line 9 on 15 Sep).
 - Tracks: the DPMB track plan on bmhd.cz (state May 2015), cross-checked against OpenStreetMap (Sep 2026) and published sources for Ústřední hřbitov (rebuilt 2020), Nemocnice Bohunice (2022), Královo Pole, Technologický park, Náměstí Míru, Stará osada (2025) and Ečerova (2026).
 - Vehicle types: bmhd.cz vypravenost of 8–10 Sep 2026, typed by number range from the fleet register (13T 1901–1949, 45T 1760–1799, KT8D5R.N2/N 1701–1738, K3R-N 1751–1754, EVO2 1822–1862, Anitra 1807–1817, VarioLF2R.E 1069–1132, VarioLFR.E 1497–1630 by list, T6A5 1201–1247, T3 family 1517–1666). Counts are afternoon-peak duties on the latest day; a kurz that swaps vehicles at midday counts with its afternoon vehicle.
+
+## State 2026-12-15 (18 Dec 2026, the per-kraj page "Brno: trams, trolleybuses")
+
+Written by `scripts/new_state_2026_12_15.py`; run it, then `03_timetable.py`, `04_fleet.py`, `05_render.py --state 2026-12-15` one by one
+(not `run.py`: it re-runs `02_parse.py` and the `compare_with` state, which rewrites the old states' derived files; their content stays the
+same, only the line endings change). The render stays inside this folder; the page is built by `../kraj/build.py brno-koleje`.
+
+- **Timetable source.** The CIS JŘ export of 11 Dec 2026 (`../cr-plan/data/raw/jdf/2026-12-11/JDF_mestske.zip`) has DPMB's tram versions
+  only up to 12 Dec; valid on 15 Dec are only the Christmas versions of 27 Nov – 23 Dec (4 and 9 diverted for the Christmas markets: 4 via
+  Nové sady and Šilingrovo náměstí, 9 via Malinovského náměstí and leaving Juliánov 2 min later; line 000, the retro tram). The IDS JMK
+  feed of 18 Dec (`data/raw/gtfs/2026-12-18`, downloaded by the coordinator) carries the timetable from 13 Dec but has **no trips.txt**.
+  `scripts/gtfs_workday.py` makes its workday trips into `data/raw/gtfs/2026-12-18-workday/gtfs.zip` (not a download; README.txt there):
+  api.txt maps trip_id → line/trip number, and on the 28 Sep feed every DPMB tram/trolleybus trip numbered 1000–1999 runs Mon–Fri. Other
+  numbers run on workdays too, but only outside the day: 9xxx garage runs (34/9005, 3/9004, 30/9005) and 0xxx evening trips of 21 and 31
+  (Mon–Thu); they are left out. Of a number listed twice the highest trip_id is kept (for 4 and 9 that is the regular timetable).
+- **Compared** (first/last stop, departure, arrival, 13:00–19:00): the 28 Sep feed on Fri 2 Oct, the last JDF version on Tue 8 Dec and the
+  18 Dec workday trips are the same on all 11 tram lines. Outside the afternoon one 10 trip (4:22) now starts at Česká. So the fits,
+  needs, vehicles and cards of this state equal those of `from-2026-09-29` (checked: timetable.json schedule/fits/needs and fleet.json
+  identical; every card article identical). Nothing to type for the 11 built lines.
+- **4 and 9 diversions** are temporary (until 23 Dec): regular state, noted on the page's cards.
+- The 15 Dec stop lists for the page come from the same workday feed (`../kraj/brno_koleje_stops.py`). Line 10's `stop_alias`
+  (Vozovna Komín → Komín, smyčka) applies to trip ends only; the stop list names both stops.

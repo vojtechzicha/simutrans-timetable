@@ -1,0 +1,257 @@
+{
+ "slug": "znojemsko",
+ "page_title": "Znojemsko",
+ "output": "Znojemsko.html",
+ "title": "Znojemsko",
+ "eyebrow": "Jihomoravský kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded up to 11 Dec · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses and trains of Znojemsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@znojemsko",
+     "l-835801",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-835802",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-835803",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-835804",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-835806",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-835807",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-835809",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@znojemsko",
+     "l-104",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-108",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-158",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-164",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-432",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-440",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-441",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-442",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-443",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-445",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-446",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-450",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-810",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-811",
+     {
+      "label": "811 + 444"
+     }
+    ],
+    [
+     "@znojemsko",
+     "l-812",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-813",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-814",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-815",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-816",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-817",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-818",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-819",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-820",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-821",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-822",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-825",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-830",
+     {}
+    ],
+    [
+     "@znojemsko",
+     "l-831",
+     {
+      "label": "831 + 816"
+     }
+    ],
+    [
+     "@znojemsko",
+     "l-835",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@znojemsko_rail",
+     "l81",
+     {}
+    ],
+    [
+     "@znojemsko_rail",
+     "l82",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\"><b>coverage:</b> Two stops in villages whose other stops have buses are left without a Simutrans line: Hrušovany, Pastviny (104) and Dobelice, obecní úřad (443, 444). The other way: A line for each, every eight hours, at +1 bus each: Pastviny one way with an empty return, Dobelice on the 444 14:56 from Trstěnice.</p><p class=\"sub\">These typed departures (12:00–20:00) have no real bus on the road of their row within 3 minutes (the game repeats each line all day; a shorter real trip may leave then):</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>813</b> from Hostim, náměstí: no real bus within 3 minutes of 12:00, 20:00.</li><li><b>813</b> from Znojmo, nádraží: no real bus within 3 minutes of 12:52.</li><li><b>817</b> from Znojmo, nádraží: no real bus within 3 minutes of 13:00.</li><li><b>818</b> from Znojmo, nádraží: no real bus within 3 minutes of 12:00, 18:00, 20:00.</li><li><b>818</b> from Šatov, obecní úřad: no real bus within 3 minutes of 18:21, 19:21.</li><li><b>822</b> from Znojmo, nádraží: no real bus within 3 minutes of 18:07.</li><li><b>822</b> from Hrušovany nad Jevišovkou, železniční stanice: no real bus within 3 minutes of 12:30, 17:30, 18:30, 19:30.</li><li><b>815</b> from Moravské Budějovice, autobusové nádraží: no real bus within 3 minutes of 13:04, 17:04, 19:04.</li><li><b>815</b> from Znojmo, nádraží: no real bus within 3 minutes of 12:10, 18:10.</li><li><b>814</b> from Znojmo, nádraží: no real bus within 3 minutes of 19:01.</li><li><b>814</b> from Biskupice-Pulkov, Biskupice: no real bus within 3 minutes of 19:58.</li><li><b>108</b> from Brno, ÚAN Zvonařka: no real bus within 3 minutes of 18:55, 19:55.</li><li><b>108</b> from Znojmo, nádraží: no real bus within 3 minutes of 12:42, 16:42, 17:42, 18:42, 19:42.</li><li><b>158</b> from Horní Dunajovice, obecní úřad: no real bus within 3 minutes of 19:06.</li><li><b>820</b> from Hevlín, škola: no real bus within 3 minutes of 19:59.</li><li><b>811 + 444</b> from Znojmo, nádraží: no real bus within 3 minutes of 12:58, 13:58, 17:58, 19:58.</li><li><b>811 + 444</b> from Trstěnice: no real bus within 3 minutes of 12:59, 18:59, 19:59.</li><li><b>811 + 444</b> from Moravský Krumlov, autobusové nádraží: no real bus within 3 minutes of 12:30, 13:30, 17:30, 18:30, 19:30.</li><li><b>812</b> from Tavíkovice, hostinec: no real bus within 3 minutes of 19:45.</li><li><b>812 + 443</b> from Znojmo, nádraží: no real bus within 3 minutes of 19:17.</li><li><b>812 + 443 Horní Kounice</b> from Horní Kounice: no real bus within 3 minutes of 19:53.</li><li><b>432</b> from Ivančice, náměstí: no real bus within 3 minutes of 19:38.</li><li><b>816 Vratěnín</b> from Vratěnín: no real bus within 3 minutes of 19:28.</li><li><b>442 Hrotovice</b> from Moravský Krumlov, železniční stanice: no real bus within 3 minutes of 19:42.</li><li><b>MHD Moravský Krumlov</b> from Moravský Krumlov, železniční stanice: no real bus within 3 minutes of 19:42.</li><li><b>445</b> from Moravský Krumlov, autobusové nádraží: no real bus within 3 minutes of 12:57, 14:57.</li><li><b>445</b> from Miroslav, autobusová stanice: no real bus within 3 minutes of 14:27.</li><li><b>104</b> from Brno, ÚAN Zvonařka: no real bus within 3 minutes of 12:10, 18:10, 19:10.</li><li><b>104</b> from Hevlín, škola: no real bus within 3 minutes of 12:07, 13:07, 17:07, 18:07, 19:07.</li><li><b>164 + 446</b> from Jezeřany-Maršovice, točna: no real bus within 3 minutes of 12:15.</li><li><b>164 + 446</b> from Loděnice, obecní úřad: no real bus within 3 minutes of 12:24.</li><li><b>MHD Znojmo 806</b> from Znojmo, Cínová hora točna: no real bus within 3 minutes of 19:41.</li><li><b>MHD Znojmo 806</b> from Znojmo, Vančurova DPS: no real bus within 3 minutes of 12:05.</li></ul>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Jihlava, autobusové nádraží</b> (183102): A stop of the coach Praha – Jihlava – Znojmo (183102), which is held back (below); no other line of this sheet stops here.</li><li><b>Želetava</b> (183102): A stop of the coach Praha – Jihlava – Znojmo (183102), which is held back (below); no other line of this sheet stops here.</li><li><b>Praha, ÚAN Florenc</b> (183102): A stop of the coach Praha – Jihlava – Znojmo (183102), which is held back (below); no other line of this sheet stops here.</li><li><b>Hrušovany nad Jevišovkou, Pastviny</b> (104): A stop in Hrušovany on one afternoon trip of 104 (Hrušovany, Lidická 13:41 to Pohořelice) and one morning trip; the other Hrušovany stops have 104, 158 and 822.</li><li><b>Dobelice, obecní úřad</b> (443, 444): A stop in Dobelice on the 444 14:56 from Trstěnice and the 443 13:14 from Tavíkovice; Dobelice, Krumlovská has 443 and 811 + 444.</li><li><b>MHD Znojmo 808:</b> MHD Znojmo 808: on Tuesday one trip only, at 23:50 from the station through Přímětice to Hradiště, sýpka; nothing in the afternoon.</li><li><b>836:</b> Hodonice – Tasovice – Lechovice, five trips in the late afternoon (Lechovice 16:58, 17:58, 18:58, Hodonice 17:12, 18:12): every stop has 821 or 822 and 835, so it is listed, not a line (Step 8).</li><li><b>Coach Praha – Znojmo:</b> Coach Praha – Jihlava – Znojmo (one coach, Praha 12:00 – Znojmo 15:10, back 16:30): to come, once the operator's real coaches are known.</li><li><b>Also in the okres, on the sheets of their own region (licences):</b> 728512+729512, 728513 (Brno-venkov); 729174+727174 (Břeclavsko · Hodonínsko); 340916 (Jindřichohradecko); 000069 (Praha: buses); 795372, 795373, 795832, 796482 (Třebíčsko).</li><li><b>S81:</b> the short trains Znojmo – Moravské Budějovice (14:38, 16:38; back 16:38 and two in the morning) and Moravské Budějovice – Okříšky (one a day each way, in okres Třebíč).</li><li><b>Sp Jihlava – Znojmo:</b> Znojmo 4:52 – Jihlava and Jihlava 17:34 – Znojmo, once a day each way.</li><li><b>Other trains in okres Znojmo:</b> S8 Břeclav – Znojmo (Břeclavsko · Hodonínsko) and S41 Brno – Moravský Krumlov – Hrušovany nad Jevišovkou (Brno-venkov).</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "znojemsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "znojemsko"
+  }
+ ]
+}

@@ -35,7 +35,7 @@ def gtfs_path(S):
     own = os.path.join(RAW, 'gtfs', S['gtfs_date'], 'gtfs.zip')
     return own if os.path.exists(own) else os.path.join(TRAM, 'data', 'raw', 'gtfs', S['gtfs_date'], 'gtfs.zip')
 
-def circuit_need(trips, legs, t0=960, lay=1, links=None, period=None, core=(900, 1020), maxwait=None):
+def circuit_need(trips, legs, t0=960, lay=1, links=None, period=None, core=(900, 1020), maxwait=None, links_moving=False):
     """Vehicles a circulation of several legs needs around t0 - cycle_need generalised to N legs
     (through-running pairs such as 25 + 26, or 38 + 39). legs = [(line, from, to), ...], in order, the last
     leg ending where the first starts. Follow a vehicle leaving leg 0 within +-30 min of t0 through every
@@ -59,6 +59,7 @@ def circuit_need(trips, legs, t0=960, lay=1, links=None, period=None, core=(900,
         path = [(0, s, a)]; ok = True
         for i in range(1, len(legs) + 1):
             prev = legs[i - 1][2]; dh = links.get(prev, [prev, 0])[1]
+            if links_moving and legs[i % len(legs)][1] == prev: dh = 0    # 15 Dec state: no empty run where the next leg starts here
             ly = lay.get(i % len(legs), 3) if isinstance(lay, dict) else lay
             nxt = next((x for x in deps[i % len(legs)] if x[0] >= path[-1][2] + dh + ly), None)
             if nxt is None or (maxwait and nxt[0] - (path[-1][2] + dh) > maxwait): ok = False; break
@@ -132,3 +133,29 @@ def mark_spares(units, need, pm_notes=('odpoledne', 'odpolední kurz'), type_of=
     for u in units:
         if u not in keep: u['spare'] = 'not needed'; n += 1
     return n
+
+def pattern_need(rows, lay, links=None, t0=960, legs=None, horizon=600):
+    """Vehicles the typed pattern needs (15 Dec 2026 state key size_from_pattern; kb rule "size from the pattern the sheet suggests"):
+    rows = the Simutrans line's entries in circuit order, each dict(every, real = real minutes mod every, run = the leg's running time,
+    runs = {real departure: running time of that trip}). Follow a vehicle leaving entry 0 at each of its slots within +-30 min of t0
+    round every entry, always taking the entry's first slot at least `lay` minutes ({entry index: min}, as turnarounds()) plus any empty
+    run in `links` ({stop: [next stop, minutes]}) after arriving. Vehicles = slots of entry 0 during that round; the worst case is kept.
+    Returns (vehicles, cycle minutes, [(entry, dep, arr), ...]) or None."""
+    links = links or {}
+    def slots(r, lo, hi): return [t for t in range(lo, hi) if t % r['every'] in r['real']]
+    res = []
+    for s in slots(rows[0], t0 - 30, t0 + 30):
+        path = [(0, s, s + rows[0]['runs'].get(s, rows[0]['run']))]; ok = True
+        for i in range(1, len(rows) + 1):
+            k = i % len(rows); prev = legs[i - 1][2] if legs else None
+            # an empty run (links) only where the next entry starts at another stop: at Kamenný vrch a 25 + 26 trolleybus that leaves
+            # again as 26 runs no empty move (review of 18 Dec 2026)
+            dh = links.get(prev, [prev, 0])[1] if prev and legs[k][1] != prev else 0
+            ly = lay.get(k, 3) if isinstance(lay, dict) else lay
+            nx = next(iter(slots(rows[k], path[-1][2] + dh + ly, path[-1][2] + dh + ly + horizon)), None)
+            if nx is None: ok = False; break
+            path.append((k, nx, nx + rows[k]['runs'].get(nx, rows[k]['run'])))
+        if not ok: continue
+        end = path[-1][1]
+        res.append((len(slots(rows[0], s, end)), end - s, path[:-1]))
+    return max(res, key=lambda r: (r[0], r[1])) if res else None

@@ -92,11 +92,20 @@ if nm or S.get('not_peak'):
     w('<p class="sub" style="margin-top:12px"><b>Not modelled.</b> ' + ' '.join(f'{E(k)}: {E(v)}' for k, v in (S.get('not_peak_sheet') or S.get('not_peak', {})).items())
       + (' Merged into their line (under 3 trips, or one-way returns): ' + '; '.join(f'{E(x["line"])} {E(x["o"])} → {E(x["d"])} ({x["n"]} trips)' for x in nm) + '.' if nm else '') + '</p>')
 
+def real_hour(r):
+    """the real departures of the row's reference hour: 16:xx, or clock times where the line has its own hour (18 Dec 2026 review: 47's
+    row read 'real 16:xx' with its 14:32 hour's minutes)"""
+    return ('real ' if r.get('h0') else 'real 16:xx ') + mins_of(r, r['hour'])
+
+def mins_of(r, xs):
+    if r.get('h0'): return ' '.join('%d:%02d' % ((r['h0'] + m) // 60, (r['h0'] + m) % 60) for m in xs)
+    return ' '.join(mm(m) for m in xs)
+
 def match(r):
     if r['exact']: return f'<span class="chip ok">exact</span> {r["span"]}'
-    t = f'<span class="chip warn">partial</span>' + (f' exact {r["span"]};' if r.get('stretch') else '') + f' real 16:xx {" ".join(mm(m) for m in r["hour"])}'
-    if r['missing']: t += f'; not modelled: {" ".join(mm(m) for m in r["missing"])} (the other end runs fewer buses an hour; in reality the extra bus comes or goes out of service or as another line)'
-    if r['extra']: t += f'; added: {" ".join(mm(m) for m in r["extra"])} (not in the timetable)'
+    t = f'<span class="chip warn">partial</span>' + (f' exact {r["span"]};' if r.get('stretch') else '') + ' ' + real_hour(r)
+    if r['missing']: t += f'; not modelled: {mins_of(r, r["missing"])} (the other end runs fewer buses an hour; in reality the extra bus comes or goes out of service or as another line)'
+    if r['extra']: t += f'; added: {mins_of(r, r["extra"])} (not in the timetable)'
     return t
 
 # ---- schedule -----------------------------------------------------------------------------------------
@@ -111,10 +120,15 @@ for s in SCHED:
             w(f'<td rowspan="{n}" class="sl"><a href="#{aid(s["id"])}"><span class="badge">{E(s["id"])}</span></a><small>{E(nm_)}</small>'
               + ('<small><span class="chip pool">pool</span></small>' if s['kind'] == 'pool' else '') + ('<small><span class="chip">one-way</span></small>' if s['kind'] == 'oneway' else '') + '</td>')
         lbl = f'<b>{E(r["stop"])}</b><br><span class="muted">to {E(r["to"])}' + (f' · as {E(r["line"])}' if r['line'] != s['id'] and not r.get('untimed') else '') + '</span>'
-        if r.get('untimed'):
+        if r.get('passenger'):
+            w(f'<td>{lbl}</td><td class="big">0</td><td class="big">–</td><td class="big">–</td><td><span class="chip">no timetable</span></td><td class="muted">–</td><td class="n">–</td><td class="note">The bus leaves on arrival, with passengers{("; " + real_hour(r)) if r["hour"] else ""}, about {r["run"]} min to {E(r["to"])}.</td>')
+        elif r.get('untimed'):
             w(f'<td>{lbl}</td><td class="big">0</td><td class="big">–</td><td class="big">–</td><td><span class="chip">no timetable</span></td><td class="muted">–</td><td class="n">–</td><td class="note">Empty back to {E(r["to"])}, about {r["run"]} min (out of service in reality).</td>')
         else:
             real = f'<small class="real">real {r["real"][0]}' + (f'; {",".join(map(str, r["real"][1:]))}' if r['real'][1:] else '') + '</small>' if r['loop'] else ''
+            if r['every'] > 60:                       # (18 Dec 2026) a long interval: the real clock times of the afternoon
+                clk = lambda v: next(f'{x // 60}:{x % 60:02d}' for x in range(v, 1440 * 2, r['every']) if x >= 780)
+                real = f'<small class="real">real {clk(r["real"][0])}' + (f'; {", ".join(clk(v) for v in r["real"][1:])}' if r['real'][1:] else '') + '</small>'
             term = '<span class="chip loop">turn −1 min</span>' if r['loop'] else '<span class="chip">through stop</span><br><small class="muted">real minute</small>'
             w(f'<td>{lbl}</td><td class="big">{r["every"]}</td><td class="big">{r["set"][0]}{real}</td><td class="big">{",".join(map(str, r["set"][1:])) or "–"}</td><td>{term}</td><td class="muted">auto</td><td class="n">{r["perh"]:g}</td><td class="note">{match(r)}</td>')
         if i == 0:
@@ -139,7 +153,7 @@ for s in SCHED:
     if s['id'] in FL['split_of'] and not txt:
         sibs = [x for x in S['simutrans_lines'] if x['records'] == sl['records']]
         txt = f"DPMB records line {sl['records']} as one set of kurzy, shared here between Simutrans lines {', '.join(x['id'] for x in sibs)} by timetable need. This split is a choice."
-    if txt: w(f'<p class="pooltext"><span class="chip">{"pool" if sl.get("kind") == "pool" else "split, a choice"}</span>' + (' <span class="chip warn">not confirmed</span>' if sl.get('unconfirmed') else '') + f' {E(txt)}</p>')
+    if txt: w(f'<p class="pooltext"><span class="chip">{sl.get("chip") or ("pool" if sl.get("kind") == "pool" else "split, a choice")}</span>' + (' <span class="chip warn">not confirmed</span>' if sl.get('unconfirmed') else '') + f' {E(txt)}</p>')
     ne = s['need']['vehicles'] if s['need'] else None
     nsp = len(o) - len(oc)
     if nsp:

@@ -577,7 +577,7 @@
   {
    "file": "Brno Tram Peak Fleet.html",
    "name": "Brno trams — closure state",
-   "status": "superseded",
+   "status": "retired",
    "modes": [
     "tram"
    ],
@@ -649,12 +649,13 @@
     "brno-tram-peak-fleet",
     "spares-not-needed-rule"
    ],
-   "supersededBy": "brno-tram-fleet-from-29-sep"
+   "supersededBy": "brno-trams-and-trolleybuses",
+   "retired": "2026-12-19: its cards moved to the per-kraj page brno-trams-and-trolleybuses; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "Brno Tram Fleet from 29 Sep.html",
    "name": "Brno trams — from 29 Sep",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "tram"
    ],
@@ -737,12 +738,14 @@
      "version": 8,
      "note": "Plain wording: the sheet's own intro and section notes cut to what is needed to build it (owner: \"all of that bothers me\"). Cards, tables and every typed value unchanged."
     }
-   ]
+   ],
+   "supersededBy": "brno-trams-and-trolleybuses",
+   "retired": "2026-12-19: its cards moved to the per-kraj page brno-trams-and-trolleybuses; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "Brno Trolleybus Peak Fleet.html",
    "name": "Brno trolleybuses",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "trolleybus"
    ],
@@ -816,12 +819,14 @@
      "version": 7,
      "note": "Plain wording: the sheet's own intro and section notes cut to what is needed to build it (owner: \"all of that bothers me\"). Cards, tables and every typed value unchanged."
     }
-   ]
+   ],
+   "supersededBy": "brno-trams-and-trolleybuses",
+   "retired": "2026-12-19: its cards moved to the per-kraj page brno-trams-and-trolleybuses; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "Brno Bus Peak Fleet.html",
    "name": "Brno buses",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -901,7 +906,9 @@
      "version": 9,
      "note": "Plain wording: the sheet's own intro and section notes cut to what is needed to build it (owner: \"all of that bothers me\"). Cards, tables and every typed value unchanged."
     }
-   ]
+   ],
+   "supersededBy": "brno-buses",
+   "retired": "2026-12-19: its cards moved to the per-kraj page brno-buses; the file stays in the working folder as a pipeline input, off the site."
   },
   {
    "file": "Brno Tram Termini.html",
@@ -6382,6 +6389,187 @@
      "at": "2026-12-18T19:00:00.000Z",
      "version": 1,
      "note": "first publish: replaces the old PID and Prague sheets"
+    }
+   ]
+  },
+  {
+   "file": "Brno trams and trolleybuses.html",
+   "name": "Brno: trams, trolleybuses",
+   "slug": "brno-trams-and-trolleybuses",
+   "status": "active",
+   "modes": [
+    "tram",
+    "trolleybus"
+   ],
+   "region": "Jihomoravský kraj",
+   "kind": "kraj",
+   "planId": "brno-koleje",
+   "summary": "The Brno tram and trolleybus sheets on one page, on the 15 Dec timetable; the built tram lines unchanged. 11 tram lines, 150 trams, 13 trolleybus Simutrans lines, 79 trolleybuses + 1 bus.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 brno/scripts/run.py --state 2026-12-15; brno-trolleybus/scripts (README, state 2026-12-15); python3 kraj/brno_koleje_spec.py; python3 kraj/build.py brno-koleje; python3 kraj/check.py brno-koleje; python3 kraj/brno_koleje_check.py",
+   "vehicleDay": "bmhd.cz records of Fri 25 Sep 2026",
+   "networkDate": "IDS JMK feed of 18 Dec 2026 (workday trips), Tue 15 Dec 2026",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md), designed and checked 18 Dec 2026 (designer, independent xhigh review, fixes, confirmation, kraj-wide cross-check). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-19T00:30:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Brno buses.html",
+   "name": "Brno: buses",
+   "slug": "brno-buses",
+   "status": "active",
+   "modes": [
+    "bus"
+   ],
+   "region": "Jihomoravský kraj",
+   "kind": "kraj",
+   "planId": "brno-bus",
+   "summary": "The DPMB city buses, with new lines 33B, 63, 211 and the regional through lines 73 + 610 / 611; coaches to come. 44 Simutrans lines, 170 buses, 8 designed.",
+   "pipeline": "pipeline/kraj",
+   "build": "brno-bus pipeline (README, state 2026-12-15); python3 kraj/brno_bus_spec.py; python3 kraj/build.py brno-bus; python3 kraj/check.py brno-bus; python3 kraj/brno_bus_check.py",
+   "vehicleDay": "bmhd.cz records of Fri 25 Sep 2026; seznam-autobusu.cz IDS JMK records 1–18 Dec 2026 (registers/JMK/2026-12-18) for the regional buses",
+   "networkDate": "IDS JMK feed of 18 Dec 2026 (term-time workday trips), Tue 15 Dec 2026",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md), designed and checked 18 Dec 2026 (designer, independent xhigh review, fixes, confirmation, kraj-wide cross-check). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-19T00:30:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Blanensko - Boskovicko.html",
+   "name": "Blanensko · Boskovicko",
+   "slug": "blanensko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihomoravský kraj",
+   "kind": "kraj",
+   "planId": "blanensko",
+   "summary": "The regional buses, town buses and trains of Blanensko · Boskovicko, new design; buses that run on as another line are one Simutrans line where the bus really does. .",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 blanensko/scripts/run.py --audits; python3 -I kraj/roster.py blanensko registers/JMK/2026-12-18 --after <Brno buses taken list> <sheets before>; python3 kraj/new_spec.py blanensko; python3 kraj/build.py blanensko; python3 kraj/check.py blanensko (from kraj/)",
+   "vehicleDay": "seznam-autobusu.cz IDS JMK records 1–18 Dec 2026 (registers/JMK/2026-12-18)",
+   "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md), designed and checked 18 Dec 2026 (designer, independent xhigh review, fixes, confirmation, kraj-wide cross-check). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-19T00:30:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Brno-venkov.html",
+   "name": "Brno-venkov",
+   "slug": "brnensko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihomoravský kraj",
+   "kind": "kraj",
+   "planId": "brnensko",
+   "summary": "The regional buses, town buses and trains of Brno-venkov, new design; buses that run on as another line are one Simutrans line where the bus really does. .",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 brnensko/scripts/run.py --audits; python3 -I kraj/roster.py brnensko registers/JMK/2026-12-18 --after <Brno buses taken list> <sheets before>; python3 kraj/new_spec.py brnensko; python3 kraj/build.py brnensko; python3 kraj/check.py brnensko (from kraj/)",
+   "vehicleDay": "seznam-autobusu.cz IDS JMK records 1–18 Dec 2026 (registers/JMK/2026-12-18)",
+   "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md), designed and checked 18 Dec 2026 (designer, independent xhigh review, fixes, confirmation, kraj-wide cross-check). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-19T00:30:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Břeclavsko - Hodonínsko.html",
+   "name": "Břeclavsko · Hodonínsko",
+   "slug": "breclavsko-hodoninsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihomoravský kraj",
+   "kind": "kraj",
+   "planId": "breclavsko-hodoninsko",
+   "summary": "The regional buses, town buses and trains of Břeclavsko · Hodonínsko, new design; buses that run on as another line are one Simutrans line where the bus really does. .",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 breclavsko-hodoninsko/scripts/run.py --audits; python3 -I kraj/roster.py breclavsko-hodoninsko registers/JMK/2026-12-18 --after <Brno buses taken list> <sheets before>; python3 kraj/new_spec.py breclavsko-hodoninsko; python3 kraj/build.py breclavsko-hodoninsko; python3 kraj/check.py breclavsko-hodoninsko (from kraj/)",
+   "vehicleDay": "seznam-autobusu.cz IDS JMK records 1–18 Dec 2026 (registers/JMK/2026-12-18)",
+   "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md), designed and checked 18 Dec 2026 (designer, independent xhigh review, fixes, confirmation, kraj-wide cross-check). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-19T00:30:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Vyškovsko.html",
+   "name": "Vyškovsko",
+   "slug": "vyskovsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihomoravský kraj",
+   "kind": "kraj",
+   "planId": "vyskovsko",
+   "summary": "The regional buses, town buses and trains of Vyškovsko, new design; buses that run on as another line are one Simutrans line where the bus really does. .",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 vyskovsko/scripts/run.py --audits; python3 -I kraj/roster.py vyskovsko registers/JMK/2026-12-18 --after <Brno buses taken list> <sheets before>; python3 kraj/new_spec.py vyskovsko; python3 kraj/build.py vyskovsko; python3 kraj/check.py vyskovsko (from kraj/)",
+   "vehicleDay": "seznam-autobusu.cz IDS JMK records 1–18 Dec 2026 (registers/JMK/2026-12-18)",
+   "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md), designed and checked 18 Dec 2026 (designer, independent xhigh review, fixes, confirmation, kraj-wide cross-check). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-19T00:30:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Znojemsko.html",
+   "name": "Znojemsko",
+   "slug": "znojemsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Jihomoravský kraj",
+   "kind": "kraj",
+   "planId": "znojemsko",
+   "summary": "The regional buses, town buses and trains of Znojemsko, new design; buses that run on as another line are one Simutrans line where the bus really does. .",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 znojemsko/scripts/run.py --audits; python3 -I kraj/roster.py znojemsko registers/JMK/2026-12-18 --after <Brno buses taken list> <sheets before>; python3 kraj/new_spec.py znojemsko; python3 kraj/build.py znojemsko; python3 kraj/check.py znojemsko (from kraj/)",
+   "vehicleDay": "seznam-autobusu.cz IDS JMK records 1–18 Dec 2026 (registers/JMK/2026-12-18)",
+   "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md), designed and checked 18 Dec 2026 (designer, independent xhigh review, fixes, confirmation, kraj-wide cross-check). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-19T00:30:00.000Z",
+     "version": 1,
+     "note": "first publish"
     }
    ]
   }

@@ -428,7 +428,8 @@ _SCHED = {}; _REG = {}
 # Pages that keep their own built marks (the sheets they replaced left the site on 18 Dec 2026). Their register name is the site
 # slug of the output file, as tools/sync.mjs makes it.
 OWN_REGISTER = {'praha-koleje', 'praha-bus', 'mlada-boleslav', 'benesovsko', 'pribramsko', 'praha-zapad', 'berounsko-rakovnicko',
-                'kladensko', 'melnicko', 'mladoboleslavsko', 'nymbursko', 'kolinsko', 'kutnohorsko', 'praha-vychod'}
+                'kladensko', 'melnicko', 'mladoboleslavsko', 'nymbursko', 'kolinsko', 'kutnohorsko', 'praha-vychod',
+                'brno-koleje', 'brno-bus'}   # Jihomoravský, 18 Dec 2026: the old Brno sheets leave the site
 def site_slug(fn):
     import unicodedata
     t = ''.join(ch for ch in unicodedata.normalize('NFD', re.sub(r'\.html$', '', fn, flags=re.I)) if not unicodedata.combining(ch))

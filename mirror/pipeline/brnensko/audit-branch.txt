@@ -1,0 +1,24 @@
+======== brnensko 11 legs read at a midpoint
+[ok] 430: železniční stanice -> náměstí (core_to Oslavany, autobusová stanice)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('13:19', 'term', 'Ivančice, náměstí'), ('14:19', 'term', 'Ivančice, náměstí'), ('15:19', 'term', 'Ivančice, náměstí'), ('16:19', 'path', 'Oslavany, autobusová stanice'), ('17:19', 'term', 'Ivančice, náměstí')]
+[ok] 154: železniční stanice -> náměstí (knot Dolní Kounice, Masarykovo náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:22', 'term', 'Židlochovice, železniční stanice'), ('14:22', 'term', 'Židlochovice, železniční stanice'), ('15:22', 'path', 'Dolní Kounice, Masarykovo náměstí')]
+[beyond] 512: Kupařovice -> železniční stanice (knot Dolní Kounice, Masarykovo náměstí)
+      afternoon trips {'term': 3, 'beyond': 1, 'path': 2}; window slots [('12:45', 'term', 'Kupařovice'), ('13:45', 'term', 'Kupařovice'), ('14:45', 'beyond', 'Malešovice, obecní úřad'), ('15:45', 'path', 'Dolní Kounice, Masarykovo náměstí'), ('16:45', 'term', 'Kupařovice'), ('17:45', 'term', 'Kupařovice'), ('18:45', 'path', 'Trboušany')]
+      ends off the path: {'beyond: Malešovice, obecní úřad': 1}
+[ok] 509 Modřice: CTP DHL -> váha (core_to Brno, Chrlice, smyčka)
+      afternoon trips {'term': 5, 'path': 2}; window slots [('13:40', 'term', 'Rajhradice, váha'), ('14:10', 'term', 'Rajhradice, váha'), ('14:40', 'term', 'Rajhradice, váha'), ('15:10', 'term', 'Rajhradice, váha'), ('15:40', 'term', 'Rajhradice, váha'), ('16:10', 'path', 'Brno, Chrlice, smyčka')]
+[ok] 509 Modřice: váha -> CTP DHL (knot Brno, Chrlice, smyčka)
+      afternoon trips {'path': 3, 'term': 5}; window slots [('13:45', 'path', 'Brno, Chrlice, smyčka'), ('14:15', 'term', 'Rajhradice, váha'), ('14:45', 'term', 'Rajhradice, váha'), ('15:15', 'term', 'Rajhradice, váha'), ('15:45', 'empty', ''), ('16:15', 'term', 'Rajhradice, váha')]
+[ok] 151 + 612: železniční stanice -> náves (knot Újezd u Brna, škola)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:04', 'term', 'Sokolnice, železniční stanice'), ('14:04', 'path', 'Újezd u Brna, škola'), ('15:34', 'term', 'Sokolnice, železniční stanice')]
+[ok] 321 + 320: chaloupky -> obecní úřad (core_to Čebín, železniční stanice)
+      afternoon trips {'term': 2}; window slots [('16:37', 'term', 'Sentice, obecní úřad')]
+[ok] 321 + 320: obecní úřad -> Lipůvka (knot Čebín, železniční stanice)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('17:24', 'term', 'Sentice, obecní úřad')]
+[ok] 321 + 320: chaloupky -> obecní úřad (core_to Čebín, železniční stanice)
+      afternoon trips {'term': 3}; window slots [('15:37', 'term', 'Sentice, obecní úřad')]
+[ok] 321 + 320: obecní úřad -> Nuzířov (knot Čebín, železniční stanice)
+      afternoon trips {'term': 2}; window slots [('16:24', 'term', 'Sentice, obecní úřad')]
+[ok] 702: točna -> Úzká (knot Pozořice, náměstí)
+      afternoon trips {'path': 2, 'term': 12}; window slots [('14:44', 'empty', ''), ('14:59', 'term', 'Viničné Šumice, točna'), ('15:14', 'term', 'Viničné Šumice, točna'), ('15:29', 'term', 'Viničné Šumice, točna'), ('15:44', 'term', 'Viničné Šumice, točna'), ('15:59', 'path', 'Pozořice, náměstí'), ('16:14', 'term', 'Viničné Šumice, točna'), ('16:29', 'term', 'Viničné Šumice, točna')]

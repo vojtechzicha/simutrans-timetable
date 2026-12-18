@@ -23,6 +23,7 @@ TT = load(os.path.join(DER, S['name'], 'timetable.json'))
 need = {s['id']: (s['need'] or {}).get('vehicles') or s['min_run'] for s in TT['schedule']}
 AM, PM, BOTH = set(FL['morning_notes']), set(FL['afternoon_notes']), set(FL['both_notes'])
 
+veh.update(FL.get('extra_vehicles', {}))               # (18 Dec 2026) buses of other operators from the JMK register
 def vinfo(c):
     v = veh.get(c, {})
     return dict(type=v.get('type') or v.get('group') or 'not in the register', depot=v.get('depot', '?'),
@@ -53,6 +54,10 @@ for rl in vyp:
         r = pm[0]; c = r['cars']; used[c] += 1
         out.append(dict(kurz=int(k), car=c, rec=rl, src=r['note'], note=note, bus=True, **vinfo(c)))
     by_rec[rl] = out
+for c, why in FL.get('give_away', {}).items():         # (18 Dec 2026) a recorded bus another page's line takes (its December records)
+    for rl in by_rec:
+        for u in [u for u in by_rec[rl] if u['car'] == c]:
+            by_rec[rl].remove(u); excluded.append(dict(line=rl, kurz=u['kurz'], car=c, why=why))
 dup = [c for c, n in used.items() if n > 1]
 assert not dup, dup
 
@@ -83,8 +88,14 @@ lines = {sl['id']: [] for sl in S['simutrans_lines']}
 alloc_note = {}
 groups = collections.defaultdict(list)
 for sl in S['simutrans_lines']: groups[sl['records']].append(sl)
+# a Simutrans line made of two record lines (added 18 Dec 2026: 58 + 78 through Novolíšeňská) takes named kurzy of the other
+# record lines too: state "take": {record line: [kurzy]}
+taken = collections.defaultdict(set)
+for sl in S['simutrans_lines']:
+    for rl, ks in sl.get('take', {}).items():
+        lines[sl['id']] += [u for u in by_rec.get(rl, []) if u['kurz'] in ks]; taken[rl] |= set(ks)
 for rl, sls in groups.items():
-    pool = list(by_rec.get(rl, []))
+    pool = [u for u in by_rec.get(rl, []) if u['kurz'] not in taken[rl]]
     for sl in sls:
         if 'kurzy' in sl:
             lines[sl['id']] = [u for u in pool if u['kurz'] in sl['kurzy']]

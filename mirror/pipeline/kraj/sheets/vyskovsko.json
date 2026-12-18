@@ -1,0 +1,235 @@
+{
+ "slug": "vyskovsko",
+ "page_title": "Vyškovsko",
+ "output": "Vyškovsko.html",
+ "title": "Vyškovsko",
+ "eyebrow": "Jihomoravský kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded up to 11 Dec · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses and trains of Vyškovsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@vyskovsko",
+     "l-741",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-743",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-744",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@vyskovsko",
+     "l-107",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-156",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-166",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-167",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-601",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-602",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-610",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-611",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-620",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-630",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-631",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-632",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-640",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-641",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-643",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-644",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-650",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-651",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-720",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-730",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-731",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-750",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-751",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-752",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-753",
+     {
+      "label": "753 + 754"
+     }
+    ],
+    [
+     "@vyskovsko",
+     "l-754",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-756",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-957",
+     {}
+    ],
+    [
+     "@vyskovsko",
+     "l-983",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@vyskovsko_rail",
+     "l6",
+     {}
+    ],
+    [
+     "@vyskovsko_rail",
+     "l56",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\"><b>630:</b> 630 every 60 has slots with no bus: Šaratice 18:31 towards Lovčičky (Hodějice 17:47), Hodějice 18:47 (the 19:31 at Šaratice starts at Slavkov), Otnice 13:50 and 17:50 towards Hodějice (Lovčičky 13:44, 17:44). The other way: type the real through buses only (5 + 5 at Šaratice and Otnice on a 480 cycle): 4 buses instead of 3.</p><p class=\"sub\"><b>156:</b> 156 every 60 has the slots 18:05 from Vyškov and 18:06 from Bučovice with no bus (the evening buses are 18:35 and 19:08). The other way: type the real trips on a 480 cycle (7 + 7 with the evening buses): the same 2 buses.</p><p class=\"sub\">These typed departures (12:00–20:00) have no real bus on the road of their row within 3 minutes (the game repeats each line all day; a shorter real trip may leave then):</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>602</b> from Brno, ÚAN Zvonařka: no real bus within 3 minutes of 19:51.</li><li><b>602</b> from Bučovice, autobusová stanice: no real bus within 3 minutes of 19:02.</li><li><b>631</b> from Vyškov, autobusové nádraží: no real bus within 3 minutes of 19:14.</li><li><b>631</b> from Kobeřice, pohostinství: no real bus within 3 minutes of 19:48.</li><li><b>630</b> from Hodějice, točna: no real bus within 3 minutes of 17:47, 19:47.</li><li><b>630</b> from Lovčičky: no real bus within 3 minutes of 13:44, 17:44, 19:44.</li><li><b>720</b> from Pozořice, náměstí: no real bus within 3 minutes of 12:28.</li><li><b>720</b> from Holubice, železniční stanice: no real bus within 3 minutes of 12:46.</li><li><b>957</b> from Želeč: no real bus within 3 minutes of 12:47.</li><li><b>156</b> from Vyškov, autobusové nádraží: no real bus within 3 minutes of 18:05, 19:05.</li><li><b>156</b> from Bučovice, autobusová stanice: no real bus within 3 minutes of 18:06.</li></ul>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Holubice, nadjezd</b> (602): On line 106 (Břeclavsko · Hodonínsko sheet), 18 buses 13:00 – 19:00.</li><li><b>Klobouky u Brna, Bohumilice</b> (610): On line 541 (Břeclavsko · Hodonínsko sheet).</li><li><b>Also in the okres, on the sheets of their own region (licences):</b> 728157+727157, 728231 (Blanensko · Boskovicko); 729702 (Brno-venkov); 728106+729106+727106, 729642+727642 (Břeclavsko · Hodonínsko); 771981 (Kroměřížsko); 332001 (Olomoucko); 780408, 780431, 780957 (Prostějovsko); 801900 (Uherskohradišťsko); 940831 (Vsetínsko · Valašsko); 822990, 823952, 823995, 824990 (Zlínsko).</li><li><b>S6:</b> the short trains Brno hl. n. – Nemotice (12:49, 13:43, 14:43, 17:41) and back Nemotice – Brno-Židenice (14:12, 15:12, 16:08, 17:09), Brno – Nesovice (18:43, 23:05), Brno – Kyjov (16:41), Brno – Šlapanice and the morning Nesovice, Kyjov and Šlapanice trains to Brno: all their stops are on S6.</li><li><b>S6 Kyjov – Veselí nad Moravou:</b> the short trains Kyjov 15:04, 16:04, 17:07 and Veselí 12:25, 15:26, 16:34, 18:25 (all stops on S6), and the once-a-day Kyjov 13:04 – Strážnice and Strážnice 14:19 – Kyjov.</li><li><b>S6 and R56:</b> the early and late trains to and from Veselí nad Moravou and Uherské Hradiště outside the 2-hour patterns, the Sp Uherské Hradiště 5:33 and 20:36 – Brno, and the once-a-day Sp Bojkovice město 5:50 – Brno and Brno 17:28 – Bojkovice (in the game it ends at Staré Město).</li><li><b>S71:</b> Vyškov – Nezamyslice, two early trains and one late (the M2 trains Vyškov – Přerov are on Olomoucko).</li><li><b>R12 Brno – Vyškov – Olomouc – Šumperk:</b> in the save already (3 trains); to come on the Zábřežsko · Mohelnicko sheet (Olomoucký kraj, paused).</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "vyskovsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "vyskovsko"
+  }
+ ]
+}

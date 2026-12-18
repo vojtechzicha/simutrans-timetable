@@ -1,0 +1,10 @@
+======== vyskovsko 4 legs read at a midpoint
+[ok] 602: autobusová stanice -> ÚAN Zvonařka (core_to Rousínov, autobusová stanice)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('16:02', 'term', 'Brno, ÚAN Zvonařka'), ('17:02', 'term', 'Brno, ÚAN Zvonařka')]
+[BRANCH] 631: pohostinství -> autobusové nádraží (knot Slavkov u Brna, autobusová stanice)
+      afternoon trips {'branch': 1, 'term': 4, 'path': 1}; window slots [('13:48', 'term', 'Kobeřice, pohostinství'), ('14:48', 'term', 'Kobeřice, pohostinství')]
+      ends off the path: {'branch: Slavkov u Brna, poliklinika': 1}
+[ok] 630: točna -> Lovčičky (core_to Otnice, hostinec u Marků)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('14:47', 'path', 'Otnice, hostinec u Marků'), ('15:47', 'path', 'Otnice, hostinec u Marků')]
+[ok] 630: Lovčičky -> točna (core_to Slavkov u Brna, autobusová stanice)
+      afternoon trips {'term': 3}; window slots [('14:44', 'term', 'Hodějice, točna'), ('15:44', 'term', 'Hodějice, točna')]

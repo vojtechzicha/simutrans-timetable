@@ -149,16 +149,17 @@ Published 18 Dec 2026 as per-kraj pages (Mladá Boleslav new, its buses from the
 | Velkomeziříčsko · Bystřicko | 30 | 0 | 0 | 0 | – | new |
 
 ### Jihomoravský: 7 sheets
+Published 19 Dec 2026; the four old Brno sheets left the site (catalog `retired`, `supersededBy`), the 11 built tram marks moved over.
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| Brno: trams, trolleybuses | 24 | – | 0 | 24 | 11 | designed |
-| Brno: buses | 55 | – | 0 | 42 | 0 | designed |
-| Blanensko · Boskovicko | 46 | 0 | 2 | 0 | – | new |
-| Brno-venkov | 57 | 1 | 8 | 5 | 1 | new |
-| Břeclavsko · Hodonínsko | 60 | 0 | 9 | 2 | 0 | new |
-| Vyškovsko | 33 | 0 | 2 | 0 | – | new |
-| Znojemsko | 40 | 1 | 2 | 0 | – | new |
+| Sheet | Cards | Simutrans lines | Vehicles | Built | State |
+|---|---:|---:|---:|---|---|
+| Brno: trams, trolleybuses | 24 | 24 | 150 trams, 79 trolleybuses + 1 bus | 11 (nothing to type) | published |
+| Brno: buses | 46 | 44 | 170 buses (coaches to come) | 0 | published |
+| Blanensko · Boskovicko | 45 | 104 | 130 buses; 5 train cards | – | published |
+| Brno-venkov | 69 | 97 | 149 buses (coaches to come); 15 train cards | 0 | published |
+| Břeclavsko · Hodonínsko | 66 | 90 | 173 buses; 11 train cards | 0 | published |
+| Vyškovsko | 34 | 47 | 72 buses; 2 train cards | – | published |
+| Znojemsko | 38 | 70 | 102 buses (coaches to come); 2 train cards | – | published |
 
 ### Olomoucký: 6 sheets
 

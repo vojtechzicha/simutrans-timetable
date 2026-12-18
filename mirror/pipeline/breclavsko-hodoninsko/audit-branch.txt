@@ -1,0 +1,17 @@
+======== breclavsko-hodoninsko 8 legs read at a midpoint
+[ok] 555: železniční stanice -> Úvaly, na konci (core_to Valtice, autobusová stanice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('13:18', 'term', 'Valtice, Úvaly, na konci'), ('14:18', 'term', 'Valtice, Úvaly, na konci'), ('16:18', 'term', 'Valtice, Úvaly, na konci')]
+[ok] 555: Úvaly, na konci -> železniční stanice (knot Valtice, autobusová stanice)
+      afternoon trips {'term': 3}; window slots [('12:05', 'path', 'Valtice, autobusová stanice'), ('12:55', 'path', 'Valtice, autobusová stanice'), ('14:05', 'term', 'Valtice, Úvaly, na konci'), ('15:05', 'term', 'Valtice, Úvaly, na konci'), ('17:05', 'term', 'Valtice, Úvaly, na konci'), ('18:05', 'path', 'Valtice, autobusová stanice')]
+[ok] 174: železniční stanice -> lékárna (core_to Drnholec)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('14:12', 'path', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('15:07', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('17:17', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('18:07', 'term', 'Hrušovany nad Jevišovkou, lékárna')]
+[ok] 174: lékárna -> železniční stanice (knot Hrušovany nad Jevišovkou, Lidická VÚPP)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:51', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('15:06', 'path', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('16:01', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('18:11', 'term', 'Hrušovany nad Jevišovkou, lékárna')]
+[ok] 655: Ždánice -> náměstí (knot Násedlovice, mlýn)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('15:20', 'term', 'Ždánice'), ('16:20', 'path', 'Násedlovice, mlýn'), ('17:20', 'term', 'Ždánice')]
+[ok] 666: železniční stanice -> Osvětimany (knot Kyjov, autobusová stanice)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('12:42', 'term', 'Kyjov, železniční stanice'), ('13:12', 'path', 'Kyjov, autobusová stanice'), ('13:42', 'term', 'Kyjov, železniční stanice'), ('14:42', 'term', 'Kyjov, železniční stanice'), ('15:42', 'term', 'Kyjov, železniční stanice'), ('17:12', 'path', 'Kyjov, autobusová stanice'), ('18:22', 'path', 'Kyjov, autobusová stanice')]
+[ok] 666: Osvětimany -> železniční stanice (core_to Kyjov, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('12:49', 'term', 'Kyjov, železniční stanice'), ('13:35', 'term', 'Kyjov, železniční stanice'), ('14:07', 'path', 'Kyjov, autobusová stanice'), ('15:23', 'term', 'Kyjov, železniční stanice'), ('16:23', 'path', 'Kyjov, autobusová stanice'), ('17:09', 'path', 'Kyjov, autobusová stanice'), ('18:04', 'path', 'Kyjov, autobusová stanice')]
+[ok] 910: autobusové nádraží -> železniční stanice (core_to Strážnice, autobusová stanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:16', 'term', 'Veselí nad Moravou, železniční stanice')]

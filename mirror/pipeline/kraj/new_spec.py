@@ -36,7 +36,7 @@ P = ld(os.path.join(PIPE, 'cr-plan', 'data', 'derived', 'plan.json'))['S'][sid]
 moved += [[c[0], c[1]] for c in P['cards'] if c[0].startswith('trains-') and [c[0], c[1]] not in moved]
 new = [['@' + sid + '_rail', l['id'], {}] for l in (R or {}).get('lines', []) if not l['id'].endswith('-built')]
 if moved or new: groups.append(dict(id='rail', label='Trains', title='Trains', mode='rail', cards=[c[:2] for c in moved] + new))
-# Approximate: every typed departure 12:30-18:30 with no real departure of its leg within 3 min (all trips of the line that leave there)
+# Approximate: every typed departure 12:00-20:00 with no real departure of its leg within 3 min (all trips of the line that leave there)
 ap = []
 for L, x in S.items():
     for y in x['sim']:
@@ -44,13 +44,13 @@ for L, x in S.items():
         for g in y['legs']:
             if g.get('untimed') or not g.get('real'): continue
             deps = [t['d'] for t in g.get('trips', [])]
-            miss = [t for t in range(750, 1111) if t % P in g['real'] and not any(abs(t - d) <= 3 for d in deps)]
+            miss = [t for t in range(720, 1201) if t % P in g['real'] and not any(abs(t - d) <= 3 for d in deps)]
             if miss: ap.append(f"<b>{E(y['name'])}</b> from {E(g['fr'])}: no real bus within 3 minutes of {', '.join(hm(t) for t in miss)}")
 sections = []
 oc = CF.get('owner_checks', [])
 if ap or oc: sections.append(dict(id='checks', nav='To check', place='top', html='<h2 id="checks">To check</h2>'
     + (''.join(f'<p class="sub"><b>{E(lab.get(L, L))}:</b> {E(what)} The other way: {E(alt)}</p>' for L, what, alt in oc))
-    + ('<p class="sub">The real buses have no regular pattern on these lines; these typed departures have no real bus within 3 minutes:</p><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{a}.</li>' for a in ap) + '</ul>' if ap else '')))
+    + ('<p class="sub">These typed departures (12:00–20:00) have no real bus on the road of their row within 3 minutes (the game repeats each line all day; a shorter real trip may leave then):</p><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{a}.</li>' for a in ap) + '</ul>' if ap else '')))
 lo = []
 for s_, v in COV.get('uncovered', {}).items(): lo.append(f"<b>{E(s_)}</b> ({E(', '.join(v['lines']))}): {E(v.get('why') or CF.get('coverage_exceptions', {}).get(s_, ''))}")
 for L, why in CF.get('unmodelled', {}).items(): lo.append(f"<b>{E(lab.get(L, L))}:</b> {E(why)}")
@@ -66,6 +66,10 @@ for d in os.listdir(PIPE):
     if d in ST and os.path.exists(f):
         for x in ld(f)['lines']:
             for k in x['lic']: where[k] = d
+        lcf = os.path.join(PIPE, d, 'data', 'derived', 'line_class.json')       # licences the sheet reads beyond its scope (Brno-venkov: DPMB's 738302, 738053)
+        if os.path.exists(lcf):
+            for v in ld(lcf).values():
+                for k in v.get('lics', []): where.setdefault(k, d)
 for k, s in ST.items():
     for l in s['lines']:
         home = next((where[x] for x in l['lic'] if x in where), k)

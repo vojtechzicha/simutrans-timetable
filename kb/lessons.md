@@ -812,4 +812,10 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **18 Dec:** a mark moves to a restored card only when the card the owner ticked (`git show dd2f128^:…`) differs from it in wording only
   (notes, bus notes, the save comparison): Benešovsko 452, 453, 455, 457, 459, Praha-západ 309, 327, 336, 338; ten Praha bus cards were
   byte-identical to their marks' cards.
-
+- **19 Dec (Jihomoravský):** five regional designs by background agents, each through an independent xhigh review, fixes and a
+  confirmation, then one kraj-wide cross-check. The cross-check still found six must-fix errors the per-sheet reviews missed: a line
+  typed nowhere (661), a round each of two pages said the other typed (48 / 151 at Kobylnice), a regional line filed as a coach because
+  its licence looked international (910 via Skalica), made-up buses where real DPMB buses were free (the roster never matched fleet
+  numbers), Tišnov's track count, and trains in the kraj named on no page. Always run the kraj-wide check before publishing.
+- **19 Dec:** a page that takes its own register (`OWN_REGISTER`) moves the old sheet's card to `data-from`; a page check that compared
+  `data-src` with the old sheet (brno_koleje_check) has to read `data-from` instead.

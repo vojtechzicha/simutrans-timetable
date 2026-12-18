@@ -29,8 +29,8 @@ for l in open(os.path.join(R, 'records_cr.txt'), encoding='utf-8'):
     if l.startswith('#') or ':' not in l: continue
     lic, rest = l.strip().split(':', 1)
     for x in filter(None, rest.split(',')):
-        m = re.match(r'(\w{3})(\w+?)x(\d+)@(\d{4})', x)
-        if m: REC.setdefault(lic, {})[f'{m.group(1)} {m.group(2)}'] = (int(m.group(3)), int(m.group(4)))
+        m = re.match(r'(\w+?)x(\d+)@(\d{4})', x)   # a plate (7 or 8 characters) is keyed '3BS 6247'; a fleet number (DPMB 7537) stays as it is
+        if m: k = m.group(1); REC.setdefault(lic, {})[f'{k[:3]} {k[3:]}' if len(k) >= 7 else k] = (int(m.group(2)), int(m.group(3)))
 LIC = {l: x for x in SC['lines'] for l in x['lic']}
 def short_op(o): return re.sub(r'[^a-z]', '', re.sub(r',? (spol\. )?s\.? ?r\.? ?o\.?|,? a\.? ?s\.?$', '', o).lower())   # a key: 'CAR - TOUR spol. s r.o.' = 'CAR-TOUR'
 key2lic = {L: C[L]['lics'] for L in C}
@@ -112,3 +112,5 @@ for s in sorted(sims, key=lambda s: (-s['busy'], -s['minutes'])):
         out[s['name']].append(dict(v, src='designed', why=f"no record on the line: a free {v['len']:g} m bus of {v['operator']}, {v['garage']}, for a line with {s['busy']:g} departures an hour"))
 json.dump(dict(lines=out, short=short), open(os.path.join(D, 'roster.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('need', sum(s['need'] for s in sims), 'seen', sum(v['src'] == 'seen' for x in out.values() for v in x), 'designed', sum(v['src'] != 'seen' for x in out.values() for v in x), 'short', short)
+if short:   # a Simutrans line with no bus cannot run in the game (owner, 18 Dec 2026, 594 + 595): regroup the trips as the real buses run them
+    sys.exit('FAIL: Simutrans lines short of buses: ' + ', '.join(short))

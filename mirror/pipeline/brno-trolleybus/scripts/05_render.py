@@ -102,7 +102,7 @@ for s in SCHED:
         real = f'<small class="real">real {r["real"][0]}' + (f'; {",".join(map(str, r["real"][1:]))}' if r['real'][1:] else '') + '</small>' if r['loop'] else ''
         term = '<span class="chip loop">loop −1 min</span>' if r['loop'] else f'<span class="chip">{E(r["terminus"])}</span><br><small class="muted">real minute</small>'
         lbl = f'<b>{E(r["stop"])}</b><br><span class="muted">to {E(r["to"])}' + (f' · as {E(r["line"])}' if '+' in s['id'] else '') + '</span>'
-        match = f'<span class="chip ok">exact</span> {r["span"]}'
+        match = f'<span class="chip warn">≈ approximate</span> {r["span"]}: {E(r["approx"])}' if r.get('approx') else f'<span class="chip ok">exact</span> {r["span"]}'
         if r['designed']:
             match += f'<br><span class="chip des">designed slot</span> real :{",:".join("%02d" % x for x in r["designed"])} is not in the timetable. {E(r["designed_why"])}'
         w(f'<td>{lbl}</td><td class="big">{r["every"]}</td><td class="big">{r["set"][0]}{real}</td>'

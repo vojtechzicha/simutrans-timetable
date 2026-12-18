@@ -1,0 +1,13 @@
+======== znojemsko 5 legs read at a midpoint
+[beyond] 158: obecní úřad -> u hostince (knot Miroslav, autobusová stanice)
+      afternoon trips {'beyond': 3, 'term': 2}; window slots [('13:06', 'beyond', 'Višňové, náměstí'), ('14:06', 'beyond', 'Tavíkovice, hostinec'), ('15:06', 'term', 'Horní Dunajovice, obecní úřad'), ('16:06', 'beyond', 'Tavíkovice, hostinec'), ('17:06', 'term', 'Horní Dunajovice, obecní úřad')]
+      ends off the path: {'beyond: Višňové, náměstí': 1, 'beyond: Tavíkovice, hostinec': 2}
+[beyond] 158: u hostince -> obecní úřad (knot Miroslav, autobusová stanice)
+      afternoon trips {'beyond': 2, 'term': 2, 'path': 1}; window slots [('11:42', 'beyond', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('13:42', 'beyond', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('14:42', 'beyond', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('15:42', 'term', 'Břežany, u hostince'), ('16:42', 'path', 'Jiřice u Miroslavi'), ('17:42', 'term', 'Břežany, u hostince')]
+      ends off the path: {'beyond: Hrušovany nad Jevišovkou, Lidická VÚPP': 2}
+[ok] 811 + 444: nádraží -> Trstěnice (core_to Višňové, náměstí)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('15:58', 'term', 'Trstěnice'), ('16:58', 'term', 'Trstěnice')]
+[ok] 811 + 444: Trstěnice -> autobusové nádraží (core_to Vémyslice, u kostela)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:59', 'term', 'Moravský Krumlov, autobusové nádraží'), ('16:59', 'path', 'Vémyslice, u kostela')]
+[ok] 835: požární zbrojnice -> zámek (core_to Prosiměřice, hostinec)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:31', 'term', 'Lechovice, zámek'), ('15:31', 'term', 'Lechovice, zámek'), ('17:31', 'path', 'Prosiměřice, hostinec')]

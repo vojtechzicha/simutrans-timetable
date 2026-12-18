@@ -67,7 +67,8 @@ class Region:
             sets = sorted(g['set']); Q = P; ss = {v % P for v in sets}
             for p in range(1, P):
                 if P % p == 0 and len(ss) >= 2 and {(v + p) % P for v in ss} == ss: Q = p; sets = sorted({v % p for v in sets}); break
-            cell = lambda v: f'<span class="sv">{v}</span><small class="real">{clock(Q, (v + 60 + loop) % Q)}</small>'
+            lp = 0 if g.get('timing_point') else loop   # a timing point mid-trip has no loop minute (blanensko 05c_timing.py, 18 Dec 2026)
+            cell = lambda v: f'<span class="sv">{v}</span><small class="real">{clock(Q, (v + 60 + lp) % Q)}</small>'
             st = g['stat']; emp = g['window']['empty']
             fit = f'{st["exact"]} of {st["n"]} real departures on the minute, {st["w3"]} within 3 min; {g["rt"]} min' + (f'<small>no real bus at {", ".join(hm(t) for t in emp)}</small>' if emp else '')
             out += f'<tr><td>{ent}</td><td class="n sv">{Q}</td><td class="n">{cell(sets[0])}</td><td>{" ".join(cell(v) for v in sets[1:]) or "–"}</td><td class="fit">{fit}</td></tr>'

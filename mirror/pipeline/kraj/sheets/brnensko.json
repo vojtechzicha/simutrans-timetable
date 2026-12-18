@@ -1,0 +1,403 @@
+{
+ "slug": "brnensko",
+ "page_title": "Brno-venkov",
+ "output": "Brno-venkov.html",
+ "title": "Brno-venkov",
+ "eyebrow": "Jihomoravský kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded up to 11 Dec · trains: 11–15 Jan 2027",
+ "lede": "The regional buses and trains of Brno-venkov.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@brnensko",
+     "l-105",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-151",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-153",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-154",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-161",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-163",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-165",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-210",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-302",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-303",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-304",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-311",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-312",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-314",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-320",
+     {
+      "label": "320 + 311"
+     }
+    ],
+    [
+     "@brnensko",
+     "l-321",
+     {
+      "label": "321 + 320"
+     }
+    ],
+    [
+     "@brnensko",
+     "l-331",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-332",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-333",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-335",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-336",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-340",
+     {
+      "label": "340 + 333"
+     }
+    ],
+    [
+     "@brnensko",
+     "l-350",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-401",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-402",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-403",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-404",
+     {
+      "label": "404 + 510"
+     }
+    ],
+    [
+     "@brnensko",
+     "l-405",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-406",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-411",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-420",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-421",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-422",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-423",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-430",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-431",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-501",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-502",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-504",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-505",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-509",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-510",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-511",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-512",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-513",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-514",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-520",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-528",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-530",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-612",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-701",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-702",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-710",
+     {}
+    ],
+    [
+     "@brnensko",
+     "l-841314",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-long-distance",
+     "ld-ex3-budapest"
+    ],
+    [
+     "trains-long-distance",
+     "ld-ex3-wien"
+    ],
+    [
+     "trains-long-distance",
+     "rj-budapest"
+    ],
+    [
+     "trains-long-distance",
+     "rj-bratislava"
+    ],
+    [
+     "trains-long-distance",
+     "le-bratislava"
+    ],
+    [
+     "@brnensko_rail",
+     "l3k",
+     {}
+    ],
+    [
+     "@brnensko_rail",
+     "l3h",
+     {}
+    ],
+    [
+     "@brnensko_rail",
+     "l3z",
+     {}
+    ],
+    [
+     "@brnensko_rail",
+     "l4",
+     {}
+    ],
+    [
+     "@brnensko_rail",
+     "l4o",
+     {}
+    ],
+    [
+     "@brnensko_rail",
+     "l4s",
+     {}
+    ],
+    [
+     "@brnensko_rail",
+     "l41",
+     {}
+    ],
+    [
+     "@brnensko_rail",
+     "l41i",
+     {}
+    ],
+    [
+     "@brnensko_rail",
+     "l41h",
+     {}
+    ],
+    [
+     "@brnensko_rail",
+     "l31",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\"><b>Stops on one or two trips only:</b> Kuřim, škola Jungmannova; Modřice, Agropodnik and uhelné sklady; Sobotovice, rozcestí; Moravské Bránice, u hřbitova; Dolní Kounice, Nové Kounice and u Machových are left without a line: each is a town or roadside stop whose other stops are on lines here, served by one or two afternoon trips. The other way: A line every 480 for each group of trips, one bus each: 312 Kuřim, škola (13:48), 511 Agropodnik (15:11), 504 Ledce (14:40 / 15:11), 154 Ořechov (13:59, 15:17), 154 Nové Kounice (13:10 / 13:57): 5 buses.</p><p class=\"sub\">These typed departures (12:00–20:00) have no real bus on the road of their row within 3 minutes (the game repeats each line all day; a shorter real trip may leave then):</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>161</b> from Brno, Zoologická zahrada: no real bus within 3 minutes of 19:51.</li><li><b>161</b> from Brno, Nemocnice Bohunice: no real bus within 3 minutes of 12:47, 18:47, 19:47.</li><li><b>161 + 402</b> from Brno, Nemocnice Bohunice: no real bus within 3 minutes of 12:07, 13:07, 19:07.</li><li><b>161 + 402</b> from Troubsko, Veselka: no real bus within 3 minutes of 12:23, 13:23, 19:23.</li><li><b>403</b> from Brno, Labská: no real bus within 3 minutes of 12:42, 13:42, 19:42.</li><li><b>403</b> from Omice, samoobsluha: no real bus within 3 minutes of 12:11, 13:11, 14:11, 19:11.</li><li><b>404 + 510</b> from Brno, Nemocnice Bohunice: no real bus within 3 minutes of 12:24, 19:24.</li><li><b>404 + 510</b> from Radostice, kostel: no real bus within 3 minutes of 12:00, 20:00.</li><li><b>404 + 510</b> from Modřice, Olympia: no real bus within 3 minutes of 12:47, 17:47, 18:47, 19:47.</li><li><b>404 + 510</b> from Radostice, kostel: no real bus within 3 minutes of 12:29, 13:29, 18:29, 19:29.</li><li><b>510</b> from Ořechov, Jeřábkova: no real bus within 3 minutes of 12:41, 17:41, 18:41, 19:41.</li><li><b>405</b> from Brno, Nemocnice Bohunice: no real bus within 3 minutes of 12:12, 13:12.</li><li><b>405</b> from Zastávka, železniční stanice: no real bus within 3 minutes of 12:17, 13:17, 14:17, 17:17, 18:17, 19:17.</li><li><b>406</b> from Brno, Nemocnice Bohunice: no real bus within 3 minutes of 12:29, 19:29, 19:59.</li><li><b>406</b> from Ivančice, náměstí: no real bus within 3 minutes of 12:15, 13:15, 18:45, 19:15, 19:45.</li><li><b>401</b> from Velká Bíteš, náměstí: no real bus within 3 minutes of 18:34.</li><li><b>501</b> from Brno, Ústřední hřbitov: no real bus within 3 minutes of 12:37, 17:37, 18:37, 19:37.</li><li><b>501</b> from Ořechov, Jeřábkova: no real bus within 3 minutes of 12:17, 17:17, 18:17.</li><li><b>501 Nebovidy</b> from Brno, Ústřední hřbitov: no real bus within 3 minutes of 17:52, 18:52, 19:52.</li><li><b>501 Nebovidy</b> from Nebovidy, dolní konec: no real bus within 3 minutes of 12:04, 18:04, 19:04.</li><li><b>502</b> from Brno, Ústřední hřbitov: no real bus within 3 minutes of 12:22, 19:22.</li><li><b>502</b> from Brno, Nemocnice Bohunice: no real bus within 3 minutes of 12:03, 18:03, 19:03.</li><li><b>502 Ostopovice</b> from Brno, Nemocnice Bohunice: no real bus within 3 minutes of 12:23, 13:23, 18:23, 19:23.</li><li><b>502 Ostopovice</b> from Ostopovice, smyčka: no real bus within 3 minutes of 12:56, 13:56, 16:56, 18:56, 19:56.</li><li><b>422</b> from Zastávka, železniční stanice: no real bus within 3 minutes of 17:19, 19:19.</li><li><b>422</b> from Hlína: no real bus within 3 minutes of 16:47, 17:47, 18:47, 19:47.</li><li><b>430</b> from Zastávka, železniční stanice: no real bus within 3 minutes of 18:19.</li><li><b>430</b> from Ivančice, náměstí: no real bus within 3 minutes of 12:49, 13:49, 14:49, 17:49, 19:49.</li><li><b>431</b> from Ivančice, náměstí: no real bus within 3 minutes of 18:45.</li><li><b>431</b> from Ivančice, Hrubšice: no real bus within 3 minutes of 13:00, 19:00.</li><li><b>153</b> from Ivančice, náměstí: no real bus within 3 minutes of 20:00.</li><li><b>154</b> from Ivančice, náměstí: no real bus within 3 minutes of 17:27, 18:27, 19:27.</li><li><b>154</b> from Židlochovice, železniční stanice: no real bus within 3 minutes of 12:22, 16:22, 17:22, 18:22, 19:22.</li><li><b>154 Medlov</b> from Židlochovice, železniční stanice: no real bus within 3 minutes of 12:42, 16:42, 17:42, 18:42, 19:42.</li><li><b>154 Medlov</b> from Medlov: no real bus within 3 minutes of 12:01, 13:01, 17:01, 18:01, 19:01.</li><li><b>512</b> from Modřice, železniční stanice: no real bus within 3 minutes of 17:30, 19:30.</li><li><b>512</b> from Kupařovice: no real bus within 3 minutes of 19:45.</li><li><b>512 Dolní Kounice</b> from Modřice, železniční stanice: no real bus within 3 minutes of 12:00, 13:00, 14:00, 19:00, 20:00.</li><li><b>512 Dolní Kounice</b> from Dolní Kounice, Masarykovo náměstí: no real bus within 3 minutes of 12:31, 13:31, 18:31, 19:31.</li><li><b>105</b> from Mikulov, železniční stanice: no real bus within 3 minutes of 12:35.</li><li><b>504</b> from Brno, Ústřední hřbitov: no real bus within 3 minutes of 12:10, 19:10.</li><li><b>504</b> from Pohořelice, náměstí: no real bus within 3 minutes of 12:00, 13:00, 14:00, 19:00.</li><li><b>505</b> from Modřice, smyčka: no real bus within 3 minutes of 12:03, 12:33, 13:03, 13:33, 19:03, 19:33.</li><li><b>505</b> from Židlochovice, železniční stanice: no real bus within 3 minutes of 12:00, 12:30, 13:00, 13:30, 18:30, 19:00, 19:30, 20:00.</li><li><b>509</b> from Brno, Chrlické náměstí: no real bus within 3 minutes of 12:51, 13:51, 19:51.</li><li><b>509</b> from Měnín, obchodní středisko: no real bus within 3 minutes of 12:22, 13:22, 14:22, 19:22.</li><li><b>509 Modřice</b> from Modřice, CTP DHL: no real bus within 3 minutes of 12:10, 12:40, 13:10, 16:40, 17:40, 18:40, 19:10, 19:40.</li><li><b>509 Modřice</b> from Rajhradice, váha: no real bus within 3 minutes of 12:15, 15:45, 17:45, 18:15, 18:45, 19:15, 19:45.</li><li><b>513</b> from Modřice, železniční stanice: no real bus within 3 minutes of 12:11, 15:11, 18:11, 19:11.</li><li><b>513</b> from Jezeřany-Maršovice, točna: no real bus within 3 minutes of 18:28, 19:28.</li><li><b>514</b> from Rajhrad, železniční stanice: no real bus within 3 minutes of 12:13, 12:43, 13:13, 13:43, 18:13, 19:13, 19:43.</li><li><b>514</b> from Opatovice: no real bus within 3 minutes of 12:26, 12:56, 13:26, 13:56, 18:26, 18:56, 19:26, 19:56.</li><li><b>520</b> from Přísnotice: no real bus within 3 minutes of 12:45, 13:45, 19:45.</li><li><b>530</b> from Vranovice, železniční stanice: no real bus within 3 minutes of 12:15, 13:15, 18:15.</li><li><b>530</b> from Drnholec: no real bus within 3 minutes of 12:15, 14:15, 18:15, 19:15.</li><li><b>165</b> from Pohořelice, náměstí: no real bus within 3 minutes of 12:24, 19:24.</li><li><b>165</b> from Hustopeče, autobusové nádraží: no real bus within 3 minutes of 12:47, 19:47.</li><li><b>151 Kobylnice</b> from Brno, Jírova: no real bus within 3 minutes of 16:45, 18:45, 19:45.</li><li><b>151 Kobylnice</b> from Kobylnice, obecní úřad: no real bus within 3 minutes of 12:12, 13:12, 17:12, 18:12, 19:12.</li><li><b>612</b> from Sokolnice, železniční stanice: no real bus within 3 minutes of 13:26.</li><li><b>612</b> from Boleradice: no real bus within 3 minutes of 13:17, 14:17.</li><li><b>302</b> from Brno, Zoologická zahrada: no real bus within 3 minutes of 12:13, 12:43, 13:43, 17:43, 18:13, 18:43, 19:13, 19:43.</li><li><b>302</b> from Kuřim, železniční stanice: no real bus within 3 minutes of 12:23, 12:53, 13:53, 17:53, 19:23.</li><li><b>302 U Luhu</b> from Brno, Zoologická zahrada: no real bus within 3 minutes of 12:28, 12:58, 13:28, 13:58, 17:58, 18:28, 18:58, 19:28, 19:58.</li><li><b>302 U Luhu</b> from Brno, U Luhu: no real bus within 3 minutes of 12:19, 12:49, 13:19, 13:49, 14:19, 18:19, 18:49, 19:19, 19:49.</li><li><b>303</b> from Brno, Zoologická zahrada: no real bus within 3 minutes of 19:43.</li><li><b>303</b> from Veverská Bítýška, náměstí: no real bus within 3 minutes of 12:21, 17:21.</li><li><b>303 Hvozdec</b> from Brno, Zoologická zahrada: no real bus within 3 minutes of 13:13.</li><li><b>303 Hvozdec</b> from Veverská Bítýška, náměstí: no real bus within 3 minutes of 12:51, 16:51, 17:51, 18:51, 19:51.</li><li><b>304 Kuřim</b> from Kuřim, Díly pod sv. Jánem: no real bus within 3 minutes of 12:15, 12:45, 13:15, 13:45, 18:45, 19:15, 19:45.</li><li><b>304 Kuřim</b> from Kuřim, Záhoří: no real bus within 3 minutes of 12:29, 12:59, 13:29, 18:29, 18:59, 19:29, 19:59.</li><li><b>311</b> from Tišnov, železniční stanice: no real bus within 3 minutes of 18:09.</li><li><b>312</b> from Kuřim, železniční stanice: no real bus within 3 minutes of 13:23.</li><li><b>312</b> from Tišnov, železniční stanice: no real bus within 3 minutes of 19:36.</li><li><b>312 Lažánky</b> from Kuřim, železniční stanice: no real bus within 3 minutes of 12:53, 18:53, 19:53.</li><li><b>312 Lažánky</b> from Lažánky: no real bus within 3 minutes of 12:36, 13:36, 18:36, 19:36.</li><li><b>321 + 320</b> from Čebín, železniční stanice: no real bus within 3 minutes of 12:00, 20:00.</li><li><b>321 + 320</b> from Skalička, chaloupky: no real bus within 3 minutes of 12:37.</li><li><b>321 + 320</b> from Sentice, obecní úřad: no real bus within 3 minutes of 19:24.</li><li><b>321 + 320</b> from Lipůvka: no real bus within 3 minutes of 12:06.</li><li><b>321 + 320</b> from Čebín, železniční stanice: no real bus within 3 minutes of 19:00.</li><li><b>321 + 320</b> from Skalička, chaloupky: no real bus within 3 minutes of 19:37.</li><li><b>321 + 320</b> from Malhostovice, Nuzířov: no real bus within 3 minutes of 19:12.</li><li><b>210</b> from Bílovice nad Svitavou, železniční stanice: no real bus within 3 minutes of 12:04, 12:49, 13:04, 13:49, 19:04.</li><li><b>210</b> from Babice nad Svitavou, horní zastávka: no real bus within 3 minutes of 12:22, 12:37, 13:22, 13:37, 14:22, 18:37, 19:22, 19:37.</li><li><b>210 Hostěnice</b> from Bílovice nad Svitavou, železniční stanice: no real bus within 3 minutes of 12:20, 13:20, 17:20, 19:20.</li><li><b>210 Hostěnice</b> from Hostěnice, obecní úřad: no real bus within 3 minutes of 12:56, 13:56, 17:56, 18:56, 19:56.</li><li><b>210 Hostěnice</b> from Bílovice nad Svitavou, železniční stanice: no real bus within 3 minutes of 12:34, 13:34, 19:34.</li><li><b>210 Hostěnice</b> from Babice nad Svitavou, horní zastávka: no real bus within 3 minutes of 12:52, 13:52, 19:52.</li><li><b>702</b> from Brno, Úzká: no real bus within 3 minutes of 12:14, 12:29, 12:44, 12:59, 13:14, 13:59, 16:44, 16:59, 17:14, 17:29, 17:59, 18:29, 18:59, 19:29, 19:59.</li><li><b>702</b> from Viničné Šumice, točna: no real bus within 3 minutes of 12:14, 12:29, 12:44, 12:59, 13:14, 13:44, 13:59, 14:44, 16:44, 16:59, 17:29, 17:44, 17:59, 18:14, 18:29, 18:44, 18:59, 19:14, 19:29, 19:44, 19:59.</li><li><b>710</b> from Šlapanice, Riegrova: no real bus within 3 minutes of 12:07, 13:37, 17:37, 18:37, 19:37.</li><li><b>710</b> from Blažovice, hostinec: no real bus within 3 minutes of 12:21, 13:51, 17:51, 18:51, 19:51.</li></ul>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Třebíč, autobusové nádraží</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Třebíč, Borovina, Pražská</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Okříšky, autobusové nádraží</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Brtnice, náměstí</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Jihlava, autobusové nádraží</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Humpolec, Poliklinika</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Praha, ÚAN Florenc</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Valeč</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Hrotovice, autobusové nádraží</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Dukovany, EDU</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Dukovany, obec</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Moravský Krumlov, Polánka</b> (721330): A stop of the coach Praha – Ivančice (721330), which is held back (below); no other line of this sheet stops here.</li><li><b>Brno, Dolní nádraží</b> (721345): A stop of the coach Brno – Hradec Králové (721345), which is held back (below); no other line of this sheet stops here.</li><li><b>Letovice, náměstí</b> (721345): A stop of the coach Brno – Hradec Králové (721345), which is held back (below); no other line of this sheet stops here.</li><li><b>Březová nad Svitavou, náměstí</b> (721345): A stop of the coach Brno – Hradec Králové (721345), which is held back (below); no other line of this sheet stops here.</li><li><b>Svitavy, autobusové nádraží</b> (721345): A stop of the coach Brno – Hradec Králové (721345), which is held back (below); no other line of this sheet stops here.</li><li><b>Litomyšl, autobusové nádraží</b> (721345): A stop of the coach Brno – Hradec Králové (721345), which is held back (below); no other line of this sheet stops here.</li><li><b>Vysoké Mýto, autobusové nádraží</b> (721345): A stop of the coach Brno – Hradec Králové (721345), which is held back (below); no other line of this sheet stops here.</li><li><b>Chvojenec, obecní úřad</b> (721345): A stop of the coach Brno – Hradec Králové (721345), which is held back (below); no other line of this sheet stops here.</li><li><b>Býšť, škola</b> (721345): A stop of the coach Brno – Hradec Králové (721345), which is held back (below); no other line of this sheet stops here.</li><li><b>Hradec Králové, Na Brně</b> (721345): A stop of the coach Brno – Hradec Králové (721345), which is held back (below); no other line of this sheet stops here.</li><li><b>Hradec Králové, Terminál HD</b> (721345): A stop of the coach Brno – Hradec Králové (721345), which is held back (below); no other line of this sheet stops here.</li><li><b>Sobotovice, rozcestí</b> (504): A roadside stop on one 504 trip (Ledce 15:11); Sobotovice is on 154 and 504.</li><li><b>Dolní Kounice, Nové Kounice</b> (154): On the two Dolní Kounice – Ivančice trips of 154 (13:10, 13:57); the other Dolní Kounice stops are on 154 and 512.</li><li><b>Dolní Kounice, u Machových</b> (154): The same two 154 trips (13:10, 13:57).</li><li><b>Moravské Bránice, u hřbitova</b> (154): On the two Ivančice – Ořechov trips of 154 (13:59, 15:17); Moravské Bránice, železniční stanice and škola are on 154, Silůvky and Ořechov on 510.</li><li><b>Modřice, Agropodnik</b> (511): One 511 trip (15:11) to Modřice, smyčka.</li><li><b>Modřice, uhelné sklady</b> (511): The same 511 trip (15:11).</li><li><b>Borkovany, Tomášov</b> (612): The same 612 trip (14:17); Borkovany is on 109 (Břeclavsko · Hodonínsko sheet).</li><li><b>Borkovany</b> (612): One afternoon trip of 612 (Boleradice 14:17). Line 109 (Břeclavsko · Hodonínsko sheet) stops here every 30 to 60 minutes all day.</li><li><b>Lesní Jakubov</b> (430): One afternoon trip of 430 (Ivančice 13:41). Line 457 (Třebíčsko sheet) stops here at 14:07.</li><li><b>Malešovice, obecní úřad</b> (512): Two 512 trips (13:30 on from Kupařovice, back 14:40). Line 164 (Znojemsko sheet) stops here about every 30 minutes all afternoon.</li><li><b>Klobouky u Brna, Bohumilice</b> (610): A stop of 610 (Vyškovsko sheet), read here only for the line 151 + 610, whose trips do not call there. On line 541 (Břeclavsko · Hodonínsko sheet), as the Vyškovsko sheet says.</li><li><b>Kuřim, škola Jungmannova</b> (312): The first stop of one 312 trip (13:48); a Kuřim town stop 5 minutes before the railway station.</li><li><b>Brno, Zetor - smyčka</b> (702): One 702 trip (14:18) starts here; a Brno city stop of the Brno buses sheet.</li><li><b>726048 (city line 48):</b> Two morning trips Kobylnice – Prace – Kobylnice (7:12, 7:18), BORS buses of Brno city line 48, which is on the Brno buses sheet (licence 727048). No afternoon service; Prace is on 48 there.</li><li><b>334:</b> Two morning trips Tišnov – Borač – Tišnov (6:44, 7:04). No afternoon service; Borač and Doubravník are on 841314 here.</li><li><b>Coach 721330:</b> Coach Praha – Ivančice (one coach, Praha 15:20 – Ivančice): to come, once the operator's real coaches are known.</li><li><b>Coach 721345:</b> Coach Brno, Dolní nádraží – Hradec Králové (daily 16:00; back on Fridays and Sundays): to come, once the operator's real coaches are known.</li><li><b>Line 407 (Troubsko – Omice):</b> It ended on 12 December 2026; its Omice trips are now 403.</li><li><b>Licences 729511 and 729514:</b> Their trips moved to the other licences of 511 and 514 on 13 December 2026.</li><li><b>Also in the okres, on the sheets of their own region (licences):</b> 726257+729257+728257, 727235+716235, 728201, 728301+729301, 729152, 729313+726313 (Blanensko · Boskovicko); 727048, 727073, 728073, 728074, 729074, 738031, 738041, 738049, 738057, 738078, 738091, 738093, 738094, 738096, 738211, 738694, 738975 (Brno: buses); 737002, 737031 (Brno: trams, trolleybuses); 726109+727109+728109+729109, 728521+729521+727521, 728522+729522+727522 (Břeclavsko · Hodonínsko); 761100 (Jihlavsko); 841112, 841121, 841122, 841123, 841125, 841334 (Velkomeziříčsko · Bystřicko); 727602+725602+728602+729602+726602, 728610+729610, 728611+729611, 729601+727601, 729720 (Vyškovsko); 725164+727164+728164, 727446+729446+728446, 728104+729104+727104, 728432+727432, 729108+725108+728108+726108, 729450+728450 (Znojemsko); 842110 (Žďársko).</li><li><b>S3:</b> the trains outside the afternoon patterns: the morning and evening trains, Tišnov 11:29, 13:29, 19:29 – Hustopeče u Brna, the short trains Brno – Židlochovice and Židlochovice – Brno (13:27, 13:55 and from 17:36), Brno – Tišnov (13:35, 14:06), Hustopeče – Hrušovany u Brna and back.</li><li><b>S41:</b> the Sp Brno – Moravský Krumlov (13:29, 14:29, 16:29) and back (14:48, 15:46): all their stops are on S41; the Miroslav and Rakšice trains and the early and late trains; Moravský Krumlov 17:46 – Moravské Bránice (one train).</li><li><b>S31:</b> Nové Město na Moravě – Tišnov, Tišnov 19:33 – Bystřice nad Pernštejnem, and the early and late trains. Žďár nad Sázavou – Nové Město na Moravě also has the 256 trains (Žďársko) and a Bystřice – Havlíčkův Brod train.</li><li><b>Long distance in Brno:</b> single early, late and night trains (Ex3 extras, EC Bad Schandau, RegioJet Brno – Praha), on the long-distance sheet's own Not modelled list.</li><li><b>R11 Brno – Jihlava – České Budějovice:</b> to come on the Jihlavsko sheet (Kraj Vysočina, paused).</li><li><b>R13 Brno – Břeclav – Hodonín – Staré Město – Olomouc:</b> to come on the Olomoucko sheet (Olomoucký kraj, paused); R13 Staré Město is on Břeclavsko · Hodonínsko.</li><li><b>Os and R Brno / Zastávka u Brna – Náměšť nad Oslavou – Třebíč – Jihlava:</b> to come on the Třebíčsko sheet (Kraj Vysočina, paused). At Zastávka u Brna the trains to Náměšť nad Oslavou and Třebíč start.</li><li><b>R12 Brno – Vyškov – Olomouc – Šumperk:</b> in the save already (3 trains); to come on the Zábřežsko · Mohelnicko sheet (Olomoucký kraj, paused).</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "brnensko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "brnensko"
+  }
+ ]
+}

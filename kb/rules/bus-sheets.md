@@ -286,3 +286,19 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   so no bus is on two sheets. The register of a kraj (`pipeline/registers/<KRAJ>/<date>/records_cr.txt`, `fleet.txt`) is read in the
   owner's Chrome: the newest page of `vypravenost/cr/vypis?linka=<licence>` per line, then the car page of every bus seen.
 - **The art list:** at the end one list of every bus type and livery the sheets use that the pak lacks, for the art session.
+- **IDS JMK specifics (Jihomoravský kraj, 18 Dec 2026):**
+  - *Through joins:* the IDS JMK GTFS (`kordis-jmk.cz/gtfs/gtfs.zip`; the 28 Sep feed is the one with trips) sets `block_id` on about
+    14 % of trips, in pairs and threes: the linked trips are one bus with passengers staying on, so a through join as in PID. A trip's
+    departure time at its last stop is the bus's next departure (held in all 2,056 block pairs, 94 % overall): use it as turn evidence.
+    The 18 Dec feed has no `trips.txt`; its `api.txt` maps `line/trip = trip_id` (DPMB term-time workday trips are 36000–41999).
+  - *A run-on whose trip is a slot of a periodic line stays apart* (406 → 432, 151 → 610, 530 → 174): the receiving sheet types the
+    trip in its line's interval and both cards name the run-on.
+  - *Interval:* where the real trips keep an interval the line uses it, and every slot of 12:00–20:00 (or of the line's own span) is a
+    real trip; `every 480` only for irregular lines. A core interval line plus every-480 extras, not one line per bus unless that saves
+    buses. A turn is at least 2 min unless a loop pass point or the block evidence shows the real one.
+  - *Records:* seznam-autobusu reads IDS JMK lines at `/vypravenost/ids-jmk` (POST since/to/route; the route is the licence's last
+    three digits), 50 rows a page. DPMB buses are fleet numbers, not plates: `roster.py` spaces only plates of 7+ characters.
+    An operator with no records page (ČAD Blansko) gets its in-service list from `/dopravce/<slug>/spz/autobusy` (class `zar`).
+  - *Coaches held back:* where no real coach type is known, the page lists its coaches under "Coaches: to come" instead of typing
+    them with made-up buses (Brno buses, Brno-venkov, Znojemsko); they come once the operators' coaches are known.
+  - *Approximate:* `kraj/new_spec.py` lists every typed slot of 12:00–20:00 with no real bus within 3 min on the page.

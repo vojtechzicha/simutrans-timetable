@@ -5,6 +5,7 @@ The Brno trolleybus sheet is built from stored raw data by the scripts in this f
 | State file | Network | Vehicles | Output (project root) | Artifact |
 |---|---|---|---|---|
 | `states/2026-09-29.json` | from Tue 29 Sep 2026 (same as 25 Sep and 2 Oct) | Fri 25 Sep 2026 | Brno Trolleybus Peak Fleet.html | https://claude.ai/artifact/NdYdvPQK1v2sVZ8cGmoW81 |
+| `states/2026-12-15.json` | Tue 15 Dec 2026 (timetable from 13 Dec) | Fri 25 Sep 2026 | `data/derived/2026-12-15/Brno trolleybuses 15 Dec.html` (working render; the page is `Brno trams and trolleybuses.html`) | – |
 
 ```
 cd pipeline/brno-trolleybus/scripts
@@ -73,3 +74,41 @@ The bmhd.cz firewall rules are the same as for the trams: browser headers and 2 
    - Re-check the 30 and 37 kurz splits against the new kurz numbers.
 3. `python run.py --state <new>`, then re-publish to the same artifact URL.
 4. **Shortfalls:** if `04_fleet.py` ever leaves a Simutrans line short, design the missing vehicles by the user's roster rule (pipeline/README.md, "Roster coverage and spares"): take the line's history roster, first one free car of each type the used cars lack, then fill by recency. Show the leftover free history cars as "not needed" rows. On 29 Sep no line was short, so no vehicles were designed.
+
+## State 2026-12-15 (18 Dec 2026, the per-kraj page "Brno: trams, trolleybuses"; review fixes the same day)
+
+Written by `scripts/new_state_2026_12_15.py` (its docstring and notes are the record). Run: `new_state_2026_12_15.py`, `03_timetable.py --state
+2026-12-15`, `counts_2026_12_15.py` (the counts the notes name -> `scripts/new_state_2026_12_15_counts.json`), `new_state_2026_12_15.py` again,
+then `03_timetable.py`, `04_fleet.py`, `05_render.py --state 2026-12-15`. Timetable: the workday trips of the IDS JMK feed of 18 Dec
+(`../brno/data/raw/gtfs/2026-12-18-workday`, see the tram README); the CIS JŘ export of 11 Dec has no DPMB trolleybus version valid on 15 Dec.
+
+- **By 18 Dec** (the CIS JŘ versions end on 12 Dec): 30 is back on its route via Lísky and Podveská (1 Sep – 12 Dec diverted via Branka,
+  Vozovna Komín, Hlavní: the route of the 29 Sep sheet), Černého departures 2 min later (30K :10, 30S :03), shorter running times; its garage
+  runs start and end at Hlavní. 25 and 27 stop at Mutěnická towards Jírova (in the JDF versions too, not in the 28 Sep feed; times
+  unchanged). The other lines have the same afternoon trips.
+- **Sizing from the typed slots** (state key `size_from_pattern`, new in `03_timetable.py`; old states unaffected, proven by rebuilding
+  2026-09-29 byte-identical): `common.pattern_need` follows a vehicle round the typed minutes with the real running times, at each terminus
+  the shorter real turn where the timetable shows one but never under the game's 2-min minimum (`min_turn`), except at the stops of a line's
+  `through` list, where the IDS JMK vehicle blocks of 28 Sep show the same vehicle going on (30S at Sadová: every afternoon round; those
+  blocks are of the then diverted route, the December feed has none, and on 15 Dec the Sadová turn is still in the same minute).
+  Empty runs (`links`; a line's own `links` replace the state's) count only where the next entry starts at another stop: the review of
+  18 Dec found that 25 + 26 had been charged the Kamenný vrch → Nemocnice Bohunice run also where the trolleybus stays and leaves as 26
+  (`circuit_need` takes the same rule only with `links_moving`, set by `size_from_pattern`). The real-trip count stays as `need_real`.
+- **Needs** (`counts_2026_12_15.py`): 21 3, 25 + 26 20 (18 at the timetable's own turns), 27 4, 30K 6, 30S 5, 31 9 with the CNG bus 7010
+  (8 at the 1-min turn at Šlapanice), 32 4, 33 5, 34 4, 36 6, 37N 4, 37J 3, 35 + 38 + 39 7. 3646 (25/8) is not needed on 25 + 26.
+- **33:** the designed :12 return slot was a departure with no real trip. 33 runs the CIS JŘ timetable's 6 an hour each way (Hlavní
+  nádraží :01 :07 every 20, `fit.overrides`; Slatina :05 :18): 5 trolleybuses, 33/12 and 33/14 (3657, 3647) not needed. The one-way
+  14:34 to Slatina, sídliště is a trolleybus trip (licence 737033, trip 1118), off the pattern. The ten one-way trips 14:54–17:55 (:14 /
+  :34 / :54) are buses (CIS JŘ bus licence 738033, vehicle type A, version of 29 Oct; not in 737033; only trolleybuses on 33's kurzy on
+  25 Sep): the Brno buses page types them as 33B (coordinator, 18 Dec 2026). A 33X line with an
+  empty return was on this page for a few hours on 18 Dec and is gone.
+- **34:** typed on its own busiest two hours (14:38–16:37), every 10, **approximate** (override keys `approx`, `no_trip`, `off`; `05_render.py`
+  shows the approximate chip for a row with `approx`, nothing else changes): Česká :08 (15:08 no trip, 16:28 for the real 16:30), Vychodilova
+  :00 (14:50, 15:20, 16:20 no trip; 14:40 and 16:10 for the real 14:42 and 16:12), largest miss 2 min, 4 trolleybuses. The exact 4-an-hour
+  pattern (16:18–18:00, 3) is on the page's To check.
+- **36:** Česká hand-set every 30 at :06 :13 :25 (exact 16:25–17:55), the hours of Komín's plain fit (:10 :17 :29, 15:59–17:40): 6, as logged.
+- **Pools (18 Dec 2026 switching rule):** 25 + 26 stays one line (20; apart 16 + 7 = 23 with the empty runs Štefánikova čtvrť → Nemocnice
+  Bohunice and Kamenný vrch → Štefánikova čtvrť timed as the trips the other way; 21 against 18 at the timetable's turns); 35 + 38 + 39 stays
+  one line (7; apart 3 + 3 + 3 = 9; no vehicle block shows the 0-min turns at Preslova and Barvičova, at which it would tie 6 against 2 + 2 + 2).
+  No through trip (block_id, 28 Sep feed) joins two lines in the afternoon except 35 → 37 once (17:38 → 17:41) and garage runs (25 ⇄ 37).
+- `splits_text` gives the 15 Dec needs (30: 6 + 5, 37: 4 + 3); the 25 + 26 `pool_text` says five 25 legs every 20 and 26 every 10.
