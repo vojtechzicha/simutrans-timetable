@@ -191,10 +191,19 @@ def leg_rows(s, timed=(), stands=None, L_=None):
                     # first trip timed the row: 846's 5:17, which ends at Loket at :27, while the buses leave Loket at :32)
                     # 18 Dec 2026 (846 + 847): when the nearest trip ends at the stop (17:17 ends at Loket), the next nearest on the same slot
                     # that passes it times the row (13:17, 15:17)
-                    for x_ in sorted(cand_, key=lambda x: (min((x['d'] - s_) % P, (s_ - x['d']) % P), abs(x['d'] - s_))):
+                    # Where no trip of the slot passes the stop but the Simutrans leg goes on beyond it (354: the 354 trips end at Mochov and
+                    # the bus leaves there as 662 to Kounice), the trip that ends there times the row, at its arrival, as before the fix.
+                    srt = sorted(cand_, key=lambda x: (min((x['d'] - s_) % P, (s_ - x['d']) % P), abs(x['d'] - s_)))
+                    got = None
+                    for x_ in srt:
                         tt = TI.get((x_['lic'], x_['sp']))
-                        if tt and k['stop'] in tt['stops'][:-1]:
-                            ts_ = tt['times'][tt['stops'].index(k['stop'])]; offs.append((ts_ - x_['d'], s_, ts_)); break
+                        if tt and k['stop'] in tt['stops'][:-1]: got = (x_, tt); break
+                    if not got and k['stop'] != g['to']:
+                        for x_ in srt:
+                            tt = TI.get((x_['lic'], x_['sp']))
+                            if tt and tt['stops'] and tt['stops'][-1] == k['stop']: got = (x_, tt); break
+                    if got:
+                        x_, tt = got; ts_ = tt['times'][tt['stops'].index(k['stop'])]; offs.append((ts_ - x_['d'], s_, ts_))
                     continue
                 tt = TI.get((min(cand_, key=lambda x: min((x['d'] - s_) % P, (s_ - x['d']) % P))['lic'],
                              min(cand_, key=lambda x: min((x['d'] - s_) % P, (s_ - x['d']) % P))['sp']))

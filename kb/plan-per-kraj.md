@@ -33,12 +33,17 @@ working folder `pipeline/cr-plan/data/dry-run-lines.tsv` (scripts in `cr-plan/sc
 
 ### Praha: 2 sheets
 
+Published 18 Dec 2026 as per-kraj pages with their own built marks; the old sheets are retired (see `data/catalog.json`).
+
 | Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
 |---|---:|---:|---:|---:|---|---|
 | Praha: trams, trolleybuses, metro, ferries | 34 | – | 1 | 34 | 34 | designed |
 | Praha: buses | 175 | – | 0 | 175 | 174 | designed |
 
 ### Středočeský: 12 sheets
+
+Published 18 Dec 2026 as per-kraj pages (Mladá Boleslav new, its buses from the 17 Dec records); 589 and 649 are typed as legs of
+389 Hořešovice and 631 u lípy and have no pointer card until the plan is regenerated.
 
 | Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
 |---|---:|---:|---:|---:|---|---|
