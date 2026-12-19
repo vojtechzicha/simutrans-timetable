@@ -846,6 +846,27 @@ def pin_19dec():
         if f.startswith('pins_') and f.endswith('.json'):
             reserved |= set(_re.findall(r'"num": "(\d+)"', open(os.path.join(H, 'data', f), encoding='utf-8').read()))
     counted = {b['num'] for o, (q, r) in R.items() for ss in r['lines'].values() for x in ss for b in x['seen'] + x['designed']}
+    # a published designed bus that an earlier pin could not give back (it was still on another line then) and that is free now
+    # (19 Dec 2026: 691's 7983, which 04 put on 369 :45 before pin_north_split freed it)
+    for o_, L_, n_, num_, why_ in (('melnicko', '691', '691', '7983', "seen on 692 at 19:00, free in this line's window 15:30–17:30"),):
+        q_, r_ = R[o_]; s_ = next((x for x in r_['lines'].get(L_, []) if x['name'] == n_), None)
+        if not s_ or num_ in counted or any(b['num'] == num_ for b in s_['seen'] + s_['designed']): continue
+        rec = next((b for o2, (q2, r2) in R.items() for ss in r2['lines'].values() for x in ss for b in x.get('not_needed', []) if b['num'] == num_), None)
+        if not rec or not s_['designed']: print(f'pin_19dec: {n_}: {num_} has no record; left'); continue
+        old_ = s_['designed'][-1]; s_['designed'][-1] = {k: v for k, v in rec.items() if k not in ('elsewhere',)} | {'why': why_}
+        s_['not_needed'] = [x for x in s_.get('not_needed', []) if x['num'] != num_]
+        counted.discard(old_['num']); counted.add(num_)
+        json.dump(r_, open(q_, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(f'pin_19dec: {n_}: {old_["num"]} -> {num_}')
+        # the "not needed here" notes of both buses on every page: where each is counted now
+        for o2, (q2, r2) in R.items():
+            ch = False
+            for L2, ss2 in r2['lines'].items():
+                for x2 in ss2:
+                    for y in x2.get('not_needed', []):
+                        if y['num'] == num_ and (o2, L2, x2['name']) != (o_, L_, n_): y['elsewhere'] = f'{o_} {n_}'; ch = True
+                        elif y['num'] == old_['num'] and y.get('elsewhere') == f'{o_} {n_}': y.pop('elsewhere'); ch = True
+            if ch and o2 != o_: json.dump(r2, open(q2, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            elif ch: json.dump(r_, open(q_, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     q, r = R['praha-zapad']
     s = next((x for x in r['lines'].get('419', []) if x['name'] == '419 12:10'), None)
     if not s: print('pin_19dec: 419 12:10 not there'); return

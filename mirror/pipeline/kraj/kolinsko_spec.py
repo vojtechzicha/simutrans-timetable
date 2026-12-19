@@ -240,7 +240,7 @@ if sid == 'praha-vychod':
                 f'<b>335 and 444 ({PAGE["praha-zapad"]})</b> at Kamenice, kulturní dům, both ways, {wr2(pr("335", "444"), pr("444", "335"))}: 335 → 444 {times(pr("335", "444"))}; 444 → 335 {times(pr("444", "335"))}. '
                 'The Hlubočinka buses (Budějovická :05) go on at once as 444 at :59, to Davle at 14:59 and to Kamenice, Těptín at 15:59, 16:59 (in a gap of the live map) and 17:59: '
                 'one Simutrans line, 335 with the Těptín trips (card 335). The :29 trips to Davle come from 335\'s Radějovice trips, which leave Budějovická at no repeating minute, '
-                'and 444 → 335 is at no repeating minute either: those are typed apart, 444 on Praha-západ. '
+                'and 444 → 335 is at no repeating minute either: those are typed apart, 444 on Praha-západ and the Radějovice trips as line 335 Radějovice (card 335). '
                 f'The same ARRIVA CITY buses (courses 332/5–10, 332/30, 332/31) also run 335 → 339 ({PAGE["benesovsko"]}) at Sulice, Želivec {times(pr("335", "339"))} and 339 → 335 at Praha, '
                 f'Budějovická {times(pr("339", "335"))}, and 337 → 335 after a longer stand at {"; at ".join(stop(q["stop"]) + " " + times(q) for q in [pa("337", "335", st) for st in sorted({p["stop"] for p in TL if (p["a"], p["b"]) == ("337", "335")})])}. '
                 f'On 15 Dec: {busl([pr("335", "444"), pr("444", "335"), pr("335", "339"), pr("339", "335")])}. 339 and 337 are typed apart, on Benešovsko.',

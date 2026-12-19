@@ -868,3 +868,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   destination while its departures stay. Key the before/after check on stop, minute *and* destination. Restored (335 needs 4 buses
   either way; apart with the Těptín trips typed would need 5). The same check also shows 349's :55 trips ending at Mělník, Podolí
   instead of Mlazice since 18 Dec (349 every 15): named to the owner, not changed.
+- **19 Dec:** "Those decisions are uncomprehesible. Fix both so lines run on real frequency" → asking whether to type 335's second route
+  and 349's :55 trips to Mlazice was wrong: real frequency and real ends are the rule, not a choice. 335 Radějovice (2 buses) and 349 as
+  two lines, 349 + 349 Mlazice (8 buses, 7 before); the faithful 349 + 369 circuit needed 11, as many as apart, so it stays apart.
+  `pin_north_split` is all-or-nothing: a line whose bus count changes needs its target rewritten in the same step, and a pin that moves a
+  bus must refresh the other lines' "not needed here" notes (`pin_19dec`). Also: reverting one line of a hunk that spans two source lines
+  left half a sentence on the Praha-západ page (fixed); revert whole sentences, then read the result.

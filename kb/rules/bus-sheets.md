@@ -277,6 +277,10 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   a turn no real bus makes is cut (324 + 627's return via Slaný, Rabasova: 3 → 2 buses). Separable rounds that tie still go apart.
   A joint line counts as built only if it was on the published sheet when the line was ticked: a mark on a card that has since
   been joined is for the separate lines (846 + 847 on 18 Dec: "how do you know i built 846 + 847? look at the running game").
+  **Real frequency and real ends, always (owner, 19 Dec 2026: "Fix both so lines run on real frequency (when ever i wanted anything
+  else)"):** a line runs in the game as often as the real one and its trips go to their real ends. A route variant or a run-on trip that
+  the main pattern cannot hold is a line of its own (335 Radějovice: 335 out of Prague every 30 as in reality; 349 Mlazice: the :55 trips
+  to Mlazice), whatever it costs in buses. Do not ask the owner whether to keep a thinner or shorter line.
   **Apart means typed apart, never dropped (owner, 19 Dec 2026, on 717: "717 used to be every 2hrs, now is every 4hrs why?" … "yes, you
   can split the line (some wait in Turnov, some run Vlastibořice)"):** "apart" counts the buses with every real trip of both lines typed:
   the trips the joint line carried go on lines of their own (a short every-480 line where they are few), never to "named" or "off the

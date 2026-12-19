@@ -65,8 +65,8 @@ PER = {
    'one Simutrans line, 694, with the 16:00 shuttle (card 694; apart the shuttle would need a bus of its own).',
    '<b>349 ⇄ 369</b> at Praha, Ládví, Mělník, Podolí and Mělník, Mlazice: 369\'s afternoon stream (Ládví :45, Podolí :12) runs on 349 buses, which change line '
    'at both ends (349 → 369 at Ládví 15:25 → 15:45 and at Mlazice 15:37 → 16:08; 369 → 349 at Ládví 15:04 → 15:40 and at Podolí 16:34 → 16:44; all six '
-   'stream trips on 349 buses). Everyone gets off where the number changes, and as one line they would need 10 buses, apart 7 + 3: '
-   '349 is its own line every 15 (card 349) and the stream is 369 :45 (card 369); the changes are named.',
+   'stream trips on 349 buses). Everyone gets off where the number changes, and with the :55 and :45 trips run on to Mlazice they need 11 buses '
+   'joined or apart (8 + 3): 349 runs apart as two lines, 349 and 349 Mlazice (card 349), and the stream is 369 :45 (card 369); the changes are named.',
    '<b>480 → 482</b> (Praha-východ) at Kostelec nad Labem, náměstí: the Neratovice round (13:10, back 13:46) goes on at once as 482 14:10 to Brandýs nad Labem, '
    'nádraží: one Simutrans line, 480 + 482 (card 480).',
    '<b>At Mšeno</b> the buses of 693, 695, 696, 697, 668 and 690 run on from line to line: one Simutrans line per bus, every 480: 693 + 695 + 696 (Okna round, '
