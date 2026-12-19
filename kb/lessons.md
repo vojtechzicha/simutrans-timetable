@@ -874,3 +874,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   `pin_north_split` is all-or-nothing: a line whose bus count changes needs its target rewritten in the same step, and a pin that moves a
   bus must refresh the other lines' "not needed here" notes (`pin_19dec`). Also: reverting one line of a hunk that spans two source lines
   left half a sentence on the Praha-západ page (fixed); revert whole sentences, then read the result.
+- **19 Dec:** "can we (one time exception) make 462 simpler?" → 462 (Praha-východ) is an hourly shuttle, Strančice :14 → Pardálov → SŠŘ →
+  Všešímy, back :31, 1 bus, instead of the real four irregular rounds joined with 461 (10 rows). An owner's exception, named on the card;
+  the real-frequency rule stands for every other line. The Kolínsko-style pages (Kolínsko, Kutnohorsko, Praha-východ) had no bus change
+  list at all: `kolinsko_spec.py` now carries the source sheet's entries for built bus cards that changed (461, nothing to type).

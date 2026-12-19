@@ -86,7 +86,7 @@ PLAN = {
 # (18 Dec 2026: 354 + 662 Kounice, 821 + 772, 662 + 822 Klášterní Skalice, 379 + 666, 740 + 781, 783 + Žehušice); the items say where. Switching turns that save
 # no bus are typed apart and named (18 Dec 2026, evening: 679 → 675 at Kolín, 303 ⇄ 344 at Černý Most, 335 → 444 at Kamenice, 687 ⇄ 773 at Uhlířské Janovice).
 # 18 Dec 2026 (east, PID-planned run-ons): every pair in PID's own vehicle blocks of 15 Dec has its own item with its verdict (one Simutrans line,
-# and where; or why it stays apart): 824 + 821 Vavřinec, 461 + 462, 490 + 489, 494 + 685, 582 + 489, 670 + 669 Mečeříž, 669 + 670 Kostelní Hlavno,
+# and where; or why it stays apart): 824 + 821 Vavřinec, 490 + 489, 494 + 685, 582 + 489, 670 + 669 Mečeříž, 669 + 670 Kostelní Hlavno,
 # 741 + 740 Bratčice, 743 + 746, 776 + 778 and 795 + 776 (Benešovsko) are new lines.
 def link(i, n): return f'<a href="/sheet/{i}" target="_top">{n}</a>'
 PV, KO, KH = link('praha-vychod', 'Praha-východ'), link('kolinsko', 'Kolínsko'), link('kutnohorsko', 'Kutnohorsko')
@@ -248,10 +248,9 @@ if sid == 'praha-vychod':
                 f'211 → 391 {times(pr("211", "391"))}. On 15 Dec: 9466 (course 391/35), 9187 (391/34), 9186 (391/33), 9122 (391/36). One Simutrans line, 211 + 391 on Praha buses (card 211).',
                 f'<b>328, 357, 385 and 363 ({PAGE["praha-bus"]})</b> at Praha, Opatov and Čestlice: one pool of buses on the 363 and 385 courses. On 15 Dec: {gop} ({bop}). No sequence repeats, so the lines are typed apart.',
                 f'<b>Strančice, železniční stanice: 461, 462, 469, 489, 490, 494, 582, 685</b>: one pool of buses on the 385 courses (385/26–38). On 15 Dec: {gst} ({bst}). '
-                'The turns in PID\'s own vehicle blocks are typed as joint lines: 461 → 462 at 14:39 → 14:44 (461 + 462, card 462, with all four 462 rounds on their real '
-                'minutes); 490 → 489 at 14:23 → 14:34 (490 + 489, card 489); 494 → 685 at 15:13 → 15:14 (494 + 685, card 685); 582 → 489 at Všestary 13:40 → 13:41 and back '
-                '489 → 582 at 14:43 (582 + 489, card 582). The 461 → 462 at 18:13 → 18:14 is typed apart: the Kamenice 17:45 is the :45 slot of 461 every 60 (its 462 round is '
-                'on 461 + 462 from Strančice). The other turns are the pool\'s own and typed apart.']
+                'The turns in PID\'s own vehicle blocks are typed as joint lines: 490 → 489 at 14:23 → 14:34 (490 + 489, card 489); 494 → 685 at 15:13 → 15:14 (494 + 685, card 685); 582 → 489 at Všestary 13:40 → 13:41 and back '
+                '489 → 582 at 14:43 (582 + 489, card 582). 461 → 462 at 14:39 → 14:44 and 18:13 → 18:14 are named only: 462 is an hourly shuttle of its own '
+                '(card 462, simplified on the owner\'s word). The other turns are the pool\'s own and typed apart.']
     use(('302', '378'), ('378', '302')); use_l(('378', '302'), ('302', '378'))
     THROUGH.append(f'<b>302 and 378 ({PAGE["praha-bus"]})</b> at Praha, Letňany: 302 → 378 after {wr(pr("302", "378"))}, {times(pr("302", "378"))} (courses 302/1–5: {busl([pr("302", "378")])}); '
                    f'the same buses come back as 302, 378 → 302 after {wr(pr("378", "302"))}, {times(pr("378", "302"))} ({busl([pr("378", "302")])}). '
@@ -356,6 +355,13 @@ groups.append(dict(id='rail', label='Trains', title='Trains', mode='rail', sub=R
 tc = [c[1] for c in rail if c[0] == 'trains-pid']
 sections = [dict(**{'from': 'trains-pid'}, id='changes', new_id='chg', nav='In the game: trains', place='top', only_cards=tc, rename='t-',
                  title='In the game: trains, against the save of 2 Dec 2026')]
+# the bus change list (19 Dec 2026, 461 after 462 was simplified): the source sheet's own entries, cut to this page's built bus cards whose
+# card changed since the owner marked them (the page register, as benesovsko_text.chg_sections)
+_reg = SRC if SRC in b.REG else SRC.removeprefix('pid-')
+_marks = (b.REG.get(_reg) or {}).get('lines') or {}
+_chb = [c[1] for c in town + bus if c[1] in _marks and c[1] in src.lines and _marks[c[1]]['hash'] != src.lines[c[1]]['hash']]
+if _chb and '<h2 id="changes"' in src.html:
+    sections.insert(0, dict(id='changes', new_id='chg-buses', nav='Changes: buses', place='top', only_cards=_chb, title='In the game: buses to change', **{'from': SRC}))
 for hid, nav in [('stations', 'Transfer stops'), ('checks', 'To check'), ('unmodelled', 'Not modelled'), ('coverage', 'Coverage'),
                  ('game', 'In the game: buses'), ('prague', 'On the Prague bus sheet')]:
     if hid == 'checks' and sid in CHECK_FIX: sections.append(dict(id=hid, nav=nav, html=CHECK_FIX[sid](src.h2(hid)), carried=SRC)); continue

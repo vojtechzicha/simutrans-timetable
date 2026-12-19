@@ -1970,7 +1970,7 @@
     "Kamenice, kulturní dům"
    ],
    "anchor": "16:00",
-   "note": "Strančice, železniční stanice – Kunice – Vidovice – Velké Popovice – Petříkov – Všedobrovice – Štiřín – Kamenice. Two hourly services, together every 30 between Strančice and Velké Popovice: to Kamenice (Strančice :14 from 15:14, Kamenice :45 from 14:45 to 17:45) and to Velké Popovice, pivovar (Strančice :44 from 14:44, mostly via Kunice, Dolní Lomnice; pivovar :27, the 14:17 and 16:21 via Dolní Lomnice, passing Kunice at :39 from 15:39). Two Simutrans lines; the way back from pivovar is read at Kunice. Each line turns at Strančice in 1 min as the timetable allows (arrivals :13 and :43). The Lojovice trips (Strančice 9:36, 19:44; back 10:18, 20:26) are listed: their stops are on 761. The Velké Popovice, Lojovice works (to 30 Jun 2027) are modelled as they run. The Kamenice 17:45 bus goes on at Strančice as 462 at 18:14 (PID's vehicle block); that trip is this line's :45 slot, so the two are typed apart. Modelled at 16:00 by hand: both patterns run cleanly from 14:44, while 13:00–14:32 holds trips off the pattern (Strančice 13:06, 13:36 to pivovar and 14:06 to Kamenice; pivovar 13:02, 14:32, and 14:17, which goes on at Strančice as 462 (card 462, Simutrans line 461 + 462); Kamenice 13:20, 13:50).",
+   "note": "Strančice, železniční stanice – Kunice – Vidovice – Velké Popovice – Petříkov – Všedobrovice – Štiřín – Kamenice. Two hourly services, together every 30 between Strančice and Velké Popovice: to Kamenice (Strančice :14 from 15:14, Kamenice :45 from 14:45 to 17:45) and to Velké Popovice, pivovar (Strančice :44 from 14:44, mostly via Kunice, Dolní Lomnice; pivovar :27, the 14:17 and 16:21 via Dolní Lomnice, passing Kunice at :39 from 15:39). Two Simutrans lines; the way back from pivovar is read at Kunice. Each line turns at Strančice in 1 min as the timetable allows (arrivals :13 and :43). The Lojovice trips (Strančice 9:36, 19:44; back 10:18, 20:26) are listed: their stops are on 761. The Velké Popovice, Lojovice works (to 30 Jun 2027) are modelled as they run. The Kamenice 17:45 bus goes on at Strančice as 462 at 18:14 (PID's vehicle block); that trip is this line's :45 slot, so the two are typed apart. Modelled at 16:00 by hand: both patterns run cleanly from 14:44, while 13:00–14:32 holds trips off the pattern (Strančice 13:06, 13:36 to pivovar and 14:06 to Kamenice; pivovar 13:02, 14:32, and 14:17, which goes on at Strančice as 462; Kamenice 13:20, 13:50).",
    "sim": [
     {
      "name": "461",
@@ -2032,233 +2032,35 @@
     "Kunice, Všešímy",
     "Kunice, Všešímy, SŠŘ"
    ],
-   "note": "Strančice – Kunice – Všešímy, Pardálov, then to Kunice, Všešímy or to the school Kunice, Všešímy, SŠŘ. A few trips: Strančice 14:44 (SŠŘ), 15:14, 17:14 (Všešímy), 18:14 (SŠŘ); back SŠŘ 15:01, 18:29 and Všešímy 15:57, 17:31, each a quick turn of one bus. The 14:44 bus comes in as 461 from Velké Popovice, pivovar (14:17, PID's vehicle block): one Simutrans line, 461 + 462, every 480, with all four afternoon rounds on their real minutes. The 18:14 bus also comes in as 461 (from Kamenice 17:45, PID's vehicle block), but that trip is the :45 slot of 461 every 60, so it stays on 461 and 461 + 462 starts its 18:14 round at Strančice. The only service of Všešímy, Pardálov, SŠŘ and Kunice, u hřbitova.",
+   "note": "Strančice – Kunice – Všešímy, Pardálov, then to Kunice, Všešímy or to the school Kunice, Všešímy, SŠŘ. A few trips: Strančice 14:44 (SŠŘ), 15:14, 17:14 (Všešímy), 18:14 (SŠŘ); back SŠŘ 15:01, 18:29 and Všešímy 15:57, 17:31, each a quick turn of one bus. Simplified on the owner's word (19 Dec 2026): an hourly shuttle, Strančice :14 → Pardálov → SŠŘ → Všešímy, back at :31 the same way, one bus; it runs a little more often than the real line. The 14:44 and 18:14 buses come in as 461 (PID's vehicle blocks); that is named here, not typed. The only service of Všešímy, Pardálov, SŠŘ and Kunice, u hřbitova.",
    "sim": [
     {
-     "name": "461 + 462",
-     "every": 480,
+     "name": "462",
+     "every": 60,
      "stop_list": true,
      "legs": [
       {
-       "fr": "Velké Popovice, pivovar",
-       "to": "Strančice, železniční stanice",
-       "at": [
-        "14:17"
-       ],
-       "lines": [
-        "461"
-       ],
-       "rt": 22,
-       "stops": [
-        "Velké Popovice, pivovar",
-        "Velké Popovice, pošta",
-        "Velké Popovice",
-        "Velké Popovice, Todice",
-        "Kunice, rozcestí Vidovice",
-        "Kunice, Dolní Lomnice, Lomnická",
-        "Kunice, Dolní Lomnice",
-        "Kunice, Dolní Lomnice, Lomnická",
-        "Kunice, Vidovice, Bonavita",
-        "Kunice, Vidovice",
-        "Kunice, Vidovice, zámek",
-        "Kunice",
-        "Kunice, u dálnice",
-        "Strančice, obchodní centrum",
-        "Strančice, škola",
-        "Strančice, železniční stanice"
-       ],
-       "window": [
-        "14:17",
-        "14:18"
-       ]
-      },
-      {
-       "fr": "Strančice, železniční stanice",
-       "to": "Kunice, Všešímy, SŠŘ",
-       "at": [
-        "14:44"
-       ],
-       "rt": 12,
-       "stops": [
-        "Strančice, železniční stanice",
-        "Strančice, obchodní centrum",
-        "Kunice, u dálnice",
-        "Kunice",
-        "Kunice, u hřbitova",
-        "Kunice, Všešímy, Pardálov",
-        "Kunice, Všešímy, SŠŘ"
-       ],
-       "window": [
-        "14:44",
-        "14:45"
-       ]
-      },
-      {
-       "fr": "Kunice, Všešímy, SŠŘ",
-       "to": "Strančice, železniční stanice",
-       "at": [
-        "15:01"
-       ],
-       "rt": 12,
-       "stops": [
-        "Kunice, Všešímy, SŠŘ",
-        "Kunice, Všešímy, Pardálov",
-        "Kunice, u hřbitova",
-        "Kunice",
-        "Kunice, u dálnice",
-        "Strančice, obchodní centrum",
-        "Strančice, škola",
-        "Strančice, železniční stanice"
-       ],
-       "window": [
-        "15:01",
-        "15:02"
-       ]
-      },
-      {
        "fr": "Strančice, železniční stanice",
        "to": "Kunice, Všešímy",
        "at": [
-        "15:14"
+        14
        ],
-       "rt": 16,
-       "stops": [
-        "Strančice, železniční stanice",
-        "Strančice, obchodní centrum",
-        "Kunice, u dálnice",
-        "Kunice",
-        "Kunice, u hřbitova",
-        "Kunice, Všešímy, Pardálov",
-        "Kunice, Všešímy, SŠŘ",
-        "Kunice, Všešímy"
-       ],
-       "window": [
-        "15:14",
-        "15:15"
+       "stops_via": [
+        "Kunice, Všešímy, SŠŘ"
        ]
       },
       {
        "fr": "Kunice, Všešímy",
        "to": "Strančice, železniční stanice",
        "at": [
-        "15:57"
+        31
        ],
-       "rt": 16,
-       "stops": [
-        "Kunice, Všešímy",
-        "Kunice, Všešímy, SŠŘ",
-        "Kunice, Všešímy, Pardálov",
-        "Kunice, u hřbitova",
-        "Kunice",
-        "Kunice, u dálnice",
-        "Strančice, obchodní centrum",
-        "Strančice, škola",
-        "Strančice, železniční stanice"
-       ],
-       "window": [
-        "15:57",
-        "15:58"
-       ]
-      },
-      {
-       "fr": "Strančice, železniční stanice",
-       "to": "Kunice, Všešímy",
-       "at": [
-        "17:14"
-       ],
-       "rt": 10,
-       "stops": [
-        "Strančice, železniční stanice",
-        "Strančice, obchodní centrum",
-        "Kunice, u dálnice",
-        "Kunice",
-        "Kunice, u hřbitova",
-        "Kunice, Všešímy, Pardálov",
-        "Kunice, Všešímy"
-       ],
-       "window": [
-        "17:14",
-        "17:15"
-       ]
-      },
-      {
-       "fr": "Kunice, Všešímy",
-       "to": "Strančice, železniční stanice",
-       "at": [
-        "17:31"
-       ],
-       "rt": 10,
-       "stops": [
-        "Kunice, Všešímy",
-        "Kunice, Všešímy, Pardálov",
-        "Kunice, u hřbitova",
-        "Kunice",
-        "Kunice, u dálnice",
-        "Strančice, obchodní centrum",
-        "Strančice, škola",
-        "Strančice, železniční stanice"
-       ],
-       "window": [
-        "17:31",
-        "17:32"
-       ]
-      },
-      {
-       "fr": "Strančice, železniční stanice",
-       "to": "Kunice, Všešímy, SŠŘ",
-       "at": [
-        "18:14"
-       ],
-       "rt": 12,
-       "stops": [
-        "Strančice, železniční stanice",
-        "Strančice, obchodní centrum",
-        "Kunice, u dálnice",
-        "Kunice",
-        "Kunice, u hřbitova",
-        "Kunice, Všešímy, Pardálov",
+       "stops_via": [
         "Kunice, Všešímy, SŠŘ"
-       ],
-       "window": [
-        "18:14",
-        "18:15"
        ]
-      },
-      {
-       "fr": "Kunice, Všešímy, SŠŘ",
-       "to": "Strančice, železniční stanice",
-       "at": [
-        "18:29"
-       ],
-       "rt": 12,
-       "stops": [
-        "Kunice, Všešímy, SŠŘ",
-        "Kunice, Všešímy, Pardálov",
-        "Kunice, u hřbitova",
-        "Kunice",
-        "Kunice, u dálnice",
-        "Strančice, obchodní centrum",
-        "Strančice, škola",
-        "Strančice, železniční stanice"
-       ],
-       "window": [
-        "18:29",
-        "18:30"
-       ]
-      },
-      {
-       "fr": "Strančice, železniční stanice",
-       "to": "Velké Popovice, pivovar",
-       "untimed": true,
-       "rt": 16,
-       "stops": [
-        "Strančice, železniční stanice",
-        "Velké Popovice, pivovar"
-       ],
-       "empty": true
       }
      ],
-     "why": "One bus, as the real ones run (PID's vehicle block; bus 1639 on 15 Dec): Velké Popovice, pivovar 14:17 → Dolní Lomnice → Kunice → Strančice 14:39 as 461 (22 min), 5 min there, on as 462 at 14:44 → Pardálov → Všešímy, SŠŘ (12 min), back 15:01; Strančice 15:14 → SŠŘ → Všešímy (16 min), back 15:57; Strančice 17:14 → Všešímy (10 min), back 17:31; Strančice 18:14 → SŠŘ (12 min), back 18:29 → Strančice 18:41. Every 462 trip of the afternoon on its real minute. Everyone gets off at Strančice and the bus runs empty to Velké Popovice (about 16 min). Every 480, 1 bus."
+     "why": "Strančice :14 → Kunice, Všešímy, Pardálov → SŠŘ → Kunice, Všešímy, 16 min; back :31 the same way. Every 60, 1 bus (simplified on the owner's word: the real line has four afternoon rounds at irregular minutes)."
     }
    ]
   },
@@ -3631,5 +3433,18 @@
    "pid": "Říčany,nádraží",
    "real": true
   }
- ]
+ ],
+ "ingame_changes": {
+  "title": "In the game: changes",
+  "lede": "Built lines to change in the game. The cards below have the values in their rows.",
+  "items": [
+   {
+    "card": "461",
+    "label": "461",
+    "lines": [
+     "Nothing to type on 461: its Simutrans lines, stops and buses stay as built. Only its note changed: the 14:17 from Velké Popovice, pivovar, which goes on at Strančice as 462, is no longer typed on a joint line (462 is now an hourly shuttle of its own, card 462)."
+    ]
+   }
+  ]
+ }
 }
