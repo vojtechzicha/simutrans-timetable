@@ -239,7 +239,7 @@ if sid == 'praha-vychod':
                 '303 ⇄ 344 at Černý Most are switching turns, typed apart (joined 8 buses, apart 7).',
                 f'<b>335 and 444 ({PAGE["praha-zapad"]})</b> at Kamenice, kulturní dům, both ways, {wr2(pr("335", "444"), pr("444", "335"))}: 335 → 444 {times(pr("335", "444"))}; 444 → 335 {times(pr("444", "335"))}. '
                 'The Hlubočinka buses (Budějovická :05) go on at once as 444 at :59, to Davle at 14:59 and to Kamenice, Těptín at 15:59, 16:59 (in a gap of the live map) and 17:59: '
-                f'everyone gets off at Kamenice, and one line with 335 would need 4 buses, as many as apart, so the Těptín trips are off the pattern on card 444 ({PAGE["praha-zapad"]}). The :29 trips to Davle come from 335\'s Radějovice trips, which leave Budějovická at no repeating minute, '
+                'one Simutrans line, 335 with the Těptín trips (card 335). The :29 trips to Davle come from 335\'s Radějovice trips, which leave Budějovická at no repeating minute, '
                 'and 444 → 335 is at no repeating minute either: those are typed apart, 444 on Praha-západ. '
                 f'The same ARRIVA CITY buses (courses 332/5–10, 332/30, 332/31) also run 335 → 339 ({PAGE["benesovsko"]}) at Sulice, Želivec {times(pr("335", "339"))} and 339 → 335 at Praha, '
                 f'Budějovická {times(pr("339", "335"))}, and 337 → 335 after a longer stand at {"; at ".join(stop(q["stop"]) + " " + times(q) for q in [pa("337", "335", st) for st in sorted({p["stop"] for p in TL if (p["a"], p["b"]) == ("337", "335")})])}. '
@@ -257,7 +257,7 @@ if sid == 'praha-vychod':
                    f'the same buses come back as 302, 378 → 302 after {wr(pr("378", "302"))}, {times(pr("378", "302"))} ({busl([pr("378", "302")])}). '
                    'Typed apart: card 302 runs on PID\'s drafts for 4 Jan, where the Veleň round closes on itself (Letňany :09 → Veleň :30, back :36 → Letňany :58), so the 15 Dec turns '
                    'do not carry over; 378 is on Praha buses.')
-    NOTES = {   # l-335: its PID card says it (the 444 Těptín trips are off the pattern on card 444, 18 Dec 2026)
+    NOTES = {   # l-335: its PID card says it (335 with the 444 Těptín trips, 18 Dec 2026)
              # l-391: its PID card says it (391 + 211 one line on Praha buses card 211, 18 Dec 2026)
              'l-302': f'At Praha, Letňany its buses go on as 378 ({PAGE["praha-bus"]}): {times(pr("302", "378"))} (15 Dec). 378 is typed on Praha buses, apart from this line.',
              'l-346': f'At Praha, Černý Most its buses go on as 367 ({times(pa("346", "367"))}) and 367 buses come back as 346 ({times(pa("367", "346"))}) (15 Dec, the old timetable; see Buses that run on).',

@@ -46,7 +46,7 @@ partners = ('<h2 id="partners">Buses that run on as another line</h2>' + LI(
     'not one Simutrans line (one line would need 8 buses, apart 8). The short trips are 347 Chýně (card 347); 336 runs every 20 on its own.',
     '<b>335 ⇄ 444</b> at Kamenice, kulturní dům: the 335 buses from Budějovická by Hlubočinka (:05) go on at once as 444 at :59 (15 Dec: '
     '14:05 → 14:59 to Davle; 15:05 → 15:59, 16:06 → 16:59, 17:05 → 17:59 to Kamenice, Těptín) and come back from Těptín empty to leave '
-    'Kamenice as 335, everyone getting off at Kamenice: named, not one Simutrans line (one line would need 4 buses, apart 4); the Těptín '
+    'Kamenice as 335: the Těptín trips are typed on card 335 (Praha-východ page), Simutrans line 335. The :29 trips to Davle are mostly 335 '
     'trips are off the pattern on card 444. The :29 trips to Davle are mostly 335 '
     'buses too, from Budějovická by Radějovice (live map of 15 Dec: 14:23 → 14:29, 15:29 → 15:29, 16:20 → 16:29, 18:39 → 18:44), and 444 '
     'buses go on as 335 (14:21 → 14:28, 14:55 → 14:57, 16:05 → 16:06, 19:31 → 19:32; the buses in at 16:05 and 19:31 go on again as '

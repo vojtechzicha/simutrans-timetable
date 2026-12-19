@@ -1705,7 +1705,7 @@
     "Sulice, Želivec",
     "Kamenice, kulturní dům"
    ],
-   "note": "Praha, Budějovická – Vestec – Jesenice – Hlubočinka – Sulice / Radějovice – Křížkový Újezdec – Želivec – Kostelec u Křížků – Kamenice, kulturní dům. Out of Prague every 30 to 35 min in two alternating routes: via Hlubočinka and Sulice (14:05, 15:05, 16:06, 17:05, 18:20, 53 min) and via Radějovice and Křížkový Újezdec (13:34, 14:40, 15:31, 16:33, 17:50, 49 min). Back from Kamenice only about hourly (13:16, 14:28, 14:57, 16:27, 17:16, 18:20), through Sulice, Křížkový Újezdec and Radějovice (64 min; since 13 Dec no longer round Štiřín, Všedobrovice and Petříkov). An outstation line: the buses sleep at Kamenice and many go on there as 444 (the chain test: 10 of 20 arrivals). Modelled at its busiest two hours, 14:40–16:40, timed at the inbound rate: every 120 with two slots each way, out the two Hlubočinka trips 15:05 and 16:06 (the only route through Sulice, Hlubočinka; 17:05 exact too), back 14:57 and 16:27 (14:28 within a minute; 13:16 and 17:16 off the pattern). The Radějovice trips out (13:34, 14:40, 15:31, 16:33, 17:50) and the 18:20 are off the pattern: they are the trips whose buses stay out there. At Kamenice the Hlubočinka buses go on at once as 444 at :59 (15 Dec: 14:05 → 14:59 to Davle; 15:05 → 15:59, 16:06 → 16:59 and 17:05 → 17:59 to Kamenice, Těptín; buses 9175, 9131, 9127, 9172; the 16:59 falls in a gap of the live map); everyone gets off there, and the buses come back from Těptín without passengers to leave Kamenice as 335 (16:27, 17:16, 18:20). The Těptín trips are off the pattern of 444 (Praha-západ page, card 444). The Radějovice buses mostly go on as 444 to Davle at :29 (14:29, 15:29, 16:29), but they leave Budějovická at no repeating minute, so 444 is typed apart. Read at Hlubočinka, obchodní centrum the afternoon is 11 trips out and 6 back. The Kamenice – Sulice, Želivec shorts (13:46, 16:06, 19:32) go on as 339 and are listed.",
+   "note": "Praha, Budějovická – Vestec – Jesenice – Hlubočinka – Sulice / Radějovice – Křížkový Újezdec – Želivec – Kostelec u Křížků – Kamenice, kulturní dům. Out of Prague every 30 to 35 min in two alternating routes: via Hlubočinka and Sulice (14:05, 15:05, 16:06, 17:05, 18:20, 53 min) and via Radějovice and Křížkový Újezdec (13:34, 14:40, 15:31, 16:33, 17:50, 49 min). Back from Kamenice only about hourly (13:16, 14:28, 14:57, 16:27, 17:16, 18:20), through Sulice, Křížkový Újezdec and Radějovice (64 min; since 13 Dec no longer round Štiřín, Všedobrovice and Petříkov). An outstation line: the buses sleep at Kamenice and many go on there as 444 (the chain test: 10 of 20 arrivals). Modelled at its busiest two hours, 14:40–16:40, timed at the inbound rate: every 120 with two slots each way, out the two Hlubočinka trips 15:05 and 16:06 (the only route through Sulice, Hlubočinka; 17:05 exact too), back 14:57 and 16:27 (14:28 within a minute; 13:16 and 17:16 off the pattern). The Radějovice trips out (13:34, 14:40, 15:31, 16:33, 17:50) and the 18:20 are off the pattern: they are the trips whose buses stay out there. At Kamenice the Hlubočinka buses go on at once as 444 at :59 (15 Dec: 14:05 → 14:59 to Davle; 15:05 → 15:59, 16:06 → 16:59 and 17:05 → 17:59 to Kamenice, Těptín; buses 9175, 9131, 9127, 9172; the 16:59 falls in a gap of the live map) and come back from Těptín without passengers to leave Kamenice as 335 (16:27, 17:16, 18:20): Simutrans line 335 runs the Těptín trips (444 is on the Praha-západ page; its card says so). The Radějovice buses mostly go on as 444 to Davle at :29 (14:29, 15:29, 16:29), but they leave Budějovická at no repeating minute, so 444 is typed apart. Read at Hlubočinka, obchodní centrum the afternoon is 11 trips out and 6 back. The Kamenice – Sulice, Želivec shorts (13:46, 16:06, 19:32) go on as 339 and are listed.",
    "sim": [
     {
      "name": "335",
@@ -1720,7 +1720,39 @@
        ],
        "stops_via": [
         "Sulice, Hlubočinka"
-       ]
+       ],
+       "through": true
+      },
+      {
+       "fr": "Kamenice, kulturní dům",
+       "to": "Kamenice, Těptín",
+       "lines": [
+        "444"
+       ],
+       "at": [
+        "15:59",
+        "16:59"
+       ],
+       "rt": 5,
+       "lay": 0,
+       "stops": [
+        "Kamenice, kulturní dům",
+        "Kamenice, u Dvora",
+        "Kamenice, Těptín, u Kozlího kamene",
+        "Kamenice, Těptín"
+       ],
+       "fit": "444’s trips are read on the Praha-západ page (card 444): Kamenice 15:59, 16:59 and 17:59 to Těptín, all on the minute (14:59 goes on to Davle); 5 min to Těptín"
+      },
+      {
+       "fr": "Kamenice, Těptín",
+       "to": "Kamenice, kulturní dům",
+       "untimed": true,
+       "rt": 5,
+       "stops": [
+        "Kamenice, Těptín",
+        "Kamenice, kulturní dům"
+       ],
+       "empty": true
       },
       {
        "fr": "Kamenice, kulturní dům",
@@ -1731,7 +1763,7 @@
        ]
       }
      ],
-     "why": "Budějovická 15:05 and 16:06 → Vestec, Jesenice, Hlubočinka, Sulice, Želivec, Mandava, Kostelec u Křížků → Kamenice, kulturní dům (:58); Kamenice 14:57 and 16:27 back through Kostelec u Křížků, Želivec, Sulice, Nechánice, Křížkový Újezdec, Čenětice, Olešky, Radějovice, Hlubočinka, obchodní centrum, 64 min. 4 buses.",
+     "why": "Budějovická 15:05 and 16:06 → Vestec, Jesenice, Hlubočinka, Sulice, Želivec, Mandava, Kostelec u Křížků → Kamenice, kulturní dům (:58), on at once as 444 (:59) → Kamenice, u Dvora → Kamenice, Těptín (:04), 59 min; everyone gets off there and the bus runs back to Kamenice, kulturní dům empty, with no stop on the way (5 min), as the real buses do; Kamenice 14:57 and 16:27 back through Kostelec u Křížků, Želivec, Sulice, Nechánice, Křížkový Újezdec, Čenětice, Olešky, Radějovice, Hlubočinka, obchodní centrum, 64 min. The change of number at Kamenice gets no time. 4 buses.",
      "stop_list": true
     }
    ]

@@ -288,7 +288,7 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   753 every 240 ran and 753 + 752 does not. Buses against the 18 Dec pages: Kolínsko 70 → 71, Mladoboleslavsko 107 → 108, Praha-západ
   90 → 92, Rakovnicko 57 → 58 (717 needs 3 where the real line has 2: the owner chose the split; one 960-minute circuit could do it with 2). Check after a regrouping that no real departure of 12:00–20:00
   left the cards: count the typed slots per stop and minute before and after (a set hides a trip when another line leaves the same stop
-  at the same minute: Mníšek 18:45).
+  at the same minute: Mníšek 18:45), and key it on the destination too (a through leg cut off only shortens its row: 335 → Těptín).
   **Every Simutrans line has its buses:** a line short of buses cannot run in the game. `06_render.py` fails the build when a line has
   fewer pinned buses than it needs (594 + 595 was published with none on 18 Dec: the card split one real bus's afternoon over two
   lines). Regroup the trips the way the real buses run them (2 Nov, 3 Nov and 15 Dec polls), or give the line a designed bus.

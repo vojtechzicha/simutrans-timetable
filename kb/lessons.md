@@ -863,3 +863,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   because the save did). Redesigned from vagonweb's 2027 unit rounds at the owner's request: S2 one hourly circuit through Brno,
   S3 a Tišnov circuit (no fifth track at Tišnov after all), S4 the real pairing. The review then found the new long stands sitting on
   tracks built lines use (R19 at Letovice and Skalice): check every station's occupancy against all save lines before publishing.
+- **19 Dec:** "is the 335 correct?" → no: 7bd23f9 had also cut 335's 444 Těptín tail (Kamenice :59 → Těptín), and my slot check missed
+  it. A through leg is drawn inside the row before it ("Budějovická → Kamenice, Těptín"), so cutting it only shortens that row's
+  destination while its departures stay. Key the before/after check on stop, minute *and* destination. Restored (335 needs 4 buses
+  either way; apart with the Těptín trips typed would need 5). The same check also shows 349's :55 trips ending at Mělník, Podolí
+  instead of Mlazice since 18 Dec (349 every 15): named to the owner, not changed.
