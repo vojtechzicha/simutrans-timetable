@@ -1048,7 +1048,7 @@
     "Krhanice",
     "Jílové u Prahy, náměstí"
    ],
-   "note": "Benešov, Terminál – Týnec nad Sázavou – Krhanice – Kamenný Přívoz – Jílové u Prahy, náměstí, with Benešov – Týnec shorts. To Jílové hourly: Benešov :00 (14:00–17:00), Jílové :10 (14:10–16:10). Shorts: Benešov 13:35, 14:25, 15:30, 17:35; Týnec 14:13, 15:25, 16:05, 18:05. The shorts are run by buses that change line at Týnec (PID's vehicle blocks and the live map of 15 Dec, the same on 2 and 3 Nov): Benešov 14:25 goes on as 485 (card 485, 752 + 485 + 488), 15:30 as 485 to Chářovice and back as 752 16:05 (752 + 485, on this card), 17:35 is the 753 bus from Neveklov, which changes line there with everyone getting off (off the pattern); Týnec 15:25 and 18:05 are 753 buses going on (card 753, 753 Týnec and 753 Netvořice). The shorts run via Bukovany and Chlístov, Racek, osada, stops only they serve. Off: Benešov 13:05, 17:35, 18:05; Jílové 12:50, 17:05, 18:04.",
+   "note": "Benešov, Terminál – Týnec nad Sázavou – Krhanice – Kamenný Přívoz – Jílové u Prahy, náměstí, with Benešov – Týnec shorts. To Jílové hourly: Benešov :00 (14:00–17:00), Jílové :10 (14:10–16:10). Shorts: Benešov 13:35, 14:25, 15:30, 17:35; Týnec 14:13, 15:25, 16:05, 18:05. The shorts are run by buses that change line at Týnec (PID's vehicle blocks and the live map of 15 Dec, the same on 2 and 3 Nov): Benešov 14:25 goes on as 485 (card 485, 752 + 485 + 488), 15:30 as 485 to Chářovice and back as 752 16:05 (752 + 485, on this card), 17:35 is the 753 bus from Neveklov (card 753, 753 + 752); Týnec 15:25 and 18:05 are 753 buses going on (card 753, 753 Týnec and 753 Netvořice). The shorts run via Bukovany and Chlístov, Racek, osada, stops only they serve. Off: Benešov 13:05, 18:05; Jílové 12:50, 17:05, 18:04.",
    "sim": [
     {
      "name": "752",
@@ -1197,17 +1197,76 @@
     "Netvořice",
     "Neveklov"
    ],
-   "note": "Benešov – Týnec nad Sázavou – Lešany – Kamenný Přívoz – Netvořice – Neveklov, a school line of single trips. The one afternoon round Benešov – Neveklov is 14:30 → 15:56 and Neveklov 15:57 → Benešov 17:25: every 240, one bus. It is the only service of Brodce, Zbořený Kostelec, Pecerady, Lešany, Brejlov, Kamenný Přívoz, Hostěradice and Neveklov, Ouštice. Listed: Benešov → Týnec 13:35, → Netvořice 16:35, 18:30; Týnec → Neveklov 13:30, → Benešov 14:30, 15:35; Neveklov → Týnec 14:37; Netvořice → Týnec 17:44; Netvořice → Benešov 12:43 (passes Týnec 13:05). Its buses change line at Týnec and Benešov (PID's vehicle blocks, live map of 2 Nov, 3 Nov and 15 Dec): three Simutrans lines on this card, 753 (the afternoon round; its bus then leaves Benešov as 752 17:35 to Týnec, everyone getting off: the 17:35 is off the pattern, card 752), 753 Týnec (Týnec 13:30 → Neveklov → Týnec, on as 752 15:25 to Benešov) and 753 Netvořice (Benešov 16:35 → Netvořice → Týnec, on as 752 18:05 to Benešov). The Týnec 15:35 → Benešov is on card 485 (488 + 485 + 755).",
+   "note": "Benešov – Týnec nad Sázavou – Lešany – Kamenný Přívoz – Netvořice – Neveklov, a school line of single trips. The one afternoon round Benešov – Neveklov is 14:30 → 15:56 and Neveklov 15:57 → Benešov 17:25: every 240, one bus. It is the only service of Brodce, Zbořený Kostelec, Pecerady, Lešany, Brejlov, Kamenný Přívoz, Hostěradice and Neveklov, Ouštice. Listed: Benešov → Týnec 13:35; Týnec → Neveklov 13:30, → Benešov 14:30, 15:35; Neveklov → Týnec 14:37; Netvořice → Týnec 17:44; Netvořice → Benešov 12:43 (passes Týnec 13:05). Its buses change line at Týnec and Benešov (PID's vehicle blocks, live map of 2 Nov, 3 Nov and 15 Dec): three Simutrans lines on this card, 753 + 752 (the afternoon round, then 752 17:35 to Týnec), 753 Týnec (Týnec 13:30 → Neveklov → Týnec, on as 752 15:25 to Benešov) and 753 Netvořice (Benešov 16:35 → Netvořice → Týnec, on as 752 18:05 to Benešov, then 753 18:30 to Netvořice). The Týnec 15:35 → Benešov is on card 485 (488 + 485 + 755).",
    "sim": [
     {
-     "name": "753",
-     "every": 240,
+     "name": "753 + 752",
+     "every": 480,
      "legs": [
       {
        "fr": "Benešov, Terminál",
        "to": "Neveklov",
        "at": [
         "14:30"
+       ],
+       "lines": [
+        "753"
+       ],
+       "rt": 86,
+       "stops": [
+        "Benešov, Terminál",
+        "Benešov, Máchova",
+        "Chlístov",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Bukovany, rozcestí",
+        "Týnec nad Sázavou, Pecerady, železniční stanice",
+        "Týnec nad Sázavou, Pecerady, Jednota",
+        "Týnec nad Sázavou, Pecerady, hřiště",
+        "Týnec nad Sázavou, Pecerady, Podhajský ryb.",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Zbořený Kostelec",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, škola",
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, kulturní dům",
+        "Týnec nad Sázavou, pila",
+        "Týnec nad Sázavou, Podělusy",
+        "Lešany, Brejlov",
+        "Lešany, rozcestí Vazovnice",
+        "Lešany, Břežany",
+        "Lešany, Obecní úřad",
+        "Lešany",
+        "Lešany, Obecní úřad",
+        "Lešany, Břežany",
+        "Netvořice, u vrby",
+        "Netvořice, škola",
+        "Lešany, Nová Ves, rozcestí",
+        "Kamenný Přívoz, Kašparka",
+        "Kamenný Přívoz, pošta",
+        "Kamenný Přívoz, Hostěradice, dom.důch.",
+        "Kamenný Přívoz, Hostěradice",
+        "Kamenný Přívoz, Hostěradice, dom.důch.",
+        "Kamenný Přívoz, pošta",
+        "Kamenný Přívoz, Kašparka",
+        "Lešany, Nová Ves, rozcestí",
+        "Netvořice",
+        "Netvořice, rozcestí Břežany",
+        "Netvořice, Vojtěchov",
+        "Chleby, rozcestí",
+        "Netvořice, Dunávice",
+        "Chrášťany, Soběšovice",
+        "Neveklov, Ouštice",
+        "Neveklov, Borovka, rozcestí",
+        "Neveklov, Tloskov, SÚS",
+        "Neveklov, Tloskov",
+        "Neveklov"
+       ],
+       "window": [
+        "14:30",
+        "14:31"
        ]
       },
       {
@@ -1215,10 +1274,108 @@
        "to": "Benešov, Terminál",
        "at": [
         "15:57"
+       ],
+       "lines": [
+        "753"
+       ],
+       "rt": 88,
+       "stops": [
+        "Neveklov",
+        "Neveklov, Tloskov",
+        "Neveklov, Tloskov, SÚS",
+        "Neveklov, Borovka, rozcestí",
+        "Neveklov, Ouštice",
+        "Chrášťany, Soběšovice",
+        "Netvořice, Dunávice",
+        "Chleby, rozcestí",
+        "Netvořice, Vojtěchov",
+        "Netvořice, škola",
+        "Netvořice",
+        "Lešany, Nová Ves, rozcestí",
+        "Kamenný Přívoz, Kašparka",
+        "Kamenný Přívoz, pošta",
+        "Kamenný Přívoz, Hostěradice, dom.důch.",
+        "Kamenný Přívoz, Hostěradice",
+        "Kamenný Přívoz, Hostěradice, dom.důch.",
+        "Kamenný Přívoz, pošta",
+        "Kamenný Přívoz, Kašparka",
+        "Lešany, Nová Ves, rozcestí",
+        "Netvořice, rozcestí Břežany",
+        "Netvořice, u vrby",
+        "Lešany, Břežany",
+        "Lešany, Obecní úřad",
+        "Lešany",
+        "Lešany, Obecní úřad",
+        "Lešany, Břežany",
+        "Lešany, rozcestí Vazovnice",
+        "Lešany, Brejlov",
+        "Týnec nad Sázavou, Podělusy",
+        "Týnec nad Sázavou, pila",
+        "Týnec nad Sázavou, kulturní dům",
+        "Týnec nad Sázavou, železniční stanice",
+        "Týnec nad Sázavou, škola",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Zbořený Kostelec",
+        "Týnec nad Sázavou, Zbořený Kostelec, chaty",
+        "Týnec nad Sázavou, Brodce",
+        "Týnec nad Sázavou, Pecerady, Podhajský ryb.",
+        "Týnec nad Sázavou, Pecerady, hřiště",
+        "Týnec nad Sázavou, Pecerady, Jednota",
+        "Týnec nad Sázavou, Pecerady, železniční stanice",
+        "Bukovany, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Chlístov",
+        "Benešov, Máchova",
+        "Benešov, Terminál"
+       ],
+       "lay": 1,
+       "window": [
+        "15:57",
+        "15:58"
        ]
+      },
+      {
+       "fr": "Benešov, Terminál",
+       "to": "Týnec nad Sázavou, železniční stanice",
+       "at": [
+        "17:35"
+       ],
+       "lines": [
+        "752"
+       ],
+       "rt": 17,
+       "stops": [
+        "Benešov, Terminál",
+        "Benešov, Máchova",
+        "Chlístov",
+        "Benešov, Vidlákova Lhota, rozcestí",
+        "Benešov, Buková Lhota, rozcestí",
+        "Bukovany, rozcestí",
+        "Bukovany [BN]",
+        "Týnec nad Sázavou, škola",
+        "Týnec nad Sázavou, železniční stanice"
+       ],
+       "window": [
+        "17:35",
+        "17:36"
+       ]
+      },
+      {
+       "fr": "Týnec nad Sázavou, železniční stanice",
+       "to": "Benešov, Terminál",
+       "untimed": true,
+       "rt": 20,
+       "stops": [
+        "Týnec nad Sázavou, železniční stanice",
+        "Benešov, Terminál"
+       ],
+       "empty": true
       }
      ],
-     "why": "Benešov 14:30 → Neveklov (86 min, via Bukovany, rozcestí, Brodce, Zbořený Kostelec, Týnec, Lešany, Kamenný Přívoz, Hostěradice and Netvořice), Neveklov 15:57 → Benešov (88 min, via Netvořice, Lešany, Týnec, Pecerady). One bus."
+     "why": "One bus, as the real one runs (live map of 2 Nov, 3 Nov and 15 Dec, bus 7888): Benešov, Terminál 14:30 → Týnec → Kamenný Přívoz → Neveklov as 753 (86 min), back 15:57 → Benešov (88 min), 10 min there, on as 752 17:35 → Týnec nad Sázavou (17 min). Everyone gets off there (All off) and the bus runs empty to Benešov (about 20 min). Every 480, 1 bus.",
+     "stop_list": true
     },
     {
      "name": "753 Týnec",
@@ -1470,9 +1627,37 @@
         "18:05",
         "18:06"
        ]
+      },
+      {
+       "fr": "Benešov, Terminál",
+       "to": "Netvořice",
+       "at": [
+        "18:30"
+       ],
+       "lines": [
+        "753"
+       ],
+       "only": [
+        "18:30"
+       ],
+       "window": [
+        "18:30",
+        "18:31"
+       ]
+      },
+      {
+       "fr": "Netvořice",
+       "to": "Benešov, Terminál",
+       "untimed": true,
+       "rt": 45,
+       "stops": [
+        "Netvořice",
+        "Benešov, Terminál"
+       ],
+       "empty": true
       }
      ],
-     "why": "One bus, as the real one runs (PID's vehicle block; bus 7855 on 15 Dec): Benešov, Terminál 16:35 → Týnec → Netvořice as 753 (55 min), 753 17:44 → Týnec (21 min), on as 752 18:05 → Benešov (18 min). Every 480, 1 bus.",
+     "why": "One bus, as the real one runs (PID's vehicle block; bus 7855 on 15 Dec): Benešov, Terminál 16:35 → Týnec → Netvořice as 753 (55 min), 753 17:44 → Týnec (21 min), on as 752 18:05 → Benešov (18 min); then 753 18:30 → Netvořice (48 min), everyone gets off and the bus runs back to Benešov empty. Every 480, 1 bus.",
      "stop_list": true
     }
    ],
@@ -4970,11 +5155,10 @@
     "card": "753",
     "label": "753",
     "lines": [
-     "753 itself does not change (Every 240, Benešov Offset 89, Neveklov Offset 176)",
+     "753 (Every 240, Benešov Offset 89, Neveklov Offset 176) becomes 753 + 752: Benešov Every 480, Offset 329 (real 14:30); Neveklov Every 480, Offset 416 (real 15:57); then at Benešov a 752 departure for Týnec (stand 6a), Every 480, Offset 34 (real 17:35), 752's short stops via Bukovany and Chlístov, Týnec (All off), empty back to Benešov",
      "New lines 753 Týnec and 753 Netvořice on this card (1 bus each): build them from the card",
      "753 Týnec, all its typed entries (the other entries Regular, as the card's stop list): Týnec nad Sázavou, železniční stanice → Neveklov: Every 480, Offset 269 (real 13:30); Neveklov → Týnec nad Sázavou, železniční stanice, stand A1: Every 480, Offset 336 (real 14:37); Týnec nad Sázavou, železniční stanice → Benešov, Terminál: Every 480, Offset 384 (real 15:25)",
-     "753 Netvořice, all its typed entries (the other entries Regular, as the card's stop list): Benešov, Terminál → Netvořice, stand 6a: Every 480, Offset 454 (real 16:35); Netvořice → Benešov, Terminál: Every 480, Offset 43 (real 17:44)",
-     "Buses: 753 keeps 7888; 753 Týnec: 7857, 753 Netvořice: 7855 (both from 752 Týnec, card 752)"
+     "753 Netvořice, all its typed entries (the other entries Regular, as the card's stop list): Benešov, Terminál → Netvořice, stand 6a: Every 480, Offset 454 (real 16:35); Netvořice → Benešov, Terminál: Every 480, Offset 43 (real 17:44); after the 752 arrival from Týnec, Benešov, Terminál → Netvořice again, stand 6a: Every 480, Offset 89 (real 18:30), the 18:30's own stops, everyone off at Netvořice, empty back to Benešov"
     ]
    },
    {
@@ -5264,8 +5448,9 @@
         "752 + 485 + 488 → Týnec nad Sázavou 14:25",
         "752 + 485 → Týnec nad Sázavou 15:30",
         "752 → Jílové u Prahy :00",
-        "753 Netvořice → Netvořice 16:35",
-        "753 → Neveklov 14:30, 18:30"
+        "753 + 752 → Neveklov 14:30",
+        "753 + 752 → Týnec nad Sázavou 17:35",
+        "753 Netvořice → Netvořice 16:35, 18:30"
        ]
       },
       {
@@ -5388,9 +5573,9 @@
        "stand": "15b",
        "note": "",
        "lines": [
+        "753 + 752 ends here",
         "753 Netvořice ends here",
         "753 Týnec ends here",
-        "753 ends here",
         "791 ends here",
         "796 ends here",
         "799 ends here"
@@ -5505,7 +5690,7 @@
        "stand": "A2",
        "note": "",
        "lines": [
-        "753 → Benešov 15:57, 19:57"
+        "753 + 752 → Benešov 15:57"
        ]
       }
      ]
@@ -5529,8 +5714,8 @@
        "stand": "B2",
        "note": "",
        "lines": [
+        "753 + 752 ends here",
         "753 Týnec ends here",
-        "753 ends here",
         "755 Měřín → Benešov 12:30, 14:30, 16:30, 18:30",
         "755 → Benešov 13:15, 15:15, 17:15, 19:15"
        ]
@@ -5552,6 +5737,7 @@
        "stand": "A",
        "note": "PID stand A · 10 m south",
        "lines": [
+        "338 + 437 → Nový Knín 14:00",
         "360 + 450 → Sedlčany 14:20",
         "360 + 549 → Sedlčany 15:20",
         "360 15:45 → Sedlčany 16:20",
@@ -5560,7 +5746,6 @@
         "361 → Dobříš",
         "361 → Nový Knín",
         "390 → Štěchovice, Třebenice :02",
-        "437 → Nový Knín 14:00",
         "488 ends here"
        ]
       }
@@ -5573,6 +5758,7 @@
        "stand": "B1",
        "note": "PID stand B · 10 m north",
        "lines": [
+        "338 + 437 → Hradištko 13:25",
         "338 ends here",
         "338 → Hradištko",
         "338 → Praha",
@@ -5587,11 +5773,11 @@
        "stand": "B2",
        "note": "",
        "lines": [
+        "338 + 437 ends here",
         "390 Štěchovice → Praha 13:35, 15:35, 17:35, 19:35",
         "390 → Praha :25",
         "437 + 390 ends here",
-        "437 + 390 → Praha 13:55",
-        "437 ends here"
+        "437 + 390 → Praha 13:55"
        ]
       },
       {

@@ -39,8 +39,8 @@ def also_here(sid, me):
 PER = {
  'melnicko': dict(
   carried=['<b>480</b> (250480): on card 747, Simutrans line 747 (the 480 buses go on at Všetaty as 747 to Mělník, and the 747 buses come back to Kostelec).',
-           '<b>692</b> (250692, 251692): on card 691, Simutrans line 691 (Pšovka – Kokořín – Liběchov: the 691 and 692 buses are one pool); its Kokořín – '
-           'Šemanovice shuttles (11:00, 13:00, 14:00, 16:00 and back) are listed on card 692.',
+           '<b>692</b> (250692, 251692): on card 691, Simutrans line 691 (Pšovka – Kokořín – Liběchov: the 691 and 692 buses are one pool), and its Kokořín – '
+           'Šemanovice shuttle 16:00 and the 16:15 back on card 694, Simutrans line 694 (its 11:00, 13:00 and 14:00 shuttles are listed on card 692).',
            '<b>693</b> (250693): its afternoon trips run on the buses of 695, 696 and 697: on card 696, Simutrans line 693 + 695 + 696, and on card 697, '
            'Simutrans lines 697 + 693 and 697 + 693 Libovice.'],
   other=['<b>On the ' + A('kladensko', 'Kladensko') + ' page:</b> 856 Kralupy nad Vltavou – Velvary (220856, 221856), card 856.',
@@ -61,8 +61,8 @@ PER = {
    'Spomyšl, because the 13:35 is a slot of 464.',
    '<b>691 ⇄ 692</b> at Mělník, Pšovka and Liběchov: the buses take turns on the two lines all day (691 from Vidim in at Pšovka 14:20, 16:10, out as 692 at '
    '14:24, 16:24; 692 from Kokořín in at Liběchov 15:52, out as 691 at once; 691 → 692 at Liběchov 12:05 and 18:05): one Simutrans line, 691 (card 691).',
-   '<b>694 ⇄ 692</b> at Kokořín: one bus runs 694 and the 692 Šemanovice shuttles in turn (692 in 14:30, out as 694 14:43; 694 in 15:58, out as 692 16:00). '
-   'Everyone gets off at Kokořín, and with the shuttle the line needs 1 bus, without it 1 too: 694 runs alone (card 694), the shuttles are named.',
+   '<b>694 ⇄ 692</b> at Kokořín: one bus runs 694 and the 692 Šemanovice shuttles in turn (692 in 14:30, out as 694 14:43; 694 in 15:58, out as 692 16:00): '
+   'one Simutrans line, 694, with the 16:00 shuttle (card 694; apart the shuttle would need a bus of its own).',
    '<b>349 ⇄ 369</b> at Praha, Ládví, Mělník, Podolí and Mělník, Mlazice: 369\'s afternoon stream (Ládví :45, Podolí :12) runs on 349 buses, which change line '
    'at both ends (349 → 369 at Ládví 15:25 → 15:45 and at Mlazice 15:37 → 16:08; 369 → 349 at Ládví 15:04 → 15:40 and at Podolí 16:34 → 16:44; all six '
    'stream trips on 349 buses). Everyone gets off where the number changes, and as one line they would need 10 buses, apart 7 + 3: '
@@ -98,6 +98,7 @@ PER = {
   partners=[
    '<b>717 ⇄ 733</b> at Turnov, Na Lukách: each 717 bus from Mnichovo Hradiště runs 733\'s Vlastibořice round and goes back as 717 (13:27 → 13:35, 14:31 → 14:37; '
    '15:27 → 15:35, 16:31 → 16:32): one Simutrans line, 717 (card 717), every 480 on these two rounds (733 runs to Vlastibořice only at 13:35 and 15:35); '
+   'the other 717 trips (Turnov 12:32, Mnichovo Hradiště 16:50) are line 717 16:50 on the same card, so 717 runs every 2 hours; '
    '733 keeps its own line Mnichovo Hradiště – Turnov.',
    '<b>737 ⇄ 412</b> at Mladá Boleslav, autobusové stanoviště: one bus comes in from Bělá at 14:25, runs 412 14:30 to Praha and back 15:45 → 16:27, and goes on as 737 '
    '16:30 to Bělá and back at 17:25: from Mladá Boleslav 14:30 one Simutrans line, 737 + 412 (card 737). The 14:45 from Praha also goes on as 737 at 15:30 (named).',
@@ -120,7 +121,7 @@ PER = {
  ),
  'nymbursko': dict(
   carried=['<b>538</b> (270538): on card 599, Simutrans line 599 (from 17:49 the 599 bus runs 538).',
-           '<b>675\'s Cerhenice trips</b> (Kolín :03 at even hours; 675 is on ' + A('kolinsko', 'Kolínsko') + '): run by the 679 buses from Poděbrady; named on card 675, not typed.'],
+           '<b>675\'s Cerhenice trips</b> (Kolín :03 at even hours; 675 is on ' + A('kolinsko', 'Kolínsko') + '): run by the 679 buses from Poděbrady; their own line on card 675, 675 Cerhenice.'],
   other=[],
   left=[],
   trains=['<b>Cards here:</b> S2 Nymburk, S12 and S21.',
@@ -135,13 +136,13 @@ PER = {
    'Everyone gets off at Nymburk, and one line would need 4 buses, as many as apart (3 + 1): 443 and 493 are each their own line, hourly (cards 443 and 493); the changes are named.',
    '<b>599 → 538</b> at Městec Králové, náměstí: from 17:39 the 599 bus goes on as 538 to Křinec (17:39 → 17:49, 19:39 → 19:49): one Simutrans line, 599 (card 599).',
    '<b>679 → 675</b> (' + A('kolinsko', 'Kolínsko') + ') at Kolín, nádraží: every 679 bus from Poděbrady goes on as 675 to Cerhenice (13:58 → 14:03, 16:03, 17:58 → 18:03; Kolín is timed at :03) '
-   'and gets back to Kolín empty. Everyone gets off at Kolín, and with the Cerhenice trips 679 would need 2 buses, alone 1: 679 runs alone (card 679), the changes are named. '
+   'and gets back to Kolín empty. Everyone gets off at Kolín, and one line would need 2 buses, as many as apart: 679 runs alone (card 679) and the Cerhenice trips are line 675 Cerhenice (card 675); the changes are named. '
    'Back the other way only at 17:59 → 18:00 and 18:59 → 19:00 (named).',
    '<b>354</b> (Praha-východ) <b>⇄ 398</b> at Praha, Černý Most: 354 → 398 13:41 → 14:15, 15:11 → 15:45; 398 → 354 17:41 → 18:15 (layovers of 34 min).',
    '<b>463 → 541</b> at Městec Králové, náměstí 16:04 → 16:15: the 463 bus from Mladá Boleslav runs the 541 town loop and goes back as 463 17:16: one Simutrans '
    'line, 463 + 541 (card 463).',
    '<b>497 → 897</b> at Kostomlaty nad Labem, železniční stanice: 12:46 → 12:49 (from Milovice; the bus then runs 897 all afternoon and goes home as 430 17:20 to '
-   'Milovice): Simutrans line 497 + 897 (card 897), which runs back from Lysá empty (the 897 → 430 change at Lysá saves no bus: named); 15:38 → 15:49 (the Kamenné Zboží bus from Nymburk): Simutrans line 497 Kamenné Zboží + 897 (card 497).',
+   'Milovice): Simutrans line 497 + 897 (card 897); 15:38 → 15:49 (the Kamenné Zboží bus from Nymburk): Simutrans line 497 Kamenné Zboží + 897 (card 497).',
    '<b>735</b> (' + A('mladoboleslavsko', 'Mladoboleslavsko') + ') <b>→ 585</b> at Kopidlno 12:50 → 13:02: Simutrans line 735 + 585 (card 735 on the '
    'Mladoboleslavsko page).',
    '<b>In PID\'s blocks but named only</b> (slots of hourly lines on both sides): 430 ⇄ 436 at Lipník, 430 → 436 18:12 → 18:22 and 436 → 430 18:54 → 19:06; '

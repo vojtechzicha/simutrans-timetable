@@ -824,3 +824,11 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   another sheet's licence for that sheet. Rerunning older kraje's rosters may now move designed buses: check before republishing them.
 - **19 Dec:** publishing before the confirm round of the fixes was a mistake: the fixes themselves had new errors (a DPMB bus given to
   ČSAD Tišnov's 311, a stop list following the wrong trip). Fix, confirm, then publish.
+- **19 Dec:** "The 717 used to be every 2hrs, now is every 4hrs why? And don't even suggest error" → the 18 Dec switching-join audit cut
+  717 + 733 to the two real Vlastibořice rounds, and 717's other trips fell off the card. The audit counted "apart" with the detached trips
+  dropped, so the same brief lost real trips on ten cards. Counting every real trip, seven joins came back and three trips got lines of
+  their own (`kb/rules/bus-sheets.md`, "Apart means typed apart"). A slot check per stop and minute, before against after, finds such losses;
+  a set per stop missed Mníšek 18:45 behind 446 + 688's 18:45. When a new line takes a free designed bus, check the pins that run after
+  04: `pin_merge` and the split pin files pin nothing at all if one of their buses sits on a line they do not set (419 12:10 took 9876,
+  `04c_pins.py pin_19dec` now gives it an unreserved bus). A note edited after `run_oblast` does not reach the page until `run_oblast`
+  runs again (the notes travel in schedule.json); `ingame_changes` only needs `00_config`.

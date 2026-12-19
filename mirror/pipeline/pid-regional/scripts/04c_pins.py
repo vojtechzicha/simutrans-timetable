@@ -394,10 +394,11 @@ def pin_west2():
             for x in ss:
                 for b in x['seen'] + x['designed']: before[b['num']] = (o, L)
     # card 305: the buses that ran its rounds on 15 Dec (the 2 Nov evidence of 8392 / 8351 no longer fits these lines)
-    place('rakovnicko', '305', '304 + 305 Rakovník', '8355', f'designed: ran this round on {D15} (304 12:10, 304 13:40, 305 14:05, 305 17:30, 404 20:00)')
-    place('rakovnicko', '305', '305', '8345', f'designed: ran 305 15:05 and 18:30 on {D15} (in as 304 from Rakovník 13:50, home as 404 21:40; north, 18 Dec: no longer one line)')
-    place('rakovnicko', '305', '576 + 575 + 577 + 304 + 305', '8387', f'designed: ran this round on {D15} (576 13:30, 575 13:53, 577 14:45, 304 15:18, 305 16:05, 305 19:30, 404 22:40)')
-    fill('rakovnicko', '305', '576 + 575 + 577 + 304 + 305', '8347', f'designed: a free Transdev Střední Čechy bus on {D15} (ran 305 10:05 and 14:30, 404 17:10)')
+    # 19 Dec 2026 (owner: a split join never drops a real trip): card 305 is joined again as before 18 Dec evening
+    place('rakovnicko', '305', '304 + 305 + 404 Kukulova', '8355', f'designed: ran this round on {D15} (304 12:10, 304 13:40, 305 14:05, 305 17:30, 404 20:00)')
+    place('rakovnicko', '305', '304 + 305 + 404', '8345', f'designed: ran this round on {D15} (304 13:50, 305 15:05, 305 18:30, 404 21:40)')
+    place('rakovnicko', '305', '576 + 575 + 577 + 304 + 305 + 404', '8387', f'designed: ran this round on {D15} (576 13:30, 575 13:53, 577 14:45, 304 15:18, 305 16:05, 305 19:30, 404 22:40)')
+    fill('rakovnicko', '305', '576 + 575 + 577 + 304 + 305 + 404', '8347', f'designed: a free Transdev Střední Čechy bus on {D15} (ran 305 10:05 and 14:30, 404 17:10)')
     place('rakovnicko', '305', '304 + 305', '8409', f'designed: ran this round on {D15} (305 12:05 from Zličín, after the 304 from Kukulova 11:40)')
     place('rakovnicko', '305', '305', '8349', f'designed: ran 305 13:05 and 16:30 on {D15}')
     place('rakovnicko', '305', '305', '8407', f'designed: ran 305 18:05 on {D15} (in from Kadaň as 415, home at 23:09 to Hořovičky)')
@@ -830,6 +831,40 @@ def pin_pribram_split():
                     elif y['num'] in freed and y.get('elsewhere'): y.pop('elsewhere')
         json.dump(r, open(os.path.join(H, 'oblasti', o, 'data', 'derived', 'roster.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
+
+def pin_19dec():
+    """19 Dec 2026 (owner: a split join never drops a real trip): the new line 419 12:10 (Praha-západ, card 419) takes a designed bus.
+    04 may hand it a bus that a later pin (pin_merge, the split files, the hard-coded pins above) puts elsewhere, and pin_merge then pins nothing;
+    so if its bus is one of those, it takes instead the first free ARRIVA STŘEDNÍ ČECHY bus (by number) that no pin names."""
+    import re as _re
+    R = {}
+    for o in sorted(os.listdir(os.path.join(H, 'oblasti'))):
+        q = os.path.join(H, 'oblasti', o, 'data', 'derived', 'roster.json')
+        if os.path.exists(q): R[o] = (q, json.load(open(q, encoding='utf-8')))
+    reserved = set(_re.findall(r"'(\d{2,5})'", open(os.path.abspath(__file__), encoding='utf-8').read()))
+    for f in os.listdir(os.path.join(H, 'data')):
+        if f.startswith('pins_') and f.endswith('.json'):
+            reserved |= set(_re.findall(r'"num": "(\d+)"', open(os.path.join(H, 'data', f), encoding='utf-8').read()))
+    counted = {b['num'] for o, (q, r) in R.items() for ss in r['lines'].values() for x in ss for b in x['seen'] + x['designed']}
+    q, r = R['praha-zapad']
+    s = next((x for x in r['lines'].get('419', []) if x['name'] == '419 12:10'), None)
+    if not s: print('pin_19dec: 419 12:10 not there'); return
+    bad = [b for b in s['seen'] + s['designed'] if b['num'] in reserved]
+    if not bad: print('pin_19dec: 419 12:10 keeps', [b['num'] for b in s['seen'] + s['designed']]); return
+    pool = sorted({b['num']: b for o, (q2, r2) in R.items() for ss in r2['lines'].values() for x in ss for b in x.get('not_needed', [])
+                   if b.get('operator') == 'ARRIVA STŘEDNÍ ČECHY' and b['num'] not in counted and b['num'] not in reserved}.items())
+    if not pool: print('pin_19dec: no free ARRIVA bus; 419 12:10 left as 04 gave it'); return
+    num, b = pool[0]
+    for k in ('seen', 'designed'): s[k] = [x for x in s[k] if x['num'] not in {y['num'] for y in bad}]
+    b = {k: v for k, v in b.items() if k not in ('elsewhere', 'seen_on')}
+    s['designed'].append(dict(b, why="designed: a free ARRIVA STŘEDNÍ ČECHY bus that ran PID lines that day (in reality the 664 bus, 9776, runs the 12:10)"))
+    s['not_needed'] = [x for x in s.get('not_needed', []) if x['num'] != num]
+    r['totals']['seen'] = sum(len(x['seen']) for ss in r['lines'].values() for x in ss)
+    r['totals']['designed'] = sum(len(x['designed']) for ss in r['lines'].values() for x in ss)
+    json.dump(r, open(q, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f"pin_19dec: 419 12:10: {[y['num'] for y in bad]} -> {num}")
+
+pin_19dec()
 
 def pin_merge():
     """Coordinator, 18 Dec 2026: the four areas' run-on designs were made apart; run together, 04 hands out the free buses in another order

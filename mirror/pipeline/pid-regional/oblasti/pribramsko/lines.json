@@ -1107,7 +1107,7 @@
     "Štěchovice",
     "Hradištko, zámek"
    ],
-   "note": "Nový Knín – Nové Dvory – Štěchovice (– Hradištko, okres Praha-západ). Three afternoon trips by one bus: Nový Knín 13:10 → Štěchovice 13:42, Hradištko, zámek 13:55 → Štěchovice 14:00 → Nový Knín 14:39, Nový Knín 15:05 → Štěchovice (the line ends at 15:31). Nové Dvory and Nové Dvory, Krámy have no other line. Its afternoon trips are buses changing line at Štěchovice and Hradištko (PID's vehicle block; live map of 2 Nov, 3 Nov and 15 Dec): 437 13:10 Nový Knín → Štěchovice goes on as 390 13:55 to Prague (437 + 390), on this card. The 338 bus from Štěchovice (13:25 → Pikovice 13:37) runs the 13:55 Hradištko, zámek → Nový Knín and the 15:05 back to Štěchovice; everyone gets off at Pikovice and one line would not save a bus, so 437 is its own line (13:55, 15:05) and the 338 short trip stays off the pattern on card 338 (Praha-západ).",
+   "note": "Nový Knín – Nové Dvory – Štěchovice (– Hradištko, okres Praha-západ). Three afternoon trips by one bus: Nový Knín 13:10 → Štěchovice 13:42, Hradištko, zámek 13:55 → Štěchovice 14:00 → Nový Knín 14:39, Nový Knín 15:05 → Štěchovice (the line ends at 15:31). Nové Dvory and Nové Dvory, Krámy have no other line. Its afternoon trips are buses changing line at Štěchovice and Hradištko (PID's vehicle block; live map of 2 Nov, 3 Nov and 15 Dec): 437 13:10 Nový Knín → Štěchovice goes on as 390 13:55 to Prague (437 + 390), on this card. The 338 bus from Štěchovice (13:25 → Pikovice 13:37) runs the 13:55 Hradištko, zámek → Nový Knín and the 15:05 back to Štěchovice: Simutrans line 338 + 437, on this card (apart the 338 trip would need a bus of its own).",
    "sim": [
     {
      "name": "437 + 390",
@@ -1191,9 +1191,35 @@
      "stop_list": true
     },
     {
-     "name": "437",
+     "name": "338 + 437",
      "every": 480,
      "legs": [
+      {
+       "fr": "Štěchovice",
+       "to": "Hradištko, Pikovice, most",
+       "at": [
+        "13:25"
+       ],
+       "lines": [
+        "338"
+       ],
+       "rt": 12,
+       "stops": [
+        "Štěchovice",
+        "Hradištko, Brunšov",
+        "Hradištko, Rajchardov",
+        "Hradištko, u rybníčku",
+        "Hradištko, zámek",
+        "Hradištko, osada",
+        "Hradištko, Pikovice, Pod Medníkem",
+        "Hradištko, Pikovice, obec",
+        "Hradištko, Pikovice, most"
+       ],
+       "window": [
+        "13:25",
+        "13:26"
+       ]
+      },
       {
        "fr": "Hradištko, zámek",
        "to": "Nový Knín",
@@ -1258,20 +1284,9 @@
         "15:05",
         "15:06"
        ]
-      },
-      {
-       "fr": "Štěchovice",
-       "to": "Hradištko, zámek",
-       "untimed": true,
-       "rt": 5,
-       "stops": [
-        "Štěchovice",
-        "Hradištko, zámek"
-       ],
-       "empty": true
       }
      ],
-     "why": "One bus, as the real one runs (live map of 15 Dec, bus 1127): 437 13:55 Hradištko, zámek → Nový Knín, 437 15:05 Nový Knín → Štěchovice. Then empty to Hradištko, zámek (about 5 min). Every 480, 1 bus.",
+     "why": "One bus, as the real one runs (PID's vehicle block of 15 Dec; live map of 15 Dec, bus 1127): 338 13:25 Štěchovice → Hradištko, Pikovice, most, 437 13:55 Hradištko, zámek → Nový Knín, 437 15:05 Nový Knín → Štěchovice. Every 480, 1 bus.",
      "stop_list": true
     }
    ],
@@ -1809,7 +1824,7 @@
     "Střezimíř, náměstí",
     "Tábor, autobusové nádraží"
    ],
-   "note": "Sedlčany – Jesenice – Sedlec-Prčice – Střezimíř – Borotín – Chotoviny – Tábor (Jihočeský kraj). Through trips: Tábor 12:45, 13:45, 14:50, 16:45, 18:45; Sedlčany 14:20, 15:20, 16:15, 18:20. Simutrans line 454: every 480 on the real minutes (Tábor 12:45, 14:50, 16:45, 18:45; Sedlčany 14:20, 15:20, 16:15, 18:20), 3 buses; towards Sedlčany the game line runs via Nedrahovice, Lipský mlýn as the 16:45 does. Sedlčany – Sedlec-Prčice short trips run every 2 h (Sedlčany 15:15, 17:15; Sedlec-Prčice 14:40, 16:40): 454 Sedlec-Prčice, every 120, exact, the only afternoon service of Jesenice, Boudy, Martinice and Mezné, Kosova Hora, Dohnalova Lhota and Janov, Nedrahovice, Radeč and Sedlec-Prčice, Malkovice. Off: Tábor 13:45; the Střezimíř trips 13:05 / 13:15. The 14:50 and 16:15 are run by a 457 bus (457 13:39 from Mitrovice; back out as 457 at 18:20); everyone gets off at Tábor and one line would not save a bus, so 457 stays on its own card (Benešovsko). The Tábor trips 12:45, 13:45 and 14:50 and every trip from Sedlčany run through Nedrahovice village; the 16:45 and 18:45 go via Lipský mlýn, so the game line goes out that way, and Nedrahovice, Lipský mlýn is served in the afternoon by the 16:45 only.",
+   "note": "Sedlčany – Jesenice – Sedlec-Prčice – Střezimíř – Borotín – Chotoviny – Tábor (Jihočeský kraj). Through trips: Tábor 12:45, 13:45, 14:50, 16:45, 18:45; Sedlčany 14:20, 15:20, 16:15, 18:20. Every 120 at the line's 16:00 window: Tábor :45 even hours (12:45, 16:45, 18:45 exact), Sedlčany 16:15, 2 buses; towards Sedlčany the game line runs via Nedrahovice, Lipský mlýn as the 16:45 does. Sedlčany – Sedlec-Prčice short trips run every 2 h (Sedlčany 15:15, 17:15; Sedlec-Prčice 14:40, 16:40): 454 Sedlec-Prčice, every 120, exact, the only afternoon service of Jesenice, Boudy, Martinice and Mezné, Kosova Hora, Dohnalova Lhota and Janov, Nedrahovice, Radeč and Sedlec-Prčice, Malkovice. Off: Tábor 14:50 (5 min) and 13:45 (an hour off the :45 slot); Sedlčany 14:20 and 18:20 (5 min) and 15:20 (55 min); the Střezimíř trips 13:05 / 13:15. The Tábor trips 12:45, 13:45 and 14:50 and every trip from Sedlčany run through Nedrahovice village; the 16:45 and 18:45 go via Lipský mlýn, so the game line goes out that way, and Nedrahovice, Lipský mlýn is served in the afternoon by the 16:45 only.",
    "sim": [
     {
      "name": "454",
@@ -1820,7 +1835,6 @@
        "to": "Sedlčany, autobusové stanoviště",
        "at": [
         "12:45",
-        "14:50",
         "16:45",
         "18:45"
        ],
@@ -1835,12 +1849,11 @@
        "at": [
         "14:20",
         "15:20",
-        "16:15",
         "18:20"
        ]
       }
      ],
-     "why": "Tábor 12:45, 14:50, 16:45 and 18:45 → Sedlčany, Sedlčany 14:20, 15:20, 16:15 and 18:20 → Tábor, every 480 on the real minutes. The 14:50 and 16:15 are run by the 457 bus (457 13:39 from Mitrovice, back out as 457 at 18:20); everyone gets off at Tábor and one line would not save a bus, so they stay apart."
+     "why": "Tábor 12:45, 16:45 and 18:45 → Sedlčany, Sedlčany 14:20, 15:20 and 18:20 → Tábor, every 480 on the real minutes; the 14:50 from Tábor and the 16:15 from Sedlčany are the 457 bus's (457 + 454)."
     },
     {
      "name": "454 Sedlec-Prčice",
@@ -1868,6 +1881,266 @@
       }
      ],
      "why": "Sedlčany 15:15 (odd hours :15) → Jesenice → Sedlec-Prčice, náměstí (31 min); Sedlec-Prčice 16:40 (even hours :40) back (30 min). Every 120. The short trips take three paths: the game line runs out via Janov, Dohnalova Lhota, Radeč, Mezné, Martinice and Malkovice (as the 15:15) and back via Měšetice, Doublovičky, Mezné, Radeč and Janov (as the 14:40); the 17:15 (via Doublovičky) and 16:40 (via Nedrahovice, the 454 road) run over stops of these two paths and of 454."
+    },
+    {
+     "name": "457 + 454",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Tábor, autobusové nádraží",
+       "to": "Mezno, Mitrovice",
+       "at": [
+        "12:40"
+       ],
+       "lines": [
+        "457"
+       ],
+       "rt": 40,
+       "stops": [
+        "Tábor, autobusové nádraží",
+        "Tábor, Zavadilská",
+        "Tábor, Stránského",
+        "Tábor, Čekanice, Na vyhlídce",
+        "Tábor, Čekanice, u cihelny",
+        "Tábor, Čekanice, silo",
+        "Tábor, Hlinice, rozcestí 2.0",
+        "Chotoviny, Vrážná",
+        "Chotoviny, Vrážná, Sever",
+        "Chotoviny, Červené Záhoří",
+        "Chotoviny",
+        "Chotoviny, U Jánů",
+        "Chotoviny, Polánka",
+        "Chotoviny, Beranova Lhota",
+        "Jedlany, Kahanov",
+        "Jedlany",
+        "Nemyšl, Dědice",
+        "Nemyšl, Dědičky",
+        "Nemyšl, Úraz",
+        "Nemyšl, garáž",
+        "Nemyšl",
+        "Nemyšl, Úlehle",
+        "Nemyšl, Hoštice",
+        "Mezno, Mitrovice"
+       ],
+       "window": [
+        "12:40",
+        "12:41"
+       ]
+      },
+      {
+       "fr": "Mezno, Mitrovice",
+       "to": "Tábor, autobusové nádraží",
+       "at": [
+        "13:39"
+       ],
+       "lines": [
+        "457"
+       ],
+       "rt": 39,
+       "stops": [
+        "Mezno, Mitrovice",
+        "Nemyšl, Hoštice",
+        "Nemyšl, Úlehle",
+        "Nemyšl",
+        "Nemyšl, garáž",
+        "Nemyšl, Úraz",
+        "Nemyšl, Dědičky",
+        "Nemyšl, Dědice",
+        "Jedlany",
+        "Jedlany, Kahanov",
+        "Chotoviny, Beranova Lhota",
+        "Chotoviny, Polánka",
+        "Chotoviny, U Jánů",
+        "Chotoviny",
+        "Chotoviny, Červené Záhoří",
+        "Chotoviny, Vrážná, Sever",
+        "Chotoviny, Vrážná",
+        "Tábor, Hlinice, rozcestí 2.0",
+        "Tábor, Čekanice, silo",
+        "Tábor, Čekanice, u cihelny",
+        "Tábor, Čekanice, Na vyhlídce",
+        "Tábor, Stránského",
+        "Tábor, Zavadilská",
+        "Tábor, autobusové nádraží"
+       ],
+       "window": [
+        "13:39",
+        "13:40"
+       ]
+      },
+      {
+       "fr": "Tábor, autobusové nádraží",
+       "to": "Sedlčany, autobusové stanoviště",
+       "at": [
+        "14:50"
+       ],
+       "lines": [
+        "454"
+       ],
+       "rt": 80,
+       "stops": [
+        "Tábor, autobusové nádraží",
+        "Tábor, poliklinika",
+        "Tábor, U Reálky",
+        "Tábor, Náchodské sídliště",
+        "Tábor, Náchod, SDK",
+        "Košín",
+        "Chotoviny, rozcestí 2.0",
+        "Chotoviny, Rzavá",
+        "Chotoviny, Moraveč",
+        "Sudoměřice u Tábora, železniční stanice",
+        "Sudoměřice u Tábora, U hájovny",
+        "Borotín, starý zámek",
+        "Borotín, škola",
+        "Borotín",
+        "Střezimíř, náměstí",
+        "Střezimíř, žel.muzeum",
+        "Střezimíř, železniční zastávka rozcestí",
+        "Střezimíř, železniční zastávka",
+        "Červený Újezd, Milhostice",
+        "Červený Újezd [BN]",
+        "Sedlec-Prčice, Záběhlice",
+        "Sedlec-Prčice, Dvorce",
+        "Sedlec-Prčice, Staré Mitrovice",
+        "Sedlec-Prčice, rozcestí Rohov",
+        "Sedlec-Prčice, rozcestí Přestavlky",
+        "Sedlec-Prčice, Prčice",
+        "Sedlec-Prčice, náměstí",
+        "Sedlec-Prčice, Měšetice",
+        "Jesenice, Dobrošovice",
+        "Jesenice, Doublovičky",
+        "Jesenice [PB]",
+        "Nedrahovice, rozcestí",
+        "Nedrahovice",
+        "Nedrahovice, Kamenice",
+        "Nedrahovice, Úklid",
+        "Nedrahovice, Bor",
+        "Nedrahovice, Rudolec",
+        "Sedlčany, Libíň, Klimětice",
+        "Sedlčany, Doubravice, rozcestí",
+        "Sedlčany, KDS",
+        "Sedlčany, Sedlecká",
+        "Sedlčany, autobusové stanoviště"
+       ],
+       "window": [
+        "14:50",
+        "14:51"
+       ]
+      },
+      {
+       "fr": "Sedlčany, autobusové stanoviště",
+       "to": "Tábor, autobusové nádraží",
+       "at": [
+        "16:15"
+       ],
+       "lines": [
+        "454"
+       ],
+       "rt": 86,
+       "stops": [
+        "Sedlčany, autobusové stanoviště",
+        "Sedlčany, Sedlecká",
+        "Sedlčany, KDS",
+        "Sedlčany, Doubravice, rozcestí",
+        "Sedlčany, Libíň, Klimětice",
+        "Nedrahovice, Rudolec",
+        "Nedrahovice, Bor",
+        "Nedrahovice, Úklid",
+        "Nedrahovice, Kamenice",
+        "Nedrahovice",
+        "Nedrahovice, rozcestí",
+        "Jesenice [PB]",
+        "Jesenice, Doublovičky",
+        "Jesenice, Dobrošovice",
+        "Sedlec-Prčice, Měšetice",
+        "Sedlec-Prčice, náměstí",
+        "Sedlec-Prčice, Prčice",
+        "Sedlec-Prčice, rozcestí Přestavlky",
+        "Sedlec-Prčice, rozcestí Rohov",
+        "Sedlec-Prčice, Staré Mitrovice",
+        "Sedlec-Prčice, Dvorce",
+        "Sedlec-Prčice, Záběhlice",
+        "Červený Újezd [BN]",
+        "Červený Újezd, Milhostice",
+        "Střezimíř, železniční zastávka",
+        "Střezimíř, železniční zastávka rozcestí",
+        "Střezimíř, žel.muzeum",
+        "Střezimíř, náměstí",
+        "Borotín",
+        "Borotín, škola",
+        "Borotín, starý zámek",
+        "Sudoměřice u Tábora, U hájovny",
+        "Sudoměřice u Tábora, železniční stanice",
+        "Chotoviny, Moraveč",
+        "Chotoviny, Rzavá",
+        "Chotoviny, rozcestí 2.0",
+        "Košín",
+        "Tábor, Náchod, SDK",
+        "Tábor, Náchodské sídliště",
+        "Tábor, Křižíkovo náměstí",
+        "Tábor, poliklinika",
+        "Tábor, autobusové nádraží"
+       ],
+       "window": [
+        "16:15",
+        "16:16"
+       ]
+      },
+      {
+       "fr": "Tábor, autobusové nádraží",
+       "to": "Mezno, Mitrovice",
+       "at": [
+        "18:20"
+       ],
+       "lines": [
+        "457"
+       ],
+       "rt": 40,
+       "stops": [
+        "Tábor, autobusové nádraží",
+        "Tábor, Zavadilská",
+        "Tábor, Stránského",
+        "Tábor, Čekanice, Na vyhlídce",
+        "Tábor, Čekanice, u cihelny",
+        "Tábor, Čekanice, silo",
+        "Tábor, Hlinice, rozcestí 2.0",
+        "Chotoviny, Vrážná",
+        "Chotoviny, Vrážná, Sever",
+        "Chotoviny, Červené Záhoří",
+        "Chotoviny",
+        "Chotoviny, U Jánů",
+        "Chotoviny, Polánka",
+        "Chotoviny, Beranova Lhota",
+        "Jedlany, Kahanov",
+        "Jedlany",
+        "Nemyšl, Dědice",
+        "Nemyšl, Dědičky",
+        "Nemyšl, Úraz",
+        "Nemyšl, garáž",
+        "Nemyšl",
+        "Nemyšl, Úlehle",
+        "Nemyšl, Hoštice",
+        "Mezno, Mitrovice"
+       ],
+       "window": [
+        "18:20",
+        "18:21"
+       ]
+      },
+      {
+       "fr": "Mezno, Mitrovice",
+       "to": "Tábor, autobusové nádraží",
+       "untimed": true,
+       "rt": 39,
+       "stops": [
+        "Mezno, Mitrovice",
+        "Tábor, autobusové nádraží"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus's afternoon, as it runs (live map of Tue 15 Dec 2026, bus 7529): 457 12:40 autobusové nádraží → Mitrovice, 457 13:39 Mitrovice → autobusové nádraží, 454 14:50 autobusové nádraží → autobusové stanoviště, 454 16:15 autobusové stanoviště → autobusové nádraží, 457 18:20 autobusové nádraží → Mitrovice. Then empty back to Tábor, autobusové nádraží (about 39 min). Every 480, 1 bus.",
+     "stop_list": true
     }
    ],
    "stands": {
@@ -8900,8 +9173,9 @@
         "752 + 485 + 488 → Týnec nad Sázavou 14:25",
         "752 + 485 → Týnec nad Sázavou 15:30",
         "752 → Jílové u Prahy :00",
-        "753 Netvořice → Netvořice 16:35",
-        "753 → Neveklov 14:30, 18:30"
+        "753 + 752 → Neveklov 14:30",
+        "753 + 752 → Týnec nad Sázavou 17:35",
+        "753 Netvořice → Netvořice 16:35, 18:30"
        ]
       },
       {
@@ -9024,9 +9298,9 @@
        "stand": "15b",
        "note": "",
        "lines": [
+        "753 + 752 ends here",
         "753 Netvořice ends here",
         "753 Týnec ends here",
-        "753 ends here",
         "791 ends here",
         "796 ends here",
         "799 ends here"
@@ -9089,7 +9363,7 @@
        "stand": "A2",
        "note": "",
        "lines": [
-        "753 → Benešov 15:57, 19:57"
+        "753 + 752 → Benešov 15:57"
        ]
       }
      ]
@@ -9113,8 +9387,8 @@
        "stand": "B2",
        "note": "",
        "lines": [
+        "753 + 752 ends here",
         "753 Týnec ends here",
-        "753 ends here",
         "755 Měřín → Benešov 12:30, 14:30, 16:30, 18:30",
         "755 → Benešov 13:15, 15:15, 17:15, 19:15"
        ]
@@ -9136,8 +9410,8 @@
        "stand": "A1",
        "note": "PID stand A · 10 m south-west",
        "lines": [
+        "338 + 437 ends here",
         "361 → Dobříš :12",
-        "437 ends here",
         "439 ends here",
         "688 → Dobříš"
        ]
@@ -9158,10 +9432,10 @@
        "stand": "B1",
        "note": "PID stand B · 10 m north-east",
        "lines": [
+        "338 + 437 → Štěchovice 15:05",
         "361 ends here",
         "361 → Praha :25",
         "437 + 390 → Štěchovice 13:10",
-        "437 → Štěchovice 15:05",
         "439 → Chotilsko 12:35, 14:35, 16:35, 18:35"
        ]
       },
@@ -9278,7 +9552,8 @@
        "note": "PID stand 5 · 15 m north-east",
        "lines": [
         "454 Sedlec-Prčice → Sedlec-Prčice 13:15, 15:15, 17:15, 19:15",
-        "454 → Tábor 14:20, 15:20, 16:15, 18:20",
+        "454 → Tábor 14:20, 15:20, 18:20",
+        "457 + 454 → Tábor 16:15",
         "513 → Sedlec-Prčice"
        ]
       }
@@ -9319,6 +9594,7 @@
         "360 Milevsko ends here",
         "360 ends here",
         "454 ends here",
+        "457 + 454 ends here",
         "518 ends here",
         "519 ends here",
         "549 + 450 ends here",
@@ -9355,6 +9631,7 @@
        "stand": "A",
        "note": "PID stand A · 10 m south",
        "lines": [
+        "338 + 437 → Nový Knín 14:00",
         "360 + 450 → Sedlčany 14:20",
         "360 + 549 → Sedlčany 15:20",
         "360 15:45 → Sedlčany 16:20",
@@ -9363,7 +9640,6 @@
         "361 → Dobříš",
         "361 → Nový Knín",
         "390 → Štěchovice, Třebenice :02",
-        "437 → Nový Knín 14:00",
         "488 ends here"
        ]
       }
@@ -9376,6 +9652,7 @@
        "stand": "B1",
        "note": "PID stand B · 10 m north",
        "lines": [
+        "338 + 437 → Hradištko 13:25",
         "338 ends here",
         "338 → Hradištko",
         "338 → Praha",
@@ -9390,11 +9667,11 @@
        "stand": "B2",
        "note": "",
        "lines": [
+        "338 + 437 ends here",
         "390 Štěchovice → Praha 13:35, 15:35, 17:35, 19:35",
         "390 → Praha :25",
         "437 + 390 ends here",
-        "437 + 390 → Praha 13:55",
-        "437 ends here"
+        "437 + 390 → Praha 13:55"
        ]
       },
       {

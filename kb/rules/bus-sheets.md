@@ -277,6 +277,18 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   a turn no real bus makes is cut (324 + 627's return via Slaný, Rabasova: 3 → 2 buses). Separable rounds that tie still go apart.
   A joint line counts as built only if it was on the published sheet when the line was ticked: a mark on a card that has since
   been joined is for the separate lines (846 + 847 on 18 Dec: "how do you know i built 846 + 847? look at the running game").
+  **Apart means typed apart, never dropped (owner, 19 Dec 2026, on 717: "717 used to be every 2hrs, now is every 4hrs why?" … "yes, you
+  can split the line (some wait in Turnov, some run Vlastibořice)"):** "apart" counts the buses with every real trip of both lines typed:
+  the trips the joint line carried go on lines of their own (a short every-480 line where they are few), never to "named" or "off the
+  pattern". A joint line cut to its partner's real rounds must not thin the main line: 717 keeps every 2 hours as 717 (the two
+  Vlastibořice rounds) plus 717 16:50 (the rounds that wait at Turnov). On 18 Dec "apart" was counted with the detached trips left out
+  ("alone 1", "apart 0"), so ten cards lost real trips (717, 675, 692, 304 / 404, 430, 457, 338, 419, 447, 752); counted right, seven
+  joins save a bus and came back (694 + 692, 497 + 897 with 430, 304 + 305 + 404, 457 + 454, 338 + 437, 447 + 449 16:46, 753 + 752) and
+  three ties are typed apart (675 Cerhenice, 419 12:10, 717 16:50); 753 Netvořice also takes 753's Benešov 18:30, which the built
+  753 every 240 ran and 753 + 752 does not. Buses against the 18 Dec pages: Kolínsko 70 → 71, Mladoboleslavsko 107 → 108, Praha-západ
+  90 → 92, Rakovnicko 57 → 58 (717 needs 3 where the real line has 2: the owner chose the split; one 960-minute circuit could do it with 2). Check after a regrouping that no real departure of 12:00–20:00
+  left the cards: count the typed slots per stop and minute before and after (a set hides a trip when another line leaves the same stop
+  at the same minute: Mníšek 18:45).
   **Every Simutrans line has its buses:** a line short of buses cannot run in the game. `06_render.py` fails the build when a line has
   fewer pinned buses than it needs (594 + 595 was published with none on 18 Dec: the card split one real bus's afternoon over two
   lines). Regroup the trips the way the real buses run them (2 Nov, 3 Nov and 15 Dec polls), or give the line a designed bus.

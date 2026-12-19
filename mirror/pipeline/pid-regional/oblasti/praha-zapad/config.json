@@ -1231,7 +1231,7 @@
     "Karlík",
     "Černošice, Mokropsy železniční zastávka"
    ],
-   "note": "Two services from Černošice, železniční zastávka: hourly to Karlík (Černošice :15, Karlík :51, exact) by Kladenská, Centrum Vráž, Dobřichovice, Randova and pod vinicí, and an hourly round of Černošice-Mokropsy (Černošice :45 → Javorová, Na Ladech, Mokropsy železniční zastávka, škola → Černošice, 14:45–17:45). Two Simutrans lines: 419 and 419 Mokropsy. Listed: the Praha, Sídliště Radotín trips (7:51, 8:14, 12:01, 12:10). The 664 bus runs the 12:10 and the 14:45 circle between its 664 trips, and the 15:45 and 17:45 circle buses go on, empty to Radotín, as 309: everyone gets off; typed apart.",
+   "note": "Two services from Černošice, železniční zastávka: hourly to Karlík (Černošice :15, Karlík :51, exact) by Kladenská, Centrum Vráž, Dobřichovice, Randova and pod vinicí, and an hourly round of Černošice-Mokropsy (Černošice :45 → Javorová, Na Ladech, Mokropsy železniční zastávka, škola → Černošice, 14:45–17:45). Two Simutrans lines: 419 and 419 Mokropsy. Listed: the Praha, Sídliště Radotín trips 7:51, 8:14 and 12:01. The 664 bus runs the 12:10 and the 14:45 circle between its 664 trips, and the 15:45 and 17:45 circle buses go on, empty to Radotín, as 309: everyone gets off; typed apart (the 12:10 is its own line, 419 12:10).",
    "sim": [
     {
      "name": "419",
@@ -1270,6 +1270,43 @@
       }
      ],
      "why": "Černošice :45 round Kladenská, Centrum Vráž, Javorová, Na Ladech, u kamenného mostu, Masopustní náměstí, Mokropsy železniční zastávka, škola back to Černošice, 17 min. One bus."
+    },
+    {
+     "name": "419 12:10",
+     "every": 480,
+     "stop_list": true,
+     "legs": [
+      {
+       "fr": "Praha, Sídliště Radotín",
+       "to": "Černošice, železniční zastávka",
+       "at": [
+        "12:10"
+       ],
+       "rt": 6,
+       "stops": [
+        "Praha, Sídliště Radotín",
+        "Praha, Na Viničkách",
+        "Černošice, U Vodárny",
+        "Černošice, železniční zastávka"
+       ],
+       "window": [
+        "12:10",
+        "12:11"
+       ]
+      },
+      {
+       "fr": "Černošice, železniční zastávka",
+       "to": "Praha, Sídliště Radotín",
+       "untimed": true,
+       "rt": 6,
+       "stops": [
+        "Černošice, železniční zastávka",
+        "Praha, Sídliště Radotín"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "Praha, Sídliště Radotín 12:10 → Černošice, železniční zastávka (6 min); everyone gets off and the bus runs back empty. Every 480, 1 bus (in reality the 664 bus runs it, then its 664 trips)."
     }
    ]
   },
@@ -1499,7 +1536,7 @@
     "Mníšek pod Brdy, OPS Magdaléna",
     "Voznice, Chouzavá"
    ],
-   "note": "Mníšek pod Brdy, náměstí – Pražská – Čisovická – u hřbitova – železniční stanice (– OPS Magdaléna), and by kaple and Kytín to Voznice, Chouzavá: one bus on irregular single trips, náměstí 14:11 (Chouzavá), 14:46 (OPS Magdaléna), 15:11 (Chouzavá), 16:46, 18:30 (železniční stanice). Modelled as one circuit every 120 on the real 14:11–15:00 round: náměstí → Chouzavá → náměstí → OPS Magdaléna → náměstí. Off the pattern: 15:11 / 15:29 to Chouzavá and the železniční stanice shuttles 13:16, 18:30, 19:35 (stops on the OPS Magdaléna leg); the 16:46 / 16:52 repeat of the OPS Magdaléna round stands for the 16:46 / 16:51 shuttle. In the afternoon the 447 and 449 buses change line at Mníšek pod Brdy, náměstí (live map of 15 Dec; PID's vehicle blocks: 449 13:56 → 447 14:11, 449 14:57 → 447 15:11): each bus's afternoon is one Simutrans line, every 480: 449 + 447 (card 449), 447 + 449 (card 447). The 16:46 bus's trips are typed apart (card 449).",
+   "note": "Mníšek pod Brdy, náměstí – Pražská – Čisovická – u hřbitova – železniční stanice (– OPS Magdaléna), and by kaple and Kytín to Voznice, Chouzavá: one bus on irregular single trips, náměstí 14:11 (Chouzavá), 14:46 (OPS Magdaléna), 15:11 (Chouzavá), 16:46, 18:30 (železniční stanice). Modelled as one circuit every 120 on the real 14:11–15:00 round: náměstí → Chouzavá → náměstí → OPS Magdaléna → náměstí. Off the pattern: 15:11 / 15:29 to Chouzavá and the železniční stanice shuttles 13:16, 18:30, 19:35 (stops on the OPS Magdaléna leg); the 16:46 / 16:52 repeat of the OPS Magdaléna round stands for the 16:46 / 16:51 shuttle. In the afternoon the 447 and 449 buses change line at Mníšek pod Brdy, náměstí (live map of 15 Dec; PID's vehicle blocks: 449 13:56 → 447 14:11, 449 14:57 → 447 15:11): each bus's afternoon is one Simutrans line, every 480: 449 + 447 (card 449), 447 + 449 (card 447), 447 + 449 16:46 (card 449).",
    "sim": [
     {
      "name": "447 + 449",
@@ -1728,7 +1765,7 @@
     "Čisovice, Bojov",
     "Líšnice, Spálený Mlýn"
    ],
-   "note": "Mníšek pod Brdy, náměstí – Čisovice – Čisovice, u školy – Bojov, Višňovka – Bojov – Bojov, železniční stanice – Líšnice, Spálený Mlýn, and on by Klínec to Jíloviště, or by Klínec and Líšnice to Řitka. About hourly at no fixed minute: Mníšek 12:42 (Řitka), 14:11 (Klínec), 14:35 (Řitka), 15:35, 16:38 (Jíloviště), 17:35 (Spálený Mlýn), 18:45 (Řitka); back from Řitka 13:25, Klínec 14:37, Jíloviště 15:18, Řitka 16:25, Spálený Mlýn 18:11. Simutrans line 449 ends at Spálený Mlýn, the last stop only 449 serves (Klínec, Líšnice, Řitka and Jíloviště are on 318), every 480 on the real minutes. Two buses go on as 447 with the passengers staying on (449 13:56 → 447 14:11, 449 14:57 → 447 15:11): Simutrans lines 449 + 447 (this card) and 447 + 449 (card 447). Two 318 buses go on at Jíloviště as 449 (15:17 → 15:18, 19:16 → 19:17) and one 449 bus as 318 (17:06 → 17:07); typed apart. The 17:35 bus comes from the 447 shuttle 16:46 and goes on as 447 18:30 and 449 18:45 (Řitka): everyone gets off at each change; typed apart. Off the pattern: Mníšek 18:45 (Řitka).",
+   "note": "Mníšek pod Brdy, náměstí – Čisovice – Čisovice, u školy – Bojov, Višňovka – Bojov – Bojov, železniční stanice – Líšnice, Spálený Mlýn, and on by Klínec to Jíloviště, or by Klínec and Líšnice to Řitka. About hourly at no fixed minute: Mníšek 14:11 (to Klínec), 14:35 (Řitka), 15:35, 16:38 (Jíloviště), 17:35 (Spálený Mlýn), 18:45 (Řitka); back from Řitka 13:25, Klínec 14:37, Jíloviště 15:18, Řitka 16:25, Spálený Mlýn 18:11. The Simutrans line ends at Spálený Mlýn, the last stop only 449 serves (Klínec, Líšnice, Řitka and Jíloviště are on 318), every 120 with two slots each way: Mníšek 15:35, 16:38 and Spálený Mlýn 15:30, 16:40. Off the pattern: Mníšek 14:11, 18:45; Spálený Mlýn 13:40, 18:11. Two 318 buses go on at Jíloviště as 449 (15:17 → 15:18, 19:16 → 19:17) and one 449 bus as 318 (17:06 → 17:07), and the 449 buses arriving at Mníšek 13:56 and 14:57 go on as 447 at 14:11 and 15:11: none at a repeating minute, so the lines are typed apart. In the afternoon the 447 and 449 buses change line at Mníšek pod Brdy, náměstí (live map of 15 Dec; PID's vehicle blocks: 449 13:56 → 447 14:11, 449 14:57 → 447 15:11): each bus's afternoon is one Simutrans line, every 480: 449 + 447 (card 449), 447 + 449 (card 447), 447 + 449 16:46 (card 449).",
    "sim": [
     {
      "name": "449",
@@ -1740,8 +1777,7 @@
        "at": [
         "14:35",
         "15:35",
-        "16:38",
-        "17:35"
+        "16:38"
        ]
       },
       {
@@ -1750,12 +1786,11 @@
        "at": [
         "15:30",
         "16:40",
-        "18:11",
         "19:29"
        ]
       }
      ],
-     "why": "Mníšek pod Brdy, náměstí 14:35, 15:35, 16:38 and 17:35 → Líšnice, Spálený Mlýn, Líšnice 15:30, 16:40, 18:11 and 19:29 back: the trips that no 447 bus runs. Every 480."
+     "why": "Mníšek pod Brdy, náměstí 14:35, 15:35 and 16:38 → Líšnice, Spálený Mlýn, Líšnice 15:30, 16:40 and 19:29 back: the trips that no 447 bus runs (their buses come from and go on to 318 at Jíloviště, on the Praha: buses page). Every 480."
     },
     {
      "name": "449 + 447",
@@ -1922,6 +1957,200 @@
      ],
      "why": "One bus's afternoon, as it runs (live map of Tue 15 Dec 2026, bus 1111): 449 12:42 náměstí → Řitka, 449 13:25 Řitka → náměstí, 447 14:11 náměstí → Chouzavá, 447 14:29 Chouzavá → náměstí, 447 14:46 náměstí → OPS Magdaléna, 447 14:52 OPS Magdaléna → náměstí. Every 480, 1 bus.",
      "stop_list": true
+    },
+    {
+     "name": "447 + 449 16:46",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Mníšek pod Brdy, železniční stanice",
+       "at": [
+        "16:46"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 4,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, železniční stanice"
+       ],
+       "window": [
+        "16:46",
+        "16:47"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, železniční stanice",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "16:51"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 4,
+       "stops": [
+        "Mníšek pod Brdy, železniční stanice",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "lay": 1,
+       "window": [
+        "16:51",
+        "16:52"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Líšnice, Spálený Mlýn",
+       "at": [
+        "17:35"
+       ],
+       "lines": [
+        "449"
+       ],
+       "rt": 16,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Čisovice, pod horou",
+        "Čisovice",
+        "Čisovice, u školy",
+        "Čisovice, Bojov, Višňovka",
+        "Čisovice, Bojov",
+        "Čisovice, Bojov, železniční stanice",
+        "Líšnice, Spálený Mlýn"
+       ],
+       "window": [
+        "17:35",
+        "17:36"
+       ]
+      },
+      {
+       "fr": "Líšnice, Spálený Mlýn",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "18:11"
+       ],
+       "lines": [
+        "449"
+       ],
+       "rt": 16,
+       "stops": [
+        "Líšnice, Spálený Mlýn",
+        "Čisovice, Bojov, železniční stanice",
+        "Čisovice, Bojov",
+        "Čisovice, Bojov, Višňovka",
+        "Čisovice, u školy",
+        "Čisovice",
+        "Čisovice, pod horou",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "window": [
+        "18:11",
+        "18:12"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Mníšek pod Brdy, železniční stanice",
+       "at": [
+        "18:30"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 4,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, železniční stanice"
+       ],
+       "window": [
+        "18:30",
+        "18:31"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, železniční stanice",
+       "to": "Mníšek pod Brdy, náměstí",
+       "at": [
+        "18:36"
+       ],
+       "lines": [
+        "447"
+       ],
+       "rt": 4,
+       "stops": [
+        "Mníšek pod Brdy, železniční stanice",
+        "Mníšek pod Brdy, u hřbitova",
+        "Mníšek pod Brdy, Čisovická",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "lay": 2,
+       "window": [
+        "18:36",
+        "18:37"
+       ]
+      },
+      {
+       "fr": "Mníšek pod Brdy, náměstí",
+       "to": "Řitka",
+       "at": [
+        "18:45"
+       ],
+       "lines": [
+        "449"
+       ],
+       "rt": 31,
+       "stops": [
+        "Mníšek pod Brdy, náměstí",
+        "Mníšek pod Brdy, Pražská",
+        "Mníšek pod Brdy, Čisovická",
+        "Čisovice, pod horou",
+        "Čisovice",
+        "Čisovice, u školy",
+        "Čisovice, Bojov, Višňovka",
+        "Čisovice, Bojov",
+        "Čisovice, Bojov, železniční stanice",
+        "Líšnice, Spálený Mlýn",
+        "Klínec",
+        "Líšnice",
+        "Řitka, hlavní silnice",
+        "Řitka"
+       ],
+       "window": [
+        "18:45",
+        "18:46"
+       ]
+      },
+      {
+       "fr": "Řitka",
+       "to": "Mníšek pod Brdy, náměstí",
+       "untimed": true,
+       "rt": 7,
+       "stops": [
+        "Řitka",
+        "Mníšek pod Brdy, náměstí"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "One bus's afternoon, as it runs (live map of Tue 15 Dec 2026, bus 1147): 447 16:46 náměstí → železniční stanice, 447 16:51 železniční stanice → náměstí*, 449 17:35 náměstí → Spálený Mlýn, 449 18:11 Spálený Mlýn → náměstí, 447 18:30 náměstí → železniční stanice, 447 18:36 železniční stanice → náměstí, 449 18:45 náměstí → Řitka. Then empty back to Mníšek pod Brdy, náměstí (about 7 min). (* a timetable trip in a gap the live map did not show) Every 480, 1 bus.",
+     "stop_list": true
     }
    ]
   },
@@ -1963,7 +2192,7 @@
     "Vonoklasy, samoobsluha",
     "Černošice, škola"
    ],
-   "note": "Černošice, železniční zastávka – Karlštejnská – Solopisky – Vonoklasy, chaty – Vonoklasy, samoobsluha, and two school rounds Černošice → Kladenská, Husova → Černošice, škola (12:51, 13:51; back 13:09, 14:09), all by one bus. Out to Vonoklasy hourly at :18; back at uneven minutes (12:39, 13:39, 14:31, 15:56, 16:34, 17:56, 18:57, 19:57). One Simutrans line every 480 on the real minutes; the school rounds are the only service of Černošice, Husova. On 15 Dec the midday bus (9776) also ran 419 between its 664 trips (Sídliště Radotín 12:10 → Černošice, the Mokropsy circle 14:45; everyone gets off at each change): typed apart, it saves a bus (the 14:45 circle is on 419 Mokropsy, card 419).",
+   "note": "Černošice, železniční zastávka – Karlštejnská – Solopisky – Vonoklasy, chaty – Vonoklasy, samoobsluha, and two school rounds Černošice → Kladenská, Husova → Černošice, škola (12:51, 13:51; back 13:09, 14:09), all by one bus. Out to Vonoklasy hourly at :18; back at uneven minutes (12:39, 13:39, 14:31, 15:56, 16:34, 17:56, 18:57, 19:57). One Simutrans line every 480 on the real minutes; the school rounds are the only service of Černošice, Husova. On 15 Dec the midday bus (9776) also ran 419 between its 664 trips (Sídliště Radotín 12:10 → Černošice, the Mokropsy circle 14:45; everyone gets off at each change): typed apart (the 12:10 is line 419 12:10 and the 14:45 circle is on 419 Mokropsy, card 419).",
    "sim": [
     {
      "name": "664",
@@ -2592,8 +2821,8 @@
        "stand": "A1",
        "note": "PID stand A · 10 m south-west",
        "lines": [
+        "338 + 437 ends here",
         "361 → Dobříš :12",
-        "437 ends here",
         "439 ends here",
         "688 → Dobříš"
        ]
@@ -2614,10 +2843,10 @@
        "stand": "B1",
        "note": "PID stand B · 10 m north-east",
        "lines": [
+        "338 + 437 → Štěchovice 15:05",
         "361 ends here",
         "361 → Praha :25",
         "437 + 390 → Štěchovice 13:10",
-        "437 → Štěchovice 15:05",
         "439 → Chotilsko 12:35, 14:35, 16:35, 18:35"
        ]
       },
@@ -2738,6 +2967,7 @@
        "stand": "A",
        "note": "PID stand A · 10 m south",
        "lines": [
+        "338 + 437 → Nový Knín 14:00",
         "360 + 450 → Sedlčany 14:20",
         "360 + 549 → Sedlčany 15:20",
         "360 15:45 → Sedlčany 16:20",
@@ -2746,7 +2976,6 @@
         "361 → Dobříš",
         "361 → Nový Knín",
         "390 → Štěchovice, Třebenice :02",
-        "437 → Nový Knín 14:00",
         "488 ends here"
        ]
       }
@@ -2759,6 +2988,7 @@
        "stand": "B1",
        "note": "PID stand B · 10 m north",
        "lines": [
+        "338 + 437 → Hradištko 13:25",
         "338 ends here",
         "338 → Hradištko",
         "338 → Praha",
@@ -2773,11 +3003,11 @@
        "stand": "B2",
        "note": "",
        "lines": [
+        "338 + 437 ends here",
         "390 Štěchovice → Praha 13:35, 15:35, 17:35, 19:35",
         "390 → Praha :25",
         "437 + 390 ends here",
-        "437 + 390 → Praha 13:55",
-        "437 ends here"
+        "437 + 390 → Praha 13:55"
        ]
       },
       {

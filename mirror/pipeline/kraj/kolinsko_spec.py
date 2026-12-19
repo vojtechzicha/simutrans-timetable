@@ -174,8 +174,8 @@ if sid == 'kolinsko':
                 'the same rounds). One Simutrans line: 662 Klášterní Skalice (card 662).',
                 f'<b>675 and 679 ({PAGE["nymbursko"]})</b> at Kolín, nádraží, both ways, {wr2(pr("679", "675"), pr("675", "679"))}: 679 → 675 {times(pr("679", "675"))}; 675 → 679 {times(pr("675", "679"))}. '
                 'On 15 Dec: 8620 and 8622 (OAD Kolín, courses 702/31 and 702/34) and 1648 (ČSAD POLKOST, course 702/55 on both lines). The 679 buses run every even-hour Cerhenice trip of 675, '
-                f'everyone getting off at Kolín. With those trips 679 would need 2 buses, alone 1, so they are typed apart: 679 on card 679 ({PAGE["nymbursko"]}), '
-                'and the Cerhenice trips and the two 675 → 679 returns are named on card 675.']
+                f'everyone getting off at Kolín. One line would need 2 buses, as many as apart, so they are typed apart: 679 on card 679 ({PAGE["nymbursko"]}), '
+                'the Cerhenice trips as line 675 Cerhenice on card 675; the changes and the two 675 → 679 returns are named there.']
     THROUGH += [H765(),
                 '<b>MHD Kolín 2 → 9</b> at Kolín, nádraží (PID\'s vehicle block; bus 54981 on 15 Dec): Šťáralka 14:10 → nádraží 14:17 as 2, on at 14:18 as 9 by U Vodárny to '
                 'Štítary 14:32, then 2 again from Štítary at 14:37. Typed apart: line 2 is every 20 and its 14:15 slot from Šťáralka has no trip of its own, so this bus '

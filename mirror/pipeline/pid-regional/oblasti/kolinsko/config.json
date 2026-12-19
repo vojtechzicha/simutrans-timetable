@@ -593,7 +593,7 @@
     "Cerhenice, Náměstí Míru",
     "Pečky, železniční stanice"
    ],
-   "note": "Kolín – Nová Ves I – Velim – Cerhenice – Dobřichov – Pečky; in Kolín via divadlo and poliklinika. Kolín leaves hourly at :03, odd hours to Pečky (15:03, 17:03; 13:13 off), even hours only to Cerhenice, Náměstí Míru (14:03, 16:03, 18:03); Pečky :17 even hours (14:17, 16:17, 18:17); from Cerhenice only 17:32. 675 to Pečky every 120. The even-hour Cerhenice trips are run by the 679 buses from Poděbrady, which reach Kolín :58 and go on as 675 at :03, everyone getting off (15 Dec live map: 8620 at 14:03 and 18:03, 1648 at 16:03; 1648 came back at 17:32 and went on as 679 at 18:00). As one line with 679 they would need a bus more, so they are named, not typed. Off the pattern: Kolín 14:03, 16:03, 18:03 → Cerhenice, Cerhenice 17:32 → Kolín, Kolín 13:13 → Pečky.",
+   "note": "Kolín – Nová Ves I – Velim – Cerhenice – Dobřichov – Pečky; in Kolín via divadlo and poliklinika. Kolín leaves hourly at :03, odd hours to Pečky (15:03, 17:03; 13:13 off), even hours only to Cerhenice, Náměstí Míru (14:03, 16:03, 18:03); Pečky :17 even hours (14:17, 16:17, 18:17); from Cerhenice only 17:32. 675 to Pečky every 120. The even-hour Cerhenice trips are run by the 679 buses from Poděbrady, which reach Kolín :58 and go on as 675 at :03, everyone getting off (15 Dec live map: 8620 at 14:03 and 18:03, 1648 at 16:03; 1648 came back at 17:32 and went on as 679 at 18:00). One line with 679 would need 2 buses, as many as apart, so they are their own line, 675 Cerhenice, every 120 (the bus runs back to Kolín empty). Off the pattern: Cerhenice 17:32 → Kolín, Kolín 13:13 → Pečky.",
    "sim": [
     {
      "name": "675",
@@ -615,6 +615,50 @@
       }
      ],
      "why": "Kolín 15:03 → Velim → Cerhenice, Náměstí Míru (15:31) → Dobřichov → Pečky, železniční stanice 15:46, 43 min; Pečky 16:17 → Cerhenice (16:32) → Kolín 16:59, 42 min. 1 bus (waits 31 at Pečky, 4 at Kolín)."
+    },
+    {
+     "name": "675 Cerhenice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Kolín, nádraží",
+       "to": "Cerhenice, Náměstí Míru",
+       "at": [
+        "16:03"
+       ],
+       "only": [
+        "14:03",
+        "16:03",
+        "18:03"
+       ],
+       "rt": 27,
+       "stops": [
+        "Kolín, nádraží",
+        "Kolín, divadlo",
+        "Kolín, náměstí Republiky",
+        "Kolín, Lučební",
+        "Nová Ves I, Ohrada",
+        "Nová Ves I",
+        "Velim, Novoveská",
+        "Velim, Karlova",
+        "Velim, škola",
+        "Velim, Obecní úřad",
+        "Cerhenice, Náměstí Míru"
+       ]
+      },
+      {
+       "fr": "Cerhenice, Náměstí Míru",
+       "to": "Kolín, nádraží",
+       "untimed": true,
+       "rt": 27,
+       "stops": [
+        "Cerhenice, Náměstí Míru",
+        "Kolín, nádraží"
+       ],
+       "empty": true
+      }
+     ],
+     "why": "The even-hour trips: Kolín :03 → Nová Ves I → Velim → Cerhenice, Náměstí Míru (27 min); everyone gets off and the bus runs back to Kolín empty (27 min), as the real buses get back. Every 120, 1 bus (in reality the 679 buses from Poděbrady run them)."
     }
    ]
   },
@@ -1719,7 +1763,7 @@
    "Every 90 through to Veltruby, Na Návsi, the afternoon bus's own round: U Vodárny 13:45, 15:15, 16:45 and Veltruby 14:21, 15:51 exact, 1 bus (±0), Veltruby back on the town line; but the 17:21 from Veltruby has no real trip (the real 17:22 starts at Spálenka), so the 16:00 window has a slot with no trip."
   ]
  ],
- "notes": "PID Kolínsko (okres Kolín, licences 230xxx and MHD Kolín 235001–235009). Timetable: PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (school day, timetable from 13 Dec). Every terminus is treated as a loop (typed = real − 61 mod every). MHD Kolín is a small-town network, done with the same regional method. Seven lines run every 480 on their real rounds (889 Chotutice on its fixed evening round): 460 Radim (the only service of Radim, ObÚ), 660 Doubravčice (Štíhlice), 681 Petrovice (two rounds), MHD Kolín 5 (three rounds), MHD Kolín 6 and 7 (factory shifts at PZKO-TOYOTA), 889 Chotutice (Chotutice). Five lines turn a bus on arrival as the timetable does (889 Chotutice at Kouřim, 681 at Uhlířské Janovice, 698 at Semice, MHD Kolín 3 at Zimní stadion, MHD Kolín 6 at PZKO-TOYOTA): sized with no wait, the typed departure being the real minute − 1; that a bus arriving on the real minute still leaves within the entry's Leave up to (automatic) is an engine question to confirm once. Through-running seen in the 0–5 min chain test, kept as separate lines: 491 ↔ 660 and 660 ↔ 661 at Český Brod (660's :00 departures follow 491's :58 and 661's arrivals, 6 and 8 of 16; 491's :30 departures follow 660's :25 arrivals, 8 of 18), but on the 2 Nov live map 491 ran on 8546 and 8575 and 660 on 1582 and 1597, no shared bus; 535 → 534 at Kolín (:05 → :07, 3 of 8); 702 arrivals at Kolín :58 before 675 :03; 821 ↔ 824 at Ždánice, u Jánů (once); 487 ↔ 790, 795, 455 at Vlašim (3–4 of 9); 661 → 826 at Český Brod (3 of 4); MHD Kolín 4 → MHD Kolín 6 at Retailpark Ovčáry (4 of 4, morning). Buses that run on as another line regularly in the afternoon (PID vehicle blocks and the live map of 15 Dec 2026) are one Simutrans line: 821 + 772 at Horní Kruty (821 Vavřinec), 662 + the 822 Klášterní Skalice round at Kouřim (662 Klášterní Skalice); the 662 Kounice – Mochov trips run on the 354 buses (Praha-východ card 354) and the 675 Cerhenice trips run by 679 buses (named, not one line: it would cost a bus). Other OAD Kolín and POLKOST switches were seen once on 15 Dec (534 → 535, 487 → 821, 824 → 487, 681 → 706). PID Haló (owner, 2 Nov 2026: model a line where it is a place's only 13:00–19:00 service): 888 Českobrodsko and 889 Pečecko run only 20:12–0:42, so no stop of okres Kolín has Haló as its 13:00–19:00 service (stop_lines.json has no 888 / 889 entry). The stops only they serve are on-demand virtual stops (virtuální zastávka) in villages whose other stops are on modelled lines, plus Pečky, Hynkův mlýn (also on 675 at 6:21) and the village of Chotutice, which has no other bus at all: the owner's Haló decision decides it, so it gets 889 Chotutice from 889's fixed evening trips (every 480).",
+ "notes": "PID Kolínsko (okres Kolín, licences 230xxx and MHD Kolín 235001–235009). Timetable: PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (school day, timetable from 13 Dec). Every terminus is treated as a loop (typed = real − 61 mod every). MHD Kolín is a small-town network, done with the same regional method. Seven lines run every 480 on their real rounds (889 Chotutice on its fixed evening round): 460 Radim (the only service of Radim, ObÚ), 660 Doubravčice (Štíhlice), 681 Petrovice (two rounds), MHD Kolín 5 (three rounds), MHD Kolín 6 and 7 (factory shifts at PZKO-TOYOTA), 889 Chotutice (Chotutice). Five lines turn a bus on arrival as the timetable does (889 Chotutice at Kouřim, 681 at Uhlířské Janovice, 698 at Semice, MHD Kolín 3 at Zimní stadion, MHD Kolín 6 at PZKO-TOYOTA): sized with no wait, the typed departure being the real minute − 1; that a bus arriving on the real minute still leaves within the entry's Leave up to (automatic) is an engine question to confirm once. Through-running seen in the 0–5 min chain test, kept as separate lines: 491 ↔ 660 and 660 ↔ 661 at Český Brod (660's :00 departures follow 491's :58 and 661's arrivals, 6 and 8 of 16; 491's :30 departures follow 660's :25 arrivals, 8 of 18), but on the 2 Nov live map 491 ran on 8546 and 8575 and 660 on 1582 and 1597, no shared bus; 535 → 534 at Kolín (:05 → :07, 3 of 8); 702 arrivals at Kolín :58 before 675 :03; 821 ↔ 824 at Ždánice, u Jánů (once); 487 ↔ 790, 795, 455 at Vlašim (3–4 of 9); 661 → 826 at Český Brod (3 of 4); MHD Kolín 4 → MHD Kolín 6 at Retailpark Ovčáry (4 of 4, morning). Buses that run on as another line regularly in the afternoon (PID vehicle blocks and the live map of 15 Dec 2026) are one Simutrans line: 821 + 772 at Horní Kruty (821 Vavřinec), 662 + the 822 Klášterní Skalice round at Kouřim (662 Klášterní Skalice); the 662 Kounice – Mochov trips run on the 354 buses (Praha-východ card 354) and the 675 Cerhenice trips run by 679 buses (one line would need as many buses as apart, so they are line 675 Cerhenice on card 675). Other OAD Kolín and POLKOST switches were seen once on 15 Dec (534 → 535, 487 → 821, 824 → 487, 681 → 706). PID Haló (owner, 2 Nov 2026: model a line where it is a place's only 13:00–19:00 service): 888 Českobrodsko and 889 Pečecko run only 20:12–0:42, so no stop of okres Kolín has Haló as its 13:00–19:00 service (stop_lines.json has no 888 / 889 entry). The stops only they serve are on-demand virtual stops (virtuální zastávka) in villages whose other stops are on modelled lines, plus Pečky, Hynkův mlýn (also on 675 at 6:21) and the village of Chotutice, which has no other bus at all: the owner's Haló decision decides it, so it gets 889 Chotutice from 889's fixed evening trips (every 480).",
  "other_sheets": {
   "praha_bus": {
    "lines": [],
@@ -1817,7 +1861,7 @@
  "sheet_intro": "Licences 230xxx and the Kolín town lines (MHD Kolín 1–9).",
  "sheet_good_to_know": [
   "Seven lines run every 480 on their real rounds, for places with no other bus: 460 Radim, 660 Doubravčice, 681 Petrovice, MHD Kolín 5, 6 and 7 (factory shifts at PZKO-TOYOTA) and 889 Chotutice.",
-  "Buses that run on as another line are one Simutrans line: 821 Vavřinec (821 + 772 at Horní Kruty), 662 Klášterní Skalice (662 + the 822 round at Kouřim). The Kounice – Mochov trips of 662 are on Praha-východ card 354; the Cerhenice trips of 675 are named on card 675 (679 → 675 at Kolín)."
+  "Buses that run on as another line are one Simutrans line: 821 Vavřinec (821 + 772 at Horní Kruty), 662 Klášterní Skalice (662 + the 822 round at Kouřim). The Kounice – Mochov trips of 662 are on Praha-východ card 354; the Cerhenice trips of 675 are line 675 Cerhenice on card 675 (679 → 675 at Kolín named)."
  ],
  "sheet_options": [],
  "stations": [
