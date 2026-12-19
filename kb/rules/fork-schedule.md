@@ -54,6 +54,8 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
 - A vehicle departing a **loop** is set **1 minute before** the real departure, so it clears the loop on time.
   Offset and each Also at become `(real − 1) mod interval`; the interval is unchanged.
 - **Stub and turn-back termini keep the real minute.** Through stops keep the real minute.
+- **The game decides what is a loop, not reality.** Praha Lehovec, Náměstí Bratří Synků and Čechovo náměstí are loops in reality
+  but not in the owner's game, so trams leave them on the real minute (owner, 19 Dec 2026; `praha/assets/termini.json` kind `other`).
 - Every sheet says this visibly and shows the real minutes under the typed values ("real N" subtitles). Work the subtitle out
   from each typed value (+1 at loops), never by listing fit order — that mislabelled patterns wrapping past :00.
 - Trolleybus sheets treat every terminus as a loop (block turns included). Bus sheets (Ostrava, ODIS): all termini −1.

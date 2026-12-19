@@ -222,6 +222,10 @@ import tram_count as TC
 def card_set(r):
     """a card row's typed values, sorted (Offset + Also at)"""
     return sorted(int(x) for x in re.findall(r'\d+', r['offset'] + ' ' + (r['also'] if r['also'] not in ('—', '') else '')))
+def card_rows(z):
+    """tram_count rows of a card: (departure stop, Every, typed values, real minutes)"""
+    return [(r['o'], int(r['every']), card_set(r), sorted(int(x) for x in re.findall(r'\d+', (r['real'] or r['offset']) + ' ' + (r['also_real'] or (r['also'] if r['also'] not in ('—', '') else '')))))
+            for r in z['rows'] if r['every'].isdigit()]
 ENTRIES = {}     # card id -> (head html, [li text]); deleted cards keyed by their old id
 STATUS = {}      # card id -> 'route' / 'values' / 'trams' / 'text' (nothing to type) / 'new' / 'deleted'
 for k, z in NEWF.items():
@@ -240,6 +244,7 @@ for k, z in NEWF.items():
             if so and sn:
                 if [x for x in so if x not in sn]: items.append('stops out: ' + ', '.join(x for x in so if x not in sn))
                 if [x for x in sn if x not in so]: items.append('stops in: ' + ', '.join(x for x in sn if x not in so))
+        vi = len(items)                           # the entry values start here (tram_count may replace them)
         for r0, r in pairs:
             if r0 is None: items.append(f'{r["o"]} → {r["d"]}: new entry, {row_txt(r)}'); continue
             dd = row_diff(r0, r)
@@ -249,13 +254,17 @@ for k, z in NEWF.items():
                 items.append(f'{r["o"]} → {r["d"]} (was to {r0["d"]}): ' + (dd if dd else f'values stay: {row_txt(r)}'))
             elif dd: items.append(f'{r["o"]} → {r["d"]}: {dd}')
         for r0 in gone: items.append(f'{r0["o"]} → {r0["d"]}: delete the entry')
+    # the game against the card (tram_count.py, live snapshot of 19 Dec 2026): a line still counted from midnight gets every timed entry
+    # old -> new instead of the card's value changes (only where the route stays); a line already counted from 01:00 gets each entry that
+    # differs from the card (7 at Lehovec, a no-loop terminus in the owner's game)
+    # (16, deleted for the closure, is still in the game as 100016, counted from midnight: its item says how to retype it)
+    si = TC.shift_item(TC.game_lines('1000', num(z['label'])), card_rows(z))
+    if si and si[0] == 'midnight' and not ok.startswith('x') and not (cl.get('old_route') or cl.get('new_route')) and ok == k: items[vi:] = [si[1]]
+    elif si and (si[0] == 'fix' or ok.startswith('x')): items.append(si[1] if si[0] == 'fix' else 'if your game still has it: ' + si[1])
     ins = sorted(set(z['veh']) - set(a['veh'])); outs = sorted(set(a['veh']) - set(z['veh']))
     if ins: items.append(f'trams in ({len(ins)}), ' + grouped(ins, lambda v: where(v, old_at, GAME, 'from')))
     if outs: items.append(f'trams out ({len(outs)}), ' + grouped(outs, lambda v: where(v, new_at, NEWF, 'to')))
     if ins or outs or ok.startswith('x'): items.append(f'{z["n"]} trams on the line')
-    if not items:                                # a card as built, but the game still counts its offsets from midnight (tram_count.py)
-        si = TC.shift_item(TC.game_lines('1000', num(z['label'])), [(r['o'], int(r['every']), card_set(r)) for r in z['rows'] if r['every'].isdigit()])
-        if si: items.append(si)
     if not items:
         if z['hash'] == a['hash']: continue      # unchanged card: no entry
         items.append('nothing to type: only the note of 12 Oct left the card; values and trams are as in your game')

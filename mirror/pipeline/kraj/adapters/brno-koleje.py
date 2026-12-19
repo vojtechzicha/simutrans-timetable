@@ -56,9 +56,12 @@ def count_shift(rel, sims):
         lines.update(TC.game_lines('6000', int(re.match(r'\d+', s).group(0))))
         for c in SC[s]['rows']:
             ev = b.text_of(c[1]); txt = lambda x: b.text_of(re.sub(r'<small[\s\S]*?</small>', '', x))
+            real = lambda x: ' '.join(re.findall(r'real ([^<]*)</small>', x)) or txt(x)
             if ev.isdigit(): rows.append((b.text_of(re.search(r'<b>([\s\S]*?)</b>', c[0]).group(1)), int(ev),
-                                          sorted(int(x) for x in re.findall(r'\d+', txt(c[2]) + ' ' + txt(c[3])))))
-    return TC.shift_item(lines, rows)
+                                          sorted(int(x) for x in re.findall(r'\d+', txt(c[2]) + ' ' + txt(c[3]))),
+                                          sorted(int(x) for x in re.findall(r'\d+', real(c[2]) + ('' if ';' in real(c[2]) else ' ' + real(c[3]))))))
+    si = TC.shift_item(lines, rows)
+    return si[1] if si else None
 
 def row_html(c):
     """stop entry, every, offset, also at, terminus, leave up to, per hour, match -> Entry | Every | Offset | Also at | Leave up to | Fit"""

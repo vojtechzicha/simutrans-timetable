@@ -852,3 +852,10 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   that changes typed values on built lines is an in-game change, so it needs a change list. Check a rule against the game itself (live
   snapshot or save export), not against the cards. "Built" marks taken from cards say nothing about values typed before the cards
   changed. Found on the way: the game's 23 runs every 32 at Královka, the card every 30 (another design, left to the owner).
+- **19 Dec (later):** "lehovec and namesti bratri synku don't have loops in my game, so they should depart on real minute", then
+  "same with cechovo namesti". These three are `other` in `praha/assets/termini.json`. The 22 Dec state copies unchanged lines word
+  for word from 2026-10-12 (`keep_lines`), so the 12 Oct state is rerun first (`run.py --state 2026-10-12`, which uses
+  `04b_rebase`, never `04_courses`), then 22 Dec. Cards 2, 4, 7 and 12 move by one minute at those termini. `tram_count.py` now
+  reads the card's real minutes: a game entry at real or real − 1 means the line is still counted from midnight (shift every entry),
+  otherwise it lists each entry that differs from the card (7: Lehovec 3 → 4). 16, "build again" on the list, is still in the game
+  as 100016, counted from midnight: its entry says how to retype it. 4 has no timed entry at Čechovo náměstí in the game.

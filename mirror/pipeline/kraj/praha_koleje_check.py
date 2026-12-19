@@ -267,14 +267,19 @@ for ok, g_ in GAME.items():
     hn = NOW[k]; vn, rn = facts(hn); vo = g_['veh']
     ro = [(r['o'], r['d'], r['every'], r['offset'], r['also']) for r in g_['rows']]
     same = (vn.keys() == vo.keys() and rn == ro)
-    # a card as built whose game line still counts its offsets from midnight: the entry's one item is tram_count's (owner, 19 Dec 2026)
-    sh = TC.shift_item(TC.game_lines('1000', int(re.match(r'\D*(\d+)', lab(k, NOW)).group(1))),
-                       [(o, int(ev), sorted(int(x) for x in re.findall(r'\d+', of + ' ' + (al if al not in ('—', '') else ''))))
-                        for o, d, ev, of, al in rn if ev.isdigit()])
-    if same and sh:
-        if e is None or T(sh) not in e: fail(k, 'game counts from midnight, but the entry lacks the 01:00 item', sh)
-        else: n_ent += 1
-        continue
+    # the game against the card (tram_count.py, owner 19 Dec 2026): a line still counted from midnight has the 01:00 item in place of
+    # the card's value changes (same stops and trams); a line counted from 01:00 has an "as on the card" item where an entry differs
+    ro_, _ = rows_old(hn); ints = lambda t: sorted(int(x) for x in re.findall(r'\d+', t if t not in ('—', '') else ''))
+    rr = [(re.split(r'\s*→\s*', r['ent'])[0], int(r['vals'][0]),
+           ints(r['vals'][1].split(' real ')[0] + ' ' + r['vals'][2].split(' real ')[0]),
+           ints((r['vals'][1].split(' real ')[1] if ' real ' in r['vals'][1] else r['vals'][1]) + ' '
+                + (r['vals'][2].split(' real ')[1] if ' real ' in r['vals'][2] else r['vals'][2])))
+          for r in ro_ if r['vals'][0].isdigit()]
+    sh = None if k.startswith('x') else TC.shift_item(TC.game_lines('1000', int(re.match(r'\D*(\d+)', lab(k, NOW)).group(1))), rr)
+    rerouted = [x[:2] for x in rn] != [x[:2] for x in ro] and not ok.startswith('x')    # 9, 10, 11: the entry gives the new values
+    if sh and not (sh[0] == 'midnight' and rerouted) and (e is None or T(sh[1]) not in e): fail(k, 'the game differs from the card, but the entry lacks', sh[1])
+    if sh and sh[0] == 'midnight' and vn.keys() == vo.keys() and [x[:2] for x in rn] == [x[:2] for x in ro]:
+        n_ent += 1; continue
     if same:
         if b.thash(hn) == g_['hash']:
             if e is not None: fail(k, 'unchanged card with an entry')
