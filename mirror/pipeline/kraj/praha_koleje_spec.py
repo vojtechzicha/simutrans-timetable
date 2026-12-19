@@ -16,7 +16,9 @@ In the game: the change list against the game as the owner built it, i.e. the 12
 marks. They are read from the repo's published sheet while its cards still carry those hashes and kept in data/praha-koleje_game.json
 (after the sync the published sheet is the new one). Each card is compared with its card now: route, entries (old → new Every / Offset
 / Also at), trams in / out by fleet number, where each comes from or goes. No save export has the tram lines, so the list compares
-cards. The entries also go to data/praha-koleje_chg.json for the change box on a built card that changed.
+cards. A card as built whose game line still has offsets counted from midnight (every 8; game read from a live snapshot of 19 Dec 2026,
+data/tram-save-2026-12-19.json) gets one entry: each timed entry old -> new (tram_count.py; owner, 19 Dec 2026).
+The entries also go to data/praha-koleje_chg.json for the change box on a built card that changed.
 Sections: this page's own lists (in the game, to check, network state, left out) and the source sheets' own sections, as they are
 (Prague look kept by a copy of their stylesheet, scoped to div.pks)."""
 import html, json, os, re
@@ -216,6 +218,10 @@ def grouped(vs, fn):
     return '; '.join(f'{k}: {", ".join(sp_(x) for x in by[k])}' for k in sorted(by, key=lambda k: (k.endswith('depot'), num(k.split(' ')[-1]))))
 def course_of(v, f): return f['veh'][v]['course']
 
+import tram_count as TC
+def card_set(r):
+    """a card row's typed values, sorted (Offset + Also at)"""
+    return sorted(int(x) for x in re.findall(r'\d+', r['offset'] + ' ' + (r['also'] if r['also'] not in ('—', '') else '')))
 ENTRIES = {}     # card id -> (head html, [li text]); deleted cards keyed by their old id
 STATUS = {}      # card id -> 'route' / 'values' / 'trams' / 'text' (nothing to type) / 'new' / 'deleted'
 for k, z in NEWF.items():
@@ -247,6 +253,9 @@ for k, z in NEWF.items():
     if ins: items.append(f'trams in ({len(ins)}), ' + grouped(ins, lambda v: where(v, old_at, GAME, 'from')))
     if outs: items.append(f'trams out ({len(outs)}), ' + grouped(outs, lambda v: where(v, new_at, NEWF, 'to')))
     if ins or outs or ok.startswith('x'): items.append(f'{z["n"]} trams on the line')
+    if not items:                                # a card as built, but the game still counts its offsets from midnight (tram_count.py)
+        si = TC.shift_item(TC.game_lines('1000', num(z['label'])), [(r['o'], int(r['every']), card_set(r)) for r in z['rows'] if r['every'].isdigit()])
+        if si: items.append(si)
     if not items:
         if z['hash'] == a['hash']: continue      # unchanged card: no entry
         items.append('nothing to type: only the note of 12 Oct left the card; values and trams are as in your game')
@@ -349,7 +358,8 @@ SECTIONS = [
     dict(id='chg', nav='In the game', place='top', html=STYLE +
          '<h2 id="chg">In the game</h2><p class="sub">Trams: the closure Nákladové nádraží Žižkov – Ohrada ended on 18 December 2026. '
          'Lines 7, 9, 10 and 11 return to their routes, 16 runs again, 30 and 37 go; the trams that moved for the closure go back to their lines of 27 September '
-         f'({n_moves} trams change line, {n_depot} go to the depot, {n_back} come back from it). Listed against the tram cards as you built them (no save is checked for the trams). '
+         f'({n_moves} trams change line, {n_depot} go to the depot, {n_back} come back from it). Listed against the tram cards as you built them. '
+         'Most built tram lines also move their offsets to the 01:00 count: your game, checked on 19 December 2026, still counts them from midnight. '
          'Trolleybuses: two changes for 13 December, against the save of 2 December 2026, 19:49. S34: in your save as Os071 [S34]. '
          '<b>X25</b> is the same trips as its card on Praha: buses, which has more buses: one game line, built from there.</p>'
          '<style>ul.chg{margin:0 0 8px;padding-left:20px;max-width:900px}ul.chg>li{margin:6px 0;padding:4px 8px;border-radius:6px}ul.chg>li:target{background:var(--warn-soft)}ul.chg ul{margin:2px 0 0;padding-left:20px}</style>'

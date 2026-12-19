@@ -48,6 +48,18 @@ def schedule(rel):
         cur['rows'].append([c[1] for c in cells])
     _H[key] = out; return out
 
+def count_shift(rel, sims):
+    """the card's 01:00 change-list item where the game still counts its offsets from midnight (tram_count.py; Brno 12, every 14), else None"""
+    import tram_count as TC
+    SC = schedule(rel); rows = []; lines = {}
+    for s in sims:
+        lines.update(TC.game_lines('6000', int(re.match(r'\d+', s).group(0))))
+        for c in SC[s]['rows']:
+            ev = b.text_of(c[1]); txt = lambda x: b.text_of(re.sub(r'<small[\s\S]*?</small>', '', x))
+            if ev.isdigit(): rows.append((b.text_of(re.search(r'<b>([\s\S]*?)</b>', c[0]).group(1)), int(ev),
+                                          sorted(int(x) for x in re.findall(r'\d+', txt(c[2]) + ' ' + txt(c[3])))))
+    return TC.shift_item(lines, rows)
+
 def row_html(c):
     """stop entry, every, offset, also at, terminus, leave up to, per hour, match -> Entry | Every | Offset | Also at | Leave up to | Fit"""
     stop = b.text_of(re.search(r'<b>([\s\S]*?)</b>', c[0]).group(1)); to = b.text_of(b.inner('span', c[0], 'muted'))
@@ -150,4 +162,7 @@ def card(cid, opt, spec, group):
     if per.get('spare'):
         body += f'<details class="nn"><summary>{len(per["spare"])} more, not needed</summary><ul class="vs">{"".join(per["spare"])}</ul></details>'
     data = f'data-src="{E(slug)}#{E(cid)}" data-hash="{E(hs)}"'
-    return b.article(cid, group['mode'], lab, title, E(mix), n, f'{unit} needed', body, data)
+    art = b.article(cid, group['mode'], lab, title, E(mix), n, f'{unit} needed', body, data)
+    sh = count_shift(rel, sims) if group['mode'] == 'tram' else None
+    if sh: art = art.replace('</header>', f'</header><!--chg--><div class="chgbox"><p>Changed since you built it. To type:</p><ul><li>{E(sh)}</li></ul></div><!--/chg-->', 1)
+    return art

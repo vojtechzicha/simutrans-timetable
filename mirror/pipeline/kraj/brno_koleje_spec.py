@@ -7,7 +7,7 @@ from the two pipelines' states of 15 Dec 2026 (../brno/states/2026-12-15.json, .
 ../brno/scripts/gtfs_workday.py and both new_state_2026_12_15.py first, then 03/04/05 of each new state, then brno_koleje_stops.py).
 Every card keeps its source card id (data-src = the source sheet), so the built marks follow. The plan's 27 lines (cr-plan structure.json
 sheets["brno-koleje"]) are all on a card or under Left out; the check proves it."""
-import json, os
+import html, json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE)
 TRAM, TROL = 'brno-tram-fleet-from-29-sep', 'brno-trolleybus-peak-fleet'
 TS = os.path.join('brno', 'data', 'derived', '2026-12-15', 'Brno trams 15 Dec.html')
@@ -64,9 +64,23 @@ def h2(rel, hid, new_id, title=None):
     s = re.sub(r'<h2 id="[^"]*">([\s\S]*?)</h2>', lambda x: f'<h2 id="{new_id}">{title or x.group(1)}</h2>', s, count=1)
     return s.replace('<article class="card depot"', '<article class="depot card"')     # depot lists are not line cards (check.py, tools/lines.mjs)
 
+def _shift():
+    """{card id: the 01:00 item} of the tram cards whose game line still counts its offsets from midnight (tram_count.py, owner 19 Dec 2026)"""
+    import importlib, sys
+    sys.path.insert(0, HERE); A = importlib.import_module('adapters.brno-koleje')
+    out = {}
+    for _, cid, opt in tram_cards():
+        sh = A.count_shift(opt['state'], opt['sims'])
+        if sh: out[cid] = sh
+    return out
+SHIFT = _shift()
 CHG = ('<h2 id="chg">In the game: changes for 15 Dec 2026</h2>'
-       '<p class="sub">Trams (all 11 lines built): <b>nothing to type</b>. The timetable from 13 Dec 2026 has the same afternoon trips on every '
-       'line, so every tram card is the card you built, with its stops now listed. Trolleybuses: none built yet; build them from the cards.</p>')
+       '<p class="sub">Trams (all 11 lines built): the timetable from 13 Dec 2026 has the same afternoon trips on every line, so every tram card '
+       'is the card you built, with its stops now listed. '
+       + (f'{" and ".join(c.split("-")[1] for c in SHIFT)}: offsets to the 01:00 count, as on the card (your game, checked on 19 Dec 2026, '
+          'counts them from midnight). The other tram lines: <b>nothing to type</b>. ' if SHIFT else '<b>Nothing to type.</b> ')
+       + 'Trolleybuses: none built yet; build them from the cards.</p>'
+       + ('<ul class="chg">' + ''.join(f'<li id="chg-{c}"><a href="#{c}"><b>{c.split("-")[1]}</b></a><ul><li>{html.escape(t)}</li></ul></li>' for c, t in SHIFT.items()) + '</ul>' if SHIFT else ''))
 NET = ('<h2 id="network">Timetable</h2>' + ul([
     'Weekday timetable from 13 Dec 2026, read from the IDS JMK timetable of 18 Dec (workday trips; the national timetable has DPMB’s lines '
     'only to 12 Dec). Vehicles as DPMB ran them in the '

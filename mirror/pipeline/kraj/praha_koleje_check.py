@@ -17,6 +17,7 @@
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as b
+import tram_count as TC
 sp = json.load(open(os.path.join(b.HERE, 'sheets', 'praha-koleje.json'), encoding='utf-8'))
 page = open(os.path.join(b.ROOT, sp['output']), encoding='utf-8').read()
 C = {re.search(r'\bid="([^"]+)"', m.group(0)).group(1): b.element(page, m.start(), 'article') for m in re.finditer(r'<article class="card[^"]*" [^>]*>', page)}
@@ -266,6 +267,14 @@ for ok, g_ in GAME.items():
     hn = NOW[k]; vn, rn = facts(hn); vo = g_['veh']
     ro = [(r['o'], r['d'], r['every'], r['offset'], r['also']) for r in g_['rows']]
     same = (vn.keys() == vo.keys() and rn == ro)
+    # a card as built whose game line still counts its offsets from midnight: the entry's one item is tram_count's (owner, 19 Dec 2026)
+    sh = TC.shift_item(TC.game_lines('1000', int(re.match(r'\D*(\d+)', lab(k, NOW)).group(1))),
+                       [(o, int(ev), sorted(int(x) for x in re.findall(r'\d+', of + ' ' + (al if al not in ('—', '') else ''))))
+                        for o, d, ev, of, al in rn if ev.isdigit()])
+    if same and sh:
+        if e is None or T(sh) not in e: fail(k, 'game counts from midnight, but the entry lacks the 01:00 item', sh)
+        else: n_ent += 1
+        continue
     if same:
         if b.thash(hn) == g_['hash']:
             if e is not None: fail(k, 'unchanged card with an entry')

@@ -42,6 +42,10 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
   rates) for every city pipeline. Every flag must be fixed or explained. Known false flags: ORIGIN on entries marked
   `loop: false` (it assumes a loop; e.g. Ostrava bus 41 at Hrabůvka, Poliklinika), and its "approximate" counts include
   automatic fits that hand-set rows replace on the sheet (Ostrava bus `odis.json` fits, the town sheet's `line_overrides`).
+- **The game was typed before that fix** on the Praha and Brno trams (counted from midnight; 19 Dec 2026 live snapshot). The owner
+  keeps 01:00 everywhere: `kraj/tram_count.py` lists old → (old − 60) mod interval for every timed entry of a built tram line until it
+  is retyped. Before changing how values are counted, compare the game itself (live viewer `localhost:13390/api/snapshot.json` or a
+  save export) and put every built line whose typed value moves on the change list.
 - **Fold evenly spaced slots:** never write "every 60, Offset 17, Also at 47" — it is "every 30, Offset 17". A shared interval
   from interleaving must be folded back per row before output.
 

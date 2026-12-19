@@ -33,11 +33,16 @@ for slug, ids in want.items():
         tag = C[cid][0]; src = re.search(r'data-src="([^"]+)"', tag).group(1); hs = re.search(r'data-hash="([^"]+)"', tag).group(1)
         # since 18 Dec 2026 the page keeps its own register (kraj/build.py OWN_REGISTER): the source card is data-from, its hash data-fromhash
         fr = re.search(r'data-from="([^"]+)"', tag); fh = re.search(r'data-fromhash="([^"]+)"', tag)
+        own = re.search(r'data-hash="([^"]+)"', tag).group(1)       # the card's own hash, which the page's register marks hold
         if fr: src, hs = fr.group(1), fh.group(1)
         if src != f'{slug}#{cid}': fail(cid, 'data-src', src)
         mark = (b.REG.get(slug) or {}).get('lines', {}).get(cid)
+        pmark = (b.REG.get('brno-trams-and-trolleybuses') or {}).get('lines', {}).get(cid)    # marks carried to the page (19 Dec 2026)
         if slug == TRAM:
-            if not mark: fail(cid, 'tram line not built in the register?')
+            chg = '<!--chg-->' in C[cid][1]       # a change box (Brno 12: offsets to the 01:00 count, tram_count.py): the mark is meant to turn changed
+            if pmark:
+                if (pmark['hash'] != own) != chg: fail(cid, 'page mark', 'changed without a change box' if not chg else 'change box but the mark stays built', pmark['hash'], own)
+            elif not mark: fail(cid, 'tram line not built in the register?')
             elif mark['hash'] != hs: fail(cid, 'built mark would turn changed', mark['hash'], hs)
 if set(C) != set(want[TRAM]) | set(want[TROL]): fail('extra cards', set(C) - set(want[TRAM]) - set(want[TROL]))
 

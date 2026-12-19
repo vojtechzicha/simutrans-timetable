@@ -838,3 +838,17 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   (152 + 233, no bus more). Rerunning `kraj/roster.py` for one sheet reshuffles buses on lines that did not change (17 on Brno-venkov),
   and these sheets are not recorded, so every line counts as built: keep the published roster.json and add only the new lines' buses,
   taken from a run with every other bus of the kraj passed as `--after`.
+
+## 19 Dec — the 01:00 count never reached the trams in the game
+- **19 Dec:** on the Praha tram card of 7 the owner asked why "real" was so far from Offset (every 8: Offset 3, real 0), then: "that is
+  not how most trams/buses are set in the game ... Previously only real-1 rule was used". A live snapshot of the running game
+  (`http://localhost:13390/api/snapshot/start`, then `/api/snapshot.json`; read-only, about 25 s of work, taken while the game was paused)
+  showed that the 25 Oct fix (every city pipeline to `(real − 60 − 1) mod interval`) had changed the typed values on the Praha and Brno
+  tram cards without a change list. The game kept the old values, counted from midnight: 20 Praha tram lines (every 8) and Brno 12
+  (every 14). Only 7 (just retyped from a change list) and 52 (new) had the 01:00 values. Praha buses (116, 187, 218) and Ostrava buses
+  (40 / 80 / 120 / 160) were already at 01:00 in the game. The owner chose to keep 01:00 everywhere and retype the trams (7 was already done).
+  `kraj/tram_count.py` puts one item per line on In the game: each timed entry, old → (old − 60) mod interval. That keeps the owner's
+  own layout: many loops have an All off entry at real − 1 and the departure entry after it at the real minute. Lessons: a rule fix
+  that changes typed values on built lines is an in-game change, so it needs a change list. Check a rule against the game itself (live
+  snapshot or save export), not against the cards. "Built" marks taken from cards say nothing about values typed before the cards
+  changed. Found on the way: the game's 23 runs every 32 at Královka, the card every 30 (another design, left to the owner).
