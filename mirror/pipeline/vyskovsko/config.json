@@ -781,10 +781,11 @@
        "core_to": "Rousínov, autobusová stanice",
        "via": [
         "Komořany, obecní úřad"
-       ]
+       ],
+       "lay": 2
       }
      ],
-     "why": "Brno – Holubice, GLP Park – Velešovice – Rousínov – Komořany – Podbřežice – Dražovice – Letonice – Bučovice, about 70 minutes each way."
+     "why": "Brno – Holubice, GLP Park – Velešovice – Rousínov – Komořany – Podbřežice – Dražovice – Letonice – Bučovice, about 70 minutes each way. Four buses: at Bučovice the bus waits at least 2 minutes (the timetable turns it in 1 minute)."
     }
    ],
    "anchor": "16:00"
@@ -1092,13 +1093,13 @@
        "at": [
         "14:50"
        ],
-       "lay": 0,
+       "lay": 2,
        "only": [
         "14:50"
        ]
       }
      ],
-     "why": "Bučovice – Slavkov, 21 minutes; the bus turns at Slavkov in the same minute, as in the timetable.",
+     "why": "Bučovice – Slavkov, 21 minutes; the timetable turns the bus at Slavkov in the same minute; with 2 minutes there it takes two buses.",
      "window": [
       "12:00",
       "19:30"
@@ -1367,10 +1368,11 @@
        "knot_at": [
         50
        ],
-       "core_to": "Slavkov u Brna, autobusová stanice"
+       "core_to": "Slavkov u Brna, autobusová stanice",
+       "lay": 2
       }
      ],
-     "why": "Hodějice – Němčany – Slavkov – Šaratice – Otnice – Lovčičky straight through Slavkov (as the 16:47), 56 minutes; Hodějice 44 minutes before Šaratice. Back from Lovčičky 6 minutes before Otnice, through Slavkov, železniční stanice and Němčany, about 70 minutes."
+     "why": "Hodějice – Němčany – Slavkov – Šaratice – Otnice – Lovčičky straight through Slavkov (as the 16:47), 56 minutes; Hodějice 44 minutes before Šaratice. Back from Lovčičky 6 minutes before Otnice, through Slavkov, železniční stanice and Němčany, about 70 minutes. Four buses: at Lovčičky the bus waits at least 2 minutes (the timetable turns it in 1 minute)."
     },
     {
      "name": "630 + 611",
@@ -1735,15 +1737,12 @@
    "core": [
     "Rousínov, autobusová stanice",
     "Rousínov, Vítovice",
-    "Olšany",
-    "Rousínov, Slavíkovice",
-    "Rousínov, Kroužek",
-    "Rousínov, Čechyně, náves"
+    "Olšany"
    ],
-   "note": "Rousínov – Vítovice and Rousínov – Habrovany – Olšany. One bus runs Rousínov – Vítovice every hour (:05, back :17) until 16:17 and then Rousínov – Olšany by Vítovice (16:35, 17:35; back 17:07, 18:07). It stands at the bus station 13:27 – 14:05 and 15:27 – 16:05, just when the town loop 732 runs (13:40 – 14:00, 15:45 – 15:55, same operator, no other bus there), so it runs 732 too: one bus instead of two. The other bus runs from Olšany: 13:07 and 15:17 round Rousínov, škola to Slavíkovice and back, 14:17 and 16:17 to Rousínov and 14:35 back. Each bus is one Simutrans line.",
+   "note": "Rousínov – Vítovice and Rousínov – Habrovany – Olšany. One bus runs Rousínov – Vítovice every hour (:05, back :17) until 16:17 and then Rousínov – Olšany by Vítovice (16:35, 17:35; back 17:07, 18:07). In the timetable it stands at the bus station 13:27 – 14:05 and 15:27 – 16:05, when the town line 732 runs (13:40 – 14:00, 15:45 – 15:55, same operator), so the real bus may run 732 too; no IDS JMK vehicle block links those afternoon trips (everyone changes), and joined they need 4 buses with 2-minute turns, apart 4 too (731 one, 732 three), so the lines are apart (card of 732). The other bus runs from Olšany: 13:07 and 15:17 round Rousínov, škola to Slavíkovice and back, 14:17 and 16:17 to Rousínov and 14:35 back. Each bus is one Simutrans line.",
    "sim": [
     {
-     "name": "731 + 732",
+     "name": "731",
      "every": 480,
      "legs": [
       {
@@ -1768,47 +1767,6 @@
       },
       {
        "fr": "Rousínov, autobusová stanice",
-       "to": "Rousínov, Kroužek",
-       "at": [
-        "13:40"
-       ],
-       "lines": [
-        "732"
-       ],
-       "only": [
-        "13:40"
-       ]
-      },
-      {
-       "fr": "Rousínov, Kroužek",
-       "to": "Rousínov, Čechyně, náves",
-       "at": [
-        "13:45"
-       ],
-       "lines": [
-        "732"
-       ],
-       "lay": 0,
-       "only": [
-        "13:45"
-       ]
-      },
-      {
-       "fr": "Rousínov, Čechyně, náves",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "13:55"
-       ],
-       "lines": [
-        "732"
-       ],
-       "lay": 0,
-       "only": [
-        "13:55"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
        "to": "Rousínov, Vítovice",
        "at": [
         "14:05"
@@ -1845,33 +1803,6 @@
        ],
        "only": [
         "15:17"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Rousínov, Kroužek",
-       "at": [
-        "15:45"
-       ],
-       "lines": [
-        "732"
-       ],
-       "only": [
-        "15:45"
-       ]
-      },
-      {
-       "fr": "Rousínov, Kroužek",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "15:50"
-       ],
-       "lines": [
-        "732"
-       ],
-       "lay": 0,
-       "only": [
-        "15:50"
        ]
       },
       {
@@ -1935,7 +1866,7 @@
        ]
       }
      ],
-     "why": "The Vítovice bus: Rousínov 13:05 to Vítovice and back 13:17; 13:40 round 732 (Kroužek 13:45, Čechyně, náves 13:55, back 14:00); 14:05 and 15:05 to Vítovice and back at :17; 15:45 to Kroužek as 732 and back 15:50; 16:05 to Vítovice and back 16:17; Rousínov 16:35 by Vítovice to Olšany, Olšany 17:07 to Rousínov, Rousínov 17:35 to Olšany and Olšany 18:07 back by Vítovice. Everyone gets off at the bus station where the number changes.",
+     "why": "The Vítovice bus: Rousínov 13:05, 14:05, 15:05 and 16:05 to Vítovice and back at :17; Rousínov 16:35 by Vítovice to Olšany, Olšany 17:07 to Rousínov, Rousínov 17:35 to Olšany and Olšany 18:07 back by Vítovice. One bus.",
      "window": [
       "12:00",
       "19:30"
@@ -2050,8 +1981,147 @@
     "Rousínov, Kroužek",
     "Rousínov, Čechyně, náves"
    ],
-   "note": "A small loop in Rousínov: the bus station – Rousínovec – Kroužek – Čechyně, náves. Afternoon: 13:40 round Kroužek and Čechyně (back 14:00), 15:45 to Kroužek and back (15:55). Kroužek, Rousínovec and Čechyně, náves have no other bus. It is run by the 731 bus to Vítovice and is on the card of 731.",
-   "sim": []
+   "note": "A small town line in Rousínov: the bus station – Rousínovec – Kroužek – Čechyně, náves. Afternoon: 13:40 to Kroužek, on 13:45 to Čechyně, náves, back 13:55 (the bus station 14:00); 15:45 to Kroužek and back 15:50. Kroužek, Rousínovec and Čechyně, náves have no other bus. In the timetable one bus turns at Kroužek and Čechyně in the same minute, back the way it came, and no IDS JMK feed link shows it; with 2-minute turns the five trips take three buses (each its own Simutrans line, with runs without passengers). In the timetable the 731 Vítovice bus is free for these trips (card of 731); joined they need as many buses as apart, so the lines are apart.",
+   "sim": [
+    {
+     "name": "732",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Rousínov, autobusová stanice",
+       "to": "Rousínov, Kroužek",
+       "at": [
+        "13:40"
+       ],
+       "only": [
+        "13:40"
+       ]
+      },
+      {
+       "fr": "Rousínov, Kroužek",
+       "to": "Rousínov, autobusová stanice",
+       "untimed": true,
+       "rt": 5,
+       "stops": [
+        "Rousínov, Kroužek",
+        "Rousínov, autobusová stanice"
+       ],
+       "note": "empty, no stops on the way"
+      },
+      {
+       "fr": "Rousínov, autobusová stanice",
+       "to": "Rousínov, Kroužek",
+       "at": [
+        "15:45"
+       ],
+       "only": [
+        "15:45"
+       ]
+      },
+      {
+       "fr": "Rousínov, Kroužek",
+       "to": "Rousínov, autobusová stanice",
+       "untimed": true,
+       "rt": 5,
+       "stops": [
+        "Rousínov, Kroužek",
+        "Rousínov, autobusová stanice"
+       ],
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "Bus station 13:40 to Kroužek, back to the bus station without passengers, 15:45 to Kroužek, then back without passengers. One bus.",
+     "window": [
+      "12:00",
+      "19:30"
+     ]
+    },
+    {
+     "name": "732 B",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Rousínov, Kroužek",
+       "to": "Rousínov, Čechyně, náves",
+       "at": [
+        "13:45"
+       ],
+       "only": [
+        "13:45"
+       ]
+      },
+      {
+       "fr": "Rousínov, Čechyně, náves",
+       "to": "Rousínov, Kroužek",
+       "untimed": true,
+       "rt": 10,
+       "stops": [
+        "Rousínov, Čechyně, náves",
+        "Rousínov, Kroužek"
+       ],
+       "note": "empty, no stops on the way (by the bus station)"
+      },
+      {
+       "fr": "Rousínov, Kroužek",
+       "to": "Rousínov, autobusová stanice",
+       "at": [
+        "15:50"
+       ],
+       "only": [
+        "15:50"
+       ]
+      },
+      {
+       "fr": "Rousínov, autobusová stanice",
+       "to": "Rousínov, Kroužek",
+       "untimed": true,
+       "rt": 5,
+       "stops": [
+        "Rousínov, autobusová stanice",
+        "Rousínov, Kroužek"
+       ],
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "Kroužek 13:45 to Čechyně, náves, back to Kroužek without passengers, 15:50 to the bus station, then to Kroužek without passengers. One bus.",
+     "window": [
+      "12:00",
+      "19:30"
+     ]
+    },
+    {
+     "name": "732 C",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Rousínov, Čechyně, náves",
+       "to": "Rousínov, autobusová stanice",
+       "at": [
+        "13:55"
+       ],
+       "only": [
+        "13:55"
+       ]
+      },
+      {
+       "fr": "Rousínov, autobusová stanice",
+       "to": "Rousínov, Čechyně, náves",
+       "untimed": true,
+       "rt": 5,
+       "stops": [
+        "Rousínov, autobusová stanice",
+        "Rousínov, Čechyně, náves"
+       ],
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "Čechyně, náves 13:55 to the bus station (14:00), then back to Čechyně without passengers. One bus.",
+     "window": [
+      "12:00",
+      "19:30"
+     ]
+    }
+   ]
   },
   "750": {
    "core": [
@@ -2514,7 +2584,7 @@
     "Vyškov, autobusové nádraží",
     "Lysovice, obecní úřad"
    ],
-   "note": "Vyškov – Rostěnice-Zvonovice – Lysovice, one bus: Vyškov 14:05, 15:05, 16:35, 18:35, Lysovice 13:05, 14:35, 15:35, 16:55.",
+   "note": "Vyškov – Rostěnice-Zvonovice – Lysovice, one bus (two in the game, one turn at Lysovice being too short): Vyškov 14:05, 15:05, 16:35, 18:35, Lysovice 13:05, 14:35, 15:35, 16:55.",
    "sim": [
     {
      "name": "751",
@@ -2545,7 +2615,7 @@
         "15:35",
         "16:55"
        ],
-       "lay": 0,
+       "lay": 2,
        "only": [
         "13:05",
         "14:35",
@@ -2554,7 +2624,7 @@
        ]
       }
      ],
-     "why": "Vyškov – Lysovice, 20 minutes; the real trips.",
+     "why": "Vyškov – Lysovice, 20 minutes; the real trips. The 16:55 from Lysovice leaves in the minute the bus arrives; with 2 minutes there it takes two buses.",
      "window": [
       "12:00",
       "19:30"
@@ -2603,7 +2673,7 @@
         "15:43",
         "17:13"
        ],
-       "lay": 0,
+       "lay": 2,
        "only": [
         "13:02",
         "14:43",
@@ -2613,7 +2683,7 @@
        ]
       }
      ],
-     "why": "Vyškov – Vážany through Boškůvky, 28 minutes; back without Boškůvky, 22 minutes; the real trips.",
+     "why": "Vyškov – Vážany through Boškůvky, 28 minutes; back without Boškůvky, 22 minutes; the real trips. At Vážany the 15:09 leaves in the minute the 14:41 arrives; with 2 minutes there it takes three buses.",
      "window": [
       "12:00",
       "19:30"
@@ -3148,7 +3218,7 @@
         "15:50",
         "17:20"
        ],
-       "lay": 0,
+       "lay": 2,
        "only": [
         "12:45",
         "14:00",
@@ -3157,7 +3227,7 @@
        ]
       }
      ],
-     "why": "Bučovice – Rašovice, about 20 minutes; the real trips.",
+     "why": "Bučovice – Rašovice, about 20 minutes; the real trips. The 14:00 from Rašovice leaves in the minute the bus arrives; with 2 minutes there it takes two buses.",
      "window": [
       "12:00",
       "19:30"
@@ -3596,7 +3666,7 @@
        "at": [
         "14:32"
        ],
-       "lay": 0,
+       "lay": 2,
        "only": [
         "14:32"
        ]
@@ -3644,7 +3714,7 @@
        ]
       }
      ],
-     "why": "The other bus: Koryčany 13:20 to Bohdalice; empty to Nesovice; 14:22 to Nemotice and back 14:32; Nesovice 16:39 to Bohdalice; 16:56 to Koryčany; 18:20 to Nemotice, železniční stanice and back 18:31.",
+     "why": "The other bus: Koryčany 13:20 to Bohdalice; empty to Nesovice; 14:22 to Nemotice and back 14:32 (the timetable turns it there in the same minute; with 2 minutes the line takes two buses); Nesovice 16:39 to Bohdalice; 16:56 to Koryčany; 18:20 to Nemotice, železniční stanice and back 18:31.",
      "window": [
       "12:00",
       "19:30"
@@ -3863,7 +3933,7 @@
        ]
       }
      ],
-     "why": "One bus: poliklinika 13:15 to Pustiměřská, back 14:12 as 742; 14:40 to Fritzmeier, back 15:10; 15:40 to Fritzmeier, back 16:10; 17:15 to Remagg, back 17:42.",
+     "why": "One bus: poliklinika 13:15 to Pustiměřská, back 14:12 as 742; 14:40 to Fritzmeier, back 15:10; 15:40 to Fritzmeier, back 16:10; 17:15 to Remagg, back 17:42. A switching join (no IDS JMK vehicle block where the number changes, everyone changes): joined 2 buses with 741 + 742 B, apart 4 (741 two, 742 two), counted with 2-minute turns, so joined.",
      "window": [
       "12:00",
       "19:30"
@@ -3954,7 +4024,7 @@
        "note": "empty, no passengers"
       }
      ],
-     "why": "The other bus: the bus station 13:40 to Pustiměřská, back 14:25 as 742; poliklinika 15:10 to Fritzmeier, back 15:40; 16:20 to Fritzmeier, back 17:10; then empty to the bus station.",
+     "why": "The other bus: the bus station 13:40 to Pustiměřská, back 14:25 as 742; poliklinika 15:10 to Fritzmeier, back 15:40; 16:20 to Fritzmeier, back 17:10; then empty to the bus station. A switching join (no IDS JMK vehicle block where the number changes, everyone changes): joined 2 buses with 741 + 742, apart 4 (741 two, 742 two), counted with 2-minute turns, so joined.",
      "window": [
       "12:00",
       "19:30"
@@ -4139,7 +4209,7 @@
   [
    "630",
    "630 every 60 has slots with no bus: Šaratice 18:31 towards Lovčičky (Hodějice 17:47), Hodějice 18:47 (the 19:31 at Šaratice starts at Slavkov), Otnice 13:50 and 17:50 towards Hodějice (Lovčičky 13:44, 17:44).",
-   "type the real through buses only (5 + 5 at Šaratice and Otnice on a 480 cycle): 4 buses instead of 3."
+   "type the real through buses only (5 + 5 at Šaratice and Otnice on a 480 cycle): 4 buses (counted with the old same-minute turns), as many as the every-60 line now needs with 2 minutes at Lovčičky."
   ],
   [
    "156",

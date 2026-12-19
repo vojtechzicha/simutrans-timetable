@@ -201,9 +201,11 @@ line(CUR, [SV, 'Deblín, obecní úřad', DEB, 'Přibyslavice', 'Velká Bíteš,
      leg(SV, DEB, '12:43', notvia=['Přibyslavice', 'Křoví, II', VB]), leg(DEB, SV, '13:01', notvia=['Přibyslavice', VB]), leg(SV, DEB, '13:13', notvia=['Přibyslavice', 'Křoví, II', VB]),
      leg(DEB, SV, '13:51', notvia=['Přibyslavice', VB]), empty(SV, 'Deblín, obecní úřad', 8, 'empty to Deblín, obecní úřad, no stops, 8 minutes as the trips (assumed link)'),
      one('Deblín, obecní úřad', VB, '17:52'), one(VB, DEB, '18:22'), one(DEB, SV, '19:01'), window=['12:30', '19:30']),
- sim('411 Velká Bíteš', 480, 'One bus, as the 28 Sep working runs it: Velká Bíteš, náměstí 12:52 (from škola 12:50) through Přibyslavice to Svatoslav, 13:15 back to Velká Bíteš, náměstí (on to PBS), 14:17 (from PBS 14:11) to Svatoslav, 14:40 to Křoví, II and on round to Deblín (14:49; assumed link, 0 minutes), then the shuttle Deblín 15:01, Svatoslav 15:13, Deblín 15:21, Svatoslav 15:43, Deblín 16:01, Svatoslav 16:43, and the 17:01 from Deblín by Svatoslav, Pánov and Křoví to Velká Bíteš, náměstí. The links Křoví 14:49 – Deblín 15:01 – and Deblín 15:21 are 0-minute turns the working does not show (assumed).',
-     one(VB, SV, '12:52'), one(SV, VB, '13:15'), one(VB, SV, '14:17'), one(SV, 'Křoví, II', '14:40'), one('Křoví, II', DEB, '14:49', lay=0), one(DEB, SV, '15:01', lay=0),
-     one(SV, DEB, '15:13'), one(DEB, SV, '15:21', lay=0), one(SV, DEB, '15:43'), one(DEB, SV, '16:01'), one(SV, DEB, '16:43'), one(DEB, VB, '17:01'), window=['12:30', '17:30']))
+ sim('411 Velká Bíteš', 480, 'As the 28 Sep working runs it: Velká Bíteš, náměstí 12:52 (from škola 12:50) through Přibyslavice to Svatoslav, 13:15 back to Velká Bíteš, náměstí (on to PBS), 14:17 (from PBS 14:11) to Svatoslav, 14:40 to Křoví, II and on round to Deblín (14:49, one IDS JMK vehicle block, 0 minutes), then Deblín 15:21, Svatoslav 15:43, Deblín 16:01, Svatoslav 16:43, and the 17:01 from Deblín by Svatoslav, Pánov and Křoví to Velká Bíteš, náměstí. The bus reaches Deblín at 15:01, too late to leave again at 15:01: the 15:01 and the 15:13 back from Svatoslav are a second bus (411 Deblín).',
+     one(VB, SV, '12:52'), one(SV, VB, '13:15'), one(VB, SV, '14:17'), one(SV, 'Křoví, II', '14:40'), one('Křoví, II', DEB, '14:49', lay=0),
+     one(DEB, SV, '15:21'), one(SV, DEB, '15:43'), one(DEB, SV, '16:01'), one(SV, DEB, '16:43'), one(DEB, VB, '17:01'), window=['12:30', '17:30']),
+ sim('411 Deblín', 480, 'Deblín 15:01 to Svatoslav, back 15:13: the bus of the 14:49 from Křoví reaches Deblín at 15:01 and turns in no less than 2 minutes.',
+     one(DEB, SV, '15:01'), one(SV, DEB, '15:13'), window=['14:30', '15:30']))
 
 CUR = '163'; TIS = 'Tišnov, železniční stanice'
 line(CUR, [TIS, 'Dolní Loučky, škola', 'Níhov', VB],
@@ -213,7 +215,7 @@ line(CUR, [TIS, 'Dolní Loučky, škola', 'Níhov', VB],
 
 CUR = '153'; VVB = 'Veverská Bítýška, náměstí'
 line(CUR, [IVA, 'Oslavany, Padochov, závod', ZAS, 'Říčany', VVB, TIS],
- 'Ivančice – Oslavany – Zbýšov – Zastávka – Rosice – Říčany – Veverské Knínice – Veverská Bítýška – Chudčice – Sentice – Hradčany – Tišnov. Out of Ivančice every hour to Tišnov (12:00 to 16:00, round by Veverské Knínice; the 13:00 straight); back from Tišnov 13:16 and 15:16 straight, 14:06 round by Veverské Knínice, 16:06 to Zastávka only. More buses go to Tišnov than come back, so the line is typed at the real minutes as the buses run (IDS JMK vehicle working of 28 Sep 2026): the 12:00, 13:00 and 16:00 come back at 14:06, 15:16 and 13:16 (two road each way: the stop lists are those of the majority, round by Veverské Knínice out and straight back); the 14:00 comes back 16:06 to Zastávka and 18:19 to Ivančice. Off the pattern: the 15:00 from Ivančice (the bus ends at Tišnov), short trips Ivančice – Zastávka (17:00), Ivančice – Říčany and Tišnov – Veverská Bítýška, all on the stops of this line. The Tišnov – Čebín trips (12:46, 13:46) run on at Čebín as 321 to Skalička: on the card of 321.',
+ 'Ivančice – Oslavany – Zbýšov – Zastávka – Rosice – Říčany – Veverské Knínice – Veverská Bítýška – Chudčice – Sentice – Hradčany – Tišnov. Out of Ivančice every hour to Tišnov (12:00 to 16:00, round by Veverské Knínice; the 13:00 straight); back from Tišnov 13:16 and 15:16 straight, 14:06 round by Veverské Knínice, 16:06 to Zastávka only. More buses go to Tišnov than come back, so the line is typed at the real minutes as the buses run (IDS JMK vehicle working of 28 Sep 2026): the 12:00, 13:00 and 16:00 come back at 14:06, 15:16 and 13:16 (two road each way: the stop lists are those of the majority, round by Veverské Knínice out and straight back); the 14:00 comes back 16:06 to Zastávka and 18:19 to Ivančice. Off the pattern: the 15:00 from Ivančice (the bus ends at Tišnov), short trips Ivančice – Zastávka (17:00), Zastávka – Říčany (13:07), Zastávka – Ivančice (13:19, 17:19), Ivančice – Říčany and Tišnov – Veverská Bítýška (17:51), all on the stops of this line. The Tišnov – Čebín trips (12:46, 13:46) run on at Čebín as 321 to Skalička: on the card of 321.',
  sim('153', 480, 'Ivančice – Tišnov, 111 minutes round by Veverské Knínice, at 12:00, 13:00 (straight, 96 minutes) and 16:00; back 98 minutes straight at 13:16 and 15:16, and 14:06 round by Veverské Knínice. Three buses.',
      leg(IVA, TIS, ['12:00', '13:00', '16:00'], stops_via=['Veverské Knínice, horní konec']), leg(TIS, IVA, ['13:16', '14:06', '15:16'], sp=17), window=['12:00', '17:00']),
  sim('153 Zastávka', 480, 'One bus: Ivančice 14:00 to Tišnov round by Veverské Knínice, back 16:06 through Veverská Bítýška and Říčany to Zastávka, 18:19 to Ivančice.',
@@ -261,9 +263,14 @@ CUR = '511'; BOB = 'Modřice, Bobrava, střed'
 line(CUR, [MZ, BOB, 'Rajhrad, železniční stanice', 'Syrovice', 'Popovice'],
  'Modřice, železniční stanice – Bobrava shuttles at 13:05, 14:05, 16:05 and 18:05 (back :18), and two rounds Rajhrad – Syrovice – Popovice – Rajhrad (12:58, 14:15). The 15:11 Modřice, Agropodnik – smyčka is off the pattern. The 14:37 from Popovice runs on at Rajhrad as 514 to Opatovice (IDS JMK vehicle blocks of 28 Sep 2026, the same trips on 15 Dec); that 514 trip is a slot of 514, so it stays on 514.',
  sim('511', 480, 'Modřice, železniční stanice – Bobrava, střed, 13 minutes, at 13:05, 14:05 and 16:05; back 9 minutes at 13:18, 14:18 and 16:18. One bus. The 18:05 is off the pattern (no trip back).', leg(MZ, BOB, ['13:05', '14:05', '16:05']), leg(BOB, MZ, ['13:18', '14:18', '16:18'], lay=0), window=['13:00', '16:30']),
- sim('511 Popovice', 480, 'The two afternoon rounds of one bus, as they run: Rajhrad, železniční stanice 12:58 – Syrovice, 13:05 Syrovice – Popovice, 13:22 Popovice – Rajhrad, hospic; 14:15 Rajhrad, hospic – Syrovice, 14:20 Syrovice – Popovice, 14:37 Popovice – Rajhrad, železniční stanice. Popovice has no other line.',
-     leg('Rajhrad, železniční stanice', 'Syrovice', '12:58'), leg('Syrovice', 'Popovice', '13:05', lay=0), leg('Popovice', 'Rajhrad, hospic', '13:22', lay=0, notvia=['Rajhrad, železniční stanice']),
-     leg('Rajhrad, hospic', 'Syrovice', '14:15', starts=True), leg('Syrovice', 'Popovice', '14:20', lay=0), leg('Popovice', 'Rajhrad, železniční stanice', '14:37', lay=0), window=['12:30', '15:00']))
+ sim('511 Popovice', 480, 'The two afternoon rounds Rajhrad – Syrovice – Popovice – Rajhrad, which the timetable runs with one bus turning at Syrovice and Popovice in the same minute; with 2 minutes there they take two buses: this one Rajhrad, železniční stanice 12:58 – Syrovice, then without passengers to Popovice for 13:22 – Rajhrad, hospic, without passengers to Syrovice for 14:20 – Popovice, and without passengers to Rajhrad, železniční stanice. Popovice has no other line.',
+     leg('Rajhrad, železniční stanice', 'Syrovice', '12:58'), empty('Syrovice', 'Popovice', 12, 'empty, no stops on the way (about 12 minutes by Rajhrad, estimated)'),
+     leg('Popovice', 'Rajhrad, hospic', '13:22', notvia=['Rajhrad, železniční stanice']), empty('Rajhrad, hospic', 'Syrovice', 5, 'empty, no stops on the way'),
+     leg('Syrovice', 'Popovice', '14:20'), empty('Popovice', 'Rajhrad, železniční stanice', 6, 'empty, no stops on the way'), window=['12:30', '15:00']),
+ sim('511 Popovice B', 480, 'The second bus of the two rounds: Syrovice 13:05 – Popovice, without passengers to Rajhrad, hospic for 14:15 – Syrovice, without passengers to Popovice for 14:37 – Rajhrad, železniční stanice, then without passengers to Syrovice.',
+     leg('Syrovice', 'Popovice', '13:05'), empty('Popovice', 'Rajhrad, hospic', 7, 'empty, no stops on the way'),
+     leg('Rajhrad, hospic', 'Syrovice', '14:15', starts=True), empty('Syrovice', 'Popovice', 12, 'empty, no stops on the way (about 12 minutes by Rajhrad, estimated)'),
+     leg('Popovice', 'Rajhrad, železniční stanice', '14:37'), empty('Rajhrad, železniční stanice', 'Syrovice', 7, 'empty, no stops on the way'), window=['12:30', '15:00']))
 
 CUR = '513'; JM = 'Jezeřany-Maršovice, točna'
 line(CUR, [MZ, 'Syrovice', 'Medlov', JM],
@@ -532,5 +539,58 @@ for k, t in COACH_LATER.items():
     for t_ in T.get(k, []):              # its stops that no other line serves in the afternoon get the reason on the Left out list
         for s_ in t_['S']: c.setdefault('coverage_exceptions', {}).setdefault(s_, 'A stop of %s, which is held back (below); no other line of this sheet stops here.' % COACH_NAME[k])
 c['lines'] = LINES
+# the wording of a designed extra bus (kraj/roster.py reads it): 302's recorded DPMB buses are used, 7537 on 302 and 7539 on a Brno buses card
+c['extra_bus_why'] = {'302 U Luhu': 'extra bus: the DPMB buses recorded on 302 are used (7537 on 302, 7539 on a Brno buses card) and {op} has no free bus '
+                                    'left in the register, so one designed bus: one more {ty}, its commonest type'}
+# Card texts after the 2-minute turns (19 Dec 2026): the bus counts and the same-minute turns the cards named
+TXT2 = {
+ ('151', '151 Kobylnice'): [('The bus turns at Kobylnice in the same minute, as in the timetable.', 'The timetable turns the bus at Kobylnice in the same minute; with 2 minutes there the line takes two buses.'), (' One bus.', '')],
+ ('154', '154 Medlov'): [('the bus turns at Medlov in the same minute, as in the timetable.', 'the timetable turns the bus at Medlov in the same minute; with 2 minutes there the line takes two buses.'), (' One bus.', '')],
+ ('350', '350'): [('Řikonín 17:45 to Milešín. One bus, every real trip as it runs.', 'Řikonín 17:45 to Milešín. Every real trip as it runs; the 15:45 leaves Řikonín in the minute the 15:24 from Borovník arrives, so with 2 minutes there the line takes two buses.')],
+ ('350', None): [('one bus, typed as it runs in the afternoon', 'typed as one bus runs it in the afternoon (two in the game: the bus turns at Řikonín at 15:45 in the same minute)')],
+ ('404', '404 + 510'): [('The bus stays at Radostice 11 minutes on the way out and leaves at once on the way back, as the real one does.', 'The bus stays at Radostice 11 minutes on the way out; on the way back the timetable has it leave at once (one vehicle block at 14:29 and 17:29, not at 15:29 and 16:29), and with 2 minutes there the line takes four buses.'), (' Three buses.', ' Four buses.')],
+ ('411', None): [('Two buses, typed as they run', 'Three buses, typed as they run (the third for the Deblín 15:01 and its 15:13 back)')],
+ ('423', '423 Mohelno'): [('One bus: Rosice, Kamínky 13:05', 'As one bus runs it: Rosice, Kamínky 13:05'), ('', ' It reaches Tetčice at 18:12, the minute it should leave again, so with 2 minutes there the line takes two buses.')],
+ ('423', None): [('so the line is typed as its six buses run', 'so the line is typed as its six buses run (seven in the game: one turn at Tetčice is too short)')],
+ ('504', '504'): [(' Two buses.', ' Three buses.')],
+ ('504', None): [('The bus turns at Pohořelice in the same minute, as in the timetable.', 'The timetable turns the bus at Pohořelice in the same minute; with 2 minutes there the line takes three buses.')],
+ ('509', '509 Modřice'): [(' Two buses.', ' Three buses: at CTP DHL the bus waits at least 2 minutes (the typed minutes leave it 1 minute there; the real buses wait half an hour).')],
+ ('710', '710'): [('One bus; it turns at Blažovice at once and at Šlapanice in 2 minutes, as in the timetable.', 'Two buses: the timetable turns one bus at Blažovice at once and at Šlapanice in 2 minutes; with 2 minutes at Blažovice too one bus is not enough.')],
+ ('710', None): [('One bus turning at Blažovice in the same minute.', 'In the timetable one bus turns at Blažovice in the same minute; with 2 minutes there the line takes two.')],
+}
+for (L_, sn_), reps_ in TXT2.items():
+    o_ = LINES[L_] if sn_ is None else next(x for x in LINES[L_]['sim'] if x['name'] == sn_)
+    k_ = 'note' if sn_ is None else 'why'
+    for a_, b_ in reps_:
+        if not a_: o_[k_] += b_; continue
+        assert a_ in o_[k_], (L_, sn_, a_); o_[k_] = o_[k_].replace(a_, b_, 1)
+# Switching joins recounted with 2-minute turns (coordinator round 3, 19 Dec 2026)
+TXT3 = {
+ ('321', '321 + 320'): [('', ' A switching join (no IDS JMK vehicle block where the number changes, everyone changes): joined 3 buses, apart 4 (321 two, 320 two), counted with 2-minute turns, so joined.')],
+ ('321', None): [('As one circuit 3 buses; 321 and 320 apart, each with its trips as they run, would need 4.', 'As one circuit 3 buses; 321 and 320 apart, each with its trips as they run, would need 4 (counted with 2-minute turns).')],
+ ('423', '423 Mohelno'): [('', ' The bus changes number at Javůrek (14:39 → 16:15) and Domašov (17:12 → 17:39) with no IDS JMK vehicle block (everyone changes): joined 2 buses, apart 3 (423 two, 401 one), counted with 2-minute turns, so joined.')],
+}
+for (L_, sn_), reps_ in TXT3.items():
+    o_ = LINES[L_] if sn_ is None else next(x for x in LINES[L_]['sim'] if x['name'] == sn_)
+    k_ = 'note' if sn_ is None else 'why'
+    for a_, b_ in reps_:
+        if not a_: o_[k_] += b_; continue
+        assert a_ in o_[k_], (L_, sn_, a_); o_[k_] = o_[k_].replace(a_, b_, 1)
+# Turns (coordinator ruling, 19 Dec 2026): a turn is at least 2 minutes unless the terminus is a loop the bus runs through or the IDS JMK
+# feed (28 Sep, the same trips on 15 Dec) shows the real bus making it. These departures turned in 0-1 minutes with no such evidence
+# (scratch fixer2/turns.md): they wait at least 2 minutes and the line's bus count follows (05_schedule).
+TURN2 = [
+ ('151', '151 Kobylnice', 1, 'Kobylnice, obecní úřad'),
+ ('154', '154 Medlov', 1, 'Medlov'),
+ ('350', '350', 4, 'Řikonín, železniční stanice'),
+ ('404', '404 + 510', 3, 'Radostice, kostel'),
+ ('423', '423 Mohelno', 5, 'Tetčice, železniční stanice'),
+ ('504', '504', 1, 'Pohořelice, náměstí'),
+ ('509', '509 Modřice', 0, 'Modřice, CTP DHL'),
+ ('710', '710', 1, 'Blažovice, hostinec')]
+for L_, sn_, i_, fr_ in TURN2:
+    g_ = next(x for x in LINES[L_]['sim'] if x['name'] == sn_)['legs'][i_]
+    assert g_['fr'] == fr_ and not g_.get('untimed'), (L_, sn_, i_, g_['fr'])
+    g_['lay'] = 2
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('lines set:', len(LINES), 'Simutrans lines:', sum(len(x['sim']) for x in LINES.values()))

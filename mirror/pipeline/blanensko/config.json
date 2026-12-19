@@ -610,7 +610,7 @@
     "Blansko, Obůrka",
     "Blansko, Klepačov, točna"
    ],
-   "note": "Rounds from the bus station through Sever, out to Těchov until 15:01 (bus station 12:36, 13:41, 14:37) and to Češkovice and Obůrka from 16:36 (16:36, 17:36, 18:39); back to the bus station, where the bus stands about a quarter of an hour, and on to Klepačov, točna and back. One Simutrans line, each bus a Těchov round and later an Obůrka round. The 15:05 – 16:54 round the other way (Klepačov 15:15 to Těchov, back 16:01) is off the pattern.",
+   "note": "Rounds from the bus station through Sever, out to Těchov until 15:01 (bus station 12:36, 13:41, 14:37) and to Češkovice and Obůrka from 16:36 (16:36, 17:36, 18:39); back to the bus station, where the bus stands about a quarter of an hour, and on to Klepačov, točna and back. One Simutrans line, each bus a Těchov round and later an Obůrka round; four buses, as a bus waits at least 2 minutes at Těchov. The 15:05 – 16:54 round the other way (Klepačov 15:15 to Těchov, back 16:01) is off the pattern.",
    "sim": [
     {
      "name": "223",
@@ -668,7 +668,7 @@
         "Blansko, autobusové stanoviště"
        ],
        "rt": 31,
-       "lay": 0
+       "lay": 2
       },
       {
        "fr": "Blansko, autobusové stanoviště",
@@ -793,7 +793,7 @@
        "lay": 0
       }
      ],
-     "why": "One circuit on the real minutes: bus station 12:36, 13:41, 14:37 to Těchov, from Těchov 13:00, 14:05, 15:01 to the bus station (the stand) and on 13:36, 14:36, 15:36 to Klepačov, back 13:45, 14:45, 15:45; bus station 16:36, 17:36, 18:39 to Obůrka, from Obůrka 17:04, 18:01, 19:01, on from the bus station 17:36, 18:36, 19:36 to Klepačov, back 17:45, 18:45, 19:45. The bus turns at Těchov and Klepačov in the same minute. The stand at the bus station is in the middle of the trip, so it is a timing point: typed real − 60 (no − 1). On the two bus station – Klepačov rows the real time printed under each value is one minute late: the real departures are 13:36, 14:36, 15:36 and 17:36, 18:36, 19:36."
+     "why": "One circuit on the real minutes: bus station 12:36, 13:41, 14:37 to Těchov, from Těchov 13:00, 14:05, 15:01 to the bus station (the stand) and on 13:36, 14:36, 15:36 to Klepačov, back 13:45, 14:45, 15:45; bus station 16:36, 17:36, 18:39 to Obůrka, from Obůrka 17:04, 18:01, 19:01, on from the bus station 17:36, 18:36, 19:36 to Klepačov, back 17:45, 18:45, 19:45. The bus runs round the turning loop at Klepačov in the same minute; at Těchov it waits at least 2 minutes (the timetable turns it there in the same minute), so the circuit takes four buses. The stand at the bus station is in the middle of the trip, so it is a timing point: typed real − 60 (no − 1)."
     }
    ]
   },
@@ -1770,7 +1770,7 @@
     "Lipovec",
     "Studnice"
    ],
-   "note": "Blansko – Jedovnice – Krasová – Lipovec – Studnice, about hourly: Blansko 12:43, 13:43, 14:41, 14:43, 15:47, 16:43, 17:43, Studnice 12:22, 13:29, 14:22, 15:20, 16:22, 18:22 (no 17:22). The trips take different roads (Rudice, Vilémovice and Krasová or not; the 14:43 through Rozstání village and Lipovec, točna; the 15:20 past Lipovec, škola; the 14:41 the short road by Kotvrdovice), so each of the four buses is a Simutrans line on its own trips (next departures of the 28 Sep 2026 feed; two links assumed: 12:22 from Studnice → 14:43, 14:22 → 15:47). One line on the real minutes would need 3 buses but types those roads wrong and leaves Rozstání village and Lipovec, škola without a bus; it saves none once they get one. The 18:43 is the bus going home to Studnice. Lipovec, točna through Rozstání: 15:39, back 17:32 (its own line); 16:15 off the pattern. Krasová: 14:19 (a 222 bus from Zborovce running on) and 15:17, back 15:19. Off the pattern also 13:13 to Kotvrdovice and 14:23 from Kotvrdovice.",
+   "note": "Blansko – Jedovnice – Krasová – Lipovec – Studnice, about hourly: Blansko 12:43, 13:43, 14:41, 14:43, 15:47, 16:43, 17:43, Studnice 12:22, 13:29, 14:22, 15:20, 16:22, 18:22 (no 17:22). The trips take different roads (Rudice, Vilémovice and Krasová or not; the 14:43 through Rozstání village and Lipovec, točna; the 15:20 past Lipovec, škola; the 14:41 the short road by Kotvrdovice), so each of the four buses is a Simutrans line on its own trips (next departures of the 28 Sep 2026 feed; two links assumed: 12:22 from Studnice → 14:43, 14:22 → 15:47). One line on the real minutes would need 3 buses but types those roads wrong and leaves Rozstání village and Lipovec, škola without a bus; it saves none once they get one. The 18:43 is the bus going home to Studnice. The 20:18 from Studnice is off the pattern (typed, it would come back at 12:18 with no real bus): the bus of the 16:43 goes back to Blansko without passengers. Lipovec, točna through Rozstání: 15:39, back 17:32 (its own line); 16:15 off the pattern. Krasová: 14:19 (a 222 bus from Zborovce running on) and 15:17, back 15:19. Off the pattern also 13:13 to Kotvrdovice and 14:23 from Kotvrdovice.",
    "sim": [
     {
      "name": "231",
@@ -2505,62 +2505,20 @@
       {
        "fr": "Studnice",
        "to": "Blansko, autobusové stanoviště",
-       "lines": [
-        "231"
-       ],
        "stops": [
         "Studnice",
-        "Kulířov",
-        "Lipovec, Marianín",
-        "Rozstání, čekárna Na stráni",
-        "Rozstání, obchod",
-        "Rozstání, křižovatka Baldovec",
-        "Lipovec, kravín",
-        "Lipovec",
-        "Lipovec, horní konec",
-        "Krásensko, rozcestí 1.0",
-        "Senetářov, MŠ",
-        "Kotvrdovice, horní konec",
-        "Kotvrdovice, žleb",
-        "Kotvrdovice, rozcestí Krasová",
-        "Krasová",
-        "Krasová, dolní konec",
-        "Vilémovice",
-        "Jedovnice, garáže ČAD",
-        "Jedovnice, náměstí",
-        "Jedovnice, chaloupky",
-        "Rudice, rozcestí 2.0",
-        "Blansko, Lažánky, škola",
-        "Blansko, Lažánky",
-        "Blansko, Lažánky, kamnárna",
-        "Blansko, Lažánky, Márovky",
-        "Blansko, Gellhornova rozcestí",
-        "Blansko, Areál ČKD",
-        "Blansko, Arnoštovo údolí",
-        "Blansko, Gellhornova",
         "Blansko, autobusové stanoviště"
        ],
        "rt": 59,
-       "claims": [
-        [
-         "231",
-         54
-        ]
-       ],
-       "at": [
-        "20:18"
-       ],
-       "only": [
-        "20:18"
-       ],
-       "window": [
-        "19:48",
-        "21:48"
-       ],
-       "lay": 3
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "empty": true,
+       "lines": [
+        "231"
+       ]
       }
      ],
-     "why": "Bus station – Lažánky – Jedovnice – Lipovec – Studnice, about an hour; the buses take Rudice, Vilémovice, Krasová or Rozstání village as their own trips do. One bus on its real trips: 13:43 autobusové stanoviště → Studnice, 15:20 Studnice → autobusové stanoviště, 16:43 autobusové stanoviště → Studnice, 20:18 Studnice → autobusové stanoviště. Every link is in the feed."
+     "why": "Bus station – Lažánky – Jedovnice – Lipovec – Studnice, about an hour; the buses take Rudice, Vilémovice, Krasová or Rozstání village as their own trips do. One bus on its real trips: 13:43 autobusové stanoviště → Studnice, 15:20 Studnice → autobusové stanoviště, 16:43 autobusové stanoviště → Studnice; then empty back. Every link is in the feed."
     },
     {
      "name": "231 Lipovec",
@@ -8007,7 +7965,7 @@
         "13:53",
         "15:53"
        ],
-       "lay": 0
+       "lay": 2
       },
       {
        "fr": "Letovice, železniční stanice",
@@ -8063,7 +8021,7 @@
        ]
       }
      ],
-     "why": "Through bus (IDS JMK vehicle block of the 28 Sep 2026 feed; the same trips run on 15 Dec). Boskovice, Sušilova ZŠ II 13:40 as 254 to Třebětín (14:23), back at once to the Letovice railway station and on at 14:30 as 255 through Svitávka to Boskovice, 17. listopadu (14:57); then empty to Sušilova."
+     "why": "Through bus (IDS JMK vehicle block of the 28 Sep 2026 feed; the same trips run on 15 Dec). Boskovice, Sušilova ZŠ II 13:40 as 254 to Třebětín (14:23), back to the Letovice railway station and on at 14:30 as 255 through Svitávka to Boskovice, 17. listopadu (14:57); then empty to Sušilova. At Třebětín the bus waits at least 2 minutes (the timetable turns it there at once), so the line takes two buses."
     }
    ]
   },
@@ -8127,6 +8085,181 @@
        "stops": [
         "Letovice, železniční stanice",
         "Letovice, náměstí",
+        "Letovice, Tylex",
+        "Letovice, Zboněk",
+        "Svitávka, Sasina",
+        "Svitávka, U labutě",
+        "Svitávka, náměstí",
+        "Svitávka, MŠ",
+        "Boskovice, Mladkov",
+        "Boskovice, nemocnice",
+        "Boskovice, autobusové stanoviště"
+       ],
+       "rt": 25,
+       "claims": [
+        [
+         "255",
+         104
+        ]
+       ],
+       "at": [
+        "14:00"
+       ],
+       "only": [
+        "14:00"
+       ],
+       "window": [
+        "13:30",
+        "15:30"
+       ],
+       "lay": 3
+      },
+      {
+       "fr": "Boskovice, 17. listopadu",
+       "to": "Letovice, železniční stanice",
+       "lines": [
+        "255"
+       ],
+       "stops": [
+        "Boskovice, 17. listopadu",
+        "Boskovice, autobusové stanoviště",
+        "Boskovice, nemocnice",
+        "Boskovice, Mladkov",
+        "Svitávka, MŠ",
+        "Svitávka, náměstí",
+        "Svitávka, U labutě",
+        "Svitávka, Sasina",
+        "Letovice, Zboněk",
+        "Letovice, Tylex",
+        "Letovice, náměstí",
+        "Letovice, železniční stanice"
+       ],
+       "rt": 27,
+       "claims": [
+        [
+         "255",
+         7
+        ]
+       ],
+       "at": [
+        "16:06"
+       ],
+       "only": [
+        "16:06"
+       ],
+       "window": [
+        "15:36",
+        "17:36"
+       ],
+       "lay": 3
+      },
+      {
+       "fr": "Letovice, železniční stanice",
+       "to": "Boskovice, autobusové stanoviště",
+       "lines": [
+        "255"
+       ],
+       "stops": [
+        "Letovice, železniční stanice",
+        "Letovice, náměstí",
+        "Letovice, Tylex",
+        "Letovice, Zboněk",
+        "Svitávka, Sasina",
+        "Svitávka, U labutě",
+        "Svitávka, náměstí",
+        "Svitávka, MŠ",
+        "Boskovice, Mladkov",
+        "Boskovice, nemocnice",
+        "Boskovice, autobusové stanoviště"
+       ],
+       "rt": 22,
+       "claims": [
+        [
+         "255",
+         12
+        ]
+       ],
+       "at": [
+        "16:33"
+       ],
+       "only": [
+        "16:33"
+       ],
+       "window": [
+        "16:03",
+        "18:03"
+       ],
+       "lay": 2
+      },
+      {
+       "fr": "Boskovice, autobusové stanoviště",
+       "to": "Letovice, železniční stanice",
+       "lines": [
+        "255"
+       ],
+       "stops": [
+        "Boskovice, autobusové stanoviště",
+        "Boskovice, nemocnice",
+        "Boskovice, Mladkov",
+        "Svitávka, MŠ",
+        "Svitávka, náměstí",
+        "Svitávka, U labutě",
+        "Svitávka, Sasina",
+        "Letovice, Zboněk",
+        "Letovice, Tylex",
+        "Letovice, náměstí",
+        "Letovice, železniční stanice"
+       ],
+       "rt": 22,
+       "claims": [
+        [
+         "255",
+         11
+        ]
+       ],
+       "at": [
+        "17:11"
+       ],
+       "only": [
+        "17:11"
+       ],
+       "window": [
+        "16:41",
+        "18:41"
+       ],
+       "lay": 3
+      },
+      {
+       "fr": "Letovice, železniční stanice",
+       "to": "Boskovice, 17. listopadu",
+       "stops": [
+        "Letovice, železniční stanice",
+        "Boskovice, 17. listopadu"
+       ],
+       "rt": 27,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "empty": true,
+       "lines": [
+        "255"
+       ]
+      }
+     ],
+     "why": "Boskovice – Svitávka – Letovice, railway station, 22 to 27 minutes. One bus on its real trips: 13:06 17. listopadu → železniční stanice, 14:00 železniční stanice → autobusové stanoviště, 16:06 17. listopadu → železniční stanice, 16:33 železniční stanice → autobusové stanoviště, 17:11 autobusové stanoviště → železniční stanice; then empty back. Assumed links (no next departure in the feed): 13:06 → 14:00, 14:00 → 16:06. At the Letovice railway station the 16:33 leaves in the minute the 16:06 arrives; with 2 minutes there the line takes two buses."
+    },
+    {
+     "name": "255 B",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Letovice, železniční stanice",
+       "to": "Boskovice, autobusové stanoviště",
+       "lines": [
+        "255"
+       ],
+       "stops": [
+        "Letovice, železniční stanice",
+        "Letovice, náměstí",
         "Letovice, u školy",
         "Letovice, Tylex jídelna",
         "Letovice, Tylex",
@@ -8155,143 +8288,6 @@
        "window": [
         "13:04",
         "15:04"
-       ],
-       "lay": 1
-      },
-      {
-       "fr": "Boskovice, 17. listopadu",
-       "to": "Letovice, železniční stanice",
-       "lines": [
-        "255"
-       ],
-       "stops": [
-        "Boskovice, 17. listopadu",
-        "Boskovice, autobusové stanoviště",
-        "Boskovice, nemocnice",
-        "Boskovice, Mladkov",
-        "Svitávka, MŠ",
-        "Svitávka, náměstí",
-        "Svitávka, U labutě",
-        "Svitávka, Sasina",
-        "Letovice, Zboněk",
-        "Letovice, Tylex",
-        "Letovice, náměstí",
-        "Letovice, železniční stanice"
-       ],
-       "rt": 27,
-       "claims": [
-        [
-         "255",
-         53
-        ]
-       ],
-       "at": [
-        "14:06"
-       ],
-       "only": [
-        "14:06"
-       ],
-       "window": [
-        "13:36",
-        "15:36"
-       ],
-       "lay": 1
-      },
-      {
-       "fr": "Letovice, železniční stanice",
-       "to": "Boskovice, autobusové stanoviště",
-       "lines": [
-        "255"
-       ],
-       "stops": [
-        "Letovice, železniční stanice",
-        "Letovice, náměstí",
-        "Letovice, Tylex",
-        "Letovice, Zboněk",
-        "Svitávka, Sasina",
-        "Svitávka, U labutě",
-        "Svitávka, náměstí",
-        "Svitávka, MŠ",
-        "Boskovice, Mladkov",
-        "Boskovice, nemocnice",
-        "Boskovice, autobusové stanoviště"
-       ],
-       "rt": 22,
-       "claims": [
-        [
-         "255",
-         8
-        ]
-       ],
-       "at": [
-        "17:23"
-       ],
-       "only": [
-        "17:23"
-       ],
-       "window": [
-        "16:53",
-        "18:53"
-       ],
-       "lay": 3
-      },
-      {
-       "fr": "Boskovice, autobusové stanoviště",
-       "to": "Boskovice, 17. listopadu",
-       "stops": [
-        "Boskovice, autobusové stanoviště",
-        "Boskovice, 17. listopadu"
-       ],
-       "rt": 2,
-       "note": "empty, no stops on the way",
-       "untimed": true,
-       "empty": true,
-       "lines": [
-        "255"
-       ]
-      }
-     ],
-     "why": "Boskovice – Svitávka – Letovice, railway station, 22 to 27 minutes. One bus on its real trips: 13:06 17. listopadu → železniční stanice, 13:34 železniční stanice → autobusové stanoviště, 14:06 17. listopadu → železniční stanice, 17:23 železniční stanice → autobusové stanoviště; then empty back. Assumed links (no next departure in the feed): 13:06 → 13:34, 13:34 → 14:06, 14:06 → 17:23."
-    },
-    {
-     "name": "255 B",
-     "every": 480,
-     "legs": [
-      {
-       "fr": "Letovice, železniční stanice",
-       "to": "Boskovice, autobusové stanoviště",
-       "lines": [
-        "255"
-       ],
-       "stops": [
-        "Letovice, železniční stanice",
-        "Letovice, náměstí",
-        "Letovice, Tylex",
-        "Letovice, Zboněk",
-        "Svitávka, Sasina",
-        "Svitávka, U labutě",
-        "Svitávka, náměstí",
-        "Svitávka, MŠ",
-        "Boskovice, Mladkov",
-        "Boskovice, nemocnice",
-        "Boskovice, autobusové stanoviště"
-       ],
-       "rt": 25,
-       "claims": [
-        [
-         "255",
-         104
-        ]
-       ],
-       "at": [
-        "14:00"
-       ],
-       "only": [
-        "14:00"
-       ],
-       "window": [
-        "13:30",
-        "15:30"
        ]
       },
       {
@@ -8371,6 +8367,28 @@
        "lay": 3
       },
       {
+       "fr": "Boskovice, autobusové stanoviště",
+       "to": "Letovice, železniční stanice",
+       "stops": [
+        "Boskovice, autobusové stanoviště",
+        "Letovice, železniční stanice"
+       ],
+       "rt": 22,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "empty": true,
+       "lines": [
+        "255"
+       ]
+      }
+     ],
+     "why": "Boskovice – Svitávka – Letovice, railway station, 22 to 27 minutes. One bus on its real trips: 13:34 železniční stanice → autobusové stanoviště, 14:42 autobusové stanoviště → železniční stanice, 15:23 železniční stanice → autobusové stanoviště; then empty back. Assumed links (no next departure in the feed): 13:34 → 14:42."
+    },
+    {
+     "name": "255 C",
+     "every": 480,
+     "legs": [
+      {
        "fr": "Boskovice, 17. listopadu",
        "to": "Letovice, železniční stanice",
        "lines": [
@@ -8394,20 +8412,19 @@
        "claims": [
         [
          "255",
-         7
+         53
         ]
        ],
        "at": [
-        "16:06"
+        "14:06"
        ],
        "only": [
-        "16:06"
+        "14:06"
        ],
        "window": [
-        "15:36",
-        "17:36"
-       ],
-       "lay": 3
+        "13:36",
+        "15:36"
+       ]
       },
       {
        "fr": "Letovice, železniční stanice",
@@ -8432,64 +8449,41 @@
        "claims": [
         [
          "255",
-         12
+         8
         ]
        ],
        "at": [
-        "16:33"
+        "17:23"
        ],
        "only": [
-        "16:33"
+        "17:23"
        ],
        "window": [
-        "16:03",
-        "18:03"
+        "16:53",
+        "18:53"
        ],
-       "lay": 0
+       "lay": 3
       },
       {
        "fr": "Boskovice, autobusové stanoviště",
-       "to": "Letovice, železniční stanice",
-       "lines": [
-        "255"
-       ],
+       "to": "Boskovice, 17. listopadu",
        "stops": [
         "Boskovice, autobusové stanoviště",
-        "Boskovice, nemocnice",
-        "Boskovice, Mladkov",
-        "Svitávka, MŠ",
-        "Svitávka, náměstí",
-        "Svitávka, U labutě",
-        "Svitávka, Sasina",
-        "Letovice, Zboněk",
-        "Letovice, Tylex",
-        "Letovice, náměstí",
-        "Letovice, železniční stanice"
+        "Boskovice, 17. listopadu"
        ],
-       "rt": 22,
-       "claims": [
-        [
-         "255",
-         11
-        ]
-       ],
-       "at": [
-        "17:11"
-       ],
-       "only": [
-        "17:11"
-       ],
-       "window": [
-        "16:41",
-        "18:41"
-       ],
-       "lay": 3
+       "rt": 2,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "empty": true,
+       "lines": [
+        "255"
+       ]
       }
      ],
-     "why": "Boskovice – Svitávka – Letovice, railway station, 22 to 27 minutes. One bus on its real trips: 14:00 železniční stanice → autobusové stanoviště, 14:42 autobusové stanoviště → železniční stanice, 15:23 železniční stanice → autobusové stanoviště, 16:06 17. listopadu → železniční stanice, 16:33 železniční stanice → autobusové stanoviště, 17:11 autobusové stanoviště → železniční stanice. Assumed links (no next departure in the feed): 14:00 → 14:42, 15:23 → 16:06."
+     "why": "Boskovice – Svitávka – Letovice, railway station, 22 to 27 minutes. One bus on its real trips: 14:06 17. listopadu → železniční stanice, 17:23 železniční stanice → autobusové stanoviště; then empty back. Assumed links (no next departure in the feed): 14:06 → 17:23."
     },
     {
-     "name": "255 C",
+     "name": "255 D",
      "every": 480,
      "legs": [
       {
@@ -13436,7 +13430,7 @@
        "lay": 0
       }
      ],
-     "why": "Lysice, škola točna – Býkovice – Lipůvka – Kuřim, railway station, 56 minutes, on the real minutes."
+     "why": "Lysice, škola točna – Býkovice – Lipůvka – Kuřim, railway station, 56 minutes, on the real minutes. At Kuřim the bus leaves a minute after it arrives (13:29 → 13:30, 14:29 → 14:30, 15:29 → 15:30, 16:29 → 16:30, 19:29 → 19:30), as the real bus does (IDS JMK feed next departures, the same minutes on 15 Dec); only the bus from Lysice 16:36 waits there an hour, from 17:29 to the 18:30."
     }
    ]
   },
@@ -13449,325 +13443,8 @@
     "Habrůvka",
     "Adamov, železniční stanice"
    ],
-   "note": "Vyškov – Račice – Bukovinka – Křtiny – Habrůvka – Adamov, run by four buses, each a Simutrans line on its own trips (next departures of the 28 Sep 2026 feed, the same trips on 15 Dec; every link from the feed, no empty run): two Vyškov buses alternate Habrůvka and Račice, točna rounds, one Adamov bus runs Bukovinka, Habrůvka and Křtiny, one Křtiny – Bukovinka – Adamov. Off the pattern: Křtiny 13:15 to Vyškov, Vyškov 18:43 to Křtiny and Adamov 18:55 to Račice (their stops are on the lines).",
+   "note": "Vyškov – Račice – Bukovinka – Křtiny – Habrůvka – Adamov, run by four buses, each a Simutrans line on its own trips (next departures of the 28 Sep 2026 feed, the same trips on 15 Dec; every link from the feed): two Vyškov buses alternate Habrůvka and Račice, točna rounds, one Adamov bus runs Bukovinka, Habrůvka and Křtiny, one Křtiny – Bukovinka – Adamov. Off the pattern: Křtiny 13:15 to Vyškov, Vyškov 18:43 to Křtiny and Adamov 18:55 to Račice (their stops are on the lines), and the Adamov bus's first trip, Adamov 11:25 to Bukovinka: typed, it would come back at 19:25 with no real bus, so that bus starts at Bukovinka 13:06 and goes back there without passengers.",
    "sim": [
-    {
-     "name": "157 Adamov",
-     "every": 480,
-     "legs": [
-      {
-       "fr": "Adamov, železniční stanice",
-       "to": "Bukovinka",
-       "lines": [
-        "157"
-       ],
-       "stops": [
-        "Adamov, železniční stanice",
-        "Adamov, železniční zastávka",
-        "Adamov, Karlov",
-        "Adamov, Stará huť",
-        "Habrůvka, Josefov",
-        "Březina, jeskyně Výpustek",
-        "Křtiny, náměstí",
-        "Křtiny, koupaliště",
-        "Křtiny, pivovar",
-        "Bukovina, rozcestí 2.0",
-        "Bukovina",
-        "Bukovina, škola",
-        "Bukovinka, Černý les",
-        "Bukovinka, Pindula",
-        "Bukovinka"
-       ],
-       "rt": 33,
-       "claims": [
-        [
-         "157",
-         112
-        ]
-       ],
-       "at": [
-        "11:25"
-       ],
-       "only": [
-        "11:25"
-       ],
-       "window": [
-        "10:55",
-        "12:55"
-       ]
-      },
-      {
-       "fr": "Bukovinka",
-       "to": "Habrůvka",
-       "lines": [
-        "157"
-       ],
-       "stops": [
-        "Bukovinka",
-        "Bukovinka, Pindula",
-        "Bukovina, škola",
-        "Bukovina",
-        "Bukovina, rozcestí 2.0",
-        "Křtiny, pivovar",
-        "Křtiny, koupaliště",
-        "Křtiny, náměstí",
-        "Habrůvka"
-       ],
-       "rt": 21,
-       "claims": [
-        [
-         "157",
-         113
-        ]
-       ],
-       "at": [
-        "13:06"
-       ],
-       "only": [
-        "13:06"
-       ],
-       "window": [
-        "12:36",
-        "14:36"
-       ],
-       "lay": 3
-      },
-      {
-       "fr": "Habrůvka",
-       "to": "Křtiny, náměstí",
-       "lines": [
-        "157"
-       ],
-       "stops": [
-        "Habrůvka",
-        "Křtiny, náměstí"
-       ],
-       "rt": 4,
-       "claims": [
-        [
-         "157",
-         116
-        ]
-       ],
-       "at": [
-        "13:40"
-       ],
-       "only": [
-        "13:40"
-       ],
-       "window": [
-        "13:10",
-        "15:10"
-       ],
-       "lay": 3
-      },
-      {
-       "fr": "Křtiny, náměstí",
-       "to": "Adamov, železniční stanice",
-       "lines": [
-        "157"
-       ],
-       "stops": [
-        "Křtiny, náměstí",
-        "Březina, jeskyně Výpustek",
-        "Habrůvka, Josefov",
-        "Adamov, Stará huť",
-        "Adamov, Karlov",
-        "Adamov, závod",
-        "Adamov, železniční zastávka",
-        "Adamov, železniční stanice"
-       ],
-       "rt": 16,
-       "claims": [
-        [
-         "157",
-         115
-        ]
-       ],
-       "at": [
-        "13:50"
-       ],
-       "only": [
-        "13:50"
-       ],
-       "window": [
-        "13:20",
-        "15:20"
-       ],
-       "lay": 3
-      },
-      {
-       "fr": "Adamov, železniční stanice",
-       "to": "Bukovinka",
-       "lines": [
-        "157"
-       ],
-       "stops": [
-        "Adamov, železniční stanice",
-        "Adamov, železniční zastávka",
-        "Adamov, Karlov",
-        "Adamov, Stará huť",
-        "Habrůvka, Josefov",
-        "Březina, jeskyně Výpustek",
-        "Křtiny, náměstí",
-        "Křtiny, koupaliště",
-        "Křtiny, pivovar",
-        "Bukovina, rozcestí 2.0",
-        "Bukovina",
-        "Bukovina, škola",
-        "Bukovinka, Černý les",
-        "Bukovinka, Pindula",
-        "Bukovinka"
-       ],
-       "rt": 33,
-       "claims": [
-        [
-         "157",
-         118
-        ]
-       ],
-       "at": [
-        "14:55"
-       ],
-       "only": [
-        "14:55"
-       ],
-       "window": [
-        "14:25",
-        "16:25"
-       ],
-       "lay": 3
-      },
-      {
-       "fr": "Bukovinka",
-       "to": "Adamov, železniční stanice",
-       "lines": [
-        "157"
-       ],
-       "stops": [
-        "Bukovinka",
-        "Bukovinka, Pindula",
-        "Bukovina, škola",
-        "Bukovina",
-        "Bukovina, rozcestí 2.0",
-        "Křtiny, pivovar",
-        "Křtiny, koupaliště",
-        "Křtiny, náměstí",
-        "Březina, jeskyně Výpustek",
-        "Habrůvka, Josefov",
-        "Adamov, Stará huť",
-        "Adamov, Karlov",
-        "Adamov, závod",
-        "Adamov, železniční zastávka",
-        "Adamov, železniční stanice"
-       ],
-       "rt": 30,
-       "claims": [
-        [
-         "157",
-         119
-        ]
-       ],
-       "at": [
-        "15:36"
-       ],
-       "only": [
-        "15:36"
-       ],
-       "window": [
-        "15:06",
-        "17:06"
-       ],
-       "lay": 3
-      },
-      {
-       "fr": "Adamov, železniční stanice",
-       "to": "Bukovinka",
-       "lines": [
-        "157"
-       ],
-       "stops": [
-        "Adamov, železniční stanice",
-        "Adamov, železniční zastávka",
-        "Adamov, Karlov",
-        "Adamov, Stará huť",
-        "Habrůvka, Josefov",
-        "Březina, jeskyně Výpustek",
-        "Křtiny, náměstí",
-        "Křtiny, koupaliště",
-        "Křtiny, pivovar",
-        "Bukovina, rozcestí 2.0",
-        "Bukovina",
-        "Bukovina, škola",
-        "Bukovinka, Černý les",
-        "Bukovinka, Pindula",
-        "Bukovinka"
-       ],
-       "rt": 33,
-       "claims": [
-        [
-         "157",
-         122
-        ]
-       ],
-       "at": [
-        "16:55"
-       ],
-       "only": [
-        "16:55"
-       ],
-       "window": [
-        "16:25",
-        "18:25"
-       ],
-       "lay": 3
-      },
-      {
-       "fr": "Bukovinka",
-       "to": "Adamov, železniční stanice",
-       "lines": [
-        "157"
-       ],
-       "stops": [
-        "Bukovinka",
-        "Bukovinka, Pindula",
-        "Bukovina, škola",
-        "Bukovina",
-        "Bukovina, rozcestí 2.0",
-        "Křtiny, pivovar",
-        "Křtiny, koupaliště",
-        "Křtiny, náměstí",
-        "Habrůvka",
-        "Březina, jeskyně Výpustek",
-        "Habrůvka, Josefov",
-        "Adamov, Stará huť",
-        "Adamov, Karlov",
-        "Adamov, závod",
-        "Adamov, železniční zastávka",
-        "Adamov, železniční stanice"
-       ],
-       "rt": 43,
-       "claims": [
-        [
-         "157",
-         123
-        ]
-       ],
-       "at": [
-        "18:01"
-       ],
-       "only": [
-        "18:01"
-       ],
-       "window": [
-        "17:31",
-        "19:31"
-       ],
-       "lay": 3
-      }
-     ],
-     "why": "Vyškov – Račice – Bukovinka – Křtiny – Habrůvka – Adamov, as its own trips go. One bus on its real trips: 11:25 železniční stanice → Bukovinka, 13:06 Bukovinka → Habrůvka, 13:40 Habrůvka → náměstí, 13:50 náměstí → železniční stanice, 14:55 železniční stanice → Bukovinka, 15:36 Bukovinka → železniční stanice, 16:55 železniční stanice → Bukovinka, 18:01 Bukovinka → železniční stanice. Every link is in the feed."
-    },
     {
      "name": "157",
      "every": 480,
@@ -14099,6 +13776,296 @@
       }
      ],
      "why": "Vyškov – Račice – Bukovinka – Křtiny – Habrůvka – Adamov, as its own trips go. One bus on its real trips: 12:43 autobusové nádraží → točna, 13:05 točna → autobusové nádraží, 13:40 autobusové nádraží → Habrůvka, 14:40 Habrůvka → autobusové nádraží, 15:43 autobusové nádraží → Habrůvka, 16:40 Habrůvka → autobusové nádraží, 17:43 autobusové nádraží → točna, 18:03 točna → autobusové nádraží. Every link is in the feed."
+    },
+    {
+     "name": "157 Adamov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Bukovinka",
+       "to": "Habrůvka",
+       "lines": [
+        "157"
+       ],
+       "stops": [
+        "Bukovinka",
+        "Bukovinka, Pindula",
+        "Bukovina, škola",
+        "Bukovina",
+        "Bukovina, rozcestí 2.0",
+        "Křtiny, pivovar",
+        "Křtiny, koupaliště",
+        "Křtiny, náměstí",
+        "Habrůvka"
+       ],
+       "rt": 21,
+       "claims": [
+        [
+         "157",
+         113
+        ]
+       ],
+       "at": [
+        "13:06"
+       ],
+       "only": [
+        "13:06"
+       ],
+       "window": [
+        "12:36",
+        "14:36"
+       ]
+      },
+      {
+       "fr": "Habrůvka",
+       "to": "Křtiny, náměstí",
+       "lines": [
+        "157"
+       ],
+       "stops": [
+        "Habrůvka",
+        "Křtiny, náměstí"
+       ],
+       "rt": 4,
+       "claims": [
+        [
+         "157",
+         116
+        ]
+       ],
+       "at": [
+        "13:40"
+       ],
+       "only": [
+        "13:40"
+       ],
+       "window": [
+        "13:10",
+        "15:10"
+       ],
+       "lay": 3
+      },
+      {
+       "fr": "Křtiny, náměstí",
+       "to": "Adamov, železniční stanice",
+       "lines": [
+        "157"
+       ],
+       "stops": [
+        "Křtiny, náměstí",
+        "Březina, jeskyně Výpustek",
+        "Habrůvka, Josefov",
+        "Adamov, Stará huť",
+        "Adamov, Karlov",
+        "Adamov, závod",
+        "Adamov, železniční zastávka",
+        "Adamov, železniční stanice"
+       ],
+       "rt": 16,
+       "claims": [
+        [
+         "157",
+         115
+        ]
+       ],
+       "at": [
+        "13:50"
+       ],
+       "only": [
+        "13:50"
+       ],
+       "window": [
+        "13:20",
+        "15:20"
+       ],
+       "lay": 3
+      },
+      {
+       "fr": "Adamov, železniční stanice",
+       "to": "Bukovinka",
+       "lines": [
+        "157"
+       ],
+       "stops": [
+        "Adamov, železniční stanice",
+        "Adamov, železniční zastávka",
+        "Adamov, Karlov",
+        "Adamov, Stará huť",
+        "Habrůvka, Josefov",
+        "Březina, jeskyně Výpustek",
+        "Křtiny, náměstí",
+        "Křtiny, koupaliště",
+        "Křtiny, pivovar",
+        "Bukovina, rozcestí 2.0",
+        "Bukovina",
+        "Bukovina, škola",
+        "Bukovinka, Černý les",
+        "Bukovinka, Pindula",
+        "Bukovinka"
+       ],
+       "rt": 33,
+       "claims": [
+        [
+         "157",
+         118
+        ]
+       ],
+       "at": [
+        "14:55"
+       ],
+       "only": [
+        "14:55"
+       ],
+       "window": [
+        "14:25",
+        "16:25"
+       ],
+       "lay": 3
+      },
+      {
+       "fr": "Bukovinka",
+       "to": "Adamov, železniční stanice",
+       "lines": [
+        "157"
+       ],
+       "stops": [
+        "Bukovinka",
+        "Bukovinka, Pindula",
+        "Bukovina, škola",
+        "Bukovina",
+        "Bukovina, rozcestí 2.0",
+        "Křtiny, pivovar",
+        "Křtiny, koupaliště",
+        "Křtiny, náměstí",
+        "Březina, jeskyně Výpustek",
+        "Habrůvka, Josefov",
+        "Adamov, Stará huť",
+        "Adamov, Karlov",
+        "Adamov, závod",
+        "Adamov, železniční zastávka",
+        "Adamov, železniční stanice"
+       ],
+       "rt": 30,
+       "claims": [
+        [
+         "157",
+         119
+        ]
+       ],
+       "at": [
+        "15:36"
+       ],
+       "only": [
+        "15:36"
+       ],
+       "window": [
+        "15:06",
+        "17:06"
+       ],
+       "lay": 3
+      },
+      {
+       "fr": "Adamov, železniční stanice",
+       "to": "Bukovinka",
+       "lines": [
+        "157"
+       ],
+       "stops": [
+        "Adamov, železniční stanice",
+        "Adamov, železniční zastávka",
+        "Adamov, Karlov",
+        "Adamov, Stará huť",
+        "Habrůvka, Josefov",
+        "Březina, jeskyně Výpustek",
+        "Křtiny, náměstí",
+        "Křtiny, koupaliště",
+        "Křtiny, pivovar",
+        "Bukovina, rozcestí 2.0",
+        "Bukovina",
+        "Bukovina, škola",
+        "Bukovinka, Černý les",
+        "Bukovinka, Pindula",
+        "Bukovinka"
+       ],
+       "rt": 33,
+       "claims": [
+        [
+         "157",
+         122
+        ]
+       ],
+       "at": [
+        "16:55"
+       ],
+       "only": [
+        "16:55"
+       ],
+       "window": [
+        "16:25",
+        "18:25"
+       ],
+       "lay": 3
+      },
+      {
+       "fr": "Bukovinka",
+       "to": "Adamov, železniční stanice",
+       "lines": [
+        "157"
+       ],
+       "stops": [
+        "Bukovinka",
+        "Bukovinka, Pindula",
+        "Bukovina, škola",
+        "Bukovina",
+        "Bukovina, rozcestí 2.0",
+        "Křtiny, pivovar",
+        "Křtiny, koupaliště",
+        "Křtiny, náměstí",
+        "Habrůvka",
+        "Březina, jeskyně Výpustek",
+        "Habrůvka, Josefov",
+        "Adamov, Stará huť",
+        "Adamov, Karlov",
+        "Adamov, závod",
+        "Adamov, železniční zastávka",
+        "Adamov, železniční stanice"
+       ],
+       "rt": 43,
+       "claims": [
+        [
+         "157",
+         123
+        ]
+       ],
+       "at": [
+        "18:01"
+       ],
+       "only": [
+        "18:01"
+       ],
+       "window": [
+        "17:31",
+        "19:31"
+       ],
+       "lay": 3
+      },
+      {
+       "fr": "Adamov, železniční stanice",
+       "to": "Bukovinka",
+       "stops": [
+        "Adamov, železniční stanice",
+        "Bukovinka"
+       ],
+       "rt": 33,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "empty": true,
+       "lines": [
+        "157"
+       ]
+      }
+     ],
+     "why": "Vyškov – Račice – Bukovinka – Křtiny – Habrůvka – Adamov, as its own trips go. One bus on its real trips: 13:06 Bukovinka → Habrůvka, 13:40 Habrůvka → náměstí, 13:50 náměstí → železniční stanice, 14:55 železniční stanice → Bukovinka, 15:36 Bukovinka → železniční stanice, 16:55 železniční stanice → Bukovinka, 18:01 Bukovinka → železniční stanice; then empty back. Every link is in the feed."
     },
     {
      "name": "157 B",
@@ -14632,10 +14599,11 @@
         "Brno, Stará osada",
         "Brno, Židenice, nádraží"
        ],
-       "rt": 48
+       "rt": 48,
+       "lay": 2
       }
      ],
-     "why": "Brno, Židenice, nádraží – Ochoz u Brna – Křtiny – Jedovnice, garáže ČAD, 48 to 51 minutes, every hour at :09 and :01."
+     "why": "Brno, Židenice, nádraží – Ochoz u Brna – Křtiny – Jedovnice, garáže ČAD, 48 to 51 minutes, every hour at :09 and :01. At Jedovnice the bus waits at least 2 minutes (the timetable turns it in 1 minute)."
     },
     {
      "name": "201 :39",
@@ -14716,10 +14684,10 @@
         "Brno, Židenice, nádraží"
        ],
        "rt": 48,
-       "lay": 0
+       "lay": 2
       }
      ],
-     "why": "The same road, the real 13:39, 14:39, 15:39, 16:39 and back 13:31, 14:31, 15:31, 16:31."
+     "why": "The same road, the real 13:39, 14:39, 15:39, 16:39 and back 13:31, 14:31, 15:31, 16:31. At Jedovnice the bus waits at least 2 minutes (the timetable turns it in 1 minute)."
     },
     {
      "name": "201 Křtiny",

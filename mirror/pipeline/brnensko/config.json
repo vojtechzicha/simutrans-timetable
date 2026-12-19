@@ -1311,10 +1311,10 @@
        "at": [
         "17:29"
        ],
-       "lay": 0
+       "lay": 2
       }
      ],
-     "why": "Bohunice – Radostice as 404 at :24, on as 510 to Modřice, Olympia at :00, back as 510 at :47 to Radostice and on as 404 to Bohunice at :29. The bus stays at Radostice 11 minutes on the way out and leaves at once on the way back, as the real one does. Typed for 14:00-17:30 (every slot a real trip); the 13:29 and 18:29 from Radostice and the 17:47 from Modřice to Radostice (the real one ends at Ořechov) are repeats with no real trip. Three buses.",
+     "why": "Bohunice – Radostice as 404 at :24, on as 510 to Modřice, Olympia at :00, back as 510 at :47 to Radostice and on as 404 to Bohunice at :29. The bus stays at Radostice 11 minutes on the way out; on the way back the timetable has it leave at once (one vehicle block at 14:29 and 17:29, not at 15:29 and 16:29), and with 2 minutes there the line takes four buses. Typed for 14:00-17:30 (every slot a real trip); the 13:29 and 18:29 from Radostice and the 17:47 from Modřice to Radostice (the real one ends at Ořechov) are repeats with no real trip. Four buses.",
      "window": [
       "14:00",
       "17:30"
@@ -1512,7 +1512,7 @@
     "Oslavany, autobusová stanice",
     "Mohelno"
    ],
-   "note": "Javůrek – Domašov – Litostrov – Rosice – Tetčice – Ivančice – Oslavany – Mohelno, with short trips Domašov – Tetčice, Tetčice – Rosice, Kamínky and Domašov – Javůrek – Litostrov. Towards Mohelno from Rosice, Kamínky 13:05, 14:05, 15:05, and from Domašov 15:39 and 16:39 (the 401 buses from Bohunice 15:12 and 16:12, passengers stay on); towards Javůrek from Mohelno 12:39, 13:39, 14:39, 15:39, 17:39. No minute repeats, so the line is typed as its six buses run in the afternoon (IDS JMK vehicle working of 28 Sep 2026, the same trips on 15 Dec): the buses from Mohelno leave Javůrek as 401 for Bohunice (:15) and come back as 401 to Domašov and on as 423. Off the pattern: Kamínky 12:07 to Mohelno, Domašov 13:14 to Tetčice, Tetčice 19:12, 18:15 to Ivančice, Oslavany 17:20 to Rosice, the Nová Ves short trips (14:07, 14:22), 401 13:15 Javůrek – Bohunice and 401 18:12 Bohunice – Domašov; all on the stops of this line and 401.",
+   "note": "Javůrek – Domašov – Litostrov – Rosice – Tetčice – Ivančice – Oslavany – Mohelno, with short trips Domašov – Tetčice, Tetčice – Rosice, Kamínky and Domašov – Javůrek – Litostrov. Towards Mohelno from Rosice, Kamínky 13:05, 14:05, 15:05, and from Domašov 15:39 and 16:39 (the 401 buses from Bohunice 15:12 and 16:12, passengers stay on); towards Javůrek from Mohelno 12:39, 13:39, 14:39, 15:39, 17:39. No minute repeats, so the line is typed as its six buses run (seven in the game: one turn at Tetčice is too short) in the afternoon (IDS JMK vehicle working of 28 Sep 2026, the same trips on 15 Dec): the buses from Mohelno leave Javůrek as 401 for Bohunice (:15) and come back as 401 to Domašov and on as 423. Off the pattern: Kamínky 12:07 to Mohelno, Domašov 13:14 to Tetčice, Tetčice 19:12, 18:15 to Ivančice, Oslavany 17:20 to Rosice, the Nová Ves short trips (14:07, 14:22), 401 13:15 Javůrek – Bohunice and 401 18:12 Bohunice – Domašov; all on the stops of this line and 401.",
    "sim": [
     {
      "name": "423 + 401",
@@ -1712,7 +1712,7 @@
        "at": [
         "18:12"
        ],
-       "lay": 0,
+       "lay": 2,
        "stops": [
         "Tetčice, železniční stanice",
         "Rosice, Husova",
@@ -1722,7 +1722,7 @@
        "rt": 6
       }
      ],
-     "why": "One bus: Rosice, Kamínky 13:05 to Mohelno, back 14:39 to Javůrek, on as 401 16:15 to Bohunice and 17:12 to Domašov, then 423 17:39 to Tetčice and 18:12 to Rosice, Kamínky.",
+     "why": "As one bus runs it: Rosice, Kamínky 13:05 to Mohelno, back 14:39 to Javůrek, on as 401 16:15 to Bohunice and 17:12 to Domašov, then 423 17:39 to Tetčice and 18:12 to Rosice, Kamínky. It reaches Tetčice at 18:12, the minute it should leave again, so with 2 minutes there the line takes two buses. The bus changes number at Javůrek (14:39 → 16:15) and Domašov (17:12 → 17:39) with no IDS JMK vehicle block (everyone changes): joined 2 buses, apart 3 (423 two, 401 one), counted with 2-minute turns, so joined.",
      "window": [
       "13:00",
       "18:30"
@@ -2654,7 +2654,7 @@
     "Přibyslavice",
     "Velká Bíteš, náměstí"
    ],
-   "note": "Two buses, typed as they run (IDS JMK vehicle working of 28 Sep 2026, the same trips on 15 Dec). One runs Velká Bíteš – Přibyslavice – Svatoslav (12:50 from Velká Bíteš, škola, back 13:15; 14:11 from Velká Bíteš, PBS) and then the Svatoslav – Deblín shuttle (once round by Křoví, 14:40) until the 17:01 from Deblín to Velká Bíteš. The other shuttles Svatoslav – Deblín at midday (12:43 to 13:51) and runs the evening round Deblín, obecní úřad 17:52 – Velká Bíteš 18:22 – Deblín 19:01 – Svatoslav. Every afternoon trip is typed.",
+   "note": "Three buses, typed as they run (the third for the Deblín 15:01 and its 15:13 back) (IDS JMK vehicle working of 28 Sep 2026, the same trips on 15 Dec). One runs Velká Bíteš – Přibyslavice – Svatoslav (12:50 from Velká Bíteš, škola, back 13:15; 14:11 from Velká Bíteš, PBS) and then the Svatoslav – Deblín shuttle (once round by Křoví, 14:40) until the 17:01 from Deblín to Velká Bíteš. The other shuttles Svatoslav – Deblín at midday (12:43 to 13:51) and runs the evening round Deblín, obecní úřad 17:52 – Velká Bíteš 18:22 – Deblín 19:01 – Svatoslav. Every afternoon trip is typed.",
    "sim": [
     {
      "name": "411",
@@ -2879,44 +2879,8 @@
        "fr": "Deblín, Pod cihelnou",
        "to": "Svatoslav, obecní úřad",
        "at": [
-        "15:01"
-       ],
-       "lay": 0,
-       "stops": [
-        "Deblín, Pod cihelnou",
-        "Deblín, obecní úřad",
-        "Deblín, ZD",
-        "Deblín, myslivna",
-        "Svatoslav, hájenka",
-        "Svatoslav, horní konec",
-        "Svatoslav, obecní úřad"
-       ],
-       "rt": 9
-      },
-      {
-       "fr": "Svatoslav, obecní úřad",
-       "to": "Deblín, Pod cihelnou",
-       "at": [
-        "15:13"
-       ],
-       "stops": [
-        "Svatoslav, obecní úřad",
-        "Svatoslav, horní konec",
-        "Svatoslav, hájenka",
-        "Deblín, myslivna",
-        "Deblín, ZD",
-        "Deblín, obecní úřad",
-        "Deblín, Pod cihelnou"
-       ],
-       "rt": 8
-      },
-      {
-       "fr": "Deblín, Pod cihelnou",
-       "to": "Svatoslav, obecní úřad",
-       "at": [
         "15:21"
        ],
-       "lay": 0,
        "stops": [
         "Deblín, Pod cihelnou",
         "Deblín, obecní úřad",
@@ -3004,10 +2968,55 @@
        "rt": 22
       }
      ],
-     "why": "One bus, as the 28 Sep working runs it: Velká Bíteš, náměstí 12:52 (from škola 12:50) through Přibyslavice to Svatoslav, 13:15 back to Velká Bíteš, náměstí (on to PBS), 14:17 (from PBS 14:11) to Svatoslav, 14:40 to Křoví, II and on round to Deblín (14:49; assumed link, 0 minutes), then the shuttle Deblín 15:01, Svatoslav 15:13, Deblín 15:21, Svatoslav 15:43, Deblín 16:01, Svatoslav 16:43, and the 17:01 from Deblín by Svatoslav, Pánov and Křoví to Velká Bíteš, náměstí. The links Křoví 14:49 – Deblín 15:01 – and Deblín 15:21 are 0-minute turns the working does not show (assumed).",
+     "why": "As the 28 Sep working runs it: Velká Bíteš, náměstí 12:52 (from škola 12:50) through Přibyslavice to Svatoslav, 13:15 back to Velká Bíteš, náměstí (on to PBS), 14:17 (from PBS 14:11) to Svatoslav, 14:40 to Křoví, II and on round to Deblín (14:49, one IDS JMK vehicle block, 0 minutes), then Deblín 15:21, Svatoslav 15:43, Deblín 16:01, Svatoslav 16:43, and the 17:01 from Deblín by Svatoslav, Pánov and Křoví to Velká Bíteš, náměstí. The bus reaches Deblín at 15:01, too late to leave again at 15:01: the 15:01 and the 15:13 back from Svatoslav are a second bus (411 Deblín).",
      "window": [
       "12:30",
       "17:30"
+     ]
+    },
+    {
+     "name": "411 Deblín",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Deblín, Pod cihelnou",
+       "to": "Svatoslav, obecní úřad",
+       "at": [
+        "15:01"
+       ],
+       "stops": [
+        "Deblín, Pod cihelnou",
+        "Deblín, obecní úřad",
+        "Deblín, ZD",
+        "Deblín, myslivna",
+        "Svatoslav, hájenka",
+        "Svatoslav, horní konec",
+        "Svatoslav, obecní úřad"
+       ],
+       "rt": 9
+      },
+      {
+       "fr": "Svatoslav, obecní úřad",
+       "to": "Deblín, Pod cihelnou",
+       "at": [
+        "15:13"
+       ],
+       "stops": [
+        "Svatoslav, obecní úřad",
+        "Svatoslav, horní konec",
+        "Svatoslav, hájenka",
+        "Deblín, myslivna",
+        "Deblín, ZD",
+        "Deblín, obecní úřad",
+        "Deblín, Pod cihelnou"
+       ],
+       "rt": 8
+      }
+     ],
+     "why": "Deblín 15:01 to Svatoslav, back 15:13: the bus of the 14:49 from Křoví reaches Deblín at 15:01 and turns in no less than 2 minutes.",
+     "window": [
+      "14:30",
+      "15:30"
      ]
     }
    ]
@@ -3067,7 +3076,7 @@
     "Veverská Bítýška, náměstí",
     "Tišnov, železniční stanice"
    ],
-   "note": "Ivančice – Oslavany – Zbýšov – Zastávka – Rosice – Říčany – Veverské Knínice – Veverská Bítýška – Chudčice – Sentice – Hradčany – Tišnov. Out of Ivančice every hour to Tišnov (12:00 to 16:00, round by Veverské Knínice; the 13:00 straight); back from Tišnov 13:16 and 15:16 straight, 14:06 round by Veverské Knínice, 16:06 to Zastávka only. More buses go to Tišnov than come back, so the line is typed at the real minutes as the buses run (IDS JMK vehicle working of 28 Sep 2026): the 12:00, 13:00 and 16:00 come back at 14:06, 15:16 and 13:16 (two road each way: the stop lists are those of the majority, round by Veverské Knínice out and straight back); the 14:00 comes back 16:06 to Zastávka and 18:19 to Ivančice. Off the pattern: the 15:00 from Ivančice (the bus ends at Tišnov), short trips Ivančice – Zastávka (17:00), Ivančice – Říčany and Tišnov – Veverská Bítýška, all on the stops of this line. The Tišnov – Čebín trips (12:46, 13:46) run on at Čebín as 321 to Skalička: on the card of 321.",
+   "note": "Ivančice – Oslavany – Zbýšov – Zastávka – Rosice – Říčany – Veverské Knínice – Veverská Bítýška – Chudčice – Sentice – Hradčany – Tišnov. Out of Ivančice every hour to Tišnov (12:00 to 16:00, round by Veverské Knínice; the 13:00 straight); back from Tišnov 13:16 and 15:16 straight, 14:06 round by Veverské Knínice, 16:06 to Zastávka only. More buses go to Tišnov than come back, so the line is typed at the real minutes as the buses run (IDS JMK vehicle working of 28 Sep 2026): the 12:00, 13:00 and 16:00 come back at 14:06, 15:16 and 13:16 (two road each way: the stop lists are those of the majority, round by Veverské Knínice out and straight back); the 14:00 comes back 16:06 to Zastávka and 18:19 to Ivančice. Off the pattern: the 15:00 from Ivančice (the bus ends at Tišnov), short trips Ivančice – Zastávka (17:00), Zastávka – Říčany (13:07), Zastávka – Ivančice (13:19, 17:19), Ivančice – Říčany and Tišnov – Veverská Bítýška (17:51), all on the stops of this line. The Tišnov – Čebín trips (12:46, 13:46) run on at Čebín as 321 to Skalička: on the card of 321.",
    "sim": [
     {
      "name": "153",
@@ -3349,10 +3358,10 @@
        "at": [
         "15:01"
        ],
-       "lay": 0
+       "lay": 2
       }
      ],
-     "why": "Židlochovice – Hrušovany u Brna – Medlov, 19 minutes, at :42; back at :01 past Židlochovice, škola, 20 minutes; the bus turns at Medlov in the same minute, as in the timetable. It runs 13:42 to 16:01 (the 12:17 / 12:42 round before it is off the pattern; the repeats after 16:01 have no real trip). One bus.",
+     "why": "Židlochovice – Hrušovany u Brna – Medlov, 19 minutes, at :42; back at :01 past Židlochovice, škola, 20 minutes; the timetable turns the bus at Medlov in the same minute; with 2 minutes there the line takes two buses. It runs 13:42 to 16:01 (the 12:17 / 12:42 round before it is off the pattern; the repeats after 16:01 have no real trip).",
      "window": [
       "13:30",
       "16:30"
@@ -3483,7 +3492,7 @@
     "Ledce, obecní úřad",
     "Pohořelice, náměstí"
    ],
-   "note": "Ústřední hřbitov – Modřice – Rajhrad – Syrovice – Ledce – Medlov – Pohořelice, hourly: Ústřední hřbitov :10 (13:10 to 18:10), Pohořelice :00 (15:00 to 18:00, 20:00). The bus turns at Pohořelice in the same minute, as in the timetable. Approximate (named): the 14:00 from Pohořelice stands for the 14:12, the 19:10 from Ústřední hřbitov for the 19:00 (10 minutes); the 19:00 from Pohořelice and the 12:10 from Ústřední hřbitov have no real trip. Off the pattern: the 15:40 to Pohořelice, the 14:40 to Ledce (back 15:11), Pohořelice 12:30. A diversion timetable valid to 31 March 2027.",
+   "note": "Ústřední hřbitov – Modřice – Rajhrad – Syrovice – Ledce – Medlov – Pohořelice, hourly: Ústřední hřbitov :10 (13:10 to 18:10), Pohořelice :00 (15:00 to 18:00, 20:00). The timetable turns the bus at Pohořelice in the same minute; with 2 minutes there the line takes three buses. Approximate (named): the 14:00 from Pohořelice stands for the 14:12, the 19:10 from Ústřední hřbitov for the 19:00 (10 minutes); the 19:00 from Pohořelice and the 12:10 from Ústřední hřbitov have no real trip. Off the pattern: the 15:40 to Pohořelice, the 14:40 to Ledce (back 15:11), Pohořelice 12:30. A diversion timetable valid to 31 March 2027.",
    "sim": [
     {
      "name": "504",
@@ -3502,10 +3511,10 @@
        "at": [
         "16:00"
        ],
-       "lay": 0
+       "lay": 2
       }
      ],
-     "why": "Ústřední hřbitov – Pohořelice, náměstí, 50 minutes, at :10; back 52 minutes at :00. Typed for 14:30-18:30. Two buses.",
+     "why": "Ústřední hřbitov – Pohořelice, náměstí, 50 minutes, at :10; back 52 minutes at :00. Typed for 14:30-18:30. Three buses.",
      "window": [
       "14:30",
       "18:30"
@@ -3593,7 +3602,8 @@
        "at": [
         "14:10"
        ],
-       "core_to": "Brno, Chrlice, smyčka"
+       "core_to": "Brno, Chrlice, smyčka",
+       "lay": 2
       },
       {
        "fr": "Rajhradice, váha",
@@ -3604,7 +3614,7 @@
        ]
       }
      ],
-     "why": "Modřice, CTP DHL – Modřice, železniční stanice – Chrlice – Rebešovice – Rajhradice, váha, 33 minutes, at :10 and :40; back from Rajhradice at :15 and :45, 24 minutes, timed past Chrlice at :21 and :51 (the 12:51, 13:21, 13:51 and 17:21 start at Chrlice). Typed for 13:30-16:30. Approximate (named): the 15:45 from Rajhradice has no real trip; the 16:10 from CTP ends at Chrlice. Before it the 13:10 from CTP has no real trip (the first is 13:40); after it the CTP 16:40 and 17:40 and the Rajhradice 17:45 and later have no real trip, and the CTP 17:10 and 18:10 end at Chrlice. Two buses.",
+     "why": "Modřice, CTP DHL – Modřice, železniční stanice – Chrlice – Rebešovice – Rajhradice, váha, 33 minutes, at :10 and :40; back from Rajhradice at :15 and :45, 24 minutes, timed past Chrlice at :21 and :51 (the 12:51, 13:21, 13:51 and 17:21 start at Chrlice). Typed for 13:30-16:30. Approximate (named): the 15:45 from Rajhradice has no real trip; the 16:10 from CTP ends at Chrlice. Before it the 13:10 from CTP has no real trip (the first is 13:40); after it the CTP 16:40 and 17:40 and the Rajhradice 17:45 and later have no real trip, and the CTP 17:10 and 18:10 end at Chrlice. Three buses: at CTP DHL the bus waits at least 2 minutes (the typed minutes leave it 1 minute there; the real buses wait half an hour).",
      "window": [
       "13:30",
       "16:30"
@@ -3667,10 +3677,13 @@
       {
        "fr": "Syrovice",
        "to": "Popovice",
-       "at": [
-        "13:05"
+       "untimed": true,
+       "stops": [
+        "Syrovice",
+        "Popovice"
        ],
-       "lay": 0
+       "rt": 12,
+       "note": "empty, no stops on the way (about 12 minutes by Rajhrad, estimated)"
       },
       {
        "fr": "Popovice",
@@ -3678,10 +3691,67 @@
        "at": [
         "13:22"
        ],
-       "lay": 0,
        "notvia": [
         "Rajhrad, železniční stanice"
        ]
+      },
+      {
+       "fr": "Rajhrad, hospic",
+       "to": "Syrovice",
+       "untimed": true,
+       "stops": [
+        "Rajhrad, hospic",
+        "Syrovice"
+       ],
+       "rt": 5,
+       "note": "empty, no stops on the way"
+      },
+      {
+       "fr": "Syrovice",
+       "to": "Popovice",
+       "at": [
+        "14:20"
+       ]
+      },
+      {
+       "fr": "Popovice",
+       "to": "Rajhrad, železniční stanice",
+       "untimed": true,
+       "stops": [
+        "Popovice",
+        "Rajhrad, železniční stanice"
+       ],
+       "rt": 6,
+       "note": "empty, no stops on the way"
+      }
+     ],
+     "why": "The two afternoon rounds Rajhrad – Syrovice – Popovice – Rajhrad, which the timetable runs with one bus turning at Syrovice and Popovice in the same minute; with 2 minutes there they take two buses: this one Rajhrad, železniční stanice 12:58 – Syrovice, then without passengers to Popovice for 13:22 – Rajhrad, hospic, without passengers to Syrovice for 14:20 – Popovice, and without passengers to Rajhrad, železniční stanice. Popovice has no other line.",
+     "window": [
+      "12:30",
+      "15:00"
+     ]
+    },
+    {
+     "name": "511 Popovice B",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Syrovice",
+       "to": "Popovice",
+       "at": [
+        "13:05"
+       ]
+      },
+      {
+       "fr": "Popovice",
+       "to": "Rajhrad, hospic",
+       "untimed": true,
+       "stops": [
+        "Popovice",
+        "Rajhrad, hospic"
+       ],
+       "rt": 7,
+       "note": "empty, no stops on the way"
       },
       {
        "fr": "Rajhrad, hospic",
@@ -3694,21 +3764,34 @@
       {
        "fr": "Syrovice",
        "to": "Popovice",
-       "at": [
-        "14:20"
+       "untimed": true,
+       "stops": [
+        "Syrovice",
+        "Popovice"
        ],
-       "lay": 0
+       "rt": 12,
+       "note": "empty, no stops on the way (about 12 minutes by Rajhrad, estimated)"
       },
       {
        "fr": "Popovice",
        "to": "Rajhrad, železniční stanice",
        "at": [
         "14:37"
+       ]
+      },
+      {
+       "fr": "Rajhrad, železniční stanice",
+       "to": "Syrovice",
+       "untimed": true,
+       "stops": [
+        "Rajhrad, železniční stanice",
+        "Syrovice"
        ],
-       "lay": 0
+       "rt": 7,
+       "note": "empty, no stops on the way"
       }
      ],
-     "why": "The two afternoon rounds of one bus, as they run: Rajhrad, železniční stanice 12:58 – Syrovice, 13:05 Syrovice – Popovice, 13:22 Popovice – Rajhrad, hospic; 14:15 Rajhrad, hospic – Syrovice, 14:20 Syrovice – Popovice, 14:37 Popovice – Rajhrad, železniční stanice. Popovice has no other line.",
+     "why": "The second bus of the two rounds: Syrovice 13:05 – Popovice, without passengers to Rajhrad, hospic for 14:15 – Syrovice, without passengers to Popovice for 14:37 – Rajhrad, železniční stanice, then without passengers to Syrovice.",
      "window": [
       "12:30",
       "15:00"
@@ -4639,11 +4722,11 @@
        "at": [
         "15:12"
        ],
-       "lay": 0,
+       "lay": 2,
        "starts": true
       }
      ],
-     "why": "Jírova – Podolí – Šlapanice – Kobylnice, 27 minutes, at :45; back 29 minutes at :12. The bus turns at Kobylnice in the same minute, as in the timetable. Typed for 13:30-16:30; outside it the 13:12 from Kobylnice (the 12:45 bus runs on to Prace as 48) and the 17:12 and 18:12 have no real trip, and the 16:45 ends at Šlapanice. One bus.",
+     "why": "Jírova – Podolí – Šlapanice – Kobylnice, 27 minutes, at :45; back 29 minutes at :12. The timetable turns the bus at Kobylnice in the same minute; with 2 minutes there the line takes two buses. Typed for 13:30-16:30; outside it the 13:12 from Kobylnice (the 12:45 bus runs on to Prace as 48) and the 17:12 and 18:12 have no real trip, and the 16:45 ends at Šlapanice.",
      "window": [
       "13:30",
       "16:30"
@@ -5852,7 +5935,7 @@
     "Skalička, chaloupky",
     "Sentice, obecní úřad"
    ],
-   "note": "Čebín – Drásov – Všechovice – Skalička, every hour: Čebín :00, Skalička :37 back past Čebín (:58) to Sentice (:04) (from 13:37; the 12:37 in the game has no real trip). At Sentice the bus leaves 20 minutes later as 320 (Sentice :24, Čebín :30), in turn to Lipůvka (odd hours, back :06) and to Malhostovice, Nuzířov (even hours, back :12), and comes back to Čebín at :28 for the next 321. The 13:30 and 18:30 from Čebín start there (the bus comes from Nuzířov or Lipůvka). As one circuit 3 buses; 321 and 320 apart, each with its trips as they run, would need 4. The 13:00 and 14:00 from Čebín are 153 buses from Tišnov (12:46, 13:46; IDS JMK vehicle blocks); they are slots of the every-120 circuit 321 + 320 (Čebín :00 every hour, alternately in its two halves), so the two lines stay apart and the 153 trips Tišnov – Čebín are typed on no line.",
+   "note": "Čebín – Drásov – Všechovice – Skalička, every hour: Čebín :00, Skalička :37 back past Čebín (:58) to Sentice (:04) (from 13:37; the 12:37 in the game has no real trip). At Sentice the bus leaves 20 minutes later as 320 (Sentice :24, Čebín :30), in turn to Lipůvka (odd hours, back :06) and to Malhostovice, Nuzířov (even hours, back :12), and comes back to Čebín at :28 for the next 321. The 13:30 and 18:30 from Čebín start there (the bus comes from Nuzířov or Lipůvka). As one circuit 3 buses; 321 and 320 apart, each with its trips as they run, would need 4 (counted with 2-minute turns). The 13:00 and 14:00 from Čebín are 153 buses from Tišnov (12:46, 13:46; IDS JMK vehicle blocks); they are slots of the every-120 circuit 321 + 320 (Čebín :00 every hour, alternately in its two halves), so the two lines stay apart and the 153 trips Tišnov – Čebín are typed on no line.",
    "sim": [
     {
      "name": "321 + 320",
@@ -5940,7 +6023,7 @@
        "starts": true
       }
      ],
-     "why": "Every 120, with Čebín, Skalička and Sentice twice in the schedule, so the buses alternate as the real ones do: Čebín :00 in even hours to Skalička as 321 (21 minutes), back :37 past Čebín to Sentice (27 minutes), on as 320 past Čebín :30 (odd hours) to Lipůvka (27 minutes), back :06 (even hours) to Čebín (22 minutes); then Čebín :00 in odd hours to Skalička, back :37 to Sentice, on as 320 past Čebín :30 (even hours) to Malhostovice, Nuzířov (21 minutes), back :12 (odd hours) to Čebín (16 minutes). The 320 legs are timed at Čebín :30, where the 13:30 and 18:30 start; the 18:37 from Skalička ends at Čebín. Three buses."
+     "why": "Every 120, with Čebín, Skalička and Sentice twice in the schedule, so the buses alternate as the real ones do: Čebín :00 in even hours to Skalička as 321 (21 minutes), back :37 past Čebín to Sentice (27 minutes), on as 320 past Čebín :30 (odd hours) to Lipůvka (27 minutes), back :06 (even hours) to Čebín (22 minutes); then Čebín :00 in odd hours to Skalička, back :37 to Sentice, on as 320 past Čebín :30 (even hours) to Malhostovice, Nuzířov (21 minutes), back :12 (odd hours) to Čebín (16 minutes). The 320 legs are timed at Čebín :30, where the 13:30 and 18:30 start; the 18:37 from Skalička ends at Čebín. Three buses. A switching join (no IDS JMK vehicle block where the number changes, everyone changes): joined 3 buses, apart 4 (321 two, 320 two), counted with 2-minute turns, so joined."
     }
    ],
    "anchor": "16:00"
@@ -7331,7 +7414,7 @@
     "Borovník",
     "Milešín"
    ],
-   "note": "Řikonín – Žďárec – Borovník – Milešín: one bus, typed as it runs in the afternoon (Řikonín 13:05, 14:55, 15:45, 17:45).",
+   "note": "Řikonín – Žďárec – Borovník – Milešín: typed as one bus runs it in the afternoon (two in the game: the bus turns at Řikonín at 15:45 in the same minute) (Řikonín 13:05, 14:55, 15:45, 17:45).",
    "sim": [
     {
      "name": "350",
@@ -7378,7 +7461,7 @@
        "at": [
         "15:45"
        ],
-       "lay": 0
+       "lay": 2
       },
       {
        "fr": "Milešín",
@@ -7406,7 +7489,7 @@
        "note": "empty to Řikonín, no stops, 22 minutes as the 13:48"
       }
      ],
-     "why": "Řikonín 13:05 to Milešín, back 13:48; Řikonín 14:55 to Borovník, back 15:24; Řikonín 15:45 to Milešín (by Vratislávka), back 16:38; Řikonín 17:45 to Milešín. One bus, every real trip as it runs.",
+     "why": "Řikonín 13:05 to Milešín, back 13:48; Řikonín 14:55 to Borovník, back 15:24; Řikonín 15:45 to Milešín (by Vratislávka), back 16:38; Řikonín 17:45 to Milešín. Every real trip as it runs; the 15:45 leaves Řikonín in the minute the 15:24 from Borovník arrives, so with 2 minutes there the line takes two buses.",
      "window": [
       "13:00",
       "18:00"
@@ -8497,7 +8580,7 @@
     "Jiříkovice",
     "Blažovice, hostinec"
    ],
-   "note": "Šlapanice – Ponětovice – Jiříkovice – Blažovice, every 30 minutes: Šlapanice :07 and :37 (12:39 to 17:07, 18:06, 19:07), Blažovice :21 and :51 (12:54 to 17:21, 18:20, 19:24; the :51 skips Ponětovice). One bus turning at Blažovice in the same minute. Approximate (named): Šlapanice 13:37 stands for the 13:44 and Blažovice 13:51 for the 13:58 (7 minutes); in the evening the 17:37 and 18:37 from Šlapanice run only to Jiříkovice (17:45 and 18:45 back from there), so the 17:51 and 18:51 from Blažovice have no real trip. Off the pattern: Šlapanice 12:07 (11:54), Blažovice 12:21 (12:09).",
+   "note": "Šlapanice – Ponětovice – Jiříkovice – Blažovice, every 30 minutes: Šlapanice :07 and :37 (12:39 to 17:07, 18:06, 19:07), Blažovice :21 and :51 (12:54 to 17:21, 18:20, 19:24; the :51 skips Ponětovice). In the timetable one bus turns at Blažovice in the same minute; with 2 minutes there the line takes two. Approximate (named): Šlapanice 13:37 stands for the 13:44 and Blažovice 13:51 for the 13:58 (7 minutes); in the evening the 17:37 and 18:37 from Šlapanice run only to Jiříkovice (17:45 and 18:45 back from there), so the 17:51 and 18:51 from Blažovice have no real trip. Off the pattern: Šlapanice 12:07 (11:54), Blažovice 12:21 (12:09).",
    "sim": [
     {
      "name": "710",
@@ -8517,7 +8600,7 @@
        "at": [
         "15:21"
        ],
-       "lay": 0,
+       "lay": 2,
        "stops": [
         "Blažovice, hostinec",
         "Blažovice, Pod kostelem",
@@ -8530,7 +8613,7 @@
        "rt": 14
       }
      ],
-     "why": "Šlapanice, Riegrova – Blažovice, 14 minutes, at :07 and :37; back 14 minutes by Ponětovice at :21 and :51 (the :51 skips Ponětovice, 9 minutes). Typed for 14:00-17:30. One bus; it turns at Blažovice at once and at Šlapanice in 2 minutes, as in the timetable.",
+     "why": "Šlapanice, Riegrova – Blažovice, 14 minutes, at :07 and :37; back 14 minutes by Ponětovice at :21 and :51 (the :51 skips Ponětovice, 9 minutes). Typed for 14:00-17:30. Two buses: the timetable turns one bus at Blažovice at once and at Šlapanice in 2 minutes; with 2 minutes at Blažovice too one bus is not enough.",
      "window": [
       "14:00",
       "17:30"
@@ -8648,5 +8731,8 @@
    "Licences 729511 and 729514",
    "Their trips moved to the other licences of 511 and 514 on 13 December 2026."
   ]
- ]
+ ],
+ "extra_bus_why": {
+  "302 U Luhu": "extra bus: the DPMB buses recorded on 302 are used (7537 on 302, 7539 on a Brno buses card) and {op} has no free bus left in the register, so one designed bus: one more {ty}, its commonest type"
+ }
 }

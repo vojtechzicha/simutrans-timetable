@@ -295,10 +295,16 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
     trip in its line's interval and both cards name the run-on.
   - *Interval:* where the real trips keep an interval the line uses it, and every slot of 12:00–20:00 (or of the line's own span) is a
     real trip; `every 480` only for irregular lines. A core interval line plus every-480 extras, not one line per bus unless that saves
-    buses. A turn is at least 2 min unless a loop pass point or the block evidence shows the real one.
+    buses. A turn is at least 2 min unless a loop pass point or the block evidence shows the real one (the first JMK publish had
+    ~40 lines on same-minute turns; with the rule they took 37 more buses). A join is *through* only where the block links the trips
+    it types: 731 + 732's links were all morning trips, so in the afternoon it is a switching join (a tie, so apart).
   - *Records:* seznam-autobusu reads IDS JMK lines at `/vypravenost/ids-jmk` (POST since/to/route; the route is the licence's last
     three digits), 50 rows a page. DPMB buses are fleet numbers, not plates: `roster.py` spaces only plates of 7+ characters.
     An operator with no records page (ČAD Blansko) gets its in-service list from `/dopravce/<slug>/spz/autobusy` (class `zar`).
+    `roster.py` (19 Dec 2026): a bus recorded on another sheet's licence is never a designed bus here (it stays for that sheet's
+    line); a licence holder with no bus of its own in the register (SDS Opava on 732) first takes free buses recorded on its other
+    lines, then made-up ones of the types seen there. A cross-border regional line (910 via Skalica, licence 001910) is not a coach:
+    read its records.
   - *Coaches held back:* where no real coach type is known, the page lists its coaches under "Coaches: to come" instead of typing
     them with made-up buses (Brno buses, Brno-venkov, Znojemsko); they come once the operators' coaches are known.
   - *Approximate:* `kraj/new_spec.py` lists every typed slot of 12:00–20:00 with no real bus within 3 min on the page.

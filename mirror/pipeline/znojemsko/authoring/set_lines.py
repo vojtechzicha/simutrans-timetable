@@ -194,14 +194,19 @@ line(CUR, [HD, 'Hostěradice, náměstí', MI, 'Jiřice u Miroslavi', BZ, TA],
 CUR = '820'; HE = 'Hevlín, škola'; DY = 'Dyjákovice, škola'
 line(CUR, [ZN, 'Jaroslavice', 'Hrádek, kulturní dům', DY, HE],
  'Znojmo :00 – Hevlín :50 (14:00 to 17:00; no 18:00) and Hevlín :59 – Znojmo :48 (11:59, 14:59, 15:59, 16:59; no 12:59 or 13:59, the 17:59 ends at '
- 'Jaroslavice), typed as they run every eight hours; two buses. 19:00 stays at Hevlín. The 11:59 and 14:59 go through Hrádek, škola; the line '
- 'takes the road of the 15:59 (Hrádek, škola is on 821 + 820 Hevlín, the 821 13:38 from Velký Karlov). Three trips by two 821 buses run on as 820 at Dyjákovice and back (through buses): on the card of '
+ 'Jaroslavice), typed as they run every eight hours; two buses. 19:00 stays at Hevlín. The 11:59 and 14:59 go through Hrádek, škola; each row '
+ 'takes the road of its own trip, so the 14:59 row calls there (Hrádek, škola is also on 821 + 820 Hevlín, the 821 13:38 from Velký Karlov). Three trips by two 821 buses run on as 820 at Dyjákovice and back (through buses): on the card of '
  '821. Off the pattern: Znojmo – Jaroslavice 14:30, Znojmo – Hrádek, škola and back (12:15, 13:26), Znojmo – Strachotice, Micmanice 14:15, '
- 'Hevlín – Jaroslavice 17:59. The 13:30 to Jaroslavice and its 14:12 back go through Vrbovec, Načeratice, křižovatka and Oleksovičky, u mostu, '
+ 'Hevlín – Jaroslavice 17:59, and Hevlín 11:59 (typed, it would come back at 19:59 with no real bus). The 13:30 to Jaroslavice and its 14:12 back go through Vrbovec, Načeratice, křižovatka and Oleksovičky, u mostu, '
  'which have no other bus: their own line.',
- sim('820', 480, 'Znojmo – Načeratice – Strachotice – Jaroslavice – Hrádek – Dyjákovice – Hevlín, 50 minutes out, 49 back. Two buses.',
-     leg(ZN, HE, ['14:00', '15:00', '16:00', '17:00'], notvia=['Hrádek, škola'], sp=9), leg(HE, ZN, ['11:59', '14:59', '15:59', '16:59'], sp=14),
-     window=['13:30', '17:30']),
+ sim('820', 480, 'Znojmo – Načeratice – Strachotice – Jaroslavice – Hrádek – Dyjákovice – Hevlín, 50 minutes out, 49 back, as the bus runs: '
+     'Znojmo 14:00, Hevlín 14:59, Znojmo 16:00, Hevlín 16:59. One bus.',
+     leg(ZN, HE, '14:00', sp=45, only=['14:00']), leg(HE, ZN, '14:59', sp=46, only=['14:59']),
+     leg(ZN, HE, '16:00', sp=11, only=['16:00']), leg(HE, ZN, '16:59', sp=16, only=['16:59']), window=['13:30', '17:30']),
+ sim('820 B', 480, 'The same road, the second bus: Znojmo 15:00, Hevlín 15:59, Znojmo 17:00, then back to Znojmo without passengers (the real bus '
+     'goes on 17:59 to Jaroslavice, off the pattern). One bus.',
+     leg(ZN, HE, '15:00', sp=9, only=['15:00']), leg(HE, ZN, '15:59', sp=14, only=['15:59']),
+     leg(ZN, HE, '17:00', sp=13, only=['17:00']), empty(HE, ZN, 49), window=['14:30', '18:00']),
  sim('820 Jaroslavice', 480, 'Znojmo 13:30 – Vrbovec, Jednota – Načeratice – Strachotice – Oleksovičky, u mostu – Jaroslavice (41 minutes), back 14:12 (36 minutes), '
      'one bus that turns in one minute.', leg(ZN, 'Jaroslavice', '13:30', sp=5), leg('Jaroslavice', ZN, '14:12', sp=8), window=['13:00', '15:00']))
 
@@ -251,20 +256,23 @@ line(CUR, [MK, 'Vémyslice, u kostela', TS, VI], 'On the card of 811. The 444 tr
 CUR = '812'; TA = 'Tavíkovice, hostinec'
 line(CUR, [ZN, 'Plaveč', 'Mikulovice, náměstí', 'Běhařovice, obecní úřad', TA, 'Rouchovany'],
  'Znojmo – Plaveč – Mikulovice – Běhařovice – Tavíkovice, about hourly with no repeating minute. The trips are grouped by the buses that run them '
- '(28 Sep IDS JMK vehicle chains, unchanged on 15 Dec): Tavíkovice 11:45 – Znojmo, 13:01 – Tavíkovice, 14:50 – Znojmo, then 16:21 – Tavíkovice; the '
+ '(28 Sep IDS JMK vehicle chains, unchanged on 15 Dec): Tavíkovice 11:45 – Znojmo (off the pattern: typed, it would come back at 19:45), 13:01 – Tavíkovice, 14:50 – Znojmo, then 16:21 – Tavíkovice; the '
  'round Znojmo 14:21 to Rouchovany through Šemíkovice, back 15:36; Znojmo 15:21 on at Tavíkovice as 443 to Horní Kounice (16:24), back in the '
  'morning as 443 and 812 (3:53, 4:05); Tavíkovice 16:45 – Znojmo, 18:21 – Tavíkovice and on as 443 to Horní Kounice; Znojmo 11:17 on at Tavíkovice as '
  '443 (12:24). Two buses sleep at Horní Kounice and the timetable does not show which takes the 3:53; the line gives it to the 15:21 bus. The changes of number are through buses (IDS JMK blocks). Each group is a Simutrans line. Off the pattern: Tavíkovice 13:00, the short trip to Plaveč '
  '(13:41, back 14:05), Rouchovany – Tavíkovice 19:24, Tavíkovice – Mikulovice 18:42. Some trips go by Stupešice and Ratišovice, some by Křepice: '
  'the line runs by Křepice, as the 16:21.',
- sim('812', 480, 'One bus as it runs: Tavíkovice 11:45, Znojmo 13:01, Tavíkovice 14:50, Znojmo 16:21; about an hour each way.',
-     leg(ZN, TA, ['13:01', '16:21'], sp=73), leg(TA, ZN, ['11:45', '14:50'], sp=74), window=['11:30', '17:30']),
+ sim('812', 480, 'One bus as it runs: Znojmo 13:01, Tavíkovice 14:50, Znojmo 16:21, about an hour each way; then back to Znojmo without passengers. '
+     'Its first trip, Tavíkovice 11:45, is off the pattern: typed, it would come back at 19:45 with no real bus.',
+     leg(ZN, TA, '13:01', sp=73, only=['13:01']), leg(TA, ZN, '14:50', sp=74, only=['14:50']), leg(ZN, TA, '16:21', sp=73, only=['16:21']),
+     empty(TA, ZN, 54), window=['12:30', '17:30']),
  sim('812 Rouchovany', 480, 'Znojmo 14:21 – Tavíkovice – Rouchovany, Šemíkovice – Rouchovany (72 minutes), back 15:36 (69 minutes): Šemíkovice has no other bus. One bus.',
      leg(ZN, 'Rouchovany', '14:21', sp=5), leg('Rouchovany', ZN, '15:36', sp=6), window=['14:00', '17:00']),
  sim('812 + 443', 480, 'Through bus: Znojmo 11:17 – Tavíkovice 12:18 (812), on as 443 at 12:24 to Moravský Krumlov, železniční stanice 13:10; it stays a '
      '443 bus: 13:42 to Tavíkovice and 15:24 back to Moravský Krumlov 16:10 (the 15:24 follows the 13:42 in the vehicle chain). The turn 13:10 to '
      '13:42 at the station is in no chain (approximate: in September the 12:24 ended at Rešice and the 13:42 came from 442). No real trip takes it '
-     'back to Znojmo in the afternoon; it goes there without passengers, 58 minutes by the direct road (443 to Kavalírka, then 432). One bus.',
+     'back to Znojmo in the afternoon; it goes there without passengers, 58 minutes by the direct road (443 to Kavalírka, then 432). One bus. '
+     'Approximate: in the game it also leaves Znojmo at 19:17, eight hours after the 11:17, when no bus runs; the through round is typed whole.',
      leg(ZN, TA, '11:17', sp=29), leg8('443', TA, MKZ, '12:24', sp=92), leg8('443', MKZ, TA, '13:42', sp=61), leg8('443', TA, MKZ, '15:24', sp=66),
      empty(MKZ, ZN, 58), window=['11:00', '16:30']),
  sim('812 + 443 Horní Kounice', 480, 'Through bus: Znojmo 15:21 – Tavíkovice 16:18 (812), on as 443 at 16:24 to Horní Kounice 16:35, where it sleeps; it '
@@ -294,7 +302,8 @@ line(CUR, [IV, MK, HOS, 'Prosiměřice, u bufetu', ZN],
  sim('432', 480, 'Ivančice – Moravský Krumlov – Hostěradice – Prosiměřice – Suchohrdly – Znojmo, 75 minutes each way: Ivančice 11:38, 12:38, '
      '14:38, 15:38, 17:38, Znojmo 12:56, 13:56, 15:56, 16:56, 18:56. Two buses. Towards Znojmo the line takes the road of the 12:38, 15:38 and 17:38 '
      'through Petrovice; the 11:38 and 14:38 go through Kadov instead (Kadov is on the 13:38 of 432 Moravský Krumlov 12:49, Petrovice '
-     'on 445). Towards Ivančice the 15:56 also stops at Ivančice, Budkovice.',
+     'on 445). Towards Ivančice the 15:56 also stops at Ivančice, Budkovice. Approximate: in the game it also leaves Ivančice at 19:38, eight hours '
+     'after the 11:38, when no bus runs; the bus of the 11:38 is out until 20:12, longer than the eight-hour cycle, so leaving the 11:38 out would cost a bus.',
      leg(IV, ZN, ['11:38', '12:38', '14:38', '15:38', '17:38'], sp=131), leg(ZN, IV, ['12:56', '13:56', '15:56', '16:56', '18:56'], sp=16),
      window=['11:30', '19:00']),
  sim('432 Moravský Krumlov', 480, 'Ivančice 15:58 – Budkovice – Moravský Krumlov 16:21, back 16:29 – Ivančice 16:53: one bus\'s real round.',
@@ -331,9 +340,14 @@ line(CUR, [ZN, 'Citonice', LE, VR, 'Uherčice, u parku', VT],
  'Three buses from Znojmo to Vranov go on there as 830 or 831 with the same trip number but no IDS JMK block, so everyone changes: the 14:02 '
  'as 830 at 14:45 to Štítary, Lesná and back to Štítary, and the 16:02 (the Šumná bus\'s next trip) as 831 at 17:35 to Uherčice are each one '
  'Simutrans line, as that saves a bus each; the 13:02 as 831 at 14:05 is not joined, as it saves none (the turn at Vranov, 13:36 to 14:05, is '
- 'named here). Off the pattern: the 19:02 to Vratěnín, which stays there (bus going home).',
- sim('816 Vratěnín', 480, 'Znojmo – Lesná – Vranov – Uherčice – Vratěnín, 78 minutes out, 80 back. Two buses.',
-     leg(ZN, VT, ['13:32', '15:02', '17:02'], sp=107), leg(VT, ZN, ['11:28', '15:28', '17:28'], sp=106), window=['13:00', '19:00']),
+ 'named here). Off the pattern: the 19:02 to Vratěnín, which stays there (bus going home), and the 11:28 from Vratěnín (typed, it would come back '
+ 'at 19:28 with no real bus: the 17:02 bus goes back to Znojmo without passengers instead).',
+ sim('816 Vratěnín', 480, 'Znojmo – Lesná – Vranov – Uherčice – Vratěnín, 78 minutes out, 80 back, as the bus runs: Znojmo 13:32, Vratěnín 15:28, '
+     'Znojmo 17:02, then back to Znojmo without passengers. One bus.',
+     leg(ZN, VT, '13:32', sp=107, only=['13:32']), leg(VT, ZN, '15:28', sp=106, only=['15:28']), leg(ZN, VT, '17:02', sp=107, only=['17:02']),
+     empty(VT, ZN, 80), window=['13:00', '19:00']),
+ sim('816 Vratěnín B', 480, 'The same road, the second bus as it runs: Znojmo 15:02, Vratěnín 17:28. One bus.',
+     leg(ZN, VT, '15:02', sp=107, only=['15:02']), leg(VT, ZN, '17:28', sp=106, only=['17:28']), window=['14:30', '19:00']),
  sim('816 Vranov', 480, 'Znojmo 13:02 – Lesná – Vranov 13:36 (in the timetable the bus goes on as 831 at 14:05); back to Znojmo without passengers, 33 '
      'minutes as 816 runs that road; then Znojmo 14:32 – Citonice – Lesná – Onšov, obecní úřad – Vranov 15:06, back 15:15 – Znojmo 15:48. One bus.',
      leg(ZN, VR, '13:02', sp=11), empty(VR, ZN, 33), leg(ZN, VR, '14:32', sp=175), leg(VR, ZN, '15:15', sp=176), window=['12:30', '16:00']),
@@ -407,12 +421,14 @@ line(CUR, [MKZ, MK, 'Jamolice, restaurace', DO, EDU, HR],
 
 CUR = '442'; RO = 'Rouchovany'
 line(CUR, [MKZ, MK, 'Dobřínsko', 'Rešice, restaurace', RO, HR],
- 'Moravský Krumlov – Dobřínsko – Dubňany – Rešice – Rouchovany (– Hrotovice). Hrotovice: Moravský Krumlov 11:42 and 14:42, Hrotovice 13:10 and '
+ 'Moravský Krumlov – Dobřínsko – Dubňany – Rešice – Rouchovany (– Hrotovice). Hrotovice: Moravský Krumlov 11:42 (off the pattern: typed, it would come back at 19:42) and 14:42, Hrotovice 13:10 and '
  '16:10, one bus. Rouchovany: Moravský Krumlov 13:42 (from the railway station), 14:30, 16:42, 18:42, Rouchovany 14:24, 15:12; the 16:42 and '
  '18:42 stay at Rouchovany (buses going home). Each end its own Simutrans line; the Rouchovany one starts at the bus station, where every '
  'trip passes. Off the pattern: Rouchovany 11:22, the 15:50 to Rešice.',
- sim('442 Hrotovice', 480, 'Moravský Krumlov, železniční stanice – Rouchovany – Hrotovice, 51 to 54 minutes. One bus.',
-     leg(MKZ, HR, ['11:42', '14:42'], sp=53), leg(HR, MKZ, ['13:10', '16:10'], sp=56), window=['11:30', '17:30']),
+ sim('442 Hrotovice', 480, 'Moravský Krumlov, železniční stanice – Rouchovany – Hrotovice, 51 to 54 minutes, as the bus runs: Hrotovice 13:10, Moravský Krumlov '
+     '14:42, Hrotovice 16:10, then back to Hrotovice without passengers. The 11:42 from Moravský Krumlov is off the pattern: typed, it would come back at 19:42 with no real bus. One bus.',
+     leg(HR, MKZ, '13:10', sp=56, only=['13:10']), leg(MKZ, HR, '14:42', sp=53, only=['14:42']), leg(HR, MKZ, '16:10', sp=56, only=['16:10']),
+     empty(MKZ, HR, 51), window=['12:30', '17:30']),
  sim('442 Rouchovany', 480, 'Moravský Krumlov, autobusové nádraží – Rouchovany, 34 to 37 minutes, at the real 13:50 (13:42 from the railway station) '
      'and 14:30, back 14:24 and 15:12. Two buses.',
      leg(MK, RO, ['13:50', '14:30'], notvia=[HR], sp=71, rt=34), leg(RO, MK, ['14:24', '15:12'], notvia=[HR], sp=8, lay=0), window=['13:30', '15:30']))
@@ -421,11 +437,11 @@ CUR = '440'; RA, PZ = 'Moravský Krumlov, Rakšice, restaurace', 'Moravský Krum
 line(CUR, [MKZ, MK, RA, PZ],
  'Town line Moravský Krumlov, one bus (ADOSA): railway station 11:42 to Rakšice, Rakšice 13:14 to the industrial zone, industrial zone 14:09 '
  'to the railway station, then loops station – bus station – Rakšice – station at 15:12, 16:12, 16:42, 17:12 and 17:42. Its afternoon is one '
- 'circuit, repeated every eight hours. Off the pattern: 18:12 to Rakšice and 19:49 back.',
- sim('MHD Moravský Krumlov', 480, 'One circuit: railway station 11:42 – Rakšice (19 minutes), Rakšice 13:14 – industrial zone (24), industrial zone 14:09 – '
-     'railway station (30), five loops of 27 minutes. One bus.',
-     leg(MKZ, RA, '11:42', notvia=[PZ], sp=23), leg(RA, PZ, '13:14', sp=24), leg(PZ, MKZ, '14:09', sp=25),
-     *[leg(MKZ, MKZ, t, sp=27) for t in ('15:12', '16:12', '16:42', '17:12', '17:42')], window=['11:30', '18:30']))
+ 'circuit, repeated every eight hours. Off the pattern: 11:42 to Rakšice (typed, it would come back at 19:42 with no real bus), 18:12 to Rakšice and 19:49 back.',
+ sim('MHD Moravský Krumlov', 480, 'One circuit: Rakšice 13:14 – industrial zone (24 minutes), industrial zone 14:09 – railway station (30), five loops of '
+     '27 minutes, then to Rakšice without passengers. The 11:42 from the railway station to Rakšice is off the pattern: typed, it would come back at 19:42 with no real bus. One bus.',
+     leg(RA, PZ, '13:14', sp=24), leg(PZ, MKZ, '14:09', sp=25),
+     *[leg(MKZ, MKZ, t, sp=27) for t in ('15:12', '16:12', '16:42', '17:12', '17:42')], empty(MKZ, RA, 19), window=['12:30', '18:30']))
 
 CUR = '445'
 line(CUR, [MK, 'Petrovice', 'Miroslavské Knínice', MI],
@@ -457,7 +473,7 @@ CUR = '164'; PO1, LOS, LOO, JE = 'Pohořelice, náměstí', 'Loděnice, škola',
 line(CUR, [PO1, LOS, 'Olbramovice, restaurace', MK],
  'Pohořelice – Loděnice – Olbramovice – Moravský Krumlov, on the timetable of the diversion valid 13 Dec 2026 – 31 Mar 2027 (same stops). '
  'Pohořelice 14:39, 15:39, 16:39, 17:39 to Moravský Krumlov, Moravský Krumlov 14:34, 15:34, 16:34, 17:41 back, typed as they run every eight hours; '
- 'two buses. The Pohořelice 13:39 is the through bus on to 446 at Loděnice (IDS JMK blocks), with the 14:03 back and the 18:44 / 20:15 pair: '
+ 'two buses. The Pohořelice 13:39 is the through bus on to 446 at Loděnice (IDS JMK blocks), with the 14:03 back and the 18:44 out (the 20:15 back is off the pattern): '
  'one Simutrans line. Off the pattern: Pohořelice 11:59, the Olbramovice shorts (Moravský Krumlov 14:01, 15:04, 18:41; Olbramovice 14:34, 19:30), '
  'the industrial zone south of Pohořelice (12:54, 14:04; 104 serves it), Loděnice 13:05 to Moravský Krumlov (the 446 bus going back there), '
  'Pohořelice 16:10 to Kubšice.',
@@ -465,12 +481,13 @@ line(CUR, [PO1, LOS, 'Olbramovice, restaurace', MK],
      'the town centre.', leg(PO1, MK, ['14:39', '15:39', '16:39', '17:39'], sp=111), leg(MK, PO1, ['14:34', '15:34', '16:34', '17:41'], sp=112),
      window=['14:00', '18:00']),
  sim('164 + 446', 480, 'Through buses: Pohořelice 13:39 – Loděnice, škola (164), on as 446 to Jezeřany-Maršovice 14:03; Jezeřany 14:03 – Loděnice, obecní úřad '
-     '(446), on as 164 to Pohořelice 14:23. Again at 18:44 (164 to Loděnice, on as 446 to Jezeřany 19:07) and 20:15 (446 to Loděnice, on as 164 to '
-     'Pohořelice 20:41). The number changes at Loděnice without a stop, except two minutes at 20:22. One bus.',
+     '(446), on as 164 to Pohořelice 14:23. Again at 18:44 (164 to Loděnice, on as 446 to Jezeřany 19:07), then back to Pohořelice without passengers. '
+     'The number changes at Loděnice without a stop. The 20:15 from Jezeřany (446, on as 164 at 20:24 to Pohořelice) is off the pattern: typed, it '
+     'would come back at 12:15 and 12:24 with no real bus. One bus.',
      leg(PO1, LOS, '13:39', sp=109), leg8('446', LOS, JE, sp=10, starts=True, note='the bus runs on as 446'),
      leg8('446', JE, LOO, '14:03', sp=11, lay=0), leg(LOO, PO1, sp=110, starts=True, note='the bus runs on as 164'),
      leg(PO1, LOO, '18:44', sp=115), leg8('446', LOO, JE, sp=12, starts=True, note='the bus runs on as 446'),
-     leg8('446', JE, LOO, '20:15', sp=13), leg(LOO, PO1, '20:24', sp=116), window=['13:00', '21:00']))
+     empty(JE, PO1, 20), window=['13:00', '20:00']))
 
 CUR = '446'
 line(CUR, [MK, JE, LOO, LOS],
@@ -612,5 +629,46 @@ for k, t in COACH_LATER.items():
     for t_ in T.get(k, []):              # its stops that no other line serves in the afternoon get the reason on the Left out list
         for s_ in t_['S']: c.setdefault('coverage_exceptions', {}).setdefault(s_, 'A stop of %s, which is held back (below); no other line of this sheet stops here.' % COACH_NAME[k])
 c['lines'] = LINES
+# Card texts after the 2-minute turns (19 Dec 2026): the bus counts and the same-minute turns the cards named
+TXT2 = {
+ ('441', '441 Hrotovice'): [(' One bus.', ' Two buses: at Hrotovice the timetable turns the bus in the same minute; with 2 minutes there one bus is not enough.')],
+ ('442', '442 Rouchovany'): [(' Two buses.', ' Three buses: at Rouchovany the 14:24 leaves in the minute the 13:50 arrives, and with 2 minutes there two buses are not enough.')],
+ ('810', '810'): [('the 14:18 bus turns in the same minute, as in the timetable. Two buses.', 'the timetable turns the 14:18 bus in the same minute; with 2 minutes there the line takes three buses.')],
+ ('816', '816 + 831 Podhradí'): [(' One bus.', ' At Podhradí the timetable turns the bus in the same minute; with 2 minutes there the line takes two buses.')],
+ ('818', '818'): [('the bus turns at Šatov in the same minute, as in the timetable.', 'the timetable turns the bus at Šatov in the same minute; with 2 minutes there the line takes two buses.')],
+ ('818', None): [('Hourly with one bus:', 'Hourly (one bus in the timetable, two in the game: the turn at Šatov is in the same minute):')],
+ ('820', '820 Jaroslavice'): [(', one bus that turns in one minute.', '; the timetable turns the bus in one minute, so with 2 minutes the line takes two buses.')],
+}
+for (L_, sn_), reps_ in TXT2.items():
+    o_ = LINES[L_] if sn_ is None else next(x for x in LINES[L_]['sim'] if x['name'] == sn_)
+    k_ = 'note' if sn_ is None else 'why'
+    for a_, b_ in reps_:
+        if not a_: o_[k_] += b_; continue
+        assert a_ in o_[k_], (L_, sn_, a_); o_[k_] = o_[k_].replace(a_, b_, 1)
+# Switching joins recounted with 2-minute turns (coordinator round 3, 19 Dec 2026)
+TXT3 = {
+ ('816', '816 + 830 Štítary'): [('(the same trip number, no block: joined, as that saves a bus)', '(the same trip number, no block: a switching join, kept as joined it needs 1 bus and apart 2, 816 one and 830 one, counted with 2-minute turns)')],
+}
+for (L_, sn_), reps_ in TXT3.items():
+    o_ = LINES[L_] if sn_ is None else next(x for x in LINES[L_]['sim'] if x['name'] == sn_)
+    k_ = 'note' if sn_ is None else 'why'
+    for a_, b_ in reps_:
+        if not a_: o_[k_] += b_; continue
+        assert a_ in o_[k_], (L_, sn_, a_); o_[k_] = o_[k_].replace(a_, b_, 1)
+# Turns (coordinator ruling, 19 Dec 2026): a turn is at least 2 minutes unless the terminus is a loop the bus runs through or the IDS JMK
+# feed (28 Sep, the same trips on 15 Dec) shows the real bus making it. These departures turned in 0-1 minutes with no such evidence
+# (scratch fixer2/turns.md): they wait at least 2 minutes and the line's bus count follows (05_schedule).
+TURN2 = [
+ ('441', '441 Hrotovice', 1, 'Hrotovice, autobusové nádraží'),
+ ('442', '442 Rouchovany', 1, 'Rouchovany'),
+ ('810', '810', 1, 'Oleksovice, hostinec'),
+ ('816', '816 + 831 Podhradí', 2, 'Podhradí nad Dyjí'),
+ ('818', '818', 1, 'Šatov, obecní úřad'),
+ ('820', '820 Jaroslavice', 1, 'Jaroslavice'),
+ ('835802', 'MHD Znojmo 802', 1, 'Znojmo, Nemocnice')]
+for L_, sn_, i_, fr_ in TURN2:
+    g_ = next(x for x in LINES[L_]['sim'] if x['name'] == sn_)['legs'][i_]
+    assert g_['fr'] == fr_ and not g_.get('untimed'), (L_, sn_, i_, g_['fr'])
+    g_['lay'] = 2
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('lines set:', len(LINES), 'Simutrans lines:', sum(len(x['sim']) for x in LINES.values()))

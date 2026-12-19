@@ -40,7 +40,7 @@ R = {
 '671': 'On card 672.',
 '672': 'Kyjov town lines: two buses chain the afternoon trips at Langobardská and Traktorka (a stop where one line only arrives and the next only leaves). Switching joins, kept because they save a bus: apart (each line its own Simutrans line with empty runs) 3 buses, joined 2 (counted with 05_schedule both ways, scratch alt run).',
 '673': 'On card 672.',
-'901': 'Bažantnice :00/:30 – cemetery :00/:30 every 30, exact 20 times each way. The bus-station trips by the shopping centre, Albert and Na Pískách (stops with no other bus): own line, 2 each way. The 15:23 and 18:53 from the bus station are the 15:30 and 19:00 from Bažantnice (counted there); FEWER on the cemetery side: 15:00, 18:00, 18:20 off.',
+'901': 'Bažantnice :00/:30 – cemetery :00/:30 every 30, exact 20 times each way. The bus-station trips by the shopping centre and Albert (stops with no other bus): own line, 2 each way. The 15:23 and 18:53 from the bus station are the 15:30 and 19:00 from Bažantnice (counted there); the 15:00 and 18:00 from the cemetery are its :00 slots. Na Pískách (fix 19 Dec): the two trips off the pattern that call there (Bažantnice 14:40, cemetery 18:20) are their own line 901 Na Pískách, every 480, 1 bus; the six other calls are slots of the half-hourly rows.',
 '902': 'Hourly 13:45-16:05, one bus, exact.',
 '903': 'One afternoon loop (13:15); its stops have no other bus: every 480.',
 '911': 'Every 30 Hodonín – Veselí only 12:50-15:39, then the Hodonín buses end at Strážnice: typed as they run (7 each way) and the Strážnice turns as their own line at the rate back (2/2; 16:50 and 18:20 go out and stay).',
@@ -60,7 +60,7 @@ R = {
 '000446': 'Daily coach Jablonec – Mladá Boleslav – Praha – Brno – Ukraine, Czech stops only. Two coaches at the same minute each way (they part abroad): one slot each way, every 480, 2 coaches by the pattern. It has no stop in okres Břeclav or Hodonín (the plan put it here, probably by its exit at Lanžhot CLO): reported.',
 '561': 'No repeating minute at either end: typed as it runs (8 each way); the Gumotex variants of the early afternoon (4 each way) are their own line.',
 '562': 'Hourly :20 / :55, exact 16 and 14 times; real 2-minute turn at Charvátská Nová Ves.',
-'563': 'Rest of 563 typed as it runs (4/4). 568 + 563: switching join kept because it saves a bus (joined 1, apart 2: 568 with an empty run back and the four 563 trips with empty runs out; counted with 05_schedule both ways). Real 0-min turn at FOSFA 16:27 typed with lay 0.',
+'563': 'Rest of 563 typed as it runs (4/4). 568 + 563 (switching, no block): with 2-minute turns (19 Dec) joined 2, apart 2 (568 with an empty run back, 1; the four 563 trips as 563 FOSFA with an empty run out, 1; counted with 05_schedule): a tie on lines not built, so apart. The real 16:27 number change at FOSFA is named on both cards.',
 '568': 'On card 563.',
 '564': 'Hourly :46 / :13, one bus, 0-min real turn at Stará Břeclav (the GTFS blocks link each out and back trip).',
 '565': 'Hourly :30 / :45, one bus, 0-min real turn at Stará Břeclav.',
@@ -182,7 +182,7 @@ o += ['## Joined lines (18 Dec 2026 rule)', '',
  'Across sheets: 530/111 Vranovice 19:15 → Drnholec 19:45 → 174/102 Drnholec 19:45 → Nový Přerov 19:56 (block; 174/102 the same on 15 Dec, 530 not read here). 530 has '
  'more stops, so a joint line would belong to the Brno-venkov sheet; but 530 runs every hour there, so by the 18 Dec rule the two stay apart (as card 174 says), '
  'and 174/102 is listed on card 174 (this line has no bus at Drnholec at 19:45; Nový Přerov is on the line).', '',
- 'Switching (bus counts both ways with 05_schedule, scratch alternative config): 568 + 563 at FOSFA, joined 1 bus, apart 2: kept. Kyjov 672 + 673 + 671 at Langobardská '
+ 'Switching (bus counts both ways with 05_schedule, scratch alternative config): 568 + 563 at FOSFA, joined 2 buses, apart 2 with 2-minute turns: apart (19 Dec). Kyjov 672 + 673 + 671 at Langobardská '
  'and Traktorka, joined 2, apart 3: kept. No other switching join was modelled; the M-row pulse connections are connections, not turns.', '',
  '## Audits', '', f'Step 4: {step4}. The failing legs, each judged by hand:', '']
 o += [l for l in fl]

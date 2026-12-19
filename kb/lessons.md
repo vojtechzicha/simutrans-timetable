@@ -819,3 +819,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   numbers), Tišnov's track count, and trains in the kraj named on no page. Always run the kraj-wide check before publishing.
 - **19 Dec:** a page that takes its own register (`OWN_REGISTER`) moves the old sheet's card to `data-from`; a page check that compared
   `data-src` with the old sheet (brno_koleje_check) has to read `data-from` instead.
+- **19 Dec:** handing buses out sheet by sheet let an earlier sheet take as *designed* buses the ones recorded on a later sheet's lines
+  (Blanensko took 304's; Břeclavsko took 104's), so the later lines got made-up buses. `roster.py` now keeps every bus recorded on
+  another sheet's licence for that sheet. Rerunning older kraje's rosters may now move designed buses: check before republishing them.
+- **19 Dec:** publishing before the confirm round of the fixes was a mistake: the fixes themselves had new errors (a DPMB bus given to
+  ČSAD Tišnov's 311, a stop list following the wrong trip). Fix, confirm, then publish.

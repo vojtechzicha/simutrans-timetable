@@ -13,6 +13,9 @@ for f in sys.argv[sys.argv.index('--after') + 1:] if '--after' in sys.argv else 
 D = os.path.join(H, 'data', 'derived')
 ld = lambda n: json.load(open(os.path.join(D, n), encoding='utf-8'))
 S = ld('schedule.json'); S.pop('_coverage', None); C = ld('line_class.json'); BUSY = {x['sim']: x for x in ld('busy.json')}
+# config.json -> extra_bus_why {Simutrans line: text}: the wording of a designed extra bus where the plain one would mislead ({op}, {ty} filled in);
+# Brno-venkov 302 U Luhu, 19 Dec 2026: the DPMB buses recorded on 302 are used (7537 on 302, 7539 on a Brno buses card), so the extra bus is ČSAD Tišnov's
+XWHY = json.load(open(os.path.join(H, 'config.json'), encoding='utf-8')).get('extra_bus_why', {})
 SC = json.load(open(os.path.join(H, 'scope.json'), encoding='utf-8'))
 F = {}; ALL = {}
 for l in open(os.path.join(R, 'fleet.txt'), encoding='utf-8'):
@@ -90,18 +93,35 @@ def garages(s):
     order = [g for g, _ in own.most_common()] + [g for g, _ in opg[s['op']].most_common()]
     order += sorted({v['garage'] for v in F.values() if short_op(v['operator']) == s['op']})
     return list(dict.fromkeys(order))
+# a bus recorded on a licence of another sheet of the kraj is that sheet's real bus: never a designed bus here, so the sheets after
+# this one still find their recorded buses (Jihomoravský confirm check, 19 Dec 2026: Blanensko took 304's recorded buses as designed ones)
+MINE = {l for x in sims for l in x['lics']}
+ELSEWHERE = {p for l, v in REC.items() if l not in MINE for p in v}
 short = []
 for s in sorted(sims, key=lambda s: (-s['busy'], -s['minutes'])):
     for _ in range(s['need'] - len(out[s['name']])):
         G = garages(s); g = {x: i for i, x in enumerate(G)}
-        pool = [v for p, v in F.items() if p not in used and v['garage'] in g and short_op(v['operator']) == s['op'] and v['len'] and v['len'] > 7.6]
+        pool = [v for p, v in F.items() if p not in used and p not in ELSEWHERE and v['garage'] in g and short_op(v['operator']) == s['op'] and v['len'] and v['len'] > 7.6]
+        if not pool:   # the licence holder has no free bus: a free bus recorded on the holder's other lines here first (Vyškovsko 732: 1BL 3368 of 731)
+            hl = {l for t in sims if t['op'] == s['op'] for l in t['lics']}
+            fleet_own = any(short_op(v['operator']) == s['op'] for v in ALL.values())   # a holder with its own fleet takes only its own buses (311: not DPMB's 7682 of 303)
+            pool = [F[p] for l in sorted(hl) for p in REC.get(l, {}) if p in F and p not in used and p not in ELSEWHERE and F[p].get('len')
+                    and (not fleet_own or short_op(F[p]['operator']) == s['op'])]
+            if pool:
+                v = pool[0]; used[v['num']] = s['name']
+                out[s['name']].append(dict(v, src='designed', why="no record on the line: a free bus recorded on the licence holder's other lines of this sheet"))
+                continue
         if not pool:   # the register has no free bus of the operator left: one more of its most common type there (the game runs every line all day)
             own = [v for v in ALL.values() if short_op(v['operator']) == s['op'] and v.get('len')]
+            if not own:   # the licence holder has no bus in the register: the buses really seen on this card are another operator's (Vyškovsko 731: SDS Opava's licence, Z-Group buses; 19 Dec 2026)
+                own = [v for t in sims if t['card'] == s['card'] for v in out[t['name']] if v['src'] == 'seen' and v.get('len')] or \
+                      [v for t in sims if t['op'] == s['op'] for v in out[t['name']] if v['src'] == 'seen' and v.get('len')]
             if not own: short.append(s['name']); break
             (ty, ga, pa, ln), _ = collections.Counter((v['type'], v['garage'], v['paint'], v['len']) for v in own).most_common(1)[0]
             k = sum(1 for x in out.values() for b in x if b['num'].startswith('extra ')) + 1
             out[s['name']].append(dict(num=f'extra {os.path.basename(H)} {k}', type=ty, operator=own[0]['operator'], garage='', paint=pa, len=ln, src='designed',
-                                       why=f"extra bus: {own[0]['operator']} has no free bus left in the register (the game runs every line all day), so one more {ty}, its commonest type"))
+                                       why=XWHY[s['name']].format(op=own[0]['operator'], ty=ty) if s['name'] in XWHY else
+                                           f"extra bus: {own[0]['operator']} has no free bus left in the register (the game runs every line all day), so one more {ty}, its commonest type"))
             continue
         L0 = next((v['len'] for t in sims if t['card'] == s['card'] for v in out[t['name']] if v['src'] == 'designed'), None)   # a public line keeps one length
         if L0: pool.sort(key=lambda v: (abs(v['len'] - L0), g[v['garage']], v['num']))

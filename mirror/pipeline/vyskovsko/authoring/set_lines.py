@@ -196,22 +196,30 @@ line(CUR, ['Pozořice, náměstí', 'Holubice, železniční stanice'], 'Holubic
 
 # ------------------------------------------------------------------------------------------------ Rousínov town and Olšany
 CUR = '731'; OL, VI, SL = 'Olšany', 'Rousínov, Vítovice', 'Rousínov, Slavíkovice'; KZ, CN = 'Rousínov, Kroužek', 'Rousínov, Čechyně, náves'
-line(CUR, [RO, VI, OL, SL, KZ, CN],
+line(CUR, [RO, VI, OL],
  'Rousínov – Vítovice and Rousínov – Habrovany – Olšany. One bus runs Rousínov – Vítovice every hour (:05, back :17) until 16:17 and then Rousínov – Olšany by Vítovice (16:35, 17:35; back 17:07, 18:07). '
- 'It stands at the bus station 13:27 – 14:05 and 15:27 – 16:05, just when the town loop 732 runs (13:40 – 14:00, 15:45 – 15:55, same operator, no other bus there), so it runs 732 too: one bus instead of two. '
+ 'In the timetable it stands at the bus station 13:27 – 14:05 and 15:27 – 16:05, when the town line 732 runs (13:40 – 14:00, 15:45 – 15:55, same operator), so the real bus may run 732 too; '
+ 'no IDS JMK vehicle block links those afternoon trips (everyone changes), and joined they need 4 buses with 2-minute turns, apart 4 too (731 one, 732 three), so the lines are apart (card of 732). '
  'The other bus runs from Olšany: 13:07 and 15:17 round Rousínov, škola to Slavíkovice and back, 14:17 and 16:17 to Rousínov and 14:35 back. Each bus is one Simutrans line.',
- sim('731 + 732', 480, 'The Vítovice bus: Rousínov 13:05 to Vítovice and back 13:17; 13:40 round 732 (Kroužek 13:45, Čechyně, náves 13:55, back 14:00); 14:05 and 15:05 to Vítovice and back at :17; 15:45 to Kroužek as 732 and back 15:50; '
-     '16:05 to Vítovice and back 16:17; Rousínov 16:35 by Vítovice to Olšany, Olšany 17:07 to Rousínov, Rousínov 17:35 to Olšany and Olšany 18:07 back by Vítovice. Everyone gets off at the bus station where the number changes.',
-     X(RO, VI, '13:05'), X(VI, RO, '13:17'), X8('732', RO, KZ, '13:40'), X8('732', KZ, CN, '13:45', lay=0), X8('732', CN, RO, '13:55', lay=0),
-     X(RO, VI, '14:05'), X(VI, RO, '14:17'), X(RO, VI, '15:05'), X(VI, RO, '15:17'), X8('732', RO, KZ, '15:45'), X8('732', KZ, RO, '15:50', lay=0),
+ sim('731', 480, 'The Vítovice bus: Rousínov 13:05, 14:05, 15:05 and 16:05 to Vítovice and back at :17; Rousínov 16:35 by Vítovice to Olšany, Olšany 17:07 to Rousínov, Rousínov 17:35 to Olšany and Olšany 18:07 back by Vítovice. One bus.',
+     X(RO, VI, '13:05'), X(VI, RO, '13:17'), X(RO, VI, '14:05'), X(VI, RO, '14:17'), X(RO, VI, '15:05'), X(VI, RO, '15:17'),
      X(RO, VI, '16:05'), X(VI, RO, '16:17'), X(RO, OL, '16:35'), X(OL, RO, '17:07'), X(RO, OL, '17:35'), X(OL, RO, '18:07'), window=W480),
  sim('731 Olšany', 480, 'The Olšany bus: Olšany 13:07 by Habrovany and Rousínov, škola to Slavíkovice, back 13:24; Olšany 14:17 to Rousínov, back 14:35; Olšany 15:17 to Slavíkovice, back 15:34; Olšany 16:17 to Rousínov (then the bus is free).',
      X(OL, SL, '13:07'), X(SL, OL, '13:24'), X(OL, RO, '14:17', notvia=[VI]), X(RO, OL, '14:35', notvia=[VI]), X(OL, SL, '15:17'), X(SL, OL, '15:34'), X(OL, RO, '16:17', notvia=[VI]),
      empty(RO, OL, 10, 'empty to Olšany for the next round'), window=W480))
 
 CUR = '732'
-line(CUR, [RO, KZ, CN], 'A small loop in Rousínov: the bus station – Rousínovec – Kroužek – Čechyně, náves. Afternoon: 13:40 round Kroužek and Čechyně (back 14:00), 15:45 to Kroužek and back (15:55). '
- 'Kroužek, Rousínovec and Čechyně, náves have no other bus. It is run by the 731 bus to Vítovice and is on the card of 731.')
+line(CUR, [RO, KZ, CN],
+ 'A small town line in Rousínov: the bus station – Rousínovec – Kroužek – Čechyně, náves. Afternoon: 13:40 to Kroužek, on 13:45 to Čechyně, náves, back 13:55 (the bus station 14:00); '
+ '15:45 to Kroužek and back 15:50. Kroužek, Rousínovec and Čechyně, náves have no other bus. In the timetable one bus turns at Kroužek and Čechyně in the same minute, back the way '
+ 'it came, and no IDS JMK feed link shows it; with 2-minute turns the five trips take three buses (each its own Simutrans line, with runs without passengers). In the timetable the '
+ '731 Vítovice bus is free for these trips (card of 731); joined they need as many buses as apart, so the lines are apart.',
+ sim('732', 480, 'Bus station 13:40 to Kroužek, back to the bus station without passengers, 15:45 to Kroužek, then back without passengers. One bus.',
+     X(RO, KZ, '13:40'), empty(KZ, RO, 5, 'empty, no stops on the way'), X(RO, KZ, '15:45'), empty(KZ, RO, 5, 'empty, no stops on the way'), window=W480),
+ sim('732 B', 480, 'Kroužek 13:45 to Čechyně, náves, back to Kroužek without passengers, 15:50 to the bus station, then to Kroužek without passengers. One bus.',
+     X(KZ, CN, '13:45'), empty(CN, KZ, 10, 'empty, no stops on the way (by the bus station)'), X(KZ, RO, '15:50'), empty(RO, KZ, 5, 'empty, no stops on the way'), window=W480),
+ sim('732 C', 480, 'Čechyně, náves 13:55 to the bus station (14:00), then back to Čechyně without passengers. One bus.',
+     X(CN, RO, '13:55'), empty(RO, CN, 5, 'empty, no stops on the way'), window=W480))
 
 # ------------------------------------------------------------------------------------------------ lines from Vyškov
 CUR = '750'; OP, NS, DK = 'Vyškov, Opatovice, náves', 'Nové Sady', 'Vyškov, Dědice, kasárna'
@@ -367,10 +375,53 @@ CUR = '610'
 c['coverage_exceptions'][S('Klobouky u Brna, Bohumilice')] = 'On line 541 (Břeclavsko · Hodonínsko sheet).'
 c['owner_checks'] = [
  ['630', '630 every 60 has slots with no bus: Šaratice 18:31 towards Lovčičky (Hodějice 17:47), Hodějice 18:47 (the 19:31 at Šaratice starts at Slavkov), Otnice 13:50 and 17:50 towards Hodějice (Lovčičky 13:44, 17:44).',
-  'type the real through buses only (5 + 5 at Šaratice and Otnice on a 480 cycle): 4 buses instead of 3.'],
+  'type the real through buses only (5 + 5 at Šaratice and Otnice on a 480 cycle): 4 buses (counted with the old same-minute turns), as many as the every-60 line now needs with 2 minutes at Lovčičky.'],
  ['156', '156 every 60 has the slots 18:05 from Vyškov and 18:06 from Bučovice with no bus (the evening buses are 18:35 and 19:08).',
   'type the real trips on a 480 cycle (7 + 7 with the evening buses): the same 2 buses.']]
 c['network_state'] = [
  ['in', 'Timetables valid from 13 December 2026', 'Every line runs its regular timetable.']]
+# Card texts after the 2-minute turns (19 Dec 2026): the bus counts and the same-minute turns the cards named
+TXT2 = {
+ ('602', '602'): [('', ' Four buses: at Bučovice the bus waits at least 2 minutes (the timetable turns it in 1 minute).')],
+ ('630', '630'): [('', ' Four buses: at Lovčičky the bus waits at least 2 minutes (the timetable turns it in 1 minute).')],
+ ('632', '632'): [('the bus turns at Slavkov in the same minute, as in the timetable.', 'the timetable turns the bus at Slavkov in the same minute; with 2 minutes there it takes two buses.')],
+ ('640', '640'): [('', ' The 14:00 from Rašovice leaves in the minute the bus arrives; with 2 minutes there it takes two buses.')],
+ ('650', '650'): [('14:22 to Nemotice and back 14:32', '14:22 to Nemotice and back 14:32 (the timetable turns it there in the same minute; with 2 minutes the line takes two buses)')],
+ ('751', '751'): [('', ' The 16:55 from Lysovice leaves in the minute the bus arrives; with 2 minutes there it takes two buses.')],
+ ('751', None): [('Lysovice, one bus:', 'Lysovice, one bus (two in the game, one turn at Lysovice being too short):')],
+ ('752', '752'): [('', ' At Vážany the 15:09 leaves in the minute the 14:41 arrives; with 2 minutes there it takes three buses.')],
+}
+for (L_, sn_), reps_ in TXT2.items():
+    o_ = LINES[L_] if sn_ is None else next(x for x in LINES[L_]['sim'] if x['name'] == sn_)
+    k_ = 'note' if sn_ is None else 'why'
+    for a_, b_ in reps_:
+        if not a_: o_[k_] += b_; continue
+        assert a_ in o_[k_], (L_, sn_, a_); o_[k_] = o_[k_].replace(a_, b_, 1)
+# Switching joins recounted with 2-minute turns (coordinator round 3, 19 Dec 2026)
+TXT3 = {
+ ('741', '741 + 742'): [('', ' A switching join (no IDS JMK vehicle block where the number changes, everyone changes): joined 2 buses with 741 + 742 B, apart 4 (741 two, 742 two), counted with 2-minute turns, so joined.')],
+ ('741', '741 + 742 B'): [('', ' A switching join (no IDS JMK vehicle block where the number changes, everyone changes): joined 2 buses with 741 + 742, apart 4 (741 two, 742 two), counted with 2-minute turns, so joined.')],
+}
+for (L_, sn_), reps_ in TXT3.items():
+    o_ = LINES[L_] if sn_ is None else next(x for x in LINES[L_]['sim'] if x['name'] == sn_)
+    k_ = 'note' if sn_ is None else 'why'
+    for a_, b_ in reps_:
+        if not a_: o_[k_] += b_; continue
+        assert a_ in o_[k_], (L_, sn_, a_); o_[k_] = o_[k_].replace(a_, b_, 1)
+# Turns (coordinator ruling, 19 Dec 2026): a turn is at least 2 minutes unless the terminus is a loop the bus runs through or the IDS JMK
+# feed (28 Sep, the same trips on 15 Dec) shows the real bus making it. These departures turned in 0-1 minutes with no such evidence
+# (scratch fixer2/turns.md): they wait at least 2 minutes and the line's bus count follows (05_schedule).
+TURN2 = [
+ ('602', '602', 1, 'Bučovice, autobusová stanice'),
+ ('630', '630', 1, 'Lovčičky'),
+ ('632', '632', 1, 'Slavkov u Brna, autobusová stanice'),
+ ('640', '640', 1, 'Rašovice, škola'),
+ ('650', '650', 3, 'Nemotice'),
+ ('751', '751', 1, 'Lysovice, obecní úřad'),
+ ('752', '752', 1, 'Vážany')]
+for L_, sn_, i_, fr_ in TURN2:
+    g_ = next(x for x in LINES[L_]['sim'] if x['name'] == sn_)['legs'][i_]
+    assert g_['fr'] == fr_ and not g_.get('untimed'), (L_, sn_, i_, g_['fr'])
+    g_['lay'] = 2
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('lines set:', len(LINES), 'Simutrans lines:', sum(len(x['sim']) for x in LINES.values()))

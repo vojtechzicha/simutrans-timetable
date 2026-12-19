@@ -133,7 +133,8 @@ def buses(L, sps, why='', names=None):
             # of the bus's trip: 17. listopadu and the bus station in Boskovice, the stops round the Letovice centre), and only a bus whose
             # last trip has no next departure in the feed (a bus the feed sends on elsewhere is not free); the first such bus there takes it
             near = lambda p, t: p['S'][-1] == t['S'][0] or p['S'][-1] in t['S'][:3] or t['S'][0] in p['S'][-3:]
-            ok = [c for c in ch if near(c[-1], t) and c[-1]['arr'] <= t['dep'] and f"{L}/{c[-1]['sp']}" not in NXT]
+            # a link the feed does not give needs a turn of 2 minutes or more (coordinator ruling, 19 Dec 2026)
+            ok = [c for c in ch if near(c[-1], t) and c[-1]['arr'] + 2 <= t['dep'] and f"{L}/{c[-1]['sp']}" not in NXT]
             best = min(ok, key=lambda c: c[-1]['arr']) if ok else None
             if best is not None: ASSUMED.append((f"{L}/{best[-1]['sp']}", k))
         (best.append(t) if best is not None else ch.append([t]))
@@ -205,7 +206,7 @@ line(CUR, [BAS, B + 'Sever', TE, OB, KL],
  sim('223', 480, 'One circuit on the real minutes: bus station 12:36, 13:41, 14:37 to Těchov, from Těchov 13:00, 14:05, 15:01 to the bus station '
      '(the stand) and on 13:36, 14:36, 15:36 to Klepačov, back 13:45, 14:45, 15:45; bus station 16:36, 17:36, 18:39 to Obůrka, from Obůrka 17:04, '
      '18:01, 19:01, on from the bus station 17:36, 18:36, 19:36 to Klepačov, back 17:45, 18:45, 19:45. The bus turns at Těchov and Klepačov in '
-     'the same minute. The stand at the bus station is in the middle of the trip, so it is a timing point: typed real − 60 (no − 1). On the two bus station – Klepačov rows the real time printed under each value is one minute late: the real departures are 13:36, 14:36, 15:36 and 17:36, 18:36, 19:36.',
+     'the same minute. The stand at the bus station is in the middle of the trip, so it is a timing point: typed real − 60 (no − 1).',
      rl(BAS, TE, [19, 21, 23]), rl(TE, BAS, [22, 24, 28]), rl(BAS, KL, [22, 24, 28], tp=True), rl(KL, BAS, [47, 45, 49]),
      rl(BAS, OB, [27, 31, 33]), rl(OB, BAS, [32, 34, 36]), rl(BAS, KL, [32, 34, 64], tp=True), rl(KL, BAS, [53, 35, 57])))
 
@@ -251,10 +252,11 @@ line(CUR, [BAS, 'Jedovnice, náměstí', KR, 'Lipovec', ST],
  'Rozstání village and Lipovec, točna; the 15:20 past Lipovec, škola; the 14:41 the short road by Kotvrdovice), so each of the four buses is '
  'a Simutrans line on its own trips (next departures of the 28 Sep 2026 feed; two links assumed: 12:22 from Studnice → 14:43, 14:22 → '
  '15:47). One line on the real minutes would need 3 buses but types those roads wrong and leaves Rozstání village and Lipovec, škola '
- 'without a bus; it saves none once they get one. The 18:43 is the bus going home to Studnice. Lipovec, točna through Rozstání: 15:39, back '
+ 'without a bus; it saves none once they get one. The 18:43 is the bus going home to Studnice. The 20:18 from Studnice is off the pattern (typed, '
+ 'it would come back at 12:18 with no real bus): the bus of the 16:43 goes back to Blansko without passengers. Lipovec, točna through Rozstání: 15:39, back '
  '17:32 (its own line); 16:15 off the pattern. Krasová: 14:19 (a 222 bus from Zborovce running on) and 15:17, back 15:19. Off the pattern '
  'also 13:13 to Kotvrdovice and 14:23 from Kotvrdovice.',
- *buses('231', [36, 57, 50, 47, 29, 44, 43, 52, 33, 48, 45, 54, 40, 37], 'Bus station – Lažánky – Jedovnice – Lipovec – Studnice, about an '
+ *buses('231', [36, 57, 50, 47, 29, 44, 43, 52, 33, 48, 45, 40, 37], 'Bus station – Lažánky – Jedovnice – Lipovec – Studnice, about an '
        'hour; the buses take Rudice, Vilémovice, Krasová or Rozstání village as their own trips do.'),
  sim('231 Lipovec', 480, 'Bus station – Jedovnice – Rozstání – Lipovec, točna, the real 15:39, back 17:32 (the same bus).', rl(BAS, LIP, [71]), rl(LIP, BAS, [72])),
  sim('222 + 231', 480, THRU + ' Zborovce 14:10 as 222 to the bus station, on at 14:19 as 231 to Krasová (14:48), back from Krasová at 15:19 '
@@ -616,12 +618,13 @@ line(CUR, [LYT, LYS, 'Býkovice', 'Lipůvka', KUZ],
 CUR = '157'; VYS, HAB, BUK, AZ, KRT, RAC = 'Vyškov, autobusové nádraží', 'Habrůvka', 'Bukovinka', 'Adamov, železniční stanice', 'Křtiny, náměstí', 'Račice-Pístovice, Račice, točna'
 line(CUR, [VYS, RAC, BUK, KRT, HAB, AZ],
  'Vyškov – Račice – Bukovinka – Křtiny – Habrůvka – Adamov, run by four buses, each a Simutrans line on its own trips (next departures '
- 'of the 28 Sep 2026 feed, the same trips on 15 Dec; every link from the feed, no empty run): two Vyškov buses alternate Habrůvka and '
+ 'of the 28 Sep 2026 feed, the same trips on 15 Dec; every link from the feed): two Vyškov buses alternate Habrůvka and '
  'Račice, točna rounds, one Adamov bus runs Bukovinka, Habrůvka and Křtiny, one Křtiny – Bukovinka – Adamov. Off the pattern: Křtiny 13:15 '
- 'to Vyškov, Vyškov 18:43 to Křtiny and Adamov 18:55 to Račice (their stops are on the lines).',
- *buses('157', [131, 114, 117, 120, 121, 124, 125, 140, 13, 22, 19, 26, 21, 42, 30, 112, 113, 116, 115, 118, 119, 122, 123, 40, 17, 24, 31],
+ 'to Vyškov, Vyškov 18:43 to Křtiny and Adamov 18:55 to Račice (their stops are on the lines), and the Adamov bus\'s first trip, Adamov 11:25 to '
+ 'Bukovinka: typed, it would come back at 19:25 with no real bus, so that bus starts at Bukovinka 13:06 and goes back there without passengers.',
+ *buses('157', [131, 114, 117, 120, 121, 124, 125, 140, 13, 22, 19, 26, 21, 42, 30, 113, 116, 115, 118, 119, 122, 123, 40, 17, 24, 31],
         'Vyškov – Račice – Bukovinka – Křtiny – Habrůvka – Adamov, as its own trips go.',
-        names=['157 Adamov', '157', '157 B', '157 Křtiny']))
+        names=['157', '157 Adamov', '157 B', '157 Křtiny']))
 
 CUR = '201'; ZID, JED = 'Brno, Židenice, nádraží', 'Jedovnice, garáže ČAD'
 line(CUR, [ZID, 'Ochoz u Brna, obecní úřad', KRT, JED],
@@ -666,6 +669,37 @@ c['owner_checks'] = [
 c['network_state'] = [['in', 'Timetables valid from 13 December 2026', 'Every line runs its regular timetable; no diversion version is valid on 15 Dec.']]
 c['other_sheets'] = {'velkomeziricsko': dict(label='Velkomeziříčsko · Bystřicko', short='Velkomeziříčsko · Bystřicko sheet',
                                               schedule='../velkomeziricsko/data/derived/schedule.json')}
+# Card texts after the 2-minute turns (19 Dec 2026): the bus counts and the same-minute turns the cards named
+TXT2 = {
+ ('201', '201'): [('', ' At Jedovnice the bus waits at least 2 minutes (the timetable turns it in 1 minute).')],
+ ('201', '201 :39'): [('', ' At Jedovnice the bus waits at least 2 minutes (the timetable turns it in 1 minute).')],
+ ('223', '223'): [('The bus turns at Těchov and Klepačov in the same minute.', 'The bus runs round the turning loop at Klepačov in the same minute; at Těchov it waits at least 2 minutes (the timetable turns it there in the same minute), so the circuit takes four buses.')],
+ ('223', None): [('One Simutrans line, each bus a Těchov round and later an Obůrka round.', 'One Simutrans line, each bus a Těchov round and later an Obůrka round; four buses, as a bus waits at least 2 minutes at Těchov.')],
+ ('254', '254 + 255'): [('back at once to the Letovice railway station', 'back to the Letovice railway station'), ('', ' At Třebětín the bus waits at least 2 minutes (the timetable turns it there at once), so the line takes two buses.')],
+ ('255', '255'): [('', ' At the Letovice railway station the 16:33 leaves in the minute the 16:06 arrives; with 2 minutes there the line takes two buses.')],
+}
+for (L_, sn_), reps_ in TXT2.items():
+    o_ = LINES[L_] if sn_ is None else next(x for x in LINES[L_]['sim'] if x['name'] == sn_)
+    k_ = 'note' if sn_ is None else 'why'
+    for a_, b_ in reps_:
+        if not a_: o_[k_] += b_; continue
+        assert a_ in o_[k_], (L_, sn_, a_); o_[k_] = o_[k_].replace(a_, b_, 1)
+# 313 at Kuřim (coordinator round 3, 19 Dec 2026): what the game does at the station
+LINES['313']['sim'][0]['why'] += (' At Kuřim the bus leaves a minute after it arrives (13:29 → 13:30, 14:29 → 14:30, 15:29 → 15:30, 16:29 → 16:30, 19:29 → 19:30), as the real bus does '
+    '(IDS JMK feed next departures, the same minutes on 15 Dec); only the bus from Lysice 16:36 waits there an hour, from 17:29 to the 18:30.')
+# Turns (coordinator ruling, 19 Dec 2026): a turn is at least 2 minutes unless the terminus is a loop the bus runs through or the IDS JMK
+# feed (28 Sep, the same trips on 15 Dec) shows the real bus making it. These departures turned in 0-1 minutes with no such evidence
+# (scratch fixer2/turns.md): they wait at least 2 minutes and the line's bus count follows (05_schedule).
+TURN2 = [
+ ('201', '201', 1, 'Jedovnice, garáže ČAD'),
+ ('201', '201 :39', 1, 'Jedovnice, garáže ČAD'),
+ ('223', '223', 1, 'Blansko, Těchov'),
+ ('254', '254 + 255', 1, 'Letovice, Třebětín'),
+ ('255', '255', 3, 'Letovice, železniční stanice')]
+for L_, sn_, i_, fr_ in TURN2:
+    g_ = next(x for x in LINES[L_]['sim'] if x['name'] == sn_)['legs'][i_]
+    assert g_['fr'] == fr_ and not g_.get('untimed'), (L_, sn_, i_, g_['fr'])
+    g_['lay'] = 2
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 json.dump(ASSUMED, open(os.path.join(ROOT, 'data', 'derived', 'assumed_links.json'), 'w'), indent=0)
 print('assumed links (no feed evidence):', ' '.join(f'{a}->{b}' for a, b in ASSUMED))
