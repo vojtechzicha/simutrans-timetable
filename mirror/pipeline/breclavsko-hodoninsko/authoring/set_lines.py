@@ -236,10 +236,12 @@ CUR = '174'; HN = 'Hrušovany nad Jevišovkou, lékárna'
 line(CUR, [MI, 'Novosedly', 'Drnholec', HN],
  'Mikulov – Březí – Novosedly – Drnholec – Hrušovany nad Jevišovkou, two buses about every two hours with no repeating minute: Mikulov 14:12, 15:07, 17:17, 18:07, '
  'Hrušovany 12:51, 15:08, 16:01, 18:11. Typed as they run, four round trips in eight hours (the 15:08 starts at Lidická VÚPP, two minutes after the lékárna stop). Off the pattern: the Jevišovka round 13:07 / 13:48 (its stops are on the line). '
- 'Drnholec 19:45 to Nový Přerov is the bus of 530 from Vranovice running on (Brno-venkov sheet).',
+ 'Drnholec 19:45 to Nový Přerov is the bus of 530 from Vranovice running on (Brno-venkov sheet); the 530 trip is a slot of that hourly line, so the 19:45 is a line of its own, 174 19:45 (in the game the bus runs back to Drnholec empty).',
  sim('174', 480, 'Mikulov – Novosedly, Nový Přerov – Drnholec – Hrušovany nad Jevišovkou, 42 to 52 minutes; back 40 to 52 minutes. Two buses, as in the timetable.',
      leg(MI, HN, ['14:12', '15:07', '17:17', '18:07'], core_to='Drnholec'),
-     leg(HN, MI, knot='Hrušovany nad Jevišovkou, Lidická VÚPP', knot_at=['12:53', '15:08', '16:03', '18:13'], knot_rt=2), window=['12:30', '18:30']))
+     leg(HN, MI, knot='Hrušovany nad Jevišovkou, Lidická VÚPP', knot_at=['12:53', '15:08', '16:03', '18:13'], knot_rt=2), window=['12:30', '18:30']),
+ sim('174 19:45', 480, 'Drnholec 19:45 to Nový Přerov, 11 minutes; the real bus comes from Vranovice as 530 (Brno-venkov sheet), in the game it runs back to Drnholec empty. One bus.',
+     leg('Drnholec', 'Nový Přerov', '19:45', sp=102), empty('Nový Přerov', 'Drnholec', 11), window=['19:30', '20:20']))
 
 CUR = '556'; DBD = 'Dolní Bojanovice, dolní zastávka'
 line(CUR, [HO, DBD, PR, 'Moravský Žižkov, křižovatka', 'Velké Bílovice, autobusové nádraží', PO],

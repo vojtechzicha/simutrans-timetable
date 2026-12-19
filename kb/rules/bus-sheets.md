@@ -304,7 +304,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
     departure time at its last stop is the bus's next departure (held in all 2,056 block pairs, 94 % overall): use it as turn evidence.
     The 18 Dec feed has no `trips.txt`; its `api.txt` maps `line/trip = trip_id` (DPMB term-time workday trips are 36000–41999).
   - *A run-on whose trip is a slot of a periodic line stays apart* (406 → 432, 151 → 610, 530 → 174): the receiving sheet types the
-    trip in its line's interval and both cards name the run-on.
+    trip in its line's interval and both cards name the run-on. The trip before it is still typed, on a short line of its own (every 480, the
+    bus back empty): owner, 19 Dec 2026, "apart means typed apart" (406 12:19, 153 Čebín, 512 15:45, 505 19:14, 174 19:45).
   - *Interval:* where the real trips keep an interval the line uses it, and every slot of 12:00–20:00 (or of the line's own span) is a
     real trip; `every 480` only for irregular lines. A core interval line plus every-480 extras, not one line per bus unless that saves
     buses. A turn is at least 2 min unless a loop pass point or the block evidence shows the real one (the first JMK publish had

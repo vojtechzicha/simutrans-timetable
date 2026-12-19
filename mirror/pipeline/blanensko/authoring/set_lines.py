@@ -222,17 +222,17 @@ line(CUR, [KU, 'Lipůvka', BAS, HO],
  '15:29 → 15:36, vehicle blocks) and come back to Blansko, where they leave again as 152 for Kuřim (15:30, 16:20): the bus station is '
  'where 224 only arrives and 152 only leaves, and the feed has both 152 trips on to Kuřim and back (16:00, 17:00). The third bus is in '
  'from Kuřim at 15:04 and leaves again as 152 at 17:20 (feed). Its 15:11 to Němčice and back 16:42 as 233 (card 233) is inferred: the '
- 'records pair 152 course 2 with 233 course 1 every day (buses 7E83683 and 7E71208, ' + REG + ') but not this trip; the lines stay apart '
- '(no bus saved). Its 19:00 to Kuřim is assumed (the feed gives no bus for it; this one is at Blansko from 18:35).',
+ 'records pair 152 course 2 with 233 course 1 every day (buses 7E83683 and 7E71208, ' + REG + ') but not this trip; it is typed on this '
+ 'bus, Simutrans line 152 + 233 (apart the 233 round would need a bus of its own). Its 19:00 to Kuřim is assumed (the feed gives no bus for it; this one is at Blansko from 18:35).',
  chain('152 + 224', THRU + ' Blansko 13:30 to Kuřim, back 14:05, on at 14:36 as 224 to Hořice and back (15:13), then as 152 at 15:30 to '
        'Kuřim and back 16:00 (16:29). The round closes at the bus station.',
        [('152', 19), ('152', 22), ('224', 63), ('224', 66), ('152', 25), ('152', 28)]),
  chain('152 + 224 B', THRU + ' Blansko 12:30 to Kuřim, back 13:35, 14:30 to Kuřim, back 15:00, on at 15:36 as 224 to Hořice and back '
        '(16:13), then as 152 at 16:20 to Kuřim and back 17:00 (17:29). The round closes at the bus station.',
        [('152', 17), ('152', 20), ('152', 23), ('152', 26), ('224', 65), ('224', 68), ('152', 27), ('152', 30)]),
- chain('152', 'One bus on its real trips: Blansko 14:00 to Kuřim, back 14:35 (15:04), 17:20 to Kuřim, back 18:02 (18:35), 19:00 to Kuřim, '
+ chain('152 + 233', 'One bus on its real trips: Blansko 14:00 to Kuřim, back 14:35 (15:04), then as 233 15:11 to Němčice and back 16:05 (16:42), 17:20 to Kuřim, back 18:02 (18:35), 19:00 to Kuřim, '
        'back 20:30 (20:59). The round closes at the bus station.',
-       [('152', 21), ('152', 24), ('152', 29), ('152', 32), ('152', 33), ('152', 34)]))
+       [('152', 21), ('152', 24), ('233', 11), ('233', 16), ('152', 29), ('152', 32), ('152', 33), ('152', 34)]))
 CUR = '224'
 line(CUR, [BAS, HO], 'Blansko – Olešná – Hořice: bus station 12:36, 13:36, 14:36, 15:36, 17:06, 18:36, Hořice 13:00, 14:00, 15:00, 16:00, 17:30, '
      '19:00. The 14:36 and 15:36 are 152 buses from Kuřim (card 152); the 12:36 / 13:00 bus runs on as 222 and 235 (card 235).',
@@ -281,9 +281,9 @@ line(CUR, [BAS, 'Ostrov u Macochy, u rybníka', 'Holštejn', VY, DR],
 CUR = '233'; ZS, SLO = 'Žďárná, škola', 'Sloup'
 line(CUR, [BAS, B + 'Těchov', SLO, ZS],
  'Blansko – Těchov – Vavřinec – Sloup – Němčice – Žďárná: Blansko 13:39, 14:39, 16:39 to Žďárná, back 14:32, 15:32, 17:32, each bus a round '
- 'trip. Blansko also leaves at :39 for Benešov (15:39, 18:39; back 13:23) and Sloup (17:39), and 14:35 to Sloup, 15:11 to Němčice (back '
- '15:18, 16:05): their stops are on this line, 262 and 961, so they are off the pattern. The 15:11 / 16:05 is probably run by the 152 bus '
- 'that is at Blansko 15:04 – 17:20 (card 152): inferred, the records pair 152 course 2 with 233 course 1 every day but not this trip.',
+ 'trip. Blansko also leaves at :39 for Benešov (15:39, 18:39; back 13:23) and Sloup (17:39), and 14:35 to Sloup (back '
+ '15:18): its stops are on this line, 262 and 961, so it is off the pattern. The 15:11 to Němčice and back 16:05 is typed on the 152 bus '
+ 'that is at Blansko 15:04 – 17:20 (card 152, Simutrans line 152 + 233): inferred, the records pair 152 course 2 with 233 course 1 every day but not this trip.',
  sim('233', 480, 'Bus station – Těchov – Sloup – Žďárná, škola, 46 minutes, the real 13:39, 14:39, 16:39 and back 14:32, 15:32, 17:32.',
      rl(BAS, ZS, [71, 121, 105]), rl(ZS, BAS, [72, 122, 106])))
 

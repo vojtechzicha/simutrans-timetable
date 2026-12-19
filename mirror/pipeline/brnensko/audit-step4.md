@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 341; ok 279, EMPTY 2, MORE 0, FEWER 60; failing legs FIXABLE 62, IRREGULAR 0. (-) = window slot without a real departure within 3 min.
+Timed legs: 344; ok 283, EMPTY 2, MORE 0, FEWER 59; failing legs FIXABLE 61, IRREGULAR 0. (-) = window slot without a real departure within 3 min.
 
-## brnensko: 341 timed legs, 279 ok, 2 EMPTY, 0 MORE, 60 FEWER (0 auto, 341 hand); failing: 62 FIXABLE, 0 IRREGULAR
+## brnensko: 344 timed legs, 283 ok, 2 EMPTY, 0 MORE, 59 FEWER (0 auto, 344 hand); failing: 61 FIXABLE, 0 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -32,10 +32,9 @@ Timed legs: 341; ok 279, EMPTY 2, MORE 0, FEWER 60; failing legs FIXABLE 62, IRR
 | 430 | 430 | 60 | Ivančice, náměstí → železniční stanice | EMPTY | hand | 13:49(-) 14:49(-) 15:49 16:49 | 13:41 14:41 15:49 16:49 | FIXABLE: every 240 0:49 1:41 2:41 3:49 (7 exact over the day) |
 | 411 | 411 | 480 | Svatoslav, obecní úřad → Pod cihelnou | FEWER | hand | 13:13 | 13:13 15:13 15:43 16:43 | FIXABLE: every 480 0:43 5:13 7:13 7:43 (4 exact over the day) |
 | 411 | 411 | 480 | Deblín, Pod cihelnou → obecní úřad | FEWER | hand | 13:51 | 13:51 15:01 15:21 16:01 | FIXABLE: every 480 0:01 5:51 7:01 7:21 (4 exact over the day) |
-| 411 | 411 Velká Bíteš | 480 | Svatoslav, obecní úřad → Pod cihelnou | FEWER | hand | 15:13 | 12:43 13:13 15:13 | FIXABLE: every 480 4:43 5:13 7:13 (3 exact over the day) |
 | 153 | 153 Zastávka | 480 | Tišnov, železniční stanice → železniční stanice | FEWER | hand | 16:06 | 14:06 15:16 16:06 | FIXABLE: every 480 0:06 6:06 7:16 (3 exact over the day) |
 | 153 | 153 Zastávka | 480 | Zastávka, železniční stanice → náměstí | FEWER | hand | 18:19 | 14:19 15:19 15:49 16:19 17:19 18:19 | FIXABLE: every 120 0:19 1:19 1:49 (17 exact over the day) |
-| 512 | 512 Dolní Kounice | 60 | Modřice, železniční stanice → Masarykovo náměstí | FEWER | hand | 15:00 16:00 17:00 18:00 | 14:30 14:45 15:00 15:30 15:45 16:00 16:30 17:00 17:30 18:00 | FIXABLE: every 180 0:00 0:30 0:45 1:00 1:30 2:00 2:30 2:45 (23 exact over the day) |
+| 512 | 512 Dolní Kounice | 60 | Modřice, železniční stanice → Masarykovo náměstí | FEWER | hand | 15:00 16:00 17:00 18:00 | 14:30 14:45 15:00 16:00 16:30 17:00 17:30 18:00 | FIXABLE: every 30 :00 (20 exact over the day) |
 | 105 | 105 | 480 | Brno, ÚAN Zvonařka → železniční stanice | FEWER | hand | 13:15 14:05 15:05 16:35 17:35 18:35 | 13:15 14:05 14:35 15:05 15:35 16:35 17:35 18:35 | FIXABLE: every 480 0:35 1:35 2:35 5:15 6:05 6:35 7:05 7:35 (9 exact over the day) |
 | 105 | 105 | 480 | Mikulov, železniční stanice → ÚAN Zvonařka | FEWER | hand | 13:40 14:45 15:25 17:10 18:10 20:35 | 13:40 14:15 14:45 15:25 16:10 17:10 18:10 20:35 | FIXABLE: every 480 0:10 1:10 2:10 4:35 5:40 6:15 6:45 7:25 (9 exact over the day) |
 | 165 | 165 Velké Němčice | 480 | Vranovice, železniční stanice → autobusové nádraží | FEWER | hand | 12:45 | 12:45 13:45 14:45 | FIXABLE: every 60 :45 (12 exact over the day) |

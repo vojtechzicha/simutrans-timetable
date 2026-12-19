@@ -1402,7 +1402,7 @@
     "Oslavany, autobusová stanice",
     "Ivančice, náměstí"
    ],
-   "note": "Bohunice – Rosice – Tetčice – Oslavany – Ivančice, every 15 minutes from Bohunice in the afternoon (:14 :29 :44 :59) and from Ivančice from 15:00 to 16:45 (:00 :15 :30 :45; every 30 before and after). Every 30 all afternoon (Bohunice :29 :59 from 12:59, Ivančice :15 :45 from 13:45 to 18:15) is one line; the extra buses are a second line typed at their real minutes. Off the pattern: the extra 14:44, 16:14 and 16:44 from Bohunice (those buses stay at Ivančice or go on as 431 and 153). In the game the Ivančice 13:15 and 18:45 of the every-30 line have no real trip (12:45 and 13:45 hourly before). The 12:19 from Bohunice runs on at Ivančice as 432 to Moravský Krumlov (12:58; through bus, IDS JMK block). That 406 trip is no slot of this line (its 12:29 repeat is 10 minutes off), and it is typed on no sheet; the 432 trip is typed on the Znojemsko sheet. Four morning trips skip Oslavany by Ivančice, škola.",
+   "note": "Bohunice – Rosice – Tetčice – Oslavany – Ivančice, every 15 minutes from Bohunice in the afternoon (:14 :29 :44 :59) and from Ivančice from 15:00 to 16:45 (:00 :15 :30 :45; every 30 before and after). Every 30 all afternoon (Bohunice :29 :59 from 12:59, Ivančice :15 :45 from 13:45 to 18:15) is one line; the extra buses are a second line typed at their real minutes. Off the pattern: the extra 14:44, 16:14 and 16:44 from Bohunice (those buses stay at Ivančice or go on as 431 and 153). In the game the Ivančice 13:15 and 18:45 of the every-30 line have no real trip (12:45 and 13:45 hourly before). The 12:19 from Bohunice runs on at Ivančice as 432 to Moravský Krumlov (12:58; through bus, IDS JMK block). That 406 trip is no slot of this line (its 12:29 repeat is 10 minutes off), so it is a line of its own, 406 12:19 (in the game the bus runs back empty); the 432 trip is typed on the Znojemsko sheet. Four morning trips skip Oslavany by Ivančice, škola.",
    "sim": [
     {
      "name": "406",
@@ -1456,6 +1456,51 @@
      "window": [
       "14:00",
       "17:00"
+     ]
+    },
+    {
+     "name": "406 12:19",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Brno, Nemocnice Bohunice",
+       "to": "Ivančice, náměstí",
+       "at": [
+        "12:19"
+       ],
+       "stops": [
+        "Brno, Nemocnice Bohunice",
+        "Rosice, STK",
+        "Rosice, Husova",
+        "Tetčice, železniční stanice",
+        "Tetčice, Neslovická",
+        "Neslovice",
+        "Oslavany, Padochov, rozcestí",
+        "Oslavany, Permonium",
+        "Oslavany, autobusová stanice",
+        "Oslavany, železniční stanice",
+        "Ivančice, silo",
+        "Ivančice, Oslavanská",
+        "Ivančice, náměstí"
+       ],
+       "rt": 38
+      },
+      {
+       "fr": "Ivančice, náměstí",
+       "to": "Brno, Nemocnice Bohunice",
+       "untimed": true,
+       "stops": [
+        "Ivančice, náměstí",
+        "Brno, Nemocnice Bohunice"
+       ],
+       "rt": 38,
+       "note": "empty to Bohunice, no stops, 38 minutes as the trip"
+      }
+     ],
+     "why": "Bohunice 12:19 to Ivančice, 38 minutes; the real bus runs on as 432 to Moravský Krumlov (Znojemsko sheet), in the game everyone gets off and the bus runs back to Bohunice empty. One bus.",
+     "window": [
+      "12:00",
+      "13:40"
      ]
     }
    ],
@@ -3076,7 +3121,7 @@
     "Veverská Bítýška, náměstí",
     "Tišnov, železniční stanice"
    ],
-   "note": "Ivančice – Oslavany – Zbýšov – Zastávka – Rosice – Říčany – Veverské Knínice – Veverská Bítýška – Chudčice – Sentice – Hradčany – Tišnov. Out of Ivančice every hour to Tišnov (12:00 to 16:00, round by Veverské Knínice; the 13:00 straight); back from Tišnov 13:16 and 15:16 straight, 14:06 round by Veverské Knínice, 16:06 to Zastávka only. More buses go to Tišnov than come back, so the line is typed at the real minutes as the buses run (IDS JMK vehicle working of 28 Sep 2026): the 12:00, 13:00 and 16:00 come back at 14:06, 15:16 and 13:16 (two road each way: the stop lists are those of the majority, round by Veverské Knínice out and straight back); the 14:00 comes back 16:06 to Zastávka and 18:19 to Ivančice. Off the pattern: the 15:00 from Ivančice (the bus ends at Tišnov), short trips Ivančice – Zastávka (17:00), Zastávka – Říčany (13:07), Zastávka – Ivančice (13:19, 17:19), Ivančice – Říčany and Tišnov – Veverská Bítýška (17:51), all on the stops of this line. The Tišnov – Čebín trips (12:46, 13:46) run on at Čebín as 321 to Skalička: on the card of 321.",
+   "note": "Ivančice – Oslavany – Zbýšov – Zastávka – Rosice – Říčany – Veverské Knínice – Veverská Bítýška – Chudčice – Sentice – Hradčany – Tišnov. Out of Ivančice every hour to Tišnov (12:00 to 16:00, round by Veverské Knínice; the 13:00 straight); back from Tišnov 13:16 and 15:16 straight, 14:06 round by Veverské Knínice, 16:06 to Zastávka only. More buses go to Tišnov than come back, so the line is typed at the real minutes as the buses run (IDS JMK vehicle working of 28 Sep 2026): the 12:00, 13:00 and 16:00 come back at 14:06, 15:16 and 13:16 (two road each way: the stop lists are those of the majority, round by Veverské Knínice out and straight back); the 14:00 comes back 16:06 to Zastávka and 18:19 to Ivančice. Off the pattern: the 15:00 from Ivančice (the bus ends at Tišnov), short trips Ivančice – Zastávka (17:00), Zastávka – Říčany (13:07), Zastávka – Ivančice (13:19, 17:19), Ivančice – Říčany and Tišnov – Veverská Bítýška (17:51), all on the stops of this line. The Tišnov – Čebín trips (12:46, 13:46) run on at Čebín as 321 to Skalička; those 321 trips are slots of the 321 + 320 circuit, so the Tišnov – Čebín trips are a line of their own, 153 Čebín (in the game the bus runs back to Tišnov empty).",
    "sim": [
     {
      "name": "153",
@@ -3301,6 +3346,73 @@
       "14:00",
       "19:00"
      ]
+    },
+    {
+     "name": "153 Čebín",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Tišnov, železniční stanice",
+       "to": "Čebín, železniční stanice",
+       "at": [
+        "12:46"
+       ],
+       "stops": [
+        "Tišnov, železniční stanice",
+        "Tišnov, Nádražní",
+        "Tišnov, Rybníček",
+        "Tišnov, sídliště Klucanina",
+        "Hradčany, železniční stanice",
+        "Hradčany",
+        "Čebín, železniční stanice"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Čebín, železniční stanice",
+       "to": "Tišnov, železniční stanice",
+       "untimed": true,
+       "stops": [
+        "Čebín, železniční stanice",
+        "Tišnov, železniční stanice"
+       ],
+       "rt": 11,
+       "note": "empty to Tišnov, no stops, 11 minutes as the trip"
+      },
+      {
+       "fr": "Tišnov, železniční stanice",
+       "to": "Čebín, železniční stanice",
+       "at": [
+        "13:46"
+       ],
+       "stops": [
+        "Tišnov, železniční stanice",
+        "Tišnov, Nádražní",
+        "Tišnov, Rybníček",
+        "Tišnov, sídliště Klucanina",
+        "Hradčany, železniční stanice",
+        "Hradčany",
+        "Čebín, železniční stanice"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Čebín, železniční stanice",
+       "to": "Tišnov, železniční stanice",
+       "untimed": true,
+       "stops": [
+        "Čebín, železniční stanice",
+        "Tišnov, železniční stanice"
+       ],
+       "rt": 11,
+       "note": "empty to Tišnov, no stops, 11 minutes as the trip"
+      }
+     ],
+     "why": "Tišnov 12:46 and 13:46 to Čebín, 11 minutes; the real buses run on as 321 (card 321), in the game everyone gets off and the bus runs back to Tišnov empty. One bus.",
+     "window": [
+      "12:40",
+      "14:20"
+     ]
     }
    ]
   },
@@ -3313,7 +3425,7 @@
     "Židlochovice, železniční stanice",
     "Medlov"
    ],
-   "note": "Ivančice – Moravské Bránice – Dolní Kounice – Pravlov – Němčičky – Syrovice – Židlochovice, hourly: Ivančice :27 (12:27 to 16:27), back past Dolní Kounice at :16 (14:16, 15:16, 16:16; Židlochovice 13:22 and 14:22). The 16:16 from Dolní Kounice is a 512 bus from Modřice (15:45), which runs on as 154 (IDS JMK vehicle blocks of 28 Sep 2026, the same trips on 15 Dec); it is a slot of this hourly line, so the two stay apart: the 512 trip is off the pattern of 512 and typed on no line. Approximate (named): the 13:16 past Dolní Kounice stands for the 13:10 that starts there (6 minutes). Off the pattern: Židlochovice 15:22 to Dolní Kounice; the 17:16 and 18:16 past Dolní Kounice (Židlochovice 16:22 and 17:22 in the game) run only to Moravské Bránice (the 17:16 from Dolní Kounice and the 17:22 from Židlochovice), so in the game those two slots have no real trip to Ivančice. Židlochovice – Hrušovany – Medlov by its own bus (Židlochovice 12:17, 13:42, 14:42, 15:42; Medlov 12:42, 14:01, 15:01, 16:01). Dolní Kounice – Moravské Bránice shuttles in the evening (17:35, 18:35), Ivančice – Dolní Kounice 13:57, Ivančice – Silůvky – Ořechov (13:59, 15:17) and Židlochovice – Syrovice short trips are off the pattern.",
+   "note": "Ivančice – Moravské Bránice – Dolní Kounice – Pravlov – Němčičky – Syrovice – Židlochovice, hourly: Ivančice :27 (12:27 to 16:27), back past Dolní Kounice at :16 (14:16, 15:16, 16:16; Židlochovice 13:22 and 14:22). The 16:16 from Dolní Kounice is a 512 bus from Modřice (15:45), which runs on as 154 (IDS JMK vehicle blocks of 28 Sep 2026, the same trips on 15 Dec); it is a slot of this hourly line, so the two stay apart: the 512 trip is a line of its own, 512 15:45 (card 512). Approximate (named): the 13:16 past Dolní Kounice stands for the 13:10 that starts there (6 minutes). Off the pattern: Židlochovice 15:22 to Dolní Kounice; the 17:16 and 18:16 past Dolní Kounice (Židlochovice 16:22 and 17:22 in the game) run only to Moravské Bránice (the 17:16 from Dolní Kounice and the 17:22 from Židlochovice), so in the game those two slots have no real trip to Ivančice. Židlochovice – Hrušovany – Medlov by its own bus (Židlochovice 12:17, 13:42, 14:42, 15:42; Medlov 12:42, 14:01, 15:01, 16:01). Dolní Kounice – Moravské Bránice shuttles in the evening (17:35, 18:35), Ivančice – Dolní Kounice 13:57, Ivančice – Silůvky – Ořechov (13:59, 15:17) and Židlochovice – Syrovice short trips are off the pattern.",
    "sim": [
     {
      "name": "154",
@@ -3377,7 +3489,7 @@
     "Trboušany",
     "Kupařovice"
    ],
-   "note": "Modřice – Rajhrad – Syrovice – Bratčice – Mělčany – Dolní Kounice – Trboušany – Kupařovice. Hourly to Kupařovice: Modřice :30 (12:30 to 18:30; the 13:30 runs on to Malešovice), back past Dolní Kounice :01 (12:01 to 19:01; from Kupařovice :45, but the 16:01 starts at Dolní Kounice, the Kupařovice bus then leaving at 15:16, and the 19:01 starts at Trboušany 18:53). Between Modřice and Dolní Kounice a second bus an hour: Modřice :00 (15:00, 16:00, 17:00, 18:00; the 16:00 runs on to Kupařovice) and Dolní Kounice :31 (14:31, 15:31 from Kupařovice 15:16, 16:31, 17:31), turning in 2 minutes at each end. Approximate (named): the 17:30 from Modřice ends at Trboušany; the 15:45 and 18:45 from Kupařovice stand for the trips that start at Dolní Kounice 16:01 and Trboušany 18:53. Off the pattern: Modřice 14:45, 15:45 and 19:30 to Dolní Kounice; the 15:45 runs on at Dolní Kounice as 154 at 16:16 to Ivančice (a through bus; the 154 trip is a slot of hourly 154, so they stay apart and this trip is typed on no line); Dolní Kounice 15:16.",
+   "note": "Modřice – Rajhrad – Syrovice – Bratčice – Mělčany – Dolní Kounice – Trboušany – Kupařovice. Hourly to Kupařovice: Modřice :30 (12:30 to 18:30; the 13:30 runs on to Malešovice), back past Dolní Kounice :01 (12:01 to 19:01; from Kupařovice :45, but the 16:01 starts at Dolní Kounice, the Kupařovice bus then leaving at 15:16, and the 19:01 starts at Trboušany 18:53). Between Modřice and Dolní Kounice a second bus an hour: Modřice :00 (15:00, 16:00, 17:00, 18:00; the 16:00 runs on to Kupařovice) and Dolní Kounice :31 (14:31, 15:31 from Kupařovice 15:16, 16:31, 17:31), turning in 2 minutes at each end. Approximate (named): the 17:30 from Modřice ends at Trboušany; the 15:45 and 18:45 from Kupařovice stand for the trips that start at Dolní Kounice 16:01 and Trboušany 18:53. Off the pattern: Modřice 14:45 and 19:30 to Dolní Kounice; Dolní Kounice 15:16. The 15:45 runs on at Dolní Kounice as 154 at 16:16 to Ivančice (a through bus; the 154 trip is a slot of hourly 154, so they stay apart): the 15:45 is a line of its own, 512 15:45.",
    "sim": [
     {
      "name": "512",
@@ -3431,6 +3543,49 @@
      "window": [
       "14:30",
       "18:30"
+     ]
+    },
+    {
+     "name": "512 15:45",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Modřice, železniční stanice",
+       "to": "Dolní Kounice, Masarykovo náměstí",
+       "at": [
+        "15:45"
+       ],
+       "stops": [
+        "Modřice, železniční stanice",
+        "Modřice, smyčka",
+        "Modřice, Tyršova",
+        "Rajhrad, Stará pošta",
+        "Rajhrad, GEIS",
+        "Syrovice",
+        "Syrovice, Chocholáč",
+        "Bratčice",
+        "Mělčany",
+        "Dolní Kounice, Rybárna",
+        "Dolní Kounice, Masarykovo náměstí"
+       ],
+       "rt": 29
+      },
+      {
+       "fr": "Dolní Kounice, Masarykovo náměstí",
+       "to": "Modřice, železniční stanice",
+       "untimed": true,
+       "stops": [
+        "Dolní Kounice, Masarykovo náměstí",
+        "Modřice, železniční stanice"
+       ],
+       "rt": 27,
+       "note": "empty to Modřice, no stops, 27 minutes as the trips back"
+      }
+     ],
+     "why": "Modřice 15:45 to Dolní Kounice, 29 minutes; the real bus runs on as 154 to Ivančice (card 154), in the game everyone gets off and the bus runs back to Modřice empty. One bus.",
+     "window": [
+      "15:40",
+      "16:50"
      ]
     }
    ],
@@ -3528,7 +3683,7 @@
     "Rajhrad, železniční stanice",
     "Židlochovice, železniční stanice"
    ],
-   "note": "Modřice, smyčka – Rajhrad – Holasice – Vojkovice – Židlochovice, every 30 minutes: Modřice :03 and :33 (14:03 to 18:33), Židlochovice :00 and :30 (14:00 to 18:00). The line starts at 13:15 / 13:18: Modřice 13:18 and Židlochovice 13:15 and 13:45 are off the pattern (the 13:33 from Modřice has no real trip), and the 18:30 from Židlochovice has none either. Short trips Židlochovice – Rajhrad at midday and in the evening (18:45) are off the pattern. The 19:14 from Rajhrad runs on at Židlochovice as 520 (IDS JMK vehicle blocks of 28 Sep 2026, the same trips on 15 Dec); the 520 trip is a slot of that hourly line, so they stay apart and this trip is typed on no line.",
+   "note": "Modřice, smyčka – Rajhrad – Holasice – Vojkovice – Židlochovice, every 30 minutes: Modřice :03 and :33 (14:03 to 18:33), Židlochovice :00 and :30 (14:00 to 18:00). The line starts at 13:15 / 13:18: Modřice 13:18 and Židlochovice 13:15 and 13:45 are off the pattern (the 13:33 from Modřice has no real trip), and the 18:30 from Židlochovice has none either. Short trips Židlochovice – Rajhrad at midday and in the evening (18:45) are off the pattern. The 19:14 from Rajhrad runs on at Židlochovice as 520 (IDS JMK vehicle blocks of 28 Sep 2026, the same trips on 15 Dec); the 520 trip is a slot of that hourly line, so they stay apart: the 19:14 is a line of its own, 505 19:14 (in the game the bus runs back to Rajhrad empty).",
    "sim": [
     {
      "name": "505",
@@ -3553,6 +3708,44 @@
      "window": [
       "14:00",
       "18:30"
+     ]
+    },
+    {
+     "name": "505 19:14",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Rajhrad, železniční stanice",
+       "to": "Židlochovice, autobusová stanice",
+       "at": [
+        "19:14"
+       ],
+       "stops": [
+        "Rajhrad, železniční stanice",
+        "Holasice",
+        "Vojkovice, sídliště",
+        "Vojkovice",
+        "Židlochovice, sídliště",
+        "Židlochovice, autobusová stanice"
+       ],
+       "rt": 10
+      },
+      {
+       "fr": "Židlochovice, autobusová stanice",
+       "to": "Rajhrad, železniční stanice",
+       "untimed": true,
+       "stops": [
+        "Židlochovice, autobusová stanice",
+        "Rajhrad, železniční stanice"
+       ],
+       "rt": 10,
+       "note": "empty to Rajhrad, no stops, 10 minutes as the trip"
+      }
+     ],
+     "why": "Rajhrad 19:14 to Židlochovice, autobusová stanice, 10 minutes; the real bus runs on as 520 (card 520), in the game everyone gets off and the bus runs back to Rajhrad empty. One bus.",
+     "window": [
+      "19:00",
+      "19:40"
      ]
     }
    ]
@@ -3882,7 +4075,7 @@
     "Žabčice, železniční stanice",
     "Přísnotice"
    ],
-   "note": "Židlochovice – Žabčice – Přísnotice, hourly: Židlochovice, autobusová stanice :26 (12:26 to 19:26; the 13:26 runs on to Vranovice and back, 13:51), Přísnotice :45 (14:45 to 18:45). Approximate (named): the 13:45 from Přísnotice stands for the 13:58 (13 minutes); the 19:45 has no real trip. The 19:26 is the 505 bus from Rajhrad 19:14 (through, IDS JMK block): a slot of this line, so the two stay apart. The 14:00 / 14:15 and 12:45 short trips are off the pattern, on the stops of this line.",
+   "note": "Židlochovice – Žabčice – Přísnotice, hourly: Židlochovice, autobusová stanice :26 (12:26 to 19:26; the 13:26 runs on to Vranovice and back, 13:51), Přísnotice :45 (14:45 to 18:45). Approximate (named): the 13:45 from Přísnotice stands for the 13:58 (13 minutes); the 19:45 has no real trip. The 19:26 is the 505 bus from Rajhrad 19:14 (through, IDS JMK block): a slot of this line, so the two stay apart; the 505 trip is a line of its own, 505 19:14 (card 505). The 14:00 / 14:15 and 12:45 short trips are off the pattern, on the stops of this line.",
    "sim": [
     {
      "name": "520",
@@ -3967,7 +4160,7 @@
     "Pasohlávky, rozcestí Ivaň",
     "Drnholec"
    ],
-   "note": "Vranovice – Ivaň – Pasohlávky – Brod nad Dyjí – Drnholec, hourly: Vranovice :15 (14:15 to 17:15, 19:15), Drnholec :15 (13:15, 15:15 to 17:15). The 13:45 from Vranovice is the 165 bus from Hustopeče and the 14:25 from Drnholec its way back (on the card of 165). Approximate (named): the 18:15 from Vranovice runs only to Ivaň; the 18:15 from Drnholec stands for the 18:10; the 14:15 and 19:15 from Drnholec have no real trip. The 19:15 from Vranovice runs on at Drnholec as 174 to Nový Přerov (19:45): a through bus, kept apart because the 530 trip is a slot of this hourly line; the 174 part is named on the Břeclavsko · Hodonínsko sheet and typed on neither.",
+   "note": "Vranovice – Ivaň – Pasohlávky – Brod nad Dyjí – Drnholec, hourly: Vranovice :15 (14:15 to 17:15, 19:15), Drnholec :15 (13:15, 15:15 to 17:15). The 13:45 from Vranovice is the 165 bus from Hustopeče and the 14:25 from Drnholec its way back (on the card of 165). Approximate (named): the 18:15 from Vranovice runs only to Ivaň; the 18:15 from Drnholec stands for the 18:10; the 14:15 and 19:15 from Drnholec have no real trip. The 19:15 from Vranovice runs on at Drnholec as 174 to Nový Přerov (19:45): a through bus, kept apart because the 530 trip is a slot of this hourly line; the 174 part is a line of its own, 174 19:45, on the Břeclavsko · Hodonínsko sheet.",
    "sim": [
     {
      "name": "530",
@@ -5935,7 +6128,7 @@
     "Skalička, chaloupky",
     "Sentice, obecní úřad"
    ],
-   "note": "Čebín – Drásov – Všechovice – Skalička, every hour: Čebín :00, Skalička :37 back past Čebín (:58) to Sentice (:04) (from 13:37; the 12:37 in the game has no real trip). At Sentice the bus leaves 20 minutes later as 320 (Sentice :24, Čebín :30), in turn to Lipůvka (odd hours, back :06) and to Malhostovice, Nuzířov (even hours, back :12), and comes back to Čebín at :28 for the next 321. The 13:30 and 18:30 from Čebín start there (the bus comes from Nuzířov or Lipůvka). As one circuit 3 buses; 321 and 320 apart, each with its trips as they run, would need 4 (counted with 2-minute turns). The 13:00 and 14:00 from Čebín are 153 buses from Tišnov (12:46, 13:46; IDS JMK vehicle blocks); they are slots of the every-120 circuit 321 + 320 (Čebín :00 every hour, alternately in its two halves), so the two lines stay apart and the 153 trips Tišnov – Čebín are typed on no line.",
+   "note": "Čebín – Drásov – Všechovice – Skalička, every hour: Čebín :00, Skalička :37 back past Čebín (:58) to Sentice (:04) (from 13:37; the 12:37 in the game has no real trip). At Sentice the bus leaves 20 minutes later as 320 (Sentice :24, Čebín :30), in turn to Lipůvka (odd hours, back :06) and to Malhostovice, Nuzířov (even hours, back :12), and comes back to Čebín at :28 for the next 321. The 13:30 and 18:30 from Čebín start there (the bus comes from Nuzířov or Lipůvka). As one circuit 3 buses; 321 and 320 apart, each with its trips as they run, would need 4 (counted with 2-minute turns). The 13:00 and 14:00 from Čebín are 153 buses from Tišnov (12:46, 13:46; IDS JMK vehicle blocks); they are slots of the every-120 circuit 321 + 320 (Čebín :00 every hour, alternately in its two halves), so the two lines stay apart and the 153 trips Tišnov – Čebín are a line of their own, 153 Čebín (card 153).",
    "sim": [
     {
      "name": "321 + 320",

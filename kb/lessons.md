@@ -832,3 +832,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   04: `pin_merge` and the split pin files pin nothing at all if one of their buses sits on a line they do not set (419 12:10 took 9876,
   `04c_pins.py pin_19dec` now gives it an unreserved bus). A note edited after `run_oblast` does not reach the page until `run_oblast`
   runs again (the notes travel in schedule.json); `ingame_changes` only needs `00_config`.
+- **19 Dec (Jihomoravský, same error):** five run-on trips were "typed on no line" because the trip after them is a slot of a periodic
+  line (Brno-venkov 406 12:19, 153 Tišnov 12:46 / 13:46, 512 15:45, 505 19:14; Břeclavsko 174 19:45). Each is now a short line of its own
+  with a made-up extra bus (the operators have no free bus left), and Blanensko's third 152 bus also runs 233's 15:11 Němčice round
+  (152 + 233, no bus more). Rerunning `kraj/roster.py` for one sheet reshuffles buses on lines that did not change (17 on Brno-venkov),
+  and these sheets are not recorded, so every line counts as built: keep the published roster.json and add only the new lines' buses,
+  taken from a run with every other bus of the kraj passed as `--after`.

@@ -295,7 +295,7 @@ line(CUR, [IV, MK, HOS, 'Prosiměřice, u bufetu', ZN],
  'eight hours. One bus runs the shorts Moravský Krumlov 13:29 to 15:29 and then the 16:38 from Ivančice, which runs on at Hostěradice as 810 to '
  'Znojmo (through bus, IDS JMK block); it also takes the 12:58 from Ivančice, which reaches Moravský Krumlov at 13:21 (its chain ends there). '
  'The 12:58 is the 406 bus from Brno, Nemocnice Bohunice 12:19 running on at Ivančice (through, IDS JMK block); that 406 trip is off the '
- 'pattern of the Brno-venkov 406 (every 30, Bohunice :29 and :59) and is typed on no sheet. A second bus: Moravský Krumlov 12:49 to Ivančice, on as the long 13:38 to '
+ 'pattern of the Brno-venkov 406 (every 30, Bohunice :29 and :59) and is a line of its own there, 406 12:19. A second bus: Moravský Krumlov 12:49 to Ivančice, on as the long 13:38 to '
  'Znojmo, back at 14:56 (Znojmo 14:53, the chains do not say which bus takes it) and from Ivančice 16:58 to Moravský Krumlov. A third runs '
  'Ivančice 15:58 to Moravský Krumlov and back 16:29. The other long trips are two buses. Five buses; the trips typed by kind, not by bus, '
  'needed six. Off the pattern: Moravský Krumlov 18:49, Ivančice 18:18 and 19:48.',

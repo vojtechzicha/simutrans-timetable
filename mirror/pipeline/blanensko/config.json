@@ -836,7 +836,7 @@
     "Blansko, autobusové stanoviště",
     "Blansko, Hořice"
    ],
-   "note": "Blansko – Lipůvka – Kuřim, about hourly at no fixed minute, three buses, each a Simutrans line on its own trips (IDS JMK vehicle blocks and next departures of the 28 Sep 2026 feed, the same trips on 15 Dec). Two of them run on from Kuřim as 224 to Hořice (14:34 → 14:36, 15:29 → 15:36, vehicle blocks) and come back to Blansko, where they leave again as 152 for Kuřim (15:30, 16:20): the bus station is where 224 only arrives and 152 only leaves, and the feed has both 152 trips on to Kuřim and back (16:00, 17:00). The third bus is in from Kuřim at 15:04 and leaves again as 152 at 17:20 (feed). Its 15:11 to Němčice and back 16:42 as 233 (card 233) is inferred: the records pair 152 course 2 with 233 course 1 every day (buses 7E83683 and 7E71208, seznam-autobusu.cz IDS JMK records 1-18 Dec 2026) but not this trip; the lines stay apart (no bus saved). Its 19:00 to Kuřim is assumed (the feed gives no bus for it; this one is at Blansko from 18:35).",
+   "note": "Blansko – Lipůvka – Kuřim, about hourly at no fixed minute, three buses, each a Simutrans line on its own trips (IDS JMK vehicle blocks and next departures of the 28 Sep 2026 feed, the same trips on 15 Dec). Two of them run on from Kuřim as 224 to Hořice (14:34 → 14:36, 15:29 → 15:36, vehicle blocks) and come back to Blansko, where they leave again as 152 for Kuřim (15:30, 16:20): the bus station is where 224 only arrives and 152 only leaves, and the feed has both 152 trips on to Kuřim and back (16:00, 17:00). The third bus is in from Kuřim at 15:04 and leaves again as 152 at 17:20 (feed). Its 15:11 to Němčice and back 16:42 as 233 (card 233) is inferred: the records pair 152 course 2 with 233 course 1 every day (buses 7E83683 and 7E71208, seznam-autobusu.cz IDS JMK records 1-18 Dec 2026) but not this trip; it is typed on this bus, Simutrans line 152 + 233 (apart the 233 round would need a bus of its own). Its 19:00 to Kuřim is assumed (the feed gives no bus for it; this one is at Blansko from 18:35).",
    "sim": [
     {
      "name": "152 + 224",
@@ -1387,7 +1387,7 @@
      "why": "Through bus (IDS JMK vehicle block of the 28 Sep 2026 feed; the same trips run on 15 Dec). Blansko 12:30 to Kuřim, back 13:35, 14:30 to Kuřim, back 15:00, on at 15:36 as 224 to Hořice and back (16:13), then as 152 at 16:20 to Kuřim and back 17:00 (17:29). The round closes at the bus station. Assumed links (no next departure in the feed): 16:00 → 16:20."
     },
     {
-     "name": "152",
+     "name": "152 + 233",
      "every": 480,
      "legs": [
       {
@@ -1466,6 +1466,96 @@
        "window": [
         "14:05",
         "16:05"
+       ],
+       "lay": 3
+      },
+      {
+       "fr": "Blansko, autobusové stanoviště",
+       "to": "Němčice, Dendera",
+       "lines": [
+        "233"
+       ],
+       "stops": [
+        "Blansko, autobusové stanoviště",
+        "Blansko, Svitavská",
+        "Blansko, poliklinika",
+        "Blansko, Sadová",
+        "Blansko, Podlesí",
+        "Blansko, na Žižlavici",
+        "Blansko, Těchov, MŠ",
+        "Blansko, Obůrka",
+        "Blansko, Těchov",
+        "Vavřinec, Nové Dvory",
+        "Vavřinec, Suchdol",
+        "Vavřinec, Veselice",
+        "Vavřinec",
+        "Sloup, Nová čtvrť",
+        "Sloup",
+        "Sloup, koupaliště",
+        "Němčice",
+        "Němčice, Jednota",
+        "Němčice, Dendera"
+       ],
+       "rt": 42,
+       "claims": [
+        [
+         "233",
+         11
+        ]
+       ],
+       "at": [
+        "15:11"
+       ],
+       "only": [
+        "15:11"
+       ],
+       "window": [
+        "14:41",
+        "16:41"
+       ],
+       "lay": 3
+      },
+      {
+       "fr": "Němčice, Dendera",
+       "to": "Blansko, autobusové stanoviště",
+       "lines": [
+        "233"
+       ],
+       "stops": [
+        "Němčice, Dendera",
+        "Němčice, Jednota",
+        "Němčice",
+        "Sloup, koupaliště",
+        "Sloup",
+        "Sloup, Nová čtvrť",
+        "Vavřinec",
+        "Vavřinec, Veselice",
+        "Vavřinec, Suchdol",
+        "Vavřinec, Nové Dvory",
+        "Blansko, Těchov",
+        "Blansko, na Žižlavici",
+        "Blansko, Podlesí",
+        "Blansko, Sadová",
+        "Blansko, poliklinika",
+        "Blansko, Svitavská",
+        "Blansko, autobusové stanoviště"
+       ],
+       "rt": 37,
+       "claims": [
+        [
+         "233",
+         16
+        ]
+       ],
+       "at": [
+        "16:05"
+       ],
+       "only": [
+        "16:05"
+       ],
+       "window": [
+        "15:35",
+        "17:35"
        ],
        "lay": 3
       },
@@ -1632,7 +1722,7 @@
        "lay": 3
       }
      ],
-     "why": "One bus on its real trips: Blansko 14:00 to Kuřim, back 14:35 (15:04), 17:20 to Kuřim, back 18:02 (18:35), 19:00 to Kuřim, back 20:30 (20:59). The round closes at the bus station. Assumed links (no next departure in the feed): 18:02 → 19:00."
+     "why": "One bus on its real trips: Blansko 14:00 to Kuřim, back 14:35 (15:04), then as 233 15:11 to Němčice and back 16:05 (16:42), 17:20 to Kuřim, back 18:02 (18:35), 19:00 to Kuřim, back 20:30 (20:59). The round closes at the bus station. Assumed links (no next departure in the feed): 14:35 → 15:11, 16:05 → 17:20, 18:02 → 19:00."
     }
    ]
   },
@@ -3045,7 +3135,7 @@
     "Sloup",
     "Žďárná, škola"
    ],
-   "note": "Blansko – Těchov – Vavřinec – Sloup – Němčice – Žďárná: Blansko 13:39, 14:39, 16:39 to Žďárná, back 14:32, 15:32, 17:32, each bus a round trip. Blansko also leaves at :39 for Benešov (15:39, 18:39; back 13:23) and Sloup (17:39), and 14:35 to Sloup, 15:11 to Němčice (back 15:18, 16:05): their stops are on this line, 262 and 961, so they are off the pattern. The 15:11 / 16:05 is probably run by the 152 bus that is at Blansko 15:04 – 17:20 (card 152): inferred, the records pair 152 course 2 with 233 course 1 every day but not this trip.",
+   "note": "Blansko – Těchov – Vavřinec – Sloup – Němčice – Žďárná: Blansko 13:39, 14:39, 16:39 to Žďárná, back 14:32, 15:32, 17:32, each bus a round trip. Blansko also leaves at :39 for Benešov (15:39, 18:39; back 13:23) and Sloup (17:39), and 14:35 to Sloup (back 15:18): its stops are on this line, 262 and 961, so it is off the pattern. The 15:11 to Němčice and back 16:05 is typed on the 152 bus that is at Blansko 15:04 – 17:20 (card 152, Simutrans line 152 + 233): inferred, the records pair 152 course 2 with 233 course 1 every day but not this trip.",
    "sim": [
     {
      "name": "233",
