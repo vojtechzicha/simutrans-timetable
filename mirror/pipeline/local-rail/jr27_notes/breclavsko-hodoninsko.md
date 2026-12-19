@@ -22,6 +22,12 @@ Built parts use the same vehicles as their full line. Total 18 vehicles.
 **Moving here as they are:** Ex4 Kraków, Ex4 Warszawa (Trains long distance: ld-ex4-krakow, ld-ex4-warszawa; not built) and **LE** (le-bratislava,
 **built**; plan correction from Brno-venkov: LE stops in the kraj only at Hodonín and Břeclav).
 
+#### Check of 19 Dec 2026 (vagonweb řazení 2027, owner's decisions of 19 Dec 2026)
+All cards stay as they are. Confirmed on vagonweb 2027: S51 (one JMK 550 shuttling, 14613 → … → 14617), S61 (one ČD 810), R13 Staré Město
+(ČD 660 InterPanter; R trains show no unit links, the 7-min turn at Staré Město is a timetable fit). No 2027 page yet for S8, S9, S91, S52 (and
+S82 on Znojemsko): they rest on timetable fits (S9: ČD 640 in 2026); recheck when the pages appear. The IDS JMK GTFS through-trip blocks (S8 + S9,
+S9 + S91, S52 + S91, R13 + S8 + S82, S6 ⇄ S61) are weekend or once-a-day runs: listed, not modelled. Vehicle lines on the cards updated.
+
 #### The save, per card (not on any sheet: treated as built; change list on each card)
 - **S9, Os330/1:** Staré Město u Uherského Hradiště towards Přerov 28 → 29. Nothing else; 4 trains = 4.
 - **S51, Os252/1:** Břeclav 33 → 93 (the trains leave in even hours now, S:33); Šakvice 3 stays; trains 0 → 1.

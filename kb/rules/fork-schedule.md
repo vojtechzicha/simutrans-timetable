@@ -119,6 +119,12 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
   one runs more often than the other, type its whole round over the longer interval and set "Couple with" only at the one entry where
   the partner really comes (018 Vysoké Mýto with 018 Litomyšl, both every 180). Read in the engine code on 11 Dec 2026, not yet
   tried in the game.
+  **Exception, a once-a-day extra unit on an hourly line (JMK S2 and S3, 19 Dec 2026):** the hourly line carries "Couple with
+  <unit line>, wait up to 1 min" at the one station, and the unit line (every 480, one train, its made-up legs labelled) is the
+  primary and leads. The hourly trains then leave at most 1 min late in the hours without the unit and make it up at the next timed
+  stop. The other way round (the unit joining) the hourly primary would leave alone every hour and hand its missed slot to the unit
+  line (`add_missed_coupling`), the fault that sent R18/1 out late. Read in `simconvoi.cc` (`expects_partner` has no slot check);
+  try it on a copy of the save until the trains have gone round twice before the owner types it.
 - **Tried on a copy of the save** (15 Dec 2026, R10 Trutnov + R10 Hradec coaches, 21 game hours): the pair parts at Hradec Králové, the coaches wait there and
   leave with the next through train on time, although that train comes in from the other side and onto another track (the game moves the coaches behind
   it, so that track must hold both).

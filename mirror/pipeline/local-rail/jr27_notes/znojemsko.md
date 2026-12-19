@@ -1,4 +1,4 @@
-### JR2027: Znojemsko trains (jr27_znojemsko.py, 18 Dec 2026)
+### JR2027: Znojemsko trains (jr27_znojemsko.py, 18 Dec 2026; checked against vagonweb 2027 on 19 Dec 2026)
 
 Sheet Znojemsko, okres Znojmo (Jihomoravský kraj). JR2027 (copy of 2 Dec 2026), Mon–Fri 11–15 Jan 2027. Save export of 2 Dec 2026.
 Built like Svitavsko. Part JSON: `RAIL_YEAR=2027 RAIL_PART=<W>/pipeline/kraj/data/znojemsko_rail.json python3 jr27_znojemsko.py`.
@@ -22,6 +22,13 @@ card lists the stations to build (S81: Znojmo … Okříšky; S82: Znojmo, Znojm
   15:57, Retz 15:17 extra); every 60 would type Znojmo 13:57, 17:57, 19:57 that do not run. 1 h 03 min at Retz, 21 min at Znojmo.
   Retz is the real terminus, the second station beyond the border (Unterretzbach is the first). Neither is in the game: the card says so.
   Carriers ČD (1154) and ÖBB (1181) on the same numbers.
+
+#### Check of 19 Dec 2026 (vagonweb řazení 2027, owner's decisions of 19 Dec 2026)
+- **S81 (ČD 814):** 4-min turn at Okříšky confirmed (24814 → 24819, 24818 → 24823). The Moravské Budějovice short trains are run by the Okříšky
+  units in their Znojmo stand (24815 → 24834 → 24837 → 24822; 24819 → 24836, which stays the night): two out (14:38, 16:38) and one back (16:38),
+  no regular afternoon pattern, so they stay named (card note and Not modelled), and the line keeps 2 trains. (A circuit with them needs 3 and
+  made-up trips at 12:38 and 18:38.)
+- **S82:** no 2027 page yet (timetable fit). In the hourly hour the real trains turn at Retz in 3 min (15:14 → 15:17, 16:14 → 16:17): named on the card.
 
 #### Through vehicles, splits and joins (scan of JR2027: trains ending where another starts 0 – 4 min later, service changes inside a train)
 - Znojmo: no S8, S81 or S82 train starts within 4 min of another's arrival. Os 4531 (S8, Znojmo 21:06) runs through Břeclav to Hodonín once a day
@@ -54,5 +61,5 @@ On this part's cards 34 (S81 14, S82 20); elsewhere 83; not modelled 8.
 #### Works
 Not checked (no browser here). To check before publishing: ČD notices for 241 (Znojmo – Okříšky) and 247 (Znojmo – Retz), ÖBB for Retz.
 
-#### Vehicles to look up (vagonweb)
-S81: Os 24818 / 24823 (Znojmo 15:38, Okříšky 17:02). S82: Os 2249 / 2238 (Znojmo 14:57, Retz 16:17), ČD or ÖBB unit.
+#### Vehicles
+S81: ČD 814 RegioNova (vagonweb 2027). S82: Os 2249 / 2238 (Znojmo 14:57, Retz 16:17), ČD or ÖBB unit: no 2027 page yet.

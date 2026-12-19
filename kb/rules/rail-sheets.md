@@ -58,6 +58,14 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   2510,2021). No track changes needed; at most 3 trains there at once. The choose signal at 2512,2032 (from Masarykovo) can
   offer tracks 3 / 4, which have no way west: if a through R ever lands there, make it a plain signal.
 
+## Real unit rounds over the save (owner, 19 Dec 2026)
+"I think you matched the trains to what is built - could you come up with better variant than I have? IDS JMK trains I am willing to
+redo all of them if you can come up with more real or more stable or easier pattern." Where the owner says so, a built train line is
+redesigned from the real unit rounds, in this order: real, stable, easy; the moves from the save are then a change list, not a limit.
+Evidence: vagonweb.cz řazení 2027 gives each unit's previous and next train (read in the owner's Chrome, one page at a time: the
+site blocks scripts); the IDS JMK GTFS `block_id` marks only through runs. A long stand or a new stand needs a free track: give the
+track plan station by station (tracks to build first), and move only the redesigned lines, never built lines of other sheets.
+
 ## Through coaches, splitting and joining (owner, 11 Dec 2026)
 "I am interested in přímé vozy across trains (splitting/uncoupling) and must be models." Every train that splits or joins on its way, or
 hands coaches to another train, is modelled with the fork's coupling ([fork-schedule.md](fork-schedule.md) "Coupling"; worked designs:

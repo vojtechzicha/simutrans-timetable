@@ -12,6 +12,9 @@ jr27_notes/breclavsko-hodoninsko.md.
 JR2027, Mon–Fri 11–15 Jan 2027. okres_inventory() stops the build when a workday train that stops anywhere in okres Břeclav or Hodonín is
 on no card of this part and not in BUILT / MOVED / ELSEWHERE / NOT_HERE.
 
+Checked on 19 Dec 2026 against the planned 2027 unit rounds on vagonweb (owner's decisions of 19 Dec 2026): S51, S61 and R13 confirmed;
+S8, S9, S91 and S52 have no 2027 page yet and stay on the timetable fit.
+
 In the owner's save (not on any sheet, so treated as built; change lists against the save of 2 Dec 2026): S9 (Os330/1, 4 trains),
 R13 Staré Město (Sp330/1, 2 trains), S61 (Os342, 1 train), S51 (Os252/1, timetable, no trains), the Built part of S91 Velká (Os343/1,
 no timetable).
@@ -91,7 +94,7 @@ R13 = {
         'It reverses at Břeclav (7 min towards Staré Město, 9 min towards Brno): both entries are timed.',
         'Approximate: the real Brno 17:35 and 19:35 end at Hodonín; in the game they run on to Staré Město, and the Staré Město 13:01 and 19:01 slots have no real train (the real ones leave 15:01 and 17:01).',
         'Turns: 7 min at Staré Město, 1 h 12 min at Brno hl. n.',
-        'Vehicles: type not known yet.', LEAVE[120],
+        'Vehicles: ČD 660 InterPanter, five cars (vagonweb 2027).', LEAVE[120],
     ],
 }
 
@@ -117,7 +120,7 @@ LINES = [
             'Waits: 13 min at Hulín going out, 12 min coming back; 7 and 5 min at Staré Město u Uherského Hradiště.',
             'Turns: 10 min at Břeclav, 12 min at Přerov.',
             'Přerov is in Olomoucký kraj, Hulín to Huštěnovice in Zlínský kraj.',
-            'Vehicles: type not known yet.', LEAVE[60],
+            'Vehicles: ČD 640 RegioPanter, three cars (vagonweb 2026; 2027 not yet published).', LEAVE[60],
         ],
     },
     {
@@ -127,7 +130,7 @@ LINES = [
         'notes': [
             'Every 2 h from Břeclav at S:33 and from Šakvice at L:03. The real Břeclav 13:36 and Šakvice 14:08 have no slot.',
             'Turns: 9 min at Šakvice, 1 h 09 min at Břeclav.',
-            'Vehicles: type not known yet.', LEAVE[120],
+            'Vehicles: JMK 550, one unit (vagonweb 2027).', LEAVE[120],
         ],
     },
     {
@@ -150,7 +153,7 @@ LINES = [
         'notes': [
             'Two trains an hour each way, as the real ones: from Bzenec at :01 and at :39 (odd hours) / :35 (even hours), from Moravský Písek at :14 and at :52 (odd) / :51 (even). Type them as Offset and Also at.',
             'One train runs them all: 6 min each way, 3 – 12 min at each end.',
-            'Vehicles: type not known yet.', LEAVE[120],
+            'Vehicles: ČD 810, one unit (vagonweb 2027).', LEAVE[120],
         ],
     },
     S91M,

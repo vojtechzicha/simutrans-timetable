@@ -11,6 +11,9 @@ None of the two lines' track is in the save of 2 Dec 2026 (no save line calls at
 Design:
 - S81: every 2 h, Znojmo L:38, Okříšky L:02 (real 4-min turn at Okříšky), crossing at Šumná (:59 / :00). 2 vehicles.
 - S82: every 2 h, Znojmo S:57, Retz S:17. The extra peak pair (Znojmo 15:57, Retz 15:17) is listed. 1 vehicle.
+Checked against the planned 2027 unit rounds on vagonweb (19 Dec 2026; owner's decisions of 19 Dec 2026): S81 as it is, 2 trains; the
+Moravské Budějovice short trains (worked by the Okříšky units in their Znojmo stand) are two out and one back, no afternoon pattern: named,
+not modelled. S82 has no 2027 page yet (timetable fit only).
 """
 import os
 import sys
@@ -41,8 +44,9 @@ LINES = [
             'Every 2 h from Znojmo at L:38 and from Okříšky at L:02.',
             'Single track: the two trains cross at Šumná (:59 – :00), so Šumná is timed both ways and needs two tracks.',
             'Turns: 4 min at Okříšky (in :58, out :02, the real minutes), 1 h 16 min at Znojmo.',
+            'In the Znojmo stand the real units twice run a short train to Moravské Budějovice: 14:38 (back 16:38, in 17:22) and 16:38 (stays the night there). Two out and one back, no pattern: not modelled (listed).',
             'Okříšky is in okres Třebíč (Kraj Vysočina), on the Brno – Jihlava line.',
-            'Vehicles: type not known yet.', LEAVE[120],
+            'Vehicles: ČD 814 RegioNova (vagonweb 2027).', LEAVE[120],
         ],
     },
     {
@@ -51,7 +55,7 @@ LINES = [
         'wait_points': {},
         'notes': [
             'Every 2 h from Znojmo at S:57 and from Retz at S:17. The real Znojmo 15:57 and Retz 15:17 (hourly for one hour) have no slot.',
-            'Turns: 1 h 03 min at Retz, 21 min at Znojmo.',
+            'Turns: 1 h 03 min at Retz, 21 min at Znojmo. In the hour with two trains the real ones turn at Retz in 3 min (in 15:14, out 15:17; in 16:14, out 16:17); the line waits for the next S:17.',
             'Retz and Unterretzbach are in Austria; the data ends at Retz (the real trains run on to Wien). If you do not build them, end the line at Šatov.',
             'Znojmo-Nový Šaldorf is served towards Znojmo only.',
             'Vehicles: type not known yet (ČD and ÖBB trains).', LEAVE[120],
@@ -171,7 +175,7 @@ LISTED = both(
     # S82: nothing else
 )
 NOT_MODELLED = [
-    '<b>S81:</b> the short trains Znojmo – Moravské Budějovice (14:38, 16:38; back 16:38 and two in the morning) and Moravské Budějovice – Okříšky (one a day each way, in okres Třebíč).',
+    '<b>S81:</b> the short trains Znojmo – Moravské Budějovice (14:38, 16:38; back 16:38 and two in the morning: the Okříšky units in their Znojmo stand, two out and one back, no pattern) and Moravské Budějovice – Okříšky (one a day each way, in okres Třebíč).',
     '<b>Sp Jihlava – Znojmo:</b> Znojmo 4:52 – Jihlava and Jihlava 17:34 – Znojmo, once a day each way.',
     '<b>Other trains in okres Znojmo:</b> S8 Břeclav – Znojmo (Břeclavsko · Hodonínsko) and S41 Brno – Moravský Krumlov – Hrušovany nad Jevišovkou (Brno-venkov).',
 ]

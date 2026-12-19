@@ -859,3 +859,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   reads the card's real minutes: a game entry at real or real − 1 means the line is still counted from midnight (shift every entry),
   otherwise it lists each entry that differs from the card (7: Lehovec 3 → 4). 16, "build again" on the list, is still in the game
   as 100016, counted from midnight: its entry says how to retype it. 4 has no timed entry at Čechovo náměstí in the game.
+- **19 Dec (JMK trains):** the first JMK train cards bent the real pattern to the save (S2 Holubice ran empty Skalice – Letovice
+  because the save did). Redesigned from vagonweb's 2027 unit rounds at the owner's request: S2 one hourly circuit through Brno,
+  S3 a Tišnov circuit (no fifth track at Tišnov after all), S4 the real pairing. The review then found the new long stands sitting on
+  tracks built lines use (R19 at Letovice and Skalice): check every station's occupancy against all save lines before publishing.

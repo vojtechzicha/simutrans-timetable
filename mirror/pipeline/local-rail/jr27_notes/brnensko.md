@@ -1,4 +1,4 @@
-### JR2027: Brno-venkov trains (jr27_brnensko.py, 18 Dec 2026; review fixes the same evening)
+### JR2027: Brno-venkov trains (jr27_brnensko.py, 18 Dec 2026; review fixes the same evening; S3 and S4 redesigned 19 Dec 2026)
 
 Sheet Brno-venkov, okres Brno-venkov plus the Brno city stations (the two Brno city sheets have no trains). JR2027 (copy of 2 Dec 2026), Mon–Fri
 11–15 Jan 2027. Save export of 2 Dec 2026. Built like Svitavsko. Part JSON:
@@ -7,93 +7,115 @@ Line names: CIS service 60NN = IDS JMK line S NN, as the save labels its JMK lin
 
 | Card | Route | Every | Round trip | Vehicles | Trains | In the save |
 |---|---|---|---|---|---|---|
-| S3 Křižanov (l3k) | Křižanov – Tišnov – Brno – Hustopeče u Brna | 60 | 4 h | 4 | Os 4617 / 4620 | Os251/1 (702), timetable, 0 trains |
-| S3 Hustopeče (l3h) | Tišnov – Brno – Hustopeče u Brna | 60 | 4 h | 4 | Os 4651 / 4652 | Os251/4 (2453), timetable, 0 trains |
-| S3 Židlochovice (l3z) | Tišnov – Brno – Židlochovice | 30 | 3 h | 6 | Os 4943 / 4944 | Os251/3 (704), timetable, 0 trains |
-| S4 (l4) | Brno hl. n. – Zastávka u Brna (:15) | 60 | 2 h | 2 | Os 4820 / 4821 | part: placeholders to Troubsko |
-| S4 Omice (l4o) | Brno hl. n. – Zastávka u Brna, all stops (:33) | 60 | 2 h | 2 | Os 4850 / 4853 | part |
-| S4 Sp (l4s) | Brno hl. n. – Zastávka u Brna (:48) | 60 | 2 h | 2 | Sp 3290 / 3293 | part |
+| S3 Křižanov (l3k) | Křižanov – Tišnov – Brno – Hustopeče u Brna | 60 | 4 h | 4 | Os 4617 / 4618 | Os251/1 (702), timetable, 0 trains |
+| S3 JMK 550 (l3x) | Hrušovany u Brna – Hustopeče, coupled with S3 Křižanov to Tišnov, empty back | 480 | 8 h | 1 | Os 14631, 4618 (2nd unit) | new line |
+| S3 Hustopeče + Židlochovice (l3h) | Tišnov – Brno – Hustopeče – Brno – Tišnov – Brno – Židlochovice – Brno – Tišnov | 60 | 6 h | 6 | Os 4651, 4652, 4943, 4942 | Os251/4 (2453), timetable, 0 trains |
+| S3 Židlochovice (l3z) | Tišnov – Brno – Židlochovice | 60 | 3 h | 3 | Os 4945 / 4944 | Os251/3 (704), timetable, 0 trains |
+| S4 Sp (l4s) | Brno hl. n. – Zastávka u Brna: Sp :48 / :45, Os :15 / :52 | 60 | 3 h | 3 | Sp 3290, 3295, Os 4824, 4857 | part: placeholders to Troubsko |
+| S4 (l4) | Brno hl. n. – Zastávka u Brna: Os :33 (all stops) / :14 | 60 | 2 h | 2 | Os 4850 / 4821 | part |
 | S41 (l41) | Brno hl. n. – Moravské Bránice – Moravský Krumlov – Bohutice | 60 | 3 h | 3 | Os 4442 / 4443 | part: placeholders to Střelice dolní |
 | S41 Ivančice (l41i) | Brno – Moravské Bránice coupled with S41, then Ivančice | 60 | 3 h | 3 | Os 4442 + 14436 … 14439 + 4443 | not built |
-| S41 Hrušovany (l41h) | Brno hl. n. – Moravský Krumlov – Miroslav – Hrušovany nad Jevišovkou-Šanov | 120 | 4 h | 2 | Sp 1644 / 1643 (moved) | part |
+| S41 Hrušovany (l41h) | Brno hl. n. – Moravský Krumlov – Miroslav – Hrušovany nad Jevišovkou-Šanov | 120 | 4 h | 2 | Sp 1644 / 1643 (moved) | part; placeholder Sp244/1 |
 | S31 (l31) | Tišnov – Žďár nad Sázavou – Tišnov – Nedvědice – Tišnov | 120 | 6 h | 3 | Os 14912, 14913, 14946, 14947 | not built |
 
-31 vehicles. **Moving here as they are, not built** (Trains long distance; plan.json): Ex3 Budapest (ld-ex3-budapest), Ex3 Wien (ld-ex3-wien),
-RJ Budapest (rj-budapest), RJ Bratislava (rj-bratislava). **Plan correction:** LE (le-bratislava, built) stops in the kraj only at Břeclav and Hodonín:
-it moves to Břeclavsko · Hodonínsko, not here. Built cards of other sheets that stop here and stay there: R9, R9 Havlíčkův Brod (Havlíčkobrodsko), R19 (Svitavsko).
+30 vehicles (S3 14, S4 5, S41 8, S31 3). Card ids: l3h stays with Os251/4 (now the circuit), l3z with Os251/3; l4o (S4 Omice) is gone and l3x is
+new: `kraj/sheets/brnensko.json` lists `["@brnensko_rail", "l4o", {}]` and needs `l3x` (after l3k) instead.
+**Moving here as they are, not built** (Trains long distance; plan.json): Ex3 Budapest, Ex3 Wien, RJ Budapest, RJ Bratislava. **Plan correction:**
+LE (le-bratislava, built) goes to Břeclavsko · Hodonínsko. Built cards of other sheets that stop here and stay there: R9, R9 Havlíčkův Brod
+(Havlíčkobrodsko), R19 (Svitavsko).
+
+#### Redesign of 19 Dec 2026 (owner's decisions, from the vagonweb 2027 unit rounds)
+A proposal and an independent review (session files of 19 Dec 2026, not kept) rest on vagonweb řazení 2027 (planned unit rounds), read in the
+owner's Chrome and checked link by link against JR2027.
+- **S3 at Tišnov:** the Hustopeče and Židlochovice units mix (Židlochovice in :44 → Hustopeče out :59: 4934 → 4651, 4938 → 4653, 4942 → 4655;
+  Hustopeče in :59 → Židlochovice out :14: 4648 → 4943, 4650 → 4947; Židlochovice in :14 → out :44: 4932 → 4941 …). So: one circuit Tišnov →
+  Hustopeče → Tišnov → Židlochovice → Tišnov (6 trains) plus the hourly Tišnov – Židlochovice line (3 trains). Two numbers in one vagonweb field
+  are date variants (summer holidays), not double units. Tišnov now has at most four trains at once (:28 – :30: S3 Židlochovice, S31, S3
+  Křižanov both ways; R9 is there :05 – :08 and :48 – :50): the "fifth track at Tišnov" is gone.
+- **S3 Křižanov** stays at 4 trains with the 2-min turn at Křižanov. In reality the units stand 62 min there (4616 → 4619, 4618 → 4621): 5 units,
+  but that stand cannot be typed reliably (review); the card says so. Rep in-train now 4618 (Brno :53, as 4 of the 5 afternoon trains; was 4620, :52).
+- **Double unit (owner's 11 Dec rule):** a JMK 550 runs 14631 Hrušovany u Brna 13:03 → Hustopeče 13:22 and rides coupled with 4618 (14:04) to
+  Tišnov (15:29). Next it runs 4630 Tišnov 4:30 → Křižanov the next morning (vagonweb: Mon–Thu; 4630 itself runs every workday; on Friday nights
+  the unit goes elsewhere). Modelled as S3 JMK 550, coupled the same way as jr27_blanensko.py's S2 JMK 550 (see its notes for the engine facts):
+  S3 Křižanov carries "Couple with S3 JMK 550, wait up to 1 min" at Hustopeče towards Křižanov (its trains wait 1 min in the other hours, made up
+  in the 4-min Ex3 wait at Hrušovany u Brna), the 550 line is the primary and lists the S3 Křižanov stops and timing points Hustopeče → Tišnov, and
+  parts at Tišnov by turning back. Made up to close the round: empty run Tišnov 15:35 → Hrušovany u Brna track 3 (16:25), a stand there until
+  20:58, then track 1 for 21:03 (Tišnov has no track for the real overnight stand). Every 480: ghost runs at 5:03 / 21:03, couplings at 6:04 / 22:04, labelled.
+  At Hustopeče u Brna the 550 and S3 Křižanov use track 1, the circuit track 2. Tracks: below.
+- **S4:** the RegioPanter units (ČD 640) run Sp :48 → Zastávka :11 → Sp :45 (34 min; 3286 → 3291, 3288 → 3293, 3290 → 3295) → Brno :09 → Os :15
+  (6 min; 3289 → 4818 …) → Zastávka :42 → Os :52 all stops (10 min; timetable + VW26 class) → Brno :24 → Sp :48 (24 min; 4851 → 3290, 4853 → 3292).
+  The ČD 650 (VW26) run :33 all stops → Zastávka :03 → :14 → Brno :42 → :33. Two lines, 3 + 2 trains (was three lines of 2). The circuit holds from
+  about 15:00 (Sp 3288 14:48 comes off a stand since 11:10, Os 4813). Rule A holds the long stands: Horní Heršpice towards Brno is timed :38 on S4
+  (real 7-min wait; a train in at :42 cannot take the :33 slot) and :20 / :05 on S4 Sp; Brno :48 holds the Zastávka :45 stand. Rule B would not
+  help there (no hidden interval), so Brno stays a normal stop.
+- **S31:** vagonweb 2027 confirms the one-line circuit (14941 → 14908; 14909 → 14942 → 14943 → 14912). In its Žďár stand the real unit runs to
+  Nové Město na Moravě and back (14969 – 14974, Vysočina-ordered, Žďársko's 256): named on the card. The old "joined because of four tracks"
+  reason is gone.
+- **Placeholders:** delete Os244/1–3 and Sp244/2 (S41 card), Os240/1–2 (S4 card), Os256/1–2 (S31 card), Os251/2 (S3 Křižanov card); use Sp244/1 for
+  S41 Hrušovany; leave Sp240 [R54] Brno – Třebíč for Třebíčsko (paused).
 
 #### The save, per card (not on any sheet: treated as built; the change list is on each card)
 - **S3 Křižanov, Os251/1:** every 120 → every 60 at every timed entry: Křižanov 0, Tišnov 29, Brno towards Hustopeče 69 → 9, Hustopeče 4, Brno towards
-  Křižanov 53 → 52, Tišnov towards Křižanov 90 → 30; set Hrušovany u Brna 30 / 32; remove the stop Brno-Horní Heršpice towards Křižanov (save entry 35:
-  no real train stops there that way); trains 0 → 4. **Delete Os251/2** [S3] Tišnov – Hustopeče: its Tišnov L:29 trains now run from Křižanov hourly.
-- **S3 Hustopeče, Os251/4:** add Popice and Pouzdřany (towards Tišnov only); Hustopeče 41 → 38; trains 0 → 4.
-- **S3 Židlochovice, Os251/3:** Tišnov 29 → 14, Brno towards Židlochovice 9 → 25; trains 0 → 6.
-- **Delete** the empty placeholders Os240/1, Os240/2 (S4 card), Os244/1, Os244/2, Os244/3 (S41 card), Os256/1, Os256/2 (S31 card).
-- Each card of S4, S41, S41 Ivančice, S41 Hrušovany and S31 lists the stations no save line calls at yet (Zastávka u Brna, Moravské Bránice, Ivančice,
-  Moravský Krumlov, Hrušovany nad Jevišovkou-Šanov, Nedvědice, Bystřice … ): they need building. No Built part for S4 / S41: it would stand at
-  Troubsko or Střelice dolní, halts on the main line.
+  Křižanov 53 (stays), Tišnov towards Křižanov 90 → 30; set Hrušovany u Brna 30 / 32; Hustopeče towards Křižanov: Couple with S3 JMK 550, wait up
+  to 1 min; remove Brno-Horní Heršpice towards Křižanov (save entry 35); trains 0 → 4. **Delete Os251/2.**
+- **S3 JMK 550:** new line, one of the two JMK 550 from Os260/3 (S2 Rájec, Blanensko · Boskovicko).
+- **S3 Hustopeče + Židlochovice, Os251/4 (hand-written list):** Hustopeče 41 → 38; add Popice and Pouzdřany towards Tišnov; after Hradčany (last
+  entry) insert Tišnov (Terminal, 14) and Os251/3's stops with Brno hl. n. 55, Židlochovice (Terminal) 36, Brno hl. n. 8; trains 0 → 6.
+- **S3 Židlochovice, Os251/3:** every 30 → 60: Tišnov 29 → 44, Brno towards Židlochovice 9 → 27, set Brno-Židenice towards Židlochovice 21 (real 5-min
+  wait), Židlochovice 6, Brno towards Tišnov 5 → 35; trains 0 → 3.
+- **S4, S4 Sp, S41, S41 Ivančice, S41 Hrušovany, S31:** stations no save line calls at yet are listed on each card; no Built part for S4 / S41 (it
+  would stand at Troubsko or Střelice dolní, halts on the main line).
 - The save spells Židlochovice "Židlichovice" and Vlkov-Osová "Vlkov u Tišnova": mended in memory for the check.
 
 #### Design
-- **S3:** four trains an hour Tišnov – Brno in the afternoon peak (Židlochovice :14 / :44, Křižanov :29, Hustopeče :59). Brno hl. n. timed on all three
-  (your timing points). At Tišnov the data shows a train arriving and another leaving the same minute (:59 / :59, :14 / :14): not one unit turning in
-  0 min, so the lines are sized with a real turn (S3 Hustopeče 4 min, S3 Židlochovice 6 min): 1 h and 30 min at Tišnov.
-  S3 Křižanov waits 4 min at Hrušovany u Brna (double track) while the Ex3 trains (EC 281, rj 255) overtake. Approximate: Křižanov 13:00 (no real
-  train); S3 Židlochovice leaves Brno at :25 / :55 against the real :27 – :28 / :55.
-- **S4:** three trains an hour (Os :15, Os :33 all stops incl. Omice, Sp :48). Each card lists only its own trains (S4 Omice: the trains that stop at
-  Omice). Brno-Horní Heršpice timed towards Brno on all three.
-- **S41 + S41 Ivančice (split / join at Moravské Bránice):** the 28 Sep IDS JMK GTFS has Brno 13:55 – 18:55 → Ivančice :41 as through trips, and JR2027
-  has the Brno train dividing at Moravské Bránice (S41 on at :29 to Bohutice, the Ivančice part at :31) and joining the other way (Ivančice :16 → :26,
-  S41 in :28, both out :31). Modelled with the Coupling rules: S41 leads; S41 Ivančice carries "Couple with S41, wait up to 10 min" at Brno hl. n. and
-  "wait up to 5 min" at Moravské Bránice towards Brno, both lines every 60, the same stops Brno – Moravské Bránice. Between, each Ivančice unit runs
-  Ivančice :46 – Moravské Bránice :55 – :01 – Ivančice :11 – :16 (the real half-hourly trains 13:46 – 16:46 and 14:01 – 18:01; Ivančice 17:46 and Moravské
-  Bránice 13:01, 19:01, Ivančice 12:46, 18:46 have no real train: labelled approximate). 3 + 3 trains.
-  S41 Bohutice towards Brno is typed every 120, offset 7, also at 59: the real trains leave at :07 in odd hours (13:07 … 19:07) and at 15:59, 17:59, which
-  wait 9 min at Moravský Krumlov to cross S41 Hrušovany (16:10, 18:10); Moravský Krumlov every 60 at :17 (13:59 has no real train). S41 and S41 Ivančice
-  both time Brno-Horní Heršpice towards Brno (:00), so rule A cannot let a late Ivančice unit take the :55 slot early, and both leave Střelice at :13
-  (real :12) going out, so that S41 Hrušovany towards Brno (passing Střelice :12, odd hours) is through first: the crossing of the real morning trains.
-- **S41 Hrušovany (outstation line, Step 8):** the only trains for Miroslav – Dolenice – Břežany – Pravice – Hrušovany. Out: Brno L:29 (real 15:29, 17:29;
-  Os 19:55 in the 19:29 slot). Back: the real trains run only 4:11 – 7:13, so the line runs them every 2 h at the inbound rate on Sp 1643's running times,
-  9 min earlier to Moravský Krumlov (cross S41, 3 min), 7 min earlier to Moravské Bránice (8 min wait to cross the Sp going out), real minutes from there
-  (Střelice :12, crossing S41 going out, which leaves at :13; Brno :27). Largest deviation 9 min, on the card. check_track: 0 flags.
-- **S31:** Tišnov :33 hourly, Žďár in odd hours, Nedvědice in even hours, as **one line** (3 trains): the train back from Žďár (S:25) goes on to
-  Nedvědice (S:33) and the one back from Nedvědice (L:25) to Žďár (L:33). Joined because Tišnov has 4 tracks in the save (platforms 1 – 4 in the save
-  entries) and with the real turns up to 5 trains are there at :28 – :30 (S3 Hustopeče 60 min and S3 Židlochovice 30 min standing, S31, S3 Křižanov both
-  ways); apart, two S31 trains would stand 68 min each (6). vagonweb 2026: every S31 train is a ČD 847 unit; which unit runs which trip is not published. JR2027 afternoon turns: Os 14913 → 14946, Os 14945 → 14914. The S3 Hustopeče and S3
-  Židlochovice cards say: build a 5th track at Tišnov, or shorten the stands if vagonweb shows the S3 units swapping lines there.
+- **S3:** four trains an hour Tišnov – Brno (S3 Hustopeče + Židlochovice :14 and :59, S3 Křižanov :29, S3 Židlochovice :44). All S3 ends are stop
+  type Terminal (the save has them so). S3 Židlochovice's 30-min stand at Tišnov is held by rule B (offsets give a 120-min circuit against 3 × 60).
+  Approximate: circuit Hustopeče arrivals :21 in even hours, Židlochovice 16:24; Židlochovice line 16:11 (5 min later); S3 Křižanov 13:00 (no train).
+- **S41 + S41 Ivančice, S41 Hrušovany:** unchanged (vagonweb 2027 confirms the split / join at Moravské Bránice, 3 Ivančice units, the Bohutice turns).
+- **S31:** Tišnov :33 hourly, Žďár in odd hours, Nedvědice in even hours, as one line (3 trains), ČD 847.
+
+#### Tracks (19 Dec 2026, from the save export of 6 Dec 2026, `simutrans-map/tools/corridor/czr.json` stops[].platforms; lengths in tiles)
+S3 trains are 4-car JMK 530 sets (3¼ tiles), S3 JMK 550 a 2-car 550 + 551 (1⅝); coupled 6 cars ≈ 4.9 tiles. Nothing to build.
+- **Tišnov:** two groups of tracks 1 – 4 (10 – 11 tiles each); the save's lines use the east group. 1 (S3 towards Brno: S3 Křižanov :28 – :29, R9
+  :05 – :08; circuit terminus :44 – :59), 2 (towards Křižanov: S3 Křižanov :29 – :30, R9 :48 – :50; circuit terminus :59 – :14; S3 JMK 550 :29 – :35),
+  3 (S3 Židlochovice :14 – :44), 4 (S31 :25 – :33). At most four trains at once (:28 – :30).
+- **Hustopeče u Brna:** tracks 1 and 2 (5 tiles each). S3 Hustopeče + Židlochovice on 2 (:17 – :38); S3 Křižanov (:55 – :04) and S3 JMK 550 (13:22 –
+  14:04) on **track 1** ("track 2 → 1" for S3 Křižanov), where the pair couples and fits (4.9 of 5 tiles).
+- **Hrušovany u Brna:** north group tracks 1 (8, every S3 train towards Hustopeče / Židlochovice), 3 (8, free), 4 (8, from Židlochovice), 5 (8, from
+  Hustopeče), 6 (10, free); south group 1, 3 (10) and 7 (7), free. S3 JMK 550 stands 16:25 – 20:58 (and the repeats) on **track 3** (north group,
+  beside track 1) as its own entry with stop type all off, so nobody boards hours early; at 12:58 it crosses to track 1 for 14631 at 13:03 (two
+  entries at Hrušovany u Brna in a row).
+- **Židlochovice:** tracks 1 and 2 (5 each); both lines on track 1 (circuit :20 – :36, S3 Židlochovice :50 – :06).
 
 #### Through vehicles, splits and joins
-1. **Moravské Bránice, S41 + Ivančice: modelled** (above). vagonweb: Os 4442 + 14436 out, Os 14435 + 4441 back.
-2. **Tišnov, S31 (switching, joined for the track count):** the train from Žďár arrives S:25 and the Nedvědice train leaves S:33; the Nedvědice train is
-   back L:25 and the Žďár train leaves L:33. One line, 6-h round, 3 trains instead of 4; all ČD 847 (vagonweb 2026), unit order not published.
-3. **Zastávka u Brna, S4 (switching, not joined):** Os 4818 arrives :42 → Sp 3291 leaves :45; Sp 3286 arrives :11 → Os 4819 leaves :14. Joined 2 trains
-   instead of 4; kept apart until vagonweb (on both cards).
-4. **Tišnov, S3:** arrivals and departures in the same minute are different trains (above); 4930 → 4649 at 14:59 switches once, listed.
-5. Brno hl. n.: 0 – 4 min pairs between different lines are coincidences of different carriers and units.
+1. **Moravské Bránice, S41 + Ivančice: modelled.** vagonweb 2027: 4440 → 14432, 4442 → 14436 …; 14431 → 4411, 14435 → Sp 1647, 14439 → 4443.
+2. **Hustopeče – Tišnov, S3 Křižanov + JMK 550: modelled** (above).
+3. **Tišnov, S3 Hustopeče ⇄ Židlochovice: modelled** (circuit). **Tišnov, S31 Žďár ⇄ Nedvědice: modelled** (one line).
+4. **Zastávka u Brna and Brno, S4 Sp ⇄ Os: modelled** (S4 Sp circuit).
+5. **Brno hl. n., S41 Os ⇄ Sp and R56 → S41 Sp 1648:** one-off unit swaps, not modelled.
+6. The 14708 / 14713 Rájec extra pair (a JMK 550 from and to S3 trains) is on Blanensko · Boskovicko's lists.
 
 #### Inventory: 718 workday trains stop in okres Brno-venkov or at a Brno city station
-On this part's cards 292 (S3 95, S4 72, S41 29, S41 Ivančice 57, S41 Hrušovany 7, S31 32); moving here 43 (Ex3 27, RJ 16); built cards elsewhere 40
-(R9 22, R19 18); elsewhere 286 (S2 101, S6 / R56 56, R8 31, R11 16, R12 16, R13 24, Třebíčsko lines 37, S51 / Sp 6013 4, Os 4481 1); not modelled 57
-(S3 outside the afternoon patterns 27, S41 Sp Krumlov, Miroslav and Rakšice trains 11, S31 2, single long-distance trains 17).
+On this part's cards 263 (S3 Křižanov 26, S3 JMK 550 1, S3 Hustopeče + Židlochovice 27, S3 Židlochovice 12, S4 Sp 44, S4 28, S41 29, S41 Ivančice 57,
+S41 Hrušovany 7, S31 32); moving here 43 (Ex3 27, RJ 16); built cards elsewhere 40 (R9 22, R19 18); elsewhere 286 (S2 101, S6 / R56 56, R8 31,
+R11 16, R12 16, R13 24, Třebíčsko lines 37, S51 / Sp 6013 4, Os 4481 1); not modelled 86 (S3 outside the afternoon patterns 26, S3 Tišnov –
+Hustopeče / Židlochovice at other minutes 30, S41 Sp Krumlov, Miroslav and Rakšice trains 11, S31 2, single long-distance trains 17).
 
 #### Border trains
 - S3 Křižanov: Křižanov – Dolní Loučky in okres Žďár nad Sázavou (Kraj Vysočina; paused jr27_zdarsko.py expects it here).
 - S31 Žďár: Věžná – Žďár nad Sázavou in okres Žďár (11 of 17 stops); Žďársko's 256 runs Žďár – Nové Město in the other hours.
 - S41 Hrušovany ends in okres Znojmo (Hrušovany nad Jevišovkou-Šanov, also on S8).
-- Třebíčsko (paused): Zastávka u Brna – Náměšť – Třebíč – Jihlava (6042, 6054) meets S4 at Zastávka u Brna.
+- Třebíčsko (paused): Zastávka u Brna – Náměšť – Třebíč – Jihlava (6042, 6054) meets S4 at Zastávka u Brna (ČD 843 pool of its own, never on S4).
 
 #### Plan corrections
 - LE (le-bratislava): to Břeclavsko · Hodonínsko. Os 4481 (keyed to Znojemsko): an S41 short train, listed here.
 
-#### Checks (RAIL_YEAR=2027)
-- `check_track.py jr27_brnensko`: 224 game runs 12 – 21 h, 0 flags (S41 Hrušovany crosses S41 at Moravský Krumlov and its own Sp at Moravské Bránice).
-- `check_followers.py jr27_brnensko`: at your Brno hl. n. timing points R / RJ / Sp 3 – 4 min behind (other tracks at Brno hl. n.).
-- `jr27_audit.py`: S41 Ivančice's coupled legs Brno ⇄ Moravské Bránice show as SPLIT / THIN (cut legs, by design); the synthetic S41 Hrušovany leg.
-- Same stop and minute: Brno hl. n. :55 (S3 Židlochovice and S41, other directions). Schedule entries: at most 51 a line (S3 Křižanov).
+#### Checks (RAIL_YEAR=2027, 19 Dec 2026)
+- `check_track.py jr27_brnensko`: 226 game runs 12 – 21 h, 0 flags.
+- `check_followers.py jr27_brnensko`: at your Brno hl. n. timing points R / RJ / Sp 3 – 8 min behind (other tracks at Brno hl. n.); S3 Židlochovice
+  :27 towards Židlochovice has the R56 Sp 1 min behind (it leaves eastwards).
+- `jr27_audit.py`: the circuits' JOINs are the vagonweb links; S41 Ivančice and S3 JMK 550 SPLIT / THIN / synthetic legs by design.
+- Same stop and minute: Brno hl. n. :55 (S3 Hustopeče + Židlochovice and S41, other directions). Schedule entries: at most about 64 a line, under 256.
 
 #### Works
 Not checked (no browser here). To check: ČD / IDS JMK notices for 250, 251, 240, 244, 255.
-
-#### Vehicles to look up (vagonweb)
-S3 Os 4617 / 4620, 4651 / 4652, 4943 / 4944; S4 Os 4820 / 4821, 4850 / 4853, Sp 3290 / 3293 (and 4818 → 3291, 3286 → 4819); S41 Os 4442 + 14436,
-14435 + 4441; S41 Hrušovany Sp 1644 / 1643; S31: ČD 847 on all trains (vagonweb 2026); unit order at Tišnov (Os 14913 → 14946, 14945 → 14914) not published.

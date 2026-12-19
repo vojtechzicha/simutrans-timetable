@@ -1,9 +1,13 @@
 """JR2027 part: the trains of okres Brno-venkov (and of the Brno city stations, which have no train sheet) for the Brno-venkov sheet
 (Jihomoravský kraj, 18 Dec 2026), built like jr27_svitavsko.py.
 
-New cards: S3 Křižanov, S3 Hustopeče, S3 Židlochovice (Křižanov / Tišnov – Brno – Hustopeče u Brna / Židlochovice), S4, S4 Omice and
-S4 Sp (Brno – Zastávka u Brna), S41 (Brno – Moravský Krumlov – Bohutice), S41 Ivančice (coupled with S41 Brno – Moravské Bránice, then
-Ivančice), S41 Hrušovany (Brno – Hrušovany nad Jevišovkou-Šanov, the Sp), S31 Žďár and S31 Nedvědice (Tišnov – Nedvědice – Žďár nad Sázavou / Nedvědice).
+New cards: S3 Křižanov, S3 JMK 550 (the second unit coupled with S3 Křižanov Hustopeče 14:04 → Tišnov), S3 Hustopeče + Židlochovice
+(one hourly circuit Tišnov → Hustopeče u Brna → Tišnov → Židlochovice → Tišnov), S3 Židlochovice (hourly), S4 Sp (the RegioPanter circuit:
+Sp :48 out, :45 back, Os :15 out, :52 back) and S4 (Os :33 out, :14 back) (Brno – Zastávka u Brna), S41 (Brno – Moravský Krumlov –
+Bohutice), S41 Ivančice (coupled with S41 Brno – Moravské Bránice, then Ivančice), S41 Hrušovany (Brno – Hrušovany nad Jevišovkou-Šanov,
+the Sp), S31 (Tišnov – Žďár nad Sázavou – Tišnov – Nedvědice). The S3 and S4 cards were redesigned on 19 Dec 2026 from the planned 2027
+unit rounds on vagonweb (owner's decisions of 19 Dec 2026); S3 JMK 550 is coupled as in jr27_blanensko.py (the hourly line carries "Couple
+with", the once-a-day unit is the primary).
 Moving here as they are, not built: Ex3 Budapest, Ex3 Wien, RJ Budapest, RJ Bratislava (Trains long distance). The plan also puts LE
 (le-bratislava) here; it never stops in okres Brno-venkov or Brno: it goes to Břeclavsko · Hodonínsko (plan correction).
 Line names: CIS service 60NN = IDS JMK line S NN, as the save labels them. Inventory, the save's state, through runs and checks:
@@ -40,7 +44,8 @@ ZA, MB, MK, BOH, HRJ, IV = 'Zastávka u Brna', 'Moravské Bránice', 'Moravský 
 NE, ZR = 'Nedvědice', 'Žďár nad Sázavou'
 A_3, A_4, A_41, A_31 = ('S3 Tišnov – Brno – Hustopeče / Židlochovice', 'S4 Brno – Zastávka u Brna', 'S41 Brno – Moravské Bránice – Moravský Krumlov',
                         'S31 Tišnov – Nedvědice – Žďár nad Sázavou')
-LEAVE = {30: 'Leave up to: automatic.', 60: 'Leave up to: automatic.', 120: 'Leave up to: 30 min.', 240: 'Leave up to: 30 min.'}
+LEAVE = {30: 'Leave up to: automatic.', 60: 'Leave up to: automatic.', 120: 'Leave up to: 30 min.', 240: 'Leave up to: 30 min.', 480: 'Leave up to: 30 min.'}
+L3X = 'S3 JMK 550'
 BEFORE = 'stop before Brno hl. n.'
 YOURS = 'timing point you have in the game'
 CROSS = 'crossing'
@@ -49,72 +54,95 @@ OVERTAKE = 'waits to be overtaken by Ex3'
 LINES = [
     {
         'id': 'l3k', 'name': 'S3 Křižanov', 'area': A_3, 'svc': '6003', 'inv_svcs': {'6003'}, 'every': 60,
-        'rep_out': '4617', 'rep_in': '4620', 'turns': [9, 2],  # Hustopeče: in :55, out :04; Křižanov: in :58, out :00 (real)
+        'rep_out': '4617', 'rep_in': '4618', 'turns': [9, 2],  # Hustopeče: in :55, out :04; Křižanov: in :58, out :00 (real)
+        'terminal': [KR, HU], 'tracks': {(HU, f'towards {KR}'): 'track 1'},
+        'couple': {('in', HU): (L3X, 1)},
         'wait_points': {('out', TI): YOURS, ('in', TI): YOURS, ('out', BH): YOURS, ('in', BH): YOURS, ('out', HRB): OVERTAKE, ('in', HRB): OVERTAKE},
         'notes': [
             'Every hour from Křižanov at :00 and from Hustopeče u Brna at :04, through Tišnov and Brno hl. n.',
-            'Turns: 2 min at Křižanov (in :58, out :00, the real minutes), 9 min at Hustopeče u Brna.',
+            'Turns: 2 min at Křižanov (in :58, out :00), 9 min at Hustopeče u Brna. The real units stand 1 h at Křižanov (in :58, out at :00 an hour later), so the real line has 5 units; here it turns in 2 min with 4 trains.',
             'At Hrušovany u Brna (double track) it waits 4 min while the Ex3 trains (EC 281, rj 255) overtake: timed both ways.',
-            'Approximate: the Křižanov 13:00 slot has no real train (the real ones leave 12:00, then hourly 14:00 – 18:00).',
+            'Hustopeče u Brna: type "Couple with S3 JMK 550, wait up to 1 min". Once a day (14:04) the JMK 550 standing there joins this train, in front, as far as Tišnov. In the other hours the train waits that 1 min and goes alone; it makes it up in the 4 min at Hrušovany u Brna.',
+            'Approximate: the Křižanov 13:00 slot has no real train (the real ones leave 12:00, then hourly 14:00 – 18:00). Towards Křižanov the real 15:04 from Hustopeče leaves Brno hl. n. 1 min earlier (:52).',
             'Křižanov – Dolní Loučky is in okres Žďár nad Sázavou (Kraj Vysočina).',
-            'Vehicles: type not known yet.', LEAVE[60],
+            'Vehicles: JMK 530, four-car set (530 + 533 + 532 + 531; vagonweb 2027).', LEAVE[60],
         ],
     },
     {
-        'id': 'l3h', 'name': 'S3 Hustopeče', 'area': A_3, 'svc': '6003', 'inv_svcs': {'none: S3 Křižanov has the inventory of service 6003'}, 'every': 60,
-        'rep_out': '4651', 'rep_in': '4652', 'turns': [10, 4],  # Tišnov: in :59; the :59 out is another unit (real turn at least 4 min)
-        'wait_points': {('out', BH): YOURS},
+        'id': 'l3x', 'name': L3X, 'area': A_3, 'svc': '6003', 'inv_svcs': {'none: S3 Křižanov has the inventory of service 6003'}, 'every': 480,
+        'couple_with': 'S3 Křižanov', 'circuit': True, 'B': f'{HU} / {TI}',
+        'legs': ['14631', {'cut': ('4618', HU, TI)}, 'S3X empty', 'S3X out'], 'turns': [10, 5, 10, 4], 'terminal': [HU],
+        'real_only': ['14631', '4618'],
+        'stay_labels': {(HRB, f'towards {HRB}'): 'track 3, stop type all off, arrives :25 (empty from Tišnov), stands (made up), then over to track 1, 273 min',
+                        (HRB, f'towards {HU}'): 'track 1, comes over from track 3 at :59, 4 min',
+                        (HU, f'towards {TI}'): 'track 1, stop type Terminal, arrives :22; S3 Křižanov comes in at :55 behind it and couples, the pair leaves together, this unit in front, 42 min',
+                        (TI, f'towards {HRB}'): 'track 2, stop type all off, arrives :29 coupled; the pair parts, S3 Křižanov goes on, this unit runs empty to Hrušovany u Brna (made up), 6 min'},
+        'wait_points': {(f'4618 {HU} – {TI}', HRB): OVERTAKE, (f'4618 {HU} – {TI}', BH): YOURS},
         'notes': [
-            'Every hour from Tišnov at :59 and from Hustopeče u Brna at :38, between the S3 Křižanov trains.',
-            'Turns: 1 h at Tišnov (in :59, out on the next :59: the train that leaves at the same minute is another unit), 21 min at Hustopeče u Brna. The real trains reach Hustopeče at :17 or :21.',
-            'Popice and Pouzdřany are served towards Tišnov only.',
-            'Tišnov has 4 tracks in the save; at :28 – :30 five trains stand there (S3 Hustopeče and S3 Židlochovice at their stands, S3 Křižanov both ways, S31): build a fifth track at Tišnov.',
-            'Vehicles: type not known yet.', LEAVE[60],
+            'The second unit of S3 Křižanov 4618 (vagonweb 2027): a JMK 550 runs Os 14631 Hrušovany u Brna 13:03 → Hustopeče u Brna 13:22, waits, and rides coupled with the 14:04 to Tišnov (15:29), where it is left.',
+            'S3 Křižanov carries the coupling ("Couple with S3 JMK 550" at Hustopeče); this line has none. Its stops from Hustopeče to Tišnov are the S3 Křižanov stops and its timed entries there have the S3 Křižanov minutes, so the pair keeps them; at Tišnov this unit turns back, so the two part.',
+            'Made up so the line closes (no real train): the empty run Tišnov 15:35 → Hrušovany u Brna track 3 (16:25), the stand there until 20:58, then over to track 1 for 21:03. The real unit stays the night at Tišnov for the 4:30 to Křižanov (Os 4630; Monday to Thursday nights, on Fridays it goes elsewhere); Tišnov has no track to spare for that.',
+            'Every 480, so it also runs at 5:03 and 21:03 from Hrušovany u Brna and couples at 6:04 and 22:04, which have no real 550. In the afternoon it is the real one.',
+            'Hustopeče u Brna: this unit and S3 Křižanov use track 1, S3 Hustopeče + Židlochovice stays on track 2 (it stands :17 – :38 while this unit stands 13:22 – 14:04). The pair is six cars, about 5 tiles: track 1 (5 tiles) holds it.',
+            'Hrušovany u Brna: two entries in a row. The long stand is on track 3, which no S3 line uses, with stop type all off, so nobody boards hours early; at 12:58 it crosses to track 1 (every S3 train towards Hustopeče and Židlochovice stops there; the :56 – :57 one has left) and takes passengers for 13:03.',
+            'Vehicles: JMK 550, one two-car unit (550 + 551): half of the 550 + 551 + 550 + 551 set that S2 Rájec gives up (Blanensko · Boskovicko).', LEAVE[480],
         ],
     },
     {
-        'id': 'l3z', 'name': 'S3 Židlochovice', 'area': A_3, 'svc': '6003', 'inv_svcs': {'none: S3 Křižanov has the inventory of service 6003'}, 'every': 30,
-        'rep_out': '4943', 'rep_in': '4944', 'turns': [10, 6],  # Tišnov: in :14 / :44; the train out at the same minute is another unit (real turn 6 min)
+        'id': 'l3h', 'name': 'S3 Hustopeče + Židlochovice', 'area': A_3, 'svc': '6003', 'inv_svcs': {'none: S3 Křižanov has the inventory of service 6003'},
+        'every': 60, 'circuit': True, 'B': f'{HU} / {ZI}',
+        'legs': ['4651', '4652', '4943', '4942'], 'terminal': [TI, HU, ZI],
+        'tracks': {(TI, f'towards {HU}'): 'track 1', (HU, f'towards {TI}'): 'track 2', (TI, f'towards {ZI}'): 'track 2', (ZI, f'towards {TI}'): 'track 1'},
+        'leg_real': {'4651': {'min': {59}}, '4652': {'min': {38, 34}}, '4943': {'min': {14}}, '4942': {'min': {36}}},
+        'wait_points': {('4651', BH): YOURS, ('4943', BH): YOURS},
+        'notes': [
+            'One line round both branches, as the real units run (vagonweb 2027): Tišnov :59 → Brno hl. n. → Hustopeče u Brna :17, out :38 → Brno → Tišnov :59, out :14 → Brno → Židlochovice :20, out :36 → Brno → Tišnov :44, out :59.',
+            'Tišnov, Hustopeče u Brna and Židlochovice are stop type Terminal. Turns: 21 min at Hustopeče u Brna, 15 min twice at Tišnov, 16 min at Židlochovice.',
+            'Approximate: the 14:59, 16:59 and 17:59 from Tišnov reach Hustopeče at :21 (4 min at Hrušovany u Brna); the 15:14 reaches Židlochovice at :24. Popice and Pouzdřany are served towards Tišnov only.',
+            'Real all round 14:00 – 18:00. No real train in these slots: Hustopeče 13:38, Tišnov 13:14 and 18:14 to Židlochovice, Židlochovice 13:36; Tišnov 18:59 really goes to Židlochovice, and Židlochovice 17:36 and 18:36 end at Brno hl. n.',
+            'Tišnov: at most four trains at once (:28 – :30: S3 Židlochovice, S31, S3 Křižanov both ways). This line stands there :44 – :59 on track 1 and :59 – :14 on track 2 (track 3 is S3 Židlochovice\'s :14 – :44, track 4 S31\'s).',
+            'Vehicles: JMK 530, four-car set (530 + 533 + 532 + 531; vagonweb 2027).', LEAVE[60],
+        ],
+    },
+    {
+        'id': 'l3z', 'name': 'S3 Židlochovice', 'area': A_3, 'svc': '6003', 'inv_svcs': {'none: S3 Křižanov has the inventory of service 6003'}, 'every': 60,
+        'rep_out': '4945', 'rep_in': '4944', 'terminal': [TI, ZI], 'tracks': {(TI, f'towards {ZI}'): 'track 3', (ZI, f'towards {TI}'): 'track 1'},
+        'leg_real': {'4945': {'min': {44}}, '4944': {'min': {6, 11}}},
         'wait_points': {('out', BH): YOURS, ('in', BH): YOURS},
         'notes': [
-            'Every 30 min from Tišnov at :14 and :44 and from Židlochovice at :06 and :36 (the real afternoon peak, 14:14 – 17:44; hourly at other times).',
-            'Approximate: towards Tišnov the real trains leave Brno hl. n. at :35 and :08 (the :06 from Židlochovice waits 8 min at Brno); the game runs :35 and :05.',
-            'Approximate: towards Židlochovice the game leaves Brno hl. n. at :25 and :55; the real trains leave at :55 and :27 – :28.',
-            'Turns: 30 min at Tišnov (in :14, out on the next :44: the train that leaves at the same minute is another unit), 16 min at Židlochovice.',
-            'Tišnov has 4 tracks in the save; at :28 – :30 five trains stand there (S3 Hustopeče and S3 Židlochovice at their stands, S3 Křižanov both ways, S31): build a fifth track at Tišnov.',
-            'Vehicles: type not known yet.', LEAVE[30],
+            'Every hour from Tišnov at :44 and from Židlochovice at :06 (the real afternoon trains 14:44 – 17:44 and 14:06 – 17:06; the other half-hour is S3 Hustopeče + Židlochovice).',
+            'Turns: 16 min at Židlochovice, 30 min at Tišnov. Both ends are stop type Terminal; that also holds the 30-min stand at Tišnov.',
+            'Approximate: the real 16:11 from Židlochovice leaves 5 min later than the others. No real train in the slots Tišnov 13:44 and 18:44 and Židlochovice 13:06; Židlochovice 18:11 ends at Brno hl. n.',
+            'Vehicles: JMK 530, four-car set (530 + 533 + 532 + 531; vagonweb 2027).', LEAVE[60],
+        ],
+    },
+    {
+        'id': 'l4s', 'name': 'S4 Sp', 'area': A_4, 'svc': '6004', 'inv_svcs': {'none: S4 has the inventory of service 6004'}, 'every': 60,
+        'circuit': True, 'B': ZA, 'cat': 'Sp',
+        'legs': ['3290', '3295', '4824', '4857'], 'turns': [10, 5, 5, 10],
+        'leg_real': {'3290': {'cat': 'Sp'}, '3295': {'cat': 'Sp'}, '4824': {'cat': 'Os', 'omice': False}, '4857': {'cat': 'Os', 'omice': True}},
+        'wait_points': {('3295', HH): BEFORE, ('4857', HH): BEFORE},
+        'notes': [
+            'One line for the RegioPanter units, as they run (vagonweb 2027): Sp from Brno hl. n. at :48 to Zastávka u Brna (:11), back as the Sp at :45 (Brno :09), out again at :15 (Os, not stopping at Brno-Starý Lískovec and Omice) to Zastávka (:42), back at :52 stopping everywhere (Brno :24), and out as the Sp at :48.',
+            'The Sp stop at Brno-Horní Heršpice, Ostopovice, Tetčice and Rosice u Brna only.',
+            'Turns: 34 and 10 min at Zastávka u Brna, 6 and 24 min at Brno hl. n.',
+            'The pattern holds from about 15:00: the Sp at 14:48 is a unit that has stood at Brno since 11:10 (Os 4813).',
+            'To check: the turn at Zastávka u Brna from the :15 to the :52 (vagonweb 2027 has no page for these Os trains yet; 2026 shows ČD 640 on both).',
+            'No real train in the slots Zastávka 18:45 (Sp) and 18:52 (the last :52 is 17:52; 18:43 is listed).',
+            'Zastávka u Brna: two S4 trains stand there at once (:11 – :14, :42 – :45), and the Třebíčsko trains start there: three tracks.',
+            'Vehicles: ČD 640 RegioPanter, three cars (vagonweb 2027).', LEAVE[60],
         ],
     },
     {
         'id': 'l4', 'name': 'S4', 'area': A_4, 'svc': '6004', 'inv_svcs': {'6004'}, 'every': 60, 'real_cat': 'Os',
-        'rep_out': '4820', 'rep_in': '4821', 'real_nostop': 'Omice',
+        'rep_out': '4850', 'rep_in': '4821',
+        'leg_real': {'4850': {'cat': 'Os', 'omice': True}, '4821': {'cat': 'Os', 'omice': False}},
         'wait_points': {('in', HH): BEFORE},
         'notes': [
-            'Every hour from Brno hl. n. at :15 and from Zastávka u Brna at :14. Towards Brno it waits 7 min at Brno-Horní Heršpice.',
-            'Turns: 32 min at Zastávka u Brna, 33 min at Brno hl. n.',
-            'To check: this train reaches Zastávka at :42 and S4 Sp leaves at :45; S4 Sp comes in at :11 and this one leaves at :14 (Os 4818 → Sp 3291, Sp 3286 → Os 4819). They stay apart unless vagonweb shows the same units.',
-            'Vehicles: type not known yet.', LEAVE[60],
-        ],
-    },
-    {
-        'id': 'l4o', 'name': 'S4 Omice', 'area': A_4, 'svc': '6004', 'inv_svcs': {'none: S4 has the inventory of service 6004'}, 'every': 60, 'real_cat': 'Os',
-        'rep_out': '4850', 'rep_in': '4853', 'turns': [10, 9], 'real_stop': 'Omice',  # Brno: in :24, out :33 (real)
-        'wait_points': {('in', HH): BEFORE},
-        'notes': [
-            'Every hour from Brno hl. n. at :33 and from Zastávka u Brna at :52, all stops (also Brno-Starý Lískovec and Omice).',
-            'Turns: 49 min at Zastávka u Brna, 9 min at Brno hl. n.',
-            'Vehicles: type not known yet.', LEAVE[60],
-        ],
-    },
-    {
-        'id': 'l4s', 'name': 'S4 Sp', 'area': A_4, 'svc': '6004', 'inv_svcs': {'none: S4 has the inventory of service 6004'}, 'every': 60, 'real_cat': 'Sp', 'cat': 'Sp',
-        'rep_out': '3290', 'rep_in': '3293',
-        'wait_points': {('in', HH): BEFORE},
-        'notes': [
-            'Sp every hour from Brno hl. n. at :48 and from Zastávka u Brna at :45 (Brno-Horní Heršpice, Ostopovice, Tetčice, Rosice u Brna).',
-            'Turns: 34 min at Zastávka u Brna, 39 min at Brno hl. n.',
-            'To check: S4 (Brno :15) reaches Zastávka at :42 and this Sp leaves at :45; this Sp comes in at :11 and S4 leaves at :14 (Os 4818 → Sp 3291, Sp 3286 → Os 4819). If vagonweb shows the same units, S4 and S4 Sp are one line out as one, back as the other: 2 trains instead of 4. Until then they stay apart.',
-            'Vehicles: type not known yet.', LEAVE[60],
+            'Every hour from Brno hl. n. at :33, all stops (also Brno-Starý Lískovec and Omice), and from Zastávka u Brna at :14 (Rosice, Tetčice, Střelice, Brno-Horní Heršpice).',
+            'Turns: 11 min at Zastávka u Brna, 51 min at Brno hl. n. No real train in the Zastávka 13:14 slot (the real :14 trains run 14:14 – 18:14).',
+            'Brno-Horní Heršpice is timed towards Brno at :38 (the real 7-min wait). That holds the 51-min stand at Brno: a train in at :42 cannot take the :33 it has just missed.',
+            'Vehicles: ČD 650 RegioShark, two cars (vagonweb 2026; not yet published for 2027).', LEAVE[60],
         ],
     },
     {
@@ -130,7 +158,7 @@ LINES = [
             'Brno hl. n. – Moravské Bránice coupled with S41 Ivančice (S41 leads): they part at Moravské Bránice (in :25, S41 on at :29, S41 Ivančice at :31) and join there towards Brno (S41 Ivančice in :26, S41 in :28, both out :31). The coupling is set on S41 Ivančice.',
             'Single track Střelice – Moravské Bránice: going out it leaves Střelice at :13 (real :12), so that S41 Hrušovany towards Brno (passing Střelice at :12, in odd hours) is through first; the real morning trains cross there the same way.',
             'Turns: 9 or 17 min at Bohutice, 50 min at Brno hl. n.',
-            'Vehicles: type not known yet.', LEAVE[60],
+            'Vehicles: ČD 842 with a Bfbrdtn794 trailer (vagonweb 2027).', LEAVE[60],
         ],
     },
     {
@@ -148,7 +176,7 @@ LINES = [
             'Approximate: the half-hourly trains Ivančice :46 and Moravské Bránice :01 run 13:46 – 16:46 and 14:01 – 18:01; the game also runs Ivančice 12:46, 17:46, 18:46 and Moravské Bránice 13:01, 19:01, which have no real train.',
             'Brno-Horní Heršpice towards Brno (:00) and Střelice going out (:13) are timed as on S41 (coupled).',
             'Turns: 5 – 6 min at Moravské Bránice and Ivančice, 50 min at Brno hl. n. (coupled with S41).',
-            'Vehicles: type not known yet (vagonweb: Os 4442 + 14436 out, Os 14435 + 4441 back).', LEAVE[60],
+            'Vehicles: ČD 842, one unit (vagonweb 2027: Os 4442 + 14436 out, Os 14435 + 4441 back).', LEAVE[60],
         ],
     },
     {
@@ -163,7 +191,7 @@ LINES = [
             'Towards Brno it crosses S41 and S41 Ivančice going out at Střelice (it passes at :12, they leave at :13), as the real morning Sp 1643 does.',
             'It is the only train for Miroslav – Dolenice – Břežany – Pravice – Hrušovany nad Jevišovkou-Šanov.',
             'Turns: 18 min at Hrušovany nad Jevišovkou-Šanov, 1 h 02 min at Brno hl. n.',
-            'Vehicles: type not known yet.', LEAVE[120],
+            'Vehicles: ČD 842 with one or two trailers (vagonweb 2027).', LEAVE[120],
         ],
     },
     {
@@ -172,13 +200,12 @@ LINES = [
         'legs': ['14912', '14913', '14946', '14947'], 'turns': [10, 5, 5, 5],
         'wait_points': {('14913', NE): CROSS},
         'notes': [
-            'Tišnov every hour at :33: to Žďár nad Sázavou in odd hours, to Nedvědice in even hours. One line: the train back from Žďár (Tišnov S:25) goes on to Nedvědice at S:33, the one back from Nedvědice (L:25) to Žďár at L:33, as the real trains in and out 8 min apart.',
-            'Joined because Tišnov has 4 tracks in the save and up to 5 trains stand there at :28 (S3 Hustopeče, S3 Židlochovice, S3 Křižanov both ways, S31): apart, the two S31 trains would stand 68 min each. 3 trains instead of 4. The JR2027 afternoon turns at Tišnov: Os 14913 (Žďár 16:38, Tišnov 18:25) → Os 14946 (Tišnov 18:33 to Nedvědice), Os 14945 (Nedvědice 17:01, Tišnov 17:25) → Os 14914 (Tišnov 17:33 to Žďár).',
-            'Tišnov has 4 tracks in the save; at :28 – :30 five trains stand there (S3 Hustopeče and S3 Židlochovice at their stands, S3 Křižanov both ways, S31): build a fifth track at Tišnov.',
+            'Tišnov every hour at :33: to Žďár nad Sázavou in odd hours, to Nedvědice in even hours. One line, as the real units run (vagonweb 2027): the train back from Žďár (Tišnov S:25) goes on to Nedvědice at S:33, the one back from Nedvědice (L:25) to Žďár at L:33.',
             'Single track: the Žďár trains cross at Nedvědice (:56 – :01) and wait 7 – 11 min at Bystřice nad Pernštejnem and 4 – 7 min at Nové Město na Moravě.',
             'Turns: 8 min at Tišnov, 1 h 17 min at Žďár nad Sázavou, 5 min at Nedvědice.',
+            'In its stand at Žďár nad Sázavou the real unit runs to Nové Město na Moravě and back (Žďár L:38 → L:57, back S:02 → Žďár S:21; Os 14969 – 14974, ordered by Kraj Vysočina): not on this card, they belong to Žďársko (256).',
             'Věžná – Žďár nad Sázavou is in okres Žďár nad Sázavou (Kraj Vysočina), where 256 (Žďársko) runs the other hours Žďár – Nové Město na Moravě.',
-            'All S31 trains are ČD 847 units (vagonweb 2026); the real order of units at Tišnov is not published.', 'Vehicles: ČD 847 RegioFox, one unit.', LEAVE[120],
+            'Vehicles: ČD 847 RegioFox, one unit (vagonweb 2027).', LEAVE[120],
         ],
     },
 ]
@@ -189,7 +216,9 @@ _load = base.load
 def load():
     """S41 Hrušovany: the trains towards Brno run only in the morning. The line runs them every 2 h on Sp 1643's running times: 9 min earlier
     as far as Moravský Krumlov, where they cross S41 (3 min), 7 min earlier to Moravské Bránice, where they wait 8 min to cross the Sp going
-    out, and at the real minutes from there (Moravské Bránice :59, Brno :27)."""
+    out, and at the real minutes from there (Moravské Bránice :59, Brno :27).
+    S3 JMK 550: the made-up legs that close its round: empty Tišnov 15:35 → Hrušovany u Brna track 3 16:25 (the real unit stays the night
+    at Tišnov), the stand there, and at 12:58 over to track 1 for Os 14631 at 13:03."""
     by_num, wd = _load()
     t = by_num['1643']
     names = [s_['name'] for s_ in t['stops']]
@@ -211,6 +240,15 @@ def load():
     st = shift(t['stops'], names)
     raw = shift(t['raw'], [base.full(l['name']) for l in t['raw']])
     by_num['S41H in'] = dict(t, num='S41H in', stops=st, raw=raw)
+    c = by_num['4618']
+    nm = [s_['name'] for s_ in c['stops']]
+    assert c['stops'][0]['name'] == HU and TI in nm and by_num['14631']['stops'][0]['name'] == HRB, 'S3 changed: redo S3 JMK 550'
+    a = c['stops'][nm.index(TI)]['arr']  # 15:29
+    d = by_num['14631']['stops'][0]['dep']  # 13:03
+    by_num['S3X empty'] = {'num': 'S3X empty', 'svc': None, 'all5': True, 'depot': True,
+                           'stops': [{'name': TI, 'arr': None, 'dep': a + 6, 'req': False}, {'name': HRB, 'arr': a + 56, 'dep': None, 'req': False}]}
+    by_num['S3X out'] = {'num': 'S3X out', 'svc': None, 'all5': True, 'depot': True,  # Hrušovany u Brna track 3 → track 1
+                         'stops': [{'name': HRB, 'arr': None, 'dep': d - 5, 'req': False}, {'name': HRB, 'arr': d - 4, 'dep': None, 'req': False}]}
     return by_num, wd
 
 
@@ -219,14 +257,27 @@ _build_line = base.build_line
 
 
 def build_line(L, by_num, workday):
-    """the shared builder's line, plus: 'real_stop' / 'real_nostop' (S4, S4 Omice: the real trains are told apart by whether they stop at
-    Omice), 'mb_labels' (S41 Ivančice: what happens at Moravské Bránice, by offset)"""
+    """the shared builder's line, plus: 'leg_real' (the real trains of each leg on their own: by category, by whether they stop at Omice
+    (S4), by the minute they leave (S3: the :14 / :44 Židlochovice trains on two lines)), 'real_only' (S3 JMK 550: only these trains),
+    'mb_labels' (S41 Ivančice: what happens at Moravské Bránice, by offset), 'stay_labels' (an entry's own words), 'tracks' (the track
+    the train stands on, before the entry's words)"""
     x = _build_line(L, by_num, workday)
-    if L.get('real_stop') or L.get('real_nostop'):
-        def keep(r):
-            nm = {s_['name'] for s_ in r['stops']}
-            return (not L.get('real_stop') or L['real_stop'] in nm) and (not L.get('real_nostop') or L['real_nostop'] not in nm)
-        x['real'] = [(o, d, [r for r in rs if keep(r)]) for o, d, rs in x['real']]
+    if L.get('leg_real'):
+        svcs = L['svc'] if isinstance(L['svc'], list) else [L['svc']]
+        real = []
+        for t in x['legs']:
+            if t.get('depot'):
+                continue
+            o, de, f = t['stops'][0]['name'], t['stops'][-1]['name'], L['leg_real'].get(t['num'], {})
+
+            def ok(r):
+                nm = [s_['name'] for s_ in r['stops']]
+                return (nm[0] == o and nm[-1] == de and (not f.get('cat') or base.cat_of(r, L) == f['cat'])
+                        and ('omice' not in f or ('Omice' in nm) == f['omice']) and (not f.get('min') or int(r['stops'][0]['dep']) % 60 in f['min']))
+            real.append((o, de, sorted((r for r in workday if r['svc'] in svcs and ok(r)), key=lambda r: r['stops'][0]['dep'])))
+        x['real'] = real
+    if L.get('real_only'):
+        x['real'] = [(by_num[n]['stops'][0]['name'], by_num[n]['stops'][-1]['name'], [by_num[n]]) for n in L['real_only']]
     for e in x['entries']:
         ev = L.get('entry_every', {}).get((e['stop'], e['dir']))
         if ev:
@@ -236,6 +287,12 @@ def build_line(L, by_num, workday):
         lab = L.get('mb_labels', {}).get((e['off'] % 60, e['dir']))
         if e['stop'] == MB and lab and e['stay'].startswith('terminus'):
             e['stay'] = lab + e['stay'][len('terminus'):]
+        lab = L.get('stay_labels', {}).get((e['stop'], e['dir']))
+        if lab:
+            e['stay'] = lab
+        tr = L.get('tracks', {}).get((e['stop'], e['dir']))
+        if tr:
+            e['stay'] = f"{tr}, {e['stay']}"
     return x
 
 
@@ -259,27 +316,42 @@ def page(lines, **kw):
 
 base.page = page
 
-# the save of 2 Dec 2026 (rail_lines.tsv, rail_line_entries.tsv). state: full / part / none. save_lines: the save lines the card stands for
+S3C_MOVES = (
+    'Keep Os251/4 as this line. (1) Hustopeče u Brna (track 2) offset 41 → 38. (2) Towards Tišnov add Popice and Pouzdřany between Šakvice and Vranovice. '
+    '(3) After the last entry (Hradčany, towards Tišnov) insert, in this order: Tišnov (track 2, Terminal, every 60, offset 14; not track 3, which is '
+    'S3 Židlochovice\'s :14 – :44), Hradčany, Čebín, Kuřim, Česká, Brno-Řečkovice, Brno-Královo Pole, Brno-Lesná, Brno-Židenice, Brno hl. n. (every 60, offset 55), '
+    'Modřice, Popovice u Rajhradu, Rajhrad, Vojkovice nad Svratkou, Hrušovany u Brna, Židlochovice (track 1, Terminal, every 60, offset 36), Hrušovany u Brna, '
+    'Vojkovice nad Svratkou, Rajhrad, Popovice u Rajhradu, Modřice, Brno hl. n. (every 60, offset 8), Brno-Židenice, Brno-Lesná, Brno-Královo Pole, '
+    'Brno-Řečkovice, Česká, Kuřim, Čebín, Hradčany: the stops of Os251/3. The first entry, Tišnov (track 1) at 59, stays as it is, and so do Brno hl. n. 40 '
+    'and 23. (4) Trains 0 → 6 (JMK 530).')
+
+# the save of 2 Dec 2026 (rail_lines.tsv, rail_line_entries.tsv). state: full / part / none. save_lines: the save lines the card stands for.
+# manual: the change list written by hand (save_check compares only timed values, station sets and train counts: not stop order, stop
+# types or couplings)
 STATE = {
     'l3k': {'state': 'full', 'save_lines': [702],
-            'extra': 'Remove the stop Brno-Horní Heršpice towards Křižanov (no real train stops there that way; it stays towards Hustopeče). Delete Os251/2 [S3] Tišnov – Hustopeče: its Tišnov L:29 trains now run from Křižanov every hour, on this line.'},
-    'l3h': {'state': 'full', 'save_lines': [2453]},
+            'extra': 'Hustopeče u Brna (towards Křižanov): track 2 → 1 (S3 JMK 550 stands there; S3 Hustopeče + Židlochovice keeps track 2), set Couple with S3 JMK 550, wait up to 1 min. Remove the stop Brno-Horní Heršpice towards Křižanov (no real train stops there that way; it stays towards Hustopeče). Delete Os251/2 [S3] Tišnov – Hustopeče u B. (no trains): its Tišnov L:29 trains now run from Křižanov every hour, on this line.'},
+    'l3x': {'state': 'none',
+            'manual': 'New line (not in the save). Its stops in order: Hrušovany u Brna track 3 (all off), Hrušovany u Brna track 1, Žabčice, Vranovice, Šakvice, Hustopeče u Brna (track 1, Terminal), then the S3 Křižanov stops to Tišnov (track 2, all off), and again (empty from Tišnov to Hrušovany u Brna track 3). No "Couple with" on this line. 1 train: one 550 + 551 unit from Os260/3 (S2 Rájec, Blanensko · Boskovicko).'},
+    'l3h': {'state': 'full', 'save_lines': [2453], 'manual': S3C_MOVES},
     'l3z': {'state': 'full', 'save_lines': [704]},
     'l4': {'state': 'part', 'build': True,   # Os240/1 (693): Brno hl. n. – Brno-Horní Heršpice – Troubsko and back, no timetable; Os240/2 (694) empty
-           'extra': 'In the save: Os240/1 [S4] Brno – Troubsko and Os240/2 [S4] are empty placeholders (no timetable, no trains): delete them. No Built part: the train would stand at Troubsko, a halt on the main line.'},
-    'l4o': {'state': 'part', 'build': True},
+           'extra': 'In the save: Os240/1 [S4] Brno – Troubsko and Os240/2 [S4] are empty placeholders (no timetable, no trains): delete them. No Built part: the train would stand at Troubsko, a halt on the main line. Sp240 [R54] Brno – Třebíč is an empty placeholder for the Třebíčsko trains (paused): leave it.'},
     'l4s': {'state': 'part', 'build': True},
     'l41': {'state': 'part', 'build': True,   # Os244/2 (700): Brno hl. n. – Brno-Horní Heršpice – Střelice dolní and back, no timetable
-            'extra': 'In the save: Os244/1, Os244/2 and Os244/3 [S41] are empty placeholders (no timetable, no trains): delete them. No Built part: the train would stand at Střelice dolní on the main line.'},
+            'extra': 'In the save: Os244/1, Os244/2 and Os244/3 [S41] are empty placeholders (no timetable, no trains): delete them, and Sp244/2 [S41] Brno – Moravský Krumlov too (the Sp to Moravský Krumlov are listed). No Built part: the train would stand at Střelice dolní on the main line.'},
     'l41i': {'state': 'none', 'build': True},
-    'l41h': {'state': 'part', 'build': True},
+    'l41h': {'state': 'part', 'build': True,
+             'extra': 'In the save: Sp244/1 [S41] Brno – Hrušovany n.J.-Šanov is an empty placeholder (no stops, no trains): use it for this line.'},
     'l31': {'state': 'none', 'build': True,   # Os256/1 (1512) empty, Os256/2 (1513): Tišnov and a waypoint
             'extra': 'In the save: Os256/1 and Os256/2 [S31] are empty placeholders (no timetable, no trains): delete them.'},
 }
 SAVE_EMPTY = {
     'Os251/2 [S3] Tišnov - Hustopeče u B. (2391)': 'goes: its trains (Tišnov L:29 – Hustopeče, every 2 h) now run from Křižanov every hour (S3 Křižanov). Delete it.',
     'Os240/1, Os240/2 [S4] (693, 694)': 'placeholders to Troubsko: no Built part, because the train would stand at Troubsko, a halt on the main line; build the track to Zastávka u Brna first',
-    'Os244/1, Os244/2, Os244/3 [S41] (699, 700, 701)': 'placeholders to Střelice dolní: no Built part, as for S4',
+    'Sp240 [R54] (695)': 'placeholder for the Sp Brno – Třebíč (Třebíčsko, paused): leave it',
+    'Os244/1, Os244/2, Os244/3, Sp244/2 [S41] (699, 700, 701, 698)': 'placeholders to Střelice dolní and Moravský Krumlov: delete; no Built part, as for S4',
+    'Sp244/1 [S41] (697)': 'placeholder Brno – Hrušovany n.J.-Šanov: use it for S41 Hrušovany',
     'Os256/1, Os256/2 [S31] (1512, 1513)': 'placeholders: nothing to type yet',
 }
 
@@ -296,13 +368,17 @@ def missing_stations(x):
 
 def save_notes(defs):
     """the card's in-game list: the change list of a card that stands for save lines (build_trains.save_check: the card's typed values
-    against the save, stop by stop, and the trains), placeholders to delete, and the stations no save line calls at yet"""
+    against the save, stop by stop, and the trains) or the hand-written one ('manual'), placeholders to delete, and the stations no save
+    line calls at yet"""
     by, wd = base.load()
     for L in defs:
         st = STATE.get(L['id'], {})
         x = base.build_line(L, by, wd)
         txt = ''
-        if st.get('save_lines'):
+        if st.get('manual'):
+            names = ' and '.join(f"{BT.SAVE_LINES[str(l)]['name']} ({BT.SAVE_LINES[str(l)]['convoy_count']} trains)" for l in st.get('save_lines', []))
+            txt = (f'In the save as {names}. ' if names else '') + 'To type: ' + st['manual']
+        elif st.get('save_lines'):
             card = BT.cards(base.page([x], shared={L['area']: ['-']}, not_modelled=['-']))[L['id']]
             names, items, _ = BT.save_check(card, st['save_lines'])
             txt = f'In the save as {names}. To type: ' + ('; '.join(items) if items else 'nothing') + '.'
@@ -337,7 +413,7 @@ MOVED = {  # cards of other sheets that move to this sheet as they are, not buil
         '1030 1031 1032 1033 1034 1035 1036 1037 1041 1043 1044 1045 1046 1047 1048 1052',
 }
 ELSEWHERE = {
-    'S2 (Blanensko · Boskovicko: S2 Holubice, S2 Sokolnice, S2 Rájec, Sp Letovice, and their Not modelled list)':
+    'S2 (Blanensko · Boskovicko: S2, S2 JMK 550, S2 Rájec, Sp Letovice, and their Not modelled list)':
         '2051 2052 2053 2054 2056 2057 2059 4000 4001 4002 4003 4004 4005 4006 4007 4008 4009 4010 4011 4016 4017 4051 4700 4701 4702 4703 4704 '
         '4705 4706 4707 4708 4709 4710 4711 4712 4713 4714 4715 4716 4717 4718 4719 4720 4721 4722 4723 4724 4725 4726 4727 4728 4729 4730 4731 '
         '4732 4733 4734 4735 4736 4737 4738 4739 4740 4741 4742 4743 4744 4745 4746 4747 4748 4749 4750 4751 4752 4753 4754 4755 4756 4757 4758 '
@@ -364,7 +440,9 @@ NOT_HERE = {
         '4630 4631 '
         '4662 4901 4910 4912 4914 '
         '4915 4916 4919 4926 4928 4929 4931 4933 4946 4948 4950 4951 4952 4955 '
-        '4956 4957 4958 4959 14630 14631',
+        '4956 4957 4958 4959 14630',
+    'S3: Tišnov – Hustopeče u Brna and Tišnov – Židlochovice at other minutes (morning and evening; Tišnov :29 and :59 – Hustopeče / Židlochovice, Hustopeče :04 – Tišnov, Židlochovice :54 – :57 – Tišnov)':
+        '4632 4633 4638 4639 4640 4641 4642 4644 4645 4646 4658 4659 4660 4661 4663 4664 4900 4902 4917 4918 4920 4921 4922 4923 4924 4925 4927 4930 4953 4954',
     'S41: the Sp Brno – Moravský Krumlov and back, the Miroslav and Rakšice trains, early and late trains':
         '1640 1642 1645 1646 1647 4406 4408 4409 4411 4421 '
         '4456',
@@ -417,6 +495,7 @@ LISTED = both(
     # S3: morning, evening and short trains
     (TI, HU), (TI, ZI), (BH, ZI), (BH, TI), (HRB, HU), (BH, HU), (TI, KR), (ZI, 'Brno-Královo Pole'), ('Brno-Židenice', ZI), (KR, HU),
     (TI, BH), (HU, BH), (HRB, BH), (HRB, 'Brno-Královo Pole'), ('Brno-Židenice', HRB), ('Vranovice', 'Šakvice'),
+    (HRB, TI),  # the Židlochovice – Tišnov trains at other minutes (morning, evening), seen on the S3 Křižanov stretch
     # S4: trains on other paths and short trains
     (BH, ZA), (ZA, BH), (HH, ZA),
     # S41: Sp to Moravský Krumlov, Miroslav and Rakšice trains, Moravský Krumlov – Moravské Bránice
@@ -428,7 +507,7 @@ LISTED = both(
     (ZR, 'Nové Město na Moravě'), ('Bystřice nad Pernštejnem', ZR),
 )
 NOT_MODELLED = [
-    '<b>S3:</b> the trains outside the afternoon patterns: the morning and evening trains, Tišnov 11:29, 13:29, 19:29 – Hustopeče u Brna, the short trains Brno – Židlochovice and Židlochovice – Brno (13:27, 13:55 and from 17:36), Brno – Tišnov (13:35, 14:06), Hustopeče – Hrušovany u Brna and back.',
+    '<b>S3:</b> the trains outside the afternoon patterns: the morning and evening trains, Tišnov 11:29, 13:29, 19:29 – Hustopeče u Brna, Židlochovice 12:54, 13:57 – Tišnov and Tišnov 18:59 – Židlochovice, the short trains Brno – Židlochovice and Židlochovice – Brno (13:27, 13:55 and from 17:36), Brno – Tišnov (13:35, 14:06), Hustopeče 12:31 – Hrušovany u Brna.',
     '<b>S41:</b> the Sp Brno – Moravský Krumlov (13:29, 14:29, 16:29) and back (14:48, 15:46): all their stops are on S41; the Miroslav and Rakšice trains and the early and late trains; Moravský Krumlov 17:46 – Moravské Bránice (one train).',
     '<b>S31:</b> Nové Město na Moravě – Tišnov, Tišnov 19:33 – Bystřice nad Pernštejnem, and the early and late trains. Žďár nad Sázavou – Nové Město na Moravě also has the 256 trains (Žďársko) and a Bystřice – Havlíčkův Brod train.',
     '<b>Long distance in Brno:</b> single early, late and night trains (Ex3 extras, EC Bad Schandau, RegioJet Brno – Praha), on the long-distance sheet\'s own Not modelled list.',
@@ -438,9 +517,9 @@ NOT_MODELLED = [
     '<b>R12 Brno – Vyškov – Olomouc – Šumperk:</b> in the save already (3 trains); to come on the Zábřežsko · Mohelnicko sheet (Olomoucký kraj, paused).',
 ]
 SHARED = {
-    A_3: ['Tišnov – Brno hl. n. has four trains an hour: S3 Židlochovice at :14 and :44, S3 Křižanov at :29, S3 Hustopeče at :59 (from Tišnov). '
-          'Brno – Šakvice – Hustopeče u Brna is hourly with S3 Křižanov and S3 Hustopeče in turn every 30 min.'],
-    A_4: ['Brno hl. n. – Zastávka u Brna has three trains an hour: S4 at :15, S4 Omice at :33, S4 Sp at :48 (back :14, :52, :45). '
+    A_3: ['Tišnov – Brno hl. n. has four trains an hour: S3 Hustopeče + Židlochovice at :14 and :59, S3 Křižanov at :29, S3 Židlochovice at :44 (from Tišnov). '
+          'Brno – Šakvice – Hustopeče u Brna is hourly with S3 Křižanov and S3 Hustopeče + Židlochovice in turn every 30 min. At Tišnov at most four trains stand at once.'],
+    A_4: ['Brno hl. n. – Zastávka u Brna has three trains an hour: S4 Sp at :15 and :48, S4 at :33 (back: S4 at :14, S4 Sp at :45 and :52). '
           'At Zastávka the trains to Náměšť nad Oslavou and Třebíč (Třebíčsko) start.'],
     A_41: ['From Brno hl. n. every hour at :55 S41 with S41 Ivančice coupled, parting at Moravské Bránice; S41 Hrušovany every 2 h at L:29.'],
     A_31: ['From Tišnov every hour at :33: to Žďár in odd hours, to Nedvědice in even hours. Tišnov is on S3 and R9.'],

@@ -9,7 +9,8 @@ Inventory, the save's state, through runs and checks: jr27_notes/vyskovsko.md.
 JR2027, Mon–Fri 11–15 Jan 2027. okres_inventory() stops the build when a workday train that stops anywhere in okres Vyškov is on no
 card of this part and not in BUILT / ELSEWHERE / NOT_HERE.
 
-Design:
+Design (checked against the planned 2027 unit rounds on vagonweb, 19 Dec 2026: both cards as they are; owner's decisions of 19 Dec 2026:
+no Staré Město hop on S6, Kyjov – Veselí named only):
 - S6 (Os): every 2 h, Brno hl. n. S:14, Uherské Hradiště L:35, 3 vehicles (save Os340/1: 4).
 - R56 (Sp): every 2 h, Brno hl. n. L:28, Staré Město u Uherského Hradiště S:27, 3 vehicles. The save has it as two lines every 240
   (Sp340/1 to Staré Město, Sp340/2 to Bojkovice, 2 trains each); JR2027 runs one Brno – Bojkovice train a day, so the two become one
@@ -47,7 +48,9 @@ LINES = [
             'Every 2 h from Brno hl. n. at S:14 and from Uherské Hradiště at L:35, all stops.',
             'Turns: 1 h 08 min at Uherské Hradiště, 26 min at Brno hl. n.',
             'The real Brno 16:14 runs on from Uherské Hradiště to Staré Město (18:46); the line ends at Uherské Hradiště like the other trains.',
-            'Vehicles: type not known yet.', LEAVE[120],
+            'Approximate: the Uherské Hradiště 19:35 slot has no real train (the last S6 leaves at 17:35; the Sp at 20:36 is listed).',
+            'In the Uherské Hradiště stand the real unit runs to Staré Město and back twice in the afternoon (S5 14:51 / 15:05 and 16:50 / 17:03, Uherskohradišťsko): not modelled.',
+            'Vehicles: ČD 842 or 843 with two trailers (vagonweb 2027).', LEAVE[120],
         ],
     },
     {
@@ -59,7 +62,8 @@ LINES = [
             'Every 2 h from Brno hl. n. at L:28 and from Staré Město u Uherského Hradiště at S:27; fewer stops than S6.',
             'Turns: 1 h 01 min at Staré Město, 55 min at Brno hl. n.',
             'The real Brno 17:28 runs on to Bojkovice (once a day): in the game it ends at Staré Město like the others. The Staré Město – Bojkovice trains are S5 and Sp5 (Uherskohradišťsko).',
-            'Vehicles: type not known yet.', LEAVE[120],
+            'The real units also run S41 and S6 trains out of Brno between their R56 trips (once each); the line keeps its own three trains and the 55 min at Brno.',
+            'Vehicles: ČD 842 with two trailers (vagonweb 2027).', LEAVE[120],
         ],
     },
 ]
@@ -70,7 +74,7 @@ STATE = {
     'l6': {'state': 'full', 'save_lines': [711], 'keep': {'Brno - odstavné nádraží': (BH, 9)},
            'extra': 'Os340/2 [S6] Brno – Nemotice and Os340/3 [S6] Kyjov – Veselí are empty placeholders (no timetable, no trains; their short trains are listed): delete them.'},
     'l56': {'state': 'full', 'save_lines': [2355], 'keep': {'Brno - odstavné nádraží': (BH, 11)},
-            'extra': 'Sp340/2 [R56,Sp5] Brno – Bojkovice goes: its trains no longer run to Bojkovice in the afternoon. Delete it (its depot entry included). Vehicles: Sp340/1 runs a 750.7 with coaches, Sp340/2 an 843 set; keep Sp340/1\'s type and add one 750.7 with coaches (3 sets); Sp340/2\'s two 843 sets are spare. If vagonweb shows 843 on the real R56, use those instead.'},
+            'extra': 'Sp340/2 [R56,Sp5] Brno – Bojkovice goes: its trains no longer run to Bojkovice in the afternoon. Delete it (its depot entry included). Vehicles: Sp340/1 runs a 750.7 with coaches, Sp340/2 an 843 set; keep Sp340/1\'s type and add one 750.7 with coaches (3 sets); Sp340/2\'s two 843 sets are spare. vagonweb 2027 plans a ČD 842 with two trailers: either type fits.'},
 }
 SAVE_EMPTY = {  # save lines of this okres with no trains and no timetable, and no card: what to do
     'Os340/2 [S6] Brno hl.n. - Nemotice (714)': 'no card (the Nemotice short trains are listed under Not modelled): leave it empty or delete it',
@@ -135,7 +139,7 @@ ELSEWHERE = {
         '1100 1101 1102 1103 1104 1105 1106 1107 1108 1109 1110 1111 1112 1113 1114 1115 1116 1117 1118 1119 1120 1121 1122 1123 1125 1126 1127 '
         '1128 1129 1132 1133',
     'R12 Brno – Vyškov – Olomouc – Šumperk (Zábřežsko · Mohelnicko, not designed yet)': '901 902 903 904 905 906 907 908 909 910 911 912 913 914 915 916',
-    'M2 Vyškov – Nezamyslice – Kojetín – Přerov (Olomoucko: M2 Vyškov, M2 Nezamyslice and their Not modelled list)':
+    'S71 / M2 Vyškov – Nezamyslice – Kojetín – Přerov, every 2 h, through trains ordered by Olomoucký kraj (Olomoucko: M2 Vyškov, M2 Nezamyslice and their Not modelled list)':
         '3867 3868 3869 23812 23816 23821 23822 23825 23826 23829 23830 23834 23835 23839 23842 23845 23881',
 }
 NOT_HERE = {
@@ -195,9 +199,9 @@ LISTED = both(
 )
 NOT_MODELLED = [
     '<b>S6:</b> the short trains Brno hl. n. – Nemotice (12:49, 13:43, 14:43, 17:41) and back Nemotice – Brno-Židenice (14:12, 15:12, 16:08, 17:09), Brno – Nesovice (18:43, 23:05), Brno – Kyjov (16:41), Brno – Šlapanice and the morning Nesovice, Kyjov and Šlapanice trains to Brno: all their stops are on S6.',
-    '<b>S6 Kyjov – Veselí nad Moravou:</b> the short trains Kyjov 15:04, 16:04, 17:07 and Veselí 12:25, 15:26, 16:34, 18:25 (all stops on S6), and the once-a-day Kyjov 13:04 – Strážnice and Strážnice 14:19 – Kyjov.',
+    '<b>S6 Kyjov – Veselí nad Moravou:</b> the short trains Kyjov 15:04, 16:04, 17:07 and Veselí 12:25, 15:26, 16:34, 18:25 (a ČD 810 of their own at uneven times; all stops on S6), and the once-a-day Kyjov 13:04 – Strážnice and Strážnice 14:19 – Kyjov.',
     '<b>S6 and R56:</b> the early and late trains to and from Veselí nad Moravou and Uherské Hradiště outside the 2-hour patterns, the Sp Uherské Hradiště 5:33 and 20:36 – Brno, and the once-a-day Sp Bojkovice město 5:50 – Brno and Brno 17:28 – Bojkovice (in the game it ends at Staré Město).',
-    '<b>S71:</b> Vyškov – Nezamyslice, two early trains and one late (the M2 trains Vyškov – Přerov are on Olomoucko).',
+    '<b>S71 / M2 Vyškov – Nezamyslice – Kojetín – Přerov:</b> every 2 h all afternoon (Vyškov L:03, Přerov L:52), through trains ordered by Olomoucký kraj (numbered S71 one way, M2 the other): on Olomoucko (paused); your Os290/1 [M2, S71] runs them. Three more early trains run Vyškov – Nezamyslice only.',
     '<b>R12 Brno – Vyškov – Olomouc – Šumperk:</b> in the save already (3 trains); to come on the Zábřežsko · Mohelnicko sheet (Olomoucký kraj, paused).',
 ]
 SHARED = {

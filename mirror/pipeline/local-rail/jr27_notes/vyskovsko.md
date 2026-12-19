@@ -1,4 +1,4 @@
-### JR2027: Vyškovsko trains (jr27_vyskovsko.py, 18 Dec 2026)
+### JR2027: Vyškovsko trains (jr27_vyskovsko.py, 18 Dec 2026; checked against vagonweb 2027 on 19 Dec 2026)
 
 Sheet Vyškovsko, okres Vyškov (Jihomoravský kraj). JR2027 (copy of 2 Dec 2026), Mon–Fri 11–15 Jan 2027. Save export of 2 Dec 2026. Built like
 Svitavsko. Part JSON: `RAIL_YEAR=2027 RAIL_PART=<W>/pipeline/kraj/data/vyskovsko_rail.json python3 jr27_vyskovsko.py`. Not registered in
@@ -24,6 +24,20 @@ No card moves here (the plan lists none).
 - **R56 vehicles:** Sp340/1 runs a 750.7 with coaches, Sp340/2 an 843 set. The card says: keep Sp340/1's type and add one 750.7 with coaches (3 sets);
   Sp340/2's two 843 sets are spare; if vagonweb shows 843 on the real R56, use those instead.
 
+#### Check of 19 Dec 2026 (vagonweb řazení 2027, owner's decisions of 19 Dec 2026)
+- **S6:** the units turn at Brno in 22 – 24 min (4116 → 4121, 4118 → 4123), as the card. In two Uherské Hradiště stands the unit runs the S5
+  short trains to Staré Město and back (4119 → 4136 → 4137 → 4120; 4135 → 4118): not modelled (weak evidence, two of four slots, clashes with R13
+  at Staré Město), named on the card. Ghost slot named: Uherské Hradiště 19:35 (the last S6 leaves 17:35; Sp 1778 20:36 is listed).
+  Vehicles: ČD 842 or 843 with two trailers.
+- **R56:** turns on itself at Staré Město in 1 h 01 (1765 → 1770, 1767 → 1772, 1771 → 1774), as the card. At Brno the units leave R56 once each
+  (1770 → Sp 1648 to Hrušovany, 1768 → 4153 to Kyjov): the card keeps 3 trains and 55 min at Brno. Vehicles planned ČD 842 + Bdtn757 + Bdtn756
+  (a 750.7 with coaches seen on 18 Dec 2026); the change list's vehicle advice stays (keep Sp340/1's type).
+- **Kyjov – Veselí nad Moravou:** a ČD 810 shuttle of its own at uneven times (4176 → 4177 → 4178 → 4179 → 4180; 4175 ends its day): named under
+  Not modelled. It does **not** run on as S96 (the guess below is wrong).
+- **S71 / M2 Vyškov – Přerov:** every 2 h all afternoon (Vyškov L:03 as S71 svc 6071, Přerov L:52 as M2 svc 7102), through trains ordered by
+  Olomoucký kraj, run by the save's Os290/1 [M2, S71]: on Olomoucko. Only 3870, 3876, 3877 are Vyškov – Nezamyslice only (early). The earlier note
+  "S71: three early / late trains" was wrong.
+
 #### Design
 - **S6:** Brno S:14 → Uherské Hradiště S:27, back L:35 → Brno S:48 – :52, all stops. 1 h 08 min at Uherské Hradiště, 26 min at Brno hl. n.
   The real Brno 16:14 runs on to Staré Město (in the card's real trains).
@@ -33,9 +47,8 @@ No card moves here (the plan lists none).
   the Kyjov – Veselí nad Moravou short trains (Kyjov 15:04, 16:04, 17:07; Veselí 12:25, 15:26, 16:34, 18:25), the once-a-day Kyjov – Strážnice pair.
 
 #### Through vehicles, splits and joins
-- **Veselí nad Moravou:** the Kyjov shuttle arrives :31 and S96 leaves :34 for Uherské Hradiště (15:31 → 15:34, 16:31 → 16:34, 6:31 → 6:34, 7:31 → 7:34):
-  possibly one unit running on as S96 (Uherskohradišťsko). The Kyjov shuttle is not modelled here (all stops on S6); for the Uherskohradišťsko designer:
-  vagonweb on Os 4175 → 12211, 4177 → 12213.
+- **Veselí nad Moravou:** the Kyjov shuttle arrives :31 and S96 leaves :34 for Uherské Hradiště (15:31 → 15:34, 16:31 → 16:34): not one unit
+  (vagonweb 2027: 4175 ends its day, 4177 → 4178 back to Kyjov). The Kyjov shuttle is not modelled here (all stops on S6).
 - **Brno hl. n.:** S6 and R56 meet other lines within 0 – 4 min (R9 1417 → S6 4153, S4 4819 → S6 4149 …): different carriers / units, coincidences.
 - **Sp 1773 / 1762 Brno – Bojkovice (once a day):** the through run into Sp5 territory; listed (Uherskohradišťsko's Sp5 / S5 start at Staré Město).
 No service change inside a train. CIS JŘ has no coupling notes.
@@ -47,7 +60,8 @@ On this part's cards 26 (S6 13, R56 13); elsewhere 100 (S2 36, R8 31, R12 16, M2
 #### Border trains
 - S6 and R56 run into okres Hodonín (Břeclavsko · Hodonínsko), Brno and Brno-venkov and end in okres Uherské Hradiště (Zlínský kraj, Uherskohradišťsko,
   paused jr27_slovacko.py lists them as this sheet's).
-- S71 / M2 Vyškov – Přerov: Olomoucko (paused) has M2 Vyškov; the three S71 trains (svc 6071) are early / late, listed here.
+- S71 / M2 Vyškov – Přerov: every 2 h through trains of Olomoucký kraj, on Olomoucko (paused, M2 Vyškov); only the three early Vyškov – Nezamyslice
+  trains (3870, 3876, 3877) are listed here.
 
 #### Plan corrections
 None for this sheet. (Uherskohradišťsko's notes asked where the S6 / R56 go: here, by service 6006.)
@@ -61,5 +75,5 @@ None for this sheet. (Uherskohradišťsko's notes asked where the S6 / R56 go: h
 #### Works
 Not checked (no browser here). To check: ČD notices for 340 (Brno – Veselí – Uherské Hradiště).
 
-#### Vehicles to look up (vagonweb)
-S6 Os 4119 / 4120; R56 Sp 1767 / 1770 (the save runs a 750.7 with Bdmtee coaches on R56 and 842 on S6).
+#### Vehicles (vagonweb 2027)
+S6: ČD 842 or 843 with two trailers. R56: ČD 842 + Bdtn757 + Bdtn756 planned (the save runs a 750.7 with Bdmtee coaches on R56 and 842 on S6).
