@@ -878,3 +878,12 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   Všešímy, back :31, 1 bus, instead of the real four irregular rounds joined with 461 (10 rows). An owner's exception, named on the card;
   the real-frequency rule stands for every other line. The Kolínsko-style pages (Kolínsko, Kutnohorsko, Praha-východ) had no bus change
   list at all: `kolinsko_spec.py` now carries the source sheet's entries for built bus cards that changed (461, nothing to type).
+- **20 Dec:** "The 664 line is just not happening" (Praha-západ, not built) → its card was one bus, 20 timed entries every 480 (the real
+  afternoon minute by minute). Owner chose the hourly design: every 60, 1 bus, Černošice :18 → Vonoklasy, back :39, school round :51 →
+  škola, back :09 (the real 12:18–14:18 hour; later returns leave Vonoklasy later, the school round runs hourly, not twice). A second
+  owner's exception, named on the card; the real-frequency rule stands. A one-line change: rerun `run_oblast --final`, 05b, 06 for the
+  oblast, then the kraj spec, build, check (04 / 04c not rerun: same line name, same one bus). `benesovsko_check` flags change-list
+  entries of lines ticked on the kraj page (it looks only at the source sheet's marks): 309, 326, 327, 331, 336, 340, 347, 355, all built.
+  Same evening: "is there no back service via Sulice?" on 335 was the game, not the card: a live snapshot showed 100335's return
+  without the Sulice – Nechánice loop and Kamenice without Offset 116; the owner fixed both. Read the game (`localhost:13390`) when
+  the owner says a built line looks wrong.

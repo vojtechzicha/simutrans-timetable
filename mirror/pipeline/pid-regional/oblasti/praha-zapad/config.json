@@ -2192,17 +2192,17 @@
     "Vonoklasy, samoobsluha",
     "Černošice, škola"
    ],
-   "note": "Černošice, železniční zastávka – Karlštejnská – Solopisky – Vonoklasy, chaty – Vonoklasy, samoobsluha, and two school rounds Černošice → Kladenská, Husova → Černošice, škola (12:51, 13:51; back 13:09, 14:09), all by one bus. Out to Vonoklasy hourly at :18; back at uneven minutes (12:39, 13:39, 14:31, 15:56, 16:34, 17:56, 18:57, 19:57). One Simutrans line every 480 on the real minutes; the school rounds are the only service of Černošice, Husova. On 15 Dec the midday bus (9776) also ran 419 between its 664 trips (Sídliště Radotín 12:10 → Černošice, the Mokropsy circle 14:45; everyone gets off at each change): typed apart (the 12:10 is line 419 12:10 and the 14:45 circle is on 419 Mokropsy, card 419).",
+   "note": "Černošice, železniční zastávka – Karlštejnská – Solopisky – Vonoklasy, chaty – Vonoklasy, samoobsluha, and two school rounds Černošice → Kladenská, Husova → Černošice, škola (12:51, 13:51; back 13:09, 14:09), all by one bus. Out to Vonoklasy hourly at :18; back at uneven minutes (12:39, 13:39, 14:31, 15:56, 16:34, 17:56, 18:57, 19:57). Simplified on the owner's word (20 Dec 2026): one bus every 60, Černošice :18 → Vonoklasy, back :39, then the school round :51 → škola, back :09, as the real bus runs 12:18–14:18. From 14:31 the real trips back leave Vonoklasy later than :39, and the school round runs every hour, not only twice. The school rounds are the only service of Černošice, Husova. On 15 Dec the midday bus (9776) also ran 419 between its 664 trips (Sídliště Radotín 12:10 → Černošice, the Mokropsy circle 14:45; everyone gets off at each change): typed apart (the 12:10 is line 419 12:10 and the 14:45 circle is on 419 Mokropsy, card 419).",
    "sim": [
     {
      "name": "664",
-     "every": 480,
+     "every": 60,
      "legs": [
       {
        "fr": "Černošice, železniční zastávka",
        "to": "Vonoklasy, samoobsluha",
        "at": [
-        "12:18"
+        18
        ],
        "lay": 2
       },
@@ -2210,14 +2210,14 @@
        "fr": "Vonoklasy, samoobsluha",
        "to": "Černošice, železniční zastávka",
        "at": [
-        "12:39"
+        39
        ]
       },
       {
        "fr": "Černošice, železniční zastávka",
        "to": "Černošice, škola",
        "at": [
-        "12:51"
+        51
        ],
        "lay": 2
       },
@@ -2225,124 +2225,11 @@
        "fr": "Černošice, škola",
        "to": "Černošice, železniční zastávka",
        "at": [
-        "13:09"
-       ]
-      },
-      {
-       "fr": "Černošice, železniční zastávka",
-       "to": "Vonoklasy, samoobsluha",
-       "at": [
-        "13:18"
-       ]
-      },
-      {
-       "fr": "Vonoklasy, samoobsluha",
-       "to": "Černošice, železniční zastávka",
-       "at": [
-        "13:39"
-       ]
-      },
-      {
-       "fr": "Černošice, železniční zastávka",
-       "to": "Černošice, škola",
-       "at": [
-        "13:51"
-       ],
-       "lay": 2
-      },
-      {
-       "fr": "Černošice, škola",
-       "to": "Černošice, železniční zastávka",
-       "at": [
-        "14:09"
-       ]
-      },
-      {
-       "fr": "Černošice, železniční zastávka",
-       "to": "Vonoklasy, samoobsluha",
-       "at": [
-        "14:18"
-       ]
-      },
-      {
-       "fr": "Vonoklasy, samoobsluha",
-       "to": "Černošice, železniční zastávka",
-       "at": [
-        "14:31"
-       ]
-      },
-      {
-       "fr": "Černošice, železniční zastávka",
-       "to": "Vonoklasy, samoobsluha",
-       "at": [
-        "15:18"
-       ]
-      },
-      {
-       "fr": "Vonoklasy, samoobsluha",
-       "to": "Černošice, železniční zastávka",
-       "at": [
-        "15:56"
-       ]
-      },
-      {
-       "fr": "Černošice, železniční zastávka",
-       "to": "Vonoklasy, samoobsluha",
-       "at": [
-        "16:18"
-       ]
-      },
-      {
-       "fr": "Vonoklasy, samoobsluha",
-       "to": "Černošice, železniční zastávka",
-       "at": [
-        "16:34"
-       ]
-      },
-      {
-       "fr": "Černošice, železniční zastávka",
-       "to": "Vonoklasy, samoobsluha",
-       "at": [
-        "17:18"
-       ]
-      },
-      {
-       "fr": "Vonoklasy, samoobsluha",
-       "to": "Černošice, železniční zastávka",
-       "at": [
-        "17:56"
-       ]
-      },
-      {
-       "fr": "Černošice, železniční zastávka",
-       "to": "Vonoklasy, samoobsluha",
-       "at": [
-        "18:18"
-       ]
-      },
-      {
-       "fr": "Vonoklasy, samoobsluha",
-       "to": "Černošice, železniční zastávka",
-       "at": [
-        "18:57"
-       ]
-      },
-      {
-       "fr": "Černošice, železniční zastávka",
-       "to": "Vonoklasy, samoobsluha",
-       "at": [
-        "19:18"
-       ]
-      },
-      {
-       "fr": "Vonoklasy, samoobsluha",
-       "to": "Černošice, železniční zastávka",
-       "at": [
-        "19:57"
+        9
        ]
       }
      ],
-     "why": "Every 664 trip of the afternoon by one bus, every 480 on the real minutes: Černošice, železniční zastávka :18 → Vonoklasy, samoobsluha (12:18–19:18, 8 trips), back 12:39, 13:39, 14:31, 15:56, 16:34, 17:56, 18:57, 19:57; the school rounds Černošice → Kladenská, Husova → Černošice, škola 12:51 and 13:51, back 13:09 and 14:09."
+     "why": "Every 60, 1 bus: Černošice, železniční zastávka :18 → Vonoklasy, samoobsluha, back :39; then Černošice :51 → Kladenská, Husova → Černošice, škola, back :09 (simplified on the owner's word: the real bus comes back from Vonoklasy at uneven minutes and runs the school round twice)."
     }
    ],
    "anchor": "13:30"
