@@ -101,6 +101,11 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
   possibility of no passengers change - I am open to it if it is realistic"): a bus may end at one stop, let everyone off and run empty
   to the stop it starts from (Olomouc 28 ends at Tržnice, plocha and starts at Tržnice). Use it where the real buses do so, and only
   if no stop loses its only service in one direction. The card's stop list marks the last stop "everyone gets off".
+- **A one-way loop that ends just short of where it starts runs as a plain loop** (owner, 21 Dec 2026, Mladá Boleslav C: "Can't it
+  just go in real loop, without any all off?"). Every real C trip ends at 9. května u parkoviště, 2 min from Komenského náměstí where
+  the next one starts: the card now has no All off there and the bus carries its passengers on to the first stop (untimed leg, note
+  not starting "empty"). Mladá Boleslav B (All off at autobusové stanoviště, empty to Václava Klementa) is the same shape and was
+  left as it was, waiting for the owner.
 
 ## Daily lines: forbidden for regional buses
 

@@ -887,3 +887,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   Same evening: "is there no back service via Sulice?" on 335 was the game, not the card: a live snapshot showed 100335's return
   without the Sulice – Nechánice loop and Kamenice without Offset 116; the owner fixed both. Read the game (`localhost:13390`) when
   the owner says a built line looks wrong.
+- **21 Dec:** "Are you sure C is ending at Konečného - is it not a loop?" (Mladá Boleslav C, meaning Komenského náměstí), then "why it runs
+  empty? Can't it just go in real loop, without any all off?" → C was typed by the 11 Dec rule (two halves need not join up): All off at
+  9. května u parkoviště, 2 min empty to Komenského náměstí, because every real trip ends there. A loop line in the owner's eyes is one
+  loop: the return leg now carries passengers (set_lines.py: an untimed leg whose note does not start with "empty", so the adapter
+  marks no All off). C not built, so no change list. Published alone with `pnpm sync -- --only "Mladá Boleslav.html"` (the working
+  folder holds unpublished MSK sheets). Rule in fork-schedule.md.

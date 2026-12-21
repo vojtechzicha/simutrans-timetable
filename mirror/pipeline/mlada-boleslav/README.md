@@ -18,7 +18,7 @@ with `--base mlada-boleslav`, busy table, the four audits and the claims check),
 
 ## Hand-set lines
 Every line is set by hand in `authoring/set_lines.py`; the reasoning per line is in `method-check-2026-12-17.md`. In short:
-- Regular: A every 30, B every 60 (loop, All off at autobusové stanoviště), C every 60 at :25 (loop, All off at 9. května u parkoviště), RA and RA Albert
+- Regular: A every 30, B every 60 (loop, All off at autobusové stanoviště), C every 60 at :25 (a plain loop back to Komenského náměstí, no All off: owner, 21 Dec 2026), RA and RA Albert
   Radouč every 60, RB every 60 with two slots, 34 every 60, 50 every 60, 60 every 45 (model hour 16:00).
 - No regular interval, the real afternoon every 480: 61, 62, 42, 33, 30 (one bus each); 71 the same way every 360 (the eight loops 13:36-18:04, 2 buses: more exact over the day than every 480, third review of 18 Dec 2026).
 - How a pattern is chosen (second review of 17 Dec 2026, the same for every line): one interval at one minute that passes Step 4 at the rule window with every
