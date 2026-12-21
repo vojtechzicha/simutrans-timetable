@@ -27,11 +27,11 @@ Every line is set by hand in `authoring/set_lines.py`; the reasoning per line is
   on a slot, no slot 13:00-19:00 without a bus, no more buses than the real line, then the most exact over the day. C and 50 have such an interval, 71 does not (method check, under each line).
 - Every line except 60 and the 480 circuits runs at its rule anchor (lib.line_anchor), with no hand window (review of 17 Dec 2026: C and 71 had hand
   windows that the anchor rule does not allow; at the rule window every 30 failed Step 4 on both).
-- The second 41 bus (13:53 / 14:20, 15:38 / 16:04, school days) is Simutrans line 41 on the 40 + 41 card: the same road as the typed 41 legs, and
+- The second 41 bus (13:53 / 14:20, 15:38 / 16:04, school days) is Simutrans line 41 on the 41 card: the same road as the typed 41 legs, and
   Step 4 failed without it (review of 17 Dec 2026).
 - To check (owner choices): C every 120 with three slots (:25 hourly, :55 in even hours); 50 typed as it runs (every 480); 71 every 72 with 1 bus; the second 41 bus left off; B + 34 as one circuit.
 - 20, 70 and 72 typed apart, each a plain line (owner, 21 Dec 2026: "simplify that"): 70 every 60, 2 buses; 20 every 120 and 20 Škoda every 480, 1 bus each;
   72 every 480, 1 bus. The real buses change number at Hrdlořezy and Josefův Důl (method check); no longer modelled.
-- Buses that change number (timetable evidence, see the method check): 40 + 41 at
-  autobusové stanoviště.
+- 40 and 41 typed apart as well (owner, 21 Dec 2026): 40 every 60 at :32, All off at autobusové stanoviště, 1 bus; 41 Škoda every 480, 1 bus. The real
+  bus of 40 runs 41 at the shift change (method check); no line on this sheet changes number now.
 - Left out: 31 and 73 (shift trips, every stop on other lines), 80 (school trips, mornings), H (ice-hockey match days only).

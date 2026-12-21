@@ -79,14 +79,12 @@ R = {
 '265130': '30: one bus runs the Dolní Stakory loop at 12:51, 14:01 and 15:19 (67, 70, 72 min; the 15:19 calls at ŠKODA Parts Center as well). The other '
           'afternoon trips are Řepov – town parts of the same loop (Václava Klementa 12:17 and 17:06, Řepov 16:40, 18:12, 19:12). No interval: every 72 or 80 '
           'misses by 4 to 8 min. Every 480 with the three loops, exact, 1 bus. passing_check ONE WAY at Parts Center: 15:19, 16:40, 18:12 (the stop is on 72).',
-'265141': '40 + 41, see Buses that change line. The bus of 40 runs 41 at the shift change, every 480 is the real period (12:20 and 20:20 out, 14:10 and 22:10 '
-          'back at Škoda Hala M8; 40 at 11:32 and 19:32). Run apart (each line\'s own trips, real turns, empty runs between the town stops at real running times; '
-          'the fewest chains that run them all), 40 and this 41 bus need 1 + 1 = 2 buses, together 1: the card says so. The second 41 bus (13:53 / 14:20, '
-          '15:38 / 16:04, 2 each way, school days only) runs exactly the stop sequences of the typed 41 legs (12:20 and 14:56), so it is that leg\'s own '
-          'departures, not a variant: Step 4 failed (FEWER) on both 41 legs with it listed, and a passing pattern exists, so it is Simutrans line 41, every 480, '
-          '1 bus (method v4: if a passing pattern exists, use it); leaving it off (1 bus fewer) is on To check. 62\'s two counter-direction loops are different: '
-          'they run the loop in the other stop order, a variant whose stops are all on 62. 40\'s 13:47 is a third bus (40 + 41 is at Škoda Hala M8 then): off '
-          'the pattern, its stops all on 40 + 41.',
+'265141': 'Simplified on the owner\'s word (21 Dec 2026, after 20 + 70 + 72). Until then the bus of 40 ran 41 at the shift change as one 480 circuit '
+          '(40 + 41, 1 bus; see Buses that change line). Now 41 Škoda is its own line every 480 (12:20 out, 14:10 back at Škoda Hala M8, exact into 20:20 / 22:10), '
+          '1 bus, and the second 41 bus (13:53 / 14:20, 15:38 / 16:04, school days) stays Simutrans line 41, every 480, 1 bus (leaving it off is on To check).',
+'265140': '40 on its own card, every 60 at :32 from Václava Klementa (the real 8:32-11:32, 15:32, 18:32-21:32), All off at autobusové stanoviště and 2 min '
+          'empty to Václava Klementa as B, 1 bus. Off the pattern: 13:47, 16:24 (round to Václava Klementa) and 17:12; typed slots 12:32, 13:32, 14:32, '
+          '16:32 and 17:32 have no real 40 (the bus runs 41 at 12:20-15:20). 3 buses for 40 and 41 against 2.',
 '265170': 'Simplified on the owner\'s word (21 Dec 2026: "20+70+72 I\'m not doing that, simplify that"). Until then three buses ran the real afternoon '
           'of 20, 70 and 72 as 480 circuits that changed number at Hrdlořezy and Josefův Důl (see Buses that change line). Now each line is typed on its own: '
           '70 every 60 at :05 from Komenského náměstí to Hrdlořezy, back :42 by Josefův Důl (the real 17:05 / 17:42 turn; the road of the 8:42 and 16:22, so Josefův Důl has 70 both ways), 2 buses; 20 every 120 Městský stadion :18 / Josefův Důl :36 '
@@ -94,7 +92,7 @@ R = {
           '(window slots 16:05, 15:42 and 16:42 have no real 70 to or from Hrdlořezy within 3 min; the real Josefův Důl turns 16:20 and 17:20 are off the '
           'pattern). Off the pattern: 70\'s Josefův Důl trips (Komenského náměstí 13:30, 16:20, 18:20; Josefův Důl 17:20, 18:50) and its other minutes; 20 at '
           '12:30, 17:02, 13:57, 16:47; 20 Josefův Důl 14:57 to autobusové stanoviště. The owner\'s exception; the real-frequency rule stands for the other lines.',
-'265140': 'On the 40 + 41 card.', '265120': 'Its own card: 20 every 120 and 20 Škoda every 480, see 70.', '265172': 'Its own card: every 480, see 70.'}
+'265120': 'Its own card: 20 every 120 and 20 Škoda every 480, see 70.', '265172': 'Its own card: every 480, see 70.'}
 assert set(R) == {k for k in S if k[0] != '_'}, set(S) ^ set(R)
 cls = lambda g: (lambda sl, dp, em: 'EMPTY' if sl and len(sl) - len(em) < 0.8 * len(sl) else 'MORE' if len(sl) > len(dp) + 1 else 'FEWER' if len(sl) < len(dp) - 1 else 'ok')(g['window']['slots'], g['window']['deps'], g['window']['empty'])
 o = ['# Method check, Mladá Boleslav (city), 17 Dec 2026 (bus schedule method v4)', '',
@@ -112,7 +110,7 @@ o += ['## Summary', '', f"- 23 licences. {len([k for k in S if k[0] != '_'])} li
  f"- {len(legs)} timed legs: {len(legs) - len(fail)} pass Step 4, {len(fail)} do not: " + ', '.join(f"{s['name']} {cls(g)}" for L, s, g in fail) + " (62: its two "
  "counter-direction loops, a variant in the other stop order, listed on the card); explained under the lines.",
  '- Model hours: every line runs at its rule anchor (lib.line_anchor) except where noted: 60 (anchor 16:00 set by hand, the part-trips rule) and the every-480 '
- 'circuits (61, 62, 42, 33, 30, 40 + 41, 41, 20 Škoda, 72), whose window is the circuit itself. The first design\'s hand windows on C, 71, 50, '
+ 'circuits (61, 62, 42, 33, 30, 41 Škoda, 41, 20 Škoda, 72), whose window is the circuit itself. The first design\'s hand windows on C, 71, 50, '
  'RA and RA Albert Radouč are gone (review of 17 Dec): C and 71 changed, the others kept their values.',
  '- How a pattern is chosen (second review of 17 Dec, the same for every line): where a single-slot interval passes Step 4 at the rule window with every window '
  'slot exact and is an interval the trips keep, it is typed (bus-sheets.md: a multi-slot row on a long interval only where no simpler interval passes; never every '
@@ -128,7 +126,7 @@ o += ['## Summary', '', f"- 23 licences. {len([k for k in S if k[0] != '_'])} li
  f'- Claims check (`audit-claims.txt`): no real trip within 3 min of two typed slots; no typed slot 13:00-19:00 without a real trip inside its line\'s window; {nout} such '
  'slots outside the windows (the pattern repeating beyond the hours it stands for). The page\'s To check list names those from 12:30 to 18:30; the later ones '
  '(' + ', '.join(m.group(1) + ' ' + m.group(2) for m in __import__('re').finditer(r'^   (\S+) from .*? (1[89]:\d\d)$', cl, 8) if m.group(2) > '18:30') + ') are the same patterns an hour on.',
- f"- The longest stop list has {max(sum(len(g['stops']) - 1 for g in s_['legs']) for k, x in S.items() if k[0] != '_' for s_ in x['sim'])} entries (40 + 41; the limit is 255).", '',
+ f"- The longest stop list has {max(sum(len(g['stops']) - 1 for g in s_['legs']) for k, x in S.items() if k[0] != '_' for s_ in x['sim'])} entries (the limit is 255).", '',
  '## Buses and how busy each line is', '', 'Model: departures an hour of the Simutrans line, both ends together. Peak: real departures an hour of the whole public line, both directions, in its busiest two hours of 13:00-18:00.', '',
  '| Simutrans line | Every | Buses | Model / h | Peak / h | Longest leg, min |', '|---|---|---|---|---|---|']
 o += [f"| {b['sim']} | {b['every']} | {b['buses']} | {b['model']:g} | {b['peak']:g} (from {b['peak_from']}) | {b['minutes']} |" for b in B.values()]
@@ -144,7 +142,7 @@ o += ['## Buses that change line', '',
  '| 70 ⇄ 20 | Josefův Důl | 70 arrives 13:56 and 16:46, 20 leaves 13:57 and 16:47 (70 next leaves 17:20, 20 had no bus there); 20 arrives 17:20, 70 leaves 17:20 '
  '(and 5:20/5:20 in the morning). Both ways in the afternoon. | No: 20 and 70 typed apart, simplified on the owner\'s word (21 Dec 2026). |',
  '| 40 → 41 → 40 | autobusové stanoviště / Václava Klementa | 40 arrives 12:18, 41 leaves 12:20 (40 next leaves 13:47, 41 had arrived last at 8:20); evening '
- '20:16 / 20:20; 41 back 15:20, 40 leaves Václava Klementa 15:32. Every shift change. | Yes: 40 + 41, 1 bus. |',
+ '20:16 / 20:20; 41 back 15:20, 40 leaves Václava Klementa 15:32. Every shift change. | No: 40 and 41 typed apart, simplified on the owner\'s word (21 Dec 2026). |',
  '| B → 34 | autobusové stanoviště | B arrives :24 and 34 leaves :30, 7 of 7 (national scan: 6 of 6). The first afternoon 34 (12:30) has no 34 arrival before '
  'it, only B at 12:24, and the last 34 (18:30) ends at Sahara náměstí. But 34\'s own bus also arrives at :24 for every later :30, and B\'s two buses wait :24 to :15 '
  'all morning when 34 does not run; the bus count is 3 either way (B 2 + 34 1, or one every-60 circuit B + 34 of 3). | No, two lines; B + 34 as one circuit '
@@ -170,7 +168,7 @@ for L, x in S.items():
 o += ['## Left out', ''] + [f"- {CF['line_labels'].get(k, k)}: {v}" for k, v in CF['unmodelled'].items()] + ['',
  '## Found in the data', '', '- H runs on every workday by its codes, but its own timetable note says it runs only on extraliga match days; it is treated as an event line.',
  '- 80 carries school-holiday exceptions (29 Jun - 31 Aug 2026, 29-30 Oct, 16 Nov, 23-31 Dec ...): a school line, mornings only.',
- '- The plan counted 21 lines; the scope has 23 (H and 80, two trips each, are the two extra). 19 are modelled: 20 and 72 as parts of 70\'s buses, 40 as part of 40 + 41.', '',
+ '- The plan counted 21 lines; the scope has 23 (H and 80, two trips each, are the two extra). 19 are modelled, each on its own card.', '',
  '## Review of 17 Dec, what changed', '',
  '- C: every 30 (hand window 12:30-15:30) → every 120 with :25 / :55 / 1:25 at the rule window; every 60 at :25 on To check.',
  '- 71: every 30, 2 buses (hand window 14:30-16:30) → every 480 with the eight loops 13:36-18:04, 2 buses; every 60 at :24, 1 bus, on To check.',

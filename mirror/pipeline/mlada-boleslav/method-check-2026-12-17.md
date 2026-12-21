@@ -6,14 +6,14 @@ Mladá Boleslav is a small-town network: every line is read over the whole day a
 
 ## Summary
 
-- 23 licences. 19 lines are modelled on 18 cards as 21 Simutrans lines, 27 buses; 31, 73, 80 and H are left out (Left out on the page).
-- 49 timed legs: 46 pass Step 4, 3 do not: 62 FEWER, 70 EMPTY, 70 EMPTY (62: its two counter-direction loops, a variant in the other stop order, listed on the card); explained under the lines.
-- Model hours: every line runs at its rule anchor (lib.line_anchor) except where noted: 60 (anchor 16:00 set by hand, the part-trips rule) and the every-480 circuits (61, 62, 42, 33, 30, 40 + 41, 41, 20 Škoda, 72), whose window is the circuit itself. The first design's hand windows on C, 71, 50, RA and RA Albert Radouč are gone (review of 17 Dec): C and 71 changed, the others kept their values.
+- 23 licences. 19 lines are modelled on 19 cards as 22 Simutrans lines, 28 buses; 31, 73, 80 and H are left out (Left out on the page).
+- 45 timed legs: 41 pass Step 4, 4 do not: 62 FEWER, 40 EMPTY, 70 EMPTY, 70 EMPTY (62: its two counter-direction loops, a variant in the other stop order, listed on the card); explained under the lines.
+- Model hours: every line runs at its rule anchor (lib.line_anchor) except where noted: 60 (anchor 16:00 set by hand, the part-trips rule) and the every-480 circuits (61, 62, 42, 33, 30, 41 Škoda, 41, 20 Škoda, 72), whose window is the circuit itself. The first design's hand windows on C, 71, 50, RA and RA Albert Radouč are gone (review of 17 Dec): C and 71 changed, the others kept their values.
 - How a pattern is chosen (second review of 17 Dec, the same for every line): where a single-slot interval passes Step 4 at the rule window with every window slot exact and is an interval the trips keep, it is typed (bus-sheets.md: a multi-slot row on a long interval only where no simpler interval passes; never every 480 where the trips have a shorter interval): A, B, C (every 60 at :25), RA, RA Albert Radouč, 34, 50 (every 60), 60 (every 45); RB's two slots an hour are its real :05 / :45 and :10 / :30. Where none does, the bus is typed as it runs, every 480: every real departure of the leg in the model window is on a slot (62: not its two loops the other way round, a variant), no slot 13:00-19:00 is without a bus, the row needs no more buses than the real line, and among such rows the most exact over the day wins (71, 61, 62, 42, 33, 30 and the joint circuits). For 61, 62, 42, 33 and 30 a single-slot interval exact in the window exists only because the window holds one or two of their departures; none is an interval the trips keep: at most 4 of a leg's trips of the day are on it (61 every 80 at :05 out, 4 of 12, with 13:25 and 14:45 empty; 61 back nothing beyond 1 of 11; 62 2, 42 and 33 1), against 14 of 20 for C and 8 of 12 out and 5 of 6 back for 50, the same interval exact both ways.
 - Coverage: 121 stops served 13:00-19:00, 120 on a line; exception: Mladá Boleslav, zimní stadion (only H, ice-hockey match days).
 - branch_check: two legs read at a midpoint (50 core_to Vinec, dolní část; 33 core_to Na výstavišti), both ok. path_check: 50 (12:59), 61 (13:10, 14:15). passing_check: ONE WAY on 60 and 30. All explained under their lines.
-- Claims check (`audit-claims.txt`): no real trip within 3 min of two typed slots; no typed slot 13:00-19:00 without a real trip inside its line's window; 29 such slots outside the windows (the pattern repeating beyond the hours it stands for). The page's To check list names those from 12:30 to 18:30; the later ones (50 18:59, 70 18:42) are the same patterns an hour on.
-- The longest stop list has 206 entries (40 + 41; the limit is 255).
+- Claims check (`audit-claims.txt`): no real trip within 3 min of two typed slots; no typed slot 13:00-19:00 without a real trip inside its line's window; 32 such slots outside the windows (the pattern repeating beyond the hours it stands for). The page's To check list names those from 12:30 to 18:30; the later ones (50 18:59, 70 18:42) are the same patterns an hour on.
+- The longest stop list has 119 entries (the limit is 255).
 
 ## Buses and how busy each line is
 
@@ -36,7 +36,8 @@ Model: departures an hour of the Simutrans line, both ends together. Peak: real 
 | 42 | 480 | 1 | 1 | 2 (from 14:00) | 32 |
 | 33 | 480 | 1 | 0.75 | 1.5 (from 13:00) | 17 |
 | 30 | 480 | 1 | 0.38 | 1.5 (from 15:10) | 67 |
-| 40 + 41 | 480 | 1 | 1.62 | 2.5 (from 13:40) | 46 |
+| 40 | 60 | 1 | 2 | 1.5 (from 15:20) | 46 |
+| 41 Škoda | 480 | 1 | 0.5 | 2.5 (from 13:40) | 44 |
 | 41 | 480 | 1 | 0.5 | 2.5 (from 13:40) | 24 |
 | 70 | 60 | 2 | 2 | 2.5 (from 15:30) | 35 |
 | 20 | 120 | 1 | 1 | 2.5 (from 13:40) | 19 |
@@ -53,7 +54,7 @@ Evidence available: no DPMB version has a Navaznosti table, there is no course n
 |---|---|---|---|
 | 70 → 72 → 70 | Hrdlořezy, u kapličky | 70 arrives 12:49, 72 leaves 12:52 and 70 has no departure there until 15:02; 72 arrives 14:47, 70 leaves 15:02. Evening the same (70 in 20:44, 72 out 20:47), morning 72 → 70 at 5:42/5:47 and 6:12/6:15. Each shift change, every 480. | No: 70 and 72 typed apart, simplified on the owner's word (21 Dec 2026). |
 | 70 ⇄ 20 | Josefův Důl | 70 arrives 13:56 and 16:46, 20 leaves 13:57 and 16:47 (70 next leaves 17:20, 20 had no bus there); 20 arrives 17:20, 70 leaves 17:20 (and 5:20/5:20 in the morning). Both ways in the afternoon. | No: 20 and 70 typed apart, simplified on the owner's word (21 Dec 2026). |
-| 40 → 41 → 40 | autobusové stanoviště / Václava Klementa | 40 arrives 12:18, 41 leaves 12:20 (40 next leaves 13:47, 41 had arrived last at 8:20); evening 20:16 / 20:20; 41 back 15:20, 40 leaves Václava Klementa 15:32. Every shift change. | Yes: 40 + 41, 1 bus. |
+| 40 → 41 → 40 | autobusové stanoviště / Václava Klementa | 40 arrives 12:18, 41 leaves 12:20 (40 next leaves 13:47, 41 had arrived last at 8:20); evening 20:16 / 20:20; 41 back 15:20, 40 leaves Václava Klementa 15:32. Every shift change. | No: 40 and 41 typed apart, simplified on the owner's word (21 Dec 2026). |
 | B → 34 | autobusové stanoviště | B arrives :24 and 34 leaves :30, 7 of 7 (national scan: 6 of 6). The first afternoon 34 (12:30) has no 34 arrival before it, only B at 12:24, and the last 34 (18:30) ends at Sahara náměstí. But 34's own bus also arrives at :24 for every later :30, and B's two buses wait :24 to :15 all morning when 34 does not run; the bus count is 3 either way (B 2 + 34 1, or one every-60 circuit B + 34 of 3). | No, two lines; B + 34 as one circuit is on the page's To check (review of 17 Dec): nothing shows which bus takes the :30. |
 | B → 62 | autobusové stanoviště | 12:24/12:25, 13:24/13:25: 62 has its own bus back at 12:57 and 13:06. | No: two trips, chance. |
 | 31 → 62, 33 → 62, 73 → 34, 41 → 34, 20 → 61 | autobusové stanoviště | One or two trips each, at the :24-:30 pulse. | No. |
@@ -180,32 +181,26 @@ RB: Forum :05 :45, OLYMPIA :10 :30 all day (35 of 35 exact each way). Two buses,
 - **30**, every 480, 1 bus, window 12:30-16:40
   - Dolní Stakory → Dolní Stakory: ok; slots 12:51 14:01 15:19, real 12:51 14:01 15:19; exact / within 3 / all 3 / 3 / 3; 67 min; typed 230 300 378
 
+### 40 40 Autobusové stanoviště-Na Sahaře-Autobusové stanoviště
+
+40 on its own card, every 60 at :32 from Václava Klementa (the real 8:32-11:32, 15:32, 18:32-21:32), All off at autobusové stanoviště and 2 min empty to Václava Klementa as B, 1 bus. Off the pattern: 13:47, 16:24 (round to Václava Klementa) and 17:12; typed slots 12:32, 13:32, 14:32, 16:32 and 17:32 have no real 40 (the bus runs 41 at 12:20-15:20). 3 buses for 40 and 41 against 2.
+
+- **40**, every 60, 1 bus, window 15:30-17:30
+  - Mladá Boleslav, Václava Klementa → Mladá Boleslav, autobusové stanoviště: EMPTY; slots 15:32 16:32(-), real 15:32 17:12; exact / within 3 / all 8 / 8 / 10; 46 min; typed 31
+  - Mladá Boleslav, autobusové stanoviště → Mladá Boleslav, Václava Klementa: not timed (empty, no stops on the way, 2 min)
+
 ### 41 41 Zalužany-Sahara,náměstí
 
-40 + 41, see Buses that change line. The bus of 40 runs 41 at the shift change, every 480 is the real period (12:20 and 20:20 out, 14:10 and 22:10 back at Škoda Hala M8; 40 at 11:32 and 19:32). Run apart (each line's own trips, real turns, empty runs between the town stops at real running times; the fewest chains that run them all), 40 and this 41 bus need 1 + 1 = 2 buses, together 1: the card says so. The second 41 bus (13:53 / 14:20, 15:38 / 16:04, 2 each way, school days only) runs exactly the stop sequences of the typed 41 legs (12:20 and 14:56), so it is that leg's own departures, not a variant: Step 4 failed (FEWER) on both 41 legs with it listed, and a passing pattern exists, so it is Simutrans line 41, every 480, 1 bus (method v4: if a passing pattern exists, use it); leaving it off (1 bus fewer) is on To check. 62's two counter-direction loops are different: they run the loop in the other stop order, a variant whose stops are all on 62. 40's 13:47 is a third bus (40 + 41 is at Škoda Hala M8 then): off the pattern, its stops all on 40 + 41.
+Simplified on the owner's word (21 Dec 2026, after 20 + 70 + 72). Until then the bus of 40 ran 41 at the shift change as one 480 circuit (40 + 41, 1 bus; see Buses that change line). Now 41 Škoda is its own line every 480 (12:20 out, 14:10 back at Škoda Hala M8, exact into 20:20 / 22:10), 1 bus, and the second 41 bus (13:53 / 14:20, 15:38 / 16:04, school days) stays Simutrans line 41, every 480, 1 bus (leaving it off is on To check).
 
-- **40 + 41**, every 480, 1 bus, window 12:00-20:20
+- **41 Škoda**, every 480, 1 bus, window 12:00-15:30
   - Mladá Boleslav, autobusové stanoviště → Mladá Boleslav, Sahara náměstí: ok; slots 12:20, real 12:20; exact / within 3 / all 2 / 2 / 2; 24 min; typed 199
   - Mladá Boleslav, Sahara náměstí → Kosmonosy, Škoda Hala M8: ok; slots 12:46, real 12:46; exact / within 3 / all 2 / 2 / 2; 44 min; typed 225
   - Kosmonosy, Škoda Hala M8 → Mladá Boleslav, Sahara náměstí: ok; slots 14:10, real 14:10; exact / within 3 / all 3 / 3 / 3; 44 min; typed 309
   - Mladá Boleslav, Sahara náměstí → Mladá Boleslav, autobusové stanoviště: ok; slots 14:56, real 14:56; exact / within 3 / all 1 / 1 / 2; 24 min; typed 355
-  - Mladá Boleslav, autobusové stanoviště → Mladá Boleslav, Václava Klementa: not timed (empty, no stops on the way, 2 min)
-  - Mladá Boleslav, Václava Klementa → Mladá Boleslav, autobusové stanoviště: ok; slots 15:32, real 13:47 15:32; exact / within 3 / all 1 / 1 / 3; 46 min; typed 391
-  - Mladá Boleslav, autobusové stanoviště → Mladá Boleslav, Václava Klementa: not timed (empty, no stops on the way, 2 min)
-  - Mladá Boleslav, Václava Klementa → Mladá Boleslav, Václava Klementa: ok; slots 16:24, real 16:24; exact / within 3 / all 1 / 1 / 1; 46 min; typed 443
-  - Mladá Boleslav, Václava Klementa → Mladá Boleslav, autobusové stanoviště: ok; slots 17:12, real 17:12; exact / within 3 / all 1 / 1 / 3; 46 min; typed 11
-  - Mladá Boleslav, autobusové stanoviště → Mladá Boleslav, Václava Klementa: not timed (empty, no stops on the way, 2 min)
-  - Mladá Boleslav, Václava Klementa → Mladá Boleslav, autobusové stanoviště: ok; slots 18:32, real 18:32; exact / within 3 / all 2 / 2 / 2; 44 min; typed 91
-  - Mladá Boleslav, autobusové stanoviště → Mladá Boleslav, Václava Klementa: not timed (empty, no stops on the way, 2 min)
-  - Mladá Boleslav, Václava Klementa → Mladá Boleslav, autobusové stanoviště: ok; slots 19:32, real 19:32; exact / within 3 / all 2 / 2 / 2; 44 min; typed 151
 - **41**, every 480, 1 bus, window 13:30-16:30
   - Mladá Boleslav, autobusové stanoviště → Mladá Boleslav, Sahara náměstí: ok; slots 13:53 15:38, real 13:53 15:38; exact / within 3 / all 2 / 2 / 3; 24 min; typed 292 397
   - Mladá Boleslav, Sahara náměstí → Mladá Boleslav, autobusové stanoviště: ok; slots 14:20 16:04, real 14:20 16:04; exact / within 3 / all 2 / 2 / 3; 24 min; typed 319 423
-
-### 40 40 Autobusové stanoviště-Na Sahaře-Autobusové stanoviště
-
-On the 40 + 41 card.
-
 
 ### 70 70 Komenského náměstí-Hrdlořezy,u kapličky
 
@@ -236,8 +231,8 @@ Its own card: every 480, see 70.
 
 ## Left out
 
-- 31: Shift line to the Škoda plants, two buses at each shift change (Václava Klementa 13:04 to Kosmonosy, Škoda 14. brána and 13:11 to SAS Autosystemtechnik, back 14:05 and 14:13; the same at 5:00 and 21:00). Every stop is on 40 + 41 (Škoda Hala M8, 14. brána), 72 (SAS, Plazy, průmyslová, ŠKODA Parts Center), 30 and B.
-- 73: Shift trips autobusové stanoviště 13:27 to Bezděčín, Industry Park, back 14:11 (also 5:10, 21:27, 22:10). Every stop is on 42 (Industry Park, CTP) and 40 + 41.
+- 31: Shift line to the Škoda plants, two buses at each shift change (Václava Klementa 13:04 to Kosmonosy, Škoda 14. brána and 13:11 to SAS Autosystemtechnik, back 14:05 and 14:13; the same at 5:00 and 21:00). Every stop is on 41 (Škoda Hala M8, 14. brána), 72 (SAS, Plazy, průmyslová, ŠKODA Parts Center), 30 and B.
+- 73: Shift trips autobusové stanoviště 13:27 to Bezděčín, Industry Park, back 14:11 (also 5:10, 21:27, 22:10). Every stop is on 42 (Industry Park, CTP), 40 and 41.
 - 80: School trips, two in the morning (Havlíčkova FOKY 7:16 and 7:26 to Dukelská škola), school days only.
 - H: Only on extraliga match days of the ice-hockey club (its own timetable note): Modrá hvězda 16:45 to the zimní stadion, back 10 minutes after the match. The zimní stadion stop has no other line.
 
@@ -245,7 +240,7 @@ Its own card: every 480, see 70.
 
 - H runs on every workday by its codes, but its own timetable note says it runs only on extraliga match days; it is treated as an event line.
 - 80 carries school-holiday exceptions (29 Jun - 31 Aug 2026, 29-30 Oct, 16 Nov, 23-31 Dec ...): a school line, mornings only.
-- The plan counted 21 lines; the scope has 23 (H and 80, two trips each, are the two extra). 19 are modelled: 20 and 72 as parts of 70's buses, 40 as part of 40 + 41.
+- The plan counted 21 lines; the scope has 23 (H and 80, two trips each, are the two extra). 19 are modelled, each on its own card.
 
 ## Review of 17 Dec, what changed
 

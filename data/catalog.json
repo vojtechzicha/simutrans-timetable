@@ -6103,7 +6103,7 @@
    "region": "Středočeský kraj",
    "kind": "kraj",
    "planId": "mlada-boleslav",
-   "summary": "The town buses of Dopravní podnik Mladá Boleslav, new design. 21 Simutrans lines, 27 buses needed.",
+   "summary": "The town buses of Dopravní podnik Mladá Boleslav, new design. 22 Simutrans lines, 28 buses needed.",
    "pipeline": "pipeline/kraj",
    "build": "python3 mlada-boleslav/scripts/run.py --audits; python3 -I kraj/roster.py mlada-boleslav registers/STC/2026-12-17; python3 kraj/mlada-boleslav_spec.py --force; python3 kraj/build.py mlada-boleslav; python3 kraj/check.py mlada-boleslav; python3 kraj/mlada-boleslav_check.py",
    "vehicleDay": "seznam-autobusu.cz records up to 17 Dec 2026",

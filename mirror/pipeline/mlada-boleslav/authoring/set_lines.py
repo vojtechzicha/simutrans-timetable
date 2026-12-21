@@ -188,25 +188,27 @@ line(CUR, [DS, 'Řepov', VK, MB + 'Na Radouči', MB + 'Modrá hvězda'],
      leg(DS, DS, ['12:51', '14:01', '15:19'], sp=19), window=['12:30', '16:40']))
 
 # ------------------------------------------------------------------------------------------------ buses that change number
-CUR = L['41']; L40 = L['40']
-line(CUR, [AS, NV, MB + 'Podolec', MB + 'Dubce', SA, MB + 'Boleslavská', M8],
- 'The bus of 40 runs 41 at the Škoda shift change: 40 comes in at autobusové stanoviště 12:18 and leaves as 41 at 12:20 to Sahara náměstí, on to '
- 'Kosmonosy, Škoda Hala M8 at 12:46, back at 14:10, Sahara náměstí 14:56 to autobusové stanoviště 15:20, and from Václava Klementa 15:32 as 40 again '
- '(evening: 40 in 20:16, 41 out 20:20, Škoda Hala M8 22:10). 40 is a one-way loop from Václava Klementa by Kaufland, 9. května u parkoviště, Dubce, '
- 'Letecké muzeum and Sahara náměstí back to autobusové stanoviště, 44 to 46 minutes. Run apart, 40 and this 41 bus would need 2 buses (1 each); '
- 'as one line they need 1. A second 41 bus runs autobusové stanoviště 13:53 and 15:38 to Sahara náměstí and back 14:20 and 16:04 (school days only), '
- 'by the same road: Simutrans line 41, 1 bus. Off the pattern: the 40 at 13:47 (its stops are on 40 + 41).',
- sim('40 + 41', 480, 'One bus: 41 autobusové stanoviště 12:20 – Sahara náměstí 12:46 – Škoda Hala M8, back 14:10 – Sahara náměstí 14:56 – '
-     'autobusové stanoviště; then 40 from Václava Klementa 15:32, 16:24 (round to Václava Klementa), 17:12, 18:32, 19:32, and again 41 at 20:20. '
-     'Each autobusové stanoviště before Václava Klementa is an All off stop: the bus goes on empty. 1 bus.',
-     leg(AS, SA, '12:20', sp=7), leg(SA, M8, '12:46', sp=10, lay=1), leg(M8, SA, '14:10', sp=9), leg(SA, AS, '14:56', sp=12, lay=1), e(AS, VK, 2),
-     leg8(L40, VK, AS, '15:32', sp=11), e(AS, VK, 2), leg8(L40, VK, VK, '16:24', sp=13), leg8(L40, VK, AS, '17:12', sp=15, lay=1), e(AS, VK, 2),
-     leg8(L40, VK, AS, '18:32', sp=17), e(AS, VK, 2), leg8(L40, VK, AS, '19:32', sp=19), window=['12:00', '20:20']),
+CUR = L['40']
+line(CUR, [VK, MB + 'Kaufland', MB + 'Dubce', SA, AS],
+ 'A one-way loop from Václava Klementa by Kaufland, 9. května u parkoviště, Dubce, Letecké muzeum and Sahara náměstí to autobusové stanoviště, '
+ '44 to 46 minutes, about once an hour (Václava Klementa :32 from 8:32 to 11:32 and 18:32 to 21:32; in the afternoon 13:47, 15:32, 16:24, 17:12; '
+ 'the 16:24 comes back round to Václava Klementa).',
+ sim('40', 60, 'Every 60, 1 bus: Václava Klementa :32 – Kaufland – Dubce – Sahara náměstí – autobusové stanoviště, 46 minutes; autobusové stanoviště '
+     'is an All off stop and the bus goes on empty to Václava Klementa (simplified on the owner\'s word: in the afternoon the real bus leaves at '
+     'uneven minutes and at the Škoda shift change runs on as 41).', leg(VK, AS, '15:32', sp=11), e(AS, VK, 2)))
+
+CUR = L['41']
+line(CUR, [AS, NV, MB + 'Podolec', SA, MB + 'Boleslavská', M8],
+ 'autobusové stanoviště – Na výstavišti – Podolec – Sahara náměstí, 24 minutes. At the Škoda shift change a bus runs on to Kosmonosy, Škoda Hala '
+ 'M8: autobusové stanoviště 12:20, Sahara náměstí 12:46, back from Škoda Hala M8 14:10 (also 20:20 / 22:10 and early mornings). On school days a '
+ 'second bus runs autobusové stanoviště 13:53 and 15:38 to Sahara náměstí and back 14:20 and 16:04.',
+ sim('41 Škoda', 480, 'autobusové stanoviště 12:20 – Sahara náměstí 12:46 – Škoda Hala M8, back 14:10 – Sahara náměstí 14:56 – autobusové '
+     'stanoviště. Every 8 hours, at the shift changes. 1 bus.',
+     leg(AS, SA, '12:20', sp=7), leg(SA, M8, '12:46', sp=10, lay=1), leg(M8, SA, '14:10', sp=9), leg(SA, AS, '14:56', sp=12, lay=1),
+     window=['12:00', '15:30']),
  sim('41', 480, 'The second 41 bus: autobusové stanoviště 13:53 and 15:38 to Sahara náměstí, 24 minutes; back 14:20 and 16:04, 24 minutes. '
      'School days only. 1 bus.',
      leg(AS, SA, ['13:53', '15:38'], sp=15), leg(SA, AS, ['14:20', '16:04'], sp=16, lay=2), window=['13:30', '16:30']))
-CUR = L40
-line(CUR, [VK, AS, SA], 'On the card of 40 + 41: the bus of 40 also runs 41 at the Škoda shift change.')
 
 CUR = L['70']
 line(CUR, [KN, VK, MB + 'Havlíčkova FOKY', 'Kosmonosy, náměstí', MB + 'Nad Debří', JD, HR],
@@ -240,10 +242,10 @@ c['roster_pin'] = {'A': ['5SJ 9712', '6SM 0934', '6ST 7647'], 'B': ['6SM 0328', 
 
 c['unmodelled'] = {
  L['31']: 'Shift line to the Škoda plants, two buses at each shift change (Václava Klementa 13:04 to Kosmonosy, Škoda 14. brána and 13:11 to SAS '
-          'Autosystemtechnik, back 14:05 and 14:13; the same at 5:00 and 21:00). Every stop is on 40 + 41 (Škoda Hala M8, 14. brána), 72 (SAS, '
+          'Autosystemtechnik, back 14:05 and 14:13; the same at 5:00 and 21:00). Every stop is on 41 (Škoda Hala M8, 14. brána), 72 (SAS, '
           'Plazy, průmyslová, ŠKODA Parts Center), 30 and B.',
  L['73']: 'Shift trips autobusové stanoviště 13:27 to Bezděčín, Industry Park, back 14:11 (also 5:10, 21:27, 22:10). Every stop is on 42 (Industry Park, '
-          'CTP) and 40 + 41.',
+          'CTP), 40 and 41.',
  L['80']: 'School trips, two in the morning (Havlíčkova FOKY 7:16 and 7:26 to Dukelská škola), school days only.',
  L['H']: 'Only on extraliga match days of the ice-hockey club (its own timetable note): Modrá hvězda 16:45 to the zimní stadion, back 10 minutes after the '
          'match. The zimní stadion stop has no other line.'}
@@ -258,7 +260,7 @@ c['owner_checks'] = [
   'every 72 (13:28, 14:40, 15:52, 17:04, 18:16), 1 bus: 17:04 exact and 15:52 2 minutes before the real 15:54; the 14:14, 14:54, 15:24, 16:24 and 18:04 '
   'have no slot, and 13:28, 14:40 and 18:16 have no real loop.'],
  [L['41'], 'The second 41 bus (autobusové stanoviště 13:53 and 15:38, Sahara náměstí 14:20 and 16:04, school days) is its own Simutrans line 41, 1 bus.',
-  'leave these four trips off: 1 bus fewer; their stops are all on 40 + 41.'],
+  'leave these four trips off: 1 bus fewer; their stops are all on 41 Škoda.'],
  ['B + 34', 'Typed as two lines (B 2 buses, 34 1 bus). B comes in at autobusové stanoviště at :24 and 34 leaves at :30 every hour '
   '12:30-18:30; the first 34 of the afternoon (12:30) has no 34 bus coming in before it, only B at 12:24. 34\'s own bus also comes in at :24.',
   'B + 34 as one circuit (Václava Klementa :15 as B, autobusové stanoviště :30 as 34, Sahara náměstí :00 back, then empty to Václava Klementa), '

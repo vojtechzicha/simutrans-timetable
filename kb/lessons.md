@@ -911,3 +911,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   now reads `roster_pin` {Simutrans line: [plates]} from the sheet's config.json (written by `authoring/set_lines.py`) and keeps those buses out of the matching and the
   same-licence reshuffle; Mladá Boleslav pins A, B, C, RA, RA Albert Radouč and RB as published when built. Before publishing a
   redesign, `git fetch` and rerun `pnpm built <sheet> --changed`: the marks can arrive while you work.
+- **21 Dec:** "yes" to simplifying Mladá Boleslav 40 + 41 the same way (not built) → 40 on its own card every 60 at :32 from Václava
+  Klementa, All off at autobusové stanoviště and 2 min empty back as B, 1 bus (8 of 10 real departures exact; 16:32 has no real bus);
+  41 Škoda every 480 (12:20 out, 14:10 back at Škoda Hala M8), 1 bus; the school-day 41 unchanged. 3 buses against 2. No line on the
+  sheet changes number now (`JOINT` empty); the pins kept A, B, C, RA, RB on their buses, only unbuilt cards got other recorded buses.
