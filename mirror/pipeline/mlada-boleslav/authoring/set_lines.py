@@ -211,10 +211,10 @@ line(CUR, [VK, AS, SA], 'On the card of 40 + 41: the bus of 40 also runs 41 at t
 CUR = L['70']
 line(CUR, [KN, VK, MB + 'Havlíčkova FOKY', 'Kosmonosy, náměstí', MB + 'Nad Debří', JD, HR],
  '70 runs from Komenského náměstí through Kosmonosy and Josefův Důl to Hrdlořezy, about once an hour at uneven minutes (Komenského náměstí 12:15, 13:30, '
- '15:40, 16:20, 17:05, 18:20, 19:05, 20:15); some trips turn at Josefův Důl. Back from Hrdlořezy by Bradlec and Kosmonosy.',
- sim('70', 60, 'Every 60, 2 buses: Komenského náměstí :05 → Josefův Důl → Hrdlořezy, u kapličky, 34 minutes; back :42, 29 minutes (simplified on the '
+ '15:40, 16:20, 17:05, 18:20, 19:05, 20:15); some trips turn at Josefův Důl.',
+ sim('70', 60, 'Every 60, 2 buses: Komenského náměstí :05 → Josefův Důl → Hrdlořezy, u kapličky, 34 minutes; back :42 the same way, 35 minutes (simplified on the '
      'owner\'s word: the real buses leave at uneven minutes, some turn at Josefův Důl, and at the Škoda shift change they run on as 72 or 20).',
-     leg(KN, HR, '17:05', sp=19), leg(HR, KN, '17:42', sp=24)))
+     leg(KN, HR, '17:05', sp=19), leg(HR, KN, '17:42', sp=12)))
 
 CUR = L['20']
 line(CUR, [MS, MB + 'V rokli', JD, M5],

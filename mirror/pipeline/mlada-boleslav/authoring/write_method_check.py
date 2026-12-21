@@ -89,7 +89,7 @@ R = {
           'the pattern, its stops all on 40 + 41.',
 '265170': 'Simplified on the owner\'s word (21 Dec 2026: "20+70+72 I\'m not doing that, simplify that"). Until then three buses ran the real afternoon '
           'of 20, 70 and 72 as 480 circuits that changed number at Hrdlořezy and Josefův Důl (see Buses that change line). Now each line is typed on its own: '
-          '70 every 60 at :05 from Komenského náměstí to Hrdlořezy (the real 17:05 / 17:42 turn), 2 buses; 20 every 120 Městský stadion :18 / Josefův Důl :36 '
+          '70 every 60 at :05 from Komenského náměstí to Hrdlořezy, back :42 by Josefův Důl (the real 17:05 / 17:42 turn; the road of the 8:42 and 16:22, so Josefův Důl has 70 both ways), 2 buses; 20 every 120 Městský stadion :18 / Josefův Důl :36 '
           '(the real 15:18 / 15:36), 1 bus; 20 Škoda and 72 every 480 at the shift changes, exact, 1 bus each. 5 buses against 3. Step 4: both 70 legs EMPTY '
           '(window slots 16:05, 15:42 and 16:42 have no real 70 to or from Hrdlořezy within 3 min; the real Josefův Důl turns 16:20 and 17:20 are off the '
           'pattern). Off the pattern: 70\'s Josefův Důl trips (Komenského náměstí 13:30, 16:20, 18:20; Josefův Důl 17:20, 18:50) and its other minutes; 20 at '

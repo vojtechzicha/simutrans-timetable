@@ -38,7 +38,7 @@ Model: departures an hour of the Simutrans line, both ends together. Peak: real 
 | 30 | 480 | 1 | 0.38 | 1.5 (from 15:10) | 67 |
 | 40 + 41 | 480 | 1 | 1.62 | 2.5 (from 13:40) | 46 |
 | 41 | 480 | 1 | 0.5 | 2.5 (from 13:40) | 24 |
-| 70 | 60 | 2 | 2 | 2.5 (from 15:30) | 34 |
+| 70 | 60 | 2 | 2 | 2.5 (from 15:30) | 35 |
 | 20 | 120 | 1 | 1 | 2.5 (from 13:40) | 19 |
 | 20 Škoda | 480 | 1 | 0.25 | 2.5 (from 13:40) | 44 |
 | 72 | 480 | 1 | 0.25 | 0.5 (from 13:00) | 40 |
@@ -209,11 +209,11 @@ On the 40 + 41 card.
 
 ### 70 70 Komenského náměstí-Hrdlořezy,u kapličky
 
-Simplified on the owner's word (21 Dec 2026: "20+70+72 I'm not doing that, simplify that"). Until then three buses ran the real afternoon of 20, 70 and 72 as 480 circuits that changed number at Hrdlořezy and Josefův Důl (see Buses that change line). Now each line is typed on its own: 70 every 60 at :05 from Komenského náměstí to Hrdlořezy (the real 17:05 / 17:42 turn), 2 buses; 20 every 120 Městský stadion :18 / Josefův Důl :36 (the real 15:18 / 15:36), 1 bus; 20 Škoda and 72 every 480 at the shift changes, exact, 1 bus each. 5 buses against 3. Step 4: both 70 legs EMPTY (window slots 16:05, 15:42 and 16:42 have no real 70 to or from Hrdlořezy within 3 min; the real Josefův Důl turns 16:20 and 17:20 are off the pattern). Off the pattern: 70's Josefův Důl trips (Komenského náměstí 13:30, 16:20, 18:20; Josefův Důl 17:20, 18:50) and its other minutes; 20 at 12:30, 17:02, 13:57, 16:47; 20 Josefův Důl 14:57 to autobusové stanoviště. The owner's exception; the real-frequency rule stands for the other lines.
+Simplified on the owner's word (21 Dec 2026: "20+70+72 I'm not doing that, simplify that"). Until then three buses ran the real afternoon of 20, 70 and 72 as 480 circuits that changed number at Hrdlořezy and Josefův Důl (see Buses that change line). Now each line is typed on its own: 70 every 60 at :05 from Komenského náměstí to Hrdlořezy, back :42 by Josefův Důl (the real 17:05 / 17:42 turn; the road of the 8:42 and 16:22, so Josefův Důl has 70 both ways), 2 buses; 20 every 120 Městský stadion :18 / Josefův Důl :36 (the real 15:18 / 15:36), 1 bus; 20 Škoda and 72 every 480 at the shift changes, exact, 1 bus each. 5 buses against 3. Step 4: both 70 legs EMPTY (window slots 16:05, 15:42 and 16:42 have no real 70 to or from Hrdlořezy within 3 min; the real Josefův Důl turns 16:20 and 17:20 are off the pattern). Off the pattern: 70's Josefův Důl trips (Komenského náměstí 13:30, 16:20, 18:20; Josefův Důl 17:20, 18:50) and its other minutes; 20 at 12:30, 17:02, 13:57, 16:47; 20 Josefův Důl 14:57 to autobusové stanoviště. The owner's exception; the real-frequency rule stands for the other lines.
 
 - **70**, every 60, 2 buses, window 15:30-17:30
   - Mladá Boleslav, Komenského náměstí → Hrdlořezy, u kapličky: EMPTY; slots 16:05(-) 17:05, real 15:40 17:05; exact / within 3 / all 3 / 3 / 7; 34 min; typed 4
-  - Hrdlořezy, u kapličky → Mladá Boleslav, Komenského náměstí: EMPTY; slots 15:42(-) 16:42(-), real 16:22; exact / within 3 / all 4 / 4 / 8; 29 min; typed 41
+  - Hrdlořezy, u kapličky → Mladá Boleslav, Komenského náměstí: EMPTY; slots 15:42(-) 16:42(-), real 16:22; exact / within 3 / all 4 / 4 / 8; 35 min; typed 41
 
 ### 20 20 Škoda Auto-Městský stadion-Josefův Důl
 

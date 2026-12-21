@@ -904,9 +904,10 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   The third owner's exception after 462 and 664, worded the same on the card ("simplified on the owner's word: …"); the real-frequency
   rule stands. 70 fails Step 4 (EMPTY at 16:05, 15:42, 16:42), listed under To check, no hand window. The shift trips stay: Škoda Hala
   M5 / V17 / M16 are only on 20, SAS and Plazy only on 72 (31 is left out because of them). Splitting a joint card: drop it from
-  `JOINT` in `kraj/mlada-boleslav_spec.py`. The roster rerun moved recorded buses between unbuilt cards (RA, RA Albert Radouč, 20 Škoda).
+  `JOINT` in `kraj/mlada-boleslav_spec.py`. 70's return copies the 8:42 / 16:22 road by Josefův Důl: the 17:42 road skips it, and the coverage
+  line counts stops, not directions. With the pins below, only unbuilt 42 and 71 got other recorded buses.
   While this was being done the owner marked B, C, RA and RB built (d57c526); the rerun roster had swapped the recorded buses of RA
   and RA Albert Radouč (one licence: its longest buses go to the busiest Simutrans line), so `built --changed` showed RA. `kraj/roster.py`
-  now reads `roster_pin` {Simutrans line: [plates]} from the sheet's config.json and keeps those buses out of the matching and the
+  now reads `roster_pin` {Simutrans line: [plates]} from the sheet's config.json (written by `authoring/set_lines.py`) and keeps those buses out of the matching and the
   same-licence reshuffle; Mladá Boleslav pins A, B, C, RA, RA Albert Radouč and RB as published when built. Before publishing a
   redesign, `git fetch` and rerun `pnpm built <sheet> --changed`: the marks can arrive while you work.
