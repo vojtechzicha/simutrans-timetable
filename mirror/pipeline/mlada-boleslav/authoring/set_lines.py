@@ -142,7 +142,7 @@ line(CUR, [MS, MB + 'Staroměstské náměstí', MB + 'Čejetice', PO, MB + 'Jas
 CUR = L['61']
 line(CUR, [AS, MB + 'Jaselská Gymnázium', MB + 'V rokli', MI],
  'One bus, 50 to 80 minutes apart: autobusové stanoviště 12:05, 13:10, 14:15, 15:15, 16:05, 17:25, Michalovice 12:22, 13:38, 14:44, '
- '15:41, 16:31, 17:40. The 13:10 and 14:15 go round by Debř, škola and Debř, u hřbitova (23 minutes instead of 16); those stops are on 62 and the 20 + 70 lines.',
+ '15:41, 16:31, 17:40. The 13:10 and 14:15 go round by Debř, škola and Debř, u hřbitova (23 minutes instead of 16); those stops are on 62, 20 and 70.',
  sim('61', 480, 'autobusové stanoviště – Na výstavišti – Jaselská Gymnázium – V rokli – Podlázky – Michalovice, 14 to 16 minutes each way; the six afternoon '
      'trips each way as they run. 1 bus.',
      leg(AS, MI, ['12:05', '13:10', '14:15', '15:15', '16:05', '17:25'], sp=15), leg(MI, AS, ['12:22', '13:38', '14:44', '15:41', '16:31', '17:40'], sp=12, lay=1),
@@ -208,41 +208,36 @@ line(CUR, [AS, NV, MB + 'Podolec', MB + 'Dubce', SA, MB + 'Boleslavská', M8],
 CUR = L40
 line(CUR, [VK, AS, SA], 'On the card of 40 + 41: the bus of 40 also runs 41 at the Škoda shift change.')
 
-CUR = L['70']; L20, L72 = L['20'], L['72']
-line(CUR, [KN, VK, MB + 'Havlíčkova FOKY', 'Kosmonosy, náměstí', MB + 'Nad Debří', JD, HR, MS, M5, PC],
- '70 runs from Komenského náměstí through Kosmonosy to Josefův Důl or on to Hrdlořezy; 20 from Městský stadion by Jaselská and V rokli to Josefův '
- 'Důl; 72 from Hrdlořezy to ŠKODA Parts Center at the Škoda shift change. The buses change number on the way: at Hrdlořezy 70 comes in at 12:49 and '
- 'leaves as 72 at 12:52, 72 comes back at 14:47 and leaves as 70 at 15:02 (evening: 20:44 in, 72 out 20:47); at Josefův Důl 70 comes in at 13:56 '
- 'and 16:46 and leaves as 20 at 13:57 and 16:47, and 20 comes in at 17:20 and leaves as 70 at 17:20. 20\'s own bus runs to the Škoda halls at the '
- 'shift change (Josefův Důl 12:50 to Škoda Hala M5, back 14:10). Three buses, each its own Simutrans line with its real afternoon as one circuit, '
- 'every 8 hours. Run apart, the same trips would need 5 buses (20: 2, 70: 2, 72: 1). Off the pattern: '
- '70 from Komenského náměstí 19:05 and Hrdlořezy 19:42 (the Hrdlořezy bus after 18:11).',
- sim('70 + 72', 480, 'The Hrdlořezy bus: Komenského náměstí 12:15 as 70 to Hrdlořezy, 12:52 as 72 to ŠKODA Parts Center, back 14:08, from Hrdlořezy '
-     '15:02 as 70, Komenského náměstí 15:40, Hrdlořezy 16:22, Komenského náměstí 17:05, Hrdlořezy 17:42; then again 12:15 + 8 hours = 20:15, as the '
-     'real evening runs. The trips to Hrdlořezy pass Josefův Důl. 1 bus.',
-     leg(KN, HR, '12:15', sp=11), leg8(L72, HR, PC, '12:52', sp=6), leg8(L72, PC, HR, '14:08', sp=9), leg(HR, KN, '15:02', sp=18),
-     leg(KN, HR, '15:40', sp=15), leg(HR, KN, '16:22', sp=20), leg(KN, HR, '17:05', sp=19), leg(HR, KN, '17:42', sp=24), window=['12:00', '18:15']),
- sim('20 + 70', 480, 'A Josefův Důl bus: Komenského náměstí 13:30 as 70 to Josefův Důl, 13:57 as 20 to Městský stadion; Městský stadion 15:18 as 20 '
-     'to Josefův Důl and back at 15:36; Městský stadion 17:02 as 20 to Josefův Důl, 17:20 as 70 to Komenského náměstí, 18:20 as 70 to Josefův Důl and '
-     'back at 18:50. 1 bus.',
-     leg(KN, JD, '13:30', sp=13, notvia=[HR]), leg8(L20, JD, MS, '13:57', sp=12, notvia=[M5], lay=1), leg8(L20, MS, JD, '15:18', sp=15, notvia=[M5]),
-     leg8(L20, JD, MS, '15:36', sp=16, notvia=[M5], lay=0), leg8(L20, MS, JD, '17:02', sp=17, notvia=[M5]),
-     leg(JD, KN, '17:20', sp=22, notvia=[HR], lay=0), leg(KN, JD, '18:20', sp=21, notvia=[HR]), leg(JD, KN, '18:50', sp=26, notvia=[HR]),
-     window=['13:00', '19:20']),
- sim('20 + 70 Škoda', 480, 'The other Josefův Důl bus: Městský stadion 12:30 as 20 to Josefův Důl, 12:50 on to Škoda Hala M5, back 14:10, Josefův Důl '
-     '14:57 to autobusové stanoviště (All off), empty to Komenského náměstí for 70 at 16:20 to Josefův Důl, 16:47 as 20 to Městský stadion. Then again 12:30 + 8 hours = 20:30, as the real evening shift trip runs. 1 bus.',
-     leg8(L20, MS, JD, '12:30', sp=11, notvia=[M5]), leg8(L20, JD, M5, '12:50', sp=10, lay=0), leg8(L20, M5, JD, '14:10', sp=13),
-     leg8(L20, JD, AS, '14:57', sp=14), e(AS, KN, 5), leg(KN, JD, '16:20', sp=17, notvia=[HR]), leg8(L20, JD, MS, '16:47', sp=18, notvia=[M5], lay=1), window=['12:15', '17:10']))
-CUR = L20
-line(CUR, [MS, JD, M5], 'On the card of 70: its buses change number with 70 at Josefův Důl.')
-CUR = L72
-line(CUR, [HR, PC], 'On the card of 70: its bus is 70\'s, which changes number at Hrdlořezy.')
+CUR = L['70']
+line(CUR, [KN, VK, MB + 'Havlíčkova FOKY', 'Kosmonosy, náměstí', MB + 'Nad Debří', JD, HR],
+ '70 runs from Komenského náměstí through Kosmonosy and Josefův Důl to Hrdlořezy, about once an hour at uneven minutes (Komenského náměstí 12:15, 13:30, '
+ '15:40, 16:20, 17:05, 18:20, 19:05, 20:15); some trips turn at Josefův Důl. Back from Hrdlořezy by Bradlec and Kosmonosy.',
+ sim('70', 60, 'Every 60, 2 buses: Komenského náměstí :05 → Josefův Důl → Hrdlořezy, u kapličky, 34 minutes; back :42, 29 minutes (simplified on the '
+     'owner\'s word: the real buses leave at uneven minutes, some turn at Josefův Důl, and at the Škoda shift change they run on as 72 or 20).',
+     leg(KN, HR, '17:05', sp=19), leg(HR, KN, '17:42', sp=24)))
+
+CUR = L['20']
+line(CUR, [MS, MB + 'V rokli', JD, M5],
+ 'Městský stadion – Jaselská – V rokli – Josefův Důl, 18 to 20 minutes, about every two hours (Městský stadion 12:30, 15:18, 17:02; Josefův Důl 13:57, '
+ '15:36, 16:47). At the Škoda shift change a bus runs from Josefův Důl by Městský stadion to the Škoda halls M5, V17 and M16 (12:50, back 14:10; also '
+ '4:50 / 6:10 and 20:50 / 22:10).',
+ sim('20', 120, 'Every 120, 1 bus: Městský stadion :18 in odd hours → Josefův Důl, back :36 (simplified on the owner\'s word: the real trips leave at '
+     'uneven minutes).', leg(MS, JD, '15:18', sp=15, notvia=[M5]), leg(JD, MS, '15:36', sp=16, notvia=[M5], lay=0)),
+ sim('20 Škoda', 480, 'Josefův Důl 12:50 → Městský stadion → Škoda Hala M5, V17, M16 → Škoda Hala M5, 44 minutes; back 14:10, 41 minutes. Every 8 '
+     'hours, at the shift changes. 1 bus.', leg(JD, M5, '12:50', sp=10), leg(M5, JD, '14:10', sp=13)))
+
+CUR = L['72']
+line(CUR, [HR, VK, MB + 'Jičínská', PC],
+ 'Hrdlořezy to ŠKODA Parts Center at the Škoda shift change: Hrdlořezy 12:52, back from ŠKODA Parts Center 14:08 (also 5:02 / 6:08 and 20:47 / 22:08). '
+ 'Early morning and late evening trips to and from Václava Klementa.',
+ sim('72', 480, 'Hrdlořezy, u kapličky 12:52 → Kosmonosy → Václava Klementa → Řepov → ŠKODA Parts Center, 40 minutes; back 14:08, 39 minutes. Every 8 '
+     'hours, at the shift changes. 1 bus.', leg(HR, PC, '12:52', sp=6), leg(PC, HR, '14:08', sp=9)))
 
 c['lines'] = LINES
 
 c['unmodelled'] = {
  L['31']: 'Shift line to the Škoda plants, two buses at each shift change (Václava Klementa 13:04 to Kosmonosy, Škoda 14. brána and 13:11 to SAS '
-          'Autosystemtechnik, back 14:05 and 14:13; the same at 5:00 and 21:00). Every stop is on 40 + 41 (Škoda Hala M8, 14. brána), 70 + 72 (SAS, '
+          'Autosystemtechnik, back 14:05 and 14:13; the same at 5:00 and 21:00). Every stop is on 40 + 41 (Škoda Hala M8, 14. brána), 72 (SAS, '
           'Plazy, průmyslová, ŠKODA Parts Center), 30 and B.',
  L['73']: 'Shift trips autobusové stanoviště 13:27 to Bezděčín, Industry Park, back 14:11 (also 5:10, 21:27, 22:10). Every stop is on 42 (Industry Park, '
           'CTP) and 40 + 41.',

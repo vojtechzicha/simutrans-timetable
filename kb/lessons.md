@@ -897,3 +897,11 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   loop above rested on the line's name; DPMB's timetable PDFs and line map show both B and C end one stop short of where they
   start (C: 9. května u parkoviště, the opposite stop of náměstí Míru, next to Komenského náměstí; B: the bus-station spur off
   Václava Klementa) and the bus waits at the start stand. Look at the operator's map before answering "is it a loop?".
+- **21 Dec:** "then 20+70+72 I'm not doing that, simplify that" (Mladá Boleslav, not built) → the card ran three buses on 480 circuits
+  that changed number at Hrdlořezy and Josefův Důl (146 stop entries). Now three plain cards: 70 every 60 (Komenského náměstí :05 →
+  Hrdlořezy, back :42, the real 17:05 / 17:42 turn), 2 buses; 20 every 120 (Městský stadion :18, Josefův Důl :36, lay 0 as the real
+  15:36 turn, else it needs 2 buses), 1 bus; 20 Škoda and 72 every 480 at the shift changes, exact, 1 bus each: 5 buses against 3.
+  The third owner's exception after 462 and 664, worded the same on the card ("simplified on the owner's word: …"); the real-frequency
+  rule stands. 70 fails Step 4 (EMPTY at 16:05, 15:42, 16:42), listed under To check, no hand window. The shift trips stay: Škoda Hala
+  M5 / V17 / M16 are only on 20, SAS and Plazy only on 72 (31 is left out because of them). Splitting a joint card: drop it from
+  `JOINT` in `kraj/mlada-boleslav_spec.py`. The roster rerun moved recorded buses between unbuilt cards (RA, RA Albert Radouč, 20 Škoda).

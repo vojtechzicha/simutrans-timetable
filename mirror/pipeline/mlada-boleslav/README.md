@@ -30,6 +30,8 @@ Every line is set by hand in `authoring/set_lines.py`; the reasoning per line is
 - The second 41 bus (13:53 / 14:20, 15:38 / 16:04, school days) is Simutrans line 41 on the 40 + 41 card: the same road as the typed 41 legs, and
   Step 4 failed without it (review of 17 Dec 2026).
 - To check (owner choices): C every 120 with three slots (:25 hourly, :55 in even hours); 50 typed as it runs (every 480); 71 every 72 with 1 bus; the second 41 bus left off; B + 34 as one circuit.
-- Buses that change number (timetable evidence, see the method check): 70 + 72 at Hrdlořezy, 20 + 70 at Josefův Důl (two buses), 40 + 41 at
+- 20, 70 and 72 typed apart, each a plain line (owner, 21 Dec 2026: "simplify that"): 70 every 60, 2 buses; 20 every 120 and 20 Škoda every 480, 1 bus each;
+  72 every 480, 1 bus. The real buses change number at Hrdlořezy and Josefův Důl (method check); no longer modelled.
+- Buses that change number (timetable evidence, see the method check): 40 + 41 at
   autobusové stanoviště.
 - Left out: 31 and 73 (shift trips, every stop on other lines), 80 (school trips, mornings), H (ice-hockey match days only).

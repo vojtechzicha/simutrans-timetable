@@ -1,7 +1,7 @@
 """sheets/mlada-boleslav.json: the Mladá Boleslav city page (python3 kraj/mlada-boleslav_spec.py [--force], then python3 kraj/build.py mlada-boleslav).
 The general new_spec.py writes regional groups, trains and recorded-bus wording a city page with no buses yet does not have, so this sheet has
 its own: one group of town-bus cards drawn by adapters/mlada-boleslav.py (spec slug "%mlada-boleslav"), a joint card for lines whose buses change
-number (label "20 + 70 + 72", "40 + 41"), and the sections To check (typed slots 12:30-18:30 with no real bus within 3 minutes), Left out and
+number (label "40 + 41"), and the sections To check (typed slots 12:30-18:30 with no real bus within 3 minutes), Left out and
 Buses (the count per Simutrans line, for handing out the buses)."""
 import json, os, re, sys, html
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE); F = os.path.join(PIPE, 'mlada-boleslav')
@@ -10,10 +10,10 @@ hm = lambda t: '%d:%02d' % (t // 60 % 24, t % 60)
 ld = lambda p: json.load(open(p, encoding='utf-8'))
 CF = ld(os.path.join(F, 'config.json')); S = ld(os.path.join(F, 'data', 'derived', 'schedule.json')); COV = S.pop('_coverage')
 C = ld(os.path.join(F, 'data', 'derived', 'line_class.json')); lab = CF['line_labels']
-JOINT = {'265170': '20 + 70 + 72', '265141': '40 + 41'}           # host line: the card's name (the other lines have no card of their own)
+JOINT = {'265141': '40 + 41'}           # host line: the card's name (the other lines have no card of their own)
 order = lambda L: (not lab[L].isalpha(), int(re.sub(r'\D', '', lab[L]) or 0) if not lab[L].isalpha() else 0, lab[L])
 cards = []
-for L in sorted((L for L, x in S.items() if x['sim']), key=lambda L: order(L) if L != '265170' else order('265120')):
+for L in sorted((L for L, x in S.items() if x['sim']), key=order):
     cards.append(['%mlada-boleslav', 'l-' + L, {'label': JOINT[L]} if L in JOINT else {}])
 groups = [dict(id='town', label='Town', title='Town buses', mode='town', cards=cards)]
 # To check: every typed departure 12:30-18:30 with no real departure of its leg within 3 min
@@ -47,7 +47,7 @@ for c in cards:
 sections.append(dict(id='buses', nav='Buses', html=f'<h2 id="buses">Buses</h2><p class="sub">All lines are run by Dopravní podnik Mladá Boleslav. '
     f'{tot} buses for {sum(len(S[c[1][2:]]["sim"]) for c in cards)} Simutrans lines; which buses is not settled yet.</p><div class="types"><table class="tlist"><thead><tr>'
     f'<th>Card</th><th>Simutrans line</th><th class="n">Every</th><th class="n">Buses</th></tr></thead><tbody>{rows}</tbody></table></div>'))
-nlines = len(S)                                                   # lines on the cards (20, 40 and 72 on joint cards)
+nlines = len(S)                                                   # lines on the cards (40 on the joint card)
 spec = dict(slug='mlada-boleslav', page_title='Mladá Boleslav', output='Mladá Boleslav.html', title='Mladá Boleslav',
             eyebrow='Středočeský kraj · town buses · timetable of Tuesday 15 Dec 2026 · buses as recorded on seznam-autobusu.cz up to 17 Dec 2026',
             lede=f'The town buses of Mladá Boleslav, Dopravní podnik Mladá Boleslav: {nlines} lines on {len(cards)} cards.',

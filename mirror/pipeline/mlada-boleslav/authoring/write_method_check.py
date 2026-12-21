@@ -65,7 +65,7 @@ R = {
           'and A. passing_check ONE WAY at Čejetice, hřiště: these part-trips, named on the card.',
 '265161': '61: one bus, 6 trips each way 12:05-17:40 with gaps of 50 to 80 min. Every 60 fails Step 4 (:05 and :15 each leave a window slot 10 min off); '
           'every 480 with the six real minutes each way passes and is exact, 1 bus (14 min out, the 17:25 trip; 1-min turn at Michalovice 17:39/17:40 as real). '
-          'path_check: the 13:10 and 14:15 go round by Debř, škola and u hřbitova (named on the card; those stops are on 62 and 20 + 70).',
+          'path_check: the 13:10 and 14:15 go round by Debř, škola and u hřbitova (named on the card; those stops are on 62, 20 and 70).',
 '265162': '62: a 41-minute loop from autobusové stanoviště, 12:25, 13:25, 14:40, 15:35, 16:45, 17:55, 19:05, plus 12:15 and 14:05 the other way round on a '
           'second bus. School days only. No interval: every 72 fits 15:35-19:05 within 4 min but misses 13:25 and 14:40 by 16 and 19 min in the busiest two '
           'hours. Every 480 with the seven loops, exact, 1 bus. Step 4 FEWER: 7 slots against 9 real departures; the two missing are the counter-direction '
@@ -78,7 +78,7 @@ R = {
           'are off the pattern. branch_check: the 13:55 is the "path" trip (ends one stop short), fine. Laurinova, u nadjezdu and Jemníky have only this line.',
 '265130': '30: one bus runs the Dolní Stakory loop at 12:51, 14:01 and 15:19 (67, 70, 72 min; the 15:19 calls at ŠKODA Parts Center as well). The other '
           'afternoon trips are Řepov – town parts of the same loop (Václava Klementa 12:17 and 17:06, Řepov 16:40, 18:12, 19:12). No interval: every 72 or 80 '
-          'misses by 4 to 8 min. Every 480 with the three loops, exact, 1 bus. passing_check ONE WAY at Parts Center: 15:19, 16:40, 18:12 (the stop is on 70 + 72).',
+          'misses by 4 to 8 min. Every 480 with the three loops, exact, 1 bus. passing_check ONE WAY at Parts Center: 15:19, 16:40, 18:12 (the stop is on 72).',
 '265141': '40 + 41, see Buses that change line. The bus of 40 runs 41 at the shift change, every 480 is the real period (12:20 and 20:20 out, 14:10 and 22:10 '
           'back at Škoda Hala M8; 40 at 11:32 and 19:32). Run apart (each line\'s own trips, real turns, empty runs between the town stops at real running times; '
           'the fewest chains that run them all), 40 and this 41 bus need 1 + 1 = 2 buses, together 1: the card says so. The second 41 bus (13:53 / 14:20, '
@@ -87,14 +87,14 @@ R = {
           '1 bus (method v4: if a passing pattern exists, use it); leaving it off (1 bus fewer) is on To check. 62\'s two counter-direction loops are different: '
           'they run the loop in the other stop order, a variant whose stops are all on 62. 40\'s 13:47 is a third bus (40 + 41 is at Škoda Hala M8 then): off '
           'the pattern, its stops all on 40 + 41.',
-'265170': '20 + 70 + 72, see Buses that change line. Three buses, each a 480 circuit of its real afternoon; every 20, 70 and 72 trip 12:15-18:50 is on one of '
-          'them once (claims check: 0 doubles). Run apart, the same trips need 20: 2, 70: 2, 72: 1 = 5 buses (each line\'s own trips chained with real turns '
-          'and empty runs between its own ends), against 3 together: the card says so. 70 + 72 and 20 + 70 Škoda repeat exactly into the real evening shift trips (20:15 / 20:47 / 22:08 and 20:30 / '
-          '20:50 / 22:10). Off: 70 at 19:05 and 19:42. The timetable does not say which of the two Josefův Důl buses takes which 20 trip; the split chosen '
-          'needs the fewest empty runs and no tight turn: 20 + 70 waits at Městský stadion 14:16-15:18 and 15:55-17:02 and takes 15:18 / 15:36 and 17:02; '
-          '20 + 70 Škoda goes from autobusové stanoviště (15:14, All off) empty to Komenského náměstí (5 min: autobusové stanoviště → Na výstavišti 3 on 33, '
-          'Na výstavišti → Komenského náměstí 2 on 70) for 16:20.',
-'265140': 'On the 40 + 41 card.', '265120': 'On the 20 + 70 + 72 card.', '265172': 'On the 20 + 70 + 72 card.'}
+'265170': 'Simplified on the owner\'s word (21 Dec 2026: "20+70+72 I\'m not doing that, simplify that"). Until then three buses ran the real afternoon '
+          'of 20, 70 and 72 as 480 circuits that changed number at Hrdlořezy and Josefův Důl (see Buses that change line). Now each line is typed on its own: '
+          '70 every 60 at :05 from Komenského náměstí to Hrdlořezy (the real 17:05 / 17:42 turn), 2 buses; 20 every 120 Městský stadion :18 / Josefův Důl :36 '
+          '(the real 15:18 / 15:36), 1 bus; 20 Škoda and 72 every 480 at the shift changes, exact, 1 bus each. 5 buses against 3. Step 4: both 70 legs EMPTY '
+          '(window slots 16:05, 15:42 and 16:42 have no real 70 to or from Hrdlořezy within 3 min; the real Josefův Důl turns 16:20 and 17:20 are off the '
+          'pattern). Off the pattern: 70\'s Josefův Důl trips (Komenského náměstí 13:30, 16:20, 18:20; Josefův Důl 17:20, 18:50) and its other minutes; 20 at '
+          '12:30, 17:02, 13:57, 16:47; 20 Josefův Důl 14:57 to autobusové stanoviště. The owner\'s exception; the real-frequency rule stands for the other lines.',
+'265140': 'On the 40 + 41 card.', '265120': 'Its own card: 20 every 120 and 20 Škoda every 480, see 70.', '265172': 'Its own card: every 480, see 70.'}
 assert set(R) == {k for k in S if k[0] != '_'}, set(S) ^ set(R)
 cls = lambda g: (lambda sl, dp, em: 'EMPTY' if sl and len(sl) - len(em) < 0.8 * len(sl) else 'MORE' if len(sl) > len(dp) + 1 else 'FEWER' if len(sl) < len(dp) - 1 else 'ok')(g['window']['slots'], g['window']['deps'], g['window']['empty'])
 o = ['# Method check, Mladá Boleslav (city), 17 Dec 2026 (bus schedule method v4)', '',
@@ -112,7 +112,7 @@ o += ['## Summary', '', f"- 23 licences. {len([k for k in S if k[0] != '_'])} li
  f"- {len(legs)} timed legs: {len(legs) - len(fail)} pass Step 4, {len(fail)} do not: " + ', '.join(f"{s['name']} {cls(g)}" for L, s, g in fail) + " (62: its two "
  "counter-direction loops, a variant in the other stop order, listed on the card); explained under the lines.",
  '- Model hours: every line runs at its rule anchor (lib.line_anchor) except where noted: 60 (anchor 16:00 set by hand, the part-trips rule) and the every-480 '
- 'circuits (61, 62, 42, 33, 30, 40 + 41, 41, 70 + 72, 20 + 70, 20 + 70 Škoda), whose window is the circuit itself. The first design\'s hand windows on C, 71, 50, '
+ 'circuits (61, 62, 42, 33, 30, 40 + 41, 41, 20 Škoda, 72), whose window is the circuit itself. The first design\'s hand windows on C, 71, 50, '
  'RA and RA Albert Radouč are gone (review of 17 Dec): C and 71 changed, the others kept their values.',
  '- How a pattern is chosen (second review of 17 Dec, the same for every line): where a single-slot interval passes Step 4 at the rule window with every window '
  'slot exact and is an interval the trips keep, it is typed (bus-sheets.md: a multi-slot row on a long interval only where no simpler interval passes; never every '
@@ -140,10 +140,9 @@ o += ['## Buses that change line', '',
  'balance of arrivals and departures per line at every terminus (autobusové stanoviště and Václava Klementa counted as one), 12:00-19:30 and over the day.', '',
  '| Lines | Where | Evidence | Modelled |', '|---|---|---|---|',
  '| 70 → 72 → 70 | Hrdlořezy, u kapličky | 70 arrives 12:49, 72 leaves 12:52 and 70 has no departure there until 15:02; 72 arrives 14:47, 70 leaves 15:02. Evening '
- 'the same (70 in 20:44, 72 out 20:47), morning 72 → 70 at 5:42/5:47 and 6:12/6:15. Each shift change, every 480. | Yes: 70 + 72, 1 bus. |',
+ 'the same (70 in 20:44, 72 out 20:47), morning 72 → 70 at 5:42/5:47 and 6:12/6:15. Each shift change, every 480. | No: 70 and 72 typed apart, simplified on the owner\'s word (21 Dec 2026). |',
  '| 70 ⇄ 20 | Josefův Důl | 70 arrives 13:56 and 16:46, 20 leaves 13:57 and 16:47 (70 next leaves 17:20, 20 had no bus there); 20 arrives 17:20, 70 leaves 17:20 '
- '(and 5:20/5:20 in the morning). Both ways in the afternoon. | Yes: 20 + 70 and 20 + 70 Škoda, 1 bus each; which of the two takes which trip is a choice, the '
- 'trips are each typed once. |',
+ '(and 5:20/5:20 in the morning). Both ways in the afternoon. | No: 20 and 70 typed apart, simplified on the owner\'s word (21 Dec 2026). |',
  '| 40 → 41 → 40 | autobusové stanoviště / Václava Klementa | 40 arrives 12:18, 41 leaves 12:20 (40 next leaves 13:47, 41 had arrived last at 8:20); evening '
  '20:16 / 20:20; 41 back 15:20, 40 leaves Václava Klementa 15:32. Every shift change. | Yes: 40 + 41, 1 bus. |',
  '| B → 34 | autobusové stanoviště | B arrives :24 and 34 leaves :30, 7 of 7 (national scan: 6 of 6). The first afternoon 34 (12:30) has no 34 arrival before '

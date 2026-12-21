@@ -882,7 +882,7 @@
     "Mladá Boleslav, V rokli",
     "Mladá Boleslav, Michalovice"
    ],
-   "note": "One bus, 50 to 80 minutes apart: autobusové stanoviště 12:05, 13:10, 14:15, 15:15, 16:05, 17:25, Michalovice 12:22, 13:38, 14:44, 15:41, 16:31, 17:40. The 13:10 and 14:15 go round by Debř, škola and Debř, u hřbitova (23 minutes instead of 16); those stops are on 62 and the 20 + 70 lines.",
+   "note": "One bus, 50 to 80 minutes apart: autobusové stanoviště 12:05, 13:10, 14:15, 15:15, 16:05, 17:25, Michalovice 12:22, 13:38, 14:44, 15:41, 16:31, 17:40. The 13:10 and 14:15 go round by Debř, škola and Debř, u hřbitova (23 minutes instead of 16); those stops are on 62, 20 and 70.",
    "sim": [
     {
      "name": "61",
@@ -1843,199 +1843,14 @@
     "Kosmonosy, náměstí",
     "Mladá Boleslav, Nad Debří",
     "Josefův Důl",
-    "Hrdlořezy, u kapličky",
-    "Mladá Boleslav, Městský stadion",
-    "Mladá Boleslav, Škoda Hala M5",
-    "Mladá Boleslav, ŠKODA Parts Center"
+    "Hrdlořezy, u kapličky"
    ],
-   "note": "70 runs from Komenského náměstí through Kosmonosy to Josefův Důl or on to Hrdlořezy; 20 from Městský stadion by Jaselská and V rokli to Josefův Důl; 72 from Hrdlořezy to ŠKODA Parts Center at the Škoda shift change. The buses change number on the way: at Hrdlořezy 70 comes in at 12:49 and leaves as 72 at 12:52, 72 comes back at 14:47 and leaves as 70 at 15:02 (evening: 20:44 in, 72 out 20:47); at Josefův Důl 70 comes in at 13:56 and 16:46 and leaves as 20 at 13:57 and 16:47, and 20 comes in at 17:20 and leaves as 70 at 17:20. 20's own bus runs to the Škoda halls at the shift change (Josefův Důl 12:50 to Škoda Hala M5, back 14:10). Three buses, each its own Simutrans line with its real afternoon as one circuit, every 8 hours. Run apart, the same trips would need 5 buses (20: 2, 70: 2, 72: 1). Off the pattern: 70 from Komenského náměstí 19:05 and Hrdlořezy 19:42 (the Hrdlořezy bus after 18:11).",
+   "note": "70 runs from Komenského náměstí through Kosmonosy and Josefův Důl to Hrdlořezy, about once an hour at uneven minutes (Komenského náměstí 12:15, 13:30, 15:40, 16:20, 17:05, 18:20, 19:05, 20:15); some trips turn at Josefův Důl. Back from Hrdlořezy by Bradlec and Kosmonosy.",
    "sim": [
     {
-     "name": "70 + 72",
-     "every": 480,
+     "name": "70",
+     "every": 60,
      "legs": [
-      {
-       "fr": "Mladá Boleslav, Komenského náměstí",
-       "to": "Hrdlořezy, u kapličky",
-       "at": [
-        "12:15"
-       ],
-       "stops": [
-        "Mladá Boleslav, Komenského náměstí",
-        "Mladá Boleslav, náměstí Míru",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Městský stadion",
-        "Mladá Boleslav, U hřiště",
-        "Mladá Boleslav, Havlíčkova FOKY",
-        "Mladá Boleslav, 17. listopadu",
-        "Mladá Boleslav, Forum",
-        "Kosmonosy, Transcentrum",
-        "Kosmonosy, náměstí",
-        "Kosmonosy, u zámku",
-        "Kosmonosy, Pod Oborou",
-        "Mladá Boleslav, Nad Debří",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Debř, u mostu",
-        "Josefův Důl",
-        "Mladá Boleslav, Debř, škola",
-        "Hrdlořezy",
-        "Hrdlořezy, u kapličky"
-       ],
-       "rt": 34
-      },
-      {
-       "fr": "Hrdlořezy, u kapličky",
-       "to": "Mladá Boleslav, ŠKODA Parts Center",
-       "at": [
-        "12:52"
-       ],
-       "lines": [
-        "265172"
-       ],
-       "stops": [
-        "Hrdlořezy, u kapličky",
-        "Hrdlořezy",
-        "Mladá Boleslav, Debř, škola",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Nad Debří",
-        "Bradlec, Sportovní",
-        "Kosmonosy, Pod Oborou",
-        "Kosmonosy, u zámku",
-        "Kosmonosy, náměstí",
-        "Kosmonosy, Opravny ŠKODA",
-        "Kosmonosy, Transcentrum",
-        "Mladá Boleslav, Boleslavská",
-        "Mladá Boleslav, Nový hřbitov",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Jičínská",
-        "Řepov, hlavní silnice",
-        "Plazy, průmyslová",
-        "Mladá Boleslav, SAS Autosystemtechnik",
-        "Mladá Boleslav, ŠKODA Parts Center"
-       ],
-       "rt": 40
-      },
-      {
-       "fr": "Mladá Boleslav, ŠKODA Parts Center",
-       "to": "Hrdlořezy, u kapličky",
-       "at": [
-        "14:08"
-       ],
-       "lines": [
-        "265172"
-       ],
-       "stops": [
-        "Mladá Boleslav, ŠKODA Parts Center",
-        "Mladá Boleslav, SAS Autosystemtechnik",
-        "Plazy, průmyslová",
-        "Řepov, hlavní silnice",
-        "Mladá Boleslav, Jičínská",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Nový hřbitov",
-        "Mladá Boleslav, Boleslavská",
-        "Kosmonosy, Transcentrum",
-        "Kosmonosy, náměstí",
-        "Kosmonosy, u zámku",
-        "Kosmonosy, Pod Oborou",
-        "Mladá Boleslav, Nad Debří",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Debř, škola",
-        "Hrdlořezy",
-        "Hrdlořezy, u kapličky"
-       ],
-       "rt": 39
-      },
-      {
-       "fr": "Hrdlořezy, u kapličky",
-       "to": "Mladá Boleslav, Komenského náměstí",
-       "at": [
-        "15:02"
-       ],
-       "stops": [
-        "Hrdlořezy, u kapličky",
-        "Hrdlořezy",
-        "Mladá Boleslav, Debř, škola",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Nad Debří",
-        "Kosmonosy, Pod Oborou",
-        "Kosmonosy, u zámku",
-        "Kosmonosy, náměstí",
-        "Kosmonosy, Opravny ŠKODA",
-        "Kosmonosy, Transcentrum",
-        "Mladá Boleslav, Forum",
-        "Mladá Boleslav, 17. listopadu",
-        "Mladá Boleslav, Havlíčkova FOKY",
-        "Mladá Boleslav, U hřiště",
-        "Mladá Boleslav, Městský stadion",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Komenského náměstí"
-       ],
-       "rt": 30
-      },
-      {
-       "fr": "Mladá Boleslav, Komenského náměstí",
-       "to": "Hrdlořezy, u kapličky",
-       "at": [
-        "15:40"
-       ],
-       "stops": [
-        "Mladá Boleslav, Komenského náměstí",
-        "Mladá Boleslav, náměstí Míru",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Městský stadion",
-        "Mladá Boleslav, U hřiště",
-        "Mladá Boleslav, Havlíčkova FOKY",
-        "Mladá Boleslav, 17. listopadu",
-        "Mladá Boleslav, Forum",
-        "Kosmonosy, Transcentrum",
-        "Kosmonosy, náměstí",
-        "Kosmonosy, u zámku",
-        "Kosmonosy, Pod Oborou",
-        "Mladá Boleslav, Nad Debří",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Debř, u mostu",
-        "Josefův Důl",
-        "Mladá Boleslav, Debř, škola",
-        "Hrdlořezy",
-        "Hrdlořezy, u kapličky"
-       ],
-       "rt": 34
-      },
-      {
-       "fr": "Hrdlořezy, u kapličky",
-       "to": "Mladá Boleslav, Komenského náměstí",
-       "at": [
-        "16:22"
-       ],
-       "stops": [
-        "Hrdlořezy, u kapličky",
-        "Hrdlořezy",
-        "Mladá Boleslav, Debř, škola",
-        "Josefův Důl",
-        "Mladá Boleslav, Debř, u mostu",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Nad Debří",
-        "Kosmonosy, Pod Oborou",
-        "Kosmonosy, u zámku",
-        "Kosmonosy, náměstí",
-        "Kosmonosy, Opravny ŠKODA",
-        "Kosmonosy, Transcentrum",
-        "Mladá Boleslav, Forum",
-        "Mladá Boleslav, 17. listopadu",
-        "Mladá Boleslav, Havlíčkova FOKY",
-        "Mladá Boleslav, U hřiště",
-        "Mladá Boleslav, Městský stadion",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Komenského náměstí"
-       ],
-       "rt": 35
-      },
       {
        "fr": "Mladá Boleslav, Komenského náměstí",
        "to": "Hrdlořezy, u kapličky",
@@ -2095,81 +1910,28 @@
        "rt": 29
       }
      ],
-     "why": "The Hrdlořezy bus: Komenského náměstí 12:15 as 70 to Hrdlořezy, 12:52 as 72 to ŠKODA Parts Center, back 14:08, from Hrdlořezy 15:02 as 70, Komenského náměstí 15:40, Hrdlořezy 16:22, Komenského náměstí 17:05, Hrdlořezy 17:42; then again 12:15 + 8 hours = 20:15, as the real evening runs. The trips to Hrdlořezy pass Josefův Důl. 1 bus.",
-     "window": [
-      "12:00",
-      "18:15"
-     ]
-    },
+     "why": "Every 60, 2 buses: Komenského náměstí :05 → Josefův Důl → Hrdlořezy, u kapličky, 34 minutes; back :42, 29 minutes (simplified on the owner's word: the real buses leave at uneven minutes, some turn at Josefův Důl, and at the Škoda shift change they run on as 72 or 20)."
+    }
+   ]
+  },
+  "265120": {
+   "core": [
+    "Mladá Boleslav, Městský stadion",
+    "Mladá Boleslav, V rokli",
+    "Josefův Důl",
+    "Mladá Boleslav, Škoda Hala M5"
+   ],
+   "note": "Městský stadion – Jaselská – V rokli – Josefův Důl, 18 to 20 minutes, about every two hours (Městský stadion 12:30, 15:18, 17:02; Josefův Důl 13:57, 15:36, 16:47). At the Škoda shift change a bus runs from Josefův Důl by Městský stadion to the Škoda halls M5, V17 and M16 (12:50, back 14:10; also 4:50 / 6:10 and 20:50 / 22:10).",
+   "sim": [
     {
-     "name": "20 + 70",
-     "every": 480,
+     "name": "20",
+     "every": 120,
      "legs": [
-      {
-       "fr": "Mladá Boleslav, Komenského náměstí",
-       "to": "Josefův Důl",
-       "at": [
-        "13:30"
-       ],
-       "notvia": [
-        "Hrdlořezy, u kapličky"
-       ],
-       "stops": [
-        "Mladá Boleslav, Komenského náměstí",
-        "Mladá Boleslav, náměstí Míru",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Městský stadion",
-        "Mladá Boleslav, U hřiště",
-        "Mladá Boleslav, Havlíčkova FOKY",
-        "Mladá Boleslav, 17. listopadu",
-        "Mladá Boleslav, Forum",
-        "Kosmonosy, Transcentrum",
-        "Kosmonosy, náměstí",
-        "Kosmonosy, u zámku",
-        "Kosmonosy, Pod Oborou",
-        "Mladá Boleslav, Nad Debří",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Debř, u mostu",
-        "Josefův Důl"
-       ],
-       "rt": 26
-      },
-      {
-       "fr": "Josefův Důl",
-       "to": "Mladá Boleslav, Městský stadion",
-       "at": [
-        "13:57"
-       ],
-       "lines": [
-        "265120"
-       ],
-       "notvia": [
-        "Mladá Boleslav, Škoda Hala M5"
-       ],
-       "lay": 1,
-       "stops": [
-        "Josefův Důl",
-        "Mladá Boleslav, Debř, u mostu",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, rozcestí Podlázky",
-        "Mladá Boleslav, V rokli",
-        "Mladá Boleslav, Havlíčkova škola",
-        "Mladá Boleslav, Jaselská Gymnázium",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Městský stadion"
-       ],
-       "rt": 19
-      },
       {
        "fr": "Mladá Boleslav, Městský stadion",
        "to": "Josefův Důl",
        "at": [
         "15:18"
-       ],
-       "lines": [
-        "265120"
        ],
        "notvia": [
         "Mladá Boleslav, Škoda Hala M5"
@@ -2194,9 +1956,6 @@
        "at": [
         "15:36"
        ],
-       "lines": [
-        "265120"
-       ],
        "notvia": [
         "Mladá Boleslav, Škoda Hala M5"
        ],
@@ -2214,171 +1973,20 @@
         "Mladá Boleslav, Městský stadion"
        ],
        "rt": 19
-      },
-      {
-       "fr": "Mladá Boleslav, Městský stadion",
-       "to": "Josefův Důl",
-       "at": [
-        "17:02"
-       ],
-       "lines": [
-        "265120"
-       ],
-       "notvia": [
-        "Mladá Boleslav, Škoda Hala M5"
-       ],
-       "stops": [
-        "Mladá Boleslav, Městský stadion",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Jaselská Gymnázium",
-        "Mladá Boleslav, Havlíčkova škola",
-        "Mladá Boleslav, V rokli",
-        "Mladá Boleslav, rozcestí Podlázky",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Debř, u mostu",
-        "Josefův Důl"
-       ],
-       "rt": 18
-      },
-      {
-       "fr": "Josefův Důl",
-       "to": "Mladá Boleslav, Komenského náměstí",
-       "at": [
-        "17:20"
-       ],
-       "notvia": [
-        "Hrdlořezy, u kapličky"
-       ],
-       "lay": 0,
-       "stops": [
-        "Josefův Důl",
-        "Mladá Boleslav, Debř, u mostu",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Nad Debří",
-        "Kosmonosy, Pod Oborou",
-        "Kosmonosy, u zámku",
-        "Kosmonosy, náměstí",
-        "Kosmonosy, Opravny ŠKODA",
-        "Kosmonosy, Transcentrum",
-        "Mladá Boleslav, Forum",
-        "Mladá Boleslav, 17. listopadu",
-        "Mladá Boleslav, Havlíčkova FOKY",
-        "Mladá Boleslav, U hřiště",
-        "Mladá Boleslav, Městský stadion",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Komenského náměstí"
-       ],
-       "rt": 26
-      },
-      {
-       "fr": "Mladá Boleslav, Komenského náměstí",
-       "to": "Josefův Důl",
-       "at": [
-        "18:20"
-       ],
-       "notvia": [
-        "Hrdlořezy, u kapličky"
-       ],
-       "stops": [
-        "Mladá Boleslav, Komenského náměstí",
-        "Mladá Boleslav, náměstí Míru",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Městský stadion",
-        "Mladá Boleslav, U hřiště",
-        "Mladá Boleslav, Havlíčkova FOKY",
-        "Mladá Boleslav, 17. listopadu",
-        "Mladá Boleslav, Forum",
-        "Kosmonosy, Transcentrum",
-        "Kosmonosy, náměstí",
-        "Kosmonosy, u zámku",
-        "Kosmonosy, Pod Oborou",
-        "Mladá Boleslav, Nad Debří",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Debř, u mostu",
-        "Josefův Důl"
-       ],
-       "rt": 26
-      },
-      {
-       "fr": "Josefův Důl",
-       "to": "Mladá Boleslav, Komenského náměstí",
-       "at": [
-        "18:50"
-       ],
-       "notvia": [
-        "Hrdlořezy, u kapličky"
-       ],
-       "stops": [
-        "Josefův Důl",
-        "Mladá Boleslav, Debř, u mostu",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Nad Debří",
-        "Kosmonosy, Pod Oborou",
-        "Kosmonosy, u zámku",
-        "Kosmonosy, náměstí",
-        "Kosmonosy, Opravny ŠKODA",
-        "Kosmonosy, Transcentrum",
-        "Mladá Boleslav, Forum",
-        "Mladá Boleslav, 17. listopadu",
-        "Mladá Boleslav, Havlíčkova FOKY",
-        "Mladá Boleslav, U hřiště",
-        "Mladá Boleslav, Městský stadion",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Komenského náměstí"
-       ],
-       "rt": 26
       }
      ],
-     "why": "A Josefův Důl bus: Komenského náměstí 13:30 as 70 to Josefův Důl, 13:57 as 20 to Městský stadion; Městský stadion 15:18 as 20 to Josefův Důl and back at 15:36; Městský stadion 17:02 as 20 to Josefův Důl, 17:20 as 70 to Komenského náměstí, 18:20 as 70 to Josefův Důl and back at 18:50. 1 bus.",
-     "window": [
-      "13:00",
-      "19:20"
-     ]
+     "why": "Every 120, 1 bus: Městský stadion :18 in odd hours → Josefův Důl, back :36 (simplified on the owner's word: the real trips leave at uneven minutes)."
     },
     {
-     "name": "20 + 70 Škoda",
+     "name": "20 Škoda",
      "every": 480,
      "legs": [
-      {
-       "fr": "Mladá Boleslav, Městský stadion",
-       "to": "Josefův Důl",
-       "at": [
-        "12:30"
-       ],
-       "lines": [
-        "265120"
-       ],
-       "notvia": [
-        "Mladá Boleslav, Škoda Hala M5"
-       ],
-       "stops": [
-        "Mladá Boleslav, Městský stadion",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Jaselská Gymnázium",
-        "Mladá Boleslav, Havlíčkova škola",
-        "Mladá Boleslav, V rokli",
-        "Mladá Boleslav, rozcestí Podlázky",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Debř, u mostu",
-        "Josefův Důl"
-       ],
-       "rt": 20
-      },
       {
        "fr": "Josefův Důl",
        "to": "Mladá Boleslav, Škoda Hala M5",
        "at": [
         "12:50"
        ],
-       "lines": [
-        "265120"
-       ],
-       "lay": 0,
        "stops": [
         "Josefův Důl",
         "Mladá Boleslav, Debř, u mostu",
@@ -2411,9 +2019,6 @@
        "at": [
         "14:10"
        ],
-       "lines": [
-        "265120"
-       ],
        "stops": [
         "Mladá Boleslav, Škoda Hala M5",
         "Mladá Boleslav, Škoda Hala V17",
@@ -2438,129 +2043,91 @@
         "Josefův Důl"
        ],
        "rt": 41
-      },
+      }
+     ],
+     "why": "Josefův Důl 12:50 → Městský stadion → Škoda Hala M5, V17, M16 → Škoda Hala M5, 44 minutes; back 14:10, 41 minutes. Every 8 hours, at the shift changes. 1 bus."
+    }
+   ]
+  },
+  "265172": {
+   "core": [
+    "Hrdlořezy, u kapličky",
+    "Mladá Boleslav, Václava Klementa",
+    "Mladá Boleslav, Jičínská",
+    "Mladá Boleslav, ŠKODA Parts Center"
+   ],
+   "note": "Hrdlořezy to ŠKODA Parts Center at the Škoda shift change: Hrdlořezy 12:52, back from ŠKODA Parts Center 14:08 (also 5:02 / 6:08 and 20:47 / 22:08). Early morning and late evening trips to and from Václava Klementa.",
+   "sim": [
+    {
+     "name": "72",
+     "every": 480,
+     "legs": [
       {
-       "fr": "Josefův Důl",
-       "to": "Mladá Boleslav, autobusové stanoviště",
+       "fr": "Hrdlořezy, u kapličky",
+       "to": "Mladá Boleslav, ŠKODA Parts Center",
        "at": [
-        "14:57"
-       ],
-       "lines": [
-        "265120"
+        "12:52"
        ],
        "stops": [
-        "Josefův Důl",
-        "Mladá Boleslav, Debř, u mostu",
+        "Hrdlořezy, u kapličky",
+        "Hrdlořezy",
+        "Mladá Boleslav, Debř, škola",
         "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, rozcestí Podlázky",
-        "Mladá Boleslav, V rokli",
-        "Mladá Boleslav, Havlíčkova škola",
-        "Mladá Boleslav, Jaselská Gymnázium",
+        "Mladá Boleslav, Nad Debří",
+        "Bradlec, Sportovní",
+        "Kosmonosy, Pod Oborou",
+        "Kosmonosy, u zámku",
+        "Kosmonosy, náměstí",
+        "Kosmonosy, Opravny ŠKODA",
+        "Kosmonosy, Transcentrum",
+        "Mladá Boleslav, Boleslavská",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Václava Klementa",
         "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, autobusové stanoviště"
+        "Mladá Boleslav, Jičínská",
+        "Řepov, hlavní silnice",
+        "Plazy, průmyslová",
+        "Mladá Boleslav, SAS Autosystemtechnik",
+        "Mladá Boleslav, ŠKODA Parts Center"
        ],
-       "rt": 17
+       "rt": 40
       },
       {
-       "fr": "Mladá Boleslav, autobusové stanoviště",
-       "to": "Mladá Boleslav, Komenského náměstí",
-       "stops": [
-        "Mladá Boleslav, autobusové stanoviště",
-        "Mladá Boleslav, Komenského náměstí"
-       ],
-       "rt": 5,
-       "note": "empty, no stops on the way",
-       "untimed": true,
-       "lines": [
-        "265120"
-       ]
-      },
-      {
-       "fr": "Mladá Boleslav, Komenského náměstí",
-       "to": "Josefův Důl",
+       "fr": "Mladá Boleslav, ŠKODA Parts Center",
+       "to": "Hrdlořezy, u kapličky",
        "at": [
-        "16:20"
-       ],
-       "notvia": [
-        "Hrdlořezy, u kapličky"
+        "14:08"
        ],
        "stops": [
-        "Mladá Boleslav, Komenského náměstí",
-        "Mladá Boleslav, náměstí Míru",
+        "Mladá Boleslav, ŠKODA Parts Center",
+        "Mladá Boleslav, SAS Autosystemtechnik",
+        "Plazy, průmyslová",
+        "Řepov, hlavní silnice",
+        "Mladá Boleslav, Jičínská",
         "Mladá Boleslav, Na výstavišti",
         "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Městský stadion",
-        "Mladá Boleslav, U hřiště",
-        "Mladá Boleslav, Havlíčkova FOKY",
-        "Mladá Boleslav, 17. listopadu",
-        "Mladá Boleslav, Forum",
+        "Mladá Boleslav, Nový hřbitov",
+        "Mladá Boleslav, Boleslavská",
         "Kosmonosy, Transcentrum",
         "Kosmonosy, náměstí",
         "Kosmonosy, u zámku",
         "Kosmonosy, Pod Oborou",
         "Mladá Boleslav, Nad Debří",
         "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, Debř, u mostu",
-        "Josefův Důl"
+        "Mladá Boleslav, Debř, škola",
+        "Hrdlořezy",
+        "Hrdlořezy, u kapličky"
        ],
-       "rt": 26
-      },
-      {
-       "fr": "Josefův Důl",
-       "to": "Mladá Boleslav, Městský stadion",
-       "at": [
-        "16:47"
-       ],
-       "lines": [
-        "265120"
-       ],
-       "notvia": [
-        "Mladá Boleslav, Škoda Hala M5"
-       ],
-       "lay": 1,
-       "stops": [
-        "Josefův Důl",
-        "Mladá Boleslav, Debř, u mostu",
-        "Mladá Boleslav, Debř, u hřbitova",
-        "Mladá Boleslav, rozcestí Podlázky",
-        "Mladá Boleslav, V rokli",
-        "Mladá Boleslav, Havlíčkova škola",
-        "Mladá Boleslav, Jaselská Gymnázium",
-        "Mladá Boleslav, Na výstavišti",
-        "Mladá Boleslav, Václava Klementa",
-        "Mladá Boleslav, Městský stadion"
-       ],
-       "rt": 19
+       "rt": 39
       }
      ],
-     "why": "The other Josefův Důl bus: Městský stadion 12:30 as 20 to Josefův Důl, 12:50 on to Škoda Hala M5, back 14:10, Josefův Důl 14:57 to autobusové stanoviště (All off), empty to Komenského náměstí for 70 at 16:20 to Josefův Důl, 16:47 as 20 to Městský stadion. Then again 12:30 + 8 hours = 20:30, as the real evening shift trip runs. 1 bus.",
-     "window": [
-      "12:15",
-      "17:10"
-     ]
+     "why": "Hrdlořezy, u kapličky 12:52 → Kosmonosy → Václava Klementa → Řepov → ŠKODA Parts Center, 40 minutes; back 14:08, 39 minutes. Every 8 hours, at the shift changes. 1 bus."
     }
    ]
-  },
-  "265120": {
-   "core": [
-    "Mladá Boleslav, Městský stadion",
-    "Josefův Důl",
-    "Mladá Boleslav, Škoda Hala M5"
-   ],
-   "note": "On the card of 70: its buses change number with 70 at Josefův Důl.",
-   "sim": []
-  },
-  "265172": {
-   "core": [
-    "Hrdlořezy, u kapličky",
-    "Mladá Boleslav, ŠKODA Parts Center"
-   ],
-   "note": "On the card of 70: its bus is 70's, which changes number at Hrdlořezy.",
-   "sim": []
   }
  },
  "unmodelled": {
-  "265131": "Shift line to the Škoda plants, two buses at each shift change (Václava Klementa 13:04 to Kosmonosy, Škoda 14. brána and 13:11 to SAS Autosystemtechnik, back 14:05 and 14:13; the same at 5:00 and 21:00). Every stop is on 40 + 41 (Škoda Hala M8, 14. brána), 70 + 72 (SAS, Plazy, průmyslová, ŠKODA Parts Center), 30 and B.",
+  "265131": "Shift line to the Škoda plants, two buses at each shift change (Václava Klementa 13:04 to Kosmonosy, Škoda 14. brána and 13:11 to SAS Autosystemtechnik, back 14:05 and 14:13; the same at 5:00 and 21:00). Every stop is on 40 + 41 (Škoda Hala M8, 14. brána), 72 (SAS, Plazy, průmyslová, ŠKODA Parts Center), 30 and B.",
   "265173": "Shift trips autobusové stanoviště 13:27 to Bezděčín, Industry Park, back 14:11 (also 5:10, 21:27, 22:10). Every stop is on 42 (Industry Park, CTP) and 40 + 41.",
   "265180": "School trips, two in the morning (Havlíčkova FOKY 7:16 and 7:26 to Dukelská škola), school days only.",
   "265112": "Only on extraliga match days of the ice-hockey club (its own timetable note): Modrá hvězda 16:45 to the zimní stadion, back 10 minutes after the match. The zimní stadion stop has no other line."
