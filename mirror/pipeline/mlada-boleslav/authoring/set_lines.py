@@ -234,6 +234,9 @@ line(CUR, [HR, VK, MB + 'Jičínská', PC],
      'hours, at the shift changes. 1 bus.', leg(HR, PC, '12:52', sp=6), leg(PC, HR, '14:08', sp=9)))
 
 c['lines'] = LINES
+# the buses of the lines built in the game (A, B, C, RA, RB, marked 21 Dec 2026), as published when built: a redesign does not move them
+c['roster_pin'] = {'A': ['5SJ 9712', '6SM 0934', '6ST 7647'], 'B': ['6SM 0328', '6SM 0928'], 'C': ['4ST 4469'], 'RA': ['5SD 4619'],
+                   'RA Albert Radouč': ['6SM 1218'], 'RB': ['4SJ 4565', '6SD 0651']}
 
 c['unmodelled'] = {
  L['31']: 'Shift line to the Škoda plants, two buses at each shift change (Václava Klementa 13:04 to Kosmonosy, Škoda 14. brána and 13:11 to SAS '

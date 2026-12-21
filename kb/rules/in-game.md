@@ -15,7 +15,7 @@ pnpm built --changed      # built lines whose card changed since the owner built
 
 | State | Meaning | What you may do |
 |---|---|---|
-| **built** | In the save as the card shows it | Fewest moves: keep its vehicles (`keep_roster`, `04b_rebase.py`), change only what is wrong, and give the in-game change list (line, entry, old → new Every / Offset / Also at, vehicles in/out). |
+| **built** | In the save as the card shows it | Fewest moves: keep its vehicles (`keep_roster`, `04b_rebase.py`; on per-kraj pages built by `kraj/roster.py`, `roster_pin` in the sheet's config.json), change only what is wrong, and give the in-game change list (line, entry, old → new Every / Offset / Also at, vehicles in/out). |
 | **changed** | Built, but the card has changed since. The game still has the old values | The owner has a change to enter. Put it on the change list until they mark it entered on the site. |
 | **not built** | On a recorded sheet: not in the save | Free to redesign. No change list needed; still say what changed. |
 | **not recorded** | The sheet is not in the register yet | Treat every line as **built**. An empty register is never permission. |

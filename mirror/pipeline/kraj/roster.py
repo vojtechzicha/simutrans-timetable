@@ -16,6 +16,9 @@ S = ld('schedule.json'); S.pop('_coverage', None); C = ld('line_class.json'); BU
 # config.json -> extra_bus_why {Simutrans line: text}: the wording of a designed extra bus where the plain one would mislead ({op}, {ty} filled in);
 # Brno-venkov 302 U Luhu, 19 Dec 2026: the DPMB buses recorded on 302 are used (7537 on 302, 7539 on a Brno buses card), so the extra bus is ČSAD Tišnov's
 XWHY = json.load(open(os.path.join(H, 'config.json'), encoding='utf-8')).get('extra_bus_why', {})
+# config.json -> roster_pin {Simutrans line: [plates]}: the buses of lines built in the game stay where they are when the sheet is redesigned
+# (Mladá Boleslav, 21 Dec 2026: splitting 20 + 70 + 72 swapped the buses of the built RA and RA Albert Radouč); kept out of the matching below
+PIN = json.load(open(os.path.join(H, 'config.json'), encoding='utf-8')).get('roster_pin', {}); PINNED = {p for v in PIN.values() for p in v}
 SC = json.load(open(os.path.join(H, 'scope.json'), encoding='utf-8'))
 F = {}; ALL = {}
 for l in open(os.path.join(R, 'fleet.txt'), encoding='utf-8'):
@@ -48,7 +51,7 @@ def ok_rec(sim, p, d):   # an old record of another operator's bus (a loan, a bu
     return short_op(F[p]['operator']) == sim['op'] or d >= 2601
 def wt(sim, p): return max((w(*REC[l][p]) for l in sim['lics'] if p in REC.get(l, {}) and ok_rec(sim, p, REC[l][p][1])), default=0)
 used = {}
-slots = [s for s in sims for _ in range(s['need'])]; buses = sorted({p for v in REC.values() for p in v if p in F}); n = len(slots); m = len(buses) + n
+slots = [s for s in sims for _ in range(s['need'] - len(PIN.get(s['name'], [])))]; buses = sorted({p for v in REC.values() for p in v if p in F and p not in PINNED}); n = len(slots); m = len(buses) + n
 INF = float('inf'); cost = [[-(1000 + wt(s, p)) if wt(s, p) else 0 for p in buses] + [0] * n for s in slots]
 u, v_, pm, way = [0] * (n + 1), [0] * (m + 1), [0] * (m + 1), [0] * (m + 1)
 for i in range(1, n + 1):                                  # Hungarian method, minimum cost
@@ -70,14 +73,18 @@ for i in range(1, n + 1):                                  # Hungarian method, m
 for j in range(1, len(buses) + 1):
     if pm[j] and cost[pm[j] - 1][j - 1]: used[buses[j - 1]] = slots[pm[j] - 1]['name']
 assign = collections.defaultdict(list)
-for p, nm in used.items(): assign[nm].append(p)
+for nm, ps in PIN.items():
+    for p in ps: assert p in F and any(p in REC.get(l, {}) for s in sims if s['name'] == nm for l in s['lics']), (nm, p); assign[nm].append(p); used[p] = nm
+for p, nm in used.items():
+    if p not in PINNED: assign[nm].append(p)
 same = collections.defaultdict(list)
 for s in sims: same[tuple(s['lics'])].append(s)
 for ss in same.values():
     if len(ss) < 2: continue
-    pool = sorted((p for s in ss for p in assign[s['name']]), key=lambda p: (-(F[p]['len'] or 0), p)); k = {s['name']: len(assign[s['name']]) for s in ss}
+    pool = sorted((p for s in ss for p in assign[s['name']] if p not in PINNED), key=lambda p: (-(F[p]['len'] or 0), p))
+    k = {s['name']: sum(p not in PINNED for p in assign[s['name']]) for s in ss}
     for s in sorted(ss, key=lambda s: (-s['busy'], -s['minutes'])):
-        assign[s['name']] = [pool.pop(0) for _ in range(k[s['name']])]
+        assign[s['name']] = PIN.get(s['name'], []) + [pool.pop(0) for _ in range(k[s['name']])]
         for p in assign[s['name']]: used[p] = s['name']
 out = {s['name']: [] for s in sims}
 for s in sims:
