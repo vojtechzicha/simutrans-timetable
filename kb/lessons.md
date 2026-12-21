@@ -893,3 +893,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   loop: the return leg now carries passengers (set_lines.py: an untimed leg whose note does not start with "empty", so the adapter
   marks no All off). C not built, so no change list. Published alone with `pnpm sync -- --only "Mladá Boleslav.html"` (the working
   folder holds unpublished MSK sheets). Rule in fork-schedule.md.
+- **21 Dec (later):** "How it works in real life?" → C went back to All off + empty run (owner: "if it is real, go to C"). The plain
+  loop above rested on the line's name; DPMB's timetable PDFs and line map show both B and C end one stop short of where they
+  start (C: 9. května u parkoviště, the opposite stop of náměstí Míru, next to Komenského náměstí; B: the bus-station spur off
+  Václava Klementa) and the bus waits at the start stand. Look at the operator's map before answering "is it a loop?".

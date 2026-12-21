@@ -83,10 +83,10 @@ line(CUR, [VK, MB + 'Kaufland', OL, AS],
 CUR = L['C']
 line(CUR, [KN, MS, RP, MB + 'Nový hřbitov', K9],
  'Komenského náměstí at :25 every hour, a one-way loop by Městský stadion, Radouč PARK, 17. listopadu and Nový hřbitov, ending at 9. května u '
- 'parkoviště 23 to 26 minutes later. In the game the bus keeps its passengers and goes on to Komenského náměstí for the next round. Off the pattern: the trips at :55 (12:55, 13:55, 14:55, 16:55, and 5:55, 6:55 in the morning).',
- sim('C', 60, 'Komenského náměstí – Radouč PARK – Nový hřbitov – 9. května u parkoviště – Komenského náměstí, a plain loop of 28 minutes: '
-     'nobody has to get off at 9. května u parkoviště. 1 bus.',
-     leg(KN, K9, 25, sp=27, lay=2), dict(fr=K9, to=KN, stops=[K9, KN], rt=2, note='no stops on the way, passengers stay on', untimed=True)))
+ 'parkoviště 23 to 26 minutes later. Off the pattern: the trips at :55 (12:55, 13:55, 14:55, 16:55, and 5:55, 6:55 in the morning).',
+ sim('C', 60, 'Komenského náměstí – Radouč PARK – Nový hřbitov – 9. května u parkoviště, 26 minutes; 9. května u parkoviště is an All off stop '
+     'and the bus goes on empty to Komenského náměstí. 1 bus.',
+     leg(KN, K9, 25, sp=27, lay=2), e(K9, KN, 2)))
 
 CUR = L['RA']
 line(CUR, [HN, MB + 'Na výstavišti', MB + 'U Pastelky', RP, AR],

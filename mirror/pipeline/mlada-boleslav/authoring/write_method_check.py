@@ -19,9 +19,10 @@ R = {
           'one real trip per slot: every 120 with :25 / :55 / 1:25 (:25 every hour, :55 in even hours) has 18 exact and no empty slot 12:30-18:30, 1 bus; '
           'every 240 with seven slots 20 exact but 17:55 without a bus; every 90 with two slots 13, 17:55 empty. The every 120 row is on To check as the other way '
           '(the second review of 17 Dec: bus-sheets.md allows a multi-slot row on a long interval only where no simpler interval passes, and every 60 passes). '
-          'One bus: 26 min + 2 on to Komenského náměstí + 2 min = 30, the real turn. The real trips end at 9. května u parkoviště, a different stop from where '
-          'they start; the owner (21 Dec 2026) wants a plain loop: no All off, the bus carries its passengers on to Komenského náměstí. No trip runs '
-          '9. května u parkoviště → Komenského náměstí, so the 2 min are assumed (Na výstavišti → Komenského náměstí is 2 on 70).',
+          'One bus: 26 min + 2 empty to Komenského náměstí + 2 min = 30, the real turn. The loop ends at 9. května u parkoviště, a different stop from where it '
+          'starts: both listed, All off + empty run. No trip runs 9. května u parkoviště → Komenského náměstí, so the 2 min of the empty run are assumed (Na '
+          'výstavišti → Komenského náměstí is 2 on 70). Checked 21 Dec 2026 against DPMB\'s line map (Schéma MHD, dpmlb.cz): it marks 9. května u parkoviště '
+          'as the end of C and Komenského náměstí, next to it, as the start; the bus really runs empty between them.',
 '265105': 'RA: two buses, each once an hour (hlavní nádraží :05 to Radouč PARK and back :45; :25 to Albert Radouč and back :05). Albert Radouč has only this line and its '
           'trips run 4 out and 4 back 13:00-19:00 at one minute: a branch of its own (rule: 3 each way). Each every 60, 1 bus, all window slots exact, at the rule window '
           '15:30-17:30 (the hand window 15:00-17:00 of the first design is gone; no typed value changed). Every 60 is a single-slot interval exact on every window slot that the trips keep (18 of 28 and 17 of 27 exact over the day), '
