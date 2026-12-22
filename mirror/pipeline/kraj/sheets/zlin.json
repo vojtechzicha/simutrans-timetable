@@ -1,0 +1,236 @@
+{
+ "slug": "zlin",
+ "page_title": "Zlín · Otrokovice (city)",
+ "output": "Zlín - Otrokovice (city).html",
+ "title": "Zlín · Otrokovice (city)",
+ "eyebrow": "Zlínský kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded 13–22 Dec 2026",
+ "lede": "The trolleybuses and buses of Zlín and Otrokovice.",
+ "stats": [],
+ "how": [
+  "<b>Typing the lines.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Vehicles:</b> a green frame is a real trolleybus or bus recorded on the line."
+ ],
+ "groups": [
+  {
+   "id": "trolley",
+   "label": "Trolleybuses",
+   "title": "Trolleybuses",
+   "mode": "trolley",
+   "cards": [
+    [
+     "%zlin",
+     "l-001",
+     {
+      "label": "1"
+     }
+    ],
+    [
+     "%zlin",
+     "l-002",
+     {
+      "label": "2 + 6",
+      "title": "Bartošova Čtvrť – Otrokovice – Jižní Svahy, Kocanda"
+     }
+    ],
+    [
+     "%zlin",
+     "l-003",
+     {
+      "label": "3"
+     }
+    ],
+    [
+     "%zlin",
+     "l-004",
+     {
+      "label": "4 + 5"
+     }
+    ],
+    [
+     "%zlin",
+     "l-007",
+     {
+      "label": "7 + 8"
+     }
+    ],
+    [
+     "%zlin",
+     "l-009",
+     {
+      "label": "9"
+     }
+    ],
+    [
+     "%zlin",
+     "l-010",
+     {
+      "label": "10"
+     }
+    ],
+    [
+     "%zlin",
+     "l-011",
+     {
+      "label": "11"
+     }
+    ],
+    [
+     "%zlin",
+     "l-012",
+     {
+      "label": "12"
+     }
+    ],
+    [
+     "%zlin",
+     "l-013",
+     {
+      "label": "13"
+     }
+    ],
+    [
+     "%zlin",
+     "l-014",
+     {
+      "label": "14"
+     }
+    ],
+    [
+     "%zlin",
+     "l-015",
+     {
+      "label": "15"
+     }
+    ],
+    [
+     "%zlin",
+     "l-016",
+     {
+      "label": "16"
+     }
+    ],
+    [
+     "%zlin",
+     "l-155",
+     {
+      "label": "155"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "%zlin",
+     "l-031",
+     {
+      "label": "31"
+     }
+    ],
+    [
+     "%zlin",
+     "l-032",
+     {
+      "label": "32"
+     }
+    ],
+    [
+     "%zlin",
+     "l-033",
+     {
+      "label": "33"
+     }
+    ],
+    [
+     "%zlin",
+     "l-034",
+     {
+      "label": "34"
+     }
+    ],
+    [
+     "%zlin",
+     "l-035",
+     {
+      "label": "35 + 36"
+     }
+    ],
+    [
+     "%zlin",
+     "l-038",
+     {
+      "label": "38"
+     }
+    ],
+    [
+     "%zlin",
+     "l-052",
+     {
+      "label": "52 + 51 + 53"
+     }
+    ],
+    [
+     "%zlin",
+     "l-055",
+     {
+      "label": "55"
+     }
+    ],
+    [
+     "%zlin",
+     "l-056",
+     {
+      "label": "56 + 93 + 156"
+     }
+    ],
+    [
+     "%zlin",
+     "l-070",
+     {
+      "label": "70"
+     }
+    ],
+    [
+     "%zlin",
+     "l-090",
+     {
+      "label": "90"
+     }
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\">Your save of 22 Dec has one older line of this sheet, without a timetable: 750001 Otrokovice – Zlín, Příluky, with one trolleybus. Build the cards here instead, then delete it.</p>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">14 entries. Every line runs all day as in its own busiest two hours of the afternoon, most of them on the real minutes. The list names the lines that are simpler than the real ones or could be split or joined, how far off they are, and what the other way costs. Each card still lists the real departures.</p><details class=\"sub\"><summary>The 14 lines, what differs from the real buses, and the other way</summary><p class=\"sub\"><b>Trolleybus 2:</b> 2 and 6 are one line, 16 trolleybuses, which change from one to the other at Otrokovice. One or two of the real trolleybuses do this each day. The other way: Two lines with the same values, 9 + 8 trolleybuses.</p><p class=\"sub\"><b>Trolleybus 9:</b> The round by Baťova nemocnice (13:52, 14:28, 15:39) has its own line, so 9 needs two lines, 11 values and 5 trolleybuses. All slots are within 2 minutes of the real ones. The other way: One line 10 + 9 every 12 minutes (poliklinika :06, Středová :03), 2 values and 4 trolleybuses, without the round; all its stops are on 7 + 8 and 10 + 9.</p><p class=\"sub\"><b>Trolleybus 10:</b> Every 18 minutes, within a minute of the real 14:05, 14:23, 14:42, 14:59, 15:16 and 15:36 from Malenovice. The other way: These six times every 120 minutes, also 3 trolleybuses.</p><p class=\"sub\"><b>Trolleybus 4:</b> The long and the short round are one line with 4 trolleybuses, 10 to 12 minutes at Podhoří after each round. The other way: Two lines with the same values, 3 + 2 trolleybuses.</p><p class=\"sub\"><b>Trolleybus 3:</b> 3 and 15 are two lines with 2 trolleybuses each, on the minutes of 15:00 – 17:00. The same real trolleybuses run both; from 13:20 to 15:05 they go from one to the other at Lesní Čtvrť in a minute. The other way: One line 3 + 15 on those earlier minutes, 3 trolleybuses, but with only 1 minute to turn at Lesní Čtvrť and at Louky; with 2 minutes it needs 6.</p><p class=\"sub\"><b>Trolleybus 13:</b> Every 60 minutes, set in the middle between 3 and 15 at Lesní Čtvrť. The real ones of 13:30 – 15:30 are three each way: poliklinika 13:53, 14:47, 15:18, Lesní Čtvrť 13:40, 14:10, 15:05. The other way: Without it, one trolleybus less; every stop is on 3, 15 or 10 + 9.</p><p class=\"sub\"><b>Trolleybus 14:</b> Every 24 minutes, five each way in two hours, as 14 and 16 run in turn from 14:09 to 16:18; between 15:00 and 17:00 the real 14 has six each way, when 16 has fewer. The other way: Středová 15:09, 15:33, 15:57, 16:12, 16:27, 16:58 and Filmové Ateliéry 15:06, 15:30, 15:54, 16:18, 16:33, 16:48 every 120 minutes, 4 trolleybuses.</p><p class=\"sub\"><b>Trolleybus 1:</b> Every 60 minutes: right for the hours when 1, 11, 12 and 90 together leave every 12 minutes. The real 14:16 from Příluky is 12 minutes earlier than here, the 16:33 5 minutes later; from 17:03 the real 1 runs more often. The other way: The real 17:03, 17:33, 17:48 and back 16:33, 17:35, 17:55 every 120 minutes, 3 trolleybuses.</p><p class=\"sub\"><b>Trolleybus 11:</b> Two of three go to Na Gruntech and one to průmyslová zóna, every hour the same way. The real ones change the order, so the 14:09 to průmyslová zóna goes to Na Gruntech here. The other way: All three to Na Gruntech, one line with two rows, also 3 trolleybuses.</p><p class=\"sub\"><b>Trolleybus 12:</b> All turn at křižovatka; the real 14:21 goes on to točna u školy. The 13:18 and the 13:41 back are 3 and 6 minutes off, the 16:32 and 16:56 11 and 9. The other way: All to točna u školy, leaving there at :43 at once, also one trolleybus.</p><p class=\"sub\"><b>Trolleybus 155:</b> Every 20 minutes; the real trolleybuses of 13:40 – 15:40 are up to 7 minutes off. The other way: Their six times each way every 120 minutes, 3 trolleybuses.</p><p class=\"sub\"><b>Bus 55:</b> Every 20 minutes; the real buses of 14:00 – 16:00 are up to 8 minutes off, and one of them from the railway station more than here. The other way: The times of 13:10 – 15:10, six each way, every 120 minutes, 3 buses.</p><p class=\"sub\"><b>Bus 56:</b> Every 30 minutes, as the Kvítkovice buses run between 13:08 and 15:17: exact at 14:39 from the railway station and 14:21 from Kvítkovice, the others there up to 13 minutes off. By Baťov, Senior there are four between 14:00 and 16:00, really two. The other way: The Kvítkovice buses exactly, every 480 minutes with seven times each way, 2 buses, and one more bus for Baťov, Senior.</p><p class=\"sub\"><b>Bus 32:</b> To Kudlov always by náměstí Míru and Památník Tomáše Bati, so that stop has a bus. The other way: Straight, from poliklinika at :08 every 40 minutes, also 3 buses; then Památník Tomáše Bati has no bus.</p></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Zlín, Podhoří, škola</b> (005, 092): School trips only: trolleybus 5 from Podhoří at 13:13 and 15:18, which meets the school bus 92 there, and 92 at 14:05.</li><li><b>Otrokovice, teplárna; Otrokovice, pneumatikárna</b> (070): One afternoon trip, the shift bus 70 from Štěrkoviště at 14:08. The regional lines 155 Otrokovice (on Kroměřížsko) and 385 + 185 (on Uherskohradišťsko) stop there.</li><li><b>Bus 46:</b> The round Velíková – Štípa – Kostelec – Velíková, every 30 minutes until 13:36 and every 40 from 17:10, when 36 and 35 do not run. Every stop is on 4 or on 36 + 35.</li><li><b>Bus 91:</b> Single trips by Příluky and Jaroslavice: 13:46 from Dřevnická, škola to Příluky, and 18:58 and 19:48 from Příluky, Za Kapličkou to the depot. Every stop is on 1, 2, 11, 12, 31 or 38.</li><li><b>Bus 92:</b> The school bus Podhoří, škola – Prštné – Louky (13:15, 14:05, 15:20); the 13:36 and 14:36 from Louky, točna run on as 70 to Školní and to the depot. Every stop but Podhoří, škola is on 3, 4, 10 or 16.</li><li><b>Trolleybus 99:</b> Early-morning and late-evening trolleybuses, no trip between 12:00 and 20:00. Every stop is on 2 + 6, 7 + 8, 10 + 9 or 155.</li><li><b>Bus 57:</b> Two late-evening trips Otrokovice – Bělov (22:06, back 22:22).</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "zlin"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "zlin"
+  }
+ ]
+}

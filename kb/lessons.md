@@ -978,3 +978,14 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **Look at the versions, not at the newest one.** On one day 45 of 280 licences had two valid timetables, a regular one and a diversion; Hradec town line 16's newest file was a closure that had already ended, with no diversion mark. The operator's own page of changes settles it.
 - **vagonweb's pages for 2027 name each unit's previous and next train** (seen 22 Dec 2026 for ČD's local trains): that decides splits, joins and one unit on two lines without guessing from turn times.
 - **An honest client name.** A brief of mine told three agents to call themselves a browser; Wikimedia forbids that and blocked them. The agent that read the policy instead of trying again was right.
+
+## 22 Dec — Zlínský kraj, whole kraj in one evening
+- **Change lists are tried on a copy of the save, step by step.** 17 lists gave their cards, yet one could not be done: it deleted a line that still had a train, and the game deletes a line only when it has none. The same step stood on a published page (R56). Read each "delete" against the train count at that step.
+- **A stand-in bus is a choice, so read the list of them.** The first handout put the football club's team coach on a village line, a Znojmo bus in Uherské Hradiště and low-entry buses on coach lines, all correct by its rules. Now: touring coaches only on coach lines, garages of the kraj only, own operator first, oldest types last.
+- **A licence shared by two kraje needs one count over both pages.** 940 Přerov – Chropyně was typed for four of six buses: each page pointed to the other. The neighbour's designer found it. Run `village_check.py` with the neighbour's sheets too.
+- **Close is as bad as together.** `spacing_check.py` lists lines that leave within 2 minutes of each other; 946 followed the neighbour's 943 by 3 – 5 minutes all afternoon and passed (wait 52 minutes, really 35). Moving it by 40 minutes made it 30. For lines every
+  60 or more on one road compare the real passing minutes by hand, over the border too.
+- **A list that is designed must also be drawn.** The Ex2 change lists were reviewed and confirmed, but the page never showed them, because those cards come from another sheet. `registers/ZLK/pages.py` now stops when a train's list is not on its page.
+- **The plan does not know lines that don't run on its Tuesday.** A copy of `registers/HKK/coach_days.py` with this kraj's towns found 21: weekend coaches, and 762 Rožnov – Pustevny, a line for the season on top of 662. Run it for every kraj and name what is left out.
+- **A run of 390 register pages at one every 4 seconds was too fast** (429 and a browser check). After a 21-minute break one page every 8.5 – 9 seconds went through. Sessions share the site: one reads at a time, and says "go" to the next.
+- **Town lines carry the town in their name** ("MHD Uherské Hradiště 1"): two towns of one kraj both had an "MHD 1".

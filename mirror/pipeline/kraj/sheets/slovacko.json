@@ -1,0 +1,363 @@
+{
+ "slug": "slovacko",
+ "page_title": "Uherskohradišťsko",
+ "output": "Uherskohradišťsko.html",
+ "title": "Uherskohradišťsko",
+ "eyebrow": "Zlínský kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded 1 Sep – 22 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses, coaches and trains of Uherskohradišťsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@slovacko",
+     "l-805301",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-805303",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-805304",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-805305",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-805306",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-805314",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@slovacko",
+     "l-180",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-181",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-185",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-300",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-320",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-321",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-323",
+     {
+      "label": "323 + 322"
+     }
+    ],
+    [
+     "@slovacko",
+     "l-330",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-331",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-333",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-340",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-341",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-342",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-345",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-346",
+     {
+      "label": "346 + 353"
+     }
+    ],
+    [
+     "@slovacko",
+     "l-350",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-351",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-352",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-353",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-355",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-356",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-360",
+     {
+      "label": "360 + 361"
+     }
+    ],
+    [
+     "@slovacko",
+     "l-361",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-365",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-366",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-371",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-374",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-375",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-376",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-377",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-380",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-381",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-382",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-385",
+     {
+      "label": "385 + 185"
+     }
+    ],
+    [
+     "@slovacko",
+     "l-390",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-391",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-395",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-397",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-900",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-956",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "@slovacko",
+     "l-000391",
+     {}
+    ],
+    [
+     "@slovacko",
+     "l-800801",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-long-distance",
+     "r18"
+    ],
+    [
+     "trains-long-distance",
+     "r18l"
+    ],
+    [
+     "@slovacko_rail",
+     "z-s5",
+     {}
+    ],
+    [
+     "@slovacko_rail",
+     "z-s5b",
+     {}
+    ],
+    [
+     "@slovacko_rail",
+     "z-s5u",
+     {}
+    ],
+    [
+     "@slovacko_rail",
+     "z-sp5",
+     {}
+    ],
+    [
+     "@slovacko_rail",
+     "z-s53",
+     {}
+    ],
+    [
+     "@slovacko_rail",
+     "z-s96",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\">Your save of 22 Dec has these older town lines of Uherské Hradiště, all without a timetable (names 752…): 752002 and 752006 to Kunovice, 752003, 752005 and 752007 round the town, 752004 Staré Město – Jarošov and 752009 to Kunovice, Let (1 bus each) and 752008 Mařatice – Štěpnice (3 buses). It has no regional line of this sheet. Build the cards here instead, then delete them.</p>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">35 entries. Most are lines simplified to a plain interval: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 35 lines, what differs from the real buses, and the other way</summary><p class=\"sub\"><b>180:</b> Typed every 30 instead of the uneven real minutes. Of 23 real trips between 12:00 and 20:00, 7 have a departure at their minute or one off, 21 within 10 minutes; the furthest is 15 minutes off (16:25 from Uherské Hradiště, autobusové nádraží). The other way: the other 16 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 7 buses more (the card has 4 now).</p><p class=\"sub\"><b>185:</b> Typed every 80 instead of the uneven real minutes. Of 19 real trips between 12:00 and 20:00, 8 have a departure at their minute or one off, 13 within 10 minutes; the furthest is 35 minutes off (17:05 from Otrokovice, Baťov, autobusové nádraží). The other way: the other 11 trips at the real minutes, every 480: about 10 more rows for 5 pairs of ends and about 5 buses more (the card has 2 now).</p><p class=\"sub\"><b>320:</b> Typed every 60 instead of the uneven real minutes. Of 16 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 11 within 10 minutes; the furthest is 26 minutes off (14:15 from Uherský Brod, Újezdec, železniční stanice). The other way: the other 13 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 3 buses more (the card has 1 now).</p><p class=\"sub\"><b>321:</b> Typed every 60 instead of the uneven real minutes. Of 8 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 6 within 10 minutes; the furthest is 30 minutes off (16:15 from Uherský Brod, dopravní terminál). The other way: the real factory times on one line every 480, also 1 bus, 12 values: from the terminal Offset 4, Also at 64, 244, 311, 364, 434 (13:05, 14:12, 15:05, 16:15, 17:05, 18:05); from Slovácké strojírny Offset 29, Also at 89, 282, 337, 394, 459 (13:43, 14:38, 15:35, 16:40, 17:30, 18:30). Real are 13:05, 15:05, 16:15 and 13:43, 14:38, 15:35; the others bring the bus back.</p><p class=\"sub\"><b>330:</b> Typed every 80 instead of the uneven real minutes. Of 16 real trips between 12:00 and 20:00, 6 have a departure at their minute or one off, 9 within 10 minutes; the furthest is 27 minutes off (15:45 from Uherský Brod, dopravní terminál). The other way: the other 10 trips at the real minutes, every 480: about 12 more rows for 6 pairs of ends and about 5 buses more (the card has 2 now).</p><p class=\"sub\"><b>331:</b> Typed every 80 instead of the uneven real minutes. Of 10 real trips between 12:00 and 20:00, 4 have a departure at their minute or one off, 7 within 10 minutes; the furthest is 22 minutes off (19:50 from Uherský Brod, dopravní terminál). The other way: the other 6 trips at the real minutes, every 480: about 6 more rows for 3 pairs of ends and about 5 buses more (the card has 1 now).</p><p class=\"sub\"><b>333:</b> Typed every 60 instead of the uneven real minutes. Of 7 real trips between 12:00 and 20:00, 2 have a departure at their minute or one off, 4 within 10 minutes; the furthest is 28 minutes off (12:45 from Bánov, náměstí). The other way: the other 5 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 5 buses more (the card has 2 now).</p><p class=\"sub\"><b>340:</b> Typed every 40 instead of the uneven real minutes. Of 17 real trips between 12:00 and 20:00, 6 have a departure at their minute or one off, 16 within 10 minutes; the furthest is 12 minutes off (17:47 from Korytná, horní konec). The other way: the other 11 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 3 buses more (the card has 2 now).</p><p class=\"sub\"><b>342:</b> Typed every 90 instead of the uneven real minutes. Of 9 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 9 within 10 minutes; the furthest is 10 minutes off (13:50 from Strání, Květná). The other way: the other 6 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 2 buses more (the card has 1 now).</p><p class=\"sub\"><b>345:</b> Typed every 80 instead of the uneven real minutes. Of 12 real trips between 12:00 and 20:00, 5 have a departure at their minute or one off, 10 within 10 minutes; the furthest is 35 minutes off (12:25 from Uherský Brod, dopravní terminál). The 13:33 from Uherský Brod really calls at the school of Dolní Němčí. The other way: the other 7 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 3 buses more (the card has 1 now).</p><p class=\"sub\"><b>346:</b> Typed at the real departures, except: 14:45 from Uherský Brod, dopravní terminál (11 minutes from the next bus on this page), 15:56 from Hluk, hostinec (12 minutes from the next bus on this page). The other way: the other 2 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 1 bus more (the card has 1 now).</p><p class=\"sub\"><b>350:</b> Typed at the real departures, except: 13:42 from Popovice (21 minutes from the next bus on this page). The other way: the one other trip at its real minute, every 480: about 2 more rows for 1 pair of ends and about 1 bus more (the card has 1 now).</p><p class=\"sub\"><b>351:</b> Typed every 90 instead of the uneven real minutes. Of 24 real trips between 12:00 and 20:00, 12 have a departure at their minute or one off, 18 within 10 minutes; the furthest is 29 minutes off (16:15 from Uherský Brod, dopravní terminál). The other way: the other 12 trips at the real minutes, every 480: about 12 more rows for 6 pairs of ends and about 6 buses more (the card has 3 now).</p><p class=\"sub\"><b>352:</b> Typed every 80 instead of the uneven real minutes. Of 11 real trips between 12:00 and 20:00, 2 have a departure at their minute or one off, 9 within 10 minutes; the furthest is 18 minutes off (13:40 from Uherské Hradiště, autobusové nádraží). The other way: the other 9 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 6 buses more (the card has 2 now).</p><p class=\"sub\"><b>353:</b> Typed every 60 instead of the uneven real minutes. Of 22 real trips between 12:00 and 20:00, 10 have a departure at their minute or one off, 14 within 10 minutes; the furthest is 24 minutes off (19:10 from Uherský Brod, dopravní terminál). The other way: the other 12 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 4 buses more (the card has 3 now).</p><p class=\"sub\"><b>355:</b> Typed every 60 instead of the uneven real minutes. Of 17 real trips between 12:00 and 20:00, 4 have a departure at their minute or one off, 11 within 10 minutes; the furthest is 23 minutes off (13:45 from Uherské Hradiště, autobusové nádraží). The other way: the other 13 trips at the real minutes, every 480: about 6 more rows for 3 pairs of ends and about 6 buses more (the card has 3 now).</p><p class=\"sub\"><b>356:</b> Typed every 60 instead of the uneven real minutes. Of 21 real trips between 12:00 and 20:00, 10 have a departure at their minute or one off, 19 within 10 minutes; the furthest is 15 minutes off (14:25 from Uherské Hradiště, autobusové nádraží). The other way: the other 11 trips at the real minutes, every 480: about 12 more rows for 6 pairs of ends and about 5 buses more (the card has 3 now).</p><p class=\"sub\"><b>360:</b> Typed at the real departures, except: 12:15 from Střílky, náměstí (5 minutes from the next bus on this page), 13:00 from Uherské Hradiště, autobusové nádraží (5 minutes from the next bus on this page), 14:50 from Uherské Hradiště, autobusové nádraží (10 minutes from the next bus on this page). The road by Boršice crossroads has one bus each way instead of two (the round 14:50 / 15:20 is left out). The other way: the other 3 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 2 buses more (the card has 1 now).</p><p class=\"sub\"><b>361:</b> Typed every 60 instead of the uneven real minutes. Of 21 real trips between 12:00 and 20:00, 11 have a departure at their minute or one off, 19 within 10 minutes; the furthest is 19 minutes off (16:30 from Buchlovice, náměstí). The other way: the other 10 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 3 buses more (the card has 2 now).</p><p class=\"sub\"><b>365:</b> Typed every 40 instead of the uneven real minutes. Of 24 real trips between 12:00 and 20:00, 5 have a departure at their minute or one off, 16 within 10 minutes; the furthest is 20 minutes off (12:50 from Ořechov). Two real buses leave Uherské Hradiště at 12:55, so Kostelany has 12 buses out for 13 real ones. The other way: the other 19 trips at the real minutes, every 480: about 6 more rows for 3 pairs of ends and about 5 buses more (the card has 2 now).</p><p class=\"sub\"><b>366:</b> Typed every 40 instead of the uneven real minutes. Of 18 real trips between 12:00 and 20:00, 6 have a departure at their minute or one off, 14 within 10 minutes; the furthest is 15 minutes off (14:25 from Uherské Hradiště, autobusové nádraží). Hostějov has one bus towards Uherské Hradiště instead of two (12:35 and 13:05). The other way: the other 12 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 3 buses more (the card has 3 now).</p><p class=\"sub\"><b>371:</b> Typed at the real departures, except: 12:05 from Staré Město, železniční stanice (7 minutes from the next bus on this page). The other way: the one other trip at its real minute, every 480: about 2 more rows for 1 pair of ends and about 1 bus more (the card has 1 now).</p><p class=\"sub\"><b>374:</b> Typed every 90 instead of the uneven real minutes. Of 22 real trips between 12:00 and 20:00, 12 have a departure at their minute or one off, 19 within 10 minutes; the furthest is 15 minutes off (13:10 from Uherské Hradiště, autobusové nádraží). The other way: the other 10 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 3 buses more (the card has 3 now).</p><p class=\"sub\"><b>375:</b> Typed every 60 instead of the uneven real minutes. Of 14 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 8 within 10 minutes; the furthest is 25 minutes off (12:05 from Uherské Hradiště, autobusové nádraží). The other way: the other 11 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 5 buses more (the card has 2 now).</p><p class=\"sub\"><b>376:</b> Typed every 80 instead of the uneven real minutes. Of 13 real trips between 12:00 and 20:00, 4 have a departure at their minute or one off, 8 within 10 minutes; the furthest is 33 minutes off (14:00 from Babice). The other way: the other 9 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 2 buses more (the card has 1 now).</p><p class=\"sub\"><b>377:</b> Typed every 60 instead of the uneven real minutes. Of 12 real trips between 12:00 and 20:00, 2 have a departure at their minute or one off, 8 within 10 minutes; the furthest is 24 minutes off (14:20 from Jankovice, horní konec). The other way: the other 10 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 3 buses more (the card has 2 now).</p><p class=\"sub\"><b>380:</b> Typed every 80 instead of the uneven real minutes. Of 10 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 9 within 10 minutes; the furthest is 15 minutes off (19:35 from Bílovice). The other way: the other 7 trips at the real minutes, every 480: about 6 more rows for 3 pairs of ends and about 2 buses more (the card has 1 now).</p><p class=\"sub\"><b>381:</b> Typed every 120 instead of the uneven real minutes. Of 8 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 6 within 10 minutes; the furthest is 35 minutes off (18:10 from Uherské Hradiště, autobusové nádraží). The other way: the other 5 trips at the real minutes, every 480: about 10 more rows for 5 pairs of ends and about 2 buses more (the card has 1 now).</p><p class=\"sub\"><b>385:</b> Typed every 120 instead of the uneven real minutes. Of 12 real trips between 12:00 and 20:00, 2 have a departure at their minute or one off, 6 within 10 minutes; the furthest is 21 minutes off (13:30 from Bílovice, točna). The other way: the other 10 trips at the real minutes, every 480: about 6 more rows for 3 pairs of ends and about 3 buses more (the card has 1 now).</p><p class=\"sub\"><b>390:</b> Typed every 120 instead of the uneven real minutes. Of 15 real trips between 12:00 and 20:00, 2 have a departure at their minute or one off, 8 within 10 minutes; the furthest is 37 minutes off (17:50 from Rudice, točna). Towards Nezdenice Šumice has 4 buses of this line for 5 real ones; the quick trips past Rudice take 24 minutes longer. The other way: the other 13 trips at the real minutes, every 480: about 14 more rows for 7 pairs of ends and about 4 buses more (the card has 1 now).</p><p class=\"sub\"><b>391:</b> Typed every 90 instead of the uneven real minutes. Of 11 real trips between 12:00 and 20:00, 1 has a departure at their minute or one off, 8 within 10 minutes; the furthest is 31 minutes off (13:40 from Bojkovice, Zeveta). The other way: the other 10 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 3 buses more (the card has 1 now).</p><p class=\"sub\"><b>395:</b> Typed every 80 instead of the uneven real minutes. Of 16 real trips between 12:00 and 20:00, 9 have a departure at their minute or one off, 12 within 10 minutes; the furthest is 30 minutes off (12:40 from Bojkovice, Zeveta). The other way: the other 7 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 2 buses more (the card has 2 now).</p><p class=\"sub\"><b>397:</b> Typed every 90 instead of the uneven real minutes. Of 17 real trips between 12:00 and 20:00, 7 have a departure at their minute or one off, 10 within 10 minutes; the furthest is 38 minutes off (18:05 from Žítková, rekreační středisko). The other way: the other 10 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 3 buses more (the card has 2 now).</p><p class=\"sub\"><b>900:</b> Typed every 90 and 120 instead of the uneven real minutes. Of 21 real trips between 12:00 and 20:00, 7 have a departure at their minute or one off, 10 within 10 minutes; the furthest is 37 minutes off (14:45 from Koryčany, náměstí). The other way: the other 14 trips at the real minutes, every 480: about 10 more rows for 5 pairs of ends and about 4 buses more (the card has 3 now).</p><p class=\"sub\"><b>956:</b> Typed every 40 instead of the uneven real minutes. Of 15 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 9 within 10 minutes; the furthest is 20 minutes off (13:40 from Uherské Hradiště, autobusové nádraží). The other way: every 60 at the real hour, also 2 buses: Uherské Hradiště Offset 19 (:20), Veselí Offset 24 (:25, the real 14:25 to 17:25 exact). Uherský Ostroh then has 8 buses out for 9 real ones, or a second line Uherské Hradiště 14:35 and 15:50, Ostroh 15:05 with one more bus.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus within 3 minutes:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>MHD Uherské Hradiště 14</b> from Uherské Hradiště, Jarošov, náves: no real bus within 3 minutes of 13:10.</li><li><b>374 Let</b> from Kunovice, Let: no real bus within 3 minutes of 16:55.</li><li><b>374 Let</b> from Jalubí: no real bus within 3 minutes of 14:00.</li><li><b>360 + 361</b> from Uherské Hradiště, autobusové nádraží: no real bus within 3 minutes of 13:05.</li><li><b>360 + 361</b> from Střílky, náměstí: no real bus within 3 minutes of 12:10.</li><li><b>382 + 381</b> from Uherský Brod, dopravní terminál: no real bus within 3 minutes of 16:05.</li><li><b>382 + 381</b> from Uherské Hradiště, autobusové nádraží: no real bus within 3 minutes of 17:25.</li><li><b>382 + 185</b> from Uherský Brod, dopravní terminál: no real bus within 3 minutes of 17:55.</li><li><b>382 + 185</b> from Otrokovice, Baťov, autobusové nádraží: no real bus within 3 minutes of 16:10.</li><li><b>350</b> from Uherský Brod, dopravní terminál: no real bus within 3 minutes of 13:05.</li><li><b>351 Uherský Brod</b> from Uherský Brod, dopravní terminál: no real bus within 3 minutes of 17:05.</li><li><b>351 + 356</b> from Uherské Hradiště, autobusové nádraží: no real bus within 3 minutes of 16:02.</li><li><b>351 + 356</b> from Popovice: no real bus within 3 minutes of 16:29.</li><li><b>353 + 351</b> from Uherský Brod, dopravní terminál: no real bus within 3 minutes of 13:35, 14:47.</li><li><b>353 Hluk</b> from Hluk, hostinec: no real bus within 3 minutes of 15:45.</li><li><b>346 + 353</b> from Uherský Brod, dopravní terminál: no real bus within 3 minutes of 14:56.</li><li><b>323 + 322</b> from Uherský Brod, dopravní terminál: no real bus within 3 minutes of 15:05.</li><li><b>330 Vápenice</b> from Starý Hrozenkov, kulturní dům: no real bus within 3 minutes of 18:10.</li><li><b>330 Vápenice</b> from Vápenice, točna: no real bus within 3 minutes of 18:17.</li><li><b>341</b> from Uherský Brod, dopravní terminál: no real bus within 3 minutes of 13:49.</li><li><b>341</b> from Březová, Olšovec: no real bus within 3 minutes of 14:26.</li><li><b>333 + 343 Nivnice</b> from Uherský Brod, dopravní terminál: no real bus within 3 minutes of 15:45.</li><li><b>395 Hribovny</b> from Bojkovice, Zeveta: no real bus within 3 minutes of 15:05, 19:34.</li><li><b>397 Bzová</b> from Bojkovice, Zeveta: no real bus within 3 minutes of 15:21.</li><li><b>Coach 391</b> from Uherský Brod, dopravní terminál: no real bus within 3 minutes of 16:40.</li><li><b>Coach 59 + 801</b> from Brno, Benešova tř.hotel GRAND: no real bus within 3 minutes of 18:40.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Otrokovice, Štěrkoviště</b> (185): the 12:40 of 185 from Uherské Hradiště goes one stop further, to Štěrkoviště, and the 13:50 starts there; buses of the pages Zlín and Zlínsko stop there all day.</li><li><b>Uherský Brod, Močidla</b> (320): one afternoon trip of 320 (15:50) calls there; 190 to Luhačovice (page Zlínsko) stops there too.</li><li><b>Starý Hrozenkov, celnice</b> (330): only the 15:54 from Vyškovec turns off to the old customs house; with it 330 would need a second bus.</li><li><b>Bánov, Obecní úřad</b> (330): only one or two afternoon trips call there; the stops on both sides are on the line.</li><li><b>Buchlovice, Zahrady</b> (361): only one or two afternoon trips call there; the stops on both sides are on the line.</li><li><b>Kostelany nad Moravou, rozcestí 0.5</b> (365): the crossroads stop of a few 365 buses that do not go through the village; Kostelany nad Moravou is on the line.</li><li><b>Polešovice, škola</b> (365): the school stop of four afternoon trips of 365; the stops on both sides are on the line.</li><li><b>Staré Město, Bratří Mrštíků</b> (365, 374): only one or two afternoon trips call there; the stops on both sides are on the line.</li><li><b>Bojkovice, Fučíkova čtvrť</b> (397): only one or two afternoon trips call there; the stops on both sides are on the line.</li><li><b>MHD Uherské Hradiště 2:</b> mostly an evening line (Štěpnice – Míkovice). Its afternoon trips (Štěpnice 12:39, 13:49, 18:44 and 19:50, Míkovice 19:25) run on the roads of lines 1 and 6, which have a bus every 30 minutes; it has no stop of its own.</li><li><b>MHD Uherské Hradiště 10:</b> two trips, bus station 16:25 and 16:55 to the shopping zone at Staré Město, run by the buses of line 3; on the line 3 they are the 16:05 and 16:35 from Na Rybníku.</li><li><b>MHD Uherské Hradiště 15:</b> shift trips between Jarošov and Míkovice, in the afternoon only Jarošov 14:07; its road is on lines 4, 3 and 6 and it has no stop of its own.</li><li><b>175:</b> Uherské Hradiště – Babice – Napajedla – Otrokovice – Kroměříž runs only in the morning, at midday and at night: no trip starts between the 11:00 from Kroměříž and the 21:00 from Uherské Hradiště. Its road is on 165 and 170 (page Zlínsko) and 265 (page Kroměřížsko).</li><li><b>Coach 260:</b> Ivano-Frankivsk – Brno – Praha – Plzeň – Frankfurt has no stop in this area (it only crosses the border at Starý Hrozenkov); it is left out on Brno: buses too, because no coach has been recorded on it for over a year.</li><li><b>Coach 804:</b> Uherský Brod – Luhačovice – Zlín – Ostrava runs on Sundays only (Uherský Brod 15:35, back 20:55).</li><li><b>Coach 59:</b> on the card of coach 801.</li><li><b>MHD Uherské Hradiště 16:</b> one trip a day, Štěpnice 5:05 to Kunovice, Let; its stops are on lines 1, 14 and 300.</li><li><b>322:</b> on the card of 323: one bus runs both loops in turn.</li><li><b>343:</b> on the card of 333: the same bus, out as 333 and back as 343.</li><li><b>Coach on Saturdays only:</b> 804975 Uherský Brod – Vsetín – Ostrava.</li><li><b>Also in the okres, on the sheets of their own region (licences):</b> 800802 (Brno: buses); 727932+728932, 727933+728933, 728934+727934, 729666+728666 (Břeclavsko · Hodonínsko); 000217 (Plzeň (city)); 000164, 000194, 000472 (Praha: buses); 000169 (Táborsko); 001735, 773165+771165+772165, 802170+803170, 802192+804192, 804190+802190, 822990, 823995, 824193+822193, 824990 (Zlínsko).</li><li><b>S5 Staré Město 14:58 – Pitín zastávka</b> and back <b>15:55 – Uherský Brod:</b> once a day. S5 Uherský Brod runs in these hours.</li><li><b>S5 Uherské Hradiště – Staré Město:</b> 14:51, 15:05, 16:50 and 17:03 are the S6 unit in its stand; 6:30, 6:43 and 8:08 in the morning.</li><li><b>S5 early and late:</b> Staré Město 4:52 – Luhačovice and 6:00 – Uherský Brod, Uherský Brod 5:26 – Bylnice and 8:10 – Staré Město, Bojkovice 5:05 and 20:08 – Bylnice, Pitín 21:00 – Bojkovice.</li><li><b>Sp5:</b> Staré Město 19:59 – Pitín zastávka; Bojkovice město 5:50 – Brno, which comes back as the Brno 17:28 – Bojkovice (R56, Vyškovsko).</li><li><b>S53 Luhačovice 5:53 – Újezdec u Luhačovic</b> and back.</li><li><b>S96:</b> Staré Město 4:31 and 8:00, Veselí 22:08 – Staré Město, and the runs Uherské Hradiště – Staré Město (4:40, 19:33, 19:46).</li><li><b>R18 single trains:</b> Praha 6:58 – Luhačovice, Olomouc 5:57 – Luhačovice and 6:31 – Otrokovice, Luhačovice 18:02 – Olomouc and 19:41 – Staré Město, Veselí nad Moravou 7:00 – Praha and Praha 16:44 – Veselí nad Moravou.</li><li><b>Bylnice – Vlárský průsmyk:</b> Fridays and weekends only. Your Os341/4 has no trains: nothing to type.</li><li><b>Other trains at Staré Město and Uherské Hradiště:</b> S6 and R56 on Vyškovsko, S9, R13 Staré Město and Ex4 on Břeclavsko · Hodonínsko, LE Bratislava on Brno-venkov, R13 Brno – Olomouc and R13 Sp Olomouc – Staré Město on Olomoucko.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "slovacko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "slovacko"
+  }
+ ]
+}

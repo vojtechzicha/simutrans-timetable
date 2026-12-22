@@ -1,0 +1,75 @@
+======== kromerizsko 35 legs read at a midpoint
+[ok] 250: autobusová stanice -> Havlíčkova točna (core_to Holešov, železniční stanice)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('16:05', 'path', 'Holešov, železniční stanice'), ('17:05', 'path', 'Holešov, železniční stanice')]
+[ok] 250: Havlíčkova točna -> autobusová stanice (core_to Kroměříž, autobusové nádraží)
+      afternoon trips {'term': 2}; window slots [('15:58', 'empty', ''), ('16:58', 'empty', '')]
+[ok] 240: Ráztoka, u mostu -> autobusová stanice (core_to Bystřice pod Hostýnem, Hlinsko pod Ho)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('15:50', 'path', 'Bystřice pod Hostýnem, Hlinsko pod Hostýnem'), ('17:10', 'empty', '')]
+[ok] 141: autobusová stanice -> autobusové nádraží (core_to Držková)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:00', 'term', 'Zlín, autobusové nádraží')]
+[ok] 125: autobusová stanice -> autobusová stanice (core_to Podhradní Lhota, železniční stanice)
+      afternoon trips {'term': 5}; window slots [('15:40', 'term', 'Bystřice pod Hostýnem, autobusová stanice'), ('16:40', 'term', 'Bystřice pod Hostýnem, autobusová stanice')]
+[ok] 125: autobusová stanice -> autobusová stanice (core_to Podhradní Lhota, železniční stanice)
+      afternoon trips {'path': 1, 'term': 5}; window slots [('15:35', 'empty', ''), ('16:35', 'term', 'Valašské Meziříčí, autobusová stanice')]
+[BRANCH] 941 Lipová: kaple -> ZŠ Bratrství (core_to Bystřice pod Hostýnem, autobusová sta)
+      afternoon trips {'path': 1, 'branch': 2}; window slots [('13:12', 'path', 'Bystřice pod Hostýnem, autobusová stanice'), ('14:22', 'empty', '')]
+      ends off the path: {'branch: Vsetín, dopravní terminál': 2}
+[ok] 254: Žopy, točna -> točna (core_to Holešov, železniční stanice)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('15:21', 'empty', '')]
+[ok] 254: točna -> Žopy, točna (core_to Holešov, železniční stanice)
+      afternoon trips {'path': 3}; window slots [('14:58', 'empty', ''), ('16:18', 'empty', '')]
+[ok] 155: železniční stanice -> Lechotice (core_to Ludslavice)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('16:19', 'term', 'Lechotice')]
+[ok] 161: točna -> Baťov, autobusové nádraží (core_to Kvasice, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:35', 'path', 'Kvasice, náměstí'), ('14:15', 'term', 'Otrokovice, Baťov, autobusové nádraží'), ('15:25', 'path', 'Kvasice, náměstí')]
+[ok] 265: náměstí -> náměstí (core_to Hulín, Záhlinice, rest.)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('13:50', 'path', 'Hulín, Záhlinice, rest.'), ('16:10', 'term', 'Kvasice, náměstí')]
+[SLOT-BRANCH] 253: autobusové nádraží -> Karlovice, rest. (core_to Kostelec u Holešova, náměstí)
+      afternoon trips {'term': 1, 'branch': 1}; window slots [('14:50', 'term', 'Kostelec u Holešova, Karlovice, rest.'), ('16:10', 'branch', 'Roštění')]
+      ends off the path: {'branch: Roštění': 1}
+[ok] 264: autobusové nádraží -> točna (core_to Kvasice, náměstí)
+      afternoon trips {'term': 2}; window slots [('14:50', 'empty', ''), ('16:10', 'term', 'Karolín, točna')]
+[ok] 264: točna -> autobusové nádraží (core_to Kvasice, náměstí)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:20', 'term', 'Kroměříž, autobusové nádraží')]
+[ok] 270: náměstí -> autobusové nádraží (core_to Zdounky, náměstí)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('14:42', 'empty', ''), ('15:42', 'empty', '')]
+[BRANCH] 272: autobusové nádraží -> Divoky (core_to Zdounky, náměstí)
+      afternoon trips {'term': 3, 'path': 1, 'branch': 1}; window slots [('14:55', 'term', 'Zdounky, Divoky'), ('16:15', 'empty', '')]
+      ends off the path: {'branch: Zborovice, Medlov': 1}
+[ok] 272: Divoky -> autobusové nádraží (core_to Zdounky, náměstí)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:39', 'term', 'Kroměříž, autobusové nádraží')]
+[ok] 272 Morkovice: náměstí -> Morkovice, náměstí (core_to Zborovice, závod)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('14:30', 'empty', ''), ('16:00', 'path', 'Dřínov, dvůr Srnov točna')]
+[ok] 272 Morkovice: Morkovice, náměstí -> náměstí (core_to Zborovice, závod)
+      afternoon trips {'term': 1}; window slots [('15:10', 'empty', '')]
+[ok] 273: autobusové nádraží -> Kunkovice (core_to Zdounky, Nětčice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:50', 'empty', ''), ('17:10', 'empty', '')]
+[ok] 981: autobusové nádraží -> autobusové nádraží (core_to Nezamyslice)
+      afternoon trips {'term': 3}; window slots [('15:25', 'empty', '')]
+[ok] 290: autobusové nádraží -> Plučisko (core_to Chropyně, náměstí)
+      afternoon trips {'path': 7, 'term': 1}; window slots [('14:45', 'empty', ''), ('15:25', 'empty', ''), ('16:05', 'empty', '')]
+[ok] 940 Kroměříž – Chropyně: autobusové nádraží -> ZŠ Fučíkova (core_to Kyselovice, rest.)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:40', 'empty', '')]
+[ok] 283: Morkovice, železniční stanic -> závod (core_to Střílky, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:15', 'term', 'Koryčany, závod'), ('16:50', 'path', 'Střílky, náměstí')]
+[ok] 283: náměstí -> Morkovice, železniční stanic (core_to Morkovice-Slížany, Morkovice, náměstí)
+      afternoon trips {'term': 1}; window slots [('12:42', 'path', 'Morkovice-Slížany, Morkovice, náměstí'), ('15:35', 'term', 'Morkovice-Slížany, Morkovice, železniční stanice')]
+[ok] 280: autobusové nádraží -> Lhota (core_to Morkovice-Slížany, Morkovice, náměstí)
+      afternoon trips {'path': 4, 'term': 4}; window slots [('15:40', 'term', 'Pačlavice, Lhota'), ('16:20', 'empty', ''), ('17:00', 'empty', '')]
+[ok] 280: Lhota -> autobusové nádraží (core_to Morkovice-Slížany, Morkovice, náměstí)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('16:05', 'empty', ''), ('16:45', 'term', 'Kroměříž, autobusové nádraží'), ('17:25', 'empty', '')]
+[ok] 933: Morkovice, náměstí -> Dřínov (core_to Uhřice)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('15:45', 'term', 'Dřínov')]
+[ok] 945: železniční stanice -> Košovy (core_to Rajnochovice, Rosošná)
+      afternoon trips {'path': 5, 'term': 1}; window slots [('14:42', 'path', 'Rajnochovice, Rosošná'), ('15:42', 'path', 'Rajnochovice, Rosošná')]
+[ok] 946: autobusová stanice -> autobusová stanice (core_to Všechovice, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:00', 'term', 'Kelč, autobusová stanice')]
+[ok] 950: autobusová stanice -> autobusová stanice (core_to Býškovice, DESTA)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('14:40', 'term', 'Hranice, autobusová stanice')]
+[beyond] 950: autobusová stanice -> autobusová stanice (core_to Býškovice, DESTA)
+      afternoon trips {'term': 1, 'path': 1, 'beyond': 1}; window slots [('15:25', 'term', 'Bystřice pod Hostýnem, autobusová stanice')]
+      ends off the path: {'beyond: Bystřice pod Hostýnem, železniční stanice': 1}
+[ok] MHD Kroměříž 5: Nádraží -> Horní Zahrady, točna (core_to Kroměříž, Na Sádkách)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('14:42', 'empty', ''), ('15:42', 'term', 'Kroměříž, Horní Zahrady, točna')]
+[ok] MHD Kroměříž 8: Nádraží -> Dolní Zahrady, točna (core_to Kroměříž, Dolní Zahrady, Ovocná)
+      afternoon trips {'term': 3, 'path': 4}; window slots [('14:37', 'empty', ''), ('15:17', 'empty', ''), ('15:57', 'empty', '')]

@@ -176,17 +176,19 @@ its real frequency, coaches added, real vehicles (619 of the 662 regional buses 
 | Zábřežsko · Mohelnicko | 31 | 0 | 1 | 0 | – | new |
 
 ### Zlínský: 5 sheets
+Published 22 Dec 2026, whole kraj in one go: designer, independent review and confirmation per page and for the trains, a kraj-wide check (`audit/kraj_check.py`, `village_check.py`, `spacing_check.py`, `double_check.py`) and one fresh reader over
+all five pages. 401 of the 456 trolleybuses and buses were recorded or seen on their own line; none is on two lines (`registers/ZLK/roster.py`).
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| Zlín · Otrokovice (city) | 35 | 0 | 0 | 0 | – | new |
-| Zlínsko | 59 | 12 | 4 | 0 | – | new |
-| Kroměřížsko | 39 | 0 | 2 | 0 | – | new |
-| Uherskohradišťsko | 53 | 0 | 5 | 2 | 2 | new |
-| Vsetínsko · Valašsko | 55 | 1 | 5 | 2 | 0 | new |
+| Sheet | Cards | Simutrans lines | Vehicles | Built | State |
+|---|---:|---:|---|---|---|
+| Zlín · Otrokovice (city) | 25 | 29 | 52 trolleybuses, 26 buses | – | published |
+| Zlínsko | 57 | 75 | 113 buses, 25 of them coaches; 1 train cards | – | published |
+| Kroměřížsko | 41 | 59 | 75 buses, 1 of them coaches; 3 train cards | – | published |
+| Uherskohradišťsko | 56 | 66 | 87 buses, 5 of them coaches; 8 train cards | R18 and R18 Luhačovice | published |
+| Vsetínsko · Valašsko | 58 | 78 | 103 buses, 2 of them coaches; 5 train cards | Ex2 cards read theirs from Trains: long distance | published |
 
-- **Coach 820811 is typed already** (22 Dec 2026): it is the far half of 380 Brno – Hulín, passengers stay on, so the through line stands on Brno: buses as card 380 + 811 with its four coaches
-  (7Z9 6869, 4Z3 1951, 4Z3 1950, 2Z6 1844). By the rule it belongs to Zlínsko: when that sheet is designed, move the card there with its coaches, and leave a pointer on Brno: buses; never both.
+- **380 + 811** (Brno – Kroměříž – Zlín – Vsetín) stands on Zlínsko with its four coaches (7Z9 6869, 4Z3 1951, 4Z3 1950, 2Z6 1844); Brno: buses gets a pointer.
+- Licences shared with Olomoucký: the 940s, 950 and 931 – 933 (each kraj types its own licence), 308 and coach 940831 on Olomoucko.
 
 ### Moravskoslezský: 11 sheets
 Published 22 Dec 2026, whole kraj in one go: designer, independent review and confirmation per page, then a kraj-wide check of 10,011 trips and 2,800 stops (`registers/MSK/kraj_check.py`,

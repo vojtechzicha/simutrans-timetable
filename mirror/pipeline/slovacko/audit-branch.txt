@@ -1,0 +1,79 @@
+======== slovacko 37 legs read at a midpoint
+[ok] MHD Uherské Hradiště 3: Na Rybníku -> obchodní zóna (core_to Uherské Hradiště, autobusové nádraží)
+      afternoon trips {'term': 7, 'path': 2}; window slots [('13:05', 'empty', ''), ('13:35', 'term', 'Staré Město, obchodní zóna'), ('14:05', 'term', 'Staré Město, obchodní zóna'), ('14:35', 'term', 'Staré Město, obchodní zóna'), ('15:05', 'term', 'Staré Město, obchodní zóna'), ('15:35', 'term', 'Staré Město, obchodní zóna'), ('16:05', 'empty', ''), ('16:35', 'empty', ''), ('17:05', 'term', 'Staré Město, obchodní zóna'), ('17:35', 'term', 'Staré Město, obchodní zóna'), ('18:05', 'empty', ''), ('18:35', 'term', 'Staré Město, obchodní zóna')]
+[ok] MHD Uherské Hradiště 4: Jarošov, náves -> Štěpnice, Zahrádky (core_to Uherské Hradiště, Štěpnice, Za Alejí)
+      afternoon trips {'term': 9, 'path': 1}; window slots [('13:25', 'term', 'Uherské Hradiště, Štěpnice, Zahrádky'), ('13:55', 'empty', ''), ('14:25', 'term', 'Uherské Hradiště, Štěpnice, Zahrádky'), ('14:55', 'term', 'Uherské Hradiště, Štěpnice, Zahrádky'), ('15:25', 'term', 'Uherské Hradiště, Štěpnice, Zahrádky'), ('15:55', 'term', 'Uherské Hradiště, Štěpnice, Zahrádky'), ('16:25', 'term', 'Uherské Hradiště, Štěpnice, Zahrádky'), ('16:55', 'term', 'Uherské Hradiště, Štěpnice, Zahrádky'), ('17:25', 'term', 'Uherské Hradiště, Štěpnice, Zahrádky'), ('17:55', 'term', 'Uherské Hradiště, Štěpnice, Zahrádky'), ('18:25', 'empty', ''), ('18:55', 'term', 'Uherské Hradiště, Štěpnice, Zahrádky')]
+[ok] MHD Uherské Hradiště 6: Míkovice, Na Příkopě -> nemocnice (core_to Uherské Hradiště, autobusové nádraží)
+      afternoon trips {'term': 9, 'path': 1}; window slots [('13:05', 'term', 'Uherské Hradiště, nemocnice'), ('13:35', 'term', 'Uherské Hradiště, nemocnice'), ('14:05', 'term', 'Uherské Hradiště, nemocnice'), ('14:35', 'term', 'Uherské Hradiště, nemocnice'), ('15:05', 'term', 'Uherské Hradiště, nemocnice'), ('15:35', 'path', 'Uherské Hradiště, autobusové nádraží'), ('16:05', 'term', 'Uherské Hradiště, nemocnice'), ('16:35', 'term', 'Uherské Hradiště, nemocnice'), ('17:05', 'term', 'Uherské Hradiště, nemocnice'), ('17:35', 'term', 'Uherské Hradiště, nemocnice'), ('18:05', 'term', 'Uherské Hradiště, nemocnice'), ('18:35', 'term', 'Uherské Hradiště, nemocnice')]
+[ok] 374: autobusové nádraží -> Jalubí (core_to Staré Město, Jalubská)
+      afternoon trips {'term': 5}; window slots [('13:25', 'empty', ''), ('14:55', 'empty', ''), ('16:25', 'term', 'Jalubí'), ('17:55', 'empty', '')]
+[beyond] 374: Jalubí -> autobusové nádraží (core_to Staré Město, Jalubská)
+      afternoon trips {'term': 4, 'beyond': 1}; window slots [('13:05', 'empty', ''), ('14:35', 'empty', ''), ('16:05', 'empty', ''), ('17:35', 'empty', '')]
+      ends off the path: {'beyond: Kunovice, Let': 1}
+[ok] 374 Tovární: Jalubí -> autobusové nádraží (core_to Staré Město, železniční stanice)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('13:36', 'path', 'Staré Město, železniční stanice'), ('15:06', 'empty', ''), ('16:36', 'empty', ''), ('18:06', 'empty', '')]
+[ok] 376: autobusové nádraží -> Dolina, hájenka (core_to Babice)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('13:15', 'path', 'Babice'), ('14:35', 'empty', ''), ('15:55', 'empty', ''), ('17:15', 'empty', ''), ('18:35', 'term', 'Kudlovice, Dolina, hájenka')]
+[ok] 376: Dolina, hájenka -> autobusové nádraží (core_to Babice, hřbitov)
+      afternoon trips {'term': 4}; window slots [('14:10', 'term', 'Uherské Hradiště, autobusové nádraží'), ('15:30', 'empty', ''), ('16:50', 'term', 'Uherské Hradiště, autobusové nádraží'), ('18:10', 'empty', '')]
+[ok] 365: autobusové nádraží -> Ořechov (core_to Polešovice, u kina)
+      afternoon trips {'term': 7, 'path': 1}; window slots [('13:09', 'empty', ''), ('13:49', 'term', 'Ořechov'), ('14:29', 'term', 'Ořechov'), ('15:09', 'empty', ''), ('15:49', 'empty', ''), ('16:29', 'term', 'Ořechov'), ('17:09', 'empty', ''), ('17:49', 'empty', ''), ('18:29', 'term', 'Ořechov')]
+[ok] 365: Ořechov -> autobusové nádraží (core_to Polešovice, u kina)
+      afternoon trips {'term': 5}; window slots [('13:10', 'empty', ''), ('13:50', 'empty', ''), ('14:30', 'empty', ''), ('15:10', 'empty', ''), ('15:50', 'empty', ''), ('16:30', 'empty', ''), ('17:10', 'term', 'Uherské Hradiště, autobusové nádraží'), ('17:50', 'empty', ''), ('18:30', 'empty', '')]
+[ok] 180: autobusové nádraží -> autobusové nádraží (core_to Bílovice, Včelary)
+      afternoon trips {'term': 8}; window slots [('13:10', 'empty', ''), ('13:40', 'empty', ''), ('14:10', 'term', 'Uherské Hradiště, autobusové nádraží'), ('14:40', 'empty', ''), ('15:10', 'term', 'Uherské Hradiště, autobusové nádraží'), ('15:40', 'empty', ''), ('16:10', 'term', 'Uherské Hradiště, autobusové nádraží'), ('16:40', 'empty', ''), ('17:10', 'empty', ''), ('17:40', 'empty', ''), ('18:10', 'empty', ''), ('18:40', 'empty', '')]
+[ok] 185: autobusové nádraží -> Baťov, autobusové nádraží (core_to Topolná)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:35', 'term', 'Otrokovice, Baťov, autobusové nádraží'), ('14:55', 'empty', ''), ('16:15', 'empty', ''), ('17:35', 'empty', ''), ('18:55', 'empty', '')]
+[ok] 185: Baťov, autobusové nádraží -> autobusové nádraží (core_to Topolná)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('13:40', 'empty', ''), ('15:00', 'term', 'Uherské Hradiště, autobusové nádraží'), ('16:20', 'empty', ''), ('17:40', 'empty', '')]
+[ok] 385 + 185: autobusová stanice -> Bílovice (core_to Částkov, střed)
+      afternoon trips {'term': 2}; window slots [('14:52', 'empty', ''), ('16:52', 'empty', ''), ('18:52', 'empty', '')]
+[ok] 380: Zlámanec -> autobusové nádraží (core_to Březolupy, zámek)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:08', 'empty', ''), ('15:28', 'empty', ''), ('16:48', 'empty', ''), ('18:08', 'path', 'Bílovice')]
+[ok] 381: autobusové nádraží -> Zlámanec (core_to Bílovice, Včelary)
+      afternoon trips {'path': 1}; window slots [('13:32', 'empty', ''), ('15:32', 'empty', ''), ('17:32', 'empty', '')]
+[ok] 381: Zlámanec -> autobusové nádraží (core_to Nedachlebice)
+      afternoon trips {'term': 1}; window slots [('14:20', 'term', 'Uherské Hradiště, autobusové nádraží'), ('16:20', 'empty', ''), ('18:20', 'empty', '')]
+[ok] 353: dopravní terminál -> sokolovna (core_to Veletiny, křižovatka)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('13:46', 'empty', ''), ('14:46', 'empty', ''), ('15:46', 'empty', ''), ('16:46', 'empty', ''), ('17:46', 'empty', ''), ('18:46', 'empty', '')]
+[ok] 353: sokolovna -> dopravní terminál (core_to Hradčovice, Obecní úřad)
+      afternoon trips {'term': 1}; window slots [('13:20', 'empty', ''), ('14:20', 'empty', ''), ('15:20', 'empty', ''), ('16:20', 'empty', ''), ('17:20', 'empty', ''), ('18:20', 'empty', '')]
+[BRANCH] 352: autobusové nádraží -> Květná (core_to Hluk, hostinec)
+      afternoon trips {'branch': 3, 'term': 1}; window slots [('13:10', 'empty', ''), ('14:30', 'empty', ''), ('15:50', 'empty', ''), ('17:10', 'empty', ''), ('18:30', 'empty', '')]
+      ends off the path: {'branch: Hluk, Autopal': 2, 'branch: Dolní Němčí, rozcestí 1.0': 1}
+[ok] 355: autobusové nádraží -> pošta (core_to Dolní Němčí, náměstí)
+      afternoon trips {'term': 4, 'path': 2}; window slots [('13:22', 'empty', ''), ('14:22', 'term', 'Boršice u Blatnice, pošta'), ('15:22', 'empty', ''), ('16:22', 'empty', ''), ('17:22', 'empty', ''), ('18:22', 'empty', '')]
+[ok] 356: autobusové nádraží -> Autopal (core_to Ostrožská Lhota, Obecní úřad)
+      afternoon trips {'term': 2, 'path': 4}; window slots [('13:10', 'empty', ''), ('14:10', 'empty', ''), ('15:10', 'empty', ''), ('16:10', 'empty', ''), ('17:10', 'empty', ''), ('18:10', 'empty', '')]
+[ok] 356: Autopal -> autobusové nádraží (core_to Kunovice, škola)
+      afternoon trips {'term': 2}; window slots [('13:10', 'empty', ''), ('14:10', 'term', 'Uherské Hradiště, autobusové nádraží'), ('15:10', 'empty', ''), ('16:10', 'empty', ''), ('17:10', 'empty', ''), ('18:10', 'empty', '')]
+[beyond] 900 Koryčany: autobusová stanice -> u hřiště (core_to Koryčany, náměstí)
+      afternoon trips {'term': 1, 'beyond': 2, 'path': 3}; window slots [('13:15', 'empty', ''), ('14:45', 'path', 'Koryčany, náměstí'), ('16:15', 'empty', ''), ('17:45', 'empty', '')]
+      ends off the path: {'beyond: Staré Hutě, Obecní úřad': 2}
+[ok] 320: Újezdec, železniční stanice -> Havřice (core_to Uherský Brod, dopravní terminál)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('13:49', 'empty', ''), ('14:49', 'empty', ''), ('15:49', 'term', 'Uherský Brod, Havřice'), ('16:49', 'empty', ''), ('17:49', 'empty', ''), ('18:49', 'empty', '')]
+[BRANCH] 330: dopravní terminál -> Vyškovec (core_to Vápenice, Losky)
+      afternoon trips {'term': 2, 'branch': 1, 'path': 1}; window slots [('13:32', 'empty', ''), ('14:52', 'empty', ''), ('16:12', 'term', 'Vyškovec'), ('17:32', 'empty', ''), ('18:52', 'empty', '')]
+      ends off the path: {'branch: Vápenice, točna': 1}
+[ok] 331: Olšovec -> dopravní terminál (core_to Lopeník, Obecní úřad)
+      afternoon trips {'path': 1}; window slots [('13:10', 'empty', ''), ('14:30', 'empty', ''), ('15:50', 'empty', ''), ('17:10', 'empty', ''), ('18:30', 'term', 'Uherský Brod, dopravní terminál')]
+[ok] 333 + 343: dopravní terminál -> Volenov (core_to Bánov, náměstí)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('13:05', 'empty', ''), ('14:05', 'empty', ''), ('15:05', 'empty', ''), ('16:05', 'empty', ''), ('17:05', 'empty', ''), ('18:05', 'empty', '')]
+[ok] 333 + 343: Volenov -> dopravní terminál (core_to Bánov, náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:35', 'empty', ''), ('14:35', 'term', 'Uherský Brod, dopravní terminál'), ('15:35', 'term', 'Uherský Brod, dopravní terminál'), ('16:35', 'empty', ''), ('17:35', 'empty', ''), ('18:35', 'empty', '')]
+[ok] 340: dopravní terminál -> Květná (core_to Korytná, horní konec)
+      afternoon trips {'path': 4, 'term': 2}; window slots [('13:20', 'empty', ''), ('14:00', 'empty', ''), ('14:40', 'term', 'Strání, Květná'), ('15:20', 'term', 'Strání, Květná'), ('16:00', 'empty', ''), ('16:40', 'empty', ''), ('17:20', 'path', 'Korytná, horní konec'), ('18:00', 'empty', ''), ('18:40', 'empty', '')]
+[ok] 345: točna -> dopravní terminál (core_to Slavkov, křižovatka)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('13:50', 'empty', ''), ('15:10', 'empty', ''), ('16:30', 'empty', ''), ('17:50', 'empty', '')]
+[ok] 390: dopravní terminál -> Zeveta (core_to Šumice, škola)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:05', 'empty', ''), ('15:05', 'path', 'Rudice, točna'), ('17:05', 'empty', '')]
+[ok] 390: Zeveta -> dopravní terminál (core_to Nezdenice, pohostinství Jednota)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:01', 'empty', ''), ('16:01', 'empty', ''), ('18:01', 'empty', '')]
+[ok] 391: Zeveta -> autobusová stanice (core_to Bojkovice, Přečkovice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:11', 'empty', ''), ('15:41', 'empty', ''), ('17:11', 'empty', ''), ('18:41', 'empty', '')]
+[ok] 391: autobusová stanice -> Zeveta (core_to Bojkovice, železniční stanice)
+      afternoon trips {'term': 2}; window slots [('13:40', 'empty', ''), ('15:10', 'empty', ''), ('16:40', 'empty', ''), ('18:10', 'empty', '')]
+[ok] 395: točna -> Zeveta (core_to Bojkovice, sokolovna)
+      afternoon trips {'term': 4}; window slots [('14:15', 'empty', ''), ('15:35', 'empty', ''), ('16:55', 'empty', ''), ('18:15', 'term', 'Bojkovice, Zeveta')]
+[ok] 397: železniční stanice -> kulturní dům (core_to Žítková, rekreační středisko)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:12', 'empty', ''), ('14:42', 'term', 'Starý Hrozenkov, kulturní dům'), ('16:12', 'empty', ''), ('17:42', 'empty', '')]

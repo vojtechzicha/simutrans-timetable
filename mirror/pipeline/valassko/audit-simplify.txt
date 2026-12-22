@@ -1,0 +1,130 @@
+# Simplify check, valassko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 2)
+2. SWITCH: 7 Simutrans lines change number; each must be a through join
+   661 661 + 648: 648 / 661
+   625 625 + 632: 625 / 632
+   101 101 + 641: 101 / 641
+   140 140 + 641: 140 / 641
+   640 640 + 648: 640 / 648
+   640 640 + 641: 640 / 641
+   647 646 + 647: 646 / 647
+
+3-4. TRIPS and RATE of the public lines that changed (40): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   001101   real   4 |   3 →   4 |   4 |   4 →   4 |   4 →   4
+   101      real  31 |   8 →  12 |  19 |  13 →  18 |  24 →  28
+   102      real   8 |   4 →   3 |   4 |   4 →   4 |   8 →   8
+   110      real  20 |  10 →   8 |  10 |  12 →  10 |  18 →  20
+   120      real  31 |  24 →  20 |  28 |  28 →  28 |  32 →  32
+   140      real  25 |  14 →  17 |  19 |  15 →  18 |  24 →  26
+   502      real  14 |   7 →   5 |  11 |   7 →  11 |  11 →  16
+   620      real  34 |  25 →  23 |  28 |  27 →  28 |  32 →  32
+   621      real  10 |   7 →   9 |  10 |   8 →  10 |   8 →  10
+   622      real  10 |   9 →   6 |   6 |   7 →   6 |  16 →  11
+   623      real  24 |  18 →  21 |  24 |  21 →  23 |  24 →  32
+   625      real   8 |   6 →   4 |   6 |   6 →   6 |   8 →   8
+   626      real  26 |  12 →  10 |  14 |  15 →  12 |  24 →  28
+   628      real  24 |  18 →  18 |  21 |  20 →  20 |  32 →  32
+   631      real  26 |   6 →   6 |  13 |   7 →  10 |  16 →  28
+   632      real  14 |   7 →   7 |  10 |   8 →  10 |  12 →  20
+   633      real  16 |  12 →   8 |  11 |  13 →  11 |  24 →  16
+   640      real  23 |  14 →  15 |  21 |  19 →  19 |  16 →  21
+   641      real  19 |  11 →  14 |  18 |  15 →  18 |  12 →  22
+   643      real   7 |   6 →   7 |   7 |   6 →   7 |   6 →   8
+   644      real  12 |   7 →   5 |   8 |  10 →   8 |  12 →  12
+   645      real   8 |   7 →   4 |   4 |   7 →   4 |  16 →   8
+   646      real  16 |   9 →   7 |  11 |  10 →  11 |  28 →  24
+   647      real   8 |   6 →   1 |   2 |   6 →   2 |   6 →   4   THIN
+   648      real  18 |  12 →  10 |  11 |  12 →  10 |  20 →  24
+   649      real   8 |   5 →   4 |   5 |   5 →   5 |  10 →   8
+   650      real  20 |  16 →  14 |  17 |  14 →  15 |  29 →  28
+   651      real  26 |  10 →  10 |  21 |   9 →  15 |  16 →  32
+   653      real  16 |   5 →   6 |  13 |   6 →  12 |   6 →  14
+   654      real   7 |   3 →   2 |   4 |   5 →   4 |   8 →   8
+   661      real  12 |   8 →   7 |   7 |   8 →   7 |  16 →  12
+   662      real  24 |  19 →  17 |  19 |  23 →  19 |  32 →  24
+   663      real   5 |   3 →   3 |   3 |   3 →   3 |   4 →   3   THIN
+   946001   real  27 |   7 →  10 |  18 |   7 →  18 |  16 →  24
+   946003   real  27 |  10 →   7 |  19 |  19 →  19 |  24 →  24
+   946005   real   9 |   2 →   2 |   3 |   3 →   3 |  16 →  16
+   946006   real  15 |   8 →   3 |   7 |   8 →   6 |  10 →   8   THIN
+   946007   real   8 |   4 →   3 |   3 |   4 →   3 |   8 →  16
+   946010   real  10 |   4 →   4 |   7 |   8 →   7 |  13 →  12
+   979      real  23 |  16 →  18 |  20 |  16 →  20 |  16 →  24
+
+LOST trips (had a slot, now none within 10 min or cut short): 66
+   110/72 Vizovice, náměstí 12:05 → Vsetín, dopravní terminál 12:45: nearest slot 36 min off
+   110/25 Vsetín, dopravní terminál 15:20 → Vizovice, náměstí 16:01: nearest slot 35 min off
+   110/122 Vizovice, náměstí 16:05 → Vsetín, dopravní terminál 16:45: nearest slot 36 min off
+   110/41 Vsetín, dopravní terminál 19:20 → Vizovice, náměstí 19:59: nearest slot 35 min off
+   502/9 Horní Lideč, železniční stanice 12:35 → Lačnov, Kozinec 12:46: nearest slot 14 min off
+   502/13 Horní Lideč, železniční stanice 15:35 → Lačnov, Kozinec 15:46: nearest slot 14 min off
+   622/9 Valašské Meziříčí, autobusová stanice 14:22 → Malá Bystřice, restaurace U Kočibů 14:55: nearest slot 30 min off
+   622/13 Bystřička, železniční stanice 16:41 → Malá Bystřice, revír 16:57: nearest slot 28 min off
+   622/16 Malá Bystřice, revír 16:58 → Valašské Meziříčí, autobusová stanice 17:36: nearest slot 30 min off
+   625/24 Velká Lhota, točna 15:15 → Valašské Meziříčí, autobusová stanice 15:38: nearest slot 15 min off
+   626/12 Valašská Bystřice, Kelnar 12:00 → Rožnov pod Radhoštěm, autobusová stanice 12:25: nearest slot 20 min off
+   626/11 Rožnov pod Radhoštěm, autobusová stanice 13:30 → Valašská Bystřice, Kelnar 13:55: nearest slot 13 min off
+   626/14 Valašská Bystřice, Kelnar 14:00 → Rožnov pod Radhoštěm, autobusová stanice 14:25: nearest slot 20 min off
+   626/13 Rožnov pod Radhoštěm, autobusová stanice 15:30 → Valašská Bystřice, Kelnar 15:55: nearest slot 27 min off
+   626/16 Valašská Bystřice, Kelnar 16:00 → Rožnov pod Radhoštěm, autobusová stanice 16:25: nearest slot 20 min off
+   626/15 Rožnov pod Radhoštěm, autobusová stanice 17:30 → Valašská Bystřice, Kelnar 17:55: nearest slot 13 min off
+   626/18 Valašská Bystřice, Kelnar 18:00 → Rožnov pod Radhoštěm, autobusová stanice 18:25: nearest slot 20 min off
+   626/17 Rožnov pod Radhoštěm, autobusová stanice 19:30 → Valašská Bystřice, Kelnar 19:55: nearest slot 27 min off
+   631/41 Valašské Meziříčí, autobusová stanice 14:40 → Kelč, autobusová stanice 15:31: nearest slot 25 min off
+   631/52 Kelč, autobusová stanice 15:15 → Valašské Meziříčí, autobusová stanice 16:03: nearest slot 15 min off
+   631/58 Kunovice, železniční stanice 17:07 → Loučka, Lázy, obecní úřad 17:19: nearest slot 30 min off
+   631/51 Kunovice, železniční stanice 17:09 → Kelč, autobusová stanice 17:27: nearest slot 17 min off
+   631/59 Valašské Meziříčí, autobusová stanice 18:40 → Kelč, autobusová stanice 19:30: nearest slot 25 min off
+   632/17 Valašské Meziříčí, autobusová stanice 14:10 → Kelč, autobusová stanice 14:50: nearest slot 37 min off
+   632/21 Valašské Meziříčí, autobusová stanice 18:10 → Kelč, autobusová stanice 18:42: nearest slot 37 min off
+   633/12 Lešná, Jasenice, točna 14:04 → Valašské Meziříčí, autobusová stanice 14:20: nearest slot 50 min off
+   633/19 Lešná, Vysoká, točna 17:01 → Lešná, Jasenice, točna 17:07: nearest slot 55 min off
+   633/23 Lešná, Vysoká, točna 19:05 → Lešná, Jasenice, točna 19:11: nearest slot 51 min off
+   644/9 Vsetín, dopravní terminál 12:22 → Zděchov, hotel 12:46: nearest slot 45 min off
+   644/16 Zděchov, hotel 15:08 → Vsetín, dopravní terminál 15:32: nearest slot 56 min off
+   644/17 Vsetín, dopravní terminál 16:32 → Zděchov, hotel 16:56: nearest slot 55 min off
+   644/22 Zděchov, hotel 19:00 → Vsetín, dopravní terminál 19:26: nearest slot 56 min off
+   645/15 Huslenky, Uherská, konečná 13:32 → Halenkov, Černé, konečná 14:06: nearest slot 60 min off
+   645/20 Halenkov, Černé, konečná 15:13 → Huslenky, Uherská, konečná 15:34: nearest slot 54 min off
+   645/19 Huslenky, Uherská, konečná 15:37 → Halenkov, Černé, konečná 16:08: nearest slot 55 min off
+   646/17 Halenkov, střed 13:30 → Halenkov, Dinotice, u Svrčinů 13:38: nearest slot 30 min off
+   647/7 Halenkov, střed 13:20 → Halenkov, Lušová, revír 13:36: no slot
+   647/11 Halenkov, střed 14:20 → Halenkov, Lušová, revír 14:29: no slot
+   647/12 Halenkov, Lušová, revír 14:30 → Halenkov, střed 14:40: nearest slot 50 min off
+   647/9 Halenkov, střed 15:20 → Halenkov, Lušová, revír 15:29: no slot
+   648/35 Velké Karlovice, rozcestí Soláň 15:20 → Velké Karlovice, Miloňov, hotel 15:29: no slot
+   648/40 Velké Karlovice, Miloňov, hotel 15:30 → Velké Karlovice, rozcestí Soláň 15:39: nearest slot 59 min off
+   649/19 Velké Karlovice, rozcestí Soláň 12:42 → Velké Karlovice, Podťaté, Světlá 13:18: nearest slot 21 min off
+   649/18 Velké Karlovice, Podťaté, Světlá 13:23 → Karolinka, Stanovnice, Spálená 13:56: nearest slot 23 min off
+   650/50 Rožnov pod Radhoštěm, u náměstí 14:55 → Rožnov pod Radhoštěm, Dolní Paseky, točna 15:19: nearest slot 12 min off
+   650/52 Rožnov pod Radhoštěm, u náměstí 16:05 → Rožnov pod Radhoštěm, Dolní Paseky, točna 16:16: nearest slot 22 min off
+   654/14 Rožnov pod Radhoštěm, autobusová stanice 15:35 → Rožnov pod Radhoštěm, autobusová stanice 16:10: nearest slot 25 min off
+   661/12 Velké Karlovice, Podťaté, Světlá 12:21 → Rožnov pod Radhoštěm, autobusová stanice 13:22: nearest slot 45 min off
+   661/14 Velké Karlovice, rozcestí Soláň 14:36 → Rožnov pod Radhoštěm, autobusová stanice 15:18: nearest slot 45 min off
+   661/22 Velké Karlovice, rozcestí Soláň 15:40 → Rožnov pod Radhoštěm, autobusová stanice 16:22: nearest slot 11 min off
+   661/16 Velké Karlovice, rozcestí Soláň 16:40 → Rožnov pod Radhoštěm, autobusová stanice 17:22: nearest slot 49 min off
+   661/18 Velké Karlovice, Podťaté, Světlá 18:21 → Rožnov pod Radhoštěm, autobusová stanice 19:18: nearest slot 45 min off
+   662/12 Prostřední Bečva, Kněhyně, Skokan 13:18 → Rožnov pod Radhoštěm, autobusová stanice 13:45: nearest slot 12 min off
+   662/19 Rožnov pod Radhoštěm, autobusová stanice 14:10 → Prostřední Bečva, Kněhyně, Skokan 14:38: nearest slot 20 min off
+   662/27 Rožnov pod Radhoštěm, autobusová stanice 16:00 → Prostřední Bečva, Kněhyně, Skokan 16:28: nearest slot 30 min off
+   662/46 Prostřední Bečva, Kněhyně, Skokan 16:28 → Rožnov pod Radhoštěm, autobusová stanice 16:55: nearest slot 30 min off
+   946001/64 Valašské Meziříčí, Stan.MHD u náměstí 15:50 → Krhová, točna 16:04: nearest slot 14 min off
+   946003/30 Valašské Meziříčí, Stan.MHD u náměstí 12:23 → Valašské Meziříčí, Podlesí, točna 12:33: nearest slot 11 min off
+   946006/39 Valašské Meziříčí, Na Štěpánově točna 13:27 → Valašské Meziříčí, Na Štěpánově točna 14:05: nearest slot 28 min off
+   946006/81 Valašské Meziříčí, Stan.MHD u náměstí 16:05 → Valašské Meziříčí, Hrachovec, lom 16:45: its slot stops short of the last stop
+   946006/57 Valašské Meziříčí, železniční stanice 17:24 → Valašské Meziříčí, Hrachovec, lom 17:54: nearest slot 17 min off
+   946007/33 Valašské Meziříčí, Stan.MHD u náměstí 13:05 → Valašské Meziříčí, Hrachovec, lom 13:15: nearest slot 21 min off
+   946007/25 Valašské Meziříčí, Hrachovec, lom 13:18 → Valašské Meziříčí, Hrachovec, lom 14:05: no slot
+   946010/21 Valašské Meziříčí, železniční stanice 15:24 → Valašské Meziříčí, železniční stanice 15:57: nearest slot 11 min off
+   946010/18 Valašské Meziříčí, železniční stanice 15:57 → Valašské Meziříčí, železniční stanice 16:30: nearest slot 13 min off
+   946010/22 Valašské Meziříčí, železniční stanice 19:11 → Valašské Meziříčí, železniční stanice 19:44: nearest slot 21 min off
+
+5. STOPS no longer served by any line: 2
+   Halenkov, Břežitá, konečná
+   Všechovice, autobusová stanice
+
+6. BUSES 91 → 103; Simutrans lines 62 → 78, unchanged 15
+   gone: MHD 1 Krhová (1), MHD 3 (2), MHD 5 (1), MHD 6 (1), MHD 7 (1), MHD 10 (1), 661 (2), 633 Lešná (1), 140 (2), 646 Dinotice (1), 647 (1), 648 Miloňov (1)
+   new: 608 (1), 611 (1), MHD Valašské Meziříčí 1 (2), MHD Valašské Meziříčí 3 Nemocnice (1), MHD Valašské Meziříčí 3 Palackého (1), MHD Valašské Meziříčí 5 (1), MHD Valašské Meziříčí 6 (1), MHD Valašské Meziříčí 7 (1), MHD Valašské Meziříčí 8 (2), MHD Valašské Meziříčí 10 (1), 651 Rožnov (1), 651 Vidče (1), 652 (1), 661 Podťaté (1), 661 + 648 (1), 979 Horní Bečva (1), 626 Hajdůšky (1), 621 Malá Bystřice (1), 623 vozovna (1), 633 Vysoká (1), 101 + 641 (1), 140 Hošťálková (2), 140 + 641 (1), 640 + 648 (1), 640 + 641 (1), 643 Hovězí (1), 644 Jablůnka (1), 646 + 647 (1)
+   changed: 603 (1 → 1), 650 Dolní Paseky (1 → 1), 650 Koryčanské paseky (1 → 1), 651 (1 → 1), 653 (1 → 2), 654 (1 → 1), 662 Kněhyně (1 → 1), 663 (1 → 1), 979 (2 → 2), 979 Bílá (1 → 1), 626 (2 → 1), 621 (2 → 2), 120 (9 → 8), 620 (5 → 4), 622 (1 → 1), 623 (1 → 1), 625 + 632 (1 → 1), 628 (1 → 1), 631 (2 → 2), 631 Lázy (1 → 1), 632 (2 → 1), 633 (1 → 1), 101 Střelná (2 → 2), 110 Vizovice (2 → 1), 110 Pozděchov (1 → 1), 140 Zlín (2 → 2), 641 (1 → 1), 643 (1 → 1), 644 (1 → 1), 645 (1 → 1), 646 (1 → 1), 649 (1 → 1), 102 (1 → 1), 502 (1 → 1), 001101 (2 → 2)

@@ -431,7 +431,9 @@ OWN_REGISTER = {'praha-koleje', 'praha-bus', 'mlada-boleslav', 'benesovsko', 'pr
                 'kladensko', 'melnicko', 'mladoboleslavsko', 'nymbursko', 'kolinsko', 'kutnohorsko', 'praha-vychod',
                 'brno-koleje', 'brno-bus',   # Jihomoravský, 18 Dec 2026: the old Brno sheets leave the site
                 'ostrava-koleje', 'ostrava-bus', 'havirov', 'karvinsko', 'frydek-mistek', 'trinec', 'frydecko-tesinsko', 'opava', 'opavsko',
-                'novojicinsko', 'bruntalsko'}   # Moravskoslezský, 22 Dec 2026: the old Ostrava, Havířov and ODIS sheets leave the site
+                'novojicinsko', 'bruntalsko',   # Moravskoslezský, 22 Dec 2026: the old Ostrava, Havířov and ODIS sheets leave the site
+                'olomouc', 'olomoucko', 'prostejovsko', 'prerovsko', 'sumpersko-jesenicko', 'zabrezsko',
+                'zlin', 'zlinsko', 'kromerizsko', 'slovacko', 'valassko'}   # Olomoucký, 22 Dec 2026: the two old Olomouc sheets leave the site
 def site_slug(fn):
     import unicodedata
     t = ''.join(ch for ch in unicodedata.normalize('NFD', re.sub(r'\.html$', '', fn, flags=re.I)) if not unicodedata.combining(ch))

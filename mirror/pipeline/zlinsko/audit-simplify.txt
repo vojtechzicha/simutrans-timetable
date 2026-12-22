@@ -1,0 +1,199 @@
+# Simplify check, zlinsko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 2)
+2. SWITCH: 11 Simutrans lines change number; each must be a through join
+   190 190 + 520: 190 / 520
+   521 521 + 190: 190 / 521
+   535 535 + 505: 505 / 535
+   525 525 + 193: 193 / 525 / 535
+   515 515 + 525: 515 / 525
+   532 532 + 410: 410 / 532
+   410 410 + 532: 410 / 532
+   503 503 + 511: 503 / 511
+   506 506 + 523: 506 / 523
+   820811 380 + 811: 721380 / 820811
+   823955 823955: 822955 / 823955 / 824955
+
+3-4. TRIPS and RATE of the public lines that changed (45): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   122      real   7 |   6 →   2 |   4 |   5 →   3 |   6 →   8
+   130      real  26 |   8 →   8 |  17 |   8 →  16 |   8 →  24
+   153      real  18 |  13 →  17 |  17 |  13 →  17 |  16 →  20
+   154      real  23 |   6 →  13 |  18 |   7 →  17 |   6 →  23
+   160      real  12 |   5 →   6 |   9 |   8 →   9 |  16 →  16
+   165      real  17 |   4 →   4 |   9 |   4 →   7 |   4 →  14
+   170      real  17 |   9 →   9 |  14 |  13 →  14 |  16 →  16
+   190      real  18 |   7 →   3 |   9 |   7 →   8 |   8 →  16
+   192      real  19 |   6 →   9 |  14 |   9 →  14 |  12 →  18
+   193      real  16 |  10 →   7 |   9 |  10 →   7 |  10 →  14
+   410      real  17 |   7 →   7 |  12 |   9 →  10 |  12 →  20
+   411      real   8 |   4 →   2 |   3 |   4 →   3 |   4 →   8
+   421      real  12 |   8 →   4 |   6 |   7 →   6 |  16 →  10   THIN
+   425      real  12 |   6 →   4 |   6 |   6 →   5 |   6 →  12
+   430      real  12 |   6 →   1 |   7 |   6 →   7 |   6 →  16
+   431      real  16 |  12 →   6 |   8 |  12 →   8 |  12 →  17
+   432      real   8 |   6 →   1 |   3 |   6 →   3 |   6 →   8
+   440      real   7 |   4 →   2 |   2 |   4 →   2 |   4 →   8
+   442      real  19 |  14 →  12 |  13 |   9 →  13 |  14 →  24
+   445      real   6 |   4 →   6 |   6 |   4 →   6 |   4 →   6
+   456      real   2 |   2 →   2 |   2 |   2 →   2 |   2 →   2
+   460      real   6 |   4 →   2 |   4 |   4 →   4 |   4 →   6
+   471      real   9 |   4 →   1 |   4 |   4 →   4 |   4 →  10
+   472      real  10 |   2 →   6 |   6 |   2 →   6 |   2 →  12
+   473      real  11 |   6 →   2 |   5 |   6 →   5 |   6 →  12
+   474      real  11 |   4 →   3 |   4 |   4 →   3 |   4 →  11
+   480      real  14 |   6 →   2 |   6 |  12 →   6 |  24 →  16
+   500      real  10 |   8 →   2 |   5 |   8 →   5 |   8 →  12
+   501      real   5 |   2 →   3 |   3 |   2 →   3 |   2 →   4
+   503      real  16 |   8 →   2 |   4 |   8 →   3 |   8 →   8
+   504      real  11 |   6 →   1 |   4 |   5 →   3 |   6 →  11
+   505      real  19 |   8 →   3 |   6 |   8 →   6 |   8 →  15
+   506      real  18 |   8 →   3 |   7 |   8 →   7 |   8 →  17
+   510      real  12 |   6 →   4 |   6 |   6 →   5 |   6 →  16
+   511      real  13 |   8 →   1 |   2 |   8 →   2 |   8 →   8
+   516      real   9 |   4 →   5 |   6 |   4 →   4 |   4 →  11
+   520      real   9 |   3 →   2 |   2 |   3 →   1 |   4 →   4
+   521      real   7 |   6 →   1 |   1 |   6 →   1 |   6 →   4   THIN
+   522      real  14 |  10 →  12 |  12 |  10 →  12 |  10 →  20
+   523      real  15 |   8 →  12 |  12 |   8 →  11 |   8 →  13
+   532      real  11 |   3 →   5 |   7 |   2 →   6 |   4 →  10
+   535      real  14 |   6 →   8 |   9 |   6 →   6 |   6 →  10
+   822990   real   7 |   2 →   3 |   3 |   2 →   3 |   2 →   8
+   824990   real   3 |   2 →   1 |   1 |   2 →   1 |   2 →   8
+   827971   real   5 |   2 →   5 |   5 |   2 →   5 |   2 →   6
+
+LOST trips (had a slot, now none within 10 min or cut short): 125
+   122/51 Luhačovice, autobusová stanice 12:15 → Vizovice, náměstí 12:44: nearest slot 55 min off
+   122/14 Vizovice, náměstí 13:25 → Luhačovice, autobusová stanice 13:55: nearest slot 40 min off
+   122/10 Vizovice, náměstí 14:25 → Luhačovice, autobusová stanice 14:53: nearest slot 20 min off
+   130/28 Vsetín, dopravní terminál 14:45 → Zlín, autobusové nádraží 15:55: nearest slot 15 min off
+   160/20 Zlín, autobusové nádraží 16:10 → Kroměříž, autobusové nádraží 17:09: nearest slot 15 min off
+   165/5 Kroměříž, autobusové nádraží 13:00 → Uherské Hradiště, autobusové nádraží 14:35: nearest slot 25 min off
+   165/86 Uherské Hradiště, autobusové nádraží 15:50 → Kroměříž, autobusové nádraží 16:59: nearest slot 15 min off
+   190/62 Zlín, autobusové nádraží 14:30 → Uherský Brod, dopravní terminál 15:14: nearest slot 18 min off
+   190/67 Uherský Brod, dopravní terminál 14:45 → Luhačovice, autobusová stanice 15:05: nearest slot 28 min off
+   190/17 Uherský Brod, dopravní terminál 15:40 → Luhačovice, autobusová stanice 16:00: nearest slot 25 min off
+   190/20 Zlín, autobusové nádraží 17:35 → Uherský Brod, dopravní terminál 18:40: nearest slot 37 min off
+   192/22 Zlín, autobusové nádraží 14:05 → Uherský Brod, dopravní terminál 14:55: nearest slot 15 min off
+   192/31 Uherský Brod, dopravní terminál 14:55 → Zlín, autobusové nádraží 15:47: nearest slot 25 min off
+   192/33 Uherský Brod, dopravní terminál 15:40 → Zlín, autobusové nádraží 16:30: nearest slot 20 min off
+   192/37 Uherský Brod, dopravní terminál 18:45 → Zlín, autobusové nádraží 19:35: nearest slot 25 min off
+   192/39 Uherský Brod, dopravní terminál 19:50 → Zlín, autobusové nádraží 20:40: nearest slot 30 min off
+   193/21 Slavičín, Lukšín 14:30 → Bojkovice, železniční stanice 15:10: nearest slot 40 min off
+   193/20 Bojkovice, železniční stanice 15:15 → Slavičín, Lukšín 15:52: its slot stops short of the last stop
+   193/18 Bojkovice, železniční stanice 15:50 → Slavičín, Lukšín 16:27: nearest slot 25 min off
+   193/27 Slavičín, Radnice 16:10 → Bojkovice, železniční stanice 16:50: nearest slot 58 min off
+   193/22 Bojkovice, železniční stanice 17:20 → Slavičín, Lukšín 18:00: its slot stops short of the last stop
+   410/8 Zlín, autobusové nádraží 12:05 → Luhačovice, autobusová stanice 12:54: nearest slot 25 min off
+   410/12 Zlín, autobusové nádraží 14:35 → Luhačovice, autobusová stanice 15:15: its slot stops short of the last stop
+   410/63 Luhačovice, autobusová stanice 14:45 → Zlín, autobusové nádraží 15:33: nearest slot 25 min off
+   410/13 Luhačovice, autobusová stanice 18:20 → Zlín, autobusové nádraží 19:00: nearest slot 30 min off
+   411/10 Zlín, autobusové nádraží 13:45 → Provodov, Obecní úřad 14:21: nearest slot 60 min off
+   411/15 Provodov, Obecní úřad 15:00 → Zlín, autobusové nádraží 15:30: nearest slot 50 min off
+   411/17 Provodov, Obecní úřad 19:20 → Zlín, autobusové nádraží 19:48: nearest slot 50 min off
+   421/23 Vizovice, náměstí 14:10 → Ublo, MŠ 14:27: nearest slot 27 min off
+   421/24 Ublo, MŠ 14:30 → Zlín, autobusové nádraží 15:12: nearest slot 25 min off
+   421/29 Vizovice, náměstí 16:10 → Ublo, MŠ 16:27: nearest slot 33 min off
+   421/28 Ublo, MŠ 16:30 → Vizovice, náměstí 16:47: nearest slot 35 min off
+   425/11 Zlín, autobusové nádraží 12:20 → Hrobice, restaurace 12:48: nearest slot 30 min off
+   425/13 Zlín, autobusové nádraží 13:45 → Hrobice, restaurace 14:14: nearest slot 35 min off
+   425/22 Ostrata, horní zastávka 14:45 → Zlín, autobusové nádraží 15:10: nearest slot 30 min off
+   425/26 Ostrata, horní zastávka 17:10 → Zlín, autobusové nádraží 17:35: nearest slot 35 min off
+   430/28 Podkopná Lhota, Moravan 17:45 → Zlín, autobusové nádraží 18:30: nearest slot 15 min off
+   431/75 Vizovice, náměstí 13:55 → Vizovice, Lázeňská točna 14:00: nearest slot 30 min off
+   431/76 Vizovice, Lázeňská točna 14:05 → Vizovice, náměstí 14:09: nearest slot 26 min off
+   431/21 Vizovice, náměstí 14:45 → Vizovice, Lázeňská točna 14:50: nearest slot 20 min off
+   431/26 Vizovice, Lázeňská točna 14:55 → Vizovice, náměstí 14:59: nearest slot 24 min off
+   431/23 Zádveřice-Raková, Zádveřice, Jednota 15:09 → Zádveřice-Raková, Zádveřice, Jednota 15:19: nearest slot 25 min off
+   432/10 Hrobice, restaurace 12:55 → Zlín, autobusové nádraží 13:25: nearest slot 44 min off
+   432/11 Zlín, autobusové nádraží 13:30 → Ostrata, horní zastávka 14:00: nearest slot 55 min off
+   432/14 Hrobice, restaurace 14:15 → Zlín, autobusové nádraží 14:40: nearest slot 36 min off
+   432/16 Hrobice, restaurace 15:06 → Zlín, autobusové nádraží 15:40: nearest slot 33 min off
+   432/17 Zlín, autobusové nádraží 16:15 → Ostrata, horní zastávka 16:54: nearest slot 20 min off
+   440/16 Držková, točna 12:46 → Zlín, autobusové nádraží 13:26: nearest slot 29 min off
+   440/17 Zlín, autobusové nádraží 18:50 → Držková, točna 19:28: nearest slot 40 min off
+   442/17 Fryšták, náměstí 12:30 → Lukov, točna 12:42: nearest slot 30 min off
+   442/24 Lukov, točna 13:43 → Fryšták, náměstí 13:51: nearest slot 30 min off
+   442/25 Fryšták, náměstí 14:30 → Lukov, točna 14:42: nearest slot 30 min off
+   442/33 Zlín, autobusové nádraží 18:15 → Lukov, točna 18:42: nearest slot 30 min off
+   460/23 Zlín, autobusové nádraží 16:55 → Zlín, autobusové nádraží 17:54: nearest slot 20 min off
+   471/15 Zlín, autobusové nádraží 14:25 → Halenkovice, Na Kopci 15:25: nearest slot 20 min off
+   471/21 Zlín, autobusové nádraží 16:40 → Halenkovice, Na Kopci 17:29: nearest slot 25 min off
+   471/24 Halenkovice, Na Kopci 17:30 → Zlín, autobusové nádraží 18:20: nearest slot 20 min off
+   472/17 Otrokovice, Štěrkoviště 14:25 → Žlutava, točna 15:03: nearest slot 22 min off
+   472/22 Žlutava, točna 15:04 → Otrokovice, Štěrkoviště 15:30: nearest slot 20 min off
+   473/11 Zlín, autobusové nádraží 13:25 → Napajedla, hospodářská škola 13:54: nearest slot 20 min off
+   473/18 Napajedla, závod Slávia 14:08 → Zlín, autobusové nádraží 14:40: nearest slot 21 min off
+   473/22 Napajedla, hospodářská škola 15:35 → Zlín, autobusové nádraží 16:00: nearest slot 16 min off
+   474/17 Otrokovice, Baťov, autobusové nádraží 13:20 → Komárov 14:13: nearest slot 30 min off
+   474/30 Komárov 14:15 → Otrokovice, Baťov, autobusové nádraží 14:44: nearest slot 23 min off
+   474/19 Otrokovice, Baťov, autobusové nádraží 14:30 → Komárov 15:07: nearest slot 40 min off
+   474/22 Komárov 15:15 → Otrokovice, Baťov, autobusové nádraží 15:48: nearest slot 37 min off
+   480/15 Zlín, autobusové nádraží 13:30 → Březnice, točna 13:45: nearest slot 15 min off
+   480/16 Březnice, točna 13:50 → Zlín, autobusové nádraží 14:05: nearest slot 15 min off
+   480/73 Zlín, autobusové nádraží 15:00 → Březnice, točna 15:15: nearest slot 15 min off
+   480/74 Březnice, točna 15:20 → Zlín, autobusové nádraží 15:35: nearest slot 15 min off
+   480/75 Zlín, autobusové nádraží 15:40 → Březnice, točna 15:55: nearest slot 25 min off
+   480/76 Březnice, točna 15:55 → Zlín, autobusové nádraží 16:10: nearest slot 20 min off
+   500/11 Valašské Klobouky, autobusová stanice 12:00 → Zlín, autobusové nádraží 13:15: nearest slot 30 min off
+   500/13 Valašské Klobouky, autobusová stanice 13:30 → Zlín, autobusové nádraží 14:40: nearest slot 40 min off
+   500/14 Zlín, autobusové nádraží 15:05 → Valašské Klobouky, autobusová stanice 16:19: nearest slot 20 min off
+   500/16 Zlín, autobusové nádraží 17:10 → Valašské Klobouky, autobusová stanice 18:19: nearest slot 25 min off
+   500/17 Valašské Klobouky, autobusová stanice 17:15 → Zlín, autobusové nádraží 18:25: nearest slot 25 min off
+   503/21 Valašské Klobouky, autobusová stanice 13:30 → Nedašova Lhota, točna 14:01: no slot
+   503/26 Nedašova Lhota, točna 14:02 → Valašské Klobouky, autobusová stanice 14:27: nearest slot 15 min off
+   503/27 Valašské Klobouky, autobusová stanice 14:40 → Nedašova Lhota, točna 15:14: no slot
+   503/29 Valašské Klobouky, autobusová stanice 15:53 → Nedašova Lhota, točna 16:15: no slot
+   503/34 Nedašova Lhota, točna 18:02 → Valašské Klobouky, autobusová stanice 18:29: nearest slot 15 min off
+   503/33 Valašské Klobouky, autobusová stanice 18:40 → Nedašova Lhota, točna 19:15: no slot
+   504/15 Valašské Klobouky, autobusová stanice 13:00 → Brumov-Bylnice, Sidonie, Kopanice 13:42: nearest slot 41 min off
+   504/20 Brumov-Bylnice, Sidonie, Kopanice 13:45 → Valašské Klobouky, autobusová stanice 14:29: nearest slot 40 min off
+   504/21 Valašské Klobouky, autobusová stanice 14:45 → Brumov-Bylnice, Sidonie, Kopanice 15:24: nearest slot 34 min off
+   504/22 Brumov-Bylnice, Sidonie, Kopanice 14:55 → Valašské Klobouky, autobusová stanice 15:34: nearest slot 20 min off
+   505/22 Štítná nad Vláří-Popov, Štítná 13:35 → Valašské Klobouky, autobusová stanice 14:11: nearest slot 26 min off
+   505/27 Valašské Klobouky, autobusová stanice 14:45 → Štítná nad Vláří-Popov, Štítná 15:14: nearest slot 25 min off
+   505/26 Slavičín, Lukšín 15:01 → Valašské Klobouky, autobusová stanice 15:39: nearest slot 41 min off
+   505/29 Valašské Klobouky, autobusová stanice 15:25 → Slavičín, Radnice 15:57: nearest slot 15 min off
+   505/30 Slavičín, Radnice 17:02 → Valašské Klobouky, autobusová stanice 17:37: nearest slot 23 min off
+   505/35 Valašské Klobouky, autobusová stanice 17:35 → Slavičín, Radnice 18:08: nearest slot 20 min off
+   506/22 Slavičín, Lukšín 13:45 → Bohuslavice nad Vláří, točna 13:58: nearest slot 11 min off
+   506/24 Slavičín, Lukšín 13:50 → Valašské Klobouky, autobusová stanice 14:17: nearest slot 16 min off
+   506/21 Bohuslavice nad Vláří, točna 14:00 → Slavičín, Lukšín 14:10: nearest slot 21 min off
+   506/28 Slavičín, Lukšín 15:10 → Valašské Klobouky, železniční stanice 15:38: nearest slot 24 min off
+   506/25 Valašské Klobouky, autobusová stanice 15:25 → Slavičín, Lukšín 15:57: nearest slot 20 min off
+   506/27 Valašské Klobouky, autobusová stanice 16:30 → Slavičín, Lukšín 16:52: nearest slot 25 min off
+   510/12 Zlín, autobusové nádraží 12:00 → Valašské Klobouky, ZŠ 13:10: its slot stops short of the last stop
+   510/22 Zlín, autobusové nádraží 15:40 → Valašské Klobouky, autobusová stanice 16:53: nearest slot 30 min off
+   510/23 Valašské Klobouky, autobusová stanice 17:05 → Zlín, autobusové nádraží 18:10: nearest slot 20 min off
+   511/11 Valašské Klobouky, autobusová stanice 13:10 → Újezd 13:36: no slot
+   511/16 Újezd, škola 14:00 → Valašské Klobouky, autobusová stanice 14:32: nearest slot 29 min off
+   511/15 Valašské Klobouky, autobusová stanice 14:40 → Tichov, Kamenec 14:53: no slot
+   511/25 Valašské Klobouky, autobusová stanice 17:35 → Tichov, Kamenec 17:48: no slot
+   511/19 Valašské Klobouky, autobusová stanice 19:15 → Tichov, Kamenec 19:28: no slot
+   511/22 Tichov, Kamenec 19:29 → Valašské Klobouky, autobusová stanice 19:43: nearest slot 18 min off
+   516/5 Slavičín, Radnice 13:55 → Újezd 14:17: nearest slot 25 min off
+   516/8 Újezd 14:22 → Slavičín, Lukšín 14:45: its slot stops short of the last stop
+   520/17 Luhačovice, autobusová stanice 15:05 → Zlín, autobusové nádraží 15:55: nearest slot 20 min off
+   520/19 Luhačovice, autobusová stanice 16:05 → Zlín, autobusové nádraží 16:50: nearest slot 80 min off
+   521/10 Valašské Klobouky, ZŠ 13:35 → Luhačovice, autobusová stanice 14:37: nearest slot 55 min off
+   521/13 Luhačovice, autobusová stanice 14:00 → Újezd 14:30: no slot
+   521/15 Luhačovice, autobusová stanice 14:45 → Újezd 15:15: no slot
+   521/17 Luhačovice, autobusová stanice 17:28 → Újezd 18:00: no slot
+   521/16 Valašské Klobouky, autobusová stanice 18:20 → Luhačovice, autobusová stanice 19:11: nearest slot 15 min off
+   523/39 Slavičín, Lukšín 14:48 → Rudimov, točna 14:58: nearest slot 67 min off
+   535/3 Slavičín, Radnice 14:35 → Zlín, autobusové nádraží 15:35: nearest slot 25 min off
+   535/11 Slavičín, Radnice 16:00 → Zlín, autobusové nádraží 17:05: nearest slot 60 min off
+   535/7 Slavičín, Radnice 18:10 → Zlín, autobusové nádraží 19:15: nearest slot 60 min off
+   822990/56 Brno, ÚAN Zvonařka 13:30 → Uherský Brod, dopravní terminál 15:20: nearest slot 60 min off
+   822990/59 Luhačovice, autobusová stanice 16:35 → Brno, ÚAN Zvonařka 18:45: nearest slot 20 min off
+   824990/9 Luhačovice, autobusová stanice 15:05 → Brno, ÚAN Zvonařka 17:15: nearest slot 13 min off
+   824990/8 Brno, ÚAN Zvonařka 18:40 → Valašské Klobouky, autobusová stanice 21:25: nearest slot 50 min off
+
+5. STOPS no longer served by any line: 3
+   Uherský Brod, Obchodní
+   Uherský Brod, ZŠ Pod Vinohrady
+   Valašské Klobouky, Smolina, háj
+
+6. BUSES 103 → 113; Simutrans lines 63 → 75, unchanged 9
+   gone: 190 + 520 evening (1), 193 (3), 425 + 432 (2), 432 + 425 (2), 431 Lázeňská (1), 410 Ludkovice, hájenka (1), 474 Prusinky (1), 503 (3), 505 + 535 (2), 535 + 505 (1), 505 Štítná (1), 506 Bohuslavice (1), 511 (1), 511 Újezd (1), 521 (3)
+   new: 165 pneumatikárna (1), 472 Zlín (1), 153 peak (1), 154 Mysločovice (1), 154 Holešov (1), 130 Všemina (1), 425 (1), 432 (1), 431 Slušovice (1), 443 (1), 445 Štípa (1), 192 Kelníky (1), 520 (1), 521 + 190 (2), 535 + 505 (2), 535 Luhačovice (1), 505 (1), 525 + 193 (2), 515 + 525 (2), 532 + 410 (1), 410 + 532 (1), 503 + 511 (3), 506 + 523 (1), 193 Kochavec (1), 380 + 811 (4), 827971 Nový Jičín (1), 823975 (1)
+   changed: 160 (3 → 3), 165 (2 → 2), 170 (3 → 2), 471 (1 → 2), 472 (1 → 1), 473 (2 → 1), 474 (1 → 1), 480 (1 → 1), 460 (1 → 1), 456 (1 → 1), 154 (2 → 2), 130 (3 → 3), 430 (3 → 2), 421 (1 → 1), 431 (1 → 1), 500 (3 → 2), 440 (1 → 1), 442 (1 → 1), 442 Zlín (1 → 1), 445 (1 → 1), 192 (4 → 2), 190 + 520 (1 → 2), 532 (1 → 2), 410 (1 → 2), 411 (1 → 1), 522 (2 → 1), 522 Řetechov (1 → 1), 122 (2 → 1), 510 (2 → 3), 501 (1 → 1), 504 (2 → 1), 506 (3 → 1), 523 (1 → 1), 523 Divnice (1 → 1), 516 (1 → 1), 193 Hostětín (1 → 1), 822990 (1 → 2), 824990 (1 → 3), 827971 (1 → 2)

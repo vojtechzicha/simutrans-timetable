@@ -1,0 +1,6555 @@
+{
+ "title": "Uherskohradišťsko",
+ "output_html": "Uherskohradistsko.html",
+ "snapshot": "2026-12-15",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "13 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "nám.Velké",
+   "náměstí Velké"
+  ],
+  [
+   "rest.Osmek",
+   "restaurace Osmek"
+  ],
+  [
+   "Bystřice p.Lop.",
+   "Bystřice pod Lopeníkem"
+  ],
+  [
+   "dům peč.služby",
+   "dům pečovatelské služby"
+  ],
+  [
+   "záv.Sport",
+   "závod Sport"
+  ],
+  [
+   "dr.Beneše",
+   "dr. Beneše"
+  ],
+  [
+   "hosp.škola",
+   "hospodářská škola"
+  ],
+  [
+   "Ant.Hrubého",
+   "Antonína Hrubého"
+  ],
+  [
+   "rekr.stř.",
+   "rekreační středisko"
+  ],
+  [
+   "B.Němcové",
+   "Boženy Němcové"
+  ],
+  [
+   "Březnice, zast.",
+   "Březnice, zastávka"
+  ],
+  [
+   "žel.st.0.",
+   "železniční stanice 0."
+  ],
+  [
+   "pod žel.zast.",
+   "pod železniční zastávkou"
+  ],
+  [
+   "MěÚ",
+   "městský úřad"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut. nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel. st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka "
+  ],
+  [
+   "žel.přejezd",
+   "železniční přejezd"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "odb.",
+   "odbočka "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "has.zbroj.",
+   "hasičská zbrojnice"
+  ],
+  [
+   "dol.zast.",
+   "dolní zastávka"
+  ],
+  [
+   "hor.zast.",
+   "horní zastávka"
+  ],
+  [
+   "dol.konec",
+   "dolní konec"
+  ],
+  [
+   "hor.konec",
+   "horní konec"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "zdrav.stř.",
+   "zdravotní středisko"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka "
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "ObÚ",
+   "obecní úřad"
+  ],
+  [
+   "T.G.Masaryka",
+   "T. G. Masaryka"
+  ],
+  [
+   "n.Mor.",
+   "nad Moravou"
+  ],
+  [
+   "rest.",
+   "restaurace"
+  ],
+  [
+   "host.",
+   "hostinec"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "export_label": "CIS JŘ bus export of 9 Dec 2026",
+  "operator_ic": "NONE",
+  "why": "Scope: scope.json. Line number = the last three digits of the licence (one line can have licences of two or three contracts: 180 = 802180, 803180, 804180). The town lines and the coaches keep the whole licence (000391 would clash with 802391).",
+  "line_numbers": {
+   "805301": "805301",
+   "805302": "805302",
+   "805303": "805303",
+   "805304": "805304",
+   "805305": "805305",
+   "805306": "805306",
+   "805310": "805310",
+   "805314": "805314",
+   "805315": "805315",
+   "805316": "805316",
+   "000059": "000059",
+   "000391": "000391",
+   "800801": "800801"
+  },
+  "prefer_inner": {},
+  "prefer_inner_why": "",
+  "extra_lics": {
+   "802175": "csad",
+   "802180": "csad",
+   "802181": "csad",
+   "802185": "csad",
+   "802300": "csad",
+   "802320": "csad",
+   "802321": "csad",
+   "802322": "csad",
+   "802323": "csad",
+   "802330": "csad",
+   "802331": "csad",
+   "802333": "csad",
+   "802340": "csad",
+   "802341": "csad",
+   "802342": "csad",
+   "802343": "csad",
+   "802345": "csad",
+   "802346": "csad",
+   "802350": "csad",
+   "802351": "csad",
+   "802352": "csad",
+   "802353": "csad",
+   "802355": "csad",
+   "802356": "csad",
+   "802360": "csad",
+   "802361": "csad",
+   "802365": "csad",
+   "802366": "csad",
+   "802371": "csad",
+   "802374": "csad",
+   "802375": "csad",
+   "802376": "csad",
+   "802377": "csad",
+   "802380": "csad",
+   "802381": "csad",
+   "802382": "csad",
+   "802385": "csad",
+   "802390": "csad",
+   "802391": "csad",
+   "802395": "csad",
+   "802397": "csad",
+   "802956": "csad",
+   "803180": "csad",
+   "804180": "csad",
+   "804330": "csad",
+   "804351": "csad",
+   "804391": "csad",
+   "804395": "csad",
+   "801900": "zgroup",
+   "805301": "mhduh",
+   "805302": "mhduh",
+   "805303": "mhduh",
+   "805304": "mhduh",
+   "805305": "mhduh",
+   "805306": "mhduh",
+   "805310": "mhduh",
+   "805314": "mhduh",
+   "805315": "mhduh",
+   "805316": "mhduh",
+   "000059": "coach",
+   "000391": "coach",
+   "800801": "coach"
+  }
+ },
+ "line_labels": {
+  "805301": "MHD Uherské Hradiště 1",
+  "805302": "MHD Uherské Hradiště 2",
+  "805303": "MHD Uherské Hradiště 3",
+  "805304": "MHD Uherské Hradiště 4",
+  "805305": "MHD Uherské Hradiště 5",
+  "805306": "MHD Uherské Hradiště 6",
+  "805310": "MHD Uherské Hradiště 10",
+  "805314": "MHD Uherské Hradiště 14",
+  "805315": "MHD Uherské Hradiště 15",
+  "805316": "MHD Uherské Hradiště 16",
+  "000391": "Coach 391",
+  "000260": "Coach 260",
+  "800801": "Coach 801",
+  "000059": "Coach 59",
+  "800804": "Coach 804"
+ },
+ "areas": [
+  {
+   "id": "csad",
+   "name": "Regional lines, ČSAD BUS Uherské Hradiště a.s.",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "27752968",
+   "operator": "ČSAD BUS Uherské Hradiště a.s.",
+   "operator_short": "ČSAD BUS UH",
+   "branch": "ČSAD BUS Uherské Hradiště a.s.",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 802175, 802180, 802181, 802185, 802300, 802320, 802321, 802322, 802323, 802330, 802331, 802333, 802340, 802341, 802342, 802343, 802345, 802346, 802350, 802351, 802352, 802353, 802355, 802356, 802360, 802361, 802365, 802366, 802371, 802374, 802375, 802376, 802377, 802380, 802381, 802382, 802385, 802390, 802391, 802395, 802397, 802956, 803180, 804180, 804330, 804351, 804391, 804395"
+  },
+  {
+   "id": "zgroup",
+   "name": "Regional line, Z-Group bus",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "45192120",
+   "operator": "Z-Group bus a.s.",
+   "operator_short": "Z-Group bus",
+   "branch": "Z-Group bus",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licence 801900"
+  },
+  {
+   "id": "mhduh",
+   "name": "MHD Uherské Hradiště",
+   "prefix": "NONE",
+   "kind": "mhd",
+   "ic": "63496283",
+   "town": "Uherské Hradiště",
+   "operator": "Znojemská dopravní společnost - PSOTA, s.r.o.",
+   "operator_short": "ZDS Psota",
+   "branch": "ZDS Psota",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 805301, 805302, 805303, 805304, 805305, 805306, 805310, 805314, 805315, 805316"
+  },
+  {
+   "id": "coach",
+   "name": "Coaches",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "",
+   "operator": "FlixBus CZ s.r.o.; BOBOSPED",
+   "operator_short": "FlixBus, BOBOSPED",
+   "branch": "",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 000059, 000391, 800801"
+  },
+  {
+   "id": "partner",
+   "name": "Lines of other sheets",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "",
+   "operator": "",
+   "operator_short": "",
+   "branch": "",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences "
+  }
+ ],
+ "towns": [
+  "Staré Město",
+  "Kunovice"
+ ],
+ "towns_why": "The town lines write their stops with the town (\"Uherské Hradiště, Štěpnice\", \"Staré Město, žel.st.\", \"Kunovice, Let\").",
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "",
+  "note": "No buses yet: they are assigned after the design."
+ },
+ "other_sheets": {},
+ "hubs": [],
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "805301": {
+   "core": [
+    "Uherské Hradiště, Štěpnice, Za Alejí",
+    "Uherské Hradiště, autobusové nádraží",
+    "Uherské Hradiště, Na Rybníku",
+    "Uherské Hradiště, Východ Derflanská"
+   ],
+   "note": "Every 30 minutes, as in the timetable: Štěpnice :14 and :44, Východ :18 and :48. The game line makes the loop by the Mařatice cemetery on every trip. In reality about half the buses do; the others leave Východ at :21 and :51. This is the diversion timetable valid until 31 January 2027 (the stop Východ Větrná is closed); in the regular one the buses turn at Východ Rudy Kubíčka and at the cemetery.",
+   "sim": [
+    {
+     "name": "MHD Uherské Hradiště 1",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, Štěpnice, Za Alejí",
+       "to": "Uherské Hradiště, Východ Derflanská",
+       "at": [
+        14
+       ],
+       "lines": [
+        "805301"
+       ],
+       "stops": [
+        "Uherské Hradiště, Štěpnice, Za Alejí",
+        "Uherské Hradiště, Štěpnice, U Olšávky",
+        "Uherské Hradiště, Štěpnice, Zahrádky",
+        "Uherské Hradiště, nemocnice",
+        "Uherské Hradiště, Purkyňova",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, střední školy",
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, Na Rybníku",
+        "Uherské Hradiště, Mařatice, dolní konec",
+        "Uherské Hradiště, Mařatice, škola",
+        "Uherské Hradiště, Mařatice, hřbitov",
+        "Uherské Hradiště, Mařatice, hřbitov točna",
+        "Uherské Hradiště, Mařatice, hřbitov",
+        "Uherské Hradiště, Mařatice, horní konec",
+        "Uherské Hradiště, Východ Rudy Kubíčka",
+        "Uherské Hradiště, Východ Derflanská"
+       ],
+       "rt": 27,
+       "lay": 2
+      },
+      {
+       "fr": "Uherské Hradiště, Východ Derflanská",
+       "to": "Uherské Hradiště, Štěpnice, Za Alejí",
+       "at": [
+        18
+       ],
+       "lines": [
+        "805301"
+       ],
+       "stops": [
+        "Uherské Hradiště, Východ Derflanská",
+        "Uherské Hradiště, Východ Rudy Kubíčka",
+        "Uherské Hradiště, Mařatice, horní konec",
+        "Uherské Hradiště, Mařatice, hřbitov",
+        "Uherské Hradiště, Mařatice, hřbitov točna",
+        "Uherské Hradiště, Mařatice, hřbitov",
+        "Uherské Hradiště, Mařatice, škola",
+        "Uherské Hradiště, Mařatice, dolní konec",
+        "Uherské Hradiště, Na Rybníku",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, střední školy",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, Purkyňova",
+        "Uherské Hradiště, nemocnice",
+        "Uherské Hradiště, Štěpnice, Za Alejí"
+       ],
+       "rt": 24,
+       "lay": 2
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "805303": {
+   "core": [
+    "Staré Město, obchodní zóna",
+    "Uherské Hradiště, autobusové nádraží",
+    "Uherské Hradiště, Na Rybníku"
+   ],
+   "note": "Every 30 minutes, as in the timetable: Staré Město, obchodní zóna :01 and :31, Na Rybníku :05 and :35. In reality the 16:05 and 16:35 from Na Rybníku leave at 16:12 and 16:42, and run from the bus station to the shopping zone as line 10.",
+   "sim": [
+    {
+     "name": "MHD Uherské Hradiště 3",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Staré Město, obchodní zóna",
+       "to": "Uherské Hradiště, Na Rybníku",
+       "at": [
+        1
+       ],
+       "lines": [
+        "805303"
+       ],
+       "stops": [
+        "Staré Město, obchodní zóna",
+        "Uherské Hradiště, Svatojiřské nábřeží",
+        "Uherské Hradiště, Stará Tenice",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, střední školy",
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Špitálky",
+        "Uherské Hradiště, Východ Derflanská",
+        "Uherské Hradiště, Východ Rudy Kubíčka",
+        "Uherské Hradiště, Mařatice, horní konec",
+        "Uherské Hradiště, Mařatice, škola",
+        "Uherské Hradiště, Mařatice, dolní konec",
+        "Uherské Hradiště, Na Rybníku"
+       ],
+       "rt": 24,
+       "lay": 2
+      },
+      {
+       "fr": "Uherské Hradiště, Na Rybníku",
+       "to": "Staré Město, obchodní zóna",
+       "at": [
+        5
+       ],
+       "lines": [
+        "805303"
+       ],
+       "stops": [
+        "Uherské Hradiště, Na Rybníku",
+        "Uherské Hradiště, Mařatice, dolní konec",
+        "Uherské Hradiště, Mařatice, škola",
+        "Uherské Hradiště, Mařatice, horní konec",
+        "Uherské Hradiště, Východ Rudy Kubíčka",
+        "Uherské Hradiště, Východ Derflanská",
+        "Uherské Hradiště, Špitálky",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, střední školy",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, Stará Tenice",
+        "Uherské Hradiště, Svatojiřské nábřeží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, obchodní zóna"
+       ],
+       "rt": 24,
+       "lay": 2,
+       "core_to": "Uherské Hradiště, autobusové nádraží"
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "805304": {
+   "core": [
+    "Uherské Hradiště, Jarošov, náves",
+    "Uherské Hradiště, Na Rybníku",
+    "Uherské Hradiště, Štěpnice, Za Alejí"
+   ],
+   "note": "Every 30 minutes, as in the timetable: Jarošov :25 and :55, Štěpnice, Za Alejí :02 and :32. At Štěpnice everyone gets off at Zahrádky and the bus goes on empty round the estate to Za Alejí. At Jarošov it leaves in the minute it arrives.",
+   "sim": [
+    {
+     "name": "MHD Uherské Hradiště 4",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, Jarošov, náves",
+       "to": "Uherské Hradiště, Štěpnice, Zahrádky",
+       "at": [
+        25
+       ],
+       "lines": [
+        "805304"
+       ],
+       "stops": [
+        "Uherské Hradiště, Jarošov, náves",
+        "Uherské Hradiště, Jarošov, Markov",
+        "Uherské Hradiště, Jarošov, Louky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Na Rybníku",
+        "Uherské Hradiště, Sportovní",
+        "Uherské Hradiště, Tesco",
+        "Uherské Hradiště, Mánesova",
+        "Uherské Hradiště, Svatováclavská",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, Purkyňova",
+        "Uherské Hradiště, nemocnice",
+        "Uherské Hradiště, Štěpnice, Za Alejí",
+        "Uherské Hradiště, Štěpnice, U Olšávky",
+        "Uherské Hradiště, Štěpnice, Zahrádky"
+       ],
+       "rt": 28,
+       "lay": 0,
+       "core_to": "Uherské Hradiště, Štěpnice, Za Alejí"
+      },
+      {
+       "fr": "Uherské Hradiště, Štěpnice, Zahrádky",
+       "to": "Uherské Hradiště, Štěpnice, Za Alejí",
+       "untimed": true,
+       "stops": [
+        "Uherské Hradiště, Štěpnice, Zahrádky",
+        "Uherské Hradiště, Štěpnice, Za Alejí"
+       ],
+       "rt": 3,
+       "note": "empty, no passengers",
+       "lines": [
+        "805304"
+       ]
+      },
+      {
+       "fr": "Uherské Hradiště, Štěpnice, Za Alejí",
+       "to": "Uherské Hradiště, Jarošov, náves",
+       "at": [
+        2
+       ],
+       "lines": [
+        "805304"
+       ],
+       "stops": [
+        "Uherské Hradiště, Štěpnice, Za Alejí",
+        "Uherské Hradiště, Štěpnice, U Olšávky",
+        "Uherské Hradiště, Štěpnice, Zahrádky",
+        "Uherské Hradiště, nemocnice",
+        "Uherské Hradiště, Purkyňova",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, Svatováclavská",
+        "Uherské Hradiště, Mánesova",
+        "Uherské Hradiště, Tesco",
+        "Uherské Hradiště, Pod Svahy",
+        "Uherské Hradiště, Sportovní",
+        "Uherské Hradiště, Na Rybníku",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, náves"
+       ],
+       "rt": 23,
+       "lay": 2
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "805305": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Uherské Hradiště, Jarošov, náves"
+   ],
+   "note": "Every 30 minutes, as in the timetable: bus station :27 and :57, Jarošov :07 and :37. At Jarošov the bus leaves in the minute it arrives.",
+   "sim": [
+    {
+     "name": "MHD Uherské Hradiště 5",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Uherské Hradiště, Jarošov, náves",
+       "at": [
+        27
+       ],
+       "lines": [
+        "805305"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, náves"
+       ],
+       "rt": 10,
+       "lay": 2
+      },
+      {
+       "fr": "Uherské Hradiště, Jarošov, náves",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        7
+       ],
+       "lines": [
+        "805305"
+       ],
+       "stops": [
+        "Uherské Hradiště, Jarošov, náves",
+        "Uherské Hradiště, Jarošov, Markov",
+        "Uherské Hradiště, Jarošov, Louky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 13,
+       "lay": 0
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "805306": {
+   "core": [
+    "Uherské Hradiště, nemocnice",
+    "Uherské Hradiště, autobusové nádraží",
+    "Uherské Hradiště, Míkovice, Na Příkopě"
+   ],
+   "note": "Every 30 minutes, as in the timetable: nemocnice :00 and :30, Míkovice :05 and :35.",
+   "sim": [
+    {
+     "name": "MHD Uherské Hradiště 6",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, nemocnice",
+       "to": "Uherské Hradiště, Míkovice, Na Příkopě",
+       "at": [
+        0
+       ],
+       "lines": [
+        "805306"
+       ],
+       "stops": [
+        "Uherské Hradiště, nemocnice",
+        "Uherské Hradiště, Purkyňova",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, Stará Tenice",
+        "Uherské Hradiště, Svatojiřské nábřeží",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, střední školy",
+        "Uherské Hradiště, Svatováclavská",
+        "Uherské Hradiště, Mánesova",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Špitálky",
+        "Uherské Hradiště, Sady, střed",
+        "Uherské Hradiště, Sady, Za Kovárnou",
+        "Uherské Hradiště, Vésky, horní konec",
+        "Uherské Hradiště, Vésky, střed",
+        "Uherské Hradiště, Míkovice, Na Příkopě"
+       ],
+       "rt": 25,
+       "lay": 1
+      },
+      {
+       "fr": "Uherské Hradiště, Míkovice, Na Příkopě",
+       "to": "Uherské Hradiště, nemocnice",
+       "at": [
+        5
+       ],
+       "lines": [
+        "805306"
+       ],
+       "stops": [
+        "Uherské Hradiště, Míkovice, Na Příkopě",
+        "Uherské Hradiště, Vésky, střed",
+        "Uherské Hradiště, Vésky, horní konec",
+        "Uherské Hradiště, Sady, Za Kovárnou",
+        "Uherské Hradiště, Sady, střed",
+        "Uherské Hradiště, Špitálky",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Mánesova",
+        "Uherské Hradiště, Svatováclavská",
+        "Uherské Hradiště, střední školy",
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Svatojiřské nábřeží",
+        "Uherské Hradiště, Stará Tenice",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, Purkyňova",
+        "Uherské Hradiště, nemocnice"
+       ],
+       "rt": 24,
+       "lay": 2,
+       "core_to": "Uherské Hradiště, autobusové nádraží"
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "805314": {
+   "core": [
+    "Uherské Hradiště, Jarošov, náves",
+    "Uherské Hradiště, Východ Derflanská",
+    "Kunovice, Let"
+   ],
+   "note": "The shift line of the Let factory at Kunovice: one trip there before the morning shift (Jarošov 5:10) and one back after it (Let 14:43). The game repeats both every 8 hours.",
+   "sim": [
+    {
+     "name": "MHD Uherské Hradiště 14",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, Jarošov, náves",
+       "to": "Kunovice, Let",
+       "at": [
+        "5:10"
+       ],
+       "lines": [
+        "805314"
+       ],
+       "stops": [
+        "Uherské Hradiště, Jarošov, náves",
+        "Uherské Hradiště, Jarošov, Markov",
+        "Uherské Hradiště, Jarošov, Louky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Na Rybníku",
+        "Uherské Hradiště, Mařatice, dolní konec",
+        "Uherské Hradiště, Mařatice, škola",
+        "Uherské Hradiště, Mařatice, horní konec",
+        "Uherské Hradiště, Východ Rudy Kubíčka",
+        "Uherské Hradiště, Východ Derflanská",
+        "Uherské Hradiště, Špitálky",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, Panská",
+        "Kunovice, Na Bělince",
+        "Kunovice, Let"
+       ],
+       "rt": 25,
+       "lay": 2,
+       "only": [
+        "5:10"
+       ]
+      },
+      {
+       "fr": "Kunovice, Let",
+       "to": "Uherské Hradiště, Jarošov, Louky",
+       "at": [
+        "14:43"
+       ],
+       "lines": [
+        "805314"
+       ],
+       "stops": [
+        "Kunovice, Let",
+        "Kunovice, Na Bělince",
+        "Kunovice, Panská",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, Špitálky",
+        "Uherské Hradiště, Východ Derflanská",
+        "Uherské Hradiště, Východ Rudy Kubíčka",
+        "Uherské Hradiště, Mařatice, horní konec",
+        "Uherské Hradiště, Mařatice, škola",
+        "Uherské Hradiště, Mařatice, dolní konec",
+        "Uherské Hradiště, Na Rybníku",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, náves",
+        "Uherské Hradiště, Jarošov, Markov",
+        "Uherské Hradiště, Jarošov, Louky"
+       ],
+       "rt": 26,
+       "lay": 2,
+       "only": [
+        "14:43"
+       ]
+      },
+      {
+       "fr": "Uherské Hradiště, Jarošov, Louky",
+       "to": "Uherské Hradiště, Jarošov, náves",
+       "untimed": true,
+       "stops": [
+        "Uherské Hradiště, Jarošov, Louky",
+        "Uherské Hradiště, Jarošov, náves"
+       ],
+       "rt": 2,
+       "note": "empty, no passengers",
+       "lines": [
+        "805314"
+       ]
+      }
+     ],
+     "why": "1 bus: Jarošov 5:10 (and 13:10, 21:10) to Let, Let 14:43 back; everyone gets off at Jarošov, Louky.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "300": {
+   "core": [
+    "Staré Město, železniční stanice",
+    "Uherské Hradiště, železniční stanice",
+    "Kunovice, Na Rynku",
+    "Kunovice, Petříkovec",
+    "Uherské Hradiště, Sady, střed"
+   ],
+   "note": "Every 30 minutes, as in the timetable: from the Staré Město station :05 to Kunovice, Petříkovec (back :50) and :35 through Kunovice to Sady (back :12). In reality the :35 goes to Petříkovec too from 17:35 on and no bus runs to Sady any more (the last one leaves Sady at 17:12), so the evening trips to Sady are extra here. Petříkovec has 8 buses each way instead of 11: its real 12:20, 18:20 and 19:20 back are missing.",
+   "sim": [
+    {
+     "name": "300",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Staré Město, železniční stanice",
+       "to": "Kunovice, Petříkovec",
+       "at": [
+        5
+       ],
+       "lines": [
+        "300"
+       ],
+       "stops": [
+        "Staré Město, železniční stanice",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Staré Město, hřbitov",
+        "Uherské Hradiště, Svatojiřské nábřeží",
+        "Uherské Hradiště, Stará Tenice",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, střední školy",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, škola",
+        "Kunovice, Novoveská",
+        "Kunovice, Petříkovec"
+       ],
+       "rt": 23,
+       "lay": 2
+      },
+      {
+       "fr": "Kunovice, Petříkovec",
+       "to": "Staré Město, železniční stanice",
+       "at": [
+        50
+       ],
+       "lines": [
+        "300"
+       ],
+       "stops": [
+        "Kunovice, Petříkovec",
+        "Kunovice, Novoveská",
+        "Kunovice, škola",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, střední školy",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, Stará Tenice",
+        "Uherské Hradiště, Svatojiřské nábřeží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, hřbitov",
+        "Staré Město, Lidový dům",
+        "Staré Město, sokolovna",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, železniční stanice"
+       ],
+       "rt": 26,
+       "lay": 2
+      },
+      {
+       "fr": "Staré Město, železniční stanice",
+       "to": "Uherské Hradiště, Sady, střed",
+       "at": [
+        35
+       ],
+       "lines": [
+        "300"
+       ],
+       "stops": [
+        "Staré Město, železniční stanice",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Staré Město, hřbitov",
+        "Uherské Hradiště, Svatojiřské nábřeží",
+        "Uherské Hradiště, Stará Tenice",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, střední školy",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, Lidická",
+        "Kunovice, koupaliště",
+        "Uherské Hradiště, Míkovice, Hlavní",
+        "Uherské Hradiště, Míkovice, Na Příkopě",
+        "Uherské Hradiště, Vésky, střed",
+        "Uherské Hradiště, Vésky, horní konec",
+        "Uherské Hradiště, Sady, Za Kovárnou",
+        "Uherské Hradiště, Sady, střed"
+       ],
+       "rt": 31,
+       "lay": 2
+      },
+      {
+       "fr": "Uherské Hradiště, Sady, střed",
+       "to": "Staré Město, železniční stanice",
+       "at": [
+        12
+       ],
+       "lines": [
+        "300"
+       ],
+       "stops": [
+        "Uherské Hradiště, Sady, střed",
+        "Uherské Hradiště, Sady, Za Kovárnou",
+        "Uherské Hradiště, Vésky, horní konec",
+        "Uherské Hradiště, Vésky, střed",
+        "Uherské Hradiště, Míkovice, Na Příkopě",
+        "Uherské Hradiště, Míkovice, Hlavní",
+        "Kunovice, koupaliště",
+        "Kunovice, Lidická",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, střední školy",
+        "Uherské Hradiště, železniční stanice",
+        "Uherské Hradiště, Stará Tenice",
+        "Uherské Hradiště, Svatojiřské nábřeží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, hřbitov",
+        "Staré Město, Lidový dům",
+        "Staré Město, sokolovna",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, železniční stanice"
+       ],
+       "rt": 34,
+       "lay": 2
+      }
+     ],
+     "why": "3 buses, each runs to Petříkovec and to Sady in turn, so the Staré Město station is twice in the schedule.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "371": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Staré Město, Velehradská",
+    "Velehrad, náměstí"
+   ],
+   "note": "Uherské Hradiště – Staré Město – Velehrad, two trips each way; more buses go there as 375. The 18:00 from Uherské Hradiště to the Staré Město station (in reality the bus that comes as 356 from Hluk at 17:57) and the 12:05 and 18:10 back are not typed: 300, 361, 365, 366 and 375 run there all day.",
+   "sim": [
+    {
+     "name": "371",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Velehrad, náměstí",
+       "at": [
+        "13:25",
+        "15:10"
+       ],
+       "lines": [
+        "371"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, hřbitov",
+        "Staré Město, náměstí Velké Moravy",
+        "Staré Město, Velehradská",
+        "Staré Město, nadjezd Velehradská",
+        "Velehrad, cihelna",
+        "Velehrad, úpravna vody",
+        "Modrá, archeoskanzen",
+        "Modrá",
+        "Modrá, archeoskanzen",
+        "Velehrad, U rybníků",
+        "Velehrad, náměstí"
+       ],
+       "rt": 16,
+       "lay": 2,
+       "only": [
+        "13:25",
+        "15:10"
+       ]
+      },
+      {
+       "fr": "Velehrad, náměstí",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "13:50",
+        "15:33"
+       ],
+       "lines": [
+        "371"
+       ],
+       "stops": [
+        "Velehrad, náměstí",
+        "Velehrad, U rybníků",
+        "Staré Město, nadjezd Velehradská",
+        "Staré Město, Velehradská",
+        "Staré Město, náměstí Velké Moravy",
+        "Staré Město, hřbitov",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 14,
+       "lay": 2,
+       "only": [
+        "13:50",
+        "15:33"
+       ]
+      }
+     ],
+     "why": "1 bus. Out by Modrá, as the 15:10; the real 13:25 goes straight.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "374": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Staré Město, náměstí Velké Moravy",
+    "Staré Město, Tovární",
+    "Jalubí",
+    "Kunovice, Let"
+   ],
+   "note": "Uherské Hradiště – Staré Město – Jalubí. The buses take two roads through Staré Město, by Velehradská or by the railway station and Tovární, and some come from the Let factory at Kunovice. Simplified: the real buses leave at uneven minutes; here each road has a bus every 90 minutes, so Jalubí has one every 30 to 60 minutes.",
+   "sim": [
+    {
+     "name": "374",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Jalubí",
+       "at": [
+        "13:25"
+       ],
+       "lines": [
+        "374"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, hřbitov",
+        "Staré Město, náměstí Velké Moravy",
+        "Staré Město, Velehradská",
+        "Staré Město, nadjezd Velehradská",
+        "Staré Město, Jalubská",
+        "Jalubí, dolní konec",
+        "Jalubí, u pošty",
+        "Jalubí"
+       ],
+       "rt": 15,
+       "lay": 2,
+       "core_to": "Staré Město, Jalubská",
+       "via": [
+        "Staré Město, Velehradská"
+       ]
+      },
+      {
+       "fr": "Jalubí",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "14:35"
+       ],
+       "lines": [
+        "374"
+       ],
+       "stops": [
+        "Jalubí",
+        "Jalubí, u pošty",
+        "Jalubí, dolní konec",
+        "Staré Město, Jalubská",
+        "Staré Město, nadjezd Velehradská",
+        "Staré Město, Velehradská",
+        "Staré Město, náměstí Velké Moravy",
+        "Staré Město, hřbitov",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 18,
+       "lay": 2,
+       "core_to": "Staré Město, Jalubská",
+       "via": [
+        "Staré Město, Velehradská"
+       ]
+      }
+     ],
+     "why": "1 bus, by Velehradská.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "374 Tovární",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Jalubí",
+       "at": [
+        "12:28"
+       ],
+       "lines": [
+        "374"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, Lidový dům",
+        "Staré Město, sokolovna",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, železniční stanice",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Tovární",
+        "Staré Město, nadjezd Tovární",
+        "Staré Město, Jalubská",
+        "Jalubí, dolní konec",
+        "Jalubí, u pošty",
+        "Jalubí"
+       ],
+       "rt": 20,
+       "lay": 2,
+       "notvia": [
+        "Staré Město, Velehradská"
+       ]
+      },
+      {
+       "fr": "Jalubí",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:06"
+       ],
+       "lines": [
+        "374"
+       ],
+       "stops": [
+        "Jalubí",
+        "Jalubí, u pošty",
+        "Jalubí, dolní konec",
+        "Staré Město, Jalubská",
+        "Staré Město, nadjezd Tovární",
+        "Staré Město, Tovární",
+        "Staré Město, železniční stanice",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 20,
+       "lay": 2,
+       "core_to": "Staré Město, železniční stanice"
+      }
+     ],
+     "why": "1 bus, by the Staré Město station and Tovární.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "374 Let",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kunovice, Let",
+       "to": "Jalubí",
+       "at": [
+        "13:25",
+        "14:45",
+        "16:55"
+       ],
+       "lines": [
+        "374"
+       ],
+       "stops": [
+        "Kunovice, Let",
+        "Kunovice, Na Bělince",
+        "Kunovice, Panská",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, hřbitov",
+        "Staré Město, náměstí Velké Moravy",
+        "Staré Město, Velehradská",
+        "Staré Město, nadjezd Velehradská",
+        "Staré Město, Jalubská",
+        "Jalubí, dolní konec",
+        "Jalubí, u pošty",
+        "Jalubí"
+       ],
+       "rt": 33,
+       "lay": 2,
+       "only": [
+        "13:25",
+        "14:45",
+        "16:55"
+       ]
+      },
+      {
+       "fr": "Jalubí",
+       "to": "Kunovice, Let",
+       "at": [
+        "12:53",
+        "14:00",
+        "15:50"
+       ],
+       "lines": [
+        "374"
+       ],
+       "stops": [
+        "Jalubí",
+        "Jalubí, u pošty",
+        "Jalubí, dolní konec",
+        "Staré Město, Jalubská",
+        "Staré Město, nadjezd Velehradská",
+        "Staré Město, Velehradská",
+        "Staré Město, náměstí Velké Moravy",
+        "Staré Město, hřbitov",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, Panská",
+        "Kunovice, Na Bělince",
+        "Kunovice, Let"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "only": [
+        "12:53",
+        "14:00",
+        "15:50"
+       ]
+      }
+     ],
+     "why": "1 bus on the real trips from and to Kunovice, Let. The 14:00 from Jalubí really ends at the bus station, and the 16:55 from Let stands for the 17:10 from there.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "375": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Staré Město, železniční stanice",
+    "Velehrad, náměstí",
+    "Salaš, točna"
+   ],
+   "note": "Uherské Hradiště – Staré Město – Velehrad – Modrá – Salaš. Simplified: the real buses run about once an hour at uneven minutes, here every 60.",
+   "sim": [
+    {
+     "name": "375",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Salaš, točna",
+       "at": [
+        30
+       ],
+       "lines": [
+        "375"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, Lidový dům",
+        "Staré Město, sokolovna",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, železniční stanice",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Tovární",
+        "Staré Město, nadjezd Tovární",
+        "Velehrad, cihelna",
+        "Velehrad, úpravna vody",
+        "Modrá, archeoskanzen",
+        "Modrá",
+        "Modrá, archeoskanzen",
+        "Velehrad, U rybníků",
+        "Velehrad, náměstí",
+        "Velehrad, horní konec",
+        "Velehrad, polesí",
+        "Salaš, střelnice",
+        "Salaš, dolina",
+        "Salaš, hřiště",
+        "Salaš, Obecní úřad",
+        "Salaš, točna"
+       ],
+       "rt": 33,
+       "lay": 2
+      },
+      {
+       "fr": "Salaš, točna",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        30
+       ],
+       "lines": [
+        "375"
+       ],
+       "stops": [
+        "Salaš, točna",
+        "Salaš, Obecní úřad",
+        "Salaš, hřiště",
+        "Salaš, dolina",
+        "Salaš, střelnice",
+        "Velehrad, polesí",
+        "Velehrad, horní konec",
+        "Velehrad, náměstí",
+        "Velehrad, U rybníků",
+        "Modrá, archeoskanzen",
+        "Modrá",
+        "Modrá, archeoskanzen",
+        "Velehrad, úpravna vody",
+        "Velehrad, cihelna",
+        "Staré Město, nadjezd Tovární",
+        "Staré Město, Tovární",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, železniční stanice",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 32,
+       "lay": 2
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "376": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Babice, hřbitov",
+    "Kudlovice, Dolina, hájenka"
+   ],
+   "note": "Uherské Hradiště – Huštěnovice – Babice – Kudlovice. Simplified: the real buses leave at uneven minutes and four of them run only between Babice and Kudlovice or Babice and Uherské Hradiště; here every 80 all the way.",
+   "sim": [
+    {
+     "name": "376",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Kudlovice, Dolina, hájenka",
+       "at": [
+        "13:15"
+       ],
+       "lines": [
+        "376"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, hřbitov",
+        "Staré Město, náměstí Velké Moravy",
+        "Staré Město, Huštěnovská",
+        "Huštěnovice",
+        "Babice, Cerony",
+        "Babice",
+        "Babice, hřbitov",
+        "Kudlovice",
+        "Kudlovice, Dolina",
+        "Kudlovice, Dolina, hájenka"
+       ],
+       "rt": 21,
+       "lay": 2,
+       "core_to": "Babice"
+      },
+      {
+       "fr": "Kudlovice, Dolina, hájenka",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:50"
+       ],
+       "lines": [
+        "376"
+       ],
+       "stops": [
+        "Kudlovice, Dolina, hájenka",
+        "Kudlovice, Dolina",
+        "Kudlovice",
+        "Babice, hřbitov",
+        "Babice",
+        "Babice, Cerony",
+        "Huštěnovice",
+        "Staré Město, Huštěnovská",
+        "Staré Město, náměstí Velké Moravy",
+        "Staré Město, hřbitov",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 22,
+       "lay": 2,
+       "core_to": "Babice, hřbitov"
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "377": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Huštěnovice, rozcestí k železniční stanice 0.3",
+    "Traplice, škola",
+    "Jankovice, horní konec"
+   ],
+   "note": "Uherské Hradiště – Huštěnovice – Traplice – Košíky – Jankovice. Simplified: the real buses run at uneven minutes, seven out and five back between 12:00 and 20:00; here every 60.",
+   "sim": [
+    {
+     "name": "377",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Jankovice, horní konec",
+       "at": [
+        20
+       ],
+       "lines": [
+        "377"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, hřbitov",
+        "Staré Město, náměstí Velké Moravy",
+        "Staré Město, Huštěnovská",
+        "Huštěnovice",
+        "Huštěnovice, rozcestí k železniční stanice 0.3",
+        "Sušice, Nová ulice",
+        "Sušice",
+        "Traplice, horní konec",
+        "Traplice",
+        "Traplice, škola",
+        "Jankovice, rozcestí 4.0",
+        "Košíky",
+        "Jankovice, dolní konec",
+        "Jankovice, střed",
+        "Jankovice, horní konec"
+       ],
+       "rt": 34,
+       "lay": 2
+      },
+      {
+       "fr": "Jankovice, horní konec",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        56
+       ],
+       "lines": [
+        "377"
+       ],
+       "stops": [
+        "Jankovice, horní konec",
+        "Jankovice, střed",
+        "Jankovice, dolní konec",
+        "Košíky",
+        "Jankovice, rozcestí 4.0",
+        "Traplice, škola",
+        "Traplice",
+        "Traplice, horní konec",
+        "Sušice",
+        "Sušice, Nová ulice",
+        "Huštěnovice, rozcestí k železniční stanice 0.3",
+        "Huštěnovice",
+        "Staré Město, Huštěnovská",
+        "Staré Město, náměstí Velké Moravy",
+        "Staré Město, hřbitov",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 33,
+       "lay": 2
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "361": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Staré Město, železniční stanice",
+    "Břestek, obecní úřad",
+    "Buchlovice, náměstí"
+   ],
+   "note": "Uherské Hradiště – Staré Město – Zlechov – Tupesy – Břestek – Buchlovice. Simplified: the real buses leave at uneven minutes, here every 60. The buses round by Břestek, Chabaně have a line of their own; the 15:35 from Uherské Hradiště and the 15:00 from Buchlovice run on as 360 or come from it (card 360). The real 13:30 also calls at Břestek, dědina.",
+   "sim": [
+    {
+     "name": "361",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Buchlovice, náměstí",
+       "at": [
+        25
+       ],
+       "lines": [
+        "361"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, Lidový dům",
+        "Staré Město, sokolovna",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, železniční stanice",
+        "Staré Město, Zlechovská",
+        "Zlechov, Olší",
+        "Zlechov, křižovatka",
+        "Zlechov, keramika",
+        "Tupesy",
+        "Tupesy, k Břestku",
+        "Břestek, obecní úřad",
+        "Buchlovice, Podvinohradí",
+        "Buchlovice, náměstí"
+       ],
+       "rt": 26,
+       "lay": 2,
+       "notvia": [
+        "Břestek, Chabaně"
+       ]
+      },
+      {
+       "fr": "Buchlovice, náměstí",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        57
+       ],
+       "lines": [
+        "361"
+       ],
+       "stops": [
+        "Buchlovice, náměstí",
+        "Břestek, obecní úřad",
+        "Tupesy, k Břestku",
+        "Tupesy",
+        "Zlechov, keramika",
+        "Zlechov, křižovatka",
+        "Zlechov, Olší",
+        "Staré Město, Zlechovská",
+        "Staré Město, železniční stanice",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 25,
+       "lay": 2
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "361 Chabaně",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Buchlovice, náměstí",
+       "at": [
+        "14:30",
+        "16:15"
+       ],
+       "lines": [
+        "361"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, Lidový dům",
+        "Staré Město, sokolovna",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, železniční stanice",
+        "Staré Město, Zlechovská",
+        "Zlechov, Olší",
+        "Zlechov, křižovatka",
+        "Zlechov, keramika",
+        "Tupesy",
+        "Tupesy, k Břestku",
+        "Břestek, dědina",
+        "Břestek, horní konec",
+        "Břestek, Chabaně, rozcestí 0.3",
+        "Břestek, Chabaně",
+        "Břestek, Chabaně, rozcestí 0.3",
+        "Břestek, horní konec",
+        "Břestek, obecní úřad",
+        "Buchlovice, Podvinohradí",
+        "Buchlovice, náměstí"
+       ],
+       "rt": 38,
+       "lay": 2,
+       "only": [
+        "14:30",
+        "16:15"
+       ]
+      },
+      {
+       "fr": "Buchlovice, náměstí",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:50",
+        "15:40"
+       ],
+       "lines": [
+        "361"
+       ],
+       "stops": [
+        "Buchlovice, náměstí",
+        "Břestek, obecní úřad",
+        "Břestek, horní konec",
+        "Břestek, Chabaně, rozcestí 0.3",
+        "Břestek, horní konec",
+        "Břestek, dědina",
+        "Tupesy, k Břestku",
+        "Tupesy",
+        "Zlechov, keramika",
+        "Zlechov, křižovatka",
+        "Zlechov, Olší",
+        "Staré Město, železniční stanice",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 33,
+       "lay": 2,
+       "only": [
+        "12:50",
+        "15:40"
+       ]
+      }
+     ],
+     "why": "1 bus. Out by Břestek, Chabaně; back by Břestek, dědina, as the 12:50 (the real 15:40 goes straight, 8 minutes quicker).",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "360": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Buchlovice, náměstí",
+    "Staré Hutě, horní zastávka",
+    "Koryčany, náměstí",
+    "Střílky, náměstí"
+   ],
+   "note": "Uherské Hradiště – Buchlovice – Stupava – Koryčany – Střílky. Two buses change number at Buchlovice and passengers stay on: the 14:25 from Střílky runs on at 15:00 as 361, and the 15:35 of 361 from Uherské Hradiště runs on at 16:02 as 360. The short round to Buchlovice (14:50, back 15:20) is not typed: 361 runs there every hour.",
+   "sim": [
+    {
+     "name": "360 + 361",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Střílky, náměstí",
+       "at": [
+        "13:05"
+       ],
+       "lines": [
+        "360"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, Lidový dům",
+        "Staré Město, sokolovna",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Zlechov, Olší",
+        "Zlechov, křižovatka",
+        "Boršice, rozcestí 2.0",
+        "Buchlovice, Lúčky",
+        "Buchlovice, náměstí",
+        "Buchlovice, rozcestí",
+        "Buchlovice, Újezda",
+        "Buchlovice, hrad Buchlov rozcestí 1.5",
+        "Staré Hutě, horní zastávka",
+        "Stupava, samota",
+        "Stupava, u kříže",
+        "Stupava, náves",
+        "Stupava, na kopečku",
+        "Koryčany, přehrada",
+        "Koryčany, u hřiště",
+        "Koryčany, závod",
+        "Koryčany, náměstí",
+        "Koryčany, závod",
+        "Koryčany, u vodárny",
+        "Koryčany, Lískovec",
+        "Koryčany, Lískovec, ZD",
+        "Střílky, náměstí"
+       ],
+       "rt": 52,
+       "lay": 2,
+       "only": [
+        "13:05"
+       ]
+      },
+      {
+       "fr": "Střílky, náměstí",
+       "to": "Buchlovice, náměstí",
+       "at": [
+        "14:25"
+       ],
+       "lines": [
+        "360"
+       ],
+       "stops": [
+        "Střílky, náměstí",
+        "Koryčany, Lískovec, ZD",
+        "Koryčany, Lískovec",
+        "Koryčany, u vodárny",
+        "Koryčany, závod",
+        "Koryčany, náměstí",
+        "Koryčany, závod",
+        "Koryčany, u hřiště",
+        "Koryčany, přehrada",
+        "Stupava, na kopečku",
+        "Stupava, náves",
+        "Stupava, u kříže",
+        "Stupava, samota",
+        "Stupava, rozcestí Staré Hutě",
+        "Staré Hutě, horní zastávka",
+        "Buchlovice, hrad Buchlov rozcestí 1.5",
+        "Buchlovice, Újezda",
+        "Buchlovice, rozcestí",
+        "Buchlovice, náměstí"
+       ],
+       "rt": 34,
+       "lay": 2,
+       "only": [
+        "14:25"
+       ]
+      },
+      {
+       "fr": "Buchlovice, náměstí",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "lines": [
+        "361"
+       ],
+       "untimed": true,
+       "stops": [
+        "Buchlovice, náměstí",
+        "Břestek, obecní úřad",
+        "Tupesy, k Břestku",
+        "Tupesy",
+        "Zlechov, keramika",
+        "Zlechov, křižovatka",
+        "Zlechov, Olší",
+        "Staré Město, železniční stanice",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 28,
+       "note": "the same bus runs straight on"
+      },
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Buchlovice, náměstí",
+       "at": [
+        "15:35"
+       ],
+       "lines": [
+        "361"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, Lidový dům",
+        "Staré Město, sokolovna",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, železniční stanice",
+        "Staré Město, Zlechovská",
+        "Zlechov, Olší",
+        "Zlechov, křižovatka",
+        "Zlechov, keramika",
+        "Tupesy",
+        "Tupesy, k Břestku",
+        "Břestek, obecní úřad",
+        "Buchlovice, Podvinohradí",
+        "Buchlovice, náměstí"
+       ],
+       "rt": 26,
+       "lay": 2,
+       "only": [
+        "15:35"
+       ]
+      },
+      {
+       "fr": "Buchlovice, náměstí",
+       "to": "Střílky, náměstí",
+       "lines": [
+        "360"
+       ],
+       "untimed": true,
+       "stops": [
+        "Buchlovice, náměstí",
+        "Buchlovice, Újezda",
+        "Buchlovice, hrad Buchlov rozcestí 1.5",
+        "Staré Hutě, horní zastávka",
+        "Staré Hutě, u kříže",
+        "Staré Hutě, Obecní úřad",
+        "Staré Hutě, u kříže",
+        "Stupava, samota",
+        "Stupava, u kříže",
+        "Stupava, náves",
+        "Stupava, na kopečku",
+        "Koryčany, přehrada",
+        "Koryčany, u hřiště",
+        "Koryčany, závod",
+        "Koryčany, náměstí",
+        "Koryčany, závod",
+        "Koryčany, u vodárny",
+        "Koryčany, Lískovec",
+        "Koryčany, Lískovec, ZD",
+        "Střílky, náměstí"
+       ],
+       "rt": 39,
+       "note": "the same bus runs straight on"
+      },
+      {
+       "fr": "Střílky, náměstí",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:10"
+       ],
+       "lines": [
+        "360"
+       ],
+       "stops": [
+        "Střílky, náměstí",
+        "Koryčany, Lískovec, ZD",
+        "Koryčany, Lískovec",
+        "Koryčany, u vodárny",
+        "Koryčany, závod",
+        "Koryčany, náměstí",
+        "Koryčany, závod",
+        "Koryčany, u hřiště",
+        "Koryčany, přehrada",
+        "Stupava, na kopečku",
+        "Stupava, náves",
+        "Stupava, u kříže",
+        "Stupava, samota",
+        "Stupava, rozcestí Staré Hutě",
+        "Staré Hutě, horní zastávka",
+        "Buchlovice, hrad Buchlov rozcestí 1.5",
+        "Buchlovice, Újezda",
+        "Buchlovice, rozcestí",
+        "Buchlovice, náměstí",
+        "Buchlovice, Lúčky",
+        "Boršice, rozcestí 2.0",
+        "Zlechov, křižovatka",
+        "Zlechov, Olší",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 53,
+       "lay": 2,
+       "only": [
+        "12:10"
+       ]
+      }
+     ],
+     "why": "1 bus on the real afternoon. The 12:15 from Střílky and the 13:00 from Uherské Hradiště are typed 5 minutes early and 5 minutes late, so that one bus is enough; the 16:02 really ends at Stupava, here it goes on to Střílky.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "365": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Staré Město, železniční stanice",
+    "Kostelany nad Moravou",
+    "Polešovice, u kina",
+    "Ořechov"
+   ],
+   "note": "Uherské Hradiště – Staré Město – Kostelany – Nedakonice – Polešovice – Ořechov, out round by Tučapy as most real buses go, back straight. At Ořechov the bus turns and passengers may stay on. Simplified: the real buses leave at uneven minutes and some run only to Kostelany or Polešovice; here every 40 all the way.",
+   "sim": [
+    {
+     "name": "365",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Ořechov",
+       "at": [
+        "12:29"
+       ],
+       "lines": [
+        "365"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, Lidový dům",
+        "Staré Město, sokolovna",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, železniční stanice",
+        "Kostelany nad Moravou",
+        "Nedakonice, ZD",
+        "Nedakonice, mlékárna",
+        "Nedakonice, rozcestí k železniční stanice 0.5",
+        "Polešovice, Salajka",
+        "Polešovice, u kina",
+        "Polešovice, Městečko",
+        "Polešovice, u Marka",
+        "Vážany",
+        "Tučapy, hřiště",
+        "Tučapy",
+        "Vážany",
+        "Ořechov, hřbitov",
+        "Ořechov"
+       ],
+       "rt": 39,
+       "lay": 2,
+       "core_to": "Polešovice, u kina"
+      },
+      {
+       "fr": "Ořechov",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:30"
+       ],
+       "lines": [
+        "365"
+       ],
+       "stops": [
+        "Ořechov",
+        "Ořechov, hřbitov",
+        "Vážany",
+        "Polešovice, u Marka",
+        "Polešovice, Městečko",
+        "Polešovice, u kina",
+        "Polešovice, Salajka",
+        "Nedakonice, rozcestí k železniční stanice 0.5",
+        "Nedakonice, mlékárna",
+        "Nedakonice, ZD",
+        "Kostelany nad Moravou",
+        "Staré Město, železniční stanice",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "core_to": "Polešovice, u kina"
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "366": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Staré Město, železniční stanice",
+    "Boršice, Obecní úřad",
+    "Osvětimany"
+   ],
+   "note": "Uherské Hradiště – Staré Město – Zlechov – Boršice – Stříbrnice – Medlovice – Osvětimany, round by Újezdec as most real buses go. Simplified: the real buses leave at uneven minutes, here every 40. Hostějov has a line of its own. In reality the 12:35 from Osvětimany calls at Hostějov too.",
+   "sim": [
+    {
+     "name": "366",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Osvětimany",
+       "at": [
+        "12:00"
+       ],
+       "lines": [
+        "366"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, hřbitov",
+        "Staré Město, Lidový dům",
+        "Staré Město, sokolovna",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, železniční stanice",
+        "Staré Město, Zlechovská",
+        "Zlechov, Olší",
+        "Zlechov, křižovatka",
+        "Boršice, rozcestí 2.0",
+        "Boršice, Trávníky",
+        "Boršice, Obecní úřad",
+        "Boršice, Nová čtvrť",
+        "Stříbrnice",
+        "Medlovice",
+        "Újezdec",
+        "Medlovice",
+        "Osvětimany, škola",
+        "Osvětimany"
+       ],
+       "rt": 38,
+       "lay": 2
+      },
+      {
+       "fr": "Osvětimany",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:00"
+       ],
+       "lines": [
+        "366"
+       ],
+       "stops": [
+        "Osvětimany",
+        "Osvětimany, škola",
+        "Medlovice",
+        "Újezdec",
+        "Medlovice",
+        "Stříbrnice",
+        "Boršice, Nová čtvrť",
+        "Boršice, Obecní úřad",
+        "Boršice, rozcestí 2.0",
+        "Zlechov, křižovatka",
+        "Zlechov, Olší",
+        "Staré Město, Zlechovská",
+        "Staré Město, železniční stanice",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 36,
+       "lay": 2
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "366 Hostějov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Osvětimany",
+       "at": [
+        "15:35"
+       ],
+       "lines": [
+        "366"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Rybárny",
+        "Staré Město, hřbitov",
+        "Staré Město, Lidový dům",
+        "Staré Město, sokolovna",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, železniční stanice",
+        "Zlechov, křižovatka",
+        "Boršice, rozcestí 2.0",
+        "Boršice, Trávníky",
+        "Boršice, Obecní úřad",
+        "Boršice, Nová čtvrť",
+        "Stříbrnice",
+        "Medlovice",
+        "Újezdec",
+        "Hostějov",
+        "Újezdec",
+        "Medlovice",
+        "Osvětimany, škola",
+        "Osvětimany"
+       ],
+       "rt": 43,
+       "lay": 2,
+       "only": [
+        "15:35"
+       ]
+      },
+      {
+       "fr": "Osvětimany",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "13:05"
+       ],
+       "lines": [
+        "366"
+       ],
+       "stops": [
+        "Osvětimany",
+        "Osvětimany, škola",
+        "Medlovice",
+        "Újezdec",
+        "Hostějov",
+        "Újezdec",
+        "Medlovice",
+        "Stříbrnice",
+        "Boršice, Nová čtvrť",
+        "Boršice, Obecní úřad",
+        "Boršice, rozcestí 2.0",
+        "Zlechov, křižovatka",
+        "Zlechov, Olší",
+        "Staré Město, Zlechovská",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Staré Město, hřbitov",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 42,
+       "lay": 2,
+       "only": [
+        "13:05"
+       ]
+      }
+     ],
+     "why": "1 bus on the real trips through Hostějov.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "180": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Bílovice, Včelary",
+    "Březolupy, zámek",
+    "Zlín, autobusové nádraží"
+   ],
+   "note": "Uherské Hradiště – Bílovice – Březolupy – Bohuslavice – Březnice – Zlín. In reality the 19:00 from Zlín ends at Bílovice and runs on as 185 round by Mistřice to Uherské Hradiště (19:35), without a change. Simplified: the real buses leave at uneven minutes, nine from Uherské Hradiště and fourteen from Zlín between 12:00 and 20:00; here every 30.",
+   "sim": [
+    {
+     "name": "180",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Zlín, autobusové nádraží",
+       "at": [
+        10
+       ],
+       "lines": [
+        "180"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Kněžpole, vodárna",
+        "Kněžpole",
+        "Mistřice, rozcestí 1.0",
+        "Bílovice, Včelary",
+        "Bílovice",
+        "Bílovice, průmyslový areál",
+        "Březolupy, Zápolí",
+        "Březolupy, zámek",
+        "Březolupy, hájenka",
+        "Šarovy, Dvůr Lapač",
+        "Šarovy",
+        "Šarovy, horní konec",
+        "Bohuslavice u Zlína, vozovna",
+        "Bohuslavice u Zlína, škola",
+        "Bohuslavice u Zlína, křižovatka",
+        "Bohuslavice u Zlína, sokolovna",
+        "Březnice, zastávka",
+        "Březnice, křižovatka",
+        "Zlín, U Majáku, křižovatka",
+        "Zlín, Zimní stadion",
+        "Zlín, náměstí Práce",
+        "Zlín, autobusové nádraží"
+       ],
+       "rt": 47,
+       "lay": 2
+      },
+      {
+       "fr": "Zlín, autobusové nádraží",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        10
+       ],
+       "lines": [
+        "180"
+       ],
+       "stops": [
+        "Zlín, autobusové nádraží",
+        "Zlín, Zimní stadion",
+        "Zlín, U Majáku, křižovatka",
+        "Březnice, paseky",
+        "Březnice, křižovatka",
+        "Březnice, zastávka",
+        "Bohuslavice u Zlína, sokolovna",
+        "Bohuslavice u Zlína, křižovatka",
+        "Bohuslavice u Zlína, škola",
+        "Bohuslavice u Zlína, vozovna",
+        "Šarovy, horní konec",
+        "Šarovy",
+        "Šarovy, Dvůr Lapač",
+        "Březolupy, hájenka",
+        "Březolupy, zámek",
+        "Březolupy, Zápolí",
+        "Bílovice, průmyslový areál",
+        "Bílovice",
+        "Bílovice, Včelary",
+        "Mistřice, rozcestí 1.0",
+        "Kněžpole",
+        "Kněžpole, vodárna",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 46,
+       "lay": 2,
+       "core_to": "Bílovice, Včelary"
+      }
+     ],
+     "why": "4 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "181": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Topolná",
+    "Napajedla, autobusová stanice",
+    "Zlín, Malenovice, ZPS",
+    "Zlín, autobusové nádraží"
+   ],
+   "note": "Uherské Hradiště – Topolná – Napajedla – Zlín-Malenovice – Zlín, two trips each way. In reality the 12:15 out and the 14:15 back also go round by Mistřice, where 185 runs.",
+   "sim": [
+    {
+     "name": "181",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Zlín, autobusové nádraží",
+       "at": [
+        "12:15",
+        "14:30"
+       ],
+       "lines": [
+        "181"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Kněžpole, vodárna",
+        "Mistřice, rozcestí 1.0",
+        "Bílovice, Včelary",
+        "Bílovice",
+        "Topolná",
+        "Komárov, rozcestí 4.0",
+        "Napajedla, Prusinky",
+        "Napajedla, hospodářská škola",
+        "Napajedla, autobusová stanice",
+        "Napajedla, spořitelna",
+        "Napajedla, Chmelnice",
+        "Napajedla, dr. Beneše",
+        "Napajedla, průmyslová zóna",
+        "Otrokovice, Kvítkovice, Napajedelská",
+        "Zlín, Malenovice, ZPS",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Louky, obchodní zóna",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Zahradnická",
+        "Zlín, náměstí Práce",
+        "Zlín, autobusové nádraží"
+       ],
+       "rt": 60,
+       "lay": 2,
+       "only": [
+        "12:15",
+        "14:30"
+       ]
+      },
+      {
+       "fr": "Zlín, autobusové nádraží",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:55",
+        "14:15"
+       ],
+       "lines": [
+        "181"
+       ],
+       "stops": [
+        "Zlín, autobusové nádraží",
+        "Zlín, Zahradnická",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Louky, obchodní zóna",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Malenovice, ZPS",
+        "Otrokovice, Kvítkovice, Napajedelská",
+        "Napajedla, průmyslová zóna",
+        "Napajedla, dr. Beneše",
+        "Napajedla, Chmelnice",
+        "Napajedla, spořitelna",
+        "Napajedla, autobusová stanice",
+        "Napajedla, hospodářská škola",
+        "Napajedla, Prusinky",
+        "Komárov, rozcestí 4.0",
+        "Topolná",
+        "Bílovice",
+        "Bílovice, Včelary",
+        "Mistřice, rozcestí 1.0",
+        "Kněžpole",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 60,
+       "lay": 2,
+       "only": [
+        "12:55",
+        "14:15"
+       ]
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "185": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Mistřice, Javorovec",
+    "Topolná",
+    "Napajedla, spořitelna",
+    "Otrokovice, Baťov, autobusové nádraží"
+   ],
+   "note": "Uherské Hradiště – Mistřice – Topolná – Napajedla – Otrokovice, both ways round by Mistřice, Javorovec. More buses run between Bílovice and Otrokovice: they change number at Bílovice and are on the cards 382 and 385. In reality the 17:30 of 165 from Kroměříž runs on from Otrokovice as the 18:05 of this line, without a change. Simplified: the real buses leave at uneven minutes, here every 80.",
+   "sim": [
+    {
+     "name": "185",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Otrokovice, Baťov, autobusové nádraží",
+       "at": [
+        "12:15"
+       ],
+       "lines": [
+        "185"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Kněžpole, vodárna",
+        "Kněžpole",
+        "Mistřice, rozcestí 1.0",
+        "Mistřice",
+        "Mistřice, Pod Lipkami",
+        "Mistřice, Javorovec",
+        "Mistřice, Pod Lipkami",
+        "Mistřice",
+        "Mistřice, dolní konec",
+        "Mistřice, rozcestí 1.0",
+        "Bílovice, Včelary",
+        "Bílovice",
+        "Topolná",
+        "Komárov, rozcestí 4.0",
+        "Napajedla, Prusinky",
+        "Napajedla, hospodářská škola",
+        "Napajedla, spořitelna",
+        "Napajedla, Chmelnice",
+        "Napajedla, dr. Beneše",
+        "Napajedla, průmyslová zóna",
+        "Otrokovice, Kvítkovice, Napajedelská",
+        "Otrokovice, pošta",
+        "Otrokovice, železniční stanice",
+        "Otrokovice, poliklinika",
+        "Otrokovice, náměstí",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, Baťov, autobusové nádraží"
+       ],
+       "rt": 66,
+       "lay": 2,
+       "core_to": "Topolná"
+      },
+      {
+       "fr": "Otrokovice, Baťov, autobusové nádraží",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:20"
+       ],
+       "lines": [
+        "185"
+       ],
+       "stops": [
+        "Otrokovice, Baťov, autobusové nádraží",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, náměstí",
+        "Otrokovice, železniční stanice",
+        "Otrokovice, Kvítkovice, Napajedelská",
+        "Napajedla, průmyslová zóna",
+        "Napajedla, dr. Beneše",
+        "Napajedla, Chmelnice",
+        "Napajedla, spořitelna",
+        "Napajedla, hospodářská škola",
+        "Napajedla, Prusinky",
+        "Komárov, rozcestí 4.0",
+        "Topolná",
+        "Bílovice",
+        "Bílovice, Včelary",
+        "Mistřice, rozcestí 1.0",
+        "Mistřice",
+        "Mistřice, Pod Lipkami",
+        "Mistřice, Javorovec",
+        "Mistřice, Pod Lipkami",
+        "Mistřice",
+        "Mistřice, dolní konec",
+        "Mistřice, rozcestí 1.0",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 65,
+       "lay": 2,
+       "core_to": "Topolná"
+      }
+     ],
+     "why": "2 buses, out by the Otrokovice station, where the real 14:45 ends.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "385": {
+   "core": [
+    "Bílovice",
+    "Částkov, střed",
+    "Velký Ořechov, autobusová stanice",
+    "Otrokovice, Baťov, autobusové nádraží"
+   ],
+   "note": "Velký Ořechov – Částkov – Nedachlebice – Bílovice. At Bílovice every bus changes number and passengers stay on: it runs on to Otrokovice as 185 and comes back as 185 (in reality the 12:52 and 16:05 from Velký Ořechov and the 14:15 from Otrokovice; two more come back on the line 382 + 185, card 382). In reality the 11:55 of 381 from Uherské Hradiště runs on from Bílovice as 385 (12:13), and the 16:20 of 192 from Uherský Brod from Velký Ořechov as the 16:45 to Bílovice, without a change. Simplified: the real buses leave at uneven minutes and some run only between Bílovice and Částkov; here every 120 all the way.",
+   "sim": [
+    {
+     "name": "385 + 185",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Velký Ořechov, autobusová stanice",
+       "to": "Bílovice",
+       "at": [
+        "12:52"
+       ],
+       "lines": [
+        "385"
+       ],
+       "stops": [
+        "Velký Ořechov, autobusová stanice",
+        "Velký Ořechov, restaurace",
+        "Kelníky, rozcestí 1.0",
+        "Částkov, střed",
+        "Nedachlebice",
+        "Nedachlebice, horní konec",
+        "Nedachlebice, u mlýna",
+        "Bílovice, Chmelnice",
+        "Bílovice"
+       ],
+       "rt": 19,
+       "lay": 2,
+       "core_to": "Částkov, střed"
+      },
+      {
+       "fr": "Bílovice",
+       "to": "Otrokovice, Baťov, autobusové nádraží",
+       "lines": [
+        "185"
+       ],
+       "untimed": true,
+       "stops": [
+        "Bílovice",
+        "Topolná",
+        "Napajedla, Prusinky",
+        "Napajedla, hospodářská škola",
+        "Napajedla, spořitelna",
+        "Napajedla, Chmelnice",
+        "Napajedla, dr. Beneše",
+        "Napajedla, průmyslová zóna",
+        "Otrokovice, Kvítkovice, Napajedelská",
+        "Otrokovice, pneumatikárna",
+        "Otrokovice, teplárna",
+        "Otrokovice, Baťov, Hurdisky",
+        "Otrokovice, Baťov, autobusové nádraží"
+       ],
+       "rt": 27,
+       "note": "the same bus runs straight on"
+      },
+      {
+       "fr": "Otrokovice, Baťov, autobusové nádraží",
+       "to": "Bílovice",
+       "at": [
+        "13:56"
+       ],
+       "lines": [
+        "185"
+       ],
+       "stops": [
+        "Otrokovice, Baťov, autobusové nádraží",
+        "Otrokovice, Baťov, Hurdisky",
+        "Otrokovice, teplárna",
+        "Otrokovice, pneumatikárna",
+        "Otrokovice, Kvítkovice, Napajedelská",
+        "Napajedla, průmyslová zóna",
+        "Napajedla, Chmelnice",
+        "Napajedla, spořitelna",
+        "Napajedla, autobusová stanice",
+        "Napajedla, hospodářská škola",
+        "Napajedla, Prusinky",
+        "Topolná",
+        "Bílovice"
+       ],
+       "rt": 32,
+       "lay": 2
+      },
+      {
+       "fr": "Bílovice",
+       "to": "Velký Ořechov, autobusová stanice",
+       "lines": [
+        "385"
+       ],
+       "untimed": true,
+       "stops": [
+        "Bílovice",
+        "Bílovice, Chmelnice",
+        "Nedachlebice, u mlýna",
+        "Nedachlebice, horní konec",
+        "Nedachlebice",
+        "Částkov, střed",
+        "Kelníky, rozcestí 1.0",
+        "Kelníky",
+        "Velký Ořechov, restaurace",
+        "Velký Ořechov, autobusová stanice"
+       ],
+       "rt": 22,
+       "note": "the same bus runs straight on"
+      }
+     ],
+     "why": "1 bus: Velký Ořechov – Bílovice as 385, on to Otrokovice by the teplárna as 185, and back. In reality the bus stands 4 to 8 minutes at Bílovice.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "380": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Bílovice, Včelary",
+    "Březolupy, zámek",
+    "Zlámanec"
+   ],
+   "note": "Uherské Hradiště – Bílovice – Březolupy – Svárov – Zlámanec; at Zlámanec the bus turns and passengers may stay on. Simplified: the real buses leave at uneven minutes and four of them run only between Bílovice and Zlámanec (the 12:30 also calls at Březolupy, škola); here every 80 all the way.",
+   "sim": [
+    {
+     "name": "380",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Zlámanec",
+       "at": [
+        "12:05"
+       ],
+       "lines": [
+        "380"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Kněžpole, vodárna",
+        "Kněžpole",
+        "Mistřice, rozcestí 1.0",
+        "Bílovice, Včelary",
+        "Bílovice",
+        "Bílovice, průmyslový areál",
+        "Březolupy, Zápolí",
+        "Březolupy, zámek",
+        "Svárov, paseky",
+        "Svárov, Pod Svárovem",
+        "Svárov",
+        "Svárov, Pod Svárovem",
+        "Zlámanec"
+       ],
+       "rt": 37,
+       "lay": 2
+      },
+      {
+       "fr": "Zlámanec",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:48"
+       ],
+       "lines": [
+        "380"
+       ],
+       "stops": [
+        "Zlámanec",
+        "Svárov, Pod Svárovem",
+        "Svárov, paseky",
+        "Březolupy, zámek",
+        "Březolupy, Zápolí",
+        "Bílovice, průmyslový areál",
+        "Bílovice",
+        "Bílovice, Včelary",
+        "Mistřice, rozcestí 1.0",
+        "Kněžpole, vodárna",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 34,
+       "lay": 2,
+       "core_to": "Březolupy, zámek"
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "381": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Mistřice, rozcestí 1.0",
+    "Nedachlebice",
+    "Částkov, střed",
+    "Zlámanec"
+   ],
+   "note": "Uherské Hradiště – Bílovice – Nedachlebice – Částkov – Zlámanec. In reality the 11:55 from Uherské Hradiště runs on from Bílovice as 385 to Velký Ořechov (12:13), without a change; one bus of this number comes from the 382 (card 382). Simplified: the real trips leave at uneven minutes and most run only a part of the road; here every 120 all the way, back by Částkov as the 19:05 (the 14:20 goes straight).",
+   "sim": [
+    {
+     "name": "381",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Zlámanec",
+       "at": [
+        "13:32"
+       ],
+       "lines": [
+        "381"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Kněžpole, vodárna",
+        "Mistřice, rozcestí 1.0",
+        "Bílovice, Včelary",
+        "Bílovice",
+        "Bílovice, točna",
+        "Bílovice",
+        "Bílovice, Chmelnice",
+        "Nedachlebice, u mlýna",
+        "Nedachlebice, horní konec",
+        "Nedachlebice",
+        "Částkov, střed",
+        "Svárov, Pod Svárovem",
+        "Zlámanec"
+       ],
+       "rt": 41,
+       "lay": 2,
+       "core_to": "Bílovice, Včelary"
+      },
+      {
+       "fr": "Zlámanec",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:20"
+       ],
+       "lines": [
+        "381"
+       ],
+       "stops": [
+        "Zlámanec",
+        "Svárov, Pod Svárovem",
+        "Částkov, střed",
+        "Nedachlebice",
+        "Nedachlebice, horní konec",
+        "Nedachlebice, u mlýna",
+        "Bílovice, Chmelnice",
+        "Bílovice",
+        "Bílovice, Včelary",
+        "Mistřice, rozcestí 1.0",
+        "Kněžpole, vodárna",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 32,
+       "lay": 2,
+       "core_to": "Nedachlebice"
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "382": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Prakšice, Obecní úřad",
+    "Pašovice, Obecní úřad",
+    "Částkov, střed",
+    "Bílovice",
+    "Uherské Hradiště, autobusové nádraží",
+    "Otrokovice, železniční stanice"
+   ],
+   "note": "Uherský Brod – Prakšice – Pašovice – Částkov – Bílovice. Its buses change number at Bílovice and passengers stay on: the 13:25 from Uherský Brod runs on as 381 to Uherské Hradiště, the 15:05 and the 18:10 from Pašovice as 185 to Otrokovice. The real 15:05 ends at the Otrokovice station and the 16:17 starts there; here every bus runs on to Baťov, both ways by the station.",
+   "sim": [
+    {
+     "name": "382 + 381",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Bílovice, točna",
+       "at": [
+        "13:25",
+        "16:05"
+       ],
+       "lines": [
+        "382"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, sokolovna",
+        "Uherský Brod, Mariánské náměstí",
+        "Uherský Brod, Prakšická",
+        "Uherský Brod, Maršov, rozcestí 6.0",
+        "Prakšice, Obecní úřad",
+        "Prakšice, škola",
+        "Pašovice, Obecní úřad",
+        "Částkov, rozcestí 3.0",
+        "Částkov, střed",
+        "Nedachlebice",
+        "Nedachlebice, horní konec",
+        "Nedachlebice, u mlýna",
+        "Bílovice, Chmelnice",
+        "Bílovice, točna"
+       ],
+       "rt": 36,
+       "lay": 2,
+       "only": [
+        "13:25",
+        "16:05"
+       ]
+      },
+      {
+       "fr": "Bílovice, točna",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "lines": [
+        "381"
+       ],
+       "untimed": true,
+       "stops": [
+        "Bílovice, točna",
+        "Bílovice, Včelary",
+        "Mistřice, rozcestí 1.0",
+        "Mistřice",
+        "Mistřice, Pod Lipkami",
+        "Mistřice, Javorovec",
+        "Mistřice, Pod Lipkami",
+        "Mistřice",
+        "Mistřice, dolní konec",
+        "Mistřice, rozcestí 1.0",
+        "Kněžpole",
+        "Kněžpole, vodárna",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 30,
+       "note": "the same bus runs straight on"
+      },
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "15:00",
+        "17:25"
+       ],
+       "lines": [
+        "382"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Studentské náměstí",
+        "Uherské Hradiště, Mesit",
+        "Uherské Hradiště, Jaktáře",
+        "Uherské Hradiště, Jarošov, U Řeky",
+        "Uherské Hradiště, Jarošov, pivovar",
+        "Uherské Hradiště, Jarošov, Blaně",
+        "Kněžpole, vodárna",
+        "Mistřice, rozcestí 1.0",
+        "Bílovice, Včelary",
+        "Bílovice",
+        "Bílovice, Chmelnice",
+        "Nedachlebice, u mlýna",
+        "Nedachlebice, horní konec",
+        "Nedachlebice",
+        "Částkov, střed",
+        "Částkov, rozcestí 3.0",
+        "Pašovice, Obecní úřad",
+        "Prakšice, škola",
+        "Prakšice, Obecní úřad",
+        "Uherský Brod, Maršov, rozcestí 6.0",
+        "Uherský Brod, Prakšická",
+        "Uherský Brod, Mariánské náměstí",
+        "Uherský Brod, sokolovna",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 43,
+       "lay": 2,
+       "only": [
+        "15:00",
+        "17:25"
+       ]
+      }
+     ],
+     "why": "1 bus: Uherský Brod 13:25 as 382 to Bílovice, on as 381 round by Mistřice to Uherské Hradiště, back as 382 at 15:00 and 17:25. The 16:05 from Uherský Brod is only there to bring the bus back for the 17:25, which really ends at Pašovice.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "382 + 185",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Bílovice",
+       "at": [
+        "15:05",
+        "17:55"
+       ],
+       "lines": [
+        "382"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, sokolovna",
+        "Uherský Brod, Mariánské náměstí",
+        "Uherský Brod, Prakšická",
+        "Uherský Brod, Maršov, rozcestí 6.0",
+        "Prakšice, Obecní úřad",
+        "Prakšice, škola",
+        "Pašovice, Obecní úřad",
+        "Částkov, rozcestí 3.0",
+        "Částkov, střed",
+        "Nedachlebice",
+        "Nedachlebice, horní konec",
+        "Nedachlebice, u mlýna",
+        "Bílovice, Chmelnice",
+        "Bílovice"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "only": [
+        "15:05",
+        "17:55"
+       ]
+      },
+      {
+       "fr": "Bílovice",
+       "to": "Otrokovice, Baťov, autobusové nádraží",
+       "lines": [
+        "185"
+       ],
+       "untimed": true,
+       "stops": [
+        "Bílovice",
+        "Topolná",
+        "Napajedla, Prusinky",
+        "Napajedla, hospodářská škola",
+        "Napajedla, spořitelna",
+        "Napajedla, Chmelnice",
+        "Napajedla, dr. Beneše",
+        "Napajedla, průmyslová zóna",
+        "Otrokovice, Kvítkovice, Napajedelská",
+        "Otrokovice, pošta",
+        "Otrokovice, železniční stanice",
+        "Otrokovice, poliklinika",
+        "Otrokovice, náměstí",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, Baťov, autobusové nádraží"
+       ],
+       "rt": 29,
+       "note": "the same bus runs straight on"
+      },
+      {
+       "fr": "Otrokovice, Baťov, autobusové nádraží",
+       "to": "Bílovice",
+       "at": [
+        "16:10",
+        "19:05"
+       ],
+       "lines": [
+        "185"
+       ],
+       "stops": [
+        "Otrokovice, Baťov, autobusové nádraží",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, náměstí",
+        "Otrokovice, železniční stanice",
+        "Otrokovice, Kvítkovice, Napajedelská",
+        "Napajedla, průmyslová zóna",
+        "Napajedla, dr. Beneše",
+        "Napajedla, Chmelnice",
+        "Napajedla, spořitelna",
+        "Napajedla, hospodářská škola",
+        "Napajedla, Prusinky",
+        "Topolná",
+        "Bílovice"
+       ],
+       "rt": 27,
+       "lay": 2,
+       "only": [
+        "16:10",
+        "19:05"
+       ]
+      },
+      {
+       "fr": "Bílovice",
+       "to": "Velký Ořechov, autobusová stanice",
+       "lines": [
+        "385"
+       ],
+       "untimed": true,
+       "stops": [
+        "Bílovice",
+        "Bílovice, Chmelnice",
+        "Nedachlebice, u mlýna",
+        "Nedachlebice, horní konec",
+        "Nedachlebice",
+        "Částkov, střed",
+        "Kelníky, rozcestí 1.0",
+        "Kelníky",
+        "Velký Ořechov, restaurace",
+        "Velký Ořechov, autobusová stanice"
+       ],
+       "rt": 20,
+       "note": "the same bus runs straight on"
+      },
+      {
+       "fr": "Velký Ořechov, autobusová stanice",
+       "to": "Uherský Brod, dopravní terminál",
+       "untimed": true,
+       "stops": [
+        "Velký Ořechov, autobusová stanice",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 25,
+       "note": "empty, no passengers",
+       "lines": [
+        "385"
+       ]
+      }
+     ],
+     "why": "1 bus: Uherský Brod 15:05 and 17:55 (Pašovice 18:10, where the real trip starts) as 382 to Bílovice, on as 185 to Otrokovice, Baťov; back 16:10 (the station 16:17) and 19:05 as 185, on from Bílovice as 385 to Velký Ořechov; empty to Uherský Brod.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "350": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Veletiny, kaplička",
+    "Hradčovice, Obecní úřad",
+    "Uherský Brod, dopravní terminál"
+   ],
+   "note": "Uherské Hradiště – Kunovice – Veletiny – Hradčovice – Uherský Brod. In reality the 14:05 is the 990 from Brno (12:30) running on, and from Uherský Brod it runs on as 190 to Luhačovice (14:45), without a change. The 13:42 from Popovice to Uherské Hradiště is not typed (351 runs there).",
+   "sim": [
+    {
+     "name": "350",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "14:05",
+        "19:05"
+       ],
+       "lines": [
+        "350"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, Lidická",
+        "Kunovice, koupaliště",
+        "Uherské Hradiště, Míkovice, Hlavní",
+        "Podolí, U Olšavy",
+        "Veletiny, kaplička",
+        "Hradčovice, železniční stanice",
+        "Hradčovice, Obecní úřad",
+        "Hradčovice, Lhotka, rozcestí 1.0",
+        "Drslavice",
+        "Uherský Brod, Havřice",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 35,
+       "lay": 2,
+       "only": [
+        "14:05",
+        "19:05"
+       ]
+      },
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "5:05",
+        "15:00"
+       ],
+       "lines": [
+        "350"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, Havřice",
+        "Drslavice",
+        "Hradčovice, Lhotka, rozcestí 1.0",
+        "Hradčovice, Obecní úřad",
+        "Hradčovice, železniční stanice",
+        "Veletiny, křižovatka",
+        "Podolí, U Olšavy",
+        "Uherské Hradiště, Míkovice, Hlavní",
+        "Kunovice, koupaliště",
+        "Kunovice, Lidická",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 35,
+       "lay": 2,
+       "only": [
+        "5:05",
+        "15:00"
+       ]
+      }
+     ],
+     "why": "1 bus: Uherské Hradiště 14:05 and 19:05, Uherský Brod 15:00 back. The 13:05 from Uherský Brod is the real 5:05.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "351": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Popovice",
+    "Veletiny, křižovatka",
+    "Vlčnov, křižovatka",
+    "Vlčnov, horní konec",
+    "Uherský Brod, dopravní terminál"
+   ],
+   "note": "Uherské Hradiště – Kunovice – Vlčnov, with a few buses on to Uherský Brod and short trips to Popovice. Between Uherský Brod and Vlčnov its buses change number with 353 (card 353). In reality the 15:50 goes on from Vlčnov to Dolní Němčí and from there as 355 to Boršice u Blatnice, without a change. Simplified: the real buses to Vlčnov leave at uneven minutes, here every 90, by Popovice both ways. Of the real afternoon buses only the 18:15 goes that way; the others run straight, up to 8 minutes quicker. The 16:15 from Uherský Brod to Vlčnov, Araver and the 12:15 from Podolí, U žlebu to Popovice are not typed.",
+   "sim": [
+    {
+     "name": "351",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Vlčnov, horní konec",
+       "at": [
+        "12:00"
+       ],
+       "lines": [
+        "351"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, Lidická",
+        "Kunovice, koupaliště",
+        "Uherské Hradiště, Míkovice, Hlavní",
+        "Podolí, U Olšavy",
+        "Popovice, dolní konec",
+        "Popovice",
+        "Popovice, dolní konec",
+        "Veletiny, křižovatka",
+        "Veletiny, Dřevoděl",
+        "Vlčnov, Araver",
+        "Vlčnov, dolní konec",
+        "Vlčnov, křižovatka",
+        "Vlčnov, sokolovna",
+        "Vlčnov, horní konec"
+       ],
+       "rt": 35,
+       "lay": 2
+      },
+      {
+       "fr": "Vlčnov, horní konec",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:49"
+       ],
+       "lines": [
+        "351"
+       ],
+       "stops": [
+        "Vlčnov, horní konec",
+        "Vlčnov, sokolovna",
+        "Vlčnov, křižovatka",
+        "Vlčnov, dolní konec",
+        "Vlčnov, Araver",
+        "Veletiny, Dřevoděl",
+        "Veletiny, křižovatka",
+        "Popovice, dolní konec",
+        "Popovice",
+        "Popovice, dolní konec",
+        "Podolí, U Olšavy",
+        "Podolí, U žlebu",
+        "Podolí, U Zvonice",
+        "Uherské Hradiště, Míkovice, Hlavní",
+        "Kunovice, koupaliště",
+        "Kunovice, Lidická",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 38,
+       "lay": 2
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "351 Uherský Brod",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "13:08",
+        "15:05"
+       ],
+       "lines": [
+        "351"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, Lidická",
+        "Kunovice, koupaliště",
+        "Uherské Hradiště, Míkovice, Hlavní",
+        "Podolí, U Olšavy",
+        "Veletiny, křižovatka",
+        "Veletiny, Dřevoděl",
+        "Vlčnov, Araver",
+        "Vlčnov, dolní konec",
+        "Vlčnov, křižovatka",
+        "Uherský Brod, Havřice, Dolní",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 39,
+       "lay": 2,
+       "only": [
+        "13:08",
+        "15:05"
+       ]
+      },
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "9:05",
+        "14:20"
+       ],
+       "lines": [
+        "351"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, Havřice, Dolní",
+        "Vlčnov, křižovatka",
+        "Vlčnov, dolní konec",
+        "Vlčnov, Araver",
+        "Veletiny, Dřevoděl",
+        "Veletiny, křižovatka",
+        "Podolí, U Olšavy",
+        "Uherské Hradiště, Míkovice, Hlavní",
+        "Kunovice, koupaliště",
+        "Kunovice, Lidická",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 38,
+       "lay": 2,
+       "only": [
+        "9:05",
+        "14:20"
+       ]
+      }
+     ],
+     "why": "1 bus: Uherské Hradiště 13:08 and 15:05, Uherský Brod 14:20 back. The 17:05 from Uherský Brod is the real 9:05.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "351 + 356",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Popovice",
+       "at": [
+        "13:55",
+        "15:00",
+        "16:02"
+       ],
+       "lines": [
+        "351"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, Lidická",
+        "Kunovice, koupaliště",
+        "Uherské Hradiště, Míkovice, Hlavní",
+        "Podolí, U Zvonice",
+        "Podolí, U žlebu",
+        "Podolí, U Olšavy",
+        "Popovice, dolní konec",
+        "Popovice"
+       ],
+       "rt": 25,
+       "lay": 2,
+       "only": [
+        "13:55",
+        "15:00",
+        "16:02"
+       ]
+      },
+      {
+       "fr": "Popovice",
+       "to": "Kunovice, Let",
+       "at": [
+        "14:25",
+        "15:30",
+        "16:29"
+       ],
+       "lines": [
+        "351"
+       ],
+       "stops": [
+        "Popovice",
+        "Popovice, dolní konec",
+        "Podolí, U Olšavy",
+        "Uherské Hradiště, Míkovice, Hlavní",
+        "Kunovice, koupaliště",
+        "Kunovice, Lidická",
+        "Kunovice, Panská",
+        "Kunovice, Na Bělince",
+        "Kunovice, Let"
+       ],
+       "rt": 15,
+       "lay": 1,
+       "only": [
+        "14:25",
+        "15:30",
+        "16:29"
+       ]
+      },
+      {
+       "fr": "Kunovice, Let",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "14:40",
+        "15:45",
+        "16:45"
+       ],
+       "lines": [
+        "356"
+       ],
+       "stops": [
+        "Kunovice, Let",
+        "Kunovice, Na Bělince",
+        "Kunovice, Panská",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 15,
+       "lay": 0,
+       "only": [
+        "14:40",
+        "15:45",
+        "16:45"
+       ]
+      }
+     ],
+     "why": "1 bus: Uherské Hradiště to Popovice, on to the Let factory at Kunovice at 14:25 and 15:30, back to Uherské Hradiště as 356 at 14:40, 15:45 and 16:45. The third trip to Popovice is 12 minutes after the real 15:50, and the 16:29 from Popovice brings the bus to Let for the 16:45. At Let everyone gets off.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "353": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Hradčovice, Obecní úřad",
+    "Veletiny, křižovatka",
+    "Vlčnov, křižovatka",
+    "Vlčnov, sokolovna",
+    "Hluk, hostinec"
+   ],
+   "note": "Uherský Brod – Hradčovice – Veletiny – Vlčnov, and Uherský Brod – Vlčnov – Hluk. Four buses go round and change number between 353 and 351, passengers stay on: Uherský Brod 14:15 and 17:15 by Veletiny to Vlčnov and back straight, 13:35 and 14:45 the other way round. In reality the 14:15 is the 192 from Prakšická (14:00) and the 14:50 the 340 from Korytná (14:20), without a change. Simplified: the other trips to Veletiny and Vlčnov leave at uneven minutes, here every 60.",
+   "sim": [
+    {
+     "name": "353",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Vlčnov, sokolovna",
+       "at": [
+        46
+       ],
+       "lines": [
+        "353"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, Havřice",
+        "Drslavice",
+        "Hradčovice, Lhotka, rozcestí 1.0",
+        "Hradčovice, Obecní úřad",
+        "Hradčovice, železniční stanice",
+        "Veletiny, křižovatka",
+        "Veletiny, Dřevoděl",
+        "Vlčnov, Araver",
+        "Vlčnov, dolní konec",
+        "Vlčnov, křižovatka",
+        "Vlčnov, sokolovna"
+       ],
+       "rt": 22,
+       "lay": 2,
+       "core_to": "Veletiny, křižovatka",
+       "notvia": [
+        "Hluk, hostinec"
+       ]
+      },
+      {
+       "fr": "Vlčnov, sokolovna",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        20
+       ],
+       "lines": [
+        "353"
+       ],
+       "stops": [
+        "Vlčnov, sokolovna",
+        "Vlčnov, křižovatka",
+        "Vlčnov, dolní konec",
+        "Vlčnov, Araver",
+        "Veletiny, Dřevoděl",
+        "Veletiny, křižovatka",
+        "Hradčovice, železniční stanice",
+        "Hradčovice, Obecní úřad",
+        "Hradčovice, Lhotka, rozcestí 1.0",
+        "Drslavice",
+        "Uherský Brod, Havřice",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 24,
+       "lay": 2,
+       "core_to": "Hradčovice, Obecní úřad"
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "353 + 351",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Vlčnov, křižovatka",
+       "at": [
+        "14:15",
+        "17:15"
+       ],
+       "lines": [
+        "353"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, Havřice",
+        "Drslavice",
+        "Hradčovice, Lhotka, rozcestí 1.0",
+        "Hradčovice, Obecní úřad",
+        "Hradčovice, železniční stanice",
+        "Veletiny, křižovatka",
+        "Veletiny, Dřevoděl",
+        "Vlčnov, Araver",
+        "Vlčnov, dolní konec",
+        "Vlčnov, křižovatka"
+       ],
+       "rt": 21,
+       "lay": 2,
+       "only": [
+        "14:15",
+        "17:15"
+       ]
+      },
+      {
+       "fr": "Vlčnov, křižovatka",
+       "to": "Uherský Brod, dopravní terminál",
+       "lines": [
+        "351"
+       ],
+       "untimed": true,
+       "stops": [
+        "Vlčnov, křižovatka",
+        "Uherský Brod, Vlčnovská",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 8,
+       "note": "the same bus runs straight on"
+      },
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Veletiny, křižovatka",
+       "at": [
+        "13:35",
+        "14:47"
+       ],
+       "lines": [
+        "351"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, Havřice, Dolní",
+        "Vlčnov, Brodská",
+        "Vlčnov, dolní konec",
+        "Vlčnov, Araver",
+        "Veletiny, Dřevoděl",
+        "Veletiny, křižovatka"
+       ],
+       "rt": 20,
+       "lay": 2,
+       "only": [
+        "13:35",
+        "14:47"
+       ]
+      },
+      {
+       "fr": "Veletiny, křižovatka",
+       "to": "Uherský Brod, dopravní terminál",
+       "lines": [
+        "353"
+       ],
+       "untimed": true,
+       "stops": [
+        "Veletiny, křižovatka",
+        "Hradčovice, železniční stanice",
+        "Hradčovice, Obecní úřad",
+        "Hradčovice, Lhotka, rozcestí 1.0",
+        "Drslavice",
+        "Uherský Brod, Havřice",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 14,
+       "note": "the same bus runs straight on"
+      }
+     ],
+     "why": "1 bus on the four real rounds; the 14:45 is typed 2 minutes late, because the round before comes in at that minute.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "353 Hluk",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Hluk, hostinec",
+       "at": [
+        "12:25",
+        "15:03"
+       ],
+       "lines": [
+        "353"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, Havřice, Dolní",
+        "Vlčnov, Brodská",
+        "Vlčnov, sokolovna",
+        "Vlčnov, horní konec",
+        "Vlčnov, sokolovna",
+        "Hluk, závod Sport",
+        "Hluk, škola",
+        "Hluk, hostinec"
+       ],
+       "rt": 24,
+       "lay": 2,
+       "only": [
+        "12:25",
+        "15:03"
+       ]
+      },
+      {
+       "fr": "Hluk, hostinec",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "13:02",
+        "15:45"
+       ],
+       "lines": [
+        "353"
+       ],
+       "stops": [
+        "Hluk, hostinec",
+        "Hluk, škola",
+        "Hluk, závod Sport",
+        "Vlčnov, sokolovna",
+        "Vlčnov, Brodská",
+        "Uherský Brod, Havřice, Dolní",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 21,
+       "lay": 2,
+       "only": [
+        "13:02",
+        "15:45"
+       ]
+      }
+     ],
+     "why": "1 bus: Uherský Brod 12:25 and 15:03, Hluk 13:02. The 15:45 from Hluk only brings the bus back; the real 14:27 and 15:27 are on the line 346 + 353 (card 346).",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "346": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Nivnice, u váhy",
+    "Dolní Němčí, náměstí",
+    "Hluk, hostinec"
+   ],
+   "note": "Uherský Brod – Nivnice – Dolní Němčí – Hluk. At Hluk the 13:55 runs on as 353 by Vlčnov back to Uherský Brod, passengers stay on. The 15:56 from Hluk to Dolní Němčí is the 356 from Uherské Hradiště (15:25) running on; it is not typed, 352 and 355 run there.",
+   "sim": [
+    {
+     "name": "346 + 353",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Hluk, hostinec",
+       "at": [
+        "13:55",
+        "14:56"
+       ],
+       "lines": [
+        "346"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, Slovácké strojírny",
+        "Nivnice, Linea",
+        "Nivnice, ZD",
+        "Nivnice, u váhy",
+        "Dolní Němčí, rozcestí 1.0",
+        "Dolní Němčí, zdravotní středisko",
+        "Dolní Němčí, náměstí",
+        "Dolní Němčí, dolní konec",
+        "Hluk, závod Sport",
+        "Hluk, škola",
+        "Hluk, hostinec"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "only": [
+        "13:55",
+        "14:56"
+       ]
+      },
+      {
+       "fr": "Hluk, hostinec",
+       "to": "Uherský Brod, dopravní terminál",
+       "lines": [
+        "353"
+       ],
+       "untimed": true,
+       "stops": [
+        "Hluk, hostinec",
+        "Hluk, škola",
+        "Hluk, Autopal",
+        "Hluk, závod Sport",
+        "Vlčnov, sokolovna",
+        "Vlčnov, horní konec",
+        "Vlčnov, sokolovna",
+        "Vlčnov, Brodská",
+        "Uherský Brod, Havřice, Dolní",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 27,
+       "note": "the same bus runs straight on"
+      }
+     ],
+     "why": "1 bus: Uherský Brod 13:55 as 346 to Hluk, on as 353 (14:27) back to Uherský Brod. The second round is typed 11 minutes after the real 14:45, so that the same bus can run it; it leaves Hluk at 15:26, for the real 15:27 of 353.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "352": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Hluk, hostinec",
+    "Dolní Němčí, náměstí",
+    "Strání, Květná"
+   ],
+   "note": "Uherské Hradiště – Kunovice – Hluk – Dolní Němčí – Slavkov – Strání. In reality the 11:30 from Strání runs on from Hluk as 356 by Ostrožská Lhota (12:02), and the 19:50 too. Simplified: the real buses leave at uneven minutes and half of them run only to Hluk or Dolní Němčí; here every 80 all the way.",
+   "sim": [
+    {
+     "name": "352",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Strání, Květná",
+       "at": [
+        "13:10"
+       ],
+       "lines": [
+        "352"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, Osvobození",
+        "Kunovice, Nový dvůr",
+        "Hluk, SZT",
+        "Hluk, hostinec",
+        "Hluk, škola",
+        "Hluk, závod Sport",
+        "Dolní Němčí, dolní konec",
+        "Dolní Němčí, náměstí",
+        "Dolní Němčí, zdravotní středisko",
+        "Slavkov, křižovatka",
+        "Horní Němčí, Dubníček",
+        "Horní Němčí, rozcestí Javořina 11.0",
+        "Strání, U Popelků",
+        "Strání, škola",
+        "Strání, Květná, Mlýnky",
+        "Strání, Květná"
+       ],
+       "rt": 50,
+       "lay": 2,
+       "core_to": "Hluk, hostinec"
+      },
+      {
+       "fr": "Strání, Květná",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:05"
+       ],
+       "lines": [
+        "352"
+       ],
+       "stops": [
+        "Strání, Květná",
+        "Strání, Květná, Mlýnky",
+        "Strání, škola",
+        "Strání, U Popelků",
+        "Horní Němčí, rozcestí Javořina 11.0",
+        "Horní Němčí, Dubníček",
+        "Slavkov, křižovatka",
+        "Dolní Němčí, zdravotní středisko",
+        "Dolní Němčí, náměstí",
+        "Dolní Němčí, dolní konec",
+        "Hluk, závod Sport",
+        "Hluk, škola",
+        "Hluk, hostinec",
+        "Hluk, SZT",
+        "Kunovice, Nový dvůr",
+        "Kunovice, Osvobození",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 50,
+       "lay": 2
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "355": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Hluk, hostinec",
+    "Dolní Němčí, náměstí",
+    "Horní Němčí, točna",
+    "Boršice u Blatnice, pošta"
+   ],
+   "note": "Uherské Hradiště – Kunovice – Hluk – Dolní Němčí – Slavkov – Boršice u Blatnice, out round by Horní Němčí as every second real bus goes, back straight. Simplified: the real buses leave at uneven minutes and two end at Horní Němčí; here every 60 to Boršice. The 18:23 from Horní Němčí back to Uherské Hradiště is not typed (345 and 352 run there).",
+   "sim": [
+    {
+     "name": "355",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Boršice u Blatnice, pošta",
+       "at": [
+        22
+       ],
+       "lines": [
+        "355"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, Osvobození",
+        "Kunovice, Nový dvůr",
+        "Hluk, SZT",
+        "Hluk, hostinec",
+        "Hluk, škola",
+        "Hluk, závod Sport",
+        "Dolní Němčí, dolní konec",
+        "Dolní Němčí, náměstí",
+        "Dolní Němčí, zdravotní středisko",
+        "Slavkov, křižovatka",
+        "Slavkov, Obecní úřad",
+        "Horní Němčí, váha",
+        "Horní Němčí",
+        "Horní Němčí, točna",
+        "Horní Němčí",
+        "Horní Němčí, váha",
+        "Slavkov, Obecní úřad",
+        "Slavkov, křižovatka",
+        "Boršice u Blatnice",
+        "Boršice u Blatnice, pošta"
+       ],
+       "rt": 56,
+       "lay": 2,
+       "core_to": "Dolní Němčí, náměstí"
+      },
+      {
+       "fr": "Boršice u Blatnice, pošta",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        20
+       ],
+       "lines": [
+        "355"
+       ],
+       "stops": [
+        "Boršice u Blatnice, pošta",
+        "Boršice u Blatnice",
+        "Slavkov, křižovatka",
+        "Dolní Němčí, zdravotní středisko",
+        "Dolní Němčí, náměstí",
+        "Dolní Němčí, dolní konec",
+        "Hluk, závod Sport",
+        "Hluk, škola",
+        "Hluk, hostinec",
+        "Hluk, SZT",
+        "Kunovice, Nový dvůr",
+        "Kunovice, Osvobození",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 45,
+       "lay": 2
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "355 škola",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Boršice u Blatnice, pošta",
+       "to": "Dolní Němčí, škola",
+       "at": [
+        "13:30"
+       ],
+       "lines": [
+        "355"
+       ],
+       "stops": [
+        "Boršice u Blatnice, pošta",
+        "Boršice u Blatnice",
+        "Slavkov, křižovatka",
+        "Dolní Němčí, zdravotní středisko",
+        "Dolní Němčí, náměstí",
+        "Dolní Němčí, škola"
+       ],
+       "rt": 12,
+       "lay": 2,
+       "only": [
+        "13:30"
+       ]
+      },
+      {
+       "fr": "Dolní Němčí, škola",
+       "to": "Boršice u Blatnice, pošta",
+       "at": [
+        "13:53"
+       ],
+       "lines": [
+        "355"
+       ],
+       "stops": [
+        "Dolní Němčí, škola",
+        "Dolní Němčí, náměstí",
+        "Dolní Němčí, zdravotní středisko",
+        "Slavkov, křižovatka",
+        "Boršice u Blatnice",
+        "Boršice u Blatnice, pošta"
+       ],
+       "rt": 13,
+       "lay": 2,
+       "only": [
+        "13:53"
+       ]
+      }
+     ],
+     "why": "1 bus on the two trips of the school at Dolní Němčí.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "356": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Kunovice, Let",
+    "Ostrožská Lhota, Jednota",
+    "Hluk, Autopal"
+   ],
+   "note": "Uherské Hradiště – Kunovice – Ostrožská Nová Ves – Ostrožská Lhota – Hluk. In reality the 15:25 runs on from Hluk as 346 to Dolní Němčí (15:56), the 15:00 turns at Ostrožská Lhota and ends at Ostrožská Nová Ves, and the 17:16 from Hluk runs on as 371 to the Staré Město station (18:00), without a change. Simplified: the real buses leave at uneven minutes and some turn at Ostrožská Lhota; here every 60 to the Autopal factory at Hluk, back at :10 as the real 14:10 after the shift. Two real buses also call at the Let factory at Kunovice (the 14:25 from Uherské Hradiště at 14:40, the 17:16 from Hluk at 17:45); they are the only afternoon rides between Let and Ostrožská Nová Ves, Ostrožská Lhota and Hluk, here with a change at Kunovice. The other buses to and from the Let factory at Kunovice are 356 Let here, 351 + 356 (card 351) and 374 Let (card 374).",
+   "sim": [
+    {
+     "name": "356",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Hluk, Autopal",
+       "at": [
+        10
+       ],
+       "lines": [
+        "356"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, škola",
+        "Kunovice, Novoveská",
+        "Ostrožská Nová Ves, Novoveské lázně",
+        "Ostrožská Nová Ves, Kopanice",
+        "Ostrožská Nová Ves, křižovatka",
+        "Ostrožská Nová Ves, ZD",
+        "Ostrožská Lhota, ulice Chříb",
+        "Ostrožská Lhota, Obecní úřad",
+        "Ostrožská Lhota, Jednota",
+        "Hluk, hostinec",
+        "Hluk, škola",
+        "Hluk, Autopal"
+       ],
+       "rt": 40,
+       "lay": 2,
+       "core_to": "Ostrožská Lhota, Obecní úřad"
+      },
+      {
+       "fr": "Hluk, Autopal",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        10
+       ],
+       "lines": [
+        "356"
+       ],
+       "stops": [
+        "Hluk, Autopal",
+        "Hluk, škola",
+        "Hluk, hostinec",
+        "Ostrožská Lhota, ulice Chříb",
+        "Ostrožská Lhota, Obecní úřad",
+        "Ostrožská Lhota, Jednota",
+        "Ostrožská Nová Ves, ZD",
+        "Ostrožská Nová Ves, křižovatka",
+        "Ostrožská Nová Ves, Kopanice",
+        "Ostrožská Nová Ves, Novoveské lázně",
+        "Kunovice, Novoveská",
+        "Kunovice, škola",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 40,
+       "lay": 2,
+       "core_to": "Kunovice, škola"
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "356 Let",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Kunovice, Let",
+       "at": [
+        "12:50",
+        "13:35"
+       ],
+       "lines": [
+        "356"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, Panská",
+        "Kunovice, Na Bělince",
+        "Kunovice, Let"
+       ],
+       "rt": 13,
+       "lay": 2,
+       "only": [
+        "12:50",
+        "13:35"
+       ]
+      },
+      {
+       "fr": "Kunovice, Let",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "13:10",
+        "14:20"
+       ],
+       "lines": [
+        "356"
+       ],
+       "stops": [
+        "Kunovice, Let",
+        "Kunovice, Na Bělince",
+        "Kunovice, Panská",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 14,
+       "lay": 2,
+       "only": [
+        "13:10",
+        "14:20"
+       ]
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "956": {
+   "core": [
+    "Uherské Hradiště, autobusové nádraží",
+    "Kunovice, Na Rynku",
+    "Uherský Ostroh, náměstí",
+    "Veselí nad Moravou, železniční stanice"
+   ],
+   "note": "Uherské Hradiště – Kunovice – Ostrožská Nová Ves – Uherský Ostroh – Veselí nad Moravou. Simplified: the real buses run about once an hour (from Veselí at :25), and two more only to Uherský Ostroh; here every 40 all the way.",
+   "sim": [
+    {
+     "name": "956",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Veselí nad Moravou, železniční stanice",
+       "at": [
+        "12:40"
+       ],
+       "lines": [
+        "956"
+       ],
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherské Hradiště, Boženy Němcové",
+        "Uherské Hradiště, garáže ČSAD",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Kunovice, Na Rynku",
+        "Kunovice, škola",
+        "Kunovice, Novoveská",
+        "Ostrožská Nová Ves, Novoveské lázně",
+        "Ostrožská Nová Ves, Kopanice",
+        "Ostrožská Nová Ves, křižovatka",
+        "Ostrožská Nová Ves, Chylice",
+        "Uherský Ostroh, Kvačice",
+        "Uherský Ostroh, restaurace Osmek",
+        "Uherský Ostroh, náměstí",
+        "Uherský Ostroh, most",
+        "Uherský Ostroh, Dyas",
+        "Uherský Ostroh, závod ČD",
+        "Veselí nad Moravou, Milokošť",
+        "Veselí nad Moravou, Břestek",
+        "Veselí nad Moravou, Chaloupky",
+        "Veselí nad Moravou, železniční stanice"
+       ],
+       "rt": 37,
+       "lay": 2
+      },
+      {
+       "fr": "Veselí nad Moravou, železniční stanice",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:41"
+       ],
+       "lines": [
+        "956"
+       ],
+       "stops": [
+        "Veselí nad Moravou, železniční stanice",
+        "Veselí nad Moravou, Chaloupky",
+        "Veselí nad Moravou, Břestek",
+        "Veselí nad Moravou, Milokošť",
+        "Uherský Ostroh, závod ČD",
+        "Uherský Ostroh, Dyas",
+        "Uherský Ostroh, náměstí",
+        "Uherský Ostroh, most",
+        "Uherský Ostroh, restaurace Osmek",
+        "Uherský Ostroh, Kvačice",
+        "Ostrožská Nová Ves, Chylice",
+        "Ostrožská Nová Ves, křižovatka",
+        "Ostrožská Nová Ves, Kopanice",
+        "Ostrožská Nová Ves, Novoveské lázně",
+        "Kunovice, Novoveská",
+        "Kunovice, škola",
+        "Kunovice, Na Rynku",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherské Hradiště, garáže ČSAD",
+        "Uherské Hradiště, Smetanovy sady",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 37,
+       "lay": 2
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "900": {
+   "core": [
+    "Staré Hutě, Obecní úřad",
+    "Koryčany, náměstí",
+    "Mouchnice",
+    "Kyjov, autobusová stanice"
+   ],
+   "note": "Staré Hutě – Stupava – Koryčany – Kyjov (Z-Group bus). Simplified: the real buses leave at uneven minutes; here every 120 all the way, and every 90 between Koryčany and Kyjov.",
+   "sim": [
+    {
+     "name": "900",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Staré Hutě, Obecní úřad",
+       "to": "Kyjov, autobusová stanice",
+       "at": [
+        "13:30"
+       ],
+       "lines": [
+        "900"
+       ],
+       "stops": [
+        "Staré Hutě, Obecní úřad",
+        "Staré Hutě, u kříže",
+        "Stupava, samota",
+        "Stupava, u kříže",
+        "Stupava, náves",
+        "Stupava, na kopečku",
+        "Koryčany, přehrada",
+        "Koryčany, u hřiště",
+        "Koryčany, závod",
+        "Koryčany, náměstí",
+        "Koryčany, rozcestí Mouchnice",
+        "Koryčany, Jestřabice",
+        "Koryčany, Jestřabice, rozcestí Haluzice",
+        "Koryčany, Jestřabice, samota",
+        "Kyjov, Bohuslavice, samota",
+        "Kyjov, Bohuslavice, železniční stanice",
+        "Kyjov, Bohuslavice",
+        "Kyjov, Bohuslavice, rozcestí",
+        "Kyjov, Boršov, horní zastávka",
+        "Kyjov, Boršov",
+        "Kyjov, ČSAD",
+        "Kyjov, pod nemocnicí",
+        "Kyjov, autobusová stanice"
+       ],
+       "rt": 44,
+       "lay": 2
+      },
+      {
+       "fr": "Kyjov, autobusová stanice",
+       "to": "Staré Hutě, Obecní úřad",
+       "at": [
+        "12:35"
+       ],
+       "lines": [
+        "900"
+       ],
+       "stops": [
+        "Kyjov, autobusová stanice",
+        "Kyjov, pod nemocnicí",
+        "Kyjov, ČSAD",
+        "Kyjov, Boršov",
+        "Kyjov, Boršov, horní zastávka",
+        "Kyjov, Bohuslavice, rozcestí",
+        "Kyjov, Bohuslavice",
+        "Kyjov, Bohuslavice, železniční stanice",
+        "Kyjov, Bohuslavice, samota",
+        "Koryčany, Jestřabice, samota",
+        "Koryčany, Jestřabice, rozcestí Haluzice",
+        "Koryčany, Jestřabice",
+        "Koryčany, rozcestí Mouchnice",
+        "Koryčany, náměstí",
+        "Koryčany, závod",
+        "Koryčany, u hřiště",
+        "Koryčany, přehrada",
+        "Stupava, na kopečku",
+        "Stupava, náves",
+        "Stupava, u kříže",
+        "Stupava, samota",
+        "Staré Hutě, u kříže",
+        "Staré Hutě, Obecní úřad"
+       ],
+       "rt": 43,
+       "lay": 2
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "900 Koryčany",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Koryčany, u hřiště",
+       "to": "Kyjov, autobusová stanice",
+       "at": [
+        "14:03"
+       ],
+       "lines": [
+        "900"
+       ],
+       "stops": [
+        "Koryčany, u hřiště",
+        "Koryčany, závod",
+        "Koryčany, náměstí",
+        "Koryčany, rozcestí Mouchnice",
+        "Koryčany, Jestřabice",
+        "Koryčany, Jestřabice, rozcestí Haluzice",
+        "Koryčany, Jestřabice, samota",
+        "Kyjov, Bohuslavice, samota",
+        "Kyjov, Bohuslavice, železniční stanice",
+        "Kyjov, Bohuslavice",
+        "Kyjov, Bohuslavice, rozcestí",
+        "Kyjov, Boršov, horní zastávka",
+        "Kyjov, Boršov",
+        "Kyjov, ČSAD",
+        "Kyjov, pod nemocnicí",
+        "Kyjov, autobusová stanice"
+       ],
+       "rt": 29,
+       "lay": 2
+      },
+      {
+       "fr": "Kyjov, autobusová stanice",
+       "to": "Koryčany, u hřiště",
+       "at": [
+        "14:45"
+       ],
+       "lines": [
+        "900"
+       ],
+       "stops": [
+        "Kyjov, autobusová stanice",
+        "Kyjov, pod nemocnicí",
+        "Kyjov, ČSAD",
+        "Kyjov, Boršov",
+        "Kyjov, Boršov, horní zastávka",
+        "Kyjov, Bohuslavice, rozcestí",
+        "Kyjov, Bohuslavice",
+        "Kyjov, Bohuslavice, železniční stanice",
+        "Kyjov, Bohuslavice, samota",
+        "Koryčany, Jestřabice, samota",
+        "Koryčany, Jestřabice, rozcestí Haluzice",
+        "Koryčany, Jestřabice",
+        "Koryčany, rozcestí Mouchnice",
+        "Koryčany, náměstí",
+        "Koryčany, závod",
+        "Koryčany, u hřiště"
+       ],
+       "rt": 27,
+       "lay": 2,
+       "core_to": "Koryčany, náměstí"
+      }
+     ],
+     "why": "1 bus. In reality some of these buses start or end at Koryčany, náměstí.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "900 Nemotice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Koryčany, závod",
+       "to": "Nemotice, železniční stanice",
+       "at": [
+        "15:08"
+       ],
+       "lines": [
+        "900"
+       ],
+       "stops": [
+        "Koryčany, závod",
+        "Koryčany, náměstí",
+        "Mouchnice",
+        "Mouchnice, Na požárech",
+        "Nemotice",
+        "Nemotice, železniční stanice"
+       ],
+       "rt": 10,
+       "lay": 2,
+       "only": [
+        "15:08"
+       ]
+      },
+      {
+       "fr": "Nemotice, železniční stanice",
+       "to": "Koryčany, náměstí",
+       "at": [
+        "15:24"
+       ],
+       "lines": [
+        "900"
+       ],
+       "stops": [
+        "Nemotice, železniční stanice",
+        "Nemotice",
+        "Mouchnice, Na požárech",
+        "Mouchnice",
+        "Koryčany, náměstí"
+       ],
+       "rt": 10,
+       "lay": 2,
+       "only": [
+        "15:24"
+       ]
+      },
+      {
+       "fr": "Koryčany, náměstí",
+       "to": "Koryčany, závod",
+       "untimed": true,
+       "stops": [
+        "Koryčany, náměstí",
+        "Koryčany, závod"
+       ],
+       "rt": 2,
+       "note": "empty, no passengers",
+       "lines": [
+        "900"
+       ]
+      }
+     ],
+     "why": "1 bus: the only trip of the afternoon to Mouchnice and Nemotice, from the Koryčany factory at 15:08; back at 15:24 to Koryčany, náměstí, then empty to the factory.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "320": {
+   "core": [
+    "Uherský Brod, Újezdec, železniční stanice",
+    "Uherský Brod, Obchodní",
+    "Uherský Brod, dopravní terminál",
+    "Uherský Brod, Havřice"
+   ],
+   "note": "Uherský Brod: Újezdec station – town centre – bus terminal – Havřice. Simplified: the real buses leave at uneven minutes and some run only between Újezdec and the terminal; here every 60 all the way.",
+   "sim": [
+    {
+     "name": "320",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Uherský Brod, Újezdec, železniční stanice",
+       "to": "Uherský Brod, Havřice",
+       "at": [
+        49
+       ],
+       "lines": [
+        "320"
+       ],
+       "stops": [
+        "Uherský Brod, Újezdec, železniční stanice",
+        "Uherský Brod, Újezdec",
+        "Uherský Brod, Těšov",
+        "Uherský Brod, u splavu",
+        "Uherský Brod, Hlavní",
+        "Uherský Brod, Obchodní",
+        "Uherský Brod, Antonína Hrubého",
+        "Uherský Brod, Dům kultury",
+        "Uherský Brod, sokolovna",
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, Havřice"
+       ],
+       "rt": 21,
+       "lay": 2,
+       "core_to": "Uherský Brod, dopravní terminál"
+      },
+      {
+       "fr": "Uherský Brod, Havřice",
+       "to": "Uherský Brod, Újezdec, železniční stanice",
+       "at": [
+        25
+       ],
+       "lines": [
+        "320"
+       ],
+       "stops": [
+        "Uherský Brod, Havřice",
+        "Uherský Brod, Havřice, MŠ",
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, sokolovna",
+        "Uherský Brod, Mariánské náměstí",
+        "Uherský Brod, ZŠ Pod Vinohrady",
+        "Uherský Brod, Obchodní",
+        "Uherský Brod, Hlavní",
+        "Uherský Brod, u splavu",
+        "Uherský Brod, Těšov",
+        "Uherský Brod, Újezdec",
+        "Uherský Brod, Újezdec, železniční stanice"
+       ],
+       "rt": 20,
+       "lay": 2
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "321": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Uherský Brod, poliklinika",
+    "Uherský Brod, Obchodní",
+    "Uherský Brod, Slovácké strojírny"
+   ],
+   "note": "Uherský Brod: bus terminal – poliklinika – Osvoboditelů – Neradice – Slovácké strojírny and back the same way, for the shifts of the factory. In reality the 14:38 from the factory is the 345 from Horní Němčí (14:13), without a change. Simplified: the real buses leave the factory at 13:43, 14:38 and 15:35, bring people there at 13:05, and between them run loops from the terminal through the same streets (15:05, 16:15, 18:15); here every 60. The bus leaves the factory at :41, 3 minutes after the real 14:38, 2 minutes before the 13:43 and 6 after the 15:35.",
+   "sim": [
+    {
+     "name": "321",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Uherský Brod, Slovácké strojírny",
+       "at": [
+        5
+       ],
+       "lines": [
+        "321"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, sokolovna",
+        "Uherský Brod, Mariánské náměstí",
+        "Uherský Brod, poliklinika",
+        "Uherský Brod, Větrná",
+        "Uherský Brod, Osvoboditelů",
+        "Uherský Brod, Obchodní",
+        "Uherský Brod, Neradice",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, Slovácké strojírny"
+       ],
+       "rt": 23,
+       "lay": 2
+      },
+      {
+       "fr": "Uherský Brod, Slovácké strojírny",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        41
+       ],
+       "lines": [
+        "321"
+       ],
+       "stops": [
+        "Uherský Brod, Slovácké strojírny",
+        "Uherský Brod, Nivnická",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, Neradice",
+        "Uherský Brod, Hlavní",
+        "Uherský Brod, Obchodní",
+        "Uherský Brod, Osvoboditelů",
+        "Uherský Brod, Větrná",
+        "Uherský Brod, poliklinika",
+        "Uherský Brod, Mariánské náměstí",
+        "Uherský Brod, sokolovna",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 22,
+       "lay": 2
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "323": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Uherský Brod, sídliště Olšava",
+    "Uherský Brod, Na Chmelnici"
+   ],
+   "note": "Two loops through Uherský Brod: 323 by Na Chmelnici and Dům kultury to sídliště Olšava, 322 the other way round. One bus runs them in turn; at the terminal everyone gets off.",
+   "sim": [
+    {
+     "name": "323 + 322",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "13:00"
+       ],
+       "lines": [
+        "323"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Tovární",
+        "Uherský Brod, Na Chmelnici",
+        "Uherský Brod, ZŠ Na Výsluní",
+        "Uherský Brod, stadion Lapač",
+        "Uherský Brod, Dům kultury",
+        "Uherský Brod, poliklinika",
+        "Uherský Brod, Větrná",
+        "Uherský Brod, Obchodní",
+        "Uherský Brod, Antonína Hrubého",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, sídliště Olšava",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 30,
+       "lay": 0,
+       "only": [
+        "13:00"
+       ]
+      },
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "13:30"
+       ],
+       "lines": [
+        "322"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, sídliště Olšava",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, poliklinika",
+        "Uherský Brod, Antonína Hrubého",
+        "Uherský Brod, Dům kultury",
+        "Uherský Brod, stadion Lapač",
+        "Uherský Brod, ZŠ Na Výsluní",
+        "Uherský Brod, Tovární",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 25,
+       "lay": 0,
+       "only": [
+        "13:30"
+       ]
+      },
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "14:05"
+       ],
+       "lines": [
+        "323"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Tovární",
+        "Uherský Brod, Na Chmelnici",
+        "Uherský Brod, ZŠ Na Výsluní",
+        "Uherský Brod, stadion Lapač",
+        "Uherský Brod, Dům kultury",
+        "Uherský Brod, poliklinika",
+        "Uherský Brod, Větrná",
+        "Uherský Brod, Obchodní",
+        "Uherský Brod, Antonína Hrubého",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, sídliště Olšava",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 34,
+       "lay": 2,
+       "only": [
+        "14:05"
+       ]
+      },
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "15:05"
+       ],
+       "lines": [
+        "323"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Tovární",
+        "Uherský Brod, Na Chmelnici",
+        "Uherský Brod, ZŠ Na Výsluní",
+        "Uherský Brod, stadion Lapač",
+        "Uherský Brod, Dům kultury",
+        "Uherský Brod, poliklinika",
+        "Uherský Brod, Větrná",
+        "Uherský Brod, Obchodní",
+        "Uherský Brod, Antonína Hrubého",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, sídliště Olšava",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "only": [
+        "15:05"
+       ]
+      }
+     ],
+     "why": "1 bus: 323 at 13:00, 322 at 13:30, 323 at 14:05 and 15:05. The 15:05 really ends at sídliště Olšava, two stops before the terminal.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "330": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Bánov, náměstí",
+    "Komňa, Nový dvůr",
+    "Starý Hrozenkov, kulturní dům",
+    "Vyškovec",
+    "Vápenice, točna"
+   ],
+   "note": "Uherský Brod – Bánov – Bystřice pod Lopeníkem – Komňa – Starý Hrozenkov – Vyškovec. Vápenice has a shuttle from Starý Hrozenkov. Simplified: the real buses leave at uneven minutes and some end at Starý Hrozenkov, where 397 goes on to Vyškovec; here every 80, all to Vyškovec. In reality the 15:00 from Uherský Brod goes to Vápenice and the 18:15 comes from there, without a change; the 18:30 and the 19:10 of 331 also call at Suchá Loz (from there to Bystřice change at Bánov).",
+   "sim": [
+    {
+     "name": "330",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Vyškovec",
+       "at": [
+        "12:12"
+       ],
+       "lines": [
+        "330"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Neradice",
+        "Uherský Brod, Šumická",
+        "Uherský Brod, Králov",
+        "Bánov, u kapličky",
+        "Bánov, náměstí",
+        "Bánov, Dřevoděl",
+        "Bystřice pod Lopeníkem, dolní zastávka",
+        "Bystřice pod Lopeníkem, horní zastávka",
+        "Komňa, Bučník",
+        "Komňa, Nový dvůr",
+        "Vápenice, Losky",
+        "Starý Hrozenkov, kulturní dům",
+        "Starý Hrozenkov, dolní konec",
+        "Starý Hrozenkov, pila",
+        "Vyškovec"
+       ],
+       "rt": 36,
+       "lay": 2,
+       "core_to": "Vápenice, Losky"
+      },
+      {
+       "fr": "Vyškovec",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "12:51"
+       ],
+       "lines": [
+        "330"
+       ],
+       "stops": [
+        "Vyškovec",
+        "Starý Hrozenkov, pila",
+        "Starý Hrozenkov, dolní konec",
+        "Starý Hrozenkov, kulturní dům",
+        "Vápenice, Losky",
+        "Komňa, Nový dvůr",
+        "Komňa, Bučník",
+        "Bystřice pod Lopeníkem, horní zastávka",
+        "Bystřice pod Lopeníkem, dolní zastávka",
+        "Bánov, Dřevoděl",
+        "Bánov, náměstí",
+        "Bánov, u kapličky",
+        "Uherský Brod, Králov",
+        "Uherský Brod, Šumická",
+        "Uherský Brod, Neradice",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 38,
+       "lay": 2
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "330 Vápenice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Starý Hrozenkov, kulturní dům",
+       "to": "Vápenice, točna",
+       "at": [
+        "12:38",
+        "15:33",
+        "18:10"
+       ],
+       "lines": [
+        "330"
+       ],
+       "stops": [
+        "Starý Hrozenkov, kulturní dům",
+        "Starý Hrozenkov, Vápenická",
+        "Vápenice, prodejna Jednota",
+        "Vápenice, Obecní úřad",
+        "Vápenice, horní konec",
+        "Vápenice, točna"
+       ],
+       "rt": 5,
+       "lay": 2,
+       "only": [
+        "12:38",
+        "15:33",
+        "18:10"
+       ]
+      },
+      {
+       "fr": "Vápenice, točna",
+       "to": "Starý Hrozenkov, kulturní dům",
+       "at": [
+        "12:47",
+        "15:40",
+        "18:17"
+       ],
+       "lines": [
+        "330"
+       ],
+       "stops": [
+        "Vápenice, točna",
+        "Vápenice, horní konec",
+        "Vápenice, Obecní úřad",
+        "Vápenice, prodejna Jednota",
+        "Starý Hrozenkov, Vápenická",
+        "Starý Hrozenkov, kulturní dům"
+       ],
+       "rt": 6,
+       "lay": 2,
+       "only": [
+        "12:47",
+        "15:40",
+        "18:17"
+       ]
+      }
+     ],
+     "why": "1 bus: Starý Hrozenkov – Vápenice, točna at the real times. The 18:17 back is really the 18:15 from Vápenice, Obecní úřad.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "331": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Bánov, náměstí",
+    "Lopeník, Obecní úřad",
+    "Březová, Olšovec"
+   ],
+   "note": "Uherský Brod – Bánov – Bystřice pod Lopeníkem – Lopeník – Březová. In reality the 14:08 from Bystřice runs on from Březová as 341 to Uherský Brod (14:25), without a change. Simplified: the real buses leave at uneven minutes and some run only between Bystřice and Březová; here every 80 all the way.",
+   "sim": [
+    {
+     "name": "331",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Březová, Olšovec",
+       "at": [
+        "12:25"
+       ],
+       "lines": [
+        "331"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Neradice",
+        "Uherský Brod, Šumická",
+        "Uherský Brod, Králov",
+        "Bánov, u kapličky",
+        "Bánov, náměstí",
+        "Bánov, Dřevoděl",
+        "Bystřice pod Lopeníkem, škola",
+        "Bystřice pod Lopeníkem, zvonice",
+        "Lopeník, Obecní úřad",
+        "Lopeník, u Vráblíků",
+        "Lopeník, točna",
+        "Lopeník, u Chovanců",
+        "Lopeník, mlýn",
+        "Březová, Za hřbitovem",
+        "Březová, škola",
+        "Březová, Olšovec"
+       ],
+       "rt": 41,
+       "lay": 2
+      },
+      {
+       "fr": "Březová, Olšovec",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "13:10"
+       ],
+       "lines": [
+        "331"
+       ],
+       "stops": [
+        "Březová, Olšovec",
+        "Březová, škola",
+        "Lopeník, mlýn",
+        "Lopeník, u Chovanců",
+        "Lopeník, točna",
+        "Lopeník, u Vráblíků",
+        "Lopeník, Obecní úřad",
+        "Bystřice pod Lopeníkem, horní zastávka",
+        "Bystřice pod Lopeníkem, dolní zastávka",
+        "Bánov, Dřevoděl",
+        "Bánov, náměstí",
+        "Bánov, u kapličky",
+        "Uherský Brod, Králov",
+        "Uherský Brod, Šumická",
+        "Uherský Brod, Neradice",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 33,
+       "lay": 2,
+       "core_to": "Lopeník, Obecní úřad"
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "341": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Nivnice, škola",
+    "Suchá Loz, Volenov, dětský tábor",
+    "Březová, Olšovec"
+   ],
+   "note": "Uherský Brod – Nivnice – Volenov – Březová, the only buses by Březová, Důbrava and the Volenov camp. In reality the 14:25 from Březová is the 331 from Bystřice (14:08), without a change.",
+   "sim": [
+    {
+     "name": "341",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Březová, Olšovec",
+       "at": [
+        "13:49",
+        "15:00"
+       ],
+       "lines": [
+        "341"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, Slovácké strojírny",
+        "Nivnice, Linea",
+        "Nivnice, ZD",
+        "Nivnice, u váhy",
+        "Nivnice, Beseda",
+        "Nivnice, škola",
+        "Suchá Loz, Volenov, rozcestí 1.0",
+        "Suchá Loz, Volenov, dětský tábor",
+        "Březová, rozcestí 3.0",
+        "Březová, Důbrava",
+        "Březová, škola",
+        "Březová, dům pečovatelské služby",
+        "Březová, Olšovec"
+       ],
+       "rt": 35,
+       "lay": 2,
+       "only": [
+        "13:49",
+        "15:00"
+       ]
+      },
+      {
+       "fr": "Březová, Olšovec",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "13:10",
+        "14:26"
+       ],
+       "lines": [
+        "341"
+       ],
+       "stops": [
+        "Březová, Olšovec",
+        "Březová, škola",
+        "Březová, Důbrava",
+        "Březová, rozcestí 3.0",
+        "Suchá Loz, Volenov, dětský tábor",
+        "Suchá Loz, Volenov, rozcestí 1.0",
+        "Nivnice, škola",
+        "Nivnice, Beseda",
+        "Nivnice, u váhy",
+        "Nivnice, Linea",
+        "Uherský Brod, Slovácké strojírny",
+        "Uherský Brod, Nivnická",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "only": [
+        "13:10",
+        "14:26"
+       ]
+      }
+     ],
+     "why": "1 bus: Březová 13:10 and 14:26 (1 minute after the real one), Uherský Brod 15:00 back. The 13:49 from Uherský Brod only takes the bus back for the 14:26.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "333": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Bánov, náměstí",
+    "Suchá Loz",
+    "Suchá Loz, Volenov",
+    "Nivnice, škola"
+   ],
+   "note": "Uherský Brod – Bánov – Suchá Loz. Most buses go out as 333, turn at Volenov and come back the same way as 343; three go all the way round by Nivnice, 333 one way and 343 the other. In reality the 11:45 from Bánov runs on from Uherský Brod as 192 to Zlín (12:20), without a change. Simplified: the real buses to Suchá Loz leave at uneven minutes and some run only a part of the road; here every 60. The second round by Nivnice as 343 (14:15) is not typed.",
+   "sim": [
+    {
+     "name": "333 + 343",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Suchá Loz, Volenov",
+       "at": [
+        5
+       ],
+       "lines": [
+        "333"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, Králov",
+        "Bánov, u kapličky",
+        "Bánov, náměstí",
+        "Suchá Loz",
+        "Suchá Loz, ZD",
+        "Suchá Loz, Volenov"
+       ],
+       "rt": 21,
+       "lay": 2,
+       "core_to": "Bánov, náměstí"
+      },
+      {
+       "fr": "Suchá Loz, Volenov",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        35
+       ],
+       "lines": [
+        "343"
+       ],
+       "stops": [
+        "Suchá Loz, Volenov",
+        "Suchá Loz, ZD",
+        "Suchá Loz",
+        "Bánov, náměstí",
+        "Bánov, u kapličky",
+        "Uherský Brod, Králov",
+        "Uherský Brod, Šumická",
+        "Uherský Brod, Neradice",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 21,
+       "lay": 2,
+       "core_to": "Bánov, náměstí"
+      }
+     ],
+     "why": "1 bus: out as 333, back as 343.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "333 + 343 Nivnice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "13:55"
+       ],
+       "lines": [
+        "333"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Neradice",
+        "Uherský Brod, Šumická",
+        "Uherský Brod, Králov",
+        "Bánov, u kapličky",
+        "Bánov, náměstí",
+        "Suchá Loz",
+        "Suchá Loz, ZD",
+        "Suchá Loz, Volenov",
+        "Nivnice, škola",
+        "Nivnice, Beseda",
+        "Nivnice, u váhy",
+        "Nivnice, ZD",
+        "Nivnice, Linea",
+        "Uherský Brod, Slovácké strojírny",
+        "Uherský Brod, Nivnická",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 45,
+       "lay": 2,
+       "only": [
+        "13:55"
+       ]
+      },
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "15:45"
+       ],
+       "lines": [
+        "343"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, Slovácké strojírny",
+        "Nivnice, Linea",
+        "Nivnice, ZD",
+        "Nivnice, u váhy",
+        "Nivnice, Beseda",
+        "Nivnice, škola",
+        "Suchá Loz, Volenov",
+        "Suchá Loz, ZD",
+        "Suchá Loz",
+        "Bánov, náměstí",
+        "Bánov, u kapličky",
+        "Uherský Brod, Králov",
+        "Uherský Brod, Šumická",
+        "Uherský Brod, Neradice",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 40,
+       "lay": 2,
+       "only": [
+        "15:45"
+       ]
+      }
+     ],
+     "why": "1 bus on two real rounds: 13:55 as 333 by Bánov, Suchá Loz and Nivnice; 15:45 as 343 the other way (the real one ends at Bánov).",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "340": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Nivnice, škola",
+    "Korytná, horní konec",
+    "Strání, Květná"
+   ],
+   "note": "Uherský Brod – Nivnice – Korytná – Strání. In reality the 14:20 from Korytná runs on from Uherský Brod as 353 to Vlčnov (14:50), without a change. Simplified: the real buses leave at uneven minutes and most turn at Korytná; here every 40, all to Strání.",
+   "sim": [
+    {
+     "name": "340",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Strání, Květná",
+       "at": [
+        "12:40"
+       ],
+       "lines": [
+        "340"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, Slovácké strojírny",
+        "Nivnice, Linea",
+        "Nivnice, ZD",
+        "Nivnice, u váhy",
+        "Nivnice, Beseda",
+        "Nivnice, škola",
+        "Korytná, dolní konec",
+        "Korytná, střed",
+        "Korytná, horní konec",
+        "Strání, U Popelků",
+        "Strání, škola",
+        "Strání, Květná, Mlýnky",
+        "Strání, Květná"
+       ],
+       "rt": 38,
+       "lay": 2,
+       "core_to": "Korytná, horní konec"
+      },
+      {
+       "fr": "Strání, Květná",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "12:00"
+       ],
+       "lines": [
+        "340"
+       ],
+       "stops": [
+        "Strání, Květná",
+        "Strání, Květná, Mlýnky",
+        "Strání, škola",
+        "Strání, U Popelků",
+        "Korytná, horní konec",
+        "Korytná, střed",
+        "Korytná, dolní konec",
+        "Nivnice, škola",
+        "Nivnice, Beseda",
+        "Nivnice, u váhy",
+        "Nivnice, ZD",
+        "Nivnice, Linea",
+        "Uherský Brod, Slovácké strojírny",
+        "Uherský Brod, Nivnická",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 37,
+       "lay": 2
+      }
+     ],
+     "why": "2 buses.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "342": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Nivnice, u váhy",
+    "Slavkov, křižovatka",
+    "Strání, Květná"
+   ],
+   "note": "Uherský Brod – Nivnice – Slavkov – Horní Němčí – Strání. Simplified: the real buses leave at uneven minutes, here every 90.",
+   "sim": [
+    {
+     "name": "342",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Strání, Květná",
+       "at": [
+        "12:00"
+       ],
+       "lines": [
+        "342"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, Slovácké strojírny",
+        "Nivnice, Linea",
+        "Nivnice, ZD",
+        "Nivnice, u váhy",
+        "Dolní Němčí, rozcestí 1.0",
+        "Slavkov, křižovatka",
+        "Horní Němčí, Dubníček",
+        "Horní Němčí, rozcestí Javořina 11.0",
+        "Strání, U Popelků",
+        "Strání, škola",
+        "Strání, Květná, Mlýnky",
+        "Strání, Květná"
+       ],
+       "rt": 40,
+       "lay": 2
+      },
+      {
+       "fr": "Strání, Květná",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "12:42"
+       ],
+       "lines": [
+        "342"
+       ],
+       "stops": [
+        "Strání, Květná",
+        "Strání, Květná, Mlýnky",
+        "Strání, škola",
+        "Strání, U Popelků",
+        "Horní Němčí, rozcestí Javořina 11.0",
+        "Horní Němčí, Dubníček",
+        "Slavkov, křižovatka",
+        "Dolní Němčí, rozcestí 1.0",
+        "Nivnice, u váhy",
+        "Nivnice, ZD",
+        "Nivnice, Linea",
+        "Uherský Brod, Slovácké strojírny",
+        "Uherský Brod, Nivnická",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 41,
+       "lay": 2
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "345": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Nivnice, u váhy",
+    "Dolní Němčí, náměstí",
+    "Slavkov, křižovatka",
+    "Horní Němčí, točna"
+   ],
+   "note": "Uherský Brod – Nivnice – Dolní Němčí – Slavkov – Horní Němčí. In reality the 14:13 from Horní Němčí ends at Slovácké strojírny in Uherský Brod and runs on as 321 (14:38), without a change. Simplified: the real buses leave at uneven minutes, here every 80.",
+   "sim": [
+    {
+     "name": "345",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Horní Němčí, točna",
+       "at": [
+        "13:10"
+       ],
+       "lines": [
+        "345"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, Slovácké strojírny",
+        "Nivnice, Linea",
+        "Nivnice, ZD",
+        "Nivnice, u váhy",
+        "Dolní Němčí, rozcestí 1.0",
+        "Dolní Němčí, zdravotní středisko",
+        "Dolní Němčí, náměstí",
+        "Dolní Němčí, dolní konec",
+        "Dolní Němčí, náměstí",
+        "Dolní Němčí, zdravotní středisko",
+        "Slavkov, křižovatka",
+        "Slavkov, Obecní úřad",
+        "Horní Němčí, váha",
+        "Horní Němčí",
+        "Horní Němčí, točna"
+       ],
+       "rt": 29,
+       "lay": 2
+      },
+      {
+       "fr": "Horní Němčí, točna",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "12:30"
+       ],
+       "lines": [
+        "345"
+       ],
+       "stops": [
+        "Horní Němčí, točna",
+        "Horní Němčí",
+        "Horní Němčí, váha",
+        "Slavkov, Obecní úřad",
+        "Slavkov, křižovatka",
+        "Dolní Němčí, zdravotní středisko",
+        "Dolní Němčí, náměstí",
+        "Dolní Němčí, dolní konec",
+        "Dolní Němčí, náměstí",
+        "Dolní Němčí, zdravotní středisko",
+        "Dolní Němčí, rozcestí 1.0",
+        "Nivnice, u váhy",
+        "Nivnice, ZD",
+        "Nivnice, Linea",
+        "Uherský Brod, Slovácké strojírny",
+        "Uherský Brod, Nivnická",
+        "Uherský Brod, zimní stadion",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 32,
+       "lay": 2,
+       "core_to": "Slavkov, křižovatka"
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "390": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Šumice, škola",
+    "Rudice, točna",
+    "Nezdenice, železniční stanice",
+    "Bojkovice, Zeveta"
+   ],
+   "note": "Uherský Brod – Šumice – Rudice – Nezdenice – Bojkovice. In reality the 15:03 from Rudice runs on from the Bojkovice station as 397 to Bzová (15:25), without a change. Simplified: most real buses run only a part of the road, and one each way skips Rudice (Uherský Brod 13:35, Bojkovice 14:20); here every 120 all the way by Rudice.",
+   "sim": [
+    {
+     "name": "390",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Bojkovice, Zeveta",
+       "at": [
+        "13:05"
+       ],
+       "lines": [
+        "390"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Neradice",
+        "Uherský Brod, Šumická",
+        "Šumice, dolní konec",
+        "Šumice, škola",
+        "Šumice, železniční stanice",
+        "Šumice, horní konec",
+        "Nezdenice, státní statek",
+        "Nezdenice, pohostinství Jednota",
+        "Nezdenice, železniční stanice",
+        "Nezdenice, pohostinství Jednota",
+        "Rudice, Jalovčí",
+        "Rudice, Nezdenské drahy",
+        "Rudice, střed",
+        "Rudice, Obecní úřad",
+        "Rudice, točna",
+        "Rudice, Obecní úřad",
+        "Rudice, střed",
+        "Rudice, Nezdenské drahy",
+        "Rudice, Jalovčí",
+        "Nezdenice, pohostinství Jednota",
+        "Nezdenice, železniční stanice",
+        "Nezdenice, pohostinství Jednota",
+        "Záhorovice, dolní konec",
+        "Záhorovice",
+        "Záhorovice, horní konec",
+        "Bojkovice, železniční stanice",
+        "Bojkovice, sokolovna",
+        "Bojkovice, obchodní dům",
+        "Bojkovice, u lékárny",
+        "Bojkovice, Zeveta"
+       ],
+       "rt": 53,
+       "lay": 2,
+       "core_to": "Šumice, škola"
+      },
+      {
+       "fr": "Bojkovice, Zeveta",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "12:01"
+       ],
+       "lines": [
+        "390"
+       ],
+       "stops": [
+        "Bojkovice, Zeveta",
+        "Bojkovice, u lékárny",
+        "Bojkovice, obchodní dům",
+        "Bojkovice, sokolovna",
+        "Bojkovice, železniční stanice",
+        "Záhorovice, horní konec",
+        "Záhorovice",
+        "Záhorovice, dolní konec",
+        "Nezdenice, pohostinství Jednota",
+        "Nezdenice, železniční stanice",
+        "Nezdenice, pohostinství Jednota",
+        "Rudice, Jalovčí",
+        "Rudice, Nezdenské drahy",
+        "Rudice, střed",
+        "Rudice, Obecní úřad",
+        "Rudice, točna",
+        "Rudice, Obecní úřad",
+        "Rudice, střed",
+        "Rudice, Nezdenské drahy",
+        "Rudice, Jalovčí",
+        "Nezdenice, státní statek",
+        "Šumice, škola",
+        "Šumice, dolní konec",
+        "Uherský Brod, Šumická",
+        "Uherský Brod, Neradice",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 51,
+       "lay": 2,
+       "core_to": "Nezdenice, pohostinství Jednota"
+      }
+     ],
+     "why": "1 bus. At Rudice it goes straight on.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "391": {
+   "core": [
+    "Bojkovice, Zeveta",
+    "Bojkovice, Přečkovice",
+    "Luhačovice, autobusová stanice"
+   ],
+   "note": "Bojkovice – Přečkovice – Luhačovice (the regional line; coach 391 Praha – Uherský Brod has its own card). In reality some buses run on at Luhačovice under another number, passengers stay on: the 13:40 runs on as 520 to Zlín (14:15), the 13:50 from Luhačovice is the 532 from Zlín (13:10) and the 15:40 the 190 from Zlín (15:00). Simplified: the real buses leave at uneven minutes and one turns at Přečkovice; here every 90.",
+   "sim": [
+    {
+     "name": "391",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Bojkovice, Zeveta",
+       "to": "Luhačovice, autobusová stanice",
+       "at": [
+        "12:41"
+       ],
+       "lines": [
+        "391"
+       ],
+       "stops": [
+        "Bojkovice, Zeveta",
+        "Bojkovice, u lékárny",
+        "Bojkovice, obchodní dům",
+        "Bojkovice, sokolovna",
+        "Bojkovice, železniční stanice",
+        "Bojkovice, Seče",
+        "Bojkovice, Přečkovice",
+        "Luhačovice, Kladná Žilín",
+        "Luhačovice, Kladná Žilín, horní zastávka",
+        "Luhačovice, Kladná Žilín, paseky",
+        "Luhačovice, hřbitov",
+        "Luhačovice, u zámku",
+        "Luhačovice, autobusová stanice"
+       ],
+       "rt": 28,
+       "lay": 2,
+       "core_to": "Bojkovice, Přečkovice"
+      },
+      {
+       "fr": "Luhačovice, autobusová stanice",
+       "to": "Bojkovice, Zeveta",
+       "at": [
+        "12:10"
+       ],
+       "lines": [
+        "391"
+       ],
+       "stops": [
+        "Luhačovice, autobusová stanice",
+        "Luhačovice, u zámku",
+        "Luhačovice, hřbitov",
+        "Luhačovice, Kladná Žilín, paseky",
+        "Luhačovice, Kladná Žilín, horní zastávka",
+        "Luhačovice, Kladná Žilín",
+        "Bojkovice, Přečkovice",
+        "Bojkovice, Seče",
+        "Bojkovice, železniční stanice",
+        "Bojkovice, sokolovna",
+        "Bojkovice, obchodní dům",
+        "Bojkovice, u lékárny",
+        "Bojkovice, Zeveta"
+       ],
+       "rt": 29,
+       "lay": 2,
+       "core_to": "Bojkovice, železniční stanice"
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "395": {
+   "core": [
+    "Bojkovice, Zeveta",
+    "Komňa, točna",
+    "Bystřice pod Lopeníkem, Kopánky",
+    "Vyškovec, Hribovny, točna"
+   ],
+   "note": "Bojkovice – Komňa, and on by Kopánky to Vyškovec, Hribovny. In reality the 15:38 from Komňa runs on from the Bojkovice station as 193 to Slavičín (15:50), without a change. Simplified: the real buses to Komňa leave at uneven minutes, here every 80.",
+   "sim": [
+    {
+     "name": "395",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Bojkovice, Zeveta",
+       "to": "Komňa, točna",
+       "at": [
+        "12:10"
+       ],
+       "lines": [
+        "395"
+       ],
+       "stops": [
+        "Bojkovice, Zeveta",
+        "Bojkovice, u lékárny",
+        "Bojkovice, obchodní dům",
+        "Bojkovice, sokolovna",
+        "Bojkovice, železniční stanice",
+        "Bojkovice, Pod Světlovem",
+        "Bojkovice, Světlov",
+        "Komňa",
+        "Komňa, točna"
+       ],
+       "rt": 15,
+       "lay": 2
+      },
+      {
+       "fr": "Komňa, točna",
+       "to": "Bojkovice, Zeveta",
+       "at": [
+        "12:55"
+       ],
+       "lines": [
+        "395"
+       ],
+       "stops": [
+        "Komňa, točna",
+        "Komňa",
+        "Bojkovice, sokolovna",
+        "Bojkovice, obchodní dům",
+        "Bojkovice, u lékárny",
+        "Bojkovice, Zeveta"
+       ],
+       "rt": 12,
+       "lay": 2,
+       "core_to": "Bojkovice, sokolovna"
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "395 Hribovny",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Bojkovice, Zeveta",
+       "to": "Vyškovec, Hribovny, točna",
+       "at": [
+        "11:34",
+        "15:05",
+        "16:28"
+       ],
+       "lines": [
+        "395"
+       ],
+       "stops": [
+        "Bojkovice, Zeveta",
+        "Bojkovice, u lékárny",
+        "Bojkovice, obchodní dům",
+        "Bojkovice, sokolovna",
+        "Bojkovice, železniční stanice",
+        "Bojkovice, Pod Světlovem",
+        "Bojkovice, Světlov",
+        "Komňa",
+        "Komňa, točna",
+        "Komňa, Nový dvůr",
+        "Bystřice pod Lopeníkem, Kopánky",
+        "Bystřice pod Lopeníkem, chata Troják",
+        "Vápenice, chata Lopata",
+        "Vápenice, Mikulčin vrch, rozcestí",
+        "Vápenice, Komínky",
+        "Vyškovec, Bošáčky",
+        "Vyškovec, Hribovny, točna"
+       ],
+       "rt": 31,
+       "lay": 2,
+       "only": [
+        "11:34",
+        "15:05",
+        "16:28"
+       ]
+      },
+      {
+       "fr": "Vyškovec, Hribovny, točna",
+       "to": "Bojkovice, Zeveta",
+       "at": [
+        "12:07",
+        "15:40",
+        "17:00"
+       ],
+       "lines": [
+        "395"
+       ],
+       "stops": [
+        "Vyškovec, Hribovny, točna",
+        "Vyškovec, Bošáčky",
+        "Vápenice, Komínky",
+        "Vápenice, Mikulčin vrch, rozcestí",
+        "Vápenice, chata Lopata",
+        "Bystřice pod Lopeníkem, chata Troják",
+        "Bystřice pod Lopeníkem, Kopánky",
+        "Komňa, Nový dvůr",
+        "Komňa, točna",
+        "Komňa",
+        "Bojkovice, Pod Světlovem",
+        "Bojkovice, železniční stanice",
+        "Bojkovice, sokolovna",
+        "Bojkovice, obchodní dům",
+        "Bojkovice, u lékárny",
+        "Bojkovice, Zeveta"
+       ],
+       "rt": 29,
+       "lay": 1,
+       "only": [
+        "12:07",
+        "15:40",
+        "17:00"
+       ]
+      }
+     ],
+     "why": "1 bus on the real trips. The 15:05 from Bojkovice is at Komňa at 15:20, where the real trip starts; the 19:34 is the real 11:34.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "397": {
+   "core": [
+    "Bojkovice, Zeveta",
+    "Bojkovice, železniční stanice",
+    "Bojkovice, Bzová, střed",
+    "Žítková, rekreační středisko",
+    "Starý Hrozenkov, kulturní dům"
+   ],
+   "note": "Bojkovice – Bzová – Žítková – Starý Hrozenkov, and short trips to Bzová. The trips Starý Hrozenkov – Vyškovec are on 330. In reality the 18:05 from Žítková runs on from the Bojkovice station as 391 to Luhačovice (18:40), and the 15:25 to Bzová is the 390 from Rudice, without a change. Simplified: the real buses to Žítková leave at uneven minutes and most turn there; here every 90 between the Bojkovice station and Starý Hrozenkov. The real 14:30 to Starý Hrozenkov starts at the Zeveta factory and the 13:00 back ends there; here Zeveta has buses to Bzová, where you change.",
+   "sim": [
+    {
+     "name": "397",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Bojkovice, železniční stanice",
+       "to": "Starý Hrozenkov, kulturní dům",
+       "at": [
+        "13:12"
+       ],
+       "lines": [
+        "397"
+       ],
+       "stops": [
+        "Bojkovice, železniční stanice",
+        "Bojkovice, sokolovna",
+        "Bojkovice, obchodní dům",
+        "Bojkovice, Bezručova čtvrť",
+        "Bojkovice, Krhov",
+        "Bojkovice, Bzová, dolní konec",
+        "Bojkovice, Bzová, střed",
+        "Bojkovice, Bzová, kamenolom",
+        "Žítková, rozcestí",
+        "Žítková, Polany",
+        "Žítková, Obecní úřad",
+        "Žítková, ZD",
+        "Žítková, rekreační středisko",
+        "Žítková, ZD",
+        "Žítková, Obecní úřad",
+        "Žítková, Polany",
+        "Žítková, rozcestí",
+        "Starý Hrozenkov, kulturní dům"
+       ],
+       "rt": 39,
+       "lay": 2,
+       "core_to": "Žítková, rekreační středisko"
+      },
+      {
+       "fr": "Starý Hrozenkov, kulturní dům",
+       "to": "Bojkovice, železniční stanice",
+       "at": [
+        "12:27"
+       ],
+       "lines": [
+        "397"
+       ],
+       "stops": [
+        "Starý Hrozenkov, kulturní dům",
+        "Žítková, rozcestí",
+        "Žítková, Polany",
+        "Žítková, Obecní úřad",
+        "Žítková, ZD",
+        "Žítková, rekreační středisko",
+        "Žítková, ZD",
+        "Žítková, Obecní úřad",
+        "Žítková, Polany",
+        "Žítková, rozcestí",
+        "Bojkovice, Bzová, kamenolom",
+        "Bojkovice, Bzová, střed",
+        "Bojkovice, Bzová, dolní konec",
+        "Bojkovice, Krhov",
+        "Bojkovice, obchodní dům",
+        "Bojkovice, sokolovna",
+        "Bojkovice, železniční stanice"
+       ],
+       "rt": 42,
+       "lay": 2
+      }
+     ],
+     "why": "1 bus.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "397 Bzová",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Bojkovice, Zeveta",
+       "to": "Bojkovice, Bzová, střed",
+       "at": [
+        "13:00",
+        "13:40",
+        "15:21"
+       ],
+       "lines": [
+        "397"
+       ],
+       "stops": [
+        "Bojkovice, Zeveta",
+        "Bojkovice, u lékárny",
+        "Bojkovice, škola",
+        "Bojkovice, sokolovna",
+        "Bojkovice, obchodní dům",
+        "Bojkovice, Bezručova čtvrť",
+        "Bojkovice, Krhov",
+        "Bojkovice, Bzová, dolní konec",
+        "Bojkovice, Bzová, střed"
+       ],
+       "rt": 14,
+       "lay": 2,
+       "only": [
+        "13:00",
+        "13:40",
+        "15:21"
+       ]
+      },
+      {
+       "fr": "Bojkovice, Bzová, střed",
+       "to": "Bojkovice, Zeveta",
+       "at": [
+        "13:15",
+        "14:00",
+        "15:37"
+       ],
+       "lines": [
+        "397"
+       ],
+       "stops": [
+        "Bojkovice, Bzová, střed",
+        "Bojkovice, Bzová, dolní konec",
+        "Bojkovice, Krhov",
+        "Bojkovice, městský úřad",
+        "Bojkovice, u lékárny",
+        "Bojkovice, Zeveta"
+       ],
+       "rt": 10,
+       "lay": 1,
+       "only": [
+        "13:15",
+        "14:00",
+        "15:37"
+       ]
+      }
+     ],
+     "why": "1 bus on the real trips. The 15:21 from Zeveta is the real 15:25 from the station.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "000391": {
+   "core": [
+    "Uherský Brod, dopravní terminál",
+    "Uherské Hradiště, autobusové nádraží",
+    "Brno, Benešova tř.hotel GRAND",
+    "Praha, ÚAN Florenc"
+   ],
+   "note": "FlixBus Praha – Brno – Uherské Hradiště – Uherský Brod – Trenčín, once a day; the part in Slovakia is not modelled. Two more trips of this number pass through between Praha, Brno and Trenčín without a stop in this area and are not typed: Praha 12:05 (on Fridays and Sundays 10:05 instead) and Brno 20:10 to Praha.",
+   "sim": [
+    {
+     "name": "Coach 391",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Praha, ÚAN Florenc",
+       "at": [
+        "8:40"
+       ],
+       "lines": [
+        "000391"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherské Hradiště, autobusové nádraží",
+        "Brno, Benešova tř.hotel GRAND",
+        "Praha, ÚAN Florenc"
+       ],
+       "rt": 275,
+       "lay": 2,
+       "only": [
+        "8:40"
+       ]
+      },
+      {
+       "fr": "Praha, ÚAN Florenc",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "14:35"
+       ],
+       "lines": [
+        "000391"
+       ],
+       "stops": [
+        "Praha, ÚAN Florenc",
+        "Brno, Benešova tř.hotel GRAND",
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 275,
+       "lay": 2,
+       "only": [
+        "14:35"
+       ]
+      }
+     ],
+     "why": "2 coaches: Uherský Brod 8:40, Praha 14:35. The game repeats them every 8 hours, so a coach also leaves Uherský Brod at 0:40 and 16:40 and Praha at 6:35 and 22:35.",
+     "window": [
+      "8:00",
+      "16:00"
+     ]
+    }
+   ]
+  },
+  "800801": {
+   "core": [
+    "Bojkovice, obchodní dům",
+    "Uherský Brod, dopravní terminál",
+    "Uherské Hradiště, autobusové nádraží",
+    "Brno, Benešova tř.hotel GRAND"
+   ],
+   "note": "Coaches of BOBOSPED between Bojkovice, Uherský Brod, Uherské Hradiště and Brno. They do not run every day: here are the trips of a Friday. On Mondays one leaves Bojkovice at 5:30 and Brno at 14:30 (to Uherský Brod); on Sundays Bojkovice at 16:15 and Brno at 17:15, 18:15 and 19:15. Coach 59 (Trenčín – Brno, Fridays and Sundays) leaves Uherský Brod in the same minute as the 15:00 of 801, most likely as one coach; the part in Slovakia is not modelled.",
+   "sim": [
+    {
+     "name": "Coach 801",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Brno, Benešova tř.hotel GRAND",
+       "at": [
+        "12:50"
+       ],
+       "lines": [
+        "800801"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherské Hradiště, autobusové nádraží",
+        "Staré Město, Lidový dům",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Brno, Benešova tř.hotel GRAND"
+       ],
+       "rt": 95,
+       "lay": 2,
+       "only": [
+        "12:50"
+       ]
+      },
+      {
+       "fr": "Brno, Benešova tř.hotel GRAND",
+       "to": "Bojkovice, obchodní dům",
+       "at": [
+        "15:00"
+       ],
+       "lines": [
+        "800801"
+       ],
+       "stops": [
+        "Brno, Benešova tř.hotel GRAND",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Lidový dům",
+        "Uherské Hradiště, autobusové nádraží",
+        "Kunovice, rozcestí k železniční stanice 0.5",
+        "Uherský Brod, dopravní terminál",
+        "Uherský Brod, Neradice",
+        "Šumice, škola",
+        "Nezdenice, pohostinství Jednota",
+        "Záhorovice",
+        "Bojkovice, obchodní dům"
+       ],
+       "rt": 120,
+       "lay": 2,
+       "only": [
+        "15:00"
+       ]
+      },
+      {
+       "fr": "Bojkovice, obchodní dům",
+       "to": "Uherský Brod, dopravní terminál",
+       "untimed": true,
+       "stops": [
+        "Bojkovice, obchodní dům",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 20,
+       "note": "empty, no passengers",
+       "lines": [
+        "800801"
+       ]
+      }
+     ],
+     "why": "1 coach: Uherský Brod 12:50, Brno 15:00 to Bojkovice, then empty to Uherský Brod. The game repeats it every 8 hours, so it also leaves Uherský Brod at 4:50 and 20:50 and Brno at 7:00 and 23:00.",
+     "window": [
+      "12:00",
+      "18:00"
+     ]
+    },
+    {
+     "name": "Coach 59 + 801",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Brno, Benešova tř.hotel GRAND",
+       "to": "Uherský Brod, dopravní terminál",
+       "at": [
+        "10:40"
+       ],
+       "lines": [
+        "000059"
+       ],
+       "stops": [
+        "Brno, Benešova tř.hotel GRAND",
+        "Uherské Hradiště, autobusové nádraží",
+        "Uherský Brod, dopravní terminál"
+       ],
+       "rt": 95,
+       "lay": 2,
+       "only": [
+        "10:40"
+       ]
+      },
+      {
+       "fr": "Uherský Brod, dopravní terminál",
+       "to": "Brno, Benešova tř.hotel GRAND",
+       "at": [
+        "15:00"
+       ],
+       "lines": [
+        "800801"
+       ],
+       "stops": [
+        "Uherský Brod, dopravní terminál",
+        "Uherské Hradiště, autobusové nádraží",
+        "Staré Město, Lidový dům",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Brno, Benešova tř.hotel GRAND"
+       ],
+       "rt": 95,
+       "lay": 2,
+       "only": [
+        "15:00"
+       ]
+      }
+     ],
+     "why": "1 coach: Brno 10:40 as 59 to Uherský Brod (12:15, in reality on to Trenčín and back), Uherský Brod 15:00 to Brno as 59 and 801. The game repeats it every 8 hours, so it also leaves Brno at 2:40 and 18:40 and Uherský Brod at 7:00 and 23:00.",
+     "window": [
+      "10:00",
+      "17:00"
+     ]
+    }
+   ]
+  }
+ },
+ "unmodelled": {
+  "805302": "mostly an evening line (Štěpnice – Míkovice). Its afternoon trips (Štěpnice 12:39, 13:49, 18:44 and 19:50, Míkovice 19:25) run on the roads of lines 1 and 6, which have a bus every 30 minutes; it has no stop of its own.",
+  "805310": "two trips, bus station 16:25 and 16:55 to the shopping zone at Staré Město, run by the buses of line 3; on the line 3 they are the 16:05 and 16:35 from Na Rybníku.",
+  "805315": "shift trips between Jarošov and Míkovice, in the afternoon only Jarošov 14:07; its road is on lines 4, 3 and 6 and it has no stop of its own.",
+  "175": "Uherské Hradiště – Babice – Napajedla – Otrokovice – Kroměříž runs only in the morning, at midday and at night: no trip starts between the 11:00 from Kroměříž and the 21:00 from Uherské Hradiště. Its road is on 165 and 170 (page Zlínsko) and 265 (page Kroměřížsko).",
+  "000260": "Ivano-Frankivsk – Brno – Praha – Plzeň – Frankfurt has no stop in this area (it only crosses the border at Starý Hrozenkov); it is left out on Brno: buses too, because no coach has been recorded on it for over a year.",
+  "800804": "Uherský Brod – Luhačovice – Zlín – Ostrava runs on Sundays only (Uherský Brod 15:35, back 20:55).",
+  "000059": "on the card of coach 801.",
+  "805316": "one trip a day, Štěpnice 5:05 to Kunovice, Let; its stops are on lines 1, 14 and 300.",
+  "322": "on the card of 323: one bus runs both loops in turn.",
+  "343": "on the card of 333: the same bus, out as 333 and back as 343."
+ },
+ "coverage_exceptions": {
+  "Uherský Brod, Močidla": "one afternoon trip of 320 (15:50) calls there; 190 to Luhačovice (page Zlínsko) stops there too.",
+  "Bánov, Obecní úřad": "only one or two afternoon trips call there; the stops on both sides are on the line.",
+  "Buchlovice, Zahrady": "only one or two afternoon trips call there; the stops on both sides are on the line.",
+  "Staré Město, Bratří Mrštíků": "only one or two afternoon trips call there; the stops on both sides are on the line.",
+  "Bojkovice, Fučíkova čtvrť": "only one or two afternoon trips call there; the stops on both sides are on the line.",
+  "Kostelany nad Moravou, rozcestí 0.5": "the crossroads stop of a few 365 buses that do not go through the village; Kostelany nad Moravou is on the line.",
+  "Polešovice, škola": "the school stop of four afternoon trips of 365; the stops on both sides are on the line.",
+  "Otrokovice, Štěrkoviště": "the 12:40 of 185 from Uherské Hradiště goes one stop further, to Štěrkoviště, and the 13:50 starts there; buses of the pages Zlín and Zlínsko stop there all day.",
+  "Starý Hrozenkov, celnice": "only the 15:54 from Vyškovec turns off to the old customs house; with it 330 would need a second bus."
+ },
+ "owner_checks": [
+  [
+   "180",
+   "Typed every 30 instead of the uneven real minutes. Of 23 real trips between 12:00 and 20:00, 7 have a departure at their minute or one off, 21 within 10 minutes; the furthest is 15 minutes off (16:25 from Uherské Hradiště, autobusové nádraží).",
+   "the other 16 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 7 buses more (the card has 4 now)."
+  ],
+  [
+   "185",
+   "Typed every 80 instead of the uneven real minutes. Of 19 real trips between 12:00 and 20:00, 8 have a departure at their minute or one off, 13 within 10 minutes; the furthest is 35 minutes off (17:05 from Otrokovice, Baťov, autobusové nádraží).",
+   "the other 11 trips at the real minutes, every 480: about 10 more rows for 5 pairs of ends and about 5 buses more (the card has 2 now)."
+  ],
+  [
+   "320",
+   "Typed every 60 instead of the uneven real minutes. Of 16 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 11 within 10 minutes; the furthest is 26 minutes off (14:15 from Uherský Brod, Újezdec, železniční stanice).",
+   "the other 13 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 3 buses more (the card has 1 now)."
+  ],
+  [
+   "321",
+   "Typed every 60 instead of the uneven real minutes. Of 8 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 6 within 10 minutes; the furthest is 30 minutes off (16:15 from Uherský Brod, dopravní terminál).",
+   "the real factory times on one line every 480, also 1 bus, 12 values: from the terminal Offset 4, Also at 64, 244, 311, 364, 434 (13:05, 14:12, 15:05, 16:15, 17:05, 18:05); from Slovácké strojírny Offset 29, Also at 89, 282, 337, 394, 459 (13:43, 14:38, 15:35, 16:40, 17:30, 18:30). Real are 13:05, 15:05, 16:15 and 13:43, 14:38, 15:35; the others bring the bus back."
+  ],
+  [
+   "330",
+   "Typed every 80 instead of the uneven real minutes. Of 16 real trips between 12:00 and 20:00, 6 have a departure at their minute or one off, 9 within 10 minutes; the furthest is 27 minutes off (15:45 from Uherský Brod, dopravní terminál).",
+   "the other 10 trips at the real minutes, every 480: about 12 more rows for 6 pairs of ends and about 5 buses more (the card has 2 now)."
+  ],
+  [
+   "331",
+   "Typed every 80 instead of the uneven real minutes. Of 10 real trips between 12:00 and 20:00, 4 have a departure at their minute or one off, 7 within 10 minutes; the furthest is 22 minutes off (19:50 from Uherský Brod, dopravní terminál).",
+   "the other 6 trips at the real minutes, every 480: about 6 more rows for 3 pairs of ends and about 5 buses more (the card has 1 now)."
+  ],
+  [
+   "333",
+   "Typed every 60 instead of the uneven real minutes. Of 7 real trips between 12:00 and 20:00, 2 have a departure at their minute or one off, 4 within 10 minutes; the furthest is 28 minutes off (12:45 from Bánov, náměstí).",
+   "the other 5 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 5 buses more (the card has 2 now)."
+  ],
+  [
+   "340",
+   "Typed every 40 instead of the uneven real minutes. Of 17 real trips between 12:00 and 20:00, 6 have a departure at their minute or one off, 16 within 10 minutes; the furthest is 12 minutes off (17:47 from Korytná, horní konec).",
+   "the other 11 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 3 buses more (the card has 2 now)."
+  ],
+  [
+   "342",
+   "Typed every 90 instead of the uneven real minutes. Of 9 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 9 within 10 minutes; the furthest is 10 minutes off (13:50 from Strání, Květná).",
+   "the other 6 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 2 buses more (the card has 1 now)."
+  ],
+  [
+   "345",
+   "Typed every 80 instead of the uneven real minutes. Of 12 real trips between 12:00 and 20:00, 5 have a departure at their minute or one off, 10 within 10 minutes; the furthest is 35 minutes off (12:25 from Uherský Brod, dopravní terminál). The 13:33 from Uherský Brod really calls at the school of Dolní Němčí.",
+   "the other 7 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 3 buses more (the card has 1 now)."
+  ],
+  [
+   "346",
+   "Typed at the real departures, except: 14:45 from Uherský Brod, dopravní terminál (11 minutes from the next bus on this page), 15:56 from Hluk, hostinec (12 minutes from the next bus on this page).",
+   "the other 2 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 1 bus more (the card has 1 now)."
+  ],
+  [
+   "350",
+   "Typed at the real departures, except: 13:42 from Popovice (21 minutes from the next bus on this page).",
+   "the one other trip at its real minute, every 480: about 2 more rows for 1 pair of ends and about 1 bus more (the card has 1 now)."
+  ],
+  [
+   "351",
+   "Typed every 90 instead of the uneven real minutes. Of 24 real trips between 12:00 and 20:00, 12 have a departure at their minute or one off, 18 within 10 minutes; the furthest is 29 minutes off (16:15 from Uherský Brod, dopravní terminál).",
+   "the other 12 trips at the real minutes, every 480: about 12 more rows for 6 pairs of ends and about 6 buses more (the card has 3 now)."
+  ],
+  [
+   "352",
+   "Typed every 80 instead of the uneven real minutes. Of 11 real trips between 12:00 and 20:00, 2 have a departure at their minute or one off, 9 within 10 minutes; the furthest is 18 minutes off (13:40 from Uherské Hradiště, autobusové nádraží).",
+   "the other 9 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 6 buses more (the card has 2 now)."
+  ],
+  [
+   "353",
+   "Typed every 60 instead of the uneven real minutes. Of 22 real trips between 12:00 and 20:00, 10 have a departure at their minute or one off, 14 within 10 minutes; the furthest is 24 minutes off (19:10 from Uherský Brod, dopravní terminál).",
+   "the other 12 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 4 buses more (the card has 3 now)."
+  ],
+  [
+   "355",
+   "Typed every 60 instead of the uneven real minutes. Of 17 real trips between 12:00 and 20:00, 4 have a departure at their minute or one off, 11 within 10 minutes; the furthest is 23 minutes off (13:45 from Uherské Hradiště, autobusové nádraží).",
+   "the other 13 trips at the real minutes, every 480: about 6 more rows for 3 pairs of ends and about 6 buses more (the card has 3 now)."
+  ],
+  [
+   "356",
+   "Typed every 60 instead of the uneven real minutes. Of 21 real trips between 12:00 and 20:00, 10 have a departure at their minute or one off, 19 within 10 minutes; the furthest is 15 minutes off (14:25 from Uherské Hradiště, autobusové nádraží).",
+   "the other 11 trips at the real minutes, every 480: about 12 more rows for 6 pairs of ends and about 5 buses more (the card has 3 now)."
+  ],
+  [
+   "360",
+   "Typed at the real departures, except: 12:15 from Střílky, náměstí (5 minutes from the next bus on this page), 13:00 from Uherské Hradiště, autobusové nádraží (5 minutes from the next bus on this page), 14:50 from Uherské Hradiště, autobusové nádraží (10 minutes from the next bus on this page). The road by Boršice crossroads has one bus each way instead of two (the round 14:50 / 15:20 is left out).",
+   "the other 3 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 2 buses more (the card has 1 now)."
+  ],
+  [
+   "361",
+   "Typed every 60 instead of the uneven real minutes. Of 21 real trips between 12:00 and 20:00, 11 have a departure at their minute or one off, 19 within 10 minutes; the furthest is 19 minutes off (16:30 from Buchlovice, náměstí).",
+   "the other 10 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 3 buses more (the card has 2 now)."
+  ],
+  [
+   "365",
+   "Typed every 40 instead of the uneven real minutes. Of 24 real trips between 12:00 and 20:00, 5 have a departure at their minute or one off, 16 within 10 minutes; the furthest is 20 minutes off (12:50 from Ořechov). Two real buses leave Uherské Hradiště at 12:55, so Kostelany has 12 buses out for 13 real ones.",
+   "the other 19 trips at the real minutes, every 480: about 6 more rows for 3 pairs of ends and about 5 buses more (the card has 2 now)."
+  ],
+  [
+   "366",
+   "Typed every 40 instead of the uneven real minutes. Of 18 real trips between 12:00 and 20:00, 6 have a departure at their minute or one off, 14 within 10 minutes; the furthest is 15 minutes off (14:25 from Uherské Hradiště, autobusové nádraží). Hostějov has one bus towards Uherské Hradiště instead of two (12:35 and 13:05).",
+   "the other 12 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 3 buses more (the card has 3 now)."
+  ],
+  [
+   "371",
+   "Typed at the real departures, except: 12:05 from Staré Město, železniční stanice (7 minutes from the next bus on this page).",
+   "the one other trip at its real minute, every 480: about 2 more rows for 1 pair of ends and about 1 bus more (the card has 1 now)."
+  ],
+  [
+   "374",
+   "Typed every 90 instead of the uneven real minutes. Of 22 real trips between 12:00 and 20:00, 12 have a departure at their minute or one off, 19 within 10 minutes; the furthest is 15 minutes off (13:10 from Uherské Hradiště, autobusové nádraží).",
+   "the other 10 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 3 buses more (the card has 3 now)."
+  ],
+  [
+   "375",
+   "Typed every 60 instead of the uneven real minutes. Of 14 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 8 within 10 minutes; the furthest is 25 minutes off (12:05 from Uherské Hradiště, autobusové nádraží).",
+   "the other 11 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 5 buses more (the card has 2 now)."
+  ],
+  [
+   "376",
+   "Typed every 80 instead of the uneven real minutes. Of 13 real trips between 12:00 and 20:00, 4 have a departure at their minute or one off, 8 within 10 minutes; the furthest is 33 minutes off (14:00 from Babice).",
+   "the other 9 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 2 buses more (the card has 1 now)."
+  ],
+  [
+   "377",
+   "Typed every 60 instead of the uneven real minutes. Of 12 real trips between 12:00 and 20:00, 2 have a departure at their minute or one off, 8 within 10 minutes; the furthest is 24 minutes off (14:20 from Jankovice, horní konec).",
+   "the other 10 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 3 buses more (the card has 2 now)."
+  ],
+  [
+   "380",
+   "Typed every 80 instead of the uneven real minutes. Of 10 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 9 within 10 minutes; the furthest is 15 minutes off (19:35 from Bílovice).",
+   "the other 7 trips at the real minutes, every 480: about 6 more rows for 3 pairs of ends and about 2 buses more (the card has 1 now)."
+  ],
+  [
+   "381",
+   "Typed every 120 instead of the uneven real minutes. Of 8 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 6 within 10 minutes; the furthest is 35 minutes off (18:10 from Uherské Hradiště, autobusové nádraží).",
+   "the other 5 trips at the real minutes, every 480: about 10 more rows for 5 pairs of ends and about 2 buses more (the card has 1 now)."
+  ],
+  [
+   "385",
+   "Typed every 120 instead of the uneven real minutes. Of 12 real trips between 12:00 and 20:00, 2 have a departure at their minute or one off, 6 within 10 minutes; the furthest is 21 minutes off (13:30 from Bílovice, točna).",
+   "the other 10 trips at the real minutes, every 480: about 6 more rows for 3 pairs of ends and about 3 buses more (the card has 1 now)."
+  ],
+  [
+   "390",
+   "Typed every 120 instead of the uneven real minutes. Of 15 real trips between 12:00 and 20:00, 2 have a departure at their minute or one off, 8 within 10 minutes; the furthest is 37 minutes off (17:50 from Rudice, točna). Towards Nezdenice Šumice has 4 buses of this line for 5 real ones; the quick trips past Rudice take 24 minutes longer.",
+   "the other 13 trips at the real minutes, every 480: about 14 more rows for 7 pairs of ends and about 4 buses more (the card has 1 now)."
+  ],
+  [
+   "391",
+   "Typed every 90 instead of the uneven real minutes. Of 11 real trips between 12:00 and 20:00, 1 has a departure at their minute or one off, 8 within 10 minutes; the furthest is 31 minutes off (13:40 from Bojkovice, Zeveta).",
+   "the other 10 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 3 buses more (the card has 1 now)."
+  ],
+  [
+   "395",
+   "Typed every 80 instead of the uneven real minutes. Of 16 real trips between 12:00 and 20:00, 9 have a departure at their minute or one off, 12 within 10 minutes; the furthest is 30 minutes off (12:40 from Bojkovice, Zeveta).",
+   "the other 7 trips at the real minutes, every 480: about 4 more rows for 2 pairs of ends and about 2 buses more (the card has 2 now)."
+  ],
+  [
+   "397",
+   "Typed every 90 instead of the uneven real minutes. Of 17 real trips between 12:00 and 20:00, 7 have a departure at their minute or one off, 10 within 10 minutes; the furthest is 38 minutes off (18:05 from Žítková, rekreační středisko).",
+   "the other 10 trips at the real minutes, every 480: about 8 more rows for 4 pairs of ends and about 3 buses more (the card has 2 now)."
+  ],
+  [
+   "900",
+   "Typed every 90 and 120 instead of the uneven real minutes. Of 21 real trips between 12:00 and 20:00, 7 have a departure at their minute or one off, 10 within 10 minutes; the furthest is 37 minutes off (14:45 from Koryčany, náměstí).",
+   "the other 14 trips at the real minutes, every 480: about 10 more rows for 5 pairs of ends and about 4 buses more (the card has 3 now)."
+  ],
+  [
+   "956",
+   "Typed every 40 instead of the uneven real minutes. Of 15 real trips between 12:00 and 20:00, 3 have a departure at their minute or one off, 9 within 10 minutes; the furthest is 20 minutes off (13:40 from Uherské Hradiště, autobusové nádraží).",
+   "every 60 at the real hour, also 2 buses: Uherské Hradiště Offset 19 (:20), Veselí Offset 24 (:25, the real 14:25 to 17:25 exact). Uherský Ostroh then has 8 buses out for 9 real ones, or a second line Uherské Hradiště 14:35 and 15:50, Ostroh 15:05 with one more bus."
+  ]
+ ],
+ "network_state": [
+  [
+   "in",
+   "MHD Uherské Hradiště 1 and 2: diversion timetable 13 Dec 2026 – 31 Jan 2027",
+   "Modelled as it runs. The buses skip Uherské Hradiště, Východ Větrná."
+  ],
+  [
+   "in",
+   "Timetables valid from 13 December 2026",
+   "Every other line runs its regular timetable."
+  ]
+ ]
+}

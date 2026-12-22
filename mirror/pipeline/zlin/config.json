@@ -1,0 +1,2916 @@
+{
+ "title": "Zlín · Otrokovice",
+ "output_html": "Zlin.html",
+ "snapshot": "2026-12-15",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "13 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "Baťova nem.",
+   "Baťova nemocnice"
+  ],
+  [
+   "zdrav.škola",
+   "zdravotní škola"
+  ],
+  [
+   "Želechovice n.Dřev.",
+   "Želechovice nad Dřevnicí"
+  ],
+  [
+   "J.A.Bati",
+   "J. A. Bati"
+  ],
+  [
+   "Dr.E.Beneše",
+   "Dr. E. Beneše"
+  ],
+  [
+   "A.Randýskové",
+   "A. Randýskové"
+  ],
+  [
+   "M.Knesla",
+   "M. Knesla"
+  ],
+  [
+   "Jar.Staši",
+   "Jaroslava Staši"
+  ],
+  [
+   "Svat.Čecha",
+   "Svatopluka Čecha"
+  ],
+  [
+   "M.Alše",
+   "Mikoláše Alše"
+  ],
+  [
+   "1.máje",
+   "1. máje"
+  ],
+  [
+   "prům.areál",
+   "průmyslový areál"
+  ],
+  [
+   "prům.zóna",
+   "průmyslová zóna"
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "nová zast.",
+   "nová zastávka"
+  ],
+  [
+   "Salaš, zast.",
+   "Salaš, zastávka"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "odb.",
+   "odbočka"
+  ],
+  [
+   "křiž.",
+   "křižovatka"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "sídl.",
+   "sídliště"
+  ],
+  [
+   "nem.",
+   "nemocnice"
+  ],
+  [
+   "zdrav.stř.",
+   "zdravotní středisko"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "ObÚ",
+   "obecní úřad"
+  ],
+  [
+   "MěÚ",
+   "městský úřad"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "extra_zips": [
+   "../cr-plan/data/raw/jdf/2026-12-11/JDF_mestske.zip"
+  ],
+  "export_label": "CIS JŘ bus and city exports of 9 Dec 2026",
+  "operator_ic": "60730153",
+  "every_workday": true,
+  "why": "Scope: scope.json (38 licences of DSZO). The trolleybus licences are in the city export, the bus licences in the bus export. Line key = the last three digits of the licence; the card shows the real number (825001 = 1, 826055 = 55).",
+  "line_numbers": {},
+  "extra_lics": {},
+  "prefer_inner": {
+   "825035": "14733.zip",
+   "825036": "11771.zip",
+   "825046": "2282.zip",
+   "826055": "596.zip",
+   "826056": "12153.zip",
+   "826093": "12221.zip"
+  }
+ },
+ "line_labels": {
+  "031": "Bus 31",
+  "032": "Bus 32",
+  "033": "Bus 33",
+  "034": "Bus 34",
+  "035": "Bus 35",
+  "036": "Bus 36",
+  "038": "Bus 38",
+  "046": "Bus 46",
+  "051": "Bus 51",
+  "052": "Bus 52",
+  "053": "Bus 53",
+  "070": "Bus 70",
+  "090": "Bus 90",
+  "091": "Bus 91",
+  "092": "Bus 92",
+  "055": "Bus 55",
+  "056": "Bus 56",
+  "057": "Bus 57",
+  "093": "Bus 93",
+  "001": "Trolleybus 1",
+  "002": "Trolleybus 2",
+  "003": "Trolleybus 3",
+  "004": "Trolleybus 4",
+  "005": "Trolleybus 5",
+  "006": "Trolleybus 6",
+  "007": "Trolleybus 7",
+  "008": "Trolleybus 8",
+  "009": "Trolleybus 9",
+  "010": "Trolleybus 10",
+  "011": "Trolleybus 11",
+  "012": "Trolleybus 12",
+  "013": "Trolleybus 13",
+  "014": "Trolleybus 14",
+  "015": "Trolleybus 15",
+  "016": "Trolleybus 16",
+  "099": "Trolleybus 99",
+  "155": "Trolleybus 155",
+  "156": "Trolleybus 156"
+ },
+ "modes": {
+  "031": "bus",
+  "032": "bus",
+  "033": "bus",
+  "034": "bus",
+  "035": "bus",
+  "036": "bus",
+  "038": "bus",
+  "046": "bus",
+  "051": "bus",
+  "052": "bus",
+  "053": "bus",
+  "070": "bus",
+  "090": "bus",
+  "091": "bus",
+  "092": "bus",
+  "055": "bus",
+  "056": "bus",
+  "057": "bus",
+  "093": "bus",
+  "001": "trolleybus",
+  "002": "trolleybus",
+  "003": "trolleybus",
+  "004": "trolleybus",
+  "005": "trolleybus",
+  "006": "trolleybus",
+  "007": "trolleybus",
+  "008": "trolleybus",
+  "009": "trolleybus",
+  "010": "trolleybus",
+  "011": "trolleybus",
+  "012": "trolleybus",
+  "013": "trolleybus",
+  "014": "trolleybus",
+  "015": "trolleybus",
+  "016": "trolleybus",
+  "099": "trolleybus",
+  "155": "trolleybus",
+  "156": "trolleybus"
+ },
+ "areas": [
+  {
+   "id": "zlin",
+   "name": "Zlín city lines (DSZO)",
+   "prefix": "825",
+   "kind": "mhd",
+   "ic": "60730153",
+   "operator": "Dopravní společnost Zlín-Otrokovice",
+   "operator_short": "DSZO",
+   "branch": "Dopravní společnost Zlín-Otrokovice",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 825001–825156"
+  },
+  {
+   "id": "otrokovice",
+   "name": "Otrokovice town lines (DSZO)",
+   "prefix": "826",
+   "kind": "mhd",
+   "ic": "60730153",
+   "operator": "Dopravní společnost Zlín-Otrokovice",
+   "operator_short": "DSZO",
+   "branch": "Dopravní společnost Zlín-Otrokovice",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 826055–826093"
+  }
+ ],
+ "towns": [],
+ "towns_why": "every stop in both exports is written with its town",
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "",
+  "note": "No vehicles yet: they are assigned after the design."
+ },
+ "other_sheets": {},
+ "hubs": [],
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "007": {
+   "core": [
+    "Zlín, Univerzitní park",
+    "Zlín, Baťova nemocnice",
+    "Zlín, Školní",
+    "Zlín, náměstí Míru",
+    "Zlín, Jižní Svahy, Kocanda"
+   ],
+   "note": "Trolleybuses 7 and 8 are the two directions of one line: 7 from Sportovní hala by Baťova nemocnice to Jižní Svahy, 8 back. Every 12 minutes from 13:56 to 15:48, as here; every 15 before and until 17:30, then every 20. The timetable prints the last part of 8, from Baťova nemocnice to Sportovní hala, as line 1; the passengers stay on. The 8s to Školní (17:01, 17:17, 19:29) run on as 2 to Baťova nemocnice. The 19:24 from Slunečná to Školní is a 9 that runs on as 8, the 14:03 from náměstí Míru to Kocanda a 15 from Lesní Čtvrť that runs on as 7. Trips to Baťova nemocnice, vozovna go to the depot.",
+   "sim": [
+    {
+     "name": "7 + 8",
+     "every": 12,
+     "legs": [
+      {
+       "fr": "Zlín, Univerzitní park",
+       "to": "Zlín, Jižní Svahy, Kocanda",
+       "lines": [
+        "007"
+       ],
+       "stops": [
+        "Zlín, Univerzitní park",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Slovenská",
+        "Zlín, Prostřední",
+        "Zlín, Spojovací",
+        "Zlín, Příční",
+        "Zlín, Baťova nemocnice, vozovna",
+        "Zlín, Baťova nemocnice",
+        "Zlín, Zálešná V",
+        "Zlín, Padělky IX",
+        "Zlín, Kúty",
+        "Zlín, Cigánov",
+        "Zlín, Dlouhá",
+        "Zlín, náměstí Míru",
+        "Zlín, u zámku",
+        "Zlín, Čepkov",
+        "Zlín, Pod Babou",
+        "Zlín, Družstevní",
+        "Zlín, Slunečná",
+        "Zlín, Křiby",
+        "Zlín, Česká",
+        "Zlín, Valachův žleb",
+        "Zlín, Jižní Svahy, Kocanda"
+       ],
+       "rt": 35,
+       "at": [
+        "14:08"
+       ]
+      },
+      {
+       "fr": "Zlín, Valachův žleb",
+       "to": "Zlín, Sportovní hala",
+       "lines": [
+        "008",
+        "001"
+       ],
+       "stops": [
+        "Zlín, Valachův žleb",
+        "Zlín, Česká",
+        "Zlín, Křiby",
+        "Zlín, Slunečná",
+        "Zlín, Družstevní",
+        "Zlín, Pod Babou",
+        "Zlín, Čepkov",
+        "Zlín, u zámku",
+        "Zlín, Školní",
+        "Zlín, Dlouhá",
+        "Zlín, Cigánov",
+        "Zlín, Kúty",
+        "Zlín, Padělky IX",
+        "Zlín, Zálešná V",
+        "Zlín, Baťova nemocnice",
+        "Zlín, Podvesná XVII",
+        "Zlín, Příční",
+        "Zlín, Spojovací",
+        "Zlín, Prostřední",
+        "Zlín, Slovenská",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Univerzitní park",
+        "Zlín, Sportovní hala"
+       ],
+       "rt": 37,
+       "core_to": "Zlín, Baťova nemocnice",
+       "at": [
+        "14:01"
+       ]
+      }
+     ],
+     "why": "Out as 7, back as 8. At both ends the last stop and the first stop are two stops of one loop.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "009": {
+   "core": [
+    "Zlín, poliklinika",
+    "Zlín, náměstí Míru",
+    "Zlín, Slunečná",
+    "Zlín, Jižní Svahy, Středová"
+   ],
+   "note": "One trolleybus line with four numbers: 10 from poliklinika to náměstí Míru, on as 9 to Jižní Svahy, Středová; back as 9 to náměstí Míru, on as 13 to Antonínova, next to poliklinika. The passengers stay on. One leaves Středová every 12 minutes from 14:05 to 15:52, every 15 before and after. Three of them an afternoon (13:52, 14:28, 15:39) do not go to poliklinika but round by Slunečná, Školní and Baťova nemocnice and by Slovenská back to náměstí Míru and Středová (printed as 9, 8, 1 and 9). So there are two Simutrans lines; together they leave Středová every 12 minutes. The 19:21 runs on at Slunečná as 8 to Školní.",
+   "sim": [
+    {
+     "name": "10 + 9",
+     "every": 72,
+     "legs": [
+      {
+       "fr": "Zlín, poliklinika",
+       "to": "Zlín, Jižní Svahy, Středová",
+       "lines": [
+        "010",
+        "009"
+       ],
+       "stops": [
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, náměstí Míru",
+        "Zlín, u zámku",
+        "Zlín, Čepkov",
+        "Zlín, Pod Babou",
+        "Zlín, Družstevní",
+        "Zlín, Slunečná",
+        "Zlín, Budovatelská",
+        "Zlín, Jižní Svahy, Středová"
+       ],
+       "rt": 19,
+       "core_to": "Zlín, náměstí Míru",
+       "at": [
+        "14:30",
+        "14:42",
+        "15:04",
+        "15:16",
+        "15:28"
+       ],
+       "starts": true
+      },
+      {
+       "fr": "Zlín, Jižní Svahy, Středová",
+       "to": "Zlín, Antonínova",
+       "lines": [
+        "009",
+        "013"
+       ],
+       "stops": [
+        "Zlín, Jižní Svahy, Středová",
+        "Zlín, Budovatelská",
+        "Zlín, Slunečná",
+        "Zlín, Družstevní",
+        "Zlín, Pod Babou",
+        "Zlín, Čepkov",
+        "Zlín, u zámku",
+        "Zlín, Školní",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Antonínova"
+       ],
+       "rt": 19,
+       "core_to": "Zlín, náměstí Míru",
+       "at": [
+        "14:39",
+        "14:51",
+        "15:03",
+        "15:15",
+        "15:27"
+       ]
+      }
+     ],
+     "why": "Five departures in 72 minutes at each end; the sixth slot is the trolleybus that goes round.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    },
+    {
+     "name": "9 Baťova nemocnice",
+     "every": 72,
+     "legs": [
+      {
+       "fr": "Zlín, Jižní Svahy, Středová",
+       "to": "Zlín, Jižní Svahy, Středová",
+       "lines": [
+        "009"
+       ],
+       "stops": [
+        "Zlín, Jižní Svahy, Středová",
+        "Zlín, Budovatelská",
+        "Zlín, Slunečná",
+        "Zlín, Družstevní",
+        "Zlín, Pod Babou",
+        "Zlín, Čepkov",
+        "Zlín, u zámku",
+        "Zlín, Školní",
+        "Zlín, Dlouhá",
+        "Zlín, Cigánov",
+        "Zlín, Kúty",
+        "Zlín, Padělky IX",
+        "Zlín, Zálešná V",
+        "Zlín, Baťova nemocnice",
+        "Zlín, Podvesná XVII",
+        "Zlín, Příční",
+        "Zlín, Spojovací",
+        "Zlín, Prostřední",
+        "Zlín, Slovenská",
+        "Zlín, náměstí Míru",
+        "Zlín, u zámku",
+        "Zlín, Čepkov",
+        "Zlín, Pod Babou",
+        "Zlín, Družstevní",
+        "Zlín, Slunečná",
+        "Zlín, Budovatelská",
+        "Zlín, Jižní Svahy, Středová"
+       ],
+       "rt": 46,
+       "core_to": "Zlín, Slunečná",
+       "at": [
+        "15:39"
+       ],
+       "notvia": [
+        "Zlín, náměstí Míru"
+       ]
+      }
+     ],
+     "why": "One trolleybus round: Středová – Školní – Kúty – Baťova nemocnice – Slovenská – náměstí Míru – Středová, 46 minutes.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "010": {
+   "core": [
+    "Zlín, Malenovice, Centro",
+    "Zlín, poliklinika",
+    "Zlín, náměstí Práce",
+    "Zlín, náměstí Míru"
+   ],
+   "note": "Trolleybus 10 Malenovice, Centro – Louky – náměstí Míru and straight back; at náměstí Míru it leaves in the minute it comes. From 14:05 to 15:36 it leaves Malenovice every 17 to 20 minutes, here every 18. Before that the gaps are 13 to 30 minutes; the last one leaves at 15:58 and ends at náměstí Práce. The 10s from poliklinika to náměstí Míru are on the card of 9, those from náměstí Práce on the card of 4. The 13:27 from náměstí Práce to Malenovice is a 16 from Lesní Čtvrť that runs on as 10; the 15:16 from Malenovice runs on at náměstí Míru as 1 to Sportovní hala.",
+   "sim": [
+    {
+     "name": "10",
+     "every": 18,
+     "legs": [
+      {
+       "fr": "Zlín, Malenovice, Centro",
+       "to": "Zlín, Malenovice, Centro",
+       "lines": [
+        "010"
+       ],
+       "stops": [
+        "Zlín, Malenovice, Centro",
+        "Zlín, Malenovice, ZPS",
+        "Zlín, Malenovice, sklady",
+        "Zlín, Malenovice, u mlýna",
+        "Zlín, Malenovice, sídliště",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Malenovice, pila",
+        "Zlín, Malenovice, cihelna",
+        "Zlín, Louky, obchodní zóna",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Louky, Růžová",
+        "Zlín, Podhoří, sídliště",
+        "Zlín, Prštné",
+        "Zlín, Zahradnická",
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, poliklinika",
+        "Zlín, Zahradnická",
+        "Zlín, Prštné",
+        "Zlín, Podhoří, sídliště",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Louky, průmyslová zóna",
+        "Zlín, Louky, obchodní zóna",
+        "Zlín, Malenovice, cihelna",
+        "Zlín, Malenovice, pila",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Malenovice, sídliště",
+        "Zlín, Malenovice, u mlýna",
+        "Zlín, Malenovice, sklady",
+        "Zlín, Malenovice, Centro"
+       ],
+       "rt": 47,
+       "core_to": "Zlín, náměstí Míru",
+       "at": [
+        "14:59"
+       ]
+      }
+     ],
+     "why": "One round Malenovice – náměstí Míru – Malenovice.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "004": {
+   "core": [
+    "Zlín, Podhoří, točna",
+    "Zlín, Univerzitní park",
+    "Zlín, Vršava",
+    "Zlín, Lešná, zoo",
+    "Zlín, náměstí Práce",
+    "Zlín, náměstí Míru"
+   ],
+   "note": "Trolleybus 4 goes from Podhoří through the centre to Vršava, Kostelec, Lešná zoo and Štípa and back, every 30 minutes. Between them there is a short round every 30 minutes: Podhoří – náměstí Práce as 5, on as 10 to náměstí Míru and as 4 back to Podhoří, the passengers stay on. Here one line runs the long and the short round in turn. From 17:11 4 runs every 20 minutes and the short round ends. Around midday 5 runs to Vršava (12:08, 12:33) and on as 4 back to Podhoří. The 5s from náměstí Práce to Sportovní hala (17:25, 17:55, 18:34, 19:14, 19:54) are trolleybuses of 14 that run on. Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.",
+   "sim": [
+    {
+     "name": "4 + 5",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Zlín, Podhoří, točna",
+       "to": "Zlín, Podhoří, točna",
+       "lines": [
+        "004"
+       ],
+       "stops": [
+        "Zlín, Podhoří, točna",
+        "Zlín, Podhoří, Svatopluka Čecha",
+        "Zlín, Podhoří, Mikoláše Alše",
+        "Zlín, A. Randýskové",
+        "Zlín, Topolová",
+        "Zlín, Letná, škola",
+        "Zlín, Na Vyhlídce",
+        "Zlín, Univerzitní park",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Dlouhá",
+        "Zlín, Cigánov",
+        "Zlín, Padělky I",
+        "Zlín, Vysoká mez",
+        "Zlín, Burešov",
+        "Zlín, Vršava, Januštice-tenisové kurty",
+        "Zlín, Vršava",
+        "Zlín, Kostelec-Lázně, Štípská",
+        "Zlín, Kostelec, U Řadovek",
+        "Zlín, Štípa, škola",
+        "Zlín, Štípa, u potoka",
+        "Zlín, Štípa, U Kapličky",
+        "Zlín, Štípa, Zámecká",
+        "Zlín, Lešná, zoo",
+        "Zlín, Kostelec, garáže",
+        "Zlín, Kostelec, střed",
+        "Zlín, Kostelec, u pomníku TGM",
+        "Zlín, Kostelec-Lázně, Zlínská",
+        "Zlín, Vršava",
+        "Zlín, Vršava, Januštice-tenisové kurty",
+        "Zlín, Burešov",
+        "Zlín, Vysoká mez",
+        "Zlín, Padělky I",
+        "Zlín, Cigánov",
+        "Zlín, Dlouhá",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Univerzitní park",
+        "Zlín, Na Vyhlídce",
+        "Zlín, Letná, škola",
+        "Zlín, Topolová",
+        "Zlín, A. Randýskové",
+        "Zlín, Podhoří, Mikoláše Alše",
+        "Zlín, Podhoří, Svatopluka Čecha",
+        "Zlín, Podhoří, točna"
+       ],
+       "rt": 68,
+       "at": [
+        "15:16"
+       ]
+      },
+      {
+       "fr": "Zlín, Podhoří, točna",
+       "to": "Zlín, Podhoří, točna",
+       "lines": [
+        "005",
+        "010",
+        "004"
+       ],
+       "stops": [
+        "Zlín, Podhoří, točna",
+        "Zlín, Podhoří, Svatopluka Čecha",
+        "Zlín, Podhoří, Mikoláše Alše",
+        "Zlín, A. Randýskové",
+        "Zlín, Topolová",
+        "Zlín, Letná, škola",
+        "Zlín, Na Vyhlídce",
+        "Zlín, Univerzitní park",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Univerzitní park",
+        "Zlín, Na Vyhlídce",
+        "Zlín, Letná, škola",
+        "Zlín, Topolová",
+        "Zlín, A. Randýskové",
+        "Zlín, Podhoří, Mikoláše Alše",
+        "Zlín, Podhoří, Svatopluka Čecha",
+        "Zlín, Podhoří, točna"
+       ],
+       "rt": 30,
+       "core_to": "Zlín, náměstí Práce",
+       "at": [
+        "15:06"
+       ],
+       "notvia": [
+        "Zlín, Vršava"
+       ]
+      }
+     ],
+     "why": "First the long round of 4, then the short one of 5.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "003": {
+   "core": [
+    "Zlín, Louky, točna",
+    "Zlín, poliklinika",
+    "Zlín, náměstí Míru",
+    "Zlín, Lesní Čtvrť"
+   ],
+   "note": "Trolleybus 3 Louky – Prštné – náměstí Míru – Lesní Čtvrť, every 30 minutes, in the middle between the trolleybuses of 15 at Lesní Čtvrť. From Louky the real ones leave a minute earlier from 15:26 on; here they have 2 minutes to turn there. 13 runs between them once an hour. Two 16s from Lesní Čtvrť to Prštné (17:45, 19:05) are not modelled.",
+   "sim": [
+    {
+     "name": "3",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Zlín, Louky, točna",
+       "to": "Zlín, Lesní Čtvrť",
+       "lines": [
+        "003"
+       ],
+       "stops": [
+        "Zlín, Louky, točna",
+        "Zlín, Louky, střed",
+        "Zlín, Louky, hřiště",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Louky, Růžová",
+        "Zlín, Podhoří, sídliště",
+        "Zlín, Prštné",
+        "Zlín, Zahradnická",
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Slovenská",
+        "Zlín, Lazy, Pod Vodojemem",
+        "Zlín, Lazy, škola",
+        "Zlín, Příkrá",
+        "Zlín, Lesní Čtvrť"
+       ],
+       "rt": 24,
+       "at": [
+        "15:27"
+       ]
+      },
+      {
+       "fr": "Zlín, Lesní Čtvrť",
+       "to": "Zlín, Louky, točna",
+       "lines": [
+        "003"
+       ],
+       "stops": [
+        "Zlín, Lesní Čtvrť",
+        "Zlín, Příkrá",
+        "Zlín, Lazy, škola",
+        "Zlín, Slovenská",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, poliklinika",
+        "Zlín, Zahradnická",
+        "Zlín, Prštné",
+        "Zlín, Podhoří, sídliště",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Louky, hřiště",
+        "Zlín, Louky, střed",
+        "Zlín, Louky, točna"
+       ],
+       "rt": 23,
+       "at": [
+        "15:32"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "015": {
+   "core": [
+    "Zlín, Lesní Čtvrť",
+    "Zlín, náměstí Míru",
+    "Zlín, Čepkov",
+    "Zlín, Mladcová, Bartošův dům"
+   ],
+   "note": "Trolleybus 15 Lesní Čtvrť – Slovenská – náměstí Míru – Čepkov – Mladcová, every 30 minutes from 13:20 to 16:47, in the middle between the trolleybuses of 3 at Lesní Čtvrť; every 40 before and after. Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.",
+   "sim": [
+    {
+     "name": "15",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Zlín, Lesní Čtvrť",
+       "to": "Zlín, Mladcová, Bartošův dům",
+       "lines": [
+        "015"
+       ],
+       "stops": [
+        "Zlín, Lesní Čtvrť",
+        "Zlín, Příkrá",
+        "Zlín, Lazy, škola",
+        "Zlín, Slovenská",
+        "Zlín, náměstí Míru",
+        "Zlín, u zámku",
+        "Zlín, Čepkov",
+        "Zlín, Mladcovská",
+        "Zlín, Mladcová, rozvodna",
+        "Zlín, Mladcová, hřiště",
+        "Zlín, Mladcová, Bartošův dům"
+       ],
+       "rt": 20,
+       "at": [
+        "15:47"
+       ]
+      },
+      {
+       "fr": "Zlín, Mladcová, Bartošův dům",
+       "to": "Zlín, Lesní Čtvrť",
+       "lines": [
+        "015"
+       ],
+       "stops": [
+        "Zlín, Mladcová, Bartošův dům",
+        "Zlín, Mladcová, hřiště",
+        "Zlín, Mladcová, rozvodna",
+        "Zlín, Mladcovská",
+        "Zlín, Čepkov",
+        "Zlín, u zámku",
+        "Zlín, Školní",
+        "Zlín, Slovenská",
+        "Zlín, Lazy, Pod Vodojemem",
+        "Zlín, Lazy, škola",
+        "Zlín, Příkrá",
+        "Zlín, Lesní Čtvrť"
+       ],
+       "rt": 19,
+       "at": [
+        "15:46"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "013": {
+   "core": [
+    "Zlín, poliklinika",
+    "Zlín, Školní",
+    "Zlín, Lesní Čtvrť",
+    "Zlín, náměstí Míru",
+    "Zlín, Antonínova"
+   ],
+   "note": "Trolleybus 13 poliklinika – Školní – Lazy – Lesní Čtvrť and back by náměstí Míru to Antonínova, next to poliklinika: a few extra trolleybuses beside 3 and 15, here one an hour, set between them. The real ones run at uneven minutes: to Lesní Čtvrť 12:44, 13:24 and 13:32 (these three from Univerzitní park), 13:53, 14:47, 15:18, back 13:40, 14:10, 15:05 and 19:10. Other trolleybuses leave Lesní Čtvrť and run on under another number: 13:00 (as 2 to Otrokovice), 13:18 (as 10 to Malenovice), 13:56 (as 7 to Kocanda), 15:40 (as 1 to Sportovní hala), 17:21 (as 2 to Bartošova Čtvrť). Most trips printed as 13, from náměstí Míru to Antonínova, are trolleybuses of 9, on its card.",
+   "sim": [
+    {
+     "name": "13",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Zlín, poliklinika",
+       "to": "Zlín, Lesní Čtvrť",
+       "lines": [
+        "013"
+       ],
+       "stops": [
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Slovenská",
+        "Zlín, Lazy, Pod Vodojemem",
+        "Zlín, Lazy, škola",
+        "Zlín, Příkrá",
+        "Zlín, Lesní Čtvrť"
+       ],
+       "rt": 10,
+       "at": [
+        "14:47"
+       ]
+      },
+      {
+       "fr": "Zlín, Lesní Čtvrť",
+       "to": "Zlín, Antonínova",
+       "lines": [
+        "013"
+       ],
+       "stops": [
+        "Zlín, Lesní Čtvrť",
+        "Zlín, Příkrá",
+        "Zlín, Lazy, škola",
+        "Zlín, Slovenská",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Antonínova"
+       ],
+       "rt": 12,
+       "at": [
+        "14:10"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:30",
+      "15:30"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "014": {
+   "core": [
+    "Zlín, Jižní Svahy, Středová",
+    "Zlín, Čepkov",
+    "Zlín, náměstí Práce",
+    "Zlín, Filmové Ateliéry, točna"
+   ],
+   "note": "Trolleybus 14 Jižní Svahy, Středová – náměstí Práce – Lesní hřbitov – Filmové Ateliéry, every 24 minutes from 14:20 to 16:18. 16 runs in the middle between them, so one of the two leaves Středová every 12 minutes, halfway between the 9s. Every 30 minutes before 14:00, every 15 to 40 after 16:18. In the evening every second 14 from Středová runs on at náměstí Práce as 5 to Sportovní hala (17:14, 17:44, 18:23, 19:03, 19:43): not modelled. Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.",
+   "sim": [
+    {
+     "name": "14",
+     "every": 24,
+     "legs": [
+      {
+       "fr": "Zlín, Jižní Svahy, Středová",
+       "to": "Zlín, Filmové Ateliéry, točna",
+       "lines": [
+        "014"
+       ],
+       "stops": [
+        "Zlín, Jižní Svahy, Středová",
+        "Zlín, Budovatelská",
+        "Zlín, Slunečná",
+        "Zlín, Družstevní",
+        "Zlín, Pod Babou",
+        "Zlín, Čepkov",
+        "Zlín, u zámku",
+        "Zlín, náměstí Práce",
+        "Zlín, Zimní stadion",
+        "Zlín, U Majáku, křižovatka",
+        "Zlín, Lesní hřbitov",
+        "Zlín, Filmové Ateliéry, točna"
+       ],
+       "rt": 20,
+       "at": [
+        "15:09"
+       ]
+      },
+      {
+       "fr": "Zlín, Filmové Ateliéry, točna",
+       "to": "Zlín, Jižní Svahy, Středová",
+       "lines": [
+        "014"
+       ],
+       "stops": [
+        "Zlín, Filmové Ateliéry, točna",
+        "Zlín, Filmové Ateliéry, Fabiánka",
+        "Zlín, Lesní hřbitov",
+        "Zlín, U Majáku, točna",
+        "Zlín, U Majáku, Ke Křibům",
+        "Zlín, U Majáku, křižovatka",
+        "Zlín, Zimní stadion",
+        "Zlín, náměstí Práce",
+        "Zlín, u zámku",
+        "Zlín, Čepkov",
+        "Zlín, Pod Babou",
+        "Zlín, Družstevní",
+        "Zlín, Slunečná",
+        "Zlín, Budovatelská",
+        "Zlín, Jižní Svahy, Středová"
+       ],
+       "rt": 25,
+       "at": [
+        "15:30"
+       ],
+       "lay": 1
+      }
+     ],
+     "why": "At Filmové Ateliéry the trolleybus leaves one minute after it comes, as the real ones do.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "016": {
+   "core": [
+    "Zlín, Prštné, Náves",
+    "Zlín, poliklinika",
+    "Zlín, náměstí Práce",
+    "Zlín, Jižní Svahy, Středová"
+   ],
+   "note": "Trolleybus 16 Prštné – poliklinika – náměstí Práce – Jižní Svahy, Středová, every 24 minutes from 14:09 to 16:10, in the middle between the trolleybuses of 14. Every 30 minutes before 14:00; after 16:10 only one trip each way (from Středová 16:42, from Prštné 17:07).",
+   "sim": [
+    {
+     "name": "16",
+     "every": 24,
+     "legs": [
+      {
+       "fr": "Zlín, Prštné, Náves",
+       "to": "Zlín, Jižní Svahy, Středová",
+       "lines": [
+        "016"
+       ],
+       "stops": [
+        "Zlín, Prštné, Náves",
+        "Zlín, Zahradnická",
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, u zámku",
+        "Zlín, Čepkov",
+        "Zlín, Pod Babou",
+        "Zlín, Družstevní",
+        "Zlín, Slunečná",
+        "Zlín, Budovatelská",
+        "Zlín, Jižní Svahy, Středová"
+       ],
+       "rt": 21,
+       "at": [
+        "15:22"
+       ]
+      },
+      {
+       "fr": "Zlín, Jižní Svahy, Středová",
+       "to": "Zlín, Prštné, Náves",
+       "lines": [
+        "016"
+       ],
+       "stops": [
+        "Zlín, Jižní Svahy, Středová",
+        "Zlín, Budovatelská",
+        "Zlín, Slunečná",
+        "Zlín, Družstevní",
+        "Zlín, Pod Babou",
+        "Zlín, Čepkov",
+        "Zlín, u zámku",
+        "Zlín, náměstí Práce",
+        "Zlín, poliklinika",
+        "Zlín, Zahradnická",
+        "Zlín, Prštné, Náves"
+       ],
+       "rt": 18,
+       "at": [
+        "15:21"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "001": {
+   "core": [
+    "Zlín, Univerzitní park",
+    "Zlín, Příluky, nová zastávka",
+    "Zlín, Příluky, točna",
+    "Zlín, Sportovní hala"
+   ],
+   "note": "Trolleybus 1 Sportovní hala – Slovenská – Příluky, hourly here with one trolleybus. 1, 11, 12 and 90 share the road to Příluky: together they leave Univerzitní park every 12 minutes in the main hours, really and here. The real 1 leaves at 13:57 and 14:57, back at 14:16, 15:28 and 16:33; the 16:19 starts at náměstí Práce. From 17:03 it runs every 15 to 40 minutes, because 11 and 12 run less then: not modelled. Most trips printed as 1 (from Baťova nemocnice) are trolleybuses of 8, on the card of 7. Two single 1s to Sportovní hala run on from other lines: 15:43 from náměstí Míru (a 10) and 15:44 from Slovenská (a 13). Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.",
+   "sim": [
+    {
+     "name": "1",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Zlín, Univerzitní park",
+       "to": "Zlín, Příluky, nová zastávka",
+       "lines": [
+        "001"
+       ],
+       "stops": [
+        "Zlín, Univerzitní park",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Slovenská",
+        "Zlín, Prostřední",
+        "Zlín, Spojovací",
+        "Zlín, Příční",
+        "Zlín, Slínová",
+        "Zlín, Obeciny",
+        "Zlín, Přílucká",
+        "Zlín, Pančava-Gemini",
+        "Zlín, Příluky, nová zastávka"
+       ],
+       "rt": 14,
+       "at": [
+        "14:57"
+       ]
+      },
+      {
+       "fr": "Zlín, Příluky, točna",
+       "to": "Zlín, Sportovní hala",
+       "lines": [
+        "001"
+       ],
+       "stops": [
+        "Zlín, Příluky, točna",
+        "Zlín, Pančava-Gemini",
+        "Zlín, Přílucká",
+        "Zlín, Obeciny",
+        "Zlín, Slínová",
+        "Zlín, Příční",
+        "Zlín, Spojovací",
+        "Zlín, Prostřední",
+        "Zlín, Slovenská",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Univerzitní park",
+        "Zlín, Sportovní hala"
+       ],
+       "rt": 18,
+       "at": [
+        "15:28"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "011": {
+   "core": [
+    "Zlín, Univerzitní park",
+    "Zlín, Pančava-Gemini",
+    "Zlín, Lužkovice, průmyslová zóna-točna",
+    "Zlín, Lužkovice, Na Gruntech",
+    "Zlín, Sportovní hala"
+   ],
+   "note": "Trolleybus 11 Sportovní hala – Příluky – Lužkovice, three an hour from 14:00 to 16:00, one or two an hour before and after. Two of them go to Na Gruntech, one turns at průmyslová zóna, three stops before; that is a line of its own. From 13:00 to 17:30 the real ones leave for Na Gruntech at 13:33, 14:33, 15:09, 15:32 and 16:47, for průmyslová zóna at 13:03, 14:09, 14:45, 15:47 and 17:18. The 17:36 from průmyslová zóna runs on at Pančava-Gemini as 1 to the depot.",
+   "sim": [
+    {
+     "name": "11 Na Gruntech",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Zlín, Univerzitní park",
+       "to": "Zlín, Lužkovice, Na Gruntech",
+       "lines": [
+        "011"
+       ],
+       "stops": [
+        "Zlín, Univerzitní park",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Slovenská",
+        "Zlín, Prostřední",
+        "Zlín, Spojovací",
+        "Zlín, Příční",
+        "Zlín, Slínová",
+        "Zlín, Obeciny",
+        "Zlín, Přílucká",
+        "Zlín, Pančava-Gemini",
+        "Zlín, Příluky, nová zastávka",
+        "Zlín, Příluky, Cecilka",
+        "Zlín, Lužkovice, Kosov",
+        "Zlín, Lužkovice, Pod Jurým",
+        "Zlín, Lužkovice, průmyslová zóna-točna",
+        "Zlín, Lužkovice, Hvozdenská",
+        "Zlín, Lužkovice, Zádědina",
+        "Zlín, Lužkovice, Na Gruntech"
+       ],
+       "rt": 22,
+       "at": [
+        "15:09",
+        "15:33"
+       ]
+      },
+      {
+       "fr": "Zlín, Lužkovice, Na Gruntech",
+       "to": "Zlín, Sportovní hala",
+       "lines": [
+        "011"
+       ],
+       "stops": [
+        "Zlín, Lužkovice, Na Gruntech",
+        "Zlín, Lužkovice, Hvozdenská",
+        "Zlín, Lužkovice, průmyslová zóna-točna",
+        "Zlín, Lužkovice, Pod Jurým",
+        "Zlín, Lužkovice, Kosov",
+        "Zlín, Příluky, Cecilka",
+        "Zlín, Příluky, hřiště",
+        "Zlín, Příluky, nová zastávka",
+        "Zlín, Pančava-Gemini",
+        "Zlín, Přílucká",
+        "Zlín, Obeciny",
+        "Zlín, Slínová",
+        "Zlín, Příční",
+        "Zlín, Spojovací",
+        "Zlín, Prostřední",
+        "Zlín, Slovenská",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Univerzitní park",
+        "Zlín, Sportovní hala"
+       ],
+       "rt": 28,
+       "at": [
+        "15:32",
+        "15:57"
+       ],
+       "lay": 1
+      }
+     ],
+     "why": "At Na Gruntech the trolleybus goes round the loop and straight back, as the real one does.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    },
+    {
+     "name": "11 průmyslová zóna",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Zlín, Univerzitní park",
+       "to": "Zlín, Lužkovice, průmyslová zóna-točna",
+       "lines": [
+        "011"
+       ],
+       "stops": [
+        "Zlín, Univerzitní park",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Slovenská",
+        "Zlín, Prostřední",
+        "Zlín, Spojovací",
+        "Zlín, Příční",
+        "Zlín, Slínová",
+        "Zlín, Obeciny",
+        "Zlín, Přílucká",
+        "Zlín, Pančava-Gemini",
+        "Zlín, Příluky, nová zastávka",
+        "Zlín, Příluky, Cecilka",
+        "Zlín, Lužkovice, Kosov",
+        "Zlín, Lužkovice, Pod Jurým",
+        "Zlín, Lužkovice, průmyslová zóna-točna"
+       ],
+       "rt": 18,
+       "at": [
+        "14:45"
+       ],
+       "notvia": [
+        "Zlín, Lužkovice, Na Gruntech"
+       ]
+      },
+      {
+       "fr": "Zlín, Lužkovice, průmyslová zóna-točna",
+       "to": "Zlín, Sportovní hala",
+       "lines": [
+        "011"
+       ],
+       "stops": [
+        "Zlín, Lužkovice, průmyslová zóna-točna",
+        "Zlín, Lužkovice, Pod Jurým",
+        "Zlín, Lužkovice, Kosov",
+        "Zlín, Příluky, Cecilka",
+        "Zlín, Příluky, hřiště",
+        "Zlín, Příluky, nová zastávka",
+        "Zlín, Pančava-Gemini",
+        "Zlín, Přílucká",
+        "Zlín, Obeciny",
+        "Zlín, Slínová",
+        "Zlín, Příční",
+        "Zlín, Spojovací",
+        "Zlín, Prostřední",
+        "Zlín, Slovenská",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Univerzitní park",
+        "Zlín, Sportovní hala"
+       ],
+       "rt": 23,
+       "at": [
+        "15:11"
+       ],
+       "notvia": [
+        "Zlín, Lužkovice, Na Gruntech"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "012": {
+   "core": [
+    "Zlín, Univerzitní park",
+    "Zlín, Pančava-Gemini",
+    "Želechovice nad Dřevnicí, střed",
+    "Želechovice nad Dřevnicí, křižovatka",
+    "Zlín, Sportovní hala"
+   ],
+   "note": "Trolleybus 12 Sportovní hala – Příluky – Želechovice, hourly with one trolleybus (13:18, 14:21, 15:20, 16:32, back 13:41, 14:47, 15:47, 16:56). The real 14:21 goes on to točna u školy and starts back there at 14:43; here every one turns at křižovatka, and 90 goes to točna u školy.",
+   "sim": [
+    {
+     "name": "12",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Zlín, Univerzitní park",
+       "to": "Želechovice nad Dřevnicí, křižovatka",
+       "lines": [
+        "012"
+       ],
+       "stops": [
+        "Zlín, Univerzitní park",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Slovenská",
+        "Zlín, Prostřední",
+        "Zlín, Spojovací",
+        "Zlín, Příční",
+        "Zlín, Slínová",
+        "Zlín, Obeciny",
+        "Zlín, Přílucká",
+        "Zlín, Pančava-Gemini",
+        "Zlín, Příluky, nová zastávka",
+        "Želechovice nad Dřevnicí, Příční",
+        "Želechovice nad Dřevnicí, střed",
+        "Želechovice nad Dřevnicí, křižovatka"
+       ],
+       "rt": 24,
+       "at": [
+        "14:21"
+       ],
+       "core_to": "Želechovice nad Dřevnicí, střed"
+      },
+      {
+       "fr": "Želechovice nad Dřevnicí, křižovatka",
+       "to": "Zlín, Sportovní hala",
+       "lines": [
+        "012"
+       ],
+       "stops": [
+        "Želechovice nad Dřevnicí, křižovatka",
+        "Zlín, Příluky, hřiště",
+        "Zlín, Příluky, nová zastávka",
+        "Zlín, Pančava-Gemini",
+        "Zlín, Přílucká",
+        "Zlín, Obeciny",
+        "Zlín, Slínová",
+        "Zlín, Příční",
+        "Zlín, Spojovací",
+        "Zlín, Prostřední",
+        "Zlín, Slovenská",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Univerzitní park",
+        "Zlín, Sportovní hala"
+       ],
+       "rt": 24,
+       "at": [
+        "15:47"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "002": {
+   "core": [
+    "Zlín, Bartošova Čtvrť",
+    "Zlín, Baťova nemocnice",
+    "Zlín, Školní",
+    "Zlín, poliklinika",
+    "Zlín, Malenovice, křižovatka",
+    "Otrokovice, železniční stanice",
+    "Otrokovice, průmyslový areál",
+    "Zlín, Jižní Svahy, Kocanda"
+   ],
+   "note": "Trolleybuses 2 Bartošova Čtvrť – Baťova nemocnice – centre – Malenovice – Otrokovice and 6 Jižní Svahy – náměstí Práce – Malenovice – Otrokovice, each every 12 minutes from 13:45 to 15:45, every 15 before and until 16:45, then every 20. Between the centre and Otrokovice they take turns every 6 minutes. Here one Simutrans line runs both: at Otrokovice everyone gets off, and the trolleybus that came as 2 leaves as 6, and the other way round. Some of the real ones do this every day. For the shift changes one trolleybus goes from Otrokovice railway station to průmyslový areál and back (5:57, 13:57, 21:53), the only trolleybus there: a line of its own. The real one is a 2 that comes from Bartošova Čtvrť (13:15) and goes back there. Trips that end at Baťova nemocnice go to the depot; those from Školní (17:12, 17:28, 19:40) are 8s that run on. The 13:07 from náměstí Míru to Otrokovice and the 17:26 from Dlouhá to Bartošova Čtvrť are trolleybuses from Lesní Čtvrť (printed 16 and 13) that run on as 2.",
+   "sim": [
+    {
+     "name": "2 + 6",
+     "every": 12,
+     "legs": [
+      {
+       "fr": "Zlín, Bartošova Čtvrť",
+       "to": "Otrokovice, železniční stanice",
+       "lines": [
+        "002"
+       ],
+       "stops": [
+        "Zlín, Bartošova Čtvrť",
+        "Zlín, Zborovská",
+        "Zlín, Dukelská",
+        "Zlín, Baťova nemocnice",
+        "Zlín, Zálešná V",
+        "Zlín, Padělky IX",
+        "Zlín, Kúty",
+        "Zlín, Cigánov",
+        "Zlín, Dlouhá",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, poliklinika",
+        "Zlín, Zahradnická",
+        "Zlín, Prštné",
+        "Zlín, Podhoří, sídliště",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Louky, průmyslová zóna",
+        "Zlín, Louky, obchodní zóna",
+        "Zlín, Malenovice, cihelna",
+        "Zlín, Malenovice, pila",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Malenovice, sídliště",
+        "Zlín, Malenovice, u mlýna",
+        "Zlín, Malenovice, sklady",
+        "Zlín, Malenovice, ZPS",
+        "Zlín, Malenovice, obchodní zóna",
+        "Otrokovice, Trávníky",
+        "Otrokovice, Kvítkovice, Zlínská",
+        "Otrokovice, pošta",
+        "Otrokovice, železniční stanice"
+       ],
+       "rt": 43,
+       "at": [
+        "15:09"
+       ]
+      },
+      {
+       "fr": "Otrokovice, železniční stanice",
+       "to": "Zlín, Jižní Svahy, Kocanda",
+       "lines": [
+        "006"
+       ],
+       "stops": [
+        "Otrokovice, železniční stanice",
+        "Otrokovice, Dr. E. Beneše",
+        "Otrokovice, Kvítkovice, Zlínská",
+        "Otrokovice, Trávníky",
+        "Zlín, Malenovice, obchodní zóna",
+        "Zlín, Malenovice, ZPS",
+        "Zlín, Malenovice, sklady",
+        "Zlín, Malenovice, u mlýna",
+        "Zlín, Malenovice, sídliště",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Malenovice, pila",
+        "Zlín, Malenovice, cihelna",
+        "Zlín, Louky, obchodní zóna",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Louky, Růžová",
+        "Zlín, Podhoří, sídliště",
+        "Zlín, Prštné",
+        "Zlín, Zahradnická",
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, u zámku",
+        "Zlín, Čepkov",
+        "Zlín, Pod Babou",
+        "Zlín, Družstevní",
+        "Zlín, Slunečná",
+        "Zlín, Křiby",
+        "Zlín, Česká",
+        "Zlín, Valachův žleb",
+        "Zlín, Jižní Svahy, Kocanda"
+       ],
+       "rt": 41,
+       "at": [
+        "15:08"
+       ]
+      },
+      {
+       "fr": "Zlín, Valachův žleb",
+       "to": "Otrokovice, železniční stanice",
+       "lines": [
+        "006"
+       ],
+       "stops": [
+        "Zlín, Valachův žleb",
+        "Zlín, Česká",
+        "Zlín, Křiby",
+        "Zlín, Slunečná",
+        "Zlín, Družstevní",
+        "Zlín, Pod Babou",
+        "Zlín, Čepkov",
+        "Zlín, u zámku",
+        "Zlín, náměstí Práce",
+        "Zlín, poliklinika",
+        "Zlín, Zahradnická",
+        "Zlín, Prštné",
+        "Zlín, Podhoří, sídliště",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Louky, průmyslová zóna",
+        "Zlín, Louky, obchodní zóna",
+        "Zlín, Malenovice, cihelna",
+        "Zlín, Malenovice, pila",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Malenovice, sídliště",
+        "Zlín, Malenovice, u mlýna",
+        "Zlín, Malenovice, sklady",
+        "Zlín, Malenovice, ZPS",
+        "Zlín, Malenovice, obchodní zóna",
+        "Otrokovice, Trávníky",
+        "Otrokovice, Kvítkovice, Zlínská",
+        "Otrokovice, pošta",
+        "Otrokovice, železniční stanice"
+       ],
+       "rt": 39,
+       "at": [
+        "14:55"
+       ]
+      },
+      {
+       "fr": "Otrokovice, železniční stanice",
+       "to": "Zlín, Bartošova Čtvrť",
+       "lines": [
+        "002"
+       ],
+       "stops": [
+        "Otrokovice, železniční stanice",
+        "Otrokovice, Dr. E. Beneše",
+        "Otrokovice, Kvítkovice, Zlínská",
+        "Otrokovice, Trávníky",
+        "Zlín, Malenovice, obchodní zóna",
+        "Zlín, Malenovice, ZPS",
+        "Zlín, Malenovice, sklady",
+        "Zlín, Malenovice, u mlýna",
+        "Zlín, Malenovice, sídliště",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Malenovice, pila",
+        "Zlín, Malenovice, cihelna",
+        "Zlín, Louky, obchodní zóna",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Louky, Růžová",
+        "Zlín, Podhoří, sídliště",
+        "Zlín, Prštné",
+        "Zlín, Zahradnická",
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Dlouhá",
+        "Zlín, Cigánov",
+        "Zlín, Kúty",
+        "Zlín, Padělky IX",
+        "Zlín, Zálešná V",
+        "Zlín, Baťova nemocnice",
+        "Zlín, Dřevnická, škola",
+        "Zlín, Dukelská",
+        "Zlín, Zborovská",
+        "Zlín, Bartošova Čtvrť"
+       ],
+       "rt": 45,
+       "at": [
+        "15:14"
+       ]
+      }
+     ],
+     "why": "Bartošova Čtvrť – Otrokovice as 2, on to Jižní Svahy as 6, back to Otrokovice as 6 and to Bartošova Čtvrť as 2.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    },
+    {
+     "name": "2 průmyslový areál",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Otrokovice, železniční stanice",
+       "to": "Otrokovice, průmyslový areál",
+       "lines": [
+        "002"
+       ],
+       "stops": [
+        "Otrokovice, železniční stanice",
+        "Otrokovice, Dr. E. Beneše",
+        "Otrokovice, pošta",
+        "Otrokovice, poliklinika",
+        "Otrokovice, náměstí",
+        "Otrokovice, průmyslový areál"
+       ],
+       "rt": 8,
+       "at": [
+        "13:57"
+       ]
+      },
+      {
+       "fr": "Otrokovice, průmyslový areál",
+       "to": "Otrokovice, železniční stanice",
+       "lines": [
+        "002"
+       ],
+       "stops": [
+        "Otrokovice, průmyslový areál",
+        "Otrokovice, náměstí",
+        "Otrokovice, Havlíčkova",
+        "Otrokovice, železniční stanice"
+       ],
+       "rt": 8,
+       "at": [
+        "14:06"
+       ],
+       "lay": 1
+      }
+     ],
+     "why": "Railway station – průmyslový areál and back at the shift change. At 14:14 the real trolleybus goes on from the railway station as a 2.",
+     "window": [
+      "13:00",
+      "15:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "155": {
+   "core": [
+    "Otrokovice, železniční stanice",
+    "Otrokovice, náměstí",
+    "Otrokovice, Štěrkoviště"
+   ],
+   "note": "The trolleybuses of the Otrokovice town line 55 (railway station – Baťov – Štěrkoviště): the timetable prints them as 155, the vehicle shows 55. The real ones leave every 15 to 22 minutes until 15:02 and up to 40 apart later, here every 20. With the buses of 55, 56 and 70 the road has nine departures an hour each way, really eight in 14:00 – 16:00. Most of its real trolleybuses have a battery or a generator, so they can also run without the wire.",
+   "sim": [
+    {
+     "name": "155",
+     "every": 20,
+     "legs": [
+      {
+       "fr": "Otrokovice, železniční stanice",
+       "to": "Otrokovice, Štěrkoviště",
+       "lines": [
+        "155"
+       ],
+       "stops": [
+        "Otrokovice, železniční stanice",
+        "Otrokovice, Dr. E. Beneše",
+        "Otrokovice, pošta",
+        "Otrokovice, poliklinika",
+        "Otrokovice, náměstí",
+        "Otrokovice, Nadjezd",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, Baťov, Hurdisky",
+        "Otrokovice, Baťov, Společenský dům",
+        "Otrokovice, Baťov, autobusové nádraží",
+        "Otrokovice, Baťov, Zahradní",
+        "Otrokovice, Štěrkoviště"
+       ],
+       "rt": 15,
+       "at": [
+        "14:05"
+       ]
+      },
+      {
+       "fr": "Otrokovice, Štěrkoviště",
+       "to": "Otrokovice, železniční stanice",
+       "lines": [
+        "155"
+       ],
+       "stops": [
+        "Otrokovice, Štěrkoviště",
+        "Otrokovice, Baťov, autobusové nádraží",
+        "Otrokovice, Baťov, Společenský dům",
+        "Otrokovice, Baťov, Hurdisky",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, Nadjezd",
+        "Otrokovice, náměstí",
+        "Otrokovice, Havlíčkova",
+        "Otrokovice, železniční stanice"
+       ],
+       "rt": 12,
+       "at": [
+        "14:42"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:40",
+      "15:40"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "055": {
+   "core": [
+    "Otrokovice, železniční stanice",
+    "Otrokovice, náměstí",
+    "Otrokovice, Štěrkoviště"
+   ],
+   "note": "The buses of the Otrokovice town line 55 (railway station – Baťov – Štěrkoviště), beside its trolleybuses (155). The real buses leave at uneven minutes (railway station 14:11, 14:32, 14:55, 15:09, 15:25, 15:47, 15:54; three of them come from Kvítkovice), here every 20, set between 155, 70 and 56. The 55s that leave the railway station hourly at :14 to :17 are buses of 70, on its card; the road to Kvítkovice is on the card of 56. After 17:17 only the trolleybuses, the Kvítkovice buses and at 19:22 a 70 run. The 13:26 from průmyslový areál is the shift bus of 70.",
+   "sim": [
+    {
+     "name": "55",
+     "every": 20,
+     "legs": [
+      {
+       "fr": "Otrokovice, železniční stanice",
+       "to": "Otrokovice, Štěrkoviště",
+       "lines": [
+        "055"
+       ],
+       "stops": [
+        "Otrokovice, železniční stanice",
+        "Otrokovice, Dr. E. Beneše",
+        "Otrokovice, pošta",
+        "Otrokovice, poliklinika",
+        "Otrokovice, náměstí",
+        "Otrokovice, Nadjezd",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, Baťov, Hurdisky",
+        "Otrokovice, Baťov, Společenský dům",
+        "Otrokovice, Baťov, autobusové nádraží",
+        "Otrokovice, Baťov, Zahradní",
+        "Otrokovice, Štěrkoviště"
+       ],
+       "rt": 15,
+       "at": [
+        "14:12"
+       ],
+       "skip": [
+        "12:17",
+        "13:14",
+        "14:17",
+        "15:17",
+        "16:17",
+        "17:17",
+        "19:22"
+       ]
+      },
+      {
+       "fr": "Otrokovice, Štěrkoviště",
+       "to": "Otrokovice, železniční stanice",
+       "lines": [
+        "055"
+       ],
+       "stops": [
+        "Otrokovice, Štěrkoviště",
+        "Otrokovice, Baťov, autobusové nádraží",
+        "Otrokovice, Baťov, Společenský dům",
+        "Otrokovice, Baťov, Hurdisky",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, Nadjezd",
+        "Otrokovice, náměstí",
+        "Otrokovice, Havlíčkova",
+        "Otrokovice, železniční stanice"
+       ],
+       "rt": 12,
+       "at": [
+        "14:50"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "070": {
+   "core": [
+    "Zlín, Podvesná XVII",
+    "Zlín, náměstí Míru",
+    "Otrokovice, železniční stanice",
+    "Otrokovice, Štěrkoviště",
+    "Zlín, Baťova nemocnice, vozovna"
+   ],
+   "note": "Bus 70 Podvesná XVII – centre – Malenovice – Otrokovice, hourly. At Otrokovice railway station it runs on to Štěrkoviště (printed as 55, the passengers stay on), and goes back from there to Baťova nemocnice, vozovna. Not modelled: the two shift trips, 12:48 to průmyslový areál and 14:08 from Štěrkoviště by teplárna and pneumatikárna to Školní. The other afternoon 70s come from the depot or go there; one of them, 13:41 from Louky, runs on at Školní as 36 to Velíková, and the 19:13 from Otrokovice runs on as 38 to Příluky.",
+   "sim": [
+    {
+     "name": "70",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Zlín, Podvesná XVII",
+       "to": "Otrokovice, Štěrkoviště",
+       "lines": [
+        "070",
+        "055"
+       ],
+       "stops": [
+        "Zlín, Podvesná XVII",
+        "Zlín, Věžové domy",
+        "Zlín, Morýsovy domy",
+        "Zlín, Bratří Jaroňků",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, poliklinika",
+        "Zlín, Prštné",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Malenovice, u mlýna",
+        "Zlín, Malenovice, ZPS",
+        "Otrokovice, Trávníky",
+        "Otrokovice, Kvítkovice, Zlínská",
+        "Otrokovice, pošta",
+        "Otrokovice, železniční stanice",
+        "Otrokovice, Dr. E. Beneše",
+        "Otrokovice, pošta",
+        "Otrokovice, poliklinika",
+        "Otrokovice, náměstí",
+        "Otrokovice, Nadjezd",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, Baťov, Hurdisky",
+        "Otrokovice, Baťov, Společenský dům",
+        "Otrokovice, Baťov, autobusové nádraží",
+        "Otrokovice, Baťov, Zahradní",
+        "Otrokovice, Štěrkoviště"
+       ],
+       "rt": 45,
+       "core_to": "Otrokovice, železniční stanice",
+       "at": [
+        "14:47"
+       ]
+      },
+      {
+       "fr": "Otrokovice, Štěrkoviště",
+       "to": "Zlín, Baťova nemocnice, vozovna",
+       "lines": [
+        "070"
+       ],
+       "stops": [
+        "Otrokovice, Štěrkoviště",
+        "Otrokovice, Baťov, autobusové nádraží",
+        "Otrokovice, Baťov, Společenský dům",
+        "Otrokovice, Baťov, Hurdisky",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, Nadjezd",
+        "Otrokovice, náměstí",
+        "Otrokovice, Havlíčkova",
+        "Otrokovice, železniční stanice",
+        "Otrokovice, Dr. E. Beneše",
+        "Otrokovice, Kvítkovice, Zlínská",
+        "Otrokovice, Trávníky",
+        "Zlín, Malenovice, ZPS",
+        "Zlín, Malenovice, u mlýna",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Louky, křižovatka",
+        "Zlín, Prštné",
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, divadlo",
+        "Zlín, Bratří Jaroňků",
+        "Zlín, Morýsovy domy",
+        "Zlín, Věžové domy",
+        "Zlín, Baťova nemocnice, vozovna"
+       ],
+       "rt": 47,
+       "at": [
+        "14:34"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "056": {
+   "core": [
+    "Otrokovice, železniční stanice",
+    "Otrokovice, Baťov, Senior",
+    "Otrokovice, Štěrkoviště",
+    "Otrokovice, Kvítkovice, náves"
+   ],
+   "note": "Bus 56 from Otrokovice railway station by Baťov, Senior to Štěrkoviště, straight on to Kvítkovice, náves and back to the railway station, every 30 minutes with two buses. Between Štěrkoviště and Kvítkovice the real buses are printed as 56, 93 or 55. Four each way run between 13:08 and 15:17, about every 30 minutes, then none until 17:14: from Štěrkoviště 13:08, 14:00, 14:26, 14:58, 17:14, 17:54, 18:39, from Kvítkovice 13:34, 14:21, 14:48, 15:17, 17:32, 18:17, 18:57. By Senior there are two an afternoon, 14:39 and 15:39 from the railway station; only the 14:39 really goes on to Kvítkovice, the 15:39 is a trolleybus (printed 156) that ends at Štěrkoviště. The four printed as 93 (13:08, 14:26, back 14:21, 15:17) go by Trávníky, škola; here all do.",
+   "sim": [
+    {
+     "name": "56 + 93",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Otrokovice, železniční stanice",
+       "to": "Otrokovice, Kvítkovice, náves",
+       "lines": [
+        "056",
+        "156"
+       ],
+       "stops": [
+        "Otrokovice, železniční stanice",
+        "Otrokovice, Dr. E. Beneše",
+        "Otrokovice, pošta",
+        "Otrokovice, poliklinika",
+        "Otrokovice, náměstí",
+        "Otrokovice, Nadjezd",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, Baťov, Hurdisky",
+        "Otrokovice, Baťov, Společenský dům",
+        "Otrokovice, Baťov, Senior",
+        "Otrokovice, Baťov, Moravní",
+        "Otrokovice, Baťov, autobusové nádraží",
+        "Otrokovice, Baťov, Zahradní",
+        "Otrokovice, Štěrkoviště",
+        "Otrokovice, Baťov, autobusové nádraží",
+        "Otrokovice, Baťov, Společenský dům",
+        "Otrokovice, Baťov, Hurdisky",
+        "Otrokovice, U Dřevnice",
+        "Otrokovice, Nadjezd",
+        "Otrokovice, náměstí",
+        "Otrokovice, Havlíčkova",
+        "Otrokovice, železniční stanice",
+        "Otrokovice, Dr. E. Beneše",
+        "Otrokovice, Trávníky, škola",
+        "Otrokovice, Kvítkovice, Zlínská",
+        "Otrokovice, Kvítkovice, náves"
+       ],
+       "rt": 41,
+       "core_to": "Otrokovice, Štěrkoviště",
+       "at": [
+        "14:39"
+       ],
+       "via": [
+        "Otrokovice, Baťov, Senior"
+       ]
+      },
+      {
+       "fr": "Otrokovice, Kvítkovice, náves",
+       "to": "Otrokovice, železniční stanice",
+       "lines": [
+        "093",
+        "055"
+       ],
+       "stops": [
+        "Otrokovice, Kvítkovice, náves",
+        "Otrokovice, Kvítkovice, Zlínská",
+        "Otrokovice, Trávníky, škola",
+        "Otrokovice, Havlíčkova",
+        "Otrokovice, železniční stanice"
+       ],
+       "rt": 11,
+       "at": [
+        "14:21"
+       ],
+       "core_to": "Otrokovice, železniční stanice"
+      }
+     ],
+     "why": "One round: railway station – Baťov, Senior – Štěrkoviště – railway station – Kvítkovice – railway station.",
+     "window": [
+      "13:30",
+      "15:30"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "031": {
+   "core": [
+    "Zlín, poliklinika",
+    "Zlín, Školní",
+    "Zlín, Jaroslavice, točna",
+    "Zlín, Antonínova"
+   ],
+   "note": "Bus 31 poliklinika – Školní – Jaroslavice, back by náměstí Míru to Antonínova next to poliklinika, every 30 minutes. From Jaroslavice it leaves here a minute later than really (:09 and :39), so it has 2 minutes to turn. From poliklinika the real minutes are :23 and :53 before 15:00. The 13:05 and 13:30 from Podvesná XVII run on at Školní as 34.",
+   "sim": [
+    {
+     "name": "31",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Zlín, poliklinika",
+       "to": "Zlín, Jaroslavice, točna",
+       "lines": [
+        "031"
+       ],
+       "stops": [
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, divadlo",
+        "Zlín, Bratří Jaroňků",
+        "Zlín, Morýsovy domy",
+        "Zlín, Věžové domy",
+        "Zlín, Slínová",
+        "Zlín, Obeciny",
+        "Zlín, Jaroslavice, dolní konec",
+        "Zlín, Jaroslavice, náves",
+        "Zlín, Jaroslavice, požární zbrojnice",
+        "Zlín, Jaroslavice, točna"
+       ],
+       "rt": 19,
+       "at": [
+        "15:19"
+       ]
+      },
+      {
+       "fr": "Zlín, Jaroslavice, točna",
+       "to": "Zlín, Antonínova",
+       "lines": [
+        "031"
+       ],
+       "stops": [
+        "Zlín, Jaroslavice, točna",
+        "Zlín, Jaroslavice, požární zbrojnice",
+        "Zlín, Jaroslavice, náves",
+        "Zlín, Jaroslavice, dolní konec",
+        "Zlín, Obeciny",
+        "Zlín, Slínová",
+        "Zlín, Věžové domy",
+        "Zlín, Morýsovy domy",
+        "Zlín, Bratří Jaroňků",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Antonínova"
+       ],
+       "rt": 19,
+       "at": [
+        "15:40"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "032": {
+   "core": [
+    "Zlín, poliklinika",
+    "Zlín, Školní",
+    "Zlín, Kudlov, točna",
+    "Zlín, U Majáku, točna",
+    "Zlín, Antonínova"
+   ],
+   "note": "Bus 32 goes in turn to U Majáku and only to Kudlov, each every 40 minutes, so Kudlov has a bus every 20 minutes. To Kudlov it goes here always by náměstí Míru and Památník Tomáše Bati, as the real 13:19 and 14:39; the real 14:08 and 15:27 go straight and leave 8 minutes later, but reach Kudlov at the same time. After 15:47 the order changes. The 13:10 from náměstí Práce is a bus of 90 that runs on as 32.",
+   "sim": [
+    {
+     "name": "32",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Zlín, poliklinika",
+       "to": "Zlín, Antonínova",
+       "lines": [
+        "032"
+       ],
+       "stops": [
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Hradská",
+        "Zlín, Kudlov, dolní konec",
+        "Zlín, Kudlov, střed",
+        "Zlín, Kudlov, Výhledy",
+        "Zlín, Kudlov, u pomníku padlých",
+        "Zlín, Kudlov, točna",
+        "Zlín, Kudlov, tiskárna",
+        "Zlín, Lesní hřbitov",
+        "Zlín, U Majáku, točna",
+        "Zlín, U Majáku, Ke Křibům",
+        "Zlín, Lesní hřbitov",
+        "Zlín, Kudlov, tiskárna",
+        "Zlín, Kudlov, točna",
+        "Zlín, Kudlov, u pomníku padlých",
+        "Zlín, Kudlov, Výhledy",
+        "Zlín, Kudlov, střed",
+        "Zlín, Kudlov, dolní konec",
+        "Zlín, Hradská",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Antonínova"
+       ],
+       "rt": 44,
+       "core_to": "Zlín, U Majáku, točna",
+       "at": [
+        "15:08"
+       ]
+      },
+      {
+       "fr": "Zlín, poliklinika",
+       "to": "Zlín, Kudlov, točna",
+       "lines": [
+        "032"
+       ],
+       "stops": [
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, náměstí Míru",
+        "Zlín, Památník Tomáše Bati",
+        "Zlín, Školní",
+        "Zlín, Hradská",
+        "Zlín, Kudlov, dolní konec",
+        "Zlín, Kudlov, střed",
+        "Zlín, Kudlov, Výhledy",
+        "Zlín, Kudlov, u pomníku padlých",
+        "Zlín, Kudlov, točna"
+       ],
+       "rt": 22,
+       "at": [
+        "14:39"
+       ],
+       "notvia": [
+        "Zlín, U Majáku, točna"
+       ]
+      },
+      {
+       "fr": "Zlín, Kudlov, točna",
+       "to": "Zlín, Antonínova",
+       "lines": [
+        "032"
+       ],
+       "stops": [
+        "Zlín, Kudlov, točna",
+        "Zlín, Kudlov, u pomníku padlých",
+        "Zlín, Kudlov, Výhledy",
+        "Zlín, Kudlov, střed",
+        "Zlín, Kudlov, dolní konec",
+        "Zlín, Hradská",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Antonínova"
+       ],
+       "rt": 16,
+       "at": [
+        "15:15"
+       ],
+       "notvia": [
+        "Zlín, U Majáku, točna"
+       ]
+      }
+     ],
+     "why": "First to U Majáku and back, then to Kudlov and back.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "033": {
+   "core": [
+    "Zlín, Zlínské Paseky, točna",
+    "Zlín, Školní",
+    "Zlín, Bartošova Čtvrť, zdravotní škola"
+   ],
+   "note": "Bus 33 Zlínské Paseky – Čepkov – Školní – Podvesná – Bartošova Čtvrť, zdravotní škola, every 15 minutes from 12:56 to 16:56, then every 20. From zdravotní škola it leaves here a minute or two earlier than really, so it has 2 minutes to turn at Zlínské Paseky.",
+   "sim": [
+    {
+     "name": "33",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Zlín, Zlínské Paseky, točna",
+       "to": "Zlín, Bartošova Čtvrť, zdravotní škola",
+       "lines": [
+        "033"
+       ],
+       "stops": [
+        "Zlín, Zlínské Paseky, točna",
+        "Zlín, Zlínské Paseky, hřiště",
+        "Zlín, Pasecká",
+        "Zlín, Klabalská I",
+        "Zlín, Na Drahách",
+        "Zlín, Mokrá II",
+        "Zlín, Mokrá I",
+        "Zlín, Pod Babou",
+        "Zlín, Čepkov",
+        "Zlín, u zámku",
+        "Zlín, Školní",
+        "Zlín, Dlouhá",
+        "Zlín, Benešovo nábřeží",
+        "Zlín, U Splavu",
+        "Zlín, Podvesná VI",
+        "Zlín, Podvesná X",
+        "Zlín, Broučkova",
+        "Zlín, M. Knesla",
+        "Zlín, Bartošova Čtvrť, zdravotní škola"
+       ],
+       "rt": 26,
+       "at": [
+        "15:11"
+       ]
+      },
+      {
+       "fr": "Zlín, Bartošova Čtvrť, zdravotní škola",
+       "to": "Zlín, Zlínské Paseky, točna",
+       "lines": [
+        "033"
+       ],
+       "stops": [
+        "Zlín, Bartošova Čtvrť, zdravotní škola",
+        "Zlín, M. Knesla",
+        "Zlín, Broučkova",
+        "Zlín, Podvesná X",
+        "Zlín, Podvesná VI",
+        "Zlín, U Splavu",
+        "Zlín, Benešovo nábřeží",
+        "Zlín, Dlouhá",
+        "Zlín, náměstí Míru",
+        "Zlín, u zámku",
+        "Zlín, Čepkov",
+        "Zlín, Pod Babou",
+        "Zlín, K Pasekám",
+        "Zlín, Pasecká",
+        "Zlín, Zlínské Paseky, hřiště",
+        "Zlín, Zlínské Paseky, točna"
+       ],
+       "rt": 22,
+       "at": [
+        "15:47"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "034": {
+   "core": [
+    "Zlín, poliklinika",
+    "Zlín, Školní",
+    "Zlín, Lešná, zoo",
+    "Zlín, Antonínova"
+   ],
+   "note": "Bus 34, the zoo line: one round poliklinika – Vršava – Kostelec – Lešná zoo – Štípa – Vršava – náměstí Míru – Antonínova, every 30 minutes from 13:15 to 16:40. It takes turns with 36 and with trolleybus 4: one of the three leaves Školní for Vršava every 10 minutes. From 15:34 the real ones end at náměstí Míru and run on to the depot (printed 35 and 70). The 13:15 and 13:40 start at Školní: they are buses of 31 that run on.",
+   "sim": [
+    {
+     "name": "34",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Zlín, poliklinika",
+       "to": "Zlín, Antonínova",
+       "lines": [
+        "034"
+       ],
+       "stops": [
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Dlouhá",
+        "Zlín, Cigánov",
+        "Zlín, Padělky I",
+        "Zlín, Vysoká mez",
+        "Zlín, Burešov",
+        "Zlín, Vršava, Januštice-tenisové kurty",
+        "Zlín, Vršava",
+        "Zlín, Kostelec-Lázně, Zlínská",
+        "Zlín, Kostelec, u pomníku TGM",
+        "Zlín, Kostelec, střed",
+        "Zlín, Kostelec, garáže",
+        "Zlín, Lešná, zoo",
+        "Zlín, Štípa, U Kapličky",
+        "Zlín, Štípa, u potoka",
+        "Zlín, Štípa, škola",
+        "Zlín, Kostelec, U Řadovek",
+        "Zlín, Kostelec-Lázně, Štípská",
+        "Zlín, Vršava",
+        "Zlín, Vršava, Januštice-tenisové kurty",
+        "Zlín, Burešov",
+        "Zlín, Vysoká mez",
+        "Zlín, Padělky I",
+        "Zlín, Cigánov",
+        "Zlín, Dlouhá",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Antonínova"
+       ],
+       "rt": 50,
+       "at": [
+        "15:06"
+       ],
+       "core_to": "Zlín, náměstí Míru"
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "035": {
+   "core": [
+    "Zlín, poliklinika",
+    "Zlín, Školní",
+    "Zlín, Velíková, točna",
+    "Zlín, Antonínova"
+   ],
+   "note": "36 is the way out from poliklinika by Lešná zoo and Štípa to Velíková, 35 the way back by Vršava to Antonínova next to poliklinika, every 30 minutes from 13:50 to 16:35. At other times 46 goes round Velíková, Štípa and Kostelec instead. The 13:50 and 14:20 start at Školní; the 13:50 is a bus of 70 from Louky that runs on. The 16:05 from Velíková runs on at Školní to the depot.",
+   "sim": [
+    {
+     "name": "36 + 35",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Zlín, poliklinika",
+       "to": "Zlín, Velíková, točna",
+       "lines": [
+        "036"
+       ],
+       "stops": [
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Dlouhá",
+        "Zlín, Cigánov",
+        "Zlín, Padělky I",
+        "Zlín, Vysoká mez",
+        "Zlín, Burešov",
+        "Zlín, Vršava, Januštice-tenisové kurty",
+        "Zlín, Vršava",
+        "Zlín, Kostelec-Lázně, Zlínská",
+        "Zlín, Kostelec, u pomníku TGM",
+        "Zlín, Kostelec, střed",
+        "Zlín, Kostelec, garáže",
+        "Zlín, Lešná, zoo",
+        "Zlín, Kostelec, hřbitov",
+        "Zlín, Štípa, Mariánské náměstí",
+        "Zlín, Štípa, škola",
+        "Zlín, Štípa, družstvo",
+        "Zlín, Štípa, U Obrázku",
+        "Zlín, Štípa, na vyhlídce",
+        "Zlín, Velíková, Dolní konec",
+        "Zlín, Velíková, střed",
+        "Zlín, Velíková, točna"
+       ],
+       "rt": 37,
+       "at": [
+        "15:14"
+       ]
+      },
+      {
+       "fr": "Zlín, Velíková, točna",
+       "to": "Zlín, Antonínova",
+       "lines": [
+        "035"
+       ],
+       "stops": [
+        "Zlín, Velíková, točna",
+        "Zlín, Velíková, střed",
+        "Zlín, Velíková, Dolní konec",
+        "Zlín, Štípa, na vyhlídce",
+        "Zlín, Štípa, U Obrázku",
+        "Zlín, Štípa, družstvo",
+        "Zlín, Štípa, škola",
+        "Zlín, Kostelec, U Řadovek",
+        "Zlín, Kostelec-Lázně, Štípská",
+        "Zlín, Vršava",
+        "Zlín, Vršava, Januštice-tenisové kurty",
+        "Zlín, Burešov",
+        "Zlín, Vysoká mez",
+        "Zlín, Padělky I",
+        "Zlín, Cigánov",
+        "Zlín, Dlouhá",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Antonínova"
+       ],
+       "rt": 32,
+       "at": [
+        "15:35"
+       ]
+      }
+     ],
+     "why": "Out as 36, back as 35.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "038": {
+   "core": [
+    "Zlín, Příluky, Za Kapličkou",
+    "Zlín, poliklinika",
+    "Zlín, Baťova nemocnice, vozovna"
+   ],
+   "note": "Bus 38 from Příluky, Za Kapličkou round the centre to Baťova nemocnice, vozovna; the next bus starts at Podvesná XVI beside it and goes round the centre to Příluky. Every 30 minutes until 17:18. From Podvesná XVI it leaves here a minute earlier than really, so it has 2 minutes to turn at Příluky. After that only single trips, most of them to the depot; the 19:29 from poliklinika is a bus of 70 that runs on.",
+   "sim": [
+    {
+     "name": "38",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Zlín, Příluky, Za Kapličkou",
+       "to": "Zlín, Baťova nemocnice, vozovna",
+       "lines": [
+        "038"
+       ],
+       "stops": [
+        "Zlín, Příluky, Za Kapličkou",
+        "Zlín, Příluky, Pekárenská",
+        "Zlín, Žabárna",
+        "Zlín, Baťova nemocnice, pohotovost",
+        "Zlín, Podvesná XVI",
+        "Zlín, Podvesná XII",
+        "Zlín, Podvesná VI",
+        "Zlín, Díly II",
+        "Zlín, Lešetín I",
+        "Zlín, Vodní",
+        "Zlín, u zámku",
+        "Zlín, střed",
+        "Zlín, Dvacátá",
+        "Zlín, J. A. Bati",
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Dlouhá",
+        "Zlín, Lešetín I",
+        "Zlín, Díly II",
+        "Zlín, Podvesná X",
+        "Zlín, Baťova nemocnice, vozovna"
+       ],
+       "rt": 37,
+       "at": [
+        "15:18"
+       ]
+      },
+      {
+       "fr": "Zlín, Podvesná XVI",
+       "to": "Zlín, Příluky, Za Kapličkou",
+       "lines": [
+        "038"
+       ],
+       "stops": [
+        "Zlín, Podvesná XVI",
+        "Zlín, Podvesná XII",
+        "Zlín, Podvesná VI",
+        "Zlín, Díly II",
+        "Zlín, Lešetín I",
+        "Zlín, Vodní",
+        "Zlín, u zámku",
+        "Zlín, střed",
+        "Zlín, Dvacátá",
+        "Zlín, J. A. Bati",
+        "Zlín, poliklinika",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Dlouhá",
+        "Zlín, Lešetín I",
+        "Zlín, Díly II",
+        "Zlín, Podvesná X",
+        "Zlín, Baťova nemocnice, vozovna",
+        "Zlín, Baťova nemocnice, pohotovost",
+        "Zlín, Žabárna",
+        "Zlín, Příluky, Pekárenská",
+        "Zlín, Příluky, Za Kapličkou"
+       ],
+       "rt": 37,
+       "at": [
+        "15:09"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "052": {
+   "core": [
+    "Zlín, Chlum",
+    "Zlín, Malenovice, točna",
+    "Zlín, Malenovice, křižovatka",
+    "Zlín, Malenovice, Centro",
+    "Zlín, Salaš, točna"
+   ],
+   "note": "The Malenovice buses 51, 52 and 53 are two buses that change number on the way: 51 through Malenovice, 52 to Tečovice, Lhotka and Chlum, 53 to Salaš. 51 runs on as 52 or 53, and 53 as 52, in the minute it comes; at Malenovice, točna the same bus goes on from 52 as 51 a minute later. Each bus needs 80 minutes for its round, so Chlum has a bus every 40 minutes, Salaš every 80. From Chlum they leave here a minute later than really. After 16:00 51 turns at Malenovice, sklady instead of Centro. The 18:27 from Chlum runs on at Malenovice, křižovatka as 70 to the depot.",
+   "sim": [
+    {
+     "name": "51 + 52",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Zlín, Malenovice, Centro",
+       "to": "Zlín, Chlum",
+       "lines": [
+        "051",
+        "052"
+       ],
+       "stops": [
+        "Zlín, Malenovice, Centro",
+        "Zlín, Malenovice, ZPS",
+        "Zlín, Malenovice, sklady",
+        "Zlín, Malenovice, Mlýnská",
+        "Zlín, Malenovice, hřiště",
+        "Zlín, Malenovice, Jaroslava Staši",
+        "Zlín, Malenovice, Masarykova",
+        "Zlín, Malenovice, točna",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Malenovice, Tečovská",
+        "Tečovice, malenovská",
+        "Tečovice, střed",
+        "Tečovice, rozcestí Lhotka",
+        "Zlín, Lhotka",
+        "Zlín, Chlum"
+       ],
+       "rt": 21,
+       "core_to": "Zlín, Malenovice, křižovatka",
+       "at": [
+        "14:35"
+       ]
+      },
+      {
+       "fr": "Zlín, Chlum",
+       "to": "Zlín, Malenovice, Centro",
+       "lines": [
+        "052",
+        "051"
+       ],
+       "stops": [
+        "Zlín, Chlum",
+        "Zlín, Lhotka",
+        "Tečovice, rozcestí Lhotka",
+        "Tečovice, střed",
+        "Tečovice, malenovská",
+        "Zlín, Malenovice, Tečovská",
+        "Zlín, Malenovice, točna",
+        "Zlín, Malenovice, Jaroslava Staši",
+        "Zlín, Malenovice, Jarolímkovo náměstí",
+        "Zlín, Malenovice, 1. máje",
+        "Zlín, Malenovice, Kamenec I",
+        "Zlín, Malenovice, Kamenec II",
+        "Zlín, Malenovice, Pionýrů",
+        "Zlín, Malenovice, Zabrání",
+        "Zlín, Malenovice, Sokolovská",
+        "Zlín, Malenovice, hřiště",
+        "Zlín, Malenovice, Tyršova",
+        "Zlín, Malenovice, hřbitov",
+        "Zlín, Malenovice, obchodní zóna",
+        "Zlín, Malenovice, Centro"
+       ],
+       "rt": 26,
+       "core_to": "Zlín, Malenovice, točna",
+       "at": [
+        "14:58"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    },
+    {
+     "name": "51 + 53 + 52",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Zlín, Malenovice, Centro",
+       "to": "Zlín, Chlum",
+       "lines": [
+        "051",
+        "053",
+        "052"
+       ],
+       "stops": [
+        "Zlín, Malenovice, Centro",
+        "Zlín, Malenovice, ZPS",
+        "Zlín, Malenovice, sklady",
+        "Zlín, Malenovice, Mlýnská",
+        "Zlín, Malenovice, hřiště",
+        "Zlín, Malenovice, Jaroslava Staši",
+        "Zlín, Malenovice, Masarykova",
+        "Zlín, Malenovice, točna",
+        "Zlín, Malenovice, škola",
+        "Zlín, Malenovice, Karlov",
+        "Zlín, Salaš, točna",
+        "Zlín, Salaš, zastávka",
+        "Zlín, Malenovice, nad Prohledem",
+        "Zlín, Malenovice, Karlov",
+        "Zlín, Malenovice, škola",
+        "Zlín, Malenovice, Masarykova",
+        "Zlín, Malenovice, točna",
+        "Zlín, Malenovice, křižovatka",
+        "Zlín, Malenovice, Tečovská",
+        "Tečovice, malenovská",
+        "Tečovice, střed",
+        "Tečovice, rozcestí Lhotka",
+        "Zlín, Lhotka",
+        "Zlín, Chlum"
+       ],
+       "rt": 38,
+       "core_to": "Zlín, Malenovice, škola",
+       "at": [
+        "14:58"
+       ]
+      },
+      {
+       "fr": "Zlín, Chlum",
+       "to": "Zlín, Malenovice, Centro",
+       "lines": [
+        "052",
+        "051"
+       ],
+       "stops": [
+        "Zlín, Chlum",
+        "Zlín, Lhotka",
+        "Tečovice, rozcestí Lhotka",
+        "Tečovice, střed",
+        "Tečovice, malenovská",
+        "Zlín, Malenovice, Tečovská",
+        "Zlín, Malenovice, točna",
+        "Zlín, Malenovice, Jaroslava Staši",
+        "Zlín, Malenovice, Jarolímkovo náměstí",
+        "Zlín, Malenovice, 1. máje",
+        "Zlín, Malenovice, Kamenec I",
+        "Zlín, Malenovice, Kamenec II",
+        "Zlín, Malenovice, Pionýrů",
+        "Zlín, Malenovice, Zabrání",
+        "Zlín, Malenovice, Sokolovská",
+        "Zlín, Malenovice, hřiště",
+        "Zlín, Malenovice, Tyršova",
+        "Zlín, Malenovice, hřbitov",
+        "Zlín, Malenovice, obchodní zóna",
+        "Zlín, Malenovice, Centro"
+       ],
+       "rt": 26,
+       "core_to": "Zlín, Malenovice, točna",
+       "at": [
+        "15:38"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "090": {
+   "core": [
+    "Zlín, Univerzitní park",
+    "Zlín, Lužkovice, Na Gruntech",
+    "Želechovice nad Dřevnicí, točna u školy",
+    "Zlín, Sportovní hala"
+   ],
+   "note": "Bus 90 Sportovní hala – Lužkovice – Na Gruntech – Želechovice, točna u školy, three trips each way with one bus, exactly the real minutes. The 13:08 from Univerzitní park runs on at náměstí Práce as 32, the 17:11 goes to the depot.",
+   "sim": [
+    {
+     "name": "90",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Zlín, Univerzitní park",
+       "to": "Želechovice nad Dřevnicí, točna u školy",
+       "lines": [
+        "090"
+       ],
+       "stops": [
+        "Zlín, Univerzitní park",
+        "Zlín, náměstí Práce",
+        "Zlín, Školní",
+        "Zlín, Slovenská",
+        "Zlín, Prostřední",
+        "Zlín, Spojovací",
+        "Zlín, Příční",
+        "Zlín, Slínová",
+        "Zlín, Obeciny",
+        "Zlín, Přílucká",
+        "Zlín, Pančava-Gemini",
+        "Zlín, Příluky, nová zastávka",
+        "Zlín, Příluky, Cecilka",
+        "Zlín, Lužkovice, Kosov",
+        "Zlín, Lužkovice, Pod Jurým",
+        "Zlín, Lužkovice, průmyslová zóna-točna",
+        "Zlín, Lužkovice, Hvozdenská",
+        "Zlín, Lužkovice, Zádědina",
+        "Zlín, Lužkovice, Na Gruntech",
+        "Želechovice nad Dřevnicí, křižovatka",
+        "Želechovice nad Dřevnicí, Příční",
+        "Želechovice nad Dřevnicí, střed",
+        "Želechovice nad Dřevnicí, točna u školy"
+       ],
+       "rt": 30,
+       "at": [
+        "12:33",
+        "13:45",
+        "16:02"
+       ]
+      },
+      {
+       "fr": "Želechovice nad Dřevnicí, točna u školy",
+       "to": "Zlín, Sportovní hala",
+       "lines": [
+        "090"
+       ],
+       "stops": [
+        "Želechovice nad Dřevnicí, točna u školy",
+        "Zlín, Lužkovice, Na Gruntech",
+        "Zlín, Lužkovice, Hvozdenská",
+        "Zlín, Lužkovice, průmyslová zóna-točna",
+        "Zlín, Lužkovice, Pod Jurým",
+        "Zlín, Lužkovice, Kosov",
+        "Zlín, Příluky, Cecilka",
+        "Zlín, Příluky, hřiště",
+        "Zlín, Příluky, nová zastávka",
+        "Zlín, Pančava-Gemini",
+        "Zlín, Přílucká",
+        "Zlín, Obeciny",
+        "Zlín, Slínová",
+        "Zlín, Příční",
+        "Zlín, Spojovací",
+        "Zlín, Prostřední",
+        "Zlín, Slovenská",
+        "Zlín, náměstí Míru",
+        "Zlín, náměstí Práce",
+        "Zlín, Univerzitní park",
+        "Zlín, Sportovní hala"
+       ],
+       "rt": 30,
+       "at": [
+        "13:04",
+        "14:15",
+        "16:34"
+       ],
+       "lay": 0
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "006": {
+   "core": [],
+   "note": "On the card of 2.",
+   "sim": [],
+   "anchor": "14:30"
+  },
+  "008": {
+   "core": [],
+   "note": "On the card of 7.",
+   "sim": [],
+   "anchor": "14:30"
+  },
+  "005": {
+   "core": [],
+   "note": "On the card of 4.",
+   "sim": [],
+   "anchor": "14:30"
+  },
+  "036": {
+   "core": [],
+   "note": "On the card of 35.",
+   "sim": [],
+   "anchor": "14:30"
+  },
+  "051": {
+   "core": [],
+   "note": "On the card of 52.",
+   "sim": [],
+   "anchor": "14:30"
+  },
+  "053": {
+   "core": [],
+   "note": "On the card of 52.",
+   "sim": [],
+   "anchor": "14:30"
+  },
+  "093": {
+   "core": [],
+   "note": "On the card of 56.",
+   "sim": [],
+   "anchor": "14:30"
+  },
+  "156": {
+   "core": [],
+   "note": "On the card of 56.",
+   "sim": [],
+   "anchor": "14:30"
+  }
+ },
+ "unmodelled": {
+  "046": "The round Velíková – Štípa – Kostelec – Velíková, every 30 minutes until 13:36 and every 40 from 17:10, when 36 and 35 do not run. Every stop is on 4 or on 36 + 35.",
+  "091": "Single trips by Příluky and Jaroslavice: 13:46 from Dřevnická, škola to Příluky, and 18:58 and 19:48 from Příluky, Za Kapličkou to the depot. Every stop is on 1, 2, 11, 12, 31 or 38.",
+  "092": "The school bus Podhoří, škola – Prštné – Louky (13:15, 14:05, 15:20); the 13:36 and 14:36 from Louky, točna run on as 70 to Školní and to the depot. Every stop but Podhoří, škola is on 3, 4, 10 or 16.",
+  "099": "Early-morning and late-evening trolleybuses, no trip between 12:00 and 20:00. Every stop is on 2 + 6, 7 + 8, 10 + 9 or 155.",
+  "057": "Two late-evening trips Otrokovice – Bělov (22:06, back 22:22)."
+ },
+ "coverage_exceptions": {
+  "Zlín, Podhoří, škola": "School trips only: trolleybus 5 from Podhoří at 13:13 and 15:18, which meets the school bus 92 there, and 92 at 14:05.",
+  "Otrokovice, teplárna": "One afternoon trip, the shift bus 70 from Štěrkoviště at 14:08. The regional lines 155 Otrokovice (on Kroměřížsko) and 385 + 185 (on Uherskohradišťsko) stop there.",
+  "Otrokovice, pneumatikárna": "One afternoon trip, the shift bus 70 from Štěrkoviště at 14:08. The regional lines 155 Otrokovice (on Kroměřížsko) and 385 + 185 (on Uherskohradišťsko) stop there."
+ },
+ "owner_checks": [
+  [
+   "002",
+   "2 and 6 are one line, 16 trolleybuses, which change from one to the other at Otrokovice. One or two of the real trolleybuses do this each day.",
+   "Two lines with the same values, 9 + 8 trolleybuses."
+  ],
+  [
+   "009",
+   "The round by Baťova nemocnice (13:52, 14:28, 15:39) has its own line, so 9 needs two lines, 11 values and 5 trolleybuses. All slots are within 2 minutes of the real ones.",
+   "One line 10 + 9 every 12 minutes (poliklinika :06, Středová :03), 2 values and 4 trolleybuses, without the round; all its stops are on 7 + 8 and 10 + 9."
+  ],
+  [
+   "010",
+   "Every 18 minutes, within a minute of the real 14:05, 14:23, 14:42, 14:59, 15:16 and 15:36 from Malenovice.",
+   "These six times every 120 minutes, also 3 trolleybuses."
+  ],
+  [
+   "004",
+   "The long and the short round are one line with 4 trolleybuses, 10 to 12 minutes at Podhoří after each round.",
+   "Two lines with the same values, 3 + 2 trolleybuses."
+  ],
+  [
+   "003",
+   "3 and 15 are two lines with 2 trolleybuses each, on the minutes of 15:00 – 17:00. The same real trolleybuses run both; from 13:20 to 15:05 they go from one to the other at Lesní Čtvrť in a minute.",
+   "One line 3 + 15 on those earlier minutes, 3 trolleybuses, but with only 1 minute to turn at Lesní Čtvrť and at Louky; with 2 minutes it needs 6."
+  ],
+  [
+   "013",
+   "Every 60 minutes, set in the middle between 3 and 15 at Lesní Čtvrť. The real ones of 13:30 – 15:30 are three each way: poliklinika 13:53, 14:47, 15:18, Lesní Čtvrť 13:40, 14:10, 15:05.",
+   "Without it, one trolleybus less; every stop is on 3, 15 or 10 + 9."
+  ],
+  [
+   "014",
+   "Every 24 minutes, five each way in two hours, as 14 and 16 run in turn from 14:09 to 16:18; between 15:00 and 17:00 the real 14 has six each way, when 16 has fewer.",
+   "Středová 15:09, 15:33, 15:57, 16:12, 16:27, 16:58 and Filmové Ateliéry 15:06, 15:30, 15:54, 16:18, 16:33, 16:48 every 120 minutes, 4 trolleybuses."
+  ],
+  [
+   "001",
+   "Every 60 minutes: right for the hours when 1, 11, 12 and 90 together leave every 12 minutes. The real 14:16 from Příluky is 12 minutes earlier than here, the 16:33 5 minutes later; from 17:03 the real 1 runs more often.",
+   "The real 17:03, 17:33, 17:48 and back 16:33, 17:35, 17:55 every 120 minutes, 3 trolleybuses."
+  ],
+  [
+   "011",
+   "Two of three go to Na Gruntech and one to průmyslová zóna, every hour the same way. The real ones change the order, so the 14:09 to průmyslová zóna goes to Na Gruntech here.",
+   "All three to Na Gruntech, one line with two rows, also 3 trolleybuses."
+  ],
+  [
+   "012",
+   "All turn at křižovatka; the real 14:21 goes on to točna u školy. The 13:18 and the 13:41 back are 3 and 6 minutes off, the 16:32 and 16:56 11 and 9.",
+   "All to točna u školy, leaving there at :43 at once, also one trolleybus."
+  ],
+  [
+   "155",
+   "Every 20 minutes; the real trolleybuses of 13:40 – 15:40 are up to 7 minutes off.",
+   "Their six times each way every 120 minutes, 3 trolleybuses."
+  ],
+  [
+   "055",
+   "Every 20 minutes; the real buses of 14:00 – 16:00 are up to 8 minutes off, and one of them from the railway station more than here.",
+   "The times of 13:10 – 15:10, six each way, every 120 minutes, 3 buses."
+  ],
+  [
+   "056",
+   "Every 30 minutes, as the Kvítkovice buses run between 13:08 and 15:17: exact at 14:39 from the railway station and 14:21 from Kvítkovice, the others there up to 13 minutes off. By Baťov, Senior there are four between 14:00 and 16:00, really two.",
+   "The Kvítkovice buses exactly, every 480 minutes with seven times each way, 2 buses, and one more bus for Baťov, Senior."
+  ],
+  [
+   "032",
+   "To Kudlov always by náměstí Míru and Památník Tomáše Bati, so that stop has a bus.",
+   "Straight, from poliklinika at :08 every 40 minutes, also 3 buses; then Památník Tomáše Bati has no bus."
+  ]
+ ],
+ "network_state": [
+  [
+   "in",
+   "Timetables valid from 13 December 2026",
+   "Every line runs its regular timetable."
+  ]
+ ]
+}

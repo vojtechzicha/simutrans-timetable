@@ -1,0 +1,181 @@
+# Simplify check, slovacko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 7)
+2. SWITCH: 11 Simutrans lines change number; each must be a through join
+   360 360 + 361: 360 / 361
+   385 385 + 185: 185 / 385
+   382 382 + 381: 381 / 382
+   382 382 + 185: 185 / 382 / 385
+   351 351 + 356: 351 / 356
+   353 353 + 351: 351 / 353
+   346 346 + 353: 346 / 353
+   323 323 + 322: 322 / 323
+   333 333 + 343: 333 / 343
+   333 333 + 343 Nivnice: 333 / 343
+   800801 Coach 59 + 801: 000059 / 800801
+
+3-4. TRIPS and RATE of the public lines that changed (47): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   000260   real   0 |   0 →   0 |   0 |   0 →   0 |   2 →   0
+   000391   real   2 |   1 →   1 |   1 |   1 →   1 |   2 →   2
+   175      real   0 |   0 →   0 |   0 |   0 →   0 |   2 →   0
+   180      real  23 |  10 →   6 |  21 |  20 →  21 |  32 →  32
+   181      real   4 |   4 →   4 |   4 |   4 →   4 |   4 →   4
+   185      real  19 |   6 →   5 |  10 |   5 →   8 |   6 →  18
+   320      real  16 |   8 →   3 |   9 |   8 →   9 |   8 →  16
+   321      real   8 |   5 →   3 |   5 |   5 →   5 |   5 →  16
+   322      real   1 |   1 →   1 |   1 |   1 →   1 |   1 →   1
+   323      real   3 |   2 →   3 |   3 |   2 →   3 |   2 →   3
+   330      real  16 |   9 →   7 |   8 |   9 →   7 |   9 →  18
+   331      real  10 |   5 →   3 |   7 |   5 →   7 |   5 →  12
+   333      real   7 |   3 →   2 |   4 |   2 →   4 |   3 →   9
+   340      real  17 |  10 →   5 |  12 |  11 →  12 |  10 →  24
+   341      real   3 |   2 →   3 |   3 |   2 →   3 |   2 →   4
+   342      real   9 |   4 →   3 |   5 |   4 →   5 |   4 →  11
+   343      real   6 |   2 →   3 |   3 |   2 →   3 |   2 →   9
+   345      real  12 |   6 →   4 |   7 |   6 →   7 |   6 →  12
+   350      real   4 |   2 →   3 |   3 |   2 →   3 |   2 →   4
+   351      real  24 |  11 →  12 |  16 |  11 →  15 |  12 →  23
+   352      real  11 |   2 →   1 |   5 |   2 →   5 |   2 →  12
+   353      real  22 |   9 →   7 |  10 |   7 →   9 |  18 →  22
+   355      real  17 |   4 →   5 |  10 |   9 →  10 |  16 →  18
+   356      real  21 |   7 →  10 |  16 |   8 →  16 |   6 →  23
+   360      real   6 |   2 →   1 |   3 |   2 →   3 |   2 →   3
+   361      real  21 |   7 →  10 |  13 |  16 →  13 |  25 →  21
+   365      real  24 |   9 →   6 |  14 |  16 →  14 |  24 →  24
+   366      real  18 |  11 →   5 |  13 |  14 →  13 |  24 →  26
+   374      real  22 |  13 →  10 |  16 |  15 →  16 |  32 →  28
+   375      real  14 |   5 →   3 |   8 |   8 →   8 |  16 →  16
+   376      real  13 |   6 →   4 |   6 |   6 →   6 |   6 →  12
+   377      real  12 |   4 →   2 |   8 |   7 →   8 |  16 →  16
+   380      real  10 |   4 →   2 |   7 |   6 →   7 |  16 →  12
+   381      real   8 |   1 →   2 |   5 |   1 →   3 |   1 →   8
+   382      real   5 |   2 →   5 |   5 |   2 →   5 |   2 →   6
+   385      real  12 |   4 →   1 |   2 |   4 →   2 |   4 →   4
+   390      real  15 |   9 →   2 |   7 |   9 →   7 |   9 →   8   THIN
+   391      real  11 |   6 →   2 |   7 |   6 →   7 |   6 →  11
+   395      real  16 |   9 →   8 |  12 |   9 →  11 |   9 →  18
+   397      real  17 |  11 →   7 |   8 |  11 →   8 |  11 →  17
+   805301   real  28 |  26 →  26 |  28 |  27 →  27 |  32 →  32
+   805303   real  29 |  25 →  25 |  29 |  29 →  29 |  32 →  32
+   805304   real  25 |  24 →  24 |  25 |  23 →  23 |  32 →  32
+   805305   real  32 |  32 →  32 |  32 |  32 →  32 |  32 →  32
+   805306   real  31 |  31 →  31 |  31 |  31 →  31 |  32 →  32
+   900      real  21 |   8 →   7 |  10 |   9 →  10 |   8 →  20
+   956      real  15 |   7 →   3 |   9 |  10 →   9 |  16 →  24
+
+LOST trips (had a slot, now none within 10 min or cut short): 87
+   180/39 Uherské Hradiště, autobusové nádraží 16:25 → Zlín, autobusové nádraží 17:12: nearest slot 15 min off
+   185/35 Bílovice 13:20 → Otrokovice, Baťov, autobusové nádraží 13:47: nearest slot 33 min off
+   185/34 Otrokovice, Baťov, autobusové nádraží 14:15 → Bílovice 14:47: nearest slot 19 min off
+   185/22 Otrokovice, Baťov, autobusové nádraží 17:05 → Uherské Hradiště, autobusové nádraží 17:55: nearest slot 35 min off
+   320/32 Uherský Brod, Havřice 17:05 → Uherský Brod, Újezdec, železniční stanice 17:25: nearest slot 20 min off
+   321/22 Uherský Brod, dopravní terminál 15:05 → Uherský Brod, dopravní terminál 15:22: no slot
+   321/26 Uherský Brod, dopravní terminál 16:15 → Uherský Brod, dopravní terminál 16:34: no slot
+   330/27 Uherský Brod, dopravní terminál 13:45 → Vyškovec 14:25: nearest slot 13 min off
+   330/30 Vyškovec 14:30 → Uherský Brod, dopravní terminál 15:13: nearest slot 19 min off
+   330/34 Vyškovec 15:54 → Uherský Brod, dopravní terminál 16:35: nearest slot 23 min off
+   330/35 Starý Hrozenkov, kulturní dům 17:50 → Vyškovec 17:56: nearest slot 11 min off
+   330/40 Vápenice, Obecní úřad 18:15 → Uherský Brod, dopravní terminál 18:57: its slot stops short of the last stop
+   333/29 Uherský Brod, dopravní terminál 17:18 → Suchá Loz 17:38: nearest slot 13 min off
+   340/30 Strání, Květná 14:15 → Uherský Brod, dopravní terminál 14:52: nearest slot 15 min off
+   340/27 Uherský Brod, dopravní terminál 15:05 → Korytná, horní konec 15:29: nearest slot 15 min off
+   340/33 Uherský Brod, dopravní terminál 16:20 → Korytná, horní konec 16:42: nearest slot 20 min off
+   340/36 Korytná, horní konec 17:47 → Uherský Brod, dopravní terminál 18:10: nearest slot 12 min off
+   340/41 Uherský Brod, dopravní terminál 18:25 → Korytná, horní konec 18:45: nearest slot 15 min off
+   342/16 Strání, Květná 18:10 → Uherský Brod, dopravní terminál 18:51: nearest slot 32 min off
+   345/13 Uherský Brod, dopravní terminál 13:33 → Horní Němčí, točna 14:10: nearest slot 23 min off
+   345/16 Horní Němčí, točna 14:13 → Uherský Brod, Slovácké strojírny 14:33: nearest slot 23 min off
+   351/19 Uherské Hradiště, autobusové nádraží 14:45 → Vlčnov, horní konec 15:18: nearest slot 15 min off
+   351/67 Vlčnov, sokolovna 17:38 → Uherský Brod, dopravní terminál 17:49: nearest slot 128 min off
+   351/29 Uherské Hradiště, autobusové nádraží 18:15 → Vlčnov, horní konec 18:50: nearest slot 15 min off
+   351/36 Vlčnov, horní konec 19:15 → Uherské Hradiště, autobusové nádraží 19:45: nearest slot 26 min off
+   352/9 Uherské Hradiště, autobusové nádraží 14:15 → Dolní Němčí, rozcestí 1.0 14:52: nearest slot 15 min off
+   352/16 Dolní Němčí, rozcestí 1.0 15:25 → Uherské Hradiště, autobusové nádraží 16:00: nearest slot 23 min off
+   353/18 Uherský Brod, dopravní terminál 13:35 → Vlčnov, křižovatka 13:46: nearest slot 11 min off
+   353/21 Vlčnov, křižovatka 13:46 → Uherský Brod, dopravní terminál 14:07: nearest slot 25 min off
+   353/25 Veletiny, křižovatka 15:10 → Uherský Brod, dopravní terminál 15:24: nearest slot 16 min off
+   353/26 Uherský Brod, dopravní terminál 15:33 → Vlčnov, sokolovna 15:55: nearest slot 13 min off
+   353/30 Uherský Brod, dopravní terminál 17:15 → Vlčnov, sokolovna 17:37: its slot stops short of the last stop
+   355/25 Uherské Hradiště, autobusové nádraží 13:45 → Boršice u Blatnice, pošta 14:41: nearest slot 23 min off
+   355/40 Boršice u Blatnice, pošta 14:55 → Uherské Hradiště, autobusové nádraží 15:40: nearest slot 25 min off
+   355/47 Uherské Hradiště, autobusové nádraží 19:35 → Boršice u Blatnice, pošta 20:30: nearest slot 13 min off
+   356/19 Uherské Hradiště, autobusové nádraží 14:25 → Hluk, Autopal 15:12: nearest slot 15 min off
+   361/34 Buchlovice, náměstí 13:25 → Uherské Hradiště, autobusové nádraží 13:50: nearest slot 28 min off
+   361/25 Uherské Hradiště, autobusové nádraží 14:10 → Buchlovice, náměstí 14:44: nearest slot 15 min off
+   361/44 Buchlovice, náměstí 16:30 → Uherské Hradiště, autobusové nádraží 16:55: nearest slot 27 min off
+   361/35 Uherské Hradiště, autobusové nádraží 16:40 → Buchlovice, náměstí 17:06: nearest slot 15 min off
+   361/46 Buchlovice, náměstí 17:15 → Uherské Hradiště, autobusové nádraží 17:40: nearest slot 18 min off
+   365/21 Uherské Hradiště, autobusové nádraží 12:00 → Ořechov 12:38: nearest slot 11 min off
+   365/23 Uherské Hradiště, autobusové nádraží 12:55 → Ořechov 13:36: nearest slot 14 min off
+   365/25 Uherské Hradiště, autobusové nádraží 12:55 → Kostelany nad Moravou 13:07: nearest slot 14 min off
+   366/23 Uherské Hradiště, autobusové nádraží 14:25 → Osvětimany 15:03: nearest slot 15 min off
+   366/34 Osvětimany 15:07 → Uherské Hradiště, autobusové nádraží 15:45: nearest slot 13 min off
+   366/36 Osvětimany 15:40 → Uherské Hradiště, autobusové nádraží 16:13: nearest slot 20 min off
+   366/33 Uherské Hradiště, autobusové nádraží 16:25 → Osvětimany 17:03: nearest slot 15 min off
+   366/37 Uherské Hradiště, autobusové nádraží 18:25 → Osvětimany 19:03: nearest slot 15 min off
+   374/51 Uherské Hradiště, autobusové nádraží 13:10 → Jalubí 13:25: nearest slot 15 min off
+   374/23 Uherské Hradiště, autobusové nádraží 14:25 → Jalubí 14:48: nearest slot 27 min off
+   374/30 Jalubí 14:50 → Uherské Hradiště, autobusové nádraží 15:05: nearest slot 15 min off
+   374/32 Jalubí 15:20 → Uherské Hradiště, autobusové nádraží 15:50: nearest slot 14 min off
+   374/44 Jalubí 18:45 → Staré Město, železniční stanice 18:55: nearest slot 20 min off
+   374/37 Staré Město, železniční stanice 19:40 → Jalubí 19:50: nearest slot 11 min off
+   376/17 Uherské Hradiště, autobusové nádraží 15:00 → Kudlovice, Dolina, hájenka 15:27: nearest slot 25 min off
+   376/21 Uherské Hradiště, autobusové nádraží 16:25 → Kudlovice, Dolina, hájenka 16:46: nearest slot 30 min off
+   376/26 Kudlovice, Dolina, hájenka 19:00 → Uherské Hradiště, autobusové nádraží 19:20: nearest slot 30 min off
+   377/26 Jankovice, horní konec 16:45 → Uherské Hradiště, autobusové nádraží 17:10: nearest slot 11 min off
+   380/11 Uherské Hradiště, autobusové nádraží 15:10 → Zlámanec 15:47: nearest slot 25 min off
+   380/16 Zlámanec 15:50 → Bílovice 16:04: nearest slot 22 min off
+   380/19 Bílovice 19:35 → Zlámanec 19:52: nearest slot 34 min off
+   381/26 Bílovice, točna 14:05 → Uherské Hradiště, autobusové nádraží 14:35: nearest slot 28 min off
+   385/13 Bílovice 14:55 → Velký Ořechov, autobusová stanice 15:17: no slot
+   385/22 Velký Ořechov, autobusová stanice 16:05 → Bílovice 16:24: nearest slot 47 min off
+   385/51 Bílovice 16:45 → Velký Ořechov, autobusová stanice 17:05: no slot
+   390/34 Nezdenice, železniční stanice 14:35 → Rudice, točna 14:45: nearest slot 23 min off
+   390/35 Rudice, točna 15:03 → Bojkovice, železniční stanice 15:19: nearest slot 27 min off
+   390/16 Rudice, točna 16:35 → Uherský Brod, dopravní terminál 17:00: nearest slot 14 min off
+   390/15 Uherský Brod, dopravní terminál 17:20 → Rudice, točna 17:48: nearest slot 15 min off
+   390/18 Rudice, točna 17:50 → Uherský Brod, dopravní terminál 18:15: nearest slot 31 min off
+   391/77 Bojkovice, Zeveta 14:30 → Luhačovice, autobusová stanice 14:59: nearest slot 19 min off
+   391/8 Luhačovice, autobusová stanice 15:40 → Bojkovice, Zeveta 16:09: nearest slot 30 min off
+   391/9 Bojkovice, Zeveta 16:35 → Bojkovice, Přečkovice 16:47: nearest slot 36 min off
+   395/15 Bojkovice, Zeveta 14:37 → Komňa, točna 14:52: nearest slot 13 min off
+   397/41 Starý Hrozenkov, kulturní dům 15:46 → Vyškovec 15:53: no slot
+   397/19 Bojkovice, železniční stanice 16:33 → Žítková, rekreační středisko 16:58: nearest slot 21 min off
+   397/22 Žítková, rekreační středisko 17:00 → Bojkovice, železniční stanice 17:25: nearest slot 11 min off
+   397/36 Vyškovec 17:00 → Starý Hrozenkov, kulturní dům 17:07: no slot
+   397/38 Vyškovec 18:00 → Starý Hrozenkov, kulturní dům 18:06: no slot
+   397/24 Žítková, rekreační středisko 18:05 → Bojkovice, železniční stanice 18:30: nearest slot 36 min off
+   900/33 Staré Hutě, Obecní úřad 15:45 → Kyjov, autobusová stanice 16:23: nearest slot 15 min off
+   900/35 Staré Hutě, Obecní úřad 17:05 → Kyjov, autobusová stanice 17:49: nearest slot 17 min off
+   956/21 Uherské Hradiště, autobusové nádraží 14:25 → Veselí nad Moravou, železniční stanice 15:07: nearest slot 15 min off
+   956/26 Veselí nad Moravou, železniční stanice 14:25 → Uherské Hradiště, autobusové nádraží 15:02: nearest slot 16 min off
+   956/29 Uherské Hradiště, autobusové nádraží 16:15 → Veselí nad Moravou, železniční stanice 16:52: nearest slot 15 min off
+   956/32 Veselí nad Moravou, železniční stanice 16:25 → Uherské Hradiště, autobusové nádraží 17:02: nearest slot 16 min off
+
+5. STOPS no longer served by any line: 21
+   Babice, ZD
+   Hulín, Chrášťany
+   Hulín, Záhlinice, restaurace
+   Hulín, Záhlinice, u přejezdu
+   Hulín, cukrovar
+   Hulín, náměstí
+   Hulín, u mostu
+   Kelníky
+   Kostelany nad Moravou, rozcestí 0.5
+   Kroměříž, Bílany, rozcestí
+   Kroměříž, Hulínská Magneton
+   Kroměříž, autobusové nádraží
+   Otrokovice, Štěrkoviště
+   Plzeň, CAN
+   Spytihněv
+   Spytihněv, Kálavice
+   Starý Hrozenkov, celnice
+   Tlumačov, Masarykova
+   Tlumačov, Skalka
+   Tlumačov, hřebčinec
+   Tlumačov, křižovatka
+
+6. BUSES 83 → 87; Simutrans lines 52 → 66, unchanged 2
+   gone: MHD 1 (2), MHD 3 (2), MHD 4 (2), MHD 5 (1), MHD 6 (2), 175 (1), 330 + 397 (1), 330 + 397 Vyškovec (1), 331 + 341 (1), 397 Žítková (1), 000391 (2), 000260 (2)
+   new: MHD Uherské Hradiště 1 (2), MHD Uherské Hradiště 3 (2), MHD Uherské Hradiště 4 (2), MHD Uherské Hradiště 5 (1), MHD Uherské Hradiště 6 (2), MHD Uherské Hradiště 14 (1), 371 (1), 374 Tovární (1), 374 Let (1), 366 Hostějov (1), 381 (1), 382 + 185 (1), 351 Uherský Brod (1), 353 Hluk (1), 346 + 353 (1), 355 škola (1), 356 Let (1), 900 Koryčany (1), 330 Vápenice (1), 341 (1), 333 + 343 Nivnice (1), 395 Hribovny (1), 397 (1), Coach 391 (2), Coach 801 (1), Coach 59 + 801 (1)
+   changed: 374 (3 → 1), 375 (2 → 2), 376 (1 → 1), 377 (2 → 2), 361 (2 → 1), 361 Chabaně (1 → 1), 360 + 361 (1 → 1), 365 (3 → 2), 366 (4 → 2), 180 (5 → 4), 181 (2 → 2), 185 (2 → 2), 385 + 185 (1 → 1), 380 (2 → 1), 382 + 381 (1 → 1), 350 (1 → 1), 351 (1 → 1), 351 + 356 (1 → 1), 353 (1 → 1), 353 + 351 (1 → 1), 352 (1 → 2), 355 (3 → 2), 356 (2 → 2), 956 (2 → 2), 900 (1 → 1), 320 (1 → 1), 321 (1 → 1), 323 + 322 (1 → 1), 330 (1 → 1), 331 (1 → 1), 333 + 343 (1 → 1), 340 (1 → 2), 342 (2 → 1), 345 (2 → 1), 390 (1 → 1), 391 (1 → 1), 395 (1 → 1), 397 Bzová (1 → 1)

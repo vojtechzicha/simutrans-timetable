@@ -1,0 +1,118 @@
+======== zlinsko 52 legs read at a midpoint
+[ok] 160: autobusové nádraží -> autobusové nádraží (core_to Otrokovice, Baťov, autobusové nádraží)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('16:25', 'empty', ''), ('17:25', 'term', 'Kroměříž, autobusové nádraží')]
+[ok] 165: autobusové nádraží -> autobusové nádraží (core_to Otrokovice, Štěrkoviště)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('14:45', 'empty', ''), ('16:05', 'empty', '')]
+[BRANCH] 471: Na Kopci -> autobusové nádraží (core_to Napajedla, spořitelna)
+      afternoon trips {'branch': 1, 'term': 2}; window slots [('15:40', 'term', 'Zlín, autobusové nádraží'), ('17:10', 'empty', '')]
+      ends off the path: {'branch: Otrokovice, Štěrkoviště': 1}
+[ok] 472: Štěrkoviště -> točna (knot Otrokovice, Baťov, autobusové nádraží)
+      afternoon trips {'term': 2}; window slots [('14:03', 'empty', '')]
+[ok] 472: točna -> Štěrkoviště (core_to Napajedla, spořitelna)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:44', 'empty', '')]
+[ok] 472 Zlín: točna -> autobusové nádraží (core_to Napajedla, spořitelna)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:26', 'path', 'Napajedla, spořitelna'), ('17:05', 'term', 'Zlín, autobusové nádraží')]
+[BRANCH] 473: autobusové nádraží -> Komárov (core_to Napajedla, spořitelna)
+      afternoon trips {'path': 3, 'branch': 1}; window slots [('15:05', 'empty', ''), ('16:25', 'empty', '')]
+      ends off the path: {'branch: Oldřichovice': 1}
+[BRANCH] 473: Komárov -> autobusové nádraží (knot Napajedla, hospodářská škola)
+      afternoon trips {'branch': 1, 'path': 2}; window slots [('15:43', 'empty', '')]
+      ends off the path: {'branch: Napajedla, závod Slávia': 1}
+[ok] 474: Baťov, autobusové nádraží -> Komárov (core_to Oldřichovice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:50', 'empty', '')]
+[ok] 474: Komárov -> Baťov, autobusové nádraží (knot Napajedla, spořitelna)
+      afternoon trips {'term': 2}; window slots [('16:08', 'empty', '')]
+[ok] 154: autobusové nádraží -> Lechotice (core_to Mysločovice)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('15:45', 'term', 'Lechotice'), ('16:45', 'term', 'Lechotice')]
+[ok] 154: Lechotice -> autobusové nádraží (core_to Tečovice, střed)
+      afternoon trips {'term': 4}; window slots [('15:33', 'empty', ''), ('16:33', 'term', 'Zlín, autobusové nádraží')]
+[ok] 430: Moravan -> autobusové nádraží (core_to Slušovice, Dlouhá)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:00', 'empty', ''), ('16:00', 'term', 'Zlín, autobusové nádraží')]
+[beyond] 425: autobusové nádraží -> restaurace (core_to Ostrata, horní zastávka)
+      afternoon trips {'term': 2, 'beyond': 1, 'path': 1}; window slots [('14:30', 'term', 'Hrobice, restaurace')]
+      ends off the path: {'beyond: Slušovice, Dlouhá': 1}
+[ok] 425: restaurace -> autobusové nádraží (knot Ostrata, horní zastávka)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('13:50', 'empty', ''), ('15:10', 'term', 'Hrobice, restaurace')]
+[ok] 432: autobusové nádraží -> horní zastávka (core_to Hrobice, restaurace)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:35', 'empty', '')]
+[ok] 432: horní zastávka -> autobusové nádraží (knot Hrobice, restaurace)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:35', 'term', 'Ostrata, horní zastávka')]
+[ok] 421: autobusové nádraží -> MŠ (knot Vizovice, náměstí)
+      afternoon trips {'term': 1, 'path': 3}; window slots [('16:20', 'empty', '')]
+[ok] 421: MŠ -> autobusové nádraží (core_to Vizovice, náměstí)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('15:35', 'empty', ''), ('17:05', 'empty', '')]
+[ok] 431: náměstí -> náměstí (core_to Zádveřice-Raková, Raková)
+      afternoon trips {'path': 4}; window slots [('14:40', 'empty', ''), ('16:10', 'path', 'Zádveřice-Raková, Zádveřice, Jednota')]
+[BRANCH] 440: autobusové nádraží -> točna (core_to Lukov, Domov důchodců)
+      afternoon trips {'term': 1, 'branch': 1}; window slots [('16:10', 'empty', '')]
+      ends off the path: {'branch: Lukov, točna': 1}
+[ok] 443: autobusové nádraží -> točna (core_to Vlčková, točna)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:40', 'term', 'Držková, točna')]
+[ok] 192: autobusové nádraží -> dopravní terminál (core_to Velký Ořechov, autobusová stanice)
+      afternoon trips {'term': 6}; window slots [('15:20', 'term', 'Uherský Brod, dopravní terminál'), ('16:20', 'term', 'Uherský Brod, dopravní terminál')]
+[ok] 192: dopravní terminál -> autobusové nádraží (core_to Velký Ořechov, autobusová stanice)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:20', 'empty', ''), ('16:20', 'path', 'Velký Ořechov, autobusová stanice')]
+[ok] 190 + 520: autobusové nádraží -> dopravní terminál (core_to Biskupice, Obecní úřad)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('15:32', 'empty', ''), ('16:52', 'empty', '')]
+[ok] 520: autobusové nádraží -> autobusová stanice (knot Dolní Lhota)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('17:15', 'term', 'Zlín, autobusové nádraží')]
+[ok] 521 + 190: ZŠ -> autobusová stanice (core_to Loučka, náves)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:30', 'term', 'Luhačovice, autobusová stanice')]
+[ok] 521 + 190: Slovácké strojírny -> autobusová stanice (knot Uherský Brod, dopravní terminál)
+      afternoon trips {'term': 1, 'path': 4}; window slots [('16:09', 'empty', '')]
+[ok] 535 + 505: autobusové nádraží -> Radnice (core_to Luhačovice, autobusová stanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:00', 'empty', '')]
+[SLOT-BRANCH] 535 Luhačovice: autobusová stanice -> Radnice (core_to Slavičín, Luhačovská)
+      afternoon trips {'branch': 1, 'term': 1}; window slots [('12:45', 'beyond', 'Slavičín, Hrádek, u kříže'), ('14:20', 'branch', 'Slavičín, Lukšín'), ('15:35', 'term', 'Slavičín, Radnice')]
+      ends off the path: {'branch: Slavičín, Lukšín': 1}
+[beyond] 535 Luhačovice: ZŠ Vlára -> autobusová stanice (knot Slavičín, Radnice)
+      afternoon trips {'beyond': 1, 'path': 1}; window slots [('13:25', 'beyond', 'Slavičín, Hrádek, u kříže'), ('14:55', 'path', 'Slavičín, Radnice'), ('19:05', 'path', 'Slavičín, Radnice')]
+      ends off the path: {'beyond: Slavičín, Hrádek, u kříže': 1}
+[beyond] 505: železniční stanice -> Radnice (core_to Štítná nad Vláří-Popov, Štítná)
+      afternoon trips {'term': 4, 'path': 2, 'beyond': 1}; window slots [('15:05', 'empty', '')]
+      ends off the path: {'beyond: Slavičín, Lukšín': 1}
+[ok] 505: Radnice -> železniční stanice (core_to Štítná nad Vláří-Popov, Štítná)
+      afternoon trips {'path': 5}; window slots [('15:55', 'empty', '')]
+[ok] 532 + 410: autobusové nádraží -> Ludkovice (core_to Luhačovice, autobusová stanice)
+      afternoon trips {'path': 3}; window slots [('16:25', 'path', 'Luhačovice, autobusová stanice')]
+[BRANCH] 410: autobusové nádraží -> autobusová stanice (core_to Provodov, Březí)
+      afternoon trips {'term': 2, 'branch': 1}; window slots [('15:40', 'term', 'Luhačovice, autobusová stanice')]
+      ends off the path: {'branch: Provodov, Obecní úřad': 1}
+[ok] 410: autobusová stanice -> autobusové nádraží (core_to Provodov, rozcestí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:10', 'empty', '')]
+[ok] 411: autobusové nádraží -> autobusová stanice (core_to Provodov, Obecní úřad)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:45', 'path', 'Ludkovice, Pradlisko, rozcestí Řetechov')]
+[ok] 411: autobusová stanice -> autobusové nádraží (knot Provodov, Obecní úřad)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:50', 'empty', '')]
+[beyond] 522: Zahradní čtvrť -> Podhradí (knot Luhačovice, autobusová stanice)
+      afternoon trips {'term': 2, 'beyond': 1, 'path': 2}; window slots [('14:35', 'empty', ''), ('15:35', 'path', 'Luhačovice, autobusová stanice')]
+      ends off the path: {'beyond: Luhačovice, Valaška': 1}
+[beyond] 522: Podhradí -> Zahradní čtvrť (core_to Luhačovice, autobusová stanice)
+      afternoon trips {'path': 1, 'beyond': 1, 'term': 1}; window slots [('15:00', 'empty', ''), ('16:00', 'term', 'Luhačovice, Zahradní čtvrť')]
+      ends off the path: {'beyond: Luhačovice, Valaška': 1}
+[beyond] 503 + 511: točna -> autobusová stanice (core_to Brumov-Bylnice, MEZ TRIODYN)
+      afternoon trips {'beyond': 1, 'term': 2, 'path': 1}; window slots [('15:17', 'empty', ''), ('16:17', 'term', 'Valašské Klobouky, autobusová stanice')]
+      ends off the path: {'beyond: Valašské Klobouky, ZŠ': 1}
+[ok] 504: Sidonie, Kopanice -> autobusová stanice (core_to Brumov-Bylnice, MEZ TRIODYN)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:35', 'empty', ''), ('16:05', 'empty', '')]
+[ok] 506: Lukšín -> autobusová stanice (knot Slavičín, Radnice)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('14:34', 'term', 'Slavičín, Lukšín'), ('15:34', 'empty', '')]
+[ok] 523: Radnice -> točna (knot Slavičín, Lukšín)
+      afternoon trips {'term': 1}; window slots [('13:40', 'term', 'Slavičín, Radnice'), ('19:08', 'path', 'Slavičín, Lukšín'), ('19:58', 'empty', '')]
+[ok] 523: točna -> Radnice (core_to Slavičín, Luhačovská)
+      afternoon trips {'path': 1}; window slots [('12:15', 'term', 'Slavičín, Radnice'), ('13:50', 'path', 'Slavičín, Lukšín'), ('19:25', 'term', 'Slavičín, Radnice')]
+[ok] 516: Radnice -> Újezd (core_to Lipová)
+      afternoon trips {'term': 2}; window slots [('15:00', 'term', 'Újezd')]
+[BRANCH] 516: Újezd -> Radnice (core_to Lipová)
+      afternoon trips {'branch': 1, 'term': 1}; window slots [('15:50', 'term', 'Slavičín, Radnice')]
+      ends off the path: {'branch: Slavičín, Lukšín': 1}
+[ok] 193 Kochavec: Lukšín -> železniční stanice (core_to Pitín)
+      afternoon trips {'term': 4}; window slots [('15:10', 'term', 'Bojkovice, železniční stanice')]
+[ok] 193 Kochavec: železniční stanice -> Lukšín (core_to Slavičín, Radnice)
+      afternoon trips {'term': 4}; window slots [('16:15', 'empty', '')]
+[ok] 822990: ÚAN Zvonařka -> dopravní terminál (core_to Uherské Hradiště, autobusové nádraží)
+      afternoon trips {'term': 3}; window slots [('14:30', 'term', 'Uherský Brod, dopravní terminál')]
+[ok] 824990: autobusová stanice -> ÚAN Zvonařka (knot Luhačovice, autobusová stanice)
+      afternoon trips {'path': 1}; window slots [('14:32', 'empty', '')]
+[ok] 827971: Moravská Ostrava, Náměstí Re -> autobusové nádraží (core_to Vsetín, dopravní terminál)
+      afternoon trips {}; window slots [('10:15', 'empty', ''), ('12:00', 'term', 'Zlín, autobusové nádraží'), ('18:15', 'path', 'Vsetín, dopravní terminál'), ('20:00', 'empty', '')]

@@ -1,0 +1,149 @@
+# Simplify check, kromerizsko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 1)
+2. SWITCH: 2 Simutrans lines change number; each must be a through join
+   280 280 + 931: 280 / 931
+   910144 144 + 380: 721380 / 910144
+
+3-4. TRIPS and RATE of the public lines that changed (32): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   141      real  17 |  12 →   9 |  10 |  12 →  10 |  12 →  18
+   155      real  12 |   6 →   6 |   7 |   7 →   7 |   6 →  12
+   161      real   9 |   6 →   9 |   9 |   6 →   9 |   6 →  10
+   240      real  21 |   9 →   8 |  14 |   8 →  12 |  16 →  20
+   250      real  32 |  30 →  25 |  31 |  28 →  25 |  34 →  32
+   251      real  19 |  10 →   7 |   9 |  13 →   9 |  16 →  24
+   254      real  17 |   7 →   5 |   6 |   7 →   6 |  18 →  12   THIN
+   263      real  14 |   9 →   7 |   7 |   9 →   7 |   9 →  16
+   264      real  10 |   3 →   4 |   7 |   3 →   7 |   3 →  12
+   265      real   4 |   4 →   3 |   3 |   4 →   3 |   4 →   4
+   270      real  14 |   8 →   3 |   7 |   8 →   7 |   8 →  16
+   271      real   9 |   6 →   2 |   3 |   6 →   3 |   6 →  11
+   272      real  22 |   5 →   6 |  12 |   5 →  12 |   5 →  23
+   273      real  22 |   8 →   5 |  11 |   8 →   9 |   8 →  20
+   280      real  33 |  18 →  10 |  24 |  19 →  21 |  18 →  30
+   283      real   9 |   6 →   8 |   8 |   6 →   8 |  10 →   8   THIN
+   290      real  20 |   7 →   4 |  14 |  15 →  14 |  20 →  24
+   775002   real   6 |   4 →   5 |   6 |   4 →   6 |   4 →   6
+   775003   real   4 |   4 →   4 |   4 |   4 →   4 |  16 →   4
+   775005   real  14 |   4 →   5 |   9 |   5 →   9 |   8 →  16
+   775006   real  17 |   9 →   6 |  13 |  14 →  13 |  16 →  20
+   775007   real  12 |  12 →   2 |   5 |  12 →   5 |  12 →  16
+   775008   real  20 |   8 →   7 |  11 |   8 →  11 |   8 →  24
+   931      real  10 |   8 →   7 |   7 |   9 →   7 |  16 →  10
+   933      real  10 |   8 →   3 |   3 |   8 →   3 |   8 →   8
+   940      real  17 |   7 →   7 |   9 |   6 →   9 |   6 →  18
+   941      real   9 |   6 →   7 |   8 |   6 →   8 |   6 →   8
+   942      real  19 |  15 →  14 |  15 |  15 →  14 |  20 →  24
+   945      real  22 |  12 →  11 |  12 |  14 →  11 |  24 →  22
+   946      real   5 |   4 →   2 |   2 |   4 →   2 |   4 →   8
+   950      real   9 |   4 →   2 |   2 |   3 →   2 |   4 →   8
+   981      real  11 |   8 →   4 |   8 |   8 →   8 |   8 →  12
+
+LOST trips (had a slot, now none within 10 min or cut short): 100
+   141/72 Bystřice pod Hostýnem, autobusová stanice 15:05 → Chvalčov, hotel Říka 15:14: nearest slot 30 min off
+   141/71 Chvalčov, hotel Říka 15:16 → Bystřice pod Hostýnem, autobusová stanice 15:26: nearest slot 21 min off
+   141/10 Bystřice pod Hostýnem, autobusová stanice 16:35 → Zlín, autobusové nádraží 17:42: nearest slot 30 min off
+   141/74 Bystřice pod Hostýnem, železniční stanice 17:02 → Chvalčov, hotel Říka 17:14: nearest slot 30 min off
+   141/73 Chvalčov, hotel Říka 17:15 → Bystřice pod Hostýnem, autobusová stanice 17:25: nearest slot 22 min off
+   155/15 Holešov, železniční stanice 14:35 → Lechotice 15:10: nearest slot 16 min off
+   155/16 Lechotice 15:25 → Holešov, železniční stanice 15:45: nearest slot 26 min off
+   240/29 Bystřice pod Hostýnem, Hlinsko pod Hostýnem 16:27 → Rusava, Ráztoka, u mostu 16:48: its slot stops short of the last stop
+   240/31 Bystřice pod Hostýnem, Hlinsko pod Hostýnem 17:27 → Rusava, Hořansko 17:40: nearest slot 39 min off
+   240/34 Rusava, Hořansko 17:42 → Bystřice pod Hostýnem, Hlinsko pod Hostýnem 17:53: nearest slot 25 min off
+   250/27 Bystřice pod Hostýnem, autobusová stanice 12:35 → Kroměříž, autobusové nádraží 13:20: its slot stops short of the last stop
+   250/31 Holešov, železniční stanice 13:30 → Hulín, náměstí 13:49: nearest slot 11 min off
+   250/33 Bystřice pod Hostýnem, autobusová stanice 13:35 → Kroměříž, autobusové nádraží 14:36: its slot stops short of the last stop
+   250/37 Bystřice pod Hostýnem, autobusová stanice 14:35 → Kroměříž, autobusové nádraží 15:20: its slot stops short of the last stop
+   250/75 Bystřice pod Hostýnem, autobusová stanice 15:35 → Kroměříž, autobusové nádraží 16:18: its slot stops short of the last stop
+   251/16 Bystřice pod Hostýnem, autobusová stanice 12:10 → Holešov, železniční stanice 12:47: nearest slot 18 min off
+   251/21 Holešov, železniční stanice 15:30 → Bystřice pod Hostýnem, autobusová stanice 16:08: nearest slot 18 min off
+   251/26 Bystřice pod Hostýnem, autobusová stanice 16:15 → Holešov, železniční stanice 16:58: nearest slot 17 min off
+   251/25 Holešov, železniční stanice 17:25 → Bystřice pod Hostýnem, autobusová stanice 18:01: nearest slot 17 min off
+   251/30 Bystřice pod Hostýnem, autobusová stanice 18:15 → Holešov, železniční stanice 18:58: nearest slot 17 min off
+   251/29 Holešov, železniční stanice 19:25 → Bystřice pod Hostýnem, autobusová stanice 20:01: nearest slot 17 min off
+   254/35 Holešov, železniční stanice 14:58 → Bořenovice, točna 15:16: nearest slot 29 min off
+   254/34 Bořenovice, točna 15:18 → Holešov, železniční stanice 15:28: nearest slot 20 min off
+   254/42 Holešov, železniční stanice 15:30 → Holešov, Žopy, točna 15:38: nearest slot 24 min off
+   254/17 Holešov, Žopy, točna 15:41 → Holešov, železniční stanice 15:48: nearest slot 20 min off
+   254/24 Holešov, železniční stanice 17:30 → Holešov, Žopy, točna 17:40: nearest slot 16 min off
+   254/21 Holešov, Žopy, točna 17:45 → Bořenovice, točna 18:20: nearest slot 16 min off
+   263/17 Kroměříž, autobusové nádraží 13:00 → Lubná 13:31: nearest slot 30 min off
+   263/16 Lubná 13:36 → Kroměříž, autobusové nádraží 14:02: nearest slot 31 min off
+   263/27 Kroměříž, autobusové nádraží 16:10 → Lubná 16:39: nearest slot 20 min off
+   263/26 Lubná 18:11 → Kroměříž, autobusové nádraží 18:35: nearest slot 14 min off
+   264/22 Karolín, točna 14:24 → Kroměříž, autobusové nádraží 14:51: nearest slot 24 min off
+   265/6 Hulín, Záhlinice, rest. 14:00 → Hulín, náměstí 14:06: nearest slot 56 min off
+   270/19 Kroměříž, autobusové nádraží 13:00 → Koryčany, náměstí 13:57: nearest slot 15 min off
+   270/21 Kroměříž, autobusové nádraží 14:08 → Koryčany, náměstí 15:08: nearest slot 23 min off
+   270/26 Koryčany, náměstí 14:25 → Kroměříž, autobusové nádraží 15:19: nearest slot 17 min off
+   270/28 Koryčany, náměstí 15:08 → Kroměříž, autobusové nádraží 15:58: nearest slot 26 min off
+   270/30 Koryčany, náměstí 16:30 → Kroměříž, autobusové nádraží 17:19: nearest slot 12 min off
+   270/32 Koryčany, náměstí 17:28 → Kroměříž, autobusové nádraží 18:23: nearest slot 14 min off
+   271/9 Kroměříž, autobusové nádraží 13:45 → Kostelany 14:13: nearest slot 15 min off
+   271/16 Kostelany 16:30 → Kroměříž, autobusové nádraží 16:57: nearest slot 40 min off
+   271/15 Kroměříž, autobusové nádraží 17:05 → Kostelany 17:29: nearest slot 35 min off
+   271/18 Kostelany 17:35 → Kroměříž, autobusové nádraží 18:01: nearest slot 15 min off
+   272/22 Morkovice-Slížany, Morkovice, náměstí 13:12 → Zdounky, náměstí 13:38: nearest slot 28 min off
+   273/13 Kroměříž, autobusové nádraží 13:50 → Rataje, točna 14:12: nearest slot 40 min off
+   273/26 Rataje, točna 14:13 → Kroměříž, autobusové nádraží 14:30: nearest slot 33 min off
+   273/31 Kroměříž, autobusové nádraží 17:40 → Rataje, točna 17:57: nearest slot 30 min off
+   273/40 Rataje, točna 18:00 → Kroměříž, autobusové nádraží 18:15: nearest slot 20 min off
+   280/57 Kroměříž, autobusové nádraží 13:10 → Zlobice, Bojanovice 13:28: its slot stops short of the last stop
+   280/42 Morkovice-Slížany, Morkovice, náměstí 14:28 → Kroměříž, autobusové nádraží 15:00: nearest slot 13 min off
+   280/35 Kroměříž, autobusové nádraží 14:40 → Morkovice-Slížany, Morkovice, náměstí 15:11: its slot stops short of the last stop
+   280/45 Kroměříž, autobusové nádraží 16:00 → Pačlavice, Lhota 16:55: its slot stops short of the last stop
+   280/47 Kroměříž, autobusové nádraží 16:40 → Morkovice-Slížany, Morkovice, náměstí 17:15: nearest slot 20 min off
+   280/49 Kroměříž, autobusové nádraží 17:15 → Pačlavice, Lhota 18:02: nearest slot 15 min off
+   280/52 Morkovice-Slížany, Morkovice, náměstí 17:20 → Kroměříž, autobusové nádraží 17:47: nearest slot 15 min off
+   280/56 Pačlavice, Lhota 19:10 → Kroměříž, autobusové nádraží 19:50: nearest slot 15 min off
+   290/19 Kroměříž, autobusové nádraží 13:00 → Záříčí, obecní úřad 13:22: nearest slot 15 min off
+   290/26 Chropyně, ZŠ Fučíkova 14:16 → Kroměříž, autobusové nádraží 14:34: nearest slot 12 min off
+   290/29 Kroměříž, autobusové nádraží 15:50 → Záříčí, obecní úřad 16:13: nearest slot 15 min off
+   290/34 Záříčí, obecní úřad 16:15 → Kroměříž, autobusové nádraží 16:37: nearest slot 16 min off
+   290/37 Kroměříž, autobusové nádraží 19:45 → Záříčí, obecní úřad 20:06: nearest slot 20 min off
+   775006/41 Kroměříž, Nádraží 13:50 → Kroměříž, Nádraží 14:24: nearest slot 15 min off
+   775006/51 Kroměříž, Nádraží 15:50 → Kroměříž, Nádraží 16:19: nearest slot 15 min off
+   775006/67 Kroměříž, Nádraží 19:52 → Kroměříž, Nádraží 20:16: nearest slot 13 min off
+   775007/15 Kroměříž, Nádraží 12:53 → Kroměříž, Výzkumný ústav 13:10: nearest slot 13 min off
+   775007/19 Kroměříž, Nádraží 14:21 → Kroměříž, Výzkumný ústav 14:40: nearest slot 19 min off
+   775007/26 Kroměříž, Výzkumný ústav 14:44 → Kroměříž, Nádraží 15:06: nearest slot 21 min off
+   775007/23 Kroměříž, Nádraží 15:21 → Kroměříž, Výzkumný ústav 15:40: nearest slot 19 min off
+   775007/30 Kroměříž, Výzkumný ústav 15:50 → Kroměříž, Nádraží 16:12: nearest slot 15 min off
+   775007/25 Kroměříž, Nádraží 16:00 → Kroměříž, Výzkumný ústav 16:19: nearest slot 20 min off
+   775007/32 Kroměříž, Výzkumný ústav 16:23 → Kroměříž, Nádraží 16:42: nearest slot 18 min off
+   775008/23 Kroměříž, Nádraží 13:38 → Kroměříž, Dolní Zahrady, točna 13:45: nearest slot 19 min off
+   775008/26 Kroměříž, Dolní Zahrady, točna 13:52 → Kroměříž, Nádraží 14:00: nearest slot 18 min off
+   775008/28 Kroměříž, Dolní Zahrady, točna 14:42 → Kroměříž, Nádraží 14:50: nearest slot 12 min off
+   931/18 Bezměrov, náves 14:25 → Kroměříž, autobusové nádraží 14:38: nearest slot 12 min off
+   931/20 Zlobice, Bojanovice 14:25 → Kroměříž, autobusové nádraží 14:45: nearest slot 16 min off
+   933/13 Morkovice-Slížany, Morkovice, náměstí 13:25 → Uhřice 13:32: nearest slot 20 min off
+   933/16 Uhřice 13:32 → Morkovice-Slížany, Morkovice, náměstí 13:40: nearest slot 48 min off
+   933/18 Morkovice-Slížany, Slížany, točna 13:50 → Morkovice-Slížany, Morkovice, náměstí 13:55: nearest slot 56 min off
+   933/17 Morkovice-Slížany, Morkovice, náměstí 14:15 → Dřínov 14:32: nearest slot 30 min off
+   933/21 Morkovice-Slížany, Morkovice, náměstí 16:37 → Uhřice 16:44: nearest slot 52 min off
+   940/16 Přerov, autobusové nádraží 12:45 → Kroměříž, autobusové nádraží 13:30: nearest slot 20 min off
+   940/21 Kroměříž, autobusové nádraží 15:15 → Přerov, autobusové nádraží 15:50: nearest slot 25 min off
+   942/55 Holešov, železniční stanice 14:03 → Přerov, autobusové nádraží 14:46: nearest slot 27 min off
+   942/24 Přerov, autobusové nádraží 17:10 → Holešov, železniční stanice 17:45: nearest slot 27 min off
+   945/20 Podhradní Lhota, železniční stanice 12:20 → Rajnochovice, Rosošná 12:27: nearest slot 22 min off
+   945/26 Podhradní Lhota, železniční stanice 14:20 → Rajnochovice, Rosošná 14:28: nearest slot 22 min off
+   945/29 Rajnochovice, Rosošná 14:50 → Podhradní Lhota, železniční stanice 15:01: nearest slot 12 min off
+   945/30 Podhradní Lhota, železniční stanice 15:12 → Rajnochovice, Košovy 15:25: nearest slot 30 min off
+   945/43 Rajnochovice, Košovy 15:25 → Podhradní Lhota, železniční stanice 15:37: nearest slot 20 min off
+   945/33 Rajnochovice, Rosošná 16:47 → Podhradní Lhota, železniční stanice 16:55: nearest slot 15 min off
+   945/36 Podhradní Lhota, železniční stanice 17:19 → Rajnochovice, Rosošná 17:26: nearest slot 23 min off
+   945/40 Všechovice, autobusová stanice 19:05 → Rajnochovice, Košovy 19:32: its slot stops short of the last stop
+   945/39 Rajnochovice, Košovy 19:43 → Podhradní Lhota, železniční stanice 19:55: nearest slot 15 min off
+   946/5 Bystřice pod Hostýnem, autobusová stanice 12:25 → Kelč, autobusová stanice 12:57: nearest slot 35 min off
+   946/8 Kelč, autobusová stanice 13:00 → Bystřice pod Hostýnem, autobusová stanice 13:39: nearest slot 40 min off
+   950/17 Bystřice pod Hostýnem, autobusová stanice 15:05 → Hranice, autobusová stanice 15:45: nearest slot 25 min off
+   950/22 Hranice, autobusová stanice 17:10 → Bystřice pod Hostýnem, železniční stanice 17:52: nearest slot 15 min off
+   981/23 Kroměříž, autobusové nádraží 15:45 → Vyškov, autobusové nádraží 16:40: nearest slot 20 min off
+   981/26 Vyškov, autobusové nádraží 17:55 → Kroměříž, autobusové nádraží 18:45: nearest slot 20 min off
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 77 → 75; Simutrans lines 52 → 59, unchanged 5
+   gone: 941 Rychlov (1), 254 Žopy (1), 254 Bořenovice (1), 161 + 265 (1), 161 Bělov (1), 250 + 265 (1), 263 + 264 (1), 273 Rataje (1), 290 Plučisko (1), 940 Chropyně (1), 280 Morkovice (3), 933 + 272 (1)
+   new: 240 Hořansko (1), 941 Lipová (1), 254 (1), 155 Tečovice (1), 161 (1), 161 Velké Těšany (1), 265 (1), 253 (1), 263 Trávnické zahrádky (1), 263 Nová Dědina (1), 264 (1), 273 Zborovice (1), 940 Kroměříž – Chropyně (1), 940 Přerov – Chropyně (1), 280 Dřínov (1), 933 (1), 945 Všechovice (1), 144 + 380 (1), MHD Kroměříž 6 Vážany (1)
+   changed: 150 (6 → 6), 250 (3 → 2), 250 Holešov (2 → 1), 251 (2 → 2), 240 (1 → 1), 141 (2 → 2), 141 Chvalčov (1 → 1), 125 (2 → 2), 942 (1 → 1), 942 Přerov (2 → 1), 155 (1 → 1), 155 Otrokovice (1 → 1), 263 (2 → 1), 271 (1 → 1), 270 (3 → 2), 272 (1 → 1), 272 Morkovice (1 → 1), 273 (1 → 2), 981 (2 → 2), 931 (1 → 1), 290 (1 → 2), 940 (2 → 1), 283 (1 → 1), 283 Blišice (1 → 1), 280 (3 → 3), 280 + 931 (1 → 1), 945 (1 → 1), 946 (1 → 1), 950 (2 → 1), MHD Kroměříž 6 (2 → 1), MHD Kroměříž 7 (2 → 1), MHD Kroměříž 2 (1 → 1), MHD Kroměříž 3 (1 → 1), MHD Kroměříž 5 (1 → 1), MHD Kroměříž 8 (1 → 1)

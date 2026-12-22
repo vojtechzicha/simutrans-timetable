@@ -1,0 +1,52 @@
+======== valassko 24 legs read at a midpoint
+[ok] 601 Červenka: Trávníky, točna -> Červenka (knot Vsetín, TES)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:12', 'term', 'Vsetín, Trávníky, točna'), ('16:12', 'path', 'Vsetín, TES')]
+[ok] 601 Červenka: Červenka -> Trávníky, točna (core_to Vsetín, TES)
+      afternoon trips {'path': 2}; window slots [('15:38', 'path', 'Vsetín, TES'), ('16:38', 'path', 'Vsetín, TES')]
+[ok] MHD Valašské Meziříčí 1: točna -> točna (core_to Valašské Meziříčí, Stan.MHD u náměstí)
+      afternoon trips {'term': 2, 'path': 5}; window slots [('13:57', 'term', 'Poličná, točna'), ('14:37', 'path', 'Valašské Meziříčí, Stan.MHD u náměstí'), ('15:17', 'empty', '')]
+[ok] MHD Valašské Meziříčí 3 Nemocnice: Bynina, točna -> Podlesí, točna (core_to Valašské Meziříčí, železniční stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:01', 'path', 'Valašské Meziříčí, železniční stanice'), ('15:21', 'empty', '')]
+[ok] MHD Valašské Meziříčí 3 Nemocnice: Podlesí, točna -> Bynina, točna (core_to Valašské Meziříčí, Stan.MHD u náměstí)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:40', 'empty', '')]
+[ok] MHD Valašské Meziříčí 3 Palackého: Bynina, točna -> Podlesí, točna (core_to Valašské Meziříčí, železniční stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:41', 'term', 'Valašské Meziříčí, Podlesí, točna')]
+[ok] MHD Valašské Meziříčí 3 Palackého: Podlesí, točna -> Bynina, točna (core_to Valašské Meziříčí, Stan.MHD u náměstí)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:00', 'path', 'Valašské Meziříčí, Stan.MHD u náměstí'), ('15:20', 'empty', '')]
+[ok] MHD Valašské Meziříčí 5: Juřinka, točna -> Stan.MHD u náměstí (core_to Valašské Meziříčí, železniční stanice)
+      afternoon trips {'path': 4}; window slots [('14:07', 'path', 'Valašské Meziříčí, železniční stanice'), ('15:07', 'path', 'Valašské Meziříčí, Juřinka, točna')]
+[ok] MHD Valašské Meziříčí 6: Na Štěpánově točna -> Na Štěpánově točna (core_to Valašské Meziříčí, Stan.MHD u náměstí)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('13:55', 'empty', ''), ('14:55', 'path', 'Valašské Meziříčí, Nemocnice')]
+[ok] 650 Dolní Paseky: Dolní Paseky, točna -> u náměstí (core_to Rožnov pod Radhoštěm, autobusová stan)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('15:27', 'empty', ''), ('16:47', 'empty', '')]
+[BRANCH] 650 Koryčanské paseky: Koryčanské paseky -> u náměstí (core_to Rožnov pod Radhoštěm, 1.máje)
+      afternoon trips {'path': 3, 'branch': 1, 'beyond': 1, 'term': 1}; window slots [('15:17', 'empty', ''), ('16:17', 'path', 'Rožnov pod Radhoštěm, autobusová stanice')]
+      ends off the path: {'branch: Rožnov pod Radhoštěm, Dolní Paseky, točna': 1, 'beyond: Rožnov pod Radhoštěm, Dolní Paseky, točna': 1}
+[ok] 979: autobusová stanice -> restaurace Na Bečvici (core_to Horní Bečva, obecní úřad)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('12:35', 'term', 'Horní Bečva, restaurace Na Bečvici'), ('13:35', 'path', 'Horní Bečva, obecní úřad'), ('15:35', 'term', 'Horní Bečva, restaurace Na Bečvici'), ('16:35', 'term', 'Horní Bečva, restaurace Na Bečvici'), ('18:35', 'term', 'Horní Bečva, restaurace Na Bečvici'), ('19:35', 'term', 'Horní Bečva, restaurace Na Bečvici')]
+[ok] 979 Horní Bečva: autobusová stanice -> restaurace Na Bečvici (core_to Horní Bečva, obecní úřad)
+      afternoon trips {'term': 3}; window slots [('16:15', 'empty', '')]
+[ok] 622: revír -> autobusová stanice (core_to Bystřička, železniční stanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('15:58', 'path', 'Bystřička, železniční stanice')]
+[ok] 623: konečná -> Holešov (core_to Bystřička, železniční stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:59', 'path', 'Růžďka, vozovna ČSAD'), ('17:59', 'term', 'Růžďka, Holešov')]
+[ok] 628: rozcestí Ratiboř -> pod Vrtaným (core_to Kateřinice, lom)
+      afternoon trips {'path': 4, 'term': 3}; window slots [('14:52', 'term', 'Kateřinice, pod Vrtaným'), ('15:22', 'path', 'Kateřinice, lom'), ('15:52', 'path', 'Kateřinice, lom'), ('16:22', 'empty', '')]
+[ok] 630: autobusová stanice -> autobusová stanice (core_to Choryně, rozcestí Lhota)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('14:35', 'term', 'Kelč, autobusová stanice'), ('15:35', 'term', 'Kelč, autobusová stanice')]
+[SLOT-BRANCH] 631: autobusová stanice -> autobusová stanice (core_to Branky, náves)
+      afternoon trips {'term': 3, 'path': 1, 'branch': 2}; window slots [('15:05', 'empty', ''), ('16:05', 'branch', 'Loučka, Lázy, obecní úřad')]
+      ends off the path: {'branch: Loučka, Lázy, obecní úřad': 2}
+[ok] 101 Střelná: dopravní terminál -> Jednota (core_to Horní Lideč, u železniční stanice)
+      afternoon trips {'term': 3, 'path': 3}; window slots [('14:50', 'term', 'Střelná, Jednota'), ('15:50', 'empty', '')]
+[ok] 140 Hošťálková: dopravní terminál -> Pod horou (core_to Hošťálková, tělocvična)
+      afternoon trips {'path': 2, 'term': 4}; window slots [('15:10', 'term', 'Hošťálková, Pod horou'), ('16:10', 'term', 'Hošťálková, Pod horou')]
+[BRANCH] 640: dopravní terminál -> Leskové, Pod Javorem (core_to Halenkov, střed)
+      afternoon trips {'term': 6, 'branch': 1, 'path': 1}; window slots [('15:35', 'term', 'Velké Karlovice, Leskové, Pod Javorem'), ('16:35', 'term', 'Velké Karlovice, Leskové, Pod Javorem')]
+      ends off the path: {'branch: Nový Hrozenkov, točna': 1}
+[ok] 640 + 648: dopravní terminál -> točna (core_to Halenkov, střed)
+      afternoon trips {}; window slots [('16:05', 'empty', '')]
+[ok] 102: Pulčín -> autobusová stanice (core_to Horní Lideč, u železniční stanice)
+      afternoon trips {'path': 3}; window slots [('15:35', 'path', 'Horní Lideč, u železniční stanice')]
+[ok] 502: Kozinec -> autobusová stanice (core_to Horní Lideč, železniční stanice)
+      afternoon trips {'term': 1, 'path': 3}; window slots [('15:04', 'empty', ''), ('16:04', 'empty', '')]

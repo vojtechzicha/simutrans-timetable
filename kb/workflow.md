@@ -60,6 +60,9 @@ Known refresh triggers:
   one trip a day each way Praha – Brno.
 - **Moravskoslezský** (22 Dec 2026): buses of the ODIS live map on another workday (13:00–19:30; `registers/MSK/live.py`, then `roster.py`, then each page's build command) replace the 34 chosen and 17 extra ones.
   **S7 / S21:** when the class 690 battery units run through Český Těšín (planned for 2027), S7 becomes one train. **Coaches** of Ostrava and Karviná: 34 of the 41 have no record on their line yet, look again in spring. **S11** as a train again (after the works): Opava východ needs a sixth track first.
+- **Zlínský** (22 Dec 2026): **23 Dec 2026, 20:30** the live map poll ends (`registers/ZLK/live_poll.py`): `live.py 2026-12-22 2026-12-22 2026-12-23`, then `roster.py`, `pak_map.py` and each page's build command; it can replace chosen buses.
+  **31 Jan 2027** the diversion of the Uherské Hradiště town buses (Východ Větrná) ends. **8 Feb 2027** trains Horní Lideč – Bylnice again (592 stands in until then). **28 Feb 2027** 442 and 443 by Fryšták, náměstí again (typed that way already).
+  **8 Apr 2027** Ex2 beyond Vsetín again (its own change list). **30 Apr 2027** the detour of 950 to Hranice ends. **12 June 2027** 100, 101, 502 and 001101 get a new timetable when S2 runs Vsetín – Střelná again: read all four anew.
 - New pak objects installed (stand-ins `≈` can become exact): re-run the fleet/render steps.
 
 ## Create a new sheet

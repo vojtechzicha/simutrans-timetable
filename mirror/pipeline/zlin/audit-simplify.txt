@@ -1,0 +1,66 @@
+# Simplify check, zlin
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 9 Simutrans lines change number; each must be a through join
+   007 7 + 8: 001 / 007 / 008
+   009 10 + 9: 009 / 010 / 013
+   004 4 + 5: 004 / 005 / 010
+   002 2 + 6: 002 / 006
+   070 70: 055 / 070
+   056 56 + 93: 055 / 056 / 093 / 156
+   035 36 + 35: 035 / 036
+   052 51 + 52: 051 / 052
+   052 51 + 53 + 52: 051 / 052 / 053
+
+3-4. TRIPS and RATE of the public lines that changed (30): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   001      real  61 |  14 →  37 |  56 |  31 →  56 |  24 →  56
+   002      real  75 |  54 →  54 |  75 |  75 →  75 |  82 →  82
+   003      real  26 |  19 →  19 |  23 |  24 →  23 |  32 →  32
+   004      real  35 |  12 →  22 |  35 |  28 →  35 |  16 →  32
+   005      real  19 |  10 →  11 |  16 |   9 →   9 |  16 →  16
+   006      real  62 |  41 →  41 |  62 |  62 →  62 |  80 →  80
+   007      real  40 |  24 →  24 |  40 |  40 →  40 |  40 →  40
+   008      real  37 |  24 →  24 |  37 |  37 →  37 |  40 →  40
+   009      real  70 |  24 →  42 |  70 |  33 →  70 |  40 →  73
+   010      real  63 |  44 →  52 |  63 |  61 →  63 |  80 →  75
+   011      real  26 |  15 →  17 |  26 |  20 →  25 |  39 →  48
+   012      real  11 |   8 →   5 |   7 |   7 →   6 |  16 →  16
+   014      real  43 |  18 →  17 |  39 |  38 →  39 |  48 →  40   THIN
+   015      real  29 |  18 →  20 |  25 |  25 →  25 |  32 →  32
+   016      real  25 |  15 →  13 |  21 |  22 →  21 |  40 →  40
+   031      real  32 |  17 →  17 |  29 |  28 →  28 |  32 →  32
+   032      real  38 |  35 →  26 |  34 |  35 →  32 |  48 →  36   THIN
+   033      real  52 |  40 →  42 |  52 |  52 →  52 |  64 →  64
+   034      real   8 |   5 →   6 |   8 |   3 →   8 |  16 →  16
+   035      real   9 |   6 →   6 |   6 |   5 →   5 |  16 →  16
+   036      real   6 |   6 →   6 |   6 |   6 →   6 |  16 →  16
+   038      real  28 |  23 →  23 |  27 |  27 →  27 |  32 →  32
+   051      real  19 |  12 →   5 |  13 |  10 →  10 |  24 →  24
+   052      real  18 |   7 →  12 |  16 |   8 →  15 |  12 →  24
+   055      real  44 |  24 →  21 |  44 |  35 →  43 |  58 →  72
+   056      real   7 |   3 →   3 |   4 |   4 →   4 |  17 →  16
+   070      real  28 |  12 →  12 |  16 |  15 →  15 |  16 →  16
+   093      real   4 |   4 →   1 |   2 |   4 →   2 |  19 →  16
+   155      real  41 |  26 →  32 |  41 |  41 →  41 |  48 →  48
+   156      real   1 |   1 →   1 |   1 |   1 →   1 |   8 →  16
+
+LOST trips (had a slot, now none within 10 min or cut short): 12
+   001/142 Zlín, Univerzitní park 17:33 → Zlín, Příluky, nová zastávka 17:46: nearest slot 24 min off
+   001/511 Zlín, Pančava-Gemini 17:42 → Zlín, Baťova nemocnice, vozovna 17:47: nearest slot 13 min off
+   001/172 Zlín, Univerzitní park 19:38 → Zlín, Příluky, nová zastávka 19:51: nearest slot 19 min off
+   003/129 Zlín, Lesní Čtvrť 19:45 → Zlín, Louky, točna 20:03: nearest slot 13 min off
+   012/50 Zlín, Univerzitní park 16:32 → Želechovice nad Dřevnicí, křižovatka 16:56: nearest slot 11 min off
+   014/165 Zlín, Jižní Svahy, Středová 16:58 → Zlín, Filmové Ateliéry, točna 17:18: nearest slot 11 min off
+   016/60 Zlín, Prštné, Náves 13:09 → Zlín, Jižní Svahy, Středová 13:28: nearest slot 11 min off
+   032/169 Zlín, Kudlov, točna 16:56 → Zlín, Antonínova 17:13: nearest slot 16 min off
+   032/177 Zlín, Kudlov, točna 17:35 → Zlín, Antonínova 17:50: nearest slot 15 min off
+   032/189 Zlín, Kudlov, točna 18:55 → Zlín, Antonínova 19:10: nearest slot 15 min off
+   093/6 Otrokovice, Štěrkoviště 13:08 → Otrokovice, Kvítkovice, náves 13:30: no slot
+   093/8 Otrokovice, Štěrkoviště 14:26 → Otrokovice, Kvítkovice, náves 14:48: no slot
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 90 → 78; Simutrans lines 31 → 29, unchanged 1
+   gone: 1 Příluky (3), 10 + 9 + 13 (5), 9 + 8 + 1 Slunečná (1), 4 (3), 5 + 10 + 4 (1), 3 + 15 (3), 2 (9), 6 (8), 70 + 55 (2), 93 + 56 + 55 Kvítkovice (2), 56 Baťov (1), 32 U Majáku (3), 32 Kudlov (2)
+   new: 10 + 9 (4), 9 Baťova nemocnice (1), 4 + 5 (4), 3 (2), 15 (2), 13 (1), 1 (1), 2 + 6 (16), 70 (2), 56 + 93 (2), 32 (3)
+   changed: 7 + 8 (7 → 7), 10 (3 → 3), 14 (4 → 2), 16 (2 → 2), 11 Na Gruntech (2 → 2), 11 průmyslová zóna (2 → 1), 12 (2 → 1), 155 (3 → 2), 55 (3 → 2), 31 (2 → 2), 33 (4 → 4), 34 (2 → 2), 36 + 35 (3 → 3), 38 (3 → 3), 51 + 52 (1 → 1), 51 + 53 + 52 (1 → 1), 90 (2 → 1)

@@ -7118,6 +7118,136 @@
      "note": "S15: the track at Krnov"
     }
    ]
+  },
+  {
+   "file": "Zlín - Otrokovice (city).html",
+   "name": "Zlín · Otrokovice (city)",
+   "slug": "zlin-otrokovice-city",
+   "status": "active",
+   "modes": [
+    "trolleybus",
+    "bus"
+   ],
+   "region": "Zlínský kraj",
+   "kind": "kraj",
+   "planId": "zlin",
+   "summary": "The trolleybuses and buses of Zlín and Otrokovice: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -I registers/ZLK/live.py <date> <poll days of this timetable>; python3 -I registers/ZLK/fleet_build.py <date>; python3 -I registers/ZLK/roster.py <date>; python3 -I registers/ZLK/pak_map.py <date>; python3 kraj/zlin_spec.py; python3 kraj/build.py zlin; python3 kraj/check.py zlin from kraj/ (all from pipeline/)",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, DSZO duties 13–22 Dec 2026 (registers/ZLK/2026-12-22)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 15 Dec 2026",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/ZLK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-22T20:48:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Zlínsko.html",
+   "name": "Zlínsko",
+   "slug": "zlinsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Zlínský kraj",
+   "kind": "kraj",
+   "planId": "zlinsko",
+   "summary": "The regional buses, coaches and trains of Zlínsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -I registers/ZLK/live.py <date> <poll days of this timetable>; python3 -I registers/ZLK/fleet_build.py <date>; python3 -I registers/ZLK/roster.py <date>; python3 -I registers/ZLK/pak_map.py <date>; python3 -X utf8 kraj/new_spec.py zlinsko --force; python3 kraj/build.py zlinsko; python3 kraj/check.py zlinsko from kraj/ (all from pipeline/)",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 Dec 2026 (registers/ZLK/2026-12-22)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/ZLK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-22T20:48:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Kroměřížsko.html",
+   "name": "Kroměřížsko",
+   "slug": "kromerizsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Zlínský kraj",
+   "kind": "kraj",
+   "planId": "kromerizsko",
+   "summary": "The town and regional buses, the coach and the trains of Kroměřížsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -I registers/ZLK/live.py <date> <poll days of this timetable>; python3 -I registers/ZLK/fleet_build.py <date>; python3 -I registers/ZLK/roster.py <date>; python3 -I registers/ZLK/pak_map.py <date>; python3 -X utf8 kraj/new_spec.py kromerizsko --force; python3 kraj/build.py kromerizsko; python3 kraj/check.py kromerizsko from kraj/ (all from pipeline/)",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 Dec 2026 (registers/ZLK/2026-12-22)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/ZLK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-22T20:48:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Uherskohradišťsko.html",
+   "name": "Uherskohradišťsko",
+   "slug": "uherskohradistsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Zlínský kraj",
+   "kind": "kraj",
+   "planId": "slovacko",
+   "summary": "The town and regional buses, coaches and trains of Uherskohradišťsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -I registers/ZLK/live.py <date> <poll days of this timetable>; python3 -I registers/ZLK/fleet_build.py <date>; python3 -I registers/ZLK/roster.py <date>; python3 -I registers/ZLK/pak_map.py <date>; python3 -X utf8 kraj/new_spec.py slovacko --force; python3 kraj/build.py slovacko; python3 kraj/check.py slovacko from kraj/ (all from pipeline/)",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 Dec 2026 (registers/ZLK/2026-12-22)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/ZLK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-22T20:48:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Vsetínsko - Valašsko.html",
+   "name": "Vsetínsko · Valašsko",
+   "slug": "vsetinsko-valassko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Zlínský kraj",
+   "kind": "kraj",
+   "planId": "valassko",
+   "summary": "The town and regional buses and trains of Vsetínsko and Valašsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -I registers/ZLK/live.py <date> <poll days of this timetable>; python3 -I registers/ZLK/fleet_build.py <date>; python3 -I registers/ZLK/roster.py <date>; python3 -I registers/ZLK/pak_map.py <date>; python3 -X utf8 kraj/new_spec.py valassko --force; python3 kraj/build.py valassko; python3 kraj/check.py valassko from kraj/ (all from pipeline/)",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 Dec 2026 (registers/ZLK/2026-12-22)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/ZLK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "publishes": [
+    {
+     "at": "2026-12-22T20:48:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
   }
  ]
 }
