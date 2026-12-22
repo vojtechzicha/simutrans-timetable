@@ -312,9 +312,9 @@ CUR = '754'; ORL, IV = 'Orlovice', 'Ivanovice na Hané, autobusová stanice'
 line(CUR, [IV, ME, ORL, VA], 'Ivanovice na Hané – Medlovice – Moravské Málkovice – Orlovice: Ivanovice 12:21, 14:21, 14:51, 15:31, 16:26, 17:31, 18:31, Orlovice 13:00, 14:50, 15:30, 17:05, 17:30, 19:10. '
  'Once a day the bus runs Vyškov 13:18 – Orlovice (round Ivanovice, Chvalkovice na Hané) and Orlovice 14:20 – Vyškov. '
  'Medlovice, rozcestí 15:25 to Orlovice is the 753 from Vyškov running on (card of 753). Orlovice 15:45 to Moravské Málkovice is off the pattern. '
- 'Simplified: Ivanovice – Orlovice is one plain line every 60; before 22 Dec it was every 480 with six trips each way.',
- sim('754', 60, 'Every 60, 1 bus: Ivanovice :31 to Orlovice, Orlovice :05 back, 19 minutes each way. The 15:30 from Orlovice goes round Ivanovice, Chvalkovice na Hané in the timetable.',
-     I(IV, ORL, '15:31', sp=9), I(ORL, IV, '17:05', sp=14)),
+ 'Simplified: Ivanovice – Orlovice is one plain line every 60. Every bus from Orlovice goes round by Chvalkovice na Hané, as the real 15:30 does: with the 13:18 from Vyškov the village has more buses than its two real ones.',
+ sim('754', 60, 'Every 60, 1 bus: Ivanovice :31 to Orlovice, 19 minutes; Orlovice :55 back to Ivanovice, 19 minutes, and on round by Chvalkovice na Hané, 7 minutes more.',
+     I(IV, ORL, '15:31', sp=9), I(ORL, IV, '16:55', stops=trip(14)['S'] + trip(10)['S'][trip(10)['S'].index(IV) + 1:], rt=26)),
  sim('754 Vyškov', 480, 'Vyškov 13:18 through Ivanovice and Chvalkovice na Hané to Orlovice (52 minutes), Orlovice 14:20 back to Vyškov (38 minutes). One bus.',
      X(VA, ORL, '13:18'), X(ORL, VA, '14:20'), window=W480))
 
@@ -478,7 +478,7 @@ c['owner_checks'] = [
  ['602', '602 Rousínov, 1 bus: Bučovice 13:32 and 15:30 and Rousínov 14:01 are exact; no real bus leaves Rousínov at 12:59, and the 15:30 really ends at Dražovice.', 'without it: 1 bus less, and one bus fewer than the timetable both ways between Rousínov and Bučovice.'],
  ['632', 'Bučovice 13:34 and 14:29 are exact, the 14:50 back leaves at 14:52, 1 bus. No real bus leaves Slavkov at 13:57.', 'the 14:50 to the minute, 2 buses.'],
  ['983', 'Vyškov 13:35 and 16:50 and Morkovice 14:44 are exact, 1 bus. No real bus leaves Morkovice at 17:58.', 'without the 16:50, the same 1 bus.'],
- ['754', '754 every 60, 1 bus (2 before), with 754 Vyškov as it really runs. The 15:31, 17:31 and 18:31 from Ivanovice and the 17:05 from Orlovice are exact, the other real trips up to 25 minutes off.',
+ ['754', '754 every 60, 1 bus (2 before), with 754 Vyškov as it really runs. The 15:31, 17:31 and 18:31 from Ivanovice are exact, the Orlovice :55 is 5 minutes from the real 13:00 and 14:50, the other real trips are up to 25 minutes off.',
   'six of the real trips each way, every 480: 2 buses.'],
  ['630', '630 every 60 has slots with no bus: Šaratice 18:31 towards Lovčičky (Hodějice 17:47), Hodějice 18:47 (the 19:31 at Šaratice starts at Slavkov), Otnice 13:50 and 17:50 towards Hodějice (Lovčičky 13:44, 17:44).',
   'type the real through buses only (5 + 5 at Šaratice and Otnice on a 480 cycle): 4 buses, as many as the every-60 line needs with 2 minutes at Lovčičky.'],

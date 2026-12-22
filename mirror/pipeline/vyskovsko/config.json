@@ -2716,7 +2716,7 @@
     "Orlovice",
     "Vyškov, autobusové nádraží"
    ],
-   "note": "Ivanovice na Hané – Medlovice – Moravské Málkovice – Orlovice: Ivanovice 12:21, 14:21, 14:51, 15:31, 16:26, 17:31, 18:31, Orlovice 13:00, 14:50, 15:30, 17:05, 17:30, 19:10. Once a day the bus runs Vyškov 13:18 – Orlovice (round Ivanovice, Chvalkovice na Hané) and Orlovice 14:20 – Vyškov. Medlovice, rozcestí 15:25 to Orlovice is the 753 from Vyškov running on (card of 753). Orlovice 15:45 to Moravské Málkovice is off the pattern. Simplified: Ivanovice – Orlovice is one plain line every 60.",
+   "note": "Ivanovice na Hané – Medlovice – Moravské Málkovice – Orlovice: Ivanovice 12:21, 14:21, 14:51, 15:31, 16:26, 17:31, 18:31, Orlovice 13:00, 14:50, 15:30, 17:05, 17:30, 19:10. Once a day the bus runs Vyškov 13:18 – Orlovice (round Ivanovice, Chvalkovice na Hané) and Orlovice 14:20 – Vyškov. Medlovice, rozcestí 15:25 to Orlovice is the 753 from Vyškov running on (card of 753). Orlovice 15:45 to Moravské Málkovice is off the pattern. Simplified: Ivanovice – Orlovice is one plain line every 60. Every bus from Orlovice goes round by Chvalkovice na Hané, as the real 15:30 does: with the 13:18 from Vyškov the village has more buses than its two real ones.",
    "sim": [
     {
      "name": "754",
@@ -2746,9 +2746,8 @@
        "fr": "Orlovice",
        "to": "Ivanovice na Hané, autobusová stanice",
        "at": [
-        "17:05"
+        "16:55"
        ],
-       "lay": 2,
        "stops": [
         "Orlovice",
         "Moravské Málkovice, u koupaliště",
@@ -2758,12 +2757,16 @@
         "Ivanovice na Hané, Fischer",
         "Ivanovice na Hané, u Škrku",
         "Ivanovice na Hané, Žižkova",
+        "Ivanovice na Hané, autobusová stanice",
+        "Ivanovice na Hané, Chvalkovice na Hané",
+        "Ivanovice na Hané, Žižkova",
         "Ivanovice na Hané, autobusová stanice"
        ],
-       "rt": 19
+       "rt": 26,
+       "lay": 2
       }
      ],
-     "why": "Every 60, 1 bus: Ivanovice :31 to Orlovice, Orlovice :05 back, 19 minutes each way. The 15:30 from Orlovice goes round Ivanovice, Chvalkovice na Hané in the timetable."
+     "why": "Every 60, 1 bus: Ivanovice :31 to Orlovice, 19 minutes; Orlovice :55 back to Ivanovice, 19 minutes, and on round by Chvalkovice na Hané, 7 minutes more."
     },
     {
      "name": "754 Vyškov",
@@ -4330,7 +4333,7 @@
   ],
   [
    "754",
-   "754 every 60, 1 bus, with 754 Vyškov as it really runs. The 15:31, 17:31 and 18:31 from Ivanovice and the 17:05 from Orlovice are exact, the other real trips up to 25 minutes off.",
+   "754 every 60, 1 bus, with 754 Vyškov as it really runs. The 15:31, 17:31 and 18:31 from Ivanovice are exact, the Orlovice :55 is 5 minutes from the real 13:00 and 14:50, the other real trips are up to 25 minutes off.",
    "six of the real trips each way, every 480: 2 buses."
   ],
   [

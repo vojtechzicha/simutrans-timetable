@@ -149,10 +149,10 @@ line(CUR, [ZN, 'Moravské Budějovice, autobusové nádraží', 'Jihlava, autobu
 
 CUR = '814'; BI, PU = 'Biskupice-Pulkov, Biskupice', 'Biskupice-Pulkov, Pulkov'
 line(CUR, [ZN, 'Hluboké Mašůvky, hostinec', 'Jevišovice, náměstí', 'Slatina, obecní úřad', BI, PU],
- 'Znojmo hourly at :01 to Biskupice, Pulkov or Slatina. Every two hours one bus runs Znojmo :01 odd – Biskupice and back :58 (13:58 is the '
- 'Pulkov bus passing), all exact. The bus of the even hours runs Znojmo 14:01 – Pulkov and back 15:25: its own line, as Pulkov, Biskupice has no '
- 'other bus. The 16:01 and 19:01 end at Slatina and do not come back (buses going home); the 12:04 from Slatina is off the pattern.',
- sim('814', 120, 'Znojmo – Hluboké Mašůvky – Jevišovice – Slatina – Biskupice, 52 minutes out, 53 back.', leg(ZN, BI, '15:01', sp=3), leg(BI, ZN, '15:58', sp=6)),
+ 'Znojmo hourly at :01 to Biskupice, Pulkov or Slatina. One bus runs every two hours from Znojmo at :01 in odd hours, exact, by Biskupice to Pulkov and back at :57 (the real 13:55; '
+ 'the real 15:01 and 17:01 turn at Biskupice, here all go on to Pulkov, so Biskupice is passed 2 minutes later than really). The bus of the even hours runs Znojmo 14:01 – Pulkov and back 15:25: its own line. '
+ 'The 16:01 and 19:01 end at Slatina and do not come back (buses going home); the 12:04 from Slatina is off the pattern.',
+ sim('814', 120, 'Znojmo – Hluboké Mašůvky – Jevišovice – Slatina – Biskupice – Pulkov, 54 minutes out, 53 back.', leg(ZN, PU, '13:01', sp=25), leg(PU, ZN, '13:57', sp=30)),
  sim('814 Pulkov', 480, 'Znojmo 14:01 – Biskupice – Pulkov (55 minutes), back 15:25 (56 minutes). One bus; the eight-hour repeats are at night.',
      leg(ZN, PU, '14:01', sp=83), leg(PU, ZN, '15:25', sp=84), window=['13:30', '16:30']))
 

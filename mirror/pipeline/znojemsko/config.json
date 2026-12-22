@@ -966,7 +966,7 @@
     "Biskupice-Pulkov, Biskupice",
     "Biskupice-Pulkov, Pulkov"
    ],
-   "note": "Znojmo hourly at :01 to Biskupice, Pulkov or Slatina. Every two hours one bus runs Znojmo :01 odd – Biskupice and back :58 (13:58 is the Pulkov bus passing), all exact. The bus of the even hours runs Znojmo 14:01 – Pulkov and back 15:25: its own line, as Pulkov, Biskupice has no other bus. The 16:01 and 19:01 end at Slatina and do not come back (buses going home); the 12:04 from Slatina is off the pattern.",
+   "note": "Znojmo hourly at :01 to Biskupice, Pulkov or Slatina. One bus runs every two hours from Znojmo at :01 in odd hours, exact, by Biskupice to Pulkov and back at :57 (the real 13:55; the real 15:01 and 17:01 turn at Biskupice, here all go on to Pulkov, so Biskupice is passed 2 minutes later than really). The bus of the even hours runs Znojmo 14:01 – Pulkov and back 15:25: its own line. The 16:01 and 19:01 end at Slatina and do not come back (buses going home); the 12:04 from Slatina is off the pattern.",
    "sim": [
     {
      "name": "814",
@@ -974,9 +974,9 @@
      "legs": [
       {
        "fr": "Znojmo, nádraží",
-       "to": "Biskupice-Pulkov, Biskupice",
+       "to": "Biskupice-Pulkov, Pulkov",
        "at": [
-        "15:01"
+        "13:01"
        ],
        "stops": [
         "Znojmo, nádraží",
@@ -1002,17 +1002,19 @@
         "Slatina, horní zastávka",
         "Slatina, Kratochvilka",
         "Slatina, Kratochvilka, křižovatka",
-        "Biskupice-Pulkov, Biskupice"
+        "Biskupice-Pulkov, Biskupice",
+        "Biskupice-Pulkov, Pulkov"
        ],
-       "rt": 52
+       "rt": 54
       },
       {
-       "fr": "Biskupice-Pulkov, Biskupice",
+       "fr": "Biskupice-Pulkov, Pulkov",
        "to": "Znojmo, nádraží",
        "at": [
-        "15:58"
+        "13:57"
        ],
        "stops": [
+        "Biskupice-Pulkov, Pulkov",
         "Biskupice-Pulkov, Biskupice",
         "Slatina, Kratochvilka, křižovatka",
         "Slatina, Kratochvilka",
@@ -1040,7 +1042,7 @@
        "rt": 53
       }
      ],
-     "why": "Znojmo – Hluboké Mašůvky – Jevišovice – Slatina – Biskupice, 52 minutes out, 53 back."
+     "why": "Znojmo – Hluboké Mašůvky – Jevišovice – Slatina – Biskupice – Pulkov, 54 minutes out, 53 back."
     },
     {
      "name": "814 Pulkov",

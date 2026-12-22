@@ -1046,3 +1046,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **Ordinary stations and stops need a sample, not favourites.** 200 stops and 197 stations looked at in the two IREDO kraje gave 12 and 15 kinds that cover nearly nine of ten; drawn once as switches (sign, shelter, ground), they serve every kraj.
 - **Lists made from the national plan age.** "Also in the okres" named pages that hold none of the lines. The designers' own sentence with line numbers replaced it.
 - **22 Dec (night): the check of seznam-autobusu.cz is waited out.** Two sessions had stopped for the evening and left the site to the owner; the owner says it goes away by itself in about 30 seconds and to go on. The rule is in the seznam-autobusu row of `sources.md`: owner's Chrome, wait without clicking, one session at a time, slowly; anything more than waiting is the owner's.
+
+## 23 Dec — small places
+- **A threshold of two buses hides the smallest villages.** `settle_check.py --min 2` and `oneway_check.py` never listed a hamlet that fell from two buses to one: Pulkov (814) and Chvalkovice na Hané (754) had lost half their buses, unnamed, on pages checked five times. `audit/share_check.py <all sheets of the kraj>` lists every place
+  that loses a third or more of the buses one can get on or off, however few: about 100 rows for a big kraj, most of them named; read them all. Both gaps cost no bus.
+- **"Bor,Damnov" is not Bor.** The readers dropped the empty middle column of a stop name, so a village part counted as its town (found by the Plzeňský session). `registers/PLK/parts.py` reads the timetable's own columns; `registers/PAK/settle_check.py` uses it now. IDS JMK writes ordinary stops into that column.

@@ -601,3 +601,6 @@ What stays short, `oneway_check.py` 79 → 40 rows:
 Fast buses are typed where they fit an interval (owner; kb/rules/bus-sheets.md "Fast buses are typed"). Eight real ones leave Brno for Znojmo without stops (12:55, 13:55, 14:25, 14:55, 15:25, 15:55, 16:25, 16:55; 725108/265, /261, /105, /183, /263, 729108/243, 728108/143, /231) and one Znojmo (15:42, 729108/244).
 108 rychlík every 60, two rows: Brno 54 (:55, exact for five of the eight), Znojmo 56 (:57, halfway between the slow :42 and :12; the real 15:42 is 15 minutes off). Round 52 + 10 + 52 + 6 = 120 minutes, 2 buses. Typed 8 for 8 out, 8 for 1 back. The slow line is unchanged: with it 24 for 22 out.
 Every 30 costs 4 buses for the same number of real trips; the exact trips every 480 cost 4 as well. Afternoon ride from the wish to leave to Znojmo, 13:00 – 17:00: really 69 minutes, before 90, now 78.
+
+## 814 to Pulkov (23 Dec 2026)
+Two real buses reach Pulkov (814/25 at 13:55, 814/83 at 14:56) and two leave (814/30 at 13:55, 814/84 at 15:25), one each way was typed (audit/share_check.py): the every-120 line turned at Biskupice. It now takes the road of 814/25 and /30 to Pulkov: Znojmo 0 (13:01 exact), Pulkov 56 (:57; the real bus turns in the same minute, here 2 minutes), round 54 + 2 + 53 + 11 = 120, 1 bus as before.

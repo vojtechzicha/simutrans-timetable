@@ -485,3 +485,6 @@ What stays short, `oneway_check.py` 53 → 31 rows:
 | the other rows | single trips on side roads: 641 by the garages 12:30 and 12:48; 166 from motorest 12:31; 167 Senetářov 12:41; 602 from u školy 12:57; 753 Pačlavice 12:59 (2 rows) and Vyškov 14:09; 754 Orlovice 15:30 (2 rows); 644 13:38 by u školy; 650 Nesovice 16:39; 731 Olšany 18:07 |
 
 `thin_both.py` lists nothing. `settle_check.py`: the 107 rows, 610 at Klobouky, and 750 at Dědice (the check leaves out the buses that call at stops of Vyškov again after Dědice; all three 750 lines pass it, 18 each way). `spacing_check.py`: 630 + 610 Lovčičky (the wait is shorter than the real one) and 167 + 157 (Blanensko; no shift shortens it by 3 minutes), both as before. `double_check.py`: nothing on this page. `simplify_check.py` against the published page: over the limit 0, stops lost 0; nine trips of 156 are 12 to 20 minutes from a trip now, the price of every 45.
+
+## 754 by Chvalkovice na Hané (23 Dec 2026)
+Two real buses call at Chvalkovice na Hané (754/503 at 13:48, 754/10 at 15:57), one was typed (audit/share_check.py). 754 every 60 now ends its way back with the round of 754/10: Ivanovice, aut.st. – Chvalkovice – aut.st., 7 minutes. Orlovice moves from :05 to :55 (54), round 19 + 5 + 26 + 10 = 60, 1 bus as before; the exact 17:05 goes. Ivanovice :31 stays.
