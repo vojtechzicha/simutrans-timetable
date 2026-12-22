@@ -361,6 +361,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - *Where the timetable names them* (national JDF export): three marks, different by region, so look for all three before saying "none here": `Navaznosti.txt` rows with "(přímý vůz)" (Královéhradecký 261,
     Pardubický 69, Liberecký, Vysočina, Jihočeský), the same file with "(bez přestupu)" (Moravskoslezský, Vysočina, Zlínský), `Caskody.txt` type `p` "pokračuje na lince" (Jihočeský, Zlínský, Plzeňský, Karlovarský). Olomoucký has none. A `Navaznosti` row without these words is
     only a connection. The same line number running on into itself is one trip in two pieces: type it to its real far end. Ready reader: `registers/HKK/through.py` (22 Dec 2026).
+- **Real minutes come before even spacing (owner, 23 Dec 2026, told by the session IDPK).** Before a line is moved because it leaves together with another, count whether the real buses or trams do so too. Where they really bunch (Plzeň trams 1 and 2 in one direction,
+  415 and 584 at Krupá: both 12:31, both 14:46), leave them. Move a line only where the real ones are spread out and our typing put them together, as below.
 - **Spacing on a shared road (owner, 22 Dec 2026).** Lines on intervals that share a road must not leave together all afternoon when the real buses are spread out: 614 and 691, both every 60, left Fulnek for
   Odry within 2 minutes of each other 8 times of 8, on a road with 12 real departures. Trip, stop and village counts don't show it. Choose the offsets of lines on one road together from the first
   design, both directions at once.

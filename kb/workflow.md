@@ -63,6 +63,7 @@ Known refresh triggers:
 - **Zlínský** (22 Dec 2026; the closure Vsetín – Horní Lideč is followed, `registers/ZLK/2026-12-22/works.md`): **23 Dec 2026, 20:30** the live map poll ends: `live.py 2026-12-22 2026-12-22 2026-12-23`, `fleet_build.py`, then `registers/ZLK/pages.py 2026-12-22`; it can replace chosen buses.
   **31 Jan 2027** the diversion of the Uherské Hradiště town buses (Východ Větrná) ends. **9 Feb 2027** S2 runs Bylnice – Horní Lideč again ("S2 Bylnice 9 February – 12 June"), the 592 (Zlínsko) goes. **28 Feb 2027** 442 and 443 by Fryšták, náměstí again (typed that way already).
   **9 Apr 2027** Ex2 to Púchov again (its own change list). **30 Apr 2027** the detour of 950 to Hranice ends. **13 June 2027** the full S2 with more trains than before; 100, 101, 502 and 001101 get a new timetable, 101 rychlík ends: read all four anew.
+- **20 Jul 2027** the closure timetable of 523 Plzeň – Rožmitál (Příbramsko) ends: Plzeň :27 → :35, 78 → 70 minutes, and the stop at Hořehledy changes.
 - New pak objects installed (stand-ins `≈` can become exact): re-run the fleet/render steps.
 
 ## Create a new sheet
