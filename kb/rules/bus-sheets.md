@@ -337,8 +337,12 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - A two- to four-row every-480 line of real trips is not too complicated ("apart means typed apart" asks for it): leave it.
 - **Spacing on a shared road (owner, 22 Dec 2026).** Lines on intervals that share a road must not leave together all afternoon when the real buses are spread out: 614 and 691, both every 60, left Fulnek for
   Odry within 2 minutes of each other 8 times of 8, on a road with 12 real departures. Trip, stop and village counts don't show it. Choose the offsets of lines on one road together from the first
-  design, both directions at once. Move one of the two when it costs no bus, keeps every turn-round (2 min or more) and stays near the line's real minutes. Leave them together only where the real buses
-  are, or where nothing better exists, and note why. Check: `audit/double_check.py <all designs of the kraj>`, every pair with four or more doubled departures, before publishing.
+  design, both directions at once.
+  - *Measure the wait, not the doubles:* `audit/spacing_check.py <all designs of the kraj>` gives the mean wait of a passenger who comes at any minute 12:00–20:00, real against typed, with the real running
+    times, and tries every shift of a whole line. (`double_check.py` only counts departures within 2 minutes: moving a bus by 3 minutes mends that count and helps nobody.)
+  - *Move a line* when the wait gets clearly shorter (3 minutes or more) and isn't already shorter than the real one, at no extra bus and with turn-rounds of 2 min or more. Move the one whose minutes are already
+    bent. A line on its exact real minutes stays: that minute is usually a connection. Look at the line's every-480 through joins first, they may already hold the new minute.
+  - Of 35 such pairs in Jihomoravský one was worth moving, of 64 in Moravskoslezský about eight. Leave the rest.
 - **IDS JMK specifics (Jihomoravský kraj, 18 Dec 2026):**
   - *Through joins:* the IDS JMK GTFS (`kordis-jmk.cz/gtfs/gtfs.zip`; the 28 Sep feed is the one with trips) sets `block_id` on about
     14 % of trips, in pairs and threes: the linked trips are one bus with passengers staying on, so a through join as in PID. A trip's
