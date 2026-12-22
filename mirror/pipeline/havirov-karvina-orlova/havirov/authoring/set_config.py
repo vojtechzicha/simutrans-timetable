@@ -24,15 +24,14 @@ line('402', 'Šumbark – Město – Podlesí – Albrechtice every 30 minutes, 
      sim('402', 30, row(LID, ALB, [23]), row(ALB, LID, [7])),
      sim('402 Stonava', 480, row(LID, STO, ['11:23', '12:23', '12:53']), row(STO, LID, ['12:05', '13:05', '13:35']),
          why='The buses that go on to Stonava, sídliště Nový svět. They leave Šumbark together with a bus of 402.'))
-line('403', 'Petřvald, Březiny – Šumbark – Město – Podlesí every 30 minutes. Simplified: after 17:00 the real line runs hourly.',
+line('403', 'Petřvald, Březiny – Šumbark – Město – Podlesí every 30 minutes. 409 between Podlesí and Šumbark, točna Petřvaldská is on this line: its buses (16:46, 17:46 and 18:46 from Podlesí, 17:52 and 18:52 back) are the ones between the hourly 403 of the evening. '
+     'Simplified: here they go on to and come from Petřvald, Březiny.',
      sim('403', 30, row(BRE, AN, [9]), row(AN, BRE, [16])))
 line('404', 'Podlesí – Město – Šumbark every 15 minutes. Simplified: from 17:35 the real line runs every 30 minutes.',
      sim('404', 15, row(AN, LID, [12]), row(LID, AN, [0])))
 line('405', 'Podlesí, lesopark – Prostřední Suchá – Šumbark every hour, and the evening buses that turn at the bus station. Simplified: the real 18:36 from Šumbark to the bus station is the 18:44 to lesopark.',
      sim('405', 60, row(LES, SU2, [22]), row(SU2, LES, [44])),
      sim('405 Podlesí', 480, row(AN, SU2, ['18:59', '19:59']), row(SU2, AN, ['19:07', '20:05']), why='The evening buses to and from the bus station.'))
-line('409', 'Evening line Podlesí – Šumbark: 16:46 to 18:52 at the real minutes. The 16:52 back is the real 8:52.',
-     sim('409', 480, row(AN, PET, ['16:46', '17:46', '18:46']), row(PET, AN, ['16:52', '17:52', '18:52'])))
 line('410', 'Šumbark – Město – Podlesí – Dolní Datyně every hour, short buses between Podlesí and Dolní Datyně, and one bus in eight hours by Bludovice, pošta. '
      'Simplified: the short buses run every hour at the minutes most real ones keep, and stand for the two buses of 414 (Dolní Datyně 12:40 and 14:40 to Podlesí) too.',
      sim('410', 60, row(DAT, LID, [5], notvia=[POS]), row(LID, DAT, [9], notvia=[POS])),
@@ -68,5 +67,6 @@ c = base(R, title='Havířov', output_html='Havířov.html', jdf=dict(base(R)['j
          areas=[dict(id='havirov', name='Havířov', prefix='876', kind='mhd', branch='Transdev Slezsko pr. Havířov', depot='provozovna Havířov', fleet=['40', '41', '42'], town=None)],
          regular_not_diversion={'876420': 'the diversion of 13–21 Dec 2026 is over; the regular timetable is modelled'},
          unmodelled={'407': 'night line, 23:45, 3:40 and 3:42.', '408': 'night line, 23:20, 0:15, 1:30 and 2:30.',
+                     '409': 'no line of its own: it runs between Podlesí and Šumbark, točna Petřvaldská at the minutes of 403 and is on card 403.',
                      '414': 'no line of its own: three buses on the day. The 12:40 and 14:40 from Dolní Datyně to Podlesí run on 410 Podlesí (12:38 and 14:38), the third is a school bus at 6:57.'})
 write(R, c)

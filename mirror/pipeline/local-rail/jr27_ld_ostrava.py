@@ -242,7 +242,7 @@ LINES = [
         'wait_points': wp(),
         'notes': [
             'Leo Express Praha – Ostrava – Bohumín every 8 h on the real LE 1253 (Praha 10:23 → Bohumín 14:04) and LE 1254 (Bohumín 5:57 → Praha 10:13), 10 min at Praha hl. n. as in reality. The train waits at Bohumín until the 21:57 slot.',
-            'In JR2027 these trains no longer stop at Přerov.',
+            'In the 2027 timetable these trains no longer stop at Přerov.',
         ],
     },
     {

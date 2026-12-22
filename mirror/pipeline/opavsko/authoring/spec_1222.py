@@ -112,7 +112,7 @@ def sections(b, Ls, city, rail=None):
         items = [f'<li id="chg-l-{L}"><a href="#l-{L}">{L}</a> · {E(TX.GAME_NAME[L])}<ul>' + ''.join(f'<li>{i}</li>' for i in TX.GAME[L]) + '</ul></li>' for L in TX.GAME]
         if rail:
             for x in rail.get('changes', []): items.append(f'<li id="chg-t-{x["id"].removeprefix("chg-")}"><a href="#t-{x["id"].removeprefix("chg-")}">{E(x["line"])}</a>: {E(x["text"])}</li>')
-        out.append(dict(id='game', nav='In the game', place='top', html='<h2 id="game">In the game</h2><p class="sub">Your save of 22 Dec 2026 has times on these bus lines only' + (', and the trains below' if rail else '') + '. Every other bus card is a line to build as it stands.</p><ul class="sub" style="padding-left:20px">' + ''.join(items) + '</ul>'))
+        out.append(dict(id='game', nav='In the game', place='top', html='<h2 id="game">In the game</h2><p class="sub">Your save of 22 Dec 2026 has times on these bus lines' + (' and the trains below' if rail else '') + '. Every other bus card is a line to build as it stands.</p><ul class="sub" style="padding-left:20px">' + ''.join(items) + '</ul>'))
     lo = [f'<b>{E(k)}:</b> {E(v)}' for k, v in b.CF['unmodelled'].items()] + (TX.RUN_ON_CITY if city else TX.RUN_ON)
     lo += [f'<b>{E(A.nice(s))}</b> ({E(", ".join(v["lines"]))}): {E(v.get("why") or "")}' for s, v in b.cov['uncovered'].items()]
     h = '<h2 id="unmodelled">Left out</h2><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{x}</li>' for x in lo) + ((rail or {}).get('not_modelled_html') or '') + '</ul>' + ''.join(f'<p class="sub">{x}</p>' for x in (TX.NETWORK_CITY if city else TX.NETWORK))
@@ -136,8 +136,9 @@ rail = [c for c in moved if c[0] == 'trains-long-distance'] + [['@opavsko_rail',
 spec2 = dict(slug='opavsko', page_title='Opavsko · Hlučínsko', output='Opavsko - Hlucinsko.html', title='Opavsko · Hlučínsko',
              eyebrow='Moravskoslezský kraj · okres Opava · buses: timetable of Tuesday 15 Dec 2026 · trains: 11–15 Jan 2027',
              lede='The regional buses of Opavsko, Vítkovsko and Hlučínsko (ODIS) and the trains of okres Opava. Each card lists its stops in the order to build them.',
-             stats=[[str(n), 'buses needed'], [str(m), 'bus lines in Simutrans']],
-             how=HOW + ['<b>Lines that change number:</b> the bus goes on under the next number with the passengers on board; the stop list says where. At a stop that is not bold the bus does not wait.',
+             stats=[[str(n), 'buses needed on the bus lines'], [str(m), 'bus lines in Simutrans']],
+             how=HOW + ['<b>Buses for the trains:</b> the replacement buses of S11 and S12 are on the train cards and come on top of the buses counted above.',
+                        '<b>Lines that change number:</b> the bus goes on under the next number with the passengers on board; the stop list says where. At a stop that is not bold the bus does not wait.',
                         '<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.'],
              groups=[dict(id='bus', label='Buses', title='Regional buses', mode='bus', cards=[['%opavsko', 'l-' + L] for L in Lr]), dict(id='rail', label='Trains', title='Trains', mode='rail', cards=rail)], sections=sections(br, Lr, False, RAIL))
 json.dump(spec2, open(os.path.join(KRAJ, 'sheets', 'opavsko.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('opavsko', len(Lr), 'bus cards +', len(rail), 'trains', m, 'Simutrans lines', n, 'buses')

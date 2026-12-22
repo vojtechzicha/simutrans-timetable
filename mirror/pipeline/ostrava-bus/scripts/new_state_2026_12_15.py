@@ -236,7 +236,13 @@ S['l47'] = dict(kind='game', chg=[('Game line 800047, towards Plesná', 'stops i
                                   ('Towards Studentská', 'stops in: Plesná, Liščí (between Plesenka and Plesná, statek) and Plesná, U Osošníku (between Kopaniny and Spojovací)'),
                                   ('Stops to build', 'Plesná, U Osošníku and Plesná, Liščí are not in the game yet')],
                 chk=[C_('800047', 9, 'stops', [], ['U Osošníku']), C_('800047', 12, 'stops', [], ['Stavebniny']), C_('800047', 21, 'stops', [], ['Liščí']), C_('800047', 23, 'stops', [], ['U Osošníku'])])
-S['l48'] = dict(kind='game', chg=[('Game line 800048, bus in', '7878 (Solaris Urbino 18 IV CNG, Garáže Hranečník): the line needs 11 buses (every 10, a round of 110 min), the game has 10'),
+_J = "<td>Hrabová, průmyslová zóna jih</td><td class='arr'>&rarr;</td><td>Zábřeh, "
+S['l48'] = dict(kind='game', text_edits=[       # from 13 Dec the 14:07 runs to Pískové doly too, not to Kotva
+                    (f"<tr>{_J}Kotva</td><td class='n'>single trip</td><td class='n mono'>:07</td><td class='n'>21 min</td></tr>", ''),
+                    (f"{_J}Pískové doly</td><td class='n'>single trip</td><td class='n mono'>:13</td>", f"{_J}Pískové doly</td><td class='n'>2 trips</td><td class='n mono'>:07 :13</td>"),
+                    ("<tr class='all'><td>Hrabová, průmyslová zóna jih &rarr; Zábřeh, Kotva</td><td colspan='5'>variant or garage run at 14:07, not scheduled. Its minutes are folded into the Hrabová, průmyslová zóna jih &rarr; Poruba, Opavská row.</td></tr>", ''),
+                    ("variant or garage run at 14:13,", "variant or garage run at 14:07, 14:13,")],
+                chg=[('Game line 800048, bus in', '7878 (Solaris Urbino 18 IV CNG, Garáže Hranečník): the line needs 11 buses (every 10, a round of 110 min), the game has 10'),
                                   ('Towards Poruba, between Hrabová, Tesco and Hrabůvka, Benzina', 'stop out: Žižkovská (the buses call there only the other way)')],
                 chk=[C_('800048', None, 'convoys', 10, 11), C_('800048', 36, 'stops', ['Žižkovská'], [])])
 S['l49'] = dict(kind='game', chg=[('Game line 800049 (49B), between sad Boženy Němcové and Bohumínská', 'stop in: Muglinov, Keramická, on all six runs (three each way)'),
@@ -285,7 +291,7 @@ S['l99'] = dict(kind='need', designed={'5304': 'designed, not recorded that day:
 
 # ---- cards with nothing to type whose text gave September facts: the text is corrected, the card keeps its mark (data-hash = the ticked card's)
 S['l52'] = dict(kind='text', tt=True)
-S['l78'] = dict(kind='text', rows_new=[row('l78', 'Hrabová, průmyslová zóna jih', 'Poruba, Opavská', 20, ['15:03'], 910)])
+S['l78'] = dict(kind='text', tt='all', rows_new=[row('l78', 'Hrabová, průmyslová zóna jih', 'Poruba, Opavská', 20, ['15:03'], 910)])
 DU, MO = 'Dubina', 'Mošnov, Airport nádraží'
 S['l83'] = dict(kind='text', rows_new=[
                     dict(fr=DU, to=MO, via=None, every=120, typed=[1], real=['13:02'], says='leaves', fit=dict(text='the trips: Mon 13:32, 19:09; Tue, Thu, Fri, Sun 12:57; Sat 9:04, 9:19; none on Wed')),

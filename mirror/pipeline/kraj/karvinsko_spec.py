@@ -48,8 +48,9 @@ checks = ('<li><b>452</b> runs at the real minutes with two buses. The other way
 n = lambda L: L.lstrip('l-')
 li = ['<b>On this page:</b> Karviná ' + ', '.join(map(n, KAR)) + '; Orlová ' + ', '.join(map(n, ORL)) + '; regional ' + ', '.join(map(n, REG)) + '; coach ' + ', '.join(CO[c]['label'] for c in COACHES)
       + '. Every stop served between 13:00 and 19:00 is on one of the lines, here or on Havířov.',
-      '<b>374 and 379</b> are on Novojičínsko; the lines of Český Těšín (731, 738, 740 and others) on Frýdecko · Těšínsko.'] + [f'<b>{E(L)}:</b> {E(w)}' for L, w in KC['unmodelled'].items()] + ['<b>391, 392 and 990:</b> no trip on the day.']
+      '<b>293</b> (Bohumín) is on Opavsko · Hlučínsko; the lines of Český Těšín (731, 738, 740 and others) are on Frýdecko · Těšínsko.'] + [f'<b>{E(L)}:</b> {E(w)}' for L, w in KC['unmodelled'].items()] + ['<b>391, 392 and 990:</b> no trip on the day.']
 for lic, nm, why in COL: li.append(f'<b>Coach {E(lic[-3:])}</b> ({E(nm)}): {E(why.replace(" and the export has no new one", ""))}.')
+li.append('<b>R8 and Ex4</b> (Kraków and Warszawa) at Bohumín are on Trains: long distance.')
 if RAIL and RAIL.get('not_modelled_html'): li.append(RAIL['not_modelled_html'])
 ul = lambda i, h, x: f'<h2 id="{i}">{h}</h2><ul class="sub" style="padding-left:20px">{x}</ul>'
 def later():

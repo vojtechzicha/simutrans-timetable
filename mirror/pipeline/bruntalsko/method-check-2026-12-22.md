@@ -192,16 +192,16 @@ Over two rows (every 480), none over four: 851 + 852 (four rows of two: the two 
 ## Buses
 Counted row by row (`scripts/05b_joined.py`): each slot of an every-480 line runs as long as its real trip, an interval line as long as its full trip; the next row leaves at least 2 minutes later. Shorter turns only
 where the timetable itself turns the line's own bus so (same bus on 20 Oct, or the only bus of the line): 807 at Krnov, Guntramovice 1 min, 851 + 852 at Bruntál, železniční stanice 1 min, 814 at Čaková, konečná 0 min, 816 at Krasov, točna 0 min, 822 at Hošťálkovy, Staré Purkartice, točna 0 min, 833 + 831 at Osoblaha, autobusová stanice 0 min, 862 Karlov at Malá Morávka, Karlov, garáž 1 min, 872 at Milotice n.Opavou, škola 1 min, 907 Mnichov at Vrbno p.Prad., Mnichov, konečná 0 min, 921 Huzová at Huzová, restaurace 0 min.
-The buses are the kraj-wide handout `registers/MSK/2026-12-22/roster.json`: 79 seen or recorded on their line, 3 designed, 3 extra; to draw: nothing.
+The buses are the kraj-wide handout `registers/MSK/2026-12-22/roster.json`: 79 seen or recorded on their line, 4 designed, 2 extra; to draw: nothing.
 
 | Simutrans line | Bus not seen on it | | Ran its trips on 20 Oct 2026 |
 |---|---|---|---|
 | 818 Neplachovice | 83-2003 SOR CN 10,5 | designed | 83-2006 4 of 4 (now on 818) |
-| 831 zóna | extra bruntalsko 2 SOR C 12 | extra | 82-1006 1 of 1 (now on 833 Hlinka) |
+| 831 zóna | extra bruntalsko 1 SOR C 12 | extra | 82-1006 1 of 1 (now on 833 Hlinka) |
 | 832 | 83-1011 SOR CN 12 | designed | 82-1006 3 of 5 (now on 833 Hlinka), 82-1001 1 of 5 (now on 832) |
-| 833 + 831 | extra bruntalsko 1 SOR CN 12 | extra | 82-2005 2 of 2 (now on 902) |
+| 833 + 831 | 83-2010 SOR CN 10,5 | designed | 82-2005 2 of 2 (now on 902) |
 | 833 Vysoká | 84-1011 SOR CN 12 | designed | 82-1202 2 of 3 (now on 831), 83-1205 1 of 3 (now on 818 Skrochovice) |
-| 913 | extra bruntalsko 3 SOR C 12 | extra | 83-1204 1 of 1 (now on 913) |
+| 913 | extra bruntalsko 2 SOR C 12 | extra | 83-1204 1 of 1 (now on 913) |
 
 ## Shared audits
 - `audit-step4.md`: Timed legs: 151; ok 96, EMPTY 55, MORE 0, FEWER 0; failing legs FIXABLE 46, IRREGULAR 9. (-) = window slot without a real departure within 3 min. Read over 12:00–20:00, not two hours, so every slot is tested. The interval lines fail it by the rule (minutes bent): 801, 802, 805, 811, 819, 822, 831, 832, 861, 862, 863, 877, 880, 891, 901, 909, 910, 801 PZ. The exact ones: 851 + 852 from Bruntál, železniční stanice; 814 from Krnov, autobusová stanice; 816 from Krnov, železniční stanice; 818 from Krnov, autobusová stanice; 818 Skrochovice from Brumovice, Úblo, točna; 831 zóna from Krnov, průmyslová zóna II; 833 Vysoká from Vysoká, Bartultovice; 833 Hlinka from Osoblaha, autobusová stanice; 902 from Jindřichov, železniční stanice; 865 + 866 from Bruntál, železniční stanice; 873 from Václavov, dolní; 885 from Bruntál, železniční stanice; 891 pila from Malá Morávka, pila; 907 Mnichov from Vrbno p.Prad., Mnichov, konečná; 876 from Rýmařov, autobusová stanice; 909 Leskovec from Leskovec n.Moravicí, rozcestí Bohdanovice; 913 from Krnov, autobusová stanice; 914 from Bruntál, železniční stanice; 914 from Olomouc, autobusové nádraží; 152 from Krnov, Opavská sídliště:
@@ -245,5 +245,8 @@ Ovčárna, the real trip takes 43. It now comes back as the real 8:32 (slot 16:3
 road's own time. The buses stay the same. 877 goes straight; Malá Štáhle, restaurace is on 920 (Opavsko page).
 
 ## Not a mistake
-- 806 and 151 have no timetable from 13 Dec; 803 runs only before 7:00 and after 21:00. 876 (Ryžoviště 12:44) and 914 (on the road at 12:37 at Nové Dvorce, its only bus) have their line.
+- 806 and 151 have no timetable from 13 Dec; 803 runs only before 7:00 and after 21:00. 876 (Ryžoviště 12:44) and 914 (Bruntál 6:35, Olomouc 11:50) have their line.
+- 914 leaves before 12:00, but its 11:50 passes nine stops after that. Buses 12:00–20:00, both ways, real / typed without 914: Horní Loděnice, Nové Dvorce 4 / 2 and restaurace 5 / 4; Dětřichov, Krahulčí, rozcestí 5 / 4, škola 6 / 5, pila 7 / 6;
+  Lomnice, zastávka u hřiště, farma and Tylov 7 / 6 each; Valšov, u Malovaných 7 / 6. No other bus goes from Horní Loděnice to Dětřichov, Lomnice and Bruntál.
+- Left out: the stops without a bus between 13:00 and 19:00 are checked against every licence of the export, bus and town (`scripts/02d_other_buses.py`). Licences 890921, 890922, 950901 and 950904 of Olomoucký kraj stop in the okres and have no card.
 - Every trip of Tue 15 Dec runs on every workday 14–18 Dec; 152 runs Mon, Thu, Fri.

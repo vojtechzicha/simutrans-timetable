@@ -190,21 +190,21 @@ its real frequency, coaches added, real vehicles (619 of the 662 regional buses 
 
 ### Moravskoslezský: 11 sheets
 Published 22 Dec 2026, whole kraj in one go: designer, independent review and confirmation per page, then a kraj-wide check of 10,011 trips and 2,800 stops (`registers/MSK/kraj_check.py`,
-`audit/village_check.py`: no village thin). 746 of the 797 regional and town buses were seen on their own line; none is on two lines. The Ostrava, Havířov and five ODIS sheets and Trains ODIS left
+`audit/village_check.py`: no village thin) and one fresh reader over all eleven pages; version 2 the same evening (shared roads, the reader's findings). 742 of the 791 regional and town buses were seen on their own line; none is on two lines. The Ostrava, Havířov and five ODIS sheets and Trains ODIS left
 the site; 77 built marks moved over, 38 with something to type.
 
 | Sheet | Cards | Simutrans lines | Vehicles | Built | State |
 |---|---:|---:|---:|---|---|
 | Ostrava: trams, trolleybuses | 22 | 22 | 94 trams, 46 trolleybuses | 22 (9 to type) | published |
 | Ostrava: buses | 48 | 65 | 185 buses (3 coaches to come) | 47 (21 to type) | published |
-| Havířov (city) | 18 | 26 | 55 buses | 0 | published |
+| Havířov (city) | 17 | 25 | 53 buses | 0 | published |
 | Frýdek-Místek (city) | 16 | 22 | 42 buses | 0 | published |
 | Třinec (city) | 16 | 24 | 30 buses | 0 | published |
 | Opava (city) | 16 | 20 | 41 buses and trolleybuses | 0 | published |
 | Karvinsko · Orlovsko · Havířovsko | 77 | 105 | 152 buses, 2 coaches; 13 train cards | 6 without times in the save | published |
 | Frýdecko · Těšínsko | 68 | 89 | 130 buses; 6 train cards | 2 without times in the save | published |
 | Novojičínsko | 82 | 107 | 144 buses; 9 train cards | – | published |
-| Opavsko · Hlučínsko | 52 | 79 | 118 buses; 8 train cards | 075, 290, 292 not recorded | published |
+| Opavsko · Hlučínsko | 52 | 79 | 114 buses, 6 replacement buses for trains; 8 train cards | 075, 290, 292 not recorded | published |
 | Bruntálsko | 51 | 72 | 85 buses; 7 train cards | – | published |
 
 ## Outside 35–60 lines

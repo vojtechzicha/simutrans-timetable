@@ -671,13 +671,13 @@
    "sim": [
     {
      "name": "236",
-     "every": 60,
+     "every": 80,
      "legs": [
       {
        "fr": "Vítkov, autobusová stanice",
        "to": "Budišov n.Bud., autobusová stanice",
        "at": [
-        "16:22"
+        "12:15"
        ],
        "lay": 2,
        "stops": [
@@ -693,7 +693,7 @@
        "fr": "Budišov n.Bud., autobusová stanice",
        "to": "Vítkov, autobusová stanice",
        "at": [
-        "16:50"
+        "12:50"
        ],
        "lay": 2,
        "stops": [
@@ -849,7 +849,7 @@
      ]
     }
    ],
-   "note": "Vítkov – Čermná – Svatoňovice – Budišov. Simplified: every hour with one bus; the real buses run at uneven times, most often in 13:20–16:20. The two Podlesí trips are a line of their own: Vítkov – Budišov – Podlesí and back to Vítkov. The 16:00 from Vítkov runs on at Budišov as 237 to Dvorce with the passengers on board and comes back the same way (236 + 237)."
+   "note": "Vítkov – Čermná – Svatoňovice – Budišov. Simplified: every 80 minutes with one bus; the real buses run at uneven times, most often in 13:20–16:20. The two Podlesí trips are a line of their own: Vítkov – Budišov – Podlesí and back to Vítkov. The 16:00 from Vítkov runs on at Budišov as 237 to Dvorce with the passengers on board and comes back the same way (236 + 237)."
   },
   "237": {
    "core": [
@@ -1103,7 +1103,7 @@
        "fr": "Opava, Bílovecká TQM",
        "to": "Vítkov, autobusová stanice",
        "at": [
-        "12:18"
+        "12:05"
        ],
        "lay": 2,
        "stops": [
@@ -1134,7 +1134,7 @@
        "fr": "Vítkov, autobusová stanice",
        "to": "Opava, Bílovecká TQM",
        "at": [
-        "12:36"
+        "13:10"
        ],
        "lay": 2,
        "stops": [
@@ -1581,7 +1581,7 @@
      ]
     }
    ],
-   "note": "Opava – Štáblovice – Melč – Vítkov. Simplified: every 80 minutes by Radkov both ways; real trips that end at Štáblovice or Melč run all the way here. 241 Zálužné is the road by Mokřinky and Zálužné, the real 15:04 from Opava and 13:37 from Vítkov (the 15:15 back goes by Radkov here); 241 Lipina is the short line to Lipina. No other bus uses these two roads. 241 no longer stops at Opava, Psychiatrická léčebna."
+   "note": "Opava – Štáblovice – Melč – Vítkov. Simplified: every 80 minutes by Radkov both ways; real trips that end at Štáblovice or Melč run all the way here. 241 Zálužné is the road by Mokřinky and Zálužné, the real 15:04 from Opava and 13:37 from Vítkov (the 15:15 back goes by Radkov here); 241 Lipina is the short line to Lipina. Zálužné and Lipina have no other bus. 241 no longer stops at Opava, Psychiatrická léčebna."
   },
   "242": {
    "core": [
@@ -3433,16 +3433,13 @@
     },
     {
      "name": "253 Vrbka",
-     "every": 480,
+     "every": 120,
      "legs": [
       {
        "fr": "Opava, Bílovecká TQM",
        "to": "Služovice, Vrbka, točna",
        "at": [
-        "14:20",
-        "15:20",
-        "17:10",
-        "11:55"
+        "14:20"
        ],
        "lay": 2,
        "stops": [
@@ -3466,10 +3463,7 @@
        "fr": "Služovice, Vrbka, točna",
        "to": "Opava, Bílovecká TQM",
        "at": [
-        "12:50",
-        "15:00",
-        "16:30",
-        "18:05"
+        "15:00"
        ],
        "lay": 2,
        "stops": [
@@ -3489,14 +3483,10 @@
        ],
        "rt": 31
       }
-     ],
-     "window": [
-      "12:00",
-      "20:00"
      ]
     }
    ],
-   "note": "Opava – Oldřišov – Hněvošice – Kobeřice, and 253 Vrbka to Služovice, Vrbka at its real times. Simplified: Kobeřice every hour; the real buses run at uneven times."
+   "note": "Opava – Oldřišov – Hněvošice – Kobeřice, and 253 Vrbka to Služovice, Vrbka. Simplified: Kobeřice every hour, Vrbka every 2 hours with one bus; the real buses run at uneven times."
   },
   "254": {
    "core": [
@@ -3992,7 +3982,7 @@
      ]
     }
    ],
-   "note": "Opava – Štítina – Kravaře, Kouty. 257 Suché Lazce is the short trip Kouty – Suché Lazce and back. The 12:37 from Opava runs on at Štítina as 285 to Ostrava, Poruba without a change; back it is the 15:49 from Poruba, which goes on from Mokré Lazce as 270 to Opava, as the morning bus does (257 + 285 + 270)."
+   "note": "Opava – Štítina – Kravaře, Kouty. 257 Suché Lazce is the short trip Kouty – Suché Lazce and back. The 12:37 from Opava runs on at Štítina as 285 to Ostrava, Poruba without a change; back it is the 15:49 from Poruba (257 + 285 + 270). The real 15:49 ends at Mokré Lazce; the run on to Opava as 270 is added here and has no real bus, only the morning bus goes on that way."
   },
   "259": {
    "core": [
@@ -4952,7 +4942,7 @@
        "at": [
         "12:20",
         "14:33",
-        "15:21"
+        "15:33"
        ],
        "lay": 2,
        "stops": [
@@ -5015,7 +5005,7 @@
      ]
     }
    ],
-   "note": "Opava – Kravaře – Dolní Benešov – Hlučín, the real trips: three from Opava in the afternoon, one from Hlučín. All three are on the road at 15:21, so the line takes 3 buses."
+   "note": "Opava – Kravaře – Dolní Benešov – Hlučín, three buses from Opava in the afternoon, as in reality, and back at 14:47. Simplified: the real 15:21 leaves at 15:33, when the bus from Hlučín is back, so 2 buses are enough. The other two departures from Hlučín are morning ones."
   },
   "678": {
    "core": [
@@ -5509,7 +5499,7 @@
      ]
     }
    ],
-   "note": "Opava – Dvorce – Šternberk – Olomouc, 1 bus. The buses of the other operator between Olomouc and Opava (Opava 17:30, Olomouc 14:30) belong to Olomoucko."
+   "note": "Opava – Dvorce – Šternberk – Olomouc, 1 bus. The Opava 17:30 and Olomouc 14:30 are run by another operator; a line of Olomoucký kraj."
   },
   "281": {
    "core": [
@@ -5808,15 +5798,13 @@
    "sim": [
     {
      "name": "282",
-     "every": 480,
+     "every": 160,
      "legs": [
       {
        "fr": "Ostrava, Mor.Ostrava, Muglinovská",
        "to": "Píšť, kostel",
        "at": [
-        "14:15",
-        "14:50",
-        "16:51"
+        "14:15"
        ],
        "lay": 2,
        "stops": [
@@ -5849,9 +5837,7 @@
        "fr": "Píšť, kostel",
        "to": "Ostrava, Přívoz, sad B.Němcové",
        "at": [
-        "15:55",
-        "4:02",
-        "5:10"
+        "15:55"
        ],
        "lay": 2,
        "stops": [
@@ -5889,10 +5875,6 @@
        ],
        "note": "empty run, everyone gets off before it"
       }
-     ],
-     "window": [
-      "12:00",
-      "20:00"
      ]
     },
     {
@@ -5952,7 +5934,7 @@
      ]
     }
    ],
-   "note": "Píšť – Bohuslavice – Hlučín – Ostrava, the real trips: three from Ostrava in the afternoon, one from Píšť; the 14:15 and 14:50 overlap, so 2 buses. 282 Hlučín runs between Hlučín and Píšť, simplified to every 90 minutes with one bus; two real trips each way turn at Závada. The 13:36 of 292 from Strahovice runs on at Píšť as the 13:55 of 282 to Dolní Benešov without a change; here that is 282 Hlučín."
+   "note": "Píšť – Bohuslavice – Hlučín – Ostrava. Simplified: every 160 minutes with one bus; three real buses leave Ostrava in the afternoon (14:15, 14:50, 16:51) and one leaves Píšť (15:55). 282 Hlučín runs between Hlučín and Píšť every 90 minutes, also with one bus; two real trips each way turn at Závada. The 13:36 of 292 from Strahovice runs on at Píšť as the 13:55 of 282 to Dolní Benešov without a change; here that is 282 Hlučín."
   },
   "283": {
    "core": [
@@ -6070,17 +6052,13 @@
    "sim": [
     {
      "name": "284",
-     "every": 480,
+     "every": 90,
      "legs": [
       {
        "fr": "Hlučín, autobusové nádraží",
        "to": "Štěpánkovice, Svoboda",
        "at": [
-        "14:45",
-        "15:15",
-        "16:15",
-        "17:28",
-        "19:05"
+        "14:35"
        ],
        "lay": 2,
        "stops": [
@@ -6106,11 +6084,7 @@
        "fr": "Štěpánkovice, Svoboda",
        "to": "Hlučín, autobusové nádraží",
        "at": [
-        "16:24",
-        "6:14",
-        "7:40",
-        "17:30",
-        "11:59"
+        "13:36"
        ],
        "lay": 2,
        "stops": [
@@ -6131,14 +6105,10 @@
        ],
        "rt": 30
       }
-     ],
-     "window": [
-      "12:00",
-      "20:00"
      ]
     }
    ],
-   "note": "Hlučín – Kravaře – Štěpánkovice, the real trips: five from Hlučín in the afternoon, one back (16:24). The other rides back bring the bus to Hlučín; the 17:30 has no real bus."
+   "note": "Hlučín – Kravaře – Štěpánkovice. Simplified: every 90 minutes both ways with one bus; five real buses leave Hlučín in 12:00–20:00, at uneven times, and one comes back."
   },
   "285": {
    "core": [
@@ -6807,11 +6777,15 @@
   "555": "Bohumín – Ostrava, Náměstí Republiky: on the Karvinsko page, with 558.",
   "255 and 267": "no card of their own. 255 is the 252 bus running on from Kobeřice (card 252); the afternoon trips of 267 are 247 buses coming back (card 247).",
   "140 (900140)": "the replacement buses of S11 and S12, with the Kravaře – Kouty shuttle: among the trains (S11 NAD, S12 NAD, NAD Kouty).",
+  "930 (920930)": "Přerov – Hranice – Opava, a line of Olomoucký kraj.",
+  "901 (950901)": "Jeseník – Krnov – Ostrava, a line of Olomoucký kraj.",
+  "375 (721375)": "Brno – Opava, one of the Brno buses.",
   "615, 620, 691, 692, 693": "on the Novojičínsko page. The 692 of 11:45 from Bílovec (licence 902692) runs on at Těškovice as the 12:05 of 263 without a change; that trip is a departure of 263 here.",
   "Bruntál, nemocnice": "the 920 buses that turn at Bruntál stop there; 920 runs through here, and the stop is on the lines of the Bruntálsko page."
  },
  "network_state": [],
  "owner_checks": [
+  "<b>236</b>. At Vítkov, železniční stanice two real buses stop on the way to Budišov, here none does.",
   "<b>290</b>, paints. In your save 24-1102, 24-1104 and 24-1111 have the ČSAD white and green paints and 24-1009 the white one with the green circle. The real ones are white with the red Transdev logo and white with the red circle, as on the card."
  ],
  "pak": {

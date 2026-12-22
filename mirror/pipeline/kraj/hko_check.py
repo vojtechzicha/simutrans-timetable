@@ -21,7 +21,7 @@ for pg, f in FOLD.items():
     for L, tr in json.load(open(os.path.join(D, 'trips.json'), encoding='utf-8')).items(): T[L] = [dict(sp=t['sp'], lic=t['lic'], st=[nm(q) for q in t['stops']], tm=t['times']) for t in tr]
     C.update(json.load(open(os.path.join(D, 'line_class.json'), encoding='utf-8')))
 POD = {'Havířov, Podlesí, Těšínská', 'Havířov, Podlesí, autobusové nádraží'}; eq = lambda s: 'Podlesí' if s in POD else s
-CARRY = {'414': ['410'], '513': ['514', '520'], '520': ['513'], '501': ['504'], '534': ['535'], '535': ['534'], '503': ['504']}      # lines whose trips another card's line also stands for (said on the cards)
+CARRY = {'409': ['403'], '414': ['410'], '513': ['514', '520'], '520': ['513'], '501': ['504'], '534': ['535'], '535': ['534'], '503': ['504']}      # lines whose trips another card's line also stands for (said on the cards)
 SWITCHING = {'442 + 441': 'the same buses did it on 20 Oct 2026 (15:05 → 15:47, 14:40 → 15:17, 15:40 → 16:17 at Podlesí)', '401 + 406': 'on 20 Oct 2026 13 buses turned from 406 to 401 at Pašůvka and 12 from 401 to 406 at Prostřední Suchá after 12:00', '514 + 520': 'the same buses did it on 20 Oct 2026 (15:11 → 15:30, 17:16 → 17:30, 19:16 → 19:25 at Staré Město)', '535': 'the real 534 at :25'}
 RING = {'511', '512', '516', '518', '519'}
 PARTS = {'418': 'seven real runs one way are parts of the road, the whole way is driven twice'}      # fewer typed than real, on purpose

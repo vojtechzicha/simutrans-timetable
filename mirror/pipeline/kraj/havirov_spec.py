@@ -44,7 +44,7 @@ if __name__ == '__main__':
             '<h2 id="lines">Every Havířov line</h2><ul class="sub" style="padding-left:20px">'
             '<li><b>On this page:</b> ' + ', '.join('401 and 406 (one card)' if c == 'l401' else c[1:] for c in CARDS) + '. Every stop served between 13:00 and 19:00 is on one of them.</li>'
             + ''.join(f'<li><b>{L}:</b> {E(w)}</li>' for L, w in CF['unmodelled'].items())
-            + '<li>The regional lines of Havířov (365–369, 440–465, 533, 583) are on Karvinsko · Orlovsko · Havířovsko.</li></ul>'))] + hb.sections(UN)
+            + '<li>The regional lines of Havířov (365–369, 440–465, 533, 583) are on Karvinsko · Orlovsko · Havířovsko, 383, 730, 732 and 735 on Frýdecko · Těšínsko.</li></ul>'))] + hb.sections(UN)
     spec = dict(slug='havirov', page_title='Havířov', output='Havířov.html', title='Havířov', eyebrow='Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026',
                 lede='The town buses of Havířov (Transdev Slezsko). Timetable of Tuesday 15 Dec 2026, vehicles as seen on ' + hb.seen_days() + '. Each card lists its stops in the order to build them.',
                 stats=[[str(len(UN)), 'buses']], how=HOW + [hb.intro(UN)], groups=[dict(id='town', label='Town buses', title='Town buses', mode='town', cards=[['%havirov', c] for c in CARDS])], sections=sections)

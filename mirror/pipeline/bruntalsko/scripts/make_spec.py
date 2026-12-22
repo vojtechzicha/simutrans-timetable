@@ -29,6 +29,13 @@ for L, tr in R.T.items():
         for z, m in zip(t['stops'], t['times']):
             z = R.AL(R.nm(z))
             if z not in on: assert not 780 <= m < 1140, z; early.setdefault(z, []).append((m, L))
+OB = json.load(open(os.path.join(ROOT, 'data', 'derived', 'other_buses.json'), encoding='utf-8')); OK_ = R.CF['other_kraj']      # the buses of every other licence there
+for z in [z for z in early if OB[z]]: del early[z]                                       # another operator's bus stops there in the afternoon
+for c, zs in OK_.items():
+    for z in zs: assert set(OB[z]) == {c} and z not in on, (z, 'is not served by', c, 'alone', OB[z])
+SOLO = lambda c: ' and '.join([OK_[c][0]] + [z.split(', ', 1)[1] if z.split(', ')[0] == OK_[c][0].split(', ')[0] else z for z in OK_[c][1:]])
+OLK = ('<b>Buses of Olomoucký kraj with no card here:</b> 921 Olomouc – Rýmařov (licence 890921), 922 Uničov – Rýmařov (890922), 901 Jeseník – Krnov – Ostrava (950901) and 904 Jeseník – Rýmařov – Olomouc (950904); '
+       f'in the afternoon only 904 stops at {R.E(SOLO("950904"))}, and only 901 at {R.E(SOLO("950901"))}.')
 EARLY = '<b>Stops with no bus between 13:00 and 19:00, so on no line:</b> ' + '; '.join(f'{R.E(z)} ({", ".join(sorted({l for _, l in v}))} at {", ".join(R.hm(m) for m, _ in sorted(v))})' for z, v in sorted(early.items())) + '.'
 n = sum(y['need'] for x in R.S.values() for y in x['sim']); m = sum(len(x['sim']) for x in R.S.values())
 spec = dict(
@@ -47,7 +54,7 @@ spec = dict(
             dict(id='coach', label='Coaches', title='Coaches', mode='coach', cards=[card(L) for L in sorted(coach, key=srt)]),
             dict(id='rail', label='Trains', title='Trains', mode='rail', cards=trains)],
     sections=[dict(id='checks', nav='To check', place='top', html=R.sec_checks()),
-              dict(id='unmodelled', nav='Left out', html=R.sec_leftout([EARLY, THROUGH, TRAINS_OUT])),
+              dict(id='unmodelled', nav='Left out', html=R.sec_leftout([OLK, EARLY, THROUGH, TRAINS_OUT])),
               dict(id='depots', nav='Operators', html=R.sec_ops()),
               dict(id='pak', nav='Pak128 objects', html=R.sec_pak())])
 out = os.path.join(PIPE, 'kraj', 'sheets', 'bruntalsko.json')

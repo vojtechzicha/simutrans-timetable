@@ -101,7 +101,8 @@ LEFT = {
                    ('317', 'No timetable from 13 Dec 2026.'), ('319', 'Four trips a day (4:41, 7:00, 7:37, 22:49), none in the afternoon.'), ('320', 'No trips on a Tuesday.')],
  'trinec': [],
  'frydecko-tesinsko': [('349', 'Every trip is the end of a 348 bus: card 348.'), ('398', 'No timetable from 13 Dec 2026.'),
-                       ('746', 'Two trips a day (7:00, 11:51), none in the afternoon; its stops are on 735 and 745.')],
+                       ('746', 'Two trips a day (7:00, 11:51), none in the afternoon; its stops are on 735 and 745.'),
+                       ('979', 'Rožnov – Bílá, the only bus of Bílá, Mezivodí, Slaná, hájenka and Hlavatá, belongs to Zlínský kraj.')],
 }
 # stops served at 13:00-19:00 that lose one direction on the typed lines: (stop, line, why); found by kraj/tfj_stops.py (data/tfj_cover.json)
 ONEWAY = [
@@ -126,6 +127,6 @@ NOLINE = [
  '<a href="#l-786">786 → 787</a> at Jasení (14:48).',
  '<b>Two lines, change there:</b> <a href="#l-340">340 → 348</a> at Frýdlant (14:53) and 348 → 340 (15:06); <a href="#l-344">344 → 348</a> there (13:43; here 13:53); '
  '<a href="#l-341">341 → 346</a> there (14:17; here 14:26 from the station); <a href="#l-352">352 → 351</a> at Frýdek, Revoluční (18:00; here at the bus station, to the 17:43 from Ostrava); <a href="#l-745">745 → 739</a> at Třanovice (13:55); '
- '<a href="#l-750">750 → 745</a> at Hnojník (15:36); <a href="#l-769">769 → 763</a> at Vendryně, školy (15:06); <a href="#l-752">752 → 783</a> at Třinec (14:05; 16:20, here the next one is 17:05); '
+ '<a href="#l-750">750 → 745</a> at Hnojník (15:36); <a href="#l-769">769 → 763</a> at Vendryně, školy (15:06); <a href="#l-752">752 → 783</a> at Třinec (14:05, 16:20); '
  '<a href="#l-732">732 → 783</a> there (17:35; here the next one is 18:05) and 783 → 732 (12:35, 13:35, 19:35); 651 → <a href="#l-985">985</a> at Frenštát (14:42; here the next one is 15:37).',
 ]

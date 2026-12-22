@@ -106,6 +106,12 @@ def V():
         import importlib.util
         s = importlib.util.spec_from_file_location('novojicinsko_vehicles', os.path.join(BASE, 'authoring', 'vehicles.py')); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); D()['V'] = m
     return D()['V']
+def F():
+    """authoring/full_names.py of the track: stop names written out"""
+    if 'F' not in D():
+        import importlib.util
+        s = importlib.util.spec_from_file_location('novojicinsko_names', os.path.join(BASE, 'authoring', 'full_names.py')); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); D()['F'] = m
+    return D()['F']
 def buses(y): return f'<p class="brsub">Buses on {E(y["name"])}</p><ul class="vs">{"".join(V().li(v) for v in V().of(y["name"], y["need"]))}</ul>'
 
 def simplified(L, x):
@@ -143,4 +149,4 @@ def card(cid, opt, spec, group):
                  + f'<p class="need">Waits at the ends: {waits}.</p>' + stops(y) + '</div>' + buses(y))
     body += day(L)
     sub = f'{E(", ".join(ops))} · licence {", ".join(lics)} · {sum(d["C"][q]["trips"] for q in own)} trips on Tue 15 Dec 2026'
-    return b.article(cid, group['mode'], opt.get('label') or L, E(re.sub(r'^MHD [^:]*: ?', '', c['name'])), sub, need, 'buses needed', body, f'data-src="{SRC}#{E(cid)}" data-hash="HASH"')
+    return b.article(cid, group['mode'], opt.get('label') or L, E(F().full(re.sub(r'^MHD [^:]*: ?', '', c['name']))), sub, need, 'buses needed', F().full(body), f'data-src="{SRC}#{E(cid)}" data-hash="HASH"')

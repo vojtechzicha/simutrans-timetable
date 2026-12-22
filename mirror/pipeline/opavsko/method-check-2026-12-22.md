@@ -34,7 +34,7 @@ kept its own minute (every 480), worked out line by line before the interval for
 | 233 | 233 every 120 (2) | 233 every 480, 2 rows × 3 (2) | 5 / 5 | 5 / 5 | 2 → 2 | – |
 | 234 | 234 every 180 (1) | 234 every 480, 2 rows × 3 (1); 234 + 261 every 480, 4 rows × 1 (1) | 2 / 3 | 4 / 4 | 1 → 2 | – |
 | 235 | 235 every 90 (1) | 235 every 80, 1 row × 1 (1) | 6 / 1 | 6 / 1 | 1 → 1 | 1 in 1 |
-| 236 | 236 + 237 Staré Oldřůvky every 120 (1); 236 + 237 Dvorce every 120 (1); 236 Podlesí every 480 (1) | 236 every 60, 2 rows × 1 (1); 236 Podlesí every 480, 3 rows × 2 (1); 236 + 237 every 480, 2 rows × 1 (1) | 12 / 8 | 14 / 11 | 3 → 3 | 5 in 3 |
+| 236 | 236 + 237 Staré Oldřůvky every 120 (1); 236 + 237 Dvorce every 120 (1); 236 Podlesí every 480 (1) | 236 every 80, 2 rows × 1 (1); 236 Podlesí every 480, 3 rows × 2 (1); 236 + 237 every 480, 2 rows × 1 (1) | 12 / 8 | 12 / 9 | 3 → 3 | 5 in 3 |
 | 237 | none | 237 Dvorce every 480, 2 rows × 2 (1); 237 Staré Oldřůvky every 480, 2 rows × 3 (1) | 7 / 3 | 9 / 3 | 0 → 2 | – |
 | 238 | 238 every 90 (1); 238 Klokočůvek every 240 (1) | 238 every 90, 2 rows × 1 (1); 238 + 235 every 480, 2 rows × 1 (1) | 6 / 7 | 6 / 7 | 2 → 2 | 5 in 3 |
 | 240 | 240 every 120 (3) | 240 every 80, 2 rows × 1 (2); 240 + 233 every 480, 2 rows × 1 (1); 245 + 240 + 233 every 480, 2 rows × 1 (1) | 6 / 8 | 8 / 8 | 3 → 4 | 7 in 4 |
@@ -50,7 +50,7 @@ kept its own minute (every 480), worked out line by line before the interval for
 | 250 | 250 every 480 (1); 250 Krnov every 480 (1); 250 Holasovice every 480 (1) | 250 Úblo every 480, 2 rows × 1 (1); 250 Krnov every 480, 2 rows × 1 (1); 250 + 260 + 249 every 480, 3 rows × 1 (1) | 6 / 3 | 7 / 3 | 3 → 3 | – |
 | 251 | 251 every 60 (1) | 251 every 60, 2 rows × 1 (1) | 6 / 6 | 8 / 8 | 1 → 1 | 2 in 1 |
 | 252 | 252 + 255 every 120 (2); 252 every 120 (1) | 252 + 255 every 120, 2 rows × 1 (2); 252 + 255 Třebom every 480, 2 rows × 1 (1); 252 every 90, 2 rows × 1 (1) | 9 / 7 | 10 / 11 | 3 → 4 | 9 in 4 |
-| 253 | 253 every 60 (2); 253 Vrbka every 120 (1) | 253 every 60, 2 rows × 1 (2); 253 Vrbka every 480, 2 rows × 4 (2) | 10 / 10 | 12 / 12 | 3 → 4 | 6 in 2 |
+| 253 | 253 every 60 (2); 253 Vrbka every 120 (1) | 253 every 60, 2 rows × 1 (2); 253 Vrbka every 120, 2 rows × 1 (1) | 10 / 10 | 12 / 12 | 3 → 3 | 6 in 2 |
 | 254 | 254 every 90 (2) | 254 every 60, 2 rows × 1 (2) | 8 / 5 | 9 / 9 | 2 → 2 | 4 in 3 |
 | 256 | none | 256 every 480, 2 rows × 1 (1); 256 Kouty every 480, 2 rows × 1 (1) | 2 / 2 | 2 / 2 | 0 → 2 | – |
 | 257 | 257 every 480 (1) | 257 every 480, 2 rows × 2 (1); 257 Suché Lazce every 480, 2 rows × 1 (1); 257 + 285 + 270 every 480, 2 rows × 1 (1) | 4 / 2 | 4 / 3 | 1 → 3 | – |
@@ -61,11 +61,11 @@ kept its own minute (every 480), worked out line by line before the interval for
 | 263 | 263 every 120 (2) | 263 every 90, 2 rows × 1 (2) | 7 / 5 | 6 / 6 | 2 → 2 | 4 in 3 |
 | 264 | 264 every 120 (2) | 264 every 480, 2 rows × 3 (2); 264 Suché Lazce every 480, 2 rows × 1 (1) | 4 / 3 | 4 / 4 | 2 → 3 | – |
 | 270 | 270 every 80 (2) | 270 every 90, 2 rows × 1 (2) | 5 / 5 | 5 / 6 | 2 → 2 | 3 in 1 |
-| 275 | none | 275 every 480, 2 rows × 3 (3) | 3 / 1 | 3 / 3 | 0 → 3 | – |
+| 275 | none | 275 every 480, 2 rows × 3 (2) | 3 / 1 | 3 / 3 | 0 → 2 | 3 in 1 |
 | 281 | 281 every 60 (3) | 281 every 60, 2 rows × 1 (3); 281 Kobeřice every 120, 2 rows × 1 (1); 281 + 254 every 480, 2 rows × 1 (1) | 14 / 8 | 13 / 14 | 3 → 5 | 11 in 5 |
-| 282 | 282 every 120 (1) | 282 every 480, 2 rows × 3 (2); 282 Hlučín every 90, 2 rows × 1 (1) | 8 / 7 | 8 / 9 | 1 → 3 | 6 in 4 |
+| 282 | 282 every 120 (1) | 282 every 160, 2 rows × 1 (1); 282 Hlučín every 90, 2 rows × 1 (1) | 8 / 7 | 8 / 9 | 1 → 2 | 6 in 4 |
 | 283 | none | 283 every 480, 2 rows × 1 (1) | 1 / 0 | 1 / 1 | 0 → 1 | – |
-| 284 | 284 every 120 (1) | 284 every 480, 2 rows × 5 (2) | 5 / 1 | 5 / 5 | 1 → 2 | – |
+| 284 | 284 every 120 (1) | 284 every 90, 2 rows × 1 (1) | 5 / 1 | 5 / 6 | 1 → 1 | 2 in 1 |
 | 285 | 285 every 120 (2) | 285 every 60, 2 rows × 1 (2) | 7 / 8 | 9 / 9 | 2 → 2 | 5 in 3 |
 | 290 | 290 every 120 (4) | 290 every 120, 2 rows × 4 (4) | 15 / 9 | 16 / 16 | 4 → 4 | – |
 | 292 | 292 every 160 (1); 292 Strahovice every 160 (1) | 292 every 160, 2 rows × 1 (1); 292 Strahovice every 160, 2 rows × 1 (1); 292 B every 160, 2 rows × 1 (1); 292 Hlučín every 480, 2 rows × 3 (2) | 13 / 10 | 12 / 13 | 2 → 5 | – |
@@ -76,14 +76,17 @@ kept its own minute (every 480), worked out line by line before the interval for
 | 075 | 075 every 20 (4) | 075 every 20, 2 rows × 1 (4) | 24 / 24 | 24 / 24 | 4 → 4 | – |
 
 - How the interval's minutes were chosen: the fewest buses with turns of at least 2 minutes, then the most real departures within 3 minutes, then the most exact ones.
+- **Spacing on shared roads** (`audit/spacing_check.py`, all seven designs, mean wait 12:00–20:00): 240 and 241 left Vítkov together 6 times; 240 moved from 12:18 / 12:36 to 12:05 / 13:10, so the wait Vítkov – Opava falls from 19.6 to 14.7 min (real 22.4), 2 buses, turns 4 and 37 min.
+  A shift of the whole line by −16 gives nearly the same (15.1) but would run 6 minutes behind 240 + 233 at Hradec. Left: 201 + 202 (2 min, a town ring on its real minutes), 253 + 254 (1 min); 260 + 920, 218 + 204 and 282 + 282 Hlučín are not together often enough to be listed.
 - Lower totals than the real trips on 261, 263, 281, 292 and 678 are short trips on different stretches of the road (261: Březová 16:09 and Fulnek 15:45; 263: Pustá Polom – Hlubočec 14:50; 281: Sudice – Třebom 12:55;
   292: Chuchelná – Strahovice 14:01; 678: Bílovec – Fulnek 13:23). Counted stop by stop on the typed road (`less` in typed.json) 261, 263 and 292 have as many departures as the real ones everywhere.
 - One departure fewer than in reality: 920 between Bruntál and Rýmařov (10 for 11; the price of not typing 678 + 920), 247 and 281 at a few stops, because a real trip that starts before 12:00 passes them after it.
-- 60 kept where 80 or 90 would give enough departures but miss the minutes: 236 (mean distance of the real trips 8 min against 13), 242 (9 against 17), 248 (5 against 16) and 251 (4 against 20), all with the same number of buses.
-  260 stays on 90 (15 min; 24 at 120). 235, 240, 241, 261 and 678 run every 80, 218 Dolní náměstí too.
-- More than twice the buses of the draft: 217 (3 for 1: Divadlo trips between the hours, and the road by Otice, statek), 257 (3 for 1: Suché Lazce, and the through run to Poruba), 275 (3, was not in the draft: three real trips overlap at 15:21),
-  282 (3 for 1: the real 14:15 and 14:50 overlap) and 292 (5 for 2: 13 real trips out against 6 on the built lines).
-- Returns with no real bus, only to bring the bus back in time: 234 Vítkov 16:20, 264 Těškovice 15:30, 284 Svoboda 17:30. Each saves a bus.
+- 60 kept where 80 or 90 would give enough departures but miss the minutes: 242 (mean distance of the real trips 9 min against 17), 248 (5 against 16) and 251 (4 against 20), all with the same number of buses.
+  260 stays on 90 (15 min; 24 at 120). 235, 236, 240, 241, 261 and 678 run every 80, 218 Dolní náměstí too.
+- More than twice the buses of the draft: 217 (3 for 1: Divadlo trips between the hours, and the road by Otice, statek), 257 (3 for 1: Suché Lazce, and the through run to Poruba), 275 (2, was not in the draft: three real trips from Opava) and 292 (5 for 2: 13 real trips out against 6 on the built lines).
+- Returns with no real bus, only to bring the bus back in time: 234 Vítkov 16:20, 264 Těškovice 15:30. Each saves a bus.
+- 3 real trips or fewer one way, but on an interval, because it saves a bus each (coordinator, 22 Dec, evening): 253 Vrbka every 120, 282 every 160, 284 every 90; 275 stays every 480 with the real 15:21 moved to 15:33 (2 buses for 3).
+  Turns with the longest real running times: 284 2 and 29 min, 253 Vrbka 3 and 49, 282 50 and 13, 275 at least 2 (Opava 15:31 → 15:33).
 - Minutes are also chosen so that two Simutrans lines of one number never leave a stop within 5 minutes of each other. Left: 253 and 253 Vrbka at Služovice and Oldřišov (2 and 3 min) and 249 and its school loop at Jamnice (4 min), all real minutes;
   281 + 254 and 281 at Bolatice (4 min, the morning trip's slot); 252 + 255 and the Třebom bus at Rohov (3 min, different ends); 217 Otice and 217 on the last stops to Divadlo (3 min).
 - 235 needs as many buses in the exact form; the interval is the plainer card.
@@ -115,7 +118,7 @@ Buses: joined against each number apart (each part its own every-480 line, or th
 | 249 + 260 školní | Velké Heraltice, škola 13:42 → 13:45, and 250 at 13:07 | switching: bus 22-1026; three rows | 1 / 3 |
 
 Judged and apart:
-- **236 and 237 to Staré Oldřůvky:** no JDF row in the afternoon, only the same bus (23-2006, 23-1007). Apart: 236 hourly 1 bus + 237 Staré Oldřůvky 1 bus. Joined, the rounds of 14:40 and 15:35 from Vítkov overlap
+- **236 and 237 to Staré Oldřůvky:** no JDF row in the afternoon, only the same bus (23-2006, 23-1007). Apart: 236 every 80 minutes 1 bus + 237 Staré Oldřůvky 1 bus. Joined, the rounds of 14:40 and 15:35 from Vítkov overlap
   (2 buses) and 236 still needs its own: 3. So apart; every real 237 trip is typed (237 Dvorce, 237 Staré Oldřůvky, 236 + 237).
 - **Through trips named on the cards, not typed** (once, one way, and both trips lie within 15 minutes of a departure): **075 → 281** at Hlučín (14:35, 15:05), **254 → 292** at Chuchelná (15:31), **292 → 282** at Píšť (13:55),
   **678 → 920** at Svinov (15:14 → 15:17) and **692 → 263** at Těškovice. The last one: JDF 902692, row "na spoj 57 navazuje v zastávce Těškovice,střed spoj 12 linky 902263 do Opavy (bez přestupu)", 11:45 from Bílovec, 12:02 → 12:05;
@@ -155,13 +158,13 @@ The eight roadside stops of the draft all have a bus now; there is no list of ex
 ## 6. Vehicles
 
 The kraj-wide handout `registers/MSK/2026-12-22/roster.json` (`authoring/vehicles.py`): 109 of the 118 regional buses and 36 of the 41 town vehicles were seen on their lines; 9 are free buses of the same garage, 5 town buses are extra, because MDPO has no free one.
-075, 290, 292 and 292S have the game's buses. 204 needs battery trolleybuses for its two stretches without wire; the handout of 22 Dec gives it 310, which has none (a bus of 202 seen on one 204 trip in the evening), so 204 has to be pinned.
+075, 290, 292 and 292S have the game's buses. 204 needs battery trolleybuses for its two stretches without wire: 317, 318, 320, 321 and 322 are pinned to it.
 
 Licences: every number of the two pages was looked up in both JDF files with any operator prefix (15 Dec). Not read here, because another page has them or nothing runs that day: 890923 and 891923 (923 of the other operator, Olomoucko in the plan), 874555 (one 555 trip, 7:31),
 900140 (among the trains), 882678 (weekends only), 930920 (no trip on the day).
 
 ## 7. Changes after the review (22 Dec 2026, evening)
 
-202 needs 4 trolleybuses and 203 needs 5 (turns of at least 2 minutes; the review read 4 and 5 in the polls of 20 Oct and 22 Dec). 263 comes back by Hlubočec, 264 is exact with a line of its own by Suché Lazce. 234, 253 Vrbka, 264, 275, 282, 284 and 292 Hlučín run at the real times.
+202 needs 4 trolleybuses and 203 needs 5 (turns of at least 2 minutes; the review read 4 and 5 in the polls of 20 Oct and 22 Dec). 263 comes back by Hlubočec, 264 is exact with a line of its own by Suché Lazce. 234, 264 and 292 Hlučín run at the real times; 253 Vrbka, 275, 282 and 284 were exact too and went back to fewer buses the same evening.
 257 + 285 + 270 has the real 15:49 from Poruba. 247 is on 12:25 / 16:46, 247 + 233 no longer passes for a through trip. 261 runs every 80 by the straight road. 254 + 292, 678 + 920 and 292 + 282 + 281 + 254 are gone.
 241 goes by Radkov both ways, 252 keeps 10 minutes from 252 + 255, 920 keeps 14 minutes from 920 Šumperk at Svinov. 211 runs every 60, 212 and 215 every 40, 217 every 60, each with its extra trips.

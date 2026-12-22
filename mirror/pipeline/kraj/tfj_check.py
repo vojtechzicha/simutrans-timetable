@@ -9,6 +9,9 @@ ld = lambda *p: json.load(open(os.path.join(*p), encoding='utf-8'))
 hm = lambda m: '%d:%02d' % (m // 60 % 24, m % 60)
 A, B = 720, 1200
 PAGES = {'frydek-mistek': 'Frýdek-Místek.html', 'trinec': 'Třinec.html', 'frydecko-tesinsko': 'Frýdecko · Těšínsko.html'}
+def stopname(z):
+    """a stop as the pages of the kraj spell it"""
+    return re.sub(r'náměstí(?=[A-ZÁ-Ž])', 'náměstí ', z).replace('T.G.Masaryka', 'T. G. Masaryka').replace('Mor.Ostrava', 'Moravská Ostrava').replace('Řepiště, U kříže', 'Řepiště, u kříže')
 def lib_():
     sys.path.insert(0, os.path.join(PIPE, 'odis-regional-hko', 'scripts')); os.environ['ODIS_BASE'] = ST
     a, sys.argv = sys.argv, sys.argv[:1]
@@ -21,13 +24,16 @@ def dd(st, tm):
         if o and o[-1] == z: continue
         o.append(z); q.append(m)
     return o, q
+def two(st):
+    """the stops with two stands in a row: their minute may be either stand's, so the next stop is compared"""
+    return {a for a, b in zip(st, st[1:]) if a == b}
 def fit():
     lib = lib_(); S = ld(ST, 'data', 'derived', 'schedule.json'); T = ld(ST, 'data', 'derived', 'trips.json'); STOPS = ld(HERE, 'data', 'tfj_stops.json')
     c = {}; al = lambda x: c.setdefault(x, lib.AL(lib.nm(x)))
     TR = []
     for L, tr in T.items():
         for t in tr:
-            st, tm = dd([al(x) for x in t['stops']], t['times']); TR.append(dict(L=L, sp=t['sp'], lic=t['lic'], st=st, tm=tm))
+            st, tm = dd([al(x) for x in t['stops']], t['times']); TR.append(dict(L=L, sp=t['sp'], lic=t['lic'], st=st, tm=tm, two=two([al(x) for x in t['stops']])))
     pair = collections.defaultdict(list)
     for t in TR:
         for i in range(len(t['st']) - 1): pair[(t['st'][i], t['st'][i + 1])].append(t['tm'][i + 1] - t['tm'][i])
@@ -50,7 +56,7 @@ def fit():
                         return min(min((d - q) % s['every'], (q - d) % s['every']) for q in g['real']), not 660 <= d < 1260, i, d
                     t = min(same, key=lambda t: key(t)[:2]); i = key(t)[2]; off = [m - t['tm'][i] for m in t['tm'][i:i + len(st)]]
                 elif off[-1]: off = [round(o * g['rt'] / off[-1]) for o in off]
-                legs.append(dict(H=L, sim=s['name'], every=s['every'], g=g, st=st, off=off, nums=nums, joined=any('+' in l for l in g['lines']),
+                legs.append(dict(H=L, sim=s['name'], every=s['every'], g=g, two=two([lib.AL(z) for z in r['stops']]), st=st, off=off, nums=nums, joined=any('+' in l for l in g['lines']),
                                  slots=[m for m in range(640, 1280) if m % s['every'] in {q % s['every'] for q in g['real']}]))
     day = [t for t in TR if A <= t['tm'][0] < B]
     pairs = []
@@ -71,8 +77,9 @@ def fit():
             # its direction and road: a real part of the trip or of the row, and most stops between its ends on both (a trip the other way, or one that branches off, shares only a few)
             if max(cov, len(best) / len(l['st'])) <= .5 or cov < .8 and len(best) / max(n1, n2) < .5: continue
             if cov <= .5 and best[-1][1] < len(l['st']) - 1 and best[-1][0] < len(t['st']) - 1: continue
+            c = best[1] if t['st'][best[0][0]] in t['two'] | l['two'] else best[0]
             for q in l['slots']:
-                d = t['tm'][best[0][0]] - l['off'][best[0][1]] - q
+                d = t['tm'][c[0]] - l['off'][c[1]] - q
                 if abs(d) <= 10: pairs.append(((cov < .8) * 2 + (abs(d) > 3), -round(cov, 1), abs(d), n, m, q, d, best))
     pairs.sort(key=lambda x: x[:6]); used = {}; got = collections.defaultdict(list)
     for *_, n, m, q, d, p in pairs:
@@ -136,7 +143,7 @@ def pages_ok(F):
                     # every row's own stops, first to last, one after the other in the printed list (which closes on stop 1)
                     pl = [plain(b.text_of(re.sub(r'<small>[\s\S]*?</small>', '', z))) for z in re.findall(r'<li>([\s\S]*?)</li>', q.split('<ol>')[1].split('</ol>')[0])]; ring = pl * 2
                     for g in [g for g in ld(HERE, 'data', 'tfj_stops.json')[c[1]] if g['sim'] == s['name'] and not g['untimed']]:
-                        w = [plain(z) for z in g['stops']]; lists += 1
+                        w = [plain(stopname(z)) for z in g['stops']]; lists += 1
                         if not any(ring[i:i + len(w)] == w for i in range(len(pl))): print('  FAIL', c[1], s['name'], 'stop list misses the row', w[0], '->', w[-1]); bad += 1
                     m = [v for _, vs in exp for v in vs]
                     if len(set(m)) and any(not 0 <= v < s['every'] for v in m) or 1440 % s['every']: print('  FAIL', c[1], s['name'], 'range'); bad += 1

@@ -106,7 +106,7 @@ line(CUR, [HRA, HL, 'Velká Polom, střed', SVN, VRA],
 CUR = '287'; PP = 'Pustá Polom, autobusová stanice'
 line(CUR, [PP, 'Kyjovice, has.zbroj.', 'Velká Polom, střed', SVN],
  'Ostrava-Svinov – Velká Polom – Kyjovice – Pustá Polom.',
- sim('287', 60, '', R(SVN, PP, 47), R(PP, SVN, 37)), cut='most of them only to Kyjovice, two stops before Pustá Polom')
+ sim('287', 60, '', R(SVN, PP, 32), R(PP, SVN, 22)), cut='most of them only to Kyjovice, two stops before Pustá Polom')
 
 CUR = '288'
 line(CUR, [ZB, SVN],
@@ -202,7 +202,7 @@ CUR = '614'; ZSK = 'Odry, ZŠ Komenského'
 line(CUR, [OD, FZ, NJ],
  'Nový Jičín – Fulnek – Odry. In reality the 17:10 from Nový Jičín runs on from Odry as 620 (18:08), without a change.',
  sim('614', 60, 'The bus turns at ZŠ Komenského, where the real 13:40 starts, one stop beyond the bus station.',
-     R(NJ, ZSK, 30, upto=OD, rt=59, stops=seg('614', NJ, OD, '15:30')[0] + [ZSK]), R(ZSK, NJ, 40, road='13:40', rt=66)), cut='four of them only between Fulnek and Odry')
+     R(NJ, ZSK, 10, upto=OD, rt=59, stops=seg('614', NJ, OD, '15:30')[0] + [ZSK]), R(ZSK, NJ, 40, road='13:40', rt=66)), cut='four of them only between Fulnek and Odry')
 
 CUR = '615'; DOB = 'Odry, Dobešov, restaurace'
 OSV = seg('615', LUB, NJ, '15:16')[0]; OSV = OSV[:OSV.index(OD)] + ['Odry, Tř.Osvobození', 'Odry, ZŠ Komenského'] + OSV[OSV.index(OD):]      # with the two town stops of the 13:05
@@ -259,8 +259,8 @@ line(CUR, [NJ, HOD, VM],
 
 CUR = '988'
 line(CUR, [NJ, 'Starý Jičín, škola', 'Starý Jičín, Petřkovice', VM],
- 'Nový Jičín – Starý Jičín – Lešná – Valašské Meziříčí by two roads out of Nový Jičín in turn, together every hour: one by the hospital, one by Palackého.',
- sim('988', 120, 'By the hospital.', R(NJ, VM, '13:40', road='14:15'), R(VM, NJ, '14:30', road='16:15')),
+ 'Nový Jičín – Starý Jičín – Lešná – Valašské Meziříčí by two roads out of Nový Jičín in turn: one by the hospital, one by Palackého.',
+ sim('988', 120, 'By the hospital.', R(NJ, VM, '13:20', road='14:15'), R(VM, NJ, '14:30', road='16:15')),
  sim('988 Palackého', 120, 'By Palackého.', R(NJ, VM, '16:40', road='16:40'), R(VM, NJ, '17:30', road='17:30')), cut='one round only to Petřkovice')
 
 # ================================================================================================ Nový Jičín, south and east
@@ -303,9 +303,9 @@ line(CUR, [NJ, 'Příbor, Tatra', FM, NR],
      R(NJ, FM, '12:35', road='12:35'), T('621', FM, HYU, '13:18'), R(HYU, FM, '14:18', road='14:18'), T('621', FM, NJ, '14:36')))
 CUR = '927'; PSK = 'Příbor, u škol'
 line(CUR, [KZS, PSK, NJ, HR],
- 'Příbor – Nový Jičín – Hranice, and one round by Polom and Bělotín, which have no other line. In reality the 13:01 and 16:01 from Nový Jičín are 621 buses from Frýdek-Místek (12:11) and Ostrava (14:45), and the 13:54 from Hranice runs on to Ostrava as 621 (14:42), without a change. The timetable with the road works, used here, runs to 30 Apr 2027.',
+ 'Příbor – Nový Jičín – Hranice, and one round by Polom, which has no other bus here. In reality the 13:01 and 16:01 from Nový Jičín are 621 buses from Frýdek-Místek (12:11) and Ostrava (14:45), and the 13:54 from Hranice runs on to Ostrava as 621 (14:42), without a change. The timetable with the road works, used here, runs to 30 Apr 2027.',
  sim('927', 480, 'From Kopřivnice station the bus goes empty to Příbor.', R(PSK, HR, '15:44', '18:14', road='18:14'), R(HR, KZS, '17:00', '20:00', road='20:00'), E(KZS, PSK, 8)),
- sim('927 Polom', 480, 'By Polom and Bělotín, which have no other line.', R(NJ, HR, '13:01', road='13:01'), R(HR, NJ, '13:54', road='13:54')))
+ sim('927 Polom', 480, 'By Polom, which has no other bus here.', R(NJ, HR, '13:01', road='13:01'), R(HR, NJ, '13:54', road='13:54')))
 
 CUR = '698'
 line(CUR, [NJ, 'Závišice, u mostu', KAN, TYM],

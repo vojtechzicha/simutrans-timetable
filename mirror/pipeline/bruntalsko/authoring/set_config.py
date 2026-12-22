@@ -35,6 +35,8 @@ c['regular_not_diversion'] = dict(c.get('regular_not_diversion', {}), **{
     '853861': 'The diversion of 861 (to Vrbno pod Pradědem, zámeček instead of Karlova Studánka) is valid until 20 Dec 2026, five days after '
               'the timetable day, so the regular timetable from 13 Dec is modelled (shared rule: short-term closures as the regular state).'})
 c['stop_name_fixed'] = {'Krnov,žel.st.Cvilín': 'Krnov,žel.st. Cvilín'}   # the second Krnov station (Krnov-Cvilín), written without a comma in the JDF
+# lines of Olomoucký kraj that run here without a card: the stops only they serve between 13:00 and 19:00 (checked against every licence: 02d_other_buses.py, make_spec.py)
+c['other_kraj'] = {'950904': ['Vrbno p.Prad., Vidly, konečná', 'Vrbno p.Prad., Bílý Potok'], '950901': ['Brumovice, Skrochovice, rozcestí']}
 c['texts'] = dict(c.get('texts', {}), eyebrow='ODIS regional and town buses · Krnovsko · Bruntálsko · Rýmařovsko · MHD Krnov · MHD Bruntál')
 json.dump(c, open(os.path.join(ROOT, 'config.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('config.json written; lines', len(c.get('lines', {})))

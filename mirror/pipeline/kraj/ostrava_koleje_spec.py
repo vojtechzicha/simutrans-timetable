@@ -74,35 +74,35 @@ def changes():
 CHG = changes()
 
 # ---- one sentence per card where the real vehicles do something the card does not
-TWICE = 'Nová Ves, vodárna comes twice in a row in the list: the timetable calls at two stands there, 1 min apart. One entry, as in your game on the way from Poruba, is fine.'
-def swap(x, y, at, wx, wy, why, seen):
+TWICE = 'Nová Ves, vodárna comes twice in a row in the list: the trams stop at two stands there, 1 min apart. One entry, as in your game on the way from Poruba, is fine.'
+def swap(x, y, at, wx, wy, why, who):
     """the sentence of two lines whose vehicles change line at a shared end: in as x, out wx min later as y; in as y, out wy min later as x"""
-    return (f'{seen[0]} change line at {at}: in as {x}, out {wx} min later as {y}, and in as {y}, out {wy} min later as {x} ({seen[1]}). {why}, so {x} and {y} stay two lines.')
-TRAMS, TROLS = ('The real trams', 'every turn seen on 22 Dec'), ('In the peak the real trolleybuses', 'seen on 29 Sep and 22 Dec')
+    return f'{who} change line at {at}: in as {x}, out {wx} min later as {y}, and in as {y}, out {wy} min later as {x}. {why}, so {x} and {y} stay two lines.'
+TRAMS, TROLS = 'The real trams', 'In the peak the real trolleybuses'       # seen on 22 Dec 2026, and the trolleybuses on 29 Sep too (ostrava_koleje_turns.py)
 W12, W1215 = 'One line of both would need 16 trams, apart they need 15', 'One line of both would need 13 trams at best, as many as apart'
-def tie(joined, apart, at, stand): return (f'By the typed times one line of both would need {joined} trolleybuses against {apart}, but the real ones stand {stand} min at {at} and '
-                                           f'{apart} of them run, as many as apart')
+def tie(joined, apart, at, stand): return (f'One line of both could do with {joined} trolleybuses, but the real ones stand {stand} min at {at} and {apart} of them run, '
+                                           'as on the two cards')
 W35, W89 = tie(5, 6, 'Karolina U lávky', '20 to 27'), tie(9, 10, 'Hlavní nádraží', '25 to 30')
 LONG = '11 to 14'          # 12 -> 15 at Dubina, 22 Dec: 1335 16:55-17:09, 1214 17:04-17:19, 1729 17:16-17:29, 1330 17:34-17:46, 1731 17:54-18:06
 NOTE = {
     'l1': [swap(1, 2, 'Hlavní nádraží', 8, 8, W12, TRAMS)], 'l2': [swap(2, 1, 'Hlavní nádraží', 8, 8, W12, TRAMS)],
     'l7': [TWICE],
-    'l8': ['The real trams serve both ends in turn (seen on 22 Dec). One line of both ends would need 18 trams, apart they need 17, so 8A and 8B stay two lines.'],
-    'l11': [TWICE, 'At Zábřeh the 13s that come in at 13:22 and 13:42 go on as 11 at 13:27 and 13:47: the start of 11’s service, not modelled.'],
-    'l12': [swap(12, 15, 'Dubina', LONG, 8, W1215, (TRAMS[0], 'seen on 22 Dec'))],
-    'l13': ['At Zábřeh the 13s that come in at 13:22 and 13:42 go on as 11 at 13:27 and 13:47: the start of 11’s service, not modelled.'],
-    'l15': [swap(15, 12, 'Dubina', 8, LONG, W1215, (TRAMS[0], 'seen on 22 Dec'))],
+    'l8': ['The real trams serve both ends in turn. One line of both ends would need 18 trams, apart they need 17, so 8A and 8B stay two lines.'],
+    'l11': [TWICE, 'At Zábřeh the 13s that come in at 13:22 and 13:42 go on as 11 at 13:27 and 13:47: the start of 11’s service, nothing to build.'],
+    'l12': [swap(12, 15, 'Dubina', LONG, 8, W1215, TRAMS)],
+    'l13': ['At Zábřeh the 13s that come in at 13:22 and 13:42 go on as 11 at 13:27 and 13:47: the start of 11’s service, nothing to build.'],
+    'l15': [swap(15, 12, 'Dubina', 8, LONG, W1215, TRAMS)],
     'l17': [TWICE, 'The real trams serve both ends in turn (see To check).'],
-    'l101': ['At Hlavní nádraží some trolleybuses change between 101 and 106 and others turn on their own line, with no fixed pattern (seen on 29 Sep and 22 Dec), so 101 '
+    'l101': ['At Hlavní nádraží some trolleybuses change between 101 and 106 and others turn on their own line, with no fixed pattern, so 101 '
              'and 106 stay two lines. At Hranečník some 107 trolleybuses go back as 101 at the end of the peak (see 107).'],
-    'l103': [swap(103, 105, 'Koblov', 5, 6, W35, TROLS), '3912 (SOR TNB 12) has its own pak object now: SOR_TNB_12, white with blue roof.'],
+    'l103': [swap(103, 105, 'Koblov', 5, 6, W35, TROLS), '3912 (SOR TNB 12) is SOR_TNB_12 in the game, white with blue roof.'],
     'l105': [swap(105, 103, 'Koblov', 6, 5, W35, TROLS)],
-    'l106': ['At Hlavní nádraží some trolleybuses change between 106 and 101 and others turn on their own line, with no fixed pattern (seen on 29 Sep and 22 Dec), so 106 '
+    'l106': ['At Hlavní nádraží some trolleybuses change between 106 and 101 and others turn on their own line, with no fixed pattern, so 106 '
              'and 101 stay two lines.'],
     'l107': ['The real trolleybuses run on at sídliště Fifejdy without a stand and serve Bartovice and Hranečník in turn (see To check). Your game has no time there: leave '
              'it so (see In the game). No 107 starts at Hranečník '
              'for Fifejdy between 16:33 and 18:19: the ones that end there go back as 101 or to the depot.',
-             'Bartovice, Ještěrka comes twice in a row in the list: the timetable calls at two stands there, 1 min apart.'],
+             'Bartovice, Ještěrka comes twice in a row in the list: the trolleybuses stop at two stands there, 1 min apart.'],
     'l108': [swap(108, 109, 'Hulváky', 7, 7, W89, TROLS)], 'l109': [swap(109, 108, 'Hulváky', 7, 7, W89, TROLS)],
 }
 cards = [[A, 'l' + L, {'src': TR}] for L in ('1', '2', '3', '4', '5', '7', '8', '10', '11', '12', '13', '15', '17')], \
@@ -114,23 +114,22 @@ for c in cards[0] + cards[1]:
 # ---- sections carried from the two sheets, their headings told apart
 def carry(slug, hid, new_id, title, edits=()):
     sys.path.insert(0, HERE); import importlib; AD = importlib.import_module('adapters.ostrava-koleje')
-    h = AD.paints(AD.state_h2(slug, hid)); h = re.sub(r'<h2[^>]*>[\s\S]*?</h2>', f'<h2 id="{new_id}">{E(title)}</h2>', h, count=1)
+    h = AD.W.plain(AD.paints(AD.state_h2(slug, hid))); h = re.sub(r'<h2[^>]*>[\s\S]*?</h2>', f'<h2 id="{new_id}">{E(title)}</h2>', h, count=1)
     for a, z in edits: assert h.count(a) == 1, (hid, h.count(a), a[:80]); h = h.replace(a, z)
     return h
-TNB = 'VZ-DPOstrava-SOR_TNB_12-bilamodrastrecha-SOR_TNB_12 · engine_type=electric'        # in the game and the pak since the September sheet
-PAK_EDITS = [("<b class='core'>≈ SolarisTrollino_12AC</b><div class='pak'>VZ-DPOstrava-SolarisTrollino_12AC-dpomodrozluta-SolarisTrollino_12AC · engine_type=electric</div>"
+TNB = 'VZ-DPOstrava-SOR_TNB_12-bilamodrastrecha-SOR_TNB_12 · electric'        # in the game and the pak since the September sheet
+PAK_EDITS = [("<b class='core'>≈ SolarisTrollino_12AC</b><div class='pak'>VZ-DPOstrava-SolarisTrollino_12AC-dpomodrozluta-SolarisTrollino_12AC · electric</div>"
               "<div class='pak subst'>nearest: no SOR TNB 12 object; nearest 12 m two-axle object is SolarisTrollino_12AC; real paint white with blue roof is shown in blue-yellow</div></td>"
-              "<td>blue-yellow (dpomodrozluta)", f"<b class='core'>SOR_TNB_12</b><div class='pak'>{TNB}</div></td><td>white with blue roof (bilamodrastrecha)"),
-             (' 27TrSolaris_partial (no battery 27Tr in the fleet),', '')]
+              "<td>blue-yellow (dpomodrozluta)", f"<b class='core'>SOR_TNB_12</b><div class='pak'>{TNB}</div></td><td>white with blue roof (bilamodrastrecha)")]
 spec = dict(
     page_title='Ostrava: trams, trolleybuses', output='Ostrava trams and trolleybuses.html', title='Ostrava: trams, trolleybuses', slug='ostrava-koleje',
     eyebrow='Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026',
-    lede='The trams and trolleybuses of Ostrava (DPO) in the afternoon peak. Timetable of Tuesday 15 Dec 2026; trams as chosen for Friday 25 Sep 2026 '
-         '(no record of that day), trolleybuses as seen on Tuesday 29 Sep 2026. Each card lists its stops in the order to build them.',
+    lede='The trams and trolleybuses of Ostrava (DPO) in the afternoon peak. Timetable of Tuesday 15 Dec 2026. The trolleybuses are those '
+         'seen on Tuesday 29 Sep 2026; the trams are chosen from those that run on each line. Each card lists its stops in the order to build them.',
     stats=[[str(sum(NT.values())), 'trams needed'], [str(sum(NB.values())), 'trolleybuses needed']],
     how=['<b>Typing the values.</b> Offsets count from 01:00. Every Ostrava tram and trolleybus terminus is a loop, so each value is 1 min early, with the real '
          'minute under it; the T stops of 4B and 5 and the Only load entry of 105 take the real minute. Leave up to stays automatic. Lines with two ends (4, 7, 8, 17, 101, 107) are two Simutrans lines each, A and B.',
-         '<b>Battery:</b> the trolleybus branches marked battery take only trolleybuses with a traction battery. <b>Dashed:</b> designed, not seen that day. '
+         '<b>Battery:</b> the trolleybus branches marked battery take only trolleybuses with a traction battery. <b>Dashed:</b> not seen that day, chosen for the line. '
          '<b>Dimmed:</b> not needed.',
          '<b>Line badges:</b> pale = not built, full = built, orange frame = something to type (see In the game).'],
     groups=[dict(id='tram', label='Trams', title='Trams', mode='tram', cards=cards[0]), dict(id='trol', label='Trolleybuses', title='Trolleybuses', mode='trolley', cards=cards[1])])
@@ -188,12 +187,12 @@ spec['sections'] = [
     dict(id='tocheck', nav='To check', place='top', html='<h2 id="tocheck">To check</h2><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{x}</li>' for x in TOCHECK) + '</ul>'),
     dict(id='leftout', nav='Left out', html=
          '<h2 id="leftout">Left out</h2><ul class="sub" style="padding-left:20px">'
-         '<li><b>Tram 14:</b> a few shift trips (Hlavní nádraží – Kunčice, Nová huť jižní brána, 13:xx and 14:xx), no tram at 16:00. All its stops are on other cards.</li>'
+         '<li><b>Tram 14:</b> a few trips for the shift change (Hlavní nádraží – Kunčice, Nová huť jižní brána, between 13:00 and 15:00), none in the peak. All its stops are on other cards.</li>'
          '<li><b>Night lines:</b> trams 18 and 19, trolleybuses 111, 112 and 113 (no afternoon trips).</li>'
          '<li><b>Depot runs</b> to Moravská Ostrava, Plynárny (10, 13), Poruba, vozovna (5) and the Vozovna trolejbusů: folded into the line’s row, as each card says.</li></ul>'),
     dict(id='network', nav='Network state', html=
          '<h2 id="network">Network state, 15 Dec 2026</h2><ul class="sub" style="padding-left:20px">'
-         '<li><b>Hlučínská underpass closed</b> 15 Apr 2026 – 31 Oct 2027: line 8 ends alternately at Hlavní nádraží and Moravská Ostrava, Plynárny; 14 has no tram at 16:00. Modelled.</li>'
+         '<li><b>Hlučínská underpass closed</b> 15 Apr 2026 – 31 Oct 2027: line 8 ends alternately at Hlavní nádraží and Moravská Ostrava, Plynárny; 14 has no tram in the peak. The cards have it so.</li>'
          '<li><b>Náměstí Republiky</b> interchange rebuild: tram platforms reached by detour paths since 8 Dec 2026; trolleybuses 103 and 104 board at the provisional '
          'stop C on Českobratrská. Routes and running times are as in the timetable.</li>'
          '<li><b>Battery operation</b> on 101 (Radvanice), 107 (Bartovice) and all of 106: see Battery sections.</li></ul>'),

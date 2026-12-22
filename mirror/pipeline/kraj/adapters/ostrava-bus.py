@@ -51,10 +51,10 @@ def stops_html(legs, sim=None):
             li += f'<li>{("<b>" + E(z) + "</b>") if j == 0 and not g.get("untimed") else E(z)}{num}{un}{" <small>(everyone gets off)</small>" if end else ""}</li>'
         prev = g['line']
         if g.get('times') and not g.get('untimed') and any(o['without'] or o['also'] for o in g.get('other', [])):
-            notes.append(f'This variant: {g["fr"]} {", ".join(g["times"])}')
+            notes.append(f'These are the stops of the trips from {g["fr"]} at {", ".join(g["times"])}')
         for o in g.get('other', []):
-            bit = ([f'skip {", ".join(o["without"])}'] if o['without'] else []) + ([f'also stop at {", ".join(o["also"])}'] if o['also'] else [])
-            if bit: notes.append(f'Not this variant: {g["fr"]} {", ".join(o["times"])}, which {" and ".join(bit)}')
+            one = len(o['times']) == 1; bit = ([f'skip{"s" if one else ""} {", ".join(o["without"])}'] if o['without'] else []) + ([f'also stop{"s" if one else ""} at {", ".join(o["also"])}'] if o['also'] else [])
+            if bit: notes.append(f'The trip{"" if one else "s"} from {g["fr"]} at {", ".join(o["times"])} {" and ".join(bit)}')
     n = li.count('<li>'); live = [x for x in legs if x.get('stops')]
     AL = {'Přívoz, sad Boženy Němcové': 'Moravská Ostrava, Vozovna trolejbusů', 'Kunčice, Nová huť jižní brána': 'Kunčice, Nová huť garáže'}
     closed = live and (live[-1]['to'] == live[0]['fr'] or AL.get(live[-1]['to']) == live[0]['fr'] or legs[-1].get('empty'))
@@ -67,6 +67,8 @@ def card_stops(cid):
 # ---------------------------------------------------------------- pieces of the published cards
 def head_fix(h, cid, mode, data):
     h = re.sub(r'<article class="card"', f'<article class="card{b.MODE[mode]}" {data}', h, count=1)
+    t0 = PK.get(cid[1:], {}).get('anchor', 960)                                # the published column lists the hour from the line's peak, not the clock hour
+    if t0 % 60: h = re.sub(r'Leaves \d+:xx', f'Leaves {hm(t0)}–{hm(t0 + 60)}', h, count=1)
     return re.sub(r'<span class="badge">([\s\S]*?)</span>', rf'<a class="badge{b.MODE[mode]}" href="#{cid}">\1</a>', h, count=1)
 def lis_of(h):
     """[(car, li html, spare?)] of a published card, in its order"""
@@ -190,7 +192,7 @@ def patched(cid, s, mode, data, notes=()):
     elif m and (s.get('tt') or s.get('tt_pairs')):
         pairs = [(cid[1:], a, c) for a, c in s.get('tt_pairs', [])] or [(cid[1:], b.text_of(a).strip(' ,'), b.text_of(c).strip(' ,')) for a, c in re.findall(r"<tr><td>([\s\S]*?)</td><td class='arr'>&rarr;</td><td>([\s\S]*?)</td>", m.group(0))]
         t = tt_table(pairs, PK.get(cid[1:], {}).get('anchor', 960))
-        if s['kind'] == 'text':                                               # a card whose mark stays: only the running times are replaced
+        if s['kind'] == 'text' and s.get('tt') != 'all':                                               # a card whose mark stays: only the running times are replaced
             rt = iter(re.findall(r"<td class='n'>(?:\d+|–) min</td></tr>", t)); t = re.sub(r"<td class='n'>(?:\d+|–) min</td></tr>", lambda k: next(rt), m.group(0))
         h = h.replace(m.group(0), t, 1)
     note = f'<p class="lnote">{E(s["why"])}</p>' if s.get('why') else ''
@@ -209,15 +211,92 @@ def coach(cid, s, mode):
             f'Every 480 is the longest interval, so the line makes three round trips a day '
             f'where the real coach makes one. A round takes 24 hours with the waits for the next departure, so it needs {sz["n"]} coaches.</p>'
             f'<div class="sched"><h4>Simutrans schedule · departures set 1 min early</h4><div class="tw0"><table class="st2">{TH}<tbody>{rows}</tbody></table></div></div>'
-            f'<p class="brsub">Coaches on 000273 · {sz["n"]} needed ({" + ".join(map(str, sz["runtimes"]))} min running, waits {" and ".join(map(str, sz["waits"]))} min)</p>'
+            f'<p class="brsub">{sz["n"]} coaches needed: a round of {sz["round"]} min, {" + ".join(map(str, sz["runtimes"]))} min running, {" and ".join(map(str, sz["waits"]))} min waiting at the ends</p>'
             '<ul class="vs">' + '<li class="v added"><div class="num">to come</div><div class="vt">EASTTRANS s.r.o.: no record of its coach yet</div></li>' * sz['n'] + '</ul>' + card_stops(cid))
     return b.article(cid, mode, '000273', E(s['title']), 'EASTTRANS s.r.o. · licence 000273, Charkov – Pardubice · every day · the part in Czechia', sz['n'], 'coaches needed', body,
                      'data-src="ostrava-bus#l273" data-hash="HASH" data-new="1"')
 
+# ---------------------------------------------------------------- plain words (kb/rules/sheet-wording.md)
+# The published sheet's cards carry notes of how they were made. plain() says the same in the reader's words. It changes text only: never a value, a stop,
+# a bus or a line name (../ostrava_bus_check.py compares the typed content with the old card).
+SPACED = {'l26': 'spaced from 59 at Dubina', 'l35': 'spaced from 39 on the shared road', 'l39': 'spaced from 35 on the shared road', 'l40': 'spaced from the buses to Poruba, radnice',
+          'l44': 'spaced from 46 on the shared road', 'l56': 'spaced from the other branches on the shared road'}
+BUSES = {     # the few "how many buses" sentences that are not "a round of N min"
+    ('l28', ''): 'a round of 120 min, out by one road and back by the other, as the real buses do',
+    ('l41', ''): 'one round of 180 min: Poliklinika 13:22, náměstí 13:40 to 13:48, Výškovice 14:22, Poliklinika 14:37 to 14:52, Kartonážka 15:13 to 15:15, Výškovice 15:52, Poliklinika 16:07 to 16:22',
+    ('l49', '49A'): 'a round of 60 min, 26 + 26 min running, 7 and 1 min waiting at the ends', ('l49', '49B'): 'one round of 300 min: three runs out and three back, the first one out via Hrušov, Růžová',
+    ('l57', '57 garáže'): 'one run every 8 hours, 33 min, and 32 min back empty', ('l58', ''): 'one round of 160 min, to Plesná and to Martinov, střed in turn; two separate lines would need 5'}
+NOTE = {
+    'l41': ('Modelled as at 14:00.', 'Timed as it runs around 14:00: from Hrabůvka, Poliklinika every 30 min, in turn to Vratimov, náměstí (:22) and to Vratimov, Kartonážka (:52), back from Kartonážka at :15 and from náměstí at :48. '
+            'Later the trips are few and irregular. Each bus goes to náměstí, then to Kartonážka, with 15 min at Poliklinika before each: 3 buses, where two lines would need 4. Kartonážka is the loop beyond náměstí by Nová osada and Popinec.'),
+    'l57': ('Exception approved by the owner.', 'Three runs a day go from Kunčice, Nová huť to Hulváky by Vítkovice, U chladičů, at 6:08, 14:08 and 22:13, the only city buses at U chladičů. They are a line of their own, every 480 from 14:08; '
+            'the 22:13 leaves 5 min after its time in the game. The trips back (4:39, 12:59, 20:47) are not in the game: the bus goes back empty.')}
+MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+day = lambda s: re.sub(r'(20\d\d)-(\d\d)-(\d\d)', lambda m: f'{int(m.group(3))} {MON[int(m.group(2)) - 1]} {m.group(1)}', s)
+times = lambda n, L, d: f'once on line {L}, on {day(d)}' if n == '1' else f"{'twice' if n == '2' else n + ' times'} on line {L}, last on {day(d)}"
+def plain_fit(cid, x):
+    main = re.split(r'<small>|<div', x)[0].strip(); sm = re.findall(r'<small>([\s\S]*?)</small>', x); chk = re.search(r"<div class='chkn'>([\s\S]*?)</div>", x); chk = b.text_of(chk.group(1)) if chk else ''
+    t = main.replace('approximate, ', '').replace(' (irregular: no even pattern fits)', '')
+    if (m := re.match(r'the timetable within 1 min \(method check[^)]*\): every \d+; real departures (up to 1 min off a slot|exact) in (\S+)', t)): t = ('exact' if m.group(1) == 'exact' else 'within 1 min') + ' in ' + m.group(2)
+    elif (m := re.match(r'(?:far end of a branch )?interleaved at (.+?) with .+?(: exact|, up to (\d+) min off) in (\d+:\d+–\d+:\d+)$', t)):
+        t = f'exact in {m.group(4)}' if m.group(2) == ': exact' else f'up to {m.group(3)} min off in {m.group(4)}' + (f'; spaced from the other branches at {m.group(1)}' if int(m.group(3)) > 3 else '')
+    elif (m := re.match(r'set by the owner: every \d+, spaced from the other branch on the shared section; real departures up to (\d+) min off a slot in (\S+)$', t)):
+        t = f"{SPACED.get(cid, 'spaced from the other branch on the shared road')}; up to {m.group(1)} min off in {m.group(2)}"
+    elif (m := re.match(r'set by the owner: the 14:00 pattern, exact (\S+?)–(\S+) \((\d+) dep\.\)$', t)):
+        t = 'as the timetable runs around 14:00: ' + (f'1 real trip, {m.group(1)}' if m.group(3) == '1' else f'{m.group(3)} real trips, {m.group(1)} to {m.group(2)}')
+    elif (m := re.match(r'stop \d of the circuit; (\d+) of (\d+) slots in (\S+) on a real departure \(±3 min\)$', t)):
+        x_, y_ = m.group(1), m.group(2); t = ('both' if x_ == y_ == '2' else f'all {y_}' if x_ == y_ else f'{x_} of {y_}') + f" departures in {m.group(3)} {'is a real trip' if x_ == '1' else 'are real trips'} (within 3 min)"
+    elif t.startswith('set by hand; 1 of 2 slots'): t = 'the 14:08, exact; the 22:13 leaves 5 min after its time here'; sm = []
+    elif t.startswith('no timetable: no trip runs back in the afternoon'): t = 'no timetable: the bus goes back empty (32 min) and waits for its next departure'
+    elif re.match(r'up to \d+ min off$', t):
+        n = re.match(r'(\d+) slots in \S+ against (\d+) real departures', chk.replace('Check: ', ''))
+        t += f'; only {n.group(2)} of the {n.group(1)} departures has a real trip' if n else ': the real trips are irregular'
+        if (n := re.search(r'Slower option: every (\d+), Offset (\d+)', chk)): t += f'. Slower option: every {n.group(1)}, Offset {n.group(2)}'
+    t = re.sub(r'\((\d+) dep\.\)', lambda m: f'({m.group(1)} trips)', t).replace('; outside the run: ', '; other trips: ').replace('; real: ', '; real trips: ')
+    sm = [re.sub(r'^outside the run: ', 'other trips: ', re.sub(r'^real (\d+:\d+–)', r'real trips \1', re.sub(r'; more than 3 min off: [\s\S]*$', '', y))) for y in sm if not y.startswith('matched to the other end')]
+    return t + ''.join(f'<small>{y}</small>' for y in sm)
+def plain_buses(cid, x):
+    m = re.match(r"([\s\S]*?) · \d+ assigned \([\s\S]*?\), (\d+) needed \(([\s\S]*)\)[^()]*$", x)
+    if not m: return x
+    head, n, how = m.groups(); lb = re.match(r'Simutrans line ([^:]+):', b.text_of(head)); lb = lb.group(1) if lb else ''
+    r = re.match(r'round (\d+) min on [\s\S]*?: ([\d +]+) min running, waits (\d+) and (\d+) min at the termini', how); v = re.match(r'round (\d+) min on its suggested slots \(every 60\): out via ([\s\S]+?), back on the line', how)
+    how = (BUSES[cid, lb] if (cid, lb) in BUSES else f'a round of {r.group(1)} min, {r.group(2)} min running, {r.group(3)} and {r.group(4)} min waiting at the ends' if r
+           else f'a round of {v.group(1)} min, out via {v.group(2)}; the real buses take the two roads in turn, so each road is a line of its own' if v else how)
+    return f"{head} · {n} bus{'es' if n != '1' else ''} needed: {how}"
+def plain(cid, h):
+    h = re.sub(r"<td class='fit'>([\s\S]*?)</td>", lambda m: f"<td class='fit'>{plain_fit(cid, m.group(1))}</td>", h).replace('<tr class=chk>', '<tr>')
+    h = re.sub(r'<p class="brsub">([\s\S]*?)</p>', lambda m: f'<p class="brsub">{plain_buses(cid, m.group(1))}</p>', h)
+    def note(m):
+        t = b.text_of(m.group(1))
+        if cid in NOTE and t.startswith(NOTE[cid][0]): return f'<p class="lnote">{E(NOTE[cid][1])}</p>'
+        if (k := re.match(r'Modelled at its afternoon peak, (\S+?)\. Its busiest', t)): return f'<p class="lnote">Timed for its afternoon peak, {k.group(1)}.</p>'
+        if t.startswith('Not separate Simutrans lines: '):                      # the rows under Other trips give the same trips with their times
+            rw = {frozenset(b.text_of(x).split(' → ')) for x in re.findall(r"<tr class='all'><td>([\s\S]*?)</td>", h)}; al = lambda x: {'Moravská Ostrava, Vozovna trolejbusů': 'Přívoz, sad Boženy Němcové'}.get(x, x)
+            left = [x for x in t[30:].rstrip('.').split('; ') if frozenset(map(al, re.sub(r' \(.*', '', x).split(' ⇄ '))) not in rw]
+            assert not left, (cid, left); return ''
+        return m.group(0)
+    h = re.sub(r'<p class="lnote">([\s\S]*?)</p>', note, h)
+    for a_, c_ in (ST.get(cid) or {}).get('text_edits', []): assert h.count(a_) == 1, (cid, h.count(a_), a_); h = h.replace(a_, c_)
+    h = h.replace('Other variants</td>', 'Other trips</td>'); h = re.sub(r"(<span class='lp[^>]*>)stop (\d) of the circuit", r'\1departure \2 of the circuit', h)
+    h = re.sub(r"variant or garage run at ([\d:, ]+), not scheduled\. Its minutes are folded into the ([\s\S]*?) row\.", r'\1: no line of its own; its departures are in the row \2', h)
+    h = re.sub(r'variant or garage run at ([\d:, ]+), not scheduled\.', r'\1: no line of its own', h)
+    h = re.sub(r"every (\d+)/(?:\d+/)*(\d+) min", r'every \1 to \2 min', h)
+    h = h.replace('<span>buses, modelled as at 14:00</span>', '<span>buses, as at 14:00</span>'); h = re.sub(r'(<div class="cnt"><b>1</b><span>)buses ', r'\1bus ', h)
+    # why a bus is on the card
+    h = re.sub(r'designed, not recorded(?: that day)?: (\d+) weekday records on line (\d+), last (\S+?)(?: \(line history\))?(?=<|; seen)', lambda m: 'chosen: ' + times(*m.groups()), h)
+    h = re.sub(r'; seen on (\d+) on 22 Dec 2026', r'; seen there on 22 Dec 2026', h)
+    h = re.sub(r'designed, not recorded: covers the ([^<]+?) type of the line roster', r'chosen: the line runs the \1 too', h)
+    h = re.sub(r'designed, not recorded: (?:designed for this line on the sheet published before \(kept, fewest moves\)|no free car with history on line \d+)', 'chosen for this line', h)
+    h = re.sub(r'owner(?:’|&#x27;|\')s choice of type, in place of (\d+) \(course \d+\)', r'chosen type, in place of \1', h)
+    h = re.sub(r'not needed · last on line (\d+) (\S+) · (\d+) records · free that day', lambda m: 'not needed · ' + times(m.group(3), m.group(1), m.group(2)), h)
+    h = re.sub(r'not needed · (course \d+) · seen \d+:\d+; more buses seen than this line needs \(one of each type kept, then the lowest courses\)', r'not needed · \1 · seen on the line, but more than it needs', h)
+    h = re.sub(r'not needed · (course \d+) · seen \d+:\d+; replaced by (\d+) ([^<,]+), the owner(?:’|&#x27;|\')s choice of type', r'not needed · \1 · replaced by \2, a \3', h)
+    h = re.sub(r'<summary>Not needed: (\d+) more bus(es)? from the line(?:’|&#x27;|\')s history, free that day \(not counted\)</summary>', lambda m: f"<summary>{m.group(1)} more bus{'es that have' if m.group(1) != '1' else ' that has'} run on the line, not needed</summary>", h)
+    h = re.sub(r'<summary>Not needed: (\d+) more bus(es)? seen at the peak</summary>', lambda m: f"<summary>{m.group(1)} more bus{'es' if m.group(1) != '1' else ''} seen on the line, not needed</summary>", h)
+    return h
+
 def card(cid, opt, spec, group):
-    # the old sheet's working note on 48 A (22 Dec 2026): plain words; the mark follows data-fromhash, so it stays
-    return (card_(cid, opt, spec, group).replace('<b>Exception approved by the owner.</b> An exception the owner approved for this case (20 Oct 2026): local lines are otherwise modelled only at their afternoon peak. ', '')
-            .replace(' The timetables sit on the terminals only (bus schedule method, 20 Oct 2026)', ' The timetables sit on the terminals only'))
+    return plain(cid, card_(cid, opt, spec, group))
 
 def card_(cid, opt, spec, group):
     mode = group['mode']; s = ST.get(cid); S_ = src()

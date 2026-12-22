@@ -167,7 +167,7 @@ NOT_MODELLED = [
     '<b>S33 Vítkov 14:01 – Suchdol:</b> the hour without a train (S33 Budišov).',
     '<b>S33 at weekends:</b> more trains to Budišov, and an Ostrava – Budišov pair from March.',
     '<b>S6 to Valašské Meziříčí and Frenštát, S4 Mošnov:</b> on Frýdecko · Těšínsko and Karvinsko · Orlovsko · Havířovsko.',
-    '<b>R8 (Brno – Bohumín):</b> through Suchdol nad Odrou and Studénka, on Trains: long distance (Přerovsko).',
+    '<b>R8 (Brno – Bohumín):</b> through Suchdol nad Odrou and Studénka, on Trains: long distance.',
 ]
 REFERENCES = []
 GONE = {}

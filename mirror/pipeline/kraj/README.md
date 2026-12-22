@@ -12,17 +12,18 @@ the PID look; `check.py <name>` proves that every typed value and vehicle of the
   variant rule; legs carry `show`, so the card also names the variant's own departures). `build.py` reads the Pardubice card format (no Stop type
   column, Kurz column) and falls back to the working-folder card's hash for a card the repo index does not have yet.
 - After a source sheet changes: `pnpm sync` in the repo first (card hashes), then build, check, `pnpm sync` again.
-- Ostrava trams + trolleybuses (`sheets/ostrava-koleje.json` -> `Ostrava trams and trolleybuses.html`): written by `ostrava_koleje_spec.py`, every card
-  drawn by `adapters/ostrava-koleje.py` (spec slug `%ostrava-koleje`; source cards keep their register place and hash, the two trolleybus circuits
-  108 + 109 and 103 + 105 are new cards of this page). Stops and circuits: `ostrava_koleje.py`. `check.py` skips adapter cards: run
-  `ostrava_koleje_check.py` (values, vehicles, stop lists, counts, links, register snapshot).
-- Ostrava buses (`sheets/ostrava-bus.json` -> `Ostrava buses.html`, written by `ostrava_bus_spec.py`): cards drawn by `adapters/ostrava-bus.py` from the
-  published DPO sheet plus its 15 Dec state (`../ostrava-bus/states/2026-12-15.json`); stop lists from `ostrava_stops.py`. The eight Transdev
-  cards at Hranečník (383, 387, 440-442, 531, 534, 535) are not on it: the plan puts them on Frýdecko · Těšínsko and Karvinsko.
-- Havířov (`sheets/havirov.json` -> `Havířov.html`) and Karvinsko · Orlovsko · Havířovsko (`sheets/karvinsko.json` -> `Karvinsko - Orlovsko - Havířovsko.html`):
-  written by `havirov_spec.py` / `karvinsko_spec.py`; town cards by `adapters/hko_mhd.py` (the town sheet's 15 Dec state, buses of the published sheet,
-  stops from `hko_mhd_stops.py`), regional cards by `adapters/karvinsko.py` (`regional.Region('karvinsko')`, buses of the old regional sheet), coaches
-  from `karvinsko_coaches.py`, trains as they are. `check.py` skips the adapter cards: run `hko_check.py havirov karvinsko` too.
+- **Moravskoslezský (22 Dec 2026), 11 pages.** Order after a new poll: `registers/MSK/live.py <date> <poll days>` → `roster.py <date>` → each page's command below → `registers/MSK/kraj_check.py <date>` and
+  `audit/village_check.py <all seven designs>`. After publishing copy the seen buses of roster.json to `registers/MSK/published.json`: a published bus keeps its line. `pin.json`: lines whose buses are fixed
+  (built in the game, or 204's battery trolleybuses). Objects: `data/pak_MSK.json`. The old sheets of the kraj are retired and stay as pipeline inputs.
+  - Ostrava trams + trolleybuses: `ostrava_koleje_spec.py`, `build.py ostrava-koleje`, `ostrava_koleje_check.py`. Cards by `adapters/ostrava-koleje.py`; built cards keep their buses and register place.
+  - Ostrava buses: `ostrava_bus_spec.py`, `build.py ostrava-bus`, `ostrava_bus_check.py` (values and stops against the save, the change list). State `../ostrava-bus/states/2026-12-15.json`. The Transdev cards at
+    Hranečník (383, 387, 440–442, 531, 534, 535) are on Frýdecko · Těšínsko and Karvinsko.
+  - Havířov, Karvinsko · Orlovsko · Havířovsko: `havirov_spec.py`, `build.py havirov`, `karvinsko_spec.py`, `build.py karvinsko`, `hko_check.py` (designs `../havirov-karvina-orlova/havirov`, `../karvinsko`).
+  - Frýdek-Místek, Třinec, Frýdecko · Těšínsko: `tfj_build.py` (`--lines` first when lines changed), `tfj_check.py` (design `../odis-regional-tfj/states/2026-12-15`).
+  - Opava, Opavsko · Hlučínsko: `../opavsko/scripts/run.py --audits` after a line change, then `--vehicles` (builds and checks both).
+  - Novojičínsko: `../novojicinsko/authoring/page_spec.py`, `build.py novojicinsko`, `../novojicinsko/scripts/07_page_check.py`.
+  - Bruntálsko: `../bruntalsko/scripts/make_spec.py`, `build.py bruntalsko`, `../bruntalsko/scripts/check_page.py`.
+  - Trains of the kraj: `../local-rail/jr27_msk.py` and `jr27_msk_<page>.py` write `data/<page>_rail.json`; rebuild the pages after it.
 - Trutnovsko (`sheets/trutnovsko.json` -> `Trutnovsko.html`): hand-written spec, trains only (15 Dec 2026), with cards from three parts (`trutnovsko_rail`,
   `hradecko-jicinsko_rail`, `r14_rail`). Rebuild: the three `jr27_*.py` parts, then `build.py trutnovsko`. Do not let `new_spec.py --force` overwrite it
   without keeping its `sections` and the cards of the other parts.

@@ -166,7 +166,10 @@ Ovčárna, the real trip takes 43. It now comes back as the real 8:32 (slot 16:3
 road's own time. The buses stay the same. 877 goes straight; Malá Štáhle, restaurace is on 920 (Opavsko page).
 
 ## Not a mistake
-- 806 and 151 have no timetable from 13 Dec; 803 runs only before 7:00 and after 21:00. 876 (Ryžoviště 12:44) and 914 (on the road at 12:37 at Nové Dvorce, its only bus) have their line.
+- 806 and 151 have no timetable from 13 Dec; 803 runs only before 7:00 and after 21:00. 876 (Ryžoviště 12:44) and 914 (Bruntál 6:35, Olomouc 11:50) have their line.
+- 914 leaves before 12:00, but its 11:50 passes nine stops after that. Buses 12:00–20:00, both ways, real / typed without 914: Horní Loděnice, Nové Dvorce 4 / 2 and restaurace 5 / 4; Dětřichov, Krahulčí, rozcestí 5 / 4, škola 6 / 5, pila 7 / 6;
+  Lomnice, zastávka u hřiště, farma and Tylov 7 / 6 each; Valšov, u Malovaných 7 / 6. No other bus goes from Horní Loděnice to Dětřichov, Lomnice and Bruntál.
+- Left out: the stops without a bus between 13:00 and 19:00 are checked against every licence of the export, bus and town (`scripts/02d_other_buses.py`). Licences 890921, 890922, 950901 and 950904 of Olomoucký kraj stop in the okres and have no card.
 - Every trip of Tue 15 Dec runs on every workday 14–18 Dec; 152 runs Mon, Thu, Fri.
 """
 open(os.path.join(ROOT, 'method-check-2026-12-22.md'), 'w', encoding='utf-8').write(md); print('method-check-2026-12-22.md', len(md), 'chars')

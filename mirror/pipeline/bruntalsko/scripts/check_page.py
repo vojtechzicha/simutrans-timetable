@@ -6,7 +6,8 @@
 5. every minute under "Real departures, whole day" is a real departure from that very stop;
 6. every stop left with less service one way (check_trips, ONE WAY) is named under To check;
 7. every real trip listed under a row goes round the same way as the row;
-8. nothing left of the 12 Dec draft: no change box, no "In the game" list, no bus "to park"."""
+8. the stops "with no bus between 13:00 and 19:00" have none of any licence (other_buses.json);
+9. nothing left of the 12 Dec draft: no change box, no "In the game" list, no bus "to park"."""
 import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); W = os.path.dirname(os.path.dirname(ROOT))
 P = open(os.path.join(W, 'Bruntálsko.html'), encoding='utf-8').read(); ld = lambda n: json.load(open(os.path.join(ROOT, 'data', 'derived', n), encoding='utf-8'))
@@ -68,6 +69,9 @@ for z in K['oneway']:
     if (z['L'], z['stop'].lstrip('~')) not in named: fail(z['L'], z['stop'], 'has less service that way and is not named under To check')
 for x in CFG['thin_stops']:
     if x['text'] not in txt(P): fail(x['line'], 'the thin-stop sentence is not on the page')
+OB = ld('other_buses.json'); m_ = re.search(r'Stops with no bus between 13:00 and 19:00, so on no line: (.*?)\. Buses that run on', txt(P))
+for z in [re.sub(r' \([^()]*\)$', '', q) for q in m_.group(1).split('; ')]:      # no licence of the whole country stops there then
+    if OB.get(z) != {}: fail('Left out:', z, 'has a bus between 13:00 and 19:00:', OB.get(z))
 nr = 0
 for L, x in S.items():
     if not x['sim'] or f'l-{L}' not in A: continue

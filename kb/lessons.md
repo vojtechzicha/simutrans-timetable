@@ -948,6 +948,10 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   (`rules/bus-sheets.md`, "Spacing on a shared road") for every kraj.
 - **`live.py` with a path instead of a date** wrote the evening's poll into a stray folder and nothing complained; it now refuses. A handout also reshuffled 130 lines for 20 more minutes of polling:
   `published.json` makes a published bus stay on its line.
+- **One fresh reader over all pages of the kraj, at the end.** After design, review and confirmation the typing was clean (1,462 offsets), but about a dozen sentences about other pages were false, second
+  operators of a number were named nowhere, and old cards still carried working notes. Do it before publishing. A list like "stops with no bus" must be read against every licence: Bruntálsko's build now checks it.
+- **The spacing tool leaves out circles:** its fit skips trips that end where they start, so its best shift for 721 (Český Těšín) was wrong. Measure a proposal by hand before taking it; three of eight were better solved another way.
+- **"All its stops are on other lines" is not enough to drop a line:** 914 looked superfluous, but nine stops would have had fewer buses than in reality. Compare the counts.
 - **Look at the pages.** Agents checked numbers for hours; one minute in a browser found an S6 badge that pushed the count off a phone screen and 25 cards still telling what the old sheet had.
 
 ## 22 Dec — 447 + 449: a long round that stays

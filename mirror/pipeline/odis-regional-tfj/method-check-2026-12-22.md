@@ -39,6 +39,22 @@ Real trips each way, then trips with a slot within 10 min at the best offsets of
 
 724 every 80: its own two rounds and the four circles of 721 and 722 that call at the cemetery, six in all, with the one bus of 724.
 
+## Shared roads
+Mean wait of a passenger 12:00-20:00 on the road two lines share, with the real minutes to each stop (`audit/spacing_check.py` over the seven designs of the kraj). A line moves only where
+the wait gets 3 min or more shorter, no bus is added, every turn keeps 2 min and its own minutes get no clearly worse.
+
+| Line | Offsets | Road | Real | Before | Now |
+|---|---|---|---|---|---|
+| 712 | 32 / 4 -> 38 / 10 | Třinec, bus station - Oldřichovice | 23.5 | 23.7 | 19.5 |
+| | | Oldřichovice - Třinec, bus station | 21.2 | 19.2 | 16.1 |
+| 783 Písečná | back 44 -> 12 | Jablunkov, Žihla - Návsí | 22.7 | 23.0 | 12.2 |
+
+712 one minute later would leave the Třinec bus station together with 701 eight times. 783 Písečná: only the way back; moving the way out as well gains nothing on the road back and is further
+from the real minutes.
+Left as they are: 721 with 724 (721 by +15 cuts the wait by 4.4 min, but it is already no longer than the real one, and 721's circle goes from 8.0 to 11.8 min off its ten real trips; the
+audit's own fit leaves out trips that end where they start), 985 Rožnov with 980 (18 / 37 lengthens the wait on eight of ten stretches, by up to 1.9 min), 770 with 771 (-2.7 min at best, already 11 min
+shorter than real), 736 with 738 (-1.8), 304 with 980 (-1.5), 303 Hodoňovice with 314 (-1.3), 301 Pavlíkova with 303 (a minute apart in reality too), 302 with 306 (:15/:45 and :18/:48, as in reality).
+
 ## Every line
 Notation: name: every, slots per row (0 = empty run), buses. "Typed each way" counts the rows a line's trips ride on, odd / even trip numbers (871783 and 861783 number the
 two directions the other way round, so 783's two columns mix them). 365, 371 and 662 left these pages; 355, 383 and 387 came.
@@ -93,7 +109,7 @@ two directions the other way round, so 783's two columns mix them). 365, 371 and
 | 709 | 709: 480, 1+1, 1 = 1 | 709: 480, 2+2+0, 2; 709 Kamionka: 480, 2+0, 1; 709 Kanada: 480, 3+0, 1 = 4 | 3 / 9 | 2 / 7 | 3 |
 | 710 | – | 710: 480, 1+0, 1 = 1 | 0 / 3 | 0 / 1 | 2 |
 | 711 | – | 711: 480, 1+0, 1 = 1 | 0 / 1 | 0 / 1 | – |
-| 712 | 712: 120, 2+2, 2; 712 Kozinec: 240, 1+1, 1 = 3 | 712: 60, 1+1, 1; 712 peak: 480, 2+2, 1; 712 Kozinec: 480, 1+1, 1 = 3 | 10 / 9 | 11 / 11 | 1 |
+| 712 | 712: 120, 2+2, 2; 712 Kozinec: 240, 1+1, 1 = 3 | 712: 60, 1+1, 1; 712 peak: 480, 2+2, 1; 712 Kozinec: 480, 1+1, 1 = 3 | 10 / 9 | 11 / 11 | 2 |
 | 713 | 713: 60, 1+1, 1 = 1 | 713: 60, 1+1, 1 = 1 | 7 / 7 | 8 / 8 | – |
 | 714 | 714: 120, 2+2, 1 = 1 | 714: 60, 1+1, 1 = 1 | 4 / 4 | 8 / 8 | – |
 | 715 | 715: 60, 2, 2 = 2 | 715: 60, 2, 2 = 2 | 17 / 0 | 16 / 0 | 4 |
@@ -105,7 +121,7 @@ two directions the other way round, so 783's two columns mix them). 365, 371 and
 | 725 | – | 725: 480, 1+1, 1 = 1 | 1 / 1 | 1 / 0 | – |
 | 730 | – | 730: 480, 1+1, 2 = 2 | 0 / 1 | 0 / 1 | – |
 | 731 | 731: 180, 1+1, 1 = 1 | 731: 480, 1+1, 1; 731 Darkov: 480, 1+1, 1 = 2 | 2 / 2 | 2 / 2 | – |
-| 732 | 732: 120, 4+4, 6 = 6 | 732: 30, 1+1, 5 = 5 | 15 / 14 | 16 / 16 | 5 |
+| 732 | 732: 120, 4+4, 6 = 6 | 732: 30, 1+1, 5 = 5 | 15 / 14 | 16 / 16 | 4 |
 | 733 | 733: 180, 2+2, 1 = 1 | 733: 60, 1+1, 1 = 1 | 6 / 5 | 8 / 8 | 3 |
 | 734 | 734: 120, 1+1, 1 = 1 | 734: 120, 1+1, 1 = 1 | 4 / 2 | 4 / 4 | 3 |
 | 735 | 735: 120, 2+2, 2 = 2 | 735: 60, 1+1, 2; 735 Třinec: 480, 1+1, 1; 735 + 751: 480, 1+0, 1 = 4 | 9 / 9 | 9 / 10 | 5 |
@@ -128,16 +144,16 @@ two directions the other way round, so 783's two columns mix them). 365, 371 and
 | 768 | 768: 480, 1+1, 1 = 1 | 768: 480, 2+2, 1 = 1 | 2 / 2 | 2 / 2 | 1 |
 | 769 | 769: 60, 1+1, 1 = 1 | 769: 60, 1+1, 1 = 1 | 6 / 6 | 8 / 8 | 1 |
 | 770 | 770: 180, 2+2, 2 = 2 | 770: 60, 1+1, 2 = 2 | 7 / 7 | 8 / 8 | 6 |
-| 771 | 771: 120, 1+1, 1; 771 Hluchová: 480, 1+1, 1 = 2 | 771: 60, 1+1, 1; 771 Hluchová: 480, 2+2, 1 = 2 | 8 / 8 | 10 / 10 | 3 |
-| 772 | 772: 180, 1+1, 1 = 1 | 772: 480, 3+3, 2 = 2 | 3 / 4 | 3 / 3 | 1 |
+| 771 | 771: 120, 1+1, 1; 771 Hluchová: 480, 1+1, 1 = 2 | 771: 60, 1+1, 1; 771 Hluchová: 480, 2+2, 1 = 2 | 8 / 8 | 10 / 10 | 2 |
+| 772 | 772: 180, 1+1, 1 = 1 | 772: 480, 3+3, 2 = 2 | 3 / 4 | 3 / 3 | 2 |
 | 773 | 773: 480, 1+1, 1 = 1 | 773: 480, 2+2, 1 = 1 | 2 / 2 | 2 / 2 | – |
 | 776 | – | 776: 480, 1+1, 1 = 1 | 1 / 1 | 1 / 1 | – |
 | 781 | 781: 120, 2+2, 2; 781 Hrčava: 180, 1+1, 1 = 3 | 781: 60, 1+1, 1; 781 Hrčava: 480, 3+3, 2 = 3 | 10 / 10 | 11 / 11 | 2 |
 | 782 | 782: 480, 1+1+0, 1 = 1 | 782: 480, 1+1+0, 1 = 1 | 1 / 1 | 1 / 1 | – |
-| 783 | 783: 180, 3+3, 3; 783 Písečná: 90, 1+1, 1; 783 Ski areál: 480, 1+0, 1 = 5 | 783: 60, 1+1, 3; 783 Návsí: 60, 1+1, 1; 783 Písečná: 60, 1+1, 1; 783 Jablunkov: 60, 1+1, 1; 783 Ski areál: 480, 1+1+1+0, 1 = 7 | 23 / 25 | 50 / 51 | 10 |
+| 783 | 783: 180, 3+3, 3; 783 Písečná: 90, 1+1, 1; 783 Ski areál: 480, 1+0, 1 = 5 | 783: 60, 1+1, 3; 783 Návsí: 60, 1+1, 1; 783 Písečná: 60, 1+1, 1; 783 Jablunkov: 60, 1+1, 1; 783 Ski areál: 480, 1+1+1+0, 1 = 7 | 23 / 25 | 50 / 51 | 9 |
 | 784 | 784: 180, 2+2, 2 = 2 | 784: 60, 1+1, 2 = 2 | 8 / 8 | 8 / 8 | – |
 | 786 | 786: 480, 1+1, 2 = 2 | 786: 480, 1+1, 2; 786 + 787: 480, 1+0+1+1, 1 = 3 | 1 / 3 | 1 / 3 | – |
-| 787 | 787: 240, 1+1, 1; 787 Košařiska: 480, 3+3, 2 = 3 | 787: 60, 1+1, 2; 787 Košařiska: 60, 1+1, 1 = 3 | 14 / 11 | 18 / 16 | 9 |
+| 787 | 787: 240, 1+1, 1; 787 Košařiska: 480, 3+3, 2 = 3 | 787: 60, 1+1, 2; 787 Košařiska: 60, 1+1, 1 = 3 | 14 / 11 | 18 / 16 | 8 |
 | 788 | 788: 240, 1+1, 1 = 1 | 788: 480, 1+1, 1 = 1 | 1 / 2 | 1 / 1 | 1 |
 | 980 | 980: 30, 1+1, 7 = 7 | 980: 30, 1+1, 7 = 7 | 12 / 13 | 16 / 16 | 5 |
 | 985 | 985: 480, 2+2, 2; 985B: 480, 2+0, 2; 985 Rožnov: 180, 1+1, 2 = 6 | 985 Frenštát: 90, 1+1, 2; 985 Rožnov: 120, 1+1, 2 = 4 | 9 / 6 | 10 / 9 | 3 |
@@ -169,7 +185,7 @@ link is named on both cards.
 `kraj/tfj_stops.py` takes the road most of the row's own trips use. A tie goes to the road whose trip takes the row's running time, then to the one with fewer stops (22 Dec; "more stops" had put
 the detour of the 18:18 by Písečná on 783). Rows decided by a tie: 314 out (by Pržno), 343 out, 347 out, 709 Kamionka, 709 Kanada, 771 Hluchová out, 772 back, 781 Hrčava out, 784 out,
 787 back. Roads named in the config (`road`), because the vote falls on another trip than the typed one or loses a stop: 314 back 12:40, 344 back 12:16 (by Pržno), 346, 351 out 14:43,
-351 Místek 12:34, 383 back 15:47, 704 by the vote, 707 15:35, 712 peak 12:30, 709 back 14:15 with the bus station (as the 14:45 from Podlesí), 714 14:30, 715 12:10, 721 14:51 (kpt. Jaroše), 745 Hnojník back 13:04 (Polish school), 763 12:37, 768 12:41, 783 15:13,
+351 Místek 12:34, 383 back 15:47, 704 by the vote, 707 15:35, 712 back 15:01, 712 peak 12:30, 709 back 14:15 with the bus station (as the 14:45 from Podlesí), 714 14:30, 715 12:10, 721 14:51 (kpt. Jaroše), 745 Hnojník back 13:04 (Polish school), 763 12:37, 768 12:41, 783 15:13,
 783 Jablunkov 16:20, 985 Frenštát 14:33 / 12:47, 985 Rožnov out 13:13.
 
 ## Vehicles
@@ -179,7 +195,7 @@ same operator, or extra ones.
 ## Checks
 - `kraj/tfj_check.py`: 94 cards, 267 rows, 256 stop lists compared with `tfj_stops.json` (each row's stops, first to last, in the printed order), values as in the state, buses as in
   `registers/MSK`: all good.
-  1191 real trips 12:00-20:00, 199 with no slot within 10 min, each named on its page. A slot counts as used only by a trip that runs its direction and road. Fewer typed than real by the strict
+  1191 real trips 12:00-20:00, 197 with no slot within 10 min, each named on its page. A slot counts as used only by a trip that runs its direction and road. Fewer typed than real by the strict
   count, all of them hops or part rounds named there: 302 (Baška trips), 304, 313, 341 (Pržno - Beskyd), 345, 351 (Raškovice 12:32), 709 and 710 (shift end: several buses within minutes), 715 (two
   part rounds), 725 (counting only), 772, 788.
 - `kraj/tfj_stops.py`: every stop these lines serve 13:00-19:00 is on a stop list. Stops that lose a direction are listed on the page ("Stops served one way only"). Not on these

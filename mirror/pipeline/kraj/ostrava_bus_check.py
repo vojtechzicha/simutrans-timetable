@@ -1,6 +1,6 @@
 """The real check of "Ostrava: buses" (check.py skips adapter cards):   python3 kraj/ostrava_bus_check.py      (works before and after OWN_REGISTER)
-- a card with nothing to type is the published card word for word (but its stops, one note and, on 52, 78 and 83, facts corrected to 15 Dec) and
-  carries that card's id and hash, so the mark the owner ticked stays "built"; a card with something to type is amber: other hash, a box, and one entry chg-<card> with the same text;
+- a card with nothing to type has the typed content of the published card (rows, values, real minutes, buses, types, counts; `typed`) and carries that
+  card's id and hash; its text is in plain words (adapter `plain`), and no card has a word of the old working notes (JARGON); a card with something to type is amber: other hash, a box, and one entry chg-<card> with the same text;
 - the save of 22 Dec 2026 (../local-rail/data/raw/save/2026-12-22/msk_*.tsv): every "old" value of the change list is what the save has; with the
   list typed in, every timed entry, every stop order, every bus count and bus number of the 64 DPO game lines equals its card, but for the
   differences the state names under `keep`, each with its reason and named on the page under To check;
@@ -26,21 +26,30 @@ C = {re.search(r'\bid="([^"]+)"', m.group(0)).group(1): b.element(page, m.start(
 # ---------------------------------------------------------------- 1. the cards
 want = [i for i in re.findall(r'<article class="card" id="(l\d+)">', src.html) if int(i[1:]) < 300]
 if [c for c in C if c != 'l273'] != want: fail('cards', set(want) ^ set(C))
-strip = lambda h: re.sub(r'<p class="need">[\s\S]*?</p>|<div class="stops">[\s\S]*?</div>|<!--chg-->[\s\S]*?<!--/chg-->', '', h)
+def typed(h):
+    """what the owner types from a card: name, bus count, line headings, every row (entry, every, offset, also at, the real minutes) and every bus with its type and
+    object, used or not needed. Not the Fit column, the notes or why a bus is there: those are text"""
+    n = lambda x: re.sub(r'\s*,(?= →|$)', '', T(re.sub(r"<span class='lp[\s\S]*?</span>", '', x)))
+    st = re.search(r'<table class="st2">([\s\S]*?)</table>', h).group(1); rows = []
+    for at, tr in re.findall(r'<tr([^>]*)>([\s\S]*?)</tr>', st)[1:]:
+        c = re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr)
+        if 'brh' in at: rows.append(('line', T(c[0]).replace('Other variants', 'Other trips')))
+        elif len(c) >= 6: rows.append((n(c[0]), *re.findall(r"<span class='lp[^>]*>((?:not )?via [\s\S]*?)</span>", c[0]), *map(T, c[1:5])))
+    li = [('spare' in k, *re.findall(r'data-v="([^"]+)"', x), *map(T, re.findall(r'<span class="dp[^>]*>([\s\S]*?)</span>|<div class="pak">([\s\S]*?)</div>', x)[0]), *[T(y) for y in re.findall(r'<div class="vt">([\s\S]*?)</div>', x)[:1]], *map(T, re.findall(r'<div class="pak">([\s\S]*?)</div>', x)))
+          for k, x in re.findall(r'<li class="(v[^"]*)">([\s\S]*?)</li>', h)]
+    return T(re.search(r'<h3>([\s\S]*?)</h3>', h).group(1)), T(re.search(r'<div class="cnt"><b>(.*?)</b>', h).group(1)), rows, li
+JARGON = r"owner|modelled|method|core points|interleav|far end|folded|variant|shortest-wait|not recorded|designed|suggested|assigned|line roster|fewest moves|matched to|this end alone|slots? |\bdep\.|seen live|history|by hand"
 REGS = (b.REG.get(SLUG) or {}).get('lines') or {}
 for cid in want:
     h = C[cid]; tag = re.match(r'<article\b[^>]*>', h).group(0); old = src.article(cid)
     if f'data-src="{SLUG}#{cid}"' not in tag: fail(cid, 'not in its register place')
     hs = re.search(r'data-hash="([^"]*)"', tag).group(1); o = T(re.sub(r'<details><summary>Stops</summary>[\s\S]*?</details>', '', old))
-    opt = next(x[2] for g in sp['groups'] for x in g['cards'] if x[1] == cid); n = T(strip(h))
-    for x in opt.get('notes', []): n = n.replace(' ' + T(x), '', 1)
+    if (w := sorted({x.lower() for x in re.findall(JARGON, T(re.sub(r'<!--chg-->[\s\S]*?<!--/chg-->', '', h)), re.I)})): fail(cid, 'working words in the text', w)
     text = S.get(cid, {}).get('kind') == 'text'
     if cid not in S or text:
-        if text:                                                              # only the timetable facts and the fit cells may differ
-            cut = lambda h_: T(re.sub(r"<div class=\"tw\"><table class=\"tt\">[\s\S]*?</table></div>|<td class='fit'>[\s\S]*?</td>|<small class='real'>[\s\S]*?</small>|\(round [^<]*", '', h_))
-            o = cut(re.sub(r'<details><summary>Stops</summary>[\s\S]*?</details>', '', old)); n = cut(strip(h))
-            for x in opt.get('notes', []): n = n.replace(' ' + T(x), '', 1)
-        if n != o: fail(cid, 'text differs from the published card', [x for x in zip(o.split(), n.split()) if x[0] != x[1]][:3])
+        a, c = typed(old), typed(h)
+        if text: r_ = lambda t: (t[0], t[1], [tuple(re.sub(r'real \d+:\d+|leaves \d+:\d+', '', y) for y in x) for x in t[2]], t[3]); a, c = r_(a), r_(c)      # 83 says "leaves 13:02" where it said "real 13:02"
+        if a != c: fail(cid, 'typed content differs from the published card', [x for x in zip(a[2] + a[3], c[2] + c[3]) if x[0] != x[1]][:2] or (a[:2], c[:2]))
         if hs != b.thash(old): fail(cid, 'does not carry the published card\'s hash')
         if REGS and REGS.get(cid, {}).get('hash') != hs: fail(cid, 'is not the card the owner ticked')
         if 'id="chg-' + cid + '"' in page or 'class="chgbox"' in h: fail(cid, 'unchanged, but on the change list')
@@ -169,7 +178,7 @@ for k, (cid, sim, _) in M.items():
     gs = re.findall(r'<p class="brsub">([\s\S]*?)</p><ul class="vs">([\s\S]*?)</ul>', C[cid])
     g = next((x for x in gs if re.match(rf'Simutrans line {re.escape(sim)}:', T(x[0]))), gs[0] if sim in ('-', '28', '41', '58') else None)
     if not g: fail(k, cid, 'no bus list'); continue
-    n = len(re.findall(r'<li class="v(?! spare)[^"]*">', g[1])); need = int(re.search(r'(\d+) needed', T(g[0])).group(1)); nb += n
+    n = len(re.findall(r'<li class="v(?! spare)[^"]*">', g[1])); need = int(re.search(r' (\d+) bus(?:es)? needed', T(g[0])).group(1)); nb += n
     if n != need: fail(k, cid, f'{n} buses shown, {need} needed')
     numbers(k, re.findall(r'<li class="v(?! spare)[^"]*">(?:(?!</li>)[\s\S])*?data-v="([^"]+)"', g[1]))
     if conv[k] != n and k != '800026': fail(k, cid, f'game {conv[k]} buses, card {n}')
@@ -241,7 +250,13 @@ for cid in C:
 
 # the label of a timetable row read again from the 15 Dec trips says what the minutes beside it say
 _nm = __import__('importlib').import_module('adapters.ostrava-bus').ST_nm; PK = json.load(open(os.path.join(OB, 'data', 'derived', 'peaks.json'), encoding='utf-8')); nt_ = 0
-for cid in [c for c in S if c != 'l273' and (S[c].get('tt') or S[c].get('tt_pairs')) and S[c]['kind'] != 'text']:
+_TA = json.load(open(os.path.join(OB, 'config.json'), encoding='utf-8'))['terminus_alias']; _al = lambda x: _TA.get(x, x)
+for cid in want:                                                              # the rows under Other trips are trips of 15 Dec
+    for a, x in re.findall(r"<tr class='all'><td>([\s\S]*?)</td><td colspan='5'>([\s\S]*?)</td>", C[cid]):
+        f, _, t = T(a).partition(' → '); dep = {hm(y['dep']) for y in TR[cid[1:]] if _al(_nm(y['fr'])) == _al(f) and _al(_nm(y['to'])) == _al(t)}
+        for q in re.findall(r'\d+:\d\d', T(x)):
+            if q not in dep: fail(cid, 'Other trips', f, t, q, 'is no trip of 15 Dec; there are', sorted(dep)[:6])
+for cid in [c for c in S if c != 'l273' and (S[c].get('tt') or S[c].get('tt_pairs')) and (S[c]['kind'] != 'text' or S[c].get('tt') == 'all')]:
     t = re.search(r'<table class="tt">([\s\S]*?)</table>', C[cid]).group(1); t0 = PK[cid[1:]]['anchor']
     for tr in re.findall(r'<tr>([\s\S]*?)</tr>', t)[1:]:
         c = [T(x) for x in re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr)]; lab, mm = c[3], c[4].split(); nt_ += 1
@@ -257,6 +272,13 @@ for cid in [c for c in S if c != 'l273' and (S[c].get('tt') or S[c].get('tt_pair
         else:
             k = int(re.match(r'every (\d+) min', lab).group(1)); named = {mins(x) for x in re.findall(r'\d+:\d\d', re.sub(r' (?:from|to) \d+:\d\d,', ',', lab))}; r_ = [x for x in w if x not in named]
             if not named <= set(w) or any(abs(y - x - k) > 2 for x, y in zip(r_, r_[1:])): fail(cid, c[0], c[2], lab, 'gaps without the named trips', [y - x for x, y in zip(r_, r_[1:])])
+for cid in [c for c in want if c not in ('l41', 'l83') and not (c in S and (S[c].get('tt') or S[c].get('tt_pairs')) and (S[c]['kind'] != 'text' or S[c].get('tt') == 'all'))]:       # the published tables: the minutes are trips of the hour named (15 Dec, within 2 min)
+    t = re.search(r'<table class="tt">([\s\S]*?)</table>', C[cid]).group(1); hd = re.search(r'Leaves (\d+:\d\d|\d+:xx)', t).group(1); lo = mins(hd.replace('xx', '00'))
+    for tr in re.findall(r'<tr>([\s\S]*?)</tr>', t)[1:]:
+        c = [T(x) for x in re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr)]; dep = [x['dep'] for x in TR[cid[1:]] if _al(_nm(x['fr'])) == _al(c[0].strip(' ,')) and _al(_nm(x['to'])) == _al(c[2].strip(' ,'))]
+        for q in re.findall(r':(\d\d)', c[4]):
+            m_ = next(x for x in range(lo, lo + 60) if x % 60 == int(q)); nt_ += 1
+            if not any(abs(d - m_) <= 2 for d in dep): fail(cid, c[0], c[2], 'no trip at', hm(m_))
 # every bus named on the change list has the garage and type of DPO's register
 for v, ty, dp in re.findall(r'(\d{4}) \(([^,()]+), (Garáže [^)]+)\)', T(page[page.index('id="chg"'):page.index('id="tocheck"')])):
     if (FL[v]['full'], FL[v]['depot']) != (ty, dp): fail('bus', v, ty, dp, 'the register has', FL[v]['full'], FL[v]['depot'])

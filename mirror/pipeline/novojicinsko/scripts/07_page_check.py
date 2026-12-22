@@ -4,9 +4,9 @@ section has the same ones. Times: Every / Offset / Also at give the clock times 
 Counts per card and page, links. Ends with FAILED and exit code 1 if anything differs."""
 import collections, html, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PIPE = os.path.dirname(ROOT); sys.path.insert(0, os.path.join(ROOT, 'authoring'))
-import vehicles as VE
+import vehicles as VE; from full_names import full
 t = open(os.path.join(os.path.dirname(PIPE), 'Novojičínsko.html'), encoding='utf-8').read(); S = json.load(open(os.path.join(ROOT, 'data', 'derived', 'schedule.json'), encoding='utf-8')); S.pop('_coverage')
-Y = {y['name']: y for x in S.values() for y in x['sim']}; STOPS = {s for y in Y.values() for g in y['legs'] for s in g['stops']}
+Y = {y['name']: y for x in S.values() for y in x['sim']}; STOPS = {full(s) for y in Y.values() for g in y['legs'] for s in g['stops']}
 tx = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h))).strip(); bad = rows = 0; shown = collections.Counter(); seen = set(); page = []
 def fail(*a):
     global bad; bad += 1; print('  FAIL', *a)
@@ -25,7 +25,7 @@ for m in re.finditer(r'<article class="card[^"]*" id="l-([^"]+)"[\s\S]*?</articl
             if (Q == 0) != bool(g['untimed']): fail(name, g['fr'], 'timed or not')
             if Q == 0: continue
             rows += 1; v = [int(x) for x in re.findall(r'<span class="sv">(\d+)</span>', o + al)]; lab = re.findall(r'<small class="real">(.*?)</small>', o + al)
-            if html.unescape(re.sub(r'<[\s\S]*', '', e)).strip() != g['fr'] or len(v) > 8 or any(x >= Q for x in v): fail(name, g['fr'], 'entry', v)
+            if html.unescape(re.sub(r'<[\s\S]*', '', e)).strip() != full(g['fr']) or len(v) > 8 or any(x >= Q for x in v): fail(name, g['fr'], 'entry', v)
             if sorted((x + 61 + k * Q) % 1440 for x in v for k in range(1440 // Q)) != sorted(r + k * y['every'] for r in g['real'] for k in range(1440 // y['every'])): fail(name, g['fr'], 'times', v)
             for x, l in zip(v, lab):
                 h, mi = l.split(' ')[0].split(':')

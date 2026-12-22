@@ -20,3 +20,9 @@ Long distance referenced: RJ Opava.
   The Kouty shuttle runs on workdays 5:40 – 15:09 (3 – 4 trips each way after 12:00), so it has a card. Bus rule: typed a minute earlier at the ends (2 Dec: the real minute).
 - **S11 track is complete to Hlučín** (save track layout), so nothing has to be built for after the works.
 - The shared rail builder and `kraj/build.py` call the buses "trains needed" on these three cards.
+- **The buses' vehicles** (seznam-autobusu.cz, read in Chrome on 22 Dec 2026): the records are under line "ND ČD" of the ČR page (`/vypravenost/cr/vypis?linka=ND ČD&datum=<day>`), not under 900140, 140 or
+  S11 (all empty). Every workday 28 Sep – 22 Dec 2026 read; the last with this service is 25 Nov 2026 (observer ezolandCZ), so none since the new timetable of 13 Dec. Courses 1, 2, 3 = Opava – Hlučín and
+  4, 5 = Opava – Chuchelná, the same 3 + 2 buses as the cards need; 7, 9 and 14 were extra buses to Hlučín. Nothing names the Kouty shuttle.
+  Used: 7B3 9519 (course 1, 25 Nov), 9B5 5077 (2, 13 Nov), 7B5 3457 (3, 12 Nov), 7B3 9804 (4, 25 Nov), 7B5 3460 (5, 25 Nov); Kouty, chosen: 9B5 6033 (9, 25 Nov). The bus seen most often on course 5 until 12 Nov,
+  8M3 9123 (Crossway LE LINE 12M Hybrid), belongs to Hradec Králové and ran at Kolín on 16 Dec. All others are from the Šumperk depot.
+- **Pak, to draw** (paint of VZ-MHDVyskov-Crossway_LE_Line_12M-vydosbilomodra): Irisbus Crossway LE 12,8M, Irisbus Crossway LE 12M and SOR C 12 in ČD Bus's white with blue; the CVR BusTec paint of 7B5 3460.

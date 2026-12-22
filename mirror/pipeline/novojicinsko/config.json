@@ -414,14 +414,14 @@
        "fr": "Ostrava, Svinov, nádraží",
        "to": "Pustá Polom, autobusová stanice",
        "at": [
-        47
+        32
        ]
       },
       {
        "fr": "Pustá Polom, autobusová stanice",
        "to": "Ostrava, Svinov, nádraží",
        "at": [
-        37
+        22
        ]
       }
      ],
@@ -1701,7 +1701,7 @@
        "fr": "Nový Jičín, autobusové nádraží",
        "to": "Odry, ZŠ Komenského",
        "at": [
-        30
+        10
        ],
        "core_to": "Odry, autobusová stanice",
        "stops": [
@@ -2686,7 +2686,7 @@
     "Starý Jičín, Petřkovice",
     "Valašské Meziříčí, autobusová stanice"
    ],
-   "note": "Nový Jičín – Starý Jičín – Lešná – Valašské Meziříčí by two roads out of Nový Jičín in turn, together every hour: one by the hospital, one by Palackého.",
+   "note": "Nový Jičín – Starý Jičín – Lešná – Valašské Meziříčí by two roads out of Nový Jičín in turn: one by the hospital, one by Palackého.",
    "cut": "one round only to Petřkovice",
    "sim": [
     {
@@ -2697,7 +2697,7 @@
        "fr": "Nový Jičín, autobusové nádraží",
        "to": "Valašské Meziříčí, autobusová stanice",
        "at": [
-        "13:40"
+        "13:20"
        ],
        "stops": [
         "Nový Jičín, autobusové nádraží",
@@ -3597,7 +3597,7 @@
     "Nový Jičín, autobusové nádraží",
     "Hranice, autobusová stanice"
    ],
-   "note": "Příbor – Nový Jičín – Hranice, and one round by Polom and Bělotín, which have no other line. In reality the 13:01 and 16:01 from Nový Jičín are 621 buses from Frýdek-Místek (12:11) and Ostrava (14:45), and the 13:54 from Hranice runs on to Ostrava as 621 (14:42), without a change. The timetable with the road works, used here, runs to 30 Apr 2027.",
+   "note": "Příbor – Nový Jičín – Hranice, and one round by Polom, which has no other bus here. In reality the 13:01 and 16:01 from Nový Jičín are 621 buses from Frýdek-Místek (12:11) and Ostrava (14:45), and the 13:54 from Hranice runs on to Ostrava as 621 (14:42), without a change. The timetable with the road works, used here, runs to 30 Apr 2027.",
    "cut": null,
    "sim": [
     {
@@ -3734,7 +3734,7 @@
        "rt": 41
       }
      ],
-     "why": "By Polom and Bělotín, which have no other line.",
+     "why": "By Polom, which has no other bus here.",
      "window": [
       "12:00",
       "20:00"
@@ -7007,13 +7007,33 @@
   ],
   [
    "out",
-   "355 and 985",
+   "355, 980 and 985",
    "on the Frýdecko · Těšínsko page."
   ],
   [
    "out",
-   "261, 263, 270, 285 and 678",
-   "on the Opavsko page."
+   "232, 235, 238, 261, 262, 263, 270, 285 and 678",
+   "on the Opavsko · Hlučínsko page."
+  ],
+  [
+   "out",
+   "929 (920929)",
+   "Hranice – Bělotín – Odry, a line of Olomoucký kraj."
+  ],
+  [
+   "out",
+   "971 (823971, 827971)",
+   "Zlín – Nový Jičín – Ostrava, a line of Zlínský kraj."
+  ],
+  [
+   "out",
+   "975 (823975)",
+   "Ostrava – Nový Jičín – Luhačovice, a line of Zlínský kraj."
+  ],
+  [
+   "out",
+   "308 (721308)",
+   "Brno – Nový Jičín – Ostrava, one of the Brno buses."
   ]
  ],
  "owner_checks": [],

@@ -38,7 +38,11 @@ c['other_sheets']['opavsko'].update(schedule='../opavsko/data/derived/schedule.j
 c['network_state'] = [
  ['in', 'D48 works round Nový Jičín, all timetable year', 'The lines from the west stop at the temporary stop Šenov u N.Jičína, Jeremenkova, and 621 from Příbor runs past Příbor, Šibeňák.'],
  ['in', 'Long works', '621 to 15 Apr 2027, 673 to 28 Feb 2027, 679, 927 and 929 to 30 Apr 2027.'],
- ['out', '355 and 985', 'on the Frýdecko · Těšínsko page.'],
- ['out', '261, 263, 270, 285 and 678', 'on the Opavsko page.']]
+ ['out', '355, 980 and 985', 'on the Frýdecko · Těšínsko page.'],
+ ['out', '232, 235, 238, 261, 262, 263, 270, 285 and 678', 'on the Opavsko · Hlučínsko page.'],
+ ['out', '929 (920929)', 'Hranice – Bělotín – Odry, a line of Olomoucký kraj.'],
+ ['out', '971 (823971, 827971)', 'Zlín – Nový Jičín – Ostrava, a line of Zlínský kraj.'],
+ ['out', '975 (823975)', 'Ostrava – Nový Jičín – Luhačovice, a line of Zlínský kraj.'],
+ ['out', '308 (721308)', 'Brno – Nový Jičín – Ostrava, one of the Brno buses.']]
 json.dump(c, open(os.path.join(ROOT, 'config.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('config.json: sources and scope')

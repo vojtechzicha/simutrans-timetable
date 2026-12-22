@@ -6,7 +6,7 @@ cards of the ODIS train sheet."""
 import collections, glob, html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(PIPE, 'odis-regional-tfj', 'authoring'))
-from tfj_check import fit, hm
+from tfj_check import fit, hm, stopname
 from notes_2026_12_22 import NOTES, LEFT, ONEWAY, NOLINE
 E = lambda s: html.escape(str(s), quote=False); L0 = lambda L: 'l' + ('' if L in ('383', '387') else '-') + L
 F = fit(); S = F['S']; COV = json.load(open(os.path.join(HERE, 'data', 'tfj_cover.json'), encoding='utf-8'))
@@ -14,7 +14,7 @@ LINES = [L for L in S if not L.startswith('_')]; num = lambda L: int(re.sub(r'\D
 LIC = json.load(open(os.path.join(PIPE, 'odis-regional-tfj', 'states', '2026-12-15', 'data', 'derived', 'line_class.json'), encoding='utf-8'))
 def short(x):
     """the stop without its town, unless that leaves only a generic name"""
-    x = re.sub(r'náměstí(?=[A-ZÁ-Ž])', 'náměstí ', x).replace('T.G.Masaryka', 'T. G. Masaryka')
+    x = stopname(x)
     t = x.split(', ', 1)[-1]
     return x if re.match(r'(autobusová stanice|železniční stanice|autobusové nádraží|konečná|střed|náměstí|škola|centrum|kostel|točna|pošta|parkoviště|transformátor|obchod|křižovatka|pila|obecní úřad|přehrada|zámeček|ves)', t, re.I) else t
 # ---- how far a plain interval is from the real minutes, per Simutrans line
@@ -65,7 +65,7 @@ def thin_stops(cards):
     """stops with clearly fewer buses than in reality, over all pages of the kraj (registers/MSK/kraj_check.py writes kraj_thin.json)"""
     fs = sorted(glob.glob(os.path.join(PIPE, 'registers', 'MSK', '*', 'kraj_thin.json')))
     own = {re.sub(r'\D', '', c)[:3] for c in cards}
-    v = [f'{E(x["stop"])} {x["typed"]} instead of {x["real"]} ({", ".join(x["lines"])})' for x in (json.load(open(fs[-1], encoding='utf-8')) if fs else []) if own & set(x['lines'])]
+    v = [f'{E(stopname(x["stop"]))} {x["typed"]} instead of {x["real"]} ({", ".join(x["lines"])})' for x in (json.load(open(fs[-1], encoding='utf-8')) if fs else []) if own & set(x['lines'])]
     return ['Stops with clearly fewer buses than in reality (12:00–20:00, both ways): ' + '; '.join(v) + '.'] if v else []
 def section_checks(cards, extra=()):
     extra = list(extra) + thin_stops(cards)
@@ -134,7 +134,7 @@ if os.path.exists(rf):
     RAIL = json.load(open(rf, encoding='utf-8')); R = RAIL; rail = [list(c) for c in R.get('moved', [])] + [['@frydecko-tesinsko_rail', l['id'], {}] for l in R['lines'] if not l['id'].endswith('-built')]
 else: rail = [['trains-odis', x] for x in ('o-s1', 'o-s2', 'o-s5', 'o-s6', 'o-s6v', 'o-s6f', 'o-s7')]
 chg = dict(id='chg', nav='In the game', place='top', html='<h2 id="chg">In the game</h2><ul class="sub" style="padding-left:20px">'
-           '<li id="chg-l383"><a href="#l383">383</a>: the game’s line 800383 has no times and no buses: build this card.</li>'
+           '<li id="chg-l383"><a href="#l383">383</a>: the game’s line 800383 has one old time to remove (Řepiště, U Kříže: All off, every 60, Offset 0) and no buses: build this card.</li>'
            '<li id="chg-l387"><a href="#l387">387</a>: the game’s line 800387 has no times and one bus: build this card.</li>'
            + ''.join(f'<li id="chg-t-{c["id"].removeprefix("chg-").removeprefix("t-")}"><a href="#t-{c["id"].removeprefix("chg-").removeprefix("t-")}">{c["line"]}</a>: {c["text"]}</li>' for c in RAIL.get('changes', [])) + '</ul>')
 PASKOV = ['Paskov, towards Frýdek-Místek: 14 real buses at 12:00–20:00, 11 here (<a href="#l-351">351</a> and 351 Frýdek). The real <a href="#l-980">980</a> and <a href="#l-985">985</a> that go by Paskov run straight here.']
@@ -145,6 +145,6 @@ page('frydecko-tesinsko', 'Frýdecko · Těšínsko', 'Moravskoslezský kraj · 
       dict(id='rail', label='Trains', title='Trains', mode='rail', cards=rail)],
      [chg, section_checks(ct + reg, PASKOV), oneway(ct + reg),
       dict(id='through', nav='Through buses', html='<h2 id="through">Buses that run on as another line</h2><p class="sub">Passengers stay on in all of these; the time is the real second trip. The first ones are one Simutrans line, on the card named. The others are two lines here, both trips on their own cards.</p><ul class="sub" style="padding-left:20px">' + THROUGH + '</ul>'),
-      section_left(LEFT['frydecko-tesinsko'], '<p class="sub">On other pages: 365 on Karvinsko · Orlovsko · Havířovsko; 331, 371, 374, 379, 621, 655, 662, 670, 690 and 698 on Novojičínsko.</p>'
+      section_left(LEFT['frydecko-tesinsko'], '<p class="sub">On other pages: 365–369, 460, 461 and 463 on Karvinsko · Orlovsko · Havířovsko; 331, 370, 371, 372, 374, 376, 379, 621, 651, 655, 657, 662, 670, 690 and 698 on Novojičínsko.</p>'
                    + (f'<h3>Trains</h3><ul class="sub" style="padding-left:20px">{RAIL["sections"]["unmodelled"]}</ul>' if RAIL.get('sections', {}).get('unmodelled') else '')),
       *fleet(ct + reg)])

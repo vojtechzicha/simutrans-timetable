@@ -60,7 +60,7 @@ gm = [('26', 'the card runs every 30 with 2 buses, the game every 20 with 3. The
              'Michálkovice 9 and 10 → 8 and 9, 49 and 50 → 48 and 49, 29 and 30 → 28 and 29. The buses stay the same.')]
 ap = [('26', 'Dubina and Proskovice every 30: the trips are 10 to 50 min apart.'),
       ('27', '27C from Hrabová, statek at :38: the trips leave at :35.'),
-      ('28', 'after 16:04 the trips to Václavovice leave at 16:19, 16:42 and 17:22, the slots at 16:24, 16:44 and 17:24.'),
+      ('28', 'after 16:04 the trips to Václavovice leave at 16:19, 16:42 and 17:22, the game\'s at 16:24, 16:44 and 17:24.'),
       ('29', 'every 60 both ways, up to 3 min off.'),
       ('34', '34B from Hlučín, autobusové nádraží at :18, :38, :58: the trips leave at 14:10, 14:40, 15:10, 15:40, 16:00, 16:30.'),
       ('38', 'every 30 both ways, up to 9 min off. The slower option: every 40, Hranečník :24, Bartovice :25, as it runs 13:00–17:00, with 2 buses.'),
@@ -69,11 +69,12 @@ ap = [('26', 'Dubina and Proskovice every 30: the trips are 10 to 50 min apart.'
       ('52', 'from Šilheřovice, Paseky every 30, up to 10 min off (13:35, 14:05, 14:35, 14:55, 15:15).'),
       ('56', 'each branch runs every hour (56A twice an hour), the trips are irregular: from Hlučín, autobusové nádraží 13:49, 14:49, 15:29, 15:59, from Darkovičky 13:00, 15:00, 15:40, '
              'from sídliště OKD 14:04, 14:24, 17:02.'),
-      ('57', '57 garáže every 480 at 14:08: the evening trip leaves at 22:13, 5 min after its slot.'),
+      ('57', '57 garáže every 480 at 14:08: the evening trip leaves at 22:13, the game\'s at 22:08. The 12:59 back from Hulváky is not in the game; the same bus could run it (Hulváky every 480, Offset 238).'),
       ('59', 'each branch every 60; the trips are up to 5 min off from Vítkovice (13:03, 14:13, 15:03, 16:13) and irregular from Svinov (13:45, 14:05, 15:45, 16:45).'),
       ('64', 'every 60 both ways, up to 10 min off (from Svinov 13:15, 14:15, 15:15, 16:25).'),
       ('67', 'every 60 both ways, up to 15 and 10 min off (13:16, 13:56, 14:46 and 13:26, 14:06, 15:26).'),
-      ('68', '68A from Šilheřovice, Ricka: three trips every 80 min, the real ones irregular (13:48, 14:33, 15:23, 15:33, 16:13).'),
+      ('68', '68A from Šilheřovice, Ricka: three trips every 80 min, the real ones irregular (13:48, 14:33, 15:23, 15:33, 16:13). 68B from Šilheřovice, Paseky every 80, at 14:05 and 15:25: the trips leave at 13:48, 14:08 and 16:38, '
+             'up to 17 min off.'),
       ('78', 'from Hrabová every 20 is exact until 15:43; then the trips leave at 16:13 and 17:13.'),
       ('79', 'every 120; the trips leave Svinov at 13:00 and 17:40 and Dubí at 13:06 and 17:46.'),
       ('83', 'every 120, with one or two real trips a day each way and none on Wed. The other way: every 480 with the 12:57 from Dubina (Offset 236) and the 14:40 from Mošnov (Offset 339).'),
@@ -161,6 +162,7 @@ for tr in re.findall(r'<tr>[\s\S]*?</tr>', pak[pak.index('<tbody>'):]):
     if k: tr = re.sub(r"real: (\d+)×", lambda m: f'real: {int(m.group(1)) + k}×', bump(tr, k), count=1)
     body += tr
 pak = pak[:pak.index('<tbody>') + 7] + body + pak[pak.index('</tbody>'):]
+pak = re.sub(r'nearest: real paint advertising wrap is shown in blue-yellow', 'buses in advertising paint are shown in blue-yellow', pak).replace('× advertising wrap', '× advertising paint')
 pak = re.sub(r'<p class="sub">[\s\S]*?</p>', '<p class="sub">Each real type and its object in VZ-DPOstrava-bus. The cards show only the last part of the name. Length in car units (16 = one tile). '
              'The electric Urbino 12 IV is a battery bus and needs no wire. The Rošero-P First CNG uses the same object as the electric one.</p>', pak, count=1)
 fleet = h2('fleet')
@@ -178,6 +180,7 @@ spec = dict(slug='ostrava-bus', page_title='Ostrava: buses', output='Ostrava bus
             stats=[[str(nsim), 'Simutrans lines (DPO)'], [str(nbus), 'DPO buses']],
             how=['<b>Typing the values.</b> Offsets count from 01:00. Every terminus is a loop, so each value is 1 min early, with the real minute under it; 41\'s Poliklinika entries keep the '
                  'timetable minute. Leave up to stays automatic.',
+                 '<b>Buses:</b> “course” is DPO\'s number for a bus\'s working day on 30 Sep 2026. “Chosen” marks a bus that was not seen on the line that day.',
                  '<b>Line badges:</b> pale = not built, full = built, orange frame = something to type (see In the game).'],
             groups=groups,
             sections=[dict(id='chg', nav='In the game', place='top', html=ingame), dict(id='tocheck', nav='To check', place='top', html=tocheck),

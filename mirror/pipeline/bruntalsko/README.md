@@ -22,6 +22,7 @@ python3 -X utf8 bruntalsko/scripts/make_spec.py && python3 kraj/build.py bruntal
 - `authoring/set_config.py`: the old sheet's config (`../odis-regional-bruntalsko`, read, never written) with the export of 11 Dec, day 2026-12-15, the areas of 891 and 152, 861 read on its regular timetable.
 - `scripts/02b_other_days.py`: 152 runs Mon, Thu, Fri and Sun only: read on Thu 17 Dec. 907 and 824 are read on their diversion version, valid as long as the regular one (to 11 Dec 2027).
 - `scripts/02c_joined.py`: trips one bus runs straight on, joined into one ("bez přestupu" rows checked in the export; or the next trip of the same line).
+- `scripts/02d_other_buses.py`: every other licence of the export at the stops Left out speaks of, so "no bus between 13:00 and 19:00" is true for all operators (890921, 890922, 950901, 950904 of Olomoucký kraj have no card).
 - `authoring/set_lines.py`: **the design**: every Simutrans line, its rows, the trip whose road is built, the card texts, the reasons on the page.
 - shared `03_read` / `05_schedule` (`--base bruntalsko`), then `scripts/05b_joined.py`: line numbers of the joined rows, buses needed from the real running times.
 - `scripts/check_trips.py`: every real trip of 12:00–20:00 against every typed departure (-> `data/derived/check_trips.json`, read by the cards: real departures per row, To check).
@@ -39,6 +40,7 @@ python3 -X utf8 bruntalsko/scripts/make_spec.py && python3 kraj/build.py bruntal
 - **One line for a bus that goes out as one line and back as another:** 814 + 815, 816 + 815, 851 + 852 (four rows, with the round station – station), 865 + 866 Dětřichovice (four rows).
 - **Not typed:** the short trips 885 Ovčárna – Hvězda (891 runs at the same minute), 851 from nový hřbitov 12:08 (its bus is on another round; Zeyerova has no line), 891 to Malá Morávka, pila at 16:30 (one bus runs the 17:30 and comes back as the 8:32; the way back takes 43 min).
 - **Thinner stops** (`thin_stops` in set_lines) are named under To check; `check_page.py` fails when the ONE WAY list of `check_trips.py` has a stop that is not in it.
-- **913** keeps its real Krnov 5:55 (two buses); **914** and **876** have a line: Horní Loděnice, Nové Dvorce and the 12:44 from Ryžoviště have nothing else.
+- **913** keeps its real Krnov 5:55 (two buses); **876** has a line for the 12:44 from Ryžoviště; **914** is the one return a day Bruntál – Olomouc (6:35, 11:50). It leaves before 12:00 but stays: its 11:50 passes nine stops from Horní Loděnice, Nové Dvorce (12:37)
+  to Valšov, u Malovaných (13:01), which would have fewer buses 12:00–20:00 than in reality without it (Nové Dvorce 2 of 4), and it is the only bus from Horní Loděnice to Dětřichov, Lomnice and Bruntál.
 - **Stop lists** follow the row's own trip; 811 comes back by Dubnice, pohostinství and 832 by Rudoltice, Víno (their only buses); only the 14:25 of 833 stops at Město Albrechtice, rozcestí Dakon.
 - **Left out:** 803 (no trip 12:00–20:00), 806 and 151 (no timetable). 260 and 920 are on the Opavsko page.

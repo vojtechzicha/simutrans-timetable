@@ -3,7 +3,7 @@ line of the page is built), Left out, Operators, Pak128 objects). Trains from kr
 python3 -X utf8 authoring/page_spec.py   then   python3 kraj/build.py novojicinsko   (from pipeline/)"""
 import collections, html, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PIPE = os.path.dirname(ROOT)
-sys.path.insert(0, os.path.join(ROOT, 'authoring')); import vehicles as VE
+sys.path.insert(0, os.path.join(ROOT, 'authoring')); import vehicles as VE; from full_names import full
 E = lambda s: html.escape(str(s), quote=False)
 ld = lambda p: json.load(open(p, encoding='utf-8'))
 CF = ld(os.path.join(ROOT, 'config.json')); S = ld(os.path.join(ROOT, 'data', 'derived', 'schedule.json')); cov = S.pop('_coverage'); SL = ld(os.path.join(ROOT, 'page', 'slots.json'))
@@ -54,7 +54,7 @@ if RL and RL.get('changes'):
            '<ul class="sub" style="padding-left:20px">' + ''.join(f'<li id="chg-t-{c["id"].removeprefix("chg-")}"><a href="#t-{c["id"].removeprefix("chg-")}">{E(c["line"])}</a>: {E(c["text"])}</li>' for c in RL['changes']) + '</ul>')
 lo = [f'<b>{E(L)}:</b> {E(w)}' for L, w in sorted(CF['unmodelled'].items())] + [f'<b>{E(k)}:</b> on the card of <a href="#l-{v}">{E(v)}</a>.' for k, v in sorted(CF['on_card'].items())]
 lo += [f'<b>{E(a)}:</b> {E(b)}' for st, a, b in CF['network_state'] if st == 'out']
-unm = ''.join(f'<li>{x}</li>' for x in lo) + ((RL.get('sections') or {}).get('unmodelled') or RL.get('not_modelled_html') or '' if RL else '')
+unm = full(''.join(f'<li>{x}</li>' for x in lo)) + ((RL.get('sections') or {}).get('unmodelled') or RL.get('not_modelled_html') or '' if RL else '').replace(' (Přerovsko)', '')      # no page of that name
 # ---------------------------------------------------------------------------------------- Operators and Pak128 objects, from the same buses
 ops = collections.defaultdict(list); pk = collections.Counter()
 for n, v in BUS: ops[v['operator'], 'extra' if v['src'] == 'extra' else v['garage']].append((n, v)); pk[v['type'], v['paint'], VE.pak(v)] += 1
@@ -81,7 +81,7 @@ spec = dict(slug='novojicinsko', page_title='Novojičínsko', output='Novojičí
                  '<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.',
                  f'<b>Buses:</b> as seen on {VE.days()} (ODIS live map) and 20 Oct 2026.'],
             groups=groups,
-            sections=[dict(id='checks', nav='To check', place='top', html=checks)] + ([dict(id='changes', nav='In the game', place='top', html=chg)] if chg else [])
+            sections=[dict(id='checks', nav='To check', place='top', html=full(checks))] + ([dict(id='changes', nav='In the game', place='top', html=chg)] if chg else [])
                      + [dict(id='unmodelled', nav='Left out', html=f'<h2 id="unmodelled">Left out</h2><ul class="sub" style="padding-left:20px">{unm}</ul>'), dict(id='depots', nav='Operators', html=opsh), dict(id='pak', nav='Pak128 objects', html=pakh)])
 json.dump(spec, open(os.path.join(PIPE, 'kraj', 'sheets', 'novojicinsko.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('sheets/novojicinsko.json:', {g['id']: len(g['cards']) for g in groups}, 'Simutrans lines', len(sims), 'buses', need, dict(src), 'from', os.path.relpath(VE.FILE, PIPE))

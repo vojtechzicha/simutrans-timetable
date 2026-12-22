@@ -182,7 +182,7 @@ def build():
     L = '711'
     line(L, sim(L, '711', 480, ('autobusová stanice', 'Sosna nemocnice', '14:17'), ('Sosna nemocnice', 'autobusová stanice', 'empty', dict(rt=10))))
     L = '712'
-    line(L, sim(L, '712', 60, ('železniční stanice', 'Tyra, hájenka', '12:33', dict(k='Tyra, pila', rt=30)), ('Tyra, hájenka', 'železniční stanice', '12:05')),
+    line(L, sim(L, '712', 60, ('železniční stanice', 'Tyra, hájenka', '12:39', dict(k='Tyra, pila', rt=30)), ('Tyra, hájenka', 'železniční stanice', '12:11', dict(road='15:01'))),
          sim(L, '712 peak', 480, ('autobusová stanice', 'Tyra, hájenka', '12:30 15:15', dict(road='12:30')), ('Tyra, hájenka', 'autobusová stanice', '12:55 15:45')),
          sim(L, '712 Kozinec', 480, ('autobusová stanice', 'pod Kozincem', '14:35'), ('pod Kozincem', 'autobusová stanice', '14:58')))
     L = '713'
@@ -289,7 +289,7 @@ def build():
     L = '783'
     line(L, sim(L, '783', 60, (TR, 'Bukovec, škola', '12:13', dict(road='15:13')), ('Bukovec, škola', TR, '12:32', dict(notvia=['Hraniční přechod']))),
          sim(L, '783 Návsí', 60, (NV, 'Bukovec, škola', '12:05'), ('Bukovec, škola', NV, '12:37')),
-         sim(L, '783 Písečná', 60, (NV, 'točna Písečná', '12:30'), ('točna Písečná', NV, '12:45')),
+         sim(L, '783 Písečná', 60, (NV, 'točna Písečná', '12:30'), ('točna Písečná', NV, '12:13')),
          sim(L, '783 Jablunkov', 60, (TR, JB, '12:05', dict(notvia=['Bukovec, škola', 'točna Písečná'], road='16:20')), (JB, TR, '12:32', dict(notvia=['Bukovec, škola', 'točna Písečná']))),
          sim(L, '783 Ski areál', 480, ('Bukovec, škola', TR, '13:00', dict(via=['Hraniční přechod'])), (TR, 'Ski areál - Kempaland', '14:00', dict(notvia=['Bukovec, škola'])),
                 ('Ski areál - Kempaland', JB, '15:05', dict(notvia=['Bukovec, škola'])), (JB, 'Bukovec, škola', 'empty', dict(rt=15))))

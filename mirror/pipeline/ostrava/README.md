@@ -117,3 +117,5 @@ type tables from that page. The published sheet in the root (`Ostrava Tram Vypra
   the timetable): 17 as one alternating line would need 8 trams instead of 5 + 4 (To check), 8 would need 18 instead of 17. 7 could be the same (8 instead of 9), seen once.
 - Stops of one minute: since 22 Dec 2026 the shared reader (`scripts/lib.py` `jdf_trips`) puts them in route order. 02_timetable asks for the old order
   (`file_order=True`), so both states rebuild as published (checked 22 Dec 2026); the per-kraj page's stop lists are in route order by themselves.
+- Wording (22 Dec 2026): the per-kraj page says the cards' and tables' working language (chaining, roster coverage, course numbers, records, "2×T") in plain words:
+  `../kraj/ostrava_koleje_words.py`, applied when the page is drawn, trams and trolleybuses. The state's own page keeps the full wording as the record.

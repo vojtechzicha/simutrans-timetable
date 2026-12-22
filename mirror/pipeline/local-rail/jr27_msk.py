@@ -187,7 +187,7 @@ def page(lines, **kw):
         if x['L'].get('bus'):
             i = h.index(f'<h3 id="{x["L"]["id"]}">')
             j = h.index('Real workday trains.', i)
-            h = h[:j] + 'Line 900140 (JDF), trips on workdays.' + h[j + len('Real workday trains.'):]
+            h = h[:j] + 'Trips of line 900140 on workdays, in the 2027 timetable.' + h[j + len('Real workday trains.'):]
     return h
 
 

@@ -229,6 +229,9 @@ Order: new_state → ../kraj/ostrava_stops.py → ../kraj/ostrava_bus_spec.py �
   the real 44 and 46 bunch there too. **68A** leaves Ricka a minute earlier than the card (18, 41, 61) for a 2-min turn at Křižíkova.
 - **62** is one round of three timed entries every 480 (14:10, 15:02 out, 12:54 back) with one bus.
 - **Text only:** 52, 78 and 83 had September facts; state kind "text" corrects them and the card keeps the ticked card's hash, so the mark stays built.
+- **Plain words (22 Dec 2026, evening):** the page's cards take the published sheet's cards through `plain()` in `../kraj/adapters/ostrava-bus.py`: how a row was fitted, why a bus was
+  picked and how the peak was chosen stay in this README and in the old sheet; the card says what the row does. The check compares the typed content of every card with nothing to type
+  with the old card (`typed`) and fails on a working word (`JARGON`). "Leaves 13:xx" of the old cards is the hour from the line's anchor, so the page writes "Leaves 13:40–14:40".
 - **Buses that change line stay separate lines** (owner's rule of 18 Dec: a switching join only where it saves a bus and stays plain). The 12 Dec
   draft had joined 21 + 81, 22 + 30, 32 + 33, 76 + 64 and 49A + 54; all five are undone. `scripts/switching_2026_12.py` keeps the evidence.
 - Buses: the 30 Sep roster plus 7758 on 33, 5016 on 34B, 5304 on 99 (free on every card; line history; 5016 and 5304 seen on the lines on 22 Dec).

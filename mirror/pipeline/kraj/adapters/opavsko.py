@@ -25,6 +25,7 @@ FULL = [('n.Bud.', 'nad Budišovkou'), ('n.Moravicí', 'nad Moravicí'), ('Mor.O
 def nice(x):
     """a stop name written out"""
     for a, b in FULL: x = x.replace(a, b)
+    x = re.sub(r'(?<=náměstí)(?=[A-ZČŠŽŘ])', ' ', x)
     return re.sub(r'\s+', ' ', re.sub(r',(?=\S)', ', ', x)).replace(' ,', ',').strip().rstrip(',')
 END = [('Opava, Bílovecká TQM', 'Opava'), (', autobusová stanice', ''), (', autobusové nádraží', ''), (', železniční stanice', ''), ('Ostrava, Moravská Ostrava, Muglinovská', 'Ostrava, Muglinovská'), ('Ostrava, Přívoz, sad Boženy Němcové', 'Ostrava, sad Boženy Němcové')]
 def short(x):

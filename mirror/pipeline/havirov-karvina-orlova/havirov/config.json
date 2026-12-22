@@ -46,6 +46,10 @@
    "Nová Ves pramen"
   ],
   [
+   "Šumbark, U Nádraží",
+   "Šumbark, U nádraží"
+  ],
+  [
    "EDĚ aut.st.",
    "Elektrárna Dětmarovice, autobusová stanice"
   ],
@@ -205,6 +209,7 @@
  "unmodelled": {
   "407": "night line, 23:45, 3:40 and 3:42.",
   "408": "night line, 23:20, 0:15, 1:30 and 2:30.",
+  "409": "no line of its own: it runs between Podlesí and Šumbark, točna Petřvaldská at the minutes of 403 and is on card 403.",
   "414": "no line of its own: three buses on the day. The 12:40 and 14:40 from Dolní Datyně to Podlesí run on 410 Podlesí (12:38 and 14:38), the third is a school bus at 6:57."
  },
  "network_state": [],
@@ -418,7 +423,7 @@
     "Petřvald, Březiny",
     "Havířov, Podlesí, autobusové nádraží"
    ],
-   "note": "Petřvald, Březiny – Šumbark – Město – Podlesí every 30 minutes. Simplified: after 17:00 the real line runs hourly.",
+   "note": "Petřvald, Březiny – Šumbark – Město – Podlesí every 30 minutes. 409 between Podlesí and Šumbark, točna Petřvaldská is on this line: its buses (16:46, 17:46 and 18:46 from Podlesí, 17:52 and 18:52 back) are the ones between the hourly 403 of the evening. Simplified: here they go on to and come from Petřvald, Březiny.",
    "sim": [
     {
      "name": "403",
@@ -560,50 +565,6 @@
       }
      ],
      "why": "The evening buses to and from the bus station.",
-     "window": [
-      "12:00",
-      "20:00"
-     ]
-    }
-   ]
-  },
-  "409": {
-   "core": [
-    "Havířov, Podlesí, autobusové nádraží",
-    "Havířov, Šumbark, točna Petřvaldská"
-   ],
-   "note": "Evening line Podlesí – Šumbark: 16:46 to 18:52 at the real minutes. The 16:52 back is the real 8:52.",
-   "sim": [
-    {
-     "name": "409",
-     "every": 480,
-     "legs": [
-      {
-       "fr": "Havířov, Podlesí, autobusové nádraží",
-       "to": "Havířov, Šumbark, točna Petřvaldská",
-       "at": [
-        "16:46",
-        "17:46",
-        "18:46"
-       ],
-       "lines": [
-        "409"
-       ]
-      },
-      {
-       "fr": "Havířov, Šumbark, točna Petřvaldská",
-       "to": "Havířov, Podlesí, autobusové nádraží",
-       "at": [
-        "16:52",
-        "17:52",
-        "18:52"
-       ],
-       "lines": [
-        "409"
-       ]
-      }
-     ],
-     "why": "",
      "window": [
       "12:00",
       "20:00"
@@ -1123,7 +1084,7 @@
        "stops": [
         "Havířov, Město, železniční stanice",
         "Havířov, Šumbark, bazén",
-        "Havířov, Šumbark, U Nádraží",
+        "Havířov, Šumbark, U nádraží",
         "Šenov, ČSAD",
         "Šenov, Pod Šodkem",
         "Šenov, Nová",
@@ -1187,7 +1148,7 @@
         "Šenov, Nová",
         "Šenov, Pod Šodkem",
         "Šenov, ČSAD",
-        "Havířov, Šumbark, U Nádraží",
+        "Havířov, Šumbark, U nádraží",
         "Havířov, Šumbark, bazén",
         "Havířov, Město, železniční stanice"
        ]

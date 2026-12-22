@@ -8,7 +8,7 @@ import json, os, re, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PIPE = os.path.dirname(H)
 OLD = json.load(open(os.path.join(PIPE, 'odis-regional-hko', 'config.json'), encoding='utf-8'))
 EXPAND = [['nám.Svobody', 'náměstí Svobody'], ['Petrovice u Karv.', 'Petrovice u Karviné'], ['sad B.Němcové', 'sad Boženy Němcové'], ['Mor.Ostrava', 'Moravská Ostrava'],
-          ['NH hl.brána', 'NH hlavní brána'], ['Nová Ves Pramen', 'Nová Ves pramen']] + OLD['stop_name_expansions']
+          ['NH hl.brána', 'NH hlavní brána'], ['Nová Ves Pramen', 'Nová Ves pramen'], ['Šumbark, U Nádraží', 'Šumbark, U nádraží']] + OLD['stop_name_expansions']
 LINES = {}
 def row(a, b, at, line=None, **k):
     g = dict(fr=a, to=b); f = [x[1:] for x in at if isinstance(x, str) and x.startswith('f')]

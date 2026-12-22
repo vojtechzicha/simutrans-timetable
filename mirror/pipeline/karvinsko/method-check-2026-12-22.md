@@ -25,13 +25,13 @@ sheets: `karvinsko` (regional lines, Karviná and Orlová town lines) and `../ha
 
 - **Five have a bus near them that joins the road later:** 441 12:04 and 18:02 from Podlesí (583 + 441 comes in at Město), 553 13:06 from Karviná and 582 18:00 and 19:00 from Stonava, základní škola.
 
-Every line has at least as many typed departures as real ones each way, except 418 (six and five against seven and four: its real runs are parts of the road), with 414 counted
-on 410, 534 with 535, and 513, 514 and 520 together. All 530 stops served 13:00–19:00 are on a line. Žermanice, Zbytky is served one way only (367 to Havířov).
+Every line has at least as many typed departures as real ones each way, except 418 (six and five against seven and four: its real runs are parts of the road), with 409 counted on 403, 414
+on 410, 534 with 535, and 513, 514 and 520 together. All 529 stops served 13:00–19:00 are on a line. Žermanice, Zbytky is served one way only (367 to Havířov).
 Counted at the stops, 12 have fewer typed than real buses 12:00–20:00, none on the Havířov page; the page lists them.
 
 | Page | Simutrans lines | Buses, 12 Dec draft | Buses, first design | Buses now |
 |---|---|---|---|---|
-| Havířov | 26 | 49 | 57 | 55 |
+| Havířov | 25 | 49 | 57 | 53 |
 | Karvinsko | 104 | 106 | 170 | 152 |
 
 ## Joined lines
@@ -50,6 +50,13 @@ Inside 366 + 365 + 465 the turn at Vidíkov (13:21 → 13:35) is a switching one
 ## Run-ons named on the cards, not typed as a line
 365 → 369 (11:50, 17:50), 365 → 366 (13:40), 366 → 369 (13:20, 16:58), 366 → 443 (18:58), 369 → 367 (14:45, 17:30), 369 → 368 (15:40), 369 → 365 (16:30), 369 → 465
 (18:30), 465 → 369 (16:06), 465 → 366 (12:29). Each trip has a slot of its own in its line's rows; typed as lines of their own they took nine buses more and typed most trips twice.
+
+## Spacing on shared roads
+`../audit/spacing_check.py` over all the sheets of the kraj (`--all`), and by hand for 369 / 442 + 441, 582 / 583 + 441, 535 / 546 and 581 / 514 / 519 (mean wait 12:00–20:00):
+- **409** ran at the minutes of 403 over its whole road and has no stop or end of its own. The real 409 fills the hourly 403 of the evening up to every 30 minutes, which 403 does here
+  all day, so 409 has no line: 16 typed against 15 and 16 real on that road.
+- **No line moved.** Best whole-line shift within the limits (fit, other roads): 369 / 442 + 441 1.5 min, 582 / 583 + 441 2.3, 535 / 546 0.2, 581 / 514 0.6, 581 / 519 0.4: under 3 minutes each.
+  553 Lutyně by −11 would save 4.4 min, but the wait there is already shorter than the real one (14.8 against 15.4 with 558, 14.9 against 19.0 with 543).
 
 ## Taken apart
 | Pair | Why | Buses apart / joined |

@@ -14,7 +14,7 @@ Timetable of Tue 15 Dec 2026 (JDF export of 11 Dec, diversion versions first). N
 ## Result
 73 cards, 107 Simutrans lines, 144 buses (12 Dec: 61 bus cards, 72 lines, 107 buses, with 13 numbers left out). The buses come from the handout for the whole kraj
 (`../registers/MSK/<date>/roster.json`, read by `authoring/vehicles.py`): one bus on one line, all with a pak128 object.
-Real trips 12:00-20:00: 793; typed departures 982. 408 real trips have a departure within 3 minutes (12 Dec: 325), 385 have none
+Real trips 12:00-20:00: 793; typed departures 982. 407 real trips have a departure within 3 minutes (12 Dec: 325), 386 have none
 because their line runs at even intervals. Departures per stop, all numbers together: 701 of 706 stops have at least as many as in reality.
 No every-480 line has more than four slots a row. Rows over two only on through lines and where the bus goes back empty.
 
@@ -22,7 +22,7 @@ No every-480 line has more than four slots a row. Rows over two only on through 
 |---|---|---|---|---|---|---|---|---|---|
 | 286 | 286 every 120: 2; 286 Hradec every 240: 1 | 286 | 60 | 2 (2 timed) | 1 | 0 | :49 / :48 | 7/6 | 10/10 |
 |  |  | 286 Hradec | 240 | 2 (2 timed) | 1 | 0 | 14:13 18:13 / 15:58 19:58 |  |  |
-| 287 | 287 every 120: 1; 287 Pustá Polom every 480: 1 | 287 | 60 | 2 (2 timed) | 1 | 0 | :47 / :37 | 6/5 | 8/8 |
+| 287 | 287 every 120: 1; 287 Pustá Polom every 480: 1 | 287 | 60 | 2 (2 timed) | 1 | 0 | :32 / :22 | 6/5 | 8/8 |
 | 288 | 288 + 679 every 240: 1; 674 + 288 every 240: 1 | 288 + 679 | 120 | 2 (1 timed) | 1 | 0 | 13:27 15:27 17:27 19:27 / T | 288 5/4 + 674 1/4 | 6/4 + 0/6 |
 |  |  | 674 + 288 | 80 | 2 (1 timed) | 1 | 0 | 12:04 13:24 14:44 16:04 17:24 18:44 / T |  |  |
 | 679 | 288 + 679 every 240: 1 | 679 | 60 | 2 (2 timed) | 1 | 0 | :45 / :35 | 9/7 | 12/8 |
@@ -44,7 +44,7 @@ No every-480 line has more than four slots a row. Rows over two only on through 
 | 623 | 623 every 180: 1 | 623 | 90 | 2 (2 timed) | 1 | 0 | 12:47 14:17 15:47 17:17 18:47 / 12:43 14:13 15:43 17:13 18:43 | 4/3 | 5/5 |
 | 625 | 625 every 120: 2; 625 Tísek every 240: 1 | 625 | 120 | 2 (2 timed) | 1 | 0 | 12:32 14:32 16:32 18:32 / 13:15 15:15 17:15 19:15 | 8/7 | 8/8 |
 |  |  | 625 Slatina | 120 | 2 (2 timed) | 1 | 0 | 13:32 15:32 17:32 19:32 / 13:52 15:52 17:52 19:52 |  |  |
-| 614 | 614 every 120: 2 | 614 | 60 | 2 (2 timed) | 1 | 0 | :30 / :40 | 6/7 | 8/8 |
+| 614 | 614 every 120: 2 | 614 | 60 | 2 (2 timed) | 1 | 0 | :10 / :40 | 6/7 | 8/8 |
 | 615 | 615 every 80: 2 | 615 | 60 | 2 (2 timed) | 1 | 0 | :35 / :06 | 13/11 | 12/12 |
 |  |  | 615 Odry | 120 | 2 (2 timed) | 1 | 0 | 12:05 14:05 16:05 18:05 / 12:41 14:41 16:41 18:41 |  |  |
 | 620 | 620 every 120: 2; 620 Pohoř every 180: 1 | 620 | 60 | 2 (2 timed) | 1 | 0 | :50 / :48 | 7/12 | 8/8 |
@@ -58,7 +58,7 @@ No every-480 line has more than four slots a row. Rows over two only on through 
 |  |  | 908 Jičina | 120 | 2 (2 timed) | 1 | 0 | 13:40 15:40 17:40 19:40 / 12:29 14:29 16:29 18:29 |  |  |
 | 929 | 929 every 480: 1 | 929 | 480 | 2 (2 timed) | 1 | 0 | 13:12 / 14:12 | 1/1 | 1/1 |
 | 987 | 987 every 180: 2 | 987 | 60 | 2 (2 timed) | 1 | 0 | :55 / :24 | 6/7 | 8/8 |
-| 988 | 988 every 120: 2 | 988 | 120 | 2 (2 timed) | 1 | 0 | 13:40 15:40 17:40 19:40 / 12:30 14:30 16:30 18:30 | 7/7 | 8/8 |
+| 988 | 988 every 120: 2 | 988 | 120 | 2 (2 timed) | 1 | 0 | 13:20 15:20 17:20 19:20 / 12:30 14:30 16:30 18:30 | 7/7 | 8/8 |
 |  |  | 988 Palackého | 120 | 2 (2 timed) | 1 | 0 | 12:40 14:40 16:40 18:40 / 13:30 15:30 17:30 19:30 |  |  |
 | 601 | 601–604 every 60: 3 | 602 + 601 | 60 | 2 (1 timed) | 1 | 0 | :10 / T | 601 0/6 + 602 0/7 + 603 2/3 + 604 0/6 | 0/8 + 0/8 + 3/3 + 0/8 |
 |  |  | 603 | 480 | 2 (2 timed) | 3 | 0 | 15:10 16:10 18:10 / 13:46 15:46 16:46 |  |  |
@@ -142,7 +142,7 @@ T = the bus runs straight on, no time; E = empty run (its minutes are an estimat
 |---|---|---|
 | 659 → 655 | 13:36 / 13:48 | 0 / -10 |
 | 373 → 374 | 12:38 / 13:20 | 0 / +17 |
-| 614 → 620 | 17:10 / 18:08 | +20 / -11 |
+| 614 → 620 | 17:10 / 18:08 | 0 / -11 |
 | 376 → 374 | 15:10 / 15:35 | +25 / -22 |
 | 692 → 628 | 12:49 / 13:43 | 0 / +2 |
 | 628 → 629 | 14:20 / 14:38 | -5 / -38 |
@@ -176,6 +176,22 @@ After 20:00, not on a card: 673 → 625 (20:10 / 20:52), 615 → 616 (20:20 / 20
 - 698 and 690 at Tymphany, 657 and 651 at Kunčice: apart, no bus saved.
 - The town lines: 602 + 601 (linked), 603 and 604 are three plain lines with the three buses the circuit of six rows needed.
 
+## Shared roads
+Mean wait of a passenger who comes at any minute 12:00-20:00, all lines of the road together (`../audit/spacing_check.py`). "Together" = these minutes on their own before the lines were set apart. No bus, no stop and no count changed.
+
+| Road | Real | Lines leaving together | Set apart | Line's own distance to its real buses |
+|---|---|---|---|---|
+| Fulnek, žel. st. - Odry | 25 | 28 (614 :30 from Nový Jičín, with 691) | 15 (614 at :10; its way back stays on the real 13:40 and 18:45) | 11.7 → 8.3 |
+| Nový Jičín - Hladké Životice | 25 | 28 (614 :30, with 625 :32) | 16 (the same move) | |
+| Svinov - Pustá Polom | 32 | 28 (287 :47 / :37, with 286) | 17 (287 at :32 / :22) | 9.7 → 9.9 |
+| Nový Jičín - Starý Jičín, Jičina | 35 | 28 (988 by the hospital 13:40, with 908 Jičina) | 22 (988 at 13:20; its way back stays at 14:30) | 38.8 → 35.0 |
+
+- **287** by 5 minutes instead of 15 gives 23 on the main road; by 15 the short road Kyjovice - Pustá Polom, shared with 263 and 264, goes from 18 to 19 (real 52).
+- **908 Jičina** at 13:10 / 13:59 would do the same for the road to Jičina, but the two 908 lines would then leave 30 and 90 minutes apart: Nový Jičín - Hustopeče 28 to 33 and back 28 to 37. So 988 has the other minutes.
+- **988 by the hospital**: the way back takes 46 to 48 minutes, so the bus has 2 to 4 minutes at Nový Jičín.
+- Left: 691 (3 minutes later would now shorten the wait by only 1 to 2), 611 with 677 (23 for 21; 4 minutes would take 611 off its real minutes for 2.9), 626 with 613, 638 with 376 and 698 with 646 (the wait is not longer than the real one), 699 with 641 (24 for 22, no move helps),
+  374 with 373 + 374 at Brušperk 14:10 (the link's own real minute).
+
 ## Lines worth a word
 - **Second operators**: ten lines have trips on a licence with another kraj prefix: 331, 379, 655, 662, 670, 690 and 698 (863..., Transdev Slezsko, Frýdek-Místek), 691, 692 and 693 (902..., 903..., Z-Group bus, Opava).
   All are read. Between 12:00 and 20:00 they add three buses from Kotva and two back on 379, one round on 655 and the 331 at 19:26 from Mošnov, OAMP to Dubina, which has no departure here (on the card). 379 every 80 has 6 for the 6 real buses from
@@ -189,7 +205,7 @@ After 20:00, not on a card: 673 → 625 (20:10 / 20:52), 615 → 616 (20:20 / 20
 - **614** turns at ZŠ Komenského, where the real 13:40 starts; still 3 buses. **672** back by Požárnická, **670** back by Dvorek and tělocvična, **286 Hradec** out by Důl Jeremenko and Český dům, **615** out by Tř. Osvobození, **637** out by
   Lubina, rozcestí: the stops of the one or two real buses that run there, at no bus. 641 back by the airport is left out: it would leave about 4 of the 7 minutes at Kopřivnice, for two buses of nine.
 - **670** back: u kruháče and Malá Strana (4 of 6 buses) and the works road (2 of 6) in one row, as the outbound buses run. 3 buses as before.
-- **988** by the hospital and by Palackého gymnázium in turn, every 120 each: 2 buses as before.
+- **988** by the hospital and by Palackého gymnázium in turn, every 120 each: 2 buses.
 - **371** in two lines every 120, to Kozlovice and Náměstí Republiky - Horní Sklenov: together every hour, 2 buses; one line every 60 with a side line for each end needs 4. Both real ends stay.
 - **674 + 288** every 80: one bus, at most 20 minutes off. Every 90 is up to 30 off, every 60 needs two buses.
 - **613** every 90 with one bus (3 and 17 minutes at the ends). Every 80 also fits one bus (6 and 4 minutes) and sits nearer to the real minutes (13:20, 14:38, 15:58, 17:08), one departure more.
@@ -212,7 +228,7 @@ After 20:00, not on a card: 673 → 625 (20:10 / 20:52), 615 → 616 (20:20 / 20
 | Line | 12 Dec | Now | Stop | Real each way | Typed each way | Verdict |
 |---|---|---|---|---|---|---|
 | 286 | ONE WAY | EACH WAY | Velká Polom, střed | 7 / 6 | 10 / 10 | as many or more |
-| 287 | EACH WAY | EACH WAY | Velká Polom, střed | 7 / 5 | 8 / 8 | as many or more |
+| 287 | EACH WAY | EACH WAY | Ostrava, Svinov, nádraží | 6 / 0 | 8 / 0 | as many or more |
 | 288 | - | ONE WAY | Čavisov, obecní úřad | 5 / 3 | 6 / 4 | as many or more |
 | 370 | EACH WAY | ONE WAY | Řepiště, u školy | 5 / 6 | 9 / 8 | as many or more |
 | 371 | ONE WAY | EACH WAY | Ostrava, Nová Bělá, Plzeňská rozcestí | 8 / 6 | 8 / 8 | as many or more |
@@ -221,7 +237,7 @@ After 20:00, not on a card: 673 → 625 (20:10 / 20:52), 615 → 616 (20:20 / 20
 | 379 | - | EACH WAY | Stará Ves n.Ondř., pošta | 7 / 5 | 6 / 6 | FEWER |
 | 601 | - | ONE WAY | Nový Jičín, autobusové nádraží | 0 / 6 | 0 / 8 | as many or more |
 | 613 | ONE WAY | EACH WAY | Studénka, železniční stanice | 0 / 5 | 0 / 6 | as many or more |
-| 614 | EACH WAY | ONE WAY | Fulnek, železniční stanice | 4 / 7 | 8 / 8 | as many or more |
+| 614 | EACH WAY | ONE WAY | Odry, autobusová stanice | 6 / 0 | 8 / 8 | as many or more |
 | 615 | EACH WAY | EACH WAY | Odry, autobusová stanice | 9 / 6 | 8 / 12 | FEWER |
 | 618 | - | EACH WAY | Suchdol n.Odrou, škola | 5 / 6 | 8 / 8 | as many or more |
 | 620 | EACH WAY | EACH WAY | Suchdol n.Odrou, železniční stanice | 7 / 7 | 8 / 8 | as many or more |

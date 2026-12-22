@@ -17,11 +17,14 @@ UNMODELLED = {
     '555': 'Bohumín – Ostrava, Náměstí Republiky: on the Karvinsko page, with 558.',
     '255 and 267': 'no card of their own. 255 is the 252 bus running on from Kobeřice (card 252); the afternoon trips of 267 are 247 buses coming back (card 247).',
     '140 (900140)': 'the replacement buses of S11 and S12, with the Kravaře – Kouty shuttle: among the trains (S11 NAD, S12 NAD, NAD Kouty).',
+    '930 (920930)': 'Přerov – Hranice – Opava, a line of Olomoucký kraj.',
+    '901 (950901)': 'Jeseník – Krnov – Ostrava, a line of Olomoucký kraj.',
+    '375 (721375)': 'Brno – Opava, one of the Brno buses.',
     '615, 620, 691, 692, 693': 'on the Novojičínsko page. The 692 of 11:45 from Bílovec (licence 902692) runs on at Těškovice as the 12:05 of 263 without a change; that trip is a departure of 263 here.',
     'Bruntál, nemocnice': 'the 920 buses that turn at Bruntál stop there; 920 runs through here, and the stop is on the lines of the Bruntálsko page.',
 }
 UNMODELLED_CITY = {'228 and 229': 'night lines, 23:20–3:15 only, over stops of the day lines.'}
-CHECKS = ['<b>290</b>, paints. In your save 24-1102, 24-1104 and 24-1111 have the ČSAD white and green paints and 24-1009 the white one with the green circle. The real ones are white with the red Transdev logo and white with the red circle, as on the card.']
+CHECKS = ['<b>236</b>. At Vítkov, železniční stanice two real buses stop on the way to Budišov, here none does.', '<b>290</b>, paints. In your save 24-1102, 24-1104 and 24-1111 have the ČSAD white and green paints and 24-1009 the white one with the green circle. The real ones are white with the red Transdev logo and white with the red circle, as on the card.']
 CHECKS_CITY = []
 COVERAGE = {}; COVERAGE_CITY = {}
 # buses that go on as another line: (text) for the Left out section
@@ -30,10 +33,10 @@ RUN_ON = ['<b>Buses that go on as another line with the passengers on board</b> 
           '678 → 920 at Svinov (15:14) and 692 → 263 at Těškovice (12:02).',
           '<b>Buses that go on as another line after everyone gets off</b> are joined only where it saves a bus: 247 + 233, 247 + 267 (one bus instead of two or three), 248 + 249 Stěbořice and 249 + 260 školní. Apart: 236 and 237 to Staré Oldřůvky (2 buses apart, 3 joined), '
           '290 → 292 at Ostrava (buses going home, once each) and the many single changes at Opava and Vítkov.']
-RUN_ON_CITY = ['<b>Buses that change line:</b> in the evening a few trolleybuses go on as another line at Praskova, Divadlo or Holasická (203 → 201 at 18:19, 18:35 and 19:11, 202 → 204 at 18:17 and 18:30, 201 → 203 at 12:40). The lines run every 12 minutes, so they stay apart.']
+RUN_ON_CITY = ['<b>Buses that change line:</b> a few trolleybuses go on as another line at Praskova, Divadlo or Holasická (203 → 201 at 18:19, 18:35 and 19:11, 202 → 204 at 18:17 and 18:30, 201 → 203 at 12:40). The lines run every 12 minutes, so they stay apart.']
 NETWORK = ['Březová, střed has no bus until 28 Feb 2027 (works: 234, 242 and 261 run their diversions, which are modelled). 241, 243 and 262 no longer stop at Opava, Psychiatrická léčebna; 202, 204, 217 and 246 still do.']
 NETWORK_CITY = ['Line 204 runs as the regular trolleybus line; its trolleybuses have a traction battery or a diesel generator for the two stretches without wire.']
 # the same lines with every real trip of 12:00-20:00 at its exact minute (every 480): Simutrans lines, buses (worked out on 22 Dec 2026, method-check-2026-12-22.md)
 EXACT = {'235': (1, 1), '236': (3, 5), '238': (3, 5), '240': (4, 7), '241': (3, 6), '242': (2, 6), '246': (4, 6), '248': (2, 3), '249': (4, 6), '251': (1, 2), '252': (4, 9), '253': (2, 6), '254': (3, 4), '260': (6, 7), '261': (4, 7),
-         '262': (4, 6), '263': (3, 4), '270': (1, 3), '678': (4, 8), '920': (6, 11), '281': (5, 11), '282': (4, 6), '285': (3, 5), '293': (3, 4),
+         '262': (4, 6), '263': (3, 4), '270': (1, 3), '678': (4, 8), '920': (6, 11), '281': (5, 11), '275': (1, 3), '282': (4, 6), '284': (1, 2), '285': (3, 5), '293': (3, 4),
          '211': (2, 4), '212': (2, 4), '215': (2, 4), '217': (3, 3)}

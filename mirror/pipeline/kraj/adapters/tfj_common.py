@@ -7,6 +7,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PIPE = os.path.dirname(HERE); ROOT = os.path.dirname(PIPE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(PIPE, 'odis-regional-tfj', 'authoring'))
 import build as b, tfj_buses
+from tfj_check import stopname
 from notes_2026_12_22 import NOTES
 ST = os.path.join(PIPE, 'odis-regional-tfj', 'states', '2026-12-15'); ld = lambda *p: json.load(open(os.path.join(*p), encoding='utf-8'))
 S = ld(ST, 'data', 'derived', 'schedule.json'); C = ld(ST, 'data', 'derived', 'line_class.json'); CF = ld(ST, 'config.json')
@@ -24,7 +25,7 @@ def clock(P, r):
     ts = sorted(t % 1440 for t in range(r, r + 1440, P))
     return ' · '.join(hm(t) for t in ts) if P >= 240 else ' · '.join(hm(t) for t in ts if 720 <= t < 1200) + ' …'
 def key(L): return ('l' if L in ('383', '387') else 'l-') + L
-def Z(z): return E(re.sub(r'náměstí(?=[A-ZÁ-Ž])', 'náměstí ', z).replace('T.G.Masaryka', 'T. G. Masaryka'))
+def Z(z): return E(stopname(z))
 def ends(g):
     """the line number a row starts with and the one it ends with"""
     n = re.findall(r'\d{3}', g['nums'][0]); ch = g.get('change') or []

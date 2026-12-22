@@ -213,7 +213,7 @@ card('912', 'Rýmařov – Jiříkov – Dlouhá Loučka – Šternberk, one rou
      sim('912 Jiříkov', row(RAS, JIK, ['16:26'], ('912', 7), notvia=[STE], only=['16:26']), row(JIK, RAS, ['17:02'], ('912', 8), starts=True)))
 card('913', 'Krnov – Horní Benešov – Šternberk – Olomouc: one return a day, Krnov 5:55 and Olomouc 14:10, both typed as they run, two buses (one bus cannot be back in time every 8 hours).',
      sim('913', row(KAS, OLO, ['5:55'], ('913', 1)), row(OLO, KAS, ['14:10'], ('913', 2))))
-card('914', 'Bruntál – Lomnice – Dětřichov – Šternberk – Olomouc: one return a day, Bruntál 6:35 and Olomouc 11:50. It is here because Horní Loděnice, Nové Dvorce has no other bus.',
+card('914', 'Bruntál – Lomnice – Dětřichov – Šternberk – Olomouc: one return a day, Bruntál 6:35 and Olomouc 11:50.',
      sim('914', row(BZS, OLO, ['6:35'], ('914', 1)), row(OLO, BZS, ['11:50'], ('914', 2))))
 card('921', 'Rýmařov – Břidličná – Huzová – Šternberk – Olomouc, one return in the afternoon (921), and the shift bus Břidličná, Kovohutě – Huzová, two rounds (921 Huzová).',
      sim('921', row(RAS, OLO, ['12:25'], ('921', 59)), row(OLO, RAS, ['16:55'], ('921', 64))),

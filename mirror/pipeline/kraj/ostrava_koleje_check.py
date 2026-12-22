@@ -1,6 +1,7 @@
 """check.py for the Ostrava page (its cards come from an adapter, which check.py skips):  python3 kraj/ostrava_koleje_check.py
 - the 22 source cards are all here, each under its own id, in its own register place; what the page adds to the 15 Dec state's card is only its stop
-  list, its notes, the paint of an object and its change box;
+  list, its notes, the paint of an object and its change box; the rest is that card in plain words (ostrava_koleje_words.py: every rule finds its
+  text, nothing of the working language is left);
 - a card with nothing to type is word for word the published card, and its hash is the one the owner ticked;
 - a card shows changed (its own hash) exactly when the game differs from it: change box, entry chg-<card> and data/ostrava_koleje_game.json agree,
   and the numbered stops of the entries are the ones in the card's list;
@@ -32,11 +33,11 @@ for slug in SRC:
         if b.thash(old) != info['hash']: fail(slug, cid, 'source card text differs from the index')
         # the card without what the page adds = the source card without its Stops box
         n = re.sub(r'<!--chg-->[\s\S]*?<!--/chg-->', '', new); n = drop(n, r'<div class="stops">', 'div')
-        added = re.findall(r'<p class="lnote">[\s\S]*?</p>', n); keep = re.findall(r'<p class="lnote">[\s\S]*?</p>', A.state_article(slug, cid))
+        added = re.findall(r'<p class="lnote">[\s\S]*?</p>', n); keep = re.findall(r'<p class="lnote">[\s\S]*?</p>', A.W.plain(A.state_article(slug, cid)))
         for x in added:
             if x not in keep: n = n.replace(x, '', 1)
         n = re.sub(r'<p class="need"><b>Simutrans line \d+[AB]</b></p>', '', n)
-        st = A.state_article(slug, cid); o = re.sub(r'<details><summary>Stops</summary>[\s\S]*?</details>', '', A.paints(st))
+        st = A.state_article(slug, cid); o = re.sub(r'<details><summary>Stops</summary>[\s\S]*?</details>', '', A.W.plain(A.paints(st)))
         if b.text_of(n) != b.text_of(o): fail(cid, 'text differs from the card of the 15 Dec state')
         tag = re.match(r'<article\b[^>]*>', new).group(0)
         if f'data-src="{slug}#{cid}"' not in tag: fail(cid, 'not in its register place')
@@ -90,6 +91,10 @@ for cid, legs in STOPS.items():
                         if seq[int(k) - 1].split(', ')[-1] != z: fail(cid, sim, 'stop', k, 'is', seq[int(k) - 1], 'not', z)
 for s, d in GAME.items():
     if (d['stops'] or d['vehicles']['missing'] or d['vehicles']['extra']) and f'id="chg-{d["card"]}"' not in page: fail(s, 'game differs, no entry')
+for h_ in (A.state_html(s) for s in SLUGS): A.W.plain(h_)
+for cid in STOPS: A.W.plain(A.card_stops(cid))
+if idle := [r[0] for r in A.W.RULES if not A.W.FIRED[r[0]]]: fail('wording rules that find nothing', idle)
+if left := sorted({m.group(0) for m in A.W.LEFTOVER.finditer(b.text_of(re.sub(r'<script[\s\S]*?</script>', '', page)))}): fail('working language left', left)
 ids = re.findall(r'\sid="([^"]+)"', page); dup = {x for x in ids if ids.count(x) > 1}
 links = set(re.findall(r'href="#([^"]+)"', re.sub(r'<script[\s\S]*?</script>', '', page))) - set(ids)
 if dup: fail('double ids', sorted(dup)[:8])

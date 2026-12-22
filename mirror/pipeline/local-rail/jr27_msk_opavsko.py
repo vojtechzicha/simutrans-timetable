@@ -60,7 +60,8 @@ LINES = [
             BUS_EVERY,
             'From 19:26 the buses towards Opava leave Hlučín 4 min later; one early bus starts at Dolní Benešov (6:55).',
             'Turns: 54 min at Hlučín, 30 min at Opava.',
-            'Vehicles: 3 buses of ČD Bus, to come.',
+            'Vehicles: 3 buses of ČD Bus, all seen on Opava – Hlučín in November 2026. 7B3 9519 and 7B5 3457: Irisbus Crossway LE 12,8M, white with blue, ≈ Praha-Crossway_LE_12_8M-bila. '
+            '9B5 5077: Irisbus Crossway LE 12M, white with blue, ≈ MHDSpindleruvMlyn-Irisbus_Crossway_LE_12M-bila. ≈ = the same type in plain white; the white with blue has no object yet.',
         ],
         'game': {'new': 'a new bus line; every stop is there.', 'type_it': True},
     },
@@ -74,7 +75,8 @@ LINES = [
             BUS_EVERY,
             'From 19:31 the real buses run only Kravaře, Nádražní – Chuchelná.',
             'Turns: 9 min at Chuchelná, 30 min at Opava.',
-            'Vehicles: 2 buses of ČD Bus, to come.',
+            'Vehicles: 2 buses of ČD Bus, both seen on Opava – Chuchelná on 25 November 2026. 7B3 9804 (white with blue) and 7B5 3460 (multi-coloured): Irisbus Crossway LE 12,8M, ≈ Praha-Crossway_LE_12_8M-bila. '
+            '≈ = the same type in plain white; the two paints have no object yet.',
         ],
         'game': {'new': 'a new bus line; every stop is there.', 'type_it': True},
     },
@@ -87,7 +89,8 @@ LINES = [
             'The short bus of the same line on workdays from 5:40 to 15:09: Kravaře, Nádražní at :04 to Kravaře, Kouty, kult.dům, and back at :40, between the S11 buses.',
             BUS_EVERY,
             'After 15:09 it has no real trips.',
-            'Vehicles: 1 bus of ČD Bus, to come.',
+            'Vehicles: 1 bus of ČD Bus, chosen, not recorded: no record names the bus of this shuttle. 9B5 6033, SOR C 12, white with blue, ≈ IDSJMK-SOR_C_12-bila; it was seen on Opava – Hlučín on 25 November 2026. '
+            '≈ = the same type in plain white; the white with blue has no object yet.',
         ],
         'game': {'new': 'a new bus line; every stop is there.', 'type_it': True},
     },
