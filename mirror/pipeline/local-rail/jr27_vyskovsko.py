@@ -54,7 +54,7 @@ LINES = [
         ],
     },
     {
-        'id': 'l56', 'name': 'R56', 'area': A_6, 'svc': '6006', 'inv_svcs': {'none: S6 has the inventory of service 6006'}, 'every': 120, 'real_cat': 'Sp', 'cat': 'Sp',
+        'id': 'l56', 'name': 'S6 Sp', 'area': A_6, 'svc': '6006', 'inv_svcs': {'none: S6 has the inventory of service 6006'}, 'every': 120, 'real_cat': 'Sp', 'cat': 'Sp',
         'rep_out': '1767', 'rep_in': '1770',
         'extra_real': {'out': ['1773']},  # Brno 17:28 runs on to Bojkovice
         'wait_points': {('out', KY): YOURS, ('in', KY): YOURS, ('out', VE): YOURS, ('in', SV): BEFORE},
@@ -62,7 +62,7 @@ LINES = [
             'Every 2 h from Brno hl. n. at L:28 and from Staré Město u Uherského Hradiště at S:27; fewer stops than S6.',
             'Turns: 1 h 01 min at Staré Město, 55 min at Brno hl. n.',
             'The real Brno 17:28 runs on to Bojkovice (once a day): in the game it ends at Staré Město like the others. The Staré Město – Bojkovice trains are S5 and Sp5 (Uherskohradišťsko).',
-            'The real units also run S41 and S6 trains out of Brno between their R56 trips (once each); the line keeps its own three trains and the 55 min at Brno.',
+            'The real units also run S41 and S6 trains out of Brno between these trips (once each); the line keeps its own three trains and the 55 min at Brno.',
             'Vehicles: ČD 842 with two trailers (vagonweb 2027).', LEAVE[120],
         ],
     },
@@ -74,7 +74,7 @@ STATE = {
     'l6': {'state': 'full', 'save_lines': [711], 'keep': {'Brno - odstavné nádraží': (BH, 9)},
            'extra': 'Os340/2 [S6] Brno – Nemotice and Os340/3 [S6] Kyjov – Veselí are empty placeholders (no timetable, no trains; their short trains are listed): delete them.'},
     'l56': {'state': 'full', 'save_lines': [2355], 'keep': {'Brno - odstavné nádraží': (BH, 11)},
-            'extra': 'Sp340/2 [R56,Sp5] Brno – Bojkovice goes: its trains no longer run to Bojkovice in the afternoon. First send its two 843 sets to the depot (the game deletes a line only when it has no train), then delete it, its depot entry included. Vehicles: Sp340/1 runs a 750.7 with coaches, Sp340/2 an 843 set; keep Sp340/1\'s type and add one 750.7 with coaches (3 sets); Sp340/2\'s two 843 sets are spare. vagonweb 2027 plans a ČD 842 with two trailers: either type fits.'},
+            'extra': 'R56 is only its name in your save: in 2027 these trains are S6 too, so rename Sp340/1 [R56] to Sp340/1 [S6]. Sp340/2 [R56,Sp5] Brno – Bojkovice goes: its trains no longer run to Bojkovice in the afternoon. First send its two 843 sets to the depot (the game deletes a line only when it has no train), then delete it, its depot entry included. Vehicles: Sp340/1 runs a 750.7 with coaches, Sp340/2 an 843 set; keep Sp340/1\'s type and add one 750.7 with coaches (3 sets); Sp340/2\'s two 843 sets are spare. vagonweb 2027 plans a ČD 842 with two trailers: either type fits.'},
 }
 SAVE_EMPTY = {  # save lines of this okres with no trains and no timetable, and no card: what to do
     'Os340/2 [S6] Brno hl.n. - Nemotice (714)': 'no card (the Nemotice short trains are listed under Not modelled): leave it empty or delete it',
@@ -145,7 +145,7 @@ ELSEWHERE = {
 NOT_HERE = {
     'S6: short trains Brno – Nemotice / Nesovice / Šlapanice and back, and Brno – Kyjov (all their stops are on S6)':
         '4140 4142 4144 4145 4146 4147 4148 4149 4150 4152 4153 4155 4157 4159 4104',
-    'S6 and R56: early and late trains from and to Veselí nad Moravou, Uherské Hradiště and Bojkovice outside the 2-hour patterns':
+    'S6 and S6 Sp: early and late trains from and to Veselí nad Moravou, Uherské Hradiště and Bojkovice outside the 2-hour patterns':
         '4102 4103 4106 4108 4110 4125 1758 1760 1762 1777 1778',
     'S71 Vyškov – Nezamyslice, early and late (Os 3870, 3876, 3877)': '3870 3876 3877',
 }
@@ -200,13 +200,13 @@ LISTED = both(
 NOT_MODELLED = [
     '<b>S6:</b> the short trains Brno hl. n. – Nemotice (12:49, 13:43, 14:43, 17:41) and back Nemotice – Brno-Židenice (14:12, 15:12, 16:08, 17:09), Brno – Nesovice (18:43, 23:05), Brno – Kyjov (16:41), Brno – Šlapanice and the morning Nesovice, Kyjov and Šlapanice trains to Brno: all their stops are on S6.',
     '<b>S6 Kyjov – Veselí nad Moravou:</b> the short trains Kyjov 15:04, 16:04, 17:07 and Veselí 12:25, 15:26, 16:34, 18:25 (a ČD 810 of their own at uneven times; all stops on S6), and the once-a-day Kyjov 13:04 – Strážnice and Strážnice 14:19 – Kyjov.',
-    '<b>S6 and R56:</b> the early and late trains to and from Veselí nad Moravou and Uherské Hradiště outside the 2-hour patterns, the Sp Uherské Hradiště 5:33 and 20:36 – Brno, and the once-a-day Sp Bojkovice město 5:50 – Brno and Brno 17:28 – Bojkovice (in the game it ends at Staré Město).',
+    '<b>S6 and S6 Sp:</b> the early and late trains to and from Veselí nad Moravou and Uherské Hradiště outside the 2-hour patterns, the Sp Uherské Hradiště 5:33 and 20:36 – Brno, and the once-a-day Sp Bojkovice město 5:50 – Brno and Brno 17:28 – Bojkovice (in the game it ends at Staré Město).',
     '<b>S71 / M2 Vyškov – Nezamyslice – Kojetín – Přerov:</b> every 2 h all afternoon (Vyškov L:03, Přerov L:52), through trains ordered by Olomoucký kraj (numbered S71 one way, M2 the other): on Přerovsko as M2 Vyškov; your Os290/1 [M2, S71] runs them. Three more early trains run Vyškov – Nezamyslice only.',
     '<b>R12 Brno – Vyškov – Olomouc – Šumperk:</b> in the save already (3 trains); on Zábřežsko · Mohelnicko.',
 ]
 SHARED = {
-    A_6: ['From Brno hl. n. every 2 h: S6 at S:14 to Uherské Hradiště, R56 at L:28 to Staré Město. Back: S6 from Uherské Hradiště at L:35, R56 from Staré Město at S:27.',
-          'Uherské Hradiště – Staré Město and Veselí nad Moravou are shared with the Uherskohradišťsko lines (S5, Sp5, S96) and Břeclavsko · Hodonínsko (S9, S91).'],
+    A_6: ['From Brno hl. n. every 2 h: S6 at S:14 to Uherské Hradiště, S6 Sp at L:28 to Staré Město. Back: S6 from Uherské Hradiště at L:35, S6 Sp from Staré Město at S:27.',
+          'Uherské Hradiště – Staré Město and Veselí nad Moravou are shared with the Uherskohradišťsko lines (S5, Sp5, S6 Uherské Hradiště) and Břeclavsko · Hodonínsko (S9, S91).'],
 }
 
 if __name__ == '__main__':

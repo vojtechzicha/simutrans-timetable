@@ -67,7 +67,7 @@ Known refresh triggers:
   **11 Aug – 30 Nov 2027** Olomouc – Blatec is closed: M1, M10 and R12 run differently, the pages keep the regular state. Until 11 Dec 2027 no train takes passengers at Věžky (the M2 trains still cross there).
   Build order after any change: the sheet's `scripts/run.py --audits`, `registers/OLK/roster.py 2026-12-22` (hand-picked buses in `choice.json`, fixed ones in `pin.json`), `registers/OLK/page_extra.py 2026-12-22`, `kraj/new_spec.py <id> --force`, `kraj/build.py <id>`.
 - **Pardubický** (22 Dec 2026): **30 Apr 2027** 780 through Bítovany again (typed that way already; 702 stays on its detour until 30 April 2028, regular road typed). **31 May 2027** 901 through Nedošín and Kornice again. **30 June 2027** the detours of 703, 925 and 927 end: read all three anew.
-  **December 2027 and June 2028** works at Česká Třebová: trains 010, 270 and 024 change. DPMP publishes each day's vehicles, so a newer workday can replace the 13 chosen ones (`registers/PAK/2026-12-22`, then `roster.py`, `page_extra.py`, `kraj/new_spec.py`, `build.py`).
+  **Autumn 2027:** works at Česká Třebová close its passenger station (December 2027 in the approved plan, June 2028 in newer sources): recheck in autumn 2027 the trains that call there (010, 017, 260, 270, R18, R19). DPMP publishes each day's vehicles, so a newer workday can replace the 13 chosen ones (`registers/PAK/2026-12-22`, then `roster.py`, `page_extra.py`, `kraj/new_spec.py`, `build.py`).
 - New pak objects installed (stand-ins `≈` can become exact): re-run the fleet/render steps.
 
 ## Create a new sheet

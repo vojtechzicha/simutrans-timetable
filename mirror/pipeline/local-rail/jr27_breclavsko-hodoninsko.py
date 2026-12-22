@@ -289,7 +289,7 @@ ELSEWHERE = {
         '4600 4601 4603 4604 4605 4606 4607 4608 4609 4611 4612 4613 4614 4615 4616 4617 4618 4619 4620 4621 4622 4623 4624 4625 4626 4628 '
         '4631 4632 4633 4634 4635 4636 4637 4638 4639 4640 4641 4642 4643 4644 4645 4646 4647 4648 4649 4650 4651 4652 4653 4654 4655 4656 '
         '4658 4659 4660 4661 4663 4664 14630 14631',
-    'S6 and R56 Brno – Kyjov – Veselí nad Moravou – Uherské Hradiště / Staré Město (Vyškovsko, with its Not modelled list)':
+    'S6 and S6 Sp Brno – Kyjov – Veselí nad Moravou – Uherské Hradiště / Staré Město (Vyškovsko, with its Not modelled list)':
         '1758 1760 1761 1762 1763 1764 1765 1766 1767 1768 1770 1771 1772 1773 1774 1775 1777 1778 4101 4102 4103 4106 4107 4108 4110 4112 '
         '4113 4114 4115 4116 4117 4118 4119 4120 4121 4122 4123 4124 4125 4131 4144 4153 4161 4163 4165 4167 4168 4169 4172 4173 4174 4175 '
         '4176 4177 4178 4179 4180',
@@ -387,14 +387,14 @@ NOT_MODELLED = [
     '<b>Sp Hodonín – Brno:</b> Hodonín 4:12 – Brno and Brno 22:36 – Hodonín, once a day each way.',
     '<b>Ex Břeclav – Kúty:</b> 4:53, once a day.',
     '<b>R13 Brno – Břeclav – Hodonín – Staré Město – Olomouc:</b> on Olomoucko; R13 Staré Město is on this page.',
-    '<b>S96 Uherské Hradiště – Veselí nad Moravou:</b> on Uherskohradišťsko.',
+    '<b>S6 Uherské Hradiště – Veselí nad Moravou</b> (S96 in your save): on Uherskohradišťsko.',
     '<b>R18 Praha – Olomouc – Staré Město – Veselí nad Moravou:</b> once a day each way (Veselí 7:00 to Praha-Vršovice, Praha-Vršovice 16:44 to Veselí, 20:58); on Uherskohradišťsko.',
 ]
 SHARED = {
     A_8: ['S8 runs every hour Břeclav – Valtice – Mikulov – Hrušovany nad Jevišovkou – Znojmo; at Znojmo S81 and S82 start (Znojemsko).'],
     A_9: ['S9 every hour Přerov – Hulín – Otrokovice – Staré Město – Hodonín – Břeclav. Staré Město – Břeclav is shared with R13, Ex4 and LE.'],
     A_5: ['From Břeclav S51 every 2 h to Šakvice; at Zaječí S52 runs every hour to Kobylí na Moravě. Brno – Šakvice – Hustopeče and Břeclav – Šakvice – Brno are S3 (Brno-venkov).'],
-    A_61: ['Bzenec is on the Brno – Veselí line (S6, R56, Vyškovsko), Moravský Písek on the Přerov – Břeclav line (S9).'],
+    A_61: ['Bzenec is on the Brno – Veselí line (S6, S6 Sp, Vyškovsko), Moravský Písek on the Přerov – Břeclav line (S9).'],
     A_91: ['From Hodonín every hour at :17: S91 Myjava in even hours, S91 Velká in odd hours. Both reverse at Veselí nad Moravou.'],
     A_13: ['From Brno hl. n.: R13 Staré Město at L:36, R13 to Olomouc (Olomoucko) at S:36.'],
     A_HOH: ['The Austrian trains to Hohenau, on the track Ex3 Wien uses.'],

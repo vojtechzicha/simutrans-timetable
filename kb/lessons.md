@@ -1000,6 +1000,10 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **Intervals of 45, 80 and 90 minutes are fine** where they fit the real buses and save a bus; the interval must divide 1440.
 - **A town line's regional bus keeps its regional object.** The page asked for "VZ-MHDLitomysl-…" while the same bus existed as "VZ-IREDO-…". Before a vehicle goes on the art list, look for it under every system name.
 - **What the pakset leaves out on purpose is not "to draw".** Its TODO.md has the list (stand-in buses in another operator's paint): name the nearest object and say that this paint has none.
+- **A check known to be blind must not be the last gate.** After closing the 38 gaps the kraj was passed again with `village_check.py`, the check that had missed them. The last count is `settle_check.py --min 2` over the whole kraj, every row matched to a sentence on its page. What is left there: buses that run
+  out at the peak and do not come back in the afternoon (105, 106, 107, 109, 301, 573), lost direct rides, and single buses at the edge of the window. Say "gaps closed, these remain", never "nothing is thinner".
+- **A running time belongs to one trip.** 602 Rousínov had the road of a 35-minute trip with the 28 minutes of another; 604 and 758 took an evening trip's time for the afternoon, and the bus came after its next slot. Take road and minutes from the same trip, and close the round with the slowest trip of 12:00–18:00.
+- **"No free bus left" has to be looked up, not concluded.** The script that gave buses to the new lines skipped every bus with a record on some other line and then wrote that the operator had none left: untrue on 13 of 21 cards. A free bus is one that no page uses; rosters are part of every review.
 - **Notes that no page prints are lost.** `network_state` "in" entries (detours, the two stops at Polička) were written by the designers and shown nowhere. A page-only sentence goes into `extra.json` "how" or on the card.
 
 ## 22 Dec — Olomoucký kraj, whole kraj in one evening
