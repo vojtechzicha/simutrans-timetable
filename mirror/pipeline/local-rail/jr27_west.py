@@ -89,10 +89,10 @@ LINES = [
         'id': 's70', 'name': 'S70', 'area': A_PL, 'svc': ['1070', '3202'], 'every': 120,
         'legs': [{'cut': ('7820', 'Beroun', 'Rokycany')}, {'cut': ('7823', 'Rokycany', 'Beroun')}],
         'turns': [10, 10], 'cut_at': ['Rokycany'],
-        'wait_points': {('out', 'Hořovice'): 'Ex6 overtakes', ('in', 'Hořovice'): 'Ex6 overtakes'},
+        'wait_points': {('out', 'Hořovice'): 'Ex36 overtakes', ('in', 'Hořovice'): 'Ex36 overtakes'},
         'notes': [
             'Beroun – Zdice – Hořovice – Rokycany, where the game\'s track ends (the real trains run on to Plzeň).',
-            'Hořovice is timed both ways: Ex6 overtakes there.',
+            'Hořovice is timed both ways: Ex36 overtakes there.',
             'Vehicles: ČD 650 RegioPanter.',
         ],
     },
@@ -175,7 +175,7 @@ SHARED = {
         'S6, S65, S54 and S65 Hostivice start at Praha-Smíchov: S6 at :16 and :46, S65 at :00, S54 / S65 Hostivice at :24.',
     ],
     A_PL: [
-        'S70 and Os Hořovice – Rokycany share Hořovice – Rokycany in alternate hours. R16 and Ex6 (long-distance sheet) use the same line to Rokycany.',
+        'S70 and Os Hořovice – Rokycany share Hořovice – Rokycany in alternate hours. R16, Ex6 and Ex36 (long-distance sheet) use the same line to Rokycany.',
     ],
     A_PB: [
         'S60 runs Beroun – Příbram – Březnice – Blatná; at Březnice the Os to Čimelice connects. R26 (long-distance sheet) uses Praha – Příbram – Březnice – Čimelice.',
