@@ -16,8 +16,8 @@ with SendMessage; session names change between days, so find the live ones with 
 
 ## Services other sessions provide
 - **Stop objects in the saves** (22 Dec 2026, owner's request, told by the session "Save"): that session alone places new station, bus stop and tram stop objects in the owner's two saves (`autosave-pak128.cs.sve` and
-  `save/FORK-CZR-VZ.sve`), each one checked; no new tracks or towns. A region session sends it the name of a finished, installed set and a list (stop name in the save, object, side or part of the station), usually its
-  `registers/<KRAJ>/<date>/stations.md`. Both saves changed on 22 Dec at 23:38 (6,406 platform tiles at 677 stops; names, lines, timetables and platform numbers unchanged): exports from before that are out of date for platforms and stop objects only.
+  `save/FORK-CZR-VZ.sve`), each one checked; no new tracks or towns. A region session sends it the name of a finished, installed set and `registers/<KRAJ>/stop_objects.tsv`: one row per stop
+  (name in the save, waytype, object there now, tiles, new object, part, basis seen / rule / ask, note). Script to copy: `registers/PAK/stop_map.py` (Pardubický and Jihomoravský, 23 Dec 2026), with the kraj's own mapping rules. `stations.md` says what to draw and is not that list. Both saves changed on 22 Dec at 23:38 (6,406 platform tiles at 677 stops; names, lines, timetables and platform numbers unchanged): exports from before that are out of date for platforms and stop objects only.
 - **Save-game rename service** (engine session, announced 29 Sep as `simutrans-122-0-58`): send the path of a UTF-8 TSV
   `KIND<TAB>ID<TAB>OLD NAME<TAB>NEW NAME` (KIND = halt, line, convoy, player, city (X,Y), factory/marker (X,Y,Z); OLD `*` skips the
   check; `#` comments). It backs up and writes `NAME-renamed-<date>.sve`. Two stops can't share a name (swaps need a temp name).
