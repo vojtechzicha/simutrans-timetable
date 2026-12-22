@@ -19,7 +19,7 @@ const built = JSON.parse(fs.readFileSync(file, 'utf8'));
 const BLOCK = /<!--lineno-->[\s\S]*?<!--\/lineno-->/g;
 const byId = (h) => new Map(extractLines(h).map((l) => [l.id, l.hash]));
 
-let green = 0, toType = 0, other = 0;
+let green = 0, toType = 0, other = 0, outside = 0;
 for (const [slug, entry] of Object.entries(built.sheets)) {
   const p = path.join(ROOT, 'public/sheets', `${slug}.html`);
   if ((only.length && !only.includes(slug)) || !fs.existsSync(p)) continue;
@@ -35,7 +35,10 @@ for (const [slug, entry] of Object.entries(built.sheets)) {
     mark.hash = now.get(id);
     green++;
   }
-  if (entry.outside && entry.outside.hash === outsideTextHash(html.replace(BLOCK, ''))) entry.outside.hash = outsideTextHash(html);
+  if (entry.outside && entry.outside.hash === outsideTextHash(html.replace(BLOCK, '')) && entry.outside.hash !== outsideTextHash(html)) {
+    entry.outside.hash = outsideTextHash(html);
+    outside++;
+  }
 }
 console.log(`${green} marks kept as built, ${toType} with line numbers to type, ${other} were already changed`);
-if (!DRY && green) fs.writeFileSync(file, JSON.stringify(built, null, 1) + '\n');
+if (!DRY && (green || outside)) fs.writeFileSync(file, JSON.stringify(built, null, 1) + '\n');

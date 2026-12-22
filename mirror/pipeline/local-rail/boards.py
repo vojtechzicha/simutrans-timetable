@@ -288,26 +288,30 @@ def to_type(cid, legs):
             if W[0][0] == head:
                 for x in ent:
                     if x['mode'] != 'inherit':
-                        todo.append(f'{short(x["stop"])} {_to(x)}: clear the line number ({x["text"] or x["mode"]})')
+                        todo.append(f'{short(x["stop"])} {_to(x)}: line number {_now(x)} → empty, it goes on as {W[0][0] or "none"}')
             else:
                 todo.append(f'the number comes from the line\'s name: [{head}] → [{W[0][0]}]' if W[0][0] and head else f'{short(ent[0]["stop"])}: line number {W[0][0] or "none"}')
-                todo += [f'{short(x["stop"])} {_to(x)}: clear the line number ({x["text"] or x["mode"]})' for x in ent if x['mode'] != 'inherit']
+                todo += [f'{short(x["stop"])} {_to(x)}: line number {_now(x)} → empty, it goes on as {W[0][0] or "none"}' for x in ent if x['mode'] != 'inherit']
         else:
             for i, x in enumerate(ent):
                 need = W[i] != W[i - 1]
                 has = x['mode'] != 'inherit'
                 v = W[i][0] or 'none'
-                now = {'text': x['text'], 'none': 'none', 'auto': 'automatic'}.get(x['mode'])
+                now = _now(x)
                 val = {'text': (x['text'],), 'none': (None,), 'auto': (head,)}.get(x['mode'])
                 if need and not has:
                     todo.append(f'{short(x["stop"])} {_to(x)}: line number {v}')
                 elif need and val != W[i]:
                     todo.append(f'{short(x["stop"])} {_to(x)}: line number {now} → {v}')
                 elif has and val != W[i]:
-                    todo.append(f'{short(x["stop"])} {_to(x)}: clear the line number ({now})')
+                    todo.append(f'{short(x["stop"])} {_to(x)}: line number {now} → empty, it goes on as {v}')
         if todo:
             out.append((name, todo))
     return out
+
+
+def _now(x):
+    return {'text': x['text'], 'none': 'none', 'auto': 'automatic'}.get(x['mode'])
 
 
 def _to(x):

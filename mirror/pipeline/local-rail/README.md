@@ -562,4 +562,4 @@ The design is the `LINES` list in the script: one real train each way per line, 
 ## Line numbers on the train cards: `boards.py` (22 Dec 2026)
 The "Line number" block of every train card on every page (rule: `kb/rules/rail-sheets.md`). Data: `data/boards_2027.json` (`--data`, line code per passenger stop from JR2027) and
 `data/boards_save.json` (`--save <full export>`, the Board texts of every rail line in the game). `--audit` prints all cards and marks with `??` what does not agree. Hand-set numbers: `OVERLAP`, `WHOLE`, `CARD`.
-Checked on 22 Dec 2026: the numbers of all cards against the "Linka" row of the printed 2027 tables, and the owner's own texts on S54, S4 Ústí, S40 Louny, S32, S70 and Ex1 came out the same.
+Checked on 22 Dec 2026: the numbers of all cards against the "Linka" row of the printed 2027 tables, and against the owner's own texts: S54, S4 Ústí, S40 Louny and the 210 circuits came out the same from the data alone; S32, S70 / P2, Ex1 / R62 and the way back of 064N are set by hand; S5 + S45 (he has the change at Kladno) and 064N towards Mladějov (Mladá Boleslav hl. n.) differ.
