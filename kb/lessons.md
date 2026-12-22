@@ -1054,3 +1054,10 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **An empty run is not a bus** (Zlínský session, 23 Dec). The checks counted rows whose note begins with "empty" as service. `audit/share_check.py` skips them now; run again over six kraje it showed the same rows, so nothing had been hidden. In `registers/PLK/settle_check.py` a joined line (380 + 811)
   also counts in two pieces and shows gaps that are none: use `share_check.py` first.
 - **Take a row's stop list from the usual trip.** Kněžpole lost line 185 because its row had the stops of the one trip that drives past the village where the other five stop.
+
+## 23 Dec — the real timetable is never moved
+- **The owner found trams 1 and 2 of Plzeň and line 415 off their real minutes, moved "to fix bunching".** "The bunching was in real timetable … If in reality buses move one after another, your timetable should show it." The rule of 22 December had turned a remark about shared slots into moving lines by the mean wait. It is withdrawn.
+- **A rule that improves a number (wait, doubles) can pull the page away from reality.** Measure every design against the real minutes last, after all other checks: `audit/real_minutes.py`. On its first run about 1,100 of 6,800 typed rows stood on no real departure of their line, about 640 of them more than 3 minutes off, on published pages too
+  (541 Břeclavsko: really :40 every hour, typed :33).
+- **Say a correction in the owner's words, not softened.** The first message to the sessions said "count whether the real ones bunch"; two of them read it as leave to keep their moves.
+

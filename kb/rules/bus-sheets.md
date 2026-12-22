@@ -366,6 +366,7 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - *When:* the full stop name already stands for another place on any page or in the save. Not every village that has a namesake somewhere.
   - *Which one:* a stop that is in the save keeps the name it has there. Otherwise the page made later marks its own; a published page changes only with its next version, never just for this.
   - *Not any more in new text:* `(okres …)` behind a name. Existing ones stay until their card changes anyway, because a changed name turns a built card amber.
+<<<<<<< Updated upstream
 - **Real minutes come before even spacing (owner, 23 Dec 2026, told by the session IDPK).** Before a line is moved because it leaves together with another, count whether the real buses or trams do so too. Where they really bunch (Plzeň trams 1 and 2 in one direction,
   415 and 584 at Krupá: both 12:31, both 14:46), leave them. Move a line only where the real ones are spread out and our typing put them together, as below. `audit/bunch_check.py <sheets>` counts both, typed and real, for every pair of lines on one road (its list also shows lines that are apart only because an interval was simplified: that is the simplified-card rule, no move for spacing).
 - **Spacing on a shared road (owner, 22 Dec 2026).** Lines on intervals that share a road must not leave together all afternoon when the real buses are spread out: 614 and 691, both every 60, left Fulnek for
@@ -378,6 +379,15 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - *Move a line* when the wait gets clearly shorter (3 minutes or more) and isn't already shorter than the real one, at no extra bus and with turn-rounds of 2 min or more. Move the one whose minutes are already
     bent. A line on its exact real minutes stays: that minute is usually a connection. Look at the line's every-480 through joins first, they may already hold the new minute.
   - Of 35 such pairs in Jihomoravský one was worth moving, of 64 in Moravskoslezský six. Leave the rest.
+=======
+- **The real timetable is never moved (owner, 23 Dec 2026, for all sessions, trams and trolleybuses too).** "Plzeň moved tram from real timetable! Someone also moved 415 line off real timetable! It did it to fix bunching - but the bunching was in real timetable. The rule about bunching was to
+  help when you branch to not make the branch use the same slot, not to move the real timetable. If in reality buses move one after another, your timetable should show it."
+  - *Every offset is a real departure minute of that line* at that stop, the one most of its real trips share. No line is moved to space it from another line, to shorten a wait or to make a list of doubles shorter.
+  - *The one use of spacing:* when WE type one real line as several Simutrans lines (branches, short runs, a long and a short form), they must not take the same slot. Each takes its own real minutes, so they interleave as the real trips do.
+  - *Typed lines together where the real ones are apart* means that an offset is not the usual real minute, or the interval is too coarse: look for the right real minute, never invent one. If no real minute parts them, leave them.
+  - `audit/spacing_check.py` and `double_check.py` only point to rows to read against the real departures. Their proposed shifts are not to be typed. `audit/real_minutes.py` lists rows that stand on no real minute.
+  - The rule of 22 Dec 2026 to move lines by the mean wait (946 beside 943, 614 beside 691) is withdrawn; lines moved by it go back to their real minutes.
+>>>>>>> Stashed changes
 - **IDS JMK specifics (Jihomoravský kraj, 18 Dec 2026):**
   - *Through joins:* the IDS JMK GTFS (`kordis-jmk.cz/gtfs/gtfs.zip`; the 28 Sep feed is the one with trips) sets `block_id` on about
     14 % of trips, in pairs and threes: the linked trips are one bus with passengers staying on, so a through join as in PID. A trip's
