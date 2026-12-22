@@ -8,6 +8,9 @@ register (/api/built, or the copy baked in here) and shows Built / Changed / Not
 import hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import regional
+import importlib.util as _iu
+_s = _iu.spec_from_file_location('boards', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'local-rail', 'boards.py'))
+boards = _iu.module_from_spec(_s); _s.loader.exec_module(boards)   # the Line number block of every train card (22 Dec 2026)
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE); ROOT = os.path.dirname(PIPE)
 REPO = os.environ.get('SIMU_REPO') or os.path.expanduser('~/Developer/github-vojtechzicha/simutrans-timetable')   # SIMU_REPO: another clone (a session's publish clone) for the card hashes and marks
 E = lambda s: html.escape(str(s), quote=True)
@@ -132,10 +135,11 @@ def rail_sched(p, label=None):
             + f'<p class="win">{p["stations"]}</p>' + ''.join(f'<p class="win">{x}</p>' for x in p['real']) + '</details></div>')
 
 def rail_card(slug, cid, data, full=None, sec=None, lead=''):
-    p = rail_parts(sec or src(slug).section(cid))
+    sec = sec or src(slug).section(cid)
+    p = rail_parts(sec)
     veh = next((text_of(x)[len('Vehicles:'):].strip() for x in p['notes'] if text_of(x).startswith('Vehicles:')), '')
     f = full and rail_parts(full)
-    body = f'<p class="lnote">{lead}</p>' if lead else ''
+    body = boards.block(full or sec, cid.removesuffix('-built')) + (f'<p class="lnote">{lead}</p>' if lead else '')
     if f:
         body += ('<p class="lnote"><b>Partly built.</b> The game has the track only for the built part; its values are the ones to type now. '
                  'The full line is the real train, for when the rest of the track is there.</p>'
@@ -362,7 +366,10 @@ def build(name):
                 seen.append(cid_out); total += 1; lab = text_of(inner('a', h, 'badge')); badges += f'<a class="badge sm{MODE[g["mode"]]}" href="#{E(cid_out)}">{E(lab)}</a>'; cards += h; continue
             s = src(slug); info = s.lines.get(cid) or {'hash': thash(s.article(cid))}; reg[slug] = REG.get(slug)
             data = f'data-src="{E(slug)}#{E(cid)}" data-hash="{E(info["hash"])}"'
-            if opt.get('file'): h = open(os.path.join(HERE, opt['file']), encoding='utf-8').read()
+            if opt.get('file'):
+                h = open(os.path.join(HERE, opt['file']), encoding='utf-8').read()
+                if g['mode'] == 'rail':      # a card drawn ahead by its spec script: its Line number block is always today's
+                    h = re.sub(r'<!--lineno-->[\s\S]*?<!--/lineno-->', '', h).replace('</header>', '</header>' + boards.block(s.section(cid), cid), 1)
             elif g['mode'] == 'rail':
                 full = None
                 if opt.get('full'):
@@ -374,6 +381,8 @@ def build(name):
                 sc = _SCHED.setdefault(slug, city_bus_schedules(s)); h = city_bus_card(s, cid, data, g['mode'], sc, stops_)
             else: h = bus_card(s.article(cid), g['mode'], data)
             ch = _CHG.setdefault(slug, change_items(slug)).get(cid)
+            if ch and '<!--lineno-->' in h:      # the Line number block says it already
+                ch = re.sub(r'<li>Board tab \([\s\S]*?</li>', '', ch); ch = ch if '<li' in ch else ''
             if ch: h = h.replace('</header>', f'</header><!--chg--><div class="chgbox"><p>Changed since you built it. To type:</p>{ch}</div><!--/chg-->', 1)
             cid_out = re.search(r'\bid="([^"]+)"', h).group(1)
             assert cid_out not in seen, (cid_out, 'twice'); seen.append(cid_out); total += 1
@@ -383,7 +392,7 @@ def build(name):
                 # a card converted from a city sheet must keep its text's numbers: the hash of the source card travels as data-hash only
                 if not opt.get('city_bus') and not g.get('city_bus') and g['mode'] != 'tram': assert thash(re.sub(r'<!--chg-->[\s\S]*?<!--/chg-->', '', h)) == info['hash'], (slug, cid, 'text changed')
         nav += f'<span class="lab">{E(g["label"])}</span>{badges}'
-        body += f'<h2 class="grp" id="g-{E(g["id"])}">{E(g["title"])}<small>{len(g["cards"])}</small></h2>' + (f'<p class="sub">{g["sub"]}</p>' if g.get('sub') else '') + f'<div class="grid">{cards}</div>'
+        body += f'<h2 class="grp" id="g-{E(g["id"])}">{E(g["title"])}<small>{len(g["cards"])}</small></h2>' + (f'<p class="sub">{g["sub"]}</p>' if g.get('sub') else '') + (f'<!--lineno--><p class="sub">{boards.HOW}</p><!--/lineno-->' if g['mode'] == 'rail' else '') + f'<div class="grid">{cards}</div>'
     secs = ''; snav = ''
     for x in sp.get('sections', []):
         if x.get('region') and x['id'] == 'depots': x['id_fn'] = 'ops'
@@ -405,7 +414,7 @@ def build(name):
     top = ''.join(x['_h'] for x in sp['sections'] if x.get('_h') and x.get('place') == 'top'); bot = ''.join(x['_h'] for x in sp['sections'] if x.get('_h') and x.get('place') != 'top')
     stats = ''.join(f'<div class="stat"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in sp.get('stats', [])) + f'<div class="stat"><b id="nbuilt">–</b><span>of {total} cards in the game</span></div>'
     page = f"""{style}
-{CSS}
+{CSS}{boards.CSS}
 <header class="top"><div style="flex:1;min-width:min(100%,420px)"><p class="eyebrow">{E(sp['eyebrow'])}</p><h1>{E(sp['title'])}</h1><p class="lede">{sp['lede']}</p></div><div class="stats">{stats}</div></header>
 <div class="controls">
   <nav class="nav lines" aria-label="Lines">{nav}</nav>

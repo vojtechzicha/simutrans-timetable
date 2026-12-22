@@ -85,6 +85,24 @@ Labem, 3 min; owner, 16 Dec 2026). To find them: a long stay at a station whose 
 A train that arrives at Praha hl. n. and then runs empty to the depot (Praha odstavné nádraží / ONJ, Malešice) gets no timed entry there: a timed stand
 blocks a platform, and Praha hl. n. has too few (owner, 17 Dec 2026). The depot entry stays timed. Shared builder: `UNTIMED_BEFORE_DEPOT`.
 
+## Line number on every train card (owner, 22 Dec 2026)
+"The trains do not clearly mark the line number used … M7 Přerov does not say where the M7 line marking should end." The owner types line numbers on the **Board tab** of the
+schedule window: a number set at a stop is valid from that stop until the next stop that sets one. Model: Os121 [S65,S54] = S65 at Praha-Smíchov, S54 at Hostivice, S65 at
+Hostivice on the way back. It is **not** the change point feature.
+- Every train card starts with a **Line number** block: `Praha-Smíchov [S65] Hostivice [S54] Noutonice, and the same back`; one number the whole way; or none. What differs from
+  the Board texts in the save stands under it, by stop and direction (never by entry number: the change lists move those).
+- `pipeline/local-rail/boards.py` makes it for all pages, from the real trains the card lists; `kraj/build.py` and `build_trains.py` call it. No part or page writes numbers itself.
+  `boards.py --audit` prints every card with its numbers and lists what does not agree. Look at the `??` lines after a change of trains.
+- **Where a number starts and ends:** the line code JR2027 stores at every station. A kraj's number ends at its last station (M11 at Hoštejn, S20 at Světlá nad Sázavou); a national number goes on over the
+  state border. Where no system numbers the train the block says none, as the owner types it (S10 beyond Přelouč, V6 south of Hradec Králové).
+- **Code → number** is `LABEL` in boards.py, checked against the "Linka" row of all 233 printed line timetables: 3200 = P1Z, 3201 = P1J, 7112 = R12, 7210 = Sp1, 7250 = Sp5, 94 = R14, 8061 = R61, 8066 = R66.
+- **Not in the data** (`OVERLAP`, `WHOLE`, `CARD`): two numbers at once, written Ex1/R62 (Ostrava-Svinov – Návsí) and S70/P2 (Hořovice – Kařez); R60 on RegioJet only towards Ostrava (Třinec centrum – Ostrava hl. n.);
+  LE on Leo Express; none on RegioJet and SC. Where the data and the owner's texts are both right, keep the owner's.
+- **A tariff border is not a number change.** M7 is M7 to Vsetín, though the printed table heads its columns "IDSOK … Hustopeče nad Bečvou, IDZK Lhotka nad Bečvou …". S2 is another train on the same track.
+- **Numbers that ended:** R56 (now S6, and Sp5 from Kunovice), S96 (now S6), S3 Lhotka nad Bečvou – Vsetín (now M7). The save still has them.
+- Built marks: a card that only gained the block stays green (`node tools/carry-lineno-marks.mjs` after `pnpm sync`); one with Board texts to type turns amber.
+- New save: `boards.py --save <full export>`. New timetable year or a new parse: `boards.py --data`.
+
 ## Line numbers in the JR data
 The line code (`svc`) is stored per station, so a train can have it on only a part of its run: 5206 = V6, 5204 = V4, 5210 = V10, 5241 = V41, 10 = R10. 031 Jaroměř is V6 only
 Hradec Králové – Jaroměř and has no number Pardubice – Hradec Králové; the Os Pardubice – Hradec Králové have none. `record()` keeps only the first

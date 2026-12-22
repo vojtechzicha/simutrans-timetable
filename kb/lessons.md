@@ -1014,3 +1014,10 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **Write change lists from the last entry to the first.** Every insert or removal moves the numbers behind it; from the end the numbers of the save stay right to the last step.
 - **Two last readers, not one:** one reads only sentences against the timetable and the other pages, one recomputes values, buses and waits on the finished pages. Three findings were shared (the list of old lines, a coach sent to the wrong page, a train without its change list); all others came from one of them only.
 - **The register's operator lists give type, garage and paint of a whole fleet on a few pages.** 170 single car pages in a row brought up its browser check; the lists would have been enough for most.
+
+## 22 Dec — line numbers on the train cards
+- **"It says million of text but not this."** 62 of 285 train cards change their line number on the way and none said so, not even S54, which is S65 as far as Hostivice. What the owner types into a field of the game belongs on the card as a value, not in a sentence.
+- **Look in the save for how the owner uses a field before inventing a form for it.** 30 rail lines had Board texts. The method was right when it gave the same texts for the lines typed by hand.
+- **The owner's memory is a lead, not a source.** "S2 in Zlínský kraj" was the other train on the same track; the timetable, the printed table and IDZK's own map all said M7 to Vsetín. Say so plainly.
+- **One place for all pages.** Four sessions were building pages; a module called by the shared builders reached every card without touching anybody's part files. They were told before it landed and again when it was ready.
+- **A OneDrive write can time out and leave an empty file.** `Trains PID.html` was empty for a minute, and other pages are built from it. `build_trains.py` now tries again; check the size after writing a shared file.

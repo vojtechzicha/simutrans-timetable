@@ -88,6 +88,7 @@ Known refresh triggers:
 - [ ] Every vehicle shows numbers · depot / full type · length / pak core; spares marked "not needed"; every roster type used.
 - [ ] Approximate rows and owner choices listed in "To check" with the slower option.
 - [ ] Bunching scan at shared termini, junctions and trunks (bus); engineering works checked (rail); track ends respected (rail).
+- [ ] Every train card has its Line number block, and `boards.py --audit` has no unexplained `??` line for the page (rail).
 - [ ] Sticky bar works at 390 px and 1400 px (fleet sheets).
 - [ ] In-game change list prepared for every built line that changed (`pnpm built --changed`; a sheet not recorded counts as all built).
 
@@ -100,6 +101,7 @@ Known refresh triggers:
   `pnpm sync -- --only "A.html,B.html" --drop "C.html"` publishes only the named sheets and keeps every other one as published (the
   working folder holds unfinished work on other sheets); `--drop` takes sheets off the site. A catalogue entry with status `retired`
   keeps its sheet off the site on every later sync, while its file stays in the working folder as a pipeline input.
+- `node tools/carry-lineno-marks.mjs [--dry] [page …]` — after a sync: built train cards that only gained the Line number block stay green; cards with Board texts to type stay amber.
 - `pnpm built [sheet] [--changed]` — what the owner has built in the save (`data/built.json`). The owner ticks lines on each
   sheet's page after signing in at `/owner`; each save is a commit on `main`, so `git pull` before reading or committing.
   Vercel needs `OWNER_PASSWORD` and `GITHUB_TOKEN` (fine-grained, this repo, Contents read and write) for that.

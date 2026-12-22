@@ -14,6 +14,7 @@ its `CLAUDE.md` has the "Coupling trains" section). Engine questions go to an en
 | **Offset (min)** | First slot; must be `< interval`. |
 | **Also at (min)** | Up to **7** extra offsets → at most **8 departures per cycle**. Cannot change the route. |
 | **Leave up to (min late)** | Default automatic (half the gap). Rail sheets use 30 at headways over 60. |
+| **Line number** (Board tab) | Shown on boards and signs from this stop on, until a later stop sets its own; None = no number. `Ex1/R62` shows both in turn. Without any text the number comes from the line's name (`[M7]`). Train cards say what to type in their Line number block ([rail rules](rail-sheets.md)). |
 
 - **Fewer than 256 entries in one line's schedule** (owner, 11 Dec 2026), both directions and waypoints counted. Check it on every long
   circuit and through line.

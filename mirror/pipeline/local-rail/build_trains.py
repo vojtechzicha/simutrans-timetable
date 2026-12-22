@@ -25,6 +25,10 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import boards  # noqa: E402  the Line number block of every card
 
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -362,6 +366,7 @@ def page(key, built_parts, changes):
          'come first: offset = (time − 60) mod interval, so with every 120 offset 4 is L:04 and offset 64 is S:04. '
          'Stations keep the real minute (no loop rule on rail). Leave up to: 30 min on lines every 120 or more, '
          'automatic on the others.</p>',
+         boards.CSS + f'<!--lineno--><p>{boards.HOW}</p><!--/lineno-->',
          '<p class="small muted">L = odd hours, S = even hours. (x) = request stop. '
          '<span class="wait">Highlighted</span> rows are timed stops with a longer stay. Vehicles = round trip ÷ interval.</p>']
     nav = ['<a href="#changes">In the game</a>', '<a href="#vehicles">Vehicles</a>']
@@ -415,13 +420,18 @@ def page(key, built_parts, changes):
     # parts
     for i, (p, (script, title, intro, olds)) in enumerate(zip(built_parts, S['parts'])):
         h.append(f'<h2 id="part-{i + 1}">{e(title)}</h2>' + (f'<p>{e(intro)}</p>' if intro else ''))
-        h.append(p['areas_html'])
+        h.append(boards.insert(p['areas_html']))
         h.append(f'<h2 id="coverage-{i + 1}">{e(title)}: every workday train on these lines</h2>'
                  '<div class="scroll"><table><thead><tr><th>Stretch</th><th class="n">Trains</th><th>Real ends</th><th>In the game</th></tr></thead>'
                  f'<tbody>{p["coverage_rows"]}</tbody></table></div>')
         h.append(f'<h2 id="notmodelled-{i + 1}">{e(title)}: not modelled</h2><ul>{p["not_modelled_html"]}</ul>')
     h.append('</main>')
     return '\n'.join(h)
+
+
+def board_items(part, cid):
+    """the Board tab entries of one card (boards.py), for the change list"""
+    return boards.typed({i: s for i, _, s in boards.sections(part['areas_html'])}[cid], cid)
 
 
 def changes_for(key, built_parts, new_cards):
@@ -449,6 +459,7 @@ def changes_for(key, built_parts, new_cards):
                 rec = {'id': x['id'], 'name': x['name'], 'status': 'new', 'items': [], 'from': ''}
                 if x['id'] in SAVE:  # not from a sheet, but a line of that name is in the save (built by hand)
                     rec['save'], rec['save_items'], rec['save_notes'] = save_check(nc, SAVE[x['id']], KEEP.get(x['id']))
+                    rec['save_items'] += board_items(p, x['id'])
                 lines.append(rec)
                 continue
             items = []
@@ -473,6 +484,7 @@ def changes_for(key, built_parts, new_cards):
                 if route:  # the per-direction list replaces the direction-blind one
                     rest = [i for i in rest if not i.startswith(('stops on the card that the save line lacks', 'stops in the save line that the card lacks'))]
                 rec['save_items'] = route + rest
+            rec['save_items'] = rec.get('save_items', []) + board_items(p, x['id']) if x['id'] in SAVE else []
             lines.append(rec)
     gone = []
     for ref, (sk, todo) in GONE.items():
@@ -518,7 +530,15 @@ def main():
         ch = changes_for(key, built_parts, new_cards)
         used_all |= set(ch['used'])
         out = os.path.join(ROOT, S['out'])
-        open(out, 'w', encoding='utf-8').write(page(key, built_parts, ch))
+        text = page(key, built_parts, ch)
+        for attempt in range(5):  # OneDrive can time out on a write and leave the sheet empty, and other pages are built from it
+            try:
+                open(out, 'w', encoding='utf-8').write(text)
+                break
+            except OSError:
+                if attempt == 4:
+                    raise
+                time.sleep(3)
         # per new card: the old built mark it carries, and whether the owner has something to type (sheet change or
         # save differs). tools/carry-rail-marks.mjs in the repo reads this (from the mirror) to carry the marks.
         carry = {'sheet': S['out'], 'cards': {c['id']: {'name': c['name'], 'from': c['refs'],
