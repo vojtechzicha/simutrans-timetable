@@ -921,3 +921,5 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   and 40 + 41 were filed as four exceptions. A thing the owner asks for four times in three days is a rule. Measured on the cards themselves (rows per
   Simutrans line, git history against `data/built.json`): refused 7 to 20 rows every 480, built 6 or fewer in 56 of 58. Rule in `kb/rules/bus-sheets.md`,
   "Simplified cards". By that measure about 63 of the 423 Jihomoravský bus lines were too complicated, most of them on Brno-venkov, Vyškovsko, Blanensko and Znojemsko.
+- **22 Dec (passed on by the Moravskoslezský session):** "one last note, then I am off - during the Maldá Boleslav and PID, we found some new mistakes with many rowed 480
+  services, make sure you and jihomoravský know about this one" → one limit for every kraj: two rows for an every-480 line, four at most, six for a through join.

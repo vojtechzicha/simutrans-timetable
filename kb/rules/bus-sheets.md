@@ -305,10 +305,11 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
 - **Simplified cards (22 Dec 2026; read from four cards the owner turned down on 19–21 Dec: 462, 664, Mladá Boleslav 20 + 70 + 72 and 40 + 41):**
   a card must be quick to type. The four refused cards were every-480 lines of 7 to 20 rows (one bus's day typed trip by trip, or a bus
   changing number at a turn where everyone gets off); of the 58 every-480 lines the owner has built, 56 have 6 rows or fewer. So:
-  - *Too complicated:* an every-480 Simutrans line with 7 rows or more; one with 6 rows and more than 100 stops to build; a switching
-    circuit (number changes, passengers get off) of 5 rows or more; a public line cut into one-bus strings (257, 257 B … G).
+  - *The limit:* an every-480 Simutrans line has two rows, four at most; a through join (below) six. The owner, 22 Dec 2026 (passed on by the
+    Moravskoslezský session): "during the Mladá Boleslav and PID, we found some new mistakes with many rowed 480 services". Also too complicated:
+    a public line cut into one-bus strings (257, 257 B … G). Lines the owner has already built stay as they are (`in-game.md`).
   - *Instead:* plain lines there and back, **two rows, one pair of ends, one line number**. First choice: the interval the real trips keep
-    (30, 60, 120, 240). Second: every 480 with the real departures as Offset + Also at (up to 8 a row; 2 rows with 14 values were built
+    (30, 60, 90, 120, 180, 240). Second: every 480 with the real departures as Offset + Also at (up to 8 a row; 2 rows with 14 values were built
     without complaint). Third, where the ends do not balance or the minutes wander: the interval nearest the real number of trips, at the
     minute most of them keep, as 664 and 70.
   - *Never thinner than reality, real ends* (owner, 19 Dec 2026): as many typed departures each way 12:00–20:00 as real ones, or more; every
