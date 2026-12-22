@@ -31,7 +31,7 @@ LINES = [
             'Works: from 16 February 2026 to 8 April 2027 no train runs Vsetín – Horní Lideč – Střelná; then one track is open, and the full service returns in August 2027. Regional buses 100 and 101 replace S2 there until 12 June 2027. Buses 592 replace S2 Horní Lideč – Bylnice from 13 December 2026 to 8 February 2027. The card keeps the regular timetable, because the line is built in your game.',
             'Lidečko has no train any more, only Lidečko ves. Jablůnka, Bystřička and Brňov keep M7 every hour (Přerovsko); of the S2 trains in the afternoon only the 13:30 from Vsetín stops there.',
             'Tracks: Bylnice 2, Vsetín 4, Valašské Meziříčí 2 at 5761,2955, Střelná 1. Horní Lideč 4 towards Vsetín, 1s towards Bylnice, 3 towards Střelná, as on your platform signs.',
-            'At Vsetín S23 is on 1, M7 on 2 and Ex2 on 3, so S2 gets 4. Type S2 before M7 Přerov (Přerovsko): today your Os280/3 stands on track 2 from about S:20 to L:30, and M7 Přerov needs that track S:47 – L:08. Track 2 is free once Os280/3 is deleted.',
+            'At Vsetín S23 is on 1, M7 on 2 and Ex2 on 3, so S2 gets 4. Type S2 before M7 and M7 Přerov (Přerovsko), which you type together: today your Os280/3 stands on track 2 from about S:20 to L:30, M7 Přerov needs that track S:47 – L:08 and M7 L:55 – S:00. Track 2 is free once Os280/3 is deleted.',
             'Ex2 to Púchov (from 9 April) is on 4 at Vsetín in your save; it finds S2 there and takes 3.',
             f"Vehicles: ARRIVA, two trains 832, one car ({z.OBJ['832']}), and one 846, two cars, the white-orange one this line has now (VZ-Arriva-846-bilooranzova-846-A + VZ-Arriva-846-bilooranzova-846-B); 2026 formations.", LEAVE],
         # Os280/3 goes first: it holds track 2 at Vsetín, and no value of it is needed below (the list writes out Vsetín and Valašské Meziříčí in full)
@@ -104,7 +104,7 @@ MOVED_CHANGES = {
     'ld-ex2w': {'line': 'Ex2 until 8 April', 'text': 'In your save: Ex2/3 Praha hl.n. - Vsetín (0 trains). To type (entry numbers as they are before any change): remove entries 26–29 (Kolín - odstavné koleje '
                 'sever and three waypoints); after entry 25 (Pardubice hl. n.) add: Kolín (track 6); after entry 30 (Praha-Libeň) add: Praha hl. n. (track 2, All off) – waypoint 2515,2093 – Praha odstavné '
                 'nádraží (skupina A, track 5, All off, every 120, offset 106, Leave up to 30) – waypoint 2516,2093, the same as entries 31, 32, 1 and 2 of Ex2/1; entry 1, Praha hl. n. (towards Vsetín): set '
-                'every 120, offset 8, track 20 → 8; entry 11, Olomouc hl. n. (towards Vsetín): set every 120, offset 45; entry 12, Lipník nad Bečvou (towards Vsetín): set every 120, offset 72; entry 15, '
+                'every 120, offset 8, track 20 → 8; entry 11, Olomouc hl. n. (towards Vsetín): set every 120, offset 45, track 3 → 2; entry 12, Lipník nad Bečvou (towards Vsetín): set every 120, offset 72; entry 15, '
                 'Vsetín (towards Praha hl. n.): set every 120, offset 117, stop type Regular → Terminal; entry 20, Olomouc hl. n. (towards Praha hl. n.): set every 120, offset 71; Leave up to 30 min on '
                 'every timed entry (now automatic); Loading tab: minimum load 100 % → 0 at entries 1, 15; trains 0 → 6: the 3 of Ex2/1 and 3 more.'},
     'ld-ex2': {'line': 'Ex2', 'text': 'Nothing to type on Ex2/1 before 9 April 2027: until then its 3 trains run on Ex2/3 to Vsetín. From 9 April, in your save: Ex2/1 Praha hl.n. - Púchov [SK] (3 trains now). To type: '
