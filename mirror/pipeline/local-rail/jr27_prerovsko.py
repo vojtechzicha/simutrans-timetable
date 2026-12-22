@@ -26,7 +26,7 @@ LINES = [
                   'Hustopeče nad Bečvou – Olomouc is in okres Přerov and Olomouc, Lhotka nad Bečvou – Vsetín in okres Vsetín.',
                   'Tracks: Olomouc 3, the long one at 5170,2803, because R13 Sp stands on 6 at L:52 – S:05; Přerov 4, because Leo Express uses 6; Hranice na Moravě 2 (at 5557,2854) towards Vsetín and 3 back, as Ex2: the two directions are there at the same time.',
                   UNIT, LEAVE],
-        'game': {'line': 2454, 'first': 'Type it together with M7 Přerov (your Os280/2), with the game paused. S2 (Vsetínsko · Valašsko) comes first, R13 Sp (Olomoucko) comes after.'},
+        'game': {'line': 2454, 'first': 'Type it together with M7 Přerov (your Os280/2), with the game paused. S2 Vsetín until 12 June (Vsetínsko · Valašsko) comes first, R13 Sp (Olomoucko) comes after.'},
     },
     {
         'id': 'lm7p', 'name': 'M7 Přerov', 'area': A_M7, 'svc': '7107', 'every': 120, 'min_turn': 5, 'terminal': [PR, VS],
@@ -36,7 +36,7 @@ LINES = [
                   'Turns: 21 min at Vsetín, 1 h 12 min at Přerov (the real 15:08 from Vsetín is in Přerov at 16:20, the next train out in this hour is the 17:34).',
                   'Tracks: Přerov 3 for the long stand, because M7 and Ex4 to Břeclav use 4 and Leo Express 6 in that time; Ex4 to Ostrava is on 3 before it comes in. Hranice na Moravě 2 (at 5557,2854) towards Vsetín and 3 back.',
                   UNIT, LEAVE],
-        'game': {'line': 2351, 'first': 'Type S2 (Vsetínsko · Valašsko) first: it takes Os280/3 off track 2 at Vsetín. Then type this list together with M7 (your Os280/1), with the game paused.'},
+        'game': {'line': 2351, 'first': 'Type S2 Vsetín until 12 June (Vsetínsko · Valašsko) first: it takes Os280/3 off track 2 at Vsetín. Then type this list together with M7 (your Os280/1), with the game paused.'},
     },
     {
         # the real M2 has been two trains since 13 Dec 2026: no unit runs through Přerov (see jr27_olomoucko.line_m2). One circuit over both ends: 3 trains, two lines would need 4
