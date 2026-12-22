@@ -63,6 +63,9 @@ session from a save export.
   (built when the owner built exactly the card the page shows, else amber with the old hash; `--rebase page:card` for wording-only
   changes), puts marks whose card was merged away on the page as marks to re-tick, and drops the retired sheets' entries. Train cards
   that stay on Trains: PID / long distance keep their marks there. Other per-kraj pages still read the old sheets' marks (data-src).
+- **A page that takes cards from a sheet that was never recorded** (Trains: ODIS, Havířov MHD; 22 Dec 2026): the carry tool gives it an entry without marks, and lines that are in the game then read "not built",
+  free to redesign. An entry without marks goes out again ("not recorded"). A page that has marks for other cards keeps its entry with a note: its train cards say "In your save: …", and until the owner
+  ticks them they count as built.
 - Sessions don't edit `data/built.json` by hand except to carry marks across a card rename the owner has confirmed, or to
   re-baseline a change that is wording only, with nothing to enter in the game (Prague bus v37 intro). When you do, say so in the commit.
 

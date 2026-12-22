@@ -119,8 +119,9 @@ No every 1440 / 720 — max 480 ("we can bend the reality a bit"). Shift-change 
 ### ODIS, 22 Dec 2026: the whole Moravskoslezský kraj
 - **Read every licence of a line number.** A line can have two or three operators, each with its own licence and trips: nine licences of Novojičínsko's own lines were on no page (379 had 7 and 5 real
   buses, the card said 4 and 3), because the scope went by the operator the old sheet had. Check over the kraj: every licence with a trip on the day is used by the page that has the line's card.
-- **Run-ons "bez přestupu":** a through link gets a line of its own when it runs twice or more 12:00–20:00, or when one part has no other line that carries it. A single link whose two trips are slots of
-  the lines' own intervals (within 15 min) is named on both cards and typed nowhere. Never string leftovers of three or four lines onto one bus.
+- **Run-ons "bez přestupu": awaiting the owner (asked 22 Dec 2026).** As published, a through link has a line of its own when it runs twice or more 12:00–20:00, or when one part has no other line that carries
+  it; a single link whose two trips are slots of the lines' own intervals (within 15 min) is only named on both cards. That was the session's ruling, narrower than the owner's "keep all through services …
+  should stay" (18 Dec, below). Until the owner answers, other regions follow the 18 Dec rule and keep a list of the links. Never string leftovers of three or four lines onto one bus.
 - **Interval:** the plainest one that gives at least the real number of departures each way and is nearest to it. Three or fewer trips each way: exact, every 480.
 - **Side lines** (one bus, every 480) only for an end or stop the main line does not serve, for shift, factory and school trips, or a real peak bus. Not for minutes.
 - **One bus, one line over the whole kraj:** `registers/MSK/roster.py` hands out buses to all pages at once from the live map (`live.py`). A bus seen on the line first, then a free one of the
@@ -343,7 +344,7 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
     times, and tries every shift of a whole line. (`double_check.py` only counts departures within 2 minutes: moving a bus by 3 minutes mends that count and helps nobody.)
   - *Move a line* when the wait gets clearly shorter (3 minutes or more) and isn't already shorter than the real one, at no extra bus and with turn-rounds of 2 min or more. Move the one whose minutes are already
     bent. A line on its exact real minutes stays: that minute is usually a connection. Look at the line's every-480 through joins first, they may already hold the new minute.
-  - Of 35 such pairs in Jihomoravský one was worth moving, of 64 in Moravskoslezský about eight. Leave the rest.
+  - Of 35 such pairs in Jihomoravský one was worth moving, of 64 in Moravskoslezský six. Leave the rest.
 - **IDS JMK specifics (Jihomoravský kraj, 18 Dec 2026):**
   - *Through joins:* the IDS JMK GTFS (`kordis-jmk.cz/gtfs/gtfs.zip`; the 28 Sep feed is the one with trips) sets `block_id` on about
     14 % of trips, in pairs and threes: the linked trips are one bus with passengers staying on, so a through join as in PID. A trip's
