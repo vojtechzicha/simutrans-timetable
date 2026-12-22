@@ -416,6 +416,19 @@ line(CUR, [VK, MZ, 'Brumov-Bylnice, Sidonie, střed', SI],
  sim('504', 90, 'Every 90, 1 bus: Valašské Klobouky 12:19, 13:49, 15:19, 16:49, 18:19, 19:49 to Sidonie, Kopanice; Sidonie 13:05, 14:35, 16:05, 17:35, 19:05 back. 42 minutes out, 39 back.',
      I(VK, SI, '13:49', sp=15), I(SI, VK, '19:05', sp=22, core_to=MZ)), anchor='15:00')
 
+CUR = '592'; HLU, BYZ = 'Horní Lideč, u železniční stanice', 'Brumov-Bylnice, železniční stanice'
+line(CUR, [HLU, 'Valašské Příkazy, obecní úřad', VKZ, 'Nedašov, rozcestí', BYZ],
+ 'Buses instead of the S2 trains, until 8 February 2027. Then this line ends and the trains run to Horní Lideč again. '
+ 'A bus runs every hour between Horní Lideč and Valašské Klobouky, železniční stanice, and every 2 hours one by Valašské Klobouky, autobusová stanice and Nedašov to Brumov-Bylnice, železniční stanice. '
+ 'At Horní Lideč the real buses meet 101 (Vsetín, Střelná) and 502 (Lačnov), both on Vsetínsko · Valašsko. '
+ 'At Valašské Klobouky, železniční stanice the hourly ones meet the S2 trains, which really still run from there to Bylnice: train in at :17, bus out at :19, bus in at :35, train out at :38 to :43. '
+ 'At Bylnice only the 16:27 has a train soon after, Sp5 at 16:40; the buses come at :27 and leave at :36, S5 comes at :53 and leaves at :00. '
+ 'Simplified: two plain lines, each on the usual minute of the real buses.',
+ sim('592', 60, 'Every 60, 2 buses: Valašské Klobouky, železniční stanice :19 to Horní Lideč, 12 minutes; Horní Lideč :22 back, 13 minutes. The real buses leave at :15 to :20 and at :21 to :26.',
+     I(VKZ, HLU, '14:19', sp=228), I(HLU, VKZ, '14:22', sp=229)),
+ sim('592 Bylnice', 120, 'Every 120, 2 buses: Brumov-Bylnice, železniční stanice 13:36, 15:36, 17:36, 19:36 to Horní Lideč, 43 minutes; Horní Lideč 13:40, 15:40, 17:40, 19:40 back, 47 minutes. All real but the 19:36.',
+     I(BYZ, HLU, '13:36', sp=1226), I(HLU, BYZ, '13:40', sp=1225)), anchor='15:00')
+
 CUR = '506'; RU = 'Rudimov, točna'
 line(CUR, [VK, 'Vlachovice', 'Bohuslavice nad Vláří, točna', SR, SL],
  'Valašské Klobouky – Vlachovice – Bohuslavice nad Vláří – Slavičín, eight buses each way in the afternoon. '

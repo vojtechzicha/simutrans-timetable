@@ -5298,6 +5298,109 @@
    ],
    "anchor": "15:00"
   },
+  "592": {
+   "core": [
+    "Horní Lideč, u železniční stanice",
+    "Valašské Příkazy, obecní úřad",
+    "Valašské Klobouky, železniční stanice",
+    "Nedašov, rozcestí",
+    "Brumov-Bylnice, železniční stanice"
+   ],
+   "note": "Buses instead of the S2 trains, until 8 February 2027. Then this line ends and the trains run to Horní Lideč again. A bus runs every hour between Horní Lideč and Valašské Klobouky, železniční stanice, and every 2 hours one by Valašské Klobouky, autobusová stanice and Nedašov to Brumov-Bylnice, železniční stanice. At Horní Lideč the real buses meet 101 (Vsetín, Střelná) and 502 (Lačnov), both on Vsetínsko · Valašsko. At Valašské Klobouky, železniční stanice the hourly ones meet the S2 trains, which really still run from there to Bylnice: train in at :17, bus out at :19, bus in at :35, train out at :38 to :43. At Bylnice only the 16:27 has a train soon after, Sp5 at 16:40; the buses come at :27 and leave at :36, S5 comes at :53 and leaves at :00. Simplified: two plain lines, each on the usual minute of the real buses.",
+   "sim": [
+    {
+     "name": "592",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Valašské Klobouky, železniční stanice",
+       "to": "Horní Lideč, u železniční stanice",
+       "at": [
+        "14:19"
+       ],
+       "lay": 2,
+       "stops": [
+        "Valašské Klobouky, železniční stanice",
+        "Poteč",
+        "Valašské Příkazy, obecní úřad",
+        "Horní Lideč, u železniční stanice"
+       ],
+       "rt": 12
+      },
+      {
+       "fr": "Horní Lideč, u železniční stanice",
+       "to": "Valašské Klobouky, železniční stanice",
+       "at": [
+        "14:22"
+       ],
+       "lay": 2,
+       "stops": [
+        "Horní Lideč, u železniční stanice",
+        "Valašské Příkazy, obecní úřad",
+        "Poteč",
+        "Valašské Klobouky, železniční stanice"
+       ],
+       "rt": 13
+      }
+     ],
+     "why": "Every 60, 2 buses: Valašské Klobouky, železniční stanice :19 to Horní Lideč, 12 minutes; Horní Lideč :22 back, 13 minutes. The real buses leave at :15 to :20 and at :21 to :26."
+    },
+    {
+     "name": "592 Bylnice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Brumov-Bylnice, železniční stanice",
+       "to": "Horní Lideč, u železniční stanice",
+       "at": [
+        "13:36"
+       ],
+       "lay": 2,
+       "stops": [
+        "Brumov-Bylnice, železniční stanice",
+        "Brumov-Bylnice, sídliště",
+        "Brumov-Bylnice, MEZ TRIODYN",
+        "Nedašov, rozcestí",
+        "Návojná",
+        "Návojná, železniční stanice",
+        "Brumov-Bylnice, Rozkvět",
+        "Brumov-Bylnice, MEZ TRIODYN",
+        "Valašské Klobouky, autobusová stanice",
+        "Poteč",
+        "Valašské Příkazy, obecní úřad",
+        "Horní Lideč, u železniční stanice"
+       ],
+       "rt": 43
+      },
+      {
+       "fr": "Horní Lideč, u železniční stanice",
+       "to": "Brumov-Bylnice, železniční stanice",
+       "at": [
+        "13:40"
+       ],
+       "lay": 2,
+       "stops": [
+        "Horní Lideč, u železniční stanice",
+        "Valašské Příkazy, obecní úřad",
+        "Poteč",
+        "Valašské Klobouky, autobusová stanice",
+        "Brumov-Bylnice, MEZ TRIODYN",
+        "Brumov-Bylnice, Rozkvět",
+        "Návojná, železniční stanice",
+        "Návojná",
+        "Nedašov, rozcestí",
+        "Brumov-Bylnice, MEZ TRIODYN",
+        "Brumov-Bylnice, sídliště",
+        "Brumov-Bylnice, železniční stanice"
+       ],
+       "rt": 47
+      }
+     ],
+     "why": "Every 120, 2 buses: Brumov-Bylnice, železniční stanice 13:36, 15:36, 17:36, 19:36 to Horní Lideč, 43 minutes; Horní Lideč 13:40, 15:40, 17:40, 19:40 back, 47 minutes. All real but the 19:36."
+    }
+   ],
+   "anchor": "15:00"
+  },
   "506": {
    "core": [
     "Valašské Klobouky, autobusová stanice",
@@ -6947,7 +7050,6 @@
   }
  },
  "unmodelled": {
-  "592": "Horní Lideč – Valašské Klobouky – Brumov-Bylnice: buses instead of the S2 trains during works, until 8 February 2027. The trains stay in the game.",
   "823952": "Coach Zlín 8:00 – Fryšták – Holešov – Hulín – Vyškov – Brno, one way, Monday–Friday (back only on Saturday and Sunday evening). The 8:05 of 823955 runs between the same ends."
  },
  "coverage_exceptions": {
@@ -7123,6 +7225,11 @@
    "the real departures, every 480: at least 2 buses instead of 1."
   ],
   [
+   "592",
+   "592 every 60, 2 buses; 592 Bylnice every 120, 2 buses. Of 23 real trips 12:00–20:00, 23 are within 5 minutes of a typed bus.",
+   "the real departures, every 480: at least 3 buses, and many more values to type."
+  ],
+  [
    "506",
    "506 every 60, 1 bus; 506 + 523 every 480, 1 bus. Of 18 real trips 12:00–20:00, 6 are within 5 minutes of a typed bus, 10 within 15, the farthest (17:10 from Slavičín, Radnice) 26.",
    "the real departures, every 480: at least 3 buses instead of 2."
@@ -7163,6 +7270,11 @@
    "in",
    "501 Valašské Klobouky – Valašská Senice, timetable valid until 12 June 2027",
    "The diversion timetable is modelled."
+  ],
+  [
+   "in",
+   "592 Horní Lideč – Brumov-Bylnice, instead of the S2 trains until 8 February 2027",
+   "Typed. After that day the line ends and the trains run to Horní Lideč again."
   ]
  ],
  "regular_not_diversion": {

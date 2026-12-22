@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 163; ok 97, EMPTY 64, MORE 0, FEWER 2; failing legs FIXABLE 54, IRREGULAR 12. (-) = window slot without a real departure within 3 min.
+Timed legs: 165; ok 97, EMPTY 66, MORE 0, FEWER 2; failing legs FIXABLE 55, IRREGULAR 13. (-) = window slot without a real departure within 3 min.
 
-## valassko: 163 timed legs, 97 ok, 64 EMPTY, 0 MORE, 2 FEWER (0 auto, 163 hand); failing: 54 FIXABLE, 12 IRREGULAR
+## valassko: 165 timed legs, 97 ok, 66 EMPTY, 0 MORE, 2 FEWER (0 auto, 165 hand); failing: 55 FIXABLE, 13 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -55,8 +55,10 @@ Timed legs: 163; ok 97, EMPTY 64, MORE 0, FEWER 2; failing legs FIXABLE 54, IRRE
 | 633 | 633 Vysoká | 120 | Valašské Meziříčí, autobusová stanice → točna | EMPTY | hand | 15:35(-) | 14:55 | FIXABLE: every 480 6:55 (1 exact over the day) |
 | 101 | 101 Valašská Senice | 120 | Vsetín, dopravní terminál → konečná | EMPTY | hand | 15:15(-) | 15:35 | FIXABLE: every 180 0:35 (2 exact over the day) |
 | 101 | 101 Valašská Senice | 120 | Valašská Senice, konečná → dopravní terminál | EMPTY | hand | 16:20(-) |  | IRREGULAR |
-| 101 | 101 Střelná | 60 | Vsetín, dopravní terminál → Jednota | EMPTY | hand | 14:50 15:50(-) | 14:49 15:00 16:20 | FIXABLE: every 90 0:00 1:19 (5 exact over the day) |
-| 101 | 101 Střelná | 60 | Střelná, Jednota → dopravní terminál | EMPTY | hand | 15:08 16:08(-) | 15:05 | FIXABLE: every 180 0:05 (2 exact over the day) |
+| 101 | 101 rychlík | 120 | Vsetín, dopravní terminál → Jednota | EMPTY | hand | 14:50(-) | 15:00 | FIXABLE: every 90 0:00 (3 exact over the day) |
+| 101 | 101 rychlík | 120 | Střelná, Jednota → dopravní terminál | EMPTY | hand | 15:26(-) |  | IRREGULAR |
+| 101 | 101 Střelná | 60 | Vsetín, dopravní terminál → Jednota | EMPTY | hand | 15:05(-) 16:05(-) | 14:49 16:20 | FIXABLE: every 144 0:25 1:56 (3 exact over the day) |
+| 101 | 101 Střelná | 60 | Střelná, Jednota → dopravní terminál | EMPTY | hand | 15:05 16:05(-) | 15:05 | FIXABLE: every 180 0:05 (2 exact over the day) |
 | 110 | 110 Vizovice | 120 | Vsetín, dopravní terminál → náměstí | EMPTY | hand | 16:20(-) |  | IRREGULAR |
 | 110 | 110 Vizovice | 120 | Vizovice, náměstí → dopravní terminál | EMPTY | hand | 17:25(-) | 16:05 | FIXABLE: every 120 0:05 (5 exact over the day) |
 | 640 | 640 + 648 | 120 | Vsetín, dopravní terminál → točna | EMPTY | hand | 16:05(-) |  | IRREGULAR |

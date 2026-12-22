@@ -38,7 +38,8 @@ Five single S9 trains (Přerov 6:39, 16:43 and 23:05, Otrokovice 12:46, Uherské
 - Two level crossings of these lines (5258,3171 at Postoupky, 5564,3311 at Zlín-Podvesná) are tram track in the export: trains use it. A reader that takes rail only sees a gap there.
 
 #### Works
-Checked by the coordinator on 22 Dec 2026: `registers/ZLK/2026-12-22/works.md`. No ČD works timetable for 281, 303, 305, 330, 331, 340, 341; 280 and 283 are on the S2 card. Not read: ARRIVA's own notices for 282, 340, 341.
+Sources: `registers/ZLK/2026-12-22/works.md` and Správa železnic's plan of works for the kraj (7 Dec 2026, a PDF on idzk.cz/vlaky-1, every line with its dates). Long works: only 280 and 283, S2 follows them (valassko.md). Everything else in the plan lasts days or at most three weeks
+(331 Otrokovice – Zlín střed 17 – 31 May and 1 – 21 July 2027; 340 and 341 in July and September 2027; 305 in August 2027; 303 on single days): the cards keep the regular timetable.
 
 #### Vehicles
 vagonweb, read by the coordinator on 22 Dec 2026 (`registers/ZLK/2026-12-22/vagonweb.md`; the 2026 pages of the same numbers, no 2027 page yet): 844 on S11, S4 and S42; 814 on S43; 848 on S5, S5 Bojkovice, S5 Uherský Brod, Sp5 and S53; 846 on S6 Uherské Hradiště and S23; S2 two 832 and one 846. One unit each. The pages name no previous or next train.

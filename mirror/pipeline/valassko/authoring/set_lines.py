@@ -233,7 +233,7 @@ line(CUR, [RA, VMA, DT, 'Vizovice, náměstí', ZL],
 CUR = '620'
 line(CUR, [RA, VMA, BY, DT],
  'Rožnov – Valašské Meziříčí – Vsetín every 30 minutes, with 120 a bus about every 15 minutes. '
- 'The hourly buses by Vsetín, Sychrov have no slot of their own: 120 stops at Sychrov every 30 minutes both ways. The short trips Rožnov – Valašské Meziříčí (15:05, 15:33, 17:48) and Valašské Meziříčí – Bystřička (12:35, 13:10, 14:35) are on the same road. '
+ 'The hourly buses by Vsetín, Sychrov have no slot of their own: 120 stops at Sychrov every 30 minutes both ways. The short trips Rožnov – Valašské Meziříčí (15:05, 15:33, 17:48) and Valašské Meziříčí – Bystřička (12:35, 13:10, 14:35) are on the same road; the 15:05 and the 15:33 call at only half of the stops there. '
  'The 12:35 to Bystřička really runs on as 623 to Oznice, the 14:35 as 627 to Mikulůvka, Oznice and Růžďka; the 13:10 from Bystřička is the 623 from Oznice running on, the 15:33 to Rožnov the 125 from Bystřice pod Hostýnem; here everyone changes at Bystřička and at Valašské Meziříčí. Towards Rožnov the buses go by Jarcová, obecní úřad, as the real 14:44, in the same time; Jarcová, rozcestí is on 120 and 622.',
  two('620', 30, RA, DT, '14:15', '14:14', 12, 69, 4, 'The real buses leave Rožnov at :18 and :48, 3 minutes later, which takes 5 buses.', na='Rožnov', nb='Vsetín'))
 CUR = '622'; MB = 'Malá Bystřice, revír'
@@ -290,13 +290,17 @@ line(CUR, [VMA, 'Lešná, škola', 'Lešná, Vysoká, točna', LJ],
 # ------------------------------------------------------------------------------------------------ Vsetín regional (Transdev Morava)
 CUR = '101'; VS_, SJ, XV = 'Valašská Senice, konečná', 'Střelná, Jednota', 'Vsetín, Jasenice, XV'
 line(CUR, [DT, 'Valašská Polanka, škola', HL, SJ, VS_, XV],
- 'Vsetín – Valašská Polanka – Horní Lideč, then to Střelná or by Francova Lhota to Valašská Senice. The railway Vsetín – Horní Lideč – Střelná is closed for works, and until 12 June 2027 part of these buses stand in for the S2 trains: between 12:00 and 20:00 14 buses run each way between Vsetín and Horní Lideč, after that date 8. The timetable has to be read again then. The S2 trains have their own card on this page and run in the game all the same. '
+ 'Vsetín – Valašská Polanka – Horní Lideč, then to Střelná or by Francova Lhota to Valašská Senice. Until 12 June 2027 these buses replace the S2 trains, because the railway Vsetín – Horní Lideč – Střelná is closed for works: between 12:00 and 20:00 14 buses run each way between Vsetín and Horní Lideč, after that date 8. The timetable is read again then; the full S2 comes back on 13 June. '
  'Of the 14 buses 5 run to or from Valašská Senice; one more Senice bus each way runs only from and to Horní Lideč (13:00, back 16:30). '
  'Some Senice buses run on at Vsetín as 641 to the factories at Jasenice and back for the change of shifts, passengers stay on: a line of its own with its real times (101 + 641). '
- 'Simplified: the other Senice buses are a line every 2 hours and Střelná has a bus every hour; seven of the real buses run between Vsetín and Horní Lideč without a stop, here all of them stop. '
+ 'Nine real buses are fast, seven of them without a stop between Vsetín and Horní Lideč (from Vsetín 12:50, 13:30, 15:00, 16:54 and 18:00, back from Střelná 13:28, 17:24 and 19:26 and from Horní Lideč 15:29): here 101 rychlík, which ends on 12 June too. '
+ 'Simplified: 101 rychlík and the other Senice buses every 2 hours, 101 Střelná every hour. '
+ 'At Vsetín the real fast buses come in 2 to 5 minutes before an M7 leaves for Olomouc or Přerov; 101 rychlík comes at :57 in odd hours, the M7 leaves at :00. Ex2 to Praha (:57 in even hours) has 101 Střelná at :45; from Praha (:01 in odd hours) 101 Střelná leaves at :05 and the Senice bus at :15. '
+ 'At Horní Lideč 101 rychlík comes 7 minutes before the 592 to Valašské Klobouky leaves and goes 2 minutes after it comes in; 101 Střelná comes 5 minutes before the 592 to Brumov-Bylnice. 592 is on Zlínsko and ends on 8 February 2027; then 101 rychlík meets the trains at Horní Lideč, in at :28 and out at :30 (card S2 Bylnice 9 February – 12 June). '
  'The 16:20 from Vsetín really runs on at Horní Lideč as 502 to Lačnov; here everyone changes there. The Senice buses at 13:15, 17:10 and 18:25 also call at Střelná, Jednota; of the lines here the one every 2 hours does.',
  two('101 Valašská Senice', 120, DT, VS_, '13:15', '14:20', 19, 26, 1, na='Vsetín', nb='Valašská Senice'),
- two('101 Střelná', 60, DT, SJ, '14:50', '15:08', 53, 58, 2, na='Vsetín', nb='Střelná', ka=dict(core_to=HL, notvia=[VS_]), kb=dict(notvia=[VS_])),
+ two('101 rychlík', 120, DT, SJ, '14:50', '15:26', 521, 526, 1, 'Horní Lideč, u železniční stanice ' + tt('15:15', 120) + ' towards Střelná, ' + tt('15:33', 120) + ' towards Vsetín.', na='Vsetín', nb='Střelná', ka=dict(core_to=HL, notvia=[VS_, 'Lidečko, pila']), kb=dict(notvia=[VS_, 'Lidečko, pila'])),
+ two('101 Střelná', 60, DT, SJ, '15:05', '15:05', 53, 58, 2, na='Vsetín', nb='Střelná', ka=dict(core_to=HL, via=['Lidečko, pila'], notvia=[VS_]), kb=dict(via=['Lidečko, pila'], notvia=[VS_])),
  sim('101 + 641', 480, 'The real departures, every 480 (the Jasenice rows every 240), 1 bus: Valašská Senice 12:35 and 15:40 as 101 to Vsetín, 53 minutes; Vsetín 13:30 and 17:30 as 641 to Jasenice, XV, 10 minutes; Jasenice, XV 14:08 and 18:08 as 641 to Vsetín, 11 minutes; Vsetín 14:30 and 18:25 as 101 to Valašská Senice, 55 minutes. '
      'Passengers stay on at Vsetín but for the 15:40: that bus waits there for the 17:30.',
      X(VS_, DT, ['12:35', '15:40'], sp=24, note='on as 641'), as_line('641', X, DT, XV, ['13:30', '17:30'], sp=74), as_line('641', X, XV, DT, ['14:08', '18:08'], sp=73, note='on as 101'), X(DT, VS_, ['14:30', '18:25'], sp=21)), anchor='15:00')
@@ -375,7 +379,7 @@ line(CUR, [PS, 'Velké Karlovice, Tísňavy, točna', SO, 'Velké Karlovice, Plu
 # ------------------------------------------------------------------------------------------------ ČSAD BUS Uherské Hradiště, coach
 CUR = '100'; VKA = 'Valašské Klobouky, autobusová stanice'
 line(CUR, [DT, HL, 'Študlov, točna', VKA],
- 'Vsetín – Horní Lideč – Študlov – Valašské Klobouky, a few trips a day, one each way between 12:00 and 20:00. This timetable runs until 12 June 2027 because of the closed railway (card of 101); the next one has the same two afternoon buses. The 16:30 from Valašské Klobouky runs on at Vsetín as 641 to Jasenice (17:30); here that trip is on 101 + 641 and everyone changes.',
+ 'Vsetín – Horní Lideč – Študlov – Valašské Klobouky, a few trips a day, one each way between 12:00 and 20:00. Until 12 June 2027 buses replace the S2 trains between Vsetín and Horní Lideč (card of 101). The timetable is read again then; the next one has the same two afternoon buses. The 16:30 from Valašské Klobouky runs on at Vsetín as 641 to Jasenice (17:30); here that trip is on 101 + 641 and everyone changes.',
  exact('100', DT, VKA, '14:45', '16:30', 8, 11, 1, na='Vsetín', nb='Valašské Klobouky'))
 CUR = '102'; FP = 'Francova Lhota, Pulčín'
 _h, _v = trip(8), trip(6)                                 # Pulčín 13:35 - Horní Lideč 13:49 and Horní Lideč 12:31 - Študlov - Valašské Klobouky 13:00
@@ -386,7 +390,7 @@ line(CUR, [FP, HL, 'Študlov, točna', VKA],
      I(VKA, FP, '14:40', 5), dict(leg(FP, HL, '15:35', sp=8, core_to=HL, lay=2), to=S(VKA), stops=_h['S'] + _v['S'][1:], rt=44)), anchor='14:30')
 CUR = '502'; LK, HLZ = 'Lačnov, Kozinec', 'Horní Lideč, železniční stanice'
 line(CUR, [LK, HLZ, VKA],
- 'Lačnov – Horní Lideč, about every hour; 3 of the 7 buses from Lačnov go on to Valašské Klobouky, 2 of the 7 back come from there. Simplified: every hour, the whole way. The 14:32 from Valašské Klobouky is the 504 from Sidonie running on; here everyone changes. This timetable runs until 12 June 2027 because of the closed railway (card of 101); the next one has as many buses, four of the afternoon ones 2 to 14 minutes earlier or later.',
+ 'Lačnov – Horní Lideč, about every hour; 3 of the 7 buses from Lačnov go on to Valašské Klobouky, 2 of the 7 back come from there. Simplified: every hour, the whole way. The 14:32 from Valašské Klobouky is the 504 from Sidonie running on; here everyone changes. Until 12 June 2027 buses replace the S2 trains between Vsetín and Horní Lideč (card of 101). The timetable is read again then; the next one has as many buses, four of the afternoon ones 2 to 14 minutes earlier or later.',
  two('502', 60, LK, VKA, '14:04', '14:37', 28, 11, 1, 'Horní Lideč towards Lačnov ' + tt('14:50', 60) + '.', na='Lačnov', nb='Valašské Klobouky', ka=dict(core_to=HLZ)), anchor='15:00')
 CUR = '001101'
 line(CUR, [DT, HL, SJ],

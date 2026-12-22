@@ -192,15 +192,15 @@ Published 22 Dec 2026, whole kraj in one go: designer, independent review and co
 
 ### Zlínský: 5 sheets
 Published 22 Dec 2026, whole kraj in one go: designer, independent review and confirmation per page and for the trains, a kraj-wide check (`audit/kraj_check.py`, `village_check.py`, `spacing_check.py`, `double_check.py`) and one fresh reader over
-all five pages. 401 of the 456 trolleybuses and buses were recorded or seen on their own line; none is on two lines (`registers/ZLK/roster.py`).
+all five pages. 403 of the 461 trolleybuses and buses were recorded or seen on their own line; none is on two lines (`registers/ZLK/roster.py`).
 
 | Sheet | Cards | Simutrans lines | Vehicles | Built | State |
 |---|---:|---:|---|---|---|
 | Zlín · Otrokovice (city) | 25 | 29 | 52 trolleybuses, 26 buses | – | published |
-| Zlínsko | 57 | 75 | 113 buses, 25 of them coaches; 1 train card | – | published |
+| Zlínsko | 58 | 77 | 117 buses, 25 of them coaches; 1 train card | – | published |
 | Kroměřížsko | 41 | 59 | 75 buses, 1 of them a coach; 3 train cards | – | published |
 | Uherskohradišťsko | 56 | 66 | 87 buses, 4 of them coaches; 8 train cards | R18 and R18 Luhačovice | published |
-| Vsetínsko · Valašsko | 58 | 78 | 103 buses; 5 train cards | Ex2 cards read theirs from Trains: long distance | published |
+| Vsetínsko · Valašsko | 61 | 79 | 104 buses; 8 train cards | Ex2 cards read theirs from Trains: long distance | published |
 
 - **380 + 811** (Brno – Kroměříž – Zlín – Vsetín) stands on Zlínsko with its four coaches (7Z9 6869, 4Z3 1951, 4Z3 1950, 2Z6 1844); Brno: buses points there (version 5).
 - Licences shared with Olomoucký: the 940s, 950 and 931 – 933 (each kraj types its own licence), 308 and coach 940831 on Olomoucko.

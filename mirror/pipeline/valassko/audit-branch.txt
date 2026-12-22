@@ -1,4 +1,4 @@
-======== valassko 24 legs read at a midpoint
+======== valassko 25 legs read at a midpoint
 [ok] 601 Červenka: Trávníky, točna -> Červenka (knot Vsetín, TES)
       afternoon trips {'term': 2, 'path': 1}; window slots [('15:12', 'term', 'Vsetín, Trávníky, točna'), ('16:12', 'path', 'Vsetín, TES')]
 [ok] 601 Červenka: Červenka -> Trávníky, točna (core_to Vsetín, TES)
@@ -37,8 +37,10 @@
 [SLOT-BRANCH] 631: autobusová stanice -> autobusová stanice (core_to Branky, náves)
       afternoon trips {'term': 3, 'path': 1, 'branch': 2}; window slots [('15:05', 'empty', ''), ('16:05', 'branch', 'Loučka, Lázy, obecní úřad')]
       ends off the path: {'branch: Loučka, Lázy, obecní úřad': 2}
+[ok] 101 rychlík: dopravní terminál -> Jednota (core_to Horní Lideč, u železniční stanice)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('14:50', 'empty', '')]
 [ok] 101 Střelná: dopravní terminál -> Jednota (core_to Horní Lideč, u železniční stanice)
-      afternoon trips {'term': 3, 'path': 3}; window slots [('14:50', 'term', 'Střelná, Jednota'), ('15:50', 'empty', '')]
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:05', 'empty', ''), ('16:05', 'empty', '')]
 [ok] 140 Hošťálková: dopravní terminál -> Pod horou (core_to Hošťálková, tělocvična)
       afternoon trips {'path': 2, 'term': 4}; window slots [('15:10', 'term', 'Hošťálková, Pod horou'), ('16:10', 'term', 'Hošťálková, Pod horou')]
 [BRANCH] 640: dopravní terminál -> Leskové, Pod Javorem (core_to Halenkov, střed)

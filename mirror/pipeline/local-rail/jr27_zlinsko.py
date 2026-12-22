@@ -209,6 +209,7 @@ _page = base.page
 def page(lines, **kw):
     h = _page(lines, **kw)
     h = h.replace('departures every 120 min, so 1 vehicles', 'departures every 120 min, so 1 vehicle')
+    h = h.replace('<p class="small muted">Real workday trains. </p>', '')  # the works states of S2 name their trains in a note
     return re.sub(r'(<b>Stations:</b> )(.+?), and back; then \2, and back; and so on\.', r'\1\2, then the same back.', h)
 
 
@@ -440,6 +441,7 @@ def main(mod, page_id):
     for L, x in zip(mod.LINES, lines):
         t = k.chg_text(L, x)
         if t:
+            t = L['game'].get('when', '') + t  # a card for a later date says so first (S2 during the closure)
             x['L']['notes'] = L['notes'] = L['notes'] + [t]
             chg[L['id']] = {'line': L['name'], 'text': t}
     chg.update(getattr(mod, 'MOVED_CHANGES', {}))

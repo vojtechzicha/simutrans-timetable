@@ -3,7 +3,6 @@ _H = lambda t: '%d:%02d' % (t // 60 % 24, t % 60)
 UH_, CITY = 'Uherskohradišťsko', 'Zlín · Otrokovice'
 c['lines'] = LINES
 c['unmodelled'] = {
- '592': 'Horní Lideč – Valašské Klobouky – Brumov-Bylnice: buses instead of the S2 trains during works, until 8 February 2027. The trains stay in the game.',
  '823952': 'Coach Zlín 8:00 – Fryšták – Holešov – Hulín – Vyškov – Brno, one way, Monday–Friday (back only on Saturday and Sunday evening). The 8:05 of 823955 runs between the same ends.'}
 CUR = '165'
 c['coverage_exceptions'] = {
@@ -19,7 +18,8 @@ c['coverage_exceptions'] = {
 c['network_state'] = [
  ['in', 'Timetables valid from 13 December 2026', 'Every line runs its regular timetable, except 501.'],
  ['out', '442 and 443 Zlín – Fryšták – Lukov, diversion until 28 February 2027', 'The regular timetables are modelled. Until 28 February the buses go round by Fryšták, Dolní Ves instead of Fryšták, náměstí.'],
- ['in', '501 Valašské Klobouky – Valašská Senice, timetable valid until 12 June 2027', 'The diversion timetable is modelled.']]
+ ['in', '501 Valašské Klobouky – Valašská Senice, timetable valid until 12 June 2027', 'The diversion timetable is modelled.'],
+ ['in', '592 Horní Lideč – Brumov-Bylnice, instead of the S2 trains until 8 February 2027', 'Typed. After that day the line ends and the trains run to Horní Lideč again.']]
 
 # To check: one entry per card: label, the public lines counted, the card's interval lines, a hand sentence
 CHECKS = [
@@ -34,7 +34,7 @@ CHECKS = [
  ('192', ['192'], ['192', '192 Kelníky'], ''), ('190, 520 and 521', ['190', '520', '521'], ['190 + 520', '521 + 190', '520'], 'The real 14:30 and 15:20 from Zlín go straight to Uherský Brod, not through Luhačovice, and the real buses of 521 from Luhačovice end at Újezd.'), ('535 and 505', ['535', '505'], ['535 + 505', '535 Luhačovice', '505'], ''),
  ('525, 515 and 193', ['525', '515', '193'], ['525 + 193', '515 + 525', '193 Kochavec', '193 Hostětín'], 'The real 13:15 from Slavičín to Dolní Lhota has no slot.'),
  ('410 and 532', ['410', '532'], ['410', '410 + 532', '532', '532 + 410'], ''), ('411', ['411'], ['411'], ''), ('522', ['522'], ['522', '522 Řetechov', '522 Valaška'], ''), ('122', ['122'], ['122'], ''),
- ('510', ['510'], ['510'], ''), ('503 + 511', ['503', '511'], ['503 + 511'], ''), ('504', ['504'], ['504'], ''), ('506', ['506'], ['506', '506 + 523'], ''),
+ ('510', ['510'], ['510'], ''), ('503 + 511', ['503', '511'], ['503 + 511'], ''), ('504', ['504'], ['504'], ''), ('592', ['592'], ['592', '592 Bylnice'], ''), ('506', ['506'], ['506', '506 + 523'], ''),
  ('523', ['523'], ['523', '523 Divnice'], 'The school bus Slavičín, ZŠ Vlára 12:40 – Nevšová and back is not typed; 535 stops at both.'), ('516', ['516'], ['516'], ''),
  ('001735', ['001735'], ['001735'], ''), ('822990 and 824990', ['822990', '824990'], ['822990', '824990'], 'Valašské Klobouky – Brno is typed at 176 minutes; at the pace of the real 9:50 (185 minutes) 824990 needs 4 coaches.')]
 def cover(tr):

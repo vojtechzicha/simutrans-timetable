@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 152; ok 85, EMPTY 66, MORE 0, FEWER 1; failing legs FIXABLE 60, IRREGULAR 7. (-) = window slot without a real departure within 3 min.
+Timed legs: 156; ok 89, EMPTY 66, MORE 0, FEWER 1; failing legs FIXABLE 60, IRREGULAR 7. (-) = window slot without a real departure within 3 min.
 
-## zlinsko: 152 timed legs, 85 ok, 66 EMPTY, 0 MORE, 1 FEWER (0 auto, 152 hand); failing: 60 FIXABLE, 7 IRREGULAR
+## zlinsko: 156 timed legs, 89 ok, 66 EMPTY, 0 MORE, 1 FEWER (0 auto, 156 hand); failing: 60 FIXABLE, 7 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|

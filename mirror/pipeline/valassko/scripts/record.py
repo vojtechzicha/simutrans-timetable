@@ -7,7 +7,7 @@ import collections, csv, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); PIPE = os.path.dirname(ROOT)
 sys.argv = sys.argv[:1]; os.environ['ODIS_BASE'] = ROOT; sys.path.insert(0, os.path.join(PIPE, 'odis-regional-hko', 'scripts')); sys.path.insert(0, os.path.join(ROOT, 'authoring'))
 import lib
-from record_1222 import LEFT, WHY, HAND, LINKS, RUNON, DROPPED_STOPS, AUDITS, DATED
+from record_1222 import LEFT, WHY, HAND, LINKS, RUNON, DROPPED_STOPS, AUDITS, DATED, RUN_AS
 hm = lambda t: '%d:%02d' % (t // 60 % 24, t % 60); IN = lambda m: 720 <= m < 1200
 SC = json.load(open(os.path.join(ROOT, 'data', 'derived', 'schedule.json'), encoding='utf-8')); COV = SC.pop('_coverage'); T = lib.load('trips.json'); CL = lib.load('line_class.json')
 CF = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8')); LAB = CF['line_labels']; lab = lambda L: LAB.get(L, L)
@@ -32,7 +32,7 @@ def match(t):
     """the typed row that stands for a real trip: its own number, the longest shared road in running order, then the nearest slot"""
     best = None
     for r in R:
-        if t['L'] not in r['ls']: continue
+        if t['L'] not in r['ls'] or RUN_AS.get((t['L'], t['sp']), r['name']) != r['name']: continue
         st = r['st']; com = []; k = 0
         for i, s in enumerate(t['S']):
             if s in st[k:]: j = st.index(s, k); com.append((i, j)); k = j + 1
