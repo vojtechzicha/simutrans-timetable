@@ -48,7 +48,6 @@ the wait gets 3 min or more shorter, no bus is added, every turn keeps 2 min and
 | 712 | 32 / 4 -> 38 / 10 | Třinec, bus station - Oldřichovice | 23.5 | 23.7 | 19.5 |
 | | | Oldřichovice - Třinec, bus station | 21.2 | 19.2 | 16.1 |
 | 783 Písečná | back 44 -> 49 | Jablunkov, Žihla - Návsí | 22.7 | 23.0 | 19.7 |
-| 732 + 783 | Třinec to Jablunkov 4 -> about 34 | Třinec, bus station - Jablunkov | 18.7 | 11.1 | 10.8 |
 
 712 one minute later would leave the Třinec bus station together with 701 eight times. 783 Písečná: only the way back, by five minutes; 12 would make
 the wait 12 min but is 20 min away from its own real departures on average.
@@ -151,7 +150,7 @@ two directions the other way round, so 783's two columns mix them). 365, 371 and
 | 776 | – | 776: 480, 1+1, 1 = 1 | 1 / 1 | 1 / 1 | – |
 | 781 | 781: 120, 2+2, 2; 781 Hrčava: 180, 1+1, 1 = 3 | 781: 60, 1+1, 1; 781 Hrčava: 480, 3+3, 2 = 3 | 10 / 10 | 11 / 11 | 2 |
 | 782 | 782: 480, 1+1+0, 1 = 1 | 782: 480, 1+1+0, 1 = 1 | 1 / 1 | 1 / 1 | – |
-| 783 | 783: 180, 3+3, 3; 783 Písečná: 90, 1+1, 1; 783 Ski areál: 480, 1+0, 1 = 5 | 783: 60, 1+1, 3; 783 Návsí: 60, 1+1, 1; 783 Písečná: 60, 1+1, 1; 783 Ski areál: 480, 1+1+1+0, 1 = 6 | 23 / 25 | 50 / 51 | 13 |
+| 783 | 783: 180, 3+3, 3; 783 Písečná: 90, 1+1, 1; 783 Ski areál: 480, 1+0, 1 = 5 | 783: 60, 1+1, 3; 783 Návsí: 60, 1+1, 1; 783 Písečná: 60, 1+1, 1; 783 Ski areál: 480, 1+1+1+0, 1 = 6 | 23 / 25 | 50 / 51 | 12 |
 | 784 | 784: 180, 2+2, 2 = 2 | 784: 60, 1+1, 2 = 2 | 8 / 8 | 8 / 8 | – |
 | 786 | 786: 480, 1+1, 2 = 2 | 786: 480, 1+1, 2; 786 + 787: 480, 1+0+1+1, 1 = 3 | 1 / 3 | 1 / 3 | – |
 | 787 | 787: 240, 1+1, 1; 787 Košařiska: 480, 3+3, 2 = 3 | 787: 60, 1+1, 2; 787 Košařiska: 60, 1+1, 1 = 3 | 14 / 11 | 18 / 16 | 8 |
@@ -168,8 +167,10 @@ A run-on ("bez přestupu") is one Simutrans line where it is regular, where one 
 (the owner's guideline of 22 Dec); otherwise both trips are typed on their own lines and the link is named on both cards.
 - **348 + 349:** 348 -> 349 at Bílá, zámeček 13:08, 15:26, 16:36, 19:06 and 349 -> 348 at 12:01, 16:06, 17:06, 20:02: regular both ways. Every 60, two rows, two buses (three and one before).
 - **732 + 783** (Třinec, bus station): Havířov 16:27 -> Jablunkov 18:07 and Jablunkov 11:57, 12:57, 19:02 -> Havířov in the afternoon, three more from Havířov in the morning. 732 every 30 is two
-  hourly lines now: the one from Havířov at :27 runs on to Jablunkov and takes over the short trips of 783 (from Jablunkov at :32, as four real ones); 732 alone keeps :35 from Třinec and :57 from
-  Havířov. No minute of 732 moved except Třinec - Havířov on the joined line, about :58 instead of :05 (real 13:00, 15:00); no two buses leave together. 7 buses for both, 6 before.
+  hourly lines now: the one from Havířov at :57 runs on to Jablunkov and takes over the short trips of 783; 732 alone leaves Třinec at :35 and Havířov at :27. The joined bus passes Třinec at about :03 both
+  ways, as 732 and 783 did apart (:05). From Jablunkov at :38: the real through trips are 19-24 min away, the real short ones (:32) 6 min; the 16:27 from Havířov is 30 min away. With Havířov at :27 it would
+  be exact, but then the bus rides from Třinec to Jablunkov with 784 (:31) eight times of eight, and with 764 and 787. Turns after the longest run (98 min, 66 + 32): 3 min at Jablunkov, 51 at Havířov.
+  7 buses for both, 6 before.
 - **341 + 346** (Frýdlant, zahradnictví 14:17): 341 back and the loop by Nová Dědina, every 90, one bus. The 14:00 is the real link; at 12:30, 17:00 and 18:30 a real 341 and a real loop leave within
   a few minutes of each other too, only the 15:30 has no real 341. The loop the other way round is 346 Paseky, 13:50 and 15:24, one bus. Two buses, as before.
 - **340 + 351** (Revoluční 15:00): the only 340 from Ostrava, and the only afternoon bus from Kunčice to Frýdek and Morávka; 351 has no slot near 15:00.
@@ -184,7 +185,7 @@ A run-on ("bez přestupu") is one Simutrans line where it is regular, where one 
 - **Typed apart, change there:** 340 -> 348 (14:53), 348 -> 340 (15:06), 344 -> 348 (13:43), 352 -> 351 (18:00), 745 -> 739 (13:55), 750 -> 745 (15:36), 769 -> 763
   (15:06), 752 -> 783 (14:05, 16:20), 651 -> 985 (14:42), 703 -> 702 (12:40), 704 -> 702 (18:20). The second trip has
   a slot within 15 min, except the 14:42 of 985 (next 15:37), the 18:00 of 351 (change at the bus station to the 17:43 from Ostrava) and the 18:20 of 702, a hop of 4 min that is only named.
-- **Why these stay apart:** 752 -> 783: a line of its own would leave Třinec together with 783 (14:05 five minutes after the Ski areál bus, 16:20 in the same minute as 783 to Bukovec). 340 -> 348: the
+- **Why these stay apart:** 752 -> 783: a line of its own would leave Třinec together with a typed bus both times, the 14:05 with 732 + 783 and the 16:20 with 783 to Bukovec. 340 -> 348: the
   14:53 from Frýdlant is a slot of 348 + 349, so two buses would leave together; the 348 -> 340 alone would be a line one way with a bus of its own. 344 + 348 as whole lines: 15 through trips every
   afternoon where really one runs, and three line numbers on one bus.
 - `authoring/through_trips.py` also finds links whose trip number no longer runs: the export still sends five trips of 732 on to spoj 2-10 of 783, which are 102-114 since 13 Dec
@@ -204,7 +205,7 @@ same operator, or extra ones.
 ## Checks
 - `kraj/tfj_check.py`: 94 cards, 266 rows, 255 stop lists compared with `tfj_stops.json` (each row's stops, first to last, in the printed order), values as in the state, buses as in
   `registers/MSK`: all good.
-  1191 real trips 12:00-20:00, 201 with no slot within 10 min, each named on its page. A slot counts as used only by a trip that runs its direction and road. Fewer typed than real by the strict
+  1191 real trips 12:00-20:00, 200 with no slot within 10 min, each named on its page. A slot counts as used only by a trip that runs its direction and road. Fewer typed than real by the strict
   count, all of them hops or part rounds named there: 302 (Baška trips), 304, 313, 341 (Pržno - Beskyd), 345, 351 (Raškovice 12:32), 709 and 710 (shift end: several buses within minutes), 715 (two
   part rounds), 725 (counting only), 772, 788.
 - `kraj/tfj_stops.py`: every stop these lines serve 13:00-19:00 is on a stop list. Stops that lose a direction are listed on the page ("Stops served one way only"). Not on these
@@ -213,7 +214,7 @@ same operator, or extra ones.
   (cemetery: on 724), 980 (Paskov: on 351, and on 985 towards Ostrava; towards Frýdek-Místek 14 real buses and 11 typed, named under To check).
 - `audit/simplify_check.py` (against the 12 Dec state): LIMIT 0; SWITCH lists the eleven joined lines above; THIN: 304, 313, 345 (12 typed for 13, one of them a hop), 788, 346, 348, 349 and 732 (joined trips,
   not read by the audit), 365 and 662 (other pages).
-- Step 4 (`audit/step4_regional.py`): 255 timed legs, 132 ok, 112 EMPTY, 11 FEWER. The failing legs are the plain intervals: a slot without a real departure within 3 min is what rule 2 accepts;
+- Step 4 (`audit/step4_regional.py`): 255 timed legs, 132 ok, 113 EMPTY, 10 FEWER. The failing legs are the plain intervals: a slot without a real departure within 3 min is what rule 2 accepts;
   each is on its page under To check with its hours.
 - Branch check: three flags. 347 (evening trips end at Tomis, two stops short), 787 and 787 Košařiska (some trips end at the Bystřice station or run on to Třinec): short variants on
   the line's road, named.

@@ -14,7 +14,7 @@ Timetable of Tue 15 Dec 2026 (JDF export of 11 Dec, diversion versions first). N
 ## Result
 73 cards, 107 Simutrans lines, 144 buses (12 Dec: 61 bus cards, 72 lines, 107 buses, with 13 numbers left out). The buses come from the handout for the whole kraj
 (`../registers/MSK/<date>/roster.json`, read by `authoring/vehicles.py`): one bus on one line, all with a pak128 object.
-Real trips 12:00-20:00: 793; typed departures 985. 406 real trips have a departure within 3 minutes (12 Dec: 325), 387 have none
+Real trips 12:00-20:00: 793; typed departures 985. 407 real trips have a departure within 3 minutes (12 Dec: 325), 386 have none
 because their line runs at even intervals. Departures per stop, all numbers together: 701 of 706 stops have at least as many as in reality.
 No every-480 line has more than four slots a row. Rows over two only on through lines and where the bus goes back empty.
 
@@ -71,7 +71,7 @@ No every-480 line has more than four slots a row. Rows over two only on through 
 | 621 | 621 every 160: 2; 621 Ostrava every 120: 2 | 621 | 60 | 2 (2 timed) | 1 | 0 | :12 / :11 | 9/10 | 14/17 |
 |  |  | 621 Ostrava | 120 | 2 (2 timed) | 1 | 0 | 12:47 14:47 16:47 18:47 / 13:15 15:15 17:15 19:15 |  |  |
 |  |  | 621 Hyundai | 480 | 4 (2 timed) | 1 | 0 | 12:35 / T / 14:18 / T |  |  |
-| 927 | 927 every 360: 1 | 621 + 927 | 480 | 5 (2 timed) | 1 | 0 | 12:20 / T / 13:54 / T / E | 3/2 | 3/3 |
+| 927 | 927 every 360: 1 | 621 + 927 | 480 | 5 (3 timed) | 1 | 0 | 12:20 / T / 13:54 / 14:42 / E | 3/2 | 3/3 |
 |  |  | 621 + 927 Kopřivnice | 480 | 6 (5 timed) | 1 | 0 | 14:38 / 16:01 / 17:00 / 18:05 / 12:00 / E |  |  |
 | 698 | 698 every 120: 4 | 698 | 90 | 2 (2 timed) | 1 | 0 | 12:10 13:40 15:10 16:40 18:10 19:40 / 12:55 14:25 15:55 17:25 18:55 | 8/9 | 11/11 |
 |  |  | 698 Autopal | 90 | 2 (2 timed) | 1 | 0 | 13:10 14:40 16:10 17:40 19:10 / 12:22 13:52 15:22 16:52 18:22 19:52 |  |  |
@@ -136,7 +136,7 @@ T = the bus runs straight on, no time; E = empty run (its minutes are an estimat
 621 → Nošovice and back (12:35 / 13:18, 14:18 / 14:36): the works has no other line. 619 → 616 (13:25 / 14:15): both numbers run only every 480. 646 → 649 (14:30 / 15:08): 649 would have two buses for three.
 651 → 657 (14:20 / 14:30): the 651 to Kunčice church is not on the interval of any line.
 621 → 927 (12:11 / 13:01 and 14:45 / 16:01) and 927 → 621 (13:54 / 14:42): the only direct buses between Hranice and Frýdek-Místek or Ostrava in the afternoon, three of them, on two lines with the two buses 927 needed anyway (5 and 6 rows). On one line they would be 7 or more rows, and the evening buses of 927 would need a third bus.
-Two of them do not leave at the real minute, because an hourly 621 is there: Frýdek-Místek 12:20 for 12:11 (621 leaves at 12:11), so the bus passes Nový Jičín at the real 13:01; Ostrava 14:38 for 14:45 (from Místek on, 621 follows 10 minutes later instead of 3). 621 Ostrava leaves Nový Jičín at :47 instead of :37 for the same reason: the bus from Hranice passes at 14:35.
+Two of them do not leave at the real minute, because an hourly 621 is there: Frýdek-Místek 12:20 for 12:11 (621 leaves at 12:11), so the bus passes Nový Jičín at the real 13:01; Ostrava 14:38 for 14:45 (from Místek on, 621 follows 10 minutes later instead of 3). The bus from Hranice leaves Nový Jičín at the real 14:42. 621 Ostrava leaves at :47 instead of :37 for the same reason: at 14:37 the two would be 2 minutes apart at Příbor; at 14:47 they are 5 apart in Nový Jičín, about 10 at Příbor and 13 or more from Místek on.
 651 → 985 (14:22 / 14:42): the bus of 651 stands idle at Frenštát then; it comes back as the real 16:03 of 985. Four rows, all at the real minutes, no bus. The nearest 985 departures of the Frýdecko · Těšínsko page are half an hour away.
 660 → 635 (14:16 / 14:25) keeps only its 660 half as a line (660 Horečky: Horečky and Papratná have only this bus and the 13:04 back): 635 every 90 types the 14:25 and the 15:28 itself.
 
@@ -223,7 +223,7 @@ Mean wait of a passenger who comes at any minute 12:00-20:00, all lines of the r
 - **Coverage**: every stop of 13:00-19:00 is on a line of this page or, for 39 stops, on one of the Opavsko · Hlučínsko and Frýdecko · Těšínsko pages (read from their present schedules).
 - **Both directions** (`../audit/thin_both.py novojicinsko`): one flag. 620 between Mankovice, Tatra and kafilerie (2 trips each way): 615 runs there every hour.
 - **Near-doubles** (a trip typed on an every-480 line within 5 minutes of the same number's interval line): 374 at 14:10 (373 + 374, a link that stays), 632 at 12:55 and 12:58 (two real buses), 653 at 13:10 (its own end).
-- **Step 4** (`audit-step4.md`): Timed legs: 209; ok 58, EMPTY 141, MORE 0, FEWER 10; failing legs FIXABLE 140, IRREGULAR 11. EMPTY are the interval rows (the window is 12:00-20:00, longer than most lines' own span) and the rows whose trip starts at a later stop; FEWER are the one-trip rows of
+- **Step 4** (`audit-step4.md`): Timed legs: 210; ok 59, EMPTY 141, MORE 0, FEWER 10; failing legs FIXABLE 140, IRREGULAR 11. EMPTY are the interval rows (the window is 12:00-20:00, longer than most lines' own span) and the rows whose trip starts at a later stop; FEWER are the one-trip rows of
   through lines, whose other trips are on the number's own line. Explained by the rules above, not changed.
 - **Passing check** (`audit-passing.txt`): a trip counts as off the pattern when no slot passes within 3 minutes, so interval lines are flagged. Verdict per flag of 12 Dec and of today: departures 12:00-20:00 of the number at the flagged stop.
 
@@ -243,7 +243,6 @@ Mean wait of a passenger who comes at any minute 12:00-20:00, all lines of the r
 | 615 | EACH WAY | EACH WAY | Odry, autobusová stanice | 9 / 6 | 8 / 12 | FEWER |
 | 618 | - | EACH WAY | Suchdol n.Odrou, škola | 5 / 6 | 8 / 8 | as many or more |
 | 620 | EACH WAY | EACH WAY | Suchdol n.Odrou, železniční stanice | 7 / 7 | 8 / 8 | as many or more |
-| 621 | ONE WAY | ONE WAY | Příbor, Šibeňák | 9 / 7 | 14 / 15 | as many or more |
 | 625 | ONE WAY | EACH WAY | Bílovec, železniční stanice | 7 / 6 | 8 / 8 | as many or more |
 | 626 | EACH WAY | EACH WAY | Studénka, Butovice, transformátor | 5 / 5 | 5 / 5 | as many or more |
 | 628 | EACH WAY | ONE WAY | Jistebník, železniční stanice | 6 / 3 | 8 / 8 | as many or more |

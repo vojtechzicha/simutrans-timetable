@@ -215,8 +215,8 @@ def build():
          sim(L, '731 Darkov', 480, ('Svibice, Slovenská', 'Důl Darkov', '12:35'), ('Důl Darkov', 'Svibice, Slovenská', '14:09')))
     L = '732'
     HV = 'Havířov, Město, železniční stanice'
-    line(L, sim(L, '732 + 783', 60, (HV, 'Jablunkov, autobusová stanice', '12:27', dict(lines=['732+783'])), ('Jablunkov, autobusová stanice', HV, '12:32', dict(lines=['783+732'], rt=88))),
-         sim(L, '732', 60, (TR, HV, '12:35'), (HV, TR, '12:57')))
+    line(L, sim(L, '732 + 783', 60, (HV, 'Jablunkov, autobusová stanice', '12:57', dict(lines=['732+783'], rt=98)), ('Jablunkov, autobusová stanice', HV, '12:38', dict(lines=['783+732'], rt=88))),
+         sim(L, '732', 60, (TR, HV, '12:35'), (HV, TR, '12:27')))
     L = '733'
     line(L, sim(L, '733', 60, (CT, 'U Stonávky', '12:31'), ('U Stonávky', CT, '12:54')))
     L = '734'

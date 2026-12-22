@@ -132,7 +132,7 @@ CARDS = [
     dict(lic='000112', label='112', a='Ostrava', z='Kralupy', A=['1:40'], Z=['12:30'], op='NIKOLO', route='Kralupy nad Vltavou – Praha – Lvov – Zališčyky', ride=NORIDE),
     dict(lic='000138', label='138', a='Ostrava', z='Praha', A=['14:30'], Z=['12:30'], op='Shmahliuchenko', route='Bilhorod-Dnistrovskyj – Oděsa – Praha', ride=NORIDE),
     dict(lic='000167', label='167', a='Ostrava', z='Praha', A=['8:40'], Z=['14:30'], op='NIKOLO CZ', route='Záporoží – Lvov – Praha', ride=NORIDE),
-    dict(lic='000191', label='191', a='Ostrava', z='Praha', A=['1:10'], Z=['6:00'], op='Savchuk', route='Charkov – Kyjev – Warszawa – Praha', ride=NORIDE),
+    dict(lic='000191', label='191', a='Ostrava', z='Praha', A=['1:10'], Z=['6:00'], op='AGAT B.U.H.', route='Charkov – Kyjev – Warszawa – Praha', ride=NORIDE),
     dict(lic='000249', label='249', a='Ostrava', z='Brno', A=['1:55'], Z=['2:00'], op='STUDENT AGENCY (RegioJet)', route='Ostrava – Brno – Wien'),
     dict(lic='000281', label='281', a='Ostrava', z='Brno', A=['18:40'], Z=['23:45'], op='LIONTOUR', route='Charkov – Lvov – Brno', ride=NORIDE),
     dict(lic='000287', label='287', a='Ostrava', z='Praha', A=['16:30'], Z=['22:10'], op='NIKOLO CZ', route='Charkov – Kyjev – Praha', ride=NORIDE),
@@ -153,6 +153,7 @@ mn = lambda s: int(s.split(':')[0]) * 60 + int(s.split(':')[1])
 def andlist(xs): xs = list(xs); return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
 def days_text(ds): ds = sorted(ds); return 'every day' if len(ds) == 7 else andlist(WD[d] for d in ds)
 LINE = {l['lic'][0]: l for l in COACH}
+LINE['000191'] = dict(LINE['000191'], op='AGAT B.U.H.')      # the carrier of the licence in the timetable; the list has the second one (checked for all 16 lines, 22 Dec 2026)
 
 # ---- the coaches: data/karvinsko_coaches.txt (its head names the columns), else a plain one the game has
 REC = collections.defaultdict(list)

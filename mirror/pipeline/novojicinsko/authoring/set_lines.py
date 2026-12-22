@@ -305,8 +305,8 @@ line(CUR, [NJ, 'Příbor, Tatra', FM, NR],
 CUR = '927'; PSK = 'Příbor, u škol'
 line(CUR, [KZS, PSK, NJ, HR],
  'Kopřivnice – Příbor – Nový Jičín – Hranice, and one round by Polom, which has no other bus here. Three buses run through between 621 and 927, and passengers stay on at Nový Jičín: from Frýdek-Místek at 12:20 and from Ostrava at 14:38 to Hranice, and from Hranice at 13:54 to Ostrava. The timetable with the road works, used here, runs to 30 Apr 2027.',
- sim('621 + 927', 480, 'From Frýdek-Místek as 621, straight on by Polom to Hranice as 927, and back through Nový Jičín to Ostrava. The hourly 621 leaves Frýdek-Místek at the real 12:11; this bus leaves at 12:20 and passes Nový Jičín at the real 13:01.',
-     R(FM, NJ, '12:20', line='621', road='12:11', rt=41, say='the real 12:11'), T('927', NJ, HR, '13:01'), R(HR, NJ, '13:54', road='13:54'), T('621', NJ, NR, '14:42'), E(NR, FM, 30)),
+ sim('621 + 927', 480, 'From Frýdek-Místek as 621, straight on by Polom to Hranice as 927, and back through Nový Jičín to Ostrava; it waits there seven minutes, and passengers stay on. The hourly 621 leaves Frýdek-Místek at the real 12:11; this bus leaves at 12:20 and passes Nový Jičín at the real 13:01.',
+     R(FM, NJ, '12:20', line='621', road='12:11', rt=41, say='the real 12:11'), T('927', NJ, HR, '13:01'), R(HR, NJ, '13:54', road='13:54'), R(NJ, NR, '14:42', line='621', road='14:42'), E(NR, FM, 30)),
  sim('621 + 927 Kopřivnice', 480, 'From Ostrava as 621; it waits at Nový Jičín, passengers stay on, and goes on to Hranice as 927. The real bus leaves Ostrava at 14:45; here it leaves at 14:38 and stays ten minutes ahead of the hourly 621 from Místek on. Then the evening buses of 927 to Kopřivnice and back. The real 18:14 starts at Příbor, u škol; here the bus starts at Kopřivnice station.',
      R(NR, NJ, '14:38', line='621', road='14:45', rt=64, say='the real 14:45'), R(NJ, HR, '16:01', road='16:01'), R(HR, KZS, '17:00', road='17:00'), R(KZS, HR, '18:14', knot=PSK, knot_rt=9, rt=59, stops=[KZS] + seg('927', PSK, HR, '18:14')[0]),
      R(HR, KZS, '20:00', road='20:00'), E(KZS, NR, 45)))

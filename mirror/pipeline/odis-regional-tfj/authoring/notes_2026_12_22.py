@@ -59,7 +59,7 @@ NOTES = {
  '725': 'Works bus station – Nová Tovární, one round.',
  '730': 'Express Havířov – Český Těšín – Třinec – Jablunkov: 14:35 from Havířov; the other way is the real 6:30 from Jablunkov.',
  '731': 'Český Těšín – Stanislavice – Albrechtice, one round. 731 Darkov is the miners’ shift bus from Svibice.',
- '732': 'Třinec – Český Těšín – Těrlicko – Havířov every 30. 732 + 783: every other bus runs on from Třinec as 783 to Jablunkov without a change of bus, and comes back the same way. In reality the 16:27 from Havířov and the 11:57, 12:57 and 19:02 from Jablunkov do so. After 15:00 the real trips end at Podlesí, Těšínská, four stops short, and run hourly. The short trips Třinec – Český Těšín are part of it.',
+ '732': 'Třinec – Český Těšín – Těrlicko – Havířov every 30. 732 + 783: every other bus runs on from Třinec as 783 to Jablunkov without a change of bus, and comes back the same way. In reality only four afternoon buses do so, the 16:27 from Havířov and the 11:57, 12:57 and 19:02 from Jablunkov; here it is every hour, up to half an hour from those. After 15:00 the real trips end at Podlesí, Těšínská, four stops short, and run hourly. The short trips Třinec – Český Těšín are part of it.',
  '733': 'Český Těšín – Mosty – Koňakov – Těrlicko, U Stonávky.',
  '734': 'Short trips Český Těšín – Baliny – Třinec.',
  '735': 'Český Těšín – Třanovice – Těrlicko every hour. 735 Třinec: one round that starts in Třinec by Konská, PZ. 735 + 751: the 14:08 from Podlesí runs on from Třanovice as 751 to Střítež without a change of bus.',
@@ -88,7 +88,7 @@ NOTES = {
  '776': 'Hyundai shift bus from Jablunkov by Třinec.',
  '781': 'Návsí station – Jablunkov – Mosty u Jablunkova, Šance every hour. 781 Hrčava: Třinec – Mosty – Hrčava, three rounds.',
  '782': 'Návsí station – Jablunkov, Radvanov, one round; the bus runs back to Návsí empty.',
- '783': 'Třinec – Jablunkov – Písek – Bukovec every hour. The short trips Třinec – Jablunkov are on 732 + 783, which runs on from Třinec as 732 to Havířov without a change of bus, every hour; in reality the 11:57, 12:57 and 19:02 from Jablunkov and the 16:27 from Havířov do so (card 732). 783 Návsí and 783 Písečná: from the Návsí station to Bukovec and to Písečná. 783 Ski areál: one bus, from Bukovec by Hraniční přechod to Třinec, to the Ski areál and back to Jablunkov. The real 14:05 and 16:20 from Třinec come from Místek as 752 without a change of bus; here change at Třinec.',
+ '783': 'Třinec – Jablunkov – Písek – Bukovec every hour. The short trips Třinec – Jablunkov are on 732 + 783, which runs on from Třinec as 732 to Havířov without a change of bus. In reality only four afternoon buses do so, the 16:27 from Havířov and the 11:57, 12:57 and 19:02 from Jablunkov; here it is every hour, up to half an hour from those (card 732). 783 Návsí and 783 Písečná: from the Návsí station to Bukovec and to Písečná. 783 Ski areál: one bus, from Bukovec by Hraniční přechod to Třinec, to the Ski areál and back to Jablunkov. The real 14:05 and 16:20 from Třinec come from Místek as 752 without a change of bus; here change at Třinec.',
  '784': 'Třinec – Jablunkov – Dolní Lomná – Horní Lomná, Horní Přelač. Later than 14:31 the real trips run only to and from the Návsí station.',
  '786': 'Jablunkov – Bocanovice – Milíkov – Košařiska – Třinec, one round. 786 + 787: two small rounds from Jablunkov by Bocanovice, out as 786 and back as 787; on the first one passengers stay on.',
  '787': 'Třinec – Bystřice – Milíkov – Návsí – Jablunkov every hour. 787 Košařiska: Bystřice – Košařiska, Milíř. The real 14:30, 15:40 and 18:30 from Třinec reach Milíř without a change; here change at Bystřice. Some real trips run only part of the way.',
@@ -127,5 +127,5 @@ NOLINE = [
  '<a href="#l-786">786 → 787</a> at Jasení (14:48); <a href="#l-341">341 → 346</a> at Frýdlant, zahradnictví (14:17); <a href="#l-732">732 → 783</a> at Třinec (17:35) and 783 → 732 (12:35, 13:35, 19:35).',
  '<b>Two lines, change there:</b> <a href="#l-340">340 → 348</a> at Frýdlant (14:53) and 348 → 340 (15:06); <a href="#l-344">344 → 348</a> there (13:43; here 13:53); '
  '<a href="#l-352">352 → 351</a> at Frýdek, Revoluční (18:00; here at the bus station, to the 17:43 from Ostrava); <a href="#l-745">745 → 739</a> at Třanovice (13:55); '
- '<a href="#l-750">750 → 745</a> at Hnojník (15:36); <a href="#l-769">769 → 763</a> at Vendryně, školy (15:06); <a href="#l-752">752 → 783</a> at Třinec (14:05, here 14:20; 16:20); '
+ '<a href="#l-750">750 → 745</a> at Hnojník (15:36); <a href="#l-769">769 → 763</a> at Vendryně, školy (15:06); <a href="#l-752">752 → 783</a> at Třinec (14:05, 16:20); '
 ]
