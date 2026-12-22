@@ -64,6 +64,12 @@ Known refresh triggers:
   **31 Jan 2027** the diversion of the Uherské Hradiště town buses (Východ Větrná) ends. **9 Feb 2027** S2 runs Bylnice – Horní Lideč again ("S2 Bylnice 9 February – 12 June"), the 592 (Zlínsko) goes. **28 Feb 2027** 442 and 443 by Fryšták, náměstí again (typed that way already).
   **9 Apr 2027** Ex2 to Púchov again (its own change list). **30 Apr 2027** the detour of 950 to Hranice ends. **13 June 2027** the full S2 with more trains than before; 100, 101, 502 and 001101 get a new timetable, 101 rychlík ends: read all four anew.
 - **20 Jul 2027** the closure timetable of 523 Plzeň – Rožmitál (Příbramsko) ends: Plzeň :27 → :35, 78 → 70 minutes, and the stop at Hořehledy changes.
+- **Olomoucký** (22 Dec 2026): **from 1 Jan 2027** a new timetable of MHD Hranice (926001 – 926013, 926006, 927007) is due: read it and compare card by card. **June 2027** ask again whether Přerov – Nezamyslice closes (one source says July 2027, newer ones 2028).
+  **11 Aug – 30 Nov 2027** Olomouc – Blatec is closed: M1, M10 and R12 run differently, the pages keep the regular state. Until 11 Dec 2027 no train takes passengers at Věžky (the M2 trains still cross there).
+  Build order after any change: the sheet's `scripts/run.py --audits`, `registers/OLK/roster.py 2026-12-22` (hand-picked buses in `choice.json`, fixed ones in `pin.json`), `registers/OLK/page_extra.py 2026-12-22`, `kraj/new_spec.py <id> --force`, `kraj/build.py <id>`.
+- **Pardubický** (22 Dec 2026): **30 Apr 2027** 780 through Bítovany again (typed that way already; 702 stays on its detour until 30 April 2028, regular road typed). **31 May 2027** 901 through Nedošín and Kornice again. **30 June 2027** the detours of 703, 925 and 927 end: read all three anew.
+  **Autumn 2027:** works at Česká Třebová close its passenger station (December 2027 in the approved plan, June 2028 in newer sources): recheck in autumn 2027 the trains that call there (010, 017, 260, 270, R18, R19). DPMP publishes each day's vehicles, so a newer workday can replace the 13 chosen ones (`registers/PAK/2026-12-22`, then `roster.py`, `page_extra.py`, `kraj/new_spec.py`, `build.py`).
+- **S31** (Brno-venkov, with the shuttle Žďár – Nové Město): **1 March – 31 August 2027** buses Tišnov – Bystřice nad Pernštejnem, Nedvědice – Rožná until **1 November**: the works timetable was not published on 23 Dec 2026, read it when it is out.
 - New pak objects installed (stand-ins `≈` can become exact): re-run the fleet/render steps.
 
 ## Create a new sheet

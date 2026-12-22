@@ -367,7 +367,7 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - *Which one:* a stop that is in the save keeps the name it has there. Otherwise the page made later marks its own; a published page changes only with its next version, never just for this.
   - *Not any more in new text:* `(okres …)` behind a name. Existing ones stay until their card changes anyway, because a changed name turns a built card amber.
 - **Real minutes come before even spacing (owner, 23 Dec 2026, told by the session IDPK).** Before a line is moved because it leaves together with another, count whether the real buses or trams do so too. Where they really bunch (Plzeň trams 1 and 2 in one direction,
-  415 and 584 at Krupá: both 12:31, both 14:46), leave them. Move a line only where the real ones are spread out and our typing put them together, as below.
+  415 and 584 at Krupá: both 12:31, both 14:46), leave them. Move a line only where the real ones are spread out and our typing put them together, as below. `audit/bunch_check.py <sheets>` counts both, typed and real, for every pair of lines on one road (its list also shows lines that are apart only because an interval was simplified: that is the simplified-card rule, no move for spacing).
 - **Spacing on a shared road (owner, 22 Dec 2026).** Lines on intervals that share a road must not leave together all afternoon when the real buses are spread out: 614 and 691, both every 60, left Fulnek for
   Odry within 2 minutes of each other 8 times of 8, on a road with 12 real departures. Trip, stop and village counts don't show it. Choose the offsets of lines on one road together from the first
   design, both directions at once.
