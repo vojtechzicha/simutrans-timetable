@@ -58,7 +58,7 @@ def line_m2(built=False):
     return L
 
 
-ROUND5 = ['3563', '3558', '3557', '3560']  # out in an even hour it waits 2 min at Velká Bystřice for R27
+ROUND5 = ['3563', '3558', '3557', '3560', '3559', '3562', '3557', '3560']  # out in an even hour it waits 2 min at Velká Bystřice for R27
 LINES = [
     line_m2(),
     line_m2(built=True),
@@ -136,27 +136,29 @@ LINES = [
                   'To build with M41.', 'Tracks: Senice na Hané 3.',
                   'Vehicles: one ČD 810 (2026 formation).', LEAVE],
     },
-    {
-        # two rounds every 120 with three trains; four rounds every 240 (one to Moravský Beroun) are truer, see TO_CHECK
-        'id': 'lm5', 'name': 'M5', 'area': A_M5, 'svc': '7105', 'every': 120, 'circuit': True, 'B': f'{MB} / {HV}', 'terminal': [OL, HV, MB],
-        'legs': ROUND5, 'turns': [5, 10, 5, 10],
+    {  # every 240, one round of four to Moravský Beroun (owner, 22 Dec); his two lines stay in the save as a backup
+        'id': 'lm5', 'name': 'M5', 'area': A_M5, 'svc': '7105', 'every': 240, 'step': 60, 'circuit': True, 'B': f'{MB} / {HV}', 'terminal': [OL, HV, MB], 'like': (1552, 1553),
+        'legs': ROUND5, 'turns': [5, 10, 60, 10, 60, 10, 60, 10],
         'real_nums': [(OL, MB, '3531 3533 3529 3563 3565 3567'), (MB, OL, '3530 3534 3538 3558 3564 3566'),
                       (OL, HV, '3539 3541 3543 3545 3547 3549 3551 3553 3555 3557 3559 3561'), (HV, OL, '3540 3542 3544 3546 3548 3550 3552 3554 3556 3560 3562')],
         'wait_points': {('3563', HL): 'crossing with the train to Olomouc', ('3558', HL): 'crossing with the train to Hrubá Voda',
-                        ('3557', HL): 'crossing with the train to Olomouc', ('3560', HL): 'crossing with the train to Moravský Beroun'},
+                        ('3557', HL): 'crossing with the train to Olomouc', ('3560', HL): 'crossing with the train from Olomouc',
+                        ('3559', HL): 'crossing with the train to Olomouc', ('3562', HL): 'crossing with the train from Olomouc'},
         'stations': f'{OL} – Bystrovany – Velká Bystřice – Velká Bystřice zastávka – Hlubočky-Mariánské Údolí – Hlubočky zastávka – {HL} – Hrubá Voda zastávka – {HV} – '
-                    f'Hrubá Voda-Smilov – Jívová – Domašov nad Bystřicí – {MB} and back; then {OL} – {HV} and back, all stops; and again.',
+                    f'Hrubá Voda-Smilov – Jívová – Domašov nad Bystřicí – {MB} and back; then {OL} – {HV} and back, three times, all stops; and again.',
         'tracks': {(OL, 'Bystrovany'): '12', (HV, 'Hrubá Voda-Smilov'): '2', (HV, 'Hrubá Voda zastávka', 1): '2', (HV, 'Hrubá Voda zastávka', 3): '1',
-                   (HL, 'Hrubá Voda zastávka'): '2 at 5268,2723', (HL, 'Hlubočky zastávka'): '1 at 5269,2722', (MB, 'Domašov nad Bystřicí'): '1 at 5281,2515'},
-        'notes': ['Olomouc every hour at :36, in even hours to Moravský Beroun, in odd hours to Hrubá Voda. Back from Hrubá Voda every hour at :51, from Moravský Beroun at S:30.',
-                  'One line of two rounds with three trains, as many as the real afternoon has.',
-                  'Moravský Beroun has more trains than in reality: the real ones leave Olomouc at 14:09, 18:36, 20:36 and 22:36 and Moravský Beroun at 16:30, 20:20 and 22:05.',
+                   (HV, 'Hrubá Voda zastávka', 5): '3', (HV, 'Hrubá Voda zastávka', 7): '1', (HL, 'Hrubá Voda zastávka'): '2 at 5268,2723', (HL, 'Hlubočky zastávka'): '1 at 5269,2722',
+                   (MB, 'Domašov nad Bystřicí'): '1 at 5281,2515'},
+        'notes': ['Olomouc every hour at :36: one train in four to Moravský Beroun (14:36, 18:36), the others to Hrubá Voda. Back from Hrubá Voda every hour at :51, from Moravský Beroun at 12:30, 16:30 and 20:30.',
+                  'One line of four rounds with three trains, as many as the real afternoon has.',
+                  'To and from Moravský Beroun the 18:36 and the 16:30 are the real trains; the real 14:09 runs at 14:36 here and the 20:20 at 20:30. The 12:30 back does not run in reality. The real 20:36 to Moravský Beroun ends at Hrubá Voda here, and the real 22:05 from Moravský Beroun has no train here.',
+                  'The real 14:36 to Hrubá Voda is the same train here as the 14:36 to Moravský Beroun. Between 12:00 and 20:00, of the trains to and from Hrubá Voda only the 19:36 out and the 19:51 back do not run in reality.',
                   'Single track: the trains cross at Hlubočky every hour at :58 – :00. R27 crosses them at Velká Bystřice (S:45 and L:13, 1 – 2 min, no timetable there).',
                   'Turns: 14 min at Olomouc each time (R27 needs track 12 in between), 1 h 2 min at Moravský Beroun, 1 h 44 min at Hrubá Voda.',
-                  'Tracks: Hrubá Voda 1 for the train that turns there, 2 for the ones that go through; Hlubočky 2 going out and 1 (at 5269,2722) coming back; Olomouc 12.',
+                  'Tracks: Hrubá Voda 1, 3 and 1 for the trains that turn there, 2 for the one that goes through; Hlubočky 2 going out and 1 (at 5269,2722) coming back; Olomouc 12.',
                   f'Vehicles: {CAR848}, as in the save.', LEAVE],
-        'game': {'line': 1552, 'start': ['first give this line the 848 of Os310/4 [M5] Olomouc hl.n. - Hrubá Voda and delete Os310/4, which has no train then'],
-                 'trains': 'trains 2 → 3 with that 848'},
+        'game': {'new': 'a new line; the track and all its stations are there. Your Os310/3 [M5] Olomouc hl.n. - Moravský Beroun and Os310/4 [M5] Olomouc hl.n. - Hrubá Voda stay as they are, without trains, as a backup.', 'type_it': True,
+                 'after': 'Trains: two 848 from Os310/3 and one from Os310/4. First start: send them from Olomouc one hour apart, the first on entry 1 shortly before 14:36 or 18:36, the second on entry 57, the third on entry 41, each only after the one before has left; put on the line all at once, a train can stand for hours.'},
     },
     {
         'id': 'lr13', 'name': 'R13', 'area': A_R13, 'svc': '13', 'every': 120, 'real_cat': 'R', 'cat': 'R', 'terminal': [OL],
@@ -206,12 +208,10 @@ SHARED = {
 }
 INV = {'7102', '7120', '7104', '7141', '7142', '7105', '13'}
 GONE = {'lm2n': 'its trains are on lm2 (M2) and lm2v (M2 Vyškov, Přerovsko)', 'lm2n-built': 'now lm2-built (M2)', 'lm2v': 'now on Přerovsko, Přerov – Vyškov / Nezamyslice only', 'lm2v-built': 'now on Přerovsko, without a built part', 'lm5h': 'its trains are on lm5 (M5)', 'lm5b': 'its trains are on lm5 (M5)'}
-DELETE = {1477: 'Os307/3 Červenka - Litovel předměstí is empty (no stops, no trains): delete it; M41 Senice serves Litovel předměstí.',
-          1553: 'Os310/4 [M5] Olomouc hl.n. - Hrubá Voda: delete it only after its 848 has gone to Os310/3, the first step of the M5 list. Its trips are on M5 then.'}
+DELETE = {1477: 'Os307/3 Červenka - Litovel předměstí is empty (no stops, no trains): delete it; M41 Senice serves Litovel předměstí.'}
 
 TO_CHECK = [
-    '<b>M5 Moravský Beroun:</b> every 2 h, as your line runs now (4 trains each way 12 – 20 h). In reality 2 go out and 1 comes back in that time. Truer is one round to Moravský Beroun and three to Hrubá Voda, every 240, with the same three trains: '
-    'then 48 entries are to be added instead of 16.',
+    '<b>M5 Moravský Beroun, 12 – 20 h:</b> 2 trains out and 2 back (14:36, 18:36; 12:30, 16:30). In reality 2 out and 1 back (14:09, 18:36; 16:30).',
 ]
 WORKS = ('<b>Works in 2027.</b> Olomouc – Blatec is closed from 11 August to 30 November, with buses: M1, M10 Prostějov and R12 (on the pages of Šumpersko · Jesenicko, Prostějovsko and Zábřežsko · Mohelnicko). '
          'Beyond Moravský Beroun, Dětřichov nad Bystřicí – Valšov is closed from 19 April to 30 July: R27 (Bruntálsko), not M5. The cards show the regular timetable.')

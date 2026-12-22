@@ -13,7 +13,7 @@ Build: `python3 jr27_<page>.py --write` → `kraj/data/<page>_rail.json` (+ `sec
 | M4 Drahanovice (lm4d) | Olomouc – Senice – Drahanovice | 120 | 2 h | 1 | Os 14023, 14026 | Os309/1 (1447) |
 | M41 (lm41; lm41-built) | Prostějov – Senice – Červenka; built to Senice | 120 | 4 h; 2 h | 2; 1 | Os 13818, 13817 | Os307/1 (1451): trains 2 → 1 |
 | M41 Senice (lm41s) | Senice – Červenka | 120 | 2 h | 1 | Os 13816, 13815 | not built |
-| M5 (lm5) | Olomouc – Moravský Beroun, then Olomouc – Hrubá Voda | 120 | 6 h | 3 | Os 3563, 3558, 3557, 3560 | Os310/3 (1552) extended, trains 2 → 3: first the 848 of Os310/4 (1553) goes there, then Os310/4 can be deleted |
+| M5 (lm5) | Olomouc – Moravský Beroun once, then Olomouc – Hrubá Voda three times | 240 | 12 h | 3 | Os 3563, 3558, 3557, 3560, 3559, 3562 | new line; Os310/3 (1552) and Os310/4 (1553) stay without trains as a backup, their three 848 go to it |
 | R13 (lr13) | Olomouc – Přerov – Břeclav – Brno | 120 | 6 h | 3 | R 808, 811 | R13 (707) |
 | R13 Sp (lr13sp) | Olomouc – Staré Město | 120 | 2 h | 1 | Sp 2026, 2027 | Sp330/2 (434) |
 
@@ -24,9 +24,8 @@ Build: `python3 jr27_<page>.py --write` → `kraj/data/<page>_rail.json` (+ `sec
   next goes out at :58 – :04. KIDSOK's letter and ČD's press release (works_2027.md) say the same: split because of the works Přerov – Kojetín. The 2026 trains did run through (vagonweb 2026), and the save's two lines are those. So M2 ends at Přerov and
   M2 Vyškov (lm2v, on Přerovsko: none of its stops is in okres Olomouc) has the other half. The first version of these cards joined them.
 - **Two M2 entries are every 120 with Also at** on a line every 60 (`entry_every`): Olomouc towards Přerov L:34 and S:31, because R18 leaves at L:31, and Přerov L:00 and S:02, the real minutes (at L:02 M2 would run in front of LE Bohumín).
-- **M5, two rounds every 120** (coordinator's ruling: plainer, and the save's line goes to Moravský Beroun every 2 h already). Moravský Beroun gets 4 trains each way 12 – 20 h instead of 2 and 1. The truer form was four rounds every 240; why not two lines: the :51 slot from Hrubá Voda is taken by the train from Moravský Beroun one hour in four, so the Hrubá Voda trains cannot all turn in 44 min. Two lines on the real minutes need 4 trains and stand 1 h 14 min at
-  Olomouc on R27's track 12. With the return an hour later two lines need 3 trains, but it meets R27 between Domašov and Moravský Beroun. Both circuits keep 3 trains and 14 min at Olomouc every time.
-  Real afternoon: 3558 is in at 17:22, 3561 goes out at 17:36.
+- **M5, four rounds every 240** (owner, 22 Dec 2026: "I'll keep the existing one as backup"). One round to Moravský Beroun, three to Hrubá Voda, Olomouc every hour at :36, 72 entries. The round to Moravský Beroun leaves at 14:36 and 18:36 because then the real 18:36 and the real 16:30 back are on their minute and the real 14:09 is 27 min off; any other hour meets at most one of the three.
+  12 – 20 h: 2 out and 2 back, in reality 2 and 1. Every stand at Hrubá Voda is 1 h 44 min (tracks 1, 3, 1); 44, 44 and 3 h 44 min need as many trains. The form between (two rounds every 120) had 4 trains each way.
 - **M41 Senice hourly with M41:** the peak (13 – 17 h) is hourly Senice – Červenka both ways. The M42 shuttles Litovel předměstí – Červenka (12:36, 17:13, 18:36, 19:13) are in its slots.
 - **M4:** Os 14069 Senice – Drahanovice is a through car of Os 14019 (vagonweb): the same 848 going on after 22 min.
 - **M20** stops at every station the M2 trains serve between Uničov and Šumperk (checked for all 30 trains).

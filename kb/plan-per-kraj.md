@@ -182,7 +182,7 @@ Published 22 Dec 2026, whole kraj in one go: designer, independent review and co
 | Zábřežsko · Mohelnicko | 36 | 49 | 58 buses; 3 train cards | part of R12 Jeseník | published |
 
 - The save has about 100 old bus lines of this kraj, none with a timetable: each page lists its own under "In the game", to delete when the new cards are built.
-- M2 is two lines, split at Přerov (M2 on Olomoucko, M2 Vyškov on Přerovsko). M5 runs two rounds every 120, the plain form.
+- M2 is two lines, split at Přerov (M2 on Olomoucko, M2 Vyškov on Přerovsko). M5 is a circuit every 240 (owner, 22 Dec 2026): one round to Moravský Beroun, three to Hrubá Voda, three trains; the owner's Os310/3 and Os310/4 stay empty as a backup.
 - 721308 is on Olomoucko as 308 Zlín (the rest of 308 is on Brno: buses), 940831 too. 000015 and 000277 (Ukraine coaches that sell Czech seats) are left out: no coach is recorded on them.
 - MHD Hranice: the licences end on 31 December 2026 and no newer timetable was out on 22 December.
 

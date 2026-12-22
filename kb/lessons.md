@@ -1018,6 +1018,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **Write change lists from the last entry to the first.** Every insert or removal moves the numbers behind it; from the end the numbers of the save stay right to the last step.
 - **Two last readers, not one:** one reads only sentences against the timetable and the other pages, one recomputes values, buses and waits on the finished pages. Three findings were shared (the list of old lines, a coach sent to the wrong page, a train without its change list); all others came from one of them only.
 - **The register's operator lists give type, garage and paint of a whole fleet on a few pages.** 170 single car pages in a row brought up its browser check; the lists would have been enough for most.
+- **A long circuit needs a first start on its card.** M5 has 72 entries and four rounds in 12 hours: three trains put on the line at once fall in step only after up to 12 hours, one of them may stand for hours. The card names the entry each train starts on and the hour between them. Play the start through, not only the running circuit.
+- **A queue at a tram terminus comes from the running times, not from the line plan.** Olomouc, Fibichova: the game's trams need 14 – 18 minutes for 15 – 25 real ones and stand 8 – 11 minutes at three stands; joining 3 and 5 changes nothing there, a fourth stand clears it (worked out from the save's learned times).
 
 ## 22 Dec — line numbers on the train cards
 - **"It says million of text but not this."** 62 of 285 train cards change their line number on the way and none said so, not even S54, which is S65 as far as Hostivice. What the owner types into a field of the game belongs on the card as a value, not in a sentence.

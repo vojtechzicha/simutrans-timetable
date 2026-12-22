@@ -607,7 +607,7 @@ def chg_text(L, x):
     if g.get('new'):
         txt = 'Not in your save: ' + g['new']
         if g.get('type_it'):
-            txt += ' To type, in order: ' + full_round(x) + '; and again.'
+            txt += ' To type, in order: ' + full_round(x) + '; and again.' + (' ' + g['after'] if g.get('after') else '')
         return txt
     s = SAVE_LINES[str(g['line'])]
     n = int(s['convoy_count'] or 0)
