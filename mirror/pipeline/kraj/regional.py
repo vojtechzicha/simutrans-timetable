@@ -60,7 +60,7 @@ def clock(P, r):
     return ' · '.join(hm(t) for t in ts if 720 <= t < 1200) + ' …'
 
 FULL = [('n.Svit.', 'nad Svitavou'), ('n.Orl.', 'nad Orlicí'), ('n.Loučnou', 'nad Loučnou'), ('Sk.', 'Skutče'), ('Mor.', 'Moravská '), ('aut.st.', 'autobusová stanice'), ('Smetanovo nám.', 'Smetanovo náměstí')]
-WHOLE = ('Bělkovice-Lašťany', 'Lipová-lázně', 'Hradec-Nová Ves', 'Sušilova-škola')   # one place with a hyphen in its name, not two stops (Olomoucký kraj, 22 Dec 2026)
+WHOLE = ('Bělkovice-Lašťany', 'Lipová-lázně', 'Hradec-Nová Ves', 'Sušilova-škola', 'Kudowa-Zdrój')   # one place with a hyphen in its name, not two stops (Olomoucký kraj, 22 Dec 2026)
 def full(x):
     for w in WHOLE: x = x.replace(w, w.replace('-', '\u2011'))
     for a, b in FULL: x = x.replace(a, b)
@@ -75,7 +75,8 @@ class Region:
         s.S = ld('schedule.json'); s.cov = s.S.pop('_coverage'); s.C = ld('line_class.json'); s.R = ld('roster.json')
         s.CF = json.load(open(os.path.join(PIPE, folder, 'config.json'), encoding='utf-8')); s.lab = s.CF.get('line_labels', {}); s.pk = collections.Counter(); s.units = []
         ST_ = json.load(open(os.path.join(PIPE, 'cr-plan', 'data', 'derived', 'structure.json'), encoding='utf-8'))['sheets'].get(folder, {})
-        s.kraj = ST_.get('kraj', 'PAK'); s.city = CITY_PAK.get(folder) if folder in CITY_PAK else None
+        s.kraj = ST_.get('kraj', 'PAK'); s.clear = s.kraj == 'HKK'      # clearer words of the last reader (22 Dec 2026): a row no real bus starts, a closing sentence under every stop list, buses that start on the way. The other kraje take them when they are redesigned: every card's text is in the hash of its built mark
+        s.city = CITY_PAK.get(folder) if folder in CITY_PAK else None
         s.mode = {k: l.get('mode', 'A') for l in ST_.get('lines', []) for k in l['lic']}
         s.off = {v: k for k, v in s.CF.get('terminus_alias', {}).items()}; s.SC = {l: x for x in json.load(open(os.path.join(PIPE, folder, 'scope.json'), encoding='utf-8'))['lines'] for l in x['lic']}
     def L(s, l): return s.lab.get(l, l)
@@ -93,7 +94,8 @@ class Region:
             st = g['stat']; emp = g['window']['empty']; none = 'no real bus at'
             if s.CF.get('fit_whole_afternoon'):   # config.json: the note looks at 12:00-20:00, not at the two hours the line is timed for (Olomoucký kraj, 22 Dec 2026)
                 emp = [t for t in range(720, 1200) if t % P in g['real'] and not any(abs(t - q['d']) <= 3 for q in g['trips'])]; none = 'no real bus all the way at'
-            fit = f'{st["exact"]} of {st["n"]} real departures on the minute, {st["w3"]} within 3 min; {g["rt"]} min' + (f'<small>{none} {", ".join(hm(t) for t in emp)}</small>' if emp else '')
+            if s.clear and not st['n']: fit = f'no real bus starts here; {g["rt"]} min'
+            else: fit = f'{st["exact"]} of {st["n"]} real departures on the minute, {st["w3"]} within 3 min; {g["rt"]} min' + (f'<small>{none} {", ".join(hm(t) for t in emp)}</small>' if emp else '')
             out += f'<tr><td>{ent}</td><td class="n sv">{Q}</td><td class="n">{cell(sets[0])}</td><td>{" ".join(cell(v) for v in sets[1:]) or "–"}</td><td class="fit">{fit}</td></tr>'
         return out
     def stops(s, x):
@@ -107,7 +109,7 @@ class Region:
                 if j == len(seq) - 1 and not joins: tag = ' <small>(everyone gets off)</small>'
                 z = re.sub(r' \d\.\d$', '', z); li += f'<li>{"<b>" + E(z) + "</b>" if j == 0 and not g["untimed"] else E(z)}{tag}</li>'
         s.maxstops = max(getattr(s, 'maxstops', 0), n); assert n < 256, (x['name'], n, 'stops')
-        return f'<div class="stops"><h5>Stops to build, in order ({n}) · bold = timed</h5><ol>{li}</ol>' + (f'<p>Then {E(L[0]["stops"][0])} again, stop 1.</p>' if joins or s.end(L[-1]) != L[-1]['stops'][-1] else '') + '</div>'
+        return f'<div class="stops"><h5>Stops to build, in order ({n}) · bold = timed</h5><ol>{li}</ol>' + (f'<p>Then empty to {E(L[0]["stops"][0])}, stop 1.</p>' if s.clear and not joins else f'<p>Then {E(L[0]["stops"][0])} again, stop 1.</p>' if joins or s.end(L[-1]) != L[-1]['stops'][-1] else '') + '</div>'
     def day(s, g):
         return ' '.join((f'<b>{hm(t["d"])}</b>' if t['dev'] == 0 else hm(t['d']) if t['dev'] <= 3 else f'<span class="warn">{hm(t["d"])}</span>') for t in sorted(g.get('trips', []), key=lambda t: t['d']) if 300 <= t['d'] < 1380)
     def town_of(s, L):
@@ -122,7 +124,7 @@ class Region:
                 f'<span class="vt">{E(v["type"])} · {E(v["paint"])}</span><span class="pak{"" if ok else " subst"}">{"" if ok else "drawn, not installed yet: " if o in DRAWN else "requested: "}{E(core)}{" (until then ≈ " + E(NEAR[o]) + ")" if not ok and o in NEAR else ""}</span>'
                 f'<span class="addn"{" style=" + chr(34) + "color:var(--ok)" + chr(34) if v["src"] == "seen" else ""}>{E(v["why"])}</span></li>')
     def card(s, l, title=None):
-        x = s.S[l]; c = s.C[l]; need = sum(y['need'] for y in x['sim']); ops = sorted({OPER(s.SC[k]['operator']) for k in c['lics'] if k in s.SC})
+        x = s.S[l]; c = s.C[l]; need = sum(y['need'] for y in x['sim']); ops = c.get('ops') or sorted({OPER(s.SC[k]['operator']) for k in c['lics'] if k in s.SC})      # 'ops' in line_class.json: licences of one number with different operators
         b = f'<p class="lnote"><b>{len(x["sim"])} Simutrans line{"s" if len(x["sim"]) > 1 else ""}:</b> ' + '; '.join(f'{E(y["name"])} every {y["every"]}, {y["need"]} bus{"es" if y["need"] > 1 else ""}' for y in x['sim']) + '.</p>'
         if x.get('note'): b += f'<p class="lnote">{E(x["note"])}</p>'
         for y in x['sim']:
@@ -130,7 +132,7 @@ class Region:
             b += (f'<div class="sched"><h4>Simutrans line {E(y["name"])} · every {y["every"]} min · {y["need"]} bus{"es" if y["need"] > 1 else ""}</h4>' + (f'<p class="lnote">{E(y["why"])}</p>' if y.get('why') else '')
                   + f'<div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{s.rows(y)}</tbody></table></div>'
                   + f'<p class="need">Waits at the ends: {waits}.</p>' + s.stops(y)
-                  + '<details><summary>Real departures, whole day</summary>' + ''.join(f'<p><b>{E(g["fr"])} →</b> {s.day(g)}</p>' for g in y['legs'] if not g['untimed']) + '<p class="win">Bold = on the minute, orange = more than 3 min off.</p></details></div>')
+                  + '<details><summary>Real departures, whole day</summary>' + ''.join(f'<p><b>{E(g["fr"])} →</b> {s.day(g)}</p>' for g in y['legs'] if not g['untimed'] and (g.get('trips') or not s.clear)) + '<p class="win">Bold = on the minute, orange = more than 3 min off.' + (' A bus that starts on the way is listed with the time it would leave the first stop.' if s.clear else '') + '</p></details></div>')
             b += f'<p class="brsub">Buses on {E(y["name"])}</p><ul class="vs">{"".join(s.bus(v, y["name"], l) for v in s.R["lines"][y["name"]])}</ul>'
         return title or s.L(l), E(full(re.sub(r'^MHD [^:]*: ?', '', c['name']))), f'{E(", ".join(ops))} · licence {", ".join(sorted(set(c["lics"]) | {k for y in x["sim"] for g in y["legs"] for q in g["lines"] for k in s.C[q]["lics"]}))} · {c["trips"]} trips on the day, {c["first"]}–{c["last"]}', need, b
     def pak_html(s):
@@ -142,5 +144,5 @@ class Region:
         nx = sum(1 for _, _, v, _ in s.units if v['num'].startswith('extra '))
         h = ''
         for (op, ga), us in sorted(g.items(), key=lambda x: -len(x[1])):
-            h += f'<div class="depot"><header><h3>{E(op)}<small>{"extra buses: no free bus of the operator was left, so these are buses it does not have" if ga == 'extra' else E("garage " + ga) if ga else "garage not in the register"}</small></h3><b class="core">{len(us)}</b></header><ul class="vs">' + ''.join(f'<li class="v {"seen" if v["src"] == "seen" else "added"}"><span class="num veh" data-v="{E(v["num"])}"><b>{E(v["num"])}</b> · line {E(n)}</span><span class="vt">{E(v["type"])}</span></li>' for v, n in sorted(us, key=lambda u: u[0]['num'])) + '</ul></div>'
+            h += f'<div class="depot"><header><h3>{E(op)}<small>{"extra buses: no free bus of the operator was left, so these are buses it does not have" if ga == 'extra' else E("garage " + ga) if ga else "garage not known yet" if s.clear and not s.city else "" if s.clear else "garage not in the register"}</small></h3><b class="core">{len(us)}</b></header><ul class="vs">' + ''.join(f'<li class="v {"seen" if v["src"] == "seen" else "added"}"><span class="num veh" data-v="{E(v["num"])}"><b>{E(v["num"])}</b> · line {E(n)}</span><span class="vt">{E(v["type"])}</span></li>' for v, n in sorted(us, key=lambda u: u[0]['num'])) + '</ul></div>'
         return f'<h2 id="depots">Operators</h2>' + (f'<p class="sub">{nx} {"bus is" if nx == 1 else "buses are"} extra: the game runs every line all day, which takes more buses than the operator has. {"It" if nx == 1 else "Each"} is its commonest type.</p>' if nx else '') + f'<div class="depots">{h}</div>'

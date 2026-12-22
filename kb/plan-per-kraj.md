@@ -117,14 +117,18 @@ Published 18 Dec 2026 as per-kraj pages (Mladá Boleslav new, its buses from the
 | Semilsko | 50 | 5 | 3 | 0 | – | new |
 
 ### Královéhradecký: 5 sheets
+Published 22 Dec 2026 on the rules of that day: designer, independent review and two confirmations per page and for the trains, the kraj-wide checks, two last readers (sentences; every value recomputed). Service day Tue 12 Jan 2027 from the export of 22 Dec. Brief, rulings and reports: `registers/HKK/`.
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| Hradec Králové (city) | 27 | 0 | 0 | 0 | – | new |
-| Hradecko · Jičínsko | 54 | 4 | 8 | 0 | – | new |
-| Náchodsko | 39 | 3 | 5 | 0 | – | new |
-| Rychnovsko | 49 | 0 | 4 | 0 | – | new |
-| Trutnovsko | 50 | 7 | 7 | 0 | – | new |
+| Sheet | Cards | Simutrans lines | Vehicles | Built | State |
+|---|---:|---:|---|---|---|
+| Hradec Králové (city) | 24 | 35 | 22 trolleybuses, 52 buses; 41 of the 74 seen on their line | – | published |
+| Hradecko · Jičínsko | 55 | 59 | 83 buses by type; 10 train cards | 020, 031 Jaroměř, 031 Os, V41 | published |
+| Náchodsko | 41 | 54 | 72 buses by type; 5 train cards | – | published |
+| Rychnovsko | 44 | 57 | 75 buses by type; 6 train cards | – | published |
+| Trutnovsko | 55 | 61 | 83 buses by type; 9 train cards | R10 (three cards), R14, 032 | published |
+
+- **Vehicles are types, not plates** on the four regional pages: the vehicle register closed with a browser check after 73 of 258 licences (`registers/HKK/2026-12-22/raw_records.json`). `registers/HKK/roster_types.py` hands out each operator's fleet of October 2026 (counts in the pakset's `family.yaml`), no type more often than the operator has it. When the register can be read: `merge.py`, `roster.py`, delete `registers/HKK/TYPES_ONLY`.
+- Still open: six coaches whose card waits for a record (000115, 000123, 000190, 000464; 169221, 790803); the city's afternoon log of 23 Dec (vehicles, and whether 10 + 11 share buses); L3 Liberec – Jaroměř has no page yet (Liberecký kraj).
 
 ### Pardubický: 5 sheets
 First published 12 Dec 2026; redone 22 Dec 2026 on the rules of that day (plain intervals, never thinner per stretch and direction, run-ons, real vehicles): designer, independent review and confirmation per page and for the trains, then the kraj-wide checks. 262 of the 281 regional and town buses were recorded on their own line in the last months; none is on two lines (`registers/PAK/roster.py`).

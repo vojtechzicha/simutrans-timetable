@@ -1,0 +1,5115 @@
+{
+ "title": "Náchodsko",
+ "output_html": "Nachodsko.html",
+ "snapshot": "2027-01-12",
+ "vehicle_day": "2027-01-12",
+ "vehicle_day_label_en": "Tuesday 12 Jan 2027",
+ "network_state_label": "13 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "pod žel.zast.",
+   "pod železniční zastávkou"
+  ],
+  [
+   "MěÚ",
+   "městský úřad"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice "
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka "
+  ],
+  [
+   "žel.přejezd",
+   "železniční přejezd"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "odb.",
+   "odbočka "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "has.zbroj.",
+   "hasičská zbrojnice"
+  ],
+  [
+   "dol.zast.",
+   "dolní zastávka"
+  ],
+  [
+   "hor.zast.",
+   "horní zastávka"
+  ],
+  [
+   "dol.konec",
+   "dolní konec"
+  ],
+  [
+   "hor.konec",
+   "horní konec"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "zem.škola",
+   "zemědělská škola"
+  ],
+  [
+   "zdrav.stř.",
+   "zdravotní středisko"
+  ],
+  [
+   "st.statek",
+   "státní statek"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka "
+  ],
+  [
+   "transf.",
+   "transformátor"
+  ],
+  [
+   "host.",
+   "hostinec"
+  ],
+  [
+   "nám.",
+   "náměstí "
+  ],
+  [
+   "ul.17.listopadu",
+   "ulice 17. listopadu"
+  ],
+  [
+   "17.listopadu",
+   "17. listopadu"
+  ],
+  [
+   "ObÚ",
+   "obecní úřad"
+  ],
+  [
+   "T.G.Masaryka",
+   "T. G. Masaryka"
+  ],
+  [
+   "n.Met.",
+   "nad Metují"
+  ],
+  [
+   "n.M.",
+   "nad Metují"
+  ],
+  [
+   "v Podkr.",
+   "v Podkrkonoší"
+  ],
+  [
+   "n.Orl.",
+   "nad Orlicí"
+  ],
+  [
+   "n.L.",
+   "nad Labem"
+  ],
+  [
+   "p.Hořičkami",
+   "pod Hořičkami"
+  ],
+  [
+   "p.Hořič.",
+   "pod Hořičkami"
+  ],
+  [
+   "v Orl.h.",
+   "v Orlických horách"
+  ],
+  [
+   "n.Kněž.",
+   "nad Kněžnou"
+  ],
+  [
+   "zdrav.stř",
+   "zdravotní středisko"
+  ],
+  [
+   "Hor.Kostelec",
+   "Horní Kostelec"
+  ],
+  [
+   "n.Cidl.",
+   "nad Cidlinou"
+  ],
+  [
+   "n.Úpou",
+   "nad Úpou"
+  ],
+  [
+   "předm.",
+   "předměstí"
+  ],
+  [
+   "Sv.Čecha",
+   "Svatopluka Čecha"
+  ],
+  [
+   "prům.zóna",
+   "průmyslová zóna"
+  ],
+  [
+   "II.odboje",
+   "II. odboje"
+  ],
+  [
+   "F.L.Riegra",
+   "F. L. Riegra"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "rest.",
+   "restaurace"
+  ],
+  [
+   "háj.",
+   "hájovna"
+  ],
+  [
+   "záv.",
+   "závod"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-22/JDF_bus.zip",
+  "export_label": "CIS JŘ bus export of 22 Dec 2026",
+  "operator_ic": "NONE",
+  "why": "Scope: scope.json (42 entries and 408 as a partner). 641408 (408 Trutnov – Adršpach, Trutnovsko) is read because its buses run on as 371 to Broumov; its card is on the Trutnovsko sheet. Line number = the last three digits of the licence (305 = 641305 + 642305 + 643305 + 662305; 352 = 642352 + 001352 to Kudowa; 382 = 001382); the town lines of Náchod are 381 and 383. The coaches 000219, 000303 and 000457 are not read: no bus is recorded on them within a year.",
+  "extra_lics": {
+   "642303": "cds",
+   "001352": "cds",
+   "642352": "cds",
+   "001382": "cds",
+   "641305": "ptr",
+   "642305": "cds",
+   "643305": "ptr",
+   "662305": "tdv",
+   "641360": "cds",
+   "641361": "cds",
+   "641363": "cds",
+   "641364": "ptr",
+   "641366": "ptr",
+   "641371": "ptr",
+   "642371": "ptr",
+   "641372": "ptr",
+   "641373": "ptr",
+   "641374": "ptr",
+   "642375": "cds",
+   "641375": "cds",
+   "641376": "ptr",
+   "642300": "cds",
+   "642302": "cds",
+   "662302": "cds",
+   "662306": "tdv",
+   "642306": "tdv",
+   "662307": "tdv",
+   "642307": "tdv",
+   "662308": "tdv",
+   "642308": "tdv",
+   "642320": "cds",
+   "642321": "cds",
+   "642333": "cds",
+   "662333": "cds",
+   "662334": "tdv",
+   "642334": "tdv",
+   "642340": "cds",
+   "642341": "cds",
+   "642351": "cds",
+   "692411": "blk",
+   "642411": "blk",
+   "642421": "cds",
+   "645381": "mhdnac",
+   "645383": "mhdnac",
+   "662312": "tdv",
+   "662314": "tdv",
+   "662316": "tdv",
+   "662330": "tdv",
+   "662332": "tdv",
+   "662336": "tdv",
+   "662337": "tdv",
+   "641408": "partner"
+  }
+ },
+ "line_labels": {
+  "645381": "MHD Náchod 381",
+  "645383": "MHD Náchod 383"
+ },
+ "areas": [
+  {
+   "id": "mhdnac",
+   "name": "MHD Náchod",
+   "prefix": "NONE",
+   "kind": "mhd",
+   "ic": "60110244",
+   "town": "Náchod",
+   "operator": "CDS Náchod",
+   "operator_short": "CDS",
+   "branch": "CDS Náchod",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 645381, 645383"
+  },
+  {
+   "id": "cds",
+   "name": "Regional lines, CDS Náchod",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "60110244",
+   "operator": "CDS Náchod",
+   "operator_short": "CDS Náchod",
+   "branch": "CDS Náchod",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 001352, 001382, 641360, 641361, 641363, 641375, 642300, 642302, 642303, 642305, 642320, 642321, 642333, 642340, 642341, 642351, 642352, 642375, 642421, 662302, 662333"
+  },
+  {
+   "id": "ptr",
+   "name": "Regional lines, P-transport",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "",
+   "operator": "P-transport",
+   "operator_short": "P-transport",
+   "branch": "P-transport",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 641305, 641364, 641366, 641371, 641372, 641373, 641374, 641376, 642371, 643305"
+  },
+  {
+   "id": "tdv",
+   "name": "Regional lines, Transdev Čechy",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "15040500",
+   "operator": "Transdev Čechy",
+   "operator_short": "Transdev Čechy",
+   "branch": "Transdev Čechy",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 642306, 642307, 642308, 642334, 662305, 662306, 662307, 662308, 662312, 662314, 662316, 662330, 662332, 662334, 662336, 662337"
+  },
+  {
+   "id": "blk",
+   "name": "Regional lines, BusLine KHK",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "",
+   "operator": "BusLine KHK",
+   "operator_short": "BusLine KHK",
+   "branch": "BusLine KHK",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 642411, 692411"
+  },
+  {
+   "id": "partner",
+   "name": "Line of the Trutnovsko sheet",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "",
+   "operator": "P-transport",
+   "operator_short": "P-transport",
+   "branch": "P-transport",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licence 641408"
+  }
+ ],
+ "towns": [
+  "Náchod"
+ ],
+ "towns_why": "the Náchod town lines write their stops as \"Náchod,,aut.st.\", the regional lines' way",
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "",
+  "note": "No buses yet: they are assigned after the design."
+ },
+ "other_sheets": {
+  "trutnovsko": {
+   "label": "Trutnovsko",
+   "short": "Trutnovsko sheet",
+   "schedule": "../trutnovsko/data/derived/schedule.json"
+  },
+  "rychnovsko": {
+   "label": "Rychnovsko",
+   "short": "Rychnovsko sheet",
+   "schedule": "../rychnovsko/data/derived/schedule.json"
+  },
+  "hradecko-jicinsko": {
+   "label": "Hradecko · Jičínsko",
+   "short": "Hradecko · Jičínsko sheet",
+   "schedule": "../hradecko-jicinsko/data/derived/schedule.json"
+  }
+ },
+ "hubs": [],
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "375": {
+   "core": [
+    "Náchod, autobusová stanice",
+    "Hronov, autobusová stanice",
+    "Police nad Metují, autobusová stanice",
+    "Police nad Metují, Pěkov, Hony",
+    "Broumov, železniční stanice"
+   ],
+   "note": "Náchod – Hronov – Police nad Metují – Broumov once an hour. Together with 305 a bus leaves both ends every 30 minutes, on the minutes of the real buses: Broumov :05 and :35, Náchod :25 and :55. In the afternoon more buses run out to Broumov than come back (12:00 to 20:00, with 305: 19 out, 13 back), because the buses sleep there. Simplified: every bus runs the whole way by Velké Poříčí, náměstí and Bezděkov, pohostinství; some real ones take Krausova and the stop at the Police nad Metují railway station, as 305 does.",
+   "sim": [
+    {
+     "name": "375",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Broumov, železniční stanice",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Broumov, železniční stanice",
+        "Broumov, hotel Veba",
+        "Broumov, městský úřad",
+        "Hejtmánkovice, u rybníků",
+        "Jetřichov, rozcestí",
+        "Police nad Metují, Pěkov, Hony",
+        "Police nad Metují, Pěkov, střed",
+        "Police nad Metují, Pěkov, Ostaš",
+        "Bukovice",
+        "Police nad Metují, Ostašská",
+        "Police nad Metují, autobusová stanice",
+        "Bezděkov nad Metují, pohostinství",
+        "Bezděkov nad Metují, Mýto",
+        "Velké Petrovice, Kozinek",
+        "Hronov, Žabokrky, slévárna",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, autobusová stanice",
+        "Hronov, železniční stanice",
+        "Velké Poříčí, hornické domy",
+        "Velké Poříčí, náměstí",
+        "Velké Poříčí, U Hanušů",
+        "Velké Poříčí, Železňák",
+        "Náchod, Malé Poříčí",
+        "Náchod, Babí, továrna",
+        "Náchod, Běloves, celní deklarant",
+        "Náchod, Běloves, Ida",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 62,
+       "lay": 2,
+       "at": [
+        "14:35"
+       ]
+      },
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Broumov, železniční stanice",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Běloves, Ida",
+        "Náchod, Běloves, celní deklarant",
+        "Náchod, Babí, továrna",
+        "Náchod, Malé Poříčí",
+        "Velké Poříčí, Železňák",
+        "Velké Poříčí, U Hanušů",
+        "Velké Poříčí, náměstí",
+        "Velké Poříčí, hornické domy",
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, Žabokrky, slévárna",
+        "Velké Petrovice, Kozinek",
+        "Bezděkov nad Metují, Mýto",
+        "Bezděkov nad Metují, pohostinství",
+        "Police nad Metují, autobusová stanice",
+        "Police nad Metují, Ostašská",
+        "Bukovice",
+        "Police nad Metují, Pěkov, Ostaš",
+        "Police nad Metují, Pěkov, střed",
+        "Police nad Metují, Pěkov, Hony",
+        "Jetřichov, rozcestí",
+        "Hejtmánkovice, u rybníků",
+        "Broumov, městský úřad",
+        "Broumov, hotel Veba",
+        "Broumov, železniční stanice"
+       ],
+       "rt": 57,
+       "lay": 2,
+       "at": [
+        "14:25"
+       ]
+      }
+     ],
+     "why": "Every 60, 3 buses: Broumov :35 to Náchod, 62 minutes; Náchod :25 back, 57 minutes. The half hours between are 305 (Broumov :05, Náchod :55)."
+    }
+   ]
+  },
+  "305": {
+   "core": [
+    "Praha, Černý Most",
+    "Hradec Králové, Terminál HD",
+    "Nové Město nad Metují, Na Rychtě",
+    "Náchod, autobusová stanice",
+    "Police nad Metují, autobusová stanice",
+    "Broumov, železniční stanice"
+   ],
+   "note": "Praha, Černý Most – Hradec Králové – Nové Město nad Metují – Náchod – Hronov – Police – Broumov. A bus leaves Hradec Králové for Broumov every hour at :40; in odd hours it comes from Praha, in even hours it goes round by České Meziříčí. Buses run to Praha mostly in the morning and back in the afternoon. From 12:00 to 20:00 14 buses leave Hradec Králové for Náchod and 7 come back: the others go home to Broumov and Náchod. Three operators share the number: CDS Náchod, P-transport and Transdev. Simplified: the real buses by České Meziříčí leave Hradec Králové at 14:10, 15:10 and 16:10.",
+   "sim": [
+    {
+     "name": "305",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Broumov, železniční stanice",
+       "to": "Praha, Černý Most",
+       "stops": [
+        "Broumov, železniční stanice",
+        "Broumov, hotel Veba",
+        "Broumov, městský úřad",
+        "Jetřichov, rozcestí",
+        "Police nad Metují, Pěkov, Hony",
+        "Police nad Metují, Pěkov, střed",
+        "Police nad Metují, Pěkov, Ostaš",
+        "Bukovice",
+        "Police nad Metují, Ostašská",
+        "Police nad Metují, autobusová stanice",
+        "Police nad Metují, Nádražní",
+        "Velké Petrovice, hlavní silnice",
+        "Bezděkov nad Metují, železniční stanice Police nad Metují",
+        "Bezděkov nad Metují, Mýto",
+        "Velké Petrovice, Kozinek",
+        "Hronov, Žabokrky, slévárna",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, autobusová stanice",
+        "Hronov, železniční stanice",
+        "Velké Poříčí, hornické domy",
+        "Velké Poříčí, Krausova",
+        "Velké Poříčí, Železňák",
+        "Náchod, Malé Poříčí",
+        "Náchod, Babí, továrna",
+        "Náchod, Běloves, celní deklarant",
+        "Náchod, Běloves, Ida",
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, Staré Město, rozcestí",
+        "Nové Město nad Metují, Vrchoviny, rozcestí",
+        "Nové Město nad Metují, Malecí nemocnice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, Krčín, most",
+        "Černčice",
+        "Bohuslavice, Na Ostrém",
+        "Rohenice, obecní úřad",
+        "Králova Lhota, prodejna",
+        "Libřice, kostel",
+        "Černilov, kino",
+        "Hradec Králové, Stoletá",
+        "Hradec Králové, Pospíšilova",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Terminál HD",
+        "Chlumec nad Cidlinou, náměstí",
+        "Praha, Černý Most"
+       ],
+       "rt": 225,
+       "lay": 2,
+       "at": [
+        "14:05"
+       ],
+       "core_to": "Hradec Králové, Terminál HD",
+       "notvia": [
+        "České Meziříčí, Na Vrtáčku"
+       ]
+      },
+      {
+       "fr": "Praha, Černý Most",
+       "to": "Broumov, železniční stanice",
+       "stops": [
+        "Praha, Černý Most",
+        "Chlumec nad Cidlinou, náměstí",
+        "Hradec Králové, Terminál HD",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Pospíšilova",
+        "Hradec Králové, Stoletá",
+        "Černilov, kino",
+        "Libřice, kostel",
+        "Králova Lhota, prodejna",
+        "Rohenice, obecní úřad",
+        "Bohuslavice, Na Ostrém",
+        "Černčice",
+        "Nové Město nad Metují, Krčín, most",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, Malecí nemocnice",
+        "Nové Město nad Metují, Vrchoviny, rozcestí",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice",
+        "Náchod, Běloves, Ida",
+        "Náchod, Běloves, celní deklarant",
+        "Náchod, Babí, továrna",
+        "Náchod, Malé Poříčí",
+        "Velké Poříčí, Železňák",
+        "Velké Poříčí, Krausova",
+        "Velké Poříčí, hornické domy",
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, Žabokrky, slévárna",
+        "Velké Petrovice, Kozinek",
+        "Bezděkov nad Metují, Mýto",
+        "Bezděkov nad Metují, železniční stanice Police nad Metují",
+        "Velké Petrovice, hlavní silnice",
+        "Police nad Metují, Nádražní",
+        "Police nad Metují, autobusová stanice",
+        "Police nad Metují, Ostašská",
+        "Bukovice",
+        "Police nad Metují, Pěkov, Ostaš",
+        "Police nad Metují, Pěkov, střed",
+        "Police nad Metují, Pěkov, Hony",
+        "Jetřichov, rozcestí",
+        "Broumov, městský úřad",
+        "Broumov, hotel Veba",
+        "Broumov, železniční stanice"
+       ],
+       "rt": 215,
+       "lay": 2,
+       "knot": "Hradec Králové, Terminál HD",
+       "knot_rt": 85,
+       "knot_at": [
+        "17:40"
+       ],
+       "core_to": "Náchod, autobusová stanice",
+       "notvia": [
+        "České Meziříčí, Na Vrtáčku"
+       ]
+      }
+     ],
+     "why": "Every 120, 4 buses: Broumov :05 in even hours – Hradec Králové :35 – Praha, Černý Most, 225 minutes; Praha :15 in even hours – Hradec Králové :40 – Broumov, 215 minutes."
+    },
+    {
+     "name": "305 České Meziříčí",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Hradec Králové, Terminál HD",
+       "to": "Broumov, železniční stanice",
+       "stops": [
+        "Hradec Králové, Terminál HD",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Pospíšilova",
+        "Hradec Králové, Stoletá",
+        "Černilov, kino",
+        "Libřice, kostel",
+        "Králova Lhota, prodejna",
+        "České Meziříčí, Na Vrtáčku",
+        "Rohenice, obecní úřad",
+        "Rohenice, Roheničky",
+        "Bohuslavice, Na Ostrém",
+        "Bohuslavice, Horkalen",
+        "Černčice",
+        "Nové Město nad Metují, Krčín, most",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, Malecí nemocnice",
+        "Nové Město nad Metují, Vrchoviny, rozcestí",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice",
+        "Náchod, Běloves, Ida",
+        "Náchod, Běloves, celní deklarant",
+        "Náchod, Babí, továrna",
+        "Náchod, Malé Poříčí",
+        "Velké Poříčí, Železňák",
+        "Velké Poříčí, Krausova",
+        "Velké Poříčí, hornické domy",
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, Žabokrky, slévárna",
+        "Bezděkov nad Metují, Mýto",
+        "Bezděkov nad Metují, železniční stanice Police nad Metují",
+        "Velké Petrovice, hlavní silnice",
+        "Police nad Metují, Nádražní",
+        "Police nad Metují, autobusová stanice",
+        "Police nad Metují, Ostašská",
+        "Bukovice",
+        "Police nad Metují, Pěkov, Ostaš",
+        "Police nad Metují, Pěkov, střed",
+        "Police nad Metují, Pěkov, Hony",
+        "Jetřichov, rozcestí",
+        "Broumov, městský úřad",
+        "Broumov, hotel Veba",
+        "Broumov, železniční stanice"
+       ],
+       "rt": 130,
+       "lay": 2,
+       "at": [
+        "16:40"
+       ],
+       "core_to": "Náchod, autobusová stanice",
+       "via": [
+        "České Meziříčí, Na Vrtáčku"
+       ]
+      },
+      {
+       "fr": "Broumov, železniční stanice",
+       "to": "Hradec Králové, Terminál HD",
+       "stops": [
+        "Broumov, železniční stanice",
+        "Broumov, hotel Veba",
+        "Broumov, městský úřad",
+        "Jetřichov, rozcestí",
+        "Police nad Metují, Pěkov, Hony",
+        "Police nad Metují, Pěkov, střed",
+        "Police nad Metují, Pěkov, Ostaš",
+        "Bukovice",
+        "Police nad Metují, Ostašská",
+        "Police nad Metují, autobusová stanice",
+        "Police nad Metují, Nádražní",
+        "Velké Petrovice, hlavní silnice",
+        "Bezděkov nad Metují, železniční stanice Police nad Metují",
+        "Bezděkov nad Metují, Mýto",
+        "Hronov, Žabokrky, slévárna",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, autobusová stanice",
+        "Hronov, železniční stanice",
+        "Velké Poříčí, hornické domy",
+        "Velké Poříčí, Krausova",
+        "Velké Poříčí, Železňák",
+        "Náchod, Malé Poříčí",
+        "Náchod, Babí, továrna",
+        "Náchod, Běloves, celní deklarant",
+        "Náchod, Běloves, Ida",
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, Staré Město, rozcestí",
+        "Nové Město nad Metují, Vrchoviny, rozcestí",
+        "Nové Město nad Metují, Malecí nemocnice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, Krčín, most",
+        "Černčice",
+        "Bohuslavice, Horkalen",
+        "Bohuslavice, Na Ostrém",
+        "Rohenice, Roheničky",
+        "Rohenice, obecní úřad",
+        "České Meziříčí, u Bukačových",
+        "České Meziříčí, autobusová stanice",
+        "České Meziříčí, Na Vrtáčku",
+        "Králova Lhota, prodejna",
+        "Libřice, kostel",
+        "Černilov, kino",
+        "Hradec Králové, Sněžka",
+        "Hradec Králové, Stoletá",
+        "Hradec Králové, Pospíšilova",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Terminál HD"
+       ],
+       "rt": 145,
+       "lay": 2,
+       "at": [
+        "15:05"
+       ],
+       "core_to": "Náchod, autobusová stanice"
+      }
+     ],
+     "why": "Every 120, 3 buses: Hradec Králové :40 in even hours by České Meziříčí, Na Vrtáčku and Rohenice, Roheničky – Náchod :55 – Broumov, 130 minutes; Broumov :05 in odd hours – Náchod :15 – by Roheničky and České Meziříčí to Hradec Králové, 145 minutes."
+    }
+   ]
+  },
+  "351": {
+   "core": [
+    "Hronov, železniční stanice",
+    "Hronov, autobusová stanice",
+    "Stárkov, náměstí",
+    "Jívka, Horní Vernéřovice, autobusová stanice",
+    "Radvanice, železniční stanice"
+   ],
+   "note": "Hronov – Stárkov about once an hour, every second bus on to Jívka and Radvanice. Between Hronov and Stárkov there are two roads, each with a line of its own for the buses that turn at Stárkov, on the real minutes: by Rokytník, Chlívce and Bystré, or by Velký Dřevíč, pošta and Horní Dřevíč. One bus a day brings people home from the Jívka factory (SKJ), and one runs to Jívka and comes back through Jívka II. Two real trips run to or from Náchod (Hronov 13:42 by the ATAS factory, Náchod 14:05): 375 and 305 serve that road, but no bus here runs from ATAS on to Náchod.",
+   "sim": [
+    {
+     "name": "351",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Hronov, železniční stanice",
+       "to": "Radvanice, železniční stanice",
+       "stops": [
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, Velký Dřevíč, hostinec",
+        "Hronov, Rokytník, Draha",
+        "Hronov, Rokytník, škola",
+        "Hronov, Rokytník, Turov",
+        "Stárkov, Chlívce, odbočka Krkavčina",
+        "Stárkov, Chlívce, odbočka",
+        "Stárkov, Bystré, konzum",
+        "Stárkov, Bystré",
+        "Stárkov, Frolen",
+        "Stárkov, náměstí",
+        "Stárkov, Vápenka",
+        "Stárkov, Vápenka, Černý kout",
+        "Jívka, Dolní Vernéřovice",
+        "Jívka, Horní Vernéřovice, autobusová stanice",
+        "Jívka, odbočka SKJ",
+        "Radvanice, autobusová stanice",
+        "Radvanice, železniční stanice"
+       ],
+       "rt": 41,
+       "lay": 2,
+       "at": [
+        "15:16"
+       ]
+      },
+      {
+       "fr": "Radvanice, železniční stanice",
+       "to": "Hronov, železniční stanice",
+       "stops": [
+        "Radvanice, železniční stanice",
+        "Radvanice, autobusová stanice",
+        "Jívka, odbočka SKJ",
+        "Jívka, Horní Vernéřovice, autobusová stanice",
+        "Jívka, Dolní Vernéřovice",
+        "Stárkov, Vápenka, Černý kout",
+        "Stárkov, Vápenka",
+        "Stárkov, náměstí",
+        "Stárkov, Frolen",
+        "Stárkov, Bystré",
+        "Stárkov, Bystré, konzum",
+        "Stárkov, Chlívce, odbočka",
+        "Stárkov, Chlívce, odbočka Krkavčina",
+        "Hronov, Rokytník, Turov",
+        "Hronov, Rokytník, škola",
+        "Hronov, Rokytník, Draha",
+        "Hronov, Velký Dřevíč, hostinec",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, autobusová stanice",
+        "Hronov, železniční stanice"
+       ],
+       "rt": 41,
+       "lay": 2,
+       "at": [
+        "16:02"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Hronov, railway station :16 in odd hours by Rokytník to Radvanice, railway station, 41 minutes; Radvanice :02 in even hours back the same way, 41 minutes."
+    },
+    {
+     "name": "351 Stárkov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hronov, železniční stanice",
+       "to": "Stárkov, náměstí",
+       "stops": [
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, Velký Dřevíč, hostinec",
+        "Hronov, Rokytník, Draha",
+        "Hronov, Rokytník, škola",
+        "Hronov, Rokytník, Turov",
+        "Stárkov, Chlívce, odbočka Krkavčina",
+        "Stárkov, Chlívce, odbočka",
+        "Stárkov, Bystré, konzum",
+        "Stárkov, Bystré",
+        "Stárkov, Frolen",
+        "Stárkov, náměstí"
+       ],
+       "rt": 25,
+       "lay": 2,
+       "at": [
+        "14:20",
+        "16:16"
+       ],
+       "notvia": [
+        "Jívka, Horní Vernéřovice, autobusová stanice",
+        "Stárkov, mlékárna"
+       ],
+       "via": [
+        "Stárkov, Chlívce, odbočka"
+       ]
+      },
+      {
+       "fr": "Stárkov, náměstí",
+       "to": "Hronov, železniční stanice",
+       "stops": [
+        "Stárkov, náměstí",
+        "Stárkov, Frolen",
+        "Stárkov, Bystré",
+        "Stárkov, Bystré, konzum",
+        "Stárkov, Chlívce, odbočka",
+        "Stárkov, Chlívce, odbočka Krkavčina",
+        "Hronov, Rokytník, Turov",
+        "Hronov, Rokytník, škola",
+        "Hronov, Rokytník, Draha",
+        "Hronov, Velký Dřevíč, hostinec",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, autobusová stanice",
+        "Hronov, železniční stanice"
+       ],
+       "rt": 23,
+       "lay": 2,
+       "at": [
+        "12:50",
+        "14:50"
+       ],
+       "notvia": [
+        "Radvanice, železniční stanice",
+        "Jívka, Horní Vernéřovice, autobusová stanice"
+       ],
+       "via": [
+        "Stárkov, Chlívce, odbočka"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Hronov, railway station 14:20 and 16:16 by Rokytník to Stárkov, 25 minutes; Stárkov 12:50 and 14:50 back the same way, 23 minutes."
+    },
+    {
+     "name": "351 Horní Dřevíč",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hronov, železniční stanice",
+       "to": "Stárkov, náměstí",
+       "stops": [
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, Velký Dřevíč, pošta",
+        "Hronov, Velký Dřevíč, pila",
+        "Stárkov, Horní Dřevíč",
+        "Stárkov, mlékárna",
+        "Stárkov, náměstí"
+       ],
+       "rt": 19,
+       "lay": 2,
+       "at": [
+        "12:16",
+        "16:29",
+        "18:16"
+       ],
+       "via": [
+        "Stárkov, mlékárna"
+       ],
+       "notvia": [
+        "Jívka, Horní Vernéřovice, autobusová stanice"
+       ]
+      },
+      {
+       "fr": "Stárkov, náměstí",
+       "to": "Hronov, železniční stanice",
+       "stops": [
+        "Stárkov, náměstí",
+        "Stárkov, mlékárna",
+        "Stárkov, Horní Dřevíč",
+        "Hronov, Velký Dřevíč, pila",
+        "Hronov, Velký Dřevíč, pošta",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, autobusová stanice",
+        "Hronov, železniční stanice"
+       ],
+       "rt": 17,
+       "lay": 2,
+       "at": [
+        "12:37",
+        "16:50",
+        "18:37"
+       ],
+       "notvia": [
+        "Radvanice, železniční stanice",
+        "Jívka, Horní Vernéřovice, autobusová stanice"
+       ],
+       "via": [
+        "Stárkov, mlékárna"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Hronov, railway station 12:16, 16:29 and 18:16 by Velký Dřevíč, pošta and Horní Dřevíč to Stárkov, 19 minutes; Stárkov 12:37 (the real 12:20), 16:50 and 18:37 back the same way, 17 minutes."
+    },
+    {
+     "name": "351 Jívka",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hronov, autobusová stanice",
+       "to": "Jívka, SKJ",
+       "stops": [
+        "Hronov, autobusová stanice",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, Velký Dřevíč, pošta",
+        "Hronov, Velký Dřevíč, pila",
+        "Stárkov, Horní Dřevíč",
+        "Stárkov, mlékárna",
+        "Stárkov, náměstí",
+        "Stárkov, Vápenka",
+        "Stárkov, Vápenka, Černý kout",
+        "Jívka, Dolní Vernéřovice",
+        "Jívka, Horní Vernéřovice, autobusová stanice",
+        "Jívka, SKJ"
+       ],
+       "rt": 28,
+       "lay": 2,
+       "at": [
+        "13:08"
+       ]
+      },
+      {
+       "fr": "Jívka, SKJ",
+       "to": "Hronov, železniční stanice",
+       "stops": [
+        "Jívka, SKJ",
+        "Jívka, odbočka SKJ",
+        "Jívka, Horní Vernéřovice, autobusová stanice",
+        "Jívka, Dolní Vernéřovice",
+        "Stárkov, Vápenka, Černý kout",
+        "Stárkov, Vápenka",
+        "Stárkov, náměstí",
+        "Stárkov, mlékárna",
+        "Stárkov, Horní Dřevíč",
+        "Hronov, Velký Dřevíč, pila",
+        "Hronov, Velký Dřevíč, pošta",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, autobusová stanice",
+        "Hronov, železniční stanice"
+       ],
+       "rt": 33,
+       "lay": 2,
+       "at": [
+        "14:10"
+       ]
+      },
+      {
+       "fr": "Hronov, železniční stanice",
+       "to": "Jívka, Horní Vernéřovice, autobusová stanice",
+       "stops": [
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, Velký Dřevíč, pošta",
+        "Hronov, Velký Dřevíč, pila",
+        "Stárkov, Horní Dřevíč",
+        "Stárkov, mlékárna",
+        "Stárkov, náměstí",
+        "Stárkov, Vápenka",
+        "Stárkov, Vápenka, Černý kout",
+        "Jívka, Dolní Vernéřovice",
+        "Jívka, Horní Vernéřovice, autobusová stanice"
+       ],
+       "rt": 29,
+       "lay": 2,
+       "at": [
+        "14:46"
+       ],
+       "notvia": [
+        "Radvanice, železniční stanice"
+       ]
+      },
+      {
+       "fr": "Jívka, Horní Vernéřovice, autobusová stanice",
+       "to": "Hronov, autobusová stanice",
+       "stops": [
+        "Jívka, Horní Vernéřovice, autobusová stanice",
+        "Jívka, Jívka II, hasičská zbrojnice",
+        "Jívka, Jívka II, penzion",
+        "Jívka, Jívka II, továrna",
+        "Stárkov, náměstí",
+        "Stárkov, mlékárna",
+        "Stárkov, Horní Dřevíč",
+        "Hronov, Velký Dřevíč, pila",
+        "Hronov, Velký Dřevíč, pošta",
+        "Hronov, Žabokrky, železniční zastávka",
+        "Hronov, autobusová stanice"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "at": [
+        "15:18"
+       ],
+       "notvia": [
+        "Radvanice, železniční stanice"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Hronov, bus station 13:08 (the real 5:08) to Jívka, SKJ, 28 minutes; SKJ 14:10 back to Hronov, railway station, 33 minutes; Hronov, railway station 14:46 to Jívka, Horní Vernéřovice, 29 minutes; back 15:18 through Jívka II to Hronov, bus station, 30 minutes. The 14:10 is the real 14:02 from Radvanice; 351 has a bus at 14:02 as well, because it runs every two hours, but not by the factory. The three stops of Jívka II have no other bus.",
+     "window": [
+      "13:00",
+      "16:00"
+     ]
+    }
+   ]
+  },
+  "352": {
+   "core": [
+    "Hronov, železniční stanice",
+    "Hronov, autobusová stanice",
+    "Vysoká Srbská, obecní úřad",
+    "Žďárky, hasičská zbrojnice",
+    "Hronov, Malá Čermná",
+    "Velké Poříčí, ATAS"
+   ],
+   "note": "Hronov – Žďárky once an hour with one bus: in odd hours by Vysoká Srbská to Malá Čermná and back the short way, in even hours the short way to Žďárky and back by Vysoká Srbská. A second line runs to and from the ATAS factory. The real 13:17 from Hronov goes on from Malá Čermná to ATAS (13:52); here no bus runs from Vysoká Srbská or Žďárky to ATAS for the 14:00 shift. Malá Čermná is the last stop in Czechia: the trips to Kudowa-Zdrój in Poland (two each way in the morning and at midday, licence 001352) are cut there.",
+   "sim": [
+    {
+     "name": "352",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Hronov, železniční stanice",
+       "to": "Hronov, Malá Čermná",
+       "stops": [
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice",
+        "Hronov, Příčnice",
+        "Hronov, Zálesí",
+        "Hronov, U Rozmichů",
+        "Vysoká Srbská, Zlíčko, hasičská zbrojnice",
+        "Vysoká Srbská, hřbitov",
+        "Vysoká Srbská, obecní úřad",
+        "Vysoká Srbská, hřbitov",
+        "Vysoká Srbská, Zlíčko, hasičská zbrojnice",
+        "Hronov, U Rozmichů",
+        "Hronov, Zálesí",
+        "Velké Poříčí, odbočka Zálesí",
+        "Žďárky, hasičská zbrojnice",
+        "Žďárky, most",
+        "Žďárky, Brné",
+        "Hronov, Malá Čermná"
+       ],
+       "rt": 29,
+       "lay": 2,
+       "at": [
+        "15:17"
+       ],
+       "via": [
+        "Vysoká Srbská, obecní úřad"
+       ]
+      },
+      {
+       "fr": "Hronov, Malá Čermná",
+       "to": "Hronov, železniční stanice",
+       "stops": [
+        "Hronov, Malá Čermná",
+        "Žďárky, Brné",
+        "Žďárky, most",
+        "Žďárky, hasičská zbrojnice",
+        "Velké Poříčí, odbočka Zálesí",
+        "Hronov, Příčnice",
+        "Hronov, autobusová stanice",
+        "Hronov, železniční stanice"
+       ],
+       "rt": 17,
+       "lay": 1,
+       "at": [
+        "15:47"
+       ],
+       "notvia": [
+        "Vysoká Srbská, obecní úřad"
+       ]
+      },
+      {
+       "fr": "Hronov, železniční stanice",
+       "to": "Žďárky, hasičská zbrojnice",
+       "stops": [
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice",
+        "Hronov, Příčnice",
+        "Velké Poříčí, odbočka Zálesí",
+        "Žďárky, hasičská zbrojnice"
+       ],
+       "rt": 11,
+       "lay": 2,
+       "at": [
+        "16:17"
+       ],
+       "notvia": [
+        "Vysoká Srbská, obecní úřad"
+       ]
+      },
+      {
+       "fr": "Žďárky, hasičská zbrojnice",
+       "to": "Hronov, železniční stanice",
+       "stops": [
+        "Žďárky, hasičská zbrojnice",
+        "Velké Poříčí, odbočka Zálesí",
+        "Hronov, Zálesí",
+        "Hronov, U Rozmichů",
+        "Vysoká Srbská, Zlíčko, hasičská zbrojnice",
+        "Vysoká Srbská, hřbitov",
+        "Vysoká Srbská, obecní úřad",
+        "Vysoká Srbská, hřbitov",
+        "Vysoká Srbská, Zlíčko, hasičská zbrojnice",
+        "Hronov, U Rozmichů",
+        "Hronov, Zálesí",
+        "Hronov, Příčnice",
+        "Hronov, autobusová stanice",
+        "Hronov, železniční stanice"
+       ],
+       "rt": 25,
+       "lay": 2,
+       "at": [
+        "16:30"
+       ],
+       "via": [
+        "Vysoká Srbská, obecní úřad"
+       ],
+       "notvia": [
+        "Hronov, Malá Čermná",
+        "Velké Poříčí, ATAS"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus. Odd hours: Hronov, railway station :17 by Vysoká Srbská to Malá Čermná, 29 minutes; back :47 by Žďárky, 17 minutes. Even hours: :17 to Žďárky, 11 minutes; :30 back by Vysoká Srbská, 25 minutes. At Malá Čermná the bus turns in a minute, as the real one does."
+    },
+    {
+     "name": "352 ATAS",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hronov, autobusová stanice",
+       "to": "Velké Poříčí, ATAS",
+       "stops": [
+        "Hronov, autobusová stanice",
+        "Hronov, železniční stanice",
+        "Velké Poříčí, hornické domy",
+        "Velké Poříčí, náměstí",
+        "Velké Poříčí, U Hanušů",
+        "Velké Poříčí, ATAS"
+       ],
+       "rt": 9,
+       "lay": 2,
+       "at": [
+        "13:42"
+       ]
+      },
+      {
+       "fr": "Velké Poříčí, ATAS",
+       "to": "Hronov, železniční stanice",
+       "stops": [
+        "Velké Poříčí, ATAS",
+        "Velké Poříčí, U Hanušů",
+        "Velké Poříčí, náměstí",
+        "Velké Poříčí, hornické domy",
+        "Hronov, železniční stanice"
+       ],
+       "rt": 10,
+       "lay": 2,
+       "at": [
+        "14:07"
+       ]
+      },
+      {
+       "fr": "Hronov, železniční stanice",
+       "to": "Velké Poříčí, ATAS",
+       "stops": [
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice",
+        "Hronov, Příčnice",
+        "Hronov, Zálesí",
+        "Hronov, U Rozmichů",
+        "Vysoká Srbská, Zlíčko, hasičská zbrojnice",
+        "Vysoká Srbská, hřbitov",
+        "Vysoká Srbská, obecní úřad",
+        "Vysoká Srbská, hřbitov",
+        "Vysoká Srbská, Zlíčko, hasičská zbrojnice",
+        "Hronov, U Rozmichů",
+        "Hronov, Zálesí",
+        "Velké Poříčí, odbočka Zálesí",
+        "Žďárky, hasičská zbrojnice",
+        "Žďárky, most",
+        "Velké Poříčí, ATAS"
+       ],
+       "rt": 29,
+       "lay": 2,
+       "at": [
+        "18:17"
+       ],
+       "via": [
+        "Vysoká Srbská, obecní úřad"
+       ]
+      },
+      {
+       "fr": "Velké Poříčí, ATAS",
+       "to": "Hronov, autobusová stanice",
+       "stops": [
+        "Velké Poříčí, ATAS",
+        "Velké Poříčí, U Hanušů",
+        "Velké Poříčí, náměstí",
+        "Velké Poříčí, hornické domy",
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice"
+       ],
+       "rt": 10,
+       "lay": 1,
+       "at": [
+        "18:47"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Hronov, bus station 13:42 to Velké Poříčí, ATAS, 9 minutes (a 351 bus really runs it); ATAS 14:07 back to Hronov, railway station, 10 minutes; Hronov, railway station 18:17 round by Vysoká Srbská and Žďárky to ATAS, 29 minutes; ATAS 18:47 straight on to Hronov, 10 minutes. The 18:17 leaves Hronov together with the short one of 352.",
+     "window": [
+      "13:15",
+      "19:15"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "340": {
+   "core": [
+    "Červený Kostelec, železniční stanice",
+    "Červený Kostelec, autobusová stanice",
+    "Hronov, autobusová stanice",
+    "Hronov, železniční stanice"
+   ],
+   "note": "Červený Kostelec – Horní Kostelec – Zbečník – Hronov every 30 minutes on the real minutes. The real buses run every 30 minutes from 13:15 to 16:15 and once an hour before and after that; the short trips between the railway station and the bus station of Červený Kostelec have a bus every 30 minutes too. The 12:17 from Hronov runs on at Červený Kostelec as the 12:40 of 303 to Náchod.",
+   "sim": [
+    {
+     "name": "340",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Červený Kostelec, železniční stanice",
+       "to": "Hronov, železniční stanice",
+       "stops": [
+        "Červený Kostelec, železniční stanice",
+        "Červený Kostelec, odbočka železniční stanice",
+        "Červený Kostelec, autobusová stanice",
+        "Červený Kostelec, Jiráskova",
+        "Červený Kostelec, kovovýroba",
+        "Červený Kostelec, Horní Kostelec, pneuservis",
+        "Červený Kostelec, Horní Kostelec, škola",
+        "Červený Kostelec, Horní Kostelec, kovárna",
+        "Červený Kostelec, Horní Kostelec, V Ráji",
+        "Hronov, Zbečník, Pustiny",
+        "Hronov, Zbečník, hostinec",
+        "Hronov, Zbečník, U dvou líp",
+        "Hronov, Zbečník, škola",
+        "Hronov, Zbečník, Wikov",
+        "Hronov, autobusová stanice",
+        "Hronov, železniční stanice"
+       ],
+       "rt": 25,
+       "lay": 2,
+       "at": [
+        "15:15"
+       ],
+       "core_to": "Hronov, autobusová stanice"
+      },
+      {
+       "fr": "Hronov, železniční stanice",
+       "to": "Červený Kostelec, železniční stanice",
+       "stops": [
+        "Hronov, železniční stanice",
+        "Hronov, autobusová stanice",
+        "Hronov, Zbečník, Wikov",
+        "Hronov, Zbečník, škola",
+        "Hronov, Zbečník, U dvou líp",
+        "Hronov, Zbečník, hostinec",
+        "Hronov, Zbečník, Pustiny",
+        "Červený Kostelec, Horní Kostelec, V Ráji",
+        "Červený Kostelec, Horní Kostelec, kovárna",
+        "Červený Kostelec, Horní Kostelec, škola",
+        "Červený Kostelec, Horní Kostelec, pneuservis",
+        "Červený Kostelec, kovovýroba",
+        "Červený Kostelec, Jiráskova",
+        "Červený Kostelec, autobusová stanice",
+        "Červený Kostelec, odbočka železniční stanice",
+        "Červený Kostelec, železniční stanice"
+       ],
+       "rt": 25,
+       "lay": 2,
+       "knot": "Hronov, autobusová stanice",
+       "knot_rt": 3,
+       "knot_at": [
+        "15:20"
+       ]
+      }
+     ],
+     "why": "Every 30, 2 buses: Červený Kostelec, railway station :15 and :45 to Hronov, railway station, 25 minutes; Hronov :17 and :47 back, 25 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "303": {
+   "core": [
+    "Náchod, autobusová stanice",
+    "Kramolna, rozcestí",
+    "Červený Kostelec, Olešnice, škola",
+    "Červený Kostelec, autobusová stanice"
+   ],
+   "note": "Náchod – Kramolna – Olešnice – Červený Kostelec. Simplified: a bus every 80 minutes; the real ones run about once an hour at no fixed minute. Between Náchod and Kramolna 302 leaves half an hour after it.",
+   "sim": [
+    {
+     "name": "303",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Červený Kostelec, autobusová stanice",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, sokolovna",
+        "Náchod, Klínek",
+        "Kramolna, rozcestí",
+        "Kramolna, MŠ",
+        "Kramolna, Trubějov, Pruty",
+        "Kramolna, Trubějov",
+        "Červený Kostelec, Olešnice, Víska",
+        "Červený Kostelec, Olešnice, dolní",
+        "Červený Kostelec, Olešnice, škola",
+        "Červený Kostelec, Olešnice, horní",
+        "Červený Kostelec, Stolín",
+        "Červený Kostelec, Luko",
+        "Červený Kostelec, autobusová stanice"
+       ],
+       "rt": 32,
+       "lay": 2,
+       "at": [
+        "16:50"
+       ]
+      },
+      {
+       "fr": "Červený Kostelec, autobusová stanice",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Červený Kostelec, autobusová stanice",
+        "Červený Kostelec, odbočka železniční stanice",
+        "Červený Kostelec, Elitex",
+        "Červený Kostelec, Stolín, průmyslová zóna",
+        "Červený Kostelec, Stolín",
+        "Červený Kostelec, Olešnice, horní",
+        "Červený Kostelec, Olešnice, škola",
+        "Červený Kostelec, Olešnice, dolní",
+        "Červený Kostelec, Olešnice, Víska",
+        "Kramolna, Trubějov",
+        "Kramolna, Trubějov, Pruty",
+        "Kramolna, MŠ",
+        "Kramolna, rozcestí",
+        "Náchod, Klínek",
+        "Náchod, sokolovna",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 31,
+       "lay": 2,
+       "at": [
+        "16:10"
+       ]
+      }
+     ],
+     "why": "Every 80, 1 bus: Náchod 12:50, 14:10, 15:30, 16:50, 18:10, 19:30 to Červený Kostelec, bus station, 32 minutes; Červený Kostelec 12:10, 13:30, 14:50, 16:10, 17:30, 18:50 back, 31 minutes."
+    }
+   ]
+  },
+  "300": {
+   "core": [
+    "Trutnov, autobusová stanice",
+    "Úpice, most F. L. Riegra",
+    "Rtyně v Podkrkonoší, autobusová stanice",
+    "Červený Kostelec, autobusová stanice",
+    "Náchod, autobusová stanice"
+   ],
+   "note": "Trutnov – Úpice – Rtyně – Červený Kostelec – Náchod once an hour, exact. Four more buses leave Náchod in the afternoon and end on the way, at Červený Kostelec (13:50 by Čertovina, 18:35) or Rtyně (14:15, 19:55); none of them comes back. Every six hours a real bus takes the road by Rtyně, Pančák; here 301 (Trutnovsko) and 341 serve it. The 18:35 runs on at Červený Kostelec as the 19:00 of 301 to Trutnov.",
+   "sim": [
+    {
+     "name": "300",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Trutnov, autobusová stanice",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Trutnov, autobusová stanice",
+        "Trutnov, železniční stanice",
+        "Trutnov, kino",
+        "Trutnov, Na Struze",
+        "Trutnov, Rozcestí 1866",
+        "Trutnov, Starý Rokytník, Hůrka",
+        "Trutnov, Starý Rokytník, střed",
+        "Trutnov, Starý Rokytník, školka",
+        "Trutnov, Starý Rokytník, Rubínovice",
+        "Úpice, Radeč, odbočka Hajnice",
+        "Úpice, Radeč, kemp",
+        "Úpice, Podrač",
+        "Úpice, most F. L. Riegra",
+        "Úpice, most II. odboje",
+        "Úpice, Sychrov",
+        "Batňovice, Na Mýtě",
+        "Batňovice, kostel",
+        "Batňovice, obecní úřad",
+        "Batňovice, Verpán",
+        "Rtyně v Podkrkonoší, u mlýna",
+        "Rtyně v Podkrkonoší, autobusová stanice",
+        "Rtyně v Podkrkonoší, Kostelecká",
+        "Červený Kostelec, Devět křížů",
+        "Červený Kostelec, obalovna",
+        "Červený Kostelec, železniční stanice",
+        "Červený Kostelec, odbočka železniční stanice",
+        "Červený Kostelec, autobusová stanice",
+        "Červený Kostelec, Bedna",
+        "Červený Kostelec, odbočka Čertovina",
+        "Zábrodí, Končiny",
+        "Horní Radechová, prodejna",
+        "Horní Radechová, odbočka Slavíkov",
+        "Horní Radechová, Dolní Rybníky",
+        "Dolní Radechová, lom",
+        "Dolní Radechová, obecní úřad",
+        "Dolní Radechová, odbočka Kosná Hora",
+        "Náchod, Plhov",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 79,
+       "lay": 2,
+       "at": [
+        "15:05"
+       ]
+      },
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Trutnov, autobusová stanice",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Plhov",
+        "Dolní Radechová, odbočka Kosná Hora",
+        "Dolní Radechová, obecní úřad",
+        "Dolní Radechová, lom",
+        "Horní Radechová, Dolní Rybníky",
+        "Horní Radechová, odbočka Slavíkov",
+        "Horní Radechová, prodejna",
+        "Zábrodí, Končiny",
+        "Červený Kostelec, odbočka Čertovina",
+        "Červený Kostelec, Bedna",
+        "Červený Kostelec, autobusová stanice",
+        "Červený Kostelec, odbočka železniční stanice",
+        "Červený Kostelec, železniční stanice",
+        "Červený Kostelec, obalovna",
+        "Červený Kostelec, Devět křížů",
+        "Rtyně v Podkrkonoší, Kostelecká",
+        "Rtyně v Podkrkonoší, autobusová stanice",
+        "Rtyně v Podkrkonoší, u mlýna",
+        "Batňovice, Verpán",
+        "Batňovice, obecní úřad",
+        "Batňovice, kostel",
+        "Batňovice, Na Mýtě",
+        "Úpice, Sychrov",
+        "Úpice, most II. odboje",
+        "Úpice, most F. L. Riegra",
+        "Úpice, Podrač",
+        "Úpice, Radeč, kemp",
+        "Úpice, Radeč, odbočka Hajnice",
+        "Trutnov, Starý Rokytník, Rubínovice",
+        "Trutnov, Starý Rokytník, školka",
+        "Trutnov, Starý Rokytník, střed",
+        "Trutnov, Starý Rokytník, Hůrka",
+        "Trutnov, Rozcestí 1866",
+        "Trutnov, Na Struze",
+        "Trutnov, kino",
+        "Trutnov, železniční stanice",
+        "Trutnov, autobusová stanice"
+       ],
+       "rt": 80,
+       "lay": 2,
+       "at": [
+        "15:35"
+       ],
+       "notvia": [
+        "Zábrodí, Horní Rybníky, Čertovina"
+       ]
+      }
+     ],
+     "why": "Every 60, 3 buses: Trutnov, bus station :05 to Náchod, 79 minutes; Náchod :35 back, 80 minutes."
+    }
+   ]
+  },
+  "302": {
+   "core": [
+    "Náchod, autobusová stanice",
+    "Kramolna, rozcestí",
+    "Studnice, hostinec",
+    "Česká Skalice, náměstí"
+   ],
+   "note": "Náchod – Kramolna – Studnice – Česká Skalice. Simplified: a bus every 80 minutes; the real ones run about once an hour at no fixed minute, seven out and five back from 12:00 to 20:00. One trip a day comes from Jaroměř (13:30) and one goes there (20:20); 306 serves the same stops. Between Náchod and Kramolna 303 leaves 50 minutes after it. Two operators share the number, CDS Náchod and Transdev.",
+   "sim": [
+    {
+     "name": "302",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Česká Skalice, náměstí",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, sokolovna",
+        "Náchod, Klínek",
+        "Kramolna, rozcestí",
+        "Kramolna, Sýkorova kaple",
+        "Kramolna, odbočka Lhotky",
+        "Kramolna, Lhotky",
+        "Studnice, Řešetova Lhota, hostinec",
+        "Studnice, hostinec",
+        "Studnice, Zblov",
+        "Česká Skalice, Zlíč, odbočka Ratibořice",
+        "Česká Skalice, třída T. G. Masaryka",
+        "Česká Skalice, náměstí"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "at": [
+        "17:20"
+       ]
+      },
+      {
+       "fr": "Česká Skalice, náměstí",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Česká Skalice, náměstí",
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, Zlíč, odbočka Ratibořice",
+        "Studnice, Zblov",
+        "Studnice, hostinec",
+        "Studnice, Řešetova Lhota, hostinec",
+        "Kramolna, Lhotky",
+        "Kramolna, odbočka Lhotky",
+        "Kramolna, Sýkorova kaple",
+        "Kramolna, rozcestí",
+        "Náchod, Klínek",
+        "Náchod, sokolovna",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "at": [
+        "15:20"
+       ]
+      }
+     ],
+     "why": "Every 80, 1 bus: Náchod 12:00, 13:20, 14:40, 16:00, 17:20, 18:40 to Česká Skalice, náměstí, 30 minutes; Česká Skalice 12:40, 14:00, 15:20, 16:40, 18:00, 19:20 back, 30 minutes."
+    }
+   ]
+  },
+  "306": {
+   "core": [
+    "Náchod, autobusová stanice",
+    "Vysokov, most",
+    "Česká Skalice, náměstí",
+    "Jaroměř, Husova",
+    "Jaroměř, Terminál HD"
+   ],
+   "note": "Náchod – Vysokov – Česká Skalice – Jaroměř once an hour, exact, and one more pair in the afternoon peak that leaves out Vysokov: Náchod 14:45, Jaroměř 17:35. The 14:45 also calls at the school of Velký Třebešov, where the real buses stop only in the morning (7:54). The real 13:53 from Náchod has no slot of its own; it runs on at Jaroměř as the 14:39 of 315 to Hořiněves. Only three trips, all in the morning, run to or from Hradec Králové. Two operators share the number, Transdev and CDS Náchod.",
+   "sim": [
+    {
+     "name": "306",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Jaroměř, Terminál HD",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Rybárna",
+        "Náchod, pod Brankou",
+        "Vysokov, most",
+        "Vysokov, hostinec",
+        "Vysokov, MESA",
+        "Vysokov, mydlárna",
+        "Provodov-Šonov, Kleny",
+        "Česká Skalice, Rozkoš",
+        "Česká Skalice, třída T. G. Masaryka",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, Malá Skalice",
+        "Česká Skalice, Zájezd",
+        "Velký Třebešov, hostinec",
+        "Dolany, Svinišťany",
+        "Dolany",
+        "Dolany, Čáslavky",
+        "Jaroměř, Zátiší",
+        "Jaroměř, Jakubské předměstí",
+        "Jaroměř, pod náměstím",
+        "Jaroměř, Husova",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Terminál HD"
+       ],
+       "rt": 45,
+       "lay": 2,
+       "at": [
+        "15:10"
+       ]
+      },
+      {
+       "fr": "Jaroměř, Terminál HD",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Jaroměř, Terminál HD",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Husova",
+        "Jaroměř, pod náměstím",
+        "Jaroměř, Jakubské předměstí",
+        "Jaroměř, Zátiší",
+        "Dolany, Čáslavky",
+        "Dolany",
+        "Dolany, Svinišťany",
+        "Velký Třebešov, hostinec",
+        "Česká Skalice, Zájezd",
+        "Česká Skalice, Malá Skalice",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, třída T. G. Masaryka",
+        "Česká Skalice, Rozkoš",
+        "Provodov-Šonov, Kleny",
+        "Vysokov, mydlárna",
+        "Vysokov, MESA",
+        "Vysokov, hostinec",
+        "Vysokov, most",
+        "Náchod, pod Brankou",
+        "Náchod, Rybárna",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 45,
+       "lay": 2,
+       "at": [
+        "16:05"
+       ]
+      }
+     ],
+     "why": "Every 60, 2 buses: Náchod :10 to Jaroměř, Terminál HD, 45 minutes; Jaroměř :05 back, 45 minutes."
+    },
+    {
+     "name": "306 peak",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Jaroměř, Terminál HD",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, Staré Město, rozcestí",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, Malá Skalice",
+        "Česká Skalice, Zájezd",
+        "Velký Třebešov, hostinec",
+        "Velký Třebešov, škola",
+        "Velký Třebešov, hostinec",
+        "Dolany, Svinišťany",
+        "Dolany",
+        "Dolany, Čáslavky",
+        "Jaroměř, pod náměstím",
+        "Jaroměř, Husova",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Terminál HD"
+       ],
+       "rt": 43,
+       "lay": 2,
+       "at": [
+        "14:45"
+       ],
+       "notvia": [
+        "Vysokov, most"
+       ]
+      },
+      {
+       "fr": "Jaroměř, Terminál HD",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Jaroměř, Terminál HD",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Husova",
+        "Jaroměř, pod náměstím",
+        "Dolany, Čáslavky",
+        "Dolany",
+        "Dolany, Svinišťany",
+        "Velký Třebešov, hostinec",
+        "Česká Skalice, náměstí",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 40,
+       "lay": 2,
+       "at": [
+        "17:35"
+       ],
+       "notvia": [
+        "Vysokov, most"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Náchod, bus station 14:45 by Velký Třebešov, škola to Jaroměř, Terminál HD, 43 minutes; Jaroměř 17:35 back, 40 minutes.",
+     "window": [
+      "14:30",
+      "18:30"
+     ]
+    }
+   ]
+  },
+  "411": {
+   "core": [
+    "Náchod, autobusová stanice",
+    "Česká Skalice, náměstí",
+    "Chvalkovice, kostel",
+    "Dvůr Králové nad Labem, autobusová stanice"
+   ],
+   "note": "Náchod – Česká Skalice – Chvalkovice – Dvůr Králové nad Labem, on the timetable for the rebuilding of the Dvůr Králové bus station (the stop stands in Dobrovského street). Two operators run it, BusLine and CDS Náchod. Simplified: a bus every 80 minutes; the real ones run about once an hour at no fixed minute. Three real trips start or end at the ZOO (Náchod 14:30, ZOO 13:11 and 16:18), which 975, 415 and 462 (Trutnovsko) and 536 (Hradecko · Jičínsko) serve. Out of Náchod half of the real buses call at Česká Skalice, třída T. G. Masaryka instead of the railway station.",
+   "sim": [
+    {
+     "name": "411",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Dvůr Králové nad Labem, autobusová stanice",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Rybárna",
+        "Náchod, pod Brankou",
+        "Vysokov, most",
+        "Vysokov, hostinec",
+        "Vysokov, MESA",
+        "Vysokov, mydlárna",
+        "Provodov-Šonov, Kleny",
+        "Česká Skalice, Rozkoš",
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, Malá Skalice",
+        "Česká Skalice, Zájezd",
+        "Velký Třebešov, hostinec",
+        "Velký Třebešov, cihelna",
+        "Chvalkovice, Miskolezy",
+        "Chvalkovice, prodejna",
+        "Chvalkovice, kostel",
+        "Chvalkovice, Malá Bukovina, odbočka",
+        "Chvalkovice, Velká Bukovina",
+        "Vlčkovice v Podkrkonoší, Horní Vlčkovice",
+        "Vlčkovice v Podkrkonoší, pošta",
+        "Vlčkovice v Podkrkonoší, Dolní Vlčkovice",
+        "Choustníkovo Hradiště",
+        "Dvůr Králové nad Labem, Zboží",
+        "Dvůr Králové nad Labem, Hradecká",
+        "Dvůr Králové nad Labem, autobusová stanice"
+       ],
+       "rt": 57,
+       "lay": 2,
+       "at": [
+        "17:40"
+       ]
+      },
+      {
+       "fr": "Dvůr Králové nad Labem, autobusová stanice",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Dvůr Králové nad Labem, autobusová stanice",
+        "Dvůr Králové nad Labem, 17. listopadu",
+        "Dvůr Králové nad Labem, Hradecká",
+        "Dvůr Králové nad Labem, Zboží",
+        "Choustníkovo Hradiště",
+        "Vlčkovice v Podkrkonoší, Dolní Vlčkovice",
+        "Vlčkovice v Podkrkonoší, pošta",
+        "Vlčkovice v Podkrkonoší, Horní Vlčkovice",
+        "Chvalkovice, Velká Bukovina",
+        "Chvalkovice, Malá Bukovina, odbočka",
+        "Chvalkovice, kostel",
+        "Chvalkovice, prodejna",
+        "Chvalkovice, Miskolezy",
+        "Velký Třebešov, cihelna",
+        "Velký Třebešov, hostinec",
+        "Česká Skalice, Zájezd",
+        "Česká Skalice, Malá Skalice",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, Rozkoš",
+        "Provodov-Šonov, Kleny",
+        "Vysokov, mydlárna",
+        "Vysokov, MESA",
+        "Vysokov, hostinec",
+        "Vysokov, most",
+        "Náchod, pod Brankou",
+        "Náchod, Rybárna",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 59,
+       "lay": 2,
+       "at": [
+        "15:18"
+       ]
+      }
+     ],
+     "why": "Every 80, 2 buses: Náchod 12:20, 13:40, 15:00, 16:20, 17:40, 19:00 to Dvůr Králové, bus station, 57 minutes; Dvůr Králové 12:38, 13:58, 15:18, 16:38, 17:58, 19:18 back, 59 minutes."
+    }
+   ]
+  },
+  "382": {
+   "core": [
+    "Náchod, autobusová stanice",
+    "Náchod, Běloves, Kaufland"
+   ],
+   "note": "Náchod – Běloves – Kudowa-Zdrój (Poland) every two hours. The Simutrans line ends at Běloves, Kaufland, the last stop in Czechia; the real bus goes on to Kudowa-Zdrój and is back at Kaufland about 35 minutes later. Two early trips start or end at Bražec, točna, which 381 serves.",
+   "sim": [
+    {
+     "name": "382",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Náchod, Běloves, Kaufland",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Montace",
+        "Náchod, Běloves, stadion",
+        "Náchod, Běloves, škola",
+        "Náchod, Běloves, Kaufland"
+       ],
+       "rt": 9,
+       "lay": 2,
+       "at": [
+        "16:30"
+       ]
+      },
+      {
+       "fr": "Náchod, Běloves, Kaufland",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Náchod, Běloves, Kaufland",
+        "Náchod, Běloves, škola",
+        "Náchod, Běloves, stadion",
+        "Náchod, Montace",
+        "Náchod, restaurace Sport",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 9,
+       "lay": 2,
+       "at": [
+        "15:15"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Náchod, bus station :30 in even hours to Běloves, Kaufland, 9 minutes; Kaufland :15 in odd hours back, 9 minutes."
+    }
+   ]
+  },
+  "360": {
+   "core": [
+    "Police nad Metují, autobusová stanice",
+    "Česká Metuje, obecní úřad",
+    "Teplice nad Metují, náměstí"
+   ],
+   "note": "Police nad Metují – Žďár – Česká Metuje – Teplice nad Metují once an hour, exact. Once a day a bus runs to Česká Metuje, Vlásenka. The 14:22 runs on to Teplice, skály, where 371 stops.",
+   "sim": [
+    {
+     "name": "360",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Police nad Metují, autobusová stanice",
+       "to": "Teplice nad Metují, náměstí",
+       "stops": [
+        "Police nad Metují, autobusová stanice",
+        "Žďár nad Metují, náves",
+        "Žďár nad Metují, hřiště",
+        "Žďár nad Metují, železniční zastávka",
+        "Česká Metuje, obecní úřad",
+        "Teplice nad Metují, Dědov, kovárna",
+        "Teplice nad Metují, Dědov, most",
+        "Teplice nad Metují, Javor, škola",
+        "Teplice nad Metují, Javor, továrna",
+        "Teplice nad Metují, Dolní Teplice, Rybárna",
+        "Teplice nad Metují, pošta",
+        "Teplice nad Metují, náměstí"
+       ],
+       "rt": 22,
+       "lay": 2,
+       "at": [
+        "15:20"
+       ]
+      },
+      {
+       "fr": "Teplice nad Metují, náměstí",
+       "to": "Police nad Metují, autobusová stanice",
+       "stops": [
+        "Teplice nad Metují, náměstí",
+        "Teplice nad Metují, pošta",
+        "Teplice nad Metují, Dolní Teplice, Rybárna",
+        "Teplice nad Metují, Javor, továrna",
+        "Teplice nad Metují, Javor, škola",
+        "Teplice nad Metují, Dědov, most",
+        "Teplice nad Metují, Dědov, kovárna",
+        "Česká Metuje, obecní úřad",
+        "Žďár nad Metují, železniční zastávka",
+        "Žďár nad Metují, hřiště",
+        "Žďár nad Metují, náves",
+        "Police nad Metují, autobusová stanice"
+       ],
+       "rt": 22,
+       "lay": 2,
+       "at": [
+        "15:18"
+       ]
+      }
+     ],
+     "why": "Every 60, 2 buses: Police :20 to Teplice nad Metují, náměstí, 22 minutes; Teplice :18 back, 22 minutes."
+    },
+    {
+     "name": "360 Vlásenka",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Police nad Metují, autobusová stanice",
+       "to": "Česká Metuje, Vlásenka",
+       "stops": [
+        "Police nad Metují, autobusová stanice",
+        "Police nad Metují, škola",
+        "Žďár nad Metují, náves",
+        "Žďár nad Metují, hřiště",
+        "Česká Metuje, obecní úřad",
+        "Česká Metuje, Vlásenka"
+       ],
+       "rt": 14,
+       "lay": 2,
+       "at": [
+        "13:52"
+       ]
+      },
+      {
+       "fr": "Česká Metuje, Vlásenka",
+       "to": "Police nad Metují, autobusová stanice",
+       "stops": [
+        "Česká Metuje, Vlásenka",
+        "Česká Metuje, obecní úřad",
+        "Žďár nad Metují, hřiště",
+        "Žďár nad Metují, náves",
+        "Police nad Metují, autobusová stanice"
+       ],
+       "rt": 11,
+       "lay": 1,
+       "at": [
+        "14:07"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Police 13:52 to Česká Metuje, Vlásenka, 14 minutes; back 14:07, 11 minutes. Vlásenka has no other bus. The bus turns in a minute, as the real one does."
+    }
+   ]
+  },
+  "361": {
+   "core": [
+    "Police nad Metují, autobusová stanice",
+    "Bezděkov nad Metují, Mýto",
+    "Machov, náměstí",
+    "Machov, Machovská Lhota",
+    "Machov, Bělý"
+   ],
+   "note": "Police nad Metují – Bezděkov – Machov – Machovská Lhota – Bělý. A bus leaves Police every hour at :20 for all of these: in odd hours it goes from Bělý straight back to Police, in even hours it comes back through Machov and Bezděkov. A second line runs three real rounds to Machovská Lhota by Velké Petrovice and Vysoká Srbská, odbočka; of these the real 12:15 goes only by Velké Petrovice and the 14:50 only by Vysoká Srbská. Simplified: the real buses take turns less regularly and some skip Bělý.",
+   "sim": [
+    {
+     "name": "361",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Police nad Metují, autobusová stanice",
+       "to": "Police nad Metují, autobusová stanice",
+       "stops": [
+        "Police nad Metují, autobusová stanice",
+        "Police nad Metují, Nádražní",
+        "Velké Petrovice, hlavní silnice",
+        "Bezděkov nad Metují, železniční stanice Police nad Metují",
+        "Bezděkov nad Metují, Mýto",
+        "Bezděkov nad Metují, na otáčce",
+        "Machov, Nízká Srbská, U Božky",
+        "Machov, Nízká Srbská, stará škola",
+        "Machov, pod Končinami",
+        "Machov, Bor",
+        "Machov, náměstí",
+        "Machov, Machovská Lhota",
+        "Machov, náměstí",
+        "Machov, mlýn",
+        "Machov, Bělý",
+        "Police nad Metují, škola",
+        "Police nad Metují, autobusová stanice"
+       ],
+       "rt": 37,
+       "lay": 2,
+       "at": [
+        "15:20"
+       ],
+       "core_to": "Machov, Bělý",
+       "via": [
+        "Machov, Bělý"
+       ]
+      },
+      {
+       "fr": "Police nad Metují, autobusová stanice",
+       "to": "Machov, Bělý",
+       "stops": [
+        "Police nad Metují, autobusová stanice",
+        "Police nad Metují, Nádražní",
+        "Velké Petrovice, hlavní silnice",
+        "Bezděkov nad Metují, železniční stanice Police nad Metují",
+        "Bezděkov nad Metují, Mýto",
+        "Bezděkov nad Metují, na otáčce",
+        "Machov, Nízká Srbská, U Božky",
+        "Machov, Nízká Srbská, stará škola",
+        "Machov, pod Končinami",
+        "Machov, Bor",
+        "Machov, náměstí",
+        "Machov, Machovská Lhota",
+        "Machov, náměstí",
+        "Machov, mlýn",
+        "Machov, Bělý"
+       ],
+       "rt": 28,
+       "lay": 2,
+       "at": [
+        "16:20"
+       ],
+       "core_to": "Bezděkov nad Metují, Mýto",
+       "notvia": [
+        "Police nad Metují, škola",
+        "Velké Petrovice, obecní úřad",
+        "Vysoká Srbská, odbočka"
+       ]
+      },
+      {
+       "fr": "Machov, Bělý",
+       "to": "Police nad Metují, autobusová stanice",
+       "stops": [
+        "Machov, Bělý",
+        "Machov, mlýn",
+        "Machov, náměstí",
+        "Machov, Bor",
+        "Machov, pod Končinami",
+        "Machov, Nízká Srbská, stará škola",
+        "Machov, Nízká Srbská, U Božky",
+        "Bezděkov nad Metují, na otáčce",
+        "Bezděkov nad Metují, Mýto",
+        "Bezděkov nad Metují, železniční stanice Police nad Metují",
+        "Velké Petrovice, hlavní silnice",
+        "Police nad Metují, Nádražní",
+        "Police nad Metují, autobusová stanice"
+       ],
+       "rt": 23,
+       "lay": 2,
+       "knot": "Machov, náměstí",
+       "knot_rt": 6,
+       "knot_at": [
+        "16:58"
+       ],
+       "notvia": [
+        "Velké Petrovice, obecní úřad"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Police :20 in odd hours by Machov and Machovská Lhota to Bělý and straight back, 37 minutes; Police :20 in even hours the same way to Bělý, 28 minutes; Bělý :52 back through Machov and Bezděkov, 23 minutes."
+    },
+    {
+     "name": "361 Velké Petrovice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Police nad Metují, autobusová stanice",
+       "to": "Machov, Machovská Lhota",
+       "stops": [
+        "Police nad Metují, autobusová stanice",
+        "Police nad Metují, Nádražní",
+        "Velké Petrovice, most",
+        "Velké Petrovice, obecní úřad",
+        "Velké Petrovice, hlavní silnice",
+        "Bezděkov nad Metují, železniční stanice Police nad Metují",
+        "Bezděkov nad Metují, Mýto",
+        "Vysoká Srbská, odbočka",
+        "Machov, Nízká Srbská, U Božky",
+        "Machov, Nízká Srbská, stará škola",
+        "Machov, pod Končinami",
+        "Machov, Bor",
+        "Machov, náměstí",
+        "Machov, Machovská Lhota"
+       ],
+       "rt": 25,
+       "lay": 2,
+       "at": [
+        "12:15",
+        "13:45",
+        "14:50"
+       ]
+      },
+      {
+       "fr": "Machov, Machovská Lhota",
+       "to": "Police nad Metují, autobusová stanice",
+       "stops": [
+        "Machov, Machovská Lhota",
+        "Machov, náměstí",
+        "Machov, Bor",
+        "Machov, pod Končinami",
+        "Machov, Nízká Srbská, stará škola",
+        "Machov, Nízká Srbská, U Božky",
+        "Bezděkov nad Metují, na otáčce",
+        "Bezděkov nad Metují, Mýto",
+        "Bezděkov nad Metují, železniční stanice Police nad Metují",
+        "Velké Petrovice, hlavní silnice",
+        "Police nad Metují, Nádražní",
+        "Police nad Metují, autobusová stanice"
+       ],
+       "rt": 20,
+       "lay": 2,
+       "at": [
+        "12:49",
+        "14:19",
+        "15:19"
+       ],
+       "notvia": [
+        "Machov, Bělý"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Police 12:15, 13:45 and 14:50 by Velké Petrovice and Vysoká Srbská, odbočka to Machovská Lhota, 25 minutes; back 12:49, 14:19 and 15:19 by Bezděkov, 20 minutes. Velké Petrovice, obecní úřad and most and Vysoká Srbská, odbočka have no other bus."
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "363": {
+   "core": [
+    "Police nad Metují, autobusová stanice",
+    "Police nad Metují, Hlavňov, točna",
+    "Suchý Důl, obecní úřad",
+    "Suchý Důl, Slavný"
+   ],
+   "note": "Rounds from Police nad Metují by Hlavňov and Suchý Důl once an hour, exact: in even hours by Hlavňov first and on to Slavný, in odd hours the shorter round the other way, without Slavný (the first of these really leaves at 13:50).",
+   "sim": [
+    {
+     "name": "363",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Police nad Metují, autobusová stanice",
+       "to": "Police nad Metují, autobusová stanice",
+       "stops": [
+        "Police nad Metují, autobusová stanice",
+        "Police nad Metují, Ostašská",
+        "Bukovice",
+        "Police nad Metují, Hlavňov, most",
+        "Police nad Metují, Hlavňov, prodejna",
+        "Police nad Metují, Hlavňov, točna",
+        "Suchý Důl, obecní úřad",
+        "Suchý Důl, Na Drahách",
+        "Suchý Důl, MŠ",
+        "Suchý Důl, Slavný",
+        "Suchý Důl, MŠ",
+        "Suchý Důl, Na Drahách",
+        "Suchý Důl, obecní úřad",
+        "Suchý Důl, dolní",
+        "Police nad Metují, škola",
+        "Police nad Metují, autobusová stanice"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "at": [
+        "14:43"
+       ],
+       "core_to": "Police nad Metují, Hlavňov, točna",
+       "via": [
+        "Suchý Důl, Slavný"
+       ]
+      },
+      {
+       "fr": "Police nad Metují, autobusová stanice",
+       "to": "Police nad Metují, autobusová stanice",
+       "stops": [
+        "Police nad Metují, autobusová stanice",
+        "Police nad Metují, škola",
+        "Suchý Důl, dolní",
+        "Suchý Důl, obecní úřad",
+        "Police nad Metují, Hlavňov, točna",
+        "Police nad Metují, Hlavňov, prodejna",
+        "Police nad Metují, Hlavňov, most",
+        "Bukovice",
+        "Police nad Metují, Ostašská",
+        "Police nad Metují, autobusová stanice"
+       ],
+       "rt": 20,
+       "lay": 2,
+       "at": [
+        "15:43"
+       ],
+       "core_to": "Police nad Metují, Hlavňov, točna",
+       "notvia": [
+        "Suchý Důl, Slavný"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Police :43 in even hours by Hlavňov and Suchý Důl to Slavný and back, 30 minutes; :43 in odd hours by Suchý Důl and Hlavňov, 20 minutes."
+    }
+   ]
+  },
+  "371": {
+   "core": [
+    "Broumov, železniční stanice",
+    "Meziměstí, železniční stanice",
+    "Teplice nad Metují, náměstí",
+    "Adršpach, Horní Adršpach, železniční zastávka"
+   ],
+   "note": "Broumov – Meziměstí – Teplice nad Metují once an hour. Every second bus goes on to Adršpach and from there as 408 to Trutnov; passengers stay on. The others run Broumov, Olivětín – Teplice. Two operators share the number, P-transport and CDS Náchod. The 14:40 to Meziměstí, back 15:00, has no slot of its own; the Teplice trips that start at skály (12:52, 14:58) start at náměstí here, and the other line serves skály.",
+   "sim": [
+    {
+     "name": "371 + 408",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Broumov, železniční stanice",
+       "to": "Adršpach, Horní Adršpach, železniční zastávka",
+       "stops": [
+        "Broumov, železniční stanice",
+        "Broumov, hotel Veba",
+        "Broumov, městský úřad",
+        "Hejtmánkovice, kovárna",
+        "Hejtmánkovice, kulturní dům",
+        "Hejtmánkovice, hostinec",
+        "Hejtmánkovice, u dubu",
+        "Jetřichov, Barum",
+        "Meziměstí, Bělidlo",
+        "Meziměstí, železniční stanice",
+        "Meziměstí, Bělidlo",
+        "Vernéřovice, bytovka",
+        "Vernéřovice, škola",
+        "Vernéřovice, odbočka Březová",
+        "Teplice nad Metují, Bohdašín, železniční zastávka",
+        "Teplice nad Metují, Bohdašín",
+        "Teplice nad Metují, Dolní Teplice, železniční stanice",
+        "Teplice nad Metují, Dolní Teplice, Rybárna",
+        "Teplice nad Metují, pošta",
+        "Teplice nad Metují, náměstí",
+        "Teplice nad Metují, Kamenec",
+        "Teplice nad Metují, skály",
+        "Teplice nad Metují, Bučnice",
+        "Adršpach, Dolní Adršpach, odbočka Zdoňov",
+        "Teplice nad Metují, Zdoňov, kostel",
+        "Teplice nad Metují, Zdoňov, točna",
+        "Teplice nad Metují, Zdoňov, kostel",
+        "Adršpach, Dolní Adršpach, skály",
+        "Adršpach, Dolní Adršpach, zámek",
+        "Adršpach, Horní Adršpach, železniční zastávka"
+       ],
+       "rt": 64,
+       "lay": 2,
+       "at": [
+        "13:30"
+       ]
+      },
+      {
+       "fr": "Adršpach, Horní Adršpach, železniční zastávka",
+       "to": "Trutnov, autobusová stanice",
+       "stops": [
+        "Adršpach, Horní Adršpach, železniční zastávka",
+        "Jívka, Hodkovice",
+        "Jívka, Janovice, hostinec",
+        "Jívka, Janovice, pila",
+        "Jívka, Horní Vernéřovice, horní",
+        "Jívka, Horní Vernéřovice, autobusová stanice",
+        "Jívka, odbočka SKJ",
+        "Radvanice, autobusová stanice",
+        "Radvanice, železniční stanice",
+        "Chvaleč, horní",
+        "Chvaleč, obchod",
+        "Chvaleč, dolní",
+        "Chvaleč, Petříkovice, hřiště",
+        "Chvaleč, Petříkovice, sjezdovka",
+        "Chvaleč, Petříkovice, dolní",
+        "Trutnov, Poříčí, Petříkovická",
+        "Trutnov, Poříčí, viadukty",
+        "Trutnov, Poříčí, elektrárna",
+        "Trutnov, Poříčí, škola",
+        "Trutnov, Poříčí, náměstí",
+        "Trutnov, Poříčí, Ječná",
+        "Trutnov, Poříčí, Ekvita",
+        "Trutnov, Náchodská",
+        "Trutnov, Lidl",
+        "Trutnov, Polská",
+        "Trutnov, železniční stanice",
+        "Trutnov, autobusová stanice"
+       ],
+       "rt": 55,
+       "lines": [
+        "408"
+       ],
+       "untimed": true,
+       "board": true,
+       "note": "numbered 408 from here, the passengers stay on"
+      },
+      {
+       "fr": "Trutnov, autobusová stanice",
+       "to": "Adršpach, Horní Adršpach, železniční zastávka",
+       "stops": [
+        "Trutnov, autobusová stanice",
+        "Trutnov, železniční stanice",
+        "Trutnov, Polská",
+        "Trutnov, Lidl",
+        "Trutnov, Náchodská",
+        "Trutnov, Poříčí, Ekvita",
+        "Trutnov, Poříčí, Ječná",
+        "Trutnov, Poříčí, náměstí",
+        "Trutnov, Poříčí, škola",
+        "Trutnov, Poříčí, elektrárna",
+        "Trutnov, Poříčí, viadukty",
+        "Trutnov, Poříčí, Petříkovická",
+        "Chvaleč, Petříkovice, dolní",
+        "Chvaleč, Petříkovice, sjezdovka",
+        "Chvaleč, Petříkovice, hřiště",
+        "Chvaleč, dolní",
+        "Chvaleč, obchod",
+        "Chvaleč, horní",
+        "Radvanice, železniční stanice",
+        "Radvanice, autobusová stanice",
+        "Jívka, odbočka SKJ",
+        "Jívka, Horní Vernéřovice, autobusová stanice",
+        "Jívka, Horní Vernéřovice, horní",
+        "Jívka, Janovice, pila",
+        "Jívka, Janovice, hostinec",
+        "Jívka, Hodkovice",
+        "Adršpach, Horní Adršpach, železniční zastávka"
+       ],
+       "rt": 51,
+       "lay": 2,
+       "at": [
+        "14:38"
+       ],
+       "core_to": "Jívka, Horní Vernéřovice, autobusová stanice",
+       "lines": [
+        "408"
+       ]
+      },
+      {
+       "fr": "Adršpach, Horní Adršpach, železniční zastávka",
+       "to": "Broumov, železniční stanice",
+       "stops": [
+        "Adršpach, Horní Adršpach, železniční zastávka",
+        "Adršpach, Dolní Adršpach, zámek",
+        "Adršpach, Dolní Adršpach, skály",
+        "Teplice nad Metují, Zdoňov, kostel",
+        "Adršpach, Dolní Adršpach, odbočka Zdoňov",
+        "Teplice nad Metují, Bučnice",
+        "Teplice nad Metují, skály",
+        "Teplice nad Metují, Kamenec",
+        "Teplice nad Metují, náměstí",
+        "Teplice nad Metují, pošta",
+        "Teplice nad Metují, Dolní Teplice, Rybárna",
+        "Teplice nad Metují, Dolní Teplice, železniční stanice",
+        "Teplice nad Metují, Bohdašín",
+        "Teplice nad Metují, Bohdašín, železniční zastávka",
+        "Vernéřovice, odbočka Březová",
+        "Vernéřovice, škola",
+        "Vernéřovice, bytovka",
+        "Meziměstí, Bělidlo",
+        "Meziměstí, železniční stanice",
+        "Meziměstí, Bělidlo",
+        "Jetřichov, Barum",
+        "Hejtmánkovice, u dubu",
+        "Hejtmánkovice, hostinec",
+        "Hejtmánkovice, kulturní dům",
+        "Hejtmánkovice, kovárna",
+        "Broumov, městský úřad",
+        "Broumov, hotel Veba",
+        "Broumov, železniční stanice"
+       ],
+       "rt": 63,
+       "lines": [
+        "371"
+       ],
+       "untimed": true,
+       "board": true,
+       "note": "numbered 371 from here, the passengers stay on"
+      }
+     ],
+     "why": "Every 120, 3 buses: Broumov, railway station :30 in odd hours as 371 to Adršpach, 64 minutes, straight on as 408 to Trutnov, bus station, 55 minutes; Trutnov :38 in even hours as 408 to Adršpach, 51 minutes, straight on as 371 to Broumov, 63 minutes. The number changes at Adršpach, Horní Adršpach, železniční zastávka. The real buses leave Broumov at 11:25, 13:30 and 15:25 and Trutnov at 12:35, 14:32 and 16:40.",
+     "window": [
+      "12:30",
+      "16:30"
+     ]
+    },
+    {
+     "name": "371 Teplice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Broumov, Olivětín, Veba",
+       "to": "Teplice nad Metují, náměstí",
+       "stops": [
+        "Broumov, Olivětín, Veba",
+        "Broumov, stavebniny",
+        "Broumov, Soukenická",
+        "Broumov, železniční stanice",
+        "Broumov, hotel Veba",
+        "Broumov, městský úřad",
+        "Hejtmánkovice, kovárna",
+        "Hejtmánkovice, kulturní dům",
+        "Hejtmánkovice, hostinec",
+        "Hejtmánkovice, u dubu",
+        "Jetřichov, Barum",
+        "Meziměstí, Bělidlo",
+        "Meziměstí, železniční stanice",
+        "Meziměstí, Bělidlo",
+        "Vernéřovice, bytovka",
+        "Vernéřovice, škola",
+        "Vernéřovice, odbočka Březová",
+        "Teplice nad Metují, Bohdašín, železniční zastávka",
+        "Teplice nad Metují, Bohdašín",
+        "Teplice nad Metují, Dolní Teplice, železniční stanice",
+        "Teplice nad Metují, Dolní Teplice, Rybárna",
+        "Teplice nad Metují, pošta",
+        "Teplice nad Metují, náměstí"
+       ],
+       "rt": 45,
+       "lay": 2,
+       "knot": "Broumov, železniční stanice",
+       "knot_rt": 7,
+       "knot_at": [
+        "16:22"
+       ],
+       "core_to": "Meziměstí, železniční stanice",
+       "notvia": [
+        "Adršpach, Horní Adršpach, železniční zastávka"
+       ]
+      },
+      {
+       "fr": "Teplice nad Metují, náměstí",
+       "to": "Broumov, Olivětín, Veba",
+       "stops": [
+        "Teplice nad Metují, náměstí",
+        "Teplice nad Metují, pošta",
+        "Teplice nad Metují, Dolní Teplice, Rybárna",
+        "Teplice nad Metují, Dolní Teplice, železniční stanice",
+        "Teplice nad Metují, Bohdašín",
+        "Teplice nad Metují, Bohdašín, železniční zastávka",
+        "Vernéřovice, odbočka Březová",
+        "Vernéřovice, škola",
+        "Vernéřovice, bytovka",
+        "Meziměstí, Bělidlo",
+        "Meziměstí, železniční stanice",
+        "Meziměstí, Bělidlo",
+        "Jetřichov, Barum",
+        "Hejtmánkovice, u dubu",
+        "Hejtmánkovice, hostinec",
+        "Hejtmánkovice, kulturní dům",
+        "Hejtmánkovice, kovárna",
+        "Broumov, městský úřad",
+        "Broumov, hotel Veba",
+        "Broumov, železniční stanice",
+        "Broumov, Soukenická",
+        "Broumov, stavebniny",
+        "Broumov, Olivětín, Veba"
+       ],
+       "rt": 45,
+       "lay": 2,
+       "at": [
+        "17:03"
+       ],
+       "core_to": "Broumov, železniční stanice",
+       "notvia": [
+        "Adršpach, Horní Adršpach, železniční zastávka"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Broumov, Olivětín, Veba :15 in even hours – Broumov, railway station :22 – Teplice nad Metují, náměstí, 45 minutes; Teplice :03 in odd hours back, 45 minutes."
+    }
+   ]
+  },
+  "408": {
+   "core": [
+    "Radvanice, autobusová stanice",
+    "Trutnov, autobusová stanice"
+   ],
+   "note": "Trutnov – Radvanice – Jívka – Adršpach. Its card is on Trutnovsko. The buses that run through at Adršpach to Broumov are typed here, on card 371 (line 371 + 408).",
+   "sim": []
+  },
+  "372": {
+   "core": [
+    "Broumov, železniční stanice",
+    "Martínkovice, rozcestí",
+    "Božanov, obecní úřad",
+    "Božanov, horní",
+    "Otovice, točna"
+   ],
+   "note": "Broumov – Martínkovice – Božanov once an hour and Broumov – Otovice every 90 minutes. Simplified: the real buses run at no fixed minute. On the way out every bus goes round by Martínkovice, váha and pod lesem and Božanov, Dům seniorů, as the 14:35 does; most real trips leave one or both out.",
+   "sim": [
+    {
+     "name": "372",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Broumov, železniční stanice",
+       "to": "Božanov, horní",
+       "stops": [
+        "Broumov, železniční stanice",
+        "Broumov, nemocnice",
+        "Broumov, pila",
+        "Martínkovice, letiště Aeroklubu Broumov",
+        "Martínkovice, rozcestí",
+        "Martínkovice, váha",
+        "Martínkovice, pod lesem",
+        "Martínkovice, váha",
+        "Martínkovice, rozcestí",
+        "Božanov, obecní úřad",
+        "Božanov, Dům seniorů",
+        "Božanov, dolní",
+        "Božanov, kemp",
+        "Božanov, horní"
+       ],
+       "rt": 29,
+       "lay": 2,
+       "at": [
+        "14:08"
+       ],
+       "core_to": "Božanov, obecní úřad"
+      },
+      {
+       "fr": "Božanov, horní",
+       "to": "Broumov, železniční stanice",
+       "stops": [
+        "Božanov, horní",
+        "Božanov, kemp",
+        "Božanov, obecní úřad",
+        "Martínkovice, rozcestí",
+        "Martínkovice, letiště Aeroklubu Broumov",
+        "Broumov, pila",
+        "Broumov, nemocnice",
+        "Broumov, železniční stanice"
+       ],
+       "rt": 17,
+       "lay": 2,
+       "at": [
+        "16:39"
+       ]
+      }
+     ],
+     "why": "Every 60, 1 bus: Broumov, railway station :08 to Božanov, horní, 29 minutes; Božanov :39 back the direct way, 17 minutes."
+    },
+    {
+     "name": "372 Otovice",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Broumov, železniční stanice",
+       "to": "Otovice, točna",
+       "stops": [
+        "Broumov, železniční stanice",
+        "Broumov, Velká Ves, ČOV",
+        "Otovice, křižovatka",
+        "Otovice, statek",
+        "Otovice, prodejna",
+        "Otovice, točna"
+       ],
+       "rt": 10,
+       "lay": 2,
+       "at": [
+        "13:30"
+       ]
+      },
+      {
+       "fr": "Otovice, točna",
+       "to": "Broumov, železniční stanice",
+       "stops": [
+        "Otovice, točna",
+        "Otovice, prodejna",
+        "Otovice, statek",
+        "Otovice, křižovatka",
+        "Broumov, Velká Ves, ČOV",
+        "Broumov, železniční stanice"
+       ],
+       "rt": 10,
+       "lay": 2,
+       "at": [
+        "13:53"
+       ]
+      }
+     ],
+     "why": "Every 90, 1 bus: Broumov, railway station 12:00, 13:30, 15:00, 16:30, 18:00, 19:30 to Otovice, točna, 10 minutes; back 12:23, 13:53, 15:23, 16:53, 18:23, 19:53, 10 minutes. Otovice has no other bus on workdays."
+    }
+   ]
+  },
+  "374": {
+   "core": [
+    "Broumov, železniční stanice",
+    "Broumov, Rožmitál, točna",
+    "Šonov, konečná"
+   ],
+   "note": "Broumov – Rožmitál – Šonov with one bus. Simplified: every 80 minutes; the real bus makes six rounds from 12:00 to 20:00, about 70 minutes apart.",
+   "sim": [
+    {
+     "name": "374",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Broumov, železniční stanice",
+       "to": "Šonov, konečná",
+       "stops": [
+        "Broumov, železniční stanice",
+        "Broumov, Rožmitál, rozcestí",
+        "Broumov, Rožmitál, prodejna",
+        "Broumov, Rožmitál, točna",
+        "Broumov, Rožmitál, prodejna",
+        "Šonov, obecní úřad",
+        "Šonov, ZD",
+        "Šonov, kulturní dům",
+        "Šonov, konečná"
+       ],
+       "rt": 20,
+       "lay": 2,
+       "at": [
+        "14:50"
+       ]
+      },
+      {
+       "fr": "Šonov, konečná",
+       "to": "Broumov, železniční stanice",
+       "stops": [
+        "Šonov, konečná",
+        "Šonov, kulturní dům",
+        "Šonov, ZD",
+        "Šonov, obecní úřad",
+        "Broumov, Rožmitál, rozcestí",
+        "Broumov, železniční stanice"
+       ],
+       "rt": 15,
+       "lay": 2,
+       "at": [
+        "15:12"
+       ]
+      }
+     ],
+     "why": "Every 80, 1 bus: Broumov, railway station 12:10, 13:30, 14:50, 16:10, 17:30, 18:50 to Šonov, konečná, 20 minutes; back 12:32, 13:52, 15:12, 16:32, 17:52, 19:12, 15 minutes."
+    }
+   ]
+  },
+  "373": {
+   "core": [
+    "Broumov, železniční stanice",
+    "Broumov, Benešov, točna"
+   ],
+   "note": "Broumov – Benešov. Two buses a day go there (Broumov 6:45 and 14:00) and one comes back (6:58).",
+   "sim": [
+    {
+     "name": "373",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Broumov, železniční stanice",
+       "to": "Broumov, Benešov, točna",
+       "stops": [
+        "Broumov, železniční stanice",
+        "Broumov, Soukenická",
+        "Broumov, stavebniny",
+        "Broumov, Olivětín, Veba",
+        "Broumov, Olivětín, hostinec",
+        "Broumov, Benešov, penzion",
+        "Broumov, Benešov, točna"
+       ],
+       "rt": 9,
+       "lay": 2,
+       "at": [
+        "14:00"
+       ]
+      },
+      {
+       "fr": "Broumov, Benešov, točna",
+       "to": "Broumov, železniční stanice",
+       "stops": [
+        "Broumov, Benešov, točna",
+        "Broumov, Benešov, penzion",
+        "Broumov, Olivětín, hostinec",
+        "Broumov, Olivětín, Veba",
+        "Broumov, stavebniny",
+        "Broumov, Soukenická",
+        "Broumov, železniční stanice"
+       ],
+       "rt": 10,
+       "lay": 2,
+       "at": [
+        "14:58"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Broumov, railway station 14:00 to Benešov, točna, 9 minutes; back 14:58 (the real 6:58), 10 minutes. Benešov has no other bus."
+    }
+   ]
+  },
+  "376": {
+   "core": [
+    "Křinice, konečná",
+    "Broumov, železniční stanice",
+    "Heřmánkovice, obecní úřad",
+    "Heřmánkovice, točna"
+   ],
+   "note": "Křinice – Broumov – Heřmánkovice once an hour. Simplified: one bus runs through Broumov all the time, as the real one does from 15:41; before that two buses share the two villages. Every bus runs to Heřmánkovice, točna, a minute past the Janovičky turn-off where most real ones turn.",
+   "sim": [
+    {
+     "name": "376",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Křinice, konečná",
+       "to": "Heřmánkovice, točna",
+       "stops": [
+        "Křinice, konečná",
+        "Křinice, horní",
+        "Křinice, kompostárna",
+        "Křinice, škola",
+        "Křinice, kovárna",
+        "Křinice, dolní",
+        "Křinice, Krymz",
+        "Broumov, pila",
+        "Broumov, nemocnice",
+        "Broumov, železniční stanice",
+        "Broumov, Soukenická",
+        "Broumov, stavebniny",
+        "Broumov, Olivětín, Veba",
+        "Broumov, Olivětín, hostinec",
+        "Broumov, Olivětín, železniční stanice",
+        "Heřmánkovice, rozcestí",
+        "Heřmánkovice, kampelička",
+        "Heřmánkovice, obecní úřad",
+        "Heřmánkovice, celnice",
+        "Heřmánkovice, odbočka Janovičky",
+        "Heřmánkovice, točna"
+       ],
+       "rt": 28,
+       "lay": 2,
+       "knot": "Broumov, železniční stanice",
+       "knot_rt": 14,
+       "knot_at": [
+        "15:55"
+       ],
+       "core_to": "Heřmánkovice, odbočka Janovičky"
+      },
+      {
+       "fr": "Heřmánkovice, točna",
+       "to": "Křinice, konečná",
+       "stops": [
+        "Heřmánkovice, točna",
+        "Heřmánkovice, odbočka Janovičky",
+        "Heřmánkovice, celnice",
+        "Heřmánkovice, obecní úřad",
+        "Heřmánkovice, kampelička",
+        "Heřmánkovice, rozcestí",
+        "Broumov, Olivětín, železniční stanice",
+        "Broumov, Olivětín, hostinec",
+        "Broumov, Olivětín, Veba",
+        "Broumov, stavebniny",
+        "Broumov, Soukenická",
+        "Broumov, železniční stanice",
+        "Broumov, nemocnice",
+        "Broumov, pila",
+        "Křinice, Krymz",
+        "Křinice, dolní",
+        "Křinice, kovárna",
+        "Křinice, škola",
+        "Křinice, kompostárna",
+        "Křinice, horní",
+        "Křinice, konečná"
+       ],
+       "rt": 28,
+       "lay": 2,
+       "knot": "Heřmánkovice, odbočka Janovičky",
+       "knot_rt": 1,
+       "knot_at": [
+        "16:12"
+       ],
+       "core_to": "Broumov, železniční stanice"
+      }
+     ],
+     "why": "Every 60, 1 bus: Křinice, konečná :41 – Broumov, railway station :55 – Heřmánkovice, točna, 28 minutes; Heřmánkovice :11 – Broumov :25 – Křinice, 28 minutes."
+    }
+   ]
+  },
+  "364": {
+   "core": [
+    "Broumov, železniční stanice",
+    "Hynčice, železniční zastávka",
+    "Meziměstí, železniční stanice",
+    "Meziměstí, Ruprechtice, točna"
+   ],
+   "note": "Meziměstí – Ruprechtice and Meziměstí – Vižňov (366) with one bus in turn, as the real times allow, and one trip a day from Broumov by Hynčice to Ruprechtice and back. Simplified: every 90 minutes to each village; the real bus runs at no fixed minute. After Vižňov the bus also goes to Starostín and back, where the real 366 calls once a day (7:14). The 13:45 from Broumov really goes on from Ruprechtice to Meziměstí, and the bus back to Broumov is another one.",
+   "sim": [
+    {
+     "name": "364 + 366",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Meziměstí, železniční stanice",
+       "to": "Meziměstí, Ruprechtice, točna",
+       "stops": [
+        "Meziměstí, železniční stanice",
+        "Meziměstí, zdravotní středisko",
+        "Meziměstí, škola",
+        "Meziměstí, Ruprechtice, kostel",
+        "Meziměstí, Ruprechtice, hostinec",
+        "Meziměstí, Ruprechtice, kovárna",
+        "Meziměstí, Ruprechtice, pod Špičákem",
+        "Meziměstí, Ruprechtice, točna"
+       ],
+       "rt": 9,
+       "lay": 2,
+       "at": [
+        "15:25"
+       ]
+      },
+      {
+       "fr": "Meziměstí, Ruprechtice, točna",
+       "to": "Meziměstí, železniční stanice",
+       "stops": [
+        "Meziměstí, Ruprechtice, točna",
+        "Meziměstí, Ruprechtice, pod Špičákem",
+        "Meziměstí, Ruprechtice, kovárna",
+        "Meziměstí, Ruprechtice, hostinec",
+        "Meziměstí, Ruprechtice, kostel",
+        "Meziměstí, škola",
+        "Meziměstí, zdravotní středisko",
+        "Meziměstí, železniční stanice"
+       ],
+       "rt": 9,
+       "lay": 2,
+       "at": [
+        "15:36"
+       ]
+      },
+      {
+       "fr": "Meziměstí, železniční stanice",
+       "to": "Meziměstí, Vižňov, konečná",
+       "stops": [
+        "Meziměstí, železniční stanice",
+        "Meziměstí, zdravotní středisko",
+        "Meziměstí, Vižňov, dolní",
+        "Meziměstí, Vižňov, odbočka Pomeznice",
+        "Meziměstí, Vižňov, hasičská zbrojnice",
+        "Meziměstí, Vižňov, konečná"
+       ],
+       "rt": 8,
+       "lay": 2,
+       "at": [
+        "15:50"
+       ],
+       "lines": [
+        "366"
+       ],
+       "note": "as 366"
+      },
+      {
+       "fr": "Meziměstí, Vižňov, konečná",
+       "to": "Meziměstí, železniční stanice",
+       "stops": [
+        "Meziměstí, Vižňov, konečná",
+        "Meziměstí, Vižňov, hasičská zbrojnice",
+        "Meziměstí, Vižňov, odbočka Pomeznice",
+        "Meziměstí, Vižňov, dolní",
+        "Meziměstí, zdravotní středisko",
+        "Meziměstí, železniční stanice",
+        "Meziměstí, Starostín",
+        "Meziměstí, železniční stanice"
+       ],
+       "rt": 12,
+       "lay": 2,
+       "at": [
+        "16:00"
+       ],
+       "lines": [
+        "366"
+       ],
+       "note": "as 366"
+      }
+     ],
+     "why": "Every 90, 1 bus: Meziměstí, railway station 12:25, 13:55, 15:25, 16:55, 18:25 as 364 to Ruprechtice, 9 minutes, back 9 minutes; 12:50, 14:20, 15:50, 17:20, 18:50 as 366 to Vižňov, 8 minutes, back through Meziměstí to Starostín and to Meziměstí again, 12 minutes. The number changes at Meziměstí; everyone gets off there."
+    },
+    {
+     "name": "364 Broumov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Broumov, železniční stanice",
+       "to": "Meziměstí, Ruprechtice, točna",
+       "stops": [
+        "Broumov, železniční stanice",
+        "Broumov, Soukenická",
+        "Broumov, stavebniny",
+        "Broumov, Olivětín, Veba",
+        "Broumov, Olivětín, hostinec",
+        "Broumov, Olivětín, železniční stanice",
+        "Heřmánkovice, rozcestí",
+        "Hynčice, železniční zastávka",
+        "Jetřichov, Lučná",
+        "Meziměstí, Ruprechtice, kostel",
+        "Meziměstí, Ruprechtice, hostinec",
+        "Meziměstí, Ruprechtice, kovárna",
+        "Meziměstí, Ruprechtice, pod Špičákem",
+        "Meziměstí, Ruprechtice, točna"
+       ],
+       "rt": 33,
+       "lay": 2,
+       "at": [
+        "13:45"
+       ]
+      },
+      {
+       "fr": "Meziměstí, Ruprechtice, točna",
+       "to": "Broumov, železniční stanice",
+       "stops": [
+        "Meziměstí, Ruprechtice, točna",
+        "Meziměstí, Ruprechtice, pod Špičákem",
+        "Meziměstí, Ruprechtice, kovárna",
+        "Meziměstí, Ruprechtice, hostinec",
+        "Meziměstí, Ruprechtice, kostel",
+        "Jetřichov, Lučná",
+        "Hynčice, železniční zastávka",
+        "Heřmánkovice, rozcestí",
+        "Broumov, Olivětín, železniční stanice",
+        "Broumov, Olivětín, hostinec",
+        "Broumov, Olivětín, Veba",
+        "Broumov, stavebniny",
+        "Broumov, Soukenická",
+        "Broumov, železniční stanice"
+       ],
+       "rt": 22,
+       "lay": 2,
+       "at": [
+        "14:20"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Broumov, railway station 13:45 by Olivětín and Hynčice to Ruprechtice, 33 minutes; back 14:20 (the real 14:00), 22 minutes. Hynčice has no other bus in the afternoon.",
+     "window": [
+      "13:15",
+      "15:15"
+     ]
+    }
+   ]
+  },
+  "366": {
+   "core": [
+    "Meziměstí, železniční stanice",
+    "Meziměstí, Vižňov, konečná"
+   ],
+   "note": "Meziměstí – Vižňov every 90 minutes. On the card of 364: one bus runs 364 and 366 in turn from Meziměstí. The bus also goes to Starostín, where the real one calls at 7:14.",
+   "sim": []
+  },
+  "321": {
+   "core": [
+    "Červený Kostelec, autobusová stanice",
+    "Červená Hora, kaplička",
+    "Hořičky, náměstí"
+   ],
+   "note": "Červený Kostelec – Červená Hora – Slatina nad Úpou – Hořičky once an hour with one bus, on the real minutes; the real bus leaves some hours out.",
+   "sim": [
+    {
+     "name": "321",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Červený Kostelec, autobusová stanice",
+       "to": "Hořičky, náměstí",
+       "stops": [
+        "Červený Kostelec, autobusová stanice",
+        "Červený Kostelec, odbočka železniční stanice",
+        "Červený Kostelec, Elitex",
+        "Červený Kostelec, Stolín, průmyslová zóna",
+        "Červený Kostelec, Stolín",
+        "Červený Kostelec, Olešnice, u Bašů",
+        "Červená Hora, kaplička",
+        "Slatina nad Úpou, mlýn",
+        "Slatina nad Úpou, odbočka Boušín",
+        "Slatina nad Úpou, pošta",
+        "Slatina nad Úpou, odbočka Mečov",
+        "Litoboř",
+        "Hořičky, náměstí"
+       ],
+       "rt": 24,
+       "lay": 2,
+       "at": [
+        "15:35"
+       ]
+      },
+      {
+       "fr": "Hořičky, náměstí",
+       "to": "Červený Kostelec, autobusová stanice",
+       "stops": [
+        "Hořičky, náměstí",
+        "Litoboř",
+        "Slatina nad Úpou, odbočka Mečov",
+        "Slatina nad Úpou, pošta",
+        "Slatina nad Úpou, odbočka Boušín",
+        "Slatina nad Úpou, mlýn",
+        "Červená Hora, kaplička",
+        "Červený Kostelec, Olešnice, u Bašů",
+        "Červený Kostelec, Stolín",
+        "Červený Kostelec, Stolín, průmyslová zóna",
+        "Červený Kostelec, Elitex",
+        "Červený Kostelec, odbočka železniční stanice",
+        "Červený Kostelec, autobusová stanice"
+       ],
+       "rt": 24,
+       "lay": 2,
+       "at": [
+        "16:01"
+       ]
+      }
+     ],
+     "why": "Every 60, 1 bus: Červený Kostelec, bus station :35 to Hořičky, 24 minutes; Hořičky :01 back, 24 minutes."
+    }
+   ]
+  },
+  "320": {
+   "core": [
+    "Česká Skalice, náměstí",
+    "Studnice, hostinec",
+    "Žernov",
+    "Červená Hora, kaplička",
+    "Červený Kostelec, autobusová stanice"
+   ],
+   "note": "Rounds from Česká Skalice by Studnice, Červená Hora and Žernov, exact: in even hours by Studnice first, in odd hours by Žernov first. A second line runs through between Červený Kostelec and Česká Skalice by Žernov, on the real minutes.",
+   "sim": [
+    {
+     "name": "320",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Česká Skalice, náměstí",
+       "to": "Česká Skalice, náměstí",
+       "stops": [
+        "Česká Skalice, náměstí",
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, Zlíč, odbočka Ratibořice",
+        "Studnice, Zblov",
+        "Studnice, hostinec",
+        "Studnice, Řešetova Lhota, hostinec",
+        "Studnice, Řešetova Lhota, Pastviště",
+        "Studnice, Bakov",
+        "Studnice, Všeliby",
+        "Červená Hora, obecní úřad",
+        "Červená Hora, kaplička",
+        "Červená Hora, obecní úřad",
+        "Žernov",
+        "Česká Skalice, Zlíč, pod Žernovem",
+        "Česká Skalice, Zlíč, odbočka Ratibořice",
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, náměstí"
+       ],
+       "rt": 37,
+       "lay": 2,
+       "at": [
+        "14:36"
+       ],
+       "core_to": "Studnice, hostinec"
+      },
+      {
+       "fr": "Česká Skalice, náměstí",
+       "to": "Česká Skalice, náměstí",
+       "stops": [
+        "Česká Skalice, náměstí",
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, Zlíč, odbočka Ratibořice",
+        "Česká Skalice, Zlíč, pod Žernovem",
+        "Žernov",
+        "Červená Hora, obecní úřad",
+        "Červená Hora, kaplička",
+        "Červená Hora, obecní úřad",
+        "Studnice, Všeliby",
+        "Studnice, Bakov",
+        "Studnice, Řešetova Lhota, Pastviště",
+        "Studnice, Řešetova Lhota, hostinec",
+        "Studnice, hostinec",
+        "Studnice, Zblov",
+        "Česká Skalice, Zlíč, odbočka Ratibořice",
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, náměstí"
+       ],
+       "rt": 38,
+       "lay": 2,
+       "at": [
+        "15:37"
+       ],
+       "core_to": "Červená Hora, kaplička",
+       "notvia": [
+        "Červený Kostelec, autobusová stanice"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Česká Skalice, náměstí :36 in even hours round by Studnice first, 37 minutes; :37 in odd hours round by Žernov first, 38 minutes."
+    },
+    {
+     "name": "320 Červený Kostelec",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Červený Kostelec, autobusová stanice",
+       "to": "Česká Skalice, náměstí",
+       "stops": [
+        "Červený Kostelec, autobusová stanice",
+        "Červený Kostelec, odbočka železniční stanice",
+        "Červený Kostelec, Elitex",
+        "Červený Kostelec, Stolín, průmyslová zóna",
+        "Červený Kostelec, Stolín",
+        "Červený Kostelec, Olešnice, u Bašů",
+        "Červená Hora, kaplička",
+        "Červená Hora, obecní úřad",
+        "Žernov",
+        "Česká Skalice, Zlíč, pod Žernovem",
+        "Česká Skalice, Zlíč, odbočka Ratibořice",
+        "Česká Skalice, třída T. G. Masaryka",
+        "Česká Skalice, náměstí"
+       ],
+       "rt": 22,
+       "lay": 2,
+       "at": [
+        "13:30",
+        "17:10"
+       ]
+      },
+      {
+       "fr": "Česká Skalice, náměstí",
+       "to": "Červený Kostelec, autobusová stanice",
+       "stops": [
+        "Česká Skalice, náměstí",
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, Zlíč, odbočka Ratibořice",
+        "Česká Skalice, Zlíč, pod Žernovem",
+        "Žernov",
+        "Červená Hora, obecní úřad",
+        "Červená Hora, kaplička",
+        "Červený Kostelec, Olešnice, u Bašů",
+        "Červený Kostelec, Stolín",
+        "Červený Kostelec, Luko",
+        "Červený Kostelec, autobusová stanice"
+       ],
+       "rt": 21,
+       "lay": 2,
+       "at": [
+        "13:55",
+        "17:35"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Červený Kostelec, bus station 13:30 and 17:10 by Červená Hora and Žernov to Česká Skalice, náměstí, 22 minutes; back 13:55 and 17:35, 21 minutes. No real bus leaves Červený Kostelec at 17:10; it brings the bus for the 17:35.",
+     "window": [
+      "13:15",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "421": {
+   "core": [
+    "Úpice, most F. L. Riegra",
+    "Havlovice, obecní úřad",
+    "Hořičky, náměstí",
+    "Česká Skalice, náměstí",
+    "Česká Skalice, železniční stanice"
+   ],
+   "note": "Úpice – Havlovice – Hořičky – Česká Skalice once an hour, exact, on two lines: between Hořičky and Česká Skalice one goes by Lhota pod Hořičkami, the other by Lhota pod Hořičkami, Světlá. The short trips Česká Skalice – Hořičky (15:00, back 15:15) have no slot of their own. The trips Úpice – Maršov u Úpice run on to and from Trutnov as 301: line 301 + 421 (Trutnovsko). The 12:35 from Úpice runs on at Česká Skalice as the 13:20 of 307 to Nové Město.",
+   "sim": [
+    {
+     "name": "421",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Úpice, most F. L. Riegra",
+       "to": "Česká Skalice, železniční stanice",
+       "stops": [
+        "Úpice, most F. L. Riegra",
+        "Úpice, Pod Městem",
+        "Úpice, v rokli",
+        "Havlovice, lávka",
+        "Havlovice, obecní úřad",
+        "Havlovice, odbočka Muchov",
+        "Libňatov, dolní",
+        "Libňatov, prodejna",
+        "Hořičky, Křižanov",
+        "Hořičky, vodojem",
+        "Hořičky, náměstí",
+        "Hořičky, Nový Dvůr, odbočka",
+        "Lhota pod Hořičkami, Újezdec",
+        "Lhota pod Hořičkami",
+        "Vestec, Větrník",
+        "Vestec, Na Čekárně",
+        "Vestec, Heřmanice",
+        "Česká Skalice, Malá Skalice",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, železniční stanice"
+       ],
+       "rt": 44,
+       "lay": 2,
+       "at": [
+        "16:35"
+       ],
+       "core_to": "Česká Skalice, náměstí",
+       "via": [
+        "Vestec, Větrník"
+       ],
+       "notvia": [
+        "Maršov u Úpice, garáž"
+       ]
+      },
+      {
+       "fr": "Česká Skalice, železniční stanice",
+       "to": "Úpice, most F. L. Riegra",
+       "stops": [
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, Malá Skalice",
+        "Česká Skalice, Malá Skalice, hřbitov",
+        "Vestec, Heřmanice",
+        "Vestec, Na Čekárně",
+        "Vestec, Větrník",
+        "Lhota pod Hořičkami",
+        "Lhota pod Hořičkami, Újezdec",
+        "Hořičky, Nový Dvůr, odbočka",
+        "Hořičky, náměstí",
+        "Hořičky, Chlístov",
+        "Brzice, odbočka Mezilečí",
+        "Mezilečí, u křížku",
+        "Mezilečí, kovovýroba",
+        "Mezilečí, Posadov",
+        "Hořičky, Křižanov",
+        "Libňatov, prodejna",
+        "Libňatov, dolní",
+        "Havlovice, odbočka Muchov",
+        "Havlovice, obecní úřad",
+        "Havlovice, lávka",
+        "Úpice, v rokli",
+        "Úpice, Pod Městem",
+        "Úpice, most F. L. Riegra"
+       ],
+       "rt": 48,
+       "lay": 2,
+       "at": [
+        "13:37"
+       ],
+       "via": [
+        "Vestec, Větrník"
+       ],
+       "notvia": [
+        "Maršov u Úpice, garáž"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Úpice, most F. L. Riegra :35 in even hours by Lhota pod Hořičkami to Česká Skalice, railway station, 44 minutes; Česká Skalice :37 in odd hours back the same way, 48 minutes."
+    },
+    {
+     "name": "421 Světlá",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Úpice, most F. L. Riegra",
+       "to": "Česká Skalice, železniční stanice",
+       "stops": [
+        "Úpice, most F. L. Riegra",
+        "Úpice, Pod Městem",
+        "Úpice, v rokli",
+        "Havlovice, lávka",
+        "Havlovice, obecní úřad",
+        "Havlovice, odbočka Muchov",
+        "Libňatov, dolní",
+        "Libňatov, prodejna",
+        "Hořičky, Křižanov",
+        "Mezilečí, Posadov",
+        "Mezilečí, kovovýroba",
+        "Mezilečí, u křížku",
+        "Brzice, odbočka Mezilečí",
+        "Hořičky, Chlístov",
+        "Hořičky, náměstí",
+        "Lhota pod Hořičkami, Světlá",
+        "Vestec, odbočka Pohodlí",
+        "Vestec, odbočka",
+        "Vestec, Heřmanice",
+        "Česká Skalice, Malá Skalice",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, železniční stanice"
+       ],
+       "rt": 44,
+       "lay": 2,
+       "at": [
+        "15:35"
+       ],
+       "core_to": "Česká Skalice, náměstí",
+       "via": [
+        "Vestec, odbočka Pohodlí"
+       ]
+      },
+      {
+       "fr": "Česká Skalice, železniční stanice",
+       "to": "Úpice, most F. L. Riegra",
+       "stops": [
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, Malá Skalice",
+        "Česká Skalice, Malá Skalice, hřbitov",
+        "Vestec, Heřmanice",
+        "Vestec, odbočka",
+        "Vestec, odbočka Pohodlí",
+        "Lhota pod Hořičkami, Světlá",
+        "Hořičky, náměstí",
+        "Hořičky, Chlístov",
+        "Brzice, odbočka Mezilečí",
+        "Mezilečí, u křížku",
+        "Mezilečí, kovovýroba",
+        "Mezilečí, Posadov",
+        "Hořičky, Křižanov",
+        "Libňatov, prodejna",
+        "Libňatov, dolní",
+        "Havlovice, odbočka Muchov",
+        "Havlovice, obecní úřad",
+        "Havlovice, lávka",
+        "Úpice, v rokli",
+        "Úpice, Pod Městem",
+        "Úpice, most F. L. Riegra"
+       ],
+       "rt": 48,
+       "lay": 2,
+       "at": [
+        "16:37"
+       ],
+       "via": [
+        "Vestec, odbočka Pohodlí"
+       ],
+       "notvia": [
+        "Maršov u Úpice, garáž"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Úpice, most F. L. Riegra :35 in odd hours by Mezilečí and Světlá to Česká Skalice, railway station, 44 minutes; Česká Skalice :37 in even hours back by Světlá and Mezilečí, 48 minutes."
+    }
+   ]
+  },
+  "308": {
+   "core": [
+    "Náchod, autobusová stanice",
+    "Náchod, Lipí",
+    "Nový Hrádek, náměstí",
+    "Slavoňov, střed",
+    "Nové Město nad Metují, náměstí Republiky"
+   ],
+   "note": "Náchod – Lipí – Česká Čermná – Nový Hrádek – Slavoňov – Nové Město nad Metují once an hour, exact. Six real trips from Náchod end at Nový Hrádek or Česká Čermná; here every bus runs to Nové Město. At Nový Hrádek the 13:20 from Náchod runs on as the 13:55 of 332 to Nové Město and the 14:50 as the 15:26 of 262 to Dobruška. Two short trips (Slavoňov, Blažkov, rozcestí 13:58 and 15:58) have no slot of their own. Two operators share the number, Transdev and CDS Náchod.",
+   "sim": [
+    {
+     "name": "308",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Nové Město nad Metují, železniční stanice",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, školy TGM",
+        "Náchod, sídliště SUN",
+        "Náchod, Lipí",
+        "Náchod, Lipí, Buček",
+        "Náchod, Jizbice",
+        "Náchod, Dobrošov",
+        "Náchod, Dobrošov, Polsko",
+        "Česká Čermná",
+        "Borová",
+        "Borová, u jedle",
+        "Nový Hrádek, škola",
+        "Nový Hrádek, náměstí",
+        "Bohdašín, Rokole",
+        "Bohdašín, V Propasti",
+        "Slavoňov, střed",
+        "Slavoňov, kostel",
+        "Slavoňov, Blažkov",
+        "Nové Město nad Metují, Rezek",
+        "Nové Město nad Metují, Sepský most",
+        "Nové Město nad Metují, Husovo náměstí",
+        "Nové Město nad Metují, náměstí Republiky",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, železniční stanice"
+       ],
+       "rt": 56,
+       "lay": 2,
+       "at": [
+        "15:20"
+       ],
+       "core_to": "Česká Čermná"
+      },
+      {
+       "fr": "Nové Město nad Metují, železniční stanice",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, náměstí Republiky",
+        "Nové Město nad Metují, Husovo náměstí",
+        "Nové Město nad Metují, Sepský most",
+        "Nové Město nad Metují, Rezek",
+        "Slavoňov, Blažkov",
+        "Slavoňov, kostel",
+        "Slavoňov, střed",
+        "Bohdašín, V Propasti",
+        "Bohdašín, Rokole",
+        "Nový Hrádek, náměstí",
+        "Nový Hrádek, škola",
+        "Borová, u jedle",
+        "Borová",
+        "Česká Čermná",
+        "Náchod, Dobrošov, Polsko",
+        "Náchod, Dobrošov",
+        "Náchod, Jizbice",
+        "Náchod, Lipí, Buček",
+        "Náchod, Lipí",
+        "Náchod, sídliště SUN",
+        "Náchod, školy TGM",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 57,
+       "lay": 2,
+       "knot": "Nový Hrádek, náměstí",
+       "knot_rt": 24,
+       "knot_at": [
+        "16:07"
+       ]
+      }
+     ],
+     "why": "Every 60, 3 buses: Náchod, bus station :20 to Nové Město, railway station, 56 minutes; Nové Město :43 back, 57 minutes."
+    }
+   ]
+  },
+  "332": {
+   "core": [
+    "Nové Město nad Metují, železniční stanice",
+    "Mezilesí, hostinec",
+    "Slavoňov, střed",
+    "Janov",
+    "Dobřany"
+   ],
+   "note": "Nové Město nad Metují – Libchyně – Mezilesí – Slavoňov – Janov – Dobřany. Simplified: every bus runs to Dobřany; the real ones turn at Slavoňov (13:32, 15:32, 18:45), Janov (16:35) or Dobřany (14:28), and one comes from Nový Hrádek (13:55).",
+   "sim": [
+    {
+     "name": "332",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Nové Město nad Metují, železniční stanice",
+       "to": "Dobřany",
+       "stops": [
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, náměstí Republiky",
+        "Nové Město nad Metují, Husovo náměstí",
+        "Nové Město nad Metují, Rezecký most",
+        "Nové Město nad Metují, Hradiště",
+        "Nové Město nad Metují, Studýnka",
+        "Jestřebí",
+        "Libchyně",
+        "Jestřebí",
+        "Sendraž",
+        "Mezilesí, na Drahách",
+        "Mezilesí, hostinec",
+        "Mezilesí, na Drážkách",
+        "Slavoňov, Blažkov, rozcestí",
+        "Slavoňov, kostel",
+        "Slavoňov, střed",
+        "Bohdašín, V Propasti",
+        "Janov, Tis",
+        "Janov",
+        "Bystré",
+        "Sněžné, Na Krahulci",
+        "Sněžné, odbočka Dobřany",
+        "Dobřany"
+       ],
+       "rt": 43,
+       "lay": 2,
+       "at": [
+        "13:32"
+       ],
+       "core_to": "Mezilesí, hostinec"
+      },
+      {
+       "fr": "Dobřany",
+       "to": "Nové Město nad Metují, železniční stanice",
+       "stops": [
+        "Dobřany",
+        "Sněžné, odbočka Dobřany",
+        "Sněžné, Na Krahulci",
+        "Bystré",
+        "Janov",
+        "Janov, Tis",
+        "Bohdašín, V Propasti",
+        "Slavoňov, střed",
+        "Slavoňov, kostel",
+        "Slavoňov, Blažkov, rozcestí",
+        "Mezilesí, na Drážkách",
+        "Mezilesí, hostinec",
+        "Mezilesí, na Drahách",
+        "Sendraž",
+        "Jestřebí",
+        "Nové Město nad Metují, Studýnka",
+        "Nové Město nad Metují, Hradiště",
+        "Nové Město nad Metují, Rezecký most",
+        "Nové Město nad Metují, Husovo náměstí",
+        "Nové Město nad Metují, náměstí Republiky",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, železniční stanice"
+       ],
+       "rt": 38,
+       "lay": 2,
+       "knot": "Slavoňov, střed",
+       "knot_rt": 17,
+       "knot_at": [
+        "16:05"
+       ]
+      }
+     ],
+     "why": "Every 90, 1 bus: Nové Město, railway station 12:02, 13:32, 15:02, 16:32, 18:02, 19:32 to Dobřany, 43 minutes; Dobřany 12:48, 14:18, 15:48, 17:18, 18:48 back, 38 minutes."
+    }
+   ]
+  },
+  "330": {
+   "core": [
+    "Nové Město nad Metují, náměstí Republiky",
+    "Nahořany, Městec",
+    "Velká Jesenice, škola",
+    "Rychnovek, Zvole, náves",
+    "Jaroměř, pod náměstím",
+    "Jaroměř, Terminál HD"
+   ],
+   "note": "Nové Město – Nahořany – Velká Jesenice – Jaroměř. The buses every two hours (Jaroměř :30, Nové Město :50 in even hours) run on at Jaroměř as 313 to and from Dobruška; that line, 313 + 330, is on card 313 (Rychnovsko). Here are the other trips: one more pair at midday, exact, and the buses to Rychnovek and Zvole. The 13:40 from Jaroměř runs on at Nové Město, Náchodská as the 14:28 of 332 to Dobřany; here it goes on only to náměstí Republiky. The 16:10 from Zvole runs on at Jaroměř as 313 to Jasenná. At Jaroměř, pod náměstím the 18:06 of 112 to Hradec Králové meets the 17:55 from Zvole; really it is the same bus.",
+   "sim": [
+    {
+     "name": "330",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Jaroměř, Terminál HD",
+       "to": "Nové Město nad Metují, náměstí Republiky",
+       "stops": [
+        "Jaroměř, Terminál HD",
+        "Jaroměř, Svatopluka Čecha",
+        "Jaroměř, gymnázium",
+        "Jaroměř, poliklinika",
+        "Jaroměř, Na Obci",
+        "Jaroměř, Husova",
+        "Jaroměř, pod náměstím",
+        "Rychnovek, čerpací stanice",
+        "Rychnovek, železniční zastávka",
+        "Rychnovek, Zvole, náves",
+        "Velká Jesenice, Volovka",
+        "Velká Jesenice, Volovka, Nový Dvůr",
+        "Velká Jesenice, škola",
+        "Velká Jesenice, Čeperka",
+        "Nahořany, Městec",
+        "Nahořany, odbočka Dolsko",
+        "Nahořany",
+        "Nové Město nad Metují, Krčín, Luštinec",
+        "Nové Město nad Metují, Krčín, Na Strážnici",
+        "Nové Město nad Metují, Náchodská",
+        "Nové Město nad Metují, Slza",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, náměstí Republiky"
+       ],
+       "rt": 56,
+       "lay": 2,
+       "at": [
+        "13:40"
+       ],
+       "core_to": "Nové Město nad Metují, Náchodská"
+      },
+      {
+       "fr": "Nové Město nad Metují, náměstí Republiky",
+       "to": "Jaroměř, Terminál HD",
+       "stops": [
+        "Nové Město nad Metují, náměstí Republiky",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Slza",
+        "Nové Město nad Metují, Náchodská",
+        "Nové Město nad Metují, Krčín, Na Strážnici",
+        "Nové Město nad Metují, Krčín, Luštinec",
+        "Nahořany",
+        "Nahořany, odbočka Dolsko",
+        "Nahořany, Městec",
+        "Velká Jesenice, Volovka, Nový Dvůr",
+        "Velká Jesenice, Volovka",
+        "Rychnovek, čerpací stanice",
+        "Jaroměř, pod náměstím",
+        "Jaroměř, Husova",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Terminál HD"
+       ],
+       "rt": 38,
+       "lay": 2,
+       "at": [
+        "14:02"
+       ],
+       "core_to": "Jaroměř, Husova"
+      }
+     ],
+     "why": "Every 480, 2 buses: Jaroměř, Terminál HD 13:40 past the schools and by Zvole to Nové Město, Náchodská and on to náměstí Republiky, 56 minutes; Nové Město, náměstí Republiky 14:02 to Jaroměř, 38 minutes. The two buses pass each other on the way.",
+     "window": [
+      "13:30",
+      "15:30"
+     ]
+    },
+    {
+     "name": "330 Zvole",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Jaroměř, Terminál HD",
+       "to": "Rychnovek, Zvole, náves",
+       "stops": [
+        "Jaroměř, Terminál HD",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Husova",
+        "Jaroměř, pod náměstím",
+        "Rychnovek, čerpací stanice",
+        "Rychnovek, železniční zastávka",
+        "Rychnovek, Zvole, náves"
+       ],
+       "rt": 14,
+       "lay": 2,
+       "at": [
+        "15:50",
+        "17:32"
+       ],
+       "notvia": [
+        "Velká Jesenice, škola"
+       ]
+      },
+      {
+       "fr": "Rychnovek, Zvole, náves",
+       "to": "Jaroměř, Terminál HD",
+       "stops": [
+        "Rychnovek, Zvole, náves",
+        "Rychnovek, železniční zastávka",
+        "Rychnovek, čerpací stanice",
+        "Jaroměř, pod náměstím",
+        "Jaroměř, Husova",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Terminál HD"
+       ],
+       "rt": 14,
+       "lay": 2,
+       "at": [
+        "16:10",
+        "17:55"
+       ],
+       "core_to": "Jaroměř, pod náměstím"
+      }
+     ],
+     "why": "Every 480, 1 bus: Jaroměř, Terminál HD 15:50 and 17:32 to Rychnovek, Zvole, 14 minutes; back 16:10 and 17:55, 14 minutes. No other line serves Zvole.",
+     "window": [
+      "15:30",
+      "18:30"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "307": {
+   "core": [
+    "Česká Skalice, náměstí",
+    "Provodov-Šonov, Šonov, obecní úřad",
+    "Nové Město nad Metují, náměstí Republiky"
+   ],
+   "note": "Česká Skalice – Provodov-Šonov – Nové Město nad Metují: Česká Skalice 13:20 and 15:25, Nové Město 14:12. On the card of 333, whose buses run them. Two operators share the number, CDS Náchod and Transdev.",
+   "sim": []
+  },
+  "333": {
+   "core": [
+    "Česká Skalice, náměstí",
+    "Velká Jesenice, škola",
+    "Nové Město nad Metují, náměstí Republiky"
+   ],
+   "note": "Česká Skalice – Říkov – Velká Jesenice – Nové Město nad Metují, together with 307, which takes the road by Provodov-Šonov: four buses each way in the afternoon on the two roads. Two operators share both numbers, CDS Náchod and Transdev. The numbers change at Nové Město and at Česká Skalice, where everyone gets off. After the 15:35 the bus also goes to Papírny and back, where one real bus ends in the morning (7:47). The 13:40 from Česká Skalice runs on at Nové Město as the 14:15 of 267 to Dobruška.",
+   "sim": [
+    {
+     "name": "333 + 307",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Česká Skalice, náměstí",
+       "to": "Nové Město nad Metují, náměstí Republiky",
+       "stops": [
+        "Česká Skalice, náměstí",
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, Rozkoš",
+        "Provodov-Šonov, Kleny",
+        "Vysokov, mydlárna",
+        "Provodov-Šonov, Provodov, odbočka Šeřeč",
+        "Provodov-Šonov, Provodov, náves",
+        "Provodov-Šonov, Šonov, obecní úřad",
+        "Provodov-Šonov, Šonov, hostinec",
+        "Nové Město nad Metují, Vrchoviny, hřbitov",
+        "Nové Město nad Metují, Vrchoviny, dolní",
+        "Nové Město nad Metují, bazén",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, náměstí Republiky"
+       ],
+       "rt": 24,
+       "lay": 2,
+       "at": [
+        "13:20",
+        "15:25"
+       ],
+       "lines": [
+        "307"
+       ],
+       "note": "as 307"
+      },
+      {
+       "fr": "Nové Město nad Metují, náměstí Republiky",
+       "to": "Česká Skalice, náměstí",
+       "stops": [
+        "Nové Město nad Metují, náměstí Republiky",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Krčín, Na Strážnici",
+        "Nové Město nad Metují, Krčín, Luštinec",
+        "Nahořany, Lhota, rozcestí Doubravice",
+        "Nahořany",
+        "Nahořany, odbočka Dolsko",
+        "Nahořany, Městec",
+        "Velká Jesenice, Čeperka",
+        "Velká Jesenice, škola",
+        "Velká Jesenice, u Voglů",
+        "Velká Jesenice, železniční zastávka",
+        "Říkov, AGRO",
+        "Česká Skalice, masokombinát",
+        "Česká Skalice, náměstí"
+       ],
+       "rt": 32,
+       "lay": 2,
+       "at": [
+        "13:47",
+        "15:52"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Česká Skalice, náměstí 13:20 and 15:25 as 307 by Provodov-Šonov to Nové Město, náměstí Republiky, 24 minutes; 13:47 and 15:52 as 333 by Velká Jesenice and Říkov back, 32 minutes."
+    },
+    {
+     "name": "333 Říkov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Česká Skalice, železniční stanice",
+       "to": "Nové Město nad Metují, náměstí Republiky",
+       "stops": [
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, Škvárovna",
+        "Říkov, kaple",
+        "Rychnovek, Doubravice u České Skalice",
+        "Říkov, rozcestí",
+        "Říkov, AGRO",
+        "Velká Jesenice, železniční zastávka",
+        "Velká Jesenice, u Voglů",
+        "Velká Jesenice, škola",
+        "Velká Jesenice, Čeperka",
+        "Nahořany, Městec",
+        "Nahořany, odbočka Dolsko",
+        "Nahořany",
+        "Nové Město nad Metují, Krčín, Luštinec",
+        "Nové Město nad Metují, Krčín, Na Strážnici",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, náměstí Republiky"
+       ],
+       "rt": 40,
+       "lay": 2,
+       "at": [
+        "13:40"
+       ],
+       "core_to": "Velká Jesenice, škola",
+       "via": [
+        "Říkov, kaple"
+       ]
+      },
+      {
+       "fr": "Nové Město nad Metují, náměstí Republiky",
+       "to": "Česká Skalice, železniční stanice",
+       "stops": [
+        "Nové Město nad Metují, náměstí Republiky",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, bazén",
+        "Nové Město nad Metují, Vrchoviny, dolní",
+        "Nové Město nad Metují, Vrchoviny, hřbitov",
+        "Provodov-Šonov, Šonov, hostinec",
+        "Provodov-Šonov, Šonov, obecní úřad",
+        "Provodov-Šonov, Provodov, náves",
+        "Provodov-Šonov, Provodov, odbočka Šeřeč",
+        "Vysokov, mydlárna",
+        "Provodov-Šonov, Kleny",
+        "Česká Skalice, Rozkoš",
+        "Česká Skalice, třída T. G. Masaryka",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, železniční stanice"
+       ],
+       "rt": 27,
+       "lay": 2,
+       "at": [
+        "14:25"
+       ],
+       "core_to": "Česká Skalice, náměstí",
+       "lines": [
+        "307"
+       ],
+       "note": "as 307"
+      },
+      {
+       "fr": "Česká Skalice, železniční stanice",
+       "to": "Nové Město nad Metují, náměstí Republiky",
+       "stops": [
+        "Česká Skalice, železniční stanice",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, Škvárovna",
+        "Říkov, kaple",
+        "Rychnovek, Doubravice u České Skalice",
+        "Říkov, rozcestí",
+        "Říkov, AGRO",
+        "Velká Jesenice, železniční zastávka",
+        "Velká Jesenice, u Voglů",
+        "Velká Jesenice, škola",
+        "Velká Jesenice, Čeperka",
+        "Nahořany, Městec",
+        "Nahořany, odbočka Dolsko",
+        "Nahořany",
+        "Nové Město nad Metují, Krčín, Luštinec",
+        "Nové Město nad Metují, Krčín, Na Strážnici",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, náměstí Republiky",
+        "Nové Město nad Metují, Papírny",
+        "Nové Město nad Metují, náměstí Republiky"
+       ],
+       "rt": 50,
+       "lay": 2,
+       "at": [
+        "15:35"
+       ],
+       "core_to": "Velká Jesenice, škola",
+       "via": [
+        "Říkov, kaple"
+       ]
+      },
+      {
+       "fr": "Nové Město nad Metují, náměstí Republiky",
+       "to": "Česká Skalice, železniční stanice",
+       "stops": [
+        "Nové Město nad Metují, náměstí Republiky",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Krčín, Na Strážnici",
+        "Nové Město nad Metují, Krčín, Luštinec",
+        "Nahořany",
+        "Nahořany, odbočka Dolsko",
+        "Nahořany, Městec",
+        "Nahořany, Městec, odbočka Roztoky",
+        "Slavětín nad Metují",
+        "Nahořany, Městec, odbočka Roztoky",
+        "Velká Jesenice, Čeperka",
+        "Velká Jesenice, škola",
+        "Velká Jesenice, u Voglů",
+        "Velká Jesenice, železniční zastávka",
+        "Říkov, AGRO",
+        "Říkov, rozcestí",
+        "Česká Skalice, Škvárovna",
+        "Česká Skalice, náměstí",
+        "Česká Skalice, železniční stanice"
+       ],
+       "rt": 37,
+       "lay": 2,
+       "at": [
+        "17:45"
+       ],
+       "core_to": "Česká Skalice, náměstí"
+      }
+     ],
+     "why": "Every 480, 1 bus: Česká Skalice, railway station 13:40 by Říkov, kaple to Nové Město, 40 minutes; 14:25 as 307 by Provodov-Šonov back (the real 14:12), 27 minutes; Česká Skalice 15:35 to Nové Město, Papírny and back to náměstí, 50 minutes; Nové Město 17:45 as 333 back, 37 minutes.",
+     "window": [
+      "13:15",
+      "18:15"
+     ]
+    }
+   ],
+   "anchor": "14:00"
+  },
+  "334": {
+   "core": [
+    "Náchod, autobusová stanice",
+    "Provodov-Šonov, Šonov, obecní úřad",
+    "Nové Město nad Metují, náměstí Republiky"
+   ],
+   "note": "Náchod – Provodov-Šonov – Nové Město nad Metují. One pair serves the AMMANN factory at the change of shifts. Simplified: a bus every two hours stands for the other two pairs (Náchod 14:12 and 18:15, Nové Město 13:00 and 19:15), within a quarter of an hour of each. The fast road Náchod – Nové Město has 305 once an hour. Two operators share the number, Transdev and CDS Náchod.",
+   "sim": [
+    {
+     "name": "334",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Nové Město nad Metují, náměstí Republiky",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Rybárna",
+        "Náchod, pod Brankou",
+        "Vysokov, most",
+        "Vysokov, hostinec",
+        "Vysokov, MESA",
+        "Vysokov, mydlárna",
+        "Provodov-Šonov, Provodov, odbočka Šeřeč",
+        "Provodov-Šonov, Provodov, náves",
+        "Provodov-Šonov, Šonov, obecní úřad",
+        "Provodov-Šonov, Šonov, hostinec",
+        "Nové Město nad Metují, Vrchoviny, hřbitov",
+        "Nové Město nad Metují, Vrchoviny, rozcestí",
+        "Nové Město nad Metují, Malecí nemocnice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, náměstí Republiky"
+       ],
+       "rt": 33,
+       "lay": 2,
+       "at": [
+        "14:12"
+       ],
+       "core_to": "Provodov-Šonov, Šonov, obecní úřad",
+       "notvia": [
+        "Nové Město nad Metují, AMMANN"
+       ]
+      },
+      {
+       "fr": "Nové Město nad Metují, náměstí Republiky",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Nové Město nad Metují, náměstí Republiky",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, Malecí nemocnice",
+        "Nové Město nad Metují, Vrchoviny, rozcestí",
+        "Nové Město nad Metují, Vrchoviny, hřbitov",
+        "Provodov-Šonov, Šonov, hostinec",
+        "Provodov-Šonov, Šonov, obecní úřad",
+        "Provodov-Šonov, Provodov, náves",
+        "Provodov-Šonov, Provodov, odbočka Šeřeč",
+        "Vysokov, mydlárna",
+        "Vysokov, MESA",
+        "Vysokov, hostinec",
+        "Vysokov, most",
+        "Náchod, pod Brankou",
+        "Náchod, Rybárna",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "at": [
+        "19:15"
+       ],
+       "notvia": [
+        "Nové Město nad Metují, AMMANN"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Náchod, bus station :12 in even hours to Nové Město, náměstí Republiky, 33 minutes; Nové Město :15 in odd hours back, 30 minutes."
+    },
+    {
+     "name": "334 AMMANN",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Nové Město nad Metují, Náchodská",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Rybárna",
+        "Náchod, pod Brankou",
+        "Vysokov, most",
+        "Vysokov, hostinec",
+        "Vysokov, MESA",
+        "Vysokov, mydlárna",
+        "Provodov-Šonov, Provodov, odbočka Šeřeč",
+        "Provodov-Šonov, Provodov, náves",
+        "Provodov-Šonov, Šonov, obecní úřad",
+        "Provodov-Šonov, Šonov, hostinec",
+        "Nové Město nad Metují, Vrchoviny, hřbitov",
+        "Nové Město nad Metují, Vrchoviny, rozcestí",
+        "Nové Město nad Metují, Malecí nemocnice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Slza",
+        "Nové Město nad Metují, AMMANN",
+        "Nové Město nad Metují, Slza",
+        "Nové Město nad Metují, Náchodská"
+       ],
+       "rt": 37,
+       "lay": 2,
+       "at": [
+        "13:15"
+       ],
+       "via": [
+        "Nové Město nad Metují, AMMANN"
+       ]
+      },
+      {
+       "fr": "Nové Město nad Metují, Náchodská",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Nové Město nad Metují, Náchodská",
+        "Nové Město nad Metují, Slza",
+        "Nové Město nad Metují, AMMANN",
+        "Nové Město nad Metují, Vrchoviny, dolní",
+        "Náchod, Staré Město, Bartoň",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 20,
+       "lay": 2,
+       "at": [
+        "14:05"
+       ],
+       "via": [
+        "Nové Město nad Metují, AMMANN"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Náchod, bus station 13:15 by Provodov-Šonov and AMMANN to Nové Město, Náchodská, 37 minutes; back 14:05 by AMMANN and the direct road, 20 minutes."
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "336": {
+   "core": [
+    "Nové Město nad Metují, železniční stanice",
+    "Nové Město nad Metují, sokolovna",
+    "Přibyslav"
+   ],
+   "note": "Nové Město nad Metují – Přibyslav, two trips each way in the afternoon, exact. The first really starts at Náchodská (13:49) and ends at náměstí Republiky (14:10), from where the bus runs on as the 14:11 of 337 to Dobruška.",
+   "sim": [
+    {
+     "name": "336",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Nové Město nad Metují, železniční stanice",
+       "to": "Přibyslav",
+       "stops": [
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, sokolovna",
+        "Nové Město nad Metují, náměstí 17. listopadu",
+        "Nové Město nad Metují, Na Výsluní",
+        "Přibyslav"
+       ],
+       "rt": 11,
+       "lay": 2,
+       "at": [
+        "13:51",
+        "15:08"
+       ]
+      },
+      {
+       "fr": "Přibyslav",
+       "to": "Nové Město nad Metují, železniční stanice",
+       "stops": [
+        "Přibyslav",
+        "Nové Město nad Metují, Na Výsluní",
+        "Nové Město nad Metují, náměstí 17. listopadu",
+        "Nové Město nad Metují, sokolovna",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, železniční stanice"
+       ],
+       "rt": 8,
+       "lay": 1,
+       "at": [
+        "14:03",
+        "15:20"
+       ],
+       "core_to": "Nové Město nad Metují, sokolovna"
+      }
+     ],
+     "why": "Every 480, 1 bus: Nové Město, railway station 13:51 and 15:08 to Přibyslav, 11 minutes; back 14:03 and 15:20, 8 minutes. The bus turns at Přibyslav in a minute, as the real one does."
+    }
+   ],
+   "anchor": "14:15"
+  },
+  "337": {
+   "core": [
+    "Nové Město nad Metují, náměstí Republiky",
+    "Nové Město nad Metují, Krčín, most",
+    "Bohuslavice, ZEPO",
+    "Dobruška, autobusová stanice"
+   ],
+   "note": "Nové Město nad Metují – Krčín – Vršovka – Bohuslavice – Dobruška. Simplified: every 90 minutes, always by Vršovka on the way out; the real buses make five trips each way from 12:00 to 20:00 at no fixed minute and three of the five out go by Vršovka. The 14:41 from Dobruška goes round by Opočno, which 313 serves (Rychnovsko). The 13:13 from Dobruška runs on at Nové Město as the 13:43 of 308 to Náchod, and the 14:10 as the 14:33 of 331 to Deštné.",
+   "sim": [
+    {
+     "name": "337",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Nové Město nad Metují, náměstí Republiky",
+       "to": "Dobruška, autobusová stanice",
+       "stops": [
+        "Nové Město nad Metují, náměstí Republiky",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Krčín, most",
+        "Nové Město nad Metují, Krčín, Osma",
+        "Černčice",
+        "Vršovka",
+        "Černčice",
+        "Bohuslavice, Horkalen",
+        "Bohuslavice, ZEPO",
+        "Bohuslavice, Na Ostrém",
+        "Bohuslavice, Marijánka",
+        "Bohuslavice, ČOV",
+        "Pohoří, MŠ",
+        "Pohoří, Puličky",
+        "Dobruška, Pulice, ZD",
+        "Dobruška, Pulice, hasičská zbrojnice",
+        "Dobruška, gymnázium",
+        "Dobruška, autobusová stanice"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "knot": "Nové Město nad Metují, železniční stanice",
+       "knot_rt": 4,
+       "knot_at": [
+        "15:14"
+       ],
+       "core_to": "Bohuslavice, ZEPO"
+      },
+      {
+       "fr": "Dobruška, autobusová stanice",
+       "to": "Nové Město nad Metují, náměstí Republiky",
+       "stops": [
+        "Dobruška, autobusová stanice",
+        "Dobruška, gymnázium",
+        "Dobruška, Pulice, hasičská zbrojnice",
+        "Dobruška, Pulice, ZD",
+        "Pohoří, Puličky",
+        "Pohoří, MŠ",
+        "Bohuslavice, ČOV",
+        "Bohuslavice, Marijánka",
+        "Bohuslavice, Na Ostrém",
+        "Bohuslavice, ZEPO",
+        "Bohuslavice, Horkalen",
+        "Černčice",
+        "Nové Město nad Metují, Krčín, Osma",
+        "Nové Město nad Metují, Krčín, most",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, náměstí Republiky"
+       ],
+       "rt": 25,
+       "lay": 2,
+       "at": [
+        "17:30"
+       ],
+       "core_to": "Nové Město nad Metují, Krčín, most"
+      }
+     ],
+     "why": "Every 90, 1 bus: Nové Město, náměstí Republiky 12:10, 13:40, 15:10, 16:40, 18:10, 19:40 to Dobruška, bus station, 30 minutes; Dobruška 13:00, 14:30, 16:00, 17:30, 19:00 back, 25 minutes."
+    }
+   ]
+  },
+  "312": {
+   "core": [
+    "Jaroměř, Terminál HD",
+    "Velichovky, točna",
+    "Dubenec, hostinec"
+   ],
+   "note": "Jaroměř – Velichovky – Dubenec once an hour on two roads: by Zaloňov and Litíč, or the straight one by Velichovky, lázně. At Dubenec the buses turn and go straight back with their passengers. Simplified: the buses leave up to an hour from the real minutes; two of the real trips turn at Velichovky and one at Hustířany, and every bus runs to Dubenec here. The 13:23 runs on at Hustířany as the 13:54 of 315 to Hořiněves.",
+   "sim": [
+    {
+     "name": "312 Zaloňov",
+     "every": 240,
+     "legs": [
+      {
+       "fr": "Jaroměř, Terminál HD",
+       "to": "Dubenec, hostinec",
+       "stops": [
+        "Jaroměř, Terminál HD",
+        "Jaroměř, Svatopluka Čecha",
+        "Jaroměř, gymnázium",
+        "Jaroměř, poliklinika",
+        "Jaroměř, Na Obci",
+        "Jaroměř, Husova",
+        "Jaroměř, Juta",
+        "Jaroměř, nemocnice",
+        "Zaloňov, Horní Dolce, Vinice",
+        "Zaloňov, Horní Dolce",
+        "Zaloňov, kříž",
+        "Zaloňov, obecní úřad",
+        "Zaloňov, Vestec",
+        "Litíč, obecní úřad",
+        "Litíč, odbočka Nouzov",
+        "Litíč, Nouzov, kaple",
+        "Velichovky, točna",
+        "Velichovky, Hustířany, autoservis",
+        "Vilantice, dolní křižovatka",
+        "Dubenec, hostinec"
+       ],
+       "rt": 35,
+       "lay": 2,
+       "at": [
+        "12:27"
+       ],
+       "via": [
+        "Zaloňov, obecní úřad"
+       ],
+       "notvia": [
+        "Zaloňov, Rtyně, obec"
+       ]
+      },
+      {
+       "fr": "Dubenec, hostinec",
+       "to": "Jaroměř, Terminál HD",
+       "stops": [
+        "Dubenec, hostinec",
+        "Dubenec, kovárna",
+        "Vilantice, u Jarošových",
+        "Vilantice, most",
+        "Velichovky, Hustířany, autoservis",
+        "Velichovky, točna",
+        "Litíč, Nouzov, kaple",
+        "Litíč, odbočka Nouzov",
+        "Litíč, obecní úřad",
+        "Zaloňov, Vestec",
+        "Zaloňov, obecní úřad",
+        "Zaloňov, kříž",
+        "Zaloňov, Horní Dolce",
+        "Zaloňov, Horní Dolce, Vinice",
+        "Jaroměř, nemocnice",
+        "Jaroměř, Juta",
+        "Jaroměř, Husova",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Terminál HD"
+       ],
+       "rt": 42,
+       "lay": 2,
+       "at": [
+        "13:04"
+       ],
+       "via": [
+        "Zaloňov, obecní úřad"
+       ]
+      },
+      {
+       "fr": "Jaroměř, Terminál HD",
+       "to": "Dubenec, hostinec",
+       "stops": [
+        "Jaroměř, Terminál HD",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Husova",
+        "Jaroměř, Juta",
+        "Jaroměř, nemocnice",
+        "Zaloňov, Horní Dolce, Vinice",
+        "Zaloňov, Horní Dolce",
+        "Zaloňov, kříž",
+        "Zaloňov, obecní úřad",
+        "Zaloňov, Vestec",
+        "Zaloňov, Rtyně, obec",
+        "Litíč, obecní úřad",
+        "Litíč, odbočka Nouzov",
+        "Litíč, Nouzov, kaple",
+        "Velichovky, točna",
+        "Velichovky, Hustířany, autoservis",
+        "Vilantice, dolní křižovatka",
+        "Dubenec, hostinec"
+       ],
+       "rt": 41,
+       "lay": 2,
+       "at": [
+        "14:24"
+       ],
+       "via": [
+        "Zaloňov, Rtyně, obec"
+       ]
+      },
+      {
+       "fr": "Dubenec, hostinec",
+       "to": "Jaroměř, Terminál HD",
+       "stops": [
+        "Dubenec, hostinec",
+        "Dubenec, kovárna",
+        "Vilantice, u Jarošových",
+        "Vilantice, most",
+        "Velichovky, Hustířany, autoservis",
+        "Velichovky, točna",
+        "Velichovky, lázně",
+        "Zaloňov, Rtyně, odbočka",
+        "Zaloňov, Horní Dolce, u zahrádek",
+        "Jaroměř, nemocnice",
+        "Jaroměř, Juta",
+        "Jaroměř, Husova",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Terminál HD"
+       ],
+       "rt": 26,
+       "lay": 2,
+       "at": [
+        "15:07"
+       ],
+       "notvia": [
+        "Zaloňov, obecní úřad"
+       ]
+      }
+     ],
+     "why": "Every 240, 1 bus: Jaroměř, Terminál HD 12:27 and 16:27 past the schools and by Zaloňov to Dubenec, 35 minutes, back 13:04 and 17:04 by Zaloňov, 42 minutes; Jaroměř 14:24 and 18:24 by Zaloňov, Rtyně to Dubenec, 41 minutes, back 15:07 and 19:07 the straight road, 26 minutes.",
+     "window": [
+      "12:00",
+      "16:00"
+     ]
+    },
+    {
+     "name": "312",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Jaroměř, Terminál HD",
+       "to": "Dubenec, hostinec",
+       "stops": [
+        "Jaroměř, Terminál HD",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Husova",
+        "Jaroměř, Juta",
+        "Jaroměř, nemocnice",
+        "Zaloňov, Horní Dolce, u zahrádek",
+        "Zaloňov, Rtyně, odbočka",
+        "Velichovky, lázně",
+        "Velichovky, točna",
+        "Velichovky, Hustířany, autoservis",
+        "Vilantice, dolní křižovatka",
+        "Dubenec, hostinec"
+       ],
+       "rt": 26,
+       "lay": 2,
+       "at": [
+        "17:30"
+       ],
+       "core_to": "Velichovky, točna",
+       "notvia": [
+        "Zaloňov, obecní úřad"
+       ]
+      },
+      {
+       "fr": "Dubenec, hostinec",
+       "to": "Jaroměř, Terminál HD",
+       "stops": [
+        "Dubenec, hostinec",
+        "Dubenec, kovárna",
+        "Vilantice, u Jarošových",
+        "Vilantice, most",
+        "Velichovky, Hustířany, autoservis",
+        "Velichovky, točna",
+        "Velichovky, lázně",
+        "Zaloňov, Rtyně, odbočka",
+        "Zaloňov, Horní Dolce, u zahrádek",
+        "Jaroměř, nemocnice",
+        "Jaroměř, Juta",
+        "Jaroměř, Husova",
+        "Jaroměř, Na Špici",
+        "Jaroměř, Terminál HD"
+       ],
+       "rt": 26,
+       "lay": 2,
+       "at": [
+        "16:19"
+       ],
+       "notvia": [
+        "Zaloňov, obecní úřad"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Jaroměř, Terminál HD :30 in odd hours by the straight road to Dubenec, 26 minutes; Dubenec :19 in even hours back, 26 minutes."
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "314": {
+   "core": [
+    "Jaroměř, Terminál HD",
+    "Jaroměř, pod náměstím",
+    "Hořičky, náměstí",
+    "Chvalkovice, HARTMANN-RICO"
+   ],
+   "note": "Jaroměř – Heřmanice – Chvalkovice – Hořičky every two hours, exact, and one bus from Hořičky to the HARTMANN-RICO factory at the change of shifts. Back in Hořičky it goes on at 14:00 by Svinišťany to Jaroměř, where the real bus runs on as the 14:24 of 313 to České Meziříčí (Rychnovsko).",
+   "sim": [
+    {
+     "name": "314",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Jaroměř, Terminál HD",
+       "to": "Hořičky, náměstí",
+       "stops": [
+        "Jaroměř, Terminál HD",
+        "Jaroměř, Nádražní",
+        "Jaroměř, Svatopluka Čecha",
+        "Jaroměř, Husova",
+        "Jaroměř, pod náměstím",
+        "Jaroměř, Růžová",
+        "Jaroměř, Na Vrších",
+        "Hořenice",
+        "Heřmanice, obecní úřad",
+        "Heřmanice, BONO",
+        "Heřmanice, Běluň",
+        "Dolany, Krabčice",
+        "Dolany, váha",
+        "Dolany, Sebuč",
+        "Chvalkovice, hostinec",
+        "Brzice",
+        "Brzice, odbočka Mezilečí",
+        "Hořičky, Chlístov",
+        "Hořičky, náměstí"
+       ],
+       "rt": 32,
+       "lay": 2,
+       "at": [
+        "16:25"
+       ]
+      },
+      {
+       "fr": "Hořičky, náměstí",
+       "to": "Jaroměř, Terminál HD",
+       "stops": [
+        "Hořičky, náměstí",
+        "Hořičky, Chlístov",
+        "Brzice, odbočka Mezilečí",
+        "Brzice, Proruby",
+        "Brzice",
+        "Chvalkovice, hostinec",
+        "Dolany, Sebuč",
+        "Dolany, váha",
+        "Dolany, Krabčice",
+        "Heřmanice, Běluň",
+        "Heřmanice, BONO",
+        "Heřmanice, obecní úřad",
+        "Hořenice",
+        "Jaroměř, Na Vrších",
+        "Jaroměř, Růžová",
+        "Jaroměř, pod náměstím",
+        "Jaroměř, Husova",
+        "Jaroměř, Svatopluka Čecha",
+        "Jaroměř, Nádražní",
+        "Jaroměř, Terminál HD"
+       ],
+       "rt": 38,
+       "lay": 2,
+       "at": [
+        "15:00"
+       ],
+       "core_to": "Jaroměř, pod náměstím"
+      }
+     ],
+     "why": "Every 120, 1 bus: Jaroměř, Terminál HD :25 in even hours to Hořičky, 32 minutes; Hořičky :00 in odd hours back, 38 minutes."
+    },
+    {
+     "name": "314 HARTMANN",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hořičky, náměstí",
+       "to": "Chvalkovice, HARTMANN-RICO",
+       "stops": [
+        "Hořičky, náměstí",
+        "Hořičky, Chlístov",
+        "Brzice, odbočka Mezilečí",
+        "Brzice, Proruby",
+        "Brzice",
+        "Chvalkovice, hostinec",
+        "Chvalkovice, HARTMANN-RICO"
+       ],
+       "rt": 15,
+       "lay": 2,
+       "at": [
+        "13:00"
+       ]
+      },
+      {
+       "fr": "Chvalkovice, HARTMANN-RICO",
+       "to": "Hořičky, náměstí",
+       "stops": [
+        "Chvalkovice, HARTMANN-RICO",
+        "Chvalkovice, hostinec",
+        "Brzice",
+        "Brzice, Proruby",
+        "Brzice, odbočka Mezilečí",
+        "Hořičky, Chlístov",
+        "Hořičky, náměstí"
+       ],
+       "rt": 18,
+       "lay": 2,
+       "at": [
+        "13:41"
+       ]
+      },
+      {
+       "fr": "Hořičky, náměstí",
+       "to": "Jaroměř, pod náměstím",
+       "stops": [
+        "Hořičky, náměstí",
+        "Hořičky, Chlístov",
+        "Brzice, odbočka Mezilečí",
+        "Brzice",
+        "Chvalkovice, hostinec",
+        "Chvalkovice, Miskolezy",
+        "Velký Třebešov, cihelna",
+        "Velký Třebešov, hostinec",
+        "Dolany, Svinišťany",
+        "Dolany",
+        "Dolany, Čáslavky",
+        "Jaroměř, Zátiší",
+        "Jaroměř, Jakubské předměstí",
+        "Jaroměř, pod náměstím"
+       ],
+       "rt": 24,
+       "lay": 1,
+       "at": [
+        "14:00"
+       ],
+       "via": [
+        "Dolany, Svinišťany"
+       ]
+      },
+      {
+       "fr": "Jaroměř, pod náměstím",
+       "to": "Hořičky, náměstí",
+       "stops": [
+        "Jaroměř, pod náměstím",
+        "Jaroměř, Růžová",
+        "Jaroměř, Na Vrších",
+        "Hořenice",
+        "Heřmanice, obecní úřad",
+        "Heřmanice, BONO",
+        "Heřmanice, Běluň",
+        "Dolany, Krabčice",
+        "Dolany, váha",
+        "Dolany, Sebuč",
+        "Chvalkovice, hostinec",
+        "Brzice",
+        "Brzice, odbočka Mezilečí",
+        "Hořičky, Chlístov",
+        "Hořičky, náměstí"
+       ],
+       "rt": 27,
+       "lay": 2,
+       "at": [
+        "18:35"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Hořičky 13:00 to Chvalkovice, HARTMANN-RICO, 15 minutes; back 13:41, 18 minutes; Hořičky 14:00 by Svinišťany to Jaroměř, pod náměstím, 24 minutes; Jaroměř, pod náměstím 18:35 by Heřmanice back to Hořičky, 27 minutes. At 14:00 the bus turns in a minute, as the real one does. The 18:35 leaves 5 minutes after the bus of the line 314; it brings this one back. Real buses (411 and 314) run to the factory at the other changes of shifts too.",
+     "window": [
+      "12:45",
+      "14:45"
+     ]
+    }
+   ]
+  },
+  "316": {
+   "core": [
+    "Jaroměř, pod náměstím",
+    "Jaroměř, Josefov, letiště",
+    "Jasenná, rozcestí",
+    "Nahořany, Městec"
+   ],
+   "note": "Jaroměř – Josefov – Starý Ples – Jasenná – Slavětín nad Metují – Nahořany, Městec every two hours with one bus. From Městec the minutes are exact. Simplified: the real bus takes a different part of the road each time (some trips start at Jasenná or Josefov or end there); here every bus runs the whole way.",
+   "sim": [
+    {
+     "name": "316",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Jaroměř, pod náměstím",
+       "to": "Nahořany, Městec",
+       "stops": [
+        "Jaroměř, pod náměstím",
+        "Jaroměř, Husova",
+        "Jaroměř, Svatopluka Čecha",
+        "Jaroměř, Josefov, Korunní hradby",
+        "Jaroměř, Josefov, Dělnický dům",
+        "Jaroměř, Josefov, škola",
+        "Jaroměř, Josefov, sokolovna",
+        "Jaroměř, Josefov, letiště",
+        "Jaroměř, Starý Ples, odbočka",
+        "Jaroměř, Starý Ples, rybník",
+        "Jaroměř, Starý Ples, hasičská zbrojnice",
+        "Jaroměř, Starý Ples, točna",
+        "Jasenná, u Dubnových",
+        "Jasenná, u Slezákových",
+        "Jasenná, rozcestí",
+        "Jasenná, škola",
+        "Jasenná, bytovky",
+        "Jasenná, točna",
+        "Jasenná, bytovky",
+        "Jasenná, škola",
+        "Jasenná, rozcestí",
+        "Jasenná, u Slezákových",
+        "Jasenná, u Dubnových",
+        "Šestajovice",
+        "Šestajovice, Roztoky",
+        "Slavětín nad Metují",
+        "Nahořany, Městec, odbočka Roztoky",
+        "Nahořany, Městec"
+       ],
+       "rt": 49,
+       "lay": 2,
+       "at": [
+        "18:15"
+       ],
+       "core_to": "Šestajovice"
+      },
+      {
+       "fr": "Nahořany, Městec",
+       "to": "Jaroměř, pod náměstím",
+       "stops": [
+        "Nahořany, Městec",
+        "Nahořany, Městec, odbočka Roztoky",
+        "Slavětín nad Metují",
+        "Šestajovice, Roztoky",
+        "Šestajovice",
+        "Jasenná, u Dubnových",
+        "Jasenná, u Slezákových",
+        "Jasenná, rozcestí",
+        "Jasenná, Balcarák",
+        "Jaroměř, Starý Ples, Kopeček",
+        "Jaroměř, Starý Ples, odbočka",
+        "Jaroměř, Josefov, letiště",
+        "Jaroměř, Josefov, sokolovna",
+        "Jaroměř, Josefov, Dělnický dům",
+        "Jaroměř, Josefov, Korunní hradby",
+        "Jaroměř, Svatopluka Čecha",
+        "Jaroměř, Husova",
+        "Jaroměř, pod náměstím"
+       ],
+       "rt": 32,
+       "lay": 2,
+       "at": [
+        "13:11"
+       ],
+       "core_to": "Jasenná, rozcestí"
+      }
+     ],
+     "why": "Every 120, 1 bus: Jaroměř, pod náměstím :15 in even hours by Starý Ples and Jasenná, točna to Městec, 49 minutes; Městec :11 in odd hours back, 32 minutes."
+    }
+   ]
+  },
+  "341": {
+   "core": [
+    "Červený Kostelec, autobusová stanice",
+    "Červený Kostelec, železniční stanice",
+    "Rtyně v Podkrkonoší, autobusová stanice"
+   ],
+   "note": "Rounds from Červený Kostelec by the railway station, Rtyně v Podkrkonoší, Pančák and Kampelička and back by Horní Kostelec, three a day, exact. The 16:55 really starts at the railway station. 301 (Trutnovsko) runs the Pančák road both ways every two hours.",
+   "sim": [
+    {
+     "name": "341",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Červený Kostelec, autobusová stanice",
+       "to": "Červený Kostelec, autobusová stanice",
+       "stops": [
+        "Červený Kostelec, autobusová stanice",
+        "Červený Kostelec, odbočka železniční stanice",
+        "Červený Kostelec, železniční stanice",
+        "Červený Kostelec, obalovna",
+        "Červený Kostelec, Devět křížů",
+        "Rtyně v Podkrkonoší, Kostelecká",
+        "Rtyně v Podkrkonoší, autobusová stanice",
+        "Rtyně v Podkrkonoší, Pančák",
+        "Rtyně v Podkrkonoší, Kampelička",
+        "Rtyně v Podkrkonoší, u kříže",
+        "Červený Kostelec, Bohdašín, odbočka",
+        "Červený Kostelec, Horní Kostelec, kovárna",
+        "Červený Kostelec, Horní Kostelec, škola",
+        "Červený Kostelec, Horní Kostelec, pneuservis",
+        "Červený Kostelec, kovovýroba",
+        "Červený Kostelec, Jiráskova",
+        "Červený Kostelec, autobusová stanice"
+       ],
+       "rt": 26,
+       "lay": 2,
+       "knot": "Červený Kostelec, železniční stanice",
+       "knot_rt": 4,
+       "knot_at": [
+        "14:55",
+        "16:55",
+        "18:55"
+       ],
+       "core_to": "Rtyně v Podkrkonoší, autobusová stanice"
+      }
+     ],
+     "why": "Every 480, 1 bus: Červený Kostelec, bus station 14:51, 16:51 and 18:51 past the railway station (4 minutes later) round by Rtyně and back, 26 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "381": {
+   "core": [
+    "Náchod, autobusová stanice",
+    "Náchod, Pavlišov, točna",
+    "Náchod, Bražec, točna"
+   ],
+   "note": "Town line of Náchod: Pavlišov – bus station – Branka – Bražec – bus station – Pavlišov. Simplified: one bus makes the same round every 80 minutes; the real one goes to Skalka once and several times only to the bus station. A second bus runs 15:15 round Běloves and 15:40 to Bražec; 382 serves Běloves and 383 Skalka.",
+   "sim": [
+    {
+     "name": "MHD Náchod 381",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Náchod, Pavlišov, točna",
+       "to": "Náchod, Pavlišov, točna",
+       "stops": [
+        "Náchod, Pavlišov, točna",
+        "Náchod, Pavlišov",
+        "Náchod, Babí, Třešňová",
+        "Náchod, Babí, Vrška",
+        "Náchod, Za Kapličkou",
+        "Náchod, Plhov",
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, sokolovna",
+        "Náchod, Komenského",
+        "Náchod, Staré Město, hřbitov",
+        "Náchod, Nemastova",
+        "Náchod, Branka sídliště",
+        "Náchod, Staré Město, prádelna",
+        "Náchod, Staré Město, škola",
+        "Náchod, Staré Město, Bartoň",
+        "Náchod, Bražec, odbočka Peklo",
+        "Náchod, Bražec, točna",
+        "Náchod, Bražec, odbočka Peklo",
+        "Náchod, Staré Město, Bartoň",
+        "Náchod, Staré Město, škola",
+        "Náchod, Staré Město, rozcestí",
+        "Náchod, Hamra",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice",
+        "Náchod, Plhov",
+        "Náchod, Za Kapličkou",
+        "Náchod, Babí, Vrška",
+        "Náchod, Babí, Třešňová",
+        "Náchod, Pavlišov",
+        "Náchod, Pavlišov, točna"
+       ],
+       "rt": 62,
+       "lay": 2,
+       "at": [
+        "17:55"
+       ],
+       "core_to": "Náchod, autobusová stanice"
+      }
+     ],
+     "why": "Every 80, 1 bus: Pavlišov, točna 12:35, 13:55, 15:15, 16:35, 17:55, 19:15 round the town and back, 62 minutes."
+    }
+   ]
+  },
+  "383": {
+   "core": [
+    "Náchod, autobusová stanice",
+    "Náchod, Staré Město, Skalka"
+   ],
+   "note": "Town line of Náchod: bus station – sídliště SUN – Skalka. Simplified: every 90 minutes all day; the real bus runs once an hour until 15:10, and 381 goes to Skalka once more (15:40, back 16:02).",
+   "sim": [
+    {
+     "name": "MHD Náchod 383",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Náchod, autobusová stanice",
+       "to": "Náchod, Staré Město, Skalka",
+       "stops": [
+        "Náchod, autobusová stanice",
+        "Náchod, Okresní soud",
+        "Náchod, školy TGM",
+        "Náchod, sídliště SUN",
+        "Náchod, Staré Město, Skalka"
+       ],
+       "rt": 8,
+       "lay": 2,
+       "at": [
+        "12:50"
+       ]
+      },
+      {
+       "fr": "Náchod, Staré Město, Skalka",
+       "to": "Náchod, autobusová stanice",
+       "stops": [
+        "Náchod, Staré Město, Skalka",
+        "Náchod, sídliště SUN",
+        "Náchod, školy TGM",
+        "Náchod, Okresní soud",
+        "Náchod, autobusová stanice"
+       ],
+       "rt": 10,
+       "lay": 2,
+       "at": [
+        "15:00"
+       ]
+      }
+     ],
+     "why": "Every 90, 1 bus: Náchod, bus station 12:50, 14:20, 15:50, 17:20, 18:50 to Skalka, 8 minutes; Skalka 12:00, 13:30, 15:00, 16:30, 18:00, 19:30 back, 10 minutes.",
+     "window": [
+      "12:00",
+      "16:15"
+     ]
+    }
+   ]
+  }
+ },
+ "unmodelled": {
+  "378": "Broumov – Otovice – Nowa Ruda (Poland), licence 001378: only on Saturdays and Sundays and in summer.",
+  "361 Karlów": "Police – Machov – Karlów (Poland), licence 001361: only on Saturdays and Sundays from April to September and in the summer holidays.",
+  "000219": "Coach Charkov – Praha by Náchod, Jaroměř and Hradec Králové: in the timetable every day, but no bus has been recorded on it since August 2021. It seems not to run.",
+  "000303": "Coach Kolomyja – Plzeň by Hradec Králové: in the timetable every day, but no bus was ever recorded on it. It seems not to run.",
+  "000457": "Coach Český Krumlov – Stebnyk by Hradec Králové: in the timetable every day, but no bus was ever recorded on it. It seems not to run."
+ },
+ "coverage_exceptions": {
+  "Zábrodí, Horní Rybníky, Čertovina": "A stop on one afternoon trip of 300 (Náchod 13:50, at 14:01) and one in the morning. The other two stops of Horní Rybníky have 301 (Trutnovsko).",
+  "Červený Kostelec, pošta": "A stop between the two stations of Červený Kostelec, on three trips of 340 and one of 301 (7:32, 7:49, 13:01). Both stations have 340 every 30 minutes.",
+  "Martínkovice, Chmelnice": "A stop of Martínkovice on five trips of 372 a day, three of them in the afternoon (13:47, 15:30, 18:38). The other stops of Martínkovice have 372 every hour.",
+  "Velichovky, Hustířany, točna": "On one afternoon trip of 312 (13:52), which runs on from there as 315 to Hořiněves (Hradecko · Jičínsko). Hustířany, autoservis next to it is on 312.",
+  "Jetřichov, horní": "On three trips of 371 early and late (7:23, 21:15, 22:30). Two other stops in Jetřichov have 371, 305 and 375 all day.",
+  "Jetřichov, u staré hasičárny": "As Jetřichov, horní, on the same three trips.",
+  "Jaroměř, hřbitov": "On one morning trip of 306 (7:30). Jakubské předměstí and Zátiší on both sides of it have 306 every hour.",
+  "Smiřice, Trotina": "On two morning trips of 306 to Hradec Králové (6:08 and 7:14). On 410 towards Hradec Králové (Trutnovsko).",
+  "Police nad Metují, nákupní centrum": "A shopping stop on two morning trips of 363 (9:12, 10:45), two minutes from the bus station.",
+  "Meziměstí, Starostín, celnice": "The old customs point, on one trip of 366 at 7:12. Starostín itself is on 364 + 366."
+ },
+ "owner_checks": [
+  [
+   "Nové Město, Náchodská and Slza",
+   "Two school stops with 14 and 10 real buses between 13:30 and 14:37; here four (13:52, 14:05, 14:11, 14:26). No bus stops there for Dobruška (14:02, 14:20), Dobřany (14:28), Deštné (14:33), Nový Hrádek (14:35) or Přibyslav (13:49): those lines start at the railway station.",
+   "332, 336, 337 and 308 from Náchodská instead of the railway station, 3 to 8 minutes longer; 332 then needs 1 bus more."
+  ],
+  [
+   "300",
+   "Typed every 60. The 14:15 from Náchod to Rtyně has no slot of its own, and the 19:55 to Rtyně leaves at 19:35. The stop Čertovina, on the 13:50 only, has no bus here.",
+   "a line of its own for the 13:50 by Čertovina, every 480, 1 bus more."
+  ],
+  [
+   "302",
+   "Typed every 80. Nine of the 13 real trips are 20 to 35 minutes from a slot, the furthest Náchod 12:45.",
+   "every 60 at Náchod :20, 2 buses instead of 1."
+  ],
+  [
+   "303",
+   "Typed every 80. Seven of the 11 real trips are 20 to 40 minutes from a slot, the furthest Červený Kostelec 14:10 and Náchod 14:45.",
+   "the real minutes, every 480 with five times each way, 2 buses instead of 1."
+  ],
+  [
+   "305",
+   "Six buses going home have no slot of their own: Hradec Králové 13:10, 14:10, 15:10, 16:10, 17:10 and 18:10. From 12:00 to 20:00 14 leave and 7 come back; typed are eight each way. The real buses by České Meziříčí are the 14:10, 15:10 and 16:10; here that road has the 12:40, 14:40, 16:40 and 18:40. From Praha six real buses leave (13:10, 14:10, 15:15, 16:15, 17:15, 19:45) and four are typed (12:15, 14:15, 16:15, 18:15). Only one real bus leaves Broumov for Praha in these hours (14:05); the slots are four.",
+   "České Meziříčí at :10 in even hours, the same 3 buses: the real minutes, but then gaps of 30 and 90 minutes from Hradec Králové."
+  ],
+  [
+   "306",
+   "The 13:53 from Náchod has no slot of its own (the next bus leaves at 14:10).",
+   "without 306 peak, 1 bus fewer; the 14:45 and the 17:35 then have no slot."
+  ],
+  [
+   "308",
+   "Two buses that really end on the way have no slot of their own: Náchod 14:05 to Česká Čermná and 14:50 to Nový Hrádek.",
+   "nothing cheaper: every 60 is the real timetable, 3 buses."
+  ],
+  [
+   "312",
+   "Typed every hour on two lines. The 15:43 from Jaroměř past the schools leaves at 16:27 here (and at 12:27), and the 16:30 by the straight road at 17:30; the short trips back from Velichovky at 15:55 and 18:00 are about 30 minutes from a slot.",
+   "without the line on the straight road, 1 bus fewer; Velichovky and Dubenec then have half of their buses."
+  ],
+  [
+   "314",
+   "Two buses leave Hořičky at 13:00: the round to the factory, which is the real one, and the 314 to Jaroměř, which has no real bus then.",
+   "without 314 HARTMANN, 1 bus fewer; the factory then has no bus in the afternoon and Hořičky none at 14:00."
+  ],
+  [
+   "316",
+   "Typed every 120 the whole way. The 12:00 from Jaroměř leaves at 12:15, and the 15:42 from Josefov runs from Jaroměř at 16:15 and passes Josefov, letiště at 16:27.",
+   "the real minutes, every 480 with four times each way, 2 buses instead of 1."
+  ],
+  [
+   "320",
+   "The 17:35 to Červený Kostelec leaves Česká Skalice 2 minutes before a round (17:37), which has no real bus.",
+   "without 320 Červený Kostelec, 1 bus fewer; no bus then runs from Žernov to Červený Kostelec."
+  ],
+  [
+   "330",
+   "The midday pair needs 2 buses, because the two real buses pass each other on the way.",
+   "back from Nové Město at 14:38 instead of 14:02, 1 bus instead of 2."
+  ],
+  [
+   "332",
+   "Typed every 90, every bus to Dobřany. Six of the nine real trips are 27 to 43 minutes from a slot, the furthest the 18:45 from Nové Město to Slavoňov (18:02 here); also Nové Město 14:32 and 15:32 and Dobřany 15:19.",
+   "every 60 at Nové Město :32, 2 buses instead of 1."
+  ],
+  [
+   "333",
+   "The 14:12 of 307 from Nové Město leaves at 14:25 here, when the bus is back from Česká Skalice.",
+   "307 and 333 on lines of their own, 3 buses instead of 2."
+  ],
+  [
+   "334",
+   "Typed every 120. The 13:00 from Nové Město (12:55 from Krčín) leaves at 13:15; Náchod 12:12 and 16:12 and Nové Město 15:15 and 17:15 have no real bus.",
+   "the real minutes, every 480 with two times each way, 2 buses instead of 1."
+  ],
+  [
+   "337",
+   "Typed every 90. Seven of the 10 real trips are 11 to 32 minutes from a slot, the furthest Nové Město 14:11 and 16:08.",
+   "every 60 at Nové Město :10 and Dobruška :43, the same 1 bus: 14:11, 15:10 and 16:08 then leave within 2 minutes of the real ones, with three more slots each way than real buses."
+  ],
+  [
+   "340",
+   "Typed every 30. After 16:15 the slots at :45 from Červený Kostelec and :47 from Hronov have no real bus all the way.",
+   "every 60 at :15 and :17, the same 2 buses; the real :45 and :50 from 13:45 to 15:50 then have no slot."
+  ],
+  [
+   "351",
+   "No real bus runs at Hronov 16:29 and Stárkov 18:37 (351 Horní Dřevíč), nor at Hronov 13:08 (351 Jívka, really at 5:08). The 12:20 from Stárkov leaves at 12:37.",
+   "without 351 Jívka, 1 bus fewer; Jívka II then has no bus and the factory none to Hronov."
+  ],
+  [
+   "352",
+   "The 12:42 from Hronov leaves at 12:17. For the 14:00 shift at ATAS no bus runs from Vysoká Srbská and Žďárky (the real 13:17 from Hronov reaches ATAS at 13:52).",
+   "13:17 instead of 13:42 on 352 ATAS, the same bus; it then leaves Hronov together with 352."
+  ],
+  [
+   "360",
+   "The real 19:42 from Police leaves at 19:20 and the 19:03 from Teplice at 19:18.",
+   "without 360 Vlásenka, 1 bus fewer; Vlásenka then has no bus."
+  ],
+  [
+   "361",
+   "The real 12:19, 16:19 and 19:19 from Machovská Lhota have no slot of their own: the bus there at :40 goes on by Bělý. The 16:04 from Police, which runs the round the other way, has none either, and the 18:16 from Bělý leaves at 18:52. The 12:20 from Police has no real bus (that is the 12:15).",
+   "without 361 Velké Petrovice, 1 bus fewer; the stops obecní úřad and most then have no bus."
+  ],
+  [
+   "364",
+   "Typed every 90 to each village. The 15:00 to Vižňov and back at 15:10 are 40 minutes from a slot, the 16:55 from Vižňov 35 and the 13:30 to Ruprechtice 25. On 364 Broumov the way back leaves Ruprechtice at 14:20, 20 minutes after the real bus.",
+   "364 Broumov on its real minutes, 2 buses instead of 1."
+  ],
+  [
+   "371",
+   "The 14:40 from Broumov to Meziměstí and the 15:00 back have no slot of their own. No real bus runs at Broumov 17:30 and 19:30 to Adršpach, Adršpach 18:34 to Trutnov, Adršpach 19:29 to Broumov and Teplice 19:03; the 18:35 from Trutnov really ends at Jívka.",
+   "371 and 408 on lines of their own, 1 bus more."
+  ],
+  [
+   "372",
+   "Typed every 60 to Božanov and every 90 to Otovice. Thirteen of the 24 real trips are 11 to 27 minutes from a slot, the furthest Broumov 14:35 and Božanov, obecní úřad 14:17. Three real trips go by Martínkovice, Chmelnice: the 13:30 to Otovice, and the 15:19 from Božanov and the 18:25 from Broumov, which join Otovice and Božanov; here no bus runs between the two.",
+   "the real minutes, every 480 with eight times each way to Božanov and five to Otovice, 5 buses instead of 2."
+  ],
+  [
+   "374",
+   "Typed every 80. Three of the 12 real trips are about 20 minutes from a slot: Broumov 17:10 and 19:08 and Šonov 17:33.",
+   "the real minutes, every 480 with six times each way, the same 1 bus."
+  ],
+  [
+   "376",
+   "Typed every 60 with one bus. Seven of the 26 real trips are 12 to 25 minutes from a slot, all before 15:00 or after 17:00.",
+   "the real minutes, every 480 with seven times each way, 3 buses instead of 1."
+  ],
+  [
+   "381",
+   "Typed every 80, always the same round. Eight of the 12 real trips are 12 to 35 minutes from a slot. The trips to Skalka are on 383.",
+   "every 60, 2 buses instead of 1."
+  ],
+  [
+   "382",
+   "The real 19:30 from Náchod leaves at 18:30.",
+   "nothing cheaper: one bus."
+  ],
+  [
+   "383",
+   "Typed every 90 all day. Náchod 13:50 and Skalka 13:00 and 14:00 are 30 minutes from a slot; after 16:00 no real bus runs.",
+   "every 60 at :50 and :00, the same 1 bus: every real trip but the 14:35 exact, and more slots with no real bus."
+  ],
+  [
+   "411",
+   "Typed every 80. Four of the 11 real trips are 28 to 38 minutes from a slot: Náchod 14:30 and 15:45, Dvůr Králové 14:26 and the 13:11 from the ZOO.",
+   "the real minutes, every 480 with five times each way, 3 buses instead of 2."
+  ],
+  [
+   "Road works",
+   "411 is typed while the Dvůr Králové bus station is being rebuilt (until about summer or autumn 2027); see Trutnovsko.",
+   "nothing to choose: check 411 again when the station opens."
+  ],
+  [
+   "421",
+   "Hourly as in reality, but the 14:35 and the 18:37 from Úpice and the 14:37 and the 18:39 from Česká Skalice take the other of the two roads here. The 18:37 really calls at Maršov u Úpice too.",
+   "nothing cheaper: 2 buses, as in reality."
+  ]
+ ],
+ "network_state": [
+  [
+   "in",
+   "Timetables valid from 13 December 2026",
+   "Every line runs its regular timetable, except the one below."
+  ],
+  [
+   "in",
+   "411 Dvůr Králové nad Labem – Náchod",
+   "The timetable for the rebuilding of the Dvůr Králové bus station is modelled, until about summer or autumn 2027."
+  ],
+  [
+   "out",
+   "Lines of other pages in these towns",
+   "107 + 315, 112 and 311 are on Hradecko · Jičínsko, 262, 263, 267, 309, 313 + 330 and 331 on Rychnovsko, 301, 407 + 451, 408, 410, 417, 422, 423 and 424 on Trutnovsko."
+  ]
+ ]
+}

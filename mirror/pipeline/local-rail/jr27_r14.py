@@ -1,43 +1,42 @@
-"""JR2027 part: R14 Pardubice – Hradec Králové – Jaroměř – Liberec (Arriva), 15 Dec 2026, built like jr27_trutnovsko.py.
+"""R14 Pardubice – Hradec Králové – Jaroměř – Liberec (Arriva), 22 Dec 2026: one card with a built part Pardubice centrum – Jaroměř. Its home in the plan is the Liberecký
+kraj, which has no page yet; until then it stands on Trutnovsko, as its own part kraj/data/r14_rail.json. R14 Liberec – Ústí nad Labem (the same number, other trains) is not
+part of it. Shared part: jr27_hkk.py. Notes: jr27_notes/r14.md."""
+import jr27_hkk as k
+from jr27_hkk import ASIS, MORE
 
-One card, with a built part Pardubice centrum – Jaroměř (the Hradec Králové – Jaroměř track of 15 Dec 2026). Its home in the plan is Liberecko, not
-designed yet; until then it is shown on Trutnovsko. R14 Liberec – Ústí nad Labem (the same number 14, other trains) is not part of it.
-JR2027, Mon–Fri 11–15 Jan 2027. Save: R14A (604), Pardubice hl. n. – Hradec Králové, no timetable, no trains.
-"""
-import os
-import sys
-
-os.environ.setdefault('RAIL_YEAR', '2027')
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build_012_014_235 as base  # noqa: E402
-
-base.FULL.update({'Hradec Král. hl. n.': 'Hradec Králové hl. n.', 'Pardubice-Rosice n.L.': 'Pardubice-Rosice nad Labem', 'Rychnov u Jabl.n.N.': 'Rychnov u Jablonce nad Nisou'})
-PC, HK, JA, LB = 'Pardubice centrum', 'Hradec Králové hl. n.', 'Jaroměř', 'Liberec'
+PC, HK, JA, LB, ZB = 'Pardubice centrum', 'Hradec Králové hl. n.', 'Jaroměř', 'Liberec', 'Železný Brod'
 A = 'Pardubice – Hradec Králové – Liberec'
-V = 'Vehicles: 2× Arriva 845 (the 2026 train).'
 OUT, IN = f'1070 {PC} – {JA}', f'1071 {JA} – {PC}'
+CARS = '2× Arriva 845: 845 + 945 + 845 + 945'
 LINES = [
     {
-        'id': 'r14', 'name': 'R14', 'area': A, 'svc': '14', 'inv_svcs': {'14'}, 'every': 120, 'cat': 'R', 'min_turn': 5,
+        'id': 'r14', 'name': 'R14', 'area': A, 'svc': '14', 'inv_svcs': {'14'}, 'every': 120, 'cat': 'R', 'min_turn': 5, 'terminal': [PC, LB],
         'rep_out': '1070', 'rep_in': '1071',
-        'wait_points': {},
+        'wait_points': {('out', HK): 'crossing with 031 Jaroměř', ('in', HK): 'crossing with 031 Jaroměř', ('out', JA): 'crossing with R10 to Praha', ('out', ZB): 'crossing with the train to Pardubice', ('in', ZB): 'crossing with the train to Liberec'},
         'notes': ['Arriva. Every 2 h from Pardubice centrum at L:03 and from Liberec at S:05.',
                   'Turns: 12 min at Liberec, 8 min at Pardubice centrum.',
-                  V, 'Leave up to: 30 min.'],
+                  'To build: Jaroměř – Dvůr Králové nad Labem – Stará Paka – Semily – Turnov – Liberec, with two tracks at Dvůr Králové nad Labem and Železný Brod, where the two directions meet; at Stará Paka it needs a track beside V41, V51 Lomnice and L5 (Hradecko · Jičínsko).',
+                  'When the track goes on beyond Jaroměř: type the table of the full line; Jaroměř becomes an ordinary stop (Regular) with a time each way (L:43 and S:19).',
+                  f'Vehicles: {CARS} (the 2026 train; the 2027 one is not published yet).', MORE],
+        'works': 'Works in 2027: Stará Paka – Semily is closed 2 September – 1 October, with buses. The card has the regular timetable.',
     },
     {
-        'id': 'r14-built', 'name': 'R14 (built part)', 'area': A, 'svc': 'none', 'every': 120, 'cat': 'R', 'min_turn': 5,
+        'id': 'r14-built', 'name': 'R14 (built part)', 'area': A, 'svc': 'none', 'every': 120, 'cat': 'R', 'min_turn': 5, 'terminal': [PC, JA],
         'legs': [{'cut': ('1070', PC, JA)}, {'cut': ('1071', JA, PC)}], 'cut_at': [JA],
         'temporary': 'built part', 'same_vehicles_as': 'R14', 'inv_svcs': {'built part: the full line has the inventory'},
         'wait_points': {(OUT, HK): 'important station', (IN, HK): 'important station'},
-        'notes': ['In the save it is R14A (Pardubice hl. n. – Hradec Králové, no timetable, no trains). Take out the first Pardubice hl. n. entry and the waypoint: the yard they lead to has no track to the station. Put Pardubice centrum first; the other two Pardubice hl. n. entries (track 6 out, track 8 back) stay without a timetable. After Hradec Králové add Jaroměř and a second Hradec Králové entry. Minimum load 0 everywhere.',
-                  'It waits 39 min at Jaroměř, where the Full line goes on to Liberec.',
-                  V, 'Leave up to: 30 min.'],
+        'notes': ['It waits 39 min at Jaroměř, where the full line goes on to Liberec.',
+                  f'Vehicles: {CARS}, as in your game.', ASIS],
+        'game': {'line': 2270},
     },
 ]
-LISTED = set()
+LEFT_OUT = {}
 NOT_MODELLED = []
 SHARED = {A: ['Pardubice – Hradec Králové – Jaroměř: R14 and the 031 trains.']}
+INV = {'14'}
+GONE = {}
+DELETE = {}
 
 if __name__ == '__main__':
-    base.run(LINES, None, LISTED, shared=SHARED, not_modelled=NOT_MODELLED)
+    import jr27_r14 as me
+    k.main(me, 'r14')

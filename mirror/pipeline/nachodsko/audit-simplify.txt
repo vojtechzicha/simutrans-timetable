@@ -1,0 +1,152 @@
+# Simplify check, nachodsko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 1)
+2. SWITCH: 4 Simutrans lines change number; each must be a through join
+   371 371 + 408: 371 / 408
+   364 364 + 366: 364 / 366
+   333 333 + 307: 307 / 333
+   333 333 Říkov: 307 / 333
+
+3-4. TRIPS and RATE of the public lines that changed (36): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   000219   real   0 |   0 →   0 |   0 |   0 →   0 |   2 →   0
+   000303   real   0 |   0 →   0 |   0 |   0 →   0 |   2 →   0
+   000457   real   0 |   0 →   0 |   0 |   0 →   0 |   2 →   0
+   300      real  17 |  14 →  13 |  14 |  15 →  14 |  18 →  16   THIN
+   302      real  13 |   6 →   2 |   3 |   7 →   2 |   8 →  12
+   303      real  11 |   8 →   2 |   4 |   8 →   4 |   8 →  12
+   305      real  21 |  12 →   9 |  14 |  10 →  14 |  16 →  16
+   306      real  17 |  13 →  15 |  16 |  13 →  15 |  16 →  18
+   307      real   3 |   2 →   2 |   2 |   2 →   2 |   2 →   3
+   312      real  15 |   9 →   9 |  12 |  10 →  11 |  10 →  16
+   314      real   9 |   7 →   9 |   9 |   8 →   9 |  10 →  12
+   316      real   8 |   8 →   6 |   6 |   8 →   2 |   8 →   8
+   320      real   7 |   5 →   7 |   7 |   4 →   7 |   8 →  12
+   330      real  14 |  12 →   6 |   6 |  12 →   6 |  12 →   6   THIN
+   332      real   9 |   4 →   3 |   3 |   4 →   2 |   6 →  11
+   333      real   5 |   4 →   5 |   5 |   2 →   3 |   6 →   5
+   334      real   6 |   2 →   5 |   5 |   2 →   4 |   2 →  10
+   336      real   4 |   4 →   4 |   4 |   3 →   3 |  12 →   4
+   337      real  10 |   8 →   2 |   3 |   7 →   3 |   8 →  11
+   341      real   3 |   3 →   3 |   3 |   3 →   3 |   4 →   3
+   351      real  18 |  17 →  17 |  17 |  17 →  17 |  18 →  22
+   352      real  15 |  12 →  11 |  12 |  12 →  11 |  14 →  20
+   361      real  17 |  11 →  12 |  12 |  12 →  12 |  12 →  18
+   363      real   7 |   6 →   6 |   7 |   7 →   7 |   8 →   8
+   364      real   8 |   8 →   4 |   7 |   8 →   5 |  16 →  13
+   366      real   9 |   6 →   4 |   6 |   8 →   6 |  12 →  10
+   371      real  14 |   8 →   7 |   9 |  11 →   9 |  16 →  12   THIN
+   372      real  24 |  21 →   7 |  12 |  22 →  12 |  32 →  28
+   374      real  12 |   8 →   5 |   9 |   8 →   9 |   8 →  12
+   376      real  26 |  23 →  13 |  20 |  23 →  20 |  28 →  16   THIN
+   381      real  12 |   7 →   1 |   5 |   8 →   4 |   8 →   6   THIN
+   382      real   7 |   5 →   5 |   6 |   6 →   6 |   8 →   8
+   383      real   7 |   6 →   3 |   3 |   6 →   3 |  16 →  11
+   408      real   7 |   3 →   3 |   4 |   4 →   4 |   4 →   4
+   411      real  11 |   8 →   1 |   6 |   8 →   6 |   8 →  12
+   421      real  22 |  13 →  13 |  14 |  14 →  14 |  16 →  16
+
+LOST trips (had a slot, now none within 10 min or cut short): 83
+   300/6 Náchod, autobusová stanice 13:50 → Červený Kostelec, autobusová stanice 14:08: nearest slot 15 min off
+   302/20 Náchod, sokolovna 12:17 → Náchod, autobusová stanice 12:22: nearest slot 32 min off
+   302/21 Náchod, autobusová stanice 14:20 → Česká Skalice, náměstí 14:57: nearest slot 20 min off
+   302/26 Česká Skalice, náměstí 15:45 → Náchod, autobusová stanice 16:15: nearest slot 25 min off
+   302/23 Náchod, autobusová stanice 16:20 → Česká Skalice, náměstí 16:50: nearest slot 20 min off
+   302/28 Česká Skalice, náměstí 17:40 → Náchod, autobusová stanice 18:10: nearest slot 20 min off
+   302/25 Náchod, autobusová stanice 18:20 → Česká Skalice, náměstí 18:50: nearest slot 20 min off
+   302/30 Česká Skalice, náměstí 19:40 → Náchod, autobusová stanice 20:10: nearest slot 20 min off
+   303/5 Náchod, autobusová stanice 13:13 → Červený Kostelec, autobusová stanice 13:47: nearest slot 23 min off
+   303/14 Červený Kostelec, autobusová stanice 14:10 → Náchod, autobusová stanice 14:41: nearest slot 40 min off
+   303/9 Náchod, autobusová stanice 14:45 → Červený Kostelec, autobusová stanice 15:20: nearest slot 35 min off
+   303/16 Červený Kostelec, autobusová stanice 15:10 → Náchod, autobusová stanice 15:41: nearest slot 20 min off
+   303/11 Náchod, autobusová stanice 15:50 → Červený Kostelec, autobusová stanice 16:22: nearest slot 20 min off
+   305/56 Hradec Králové, Terminál HD 14:10 → Broumov, železniční stanice 16:30: nearest slot 30 min off
+   305/24 Hradec Králové, Terminál HD 16:10 → Broumov, železniční stanice 18:22: nearest slot 30 min off
+   305/68 Hradec Králové, Terminál HD 18:10 → Náchod, autobusová stanice 19:18: nearest slot 30 min off
+   312/15 Jaroměř, Terminál HD 15:43 → Dubenec, hostinec 16:18: nearest slot 13 min off
+   316/9 Jaroměř, pod náměstím 12:00 → Nahořany, Městec 12:49: nearest slot 15 min off
+   316/8 Nahořany, Městec 13:11 → Jaroměř, Na Obci 13:43: its slot stops short of the last stop
+   316/10 Nahořany, Městec 15:11 → Jaroměř, Josefov, náměstí 15:37: its slot stops short of the last stop
+   316/13 Jaroměř, Josefov, náměstí 15:42 → Nahořany, Městec 16:10: nearest slot 41 min off
+   316/14 Nahořany, Městec 17:11 → Jaroměř, Terminál HD 17:39: its slot stops short of the last stop
+   316/16 Nahořany, Městec 19:11 → Jasenná, točna 19:31: its slot stops short of the last stop
+   330/12 Jaroměř, Terminál HD 12:30 → Nové Město nad Metují, náměstí Republiky 13:10: nearest slot 70 min off
+   330/13 Nové Město nad Metují, náměstí Republiky 12:50 → Jaroměř, Terminál HD 13:30: nearest slot 72 min off
+   330/14 Jaroměř, Terminál HD 14:30 → Nové Město nad Metují, železniční stanice 15:07: nearest slot 50 min off
+   330/15 Nové Město nad Metují, náměstí Republiky 14:50 → Jaroměř, pod náměstím 15:23: nearest slot 48 min off
+   330/16 Jaroměř, Terminál HD 16:30 → Nové Město nad Metují, náměstí Republiky 17:10: nearest slot 40 min off
+   330/17 Nové Město nad Metují, náměstí Republiky 16:50 → Jaroměř, Terminál HD 17:30: nearest slot 40 min off
+   330/18 Jaroměř, Terminál HD 18:30 → Nové Město nad Metují, náměstí Republiky 19:10: nearest slot 58 min off
+   330/19 Nové Město nad Metují, náměstí Republiky 18:50 → Jaroměř, pod náměstím 19:23: nearest slot 80 min off
+   332/15 Nové Město nad Metují, Náchodská 14:28 → Dobřany 15:15: nearest slot 30 min off
+   332/16 Dobřany 15:19 → Nové Město nad Metují, železniční stanice 15:57: nearest slot 29 min off
+   332/1 Nové Město nad Metují, železniční stanice 15:32 → Slavoňov, Blažkov, rozcestí 15:56: nearest slot 30 min off
+   337/14 Dobruška, autobusová stanice 13:13 → Nové Město nad Metují, železniční stanice 13:41: nearest slot 13 min off
+   337/11 Nové Město nad Metují, náměstí Republiky 13:20 → Dobruška, autobusová stanice 13:48: nearest slot 20 min off
+   337/10 Dobruška, autobusová stanice 14:10 → Nové Město nad Metují, Náchodská 14:33: nearest slot 20 min off
+   337/13 Nové Město nad Metují, náměstí Republiky 14:11 → Dobruška, autobusová stanice 14:46: nearest slot 31 min off
+   337/15 Nové Město nad Metují, náměstí Republiky 16:08 → Dobruška, autobusová stanice 16:38: nearest slot 32 min off
+   352/15 Hronov, železniční stanice 13:17 → Velké Poříčí, ATAS 13:52: its slot stops short of the last stop
+   361/23 Police nad Metují, autobusová stanice 14:20 → Police nad Metují, autobusová stanice 14:57: nearest slot 60 min off
+   364/11 Meziměstí, železniční stanice 13:30 → Meziměstí, Ruprechtice, točna 13:39: nearest slot 25 min off
+   364/14 Meziměstí, Ruprechtice, točna 14:00 → Broumov, železniční stanice 14:22: its slot stops short of the last stop
+   364/16 Meziměstí, Ruprechtice, točna 14:19 → Meziměstí, železniční stanice 14:28: its slot stops short of the last stop
+   366/13 Meziměstí, železniční stanice 15:00 → Meziměstí, Vižňov, konečná 15:09: nearest slot 40 min off
+   366/16 Meziměstí, Vižňov, konečná 15:10 → Meziměstí, železniční stanice 15:18: nearest slot 40 min off
+   366/18 Meziměstí, Vižňov, konečná 16:55 → Meziměstí, železniční stanice 17:03: nearest slot 35 min off
+   371/46 Adršpach, Horní Adršpach, železniční zastávka 13:30 → Broumov, železniční stanice 14:33: nearest slot 50 min off
+   371/52 Adršpach, Horní Adršpach, železniční zastávka 15:36 → Broumov, železniční stanice 16:35: nearest slot 52 min off
+   371/58 Adršpach, Horní Adršpach, železniční zastávka 17:40 → Broumov, železniční stanice 18:35: nearest slot 52 min off
+   372/29 Broumov, železniční stanice 12:20 → Otovice, točna 12:30: nearest slot 20 min off
+   372/28 Otovice, točna 12:35 → Broumov, železniční stanice 12:45: nearest slot 12 min off
+   372/34 Božanov, horní 13:25 → Broumov, železniční stanice 13:42: nearest slot 14 min off
+   372/38 Božanov, obecní úřad 14:17 → Broumov, železniční stanice 14:30: nearest slot 26 min off
+   372/39 Broumov, železniční stanice 14:35 → Božanov, horní 15:04: nearest slot 27 min off
+   372/41 Broumov, železniční stanice 14:48 → Otovice, točna 14:58: nearest slot 12 min off
+   372/40 Otovice, točna 15:00 → Broumov, železniční stanice 15:10: nearest slot 23 min off
+   372/42 Božanov, horní 15:19 → Broumov, železniční stanice 15:44: nearest slot 11 min off
+   372/48 Otovice, točna 16:35 → Broumov, železniční stanice 16:45: nearest slot 18 min off
+   372/52 Božanov, horní 17:25 → Broumov, železniční stanice 17:42: nearest slot 14 min off
+   372/53 Broumov, železniční stanice 18:25 → Božanov, horní 18:49: nearest slot 17 min off
+   372/56 Božanov, horní 18:50 → Broumov, železniční stanice 19:07: nearest slot 11 min off
+   374/19 Broumov, železniční stanice 17:10 → Šonov, konečná 17:30: nearest slot 20 min off
+   374/22 Šonov, konečná 17:33 → Broumov, železniční stanice 17:48: nearest slot 19 min off
+   376/24 Broumov, železniční stanice 13:05 → Křinice, konečná 13:16: nearest slot 20 min off
+   376/25 Křinice, konečná 13:16 → Broumov, železniční stanice 13:28: nearest slot 25 min off
+   376/29 Broumov, železniční stanice 14:15 → Heřmánkovice, odbočka Janovičky 14:31: nearest slot 22 min off
+   376/26 Heřmánkovice, odbočka Janovičky 14:32 → Broumov, železniční stanice 14:46: nearest slot 20 min off
+   376/45 Křinice, konečná 17:26 → Broumov, železniční stanice 17:38: nearest slot 15 min off
+   381/37 Náchod, Pavlišov, točna 13:10 → Náchod, Pavlišov, točna 14:12: nearest slot 35 min off
+   381/39 Náchod, Pavlišov, točna 14:15 → Náchod, Pavlišov, točna 15:22: nearest slot 20 min off
+   381/41 Náchod, Pavlišov, točna 15:25 → Náchod, Staré Město, Skalka 15:48: its slot stops short of the last stop
+   381/45 Náchod, Staré Město, Skalka 16:02 → Náchod, Pavlišov, točna 16:24: nearest slot 35 min off
+   381/51 Náchod, autobusová stanice 17:35 → Náchod, Pavlišov, točna 17:47: nearest slot 30 min off
+   381/59 Náchod, Pavlišov, točna 19:00 → Náchod, autobusová stanice 19:12: nearest slot 15 min off
+   383/22 Náchod, Staré Město, Skalka 13:00 → Náchod, autobusová stanice 13:10: nearest slot 30 min off
+   383/21 Náchod, autobusová stanice 13:50 → Náchod, Staré Město, Skalka 13:58: nearest slot 30 min off
+   383/24 Náchod, Staré Město, Skalka 14:00 → Náchod, autobusová stanice 14:10: nearest slot 30 min off
+   411/13 Dvůr Králové nad Labem, ZOO 13:11 → Náchod, autobusová stanice 14:32: nearest slot 38 min off
+   411/15 Dvůr Králové nad Labem, autobusová stanice 14:26 → Náchod, autobusová stanice 15:30: nearest slot 28 min off
+   411/28 Náchod, autobusová stanice 14:30 → Dvůr Králové nad Labem, ZOO 15:35: nearest slot 30 min off
+   411/18 Náchod, autobusová stanice 15:45 → Dvůr Králové nad Labem, autobusová stanice 16:44: nearest slot 35 min off
+   411/19 Dvůr Králové nad Labem, ZOO 16:18 → Náchod, autobusová stanice 17:25: nearest slot 11 min off
+
+5. STOPS no longer served by any line: 14
+   Benešov, Terminál
+   Dvůr Králové nad Labem, ZOO
+   Dvůr Králové nad Labem, obecní domy
+   Jaroměř, Josefov, náměstí
+   Martínkovice, Chmelnice
+   Mladá Boleslav, autobusová stanice
+   Pardubice, Hlavní nádraží
+   Plzeň, CAN
+   Praha, Roztyly
+   Praha, ÚAN Florenc
+   Tábor, autobusové nádraží
+   Zábrodí, Horní Rybníky, Čertovina
+   České Budějovice, autobusové nádraží
+   Český Krumlov, autobusové nádraží
+
+6. BUSES 78 → 72; Simutrans lines 52 → 54, unchanged 13
+   gone: 300 Čertovina (1), 361 + 363 (2), 361 Machovská Lhota (1), 376 Křinice (1), 376 Heřmánkovice (1), 332 + 308 (1), 332 Dobřany (1), 312 poliklinika (1), 000219 (2), 000303 (2), 000457 (2)
+   new: 351 Horní Dřevíč (1), 352 ATAS (1), 306 peak (1), 361 (1), 361 Velké Petrovice (1), 363 (1), 376 (1), 364 Broumov (1), 320 Červený Kostelec (1), 421 Světlá (1), 332 (1), 334 AMMANN (1), 312 Zaloňov (1)
+   changed: 305 (3 → 4), 305 České Meziříčí (2 → 3), 351 Stárkov (1 → 1), 351 Jívka (1 → 1), 352 (1 → 1), 303 (2 → 1), 302 (1 → 1), 411 (3 → 2), 382 (1 → 1), 371 + 408 (3 → 3), 371 Teplice (1 → 1), 372 (1 → 1), 372 Otovice (1 → 1), 374 (1 → 1), 364 + 366 (2 → 1), 421 (2 → 1), 330 (2 → 2), 330 Zvole (1 → 1), 333 Říkov (1 → 1), 334 (1 → 1), 336 (1 → 1), 337 (3 → 1), 312 (1 → 1), 314 HARTMANN (1 → 1), 316 (1 → 1), 341 (1 → 1), MHD Náchod 381 (1 → 1), MHD Náchod 383 (1 → 1)

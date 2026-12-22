@@ -1,0 +1,233 @@
+{
+ "slug": "hradec",
+ "page_title": "Hradec Králové (city)",
+ "output": "Hradec Králové (city).html",
+ "title": "Hradec Králové (city)",
+ "eyebrow": "Královéhradecký kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles seen on 22 Dec 2026",
+ "lede": "The trolleybuses and buses of Hradec Králové.",
+ "stats": [],
+ "how": [
+  "<b>Typing the lines.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Vehicles:</b> a green frame is a real trolleybus or bus recorded on the line. A dashed one is chosen: none was recorded there, so it is a free one of the same type."
+ ],
+ "groups": [
+  {
+   "id": "trolley",
+   "label": "Trolleybuses",
+   "title": "Trolleybuses",
+   "mode": "trolley",
+   "cards": [
+    [
+     "%hradec",
+     "l-1",
+     {
+      "title": "Terminál HD – Nový Hradec Králové – Kluky, planetárium"
+     }
+    ],
+    [
+     "%hradec",
+     "l-2",
+     {
+      "title": "Terminál HD – Nový Hradec Králové"
+     }
+    ],
+    [
+     "%hradec",
+     "l-3",
+     {
+      "title": "Slezské Předměstí, Cihelna – Hlavní nádraží – Kukleny – Plačice"
+     }
+    ],
+    [
+     "%hradec",
+     "l-4",
+     {
+      "title": "Terminál HD – Pod Strání"
+     }
+    ],
+    [
+     "%hradec",
+     "l-6",
+     {
+      "title": "Terminál HD – Slezské Předměstí, Cihelna"
+     }
+    ],
+    [
+     "%hradec",
+     "l-7",
+     {
+      "title": "Terminál HD – Malšovice, U Čechů"
+     }
+    ],
+    [
+     "%hradec",
+     "l-21",
+     {
+      "title": "Plachta – Magistrát města – Plachta"
+     }
+    ],
+    [
+     "%hradec",
+     "l-27",
+     {
+      "title": "Pod Strání – Slezské Předměstí, Cihelna"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "%hradec",
+     "l-5",
+     {
+      "title": "Terminál HD – Slatina / Divec"
+     }
+    ],
+    [
+     "%hradec",
+     "l-8",
+     {
+      "title": "Terminál HD – Malšovice, U Střelnice"
+     }
+    ],
+    [
+     "%hradec",
+     "l-9",
+     {
+      "title": "Industriální park Plotiště – Terminál HD – Malšovice / Lesní hřbitov"
+     }
+    ],
+    [
+     "%hradec",
+     "l-10",
+     {
+      "title": "Terminál HD – Plotiště nad Labem – Industriální park Plotiště"
+     }
+    ],
+    [
+     "%hradec",
+     "l-11",
+     {
+      "title": "Terminál HD – Parlament – Svinary – Malšovice – Terminál HD"
+     }
+    ],
+    [
+     "%hradec",
+     "l-12",
+     {
+      "title": "Březhrad – Hlavní nádraží – Slezské Předměstí, Cihelna / Kingspan"
+     }
+    ],
+    [
+     "%hradec",
+     "l-13",
+     {
+      "title": "Terminál HD – Rusek"
+     }
+    ],
+    [
+     "%hradec",
+     "l-14",
+     {
+      "title": "Jungmannova – Magistrát města – Slezské Předměstí, Cihelna"
+     }
+    ],
+    [
+     "%hradec",
+     "l-15",
+     {
+      "title": "Lochenice – Předměřice nad Labem – Terminál HD – Letiště / Správčice"
+     }
+    ],
+    [
+     "%hradec",
+     "l-16",
+     {
+      "title": "Roudnička / Kozlovka – Hlavní nádraží – Stěžery"
+     }
+    ],
+    [
+     "%hradec",
+     "l-17",
+     {
+      "title": "Terminál HD – Malšovice – Svinary – Parlament – Terminál HD"
+     }
+    ],
+    [
+     "%hradec",
+     "l-18",
+     {
+      "title": "Podzámčí – Magistrát města – Vysoká nad Labem"
+     }
+    ],
+    [
+     "%hradec",
+     "l-19",
+     {
+      "title": "Terminál HD – Fakultní nemocnice – Terminál HD"
+     }
+    ],
+    [
+     "%hradec",
+     "l-23",
+     {
+      "title": "Pod Strání – Fakultní nemocnice – Slezské Předměstí, Cihelna"
+     }
+    ],
+    [
+     "%hradec",
+     "l-24",
+     {
+      "title": "Terminál HD – Fakultní nemocnice – Pod Strání"
+     }
+    ],
+    [
+     "%hradec",
+     "l-25",
+     {
+      "title": "Podzámčí – Truhlářská / Letiště"
+     }
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> your save of 22 Dec has 6 older bus lines of this page (6 buses), none with a timetable: 521001, 521002, 521003, 521004, 521006, 521007. Build the cards here instead, then delete them.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Drawn after the real stations; every name starts with VZ-StationsHKK-. Each platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest. Building pieces are one tile each, given from left to right as seen from the street, and turn towards the platform beside them.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Hradec Králové hl. n.:</b> platforms Rail-HradecKralove and -Open (turquoise roofs); building in a row: Building-HradecKralove-Front (1–3×), -Tower (the hall with the clock tower), -Wing (0–2×), -End</li></ul><p class=\"sub\"><b>Bus stations.</b> Every name starts with VZ-StationsHKK- and ends with -L for the far side of the road (north or west) or -P for the near side.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Terminál HD:</b> Bus-HradecKralove-Terminal (-L, -P) under the white shells; the hall is Building-HradecKralove-Terminal</li><li><b>Hlavní nádraží:</b> Bus-HradecKralove-Nadrazi (-L, -P)</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsIREDO-Stop- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Stop with a shelter:</b> DPMHK-Shelter (-L, -P, -BS)</li><li><b>Stop with a sign only:</b> DPMHK-Sign (-L, -P, -BS)</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">8 entries. Most are lines simplified to a plain interval: few rows, as many buses in the afternoon peak (15:00–17:00 on most lines) as the real line has, minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 8 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>5:</b> Each end every 72 minutes, from 15:00 to 17:00 within 5 minutes of the real buses. No slot fits the 12:51 to Slatina and the 13:37 back; the 13:56, 14:32 and 17:35 of Divec are 10 to 13 minutes off. The other way: Three real round trips to each end every 240 minutes (Terminál HD 14:45, 16:00, 17:05 and 15:21, 16:31, 17:35), 3 buses.</p><p class=\"sub\"><b>9:</b> One line with three rounds, six rows, 4 buses. From 15:00 to 17:00 every slot is a real bus; only the 16:41 goes to Lesní hřbitov instead of Malšovice, and later the 17:21 too. The short trips to Industriální park run every hour; the real 16:27 and 16:37 are 6 and 8 minutes earlier. The other way: Two lines, each end every 40 minutes, as the real buses run from 16:00 to 18:00 (Terminál HD 16:21 and 16:01, back 16:17 and 16:35): four rows, also 4 buses. Lesní hřbitov then has 12 buses from 12:00 to 20:00, really 7. Industriální park at its three real times each way every 480 minutes, also 1 bus.</p><p class=\"sub\"><b>10:</b> Buses may change between 10 and 11 at Terminál HD, which would save one bus. The other way: One line 10 + 11 with the same three rows, 3 buses instead of 2 + 2.</p><p class=\"sub\"><b>12:</b> Every second bus to Kingspan all day. The real ones all go there from 13:30 to 15:00 and none after 16:30, so at Hlavní nádraží the 16:49 really goes to Cihelna and the 15:23 towards Březhrad comes from Kingspan. The other way: One line every 15 minutes, all to Cihelna, 5 buses. Kingspan then has only 14.</p><p class=\"sub\"><b>15:</b> Two lines every 40 minutes, 4 buses. Towards Plotiště two slots at Terminál HD have no real bus within 5 minutes (15:38, 16:58), and the real 15:27 and 16:44 no slot. Správčice has a bus every 40 minutes each way; really five each way from 13:00 to 19:00. The other way: The real times of 15:00 – 17:00 every 120 minutes on three lines (Lochenice – Letiště, Panelárna – Letiště, the round), 6 buses.</p><p class=\"sub\"><b>16:</b> To each end every 30 minutes, 15 minutes apart, 4 + 3 buses. The largest gap from 15:00 to 17:00 is 8 minutes (15:23 from Kozlovka, here 15:15). At Stěžery, zastávka three buses leave towards the centre from 15:00 to 17:00, really four. The other way: One line to Stěžery with four rows every 60 minutes, 3 buses: Roudnička :05 by zastávka and :35 by Stěžírky, back :50 by Stěžírky and :20 by zastávka. Stěžery, zastávka then has only two towards the centre.</p><p class=\"sub\"><b>18:</b> The round every 20 minutes, in turn from Podzámčí and from Vysoká, 3 buses: right from 14:13 to 17:13. The real 13:15, 13:31, 14:00 and 16:01 have no slot, and at 15:51 no real bus runs. The other way: Each every 48 minutes, so the round every 24, 2 buses with 2 minutes at Vysoká.</p><p class=\"sub\"><b>25:</b> One an hour to each end, 3 buses. The 15:22 from Podzámčí really goes to Letiště, the 16:52 to Truhlářská. Back, the 15:33 from Truhlářská and the 15:11 and 16:00 from Letiště have no slot, the 15:51 and the 15:27 no real bus. The other way: All to Truhlářská every 30 minutes, 2 buses. Letiště then has only 15.</p></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Hradec Králové, Svinary, Škvárovka</b> (17): Two afternoon buses of 17 (15:44 and 18:03 from Terminál HD) pass it on the way to Běleč nad Orlicí. The regional lines 110, 115 and 991 stop here.</li><li><b>Běleč nad Orlicí</b> (17): Two afternoon buses of 17 (15:44 and 18:03 from Terminál HD) go round this way. The regional lines 110, 115 and 991 stop in the village.</li><li><b>20:</b> Vysoká nad Labem – Podzámčí – Pod Strání, two trips a day each way (in the afternoon from Pod Strání 13:45, from Vysoká 14:03 to Podzámčí). Every stop is on 18, 23 or 27.</li><li><b>26:</b> Terminál HD – Stěžery, Stěžírky, two trips a day each way (in the afternoon 14:35, back 14:55). Every stop is on 3 or 16.</li><li><b>51:</b> Two night buses to Dům L (0:01 from Adalbertinum, 1:34 from Dopravní podnik). Every stop is on another line.</li><li><b>52:</b> Two night buses Dům L – Dopravní podnik (1:07, 3:03). Every stop is on another line.</li><li><b>17R:</b> One extra bus, Parlament – Terminál HD 14:33. Every stop is on another line.</li><li><b>10Š:</b> A school bus, one a day: 13:11 from Plotiště nad Labem, škola to Kydlinovská. Every stop is on 10 or 15.</li><li><b>5Š:</b> A school bus, one a day at 7:30. Every stop is on another line.</li><li><b>11Š:</b> A school bus, one a day at 7:17. Every stop is on another line.</li><li><b>12Š:</b> A school bus, one a day at 7:25. Every stop is on another line.</li><li><b>15Š:</b> A school bus, one a day at 7:15. Every stop is on another line.</li><li><b>16Š:</b> A school bus, one a day at 7:11. Every stop is on another line.</li><li><b>23Š:</b> A school bus, one a day at 7:21. Every stop is on another line.</li><li><b>25Š:</b> A school bus, one a day at 7:24. Every stop is on another line.</li><li><b>11R:</b> Extra buses, Terminál HD – Parlament 5:40 and 6:40. Every stop is on another line.</li><li><b>18R:</b> Extra buses, Podzámčí – Parlament 5:28 and 6:28. Every stop is on another line.</li><li><b>27R:</b> Extra buses, Pod Strání – Pouchov, Sokolovna 5:32 and 6:32. Every stop is on another line.</li><li><b>22, 33, 53 and 54:</b> No trip on a Tuesday.</li><li><b>Lines from other kraje to Terminál HD:</b> 680830 from Polička is on Svitavsko; 600, 601 and 650 from Pardubice are on Pardubicko. 843168 from Žďár nad Sázavou and the coaches 000039 (Český Krumlov – Charkov), 000389 (Plzeň – Dubove) and 000410 (Praha – Tjačiv) belong to pages that are still to come.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "hradec"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "hradec"
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "slug": "nachodsko",
+ "page_title": "Náchodsko",
+ "output": "Náchodsko.html",
+ "title": "Náchodsko",
+ "eyebrow": "Královéhradecký kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles: the fleets of October 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses, coaches and trains of Náchodsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus known on the line. A dashed one is chosen: type and paint are real, from the operator's fleet of October 2026, and \"any of 28\" means that the operator has 28 of them; no record says which one runs the line. The longest are on the lines with most to do."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@nachodsko",
+     "l-381",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-383",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@nachodsko",
+     "l-300",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-302",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-303",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-306",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-308",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-312",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-314",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-316",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-320",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-321",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-330",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-332",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-333",
+     {
+      "label": "333 + 307"
+     }
+    ],
+    [
+     "@nachodsko",
+     "l-334",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-336",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-337",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-340",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-341",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-351",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-352",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-360",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-361",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-363",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-364",
+     {
+      "label": "364 + 366"
+     }
+    ],
+    [
+     "@nachodsko",
+     "l-371",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-372",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-373",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-374",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-375",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-376",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-382",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-411",
+     {}
+    ],
+    [
+     "@nachodsko",
+     "l-421",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "@nachodsko",
+     "l-305",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@nachodsko_rail",
+     "v3",
+     {}
+    ],
+    [
+     "@nachodsko_rail",
+     "v30",
+     {}
+    ],
+    [
+     "@nachodsko_rail",
+     "l026n",
+     {}
+    ],
+    [
+     "@nachodsko_rail",
+     "l026d",
+     {}
+    ],
+    [
+     "@nachodsko_rail",
+     "l026c",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p><p class=\"sub\"><b>Train lines without trains in your save:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Os026/1 Choceň – Náchod is empty: use it for V25.</li><li>Os026/2 Týniště nad Orlicí – Choceň is empty: use it for V22 (Rychnovsko).</li><li>Sp026/1 Choceň – Teplice nad Metují is empty, and no such train runs: it can go.</li><li>Sp026/2 Choceň – Hronov is empty: use it for V24.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>V25 and V25 Dobruška:</b> 3 trains together, and every afternoon train is on its real minutes; only Meziměstí 16:39 – Náchod is no real train. The other way: V25 every 120 with 2 trains and no train to Dobruška.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">V24, V25 and V25 Dobruška: Týniště nad Orlicí – Opočno is closed 5 May – 13 June and 16 August – 3 November (from 16 October as far as Nové Město nad Metují), so no train runs through from Choceň then. V3 and V30: Meziměstí – Broumov is closed 1 September – 10 October. Buses run instead; the cards show the regular timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Drawn after the real stations; every name starts with VZ-StationsHKK-. Each platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest. Building pieces are one tile each, given from left to right as seen from the street, and turn towards the platform beside them.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Náchod:</b> building in a row: Building-Nachod-Side, -Middle, -Side; Platform-Ribbed-Open of the general set</li><li><b>Jaroměř:</b> platforms Rail-Jaromer and -Open; building in a row: Building-Jaromer-Block, -Middle, -Block</li><li><b>Meziměstí:</b> building in a row: Building-Mezimesti-Pavilion, -Veranda (2–4×), -End</li><li><b>Česká Skalice:</b> Building-CeskaSkalice; Platform-Low-Open of the general set</li><li><b>Hronov:</b> Building-Hronov; Platform-Ribbed-Open of the general set</li><li><b>Broumov:</b> Building-Broumov; Platform-Ribbed-Open of the general set</li><li><b>Starkoč:</b> Building-Starkoc</li></ul><p class=\"sub\"><b>Ordinary railway stations.</b> Every name starts with VZ-Stations-. A house is one tile and turns towards the platform beside it. Named here are the stations seen on pictures; a low gravel platform (Platform-Low-Open) fits the others, and where only the house is named.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Bohuslavice nad Metují:</b> House-TwoStorey-Ochre; Platform-Low-Open</li><li><b>Bolehošť:</b> House-TwoStorey-Grey; Platform-Low-Open</li><li><b>Dobruška:</b> House-MiddleGable-Ochre; Platform-Low-Open</li><li><b>Hynčice:</b> Platform-Low-Masonry</li><li><b>Nové Město nad Metují:</b> House-MiddleGable-Big; Platform-Low-Open</li><li><b>Náchod zastávka:</b> Platform-Ribbed-Open</li><li><b>Opočno pod Orlickými horami:</b> House-MiddleGable-Big; Platform-Low-Open</li><li><b>Očelice:</b> House-Halt-White; Platform-Low-Open</li><li><b>Plchůvky:</b> House-Halt-Ochre; Platform-Low-Open</li><li><b>Police nad Metují:</b> House-TwoStorey-Brick; Platform-Low-Open</li><li><b>Česká Metuje:</b> House-TwoStorey-Brick</li><li><b>Žďár nad Metují:</b> House-Halt-White; Platform-Low-Open</li></ul><p class=\"sub\"><b>Bus stations.</b> Every name starts with VZ-StationsHKK- and ends with -L for the far side of the road (north or west) or -P for the near side.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Jaroměř, Terminál HD:</b> Bus-Jaromer (-L, -P)</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsIREDO-Stop- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures; elsewhere take a sign only (about 40 % of the stops) or the shelters most common in the villages, NamePlate and Masonry.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only:</b> KHK-Sign-Verge (post in the grass), KHK-Sign-Paving (on a pavement)</li><li><b>Shelter with an orange shingle roof and a green name plate:</b> KHK-NamePlate: Horní Radechová, odbočka Slavíkov; Meziměstí, Ruprechtice; Velká Jesenice, Čeperka; Vysokov, mydlárna</li><li><b>Plastered waiting hut:</b> KHK-Masonry: Provodov-Šonov, Šonov</li><li><b>Flat glass shelter:</b> KHK-Glass: Broumov, Soukenická; Náchod, sokolovna; Velichovky, Hustířany, autoservis</li><li><b>Timber cabin:</b> KHK-Timber: Vernéřovice, bytovka</li><li><b>Glass shelter with arched bays:</b> KHK-Arched: Náchod, Hamra</li><li><b>Open plastered shelter:</b> KHK-Plastered: Hynčice</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">32 entries. Most are lines simplified to a plain interval: few rows, as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 32 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>Nové Město, Náchodská and Slza:</b> Two school stops with 14 and 10 real buses between 13:30 and 14:37; here four (13:52, 14:05, 14:11, 14:26). No bus stops there for Dobruška (14:02, 14:20), Dobřany (14:28), Deštné (14:33), Nový Hrádek (14:35) or Přibyslav (13:49): those lines start at the railway station. The other way: 332, 336, 337 and 308 from Náchodská instead of the railway station, 3 to 8 minutes longer; 332 then needs 1 bus more.</p><p class=\"sub\"><b>300:</b> Typed every 60. The 14:15 from Náchod to Rtyně has no slot of its own, and the 19:55 to Rtyně leaves at 19:35. The stop Čertovina, on the 13:50 only, has no bus here. The other way: a line of its own for the 13:50 by Čertovina, every 480, 1 bus more.</p><p class=\"sub\"><b>302:</b> Typed every 80. Nine of the 13 real trips are 20 to 35 minutes from a slot, the furthest Náchod 12:45. The other way: every 60 at Náchod :20, 2 buses instead of 1.</p><p class=\"sub\"><b>303:</b> Typed every 80. Seven of the 11 real trips are 20 to 40 minutes from a slot, the furthest Červený Kostelec 14:10 and Náchod 14:45. The other way: the real minutes, every 480 with five times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>305:</b> Six buses going home have no slot of their own: Hradec Králové 13:10, 14:10, 15:10, 16:10, 17:10 and 18:10. From 12:00 to 20:00 14 leave and 7 come back; typed are eight each way. The real buses by České Meziříčí are the 14:10, 15:10 and 16:10; here that road has the 12:40, 14:40, 16:40 and 18:40. From Praha six real buses leave (13:10, 14:10, 15:15, 16:15, 17:15, 19:45) and four are typed (12:15, 14:15, 16:15, 18:15). Only one real bus leaves Broumov for Praha in these hours (14:05); the slots are four. The other way: České Meziříčí at :10 in even hours, the same 3 buses: the real minutes, but then gaps of 30 and 90 minutes from Hradec Králové.</p><p class=\"sub\"><b>306:</b> The 13:53 from Náchod has no slot of its own (the next bus leaves at 14:10). The other way: without 306 peak, 1 bus fewer; the 14:45 and the 17:35 then have no slot.</p><p class=\"sub\"><b>308:</b> Two buses that really end on the way have no slot of their own: Náchod 14:05 to Česká Čermná and 14:50 to Nový Hrádek. The other way: nothing cheaper: every 60 is the real timetable, 3 buses.</p><p class=\"sub\"><b>312:</b> Typed every hour on two lines. The 15:43 from Jaroměř past the schools leaves at 16:27 here (and at 12:27), and the 16:30 by the straight road at 17:30; the short trips back from Velichovky at 15:55 and 18:00 are about 30 minutes from a slot. The other way: without the line on the straight road, 1 bus fewer; Velichovky and Dubenec then have half of their buses.</p><p class=\"sub\"><b>314:</b> Two buses leave Hořičky at 13:00: the round to the factory, which is the real one, and the 314 to Jaroměř, which has no real bus then. The other way: without 314 HARTMANN, 1 bus fewer; the factory then has no bus in the afternoon and Hořičky none at 14:00.</p><p class=\"sub\"><b>316:</b> Typed every 120 the whole way. The 12:00 from Jaroměř leaves at 12:15, and the 15:42 from Josefov runs from Jaroměř at 16:15 and passes Josefov, letiště at 16:27. The other way: the real minutes, every 480 with four times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>320:</b> The 17:35 to Červený Kostelec leaves Česká Skalice 2 minutes before a round (17:37), which has no real bus. The other way: without 320 Červený Kostelec, 1 bus fewer; no bus then runs from Žernov to Červený Kostelec.</p><p class=\"sub\"><b>330:</b> The midday pair needs 2 buses, because the two real buses pass each other on the way. The other way: back from Nové Město at 14:38 instead of 14:02, 1 bus instead of 2.</p><p class=\"sub\"><b>332:</b> Typed every 90, every bus to Dobřany. Six of the nine real trips are 27 to 43 minutes from a slot, the furthest the 18:45 from Nové Město to Slavoňov (18:02 here); also Nové Město 14:32 and 15:32 and Dobřany 15:19. The other way: every 60 at Nové Město :32, 2 buses instead of 1.</p><p class=\"sub\"><b>333:</b> The 14:12 of 307 from Nové Město leaves at 14:25 here, when the bus is back from Česká Skalice. The other way: 307 and 333 on lines of their own, 3 buses instead of 2.</p><p class=\"sub\"><b>334:</b> Typed every 120. The 13:00 from Nové Město (12:55 from Krčín) leaves at 13:15; Náchod 12:12 and 16:12 and Nové Město 15:15 and 17:15 have no real bus. The other way: the real minutes, every 480 with two times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>337:</b> Typed every 90. Seven of the 10 real trips are 11 to 32 minutes from a slot, the furthest Nové Město 14:11 and 16:08. The other way: every 60 at Nové Město :10 and Dobruška :43, the same 1 bus: 14:11, 15:10 and 16:08 then leave within 2 minutes of the real ones, with three more slots each way than real buses.</p><p class=\"sub\"><b>340:</b> Typed every 30. After 16:15 the slots at :45 from Červený Kostelec and :47 from Hronov have no real bus all the way. The other way: every 60 at :15 and :17, the same 2 buses; the real :45 and :50 from 13:45 to 15:50 then have no slot.</p><p class=\"sub\"><b>351:</b> No real bus runs at Hronov 16:29 and Stárkov 18:37 (351 Horní Dřevíč), nor at Hronov 13:08 (351 Jívka, really at 5:08). The 12:20 from Stárkov leaves at 12:37. The other way: without 351 Jívka, 1 bus fewer; Jívka II then has no bus and the factory none to Hronov.</p><p class=\"sub\"><b>352:</b> The 12:42 from Hronov leaves at 12:17. For the 14:00 shift at ATAS no bus runs from Vysoká Srbská and Žďárky (the real 13:17 from Hronov reaches ATAS at 13:52). The other way: 13:17 instead of 13:42 on 352 ATAS, the same bus; it then leaves Hronov together with 352.</p><p class=\"sub\"><b>360:</b> The real 19:42 from Police leaves at 19:20 and the 19:03 from Teplice at 19:18. The other way: without 360 Vlásenka, 1 bus fewer; Vlásenka then has no bus.</p><p class=\"sub\"><b>361:</b> The real 12:19, 16:19 and 19:19 from Machovská Lhota have no slot of their own: the bus there at :40 goes on by Bělý. The 16:04 from Police, which runs the round the other way, has none either, and the 18:16 from Bělý leaves at 18:52. The 12:20 from Police has no real bus (that is the 12:15). The other way: without 361 Velké Petrovice, 1 bus fewer; the stops obecní úřad and most then have no bus.</p><p class=\"sub\"><b>364:</b> Typed every 90 to each village. The 15:00 to Vižňov and back at 15:10 are 40 minutes from a slot, the 16:55 from Vižňov 35 and the 13:30 to Ruprechtice 25. On 364 Broumov the way back leaves Ruprechtice at 14:20, 20 minutes after the real bus. The other way: 364 Broumov on its real minutes, 2 buses instead of 1.</p><p class=\"sub\"><b>371:</b> The 14:40 from Broumov to Meziměstí and the 15:00 back have no slot of their own. No real bus runs at Broumov 17:30 and 19:30 to Adršpach, Adršpach 18:34 to Trutnov, Adršpach 19:29 to Broumov and Teplice 19:03; the 18:35 from Trutnov really ends at Jívka. The other way: 371 and 408 on lines of their own, 1 bus more.</p><p class=\"sub\"><b>372:</b> Typed every 60 to Božanov and every 90 to Otovice. Thirteen of the 24 real trips are 11 to 27 minutes from a slot, the furthest Broumov 14:35 and Božanov, obecní úřad 14:17. Three real trips go by Martínkovice, Chmelnice: the 13:30 to Otovice, and the 15:19 from Božanov and the 18:25 from Broumov, which join Otovice and Božanov; here no bus runs between the two. The other way: the real minutes, every 480 with eight times each way to Božanov and five to Otovice, 5 buses instead of 2.</p><p class=\"sub\"><b>374:</b> Typed every 80. Three of the 12 real trips are about 20 minutes from a slot: Broumov 17:10 and 19:08 and Šonov 17:33. The other way: the real minutes, every 480 with six times each way, the same 1 bus.</p><p class=\"sub\"><b>376:</b> Typed every 60 with one bus. Seven of the 26 real trips are 12 to 25 minutes from a slot, all before 15:00 or after 17:00. The other way: the real minutes, every 480 with seven times each way, 3 buses instead of 1.</p><p class=\"sub\"><b>381:</b> Typed every 80, always the same round. Eight of the 12 real trips are 12 to 35 minutes from a slot. The trips to Skalka are on 383. The other way: every 60, 2 buses instead of 1.</p><p class=\"sub\"><b>382:</b> The real 19:30 from Náchod leaves at 18:30. The other way: nothing cheaper: one bus.</p><p class=\"sub\"><b>383:</b> Typed every 90 all day. Náchod 13:50 and Skalka 13:00 and 14:00 are 30 minutes from a slot; after 16:00 no real bus runs. The other way: every 60 at :50 and :00, the same 1 bus: every real trip but the 14:35 exact, and more slots with no real bus.</p><p class=\"sub\"><b>411:</b> Typed every 80. Four of the 11 real trips are 28 to 38 minutes from a slot: Náchod 14:30 and 15:45, Dvůr Králové 14:26 and the 13:11 from the ZOO. The other way: the real minutes, every 480 with five times each way, 3 buses instead of 2.</p><p class=\"sub\"><b>Road works:</b> 411 is typed while the Dvůr Králové bus station is being rebuilt (until about summer or autumn 2027); see Trutnovsko. The other way: nothing to choose: check 411 again when the station opens.</p><p class=\"sub\"><b>421:</b> Hourly as in reality, but the 14:35 and the 18:37 from Úpice and the 14:37 and the 18:39 from Česká Skalice take the other of the two roads here. The 18:37 really calls at Maršov u Úpice too. The other way: nothing cheaper: 2 buses, as in reality.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>351 Stárkov</b> from Hronov, železniční stanice: no real bus within 3 minutes of 16:16.</li><li><b>351 Horní Dřevíč</b> from Hronov, železniční stanice: no real bus within 3 minutes of 16:29.</li><li><b>351 Horní Dřevíč</b> from Stárkov, náměstí: no real bus within 3 minutes of 12:37, 18:37.</li><li><b>351 Jívka</b> from Hronov, autobusová stanice: no real bus within 3 minutes of 13:08.</li><li><b>352 ATAS</b> from Hronov, autobusová stanice: no real bus within 3 minutes of 13:42.</li><li><b>352 ATAS</b> from Velké Poříčí, ATAS: no real bus within 3 minutes of 18:47.</li><li><b>373</b> from Broumov, Benešov, točna: no real bus within 3 minutes of 14:58.</li><li><b>364 Broumov</b> from Meziměstí, Ruprechtice, točna: no real bus within 3 minutes of 14:20.</li><li><b>320 Červený Kostelec</b> from Červený Kostelec, autobusová stanice: no real bus within 3 minutes of 17:10.</li><li><b>333 Říkov</b> from Nové Město nad Metují, náměstí Republiky: no real bus within 3 minutes of 14:25.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Martínkovice, Chmelnice</b> (372): A stop of Martínkovice on five trips of 372 a day, three of them in the afternoon (13:47, 15:30, 18:38). The other stops of Martínkovice have 372 every hour.</li><li><b>Zábrodí, Horní Rybníky, Čertovina</b> (300): A stop on one afternoon trip of 300 (Náchod 13:50, at 14:01) and one in the morning. The other two stops of Horní Rybníky have 301 (Trutnovsko).</li><li><b>Červený Kostelec, pošta</b> (340): A stop between the two stations of Červený Kostelec, on three trips of 340 and one of 301 (7:32, 7:49, 13:01). Both stations have 340 every 30 minutes.</li><li><b>Velichovky, Hustířany, točna</b> (312): On one afternoon trip of 312 (13:52), which runs on from there as 315 to Hořiněves (Hradecko · Jičínsko). Hustířany, autoservis next to it is on 312.</li><li><b>378:</b> Broumov – Otovice – Nowa Ruda (Poland), licence 001378: only on Saturdays and Sundays and in summer.</li><li><b>361 Karlów:</b> Police – Machov – Karlów (Poland), licence 001361: only on Saturdays and Sundays from April to September and in the summer holidays.</li><li><b>000219:</b> Coach Charkov – Praha by Náchod, Jaroměř and Hradec Králové: in the timetable every day, but no bus has been recorded on it since August 2021. It seems not to run.</li><li><b>000303:</b> Coach Kolomyja – Plzeň by Hradec Králové: in the timetable every day, but no bus was ever recorded on it. It seems not to run.</li><li><b>000457:</b> Coach Český Krumlov – Stebnyk by Hradec Králové: in the timetable every day, but no bus was ever recorded on it. It seems not to run.</li><li><b>Lines of other pages in these towns:</b> 107 + 315, 112 and 311 are on Hradecko · Jičínsko, 262, 263, 267, 309, 313 + 330 and 331 on Rychnovsko, 301, 407 + 451, 408, 410, 417, 422, 423 and 424 on Trutnovsko.</li><li><b>V3:</b> the Sp Hradec Králové 14:20 – Meziměstí and Meziměstí 5:56 – Hradec Králové, once a day each way. The 14:20 is the only one of all trains that stops at Rychnovek by day; 032 and V3 stop there instead.</li><li><b>V30:</b> Broumov – Meziměstí and back (early and late), Broumov 6:22 – Náchod, Starkoč 22:44 – Meziměstí and Meziměstí 20:19 – Starkoč.</li><li><b>V31:</b> the early and late trains Starkoč – Náchod and Náchod – Starkoč (Náchod 20:08 – Starkoč runs Monday to Thursday only).</li><li><b>V25:</b> the early Os Týniště nad Orlicí – Hronov, Choceň 21:02 – Náchod, the run of the 19:21 from Náchod beyond Týniště nad Orlicí to Choceň, the morning pair Náchod – Hronov, and the morning pair of Dobruška.</li><li><b>On other pages:</b> R10, 032 and V34 Trutnov – Adršpach – Teplice nad Metují on Trutnovsko; 031 on Hradecko · Jičínsko; V22 Týniště nad Orlicí – Choceň on Rychnovsko.</li><li><b>L3 Liberec – Stará Paka – Jaroměř:</b> belongs to the Liberecký kraj, which has no page yet. Until then Jaroměř zastávka, where by day only L3 stops, has no train.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "nachodsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "nachodsko"
+  }
+ ]
+}

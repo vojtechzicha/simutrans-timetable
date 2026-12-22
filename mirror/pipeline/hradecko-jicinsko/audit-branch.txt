@@ -1,0 +1,85 @@
+======== hradecko-jicinsko 41 legs read at a midpoint
+[ok] 103: Terminál HD -> železniční stanice (core_to Kosice)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('14:40', 'empty', '')]
+[ok] 105: Terminál HD -> Terminál HD (core_to Myštěves)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:25', 'term', 'Nový Bydžov, Terminál HD')]
+[ok] 105 Nerošov: Terminál HD -> Terminál HD (core_to Myštěves)
+      afternoon trips {'term': 1}; window slots []
+[ok] 107: Terminál HD -> autobusová stanice (core_to Velký Vřešťov, náměstí)
+      afternoon trips {'term': 1}; window slots [('17:05', 'empty', '')]
+[ok] 107 Vilantice: Terminál HD -> autobusová stanice (core_to Velký Vřešťov, náměstí)
+      afternoon trips {'term': 1}; window slots []
+[ok] 107 + 315: pod náměstím -> hospoda U Šáfrů (knot Jaroměř, Husova)
+      afternoon trips {'path': 2}; window slots [('15:33', 'path', 'Jaroměř, Husova'), ('17:03', 'empty', '')]
+[ok] 108: Terminál HD -> náves (core_to Všestary, Chlum, kostel)
+      afternoon trips {'term': 1}; window slots []
+[BRANCH] 108: Terminál HD -> náves (core_to Všestary, Chlum, kostel)
+      afternoon trips {'path': 1, 'term': 1, 'branch': 1}; window slots [('16:57', 'empty', '')]
+      ends off the path: {'branch: Velký Vřešťov, náměstí': 1}
+[ok] 109: Terminál HD -> autobusové nádraží (core_to Osice, kostel)
+      afternoon trips {'term': 4}; window slots [('15:35', 'term', 'Lázně Bohdaneč, autobusové nádraží'), ('16:35', 'term', 'Lázně Bohdaneč, autobusové nádraží')]
+[ok] 110: autobusová stanice -> železniční stanice (core_to Třebechovice pod Orebem, Masarykovo n)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('13:40', 'path', 'Třebechovice pod Orebem, Masarykovo náměstí')]
+[ok] 112: Terminál HD -> pod náměstím (core_to Libřice, Lejšovská)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('13:52', 'path', 'Jaroměř, Terminál HD')]
+[ok] 112: pod náměstím -> Terminál HD (core_to Černilov, kino)
+      afternoon trips {'term': 3}; window slots [('14:06', 'term', 'Hradec Králové, Terminál HD')]
+[ok] 311: Terminál HD -> pod náměstím (core_to Jaroměř, Terminál HD)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('15:20', 'path', 'Jaroměř, Terminál HD'), ('16:20', 'term', 'Jaroměř, pod náměstím')]
+[ok] 311: pod náměstím -> Terminál HD (knot Jaroměř, Husova)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('14:36', 'path', 'Jaroměř, Husova'), ('15:36', 'path', 'Jaroměř, Husova')]
+[ok] 150: Terminál HD -> autobusová stanice (core_to Žlunice)
+      afternoon trips {'term': 4}; window slots [('14:35', 'empty', ''), ('16:05', 'term', 'Jičín, autobusová stanice')]
+[ok] 150: autobusová stanice -> Terminál HD (core_to Češov, Liběšice)
+      afternoon trips {'term': 4}; window slots [('14:40', 'term', 'Nový Bydžov, Terminál HD'), ('16:10', 'empty', '')]
+[ok] 152: Terminál HD -> železniční stanice (core_to Běrunice, Vlkov nad Lesy)
+      afternoon trips {'path': 1}; window slots [('16:00', 'path', 'Běrunice, Vlkov nad Lesy')]
+[ok] 154: Terminál HD -> železniční stanice (core_to Žlunice)
+      afternoon trips {'term': 1}; window slots []
+[ok] 156: autobusová stanice -> Terminál HD (core_to Šaplava, točna)
+      afternoon trips {'path': 2}; window slots [('17:20', 'path', 'Šaplava, točna')]
+[ok] 504: autobusová stanice -> Terminál HD (core_to Hořice, autobusová stanice)
+      afternoon trips {'term': 5}; window slots [('14:57', 'term', 'Hradec Králové, Terminál HD'), ('15:37', 'term', 'Hradec Králové, Terminál HD')]
+[ok] 530: autobusová stanice -> Terminál HD (core_to Hořice, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:10', 'term', 'Hradec Králové, Terminál HD')]
+[ok] 503: autobusová stanice -> Brodek (core_to Libáň, autobusová stanice)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('15:45', 'path', 'Libáň, autobusová stanice'), ('16:45', 'path', 'Dětenice, náves')]
+[ok] 503: Brodek -> autobusová stanice (knot Libáň, autobusová stanice)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('15:35', 'term', 'Dětenice, Brodek'), ('16:35', 'path', 'Libáň, autobusová stanice')]
+[ok] 509: autobusová stanice -> autobusová stanice (core_to Markvartice, pošta)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:00', 'empty', '')]
+[ok] 509: autobusová stanice -> autobusová stanice (core_to Markvartice, pošta)
+      afternoon trips {'term': 1}; window slots [('16:04', 'empty', '')]
+[ok] 511 + 512: autobusová stanice -> knihovna (core_to Újezd pod Troskami, Hrdoňovice)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('14:35', 'empty', '')]
+[ok] 513: autobusová stanice -> obecní úřad (core_to Soběraz)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:35', 'empty', '')]
+[beyond] 513: autobusová stanice -> škola (core_to Dřevěnice)
+      afternoon trips {'term': 1, 'beyond': 1, 'path': 3}; window slots [('15:45', 'path', 'Dřevěnice')]
+      ends off the path: {'beyond: Kyje, obecní úřad': 1}
+[ok] 515: autobusová stanice -> autobusová stanice (core_to Chomutice)
+      afternoon trips {'term': 3}; window slots [('16:35', 'term', 'Hořice, autobusová stanice')]
+[ok] 515: autobusová stanice -> autobusová stanice (core_to Chomutice)
+      afternoon trips {'term': 2}; window slots [('16:20', 'empty', '')]
+[ok] 571: náměstí -> náměstí (core_to Vrbice, Stříbrnice)
+      afternoon trips {'term': 1}; window slots []
+[ok] 514: autobusová stanice -> autobusová stanice (core_to Ostroměř, Domoslavice)
+      afternoon trips {'term': 1}; window slots [('16:55', 'term', 'Hořice, autobusová stanice')]
+[ok] 520: Chroustov -> Zdobín (core_to Miletín, odbočka Brodek)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:05', 'empty', '')]
+[ok] 521: autobusová stanice -> železniční stanice (core_to Pšánky, obecní úřad)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:10', 'term', 'Sadová, železniční stanice')]
+[ok] 524: autobusová stanice -> železniční stanice (core_to Cerekvice nad Bystřicí, Třebovětice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:20', 'path', 'Cerekvice nad Bystřicí, Třebovětice')]
+[ok] 536 + 535: Ústí, točna -> autobusová stanice (knot Stará Paka, železniční stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:35', 'path', 'Stará Paka, železniční stanice')]
+[ok] 536 + 535: autobusová stanice -> autobusová stanice (core_to Levínská Olešnice, Žďár)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:05', 'empty', '')]
+[ok] 536 + 535: autobusová stanice -> Ústí, točna (core_to Stará Paka, železniční stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:05', 'path', 'Stará Paka, železniční stanice')]
+[ok] 536 Pecka: Ústí, točna -> náměstí (knot Nová Paka, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots []
+[ok] 538 + 536: autobusová stanice -> náměstí (core_to Vidochov, Stupná, točna)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:15', 'path', 'Vidochov, Stupná, točna')]
+[ok] MHD Nová Paka: J.Grafka -> J.Grafka (core_to Nová Paka, U Studénky)
+      afternoon trips {}; window slots [('6:56', 'term', 'Nová Paka, J.Grafka'), ('7:36', 'path', 'Nová Paka, U Studénky'), ('9:15', 'path', 'Nová Paka, Heřmanice, stavebniny'), ('10:55', 'path', 'Nová Paka, U Studénky')]

@@ -1,0 +1,136 @@
+======== trutnovsko 64 legs read at a midpoint
+[ok] 453: autobusová stanice -> Pomezní Boudy (core_to Pec pod Sněžkou, autobusová stanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:10', 'term', 'Malá Úpa, Pomezní Boudy')]
+[ok] 453: Pomezní Boudy -> autobusová stanice (core_to Černý Důl, náměstí)
+      afternoon trips {'term': 2}; window slots [('16:21', 'term', 'Vrchlabí, autobusová stanice')]
+[ok] 454: autobusová stanice -> hotel Morava (core_to Dolní Dvůr, náměstí)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('13:35', 'path', 'Dolní Dvůr, náměstí'), ('14:35', 'term', 'Dolní Dvůr, hotel Morava')]
+[ok] 454: hotel Morava -> autobusová stanice (knot Dolní Dvůr, náměstí)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('13:56', 'path', 'Dolní Dvůr, náměstí'), ('14:56', 'term', 'Dolní Dvůr, hotel Morava')]
+[ok] 455: autobusová stanice -> Zadní Ždírnice (core_to Dolní Kalná, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('16:30', 'empty', '')]
+[ok] 455: Zadní Ždírnice -> autobusová stanice (knot Dolní Kalná, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:37', 'empty', '')]
+[ok] 460: železniční stanice -> pošta (knot Hostinné, autobusová stanice)
+      afternoon trips {'path': 5, 'term': 1}; window slots [('14:43', 'path', 'Hostinné, autobusová stanice'), ('15:43', 'path', 'Hostinné, autobusová stanice')]
+[beyond] 460: pošta -> železniční stanice (core_to Hostinné, autobusová stanice)
+      afternoon trips {'beyond': 1, 'path': 3, 'term': 1}; window slots [('15:02', 'path', 'Hostinné, autobusová stanice'), ('16:02', 'term', 'Hostinné, železniční stanice')]
+      ends off the path: {'beyond: Čermná, obecní úřad': 1}
+[ok] 460 Čermná: autobusová stanice -> konečná (core_to Čermná, obecní úřad)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:46', 'term', 'Čermná, konečná'), ('16:16', 'empty', '')]
+[ok] 460 Čermná: konečná -> autobusová stanice (knot Čermná, obecní úřad)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:08', 'term', 'Čermná, konečná')]
+[ok] 460 Lázně Fořt: autobusová stanice -> autobusová stanice (core_to Rudník, Lázně Fořt)
+      afternoon trips {'path': 1}; window slots [('15:23', 'path', 'Rudník, Lázně Fořt')]
+[ok] MHD Vrchlabí Herlíkovice: Harta -> Herlíkovice (knot Vrchlabí, autobusová stanice)
+      afternoon trips {'term': 1}; window slots []
+[ok] 401: autobusová stanice -> autobusová stanice (core_to Žacléř, náměstí)
+      afternoon trips {'term': 2}; window slots [('14:13', 'term', 'Trutnov, autobusová stanice')]
+[ok] 401: autobusová stanice -> autobusová stanice (core_to Žacléř, náměstí)
+      afternoon trips {'term': 3}; window slots [('13:33', 'empty', '')]
+[ok] 401: autobusová stanice -> autobusová stanice (core_to Žacléř, náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:13', 'term', 'Trutnov, autobusová stanice')]
+[ok] 401: autobusová stanice -> autobusová stanice (core_to Žacléř, náměstí)
+      afternoon trips {'term': 2}; window slots [('14:33', 'term', 'Trutnov, autobusová stanice')]
+[ok] 402: autobusová stanice -> náměstí (core_to Staré Buky, Horní Staré Buky, točna)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('16:05', 'path', 'Staré Buky, Horní Staré Buky, točna')]
+[ok] 402: náměstí -> autobusová stanice (knot Staré Buky, Horní Staré Buky, točna)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('16:48', 'empty', '')]
+[ok] 404: autobusová stanice -> kolonáda (knot Svoboda nad Úpou, autobusová stanice)
+      afternoon trips {'path': 1}; window slots [('16:24', 'path', 'Svoboda nad Úpou, autobusová stanice')]
+[ok] 404: kolonáda -> autobusová stanice (core_to Svoboda nad Úpou, autobusová stanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:55', 'term', 'Trutnov, autobusová stanice')]
+[ok] 410: Terminál HD -> autobusová stanice (core_to Trutnov, autobusová stanice)
+      afternoon trips {'term': 2}; window slots [('16:26', 'term', 'Pec pod Sněžkou, autobusová stanice')]
+[ok] 410: autobusová stanice -> Terminál HD (core_to Trutnov, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:18', 'empty', '')]
+[ok] 407 + 451: autobusová stanice -> autobusová stanice (core_to Dvůr Králové nad Labem, pošta)
+      afternoon trips {'term': 2}; window slots [('15:35', 'term', 'Dvůr Králové nad Labem, autobusová stanice')]
+[ok] 407: autobusová stanice -> autobusová stanice (core_to Dvůr Králové nad Labem, pošta)
+      afternoon trips {'term': 2}; window slots [('16:35', 'empty', '')]
+[ok] 407: autobusová stanice -> autobusová stanice (knot Dvůr Králové nad Labem, pošta)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:43', 'term', 'Dvůr Králové nad Labem, autobusová stanice')]
+[ok] 406: autobusová stanice -> autobusová stanice (core_to Nová Paka, autobusová stanice)
+      afternoon trips {'term': 3}; window slots [('13:40', 'term', 'Jičín, autobusová stanice'), ('15:10', 'empty', '')]
+[ok] 406: autobusová stanice -> autobusová stanice (core_to Hostinné, autobusová stanice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:02', 'empty', '')]
+[ok] 414: autobusová stanice -> autobusová stanice (core_to Vítězná, Kocléřov, kašna)
+      afternoon trips {}; window slots [('16:35', 'empty', '')]
+[ok] 414: autobusová stanice -> autobusová stanice (core_to Nemojov, Dolní Nemojov)
+      afternoon trips {'term': 2}; window slots []
+[ok] 414: autobusová stanice -> Starobucké Debrné (core_to Vítězná, Kocléřov, kašna)
+      afternoon trips {'term': 1, 'path': 1}; window slots []
+[ok] 414: Starobucké Debrné -> autobusová stanice (knot Vítězná, Kocléřov, kašna)
+      afternoon trips {'term': 1, 'path': 1}; window slots []
+[ok] 414: autobusová stanice -> autobusová stanice (core_to Nemojov, Dolní Nemojov)
+      afternoon trips {'term': 1}; window slots [('15:38', 'term', 'Dvůr Králové nad Labem, autobusová stanice')]
+[ok] 415: autobusová stanice -> autobusová stanice (core_to Třebihošť, točna)
+      afternoon trips {'term': 1}; window slots []
+[ok] 415: autobusová stanice -> autobusová stanice (core_to Třebihošť, točna)
+      afternoon trips {'term': 2}; window slots [('17:20', 'empty', '')]
+[ok] 417: autobusová stanice -> Libotov (core_to Dubenec, škola)
+      afternoon trips {}; window slots []
+[ok] 417: autobusová stanice -> Libotov (core_to Dubenec, škola)
+      afternoon trips {'term': 1}; window slots []
+[ok] 419: autobusová stanice -> Kladruby (core_to Kohoutov, obecní úřad)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('14:33', 'term', 'Kohoutov, Kladruby'), ('16:03', 'path', 'Kohoutov, obecní úřad')]
+[ok] 419: Kladruby -> autobusová stanice (knot Kohoutov, obecní úřad)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:56', 'term', 'Kohoutov, Kladruby'), ('16:26', 'empty', '')]
+[ok] 462: autobusová stanice -> autobusová stanice (core_to Mostek, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:45', 'path', 'Mostek, autobusová stanice')]
+[ok] 522: autobusová stanice -> autobusová stanice (core_to Miletín, náměstí)
+      afternoon trips {'term': 5}; window slots [('15:35', 'term', 'Hořice, autobusová stanice')]
+[ok] 975: autobusová stanice -> autobusové nádraží (core_to Mostek, autobusová stanice)
+      afternoon trips {'term': 1}; window slots []
+[ok] 975 Souvrať: autobusová stanice -> autobusové nádraží (core_to Mostek, autobusová stanice)
+      afternoon trips {'term': 2}; window slots [('17:13', 'term', 'Jilemnice, autobusové nádraží')]
+[ok] 457: autobusová stanice -> náměstí (core_to Borovnička, železniční zastávka)
+      afternoon trips {}; window slots []
+[ok] 457: náměstí -> autobusová stanice (core_to Borovnička, železniční zastávka)
+      afternoon trips {'path': 1}; window slots [('15:30', 'path', 'Borovnička, železniční zastávka')]
+[ok] 301: autobusová stanice -> autobusová stanice (core_to Úpice, most F. L. Riegra)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:40', 'term', 'Náchod, autobusová stanice')]
+[ok] 301: autobusová stanice -> autobusová stanice (knot Úpice, most F. L. Riegra)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:05', 'term', 'Náchod, autobusová stanice')]
+[ok] 423: železniční stanice -> hasičská zbrojnice (core_to Úpice, most F. L. Riegra)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:05', 'term', 'Suchovršice, hasičská zbrojnice'), ('17:05', 'term', 'Suchovršice, hasičská zbrojnice')]
+[ok] 423: hasičská zbrojnice -> železniční stanice (knot Úpice, most F. L. Riegra)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('15:33', 'path', 'Úpice, most F. L. Riegra'), ('16:33', 'term', 'Suchovršice, hasičská zbrojnice')]
+[BRANCH] MHD Trutnov 1: Horní Staré Město, hřiště -> Poříčí, Petříkovická (core_to Trutnov, Poříčí, náměstí)
+      afternoon trips {'term': 8, 'path': 3, 'branch': 1}; window slots [('15:30', 'path', 'Trutnov, Poříčí, náměstí'), ('15:50', 'term', 'Trutnov, Poříčí, Petříkovická'), ('16:10', 'empty', ''), ('16:30', 'path', 'Trutnov, Poříčí, náměstí'), ('16:50', 'term', 'Trutnov, Poříčí, Petříkovická'), ('17:10', 'empty', '')]
+      ends off the path: {'branch: Trutnov, Poříčí, Porfix': 1}
+[ok] MHD Trutnov 1: Poříčí, Petříkovická -> Horní Staré Město, hřiště (knot Trutnov, Poříčí, náměstí)
+      afternoon trips {'path': 6, 'term': 9}; window slots [('15:40', 'term', 'Trutnov, Poříčí, Petříkovická'), ('16:00', 'path', 'Trutnov, Poříčí, náměstí'), ('16:20', 'empty', ''), ('16:40', 'empty', ''), ('17:00', 'empty', ''), ('17:20', 'term', 'Trutnov, Poříčí, Petříkovická')]
+[ok] MHD Trutnov 2: Horní Staré Město, hřiště -> Dolce točna (core_to Trutnov, průmyslová zóna)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:30', 'term', 'Trutnov, Dolce točna')]
+[ok] MHD Trutnov 2: Dolce točna -> Horní Staré Město, hřiště (knot Trutnov, průmyslová zóna)
+      afternoon trips {'term': 2}; window slots [('14:04', 'term', 'Trutnov, Dolce točna')]
+[ok] MHD Trutnov 4: Horní Staré Město, hřiště -> Lhota, točna (core_to Trutnov, Poříčí, náměstí)
+      afternoon trips {'term': 5}; window slots [('16:10', 'term', 'Trutnov, Lhota, točna'), ('17:10', 'term', 'Trutnov, Lhota, točna')]
+[BRANCH] MHD Trutnov 4: Lhota, točna -> Horní Staré Město, hřiště (knot Trutnov, Poříčí, náměstí)
+      afternoon trips {'term': 4, 'branch': 1}; window slots [('16:14', 'term', 'Trutnov, Lhota, točna'), ('17:14', 'term', 'Trutnov, Lhota, točna')]
+      ends off the path: {'branch: Trutnov, Poříčí, Petříkovická': 1}
+[BRANCH] MHD Trutnov 5: autobusová stanice -> Libeč, točna (core_to Trutnov, Poříčí, Růžová cesta)
+      afternoon trips {'branch': 1}; window slots [('14:00', 'empty', '')]
+      ends off the path: {'branch: Trutnov, Poříčí, náměstí': 1}
+[SLOT-BRANCH] MHD Trutnov 5: Libeč, točna -> autobusová stanice (core_to Trutnov, Voletiny, točna)
+      afternoon trips {'branch': 1}; window slots [('14:20', 'branch', 'Trutnov, Poříčí, náměstí')]
+      ends off the path: {'branch: Trutnov, Poříčí, náměstí': 1}
+[ok] MHD Trutnov 7: autobusová stanice -> autobusová stanice (core_to Trutnov, Bojiště)
+      afternoon trips {'term': 3}; window slots [('13:55', 'term', 'Trutnov, autobusová stanice'), ('14:55', 'term', 'Trutnov, autobusová stanice'), ('15:55', 'term', 'Trutnov, autobusová stanice')]
+[BRANCH] MHD Dvůr Králové 1: železniční stanice -> Strž (core_to Dvůr Králové nad Labem, obecní domy)
+      afternoon trips {'term': 3, 'path': 2, 'branch': 1}; window slots [('16:03', 'term', 'Dvůr Králové nad Labem, Strž'), ('16:43', 'path', 'Dvůr Králové nad Labem, kostel'), ('17:23', 'term', 'Dvůr Králové nad Labem, Strž')]
+      ends off the path: {'branch: Dvůr Králové nad Labem, ZOO': 1}
+[SLOT-BRANCH] MHD Dvůr Králové 1: Strž -> železniční stanice (knot Dvůr Králové nad Labem, obecní domy)
+      afternoon trips {'path': 3, 'term': 3, 'branch': 1}; window slots [('15:37', 'branch', 'Dvůr Králové nad Labem, ZOO'), ('16:17', 'term', 'Dvůr Králové nad Labem, Strž'), ('16:57', 'path', 'Dvůr Králové nad Labem, kostel')]
+      ends off the path: {'branch: Dvůr Králové nad Labem, ZOO': 1}
+[ok] MHD Dvůr Králové 2: Žireč -> Žireč (core_to Dvůr Králové nad Labem, 17. listopadu)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:03', 'term', 'Dvůr Králové nad Labem, Žireč'), ('15:03', 'term', 'Dvůr Králové nad Labem, Žireč'), ('16:03', 'path', 'Dvůr Králové nad Labem, autobusová stanice')]
+[ok] Skibus 1: Parkoviště P2 - Hromovka a S -> Parkoviště P2 - Hromovka a S (core_to Špindlerův Mlýn, centrum - Lomnice)
+      afternoon trips {'term': 3}; window slots [('16:40', 'empty', '')]
+[ok] Skibus 2: Parkoviště P3 - Medvědín -> Parkoviště P3 - Medvědín (core_to Špindlerův Mlýn, Svatý Petr, točna)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('15:45', 'term', 'Špindlerův Mlýn, Parkoviště P3 - Medvědín'), ('16:30', 'empty', ''), ('17:15', 'empty', '')]
+[ok] Skibus 3: Labská -> parkovací terminál (core_to Špindlerův Mlýn, Parkoviště P3 - Medv)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:55', 'term', 'Špindlerův Mlýn, parkovací terminál'), ('15:55', 'empty', '')]
+[ok] Skibus 3: parkovací terminál -> Labská (core_to Špindlerův Mlýn, Parkoviště P3 - Medv)
+      afternoon trips {'term': 4, 'path': 2}; window slots [('14:25', 'term', 'Špindlerův Mlýn, Labská'), ('15:25', 'empty', '')]

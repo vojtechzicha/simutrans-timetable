@@ -1,0 +1,103 @@
+======== rychnovsko 50 legs read at a midpoint
+[ok] 111: autobusová stanice -> Terminál HD (knot České Meziříčí, autobusová stanice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('16:23', 'term', 'Dobruška, autobusová stanice'), ('17:23', 'empty', '')]
+[ok] 262: náměstí -> autobusová stanice (knot Nový Hrádek, náměstí)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:31', 'term', 'Olešnice v Orlických horách, náměstí'), ('16:31', 'empty', '')]
+[ok] 264: Terminál HD -> Zákoutí hotel Orlice (core_to Dobruška, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:47', 'term', 'Deštné v Orlických horách, Zákoutí hotel Orlice')]
+[ok] 264: Zákoutí hotel Orlice -> Terminál HD (core_to Dobruška, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:36', 'term', 'Hradec Králové, Terminál HD')]
+[ok] 264 Deštné: Terminál HD -> Zákoutí hotel Orlice (core_to Dobruška, autobusová stanice)
+      afternoon trips {'path': 1}; window slots []
+[ok] 264 Deštné: Zákoutí hotel Orlice -> Terminál HD (core_to Dobruška, autobusová stanice)
+      afternoon trips {'path': 1}; window slots []
+[ok] 267: autobusová stanice -> železniční stanice (core_to Nové Město nad Metují, náměstí Republ)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('13:42', 'path', 'Nové Město nad Metují, náměstí Republiky'), ('15:25', 'term', 'Nové Město nad Metují, železniční stanice')]
+[BRANCH] 313 + 330: Terminál HD -> náměstí Republiky (core_to Nahořany, Městec)
+      afternoon trips {'branch': 1, 'path': 1, 'term': 1}; window slots [('14:30', 'path', 'Nové Město nad Metují, železniční stanice')]
+      ends off the path: {'branch: Nové Město nad Metují, Náchodská': 1}
+[ok] 313 + 330: pod náměstím -> autobusová stanice (core_to České Meziříčí, autobusová stanice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:25', 'term', 'Dobruška, autobusová stanice')]
+[ok] 313 České Meziříčí: pod náměstím -> autobusová stanice (core_to Jasenná, točna)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:24', 'term', 'České Meziříčí, autobusová stanice')]
+[ok] 309: železniční stanice -> autobusová stanice (core_to Dobruška, autobusová stanice)
+      afternoon trips {'term': 6}; window slots [('16:03', 'term', 'Náchod, autobusová stanice'), ('16:43', 'empty', ''), ('17:23', 'empty', '')]
+[ok] 202: nemocnice -> autobusové nádraží (knot Rychnov nad Kněžnou, železniční stanice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:57', 'empty', '')]
+[ok] 202: autobusové nádraží -> nemocnice (core_to Rychnov nad Kněžnou, železniční stani)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('15:12', 'empty', '')]
+[ok] 203: střed -> Přestavlky (knot Vamberk, náměstí)
+      afternoon trips {'term': 2}; window slots [('16:10', 'term', 'Rychnov nad Kněžnou, střed')]
+[ok] 203: Přestavlky -> střed (core_to Vamberk, náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:01', 'path', 'Vamberk, náměstí')]
+[ok] 204 + 225: Lomy -> střed (core_to Skuhrov nad Bělou, nákupní středisko)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('16:05', 'term', 'Rychnov nad Kněžnou, střed')]
+[ok] 204 + 225: střed -> železniční stanice (core_to Lupenice, horní)
+      afternoon trips {'term': 3}; window slots [('14:43', 'empty', '')]
+[ok] 204 + 225: železniční stanice -> Lomy (core_to Osečnice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:07', 'empty', '')]
+[ok] 206: železniční stanice -> železniční stanice (core_to Zdobnice, Kačerov, odbočka Prorubky)
+      afternoon trips {'path': 3}; window slots [('17:08', 'path', 'Zdobnice, Kačerov, odbočka Prorubky')]
+[ok] 207: železniční stanice -> střed (core_to Libel, obecní úřad)
+      afternoon trips {'path': 1}; window slots [('14:10', 'path', 'Libel, obecní úřad')]
+[ok] 220: náměstí -> nemocnice (core_to Rychnov nad Kněžnou, železniční stani)
+      afternoon trips {'path': 1}; window slots [('15:00', 'path', 'Rychnov nad Kněžnou, železniční stanice')]
+[ok] 220 Paseky + 222: náměstí -> nemocnice (core_to Rychnov nad Kněžnou, železniční stani)
+      afternoon trips {}; window slots []
+[ok] 225: železniční stanice -> Zákoutí hotel Orlice (core_to Skuhrov nad Bělou, Klečkov)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('14:48', 'term', 'Deštné v Orlických horách, Zákoutí hotel Orlice')]
+[ok] 225: Zákoutí hotel Orlice -> železniční stanice (core_to Rychnov nad Kněžnou, železniční stani)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('14:54', 'term', 'Častolovice, železniční stanice')]
+[ok] 260 Rovné: autobusová stanice -> Rovné, klubovna (core_to Dobré, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('15:45', 'term', 'Dobré, Rovné, klubovna')]
+[ok] 261: železniční stanice -> náměstí (knot Solnice, náměstí)
+      afternoon trips {'term': 2}; window slots [('14:10', 'term', 'Rychnov nad Kněžnou, železniční stanice')]
+[ok] 265: železniční stanice -> autobusová stanice (core_to Voděrady, náves)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:43', 'term', 'Dobruška, autobusová stanice')]
+[ok] 265: autobusová stanice -> železniční stanice (core_to Lično, náves)
+      afternoon trips {'term': 2}; window slots [('16:32', 'empty', '')]
+[ok] 265 Ježkovice: železniční stanice -> autobusová stanice (core_to Opočno, náměstí)
+      afternoon trips {'path': 2}; window slots [('16:31', 'empty', '')]
+[ok] 265 Ježkovice: autobusová stanice -> železniční stanice (knot Opočno, náměstí)
+      afternoon trips {'path': 2}; window slots [('15:39', 'empty', '')]
+[ok] 931: Terminál Jana Pernera -> nemocnice (core_to Rychnov nad Kněžnou, železniční stani)
+      afternoon trips {'term': 1}; window slots []
+[ok] 115: Terminál HD -> nemocnice (core_to Rychnov nad Kněžnou, železniční stani)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:55', 'term', 'Rychnov nad Kněžnou, nemocnice')]
+[ok] 221: náměstí -> náměstí (core_to Olešnice, prodejna)
+      afternoon trips {'term': 3}; window slots [('15:37', 'term', 'Kostelec nad Orlicí, náměstí'), ('17:15', 'term', 'Kostelec nad Orlicí, náměstí')]
+[BRANCH] 222: náměstí -> železniční stanice (core_to Borovnice, Přestavlky)
+      afternoon trips {'term': 4, 'branch': 1}; window slots [('15:42', 'term', 'Choceň, železniční stanice'), ('16:42', 'term', 'Choceň, železniční stanice')]
+      ends off the path: {'branch: Lhoty u Potštejna, náves': 1}
+[ok] 227: náměstí -> náves (core_to Borovnice, Přestavlky)
+      afternoon trips {'term': 2}; window slots [('14:00', 'term', 'Lhoty u Potštejna, náves'), ('15:23', 'term', 'Lhoty u Potštejna, náves')]
+[ok] 223: náměstí -> Velká Čermná, obecní úřad (core_to Borohrádek, škola)
+      afternoon trips {}; window slots []
+[ok] 223: Velká Čermná, obecní úřad -> náměstí (knot Borohrádek, škola)
+      afternoon trips {}; window slots [('15:52', 'empty', '')]
+[ok] 210: železniční stanice -> železniční stanice (core_to Lípa nad Orlicí, škola)
+      afternoon trips {'term': 2}; window slots [('16:35', 'term', 'Týniště nad Orlicí, železniční stanice')]
+[ok] 210: železniční stanice -> náměstí (core_to Lično, náves)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:00', 'empty', '')]
+[ok] 210: náměstí -> železniční stanice (core_to Lično, náves)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('15:49', 'term', 'Týniště nad Orlicí, železniční stanice')]
+[ok] 270: autobusová stanice -> Křivice, hostinec (core_to Bolehošť, škola)
+      afternoon trips {}; window slots []
+[ok] 270: Křivice, hostinec -> autobusová stanice (core_to Opočno, náměstí)
+      afternoon trips {'path': 2}; window slots []
+[ok] 240: železniční stanice -> Národní dům (core_to Orlické Záhoří, kostel)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:05', 'path', 'Orlické Záhoří, kostel')]
+[ok] MHD Rychnov 665281: Merklovice, točna -> železniční stanice (core_to Vamberk, sokolovna)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:56', 'term', 'Rychnov nad Kněžnou, železniční stanice'), ('16:56', 'path', 'Vamberk, sokolovna')]
+[ok] MHD Rychnov dolní závod + 665285: Merklovice, točna -> nemocnice (core_to Rychnov nad Kněžnou, železniční stani)
+      afternoon trips {'path': 1}; window slots []
+[ok] MHD Rychnov dolní závod + 665285: nemocnice -> železniční stanice (core_to Jahodov, křižovatka)
+      afternoon trips {}; window slots []
+[ok] MHD Rychnov 665282: železniční stanice -> horní (core_to Rychnov nad Kněžnou, sídliště Nad Hab)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('16:28', 'term', 'Lukavice, horní'), ('17:28', 'term', 'Lukavice, horní')]
+[ok] MHD Rychnov 665282: horní -> železniční stanice (knot Rychnov nad Kněžnou, sídliště Nad Habrov)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('15:55', 'term', 'Lukavice, horní'), ('16:55', 'empty', '')]
+[ok] MHD Rychnov 665283: nemocnice -> nemocnice (core_to Rychnov nad Kněžnou, železniční stani)
+      afternoon trips {'term': 3}; window slots [('14:05', 'term', 'Rychnov nad Kněžnou, nemocnice')]
+[ok] MHD Týniště 271 + 273: náměstí -> Rašovice, škola (core_to Týniště nad Orlicí, Křivice, hřiště)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:44', 'empty', ''), ('15:40', 'path', 'Týniště nad Orlicí, Křivice, hostinec')]

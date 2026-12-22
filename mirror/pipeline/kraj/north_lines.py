@@ -128,7 +128,7 @@ PER = {
           '<b>Elsewhere:</b> S2 Kolín on ' + A('kolinsko', 'Kolínsko') + '; S9 Milovice on ' + A('benesovsko', 'Benešovsko') + '; 062 and 064N on '
           + A('mladoboleslavsko', 'Mladoboleslavsko') + '; S32 on Litoměřicko. Long-distance and through trains: R23 Kolín – Nymburk – Mělník – Ústí nad Labem '
           '(card R23 on Trains: long distance, planned on Litoměřicko); R10 Praha – Hradec Králové – Trutnov (cards R10 Trutnov, R10 Hradec and R10 Hradec coaches) '
-          'and V41 Kolín – Chlumec nad Cidlinou – Trutnov (card V41 (040), plan line 5241) on the ' + A('trutnovsko', 'Trutnovsko') + ' page; with no page yet: '
+          'on ' + A('trutnovsko', 'Trutnovsko') + '; V41 Kolín – Chlumec nad Cidlinou – Trutnov (card V41 (040)) on ' + A('hradecko-jicinsko', 'Hradecko · Jičínsko') + '; with no page yet: '
           'R22 Kolín – Nymburk – Mladá Boleslav – Česká Lípa (planned on Českolipsko).'],
   partners=[
    '<b>443 → 493</b> at Nymburk, hl.nádraží: 443 buses in at :55 go on as 493 to Poděbrady (14:55 → 15:04, 16:55 → 17:04, 17:55 → 18:04: 3 of the 7 afternoon 493 '

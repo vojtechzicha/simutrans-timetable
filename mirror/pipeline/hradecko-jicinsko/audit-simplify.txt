@@ -1,0 +1,281 @@
+# Simplify check, hradecko-jicinsko
+
+1. LIMIT: 1 every-480 Simutrans lines over the limit (before: 2)
+   514 514: 5 rows, 1 line number(s)
+2. SWITCH: 4 Simutrans lines change number; each must be a through join
+   107 107 + 315: 107 / 315
+   511 511 + 512: 511 / 512
+   536 536 + 535: 535 / 536
+   538 538 + 536: 536 / 538
+
+3-4. TRIPS and RATE of the public lines that changed (42): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   101      real  22 |  17 →  20 |  21 |  19 →  21 |  20 →  36
+   102      real  12 |  10 →   0 |   5 |  12 →   5 |  16 →  12
+   103      real  11 |  10 →   4 |   4 |   5 →   4 |  16 →  12
+   104      real   6 |   4 →   1 |   3 |   4 →   3 |   4 →   6
+   105      real  13 |   6 →   5 |   7 |   6 →   7 |   8 →  12
+   106      real   9 |   8 →   3 |   3 |   8 →   3 |  16 →  10
+   107      real  15 |   6 →   5 |   9 |   7 →   9 |   6 →  13
+   108      real  10 |   6 →   1 |   1 |   3 →   1 |   6 →  11
+   110      real  13 |   8 →   3 |   4 |   8 →   4 |   8 →  16
+   112      real  12 |   9 →   3 |   4 |  11 →   4 |  18 →  12
+   150      real  10 |   9 →   4 |   4 |  10 →   4 |  16 →  10
+   151      real  12 |  11 →  11 |  12 |   5 →  11 |  17 →  18
+   152      real   4 |   4 →   4 |   4 |   2 →   4 |   8 →   4
+   154      real   5 |   4 →   5 |   5 |   4 →   4 |   4 →   6
+   155      real  12 |  11 →  11 |  11 |  11 →  11 |  16 →  16
+   156      real   4 |   2 →   4 |   4 |   2 →   4 |   2 →   7
+   173      real   2 |   1 →   2 |   2 |   1 →   2 |   2 →   2
+   315      real  10 |   6 →   3 |   4 |   6 →   4 |   6 →   5   THIN
+   503      real  15 |  10 →  11 |  11 |  10 →  11 |  12 →  16
+   504      real  14 |  11 →  10 |  11 |  12 →  11 |  12 →  16
+   507      real  15 |   9 →  11 |  11 |   9 →  11 |  16 →  18
+   508      real  14 |  13 →   4 |   6 |  13 →   6 |  18 →  14
+   509      real  12 |   4 →   3 |   3 |   4 →   3 |   4 →  16
+   510      real   9 |   8 →   3 |   6 |   8 →   6 |   8 →  11
+   511      real   7 |   5 →   1 |   1 |   3 →   1 |   5 →   5
+   512      real   6 |   6 →   5 |   5 |   6 →   5 |   9 →  14
+   513      real  11 |   8 →   5 |   8 |   9 →   8 |  16 →  16
+   514      real   3 |   2 →   3 |   3 |   2 →   3 |   4 →   3
+   515      real   9 |   6 →   2 |   4 |   6 →   4 |   6 →  11
+   520      real  11 |   6 →   3 |   5 |   7 →   4 |  12 →  20
+   523      real   3 |   2 →   3 |   3 |   2 →   3 |   2 →   4
+   524      real   5 |   4 →   5 |   5 |   4 →   5 |   4 →   6
+   525      real   0 |   0 →   0 |   0 |   0 →   0 |   2 →   0
+   530      real  15 |  12 →  14 |  15 |  13 →  15 |  16 →  20
+   535      real   4 |   4 →   1 |   2 |   4 →   2 |   4 →   4
+   536      real  17 |  10 →  12 |  15 |   9 →  14 |  18 →  24
+   539      real   5 |   4 →   2 |   4 |   4 →   4 |   8 →   6
+   551      real   4 |   4 →   4 |   4 |   1 →   4 |   4 →   4
+   585      real   0 |   0 →   0 |   0 |   0 →   0 |  11 →   0
+   723      real   0 |   0 →   0 |   0 |   0 →   0 |   8 →   0
+   735      real   0 |   0 →   0 |   0 |   0 →   0 |   2 →   0
+   853      real   0 |   0 →   0 |   0 |   0 →   0 |   4 →   0
+
+LOST trips (had a slot, now none within 10 min or cut short): 88
+   101/30 Nový Bydžov, Terminál HD 14:50 → Hradec Králové, Terminál HD 15:38: nearest slot 15 min off
+   102/26 Nový Bydžov, Terminál HD 12:15 → Hradec Králové, Terminál HD 13:08: nearest slot 30 min off
+   102/14 Nový Bydžov, Terminál HD 13:15 → Hradec Králové, Terminál HD 14:18: nearest slot 30 min off
+   102/19 Hradec Králové, Terminál HD 13:45 → Nový Bydžov, Terminál HD 14:34: nearest slot 35 min off
+   102/21 Hradec Králové, Terminál HD 14:45 → Nový Bydžov, Terminál HD 15:37: nearest slot 25 min off
+   102/22 Nový Bydžov, Terminál HD 16:15 → Hradec Králové, Terminál HD 17:18: nearest slot 30 min off
+   102/25 Hradec Králové, Terminál HD 16:45 → Nový Bydžov, Terminál HD 17:42: nearest slot 15 min off
+   102/27 Hradec Králové, Terminál HD 18:45 → Nový Bydžov, Terminál HD 19:45: nearest slot 25 min off
+   103/13 Hradec Králové, Terminál HD 14:20 → Chlumec nad Cidlinou, železniční stanice 15:27: nearest slot 20 min off
+   103/15 Hradec Králové, Terminál HD 15:20 → Chlumec nad Cidlinou, železniční stanice 16:19: nearest slot 40 min off
+   103/16 Chlumec nad Cidlinou, železniční stanice 15:40 → Hradec Králové, Terminál HD 16:41: nearest slot 20 min off
+   103/17 Hradec Králové, Terminál HD 16:20 → Kosice 16:58: nearest slot 20 min off
+   103/18 Chlumec nad Cidlinou, železniční stanice 16:40 → Hradec Králové, Terminál HD 17:41: nearest slot 40 min off
+   103/21 Hradec Králové, Terminál HD 19:20 → Chlumec nad Cidlinou, náměstí 20:01: nearest slot 40 min off
+   104/20 Nechanice, náměstí 16:35 → Hradec Králové, Terminál HD 17:16: nearest slot 42 min off
+   104/15 Hradec Králové, Terminál HD 18:20 → Nechanice, náměstí 19:08: nearest slot 40 min off
+   105/16 Nový Bydžov, Terminál HD 13:32 → Králíky, Řehoty 13:43: nearest slot 13 min off
+   105/20 Nový Bydžov, Terminál HD 15:05 → Hradec Králové, Terminál HD 16:10: nearest slot 40 min off
+   106/11 Hradec Králové, Terminál HD 14:17 → Nechanice, náměstí 14:59: nearest slot 30 min off
+   106/14 Nechanice, náměstí 15:02 → Hradec Králové, Terminál HD 15:35: nearest slot 31 min off
+   106/13 Hradec Králové, Terminál HD 15:20 → Nechanice, náměstí 15:59: nearest slot 33 min off
+   106/16 Nechanice, náměstí 16:02 → Hradec Králové, Terminál HD 16:40: nearest slot 29 min off
+   106/15 Hradec Králové, Terminál HD 17:20 → Nechanice, náměstí 17:59: nearest slot 27 min off
+   107/21 Hradec Králové, Terminál HD 16:05 → Hořiněves, hospoda U Šáfrů 16:29: nearest slot 35 min off
+   108/9 Hradec Králové, Terminál HD 12:40 → Cerekvice nad Bystřicí, náves 13:18: nearest slot 13 min off
+   108/14 Cerekvice nad Bystřicí, náves 13:22 → Hradec Králové, Terminál HD 14:08: nearest slot 15 min off
+   108/13 Hradec Králové, Terminál HD 14:50 → Cerekvice nad Bystřicí, náves 15:28: nearest slot 37 min off
+   108/18 Cerekvice nad Bystřicí, náves 15:40 → Hradec Králové, Terminál HD 16:25: nearest slot 27 min off
+   108/15 Hradec Králové, Terminál HD 16:15 → Cerekvice nad Bystřicí, náves 16:49: nearest slot 42 min off
+   108/20 Cerekvice nad Bystřicí, náves 16:58 → Hradec Králové, Terminál HD 17:35: nearest slot 39 min off
+   110/1 Hradec Králové, Terminál HD 12:25 → Dobruška, autobusová stanice 13:29: nearest slot 20 min off
+   110/16 Dobruška, autobusová stanice 14:53 → Třebechovice pod Orebem, železniční stanice 15:34: nearest slot 47 min off
+   110/19 Třebechovice pod Orebem, železniční stanice 15:50 → Dobruška, autobusová stanice 16:31: nearest slot 33 min off
+   110/18 Dobruška, autobusová stanice 16:38 → Třebechovice pod Orebem, železniční stanice 17:15: nearest slot 58 min off
+   110/17 Třebechovice pod Orebem, železniční stanice 17:32 → Jílovice 17:43: nearest slot 58 min off
+   112/37 Černilov, kino 12:42 → Hradec Králové, Terminál HD 13:12: nearest slot 36 min off
+   112/12 Hradec Králové, Terminál HD 12:45 → Jaroměř, pod náměstím 13:50: nearest slot 13 min off
+   112/13 Jaroměř, pod náměstím 13:10 → Hradec Králové, Terminál HD 14:15: nearest slot 24 min off
+   112/24 Hradec Králové, Terminál HD 14:50 → Jaroměř, Terminál HD 15:48: nearest slot 22 min off
+   112/16 Hradec Králové, Terminál HD 15:50 → Jaroměř, Terminál HD 16:46: nearest slot 38 min off
+   112/17 Jaroměř, pod náměstím 16:06 → Hradec Králové, Terminál HD 17:10: nearest slot 40 min off
+   112/26 Hradec Králové, Terminál HD 16:45 → Jaroměř, pod náměstím 17:50: nearest slot 13 min off
+   112/18 Hradec Králové, Terminál HD 18:47 → Jaroměř, pod náměstím 19:50: nearest slot 25 min off
+   150/14 Jičín, autobusová stanice 13:40 → Nový Bydžov, Terminál HD 14:41: nearest slot 30 min off
+   150/15 Nový Bydžov, Terminál HD 14:05 → Jičín, autobusová stanice 15:10: nearest slot 30 min off
+   150/17 Nový Bydžov, Terminál HD 15:05 → Jičín, autobusová stanice 16:10: nearest slot 30 min off
+   150/18 Jičín, autobusová stanice 15:40 → Nový Bydžov, Terminál HD 16:41: nearest slot 30 min off
+   150/20 Jičín, autobusová stanice 16:40 → Nový Bydžov, Terminál HD 17:44: nearest slot 30 min off
+   150/22 Jičín, autobusová stanice 18:45 → Kozojedy, obecní úřad 19:10: nearest slot 25 min off
+   315/12 Hořiněves, hospoda U Šáfrů 13:35 → Jaroměř, Terminál HD 14:21: no slot
+   315/3 Jaroměř, Husova 14:39 → Hořiněves, hospoda U Šáfrů 15:29: nearest slot 35 min off
+   315/16 Hořiněves, hospoda U Šáfrů 15:35 → Jaroměř, pod náměstím 16:29: no slot
+   503/26 Libáň, autobusová stanice 14:32 → Jičín, autobusová stanice 15:05: nearest slot 13 min off
+   504/12 Hradec Králové, Terminál HD 13:00 → Jičín, autobusová stanice 14:00: nearest slot 23 min off
+   504/17 Jičín, autobusová stanice 14:00 → Hradec Králové, Terminál HD 15:00: nearest slot 23 min off
+   508/11 Jičín, autobusová stanice 12:45 → Vysoké Veselí, náměstí 13:20: nearest slot 40 min off
+   508/14 Vysoké Veselí, náměstí 13:35 → Jičín, autobusová stanice 14:13: nearest slot 29 min off
+   508/13 Jičín, autobusová stanice 13:45 → Vysoké Veselí, náměstí 14:20: nearest slot 20 min off
+   508/16 Vysoké Veselí, náměstí 14:35 → Jičín, autobusová stanice 15:05: nearest slot 31 min off
+   508/18 Vysoké Veselí, náměstí 15:35 → Jičín, autobusová stanice 16:13: nearest slot 11 min off
+   508/17 Jičín, autobusová stanice 15:45 → Vysoké Veselí, náměstí 16:20: nearest slot 20 min off
+   508/19 Jičín, autobusová stanice 16:45 → Vysoké Veselí, náměstí 17:20: nearest slot 40 min off
+   508/22 Vysoké Veselí, náměstí 17:35 → Jičín, autobusová stanice 18:13: nearest slot 29 min off
+   509/16 Markvartice, pošta 13:40 → Jičín, autobusová stanice 14:17: nearest slot 40 min off
+   509/17 Jičín, autobusová stanice 14:40 → Libáň, autobusová stanice 15:41: nearest slot 20 min off
+   509/20 Libáň, autobusová stanice 15:44 → Jičín, autobusová stanice 16:31: nearest slot 20 min off
+   510/7 Jičín, autobusová stanice 12:45 → Holín, Pařezská Lhota, odbočka Pařez 13:02: nearest slot 30 min off
+   510/10 Holín, Pařezská Lhota, odbočka Pařez 13:03 → Jičín, autobusová stanice 13:20: nearest slot 30 min off
+   511/5 Jičín, autobusová stanice 12:35 → Újezd pod Troskami, Hrdoňovice 12:59: nearest slot 30 min off
+   511/8 Újezd pod Troskami, Hrdoňovice 13:01 → Jičín, autobusová stanice 13:26: no slot
+   511/7 Jičín, autobusová stanice 13:35 → Újezd pod Troskami, Hrdoňovice 13:59: nearest slot 30 min off
+   511/10 Újezd pod Troskami, Hrdoňovice 14:01 → Jičín, autobusová stanice 14:26: no slot
+   512/13 Mladějov, knihovna 18:05 → Libošovice, náves 18:14: no slot
+   513/18 Dřevěnice 16:01 → Jičín, autobusová stanice 16:15: nearest slot 13 min off
+   513/17 Jičín, autobusová stanice 16:50 → Soběraz 17:08: nearest slot 15 min off
+   513/20 Soběraz 17:09 → Jičín, autobusová stanice 17:20: nearest slot 13 min off
+   515/10 Hořice, autobusová stanice 12:41 → Jičín, autobusová stanice 13:54: nearest slot 39 min off
+   515/12 Hořice, autobusová stanice 14:25 → Jičín, autobusová stanice 15:35: nearest slot 25 min off
+   515/11 Jičín, autobusová stanice 14:35 → Hořice, autobusová stanice 15:48: nearest slot 30 min off
+   515/14 Hořice, autobusová stanice 16:00 → Jičín, autobusová stanice 17:10: nearest slot 20 min off
+   520/12 Miletín, náměstí 13:15 → Úhlejov, Chroustov 13:26: nearest slot 11 min off
+   520/15 Lázně Bělohrad, náměstí 15:34 → Zdobín 16:00: its slot stops short of the last stop
+   520/18 Zdobín 16:01 → Lázně Bělohrad, náměstí 16:36: nearest slot 14 min off
+   520/17 Lázně Bělohrad, náměstí 16:38 → Miletín, náměstí 16:52: nearest slot 26 min off
+   535/7 Nová Paka, autobusová stanice 13:30 → Nová Paka, autobusová stanice 14:10: nearest slot 25 min off
+   535/6 Stará Paka, Karlov, horní 17:45 → Nová Paka, autobusová stanice 17:58: nearest slot 26 min off
+   536/24 Nová Paka, autobusová stanice 16:03 → Bílá Třemešná, u kostela 16:45: its slot stops short of the last stop
+   539/10 Nová Paka, autobusová stanice 14:20 → Nová Paka, autobusová stanice 14:50: nearest slot 45 min off
+
+5. STOPS no longer served by any line: 131
+   Benátky n.Bystř., Rybníček
+   Benátky n.Bystř., u křížku
+   Benátky n.Bystř., Čepro
+   Budčeves
+   Bystřice, transformátor
+   Běrunice, Vlkov n.Lesy
+   Březno
+   Cerekvice n.Bystř., Hrádek
+   Cerekvice n.Bystř., Třebovětice
+   Cerekvice n.Bystř., náves
+   Cerekvice n.Bystř., Čenice
+   Cerekvice n.Bystř., škola
+   Chlumec n.Cidl., DESPA
+   Chlumec n.Cidl., Kovoplast
+   Chlumec n.Cidl., OSEVA
+   Chlumec n.Cidl., náměstí
+   Chlumec n.Cidl., sokolovna
+   Chlumec n.Cidl., stará brána
+   Chlumec n.Cidl., železniční stanice
+   Chotěboř, náměstíTGM
+   Chotěšice, Nouzov
+   Choťánky, Vrčení
+   Choťánky, Vystrkov
+   Divec, obecní úřad
+   Divec, odbočka
+   Dolní Bousov, Příhonská
+   Dolní Bousov, náměstí
+   Domousnice
+   Domousnice, Skyšice
+   Domousnice, železniční zastávka
+   Dvůr Králové nad Labem, 5.května
+   Dvůr Králové nad Labem, nad železniční stanice
+   Dymokury
+   Dymokury, železniční zastávka
+   Dětenice, Osenice
+   Hodkovice n.Mohelkou, autobusové nádraží
+   Horka u St.Paky, Nedaříž
+   Horka u St.Paky, autobusová stanice
+   Horní Brusnice, dolní
+   Horní Brusnice, kostel
+   Horní Brusnice, viadukt
+   Jaroměř, Na Obci
+   Jaroměř, Sv.Čecha
+   Jaroměř, gymnázium
+   Jaroměř, poliklinika
+   Jeníkovice, Polsko
+   Jičín, Javůrkova louka
+   Jičín, Robousy, socha sv.Vojtěcha
+   Jičíněves, Bartoušov, zelenina
+   Jičíněves, Keteň
+   Jičíněves, Labouň
+   Jičíněves, hostinec
+   Jičíněves, Žitětín
+   Jílovice
+   Jílovice, odbočka Vysoký Újezd
+   Kamenice n.Lipou, autobusové nádraží
+   Kopidlno, Ledkov
+   Kopidlno, Pševes
+   Kopidlno, železniční přejezd
+   Kunčice, socha sv.Václava
+   Ledce, Klášter n.Děd.
+   Ledce, pivovar
+   Lhota p.Libčany, Hubenice
+   Lhota p.Libčany, Roudnická
+   Lhota p.Libčany, hlavní silnice
+   Lhota p.Libčany, odbočka Hubenice
+   Lhota p.Libčany, odbočka Libčany
+   Lhota p.Libčany, škola
+   Lhotky, křižovatka
+   Libáň, Křešice
+   Libáň, Psinice, kostel
+   Libáň, Psinice, transformátor
+   Lomnice n.Pop., Ploužnice
+   Lomnice n.Pop., autobusové nádraží
+   Lomnice n.Pop., rozcestí
+   Lomnice n.Pop., rozcestí k železniční stanice
+   Lužec n.Cidl., Skochovická
+   Lužec n.Cidl., kaple
+   Lužec n.Cidl., odbočka Vlkov
+   Lázně Bělohrad, Dolní N.Ves, hasičská zbrojnice
+   Lázně Bělohrad, Dolní N.Ves, továrna
+   Lázně Bělohrad, Horní N.Ves, Jiskra
+   Lázně Bělohrad, Horní N.Ves, továrna
+   Lázně Bělohrad, Prostřední N.Ves
+   Mladá Boleslav, Jičínská
+   Mladá Boleslav, U Sportu
+   Mladá Boleslav, autobusová stanice
+   Mladá Boleslav, náměstíRepubliky
+   Městec Králové, Nový
+   Městec Králové, náměstí
+   Městec Králové, u přejezdu
+   Nechanice, Sobětuš, socha sv.Václava
+   Nový Bydžov, Skochovice, odbočka Žantov
+   Nový Bydžov, Žantov
+   Okřínek, hl.sil.
+   Očelice, Městec n.Děd.
+   Petkovy, Čížovky
+   Plazy, hl.sil.
+   Poděbrady, Riegrovo náměstí
+   Poděbrady, u stadionu
+   Poděbrady, železniční stanice
+   Pátek, Nové Mlýny
+   Rabakov
+   Rabakov, chaty
+   Račice n.Trotinou, obecní úřad
+   Račice n.Trotinou, odbočka Lužany
+   Račice n.Trotinou, váha
+   Rokytňany, Dolní Rokytňany
+   Rokytňany, Horní Rokytňany
+   Senice
+   Sloveč, Střihov
+   Smiřice, Rodov, Obecní dům
+   Stráž n.Než., náměstí
+   Velichovky, Hustířany, autoservis
+   Velichovky, Hustířany, točna
+   Velichovky, lázně
+   Velichovky, točna
+   Vrchlabí, náměstíT. G. Masaryka
+   Vršce, farma
+   Vršce, obecní úřad
+   Údrnice, Bílsko
+   Údrnice, náves
+   Údrnice, Únětice
+   Újezd p.Tr., Hrdoňovice
+   Újezd p.Tr., hlavní silnice
+   Činěves
+   Činěves, u kovárny
+   Řepov, hl.sil.
+   Řitonice, Domousnická
+   Ždírec n.Doubr., cukrárna DIPP
+   Židněves, Březenská
+
+6. BUSES 107 → 83; Simutrans lines 73 → 59, unchanged 6
+   gone: 105 Skřivany (1), 105 Řehoty (1), 315 + 107 (1), 315 (1), 110 Třebechovice (1), 112 Divec (1), 151 Vysočany (1), 155 Vysoké Veselí (1), 853 (1), 504 fast (2), 530 Nová Paka (2), 503 Dětenice (1), 507 Lužany (1), 509 Libáň (1), 511 (1), 511 + 512 (1), 585 (2), 585 Chroustov (1), 585 Keteň (1), 723 (2), 735 (1), 525 (1), 536 (3), 536 Přibyslav (1), 535 (1)
+   new: 101 fast (2), 107 Vilantice (1), 151 Zábědov (1), 156 Doubravka (1), 530 Valdov (1), 507 Dřevěnice (1), 507 Pecka (1), 509 Podhradí (1), 511 + 512 (1), 536 + 535 (2), 536 Pecka (1)
+   changed: 101 (2 → 2), 101 Přím (2 → 1), 102 (3 → 2), 103 (3 → 2), 104 (1 → 1), 105 (1 → 2), 105 Nerošov (2 → 1), 106 (2 → 1), 107 (2 → 1), 107 + 315 (1 → 2), 108 (2 → 1), 109 (2 → 2), 110 (1 → 2), 112 (3 → 2), 311 (3 → 3), 150 (3 → 2), 151 (1 → 1), 152 (1 → 1), 154 (1 → 1), 155 (2 → 2), 156 (1 → 1), 173 (1 → 1), 370 (3 → 3), 504 (3 → 3), 530 (3 → 4), 610001 (2 → 2), 503 (1 → 2), 507 (1 → 1), 508 (2 → 1), 508 Řeheč (1 → 1), 509 (1 → 1), 510 (1 → 1), 513 (1 → 1), 515 (3 → 2), 551 (1 → 1), MHD Jičín (1 → 1), 514 (1 → 1), 520 (1 → 1), 521 (1 → 1), 523 (1 → 1), 524 (1 → 1), 539 (1 → 1)

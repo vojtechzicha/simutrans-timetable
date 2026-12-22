@@ -1,0 +1,314 @@
+{
+ "slug": "rychnovsko",
+ "page_title": "Rychnovsko",
+ "output": "Rychnovsko.html",
+ "title": "Rychnovsko",
+ "eyebrow": "Královéhradecký kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles: the fleets of October 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses and trains of Rychnovsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus known on the line. A dashed one is chosen: type and paint are real, from the operator's fleet of October 2026, and \"any of 28\" means that the operator has 28 of them; no record says which one runs the line. The longest are on the lines with most to do."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@rychnovsko",
+     "l-665021",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-665271",
+     {
+      "label": "MHD Týniště 271 + 273"
+     }
+    ],
+    [
+     "@rychnovsko",
+     "l-665281",
+     {
+      "label": "MHD Rychnov 665281 + 665285"
+     }
+    ],
+    [
+     "@rychnovsko",
+     "l-665282",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-665283",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@rychnovsko",
+     "l-111",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-115",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-201",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-202",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-203",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-204",
+     {
+      "label": "204 + 225"
+     }
+    ],
+    [
+     "@rychnovsko",
+     "l-205",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-206",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-207",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-208",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-210",
+     {
+      "label": "210 + 275"
+     }
+    ],
+    [
+     "@rychnovsko",
+     "l-211",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-219",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-220",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-221",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-222",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-223",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-225",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-227",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-240",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-260",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-261",
+     {
+      "label": "261 + 266"
+     }
+    ],
+    [
+     "@rychnovsko",
+     "l-262",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-263",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-264",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-265",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-267",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-270",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-309",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-313",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-331",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-931",
+     {}
+    ],
+    [
+     "@rychnovsko",
+     "l-981",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@rychnovsko_rail",
+     "l021",
+     {}
+    ],
+    [
+     "@rychnovsko_rail",
+     "l022",
+     {}
+    ],
+    [
+     "@rychnovsko_rail",
+     "l022s",
+     {}
+    ],
+    [
+     "@rychnovsko_rail",
+     "l023",
+     {}
+    ],
+    [
+     "@rychnovsko_rail",
+     "l023r",
+     {}
+    ],
+    [
+     "@rychnovsko_rail",
+     "v22",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p><p class=\"sub\"><b>Train lines without trains in your save:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Sp021 Hradec Králové – Letohrad is empty: use it for V2.</li><li>Os026/2 Týniště nad Orlicí – Choceň is empty: use it for V22.</li><li>Os021/1 Hradec Králové – Choceň has no trains, and no such train runs: it can go.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>V21 Solnice:</b> the way out reaches Solnice 7 min later than the real train, because V21 runs every hour. The other way: V21 leaves out one round trip in 8 hours, but then V2 waits at Častolovice for a V21 that does not come.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">V2, V21, V21 Solnice and V23: Hradec Králové – Týniště nad Orlicí is closed in turns 14 June – 27 October: Hradec Králové – Slezské Předměstí 8 hours a day until 2 July, Třebechovice – Týniště day and night 3 July – 11 August, Slezské Předměstí – Třebechovice 8 hours a day 12 August – 27 October. V23 Rokytnice: Vamberk – Rokytnice v Orlických horách is closed 2 – 11 August. Buses run instead; the cards show the regular timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Drawn after the real stations; every name starts with VZ-StationsHKK-. Each platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest. Building pieces are one tile each, given from left to right as seen from the street, and turn towards the platform beside them.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Týniště nad Orlicí:</b> platforms Rail-Tyniste and -Open (dark blue steel roof); House-TwoStorey-Ochre of the general set</li><li><b>Rychnov nad Kněžnou:</b> Building-Rychnov; Platform-Ribbed-Open of the general set</li><li><b>Rokytnice v Orlických horách:</b> Building-Rokytnice; Platform-Ribbed-Open of the general set</li></ul><p class=\"sub\"><b>Ordinary railway stations.</b> Every name starts with VZ-Stations-. A house is one tile and turns towards the platform beside it. Named here are the stations seen on pictures; a low gravel platform (Platform-Low-Open) fits the others, and where only the house is named.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Blešno:</b> House-Halt-Ochre; Platform-Low-Open</li><li><b>Borohrádek:</b> House-TwoStorey-White; Platform-Low-Open</li><li><b>Doudleby nad Orlicí:</b> House-MiddleGable-Grey; Platform-Low-Open</li><li><b>Kostelec nad Orlicí:</b> House-Block-Brick; Platform-Low-Open</li><li><b>Letohrad:</b> Platform-Ribbed-Open</li><li><b>Potštejn:</b> House-TwoStorey-White</li><li><b>Třebechovice pod Orebem:</b> House-TwoStorey-Cream; Platform-Low-Open</li><li><b>Častolovice:</b> Platform-Ribbed-Open</li><li><b>Žamberk:</b> House-TwinGables-Grey; Platform-Low-Open</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsIREDO-Stop- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures; elsewhere take a sign only (about 40 % of the stops) or the shelters most common in the villages, NamePlate and Masonry.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only:</b> KHK-Sign-Verge (post in the grass), KHK-Sign-Paving (on a pavement)</li><li><b>Shelter with an orange shingle roof and a green name plate:</b> KHK-NamePlate: Lípa nad Orlicí, kovárna; Rychnov nad Kněžnou, Panská Habrová, most</li><li><b>Plastered waiting hut:</b> KHK-Masonry: Lupenice; Semechnice, škola; Svídnice</li><li><b>Flat glass shelter:</b> KHK-Glass: Rychnov nad Kněžnou, Masarykova-Sibiř; Častolovice, park</li><li><b>Timber cabin:</b> KHK-Timber: Libníkovice, Borovice</li><li><b>Shelter with one curved roof:</b> KHK-Curved: Třebechovice pod Orebem, Nepasice, škola; Kostelec nad Orlicí, Povidlov</li><li><b>Glass shelter with arched bays:</b> KHK-Arched: Rychnov nad Kněžnou, Staré náměstí</li><li><b>New shelter with a tilted roof:</b> KHK-Tilted: České Meziříčí, autobusová stanice</li><li><b>Dark timber hut:</b> KHK-Leaning: Kounov, hostinec</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">16 entries. Most are lines simplified to a plain interval: few rows, as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 16 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>115:</b> The 12:49 from Častolovice by Vamberk to Rychnov has no slot; 225, 208 and 200 run on its road within about half an hour. The other way: a line of its own for it, every 480, back empty, 1 bus more.</p><p class=\"sub\"><b>202:</b> Typed every 90, five or six times each way as really, but off the real minutes: eight of the ten real trips are 15 to 41 minutes from a slot. The other way: every 60 on the real minutes (Rychnov :42, Žamberk :35), eight times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>207:</b> Typed every 160, three or four times on each part in the afternoon; only the 14:10 and the 15:02 are within 10 minutes of a slot. The real ones are at 13:24 (from Lično), 14:10, 15:02, 17:07 and 19:05 out and 14:12 (from Kostelec), 14:53 and 19:35 (from Libel) and 16:25 back. The other way: the real minutes on two lines every 480 (15:02 and 17:07 to Častolovice, the loops 14:10 and 19:05), 3 buses instead of 1.</p><p class=\"sub\"><b>208:</b> Typed every 120. The 14:02 from Kostelec has no slot, and the 19:17 from Rychnov is 15 minutes from one. The other way: the real departures, every 480 with three times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>210:</b> Typed every 120. The 12:53 from Rychnov to Lično and the 13:06 from Křivice, the end of the loop 12:40, have no slot; the 17:15 to Lično is 15 minutes from the slot to Solnice. The other way: the loop and the run to Solnice as two lines every 120, 2 buses instead of 1.</p><p class=\"sub\"><b>211:</b> The 17:37 ends in the game at Borohrádek; its passengers to Čermná change to 223 (18:04). The other way: 211 every 120 on to Velká Čermná, all its minutes moved by about 10, also 1 bus.</p><p class=\"sub\"><b>222:</b> The 14:07 from Kostelec to Kozodry has no slot; the town bus of Kostelec runs there at 13:28 and 15:00. The other way: a line for it, every 480, back empty, 1 bus more.</p><p class=\"sub\"><b>225:</b> Between Rychnov and Deštné four trips each way are typed; really five go up and four come down, as buses sleep at Deštné. The 13:48 from Častolovice, which really goes on to Deštné, ends in the game at Rychnov, and the 13:52 and the 17:54 from Deštné are an hour from a slot (12:54, 14:54, 16:54, 18:54). The other way: a line Rychnov 14:16 – Deštné – 17:54 back, every 480, 1 bus more.</p><p class=\"sub\"><b>260:</b> The 15:12 from Dobruška by Podbřezí to Rychnov is split: Podbřezí has its bus at 14:50, Rychnov at 14:40. The other way: a line for the 15:12 as it runs, every 480, back empty, 1 bus more.</p><p class=\"sub\"><b>261:</b> Every bus of the two-hour line runs past Škoda Auto, so the real 16:25 and 18:25 from Rychnov, which go straight, are 15 minutes from a slot. The other way: the two-hour line on the straight road and the shift trips 13:01 and 14:10 on a line of their own, 1 bus more.</p><p class=\"sub\"><b>263:</b> Three short trips have no slot: Dobruška 13:20 and 14:00 to Opočno and 13:35 back; 111, 313 and 264 run on that road. The other way: a line for them, every 480, 1 bus more.</p><p class=\"sub\"><b>309:</b> Typed every 40, twelve times each way between 12:00 and 20:00, with the shift bus and the buses by Provodov 15; really 13. Nine of the 21 real trips on the main road are 12 to 20 minutes from a slot. The other way: every 30 near the real minutes (Rychnov :03 and :33, Náchod :10 and :40), 16 each way, 6 buses instead of 4 on that line.</p><p class=\"sub\"><b>MHD Týniště 271 + 273:</b> The loop round Lípa at 14:05 has no slot, and the 14:42 to Posádková správa (Monday to Thursday) runs in the game to Rašovice. The other way: a second bus for both, every 480, 1 bus more.</p><p class=\"sub\"><b>210 Škoda + 275:</b> Of the two morning rounds of 275 only the 9:51 is typed; the 7:00 has no slot. The other way: a line for both, every 480, 1 bus more.</p><p class=\"sub\"><b>MHD Rychnov nad Kněžnou 665283:</b> Typed every 120; the 14:50 and the 15:35 are 45 and 30 minutes from a slot. The other way: the four real times, every 480, also 1 bus.</p><p class=\"sub\"><b>313:</b> Typed every 120 together with 330. At Jaroměř the real buses run through at 14:30 to Nové Město and at 15:25 and 19:25 to Dobruška. The 16:20 from Jaroměř really ends at Jasenná; in the game it goes on to České Meziříčí, and the 16:52 back has no real bus. The 13:45 from Jaroměř, Na Obci by Šestajovice to Jasenná has no slot; 316 has a bus on that road at 14:15 (Náchodsko). The other way: 313 and 330 as two lines every 120, 2 buses each, 4 instead of 3.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>263 Pohoří</b> from České Meziříčí, autobusová stanice: no real bus within 3 minutes of 15:34.</li><li><b>264 Deštné</b> from Dobruška, autobusová stanice: no real bus within 3 minutes of 16:47.</li><li><b>313 České Meziříčí</b> from České Meziříčí, autobusová stanice: no real bus within 3 minutes of 16:52.</li><li><b>309 Provodov</b> from Náchod, autobusová stanice: no real bus within 3 minutes of 18:22.</li><li><b>205</b> from Rychnov nad Kněžnou, střed: no real bus within 3 minutes of 18:50.</li><li><b>205</b> from Zdobnice, hotel: no real bus within 3 minutes of 19:55.</li><li><b>220 Paseky + 222</b> from Lhoty u Potštejna, náves: no real bus within 3 minutes of 18:06.</li><li><b>220 Paseky + 222</b> from Kostelec nad Orlicí, náměstí: no real bus within 3 minutes of 19:12.</li><li><b>260 Rovné</b> from Dobré, Rovné, klubovna: no real bus within 3 minutes of 18:10.</li><li><b>260 Rovné</b> from Dobruška, autobusová stanice: no real bus within 3 minutes of 14:50, 16:35, 19:45.</li><li><b>260 Rovné</b> from Dobré, autobusová stanice: no real bus within 3 minutes of 16:57.</li><li><b>261 Trnov + 266</b> from Dobruška, autobusová stanice: no real bus within 3 minutes of 15:10.</li><li><b>115</b> from Rychnov nad Kněžnou, nemocnice: no real bus within 3 minutes of 17:50, 19:47.</li><li><b>115</b> from Hradec Králové, Terminál HD: no real bus within 3 minutes of 19:30.</li><li><b>221</b> from Kostelec nad Orlicí, náměstí: no real bus within 3 minutes of 14:15.</li><li><b>227</b> from Lhoty u Potštejna, náves: no real bus within 3 minutes of 18:52.</li><li><b>223</b> from Kostelec nad Orlicí, náměstí: no real bus within 3 minutes of 13:15, 15:22, 17:46.</li><li><b>223</b> from Čermná nad Orlicí, Velká Čermná, obecní úřad: no real bus within 3 minutes of 13:47, 15:52, 18:16.</li><li><b>210 Škoda + 275</b> from Týniště nad Orlicí, železniční stanice: no real bus within 3 minutes of 17:49.</li><li><b>270</b> from Dobruška, autobusová stanice: no real bus within 3 minutes of 14:19.</li><li><b>240</b> from Rokytnice v Orlických horách, železniční stanice: no real bus within 3 minutes of 19:05.</li><li><b>240</b> from Deštné v Orlických horách, Národní dům: no real bus within 3 minutes of 17:38.</li><li><b>240 Říčky</b> from Rokytnice v Orlických horách, železniční stanice: no real bus within 3 minutes of 12:15.</li><li><b>240 Říčky</b> from Říčky v Orlických horách, obecní úřad: no real bus within 3 minutes of 12:31, 19:20.</li><li><b>240 Říčky</b> from Rokytnice v Orlických horách, železniční stanice: no real bus within 3 minutes of 15:20, 18:25, 19:37.</li><li><b>240 Říčky</b> from Bartošovice v Orlických horách, obecní úřad: no real bus within 3 minutes of 13:23, 18:43, 19:55.</li><li><b>MHD Rychnov dolní závod + 665285</b> from Rychnov nad Kněžnou, nemocnice: no real bus within 3 minutes of 19:45.</li><li><b>MHD Kostelec nad Orlicí</b> from Kostelec nad Orlicí, Kozodry: no real bus within 3 minutes of 15:17.</li><li><b>MHD Týniště 271 + 273</b> from Týniště nad Orlicí, náměstí: no real bus within 3 minutes of 14:44.</li><li><b>MHD Týniště 271 + 273</b> from Týniště nad Orlicí, Rašovice, škola: no real bus within 3 minutes of 15:02, 15:58.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Králova Lhota, u Javůrků</b> (338): One trip a day, the 12:37 from Nové Město. The other stop of Králova Lhota is on 313.</li><li><b>Divec, obecní úřad</b> (338): On this page one trip a day, the 12:37 from Nové Město. The other stop of Divec, at the turn-off, is on 111, and town line 5 of Hradec Králové runs to Divec.</li><li><b>Lípa nad Orlicí, MŠ; Lípa nad Orlicí, u Bartošů</b> (665271): One trip a day, the 14:05 round Lípa. The other stops of Lípa are on 210 and 115.</li><li><b>Týniště nad Orlicí, Posádková správa</b> (665271): In the afternoon one round from Monday to Thursday, 14:42 from náměstí and 15:06 back; besides an early one at 5:30.</li><li><b>209:</b> Two trips a day, Rokytnice 6:51 to Vamberk and Vamberk 22:55 back. Its stops are on 201, 202 and 981 here and on 982 (Orlickoústecko).</li><li><b>217:</b> One trip a day, Rychnov 22:37 by Dlouhá Ves and Peklo to Vamberk, which runs on as 209. All its stops are on MHD Rychnov 665281.</li><li><b>338:</b> Two trips a day, both one way: České Meziříčí 4:55 to Nové Město and Nové Město 12:37 by České Meziříčí and Černilov to Hradec Králové. On its road run 263 and 313 here, 305 and 337 (Náchodsko) and 112 (Hradecko · Jičínsko).</li><li><b>Weekend and seasonal lines 250, 291, 294, 295, 297, 393, 395, 396 and 397, the ski buses and the coach 690 Pardubice – Deštné:</b> No trips on Tuesday 12 January 2027.</li><li><b>Stops with a bus only early in the morning:</b> Left off, as other stops of the same place have their buses: Rychnov, Strojnická; Týniště, Elitex; Zdelov, Moravsko and koupaliště; six stops in Nové Město on the 8:27 town trip of 267; Choceň, evangelický kostel, Dvořisko and Vysokomýtská. The two morning trips of 222 to and from Vysoké Mýto are left off too; 940 (Orlickoústecko) runs there.</li><li><b>Lines of other pages in these towns:</b> In the okres: 110 is on Hradecko · Jičínsko; 305, 308, 316, 332, 333 and 337 on Náchodsko; 200 and 612 on Pardubicko; 243, 902, 931 of BusLine, 943, 982 and 991 on Orlickoústecko; the coach 853 on Prostějovsko. Outside it, where lines of this page end: at Nové Město nad Metují also 330, 333 + 307, 334 and 336 (Náchodsko); at Jaroměř 107 + 315, 112 and 311 (Hradecko · Jičínsko), 306, 312, 314, 316 and 330 (Náchodsko), 407 + 451 and 410 (Trutnovsko); at Česká Skalice 302, 306, 320, 333 + 307, 411 and 421 (Náchodsko); at Žamberk 243, 902, 950 + 980, 963 + 960, 970 and 982 (Orlickoústecko) and 853 (Prostějovsko); at Choceň 903, 926, 940 and 943 (Orlickoústecko), 615 (Pardubicko) and 818 (Svitavsko). Hradec Králové, Náchod, Ústí nad Orlicí and Česká Třebová have many more lines, which are not listed here.</li><li><b>V2:</b> the early and late Os Doudleby nad Orlicí – Letohrad and back.</li><li><b>V21:</b> Rychnov nad Kněžnou – Týniště nad Orlicí (13:08, 20:46).</li><li><b>V23:</b> the midday shuttles Častolovice – Doudleby nad Orlicí, and the early trains to and from Vamberk.</li><li><b>V22:</b> Týniště nad Orlicí – Čermná nad Orlicí and back (7:40 / 8:07, 16:33 / 17:14).</li><li><b>On other pages:</b> V24 Choceň – Náchod – Hronov, V25 Týniště nad Orlicí – Náchod and V25 Dobruška on Náchodsko; the Os Hradec Králové – Týniště nad Orlicí (V20) under Left out on Hradecko · Jičínsko.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "rychnovsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "rychnovsko"
+  }
+ ]
+}

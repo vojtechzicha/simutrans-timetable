@@ -1,0 +1,95 @@
+======== nachodsko 42 legs read at a midpoint
+[ok] 305: železniční stanice -> Černý Most (core_to Hradec Králové, Terminál HD)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:05', 'path', 'Hradec Králové, Terminál HD')]
+[ok] 305: Černý Most -> železniční stanice (core_to Náchod, autobusová stanice)
+      afternoon trips {'term': 6, 'path': 1}; window slots [('16:15', 'term', 'Broumov, železniční stanice')]
+[ok] 305 České Meziříčí: Terminál HD -> železniční stanice (core_to Náchod, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:40', 'empty', '')]
+[beyond] 305 České Meziříčí: železniční stanice -> Terminál HD (core_to Náchod, autobusová stanice)
+      afternoon trips {'beyond': 1, 'term': 1}; window slots [('17:05', 'empty', '')]
+      ends off the path: {'beyond: Praha, Černý Most': 1}
+[ok] 340: železniční stanice -> železniční stanice (core_to Hronov, autobusová stanice)
+      afternoon trips {'term': 6, 'path': 2}; window slots [('14:45', 'term', 'Hronov, železniční stanice'), ('15:15', 'term', 'Hronov, železniční stanice'), ('15:45', 'path', 'Hronov, autobusová stanice'), ('16:15', 'term', 'Hronov, železniční stanice')]
+[ok] 340: železniční stanice -> železniční stanice (knot Hronov, autobusová stanice)
+      afternoon trips {'term': 5, 'path': 2}; window slots [('14:47', 'path', 'Hronov, autobusová stanice'), ('15:17', 'term', 'Hronov, železniční stanice'), ('15:47', 'path', 'Hronov, autobusová stanice'), ('16:17', 'term', 'Hronov, železniční stanice')]
+[ok] 361: autobusová stanice -> autobusová stanice (core_to Machov, Bělý)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:20', 'term', 'Police nad Metují, autobusová stanice')]
+[ok] 361: autobusová stanice -> Bělý (core_to Bezděkov nad Metují, Mýto)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:20', 'empty', '')]
+[BRANCH] 361: Bělý -> autobusová stanice (knot Machov, náměstí)
+      afternoon trips {'path': 4, 'branch': 2}; window slots [('14:52', 'empty', '')]
+      ends off the path: {'branch: Machov, Machovská Lhota': 2}
+[ok] 363: autobusová stanice -> autobusová stanice (core_to Police nad Metují, Hlavňov, točna)
+      afternoon trips {'term': 2}; window slots [('16:43', 'term', 'Police nad Metují, autobusová stanice')]
+[ok] 363: autobusová stanice -> autobusová stanice (core_to Police nad Metují, Hlavňov, točna)
+      afternoon trips {'term': 3}; window slots [('15:43', 'term', 'Police nad Metují, autobusová stanice')]
+[ok] 371 + 408: autobusová stanice -> Horní Adršpach, železniční z (core_to Jívka, Horní Vernéřovice, autobusová )
+      afternoon trips {'term': 2}; window slots [('12:38', 'term', 'Adršpach, Horní Adršpach, železniční zastávka'), ('14:38', 'empty', '')]
+[ok] 371 Teplice: Olivětín, Veba -> náměstí (core_to Meziměstí, železniční stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:15', 'term', 'Teplice nad Metují, náměstí')]
+[ok] 371 Teplice: náměstí -> Olivětín, Veba (core_to Broumov, železniční stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:03', 'path', 'Broumov, železniční stanice')]
+[ok] 372: železniční stanice -> horní (core_to Božanov, obecní úřad)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('14:08', 'path', 'Božanov, obecní úřad'), ('15:08', 'empty', '')]
+[ok] 376: konečná -> točna (core_to Heřmánkovice, odbočka Janovičky)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('14:41', 'empty', ''), ('15:41', 'path', 'Heřmánkovice, odbočka Janovičky')]
+[ok] 376: točna -> konečná (core_to Broumov, železniční stanice)
+      afternoon trips {'path': 5}; window slots [('14:11', 'empty', ''), ('15:11', 'empty', '')]
+[ok] 320: náměstí -> náměstí (core_to Studnice, hostinec)
+      afternoon trips {'term': 3}; window slots [('16:36', 'term', 'Česká Skalice, náměstí')]
+[ok] 320: náměstí -> náměstí (core_to Červená Hora, kaplička)
+      afternoon trips {'term': 3}; window slots [('15:37', 'term', 'Česká Skalice, náměstí')]
+[ok] 421: most F. L. Riegra -> železniční stanice (core_to Česká Skalice, náměstí)
+      afternoon trips {'term': 1}; window slots [('16:35', 'term', 'Česká Skalice, železniční stanice')]
+[ok] 421 Světlá: most F. L. Riegra -> železniční stanice (core_to Česká Skalice, náměstí)
+      afternoon trips {'term': 3}; window slots [('15:35', 'term', 'Česká Skalice, železniční stanice')]
+[ok] 308: autobusová stanice -> železniční stanice (core_to Česká Čermná)
+      afternoon trips {'path': 3, 'term': 4}; window slots [('13:20', 'path', 'Nový Hrádek, náměstí'), ('14:20', 'term', 'Nové Město nad Metují, železniční stanice')]
+[beyond] 308: železniční stanice -> autobusová stanice (knot Nový Hrádek, náměstí)
+      afternoon trips {'term': 4, 'beyond': 1}; window slots [('13:43', 'term', 'Nové Město nad Metují, železniční stanice'), ('14:43', 'beyond', 'Nové Město nad Metují, Náchodská')]
+      ends off the path: {'beyond: Nové Město nad Metují, Náchodská': 1}
+[ok] 332: železniční stanice -> Dobřany (core_to Mezilesí, hostinec)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('16:32', 'path', 'Janov')]
+[BRANCH] 332: Dobřany -> železniční stanice (knot Slavoňov, střed)
+      afternoon trips {'branch': 1, 'term': 1, 'path': 1}; window slots [('15:48', 'empty', ''), ('17:18', 'empty', '')]
+      ends off the path: {'branch: Nový Hrádek, náměstí': 1}
+[ok] 330: Terminál HD -> náměstí Republiky (core_to Nové Město nad Metují, Náchodská)
+      afternoon trips {'path': 1}; window slots [('13:40', 'path', 'Nové Město nad Metují, Náchodská')]
+[ok] 330: náměstí Republiky -> Terminál HD (core_to Jaroměř, Husova)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:02', 'path', 'Jaroměř, Husova')]
+[ok] 330 Zvole: Zvole, náves -> Terminál HD (core_to Jaroměř, pod náměstím)
+      afternoon trips {'path': 2}; window slots [('16:10', 'path', 'Jaroměř, pod náměstím'), ('17:55', 'path', 'Jaroměř, pod náměstím')]
+[SLOT-BRANCH] 333 Říkov: železniční stanice -> náměstí Republiky (core_to Velká Jesenice, škola)
+      afternoon trips {'branch': 1}; window slots [('13:40', 'branch', 'Nové Město nad Metují, Slza')]
+      ends off the path: {'branch: Nové Město nad Metují, Slza': 1}
+[ok] 333 Říkov: náměstí Republiky -> železniční stanice (core_to Česká Skalice, náměstí)
+      afternoon trips {'path': 1}; window slots [('14:25', 'empty', '')]
+[ok] 333 Říkov: železniční stanice -> náměstí Republiky (core_to Velká Jesenice, škola)
+      afternoon trips {'term': 1}; window slots [('15:35', 'term', 'Nové Město nad Metují, náměstí Republiky')]
+[ok] 333 Říkov: náměstí Republiky -> železniční stanice (core_to Česká Skalice, náměstí)
+      afternoon trips {'term': 1}; window slots [('17:45', 'term', 'Česká Skalice, železniční stanice')]
+[ok] 334: autobusová stanice -> náměstí Republiky (core_to Provodov-Šonov, Šonov, obecní úřad)
+      afternoon trips {'term': 1}; window slots [('14:12', 'term', 'Nové Město nad Metují, náměstí Republiky')]
+[SLOT-BRANCH] 336: Přibyslav -> železniční stanice (core_to Nové Město nad Metují, sokolovna)
+      afternoon trips {'branch': 1, 'term': 1}; window slots [('14:03', 'branch', 'Nové Město nad Metují, náměstí Republiky'), ('15:20', 'term', 'Nové Město nad Metují, železniční stanice')]
+      ends off the path: {'branch: Nové Město nad Metují, náměstí Republiky': 1}
+[ok] 337: náměstí Republiky -> autobusová stanice (core_to Bohuslavice, ZEPO)
+      afternoon trips {'term': 4}; window slots [('15:10', 'term', 'Dobruška, autobusová stanice')]
+[BRANCH] 337: autobusová stanice -> náměstí Republiky (core_to Nové Město nad Metují, Krčín, most)
+      afternoon trips {'path': 2, 'branch': 1, 'term': 2}; window slots [('14:30', 'empty', ''), ('16:00', 'empty', '')]
+      ends off the path: {'branch: Nové Město nad Metují, Náchodská': 1}
+[BRANCH] 312: Terminál HD -> hostinec (core_to Velichovky, točna)
+      afternoon trips {'branch': 1, 'term': 1, 'path': 1}; window slots [('15:30', 'empty', '')]
+      ends off the path: {'branch: Velichovky, Hustířany, točna': 1}
+[ok] 314: náměstí -> Terminál HD (core_to Jaroměř, pod náměstím)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('15:00', 'term', 'Jaroměř, Terminál HD')]
+[ok] 316: pod náměstím -> Městec (core_to Šestajovice)
+      afternoon trips {}; window slots [('16:15', 'empty', '')]
+[SLOT-BRANCH] 316: Městec -> pod náměstím (core_to Jasenná, rozcestí)
+      afternoon trips {'branch': 3}; window slots [('17:11', 'branch', 'Jaroměř, Terminál HD')]
+      ends off the path: {'branch: Jaroměř, Na Obci': 1, 'branch: Jaroměř, Josefov, náměstí': 1, 'branch: Jaroměř, Terminál HD': 1}
+[ok] 341: autobusová stanice -> autobusová stanice (core_to Rtyně v Podkrkonoší, autobusová stani)
+      afternoon trips {'term': 2}; window slots [('14:51', 'term', 'Červený Kostelec, autobusová stanice')]
+[beyond] MHD Náchod 381: Pavlišov, točna -> Pavlišov, točna (core_to Náchod, autobusová stanice)
+      afternoon trips {'term': 3, 'beyond': 1, 'path': 1}; window slots [('16:35', 'empty', '')]
+      ends off the path: {'beyond: Náchod, Staré Město, Skalka': 1}

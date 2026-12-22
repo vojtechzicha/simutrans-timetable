@@ -3,17 +3,275 @@
  "page_title": "Trutnovsko",
  "output": "Trutnovsko.html",
  "title": "Trutnovsko",
- "eyebrow": "Královéhradecký kraj · trains: timetable of 11–15 Jan 2027",
- "lede": "The first part of Trutnovsko: the trains you can run now that the track reaches Jaroměř, and the trains between Hradec Králové, Chlumec nad Cidlinou and Kolín. The buses and the other trains of the okres come later.",
+ "eyebrow": "Královéhradecký kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles: the fleets of October 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses, coaches and trains of Trutnovsko.",
  "stats": [],
  "how": [
-  "<b>Typing the trains.</b> Scheduling tab, calendar on: Departure every, Offset. Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120, automatic on 020. L = odd hours, S = even hours."
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus known on the line. A dashed one is chosen: type and paint are real, from the operator's fleet of October 2026, and \"any of 28\" means that the operator has 28 of them; no record says which one runs the line. The longest are on the lines with most to do. \"Its own\" means that the operator's buses are not known yet: take the type shown, the nearest usual one."
  ],
  "groups": [
   {
-   "id": "r10",
-   "label": "R10",
-   "title": "Praha – Hradec Králové – Trutnov",
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@trutnovsko",
+     "l-695211",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-695212",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-695214",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-695215",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-695216",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-695217",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-695481",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-695482",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-695901",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-695902",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-696001",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-696003",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-696480",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@trutnovsko",
+     "l-301",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-400",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-401",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-402",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-403",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-404",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-406",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-407",
+     {
+      "label": "407 + 451"
+     }
+    ],
+    [
+     "@trutnovsko",
+     "l-408",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-410",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-413",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-414",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-415",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-417",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-419",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-422",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-423",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-424",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-452",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-453",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-454",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-455",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-456",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-457",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-460",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-462",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-522",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-975",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "@trutnovsko",
+     "l-169223",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-169230",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-330801",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-690101",
+     {}
+    ],
+    [
+     "@trutnovsko",
+     "l-690102",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
    "mode": "rail",
    "cards": [
     [
@@ -30,24 +288,10 @@
      "@trutnovsko_rail",
      "r10h",
      {}
-    ]
-   ]
-  },
-  {
-   "id": "jar",
-   "label": "Jaroměř",
-   "title": "Pardubice – Hradec Králové – Jaroměř",
-   "mode": "rail",
-   "sub": "The Os Pardubice – Hradec Králové every hour are 031 Stéblová and 031 Pohřebačka on <a href=\"/sheet/pardubicko\" target=\"_top\">Pardubicko</a>; with Pardubice centrum built, use their Full line.",
-   "cards": [
-    [
-     "@hradecko-jicinsko_rail",
-     "l031j",
-     {}
     ],
     [
-     "@hradecko-jicinsko_rail",
-     "l031h",
+     "@trutnovsko_rail",
+     "l032",
      {}
     ],
     [
@@ -57,25 +301,22 @@
     ],
     [
      "@trutnovsko_rail",
-     "l032",
-     {}
-    ]
-   ]
-  },
-  {
-   "id": "chl",
-   "label": "Chlumec",
-   "title": "Hradec Králové – Chlumec nad Cidlinou – Kolín",
-   "mode": "rail",
-   "cards": [
-    [
-     "@hradecko-jicinsko_rail",
-     "l020",
+     "v40",
      {}
     ],
     [
-     "@hradecko-jicinsko_rail",
-     "l040",
+     "@trutnovsko_rail",
+     "l047",
+     {}
+    ],
+    [
+     "@trutnovsko_rail",
+     "v42",
+     {}
+    ],
+    [
+     "@trutnovsko_rail",
+     "l043",
      {}
     ]
    ]
@@ -83,21 +324,46 @@
  ],
  "sections": [
   {
-   "id": "game",
+   "id": "ingame",
    "nav": "In the game",
    "place": "top",
-   "html": "<h2 id=\"game\">In the game</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Track Hradec Králové – Jaroměř:</b> single track with wires, 100 km/h, from your stub north of Hradec Králové. Předměřice nad Labem and Smiřice have 3 tracks, so trains can pass; Lochenice, Černožice and Semonice have one platform. Jaroměř has 4 platform tracks and 4 sidings, and a stub towards Trutnov and Liberec. It is in its own save, <b>Hradec-Jaromer</b>.</li><li><b>Pardubice centrum:</b> the sheet counts it as built, 2 min beyond Pardubice hl. n. Two tracks are enough, as in reality: one for 031 Stéblová and 031 Pohřebačka (one of them always stands there), the other for 031 Jaroměř, R14 and later the Chrudim trains (238). At Pardubice hl. n. all of them need a through track: tracks 2 and 36 end in the station.</li><li><b>Signals for Pardubice centrum:</b> two tracks from Pardubice hl. n., one each way, with a crossover before the platforms. On the track to Centrum an LT at each end: one facing the trains to Centrum, before the crossover, and one facing Pardubice hl. n., where the track leaves the station. P at the exit of both platforms. On the track back one choose signal before Pardubice hl. n. No other signal between the platforms of Pardubice hl. n. and Centrum. A train then waits at its platform in Pardubice hl. n. until a track in Centrum is free.</li><li><b>Order for R10:</b> set up R10/1 (R10 Trutnov) first, then R10/1a (R10 Hradec coaches), because R10/1a couples with R10/1.</li><li><b>Trains:</b> R10 Trutnov 3, R10 Hradec coaches 2, R10 Hradec 2, 031 Jaroměř 1, 031 Os 1, R14 1, 032 1, V41 2; 020 keeps its 2.</li><li><b>Hradec Králové hl. n.:</b> trains to Jaroměř cannot use the short track N1A/1 (it ends in the station); 020 and the Os to Pardubice can.</li></ul>"
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Track Hradec Králové – Jaroměř:</b> single track with wires, 100 km/h. Předměřice nad Labem and Smiřice have 3 tracks, so trains can pass; Lochenice, Černožice and Semonice have one platform. Jaroměř has 4 platform tracks and 4 sidings, and a stub towards Trutnov and Liberec.</li><li><b>Hradec Králové hl. n.:</b> trains to Jaroměř cannot use the short track N1A/1 (it ends in the station); 020 and the Os to Pardubice can.</li></ul><p class=\"sub\"><b>Trains that are right as they are in your game:</b> R10 Trutnov (R10/1 [R10] Praha hl.n. - Trutnov hl.n.); R10 Hradec coaches (R10/1a [R10] Praha hl.n. - Hradec Králové hl.n.); R10 Hradec (R10/2 [R10] Praha hl.n. - Hradec Králové hl.n.); 032 (Sp032/1 [V4] Hradec Králové hl.n. - Svoboda n/Ú); R14 (R14A Pardubice hl.n. - Liberec).</p>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>D66:</b> the round is the real afternoon, repeated every 8 h. The other way: a shuttle Královec – Lubawka every 2 h, then Trutnov – Královec has no train.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">V34: Teplice nad Metují – Adršpach is closed 22 March – 30 April. R14: Stará Paka – Semily is closed 2 September – 1 October. Buses run instead; the cards show the regular timetable. Hradec Králové hl. n. is being rebuilt until 2031, with buses on some nights.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Drawn after the real stations; every name starts with VZ-StationsHKK-. Each platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest. Building pieces are one tile each, given from left to right as seen from the street, and turn towards the platform beside them.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Trutnov hl. n.:</b> building in a row: Building-Trutnov-Red, -Link, -White, -Link</li><li><b>Svoboda nad Úpou:</b> platforms Rail-Svoboda and -Open (timber wave roof)</li><li><b>Červený Kostelec:</b> Building-CervenyKostelec</li><li><b>Hostinné:</b> Building-Hostinne</li><li><b>Adršpach:</b> Building-Adrspach; Platform-Low-Open of the general set</li></ul><p class=\"sub\"><b>Ordinary railway stations.</b> Every name starts with VZ-Stations-. A house is one tile and turns towards the platform beside it. Named here are the stations seen on pictures; a low gravel platform (Platform-Low-Open) fits the others, and where only the house is named.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Borovnice:</b> Platform-Console-PrecastLight</li><li><b>Chvaleč:</b> Platform-Low-PrecastGrey</li><li><b>Horní Adršpach:</b> House-OneStorey-Grey</li><li><b>Hostinné město:</b> Platform-Ribbed-GlassBrown</li><li><b>Janovice u Trutnova:</b> House-OneStorey-Cream; Platform-Low-Open</li><li><b>Kuks:</b> House-Block-Grey; Platform-Ribbed-Open</li><li><b>Malé Svatoňovice:</b> House-TwinGables-Ochre; Platform-Low-Open</li><li><b>Mladé Buky zastávka:</b> House-Halt-Cream; Platform-Ribbed-Open</li><li><b>Mostek:</b> House-TwinGables-Grey</li><li><b>Pardubice centrum:</b> Platform-Ribbed-Open</li><li><b>Pilníkov:</b> House-Block-Brick; Platform-Low-Open</li><li><b>Prosečné:</b> House-Halt-White</li><li><b>Radvanice:</b> House-OneStorey-White; Platform-Low-Open</li><li><b>Rtyně v Podkrkonoší zastávka:</b> Platform-Ribbed-PrecastLight</li><li><b>Teplice nad Metují město:</b> House-OneStorey-Yellow</li><li><b>Velké Svatoňovice:</b> Platform-Ribbed-Open</li><li><b>Vlčice:</b> House-Halt-Cream; Platform-Low-Open</li><li><b>Žireč:</b> Platform-Ribbed-PrecastLight</li></ul><p class=\"sub\"><b>Bus stations.</b> Every name starts with VZ-StationsHKK- and ends with -L for the far side of the road (north or west) or -P for the near side.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Trutnov, bus station:</b> Bus-Trutnov (-L, -P)</li><li><b>Svoboda nad Úpou, bus station:</b> Bus-Svoboda (-L, -P); Bus-Svoboda-Arch is a roof over the lane without stands</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsIREDO-Stop- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures; elsewhere take a sign only (about 40 % of the stops) or the shelters most common in the villages, NamePlate and Masonry.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only:</b> KHK-Sign-Verge (post in the grass), KHK-Sign-Paving (on a pavement)</li><li><b>Shelter with an orange shingle roof and a green name plate:</b> KHK-NamePlate: Chotěvice, bytovky; Mladé Buky, prádelna</li><li><b>Plastered waiting hut:</b> KHK-Masonry: Radvanice, autobusová stanice</li><li><b>Flat glass shelter:</b> KHK-Glass: Dolní Kalná, autobusová stanice; Dvůr Králové nad Labem, oční škola</li><li><b>Timber cabin:</b> KHK-Timber: Trutnov, Střítež, rozcestí; Vrchlabí, odbočka Strážné; Černý Důl, náměstí; Černý Důl, Čistá, škola</li><li><b>Shelter with one curved roof:</b> KHK-Curved: Horní Brusnice, kostel; Trutnov, Na Struze; Trutnov, Poříčí, kolonie; Trutnov, nemocnice; Vrchlabí, Škoda Auto</li><li><b>New shelter with a tilted roof:</b> KHK-Tilted: Heřmanice, pošta; Bernartice, náměstí; Trutnov, Šestidomí; Špindlerův Mlýn, Parkoviště P2</li><li><b>Dark timber hut:</b> KHK-Leaning: Horní Maršov, Temný Důl, Veselý výlet</li></ul>"
   },
   {
    "id": "checks",
    "nav": "To check",
    "place": "top",
-   "html": "<h2 id=\"checks\">To check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Vehicles</b> are the trains of 2026; the 2027 ones are not published yet.</li><li><b>R10 at Hradec Králové:</b> your odstavné nádraží there is gone, so both R10 Hradec and R10 Hradec coaches wait 18 min at the platform. If you build it again, only R10 Hradec can use it.</li><li><b>V41:</b> no real train runs only Kolín – Chlumec nad Cidlinou. You can leave it out until the track reaches Trutnov.</li><li><b>Works:</b> the closure Hradec Králové – Jaroměř ended on 12 December 2026 and none is announced for 2027 yet. Hradec Králové hl. n. is being rebuilt until 2031, so more closures can come; the sheet has the regular timetable.</li></ul>"
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">19 entries. Most are lines simplified to a plain interval: few rows, as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 19 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>Dvůr Králové, bus station:</b> The bus station is being rebuilt, until about summer or autumn 2027. Until then \"autobusová stanice\" is a temporary place in Dobrovského street, and 17. listopadu is a second stop. 407, 410, 413, 414, 415, 417, 419, 451, 462, 522, 975 and MHD Dvůr Králové 2 are typed as they run now. The other way: after the works: the buses use the new bus station again, 17. listopadu goes from these lines (415 and MHD 2 keep it), and some minutes move by 1 to 8.</p><p class=\"sub\"><b>401:</b> The 15:07 from Žacléř (by Královec to Bernartice, then straight to Trutnov) has no slot; the ring bus reaches Trutnov in the same minutes. No real bus runs the ring through Poříčí at 19:13. The other way: the 15:07 as a fifth row of 401 Křenov, empty back to Žacléř, no bus more.</p><p class=\"sub\"><b>402:</b> Typed every 90 minutes; the 16:05 and 17:35 are exact. The real 12:05 from Trutnov and 12:47 from Pilníkov leave 30 minutes from a slot, the 16:38 and 18:08 back from Horní Staré Buky 21 minutes before theirs. No real bus at 13:05 and 19:05 from Trutnov. The other way: the four real departures from Trutnov, every 480, each going back when it is ready, also 1 bus.</p><p class=\"sub\"><b>406:</b> Typed every 90 minutes. The real 12:40 and 14:38 from Trutnov and the 13:34, 14:32 and 17:32 from Jičín are about 30 minutes from a slot of the long line; between Nová Paka and Jičín the short buses keep them. The other way: the real minutes, every 480 with five times each way, 4 buses instead of 3.</p><p class=\"sub\"><b>407 + 451:</b> The run-on is marked only from Jaroměř to Trutnov; the other way the real 451 (14:10, 16:20, 18:55) does not wait for 407. The real 18:55 to Jaroměř leaves at 18:16 here and the 16:50 of 407 from Trutnov at 16:35. The other way: 407 every 60 and 451 apart on its real minutes, 3 buses instead of 4, without the run-on.</p><p class=\"sub\"><b>410:</b> Typed every two hours to Pec. The real 12:26 and 18:33 from Hradec Králové and the 17:32 from Pec end at Trutnov; the 13:40 and 16:55 from Hradec Králové to Dvůr Králové have no slot (buses going home). No real bus leaves Pec at 19:18. The other way: the real minutes and ends, two lines every 480, 5 buses instead of 3.</p><p class=\"sub\"><b>413:</b> The real 15:45 from Hostinné leaves at 16:15 here, and the short buses 12:15 and 18:15 from Hostinné have no real one (451 passes at 14:10). The 12:50 of 451 from Hradec Králové to Vrchlabí has no slot (a bus going home). The other way: the short trips on a line of their own every 240 (Vrchlabí 13:45 and 17:45, Hostinné 15:45), exact, 3 buses instead of 2, without the 15:50 from Vrchlabí.</p><p class=\"sub\"><b>415:</b> Typed every three hours each way round. The real 16:50 leaves at 17:20 here, the 12:30 at 12:20, the 18:05 at 18:20. The other way: the real minutes, every 480, 1 bus, without the 18:05.</p><p class=\"sub\"><b>419:</b> Typed every 90 minutes. The real 12:43 and the 13:07 back leave 20 minutes before their slots. No real bus at 19:03 and, back, at 17:56 and 19:26. The other way: the four real departures from Dvůr Králové, every 480, each going back when it is ready, also 1 bus.</p><p class=\"sub\"><b>423 + 424:</b> The round is typed every two hours; the real one runs once (14:19). The real trips from Úpice to Odolov and Tmavý Důl (13:38, 15:38, 17:38) and back (15:40, 16:43, 18:42) have the round or a change at Malé Svatoňovice. The hourly 423 has no real bus at 12:05, 14:05 from Malé Svatoňovice and 12:33, 19:33 from Suchovršice. The other way: the round only once every 480, and 423 every 120 to Tmavý Důl and every 120 to Malé Svatoňovice, 4 buses instead of 3.</p><p class=\"sub\"><b>301:</b> Trutnov – Náchod is typed every two hours; the real bus runs it once each way (14:40, 15:05). The real 14:15 from Trutnov is 25 minutes from a slot, the 13:42 and 14:17 from Úpice are 16 to 19 minutes from one. The real 12:35 from Trutnov to Maršov (Úpice 13:02) and the 13:21 back have no slot of their own; the nearest buses are 50 minutes away (the 13:52 of 422 from Úpice, the 12:31 from Maršov). The 14:53 Rtyně – Červený Kostelec has no slot (300 runs there every hour). The other way: Trutnov – Náchod only once every 480 (also 2 buses) and one more line Trutnov – Úpice in its hours, 5 buses instead of 3.</p><p class=\"sub\"><b>453:</b> Every bus runs on to Malá Úpa. Of the eight trips from 12:00 to 20:00 one out (16:10) and two back (16:21, 18:21) really do; the other five turn at Pec. The 16:15 from Svoboda has no real bus. The real 19:35 from Pec to Janské Lázně has the 19:18 of 410. The other way: all buses turn at Pec, also 2 buses, but the three trips lose their end.</p><p class=\"sub\"><b>455:</b> Typed every two hours. The real 16:00 leaves at 16:30 here, the 17:35 at 18:30, and the 16:30 back from Dolní Kalná at 15:50. The other way: the real minutes and ends, two lines every 480 (to Zadní Ždírnice and to Dolní Kalná), 2 buses instead of 1.</p><p class=\"sub\"><b>462:</b> The 17:40 from Dvůr Králové has no real bus: the real 16:45 from Hostinné ends at Mostek. The other way: every 120, Hostinné :45 and Dvůr Králové :35, 1 bus instead of 2; the real 14:52 from Dvůr Králové then leaves at 15:35.</p><p class=\"sub\"><b>522:</b> Lanžov has a bus every two hours each way; really one each way (12:30 and 14:35). The real 14:35 and 16:35 from Dvůr Králové and the 13:35 and 15:35 from Hořice do not go by Lanžov. The short trips Hořice 14:10, 17:23, 18:23 and Miletín 14:27 are 12 to 25 minutes from a slot. The other way: every bus by the straight road every 60, and Lanžov on its real minutes every 480, 3 buses instead of 2.</p><p class=\"sub\"><b>169223:</b> The 16:45 from Pec (30 minutes after the 16:15) has no slot: three coaches go to Praha in the afternoon and two come back. The other way: with the 16:45 and the 10:55 from Praha, 4 buses instead of 2.</p><p class=\"sub\"><b>MHD Trutnov 1:</b> Every 20 minutes both ways: 24 buses each way from 12:00 to 20:00, really 16 to Poříčí and 19 back. All real buses are within 10 minutes of a slot. The other way: every 30, 2 buses instead of 3; three real buses from Poříčí then have no slot.</p><p class=\"sub\"><b>MHD Vrchlabí:</b> The line to odbočka Strážné runs every 90 minutes. The real 14:10 and 16:00 from Harta and the 14:50 and 16:35 back are 25 to 30 minutes from a slot. The other way: the real minutes, every 480 with five times each way, 3 buses instead of 1.</p><p class=\"sub\"><b>Ski buses:</b> They run until about 17:30 in the season (Skibus 1 and 696001 to 29 March, Skibus 2 and 3 to 14 March). The game runs them all day, all year. The other way: take the four lines out in summer.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>452</b> from Vrchlabí, Bucharova: no real bus within 3 minutes of 16:05.</li><li><b>453 Svoboda</b> from Svoboda nad Úpou, autobusová stanice: no real bus within 3 minutes of 16:15.</li><li><b>460 AKWEL</b> from Rudník, AKWEL: no real bus within 3 minutes of 13:46.</li><li><b>460 Lázně Fořt</b> from Vrchlabí, autobusová stanice: no real bus within 3 minutes of 12:40.</li><li><b>403</b> from Malá Úpa, Pomezní Boudy: no real bus within 3 minutes of 15:20.</li><li><b>404</b> from Janské Lázně, kolonáda: no real bus within 3 minutes of 19:50.</li><li><b>462</b> from Dvůr Králové nad Labem, autobusová stanice: no real bus within 3 minutes of 17:40.</li><li><b>457</b> from Nová Paka, autobusová stanice: no real bus within 3 minutes of 14:00.</li><li><b>424</b> from Úpice, most F. L. Riegra: no real bus within 3 minutes of 17:30.</li><li><b>169230</b> from Praha, Černý Most: no real bus within 3 minutes of 17:45.</li><li><b>330801</b> from Praha, Černý Most: no real bus within 3 minutes of 15:00.</li><li><b>690102</b> from Trutnov, autobusová stanice: no real bus within 3 minutes of 14:55, 17:55.</li><li><b>MHD Trutnov 5</b> from Trutnov, autobusová stanice: no real bus within 3 minutes of 14:00.</li><li><b>MHD Trutnov 5</b> from Trutnov, Libeč, točna: no real bus within 3 minutes of 16:40.</li><li><b>MHD Trutnov 7</b> from Trutnov, autobusová stanice: no real bus within 3 minutes of 17:10.</li><li><b>MHD Dvůr Králové 2</b> from Dvůr Králové nad Labem, Žireč: no real bus within 3 minutes of 13:03, 17:04, 17:49.</li></ul></details>"
   },
   {
-   "id": "notmodelled",
-   "nav": "Not modelled",
-   "html": "<h2 id=\"notmodelled\">Not modelled</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>R10:</b> Hradec Králové 6:03 – Trutnov (early).</li><li><b>031:</b> the Sp Pardubice centrum – Hradec Králové only, 6:35, 7:35 and 20:05.</li><li><b>032:</b> the evening Sp Hradec Králové 21:04 and 22:04 – Trutnov and Trutnov 20:43 – Hradec Králové; Svoboda nad Úpou 5:24 – Pardubice centrum; the early Os.</li><li><b>Sp Hradec Králové 14:20 – Meziměstí</b> and Meziměstí 5:56 – Hradec Králové, once a day each.</li><li><b>020:</b> the Os Hradec Králové – Týniště nad Orlicí (– Borohrádek), 5 out and 5 back a day.</li><li><b>V41:</b> Chlumec nad Cidlinou 9:32 – Trutnov, Velký Osek 6:58 – Trutnov, Trutnov 6:15 and 18:21 – Chlumec, and the early Os Chlumec – Velký Osek – Dobšice nad Cidlinou.</li></ul>"
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Lužany, u křížku; Lužany, obecní úřad; Úlibice, hostinec</b> (406): Only the 14:30 of 406 from Nová Paka stops there. These stops have 507 (Hradecko · Jičínsko) all afternoon.</li><li><b>Kuks, parkoviště</b> (451): One trip to it (451, 13:40 from Dvůr Králové, 17. listopadu) and one from it (7:26). The stop on the main road (Kuks, odbočka) has 410 and 451.</li><li><b>Libotov, Malý Libotov</b> (417): One trip, the 16:00 of 417. The stop has 107 (Hradecko · Jičínsko) all afternoon.</li><li><b>MHD Trutnov 3:</b> One loop in the afternoon, 17:10 from the bus station round Humlův Kopec and Výsluní. It is a slot of MHD Trutnov 7.</li><li><b>MHD Špindlerův Mlýn:</b> Two morning trips (6:25 and 7:05), nothing in the afternoon. All its stops are on the ski buses.</li><li><b>Lines of other pages in these towns:</b> 405 is on Mladoboleslavsko, 425 on Nymbursko, 107, 520, 530 and 536 on Hradecko · Jičínsko, 300, 312, 314, 341, 351, 371 + 408, 411 and 421 on Náchodsko. The lines from Semily, Jilemnice and Liberec (941, 949, 960, 963, 964, 965) are not on a page yet.</li><li><b>R10:</b> Hradec Králové 6:03 – Trutnov (early).</li><li><b>032:</b> the evening Sp Hradec Králové 21:04 and 22:04 – Trutnov and Trutnov 20:43 – Hradec Králové; Svoboda nad Úpou 5:24 – Pardubice centrum; the early Os Jaroměř, Červený Kostelec and Trutnov – Svoboda nad Úpou / Jaroměř.</li><li><b>V42:</b> the early pair Trutnov – Stará Paka, Jilemnice 4:32 – Kunčice nad Labem and Vrchlabí 21:47 – Jilemnice.</li><li><b>V34:</b> Teplice nad Metují – Horní Adršpach and back (early and late).</li><li><b>On other pages:</b> V41 Kolín – Trutnov on Hradecko · Jičínsko; V3 Hradec Králové – Broumov (it rides with 032 to Starkoč) and V30 on Náchodsko; 020 and 031 on Hradecko · Jičínsko.</li><li><b>L3 Liberec – Turnov – Stará Paka – Dvůr Králové nad Labem – Jaroměř:</b> belongs to the Liberecký kraj, which has no page yet. Until then Borovnice, Borovnička, Mostek, Bílá Třemešná, Žireč and Kuks, where by day only L3 stops, have no train; Dvůr Králové nad Labem has R14.</li><li><b>Coaches whose card waits:</b> whether they still run could not be checked yet: 169221 Praha – Jičín – Vrchlabí – Špindlerův Mlýn (Fridays and Sundays), 790803 Praha – Trutnov – Malá Úpa (Fridays to Sundays).</li><li><b>Weekend coaches:</b> 690110 Praha – Špindlerův Mlýn runs on Saturdays only, 690531 Pardubice – Hradec Králové – Špindlerův Mlýn on Sundays only.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "trutnovsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "trutnovsko"
   }
  ]
 }
