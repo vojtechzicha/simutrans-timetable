@@ -28,8 +28,9 @@ city and show me clearly which."
 - **Pardubický kraj, stations and ordinary stops** (installed 22 Dec 2026): `VZ-StationsPAK-rail` (platforms `Rail-<town>` and `-Open`, buildings in pieces `Building-<town>-…`) and `VZ-StationsPAK-road`. Ordinary stops: `Stop-DPMP-Shelter` and
   `Stop-DPMP-Sign` (-L, -P, -BS) replace `SedaMHD_ModernShelter` and `SedaMHD_Plain` in Pardubice; `Stop-DPMP-Panel`, `Stop-DPMP-Pillar`, `Stop-TridaMiru-Shelter` / `-Sign`, `Stop-CeskaTrebova-Shelter`, `Stop-Chrudim-Sign` (also Jevíčko). Bus stations
   `Bus-<town>`: Pardubice TerminalA / TerminalB / Univerzita, Chrudim, Chrudim-Terminal, Hlinsko, HermanuvMestec, Litomysl, Policka, Svitavy, CeskaTrebova. -L = far kerb (north or west), -P = near one, -BS = both. The pages name them under "Stations and stops"
-  (`registers/PAK/station_objects.json`); the research is in `registers/PAK/2026-12-22/stations.md` and `stops_town.md`. The village stops (kraj signs, masonry hut, nameplate shelter, glass shelter) are one shared set for the Královéhradecký and
-  Pardubický kraj (`registers/HKK/2026-12-22/stations_regular_bus.md`, `stations_regular_rail.md`).
+  (`registers/PAK/station_objects.json`); the research is in `registers/PAK/2026-12-22/stations.md` and `stops_town.md`. The village stops are one shared set for the Královéhradecký and
+  Pardubický kraj, `VZ-StationsIREDO-road`: `Stop-<KHK or PAK>-<kind>-<L, P or BS>`, kinds Sign-Verge, Sign-Paving, Masonry, NamePlate, Glass, Timber, Curved, Arched, Tilted, Leaning, Plastered (here -BS = shelter on the far kerb, only the sign on the near one);
+  `Stop-DPMHK-Sign` / `-Shelter` for Hradec, `Stop-Old-Hoop` / `-Old-Arch` for older years. Which kind stands where: `registers/HKK/2026-12-22/stations_regular_bus.md`; railway: `stations_regular_rail.md`.
 - ODIS: regional buses `VZ-ODIS-bus` (livery by real paint: 3ČSAD → `3csadbilozelena`, white → `bilazelenykruh`, Transdev
   `transdev`, Z-Group `bila`…); town lines `VZ-MHD<Town>` for the town's own paint (a town-line bus in PID paint uses the PID object; fleet desk, 2 Nov 2026) (Havířov, Karviná, Orlová, Krnov, Nový Jičín, Třinec…).
 - Trolleybuses `VZ-<City>-trolleybus` (waytype road, electric engine — wire is information only). Battery/diesel-generator variants
