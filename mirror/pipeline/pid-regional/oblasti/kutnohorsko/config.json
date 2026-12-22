@@ -355,13 +355,14 @@
   "805": {
    "core": [
     "Kolín, nádraží",
+    "Kutná Hora, autobusové stanoviště",
     "Kutná Hora, Hlouška, Na Špici",
     "Kutná Hora, Karlov, celní úřad",
     "Štipoklasy",
     "Zbraslavice, náměstí",
     "Zruč nad Sázavou, Sázavan"
    ],
-   "note": "Kolín – Kutná Hora (Kaňk, Sedlec, Karlov) – Červené Janovice – Zbraslavice – Zruč nad Sázavou, with short workings Kolín – Kutná Hora. Kolín → Zruč exactly :57 of odd hours (12:57, 14:57, 16:57); Zruč → Kolín 14:36, 15:40, 17:20. Modelled every 120 at Kolín 14:57 / Zruč 14:36 (the bus of the 14:30 arrival, 6 min turn). Off the pattern: Zruč 15:40, 17:20, 18:30; the Kolín – Kutná Hora, autobusové stanoviště shorts (Kolín 13:57, 15:27, 16:27, 17:53, 18:57, 19:23; back 13:06, 13:36, 15:26) and Kolín – Karlov shorts (16:03; back 14:19, 14:49, 17:19), every stop on 805 and 785. Read at Hlouška, Na Špici with every trip that passes it: towards Kolín the shorts repeat at :31 (14:31 and 17:31 from Karlov, 15:31 from the bus station), towards Kutná Hora they do not within 13:00–19:00 (13:57 and 17:53 leave Kolín at :57 like the Zruč trips, the 18:57 reaches Kutná Hora after 19:00; 15:27, 16:03 and 16:27 in the 16:00 hour), so they stay listed. The bus-station shorts would pass every 120 at Kolín 13:57 / bus station 15:26 at the inbound rate (+1 bus): on the owner checks.",
+   "note": "Kolín – Kutná Hora (Kaňk, Sedlec, Karlov) – Červené Janovice – Zbraslavice – Zruč nad Sázavou, with short trips Kolín – Kutná Hora. Two lines: 805 Kolín – Zruč every 120 (Kolín 12:57, 14:57, 16:57 exact; Zruč 14:36, 6 min after the bus comes in) and 805 Kutná Hora, the short trips, every 60 between the Zruč buses. Together 12 departures each way 12:00 – 20:00, really 10 from Kolín and 10 to Kolín. The 18:57 from Kolín is a short trip in reality; here the Zruč bus stands for it. The Karlov short trips (out 16:03, back 14:19, 14:49, 17:19) run to and from the bus station here; Karlov keeps the Zruč buses. Real trips with no bus at their time: Zruč 15:40, 17:20 and 18:30 (to Zbraslavice only) and Zbraslavice 12:00; and, with a short trip 20 to 30 minutes away, Kolín 13:57, 16:03 and 17:53, bus station 13:06, Karlov 14:49.",
    "sim": [
     {
      "name": "805",
@@ -387,6 +388,45 @@
       "16:30"
      ],
      "why": "Kolín 14:57 → Kutná Hora (Kaňk, Sedlec, Hlouška, Karlov) → Červené Janovice → Zbraslavice → Zruč nad Sázavou 16:30 (93 min); Zruč 14:36 → Kolín 16:13 (97 min)."
+    },
+    {
+     "name": "805 Kutná Hora",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kolín, nádraží",
+       "to": "Kutná Hora, autobusové stanoviště",
+       "core_to": "Kutná Hora, Hlouška, Na Špici",
+       "at": [
+        "15:27"
+       ],
+       "notvia": [
+        "Červené Janovice"
+       ],
+       "stops_via": [
+        "Libenice"
+       ]
+      },
+      {
+       "fr": "Kutná Hora, autobusové stanoviště",
+       "to": "Kolín, nádraží",
+       "knot": "Kutná Hora, Hlouška, Na Špici",
+       "knot_at": [
+        "15:31"
+       ],
+       "notvia": [
+        "Červené Janovice"
+       ],
+       "stops_via": [
+        "Libenice"
+       ]
+      }
+     ],
+     "window": [
+      "14:30",
+      "16:30"
+     ],
+     "why": "Kolín :27 → Libenice → Kutná Hora (Kaňk, Sedlec, Hlouška), autobusové stanoviště (31 min); bus station :26 → Kolín (31 min). Real short trips: Kolín 13:57, 15:27, 16:27, 17:53, 18:57 and 19:23 to the bus station and 16:03 to Karlov, celní úřad; back 13:06, 13:36 and 15:26 from the bus station and 14:19, 14:49 and 17:19 from Karlov. Three of them each way go by Libenice; here every bus does, so the village keeps its buses."
     }
    ],
    "timed_stops": [
@@ -398,6 +438,10 @@
      "Kolín, nádraží": "1",
      "Zruč nad Sázavou, Sázavan": "2a"
     }
+   },
+   "game_todo": {
+    "100805 Zruč n.Sáz.,Sázavan-Kolín,nádr.": "the line 805: set the timetable",
+    "100805K Kolín,nádr.-K.Hora,AS": "the line 805 Kutná Hora: stops as on the card, 2 buses, set the timetable"
    }
   },
   "785": {
@@ -1865,14 +1909,8 @@
   }
  },
  "unmodelled": {},
- "owner_checks": [
-  [
-   "805",
-   "Kolín – Kutná Hora, autobusové stanoviště short workings, 5 out / 3 back 13:00–19:00: towards Kutná Hora no three at one minute within the window (Kolín 13:57, 15:27, 16:27, 17:53, 18:57), back from the bus station at no fixed minute (13:06, 13:36, 15:26); read at Hlouška, Na Špici the trips towards Kolín repeat at :31 (14:31 and 17:31 from Karlov, 15:31 from the bus station), the Karlov shorts 16:03 / 14:19, 14:49, 17:19 being a separate end, listed. Listed as designed (0 buses): every stop is on 805 or 785.",
-   "+1 bus: a line 805 Kutná Hora every 120, Kolín 13:57 / autobusové stanoviště 15:26 (typed 56 / 25), at the inbound rate, exact in 13:45–15:45 and 30 min off elsewhere; 15:27, 16:27, 17:53, 18:57 from Kolín then buses going home."
-  ]
- ],
- "notes": "PID Kutnohorsko (okres Kutná Hora, licences 240xxx), with the Prague lines whose outer end is here (381, 387, 402) and 710 Chrudim – Čáslav (Pardubický licence). Timetable: PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (school day, timetable valid from 13 Dec). Every terminus is treated as a loop (typed = real − 61 mod every). Most district lines are single trips every 2 h or rarer; each is modelled at one real afternoon round. Rings from the timetable's 0-minute chains (bus goes on at once as another number), modelled: 781 → 741 at Potěhy, 749 → 743 at Souňov and 743 → 749 at Třebonín, rozcestí Chedrbí; the live map of 2 Nov will confirm them. Also one Simutrans line, as the buses run them (15 Dec live map): 740 → 781 at Okřesaneč (781 Okřesaneč), 783 with its Žehušice shorts, and 772's Horní Kruty – Vavřinec trips with 821 (Kolínsko card 821). Other through-running seen in the timetable: 533 ↔ 783 and 481 ↔ 783 at Kutná Hora, autobusové stanoviště (3–4 of 7 / 3 of 5 trips); 481 → 771 and 481 → 687 at Uhlířské Janovice (3 of 9); 687 ⇄ 773 at Uhlířské Janovice (switching buses, 15 Dec; joined 3 buses as apart, so apart); 743 → 746 at Kluky (2 of 2, the 13:22 Čáslav – Kluky – Uhlířské Janovice); 776 → 778 at Pertoltice (2 of 2); 805 → 782 at Na Špici (2 of 3); 801 ↔ 381 at Kutná Hora, hlavní nádraží (2 of 4). For the live map of 2 Nov also: the 749 ring turns its bus at Čáslav, zem.škola, where in reality the 743 runs on to the bus station and a third bus starts the 16:17; one 801 trunk bus waits 117 min at hlavní nádraží where the real bus runs the Vrchlice round (801 pooled with 801 Vrchlice: 6 buses instead of 7). Pooling is offered, not applied.",
+ "owner_checks": [],
+ "notes": "PID Kutnohorsko (okres Kutná Hora, licences 240xxx), with the Prague lines whose outer end is here (381, 387, 402) and 710 Chrudim – Čáslav (Pardubický licence). Timetable: PID GTFS of 3 Dec 2026, service day Tue 15 Dec 2026 (school day, timetable valid from 13 Dec). Every terminus is treated as a loop (typed = real − 61 mod every). Most district lines are single trips every 2 h or rarer; each is modelled at one real afternoon round. Rings from the timetable's 0-minute chains (bus goes on at once as another number), modelled: 781 → 741 at Potěhy, 749 → 743 at Souňov and 743 → 749 at Třebonín, rozcestí Chedrbí; the live map of 2 Nov will confirm them. Also one Simutrans line, as the buses run them (15 Dec live map): 740 → 781 at Okřesaneč (781 Okřesaneč), 783 with its Žehušice shorts, and 772's Horní Kruty – Vavřinec trips with 821 (Kolínsko card 821). Other through-running seen in the timetable: 533 ↔ 783 and 481 ↔ 783 at Kutná Hora, autobusové stanoviště (3–4 of 7 / 3 of 5 trips); 481 → 771 and 481 → 687 at Uhlířské Janovice (3 of 9); 687 ⇄ 773 at Uhlířské Janovice (switching buses, 15 Dec; joined 3 buses as apart, so apart); 743 → 746 at Kluky (2 of 2, the 13:22 Čáslav – Kluky – Uhlířské Janovice); 776 → 778 at Pertoltice (2 of 2); 805 → 782 at Na Špici (2 of 3); 801 ↔ 381 at Kutná Hora, hlavní nádraží (2 of 4). For the live map of 2 Nov also: the 749 ring turns its bus at Čáslav, zem.škola, where in reality the 743 runs on to the bus station and a third bus starts the 16:17; one 801 trunk bus waits 117 min at hlavní nádraží where the real bus runs the Vrchlice round (801 pooled with 801 Vrchlice: 6 buses instead of 7). Pooling is offered, not applied. 23 Dec 2026: 805 Kutná Hora, the Kolín – Kutná Hora short trips, is a line of its own every 60, by Libenice (owner's rule of 19 Dec: real frequency and real ends); method-check-2026-12-23.md.",
  "other_sheets": {
   "praha_bus": {
    "lines": [],
