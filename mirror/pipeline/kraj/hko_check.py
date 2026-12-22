@@ -4,7 +4,7 @@ Design: every real trip leaving 12:00-20:00 (its line, direction and real last s
 included (the bus passes them when it arrives); typed against real departures each way; every stop served 13:00-19:00 on a line, in each direction;
 the buses of every Simutrans line counted again; every-480 lines at most 4 rows, 6 with a through join; a change of number only where the timetable
 says "bez přestupu" (Navaznosti) or in SWITCHING.
-Page: the typed values are the sheet's; every line shows exactly the buses of the kraj-wide handout (hko_buses.py), as many as it needs, no bus twice; stop lists; the change-list entries of the six old
+Page: the typed values are the sheet's; every line shows exactly the buses of the kraj-wide handout (hko_buses.py), as many as it needs, no bus twice; stop lists; the coach cards (karvinsko_coaches.py): values, need, stops, vehicles, objects; the change-list entries of the six old
 Ostrava cards. far() and ghosts() also write the pages' To check lists (havirov_spec.py, karvinsko_spec.py).  --table: rows, slots, buses, trips."""
 import collections, html, json, os, re, statistics, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(PIPE, 'karvinsko', 'authoring'))
@@ -165,7 +165,7 @@ def rate():
         for x in v:
             if L == x['g']['lines'][0]: y[L][way(L, x['g'])] += sum(1 for d in x['dep'] for t in range(int(round(d)) % x['P'], 1440, x['P']) if 720 <= t < 1200)
     return r, y
-def need(s):
+def need(s, least=3):
     """the buses of a Simutrans line counted from its slots: arrivals matched to departures at every timed entry, turns of at least 2 minutes (1 where the real bus does it)"""
     lg = s['legs']; k = next(i for i, g in enumerate(lg) if not g['untimed']); lg = lg[k:] + lg[:k]; P = s['every']; runs = []
     for g in lg:
@@ -173,7 +173,7 @@ def need(s):
         else: runs.append(dict(fr=g['fr'], to=g['to'], rt=g['rt'], dep=g['real'], lay=g['lay']))
     tot = 0; low = 99
     for i, r in enumerate(runs):
-        nx = runs[(i + 1) % len(runs)]; ly = min(3, nx['lay']) if r['to'] == nx['fr'] else 3; tot += r['rt'] * len(r['dep'])
+        nx = runs[(i + 1) % len(runs)]; ly = min(least, nx['lay']) if r['to'] == nx['fr'] else 3; tot += r['rt'] * len(r['dep'])
         a = sorted((d + r['rt']) % P for d in r['dep']); z = sorted(nx['dep'])
         if len(a) != len(z): return None, None
         def w(k):
@@ -241,7 +241,7 @@ if __name__ == '__main__':
     def cards(page): return {m.group(1): b.element(page, m.start(), 'article') for m in re.finditer(r'<article\b[^>]*\bid="([^"]+)"[^>]*>', page)}
     V = {}
     for name in a_:
-        sp = json.load(open(os.path.join(HERE, 'sheets', name + '.json'), encoding='utf-8')); page = open(os.path.join(b.ROOT, sp['output']), encoding='utf-8').read(); cd = cards(page); k = 0; src = collections.Counter()
+        sp = json.load(open(os.path.join(HERE, 'sheets', name + '.json'), encoding='utf-8')); page = open(os.path.join(b.ROOT, sp['output']), encoding='utf-8').read(); cd = cards(page); k = co = 0; src = collections.Counter(); CO = json.load(open(os.path.join(HERE, 'data', 'karvinsko_coaches.json'), encoding='utf-8'))['cards']
         for w in ('Changed since the sheet of 20 Oct', 'not needed from 15 Dec', 'park it', 'coordinator', 'undefined', 'None', 'no bus picked yet', 'chosen: not seen'):
             if w in b.text_of(page): fail(name, 'text left over:', w)
         for g in sp['groups']:
@@ -258,7 +258,21 @@ if __name__ == '__main__':
                 sl = [int(x) for x in re.findall(r'Stops to build, in order \((\d+)\)', a)]
                 if g['mode'] == 'coach':
                     if not sl: fail(cid, 'no stops')
-                    src.update(v['src'] for v in hb.coaches(cc[2]['coach'], nd)); continue
+                    x = CO[cid]; src.update(v['src'] for v in x['vehicles']); P = x['every']; co += 1
+                    if [html.unescape(v) for v in re.findall(r'data-v="([^"]+)"', a)] != [v['num'] for v in x['vehicles']] or len(x['vehicles']) != nd: fail(cid, 'coaches are not those of the data')
+                    legs = [dict(untimed=False, fr=x['ends'][i], to=x['ends'][1 - i], rt=x['rt'][i], real=[(o + 61) % P for o in x['typed'][i]], lay=x['lay']) for i in (0, 1)]
+                    n_, low = need(dict(legs=legs, every=P), x['lay'])
+                    if n_ != nd: fail(cid, 'need', nd, 'counted', n_)
+                    for i in (0, 1):
+                        if P == 480 and sorted((int(t.split(':')[0]) * 60 + int(t.split(':')[1]) - 61) % P for t in x['real'][i]) != sorted(x['typed'][i]): fail(cid, 'typed values are not the real minutes', x['real'][i], x['typed'][i])
+                        if x['stops'][i][0] != x['ends'][i] or x['stops'][i][-1] != x['ends'][1 - i]: fail(cid, 'ends of the stop list')
+                    rows = [[b.text_of(re.sub(r'<small[\s\S]*?</small>', '', q)) for q in re.findall(r'<td[^>]*>([\s\S]*?)</td>', tr)] for tr in re.findall(r'<tr>([\s\S]*?)</tr>', re.search(r'<tbody>([\s\S]*?)</tbody>', a).group(1))]
+                    if [(int(q[1]), [int(q[2])] + [int(v) for v in re.findall(r'\d+', q[3])]) for q in rows] != [(P, list(v)) for v in x['typed']]: fail(cid, 'typed values on the page')
+                    st = [html.unescape(re.sub(r'<[^>]+>', '', z)) for z in re.findall(r'<li>(.*?)</li>', re.search(r'<ol>([\s\S]*?)</ol>', a).group(1))]
+                    if st != x['stops'][0][:-1] + x['stops'][1][:-1]: fail(cid, 'stop list on the page')
+                    for v in x['vehicles']:
+                        if not hb.pak(v)[1]: fail(cid, v['num'], 'has no object in the game:', v['pak'])
+                    continue
                 L = re.sub(r'\D', '', cid); sims = S[L]['sim']
                 if len(sl) != len(sims) or any(x >= 256 for x in sl): fail(cid, 'stop lists', sl)
                 bl = a.split('<div class="sched">')[1:]
@@ -275,5 +289,6 @@ if __name__ == '__main__':
             for l in ('l440', 'l441', 'l442', 'l531', 'l534', 'l535'):
                 if f'id="chg-{l}"' not in page: fail('no change-list entry', l)
         if name == 'havirov' and any(L in cd for L in ('l406',)): fail('406 has a card of its own')
+        if co: print('  ', co, 'coach cards: values, need, stops, vehicles and objects')
         print(name, k, 'cards of its own checked; vehicles', dict(src))
     print('FAILED' if bad else 'all good', bad)

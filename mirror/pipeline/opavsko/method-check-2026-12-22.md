@@ -50,7 +50,7 @@ kept its own minute (every 480), worked out line by line before the interval for
 | 250 | 250 every 480 (1); 250 Krnov every 480 (1); 250 Holasovice every 480 (1) | 250 Úblo every 480, 2 rows × 1 (1); 250 Krnov every 480, 2 rows × 1 (1); 250 + 260 + 249 every 480, 3 rows × 1 (1) | 6 / 3 | 7 / 3 | 3 → 3 | – |
 | 251 | 251 every 60 (1) | 251 every 60, 2 rows × 1 (1) | 6 / 6 | 8 / 8 | 1 → 1 | 2 in 1 |
 | 252 | 252 + 255 every 120 (2); 252 every 120 (1) | 252 + 255 every 120, 2 rows × 1 (2); 252 + 255 Třebom every 480, 2 rows × 1 (1); 252 every 90, 2 rows × 1 (1) | 9 / 7 | 10 / 11 | 3 → 4 | 9 in 4 |
-| 253 | 253 every 60 (2); 253 Vrbka every 120 (1) | 253 every 60, 2 rows × 1 (2); 253 Vrbka every 120, 2 rows × 1 (1) | 10 / 10 | 12 / 12 | 3 → 3 | 6 in 2 |
+| 253 | 253 every 60 (2); 253 Vrbka every 120 (1) | 253 every 60, 2 rows × 1 (2); 253 Vrbka every 80, 2 rows × 1 (1) | 10 / 10 | 14 / 14 | 3 → 3 | 6 in 2 |
 | 254 | 254 every 90 (2) | 254 every 60, 2 rows × 1 (2) | 8 / 5 | 9 / 9 | 2 → 2 | 4 in 3 |
 | 256 | none | 256 every 480, 2 rows × 1 (1); 256 Kouty every 480, 2 rows × 1 (1) | 2 / 2 | 2 / 2 | 0 → 2 | – |
 | 257 | 257 every 480 (1) | 257 every 480, 2 rows × 2 (1); 257 Suché Lazce every 480, 2 rows × 1 (1); 257 + 285 + 270 every 480, 2 rows × 1 (1) | 4 / 2 | 4 / 3 | 1 → 3 | – |
@@ -76,17 +76,18 @@ kept its own minute (every 480), worked out line by line before the interval for
 | 075 | 075 every 20 (4) | 075 every 20, 2 rows × 1 (4) | 24 / 24 | 24 / 24 | 4 → 4 | – |
 
 - How the interval's minutes were chosen: the fewest buses with turns of at least 2 minutes, then the most real departures within 3 minutes, then the most exact ones.
-- **Spacing on shared roads** (`audit/spacing_check.py`, all seven designs, mean wait 12:00–20:00): 240 and 241 left Vítkov together 6 times; 240 moved from 12:18 / 12:36 to 12:05 / 13:10, so the wait Vítkov – Opava falls from 19.6 to 14.7 min (real 22.4), 2 buses, turns 4 and 37 min.
-  A shift of the whole line by −16 gives nearly the same (15.1) but would run 6 minutes behind 240 + 233 at Hradec. Left: 201 + 202 (2 min, a town ring on its real minutes), 253 + 254 (1 min); 260 + 920, 218 + 204 and 282 + 282 Hlučín are not together often enough to be listed.
+- **Spacing on shared roads** (`audit/spacing_check.py`, all seven designs, mean wait 12:00–20:00): 240 and 241 left Vítkov together 6 times; 240 moved from 12:18 / 12:36 to 12:05 / 13:13, so the wait Vítkov – Opava falls from 19.6 to 15.1 min (real 22.4), 2 buses, turns 2 min at Vítkov after the longest real run (66 min, the 14:58) and 31 at Opava.
+  A shift of the whole line by −16 gives the same wait but would run 6 minutes behind 240 + 233 at Hradec. Left: 201 + 202 (2 min, a town ring on its real minutes), 253 + 254 (1 min); 260 + 920, 218 + 204 and 282 + 282 Hlučín are not together often enough to be listed.
 - Lower totals than the real trips on 261, 263, 281, 292 and 678 are short trips on different stretches of the road (261: Březová 16:09 and Fulnek 15:45; 263: Pustá Polom – Hlubočec 14:50; 281: Sudice – Třebom 12:55;
   292: Chuchelná – Strahovice 14:01; 678: Bílovec – Fulnek 13:23). Counted stop by stop on the typed road (`less` in typed.json) 261, 263 and 292 have as many departures as the real ones everywhere.
 - One departure fewer than in reality: 920 between Bruntál and Rýmařov (10 for 11; the price of not typing 678 + 920), 247 and 281 at a few stops, because a real trip that starts before 12:00 passes them after it.
 - 60 kept where 80 or 90 would give enough departures but miss the minutes: 242 (mean distance of the real trips 9 min against 17), 248 (5 against 16) and 251 (4 against 20), all with the same number of buses.
-  260 stays on 90 (15 min; 24 at 120). 235, 236, 240, 241, 261 and 678 run every 80, 218 Dolní náměstí too.
+  260 stays on 90 (15 min; 24 at 120). 235, 236, 240, 241, 253 Vrbka, 261 and 678 run every 80, 218 Dolní náměstí too.
 - More than twice the buses of the draft: 217 (3 for 1: Divadlo trips between the hours, and the road by Otice, statek), 257 (3 for 1: Suché Lazce, and the through run to Poruba), 275 (2, was not in the draft: three real trips from Opava) and 292 (5 for 2: 13 real trips out against 6 on the built lines).
 - Returns with no real bus, only to bring the bus back in time: 234 Vítkov 16:20, 264 Těškovice 15:30. Each saves a bus.
-- 3 real trips or fewer one way, but on an interval, because it saves a bus each (coordinator, 22 Dec, evening): 253 Vrbka every 120, 282 every 160, 284 every 90; 275 stays every 480 with the real 15:21 moved to 15:33 (2 buses for 3).
-  Turns with the longest real running times: 284 2 and 29 min, 253 Vrbka 3 and 49, 282 50 and 13, 275 at least 2 (Opava 15:31 → 15:33).
+- 3 real trips or fewer one way, but on an interval, because it saves a bus each (coordinator, 22 Dec, evening): 253 Vrbka every 80, 282 every 160, 284 every 90; 275 stays every 480 with the real 15:21 moved to 15:33 (2 buses for 3).
+  253 Vrbka every 120 gave 4 departures each way between Pusté Jakartice and Oldřišov against 7 and 5 real ones, every 80 gives 6. Its phase keeps the real 14:20, leaves Vrbka 4 minutes after the real 15:00 and stays 10 minutes from 253 at Opava, 4 at Služovice and 3 at Pusté Jakartice, where the two roads meet again (Offsets 9 / 49 and 69 / 29 leave Opava in the same minute as 253 twice).
+  Turns with the longest real running times: 284 2 and 29 min, 253 Vrbka 7 and 5, 282 50 and 13, 275 at least 2 (Opava 15:31 → 15:33).
 - Minutes are also chosen so that two Simutrans lines of one number never leave a stop within 5 minutes of each other. Left: 253 and 253 Vrbka at Služovice and Oldřišov (2 and 3 min) and 249 and its school loop at Jamnice (4 min), all real minutes;
   281 + 254 and 281 at Bolatice (4 min, the morning trip's slot); 252 + 255 and the Třebom bus at Rohov (3 min, different ends); 217 Otice and 217 on the last stops to Divadlo (3 min).
 - 235 needs as many buses in the exact form; the interval is the plainer card.

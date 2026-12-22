@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 204; ok 54, EMPTY 140, MORE 0, FEWER 10; failing legs FIXABLE 140, IRREGULAR 10. (-) = window slot without a real departure within 3 min.
+Timed legs: 209; ok 58, EMPTY 141, MORE 0, FEWER 10; failing legs FIXABLE 140, IRREGULAR 11. (-) = window slot without a real departure within 3 min.
 
-## novojicinsko: 204 timed legs, 54 ok, 140 EMPTY, 0 MORE, 10 FEWER (0 auto, 204 hand); failing: 140 FIXABLE, 10 IRREGULAR
+## novojicinsko: 209 timed legs, 58 ok, 141 EMPTY, 0 MORE, 10 FEWER (0 auto, 209 hand); failing: 140 FIXABLE, 11 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -79,14 +79,15 @@ Timed legs: 204; ok 54, EMPTY 140, MORE 0, FEWER 10; failing legs FIXABLE 140, I
 | 696 | 696 | 40 | Nový Jičín, autobusové nádraží → železniční stanice | EMPTY | hand | 12:38(-) 13:18(-) 13:58(-) 14:38(-) 15:18(-) 15:58(-) 16:38(-) 17:18(-) 17:58(-) 18:38 19:18(-) 19:58(-) | 12:05 16:30 17:30 18:40 | FIXABLE: every 480 0:30 1:30 2:40 4:05 (5 exact over the day) |
 | 696 | 696 | 40 | Frenštát p.Radh., železniční stanice → autobusové nádraží | EMPTY | hand | 12:22(-) 13:02 13:42(-) 14:22(-) 15:02(-) 15:42(-) 16:22(-) 17:02(-) 17:42(-) 18:22(-) 19:02(-) 19:42(-) | 13:02 13:32 14:17 17:14 18:34 19:19 | FIXABLE: every 480 1:14 2:34 3:19 5:02 5:32 6:17 (6 exact over the day) |
 | 697 | 697 | 40 | Nový Jičín, autobusové nádraží → Tymphany | EMPTY | hand | 12:08(-) 12:48(-) 13:28(-) 14:08(-) 14:48(-) 15:28(-) 16:08(-) 16:48(-) 17:28(-) 18:08(-) 18:48(-) 19:28(-) | 12:28 16:43 | FIXABLE: every 480 0:43 4:28 (2 exact over the day) |
-| 697 | 697 | 40 | Kopřivnice, Tymphany → autobusové nádraží | EMPTY | hand | 12:35(-) 13:15(-) 13:55(-) 14:35(-) 15:15(-) 15:55(-) 16:35(-) 17:15(-) 17:55(-) 18:35(-) 19:15(-) 19:55(-) | 14:11 18:25 | FIXABLE: every 480 2:25 6:11 (3 exact over the day) |
+| 697 | 697 | 40 | Kopřivnice, Tymphany → autobusové nádraží | EMPTY | hand | 12:36(-) 13:16(-) 13:56(-) 14:36(-) 15:16(-) 15:56(-) 16:36(-) 17:16(-) 17:56(-) 18:36(-) 19:16(-) 19:56(-) | 14:11 18:25 | FIXABLE: every 480 2:25 6:11 (3 exact over the day) |
 | 621 | 621 | 60 | Nový Jičín, autobusové nádraží → autobusové nádraží | EMPTY | hand | 12:12(-) 13:12 14:12 15:12 16:12(-) 17:12(-) 18:12(-) 19:12(-) | 13:12 14:12 15:12 15:42 18:42 19:37 | FIXABLE: every 480 2:42 3:37 5:12 6:12 7:12 7:42 (6 exact over the day) |
 | 621 | 621 | 60 | Frýdek-Místek, Frýdek, autobusové nádraží → autobusové nádraží | EMPTY | hand | 12:11 13:11(-) 14:11 15:11(-) 16:11(-) 17:11(-) 18:11(-) 19:11(-) | 12:11 14:11 14:36 18:38 | FIXABLE: every 480 2:38 4:11 6:11 6:36 (7 exact over the day) |
-| 621 | 621 Ostrava | 120 | Nový Jičín, autobusové nádraží → Náměstí Republiky | EMPTY | hand | 12:37(-) 14:37(-) 16:37 18:37(-) | 14:42 16:37 | FIXABLE: every 480 0:37 6:42 (3 exact over the day) |
+| 621 | 621 Ostrava | 120 | Nový Jičín, autobusové nádraží → Náměstí Republiky | EMPTY | hand | 12:47(-) 14:47(-) 16:47(-) 18:47(-) | 14:42 16:37 | FIXABLE: every 480 0:37 6:42 (3 exact over the day) |
 | 621 | 621 Ostrava | 120 | Ostrava, Mor.Ostrava, Náměstí Republiky → autobusové nádraží | EMPTY | hand | 13:15(-) 15:15 17:15(-) 19:15(-) | 14:45 15:15 17:10 19:20 | FIXABLE: every 480 1:10 3:20 6:45 7:15 (4 exact over the day) |
-| 927 | 927 | 480 | Příbor, u škol → autobusová stanice | EMPTY | hand | 15:44(-) 18:14 | 18:14 | FIXABLE: every 480 2:14 (1 exact over the day) |
-| 927 | 927 | 480 | Hranice, autobusová stanice → železniční stanice | EMPTY | hand | 12:00(-) 17:00 | 17:00 | FIXABLE: every 480 1:00 (1 exact over the day) |
-| 927 | 927 Polom | 480 | Nový Jičín, autobusové nádraží → autobusová stanice | FEWER | hand | 13:01 | 13:01 16:01 18:31 | FIXABLE: every 480 0:01 2:31 5:01 (3 exact over the day) |
+| 927 | 621 + 927 | 480 | Frýdek-Místek, Frýdek, autobusové nádraží → autobusové nádraží | EMPTY | hand | 12:20(-) | 12:11 14:11 14:36 18:38 | FIXABLE: every 480 2:38 4:11 6:11 6:36 (7 exact over the day) |
+| 927 | 621 + 927 Kopřivnice | 480 | Ostrava, Mor.Ostrava, Náměstí Republiky → autobusové nádraží | EMPTY | hand | 14:38(-) | 14:45 15:15 17:10 19:20 | FIXABLE: every 480 1:10 3:20 6:45 7:15 (4 exact over the day) |
+| 927 | 621 + 927 Kopřivnice | 480 | Nový Jičín, autobusové nádraží → autobusová stanice | FEWER | hand | 16:01 | 13:01 16:01 18:31 | FIXABLE: every 480 0:01 2:31 5:01 (3 exact over the day) |
+| 927 | 621 + 927 Kopřivnice | 480 | Hranice, autobusová stanice → železniční stanice | EMPTY | hand | 12:00(-) |  | IRREGULAR |
 | 698 | 698 | 90 | Nový Jičín, autobusové nádraží → Tymphany | EMPTY | hand | 12:10(-) 13:40(-) 15:10(-) 16:40 18:10(-) 19:40(-) | 12:40 13:30 16:40 | FIXABLE: every 480 0:40 4:40 5:30 (3 exact over the day) |
 | 698 | 698 | 90 | Kopřivnice, Tymphany → autobusové nádraží | EMPTY | hand | 12:55(-) 14:25 15:55(-) 17:25(-) 18:55(-) | 14:25 | FIXABLE: every 480 6:25 (1 exact over the day) |
 | 698 | 698 Autopal | 90 | Nový Jičín, autobusové nádraží → Tymphany | EMPTY | hand | 13:10 14:40(-) 16:10(-) 17:40(-) 19:10(-) | 13:10 14:20 14:45 | FIXABLE: every 480 5:10 6:20 6:45 (3 exact over the day) |

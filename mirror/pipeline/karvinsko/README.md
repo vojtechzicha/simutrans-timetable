@@ -10,8 +10,7 @@ The Havířov town lines are the same kind of sheet in `../havirov-karvina-orlov
 - Run: `authoring/set_config.py`, `02_timetable.py`, `authoring/set_config.py` again (stop lists taken from real trips need `trips.json`), `05_schedule.py`; the
   two scripts from `../odis-regional-hko/scripts` with `--base karvinsko`. After a change of the lines only: set_config and 05. Then
   `../kraj/karvinsko_spec.py`, `build.py karvinsko`, `hko_check.py`. 03, 04 and 06 are not used.
-- Buses of both pages: the kraj-wide handout `../registers/MSK/<date>/roster.json` (newest date), read with the pak objects by `../kraj/hko_buses.py`; the two coaches of 107
-  from its `fleet.json`. After a new handout only the pages are rebuilt (from `pipeline/`): `python3 kraj/havirov_spec.py && python3 kraj/build.py havirov && python3
+- Buses of both pages: the kraj-wide handout `../registers/MSK/<date>/roster.json` (newest date), read with the pak objects by `../kraj/hko_buses.py`. After a new handout only the pages are rebuilt (from `pipeline/`): `python3 kraj/havirov_spec.py && python3 kraj/build.py havirov && python3
   kraj/karvinsko_spec.py && python3 kraj/build.py karvinsko`, then `python3 kraj/hko_check.py`. A line without its buses stops the build.
 - Reading, joined lines, audit flags: `method-check-2026-12-22.md` (that of 12 Dec is the draft's).
-- Coaches: `../kraj/karvinsko_coaches.py`.
+- Coaches: `python3 -I kraj/karvinsko_coaches.py` (cards set by hand in CARDS, the vehicles with their register pages in `../kraj/data/karvinsko_coaches.txt`), then the page as above.

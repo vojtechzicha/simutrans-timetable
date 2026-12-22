@@ -45,7 +45,7 @@ def run(L, a, b):
     """minutes from a to b on L (median of the trips that pass both)"""
     d = [t['times'][t['S'].index(b)] - t['times'][t['S'].index(a)] for t in TR[L] if a in t['S'] and b in t['S'] and t['S'].index(a) < t['S'].index(b)]
     return round(statistics.median(d))
-def R(fr, to, *at, line=None, also=(), knot=None, upto=None, road=None, stops=None, rt=None, lay=None, knot_rt=None, notvia=None, via=None):
+def R(fr, to, *at, line=None, also=(), knot=None, upto=None, road=None, stops=None, rt=None, lay=None, knot_rt=None, notvia=None, via=None, say=None):
     L = line or CUR; d = dict(fr=S(fr, L), to=S(to, L)); at = list(at)
     for k, v in enumerate(at):                             # 'H:MM@stop': a trip that starts beyond fr, or passes the stop then
         if isinstance(v, str) and '@' in v: v, z = v.split('@'); at[k] = lib.hm(tmin(v) - run(L, d['fr'], S(z, L)))
@@ -58,6 +58,7 @@ def R(fr, to, *at, line=None, also=(), knot=None, upto=None, road=None, stops=No
     if stops: d.update(stops=[x if x in ALL else S(x, L) for x in stops], hand=True)
     if rt: d['rt'] = rt
     if lay is not None: d['lay'] = lay
+    if say: d['say'] = say                                 # the card's words for a departure that is not at the real minute
     for k, v in (('via', via), ('notvia', notvia)):
         if v: d[k] = [S(x, L) for x in v]
     return d
@@ -291,21 +292,24 @@ line(CUR, [NJ, MRF, FUS, FZS],
 CUR = '697'
 line(CUR, [NJ, HOD, MRF, KAN, TYM],
  'Nový Jičín – Hodslavice – Mořkov – Štramberk – Kopřivnice – Tymphany. In reality the 14:06 from Mořkov is the 696 bus from Nový Jičín (13:45), and the 14:13 from Nový Jičín runs on from Hodslavice back to Nový Jičín as 987 (14:37), without a change.',
- sim('697', 40, '', R(NJ, TYM, '12:08', lay=2), R(TYM, NJ, '12:35')),
+ sim('697', 40, '', R(NJ, TYM, '12:08', lay=2), R(TYM, NJ, '12:36', lay=2)),
  cut='two rounds to Tymphany, two to Kopřivnice bus station and four only to Hodslavice or Mořkov')
 
 CUR = '621'; HYU, KZS = 'Nošovice, PZ Hyundai - hlavní brána', 'Kopřivnice, železniční stanice'
 line(CUR, [NJ, 'Příbor, Tatra', FM, NR],
- 'Nový Jičín – Příbor – Frýdek-Místek, and Nový Jičín – Příbor – Ostrava. At midday one bus runs through to the Hyundai works and back. In reality the 12:11 from Frýdek-Místek and the 14:45 from Ostrava run on from Nový Jičín as 927 (13:01 and 16:01), and the 13:54 of 927 runs on as the 14:42 to Ostrava, without a change. The timetable with the road works, used here, runs to 15 Apr 2027.',
+ 'Nový Jičín – Příbor – Frýdek-Místek, and Nový Jičín – Příbor – Ostrava. At midday one bus runs through to the Hyundai works and back. Three buses run through between 621 and 927, and passengers stay on at Nový Jičín: from Frýdek-Místek at 12:20 and from Ostrava at 14:38 to Hranice, and from Hranice at 13:54 to Ostrava (card 927). The timetable with the road works, used here, runs to 15 Apr 2027.',
  sim('621', 60, '', R(NJ, FM, 12, road='15:12'), R(FM, NJ, 11, road='14:11')),
- sim('621 Ostrava', 120, '', R(NJ, NR, '16:37'), R(NR, NJ, '15:15', road='19:20')),
+ sim('621 Ostrava', 120, '', R(NJ, NR, '16:47', road='16:37'), R(NR, NJ, '15:15', road='19:20')),
  sim('621 Hyundai', 480, 'The 12:35 goes straight on from Frýdek to the Hyundai works, and the 14:18 from there straight on to Nový Jičín; passengers stay on.',
      R(NJ, FM, '12:35', road='12:35'), T('621', FM, HYU, '13:18'), R(HYU, FM, '14:18', road='14:18'), T('621', FM, NJ, '14:36')))
 CUR = '927'; PSK = 'Příbor, u škol'
 line(CUR, [KZS, PSK, NJ, HR],
- 'Příbor – Nový Jičín – Hranice, and one round by Polom, which has no other bus here. In reality the 13:01 and 16:01 from Nový Jičín are 621 buses from Frýdek-Místek (12:11) and Ostrava (14:45), and the 13:54 from Hranice runs on to Ostrava as 621 (14:42), without a change. The timetable with the road works, used here, runs to 30 Apr 2027.',
- sim('927', 480, 'From Kopřivnice station the bus goes empty to Příbor.', R(PSK, HR, '15:44', '18:14', road='18:14'), R(HR, KZS, '17:00', '20:00', road='20:00'), E(KZS, PSK, 8)),
- sim('927 Polom', 480, 'By Polom, which has no other bus here.', R(NJ, HR, '13:01', road='13:01'), R(HR, NJ, '13:54', road='13:54')))
+ 'Kopřivnice – Příbor – Nový Jičín – Hranice, and one round by Polom, which has no other bus here. Three buses run through between 621 and 927, and passengers stay on at Nový Jičín: from Frýdek-Místek at 12:20 and from Ostrava at 14:38 to Hranice, and from Hranice at 13:54 to Ostrava. The timetable with the road works, used here, runs to 30 Apr 2027.',
+ sim('621 + 927', 480, 'From Frýdek-Místek as 621, straight on by Polom to Hranice as 927, and back through Nový Jičín to Ostrava. The hourly 621 leaves Frýdek-Místek at the real 12:11; this bus leaves at 12:20 and passes Nový Jičín at the real 13:01.',
+     R(FM, NJ, '12:20', line='621', road='12:11', rt=41, say='the real 12:11'), T('927', NJ, HR, '13:01'), R(HR, NJ, '13:54', road='13:54'), T('621', NJ, NR, '14:42'), E(NR, FM, 30)),
+ sim('621 + 927 Kopřivnice', 480, 'From Ostrava as 621; it waits at Nový Jičín, passengers stay on, and goes on to Hranice as 927. The real bus leaves Ostrava at 14:45; here it leaves at 14:38 and stays ten minutes ahead of the hourly 621 from Místek on. Then the evening buses of 927 to Kopřivnice and back. The real 18:14 starts at Příbor, u škol; here the bus starts at Kopřivnice station.',
+     R(NR, NJ, '14:38', line='621', road='14:45', rt=64, say='the real 14:45'), R(NJ, HR, '16:01', road='16:01'), R(HR, KZS, '17:00', road='17:00'), R(KZS, HR, '18:14', knot=PSK, knot_rt=9, rt=59, stops=[KZS] + seg('927', PSK, HR, '18:14')[0]),
+     R(HR, KZS, '20:00', road='20:00'), E(KZS, NR, 45)))
 
 CUR = '698'
 line(CUR, [NJ, 'Závišice, u mostu', KAN, TYM],
@@ -441,8 +445,9 @@ line(CUR, [FM, RYC, PSK, KAN], 'Frýdek-Místek – Příbor – Kopřivnice, by
 # ================================================================================================ Frenštátsko
 CUR = '651'; KUT, KUZ = 'Kunčice p.Ondřejníkem, točna', 'Kunčice p.Ondřejníkem, železniční stanice'
 line(CUR, [FUS, 'Kunčice p.Ondřejníkem, kostel', KUZ],
- 'Frenštát – Kunčice pod Ondřejníkem by Žuchov. In reality the 14:20 from Frenštát is the 635 bus from Kopřivnice (13:51), and the 14:22 from Kunčice runs on from Frenštát to Ostrava as 985 (14:42, Frýdecko · Těšínsko page), without a change.',
- sim('651', 480, '', R(FUS, KUT, '12:20', upto=KUZ, rt=17, stops=seg('651', FUS, KUZ, '12:20')[0] + [KUT]), R(KUT, FUS, '14:22', road='14:22')),
+ 'Frenštát – Kunčice pod Ondřejníkem by Žuchov. The 14:22 from Kunčice goes on from Frenštát to Ostrava as 985, and passengers stay on; the other 985 buses are on the Frýdecko · Těšínsko page. In reality the 14:20 from Frenštát is the 635 bus from Kopřivnice (13:51), without a change.',
+ sim('651 + 985', 480, 'The 14:22 from Kunčice goes on from Frenštát to Ostrava as 985, and passengers stay on. The bus comes back as the 16:03 (985).',
+     R(FUS, KUT, '12:20', upto=KUZ, rt=17, stops=seg('651', FUS, KUZ, '12:20')[0] + [KUT]), R(KUT, FUS, '14:22', road='14:22'), R(FUS, NR, '14:42', line='985', road='14:42'), R(NR, FUS, '16:03', line='985', road='16:03')),
  sim('651 + 657', 480, 'Out to Kunčice church as 651, straight on as 657 back to Frenštát by Tichá, and passengers stay on. One time to type.', R(FUS, 'Kunčice p.Ondřejníkem, kostel', '14:20', road='14:20'), T('657', 'Kunčice p.Ondřejníkem, kostel', FUS, '14:30')))
 CUR = '657'; FRY = 'Frýdlant n.Ost., zahradnictví'
 line(CUR, [FUS, 'Tichá, kulturní dům', KUT, 'Čeladná, náměstí', FRY],

@@ -129,7 +129,7 @@ LINES = [
             'R Ostrava-Svinov – Ostrava – Bohumín – Karviná – Třinec – Čadca every 4 h: Svinov :41 (13:41, 17:41), back from Čadca :02. The real trains go on to Žilina.',
             'At Ostrava-Svinov everyone gets off on track 2 (:17). The train waits empty on track 14 and comes back to track 1 to pick up (:41), so that track 3 is free for S2.',
             'To type: first take the third train out (the line needs two; with three, the second finds track 14 taken). Then at Ostrava-Svinov put two entries before the one with the timetable: '
-            'track 2 at 5997,2480, All off, no timetable; track 14, All off, every 240, offset 38, Leave up to 30. The old entry after them: track 3 → 1 at 5998,2481, offset 41 stays, Leave up to 60 → 30. '
+            'track 2 at 5997,2480, All off, no timetable; track 14, All off, every 240, offset 38, Leave up to 30. The old entry after them: track 3 → 1 at 5998,2481, offset 41 stays, Leave up to 60 → 30. Čadca: Leave up to 60 → 30. Bohumín, both entries: Leave up to 30. '
             'Do this before S2 goes to track 3.',
         ],
     },

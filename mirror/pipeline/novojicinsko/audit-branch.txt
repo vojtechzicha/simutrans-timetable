@@ -1,4 +1,4 @@
-======== novojicinsko 17 legs read at a midpoint
+======== novojicinsko 18 legs read at a midpoint
 [ok] 625 Slatina: autobusové nádraží -> Slatina (core_to Tísek, obecní úřad)
       afternoon trips {'path': 2}; window slots [('13:32', 'empty', ''), ('15:32', 'path', 'Tísek, obecní úřad'), ('17:32', 'empty', ''), ('19:32', 'empty', '')]
 [ok] 614: autobusové nádraží -> ZŠ Komenského (core_to Odry, autobusová stanice)
@@ -13,6 +13,8 @@
       afternoon trips {'path': 3, 'term': 2}; window slots [('13:46', 'path', 'Nový Jičín, autobusové nádraží'), ('15:46', 'term', 'Šenov u N.Jičína, Tesco'), ('16:46', 'term', 'Šenov u N.Jičína, Tesco')]
 [ok] 696 Continental: železniční stanice -> autobusové nádraží (knot Frenštát p.Radh., Continental)
       afternoon trips {'path': 1}; window slots [('14:08', 'path', 'Frenštát p.Radh., Continental')]
+[ok] 621 + 927 Kopřivnice: železniční stanice -> autobusová stanice (knot Příbor, u škol)
+      afternoon trips {}; window slots [('18:05', 'path', 'Příbor, u škol')]
 [ok] 677: autobusové nádraží -> Svinov, nádraží (knot Studénka, železniční stanice)
       afternoon trips {'path': 2, 'term': 2}; window slots [('12:06', 'term', 'Nový Jičín, autobusové nádraží'), ('13:06', 'empty', ''), ('14:06', 'path', 'Studénka, železniční stanice'), ('15:06', 'term', 'Nový Jičín, autobusové nádraží'), ('16:06', 'term', 'Nový Jičín, autobusové nádraží'), ('17:06', 'empty', ''), ('18:06', 'empty', ''), ('19:06', 'empty', '')]
 [beyond] 374 Stará Ves: střed -> pošta (core_to Stará Ves n.Ondř., Na drahách)
@@ -28,7 +30,7 @@
       afternoon trips {'path': 2, 'term': 1}; window slots [('13:23', 'path', 'Studénka, Butovice, STS'), ('14:23', 'path', 'Studénka, Butovice, STS')]
 [ok] 649: restaurace Beseda -> autobusové nádraží (knot Studénka, Butovice, Mírová)
       afternoon trips {'term': 1}; window slots [('12:05', 'term', 'Bílovec, restaurace Beseda'), ('12:15', 'path', 'Studénka, Butovice, Mírová')]
-[ok] 651: u škol -> točna (core_to Kunčice p.Ondřejníkem, železniční sta)
+[ok] 651 + 985: u škol -> točna (core_to Kunčice p.Ondřejníkem, železniční sta)
       afternoon trips {}; window slots [('12:20', 'path', 'Kunčice p.Ondřejníkem, železniční stanice')]
 [ok] 656 pod Dílem: Continental -> Bystré, Maralův kopec (knot Frenštát p.Radh., u škol)
       afternoon trips {'path': 1}; window slots [('13:12', 'path', 'Frenštát p.Radh., u škol'), ('18:12', 'term', 'Frenštát p.Radh., Continental')]

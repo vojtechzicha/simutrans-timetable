@@ -200,6 +200,7 @@ def patched(cid, s, mode, data, notes=()):
     m = re.search(r'<div class="sched">', h); sd = b.element(h, m.start(), 'div')
     return h.replace(sd, sd + card_stops(cid) + ''.join(f'<p class="lnote">{x}</p>' for x in notes), 1)
 
+COACH273 = [('AI 4013 PM', 'September'), ('AI 2858 PH', 'May'), ('AI 3976 PM', 'February')]      # seznam-autobusu.cz, CR records of licence 000273, read 22 Dec 2026
 def coach(cid, s, mode):
     r1, r2 = s['rows']; sz = s['size']
     rows = ''.join(f"<tr><td>{E(r['fr'])} &rarr; {E(r['to'])}<span class='lp'>1 min early</span></td><td class='n sv'>{r['every']}</td>"
@@ -212,7 +213,8 @@ def coach(cid, s, mode):
             f'where the real coach makes one. A round takes 24 hours with the waits for the next departure, so it needs {sz["n"]} coaches.</p>'
             f'<div class="sched"><h4>Simutrans schedule · departures set 1 min early</h4><div class="tw0"><table class="st2">{TH}<tbody>{rows}</tbody></table></div></div>'
             f'<p class="brsub">{sz["n"]} coaches needed: a round of {sz["round"]} min, {" + ".join(map(str, sz["runtimes"]))} min running, {" and ".join(map(str, sz["waits"]))} min waiting at the ends</p>'
-            '<ul class="vs">' + '<li class="v added"><div class="num">to come</div><div class="vt">EASTTRANS s.r.o.: no record of its coach yet</div></li>' * sz['n'] + '</ul>' + card_stops(cid))
+            '<ul class="vs">' + ''.join(f'<li class="v seen"><div class="num"><span class="veh" data-v="{pl}">{pl}</span></div><div class="vt">Irizar PB 15.37 · 15 m</div><div class="pak">RegioJet-Irizar_PB-zluta</div><div class="vt">seen on 273 in {m} 2026</div></li>'
+                                        for pl, m in COACH273[:sz['n']]) + '</ul>' + card_stops(cid))
     return b.article(cid, mode, '000273', E(s['title']), 'EASTTRANS s.r.o. · licence 000273, Charkov – Pardubice · every day · the part in Czechia', sz['n'], 'coaches needed', body,
                      'data-src="ostrava-bus#l273" data-hash="HASH" data-new="1"')
 

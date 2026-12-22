@@ -23,7 +23,7 @@ Shared part `jr27_msk.py`; how to build and the checks: msk_frydecko-tesinsko.md
 - **S19 built part:** 1 train, turning in 2 min at Valšov on the real minutes, as the save's line does. The 2 Dec card had 2 trains standing 2 h there: a train arriving at :58 would have taken the :00 slot at once.
 - **S17:** from Vrbno S:40 (4 of 8 trains), not S:00 (3 of 8).
 - **Track ends in the save (track layout):** a loop of a few tiles past Krnov towards Jindřichov; about 20 tiles past Valšov towards Rýmařov; the station of Nové Heřminovy; a stub at Bruntál towards Malá Morávka.
-- Krnov: R61 (91 min), S19 (39 min) and S10 (60 min) stand there together: tracks 4, 5 and 3; S15 on 1 or 10. All reach both sides.
+- Krnov: R61 (91 min), S19 (39 min) and S10 (60 min) stand there together: tracks 4, 5 and 3; both S15 on 10 (5510,2033 – 2035; one S15 train there at a time). It reaches the stub towards Jindřichov by the north end, 37 tiles, over the tiles of the unused track 1.
 - Border: Mikulovice – Jeseník (Šumpersko · Jesenicko expects S15 here), Moravský Beroun – Olomouc (Olomoucko).
 - S15 to build needs two tracks at Město Albrechtice (S15 Jindřichov × S15 Jeseník at 14:42) and at Jindřichov (one stands 14:57 – 16:32).
 - Works: not checked.

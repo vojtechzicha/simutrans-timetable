@@ -59,7 +59,7 @@ Known refresh triggers:
 - **1 Jan 2027** the timetable of coach 330 Praha – Ivančice (721330, Brno-venkov) ends: read the new one. **Trains S4 and S9** (Jihomoravský) have no 2027 formation on vagonweb yet (2026's typed). **1 Jul 2027** coach 101 (172101) starts
   one trip a day each way Praha – Brno.
 - **Moravskoslezský** (22 Dec 2026): buses of the ODIS live map on another workday (13:00–19:30; `registers/MSK/live.py`, then `roster.py`, then each page's build command) replace the 34 chosen and 17 extra ones.
-  **S7 / S21:** when the class 690 battery units run through Český Těšín (planned for 2027), S7 becomes one train. **Coaches** of Ostrava and Karviná (16 lines) are named on Karvinsko, not modelled.
+  **S7 / S21:** when the class 690 battery units run through Český Těšín (planned for 2027), S7 becomes one train. **Coaches** of Ostrava and Karviná: 34 of the 41 have no record on their line yet, look again in spring. **S11** as a train again (after the works): Opava východ needs a sixth track first.
 - New pak objects installed (stand-ins `≈` can become exact): re-run the fleet/render steps.
 
 ## Create a new sheet

@@ -142,7 +142,7 @@ def rail_card(slug, cid, data, full=None, sec=None, lead=''):
                  + rail_sched(p, 'Built part') + rail_sched(f, 'Full line'))
     else: body += rail_sched(p)
     if veh: body += f'<p class="brsub">Vehicles</p><ul class="vs"><li class="v seen"><span class="vt">{E(veh)}</span></li></ul>'
-    return article(f't-{cid}', 'rail', p['name'], E(f['route'] if f else p['route']), 'full line ' + E(f['n']) + ' trains' if f else E(re.sub(r'^.*(every \d+)(?: min)?.*$', r'\1 min', p['trip'][0])) if 'every' in p['trip'][0] else 'train', p['n'], 'trains needed', body, data + (' data-part="1"' if f else ''))
+    return article(f't-{cid}', 'rail', p['name'], E(f['route'] if f else p['route']), 'full line ' + E(f['n']) + ' trains' if f else E(re.sub(r'^.*(every \d+)(?: min)?.*$', r'\1 min', p['trip'][0])) if 'every' in p['trip'][0] else 'train', p['n'], 'buses needed' if 'NAD' in p['name'] else 'trains needed', body, data + (' data-part="1"' if f else ''))   # NAD = replacement buses on a train card
 
 def tram_stops(stops, cid):
     L = (stops or {}).get(cid, []); by = {}

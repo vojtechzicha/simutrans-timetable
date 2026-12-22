@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 170; ok 81, EMPTY 65, MORE 0, FEWER 24; failing legs FIXABLE 73, IRREGULAR 16. (-) = window slot without a real departure within 3 min.
+Timed legs: 170; ok 79, EMPTY 67, MORE 0, FEWER 24; failing legs FIXABLE 75, IRREGULAR 16. (-) = window slot without a real departure within 3 min.
 
-## opavsko: 170 timed legs, 81 ok, 65 EMPTY, 0 MORE, 24 FEWER (0 auto, 170 hand); failing: 73 FIXABLE, 16 IRREGULAR
+## opavsko: 170 timed legs, 79 ok, 67 EMPTY, 0 MORE, 24 FEWER (0 auto, 170 hand); failing: 75 FIXABLE, 16 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -49,6 +49,8 @@ Timed legs: 170; ok 81, EMPTY 65, MORE 0, FEWER 24; failing legs FIXABLE 73, IRR
 | 252 | 252 + 255 | 120 | Opava, Bílovecká TQM → autobusová stanice | EMPTY | hand | 14:35(-) | 14:50 | FIXABLE: every 96 0:26 (1 exact over the day) |
 | 252 | 252 + 255 | 120 | Chuchelná, rehabilitační ústav → autobusová stanice | EMPTY | hand | 13:48(-) | 14:18 | FIXABLE: every 120 0:18 (4 exact over the day) |
 | 252 | 252 | 90 | Kobeřice, autobusová stanice → Bílovecká TQM | EMPTY | hand | 15:05(-) | 13:45 14:45 | FIXABLE: every 60 :45 (8 exact over the day) |
+| 253 | 253 Vrbka | 80 | Opava, Bílovecká TQM → točna | EMPTY | hand | 14:20 15:40(-) | 14:20 15:20 | FIXABLE: every 60 :20 (4 exact over the day) |
+| 253 | 253 Vrbka | 80 | Služovice, Vrbka, točna → Bílovecká TQM | EMPTY | hand | 15:04(-) | 15:00 | FIXABLE: every 480 7:00 (2 exact over the day) |
 | 254 | 254 | 60 | Opava, Bílovecká TQM → rehabilitační ústav | EMPTY | hand | 15:28(-) 16:28 | 14:38 15:18 16:28 | FIXABLE: every 120 0:28 0:38 1:18 (5 exact over the day) |
 | 254 | 254 | 60 | Chuchelná, rehabilitační ústav → Bílovecká TQM | EMPTY | hand | 14:30 15:30(-) | 14:30 | FIXABLE: every 180 2:30 (3 exact over the day) |
 | 257 | 257 | 480 | Kravaře, Kouty, Olšinky → Bílovecká TQM | EMPTY | hand | 12:45 16:05(-) | 12:45 | FIXABLE: every 480 4:45 (1 exact over the day) |

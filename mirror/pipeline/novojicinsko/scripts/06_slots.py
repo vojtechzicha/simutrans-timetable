@@ -10,8 +10,9 @@ sys.argv = sys.argv[:1]; os.environ['ODIS_BASE'] = ROOT; sys.path.insert(0, os.p
 import lib
 hm = lib.hm; S = lib.load('schedule.json'); COV = S.pop('_coverage'); T = lib.load('trips.json')
 OTHER = set(lib.CONFIG['lines_elsewhere'])                                  # read for the coverage check only, their cards are on other pages
+HERE = {l for x in S.values() for s in x['sim'] for g in s['legs'] for l in g['lines']} & OTHER      # but one of their trips runs on a joined line here (651 + 985)
 A0, A1 = 720, 1200
-TR = {L: [dict(L=L, lic=t['lic'], sp=t['sp'], st=[lib.AL(lib.nm(x)) for x in t['stops']], tm=t['times']) for t in ts] for L, ts in T.items() if L not in OTHER}
+TR = {L: [dict(L=L, lic=t['lic'], sp=t['sp'], st=[lib.AL(lib.nm(x)) for x in t['stops']], tm=t['times']) for t in ts] for L, ts in T.items() if L not in OTHER or L in HERE}
 def off(lines, a, b, at):
     """minutes a -> b on these lines, on the trip nearest to `at`"""
     d = [(abs(t['tm'][i] - at) % 1440, t['tm'][j] - t['tm'][i]) for l in lines for t in TR.get(l, []) if a in t['st'] for i in [t['st'].index(a)]
@@ -79,6 +80,7 @@ def ori(st, Ri):
     c = [s for s in st if s in Ri]; return 1 if len(c) > 1 and Ri[c[-1]] > Ri[c[0]] else -1
 tot = collections.Counter()
 for L, ts in TR.items():
+    if L in OTHER: continue
     R = max(ts, key=lambda t: len(t['st']))['st']; Ri = {s: i for i, s in enumerate(R)}
     day = [t for t in ts if A0 <= t['tm'][0] < A1]; me = [s for s in slots if A0 <= s['t'] < A1 and (s['trip']['L'] if s.get('trip') else s['lines'][0]) == L]
     real = [sum(ori(t['st'], Ri) == o for t in day) for o in (1, -1)]; typed = [sum(ori(s['st'], Ri) == o for s in me) for o in (1, -1)]
@@ -116,6 +118,7 @@ for L in OTHER:
             if A0 <= t['times'][i] < A1: reach[s] |= {town(z) for z in st[i + 1:]}
 grp = collections.OrderedDict()                                             # (line, stops, towns) -> the times at the first of the stops
 for L, ts in TR.items():
+    if L in OTHER: continue
     for t in sorted(ts, key=lambda t: t['tm'][0]):
         by = collections.OrderedDict()
         for i, s in enumerate(t['st'][:-1]):
@@ -126,7 +129,7 @@ for L, ts in TR.items():
 lost = [dict(line=L, stops=list(st), towns=list(z), at=v) for (L, st, z), v in grp.items()]
 out['lost'] = lost; out['total'] = dict(tot)
 re_, ty_ = collections.Counter(), collections.Counter()                    # every number of the page together: departures per stop
-for ts in TR.values():
+for ts in (v for k, v in TR.items() if k not in OTHER):
     for t in ts:
         for s, m in list(zip(t['st'], t['tm']))[:-1]: re_[s] += A0 <= m < A1
 for sl in slots:

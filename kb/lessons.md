@@ -952,6 +952,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   operators of a number were named nowhere, and old cards still carried working notes. Do it before publishing. A list like "stops with no bus" must be read against every licence: Bruntálsko's build now checks it.
 - **The spacing tool leaves out circles:** its fit skips trips that end where they start, so its best shift for 721 (Český Těšín) was wrong. Measure a proposal by hand before taking it; three of eight were better solved another way.
 - **"All its stops are on other lines" is not enough to drop a line:** 914 looked superfluous, but nine stops would have had fewer buses than in reality. Compare the counts.
+- **Recheck what moves after the review.** Lines moved late, by their designer alone, had two turns of 0–1 minute and one line two departures short. Every late move goes past a second pair of eyes.
+- **Type the change lists as written.** A reviewer typed all 30 train cards into a copy of the save, word for word: the first round found a list that gave a wrong line, the last none.
+- **A session's ruling is not the owner's.** I had narrowed "keep all through services" to "name single ones" and passed it on to two other sessions as settled. Mark own rulings as own, and ask.
 - **Look at the pages.** Agents checked numbers for hours; one minute in a browser found an S6 badge that pushed the count off a phone screen and 25 cards still telling what the old sheet had.
 
 ## 22 Dec — 447 + 449: a long round that stays

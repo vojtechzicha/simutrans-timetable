@@ -47,10 +47,11 @@ the wait gets 3 min or more shorter, no bus is added, every turn keeps 2 min and
 |---|---|---|---|---|---|
 | 712 | 32 / 4 -> 38 / 10 | Třinec, bus station - Oldřichovice | 23.5 | 23.7 | 19.5 |
 | | | Oldřichovice - Třinec, bus station | 21.2 | 19.2 | 16.1 |
-| 783 Písečná | back 44 -> 12 | Jablunkov, Žihla - Návsí | 22.7 | 23.0 | 12.2 |
+| 783 Písečná | back 44 -> 49 | Jablunkov, Žihla - Návsí | 22.7 | 23.0 | 19.7 |
+| 732 + 783 | Třinec to Jablunkov 4 -> about 34 | Třinec, bus station - Jablunkov | 18.7 | 11.1 | 10.8 |
 
-712 one minute later would leave the Třinec bus station together with 701 eight times. 783 Písečná: only the way back; moving the way out as well gains nothing on the road back and is further
-from the real minutes.
+712 one minute later would leave the Třinec bus station together with 701 eight times. 783 Písečná: only the way back, by five minutes; 12 would make
+the wait 12 min but is 20 min away from its own real departures on average.
 Left as they are: 721 with 724 (721 by +15 cuts the wait by 4.4 min, but it is already no longer than the real one, and 721's circle goes from 8.0 to 11.8 min off its ten real trips; the
 audit's own fit leaves out trips that end where they start), 985 Rožnov with 980 (18 / 37 lengthens the wait on eight of ten stretches, by up to 1.9 min), 770 with 771 (-2.7 min at best, already 11 min
 shorter than real), 736 with 738 (-1.8), 304 with 980 (-1.5), 303 Hodoňovice with 314 (-1.3), 301 Pavlíkova with 303 (a minute apart in reality too), 302 with 306 (:15/:45 and :18/:48, as in reality).
@@ -79,12 +80,12 @@ two directions the other way round, so 783's two columns mix them). 365, 371 and
 | 316 | 316: 480, 3+3, 1 = 1 | 316: 480, 3+3, 1 = 1 | 3 / 0 | 3 / 0 | – |
 | 318 | 318: 240, 2+2, 2 = 2 | 318: 60, 1+1, 2 = 2 | 8 / 7 | 8 / 8 | 7 |
 | 340 | 340: 480, 1+1, 1 = 1 | 340 + 351: 480, 1+1+0, 1; 340: 480, 2+2, 2 = 3 | 2 / 3 | 3 / 3 | – |
-| 341 | 341: 120, 1+1, 1 = 1 | 341: 90, 1+1, 1 = 1 | 4 / 6 | 6 / 5 | 3 |
+| 341 | 341: 120, 1+1, 1 = 1 | 341 + 346: 90, 1+1, 1 = 1 | 4 / 6 | 6 / 5 | 3 |
 | 342 | 342: 120, 1+1, 1 = 1 | 342: 480, 3+3, 1 = 1 | 3 / 3 | 3 / 3 | – |
 | 343 | 343: 80, 1+1, 1; 343 Podolánky: 480, 1+1, 1 = 2 | 343: 60, 1+1, 2 = 2 | 6 / 7 | 8 / 8 | 7 |
 | 344 | 344: 120, 2+2, 2 = 2 | 344: 60, 1+1, 2; 344 Hyundai: 480, 1+1, 1 = 3 | 9 / 8 | 9 / 9 | 5 |
 | 345 | 345: 60, 1+1, 1 = 1 | 345: 80, 1+1, 1 = 1 | 7 / 6 | 6 / 6 | 5 |
-| 346 | 346: 90, 1, 1; 346 Paseky: 480, 2, 1 = 2 | 346: 90, 1+1, 1 = 1 | 5 / 2 | 5 / 6 | – |
+| 346 | 346: 90, 1, 1; 346 Paseky: 480, 2, 1 = 2 | 346 Paseky: 480, 2, 1 = 1 | 5 / 2 | 5 / 2 | – |
 | 347 | 347: 120, 2+2, 1 = 1 | 347: 60, 1+1, 1 = 1 | 6 / 7 | 8 / 8 | 6 |
 | 348 | 348: 120, 2+2, 3 = 3 | 348 + 349: 60, 1+1, 2 = 2 | 7 / 7 | 8 / 8 | 7 |
 | 349 | 349: 90, 1+1, 1 = 1 | on 348 | 4 / 4 | 8 / 8 | – |
@@ -121,7 +122,7 @@ two directions the other way round, so 783's two columns mix them). 365, 371 and
 | 725 | – | 725: 480, 1+1, 1 = 1 | 1 / 1 | 1 / 0 | – |
 | 730 | – | 730: 480, 1+1, 2 = 2 | 0 / 1 | 0 / 1 | – |
 | 731 | 731: 180, 1+1, 1 = 1 | 731: 480, 1+1, 1; 731 Darkov: 480, 1+1, 1 = 2 | 2 / 2 | 2 / 2 | – |
-| 732 | 732: 120, 4+4, 6 = 6 | 732: 30, 1+1, 5 = 5 | 15 / 14 | 16 / 16 | 4 |
+| 732 | 732: 120, 4+4, 6 = 6 | 732 + 783: 60, 1+1, 4; 732: 60, 1+1, 3 = 7 | 15 / 14 | 16 / 16 | 4 |
 | 733 | 733: 180, 2+2, 1 = 1 | 733: 60, 1+1, 1 = 1 | 6 / 5 | 8 / 8 | 3 |
 | 734 | 734: 120, 1+1, 1 = 1 | 734: 120, 1+1, 1 = 1 | 4 / 2 | 4 / 4 | 3 |
 | 735 | 735: 120, 2+2, 2 = 2 | 735: 60, 1+1, 2; 735 Třinec: 480, 1+1, 1; 735 + 751: 480, 1+0, 1 = 4 | 9 / 9 | 9 / 10 | 5 |
@@ -150,7 +151,7 @@ two directions the other way round, so 783's two columns mix them). 365, 371 and
 | 776 | – | 776: 480, 1+1, 1 = 1 | 1 / 1 | 1 / 1 | – |
 | 781 | 781: 120, 2+2, 2; 781 Hrčava: 180, 1+1, 1 = 3 | 781: 60, 1+1, 1; 781 Hrčava: 480, 3+3, 2 = 3 | 10 / 10 | 11 / 11 | 2 |
 | 782 | 782: 480, 1+1+0, 1 = 1 | 782: 480, 1+1+0, 1 = 1 | 1 / 1 | 1 / 1 | – |
-| 783 | 783: 180, 3+3, 3; 783 Písečná: 90, 1+1, 1; 783 Ski areál: 480, 1+0, 1 = 5 | 783: 60, 1+1, 3; 783 Návsí: 60, 1+1, 1; 783 Písečná: 60, 1+1, 1; 783 Jablunkov: 60, 1+1, 1; 783 Ski areál: 480, 1+1+1+0, 1 = 7 | 23 / 25 | 50 / 51 | 9 |
+| 783 | 783: 180, 3+3, 3; 783 Písečná: 90, 1+1, 1; 783 Ski areál: 480, 1+0, 1 = 5 | 783: 60, 1+1, 3; 783 Návsí: 60, 1+1, 1; 783 Písečná: 60, 1+1, 1; 783 Ski areál: 480, 1+1+1+0, 1 = 6 | 23 / 25 | 50 / 51 | 13 |
 | 784 | 784: 180, 2+2, 2 = 2 | 784: 60, 1+1, 2 = 2 | 8 / 8 | 8 / 8 | – |
 | 786 | 786: 480, 1+1, 2 = 2 | 786: 480, 1+1, 2; 786 + 787: 480, 1+0+1+1, 1 = 3 | 1 / 3 | 1 / 3 | – |
 | 787 | 787: 240, 1+1, 1; 787 Košařiska: 480, 3+3, 2 = 3 | 787: 60, 1+1, 2; 787 Košařiska: 60, 1+1, 1 = 3 | 14 / 11 | 18 / 16 | 8 |
@@ -158,14 +159,19 @@ two directions the other way round, so 783's two columns mix them). 365, 371 and
 | 980 | 980: 30, 1+1, 7 = 7 | 980: 30, 1+1, 7 = 7 | 12 / 13 | 16 / 16 | 5 |
 | 985 | 985: 480, 2+2, 2; 985B: 480, 2+0, 2; 985 Rožnov: 180, 1+1, 2 = 6 | 985 Frenštát: 90, 1+1, 2; 985 Rožnov: 120, 1+1, 2 = 4 | 9 / 6 | 10 / 9 | 3 |
 
-Buses (12 Dec -> now): Frýdek-Místek 38 -> 42, Třinec 22 -> 30, Frýdecko · Těšínsko 104 -> 130 (355, 383 and 387 counted in both; the lines the draft left out here need 19,
+Buses (12 Dec -> now): Frýdek-Místek 38 -> 42, Třinec 22 -> 30, Frýdecko · Těšínsko 104 -> 131 (355, 383 and 387 counted in both; the lines the draft left out here need 19,
 705, 710 and 711 in Třinec 3). More than twice the draft's buses only where the draft left real trips out: 340 (1 -> 3: the 14:15 from Ostrava, the 14:20 from Místek and the 14:26 from
 Frýdlant are three buses on the road together), 358 (1 -> 3: works buses from three places at 12:53, 12:58 and 15:57), 709 (1 -> 4: shift-end trips at 14:06, 14:15, 14:15 and 14:15).
 
 ## Joined lines
-A run-on ("bez přestupu") is one Simutrans line only where it is regular, or where one of its two parts has no other line; otherwise both trips are typed on their own lines and the
-link is named on both cards.
+A run-on ("bez přestupu") is one Simutrans line where it is regular, where one of its two parts has no other line, or where two whole lines meet and the joined trips are close to the real ones
+(the owner's guideline of 22 Dec); otherwise both trips are typed on their own lines and the link is named on both cards.
 - **348 + 349:** 348 -> 349 at Bílá, zámeček 13:08, 15:26, 16:36, 19:06 and 349 -> 348 at 12:01, 16:06, 17:06, 20:02: regular both ways. Every 60, two rows, two buses (three and one before).
+- **732 + 783** (Třinec, bus station): Havířov 16:27 -> Jablunkov 18:07 and Jablunkov 11:57, 12:57, 19:02 -> Havířov in the afternoon, three more from Havířov in the morning. 732 every 30 is two
+  hourly lines now: the one from Havířov at :27 runs on to Jablunkov and takes over the short trips of 783 (from Jablunkov at :32, as four real ones); 732 alone keeps :35 from Třinec and :57 from
+  Havířov. No minute of 732 moved except Třinec - Havířov on the joined line, about :58 instead of :05 (real 13:00, 15:00); no two buses leave together. 7 buses for both, 6 before.
+- **341 + 346** (Frýdlant, zahradnictví 14:17): 341 back and the loop by Nová Dědina, every 90, one bus. The 14:00 is the real link; at 12:30, 17:00 and 18:30 a real 341 and a real loop leave within
+  a few minutes of each other too, only the 15:30 has no real 341. The loop the other way round is 346 Paseky, 13:50 and 15:24, one bus. Two buses, as before.
 - **340 + 351** (Revoluční 15:00): the only 340 from Ostrava, and the only afternoon bus from Kunčice to Frýdek and Morávka; 351 has no slot near 15:00.
 - **357 + 358** (Nošovice 14:50): 357's only trip to Frýdek in the afternoon.
 - **383 + 387** (Kaňovice 19:07 out, Sedliště 20:38 back): the only evening trips of 387, both ways.
@@ -175,36 +181,39 @@ link is named on both cards.
 - **786 + 787** (Jasení 14:48, Milíkov 15:49): out as 786 and back as 787, twice; the only trips of 786 that turn back before Třinec.
 - **763 + 766** and **316** (315 out, 316 back): one bus turns at Záolší and at Palkovice (three rounds each), everybody gets off; two lines would need two buses.
 - **313 Sviadnov:** 313 12:38 and 13:00, and 14:23 and 15:00, were one bus each on 20 Oct (1TP3089, 1TX6211), so the two halves are one trip.
-- **Typed apart, change there:** 340 -> 348 (14:53), 348 -> 340 (15:06), 344 -> 348 (13:43), 341 -> 346 (14:17), 352 -> 351 (18:00), 745 -> 739 (13:55), 750 -> 745 (15:36), 769 -> 763
-  (15:06), 752 -> 783 (14:05, 16:20), 732 -> 783 (17:35), 783 -> 732 (12:35, 13:35, 19:35), 651 -> 985 (14:42), 703 -> 702 (12:40), 704 -> 702 (18:20). The second trip has
-  a slot within 15 min, except the 16:20 and 17:35 of 783 (next 17:05 and 18:05), the 14:42 of 985 (next 15:37), the 18:00 of 351 (change at the bus station to the 17:43 from Ostrava) and the 18:20 of 702, a hop of 4 min that is only named.
+- **Typed apart, change there:** 340 -> 348 (14:53), 348 -> 340 (15:06), 344 -> 348 (13:43), 352 -> 351 (18:00), 745 -> 739 (13:55), 750 -> 745 (15:36), 769 -> 763
+  (15:06), 752 -> 783 (14:05, 16:20), 651 -> 985 (14:42), 703 -> 702 (12:40), 704 -> 702 (18:20). The second trip has
+  a slot within 15 min, except the 14:42 of 985 (next 15:37), the 18:00 of 351 (change at the bus station to the 17:43 from Ostrava) and the 18:20 of 702, a hop of 4 min that is only named.
+- **Why these stay apart:** 752 -> 783: a line of its own would leave Třinec together with 783 (14:05 five minutes after the Ski areál bus, 16:20 in the same minute as 783 to Bukovec). 340 -> 348: the
+  14:53 from Frýdlant is a slot of 348 + 349, so two buses would leave together; the 348 -> 340 alone would be a line one way with a bus of its own. 344 + 348 as whole lines: 15 through trips every
+  afternoon where really one runs, and three line numbers on one bus.
 - `authoring/through_trips.py` also finds links whose trip number no longer runs: the export still sends five trips of 732 on to spoj 2-10 of 783, which are 102-114 since 13 Dec
   (5:30, 6:05, 10:33, 11:33 and 17:33 at Třinec). The whole export was searched for links from lines not loaded here: 651/10 -> 985/62 is the only one.
 
 ## Stop lists
 `kraj/tfj_stops.py` takes the road most of the row's own trips use. A tie goes to the road whose trip takes the row's running time, then to the one with fewer stops (22 Dec; "more stops" had put
 the detour of the 18:18 by Písečná on 783). Rows decided by a tie: 314 out (by Pržno), 343 out, 347 out, 709 Kamionka, 709 Kanada, 771 Hluchová out, 772 back, 781 Hrčava out, 784 out,
-787 back. Roads named in the config (`road`), because the vote falls on another trip than the typed one or loses a stop: 314 back 12:40, 344 back 12:16 (by Pržno), 346, 351 out 14:43,
+787 back. Roads named in the config (`road`), because the vote falls on another trip than the typed one or loses a stop: 314 back 12:40, 344 back 12:16 (by Pržno), 341 + 346 back (341 to zahradnictví, then the 12:47 of 346), 346 Paseky 13:50, 351 out 14:43,
 351 Místek 12:34, 383 back 15:47, 704 by the vote, 707 15:35, 712 back 15:01, 712 peak 12:30, 709 back 14:15 with the bus station (as the 14:45 from Podlesí), 714 14:30, 715 12:10, 721 14:51 (kpt. Jaroše), 745 Hnojník back 13:04 (Polish school), 763 12:37, 768 12:41, 783 15:13,
-783 Jablunkov 16:20, 985 Frenštát 14:33 / 12:47, 985 Rožnov out 13:13.
+346 Paseky 13:50, 985 Frenštát 14:33 / 12:47, 985 Rožnov out 13:13.
 
 ## Vehicles
 Every line has exactly the buses it needs from the kraj-wide handout `registers/MSK/2026-12-22/roster.json` (`kraj/tfj_buses.py`): seen on the live map on 22 Dec or 20 Oct 2026, free buses of the
 same operator, or extra ones.
 
 ## Checks
-- `kraj/tfj_check.py`: 94 cards, 267 rows, 256 stop lists compared with `tfj_stops.json` (each row's stops, first to last, in the printed order), values as in the state, buses as in
+- `kraj/tfj_check.py`: 94 cards, 266 rows, 255 stop lists compared with `tfj_stops.json` (each row's stops, first to last, in the printed order), values as in the state, buses as in
   `registers/MSK`: all good.
-  1191 real trips 12:00-20:00, 197 with no slot within 10 min, each named on its page. A slot counts as used only by a trip that runs its direction and road. Fewer typed than real by the strict
+  1191 real trips 12:00-20:00, 201 with no slot within 10 min, each named on its page. A slot counts as used only by a trip that runs its direction and road. Fewer typed than real by the strict
   count, all of them hops or part rounds named there: 302 (Baška trips), 304, 313, 341 (Pržno - Beskyd), 345, 351 (Raškovice 12:32), 709 and 710 (shift end: several buses within minutes), 715 (two
   part rounds), 725 (counting only), 772, 788.
 - `kraj/tfj_stops.py`: every stop these lines serve 13:00-19:00 is on a stop list. Stops that lose a direction are listed on the page ("Stops served one way only"). Not on these
   pages: the stops of 365 (Karvinsko) and 379, 655, 662 (Novojičínsko).
-- `audit/thin_both.py`: 305, 314, 701, 702 (inner-town ends of single trips), 313 (part round), 344 (Pržno, passed twice by a trip), 712 (ves is on the way out only, as in reality), 721 and 722
+- `audit/thin_both.py`: 346, 732 and 783 (their joined rows are not read by the audit), 305, 314, 701, 702 (inner-town ends of single trips), 313 (part round), 344 (Pržno, passed twice by a trip), 712 (ves is on the way out only, as in reality), 721 and 722
   (cemetery: on 724), 980 (Paskov: on 351, and on 985 towards Ostrava; towards Frýdek-Místek 14 real buses and 11 typed, named under To check).
-- `audit/simplify_check.py` (against the 12 Dec state): LIMIT 0; SWITCH lists the nine joined lines above; THIN: 304, 313, 345 (12 typed for 13, one of them a hop), 788, 348 and 349 (joined trips,
+- `audit/simplify_check.py` (against the 12 Dec state): LIMIT 0; SWITCH lists the eleven joined lines above; THIN: 304, 313, 345 (12 typed for 13, one of them a hop), 788, 346, 348, 349 and 732 (joined trips,
   not read by the audit), 365 and 662 (other pages).
-- Step 4 (`audit/step4_regional.py`): 256 timed legs, 132 ok, 115 EMPTY, 9 FEWER. The failing legs are the plain intervals: a slot without a real departure within 3 min is what rule 2 accepts;
+- Step 4 (`audit/step4_regional.py`): 255 timed legs, 132 ok, 112 EMPTY, 11 FEWER. The failing legs are the plain intervals: a slot without a real departure within 3 min is what rule 2 accepts;
   each is on its page under To check with its hours.
 - Branch check: three flags. 347 (evening trips end at Tomis, two stops short), 787 and 787 Košařiska (some trips end at the Bystřice station or run on to Třinec): short variants on
   the line's road, named.

@@ -18,12 +18,12 @@ NOTES = {
  '316': 'One bus: out as 315 by Chlebovice, back as 316 by Zelinkovice. Everybody gets off at Palkovice, centrum; two separate lines would need two buses.',
  '318': 'Místek, poliklinika – Skalice – Raškovice – Krásná, Visalaje. The real trips that end at Raškovice run here to Visalaje.',
  '340': '340 + 351: one bus. It runs from Frýdlant to Ostrava, comes back as 340 and goes on from Frýdek, Revoluční as 351 to Morávka without a change of bus, then empty to Frýdlant. 340: the short trips Místek – Frýdlant. The real 14:20 from Místek runs on as 348 to Bílá, and the 15:06 from Frýdlant comes from Bílá as 348; here change at Frýdlant.',
- '341': 'Frýdlant – Pržno – Janovice. The real 14:00 from Janovice runs on as 346 round the Pstruží loop without a change of bus; here change at the Frýdlant station, 346 leaves three minutes later.',
+ '341': '341 + 346: Frýdlant – Pržno – Janovice as 341, and on the way back on from Frýdlant without a change of bus as 346 round the Pstruží loop, by Nová Dědina first. The real 14:00 from Janovice does so; at the other times the real loop is a second bus at about the same minute. The loop the other way round is on card 346.',
  '342': 'Frýdlant – Metylovice – Kozlovice, three rounds in the afternoon.',
  '343': 'Frýdlant – Čeladná – Kněhyně – Podolánky. Most real trips end at Kněhyně or run only from the Čeladná station; here all run the whole way.',
  '344': 'Frýdlant – Lubno – Raškovice. The real trips end at škola, pošta or hotel Ondráš, one or two stops apart; here all at škola. 344 Hyundai is the shift bus to Nošovice. The real 13:14 from Raškovice runs on as 348 to Ostravice without a change of bus; here change at Frýdlant.',
  '345': 'Frýdlant – Malenovice.',
- '346': 'The Pstruží loop from Frýdlant, by turns one way round (by Nová Dědina first) and the other (by park and Paseky first). Five real trips run the first way and two the other, 13:50 and 15:24. The real 14:17 comes from Janovice as 341; here change at the station.',
+ '346': '346 Paseky: the Pstruží loop by park and Paseky first, twice in the afternoon. The usual way round, by Nová Dědina first, is on 341 + 346, which comes from Janovice without a change of bus (card 341).',
  '347': 'Frýdlant – Metylovice – Palkovice, transformátor. The evening trips really end at Tomis, two stops short.',
  '348': 'Frýdlant – Ostravice – Staré Hamry – Bílá and on without a change of bus as 349 to Bílá, Konečná at the border; back the same way. The real buses run on as 349 on four of seven trips, and some turn at Ostravice. At Frýdlant the real 13:43 comes from Raškovice as 344, the 14:53 from Místek as 340, and the 14:31 from Bílá runs on as 340 to Místek; here change there.',
  '351': '351: Ostrava – Frýdek – Raškovice – Morávka, Bebek every hour. Most real trips end or start at Lipové, six stops before Bebek; here all run to Bebek, and in the evening they come back, where many real buses stay in Morávka. 351 Frýdek: the trips that end at Frýdek. 351 Místek: the ones that start at Místek, and the 15:44, which really comes from Ostrava. The real 18:00 from Frýdek, Revoluční comes from Ostrava as 352 without a change of bus; here change at the Frýdek bus station to the 351 that leaves Ostrava at 17:43. The 15:00 is on 340 + 351.',
@@ -59,7 +59,7 @@ NOTES = {
  '725': 'Works bus station – Nová Tovární, one round.',
  '730': 'Express Havířov – Český Těšín – Třinec – Jablunkov: 14:35 from Havířov; the other way is the real 6:30 from Jablunkov.',
  '731': 'Český Těšín – Stanislavice – Albrechtice, one round. 731 Darkov is the miners’ shift bus from Svibice.',
- '732': 'Třinec – Český Těšín – Těrlicko – Havířov. After 15:00 the real trips end at Podlesí, Těšínská, four stops short, and run hourly; here every 30 all day. The short trips Třinec – Český Těšín are part of it. The real 12:35, 13:35 and 19:35 come from Jablunkov as 783, and the 16:27 from Havířov runs on as 783 to Jablunkov, without a change of bus; here change at Třinec.',
+ '732': 'Třinec – Český Těšín – Těrlicko – Havířov every 30. 732 + 783: every other bus runs on from Třinec as 783 to Jablunkov without a change of bus, and comes back the same way. In reality the 16:27 from Havířov and the 11:57, 12:57 and 19:02 from Jablunkov do so. After 15:00 the real trips end at Podlesí, Těšínská, four stops short, and run hourly. The short trips Třinec – Český Těšín are part of it.',
  '733': 'Český Těšín – Mosty – Koňakov – Těrlicko, U Stonávky.',
  '734': 'Short trips Český Těšín – Baliny – Třinec.',
  '735': 'Český Těšín – Třanovice – Těrlicko every hour. 735 Třinec: one round that starts in Třinec by Konská, PZ. 735 + 751: the 14:08 from Podlesí runs on from Třanovice as 751 to Střítež without a change of bus.',
@@ -88,13 +88,13 @@ NOTES = {
  '776': 'Hyundai shift bus from Jablunkov by Třinec.',
  '781': 'Návsí station – Jablunkov – Mosty u Jablunkova, Šance every hour. 781 Hrčava: Třinec – Mosty – Hrčava, three rounds.',
  '782': 'Návsí station – Jablunkov, Radvanov, one round; the bus runs back to Návsí empty.',
- '783': 'Třinec – Jablunkov – Písek – Bukovec every hour; 783 Jablunkov: the short trips Třinec – Jablunkov. 783 Návsí and 783 Písečná: from the Návsí station to Bukovec and to Písečná, about half an hour apart. 783 Ski areál: one bus, from Bukovec by Hraniční přechod to Třinec, to the Ski areál and back to Jablunkov. Without a change of bus, the real 14:05 and 16:20 from Třinec come from Místek as 752, the 17:35 from Havířov as 732, and the 11:57, 12:57 and 19:02 from Jablunkov run on as 732 to Havířov; here change at Třinec.',
+ '783': 'Třinec – Jablunkov – Písek – Bukovec every hour. The short trips Třinec – Jablunkov are on 732 + 783, which runs on from Třinec as 732 to Havířov without a change of bus, every hour; in reality the 11:57, 12:57 and 19:02 from Jablunkov and the 16:27 from Havířov do so (card 732). 783 Návsí and 783 Písečná: from the Návsí station to Bukovec and to Písečná. 783 Ski areál: one bus, from Bukovec by Hraniční přechod to Třinec, to the Ski areál and back to Jablunkov. The real 14:05 and 16:20 from Třinec come from Místek as 752 without a change of bus; here change at Třinec.',
  '784': 'Třinec – Jablunkov – Dolní Lomná – Horní Lomná, Horní Přelač. Later than 14:31 the real trips run only to and from the Návsí station.',
  '786': 'Jablunkov – Bocanovice – Milíkov – Košařiska – Třinec, one round. 786 + 787: two small rounds from Jablunkov by Bocanovice, out as 786 and back as 787; on the first one passengers stay on.',
  '787': 'Třinec – Bystřice – Milíkov – Návsí – Jablunkov every hour. 787 Košařiska: Bystřice – Košařiska, Milíř. The real 14:30, 15:40 and 18:30 from Třinec reach Milíř without a change; here change at Bystřice. Some real trips run only part of the way.',
  '788': 'Jablunkov – Lísky, one round.',
  '980': 'Ostrava – Frýdek-Místek – Frenštát – Rožnov every 30. At some of these minutes the real bus is a 985 or runs only to Frenštát. Some real trips go by Paskov; here 351 does, and 985 towards Ostrava.',
- '985': 'Ostrava – Metylovice – Frenštát, and 985 Rožnov on to Rožnov. The real buses leave Ostrava every 30 at 14:33–16:03 and seldom otherwise. The real 14:42 from Frenštát comes from Kunčice pod Ondřejníkem as 651 without a change of bus; here change at Frenštát.',
+ '985': 'Ostrava – Metylovice – Frenštát, and 985 Rožnov on to Rožnov. The real buses leave Ostrava every 30 at 14:33–16:03 and seldom otherwise. The 14:42 from Frenštát comes through from Kunčice pod Ondřejníkem as 651, and the 16:03 from Ostrava is the same bus back: both are on card 651 of Novojičínsko.',
 }
 LEFT = {
  'frydek-mistek': [('315', 'Its afternoon trips are the way out of the 316 bus: card 316.'),
@@ -124,9 +124,8 @@ ONEWAY = [
 NOLINE = [
  '<b>One Simutrans line:</b> <a href="#l-340">340 → 351</a> at Frýdek, Revoluční (15:00); <a href="#l-348">348 → 349</a> at Bílá, zámeček (13:08, 15:26, 16:36, 19:06) and 349 → 348 (12:01, 16:06, 17:06); '
  '<a href="#l-357">357 → 358</a> at Nošovice (14:50); <a href="#l383">383 → 387</a> at Kaňovice (19:07) and back at Sedliště (20:38); <a href="#l-735">735 → 751</a> at Třanovice (14:25); '
- '<a href="#l-786">786 → 787</a> at Jasení (14:48).',
+ '<a href="#l-786">786 → 787</a> at Jasení (14:48); <a href="#l-341">341 → 346</a> at Frýdlant, zahradnictví (14:17); <a href="#l-732">732 → 783</a> at Třinec (17:35) and 783 → 732 (12:35, 13:35, 19:35).',
  '<b>Two lines, change there:</b> <a href="#l-340">340 → 348</a> at Frýdlant (14:53) and 348 → 340 (15:06); <a href="#l-344">344 → 348</a> there (13:43; here 13:53); '
- '<a href="#l-341">341 → 346</a> there (14:17; here 14:26 from the station); <a href="#l-352">352 → 351</a> at Frýdek, Revoluční (18:00; here at the bus station, to the 17:43 from Ostrava); <a href="#l-745">745 → 739</a> at Třanovice (13:55); '
- '<a href="#l-750">750 → 745</a> at Hnojník (15:36); <a href="#l-769">769 → 763</a> at Vendryně, školy (15:06); <a href="#l-752">752 → 783</a> at Třinec (14:05, 16:20); '
- '<a href="#l-732">732 → 783</a> there (17:35; here the next one is 18:05) and 783 → 732 (12:35, 13:35, 19:35); 651 → <a href="#l-985">985</a> at Frenštát (14:42; here the next one is 15:37).',
+ '<a href="#l-352">352 → 351</a> at Frýdek, Revoluční (18:00; here at the bus station, to the 17:43 from Ostrava); <a href="#l-745">745 → 739</a> at Třanovice (13:55); '
+ '<a href="#l-750">750 → 745</a> at Hnojník (15:36); <a href="#l-769">769 → 763</a> at Vendryně, školy (15:06); <a href="#l-752">752 → 783</a> at Třinec (14:05, here 14:20; 16:20); '
 ]

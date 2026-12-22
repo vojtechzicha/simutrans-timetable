@@ -1,7 +1,7 @@
 """Cards of the Karvinsko · Orlovsko · Havířovsko page (sheets/karvinsko.json, spec slug "%karvinsko"): pipeline/karvinsko, drawn by adapters/hko_mhd.py.
 Card ids and register places: town lines l5xx (the town sheet), 440, 441, 442, 531, 534, 535 l4xx / l5xx (the old Ostrava bus sheet), 555 l-555 (the
 old Opavsko sheet), the other regional lines l-<line> (the old regional sheet); lines that had no card are new here (data-new).
-Coaches (opt {"coach": licence}): data/karvinsko_coaches.json (../karvinsko_coaches.py), new cards of this page; their vehicles from hko_buses.COACHES."""
+Coaches (opt {"coach": licence}): data/karvinsko_coaches.json (../karvinsko_coaches.py), new cards of this page; with their vehicles."""
 import html, json, os
 import build as b, hko_buses
 from adapters import hko_mhd as m
@@ -21,10 +21,10 @@ def place(cid):
 _CO = None
 def coach_card(cid, opt, group):
     global _CO
-    if _CO is None: _CO = json.load(open(os.path.join(b.HERE, 'data', 'karvinsko_coaches.json'), encoding='utf-8'))
-    x = _CO[opt['coach']]
-    v = f'<p class="brsub">Coaches on {E(x["label"])}</p><ul class="vs">' + ''.join(map(hko_buses.li, hko_buses.coaches(opt['coach'], x['need']))) + '</ul>'
-    return b.article(cid, 'coach', x['label'], E(x['title']), E(x['sub']), x['need'], 'coaches needed', x['body'] + v, f'data-src="karvinsko#{E(cid)}" data-hash="HASH" data-new="1"')
+    if _CO is None: _CO = json.load(open(os.path.join(b.HERE, 'data', 'karvinsko_coaches.json'), encoding='utf-8'))['cards']
+    x = _CO[cid]
+    v = f'<p class="brsub">Coaches on {E(x["label"])}</p><ul class="vs">' + ''.join(map(hko_buses.li, x['vehicles'])) + '</ul>'
+    return b.article(cid, 'coach', x['label'], E(x['title']), E(x['sub']), x['need'], 'coaches needed' if x['need'] > 1 else 'coach needed', x['body'] + v, f'data-src="karvinsko#{E(cid)}" data-hash="HASH" data-new="1"')
 def card(cid, opt, spec, group):
     if opt.get('coach'): return coach_card(cid, opt, group)
     L, slug, oid = place(cid)

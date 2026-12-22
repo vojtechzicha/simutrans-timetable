@@ -1038,7 +1038,7 @@
    "core": [],
    "sim": [
     {
-     "name": "341",
+     "name": "341 + 346",
      "every": 90,
      "legs": [
       {
@@ -1051,14 +1051,66 @@
       {
        "fr": "Janovice, konečná",
        "to": "Frýdlant n.Ost., železniční stanice",
+       "lines": [
+        "341+346",
+        "341"
+       ],
        "at": [
         "12:30"
+       ],
+       "stops": [
+        "Janovice, konečná",
+        "Janovice, u transformátoru",
+        "Janovice, Řezáč",
+        "Janovice, škola",
+        "Janovice, restaurace Ondráš",
+        "Janovice, Chovanec",
+        "Janovice, Legerský",
+        "Baška, Malá Baška",
+        "Pržno, Dolní konec",
+        "Pržno, železniční stanice",
+        "Pržno, mateřská škola",
+        "Pržno, most",
+        "Frýdlant n.Ost., zahradnictví",
+        "Frýdlant n.Ost., pomník partyzán",
+        "Frýdlant n.Ost., železniční stanice",
+        "Frýdlant n.Ost., pošta",
+        "Frýdlant n.Ost., Norma",
+        "Frýdlant n.Ost., Beskyd",
+        "Frýdlant n.Ost., Nová Dědina, Menšík",
+        "Frýdlant n.Ost., Nová Dědina, střed",
+        "Pstruží, rozcestí",
+        "Pstruží, dubina",
+        "Pstruží, škola",
+        "Pstruží, požární zbrojnice",
+        "Pstruží, sever",
+        "Pstruží, Milata",
+        "Frýdlant n.Ost., rozhraní",
+        "Frýdlant n.Ost., Na Vyhlídce",
+        "Frýdlant n.Ost., park",
+        "Frýdlant n.Ost., pomník partyzán",
+        "Frýdlant n.Ost., železniční stanice"
+       ],
+       "rt": 48,
+       "parts": [
+        [
+         "341",
+         "Janovice, konečná",
+         "Frýdlant n.Ost., zahradnictví",
+         "12:30"
+        ],
+        [
+         "346",
+         "Frýdlant n.Ost., zahradnictví",
+         "Frýdlant n.Ost., železniční stanice",
+         "12:47"
+        ]
        ]
       }
      ]
     }
    ],
-   "note": "Frýdlant – Pržno – Janovice. The real 14:00 from Janovice runs on as 346 round the Pstruží loop without a change of bus; here change at the Frýdlant station, 346 leaves three minutes later."
+   "note": "341 + 346: Frýdlant – Pržno – Janovice as 341, and on the way back on from Frýdlant without a change of bus as 346 round the Pstruží loop, by Nová Dědina first. The real 14:00 from Janovice does so; at the other times the real loop is a second bus at about the same minute. The loop the other way round is on card 346."
   },
   "342": {
    "core": [],
@@ -1231,42 +1283,15 @@
    "core": [],
    "sim": [
     {
-     "name": "346",
-     "every": 90,
+     "name": "346 Paseky",
+     "every": 480,
      "legs": [
       {
        "fr": "Frýdlant n.Ost., železniční stanice",
        "to": "Frýdlant n.Ost., železniční stanice",
        "at": [
-        "12:56"
-       ],
-       "stops": [
-        "Frýdlant n.Ost., železniční stanice",
-        "Frýdlant n.Ost., pošta",
-        "Frýdlant n.Ost., Norma",
-        "Frýdlant n.Ost., Beskyd",
-        "Frýdlant n.Ost., Nová Dědina, Menšík",
-        "Frýdlant n.Ost., Nová Dědina, střed",
-        "Pstruží, rozcestí",
-        "Pstruží, dubina",
-        "Pstruží, škola",
-        "Pstruží, požární zbrojnice",
-        "Pstruží, sever",
-        "Pstruží, Milata",
-        "Frýdlant n.Ost., rozhraní",
-        "Frýdlant n.Ost., Na Vyhlídce",
-        "Frýdlant n.Ost., park",
-        "Frýdlant n.Ost., pomník partyzán",
-        "Frýdlant n.Ost., železniční stanice"
-       ],
-       "rt": 23,
-       "road": "17:20"
-      },
-      {
-       "fr": "Frýdlant n.Ost., železniční stanice",
-       "to": "Frýdlant n.Ost., železniční stanice",
-       "at": [
-        "13:50"
+        "13:50",
+        "15:24"
        ],
        "stops": [
         "Frýdlant n.Ost., železniční stanice",
@@ -1292,10 +1317,14 @@
        "rt": 32,
        "road": "13:50"
       }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
      ]
     }
    ],
-   "note": "The Pstruží loop from Frýdlant, by turns one way round (by Nová Dědina first) and the other (by park and Paseky first). Five real trips run the first way and two the other, 13:50 and 15:24. The real 14:17 comes from Janovice as 341; here change at the station."
+   "note": "346 Paseky: the Pstruží loop by park and Paseky first, twice in the afternoon. The usual way round, by Nová Dědina first, is on 341 + 346, which comes from Janovice without a change of bus (card 341)."
   },
   "347": {
    "core": [],
@@ -3193,27 +3222,54 @@
    "core": [],
    "sim": [
     {
+     "name": "732 + 783",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Havířov, Město, železniční stanice",
+       "to": "Jablunkov, autobusová stanice",
+       "lines": [
+        "732+783"
+       ],
+       "at": [
+        "12:27"
+       ]
+      },
+      {
+       "fr": "Jablunkov, autobusová stanice",
+       "to": "Havířov, Město, železniční stanice",
+       "lines": [
+        "783+732"
+       ],
+       "at": [
+        "12:32"
+       ],
+       "rt": 88
+      }
+     ]
+    },
+    {
      "name": "732",
-     "every": 30,
+     "every": 60,
      "legs": [
       {
        "fr": "Třinec, autobusová stanice",
        "to": "Havířov, Město, železniční stanice",
        "at": [
-        "12:05"
+        "12:35"
        ]
       },
       {
        "fr": "Havířov, Město, železniční stanice",
        "to": "Třinec, autobusová stanice",
        "at": [
-        "12:27"
+        "12:57"
        ]
       }
      ]
     }
    ],
-   "note": "Třinec – Český Těšín – Těrlicko – Havířov. After 15:00 the real trips end at Podlesí, Těšínská, four stops short, and run hourly; here every 30 all day. The short trips Třinec – Český Těšín are part of it. The real 12:35, 13:35 and 19:35 come from Jablunkov as 783, and the 16:27 from Havířov runs on as 783 to Jablunkov, without a change of bus; here change at Třinec."
+   "note": "Třinec – Český Těšín – Těrlicko – Havířov every 30. 732 + 783: every other bus runs on from Třinec as 783 to Jablunkov without a change of bus, and comes back the same way. In reality the 16:27 from Havířov and the 11:57, 12:57 and 19:02 from Jablunkov do so. After 15:00 the real trips end at Podlesí, Těšínská, four stops short, and run hourly. The short trips Třinec – Český Těšín are part of it."
   },
   "733": {
    "core": [],
@@ -4528,50 +4584,7 @@
        "fr": "Jablunkov, točna Písečná",
        "to": "Návsí, železniční stanice",
        "at": [
-        "12:13"
-       ]
-      }
-     ]
-    },
-    {
-     "name": "783 Jablunkov",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Třinec, autobusová stanice",
-       "to": "Jablunkov, autobusová stanice",
-       "notvia": [
-        "Bukovec, škola",
-        "Jablunkov, točna Písečná"
-       ],
-       "at": [
-        "12:05"
-       ],
-       "stops": [
-        "Třinec, autobusová stanice",
-        "Třinec, Lyžbice, náměstíT.G.Masaryka",
-        "Vendryně, Na Černovském",
-        "Vendryně, Moržol",
-        "Bystřice, rozcestí Košařiska",
-        "Bystřice, závory",
-        "Hrádek",
-        "Hrádek, Harcov",
-        "Návsí, U Kluzů",
-        "Návsí, železniční stanice",
-        "Jablunkov, autobusová stanice"
-       ],
-       "rt": 25,
-       "road": "16:20"
-      },
-      {
-       "fr": "Jablunkov, autobusová stanice",
-       "to": "Třinec, autobusová stanice",
-       "notvia": [
-        "Bukovec, škola",
-        "Jablunkov, točna Písečná"
-       ],
-       "at": [
-        "12:32"
+        "12:50"
        ]
       }
      ]
@@ -4627,7 +4640,7 @@
      ]
     }
    ],
-   "note": "Třinec – Jablunkov – Písek – Bukovec every hour; 783 Jablunkov: the short trips Třinec – Jablunkov. 783 Návsí and 783 Písečná: from the Návsí station to Bukovec and to Písečná, about half an hour apart. 783 Ski areál: one bus, from Bukovec by Hraniční přechod to Třinec, to the Ski areál and back to Jablunkov. Without a change of bus, the real 14:05 and 16:20 from Třinec come from Místek as 752, the 17:35 from Havířov as 732, and the 11:57, 12:57 and 19:02 from Jablunkov run on as 732 to Havířov; here change at Třinec."
+   "note": "Třinec – Jablunkov – Písek – Bukovec every hour. The short trips Třinec – Jablunkov are on 732 + 783, which runs on from Třinec as 732 to Havířov without a change of bus, every hour; in reality the 11:57, 12:57 and 19:02 from Jablunkov and the 16:27 from Havířov do so (card 732). 783 Návsí and 783 Písečná: from the Návsí station to Bukovec and to Písečná. 783 Ski areál: one bus, from Bukovec by Hraniční přechod to Třinec, to the Ski areál and back to Jablunkov. The real 14:05 and 16:20 from Třinec come from Místek as 752 without a change of bus; here change at Třinec."
   },
   "784": {
    "core": [],
@@ -5122,7 +5135,7 @@
      ]
     }
    ],
-   "note": "Ostrava – Metylovice – Frenštát, and 985 Rožnov on to Rožnov. The real buses leave Ostrava every 30 at 14:33–16:03 and seldom otherwise. The real 14:42 from Frenštát comes from Kunčice pod Ondřejníkem as 651 without a change of bus; here change at Frenštát."
+   "note": "Ostrava – Metylovice – Frenštát, and 985 Rožnov on to Rožnov. The real buses leave Ostrava every 30 at 14:33–16:03 and seldom otherwise. The 14:42 from Frenštát comes through from Kunčice pod Ondřejníkem as 651, and the 16:03 from Ostrava is the same bus back: both are on card 651 of Novojičínsko."
   }
  },
  "towns": [

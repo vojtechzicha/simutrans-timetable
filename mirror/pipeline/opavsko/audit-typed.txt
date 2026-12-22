@@ -134,22 +134,21 @@
     near    16:25 Opava, Bílovecká TQM > Kobeřice, autobusová stanice [902252/37] 10 min from 252 + 255 16:35
     near    17:25 Opava, Bílovecká TQM > Kobeřice, autobusová stanice [902252/39] 8 min from 252 17:17
     near    19:45 Kobeřice, autobusová stanice > Opava, Bílovecká TQM [902252/44] 10 min from 252 19:35
-253: real 10/10 typed 12/12
-    LESS back real 5 typed 4: Oldřišov, U Hřiště, Oldřišov, U Kříže, Oldřišov, lihovar
+253: real 10/10 typed 14/14
     LESS out real 1 typed 0: Chlebičov, hor.konec, Chlebičov, rozcestí, Chlebičov, točna, Služovice, Vrbka, točna
-    LESS out real 7 typed 4: Oldřišov, U Hřiště, Oldřišov, U Kříže, Oldřišov, lihovar
-    LESS out real 5 typed 4: Služovice, škola
+    LESS out real 7 typed 6: Oldřišov, U Hřiště, Oldřišov, U Kříže, Oldřišov, lihovar
+    NO SLOT 12:15 Opava, Bílovecká TQM > Kobeřice, autobusová stanice 12:47 [902253/21]
     NO SLOT 12:50 Kobeřice, autobusová stanice > Opava, Bílovecká TQM 13:22 [902253/30]
+    NO SLOT 12:50 Služovice, Vrbka, točna > Opava, Bílovecká TQM 13:21 [902253/32]
     NO SLOT 13:50 Opava, Bílovecká TQM > Kobeřice, autobusová stanice 14:36 [902253/27]
     NO SLOT 14:50 Kobeřice, autobusová stanice > Opava, Bílovecká TQM 15:22 [902253/38]
     NO SLOT 15:20 Opava, Bílovecká TQM > Služovice, Vrbka, točna 15:51 [902253/33]
-    NO SLOT 16:30 Služovice, Vrbka, točna > Opava, Bílovecká TQM 17:01 [902253/46]
-    NO SLOT 17:10 Opava, Bílovecká TQM > Služovice, Vrbka, točna 17:41 [902253/39]
     NO SLOT 17:55 Kobeřice, autobusová stanice > Opava, Bílovecká TQM 18:27 [902253/50]
     NO SLOT 18:05 Služovice, Vrbka, točna > Opava, Bílovecká TQM 18:36 [902253/52]
-    near    12:15 Opava, Bílovecká TQM > Kobeřice, autobusová stanice [902253/21] 5 min from 253 Vrbka 12:20
-    near    12:50 Služovice, Vrbka, točna > Opava, Bílovecká TQM [902253/32] 10 min from 253 Vrbka 13:00
     near    13:20 Opava, Bílovecká TQM > Kobeřice, autobusová stanice [902253/25] 10 min from 253 13:30
+    near    15:00 Služovice, Vrbka, točna > Opava, Bílovecká TQM [902253/40] 4 min from 253 Vrbka 15:04
+    near    16:30 Služovice, Vrbka, točna > Opava, Bílovecká TQM [902253/46] 6 min from 253 Vrbka 16:24
+    near    17:10 Opava, Bílovecká TQM > Služovice, Vrbka, točna [902253/39] 10 min from 253 Vrbka 17:00
     near    17:20 Opava, Bílovecká TQM > Kobeřice, autobusová stanice [902253/41] 10 min from 253 17:30
 254: real 8/5 typed 9/9
     NO SLOT 12:08 Opava, Bílovecká TQM > Bolatice, Borová, Bělská 12:46 [902254/11]
@@ -394,9 +393,9 @@
 [238 + 235] every 480, 2 rows x 1, need 1, waits [[17], [387]]
     Vítkov, autobusová stanice > Odry, autobusová stanice (41): 14:12
     Odry, autobusová stanice > Vítkov, autobusová stanice (35): 15:10
-[240] every 80, 2 rows x 1, need 2, waits [[4], [37]]
+[240] every 80, 2 rows x 1, need 2, waits [[7], [34]]
     Opava, Bílovecká TQM > Vítkov, autobusová stanice (61): 12:05(-) 13:25 14:45(=6:44) 16:05(-) 17:25(-) 18:45(-)
-    Vítkov, autobusová stanice > Opava, Bílovecká TQM (58): 13:10(-) 14:30 15:50 17:10(-) 18:30(-) 19:50(-)
+    Vítkov, autobusová stanice > Opava, Bílovecká TQM (58): 13:13(-) 14:33 15:53 17:13(-) 18:33(-) 19:53(-)
 [240 + 233] every 480, 2 rows x 1, need 1, waits [[170], [154]]
     Opava, Bílovecká TQM > Vítkov, autobusová stanice (81): 14:24
     Vítkov, autobusová stanice > Opava, Bílovecká TQM (75): 18:35
@@ -486,9 +485,9 @@
 [253] every 60, 2 rows x 1, need 2, waits [[11], [38]]
     Opava, Bílovecká TQM > Kobeřice, autobusová stanice (39): 12:30(-) 13:30 14:30 15:30 16:30(-) 17:30 18:30 19:30(-)
     Kobeřice, autobusová stanice > Opava, Bílovecká TQM (32): 12:20(-) 13:20(-) 14:20 15:20 16:20 17:20(=9:20) 18:20(-) 19:20(-)
-[253 Vrbka] every 120, 2 rows x 1, need 1, waits [[3], [49]]
-    Opava, Bílovecká TQM > Služovice, Vrbka, točna (37): 12:20 14:20 16:20(=8:20) 18:20(-)
-    Služovice, Vrbka, točna > Opava, Bílovecká TQM (31): 13:00 15:00 17:00(-) 19:00(-)
+[253 Vrbka] every 80, 2 rows x 1, need 1, waits [[7], [5]]
+    Opava, Bílovecká TQM > Služovice, Vrbka, točna (37): 13:00(-) 14:20 15:40(-) 17:00 18:20(-) 19:40(-)
+    Služovice, Vrbka, točna > Opava, Bílovecká TQM (31): 12:24(-) 13:44(-) 15:04 16:24 17:44(-) 19:04(-)
 [254] every 60, 2 rows x 1, need 2, waits [[15], [11]]
     Opava, Bílovecká TQM > Chuchelná, rehabilitační ústav (47): 12:28(-) 13:28(-) 14:28 15:28 16:28 17:28(-) 18:28 19:28(-)
     Chuchelná, rehabilitační ústav > Opava, Bílovecká TQM (47): 12:30 13:30(=5:39) 14:30 15:30 16:30 17:30 18:30(-) 19:30(=11:30)

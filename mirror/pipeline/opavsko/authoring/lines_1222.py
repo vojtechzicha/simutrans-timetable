@@ -74,7 +74,7 @@ LINES = {
          X('238 + 235', R(V, OD, '14:12', road='12:57'), R(OD, KLO, '15:10'), ON(KLO, V, '235')), core=[V, KLO, OD],
     note='Vítkov – Jakubčovice – Odry. Simplified: every 90 minutes with one bus, always by Klokočůvek, where about half the real buses go. '
          'The 15:10 from Odry runs on at Klokočůvek as 235 to Vítkov without a change (238 + 235); the bus for it is the one that stops at Loučky, škola and u mostu.'),
-'240': L(X('240', R(O, V, '12:05', road='14:06'), R(V, O, '13:10', road='15:16'), every=80),
+'240': L(X('240', R(O, V, '12:05', road='14:06'), R(V, O, '13:13', road='15:16'), every=80),
          X('240 + 233', R(O, MEL, '14:24'), ON(MEL, V, '233'), R(V, MEL, '18:35', line='233'), ON(MEL, O, '240')),
          X('245 + 240 + 233', R(O, ZIM, '18:23', line='245'), ON(ZIM, MEL, '240'), ON(MEL, V, '233'), R(V, O, '17:22')), core=[O, MEL, V],
     note='Opava – Hradec – Melč – Vítkov. Simplified: every 80 minutes, all the way; the real buses run at uneven times, and one afternoon trip each way turns at Domoradovice. Some buses change number on the way without a change of bus: '
@@ -127,8 +127,8 @@ LINES = {
     note='Opava – Kravaře – Štěpánkovice – Kobeřice. Through the day buses run on at Kobeřice as 255 without a change: to Chuchelná (252 + 255, simplified to every 2 hours) or to Třebom, one afternoon trip each way (252 + 255 Třebom). '
          'The other buses end at Kobeřice or Štěpánkovice: 252, simplified to every 90 minutes with one bus, all to Kobeřice.'),
 '253': L(X('253', R(O, KOB, '14:30', road='14:30'), R(KOB, O, '14:20', road='15:20'), every=60),
-         X('253 Vrbka', R(O, VRB, '14:20', road='14:20'), R(VRB, O, '15:00', road='15:00'), every=120), core=[O, KOB, VRB],
-    note='Opava – Oldřišov – Hněvošice – Kobeřice, and 253 Vrbka to Služovice, Vrbka. Simplified: Kobeřice every hour, Vrbka every 2 hours with one bus; the real buses run at uneven times.'),
+         X('253 Vrbka', R(O, VRB, '14:20', road='14:20'), R(VRB, O, '15:04', road='15:00'), every=80), core=[O, KOB, VRB],
+    note='Opava – Oldřišov – Hněvošice – Kobeřice, and 253 Vrbka to Služovice, Vrbka. Simplified: Kobeřice every hour, Vrbka every 80 minutes with one bus; the real buses run at uneven times.'),
 '254': L(X('254', R(O, CHU, '14:28', road='16:28'), R(CHU, O, '14:30'), every=60), core=[O, BOR, CHU],
     note='Opava – Kravaře – Bolatice – Chuchelná. Simplified: every hour, all the way; some real buses turn at Bolatice, Borová. The real 14:38 from Opava runs on at Chuchelná at 15:31 as 292 to Bělá without a change; '
          'both are departures of the lines as they stand (254 at 14:28, 292 Strahovice through Chuchelná at 15:40). The 14:40 from Bolatice to Strahovice is on 281 (281 + 254).'),

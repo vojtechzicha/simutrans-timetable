@@ -106,7 +106,8 @@ def build():
                 ('Lipové', 'Frýdlant n.Ost., železniční stanice', 'empty', dict(lines=['340+351'], rt=30))),
          sim(L, '340', 480, ('Místek, Anenská', 'Frýdlant n.Ost., železniční stanice', '13:03 14:20', dict(notvia=['Náměstí Republiky'])), ('Frýdlant n.Ost., železniční stanice', 'Místek, Anenská', '14:26 15:06', dict(notvia=['Náměstí Republiky']))))
     L = '341'
-    line(L, sim(L, '341', 90, ('Frýdlant n.Ost., železniční stanice', 'Janovice, konečná', '12:04'), ('Janovice, konečná', 'Frýdlant n.Ost., železniční stanice', '12:30')))
+    line(L, sim(L, '341 + 346', 90, ('Frýdlant n.Ost., železniční stanice', 'Janovice, konečná', '12:04'),
+                ('Janovice, konečná', 'Frýdlant n.Ost., železniční stanice', '12:30', dict(lines=['341+346', '341'], rt=48, parts=[('341', 'Janovice, konečná', 'Frýdlant n.Ost., zahradnictví', '12:30'), ('346', 'Frýdlant n.Ost., zahradnictví', 'Frýdlant n.Ost., železniční stanice', '12:47')]))))
     L = '342'
     line(L, sim(L, '342', 480, ('železniční stanice', 'Kozlovice, střed', '12:20 14:45 16:25'), ('Kozlovice, střed', 'železniční stanice', '13:44 15:19 16:49')))
     L = '343'
@@ -117,7 +118,7 @@ def build():
     L = '345'
     line(L, sim(L, '345', 80, ('železniční stanice', 'parkoviště', '13:15'), ('parkoviště', 'železniční stanice', '12:15')))
     L = '346'
-    line(L, sim(L, '346', 90, ('železniční stanice', 'železniční stanice', '12:56', dict(road='17:20')), ('železniční stanice', 'železniční stanice', '13:50', dict(road='13:50'))))
+    line(L, sim(L, '346 Paseky', 480, ('železniční stanice', 'železniční stanice', '13:50 15:24', dict(road='13:50'))))
     L = '347'
     line(L, sim(L, '347', 60, ('železniční stanice', 'Palkovice, transformátor', '12:30', dict(k='Tomis parkoviště')), ('Palkovice, transformátor', 'železniční stanice', '12:57')))
     L = '348'
@@ -214,7 +215,8 @@ def build():
          sim(L, '731 Darkov', 480, ('Svibice, Slovenská', 'Důl Darkov', '12:35'), ('Důl Darkov', 'Svibice, Slovenská', '14:09')))
     L = '732'
     HV = 'Havířov, Město, železniční stanice'
-    line(L, sim(L, '732', 30, (TR, HV, '12:05'), (HV, TR, '12:27')))
+    line(L, sim(L, '732 + 783', 60, (HV, 'Jablunkov, autobusová stanice', '12:27', dict(lines=['732+783'])), ('Jablunkov, autobusová stanice', HV, '12:32', dict(lines=['783+732'], rt=88))),
+         sim(L, '732', 60, (TR, HV, '12:35'), (HV, TR, '12:57')))
     L = '733'
     line(L, sim(L, '733', 60, (CT, 'U Stonávky', '12:31'), ('U Stonávky', CT, '12:54')))
     L = '734'
@@ -289,8 +291,7 @@ def build():
     L = '783'
     line(L, sim(L, '783', 60, (TR, 'Bukovec, škola', '12:13', dict(road='15:13')), ('Bukovec, škola', TR, '12:32', dict(notvia=['Hraniční přechod']))),
          sim(L, '783 Návsí', 60, (NV, 'Bukovec, škola', '12:05'), ('Bukovec, škola', NV, '12:37')),
-         sim(L, '783 Písečná', 60, (NV, 'točna Písečná', '12:30'), ('točna Písečná', NV, '12:13')),
-         sim(L, '783 Jablunkov', 60, (TR, JB, '12:05', dict(notvia=['Bukovec, škola', 'točna Písečná'], road='16:20')), (JB, TR, '12:32', dict(notvia=['Bukovec, škola', 'točna Písečná']))),
+         sim(L, '783 Písečná', 60, (NV, 'točna Písečná', '12:30'), ('točna Písečná', NV, '12:50')),
          sim(L, '783 Ski areál', 480, ('Bukovec, škola', TR, '13:00', dict(via=['Hraniční přechod'])), (TR, 'Ski areál - Kempaland', '14:00', dict(notvia=['Bukovec, škola'])),
                 ('Ski areál - Kempaland', JB, '15:05', dict(notvia=['Bukovec, škola'])), (JB, 'Bukovec, škola', 'empty', dict(rt=15))))
     L = '784'

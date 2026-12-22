@@ -18,7 +18,7 @@ Long distance referenced: RJ Opava.
   R61 and S19 meet at Krnov at 4 and 6 min (:13 → :17, :38 → :44); one unit round would need 3 trains instead of 4. No evidence, so apart. 2026: Sp 1614 a CityElefant 471 (it came from Český Těšín and ended at Opava), Os 3524 an 814.
 - **Line 900140 (JDF, 13 Dec 2026 – 11 Dec 2027): ČD Bus a.s.**, 100 trips: `data/raw/nad140/900140_2026-12-22.json`. The minutes are those of the ČD works timetable cz-k317-2027vyluka01.
   The Kouty shuttle runs on workdays 5:40 – 15:09 (3 – 4 trips each way after 12:00), so it has a card. Bus rule: typed a minute earlier at the ends (2 Dec: the real minute).
-- **S11 track is complete to Hlučín** (save track layout), so nothing has to be built for after the works.
+- **S11 track is complete to Hlučín** (save track layout), so no line has to be built for after the works. **But Opava východ needs a sixth track then:** S11 stands there :10 – :40 every hour, and all five are taken in that time (S2 3, S10 long 5, S13 short 5, R27 and R61 on 2 and 4 at S:19 – :28 and L:32 – :41).
 - The shared rail builder and `kraj/build.py` call the buses "trains needed" on these three cards.
 - **The buses' vehicles** (seznam-autobusu.cz, read in Chrome on 22 Dec 2026): the records are under line "ND ČD" of the ČR page (`/vypravenost/cr/vypis?linka=ND ČD&datum=<day>`), not under 900140, 140 or
   S11 (all empty). Every workday 28 Sep – 22 Dec 2026 read; the last with this service is 25 Nov 2026 (observer ezolandCZ), so none since the new timetable of 13 Dec. Courses 1, 2, 3 = Opava – Hlučín and

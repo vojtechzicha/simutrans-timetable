@@ -3809,12 +3809,12 @@
    ],
    "1": [
     {
-     "t": "12:35",
+     "t": "12:36",
      "other": null
     },
     {
-     "t": "13:15",
-     "off": 1,
+     "t": "13:16",
+     "off": 0,
      "line": "697",
      "dep": "14:03",
      "fr": "Hodslavice, rod.dům Fr.Palackého",
@@ -3826,43 +3826,43 @@
      "also": []
     },
     {
-     "t": "13:55",
+     "t": "13:56",
      "other": null
     },
     {
-     "t": "14:35",
+     "t": "14:36",
      "other": null
     },
     {
-     "t": "15:15",
+     "t": "15:16",
      "other": null
     },
     {
-     "t": "15:55",
+     "t": "15:56",
      "other": null
     },
     {
-     "t": "16:35",
+     "t": "16:36",
      "other": null
     },
     {
-     "t": "17:15",
+     "t": "17:16",
      "other": null
     },
     {
-     "t": "17:55",
+     "t": "17:56",
      "other": null
     },
     {
-     "t": "18:35",
+     "t": "18:36",
      "other": null
     },
     {
-     "t": "19:15",
+     "t": "19:16",
      "other": null
     },
     {
-     "t": "19:55",
+     "t": "19:56",
      "other": null
     }
    ]
@@ -3998,28 +3998,19 @@
   "621 Ostrava": {
    "0": [
     {
-     "t": "12:37",
+     "t": "12:47",
      "other": null
     },
     {
-     "t": "14:37",
+     "t": "14:47",
      "other": null
     },
     {
-     "t": "16:37",
-     "off": 0,
-     "line": "621",
-     "dep": "16:37",
-     "fr": "Nový Jičín, autobusové nádraží",
-     "to": "Ostrava, Mor.Ostrava, Náměstí Republiky",
-     "starts": null,
-     "ends": null,
-     "beyond": null,
-     "before": null,
-     "also": []
+     "t": "16:47",
+     "other": null
     },
     {
-     "t": "18:37",
+     "t": "18:47",
      "other": null
     }
    ],
@@ -4125,57 +4116,14 @@
     }
    ]
   },
-  "927": {
+  "621 + 927": {
    "0": [
     {
-     "t": "15:44",
-     "off": 0,
-     "line": "927",
-     "dep": "16:01",
-     "fr": "Nový Jičín, autobusové nádraží",
-     "to": "Hranice, autobusová stanice",
-     "starts": "Nový Jičín, autobusové nádraží",
-     "ends": null,
-     "beyond": null,
-     "before": null,
-     "also": []
-    },
-    {
-     "t": "18:14",
-     "off": 0,
-     "line": "927",
-     "dep": "18:14",
-     "fr": "Příbor, u škol",
-     "to": "Hranice, autobusová stanice",
-     "starts": null,
-     "ends": null,
-     "beyond": null,
-     "before": null,
-     "also": []
+     "t": "12:20",
+     "other": null
     }
    ],
    "1": [
-    {
-     "t": "12:00",
-     "other": "20:00"
-    },
-    {
-     "t": "17:00",
-     "off": 0,
-     "line": "927",
-     "dep": "17:00",
-     "fr": "Hranice, autobusová stanice",
-     "to": "Kopřivnice, železniční stanice",
-     "starts": null,
-     "ends": null,
-     "beyond": null,
-     "before": null,
-     "also": []
-    }
-   ]
-  },
-  "927 Polom": {
-   "0": [
     {
      "t": "13:01",
      "off": 0,
@@ -4190,7 +4138,7 @@
      "also": []
     }
    ],
-   "1": [
+   "2": [
     {
      "t": "13:54",
      "off": 0,
@@ -4203,6 +4151,71 @@
      "beyond": null,
      "before": null,
      "also": []
+    }
+   ],
+   "3": [
+    {
+     "t": "14:35",
+     "other": null
+    }
+   ]
+  },
+  "621 + 927 Kopřivnice": {
+   "0": [
+    {
+     "t": "14:38",
+     "other": null
+    }
+   ],
+   "1": [
+    {
+     "t": "16:01",
+     "off": 0,
+     "line": "927",
+     "dep": "16:01",
+     "fr": "Nový Jičín, autobusové nádraží",
+     "to": "Hranice, autobusová stanice",
+     "starts": null,
+     "ends": null,
+     "beyond": null,
+     "before": null,
+     "also": []
+    }
+   ],
+   "2": [
+    {
+     "t": "17:00",
+     "off": 0,
+     "line": "927",
+     "dep": "17:00",
+     "fr": "Hranice, autobusová stanice",
+     "to": "Kopřivnice, železniční stanice",
+     "starts": null,
+     "ends": null,
+     "beyond": null,
+     "before": null,
+     "also": []
+    }
+   ],
+   "3": [
+    {
+     "t": "18:05",
+     "off": 0,
+     "line": "927",
+     "dep": "18:14",
+     "fr": "Příbor, u škol",
+     "to": "Hranice, autobusová stanice",
+     "starts": "Příbor, u škol",
+     "ends": null,
+     "beyond": null,
+     "before": null,
+     "also": []
+    }
+   ],
+   "4": [
+    {
+     "t": "12:00",
+     "other": "20:00"
     }
    ]
   },
@@ -7410,7 +7423,7 @@
     }
    ]
   },
-  "651": {
+  "651 + 985": {
    "0": [
     {
      "t": "12:20",
@@ -7433,6 +7446,36 @@
      "line": "651",
      "dep": "14:22",
      "fr": "Kunčice p.Ondřejníkem, točna",
+     "to": "Frenštát p.Radh., u škol",
+     "starts": null,
+     "ends": null,
+     "beyond": null,
+     "before": null,
+     "also": []
+    }
+   ],
+   "2": [
+    {
+     "t": "14:42",
+     "off": 0,
+     "line": "985",
+     "dep": "14:42",
+     "fr": "Frenštát p.Radh., u škol",
+     "to": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+     "starts": null,
+     "ends": null,
+     "beyond": null,
+     "before": null,
+     "also": []
+    }
+   ],
+   "3": [
+    {
+     "t": "16:03",
+     "off": 0,
+     "line": "985",
+     "dep": "16:03",
+     "fr": "Ostrava, Mor.Ostrava, Náměstí Republiky",
      "to": "Frenštát p.Radh., u škol",
      "starts": null,
      "ends": null,
@@ -9316,8 +9359,8 @@
     10
    ],
    "typed": [
-    13,
-    15
+    14,
+    17
    ],
    "frm": [
     "Nový Jičín, autobusové nádraží",
@@ -9333,6 +9376,11 @@
      "dep": "15:42",
      "fr": "Nový Jičín, autobusové nádraží",
      "to": "Frýdek-Místek, Frýdek, autobusové nádraží"
+    },
+    {
+     "dep": "16:37",
+     "fr": "Nový Jičín, autobusové nádraží",
+     "to": "Ostrava, Mor.Ostrava, Náměstí Republiky"
     },
     {
      "dep": "17:10",
@@ -12676,9 +12724,9 @@
  ],
  "total": {
   "real": 793,
-  "typed": 982,
-  "without": 386,
-  "empty": 576
+  "typed": 985,
+  "without": 387,
+  "empty": 580
  },
  "fewer": {
   "Fulnek, Pohořílky, střed": [

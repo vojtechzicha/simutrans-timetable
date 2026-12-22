@@ -60,8 +60,8 @@ LINES = [
             BUS_EVERY,
             'From 19:26 the buses towards Opava leave Hlučín 4 min later; one early bus starts at Dolní Benešov (6:55).',
             'Turns: 54 min at Hlučín, 30 min at Opava.',
-            'Vehicles: 3 buses of ČD Bus, all seen on Opava – Hlučín in November 2026. 7B3 9519 and 7B5 3457: Irisbus Crossway LE 12,8M, white with blue, ≈ Praha-Crossway_LE_12_8M-bila. '
-            '9B5 5077: Irisbus Crossway LE 12M, white with blue, ≈ MHDSpindleruvMlyn-Irisbus_Crossway_LE_12M-bila. ≈ = the same type in plain white; the white with blue has no object yet.',
+            'Vehicles: 3 buses of ČD Bus, all seen on Opava – Hlučín in November 2026. 7B3 9519 and 7B5 3457: Irisbus Crossway LE 12,8M, white with blue, CDBus-Irisbus_Crossway_LE_12_8M-cdbusbilomodra. '
+            '9B5 5077: Irisbus Crossway LE 12M, white with blue, CDBus-Irisbus_Crossway_LE_12M-cdbusbilomodra.',
         ],
         'game': {'new': 'a new bus line; every stop is there.', 'type_it': True},
     },
@@ -75,8 +75,7 @@ LINES = [
             BUS_EVERY,
             'From 19:31 the real buses run only Kravaře, Nádražní – Chuchelná.',
             'Turns: 9 min at Chuchelná, 30 min at Opava.',
-            'Vehicles: 2 buses of ČD Bus, both seen on Opava – Chuchelná on 25 November 2026. 7B3 9804 (white with blue) and 7B5 3460 (multi-coloured): Irisbus Crossway LE 12,8M, ≈ Praha-Crossway_LE_12_8M-bila. '
-            '≈ = the same type in plain white; the two paints have no object yet.',
+            'Vehicles: 2 buses of ČD Bus, both seen on Opava – Chuchelná on 25 November 2026. 7B3 9804 (white with blue) and 7B5 3460 (in an advert, shown in the same white with blue): Irisbus Crossway LE 12,8M, CDBus-Irisbus_Crossway_LE_12_8M-cdbusbilomodra.',
         ],
         'game': {'new': 'a new bus line; every stop is there.', 'type_it': True},
     },
@@ -89,17 +88,19 @@ LINES = [
             'The short bus of the same line on workdays from 5:40 to 15:09: Kravaře, Nádražní at :04 to Kravaře, Kouty, kult.dům, and back at :40, between the S11 buses.',
             BUS_EVERY,
             'After 15:09 it has no real trips.',
-            'Vehicles: 1 bus of ČD Bus, chosen, not recorded: no record names the bus of this shuttle. 9B5 6033, SOR C 12, white with blue, ≈ IDSJMK-SOR_C_12-bila; it was seen on Opava – Hlučín on 25 November 2026. '
-            '≈ = the same type in plain white; the white with blue has no object yet.',
+            'Vehicles: 1 bus of ČD Bus, chosen, not recorded: no record names the bus of this shuttle. 9B5 6033, SOR C 12, white with blue, CDBus-SOR_C_12-cdbusbilomodra; it was seen on Opava – Hlučín on 25 November 2026.',
         ],
         'game': {'new': 'a new bus line; every stop is there.', 'type_it': True},
     },
     {
         'id': 'o-s11', 'name': 'S11', 'area': A_T, 'svc': '8011', 'every': 60, 'temporary': 'after the works', 'terminal': [OP, HL],
-        'rep_out': '13423', 'rep_in': '13422', 'tracks': {('Kozmice', HL): '1', (HL, 'Kozmice'): '2'},
+        'rep_out': '13423', 'rep_in': '13422', 'tracks': {(OP, 'Opava zastávka'): 'to build', ('Kozmice', HL): '1', (HL, 'Kozmice'): '2'},
         'wait_points': {},
-        'notes': [WORKS, 'Every hour from Opava východ at :40 and from Hlučín at :29.', 'Vehicles: ČD; the type is not known (your Os317/1 has no train).'],
-        'game': {'new': 'your Os317/1 [S11] is a placeholder without times or trains that ends at a waypoint past Kozmice. After the works add Hlučín: the track and the station are there.', 'type_it': True},
+        'notes': [WORKS, 'Every hour from Opava východ at :40 and from Hlučín at :29.',
+                  'It needs a track of its own at Opava východ, where it stands from :10 to :40, and none of the five is free then: S2 stands on 3 (:15 – :43), S10 on the long 5 (L:05 – S:55), S13 on the short 5 (:21 – :39), '
+                  'and R27 and R61 pass on 2 and 4 (S:19 – :28, L:32 – :41). So build a sixth one before these trains come back.',
+                  'Vehicles: ČD; the type is not known (your Os317/1 has no train).'],
+        'game': {'new': 'your Os317/1 [S11] is a placeholder without times or trains that ends at a waypoint past Kozmice. After the works add Hlučín: the track and the station are there. To build: a sixth track at Opava východ.', 'type_it': True},
     },
     {
         'id': 'o-s12', 'name': 'S12', 'area': A_T, 'svc': '8012', 'every': 60, 'min_turn': 5, 'temporary': 'after the works', 'terminal': [KV, CU],

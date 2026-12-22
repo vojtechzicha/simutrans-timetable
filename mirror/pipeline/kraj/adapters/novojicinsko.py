@@ -50,7 +50,8 @@ def fit(y, k, g):
     else:
         if len(real) == len(v): out.append('a real bus' if len(v) == 1 else 'all real buses')
         for x in v:
-            if 'dep' not in x: small.append(f'{x["t"]}: no afternoon bus' + (f', the time of the {x["other"]} bus' if x['other'] else ''))
+            if 'dep' not in x and (say := next(z for z in D()['CF']['lines'][y['card']]['sim'] if z['name'] == y['name'])['legs'][k].get('say')): small.append(f'{x["t"]}: {say}')
+            elif 'dep' not in x: small.append(f'{x["t"]}: no afternoon bus' + (f', the time of the {x["other"]} bus' if x['other'] else ''))
     for x in real:
         b = []
         if x['starts'] and x['starts'] != x['ends']: b.append(f'starts at {short(x["starts"])} at {x["dep"]}')
@@ -141,7 +142,7 @@ def card(cid, opt, spec, group):
     s = simplified(L, x)
     if s: body += f'<p class="lnote">{s}</p>'
     for y in x['sim']:
-        ends = collections.OrderedDict()
+        y['card'] = L; ends = collections.OrderedDict()
         for k, v in y['waits'].items(): ends.setdefault(short(re.sub(r' \(\d+\)$', '', k)), []).extend(v)
         waits = '; '.join(f'{E(k)} {", ".join(str(z) for z in v)} min' for k, v in ends.items() if any(v))
         body += (f'<div class="sched"><h4>Simutrans line {E(y["name"])} · every {y["every"]} min · {plural(y["need"])}</h4>' + (f'<p class="lnote">{E(y["why"])}</p>' if y.get('why') else '')

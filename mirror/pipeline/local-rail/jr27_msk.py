@@ -542,7 +542,7 @@ def changes(x, lid):
             blk.append((first + k) % len(seq))
             k += 1
         items.append(f"after entry {num(last)} ({_short(last['stop'])}) add: " + ' – '.join(_words(seq[z], iv, tr[z]) for z in blk))
-    leave, auto = [], []
+    leave = []
     for i, q in enumerate(seq):
         if i not in pr:
             continue
@@ -559,14 +559,13 @@ def changes(x, lid):
             c.append(f"stop type {TYPE[r['stop_type']]} → {TYPE[q['type']]}")
         if q['track'] and _spot_of(r) != tr[i]:
             c.append(f"track {r['platform']} → {tr[i]}")
+        w = r['departure_window_min']
+        if new and old and not leave_of(iv) and w and int(w) != iv // 2:  # automatic is half the gap
+            c.append(f'Leave up to {w} → automatic')
         if c:
             items.append(f"entry {num(r)}, {q['stop']} ({q['dir']}): " + ', '.join(c))
         if new and leave_of(iv) and (r['departure_window_min'] or '') != leave_of(iv):
             leave.append((q['stop'], r['departure_window_min'] if old and r['departure_window_min'] else 'automatic'))
-        if new and not leave_of(iv) and old and old[0] > iv and r['departure_window_min'] and int(r['departure_window_min']) != iv // 2:  # automatic = half the gap
-            auto.append((q['stop'], r['departure_window_min']))
-    if auto:
-        items.append('Leave up to: automatic at ' + ', '.join(n for n, _ in auto) + f' (now {", ".join(dict.fromkeys(o for _, o in auto))})')
     if leave:
         nt = sum(1 for i, q in enumerate(seq) if q['e'] and i in pr)
         by = collections.OrderedDict()

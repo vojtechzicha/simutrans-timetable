@@ -51,6 +51,10 @@ Inside 366 + 365 + 465 the turn at Vidíkov (13:21 → 13:35) is a switching one
 365 → 369 (11:50, 17:50), 365 → 366 (13:40), 366 → 369 (13:20, 16:58), 366 → 443 (18:58), 369 → 367 (14:45, 17:30), 369 → 368 (15:40), 369 → 365 (16:30), 369 → 465
 (18:30), 465 → 369 (16:06), 465 → 366 (12:29). Each trip has a slot of its own in its line's rows; typed as lines of their own they took nine buses more and typed most trips twice.
 
+**366 + 443 as one hourly line** (both every 60, both at Podlesí) was tried and left apart. The link is a single one, 18:58 → 19:46, and no 443 runs on as 366, in the timetable or on the live map of 20 Oct
+and 22 Dec. With the usual running times the round takes 3 buses instead of 4, but with a 3-minute wait at Podlesí: the longest real 366 (50 minutes to Těšínská, 52 to the bus station) comes in after the 443 has left,
+and it is 4 buses again. Three buses would hold only with 366 moved by 3 minutes. Of the eight joined trips 12:00–20:00 three are within 10 minutes of a real bus in both halves.
+
 ## Spacing on shared roads
 `../audit/spacing_check.py` over all the sheets of the kraj (`--all`), and by hand for 369 / 442 + 441, 582 / 583 + 441, 535 / 546 and 581 / 514 / 519 (mean wait 12:00–20:00):
 - **409** ran at the minutes of 403 over its whole road and has no stop or end of its own. The real 409 fills the hourly 403 of the evening up to every 30 minutes, which 403 does here
@@ -98,9 +102,17 @@ the other LOST trips are interval lines within 30 minutes. SWITCH: the lines abo
 
 ## Vehicles
 Every Simutrans line has its buses from the kraj-wide handout `../registers/MSK/2026-12-22/roster.json` (live map of 22 Dec, then the poll of 20 Oct, then free buses of the garage).
-`../kraj/hko_check.py` compares each line's buses on the page with the handout. No bus is carried from the October sheets any more. Every bus has its pak object. The two coaches of 107 are the recorded ones of autumn 2026.
+`../kraj/hko_check.py` compares each line's buses on the page with the handout. No bus is carried from the October sheets any more. Every bus has its pak object.
 
 ## Coaches
-107 (870107) has a card: every 180, two coaches. The real departures from Brno are 10:10, 12:40 and 15:42, gaps of 150 and 182 minutes, so three hours is the plain interval near them and
-only the 12:40 and 15:40 are real minutes. The other 16 coach lines are a list, "Coaches: to come", with their Czech stops, days, minutes and need (every 480 between the first and last Czech
-stop; days over 28 days from 14 Dec 2026). 910145 is out: its only timetable ended on 12 Dec 2026, in both exports.
+`../kraj/karvinsko_coaches.py`, on the model of the Brno coach cards: two rows between the first and the last Czech stop, every 480 at the real minutes of Tuesday 15 Dec 2026, the coaches counted from
+the round with at least 5 minutes at each end. 16 cards, 41 coaches. `../kraj/hko_check.py` counts values, need, stops, vehicles and objects again.
+- **Days:** a trip belongs to the day of its first Czech call, not of its first stop abroad. 075 runs from Ostrava on Monday, Tuesday, Thursday and Friday and from Plzeň on Tuesday, Wednesday, Friday and Saturday.
+- **107** (870107) runs every 180. The real departures from Brno are 10:10, 12:40 and 15:42, gaps of 150 and 182 minutes; at the real minutes it would need three coaches.
+- **316:** two coaches a day each way reach Ostrava; the other four each way on a Tuesday run Brno – Wien and stop in Czechia only at Brno, so they are not typed.
+- **No card:** 023 (no coach on a Tuesday), 145 (its only timetable ended on 12 Dec 2026, in both exports), 273 (its card is on Ostrava buses).
+- **Vehicles** (`../kraj/data/karvinsko_coaches.txt`, seznam-autobusu.cz read on 22 Dec 2026): 7 are recorded on their line (107 two, 109 three, 414 two, the last of them in 2024 and 2021), 12 are coaches
+  of the line's operator (TransTempo, NIKOLO, NIKOLO CZ), 22 are chosen. The register has no record at all of 033, 075, 112, 191, 249, 419, 447 and 510, and none that fits of 138, 167, 281, 287 and 316. The cards show the nearest
+  object the game has where the coach's own is missing.
+- **No coach is carded twice:** none of the 16 licences and none of the vehicles is on another page of the site or the working folder.
+- 109 and 316 have new timetables from 11 Jan 2027: the minutes between Czech stops are the same (109 leaves Ostrov at 15:50 instead of 15:48).
