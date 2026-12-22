@@ -28,7 +28,7 @@ The working folder is the source of truth for pipelines and data; this repo is t
 4. `python scripts/run.py --state <name>` (or the sheet's `build_*.py`). Stdlib-only Python; run from the pipeline folder.
 5. Compare the "What changes" table and schedules against the previous state. For a sheet already in the game: **rebase, fewest
    moves** (`04b_rebase.py`), not a fresh roster.
-6. Hand-review (bus sheets: every approximate row; coverage check; `audit/real_minutes.py`), then publish:
+6. Hand-review (bus sheets: every approximate row; coverage check; bunching scans), then publish:
    - `pnpm sync` here, check the report, commit, push → Vercel redeploys. That push **is** the publish: do it without asking.
    - No claude.ai artifacts (owner, 23 Nov 2026): never publish a sheet, report or anything else with the Artifact tool, and never
      link one from the site. Old artifact links inside sheets are rewritten to `/sheet/<slug>` by `pnpm sync` (it lists any it
@@ -89,7 +89,7 @@ Known refresh triggers:
 - [ ] Vehicle need sized from the suggested pattern; every line has vehicles (observed → other days → designed with real numbers).
 - [ ] Every vehicle shows numbers · depot / full type · length / pak core; spares marked "not needed"; every roster type used.
 - [ ] Approximate rows and owner choices listed in "To check" with the slower option.
-- [ ] Every typed row stands on a real departure minute of its line (`audit/real_minutes.py <sheets>`, each row it lists fixed or explained); no line is moved to fix bunching (bus); engineering works checked (rail); track ends respected (rail).
+- [ ] Bunching scan at shared termini, junctions and trunks (bus): only bunching that the real timetable does not have is a fault; engineering works checked (rail); track ends respected (rail).
 - [ ] Every train card has its Line number block, and `boards.py --audit` has no unexplained `??` line for the page (rail).
 - [ ] Sticky bar works at 390 px and 1400 px (fleet sheets).
 - [ ] In-game change list prepared for every built line that changed (`pnpm built --changed`; a sheet not recorded counts as all built).

@@ -366,15 +366,22 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - *When:* the full stop name already stands for another place on any page or in the save. Not every village that has a namesake somewhere.
   - *Which one:* a stop that is in the save keeps the name it has there. Otherwise the page made later marks its own; a published page changes only with its next version, never just for this.
   - *Not any more in new text:* `(okres …)` behind a name. Existing ones stay until their card changes anyway, because a changed name turns a built card amber.
-- **The real timetable is never moved (owner, 23 Dec 2026, for all sessions, trams and trolleybuses too).** "Plzeň moved tram from real timetable! Someone also moved 415 line off real timetable! It did it to fix bunching - but the bunching was in real timetable. The rule about bunching was to
-  help when you branch to not make the branch use the same slot, not to move the real timetable. If in reality buses move one after another, your timetable should show it."
-  - *Every offset is a real departure minute of that line* at that stop, the one most of its real trips share. No line is moved to space it from another line, to shorten a wait or to make a list of doubles shorter.
-  - *When the real minute doesn't fit the bus's round*, in this order (Coordinate, 23 Dec 2026, from this rule and "more buses as needed"): (1) another real departure of the same row that fits; (2) where the real vehicle itself turns in 0 or 1 minute, type the real minute with the real number of
-    vehicles, and the card says how short the turn is ("Leave up to" keeps a slot open for half the interval, so a vehicle a minute late still leaves at once; only the whole round has to fit into vehicles × interval); (3) one bus more. A made-up minute is never the answer, not even 1 to 3 minutes off. A way back that no real bus runs has no real minute: it follows from the round and the card says so.
-  - *The one use of spacing:* when WE type one real line as several Simutrans lines (branches, short runs, a long and a short form), they must not take the same slot. Each takes its own real minutes, so they interleave as the real trips do.
-  - *Typed lines together where the real ones are apart* means that an offset is not the usual real minute, or the interval is too coarse: look for the right real minute, never invent one. If no real minute parts them, leave them.
-  - `audit/spacing_check.py` and `double_check.py` only point to rows to read against the real departures. Their proposed shifts are not to be typed. `audit/real_minutes.py` lists rows that stand on no real minute.
-  - The rule of 22 Dec 2026 to move lines by the mean wait (946 beside 943, 614 beside 691) is withdrawn; lines moved by it go back to their real minutes.
+- **Bunching that is real stays (owner, 23 Dec 2026).** "Plzeň moved tram from real timetable! Someone also moved 415 line off real timetable! It did it to fix bunching - but the bunching was in real timetable. The rule about bunching was to help when you branch to not make the branch use the same
+  slot, not to move the real timetable. If in reality buses move one after another, your timetable should show it."
+  - *Meant:* a whole line is not moved away from another one when the real two run together. Count the real departures first (`audit/bunch_check.py`). A line that was moved so goes back to its real times (Plzeň trams 1 and 2).
+  - *Not meant (owner, the same night, after every line had been put under this rule):* "this was only when the full line was moved!! not to break exceptions, think about the intent, not the wording, don't break the carefully designed existing lines!!" Intervals, approximations, exceptions,
+    branches spaced on a shared road (Ostrava 56, 59), lines that only our typing had put together (614 / 691) and every built line stay as designed. No design is reworked, and no bus added, to put a row on an exact minute.
+  - `audit/real_minutes.py` and `audit/real_fit.py` are information for a new design, not a gate and not a list of faults.
+- **Spacing on a shared road (owner, 22 Dec 2026).** Lines on intervals that share a road must not leave together all afternoon when the real buses are spread out: 614 and 691, both every 60, left Fulnek for
+  Odry within 2 minutes of each other 8 times of 8, on a road with 12 real departures. Trip, stop and village counts don't show it. Choose the offsets of lines on one road together from the first
+  design, both directions at once.
+  - *Close is as bad as together (22 Dec 2026):* the check lists lines within 2 minutes of each other; 946 followed the neighbour kraj's 943 by 3 – 5 minutes all afternoon (wait 52 minutes, really 35; 30 after a move by 40 minutes). Run it once with a window of 6 minutes too,
+    over the kraj and its neighbours, and move a line where a road gains 3 minutes or more and none loses 3.
+  - *Measure the wait, not the doubles:* `audit/spacing_check.py <all designs of the kraj>` gives the mean wait of a passenger who comes at any minute 12:00–20:00, real against typed, with the real running
+    times, and tries every shift of a whole line. (`double_check.py` only counts departures within 2 minutes: moving a bus by 3 minutes mends that count and helps nobody.)
+  - *Move a line* when the wait gets clearly shorter (3 minutes or more) and isn't already shorter than the real one, at no extra bus and with turn-rounds of 2 min or more. Move the one whose minutes are already
+    bent. A line on its exact real minutes stays: that minute is usually a connection. Look at the line's every-480 through joins first, they may already hold the new minute.
+  - Of 35 such pairs in Jihomoravský one was worth moving, of 64 in Moravskoslezský six. Leave the rest.
 - **IDS JMK specifics (Jihomoravský kraj, 18 Dec 2026):**
   - *Through joins:* the IDS JMK GTFS (`kordis-jmk.cz/gtfs/gtfs.zip`; the 28 Sep feed is the one with trips) sets `block_id` on about
     14 % of trips, in pairs and threes: the linked trips are one bus with passengers staying on, so a through join as in PID. A trip's

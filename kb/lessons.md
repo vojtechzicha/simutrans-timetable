@@ -1055,9 +1055,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   also counts in two pieces and shows gaps that are none: use `share_check.py` first.
 - **Take a row's stop list from the usual trip.** Kněžpole lost line 185 because its row had the stops of the one trip that drives past the village where the other five stop.
 
-## 23 Dec — the real timetable is never moved
-- **The owner found trams 1 and 2 of Plzeň and line 415 off their real minutes, moved "to fix bunching".** "The bunching was in real timetable … If in reality buses move one after another, your timetable should show it." The rule of 22 December had turned a remark about shared slots into moving lines by the mean wait. It is withdrawn.
-- **A rule that improves a number (wait, doubles) can pull the page away from reality.** Measure every design against the real minutes last, after all other checks: `audit/real_minutes.py`. On its first run about 1,100 of 6,800 typed rows stood on no real departure of their line, about 640 of them more than 3 minutes off, on published pages too
-  (541 Břeclavsko: really :40 every hour, typed :33).
-- **Say a correction in the owner's words, not softened.** The first message to the sessions said "count whether the real ones bunch"; two of them read it as leave to keep their moves.
-
+## 23 Dec — bunching that is real stays, and a remark is not a rework
+- **Plzeň trams 1 and 2 had been moved apart "to fix bunching" that the real timetable has.** The owner: "If in reality buses move one after another, your timetable should show it." Such a line goes back.
+- **The coordinator then made a rule for every typed row out of it** (each on an exact real minute, one bus more if needed) and sent five sessions lists of about 1,100 rows. The owner stopped it: "you are making terrible choices. this was only when the full line was moved!! not to break exceptions … think
+  about the intent, not the wording … don't break the carefully designed existing lines!!" Nothing of it was published. Before a correction becomes an order for all kraje, name the one case it is about, ask what it must not touch, and never let it reach designs that were reviewed or built.
+- **A OneDrive write or a git stash can fail quietly.** `kb/rules/bus-sheets.md` was pushed with merge markers once: grep for `<<<<<<<` before a commit after a stash.

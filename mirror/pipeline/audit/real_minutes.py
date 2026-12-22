@@ -1,5 +1,5 @@
 """Typed rows that stand on no real departure of their line:  python3 -X utf8 audit/real_minutes.py [--all] <sheet folder> [...]   (from pipeline/, 23 Dec 2026)
-Rule (owner, 23 Dec 2026): the real timetable is never moved. Per typed row (every, offset, first and last stop) the departures 12:00-20:00 against the real trips of the row's line numbers that run from its first stop
+INFORMATION for a new design only: no fault list, no gate, no reason to change a designed, reviewed or built line (owner, 23 Dec 2026; kb/rules/bus-sheets.md "Bunching that is real stays"). Per typed row (every, offset, first and last stop) the departures 12:00-20:00 against the real trips of the row's line numbers that run from its first stop
 towards its last one (or, if none does, that leave the first stop and pass the row's second or third stop): how many typed minutes are a real departure, how many lie within 3 minutes. Prints rows with none on the minute;
 OFF = none within 3 minutes either. --all prints every row. Untimed and empty rows are skipped. A row may be right without an exact hit (few or uneven trips): read it by hand; the last column gives the real minutes."""
 import importlib, json, os, re, sys

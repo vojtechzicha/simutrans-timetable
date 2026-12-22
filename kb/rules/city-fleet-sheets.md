@@ -181,7 +181,7 @@ is built from, check that its timetable is still the one in force (the Olomouc b
 - **Branches sharing a terminus must interleave** as the real timetable does (owner, 20 Oct: "if the real timetable interleaves, you
   should interleave. I thought that is the whole point?"). Fit them together on one interval; scan for bunching at shared termini
   **and** at junctions/intermediate stops (23 at Rychvald, rozcestí), and across different lines on shared trunks
-  (`check_trunks.py`, `check_cross_lines.py`, `space_corridor.py` in ostrava-bus). Fix only model artefacts, not real bunching: the real timetable is never moved ([bus rules](bus-sheets.md), owner, 23 Dec 2026).
+  (`check_trunks.py`, `check_cross_lines.py`, `space_corridor.py` in ostrava-bus). Fix only model artefacts, not real bunching ([bus rules](bus-sheets.md), "Bunching that is real stays").
 - **Regional companions of city lines** (owner, 30 Oct, Prague: "Definitley include those that share buses so we have a full list.
   Also those that are "proložené" like 113/333." / "Pool if they pool in real live" / "Include if they are interleaved in the real
   timetiable"). Three kinds, each decided from evidence, never guessed:
