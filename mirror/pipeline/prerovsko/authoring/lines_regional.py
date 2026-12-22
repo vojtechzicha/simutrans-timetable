@@ -26,8 +26,10 @@ line(CUR, [PAN, 'Přerov, Penčice, Penčičky náves', TR],
 
 CUR = '511'; BS, KRC = 'Brodek u Přerova, škola', 'Krčmaň, náves'
 line(CUR, [PAN, 'Přerov, Dluhonice, náves', 'Císařov, u pomníku', BS, KRC],
- 'Přerov – Dluhonice – Rokytnice – Císařov – Citov – Brodek, and three buses an afternoon each way to Majetín and Krčmaň. Simplified: the real short trips turn at Císařov, Citov or Brodek, here all at Brodek; the real 15:28 from Brodek by Luková and Předmostí has no slot of its own.',
- two('511', 80, 1, row(PAN, BS, '13:14', 13, core_to='Císařov, u pomníku'), row(BS, PAN, '12:41', 18, knot='Císařov, u pomníku'), n2='Brodek, škola'),
+ 'Přerov – Dluhonice – Rokytnice – Císařov – Citov – Brodek, and three buses an afternoon each way to Majetín and Krčmaň. Simplified: the real short trips turn at Císařov, Citov or Brodek, here all at Brodek; every second bus out goes by Předmostí, hřbitov, as the real 13:50. The real 15:28 from Brodek by Luková and Předmostí has no slot of its own.',
+ sim('511', 160, 1, 'Every 160, 1 bus, two ways out in turn: Přerov bus station 13:14, 15:54 and 18:34 → Brodek, škola, 30 minutes, back 14:01, 16:41 and 19:21; Přerov bus station 14:34, 17:14 and 19:54 by Předmostí, hřbitov, 37 minutes, back 12:41, 15:21 and 18:01. The way back takes 30 minutes.',
+     row(PAN, BS, '13:14', 13, core_to='Císařov, u pomníku'), row(BS, PAN, '14:01', 18, knot='Císařov, u pomníku'),
+     row(PAN, BS, '14:34', None, segs=[(15, PAN, 'Císařov, u křižovatky'), (13, 'Císařov, u křižovatky', BS)], core_to='Císařov, u pomníku'), row(BS, PAN, '15:21', 18, knot='Císařov, u pomníku')),
  two('511 Krčmaň', 480, 1, row(PAN, KRC, ['14:40', '16:10', '19:05'], 37), row(KRC, PAN, ['12:55', '15:20', '17:45'], 22), n2='Krčmaň',
      more='All real trips. Towards Krčmaň by Luková and Brodek square, back by Citov and Dluhonice; the real 19:05 goes out by Dluhonice and Citov, and the 12:55 back leaves Dluhonice out.'))
 
@@ -91,9 +93,10 @@ line(CUR, [PAN, 'Horní Moštěnice, Jednota', KOS, KAR],
 
 CUR = '943'; VSE, TU = 'Všechovice, autobusová stanice', 'Turovice, náves'
 line(CUR, [PAN, DRE, 'Radkova Lhota, kulturní dům', VSE],
- 'Přerov – Dřevohostice – Radkovy – Býškovice – Všechovice every two hours, and two short rounds to Turovice, which has no other bus. '
- 'Simplified: the real buses leave at no fixed minute; the 16:40 and the 17:33 from Všechovice end at Dřevohostice, and the 19:00 to Všechovice starts there. Here all run from and to Přerov.',
- two('943', 120, 1, row(PAN, VSE, '13:40', 25), row(VSE, PAN, '12:43', 20, core_to=DRE)),
+ 'Přerov – Dřevohostice – Radkovy – Býškovice – Všechovice every two hours, every second bus out by Beňov, Prusy, and two short rounds to Turovice, which has no other bus. '
+ 'Simplified: the real buses leave at no fixed minute; the 16:40 and the 17:33 from Všechovice end at Dřevohostice, and the 19:00 to Všechovice starts there. Here all run from and to Přerov; out they leave out the stop Nahošovice, náves, where the real 16:05 calls.',
+ sim('943', 240, 1, 'Every 240, 1 bus, two ways out in turn: Přerov bus station 13:40 and 17:40 by Podolí and Beňov, Prusy → Všechovice bus station, 63 minutes, back 14:45 and 18:45; Přerov bus station 15:42 and 19:42 by Podolí, past Prusy, 58 minutes, back 12:43 and 16:43. The way back takes 50 minutes, always by Prusy.',
+     row(PAN, VSE, '13:40', 19), row(VSE, PAN, '14:45', 20, core_to=DRE), row(PAN, VSE, '15:42', 23), row(VSE, PAN, '16:43', 20, core_to=DRE)),
  two('943 Turovice', 480, 1, row(PAN, TU, ['12:05', '14:45'], 17, plus=[(TU, 2)]), row(TU, PAN, ['12:53', '15:24'], 18, pre=[(TU, 2)]), 'Both ways by Podolí and the village of Nahošovice, the road of the real 12:05 and 12:55, which turn at Dřevohostice. The real 15:18 from Turovice takes the direct road; here it waits 6 minutes for the bus from Přerov.', n2='Turovice'))
 
 CUR = '940'; STR_, VLK, CHZ = 'Stříbrnice, restaurace', 'Vlkoš, u kostela', 'Chropyně, závod'
@@ -113,7 +116,7 @@ line(CUR, [LAS, 'Osek nad Bečvou, škola', 'Veselíčko, restaurace', LZ],
 
 CUR = '519'; SLA = 'Kozlov, Slavkov, konečná'
 line(CUR, [LZS, 'Lipník nad Bečvou, Loučka, škola', 'Bohuslávky, střed', DUK, SLA],
- 'Lipník – Loučka – Bohuslávky – Dolní Újezd every hour, and three buses an afternoon to Slavkov. The hourly line also stands for the trips of 520 that only join Lipník and Dolní Újezd, so the short buses between Lipník, Bohuslávky and Dolní Újezd are all on one line. '
+ 'Lipník – Loučka – Bohuslávky – Dolní Újezd every hour, and three buses an afternoon to Slavkov. The hourly line also stands for the trips of 520 that only join Lipník and Dolní Újezd (14:05 and 16:05 from Lipník, 14:15 back), so the short buses between Lipník, Bohuslávky and Dolní Újezd are all on one line. '
  'Simplified: the real 12:05 serves Dolní Újezd and Slavkov on one trip; here two buses do it.',
  two('519', 60, 1, row(LZS, DUK, '12:04', 13), row(DUK, LZS, '12:33', 10), n2='Dolní Újezd'),
  two('519 Slavkov', 480, 1, row(LZS, SLA, ['12:05', '13:45', '16:00'], 11), row(SLA, LZS, ['12:37', '14:17', '16:32'], 14), 'The real trips, the way back 2 minutes later twice, so that the bus has time to turn. The first real one starts at Slavkov, osada.', n2='Slavkov'))
@@ -121,7 +124,7 @@ line(CUR, [LZS, 'Lipník nad Bečvou, Loučka, škola', 'Bohuslávky, střed', D
 CUR = '520'
 line(CUR, [LZS, 'Jezernice, kostel', 'Lipník nad Bečvou, Podhoří, náves', 'Lipník nad Bečvou, Loučka, škola'],
  'Two one-way rings from Lipník by Jezernice and Podhoří: three buses an afternoon go straight back by Loučka, two go on from there by Bohuslávky and Dolní Újezd. '
- 'The three more trips of 520 that only join Lipník and Dolní Újezd are on 519. One real bus (15:30 from Dolní Újezd) goes round the other way; that way there is 521.',
+ 'The three more trips of 520 that only join Lipník and Dolní Újezd are on 519. One real bus (15:30 from Dolní Újezd, Jezernice 15:52) goes round the other way; that way there is 521.',
  sim('520', 480, 1, 'Every 480, 1 bus, on the real minutes: from Lipník railway station 14:48, 15:55 and 16:53 by Jezernice, Podhoří and Loučka back to the station, 37 minutes. The real 15:57 starts at the bus station.',
      row(LZS, LZS, ['14:48', '15:55', '16:53'], 17, core_to='Lipník nad Bečvou, Podhoří, náves')),
  sim('520 Dolní Újezd', 480, 1, 'Every 480, 1 bus, on the real minutes: from Lipník railway station 13:48 and 18:45 by Podhoří, Loučka, Bohuslávky and Dolní Újezd back to the station, 55 minutes.',
@@ -168,7 +171,7 @@ line(CUR, [HAS, 'Střítež nad Ludinou, škola', JH],
 CUR = '535'; POR, HUN = 'Hustopeče nad Bečvou, Poruba, točna', 'Hustopeče nad Bečvou, náměstí'; VY, NEJ, MIL = 'Hustopeče nad Bečvou, Vysoká, točna', 'Bělotín, Nejdek, svatý Jan Nepomucký', 'Milotice nad Bečvou, E-TECHNIK'
 line(CUR, [HAS, 'Bělotín, střed', 'Špičky, točna', 'Hustopeče nad Bečvou, náměstí', VY],
  'Hranice – Bělotín – Špičky – Milotice – Hustopeče – Vysoká, and a second line to Nejdek, each every two hours. Poruba, where some of the real buses end, is on the way: on the way back here, on the way to Vysoká on 536. '
- 'Simplified: the short school trips around Hustopeče, Milotice and Bělotín have no bus of their own. In even weeks the real 12:50 ends at Poruba instead of Vysoká.',
+ 'Simplified: the short school trips around Hustopeče, Milotice and Bělotín have no bus of their own; in Hustopeče these are 12:10 to Poruba, 12:50 and 16:55 back from there, and 12:55 to Vysoká. In even weeks the real 12:50 ends at Poruba instead of Vysoká.',
  two('535', 120, 1, row(HAS, VY, '12:47', 21), row(VY, HAS, '13:41', None, segs=[(29, VY, POR), (26, POR, HUN), (34, HUN, HAS)]), 'The way back starts by Poruba.', n2='Vysoká'),
  two('535 Nejdek', 120, 1, row(HAS, NEJ, '12:29', 33, core_to='Bělotín, rozcestí Nejdek'), row(NEJ, HAS, '13:06', 28, core_to='Bělotín, střed'), n2='Nejdek'))
 

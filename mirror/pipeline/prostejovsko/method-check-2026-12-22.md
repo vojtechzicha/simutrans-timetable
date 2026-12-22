@@ -4,8 +4,8 @@ Timetable: CIS JŘ export of 9 Dec 2026 on Tue 15 Dec 2026; 780449 read on Mon 1
 
 ## Summary
 
-- Simutrans lines 72 → 67, rows 237 → 149, buses 100 → 87 (the coach 780853, 2 buses, is new).
-- 45 lines run at an interval, 22 every 480 on real minutes; 9 of them have more than two rows, four at most.
+- Simutrans lines 72 → 67, rows 237 → 151, buses 100 → 87 (the coach 780853, 2 buses, is new).
+- 45 lines run at an interval, 22 every 480 on real minutes; 10 of them have more than two rows, four at most.
 - One Simutrans line carries two numbers, 444 + 445: one bus, three rows, all real minutes. Every other pair of the draft was tried apart; none needs fewer buses joined with every real trip typed in four rows.
 - Minutes were chosen for the whole sheet at once: distance of the real trips from the slots plus the mean wait on every road two or more lines share, both ways, the trips of Blanensko, Vyškovsko and Svitavsko counted in; then set by hand to the minutes most real trips keep.
 
@@ -21,7 +21,7 @@ Busiest stretch of the line served both ways: real and typed departures 12:00-20
 | 412 | 412 e80 1b | Olšany u Prostějova, Hablov, restaurace – Vrbátky, Dubany | 6 / 6 | 6 / 6 | 1 → 1 |
 | 404 | 404 e480 2b; 404 Biskupice e480 1b | Tovačov, bus st. – Troubky, Zavadilka | 3 / 3 | 3 / 3 | 2 → 3 |
 | 405 | 405 e180 1b; 405 Bedihošť e180 1b | Hrubčice, Kralická – Kralice na Hané, Hrubčická | 5 / 6 | 5 / 5 | 1 → 2 |
-| 406 | 406 e120 1b | Brodek u Prostějova – Hradčany-Kobeřice, Kobeřice | 4 / 4 | 4 / 4 | 2 → 1 |
+| 406 | 406 e240 1b | Brodek u Prostějova – Hradčany-Kobeřice, Kobeřice | 4 / 4 | 4 / 4 | 2 → 1 |
 | 408 | 408 e120 1b | Brodek u Prostějova – Brodek u Prostějova, zámek | 8 / 5 | 8 / 8 | 1 → 1 |
 | 409 | 409 e160 1b | Otaslavice, Masna – Otaslavice, pošta | 4 / 2 | 3 / 6 | 1 → 1 |
 | 410 | 410 e60 2b | Dětkovice – Dětkovice, kaple | 11 / 11 | 16 / 16 | 2 → 2 |
@@ -36,7 +36,7 @@ Busiest stretch of the line served both ways: real and typed departures 12:00-20
 | 437 | 437 e240 1b; 437 Maleny e120 1b | bus st. – Sladkovského | 7 / 6 | 8 / 8 | 2 → 2 |
 | 438 | 438 e60 2b | Přemyslovice, obchod – Přemyslovice, pošta | 11 / 10 | 16 / 16 | 2 → 2 |
 | 439 | 439 e160 1b; 439 Lutín e120 2b | Drahanovice, Na Nové – Drahanovice, rail. st. | 6 / 6 | 7 / 7 | 3 → 3 |
-| 440 | 440 e90 2b | Konice, bus st. – Konice, středisko SÚS | 7 / 8 | 10 / 10 | 2 → 2 |
+| 440 | 440 e90 2b | Konice, bus st. – Konice, středisko SÚS | 7 / 8 | 11 / 11 | 2 → 2 |
 | 441 | 441 e90 2b | bus st. – Sladkovského | 5 / 5 | 5 / 5 | 1 → 2 |
 | 442 | 442 e90 2b | Drahanovice, Ludéřov, restaurace – Pěnčín, ZŠ | 5 / 3 | 5 / 5 | 2 → 2 |
 | 443 | 443 e480 1b | Konice, U Štafů – Konice, bus st. | 3 / 3 | 3 / 3 | 1 → 1 |
@@ -53,7 +53,7 @@ Busiest stretch of the line served both ways: real and typed departures 12:00-20
 | 933 | 933 e90 2b | Němčice nad Hanou, nákupní středisko – Němčice nad Hanou, rail. st. | 9 / 9 | 10 / 10 | 3 → 2 |
 | 934 | 934 e90 2b; 934 Němčice e480 1b | Nezamyslice, ZŠ – Nezamyslice, rail. st. | 7 / 6 | 10 / 12 | 3 → 3 |
 | MHD Prostějov 2 | 2 e40 1b | Brněnská – Šárka | 11 / 11 | 12 / 12 | 3 → 1 |
-| MHD Prostějov 4 | 4 e30 2b | Drozdovice – koupelky | 16 / 19 | 16 / 16 | 4 → 2 |
+| MHD Prostějov 4 | 4 e24 2b | Drozdovice – koupelky | 16 / 19 | 20 / 20 | 4 → 2 |
 | MHD Prostějov 5 | 5 e30 2b | Vrahovice, Vrahovická – Vrahovice, střed | 17 / 17 | 16 / 16 | 3 → 2 |
 | MHD Prostějov 7 | 7 e240 1b | Domamyslice – Čechovice | 2 / 2 | 2 / 2 | 1 → 1 |
 | MHD Prostějov 9 | 9 e60 1b | Floriánské náměstí – Vápenice | 6 / 7 | 8 / 8 | 4 → 1 |
@@ -63,7 +63,7 @@ Busiest stretch of the line served both ways: real and typed departures 12:00-20
 | MHD Prostějov 21 | 21 e120 1b | Dolní FTL – Šárka lékárna | 4 / 3 | 4 / 4 | 1 → 1 |
 | MHD Prostějov 32 | 32 e60 1b; 32 OC e480 1b | Floriánské náměstí – Plumlovská | 9 / 9 | 10 / 10 | 3 → 2 |
 | MHD Prostějov 41 | 41 e120 1b | Drozdovice – koupelky | 5 / 4 | 4 / 4 | 3 → 1 |
-| MHD Prostějov 61 | 61 e60 1b | Svatoplukova – bus st. | 10 / 8 | 8 / 8 | 4 → 1 |
+| MHD Prostějov 61 | 61 e48 1b | Svatoplukova – bus st. | 10 / 8 | 10 / 10 | 4 → 1 |
 | 780853 | 780853 e480 2b | Libchavy, Dolní Libchavy, pošta – Sopotnice, požární zbrojnice | 1 / 1 | 1 / 1 | 0 → 2 |
 
 ## Pairs of lines
@@ -130,25 +130,27 @@ Two out and three back (one more out at 11:25). The three real buses take three 
 
 ### 405 Prostějov – Tovačov – Oplocany – Kojetín
 
-Five out, five back (one more out at 11:55). Of the six out three go by Bedihošť, ZŠ and three by Mubea, so two lines every 180 with one bus each, 2 buses as before: 405 Bedihošť gives Bedihošť its buses to Kralice, Hrubčice and Tovačov. 405 keeps the real 13:45 and, at Tovačov, the 12:50 back; 405 Bedihošť leaves at 15:05, ten minutes from the real 14:55. On the shared road 405 is 14 minutes or more from 404 and 15 or more from 403 of Přerovsko; at 12:05 and not 12:15 so that it does not run with the 500 from Klopotovice to Tovačov or just before 931 to Bedihošť.
+Five out, five back (one more out at 11:55). Of the six out three go by Bedihošť, ZŠ and three by Mubea, so two lines every 180 with one bus each, 2 buses as before: 405 Bedihošť gives Bedihošť its buses to Kralice, Hrubčice and Tovačov. 405 keeps the real 13:45 and, at Tovačov, the 12:50 back; 405 Bedihošť leaves at 15:05, ten minutes from the real 14:55. It comes back by Hrubčice, Otonovice (the real 11:42 from Tovačov and the 14:11 that starts there): 46 minutes, still 1 bus. It leaves Oplocany at 14:00: from Hrubčice the real buses take 18 to 23 minutes, so it has 19 minutes at Prostějov. On the shared road 405 is 8 minutes or more from 404 and 15 or more from 403 of Přerovsko; at 12:05 and not 12:15 so that it does not run with the 500 from Klopotovice to Tovačov or just before 931 to Bedihošť.
 
 - **405**, every 180: bus st. → Oplocany, restaurace, 48 min: 13:45 16:45 19:45
 - **405**, every 180: Oplocany, restaurace → bus st., 40 min: 12:45 15:45 18:45
 - **405 Bedihošť**, every 180: bus st. → Oplocany, restaurace, 53 min: 12:05 15:05 18:05
-- **405 Bedihošť**, every 180: Oplocany, restaurace → bus st., 40 min: 14:15 17:15
-- Real trips 10. More than 15 minutes from a slot, or with no row: 14:11 Hrubčice, Otonovice → bus st.; 16:48 Tovačov, bus st. → bus st.; 17:45 bus st. → Tovačov, bus st.; 18:00 Oplocany, restaurace → bus st.; 18:45 bus st. → Oplocany, restaurace.
+- **405 Bedihošť**, every 180: Oplocany, restaurace → bus st., 46 min: 14:00 17:00
+- Real trips 10. More than 15 minutes from a slot, or with no row: 16:48 Tovačov, bus st. → bus st.; 17:45 bus st. → Tovačov, bus st.; 18:00 Oplocany, restaurace → bus st.; 18:45 bus st. → Oplocany, restaurace.
 
 ### 406 Otaslavice – Nezamyslice
 
-The 14:50 road back serves Víceměřice, ÚSP and misses no other stop of 406.
+Four each way. The 14:50 road back serves Víceměřice, ÚSP. The other way back is that of the 13:25 to Brodek and of the 14:07 of 408 from there by Ondratice and Sněhotice to Otaslavice, probably the same bus: 43 minutes, so the one bus still has 17 minutes at Otaslavice. Ondratice then has ten buses each way for ten (eight before), Sněhotice six from Brodek for six (four before).
 
-- **406**, every 120: Otaslavice, pošta → Nezamyslice, ZŠ, 27 min: 13:30 15:30 17:30 19:30
-- **406**, every 120: Nezamyslice, ZŠ → Otaslavice, pošta, 32 min: 12:30 14:30 16:30 18:30
+- **406**, every 240: Otaslavice, pošta → Nezamyslice, ZŠ, 27 min: 13:30 17:30
+- **406**, every 240: Nezamyslice, ZŠ → Otaslavice, pošta, 32 min: 14:30 18:30
+- **406**, every 240: Otaslavice, pošta → Nezamyslice, ZŠ, 27 min: 15:30 19:30
+- **406**, every 240: Nezamyslice, ZŠ → Otaslavice, pošta, 43 min: 12:30 16:30
 - Real trips 8. More than 15 minutes from a slot, or with no row: 12:55 Otaslavice, pošta → Nezamyslice, ZŠ; 13:25 Nezamyslice, ZŠ → Brodek u Prostějova; 14:50 Nezamyslice, ZŠ → Otaslavice, pošta; 17:05 Otaslavice, pošta → Nezamyslice, ZŠ.
 
 ### 408 Prostějov – Otaslavice – Podivice
 
-The real shuttle.
+The real shuttle. The 13:10 school round and the 14:07 would need a bus of their own; 406 now runs through Ondratice and Sněhotice for them.
 
 - **408**, every 120: bus st. → Podivice, 52 min: 12:40 14:40 16:40 18:40
 - **408**, every 120: Podivice → bus st., 53 min: 13:40 15:40 17:40 19:40
@@ -279,11 +281,11 @@ Fourteen trips on many roads: two lines between the same ends, by Těšetice (ou
 
 ### 440 Prostějov – Pěnčín – Konice – Kladky
 
-Six out, three back. Every 90 costs the same 2 buses as every 120. Out by Laškov, čekárna as half of the real buses (road of the 16:15 to Konice and of the 15:00 on to Kladky): 84 minutes, still 2 buses.
+Six leave Prostějov between 12:00 and 20:00 and one at 11:40; three come back. Every 90 with 2 buses. At 12:00 and every 90 the villages from Stařechovice to Konice saw five for the real seven; at 13:13 (11:43) the row runs beside the real buses, at Nová Dědina, Slavíkov and Budětsko six for seven, and each real bus but the 13:45 has a slot within half an hour (the 13:45: 32 minutes). From 441 it is 43 and 47 minutes away on the road to Laškov. 438 leaves three minutes before it at 14:40 and 17:40, by another road from Kostelec; the mean wait from Prostějov to Konice is still shorter than really. From Prostějov itself it is five for six; every 90 cannot give six at both ends. The bus has 6 minutes at Kladky, because the slowest real trip takes 88. Every 60 would give eight and need 3 buses.
 
-- **440**, every 90: bus st. → Kladky, ZŠ, 84 min: 12:00 13:30 15:00 16:30 18:00 19:30
-- **440**, every 90: Kladky, ZŠ → bus st., 77 min: 12:11 13:41 15:11 16:41 18:11 19:41
-- Real trips 9. More than 15 minutes from a slot, or with no row: 14:20 bus st. → Kladky, ZŠ; 15:15 Konice, bus st. → bus st.; 15:35 Kladky, ZŠ → bus st.; 17:32 bus st. → Kladky, ZŠ; 18:50 bus st. → Kladky, ZŠ.
+- **440**, every 90: bus st. → Kladky, ZŠ, 84 min: 13:13 14:43 16:13 17:43 19:13
+- **440**, every 90: Kladky, ZŠ → bus st., 77 min: 13:13 14:43 16:13 17:43 19:13
+- Real trips 9. More than 15 minutes from a slot, or with no row: 12:15 Kladky, ZŠ → bus st.; 13:45 bus st. → Konice, bus st.; 14:20 bus st. → Kladky, ZŠ; 15:00 bus st. → Kladky, ZŠ; 15:35 Kladky, ZŠ → bus st.; 18:50 bus st. → Kladky, ZŠ.
 
 ### 441 Prostějov – Pěnčín – Polomí – Luká
 
@@ -383,7 +385,7 @@ With 448: three out, three back on the road Konice – Bohuslavice. The real min
 
 ### 931 Prostějov – Kojetín – Zlín
 
-Four each way between Prostějov and Kojetín, one of them to Zlín and two from it (one of the two left Zlín at 11:30). Every 90 needs the same one bus as every 120 (40 + 37 minutes). The two trips of 771931 on this road (Prostějov 17:50, Kojetín about 15:05) are clear of ours.
+Four each way between Prostějov and Kojetín, one of them to Zlín and two from it (one of the two left Zlín at 11:30). Every 90 needs the same one bus as every 120 (40 + 37 minutes). The two trips of 771931 on this road (Prostějov 17:50, Kojetín about 15:05) are clear of ours. The 11:30 from Zlín stays out: two rounds Prostějov – Zlín take 492 of 480 minutes, so one bus cannot run both, and a second one would run one real trip and one empty one. With the pages of Kroměřížsko and Zlínsko the road Zlín – Kroměříž has more buses than really at every village (Zlín to Kroměříž 36 for 28, Holešov to Kroměříž 25 for 22); Kroměříž to Kojetín has 4 for 5.
 
 - **931**, every 90: bus st. → Kojetín, rail. st., 40 min: 12:20 13:50 15:20 16:50 18:20 19:50
 - **931**, every 90: Kojetín, rail. st. → bus st., 37 min: 13:02 14:32 16:02 17:32 19:02
@@ -431,10 +433,10 @@ Out and back 18 minutes: every 40 closes with one bus.
 
 ### MHD Prostějov 4
 
-Every 30 gives 16: the real 16 out; back 19, three of them one way only.
+Sixteen out, nineteen back: every 30 gave sixteen. Every 24 gives twenty with the same 2 buses (20 + 19 minutes and two turns of 48). With 61, 41, 7 and 16 the road Domamyslice – koupelky has 38 a way for the real 35, Drozdovice to the centre 26 for 25.
 
-- **MHD Prostějov 4**, every 30: bus st. → Domamyslice, 20 min: 12:05 12:35 13:05 13:35 14:05 14:35 15:05 15:35 16:05 16:35 17:05 17:35 18:05 18:35 19:05 19:35
-- **MHD Prostějov 4**, every 30: Domamyslice → bus st., 19 min: 12:27 12:57 13:27 13:57 14:27 14:57 15:27 15:57 16:27 16:57 17:27 17:57 18:27 18:57 19:27 19:57
+- **MHD Prostějov 4**, every 24: bus st. → Domamyslice, 20 min: 12:22 12:46 13:10 13:34 13:58 14:22 14:46 15:10 15:34 15:58 16:22 16:46 17:10 17:34 17:58 18:22 18:46 19:10 19:34 19:58
+- **MHD Prostějov 4**, every 24: Domamyslice → bus st., 19 min: 12:00 12:24 12:48 13:12 13:36 14:00 14:24 14:48 15:12 15:36 16:00 16:24 16:48 17:12 17:36 18:00 18:24 18:48 19:12 19:36
 - Real trips 35. All within 15 minutes of a slot.
 
 ### MHD Prostějov 5
@@ -507,11 +509,11 @@ The 15:00 road back calls at Agrostav.
 
 ### MHD Prostějov 61
 
-Eight each way from end to end.
+Ten from nemocnice to Domamyslice, eight back. Every 48 gives ten with the same 1 bus (20 + 22 minutes, turns of 4 and 2); every 60 gave eight. 48 is twice the 24 minutes of 4, so on the common road the two keep the same distance all day.
 
-- **MHD Prostějov 61**, every 60: bus st. → Domamyslice, 20 min: 12:10 13:10 14:10 15:10 16:10 17:10 18:10 19:10
-- **MHD Prostějov 61**, every 60: Domamyslice → bus st., 22 min: 12:35 13:35 14:35 15:35 16:35 17:35 18:35 19:35
-- Real trips 19. More than 15 minutes from a slot, or with no row: 13:30 bus st. → Domamyslice; 13:40 bus st. → Domamyslice; 13:52 Domamyslice → bus st.; 14:10 Domamyslice → bus st.; 14:35 bus st. → Domamyslice; 14:52 Domamyslice → bus st.; 14:54 nemocnice → Domamyslice; 15:52 Domamyslice → bus st..
+- **MHD Prostějov 61**, every 48: bus st. → Domamyslice, 20 min: 12:10 12:58 13:46 14:34 15:22 16:10 16:58 17:46 18:34 19:22
+- **MHD Prostějov 61**, every 48: Domamyslice → bus st., 22 min: 12:34 13:22 14:10 14:58 15:46 16:34 17:22 18:10 18:58 19:46
+- Real trips 19. More than 15 minutes from a slot, or with no row: 13:30 bus st. → Domamyslice; 13:52 Domamyslice → bus st.; 14:10 bus st. → Domamyslice; 14:30 nemocnice → Domamyslice; 14:40 Domamyslice → bus st..
 
 ### 780853 Konice – Ústí nad Orlicí – Vamberk – Žamberk – Hanušovice – Jeseník
 
@@ -524,66 +526,60 @@ From the export of 22 Dec (the one of 9 Dec has no timetable from 13 Dec), Monda
 ## Checks
 
 - Coverage: 503 stops served 13:00-19:00, 485 on a line here, 18 left with a reason: Olšany u Prostějova, sokolovna, Bystročice, Žerůvky, kaplička, Myslejovice, točna, Olomouc, Foerstrova, Laškov, Dvorek, Obědkovice, U křížku, Vrchoslavice, kostel, Mořice, křižovatka, Němčice nad Hanou, Novosady, Tištín, Trávník, Litovel, autobusové nádraží, Litovel, Palackého, Litovel, Nasobůrky, Alibona, Litovel, Chudobín, pošta, Litovel, Nová Ves, rozcestí, Litovel, Savín, rozcestí, Slavětín, restaurace, Luká, Ješov, rozcestí.
-- `audit-step4.md`: Timed legs: 149; ok 80, EMPTY 62, MORE 0, FEWER 7; failing legs FIXABLE 64, IRREGULAR 5. EMPTY is the interval form: a slot with no real bus within 3 minutes; the exact lines pass. FEWER: rows whose other real trips belong to a second line or a shorter piece.
-- `audit-passing.txt`: 17 lines EACH WAY, 12 ONE WAY. The check lists real trips more than 3 minutes from a slot, which an interval has by design; counted by departures no line is thinner both ways (`thin_both.py`: 448 between Bohuslavice and Polomí, 932 at Obědkovice, U křížku and 933 at Mořice, křižovatka, second stops, or roads another line runs: 301 with 441, 931, 933 itself), and `village_check.py` over the five sheets of the kraj names no village of this sheet.
-- `audit-path.txt`: 9 slots whose real trip leaves the typed road: 404 11:25, 404 15:00, 406 16:30, 409 16:20, 409 17:05, 430 Ohrozim 17:15, 961 Hamry 13:21, 447 12:15, 932 16:42; each is named on its card or in the coverage list.
-- `audit-branch.txt`: 4 legs with a branch: trips that turn earlier or start on a side road (405 Hrubčice, 430 Žárovice, 431 Otinoves and others), named on the cards.
+- `audit-step4.md`: Timed legs: 151; ok 83, EMPTY 62, MORE 0, FEWER 6; failing legs FIXABLE 63, IRREGULAR 5. EMPTY is the interval form: a slot with no real bus within 3 minutes; the exact lines pass. FEWER: rows whose other real trips belong to a second line or a shorter piece.
+- `audit-passing.txt`: 18 lines EACH WAY, 11 ONE WAY. The check lists real trips more than 3 minutes from a slot, which an interval has by design; counted by departures no line is thinner both ways (`thin_both.py`: 448 between Bohuslavice and Polomí, 932 at Obědkovice, U křížku and 933 at Mořice, křižovatka, second stops, or roads another line runs: 301 with 441, 931, 933 itself), and `village_check.py` over the five sheets of the kraj names no village of this sheet.
+- `audit-path.txt`: 8 slots whose real trip leaves the typed road: 404 11:25, 404 15:00, 409 16:20, 409 17:05, 430 Ohrozim 17:15, 961 Hamry 13:21, 447 12:15, 932 16:42; each is named on its card or in the coverage list.
+- `audit-branch.txt`: 3 legs with a branch: trips that turn earlier or start on a side road (405 Hrubčice, 430 Žárovice, 431 Otinoves and others), named on the cards.
 - `audit-trips.txt`: one real trip stands for two slots, the 32 at 13:55 (it goes to the shopping centre: 32 OC; the hourly 32 leaves at the same minute).
-- Lines on two roads and loops, measured by hand at the stops they share (real and typed departures, mean wait in minutes 12:00-20:00): 409 Prostějov to Otaslavice 5 / 48 → 6 / 37, back 2 / 81 → 6 / 38; 437 with 436 Kostelec to Ptení 11 / 29 → 13 / 25, back 8 / 38 → 13 / 23; 443 with 444 Konice to Brodek 5 / 64 → 5 / 64, back 5 / 55 → 5 / 55; 404 with 405 Prostějov to Tovačov 6 / 39 → 9 / 33, back 7 / 39 → 8 / 32; 431 Prostějov to Drahany 3 / 73 → 6 / 43, back 3 / 68 → 7 / 39; 32 with 32 OC to nemocnice 8 / 31 → 10 / 28, back 9 / 30 → 10 / 26; 961 Prostějov to Plumlov 10 / 30 → 11 / 28, back 6 / 48 → 11 / 26. No wait is longer than really.
+- Lines on two roads and loops, measured by hand at the stops they share (real and typed departures, mean wait in minutes 12:00-20:00): 409 Prostějov to Otaslavice 5 / 48 → 6 / 37, back 2 / 81 → 6 / 38; 437 with 436 Kostelec to Ptení 11 / 29 → 13 / 25, back 8 / 38 → 13 / 23; 443 with 444 Konice to Brodek 5 / 64 → 5 / 64, back 5 / 55 → 5 / 55; 404 with 405 Prostějov to Tovačov 6 / 39 → 9 / 33, back 7 / 39 → 8 / 35; 431 Prostějov to Drahany 3 / 73 → 6 / 43, back 3 / 68 → 7 / 39; 32 with 32 OC to nemocnice 8 / 31 → 10 / 28, back 9 / 30 → 10 / 26; 961 Prostějov to Plumlov 10 / 30 → 11 / 28, back 6 / 48 → 11 / 26. No wait is longer than really.
 - `spacing_check.py` with Blanensko, Vyškovsko, Svitavsko, Kroměřížsko, Olomoucko, Přerovsko and Zábřežsko: MHD 5 and 32 leave the bus station for nemocnice together four times, as the real 16:53 / 16:55 and 17:53 / 17:55; and 957 with 756 of Vyškovsko from Pustiměř to Vyškov, where the wait is no longer than really.
 - Every row has at most 8 times; the longest line has 72 stop entries.
 
 ## Count per part-village and direction
 
-`registers/PAK/settle_check.py` over the five sheets of the kraj and Blanensko, Vyškovsko, Svitavsko and Kroměřížsko, kept to the settlements of this sheet and grouped by the real trip that has no typed partner (`authoring/settle.py`, `audit-settle.txt`): 357 short links, 374 missing calls. 289 of them come from 44 trips of this sheet; almost every one is a trip that runs once an afternoon on a road of its own or leaves before 12:00. A line for such a trip would take a bus for one round.
+`registers/PLK/settle_check.py` over the five sheets of the kraj and Blanensko, Vyškovsko, Svitavsko and Kroměřížsko, kept to the settlements of this sheet and grouped by the real trip that has no typed partner (`authoring/settle.py`, `audit-settle.txt`): 425 short links, 434 missing calls. 320 of them come from 38 trips of this sheet; almost every one is a trip that runs once an afternoon on a road of its own or leaves before 12:00. A line for such a trip would take a bus for one round.
 
 | Trip | Ends | Links | Places | Reason |
 |---|---|---|---|---|
-| 931/10 | 11:30 Zlín, aut.nádr. → Prostějov, aut.st. | 133 | Bedihošť, Bezměrov, Klenovice na Hané, Kojetín, Obědkovice, Polkovice, Pravčice, Prostějov, Třebětice, Uhřičice, Čehovice, Čelčice | Leaves Zlín at 11:30. The bus of 931 Zlín runs one round; a second bus would be needed for this trip alone (To check). |
-| 439/19 | 13:13 Konice, aut.st. → Olomouc, aut.nádr. | 15 | Drahanovice - Ludéřov, Drahanovice - Střížov, Hněvotín, Konice - Nová Dědina, Laškov, Laškov - Kandia, Lutín | The 13:13 from Konice, once a day by Laškov, Střížov and Lutín to Olomouc. Every place on it has 439, 439 Lutín or 442 to Olomouc. |
+| 931/10 | 11:30 Zlín, aut.nádr. → Prostějov, aut.st. | 140 | Bedihošť, Bezměrov, Klenovice na Hané, Kojetín, Obědkovice, Polkovice, Pravčice, Prostějov, Třebětice, Uhřičice, Čehovice, Čelčice | Leaves Zlín at 11:30, named on card 931. Two rounds to Zlín take 492 of the 480 minutes, so it needs a second bus. 150 runs from Zlín to Kroměříž every half hour and 931 leaves Kojetín at 13:02; only Kroměříž – Kojetín has no bus near it. |
+| 439/18 | 14:05 Olomouc, aut.nádr. → Konice, aut.st. | 24 | Budětsko - Zavadilka, Drahanovice - Střížov, Přemyslovice, Přemyslovice - Štarnov | The 14:05 from Olomouc, once a day by Střížov, Laškov and Přemyslovice to Konice. 439 and 439 Lutín serve both halves. |
+| 439/19 | 13:13 Konice, aut.st. → Olomouc, aut.nádr. | 18 | Budětsko, Budětsko - Slavíkov, Drahanovice - Ludéřov, Drahanovice - Střížov, Hněvotín, Konice - Nová Dědina, Laškov, Laškov - Kandia, Lutín | The 13:13 from Konice, once a day by Laškov, Střížov and Lutín to Olomouc. Every place on it has 439, 439 Lutín or 442 to Olomouc. |
 | 442/6 | 11:20 Olomouc, aut.nádr. → Raková u Konice | 14 | Drahanovice - Ludéřov, Drahanovice - Střížov, Pěnčín | Leaves before 12:00 and passes here just after; the slot that stands for it passes before 12:00, or there is one more after 20:00. |
-| 932/27 | 16:05 Prostějov, aut.st. → Tovačov, aut.st. | 11 | Hrubčice, Ivaň, Klenovice na Hané, Obědkovice, Tovačov, Čehovice, Čelčice | The 16:05 to Tovačov, once a day, by a road no other bus takes. 404 and 405 run between Prostějov, Hrubčice, Ivaň and Tovačov, 931 and 932 between Prostějov, Čelčice and Klenovice. |
-| 440/7 | 11:40 Prostějov, aut.st. → Kladky, ZŠ | 9 | Budětsko, Konice, Konice - Nová Dědina, Laškov, Stařechovice | Leaves before 12:00 and passes here just after; the slot that stands for it passes before 12:00, or there is one more after 20:00. |
-| 439/18 | 14:05 Olomouc, aut.nádr. → Konice, aut.st. | 9 | Budětsko, Drahanovice - Střížov, Konice, Přemyslovice | The 14:05 from Olomouc, once a day by Střížov, Laškov and Přemyslovice to Konice. 439 and 439 Lutín serve both halves. |
+| 932/27 | 16:05 Prostějov, aut.st. → Tovačov, aut.st. | 13 | Hrubčice, Hrubčice - Otonovice, Ivaň, Klenovice na Hané, Obědkovice, Tovačov, Čehovice, Čelčice | The 16:05 to Tovačov, once a day, by a road no other bus takes. 404 and 405 run between Prostějov, Hrubčice, Ivaň and Tovačov, 931 and 932 between Prostějov, Čelčice and Klenovice. |
+| 440/7 | 11:40 Prostějov, aut.st. → Kladky, ZŠ | 9 | Budětsko, Budětsko - Slavíkov, Konice, Konice - Nová Dědina, Laškov - Kandia, Stařechovice - Služín | The 11:40 from Prostějov; the slot at 11:43 stands for it. Seven real buses pass, six are typed. |
+| 434/9 | 12:15 Prostějov, aut.st. → Lipová, točna | 9 | Lipová, Lipová - Hrochov, Lipová - Seč, Plumlov, Ptení, Ptení - Holubice | The 12:15, once a day by Plumlov, Ohrozimská and Ptení to Lipová; the other four run by Holubice straight. Lipová and Ptení keep their buses to Prostějov. |
+| 439/27 | 16:02 Čechy p.Kosířem, pošta → Olomouc, aut.nádr. | 8 | Drahanovice - Lhota p.Kosířem, Čechy p.Kosířem | The 16:02 from Čechy pod Kosířem, once a day by Drahanovice to Olomouc; the other buses to Olomouc run by Lutín (439 Lutín). |
 | 405/5 | 11:55 Prostějov, aut.st. → Tovačov, aut.st. | 8 | Hrubčice, Ivaň, Klopotovice, Kralice na Hané, Tovačov | Hrubčice counts eight real buses with this one and the 16:05 of 932 to Tovačov, once a day on a road of its own; seven are typed, the 12:05 of 405 Bedihošť for this one. |
 | 405/18 | 16:00 Oplocany, rest. → Prostějov, aut.st. | 7 | Biskupice, Ivaň, Klopotovice, Oplocany, Tovačov, Tovačov - Annín | Once a day back by Biskupice, named on card 405; Biskupice has 412 to Prostějov. |
-| 934/30 | 11:40 Uhřice → Němčice n.Hanou, nákup.stř. | 7 | Dřevnovice, Nezamyslice, Němčice n.Hanou, Tištín | Leaves before 12:00 and passes here just after; the slot that stands for it passes before 12:00, or there is one more after 20:00. It is also the only trip that runs through from Uhřice to Němčice. |
 | 442/8 | 15:00 Olomouc, aut.nádr. → Raková u Konice | 7 | Hačky | The 15:00 from Olomouc, the one bus of 442 by Hačky; Hačky has 441 to Prostějov and 301 to Konice. |
-| 434/9 | 12:15 Prostějov, aut.st. → Lipová, točna | 7 | Lipová, Lipová - Hrochov, Plumlov, Ptení, Ptení - Holubice | The 12:15, once a day by Plumlov, Ohrozimská and Ptení to Lipová; the other four run by Holubice straight. Lipová and Ptení keep their buses to Prostějov. |
-| 934/45 | 17:35 Němčice n.Hanou, žel.st. → Koválovice-Osíčany, Osíčany, kaple | 4 | Dřevnovice, Koválovice-Osíčany, Koválovice-Osíčany - Osíčany, Tištín | The 17:35 from Němčice, once a day on to Tištín and Osíčany (named on the card). |
+| 934/30 | 11:40 Uhřice → Němčice n.Hanou, nákup.stř. | 6 | Dřevnovice, Nezamyslice, Nezamyslice - Těšice, Němčice n.Hanou, Tištín | Leaves before 12:00 and passes here just after; the slot that stands for it passes before 12:00, or there is one more after 20:00. It is also the only trip that runs through from Uhřice to Němčice. |
+| 785005/37 | 15:33 Prostějov, Čechůvky → Prostějov, nemocnice | 6 | Prostějov, Prostějov - Trpínky, Prostějov - Vrahovice, Prostějov - Čechůvky | Seventeen buses really, sixteen typed: every 30. Its next slot is ten minutes away. |
+| 934/45 | 17:35 Němčice n.Hanou, žel.st. → Koválovice-Osíčany, Osíčany, kaple | 5 | Dřevnovice, Koválovice-Osíčany - Koválovice, Koválovice-Osíčany - Osíčany, Nezamyslice - Těšice, Tištín | The 17:35 from Němčice, once a day on to Tištín and Osíčany (named on the card). |
 | 933/27 | 14:35 Prostějov, aut.st. → Dřínov | 4 | Dřínov, Mořice, Nezamyslice, Pavlovice u Kojetína | The 14:35, once a day by Nezamyslice and Mořice to Dřínov; 934 Němčice and 981 join Nezamyslice and Mořice. |
-| 439/27 | 16:02 Čechy p.Kosířem, pošta → Olomouc, aut.nádr. | 4 | Čechy p.Kosířem | The 16:02 from Čechy pod Kosířem, once a day by Drahanovice to Olomouc; the other buses to Olomouc run by Lutín (439 Lutín). |
-| 408/20 | 12:40 Podivice → Prostějov, aut.st. | 3 | Brodek u Prostějova - Sněhotice, Ondratice | Stands for the 13:10 school round and the 14:07 from Brodek, which are left off (card 408). |
-| 408/7 | 11:55 Prostějov, aut.st. → Podivice | 3 | Brodek u Prostějova - Sněhotice, Ondratice | Leaves before 12:00 and passes here just after; the slot that stands for it passes before 12:00, or there is one more after 20:00. |
-| 438/15 | 14:40 Prostějov, aut.st. → Konice, aut.st. | 3 | Březsko | The 14:40 runs on from Konice to Březsko, once a day; 447 Březsko carries that stretch (15:23) and 438 the rest. |
-| 933/20 | 15:12 Pavlovice u Kojetína → Prostějov, aut.st. | 3 | Nezamyslice, Němčice n.Hanou, Pavlovice u Kojetína | The 15:12 from Pavlovice, once a day by Nezamyslice to Prostějov; 934 Němčice joins Němčice and Nezamyslice. |
+| 301/6 | 14:24 Litovel, aut.nádr. → Kladky, ZŠ | 4 | Kladky, Ludmírov - Dětkovice | The 14:24 from Litovel, a minute before a 304 on the same road (Olomoucko). |
+| 933/20 | 15:12 Pavlovice u Kojetína → Prostějov, aut.st. | 4 | Nezamyslice, Němčice n.Hanou, Pavlovice u Kojetína, Pavlovice u Kojetína - Unčice | The 15:12 from Pavlovice, once a day by Nezamyslice to Prostějov; 934 Němčice joins Němčice and Nezamyslice. |
+| 412/22 | 12:21 Olšany u Prostějova, u parku → Prostějov, aut.st. | 3 | Hrdibořice, Kralice na Hané | The 12:21 from Olšany, the one bus of 412 by Kralice, hřbitov; 403 serves that stop. |
 | 434/10 | 11:40 Protivanov → Prostějov, aut.st. | 3 | Ohrozim | Leaves before 12:00 and passes here just after; the slot that stands for it passes before 12:00, or there is one more after 20:00. |
+| 785005/58 | 15:25 Prostějov, nemocnice → Prostějov, Čechůvky | 3 | Prostějov, Prostějov - Trpínky, Prostějov - Vrahovice | As above; one of the short trips named on card 5 of the town. |
+| 785005/76 | 16:26 Prostějov, aut.st. → Prostějov, Čechůvky | 3 | Prostějov - Čechůvky | The 16:26 from the bus station, one of the short trips named on the card. |
+| 438/15 | 14:40 Prostějov, aut.st. → Konice, aut.st. | 2 | Březsko | The 14:40 runs on from Konice to Březsko, once a day; 447 Březsko carries that stretch (15:23) and 438 the rest. |
 | 400/40 | 15:15 Lutín, Sigma → Prostějov, aut.st. | 2 | Držovice, Lutín | The 15:15 from Lutín, the other one. |
 | 400/38 | 14:15 Lutín, Sigma → Prostějov, aut.st. | 2 | Držovice, Lutín | The 14:15 from Lutín, one of two short trips by Držovice, Arkáda; 412 joins Lutín and Prostějov, 402 Držovice and Prostějov. |
-| 957/20 | 17:57 Vyškov, aut.nádr. → Prostějov, aut.st. | 2 | Hradčany-Kobeřice | The 17:57 from Vyškov, one of two buses of 957 by Dobrochov and Kobeřice instead of Želeč; 409 serves Kobeřice three times. |
-| 412/22 | 12:21 Olšany u Prostějova, u parku → Prostějov, aut.st. | 2 | Hrdibořice, Kralice na Hané | The 12:21 from Olšany, the one bus of 412 by Kralice, hřbitov; 403 serves that stop. |
-| 447/12 | 12:15 Ludmírov, Ospělov → Konice, aut.st. | 2 | Hvozd - Otročkov, Ludmírov - Milkov | The 12:15 from Ospělov, the only trip of 447 by Budětsko; 439 and 440 serve Budětsko. |
-| 301/6 | 14:24 Litovel, aut.nádr. → Kladky, ZŠ | 2 | Kladky | The 14:24 from Litovel, a minute before a 304 on the same road (Olomoucko). |
+| 957/20 | 17:57 Vyškov, aut.nádr. → Prostějov, aut.st. | 2 | Hradčany-Kobeřice - Kobeřice | The 17:57 from Vyškov, one of two buses of 957 by Dobrochov and Kobeřice instead of Želeč; 409 serves Kobeřice three times. |
 | 438/9 | 11:50 Prostějov, aut.st. → Konice, aut.st. | 2 | Konice - Nová Dědina | The 11:50 from Prostějov, the only 438 by Nová Dědina, passes there at 12:29; 440 serves it. |
-| 440/21 | 18:50 Prostějov, aut.st. → Kladky, ZŠ | 2 | Konice - Nová Dědina | The last bus out (18:50); the typed 18:00 and 19:30 stand on either side of it, the second passes here after 20:00. |
-| 440/13 | 14:20 Prostějov, aut.st. → Kladky, ZŠ | 2 | Laškov | Six real buses leave Prostějov and six are typed; the one from 11:40 also counts here, its slot (19:30) passes after 20:00. |
-| 406/12 | 16:30 Nezamyslice, ZŠ → Otaslavice, pošta | 2 | Ondratice | The 16:30 from Nezamyslice, once a day round by Ondratice. |
-| 408/24 | 14:07 Brodek u Prostějova → Prostějov, aut.st. | 1 | Brodek u Prostějova - Sněhotice | The 14:07 from Brodek, left off (card 408). |
 | 400/29 | 15:05 Olšany u Prostějova, u parku → Olomouc, Tržnice plocha | 1 | Bystročice - Žerůvky | The 15:05 from Olšany, the one bus by Žerůvky, kaplička; 411 joins Žerůvky and Olomouc. |
 | 400/74 | 15:07 Olšany u Prostějova, u parku → Prostějov, aut.st. | 1 | Držovice | The 15:07 from Olšany, a short trip by Držovice; 402 serves Držovice. |
-| 957/21 | 19:20 Prostějov, aut.st. → Vyškov, aut.nádr. | 1 | Hradčany-Kobeřice | The 19:20 from Prostějov, the other one. |
-| 406/9 | 12:55 Otaslavice, pošta → Nezamyslice, ZŠ | 1 | Hradčany-Kobeřice | The 12:55 from Otaslavice; all four 406 go by Kobeřice and four are typed. The fifth real bus from Brodek is the 17:57 of 957 from Vyškov, once a day. |
-| 447/25 | 14:03 Ludmírov, Na srdéčku → Ludmírov, Ospělov | 1 | Hvozd - Otročkov | The 14:03 from Na srdéčku; its slot starts at Konice and passes Hvozd first. |
+| 444/9 | 11:35 Konice, aut.st. → Horní Štěpánov, točna | 1 | Horní Štěpánov - Pohora | Leaves Konice at 11:35; the 16:35 is typed. |
+| 406/9 | 12:55 Otaslavice, pošta → Nezamyslice, ZŠ | 1 | Hradčany-Kobeřice - Kobeřice | The 12:55 from Otaslavice; all four 406 go by Kobeřice and four are typed. The fifth real bus from Brodek is the 17:57 of 957 from Vyškov, once a day. |
+| 957/21 | 19:20 Prostějov, aut.st. → Vyškov, aut.nádr. | 1 | Hradčany-Kobeřice - Kobeřice | The 19:20 from Prostějov, the other one. |
+| 440/15 | 15:00 Prostějov, aut.st. → Kladky, ZŠ | 1 | Konice | Six real buses leave Prostějov between 12:00 and 20:00 and one at 11:40; six slots pass, the last reaches Konice at 20:04. |
 | 932/18 | 13:10 Němčice n.Hanou, nákup.stř. → Skalka, lázně | 1 | Obědkovice | The 13:10 from Němčice, once a day, turns off to Obědkovice; 931 serves it. |
-| 961/23 | 13:45 Prostějov, aut.st. → Vícov | 1 | Plumlov - Hamry | The 13:45 passes Hamry on its way to Vícov and again on its way back; the typed round turns there. |
-| 961/24 | 14:20 Vícov → Prostějov, aut.st. | 1 | Plumlov - Hamry | The same bus on its way back (14:20 from Vícov). |
-| 412/43 | 13:40 Prostějov, aut.st. → Lutín, Sigma | 1 | Prostějov | The 13:40 by Vrahovice; the typed 13:40 takes the road of the 12:30. MHD 5 runs to Vrahovice every half hour. |
 | 433/10 | 19:55 Rozstání, Baldovec, točna → Protivanov | 1 | Rozstání - Baldovec | The 19:55 from Baldovec, once a day to Protivanov (named on cards 431 and 433). |
 | 932/28 | 16:40 Němčice n.Hanou, nákup.stř. → Prostějov, aut.st. | 1 | Skalka | Runs into Skalka, lázně and out again on its way from Němčice to Prostějov. |
 | 932/29 | 16:20 Prostějov, aut.st. → Pavlovice u Kojetína, Unčice | 1 | Skalka | The 16:20 from Prostějov. 932 Skalka runs every two hours, four times for the three real buses on this road; the short trips from Skalka itself make nine. |
 | 932/26 | 15:57 Pivín → Čelčice, žel.st. | 1 | Skalka | Comes from Pivín, turns at Skalka, lázně and ends at Čelčice. |
 | 932/38 | 14:05 Vřesovice → Prostějov, aut.st. | 1 | Vřesovice | The 14:05 from Vřesovice, once a day; 934 joins Vřesovice and Prostějov. |
 
-Trips of other pages behind the rest: 231 (blanensko): 7 (Rozstání - Baldovec); 232 (blanensko): 9 (Bousín, Drahany); 251 (blanensko): 5 (Uhřice); 290 (blanensko): 1 (Uhřice); 961 (blanensko): 2 (Velenov, Vícov); 250 (kromerizsko): 14 (Pravčice, Třebětice); 931 (kromerizsko): 7 (Bezměrov, Kojetín, Polkovice, Uhřičice); 981 (kromerizsko): 1 (Mořice); 311 (olomoucko): 6 (Drahanovice, Slatinice); 371 (olomoucko): 8 (Hněvotín, Luběnice); 500 (olomoucko): 3 (Ivaň, Klopotovice, Tovačov); 403 (prerovsko): 13 (Biskupice, Hrdibořice, Ivaň, Klopotovice, Prostějov, Prostějov - Vrahovice, Tovačov); 501 (prerovsko): 5 (Kojetín, Oplocany, Polkovice, Tovačov - Annín, Uhřičice); 756 (vyskovsko): 3 (Pustiměř); 252 (zabrezsko): 1 (Bohuslavice).
+Trips of other pages behind the rest: 231 (blanensko): 26 (Rozstání, Rozstání - Baldovec); 232 (blanensko): 21 (Bousín, Drahany); 961 (blanensko): 2 (Velenov, Vícov); 250 (kromerizsko): 20 (Pravčice, Třebětice); 931 (kromerizsko): 5 (Bezměrov, Polkovice, Uhřičice); 981 (kromerizsko): 1 (Mořice); 311 (olomoucko): 6 (Drahanovice, Slatinice); 371 (olomoucko): 8 (Hněvotín, Luběnice); 500 (olomoucko): 3 (Ivaň, Klopotovice, Tovačov); 403 (prerovsko): 12 (Biskupice, Hrdibořice, Ivaň, Klopotovice, Prostějov - Vrahovice, Tovačov); 501 (prerovsko): 5 (Kojetín, Oplocany, Polkovice, Tovačov - Annín, Uhřičice); 753 (vyskovsko): 4 (Dětkovice); 252 (zabrezsko): 1 (Bohuslavice).
 
-Settlements with fewer calls in all: Brodek u Prostějova - Sněhotice 9 → 8; Bystročice - Žerůvky 13 → 12; Hradčany-Kobeřice 12 → 11; Hrubčice 16 → 15; Ivaň 20 → 19; Nezamyslice 41 → 34; Ondratice 10 → 8; Skalka 13 → 12. Nezamyslice: the short trips of 934 to and from its station; every direction from there is in the table.
+Settlements with fewer calls in all: Bystročice - Žerůvky 13 → 12; Hradčany-Kobeřice - Kobeřice 12 → 11; Hrubčice 16 → 15; Ivaň 20 → 19; Nezamyslice 41 → 34; Skalka 13 → 12. Nezamyslice: really one bus ends there and the next begins, which counts twice; here they run through. Per road (real, typed): from Morkovice 5, 5, to Morkovice 5, 5, from Dobromilice 9, 9, to Dobromilice 7, 9; to and from Němčice see the table.

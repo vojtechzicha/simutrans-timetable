@@ -20,7 +20,6 @@ def every(L):
 CURL = {id(x): L for L, x in LINES.items()}
 OTHER = {
  '302': 'every 60 on the main road, 2 buses instead of 3: 8 buses each way on it, where 11 really run out and 9 back.',
- '329': 'an hour earlier, from Šternberk at 12:45 and from Benátky at 13:25, the same bus: closer to the real 12:45, 14:50 and 13:25, 15:30, but then it runs a few minutes before 313 from Lužice to Šternberk all afternoon.',
  '378': 'the 14:26 from Luběnice and the 15:00 from Těšetice to Olomouc on a line of their own, every 480, 1 bus more.',
  '346': 'without the change of number: 346 once an hour, 2 buses, and 364 to Žerotín every two hours, 1 bus; the same 3 buses, but passengers change at Olomouc, hlavní nádraží.',
  '371': 'every 120, 1 bus as now; with it 4 buses run out where the real line has 6.',

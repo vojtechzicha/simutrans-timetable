@@ -15,6 +15,7 @@ def lst(xs, last=' and '): xs = list(xs); return xs[0] if len(xs) == 1 else ', '
 def mins(every, g):
     """the departures of a row, as the cards say them"""
     s = slots(every, g); d = deps(every, g)
+    if 60 % every and every < 60 and every != 40: return ', '.join(hm(m) for m in d[:3]) + f' and so on every {every} minutes'
     if every <= 30: return lst(f':{m % 60:02d}' for m in sorted({m % 60 for m in d}))
     if every == 60: return f':{s[0] % 60:02d}'
     if every == 40: return ', '.join(hm(m) for m in d[:3]) + ' and so on every 40 minutes'
@@ -34,7 +35,7 @@ PV_, KO_ = 'Prostějov, autobusová stanice', 'Konice, autobusová stanice'
 VIA = {
  '400': ('Olšany – Olomouc, Fakultní nemocnice', ''), '400 Bystročice': ('Olšany – Bystročice – Olomouc, Tržnice plocha', ' straight, by Tržnice plocha and Olšany'),
  '401': ('Smržice – Čelechovice – Slatinky', ' the same way'), '402': ('Držovice, hlavní zastávka', ''), '412': ('Vrahovice – Biskupice – Vrbátky – Olšany', ' the same way'),
- '404': ('Bedihošť – Hrubčice – Tovačov', ' by Tovačov, Hrubčice, Kralice and Bedihošť, ZŠ'), '404 Biskupice': ('Mubea – Kralice – Biskupice, hřbitov – Tovačov', ' by Tovačov, Hrubčice and Bedihošť'), '405': ('Mubea – Kralice – Hrubčice – Tovačov', ' the same way'), '405 Bedihošť': ('Bedihošť, ZŠ – Kralice – Hrubčice – Tovačov', ' by Mubea'),
+ '404': ('Bedihošť – Hrubčice – Tovačov', ' by Tovačov, Hrubčice, Kralice and Bedihošť, ZŠ'), '404 Biskupice': ('Mubea – Kralice – Biskupice, hřbitov – Tovačov', ' by Tovačov, Hrubčice and Bedihošť'), '405': ('Mubea – Kralice – Hrubčice – Tovačov', ' the same way'), '405 Bedihošť': ('Bedihošť, ZŠ – Kralice – Hrubčice – Tovačov', ' by Hrubčice, Otonovice and Mubea'),
  '406': ('Brodek – Dobromilice', ' by Víceměřice, ÚSP'), '408': ('Vranovice – Otaslavice – Brodek – Ondratice', ' the same way'), '409': ('Určice – Dětkovice – Vranovice', ' straight, by Vranovice and Kelčice'),
  '410': ('Určice – Dětkovice – Alojzov', ' the same way'), '957': ('Brodek – Želeč – Drysice – Pustiměř', ' the same way'),
  '430': ('Mostkovice – Plumlov – Soběsuky – Krumsín', ' the same way'), '430 Ohrozim': ('Ohrozim – Soběsuky – Krumsín', ' the same way'),
@@ -78,9 +79,12 @@ EXTRA = {
  '934 Němčice': 'The bus turns at Nezamyslice in a minute, as the real one does.',
  'MHD Prostějov 2': 'The bus is always on the road, with 2 minutes at each end.',
  '780853': 'The timetable repeats every eight hours and one round takes longer, so it needs 2 coaches (really one).'}
+LOOPS_406 = ('Every 240, {n}, four rows: Otaslavice, pošta {t0} by Brodek and Dobromilice to Nezamyslice, ZŠ, {r0} minutes; Nezamyslice {t1} back by Víceměřice, ÚSP, as the real 14:50, {r1} minutes; Otaslavice {t2} out again, {r2} minutes; '
+  'Nezamyslice {t3} back by Brodek, Ondratice and Sněhotice, {r3} minutes.')
 LOOPS = {   # lines whose rows are loops, or more than there and back: {n} buses, {t0} the departures and {r0} the minutes of the first row, and so on
  '433': 'Every 480, {n}, three rows with one time each: Protivanov, ZŠ {t0} and {t1} round Bousín, Drahany, Otinoves and Niva back to ZŠ, {r0} minutes; ZŠ {t2} the other way round, by Niva first, {r2} minutes. The 14:15 really starts '
         'at Protivanov at 14:20, and the 12:45 and 15:26 end there.',
+ '406': LOOPS_406,
  '409': 'Every 160, {n}, four rows, two roads by turns: Prostějov, bus station {t0} by Určice, Dětkovice and Vranovice to Otaslavice, {r0} minutes; Otaslavice {t1} back straight, {r1} minutes; Prostějov {t2} by Kelčice, Dobrochov, Kobeřice and Brodek '
         'to Otaslavice, {r2} minutes; Otaslavice {t3} back straight, {r3} minutes.',
  '437': 'Every 240, {n}, four rows: Prostějov, bus station {t0} by Lutotín, Bílovice, Ptení and Stražisko to Konice, {r0} minutes; Konice {t1} back straight, {r1} minutes; Prostějov {t2} straight by Ptení and Stražisko, {r2} minutes; Konice {t3} back, {r3} minutes. '
@@ -116,17 +120,17 @@ def why(name, every, legs):
 # ------------------------------------------------------------------------------------------------ notes
 N = {}
 N['400'] = (f"Prostějov – Olšany – Olomouc every 45 minutes, on two lines that take turns: 400 straight to Tržnice plocha, 400 Bystročice out through Bystročice and on to the bus station. Every bus back runs straight. "
-  f"Simplified: the real buses leave at uneven minutes, {w(R('400', PV_, 'Olomouc, Tržnice'))} from Prostějov to Olomouc between 12:00 and 20:00, four of them by Bystročice, and {w(R('400', 'Olomouc, Tržnice', PV_))} back. The short trips have no line of their own: between Lutín, Olšany and Prostějov 412 runs too. "
+  f"Simplified: the real buses leave at uneven minutes, {w(R('400', PV_, 'Olomouc, Tržnice'))} from Prostějov to Olomouc between 12:00 and 20:00, four of them by Bystročice, and {w(R('400', 'Olomouc, Tržnice', PV_))} back. The short trips have no line of their own (Olomouc 12:05 to Olšany, Prostějov 14:45 to Lutín, Lutín 14:15 and 15:15 to Prostějov, and Olšany 15:05 to Olomouc and 15:07 to Prostějov): 400 stops at Olšany, and between Lutín and Prostějov 401 and 412 run. "
   "Licence 891400 (VOJTILA TRANS) runs some of the trips.")
 N['401'] = (f"Prostějov – Smržice – Čelechovice – Slatinice – Lutín, Sigma every hour, at :30 from both ends. Simplified: {w(R('401', PV_))} real buses each way at uneven minutes, two of them only between Prostějov and Čelechovice, Světničky.")
 N['402'] = (f"Prostějov – Držovice every hour, there and back in half an hour. {w(R('402', PV_)).capitalize()} real buses each way, most of them within 15 minutes of these; the 14:50 from Prostějov also calls at sídliště Edvarda Beneše.")
 N['412'] = ("Prostějov – Biskupice – Vrbátky – Olšany – Lutín, Sigma every 80 minutes, one bus that is always on the road. Simplified: the real buses run in pieces: three from Prostějov, three back to it, and between Biskupice and Olšany six trips each way. "
   "The 13:40 and the 14:35 from Prostějov really miss Biskupice.")
 N['404'] = ("Prostějov – Tovačov – Přerov, three trips each way at their real minutes, on two lines: 404 out by Bedihošť and Hrubčice, 404 Biskupice at 14:15 by Kralice and Biskupice. The three real buses each take a road of their own. Between Prostějov and Tovačov 405 runs too.")
-N['405'] = (f"Prostějov – Kralice – Hrubčice – Tovačov – Oplocany every 80 to 100 minutes, by turns by Mubea (405) and by Bedihošť, ZŠ (405 Bedihošť); every bus back runs by Mubea. Simplified: {w(R('405', PV_))} real buses each way at uneven minutes, two of the five out by Bedihošť (13:45 and 14:55); some turn at Tovačov or Hrubčice, and the 16:00 from Oplocany comes back by Biskupice.")
-N['406'] = "Otaslavice – Brodek – Dobromilice – Nezamyslice every two hours. Simplified: four real buses each way; the 13:25 from Nezamyslice ends at Brodek, and the 16:30 goes round by Ondratice (408). The real 12:55 from Otaslavice is probably the bus that comes from Prostějov as 409."
+N['405'] = (f"Prostějov – Kralice – Hrubčice – Tovačov – Oplocany every 80 to 100 minutes, by turns by Mubea (405) and by Bedihošť, ZŠ (405 Bedihošť); every bus back runs by Mubea, those of 405 Bedihošť also by Hrubčice, Otonovice, where the real 14:11 starts. Simplified: {w(R('405', PV_))} real buses each way at uneven minutes, two of the five out by Bedihošť (13:45 and 14:55); some turn at Tovačov or Hrubčice, and the 16:00 from Oplocany comes back by Biskupice.")
+N['406'] = "Otaslavice – Brodek – Dobromilice – Nezamyslice every two hours; every second bus back goes round by Ondratice and Sněhotice. Simplified: four real buses each way. The 16:30 from Nezamyslice goes round by Ondratice; the 13:25 ends at Brodek, and the 14:07 of 408 from there to Ondratice, Sněhotice and Otaslavice is probably the same bus. The real 12:55 from Otaslavice is probably the bus that comes from Prostějov as 409."
 N['408'] = ("Prostějov – Otaslavice – Brodek – Podivice every two hours, at the minutes of the real 14:40, 16:40 and 18:40 out and the 15:40 back. Left off: two trips from Brodek, the school round at 13:10 by Želeč, Ondratice and Sněhotice to Otaslavice, and the 14:07 by Otaslavice to Prostějov; "
-  "their stops are on this line and on 957.")
+  "every second 406 from Nezamyslice runs through Ondratice and Sněhotice in their place.")
 N['409'] = (f"Prostějov – Otaslavice every 80 minutes, by turns by Určice and by Dobrochov, Kobeřice and Brodek; every bus back runs straight. The 12:25 and the 16:20 out and the 17:05 back are real minutes; the real 12:25 runs straight by Kelčice. Simplified: really seven buses go out, three by Určice, one straight and three by Dobrochov (two of them end at Brodek), and {w(R('409', 'Otaslavice', PV_))} come back; "
   "the 12:25 probably goes on from Otaslavice as 406 at 12:55.")
 N['410'] = ("Prostějov – Určice – Myslejovice, Kobylničky every hour, at :50 from Prostějov and :40 back, as most real buses. Really none leaves Prostějov between 16:45 and 18:45 or Kobylničky between 12:45 and 14:00 and after 17:40. "
@@ -144,10 +148,10 @@ N['961'] = (f"Prostějov – Plumlov – Protivanov every hour, by turns to Prot
   "The 14:40 and the 15:45 to Protivanov miss Žárovice and Hamry. The 15:08 school loop from Protivanov to Buková is left off, 434 runs there. The 961 of Blanensko runs on this road too: once to Prostějov and back (17:35, ten minutes before the 17:45), and more often beyond Protivanov.")
 N['436'] = "Prostějov – Kostelec – Ptení – Suchdol – Horní Štěpánov every 90 minutes; the 15:15 from Prostějov and the 12:30 and 18:30 from Horní Štěpánov are real minutes. Simplified: four real buses each way at uneven minutes. The 14:40 from Prostějov really misses Lešany and Zdětín."
 N['437'] = (f"Prostějov – Kostelec – Ptení – Stražisko every hour, by turns to Konice (437) and to Stražisko, Maleny (437 Maleny). The 13:40 and the 15:40 to Konice and the 16:35 back are real minutes. Simplified: {w(R('437', PV_))} real buses leave Prostějov between 12:50 and 16:10 and none later, some only to Ptení; {w(R('437', 'Ptení', PV_))} come back. 436 runs on the same road as far as Ptení.")
-N['438'] = ("Prostějov – Kostelec – Přemyslovice – Konice every hour, at :40 from Prostějov and :44 from Konice; most real buses leave within ten minutes of these. Simplified: five real buses out and six back; the 15:30 and the 18:55 out and the 19:35 back only run between Prostějov and Přemyslovice, and the 14:40 goes on from Konice to Březsko (447 Březsko).")
+N['438'] = ("Prostějov – Kostelec – Přemyslovice – Konice every hour, at :40 from Prostějov and :44 from Konice; most real buses leave within ten minutes of these. Simplified: five real buses out and six back; the 15:30 and the 18:55 out and the 19:35 back only run between Prostějov and Přemyslovice, and the 14:40 goes on from Konice to Březsko (447 Březsko). The 11:50 from Prostějov and the 12:50 from Konice go by Nová Dědina, čekárna and ZŠ, where 439 Lutín and 448 stop.")
 N['439'] = (f"Konice – Olomouc on two roads: 439 by Laškov, Těšetice and Ústín every 160 minutes, 439 Lutín by Přemyslovice, Čechy pod Kosířem, Luběnice and Lutín every two hours. Simplified: the {R('439')} real afternoon trips run on many roads; five go to Olomouc and five come from there. "
   "The short trips (Přemyslovice 13:00, Lutín 14:35, Čechy pod Kosířem 15:05 and 16:02, Konice 16:20, Pěnčín 17:00) lie on these two roads and those of 440 and 442.")
-N['440'] = (f"Prostějov – Kostelec – Pěnčín – Laškov – Konice – Kladky every 90 minutes. Simplified: {w(R('440', PV_))} real buses leave Prostějov, four of them for Kladky, and three come back; one more leaves Kladky at 20:10. Half of the real buses out go by Laškov, čekárna, the others straight.")
+N['440'] = (f"Prostějov – Kostelec – Pěnčín – Laškov – Konice – Kladky every 90 minutes. Simplified: {w(R('440', PV_))} real buses leave Prostějov, four of them for Kladky, and three come back; one more leaves Kladky at 20:10. Between Prostějov and Budětsko there are five buses here for the real six: the 13:45 has no slot. 440 runs at 13:13 and 14:43, 438 to Konice at 13:40 and 441 to Laškov at 14:00. Half of the real buses out go by Laškov, čekárna, the others straight.")
 N['441'] = ("Prostějov – Kostelec – Pěnčín – Raková – Polomí – Luká every 90 minutes; the 12:30, the 17:00 and the 13:38 back are real minutes. Simplified: really only the 12:30 and the 13:38 run to Luká, the others end at Polomí (the 19:40 at Bohuslavice). Licence 781441 (FTL) has one short round to Čechy pod Kosířem (15:40, back 16:10); it has no line of its own.")
 N['442'] = ("Raková – Bohuslavice – Laškov – Pěnčín – Těšetice – Olomouc every 90 minutes; the 12:32 from Raková and the 18:30 from Olomouc are real minutes. Simplified: really three buses go to Olomouc and four come back; the 12:32 misses Bohuslavice, and the 15:00 from Olomouc goes by Hačky.")
 N['443'] = "Three loops from Konice through Runářov, Suchdol, Brodek and Skřípov at their real minutes. The two loops numbered 444 are on its own card."
@@ -169,7 +173,7 @@ N['933'] = (f"Prostějov – Dobromilice – Němčice – Dřínov – Unčice 
 N['934'] = (f"Prostějov – Dobromilice – Nezamyslice – Morkovice – Uhřice every 90 minutes, and two rounds between Němčice and Nezamyslice. Simplified: {w(R('934', PV_))} real buses leave Prostějov, two of them only for Vřesovice; beyond Nezamyslice other buses run to Tištín, Morkovice and Uhřice, here they run through. "
   "The real 17:35 from Němčice goes on from Nezamyslice to Tištín and Osíčany (18:06). The line runs on a detour timetable until 1 December 2027.")
 N['785002'] = "Bus station – Šárka – nemocnice every 40 minutes with one bus. The eleven real buses each way leave at uneven minutes."
-N['785004'] = ("Bus station – Drozdovice – Domamyslice every 30 minutes: 16 buses each way. Really sixteen go out and nineteen come back: three more run one way only, from Domamyslice to the bus station.")
+N['785004'] = ("Bus station – Drozdovice – Domamyslice every 24 minutes, 20 buses each way. Really sixteen go out and nineteen come back, at uneven minutes.")
 N['785005'] = "Čechůvky – Vrahovice – bus station – nemocnice every 30 minutes, close to the real minutes all afternoon. The five short trips to or from the bus station (Čechůvky 15:50 and 19:03, the bus station 12:55, 15:00 and 16:26) have no line of their own; 412 also runs through Vrahovice."
 N['785007'] = "The shift bus between Domamyslice and the industrial zone: 13:20 and 17:20 out, 14:20 and 18:20 back, 2 minutes from the real 13:18 and a minute from the 17:21."
 N['785009'] = "Industrial zone – bus station – nemocnice every hour with one bus, at the minutes most of the shift trips keep. Simplified: the real buses run in pieces, six each way at the industrial zone and six or seven at nemocnice."
@@ -178,8 +182,8 @@ N['785016'] = "Domamyslice – nemocnice – Držovice, TESCO, two early-afterno
 N['785019'] = "Bus station – nemocnice – Krasice every 40 minutes with one bus. Eleven real buses each way; about half of them turn at nemocnice, here all go on to Krasice."
 N['785021'] = f"Bus station – Šárka – Okružní – nemocnice every two hours with one bus. Four real buses out and three back."
 N['785032'] = ("Bus station – Arkáda – sídliště Edvarda Beneše – nemocnice every hour, and two rounds on to the Plumlovská shopping centre at their real minutes. At 13:55 both lines leave the bus station; there is one real bus then, to the shopping centre.")
-N['785041'] = "Bus station – Újezd – Domamyslice every two hours with one bus. Four real buses each way at uneven minutes; 4 runs to Domamyslice every half hour."
-N['785061'] = "Bus station – nemocnice – Domamyslice every hour with one bus; the 12:10, 13:10, 14:10, 15:10 and 12:35 are real. Eight real buses each way, most of them between 12:00 and 16:00. Three more run one way only and are left off: two from nemocnice to Domamyslice (14:30, 14:54) and one from nemocnice to the bus station (17:30)."
+N['785041'] = "Bus station – Újezd – Domamyslice every two hours with one bus. Four real buses each way at uneven minutes; 4 runs to Domamyslice every 24 minutes."
+N['785061'] = "Bus station – nemocnice – Domamyslice every 48 minutes with one bus, ten buses each way. Really ten run from nemocnice to Domamyslice, two of them only from there (14:30 and 14:54), and eight come back from Domamyslice; one more runs from nemocnice to the bus station (17:30). Most of them run between 12:00 and 16:00."
 N['780853'] = "Coach HEXIBUS from Konice to the Orlické hory and Hanušovice, Monday to Thursday: Konice 10:25, Hanušovice 17:00. On Fridays and Sundays it runs other trips, some of them to Jeseník."
 assert set(N) == set(D), set(N) ^ set(D)
 
@@ -196,16 +200,16 @@ def grp(xs):
 def nm1(z):
     z = sh(z); return z.split(', ')[0] if z.endswith((', bus station', ', točna', ', pošta', ', náměstí', ', ZŠ', ', restaurace', ', Sigma', ', obecní úřad')) and not z.startswith(('Olomouc', 'Plumlov', 'Protivanov', 'Pavlovice')) else z.replace('Prostějov, ', '')
 OTHER = {   # another way where it isn't simply the real minutes every 480
- '785004': 'every 20, 3 buses: 24 each way.', '785002': 'every 30, 2 buses: 16 each way.', '785005': 'every 20, 3 buses: 24 each way.', '785019': 'every 30, 2 buses: 16 each way.',
- '785061': 'every 40, 2 buses: 12 each way.', '785009': 'every 40, 2 buses: 12 each way.', '438': 'every 90, 1 bus: five or six each way, but most of them 15 to 40 minutes from the real buses.',
+ '440': 'every 60, 3 buses: eight each way for the six or seven real ones out and the three back.', '406': 'every 120 with one road back, the same 1 bus; Sněhotice then has four buses from Brodek for the real six.',
+ '785004': 'every 30, the same 2 buses: 16 each way, fewer than the nineteen real ones back.', '785002': 'every 30, 2 buses: 16 each way.', '785005': 'every 20, 3 buses: 24 each way.', '785019': 'every 30, 2 buses: 16 each way.',
+ '785061': 'every 60, the same 1 bus: 8 each way.', '785009': 'every 40, 2 buses: 12 each way.', '438': 'every 90, 1 bus: five or six each way, but most of them 15 to 40 minutes from the real buses.',
  '404': 'every 160, 1 bus: also three each way, up to 45 minutes from the real ones.', '961': '961 Hamry with two rounds (12:40 and 14:40), 1 bus fewer.',
  '933': 'every 60, 3 buses: eight each way.', '932': '932 Skalka only to Pavlovice, 1 bus fewer; Unčice then has five buses from Němčice for the seven real ones.',
  '934': 'without 934 Němčice, 1 bus fewer; no other line here then joins Nezamyslice and Němčice.', '431': 'without 431 Nové Sady, 1 bus fewer; Nové Sady then has no bus to Prostějov.',
  '441': 'every 120 only to Polomí, 1 bus: four each way for the real five.', '931': 'with the 11:30 from Zlín typed too, 1 bus more.',
  '785032': 'one line every 60 to the shopping centre, also 2 buses: eight each way instead of ten.',
  '780853': 'the way back from Hanušovice at 14:55 instead of 17:00, 1 coach.', '449': 'the Tuesday and Wednesday times (15:00, 15:07, 15:15, 15:34), the same 1 bus.'}
-MORE = {'961': ' At 13:45 two buses are typed for one real one.', '931': ' The 11:30 from Zlín is left off.', '785032': ' At 13:55 two buses are typed for one real one.', '785004': ' Three more real buses run from Domamyslice to the bus station, one way only.',
-        '785061': ' Two more real buses run from nemocnice to Domamyslice and one to the bus station, one way only.'}
+MORE = {'961': ' At 13:45 two buses are typed for one real one.', '931': ' The 11:30 from Zlín is left off.', '785032': ' At 13:55 two buses are typed for one real one.',}
 HAND = {   # lines on real minutes that still differ from the timetable
  '446': ('The bus leaves Vysoká at 15:55; the real one leaves at 15:18 and waits at Kladky, ZŠ until 16:02. The 13:51 from Kladky to Na srdéčku is left off.', 'the real 15:18 from Vysoká; the bus then passes Kladky 37 minutes before the real 16:02.'),
  '447': ('The 13:46 from Konice stands for the 14:03 from Na srdéčku, and the 16:05 reaches Hvozd 14 minutes after the real bus leaves there. The round to Hvozd (12:30, back 12:55) is left off.', 'a line for that round, 1 bus more.'),

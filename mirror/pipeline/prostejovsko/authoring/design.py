@@ -36,11 +36,13 @@ L_('404', PV, 'Tovačov, autobusová stanice', 'Přerov, autobusové nádraží'
 X('404', (P('12:45'), ['11:25', '12:45']), (P('13:35'), ['13:35', '15:00']), window=('11:00', '16:00'))
 X('404 Biskupice', (P('14:15'), ['14:15']), (P('15:40'), ['15:40']), window=('14:00', '16:30'))
 L_('405', PV, 'Hrubčice, obecní úřad', 'Tovačov, autobusová stanice', 'Oplocany')
-for n, t in (('405', '16:50'), ('405 Bedihošť', '14:55')): B(n, 180, P(t), P('18:00'), dict(core='Hrubčice, obecní úřad'), dict(knot='Hrubčice, obecní úřad', core=PV))
+TV, OV = 'Tovačov, autobusová stanice', 'Hrubčice, Otonovice'
+for n, t, r in (('405', '16:50', P('18:00')), ('405 Bedihošť', '14:55', way(part(P('18:00'), to=TV), part(P('11:42'), to=OV), part(P('14:11'))))): B(n, 180, P(t), r, dict(core='Hrubčice, obecní úřad'), dict(knot='Hrubčice, obecní úřad', core=PV))
 
 # ------------------------------------------------------------------------------------------------ Otaslavice, Brodek, Vyškov, Určice
 L_('406', 'Otaslavice, pošta', 'Brodek u Prostějova', 'Nezamyslice, ZŠ')
-B('406', 120, P('15:30'), P('14:50'), {}, dict(core='Brodek u Prostějova'))
+BR = 'Brodek u Prostějova'
+Q('406', 240, (P('15:30'), '13:30'), (P('14:50'), '14:30', dict(core=BR)), (P('15:30'), '15:30'), (way(part(P('13:25')), part(P('14:07', L='408'), to='Otaslavice, pošta')), '12:30', dict(core=BR)))
 L_('408', PV, 'Otaslavice, pošta', 'Brodek u Prostějova', 'Podivice')
 B('408', 120, P('14:40'), P('15:40'))
 L_('409', PV, 'Vranovice-Kelčice, Vranovice', 'Dobrochov', 'Otaslavice, pošta')
@@ -132,7 +134,7 @@ def m_(n): return f'MHD Prostějov {n}'
 NEM, DOM, CEC = 'Prostějov, nemocnice', 'Prostějov, Domamyslice', 'Prostějov, Čechůvky'
 def F(line, m, a): return P(m, fr=a, L=line)
 L_('785002', PV, 'Prostějov, Brněnská', NEM);  B(m_(2), 40, F('785002', '15:40', PV), F('785002', '16:10', NEM))
-L_('785004', PV, 'Prostějov, Vápenice', DOM);  B(m_(4), 30, F('785004', '15:45', PV), F('785004', '16:07', DOM))
+L_('785004', PV, 'Prostějov, Vápenice', DOM);  B(m_(4), 24, F('785004', '15:45', PV), F('785004', '16:07', DOM))
 L_('785005', CEC, PV, NEM);                    B(m_(5), 30, F('785005', '14:43', CEC), F('785005', '15:05', NEM), dict(core=PV), dict(core=PV))
 L_('785007', DOM, PV, 'Prostějov, Průmyslová zóna B'); B(m_(7), 240, F('785007', '13:18', DOM), F('785007', '14:20', 'Prostějov, Průmyslová zóna B'))
 ZB = 'Prostějov, Průmyslová zóna B'
@@ -148,7 +150,7 @@ L_('785032', PV, 'Prostějov, sídliště Edvarda Beneše', NEM, OC)
 B(m_(32), 60, F('785032', '15:55', PV), F('785032', '16:29', NEM))
 X(m_(32) + ' OC', (F('785032', '12:40', PV), ['12:40']), (F('785032', '13:05', OC), ['13:05']), (F('785032', '13:55', PV), ['13:55']), (F('785032', '14:25', OC), ['14:25']), window=('12:30', '15:00'))
 L_('785041', PV, 'Prostějov, Žeranovská', DOM); B(m_(41), 120, F('785041', '15:35', PV), F('785041', '14:45', DOM))
-L_('785061', PV, NEM, DOM);                    B(m_(61), 60, F('785061', '15:10', PV), F('785061', '15:52', DOM))
+L_('785061', PV, NEM, DOM);                    B(m_(61), 48, F('785061', '15:10', PV), F('785061', '15:52', DOM))
 # ------------------------------------------------------------------------------------------------ coach
 L_('780853', KO, 'Ústí nad Orlicí, železniční stanice', 'Žamberk', 'Králíky, autobusová stanice', 'Hanušovice, železniční stanice')
 X('780853', (P('10:25'), ['10:25']), (P('17:00'), ['17:00']), window=('10:00', '17:30'))

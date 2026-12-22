@@ -75,9 +75,12 @@ line(CUR, [SCH, HAS, 'Hranice, Drahotuše, náměstí', SL],
 
 CUR = '926004'; DS, STU, JAR, CTP = 'Hranice, domov seniorů', 'Hranice, Studentská', 'Hranice, sídliště kapitána Jaroše', 'Hranice, CTP zadní brána'
 line(CUR, [HAS, DS, STU, SCH],
- 'Studentská – bus station – hospital – Masarykovo náměstí – the old people\'s home every hour; it also stands for the few trips of lines 6 and 7 to the home. Once an afternoon a bus runs from Schäfer to the CTP gates and back, partly as line 3. '
- 'Simplified: the real buses start at Studentská, Schäfer or the bus station and take several roads. The hourly one runs by CVH and Wienerberger towards the home and straight back; the few real trips by Struhlovsko are left to lines 1 and 8.',
- two('MHD Hranice 4', 60, 1, row(STU, DS, '12:25', 9, knot=HAS), row(DS, STU, '12:00', 10, core_to=HAS), n2='the old people\'s home'),
+ 'Schäfer or Studentská, in turn – bus station – hospital – Masarykovo náměstí – the old people\'s home every hour; it also stands for the few trips of lines 6 and 7 to the home. Once an afternoon a bus runs from Schäfer to the CTP gates and back, partly as line 3. '
+ 'Simplified: the real buses take several roads. Here the buses from and to Schäfer go by Struhlovsko, as the real 14:25 and the 12:47 back do, those from and to Studentská straight. '
+ 'Line 7\'s four calls at Nová ulice on the way to the bus station (14:09, 14:11, 14:41 and 15:00) have no slot of their own; lines 1 and 4 run there twice an hour.',
+ sim('MHD Hranice 4', 120, 1, 'Every 120, 1 bus, two ways in turn: Schäfer 12:24, 14:24, 16:24 and 18:24 → the old people\'s home, 31 minutes; from the home 13:00, 15:00, 17:00 and 19:00 → Studentská, 23 minutes; '
+     'Studentská 13:26, 15:26, 17:26 and 19:26 → the home, 30 minutes; from the home 13:58, 15:58, 17:58 and 19:58 → Schäfer, 24 minutes.',
+     row(SCH, DS, '14:24', 15, knot=HAS), row(DS, STU, '15:00', 10, core_to=HAS), row(STU, DS, '15:26', 9, knot=HAS), row(DS, SCH, '15:58', 12, core_to=HAS)),
  sim('MHD Hranice 4 + 3 CTP', 480, 1, 'Every 480, 1 bus, on the real minutes, for the change of shifts: Schäfer 13:18 as line 4 to sídliště kapitána Jaroše, on to the gates as line 3 (13:33 to 13:39), back 14:10 as line 3 to Schäfer, 15 minutes. '
      'Probably the same bus: line 3 leaves in the minute line 4 comes. The shift bus 929 from Odry (Novojičínsko) also stops at the gates.',
      row(SCH, JAR, '13:18', 11), on(JAR, CTP, 13, '926003', 'numbered 3 from here, the real 13:33'), row(CTP, SCH, '14:10', 16, L='926003')))

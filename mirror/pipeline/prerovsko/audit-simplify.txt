@@ -43,20 +43,20 @@
    926001   real  15 |  12 →  12 |  15 |  15 →  15 |  16 →  16
    926002   real  11 |   4 →   2 |   5 |   6 →   5 |  11 →  12
    926003   real  10 |   7 →   5 |   7 |   7 →   7 |  12 →  17
-   926004   real  12 |  10 →   6 |  10 |  11 →   9 |  20 →  17
+   926004   real  12 |  10 →   7 |  10 |  11 →   9 |  20 →  17
    926005   real   3 |   1 →   0 |   0 |   2 →   0 |   5 →   0   THIN
    926008   real   4 |   4 →   4 |   4 |   4 →   4 |   8 →   8
    928      real  13 |  12 →   1 |   6 |  12 →   6 |  16 →  16
    929      real   6 |   5 →   4 |   4 |   3 →   4 |   5 →   8
    940      real  28 |  16 →  17 |  20 |  17 →  19 |  28 →  28
    941      real  17 |   9 →   3 |   9 |  11 →   9 |  16 →  16
-   942      real   9 |   6 →   4 |   4 |   6 →   4 |   6 →  10
+   942      real   9 |   6 →   2 |   2 |   6 →   2 |   6 →  10
    943      real  12 |  10 →   7 |   9 |   9 →   8 |  14 →  12
    944      real  16 |   8 →   3 |   6 |   8 →   6 |   8 →  12
    949      real  10 |   8 →   1 |   5 |   9 →   5 |  16 →  10
    950      real   9 |   4 →   3 |   5 |   5 →   5 |   8 →   8
 
-LOST trips (had a slot, now none within 10 min or cut short): 147
+LOST trips (had a slot, now none within 10 min or cut short): 148
    403/8 Přerov, autobusové nádraží 14:35 → Prostějov, autobusová stanice 15:40: nearest slot 25 min off
    403/35 Prostějov, autobusová stanice 14:45 → Přerov, autobusové nádraží 15:55: nearest slot 35 min off
    403/9 Prostějov, autobusová stanice 16:10 → Tovačov, autobusová stanice 16:43: nearest slot 30 min off
@@ -163,7 +163,7 @@ LOST trips (had a slot, now none within 10 min or cut short): 147
    926003/8 Hranice, Slavíč, škola 16:02 → Hranice, autobusová stanice 16:25: nearest slot 27 min off
    926004/12 Hranice, domov seniorů 12:47 → Hranice, Schäfer 13:11: nearest slot 13 min off
    926004/17 Hranice, Studentská 15:30 → Hranice, Struhlovsko 15:47: its slot stops short of the last stop
-   926004/18 Hranice, Struhlovsko 15:54 → Hranice, Schäfer 16:06: nearest slot 15 min off
+   926004/18 Hranice, Struhlovsko 15:54 → Hranice, Schäfer 16:06: nearest slot 14 min off
    926005/6 Hranice, Lhotka, náves 14:40 → Hranice, autobusová stanice 14:50: no slot
    926005/12 Hranice, Lhotka, náves 16:00 → Hranice, autobusová stanice 16:10: no slot
    928/13 Hranice, autobusová stanice 12:20 → Spálov, obecní úřad 13:02: nearest slot 15 min off
@@ -188,12 +188,13 @@ LOST trips (had a slot, now none within 10 min or cut short): 147
    941/26 Bystřice pod Hostýnem, autobusová stanice 17:00 → Přerov, autobusové nádraží 17:37: nearest slot 22 min off
    941/23 Přerov, autobusové nádraží 17:05 → Bystřice pod Hostýnem, autobusová stanice 17:42: nearest slot 15 min off
    942/9 Přerov, autobusové nádraží 14:45 → Kostelec u Holešova, náměstí 15:15: nearest slot 17 min off
-   942/12 Kostelec u Holešova, náměstí 15:28 → Přerov, autobusové nádraží 15:55: nearest slot 21 min off
+   942/12 Kostelec u Holešova, náměstí 15:28 → Přerov, autobusové nádraží 15:55: nearest slot 24 min off
    942/11 Přerov, autobusové nádraží 16:15 → Kostelec u Holešova, Karlovice, restaurace 16:47: nearest slot 13 min off
+   942/14 Kostelec u Holešova, Karlovice, restaurace 17:05 → Přerov, autobusové nádraží 17:39: nearest slot 45 min off
    943/23 Přerov, autobusové nádraží 14:50 → Všechovice, autobusová stanice 15:48: its slot stops short of the last stop
-   943/25 Přerov, autobusové nádraží 16:05 → Všechovice, autobusová stanice 17:05: nearest slot 25 min off
+   943/25 Přerov, autobusové nádraží 16:05 → Všechovice, autobusová stanice 17:05: nearest slot 23 min off
    943/26 Všechovice, autobusová stanice 17:33 → Dřevohostice, náměstí 18:13: nearest slot 50 min off
-   943/29 Dřevohostice, náměstí 19:00 → Všechovice, autobusová stanice 19:30: nearest slot 59 min off
+   943/29 Dřevohostice, náměstí 19:00 → Všechovice, autobusová stanice 19:30: nearest slot 61 min off
    944/17 Soběchleby, kostel 13:10 → Bystřice pod Hostýnem, autobusová stanice 13:35: nearest slot 25 min off
    944/18 Bystřice pod Hostýnem, autobusová stanice 14:05 → Žákovice, kulturní dům 14:20: nearest slot 37 min off
    944/21 Žákovice, kulturní dům 14:20 → Bystřice pod Hostýnem, autobusová stanice 14:35: nearest slot 35 min off

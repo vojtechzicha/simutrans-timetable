@@ -19,7 +19,7 @@ c['coverage_exceptions'] = {
  'Ivaň, rozcestí': 'On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404 (Prostějovsko) stops there, 12:45 from Prostějov, and 404 Biskupice on its way back.',
  'Tovačov, Prostějovská': 'On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404, 404 Biskupice and 405 (Prostějovsko) stop there.',
  'Olomouc, autobusové nádraží': 'The real 512 of 13:58 ends there and the 15:35 starts there, 6 minutes from the main station, where 512 ends here.',
- 'Lipník nad Bečvou, Trnávka': 'Three real trips of 520 between Lipník and Dolní Újezd stop there. 345 (Olomoucko) stops there all afternoon.',
+ 'Lipník nad Bečvou, Trnávka': 'Three real trips of 520 between Lipník and Dolní Újezd stop there (14:12, 14:18 and 16:33). 345 (Olomoucko) stops there all afternoon.',
  'Lipník nad Bečvou, Loučka, hřbitov': 'One real trip of 520 stops there, at 19:14 (18:45 from Lipník). Loučka, škola is on 519, 520 and 521.',
  'Potštát, škola': 'The real 12:35 from Hranice and one school trip to Boškov (15:50, 4 minutes) call there, 3 minutes from the bus station.',
  'Milotice nad Bečvou, u kaple': 'A stop on one school trip of 535 (15:45 from Špičky). Milotice, E-TECHNIK is on 535 and 536.'}
@@ -88,8 +88,7 @@ for L, x in S.items():
     alt = OWN.get(L) or (SAME if n == B else REAL).format(n=bus(n), b=(B if n != B else bus(B) if B > 1 else 'bus'), u=UNEVEN if D['uneven'][L] else '')
     if L in ('523', '929', '519'): alt = {'523': 'a line of its own for that round, one bus more', '929': 'the real trips from and to Bělotín, with empty runs, the same 2 buses', '519': 'every 90, the same bus: with 520 as many buses to Dolní Újezd as in reality, but 16 minutes from the real ones on average instead of 4'}[L]
     out.append([L, t.strip(), alt + '.'])
-out += [['926007', 'Line 7 has no card of its own. Between the bus station and Nová ulice there are 16 buses to the bus station and 17 from it, 12:00–20:00, for the real 19 each way: the four trips there of the two lines 7 all run between 14:02 and 15:02.', 'a line of its own for these trips, one bus more.'],
-        ['926004', 'From sídliště kapitána Jaroše towards Struhlovsko there are eight buses, all of line 1, for the real ten (14:25 from Schäfer and 15:30 from Studentská are the other two).', 'the hourly bus of line 4 by Struhlovsko towards the home, one bus more.']]
+out += [['926007', 'Line 7 has no card of its own. Between the bus station and Nová ulice there are 16 buses to the bus station and 17 from it, 12:00–20:00, for the real 19 each way: the four trips there of the two lines 7 all run between 14:02 and 15:02.', 'a line of its own for these trips, one bus more.']]
 c['owner_checks'] = out
 sys.path.insert(0, os.path.join(PIPE, 'audit')); from history import clean_config; clean_config(c)
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

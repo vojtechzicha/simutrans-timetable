@@ -408,7 +408,7 @@
     "Olomouc, Tržnice plocha",
     "Olomouc, autobusové nádraží"
    ],
-   "note": "Prostějov – Olšany – Olomouc every 45 minutes, on two lines that take turns: 400 straight to Tržnice plocha, 400 Bystročice out through Bystročice and on to the bus station. Every bus back runs straight. Simplified: the real buses leave at uneven minutes, nine from Prostějov to Olomouc between 12:00 and 20:00, four of them by Bystročice, and eight back. The short trips have no line of their own: between Lutín, Olšany and Prostějov 412 runs too. Licence 891400 (VOJTILA TRANS) runs some of the trips.",
+   "note": "Prostějov – Olšany – Olomouc every 45 minutes, on two lines that take turns: 400 straight to Tržnice plocha, 400 Bystročice out through Bystročice and on to the bus station. Every bus back runs straight. Simplified: the real buses leave at uneven minutes, nine from Prostějov to Olomouc between 12:00 and 20:00, four of them by Bystročice, and eight back. The short trips have no line of their own (Olomouc 12:05 to Olšany, Prostějov 14:45 to Lutín, Lutín 14:15 and 15:15 to Prostějov, and Olšany 15:05 to Olomouc and 15:07 to Prostějov): 400 stops at Olšany, and between Lutín and Prostějov 401 and 412 run. Licence 891400 (VOJTILA TRANS) runs some of the trips.",
    "sim": [
     {
      "name": "400",
@@ -887,7 +887,7 @@
     "Tovačov, autobusová stanice",
     "Oplocany"
    ],
-   "note": "Prostějov – Kralice – Hrubčice – Tovačov – Oplocany every 80 to 100 minutes, by turns by Mubea (405) and by Bedihošť, ZŠ (405 Bedihošť); every bus back runs by Mubea. Simplified: five real buses each way at uneven minutes, two of the five out by Bedihošť (13:45 and 14:55); some turn at Tovačov or Hrubčice, and the 16:00 from Oplocany comes back by Biskupice.",
+   "note": "Prostějov – Kralice – Hrubčice – Tovačov – Oplocany every 80 to 100 minutes, by turns by Mubea (405) and by Bedihošť, ZŠ (405 Bedihošť); every bus back runs by Mubea, those of 405 Bedihošť also by Hrubčice, Otonovice, where the real 14:11 starts. Simplified: five real buses each way at uneven minutes, two of the five out by Bedihošť (13:45 and 14:55); some turn at Tovačov or Hrubčice, and the 16:00 from Oplocany comes back by Biskupice.",
    "sim": [
     {
      "name": "405",
@@ -1001,6 +1001,8 @@
         "Tovačov, Prostějovská",
         "Ivaň",
         "Klopotovice",
+        "Hrubčice, Otonovice",
+        "Hrubčice",
         "Hrubčice, obecní úřad",
         "Hrubčice, Kralická",
         "Kralice na Hané, Hrubčická",
@@ -1013,17 +1015,17 @@
         "Prostějov, Újezd",
         "Prostějov, autobusová stanice"
        ],
-       "rt": 40,
+       "rt": 46,
        "lay": 2,
        "knot": "Hrubčice, obecní úřad",
-       "knot_rt": 20,
+       "knot_rt": 28,
        "knot_at": [
-        "14:35"
+        "14:28"
        ],
        "core_to": "Prostějov, autobusová stanice"
       }
      ],
-     "why": "Every 180, 1 bus: Prostějov, bus station 12:05, 15:05 and 18:05 – Bedihošť, ZŠ – Kralice – Hrubčice – Tovačov – Oplocany, restaurace, 53 minutes; Oplocany 14:15 and 17:15 back by Mubea, 40 minutes."
+     "why": "Every 180, 1 bus: Prostějov, bus station 12:05, 15:05 and 18:05 – Bedihošť, ZŠ – Kralice – Hrubčice – Tovačov – Oplocany, restaurace, 53 minutes; Oplocany 14:00 and 17:00 back by Hrubčice, Otonovice and Mubea, 46 minutes."
     }
    ]
   },
@@ -1033,11 +1035,11 @@
     "Brodek u Prostějova",
     "Nezamyslice, ZŠ"
    ],
-   "note": "Otaslavice – Brodek – Dobromilice – Nezamyslice every two hours. Simplified: four real buses each way; the 13:25 from Nezamyslice ends at Brodek, and the 16:30 goes round by Ondratice (408). The real 12:55 from Otaslavice is probably the bus that comes from Prostějov as 409.",
+   "note": "Otaslavice – Brodek – Dobromilice – Nezamyslice every two hours; every second bus back goes round by Ondratice and Sněhotice. Simplified: four real buses each way. The 16:30 from Nezamyslice goes round by Ondratice; the 13:25 ends at Brodek, and the 14:07 of 408 from there to Ondratice, Sněhotice and Otaslavice is probably the same bus. The real 12:55 from Otaslavice is probably the bus that comes from Prostějov as 409.",
    "sim": [
     {
      "name": "406",
-     "every": 120,
+     "every": 240,
      "legs": [
       {
        "fr": "Otaslavice, pošta",
@@ -1084,12 +1086,64 @@
        "rt": 32,
        "lay": 2,
        "at": [
-        "12:30"
+        "14:30"
        ],
        "core_to": "Brodek u Prostějova, zámek"
+      },
+      {
+       "fr": "Otaslavice, pošta",
+       "to": "Nezamyslice, ZŠ",
+       "stops": [
+        "Otaslavice, pošta",
+        "Otaslavice, transformátor",
+        "Brodek u Prostějova, zámek",
+        "Brodek u Prostějova",
+        "Hradčany-Kobeřice, Kobeřice",
+        "Hradčany-Kobeřice, Hradčany, dolní konec",
+        "Dobromilice, pohostinství",
+        "Dobromilice, stolářství",
+        "Doloplazy, obecní úřad",
+        "Víceměřice, rozcestí 0.1",
+        "Nezamyslice, železniční stanice",
+        "Nezamyslice, ZŠ"
+       ],
+       "rt": 27,
+       "lay": 2,
+       "at": [
+        "15:30"
+       ]
+      },
+      {
+       "fr": "Nezamyslice, ZŠ",
+       "to": "Otaslavice, pošta",
+       "stops": [
+        "Nezamyslice, ZŠ",
+        "Nezamyslice, železniční stanice",
+        "Víceměřice, rozcestí 0.1",
+        "Doloplazy, obecní úřad",
+        "Dobromilice, stolářství",
+        "Dobromilice, pohostinství",
+        "Hradčany-Kobeřice, Hradčany, dolní konec",
+        "Hradčany-Kobeřice, Kobeřice",
+        "Brodek u Prostějova",
+        "Brodek u Prostějova, křižovatka",
+        "Ondratice, obec",
+        "Ondratice, dolní konec",
+        "Brodek u Prostějova, křižovatka",
+        "Brodek u Prostějova, Sněhotice, pomník",
+        "Brodek u Prostějova, křižovatka",
+        "Otaslavice, transformátor",
+        "Otaslavice, pošta"
+       ],
+       "rt": 43,
+       "lay": 2,
+       "at": [
+        "12:30"
+       ],
+       "core_to": "Brodek u Prostějova, křižovatka"
       }
      ],
-     "why": "Every 120, 1 bus: Otaslavice, pošta :30 in odd hours – Brodek – Dobromilice – Nezamyslice, ZŠ, 27 minutes; Nezamyslice :30 in even hours back by Víceměřice, ÚSP, 32 minutes. Only the real 14:50 back calls at Víceměřice, ÚSP."
+     "why": "Every 240, 1 bus, four rows: Otaslavice, pošta 13:30 and 17:30 by Brodek and Dobromilice to Nezamyslice, ZŠ, 27 minutes; Nezamyslice 14:30 and 18:30 back by Víceměřice, ÚSP, as the real 14:50, 32 minutes; Otaslavice 15:30 and 19:30 out again, 27 minutes; Nezamyslice 12:30 and 16:30 back by Brodek, Ondratice and Sněhotice, 43 minutes."
     }
    ]
   },
@@ -1100,7 +1154,7 @@
     "Brodek u Prostějova",
     "Podivice"
    ],
-   "note": "Prostějov – Otaslavice – Brodek – Podivice every two hours, at the minutes of the real 14:40, 16:40 and 18:40 out and the 15:40 back. Left off: two trips from Brodek, the school round at 13:10 by Želeč, Ondratice and Sněhotice to Otaslavice, and the 14:07 by Otaslavice to Prostějov; their stops are on this line and on 957.",
+   "note": "Prostějov – Otaslavice – Brodek – Podivice every two hours, at the minutes of the real 14:40, 16:40 and 18:40 out and the 15:40 back. Left off: two trips from Brodek, the school round at 13:10 by Želeč, Ondratice and Sněhotice to Otaslavice, and the 14:07 by Otaslavice to Prostějov; every second 406 from Nezamyslice runs through Ondratice and Sněhotice in their place.",
    "sim": [
     {
      "name": "408",
@@ -2674,7 +2728,7 @@
     "Přemyslovice, sokolovna",
     "Konice, autobusová stanice"
    ],
-   "note": "Prostějov – Kostelec – Přemyslovice – Konice every hour, at :40 from Prostějov and :44 from Konice; most real buses leave within ten minutes of these. Simplified: five real buses out and six back; the 15:30 and the 18:55 out and the 19:35 back only run between Prostějov and Přemyslovice, and the 14:40 goes on from Konice to Březsko (447 Březsko).",
+   "note": "Prostějov – Kostelec – Přemyslovice – Konice every hour, at :40 from Prostějov and :44 from Konice; most real buses leave within ten minutes of these. Simplified: five real buses out and six back; the 15:30 and the 18:55 out and the 19:35 back only run between Prostějov and Přemyslovice, and the 14:40 goes on from Konice to Březsko (447 Březsko). The 11:50 from Prostějov and the 12:50 from Konice go by Nová Dědina, čekárna and ZŠ, where 439 Lutín and 448 stop.",
    "sim": [
     {
      "name": "438",
@@ -2925,7 +2979,7 @@
     "Konice, autobusová stanice",
     "Kladky, ZŠ"
    ],
-   "note": "Prostějov – Kostelec – Pěnčín – Laškov – Konice – Kladky every 90 minutes. Simplified: six real buses leave Prostějov, four of them for Kladky, and three come back; one more leaves Kladky at 20:10. Half of the real buses out go by Laškov, čekárna, the others straight.",
+   "note": "Prostějov – Kostelec – Pěnčín – Laškov – Konice – Kladky every 90 minutes. Simplified: six real buses leave Prostějov, four of them for Kladky, and three come back; one more leaves Kladky at 20:10. Between Prostějov and Budětsko there are five buses here for the real six: the 13:45 has no slot. 440 runs at 13:13 and 14:43, 438 to Konice at 13:40 and 441 to Laškov at 14:00. Half of the real buses out go by Laškov, čekárna, the others straight.",
    "sim": [
     {
      "name": "440",
@@ -2974,7 +3028,7 @@
        "rt": 84,
        "lay": 2,
        "at": [
-        "12:00"
+        "13:13"
        ],
        "core_to": "Konice, autobusová stanice"
       },
@@ -3022,12 +3076,12 @@
        "knot": "Konice, autobusová stanice",
        "knot_rt": 28,
        "knot_at": [
-        "12:39"
+        "13:41"
        ],
        "core_to": "Prostějov, autobusová stanice"
       }
      ],
-     "why": "Every 90, 2 buses: Prostějov, bus station 12:00, 13:30, 15:00, 16:30, 18:00 and 19:30 – Kostelec – Čechy pod Kosířem – Pěnčín – Laškov – Konice – Hvozd – Ludmírov – Kladky, ZŠ, 84 minutes; Kladky 12:11, 13:41, 15:11, 16:41, 18:11 and 19:41 back the same way, but not by Laškov, čekárna, 77 minutes."
+     "why": "Every 90, 2 buses: Prostějov, bus station 13:13, 14:43, 16:13, 17:43 and 19:13 – Kostelec – Čechy pod Kosířem – Pěnčín – Laškov – Konice – Hvozd – Ludmírov – Kladky, ZŠ, 84 minutes; Kladky 13:13, 14:43, 16:13, 17:43 and 19:13 back the same way, but not by Laškov, čekárna, 77 minutes."
     }
    ]
   },
@@ -4782,11 +4836,11 @@
     "Prostějov, Vápenice",
     "Prostějov, Domamyslice"
    ],
-   "note": "Bus station – Drozdovice – Domamyslice every 30 minutes: 16 buses each way. Really sixteen go out and nineteen come back: three more run one way only, from Domamyslice to the bus station.",
+   "note": "Bus station – Drozdovice – Domamyslice every 24 minutes, 20 buses each way. Really sixteen go out and nineteen come back, at uneven minutes.",
    "sim": [
     {
      "name": "MHD Prostějov 4",
-     "every": 30,
+     "every": 24,
      "legs": [
       {
        "fr": "Prostějov, autobusová stanice",
@@ -4807,7 +4861,7 @@
        "rt": 20,
        "lay": 2,
        "at": [
-        "12:05"
+        "12:22"
        ]
       },
       {
@@ -4829,11 +4883,11 @@
        "rt": 19,
        "lay": 2,
        "at": [
-        "12:27"
+        "12:00"
        ]
       }
      ],
-     "why": "Every 30, 2 buses: bus station :05 and :35 – Vápenice – Drozdovice – Čechovice – Domamyslice, 20 minutes; Domamyslice :27 and :57 back, 19 minutes."
+     "why": "Every 24, 2 buses: bus station 12:22, 12:46, 13:10 and so on every 24 minutes – Vápenice – Drozdovice – Čechovice – Domamyslice, 20 minutes; Domamyslice 12:00, 12:24, 12:48 and so on every 24 minutes back, 19 minutes."
     }
    ]
   },
@@ -5468,7 +5522,7 @@
     "Prostějov, Žeranovská",
     "Prostějov, Domamyslice"
    ],
-   "note": "Bus station – Újezd – Domamyslice every two hours with one bus. Four real buses each way at uneven minutes; 4 runs to Domamyslice every half hour.",
+   "note": "Bus station – Újezd – Domamyslice every two hours with one bus. Four real buses each way at uneven minutes; 4 runs to Domamyslice every 24 minutes.",
    "sim": [
     {
      "name": "MHD Prostějov 41",
@@ -5525,11 +5579,11 @@
     "Prostějov, nemocnice",
     "Prostějov, Domamyslice"
    ],
-   "note": "Bus station – nemocnice – Domamyslice every hour with one bus; the 12:10, 13:10, 14:10, 15:10 and 12:35 are real. Eight real buses each way, most of them between 12:00 and 16:00. Three more run one way only and are left off: two from nemocnice to Domamyslice (14:30, 14:54) and one from nemocnice to the bus station (17:30).",
+   "note": "Bus station – nemocnice – Domamyslice every 48 minutes with one bus, ten buses each way. Really ten run from nemocnice to Domamyslice, two of them only from there (14:30 and 14:54), and eight come back from Domamyslice; one more runs from nemocnice to the bus station (17:30). Most of them run between 12:00 and 16:00.",
    "sim": [
     {
      "name": "MHD Prostějov 61",
-     "every": 60,
+     "every": 48,
      "legs": [
       {
        "fr": "Prostějov, autobusová stanice",
@@ -5572,11 +5626,11 @@
        "rt": 22,
        "lay": 2,
        "at": [
-        "12:35"
+        "12:34"
        ]
       }
      ],
-     "why": "Every 60, 1 bus: bus station :10 – Plumlovská – nemocnice – koupelky – Domamyslice, 20 minutes; Domamyslice :35 back, 22 minutes."
+     "why": "Every 48, 1 bus: bus station 12:10, 12:58, 13:46 and so on every 48 minutes – Plumlovská – nemocnice – koupelky – Domamyslice, 20 minutes; Domamyslice 12:34, 13:22, 14:10 and so on every 48 minutes back, 22 minutes."
     }
    ]
   },
@@ -5729,13 +5783,13 @@
   ],
   [
    "405",
-   "405 every 180 and 405 Bedihošť every 180. Real trips more than 15 minutes from a slot: Hrubčice, Otonovice 14:11; Tovačov 16:48; Prostějov 17:45 and 18:45; Oplocany 18:00. Slots with no real bus within 15 minutes: Prostějov 18:05 and 19:45; Oplocany 14:15, 17:15 and 18:45.",
+   "405 every 180 and 405 Bedihošť every 180. Real trips more than 15 minutes from a slot: Tovačov 16:48; Prostějov 17:45 and 18:45; Oplocany 18:00. Slots with no real bus within 15 minutes: Prostějov 18:05 and 19:45; Oplocany 17:00 and 18:45.",
    "the real minutes, every 480: at least 2 buses, the same as here."
   ],
   [
    "406",
-   "Typed every 120. Real trips more than 15 minutes from a slot: Otaslavice 12:55 and 17:05; Nezamyslice 13:25 and 14:50. Slots with no real bus within 15 minutes: Otaslavice 17:30 and 19:30; Nezamyslice 12:30 and 14:30.",
-   "the real minutes, every 480: at least 2 buses instead of 1."
+   "Typed every 240. Real trips more than 15 minutes from a slot: Otaslavice 12:55 and 17:05; Nezamyslice 13:25 and 14:50. Slots with no real bus within 15 minutes: Otaslavice 17:30 and 19:30; Nezamyslice 12:30 and 14:30.",
+   "every 120 with one road back, the same 1 bus; Sněhotice then has four buses from Brodek for the real six."
   ],
   [
    "408",
@@ -5799,8 +5853,8 @@
   ],
   [
    "440",
-   "Typed every 90. Real trips more than 15 minutes from a slot: Prostějov 14:20, 17:32 and 18:50; Konice 15:15; Kladky 15:35. Slots with no real bus within 15 minutes: Prostějov 12:00, 18:00 and 19:30; Kladky 13:41, 15:11, 16:41, 18:11 and 19:41.",
-   "the real minutes, every 480: at least 4 buses instead of 2."
+   "Typed every 90. Real trips more than 15 minutes from a slot: Kladky 12:15 and 15:35; Prostějov 13:45, 14:20, 15:00 and 18:50. Slots with no real bus within 15 minutes: Prostějov 13:13, 14:43 and 19:13; Kladky 13:13, 16:13, 17:43 and 19:13.",
+   "every 60, 3 buses: eight each way for the six or seven real ones out and the three back."
   ],
   [
    "441",
@@ -5869,8 +5923,8 @@
   ],
   [
    "MHD Prostějov 4",
-   "Typed every 30. Slots with no real bus within 15 minutes: Prostějov 13:05, 17:05 and 19:05; Domamyslice 17:27, 18:27 and 19:27. Three more real buses run from Domamyslice to the bus station, one way only.",
-   "every 20, 3 buses: 24 each way."
+   "Typed every 24. Slots with no real bus within 15 minutes: Prostějov 13:10, 17:10, 18:22, 19:10 and 19:58; Domamyslice 12:00, 13:12, 14:48, 16:48, 17:36, 18:24 and 19:36.",
+   "every 30, the same 2 buses: 16 each way, fewer than the nineteen real ones back."
   ],
   [
    "MHD Prostějov 5",
@@ -5909,8 +5963,8 @@
   ],
   [
    "MHD Prostějov 61",
-   "Typed every 60. Real trips more than 15 minutes from a slot: Prostějov 13:30, 13:40 and 14:35; Domamyslice 13:52, 14:10, 14:52 and 15:52; nemocnice 14:54. Slots with no real bus within 15 minutes: Prostějov 16:10, 17:10 and 18:10; Domamyslice 13:35, 15:35 and 16:35. Two more real buses run from nemocnice to Domamyslice and one to the bus station, one way only.",
-   "every 40, 2 buses: 12 each way."
+   "Typed every 48. Real trips more than 15 minutes from a slot: Prostějov 13:30 and 14:10; Domamyslice 13:52 and 14:40; nemocnice 14:30. Slots with no real bus within 15 minutes: Prostějov 16:10, 16:58, 17:46 and 18:34; Domamyslice 13:22, 16:34 and 18:58.",
+   "every 60, the same 1 bus: 8 each way."
   ],
   [
    "Coach 780853",

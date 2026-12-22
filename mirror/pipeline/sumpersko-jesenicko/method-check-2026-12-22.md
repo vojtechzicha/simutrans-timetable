@@ -7,7 +7,7 @@ Timetable: CIS JŘ bus export of 9 Dec 2026 (`cr-plan/data/raw/jdf/2026-12-11`),
 | | Simutrans lines | rows | buses |
 |---|---|---|---|
 | draft of 12 Dec without MHD Zábřeh | 61 | 203 | 72 |
-| now | 58 | 124 | 74 |
+| now | 58 | 130 | 75 |
 
 ## One bus on two numbers
 
@@ -27,33 +27,30 @@ The export documents no run-on in this kraj, so each pair is judged by its own w
 
 ## Stretches with fewer typed than real departures
 
-Counted per direction between neighbouring stops, over the lines of this sheet: 57 of 1188. 52 are short by one trip, mostly the one that left before 12:00 and passes there after it; 5 by two or three, named under Reasons.
+Counted per direction between neighbouring stops, over the lines of this sheet: 48 of 1188. 44 are short by one trip, mostly the one that left before 12:00 and passes there after it; 4 by two or three, named under Reasons.
 
-- real 1, typed 0: Brníčko, pod lipami → Kolšov, hájenka; Chromeč, náves → Vyšehoří, u kaple; Jakubovice, horní konec → Jakubovice, kostel; Jakubovice, kostel → Jakubovice, rozcestí; Kolšov, hájenka → Brníčko, pod lipami; Kolšov, hájenka → Kolšov, restaurace; Kolšov, restaurace → Kolšov, hájenka; Králíky, autobusová stanice → Králíky, Červený Potok, odbočka železniční stanice; Králíky, Červený Potok, kostel → Malá Morava, Zlatý Potok, bytovky; Králíky, Červený Potok, odbočka železniční stanice → Králíky, Červený Potok, kostel; Malá Morava, Zlatý Potok, bytovky → Malá Morava, pohostinství; Oskava, Mostkov, kaple → Oskava, Mostkov, rozcestí Václavov; Oskava, Mostkov, kaple → Oskava, Nemrlov, rozcestí Mostkov; Oskava, Mostkov, rozcestí Václavov → Oskava, Mostkov, kaple; Oskava, Nemrlov, rozcestí Mostkov → Oskava, Mostkov, kaple; Petrov nad Desnou, u konečné železniční stanice → Sobotín, škola; Písařov, Kocanda → Jakubovice, horní konec; Rapotín, samota → Rapotín, U Ptáčka; Sobotín, škola → Sobotín, koliba; Vyšehoří, u kaple → Bohutín, hasičárna
+- real 1, typed 0: Brníčko, pod lipami → Kolšov, hájenka; Chromeč, náves → Vyšehoří, u kaple; Kolšov, hájenka → Brníčko, pod lipami; Kolšov, hájenka → Kolšov, restaurace; Kolšov, restaurace → Kolšov, hájenka; Králíky, autobusová stanice → Králíky, Červený Potok, odbočka železniční stanice; Králíky, Červený Potok, kostel → Malá Morava, Zlatý Potok, bytovky; Králíky, Červený Potok, odbočka železniční stanice → Králíky, Červený Potok, kostel; Malá Morava, Zlatý Potok, bytovky → Malá Morava, pohostinství; Oskava, Mostkov, kaple → Oskava, Mostkov, rozcestí Václavov; Oskava, Mostkov, kaple → Oskava, Nemrlov, rozcestí Mostkov; Oskava, Mostkov, rozcestí Václavov → Oskava, Mostkov, kaple; Oskava, Nemrlov, rozcestí Mostkov → Oskava, Mostkov, kaple; Petrov nad Desnou, u konečné železniční stanice → Sobotín, škola; Rapotín, samota → Rapotín, U Ptáčka; Sobotín, škola → Sobotín, koliba; Vyšehoří, u kaple → Bohutín, hasičárna
 - real 2, typed 0: Sobotín, koliba → Sobotín, zdravotní středisko; Šumperk, Zábřežská samoobsluha → Šumperk, nemocnice; Šumperk, nemocnice → Šumperk, Vančurova 41
 - real 3, typed 0: Jeseník, nemocnice → Jeseník, železniční stanice
 - real 4, typed 3: Šumperk, rozcestí k nemocnici → Šumperk, TDK
 - real 5, typed 4: Rapotín, kostel → Rapotín, pila
-- real 6, typed 5: Petrov nad Desnou, u konečné železniční stanice → Sobotín, koliba; Šumperk, Husitská Jiráskovy sady → Šumperk, K. H. Máchy 20; Šumperk, Jeremenkova 17 → Šumperk, autobusová stanice; Šumperk, K. H. Máchy 20 → Šumperk, Wolkerova 16; Šumperk, Krameriova 4 → Šumperk, Jeremenkova 17; Šumperk, Nezvalova Na vyhlídce → Šumperk, Krameriova 4; Šumperk, Wolkerova 16 → Šumperk, Nezvalova Na vyhlídce
+- real 6, typed 5: Šumperk, Husitská Jiráskovy sady → Šumperk, K. H. Máchy 20; Šumperk, Jeremenkova 17 → Šumperk, autobusová stanice; Šumperk, K. H. Máchy 20 → Šumperk, Wolkerova 16; Šumperk, Krameriova 4 → Šumperk, Jeremenkova 17; Šumperk, Nezvalova Na vyhlídce → Šumperk, Krameriova 4; Šumperk, Wolkerova 16 → Šumperk, Nezvalova Na vyhlídce
 - real 7, typed 6: Bratrušov, Osíkov, rozcestí → Bratrušov, konečná; Bratrušov, konečná → Bratrušov, č. 11; Bratrušov, obchod → Bratrušov, restaurace U rychty; Bratrušov, restaurace U rychty → Šumperk, rozcestí k sanatoriu; Bratrušov, č. 11 → Bratrušov, škola; Bratrušov, škola → Bratrušov, obchod; Libina, Svazarm → Libina, náměstí; Libina, Svazarm → Libina, u kříže; Libina, náměstí → Libina, Svazarm; Libina, u Cásků → Libina, u kříže; Libina, u kříže → Libina, Svazarm; Libina, u kříže → Libina, u Cásků; Šumperk, náměstí Republiky → Šumperk, Mototechna; Šumperk, rozcestí k sanatoriu → Šumperk, náměstí Republiky
 - real 8, typed 7: Libina, horní škola → Libina, u Lišáka; Libina, u Cásků → Libina, náměstí; Libina, u Lišáka → Libina, Domov důchodců
 - real 9, typed 8: Libina, Domov důchodců → Libina, náměstí
-- real 11, typed 10: Petrov nad Desnou, obecní úřad → Petrov nad Desnou, u konečné železniční stanice; Vlčice, obecní úřad → Javorník, autobusová stanice
-- real 12, typed 10: Petrov nad Desnou, zastávka → Petrov nad Desnou, obecní úřad
-- real 12, typed 11: Petrov nad Desnou, obecní úřad → Petrov nad Desnou, zastávka; Petrov nad Desnou, u konečné železniční stanice → Petrov nad Desnou, obecní úřad
 - real 17, typed 16: Šumperk, nemocnice → Šumperk, rozcestí k nemocnici
 
-Reasons: Oskava, Mostkov, kaple and Sobotín, škola are exceptions; Kolšov, hájenka and Vyšehoří have Zábřežsko lines, Zlatý Potok and Červený Potok line 951 (Orlickoústecko); the hospital loop of town line 3 has town line 4; inside Petrov nad Desnou really two or three buses leave in one minute (15:44 / 15:45, 17:45), nine different departures against ten typed; Sobotín, koliba → zdravotní středisko is the road of two trips to Vernířovice that turn aside to koliba, which the Rudoltice bus serves; Jeseník, nemocnice → railway station has line 112 from the bus station; Jakubovice, horní konec has Zábřežsko 273 and 283.
+Reasons: Oskava, Mostkov, kaple and Sobotín, škola are exceptions; Kolšov, hájenka and Vyšehoří have Zábřežsko lines, Zlatý Potok and Červený Potok line 951 (Orlickoústecko); the hospital loop of town line 3 has town line 4; Sobotín, koliba → zdravotní středisko is the road of two trips to Vernířovice that turn aside to koliba, which the Rudoltice bus serves; Jeseník, nemocnice → railway station has line 112 from the bus station; Jakubovice, horní konec has Zábřežsko 273 and 283.
 
 ## Audits
 
 - Step 4 (`audit-step4.md`): the interval lines bend the minutes, so their legs come out EMPTY or FEWER; each difference over 15 minutes is under To check on the page.
-- `audit-branch.txt`: BRANCH flags are lines that share a road and are read at one stop: 203 (Leština, Dlouhomilov), 215 (the 13:30 goes on to Vernířovice), 220 (the 13:30 goes on to Hanušovice), 120 (Bílá Voda).
+- `audit-branch.txt`: BRANCH flags are lines that share a road and are read at one stop: 203 (Leština, Dlouhomilov), 215 (the 13:30 goes on to Vernířovice), 120 (Bílá Voda), 206 Štíty, 220 and 120 Žulová (other trips of the line read at the same stop).
 - `audit-path.txt`: none. `audit-passing.txt`: the EACH WAY lines are the interval lines; their counts are at least the real ones (table above).
 - `thin_both.py` lists two lines read alone: 126 Velká Kraš railway station – Vidnava (7 / 8 real, 4 / 4 typed; line 119 runs the rest) and town line 3 at the hospital (town line 4).
-- `scripts/oneway_check.py` (copy of Přerovsko) and a count over every pair of villages with a direct bus, each direction alone: what is left are single real trips by another road, each named on its card (206 by Vyšehoří and Jakubovice, 203 Brníčko – Leština, 204 Mostkov, 121 by Nová Červená Voda, 115 from Kolnovice, 215 Šumperk – Vernířovice and Rudoltice – Vernířovice, 220 Habartice – Hanušovice, 120 Vlčice 14:20) or left out with a reason (220 from Šumperk, 227 from Králíky).
+- `scripts/oneway_check.py` (copy of Přerovsko) and a count over every pair of villages with a direct bus, each direction alone: what is left are single real trips by another road, each named on its card (206 by Vyšehoří, 203 Brníčko – Leština, 204 Mostkov, 121 by Nová Červená Voda, 115 from Kolnovice, 215 Šumperk – Vernířovice and Rudoltice – Vernířovice) or left out with a reason (220 from Šumperk, 227 from Králíky).
 - Shared roads: mean wait typed against real worked out from the real stop times, joined lines and rings too; a little longer than really on Ruda nad Moravou – Šumperk (47 against 43 minutes) and Velká Kraš – Vidnava (29 against 27), shorter on the others.
-- `registers/PAK/settle_check.py --min 1` over the five sheets, the entries of this sheet. Calls: Petrov nad Desnou 25 → 21 (two real buses each at 15:43 and 17:43, the 15:30 from Šumperk that turns there and the 18:43 / 19:04 inside Petrov); Libina 34 → 32 (the 17:42 – 17:46 of 204 inside Libina, and line 325 of Olomoucko); Staré Město 11 → 10 (Chrastice and back is one row for two real trips); Jakubovice 15 → 14 (206, 12:35); Králíky 3 → 2 (227, 13:55). By direction, each one real trip: Jakubovice to Chromeč and Bludov (206, 12:35); the villages round Jindřichov from Šumperk, Vikýřovice and Rapotín (220, 11:30); Habartice and Pleče to Hanušovice (220, 13:30); Mostkov (204); Petrov from Rapotín (215, 15:30); Nová Červená Voda from Jeseník (121, 14:45); Vernířovice from Šumperk (215, 13:30); Vlčice to Javorník (120, 14:20, four minutes after another bus); Vyšehoří from Šumperk (206, 13:15); Králíky to Hanušovice (227, 13:55). Bohutín to Štíty and one trip Šumperk – Štíty are Zábřežsko lines 286 and 279.
+- `registers/PAK/settle_check.py --min 1` over the five sheets, the entries of this sheet. Calls: Petrov nad Desnou is no longer short (25 real, 26 typed: 13 / 13 towards Sobotín, 12 / 13 towards Šumperk; until 23 Dec 215 ran every 90 and typed 10 and 11). Libina 34 → 32 (the 17:42 – 17:46 of 204 inside Libina, and line 325 of Olomoucko); Staré Město 11 → 10 (Chrastice and back is one row for two real trips); Králíky 3 → 2 (227, 13:55). By direction, each one real trip: the villages round Jindřichov from Šumperk, Vikýřovice and Rapotín (220, 11:30); Mostkov (204); Petrov from Rapotín (215, 15:30); Nová Červená Voda from Jeseník (121, 14:45); Vernířovice from Šumperk (215, 13:30); Vyšehoří from Šumperk (206, 13:15); Králíky to Hanušovice (227, 13:55). Bohutín to Štíty and one trip Šumperk – Štíty are Zábřežsko lines 286 and 279.
 - Trains at Velká Kraš: 126 and 119 meet those of 14:42, 15:41, 16:42 and 18:42 within 9 minutes and miss those of 17:41 and 19:41 (under To check). For that 126 and 119 leave there together at 12:50 and 18:50, the one pair `double_check` lists.
 - `audit-simplify.txt`: LIMIT 0; SWITCH lists 209 + 227 and 203 + 232; the lost stops are MHD Zábřeh (now on Zábřežsko), renamed stops and the exceptions.
 
@@ -105,8 +102,10 @@ Reasons: Oskava, Mostkov, kaple and Sobotín, škola are exceptions; Kolšov, h�
 - real back (7): 12:35 škola → autobusová stanice, 13:33 náves → autobusová stanice, 14:05 hřbitov → autobusová stanice, 14:17 závod → autobusová stanice, 15:30 hřbitov → autobusová stanice, 16:25 náměstí → autobusová stanice, 18:47 hřbitov → autobusová stanice
 - typed 206 (every 80): autobusová stanice → hřbitov, 39 min, 6: 12:07 13:27 14:47 16:07 17:27 18:47; offsets 26
 - typed 206 (every 80): hřbitov → autobusová stanice, 33 min, 6: 12:50 14:10 15:30 16:50 18:10 19:30; offsets 69
-- typed 206 Štíty (every 480): autobusová stanice → náměstí, 68 min, 2: 15:05 18:30; offsets 89 364
-- typed 206 Štíty (every 480): náměstí → autobusová stanice, 55 min, 2: 12:39 16:25; offsets 218 444
+- typed 206 Štíty (every 480): autobusová stanice → náměstí, 68 min, 1: 15:05; offsets 364
+- typed 206 Štíty (every 480): náměstí → autobusová stanice, 55 min, 1: 16:25; offsets 444
+- typed 206 Štíty (every 480): autobusová stanice → náměstí, 54 min, 1: 18:30; offsets 89
+- typed 206 Štíty (every 480): náměstí → autobusová stanice, 70 min, 1: 12:20; offsets 199
 - left off: Every 80 to Bušín and two trips to Štíty. The two real 13:45 from Šumperk are 18 minutes from a slot, the 18:47 from Bušín 37. No real bus leaves Šumperk at 12:07 and 17:27 or Bušín at 18:10 and 19:30. The other way: the real minutes to Bušín, every 480 with six times each way, 5 buses instead of 1.
 - buses, draft: 206 every 480, 2; 206 Štíty every 480, 1; 206 + 219 Olšany every 480, 1; 206 + 219 Bušín every 480, 1; now: 206 every 80, 1; 206 Štíty every 480, 1
 
@@ -155,12 +154,12 @@ Reasons: Oskava, Mostkov, kaple and Sobotín, škola are exceptions; Kolšov, h�
 
 - real out (13): 12:25 autobusová stanice → škola, 13:30 autobusová stanice → Sedm Dvorů, hájenka, 14:00 autobusová stanice → kostel, 14:04 autobusová stanice → Rudoltice, Rychta, 14:47 železniční stanice → Sedm Dvorů, hájenka, 15:30 autobusová stanice → obecní úřad, 15:43 železniční stanice → Rudoltice, Rychta, 15:43 železniční stanice → Sedm Dvorů, hájenka, 16:43 železniční stanice → Rudoltice, Rychta, 17:43 železniční stanice → Rudoltice, Rychta, 17:43 železniční stanice → kostel, 18:43 železniční stanice → u konečné železniční stanice, 19:43 železniční stanice → Sedm Dvorů, hájenka
 - real back (13): 12:04 u konečné železniční stanice → autobusová stanice, 13:01 škola → autobusová stanice, 14:12 Sedm Dvorů, hájenka → železniční stanice, 14:17 kostel → autobusová stanice, 14:57 Rudoltice, Rychta → železniční stanice, 15:12 Sedm Dvorů, hájenka → železniční stanice, 15:47 obecní úřad → autobusová stanice, 16:17 Rudoltice, Rychta → železniční stanice, 16:52 Sedm Dvorů, hájenka → železniční stanice, 17:17 Rudoltice, Rychta → železniční stanice, 17:57 Rudoltice, Rychta → autobusová stanice, 18:24 kostel → železniční stanice, 19:04 u konečné železniční stanice → železniční stanice
-- typed 215 (every 90): autobusová stanice → Rudoltice, Rychta, 35 min, 6: 12:24 13:54 15:24 16:54 18:24 19:54; offsets 53
-- typed 215 (every 90): Rudoltice, Rychta → autobusová stanice, 25 min, 5: 13:27 14:57 16:27 17:57 19:27; offsets 26
+- typed 215 (every 60): autobusová stanice → Rudoltice, Rychta, 35 min, 8: 12:24 13:24 14:24 15:24 16:24 17:24 18:24 19:24; offsets 23
+- typed 215 (every 60): Rudoltice, Rychta → autobusová stanice, 25 min, 8: 12:57 13:57 14:57 15:57 16:57 17:57 18:57 19:57; offsets 56
 - typed 215 Vernířovice (every 480): železniční stanice → Sedm Dvorů, hájenka, 19 min, 5: 13:51 14:47 15:43 17:43 19:43; offsets 42 162 290 346 402
 - typed 215 Vernířovice (every 480): Sedm Dvorů, hájenka → železniční stanice, 20 min, 5: 12:42 14:12 15:12 16:52 18:22; offsets 81 221 311 371 471
-- left off: Every 90 to Rudoltice. The real 16:43 and 17:43 from the Petrov railway station to Rudoltice are about 30 minutes from a slot. The 13:30 from Šumperk to Vernířovice is a change at the station. The other way: Rudoltice on the real minutes too, every 480 with six times each way, 3 buses instead of 1.
-- buses, draft: 215 Rudoltice every 480, 1; 215 Vernířovice every 480, 1; now: 215 every 90, 1; 215 Vernířovice every 480, 1
+- left off: Every 60 to Rudoltice, so that Petrov has 13 buses each way, really 13 and 12. From Šumperk and to Rudoltice that is 8 buses, really 5; the others stand for the real trips that run only between the station and the end of Petrov or turn on the way. The other way: every 90, 1 bus instead of 2; then the 16:43 and the 19:43 from the station to Rudoltice, the 17:17 from Rudoltice and the 15:47 from Petrov to Šumperk have no bus within half an hour.
+- buses, draft: 215 Rudoltice every 480, 1; 215 Vernířovice every 480, 1; now: 215 every 60, 2; 215 Vernířovice every 480, 1
 
 ### 218 Šumperk-Rapotín-Velké Losiny
 
@@ -190,9 +189,11 @@ Reasons: Oskava, Mostkov, kaple and Sobotín, škola are exceptions; Kolšov, h�
 - real back (3): 12:57 železniční stanice → železniční stanice, 14:50 Potraviny → náměstí, 16:10 železniční stanice → Horní Bohdíkov
 - typed 220 (every 120): železniční stanice → Horní Bohdíkov, 48 min, 4: 13:45 15:45 17:45 19:45; offsets 44
 - typed 220 (every 120): Horní Bohdíkov → železniční stanice, 13 min, 4: 12:35 14:35 16:35 18:35; offsets 94
+- typed 220 Hanušovice (every 480): železniční stanice → železniční stanice, 13 min, 1: 12:57; offsets 236
+- typed 220 Hanušovice (every 480): železniční stanice → Potraviny, 39 min, 1: 13:30; offsets 269
 - typed 220 Hanušovice (every 480): Potraviny → náměstí, 39 min, 1: 14:50; offsets 349
-- typed 220 Hanušovice (every 480): náměstí → Potraviny, 24 min, 1: 15:30; offsets 389
-- left off: Every 120. The real 12:57 and 13:30 from Jindřichov have the 13:45 beside them; the rounds at 17:45 and 19:45 have no real bus. The other way: only the 15:45 round, every 480, the same 1 bus; Habartice then has one bus instead of three.
+- typed 220 Hanušovice (every 480): náměstí → železniční stanice, 15 min, 1: 15:30; offsets 389
+- left off: Every 120. Only the 15:45 round is real; the ones at 13:45, 17:45 and 19:45 have no real bus. The other real trips are on the second line, but for the 11:30 from Šumperk. The other way: only the 15:45 round, every 480, the same 1 bus; Habartice then has two buses instead of three.
 - buses, draft: 220 every 480, 1; now: 220 every 120, 1; 220 Hanušovice every 480, 1
 
 ### 222 Šumperk-Bludov
@@ -371,7 +372,9 @@ Reasons: Oskava, Mostkov, kaple and Sobotín, škola are exceptions; Kolšov, h�
 - typed 120 (every 120): autobusové nádraží → autobusová stanice, 50 min, 4: 13:35 15:35 17:35 19:35; offsets 34
 - typed 120 (every 120): autobusová stanice → autobusové nádraží, 55 min, 4: 13:30 15:30 17:30 19:30; offsets 29
 - typed 120 Žulová (every 480): autobusová stanice → autobusová stanice, 18 min, 1: 13:30; offsets 269
-- typed 120 Žulová (every 480): autobusová stanice → autobusová stanice, 23 min, 1: 14:10; offsets 309
+- typed 120 Žulová (every 480): autobusová stanice → obecní úřad, 10 min, 1: 14:10; offsets 309
+- typed 120 Žulová (every 480): obecní úřad → autobusová stanice, 10 min, 1: 14:20; offsets 319
+- 120 Žulová: autobusová stanice → autobusová stanice, empty, 25 min
 - left off: Every 120 in four rows. The real 19:00 from Jeseník is 25 minutes from a slot, the 14:30 from Bílá Voda 20 and the extra bus Javorník 14:00 – Bílá Voda 30. The other way: without the line from Žulová at 13:30, 1 bus fewer; Žulová – Vlčice – Javorník then has 8 buses, really 9.
 - buses, draft: 120 every 120, 2; 120 Bílá Voda every 480, 2; now: 120 every 120, 3; 120 Žulová every 480, 1
 

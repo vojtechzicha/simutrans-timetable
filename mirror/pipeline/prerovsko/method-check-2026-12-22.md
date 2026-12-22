@@ -1,11 +1,11 @@
 # Method check, Přerovsko, 22 Dec 2026
 
-Timetable of Tue 15 Dec 2026 (JDF export of 11 Dec 2026). The draft of 12 Dec followed single buses through their afternoon; every line is redesigned as plain lines of two rows by the rules of 22 Dec 2026 (BRIEF.md of the kraj). Real trips are those of 12:00–20:00.
+Timetable of Tue 15 Dec 2026 (JDF export of 11 Dec 2026). The draft of 12 Dec followed single buses through their afternoon; every line is redesigned as plain lines by the rules of 22 Dec 2026, two rows each, four where the real buses use two roads or two ends (BRIEF.md of the kraj). Real trips are those of 12:00–20:00.
 
 ## Summary
 
-- 59 public lines, 53 with a card, 6 left out with a reason. Simutrans lines 78 → 74, rows 239 → 146, buses 106 → 84.
-- Intervals: every 15: 1 → 1, every 30: 2 → 1, every 60: 3 → 15, every 80: 0 → 11, every 90: 2 → 9, every 120: 5 → 17, every 240: 32 → 0, every 480: 33 → 20.
+- 59 public lines, 53 with a card, 6 left out with a reason. Simutrans lines 78 → 74, rows 239 → 152, buses 106 → 84.
+- Intervals: every 15: 1 → 1, every 30: 2 → 1, every 60: 3 → 14, every 80: 0 → 10, every 90: 2 → 9, every 120: 5 → 17, every 160: 0 → 1, every 240: 32 → 1, every 480: 33 → 20.
 - simplify_check: LIMIT 0 (before 9), two lines change number (115 + 105 Dluhonice, MHD Hranice 4 + 3 CTP); STOPS: only the ones with a reason, and two stops spelled better. thin_both: three artefacts, below. village_check: no thin village. settle_check with the four other sheets of the kraj and Kroměřížsko: every row with a trip of this page has a reason, below.
 - Bus counts follow a bus round the typed slots with the running time of a real trip and at least 2 minutes at every turn. scripts/slow_check.py holds the slowest real trip against the next slot; the few that would miss it are named below.
 - Coverage: 489 afternoon stops, 480 on a typed line, 9 with a reason (config.json).
@@ -40,14 +40,14 @@ Real and typed departures 12:00–20:00 there and back. Lines folded into the ca
 | 926001 | MHD Hranice 1 e60 | Nová ulice – autobusová stanice | 7 / 9 | 8 / 8 | 1 → 1 |
 | 926002 | MHD Hranice 2 e80 | Fuskova promenáda – Sady | 6 / 5 | 6 / 6 | 1 → 1 |
 | 926003 | MHD Hranice 3 e60 | Předměstí – sídliště kapitána Jaroše | 6 / 5 | 8 / 8 | 1 → 1 |
-| 926004 | MHD Hranice 4 e60, MHD Hranice 4 + 3 CTP e480 | Albert hypermarket – Nová ulice | 8 / 6 | 8 / 9 | 2 → 2 |
+| 926004 | MHD Hranice 4 e120, MHD Hranice 4 + 3 CTP e480 | Albert hypermarket – Nová ulice | 8 / 6 | 8 / 9 | 2 → 2 |
 | 926008 | MHD Hranice 8 e120 | Jungmannova – domov seniorů | 7 / 6 | 8 / 8 | 1 → 1 |
 | 403 | 403 e90 | Biskupice – Hrdibořice | 4 / 5 | 5 / 5 | 3 → 2 |
 | 501 | 501 e60 | Lobodice, Prefa – Lobodice, náves | 14 / 14 | 16 / 16 | 2 → 2 |
 | 502 | 502 e80 | Beňov, Prusy – Beňov, kostel | 5 / 6 | 6 / 6 | 1 → 1 |
 | 503 | 503 e60 | Oprostovice, obchod – Oprostovice, restaurace | 6 / 7 | 8 / 8 | 2 → 2 |
 | 510 | 510 e60 | Penčičky mlýn – Penčičky náves | 6 / 6 | 8 / 8 | 1 → 1 |
-| 511 | 511 e80, 511 Krčmaň e480 | Rokytnice, Hliníky – Rokytnice, náves | 8 / 6 | 9 / 6 | 3 → 2 |
+| 511 | 511 e160, 511 Krčmaň e480 | Rokytnice, Hliníky – Rokytnice, náves | 8 / 6 | 9 / 6 | 3 → 2 |
 | 512 | 512 e480 | Brodek u Přerova, Masarykovo náměstí – Kokory, točna | 3 / 3 | 3 / 3 | 1 → 1 |
 | 513 | 513 e80 | Nelešovice, náves – Čelechovice, náves | 6 / 6 | 6 / 6 | 1 → 1 |
 | 514 | 514 e90 | Buk, hasičská nádrž – Prosenice, náves | 5 / 3 | 6 / 6 | 2 → 1 |
@@ -58,7 +58,7 @@ Real and typed departures 12:00–20:00 there and back. Lines folded into the ca
 | 523 | 523 e480 | Pavlovice u Přerova, hřbitov – Sušice, pomník | 3 / 3 | 3 / 3 | 1 → 1 |
 | 941 | 941 e60 | Dřevohostice, cukrovar – Dřevohostice, náměstí | 8 / 8 | 8 / 8 | 2 → 2 |
 | 942 | 942 e120, 942 Říkovice e480 | Dobrčice, restaurace – autobusové nádraží | 5 / 4 | 5 / 5 | 1 → 2 |
-| 943 | 943 e120, 943 Turovice e480 | Blazice, mlýn – Blazice, rozcestí | 5 / 4 | 4 / 4 | 3 → 2 |
+| 943 | 943 e240, 943 Turovice e480 | Blazice, mlýn – Blazice, rozcestí | 5 / 4 | 4 / 4 | 3 → 2 |
 | 940 | 940 e480, 940 Vlkoš e90, 940 Stříbrnice e120, 940 Chropyně e480 | Bochoř, lázně – Věžky, rozcestí | 8 / 8 | 8 / 8 | 3 → 4 |
 | 517 | 517 e120 | autobusová stanice – Osek nad Bečvou, točna | 4 / 3 | 4 / 4 | 2 → 1 |
 | 519 | 519 e60, 519 Slavkov e480 | střed – škola | 3 / 4 | 3 / 11 | 2 → 2 |
@@ -84,44 +84,50 @@ Real and typed departures 12:00–20:00 there and back. Lines folded into the ca
 ## What the checks still list
 
 - thin_both 520 (Dolní Újezd ⇄ Lipník): the trips of 520 there are on 519, every hour. 535 (Poruba ⇄ the crossroads): 536 calls at Poruba and goes straight to the square. 928 (Střítež, the crossroads ⇄ the school): a detour of two trips into the village, which 534 serves every hour.
-- oneway_check, two or more buses short in one direction: Hranice, Nová ulice (16 and 17 of 19: the short hops of the two lines 7); sídliště kapitána Jaroše → Struhlovsko (8 of 10: two trips of 4, line 1 is there every hour), both also under To check; Komenského → Hřbitovní (6 of 8, line 7; MHD Hranice 8 joins both with the home more often than in reality); Osecká-škola → Lipník bus station (5 of 7: a one-stop school trip and a 520); sokolovna → most Míru in Přerov (0 of 4: 106 takes the road by Palackého of its other real trips). The rest are pairs of stops only a variant joins, where each stop has its bus: Trnávka (345); Čechův kříž; Milotice – Teplice direct; Střítež – Olšovec; Šišma – Pavlovice, hřbitov.
-- slow_check: 501 out (the real 14:30, 63 minutes, reaches Kojetín in the minute of the next slot), 515 (the 14:50 out and the 16:05 back; the 63 minutes are the Kozlov bus with its stand), 943 (the 13:40 of 63 minutes takes another road), 949 (45 out and 50 back: a round of 90 in 90, a second bus would be needed), 522 (62 minutes are the road by the turning loop, which 522 Lhota runs), 102 strojírny (the 14:15 back goes by Lipnická and stands 6 minutes at the bus station), 533 Luboměř (the 12:35 stands 12 minutes at Potštát; without it 3 minutes are left). One real trip each; the others fit. MHD Hranice 4 (26 by Struhlovsko), 512, 940 Chropyně and 930 Hranice are listed for a trip of another road or row, with more than an hour to spare.
+- oneway_check, two or more buses short in one direction: Hranice, Nová ulice (16 and 17 of 19: the short hops of the two lines 7); also under To check; Komenského → Hřbitovní (6 of 8, line 7; MHD Hranice 8 joins both with the home more often than in reality); Osecká-škola → Lipník bus station (5 of 7: a one-stop school trip and a 520); sokolovna → most Míru in Přerov (0 of 4: 106 takes the road by Palackého of its other real trips). The rest are pairs of stops only a variant joins, where each stop has its bus: Trnávka (345); Čechův kříž; Milotice – Teplice direct; Střítež – Olšovec; Šišma – Pavlovice, hřbitov.
+- slow_check: 501 out (the real 14:30, 63 minutes, reaches Kojetín in the minute of the next slot), 515 (the 14:50 out and the 16:05 back; the 63 minutes are the Kozlov bus with its stand), 943 (listed on the row of the 14:50 only; the 13:40 of 63 minutes has a row of its own), 949 (45 out and 50 back: a round of 90 in 90, a second bus would be needed), 522 (62 minutes are the road by the turning loop, which 522 Lhota runs), 102 strojírny (the 14:15 back goes by Lipnická and stands 6 minutes at the bus station), 533 Luboměř (the 12:35 stands 12 minutes at Potštát; without it 3 minutes are left). One real trip each; the others fit. MHD Hranice 4 (26 by Struhlovsko), 512, 940 Chropyně and 930 Hranice are listed for a trip of another road or row, with more than an hour to spare.
 - double_check: five slots in eight hours, in Přerov against 104 and the quarter-hourly 105, in Hranice MHD Hranice 1 with 539 Býškovice at 15:23 and 19:23. spacing_check with Olomoucko, Prostějovsko, Zábřežsko, Kroměřížsko, Valašsko, Novojičínsko and Opavsko (their files of the evening of 22 Dec): no pair to move. Against the final Kroměřížsko lines of 940, 941, 942 and 950 no slot of ours leaves within 2 minutes of theirs on a common road.
-- path_check: 106 14:12, 518 14:50 and 943 Turovice 15:18 are slots whose real trip takes another road, as the cards say; the real 17:10 of 522 also calls at the turning loop in Týn, which 522 Lhota serves here. branch_check: MHD Hranice 4 (one real trip starts at Schäfer), 511 (the Krčmaň trips pass Císařov), 522 Lhota (longer trips pass Týn), 533 Luboměř (the 14:35 goes on to Boškov).
+- path_check: 106 14:12 and 518 14:50 are slots whose real trip takes another road, as the cards say; the real 17:10 of 522 also calls at the turning loop in Týn, which 522 Lhota serves here. branch_check: 511 (the Krčmaň trips pass Císařov), 522 Lhota (longer trips pass Týn), 533 Luboměř (the 14:35 goes on to Boškov).
 - step4 and passing_check count exact hits, so they flag the interval rows as a matter of course: bent minutes are the form chosen here. audit-typed.txt gives for each row how many real trips lie within 3, 10 and 20 minutes.
 - audit-typed.txt, minutes on the every-480 rows with no real trip in the same minute: 523 (the bus starts at Prusinky, 5 minutes before the cemetery), 943 Turovice (the round 12:05 / 12:55 turns at Dřevohostice), 519 Slavkov (starts at konečná, 5 minutes before osada; back 2 minutes later for the turn), 940 Chropyně (14:23 for 14:22 to the square), 536 Skalička (the way back runs 4 minutes past Ústí), 929 Polom and 930 Hranice (above).
 
 ## Settlements and directions (settle_check)
 
-registers/PAK/settle_check.py --min 1 over olomoucko, prostejovsko, prerovsko, sumpersko-jesenicko, zabrezsko and kromerizsko (all rows in audit-settle.txt): every settlement, hub and direction with fewer typed than real buses in which a trip of this page is counted, with the reason. Where a neighbour only adds to the count, the neighbour is named.
+registers/PLK/settle_check.py --min 1 over olomoucko, prostejovsko, prerovsko, sumpersko-jesenicko, zabrezsko and kromerizsko (all rows in audit-settle.txt): every settlement, hub and direction with fewer typed than real buses in which a trip of this page is counted, with the reason. Where a neighbour only adds to the count, the neighbour is named.
 
 Fewer calls than in reality, both directions together: Hustopeče n.Bečvou 18 → 16: four of them are five-minute rides between the square and Poruba or Vysoká (12:10, 12:50, 12:55, 16:55); Ivaň 20 → 19: the 16:10 of 403; Jezernice 20 → 19: the 15:30 from Dolní Újezd, the other way round, and the 11:50 of 345 from Hranice; a slot of 930 at 12:00 counts one more; Kojetín - Kovalovice 7 → 6: the 11:55 from Kojetín; Kokory 29 → 28: the 11:50 of 351 from Olomouc; Krčmaň 23 → 22: the 11:50 of 351 from Olomouc; Majetín 21 → 20: the 11:50 of 351 from Olomouc and the 11:30 of 511 from Přerov; Radkova Lhota 9 → 8: the 19:00, whose way back is after 20:00; Radkova Lhota - Lhotsko 9 → 8: the 19:00, whose way back is after 20:00; Radkovy 9 → 8: the 19:00, whose way back is after 20:00.
 
-- Beňov - Prusy: from Přerov 13 → 12; to Domaželice 13 → 12; to Všechovice 1 → 0; to Býškovice 1 → 0; to Dřevohostice 13 → 12. Of the buses to Všechovice only the 11:40 and the 13:40 from Přerov call at Prusy, the 11:40 before noon; the line takes the road of the others.
-- Biskupice: to Klopotovice 2 → 1; to Tovačov 2 → 1. The 16:10 of 403 has no slot of its own; 404, 404 Biskupice and 405 (Prostějovsko) go the same way to Tovačov.
+- Biskupice: to Tovačov 2 → 1; to Klopotovice 2 → 1. The 16:10 of 403 has no slot of its own; 404, 404 Biskupice and 405 (Prostějovsko) go the same way to Tovačov.
 - Blazice: to Všechovice 5 → 4; to Býškovice 5 → 4; from Dřevohostice 5 → 4. The way back of the 19:00 from Dřevohostice is after 20:00 (20:30): five out, four back.
 - Brodek u Přerova: from Olomouc 8 → 7; from Velký Týnec - Vsisko 8 → 7. 351 (Olomoucko): the 11:50 from Olomouc, still on the road at 12:00.
 - Býškovice: from Všechovice 5 → 4. One trip from Hranice goes by Všechovice (12:40); the others come straight from Opatovice.
 - Býškovice: from Dřevohostice 5 → 4. The way back of the 19:00 from Dřevohostice is after 20:00 (20:30): five out, four back.
-- Bělotín: to Přerov 2 → 1; to Lipník n.Bečvou 2 → 1; to Přerov - Kozlovice 2 → 1; to Hranice - Drahotuše 2 → 1. The 10:50 from Opava is in Bělotín at 12:00, just over the edge; its ride from Hranice on is typed.
-- Císařov: from Přerov - Předmostí 1 → 0. One trip goes by Předmostí, hřbitov (13:50).
+- Bělotín: to Přerov - aut.nádr. 2 → 1; to Lipník n.Bečvou 2 → 1; to Přerov 2 → 1; to Přerov - Kozlovice 2 → 1; to Hranice - Drahotuše 2 → 1. The 10:50 from Opava is in Bělotín at 12:00, just over the edge; its ride from Hranice on is typed.
 - Dobrčice: to Holešov - Količín 2 → 0. Two of the four buses to Holešov (771942, Zlínský kraj) go by Količín; Kroměřížsko types them on the road of the other two.
 - Dřevohostice: to Všechovice 5 → 4; to Býškovice 5 → 4. The way back of the 19:00 from Dřevohostice is after 20:00 (20:30): five out, four back.
 - Grymov: to Lipník n.Bečvou 1 → 0. One trip goes by Grymov, Prosenice and Osek (13:45).
 - Grymov: from Lipník n.Bečvou 1 → 0. One trip goes by Osek, Prosenice and Grymov (14:50).
-- Holešov - Količín: from Přerov 2 → 0. Two of the four buses to Holešov (771942, Zlínský kraj) go by Količín; Kroměřížsko types them on the road of the other two.
+- Holešov: from Holešov - Količín 33 → 32. 250 (Kroměřížsko) has fewer slots there than real buses; our 942 does not run there.
+- Holešov - Količín: from Přerov - aut.nádr. 2 → 0; from Přerov 2 → 0. Two of the four buses to Holešov (771942, Zlínský kraj) go by Količín; Kroměřížsko types them on the road of the other two.
+- Holešov - Količín: to Holešov 33 → 32. 250 (Kroměřížsko) has fewer slots there than real buses; our 942 does not run there.
 - Horní Moštěnice: to Holešov - Količín 2 → 0. Two of the four buses to Holešov (771942, Zlínský kraj) go by Količín; Kroměřížsko types them on the road of the other two.
 - Horní Újezd: to Býškovice 5 → 4. One trip from Hranice goes by Všechovice (12:40); the others come straight from Opatovice.
 - Horní Újezd: from Dřevohostice 5 → 4. The way back of the 19:00 from Dřevohostice is after 20:00 (20:30): five out, four back.
+- Horní Újezd - Drholec: to Býškovice 5 → 4. One trip from Hranice goes by Všechovice (12:40); the others come straight from Opatovice.
+- Horní Újezd - Drholec: from Dřevohostice 5 → 4. The way back of the 19:00 from Dřevohostice is after 20:00 (20:30): five out, four back.
 - Hrabůvka: to Hranice - Velká 1 → 0. One trip goes straight by Velká (14:18).
+- Hranice - Drahotuše: to Hranice - Nová ul. 1 → 0. One trip, the 13:28 from Slavíč as line 13, comes back by the hospital and Nová ulice; line 3 has its slot, by pošta.
+- Hranice - Nová ul.: from Hranice - Drahotuše 1 → 0. One trip, the 13:28 from Slavíč as line 13, comes back by the hospital and Nová ulice; line 3 has its slot, by pošta.
+- Hranice - Schäfer: to Teplice n.Bečvou 1 → 0. One trip of line 2 starts at Schäfer (15:06); line 3 runs from there to the bus station every hour.
 - Hranice - Slavíč: to Lipník n.Bečvou 8 → 7. 345 (Olomoucko): the 11:50 from Hranice, still on the road at 12:00.
+- Hranice - Slavíč: to Hranice - Nová ul. 1 → 0. One trip, the 13:28 from Slavíč as line 13, comes back by the hospital and Nová ulice; line 3 has its slot, by pošta.
 - Hranice - Valšovice: to Hranice - Velká 1 → 0. One trip starts at Valšovice (13:06).
-- Hrdibořice: to Klopotovice 1 → 0; to Tovačov 1 → 0. Only the 16:10 of 403 goes from there to Tovačov: one trip, no slot of its own.
+- Hrdibořice: to Tovačov 1 → 0; to Klopotovice 1 → 0. Only the 16:10 of 403 goes from there to Tovačov: one trip, no slot of its own.
 - Ivaň: from Prostějov 9 → 8; to Tovačov 10 → 9. The 16:10 of 403 has no slot of its own; 404, 404 Biskupice and 405 (Prostějovsko) go the same way to Tovačov. One trip of 932 (Prostějovsko) goes by Ivaň to Tovačov (there at 16:40); it has no slot on that page.
 - Ivaň: from Prostějov - Vrahovice 1 → 0. Only the 16:10 of 403 comes from there: one trip, no slot of its own.
-- Jezernice: to Lipník n.Bečvou 14 → 12. 345 (Olomoucko): the 11:50 from Hranice, still on the road at 12:00. One trip runs the ring the other way round (15:30 from Dolní Újezd).
 - Jezernice: from Hranice 8 → 7; to Dolní Újezd 5 → 4. 345 (Olomoucko): the 11:50 from Hranice, still on the road at 12:00.
 - Jezernice: from Dolní Újezd 3 → 2. One trip runs the ring the other way round (15:30 from Dolní Újezd).
+- Jezernice: to Lipník n.Bečvou 14 → 12. 345 (Olomoucko): the 11:50 from Hranice, still on the road at 12:00. One trip runs the ring the other way round (15:30 from Dolní Újezd).
 - Klopotovice: to Tovačov 18 → 17. 500 (Olomoucko): ten real buses, nine typed. The 16:10 of 403 has no slot of its own; 404, 404 Biskupice and 405 (Prostějovsko) go the same way to Tovačov.
 - Klopotovice: from Prostějov - Vrahovice 1 → 0. Only the 16:10 of 403 comes from there: one trip, no slot of its own.
 - Kojetín: to Tovačov 10 → 9. Three buses end in Tovačov one way only (14:00, 15:25, 18:36): nine out, six back.
@@ -130,21 +136,23 @@ Fewer calls than in reality, both directions together: Hustopeče n.Bečvou 18 �
 - Kokory: from Olomouc 9 → 8; from Velký Týnec - Vsisko 8 → 7; from Brodek u Přerova 8 → 7. 351 (Olomoucko): the 11:50 from Olomouc, still on the road at 12:00.
 - Kokory: to Tršice 1 → 0. The last bus out goes on to Tršice (18:45).
 - Kokory: from Tršice 1 → 0. The last bus back comes from Lipňany by Tršice (19:15).
-- Kozlov: from Přerov 3 → 2; from Prosenice 3 → 2; from Přerov - Kozlovice 3 → 2. The 11:35 from Přerov, still on the road at 12:00.
+- Kozlov: from Přerov - aut.nádr. 3 → 2; from Přerov 3 → 2; from Prosenice 3 → 2; from Přerov - Kozlovice 3 → 2. The 11:35 from Přerov, still on the road at 12:00.
 - Kozlov - Slavkov: from Dolní Újezd 1 → 0. The 12:05 serves Dolní Újezd and Slavkov on one trip.
-- Kralice na Hané: to Klopotovice 7 → 6; to Tovačov 7 → 6. The 16:10 of 403 has no slot of its own; 404, 404 Biskupice and 405 (Prostějovsko) go the same way to Tovačov.
+- Kralice na Hané: to Tovačov 7 → 6; to Klopotovice 7 → 6. The 16:10 of 403 has no slot of its own; 404, 404 Biskupice and 405 (Prostějovsko) go the same way to Tovačov.
 - Krčmaň: from Olomouc 9 → 8; from Velký Týnec - Vsisko 8 → 7; to Brodek u Přerova 11 → 10. 351 (Olomoucko): the 11:50 from Olomouc, still on the road at 12:00.
+- Krčmaň: from Přerov 7 → 6. The 11:30 from Přerov, still on the road at 12:00.
 - Křenovice: from Kojetín 7 → 6. The 11:55 from Kojetín, still on the road at 12:00.
-- Lhota: from Přerov 5 → 4; from Přerov - Kozlovice 5 → 4. The 11:30 from Přerov, still on the road at 12:00.
+- Lhota: from Přerov - aut.nádr. 5 → 4; from Přerov 5 → 4; from Přerov - Kozlovice 5 → 4. The 11:30 from Přerov, still on the road at 12:00.
 - Lhotka: from Tršice 1 → 0. The last bus back comes from Lipňany by Tršice (19:15).
 - Lipník n.Bečvou: from Hranice 8 → 7. 345 (Olomoucko): the 11:50 from Hranice, still on the road at 12:00.
 - Lipník n.Bečvou: to Prosenice 1 → 0. One trip goes by Osek, Prosenice and Grymov (14:50).
 - Lipník n.Bečvou: from Prosenice 1 → 0. One trip goes by Grymov, Prosenice and Osek (13:45).
-- Lipník n.Bečvou - Podhoří: to Lipník n.Bečvou 7 → 6; from Dolní Újezd 1 → 0. One trip runs the ring the other way round (15:30 from Dolní Újezd).
+- Lipník n.Bečvou - Podhoří: from Dolní Újezd 1 → 0; to Lipník n.Bečvou 7 → 6. One trip runs the ring the other way round (15:30 from Dolní Újezd).
+- Lipník n.Bečvou - Trnávka: to Dolní Újezd 9 → 8; from Lipník n.Bečvou 10 → 8. Three trips of 520 go by Trnávka (14:12, 14:18, 16:33); 519 has their slots, by Loučka, and 345 (Olomoucko) stops at Trnávka all afternoon.
 - Majetín: from Olomouc 8 → 7; from Velký Týnec - Vsisko 8 → 7; to Brodek u Přerova 11 → 10. 351 (Olomoucko): the 11:50 from Olomouc, still on the road at 12:00.
-- Majetín: from Přerov 7 → 6. The 11:30 from Přerov, still on the road at 12:00.
+- Majetín: from Přerov - aut.nádr. 7 → 6; from Přerov 7 → 6. The 11:30 from Přerov, still on the road at 12:00.
 - Malhotice: to Býškovice 1 → 0. One trip from Hranice goes by Všechovice (12:40); the others come straight from Opatovice.
-- Nahošovice: from Přerov 17 → 16; from Domaželice 17 → 16; to Dřevohostice 17 → 16. Two buses leave Přerov at 13:40 and 13:45, here one.
+- Nahošovice: from Přerov - aut.nádr. 17 → 16; from Přerov 17 → 16; from Domaželice 17 → 16; to Dřevohostice 17 → 16. Two buses leave Přerov at 13:40 and 13:45, here one.
 - Nelešovice: from Tršice 1 → 0. The last bus back comes from Lipňany by Tršice (19:15).
 - Oldřichov: from Hranice 1 → 0; from Hranice - Drahotuše 1 → 0. The 10:50 from Opava is the only trip that calls there.
 - Olomouc: to Velký Týnec - Vsisko 18 → 17. 346 (Olomoucko): nine real buses, eight typed with 364 + 346.
@@ -155,14 +163,14 @@ Fewer calls than in reality, both directions together: Hustopeče n.Bečvou 18 �
 - Polkovice: to Tovačov 10 → 9. Three buses end in Tovačov one way only (14:00, 15:25, 18:36): nine out, six back.
 - Prosenice: to Lipník n.Bečvou 1 → 0. One trip goes by Grymov, Prosenice and Osek (13:45).
 - Prosenice: from Lipník n.Bečvou 1 → 0. One trip goes by Osek, Prosenice and Grymov (14:50).
-- Prostějov: to Prostějov - Vrahovice 7 → 5. Only the counting: 412 (Prostějovsko, every 80) calls at both Vrahovice stops, and then at Prostějov, Trpínky, so the tool does not count its slots.
-- Prostějov - Vrahovice: to Klopotovice 1 → 0; to Tovačov 1 → 0. Only the 16:10 of 403 goes from there to Tovačov: one trip, no slot of its own.
+- Prostějov - Vrahovice: to Tovačov 1 → 0; to Klopotovice 1 → 0. Only the 16:10 of 403 goes from there to Tovačov: one trip, no slot of its own.
 - Přerov: to Holešov - Količín 2 → 0. Two of the four buses to Holešov (771942, Zlínský kraj) go by Količín; Kroměřížsko types them on the road of the other two.
-- Přerov - Dluhonice: from Přerov 10 → 9; from Přerov - Kopaniny 1 → 0; from Přerov - Kozlovice 1 → 0. Evening line 11 has one trip each way before 20:00 (19:18 and 19:35); the stops are on 101, 104, 105, 510 and 511.
-- Přerov - Dluhonice: from Přerov - Předmostí 2 → 0. One trip goes by Předmostí, hřbitov (13:50). Evening line 11 has one trip each way before 20:00 (19:18 and 19:35); the stops are on 101, 104, 105, 510 and 511.
+- Přerov - Dluhonice: from Přerov - aut.nádr. 10 → 9; from Přerov 10 → 9; from Přerov - Kopaniny 1 → 0; from Přerov - Kozlovice 1 → 0. Evening line 11 has one trip each way before 20:00 (19:18 and 19:35); the stops are on 101, 104, 105, 510 and 511.
 - Přerov - Kopaniny: to Přerov - Předmostí 1 → 0; from Přerov - Předmostí 1 → 0; to Přerov - Kozlovice 1 → 0; from Přerov - Kozlovice 1 → 0. Evening line 11 has one trip each way before 20:00 (19:18 and 19:35); the stops are on 101, 104, 105, 510 and 511.
 - Přerov - Kozlovice: to Přerov - Kopaniny 1 → 0. Evening line 11 has one trip each way before 20:00 (19:18 and 19:35); the stops are on 101, 104, 105, 510 and 511.
 - Přerov - Předmostí: to Přerov - Kopaniny 1 → 0; from Přerov - Kopaniny 1 → 0. Evening line 11 has one trip each way before 20:00 (19:18 and 19:35); the stops are on 101, 104, 105, 510 and 511.
+- Přerov - aut.nádr.: from Olomouc 8 → 7; from Velký Týnec - Vsisko 4 → 3. The 11:10 from Olomouc, still on the road at 12:00.
+- Přerov - aut.nádr.: to Holešov - Količín 2 → 0. Two of the four buses to Holešov (771942, Zlínský kraj) go by Količín; Kroměřížsko types them on the road of the other two.
 - Přerov - Žeravice: to Tršice 1 → 0. The last bus out goes on to Tršice (18:45).
 - Přerov - Žeravice: from Tršice 1 → 0. The last bus back comes from Lipňany by Tršice (19:15).
 - Přestavlky: to Holešov - Količín 2 → 0. Two of the four buses to Holešov (771942, Zlínský kraj) go by Količín; Kroměřížsko types them on the road of the other two.
@@ -173,6 +181,8 @@ Fewer calls than in reality, both directions together: Hustopeče n.Bečvou 18 �
 - Radvanice: from Velký Újezd 1 → 0; to Přerov - Kozlovice 1 → 0. One trip comes back by Radvanice (16:05).
 - Radvanice: from Přerov - Kozlovice 1 → 0. One trip goes only to Buk, by Radvanice (14:35).
 - Radíkov: to Hranice - Velká 1 → 0. One trip goes straight by Velká (14:18).
+- Radíkov - Kunzov: to Hranice - Velká 1 → 0. One trip goes straight by Velká (14:18).
+- Rymice: to Holešov - Količín 9 → 8. 250 (Kroměřížsko) has fewer slots there than real buses; our 942 does not run there.
 - Sobíšky: to Velký Újezd 1 → 0; from Přerov - Kozlovice 1 → 0. One trip goes on from there to Velký Újezd (18:40).
 - Stará Ves: to Holešov - Količín 2 → 0. Two of the four buses to Holešov (771942, Zlínský kraj) go by Količín; Kroměřížsko types them on the road of the other two.
 - Stříbrnice: from Kojetín 7 → 6. The 11:55 from Kojetín, still on the road at 12:00.
@@ -183,7 +193,7 @@ Fewer calls than in reality, both directions together: Hustopeče n.Bečvou 18 �
 - Tovačov - Annín: from Kojetín 10 → 9. Three buses end in Tovačov one way only (14:00, 15:25, 18:36): nine out, six back.
 - Tršice - Lipňany: to Tršice 9 → 8. The last bus back starts there (19:15).
 - Tršice - Lipňany: from Tršice 10 → 8. 346 (Olomoucko): nine real buses, eight typed with 364 + 346. The last bus goes on to Lipňany (18:40).
-- Týn n.Bečvou: from Přerov 5 → 4; from Přerov - Kozlovice 5 → 4. The 11:30 from Přerov, still on the road at 12:00.
+- Týn n.Bečvou: from Přerov - aut.nádr. 5 → 4; from Přerov 5 → 4; from Přerov - Kozlovice 5 → 4. The 11:30 from Přerov, still on the road at 12:00.
 - Týn n.Bečvou: to Soběchleby 1 → 0. One trip goes out by Týn (14:10).
 - Týn n.Bečvou: from Soběchleby 1 → 0. One trip comes back by Týn (15:02).
 - Uhřičice: to Tovačov 10 → 9. Three buses end in Tovačov one way only (14:00, 15:25, 18:36): nine out, six back.
@@ -314,12 +324,12 @@ Real 5 / 5 to Slavíč. Every 90 would be enough there, but Schäfer has 9 real 
 
 ### 926004
 
-Real 4 / 5 between the bus station and the home, with 6 and 7 about 8 / 7; from 16:30 the real bus is hourly at :30. Every 60 from Studentská by the road of the 12:15 and straight back as three of the five real ones: 53 minutes of running, 1 bus. Struhlovsko towards the bus station then still has 12 buses (1 and 8) for the real 11. The bus to the CTP gates: one real trip out (13:18 as 4, on as 3 at 13:33 in the same minute) and one back, a shift trip; a line of its own on the real minutes. The number changes on the way because the real one does; apart it would need an empty run for each.
+Real 4 / 5 between the bus station and the home, with 6 and 7 about 8 / 7; from 16:30 the real bus is hourly at :30. An hour apart at the home and the bus station, one bus, as before; now it turns at Schäfer and Studentská in turn, because Schäfer – Nová ulice has 4 / 4 real buses (13:18, 14:07, 14:25, 14:45; 13:07, 13:51, 14:41, 16:02) and Studentská 2 / 2. Four rows, every 120, each on the road of a real trip: Schäfer – home by Struhlovsko (the 14:25), home – Studentská straight (the 11:47), Studentská – home (the 12:15), home – Schäfer by Struhlovsko (the 12:47); 108 of 120 minutes, turns of 2 to 5. Schäfer leaves a minute before the real 14:25, so that the bus is 3 minutes ahead of 535 to Nejdek at the bus station, as in reality. Struhlovsko then has 12 buses from Nová ulice for the real 10, and 16 towards the bus station for 10. The bus to the CTP gates: one real trip out (13:18 as 4, on as 3 at 13:33 in the same minute) and one back, a shift trip; a line of its own on the real minutes. The number changes on the way because the real one does; apart it would need an empty run for each.
 
 - Draft: MHD Hranice 4 (every 240, 2 rows, 1 b), MHD Hranice 4 + 3 (every 240, 10 rows, 1 b).
-- **MHD Hranice 4**, every 60, 1 bus: Studentská → domov seniorů 12:25 13:25 14:25 15:25 16:25 17:25 18:25 19:25 (30 min, typed 24); domov seniorů → Studentská 12:00 13:00 14:00 15:00 16:00 17:00 18:00 19:00 (23 min, typed 59).
+- **MHD Hranice 4**, every 120, 1 bus: Schäfer → domov seniorů 12:24 14:24 16:24 18:24 (31 min, typed 83); domov seniorů → Studentská 13:00 15:00 17:00 19:00 (23 min, typed 119); Studentská → domov seniorů 13:26 15:26 17:26 19:26 (30 min, typed 25); domov seniorů → Schäfer 13:58 15:58 17:58 19:58 (24 min, typed 57).
 - **MHD Hranice 4 + 3 CTP**, every 480, 1 bus: Schäfer → sídliště kapitána Jaroše 13:18 (15 min, typed 257); sídliště kapitána Jaroše → CTP zadní brána untimed; CTP zadní brána → Schäfer 14:10 (15 min, typed 309).
-- Real trips 12:00–20:00: 12; within 3 minutes of a slot 6, within 10 10; further: 12:47 domov seniorů → Schäfer (13 min); 15:54 Struhlovsko → Schäfer (15 min). Typed each on its own minutes, with at least 2 minutes to turn, they would need 1 bus.
+- Real trips 12:00–20:00: 12; within 3 minutes of a slot 5, within 10 10; further: 12:47 domov seniorů → Schäfer (13 min); 15:54 Struhlovsko → Schäfer (16 min). Typed each on its own minutes, with at least 2 minutes to turn, they would need 1 bus.
 
 ### 926008
 
@@ -371,10 +381,10 @@ Real 6 / 6 at Penčičky and one more each way of 513 in the evening: every 60 (
 
 ### 511
 
-Real 6 / 6 on the road by Dluhonice and Císařov: every 80 to Brodek, one bus, with time for the slowest real trip (the 14:45, 42 minutes) and at least 6 minutes from the buses to Krčmaň. Majetín and Krčmaň 3 / 3: exact, one bus; the two trips out by Luková keep that road. The 15:28 from Brodek by Luková and Předmostí is left off: a second bus leaves Brodek, škola in the same minute, and Luková and Rokytnice have a fifth bus of 403.
+Real 6 / 6 on the road by Dluhonice and Císařov: a bus every 80 minutes to Brodek, one bus, with time for the slowest real trip (the 14:45, 42 minutes) and at least 6 minutes from the buses to Krčmaň. Every second one goes by Předmostí, hřbitov (the road of the 13:50, 37 minutes to Brodek): four rows every 160, the same bus. So Předmostí – Dluhonice has 2 or 3 buses for the real 2 (13:50 of 511, 19:18 of evening line 11). Majetín and Krčmaň 3 / 3: exact, one bus; the two trips out by Luková keep that road. The 15:28 from Brodek by Luková and Předmostí is left off: a second bus leaves Brodek, škola in the same minute, and Luková and Rokytnice have a fifth bus of 403.
 
 - Draft: 511 Krčmaň (every 240, 2 rows, 1 b), 511 Brodek (every 240, 2 rows, 1 b), 511 Císařov (every 480, 2 rows, 1 b).
-- **511**, every 80, 1 bus: autobusové nádraží → Brodek u Přerova, škola 13:14 14:34 15:54 17:14 18:34 19:54 (30 min, typed 13); Brodek u Přerova, škola → autobusové nádraží 12:41 14:01 15:21 16:41 18:01 19:21 (30 min, typed 60).
+- **511**, every 160, 1 bus: autobusové nádraží → Brodek u Přerova, škola 13:14 15:54 18:34 (30 min, typed 93); Brodek u Přerova, škola → autobusové nádraží 14:01 16:41 19:21 (30 min, typed 140); autobusové nádraží → Brodek u Přerova, škola 14:34 17:14 19:54 (37 min, typed 13); Brodek u Přerova, škola → autobusové nádraží 12:41 15:21 18:01 (30 min, typed 60).
 - **511 Krčmaň**, every 480, 1 bus: autobusové nádraží → Krčmaň, náves 16:10 19:05 14:40 (33 min, typed 124 339 429); Krčmaň, náves → autobusové nádraží 17:45 12:55 15:20 (39 min, typed 44 234 379).
 - Real trips 12:00–20:00: 15; within 3 minutes of a slot 8, within 10 8; further: 13:00 autobusové nádraží → Brodek u Přerova, škola (14 min); 13:45 Brodek u Přerova, škola → autobusové nádraží (16 min); 13:50 autobusové nádraží → Císařov, u křižovatky (36 min); 14:23 Císařov, u křižovatky → autobusové nádraží (15 min); 14:45 autobusové nádraží → Brodek u Přerova, škola (11 min); 16:30 Citov, Jednota → autobusové nádraží (14 min); 19:05 autobusové nádraží → Krčmaň, náves (31 min). Typed each on its own minutes, with at least 2 minutes to turn, they would need 3 buses.
 
@@ -463,12 +473,12 @@ Real 4 / 5 with the round by Říkovice: every 120 (4 / 4) and that round, two b
 
 ### 943
 
-Real 5 / 4 between Dřevohostice and Všechovice, counting the 11:40 from Přerov and the 19:00 from Dřevohostice, whose way back is after 20:00 (20:30 from Všechovice): every 120 (4 / 4), one bus, with the real 55 minutes back. Every 90 would need two. Turovice 1 / 1 and the round to Dřevohostice 12:05 / 12:55: 2 / 2, exact, one bus, both ways by Podolí, which then has as many buses as in reality.
+Real 5 / 4 between Dřevohostice and Všechovice, counting the 11:40 from Přerov and the 19:00 from Dřevohostice, whose way back is after 20:00 (20:30 from Všechovice): a bus every two hours (4 / 4), one bus. Out the real buses take two roads: the 11:40 and the 13:40 call at Beňov, Prusy, the 14:50 and the 16:05 do not. So four rows every 240 with the same bus: out in turn as the 13:40 (63 minutes, by Podolí and Prusy) and as the 14:50 (58 minutes). With the slowest real way back (55 minutes) twice, 2 minutes are left at every turn; the road of the 16:05 (60 minutes, by the village green of Nahošovice) would be a minute too long. Every 90 would need two buses. Turovice 1 / 1 and the round to Dřevohostice 12:05 / 12:55: 2 / 2, exact, one bus, both ways by Podolí and the green of Nahošovice.
 
 - Draft: 943 (every 240, 3 rows, 2 b), 943 Turovice (every 480, 2 rows, 1 b).
-- **943**, every 120, 1 bus: autobusové nádraží → Všechovice 13:40 15:40 17:40 19:40 (60 min, typed 39); Všechovice → autobusové nádraží 12:43 14:43 16:43 18:43 (50 min, typed 102).
+- **943**, every 240, 1 bus: autobusové nádraží → Všechovice 13:40 17:40 (63 min, typed 39); Všechovice → autobusové nádraží 14:45 18:45 (50 min, typed 104); autobusové nádraží → Všechovice 15:42 19:42 (58 min, typed 161); Všechovice → autobusové nádraží 12:43 16:43 (50 min, typed 222).
 - **943 Turovice**, every 480, 1 bus: autobusové nádraží → Turovice, náves 12:05 14:45 (37 min, typed 184 344); Turovice, náves → autobusové nádraží 12:53 15:24 (37 min, typed 232 383).
-- Real trips 12:00–20:00: 12; within 3 minutes of a slot 6, within 10 7; further: 14:50 autobusové nádraží → Všechovice (50 min); 14:55 Všechovice → autobusové nádraží (12 min); 16:05 autobusové nádraží → Všechovice (25 min); 17:33 Všechovice → Dřevohostice, náměstí (50 min); 19:00 Dřevohostice, náměstí → Všechovice (52 min). Typed each on its own minutes, with at least 2 minutes to turn, they would need 3 buses.
+- Real trips 12:00–20:00: 12; within 3 minutes of a slot 7, within 10 8; further: 14:50 autobusové nádraží → Všechovice (52 min); 16:05 autobusové nádraží → Všechovice (23 min); 17:33 Všechovice → Dřevohostice, náměstí (50 min); 19:00 Dřevohostice, náměstí → Všechovice (52 min). Typed each on its own minutes, with at least 2 minutes to turn, they would need 3 buses.
 
 ### 940
 
@@ -666,7 +676,7 @@ Přerov – Opava 1 / 1 and Přerov – Hranice 2 / 2: exact. The Hranice line h
 - Ivaň, rozcestí: On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404 (Prostějovsko) stops there, 12:45 from Prostějov, and 404 Biskupice on its way back.
 - Tovačov, Prostějovská: On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404, 404 Biskupice and 405 (Prostějovsko) stop there.
 - Olomouc, autobusové nádraží: The real 512 of 13:58 ends there and the 15:35 starts there, 6 minutes from the main station, where 512 ends here.
-- Lipník nad Bečvou, Trnávka: Three real trips of 520 between Lipník and Dolní Újezd stop there. 345 (Olomoucko) stops there all afternoon.
+- Lipník nad Bečvou, Trnávka: Three real trips of 520 between Lipník and Dolní Újezd stop there (14:12, 14:18 and 16:33). 345 (Olomoucko) stops there all afternoon.
 - Lipník nad Bečvou, Loučka, hřbitov: One real trip of 520 stops there, at 19:14 (18:45 from Lipník). Loučka, škola is on 519, 520 and 521.
 - Potštát, škola: The real 12:35 from Hranice and one school trip to Boškov (15:50, 4 minutes) call there, 3 minutes from the bus station.
 - Milotice nad Bečvou, u kaple: A stop on one school trip of 535 (15:45 from Špičky). Milotice, E-TECHNIK is on 535 and 536.

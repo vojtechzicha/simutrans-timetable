@@ -73,11 +73,11 @@ CUR = '325'; L1 = 'Libina, náměstí 1. máje'
 line(CUR, [UX, UA, 'Libina, u Cásků', L1],
  f"Uničov – Troubelice – Nová Hradečná – Libina ({rr(UA, 'Libina, u Cásků')} between 12:00 and 20:00). Simplified to every 80 minutes over the whole road, from UNEX; some real trips turn at Libina, u Cásků.",
  two('325', 80, R(UX, L1, '14:45', 13), R(L1, UX, '14:20', PN(L1, 12, 'Libina, u Cásků', 16, UA, 12, UX))), count=[(UA, 'Libina, u Cásků')])
-CUR = '326'; UJ, PH = 'Újezd, restaurace Jednota', 'Paseka, horní konec'
+CUR = '326'; UJ, PH = 'Újezd, restaurace Jednota', 'Paseka, horní konec'; PJ, UH = 'Dlouhá Loučka, Plinkout, Jednota', 'Dlouhá Loučka, restaurace U Hvězdy'
 line(CUR, [UA, 'Dlouhá Loučka, radnice', PH, UJ],
  "Uničov – Dlouhá Loučka – Paseka – Újezd, in reality almost every trip on a road of its own. Simplified to three roads: every two hours to Újezd by Plinkout, three trips from UNEX to Paseka, horní konec by Valšův Důl, and the round through Újezd and Brníčko. "
- "The 14:43 and 19:55 run the round the other way, by Brníčko first; they and the 12:20 in the town are left off, and so is the 13:47 from UNEX, on the same round as the 14:50.",
- two('326', 120, R(UA, UJ, '16:05', 27, rt=51), R(UJ, UA, '16:58', 26), tail='Out by UNEX.'),
+ "The 14:43 and 19:55 run the round the other way, by Brníčko first; they and the 12:20 in the town are left off, and so is the 13:47 from UNEX, on the same round as the 14:50. The real bus from Újezd to Plinkout at 13:05 goes back to Újezd by Valšův Důl at 13:34.",
+ two('326', 240, R(UA, UJ, '14:05', 27, rt=51), R(UJ, UA, '14:58', PN(UJ, 78, PJ, 73, UH, 26, UA)), R(UA, UJ, '16:05', 27, rt=51), R(UJ, UA, '16:58', 26), tail='Out by UNEX and Plinkout every two hours; every second bus comes back by Plinkout too.'),
  two('326 Paseka', 480, R(UX, PH, '12:37 14:22 16:27', 19), R(PH, UA, '13:30 15:14 17:19', 22), empty(UA, UX, 5), tail='It passes the bus station at 12:50, 14:35 and 16:40. From the bus station the bus goes to UNEX empty.'),
  two('326 Brníčko', 480, R(UA, UA, '14:50 18:40', 23), tail='One round: Dlouhá Loučka – Paseka – Újezd – Brníčko – UNEX and back to the bus station.'),
  count=[(UA, 'Dlouhá Loučka, radnice'), ('Dlouhá Loučka, radnice', 'Paseka, rozcestí'), ('Paseka, u mostu', UJ)])
@@ -101,14 +101,14 @@ line(CUR, [UA, 'Tvrdkov, kostel', RA],
 # ================================================================================================ Šternberk (VOJTILA TRANS BUS, 923 Opava ARRIVA)
 CUR = '328'; HP, JV = 'Hraničné Petrovice, restaurace', 'Jívová, náměstí'
 line(CUR, [DV, JV, HP],
- "Šternberk – Domašov u Šternberka – Jívová – Hraničné Petrovice, three trips each way. Simplified: two real trips turn at Jívová and the 12:52 starts at Domašov nad Bystřicí; here all run to and from Hraničné Petrovice, "
- "where 333 goes on to Domašov. The 11:55 from Šternberk to Domašov is left off.",
- two('328', 480, R(DV, HP, '14:00 15:29 17:30', 15), R(HP, DV, '12:59 14:47 16:35', 20)), count=[(SA, JV)])
+ "Šternberk – Domašov u Šternberka – Jívová – Hraničné Petrovice, four trips each way. Simplified: two real trips turn at Jívová, the 11:55 runs on to Domašov nad Bystřicí and comes back from there at 12:52; here all run to and from Hraničné Petrovice, "
+ "where 333 goes on to Domašov.",
+ two('328', 480, R(DV, HP, '11:55 14:00 15:29 17:30', 15), R(HP, DV, '12:59 14:47 16:35 18:20', 20), tail='The 19:55 from Šternberk is the 11:55 eight hours later. The 18:20 has no real bus.'), count=[(SA, JV)])
 CUR = '329'; BN = 'Štěpánov, Moravská Huzová, Benátky'
 line(CUR, [DV, 'Štěpánov, kino', BN],
- f"Šternberk – Moravská Huzová – Štěpánov – Benátky. Between Šternberk and Štěpánov {rr(SA, 'Štěpánov, kino')} between 12:00 and 20:00. Simplified to every two hours to Benátky; the trips to and from Štěpánov, Novoveská (13:50, back 12:15 and 14:20) "
+ f"Šternberk – Moravská Huzová – Štěpánov – Benátky. Between Šternberk and Štěpánov {rr(SA, 'Štěpánov, kino')} between 12:00 and 20:00. Simplified to every 90 minutes to Benátky; the real 17:25 starts at Stádlo; the trips to and from Štěpánov, Novoveská (13:50, back 12:15 and 14:20) "
  "have no line of their own, Novoveská has 364.",
- two('329', 120, R(DV, BN, '13:45', 11), R(BN, DV, '14:25', 8)), count=[(SA, 'Štěpánov, kino')])
+ two('329', 90, R(DV, BN, '14:40', 11), R(BN, DV, '15:17', 8)), count=[(SA, 'Štěpánov, kino')])
 CUR = '330'; SM = 'Samotíšky, škola'
 line(CUR, [DV, 'Dolany, restaurace', SM], "Šternberk – Bělkovice-Lašťany – Dolany – Samotíšky, two rounds on the real minutes.",
  two('330', 480, R(DV, SM, '13:50 15:05', 7), R(SM, DV, '14:32 15:40', 8)), count=[(DV, SM)])
@@ -140,14 +140,15 @@ line(CUR, [OA, SA, CH, 'Huzová, restaurace', BD, RA],
 CUR = '923'; OP = 'Opava, Východní nádraží'
 line(CUR, [OA, SA, MB, OP],
  "Olomouc – Šternberk – Moravský Beroun – Opava (ARRIVA, licence 891923), and the bus of licence 890923 from Moravský Beroun through Šternberk to Olomouc. The other trips to Opava (licence 902923) are on the Opavsko · Hlučínsko page. "
- "The real 16:55 from Moravský Beroun ends at Šternberk; here it runs on to Olomouc. The 11:35 from Opava is left off.",
- two('923', 480, R(OA, OP, '14:30', '891923/7'), R(OP, OA, '17:30', '891923/6')),
+ "The real 16:55 from Moravský Beroun ends at Šternberk; here it runs on to Olomouc.",
+ two('923', 480, R(OA, OP, '7:00', '891923/3'), R(OP, OA, '11:35', '891923/4'), R(OA, OP, '14:30', '891923/7'), R(OP, OA, '17:30', '891923/6'),
+     tail='The four real trips of the day, each on its own road. The 15:00 from Olomouc is the 7:00 eight hours later, the 19:35 from Opava the 11:35.'),
  two('923 Moravský Beroun', 480, R(MB, OA, '11:35 13:50 16:55', J('890923/12', '890923/10', stand=10)), R(OA, MB, '12:47 15:54 18:25', '891923/7'),
      tail='The 11:35 from Moravský Beroun is a real bus too, of ARRIVA, which goes by Dolany and Tovéř. The 13:50 is on the real 14:25 from Šternberk, Dvorská to Olomouc, and the 15:54 is the real 16:25 from Šternberk, at the bus station six minutes early. From Olomouc to Šternberk, by Dolánky, the timetable has no trip for this bus, and the 12:47 and 18:25 have no real bus.'), count=[(SA, MB), (SA, OA)])
 # ================================================================================================ east of Olomouc
 CUR = '340'; LG, DR = 'Bělkovice-Lašťany, Lašťany, garáž', 'Dolany, restaurace'
 line(CUR, [OA, OH, DR, LG],
- f"Olomouc – Tovéř – Dolany – Bělkovice-Lašťany ({rr(OH, 'Bělkovice-Lašťany, Bělkovice')} between 12:00 and 20:00 at no fixed minute, and a short round to Dolany). Simplified to every 40 minutes; the trips by Dolánky (15:10 and 16:25 out, 19:40 back) run through Dolany here.",
+ f"Olomouc – Tovéř – Dolany – Bělkovice-Lašťany ({rr(OH, 'Bělkovice-Lašťany, Bělkovice')} between 12:00 and 20:00 at no fixed minute, and a short round to Dolany). Simplified to every 40 minutes; two trips by Dolánky, the 15:10 out and the 19:40 back, are on 343 + 340, on the card of 343; the 16:25 by Dolánky runs through Dolany here, and 923 calls at Dolánky at 16:14.",
  two('340', 40, R(OA, LG, '14:15', 21), R(LG, OA, '13:38', 240)), count=[(OH, 'Bělkovice-Lašťany, Bělkovice'), (OH, DR)])
 CUR = '341'; PO = 'Dolany, Pohořany, horní konec'
 line(CUR, [OA, OH, DR, PO, JV],
@@ -161,9 +162,10 @@ line(CUR, [PO, DR, SM, HDD], "Pohořany – Dolany – Samotíšky – Svatý Ko
 CUR = '343'; VB, PRZ = 'Velká Bystřice, radnice', 'Přáslavice, rozcestí'
 line(CUR, [OH, 'Velká Bystřice, radnice', MORA, HDD],
  f"Olomouc – Velká Bystřice – Mrsklesy – Hlubočky, Mariánské Údolí ({rr(OH, MORA)} between 12:00 and 20:00). Simplified to every 90 minutes to MORA and two trips each way through Hlubočky to Domov důchodců, back by Posluchov. "
- "The two early rounds Velká Bystřice – Bukovany – Mrsklesy – Přáslavice have a line of their own. The 14:25 from MORA to Posluchov, where the bus turns for the 14:30 to Olomouc, is left off, and so are the 11:20 from Olomouc to Domov důchodců and the 13:48 inside Mariánské Údolí, from sídliště to potraviny.",
+ "The two early rounds Velká Bystřice – Bukovany – Mrsklesy – Přáslavice have a line of their own. The 15:10 to MORA goes through Přáslavice in reality. The 14:25 from MORA to Posluchov, where the bus turns for the 14:30 to Olomouc, is left off, and so are the 11:20 from Olomouc to Domov důchodců and the 13:48 inside Mariánské Údolí, from sídliště to potraviny.",
  two('343', 90, R(OH, MORA, '15:10', 45), R(MORA, OH, '16:05', 36)),
- two('343 Domov důchodců', 480, R(OH, HDD, '13:00 17:15', 23), R(HDD, OH, '13:44 18:03', 12), tail='The 13:44 stands for the real 12:06 and for the 13:40, which ends at MORA.'),
+ two('343 + 340', 480, R(OH, HDD, '13:00 17:15', 23), R(HDD, OH, '13:44 18:03', 12), R(OH, LG, '15:18 19:15', 19, L='340'), R(LG, OH, '16:38 19:40', 344, L='340'),
+     tail='The 13:44 stands for the real 12:06 and for the 13:40, which ends at MORA. Everyone gets off at Olomouc, hlavní nádraží, where the bus changes its number. Of the trips of 340, by Dolánky, the 15:18 is the real 15:10 from the bus station and the 19:40 the last bus back; the 16:38 and 19:15 have no real bus.'),
  two('343 Bukovany', 480, R(VB, PRZ, '12:40 13:35', J(13, 22)), R(PRZ, VB, '', J(('347', 17)), rt=14, L='347', note='numbered 347 from here'),
      tail='One round: Bukovany, back through Velká Bystřice, Mrsklesy, and from Přáslavice, rozcestí as 347 by Svésedlice to Velká Bystřice. The real 13:57 from Přáslavice ends at Kocourovec.'), count=[(OH, MORA), (MORA, 'Hlubočky, Obuv')])
 CUR = '344'; PT, VU = 'Potštát, autobusová stanice', 'Velký Újezd, autobusová stanice'
@@ -179,7 +181,7 @@ line(CUR, [OA, VU, LB, HR],
 CUR = '346'; TR, NE = 'Tršice, náměstí', 'Nelešovice, náves'
 line(CUR, [OH, 'Velký Týnec, sokolovna', NE, TR],
  f"Olomouc – Velký Týnec – Tršice ({rr('Olomouc, Týnecká', TR)} between 12:00 and 20:00, and one trip to Nelešovice). Half of the service is here, every two hours, out through Nelešovice as the real 11:56 and 15:00; the other half is 364 + 346 on the card of 364, an hour apart, where the bus runs on through Olomouc to Štěpánov. "
- "The short trips between Tršice and Přestavlky are left off. The real buses that reach Tršice at 12:45 and 14:05 probably go on to Přerov as 510.",
+ "The short trips between Tršice and Přestavlky (12:40 and 15:35 out, 12:53 and 15:48 back) are left off. The real buses that reach Tršice at 12:45 and 14:05 probably go on to Přerov as 510.",
  two('346', 120, R(OH, TR, '14:31', 21), R(TR, OH, '15:46', 412)), count=[('Olomouc, Týnecká', TR), ('Olomouc, Týnecká', NE)])
 CUR = '347'; DL = 'Doloplazy, u lípy'
 line(CUR, [OH, 'Velká Bystřice, radnice', DL, TR],
@@ -203,14 +205,13 @@ line(CUR, [OA, 'Velký Týnec, sokolovna', KK], f"Olomouc – Velký Týnec – 
 # ================================================================================================ Olomouc – Štěpánov – Uničov
 CUR = '364'; NOV, ZE, KI = 'Štěpánov, Novoveská', 'Žerotín, u kaple', 'Štěpánov, kino'
 line(CUR, [OA, OH, 'Olomouc, Chomoutov', KI, NOV, ZE, UA],
- f"Olomouc – Chomoutov – Štěpánov ({rr('Olomouc, Lazce', KI)} between 12:00 and 20:00), on to Uničov by Pňovice or by Hnojice, or only to Žerotín. Simplified to four lines, each at its own interval; with them about as many buses run on each road as in reality. "
+ f"Olomouc – Chomoutov – Štěpánov ({rr('Olomouc, Lazce', KI)} between 12:00 and 20:00), on to Uničov by Pňovice or by Hnojice, or only to Žerotín. Simplified to three lines; every road has at least as many buses as in reality. Towards Olomouc two buses leave Štěpánov, kino two minutes apart twice, at 16:56 and at 18:58. "
  "The trips to and from Moravská Huzová and between Štěpánov, kino and Uničov (13:05, 13:40, 16:15) are covered by the longer lines. The 14:15 from Uničov to Želechovice and the 14:23 back to UNEX are left off.",
  two('364 + 346', 120, R(TR, OH, '14:55', road(414, S(TR, '346'), OH, '346'), L='346'), R(OH, ZE, '', '891364/44', rt=54, L='364', note='numbered 364 from here'), R(ZE, OH, '14:40', '891364/515', L='364'),
      R(OH, TR, '', road(415, OH, S(TR, '346'), '346'), rt=41, L='346', note='numbered 346 from here'),
      tail='Passengers stay on at Olomouc, hlavní nádraží, where the bus changes its number and leaves after a minute or two. The real buses do this three times each way between 12:00 and 20:00, twice at hlavní nádraží and once at the bus station; half of them run to and from Štěpánov, Novoveská instead of Žerotín.'),
- two('364', 90, R(OA, UA, '13:55', '890364/16'), R(UA, OA, '15:50', '890364/17'), tail='By Pňovice.'),
- two('364 Hnojice', 160, R(OA, UA, '16:53', '890364/50'), R(UA, OA, '15:40', '890364/47'), tail='By Moravská Huzová and Hnojice.'),
- two('364 Štěpánov', 90, R(OA, NOV, '14:40', '891364/360'), R(NOV, OA, '15:25', '891364/63'), tail='The 16:55 from Novoveská stands for the real 16:45; from Štěpánov, kino (17:00) it runs together with 364 + 346, the only time in the afternoon.'),
+ two('364', 96, R(OA, UA, '12:10', '890364/16', rt=66), R(UA, OA, '13:19', '890364/17', rt=64), R(OA, UA, '12:52', '890364/50'), R(UA, OA, '12:31', '890364/47'), tail='Each bus runs one round by Pňovice, then one by Moravská Huzová and Hnojice. By Pňovice the times are those of the slowest real buses, the quickest take 58 and 55 minutes.'),
+ two('364 Štěpánov', 96, R(OA, NOV, '13:19', '891364/360'), R(NOV, OA, '14:07', '891364/63')),
  count=[('Olomouc, Lazce', KI), (KI, 'Štěpánov, Moravská Huzová'), (KI, 'Pňovice, obecní úřad'), ('Želechovice, Jednota', UA)])
 # ================================================================================================ west of Olomouc
 CUR = '370'; SZ, HN = 'Slatinice, lázně', 'Hněvotín, náměstí'
@@ -251,10 +252,9 @@ line(CUR, [NN, DZ],
  two('378', 480, R(NN, DZ, '12:37 16:01', 6), empty(DZ, NN, 3)), count=[(NN, 'Drahanovice, Střížov, čekárna')])
 CUR = '392'; HY, BU = 'Příkazy, Hynkov, restaurace', 'Křelov-Břuchotín, Břuchotín, náves'
 line(CUR, [OA, OT, BU, HY],
- f"Olomouc – Křelov – Břuchotín – Příkazy – Hynkov ({rr(OT, BU)} at Břuchotín between 12:00 and 20:00, {real(OT, HY)} and {real(HY, OT)} of them to and from Hynkov). Simplified to every 90 minutes to Hynkov and every 90 minutes to Břuchotín, 45 minutes apart. "
+ f"Olomouc – Křelov – Břuchotín – Příkazy – Hynkov ({rr(OT, BU)} at Břuchotín between 12:00 and 20:00, {real(OT, HY)} and {real(HY, OT)} of them to and from Hynkov). Simplified to one line, every 80 minutes to Hynkov and every 80 minutes to Břuchotín. "
  "The short round Hynkov – Příkazy (12:30, back 12:40) is left off.",
- two('392', 90, R(OA, HY, '15:10', 476), R(HY, OA, '16:00', 477)),
- two('392 Břuchotín', 90, R(OA, BU, '14:25', 474), R(BU, OA, '14:55', 491)), count=[(OT, BU), (OT, HY)])
+ two('392', 80, R(OA, HY, '12:27', 476), R(HY, OA, '12:03', 477), R(OA, BU, '12:44', 474), R(BU, OA, '13:17', 491), tail='Each bus runs one round to Hynkov, then one to Břuchotín.'), count=[(OT, BU), (OT, HY)])
 CUR = '411'; ZV = 'Bystročice, Žerůvky, kaplička'
 line(CUR, [OA, OTP, ZV, SI],
  f"Olomouc – Slavonín – Nedvězí – Bystročice – Lutín ({rr(OTP, ZV)} at Žerůvky between 12:00 and 20:00, one out and two back to Lutín). Simplified to every 80 minutes over the whole road, from Tržnice, where half of the real trips start and end; the others run to and from the bus station. "

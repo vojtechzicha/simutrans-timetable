@@ -102,7 +102,7 @@ CUR = '272'; KL, TK, TP, UA, UX, RS = 'Klopina, restaurace', 'Troubelice, u kapl
 LI = 'Lipinka, obecní úřad'
 line(CUR, [RS, KA, KL, LI, TP, UA], '',
  sim('272 Uničov', 480, '', row(RS, UX, ['13:05', '16:20'], 17, core_to=UA), row(UX, KL, ['15:05', '18:35'], [('272', 14, UX, KL, 34)], knot=UA),
-     row(KL, RS, ['15:40', '18:59'], 14, lay=0, tp=True)),
+     row(KL, RS, ['15:40', '18:59'], 20, lay=0, tp=True)),
  sim('272 Kamenná', 480, '', row(KL, KA, '13:15', [('272', 23, KL, TK), ('272', 12, TK, KA)], core_to=TK), row(KA, KL, '14:10', [('272', 19, KA, TP), ('272', 22, TP, KL)], core_to=TP),
      *(row(KL, KL, x, [('272', 25, KL, TK), ('272', 16, TK, KL)], core_to=TK) for x in ('15:10', '16:40'))))
 

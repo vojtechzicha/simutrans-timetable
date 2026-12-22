@@ -28,10 +28,10 @@ def trip(key, L=None):
     """a real trip by its first departure: '16:10', or '13:45>Olšany' / 'Vidnava<14:00' where two leave in the same minute (the text is in its last / first stop)"""
     a, _, h = key.rpartition('<'); h, _, end = h.partition('>'); hit = [t for t in T[L or CUR] if t['dep'] == tm(h) and end in t['S'][-1] and a in t['S'][0]]
     assert len(hit) == 1, (L or CUR, key, [(t['sp'], t['S'][0], t['S'][-1]) for t in hit]); return hit[0]
-def part(sp, fr=None, to=None, L=None, late=False):
-    """the stops of one real trip, fr to to (its first call at fr, or its last one with late=True, and its last call at to), with the minutes from fr"""
+def part(sp, fr=None, to=None, L=None, late=False, first=False):
+    """the stops of one real trip, fr to to (its first call at fr, or its last one with late=True, and its last call at to, or the first one after fr with first=True), with the minutes from fr"""
     t = trip(sp, L); f = S(fr, L) if fr else t['S'][0]; o = S(to, L) if to else t['S'][-1]
-    j = len(t['S']) - 1 - t['S'][::-1].index(o); i = j - 1 - t['S'][:j][::-1].index(f) if late else t['S'].index(f); assert j > i, (L or CUR, sp, f, o)
+    j = len(t['S']) - 1 - t['S'][::-1].index(o); i = j - 1 - t['S'][:j][::-1].index(f) if late else t['S'].index(f); j = t['S'].index(o, i + 1) if first else j; assert j > i, (L or CUR, sp, f, o)
     return t['S'][i:j + 1], [x - t['times'][i] for x in t['times'][i:j + 1]]
 def road(*parts, stand=0):
     """real trips one after the other on one road: each part starts at the stop where the one before it ends (stand = minutes there)"""
@@ -88,13 +88,14 @@ line(CUR, [SA, 'Hrabenov, kaple', 'Ruda nad Moravou, železniční stanice', S(S
 CUR = '206'; BH, ST, PT = 'Bušín, hřbitov', 'Štíty, náměstí', 'Písařov, točna'
 line(CUR, [SA, 'Chromeč, náves', 'Olšany, závod', BH, PT, ST],
  'Šumperk – Bludov – Chromeč – Olšany – Bušín every 80 minutes, and two trips on through Písařov to Štíty at 15:05 and 18:30. Simplified: the real buses leave Šumperk at uneven minutes between '
- '13:15 and 18:30 and some turn at Chromeč or at Olšany, závod. Back from Štíty the 16:25 is the real one; the 12:39 stands for the real 12:35 from Písařov, which goes by '
- 'Jakubovice (line 219 serves it). One real 13:15 from Šumperk goes round by Vyšehoří, which has 207 and 286 (Zábřežsko page).',
+ '13:15 and 18:30 and some turn at Chromeč or at Olšany, závod. The trips to Štíty and the 16:25 back are on the real minutes; the 12:20 from Štíty is '
+ 'from Písařov, škola on the real 12:35 by Jakubovice. One real 13:15 from Šumperk goes round by Vyšehoří, which has 207 and 286 (Zábřežsko page).',
  sim('206', 80, 'Every 80, 1 bus: Šumperk 12:07, 13:27, 14:47, 16:07, 17:27, 18:47 – Bohutín – Olšany – Bušín, hřbitov, 39 minutes; Bušín 12:50, 14:10, 15:30, 16:50, 18:10, 19:30 back, '
      '33 minutes.',
      go(SA, BH, '13:27', part('16:10'), core_to='Chromeč, náves', notvia=[PT]), go(BH, SA, '14:10', part('18:47'), knot='Chromeč, náves', notvia=[PT])),
- sim('206 Štíty', 480, 'Every 480, 1 bus: Šumperk 15:05 and 18:30 – Písařov – Štíty, 68 minutes; Štíty 12:39 and 16:25 back, 55 minutes.',
-     real(SA, ST, ['15:05', '18:30'], core_to=PT), go(ST, SA, ['12:39', '16:25'], part('16:25'), knot=PT)))
+ sim('206 Štíty', 480, 'Every 480, 1 bus: Šumperk 15:05 – Písařov, škola – Štíty, 68 minutes; Štíty 16:25 back, 55 minutes; Šumperk 18:30 – Písařov, točna – Štíty, 54 minutes; Štíty 12:20 – Písařov, škola – Jakubovice – '
+     'Šumperk, 70 minutes.',
+     real(SA, ST, ['15:05'], core_to=PT), real(ST, SA, ['16:25'], knot=PT), real(SA, ST, ['18:30'], core_to=PT), go(ST, SA, '12:20', road(part('16:25', ST, PT), part('15:05', PT, 'Písařov, škola', first=True), part('12:35')), knot='Písařov, škola')))
 
 CUR = '219'; JK, OL = 'Janoušov, kostel', 'Alojzov, Olpa'
 line(CUR, [SA, 'Hrabenov, kaple', 'Ruda nad Moravou, železniční stanice', 'Olšany, závod', BH, JK],
@@ -136,7 +137,7 @@ line(CUR, [SL, 'Dolní Studénky, Třemešek', SA],
 CUR = '204'; TK, LN = 'Třemešek, konečná', 'Libina, náměstí'
 line(CUR, [SA, 'Hrabišín, náves', LN, 'Oskava, hotel Rabštýn', TK],
  'Šumperk – Hrabišín – Libina – Oskava – Třemešek every 80 minutes. Simplified: the real buses leave Šumperk at 12:40, 13:50, 14:50, 16:15, 17:10 and 18:35, and two of the six turn at '
- 'Libina. The 12:40 and the 14:05 back really go round by Mostkov, kaple.',
+ 'Libina. The 12:40 and the 14:05 back really go round by Mostkov, kaple. The short 17:42 inside Libina (u Cásků – náměstí) has no slot.',
  sim('204', 80, 'Every 80, 2 buses: Šumperk 12:10, 13:30, 14:50, 16:10, 17:30, 18:50 – Libina – Oskava – Třemešek, 53 minutes; Třemešek 12:33, 13:53, 15:13, 16:33, 17:53, 19:13 back, 55 minutes.',
      go(SA, S(TK), '14:50', part('16:15'), core_to=LN), go(S(TK), SA, '16:33', part('17:25'), knot=LN)))
 
@@ -197,15 +198,15 @@ line(CUR, [SM, 'Vikantice, obchod', BR],
 
 CUR = '220'; JZ, HB, BN = 'Jindřichov, železniční stanice', 'Velké Losiny, Horní Bohdíkov', 'Branná, náměstí'
 line(CUR, [JZ, 'Jindřichov, Habartice, konečná', 'Pusté Žibřidovice, konečná', HB, HP, BN],
- 'Round Jindřichov every two hours: railway station :45 – Habartice – station – Nové Losiny – Pusté Žibřidovice – Pekařov – Horní Bohdíkov, and back to the station. A second bus runs Hanušovice '
- '14:50 – Pusté Žibřidovice – Nové Losiny – Branná and back at 15:30. Simplified: this is the real 15:45 round, repeated; the other real trips from the station are the 12:57 to Pusté '
- 'Žibřidovice and the 13:30 to Habartice and Hanušovice. The line has no afternoon bus from Šumperk.',
+ 'Round Jindřichov every two hours: railway station :45 – Habartice – station – Nové Losiny – Pusté Žibřidovice – Pekařov – Horní Bohdíkov, and back to the station. A second bus runs the other real trips '
+ 'on their minutes: from the station at 12:57 round by Pusté Žibřidovice and at 13:30 by Habartice to Hanušovice, from there at 14:50 to Branná and back to the station at 15:30. Simplified: the two-hourly round is the '
+ 'real one of 15:45, repeated. The 11:30 from Šumperk, the only bus of the day from Šumperk on that road, is left out.',
  sim('220', 120, 'Every 120, 1 bus: Jindřichov, railway station :45 in odd hours – Habartice, konečná – railway station – Nové Losiny – Pusté Žibřidovice – Horní Bohdíkov, 48 minutes; Horní Bohdíkov '
      ':35 in even hours – Jindřichov, railway station, 13 minutes.',
      go(JZ, HB, '15:45', road(part('15:45'), part('16:10'), stand=1), core_to='Jindřichov, Habartice, konečná'), go(HB, JZ, '16:35', part('16:35'))),
- sim('220 Hanušovice', 480, 'Every 480, 1 bus: Hanušovice, Potraviny 14:50 – Jindřichov – Pusté Žibřidovice – Nové Losiny – Branná, náměstí, 39 minutes; Branná 15:30 – Jindřichov – Hanušovice, 24 '
-     'minutes, a minute after the bus comes in, as in reality.',
-     real(HP, BN, ['14:50']), go(BN, HP, '15:30', road(part('15:30'), part('13:30', JZ, HP, late=True)), lay=1)))
+ sim('220 Hanušovice', 480, 'Every 480, 1 bus: Jindřichov, railway station 12:57 – Pusté Žibřidovice – railway station, 13 minutes; station 13:30 – Habartice, konečná – station – Hanušovice, Potraviny, 39 minutes; Hanušovice 14:50 – '
+     'Pusté Žibřidovice – Nové Losiny – Branná, náměstí, 39 minutes; Branná 15:30 – Nové Losiny – Jindřichov, railway station, 15 minutes, a minute after the bus comes in, as in reality.',
+     real(JZ, JZ, ['12:57'], core_to='Pusté Žibřidovice, konečná'), real(JZ, HP, ['13:30']), real(HP, BN, ['14:50']), real(BN, JZ, ['15:30'], lay=1)))
 
 # ------------------------------------------------------------------------------------------------ the Desná valley
 CUR = '210'; RK = 'Rejchartice, konečná'
@@ -224,12 +225,11 @@ line(CUR, [SA, 'Vikýřovice, u penzionu', HK, BC],
 
 CUR = '215'; RY, VH, PZ, PK, PV = 'Rudoltice, Rychta', 'Sedm Dvorů, hájenka', 'Petrov nad Desnou, železniční stanice', 'Petrov nad Desnou, u konečné železniční stanice', 'Petrov nad Desnou, zastávka'
 line(CUR, [SA, 'Rapotín, u hřiště', PZ, PK, S(RY), S(VH)],
- 'Šumperk – Petrov nad Desnou – Sobotín – Rudoltice every 90 minutes, and Petrov railway station – Sobotín – Vernířovice on the real minutes, mostly at :43 after the train. Simplified: really most '
- 'buses to Rudoltice start at the Petrov railway station too (here the bus from Šumperk calls there at 15:45 and 18:45), and the 13:30 from Šumperk runs through to Vernířovice, which here is a '
- 'change at the station. The real 19:43 goes to Rudoltice first, the real 18:24 starts one stop later at '
- 'Vernířovice, kostel, and the 12:42 is the repeat of the real 20:42.',
- sim('215', 90, 'Every 90, 1 bus: Šumperk 12:24, 13:54, 15:24, 16:54, 18:24, 19:54 – Vikýřovice – Petrov, railway station – Sobotín – Rudoltice, Rychta, 35 minutes; Rudoltice 13:27, 14:57, 16:27, '
-     '17:57, 19:27 back through the Petrov railway station and Rapotín, 25 minutes.',
+ 'Šumperk – Petrov nad Desnou – Sobotín – Rudoltice once an hour, at the Petrov railway station at :45, and Petrov railway station – Sobotín – Vernířovice on the real minutes, mostly at :43 after the train. '
+ 'Simplified: the real buses leave Šumperk at 12:25, 13:30, 14:00, 14:04 and 15:30, and most to Rudoltice start at the Petrov railway station at :43. Here every bus runs the whole road; the real 14:00 turns at Rapotín, '
+ 'kostel (back 14:17), the 15:30 in Petrov (back 15:47) and the 18:43 from the station at the end of Petrov (back 19:04). The 13:30 runs through to Vernířovice, here a change at the station (13:45, on at 13:51). The real 19:43 goes to '
+ 'Rudoltice first, the real 18:24 starts one stop later at Vernířovice, kostel, and the 12:42 is the repeat of the real 20:42.',
+ sim('215', 60, 'Every 60, 2 buses: Šumperk :24 – Vikýřovice – Petrov, railway station – Sobotín – Rudoltice, Rychta, 35 minutes; Rudoltice :57 back through the Petrov railway station and Rapotín, 25 minutes.',
      go(SA, S(RY), '15:24', road(part('13:30', SA, PK), part('15:43>Rychta', PK)), core_to=PV), go(S(RY), SA, '17:57', part('17:57'), knot=PK)),
  sim('215 Vernířovice', 480, 'Every 480, 1 bus: Petrov, railway station 13:51, 14:47, 15:43, 17:43, 19:43 – Sobotín – Vernířovice, Sedm Dvorů, 19 minutes; Vernířovice, Sedm Dvorů 14:12, 15:12, 16:52, 18:22 and '
      '12:42 back, 20 minutes.',
@@ -304,15 +304,16 @@ line(CUR, [JA, DT, 'Rejvíz, zotavovna', 'Horní Údolí, točna', ZH, VM],
 CUR = '120'; BV, VC = 'Bílá Voda, léčebna', 'Vlčice, obecní úřad'
 line(CUR, [JA, ZU, VC, JV, BV],
  'Jeseník – Žulová – Vlčice – Javorník once an hour, every other bus on to Bílá Voda, on the real minutes: Jeseník :35 (to Bílá Voda 14:35 and 16:35), Bílá Voda :10, Javorník :30 to :32. One line of four rows: '
- 'the bus from Bílá Voda goes out again to Javorník, and the one from Javorník to Bílá Voda. The school bus Žulová 13:30 – Javorník, back at 14:10, is a line of its own; the real one turns at Vlčice at 14:20 and '
- 'comes back to Javorník. Simplified: '
+ 'the bus from Bílá Voda goes out again to Javorník, and the one from Javorník to Bílá Voda. The school bus Žulová 13:30 – Javorník, 14:10 – Vlčice and 14:20 back to Javorník is a line '
+ 'of its own on the real minutes. Simplified: '
  'the real 12:25 and 19:00 from Jeseník leave at 12:35 and 18:35, the 14:30 from Bílá Voda at 14:10, and an extra bus Javorník 14:00 – Bílá Voda has no slot.',
  sim('120', 120, 'Every 120, 3 buses: Jeseník :35 in even hours – Žulová – Javorník – Bílá Voda, léčebna, 75 minutes; Bílá Voda :10 in even hours back to Jeseník, 75 minutes; Jeseník :35 in odd hours – '
      'Javorník, 50 minutes; Javorník :30 in odd hours back to Jeseník, 55 minutes.',
      go(JA, BV, '14:35', part('14:35'), knot='Javorník, Bílý potok'), go(BV, JA, '16:10', part('16:10'), core_to=ZU),
      go(JA, JV, '15:35', part('13:35'), core_to=VC, notvia=['Javorník, Bílý potok']), go(JV, JA, '15:30', part('15:30'), core_to=VC, notvia=['Javorník, Bílý potok'])),
- sim('120 Žulová', 480, 'Every 480, 1 bus: Žulová 13:30 – Vlčice – Javorník, 18 minutes; Javorník 14:10 – Vlčice – Žulová, 23 minutes (the real one ends at Vlčice).',
-     real(ZU, JV, ['Žulová<13:30']), go(JV, ZU, '14:10', road(part('14:10'), part('15:30', VC, ZU)), core_to=VC)))
+ sim('120 Žulová', 480, 'Every 480, 1 bus: Žulová 13:30 – Vlčice – Javorník, 18 minutes; Javorník 14:10 – Vlčice, 10 minutes; Vlčice 14:20 – Javorník, 10 minutes, in the minute the bus comes in, as in reality; then empty to Žulová, 25 '
+     'minutes.',
+     real(ZU, JV, ['Žulová<13:30']), real(JV, VC, ['14:10']), real(VC, JV, ['14:20'], lay=0), e(JV, ZU, 25)))
 CUR = '117'
 line(CUR, [JA, ZU, 'Bernartice, obecní úřad', JV],
  'Jeseník – Žulová – Buková – Bernartice – Javorník on the real minutes: Jeseník 14:30 and 16:00, Žulová 19:30, Javorník 12:25, 14:35 and 16:20. The real 19:30 starts at Žulová; here it comes from Jeseník at '
@@ -408,13 +409,13 @@ line(CUR, [JA, 'Vidly, konečná', 'Karlova Studánka, Hvězda', 'Rýmařov, aut
 
 c['lines'] = LINES
 c['unmodelled'] = {
- '220 from Šumperk': 'The 11:30 from Šumperk by Žárová to Jindřichov, the last bus of the day on that road. Its stops are on 218 and 220.',
+ '220 from Šumperk': 'The 11:30 from Šumperk by Žárová to Jindřichov, the only bus of the day from Šumperk on that road. Every 480 it would run at 19:30 too, and its bus would have to come back to Šumperk in the afternoon, when really none does. Its stops are on 218 and 220.',
  '227 from Králíky': 'The 13:55 from Králíky to Hanušovice. Line 951 serves the road from Králíky to Malá Morava (Orlickoústecko page), line 227 the rest.',
  '920': 'The buses Ostrava – Rýmařov – Šumperk are on the Opavsko · Hlučínsko page. The 920 of ARRIVA autobusy (Šumperk – Skřítek – Rýmařov) runs only at weekends.',
  'Ski bus 122': 'Jeseník – Červenohorské sedlo – Velké Losiny runs only at winter weekends.'}
 c['coverage_exceptions'] = {
  'Oskava, Mostkov, kaple': 'Two trips of 204 (13:23 and 14:22). Mostkov, rozcestí Václavov, a minute away, has line 205 three times each way.',
- 'Sobotín, škola': 'One round of 215 (12:51, back 13:01). Sobotín, koliba, two minutes away, has line 215 every 90 minutes.'}
+ 'Sobotín, škola': 'One round of 215 (12:51, back 13:01). Sobotín, koliba, two minutes away, has line 215 every hour.'}
 c['owner_checks'] = [
  ['Two stops without a line', 'Oskava, Mostkov, kaple (204 at 13:23 and 14:22) and Sobotín, škola (215 at 12:51 and 13:01). Each has another served stop one or two minutes away.',
   'a line every 480 for each, +2 buses.'],
@@ -434,11 +435,11 @@ c['owner_checks'] = [
  ['227', 'Every 180. The real 18:40 from Malá Morava leaves at 19:10. The round at 12:07 to 14:15 has no real bus.', 'the real minutes, every 480, 2 buses instead of 1.'],
  ['213, 230', 'On the real minutes, two lines. After the 16:35 round the 213 runs on from Staré Město to Hanušovice, where no real bus goes in the afternoon.',
   'one line of five rows every 160 for the one real bus, 1 bus instead of 2; then only the first round is near the real minutes.'],
- ['220', 'Every 120. The real 12:57 and 13:30 from Jindřichov have the 13:45 beside them; the rounds at 17:45 and 19:45 have no real bus.',
-  'only the 15:45 round, every 480, the same 1 bus; Habartice then has one bus instead of three.'],
+ ['220', 'Every 120. Only the 15:45 round is real; the ones at 13:45, 17:45 and 19:45 have no real bus. The other real trips are on the second line, but for the 11:30 from Šumperk.',
+  'only the 15:45 round, every 480, the same 1 bus; Habartice then has two buses instead of three.'],
  ['210', 'Every 120. The real 15:05 from Šumperk and the 15:30 back are 30 minutes from a slot.', 'the real minutes, every 480 with four times each way, the same 1 bus.'],
- ['215', 'Every 90 to Rudoltice. The real 16:43 and 17:43 from the Petrov railway station to Rudoltice are about 30 minutes from a slot. The 13:30 from Šumperk to Vernířovice is a change at the station.',
-  'Rudoltice on the real minutes too, every 480 with six times each way, 3 buses instead of 1.'],
+ ['215', 'Every 60 to Rudoltice, so that Petrov has 13 buses each way, really 13 and 12. From Šumperk and to Rudoltice that is 8 buses, really 5; the others stand for the real trips that run only between the station and the '
+  'end of Petrov or turn on the way.', 'every 90, 1 bus instead of 2; then the 16:43 and the 19:43 from the station to Rudoltice, the 17:17 from Rudoltice and the 15:47 from Petrov to Šumperk have no bus within half an hour.'],
  ['218', 'Every 120 to Bukovice and every 90 to Horní Bohdíkov. The real 14:45, 16:00 and 17:25 from Šumperk to Bukovice are 20 to 60 minutes from a slot; to Horní Bohdíkov the 13:55 and the 18:25 are '
   'about 45.', 'the real minutes, every 480, 2 buses to Bukovice and 3 to Horní Bohdíkov instead of 1 and 1.'],
  ['111', 'Every 60. The real 12:00, 13:00 and 19:00 from Jeseník and the 19:23 from Bělá are 20 minutes from a slot.', 'the real minutes, every 480 with seven times each way, 2 buses instead of 1.'],

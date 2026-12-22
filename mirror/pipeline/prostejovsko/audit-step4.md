@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 149; ok 80, EMPTY 62, MORE 0, FEWER 7; failing legs FIXABLE 64, IRREGULAR 5. (-) = window slot without a real departure within 3 min.
+Timed legs: 151; ok 83, EMPTY 62, MORE 0, FEWER 6; failing legs FIXABLE 63, IRREGULAR 5. (-) = window slot without a real departure within 3 min.
 
-## prostejovsko: 149 timed legs, 80 ok, 62 EMPTY, 0 MORE, 7 FEWER (0 auto, 149 hand); failing: 64 FIXABLE, 5 IRREGULAR
+## prostejovsko: 151 timed legs, 83 ok, 62 EMPTY, 0 MORE, 6 FEWER (0 auto, 151 hand); failing: 63 FIXABLE, 5 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Timed legs: 149; ok 80, EMPTY 62, MORE 0, FEWER 7; failing legs FIXABLE 64, IRRE
 | 412 | 412 | 80 | Lutín, Sigma → autobusová stanice | EMPTY | hand | 14:16(-) | 13:45 14:50 | FIXABLE: every 480 5:45 6:50 (2 exact over the day) |
 | 405 | 405 | 180 | Prostějov, autobusová stanice → restaurace | EMPTY | hand | 16:45(-) | 16:50 | FIXABLE: every 480 0:50 (1 exact over the day) |
 | 405 | 405 | 180 | Oplocany, restaurace → autobusová stanice | EMPTY | hand | 15:45(-) |  | IRREGULAR |
-| 405 | 405 Bedihošť | 180 | Oplocany, restaurace → autobusová stanice | EMPTY | hand | 17:15(-) | 16:45 | FIXABLE: every 480 0:45 (1 exact over the day) |
+| 405 | 405 Bedihošť | 180 | Oplocany, restaurace → autobusová stanice | EMPTY | hand | 17:00(-) | 16:37 | FIXABLE: every 480 0:37 (1 exact over the day) |
 | 409 | 409 | 160 | Otaslavice, pošta → autobusová stanice | EMPTY | hand | 15:49(-) |  | IRREGULAR |
 | 410 | 410 | 60 | Prostějov, autobusová stanice → Kobylničky | EMPTY | hand | 15:50 16:50(-) | 15:50 16:45 | FIXABLE: every 120 0:45 1:50 (5 exact over the day) |
 | 957 | 957 | 60 | Prostějov, autobusová stanice → autobusové nádraží | EMPTY | hand | 15:45 16:45(-) | 15:45 16:55 | FIXABLE: every 120 0:55 1:45 (3 exact over the day) |
@@ -38,8 +38,7 @@ Timed legs: 149; ok 80, EMPTY 62, MORE 0, FEWER 7; failing legs FIXABLE 64, IRRE
 | 439 | 439 | 160 | Konice, autobusová stanice → autobusové nádraží | EMPTY | hand | 16:18(-) | 15:35 | FIXABLE: every 480 7:35 (1 exact over the day) |
 | 439 | 439 Lutín | 120 | Konice, autobusová stanice → autobusové nádraží | EMPTY | hand | 16:10(-) | 15:35 | FIXABLE: every 120 1:35 (1 exact over the day) |
 | 439 | 439 Lutín | 120 | Olomouc, autobusové nádraží → autobusová stanice | EMPTY | hand | 16:05(-) |  | IRREGULAR |
-| 440 | 440 | 90 | Prostějov, autobusová stanice → ZŠ | EMPTY | hand | 16:30(-) | 16:15 | FIXABLE: every 90 1:15 (2 exact over the day) |
-| 440 | 440 | 90 | Kladky, ZŠ → autobusová stanice | EMPTY | hand | 16:41(-) | 15:35 | FIXABLE: every 480 7:35 (1 exact over the day) |
+| 440 | 440 | 90 | Kladky, ZŠ → autobusová stanice | EMPTY | hand | 16:13(-) | 15:35 | FIXABLE: every 480 7:35 (1 exact over the day) |
 | 441 | 441 | 90 | Prostějov, autobusová stanice → náměstí | EMPTY | hand | 15:30(-) 17:00 | 17:00 | FIXABLE: every 160 1:00 (2 exact over the day) |
 | 441 | 441 | 90 | Luká, náměstí → autobusová stanice | EMPTY | hand | 16:38(-) | 15:50 | FIXABLE: every 480 7:50 (1 exact over the day) |
 | 442 | 442 | 90 | Raková u Konice → autobusové nádraží | EMPTY | hand | 15:32(-) 17:02(-) | 16:30 | FIXABLE: every 480 0:30 (1 exact over the day) |
@@ -59,8 +58,8 @@ Timed legs: 149; ok 80, EMPTY 62, MORE 0, FEWER 7; failing legs FIXABLE 64, IRRE
 | 934 | 934 Němčice | 480 | Nezamyslice, železniční stanice → železniční stanice | EMPTY | hand | 14:51(-) 16:44 | 16:44 | FIXABLE: every 480 0:44 (1 exact over the day) |
 | 785002 | MHD Prostějov 2 | 40 | Prostějov, autobusová stanice → nemocnice | EMPTY | hand | 15:40 16:20(-) 17:00(-) | 15:40 16:10 17:10 | FIXABLE: every 90 0:40 1:10 (11 exact over the day) |
 | 785002 | MHD Prostějov 2 | 40 | Prostějov, nemocnice → autobusová stanice | EMPTY | hand | 16:00(-) 16:40(-) 17:20(-) | 16:10 16:30 | FIXABLE: every 80 0:10 0:30 (9 exact over the day) |
-| 785004 | MHD Prostějov 4 | 30 | Prostějov, autobusová stanice → Domamyslice | EMPTY | hand | 15:35(-) 16:05 16:35(-) 17:05(-) | 15:45 16:05 16:25 16:45 | FIXABLE: every 120 0:05 0:25 0:45 1:45 (10 exact over the day) |
-| 785004 | MHD Prostějov 4 | 30 | Prostějov, Domamyslice → autobusová stanice | EMPTY | hand | 15:57(-) 16:27 16:57(-) 17:27(-) | 15:32 15:37 15:40 15:47 16:07 16:20 16:27 17:07 | FIXABLE: every 160 0:07 0:20 0:27 1:07 2:12 2:17 2:20 2:27 (12 exact over the day) |
+| 785004 | MHD Prostějov 4 | 24 | Prostějov, autobusová stanice → Domamyslice | EMPTY | hand | 15:34(-) 15:58(-) 16:22 16:46 17:10(-) | 15:45 16:05 16:25 16:45 | FIXABLE: every 120 0:05 0:25 0:45 1:45 (10 exact over the day) |
+| 785004 | MHD Prostějov 4 | 24 | Prostějov, Domamyslice → autobusová stanice | EMPTY | hand | 15:36 16:00(-) 16:24 16:48(-) 17:12(-) | 15:32 15:37 15:40 15:47 16:07 16:20 16:27 17:07 | FIXABLE: every 160 0:07 0:20 0:27 1:07 2:12 2:17 2:20 2:27 (12 exact over the day) |
 | 785005 | MHD Prostějov 5 | 30 | Prostějov, Čechůvky → nemocnice | EMPTY | hand | 15:43(-) 16:13 16:43 17:13(-) | 15:33 15:50 16:10 16:43 17:05 | FIXABLE: every 120 0:10 0:43 1:05 1:33 1:50 (15 exact over the day) |
 | 785009 | MHD Prostějov 9 | 60 | Prostějov, Průmyslová zóna B → nemocnice | FEWER | hand | 14:40 15:40 | 14:15 14:40 15:38 15:41 | FIXABLE: every 144 0:16 1:14 1:17 2:15 (5 exact over the day) |
 | 785009 | MHD Prostějov 9 | 60 | Prostějov, nemocnice → Průmyslová zóna B | EMPTY | hand | 14:15(-) 15:15 | 14:25 15:11 15:15 | FIXABLE: every 80 0:31 0:35 (5 exact over the day) |
@@ -73,5 +72,5 @@ Timed legs: 149; ok 80, EMPTY 62, MORE 0, FEWER 7; failing legs FIXABLE 64, IRRE
 | 785032 | MHD Prostějov 32 | 60 | Prostějov, nemocnice → autobusová stanice | EMPTY | hand | 13:25 14:25(-) | 13:09 13:25 13:43 14:29 | FIXABLE: every 120 0:29 1:09 1:25 1:43 (6 exact over the day) |
 | 785041 | MHD Prostějov 41 | 120 | Prostějov, autobusová stanice → Domamyslice | EMPTY | hand | 15:00(-) | 13:58 15:35 | FIXABLE: every 480 5:58 7:35 (2 exact over the day) |
 | 785041 | MHD Prostějov 41 | 120 | Prostějov, Domamyslice → autobusová stanice | FEWER | hand | 14:43 | 14:20 14:45 15:00 | FIXABLE: every 480 6:20 6:45 7:00 (3 exact over the day) |
-| 785061 | MHD Prostějov 61 | 60 | Prostějov, autobusová stanice → Domamyslice | FEWER | hand | 14:10 15:10 | 13:30 13:40 14:10 14:35 15:10 | FIXABLE: every 120 0:10 0:35 1:10 1:30 1:40 (12 exact over the day) |
-| 785061 | MHD Prostějov 61 | 60 | Prostějov, Domamyslice → autobusová stanice | EMPTY | hand | 13:35(-) 14:35(-) | 13:52 14:10 14:40 14:52 | FIXABLE: every 96 0:16 0:28 1:04 1:22 (5 exact over the day) |
+| 785061 | MHD Prostějov 61 | 48 | Prostějov, autobusová stanice → Domamyslice | EMPTY | hand | 13:46(-) 14:34 15:22(-) | 13:30 13:40 14:10 14:35 15:10 | FIXABLE: every 120 0:10 0:35 1:10 1:30 1:40 (12 exact over the day) |
+| 785061 | MHD Prostějov 61 | 48 | Prostějov, Domamyslice → autobusová stanice | EMPTY | hand | 14:10 14:58(-) | 13:52 14:10 14:40 14:52 | FIXABLE: every 96 0:16 0:28 1:04 1:22 (5 exact over the day) |

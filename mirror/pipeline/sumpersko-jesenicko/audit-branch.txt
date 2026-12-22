@@ -1,4 +1,4 @@
-======== sumpersko-jesenicko 61 legs read at a midpoint
+======== sumpersko-jesenicko 63 legs read at a midpoint
 [ok] 206: autobusová stanice -> hřbitov (core_to Chromeč, náves)
       afternoon trips {'term': 3, 'path': 3}; window slots [('13:27', 'empty', ''), ('14:47', 'empty', '')]
 [ok] 206: hřbitov -> autobusová stanice (knot Chromeč, náves)
@@ -7,6 +7,10 @@
       afternoon trips {'term': 1}; window slots [('15:05', 'term', 'Štíty, náměstí')]
 [ok] 206 Štíty: náměstí -> autobusová stanice (knot Písařov, točna)
       afternoon trips {'term': 1}; window slots []
+[ok] 206 Štíty: autobusová stanice -> náměstí (core_to Písařov, točna)
+      afternoon trips {}; window slots []
+[ok] 206 Štíty: náměstí -> autobusová stanice (knot Písařov, škola)
+      afternoon trips {}; window slots []
 [ok] 219: autobusová stanice -> kostel (core_to Olšany, závod)
       afternoon trips {'path': 1, 'term': 2}; window slots [('16:15', 'empty', '')]
 [ok] 219: kostel -> autobusová stanice (knot Olšany, závod)
@@ -48,11 +52,14 @@
 [BRANCH] 220: železniční stanice -> Horní Bohdíkov (core_to Jindřichov, Habartice, konečná)
       afternoon trips {'branch': 1, 'path': 1}; window slots [('15:45', 'path', 'Jindřichov, železniční stanice')]
       ends off the path: {'branch: Hanušovice, Potraviny': 1}
+[beyond] 220 Hanušovice: železniční stanice -> železniční stanice (core_to Jindřichov, Pusté Žibřidovice, konečn)
+      afternoon trips {'beyond': 2}; window slots []
+      ends off the path: {'beyond: Branná, náměstí': 1, 'beyond: Velké Losiny, Horní Bohdíkov': 1}
 [BRANCH] 215: autobusová stanice -> Rudoltice, Rychta (core_to Petrov nad Desnou, zastávka)
-      afternoon trips {'branch': 1, 'term': 1, 'path': 1}; window slots [('15:24', 'empty', '')]
+      afternoon trips {'branch': 1, 'term': 1, 'path': 1}; window slots [('14:24', 'empty', ''), ('15:24', 'empty', '')]
       ends off the path: {'branch: Vernířovice, Sedm Dvorů, hájenka': 1}
 [ok] 215: Rudoltice, Rychta -> autobusová stanice (knot Petrov nad Desnou, u konečné železniční )
-      afternoon trips {'term': 1}; window slots [('14:57', 'empty', '')]
+      afternoon trips {'term': 1}; window slots [('14:57', 'empty', ''), ('15:57', 'empty', '')]
 [ok] 215 Vernířovice: železniční stanice -> Sedm Dvorů, hájenka (core_to Vernířovice, kostel)
       afternoon trips {'term': 3, 'path': 1}; window slots [('14:47', 'term', 'Vernířovice, Sedm Dvorů, hájenka'), ('15:43', 'term', 'Vernířovice, Sedm Dvorů, hájenka')]
 [ok] 215 Vernířovice: Sedm Dvorů, hájenka -> železniční stanice (knot Vernířovice, kostel)
@@ -89,9 +96,6 @@
       afternoon trips {'term': 3}; window slots [('13:35', 'term', 'Javorník, autobusová stanice')]
 [ok] 120: autobusová stanice -> autobusové nádraží (core_to Vlčice, obecní úřad)
       afternoon trips {'term': 3, 'path': 1}; window slots [('13:30', 'term', 'Jeseník, autobusové nádraží')]
-[beyond] 120 Žulová: autobusová stanice -> autobusová stanice (core_to Vlčice, obecní úřad)
-      afternoon trips {'beyond': 5, 'path': 1}; window slots [('14:10', 'path', 'Vlčice, obecní úřad')]
-      ends off the path: {'beyond: Jeseník, autobusové nádraží': 5}
 [ok] 117: autobusové nádraží -> autobusová stanice (core_to Bernartice, obecní úřad)
       afternoon trips {'term': 2}; window slots [('14:30', 'term', 'Javorník, autobusová stanice'), ('16:00', 'term', 'Javorník, autobusová stanice')]
 [ok] 117: autobusová stanice -> autobusové nádraží (core_to Bernartice, obecní úřad)

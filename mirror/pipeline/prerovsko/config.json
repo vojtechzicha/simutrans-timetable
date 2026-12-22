@@ -1563,12 +1563,69 @@
     "Hranice, Studentská",
     "Hranice, Schäfer"
    ],
-   "note": "Studentská – bus station – hospital – Masarykovo náměstí – the old people's home every hour; it also stands for the few trips of lines 6 and 7 to the home. Once an afternoon a bus runs from Schäfer to the CTP gates and back, partly as line 3. Simplified: the real buses start at Studentská, Schäfer or the bus station and take several roads. The hourly one runs by CVH and Wienerberger towards the home and straight back; the few real trips by Struhlovsko are left to lines 1 and 8.",
+   "note": "Schäfer or Studentská, in turn – bus station – hospital – Masarykovo náměstí – the old people's home every hour; it also stands for the few trips of lines 6 and 7 to the home. Once an afternoon a bus runs from Schäfer to the CTP gates and back, partly as line 3. Simplified: the real buses take several roads. Here the buses from and to Schäfer go by Struhlovsko, as the real 14:25 and the 12:47 back do, those from and to Studentská straight. Line 7's four calls at Nová ulice on the way to the bus station (14:09, 14:11, 14:41 and 15:00) have no slot of their own; lines 1 and 4 run there twice an hour.",
    "sim": [
     {
      "name": "MHD Hranice 4",
-     "every": 60,
+     "every": 120,
      "legs": [
+      {
+       "fr": "Hranice, Schäfer",
+       "to": "Hranice, domov seniorů",
+       "stops": [
+        "Hranice, Schäfer",
+        "Hranice, autobusová stanice",
+        "Hranice, Nová ulice",
+        "Hranice, sídliště CVH",
+        "Hranice, Cement závod",
+        "Hranice, Wienerberger",
+        "Hranice, Albert hypermarket",
+        "Hranice, nemocnice",
+        "Hranice, gymnázium",
+        "Hranice, sídliště kapitána Jaroše",
+        "Hranice, Struhlovsko, škola",
+        "Hranice, Struhlovsko",
+        "Hranice, Československé armády",
+        "Hranice, Masarykovo náměstí",
+        "Hranice, Pod farou",
+        "Hranice, Teplická",
+        "Hranice, Jungmannova",
+        "Hranice, domov seniorů"
+       ],
+       "rt": 31,
+       "lay": 2,
+       "knot": "Hranice, autobusová stanice",
+       "knot_rt": 2,
+       "knot_at": [
+        "14:26"
+       ]
+      },
+      {
+       "fr": "Hranice, domov seniorů",
+       "to": "Hranice, Studentská",
+       "stops": [
+        "Hranice, domov seniorů",
+        "Hranice, Jungmannova",
+        "Hranice, železniční stanice, město",
+        "Hranice, Masarykovo náměstí",
+        "Hranice, Československé armády",
+        "Hranice, sídliště kapitána Jaroše",
+        "Hranice, gymnázium",
+        "Hranice, nemocnice",
+        "Hranice, Albert hypermarket",
+        "Hranice, Nová ulice",
+        "Hranice, autobusová stanice",
+        "Hranice, Máchova",
+        "Hranice, Hviezdoslavova",
+        "Hranice, Studentská"
+       ],
+       "rt": 23,
+       "lay": 2,
+       "core_to": "Hranice, autobusová stanice",
+       "at": [
+        "15:00"
+       ]
+      },
       {
        "fr": "Hranice, Studentská",
        "to": "Hranice, domov seniorů",
@@ -1598,37 +1655,37 @@
        "knot": "Hranice, autobusová stanice",
        "knot_rt": 5,
        "knot_at": [
-        "12:30"
+        "15:31"
        ]
       },
       {
        "fr": "Hranice, domov seniorů",
-       "to": "Hranice, Studentská",
+       "to": "Hranice, Schäfer",
        "stops": [
         "Hranice, domov seniorů",
         "Hranice, Jungmannova",
         "Hranice, železniční stanice, město",
         "Hranice, Masarykovo náměstí",
         "Hranice, Československé armády",
+        "Hranice, Struhlovsko, škola",
+        "Hranice, Struhlovsko",
         "Hranice, sídliště kapitána Jaroše",
         "Hranice, gymnázium",
         "Hranice, nemocnice",
         "Hranice, Albert hypermarket",
         "Hranice, Nová ulice",
         "Hranice, autobusová stanice",
-        "Hranice, Máchova",
-        "Hranice, Hviezdoslavova",
-        "Hranice, Studentská"
+        "Hranice, Schäfer"
        ],
-       "rt": 23,
+       "rt": 24,
        "lay": 2,
        "core_to": "Hranice, autobusová stanice",
        "at": [
-        "12:00"
+        "15:58"
        ]
       }
      ],
-     "why": "Every 60, 1 bus: Studentská :25 → the old people's home, 30 minutes; back :00, 23 minutes."
+     "why": "Every 120, 1 bus, two ways in turn: Schäfer 12:24, 14:24, 16:24 and 18:24 → the old people's home, 31 minutes; from the home 13:00, 15:00, 17:00 and 19:00 → Studentská, 23 minutes; Studentská 13:26, 15:26, 17:26 and 19:26 → the home, 30 minutes; from the home 13:58, 15:58, 17:58 and 19:58 → Schäfer, 24 minutes."
     },
     {
      "name": "MHD Hranice 4 + 3 CTP",
@@ -2145,11 +2202,11 @@
     "Brodek u Přerova, škola",
     "Krčmaň, náves"
    ],
-   "note": "Přerov – Dluhonice – Rokytnice – Císařov – Citov – Brodek, and three buses an afternoon each way to Majetín and Krčmaň. Simplified: the real short trips turn at Císařov, Citov or Brodek, here all at Brodek; the real 15:28 from Brodek by Luková and Předmostí has no slot of its own.",
+   "note": "Přerov – Dluhonice – Rokytnice – Císařov – Citov – Brodek, and three buses an afternoon each way to Majetín and Krčmaň. Simplified: the real short trips turn at Císařov, Citov or Brodek, here all at Brodek; every second bus out goes by Předmostí, hřbitov, as the real 13:50. The real 15:28 from Brodek by Luková and Předmostí has no slot of its own.",
    "sim": [
     {
      "name": "511",
-     "every": 80,
+     "every": 160,
      "legs": [
       {
        "fr": "Přerov, autobusové nádraží",
@@ -2201,11 +2258,65 @@
        "knot": "Císařov, u pomníku",
        "knot_rt": 9,
        "knot_at": [
-        "12:50"
+        "14:10"
+       ]
+      },
+      {
+       "fr": "Přerov, autobusové nádraží",
+       "to": "Brodek u Přerova, škola",
+       "stops": [
+        "Přerov, autobusové nádraží",
+        "Přerov, nábřeží PFB",
+        "Přerov, Velká Dlážka",
+        "Přerov, Předmostí, hřbitov",
+        "Přerov, Staré Rybníky",
+        "Přerov, Dluhonice, náves",
+        "Přerov, Dluhonice, točna",
+        "Rokytnice, Hliníky",
+        "Rokytnice, náves",
+        "Rokytnice, pálenice",
+        "Rokytnice, železniční stanice",
+        "Císařov, u pomníku",
+        "Císařov, u křižovatky",
+        "Citov, Jednota",
+        "Brodek u Přerova, škola"
+       ],
+       "rt": 37,
+       "lay": 2,
+       "core_to": "Císařov, u pomníku",
+       "at": [
+        "14:34"
+       ]
+      },
+      {
+       "fr": "Brodek u Přerova, škola",
+       "to": "Přerov, autobusové nádraží",
+       "stops": [
+        "Brodek u Přerova, škola",
+        "Citov, Jednota",
+        "Císařov, u křižovatky",
+        "Císařov, u pomníku",
+        "Rokytnice, železniční stanice",
+        "Rokytnice, pálenice",
+        "Rokytnice, náves",
+        "Rokytnice, Hliníky",
+        "Přerov, Dluhonice, točna",
+        "Přerov, Dluhonice, náves",
+        "Přerov, Staré Rybníky",
+        "Přerov, Velká Dlážka",
+        "Přerov, most Míru",
+        "Přerov, autobusové nádraží"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "knot": "Císařov, u pomníku",
+       "knot_rt": 9,
+       "knot_at": [
+        "15:30"
        ]
       }
      ],
-     "why": "Every 80, 1 bus: Přerov bus station 13:14, 14:34, 15:54, 17:14, 18:34 and 19:54 → Brodek, škola, 30 minutes; back 12:41, 14:01, 15:21, 16:41, 18:01 and 19:21, 30 minutes."
+     "why": "Every 160, 1 bus, two ways out in turn: Přerov bus station 13:14, 15:54 and 18:34 → Brodek, škola, 30 minutes, back 14:01, 16:41 and 19:21; Přerov bus station 14:34, 17:14 and 19:54 by Předmostí, hřbitov, 37 minutes, back 12:41, 15:21 and 18:01. The way back takes 30 minutes."
     },
     {
      "name": "511 Krčmaň",
@@ -3137,11 +3248,11 @@
     "Radkova Lhota, kulturní dům",
     "Všechovice, autobusová stanice"
    ],
-   "note": "Přerov – Dřevohostice – Radkovy – Býškovice – Všechovice every two hours, and two short rounds to Turovice, which has no other bus. Simplified: the real buses leave at no fixed minute; the 16:40 and the 17:33 from Všechovice end at Dřevohostice, and the 19:00 to Všechovice starts there. Here all run from and to Přerov.",
+   "note": "Přerov – Dřevohostice – Radkovy – Býškovice – Všechovice every two hours, every second bus out by Beňov, Prusy, and two short rounds to Turovice, which has no other bus. Simplified: the real buses leave at no fixed minute; the 16:40 and the 17:33 from Všechovice end at Dřevohostice, and the 19:00 to Všechovice starts there. Here all run from and to Přerov; out they leave out the stop Nahošovice, náves, where the real 16:05 calls.",
    "sim": [
     {
      "name": "943",
-     "every": 120,
+     "every": 240,
      "legs": [
       {
        "fr": "Přerov, autobusové nádraží",
@@ -3153,10 +3264,10 @@
         "Želatovice, kravín",
         "Podolí, restaurace",
         "Želatovice, ZD",
+        "Beňov, Prusy, rozcestí",
         "Čechy, náves",
         "Domaželice, škola",
         "Nahošovice, Šebestián",
-        "Nahošovice, náves",
         "Dřevohostice, náměstí",
         "Radkovy, restaurace",
         "Radkova Lhota, kulturní dům",
@@ -3173,7 +3284,7 @@
         "Všechovice, Přílesí, rozcestí",
         "Všechovice, autobusová stanice"
        ],
-       "rt": 60,
+       "rt": 63,
        "lay": 2,
        "at": [
         "13:40"
@@ -3210,11 +3321,79 @@
        "lay": 2,
        "core_to": "Dřevohostice, náměstí",
        "at": [
-        "12:43"
+        "14:45"
+       ]
+      },
+      {
+       "fr": "Přerov, autobusové nádraží",
+       "to": "Všechovice, autobusová stanice",
+       "stops": [
+        "Přerov, autobusové nádraží",
+        "Přerov, Želatovská",
+        "Želatovice, náves",
+        "Želatovice, kravín",
+        "Podolí, restaurace",
+        "Čechy, náves",
+        "Domaželice, škola",
+        "Nahošovice, Šebestián",
+        "Dřevohostice, náměstí",
+        "Radkovy, restaurace",
+        "Radkova Lhota, kulturní dům",
+        "Radkova Lhota, Lhotsko, rozcestí",
+        "Blazice, mlýn",
+        "Blazice, rozcestí",
+        "Žákovice, kulturní dům",
+        "Vítonice, křižovatka",
+        "Býškovice, DESTA",
+        "Býškovice, Obecní dům",
+        "Horní Újezd, točna",
+        "Horní Újezd, škola",
+        "Horní Újezd, Drholec",
+        "Všechovice, Přílesí, rozcestí",
+        "Všechovice, autobusová stanice"
+       ],
+       "rt": 58,
+       "lay": 2,
+       "at": [
+        "15:42"
+       ]
+      },
+      {
+       "fr": "Všechovice, autobusová stanice",
+       "to": "Přerov, autobusové nádraží",
+       "stops": [
+        "Všechovice, autobusová stanice",
+        "Všechovice, Přílesí, rozcestí",
+        "Horní Újezd, Drholec",
+        "Horní Újezd, škola",
+        "Horní Újezd, točna",
+        "Býškovice, Obecní dům",
+        "Býškovice, DESTA",
+        "Vítonice, křižovatka",
+        "Žákovice, kulturní dům",
+        "Blazice, rozcestí",
+        "Blazice, mlýn",
+        "Radkova Lhota, Lhotsko, rozcestí",
+        "Radkova Lhota, kulturní dům",
+        "Radkovy, restaurace",
+        "Dřevohostice, náměstí",
+        "Nahošovice, Šebestián",
+        "Domaželice, škola",
+        "Čechy, náves",
+        "Beňov, Prusy, rozcestí",
+        "Přerov, Želatovská",
+        "Přerov, Čechova",
+        "Přerov, autobusové nádraží"
+       ],
+       "rt": 50,
+       "lay": 2,
+       "core_to": "Dřevohostice, náměstí",
+       "at": [
+        "16:43"
        ]
       }
      ],
-     "why": "Every 120, 1 bus: Přerov bus station 13:40, 15:40, 17:40 and 19:40 → Všechovice bus station, 60 minutes; back 12:43, 14:43, 16:43 and 18:43, 50 minutes."
+     "why": "Every 240, 1 bus, two ways out in turn: Přerov bus station 13:40 and 17:40 by Podolí and Beňov, Prusy → Všechovice bus station, 63 minutes, back 14:45 and 18:45; Přerov bus station 15:42 and 19:42 by Podolí, past Prusy, 58 minutes, back 12:43 and 16:43. The way back takes 50 minutes, always by Prusy."
     },
     {
      "name": "943 Turovice",
@@ -3557,7 +3736,7 @@
     "Dolní Újezd, kostel",
     "Kozlov, Slavkov, konečná"
    ],
-   "note": "Lipník – Loučka – Bohuslávky – Dolní Újezd every hour, and three buses an afternoon to Slavkov. The hourly line also stands for the trips of 520 that only join Lipník and Dolní Újezd, so the short buses between Lipník, Bohuslávky and Dolní Újezd are all on one line. Simplified: the real 12:05 serves Dolní Újezd and Slavkov on one trip; here two buses do it.",
+   "note": "Lipník – Loučka – Bohuslávky – Dolní Újezd every hour, and three buses an afternoon to Slavkov. The hourly line also stands for the trips of 520 that only join Lipník and Dolní Újezd (14:05 and 16:05 from Lipník, 14:15 back), so the short buses between Lipník, Bohuslávky and Dolní Újezd are all on one line. Simplified: the real 12:05 serves Dolní Újezd and Slavkov on one trip; here two buses do it.",
    "sim": [
     {
      "name": "519",
@@ -3663,7 +3842,7 @@
     "Lipník nad Bečvou, Podhoří, náves",
     "Lipník nad Bečvou, Loučka, škola"
    ],
-   "note": "Two one-way rings from Lipník by Jezernice and Podhoří: three buses an afternoon go straight back by Loučka, two go on from there by Bohuslávky and Dolní Újezd. The three more trips of 520 that only join Lipník and Dolní Újezd are on 519. One real bus (15:30 from Dolní Újezd) goes round the other way; that way there is 521.",
+   "note": "Two one-way rings from Lipník by Jezernice and Podhoří: three buses an afternoon go straight back by Loučka, two go on from there by Bohuslávky and Dolní Újezd. The three more trips of 520 that only join Lipník and Dolní Újezd are on 519. One real bus (15:30 from Dolní Újezd, Jezernice 15:52) goes round the other way; that way there is 521.",
    "sim": [
     {
      "name": "520",
@@ -4304,7 +4483,7 @@
     "Hustopeče nad Bečvou, náměstí",
     "Hustopeče nad Bečvou, Vysoká, točna"
    ],
-   "note": "Hranice – Bělotín – Špičky – Milotice – Hustopeče – Vysoká, and a second line to Nejdek, each every two hours. Poruba, where some of the real buses end, is on the way: on the way back here, on the way to Vysoká on 536. Simplified: the short school trips around Hustopeče, Milotice and Bělotín have no bus of their own. In even weeks the real 12:50 ends at Poruba instead of Vysoká.",
+   "note": "Hranice – Bělotín – Špičky – Milotice – Hustopeče – Vysoká, and a second line to Nejdek, each every two hours. Poruba, where some of the real buses end, is on the way: on the way back here, on the way to Vysoká on 536. Simplified: the short school trips around Hustopeče, Milotice and Bělotín have no bus of their own; in Hustopeče these are 12:10 to Poruba, 12:50 and 16:55 back from there, and 12:55 to Vysoká. In even weeks the real 12:50 ends at Poruba instead of Vysoká.",
    "sim": [
     {
      "name": "535",
@@ -5458,7 +5637,7 @@
   "Ivaň, rozcestí": "On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404 (Prostějovsko) stops there, 12:45 from Prostějov, and 404 Biskupice on its way back.",
   "Tovačov, Prostějovská": "On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404, 404 Biskupice and 405 (Prostějovsko) stop there.",
   "Olomouc, autobusové nádraží": "The real 512 of 13:58 ends there and the 15:35 starts there, 6 minutes from the main station, where 512 ends here.",
-  "Lipník nad Bečvou, Trnávka": "Three real trips of 520 between Lipník and Dolní Újezd stop there. 345 (Olomoucko) stops there all afternoon.",
+  "Lipník nad Bečvou, Trnávka": "Three real trips of 520 between Lipník and Dolní Újezd stop there (14:12, 14:18 and 16:33). 345 (Olomoucko) stops there all afternoon.",
   "Lipník nad Bečvou, Loučka, hřbitov": "One real trip of 520 stops there, at 19:14 (18:45 from Lipník). Loučka, škola is on 519, 520 and 521.",
   "Potštát, škola": "The real 12:35 from Hranice and one school trip to Boškov (15:50, 4 minutes) call there, 3 minutes from the bus station.",
   "Milotice nad Bečvou, u kaple": "A stop on one school trip of 535 (15:45 from Špičky). Milotice, E-TECHNIK is on 535 and 536."
@@ -5511,7 +5690,7 @@
   ],
   [
    "926004",
-   "Typed every 60. Real trips more than 10 minutes from a slot: domov seniorů 12:47; Struhlovsko 15:54. Slots with no real bus within 20 minutes: Studentská 19:25.",
+   "Typed every 120. Real trips more than 10 minutes from a slot: domov seniorů 12:47; Struhlovsko 15:54. Slots with no real bus within 20 minutes: Studentská 19:26; domov seniorů 19:58.",
    "the real minutes, every 480, on a line each from Studentská, Schäfer and the bus station besides the CTP one, 4 buses instead of 2."
   ],
   [
@@ -5546,7 +5725,7 @@
   ],
   [
    "511",
-   "Typed every 80. Real trips more than 10 minutes from a slot: Přerov 13:00, 13:50, 14:45 and 19:05; Brodek u Přerova 13:45; Císařov 14:23; Citov 16:30. Slots with no real bus within 20 minutes: Přerov 18:34 and 19:54; Brodek u Přerova 12:41 and 19:21.",
+   "Typed every 160. Real trips more than 10 minutes from a slot: Přerov 13:00, 13:50, 14:45 and 19:05; Brodek u Přerova 13:45; Císařov 14:23; Citov 16:30. Slots with no real bus within 20 minutes: Přerov 18:34 and 19:54; Brodek u Přerova 12:41 and 19:21.",
    "the real minutes, every 480, some buses back empty: 3 buses instead of 2."
   ],
   [
@@ -5596,7 +5775,7 @@
   ],
   [
    "943",
-   "Typed every 120. Real trips more than 10 minutes from a slot: Přerov 14:50 and 16:05; Všechovice 14:55 and 17:33; Dřevohostice 19:00. Slots with no real bus within 20 minutes: Přerov 15:40, 17:40 and 19:40; Všechovice 18:43.",
+   "Typed every 240. Real trips more than 10 minutes from a slot: Přerov 14:50 and 16:05; Všechovice 17:33; Dřevohostice 19:00. Slots with no real bus within 20 minutes: Přerov 15:42, 17:40 and 19:42; Všechovice 18:45.",
    "the real minutes, every 480, some buses back empty: 3 buses instead of 2."
   ],
   [
@@ -5688,11 +5867,6 @@
    "926007",
    "Line 7 has no card of its own. Between the bus station and Nová ulice there are 16 buses to the bus station and 17 from it, 12:00–20:00, for the real 19 each way: the four trips there of the two lines 7 all run between 14:02 and 15:02.",
    "a line of its own for these trips, one bus more."
-  ],
-  [
-   "926004",
-   "From sídliště kapitána Jaroše towards Struhlovsko there are eight buses, all of line 1, for the real ten (14:25 from Schäfer and 15:30 from Studentská are the other two).",
-   "the hourly bus of line 4 by Struhlovsko towards the home, one bus more."
   ]
  ],
  "network_state": [

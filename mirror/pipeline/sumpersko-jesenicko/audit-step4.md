@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 121; ok 82, EMPTY 32, MORE 0, FEWER 7; failing legs FIXABLE 31, IRREGULAR 8. (-) = window slot without a real departure within 3 min.
+Timed legs: 126; ok 87, EMPTY 31, MORE 0, FEWER 8; failing legs FIXABLE 32, IRREGULAR 7. (-) = window slot without a real departure within 3 min.
 
-## sumpersko-jesenicko: 121 timed legs, 82 ok, 32 EMPTY, 0 MORE, 7 FEWER (0 auto, 121 hand); failing: 31 FIXABLE, 8 IRREGULAR
+## sumpersko-jesenicko: 126 timed legs, 87 ok, 31 EMPTY, 0 MORE, 8 FEWER (0 auto, 126 hand); failing: 32 FIXABLE, 7 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -18,9 +18,8 @@ Timed legs: 121; ok 82, EMPTY 32, MORE 0, FEWER 7; failing legs FIXABLE 31, IRRE
 | 229 | 229 Mladoňov | 480 | Kamenná, ŽD → náměstí | FEWER | hand |  | 14:38 16:05 | FIXABLE: every 120 0:05 0:38 (3 exact over the day) |
 | 209 | 209 | 80 | Šumperk, autobusová stanice → rozcestí Habartice | EMPTY | hand | 14:00(-) | 14:05 14:40 | FIXABLE: every 180 2:05 2:40 (4 exact over the day) |
 | 209 | 209 | 80 | Hanušovice, rozcestí Habartice → autobusová stanice | EMPTY | hand | 14:16(-) | 14:05 14:35 | FIXABLE: every 90 0:35 1:05 (4 exact over the day) |
-| 220 | 220 Hanušovice | 480 | Branná, náměstí → Potraviny | EMPTY | hand | 15:30(-) |  | IRREGULAR |
-| 215 | 215 | 90 | Šumperk, autobusová stanice → Rychta | EMPTY | hand | 15:24(-) | 14:04 15:30 | FIXABLE: every 120 0:04 1:30 (3 exact over the day) |
-| 215 | 215 | 90 | Sobotín, Rudoltice, Rychta → autobusová stanice | EMPTY | hand | 14:57(-) |  | IRREGULAR |
+| 215 | 215 | 60 | Šumperk, autobusová stanice → Rychta | EMPTY | hand | 14:24(-) 15:24(-) | 14:04 15:30 | FIXABLE: every 120 0:04 1:30 (3 exact over the day) |
+| 215 | 215 | 60 | Sobotín, Rudoltice, Rychta → autobusová stanice | EMPTY | hand | 14:57(-) 15:57(-) |  | IRREGULAR |
 | 218 | 218 | 120 | Šumperk, autobusová stanice → konečná | EMPTY | hand | 16:25(-) | 16:00 17:25 | FIXABLE: every 180 1:00 2:25 (4 exact over the day) |
 | 218 | 218 | 120 | Velké Losiny, Bukovice, konečná → autobusová stanice | EMPTY | hand | 17:15(-) | 16:40 | FIXABLE: every 72 1:04 (1 exact over the day) |
 | 218 | 218 Horní Bohdíkov | 90 | Šumperk, autobusová stanice → Horní Bohdíkov | EMPTY | hand | 16:09(-) | 15:52 | FIXABLE: every 144 1:28 (1 exact over the day) |
@@ -33,7 +32,8 @@ Timed legs: 121; ok 82, EMPTY 32, MORE 0, FEWER 7; failing legs FIXABLE 31, IRRE
 | 124 | 124 | 160 | Zlaté Hory, Velamos → autobusové nádraží | EMPTY | hand | 17:18(-) | 16:24 | FIXABLE: every 120 0:24 (1 exact over the day) |
 | 120 | 120 | 120 | Bílá Voda, léčebna → autobusové nádraží | EMPTY | hand | 14:10(-) | 14:30 | FIXABLE: every 90 1:00 (2 exact over the day) |
 | 120 | 120 Žulová | 480 | Žulová, autobusová stanice → autobusová stanice | FEWER | hand | 13:30 | 13:30 14:05 15:05 | FIXABLE: every 120 0:05 1:05 1:30 (10 exact over the day) |
-| 120 | 120 Žulová | 480 | Javorník, autobusová stanice → autobusová stanice | FEWER | hand | 14:10 | 13:30 14:10 14:50 | FIXABLE: every 40 :10 (4 exact over the day) |
+| 120 | 120 Žulová | 480 | Javorník, autobusová stanice → obecní úřad | FEWER | hand | 14:10 | 13:30 14:10 14:50 | FIXABLE: every 40 :10 (4 exact over the day) |
+| 120 | 120 Žulová | 480 | Vlčice, obecní úřad → autobusová stanice | FEWER | hand | 14:20 | 13:39 14:14 14:20 15:14 | FIXABLE: every 120 0:14 0:20 1:14 1:39 (11 exact over the day) |
 | 126 | 126 | 120 | Jeseník, autobusové nádraží → náměstí | EMPTY | hand | 16:00(-) |  | IRREGULAR |
 | 126 | 126 | 120 | Vidnava, náměstí → autobusové nádraží | FEWER | hand | 17:00 | 15:40 16:30 17:00 | FIXABLE: every 180 0:40 1:30 2:00 (4 exact over the day) |
 | 121 | 121 | 80 | Jeseník, autobusové nádraží → autobusová stanice | EMPTY | hand | 14:50(-) | 14:00 14:45 15:35 15:45 | FIXABLE: every 480 6:00 6:45 7:35 7:45 (5 exact over the day) |

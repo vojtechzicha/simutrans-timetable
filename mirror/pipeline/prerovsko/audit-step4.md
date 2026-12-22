@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 145; ok 57, EMPTY 87, MORE 0, FEWER 1; failing legs FIXABLE 72, IRREGULAR 16. (-) = window slot without a real departure within 3 min.
+Timed legs: 151; ok 62, EMPTY 88, MORE 0, FEWER 1; failing legs FIXABLE 72, IRREGULAR 17. (-) = window slot without a real departure within 3 min.
 
-## prerovsko: 145 timed legs, 57 ok, 87 EMPTY, 0 MORE, 1 FEWER (0 auto, 145 hand); failing: 72 FIXABLE, 16 IRREGULAR
+## prerovsko: 151 timed legs, 62 ok, 88 EMPTY, 0 MORE, 1 FEWER (0 auto, 151 hand); failing: 72 FIXABLE, 17 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -30,7 +30,8 @@ Timed legs: 145; ok 57, EMPTY 87, MORE 0, FEWER 1; failing legs FIXABLE 72, IRRE
 | 926002 | MHD Hranice 2 | 80 | Teplice nad Bečvou, Zbrašov → náves | EMPTY | hand | 15:41(-) 17:01 | 15:30 17:01 | FIXABLE: every 480 1:01 7:30 (2 exact over the day) |
 | 926003 | MHD Hranice 3 | 60 | Hranice, Schäfer → škola | EMPTY | hand | 14:10 15:10(-) | 14:10 15:38 | FIXABLE: every 180 0:38 2:10 (2 exact over the day) |
 | 926003 | MHD Hranice 3 | 60 | Hranice, Slavíč, škola → Schäfer | EMPTY | hand | 14:35 15:35(-) | 14:35 16:02 | FIXABLE: every 180 1:02 2:35 (3 exact over the day) |
-| 926004 | MHD Hranice 4 | 60 | Hranice, domov seniorů → Studentská | EMPTY | hand | 16:00(-) 17:00 | 17:00 | FIXABLE: every 120 1:00 (2 exact over the day) |
+| 926004 | MHD Hranice 4 | 120 | Hranice, Schäfer → domov seniorů | EMPTY | hand | 16:24(-) | 16:28 | FIXABLE: every 480 0:28 (1 exact over the day) |
+| 926004 | MHD Hranice 4 | 120 | Hranice, domov seniorů → Schäfer | EMPTY | hand | 15:58(-) |  | IRREGULAR |
 | 926008 | MHD Hranice 8 | 120 | Hranice, autobusová stanice → Albert hypermarket | EMPTY | hand | 17:07(-) |  | IRREGULAR |
 | 403 | 403 | 90 | Přerov, autobusové nádraží → autobusová stanice | EMPTY | hand | 15:40(-) 17:10 | 17:10 | FIXABLE: every 160 1:10 (2 exact over the day) |
 | 403 | 403 | 90 | Prostějov, autobusová stanice → autobusové nádraží | EMPTY | hand | 15:40(-) 17:10(-) | 16:45 | FIXABLE: every 120 0:45 (3 exact over the day) |
@@ -40,7 +41,7 @@ Timed legs: 145; ok 57, EMPTY 87, MORE 0, FEWER 1; failing legs FIXABLE 72, IRRE
 | 503 | 503 | 60 | Přerov, autobusové nádraží → rozcestí | EMPTY | hand | 14:45(-) 15:45(-) | 14:40 14:50 16:00 | FIXABLE: every 80 0:00 0:10 (6 exact over the day) |
 | 503 | 503 | 60 | Horní Nětčice, rozcestí → autobusové nádraží | EMPTY | hand | 14:48(-) 15:48(-) | 15:00 16:01 | FIXABLE: every 120 0:01 1:00 (3 exact over the day) |
 | 510 | 510 | 60 | Tršice, náměstí → autobusové nádraží | EMPTY | hand | 15:58 16:58(-) | 15:55 16:50 | FIXABLE: every 180 0:55 1:50 (2 exact over the day) |
-| 511 | 511 | 80 | Brodek u Přerova, škola → autobusové nádraží | EMPTY | hand | 15:21(-) | 15:27 16:26 | FIXABLE: every 288 1:03 2:02 (2 exact over the day) |
+| 511 | 511 | 160 | Brodek u Přerova, škola → autobusové nádraží | EMPTY | hand | 15:21(-) | 15:27 | FIXABLE: every 480 7:27 (1 exact over the day) |
 | 513 | 513 | 80 | Přerov, autobusové nádraží → náves | EMPTY | hand | 16:03 17:23(-) | 16:00 17:15 | FIXABLE: every 360 4:00 5:15 (3 exact over the day) |
 | 513 | 513 | 80 | Tršice, Lipňany, náves → autobusové nádraží | EMPTY | hand | 16:47(-) | 16:39 | FIXABLE: every 80 0:39 (2 exact over the day) |
 | 514 | 514 | 90 | Zábeštní Lhota, restaurace → autobusové nádraží | EMPTY | hand | 16:52(-) | 16:46 | FIXABLE: every 90 0:16 (1 exact over the day) |
@@ -58,7 +59,7 @@ Timed legs: 145; ok 57, EMPTY 87, MORE 0, FEWER 1; failing legs FIXABLE 72, IRRE
 | 941 | 941 | 60 | Bystřice pod Hostýnem, autobusová stanice → autobusové nádraží | EMPTY | hand | 14:38(-) 15:38(-) | 13:50 13:51 14:45 | FIXABLE: every 144 0:21 1:50 1:51 (4 exact over the day) |
 | 942 | 942 | 120 | Přerov, autobusové nádraží → restaurace | EMPTY | hand | 16:28(-) | 16:15 | FIXABLE: every 90 1:15 (3 exact over the day) |
 | 942 | 942 | 120 | Kostelec u Holešova, Karlovice, restaurace → autobusové nádraží | EMPTY | hand | 15:50(-) | 17:05 | FIXABLE: every 120 1:05 (2 exact over the day) |
-| 943 | 943 | 120 | Přerov, autobusové nádraží → autobusová stanice | EMPTY | hand | 15:40(-) | 14:50 16:05 | FIXABLE: every 160 0:05 1:30 (3 exact over the day) |
+| 943 | 943 | 240 | Přerov, autobusové nádraží → autobusová stanice | EMPTY | hand | 15:42(-) | 14:50 16:05 | FIXABLE: every 480 0:05 6:50 (2 exact over the day) |
 | 943 | 943 Turovice | 480 | Turovice, náves → autobusové nádraží | EMPTY | hand | 15:24(-) | 15:18 | FIXABLE: every 480 7:18 (1 exact over the day) |
 | 940 | 940 Vlkoš | 90 | Přerov, autobusové nádraží → u kostela | EMPTY | hand | 13:30(-) 15:00(-) | 13:50 14:40 | FIXABLE: every 160 0:30 1:20 (3 exact over the day) |
 | 940 | 940 Vlkoš | 90 | Vlkoš, u kostela → autobusové nádraží | EMPTY | hand | 13:54(-) | 14:08 | FIXABLE: every 144 2:08 (1 exact over the day) |

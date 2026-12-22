@@ -1,14 +1,14 @@
-"""Runs registers/PAK/settle_check.py (read-only, another session's tool) over this sheet and its neighbours, keeps the settlements of this sheet and groups every short link by the real
+"""Runs registers/PLK/settle_check.py (read-only, another session's tool) over this sheet and its neighbours, keeps the settlements of this sheet and groups every short link by the real
 trip that has no typed partner; every trip of this sheet needs a reason in WHY. Writes audit-settle.txt.  python3 -X utf8 authoring/settle.py"""
 import collections, json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PIPE = os.path.dirname(ROOT)
 OLK = ['olomoucko', 'prostejovsko', 'prerovsko', 'sumpersko-jesenicko', 'zabrezsko']; NEXT = ['blanensko', 'vyskovsko', 'svitavsko', 'kromerizsko']
 EDGE = 'Leaves before 12:00 and passes here just after; the slot that stands for it passes before 12:00, or there is one more after 20:00.'
 WHY = {
- '931/10': 'Leaves Zlín at 11:30. The bus of 931 Zlín runs one round; a second bus would be needed for this trip alone (To check).',
- '440/7': EDGE, '438/9': 'The 11:50 from Prostějov, the only 438 by Nová Dědina, passes there at 12:29; 440 serves it.', '442/6': EDGE, '434/10': EDGE, '405/5': 'Hrubčice counts eight real buses with this one and the 16:05 of 932 to Tovačov, once a day on a road of its own; seven are typed, the 12:05 of 405 Bedihošť for this one.', '408/7': EDGE, '934/30': EDGE + ' It is also the only trip that runs through from Uhřice to Němčice.', '410/9': EDGE,
+ '931/10': 'Leaves Zlín at 11:30, named on card 931. Two rounds to Zlín take 492 of the 480 minutes, so it needs a second bus. 150 runs from Zlín to Kroměříž every half hour and 931 leaves Kojetín at 13:02; only Kroměříž – Kojetín has no bus near it.',
+ '440/7': 'The 11:40 from Prostějov; the slot at 11:43 stands for it. Seven real buses pass, six are typed.', '438/9': 'The 11:50 from Prostějov, the only 438 by Nová Dědina, passes there at 12:29; 440 serves it.', '442/6': EDGE, '434/10': EDGE, '405/5': 'Hrubčice counts eight real buses with this one and the 16:05 of 932 to Tovačov, once a day on a road of its own; seven are typed, the 12:05 of 405 Bedihošť for this one.', '408/7': EDGE, '934/30': EDGE + ' It is also the only trip that runs through from Uhřice to Němčice.', '410/9': EDGE,
  '440/21': 'The last bus out (18:50); the typed 18:00 and 19:30 stand on either side of it, the second passes here after 20:00.',
- '440/13': 'Six real buses leave Prostějov and six are typed; the one from 11:40 also counts here, its slot (19:30) passes after 20:00.',
+ '440/13': 'Three real buses leave between 13:45 and 15:00; the slots at 13:13 and 14:43 stand for two of them.',
  '932/27': 'The 16:05 to Tovačov, once a day, by a road no other bus takes. 404 and 405 run between Prostějov, Hrubčice, Ivaň and Tovačov, 931 and 932 between Prostějov, Čelčice and Klenovice.',
  '932/18': 'The 13:10 from Němčice, once a day, turns off to Obědkovice; 931 serves it.', '932/38': 'The 14:05 from Vřesovice, once a day; 934 joins Vřesovice and Prostějov.',
  '932/26': 'Comes from Pivín, turns at Skalka, lázně and ends at Čelčice.', '932/28': 'Runs into Skalka, lázně and out again on its way from Němčice to Prostějov.', '932/29': 'The 16:20 from Prostějov. 932 Skalka runs every two hours, four times for the three real buses on this road; the short trips from Skalka itself make nine.',
@@ -19,7 +19,7 @@ WHY = {
  '434/9': 'The 12:15, once a day by Plumlov, Ohrozimská and Ptení to Lipová; the other four run by Holubice straight. Lipová and Ptení keep their buses to Prostějov.',
  '405/18': 'Once a day back by Biskupice, named on card 405; Biskupice has 412 to Prostějov.', '405/11': 'The 14:55 by Bedihošť, ZŠ; the 15:05 of 405 Bedihošť stands for it.',
  '405/17': 'Counted with the 16:10 of 403, which is on Přerovsko.',
- '406/12': 'The 16:30 from Nezamyslice, once a day round by Ondratice.', '406/9': 'The 12:55 from Otaslavice; all four 406 go by Kobeřice and four are typed. The fifth real bus from Brodek is the 17:57 of 957 from Vyškov, once a day.',
+ '406/12': 'The 16:30 round by Ondratice; the typed 16:30 takes it.', '406/9': 'The 12:55 from Otaslavice; all four 406 go by Kobeřice and four are typed. The fifth real bus from Brodek is the 17:57 of 957 from Vyškov, once a day.',
  '408/20': 'Stands for the 13:10 school round and the 14:07 from Brodek, which are left off (card 408).', '408/24': 'The 14:07 from Brodek, left off (card 408).', '408/36': 'The 13:10 school round, left off (card 408).',
  '933/27': 'The 14:35, once a day by Nezamyslice and Mořice to Dřínov; 934 Němčice and 981 join Nezamyslice and Mořice.', '933/20': 'The 15:12 from Pavlovice, once a day by Nezamyslice to Prostějov; 934 Němčice joins Němčice and Nezamyslice.',
  '934/45': 'The 17:35 from Němčice, once a day on to Tištín and Osíčany (named on the card).',
@@ -31,15 +31,17 @@ WHY = {
  '412/43': 'The 13:40 by Vrahovice; the typed 13:40 takes the road of the 12:30. MHD 5 runs to Vrahovice every half hour.', '412/22': 'The 12:21 from Olšany, the one bus of 412 by Kralice, hřbitov; 403 serves that stop.', '412/29': 'The 14:35, a short trip to Olšany; MHD 5 runs to Vrahovice every half hour.',
  '438/15': 'The 14:40 runs on from Konice to Březsko, once a day; 447 Březsko carries that stretch (15:23) and 438 the rest.',
  '447/12': 'The 12:15 from Ospělov, the only trip of 447 by Budětsko; 439 and 440 serve Budětsko.', '447/25': 'The 14:03 from Na srdéčku; its slot starts at Konice and passes Hvozd first.',
- '433/10': 'The 19:55 from Baldovec, once a day to Protivanov (named on cards 431 and 433).', '301/6': 'The 14:24 from Litovel, a minute before a 304 on the same road (Olomoucko).'}
+ '785005/37': 'Seventeen buses really, sixteen typed: every 30. Its next slot is ten minutes away.', '785005/58': 'As above; one of the short trips named on card 5 of the town.', '785005/76': 'The 16:26 from the bus station, one of the short trips named on the card.',
+ '444/9': 'Leaves Konice at 11:35; the 16:35 is typed.', '440/15': 'Six real buses leave Prostějov between 12:00 and 20:00 and one at 11:40; six slots pass, the last reaches Konice at 20:04.', '433/10': 'The 19:55 from Baldovec, once a day to Protivanov (named on cards 431 and 433).', '301/6': 'The 14:24 from Litovel, a minute before a 304 on the same road (Olomoucko).'}
+sys.path.insert(0, os.path.join(PIPE, 'registers', 'PLK')); import parts as _pt   # village parts and town parts by the timetable's own columns
 def groups():
-    r = subprocess.run([sys.executable, '-X', 'utf8', 'registers/PAK/settle_check.py', '--min', '1', *OLK, *NEXT], cwd=PIPE, capture_output=True, text=True, check=True).stdout
-    T = json.load(open(os.path.join(ROOT, 'data', 'derived', 'trips.json'), encoding='utf-8')); mine = set(); own = {}
+    r = subprocess.run([sys.executable, '-X', 'utf8', 'registers/PLK/settle_check.py', '--min', '1', *OLK, *NEXT], cwd=PIPE, capture_output=True, text=True, check=True).stdout
+    T = json.load(open(os.path.join(ROOT, 'data', 'derived', 'trips.json'), encoding='utf-8')); mine = set(); own = {}; PARTS = _pt.parts(PIPE, ['prostejovsko'])
     for L, tr in T.items():
         for t in tr:
             own[f"{L[3:] if L[:3] == '785' and L[3] == '9' else L}/{t['sp']}"] = t
             for raw in t['stops'] if L != '780853' else []:
-                p = re.sub(r'\s*\[\w+\]', '', raw).split(','); mine.add(p[0] if len(p) < 3 or not p[1].strip() else p[0] + ' - ' + p[1])
+                mine.add(_pt.settlement(PARTS, raw))
     who = {}
     for s in OLK + NEXT:
         if s == 'prostejovsko': continue

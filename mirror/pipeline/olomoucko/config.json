@@ -1969,12 +1969,77 @@
     "Paseka, horní konec",
     "Újezd, restaurace Jednota"
    ],
-   "note": "Uničov – Dlouhá Loučka – Paseka – Újezd, in reality almost every trip on a road of its own. Simplified to three roads: every two hours to Újezd by Plinkout, three trips from UNEX to Paseka, horní konec by Valšův Důl, and the round through Újezd and Brníčko. The 14:43 and 19:55 run the round the other way, by Brníčko first; they and the 12:20 in the town are left off, and so is the 13:47 from UNEX, on the same round as the 14:50.",
+   "note": "Uničov – Dlouhá Loučka – Paseka – Újezd, in reality almost every trip on a road of its own. Simplified to three roads: every two hours to Újezd by Plinkout, three trips from UNEX to Paseka, horní konec by Valšův Důl, and the round through Újezd and Brníčko. The 14:43 and 19:55 run the round the other way, by Brníčko first; they and the 12:20 in the town are left off, and so is the 13:47 from UNEX, on the same round as the 14:50. The real bus from Újezd to Plinkout at 13:05 goes back to Újezd by Valšův Důl at 13:34.",
    "sim": [
     {
      "name": "326",
-     "every": 120,
+     "every": 240,
      "legs": [
+      {
+       "fr": "Uničov, autobusová stanice",
+       "to": "Újezd, restaurace Jednota",
+       "stops": [
+        "Uničov, autobusová stanice",
+        "Uničov, Brníčko, rozcestí",
+        "Uničov, UNEX",
+        "Uničov, Dolní Sukolom, restaurace",
+        "Uničov, Horní Sukolom, restaurace",
+        "Dlouhá Loučka, u spálené hospody",
+        "Dlouhá Loučka, restaurace U Hvězdy",
+        "Dlouhá Loučka, radnice",
+        "Dlouhá Loučka, Plinkout, dolní konec",
+        "Dlouhá Loučka, Plinkout, Jednota",
+        "Dlouhá Loučka, Plinkout, dolní konec",
+        "Dlouhá Loučka, restaurace U Hvězdy",
+        "Dlouhá Loučka, radnice",
+        "Dlouhá Loučka, rozcestí",
+        "Paseka, sanatorium",
+        "Paseka, u Elšíků",
+        "Paseka, rozcestí",
+        "Paseka, u mostu",
+        "Újezd, Haukovice, Jednota",
+        "Újezd, železniční stanice",
+        "Újezd, u Číhalového",
+        "Újezd, restaurace Jednota"
+       ],
+       "rt": 51,
+       "lay": 2,
+       "at": [
+        "14:05"
+       ]
+      },
+      {
+       "fr": "Újezd, restaurace Jednota",
+       "to": "Uničov, autobusová stanice",
+       "stops": [
+        "Újezd, restaurace Jednota",
+        "Újezd, u Číhalového",
+        "Újezd, železniční stanice",
+        "Újezd, Haukovice, Jednota",
+        "Paseka, u mostu",
+        "Paseka, rozcestí",
+        "Paseka, u Elšíků",
+        "Paseka, sanatorium",
+        "Dlouhá Loučka, rozcestí",
+        "Dlouhá Loučka, radnice",
+        "Dlouhá Loučka, restaurace U Hvězdy",
+        "Dlouhá Loučka, Plinkout, dolní konec",
+        "Dlouhá Loučka, Plinkout, Jednota",
+        "Dlouhá Loučka, Plinkout, dolní konec",
+        "Dlouhá Loučka, restaurace U Hvězdy",
+        "Dlouhá Loučka, u spálené hospody",
+        "Uničov, Horní Sukolom, restaurace",
+        "Uničov, Dolní Sukolom, restaurace",
+        "Uničov, Šumperská",
+        "Uničov, železniční stanice",
+        "Uničov, autobusová stanice"
+       ],
+       "rt": 47,
+       "lay": 2,
+       "at": [
+        "14:58"
+       ]
+      },
       {
        "fr": "Uničov, autobusová stanice",
        "to": "Újezd, restaurace Jednota",
@@ -2037,7 +2102,7 @@
        ]
       }
      ],
-     "why": "Every 120, 1 bus: Uničov, autobusová stanice 12:05, 14:05, 16:05 … → Újezd, restaurace Jednota, 51 minutes; back 12:58, 14:58, 16:58 …, 32 minutes. Out by UNEX.",
+     "why": "Every 240, 1 bus: Uničov, autobusová stanice 14:05 and 18:05 → Újezd, restaurace Jednota, 51 minutes; Újezd, restaurace Jednota 14:58 and 18:58 → Uničov, autobusová stanice, 47 minutes; Uničov, autobusová stanice 12:05 and 16:05 → Újezd, restaurace Jednota, 51 minutes; Újezd, restaurace Jednota 12:58 and 16:58 → Uničov, autobusová stanice, 32 minutes. Out by UNEX and Plinkout every two hours; every second bus comes back by Plinkout too.",
      "window": [
       "12:00",
       "20:00"
@@ -2561,7 +2626,7 @@
     "Jívová, náměstí",
     "Hraničné Petrovice, restaurace"
    ],
-   "note": "Šternberk – Domašov u Šternberka – Jívová – Hraničné Petrovice, three trips each way. Simplified: two real trips turn at Jívová and the 12:52 starts at Domašov nad Bystřicí; here all run to and from Hraničné Petrovice, where 333 goes on to Domašov. The 11:55 from Šternberk to Domašov is left off.",
+   "note": "Šternberk – Domašov u Šternberka – Jívová – Hraničné Petrovice, four trips each way. Simplified: two real trips turn at Jívová, the 11:55 runs on to Domašov nad Bystřicí and comes back from there at 12:52; here all run to and from Hraničné Petrovice, where 333 goes on to Domašov.",
    "sim": [
     {
      "name": "328",
@@ -2585,6 +2650,7 @@
        "rt": 45,
        "lay": 2,
        "at": [
+        "11:55",
         "14:00",
         "15:29",
         "17:30"
@@ -2610,11 +2676,12 @@
        "at": [
         "12:59",
         "14:47",
-        "16:35"
+        "16:35",
+        "18:20"
        ]
       }
      ],
-     "why": "Every 480, 1 bus: Šternberk, Dvorská 14:00, 15:29 and 17:30 → Hraničné Petrovice, restaurace, 45 minutes; back 12:59, 14:47 and 16:35, 40 minutes.",
+     "why": "Every 480, 1 bus: Šternberk, Dvorská 11:55, 14:00, 15:29 and 17:30 → Hraničné Petrovice, restaurace, 45 minutes; back 12:59, 14:47, 16:35 and 18:20, 40 minutes. The 19:55 from Šternberk is the 11:55 eight hours later. The 18:20 has no real bus.",
      "window": [
       "12:00",
       "20:00"
@@ -2628,11 +2695,11 @@
     "Štěpánov, kino",
     "Štěpánov, Moravská Huzová, Benátky"
    ],
-   "note": "Šternberk – Moravská Huzová – Štěpánov – Benátky. Between Šternberk and Štěpánov 4 out, 4 back between 12:00 and 20:00. Simplified to every two hours to Benátky; the trips to and from Štěpánov, Novoveská (13:50, back 12:15 and 14:20) have no line of their own, Novoveská has 364.",
+   "note": "Šternberk – Moravská Huzová – Štěpánov – Benátky. Between Šternberk and Štěpánov 4 out, 4 back between 12:00 and 20:00. Simplified to every 90 minutes to Benátky; the real 17:25 starts at Stádlo; the trips to and from Štěpánov, Novoveská (13:50, back 12:15 and 14:20) have no line of their own, Novoveská has 364.",
    "sim": [
     {
      "name": "329",
-     "every": 120,
+     "every": 90,
      "legs": [
       {
        "fr": "Šternberk, Dvorská",
@@ -2657,7 +2724,7 @@
        "rt": 35,
        "lay": 2,
        "at": [
-        "13:45"
+        "14:40"
        ]
       },
       {
@@ -2683,11 +2750,11 @@
        "rt": 36,
        "lay": 2,
        "at": [
-        "14:25"
+        "15:17"
        ]
       }
      ],
-     "why": "Every 120, 1 bus: Šternberk, Dvorská 13:45, 15:45, 17:45 … → Štěpánov, Moravská Huzová, Benátky, 35 minutes; back 12:25, 14:25, 16:25 …, 36 minutes.",
+     "why": "Every 90, 1 bus: Šternberk, Dvorská 13:10, 14:40, 16:10 … → Štěpánov, Moravská Huzová, Benátky, 35 minutes; back 12:17, 13:47, 15:17 …, 36 minutes.",
      "window": [
       "12:00",
       "20:00"
@@ -3375,12 +3442,104 @@
     "Moravský Beroun, náměstí",
     "Opava, Východní nádraží"
    ],
-   "note": "Olomouc – Šternberk – Moravský Beroun – Opava (ARRIVA, licence 891923), and the bus of licence 890923 from Moravský Beroun through Šternberk to Olomouc. The other trips to Opava (licence 902923) are on the Opavsko · Hlučínsko page. The real 16:55 from Moravský Beroun ends at Šternberk; here it runs on to Olomouc. The 11:35 from Opava is left off.",
+   "note": "Olomouc – Šternberk – Moravský Beroun – Opava (ARRIVA, licence 891923), and the bus of licence 890923 from Moravský Beroun through Šternberk to Olomouc. The other trips to Opava (licence 902923) are on the Opavsko · Hlučínsko page. The real 16:55 from Moravský Beroun ends at Šternberk; here it runs on to Olomouc.",
    "sim": [
     {
      "name": "923",
      "every": 480,
      "legs": [
+      {
+       "fr": "Olomouc, autobusové nádraží",
+       "to": "Opava, Východní nádraží",
+       "stops": [
+        "Olomouc, autobusové nádraží",
+        "Olomouc, hlavní nádraží",
+        "Olomouc, Na Špici",
+        "Olomouc, Na Pile",
+        "Olomouc, Chválkovická-Epava",
+        "Tovéř, kaple",
+        "Dolany, restaurace",
+        "Bělkovice-Lašťany, Bělkovice",
+        "Bělkovice-Lašťany, Lašťany, pod lipami",
+        "Šternberk, Aleš",
+        "Šternberk, Olomoucká",
+        "Šternberk, autobusová stanice",
+        "Šternberk, nemocnice",
+        "Lipina, rozcestí",
+        "Horní Loděnice, Nové Dvorce",
+        "Horní Loděnice, restaurace",
+        "Moravský Beroun, Ondrášov",
+        "Moravský Beroun, náměstí",
+        "Moravský Beroun, Čabová",
+        "Dvorce, u Farmy",
+        "Dvorce, náměstí",
+        "Dvorce, U hřiště",
+        "Bílčice, Májůvka",
+        "Bílčice, obecní úřad",
+        "Jakartovice, Hořejší Kunčice, U Moravské Harty",
+        "Jakartovice, Hořejší Kunčice, rozcestí",
+        "Jakartovice, Bohdanovice, střed",
+        "Jakartovice, horní konec",
+        "Jakartovice, střed",
+        "Jakartovice, Deštné, rozcestí",
+        "Mladecko, železniční stanice",
+        "Litultovice, střed",
+        "Dolní Životice, U Sušárny",
+        "Dolní Životice, Hertice, rozcestí",
+        "Slavkov, škola",
+        "Opava, Nemocnice",
+        "Opava, Olbrichova",
+        "Opava, Východní nádraží"
+       ],
+       "rt": 135,
+       "lay": 2,
+       "at": [
+        "7:00"
+       ]
+      },
+      {
+       "fr": "Opava, Východní nádraží",
+       "to": "Olomouc, autobusové nádraží",
+       "stops": [
+        "Opava, Východní nádraží",
+        "Opava, Olbrichova",
+        "Opava, Nemocnice",
+        "Slavkov, škola",
+        "Dolní Životice, Hertice, rozcestí",
+        "Dolní Životice, U Sušárny",
+        "Litultovice, střed",
+        "Mladecko, železniční stanice",
+        "Jakartovice, Deštné, střed",
+        "Jakartovice, Hořejší Kunčice, rozcestí",
+        "Jakartovice, Hořejší Kunčice, U Moravské Harty",
+        "Bílčice, obecní úřad",
+        "Bílčice, Májůvka",
+        "Dvorce, U hřiště",
+        "Dvorce, náměstí",
+        "Dvorce, u Farmy",
+        "Moravský Beroun, Čabová",
+        "Moravský Beroun, náměstí",
+        "Moravský Beroun, Ondrášov",
+        "Horní Loděnice, restaurace",
+        "Horní Loděnice, Nové Dvorce",
+        "Lipina, rozcestí",
+        "Šternberk, nemocnice",
+        "Šternberk, autobusová stanice",
+        "Šternberk, Olomoucká",
+        "Šternberk, Aleš",
+        "Dolany, Dolánky, rozcestí",
+        "Olomouc, Chválkovická-Epava",
+        "Olomouc, Na Pile",
+        "Olomouc, Na Špici",
+        "Olomouc, hlavní nádraží",
+        "Olomouc, autobusové nádraží"
+       ],
+       "rt": 120,
+       "lay": 2,
+       "at": [
+        "11:35"
+       ]
+      },
       {
        "fr": "Olomouc, autobusové nádraží",
        "to": "Opava, Východní nádraží",
@@ -3474,7 +3633,7 @@
        ]
       }
      ],
-     "why": "Every 480, the real minutes, 1 bus: Olomouc, autobusové nádraží 14:30 → Opava, Východní nádraží, 120 minutes; back 17:30, 135 minutes.",
+     "why": "Every 480, the real minutes, 2 buses: Olomouc, autobusové nádraží 7:00 → Opava, Východní nádraží, 135 minutes; Opava, Východní nádraží 11:35 → Olomouc, autobusové nádraží, 120 minutes; Olomouc, autobusové nádraží 14:30 → Opava, Východní nádraží, 120 minutes; Opava, Východní nádraží 17:30 → Olomouc, autobusové nádraží, 135 minutes. The four real trips of the day, each on its own road. The 15:00 from Olomouc is the 7:00 eight hours later, the 19:35 from Opava the 11:35.",
      "window": [
       "12:00",
       "20:00"
@@ -3557,7 +3716,7 @@
     "Dolany, restaurace",
     "Bělkovice-Lašťany, Lašťany, garáž"
    ],
-   "note": "Olomouc – Tovéř – Dolany – Bělkovice-Lašťany (10 out, 8 back between 12:00 and 20:00 at no fixed minute, and a short round to Dolany). Simplified to every 40 minutes; the trips by Dolánky (15:10 and 16:25 out, 19:40 back) run through Dolany here.",
+   "note": "Olomouc – Tovéř – Dolany – Bělkovice-Lašťany (10 out, 8 back between 12:00 and 20:00 at no fixed minute, and a short round to Dolany). Simplified to every 40 minutes; two trips by Dolánky, the 15:10 out and the 19:40 back, are on 343 + 340, on the card of 343; the 16:25 by Dolánky runs through Dolany here, and 923 calls at Dolánky at 16:14.",
    "sim": [
     {
      "name": "340",
@@ -3908,7 +4067,7 @@
     "Hlubočky, Mariánské Údolí, MORA",
     "Hlubočky, Domov důchodců"
    ],
-   "note": "Olomouc – Velká Bystřice – Mrsklesy – Hlubočky, Mariánské Údolí (6 out, 6 back between 12:00 and 20:00). Simplified to every 90 minutes to MORA and two trips each way through Hlubočky to Domov důchodců, back by Posluchov. The two early rounds Velká Bystřice – Bukovany – Mrsklesy – Přáslavice have a line of their own. The 14:25 from MORA to Posluchov, where the bus turns for the 14:30 to Olomouc, is left off, and so are the 11:20 from Olomouc to Domov důchodců and the 13:48 inside Mariánské Údolí, from sídliště to potraviny.",
+   "note": "Olomouc – Velká Bystřice – Mrsklesy – Hlubočky, Mariánské Údolí (6 out, 6 back between 12:00 and 20:00). Simplified to every 90 minutes to MORA and two trips each way through Hlubočky to Domov důchodců, back by Posluchov. The two early rounds Velká Bystřice – Bukovany – Mrsklesy – Přáslavice have a line of their own. The 15:10 to MORA goes through Přáslavice in reality. The 14:25 from MORA to Posluchov, where the bus turns for the 14:30 to Olomouc, is left off, and so are the 11:20 from Olomouc to Domov důchodců and the 13:48 inside Mariánské Údolí, from sídliště to potraviny.",
    "sim": [
     {
      "name": "343",
@@ -3964,7 +4123,7 @@
      ]
     },
     {
-     "name": "343 Domov důchodců",
+     "name": "343 + 340",
      "every": 480,
      "legs": [
       {
@@ -4028,9 +4187,57 @@
         "13:44",
         "18:03"
        ]
+      },
+      {
+       "fr": "Olomouc, hlavní nádraží",
+       "to": "Bělkovice-Lašťany, Lašťany, garáž",
+       "stops": [
+        "Olomouc, hlavní nádraží",
+        "Olomouc, Na Špici",
+        "Olomouc, Na Pile",
+        "Olomouc, Chválkovická-Epava",
+        "Olomouc, Týneček",
+        "Dolany, Dolánky, rozcestí",
+        "Bělkovice-Lašťany, Bělkovice",
+        "Bělkovice-Lašťany, Lašťany, Hostinec",
+        "Bělkovice-Lašťany, Lašťany, garáž"
+       ],
+       "rt": 23,
+       "lay": 2,
+       "at": [
+        "15:18",
+        "19:15"
+       ],
+       "lines": [
+        "340"
+       ]
+      },
+      {
+       "fr": "Bělkovice-Lašťany, Lašťany, garáž",
+       "to": "Olomouc, hlavní nádraží",
+       "stops": [
+        "Bělkovice-Lašťany, Lašťany, garáž",
+        "Bělkovice-Lašťany, Lašťany, Hostinec",
+        "Bělkovice-Lašťany, Bělkovice",
+        "Dolany, Dolánky, rozcestí",
+        "Olomouc, Týneček",
+        "Olomouc, Chválkovická-Epava",
+        "Olomouc, Na Pile",
+        "Olomouc, Na Špici",
+        "Olomouc, hlavní nádraží"
+       ],
+       "rt": 19,
+       "lay": 2,
+       "at": [
+        "16:38",
+        "19:40"
+       ],
+       "lines": [
+        "340"
+       ]
       }
      ],
-     "why": "Every 480, 1 bus: Olomouc, hlavní nádraží 13:00 and 17:15 → Hlubočky, Domov důchodců, 42 minutes; back 13:44 and 18:03, 49 minutes. The 13:44 stands for the real 12:06 and for the 13:40, which ends at MORA.",
+     "why": "Every 480, 1 bus: Olomouc, hlavní nádraží 13:00 and 17:15 → Hlubočky, Domov důchodců, 42 minutes; Hlubočky, Domov důchodců 13:44 and 18:03 → Olomouc, hlavní nádraží, 49 minutes; Olomouc, hlavní nádraží 15:18 and 19:15 → Bělkovice-Lašťany, Lašťany, garáž, 23 minutes; Bělkovice-Lašťany, Lašťany, garáž 16:38 and 19:40 → Olomouc, hlavní nádraží, 19 minutes. The 13:44 stands for the real 12:06 and for the 13:40, which ends at MORA. Everyone gets off at Olomouc, hlavní nádraží, where the bus changes its number. Of the trips of 340, by Dolánky, the 15:18 is the real 15:10 from the bus station and the 19:40 the last bus back; the 16:38 and 19:15 have no real bus.",
      "window": [
       "12:00",
       "20:00"
@@ -4338,7 +4545,7 @@
     "Nelešovice, náves",
     "Tršice, náměstí"
    ],
-   "note": "Olomouc – Velký Týnec – Tršice (8 out, 7 back between 12:00 and 20:00, and one trip to Nelešovice). Half of the service is here, every two hours, out through Nelešovice as the real 11:56 and 15:00; the other half is 364 + 346 on the card of 364, an hour apart, where the bus runs on through Olomouc to Štěpánov. The short trips between Tršice and Přestavlky are left off. The real buses that reach Tršice at 12:45 and 14:05 probably go on to Přerov as 510.",
+   "note": "Olomouc – Velký Týnec – Tršice (8 out, 7 back between 12:00 and 20:00, and one trip to Nelešovice). Half of the service is here, every two hours, out through Nelešovice as the real 11:56 and 15:00; the other half is 364 + 346 on the card of 364, an hour apart, where the bus runs on through Olomouc to Štěpánov. The short trips between Tršice and Přestavlky (12:40 and 15:35 out, 12:53 and 15:48 back) are left off. The real buses that reach Tršice at 12:45 and 14:05 probably go on to Přerov as 510.",
    "sim": [
     {
      "name": "346",
@@ -4862,7 +5069,7 @@
     "Žerotín, u kaple",
     "Uničov, autobusová stanice"
    ],
-   "note": "Olomouc – Chomoutov – Štěpánov (15 out, 13 back between 12:00 and 20:00), on to Uničov by Pňovice or by Hnojice, or only to Žerotín. Simplified to four lines, each at its own interval; with them about as many buses run on each road as in reality. The trips to and from Moravská Huzová and between Štěpánov, kino and Uničov (13:05, 13:40, 16:15) are covered by the longer lines. The 14:15 from Uničov to Želechovice and the 14:23 back to UNEX are left off.",
+   "note": "Olomouc – Chomoutov – Štěpánov (15 out, 13 back between 12:00 and 20:00), on to Uničov by Pňovice or by Hnojice, or only to Žerotín. Simplified to three lines; every road has at least as many buses as in reality. Towards Olomouc two buses leave Štěpánov, kino two minutes apart twice, at 16:56 and at 18:58. The trips to and from Moravská Huzová and between Štěpánov, kino and Uničov (13:05, 13:40, 16:15) are covered by the longer lines. The 14:15 from Uničov to Želechovice and the 14:23 back to UNEX are left off.",
    "sim": [
     {
      "name": "364 + 346",
@@ -5001,7 +5208,7 @@
     },
     {
      "name": "364",
-     "every": 90,
+     "every": 96,
      "legs": [
       {
        "fr": "Olomouc, autobusové nádraží",
@@ -5034,10 +5241,10 @@
         "Uničov, Bezručovo náměstí",
         "Uničov, autobusová stanice"
        ],
-       "rt": 58,
+       "rt": 66,
        "lay": 2,
        "at": [
-        "13:55"
+        "12:10"
        ]
       },
       {
@@ -5071,23 +5278,12 @@
         "Olomouc, Fibichova",
         "Olomouc, autobusové nádraží"
        ],
-       "rt": 55,
+       "rt": 64,
        "lay": 2,
        "at": [
-        "15:50"
+        "13:19"
        ]
-      }
-     ],
-     "why": "Every 90, 2 buses: Olomouc, autobusové nádraží 12:25, 13:55, 15:25 … → Uničov, autobusová stanice, 58 minutes; back 12:50, 14:20, 15:50 …, 55 minutes. By Pňovice.",
-     "window": [
-      "12:00",
-      "20:00"
-     ]
-    },
-    {
-     "name": "364 Hnojice",
-     "every": 160,
-     "legs": [
+      },
       {
        "fr": "Olomouc, autobusové nádraží",
        "to": "Uničov, autobusová stanice",
@@ -5126,7 +5322,7 @@
        "rt": 70,
        "lay": 2,
        "at": [
-        "16:53"
+        "12:52"
        ]
       },
       {
@@ -5168,11 +5364,11 @@
        "rt": 71,
        "lay": 2,
        "at": [
-        "15:40"
+        "12:31"
        ]
       }
      ],
-     "why": "Every 160, 1 bus: Olomouc, autobusové nádraží 14:13, 16:53 and 19:33 → Uničov, autobusová stanice, 70 minutes; back 13:00, 15:40 and 18:20, 71 minutes. By Moravská Huzová and Hnojice.",
+     "why": "Every 96, 3 buses: Olomouc, autobusové nádraží 12:10, 13:46, 15:22 … → Uničov, autobusová stanice, 66 minutes; Uničov, autobusová stanice 13:19, 14:55, 16:31 … → Olomouc, autobusové nádraží, 64 minutes; Olomouc, autobusové nádraží 12:52, 14:28, 16:04 … → Uničov, autobusová stanice, 70 minutes; Uničov, autobusová stanice 12:31, 14:07, 15:43 … → Olomouc, autobusové nádraží, 71 minutes. Each bus runs one round by Pňovice, then one by Moravská Huzová and Hnojice. By Pňovice the times are those of the slowest real buses, the quickest take 58 and 55 minutes.",
      "window": [
       "12:00",
       "20:00"
@@ -5180,7 +5376,7 @@
     },
     {
      "name": "364 Štěpánov",
-     "every": 90,
+     "every": 96,
      "legs": [
       {
        "fr": "Olomouc, autobusové nádraží",
@@ -5211,7 +5407,7 @@
        "rt": 43,
        "lay": 2,
        "at": [
-        "14:40"
+        "13:19"
        ]
       },
       {
@@ -5242,11 +5438,11 @@
        "rt": 41,
        "lay": 2,
        "at": [
-        "15:25"
+        "14:07"
        ]
       }
      ],
-     "why": "Every 90, 1 bus: Olomouc, autobusové nádraží 13:10, 14:40, 16:10 … → Štěpánov, Novoveská, 43 minutes; back 12:25, 13:55, 15:25 …, 41 minutes. The 16:55 from Novoveská stands for the real 16:45; from Štěpánov, kino (17:00) it runs together with 364 + 346, the only time in the afternoon.",
+     "why": "Every 96, 1 bus: Olomouc, autobusové nádraží 13:19, 14:55, 16:31 … → Štěpánov, Novoveská, 43 minutes; back 12:31, 14:07, 15:43 …, 41 minutes.",
      "window": [
       "12:00",
       "20:00"
@@ -6019,11 +6215,11 @@
     "Křelov-Břuchotín, Břuchotín, náves",
     "Příkazy, Hynkov, restaurace"
    ],
-   "note": "Olomouc – Křelov – Břuchotín – Příkazy – Hynkov (9 out, 9 back at Břuchotín between 12:00 and 20:00, 5 and 5 of them to and from Hynkov). Simplified to every 90 minutes to Hynkov and every 90 minutes to Břuchotín, 45 minutes apart. The short round Hynkov – Příkazy (12:30, back 12:40) is left off.",
+   "note": "Olomouc – Křelov – Břuchotín – Příkazy – Hynkov (9 out, 9 back at Břuchotín between 12:00 and 20:00, 5 and 5 of them to and from Hynkov). Simplified to one line, every 80 minutes to Hynkov and every 80 minutes to Břuchotín. The short round Hynkov – Příkazy (12:30, back 12:40) is left off.",
    "sim": [
     {
      "name": "392",
-     "every": 90,
+     "every": 80,
      "legs": [
       {
        "fr": "Olomouc, autobusové nádraží",
@@ -6050,7 +6246,7 @@
        "rt": 45,
        "lay": 2,
        "at": [
-        "15:10"
+        "12:27"
        ]
       },
       {
@@ -6077,20 +6273,9 @@
        "rt": 37,
        "lay": 2,
        "at": [
-        "16:00"
+        "12:03"
        ]
-      }
-     ],
-     "why": "Every 90, 1 bus: Olomouc, autobusové nádraží 12:10, 13:40, 15:10 … → Příkazy, Hynkov, restaurace, 45 minutes; back 13:00, 14:30, 16:00 …, 37 minutes.",
-     "window": [
-      "12:00",
-      "20:00"
-     ]
-    },
-    {
-     "name": "392 Břuchotín",
-     "every": 90,
-     "legs": [
+      },
       {
        "fr": "Olomouc, autobusové nádraží",
        "to": "Křelov-Břuchotín, Břuchotín, náves",
@@ -6112,7 +6297,7 @@
        "rt": 27,
        "lay": 2,
        "at": [
-        "14:25"
+        "12:44"
        ]
       },
       {
@@ -6135,11 +6320,11 @@
        "rt": 26,
        "lay": 2,
        "at": [
-        "14:55"
+        "13:17"
        ]
       }
      ],
-     "why": "Every 90, 1 bus: Olomouc, autobusové nádraží 12:55, 14:25, 15:55 … → Křelov-Břuchotín, Břuchotín, náves, 27 minutes; back 13:25, 14:55, 16:25 …, 26 minutes.",
+     "why": "Every 80, 2 buses: Olomouc, autobusové nádraží 12:27, 13:47, 15:07 … → Příkazy, Hynkov, restaurace, 45 minutes; Příkazy, Hynkov, restaurace 12:03, 13:23, 14:43 … → Olomouc, autobusové nádraží, 37 minutes; Olomouc, autobusové nádraží 12:44, 14:04, 15:24 … → Křelov-Břuchotín, Břuchotín, náves, 27 minutes; Křelov-Břuchotín, Břuchotín, náves 13:17, 14:37, 15:57 … → Olomouc, autobusové nádraží, 26 minutes. Each bus runs one round to Hynkov, then one to Břuchotín.",
      "window": [
       "12:00",
       "20:00"
@@ -6777,13 +6962,13 @@
   ],
   [
    "326",
-   "Typed every 120 (326) and every 480 (326 Paseka, 326 Brníčko). Real trips more than 15 minutes from a slot: Dlouhá Loučka 13:34, Dlouhá Loučka (Plinkout, Jednota) 15:35, Uničov (UNEX) 12:20, 13:47 and Újezd 14:08. Slots with no real bus within 15 minutes: Uničov 12:05, 18:05 and Újezd 18:58.",
+   "Typed every 240 (326) and every 480 (326 Paseka, 326 Brníčko). Real trips more than 15 minutes from a slot: Dlouhá Loučka 13:34, Dlouhá Loučka (Plinkout, Jednota) 15:35, Uničov (UNEX) 12:20, 13:47 and Újezd 14:08. Slots with no real bus within 15 minutes: Uničov 12:05, 18:05 and Újezd 18:58.",
    "the real minutes, every 480, with up to 9 times each way: about the same 3 buses."
   ],
   [
    "329",
-   "Typed every 120. Real trips more than 15 minutes from a slot: Šternberk 12:45, 14:50 and Štěpánov 13:25, 15:30, 17:25. Slots with no real bus within 15 minutes: Šternberk 15:45, 19:45 and Štěpánov 16:25, 18:25.",
-   "an hour earlier, from Šternberk at 12:45 and from Benátky at 13:25, the same bus: closer to the real 12:45, 14:50 and 13:25, 15:30, but then it runs a few minutes before 313 from Lužice to Šternberk all afternoon."
+   "Typed every 90. Real trips more than 15 minutes from a slot: Šternberk 12:45, 13:50 and Štěpánov 13:25, 14:20, 17:25. Slots with no real bus within 15 minutes: 7 of the 11 slots, among them Šternberk 13:10, 16:10, 19:10 and Štěpánov 13:47, 16:47, 18:17.",
+   "the real minutes, every 480, with up to 5 times each way: at least 3 buses instead of 1."
   ],
   [
    "331",
@@ -6812,7 +6997,7 @@
   ],
   [
    "364",
-   "Typed every 120 (364 + 346), every 90 (364, 364 Štěpánov) and every 160 (364 Hnojice). Real trips more than 15 minutes from a slot: 8 of the 34 real trips, among them Olomouc 15:05, 15:10, 15:13, 16:35, 18:05 and Uničov 16:15. Slots with no real bus within 15 minutes: 11 of the 36 slots, among them Olomouc 15:25, 15:32, 19:10, 19:32 and Uničov 15:40, 15:50.",
+   "Typed every 120 (364 + 346) and every 96 (364, 364 Štěpánov). Real trips more than 15 minutes from a slot: Uničov 12:50, 13:05, 14:35, 16:15 and Želechovice 14:23. Slots with no real bus within 15 minutes: 13 of the 38 slots, among them Olomouc 12:10, 15:22, 15:32, 19:16, 19:32 and Uničov 12:31.",
    "the real minutes, every 480, with up to 18 times each way: at least 8 buses instead of 6."
   ],
   [
@@ -6827,17 +7012,17 @@
   ],
   [
    "923",
-   "Typed every 480. Slots with no real bus within 15 minutes: Moravský Beroun 19:35 and Olomouc 12:47, 18:25.",
+   "Typed every 480. Slots with no real bus within 15 minutes: Moravský Beroun 19:35, Olomouc 12:47, 15:00, 18:25 and Opava 19:35.",
    "without 923 Moravský Beroun, 1 bus fewer; the 11:35, 13:50 and 16:55 from Moravský Beroun and the 14:25 from Šternberk to Olomouc are then left out."
   ],
   [
    "340",
-   "Typed every 40. Real trips more than 15 minutes from a slot: Dolany 14:45 and Olomouc 18:35. Slots with no real bus within 15 minutes: 9 of the 24 slots, among them Bělkovice-Lašťany 12:18, 14:58, 16:58, 18:18, 18:58 and Olomouc 12:15.",
+   "Typed every 40 (340) and every 480 (343 + 340). Real trips more than 15 minutes from a slot: Dolany 14:45 and Olomouc 18:35. Slots with no real bus within 15 minutes: 9 of the 28 slots, among them Bělkovice-Lašťany 12:18, 14:58, 16:58, 18:18, 18:58 and Olomouc 12:15.",
    "the real minutes, every 480, with up to 10 times each way: at least 3 buses instead of 2."
   ],
   [
    "343",
-   "Typed every 90 (343) and every 480 (343 Domov důchodců, 343 Bukovany). Real trips more than 15 minutes from a slot: Hlubočky 12:06, 15:35, Hlubočky (Mariánské Údolí, MORA) 14:25 and Olomouc 13:24, 14:05, 15:29. Slots with no real bus within 15 minutes: 7 of the 17 slots, among them Hlubočky 13:05, 17:35, 19:05 and Olomouc 13:40, 16:40, 18:10.",
+   "Typed every 90 (343) and every 480 (343 + 340, 343 Bukovany). Real trips more than 15 minutes from a slot: Hlubočky 12:06, 15:35, Hlubočky (Mariánské Údolí, MORA) 14:25 and Olomouc 13:24, 14:05, 15:29. Slots with no real bus within 15 minutes: 7 of the 17 slots, among them Hlubočky 13:05, 17:35, 19:05 and Olomouc 13:40, 16:40, 18:10.",
    "the real minutes, every 480, with up to 11 times each way: at least 6 buses instead of 3."
   ],
   [
@@ -6887,7 +7072,7 @@
   ],
   [
    "392",
-   "Typed every 90. Real trips more than 15 minutes from a slot: Křelov-Břuchotín 15:15, Olomouc 14:50, 15:40, 17:05, Příkazy 17:10 and Příkazy (Hynkov, restaurace) 12:30. Slots with no real bus within 15 minutes: 8 of the 21 slots, among them Křelov-Břuchotín 19:25 and Olomouc 14:25, 15:55, 17:25, 18:10, 19:40.",
+   "Typed every 80. Real trips more than 15 minutes from a slot: 7 of the 20 real trips, among them Křelov-Břuchotín 15:15, Olomouc 14:50, 17:05, 18:50, Příkazy 17:55 and Příkazy (Hynkov, restaurace) 12:30. Slots with no real bus within 15 minutes: 10 of the 24 slots, among them Křelov-Břuchotín 18:37, 19:57 and Olomouc 12:27, 16:44, 17:47, 18:04.",
    "the real minutes, every 480, with up to 10 times each way: at least 3 buses instead of 2."
   ],
   [

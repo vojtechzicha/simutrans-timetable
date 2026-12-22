@@ -1,4 +1,4 @@
-======== prerovsko 49 legs read at a midpoint
+======== prerovsko 54 legs read at a midpoint
 [ok] 105: autobusové nádraží -> autobusové nádraží (core_to Přerov, nemocnice Meopta)
       afternoon trips {'term': 18}; window slots [('15:30', 'term', 'Přerov, autobusové nádraží'), ('15:45', 'term', 'Přerov, autobusové nádraží'), ('16:00', 'term', 'Přerov, autobusové nádraží'), ('16:15', 'term', 'Přerov, autobusové nádraží'), ('16:30', 'term', 'Přerov, autobusové nádraží'), ('16:45', 'term', 'Přerov, autobusové nádraží'), ('17:00', 'term', 'Přerov, autobusové nádraží'), ('17:15', 'term', 'Přerov, autobusové nádraží')]
 [ok] MHD Hranice 2: Lhotka, náves -> Zbrašov (core_to Hranice, Motošín)
@@ -9,11 +9,14 @@
       afternoon trips {'path': 1, 'term': 3}; window slots [('14:10', 'term', 'Hranice, Schäfer'), ('15:10', 'empty', '')]
 [ok] MHD Hranice 3: Slavíč, škola -> Schäfer (core_to Hranice, autobusová stanice)
       afternoon trips {'path': 3}; window slots [('14:35', 'path', 'Hranice, autobusová stanice'), ('15:35', 'empty', '')]
-[BRANCH] MHD Hranice 4: Studentská -> domov seniorů (knot Hranice, autobusová stanice)
-      afternoon trips {'branch': 1, 'path': 2}; window slots [('16:25', 'path', 'Hranice, autobusová stanice'), ('17:25', 'path', 'Hranice, autobusová stanice')]
-      ends off the path: {'branch: Hranice, Schäfer': 1}
+[ok] MHD Hranice 4: Schäfer -> domov seniorů (knot Hranice, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:24', 'empty', '')]
 [ok] MHD Hranice 4: domov seniorů -> Studentská (core_to Hranice, autobusová stanice)
-      afternoon trips {'term': 1, 'path': 1}; window slots [('16:00', 'empty', ''), ('17:00', 'path', 'Hranice, autobusová stanice')]
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:00', 'path', 'Hranice, autobusová stanice')]
+[ok] MHD Hranice 4: Studentská -> domov seniorů (knot Hranice, autobusová stanice)
+      afternoon trips {'path': 1}; window slots [('17:26', 'path', 'Hranice, autobusová stanice')]
+[ok] MHD Hranice 4: domov seniorů -> Schäfer (core_to Hranice, autobusová stanice)
+      afternoon trips {}; window slots [('15:58', 'empty', '')]
 [ok] 503: autobusové nádraží -> rozcestí (core_to Oprostovice, restaurace)
       afternoon trips {'path': 2, 'term': 3}; window slots [('14:45', 'empty', ''), ('15:45', 'empty', '')]
 [ok] 503: rozcestí -> autobusové nádraží (knot Oprostovice, restaurace)
@@ -23,9 +26,13 @@
 [ok] 510: náměstí -> autobusové nádraží (knot Přerov, Penčice, Penčičky náves)
       afternoon trips {'term': 3, 'path': 1}; window slots [('15:58', 'term', 'Tršice, náměstí'), ('16:58', 'empty', '')]
 [ok] 511: autobusové nádraží -> škola (core_to Císařov, u pomníku)
-      afternoon trips {'term': 2, 'path': 3}; window slots [('15:54', 'path', 'Citov, Jednota')]
+      afternoon trips {'term': 1, 'path': 2}; window slots [('15:54', 'path', 'Citov, Jednota')]
+[ok] 511: škola -> autobusové nádraží (knot Císařov, u pomníku)
+      afternoon trips {'term': 1, 'path': 2}; window slots []
+[ok] 511: autobusové nádraží -> škola (core_to Císařov, u pomníku)
+      afternoon trips {'term': 1, 'path': 1}; window slots []
 [beyond] 511: škola -> autobusové nádraží (knot Císařov, u pomníku)
-      afternoon trips {'beyond': 3, 'term': 1, 'path': 2}; window slots [('15:21', 'empty', '')]
+      afternoon trips {'beyond': 3}; window slots [('15:21', 'empty', '')]
       ends off the path: {'beyond: Krčmaň, náves': 3}
 [ok] 513: autobusové nádraží -> Lipňany, náves (core_to Nelešovice, náves)
       afternoon trips {'path': 3, 'term': 1}; window slots [('16:03', 'path', 'Suchonice, náves'), ('17:23', 'empty', '')]
@@ -55,7 +62,9 @@
 [ok] 942: Karlovice, restaurace -> autobusové nádraží (knot Kostelec u Holešova, náměstí)
       afternoon trips {'path': 1, 'term': 1}; window slots [('15:50', 'empty', '')]
 [ok] 943: autobusová stanice -> autobusové nádraží (core_to Dřevohostice, náměstí)
-      afternoon trips {'term': 1, 'path': 2}; window slots [('16:43', 'path', 'Dřevohostice, náměstí')]
+      afternoon trips {'term': 1}; window slots []
+[ok] 943: autobusová stanice -> autobusové nádraží (core_to Dřevohostice, náměstí)
+      afternoon trips {'path': 2}; window slots [('16:43', 'path', 'Dřevohostice, náměstí')]
 [ok] 517: autobusová stanice -> náves (core_to Veselíčko, restaurace)
       afternoon trips {'term': 3}; window slots [('16:45', 'empty', '')]
 [ok] 520: železniční stanice -> železniční stanice (core_to Lipník nad Bečvou, Podhoří, náves)

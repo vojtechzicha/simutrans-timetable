@@ -573,7 +573,7 @@
     "Písařov, točna",
     "Štíty, náměstí"
    ],
-   "note": "Šumperk – Bludov – Chromeč – Olšany – Bušín every 80 minutes, and two trips on through Písařov to Štíty at 15:05 and 18:30. Simplified: the real buses leave Šumperk at uneven minutes between 13:15 and 18:30 and some turn at Chromeč or at Olšany, závod. Back from Štíty the 16:25 is the real one; the 12:39 stands for the real 12:35 from Písařov, which goes by Jakubovice (line 219 serves it). One real 13:15 from Šumperk goes round by Vyšehoří, which has 207 and 286 (Zábřežsko page).",
+   "note": "Šumperk – Bludov – Chromeč – Olšany – Bušín every 80 minutes, and two trips on through Písařov to Štíty at 15:05 and 18:30. Simplified: the real buses leave Šumperk at uneven minutes between 13:15 and 18:30 and some turn at Chromeč or at Olšany, závod. The trips to Štíty and the 16:25 back are on the real minutes; the 12:20 from Štíty is from Písařov, škola on the real 12:35 by Jakubovice. One real 13:15 from Šumperk goes round by Vyšehoří, which has 207 and 286 (Zábřežsko page).",
    "sim": [
     {
      "name": "206",
@@ -689,8 +689,7 @@
        "rt": 68,
        "lay": 2,
        "at": [
-        "15:05",
-        "18:30"
+        "15:05"
        ],
        "core_to": "Písařov, točna"
       },
@@ -731,12 +730,97 @@
        "knot": "Písařov, točna",
        "knot_rt": 11,
        "knot_at": [
-        "12:50",
         "16:36"
+       ]
+      },
+      {
+       "fr": "Šumperk, autobusová stanice",
+       "to": "Štíty, náměstí",
+       "stops": [
+        "Šumperk, autobusová stanice",
+        "Šumperk, Mototechna",
+        "Šumperk, nemocnice",
+        "Šumperk, rozcestí k nemocnici",
+        "Šumperk, hřbitov",
+        "Bludov, u zámku",
+        "Bludov, škola",
+        "Bludov, Nealko",
+        "Bludov, lázně",
+        "Chromeč, náves",
+        "Bohutín, hasičárna",
+        "Olšany, Klášterec",
+        "Olšany, závod",
+        "Olšany, rozcestí",
+        "Bušín, č. 127",
+        "Bušín, obecní úřad",
+        "Bušín, hřbitov",
+        "Písařov, Kocanda",
+        "Písařov, u Davidů",
+        "Písařov, točna",
+        "Písařov, u Davidů",
+        "Písařov, Kocanda",
+        "Písařov, Bukovice, křižovatka",
+        "Písařov, Bukovice, č. 4",
+        "Štíty, Březná, rozcestí",
+        "Štíty, Na pilníku",
+        "Štíty, náměstí"
+       ],
+       "rt": 54,
+       "lay": 2,
+       "at": [
+        "18:30"
+       ],
+       "core_to": "Písařov, točna"
+      },
+      {
+       "fr": "Štíty, náměstí",
+       "to": "Šumperk, autobusová stanice",
+       "stops": [
+        "Štíty, náměstí",
+        "Štíty, Na pilníku",
+        "Štíty, Březná, rozcestí",
+        "Písařov, Bukovice, č. 4",
+        "Písařov, Bukovice, křižovatka",
+        "Písařov, Kocanda",
+        "Písařov, u Davidů",
+        "Písařov, točna",
+        "Písařov, hasičárna",
+        "Písařov, škola",
+        "Písařov, hasičárna",
+        "Písařov, točna",
+        "Písařov, u Davidů",
+        "Písařov, Kocanda",
+        "Jakubovice, horní konec",
+        "Jakubovice, kostel",
+        "Jakubovice, rozcestí",
+        "Bušín, hřbitov",
+        "Bušín, obecní úřad",
+        "Bušín, č. 127",
+        "Olšany, rozcestí",
+        "Olšany, závod",
+        "Olšany, Klášterec",
+        "Chromeč, náves",
+        "Bludov, lázně",
+        "Bludov, Nealko",
+        "Bludov, škola",
+        "Bludov, u zámku",
+        "Šumperk, hřbitov",
+        "Šumperk, TDK",
+        "Šumperk, rozcestí k nemocnici",
+        "Šumperk, nemocnice",
+        "Šumperk, Mototechna",
+        "Šumperk, autobusová stanice"
+       ],
+       "rt": 70,
+       "lay": 2,
+       "knot": "Písařov, škola",
+       "knot_rt": 15,
+       "knot_at": [
+        "12:35"
        ]
       }
      ],
-     "why": "Every 480, 1 bus: Šumperk 15:05 and 18:30 – Písařov – Štíty, 68 minutes; Štíty 12:39 and 16:25 back, 55 minutes."
+     "why": "Every 480, 1 bus: Šumperk 15:05 – Písařov, škola – Štíty, 68 minutes; Štíty 16:25 back, 55 minutes; Šumperk 18:30 – Písařov, točna – Štíty, 54 minutes; Štíty 12:20 – Písařov, škola – Jakubovice – Šumperk, 70 minutes."
     }
    ]
   },
@@ -1204,7 +1288,7 @@
     "Oskava, hotel Rabštýn",
     "Oskava, Třemešek, konečná"
    ],
-   "note": "Šumperk – Hrabišín – Libina – Oskava – Třemešek every 80 minutes. Simplified: the real buses leave Šumperk at 12:40, 13:50, 14:50, 16:15, 17:10 and 18:35, and two of the six turn at Libina. The 12:40 and the 14:05 back really go round by Mostkov, kaple.",
+   "note": "Šumperk – Hrabišín – Libina – Oskava – Třemešek every 80 minutes. Simplified: the real buses leave Šumperk at 12:40, 13:50, 14:50, 16:15, 17:10 and 18:35, and two of the six turn at Libina. The 12:40 and the 14:05 back really go round by Mostkov, kaple. The short 17:42 inside Libina (u Cásků – náměstí) has no slot.",
    "sim": [
     {
      "name": "204",
@@ -2052,7 +2136,7 @@
     "Hanušovice, Potraviny",
     "Branná, náměstí"
    ],
-   "note": "Round Jindřichov every two hours: railway station :45 – Habartice – station – Nové Losiny – Pusté Žibřidovice – Pekařov – Horní Bohdíkov, and back to the station. A second bus runs Hanušovice 14:50 – Pusté Žibřidovice – Nové Losiny – Branná and back at 15:30. Simplified: this is the real 15:45 round, repeated; the other real trips from the station are the 12:57 to Pusté Žibřidovice and the 13:30 to Habartice and Hanušovice. The line has no afternoon bus from Šumperk.",
+   "note": "Round Jindřichov every two hours: railway station :45 – Habartice – station – Nové Losiny – Pusté Žibřidovice – Pekařov – Horní Bohdíkov, and back to the station. A second bus runs the other real trips on their minutes: from the station at 12:57 round by Pusté Žibřidovice and at 13:30 by Habartice to Hanušovice, from there at 14:50 to Branná and back to the station at 15:30. Simplified: the two-hourly round is the real one of 15:45, repeated. The 11:30 from Šumperk, the only bus of the day from Šumperk on that road, is left out.",
    "sim": [
     {
      "name": "220",
@@ -2115,6 +2199,51 @@
      "every": 480,
      "legs": [
       {
+       "fr": "Jindřichov, železniční stanice",
+       "to": "Jindřichov, železniční stanice",
+       "stops": [
+        "Jindřichov, železniční stanice",
+        "Jindřichov, Pusté Žibřidovice, kostel",
+        "Jindřichov, Pusté Žibřidovice, konečná",
+        "Jindřichov, Pusté Žibřidovice, kostel",
+        "Jindřichov, železniční stanice"
+       ],
+       "rt": 13,
+       "lay": 2,
+       "at": [
+        "12:57"
+       ],
+       "core_to": "Jindřichov, Pusté Žibřidovice, konečná"
+      },
+      {
+       "fr": "Jindřichov, železniční stanice",
+       "to": "Hanušovice, Potraviny",
+       "stops": [
+        "Jindřichov, železniční stanice",
+        "Jindřichov, Pleče, č. 44",
+        "Jindřichov, Pleče, mlýn",
+        "Jindřichov, Pleče",
+        "Jindřichov, Habartice, č. 82",
+        "Jindřichov, Habartice, č. 61",
+        "Jindřichov, Habartice, konečná",
+        "Jindřichov, Habartice, č. 61",
+        "Jindřichov, Habartice, č. 82",
+        "Jindřichov, Pleče",
+        "Jindřichov, Pleče, mlýn",
+        "Jindřichov, Pleče, č. 44",
+        "Jindřichov, železniční stanice",
+        "Jindřichov, osada Rakousko",
+        "Hanušovice, Potůčník, závod",
+        "Hanušovice, lesní a.s.",
+        "Hanušovice, Potraviny"
+       ],
+       "rt": 39,
+       "lay": 2,
+       "at": [
+        "13:30"
+       ]
+      },
+      {
        "fr": "Hanušovice, Potraviny",
        "to": "Branná, náměstí",
        "stops": [
@@ -2141,27 +2270,23 @@
       },
       {
        "fr": "Branná, náměstí",
-       "to": "Hanušovice, Potraviny",
+       "to": "Jindřichov, železniční stanice",
        "stops": [
         "Branná, náměstí",
         "Branná, u železniční stanice",
         "Jindřichov, osada Františkov",
         "Jindřichov, Nové Losiny, rozcestí",
         "Jindřichov, obchod",
-        "Jindřichov, železniční stanice",
-        "Jindřichov, osada Rakousko",
-        "Hanušovice, Potůčník, závod",
-        "Hanušovice, lesní a.s.",
-        "Hanušovice, Potraviny"
+        "Jindřichov, železniční stanice"
        ],
-       "rt": 24,
+       "rt": 15,
        "lay": 1,
        "at": [
         "15:30"
        ]
       }
      ],
-     "why": "Every 480, 1 bus: Hanušovice, Potraviny 14:50 – Jindřichov – Pusté Žibřidovice – Nové Losiny – Branná, náměstí, 39 minutes; Branná 15:30 – Jindřichov – Hanušovice, 24 minutes, a minute after the bus comes in, as in reality."
+     "why": "Every 480, 1 bus: Jindřichov, railway station 12:57 – Pusté Žibřidovice – railway station, 13 minutes; station 13:30 – Habartice, konečná – station – Hanušovice, Potraviny, 39 minutes; Hanušovice 14:50 – Pusté Žibřidovice – Nové Losiny – Branná, náměstí, 39 minutes; Branná 15:30 – Nové Losiny – Jindřichov, railway station, 15 minutes, a minute after the bus comes in, as in reality."
     }
    ]
   },
@@ -2336,11 +2461,11 @@
     "Sobotín, Rudoltice, Rychta",
     "Vernířovice, Sedm Dvorů, hájenka"
    ],
-   "note": "Šumperk – Petrov nad Desnou – Sobotín – Rudoltice every 90 minutes, and Petrov railway station – Sobotín – Vernířovice on the real minutes, mostly at :43 after the train. Simplified: really most buses to Rudoltice start at the Petrov railway station too (here the bus from Šumperk calls there at 15:45 and 18:45), and the 13:30 from Šumperk runs through to Vernířovice, which here is a change at the station. The real 19:43 goes to Rudoltice first, the real 18:24 starts one stop later at Vernířovice, kostel, and the 12:42 is the repeat of the real 20:42.",
+   "note": "Šumperk – Petrov nad Desnou – Sobotín – Rudoltice once an hour, at the Petrov railway station at :45, and Petrov railway station – Sobotín – Vernířovice on the real minutes, mostly at :43 after the train. Simplified: the real buses leave Šumperk at 12:25, 13:30, 14:00, 14:04 and 15:30, and most to Rudoltice start at the Petrov railway station at :43. Here every bus runs the whole road; the real 14:00 turns at Rapotín, kostel (back 14:17), the 15:30 in Petrov (back 15:47) and the 18:43 from the station at the end of Petrov (back 19:04). The 13:30 runs through to Vernířovice, here a change at the station (13:45, on at 13:51). The real 19:43 goes to Rudoltice first, the real 18:24 starts one stop later at Vernířovice, kostel, and the 12:42 is the repeat of the real 20:42.",
    "sim": [
     {
      "name": "215",
-     "every": 90,
+     "every": 60,
      "legs": [
       {
        "fr": "Šumperk, autobusová stanice",
@@ -2402,7 +2527,7 @@
        ]
       }
      ],
-     "why": "Every 90, 1 bus: Šumperk 12:24, 13:54, 15:24, 16:54, 18:24, 19:54 – Vikýřovice – Petrov, railway station – Sobotín – Rudoltice, Rychta, 35 minutes; Rudoltice 13:27, 14:57, 16:27, 17:57, 19:27 back through the Petrov railway station and Rapotín, 25 minutes."
+     "why": "Every 60, 2 buses: Šumperk :24 – Vikýřovice – Petrov, railway station – Sobotín – Rudoltice, Rychta, 35 minutes; Rudoltice :57 back through the Petrov railway station and Rapotín, 25 minutes."
     },
     {
      "name": "215 Vernířovice",
@@ -3425,7 +3550,7 @@
     "Javorník, autobusová stanice",
     "Bílá Voda, léčebna"
    ],
-   "note": "Jeseník – Žulová – Vlčice – Javorník once an hour, every other bus on to Bílá Voda, on the real minutes: Jeseník :35 (to Bílá Voda 14:35 and 16:35), Bílá Voda :10, Javorník :30 to :32. One line of four rows: the bus from Bílá Voda goes out again to Javorník, and the one from Javorník to Bílá Voda. The school bus Žulová 13:30 – Javorník, back at 14:10, is a line of its own; the real one turns at Vlčice at 14:20 and comes back to Javorník. Simplified: the real 12:25 and 19:00 from Jeseník leave at 12:35 and 18:35, the 14:30 from Bílá Voda at 14:10, and an extra bus Javorník 14:00 – Bílá Voda has no slot.",
+   "note": "Jeseník – Žulová – Vlčice – Javorník once an hour, every other bus on to Bílá Voda, on the real minutes: Jeseník :35 (to Bílá Voda 14:35 and 16:35), Bílá Voda :10, Javorník :30 to :32. One line of four rows: the bus from Bílá Voda goes out again to Javorník, and the one from Javorník to Bílá Voda. The school bus Žulová 13:30 – Javorník, 14:10 – Vlčice and 14:20 back to Javorník is a line of its own on the real minutes. Simplified: the real 12:25 and 19:00 from Jeseník leave at 12:35 and 18:35, the 14:30 from Bílá Voda at 14:10, and an extra bus Javorník 14:00 – Bílá Voda has no slot.",
    "sim": [
     {
      "name": "120",
@@ -3622,27 +3747,50 @@
       },
       {
        "fr": "Javorník, autobusová stanice",
-       "to": "Žulová, autobusová stanice",
+       "to": "Vlčice, obecní úřad",
        "stops": [
         "Javorník, autobusová stanice",
         "Javorník, Račí údolí rozcestí",
         "Uhelná, Horní Fořt",
         "Uhelná, obecní úřad",
-        "Vlčice, obecní úřad",
-        "Vlčice, Bergov",
-        "Skorošice, Sedmlánů",
-        "Skorošice, rozcestí Dolní Skorošice",
-        "Žulová, autobusová stanice"
+        "Vlčice, obecní úřad"
        ],
-       "rt": 23,
+       "rt": 10,
        "lay": 2,
        "at": [
         "14:10"
+       ]
+      },
+      {
+       "fr": "Vlčice, obecní úřad",
+       "to": "Javorník, autobusová stanice",
+       "stops": [
+        "Vlčice, obecní úřad",
+        "Javorník, autobusová stanice"
        ],
-       "core_to": "Vlčice, obecní úřad"
+       "rt": 10,
+       "lay": 0,
+       "at": [
+        "14:20"
+       ]
+      },
+      {
+       "fr": "Javorník, autobusová stanice",
+       "to": "Žulová, autobusová stanice",
+       "stops": [
+        "Javorník, autobusová stanice",
+        "Žulová, autobusová stanice"
+       ],
+       "rt": 25,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "empty": true,
+       "lines": [
+        "120"
+       ]
       }
      ],
-     "why": "Every 480, 1 bus: Žulová 13:30 – Vlčice – Javorník, 18 minutes; Javorník 14:10 – Vlčice – Žulová, 23 minutes (the real one ends at Vlčice)."
+     "why": "Every 480, 1 bus: Žulová 13:30 – Vlčice – Javorník, 18 minutes; Javorník 14:10 – Vlčice, 10 minutes; Vlčice 14:20 – Javorník, 10 minutes, in the minute the bus comes in, as in reality; then empty to Žulová, 25 minutes."
     }
    ]
   },
@@ -5092,14 +5240,14 @@
   }
  },
  "unmodelled": {
-  "220 from Šumperk": "The 11:30 from Šumperk by Žárová to Jindřichov, the last bus of the day on that road. Its stops are on 218 and 220.",
+  "220 from Šumperk": "The 11:30 from Šumperk by Žárová to Jindřichov, the only bus of the day from Šumperk on that road. Every 480 it would run at 19:30 too, and its bus would have to come back to Šumperk in the afternoon, when really none does. Its stops are on 218 and 220.",
   "227 from Králíky": "The 13:55 from Králíky to Hanušovice. Line 951 serves the road from Králíky to Malá Morava (Orlickoústecko page), line 227 the rest.",
   "920": "The buses Ostrava – Rýmařov – Šumperk are on the Opavsko · Hlučínsko page. The 920 of ARRIVA autobusy (Šumperk – Skřítek – Rýmařov) runs only at weekends.",
   "Ski bus 122": "Jeseník – Červenohorské sedlo – Velké Losiny runs only at winter weekends."
  },
  "coverage_exceptions": {
   "Oskava, Mostkov, kaple": "Two trips of 204 (13:23 and 14:22). Mostkov, rozcestí Václavov, a minute away, has line 205 three times each way.",
-  "Sobotín, škola": "One round of 215 (12:51, back 13:01). Sobotín, koliba, two minutes away, has line 215 every 90 minutes."
+  "Sobotín, škola": "One round of 215 (12:51, back 13:01). Sobotín, koliba, two minutes away, has line 215 every hour."
  },
  "owner_checks": [
   [
@@ -5154,8 +5302,8 @@
   ],
   [
    "220",
-   "Every 120. The real 12:57 and 13:30 from Jindřichov have the 13:45 beside them; the rounds at 17:45 and 19:45 have no real bus.",
-   "only the 15:45 round, every 480, the same 1 bus; Habartice then has one bus instead of three."
+   "Every 120. Only the 15:45 round is real; the ones at 13:45, 17:45 and 19:45 have no real bus. The other real trips are on the second line, but for the 11:30 from Šumperk.",
+   "only the 15:45 round, every 480, the same 1 bus; Habartice then has two buses instead of three."
   ],
   [
    "210",
@@ -5164,8 +5312,8 @@
   ],
   [
    "215",
-   "Every 90 to Rudoltice. The real 16:43 and 17:43 from the Petrov railway station to Rudoltice are about 30 minutes from a slot. The 13:30 from Šumperk to Vernířovice is a change at the station.",
-   "Rudoltice on the real minutes too, every 480 with six times each way, 3 buses instead of 1."
+   "Every 60 to Rudoltice, so that Petrov has 13 buses each way, really 13 and 12. From Šumperk and to Rudoltice that is 8 buses, really 5; the others stand for the real trips that run only between the station and the end of Petrov or turn on the way.",
+   "every 90, 1 bus instead of 2; then the 16:43 and the 19:43 from the station to Rudoltice, the 17:17 from Rudoltice and the 15:47 from Petrov to Šumperk have no bus within half an hour."
   ],
   [
    "218",

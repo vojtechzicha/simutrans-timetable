@@ -1,4 +1,4 @@
-======== prostejovsko 69 legs read at a midpoint
+======== prostejovsko 70 legs read at a midpoint
 [ok] 400 Bystročice: autobusová stanice -> autobusové nádraží (core_to Olomouc, Tržnice plocha)
       afternoon trips {'term': 2, 'path': 2}; window slots [('14:30', 'term', 'Olomouc, autobusové nádraží')]
 [ok] 400 Bystročice: autobusové nádraží -> autobusová stanice (knot Olomouc, Tržnice plocha)
@@ -17,11 +17,12 @@
       afternoon trips {}; window slots [('15:45', 'empty', '')]
 [ok] 405 Bedihošť: autobusová stanice -> restaurace (core_to Hrubčice, obecní úřad)
       afternoon trips {'term': 1, 'path': 1}; window slots []
-[BRANCH] 405 Bedihošť: restaurace -> autobusová stanice (knot Hrubčice, obecní úřad)
-      afternoon trips {'branch': 1, 'path': 1}; window slots [('17:15', 'empty', '')]
-      ends off the path: {'branch: Hrubčice, Otonovice': 1}
+[ok] 405 Bedihošť: restaurace -> autobusová stanice (knot Hrubčice, obecní úřad)
+      afternoon trips {'path': 2}; window slots [('17:00', 'empty', '')]
 [ok] 406: ZŠ -> pošta (core_to Brodek u Prostějova, zámek)
-      afternoon trips {'term': 2}; window slots [('16:30', 'term', 'Otaslavice, pošta')]
+      afternoon trips {'term': 2}; window slots []
+[ok] 406: ZŠ -> pošta (core_to Brodek u Prostějova, křižovatka)
+      afternoon trips {'term': 1}; window slots [('16:30', 'term', 'Otaslavice, pošta')]
 [BRANCH] 430: točna -> autobusová stanice (core_to Krumsín, u kostela)
       afternoon trips {'branch': 1}; window slots [('16:58', 'empty', '')]
       ends off the path: {'branch: Plumlov, Žárovice': 1}
@@ -78,9 +79,9 @@
 [ok] 439 Lutín: autobusové nádraží -> autobusová stanice (core_to Čechy pod Kosířem, sokolovna)
       afternoon trips {'path': 1}; window slots [('16:05', 'empty', '')]
 [ok] 440: autobusová stanice -> ZŠ (core_to Konice, autobusová stanice)
-      afternoon trips {'path': 2, 'term': 3}; window slots [('16:30', 'empty', '')]
+      afternoon trips {'path': 2, 'term': 3}; window slots [('16:13', 'path', 'Konice, autobusová stanice')]
 [ok] 440: ZŠ -> autobusová stanice (knot Konice, autobusová stanice)
-      afternoon trips {'path': 1, 'term': 1}; window slots [('16:41', 'empty', '')]
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:13', 'empty', '')]
 [ok] 441: autobusová stanice -> náměstí (core_to Bohuslavice)
       afternoon trips {'path': 2}; window slots [('15:30', 'empty', ''), ('17:00', 'path', 'Polomí')]
 [ok] 441: náměstí -> autobusová stanice (knot Bohuslavice)

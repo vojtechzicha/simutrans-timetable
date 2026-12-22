@@ -63,20 +63,21 @@ g = collections.OrderedDict()
 for a, b, n, m in thin: g.setdefault((n, m), []).append(f'{a} → {b}')
 for (n, m), v in sorted(g.items()): o.append(f'- real {n}, typed {m}: ' + '; '.join(v))
 o += ['', 'Reasons: Oskava, Mostkov, kaple and Sobotín, škola are exceptions; Kolšov, hájenka and Vyšehoří have Zábřežsko lines, Zlatý Potok and Červený Potok line 951 (Orlickoústecko); the hospital loop of town line 3 has town '
-      'line 4; inside Petrov nad Desnou really two or three buses leave in one minute (15:44 / 15:45, 17:45), nine different departures against ten typed; Sobotín, koliba → zdravotní středisko is the road of two trips to Vernířovice that turn aside to koliba, which the Rudoltice bus serves; Jeseník, nemocnice → railway station has line 112 from the bus station; Jakubovice, horní konec has Zábřežsko 273 and 283.', '',
+      'line 4; Sobotín, koliba → zdravotní středisko is the road of two trips to Vernířovice that turn aside to koliba, which the Rudoltice bus serves; Jeseník, nemocnice → railway station has line 112 from the bus station; Jakubovice, horní konec has Zábřežsko 273 and 283.', '',
       '## Audits', '',
       '- Step 4 (`audit-step4.md`): the interval lines bend the minutes, so their legs come out EMPTY or FEWER; each difference over 15 minutes is under To check on the page.',
-      '- `audit-branch.txt`: BRANCH flags are lines that share a road and are read at one stop: 203 (Leština, Dlouhomilov), 215 (the 13:30 goes on to Vernířovice), 220 (the 13:30 goes on to Hanušovice), 120 (Bílá Voda).',
+      '- `audit-branch.txt`: BRANCH flags are lines that share a road and are read at one stop: 203 (Leština, Dlouhomilov), 215 (the 13:30 goes on to Vernířovice), 120 (Bílá Voda), 206 Štíty, 220 and 120 Žulová (other trips of the line read at the same stop).',
       '- `audit-path.txt`: none. `audit-passing.txt`: the EACH WAY lines are the interval lines; their counts are at least the real ones (table above).',
       '- `thin_both.py` lists two lines read alone: 126 Velká Kraš railway station – Vidnava (7 / 8 real, 4 / 4 typed; line 119 runs the rest) and town line 3 at the hospital (town line 4).',
       '- `scripts/oneway_check.py` (copy of Přerovsko) and a count over every pair of villages with a direct bus, each direction alone: what is left are single real trips by another road, each named on its card '
-      '(206 by Vyšehoří and Jakubovice, 203 Brníčko – Leština, 204 Mostkov, 121 by Nová Červená Voda, 115 from Kolnovice, 215 Šumperk – Vernířovice and Rudoltice – Vernířovice, 220 Habartice – Hanušovice, 120 Vlčice 14:20) '
+      '(206 by Vyšehoří, 203 Brníčko – Leština, 204 Mostkov, 121 by Nová Červená Voda, 115 from Kolnovice, 215 Šumperk – Vernířovice and Rudoltice – Vernířovice) '
       'or left out with a reason (220 from Šumperk, 227 from Králíky).',
       '- Shared roads: mean wait typed against real worked out from the real stop times, joined lines and rings too; a little longer than really on Ruda nad Moravou – Šumperk (47 against 43 minutes) and Velká Kraš – Vidnava (29 against 27), shorter on the others.',
-      '- `registers/PAK/settle_check.py --min 1` over the five sheets, the entries of this sheet. Calls: Petrov nad Desnou 25 → 21 (two real buses each at 15:43 and 17:43, the 15:30 from Šumperk that turns there and the 18:43 / 19:04 inside '
-      'Petrov); Libina 34 → 32 (the 17:42 – 17:46 of 204 inside Libina, and line 325 of Olomoucko); Staré Město 11 → 10 (Chrastice and back is one row for two real trips); Jakubovice 15 → 14 (206, 12:35); Králíky 3 → 2 (227, 13:55). '
-      'By direction, each one real trip: Jakubovice to Chromeč and Bludov (206, 12:35); the villages round Jindřichov from Šumperk, Vikýřovice and Rapotín (220, 11:30); Habartice and Pleče to Hanušovice (220, 13:30); Mostkov (204); Petrov from '
-      'Rapotín (215, 15:30); Nová Červená Voda from Jeseník (121, 14:45); Vernířovice from Šumperk (215, 13:30); Vlčice to Javorník (120, 14:20, four minutes after another bus); Vyšehoří from Šumperk (206, 13:15); Králíky to Hanušovice '
+      '- `registers/PAK/settle_check.py --min 1` over the five sheets, the entries of this sheet. Calls: Petrov nad Desnou is no longer short (25 real, 26 typed: 13 / 13 towards Sobotín, 12 / 13 towards Šumperk; until 23 Dec 215 ran every 90 and typed 10 and 11). '
+      'Libina 34 → 32 (the 17:42 – 17:46 of 204 inside Libina, and line 325 of Olomoucko); Staré Město 11 → 10 (Chrastice and back is one row for two real trips); Králíky 3 → 2 (227, 13:55). '
+      'By direction, each one real trip: the villages round Jindřichov from Šumperk, Vikýřovice and Rapotín (220, 11:30); '
+      'Mostkov (204); Petrov from '
+      'Rapotín (215, 15:30); Nová Červená Voda from Jeseník (121, 14:45); Vernířovice from Šumperk (215, 13:30); Vyšehoří from Šumperk (206, 13:15); Králíky to Hanušovice '
       '(227, 13:55). Bohutín to Štíty and one trip Šumperk – Štíty are Zábřežsko lines 286 and 279.',
       '- Trains at Velká Kraš: 126 and 119 meet those of 14:42, 15:41, 16:42 and 18:42 within 9 minutes and miss those of 17:41 and 19:41 (under To check). For that 126 and 119 leave there together at 12:50 and 18:50, the one pair `double_check` lists.',
       '- `audit-simplify.txt`: LIMIT 0; SWITCH lists 209 + 227 and 203 + 232; the lost stops are MHD Zábřeh (now on Zábřežsko), renamed stops and the exceptions.', '',

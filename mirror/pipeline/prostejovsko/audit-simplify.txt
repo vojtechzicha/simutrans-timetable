@@ -25,14 +25,14 @@
    437      real  12 |   8 →   4 |   5 |   8 →   5 |   8 →  16
    438      real  11 |   7 →   4 |   8 |   7 →   8 |   8 →  16
    439      real  14 |   6 →   7 |   8 |   6 →   6 |   6 →  14
-   440      real   9 |   3 →   1 |   2 |   3 →   2 |   4 →  12
+   440      real   9 |   3 →   1 |   2 |   3 →   2 |   4 →  10
    441      real   9 |   6 →   4 |   5 |   6 →   5 |   6 →  11
    442      real   7 |   4 →   3 |   4 |   4 →   4 |   4 →  10
    446      real   6 |   6 →   4 |   4 |   6 →   4 |   6 →   4   THIN
    447      real  14 |  11 →   9 |  11 |  11 →  11 |  11 →  14
    449      real   4 |   0 →   4 |   4 |   0 →   4 |   4 →   4
    785002   real  22 |  14 →   5 |  19 |  17 →  19 |  24 →  24
-   785004   real  35 |  24 →  15 |  32 |  33 →  32 |  48 →  32   THIN
+   785004   real  35 |  24 →  15 |  32 |  33 →  32 |  48 →  40
    785005   real  35 |  21 →  23 |  34 |  35 →  34 |  32 →  32
    785007   real   4 |   4 →   4 |   4 |   4 →   4 |   4 →   4
    785009   real  19 |  13 →   6 |  12 |  13 →  12 |  12 →  16
@@ -41,7 +41,7 @@
    785021   real   7 |   6 →   3 |   4 |   6 →   4 |   6 →   8
    785032   real  17 |   9 →  11 |  14 |  14 →  14 |  20 →  20
    785041   real   8 |   8 →   2 |   4 |   8 →   4 |   8 →   8
-   785061   real  19 |  10 →   6 |  10 |  13 →  10 |  10 →  16
+   785061   real  19 |  10 →   5 |  10 |  13 →  10 |  10 →  20
    931      real   7 |   6 →   4 |   4 |   6 →   4 |   6 →  13
    932      real  21 |  15 →  11 |  15 |  15 →  13 |  15 →  20
    933      real  14 |  11 →   4 |   5 |  11 →   5 |  11 →  11
@@ -49,7 +49,7 @@
    957      real  14 |   9 →   8 |  11 |  11 →  11 |  16 →  16
    961      real  20 |  13 →  12 |  14 |  13 →  11 |  14 →  22
 
-LOST trips (had a slot, now none within 10 min or cut short): 114
+LOST trips (had a slot, now none within 10 min or cut short): 116
    400/65 Prostějov, autobusová stanice 13:30 → Olomouc, Tržnice plocha 14:02: nearest slot 15 min off
    400/27 Prostějov, autobusová stanice 14:05 → Olomouc, Tržnice plocha 14:35: nearest slot 20 min off
    400/29 Olšany u Prostějova, u parku 15:05 → Olomouc, Tržnice plocha 15:28: nearest slot 20 min off
@@ -102,7 +102,9 @@ LOST trips (had a slot, now none within 10 min or cut short): 114
    439/22 Olomouc, autobusové nádraží 15:05 → Čechy pod Kosířem, pošta 15:58: its slot stops short of the last stop
    439/25 Konice, autobusová stanice 15:35 → Olomouc, autobusové nádraží 17:19: nearest slot 35 min off
    439/27 Čechy pod Kosířem, pošta 16:02 → Olomouc, autobusové nádraží 16:50: nearest slot 31 min off
-   440/18 Kladky, ZŠ 15:35 → Prostějov, autobusová stanice 16:52: nearest slot 24 min off
+   440/14 Kladky, ZŠ 12:15 → Prostějov, autobusová stanice 13:22: nearest slot 32 min off
+   440/15 Prostějov, autobusová stanice 15:00 → Kladky, ZŠ 16:16: nearest slot 17 min off
+   440/18 Kladky, ZŠ 15:35 → Prostějov, autobusová stanice 16:52: nearest slot 38 min off
    441/15 Prostějov, autobusová stanice 14:50 → Polomí 15:48: nearest slot 40 min off
    441/18 Polomí 15:55 → Prostějov, autobusová stanice 16:53: nearest slot 42 min off
    442/8 Olomouc, autobusové nádraží 15:00 → Raková u Konice 16:20: nearest slot 30 min off
@@ -110,8 +112,9 @@ LOST trips (had a slot, now none within 10 min or cut short): 114
    446/10 Kladky, ZŠ 13:51 → Ludmírov, Na srdéčku 14:03: nearest slot 28 min off
    446/14 Vysoká, hasičská zbrojnice 15:18 → Kladky, ZŠ 15:25: nearest slot 37 min off
    447/27 Hvozd 16:05 → Ludmírov, Ospělov 16:17: nearest slot 13 min off
-   785004/71 Prostějov, autobusová stanice 14:22 → Prostějov, Domamyslice 14:42: nearest slot 13 min off
-   785004/62 Prostějov, Domamyslice 15:40 → Prostějov, autobusová stanice 15:59: nearest slot 13 min off
+   785004/23 Prostějov, autobusová stanice 12:35 → Prostějov, Domamyslice 12:54: nearest slot 11 min off
+   785004/37 Prostějov, autobusová stanice 15:45 → Prostějov, Domamyslice 16:05: nearest slot 11 min off
+   785004/52 Prostějov, Domamyslice 15:47 → Prostějov, autobusová stanice 16:06: nearest slot 11 min off
    785005/58 Prostějov, nemocnice 15:25 → Prostějov, Čechůvky 15:49: nearest slot 13 min off
    785009/48 Prostějov, nemocnice 12:35 → Prostějov, autobusová stanice 12:48: nearest slot 20 min off
    785009/14 Prostějov, autobusová stanice 13:35 → Prostějov, Průmyslová zóna B 13:43: nearest slot 11 min off
@@ -127,14 +130,13 @@ LOST trips (had a slot, now none within 10 min or cut short): 114
    785041/6 Prostějov, Domamyslice 14:20 → Prostějov, autobusová stanice 14:35: nearest slot 23 min off
    785041/2 Prostějov, Domamyslice 15:00 → Prostějov, autobusová stanice 15:15: nearest slot 17 min off
    785041/17 Prostějov, autobusová stanice 15:35 → Prostějov, Domamyslice 15:50: nearest slot 35 min off
-   785061/33 Prostějov, autobusová stanice 13:30 → Prostějov, Domamyslice 13:50: nearest slot 20 min off
-   785061/21 Prostějov, autobusová stanice 13:40 → Prostějov, Domamyslice 14:00: nearest slot 30 min off
-   785061/48 Prostějov, Domamyslice 13:52 → Prostějov, autobusová stanice 14:14: nearest slot 17 min off
-   785061/16 Prostějov, Domamyslice 14:10 → Prostějov, autobusová stanice 14:32: nearest slot 25 min off
-   785061/23 Prostějov, autobusová stanice 14:35 → Prostějov, Domamyslice 14:55: nearest slot 25 min off
-   785061/18 Prostějov, Domamyslice 14:52 → Prostějov, autobusová stanice 15:14: nearest slot 17 min off
-   785061/51 Prostějov, nemocnice 14:54 → Prostějov, Domamyslice 15:00: nearest slot 27 min off
-   785061/20 Prostějov, Domamyslice 15:52 → Prostějov, autobusová stanice 16:14: nearest slot 17 min off
+   785061/17 Prostějov, autobusová stanice 13:10 → Prostějov, Domamyslice 13:30: nearest slot 12 min off
+   785061/33 Prostějov, autobusová stanice 13:30 → Prostějov, Domamyslice 13:50: nearest slot 16 min off
+   785061/48 Prostějov, Domamyslice 13:52 → Prostějov, autobusová stanice 14:14: nearest slot 18 min off
+   785061/19 Prostějov, autobusová stanice 14:10 → Prostějov, Domamyslice 14:30: nearest slot 24 min off
+   785061/59 Prostějov, nemocnice 14:30 → Prostějov, Domamyslice 14:37: nearest slot 15 min off
+   785061/32 Prostějov, Domamyslice 14:40 → Prostějov, autobusová stanice 15:02: nearest slot 18 min off
+   785061/45 Prostějov, autobusová stanice 15:10 → Prostějov, Domamyslice 15:30: nearest slot 12 min off
    931/15 Prostějov, autobusová stanice 14:45 → Kojetín, železniční stanice 15:25: nearest slot 30 min off
    931/18 Kojetín, železniční stanice 19:40 → Prostějov, autobusová stanice 20:15: nearest slot 38 min off
    932/3 Prostějov, autobusová stanice 13:40 → Obědkovice, U křížku 14:07: nearest slot 18 min off
