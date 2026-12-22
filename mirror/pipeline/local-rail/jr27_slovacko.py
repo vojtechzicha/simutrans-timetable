@@ -1,11 +1,12 @@
-"""Train cards of Uherskohradišťsko (22 Dec 2026): S5, S5 Bojkovice, S5 Uherský Brod, Sp5, S53, S96. R18 and R18 Luhačovice (Trains: long distance, r18 and
+"""Train cards of Uherskohradišťsko (22 Dec 2026): S5, S5 Bojkovice, S5 Uherský Brod, Sp5, S53, S6 Uherské Hradiště (S96 in the save). R18 and R18 Luhačovice (Trains: long distance, r18 and
 r18l) are shown on this page as they are. Shared part and how to build: jr27_zlinsko.py. Notes: jr27_notes/slovacko.md."""
 import jr27_zlinsko as z
 
 base = z.base
 SM, UH, UB, BO, BM, BY = 'Staré Město u Uherského Hradiště', 'Uherské Hradiště', 'Uherský Brod', z.BO, z.BM, 'Bylnice'
 UJ, LU, VE, ON, NE = 'Újezdec u Luhačovic', 'Luhačovice', 'Veselí nad Moravou', 'Ostrožská Nová Ves', 'Nezdenice'
-A_S5, A_S53, A_S96 = 'Staré Město – Uherský Brod – Bylnice', 'Uherský Brod – Luhačovice', 'Uherské Hradiště – Veselí nad Moravou'
+A_S5, A_S53, A_S6 = 'Staré Město – Uherský Brod – Bylnice', 'Uherský Brod – Luhačovice', 'Uherské Hradiště – Veselí nad Moravou'
+S6U = 'S6 Uherské Hradiště'
 LEAVE = 'Leave up to: 30 min on every timed entry.'
 S5B, S5U = 'S5 Bojkovice', 'S5 Uherský Brod'
 HA = 'Havřice'
@@ -89,7 +90,8 @@ LINES = [
         'game': {'line': 1913},
     },
     {
-        'id': 'z-s96', 'name': 'S96', 'area': A_S96, 'svc': 'none', 'every': 120, 'fold': True,
+        # JR2027 code 7206 (S6, Zlínský kraj); S96 is only the name in the save. The S6 from Brno is code 6006 (Vyškovsko)
+        'id': 'z-s96', 'name': S6U, 'area': A_S6, 'svc': 'none', 'every': 120, 'fold': True,
         'legs': ['12208', '12211', '12210', {'cut': ('12213', VE, UH)}], 'turns': [7, 5, 7, 5], 'terminal': [UH, VE],
         'real_nums': [(UH, VE, '12202 12206 12208 12210 12212 12214'), (VE, UH, '12201 12203 12205 12207 12209 12211 12213')],
         'tracks': {(UH, 'Kunovice zastávka'): '2', (ON, 'Uherský Ostroh'): '2', (ON, 'Ostrožská Nová Ves lázně'): '2', (VE, 'Veselí nad Moravou-Milokošť'): '3'},
@@ -97,41 +99,41 @@ LINES = [
                         (f'12213 {VE} – {UH}', ON): 'crossing with R56 to Brno'},
         'notes': [
             'Every hour from Veselí nad Moravou at :34; from Uherské Hradiště at L:00 and S:06 (the real 14:06, 15:00 and 16:06). One train.',
-            'Single track. At Ostrožská Nová Ves it crosses S6 or R56 every time, so its minutes differ between odd and even hours: type them as Offset and Also at.',
+            'Single track. At Ostrožská Nová Ves it crosses S6 Brno – Uherské Hradiště or R56 every time, so its minutes differ between odd and even hours: type them as Offset and Also at.',
             'The real trains run so from 13:34 to 16:55; the rest of the day they are few. The 16:34 from Veselí runs on to Staré Město (17:02).',
             'Turns: 7 and 14 min at Veselí nad Moravou, 5 and 12 min at Uherské Hradiště. At Veselí it turns on track 3.',
             'Your line starts at Staré Město; the real afternoon trains turn at Uherské Hradiště.',
-            'Tracks: Uherské Hradiště 2, Ostrožská Nová Ves 2 both ways (S6 and R56 use 1), Veselí nad Moravou 3.',
+            'Tracks: Uherské Hradiště 2, Ostrožská Nová Ves 2 both ways (the Brno trains, S6 and R56, use 1), Veselí nad Moravou 3.',
             f"Vehicles: ARRIVA 846, one unit of two cars (2026 formation; {z.OBJ['846']}).", LEAVE],
         'game': {'line': 1907, 'waypoints_out': [9], 'after': 'There is no track under entry 9 any more: a train sent there finds no way.'},
     },
 ]
 LEFT_OUT = {
-    'S5: short trains Uherské Hradiště – Staré Město – Kunovice (the S6 unit)': '4132 4133 4134 4135 4136 4137 12234',
+    'S5: short trains Uherské Hradiště – Staré Město – Kunovice (the unit of S6 from Brno)': '4132 4133 4134 4135 4136 4137 12234',
     'S5: Staré Město 14:58 – Pitín zastávka and Pitín zastávka 15:55 – Uherský Brod': '4364 4365',
     'S5: early and late trains outside the patterns': '4331 4352 4357 4359 4370 4381 4383',
     'Sp5: Staré Město 19:59 – Pitín zastávka and Bojkovice město 5:50 – Brno': '1289 1762',
     'S53: Luhačovice – Újezdec u Luhačovic and back, early': '14300 14301',
-    'S96: trains from or to Staré Město, morning and evening': '12200 12204 12215 12230 12246 12249',
+    'S6 Uherské Hradiště: trains from or to Staré Město, morning and evening': '12200 12204 12215 12230 12246 12249',
     'R18: single trains, early, late, to Otrokovice or Veselí nad Moravou': '858 880 881 885 892 895 2020',
 }
 NOT_MODELLED = [
     '<b>S5 Staré Město 14:58 – Pitín zastávka</b> and back <b>15:55 – Uherský Brod:</b> once a day. S5 Uherský Brod runs in these hours.',
-    '<b>S5 Uherské Hradiště – Staré Město:</b> 14:51, 15:05, 16:50 and 17:03 are the S6 unit in its stand; 6:30, 6:43 and 8:08 in the morning.',
+    '<b>S5 Uherské Hradiště – Staré Město:</b> 14:51, 15:05, 16:50 and 17:03 are the unit of S6 from Brno in its stand; 6:30, 6:43 and 8:08 in the morning.',
     '<b>S5 early and late:</b> Staré Město 4:52 – Luhačovice and 6:00 – Uherský Brod, Uherský Brod 5:26 – Bylnice and 8:10 – Staré Město, Bojkovice 5:05 and 20:08 – Bylnice, Pitín 21:00 – Bojkovice.',
     '<b>Sp5:</b> Staré Město 19:59 – Pitín zastávka; Bojkovice město 5:50 – Brno, which comes back as the Brno 17:28 – Bojkovice (R56, Vyškovsko).',
     '<b>S53 Luhačovice 5:53 – Újezdec u Luhačovic</b> and back.',
-    '<b>S96:</b> Staré Město 4:31 and 8:00, Veselí 22:08 – Staré Město, and the runs Uherské Hradiště – Staré Město (4:40, 19:33, 19:46).',
+    '<b>S6 Uherské Hradiště – Veselí nad Moravou:</b> Staré Město 4:31 and 8:00, Veselí 22:08 – Staré Město, and the runs Uherské Hradiště – Staré Město (4:40, 19:33, 19:46).',
     '<b>R18 single trains:</b> Praha 6:58 – Luhačovice, Olomouc 5:57 – Luhačovice and 6:31 – Otrokovice, Luhačovice 18:02 – Olomouc and 19:41 – Staré Město, Veselí nad Moravou 7:00 – Praha and Praha 16:44 – Veselí nad Moravou.',
     '<b>Bylnice – Vlárský průsmyk:</b> Fridays and weekends only. Your Os341/4 has no trains: nothing to type.',
-    '<b>Other trains at Staré Město and Uherské Hradiště:</b> S6 and R56 on Vyškovsko, S9, R13 Staré Město and Ex4 on Břeclavsko · Hodonínsko, LE Bratislava on Brno-venkov, R13 Brno – Olomouc and R13 Sp Olomouc – Staré Město on Olomoucko.',
+    '<b>Other trains at Staré Město and Uherské Hradiště:</b> S6 Brno – Uherské Hradiště and R56 on Vyškovsko, S9, R13 Staré Město and Ex4 on Břeclavsko · Hodonínsko, LE Bratislava on Brno-venkov, R13 Brno – Olomouc and R13 Sp Olomouc – Staré Město on Olomoucko.',
 ]
 SHARED = {
     A_S5: [f'From Staré Město to Uherský Brod in 2 h: S5 at S:09, R18 Luhačovice at S:33, {S5B} at L:39, Sp5 at L:58. Into Staré Město: {S5B} at S:25, R18 Luhačovice at L:20, S5 at L:39, Sp5 at L:52.',
            f'{S5U} runs between them on Uherský Brod – Bojkovice město, out at S:29, back at L:22.',
            f'Tracks at Staré Město: S5 on 5, {S5B} and Sp5 on 6, R56 on 7, R18 on 3.'],
     A_S53: ['Uherský Brod – Luhačovice: S53 at S:04, R18 Luhačovice at S:58; from Luhačovice S53 at L:27, R18 at S:29.'],
-    A_S96: ['Uherské Hradiště – Veselí nad Moravou is shared with S6 and R56 from Brno (Vyškovsko).'],
+    A_S6: ['Uherské Hradiště – Veselí nad Moravou is shared with S6 and R56 from Brno (Vyškovsko).'],
 }
 # R18 and R18 Luhačovice are cards of Trains: long distance (jr27_ld_r18.py), shown here as they are. The same values as that sheet's list, with the entry
 # numbers of the save of 22 Dec 2026.

@@ -9,11 +9,13 @@ Shared part, how to build and the checks: zlinsko.md. R18 and R18 Luhačovice (j
 | S5 Uherský Brod (z-s5u) | Uherský Brod – Bojkovice město | 120 | 2 h | 1 | Os 4363, 4362 | new line |
 | Sp5 (z-sp5) | Staré Město – Bylnice | 120 | 4 h | 2 | Sp 1285, 1284 | Sp341/1 (1915), 0 → 2 |
 | S53 (z-s53) | Uherský Brod – Luhačovice | 120 | 2 h | 1 | Os 14309, 14310 | Os341/3 (1913), 0 → 1 |
-| S96 (z-s96) | Uherské Hradiště – Veselí nad Moravou | 120, also | 2 h | 1 | Os 12208, 12211, 12210, 12213 | Os340/4 (1907), 0 → 1 |
+| S6 Uherské Hradiště (z-s96) | Uherské Hradiště – Veselí nad Moravou | 120, also | 2 h | 1 | Os 12208, 12211, 12210, 12213 | Os340/4 (1907), 0 → 1 |
 
-- **S96 is not a plain hourly line.** At :06 in odd hours it would meet R56 from Brno on the open line (R56 is at Ostrožská Nová Ves at L:09). The real train leaves Uherské Hradiště at 14:06, 15:00, 16:06: typed as
+- **S6 Uherské Hradiště is S96 in the save only** (Os340/4 [S96] and the stop names). JR2027: all 19 trains have code 7206, the S6 of the Zlínský kraj (7201 S1, 7205 S5, 7253 S53 …); no code ends in 96. Live map of the kraj, 22 Dec 2026: Os 12212, 12215, 12246, 12249 = S6. vagonweb 2026: Os 12210 = S6.
+  The S6 from Brno (Vyškovsko) is code 6006; none of its trains is on this card. The name has the town so that the two don't collide.
+- **It is not a plain hourly line.** At :06 in odd hours it would meet R56 from Brno on the open line (R56 is at Ostrožská Nová Ves at L:09). The real train leaves Uherské Hradiště at 14:06, 15:00, 16:06: typed as
   offset 0, also at 66. 'fold' in the shared part: the 2 h round runs the 16 stops twice and is typed once.
-- **S96 at Veselí nad Moravou** turns on track 3. The save's shunt (in on 2, waypoint 5270,3746, out on 3) cannot work: the waypoint has no track under it, in the line's entry 9 only; the line never ran.
+- **S6 Uherské Hradiště at Veselí nad Moravou** turns on track 3. The save's shunt (in on 2, waypoint 5270,3746, out on 3) cannot work: the waypoint has no track under it, in the line's entry 9 only; the line never ran.
 - **S5 to Staré Město is timed at Bojkovice** (in :34, out :37, meets Sp5 at :36).
 - **S5 Uherský Brod** is new against the 12 Dec draft: Os 4363 (14:29) and 4367 (16:30) are two hours apart, back Os 4362 (15:01, really on to Staré Město). Without it Šumice, Nezdenice and Záhorovice have 8 trains towards
   Bojkovice 12:00 – 20:00 against 12 real ones, with it 12.

@@ -30,7 +30,7 @@ Five single S9 trains (Přerov 6:39, 16:43 and 23:05, Otrokovice 12:46, Uherské
 - Occupancy was laid out over 4 h for every station of these cards with all lines there (this kraj, R18, Ex2, Ex4, S9, R13, S6, R56, S6 branches, M7 and R13 in the Olomoucký parts of 22 Dec 20:12): enough platform tracks everywhere. Full: Bylnice
   at S:00 (S2, S5, Sp5 on 3 of 3), Uherský Brod at S:53 (3 of 3), Bojkovice at S:36 (3 of 3), Vsetín at S:55 (4 of 4).
 - `check_track.py jr27_<page>`: 0 flags on Zlínsko, Kroměřížsko, Uherskohradišťsko; 4 on Valašsko, all S23 at Huslenky zastávka, false (it moves both ways of the first train by 54 min; the second train's real
-  minutes cross at Halenkov). All four pages with R18 Luhačovice, S6 and R56 on one layout, S96 and S23 train by train: 0 flags.
+  minutes cross at Halenkov). All four pages with R18 Luhačovice, S6 and R56 on one layout, S6 Uherské Hradiště and S23 train by train: 0 flags.
 - No two lines leave a station the same way within 2 min of each other.
 - **Slots against the game's own speed:** the save's learned running times (`run_time`) are 14 min for Vizovice – Zlín, not the real 25. Without a time at Lípa the train to Otrokovice reaches Zlín 13 min after the slot before its own,
   finds it open (window 15) and leaves an interval early. With Lípa timed it does not. The same check over every timed entry of the 13 lines (rules A and B of fork-schedule.md) finds one more early arrival, Sp5 at Bylnice, which rule B holds (Terminal stop).
@@ -41,4 +41,4 @@ Five single S9 trains (Přerov 6:39, 16:43 and 23:05, Otrokovice 12:46, Uherské
 Checked by the coordinator on 22 Dec 2026: `registers/ZLK/2026-12-22/works.md`. No ČD works timetable for 281, 303, 305, 330, 331, 340, 341; 280 and 283 are on the S2 card. Not read: ARRIVA's own notices for 282, 340, 341.
 
 #### Vehicles
-vagonweb, read by the coordinator on 22 Dec 2026 (`registers/ZLK/2026-12-22/vagonweb.md`; the 2026 pages of the same numbers, no 2027 page yet): 844 on S11, S4 and S42; 814 on S43; 848 on S5, S5 Bojkovice, S5 Uherský Brod, Sp5 and S53; 846 on S96 and S23; S2 two 832 and one 846. One unit each. The pages name no previous or next train.
+vagonweb, read by the coordinator on 22 Dec 2026 (`registers/ZLK/2026-12-22/vagonweb.md`; the 2026 pages of the same numbers, no 2027 page yet): 844 on S11, S4 and S42; 814 on S43; 848 on S5, S5 Bojkovice, S5 Uherský Brod, Sp5 and S53; 846 on S6 Uherské Hradiště and S23; S2 two 832 and one 846. One unit each. The pages name no previous or next train.
