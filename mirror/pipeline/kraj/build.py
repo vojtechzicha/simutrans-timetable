@@ -370,6 +370,7 @@ def build(name):
                 h = open(os.path.join(HERE, opt['file']), encoding='utf-8').read()
                 if g['mode'] == 'rail':      # a card drawn ahead by its spec script: its Line number block is always today's
                     h = re.sub(r'<!--lineno-->[\s\S]*?<!--/lineno-->', '', h).replace('</header>', '</header>' + boards.block(s.section(cid), cid), 1)
+                    h = re.sub(r'data-hash="[^"]*"', f'data-hash="{E(info["hash"])}"', h, count=1)      # and the source card's hash of today, or a built card reads as changed
             elif g['mode'] == 'rail':
                 full = None
                 if opt.get('full'):
