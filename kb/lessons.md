@@ -948,3 +948,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **`live.py` with a path instead of a date** wrote the evening's poll into a stray folder and nothing complained; it now refuses. A handout also reshuffled 130 lines for 20 more minutes of polling:
   `published.json` makes a published bus stay on its line.
 - **Look at the pages.** Agents checked numbers for hours; one minute in a browser found an S6 badge that pushed the count off a phone screen and 25 cards still telling what the old sheet had.
+
+## 22 Dec — 447 + 449: a long round that stays
+- **22 Dec:** "if it needs so many legs (I think it does) I don't like that it sits idle for 240 mins. Could we just double the frequency?" (Praha-západ, not built) → 447 + 449 keeps its 7 rows
+  and runs every 240 instead of 480, still 1 bus: the round takes about 160 min, so the wait at Mníšek pod Brdy, náměstí falls from 321 to 81 min. The extra round (17:16) has no real bus; the card says so.
+  When a long one-bus round has to stay, look for a shorter interval it still fits in before leaving the bus standing, and check the added trips against the other lines on the road. The two sister lines
+  on card 449 (449 + 447, 447 + 449 16:46) stay every 480: repeated every 240 as they are, 449 + 447 would leave for Řitka 4 min after 449's 16:38 and 447 + 449 16:46 10 min after its 14:35.
