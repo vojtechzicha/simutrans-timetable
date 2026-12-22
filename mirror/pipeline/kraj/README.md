@@ -71,6 +71,8 @@ the PID look; `check.py <name>` proves that every typed value and vehicle of the
   buses section gives true counts for every pair still apart, and To check has 246 + 130 + 249, 162 + 169, 302 → 378 and the 363 pool.
   18 Dec 2026 (second review): 120 + 231 + 232 are one pool on card 120 (two circuits and 232B; `data/praha-bus_merged.json` gains l231, l232 → l120;
   praha-bus README); To check names the one-circuit option; the Through buses heading for 264 → 211 and 318 ⇄ 449 is "Once in 13:00–19:00".
+- **Line number block (22 Dec 2026):** `rail_card` puts `../local-rail/boards.py`'s block at the head of every train card (where each line number starts and ends, and what the save's Board
+  tab still needs); the page's train group gets one sentence on how to type it. Parts and specs write no numbers themselves. After `pnpm sync`: `node tools/carry-lineno-marks.mjs <pages>`.
 - **Own register (18 Dec 2026):** the 14 Praha and Středočeský pages replaced the PID, Prague bus, tram and trolleybus sheets on the site. `build.py`
   OWN_REGISTER: every moved card reads its built mark from the page's own register (data-src="<page slug>#<card>", its own hash; data-from /
   data-fromhash name the old card; train cards of Trains: PID keep their marks there). `as_source(page)` reads a page as if its cards pointed at their

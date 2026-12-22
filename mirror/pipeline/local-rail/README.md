@@ -558,3 +558,8 @@ The design is the `LINES` list in the script: one real train each way per line, 
 - **235 short** is the real afternoon Kutná Hora – Zbraslavice trains (15:01, 16:05, 17:01) in the hours between the Zruč trains. Together the two lines give Kutná Hora – Zbraslavice an hourly service, as in reality.
   - Os 19215 Kolín 13:41 → Zbraslavice (svc 1020) is the same vehicle's one through run, and is not modelled.
 - **Offsets:** odd hours first, (time − 60) mod 120, the user-confirmed rule. See the note in `../md-cr/README.md` about the fork source counting from midnight.
+
+## Line numbers on the train cards: `boards.py` (22 Dec 2026)
+The "Line number" block of every train card on every page (rule: `kb/rules/rail-sheets.md`). Data: `data/boards_2027.json` (`--data`, line code per passenger stop from JR2027) and
+`data/boards_save.json` (`--save <full export>`, the Board texts of every rail line in the game). `--audit` prints all cards and marks with `??` what does not agree. Hand-set numbers: `OVERLAP`, `WHOLE`, `CARD`.
+Checked on 22 Dec 2026: the numbers of all cards against the "Linka" row of the printed 2027 tables, and the owner's own texts on S54, S4 Ústí, S40 Louny, S32, S70 and Ex1 came out the same.
