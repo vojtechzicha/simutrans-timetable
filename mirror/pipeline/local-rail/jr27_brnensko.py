@@ -197,14 +197,18 @@ LINES = [
     {
         'id': 'l31', 'name': 'S31', 'area': A_31, 'svc': ['6031', None], 'inv_svcs': {'6031', None}, 'every': 120, 'circuit': True,
         'B': f'{ZR} / {NE}',
-        'legs': ['14912', '14913', '14946', '14947'], 'turns': [10, 5, 5, 5],
+        # 23 Dec 2026: with 256 Žďár – Nové Město as one line (agreed with the Vysočina session, registers/VYS/2026-12-22/reports/design-trains.md, section 9): the real unit runs the shuttle in its stand at Žďár
+        'legs': ['14912', '14971', '14972', '14913', '14946', '14947'], 'turns': [5, 5, 5, 5, 5, 5],
+        'terminal': [ZR, 'Nové Město na Moravě'],
         'wait_points': {('14913', NE): CROSS},
         'notes': [
             'Tišnov every hour at :33: to Žďár nad Sázavou in odd hours, to Nedvědice in even hours. One line, as the real units run (vagonweb 2027): the train back from Žďár (Tišnov S:25) goes on to Nedvědice at S:33, the one back from Nedvědice (L:25) to Žďár at L:33.',
             'Single track: the Žďár trains cross at Nedvědice (:56 – :01) and wait 7 – 11 min at Bystřice nad Pernštejnem and 4 – 7 min at Nové Město na Moravě.',
-            'Turns: 8 min at Tišnov, 1 h 17 min at Žďár nad Sázavou, 5 min at Nedvědice.',
-            'In its stand at Žďár nad Sázavou the real unit runs to Nové Město na Moravě and back (Žďár L:38 → L:57, back S:02 → Žďár S:21; Os 14969 – 14974, ordered by Kraj Vysočina): not on this card, they belong to Žďársko (256).',
-            'Věžná – Žďár nad Sázavou is in okres Žďár nad Sázavou (Kraj Vysočina), where 256 (Žďársko) runs the other hours Žďár – Nové Město na Moravě.',
+            'Turns: 8 min at Tišnov, 17 min twice at Žďár nad Sázavou, 5 min at Nové Město na Moravě and at Nedvědice: 3 trains. First start: at Tišnov, one train at each L:33.',
+            'In its stand at Žďár nad Sázavou the train runs to Nové Město na Moravě and back (L:38, back at S:02), as in reality. So Žďár nad Sázavou – Nové Město na Moravě has a train every hour both ways. In the evening the real shuttle leaves Žďár nad Sázavou at 19:33 and comes back at 21:10; the 19:57 from Nové Město na Moravě runs on to Havlíčkův Brod.',
+            'Tracks: Žďár nad Sázavou, one short track at the east end; Nové Město na Moravě two, the S31 trains cross there at :55 – :02.',
+            'Věžná – Žďár nad Sázavou is in okres Žďár nad Sázavou (Kraj Vysočina).',
+            'Works in 2027: buses Tišnov – Bystřice nad Pernštejnem 1 March – 31 August, and Nedvědice – Rožná until 1 November. The card has the regular timetable. From 1 March to 31 August what is left is Bystřice nad Pernštejnem S:32 – Žďár nad Sázavou L:21 / L:38 – Nové Město na Moravě L:57 / S:02 – Žďár nad Sázavou S:21 / S:38 – Bystřice nad Pernštejnem L:24, 4 h, 2 trains.',
             'Vehicles: ČD 847 RegioFox, one unit (847 + 847b; vagonweb 2027).', LEAVE[120],
         ],
     },
@@ -344,7 +348,7 @@ STATE = {
     'l41h': {'state': 'part', 'build': True,
              'extra': 'In the save: Sp244/1 [S41] Brno – Hrušovany n.J.-Šanov is an empty placeholder (no stops, no trains): use it for this line.'},
     'l31': {'state': 'none', 'build': True,   # Os256/1 (1512) empty, Os256/2 (1513): Tišnov and a waypoint
-            'extra': 'In the save: Os256/1 and Os256/2 [S31] are empty placeholders (no timetable, no trains): delete them.'},
+            'extra': 'Your empty line Os256/1 [S31] Tišnov - Žďár n/S can carry it (it has no entries). Delete Os256/2 [S31] Tišnov - Nedvědice and Os256/3 Nové Město n/M - Žďár n/S; neither has a train.'},
 }
 SAVE_EMPTY = {
     'Os251/2 [S3] Tišnov - Hustopeče u B. (2391)': 'goes: its trains (Tišnov L:29 – Hustopeče, every 2 h) now run from Křižanov every hour (S3 Křižanov). Delete it.',
@@ -352,7 +356,7 @@ SAVE_EMPTY = {
     'Sp240 [R54] (695)': 'placeholder for the Sp Brno – Třebíč (Třebíčsko, paused): leave it',
     'Os244/1, Os244/2, Os244/3, Sp244/2 [S41] (699, 700, 701, 698)': 'placeholders to Střelice dolní and Moravský Krumlov: delete; no Built part, as for S4',
     'Sp244/1 [S41] (697)': 'placeholder Brno – Hrušovany n.J.-Šanov: use it for S41 Hrušovany',
-    'Os256/1, Os256/2 [S31] (1512, 1513)': 'placeholders: nothing to type yet',
+    'Os256/1, Os256/2 [S31] (1512, 1513)': 'Os256/1 can carry S31 (it has no entries); delete Os256/2, and Os256/3 Nové Město n/M - Žďár n/S too',
 }
 
 
@@ -509,7 +513,7 @@ LISTED = both(
 NOT_MODELLED = [
     '<b>S3:</b> the trains outside the afternoon patterns: the morning and evening trains, Tišnov 11:29, 13:29, 19:29 – Hustopeče u Brna, Židlochovice 12:54, 13:57 – Tišnov and Tišnov 18:59 – Židlochovice, the short trains Brno – Židlochovice and Židlochovice – Brno (13:27, 13:55 and from 17:36), Brno – Tišnov (13:35, 14:06), Hustopeče 12:31 – Hrušovany u Brna.',
     '<b>S41:</b> the Sp Brno – Moravský Krumlov (13:29, 14:29, 16:29) and back (14:48, 15:46): all their stops are on S41; the Miroslav and Rakšice trains and the early and late trains; Moravský Krumlov 17:46 – Moravské Bránice (one train).',
-    '<b>S31:</b> Nové Město na Moravě – Tišnov, Tišnov 19:33 – Bystřice nad Pernštejnem, and the early and late trains. Žďár nad Sázavou – Nové Město na Moravě also has the 256 trains (Žďársko) and a Bystřice – Havlíčkův Brod train.',
+    '<b>S31:</b> Nové Město na Moravě 5:11 – Tišnov, Tišnov 19:33 – Bystřice nad Pernštejnem, the early and late trains, and the trains to and from Havlíčkův Brod.',
     '<b>Long distance in Brno:</b> single early, late and night trains (Ex3 extras, EC Bad Schandau, RegioJet Brno – Praha), on the long-distance sheet\'s own Not modelled list.',
     '<b>R11 Brno – Jihlava – České Budějovice:</b> to come on the Jihlavsko sheet (Kraj Vysočina, paused).',
     '<b>R13 Brno – Břeclav – Hodonín – Staré Město – Olomouc:</b> on Olomoucko; R13 Staré Město is on Břeclavsko · Hodonínsko.',
