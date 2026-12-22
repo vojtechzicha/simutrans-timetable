@@ -386,9 +386,9 @@ NOT_MODELLED = [
     '<b>R13:</b> the early trains Hodonín – Brno, Hodonín – Břeclav and Břeclav – Staré Město.',
     '<b>Sp Hodonín – Brno:</b> Hodonín 4:12 – Brno and Brno 22:36 – Hodonín, once a day each way.',
     '<b>Ex Břeclav – Kúty:</b> 4:53, once a day.',
-    '<b>R13 Brno – Břeclav – Hodonín – Staré Město – Olomouc:</b> to come on the Olomoucko sheet (Olomoucký kraj, paused); R13 Staré Město is on this sheet.',
-    '<b>S96 Uherské Hradiště – Veselí nad Moravou:</b> to come on the Uherskohradišťsko sheet (Zlínský kraj, paused).',
-    '<b>R18 Praha – Olomouc – Staré Město – Veselí nad Moravou:</b> once a day each way (Veselí 7:00 to Praha-Vršovice, Praha-Vršovice 16:44 to Veselí, 20:58); to come on the Uherskohradišťsko sheet (Zlínský kraj, paused).',
+    '<b>R13 Brno – Břeclav – Hodonín – Staré Město – Olomouc:</b> on Olomoucko; R13 Staré Město is on this page.',
+    '<b>S96 Uherské Hradiště – Veselí nad Moravou:</b> on Uherskohradišťsko.',
+    '<b>R18 Praha – Olomouc – Staré Město – Veselí nad Moravou:</b> once a day each way (Veselí 7:00 to Praha-Vršovice, Praha-Vršovice 16:44 to Veselí, 20:58); on Uherskohradišťsko.',
 ]
 SHARED = {
     A_8: ['S8 runs every hour Břeclav – Valtice – Mikulov – Hrušovany nad Jevišovkou – Znojmo; at Znojmo S81 and S82 start (Znojemsko).'],

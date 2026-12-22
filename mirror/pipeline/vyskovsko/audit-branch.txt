@@ -1,11 +1,15 @@
-======== vyskovsko 32 legs read at a midpoint
+======== vyskovsko 34 legs read at a midpoint
 [ok] 602: autobusová stanice -> ÚAN Zvonařka (core_to Rousínov, autobusová stanice)
       afternoon trips {'term': 5, 'path': 1}; window slots [('16:02', 'term', 'Brno, ÚAN Zvonařka'), ('17:02', 'term', 'Brno, ÚAN Zvonařka')]
+[ok] 602 Rousínov: autobusová stanice -> autobusová stanice (core_to Dražovice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:32', 'term', 'Rousínov, autobusová stanice'), ('15:30', 'path', 'Dražovice')]
 [BRANCH] 631: pohostinství -> autobusové nádraží (knot Slavkov u Brna, autobusová stanice)
       afternoon trips {'branch': 1, 'term': 4, 'path': 1}; window slots [('13:48', 'term', 'Kobeřice, pohostinství'), ('14:48', 'term', 'Kobeřice, pohostinství')]
       ends off the path: {'branch: Slavkov u Brna, poliklinika': 1}
 [ok] 631 Slavkov: poliklinika -> autobusové nádraží (core_to Rousínov, autobusová stanice)
       afternoon trips {'term': 1, 'path': 1}; window slots [('13:37', 'term', 'Vyškov, autobusové nádraží')]
+[ok] 631 Kobeřice: autobusová stanice -> pohostinství (core_to Nížkovice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('13:51', 'path', 'Nížkovice'), ('15:29', 'term', 'Kobeřice, pohostinství')]
 [ok] 620: poliklinika -> horní železniční stanice (knot Slavkov u Brna, autobusová stanice)
       afternoon trips {'term': 1, 'path': 2}; window slots [('16:17', 'empty', ''), ('17:17', 'empty', '')]
 [ok] 620: horní železniční stanice -> poliklinika (core_to Slavkov u Brna, autobusová stanice)
@@ -37,13 +41,13 @@
 [ok] 753 Ivanovice: Pačlavice -> autobusová stanice (knot Dětkovice)
       afternoon trips {'path': 2}; window slots [('14:04', 'empty', '')]
 [ok] 166: autobusové nádraží -> železniční stanice (core_to Bohdalice-Pavlovice, Bohdalice)
-      afternoon trips {'path': 4, 'term': 1}; window slots [('16:02', 'term', 'Brankovice, železniční stanice'), ('17:02', 'empty', '')]
+      afternoon trips {'path': 4, 'term': 1}; window slots [('15:37', 'empty', ''), ('16:37', 'path', 'Bohdalice-Pavlovice, Bohdalice')]
 [ok] 166: železniční stanice -> autobusové nádraží (core_to Bohdalice-Pavlovice, Bohdalice)
-      afternoon trips {'term': 2, 'path': 1}; window slots [('15:59', 'empty', ''), ('16:59', 'term', 'Vyškov, autobusové nádraží')]
-[ok] 167: autobusové nádraží -> autobusová stanice (core_to Krásensko)
-      afternoon trips {'term': 3, 'path': 2}; window slots [('14:45', 'term', 'Blansko, autobusová stanice'), ('15:45', 'term', 'Blansko, autobusová stanice')]
-[ok] 167: autobusová stanice -> autobusové nádraží (knot Krásensko)
-      afternoon trips {'term': 5, 'path': 1}; window slots [('15:13', 'term', 'Blansko, autobusová stanice'), ('16:13', 'term', 'Blansko, autobusová stanice')]
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:34', 'empty', ''), ('16:34', 'empty', '')]
+[ok] 167: autobusové nádraží -> autobusové stanoviště (core_to Krásensko)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('14:45', 'term', 'Blansko, autobusové stanoviště'), ('15:45', 'term', 'Blansko, autobusové stanoviště')]
+[ok] 167: autobusové stanoviště -> autobusové nádraží (knot Krásensko)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('15:13', 'term', 'Blansko, autobusové stanoviště'), ('16:13', 'term', 'Blansko, autobusové stanoviště')]
 [beyond] 640: autobusová stanice -> škola (knot Křižanovice, železniční stanice)
       afternoon trips {'beyond': 1, 'term': 3, 'path': 3}; window slots [('16:21', 'term', 'Bučovice, autobusová stanice'), ('17:21', 'empty', '')]
       ends off the path: {'beyond: Bučovice, u školy': 1}

@@ -1,7 +1,7 @@
 """The line designs of the Blanensko · Boskovicko sheet: config.json -> lines, unmodelled, coverage_exceptions, owner_checks, network_state.
 Designed by hand with the bus schedule method v4 and the 18 Dec 2026 joined-lines rule (timetable of Tue 15 Dec 2026); the reasoning is in
 method-check-2026-12-18.md. Simplified and brought to the real frequency on 22 Dec 2026 (no line cut by bus, at most 4 rows, through joins 6, an interval where 4 or more trips run each way): row(), iv(), thr(), ivl(), reasoning in
-method-check-2026-12-22.md. Helpers as on the Mladá Boleslav sheet, plus run(): a leg that is one real trip of a through bus (IDS JMK GTFS
+method-check-2026-12-22.md (231, 231 Rozstání and 272 Slatina corrected the same day: "Thin places corrected" there). Helpers as on the Mladá Boleslav sheet, plus run(): a leg that is one real trip of a through bus (IDS JMK GTFS
 block_id of the 28 Sep 2026 feed, the same trips on 15 Dec). Stop names are found by substring among the line's own stops, so a renamed stop
 stops the run. Edit and rerun scripts/run.py."""
 import json, os, re, sys
@@ -287,11 +287,14 @@ line(CUR, [BAS, OL], 'Blansko – Olomučany, once an hour. Simplified on 22 Dec
 
 CUR = '231'; ST, KR, LIP, BAL, LSK = 'Studnice', 'Krasová', 'Lipovec, točna', 'Rozstání, křižovatka Baldovec', 'Lipovec, škola'
 line(CUR, [BAS, 'Jedovnice, náměstí', KR, 'Lipovec', ST],
- 'Blansko – Jedovnice – Krasová – Lipovec – Studnice, once an hour. A second line runs as far as '
+ 'Blansko – Jedovnice – Krasová – Lipovec – Studnice, once an hour, past Rozstání at the crossroads (Rozstání, křižovatka). The two buses that go through the village of Rozstání (14:43 and 18:43 from Blansko) are a line of their own. Another line runs as far as '
  'Lipovec, točna every two hours for the shorter real trips (to Krasová, Kotvrdovice and Lipovec); the 14:19 to Krasová is a 222 bus running on. Simplified: the real buses take several roads (by Rudice, '
  'Vilémovice, Krasová, Rozstání or none of them); before 22 Dec this was four Simutrans lines, one for each bus.',
- sim('231', 60, 'Every 60, 3 buses: Blansko, bus station :43 – Rudice – Jedovnice – Krasová – Lipovec, točna – Rozstání – Studnice, 60 minutes; Studnice :22 '
-     'back by Lipovec, škola and Krasová, 62 minutes.', leg(BAS, ST, 43, sp=57, lay=2), leg(ST, BAS, 22, sp=48, lay=2)),
+ sim('231', 60, 'Every 60, 3 buses: Blansko, bus station :43 – Rudice – Jedovnice – Krasová – Lipovec – Rozstání, křižovatka – Studnice, 54 minutes; Studnice :22 '
+     'back by Lipovec, škola and Krasová, 62 minutes.', leg(BAS, ST, 43, sp=45, lay=2), leg(ST, BAS, 22, sp=48, lay=2)),
+ sim('231 Rozstání', 480, 'Every 480, 1 bus: Blansko, bus station 14:43 and 18:43 – Rudice – Jedovnice – Krasová – Lipovec, točna – Rozstání, obchod – Studnice, 60 minutes; then empty to '
+     'Blansko (60 minutes, as the way out). The hourly 231 leaves Blansko at the same minute; really two buses leave at 14:41 and 14:43, but only one at 18:43.',
+     row(BAS, ST, [57, 49], own=True), e(ST, BAS, 60)),
  sim('231 Lipovec', 120, 'Every 120, 1 bus: Blansko, bus station :15 in odd hours – Jedovnice – Krasová – Lipovec, točna, 44 minutes; back :10 in even hours, 45 minutes. The real '
      'trips are the 13:13 to Kotvrdovice, the 15:17 to Krasová, the 15:39 and the 16:15 to Lipovec, and back 14:23 from Kotvrdovice and 17:32 from Lipovec.',
      iv(BAS, LIP, '13:15', 71, core_to=KR, notvia=[ST]), iv(LIP, BAS, '14:10', 72, knot='Kotvrdovice, horní konec', notvia=[ST])),
@@ -531,8 +534,8 @@ line(CUR, [BOAS, 'Benešov', KO],
 CUR = '961'; PRO, PJ, VEL = 'Protivanov', 'Prostějov, autobusové stanoviště', 'Velenov'
 line(CUR, [BOAS, 'Žďárná', 'Benešov', PRO, PJ],
  'Boskovice – Velenov – Žďárná – Protivanov every two hours, by turns by Benešov and Buková and by the Protivanov camp (tábor Metra); once a day on to Plumlov and Prostějov, and two short '
- 'rounds to Velenov. Simplified: the real buses run at uneven times, and some turn at Velenov or Buková. Licence 780961 (Prostějovsko, a paused sheet) also runs into okres Blansko: '
- 'Boskovice 14:40 and 17:10, from Prostějov 15:15 (Boskovice 16:48).',
+ 'rounds to Velenov. Simplified: the real buses run at uneven times, and some turn at Velenov or Buková. Licence 780961 is on the Prostějovsko sheet as two lines, each every four hours: '
+ '961 Boskovice, from Prostějov 12:45 and 16:45, from Boskovice 15:00 and 19:00 by tábor Metra; 961 Benešov, from Prostějov 14:45 and 18:45, from Boskovice 13:00 and 17:00 by Benešov and Buková, for the real 17:10.',
  sim('961', 240, 'Every 240, 1 bus: Boskovice, bus station 14:15 and 18:15 by Benešov and Buková to Protivanov, 46 minutes; Protivanov 15:10 and 19:10 back the same way, 51 minutes; Boskovice 12:10 and '
      '16:10 by tábor Metra, 36 minutes; Protivanov 13:10 and 17:10 back the same way, 44 minutes. Really the 14:15 turns at Buková.',
      iv(BOAS, PRO, '14:15', 9, core_to='Žďárná', notvia=[PJ]), iv(PRO, BOAS, '15:10', 18, notvia=[PJ]),
@@ -564,8 +567,9 @@ line(CUR, [LETZ, LET, 'Deštná', 'Roubanina', VO],
  'at both ends from 13:39 to 19:43, two of them by Roubanská and two by Březina; before 22 Dec this was two Simutrans lines, one for each bus, with 6 rows each.',
  sim('272', 60, 'Every 60, 2 buses: Velké Opatovice, bus station :39 – Slatina – Deštná – Letovice, u školy, 42 minutes; u školy :39 back by Roubanská and Březina, 51 '
      'minutes.', leg(VO, LETZ, 39, sp=18, lay=2), leg(LETZ, VO, 39, sp=17, lay=2)),
- sim('272 Slatina', 480, 'Every 480, 1 bus: Velké Opatovice, bus station 12:59 and 18:34 – Slatina, U hasičárny, 10 minutes; back 13:10 and 18:44, 10 minutes.',
-     row(VO, SLA, [12, 26], own=True), row(SLA, VO, [9, 21], lay=0, own=True)))
+ sim('272 Slatina', 480, 'Every 480, 1 bus: Velké Opatovice, bus station 12:59, 15:01 and 18:34 – Slatina, U hasičárny, 10 minutes; back 13:10, 15:13 and 18:44, 10 minutes. The 15:13 is the real bus of 14:38 from Letovice at this '
+     'stop; the 15:01 has no real bus.',
+     row(VO, SLA, [12, 26], also=['15:01'], own=True), row(SLA, VO, [9, 21], also=['15:13'], lay=0, own=True)))
 
 CUR = '273'; BZ, LN, BRC = 'Březová nad Svitavou, náměstí', 'Letovice, náměstí', 'Brněnec, Moravská Chrastová, pošta'
 line(CUR, [LN, BRC, BZ],
@@ -685,20 +689,24 @@ c['coverage_exceptions'] = {
 c['owner_checks'] = [
  ['Coverage', 'Brno, Horníkova is left off the lines: a Brno city stop on the 13:56 of 201 to Ochoz, served by Brno town buses.',
   'Horníkova on 201 (the 13:56 to Ochoz and the 14:23 back, every 480) +1 bus.'],
+ ['Other roads', 'These single trips have no bus on their own road; every stop of theirs has other buses. 157: Adamov 15:49 and Bukovinka 18:01 between Habrůvka and Výpustek, Adamov 18:55 on from Bukovinka to Račice. '
+  '235: Blansko 14:23 and Černá Hora 15:33 by the industrial zone. 251: Rájec 16:53 and Šebetov 16:06 by Sudice, Semíč. 255: Letovice 13:34 by Tylex, jídelna. 257: Boskovice 13:40, Lysice 14:16, Olešnice 14:52 by '
+  'Prosetín and Hodonín 16:23. 271: Malá Roudka 18:31 and Velké Opatovice 19:23 by Zádvoří. 273 (14:03), 274 (13:00, 14:00), 275 (14:06) and 276 (14:04) at Letovice, u školy. 290: Cetkovice 13:14 by Úsobrno, pila to Jevíčko. '
+  '301: Brno 12:26 by Makov and Kuřim, TOS 14:22. 961: Boskovice 18:12 by Žďárná, horní zastávka.', 'a line every 480 for each of them, 1 bus each.'],
  ['152', 'Typed every 120 on two lines, so once an hour. Five of the 16 real trips are about 30 minutes from a slot: Blansko 14:00 and 19:00, Kuřim 16:00, 17:00 and 18:02.',
   'the real minutes, every 480 with six times each way, 3 buses instead of 2.'],
  ['157', 'Typed every 60 from Vyškov and every 90 from Adamov. Nine of the 31 real trips are more than 10 minutes from a slot: Křtiny 13:15 and 18:15 to Vyškov, the short '
   'hops Habrůvka 12:10 and Křtiny 14:15, Adamov 13:30, 14:55 and 16:55, and Bukovinka 14:36 and 15:36.', 'the real minutes, every 480 with five times each way, 5 buses instead of 4.'],
  ['201', 'Typed every 30 to Jedovnice, where the bus leaves a minute after the real one, and every 60 to Křtiny. The real 14:54, 15:54 and 16:54 to Křtiny are 15 minutes from a slot. After 18:09 the '
   'real buses run once an hour.', 'the real minute at Jedovnice (:01 and :31), 5 buses instead of 4 on that line.'],
- ['222', 'Typed every 60 on each of the two routes. The real loops by Horní Lhota leave at 13:03, 13:45, 14:49 and 19:36; the 14:17 from the south zone runs the loop the other way round and has no slot. Five short trips are left off: from the poliklinika '
+ ['222', 'Typed every 60 on each of the two routes. The real loops by Horní Lhota leave at 13:03, 13:45, 14:49 and 19:36; the 14:17 from the south zone runs the loop the other way round and has no slot. The 13:45 and the 14:49 also call at Erbenova ZŠ, where 221 and 223 stop, and the 12:30 from Horní Lhota starts at Zborovce here. Five short trips are left off: from the poliklinika '
   '13:30 and 14:05, to Zborovce through the industrial zone 13:40, and to Starohraběcí huť and back 13:42 and 14:08.', 'only the line to Zborovce, 1 bus fewer; Horní Lhota then has no 222.'],
  ['223', 'Typed every 60, with the 15:05 to Klepačov on a line of its own. The real 13:41 from the bus station leaves 5 minutes after the slot, and the 18:01 and 19:01 from Obůrka leave 4 minutes '
   'before it.', 'without 223 Klepačov, 1 bus fewer; the 15:05 and the 15:15 back then have no slot.'],
  ['230', 'Typed every 60. Six of the 13 real trips are 16 to 29 minutes from a slot, among them Blansko 15:15 and 16:15 and Olomučany 14:50, 15:25 and 16:40.',
   'the real minutes, every 480 with seven times each way, the same 1 bus.'],
- ['231', 'Typed every 60 to Studnice and every 120 to Lipovec, točna. The real 13:29 from Studnice leaves 7 minutes after the slot, the 14:41 and the 14:43 from Blansko share one, and '
-  'the 16:15 to Lipovec, točna is 28 minutes from one.', 'the real minutes to Studnice, every 480 with eight times each way, 4 buses instead of 3.'],
+ ['231', 'Typed every 60 to Studnice and every 120 to Lipovec, točna. The real 13:29 from Studnice leaves 7 minutes after the slot, the 14:41 from Blansko really goes straight from Krásensko to Kulířov, and '
+  'the 15:39 and the 16:15 to Lipovec, točna are 24 and 60 minutes from a bus to that stop (Lipovec itself has one 4 and 28 minutes later).', 'the real minutes to Studnice, every 480 with eight times each way, 4 buses instead of 3; or no 231 Rozstání, 1 bus fewer, and the village has no bus from Blansko.'],
  ['232', 'Typed every 60. The real 13:41 and the 18:41 from Vysočany leave 3 minutes before the slot; the short round to Ostrov u Macochy (15:10, back 15:31) is left off.',
   'the real minutes, every 480 with seven times each way, the same 2 buses.'],
  ['233', 'Typed every 60 to Benešov. The trips that really turn at Sloup, Němčice or Žďárná run on; the 15:11 to Němčice is 28 minutes from a slot.',
@@ -710,8 +718,9 @@ c['owner_checks'] = [
   'between Lubě, Žernovník and Černá Hora at 15:53, 16:01 and 16:50 are left off.', 'the real minutes, every 480 with five times each way and a second line to Černá Hora, 5 buses instead of 3.'],
  ['240', 'Typed every 60. The slots at Rájec are within a minute of the real buses. From Sloup the real 14:19, 15:19 and 17:51 are 13 to 19 minutes from a slot, '
   'and the round Rájec 14:29 to Kuničky and back has none.', 'the real minutes, every 480 with seven times each way, 3 buses instead of 2.'],
+ ['245', 'The 16:12 and the 18:17 from Lysice really call at Lysice, škola on the way out, here at Lysice, škola točna as the other two.', 'a line of its own for the two, 1 bus.'],
  ['250', 'Typed every 60 with 301 to Brno. More than 10 minutes from a slot: Černá Hora 12:05 and 14:09, Boskovice 15:55 and 19:54. The real short trips to Skalice and '
-  'Černá Hora run on to Brno here. The real bus reaches the cemetery at 14:27 (from Skalice at 13:52); here it comes from Brno at 18:24.',
+  'Černá Hora run on to Brno here. The real bus reaches the cemetery at 14:27 (from Skalice at 13:52); here it comes from Brno at 18:24. The 12:51 from Skalice and the 14:09 from Černá Hora call at Boskovice, Komenského; here only the 19:32 from Skalice does.',
   'the real minutes, every 480: the same through line with four times each way and two short lines of 250, 11 buses on this card instead of 5.'],
  ['251', 'Typed every 60, and every 120 from Rájec. From Jevíčko the bus leaves 4 to 8 minutes after the real one (:27 to :31). From Boskovice the hourly :48 leaves together with a '
   'through bus at 13:47 and 16:48. The real buses from Rájec at 15:53 and 17:53 are an hour from a '
@@ -735,7 +744,7 @@ c['owner_checks'] = [
  ['271', 'Typed every 90 on the straight road; the trips to Tyršova parkoviště are on real minutes. Six of the 16 real trips are more than 10 minutes from a slot, among them '
   'Velké Opatovice 14:18 and Letovice, Kochov 14:59 and 18:55.', 'the real minutes on the straight road, every 480 with four times each way, 3 buses instead of 1.'],
  ['272', 'Typed every 60. The real 13:46 from Letovice leaves 7 minutes after the slot, and the 12:09 from Velké Opatovice has none. The 13:39 from Velké Opatovice really '
-  'ends at Tyršova parkoviště and the 14:38 back starts there.', 'the real minutes, every 480 with seven times each way, the same 2 buses.'],
+  'ends at Tyršova parkoviště and the 14:38 back starts there. That 14:38 and the 11:39 from Letovice also call at Slatina, U hasičárny; here the buses from Letovice go by Slatina, náves and Březina.', 'the real minutes, every 480 with seven times each way, the same 2 buses.'],
  ['273', 'Typed every 60. The real 15:26 and 17:26 from Březová leave 6 minutes after the slot; the 12:50 has none.', 'the real minutes, every 480 with six times each way, the same 2 buses.'],
  ['274', 'Typed every 60, with two more rounds at 14:36 and 18:36. From Bohuňov the bus leaves 7 minutes after the real 16:30 and 17:30. The 19:40 to Horní Poříčí is 26 minutes from a slot.',
   'every 60 at the real :30 from Bohuňov, 2 buses instead of 1.'],

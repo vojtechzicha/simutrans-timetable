@@ -67,7 +67,7 @@ Below real one way only: 262 9 of 10 (the 11:47 from Boskovice, already past 12:
 - 222, 9. května – Erbenova ZŠ, real 2 / 2, typed 0: town line 223 serves the stop every hour both ways.
 - 253, Boskovice bus station – 17. listopadu, real 3 / 4: the line is typed from and to the bus station; 234, 255, 256 and 257 run on to 17. listopadu. Left as it was.
 - Side roads with one trip each way, left off: 157 Habrůvka – Výpustek (15:49, 18:01), 231 Rozstání, Baldovec (11:43), 232 Bousín (12:25), 233 by Obůrka (15:11), 234 nemocnice (17:25, 18:53), 235 by Ráječko (14:23, 15:33), 256 Kunštát – Rozseč (13:46, 14:04), 271 by Zádvoří (18:31, 19:23), 272 Tyršova parkoviště (served by 271 Tyršova), 273 and 274 u školy. Every stop there keeps a bus of this or another line.
-- 231 outbound passes Rozstání village instead of Rozstání, křižovatka (5 real trips by the crossroads); back it calls at the crossroads.
+- 231 outbound: by Rozstání, křižovatka, with the two trips through the village on 231 Rozstání (see Thin places corrected).
 
 ## Through joins: block evidence
 
@@ -423,3 +423,22 @@ Real 17 / 21 at Ochoz. Jedovnice every 30: Brno :09 / :39 exact; Jedovnice :02 /
 - branch_check: SLOT-BRANCH 250 + 301 Kuřim (its 16:50 starts at 17. listopadu, typed from Kosmonautů 16:47); BRANCH 234 poliklinika, 271 Tyršova and 157 Adamov: other trips of the line are read at the same stops, no slot stands for them.
 - path_check: 222 Zborovce 13:31 is matched to the 13:03 loop, which goes on by Horní Lhota (222 Horní Lhota runs that road); 255 13:34 also calls at u školy (on the card).
 - passing_check: the EACH WAY and ONE WAY lines are the bent minutes above. 253 as before.
+
+## Thin places corrected
+
+Places with fewer buses than in reality (`registers/JMK/2026-12-22/thin_audit.md`), checked against the national export of 11 Dec 2026 (the same trips and minutes). The values here replace those above. 89 → 90 Simutrans lines, 127 → 128 buses; 87 lines unchanged.
+
+| Gap | Line | Change | Stretch | Real | Typed before → now | Buses |
+|---|---|---|---|---|---|---|
+| 37 | 231 | row out by Rozstání, křižovatka (road of the 16:43 and 17:43), 54 instead of 60 min, minute the same | Lipovec, kravín → Rozstání, křižovatka | 5 | 0 → 8 | 3 → 3 |
+| | 231 Rozstání, new | every 480, Blansko 14:43 and 18:43 through the village, 60 min, back empty | Lipovec → Rozstání, obchod | 2 | 8 → 2 | +1 |
+| | | | Kulířov → Studnice | 9 | 8 → 10 | |
+| – | 272 Slatina | also Velké Opatovice 15:01 and Slatina, U hasičárny 15:13 | Slatina, U hasičárny → Velké Opatovice | 4 | 2 → 3 | 1 → 1 |
+
+Only the road by the crossroads would take the village its two buses from Blansko (431 of the Prostějovsko sheet comes from Prostějov), so they are a line of their own.
+961: the sentence about licence 780961 gives what stands on the Prostějovsko sheet: 961 Benešov (every 240: Prostějov 14:45, 18:45, Boskovice 13:00, 17:00, back by Benešov and Buková, for the real 17:10) and 961 Boskovice (every 240: Prostějov 12:45, 16:45, Boskovice 15:00, 19:00, back by tábor Metra), two lines, together every two hours.
+
+Left, named on the page (To check): 272 at Slatina, U hasičárny from Letovice (the 11:39 and the 14:38), 245 at Lysice, škola on the way out, 250 at Boskovice, Komenského, 222 at Erbenova ZŠ, and the single trips under "Other roads" (157, 235, 251, 255, 257, 271, 273 to 276, 290, 301, 961). The fourth bus from U hasičárny left Letovice at 11:39.
+`oneway_check.py` 92 → 89 rows; the ones not named on the page left their first stop before 12:00 (231 11:43, 233 11:55, 250 11:52, 253 11:36 and 11:37, 257 11:17, 301 11:56) or are 124 of the Velkomeziříčsko sheet.
+`thin_both.py`: 222 and 253 as before. `simplify_check.py` against the published page: LIMIT 0, STOPS 0; its one LOST trip is the 15:39 to Lipovec, točna, whose nearest bus (15:43) now passes Lipovec without the loop at točna.
+`double_check.py` and `spacing_check.py`: no new row of this page.

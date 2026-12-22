@@ -836,7 +836,7 @@
     "Popice",
     "Pouzdřany, obecní úřad"
    ],
-   "note": "Hustopeče – Popice – Pouzdřany, one bus: Hustopeče 12:50, 14:10, 16:10, 17:15, Pouzdřany 13:10, 14:30, 16:30. No short interval fits; three round trips are typed as they run. The 17:15 and the trip Šakvice – Popice and back (14:06, 14:16) are off the pattern; their stops are on this line and on 543.",
+   "note": "Hustopeče – Popice – Pouzdřany, one bus, typed as it runs: Hustopeče 12:50, 14:10, 16:10 and 17:15, Pouzdřany 13:10, 14:30 and 16:30. The last way back, Pouzdřany 17:35, has no real bus. The trip Šakvice – Popice and back (14:06, 14:16) is not typed; its stops are on this line and on 543.",
    "sim": [
     {
      "name": "531",
@@ -848,7 +848,8 @@
        "at": [
         "12:50",
         "14:10",
-        "16:10"
+        "16:10",
+        "17:15"
        ]
       },
       {
@@ -857,7 +858,8 @@
        "at": [
         "13:10",
         "14:30",
-        "16:30"
+        "16:30",
+        "17:35"
        ],
        "lay": 2
       }
@@ -865,7 +867,7 @@
      "why": "Hustopeče – Pouzdřany, 18 minutes; back 19 minutes. The bus turns at Pouzdřany in 2 minutes, as in the timetable.",
      "window": [
       "12:30",
-      "17:00"
+      "18:00"
      ]
     }
    ]
@@ -876,7 +878,7 @@
     "Šakvice, železniční stanice",
     "Hustopeče, autobusové nádraží"
    ],
-   "note": "Šakvice – Hustopeče, hourly: Hustopeče :50, Šakvice :51, two buses. The bus that leaves Šakvice at 14:51 runs on at Hustopeče as 542 to Velké Pavlovice (15:13) and comes back as 542 (15:30); that hour is the Simutrans line 543 + 542, so 543 has six hourly slots each way (12:50 to 18:51); the 19:43 and 19:51 only run to the Šakvice railway station. The short trips to the Šakvice railway station are off the pattern.",
+   "note": "Šakvice – Hustopeče, hourly: Hustopeče :50, Šakvice :51, two buses. The bus that leaves Šakvice at 14:51 runs on at Hustopeče as 542 to Velké Pavlovice (15:13) and comes back as 542 (15:30); that hour is the Simutrans line 543 + 542, so 543 has the other seven each way. The short trip Šakvice – railway station 14:30 (back 14:38) is on 543 + 542 too, whose bus waits at Šakvice then.",
    "sim": [
     {
      "name": "543",
@@ -891,7 +893,8 @@
         "15:50",
         "16:50",
         "17:50",
-        "18:50"
+        "18:50",
+        "19:43"
        ],
        "window": [
         "14:30",
@@ -907,7 +910,8 @@
         "15:51",
         "16:51",
         "17:51",
-        "18:51"
+        "18:51",
+        "19:51"
        ],
        "window": [
         "15:00",
@@ -915,7 +919,7 @@
        ]
       }
      ],
-     "why": "Šakvice – Hustopeče, 15 minutes; back 16 to 24 minutes. Every hour 12:50 to 18:51 except the hour of 543 + 542: six departures from each end, as they run."
+     "why": "Šakvice – Hustopeče, 15 minutes; back 16 to 24 minutes. Seven departures from each end, without the hour of 543 + 542; the 19:43 and the 19:51 really end at the Šakvice railway station. Two buses."
     },
     {
      "name": "543 + 542",
@@ -929,6 +933,39 @@
        ],
        "only": [
         "13:50"
+       ]
+      },
+      {
+       "fr": "Šakvice, obecní úřad",
+       "to": "Šakvice, železniční stanice",
+       "at": [
+        "14:30"
+       ],
+       "stops": [
+        "Šakvice, obecní úřad",
+        "Šakvice, horní konec",
+        "Šakvice, železniční stanice"
+       ],
+       "rt": 6,
+       "only": [
+        "14:30"
+       ]
+      },
+      {
+       "fr": "Šakvice, železniční stanice",
+       "to": "Šakvice, obecní úřad",
+       "at": [
+        "14:38"
+       ],
+       "lay": 2,
+       "stops": [
+        "Šakvice, železniční stanice",
+        "Šakvice, horní konec",
+        "Šakvice, obecní úřad"
+       ],
+       "rt": 6,
+       "only": [
+        "14:38"
        ]
       },
       {
@@ -993,7 +1030,7 @@
        ]
       }
      ],
-     "why": "One bus: Hustopeče 13:50 to Šakvice as 543, 14:51 back to Hustopeče, on at 15:13 as 542 to Velké Pavlovice, 15:30 back to Hustopeče as 542. It changes number at Hustopeče and waits there 6 minutes. Through bus: linked in the IDS JMK vehicle blocks of 28 Sep 2026; the same trips run on 15 Dec 2026.",
+     "why": "One bus: Hustopeče 13:50 to Šakvice as 543, 14:30 to the Šakvice railway station and 14:38 back, 14:51 back to Hustopeče, on at 15:13 as 542 to Velké Pavlovice, 15:30 back to Hustopeče as 542. It changes number at Hustopeče and waits there 6 minutes. Through bus: linked in the IDS JMK vehicle blocks of 28 Sep 2026; the same trips run on 15 Dec 2026.",
      "window": [
       "13:30",
       "16:00"
@@ -1008,28 +1045,74 @@
     "Velké Pavlovice, autobusové nádraží",
     "Hustopeče, autobusové nádraží"
    ],
-   "note": "Břeclav – Moravský Žižkov – Velké Bílovice – Velké Pavlovice – Hustopeče, hourly: Břeclav :14, Hustopeče :53, three buses. In two hours the bus runs on beyond the bus station to Gumotex: Hustopeče 12:43 (the hourly slot is 12:53) and from Gumotex 14:16, past the bus station about 14:24 (slot 14:14); Gumotex, BORS and Pohansko are on the town lines, so these are counted on the hourly slots, 10 minutes off. Off the pattern: Břeclav 14:44 and 15:44 (to Velké Pavlovice), 13:44 (to Velké Bílovice), Hustopeče 14:23. Short trips Hustopeče – Velké Pavlovice (Hustopeče 13:13 and 16:13, back 13:30 and 16:30) are their own line; the 15:13 and 15:30 are the 543 bus (card 543), the 14:30 from Velké Pavlovice is off the pattern. Approximate: typed slots with no real bus 13:00-19:00: autobusové nádraží 14:14. Typed exactly (13:00-19:00) it would need 5 buses.",
+   "note": "Břeclav – Moravský Žižkov – Velké Bílovice – Velké Pavlovice – Hustopeče. The real buses leave Břeclav at :14 every hour (14:24 instead of 14:14) and also at 13:44 (to Velké Bílovice, back 14:11), 14:44 and 15:44 (to Velké Pavlovice), Hustopeče at :53 (12:43 instead of 12:53) and also at 14:23. Two of them run on beyond the bus station: Hustopeče 12:43 to Gumotex and the Břeclav 14:24 from Gumotex (14:16); Gumotex, BORS and Pohansko are on the town lines. Simplified: every 45, three buses. Short trips Hustopeče – Velké Pavlovice (Hustopeče 13:13 and 16:13, back 13:30 and 16:30) are their own line; the 15:13 and 15:30 are the 543 bus (card 543), the 14:30 from Velké Pavlovice is on the road of 542.",
    "sim": [
     {
      "name": "542",
-     "every": 60,
+     "every": 45,
      "legs": [
       {
        "fr": "Břeclav, autobusové nádraží",
        "to": "Hustopeče, autobusové nádraží",
        "at": [
-        14
-       ]
+        "12:14"
+       ],
+       "stops": [
+        "Břeclav, autobusové nádraží",
+        "Břeclav, náměstí TGM městský úřad",
+        "Břeclav, cukrovar",
+        "Břeclav, Stará Břeclav, Skopalíkova",
+        "Břeclav, Stará Břeclav, křižovatka Ladná",
+        "Moravský Žižkov, Prechov dvůr",
+        "Moravský Žižkov, Benátky",
+        "Moravský Žižkov, křižovatka",
+        "Moravský Žižkov, Bílovská",
+        "Velké Bílovice, na konci",
+        "Velké Bílovice, kovárna",
+        "Velké Bílovice, autobusové nádraží",
+        "Velké Bílovice, Svárov",
+        "Rakvice, Trkmanský dvůr",
+        "Velké Pavlovice, autobusové nádraží",
+        "Zaječí, rozcestí 1.0",
+        "Starovičky",
+        "Starovičky, průmyslová zóna",
+        "Hustopeče, strojírny",
+        "Hustopeče, autobusové nádraží"
+       ],
+       "rt": 56
       },
       {
        "fr": "Hustopeče, autobusové nádraží",
        "to": "Břeclav, autobusové nádraží",
        "at": [
-        53
-       ]
+        "14:53"
+       ],
+       "stops": [
+        "Hustopeče, autobusové nádraží",
+        "Hustopeče, strojírny",
+        "Starovičky, průmyslová zóna",
+        "Starovičky",
+        "Zaječí, rozcestí 1.0",
+        "Velké Pavlovice, autobusové nádraží",
+        "Rakvice, Trkmanský dvůr",
+        "Velké Bílovice, Svárov",
+        "Velké Bílovice, autobusové nádraží",
+        "Velké Bílovice, kovárna",
+        "Velké Bílovice, na konci",
+        "Moravský Žižkov, Bílovská",
+        "Moravský Žižkov, křižovatka",
+        "Moravský Žižkov, Benátky",
+        "Moravský Žižkov, Prechov dvůr",
+        "Břeclav, Stará Břeclav, křižovatka Ladná",
+        "Břeclav, Stará Břeclav, Skopalíkova",
+        "Břeclav, cukrovar",
+        "Břeclav, náměstí TGM městský úřad",
+        "Břeclav, autobusové nádraží"
+       ],
+       "rt": 53
       }
      ],
-     "why": "Břeclav – Hustopeče, 56 minutes; back 53 minutes."
+     "why": "Every 45: Břeclav 12:14, 12:59, 13:44, 14:29 and so on – Hustopeče, 56 minutes; Hustopeče 12:38, 13:23, 14:08, 14:53 and so on back, 53 minutes. Three buses."
     },
     {
      "name": "542 Velké Pavlovice",
@@ -1099,49 +1182,135 @@
     "Strachotín",
     "Hustopeče, autobusové nádraží"
    ],
-   "note": "Mikulov – Dolní Dunajovice – Perná – Dolní Věstonice – Strachotín – Hustopeče, eight each way as they run: Hustopeče :01 and 14:31, Mikulov 12:07, 13:27, 14:27 and :12 from 14:12 (at Mikulov 8 arrive and 8 leave, 12:00-19:00: the 13:27 comes back as the Hustopeče 14:31). Every 60 is too few at Mikulov (four real departures in the model hours against two slots), so the line is typed as it runs. Dolní Dunajovice, Jednota is on the row towards Mikulov (16:01, 18:01).",
+   "note": "Mikulov – Dolní Dunajovice – Perná – Dolní Věstonice – Strachotín – Hustopeče, nine buses each way: Hustopeče :01 from 12:01 to 19:01 and 14:31, Mikulov :12 from 14:12 to 19:11, and 12:07, 13:27 and 14:27. Dolní Dunajovice, Jednota has three buses each way (Hustopeče 14:31, 16:01 and 18:01, Mikulov 12:07, 13:27 and 14:27). Simplified: 540 every 60, by Jednota on the way to Mikulov, and 540 Jednota every 120, by Jednota both ways.",
    "sim": [
     {
      "name": "540",
-     "every": 480,
+     "every": 60,
      "legs": [
       {
        "fr": "Hustopeče, autobusové nádraží",
        "to": "Mikulov, železniční stanice",
        "at": [
-        "12:01",
-        "13:01",
-        "14:01",
-        "14:31",
-        "15:01",
-        "16:01",
-        "17:01",
-        "18:01"
+        1
        ],
-       "stops_via": [
-        "Dolní Dunajovice, Jednota"
-       ]
+       "stops": [
+        "Hustopeče, autobusové nádraží",
+        "Hustopeče, Nádražní",
+        "Hustopeče, Mostárna",
+        "Šakvice, železniční stanice",
+        "Hustopeče, plnírna",
+        "Popice, rozcestí 1.0",
+        "Strachotín",
+        "Dolní Věstonice",
+        "Horní Věstonice",
+        "Perná, samota",
+        "Perná",
+        "Dolní Dunajovice, rozcestí",
+        "Dolní Dunajovice, Jednota",
+        "Dolní Dunajovice, rozcestí",
+        "Bavory",
+        "Mikulov, Brněnská",
+        "Mikulov, 22. dubna",
+        "Mikulov, u parku",
+        "Mikulov, železniční stanice"
+       ],
+       "rt": 52
       },
       {
        "fr": "Mikulov, železniční stanice",
        "to": "Hustopeče, autobusové nádraží",
        "at": [
-        "12:07",
-        "13:27",
-        "14:12",
-        "14:27",
-        "15:12",
-        "16:12",
-        "17:12",
-        "18:12"
-       ]
+        12
+       ],
+       "stops": [
+        "Mikulov, železniční stanice",
+        "Mikulov, u parku",
+        "Mikulov, Brněnská",
+        "Bavory",
+        "Bavory, rozcestí",
+        "Dolní Dunajovice, rozcestí",
+        "Perná",
+        "Perná, samota",
+        "Horní Věstonice",
+        "Dolní Věstonice",
+        "Strachotín",
+        "Popice, rozcestí 1.0",
+        "Hustopeče, plnírna",
+        "Šakvice, železniční stanice",
+        "Hustopeče, Mostárna",
+        "Hustopeče, Nádražní",
+        "Hustopeče, autobusové nádraží"
+       ],
+       "rt": 46
       }
      ],
-     "why": "Hustopeče – Mikulov, 47 to 52 minutes; back 46 to 56 minutes. Eight each way as they run.",
-     "window": [
-      "12:00",
-      "19:00"
-     ]
+     "why": "Every 60: Hustopeče :01 – Dolní Dunajovice, Jednota – Mikulov, 52 minutes; Mikulov :12 back by the straight road, 46 minutes. Two buses."
+    },
+    {
+     "name": "540 Jednota",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Hustopeče, autobusové nádraží",
+       "to": "Mikulov, železniční stanice",
+       "at": [
+        "14:31"
+       ],
+       "stops": [
+        "Hustopeče, autobusové nádraží",
+        "Hustopeče, Nádražní",
+        "Hustopeče, Mostárna",
+        "Šakvice, železniční stanice",
+        "Hustopeče, plnírna",
+        "Popice, rozcestí 1.0",
+        "Strachotín",
+        "Dolní Věstonice",
+        "Horní Věstonice",
+        "Perná, samota",
+        "Perná",
+        "Dolní Dunajovice, rozcestí",
+        "Dolní Dunajovice, Jednota",
+        "Dolní Dunajovice, rozcestí",
+        "Bavory",
+        "Mikulov, Brněnská",
+        "Mikulov, 22. dubna",
+        "Mikulov, u parku",
+        "Mikulov, železniční stanice"
+       ],
+       "rt": 52
+      },
+      {
+       "fr": "Mikulov, železniční stanice",
+       "to": "Hustopeče, autobusové nádraží",
+       "at": [
+        "13:27"
+       ],
+       "stops": [
+        "Mikulov, železniční stanice",
+        "Mikulov, u parku",
+        "Mikulov, Brněnská",
+        "Bavory",
+        "Bavory, rozcestí",
+        "Dolní Dunajovice, rozcestí",
+        "Dolní Dunajovice, Jednota",
+        "Dolní Dunajovice, rozcestí",
+        "Perná",
+        "Perná, samota",
+        "Horní Věstonice",
+        "Dolní Věstonice",
+        "Strachotín",
+        "Popice, rozcestí 1.0",
+        "Hustopeče, plnírna",
+        "Šakvice, železniční stanice",
+        "Hustopeče, Mostárna",
+        "Hustopeče, Nádražní",
+        "Hustopeče, autobusové nádraží"
+       ],
+       "rt": 51
+      }
+     ],
+     "why": "Every 120: Hustopeče :31 in even hours – Dolní Dunajovice, Jednota – Mikulov, 52 minutes; Mikulov :27 in odd hours back the same way, 51 minutes. One bus."
     }
    ]
   },
@@ -1234,7 +1403,7 @@
     "Milovice, restaurace",
     "Mikulov, železniční stanice"
    ],
-   "note": "Velké Pavlovice – Zaječí – Rakvice – Přítluky, Nové Mlýny – Milovice (– Mikulov), hourly: Velké Pavlovice :04, Milovice :22. Through Mikulov only single trips: Velké Pavlovice 12:04 to Mikulov and back 13:08 (both on the hourly slots), Hustopeče 14:03 to Mikulov and the 14:55 back (off the pattern). The 14:25 from Mikulov runs on at Milovice as 570, then as 555 and 159 (card 570: 550 + 570 + 555 + 159); that line covers the Mikulov stops. The short trips to Rakvice (14:01, 18:04, back 14:23) are off the pattern. Approximate: typed slots with no real bus 13:00-19:00: autobusové nádraží 14:04, autobusové nádraží 18:04. Typed exactly it would not balance (4 out, 6 back real departures 13:00-19:00), so the interval stays.",
+   "note": "Velké Pavlovice – Zaječí – Rakvice – Přítluky, Nové Mlýny – Milovice (– Mikulov), hourly: Velké Pavlovice :04, Milovice :22. Two buses go on to Mikulov by the straight road (Velké Pavlovice 12:04 and Hustopeče 14:03) and two come from there (13:08 and 14:55): a line of its own, 550 Mikulov, which also calls at Zaječí, škola, as the real 12:04, 13:04 and 14:03 do. The 14:25 from Mikulov runs on at Milovice as 570, then as 555 and 159 (card 570: 550 + 570 + 555 + 159). The short trips to Rakvice (14:01, 18:04, back 14:23) are on the road of the line. Approximate: typed slots with no real bus 13:00-19:00: autobusové nádraží 14:04, autobusové nádraží 18:04.",
    "sim": [
     {
      "name": "550",
@@ -1259,6 +1428,87 @@
       }
      ],
      "why": "Velké Pavlovice – Milovice, 32 minutes; back round Rakvice, 33 minutes."
+    },
+    {
+     "name": "550 Mikulov",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Hustopeče, autobusové nádraží",
+       "to": "Mikulov, železniční stanice",
+       "at": [
+        "14:03"
+       ],
+       "stops": [
+        "Hustopeče, autobusové nádraží",
+        "Hustopeče, strojírny",
+        "Starovičky",
+        "Zaječí, za nádražím",
+        "Zaječí, železniční stanice",
+        "Zaječí, MŠ",
+        "Zaječí, škola",
+        "Zaječí, restaurace",
+        "Přítluky, rozcestí 2.0",
+        "Přítluky, pod věží",
+        "Přítluky, rozcestí 2.0",
+        "Přítluky, Nové Mlýny, obalovna",
+        "Přítluky, Nové Mlýny, Jednota",
+        "Milovice, restaurace",
+        "Mikulov, v lese",
+        "Mikulov, Bezručova",
+        "Mikulov, Hliniště",
+        "Mikulov, Gagarinova",
+        "Mikulov, 22. dubna",
+        "Mikulov, u parku",
+        "Mikulov, železniční stanice"
+       ],
+       "rt": 51
+      },
+      {
+       "fr": "Mikulov, železniční stanice",
+       "to": "Velké Pavlovice, autobusové nádraží",
+       "at": [
+        "14:56"
+       ],
+       "rt": 50,
+       "stops": [
+        "Mikulov, železniční stanice",
+        "Mikulov, u parku",
+        "Mikulov, u pošty",
+        "Mikulov, Pavlovská",
+        "Mikulov, Bezručova",
+        "Mikulov, v lese",
+        "Milovice, restaurace",
+        "Přítluky, Nové Mlýny, Jednota",
+        "Přítluky, Nové Mlýny, obalovna",
+        "Přítluky, rozcestí 2.0",
+        "Přítluky, pod věží",
+        "Rakvice, škola",
+        "Rakvice, kostel",
+        "Rakvice, škola",
+        "Přítluky, pod věží",
+        "Přítluky, rozcestí 2.0",
+        "Zaječí, restaurace",
+        "Zaječí, MŠ",
+        "Zaječí, železniční stanice",
+        "Zaječí, za nádražím",
+        "Zaječí, rozcestí 1.0",
+        "Velké Pavlovice, autobusové nádraží"
+       ]
+      },
+      {
+       "fr": "Velké Pavlovice, autobusové nádraží",
+       "to": "Hustopeče, autobusové nádraží",
+       "stops": [
+        "Velké Pavlovice, autobusové nádraží",
+        "Hustopeče, autobusové nádraží"
+       ],
+       "rt": 13,
+       "note": "empty, no stops on the way",
+       "untimed": true
+      }
+     ],
+     "why": "Every 120: Hustopeče :03 in even hours – Starovičky – Zaječí, škola – Nové Mlýny – Milovice – Mikulov, 51 minutes; Mikulov :56 in even hours (the real 14:55, which waits 10 minutes at Milovice) – Milovice – Rakvice – Zaječí – Velké Pavlovice, 50 minutes, then without passengers to Hustopeče. One bus."
     }
    ],
    "anchor": "16:00"
@@ -1271,7 +1521,7 @@
     "Brumovice, železniční stanice",
     "Klobouky u Brna, náměstí"
    ],
-   "note": "Velké Pavlovice – Němčičky – Bořetice – Vrbice – Kobylí – Brumovice – Klobouky u Brna, hourly: Velké Pavlovice :08, Klobouky :05. Through buses: Klobouky 15:35 and 16:35 to Kobylí are the 109 buses from Brno (card 109: 109 + 551); Kobylí 13:48 to Velké Pavlovice and 13:58 back are a 662 bus from Kyjov (card 662: 662 + 551). The 12:30 Velké Pavlovice – Kobylí is off the pattern.",
+   "note": "Velké Pavlovice – Němčičky – Bořetice – Vrbice – Kobylí – Brumovice – Klobouky u Brna, hourly: Velké Pavlovice :08, Klobouky :05. Through buses: Klobouky 15:35 and 16:35 to Kobylí are the 109 buses from Brno (card 109: 109 + 551); Kobylí 13:48 to Velké Pavlovice and 13:58 back are a 662 bus from Kyjov (card 662: 662 + 551). The 12:30 Velké Pavlovice – Kobylí is not typed. In school time eight more buses of 542, 550 and 551 call at Velké Pavlovice, gymnázium, two minutes from the bus station; here only 662 + 551 does.",
    "sim": [
     {
      "name": "551",
@@ -1304,7 +1554,7 @@
     "Lednice, autobusové nádraží",
     "Břeclav, autobusové nádraží"
    ],
-   "note": "Mikulov – Klentnice – Perná – Horní and Dolní Věstonice – Pavlov – Milovice – Bulhary – Lednice – Břeclav, hourly: Břeclav :07 to :10, Mikulov :33, three buses. Through buses at Lednice: Břeclav 12:40 on as 555 to Hlohovec and back 13:48 as 555, on at 14:00 as 570 to Břeclav (570 + 555 Hlohovec); Gumotex 14:30 on as 555 to Valtice (570 + 555 Valtice); Milovice 14:41 to Lednice, the 550 bus from Mikulov, on as 555 and 159 (550 + 570 + 555 + 159). Off the pattern: Břeclav 14:47 (by Pavlov, R. Gajdoše) and 18:10 (to Milovice), Mikulov 12:23 (to Gumotex), Lednice 11:30 and 15:00 to Břeclav, and Gumotex 14:20 to Dolní Věstonice with the 15:25 back by Pavlov and Bulhary (stops on the line). Approximate: typed slots with no real bus 13:00-19:00: autobusové nádraží 18:07, železniční stanice 13:33, železniční stanice 18:33. Typed exactly it would not balance (6 out, 5 back real departures 13:00-19:00), so the interval stays.",
+   "note": "Mikulov – Klentnice – Perná – Horní and Dolní Věstonice – Pavlov – Milovice – Bulhary – Lednice – Břeclav, hourly: Břeclav :07 to :10, Mikulov :33, three buses. Through buses at Lednice: Břeclav 12:40 on as 555 to Hlohovec and back 13:48 as 555, on at 14:00 as 570 to Břeclav (570 + 555 Hlohovec); Gumotex 14:30 on as 555 to Valtice (570 + 555 Valtice); Milovice 14:41 to Lednice, the 550 bus from Mikulov, on as 555 and 159 (550 + 570 + 555 + 159). Gumotex 14:20 to Dolní Věstonice and its 15:25 back are a line of their own, 570 Dolní Věstonice; it also stands for the Břeclav 14:47 (by Pavlov, R. Gajdoše) and for the three buses that call at Lednice, Nejdek on the way to Břeclav (13:14, 14:24, 15:54). Not on their minute: Mikulov 12:23 (to Gumotex) and Lednice 15:00 to Břeclav; the Břeclav 18:10 ends at Milovice. Approximate: typed slots with no real bus 13:00-19:00: autobusové nádraží 18:07, železniční stanice 13:33, železniční stanice 18:33.",
    "sim": [
     {
      "name": "570",
@@ -1329,6 +1579,82 @@
       }
      ],
      "why": "Břeclav – Mikulov through Lednice, Nejdek, 79 minutes; back 75 minutes."
+    },
+    {
+     "name": "570 Dolní Věstonice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Břeclav, Gumotex",
+       "to": "Dolní Věstonice",
+       "at": [
+        "14:20"
+       ],
+       "stops": [
+        "Břeclav, Gumotex",
+        "Břeclav, autobusové nádraží",
+        "Břeclav, 1.máje",
+        "Břeclav, Poštorná, Lesní",
+        "Břeclav, Poštorná, kostel",
+        "Břeclav, Poštorná, Hlavní na konci",
+        "Břeclav, Charvátská Nová Ves, Lednická",
+        "Lednice, Apollo",
+        "Lednice, škola",
+        "Lednice, autobusové nádraží",
+        "Lednice, hospodářské družstvo",
+        "Lednice, skleníky",
+        "Lednice, Nejdek",
+        "Lednice, Nejdek, rozcestí 1.0",
+        "Bulhary, cihelna",
+        "Bulhary, školka",
+        "Bulhary, střed",
+        "Bulhary, u sadu",
+        "Milovice, hájenka",
+        "Milovice, restaurace",
+        "Pavlov",
+        "Pavlov, rozcestí 1.0",
+        "Dolní Věstonice"
+       ],
+       "rt": 58
+      },
+      {
+       "fr": "Dolní Věstonice",
+       "to": "Břeclav, Gumotex",
+       "at": [
+        "15:25"
+       ],
+       "core_to": "Břeclav, autobusové nádraží",
+       "stops": [
+        "Dolní Věstonice",
+        "Pavlov, rozcestí 1.0",
+        "Pavlov",
+        "Milovice, restaurace",
+        "Milovice, hájenka",
+        "Bulhary, u sadu",
+        "Bulhary, střed",
+        "Bulhary, školka",
+        "Bulhary, cihelna",
+        "Lednice, Nejdek",
+        "Lednice, Nejdek, rozcestí 1.0",
+        "Lednice, skleníky",
+        "Lednice, hospodářské družstvo",
+        "Lednice, autobusové nádraží",
+        "Lednice, škola",
+        "Lednice, Apollo",
+        "Břeclav, Charvátská Nová Ves, Lednická",
+        "Břeclav, Poštorná, Hlavní na konci",
+        "Břeclav, Poštorná, kostel",
+        "Břeclav, Poštorná, Lesní",
+        "Břeclav, náměstí TGM kostel",
+        "Břeclav, autobusové nádraží",
+        "Břeclav, BORS",
+        "Břeclav, Pohansko rozcestí",
+        "Břeclav, Gumotex"
+       ],
+       "rt": 52
+      }
+     ],
+     "why": "Every 120: Gumotex :20 in even hours – Břeclav – Lednice, Nejdek – Pavlov – Dolní Věstonice, 58 minutes; Dolní Věstonice :25 in odd hours back the same way to Gumotex, 52 minutes. One bus."
     },
     {
      "name": "570 + 555 Hlohovec",
@@ -1758,17 +2084,17 @@
     "Sedlec, pošta",
     "Valtice, autobusová stanice"
    ],
-   "note": "Mikulov – Sedlec – Valtice, about hourly: Mikulov :10 (12:10 to 17:10, 13:12), Valtice 13:11, 14:11, 15:17, 16:03, 16:50 and 18:18. In Mikulov the buses go round the town, some by G-centrum and the supermarket, some by Hliniště and Gagarinova; the rows take both. Mikulov 12:49 runs on at Valtice as 571 to Břeclav: on its own Simutrans line, 585 + 571. Mikulov 18:10 to Žižkova and back is on the road of the line. Simplified: every 60.",
+   "note": "Mikulov – Sedlec – Valtice, about hourly: Mikulov :10 (12:10 to 17:10, 13:12), Valtice 13:11, 14:11, 15:17, 16:03, 16:50 and 18:18. In Mikulov the buses go round the town, some by G-centrum and the supermarket, some by Hliniště and Gagarinova; the rows take both. Mikulov 12:49 runs on at Valtice as 571 to Břeclav: on its own Simutrans line, 585 + 571. Mikulov 18:10 to Žižkova and back is on the road of the line. Simplified: two lines every 120, together every hour. They differ only on the way back: 585 by Hliniště and Gagarinova (as the 13:11, 15:17, 16:50 and 18:18), 585 Pod Kozím hrádkem by that stop (as the 14:11, 16:03 and 18:21).",
    "sim": [
     {
      "name": "585",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Mikulov, železniční stanice",
        "to": "Valtice, autobusová stanice",
        "at": [
-        10
+        "12:10"
        ],
        "skip": [
         "12:49"
@@ -1800,7 +2126,7 @@
        "fr": "Valtice, autobusová stanice",
        "to": "Mikulov, železniční stanice",
        "at": [
-        11
+        "13:11"
        ],
        "stops": [
         "Valtice, autobusová stanice",
@@ -1823,7 +2149,73 @@
        "rt": 35
       }
      ],
-     "why": "Every 60: Mikulov :10 – G-centrum – Sedlec – Valtice, 42 minutes; Valtice :11 back by Hliniště, 35 minutes. Two buses."
+     "why": "Every 120: Mikulov :10 in even hours – G-centrum – Sedlec – Valtice, 42 minutes; Valtice :11 in odd hours back by Hliniště, 35 minutes. One bus."
+    },
+    {
+     "name": "585 Pod Kozím hrádkem",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Mikulov, železniční stanice",
+       "to": "Valtice, autobusová stanice",
+       "at": [
+        "13:10"
+       ],
+       "skip": [
+        "12:49"
+       ],
+       "stops": [
+        "Mikulov, železniční stanice",
+        "Mikulov, G-centrum",
+        "Mikulov, supermarket",
+        "Mikulov, u parku",
+        "Mikulov, poliklinika",
+        "Mikulov, u pošty",
+        "Mikulov, Pavlovská",
+        "Mikulov, Bezručova",
+        "Mikulov, Žižkova",
+        "Mikulov, Dukelská",
+        "Mikulov, Pavlovská",
+        "Mikulov, Pod Kozím hrádkem",
+        "Mikulov, 22. dubna",
+        "Mikulov, Valtická",
+        "Mikulov, Mušlov, rozcestí",
+        "Sedlec, pošta",
+        "Sedlec, sídliště",
+        "Valtice, bažantnice",
+        "Valtice, autobusová stanice"
+       ],
+       "rt": 42
+      },
+      {
+       "fr": "Valtice, autobusová stanice",
+       "to": "Mikulov, železniční stanice",
+       "at": [
+        "14:11"
+       ],
+       "stops": [
+        "Valtice, autobusová stanice",
+        "Valtice, bažantnice",
+        "Sedlec, sídliště",
+        "Sedlec, pošta",
+        "Mikulov, Mušlov, rozcestí",
+        "Mikulov, Valtická",
+        "Mikulov, poliklinika",
+        "Mikulov, u pošty",
+        "Mikulov, Pavlovská",
+        "Mikulov, Bezručova",
+        "Mikulov, Žižkova",
+        "Mikulov, Dukelská",
+        "Mikulov, Pavlovská",
+        "Mikulov, Pod Kozím hrádkem",
+        "Mikulov, 22. dubna",
+        "Mikulov, u parku",
+        "Mikulov, železniční stanice"
+       ],
+       "rt": 36
+      }
+     ],
+     "why": "Every 120: Mikulov :10 in odd hours – G-centrum – Sedlec – Valtice, 42 minutes; Valtice :11 in even hours back by Pod Kozím hrádkem, 36 minutes. One bus."
     },
     {
      "name": "585 + 571",
@@ -2059,7 +2451,7 @@
     "Drnholec",
     "Hrušovany nad Jevišovkou, lékárna"
    ],
-   "note": "Mikulov – Březí – Novosedly – Drnholec – Hrušovany nad Jevišovkou, two buses with no repeating minute: Mikulov 14:12, 15:07, 17:17, 18:07, Hrušovany 12:51, 15:08, 16:01, 18:11, four round trips as they run (the 15:08 starts at Lidická VÚPP). Off the pattern: the Jevišovka round 13:07 / 13:48. Drnholec 19:45 – Nový Přerov is the bus of 530 from Vranovice running on; 530 runs every hour on the Brno-venkov sheet, so the two stay apart, and this line has no bus at Drnholec then: the trip is a line of its own, 174 19:45.",
+   "note": "Mikulov – Březí – Novosedly – Drnholec – Hrušovany nad Jevišovkou, two buses with no repeating minute: Mikulov 13:07, 14:12, 15:07, 17:17 and 18:07, Hrušovany 12:51, 15:08, 16:01 and 18:11 as they run (the 15:08 starts at Lidická VÚPP). The 13:07 really turns at Jevišovka (back 13:48); here it runs on to Hrušovany and leaves there at 14:01. Drnholec 19:45 – Nový Přerov is the bus of 530 from Vranovice running on; 530 runs every hour on the Brno-venkov sheet, so the two stay apart, and this line has no bus at Drnholec then: the trip is a line of its own, 174 19:45.",
    "sim": [
     {
      "name": "174",
@@ -2069,6 +2461,7 @@
        "fr": "Mikulov, železniční stanice",
        "to": "Hrušovany nad Jevišovkou, lékárna",
        "at": [
+        "13:07",
         "14:12",
         "15:07",
         "17:17",
@@ -2082,6 +2475,7 @@
        "knot": "Hrušovany nad Jevišovkou, Lidická VÚPP",
        "knot_at": [
         "12:53",
+        "14:03",
         "15:08",
         "16:03",
         "18:13"
@@ -2704,7 +3098,7 @@
     "Násedlovice, mlýn",
     "Čejč, náměstí"
    ],
-   "note": "Ždánice – Archlebov – Žarošice – Násedlovice – Karlín – Čejč. Between Ždánice and Násedlovice about every half hour: one bus an hour goes on to Čejč (past Násedlovice at :43, from Čejč :58), the other turns at Násedlovice, mlýn (Ždánice 13:20, 14:45, 15:45, 16:50, 17:50, 18:20 and 19:20, Násedlovice 14:16, 15:46, 16:46, 17:46 and 18:16). The 16:10 from Ždánice ends at Násedlovice and another bus goes on at 16:43 to Čejč: here it is one trip. Through buses: Ždánice 14:15 to Čejč runs on as 109 to Hodonín (655 + 109); Násedlovice 16:46 to Žarošice runs on as 660 to Kyjov (655 + 660). The short trips Násedlovice – Žarošice (12:16, back 12:32) and Čejč – Karlín (13:43, back 13:52) are on the road of the line. Simplified: Čejč every 60 and Násedlovice every 120, which with the through buses is as many as the real ones.",
+   "note": "Ždánice – Archlebov – Žarošice – Násedlovice – Karlín – Čejč. Between Ždánice and Násedlovice about every half hour: one bus an hour goes on to Čejč (past Násedlovice at :43, from Čejč :58), the other turns at Násedlovice, mlýn (Ždánice 13:20, 14:45 and 15:45 by Dražůvky, 16:50, 17:50, 18:20 and 19:20, Násedlovice 14:16, 15:46, 16:46, 17:46 and 18:16). The 16:10 from Ždánice ends at Násedlovice and another bus goes on at 16:43 to Čejč: here it is one trip. Through buses: Ždánice 14:15 to Čejč runs on as 109 to Hodonín (655 + 109); Násedlovice 16:46 to Žarošice runs on as 660 to Kyjov (655 + 660). The short trips Násedlovice – Žarošice (12:16, back 12:32) and Čejč – Karlín (13:43, back 13:52) are on the road of the line. Simplified: Čejč every 60 and Násedlovice every 120, which with the through buses is as many as the real ones.",
    "sim": [
     {
      "name": "655",
@@ -2767,6 +3161,8 @@
        "stops": [
         "Ždánice",
         "Ždánice, Šroubárna",
+        "Dražůvky, rozcestí",
+        "Dražůvky",
         "Archlebov",
         "Žarošice",
         "Žarošice, za školou",
@@ -2776,7 +3172,7 @@
         "Násedlovice, u hřiště",
         "Násedlovice, mlýn"
        ],
-       "rt": 23
+       "rt": 28
       },
       {
        "fr": "Násedlovice, mlýn",
@@ -2801,7 +3197,7 @@
        "rt": 22
       }
      ],
-     "why": "Every 120: Ždánice :45 in odd hours – Žarošice – Násedlovice, mlýn, 23 minutes; Násedlovice :46 in even hours back, 22 minutes. One bus."
+     "why": "Every 120: Ždánice :45 in odd hours – Dražůvky – Žarošice, za školou – Násedlovice, mlýn, 28 minutes; Násedlovice :46 in even hours back by the straight road, 22 minutes. One bus."
     },
     {
      "name": "655 + 109",
@@ -2945,7 +3341,7 @@
     "Uhřice, dolní zastávka",
     "Dambořice"
    ],
-   "note": "Kyjov – Sobůlky – Dražůvky – Žarošice – Uhřice – Dambořice, about hourly: Kyjov 12:06, 13:06, 14:06, 14:46, 15:56, 17:26 and 18:41, Dambořice :07 from 13:07 to 16:07, 12:37 and 18:07. Short trips to Dražůvky (14:31, back 14:54) and Uhřice (16:51, back 17:26) are on the road of the line. Through buses at Žarošice: Kyjov 15:11 runs on at 15:42 as 106 to Brno, and Brno 17:12 as 106 runs on at 18:00 as 660 to Kyjov: one bus, 660 + 106. The 655 bus from Násedlovice runs on at 16:57 as 660 to Kyjov (card 655). Simplified: every 60. The 14:46 from Kyjov goes by Žarošice, škola and Zdravá Voda, osada.",
+   "note": "Kyjov – Sobůlky – Dražůvky – Žarošice – Uhřice – Dambořice, about hourly: Kyjov 12:06, 13:06, 14:06, 14:46, 15:56, 17:26 and 18:41, Dambořice :07 from 13:07 to 16:07, 12:37 and 18:07. Short trips to Dražůvky (14:31, back 14:54) and Uhřice (16:51, back 17:26) are on the road of the line. Here every bus goes in to Dražůvky, as the real 14:31, 15:11 and 18:41 from Kyjov and 12:37, 14:54 and 18:00 to Kyjov do. Through buses at Žarošice: Kyjov 15:11 runs on at 15:42 as 106 to Brno, and Brno 17:12 as 106 runs on at 18:00 as 660 to Kyjov: one bus, 660 + 106. The 655 bus from Násedlovice runs on at 16:57 as 660 to Kyjov (card 655). Simplified: every 60. The 14:46 from Kyjov goes round by Zdravá Voda, osada. The 12:06, 13:06 and 14:06 call at Žarošice, za školou, one minute from škola.",
    "sim": [
     {
      "name": "660",
@@ -2957,6 +3353,7 @@
        "at": [
         6
        ],
+       "rt": 48,
        "stops": [
         "Kyjov, autobusová stanice",
         "Kyjov, nemocnice",
@@ -2965,9 +3362,10 @@
         "Sobůlky, hřbitov",
         "Věteřov",
         "Dražůvky, rozcestí",
+        "Dražůvky",
         "Archlebov",
         "Žarošice",
-        "Žarošice, za školou",
+        "Žarošice, škola",
         "Žarošice, Silničná, rozcestí Uhřice",
         "Uhřice, horní zastávka",
         "Uhřice, dolní zastávka",
@@ -2976,8 +3374,7 @@
         "Dambořice, Loučka",
         "Dambořice, u pomníku",
         "Dambořice"
-       ],
-       "rt": 46
+       ]
       },
       {
        "fr": "Dambořice",
@@ -2997,6 +3394,7 @@
         "Žarošice, škola",
         "Žarošice",
         "Archlebov",
+        "Dražůvky",
         "Dražůvky, rozcestí",
         "Věteřov",
         "Sobůlky",
@@ -3004,10 +3402,10 @@
         "Kyjov, nemocnice",
         "Kyjov, autobusová stanice"
        ],
-       "rt": 46
+       "rt": 48
       }
      ],
-     "why": "Every 60: Kyjov :06 – Žarošice – Dambořice, 46 minutes; Dambořice :07 back, 46 minutes. Two buses."
+     "why": "Every 60: Kyjov :06 – Dražůvky – Žarošice, škola – Dambořice, 48 minutes; Dambořice :07 back the same way, 48 minutes. Two buses."
     },
     {
      "name": "660 + 106",
@@ -3131,8 +3529,68 @@
     "Želetice",
     "Násedlovice"
    ],
-   "note": "Kyjov – Strážovice – Stavěšice – Nenkovice – Želetice – Násedlovice. Kyjov 14:27, 15:27, 18:27, Násedlovice 13:01 only. Every stop is on 106 or 655, so it has no Simutrans line of its own.",
-   "sim": []
+   "note": "Kyjov – Strážovice – Stavěšice – Nenkovice – Želetice – Násedlovice, typed as it runs: Kyjov 14:27, 15:27 and 18:27, Násedlovice 13:01. No other line has the road Želetice – Násedlovice. The two buses of the 14:27 and 15:27 come back at 15:01 and 16:01, when no 661 runs (from Nenkovice on, 106 does).",
+   "sim": [
+    {
+     "name": "661",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kyjov, autobusová stanice",
+       "to": "Násedlovice",
+       "at": [
+        "14:27",
+        "15:27",
+        "18:27"
+       ],
+       "stops": [
+        "Kyjov, autobusová stanice",
+        "Kyjov, nemocnice",
+        "Strážovice",
+        "Stavěšice",
+        "Nenkovice, škola",
+        "Nenkovice, obecní úřad",
+        "Nenkovice, u kašny",
+        "Želetice",
+        "Želetice, statek",
+        "Násedlovice, mlýn",
+        "Násedlovice, u hřiště",
+        "Násedlovice"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Násedlovice",
+       "to": "Kyjov, autobusová stanice",
+       "at": [
+        "13:01",
+        "15:01",
+        "16:01"
+       ],
+       "stops": [
+        "Násedlovice",
+        "Násedlovice, u hřiště",
+        "Násedlovice, mlýn",
+        "Želetice, statek",
+        "Želetice",
+        "Nenkovice, u kašny",
+        "Nenkovice, obecní úřad",
+        "Nenkovice, škola",
+        "Stavěšice",
+        "Strážovice",
+        "Kyjov, nemocnice",
+        "Kyjov, autobusová stanice"
+       ],
+       "rt": 31
+      }
+     ],
+     "why": "Kyjov – Násedlovice, 30 minutes; back 31 minutes. Two buses.",
+     "window": [
+      "13:00",
+      "18:30"
+     ]
+    }
+   ]
   },
   "662": {
    "core": [
@@ -3400,7 +3858,7 @@
     "Kyjov, autobusová stanice",
     "Dubňany, kostel"
    ],
-   "note": "Hodonín – Dubňany – Milotice, rozcestí – Svatobořice-Mistřín – Kyjov about every half hour (Hodonín :17 and :47, Kyjov :10 and :40), every quarter hour from 13:25 to 14:32. Short trips Hodonín – Dubňany, kostel about every half hour (Hodonín :12 and :42, Dubňany :08 and :38). The 15:32 and 16:47 run on to the Kyjov railway station and the 18:13 starts there (the station is on 666). The 12:12, 13:02 and 13:52 to Dubňany go round by the učiliště and Jarohněvice (on 159). Simplified: both every 30.",
+   "note": "Hodonín – Dubňany – Milotice, rozcestí – Svatobořice-Mistřín – Kyjov about every half hour (Hodonín :17 and :47, Kyjov :10 and :40), every quarter hour from 13:25 to 14:32. Short trips Hodonín – Dubňany, kostel about every half hour (Hodonín :12 and :42, Dubňany :08 and :38). The 15:32 and 16:47 run on to the Kyjov railway station and the 18:13 starts there (the station is on 666). The 12:12, 13:02 and 13:52 to Dubňany go round by the učiliště and Jarohněvice (on 159). The 12:12, 13:02 and 14:42 call at Horní Huť; here every bus of 663 Dubňany does, on the way out. Simplified: both every 30.",
    "sim": [
     {
      "name": "663",
@@ -3483,10 +3941,11 @@
         "Dubňany, pivnice",
         "Dubňany, kaplička",
         "Dubňany, školka",
+        "Dubňany, Horní Huť",
         "Dubňany, náměstí",
         "Dubňany, kostel"
        ],
-       "rt": 20
+       "rt": 25
       },
       {
        "fr": "Dubňany, kostel",
@@ -3512,7 +3971,7 @@
        "rt": 20
       }
      ],
-     "why": "Every 30: Hodonín :12 and :42 – Dubňany, kostel, 20 minutes; Dubňany :08 and :38 back, 20 minutes. Two buses."
+     "why": "Every 30: Hodonín :12 and :42 – Dubňany, Horní Huť – kostel, 25 minutes; Dubňany :08 and :38 back, 20 minutes. Two buses; at Dubňany the bus turns in 1 minute, as the real 14:42 does."
     }
    ]
   },
@@ -3796,7 +4255,7 @@
     "Moravany",
     "Hýsly"
    ],
-   "note": "Kyjov – Kostelec – Moravany – Hýsly – Kelčany – Kyjov, a loop of 27 minutes, about hourly: 12:59, 13:59, 14:24, 15:09, 16:09, 17:14, 18:34 (13:59 and 14:24 overlap, so two buses).",
+   "note": "A loop of 27 minutes from Kyjov, run both ways round: by Kostelec, Moravany, Hýsly and Kelčany at 12:59, 13:59, 14:24, 17:14 and 18:34, and the other way, Kelčany first, at 15:09 and 16:09 (667 zpět). The 14:42 from Ježov, škola joins the loop at Hýsly and also runs by Moravany and Kostelec: here it is a whole loop of 667 zpět.",
    "sim": [
     {
      "name": "667",
@@ -3809,17 +4268,75 @@
         "12:59",
         "13:59",
         "14:24",
-        "15:09",
-        "16:09",
         "17:14",
         "18:34"
-       ]
+       ],
+       "only": [
+        "12:59",
+        "13:59",
+        "14:24",
+        "17:14",
+        "18:34"
+       ],
+       "stops": [
+        "Kyjov, autobusová stanice",
+        "Kyjov, Brandlova sídliště",
+        "Kostelec, točna",
+        "Moravany",
+        "Moravany, Moštěnská",
+        "Hýsly, Moštěnice, dvůr",
+        "Hýsly",
+        "Kelčany, ZSP",
+        "Kelčany, u sklepů",
+        "Kyjov, Brandlova sídliště",
+        "Kyjov, autobusová stanice"
+       ],
+       "rt": 27
       }
      ],
-     "why": "The loop from the Kyjov bus station, 27 minutes, seven times as it runs.",
+     "why": "Kyjov – Kostelec – Moravany – Hýsly – Kelčany – Kyjov, 27 minutes, five times as it runs. Two buses: the 13:59 is back after the 14:24 leaves.",
      "window": [
       "12:30",
       "19:00"
+     ]
+    },
+    {
+     "name": "667 zpět",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kyjov, autobusová stanice",
+       "to": "Kyjov, autobusová stanice",
+       "at": [
+        "14:39",
+        "15:09",
+        "16:09"
+       ],
+       "only": [
+        "14:39",
+        "15:09",
+        "16:09"
+       ],
+       "stops": [
+        "Kyjov, autobusová stanice",
+        "Kyjov, Brandlova sídliště",
+        "Kelčany, u sklepů",
+        "Kelčany, ZSP",
+        "Hýsly",
+        "Hýsly, Moštěnice, dvůr",
+        "Moravany, Moštěnská",
+        "Moravany",
+        "Kostelec, točna",
+        "Kyjov, Brandlova sídliště",
+        "Kyjov, autobusová stanice"
+       ],
+       "rt": 27
+      }
+     ],
+     "why": "The other way round: Kyjov – Kelčany – Hýsly – Moravany – Kostelec – Kyjov, 27 minutes, at 15:09 and 16:09 as it runs and at 14:39, which is at Hýsly at 14:48, the minute of the bus from Ježov. One bus.",
+     "window": [
+      "14:30",
+      "16:30"
      ]
     }
    ]
@@ -4265,7 +4782,7 @@
     "Strážnice, autobusová stanice",
     "Veselí nad Moravou, železniční stanice"
    ],
-   "note": "Hodonín – Rohatec – Sudoměřice – Strážnice – Vnorovy – Veselí nad Moravou, every half hour: Hodonín 12:50 to 15:20 at :20 and :50, and 17:20, Veselí 13:04, 13:39 to 15:39 at :09 and :39, and 17:39. From 15:50 most Hodonín buses end at Strážnice (15:50, 16:20, 16:50, 18:20, back 16:30, 17:00); here they go on to Veselí. Off the pattern: a second bus at Hodonín 13:20 to Strážnice, Úprkova and its 14:00 back, and the short trips Hodonín – Rohatec, Soboňky (12:50, 19:20, back 13:15, 19:45; Soboňky is on 159). Simplified: every 30.",
+   "note": "Hodonín – Rohatec – Sudoměřice – Strážnice – Vnorovy – Veselí nad Moravou, every half hour: Hodonín 12:50 to 15:20 at :20 and :50, and 17:20, Veselí 13:04, 13:39 to 15:39 at :09 and :39, and 17:39. From 15:50 most Hodonín buses end at Strážnice (15:50, 16:20, 16:50, 18:20, back 16:30, 17:00); here they go on to Veselí. Off the pattern: a second bus at Hodonín 13:20 to Strážnice, Úprkova and its 14:00 back. The short trips Hodonín – Rohatec, Soboňky (12:50, 19:20, back 13:15, 19:45) are a line of their own, with the Veselí 15:39, which goes in to Soboňky at 16:25. Simplified: every 30.",
    "sim": [
     {
      "name": "911",
@@ -4340,6 +4857,59 @@
       }
      ],
      "why": "Every 30: Hodonín :20 and :50 – Strážnice – Veselí nad Moravou, 59 minutes; Veselí :09 and :39 back, 59 minutes. Five buses."
+    },
+    {
+     "name": "911 Soboňky",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hodonín, autobusové nádraží",
+       "to": "Rohatec, Soboňky",
+       "at": [
+        "12:50",
+        "15:57",
+        "19:20"
+       ],
+       "stops": [
+        "Hodonín, autobusové nádraží",
+        "Hodonín, restaurace Morava",
+        "Hodonín, nemocnice-lázně",
+        "Hodonín, vodárna",
+        "Rohatec, Smíchov",
+        "Rohatec, náměstí",
+        "Rohatec, na kopci",
+        "Rohatec, Kolonie, Maryša",
+        "Rohatec, Soboňky"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Rohatec, Soboňky",
+       "to": "Hodonín, autobusové nádraží",
+       "at": [
+        "13:15",
+        "16:25",
+        "19:45"
+       ],
+       "stops": [
+        "Rohatec, Soboňky",
+        "Rohatec, Kolonie, Maryša",
+        "Rohatec, na kopci",
+        "Rohatec, náměstí",
+        "Rohatec, Smíchov",
+        "Hodonín, vodárna",
+        "Hodonín, nemocnice-lázně",
+        "Hodonín, restaurace Morava",
+        "Hodonín, autobusové nádraží"
+       ],
+       "rt": 23
+      }
+     ],
+     "why": "Hodonín – Rohatec, Soboňky, 23 minutes each way: Hodonín 12:50, 15:57 and 19:20, Soboňky 13:15, 16:25 and 19:45. The three buses back leave Soboňky at the real minutes; the 15:57 stands for the Veselí 15:39, which calls there on its way to Hodonín. One bus.",
+     "window": [
+      "12:30",
+      "20:00"
+     ]
     }
    ]
   },
@@ -4350,28 +4920,72 @@
     "Vracov, obecní úřad",
     "Bzenec, železniční stanice"
    ],
-   "note": "Hodonín – Ratíškovice – Vacenovice – Vracov – Bzenec, railway station. Hodonín 12:10, 14:30, 15:10, 16:10, 17:20, Bzenec 13:03, 14:13, 15:13, 17:13. Every two hours fits Hodonín :10 in even hours and Bzenec :13 in odd hours with one bus; the others are off the pattern. The 18:17 from Bzenec runs on at Ratíškovice as 159 to Mutěnice (912 + 159). Approximate: typed slots with no real bus 13:00-19:00: autobusové nádraží 14:10, autobusové nádraží 18:10, železniční stanice 13:13. Typed exactly (13:00-19:00) it would need 3 buses.",
+   "note": "Hodonín – Ratíškovice – Vacenovice – Vracov – Bzenec, railway station. The real buses leave Hodonín at 12:10, 14:30, 15:10, 16:10 and 17:20 and Bzenec at 13:03, 14:13, 15:13 and 17:13. Simplified: every 90, one bus. The 18:17 from Bzenec runs on at Ratíškovice as 159 to Mutěnice (912 + 159).",
    "sim": [
     {
      "name": "912",
-     "every": 120,
+     "every": 90,
      "legs": [
       {
        "fr": "Hodonín, autobusové nádraží",
        "to": "Bzenec, železniční stanice",
        "at": [
-        "16:10"
-       ]
+        "15:10"
+       ],
+       "stops": [
+        "Hodonín, autobusové nádraží",
+        "Hodonín, restaurace Morava",
+        "Hodonín, lázně",
+        "Hodonín, Černý most",
+        "Hodonín, cihelna",
+        "Hodonín, Pánov",
+        "Ratíškovice, U Hájenky",
+        "Ratíškovice",
+        "Ratíškovice, u Sv. Jána",
+        "Ratíškovice, drůbežárna",
+        "Vacenovice, stadion",
+        "Vacenovice",
+        "Vacenovice, Dolní konec",
+        "Vracov, Drahy",
+        "Vracov, škola",
+        "Vracov, obecní úřad",
+        "Bzenec, Nový Svět",
+        "Bzenec, náměstí",
+        "Bzenec, železniční stanice"
+       ],
+       "rt": 42
       },
       {
        "fr": "Bzenec, železniční stanice",
        "to": "Hodonín, autobusové nádraží",
        "at": [
-        "15:13"
-       ]
+        "14:24"
+       ],
+       "stops": [
+        "Bzenec, železniční stanice",
+        "Bzenec, náměstí",
+        "Bzenec, Nový Svět",
+        "Vracov, obecní úřad",
+        "Vracov, škola",
+        "Vracov, Drahy",
+        "Vacenovice, Dolní konec",
+        "Vacenovice",
+        "Vacenovice, stadion",
+        "Ratíškovice, drůbežárna",
+        "Ratíškovice, u Sv. Jána",
+        "Ratíškovice",
+        "Ratíškovice, U Hájenky",
+        "Hodonín, Pánov",
+        "Hodonín, cihelna",
+        "Hodonín, Černý most",
+        "Hodonín, lázně",
+        "Hodonín, restaurace Morava",
+        "Hodonín, autobusové nádraží"
+       ],
+       "rt": 42
       }
      ],
-     "why": "Hodonín – Bzenec, 42 minutes each way. One bus."
+     "why": "Every 90: Hodonín 12:10, 13:40, 15:10, 16:40, 18:10 and 19:40 – Bzenec, 42 minutes; Bzenec 12:54, 14:24, 15:54, 17:24 and 18:54 back, 42 minutes. One bus."
     },
     {
      "name": "912 + 159",
@@ -4554,7 +5168,7 @@
     "Moravská Nová Ves, železniční stanice",
     "Hodonín, autobusové nádraží"
    ],
-   "note": "Břeclav – Kostice – Lanžhot – Tvrdonice – Týnec – Moravská Nová Ves – Mikulčice – Lužice – Hodonín, about every half hour: Břeclav 12:45, 13:45, 14:23, 14:57, 15:17, 15:47, 16:20, 16:45, 17:20, 17:45 and 18:45, Hodonín :18 from 12:18 to 19:18 and :48 from 13:48 to 15:48. Four of the buses from Břeclav (14:23 to 15:47) go by Kostice, Břeclavská and kaplička instead of the centre of Lanžhot; those two stops have 572 Týnec; the four real direct buses to Moravská Nová Ves station, Lužice and Hodonín are not typed (change at Tvrdonice or Týnec). 572 Týnec stands for the short trips Břeclav – Týnec (12:40, 14:47, back 13:11, 15:11). Short trips Břeclav – Lanžhot, Jednota are their own line (Jednota has no other bus). The trips to and from Tvrdonice, MŠ (14:13, 15:32, back 14:48) and the Hodonín 16:48 to Tvrdonice are on the road of the line. Simplified: every 30.",
+   "note": "Břeclav – Kostice – Lanžhot – Tvrdonice – Týnec – Moravská Nová Ves – Mikulčice – Lužice – Hodonín, about every half hour: Břeclav 12:45, 13:45, 14:23, 14:57, 15:17, 15:47, 16:20, 16:45, 17:20, 17:45 and 18:45, Hodonín :18 from 12:18 to 19:18 and :48 from 13:48 to 15:48. Four of the buses from Břeclav (14:23 to 15:47) go by Kostice, Břeclavská and kaplička instead of the centre of Lanžhot; those two stops have 572 Týnec; the four real direct buses to Moravská Nová Ves station, Lužice and Hodonín are not typed (change at Tvrdonice or Týnec). 572 Týnec stands for the short trips Břeclav – Týnec (12:40, 14:47, back 13:11, 15:11). Trips to Lanžhot, Jednota are their own line (Jednota has no other bus). The trips to and from Tvrdonice, MŠ (14:13, 15:32, back 14:48) and the Hodonín 16:48 to Tvrdonice are on the road of the line. The Břeclav 14:13 and 14:23 call at Gumotex, which here has the town lines and 570 Dolní Věstonice. Simplified: every 30.",
    "sim": [
     {
      "name": "572",
@@ -4698,8 +5312,10 @@
        "fr": "Břeclav, autobusové nádraží",
        "to": "Lanžhot, Jednota",
        "at": [
+        "12:40",
         "14:32",
-        "15:02"
+        "15:02",
+        "16:02"
        ],
        "notvia": [
         "Hodonín, autobusové nádraží"
@@ -4709,18 +5325,20 @@
        "fr": "Lanžhot, Jednota",
        "to": "Břeclav, autobusové nádraží",
        "at": [
+        "12:56",
         "14:48",
-        "15:18"
+        "15:18",
+        "16:18"
        ],
        "notvia": [
         "Hodonín, autobusové nádraží"
        ]
       }
      ],
-     "why": "Břeclav – Kostice – Lanžhot, Jednota, 12 minutes; back 10 minutes: Břeclav 14:32 and 15:02, Lanžhot 14:48 and 15:18 (16:02 off the pattern).",
+     "why": "Břeclav – Kostice – Lanžhot, Jednota, 12 minutes each way: Břeclav 12:40, 14:32, 15:02 and 16:02 as they run (the 12:40 goes on to Týnec), Lanžhot 14:48 and 15:18; the ways back at 12:56 and 16:18 have no real bus. One bus.",
      "window": [
-      "14:30",
-      "15:30"
+      "12:30",
+      "16:30"
      ]
     }
    ]
@@ -4734,7 +5352,7 @@
     "Ratíškovice",
     "Rohatec, Soboňky"
    ],
-   "note": "Podivín – Velké Bílovice – Čejkovice – Mutěnice – Dubňany – Ratíškovice – Rohatec, in pieces. Mutěnice – Dubňany, kostel about once an hour (Mutěnice 14:09, 15:09, 16:09, then :11 to 19:11, Dubňany 12:30, 14:59, 16:30, 17:30, 19:30); the 14:09 and 15:09 go on to Ratíškovice, the 14:59 comes from there, and one bus runs Ratíškovice 15:53 to Dubňany. The Rohatec round (13:01, back 14:14) is its own line: Rohatec, Kolonie, rozcestí k železniční stanici has no other bus. Through buses: Podivín 15:16 to Čejkovice is the bus of 550, 570 and 555 from Mikulov (card 570); Ratíškovice 18:37 to Mutěnice is the 912 bus (card 912). Podivín 16:16, 18:16 and Mutěnice 17:05 are off the pattern (stops on 556, 913, 109 and this line). The list of real departures from Ratíškovice below is read at Dubňany, kostel (:45) and moved 6 minutes earlier. Simplified: every 60 by Jarohněvice, all the way to Ratíškovice.",
+   "note": "Podivín – Velké Bílovice – Čejkovice – Mutěnice – Dubňany – Ratíškovice – Rohatec, in pieces. Mutěnice – Dubňany, kostel about once an hour (Mutěnice 14:09, 15:09, 16:09, then :11 to 19:11, Dubňany 12:30, 14:59, 16:30, 17:30, 19:30); the 14:09 and 15:09 go on to Ratíškovice, the 14:59 comes from there, and one bus runs Ratíškovice 15:53 to Dubňany. The Rohatec round (13:01, back 14:14) is its own line: Rohatec, Kolonie, rozcestí k železniční stanici has no other bus. Through buses: Podivín 15:16 to Čejkovice is the bus of 550, 570 and 555 from Mikulov (card 570); Ratíškovice 18:37 to Mutěnice is the 912 bus (card 912). Podivín 16:16 and 18:16 to Mutěnice and the 17:05 back are a line of their own, 159 Podivín: no other line has the road Čejkovice – Mutěnice. The list of real departures from Ratíškovice below is read at Dubňany, kostel (:45) and moved 6 minutes earlier. Simplified: every 60 by Jarohněvice, all the way to Ratíškovice.",
    "sim": [
     {
      "name": "159",
@@ -4825,6 +5443,59 @@
       "13:00",
       "15:00"
      ]
+    },
+    {
+     "name": "159 Podivín",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Podivín, železniční stanice",
+       "to": "Mutěnice, křižovatka",
+       "at": [
+        "16:16",
+        "18:16"
+       ],
+       "stops": [
+        "Podivín, železniční stanice",
+        "Podivín, Besední dům",
+        "Podivín, Bratislavská",
+        "Velké Bílovice, ZD",
+        "Velké Bílovice, autobusové nádraží",
+        "Velké Bílovice, kovárna",
+        "Čejkovice, kovárna",
+        "Čejkovice, u kostela",
+        "Mutěnice, škola",
+        "Mutěnice, křižovatka"
+       ],
+       "rt": 35
+      },
+      {
+       "fr": "Mutěnice, křižovatka",
+       "to": "Podivín, železniční stanice",
+       "at": [
+        "17:05",
+        "19:05"
+       ],
+       "stops": [
+        "Mutěnice, křižovatka",
+        "Mutěnice, škola",
+        "Čejkovice, u kostela",
+        "Čejkovice, kovárna",
+        "Velké Bílovice, kovárna",
+        "Velké Bílovice, autobusové nádraží",
+        "Velké Bílovice, ZD",
+        "Podivín, Bratislavská",
+        "Podivín, Besední dům",
+        "Podivín, železniční stanice"
+       ],
+       "rt": 34
+      }
+     ],
+     "why": "Podivín 16:16 and 18:16 – Velké Bílovice – Čejkovice – Mutěnice, křižovatka, 35 minutes; back 34 minutes at the real 17:05 and at 19:05, when no bus runs. One bus.",
+     "window": [
+      "16:00",
+      "19:30"
+     ]
     }
    ],
    "anchor": "17:00"
@@ -4912,28 +5583,60 @@
     "Tvarožná Lhota",
     "Strážnice, autobusová stanice"
    ],
-   "note": "Veselí nad Moravou – Hroznová Lhota – Kněždub – Tvarožná Lhota – Strážnice, hourly: Veselí :19, Strážnice :37 (earlier :07). Off the pattern: Strážnice 12:07 to 15:07 (:07) and 13:58 from the school, Veselí 14:49. Approximate: typed slots with no real bus 13:00-19:00: autobusová stanice 13:37, autobusová stanice 18:37. Typed exactly it would not balance (7 out, 8 back real departures 13:00-19:00), so the interval stays.",
+   "note": "Veselí nad Moravou – Hroznová Lhota – Kněždub – Tvarožná Lhota – Strážnice. The real buses leave Veselí at :19 every hour and at 14:49, Strážnice at :07 from 12:07 to 15:07 (two at 14:07, one of them from the school at 13:58), then at 14:37, 15:37, 16:37, 17:37 and 18:47. Simplified: every 45, two buses.",
    "sim": [
     {
      "name": "931",
-     "every": 60,
+     "every": 45,
      "legs": [
       {
        "fr": "Veselí nad Moravou, železniční stanice",
        "to": "Strážnice, autobusová stanice",
        "at": [
-        19
-       ]
+        "13:19"
+       ],
+       "stops": [
+        "Veselí nad Moravou, železniční stanice",
+        "Veselí nad Moravou, Purkyňova",
+        "Veselí nad Moravou, Železárny",
+        "Kozojídky",
+        "Kozojídky, ZD",
+        "Žeraviny",
+        "Hroznová Lhota, zdravotní středisko",
+        "Hroznová Lhota, obecní úřad",
+        "Hroznová Lhota, dolní konec",
+        "Kněždub, obecní úřad",
+        "Kněždub",
+        "Tvarožná Lhota",
+        "Strážnice, autobusová stanice"
+       ],
+       "rt": 35
       },
       {
        "fr": "Strážnice, autobusová stanice",
        "to": "Veselí nad Moravou, železniční stanice",
        "at": [
-        37
-       ]
+        "15:37"
+       ],
+       "stops": [
+        "Strážnice, autobusová stanice",
+        "Tvarožná Lhota",
+        "Kněždub",
+        "Kněždub, obecní úřad",
+        "Hroznová Lhota, dolní konec",
+        "Hroznová Lhota, obecní úřad",
+        "Hroznová Lhota, zdravotní středisko",
+        "Žeraviny",
+        "Kozojídky, ZD",
+        "Kozojídky",
+        "Veselí nad Moravou, Železárny",
+        "Veselí nad Moravou, Purkyňova",
+        "Veselí nad Moravou, železniční stanice"
+       ],
+       "rt": 37
       }
      ],
-     "why": "Veselí – Strážnice, 35 minutes; back 37 minutes."
+     "why": "Every 45: Veselí 12:34, 13:19, 14:04, 14:49 and so on – Strážnice, 35 minutes; Strážnice 12:37, 13:22, 14:07, 14:52 and so on back, 37 minutes. Two buses."
     }
    ],
    "anchor": "16:00"
@@ -4947,17 +5650,17 @@
     "Javorník",
     "Nová Lhota, horní zastávka"
    ],
-   "note": "Veselí nad Moravou – Hroznová Lhota – Tasov – Lipov – Louka – Velká nad Veličkou – Javorník – Nová Lhota, about hourly: Veselí 13:03, 13:48, 14:19, 14:49, 15:19, 15:49, 16:26, 16:56, 17:56 and 18:56, back past Javorník at 14:06, 14:25, 15:20, 16:25, 17:20 and 18:25. Some buses turn at Tasov, Louka, Velká or Javorník, some at Nová Lhota, horní zastávka, and the others go on to Vápenky. Through buses at Hroznová Lhota with 940 to Kuželov: Veselí 11:49 and 14:50 on to Kuželov, Kuželov 12:24 and 17:38 on to Veselí, one bus (930 + 940, on the card of 940). Simplified: one line every 60 the whole way to Vápenky by horní zastávka, as the real 17:56 runs, and by the Lipov school stop as the 13:03 and 13:48 do.",
+   "note": "Veselí nad Moravou – Hroznová Lhota – Tasov – Lipov – Louka – Velká nad Veličkou – Javorník – Nová Lhota, about hourly: Veselí 13:03, 13:48, 14:19, 14:49, 15:19, 15:49, 16:26, 16:56, 17:56 and 18:56, back past Javorník at 14:06, 14:25, 15:20, 16:25, 17:20 and 18:25. Some buses turn at Tasov, Louka, Velká or Javorník, some at Nová Lhota, horní zastávka, and the others go on to Vápenky. Through buses at Hroznová Lhota with 940 to Kuželov: Veselí 11:49 and 14:50 on to Kuželov, Kuželov 12:24 and 17:38 on to Veselí, one bus (930 + 940, on the card of 940). Simplified: one line every 45 the whole way to Vápenky by horní zastávka, as the real 17:56 runs, and by the Lipov school stop as the 13:03 and 13:48 do.",
    "sim": [
     {
      "name": "930",
-     "every": 60,
+     "every": 45,
      "legs": [
       {
        "fr": "Veselí nad Moravou, železniční stanice",
        "to": "Nová Lhota, Vápenky",
        "at": [
-        56
+        "14:26"
        ],
        "core_to": "Lipov",
        "stops": [
@@ -5004,7 +5707,7 @@
        "to": "Veselí nad Moravou, železniční stanice",
        "knot": "Javorník",
        "knot_at": [
-        25
+        "14:55"
        ],
        "knot_rt": 29,
        "stops": [
@@ -5046,7 +5749,7 @@
        "rt": 79
       }
      ],
-     "why": "Every 60: Veselí :56 – Velká nad Veličkou – Javorník – Nová Lhota, horní zastávka – Vápenky, 76 minutes; Vápenky :56 back the same way, 79 minutes (past Javorník at :25). Four buses."
+     "why": "Every 45: Veselí 12:11, 12:56, 13:41, 14:26 and so on – Velká nad Veličkou – Javorník – Nová Lhota, horní zastávka – Vápenky, 76 minutes; Vápenky at the same minutes back the same way, 79 minutes (past Javorník 29 minutes later). Four buses."
     }
    ]
   },
@@ -5223,7 +5926,7 @@
     "Suchov, točna",
     "Nová Lhota, horní zastávka"
    ],
-   "note": "Veselí nad Moravou – Blatnice – Suchov – Nová Lhota. To Suchov, točna: Veselí 12:19, 13:29, 14:49, 16:19, 18:24 and 19:24, back 12:52, 14:03, 15:52 and 19:31, most of them out by Boršice u Blatnice. On past Suchov to Nová Lhota, horní zastávka: Veselí 14:09 and 15:19, back 15:05 and 16:10; to Vápenky through the mlýny 17:19, back 18:07 (and 12:57). One bus runs Nová Lhota 15:19, back 16:10, then Vápenky 17:19, back 18:07: 932 Vápenky. Simplified: Suchov every 60.",
+   "note": "Veselí nad Moravou – Blatnice – Suchov – Nová Lhota. To Suchov, točna: Veselí 12:19, 13:29, 14:49, 16:19, 18:24 and 19:24, back 12:52, 14:03, 15:52 and 19:31, most of them out by Boršice u Blatnice. On past Suchov to Nová Lhota, horní zastávka: Veselí 14:09 and 15:19, back 15:05 and 16:10; to Vápenky through the mlýny 17:19, back 18:07 (and 12:57). One bus runs Nová Lhota 15:19, back 16:10, then Vápenky 17:19, back 18:07: 932 Vápenky. The Veselí 14:09 and the Nová Lhota 15:05 are a line of their own, 932 Nová Lhota. Simplified: Suchov every 60.",
    "sim": [
     {
      "name": "932 Suchov",
@@ -5329,6 +6032,70 @@
       "15:00",
       "18:30"
      ]
+    },
+    {
+     "name": "932 Nová Lhota",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Veselí nad Moravou, železniční stanice",
+       "to": "Nová Lhota, horní zastávka",
+       "at": [
+        "11:49",
+        "14:09"
+       ],
+       "stops": [
+        "Veselí nad Moravou, železniční stanice",
+        "Veselí nad Moravou, u polikliniky",
+        "Blatnice pod Svatým Antonínkem, křižovatka",
+        "Blatnice pod Svatým Antonínkem, Vrbové",
+        "Blatnička",
+        "Boršice u Blatnice, rozcestí Suchov",
+        "Boršice u Blatnice",
+        "Boršice u Blatnice, pošta",
+        "Boršice u Blatnice, rozcestí Suchov",
+        "Suchov",
+        "Suchov, točna",
+        "Suchov, Trnová",
+        "Suchov, Suchovské mlýny",
+        "Suchov, Zámečníkovy mlýny",
+        "Nová Lhota, dolní zastávka",
+        "Nová Lhota, horní zastávka"
+       ],
+       "rt": 45
+      },
+      {
+       "fr": "Nová Lhota, horní zastávka",
+       "to": "Veselí nad Moravou, železniční stanice",
+       "at": [
+        "13:00",
+        "15:05"
+       ],
+       "stops": [
+        "Nová Lhota, horní zastávka",
+        "Nová Lhota, dolní zastávka",
+        "Suchov, Zámečníkovy mlýny",
+        "Suchov, Suchovské mlýny",
+        "Suchov, Trnová",
+        "Suchov, točna",
+        "Suchov",
+        "Boršice u Blatnice",
+        "Boršice u Blatnice, pošta",
+        "Boršice u Blatnice, rozcestí Suchov",
+        "Blatnička",
+        "Blatnice pod Svatým Antonínkem, Vrbové",
+        "Blatnice pod Svatým Antonínkem, křižovatka",
+        "Veselí nad Moravou, u polikliniky",
+        "Veselí nad Moravou, železniční stanice"
+       ],
+       "rt": 45
+      }
+     ],
+     "why": "Veselí – Boršice u Blatnice – Suchov – Nová Lhota, horní zastávka, 45 minutes each way: Veselí 14:09 and Nová Lhota 15:05 as they run. Nová Lhota 13:00 stands for the 12:57 from Vápenky (at the mills and at Suchov at its minutes) and at Boršice for the 14:03 from Suchov; Veselí 11:49 (and 19:49) is its way out and has no real bus. One bus.",
+     "window": [
+      "11:30",
+      "16:00"
+     ]
     }
    ]
   },
@@ -5340,36 +6107,66 @@
     "Syrovín",
     "Žeravice, obecní úřad"
    ],
-   "note": "Veselí nad Moravou – Moravský Písek – Domanín – Těmice – Syrovín – Žeravice. Veselí 13:12, 14:33, 15:32, Žeravice 14:32, 16:06, 18:26: three each way as they run (at Žeravice 3 arrive and 6 leave). Off the pattern: Žeravice 12:16, 12:46, 15:11 and Těmice 18:32. The round Hutník u školy 13:03 – Uherský Ostroh, Dyas and back 13:24 is listed: Chaloupky, Břestek, Milokošť and Uherský Ostroh are on line 956 of the Uherskohradišťsko sheet (not on the site yet); Veselí, Hutník u školy (two trips) is on the To check list.",
+   "note": "Veselí nad Moravou – Moravský Písek – Domanín – Těmice – Syrovín – Žeravice. The real buses leave Žeravice at 12:16, 12:46, 14:32, 15:11, 16:06 and 18:26 and Veselí at 13:12, 14:33, 15:32 and 18:32 (to Těmice). Simplified: every 90, one bus. The Žeravice 12:46 and the Veselí 14:33 and 18:32 go by Uherský Ostroh. The round Hutník u školy 13:03 – Uherský Ostroh, Dyas and back 13:24 is listed: Chaloupky, Břestek, Milokošť and Uherský Ostroh are on line 956 of the Uherskohradišťsko page; Veselí, Hutník u školy (two trips) is on the To check list.",
    "sim": [
     {
      "name": "933",
-     "every": 480,
+     "every": 90,
      "legs": [
       {
        "fr": "Veselí nad Moravou, železniční stanice",
        "to": "Žeravice, obecní úřad",
        "at": [
-        "13:12",
-        "14:33",
         "15:32"
-       ]
+       ],
+       "stops": [
+        "Veselí nad Moravou, železniční stanice",
+        "Veselí nad Moravou, Bartolomějské náměstí",
+        "Moravský Písek, Kolonie, rozcestí",
+        "Moravský Písek, Kolonie, železniční stanice",
+        "Moravský Písek, MŠ",
+        "Moravský Písek, obecní úřad",
+        "Domanín, ZD",
+        "Domanín, horní zastávka",
+        "Domanín, obecní úřad",
+        "Těmice, ZD",
+        "Těmice, restaurace",
+        "Těmice, u mlýna",
+        "Syrovín",
+        "Těmice, u mlýna",
+        "Žeravice, obchod",
+        "Žeravice, obecní úřad"
+       ],
+       "rt": 42
       },
       {
        "fr": "Žeravice, obecní úřad",
        "to": "Veselí nad Moravou, železniční stanice",
        "at": [
-        "14:32",
-        "16:06",
-        "18:26"
-       ]
+        "13:16"
+       ],
+       "stops": [
+        "Žeravice, obecní úřad",
+        "Žeravice, obchod",
+        "Těmice, u mlýna",
+        "Syrovín",
+        "Těmice, u mlýna",
+        "Těmice, restaurace",
+        "Těmice, ZD",
+        "Domanín, obecní úřad",
+        "Domanín, horní zastávka",
+        "Domanín, ZD",
+        "Moravský Písek, obecní úřad",
+        "Moravský Písek, MŠ",
+        "Moravský Písek, Kolonie, železniční stanice",
+        "Moravský Písek, Kolonie, rozcestí",
+        "Veselí nad Moravou, Bartolomějské náměstí",
+        "Veselí nad Moravou, železniční stanice"
+       ],
+       "rt": 42
       }
      ],
-     "why": "Veselí – Žeravice, 40 minutes; back 36 to 53 minutes.",
-     "window": [
-      "13:00",
-      "18:30"
-     ]
+     "why": "Every 90: Veselí 12:32, 14:02, 15:32, 17:02 and 18:32 – Moravský Písek – Domanín – Žeravice, 42 minutes; Žeravice 13:16, 14:46, 16:16, 17:46 and 19:16 back, 42 minutes. One bus."
     }
    ]
   },
@@ -5683,7 +6480,7 @@
     "Břeclav, autobusové nádraží",
     "Břeclav, Poštorná, FOSFA"
    ],
-   "note": "Břeclav town line 563: bus station – Poštorná, FOSFA. The buses of 568 come out to FOSFA by their road and go back as 563 (13:55 / 14:20, 15:05 / 15:50, 16:05 / 16:27, 17:15 / 17:40). Everyone gets off at FOSFA, and joined they need as many buses as apart, so they are typed apart: those four 563 trips are the line 563 FOSFA (its bus comes out to FOSFA without passengers), the 568 trips are on the card of 568. At 16:27 the real bus changes number at FOSFA in the minute it arrives. The rest of 563 is typed as it runs: bus station 12:58, 13:23, 14:38, 18:00, FOSFA 13:10, 13:40, 14:50, 18:20.",
+   "note": "Břeclav town line 563: bus station – Poštorná, FOSFA. The buses of 568 come out to FOSFA by their road and go back as 563 (13:55 / 14:20, 15:05 / 15:50, 16:05 / 16:27, 17:15 / 17:40). Everyone gets off at FOSFA, and joined they need as many buses as apart, so they are typed apart: those four 563 trips are the line 563 FOSFA (its bus comes out to FOSFA without passengers), the 568 trips are on the card of 568. The 12:08 from FOSFA, really a 568 by Hlavní and Valtická, is on 563 FOSFA too. At 16:27 the real bus changes number at FOSFA in the minute it arrives. The rest of 563 is typed as it runs: bus station 12:58, 13:23 (by poliklinika, on 562), 14:38, 18:00, FOSFA 13:10, 13:40, 14:50, 18:20.",
    "sim": [
     {
      "name": "563",
@@ -5736,12 +6533,14 @@
        "fr": "Břeclav, Poštorná, FOSFA",
        "to": "Břeclav, autobusové nádraží",
        "at": [
+        "12:08",
         "14:20",
         "15:50",
         "16:27",
         "17:40"
        ],
        "only": [
+        "12:08",
         "14:20",
         "15:50",
         "16:27",
@@ -5749,7 +6548,7 @@
        ]
       }
      ],
-     "why": "FOSFA – bus station, 12 minutes, the four trips the 568 buses run back (14:20, 15:50, 16:27, 17:40); out to FOSFA without passengers.",
+     "why": "FOSFA – bus station, 12 minutes: the 12:08 and the four trips the 568 buses run back (14:20, 15:50, 16:27, 17:40); out to FOSFA without passengers.",
      "window": [
       "13:30",
       "18:00"
@@ -5762,7 +6561,7 @@
     "Břeclav, autobusové nádraží",
     "Břeclav, Poštorná, FOSFA"
    ],
-   "note": "Bus station – Jana Skácela – Hraniční – Poštorná, FOSFA: 13:55, 15:05, 16:05, 17:15. The buses go back as 563 (card of 563); everyone gets off at FOSFA, and joined they need as many buses as apart, so the lines are apart. At 16:27 the real bus changes number at FOSFA in the minute it arrives (the 16:05 arrives at 16:27). The 12:08 from FOSFA is off the pattern.",
+   "note": "Bus station – Jana Skácela – Hraniční – Poštorná, FOSFA: 13:55, 15:05, 16:05, 17:15. The buses go back as 563 (card of 563); everyone gets off at FOSFA, and joined they need as many buses as apart, so the lines are apart. At 16:27 the real bus changes number at FOSFA in the minute it arrives (the 16:05 arrives at 16:27). The 12:08 from FOSFA is on 563 FOSFA, by the short road.",
    "sim": [
     {
      "name": "568",
@@ -5842,7 +6641,7 @@
     "Břeclav, Sovadinova",
     "Břeclav, Stará Břeclav, křižovatka Ladná"
    ],
-   "note": "Břeclav town line 565: town cemetery – Sovadinova – Stará Břeclav, one bus every hour: cemetery :30, Stará Břeclav :45, turning there in the same minute. The 14:12 from the cemetery and the trips from or to the bus station are off the pattern.",
+   "note": "Břeclav town line 565: town cemetery – Sovadinova – Stará Břeclav, one bus every hour: cemetery :30, Stará Břeclav :45, turning there in the same minute. The 12:35 and 19:35 start at the bus station. The 14:12 from the cemetery and the 14:27 back to the bus station are not typed.",
    "sim": [
     {
      "name": "565",
@@ -5947,7 +6746,7 @@
     "Břeclav, Poštorná, kostel",
     "Břeclav, Charvátská Nová Ves, Obránců míru"
    ],
-   "note": "Břeclav town line 569: Stará Břeclav – Poštorná – Charvátská Nová Ves, about hourly: Stará Břeclav :01 (14:11, 15:15, 18:17), Charvátská Nová Ves :25 (13:15, 17:19).",
+   "note": "Břeclav town line 569: Stará Břeclav – Poštorná – Charvátská Nová Ves, about hourly: Stará Břeclav :01 (14:11, 15:15, 18:17), Charvátská Nová Ves :25 (13:15, 14:40, 17:19), eight each way, two buses.",
    "sim": [
     {
      "name": "569",
@@ -5963,7 +6762,8 @@
         "15:15",
         "16:01",
         "17:01",
-        "18:17"
+        "18:17",
+        "19:01"
        ]
       },
       {
@@ -5976,14 +6776,15 @@
         "15:25",
         "16:25",
         "17:19",
-        "18:25"
+        "18:25",
+        "19:25"
        ]
       }
      ],
-     "why": "Stará Břeclav – Charvátská Nová Ves, 23 to 30 minutes; back 23 to 32 minutes. Seven each way as they run.",
+     "why": "Stará Břeclav – Charvátská Nová Ves, 23 to 30 minutes; back 23 to 32 minutes. Eight each way as they run.",
      "window": [
       "12:00",
-      "19:00"
+      "19:30"
      ]
     }
    ]
@@ -5992,18 +6793,15 @@
  "unmodelled": {
   "000446": "International coach Jablonec – Praha – Brno – Ukraine: no stop in okres Břeclav or Hodonín (its Czech stops are Jablonec, Mladá Boleslav, Praha and Brno); it is card 446 on the Brno buses sheet.",
   "545": "MHD Hustopeče: one school trip a day (7:25), nothing in the afternoon.",
-  "904": "Hodonín town line 4: two round trips before 6:00 and after 22:00 (Kapřiska), nothing in the daytime.",
-  "661": "Kyjov – Strážovice – Stavěšice – Nenkovice – Želetice – Násedlovice, four afternoon trips (Násedlovice 13:01; Kyjov 14:27, 15:27, 18:27): every stop has 106 (Strážovice to Želetice) or 655 (Násedlovice), so it is listed, not a line."
+  "904": "Hodonín town line 4: two round trips before 6:00 and after 22:00 (Kapřiska), nothing in the daytime."
  },
  "coverage_exceptions": {
-  "Zaječí, škola": "A roadside stop of the village on one or two afternoon trips; the village has the line all afternoon.",
   "Rakvice, rozcestí 1.0": "A roadside stop of the village on one or two afternoon trips; the village has the line all afternoon.",
   "Rakvice, Trkmanský dvůr rozcestí": "A roadside stop of the village on one or two afternoon trips; the village has the line all afternoon.",
   "Pavlov, R.Gajdoše": "A roadside stop of the village on one or two afternoon trips; the village has the line all afternoon.",
   "Mikulov, Mušlov": "A roadside stop of the village on one or two afternoon trips; the village has the line all afternoon.",
   "Žarošice, Zdravá Voda, osada": "A roadside stop of the village on one or two afternoon trips; the village has the line all afternoon.",
   "Svatobořice-Mistřín, železniční stanice": "A roadside stop of the village on one or two afternoon trips; the village has the line all afternoon.",
-  "Dubňany, Horní Huť": "A roadside stop of the village on one or two afternoon trips; the village has the line all afternoon.",
   "Tvrdonice, MŠ": "A school stop served only by school-time trips; the town or village has its lines at the other stops all afternoon.",
   "Strážnice, škola": "A school stop served only by school-time trips; the town or village has its lines at the other stops all afternoon.",
   "Strážnice, ZŠMK": "A school stop served only by school-time trips; the town or village has its lines at the other stops all afternoon.",
@@ -6013,12 +6811,12 @@
   "Rohatec, u školy": "A school stop served only by school-time trips; the town or village has its lines at the other stops all afternoon.",
   "Lipov, škola": "A school stop served only by school-time trips; the town or village has its lines at the other stops all afternoon.",
   "Ježov, škola": "A school stop served only by school-time trips; the town or village has its lines at the other stops all afternoon.",
-  "Uherský Ostroh, náměstí": "In Uherský Ostroh, on three 933 trips in the afternoon (13:16, 14:43, 18:43): on line 956 of the Uherskohradišťsko sheet (not on the site yet).",
-  "Uherský Ostroh, most": "In Uherský Ostroh, on three 933 trips in the afternoon (13:16, 14:43, 18:43): on line 956 of the Uherskohradišťsko sheet (not on the site yet).",
-  "Uherský Ostroh, Dyas": "On five 933 trips in the afternoon (at Chaloupky 13:09, 13:26, 13:31, 14:34, 18:34): on line 956 of the Uherskohradišťsko sheet (not on the site yet).",
-  "Veselí nad Moravou, Milokošť": "On five 933 trips in the afternoon (at Chaloupky 13:09, 13:26, 13:31, 14:34, 18:34): on line 956 of the Uherskohradišťsko sheet (not on the site yet).",
-  "Veselí nad Moravou, Břestek": "On five 933 trips in the afternoon (at Chaloupky 13:09, 13:26, 13:31, 14:34, 18:34): on line 956 of the Uherskohradišťsko sheet (not on the site yet).",
-  "Veselí nad Moravou, Chaloupky": "On five 933 trips in the afternoon (at Chaloupky 13:09, 13:26, 13:31, 14:34, 18:34): on line 956 of the Uherskohradišťsko sheet (not on the site yet).",
+  "Uherský Ostroh, náměstí": "In Uherský Ostroh, on three 933 trips in the afternoon (13:16, 14:43, 18:43): on line 956 of the Uherskohradišťsko page.",
+  "Uherský Ostroh, most": "In Uherský Ostroh, on three 933 trips in the afternoon (13:16, 14:43, 18:43): on line 956 of the Uherskohradišťsko page.",
+  "Uherský Ostroh, Dyas": "On five 933 trips in the afternoon (at Chaloupky 13:09, 13:26, 13:31, 14:34, 18:34): on line 956 of the Uherskohradišťsko page.",
+  "Veselí nad Moravou, Milokošť": "On five 933 trips in the afternoon (at Chaloupky 13:09, 13:26, 13:31, 14:34, 18:34): on line 956 of the Uherskohradišťsko page.",
+  "Veselí nad Moravou, Břestek": "On five 933 trips in the afternoon (at Chaloupky 13:09, 13:26, 13:31, 14:34, 18:34): on line 956 of the Uherskohradišťsko page.",
+  "Veselí nad Moravou, Chaloupky": "On five 933 trips in the afternoon (at Chaloupky 13:09, 13:26, 13:31, 14:34, 18:34): on line 956 of the Uherskohradišťsko page.",
   "Veselí nad Moravou, Hutník u školy": "Two trips a day start here (13:03, 14:28); on the To check list (a line would cost 1 bus).",
   "Jablonec nad Nisou, autobusové nádraží": "Coach 000446, moved off this sheet (no stop in the two okresy).",
   "Mladá Boleslav, autobusová stanice": "Coach 000446, moved off this sheet (no stop in the two okresy).",
@@ -6027,8 +6825,8 @@
  "owner_checks": [
   [
    "933",
-   "Veselí nad Moravou, Hutník u školy has two trips a day (13:03 and 14:28 start there) and no other bus; every other stop of the 13:03 round is on 933 or on 956 (Uherskohradišťsko).",
-   "a line Hutník u školy – Uherský Ostroh, Dyas and back every 480 (13:03 / 13:24), 1 bus."
+   "Veselí nad Moravou, Hutník u školy has two trips a day (13:03 and 14:28 start there) and no other bus; every other stop of the 13:03 round is on 933 or on 956 (Uherskohradišťsko). The Veselí 18:32 goes by Uherský Ostroh and ends at Těmice. 933 every 90, 1 bus. Real trips with no slot within 10 minutes: Žeravice – Veselí nad Moravou 12:16, 12:46, 14:32, 15:11, 18:26; Veselí nad Moravou – Uherský Ostroh 13:03; Veselí nad Moravou – Žeravice 13:12, 14:28; Uherský Ostroh – Veselí nad Moravou 13:24. Slots with no real bus: 933: Veselí nad Moravou 12:32, 14:02, 17:02, 18:32; Žeravice 13:16, 14:46, 17:46, 19:16.",
+   "a line Hutník u školy – Uherský Ostroh, Dyas and back every 480 (13:03 / 13:24), 1 bus. Every 480 as they run, six departures each way: 3 buses."
   ],
   [
    "668",
@@ -6077,13 +6875,43 @@
   ],
   [
    "159",
-   "159 every 60, 1 bus. Real trips with no slot within 10 minutes: Dubňany – Mutěnice 12:30, 16:30, 17:30, 19:30; Ratíškovice – Mutěnice 14:53; Ratíškovice – Dubňany 15:53; Podivín – Mutěnice 16:16, 18:16; Mutěnice – Podivín 17:05. Slots with no real bus: 159: Mutěnice 12:09; Dubňany 12:45, 13:45, 15:45, 16:45, 17:45, 19:45.",
+   "159 every 60, 1 bus. Real trips with no slot within 10 minutes: Dubňany – Mutěnice 12:30, 16:30, 17:30, 19:30; Ratíškovice – Mutěnice 14:53; Ratíškovice – Dubňany 15:53. Slots with no real bus: 159: Mutěnice 12:09; Dubňany 12:45, 13:45, 15:45, 16:45, 17:45, 19:45.",
    "every 480, four departures each way as they run: 2 buses."
   ],
   [
    "522",
    "522 every 60, 2 buses; 522 Šitbořice every 120, 1 bus. Real trips with no slot within 10 minutes: Židlochovice – Hustopeče 12:10, 13:10; Hustopeče – Židlochovice 12:53, 14:08, 16:12, 17:12, 19:59; Židlochovice – Šitbořice 15:55. Slots with no real bus: 522: Židlochovice 12:25, 13:25; Hustopeče 12:28, 16:28, 17:28, 19:28. 522 Šitbořice: Židlochovice 12:55, 16:55, 18:55; Šitbořice 13:34, 19:34.",
    "522 every 480, seven departures each way as they run: 5 buses."
+  ],
+  [
+   "540",
+   "540 every 60, 2 buses; 540 Jednota every 120, 1 bus. Real trips with no slot within 10 minutes: Mikulov – Hustopeče 14:27. Slots with no real bus: 540: Mikulov 13:12. 540 Jednota: Hustopeče 12:31, 16:31, 18:31; Mikulov 15:27, 17:27, 19:27.",
+   "every 480 as they run, nine departures each way on two lines: 4 buses instead of 3."
+  ],
+  [
+   "542",
+   "542 every 45, 3 buses. Real trips with no slot within 10 minutes: Hustopeče – Břeclav 13:53, 14:23, 15:53, 16:53, 18:53; Břeclav – Hustopeče 13:14, 14:44, 16:14, 17:14, 19:14; Velké Bílovice – Břeclav 14:11; Břeclav – Velké Pavlovice 15:44. Slots with no real bus: 542: Břeclav 12:59, 15:59, 16:44, 17:29, 18:59, 19:44; Hustopeče 13:23, 14:08, 15:38, 16:23, 17:08, 18:38, 19:23. No real bus the whole way: 542: Břeclav 13:44.",
+   "every 60, Břeclav :14 and Hustopeče :53, where most real buses leave, the same 3 buses: eight departures from Břeclav for eleven real ones."
+  ],
+  [
+   "550",
+   "550 Mikulov every 120, 1 bus. Real trips with no slot within 10 minutes: Velké Pavlovice – Mikulov 12:04; Velké Pavlovice – Rakvice 14:01; Rakvice – Velké Pavlovice 14:23. Slots with no real bus: 550 Mikulov: Hustopeče 12:03, 16:03, 18:03; Mikulov 12:56, 16:56, 18:56.",
+   "only Milovice – Mikulov and back, every 480, two departures each way as they run, the same 1 bus, with a change at Milovice; Zaječí, škola then needs 550 itself to call there."
+  ],
+  [
+   "570",
+   "570 Dolní Věstonice every 120, 1 bus. Real trips with no slot within 10 minutes: Mikulov – Břeclav 12:23; Břeclav – Mikulov 14:47; Lednice – Břeclav 15:00. Slots with no real bus: 570 Dolní Věstonice: Břeclav 12:20, 16:20, 18:20; Dolní Věstonice 13:25, 17:25, 19:25.",
+   "every 480, only the real Gumotex 14:20 and Dolní Věstonice 15:25, the same 1 bus: Milovice then has one bus from Břeclav fewer than really, and Lednice, Nejdek one to Břeclav for three. The Břeclav 14:47 to Mikulov at its own minute: 1 bus more."
+  ],
+  [
+   "912",
+   "912 every 90, 1 bus. Real trips with no slot within 10 minutes: Bzenec – Hodonín 14:13, 15:13, 17:13; Hodonín – Bzenec 14:30, 16:10, 17:20. Slots with no real bus: 912: Hodonín 13:40, 16:40, 18:10, 19:40; Bzenec 14:24, 15:54, 17:24, 18:54.",
+   "every 120, Hodonín :10 in even hours and Bzenec :13 in odd hours, the same 1 bus: four departures from Hodonín for five real ones."
+  ],
+  [
+   "931",
+   "931 every 45, 2 buses. Real trips with no slot within 10 minutes: Strážnice – Veselí nad Moravou 12:07, 13:07, 13:58, 14:37, 15:07, 16:37, 17:37; Veselí nad Moravou – Strážnice 12:19, 14:19, 15:19, 17:19, 18:19. Slots with no real bus: 931: Veselí nad Moravou 12:34, 14:04, 15:34, 17:04, 17:49, 18:34; Strážnice 12:37, 13:22, 14:52, 16:22, 17:07, 17:52, 19:22.",
+   "every 60, Veselí :19 and Strážnice :37, the same 2 buses: eight departures each way for nine and ten real ones."
   ],
   [
    "541",
@@ -6102,13 +6930,13 @@
   ],
   [
    "572",
-   "572 every 30, 4 buses; 572 Týnec every 120, 1 bus. Real trips with no slot within 10 minutes: Břeclav – Tvrdonice 14:13, 15:32; Tvrdonice – Břeclav 14:48; Břeclav – Lanžhot 16:02; Břeclav – Hodonín 16:13, 17:13; Břeclav – Týnec 19:35. Slots with no real bus: 572: Břeclav 12:17, 13:17, 18:17, 19:17, 19:47; Hodonín 12:48, 17:48, 18:48, 19:48. 572 Týnec: Týnec 17:11, 19:11. No real bus the whole way: 572: Hodonín 16:48.",
+   "572 every 30, 4 buses; 572 Týnec every 120, 1 bus. Real trips with no slot within 10 minutes: Břeclav – Tvrdonice 14:13, 15:32; Tvrdonice – Břeclav 14:48; Břeclav – Hodonín 16:13, 17:13; Břeclav – Týnec 19:35. Slots with no real bus: 572: Břeclav 12:17, 13:17, 18:17, 19:17, 19:47; Hodonín 12:48, 17:48, 18:48, 19:48. 572 Týnec: Týnec 17:11, 19:11. No real bus the whole way: 572: Hodonín 16:48.",
    "572 every 480, eight departures each way as they run: 6 buses."
   ],
   [
    "585",
-   "585 every 60, 2 buses. Real trips with no slot within 10 minutes: Valtice – Mikulov 16:50; Mikulov, Žižkova – železniční stanice 18:21. Slots with no real bus: 585: Mikulov 19:10; Valtice 12:11, 17:11, 19:11. No real bus the whole way: 585: Mikulov 18:10.",
-   "every 480, six departures each way as they run: 3 buses."
+   "585 every 120, 1 bus; 585 Pod Kozím hrádkem every 120, 1 bus. Real trips with no slot within 10 minutes: Valtice – Mikulov 16:50; Mikulov, Žižkova – železniční stanice 18:21. Slots with no real bus: 585: Valtice 17:11, 19:11. 585 Pod Kozím hrádkem: Mikulov 19:10; Valtice 12:11. No real bus the whole way: 585: Mikulov 18:10.",
+   "one line every 60 back by Hliniště, the same 2 buses: Mikulov, Pod Kozím hrádkem then has no bus towards the centre."
   ],
   [
    "642",
@@ -6152,7 +6980,7 @@
   ],
   [
    "911",
-   "911 every 30, 5 buses. Real trips with no slot within 10 minutes: Hodonín – Rohatec 12:50, 19:20; Rohatec – Hodonín 13:15, 19:45; Hodonín – Strážnice 13:20; Strážnice – Hodonín 14:00. Slots with no real bus: 911: Hodonín 12:20, 17:50, 18:50, 19:50; Strážnice 12:30, 13:00, 17:30, 18:30, 19:00, 19:30. No real bus the whole way: 911: Hodonín 19:20.",
+   "911 every 30, 5 buses. Real trips with no slot within 10 minutes: Hodonín – Strážnice 13:20; Strážnice – Hodonín 14:00. Slots with no real bus: 911: Hodonín 12:20, 17:50, 18:50, 19:50; Strážnice 12:30, 13:00, 17:30, 18:30, 19:00, 19:30. No real bus the whole way: 911: Hodonín 19:20.",
    "every 480, seven departures each way as they run, the same 5 buses."
   ],
   [
@@ -6167,12 +6995,12 @@
   ],
   [
    "930",
-   "930 every 60, 4 buses. Real trips with no slot within 10 minutes: Javorník – Veselí nad Moravou 14:06; Nová Lhota – Veselí nad Moravou 14:07; Veselí nad Moravou – Javorník 14:19; Veselí nad Moravou – Louka 15:19; Veselí nad Moravou – Tasov 16:26. Slots with no real bus: 930: Veselí nad Moravou 19:56; Javorník 13:25, 19:25.",
-   "every 480: Vápenky two and Javorník three departures each way as they run, 3 + 2 buses."
+   "930 every 45, 4 buses. Real trips with no slot within 10 minutes: Nová Lhota – Veselí nad Moravou 14:07, 18:10; Veselí nad Moravou – Nová Lhota 14:49, 16:56, 17:56; Louka – Veselí nad Moravou 15:45; Veselí nad Moravou – Tasov 16:26. Slots with no real bus: 930: Veselí nad Moravou 12:11, 16:41, 17:26, 18:11, 19:41; Javorník 12:40, 13:25, 14:55, 15:40, 17:55, 18:40, 19:25.",
+   "every 60, Veselí and Vápenky :56, the same 4 buses: one or two buses fewer than really between Veselí and Javorník."
   ],
   [
    "932",
-   "932 Suchov every 60, 1 bus. Real trips with no slot within 10 minutes: Nová Lhota – Veselí nad Moravou 12:57, 15:05; Suchov – Veselí nad Moravou 14:03, 19:31; Veselí nad Moravou – Nová Lhota 14:09; Veselí nad Moravou – Suchov 14:49. Slots with no real bus: 932 Suchov: Suchov 13:52, 14:52, 16:52, 17:52, 18:52, 19:52.",
+   "932 Suchov every 60, 1 bus. Real trips with no slot within 10 minutes: Nová Lhota – Veselí nad Moravou 12:57; Suchov – Veselí nad Moravou 14:03, 19:31; Veselí nad Moravou – Suchov 14:49. Slots with no real bus: 932 Suchov: Suchov 13:52, 14:52, 16:52, 17:52, 18:52, 19:52.",
    "Suchov every 480, three departures each way as they run, the same 1 bus."
   ],
   [
@@ -6181,9 +7009,34 @@
    "934 every 480, five departures each way as they run, the same 3 buses."
   ],
   [
-   "541, 522, 660 and 930",
-   "Typed every 60, one or two buses fewer than the real line in the heavier direction: 541 Hustopeče – Boleradice 8 of 9, 522 Hustopeče – Šitbořice 8 of 9, 660 Kyjov – Dražůvky 9 of 10, 930 out of Veselí 10 of 11, Hroznová Lhota – Tasov 8 of 10 and on to Javorník 8 of 9.",
-   "every 30: 2 buses more on each of the four."
+   "541, 522 and 660",
+   "Typed every 60, one bus fewer than the real line in the heavier direction: 541 Hustopeče – Boleradice 8 of 9, 522 Hustopeče – Šitbořice 8 of 9, 660 Kyjov – Dražůvky 9 of 10.",
+   "every 45: 1 bus more on each of the three."
+  ],
+  [
+   "551, 555, 565 and 566",
+   "One bus fewer than the real line: 551 Bořetice – Kobylí 9 of 10 (the 12:30 from Velké Pavlovice), 555 Valtice – Lednice 7 of 8 (the 14:42), 565 8 of 9 each way (the 14:12 from the cemetery, back 14:27), 566 from Valtická 8 of 9 (the first real one leaves at 12:00).",
+   "1 bus more on each of the four."
+  ],
+  [
+   "531",
+   "The trip Šakvice 14:06 – Popice and back at 14:16 is not typed; Šakvice has 543 and Popice 531 and 540.",
+   "a line of its own, every 480: 1 bus more."
+  ],
+  [
+   "661",
+   "Typed as it runs, 2 buses. Násedlovice 15:01 and 16:01 are the ways back of the two buses.",
+   "Kyjov 15:32 for the real 15:27, Násedlovice 13:01, 14:59 and 16:04: 1 bus."
+  ],
+  [
+   "667",
+   "Typed as it runs, 2 buses, and 667 zpět, 1 bus. The 14:39 of 667 zpět is the bus from Ježov (14:42), which joins at Hýsly.",
+   "667 at 14:28 for the real 14:24: 1 bus instead of 2."
+  ],
+  [
+   "174",
+   "Mikulov 13:07 really turns at Jevišovka and leaves there at 13:48 by Drnholec, škola. Here it runs on to Hrušovany, and the bus back is at Jevišovka at 14:10.",
+   "the 13:07 to Jevišovka and the 13:48 back as a line of its own, every 480: 1 bus more."
   ]
  ],
  "network_state": [

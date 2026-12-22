@@ -78,7 +78,7 @@ R.update({
 '902': 'Three round trips as they run, 1 bus (same as hourly, which typed ghosts after 16:05).',
 '665': 'Five each way as they run, 2 buses (the hourly row typed 13:40 and 16:40 with no bus).',
 '540': 'Every 60 fails Step 4 at Mikulov (13:27 and 14:27 in the window against two slots); at Mikulov 8 arrive and 8 leave 12:00-19:00 (the 13:27 comes back as Hustopeče 14:31). Typed as it runs, 8 each way, 4 buses: the exact row passes, the hourly one does not.',
-'933': 'Outstation at Žeravice (3 in, 6 out): 3/3 as they run. The Uherský Ostroh round is listed: Chaloupky, Břestek, Milokošť and Uherský Ostroh are on line 956 of the Uherskohradišťsko sheet (paused); Veselí, Hutník u školy (two trips) is on the owner check, 1 bus.',
+'933': 'Outstation at Žeravice (3 in, 6 out): 3/3 as they run. The Uherský Ostroh round is listed: Chaloupky, Břestek, Milokošť and Uherský Ostroh are on line 956 of the Uherskohradišťsko page; Veselí, Hutník u školy (two trips) is on the owner check, 1 bus.',
 '911': 'Typed as it runs to Veselí, 7 each way. The Strážnice turns (4 out, 2 back) are not a branch (3+ each way at a repeating minute is needed) and every stop is on the line: listed.',
 '663': 'Hodonín – Kyjov typed as it runs (8 each way); the quarter-hour buses 13:25-14:32 run the same road with no stop of their own: listed (Step 8), so both legs read FEWER in the early afternoon. Dubňany, kostel shorts 8/8.',
 '668': 'Hourly :53 / :23, one bus; the 17:23 slot stands for the real 17:13 (owner check, with the exact every-480 option at 2 buses); ghost slots 13:23, 14:23, 18:23, 17:53, 18:53 named on the card.',

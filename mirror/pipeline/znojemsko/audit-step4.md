@@ -1,11 +1,13 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 149; ok 72, EMPTY 58, MORE 0, FEWER 19; failing legs FIXABLE 73, IRREGULAR 4. (-) = window slot without a real departure within 3 min.
+Timed legs: 161; ok 72, EMPTY 71, MORE 0, FEWER 18; failing legs FIXABLE 85, IRREGULAR 4. (-) = window slot without a real departure within 3 min.
 
-## znojemsko: 149 timed legs, 72 ok, 58 EMPTY, 0 MORE, 19 FEWER (0 auto, 149 hand); failing: 73 FIXABLE, 4 IRREGULAR
+## znojemsko: 161 timed legs, 72 ok, 71 EMPTY, 0 MORE, 18 FEWER (0 auto, 161 hand); failing: 85 FIXABLE, 4 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
+| 817 | 817 | 90 | Znojmo, nádraží → Čížov | EMPTY | hand | 13:00(-) 14:30 16:00(-) 17:30(-) 19:00 | 13:30 14:30 15:00 17:00 19:00 | FIXABLE: every 480 1:00 3:00 5:30 6:30 7:00 (7 exact over the day) |
+| 817 | 817 | 90 | Horní Břečkov, Čížov → nádraží | EMPTY | hand | 12:12 13:42(-) 15:12 16:42(-) 18:12 19:42(-) | 12:12 14:12 15:12 16:12 18:12 | FIXABLE: every 240 0:12 2:12 3:12 (8 exact over the day) |
 | 819 | 819 | 60 | Znojmo, nádraží → FREEPORT | EMPTY | hand | 12:00(-) 13:00(-) 14:00(-) 15:00 16:00 17:00 18:00(-) 19:00 | 12:20 13:18 14:18 15:00 16:00 17:00 19:00 | FIXABLE: every 480 0:00 1:00 3:00 4:20 5:18 6:18 7:00 (8 exact over the day) |
 | 819 | 819 | 60 | Chvalovice, Hatě, FREEPORT → nádraží | EMPTY | hand | 12:32(-) 13:32(-) 14:32 15:32 16:32 17:32 18:32(-) 19:32 | 12:54 13:39 14:34 15:32 16:29 17:32 19:32 | FIXABLE: every 480 0:29 1:32 3:32 4:54 5:39 6:34 7:32 (8 exact over the day) |
 | 825 | 825 | 60 | Znojmo, nádraží → hostinec | EMPTY | hand | 12:21(-) 13:21 14:21 15:21 16:21 17:21 18:21(-) 19:21 | 12:01 13:21 14:21 15:21 16:21 17:21 19:21 | FIXABLE: every 480 0:21 1:21 3:21 4:01 5:21 6:21 7:21 (8 exact over the day) |
@@ -18,9 +20,12 @@ Timed legs: 149; ok 72, EMPTY 58, MORE 0, FEWER 19; failing legs FIXABLE 73, IRR
 | 108 | 108 + 158 Hostěradice | 480 | Hostěradice, náměstí → rozcestí 4.0 | EMPTY | hand | 12:59(-) |  | IRREGULAR |
 | 158 | 158 + 443 | 480 | Tavíkovice, hostinec → železniční stanice | FEWER | hand | 14:14 | 13:14 14:14 15:24 | FIXABLE: every 180 0:24 2:14 (6 exact over the day) |
 | 158 | 158 + 443 | 480 | Moravský Krumlov, železniční stanice → hostinec | FEWER | hand | 15:42 | 13:42 14:42 15:42 | FIXABLE: every 240 1:42 2:42 3:42 (8 exact over the day) |
+| 158 | 158 Tavíkovice | 480 | Tavíkovice, hostinec → obecní úřad | EMPTY | hand | 13:37 16:14(-) | 13:37 15:40 | FIXABLE: every 480 5:37 7:40 (2 exact over the day) |
+| 158 | 158 Hrušovany | 480 | Miroslav, autobusová stanice → Lidická VÚPP | EMPTY | hand | 13:02(-) 15:02(-) | 13:48 | FIXABLE: every 480 5:48 (1 exact over the day) |
+| 158 | 158 Hrušovany | 480 | Hrušovany nad Jevišovkou, Lidická VÚPP → autobusová stanice | EMPTY | hand | 14:03(-) 16:14 | 16:14 | FIXABLE: every 480 0:14 (1 exact over the day) |
 | 820 | 820 | 60 | Znojmo, nádraží → škola | EMPTY | hand | 12:00(-) 13:00(-) 14:00 15:00 16:00 17:00 18:00(-) 19:00 | 14:00 15:00 16:00 17:00 19:00 | FIXABLE: every 480 0:00 1:00 3:00 6:00 7:00 (5 exact over the day) |
 | 820 | 820 | 60 | Hevlín, škola → nádraží | EMPTY | hand | 12:59(-) 13:59(-) 14:59 15:59 16:59 17:59 18:59(-) 19:59(-) | 14:59 15:59 16:59 17:59 | FIXABLE: every 360 2:59 3:59 4:59 5:59 (6 exact over the day) |
-| 820 | 820 Jaroslavice | 480 | Znojmo, nádraží → Jaroslavice | FEWER | hand | 13:30 | 13:30 14:00 14:30 | FIXABLE: every 90 0:00 0:30 (4 exact over the day) |
+| 820 | 820 Jaroslavice | 480 | Jaroslavice → nádraží | EMPTY | hand | 13:32 14:13 14:58(-) | 13:32 14:12 | FIXABLE: every 480 5:32 6:12 (2 exact over the day) |
 | 821 | 821 | 90 | Znojmo, nádraží → Velký Karlov | EMPTY | hand | 12:45(-) 14:15(-) 15:45(-) 17:15(-) 18:45(-) | 12:30 15:10 16:10 17:10 19:10 | FIXABLE: every 480 0:10 1:10 3:10 4:30 7:10 (7 exact over the day) |
 | 821 | 821 | 90 | Velký Karlov → nádraží | EMPTY | hand | 12:03(-) 13:33(-) 15:03(-) 16:33(-) 18:03(-) 19:33(-) | 12:30 15:18 17:38 | FIXABLE: every 480 1:38 4:30 7:18 (4 exact over the day) |
 | 821 | 821 Křídlůvky | 480 | Znojmo, nádraží → Velký Karlov | FEWER | hand | 12:30 | 12:30 14:07 15:10 16:10 17:10 19:10 | FIXABLE: every 480 0:10 1:10 3:10 4:30 6:07 7:10 (8 exact over the day) |
@@ -34,12 +39,13 @@ Timed legs: 149; ok 72, EMPTY 58, MORE 0, FEWER 19; failing legs FIXABLE 73, IRR
 | 812 | 812 + 443 Němčičky | 480 | Znojmo, nádraží → hostinec | FEWER | hand | 15:21 | 14:21 15:21 16:21 | FIXABLE: every 480 0:21 6:21 7:21 (3 exact over the day) |
 | 812 | 812 + 443 Němčičky | 480 | Tavíkovice, hostinec → Horní Kounice | FEWER | hand | 16:24 | 14:14 15:24 16:24 17:24 | FIXABLE: every 480 0:24 1:24 6:14 7:24 (6 exact over the day) |
 | 812 | 812 + 443 Němčičky | 480 | Horní Kounice → hostinec | EMPTY | hand | 19:53(-) | 12:18 18:18 | FIXABLE: every 480 2:18 4:18 (4 exact over the day) |
-| 432 | 432 | 60 | Ivančice, náměstí → nádraží | EMPTY | hand | 12:38 13:38 14:38 15:38 16:38 17:38 18:38(-) 19:38(-) | 12:38 13:38 14:38 15:38 16:38 17:38 | FIXABLE: every 240 0:38 1:38 3:38 (7 exact over the day) |
-| 432 | 432 | 60 | Znojmo, nádraží → náměstí | EMPTY | hand | 12:56 13:56 14:56 15:56 16:56 17:56(-) 18:56 19:56(-) | 12:56 13:56 14:56 15:56 16:56 18:56 | FIXABLE: every 360 0:56 1:56 2:56 3:56 4:56 (8 exact over the day) |
+| 432 | 432 | 120 | Ivančice, náměstí → nádraží | EMPTY | hand | 12:38 14:38 16:38 18:38(-) | 12:38 14:38 16:38 | FIXABLE: every 480 0:38 4:38 6:38 (3 exact over the day) |
+| 432 | 432 | 120 | Znojmo, nádraží → náměstí | EMPTY | hand | 13:56 15:56 17:56(-) 19:56(-) | 13:56 15:56 | FIXABLE: every 480 5:56 7:56 (2 exact over the day) |
+| 432 | 432 Petrovice | 120 | Ivančice, náměstí → nádraží | EMPTY | hand | 13:38 15:38 17:38 19:38(-) | 13:38 15:38 17:38 | FIXABLE: every 360 3:38 5:38 (4 exact over the day) |
 | 432 | 432 Moravský Krumlov | 60 | Ivančice, náměstí → autobusové nádraží | EMPTY | hand | 12:58 13:58 14:58 15:58 16:58 17:58(-) 18:58(-) 19:58(-) | 12:58 13:58 14:58 15:58 16:58 18:18 19:48 | FIXABLE: every 480 0:58 2:18 3:48 4:58 5:58 6:58 7:58 (8 exact over the day) |
 | 432 | 432 Moravský Krumlov | 60 | Moravský Krumlov, autobusové nádraží → náměstí | EMPTY | hand | 12:29(-) 13:29 14:29 15:29 16:29 17:29(-) 18:29(-) 19:29(-) | 12:49 13:29 14:29 15:29 16:29 18:49 | FIXABLE: every 360 0:49 1:29 2:29 3:29 4:29 (7 exact over the day) |
-| 810 | 810 | 60 | Znojmo, nádraží → náměstí | EMPTY | hand | 12:42 13:42 14:42(-) 15:42(-) 16:42 17:42(-) 18:42(-) 19:42(-) | 12:42 13:42 14:52 15:12 16:42 17:32 19:37 | FIXABLE: every 480 0:42 1:32 3:37 4:42 5:42 6:52 7:12 (8 exact over the day) |
-| 810 | 810 | 60 | Hostěradice, náměstí → nádraží | EMPTY | hand | 12:30(-) 13:30(-) 14:30(-) 15:30(-) 16:30(-) 17:30(-) 18:30(-) 19:30(-) | 13:18 14:08 15:08 17:26 | FIXABLE: every 480 1:26 5:18 6:08 7:08 (4 exact over the day) |
+| 810 | 810 | 60 | Znojmo, nádraží → autobusová stanice | EMPTY | hand | 12:42 13:42 14:42(-) 15:42(-) 16:42 17:42(-) 18:42(-) 19:42(-) | 12:42 13:42 14:52 15:12 16:42 17:32 19:37 | FIXABLE: every 480 0:42 1:32 3:37 4:42 5:42 6:52 7:12 (8 exact over the day) |
+| 810 | 810 | 60 | Miroslav, autobusová stanice → nádraží | EMPTY | hand | 12:44(-) 13:44(-) 14:44(-) 15:44(-) 16:44(-) 17:44(-) 18:44(-) 19:44(-) | 13:10 14:00 15:00 17:18 | FIXABLE: every 480 1:18 5:10 6:00 7:00 (4 exact over the day) |
 | 816 | 816 Vratěnín | 480 | Vratěnín → nádraží | EMPTY | hand | 15:28 17:28 19:28(-) | 13:28 15:28 17:28 | FIXABLE: every 480 1:28 5:28 7:28 (5 exact over the day) |
 | 816 | 816 Vranov | 90 | Znojmo, nádraží → Zámecký hotel | FEWER | hand | 13:02 14:32 16:02 17:32(-) 19:02 | 13:02 13:32 14:02 14:32 15:02 16:02 17:02 18:02 19:02 | FIXABLE: every 180 0:02 1:02 2:02 2:32 (11 exact over the day) |
 | 816 | 816 Vranov | 90 | Vranov nad Dyjí, Zámecký hotel → nádraží | EMPTY | hand | 12:25(-) 13:55(-) 15:25(-) 16:55(-) 18:25(-) 19:55(-) | 12:15 13:15 14:12 15:15 16:15 17:15 18:15 | FIXABLE: every 480 0:15 1:15 2:15 4:15 5:15 6:12 7:15 (10 exact over the day) |
@@ -57,8 +63,12 @@ Timed legs: 149; ok 72, EMPTY 58, MORE 0, FEWER 19; failing legs FIXABLE 73, IRR
 | 442 | 442 | 60 | Moravský Krumlov, železniční stanice → autobusové nádraží | EMPTY | hand | 12:42(-) 13:42 14:42 15:42 16:42 17:42(-) 18:42 19:42(-) | 13:42 14:22 14:42 15:42 16:42 18:42 | FIXABLE: every 360 0:42 2:22 2:42 3:42 4:42 (7 exact over the day) |
 | 442 | 442 | 60 | Hrotovice, autobusové nádraží → železniční stanice | EMPTY | hand | 12:45(-) 13:45(-) 14:45(-) 15:45(-) 16:45(-) 17:45(-) 18:45(-) 19:45(-) | 13:10 16:10 | FIXABLE: every 480 0:10 5:10 (2 exact over the day) |
 | 440 | MHD Moravský Krumlov průmyslová zóna | 480 | Moravský Krumlov, železniční stanice → restaurace | FEWER | hand | 18:12 | 14:13 15:12 16:12 16:42 17:12 17:42 18:12 | FIXABLE: every 360 0:12 2:13 3:12 4:12 4:42 5:12 5:42 (11 exact over the day) |
+| 445 | 445 Kadov | 480 | Miroslav, autobusová stanice → Kadov | EMPTY | hand | 14:37 15:37 16:37(-) 18:37(-) | 14:37 15:37 | FIXABLE: every 360 2:37 3:37 (3 exact over the day) |
+| 445 | 445 Kadov | 480 | Kadov → autobusová stanice | EMPTY | hand | 14:48 15:48 16:48(-) 18:48(-) | 14:48 15:48 | FIXABLE: every 360 2:48 3:48 (3 exact over the day) |
 | 450 | 450 | 90 | Miroslav, autobusová stanice → Jiřice u Miroslavi | EMPTY | hand | 12:16(-) 13:46(-) 15:16(-) 16:46 18:16(-) 19:46(-) | 12:10 13:10 14:46 15:46 16:46 18:46 | FIXABLE: every 480 0:46 2:46 4:10 5:10 6:46 7:46 (6 exact over the day) |
 | 450 | 450 | 90 | Jiřice u Miroslavi → autobusová stanice | EMPTY | hand | 13:05(-) 14:35(-) 16:05(-) 17:35 19:05(-) | 12:01 13:01 14:06 15:36 17:36 | FIXABLE: every 360 0:01 2:06 3:36 5:36 (5 exact over the day) |
+| 104 | 104 Hrušovany | 480 | Brno, ÚAN Zvonařka → lékárna | EMPTY | hand | 14:40 19:30(-) | 14:40 | FIXABLE: every 480 6:40 (1 exact over the day) |
+| 104 | 104 Hrušovany | 480 | Hrušovany nad Jevišovkou, lékárna → ÚAN Zvonařka | EMPTY | hand | 13:10 16:05(-) | 13:10 13:39 | FIXABLE: every 480 5:10 5:39 (2 exact over the day) |
 | 164 | 164 | 60 | Pohořelice, náměstí → autobusové nádraží | EMPTY | hand | 12:39(-) 13:39 14:39 15:39 16:39 17:39 18:39(-) 19:39(-) | 13:39 14:09 14:39 15:39 16:10 16:39 17:39 18:44 | FIXABLE: every 480 0:10 0:39 1:39 2:44 5:39 6:09 6:39 7:39 (9 exact over the day) |
 | 164 | 164 | 60 | Moravský Krumlov, autobusové nádraží → náměstí | EMPTY | hand | 12:34(-) 13:34(-) 14:34 15:34 16:34 17:34(-) 18:34(-) 19:34(-) | 12:54 14:34 15:34 16:34 17:41 | FIXABLE: every 480 0:34 1:41 4:54 6:34 7:34 (5 exact over the day) |
 | 164 | 164 + 446 | 480 | Pohořelice, náměstí → obecní úřad | FEWER | hand | 13:39 18:44 | 13:39 14:09 14:39 15:39 16:10 16:39 17:39 18:44 | FIXABLE: every 480 0:10 0:39 1:39 2:44 5:39 6:09 6:39 7:39 (9 exact over the day) |
@@ -67,6 +77,8 @@ Timed legs: 149; ok 72, EMPTY 58, MORE 0, FEWER 19; failing legs FIXABLE 73, IRR
 | 446 | 446 | 120 | Loděnice, obecní úřad → autobusové nádraží | EMPTY | hand | 12:00(-) 14:00(-) 16:00 18:00(-) | 16:00 | FIXABLE: every 480 0:00 (1 exact over the day) |
 | 835 | 835 | 60 | Lechovice, zámek → požární zbrojnice | EMPTY | hand | 12:00(-) 13:00(-) 14:00 15:00 16:00(-) 17:00 18:00(-) 19:00(-) | 13:10 14:00 15:00 17:00 | FIXABLE: every 480 1:00 5:10 6:00 7:00 (4 exact over the day) |
 | 835 | 835 | 60 | Žerotice, požární zbrojnice → zámek | EMPTY | hand | 12:31(-) 13:31 14:31 15:31 16:31(-) 17:31 18:31(-) 19:31(-) | 13:31 14:31 15:31 17:31 | FIXABLE: every 480 1:31 5:31 6:31 7:31 (5 exact over the day) |
+| 836 | 836 | 480 | Lechovice, obecní úřad → střed | EMPTY | hand | 13:28(-) 16:58 17:58 18:58 | 16:58 17:58 18:58 | FIXABLE: every 480 0:58 1:58 2:58 (3 exact over the day) |
+| 836 | 836 | 480 | Hodonice, střed → obecní úřad | EMPTY | hand | 13:07(-) 14:07(-) 17:12 18:12 | 17:12 18:12 | FIXABLE: every 480 1:12 2:12 (2 exact over the day) |
 | 835801 | MHD Znojmo 801 | 60 | Kuchařovice, točna → sýpka | FEWER | hand | 12:41 13:41 14:41 15:41 16:41 17:41 18:41 19:41 | 12:41 13:41 14:19 14:41 15:11 15:39 16:11 16:41 17:41 18:39 19:41 | FIXABLE: every 120 0:39 0:41 1:41 (12 exact over the day) |
 | 835801 | MHD Znojmo 801 | 60 | Znojmo, Hradiště, sýpka → točna | EMPTY | hand | 12:11(-) 13:11(-) 14:11(-) 15:11 16:11 17:11(-) 18:11(-) 19:11(-) | 12:41 13:39 14:01 14:31 14:51 15:11 15:41 16:11 16:51 17:41 19:01 | FIXABLE: every 360 0:41 1:01 2:01 2:31 2:51 3:11 3:41 5:41 (12 exact over the day) |
 | 835801 | MHD Znojmo 801 Nemocnice | 120 | Znojmo, Nemocnice → nádraží | EMPTY | hand | 12:15(-) 14:15 16:15(-) 18:15(-) | 14:15 15:35 18:35 | FIXABLE: every 480 2:35 6:15 7:35 (3 exact over the day) |

@@ -446,3 +446,42 @@ Single trips on side roads without a slot, every stop on another line: 640, 641 
 - `audit-branch.txt`: 631 as before; 651, whose stretch to Brankovice the Střílky trips use too (they have their own line); "beyond" on 650 Nesovice and 741 + 742: trips that run on to Bohdalice and to Pustiměřská, which another line of the card carries; and on 640: the 13:36 starts at Bučovice, u školy, 5 minutes before the bus station.
 - `audit-passing.txt`: 630, 602 and 156 are as before (lines not redesigned).
 
+## Thin places corrected
+
+After the audit of thin stretches (`registers/JMK/2026-12-22/thin_audit.md`). For the lines named here this section replaces what the sections above say (the rows "156", "602", "632" and "983" of "Lines left as they are" no longer hold). Counts are the buses of this page on the stretch, 12:00-20:00, there / back. The 227 trips of 156, 602, 620, 631, 632, 640 and 983 were compared with the export of 11 Dec, stop by stop: all the same.
+
+Simutrans lines 60 → 62, buses 86 → 87.
+
+| Gap | Stretch | Real | Typed before | Typed now | Done | Buses |
+|---|---|---|---|---|---|---|
+| 20 | Kučerov - Hlubočany | 10 / 8 | 8 / 9 | 10 / 12 | 156 every 45 instead of every 60 | 0 |
+| 22 | Slavkov - Nížkovice | 10 / 8 | 9 / 8 | 11 / 10 | new line 631 Kobeřice | +1 |
+| 22 | Nížkovice - Kobeřice | 10 / 7 | 9 / 8 | 11 / 10 | the same line | |
+| 31 | Letonice - Dražovice | 9 / 10 | 8 / 9 | 10 / 11 | new line 602 Rousínov | +1 |
+| 32 | Křižanovice - Hodějice | 2 / 2 | 1 / 2 | 2 / 3 | 632 with two trips each way | -1 |
+| section 3 | Slavkov, railway station - bus station | 21 / 17 | 17 / 17 | 27 / 19 | 620 back by the railway station, as its 19:40 | 0 |
+| section 3 | Bučovice, zdravotní středisko - jatky | 5 / 2 | 0 / 0 | 8 / 8 | 640 by zdravotní středisko both ways, as its 12:19 and 12:45 | 0 |
+| one short | Rybníček - Medlovice, rozcestí | 11 / 7 | 10 / 9 | 11 / 10 | 983 also at Vyškov 16:50 | 0 |
+
+Why this form:
+
+- 156: every 60 with its real minutes and a line for the three buses from Bohdalice needs 3 buses; every 45 has eleven trips each way with the 2 it has. The bus stands only 2 and 3 minutes at the ends (41 + 44 minutes in 90): the tightest line of the page. Mean wait Hlubočany → Vyškov 28 → 22 minutes (really 30); Vyškov → Bohdalice, with 166, 15 → 17 (really 29), as it leaves 2 minutes before 166 three times in the afternoon; no other offset is better by more than a minute, and :05 keeps the most real minutes.
+- 602 Rousínov: Bučovice 13:32 and 15:30, Rousínov 14:01 and 20:59 (725602/72, 727602/34, 725602/75, 725602/83), all real. The road and the 28 minutes to Rousínov are those of the 13:32: without Bučovice, zdravotní středisko and Podbřežice, village, where the longer trips call (727602/22 and /28, 34 to 35 minutes, which would miss the 14:01). Both keep more buses than in reality (640; 602 every hour). The turn at Rousínov 14:00 → 14:01 is the real bus's: the IDS JMK feed of 28 Sep gives the 13:27 a departure at 14:01 at its last stop.
+- 631 Kobeřice: Slavkov 13:51 (728631/60), Kobeřice 6:18 and 19:38 (727631/131, 728631/31) are real. Slavkov 15:29 is the real 15:27 (728631/20, through from Vyškov 14:44) 2 minutes later: 631 Slavkov arrives at 15:27, and here people change. 631 Slavkov lengthened to Nížkovice would stay at 1 bus, but its way back would leave Slavkov 4 to 14 minutes before the hourly 631.
+- 632: 14:50 → 14:52 at Slavkov, so one bus does both trips.
+
+What stays short, `oneway_check.py` 53 → 31 rows:
+
+| Rows | Reason |
+|---|---|
+| Brno - Rousínov - Vyškov (5 rows, one to five short) | the 107 that stay at Vyškov (card) |
+| Bučovice, u školy → dům mládeže, 11 → 8 | school buses start at the bus station here (To check) |
+| Vyškov, Tyršova → Marchanice, 4 → 1 | three shift buses around 14:00 (To check) |
+| Dědice, náměstí Svobody → kasárna, 23 → 21 | 750 leaves Vyškov 18 times as in reality; one real bus left before noon, one of ours passes after 20:00 |
+| 610 Bohumilice, 2 → 0 | 541 (Left out) |
+| 630 between Slavkov, poliklinika and Hodějice (4 rows) and Křenovice → Šaratice, 640 Křižanovice → Rašovice, 651 Brankovice, škola 14:03 | one bus short, named in To check |
+| Šaratice → Hostěrádky, 11 → 10 | the 630 of 15:56, off the pattern (card of 630) |
+| 750 Rychtářov → Studnice, 6 → 5 | the first real one left Vyškov before noon |
+| the other rows | single trips on side roads: 641 by the garages 12:30 and 12:48; 166 from motorest 12:31; 167 Senetářov 12:41; 602 from u školy 12:57; 753 Pačlavice 12:59 (2 rows) and Vyškov 14:09; 754 Orlovice 15:30 (2 rows); 644 13:38 by u školy; 650 Nesovice 16:39; 731 Olšany 18:07 |
+
+`thin_both.py` lists nothing. `settle_check.py`: the 107 rows, 610 at Klobouky, and 750 at Dědice (the check leaves out the buses that call at stops of Vyškov again after Dědice; all three 750 lines pass it, 18 each way). `spacing_check.py`: 630 + 610 Lovčičky (the wait is shorter than the real one) and 167 + 157 (Blanensko; no shift shortens it by 3 minutes), both as before. `double_check.py`: nothing on this page. `simplify_check.py` against the published page: over the limit 0, stops lost 0; nine trips of 156 are 12 to 20 minutes from a trip now, the price of every 45.

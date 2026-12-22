@@ -544,3 +544,55 @@ Before: MHD Znojmo 807, MHD Znojmo 807 nádraží: 2 buses. Now 3. Typed 12:00-2
   - nádraží → točna: 13:43(-) 15:43(-) 17:43(-) 19:43; 19 min; typed 42
 
 Koželužská: nine trips each way, one more than every 60 gives and one more than a row of eight holds: every 30, 2 buses, at the real minutes. Station: four each way, every 120, 1 bus, set between the half-hourly buses. The real two buses as two hourly lines would leave Koželužská with eight trips for nine.
+
+## Thin places corrected
+
+After the audit of thin stretches (`registers/JMK/2026-12-22/thin_audit.md`). For the lines named here this section replaces what the sections above say; the reasons "Pravice has 822", "Kadov has 432" and "817, 8 of 10 trips" no longer stand. Counts are the buses of this page on the stretch, 12:00-20:00, there / back. The 319 trips of 104, 158, 432, 445, 810, 811, 817, 820 and 836 were compared with the export of 11 Dec, stop by stop: all the same.
+
+Simutrans lines 70 → 76, buses 112 → 118.
+
+| Gap | Stretch | Real | Typed before | Typed now | Done | Buses |
+|---|---|---|---|---|---|---|
+| 2 | Lechovice - Tasovice | 3 / 2 | 0 / 0 | 4 / 4 | new line 836, all eight real trips of the day | +1 |
+| 5 | Višňové - Medlice | 3 / 2 | 1 / 0 | 3 / 2 | new line 158 Tavíkovice | +1 |
+| 9 | Miroslav - Kadov | 2 / 2 | 0 / 0 | 4 / 4 | new line 445 Kadov, the real minutes of morning and afternoon | +1 |
+| 16 | Pohořelice - Vlasatice | 10 / 9 | 8 / 8 | 10 / 10 | new line 104 Hrušovany, back by Pastviny | +1 |
+| 17 | Břežany - Pravice | 9 / 10 | 8 / 8 | 10 / 10 | new line 158 Hrušovany | +1 for 17 and 18 |
+| 18 | Damnice - Miroslav | 8 / 7 | 6 / 6 | 8 / 8 | the same line | |
+| 19 | Vrbovec - Načeratice, křižovatka | 3 / 0 | 1 / 0 | 3 / 0 | 820 Jaroslavice with three trips each way | 0 |
+| 21 | Hostěradice - Miroslav | 9 / 8 | 7 / 8 | 15 / 16 | 810 runs on to Miroslav | 0 |
+| 24 | Bezkov - Podmolí | 5 / 5 | 4 / 4 | 5 / 6 | 817 every 90 | 0 |
+| - | Dobelice - Petrovice | 4 / 6 | 1 / 9 | 5 / 9 | 432 every 120 by Kadov, new line 432 Petrovice every 120 | +1 |
+| section 3 | Horní Dunajovice, Domčice - Želetice, škola | 8 / 7 | 6 / 7 | 14 / 7 | 811 + 444 back by Želetice, škola, 2 minutes longer | 0 |
+
+Why this form:
+
+- 17 and 18 are one line. The audit had 158 lengthened to Hrušovany (0 buses, both rows change) and a line Miroslav - Dolenice (+1). One line Miroslav - Hrušovany closes both with the same +1 and leaves 158 alone. Hrušovany 16:14 is the real 729158/144; Hrušovany 14:03 is at Dolenice at 14:22, the minute of 729158/216. Out it takes the road of 729158/213 by Kašenec as far as Dolenice, then that of 727158/33. Miroslav 13:02 and 15:02 lie between the hourly :32; the bus cannot leave at the real 13:48 and be at Hrušovany for 14:03.
+- 158 Tavíkovice: Tavíkovice 13:37 is real. Horní Dunajovice 12:44 and 15:44 are the real 12:42 and 15:42 (727158/8, /32, one bus with the 158 from Miroslav) 2 minutes later: the 158 arrives in that very minute, and here people change. The real 15:40 back crosses the 15:42, so with one bus it leaves at 16:14; with the 15:40 it needs 2 buses.
+- 836, 445 Kadov: an every-480 row repeats eight hours later, so the morning trips were taken for the extra values. Every value typed is a real departure.
+- 104 Hrušovany: 729104/361 (Pohořelice 12:00), 729104/301 (Brno 14:40) and 727104/84 (Hrušovany 13:10) to the minute. Back it takes the road of 729104/362 by Pastviny as far as Pohořelice, so the stop is no longer uncovered; 5 minutes longer, 1 bus either way. The 11:30 also runs at 19:30, with no real bus.
+- 820 Jaroslavice: Jaroslavice 13:32 is the real 13:26 from Hrádek. 14:12 → 14:13 because the bus of the 13:30 comes at 14:11; the feed shows no 1-minute turn there. 2 buses as before.
+- 810: two of its real trips, and most of the day's, run to and from Miroslav. No bus more, still every 60. The new way back leaves Hostěradice at :52, 26 minutes after 432 + 810 (17:26), before at :30, 4 minutes after it.
+- 817: every 90 at Znojmo 14:30 and Čížov 12:12 keeps five real minutes (the audit's 12:00 and 12:42 three); the added line would have cost a bus.
+- 432: two lines every 120 as ordered. One line every 120 with both roads in its schedule (4 rows) would need 3 buses; it is the other way in To check. Petrovice is in the odd hours (13:38, 15:38, 17:38), so that it does not double 432 + 810 at 16:38.
+
+What stays short, `oneway_check.py` 79 → 40 rows:
+
+| Rows | Reason |
+|---|---|
+| Brno → Znojmo, 22 → 16 | the 108 expresses, named on the card |
+| 803 Pod Soudním vrchem, 6 → 0 | buses start there; here at the hospital, by the other road (card, To check) |
+| 825 by Kasárna, 4 rows, 3 → 0, 3 → 0, 6 → 4, 5 → 4 | 825 takes the other road; Kasárna has 815 every hour (To check) |
+| 818 Havraníky → Sedlešovice, 3 → 0 | the way back goes round Konice (card) |
+| 811 Tvořihráz, Loucký mlýn → Žerotice, Kyjovická, 2 → 0 | two early trips go by Kyjovice, which has 835 every hour (card); with 4 minutes more the 811 misses its minute at Trstěnice |
+| Loděnice, škola → obecní úřad, 12 → 10 | 446 turns at obecní úřad, one stop away; 164 stops at both every hour (To check) |
+| Višňové, škola → náměstí, 2 → 0 | the 444 that start at the school (card of 811) |
+| Vémyslice, váha → Petrovice, 2 → 0 | the 443 and 444 by Dobelice, obecní úřad (Left out) |
+| Moravský Krumlov, Kavalírka → Durdice, 10 → 8 | three of the 164 skip the town centre (card of 164) |
+| 814 (2 rows), 813 / 814 at Jevišovice | the 16:01 stays at Slatina |
+| 450 Bohutice and Olbramovice → Jiřice, 6 → 5 | six leave Miroslav as in reality; our last one, 19:46, passes after 20:00 |
+| 450 and 164 in Olbramovice (2 rows), 164 Pohořelice → industrial zone, 445 Miroslav → Moravský Krumlov, 812 Ratišovice, 809 / 818 Popice | one bus short, named in To check |
+| Znojmo, Přímětická Resslova → Křížový sklep, 17 → 16 | the 814 of 16:01 |
+| the other rows | single trips on side roads: 811 Trstěnice 12:07 and Znojmo 13:51; 812 Tavíkovice 13:00 and Rouchovany 19:24; 814 Pulkov 13:55 (2 rows); 820 Znojmo 12:15 on to Hrádek; 802 12:21; 803 13:27; 818 19:00 (3 rows); 432 Znojmo 15:56 by Budkovice; 440 19:49; 830 Vranov 11:15 |
+
+`thin_both.py` keeps 446 and 825 (above); 158 and 445 are gone. `settle_check.py`: 16 rows of 158 to and from Tavíkovice and one of Miroslav from Hrušovany are lost direct rides, everyone changes at Horní Dunajovice (2 minutes) and at Břežany; every stretch on the way has its buses. `spacing_check.py`: 817 + 801 is gone; 802 + 804 Nesachleby as before. `double_check.py`: 817 + 801 three times (ten different minutes for eleven real ones, before eight); 432 and 432 Petrovice with 441 inside Moravský Krumlov, 802 with 804, and 804 with 807 as before. `simplify_check.py` against the published page: over the limit 0, stops lost 0; six trips have no trip within 10 minutes or a shorter one now: four of 817 (30 minutes), 158/125 (change at Horní Dunajovice), 445/104 (its nearest is the Kadov bus of the same minute; to Moravský Krumlov the 14:27).

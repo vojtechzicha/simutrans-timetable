@@ -512,9 +512,9 @@ NOT_MODELLED = [
     '<b>S31:</b> Nové Město na Moravě – Tišnov, Tišnov 19:33 – Bystřice nad Pernštejnem, and the early and late trains. Žďár nad Sázavou – Nové Město na Moravě also has the 256 trains (Žďársko) and a Bystřice – Havlíčkův Brod train.',
     '<b>Long distance in Brno:</b> single early, late and night trains (Ex3 extras, EC Bad Schandau, RegioJet Brno – Praha), on the long-distance sheet\'s own Not modelled list.',
     '<b>R11 Brno – Jihlava – České Budějovice:</b> to come on the Jihlavsko sheet (Kraj Vysočina, paused).',
-    '<b>R13 Brno – Břeclav – Hodonín – Staré Město – Olomouc:</b> to come on the Olomoucko sheet (Olomoucký kraj, paused); R13 Staré Město is on Břeclavsko · Hodonínsko.',
+    '<b>R13 Brno – Břeclav – Hodonín – Staré Město – Olomouc:</b> on Olomoucko; R13 Staré Město is on Břeclavsko · Hodonínsko.',
     '<b>Os and R Brno / Zastávka u Brna – Náměšť nad Oslavou – Třebíč – Jihlava:</b> to come on the Třebíčsko sheet (Kraj Vysočina, paused). At Zastávka u Brna the trains to Náměšť nad Oslavou and Třebíč start.',
-    '<b>R12 Brno – Vyškov – Olomouc – Šumperk:</b> in the save already (3 trains); to come on the Zábřežsko · Mohelnicko sheet (Olomoucký kraj, paused).',
+    '<b>R12 Brno – Vyškov – Olomouc – Šumperk:</b> in the save already (3 trains); on Zábřežsko · Mohelnicko.',
 ]
 SHARED = {
     A_3: ['Tišnov – Brno hl. n. has four trains an hour: S3 Hustopeče + Židlochovice at :14 and :59, S3 Křižanov at :29, S3 Židlochovice at :44 (from Tišnov). '

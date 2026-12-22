@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 200; ok 155, EMPTY 39, MORE 0, FEWER 6; failing legs FIXABLE 38, IRREGULAR 7. (-) = window slot without a real departure within 3 min.
+Timed legs: 201; ok 156, EMPTY 39, MORE 0, FEWER 6; failing legs FIXABLE 38, IRREGULAR 7. (-) = window slot without a real departure within 3 min.
 
-## blanensko: 200 timed legs, 155 ok, 39 EMPTY, 0 MORE, 6 FEWER (0 auto, 200 hand); failing: 38 FIXABLE, 7 IRREGULAR
+## blanensko: 201 timed legs, 156 ok, 39 EMPTY, 0 MORE, 6 FEWER (0 auto, 201 hand); failing: 38 FIXABLE, 7 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@ Timed legs: 200; ok 155, EMPTY 39, MORE 0, FEWER 6; failing legs FIXABLE 38, IRR
 | 222 | 222 Horní Lhota | 60 | Blansko, autobusové stanoviště → autobusové stanoviště | EMPTY | hand | 13:45 14:45(-) | 13:45 14:49 | FIXABLE: every 288 0:25 4:09 (2 exact over the day) |
 | 223 | 223 | 60 | Blansko, autobusové stanoviště → Těchov | EMPTY | hand | 15:36(-) 16:36 | 16:36 | FIXABLE: every 120 0:36 (2 exact over the day) |
 | 230 | 230 | 60 | Olomučany, točna → autobusové stanoviště | EMPTY | hand | 14:09 15:09(-) | 14:09 14:50 15:25 | FIXABLE: every 120 0:09 0:50 1:25 (5 exact over the day) |
-| 231 | 231 | 60 | Blansko, autobusové stanoviště → Studnice | EMPTY | hand | 14:43 15:43(-) | 14:41 14:43 15:47 | FIXABLE: every 120 0:41 0:43 1:47 (11 exact over the day) |
+| 231 | 231 | 60 | Blansko, autobusové stanoviště → Studnice | EMPTY | hand | 14:43 15:43(-) | 14:41 15:47 | FIXABLE: every 480 6:41 7:47 (2 exact over the day) |
 | 231 | 231 Lipovec | 120 | Blansko, autobusové stanoviště → točna | FEWER | hand | 15:15 | 15:17 15:39 16:15 | FIXABLE: every 480 0:15 7:17 7:39 (3 exact over the day) |
 | 231 | 231 Lipovec | 120 | Lipovec, točna → autobusové stanoviště | EMPTY | hand | 16:10(-) |  | IRREGULAR |
 | 232 | 232 | 60 | Blansko, autobusové stanoviště → Vysočany | EMPTY | hand | 13:40(-) 14:40 | 14:40 | FIXABLE: every 180 2:40 (3 exact over the day) |

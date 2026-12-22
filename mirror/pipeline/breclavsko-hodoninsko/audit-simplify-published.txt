@@ -1,0 +1,78 @@
+# Simplify check, breclavsko-hodoninsko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 13 Simutrans lines change number; each must be a through join
+   521 521 + 522: 521 / 522
+   543 543 + 542: 542 / 543
+   570 570 + 555 Hlohovec: 555 / 570
+   570 570 + 555 Valtice: 555 / 570
+   570 550 + 570 + 555 + 159: 159 / 550 / 555 / 570
+   585 585 + 571: 571 / 585
+   109 109 + 551: 109 / 551
+   655 655 + 109: 109 / 655
+   655 655 + 660: 655 / 660
+   660 660 + 106: 106 / 660
+   662 662 + 551: 551 / 662
+   912 912 + 159: 159 / 912
+   940 930 + 940: 930 / 940
+
+3-4. TRIPS and RATE of the public lines that changed (19): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   159      real  20 |  12 →  14 |  14 |  11 →  14 |  20 →  24
+   174      real  11 |   9 →  10 |  10 |   9 →  10 |   9 →  11
+   531      real   9 |   6 →   7 |   8 |   7 →   8 |   6 →   8
+   540      real  18 |  16 →  16 |  17 |  16 →  17 |  16 →  24
+   542      real  27 |  19 →  12 |  16 |  22 →  15 |  22 →  27
+   543      real  18 |  14 →  18 |  18 |  14 →  18 |  14 →  18
+   550      real  18 |  16 →  17 |  17 |  15 →  16 |  17 →  25
+   563      real  12 |  12 →  12 |  12 |  12 →  12 |  12 →  13
+   569      real  16 |  14 →  16 |  16 |  14 →  16 |  14 →  16
+   570      real  23 |  16 →  18 |  20 |  17 →  19 |  19 →  27
+   572      real  36 |  29 →  31 |  34 |  31 →  31 |  44 →  48
+   585      real  15 |  10 →  10 |  13 |  13 →  13 |  17 →  17
+   667      real   8 |   7 →   8 |   8 |   7 →   8 |   7 →   8
+   911      real  26 |  24 →  24 |  26 |  23 →  25 |  32 →  38
+   912      real  10 |   5 →   3 |   4 |   6 →   4 |   9 →  12
+   930      real  24 |   7 →   4 |  15 |  16 →  14 |  18 →  24
+   931      real  19 |  12 →   7 |   8 |  13 →   8 |  16 →  20
+   932      real  17 |   8 →  11 |  14 |  11 →  14 |  20 →  24
+   933      real  12 |   6 →   2 |   3 |   6 →   3 |   6 →  10
+
+LOST trips (had a slot, now none within 10 min or cut short): 31
+   540/25 Mikulov, železniční stanice 14:27 → Hustopeče, autobusové nádraží 15:18: nearest slot 15 min off
+   542/73 Břeclav, autobusové nádraží 13:14 → Hustopeče, autobusové nádraží 14:10: nearest slot 15 min off
+   542/30 Hustopeče, autobusové nádraží 13:53 → Břeclav, autobusové nádraží 14:47: nearest slot 15 min off
+   542/28 Velké Bílovice, autobusové nádraží 14:11 → Břeclav, autobusové nádraží 14:37: nearest slot 21 min off
+   542/32 Hustopeče, autobusové nádraží 15:53 → Břeclav, autobusové nádraží 16:46: nearest slot 15 min off
+   542/75 Břeclav, autobusové nádraží 16:14 → Hustopeče, autobusové nádraží 17:10: nearest slot 15 min off
+   542/36 Hustopeče, autobusové nádraží 16:53 → Břeclav, autobusové nádraží 17:46: nearest slot 15 min off
+   542/35 Břeclav, autobusové nádraží 17:14 → Hustopeče, autobusové nádraží 18:10: nearest slot 15 min off
+   542/38 Hustopeče, autobusové nádraží 18:53 → Břeclav, autobusové nádraží 19:46: nearest slot 15 min off
+   542/77 Břeclav, autobusové nádraží 19:14 → Hustopeče, autobusové nádraží 20:10: nearest slot 15 min off
+   572/37 Břeclav, autobusové nádraží 12:40 → Týnec, váha 13:06: its slot stops short of the last stop
+   912/16 Bzenec, železniční stanice 15:13 → Hodonín, autobusové nádraží 15:55: nearest slot 41 min off
+   912/17 Hodonín, autobusové nádraží 16:10 → Bzenec, železniční stanice 16:52: nearest slot 30 min off
+   912/18 Bzenec, železniční stanice 17:13 → Hodonín, autobusové nádraží 17:55: nearest slot 11 min off
+   930/16 Hroznová Lhota, kostel 12:42 → Veselí nad Moravou, železniční stanice 12:55: nearest slot 14 min off
+   930/29 Veselí nad Moravou, železniční stanice 16:56 → Nová Lhota, horní zastávka 17:57: nearest slot 15 min off
+   930/74 Javorník 17:20 → Veselí nad Moravou, železniční stanice 18:15: nearest slot 21 min off
+   930/31 Veselí nad Moravou, železniční stanice 17:56 → Nová Lhota, Vápenky 19:11: nearest slot 15 min off
+   930/32 Nová Lhota, horní zastávka 18:10 → Veselí nad Moravou, železniční stanice 19:15: nearest slot 12 min off
+   931/101 Veselí nad Moravou, železniční stanice 12:19 → Strážnice, autobusová stanice 12:54: nearest slot 15 min off
+   931/13 Veselí nad Moravou, železniční stanice 14:19 → Strážnice, autobusová stanice 14:54: nearest slot 15 min off
+   931/18 Strážnice, autobusová stanice 14:37 → Veselí nad Moravou, železniční stanice 15:14: nearest slot 15 min off
+   931/17 Veselí nad Moravou, železniční stanice 15:19 → Strážnice, autobusová stanice 15:54: nearest slot 15 min off
+   931/24 Strážnice, autobusová stanice 16:37 → Veselí nad Moravou, železniční stanice 17:14: nearest slot 15 min off
+   931/21 Veselí nad Moravou, železniční stanice 17:19 → Strážnice, autobusová stanice 17:54: nearest slot 15 min off
+   931/82 Strážnice, autobusová stanice 17:37 → Veselí nad Moravou, železniční stanice 18:14: nearest slot 15 min off
+   931/43 Veselí nad Moravou, železniční stanice 18:19 → Strážnice, autobusová stanice 18:54: nearest slot 15 min off
+   933/5 Veselí nad Moravou, železniční stanice 13:12 → Žeravice, obecní úřad 13:54: nearest slot 40 min off
+   933/7 Veselí nad Moravou, Hutník u školy 14:28 → Žeravice, obecní úřad 15:14: nearest slot 31 min off
+   933/12 Žeravice, obecní úřad 14:32 → Veselí nad Moravou, železniční stanice 15:08: nearest slot 14 min off
+   933/16 Žeravice, obecní úřad 18:26 → Veselí nad Moravou, železniční stanice 19:08: nearest slot 40 min off
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 164 → 170; Simutrans lines 97 → 106, unchanged 79
+   gone: 
+   new: 540 Jednota (1), 550 Mikulov (1), 570 Dolní Věstonice (1), 585 Pod Kozím hrádkem (1), 661 (2), 667 zpět (1), 911 Soboňky (1), 159 Podivín (1), 932 Nová Lhota (1)
+   changed: 531 (1 → 1), 543 (2 → 2), 543 + 542 (1 → 1), 542 (3 → 3), 540 (4 → 2), 585 (2 → 1), 174 (2 → 2), 655 Násedlovice (1 → 1), 660 (2 → 2), 663 Dubňany (2 → 2), 667 (2 → 2), 912 (1 → 1), 572 Lanžhot (1 → 1), 931 (2 → 2), 930 (4 → 4), 933 (2 → 1), 563 FOSFA (1 → 1), 569 (2 → 2)

@@ -123,3 +123,62 @@ No stop lost its line; the 25 uncovered stops are those of 18 Dec, with the same
 Step 4: 197 timed legs, 148 ok, 43 EMPTY, 6 FEWER. The 668 EMPTY and the FEWER of 542 and 573 are those of 18 Dec; the others are the interval lines of this file, where a slot need not have a real bus within 3 minutes. The To check list gives, per line, the real trips with no slot within 10 minutes on any row of that public line that runs from their first stop to their last, and the slots with no real trip within 10 minutes ("no real bus the whole way" where one leaves at that minute but does not run the whole row).
 
 Branch check: 911 is flagged at both ends because the real buses that end or start at Strážnice are read with those of Veselí; here they all go on to Veselí (card). Path check: the slots on another road than their real trip are the 109 trips by Borkovany, 655 by Dražůvky, 666 by Vlkoš, 901 by Na Pískách, 572 by Kostice, 933 and 934 13:38 by Uherský Ostroh and Domanín, 911 13:20 to Úprkova and 930 + 940 15:06 by Malá Vrbka; each of these roads has a line. Passing check: the flags are trips at uneven minutes next to an interval.
+
+## Thin places corrected
+
+After the first publishing `registers/JMK/2026-12-22/thin_audit.md` found places with fewer buses than really. This section holds where it differs from the text above. The trips of the lines below were compared with the export of 11 Dec (1,007 trips, all with the same stops and minutes). Buses 164 → 170, Simutrans lines 97 → 106; 79 lines are as published (`audit-simplify-published.txt`, against `_snapshots/jmk-2026-12-22-published`).
+
+How each form was chosen:
+
+- An existing line changes only where that needs no bus more: a plain interval (540, 542, 912, 930, 931, 933), a value more in a row, or another road of a real trip. Otherwise the trips are a line of their own.
+- Every-480 rows keep the real minute of each real trip. A slot with no real bus stands only where the bus needs a way back or out, and the card says so. Two real trips run on in the timetable or start elsewhere: 174 Mikulov 13:07 (turns at Jevišovka) and 932 Nová Lhota 13:00 (from Vápenky 12:57).
+- Three added lines run every 120 instead of every 480, with the same one bus and with their real trips on the minute, because a stop on them has three real buses one way: 540 Jednota (Dolní Dunajovice, Jednota), 550 Mikulov (Zaječí, škola) and 570 Dolní Věstonice (Lednice, Nejdek).
+
+| Gap | What is typed now | Real / typed before → now | Buses |
+|---|---|---|---|
+| 3 | 570 Dolní Věstonice 120: Gumotex 14:20, Dolní Věstonice 15:25; 570 itself is untouched | Bulhary – Nejdek 3 / 0 → 4; Bulhary – Milovice 10 / 8 → 12 | +1 |
+| 4 | 661, 480: Kyjov 14:27, 15:27, 18:27, Násedlovice 13:01, 15:01, 16:01 | Nenkovice – Stavěšice 11 / 8 → 11, back 10 / 8 → 11; Želetice – Násedlovice 3 / 0 → 3 | +2 |
+| 7, 23 | 550 Mikulov 120: Hustopeče 14:03 – Zaječí, škola – Milovice – Mikulov, Mikulov 14:56 – Velké Pavlovice, empty to Hustopeče; 550 itself is untouched | Zaječí, MŠ – škola 3 / 0 → 4; Mikulov, v lese – Bezručova 2 / 0 → 4 | +1 |
+| 8 | 159 Podivín, 480: Podivín 16:16, 18:16, Mutěnice 17:05, 19:05 | Velké Bílovice – Čejkovice 3 / 1 → 3; Čejkovice – Mutěnice 2 / 0 → 2, back 1 / 0 → 2 | +1 |
+| 10 | 932 Nová Lhota, 480: Veselí 11:49, 14:09, Nová Lhota 13:00, 15:05, by Boršice | Boršice – Blatnička 3 / 1 → 3; mlýny – Trnová 4 / 2 → 4 | +1 |
+| 11 | 933 every 90, Veselí 12:32, Žeravice 13:16 | Domanín – Moravský Písek 6 / 3 → 6, back 4 / 3 → 5 | −1 |
+| 12 | 540 every 60 and 540 Jednota 120; 543 with Hustopeče 19:43 and Šakvice 19:51; 543 + 542 also Šakvice 14:30 to the railway station and 14:38 back; 531 with 17:15 and 17:35 | Hustopeče – Šakvice 17 / 15 → 20; Šakvice, obecní úřad – horní konec 10 / 7 → 9; Hustopeče – Popice 14 / 11 → 16, back 13 / 11 → 16 | −1 |
+| 13 | 542 every 45, Břeclav 12:14, Hustopeče 12:38 | Stará Břeclav – Moravský Žižkov 11 / 8 → 11; Velké Bílovice – Velké Pavlovice 10 / 8 → 10; Zaječí – Starovičky 13 / 11 → 14; Starovičky – Hustopeče 13 / 11 → 14 | 0 |
+| 15 | 931 every 45, Veselí 12:34, Strážnice 12:37 | Tvarožná Lhota – Kněždub 10 / 8 → 11, back 9 / 8 → 11 | 0 |
+| 25 | 174 with Mikulov 13:07 and Hrušovany 14:01 | Březí – Dobré Pole 5 / 4 → 5 each way | 0 |
+| 27 | 911 Soboňky, 480: Hodonín 12:50, 15:57, 19:20, Soboňky 13:15, 16:25, 19:45 | 4 / 1 → 4 each way | +1 |
+| 28 | 572 Lanžhot with Břeclav 12:40, 16:02, Lanžhot 12:56, 16:18 | 4 / 2 → 4 | 0 |
+| 29 | 660 in to Dražůvky both ways and by Žarošice, škola; 655 Násedlovice by Dražůvky, the road of the real 14:15 | rozcestí – Dražůvky 6 / 2 → 14, back 3 / 1 → 9; Žarošice, škola – Janův Dvůr 13 / 8 → 16 | 0 |
+| 35 | 569 with Stará Břeclav 19:01, Charvátská Nová Ves 19:25 | 569 8 / 7 → 8 each way; Slovácká – Stará Břeclav 17 / 15 → 16 | 0 |
+| 36 | 667 without 15:09 and 16:09; 667 zpět, 480: 14:39, 15:09, 16:09 the other way round | Hýsly – Moravany – Kostelec 3 / 0 → 3 | +1 |
+| 38 | 585 and 585 Pod Kozím hrádkem, 120 each | Pod Kozím hrádkem to the centre 3 / 0 → 4 | 0 |
+| – | 930 every 45, Veselí 12:11, Vápenky 12:11 | Veselí – Kozojídky 20 / 18 → 23; Hroznová Lhota – Tasov 14 / 12 → 15; Velká – Javorník 9 / 8 → 11 | 0 |
+| – | 912 every 90, Hodonín 12:10, Bzenec 12:54 | Vacenovice – Vracov 5 / 4 → 5, back 5 / 5 → 6 | 0 |
+| – | 663 Dubňany out by Horní Huť (three real trips, 25 minutes); 563 FOSFA with FOSFA 12:08 | Horní Huť 3 / 0 → 16; FOSFA – bus station 9 / 8 → 9 | 0 |
+
+Gap 26 is line 165, which is not on this page.
+
+The choice of minutes: 542 at Břeclav 12:14 and Hustopeče 12:38 has six real trips on the minute and 13 minutes at each end. Břeclav 12:29 with Hustopeče 12:08 would have seven, but only ten of the eleven buses Stará Břeclav – Moravský Žižkov. It leaves Hustopeče 10 minutes after 542 Velké Pavlovice and is within 2 minutes of another line only where the road has many buses: 564 three times and 574 Rakvice once in Břeclav, 556 Lužice once in Velké Bílovice, 541 three times on the last stop into Hustopeče (12:23, 15:23, 18:23). 931 has seven real trips on the minute, the most of all pairs that two buses can run. 933 has the Veselí 15:32 and 18:32 on the minute and is the only setting near the real minutes with six buses an afternoon on Domanín – Moravský Písek. 912 keeps the Hodonín 12:10 and 15:10 on the minute, no pair keeps more, and stays 37 minutes from the 18:17 of 912 + 159. 930 leaves Veselí 22 minutes after 931 and 23 before the next one; from Vápenky :06 instead of :11 would put three more real trips within 10 minutes, but it would run into Veselí close behind 931 (`spacing_check.py`: nine times together from Kozojídky).
+
+Turns: all at least 2 minutes, but for 663 Dubňany at Dubňany, kostel (1 minute): the real 14:42 from Hodonín arrives at 15:07 and leaves at 15:08.
+
+543 + 542 has six rows now, the limit of a through join, and the same one bus: it stands at Šakvice from 14:06 to 14:51, and the 14:30 to the railway station and the 14:38 back fit in (2 and 7 minutes to turn).
+
+### Rows the checks still print
+
+`oneway_check.py` 197 → 79 rows, 24 of them by two or more (92 before). `settle_check.py --min 2` 368 → 202 rows with a line of this page. No row is new for a village; five stop pairs are:
+
+- Žarošice, za školou (three rows): 660 calls at škola, one minute away (card 660).
+- Dubňany, učiliště – školka: the three 663 trips by the učiliště; it is on 159 (card 663).
+- Moravský Žižkov, Prechov dvůr – Benátky – křižovatka, 542: 10 for 11, because the eleventh bus leaves Prechov dvůr at 20:00.
+
+The others, by reason:
+
+- **Buses that do not come back:** 106 from Brno 14:12, 15:12 and 16:12 (115 of the 202 village rows, with 601, 602, 631 and 660 on the same roads), 573 (six out, four back).
+- **Only a direct ride is lost, no stretch is short:** 109 by Borkovany and Brno – Hodonín (72 village rows, card 109), 666 Vlkoš (card), Domanín – Veselí by 934 (card), Přítluky – Rakvice (every 550 passes both).
+- **One or two short, with the price on the To check list:** 541, 522, 660; 551, 555, 565, 566; the Šakvice 14:06 to Popice and back (531).
+- **School stops:** Velké Pavlovice, gymnázium (card 551), Strážnice, škola, ZŠMK and Úprkova, Bučovice, u školy, Tvrdonice, MŠ, Drnholec, škola, Rohatec, u školy.
+- **On another page:** Uherský Ostroh (956, Slovácko).
+- **Single trips by another road:** 568 12:08 by Hlavní, 585 14:10 by Mušlov, 660 14:46 by Zdravá Voda, 570 14:47 by R. Gajdoše, 940 15:06, 673 13:18, 572 14:13 and 14:23 by Gumotex, 663 18:25; and 522 and 563 trips that left before noon.
+
+`thin_both.py`: 551, 573, 642, 663, 665, 911 (Strážnice, Úprkova) and 933 (Uherský Ostroh), all in the list above; 660 and Soboňky are gone. `double_check.py`: 655 and 660 at Janův Dvůr are 8 minutes apart by the real running times (the check spreads them evenly); 662 with 663 and 562 with 567 are as published. `spacing_check.py`: 105 and 540 leave Mikulov together because both keep the real minutes.

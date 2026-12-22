@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 216; ok 153, EMPTY 49, MORE 0, FEWER 14; failing legs FIXABLE 62, IRREGULAR 1. (-) = window slot without a real departure within 3 min.
+Timed legs: 222; ok 158, EMPTY 51, MORE 0, FEWER 13; failing legs FIXABLE 63, IRREGULAR 1. (-) = window slot without a real departure within 3 min.
 
-## brnensko: 216 timed legs, 153 ok, 49 EMPTY, 0 MORE, 14 FEWER (0 auto, 216 hand); failing: 62 FIXABLE, 1 IRREGULAR
+## brnensko: 222 timed legs, 158 ok, 51 EMPTY, 0 MORE, 13 FEWER (0 auto, 222 hand); failing: 63 FIXABLE, 1 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -10,8 +10,8 @@ Timed legs: 216; ok 153, EMPTY 49, MORE 0, FEWER 14; failing legs FIXABLE 62, IR
 | 402 | 402 Říčany | 60 | Říčany → Nemocnice Bohunice | EMPTY | hand | 14:58 15:58(-) 16:58(-) 17:58(-) 18:58 | 14:58 16:28 17:28 18:58 | FIXABLE: every 240 0:28 1:28 2:58 (5 exact over the day) |
 | 404 | 404 + 510 | 60 | Radostice, kostel → Olympia | FEWER | hand | 14:00 15:00 16:00 17:00 | 14:00 14:30 15:00 15:30 16:00 17:00 | FIXABLE: every 30 :00 (17 exact over the day) |
 | 404 | 404 + 510 | 60 | Modřice, Olympia → kostel | FEWER | hand | 14:47 15:47 16:47 | 14:17 14:47 15:17 15:47 16:47 | FIXABLE: every 180 0:17 0:47 1:47 2:17 2:47 (16 exact over the day) |
-| 510 | 510 | 60 | Modřice, Olympia → Jeřábkova | FEWER | hand | 13:17 14:17 15:17 16:17 | 13:17 13:47 14:17 14:47 15:17 15:47 16:17 16:47 | FIXABLE: every 30 :17 (26 exact over the day) |
-| 510 | 510 | 60 | Ořechov, Jeřábkova → Olympia | FEWER | hand | 13:41 14:41 15:41 16:41 | 13:11 13:41 14:11 14:41 15:11 15:41 16:11 16:41 | FIXABLE: every 30 :11 (22 exact over the day) |
+| 510 | 510 | 60 | Modřice, Olympia → kostel | FEWER | hand | 13:17 14:17 15:17 16:17 | 13:17 13:47 14:17 14:47 15:17 15:47 16:17 16:47 | FIXABLE: every 30 :17 (26 exact over the day) |
+| 510 | 510 | 60 | Radostice, kostel → Olympia | FEWER | hand | 13:30 14:30 15:30 16:30 | 13:00 13:30 14:00 14:30 15:00 15:30 16:00 16:30 | FIXABLE: every 30 :00 (22 exact over the day) |
 | 406 | 406 | 30 | Brno, Nemocnice Bohunice → náměstí | FEWER | hand | 13:59 14:29 14:59 15:29 15:59 16:29 16:59 17:29 17:59 18:29 | 13:59 14:29 14:44 14:59 15:29 15:59 16:14 16:29 16:44 16:59 17:29 17:59 18:29 | FIXABLE: every 90 0:29 0:59 1:14 1:29 (21 exact over the day) |
 | 401 | 401 Javůrek | 480 | Brno, Nemocnice Bohunice → Javůrek | FEWER | hand | 14:12 17:12 18:12 | 13:42 14:12 15:12 16:12 17:12 18:12 | FIXABLE: every 360 0:12 1:42 2:12 3:12 4:12 5:12 (9 exact over the day) |
 | 401 | 401 Javůrek | 480 | Javůrek → Nemocnice Bohunice | EMPTY | hand | 13:15 16:15 17:41(-) | 13:15 14:15 15:15 16:15 | FIXABLE: every 480 0:15 5:15 6:15 7:15 (4 exact over the day) |
@@ -39,11 +39,12 @@ Timed legs: 216; ok 153, EMPTY 49, MORE 0, FEWER 14; failing legs FIXABLE 62, IR
 | 511 | 511 | 480 | Modřice, Bobrava, střed → železniční stanice | EMPTY | hand | 13:18 14:18 16:18 18:18(-) | 13:18 14:18 16:18 | FIXABLE: every 480 0:18 5:18 6:18 (4 exact over the day) |
 | 528 | 528 | 30 | Židlochovice, železniční stanice → náměstí | EMPTY | hand | 14:28 14:58(-) 15:28(-) 15:58 16:28 16:58 17:28 | 14:28 15:58 16:28 16:58 17:28 | FIXABLE: every 180 0:58 1:28 1:58 2:28 (5 exact over the day) |
 | 528 | 528 | 30 | Blučina, náměstí → železniční stanice | EMPTY | hand | 14:17 14:47 15:17(-) 15:47(-) 16:17 16:47 17:17 | 14:17 14:47 16:17 16:47 17:17 | FIXABLE: every 120 0:17 0:47 1:17 (5 exact over the day) |
-| 165 | 165 Velké Němčice | 480 | Vranovice, železniční stanice → autobusové nádraží | FEWER | hand | 12:45 | 12:45 13:45 14:45 | FIXABLE: every 60 :45 (12 exact over the day) |
 | 151 | 151 | 60 | Brno, Jírova → železniční stanice | EMPTY | hand | 12:15 13:15(-) 14:15 15:15 16:15(-) 17:15 18:15 | 12:15 14:15 15:15 17:15 18:15 | FIXABLE: every 180 0:15 2:15 (8 exact over the day) |
 | 151 | 151 | 60 | Židlochovice, železniční stanice → Jírova | EMPTY | hand | 12:56(-) 13:56 14:56 15:56(-) 16:56 17:56(-) 18:56(-) | 13:56 14:56 15:31 16:56 | FIXABLE: every 480 0:56 5:56 6:56 7:31 (5 exact over the day) |
 | 151 | 151 + 610 | 480 | Sokolnice, železniční stanice → Dambořice | FEWER | hand | 13:56 | 13:26 13:56 14:26 15:26 15:56 | FIXABLE: every 30 :26 (20 exact over the day) |
 | 151 | 151 + 610 | 480 | Dambořice → železniční stanice | FEWER | hand | 14:56 | 13:26 14:26 14:56 15:26 | FIXABLE: every 180 0:26 1:26 2:26 2:56 (18 exact over the day) |
+| 303 | 303 Hvozdec | 120 | Brno, Zoologická zahrada → náměstí | EMPTY | hand | 13:13(-) 15:13 17:13 | 15:13 17:13 | FIXABLE: every 360 3:13 5:13 (4 exact over the day) |
+| 303 | 303 Hvozdec | 120 | Veverská Bítýška, náměstí → Zoologická zahrada | EMPTY | hand | 12:45 14:45(-) 16:45(-) | 12:15 12:45 17:15 | FIXABLE: every 360 0:15 0:45 5:15 (6 exact over the day) |
 | 312 | 312 Lažánky | 60 | Braníškov → železniční stanice | EMPTY | hand | 14:29 15:29(-) 16:29 17:29 | 14:28 16:28 17:28 | FIXABLE: every 240 0:28 1:28 2:28 (3 exact over the day) |
 | 331 | 331 | 60 | Tišnov, Pejškov → železniční stanice | EMPTY | hand | 13:20(-) 14:20(-) 15:20(-) 16:20(-) 17:20 18:20 | 13:10 15:40 17:20 18:20 | FIXABLE: every 480 1:20 2:20 5:10 7:40 (5 exact over the day) |
 | 332 | 332 | 90 | Tišnov, železniční stanice → hostinec | EMPTY | hand | 12:06(-) 13:36 15:06(-) 16:36 18:06 19:36(-) | 13:36 14:36 15:36 16:36 18:06 | FIXABLE: every 360 0:06 2:36 3:36 4:36 (6 exact over the day) |

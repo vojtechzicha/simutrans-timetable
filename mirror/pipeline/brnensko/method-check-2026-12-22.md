@@ -536,3 +536,32 @@ Path check: one row has one road, so slots whose real trip takes another one are
 Passing check: the trips it names are those more than 3 minutes from an interval slot.
 Pairs of stops (every ordered pair of stops of a line, 12:00–20:00): no pair has fewer departures than in reality on 151, 153, 332, 333, 336, 411, 420, 423 and 701. Left: one-way extras (105 out, 401 14:12, 501 Ořechov 15:42), roads one or two trips take (163 PBS, 302 the works at Kuřim, 311 TE, 312 Kuřim, škola Jungmannova, 331 Závist and Deblín, 335 Dolní Loučky, škola, 350 Vratislávka, 402 Automotodrom to Veverské Knínice, 421 the 19:03 from Zbýšov, 528 Měnín, 304 Záhoří – Brno).
 Turns under 2 minutes: 340 + 333 at Lomnice (1, the through trips) and 511 at Bobrava (0, as before).
+
+## Thin places corrected
+
+Places with fewer buses than in reality (`registers/JMK/2026-12-22/thin_audit.md`), checked against the national export (every trip below is in it with the same minutes; the DPMB trips of 303 are in the export of 22 Dec). The values here replace those above. 100 → 102 Simutrans lines, 173 → 175 buses; 93 lines unchanged.
+
+| Gap | Line | Change | Stretch | Real | Typed before → now | Buses |
+|---|---|---|---|---|---|---|
+| 1 | 303 Hvozdec | every 120 on four rows instead of every 60 on two: out by Hvozdec at :13 every hour as before, back by turns by Mečkov (:51, odd hours, 19 min) and by Hvozdec (:45, even hours, 25 min) | Hvozdec → Brno | 3 | 0 → 4 | 1 → 1 |
+| | | | Veverská Bítýška → Mečkov → Brno | 9 | 16 → 12 | |
+| 6 | 430 | row back through Sudice (road of the 12:41 and 14:41), 54 min, minute the same | Sudice, náves → Rapotice, škola | 3 | 0 → 8 | 3 → 3 |
+| 14 | 510 | both rows on to Radostice: out 42 min, back Radostice :30 (Ořechov :41 as before), 40 min | Silůvky → Ořechov (510 and 154) | 11 | 8 → 16 | 2 → 2 |
+| | | | Ořechov → Silůvky | 9 | 8 → 16 | |
+| 26 | 165 | row to Hustopeče through the centre of Velké Němčice, 53 instead of 48 min | Velké Němčice, škola → Hustopeče | 3 | 1 → 8 | 3 → 3 |
+| | 165 Velké Němčice | the 12:45 from Vranovice goes (it is a slot of 165 on the same road now); the 14:27 stays, back empty | Hustopeče → Velké Němčice, obecní úřad | 1 | 1 → 1 | 1 → 1 |
+| 30 | 612 Jalovisko | also Sokolnice 17:56 and Boleradice 13:54 (the real 5:54) | Sokolnice → Těšany | 13 | 12 → 13 | 2 → 2 |
+| 33 | 520 Vranovice, new | Židlochovice 13:26, Vranovice 13:51, the real bus and turn | Přísnotice – Vranovice each way | 1 | 0 → 1 | +1 |
+| | | | Židlochovice → Přísnotice | 9 | 8 → 9 | |
+| 34 | 504 Ledce, new | Ústřední hřbitov 14:40 to Ledce, back 15:11, Ústřední hřbitov 15:40 to Pohořelice, back empty: one real bus (block of the 14:40 and the 15:11, next departure 15:40) | Syrovice → Sobotovice | 10 | 8 → 10 | +1 |
+| | | | Ledce → Medlov | 9 | 8 → 9 | |
+| – | 509 Modřice | row back by Modřice, drůbežářské závody (road of the 13:21), 25 instead of 24 min | Zámecká → drůbežářské závody | 2 | 0 → 16 | 3 → 3 |
+
+Why not the audit's form: 520 on to Vranovice every hour costs no bus, but moves the way back from the real :45 at Přísnotice to :00 for the whole afternoon, so the one run-on trip is a line of its own. 504 Ledce with two rows would end the real 15:40 at Ledce instead of Pohořelice.
+
+Left, named on the page (To check): 403 by Popůvky (three short trips), 154 Ořechov and Nové Kounice (two trips each way or one way), 514 at Rajhrad, hospic, 163 at Velká Bíteš, PBS, 331 by Závist, 105 out of Brno, and single trips of 161, 314, 335, 340, 431, 501, 512, 612 and 702.
+303 Hvozdec: the 12:45 by Hvozdec and the 13:51 and 15:51 by Mečkov are real minutes; the real 14:51 by Mečkov has the 14:45 by Hvozdec, the 12:15 and the 17:15 by Hvozdec are 30 minutes from a bus. The bus waits 3 minutes at Zoologická zahrada, 13 and 7 at Veverská Bítýška. Every 60 with both rows by Hvozdec would also take 1 bus, but leave Mečkov 8 buses back for 9 real ones.
+`oneway_check.py` 83 → 65 rows (eleven are on the road of 610, a line of the Vyškovsko sheet). Its row Rapotice, železniční stanice → škola (12 real, 8 typed) is only the order of the two stops on the way back: both keep every bus.
+`thin_both.py`: 154, 302, 514 and 610 as before. `simplify_check.py` against the published page: LIMIT 0, STOPS 0, no new number change; its one LOST trip (165 Vranovice 12:45 to Pohořelice) never had a slot, the tool took the 12:45 to Hustopeče for it.
+`double_check.py`: new is 520 at 13:26 (the hourly bus and 520 Vranovice; the real 14:00 to Přísnotice has no slot), on the card. `spacing_check.py`: 504 and 513 leave together as before, 504 is on its real minutes.
+Turns under 2 minutes, all made by the real bus: 504 Ledce (0 at Ledce, 1 at Ústřední hřbitov), 520 Vranovice (0 at Vranovice), 612 Jalovisko (13:59 → 14:00 at Sokolnice).

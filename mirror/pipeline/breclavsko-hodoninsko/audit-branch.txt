@@ -1,6 +1,8 @@
-======== breclavsko-hodoninsko 21 legs read at a midpoint
+======== breclavsko-hodoninsko 22 legs read at a midpoint
 [ok] 521: autobusové nádraží -> železniční stanice (core_to Velké Němčice, Brněnská)
       afternoon trips {'term': 4, 'path': 1}; window slots [('13:51', 'term', 'Hrušovany u Brna, železniční stanice'), ('15:21', 'term', 'Hrušovany u Brna, železniční stanice')]
+[ok] 570 Dolní Věstonice: Dolní Věstonice -> Gumotex (core_to Břeclav, autobusové nádraží)
+      afternoon trips {'path': 5}; window slots [('15:25', 'path', 'Břeclav, autobusové nádraží')]
 [ok] 555: železniční stanice -> Úvaly, na konci (core_to Valtice, autobusová stanice)
       afternoon trips {'term': 3, 'path': 1}; window slots [('13:18', 'term', 'Valtice, Úvaly, na konci'), ('14:18', 'term', 'Valtice, Úvaly, na konci'), ('16:18', 'term', 'Valtice, Úvaly, na konci')]
 [ok] 555: Úvaly, na konci -> železniční stanice (knot Valtice, autobusová stanice)
@@ -10,9 +12,9 @@
 [ok] 574 Rakvice: kostel -> autobusové nádraží (core_to Podivín, železniční stanice)
       afternoon trips {'term': 1}; window slots [('12:56', 'path', 'Podivín, železniční stanice'), ('15:04', 'term', 'Břeclav, autobusové nádraží')]
 [ok] 174: železniční stanice -> lékárna (core_to Drnholec)
-      afternoon trips {'path': 2, 'term': 2}; window slots [('14:12', 'path', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('15:07', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('17:17', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('18:07', 'term', 'Hrušovany nad Jevišovkou, lékárna')]
+      afternoon trips {'path': 2, 'term': 2}; window slots [('13:07', 'path', 'Jevišovka'), ('14:12', 'path', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('15:07', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('17:17', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('18:07', 'term', 'Hrušovany nad Jevišovkou, lékárna')]
 [ok] 174: lékárna -> železniční stanice (knot Hrušovany nad Jevišovkou, Lidická VÚPP)
-      afternoon trips {'path': 1, 'term': 1}; window slots [('12:51', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('15:06', 'path', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('16:01', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('18:11', 'term', 'Hrušovany nad Jevišovkou, lékárna')]
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:51', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('14:01', 'empty', ''), ('15:06', 'path', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('16:01', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('18:11', 'term', 'Hrušovany nad Jevišovkou, lékárna')]
 [ok] 655: Ždánice -> náměstí (knot Násedlovice, mlýn)
       afternoon trips {'path': 2, 'term': 2}; window slots [('16:15', 'empty', ''), ('17:15', 'empty', '')]
 [ok] 666: železniční stanice -> Osvětimany (knot Kyjov, autobusová stanice)
@@ -38,8 +40,8 @@
 [ok] 159: Ratíškovice -> škola (knot Dubňany, kostel)
       afternoon trips {'term': 1, 'path': 2}; window slots [('16:39', 'empty', ''), ('17:39', 'empty', '')]
 [ok] 930: železniční stanice -> Vápenky (core_to Lipov)
-      afternoon trips {'path': 6, 'term': 2}; window slots [('14:56', 'empty', ''), ('15:56', 'empty', '')]
+      afternoon trips {'path': 6, 'term': 2}; window slots [('14:26', 'empty', ''), ('15:11', 'empty', ''), ('15:56', 'empty', '')]
 [ok] 930: Vápenky -> železniční stanice (knot Javorník)
-      afternoon trips {'path': 4, 'term': 2}; window slots [('14:56', 'empty', ''), ('15:56', 'path', 'Javorník')]
+      afternoon trips {'path': 4, 'term': 2}; window slots [('14:26', 'empty', ''), ('15:11', 'empty', ''), ('15:56', 'path', 'Javorník')]
 [ok] 910: autobusové nádraží -> železniční stanice (core_to Strážnice, autobusová stanice)
       afternoon trips {'path': 1, 'term': 1}; window slots [('16:16', 'term', 'Veselí nad Moravou, železniční stanice')]

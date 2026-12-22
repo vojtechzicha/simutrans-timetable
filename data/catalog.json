@@ -6595,7 +6595,7 @@
    "region": "Jihomoravský kraj",
    "kind": "kraj",
    "planId": "blanensko",
-   "summary": "The regional buses, town buses and trains of Blanensko · Boskovicko: plain cards on regular intervals, every line at its real frequency. 89 Simutrans lines, 127 buses, 123 of them recorded on their line.",
+   "summary": "The regional buses, town buses and trains of Blanensko · Boskovicko: plain cards on regular intervals, every line at its real frequency. 90 Simutrans lines, 128 buses, 123 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 blanensko/scripts/run.py --audits; python3 -I kraj/roster.py blanensko registers/JMK/2026-12-22 --after registers/JMK/2026-12-22/brno_taken <sheets before>; python3 kraj/new_spec.py blanensko --force; python3 kraj/build.py blanensko; python3 kraj/check.py blanensko (from kraj/)",
    "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/JMK/2026-12-22)",
@@ -6621,6 +6621,11 @@
      "at": "2026-12-22T18:04:00.000Z",
      "version": 4,
      "note": "simplified cards, real frequency, recorded buses back to 1 Sep, pak objects of VZ-IDSJMK"
+    },
+    {
+     "at": "2026-12-22T21:42:00.000Z",
+     "version": 5,
+     "note": "231 Rozstání new, 272 Slatina one trip more; 961 points to Prostějovsko"
     }
    ]
   },
@@ -6636,7 +6641,7 @@
    "region": "Jihomoravský kraj",
    "kind": "kraj",
    "planId": "brnensko",
-   "summary": "The regional buses, town buses and trains of Brno-venkov: plain cards on regular intervals, every line at its real frequency. 100 Simutrans lines, 170 buses and 3 coaches, 164 of them recorded on their line.",
+   "summary": "The regional buses, town buses and trains of Brno-venkov: plain cards on regular intervals, every line at its real frequency. 102 Simutrans lines, 172 buses and 3 coaches, 164 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 brnensko/scripts/run.py --audits; python3 -I kraj/roster.py brnensko registers/JMK/2026-12-22 --after registers/JMK/2026-12-22/brno_taken <sheets before>; python3 kraj/new_spec.py brnensko --force; python3 kraj/build.py brnensko; python3 kraj/check.py brnensko (from kraj/)",
    "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/JMK/2026-12-22)",
@@ -6667,6 +6672,11 @@
      "at": "2026-12-22T18:38:00.000Z",
      "version": 5,
      "note": "note of 151 corrected; train cards tied to the long-distance page"
+    },
+    {
+     "at": "2026-12-22T21:42:00.000Z",
+     "version": 6,
+     "note": "no place thinner than really, counted per direction: 504 Ledce and 520 Vranovice new, seven lines corrected"
     }
    ]
   },
@@ -6682,7 +6692,7 @@
    "region": "Jihomoravský kraj",
    "kind": "kraj",
    "planId": "breclavsko-hodoninsko",
-   "summary": "The regional buses, town buses and trains of Břeclavsko · Hodonínsko: plain cards on regular intervals, every line at its real frequency. 97 Simutrans lines, 164 buses, 143 of them recorded on their line.",
+   "summary": "The regional buses, town buses and trains of Břeclavsko · Hodonínsko: plain cards on regular intervals, every line at its real frequency. 106 Simutrans lines, 170 buses, 143 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 breclavsko-hodoninsko/scripts/run.py --audits; python3 -I kraj/roster.py breclavsko-hodoninsko registers/JMK/2026-12-22 --after registers/JMK/2026-12-22/brno_taken <sheets before>; python3 kraj/new_spec.py breclavsko-hodoninsko --force; python3 kraj/build.py breclavsko-hodoninsko; python3 kraj/check.py breclavsko-hodoninsko (from kraj/)",
    "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/JMK/2026-12-22)",
@@ -6713,6 +6723,11 @@
      "at": "2026-12-22T18:38:00.000Z",
      "version": 5,
      "note": "train cards tied to the long-distance page"
+    },
+    {
+     "at": "2026-12-22T21:42:00.000Z",
+     "version": 6,
+     "note": "no place thinner than really, counted per direction: nine lines new, eighteen corrected"
     }
    ]
   },
@@ -6728,7 +6743,7 @@
    "region": "Jihomoravský kraj",
    "kind": "kraj",
    "planId": "vyskovsko",
-   "summary": "The regional buses, town buses and trains of Vyškovsko: plain cards on regular intervals, every line at its real frequency. 60 Simutrans lines, 86 buses, 80 of them recorded on their line.",
+   "summary": "The regional buses, town buses and trains of Vyškovsko: plain cards on regular intervals, every line at its real frequency. 62 Simutrans lines, 87 buses, 81 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 vyskovsko/scripts/run.py --audits; python3 -I kraj/roster.py vyskovsko registers/JMK/2026-12-22 --after registers/JMK/2026-12-22/brno_taken <sheets before>; python3 kraj/new_spec.py vyskovsko --force; python3 kraj/build.py vyskovsko; python3 kraj/check.py vyskovsko (from kraj/)",
    "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/JMK/2026-12-22)",
@@ -6759,6 +6774,11 @@
      "at": "2026-12-22T18:38:00.000Z",
      "version": 5,
      "note": "166 moved by 25 minutes: no longer together with 156 and 643 all day"
+    },
+    {
+     "at": "2026-12-22T21:42:00.000Z",
+     "version": 6,
+     "note": "no place thinner than really, counted per direction: 602 Rousínov and 631 Kobeřice new, five lines corrected"
     }
    ]
   },
@@ -6774,7 +6794,7 @@
    "region": "Jihomoravský kraj",
    "kind": "kraj",
    "planId": "znojemsko",
-   "summary": "The regional buses, town buses and trains of Znojemsko: plain cards on regular intervals, every line at its real frequency. 70 Simutrans lines, 110 buses and 2 coaches, 109 of them recorded on their line.",
+   "summary": "The regional buses, town buses and trains of Znojemsko: plain cards on regular intervals, every line at its real frequency. 76 Simutrans lines, 116 buses and 2 coaches, 111 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 znojemsko/scripts/run.py --audits; python3 -I kraj/roster.py znojemsko registers/JMK/2026-12-22 --after registers/JMK/2026-12-22/brno_taken <sheets before>; python3 kraj/new_spec.py znojemsko --force; python3 kraj/build.py znojemsko; python3 kraj/check.py znojemsko (from kraj/)",
    "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/JMK/2026-12-22)",
@@ -6805,6 +6825,11 @@
      "at": "2026-12-22T18:38:00.000Z",
      "version": 5,
      "note": "810 to Hostěradice, 442 by Tulešice, křižovatka, 825 one line every 60"
+    },
+    {
+     "at": "2026-12-22T21:42:00.000Z",
+     "version": 6,
+     "note": "no place thinner than really, counted per direction: six lines new, five corrected"
     }
    ]
   },

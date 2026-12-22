@@ -1267,7 +1267,7 @@
     "Lipovec",
     "Studnice"
    ],
-   "note": "Blansko – Jedovnice – Krasová – Lipovec – Studnice, once an hour. A second line runs as far as Lipovec, točna every two hours for the shorter real trips (to Krasová, Kotvrdovice and Lipovec); the 14:19 to Krasová is a 222 bus running on. Simplified: the real buses take several roads (by Rudice, Vilémovice, Krasová, Rozstání or none of them).",
+   "note": "Blansko – Jedovnice – Krasová – Lipovec – Studnice, once an hour, past Rozstání at the crossroads (Rozstání, křižovatka). The two buses that go through the village of Rozstání (14:43 and 18:43 from Blansko) are a line of their own. Another line runs as far as Lipovec, točna every two hours for the shorter real trips (to Krasová, Kotvrdovice and Lipovec); the 14:19 to Krasová is a 222 bus running on. Simplified: the real buses take several roads (by Rudice, Vilémovice, Krasová, Rozstání or none of them).",
    "sim": [
     {
      "name": "231",
@@ -1304,16 +1304,17 @@
         "Krásensko, rozcestí 1.0",
         "Lipovec, horní konec",
         "Lipovec",
-        "Lipovec, točna",
         "Lipovec, kravín",
-        "Rozstání, křižovatka Baldovec",
-        "Rozstání, obchod",
-        "Rozstání, čekárna Na stráni",
+        "Rozstání, křižovatka",
         "Lipovec, Marianín",
         "Kulířov",
         "Studnice"
        ],
-       "rt": 60
+       "rt": 54,
+       "skip": [
+        "14:43",
+        "18:43"
+       ]
       },
       {
        "fr": "Studnice",
@@ -1358,7 +1359,86 @@
        "rt": 62
       }
      ],
-     "why": "Every 60, 3 buses: Blansko, bus station :43 – Rudice – Jedovnice – Krasová – Lipovec, točna – Rozstání – Studnice, 60 minutes; Studnice :22 back by Lipovec, škola and Krasová, 62 minutes."
+     "why": "Every 60, 3 buses: Blansko, bus station :43 – Rudice – Jedovnice – Krasová – Lipovec – Rozstání, křižovatka – Studnice, 54 minutes; Studnice :22 back by Lipovec, škola and Krasová, 62 minutes."
+    },
+    {
+     "name": "231 Rozstání",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Blansko, autobusové stanoviště",
+       "to": "Studnice",
+       "at": [
+        "14:43",
+        "18:43"
+       ],
+       "lay": 2,
+       "stops": [
+        "Blansko, autobusové stanoviště",
+        "Blansko, Gellhornova",
+        "Blansko, Arnoštovo údolí",
+        "Blansko, Areál ČKD",
+        "Blansko, Gellhornova rozcestí",
+        "Blansko, Lažánky, Márovky",
+        "Blansko, Lažánky, kamnárna",
+        "Blansko, Lažánky",
+        "Blansko, Lažánky, škola",
+        "Rudice, rozcestí 2.0",
+        "Rudice",
+        "Jedovnice, chaloupky",
+        "Jedovnice, náměstí",
+        "Jedovnice, garáže ČAD",
+        "Vilémovice",
+        "Krasová, dolní konec",
+        "Krasová",
+        "Kotvrdovice, rozcestí Krasová",
+        "Kotvrdovice, obecní úřad",
+        "Senetářov, MŠ",
+        "Krásensko, rozcestí 1.0",
+        "Lipovec, horní konec",
+        "Lipovec",
+        "Lipovec, točna",
+        "Lipovec, kravín",
+        "Rozstání, křižovatka Baldovec",
+        "Rozstání, obchod",
+        "Rozstání, čekárna Na stráni",
+        "Lipovec, Marianín",
+        "Kulířov",
+        "Studnice"
+       ],
+       "rt": 60,
+       "claims": [
+        [
+         "231",
+         57
+        ],
+        [
+         "231",
+         49
+        ]
+       ],
+       "only": [
+        "14:43",
+        "18:43"
+       ]
+      },
+      {
+       "fr": "Studnice",
+       "to": "Blansko, autobusové stanoviště",
+       "stops": [
+        "Studnice",
+        "Blansko, autobusové stanoviště"
+       ],
+       "rt": 60,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "empty": true,
+       "lines": [
+        "231"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Blansko, bus station 14:43 and 18:43 – Rudice – Jedovnice – Krasová – Lipovec, točna – Rozstání, obchod – Studnice, 60 minutes; then empty to Blansko (60 minutes, as the way out). The hourly 231 leaves Blansko at the same minute; really two buses leave at 14:41 and 14:43, but only one at 18:43."
     },
     {
      "name": "231 Lipovec",
@@ -1403,7 +1483,9 @@
        ],
        "rt": 44,
        "skip": [
-        "14:19"
+        "14:19",
+        "14:43",
+        "18:43"
        ]
       },
       {
@@ -6913,7 +6995,7 @@
     "Protivanov",
     "Prostějov, autobusové stanoviště"
    ],
-   "note": "Boskovice – Velenov – Žďárná – Protivanov every two hours, by turns by Benešov and Buková and by the Protivanov camp (tábor Metra); once a day on to Plumlov and Prostějov, and two short rounds to Velenov. Simplified: the real buses run at uneven times, and some turn at Velenov or Buková. Licence 780961 (Prostějovsko, a paused sheet) also runs into okres Blansko: Boskovice 14:40 and 17:10, from Prostějov 15:15 (Boskovice 16:48).",
+   "note": "Boskovice – Velenov – Žďárná – Protivanov every two hours, by turns by Benešov and Buková and by the Protivanov camp (tábor Metra); once a day on to Plumlov and Prostějov, and two short rounds to Velenov. Simplified: the real buses run at uneven times, and some turn at Velenov or Buková. Licence 780961 is on the Prostějovsko sheet as two lines, each every four hours: 961 Boskovice, from Prostějov 12:45 and 16:45, from Boskovice 15:00 and 19:00 by tábor Metra; 961 Benešov, from Prostějov 14:45 and 18:45, from Boskovice 13:00 and 17:00 by Benešov and Buková, for the real 17:10.",
    "sim": [
     {
      "name": "961",
@@ -7543,7 +7625,8 @@
        "to": "Slatina, U hasičárny",
        "at": [
         "12:59",
-        "18:34"
+        "18:34",
+        "15:01"
        ],
        "lay": 2,
        "stops": [
@@ -7566,7 +7649,8 @@
        ],
        "only": [
         "12:59",
-        "18:34"
+        "18:34",
+        "15:01"
        ]
       },
       {
@@ -7574,7 +7658,8 @@
        "to": "Velké Opatovice, autobusové stanoviště",
        "at": [
         "13:10",
-        "18:44"
+        "18:44",
+        "15:13"
        ],
        "lay": 0,
        "stops": [
@@ -7597,11 +7682,12 @@
        ],
        "only": [
         "13:10",
-        "18:44"
+        "18:44",
+        "15:13"
        ]
       }
      ],
-     "why": "Every 480, 1 bus: Velké Opatovice, bus station 12:59 and 18:34 – Slatina, U hasičárny, 10 minutes; back 13:10 and 18:44, 10 minutes."
+     "why": "Every 480, 1 bus: Velké Opatovice, bus station 12:59, 15:01 and 18:34 – Slatina, U hasičárny, 10 minutes; back 13:10, 15:13 and 18:44, 10 minutes. The 15:13 is the real bus of 14:38 from Letovice at this stop; the 15:01 has no real bus."
     }
    ]
   },
@@ -8829,6 +8915,11 @@
    "Horníkova on 201 (the 13:56 to Ochoz and the 14:23 back, every 480) +1 bus."
   ],
   [
+   "Other roads",
+   "These single trips have no bus on their own road; every stop of theirs has other buses. 157: Adamov 15:49 and Bukovinka 18:01 between Habrůvka and Výpustek, Adamov 18:55 on from Bukovinka to Račice. 235: Blansko 14:23 and Černá Hora 15:33 by the industrial zone. 251: Rájec 16:53 and Šebetov 16:06 by Sudice, Semíč. 255: Letovice 13:34 by Tylex, jídelna. 257: Boskovice 13:40, Lysice 14:16, Olešnice 14:52 by Prosetín and Hodonín 16:23. 271: Malá Roudka 18:31 and Velké Opatovice 19:23 by Zádvoří. 273 (14:03), 274 (13:00, 14:00), 275 (14:06) and 276 (14:04) at Letovice, u školy. 290: Cetkovice 13:14 by Úsobrno, pila to Jevíčko. 301: Brno 12:26 by Makov and Kuřim, TOS 14:22. 961: Boskovice 18:12 by Žďárná, horní zastávka.",
+   "a line every 480 for each of them, 1 bus each."
+  ],
+  [
    "152",
    "Typed every 120 on two lines, so once an hour. Five of the 16 real trips are about 30 minutes from a slot: Blansko 14:00 and 19:00, Kuřim 16:00, 17:00 and 18:02.",
    "the real minutes, every 480 with six times each way, 3 buses instead of 2."
@@ -8845,7 +8936,7 @@
   ],
   [
    "222",
-   "Typed every 60 on each of the two routes. The real loops by Horní Lhota leave at 13:03, 13:45, 14:49 and 19:36; the 14:17 from the south zone runs the loop the other way round and has no slot. Five short trips are left off: from the poliklinika 13:30 and 14:05, to Zborovce through the industrial zone 13:40, and to Starohraběcí huť and back 13:42 and 14:08.",
+   "Typed every 60 on each of the two routes. The real loops by Horní Lhota leave at 13:03, 13:45, 14:49 and 19:36; the 14:17 from the south zone runs the loop the other way round and has no slot. The 13:45 and the 14:49 also call at Erbenova ZŠ, where 221 and 223 stop, and the 12:30 from Horní Lhota starts at Zborovce here. Five short trips are left off: from the poliklinika 13:30 and 14:05, to Zborovce through the industrial zone 13:40, and to Starohraběcí huť and back 13:42 and 14:08.",
    "only the line to Zborovce, 1 bus fewer; Horní Lhota then has no 222."
   ],
   [
@@ -8860,8 +8951,8 @@
   ],
   [
    "231",
-   "Typed every 60 to Studnice and every 120 to Lipovec, točna. The real 13:29 from Studnice leaves 7 minutes after the slot, the 14:41 and the 14:43 from Blansko share one, and the 16:15 to Lipovec, točna is 28 minutes from one.",
-   "the real minutes to Studnice, every 480 with eight times each way, 4 buses instead of 3."
+   "Typed every 60 to Studnice and every 120 to Lipovec, točna. The real 13:29 from Studnice leaves 7 minutes after the slot, the 14:41 from Blansko really goes straight from Krásensko to Kulířov, and the 15:39 and the 16:15 to Lipovec, točna are 24 and 60 minutes from a bus to that stop (Lipovec itself has one 4 and 28 minutes later).",
+   "the real minutes to Studnice, every 480 with eight times each way, 4 buses instead of 3; or no 231 Rozstání, 1 bus fewer, and the village has no bus from Blansko."
   ],
   [
    "232",
@@ -8889,8 +8980,13 @@
    "the real minutes, every 480 with seven times each way, 3 buses instead of 2."
   ],
   [
+   "245",
+   "The 16:12 and the 18:17 from Lysice really call at Lysice, škola on the way out, here at Lysice, škola točna as the other two.",
+   "a line of its own for the two, 1 bus."
+  ],
+  [
    "250",
-   "Typed every 60 with 301 to Brno. More than 10 minutes from a slot: Černá Hora 12:05 and 14:09, Boskovice 15:55 and 19:54. The real short trips to Skalice and Černá Hora run on to Brno here. The real bus reaches the cemetery at 14:27 (from Skalice at 13:52); here it comes from Brno at 18:24.",
+   "Typed every 60 with 301 to Brno. More than 10 minutes from a slot: Černá Hora 12:05 and 14:09, Boskovice 15:55 and 19:54. The real short trips to Skalice and Černá Hora run on to Brno here. The real bus reaches the cemetery at 14:27 (from Skalice at 13:52); here it comes from Brno at 18:24. The 12:51 from Skalice and the 14:09 from Černá Hora call at Boskovice, Komenského; here only the 19:32 from Skalice does.",
    "the real minutes, every 480: the same through line with four times each way and two short lines of 250, 11 buses on this card instead of 5."
   ],
   [
@@ -8940,7 +9036,7 @@
   ],
   [
    "272",
-   "Typed every 60. The real 13:46 from Letovice leaves 7 minutes after the slot, and the 12:09 from Velké Opatovice has none. The 13:39 from Velké Opatovice really ends at Tyršova parkoviště and the 14:38 back starts there.",
+   "Typed every 60. The real 13:46 from Letovice leaves 7 minutes after the slot, and the 12:09 from Velké Opatovice has none. The 13:39 from Velké Opatovice really ends at Tyršova parkoviště and the 14:38 back starts there. That 14:38 and the 11:39 from Letovice also call at Slatina, U hasičárny; here the buses from Letovice go by Slatina, náves and Březina.",
    "the real minutes, every 480 with seven times each way, the same 2 buses."
   ],
   [
