@@ -1031,3 +1031,4 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 ## 22 Dec — rychlíky
 - **22 Dec (night):** asked whether the eight non-stop 108 buses Brno – Znojmo should get a line (listed until then, "serve no stop of their own") → "yes, rychlíks are good to add! that is general rule", and a minute later "I don't like the 480 cards unless necessary. Keep rychlík, when they can be made part of the
   pattern (similar to through buses)". Rule in `rules/bus-sheets.md`. A line can be worth typing for its speed, not only for its stops; the stop-coverage checks never see that.
+- **Don't hand the owner a question the timetable answers.** The save had S5 / S45 changing at Kladno, the real trains at Kladno-Ostrovec; asking which one they want was wrong. Follow the source and list what to type.

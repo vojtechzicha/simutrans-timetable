@@ -97,7 +97,9 @@ Hostivice on the way back. It is **not** the change point feature.
   state border. Where no system numbers the train the block says none, as the owner types it (S10 beyond Přelouč, V6 south of Hradec Králové).
 - **Code → number** is `LABEL` in boards.py, checked against the "Linka" row of all 233 printed line timetables: 3200 = P1Z, 3201 = P1J, 7112 = R12, 7210 = Sp1, 7250 = Sp5, 94 = R14, 8061 = R61, 8066 = R66.
 - **Not in the data** (`OVERLAP`, `WHOLE`, `CARD`): two numbers at once, written Ex1/R62 (Ostrava-Svinov – Návsí) and S70/P2 (Hořovice – Kařez); R60 on RegioJet only towards Ostrava (Třinec centrum – Ostrava hl. n.), kept as the owner has it (ODIS names R60 in its tariff of June 2026; the one direction is known from 2018);
-  LE on Leo Express; none on RegioJet and SC. Where the data and the owner's texts are both right, keep the owner's.
+  LE on Leo Express; none on RegioJet and SC.
+- **The timetable decides where a number changes, not the owner** ("why am I deciding where they should change numbers?", 22 Dec 2026). Where the save has another place, the card follows the real trains
+  and says what to type: S5 / S45 at Kladno-Ostrovec, S31 / S36 at Mladá Boleslav město. Ask only about what no source answers.
 - **A tariff border is not a number change.** M7 is M7 to Vsetín, though the printed table heads its columns "IDSOK … Hustopeče nad Bečvou, IDZK Lhotka nad Bečvou …". S2 is another train on the same track.
 - **Numbers that ended:** R56 (now S6, and Sp5 from Kunovice), S96 (now S6), S3 Lhotka nad Bečvou – Vsetín (now M7). The save still has them.
 - Built marks: a card that only gained the block stays green (`node tools/carry-lineno-marks.mjs` after `pnpm sync`); one with Board texts to type turns amber.
