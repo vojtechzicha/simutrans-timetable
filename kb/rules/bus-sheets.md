@@ -345,6 +345,9 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
     morning are more evidence: one small side effect is then acceptable, not two. Counting mornings as full evidence let in 47 of Zlínský's 69 pairs, the mess the owner means; 12:00–20:00 alone leaves 16.
   - *Drop the others:* both trips stay slots of their own lines, and one short sentence on the first line's card says it. A minute named on two cards is the same one: the minute at the stop where the number changes.
   - Keep a list of all links per sheet (`through-links.tsv`: trips, place, minutes, typed or dropped with the side effect that decided it).
+  - *Where the timetable names them* (national JDF export): three marks, different by region, so look for all three before saying "none here": `Navaznosti.txt` rows with "(přímý vůz)" (Královéhradecký 261,
+    Pardubický 69, Liberecký, Vysočina, Jihočeský), the same file with "(bez přestupu)" (Moravskoslezský, Vysočina, Zlínský), `Caskody.txt` type `p` "pokračuje na lince" (Jihočeský, Zlínský, Plzeňský, Karlovarský). Olomoucký has none. A `Navaznosti` row without these words is
+    only a connection. The same line number running on into itself is one trip in two pieces: type it to its real far end. Ready reader: `registers/HKK/through.py` (22 Dec 2026).
 - **Spacing on a shared road (owner, 22 Dec 2026).** Lines on intervals that share a road must not leave together all afternoon when the real buses are spread out: 614 and 691, both every 60, left Fulnek for
   Odry within 2 minutes of each other 8 times of 8, on a road with 12 real departures. Trip, stop and village counts don't show it. Choose the offsets of lines on one road together from the first
   design, both directions at once.

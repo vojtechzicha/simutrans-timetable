@@ -971,3 +971,10 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   480 lines it produces and the typing lessens the fan. So in general keep those that make sense, there's more evidence for it but if it is one off with nasty sideeffects, drop it." Rule in `rules/bus-sheets.md`,
   "Which run-ons are typed". The narrower rule had been published as if it were the owner's; the session that made it caught it. Mark a session's own ruling as such, and ask with the count of cases.
 - **22 Dec:** the export had named the run-ons all along (`Caskody.txt` type `p`), and every shared reader skipped them. Look through all files of a JDF version for a kind of note before saying the timetable has none.
+
+## 22 Dec — Královéhradecký kraj, start
+- **The third mark.** Two kraje had learned to read "bez přestupu" and "pokračuje na lince"; I looked for those two, found none and told five designers that this kraj names no run-ons. A designer reading one line's file found "(přímý vůz)": 261 rows here, 69 in Pardubický, where the same mistake had been made. Before saying
+  that a source holds nothing of a kind, print every different wording it uses.
+- **Look at the versions, not at the newest one.** On one day 45 of 280 licences had two valid timetables, a regular one and a diversion; Hradec town line 16's newest file was a closure that had already ended, with no diversion mark. The operator's own page of changes settles it.
+- **vagonweb's pages for 2027 name each unit's previous and next train** (seen 22 Dec 2026 for ČD's local trains): that decides splits, joins and one unit on two lines without guessing from turn times.
+- **An honest client name.** A brief of mine told three agents to call themselves a browser; Wikimedia forbids that and blocked them. The agent that read the policy instead of trying again was right.
