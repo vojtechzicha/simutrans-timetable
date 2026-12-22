@@ -960,3 +960,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   When a long one-bus round has to stay, look for a shorter interval it still fits in before leaving the bus standing, and check the added trips against the other lines on the road.
   Then the two sister lines on card 449 (449 + 447, 447 + 449 16:46) too, on the owner's yes: every 240, 1 bus each, waits 342 → 102 and 323 → 83 min, although 449 + 447 now leaves for Řitka 4 min
   after 449's 16:38 and 447 + 449 16:46 10 min after its 14:35. Offered a simpler set with fewer legs, the owner said "no need": the legs stay.
+
+## 22 Dec — Zlínský kraj: which run-ons are typed
+- **22 Dec (evening):** asked whether a bus that runs on as another line with passengers aboard is typed every time or only where it is regular → "I like these - they are fun to see in game, fun to balance. But yes, the mess of
+  480 lines it produces and the typing lessens the fan. So in general keep those that make sense, there's more evidence for it but if it is one off with nasty sideeffects, drop it." Rule in `rules/bus-sheets.md`,
+  "Which run-ons are typed". The narrower rule had been published as if it were the owner's; the session that made it caught it. Mark a session's own ruling as such, and ask with the count of cases.
+- **22 Dec:** the export had named the run-ons all along (`Caskody.txt` type `p`), and every shared reader skipped them. Look through all files of a JDF version for a kind of note before saying the timetable has none.

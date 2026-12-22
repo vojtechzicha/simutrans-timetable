@@ -119,9 +119,7 @@ No every 1440 / 720 — max 480 ("we can bend the reality a bit"). Shift-change 
 ### ODIS, 22 Dec 2026: the whole Moravskoslezský kraj
 - **Read every licence of a line number.** A line can have two or three operators, each with its own licence and trips: nine licences of Novojičínsko's own lines were on no page (379 had 7 and 5 real
   buses, the card said 4 and 3), because the scope went by the operator the old sheet had. Check over the kraj: every licence with a trip on the day is used by the page that has the line's card.
-- **Run-ons "bez přestupu": awaiting the owner (asked 22 Dec 2026).** As published, a through link has a line of its own when it runs twice or more 12:00–20:00, or when one part has no other line that carries
-  it; a single link whose two trips are slots of the lines' own intervals (within 15 min) is only named on both cards. That was the session's ruling, narrower than the owner's "keep all through services …
-  should stay" (18 Dec, below). Until the owner answers, other regions follow the 18 Dec rule and keep a list of the links. Never string leftovers of three or four lines onto one bus.
+- **Run-ons "bez přestupu":** "Which run-ons are typed" below (owner, 22 Dec 2026). Never string leftovers of three or four lines onto one bus.
 - **Interval:** the plainest one that gives at least the real number of departures each way and is nearest to it. Three or fewer trips each way: exact, every 480.
 - **Side lines** (one bus, every 480) only for an end or stop the main line does not serve, for shift, factory and school trips, or a real peak bus. Not for minutes.
 - **One bus, one line over the whole kraj:** `registers/MSK/roster.py` hands out buses to all pages at once from the live map (`live.py`). A bus seen on the line first, then a free one of the
@@ -337,6 +335,14 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
     while another real bus has no slot: trip counts cannot see it). Scripts miss roads: a reviewer reads every changed line's stops against the real trips (22 Dec: villages left with a bus one way only, a branch
     leaving in the same minute as the main line all day). Briefs: `pipeline/audit/SIMPLIFY_BRIEF.md`, `THIN_BRIEF.md`, `SIMPLIFY_REVIEW.md`.
   - A two- to four-row every-480 line of real trips is not too complicated ("apart means typed apart" asks for it): leave it.
+- **Which run-ons are typed (owner, 22 Dec 2026, evening; every kraj):** "I like these - they are fun to see in game, fun to balance. But yes, the mess of 480 lines it produces and the typing lessens the fan.
+  So in general keep those that make sense, there's more evidence for it but if it is one off with nasty sideeffects, drop it." This is the guideline for the *through* joins of 18 Dec (passengers stay on, the
+  number changes) on lines not built yet; built joins stay as the game has them. How the sessions apply it (their reading, not the owner's words):
+  - *Type it* (one Simutrans line, six rows at most) where the pair of lines links two or more times 12:00–20:00, either way, or where one part has no other line.
+  - *One link in the afternoon:* type it when it is clean: no new every-480 line beside an interval line, no leftover trips that then need lines of their own, no extra bus, no two buses leaving together. More links in the
+    morning are more evidence: one small side effect is then acceptable, not two. Counting mornings as full evidence let in 47 of Zlínský's 69 pairs, the mess the owner means; 12:00–20:00 alone leaves 16.
+  - *Drop the others:* both trips stay slots of their own lines, and one short sentence on the first line's card says it. A minute named on two cards is the same one: the minute at the stop where the number changes.
+  - Keep a list of all links per sheet (`through-links.tsv`: trips, place, minutes, typed or dropped with the side effect that decided it).
 - **Spacing on a shared road (owner, 22 Dec 2026).** Lines on intervals that share a road must not leave together all afternoon when the real buses are spread out: 614 and 691, both every 60, left Fulnek for
   Odry within 2 minutes of each other 8 times of 8, on a road with 12 real departures. Trip, stop and village counts don't show it. Choose the offsets of lines on one road together from the first
   design, both directions at once.
