@@ -124,6 +124,7 @@ No every 1440 / 720 — max 480 ("we can bend the reality a bit"). Shift-change 
 - **Side lines** (one bus, every 480) only for an end or stop the main line does not serve, for shift, factory and school trips, or a real peak bus. Not for minutes.
 - **One bus, one line over the whole kraj:** `registers/MSK/roster.py` hands out buses to all pages at once from the live map (`live.py`). A bus seen on the line first, then a free one of the
   same garage, type and paint, then one more of the kind the line had. Prototypes, pool and stored buses stay out. Lines built in the game keep their buses (`pin.json`, GAME).
+  And over the other kraje (session ruling, 22 Dec 2026): five Olomoucký buses already stood on the Brno coach and Třinec pages. `registers/OLK/roster.py` drops every plate printed on another kraj's page before it hands out buses.
 
 ## PID regional sheets specifics (1–3 Nov 2026)
 Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavsko), all PID lines should be in." Pipeline

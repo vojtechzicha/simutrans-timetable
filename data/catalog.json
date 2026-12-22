@@ -7376,7 +7376,7 @@
    "summary": "The regional buses, coaches and trains of Olomoucko, Litovelsko, Šternbersko and Uničovsko: plain cards on regular intervals, every line at its real frequency. 81 Simutrans lines, 100 vehicles, 89 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 olomoucko/scripts/run.py --audits; python3 -X utf8 registers/OLK/roster.py 2026-12-22; python3 -X utf8 registers/OLK/page_extra.py 2026-12-22; python3 kraj/new_spec.py olomoucko --force; python3 kraj/build.py olomoucko; python3 kraj/check.py olomoucko (from pipeline/, check.py from kraj/)",
-   "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/OLK/2026-12-22)",
+   "vehicleDay": "seznam-autobusu.cz records up to 22 Dec 2026 (registers/OLK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then a reading of the whole kraj. Buses are handed out over the whole kraj in one run (registers/OLK/roster.py), so none is on two pages. Trains: local-rail/jr27_olk.py and the five parts beside it. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7402,7 +7402,7 @@
    "summary": "The town buses of Prostějov and the regional buses and trains of Prostějovsko and Konicko: plain cards on regular intervals, every line at its real frequency. 67 Simutrans lines, 87 vehicles, 86 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 prostejovsko/scripts/run.py --audits; python3 -X utf8 registers/OLK/roster.py 2026-12-22; python3 -X utf8 registers/OLK/page_extra.py 2026-12-22; python3 kraj/new_spec.py prostejovsko --force; python3 kraj/build.py prostejovsko; python3 kraj/check.py prostejovsko (from pipeline/, check.py from kraj/)",
-   "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/OLK/2026-12-22)",
+   "vehicleDay": "seznam-autobusu.cz records up to 22 Dec 2026 (registers/OLK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then a reading of the whole kraj. Buses are handed out over the whole kraj in one run (registers/OLK/roster.py), so none is on two pages. Trains: local-rail/jr27_olk.py and the five parts beside it. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7428,7 +7428,7 @@
    "summary": "The town buses of Přerov and Hranice and the regional buses and trains of Přerovsko, Lipnicko and Hranicko: plain cards on regular intervals, every line at its real frequency. 74 Simutrans lines, 84 vehicles, 72 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 prerovsko/scripts/run.py --audits; python3 -X utf8 registers/OLK/roster.py 2026-12-22; python3 -X utf8 registers/OLK/page_extra.py 2026-12-22; python3 kraj/new_spec.py prerovsko --force; python3 kraj/build.py prerovsko; python3 kraj/check.py prerovsko (from pipeline/, check.py from kraj/)",
-   "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/OLK/2026-12-22)",
+   "vehicleDay": "seznam-autobusu.cz records up to 22 Dec 2026 (registers/OLK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then a reading of the whole kraj. Buses are handed out over the whole kraj in one run (registers/OLK/roster.py), so none is on two pages. Trains: local-rail/jr27_olk.py and the five parts beside it. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7454,7 +7454,7 @@
    "summary": "The town buses of Šumperk and the regional buses, coaches and trains of Šumpersko and Jesenicko: plain cards on regular intervals, every line at its real frequency. 58 Simutrans lines, 74 vehicles, 59 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 sumpersko-jesenicko/scripts/run.py --audits; python3 -X utf8 registers/OLK/roster.py 2026-12-22; python3 -X utf8 registers/OLK/page_extra.py 2026-12-22; python3 kraj/new_spec.py sumpersko-jesenicko --force; python3 kraj/build.py sumpersko-jesenicko; python3 kraj/check.py sumpersko-jesenicko (from pipeline/, check.py from kraj/)",
-   "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/OLK/2026-12-22)",
+   "vehicleDay": "seznam-autobusu.cz records up to 22 Dec 2026 (registers/OLK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then a reading of the whole kraj. Buses are handed out over the whole kraj in one run (registers/OLK/roster.py), so none is on two pages. Trains: local-rail/jr27_olk.py and the five parts beside it. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7480,7 +7480,7 @@
    "summary": "The town buses of Zábřeh and the regional buses and trains of Zábřežsko and Mohelnicko: plain cards on regular intervals, every line at its real frequency. 49 Simutrans lines, 58 vehicles, 44 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 zabrezsko/scripts/run.py --audits; python3 -X utf8 registers/OLK/roster.py 2026-12-22; python3 -X utf8 registers/OLK/page_extra.py 2026-12-22; python3 kraj/new_spec.py zabrezsko --force; python3 kraj/build.py zabrezsko; python3 kraj/check.py zabrezsko (from pipeline/, check.py from kraj/)",
-   "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/OLK/2026-12-22)",
+   "vehicleDay": "seznam-autobusu.cz records up to 22 Dec 2026 (registers/OLK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then a reading of the whole kraj. Buses are handed out over the whole kraj in one run (registers/OLK/roster.py), so none is on two pages. Trains: local-rail/jr27_olk.py and the five parts beside it. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
