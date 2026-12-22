@@ -103,7 +103,7 @@ LINES = [
             'From 13 December the trains start and end at Praha-Holešovice instead of Praha-Vysočany.',
             'Every 2 h from Praha-Holešovice at L:16 (Praha hl. n. L:35) and from Rokycany at L:10 (Praha hl. n. S:34, Holešovice S:43). No stop between Praha hl. n. and Plzeň.',
             'Turns: 21 min at Rokycany (joining the two real passing minutes), 33 min at Praha-Holešovice.',
-            'Vehicles: ČD 362 with ČD and Die Länderbahn coaches.',
+            'Vehicles: Leo Express 193 with two Leo Express coaches and two of Die Länderbahn, as in your save (Leo Express runs the line since 13 December 2026).',
         ],
     },
     {
