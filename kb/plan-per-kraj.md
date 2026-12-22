@@ -148,9 +148,11 @@ Published 18 Dec 2026 as per-kraj pages (Mladá Boleslav new, its buses from the
 | Žďársko | 44 | 2 | 3 | 0 | – | new |
 | Velkomeziříčsko · Bystřicko | 30 | 0 | 0 | 0 | – | new |
 
+- **Coach 172101** (101 Praha – Třebíč) goes to Třebíčsko: the plan had it with Brno: buses, but it has no stop in Brno before 1 July 2027 (from then one coach a day each way Praha – Brno).
+
 ### Jihomoravský: 7 sheets
 Published 19 Dec 2026; the four old Brno sheets left the site (catalog `retired`, `supersededBy`), the 11 built tram marks moved over. Reviewed 22 Dec 2026: simplified cards, every line at
-its real frequency, coaches added, real vehicles (619 of the 663 regional buses are recorded on their line). None of it is built yet: the save of 22 Dec has only older lines (600…, no timetable, 15 buses on eleven of them), listed on each page under "In the game".
+its real frequency, coaches added, real vehicles (619 of the 662 regional buses are recorded on their line). None of it is built yet: the save of 22 Dec has only older lines (600…, no timetable, 15 buses on eleven of them), listed on each page under "In the game".
 
 | Sheet | Cards | Simutrans lines | Vehicles | Built | State |
 |---|---:|---:|---:|---|---|
@@ -160,7 +162,7 @@ its real frequency, coaches added, real vehicles (619 of the 663 regional buses 
 | Brno-venkov | 70 | 100 | 170 buses, 3 coaches; 15 train cards | 0 | reviewed |
 | Břeclavsko · Hodonínsko | 69 | 97 | 164 buses; 11 train cards | 0 | reviewed |
 | Vyškovsko | 35 | 60 | 86 buses; 2 train cards | – | reviewed |
-| Znojemsko | 39 | 71 | 111 buses, 2 coaches; 2 train cards | – | reviewed |
+| Znojemsko | 39 | 70 | 110 buses, 2 coaches; 2 train cards | – | reviewed |
 
 ### Olomoucký: 6 sheets
 
@@ -182,6 +184,9 @@ its real frequency, coaches added, real vehicles (619 of the 663 regional buses 
 | Kroměřížsko | 39 | 0 | 2 | 0 | – | new |
 | Uherskohradišťsko | 53 | 0 | 5 | 2 | 2 | new |
 | Vsetínsko · Valašsko | 55 | 1 | 5 | 2 | 0 | new |
+
+- **Coach 820811 is typed already** (22 Dec 2026): it is the far half of 380 Brno – Hulín, passengers stay on, so the through line stands on Brno: buses as card 380 + 811 with its four coaches
+  (7Z9 6869, 4Z3 1951, 4Z3 1950, 2Z6 1844). By the rule it belongs to Zlínsko: when that sheet is designed, move the card there with its coaches, and leave a pointer on Brno: buses; never both.
 
 ### Moravskoslezský: 11 sheets
 Published 22 Dec 2026, whole kraj in one go: designer, independent review and confirmation per page, then a kraj-wide check of 10,011 trips and 2,800 stops (`registers/MSK/kraj_check.py`,

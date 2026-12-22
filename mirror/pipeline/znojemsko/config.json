@@ -538,7 +538,7 @@
     "Chvalovice",
     "Chvalovice, Hatě, FREEPORT"
    ],
-   "note": "Znojmo – Vrbovec – Dyjákovičky – Chvalovice, about once an hour (Znojmo 12:20 to 19:00); every other bus goes on one stop further, to the FREEPORT shopping centre. Simplified: every bus runs to FREEPORT, once an hour.",
+   "note": "Znojmo – Vrbovec – Dyjákovičky – Chvalovice, about once an hour (Znojmo 12:20 to 19:00); every other bus goes on one stop further, to the FREEPORT shopping centre. Simplified: every bus runs to FREEPORT, once an hour. The list of real departures from FREEPORT below is read at Chvalovice (:37) and moved 5 minutes earlier.",
    "sim": [
     {
      "name": "819",
@@ -667,97 +667,24 @@
   "825": {
    "core": [
     "Znojmo, nádraží",
-    "Znojmo, Kasárna",
+    "Znojmo, Přímětice, Plenkovická",
     "Kravsko, u kovárny",
     "Plenkovice, u rybníka",
     "Hluboké Mašůvky, hostinec"
    ],
-   "note": "Two roads. Through Kasárna and Mramotice, u čekárny to Hluboké Mašůvky: Znojmo 12:01, 13:21, 14:21, back 12:39, 13:59, 14:59. Through Přímětice, Plenkovická and Mramotice, u hřbitova, turning at Plenkovice: Znojmo 15:21, 16:21, 17:21 and 19:21, back 16:03 and 18:03; the 16:21 and 19:21 stay at Plenkovice. Each road is its own Simutrans line, the first at its real minutes every eight hours, the second every two hours.",
+   "note": "Znojmo – Přímětice – Mramotice – Kravsko – Plenkovice (– Hluboké Mašůvky), about once an hour: Znojmo 12:01, 13:21 and 14:21 by Kasárna to Hluboké Mašůvky, 15:21, 16:21, 17:21 and 19:21 by Přímětice, Plenkovická to Plenkovice; back from Hluboké Mašůvky 12:39, 13:59 and 14:59, from Plenkovice 16:03 and 18:03. Both roads take the same time. Simplified: every hour to Hluboké Mašůvky, always by Přímětice, Plenkovická, from Znojmo also by Mramotice, u hřbitova, which have almost no other bus; Kasárna has 815 every hour. The list of real departures from Hluboké Mašůvky below is read at Plenkovice, u rybníka (:03) and moved 4 minutes earlier.",
    "sim": [
     {
      "name": "825",
-     "every": 480,
+     "every": 60,
      "legs": [
       {
        "fr": "Znojmo, nádraží",
        "to": "Hluboké Mašůvky, hostinec",
        "at": [
-        "12:01",
-        "13:21",
-        "14:21"
+        21
        ],
-       "stops": [
-        "Znojmo, nádraží",
-        "Znojmo, náměstí Svobody lázně",
-        "Znojmo, Přímětická K Sirotčinci",
-        "Znojmo, Přímětická Resslova",
-        "Znojmo, Přímětická rozcestí k Městskému lesíku",
-        "Znojmo, Přímětice, Sklářská",
-        "Znojmo, Přímětice, Křížový sklep",
-        "Znojmo, Kasárna",
-        "Znojmo, Mramotice, u čekárny",
-        "Znojmo, Mramotice, u školky",
-        "Kravsko, u hřbitova",
-        "Kravsko, u kovárny",
-        "Kravsko, závod rozcestí 0.8",
-        "Plenkovice, Jednota",
-        "Plenkovice, u rybníka",
-        "Plenkovice, u hřiště",
-        "Hluboké Mašůvky, rozcestí Plenkovice",
-        "Hluboké Mašůvky, hostinec"
-       ],
-       "rt": 33
-      },
-      {
-       "fr": "Hluboké Mašůvky, hostinec",
-       "to": "Znojmo, nádraží",
-       "at": [
-        "12:39",
-        "13:59",
-        "14:59"
-       ],
-       "stops": [
-        "Hluboké Mašůvky, hostinec",
-        "Plenkovice, u hřiště",
-        "Plenkovice, u rybníka",
-        "Plenkovice, Jednota",
-        "Kravsko, závod rozcestí 0.8",
-        "Kravsko, u kovárny",
-        "Kravsko, u hřbitova",
-        "Znojmo, Mramotice, u školky",
-        "Znojmo, Mramotice, u čekárny",
-        "Znojmo, Kasárna",
-        "Znojmo, Přímětice, Křížový sklep",
-        "Znojmo, Přímětice, Sklářská",
-        "Znojmo, Přímětická rozcestí k Městskému lesíku",
-        "Znojmo, Přímětická Resslova",
-        "Znojmo, Přímětická K Sirotčinci",
-        "Znojmo, náměstí Svobody lázně",
-        "Znojmo, nádraží"
-       ],
-       "rt": 36
-      }
-     ],
-     "why": "Znojmo – Kasárna – Mramotice – Kravsko – Plenkovice – Hluboké Mašůvky, 33 minutes out, 36 back. Two buses.",
-     "window": [
-      "12:00",
-      "15:30"
-     ]
-    },
-    {
-     "name": "825 Plenkovice",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Znojmo, nádraží",
-       "to": "Plenkovice, u rybníka",
-       "at": [
-        "15:21"
-       ],
-       "notvia": [
-        "Hluboké Mašůvky, hostinec"
-       ],
-       "lay": 2,
+       "core_to": "Plenkovice, u rybníka",
        "stops": [
         "Znojmo, nádraží",
         "Znojmo, náměstí Svobody lázně",
@@ -774,21 +701,25 @@
         "Kravsko, u kovárny",
         "Kravsko, závod rozcestí 0.8",
         "Plenkovice, Jednota",
-        "Plenkovice, u rybníka"
-       ],
-       "rt": 29
-      },
-      {
-       "fr": "Plenkovice, u rybníka",
-       "to": "Znojmo, nádraží",
-       "at": [
-        "16:03"
-       ],
-       "notvia": [
+        "Plenkovice, u rybníka",
+        "Plenkovice, u hřiště",
+        "Hluboké Mašůvky, rozcestí Plenkovice",
         "Hluboké Mašůvky, hostinec"
        ],
-       "lay": 2,
+       "rt": 33,
+       "lay": 2
+      },
+      {
+       "fr": "Hluboké Mašůvky, hostinec",
+       "to": "Znojmo, nádraží",
+       "knot": "Plenkovice, u rybníka",
+       "knot_at": [
+        3
+       ],
+       "knot_rt": 4,
        "stops": [
+        "Hluboké Mašůvky, hostinec",
+        "Plenkovice, u hřiště",
         "Plenkovice, u rybníka",
         "Plenkovice, Jednota",
         "Kravsko, závod rozcestí 0.8",
@@ -804,10 +735,11 @@
         "Znojmo, náměstí Svobody lázně",
         "Znojmo, nádraží"
        ],
-       "rt": 32
+       "rt": 36,
+       "lay": 2
       }
      ],
-     "why": "Every 120: Znojmo 13:21, 15:21, 17:21 and 19:21 – Přímětice, Plenkovická – Mramotice, u hřbitova – Kravsko – Plenkovice, 29 minutes; back 12:03, 14:03, 16:03 and 18:03, 32 minutes. 1 bus.",
+     "why": "Znojmo :21 – Přímětice, Plenkovická – Mramotice – Kravsko – Plenkovice – Hluboké Mašůvky, hostinec, 33 minutes; back :59, at Plenkovice :03, 36 minutes. 2 buses.",
      "window": [
       "12:00",
       "20:00"
@@ -2932,6 +2864,10 @@
        "at": [
         38
        ],
+       "core_to": "Hostěradice, náměstí",
+       "via": [
+        "Moravský Krumlov, autobusové nádraží"
+       ],
        "lay": 2,
        "stops": [
         "Ivančice, náměstí",
@@ -2972,8 +2908,8 @@
        "at": [
         56
        ],
-       "skip": [
-        "18:56"
+       "via": [
+        "Moravský Krumlov, autobusové nádraží"
        ],
        "lay": 2,
        "stops": [
@@ -3088,6 +3024,9 @@
        "at": [
         "16:38"
        ],
+       "only": [
+        "16:38"
+       ],
        "lay": 2,
        "stops": [
         "Ivančice, náměstí",
@@ -3123,6 +3062,9 @@
        "lines": [
         "810"
        ],
+       "only": [
+        "17:26"
+       ],
        "lay": 2,
        "stops": [
         "Hostěradice, náměstí",
@@ -3146,6 +3088,9 @@
        "fr": "Znojmo, nádraží",
        "to": "Ivančice, náměstí",
        "at": [
+        "18:56"
+       ],
+       "only": [
         "18:56"
        ],
        "lay": 2,
@@ -3201,7 +3146,7 @@
     "Hostěradice, náměstí",
     "Miroslav, autobusová stanice"
    ],
-   "note": "Znojmo – Bantice – Stošíkovice na Louce – Prosiměřice – Vítonice – Oleksovice, about once an hour: Znojmo 12:42, 13:42, 14:52, 15:12, 16:42, 17:32 and 19:37; back from Oleksovice 13:28 and 14:18, from Vítonice 15:26 and from Hostěradice 17:26 (the through bus of 432, on the card of 432). The 14:52 ends at Vítonice; four others go on from Oleksovice to Hostěradice or Miroslav and stay there, those stops are on 432 and 158. Simplified: every hour to Oleksovice and back.",
+   "note": "Znojmo – Bantice – Stošíkovice na Louce – Prosiměřice – Vítonice – Oleksovice – Hostěradice, about once an hour: Znojmo 12:42, 13:42, 14:52, 15:12, 16:42, 17:32 and 19:37; back from Oleksovice 13:28 and 14:18, from Vítonice 15:26 and from Hostěradice 17:26 (the through bus of 432, on the card of 432) and 20:28. The 14:52 ends at Vítonice, the 12:42 and 13:42 at Oleksovice; the 16:42 and 19:37 run to Hostěradice, the 15:12 and 17:32 on to Miroslav (change to 158 at Hostěradice). Simplified: every hour to Hostěradice and back. The list of real departures from Hostěradice below is read at Vítonice (:48) and moved 18 minutes earlier.",
    "sim": [
     {
      "name": "810",
@@ -3209,7 +3154,7 @@
      "legs": [
       {
        "fr": "Znojmo, nádraží",
-       "to": "Oleksovice, hostinec",
+       "to": "Hostěradice, náměstí",
        "at": [
         42
        ],
@@ -3228,20 +3173,23 @@
         "Prosiměřice, hostinec",
         "Vítonice",
         "Oleksovice, u potoka",
-        "Oleksovice, hostinec"
+        "Oleksovice, hostinec",
+        "Hostěradice, lom",
+        "Hostěradice, náměstí"
        ],
-       "rt": 36
+       "rt": 46
       },
       {
-       "fr": "Oleksovice, hostinec",
+       "fr": "Hostěradice, náměstí",
        "to": "Znojmo, nádraží",
        "knot": "Vítonice",
        "knot_at": [
-        28
+        48
        ],
-       "knot_rt": 8,
-       "lay": 2,
+       "knot_rt": 18,
        "stops": [
+        "Hostěradice, náměstí",
+        "Hostěradice, lom",
         "Oleksovice, hostinec",
         "Oleksovice, u potoka",
         "Vítonice",
@@ -3256,10 +3204,11 @@
         "Znojmo, Suchohrdelská hřbitov",
         "Znojmo, nádraží"
        ],
-       "rt": 37
+       "rt": 47,
+       "lay": 2
       }
      ],
-     "why": "Znojmo :42 – Bantice – Stošíkovice na Louce – Prosiměřice – Vítonice – Oleksovice, hostinec, 36 minutes; back :20, 37 minutes. 2 buses.",
+     "why": "Znojmo :42 – Bantice – Stošíkovice na Louce – Prosiměřice – Vítonice – Oleksovice – Hostěradice, náměstí, 46 minutes; back :30, at Oleksovice :40, 47 minutes. 2 buses.",
      "window": [
       "12:00",
       "20:00"
@@ -3732,7 +3681,7 @@
     "Bítov, náměstí",
     "Lubnice, škola"
    ],
-   "note": "Lesná – Šumná – Štítary – Bítov – Lubnice, from Lesná at :25 to meet 816 there, about once an hour: 12:25, 14:25 and 17:25 to Lubnice, 15:25 and 19:25 to Bítov, 13:25 and 16:25 to Štítary; back from Lubnice 13:21, 15:31 and 19:12, from Bítov 12:53 and 17:53, from Štítary 13:43 and 15:13. Zblovice has the 13:21 from Lubnice and the 15:25 from Lesná (830 + 816). One bus runs as 816 between Lesná and Znojmo in the middle of its afternoon (through both ways): its own Simutrans line. The through buses to Šumná and Dešná are on the card of 816. Simplified: 830 runs every hour to Lubnice, so the short trips have their minutes too, and always comes back by Zblovice, as the 13:21 does.",
+   "note": "Lesná – Šumná – Štítary – Bítov – Lubnice, from Lesná at :25 to meet 816 there, about once an hour: 12:25, 14:25 and 17:25 to Lubnice, 15:25 and 19:25 to Bítov, 13:25 and 16:25 to Štítary; back from Lubnice 13:21, 15:31 and 19:12, from Bítov 12:53 and 17:53, from Štítary 13:43 and 15:13. Zblovice has the 13:21 from Lubnice and the 15:25 from Lesná (830 + 816). One bus runs as 816 between Lesná and Znojmo in the middle of its afternoon (through both ways): its own Simutrans line. The through buses to Šumná and Dešná are on the card of 816. Simplified: 830 runs every hour to Lubnice, so the short trips have their minutes too, and always comes back by Zblovice, as the 13:21 does. The list of real departures from Lubnice below is read at Štítary (:12) and moved 52 minutes earlier.",
    "sim": [
     {
      "name": "830",
@@ -3745,9 +3694,8 @@
         25
        ],
        "core_to": "Štítary, obecní úřad",
-       "skip": [
-        "13:25",
-        "15:25"
+       "via": [
+        "Šumná, obecní úřad"
        ],
        "lay": 2,
        "stops": [
@@ -3831,6 +3779,9 @@
        "fr": "Lesná, penzion",
        "to": "Štítary, obecní úřad",
        "at": [
+        "13:25"
+       ],
+       "only": [
         "13:25"
        ],
        "stops": [
@@ -4249,7 +4200,7 @@
     "Dukovany, EDU",
     "Hrotovice, autobusové nádraží"
    ],
-   "note": "Moravský Krumlov, železniční stanice at :42 (13:42 to 16:42, 18:42 and 19:42) through Jamolice to Dukovany: 14:42 and 16:42 on to the power station (EDU, back 15:38 and 17:38), 15:42 and 18:42 on through the power station to Slavětice and Hrotovice (back 16:28 and 19:28), 13:42 and 19:42 only to the village (back 12:43 and 14:15). Simplified: one line every hour, all the way to Hrotovice.",
+   "note": "Moravský Krumlov, železniční stanice at :42 (13:42 to 16:42, 18:42 and 19:42) through Jamolice to Dukovany: 14:42 and 16:42 on to the power station (EDU, back 15:38 and 17:38), 15:42 and 18:42 on through the power station to Slavětice and Hrotovice (back 16:28 and 19:28), 13:42 and 19:42 only to the village (back 12:43 and 14:15). Simplified: one line every hour, all the way to Hrotovice. The list of real departures from Hrotovice below is read at Dukovany, obec (:45) and moved 15 minutes earlier.",
    "sim": [
     {
      "name": "441",
@@ -4337,7 +4288,7 @@
     "Rouchovany",
     "Hrotovice, autobusové nádraží"
    ],
-   "note": "Moravský Krumlov – Dobřínsko – Dolní Dubňany – Horní Dubňany – Rešice – Rouchovany (– Hrotovice), about once an hour: from Moravský Krumlov, autobusové nádraží 13:50, 14:30, 14:50, 15:50, 16:50 and 18:50, most of them to Rouchovany, the 14:50 on to Hrotovice, the 15:50 only to Rešice; back from Hrotovice 13:10 and 16:10, from Rouchovany 14:24 and 15:12. Simplified: every hour, all the way to Hrotovice.",
+   "note": "Moravský Krumlov – Dobřínsko – Dolní Dubňany – Horní Dubňany – Rešice – Rouchovany (– Hrotovice), about once an hour: from Moravský Krumlov, autobusové nádraží 13:50, 14:30, 14:50, 15:50, 16:50 and 18:50, most of them to Rouchovany, the 14:50 on to Hrotovice, the 15:50 only to Rešice; back from Hrotovice 13:10 and 16:10, from Rouchovany 14:24 and 15:12. Simplified: every hour, all the way to Hrotovice. The lists of real departures below are read at autobusové nádraží (:50, moved 8 minutes earlier) and at Rouchovany (:54, moved 9 minutes earlier).",
    "sim": [
     {
      "name": "442",
@@ -4367,6 +4318,7 @@
         "Dolní Dubňany, u mostu",
         "Horní Dubňany, obecní úřad",
         "Horní Dubňany",
+        "Tulešice, křižovatka",
         "Rešice, restaurace",
         "Rešice, dvůr",
         "Rešice, Kordula, rozcestí 0.2",
@@ -4376,7 +4328,7 @@
         "Hrotovice, správa silnic",
         "Hrotovice, autobusové nádraží"
        ],
-       "rt": 51
+       "rt": 54
       },
       {
        "fr": "Hrotovice, autobusové nádraží",
@@ -4413,7 +4365,7 @@
        "rt": 54
       }
      ],
-     "why": "Moravský Krumlov, železniční stanice :42 – autobusové nádraží :50 – Dobřínsko – Dolní Dubňany – Horní Dubňany – Rešice – Rouchovany – Hrotovice, 51 minutes; back :45, at Rouchovany :54, 54 minutes. 2 buses.",
+     "why": "Moravský Krumlov, železniční stanice :42 – autobusové nádraží :50 – Dobřínsko – Dolní Dubňany – Horní Dubňany – Rešice – Rouchovany – Hrotovice, 54 minutes; back :45, at Rouchovany :54, 54 minutes. 2 buses.",
      "window": [
       "12:00",
       "20:00"
@@ -4812,6 +4764,10 @@
        "at": [
         39
        ],
+       "core_to": "Loděnice, škola",
+       "via": [
+        "Cvrčovice"
+       ],
        "lay": 2,
        "stops": [
         "Pohořelice, náměstí",
@@ -5044,7 +5000,7 @@
     "Kyjovice",
     "Žerotice, požární zbrojnice"
    ],
-   "note": "Lechovice – Práče – Stošíkovice na Louce – Prosiměřice – Kyjovice – Žerotice: Lechovice 13:10 (to Kyjovice), 14:00, 15:00 and 17:00; back from Žerotice 14:31, 15:31 and 17:31 (to Prosiměřice), from Kyjovice 13:35 and from Prosiměřice 12:49. Simplified: every hour the whole way.",
+   "note": "Lechovice – Práče – Stošíkovice na Louce – Prosiměřice – Kyjovice – Žerotice: Lechovice 13:10 (to Kyjovice), 14:00, 15:00 and 17:00; back from Žerotice 14:31, 15:31 and 17:31 (to Prosiměřice), from Kyjovice 13:35 and from Prosiměřice 12:49. Simplified: every hour the whole way. The list of real departures from Žerotice below is read at Kyjovice (:35) and moved 4 minutes earlier.",
    "sim": [
     {
      "name": "835",
@@ -5075,11 +5031,12 @@
       {
        "fr": "Žerotice, požární zbrojnice",
        "to": "Lechovice, zámek",
-       "knot": "Prosiměřice, hostinec",
+       "knot": "Kyjovice",
        "knot_at": [
-        39
+        35
        ],
-       "knot_rt": 8,
+       "knot_rt": 4,
+       "core_to": "Prosiměřice, hostinec",
        "lay": 2,
        "stops": [
         "Žerotice, požární zbrojnice",
@@ -5112,7 +5069,7 @@
     "Znojmo, Hradiště, sýpka",
     "Znojmo, Nemocnice"
    ],
-   "note": "Kuchařovice – Suchohrdly – Dobšická – Znojmo, nádraží, 11 trips each way between 12:00 and 20:00. About half of them go on through náměstí Komenského to Hradiště, sýpka, and every third one runs on the other side from Kuchařovice to the hospital. Simplified: two plain lines, one to each end.",
+   "note": "Kuchařovice – Suchohrdly – Dobšická – Znojmo, nádraží, 11 trips each way between 12:00 and 20:00. About half of them go on through náměstí Komenského to Hradiště, sýpka, and every third one runs on the other side from Kuchařovice to the hospital. Simplified: two plain lines, one to each end. The list of real departures from Hradiště below is read at Znojmo, nádraží (:23) and moved 12 minutes earlier.",
    "sim": [
     {
      "name": "MHD Znojmo 801",
@@ -5267,6 +5224,7 @@
        "at": [
         19
        ],
+       "core_to": "Znojmo, nádraží",
        "lay": 2,
        "stops": [
         "Znojmo, Oblekovice, U Řeky",
@@ -5506,8 +5464,8 @@
        "at": [
         14
        ],
-       "skip": [
-        "16:44"
+       "via": [
+        "Znojmo, nádraží"
        ],
        "lay": 2,
        "stops": [
@@ -6146,8 +6104,8 @@
   ],
   [
    "810",
-   "Every 60, 2 buses, eight trips each way for the seven real ones from Znojmo and four back: exact at Znojmo 12:42, 13:42 and 16:42, the others 5 to 30 minutes off. The real 15:12, 16:42, 17:32 and 19:37 go on to Hostěradice or Miroslav; here everyone changes to 432 or 158 for that.",
-   "every bus on to Hostěradice, every 60, the same 2 buses."
+   "Every 60, 2 buses, eight trips each way for the seven real ones from Znojmo and four back: exact at Znojmo 12:42, 13:42 and 16:42, the others 5 to 30 minutes off; back the 13:28, 14:18 and 15:26 are 12 to 22 minutes off, and at Hostěradice the 17:30 follows 432 + 810 (17:26) by 4 minutes. The 15:12 and 17:32 go on to Miroslav; here everyone changes to 158 at Hostěradice, 56 minutes after the 810 arrives (158 at 13:24 to 17:24, then 19:24).",
+   "only to Oleksovice, back at :20, the same 2 buses: the three real ones back are then 2 to 8 minutes off, but four of the seven real ones from Znojmo go on."
   ],
   [
    "108",
@@ -6186,7 +6144,7 @@
   ],
   [
    "830",
-   "Every 60, 2 buses: every real minute at Lesná (:25), no real bus at 18:25; back within a minute at Štítary (:12), only the last one, Lubnice 19:12, 8 minutes off there. All come back by Zblovice (10 minutes more), really only the 13:21 does: without it Zblovice would have one bus for three real ones. The real trips to Štítary and Bítov are shorter; here every bus runs to Lubnice. The 14:45 from Vranov to Štítary starts at Lesná here (14:25 or 15:25). At 13:25 and 15:25 the bus leaves Lesná together with 830 + 816, and at Bítov it is there 12 minutes before the 17:53.",
+   "Every 60, 2 buses: every real minute at Lesná (:25), no real bus at 18:25; back within a minute at Štítary (:12), only the last one is off, 8 minutes at Lubnice (19:12) and 21 at Štítary (19:51). All come back by Zblovice (10 minutes more), really only the 13:21 does: without it Zblovice would have one bus for three real ones. The real trips to Štítary and Bítov are shorter; here every bus runs to Lubnice. The 14:45 from Vranov to Štítary starts at Lesná here (14:25 or 15:25). At 13:25 and 15:25 the bus leaves Lesná together with 830 + 816, and at Bítov it is there 12 minutes before the 17:53.",
    "the real trips every 480 and a line of its own to Štítary, 3 buses."
   ],
   [
@@ -6211,18 +6169,18 @@
   ],
   [
    "835",
-   "Every 60, 1 bus, eight trips each way for the four real ones out and five back: exact at Lechovice 14:00, 15:00 and 17:00 and Žerotice 14:31, 15:31 and 17:31, the 13:10 ten minutes off.",
+   "Every 60, 1 bus, eight trips each way for the four real ones out and five back: exact at Lechovice 14:00, 15:00 and 17:00 and Žerotice 14:31, 15:31 and 17:31, the 13:10 and the 12:49 from Prosiměřice ten minutes off.",
    "every 90, the same 1 bus, fewer exact minutes."
   ],
   [
    "815",
    "815 Blanné every 120, 1 bus, four trips each way for the three real ones out by Kravsko and two back: exact at Znojmo 14:40, the 12:15 and 13:45 25 and 55 minutes off; back the 17:16 10 and the 12:56 30 minutes off.",
-   "only the round of 14:40 to Pavlice, 1 bus: Kravsko then has 15 buses for 17 real ones."
+   "only the round of 14:40 to Pavlice, 1 bus: Kravsko, škola then has one bus for five real ones."
   ],
   [
    "825",
-   "825 Plenkovice every 120, 1 bus: exact at Znojmo 15:21, 17:21 and 19:21 and Plenkovice 16:03 and 18:03; the 16:21 has no trip, and at Znojmo 13:21 and Plenkovice 14:03 it runs together with 825.",
-   "every 60, 2 buses: the 16:21 exact too."
+   "Every 60, 2 buses, eight trips each way for the seven real ones from Znojmo and five back: exact from Znojmo from 13:21 on (:21), back at Hluboké Mašůvky :59 and Plenkovice :03; the 12:01 and 12:39 are 20 minutes off. No real bus from Znojmo at 12:21 and 18:21. The real 12:01, 12:39, 13:21, 13:59, 14:21 and 14:59 go by Kasárna: it has 12 buses from Znojmo for 13 real ones, Mramotice, u čekárny 4 to Znojmo for 5.",
+   "the road by Kasárna, the same 2 buses: Přímětice, Plenkovická and Mramotice, u hřbitova then have only the 804 + 807 bus."
   ],
   [
    "441",

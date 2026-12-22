@@ -188,7 +188,7 @@ CARDS = [
          fitA='2 real coaches on a Thursday: 13:00 and 17:05. {run} min to {to}. Both slots 13:00–17:05 have a real coach.',
          fitZ='2 real coaches on a Thursday: 6:40 and 10:20 from Slavičín; the 10:00 is set for that one. {run} min to {to}.'),
 ]
-LEFT = {'172101': 'no stop in Brno (Praha – Třebíč): Vysočina', '721391': 'timetable of March 2017, no coach recorded, the operator\'s sister licences ended in 2017 and 2018: dead'}
+LEFT = {'172101': 'no stop in Brno before 1 July 2027 (Praha – Třebíč): Třebíčsko', '721391': 'timetable of March 2017, no coach recorded, the last timetables of the operator\'s two other licences are from 2017 and 2018'}
 LAY = 5                                                        # the least wait at an end, min
 WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 WEEK = [dt.date(2026, 12, 14) + dt.timedelta(k) for k in range(7)]

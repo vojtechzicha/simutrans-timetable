@@ -4,7 +4,7 @@ The every-480 lines with many rows and the one-bus lines are plain lines now (ru
 
 ## Summary
 
-- Simutrans lines 72 → 71, buses 108 → 113. Longest every-480 card 14 → 6 rows; over the limit 15 → 0.
+- Simutrans lines 72 → 70, buses 108 → 112. Longest every-480 card 14 → 6 rows; over the limit 15 → 0.
 - No stop lost its line (simplify_check section 5: 0); the uncovered stops are the ones of 18 Dec.
 
 | Public line | Before: lines, rows, buses | Now: lines, rows, buses |
@@ -23,7 +23,7 @@ The every-480 lines with many rows and the one-bus lines are plain lines now (ru
 | 810 | 810 (2 r, 3 b) | 810 (2 r, 2 b) |
 | 442 | 442 Hrotovice (4 r, 1 b), 442 Rouchovany (2 r, 3 b) | 442 (2 r, 2 b) |
 | 446 | 446 (4 r, 1 b) | 446 (2 r, 1 b) |
-| 825 | 825 Plenkovice (2 r, 1 b) | 825 Plenkovice (2 r, 1 b) |
+| 825 | 825 (2 r, 2 b), 825 Plenkovice (2 r, 1 b) | 825 (2 r, 2 b) |
 | 835 | 835 (2 r, 1 b) | 835 (2 r, 1 b) |
 | 815 by Kravsko | 815 Pavlice (2 r, 1 b) | 815 Blanné (2 r, 1 b) |
 | 441 | 441 EDU (2 r, 1 b), 441 Hrotovice (2 r, 2 b) | 441 (2 r, 2 b) |
@@ -68,7 +68,7 @@ The every-480 lines with many rows and the one-bus lines are plain lines now (ru
 | 442 | every 60 | 2 | 4 (three of six) |
 | 446 | every 120 | 1 | 1 (one of three) |
 | 835 | every 60 | 1 | 1 (three of five) |
-| 825 Plenkovice | every 120 | 1 | 1 (two of four) |
+| 825 | every 60 | 2 | 3 (825 and 825 Plenkovice) |
 | 815 Blanné | every 120 | 1 | 1 (one of three) |
 | 164 | every 60 | 2 | 2 (four of eight) |
 | MHD Znojmo 802 | every 30 | 2 | 3 (eight of 13) |
@@ -95,7 +95,7 @@ Left, and still listed by the tool:
 
 - 158, Břežany ⇄ Pravice: 2 and 3 real trips run on to Hrušovany, Lidická. Pravice and Hrušovany have 822 every hour on the same road.
 - 445, Miroslav ⇄ Miroslav, kostel: the main line is typed as often as it runs; the gap is the bus Miroslav – Kadov and back, two trips each way. Kadov has 432.
-- 810, Hostěradice: four real trips go on past Oleksovice, one comes back (432 + 810). Hostěradice has 432 and 158 every hour; the villages before it have 810 every 60 now.
+- 825, Kasárna ⇄ Mramotice, u čekárny: three real trips each way take that road, 825 now always the other one (see 825). With 815 and 815 Blanné Kasárna has 12 buses from Znojmo for 13 real ones and 12 to Znojmo for 11, Mramotice, u čekárny 12 for 9 and 4 for 5.
 - 446, Loděnice, obecní úřad ⇄ škola: two stops of one village; 164 stops at both every hour each way.
 
 ## Villages
@@ -109,12 +109,25 @@ audit/village_check.py (trips calling at a village 12:00-20:00, all five sheets 
 | Kyjovice | 10 | 6 | 16 |
 | Dobřínsko, Dolní Dubňany, Horní Dubňany, Rešice | 11 | 7 | 16 |
 | Rouchovany | 13 | 9 | 18 |
-| Kravsko | 17 | 11 | 22 |
+| Kravsko | 17 | 11 | 24 |
 | Zblovice | 3 | 1 | 9 |
 | Jezeřany-Maršovice (from Moravský Krumlov 1 of 3) | 25 | 24 | 28 |
-| Plenkovice | 12 | 10 | 14 |
+| Plenkovice | 12 | 10 | 16 |
 
 The lesson: a one-way surplus ("buses going home") may be left out only where the villages on the road have another line. Looked at again and left: 158 (Pravice has 822), 443, 445 (Kadov has 432), 820 and 822 (their stops off the main road lie in villages that have it, or 819), 817 (8 of 10 trips, no gap longer than the real one).
+
+## Lists on the page
+
+A leg whose real trips are read further on (810, 819, 825, 830, 835, 441, 442, MHD Znojmo 801) lists them moved back to its first stop; the card says where they are read. 835 back is read at Kyjovice now, so the 13:35 and the 17:31 count; the trips that start at Prosiměřice (6:09, 10:09, 12:49) are no longer in the list of that row (the 12:49 is in To check). A slot said "no real bus" where a real bus of the line leaves at that minute, because that bus is also typed on a joint line or ends sooner: 432 16:38 and 18:56, 830 13:25 and 15:25, 164 13:39, 802 12:19 and 19:19, 804 Nesachleby 16:44, 835 17:31. They count now; no typed value changed by this. 807 13:19, 16:19 and 17:19 stay out of the Koželužská row: those buses go to the station, another branch (To check).
+
+## Doubled slots
+
+audit/double_check.py (two lines within 2 minutes on a stretch that is thin once they count as one): 825 is solved. Five pairs are left:
+
+- 802 and 804 Nesachleby, 802 and 804 + 807: the check spreads the running time evenly over the stops. With the real times they are 2 minutes apart at Oblekovice, U Řeky only; 802 then goes round by Nový Šaldorf, so they are 8 minutes apart at the station and 7 at the hospital (5 to 8 minutes the other way). Moving 804 Nesachleby would cost its exact minutes from 14:37 to 16:44, so it stays.
+- 801 and 817, station to Hradiště: 801 comes from Kuchařovice at its real :41 and passes the station at :58, 817 starts there at its real :00. Moving either costs exact minutes; 12 buses are typed for 11 real ones.
+- 432 and 441, five stops inside Moravský Krumlov: both at their real minutes, to different towns.
+- 804 K Suchopádu and 807 nádraží, once (17:43).
 
 ## Switching pairs
 
@@ -122,13 +135,13 @@ The two switching joins of 18 Dec (816 14:02 → 830 14:45, 5 rows; 816 16:02 �
 
 ## Trips simplify_check calls lost
 
-39 trips, expected in the interval form: 442 5, 443 3, 446 2, 450 4, 812 2, 815 1, 819 2, 821 4, 830 3, MHD Znojmo 801 5 are more than 10 minutes from a trip (11 to 40; 812 and 443 the furthest). For 816 1, MHD Znojmo 804 4, MHD Znojmo 807 3 the check takes the nearest slot of any line of the same number, which goes to another end; to their own end they have a slot at most 14 minutes away (804), 9 minutes (830 13:21 from Lubnice), 15 to 45 minutes (807 to the station) and half an hour (816 14:02). The 14:45 Vranov – Štítary (830) starts at Lesná now.
+43 trips, expected in the interval form: 442 5, 443 3, 446 2, 450 4, 810 2, 812 2, 815 1, 819 2, 821 4, 825 2, 830 3, MHD Znojmo 801 5 are more than 10 minutes from a trip (11 to 40; 812 and 443 the furthest). For 816 1, MHD Znojmo 804 4, MHD Znojmo 807 3 the check takes the nearest slot of any line of the same number, which goes to another end; to their own end they have a slot at most 14 minutes away (804), 9 minutes (830 13:21 from Lubnice), 15 to 45 minutes (807 to the station) and half an hour (816 14:02). The 14:45 Vranov – Štítary (830) starts at Lesná now.
 
 ## Audits
 
 - step 4: EMPTY and IRREGULAR on the interval lines are the bent minutes (see To check on the page). FEWER = the audit counts the trips the other Simutrans lines of the same card type. 158 + 443, 815 Pavlice, 820 Jaroslavice, 821 + 820 Velký Karlov and 830 + 816 are flagged as on 18 Dec.
-- branch: 812 "beyond" is the 14:21 to Rouchovany, which has its own line; 164 + 446 "beyond" are the trips of 164 to Moravský Krumlov, read at Loděnice; 810 "beyond" are its buses on to Hostěradice and Miroslav (To check). 158 as on 18 Dec.
-- path: 812 16:45 and 18:42 back really go by Stupešice and Ratišovice; the line serves them on the way out, and 812 + 443 Němčičky on the way back.
+- branch: 812 "beyond" is the 14:21 to Rouchovany, which has its own line; 164 + 446 "beyond" are the trips of 164 to Moravský Krumlov, read at Loděnice; 810 "beyond" are its two buses on to Miroslav (To check). 158 as on 18 Dec.
+- path: 812 16:45 and 18:42 back really go by Stupešice and Ratišovice; the line serves them on the way out, and 812 + 443 Němčičky on the way back. 825 13:59 and 14:59 back really go by Kasárna, as the 13:21 and 14:21 out do (see 825).
 - passing: 801 to 804, 807, 821, 443, 450 and 164 are flagged for the bent minutes: each has at least the real number of trips each way (counts below). 432 is flagged at Petrovice, named on the card, 442 and 810 for bent minutes. 816 is flagged for its runs on the through lines, which are typed. 445, 158, 104 and 811 as on 18 Dec.
 
 ## Line by line
@@ -291,7 +304,7 @@ Before: 830: 1 bus. Now 2. Typed 12:00-20:00, run-ons counted: 830 24 for 19 rea
   - Lesná, penzion → Lubnice, škola: :25 (8 in 12:00-20:00, 1 with no real bus); 50 min; typed 24
   - Lubnice, škola → Lesná, penzion: :20 (8 in 12:00-20:00, 7 with no real bus); 63 min; typed 19
 
-830 was cut: Štítary trips on 816 + 830 Štítary, others without a slot. All its short trips run on the road to Lubnice, so they count there: six out and five back besides the through lines. The longest interval with six is 90; every 60 needs the same 2 buses and keeps every real minute at Lesná (:25, where 816 is met), so 60. It comes back by Zblovice, as the real 13:21 does (63 minutes instead of 53, still 2 buses): Zblovice has three real buses (12:02 and 16:02 towards Bítov, 13:49 towards Lesná) and had one. The exact form with a line to Štítary needs 3. 830 + 816 is unchanged at 6 rows: blocks 830 13:43 → 816 13:55 and 816 14:55 → 830 15:25, the other two rows (13:25, 17:53) are the real trips that close the round, 1 bus and no empty run.
+830 was cut: Štítary trips on 816 + 830 Štítary, others without a slot. All its short trips run on the road to Lubnice, so they count there: six out and five back besides the through lines. The longest interval with six is 90; every 60 needs the same 2 buses and keeps every real minute at Lesná (:25, where 816 is met), so 60. Back at Štítary (:12) only the 19:51 (Lubnice 19:12) is far off, 21 minutes. It comes back by Zblovice, as the real 13:21 does (63 minutes instead of 53, still 2 buses): Zblovice has three real buses (12:02 and 16:02 towards Bítov, 13:49 towards Lesná) and had one. The exact form with a line to Štítary needs 3. 830 + 816 is unchanged at 6 rows: blocks 830 13:43 → 816 13:55 and 816 14:55 → 830 15:25, the other two rows (13:25, 17:53) are the real trips that close the round, 1 bus and no empty run.
 
 ### 831
 
@@ -332,10 +345,10 @@ Real 12:00-20:00, 810: 7 one way (nádraží → Oleksovice, hostinec 12:42 13:4
 Before: 810: 3 buses. Now 2. Typed 12:00-20:00, run-ons counted: 810 17 for 11 real (both ways together).
 
 - **810**, every 60, 2 rows, 2 buses
-  - nádraží → Oleksovice, hostinec: :42 (8 in 12:00-20:00, 5 with no real bus); 36 min; typed 41
-  - Oleksovice, hostinec → nádraží: :20 (8 in 12:00-20:00, 7 with no real bus); 37 min; typed 19
+  - nádraží → Hostěradice, náměstí: :42 (8 in 12:00-20:00, 5 with no real bus); 46 min; typed 41
+  - Hostěradice, náměstí → nádraží: :30 (8 in 12:00-20:00, 8 with no real bus); 47 min; typed 29
 
-After the kraj-wide review. Seven real trips from Znojmo and four back; two each way were typed on it, the last from Znojmo at 13:42, so nobody could reach Bantice or Oleksovice after that. On 18 Dec and in the first version of this check the missing trips were called buses going home and the gap at Hostěradice, lom an artefact: wrong, these villages have no other line. Every 60 gives eight each way with 2 buses, one fewer than before, at the real minute of the 12:42, 13:42 and 16:42.
+After the kraj-wide review. Seven real trips from Znojmo and four back; two each way were typed on it, the last from Znojmo at 13:42, so nobody could reach Bantice or Oleksovice after that. On 18 Dec and in the first version of this check the missing trips were called buses going home and the gap at Hostěradice, lom an artefact: wrong, these villages have no other line. Every 60 gives eight each way with 2 buses, one fewer than before, at the real minute of the 12:42, 13:42 and 16:42. It runs to Hostěradice, náměstí: four of the seven real buses go there or further, and 46 + 2 + 47 + 25 minutes is still 120, 2 buses. Out by the road of the 16:42; back Hostěradice :30, Oleksovice :40, by Stošíkovice na Louce as the 13:28 (no real trip runs that road from Hostěradice: its first 10 minutes are those of the 17:26). Back the 13:28 is 12 minutes off, the 14:18 and 15:26 are 22; the 17:26 is typed on 432 + 810, 4 minutes before the 17:30. An earlier start is not possible (the bus arrives at :28), a later one is further from the real buses. Miroslav (15:12, 17:32) is a change to 158, which leaves Hostěradice at 13:24 to 17:24 and 19:24, 56 minutes after the 810 arrives; from the 810 of 17:28 it is almost two hours.
 
 ### 442
 
@@ -344,10 +357,10 @@ Real 12:00-20:00, 442: 6 one way (Moravský Krumlov žst → Rouchovany 13:42 16
 Before: 442 Hrotovice, 442 Rouchovany: 4 buses. Now 2. Typed 12:00-20:00, run-ons counted: 442 16 for 10 real (both ways together).
 
 - **442**, every 60, 2 rows, 2 buses
-  - Moravský Krumlov žst → Hrotovice AN: :42 (8 in 12:00-20:00, 4 with no real bus); 51 min; typed 41
+  - Moravský Krumlov žst → Hrotovice AN: :42 (8 in 12:00-20:00, 4 with no real bus); 54 min; typed 41
   - Hrotovice AN → Moravský Krumlov žst: :45 (8 in 12:00-20:00, 8 with no real bus); 54 min; typed 44
 
-The same mistake as on 810: from Moravský Krumlov nothing was typed after 14:50, though real buses leave at 15:50, 16:50 and 18:50; Dobřínsko, Dolní and Horní Dubňany and Rešice have no other line. The three ends (Rešice, Rouchovany, Hrotovice) lie on one road: one line to the farthest. Every 60 and every 90 both need 2 buses; every 60 keeps five of the six real minutes, so 60. 2 buses instead of 4, no empty run.
+The same mistake as on 810: from Moravský Krumlov nothing was typed after 14:50, though real buses leave at 15:50, 16:50 and 18:50; Dobřínsko, Dolní and Horní Dubňany and Rešice have no other line. The three ends (Rešice, Rouchovany, Hrotovice) lie on one road: one line to the farthest. Every 60 and every 90 both need 2 buses; every 60 keeps five of the six real minutes, so 60. 2 buses instead of 4, no empty run. Out by the road of the 11:42 with Tulešice, křižovatka, as the 14:30 and both real buses back run (54 minutes; the 14:50 leaves the stop out and takes 51): Hrotovice :36, back at :45 as before.
 
 ### 446
 
@@ -365,13 +378,13 @@ Jezeřany-Maršovice had one bus from Moravský Krumlov for three real ones. Eve
 
 Real 12:00-20:00, 825: 7 one way (nádraží → Hluboké Mašůvky, hostinec 12:01 13:21 14:21; nádraží → Plenkovice, u rybníka 15:21 16:21 17:21 19:21); 5 the other (Hluboké Mašůvky, hostinec → nádraží 12:39 13:59 14:59; Plenkovice, u rybníka → nádraží 16:03 18:03).
 
-Before: 825 Plenkovice: 1 bus. Now 1. Typed 12:00-20:00, run-ons counted: 825 14 for 12 real (both ways together).
+Before: 825, 825 Plenkovice: 3 buses. Now 2. Typed 12:00-20:00, run-ons counted: 825 16 for 12 real (both ways together).
 
-- **825 Plenkovice**, every 120, 2 rows, 1 bus
-  - nádraží → Plenkovice, u rybníka: 13:21 15:21 17:21 19:21; 29 min; typed 20
-  - Plenkovice, u rybníka → nádraží: 12:03(-) 14:03 16:03 18:03; 32 min; typed 62
+- **825**, every 60, 2 rows, 2 buses
+  - nádraží → Hluboké Mašůvky, hostinec: :21 (8 in 12:00-20:00, 2 with no real bus); 33 min; typed 20
+  - Hluboké Mašůvky, hostinec → nádraží: :59 (8 in 12:00-20:00, 6 with no real bus); 36 min; typed 58
 
-The 16:21 and 19:21 to Plenkovice were left out as buses going home. Every 120 gives four from Znojmo with the same 1 bus and adds the 19:21; 825 to Hluboké Mašůvky is unchanged.
+One line. Until the evening of 22 Dec it was 825 every 480 and 825 Plenkovice every 480, then every 120, which left Znojmo together at 13:21 (and Plenkovice at 14:03) for one real bus, while the real 16:21 had none. The trips use two roads of the same length, by Kasárna (3 out, 3 back) and by Přímětice, Plenkovická and Mramotice, u hřbitova (4 out, 2 back). Every 60 by the second gives eight each way with 2 buses instead of 3, exact from Znojmo from 13:21 on and at Hluboké Mašůvky 13:59 and 14:59 and Plenkovice 16:03 and 18:03. The road: Přímětice, Plenkovická and Mramotice, u hřbitova have only 804 + 807 besides; Kasárna has 815 every hour and 815 Blanné every two hours each way. The stops are those of the 15:21 and 16:03 with the last 4 minutes, Plenkovice to Hluboké Mašůvky, of the 14:21 and 14:59; no real trip runs that road to Hluboké Mašůvky, the running times are the same as by Kasárna (33 and 36 minutes). Kasárna then has 12 buses from Znojmo for 13 real ones (12 for 11 back), Mramotice, u čekárny 4 to Znojmo for 5 (12 for 9 the other way).
 
 ### 835
 
@@ -395,7 +408,7 @@ Before: 815 Pavlice: 1 bus. Now 1. Typed 12:00-20:00, run-ons counted: 815 24 fo
   - nádraží → Blanné: 12:40(-) 14:40 16:40(-) 18:40(-); 41 min; typed 99
   - Blanné → nádraží: 13:26(-) 15:26(-) 17:26(-) 19:26(-); 42 min; typed 25
 
-Kravsko had 11 buses for 17 (815 and 825). The short trips by Kravsko, škola go to Blanné and Pavlice, three out and two back: every 120 to Blanné, four each way, the same 1 bus. The minutes fall between those of 825. 815 every 60 is unchanged.
+Kravsko had 11 buses for 17 (815 and 825). The short trips by Kravsko, škola go to Blanné and Pavlice, three out and two back: every 120 to Blanné, four each way, the same 1 bus. The minutes fall between those of 825 (13 minutes at Kravsko). 815 every 60 is unchanged.
 
 ### 441
 

@@ -6483,6 +6483,11 @@
      "at": "2026-12-22T18:04:00.000Z",
      "version": 3,
      "note": "16 coach cards with recorded coaches; 49 to Dvůr v lese; IDS JMK Setra and BORS Crossway objects"
+    },
+    {
+     "at": "2026-12-22T18:38:00.000Z",
+     "version": 4,
+     "note": "texts of 48, 101 and 391 corrected after the second reading"
     }
    ]
   },
@@ -6565,6 +6570,11 @@
      "at": "2026-12-22T18:04:00.000Z",
      "version": 4,
      "note": "simplified cards, real frequency, recorded buses back to 1 Sep, pak objects of VZ-IDSJMK; the coach Praha – Ivančice added; vehicles of Ex3 and RJ from vagonweb 2027 come with Trains: long distance"
+    },
+    {
+     "at": "2026-12-22T18:38:00.000Z",
+     "version": 5,
+     "note": "note of 151 corrected; train cards tied to the long-distance page"
     }
    ]
   },
@@ -6606,6 +6616,11 @@
      "at": "2026-12-22T18:04:00.000Z",
      "version": 4,
      "note": "simplified cards, real frequency, recorded buses back to 1 Sep, pak objects of VZ-IDSJMK; S8, S52 and S91 are ARRIVA 848 trains, Hohenau an ÖBB double-deck set"
+    },
+    {
+     "at": "2026-12-22T18:38:00.000Z",
+     "version": 5,
+     "note": "train cards tied to the long-distance page"
     }
    ]
   },
@@ -6647,6 +6662,11 @@
      "at": "2026-12-22T18:04:00.000Z",
      "version": 4,
      "note": "simplified cards, real frequency, recorded buses back to 1 Sep, pak objects of VZ-IDSJMK"
+    },
+    {
+     "at": "2026-12-22T18:38:00.000Z",
+     "version": 5,
+     "note": "166 moved by 25 minutes: no longer together with 156 and 643 all day"
     }
    ]
   },
@@ -6662,7 +6682,7 @@
    "region": "Jihomoravský kraj",
    "kind": "kraj",
    "planId": "znojemsko",
-   "summary": "The regional buses, town buses and trains of Znojemsko: plain cards on regular intervals, every line at its real frequency. 71 Simutrans lines, 111 buses and 2 coaches, 109 of them recorded on their line.",
+   "summary": "The regional buses, town buses and trains of Znojemsko: plain cards on regular intervals, every line at its real frequency. 70 Simutrans lines, 110 buses and 2 coaches, 109 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 znojemsko/scripts/run.py --audits; python3 -I kraj/roster.py znojemsko registers/JMK/2026-12-22 --after registers/JMK/2026-12-22/brno_taken <sheets before>; python3 kraj/new_spec.py znojemsko --force; python3 kraj/build.py znojemsko; python3 kraj/check.py znojemsko (from kraj/)",
    "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/JMK/2026-12-22)",
@@ -6688,6 +6708,11 @@
      "at": "2026-12-22T18:08:00.000Z",
      "version": 4,
      "note": "simplified cards, real frequency, recorded buses back to 1 Sep, pak objects of VZ-IDSJMK; the coach Praha – Znojmo added; Znojmo – Retz an ÖBB double-deck set"
+    },
+    {
+     "at": "2026-12-22T18:38:00.000Z",
+     "version": 5,
+     "note": "810 to Hostěradice, 442 by Tulešice, křižovatka, 825 one line every 60"
     }
    ]
   },

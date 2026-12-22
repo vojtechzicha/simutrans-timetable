@@ -325,9 +325,9 @@ line(CUR, [VA, BD, 'Hvězdlice, Nové Hvězdlice', BK, BZ, BM],
  'Vyškov – Pavlovice – Bohdalice – Hvězdlice – Chvalkovice – Nemochovice – Brankovice: Vyškov 13:02, 16:02 and 18:32 to Brankovice, Brankovice 12:31, 14:03 and 16:59 back, and short trips Vyškov – Bohdalice (14:32, 15:02, 16:37) and Bohdalice 17:28 to Brankovice. '
  'One bus runs on (IDS JMK vehicle block): 156 from Vyškov at 14:35 goes on from Bohdalice as 166 to Brankovice, železniční stanice (15:25), back 15:27 to Bohdalice and 15:58 to Vyškov. '
  'Simplified: 166 is one plain line every 60; before 22 Dec it was every 480 with two of these trips each way.',
- sim('166', 60, 'Every 60, 2 buses: Vyškov :02 by Pavlovice and Brankovice, škola to Brankovice, železniční stanice, 55 minutes; železniční stanice :59 back (škola :03), 53 minutes. '
+ sim('166', 60, 'Every 60, 2 buses: Vyškov :37 by Pavlovice and Brankovice, škola to Brankovice, železniční stanice, 55 minutes; železniční stanice :34 back (škola :38), 53 minutes. '
      'In the timetable the 13:02 and the 14:03 turn at škola, the 16:02 and the 16:59 at železniční stanice, the 12:31 and the 18:32 at motorest.',
-     I(VA, BZ, '13:02', core_to=BD, stops=trip(3)['S'] + [BZ], rt=55), I(BZ, VA, '14:04', knot=OU, kr=5, core_to=BD, stops=[BZ] + trip(6)['S'], rt=53)),
+     I(VA, BZ, '13:37', core_to=BD, stops=trip(3)['S'] + [BZ], rt=55), I(BZ, VA, '14:39', knot=OU, kr=5, core_to=BD, stops=[BZ] + trip(6)['S'], rt=53)),
  sim('156 + 166', 480, 'Vyškov 14:35 as 156 to Bohdalice (22 minutes), on at once as 166 by Kozlany, Hvězdlice and Nemochovice to Brankovice, železniční stanice (15:25); back 15:27 to Bohdalice and 15:58 by Pavlovice to Vyškov (16:22).',
      X8('156', VA, BD, '14:35', note='on as 166'), leg(BD, BZ, sp=107, note='on at once from Bohdalice'), X(BZ, BD, '15:27'), X(BD, VA, '15:58'), window=W480))
 
@@ -437,7 +437,7 @@ c['owner_checks'] = [
   'the real departures, every 480: 5 buses.'],
  ['753', '753 every 60 (Vyškov :21, Morkovice :28), 2 buses, and Ivanovice – Pačlavice every 120, 1 bus; with the bus that runs on as 754 4 buses (2 before). The real trips are up to 35 minutes from a slot. Only the 15:21 out and the 16:28 back really run beyond Pačlavice.',
   'the real departures, every 480: 7 buses.'],
- ['643 Between Hvězdlice and Brankovice, škola it runs a minute from 166 every hour; the real buses do not.', '643 every 60 (Bučovice, u školy :01, Brankovice :05), all the way, 2 buses as before. Five of the 15 real trips are 15 to 29 minutes from a slot: Nesovice 12:20, Bučovice 12:30 and 13:25, Chvalkovice 15:50 and Hvězdlice 16:55.',
+ ['643', '643 every 60 (Bučovice, u školy :01, Brankovice :05), all the way, 2 buses as before. Five of the 15 real trips are 15 to 29 minutes from a slot: Nesovice 12:20, Bučovice 12:30 and 13:25, Chvalkovice 15:50 and Hvězdlice 16:55.',
   'the real departures, every 480: 6 buses.'],
  ['650', '650 is two plain lines every 120, 2 buses; with the bus that comes as 651 3 buses. Eleven of the 14 real trips are within 3 minutes of a slot. The 13:20 from Koryčany ends at Nesovice (Bohdalice by the 14:00), the 16:39 from Nesovice leaves 15 minutes earlier (16:24) and the 18:20 from Koryčany 20 minutes earlier. At Nesovice 13:22 two buses leave for Koryčany, this line and 651 + 650.',
   'the real departures, every 480: 5 buses.'],
@@ -447,7 +447,7 @@ c['owner_checks'] = [
   'the main line with its real departures too, every 480: 3 buses instead of 1.'],
  ['107', '107 every 30, 3 buses (5 before). From Vyškov the real trips are exact but for the 14:31; from Brno the game leaves 2 minutes before the real :04 and :34. Six afternoon buses from Brno (13:49, 14:19, 14:49, 15:49, 16:44, 17:44) are extra ones that stay at Vyškov.',
   'the real :04 and :34 from Brno: 4 buses.'],
- ['166', '166 every 60 (Vyškov :02, Brankovice, železniční stanice :59), 2 buses (1 before). Five of its nine own trips from or to Vyškov are exact; the 12:31, 14:32, 16:37 and 18:32 are up to 30 minutes off. Three real trips out end at Bohdalice; here every bus runs to Brankovice, železniční stanice. Brankovice, motorest is on 643.',
+ ['166', '166 every 60 (Vyškov :37, Brankovice, železniční stanice :34), 2 buses. The 16:37 is exact, the 14:32 and 18:32 are 5 minutes off, its other trips from or to Vyškov 25 minutes or less. The other way: Vyškov :02 has five exact trips, but then 166 leaves with 156 between Vyškov and Kozlany and with 643 between Hvězdlice and Brankovice all day, and both roads have a bus every hour instead of every half hour. Three real trips out end at Bohdalice; here every bus runs to Brankovice, železniční stanice. Brankovice, motorest is on 643.',
   'every 120 at the same minutes: 1 bus, but four buses each way, two fewer than the timetable from Vyškov to Bohdalice.'],
  ['167', '167 every 60, all the way to Blansko, 3 buses as before. The 12:45 to 15:45 from Vyškov are exact, the other real trips up to 24 minutes off; four of eight out and three of eight back really turn at Krásensko or Senetářov.',
   'the real Blansko trips only, every 480: the same 3 buses, half the departures.'],

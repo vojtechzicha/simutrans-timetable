@@ -155,7 +155,7 @@ for x in s['simutrans_lines']:
         x['text'] = ('Every 30 at both ends, but every other hour the trip runs on two stops past Prace, točna to Prace, Mohyla míru (Úzká 13:43, '
                      '15:43, 17:43; back 14:31, 16:31, 18:31), the only service of Prace, Aloise Slováka and Prace, Mohyla míru: those trips are line '
                      '48M. Here the other three trips of every two hours, every 120 with three slots each way. At 13:12 a bus of line 151 (Brno-venkov; the 12:45 from Brno, Jírova) '
-                     'runs on at Kobylnice, obecní úřad as 48 to Prace, točna (13:16) and back at 13:38 to Kobylnice (13:42), where it goes on as 151 to Brno, Jírova (one round, the same bus). The 13:12 from Kobylnice is the 12:43 slot of this line, the 13:38 from Prace leaves here at 13:34, and the 151 from Kobylnice at 13:42 is a slot of 151 on Brno-venkov.')
+                     'runs on at Kobylnice, obecní úřad as 48 to Prace, točna (13:16) and back at 13:38 to Kobylnice (13:42), where it goes on as 151 to Brno, Jírova (one round, the same bus). The 13:12 from Kobylnice is the 12:43 slot of this line, the 151 from Kobylnice at 13:42 is a slot of 151 on Brno-venkov, and the 13:38 from Prace has no slot, as the real 13:34 leaves 4 min before it.')
         out.append(x)
         out.append(dict(id='48M', records='48', card='line-48M', chip='branch', name='48 Úzká – Prace, Mohyla míru', rate=1, period=120,
                         entries=[['48', 'Úzká', 'Prace, Mohyla míru'], ['48', 'Prace, Mohyla míru', 'Úzká']],

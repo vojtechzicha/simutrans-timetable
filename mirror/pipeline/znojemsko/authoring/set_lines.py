@@ -102,7 +102,7 @@ line(CUR, [ZN, 'Havraníky', SA],
 CUR = '819'; CHV, FP = 'Chvalovice', 'Chvalovice, Hatě, FREEPORT'
 line(CUR, [ZN, 'Vrbovec, stará zastávka', CHV, FP],
  'Znojmo – Vrbovec – Dyjákovičky – Chvalovice, about once an hour (Znojmo 12:20 to 19:00); every other bus goes on one stop further, to the FREEPORT shopping centre. '
- 'Simplified: every bus runs to FREEPORT, once an hour; before 22 Dec this was one bus every 480 with 10 rows.',
+ 'Simplified: every bus runs to FREEPORT, once an hour; before 22 Dec this was one bus every 480 with 10 rows. The list of real departures from FREEPORT below is read at Chvalovice (:37) and moved 5 minutes earlier.',
  sim('819', 60, 'Znojmo :00 – Vrbovec – Dyjákovičky – Chvalovice – FREEPORT, 30 minutes; FREEPORT :32 back, 23 minutes. 1 bus.',
      go(ZN, FP, 0, 15, core_to=CHV), go(FP, ZN, None, 18, knot=CHV, knot_at=[37]), window=DAY))
 
@@ -118,14 +118,13 @@ line(CUR, [ZN, 'Božice, škola', 'Břežany, u hostince', HL, HZ],
      leg(HL, 'Hrušovany nad Jevišovkou, DAPO', '14:25', sp=162), leg('Hrušovany nad Jevišovkou, DAPO', HL, '14:31', sp=161), window=['14:00', '15:00']))
 
 CUR = '825'; HM, PL = 'Hluboké Mašůvky, hostinec', 'Plenkovice, u rybníka'
-line(CUR, [ZN, 'Znojmo, Kasárna', 'Kravsko, u kovárny', PL, HM],
- 'Two roads. Through Kasárna and Mramotice, u čekárny to Hluboké Mašůvky: Znojmo 12:01, 13:21, 14:21, back 12:39, 13:59, 14:59. Through Přímětice, '
- 'Plenkovická and Mramotice, u hřbitova, turning at Plenkovice: Znojmo 15:21, 16:21, 17:21 and 19:21, back 16:03 and 18:03; the 16:21 and 19:21 stay at Plenkovice. '
- 'Each road is its own Simutrans line, the first at its real minutes every eight hours, the second every two hours.',
- sim('825', 480, 'Znojmo – Kasárna – Mramotice – Kravsko – Plenkovice – Hluboké Mašůvky, 33 minutes out, 36 back. Two buses.',
-     leg(ZN, HM, ['12:01', '13:21', '14:21'], sp=13), leg(HM, ZN, ['12:39', '13:59', '14:59'], sp=18), window=['12:00', '15:30']),
- sim('825 Plenkovice', 120, 'Every 120: Znojmo 13:21, 15:21, 17:21 and 19:21 – Přímětice, Plenkovická – Mramotice, u hřbitova – Kravsko – Plenkovice, 29 minutes; back 12:03, 14:03, 16:03 and 18:03, 32 minutes. 1 bus.',
-     go(ZN, PL, '15:21', 101, notvia=[HM]), go(PL, ZN, '16:03', 102, notvia=[HM]), window=DAY))
+PH_ = [S('Plenkovice, u hřiště'), S('Hluboké Mašůvky, rozcestí Plenkovice'), S(HM)]     # from Plenkovice, u rybníka on to Hluboké Mašůvky, as the 14:21 runs (4 minutes); the 14:59 back leaves out rozcestí
+line(CUR, [ZN, 'Znojmo, Přímětice, Plenkovická', 'Kravsko, u kovárny', PL, HM],
+ 'Znojmo – Přímětice – Mramotice – Kravsko – Plenkovice (– Hluboké Mašůvky), about once an hour: Znojmo 12:01, 13:21 and 14:21 by Kasárna to Hluboké Mašůvky, 15:21, 16:21, 17:21 and 19:21 by Přímětice, Plenkovická to Plenkovice; '
+ 'back from Hluboké Mašůvky 12:39, 13:59 and 14:59, from Plenkovice 16:03 and 18:03. Both roads take the same time. Simplified: every hour to Hluboké Mašůvky, always by Přímětice, Plenkovická, from Znojmo also by Mramotice, u hřbitova, which have almost no '
+ 'other bus; Kasárna has 815 every hour. The list of real departures from Hluboké Mašůvky below is read at Plenkovice, u rybníka (:03) and moved 4 minutes earlier.',
+ sim('825', 60, 'Znojmo :21 – Přímětice, Plenkovická – Mramotice – Kravsko – Plenkovice – Hluboké Mašůvky, hostinec, 33 minutes; back :59, at Plenkovice :03, 36 minutes. 2 buses.',
+     leg(ZN, HM, 21, core_to=PL, stops=path(101) + PH_, rt=33, lay=2), leg(HM, ZN, knot=PL, knot_at=[3], knot_rt=4, stops=[S(HM), PH_[0]] + path(102), rt=36, lay=2), window=DAY))
 
 CUR = '815'; MB = 'Moravské Budějovice, autobusové nádraží'
 line(CUR, [ZN, 'Vranovská Ves, u lesa', 'Blanné', MB],
@@ -278,19 +277,19 @@ line(CUR, [IV, MK, HOS, 'Prosiměřice, u bufetu', ZN],
  '432 runs to Znojmo through Kadov, which no other line here serves; four of the real afternoon buses go through Petrovice instead, here only the 16:38 (445 stops there every hour). '
  'Simplified: the long and the short trips run every hour at their real minutes; before 22 Dec 432 was four lines every 480, two of them one bus\'s day in 4 and 9 rows.',
  sim('432', 60, 'Ivančice :38 – Moravský Krumlov – Kadov – Hostěradice – Prosiměřice – Suchohrdly – Znojmo, 75 minutes; Znojmo :56 back by Petrovice, 76 minutes. 3 buses.',
-     go(IV, ZN, 38, 93), go(ZN, IV, 56, 16, skip=['18:56']), window=DAY),
+     go(IV, ZN, 38, 93, core_to=HOS, via=[MK]), go(ZN, IV, 56, 16, via=[MK]), window=DAY),
  sim('432 Moravský Krumlov', 60, 'Ivančice :58 – Budkovice – Rokytná – Moravský Krumlov, 23 minutes; back :29, 24 minutes. 1 bus.',
      go(IV, MK, 58, 17, notvia=[ZN, HOS]), go(MK, IV, 29, 14, notvia=[ZN, HOS]), window=DAY),
  sim('432 + 810', 480, 'Through bus: Ivančice 16:38 – Moravský Krumlov – Hostěradice 17:24 (432), on as 810 at 17:26 to Znojmo 18:08; back at 18:56 as 432 to Ivančice 20:12. 1 bus.',
-     go(IV, HOS, '16:38', 49), go8('810', HOS, ZN, '17:26', 94), go(ZN, IV, '18:56', 16), window=DAY))
+     go(IV, HOS, '16:38', 49, only=['16:38']), go8('810', HOS, ZN, '17:26', 94, only=['17:26']), go(ZN, IV, '18:56', 16, only=['18:56']), window=DAY))
 
 CUR = '810'; OL = 'Oleksovice, hostinec'
 line(CUR, [ZN, 'Prosiměřice, hostinec', 'Vítonice', OL, HOS, MI],
- 'Znojmo – Bantice – Stošíkovice na Louce – Prosiměřice – Vítonice – Oleksovice, about once an hour: Znojmo 12:42, 13:42, 14:52, 15:12, 16:42, 17:32 and 19:37; back from Oleksovice 13:28 and 14:18, from Vítonice 15:26 and '
- 'from Hostěradice 17:26 (the through bus of 432, on the card of 432). The 14:52 ends at Vítonice; four others go on from Oleksovice to Hostěradice or Miroslav and stay there, those stops are on 432 and 158. '
- 'Simplified: every hour to Oleksovice and back.',
- sim('810', 60, 'Znojmo :42 – Bantice – Stošíkovice na Louce – Prosiměřice – Vítonice – Oleksovice, hostinec, 36 minutes; back :20, 37 minutes. 2 buses.',
-     go(ZN, OL, 42, 91, core_to='Vítonice'), go(OL, ZN, None, 114, knot='Vítonice', knot_at=[28], knot_rt=8), window=DAY))
+ 'Znojmo – Bantice – Stošíkovice na Louce – Prosiměřice – Vítonice – Oleksovice – Hostěradice, about once an hour: Znojmo 12:42, 13:42, 14:52, 15:12, 16:42, 17:32 and 19:37; back from Oleksovice 13:28 and 14:18, from Vítonice 15:26 and '
+ 'from Hostěradice 17:26 (the through bus of 432, on the card of 432) and 20:28. The 14:52 ends at Vítonice, the 12:42 and 13:42 at Oleksovice; the 16:42 and 19:37 run to Hostěradice, the 15:12 and 17:32 on to Miroslav (change to 158 at Hostěradice). '
+ 'Simplified: every hour to Hostěradice and back. The list of real departures from Hostěradice below is read at Vítonice (:48) and moved 18 minutes earlier.',
+ sim('810', 60, 'Znojmo :42 – Bantice – Stošíkovice na Louce – Prosiměřice – Vítonice – Oleksovice – Hostěradice, náměstí, 46 minutes; back :30, at Oleksovice :40, 47 minutes. 2 buses.',
+     go(ZN, HOS, 42, 41, core_to='Vítonice'), leg(HOS, ZN, knot='Vítonice', knot_at=[48], knot_rt=18, stops=[S(HOS), S('Hostěradice, lom')] + path(114), rt=47, lay=2), window=DAY))
 
 # ------------------------------------------------------------------------------------------------ Vranov nad Dyjí: 816, 830, 831
 CUR = '816'; VT, LE = 'Vratěnín', 'Lesná, penzion'; UH, ST = 'Uherčice, u parku', 'Štítary, obecní úřad'
@@ -323,12 +322,12 @@ line(CUR, [LE, 'Šumná, obecní úřad', ST, BT, LU],
  'Lesná – Šumná – Štítary – Bítov – Lubnice, from Lesná at :25 to meet 816 there, about once an hour: 12:25, 14:25 and 17:25 to Lubnice, 15:25 and 19:25 to Bítov, 13:25 and 16:25 to '
  'Štítary; back from Lubnice 13:21, 15:31 and 19:12, from Bítov 12:53 and 17:53, from Štítary 13:43 and 15:13. Zblovice has the 13:21 from Lubnice and the 15:25 from Lesná (830 + 816). One bus runs as 816 between Lesná and Znojmo in the middle of its afternoon '
  '(through both ways): its own Simutrans line. The through buses to Šumná and Dešná are on the card of 816. '
- 'Simplified: 830 runs every hour to Lubnice, so the short trips have their minutes too, and always comes back by Zblovice, as the 13:21 does; before 22 Dec it had two trips each way every 480, and the Štítary trips were on a bus of 816 with 5 rows.',
+ 'Simplified: 830 runs every hour to Lubnice, so the short trips have their minutes too, and always comes back by Zblovice, as the 13:21 does; before 22 Dec it had two trips each way every 480, and the Štítary trips were on a bus of 816 with 5 rows. The list of real departures from Lubnice below is read at Štítary (:12) and moved 52 minutes earlier.',
  sim('830', 60, 'Lesná :25 – Šumná – Štítary – Bítov – Lubnice, 50 minutes; Lubnice :20 back by Zblovice, at Štítary :12, 63 minutes. 2 buses.',
-     go(LE, LU, 25, 15, core_to=ST, skip=['13:25', '15:25']), go(LU, LE, None, 12, knot=ST, knot_at=[12], knot_rt=52), window=DAY),
+     go(LE, LU, 25, 15, core_to=ST, via=['Šumná, obecní úřad']), go(LU, LE, None, 12, knot=ST, knot_at=[12], knot_rt=52), window=DAY),
  sim('830 + 816', 480, 'One bus, as it runs: Lesná 13:25 – Štítary (830), 13:43 – Lesná, on as 816 to Znojmo 14:30; Znojmo 14:55 (816) – Lesná, on as 830 '
      'through Zblovice to Bítov 16:09; Bítov 17:53 – Lesná 18:24 (830). The number changes at Lesná in one minute.',
-     leg(LE, ST, '13:25', sp=13), leg(ST, LE, '13:43', sp=92), leg8('816', LE, ZN, sp=92, starts=True, note='the bus runs on as 816'),
+     leg(LE, ST, '13:25', sp=13, only=['13:25']), leg(ST, LE, '13:43', sp=92), leg8('816', LE, ZN, sp=92, starts=True, note='the bus runs on as 816'),
      leg8('816', ZN, LE, '14:55', sp=93), leg(LE, BT, sp=93, starts=True, note='the bus runs on as 830'), leg(BT, LE, '17:53', sp=14),
      window=['13:00', '18:30']))
 
@@ -359,16 +358,16 @@ CUR = '441'; DO, EDU, HR = 'Dukovany, obec', 'Dukovany, EDU', 'Hrotovice, autobu
 line(CUR, [MKZ, MK, 'Jamolice, restaurace', DO, EDU, HR],
  'Moravský Krumlov, železniční stanice at :42 (13:42 to 16:42, 18:42 and 19:42) through Jamolice to Dukovany: 14:42 and 16:42 on to the power station (EDU, back 15:38 and 17:38), 15:42 and '
  '18:42 on through the power station to Slavětice and Hrotovice (back 16:28 and 19:28), 13:42 and 19:42 only to the village (back 12:43 and 14:15). '
- 'Simplified: one line every hour, all the way to Hrotovice; before 22 Dec there were two lines every 480 with four trips each way for the six real ones.',
+ 'Simplified: one line every hour, all the way to Hrotovice; before 22 Dec there were two lines every 480 with four trips each way for the six real ones. The list of real departures from Hrotovice below is read at Dukovany, obec (:45) and moved 15 minutes earlier.',
  sim('441', 60, 'Moravský Krumlov, železniční stanice :42 – Jamolice – Dukovany – Dukovany, EDU – Slavětice – Hrotovice, 46 minutes; back :30, at the power station :40, 44 minutes. 2 buses.',
      go(MKZ, HR, 42, 53, core_to=DO), go(HR, MKZ, None, 54, knot=DO, knot_at=[45], knot_rt=15), window=DAY))
 
 CUR = '442'; RO = 'Rouchovany'
 line(CUR, [MKZ, MK, 'Dobřínsko', 'Rešice, restaurace', RO, HR],
  'Moravský Krumlov – Dobřínsko – Dolní Dubňany – Horní Dubňany – Rešice – Rouchovany (– Hrotovice), about once an hour: from Moravský Krumlov, autobusové nádraží 13:50, 14:30, 14:50, 15:50, 16:50 and 18:50, most of them to '
- 'Rouchovany, the 14:50 on to Hrotovice, the 15:50 only to Rešice; back from Hrotovice 13:10 and 16:10, from Rouchovany 14:24 and 15:12. Simplified: every hour, all the way to Hrotovice.',
- sim('442', 60, 'Moravský Krumlov, železniční stanice :42 – autobusové nádraží :50 – Dobřínsko – Dolní Dubňany – Horní Dubňany – Rešice – Rouchovany – Hrotovice, 51 minutes; back :45, at Rouchovany :54, 54 minutes. 2 buses.',
-     go(MKZ, HR, None, 53, knot=MK, knot_at=[50], knot_rt=8, core_to='Rešice, restaurace'), go(HR, MKZ, None, 56, knot=RO, knot_at=[54], knot_rt=9), window=DAY))
+ 'Rouchovany, the 14:50 on to Hrotovice, the 15:50 only to Rešice; back from Hrotovice 13:10 and 16:10, from Rouchovany 14:24 and 15:12. Simplified: every hour, all the way to Hrotovice. The lists of real departures below are read at autobusové nádraží (:50, moved 8 minutes earlier) and at Rouchovany (:54, moved 9 minutes earlier).',
+ sim('442', 60, 'Moravský Krumlov, železniční stanice :42 – autobusové nádraží :50 – Dobřínsko – Dolní Dubňany – Horní Dubňany – Rešice – Rouchovany – Hrotovice, 54 minutes; back :45, at Rouchovany :54, 54 minutes. 2 buses.',
+     go(MKZ, HR, None, 51, knot=MK, knot_at=[50], knot_rt=8, core_to='Rešice, restaurace'), go(HR, MKZ, None, 56, knot=RO, knot_at=[54], knot_rt=9), window=DAY))
 
 CUR = '440'; RA, PZ = 'Moravský Krumlov, Rakšice, restaurace', 'Moravský Krumlov, průmyslová zóna'
 line(CUR, [MKZ, MK, RA, PZ],
@@ -415,7 +414,7 @@ line(CUR, [PO1, LOS, 'Olbramovice, restaurace', MK],
  'The Pohořelice 13:39 and 18:44 run on at Loděnice as 446 to Jezeřany-Maršovice, and come back that way at 14:03 and 20:15 (through buses): one Simutrans line. '
  'Simplified: 164 runs every hour, so the short trips count too; before 22 Dec it had four trips each way every 480 for the eight real ones, and the through bus had 7 rows.',
  sim('164', 60, 'Pohořelice :39 – Cvrčovice – Odrovice – Loděnice – Olbramovice – Vedrovice – Rakšice – Moravský Krumlov, 50 minutes; back :34 through the town centre, 59 minutes. 2 buses.',
-     go(PO1, MK, 39, 111), go(MK, PO1, 34, 112), window=DAY),
+     go(PO1, MK, 39, 111, core_to=LOS, via=['Cvrčovice']), go(MK, PO1, 34, 112), window=DAY),
  sim('164 + 446', 480, 'Through buses: Pohořelice 13:39 and 18:44 – Loděnice (164), on as 446 to Jezeřany-Maršovice, 23 minutes; back 14:03 and 20:15 as 446 to Loděnice and on as 164 to Pohořelice, 20 minutes. '
      'The number changes at Loděnice without a stop. The 13:39 bus turns at Jezeřany in the same minute, as in the timetable. 1 bus.',
      go(PO1, LOO, ['13:39', '18:44'], 115, core_to=LOS), leg8('446', LOO, JE, sp=12, starts=True, note='the bus runs on as 446'),
@@ -431,16 +430,16 @@ line(CUR, [MK, JE, LOO, LOS],
 CUR = '835'; LZ, ZE = 'Lechovice, zámek', 'Žerotice, požární zbrojnice'
 line(CUR, [LZ, 'Práče, obecní úřad', 'Prosiměřice, hostinec', 'Kyjovice', ZE],
  'Lechovice – Práče – Stošíkovice na Louce – Prosiměřice – Kyjovice – Žerotice: Lechovice 13:10 (to Kyjovice), 14:00, 15:00 and 17:00; back from Žerotice 14:31, 15:31 and 17:31 (to Prosiměřice), from Kyjovice 13:35 and from '
- 'Prosiměřice 12:49. Simplified: every hour the whole way.',
+ 'Prosiměřice 12:49. Simplified: every hour the whole way. The list of real departures from Žerotice below is read at Kyjovice (:35) and moved 4 minutes earlier.',
  sim('835', 60, 'Lechovice, zámek :00 – Práče – Stošíkovice na Louce – Prosiměřice – Kyjovice – Žerotice, 25 minutes; back :31, 24 minutes. 1 bus.',
-     go(LZ, ZE, 0, 13, core_to='Kyjovice'), go(ZE, LZ, None, 16, knot='Prosiměřice, hostinec', knot_at=[39], knot_rt=8), window=DAY))
+     go(LZ, ZE, 0, 13, core_to='Kyjovice'), go(ZE, LZ, None, 16, knot='Kyjovice', knot_at=[35], knot_rt=4, core_to='Prosiměřice, hostinec'), window=DAY))
 
 # ------------------------------------------------------------------------------------------------ Znojmo town lines (AKV bus)
 ZNM, NEM = 'Znojmo, nádraží', 'Znojmo, Nemocnice'
 CUR = '835801'; KT, HS = 'Kuchařovice, točna', 'Znojmo, Hradiště, sýpka'
 line(CUR, [KT, 'Suchohrdly, prodejna', ZNM, HS, NEM],
  'Kuchařovice – Suchohrdly – Dobšická – Znojmo, nádraží, 11 trips each way between 12:00 and 20:00. About half of them go on through náměstí Komenského to Hradiště, sýpka, and every third one runs on the '
- 'other side from Kuchařovice to the hospital. Simplified: two plain lines, one to each end; before 22 Dec only eight trips each way were typed every 480, and only between Kuchařovice and the station.',
+ 'other side from Kuchařovice to the hospital. Simplified: two plain lines, one to each end; before 22 Dec only eight trips each way were typed every 480, and only between Kuchařovice and the station. The list of real departures from Hradiště below is read at Znojmo, nádraží (:23) and moved 12 minutes earlier.',
  sim('MHD Znojmo 801', 60, 'Kuchařovice, točna :41 – Suchohrdly – Dobšická – Znojmo, nádraží – náměstí Komenského – Hradiště, sýpka, 28 minutes; back :11, at the station :23, 30 minutes. 2 buses.',
      go(KT, HS, 41, 36, core_to=ZNM), go(HS, KT, None, 35, knot=ZNM, knot_at=[23], knot_rt=12), window=DAY),
  sim('MHD Znojmo 801 Nemocnice', 120, 'Every 120: hospital 12:15, 14:15, 16:15 and 18:15 – Kuchařovice, točna – Suchohrdly – Znojmo, nádraží, 21 minutes; back 13:03, 15:03, 17:03 and 19:03, 23 minutes. 1 bus.',
@@ -452,7 +451,7 @@ line(CUR, [OB, 'Nový Šaldorf - Sedlešovice, Sedlešovice', ZNM, 'Znojmo, Jubi
  'or end at Nesachleby, four stops past U Řeky (804 serves it), or turn at Jubilejní park. '
  'Simplified: every half hour; before 22 Dec eight trips each way were typed every 480 for the 12 to 13 real ones.',
  sim('MHD Znojmo 802', 30, 'Oblekovice, U Řeky :19, :49 – Nový Šaldorf – Znojmo, nádraží – hospital, 27 minutes; back :21, :51, 23 minutes. 2 buses.',
-     go(OB, NEM, 19, 42), go(NEM, OB, 21, 31), window=DAY))
+     go(OB, NEM, 19, 42, core_to=ZNM), go(NEM, OB, 21, 31), window=DAY))
 
 CUR = '835803'; DB, PSV = 'Dobšice, požární zbrojnice', 'Znojmo, Pod Soudním vrchem'
 line(CUR, [NEM, 'Znojmo, Pražská Kolonka', ZNM, DB],
@@ -471,7 +470,7 @@ line(CUR, [OT, ZNM, 'Znojmo, Přímětická rozcestí k Městskému lesíku', PH
  sim('MHD Znojmo 804', 15, 'Oblekovice, točna :11, :26, :41, :56 – Znojmo, nádraží – Přímětice, hřbitov, 25 minutes; back :14, :29, :44, :59, 25 minutes. 4 buses.',
      go(OT, PH, 11, 91, notvia=[KS]), go(PH, OT, 14, 90, notvia=[KS]), window=DAY),
  sim('MHD Znojmo 804 Nesachleby', 30, 'Nesachleby :14, :44 – Znojmo, nádraží – hospital – Přímětice, hřbitov, 32 minutes; back :07, :37 by the hospital, 34 minutes. 3 buses.',
-     go(NS, PH, 14, 97, skip=['16:44']), go(PH, NS, 7, 108), window=DAY),
+     go(NS, PH, 14, 97, via=[ZNM]), go(PH, NS, 7, 108), window=DAY),
  sim('MHD Znojmo 804 K Suchopádu', 480, 'Oblekovice, točna 13:46 and 17:31 – Znojmo, nádraží – hřbitov – Přímětice, K Suchopádu, 30 minutes; back 14:19 and 18:19, 27 minutes. 1 bus.',
      go(OT, KS, ['13:46', '17:31'], 99), go(KS, OT, ['14:19', '18:19'], 104), window=DAY),
  sim('MHD Znojmo 804 K Suchopádu via Nemocnice', 480, 'Oblekovice, točna 17:01 – Znojmo, nádraží – hospital – hřbitov – Přímětice, K Suchopádu, 35 minutes; back 17:49 straight, 27 minutes. 1 bus.',
@@ -519,8 +518,8 @@ c['owner_checks'] = [
  # the lines simplified on 22 Dec 2026, one entry each
  ['819', 'Every 60, 1 bus, eight trips each way for the seven real ones: exact from Znojmo 15:00 to 17:00 and at 19:00, up to 20 minutes off before that. The real 13:18, 14:18 and 16:00 end at Chvalovice, one stop short.',
   'the seven real trips each way every 480, 2 buses.'],
- ['810', 'Every 60, 2 buses, eight trips each way for the seven real ones from Znojmo and four back: exact at Znojmo 12:42, 13:42 and 16:42, the others 5 to 30 minutes off. The real 15:12, 16:42, 17:32 and 19:37 go on to '
-  'Hostěradice or Miroslav; here everyone changes to 432 or 158 for that.', 'every bus on to Hostěradice, every 60, the same 2 buses.'],
+ ['810', 'Every 60, 2 buses, eight trips each way for the seven real ones from Znojmo and four back: exact at Znojmo 12:42, 13:42 and 16:42, the others 5 to 30 minutes off; back the 13:28, 14:18 and 15:26 are 12 to 22 minutes off, and at '
+  'Hostěradice the 17:30 follows 432 + 810 (17:26) by 4 minutes. The 15:12 and 17:32 go on to Miroslav; here everyone changes to 158 at Hostěradice, 56 minutes after the 810 arrives (158 at 13:24 to 17:24, then 19:24).', 'only to Oleksovice, back at :20, the same 2 buses: the three real ones back are then 2 to 8 minutes off, but four of the seven real ones from Znojmo go on.'],
  ['108', '108 + 158 Miroslav: two trips each way, 1 bus. No real bus leaves Miroslav at 15:45; the 14:40 from Brno stays there until 6:17. 108 + 158 Hostěradice goes back at the morning\'s 4:59 (20:59), so also at 12:59, when no real '
   'bus does.', '108 + 158 Miroslav back at the real 6:17 (22:17) instead of 15:45, 2 buses.'],
  ['820', 'Every 60, 2 buses: exact for every Hevlín bus. No real bus to Hevlín at Znojmo 12:00, 13:00 and 18:00, and none from Hevlín at 12:59, 13:59, 18:59 and 19:59. The short trips (Znojmo 12:15, 14:15, 14:30, Hrádek 13:26) are 14 to 30 minutes '
@@ -534,7 +533,7 @@ c['owner_checks'] = [
   '432 in two lines every 120, one by Kadov and one by Petrovice, 4 buses.'],
  ['816', '816 Vranov every 90, 1 bus: exact at Znojmo 13:02, 14:32 and 16:02, the 14:02 half an hour off; the one real bus back, Vranov 15:15, 10 minutes off. At 19:02 it leaves Znojmo together with 816 + 830 Dešná. '
   '816 Vratěnín also leaves Vratěnín at 19:28, eight hours after the 11:28; from Vranov on that is the real 20:15.', '816 Vranov with its four real trips from Znojmo every 480, 3 buses.'],
- ['830', 'Every 60, 2 buses: every real minute at Lesná (:25), no real bus at 18:25; back within a minute at Štítary (:12), only the last one, Lubnice 19:12, 8 minutes off there. All come back by Zblovice (10 minutes more), really only the 13:21 does: without it Zblovice would have one bus for three real ones. The real trips to Štítary and Bítov are shorter; here every bus runs to Lubnice. The 14:45 from Vranov to Štítary starts at Lesná here '
+ ['830', 'Every 60, 2 buses: every real minute at Lesná (:25), no real bus at 18:25; back within a minute at Štítary (:12), only the last one is off, 8 minutes at Lubnice (19:12) and 21 at Štítary (19:51). All come back by Zblovice (10 minutes more), really only the 13:21 does: without it Zblovice would have one bus for three real ones. The real trips to Štítary and Bítov are shorter; here every bus runs to Lubnice. The 14:45 from Vranov to Štítary starts at Lesná here '
   '(14:25 or 15:25). At 13:25 and 15:25 the bus leaves Lesná together with 830 + 816, and at Bítov it is there 12 minutes before the 17:53.', 'the real trips every 480 and a line of its own to Štítary, 3 buses.'],
  ['831', 'Three trips each way, 1 bus. No real bus leaves Uherčice at 16:12 (the next real one is the 16:42 of 831 + 816) and at 12:02 (eight hours after the 4:02).', 'the morning\'s 9:42 (17:42) instead of the 16:12, 2 buses.'],
  ['440', 'The loop has every real trip, 1 bus; the last bus back is typed as a loop from the railway station at 19:42: it leaves Rakšice at 20:01 and goes straight to the station, the real one leaves at 19:49 through the centre; both are at the station at 20:09.',
@@ -543,10 +542,10 @@ c['owner_checks'] = [
   'Only one real bus out goes on to Hrotovice; here all do.', 'every 60 only to Rouchovany, the same 2 buses; Hrotovice then has 441 alone.'],
  ['446', 'Every 120, 1 bus, four trips each way: exact at Moravský Krumlov 14:46 and 16:46 and Loděnice 16:00, the 12:16 half an hour off. The short trips Loděnice – Jezeřany and back (12:47, 15:19) have no minute of their own; '
   'Jezeřany has as many buses to and from Loděnice as in reality, with 164 + 446.', 'the real trips every 480: four rows for one round, without the 12:16 and the 16:46, 1 bus.'],
- ['835', 'Every 60, 1 bus, eight trips each way for the four real ones out and five back: exact at Lechovice 14:00, 15:00 and 17:00 and Žerotice 14:31, 15:31 and 17:31, the 13:10 ten minutes off.', 'every 90, the same 1 bus, fewer exact minutes.'],
+ ['835', 'Every 60, 1 bus, eight trips each way for the four real ones out and five back: exact at Lechovice 14:00, 15:00 and 17:00 and Žerotice 14:31, 15:31 and 17:31, the 13:10 and the 12:49 from Prosiměřice ten minutes off.', 'every 90, the same 1 bus, fewer exact minutes.'],
  ['815', '815 Blanné every 120, 1 bus, four trips each way for the three real ones out by Kravsko and two back: exact at Znojmo 14:40, the 12:15 and 13:45 25 and 55 minutes off; back the 17:16 10 and the 12:56 30 minutes off.',
-  'only the round of 14:40 to Pavlice, 1 bus: Kravsko then has 15 buses for 17 real ones.'],
- ['825', '825 Plenkovice every 120, 1 bus: exact at Znojmo 15:21, 17:21 and 19:21 and Plenkovice 16:03 and 18:03; the 16:21 has no trip, and at Znojmo 13:21 and Plenkovice 14:03 it runs together with 825.', 'every 60, 2 buses: the 16:21 exact too.'],
+  'only the round of 14:40 to Pavlice, 1 bus: Kravsko, škola then has one bus for five real ones.'],
+ ['825', 'Every 60, 2 buses, eight trips each way for the seven real ones from Znojmo and five back: exact from Znojmo from 13:21 on (:21), back at Hluboké Mašůvky :59 and Plenkovice :03; the 12:01 and 12:39 are 20 minutes off. No real bus from Znojmo at 12:21 and 18:21. The real 12:01, 12:39, 13:21, 13:59, 14:21 and 14:59 go by Kasárna: it has 12 buses from Znojmo for 13 real ones, Mramotice, u čekárny 4 to Znojmo for 5.', 'the road by Kasárna, the same 2 buses: Přímětice, Plenkovická and Mramotice, u hřbitova then have only the 804 + 807 bus.'],
  ['441', 'Every 60, 2 buses, eight trips each way for the six real ones: exact at Moravský Krumlov (:42), no real bus at 12:42 and 17:42; back 2 minutes after the real ones, the 14:15 from Dukovany half an hour off. '
   'Only two real trips each way go to Hrotovice and two to the power station; here all do.', 'every 90, the same 2 buses: 13:42, 16:42 and 19:42 exact, the others half an hour off.'],
  ['450', 'Every 90, 1 bus, six trips from Miroslav and five back, as many as in reality: exact at Miroslav 16:46 and a minute early at Jiřice (17:35 for the real 17:36), the other real trips up to 36 minutes off.', 'every 60, 1 more bus.'],

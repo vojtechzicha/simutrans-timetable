@@ -332,7 +332,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - *Checks:* `pipeline/audit/simplify_check.py <sheet> --before <folder>` (rows, number changes, lost trips, buses before and after), `thin_both.py <sheet>` (lines that type
     fewer departures than reality both ways: an every-480 row holds 8, so 9 to 26 real trips need an interval), `kraj_check.py <sheets>` (a bus twice, a line short of buses,
     a trip on two sheets), `village_check.py <all sheets of the kraj>` (villages with a quarter fewer buses than really, across the sheets: 810 had passed every line check because its
-    gap had a "reason", while Bantice kept 5 of 11 buses). Scripts miss roads: a reviewer reads every changed line's stops against the real trips (22 Dec: villages left with a bus one way only, a branch
+    gap had a "reason", while Bantice kept 5 of 11 buses). `double_check.py <sheets>` (two lines typed to leave together for one real bus
+    while another real bus has no slot: trip counts cannot see it). Scripts miss roads: a reviewer reads every changed line's stops against the real trips (22 Dec: villages left with a bus one way only, a branch
     leaving in the same minute as the main line all day). Briefs: `pipeline/audit/SIMPLIFY_BRIEF.md`, `THIN_BRIEF.md`, `SIMPLIFY_REVIEW.md`.
   - A two- to four-row every-480 line of real trips is not too complicated ("apart means typed apart" asks for it): leave it.
 - **Spacing on a shared road (owner, 22 Dec 2026).** Lines on intervals that share a road must not leave together all afternoon when the real buses are spread out: 614 and 691, both every 60, left Fulnek for

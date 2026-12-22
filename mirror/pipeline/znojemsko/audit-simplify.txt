@@ -32,14 +32,14 @@
    443      real  14 |  12 →   7 |  10 |  12 →  10 |  13 →  18
    446      real  11 |   5 →   4 |   6 |   5 →   5 |   5 →  10
    450      real  11 |   6 →   2 |   4 |   6 →   4 |   6 →  11
-   810      real  11 |   5 →   6 |  10 |   5 →   7 |   5 →  17
+   810      real  11 |   5 →   4 |   7 |   5 →   6 |   5 →  17
    812      real  13 |   8 →   7 |   8 |   8 →   8 |   9 →  13
    815      real  19 |  15 →  14 |  16 |  17 →  16 |  18 →  24
    816      real  20 |  15 →  13 |  16 |  15 →  15 |  15 →  22
    819      real  14 |  10 →   9 |  10 |  10 →  10 |  10 →  16
    820      real  18 |  10 →  13 |  13 |  10 →  13 |  10 →  19
    821      real  16 |  13 →   9 |  10 |  13 →  10 |  13 →  20
-   825      real  12 |  10 →  11 |  11 |  10 →  11 |  10 →  14
+   825      real  12 |  10 →  10 |  10 |  10 →  10 |  10 →  16
    830      real  19 |  14 →  14 |  15 |  14 →  14 |  13 →  22
    831      real   8 |   6 →   7 |   7 |   6 →   7 |   6 →   9
    835      real   9 |   6 →   7 |   9 |   6 →   9 |   6 →  16
@@ -49,7 +49,7 @@
    835804   real  74 |  56 →  56 |  74 |  56 →  64 |  56 → 103
    835807   real  28 |  21 →  23 |  23 |  21 →  20 |  21 →  41
 
-LOST trips (had a slot, now none within 10 min or cut short): 39
+LOST trips (had a slot, now none within 10 min or cut short): 43
    442/54 Hrotovice, autobusové nádraží 13:10 → Moravský Krumlov, železniční stanice 14:04: nearest slot 25 min off
    442/72 Rouchovany 14:24 → Moravský Krumlov, autobusové nádraží 14:58: nearest slot 30 min off
    442/7 Moravský Krumlov, autobusové nádraží 14:30 → Rouchovany 15:07: nearest slot 20 min off
@@ -64,6 +64,8 @@ LOST trips (had a slot, now none within 10 min or cut short): 39
    450/10 Jiřice u Miroslavi 14:06 → Miroslav, autobusová stanice 14:45: nearest slot 29 min off
    450/13 Miroslav, autobusová stanice 14:46 → Jiřice u Miroslavi 15:25: nearest slot 30 min off
    450/12 Jiřice u Miroslavi 15:36 → Miroslav, autobusová stanice 16:25: nearest slot 29 min off
+   810/114 Oleksovice, hostinec 13:28 → Znojmo, nádraží 14:05: nearest slot 12 min off
+   810/92 Oleksovice, hostinec 14:18 → Znojmo, nádraží 14:50: nearest slot 22 min off
    812/71 Znojmo, nádraží 13:01 → Tavíkovice, hostinec 14:02: nearest slot 40 min off
    812/73 Znojmo, nádraží 16:21 → Tavíkovice, hostinec 17:15: nearest slot 40 min off
    815/74 Pavlice, na kopci 15:51 → Znojmo, nádraží 16:22: nearest slot 20 min off
@@ -74,6 +76,8 @@ LOST trips (had a slot, now none within 10 min or cut short): 39
    821/27 Znojmo, nádraží 16:10 → Velký Karlov 16:49: nearest slot 25 min off
    821/32 Velký Karlov 17:38 → Znojmo, nádraží 18:20: nearest slot 25 min off
    821/31 Znojmo, nádraží 19:10 → Velký Karlov 19:49: nearest slot 25 min off
+   825/9 Znojmo, nádraží 12:01 → Hluboké Mašůvky, hostinec 12:34: nearest slot 20 min off
+   825/14 Hluboké Mašůvky, hostinec 12:39 → Znojmo, nádraží 13:15: nearest slot 20 min off
    830/183 Vranov nad Dyjí, Zámecký hotel 14:45 → Štítary, obecní úřad 15:07: nearest slot 30 min off
    830/184 Štítary, obecní úřad 15:13 → Lesná, penzion 15:24: nearest slot 11 min off
    830/16 Lubnice, škola 15:31 → Lesná, penzion 16:24: nearest slot 11 min off
@@ -92,7 +96,7 @@ LOST trips (had a slot, now none within 10 min or cut short): 39
 
 5. STOPS no longer served by any line: 0
 
-6. BUSES 108 → 113; Simutrans lines 72 → 71, unchanged 24
-   gone: 815 Pavlice (1), 108 + 158 Miroslav 14:40 (1), 820 B (1), 812 + 443 Horní Kounice 16:45 (1), 432 Moravský Krumlov 12:49 (1), 816 Vratěnín B (1), 816 + 830 Šumná + 831 (1), 816 + 830 Štítary (1), 441 EDU (1), 441 Hrotovice (2), 442 Hrotovice (1), 442 Rouchovany (3), MHD Znojmo 804 hřbitov 13:01 (1), MHD Znojmo 804 točna 13:06 (1), MHD Znojmo 804 hřbitov 13:17 (1), MHD Znojmo 804 točna 13:26 (1), MHD Znojmo 804 Nesachleby 12:54 + točna 13:16 (2), MHD Znojmo 804 hřbitov 13:11 + 807 (1), MHD Znojmo 804 točna 13:46 (1)
+6. BUSES 108 → 112; Simutrans lines 72 → 70, unchanged 23
+   gone: 825 Plenkovice (1), 815 Pavlice (1), 108 + 158 Miroslav 14:40 (1), 820 B (1), 812 + 443 Horní Kounice 16:45 (1), 432 Moravský Krumlov 12:49 (1), 816 Vratěnín B (1), 816 + 830 Šumná + 831 (1), 816 + 830 Štítary (1), 441 EDU (1), 441 Hrotovice (2), 442 Hrotovice (1), 442 Rouchovany (3), MHD Znojmo 804 hřbitov 13:01 (1), MHD Znojmo 804 točna 13:06 (1), MHD Znojmo 804 hřbitov 13:17 (1), MHD Znojmo 804 točna 13:26 (1), MHD Znojmo 804 Nesachleby 12:54 + točna 13:16 (2), MHD Znojmo 804 hřbitov 13:11 + 807 (1), MHD Znojmo 804 točna 13:46 (1)
    new: 815 Blanné (1), 102 (2), 108 + 158 Kašenec (1), 108 + 158 Hostěradice (1), 821 Křídlůvky (1), 821 Valtrovice (1), 812 + 443 Němčičky (1), 816 + 830 Šumná (1), 831 (1), 441 (2), 442 (2), MHD Moravský Krumlov průmyslová zóna (1), MHD Znojmo 801 Nemocnice (1), MHD Znojmo 804 (4), MHD Znojmo 804 Nesachleby (3), MHD Znojmo 804 K Suchopádu (1), MHD Znojmo 804 K Suchopádu via Nemocnice (1), MHD Znojmo 804 + 807 (1)
-   changed: 819 (1 → 1), 825 Plenkovice (1 → 1), 108 + 158 Miroslav (1 → 1), 820 (1 → 2), 821 (1 → 1), 821 + 820 Hevlín (1 → 1), 812 (1 → 1), 812 + 443 (1 → 1), 812 + 443 Horní Kounice (1 → 1), 432 (2 → 3), 432 Moravský Krumlov (1 → 1), 432 + 810 (1 → 1), 810 (3 → 2), 816 Vratěnín (1 → 2), 816 Vranov (1 → 1), 830 (1 → 2), 831 + 816 (1 → 1), 443 (2 → 2), MHD Moravský Krumlov (1 → 1), 450 (1 → 1), 164 (2 → 2), 164 + 446 (1 → 1), 446 (1 → 1), 835 (1 → 1), MHD Znojmo 801 (3 → 2), MHD Znojmo 802 (3 → 2), MHD Znojmo 803 (4 → 4), MHD Znojmo 807 (1 → 2), MHD Znojmo 807 nádraží (1 → 1)
+   changed: 819 (1 → 1), 825 (2 → 2), 108 + 158 Miroslav (1 → 1), 820 (1 → 2), 821 (1 → 1), 821 + 820 Hevlín (1 → 1), 812 (1 → 1), 812 + 443 (1 → 1), 812 + 443 Horní Kounice (1 → 1), 432 (2 → 3), 432 Moravský Krumlov (1 → 1), 432 + 810 (1 → 1), 810 (3 → 2), 816 Vratěnín (1 → 2), 816 Vranov (1 → 1), 830 (1 → 2), 831 + 816 (1 → 1), 443 (2 → 2), MHD Moravský Krumlov (1 → 1), 450 (1 → 1), 164 (2 → 2), 164 + 446 (1 → 1), 446 (1 → 1), 835 (1 → 1), MHD Znojmo 801 (3 → 2), MHD Znojmo 802 (3 → 2), MHD Znojmo 803 (4 → 4), MHD Znojmo 807 (1 → 2), MHD Znojmo 807 nádraží (1 → 1)

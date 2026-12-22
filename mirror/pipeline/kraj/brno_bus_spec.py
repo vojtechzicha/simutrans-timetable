@@ -89,7 +89,7 @@ rn = [
     'are trips of the every-10 lines); 41 on as 57 at Vranov (19:23, 19:37; evening); 64 on as 67 at Hněvkovského and 70 on as 72 at Královo Pole in the morning; '
     '54 on as E50 at Kamechy at 7:23 and 20:55.',
     '<b>Coaches</b>: 380 + 811 at Hulín, náměstí, passengers stay on (card 380 + 811).',
-    '<b>With Brno-venkov</b>: a 151 bus runs on at Kobylnice, obecní úřad as 48 at 13:12 to Prace, točna and back as 151 at 13:42 (one round). All three have slots, on 48 here and 151 on Brno-venkov, but with two buses. '
+    '<b>With Brno-venkov</b>: a 151 bus runs on at Kobylnice, obecní úřad as 48 at 13:12 to Prace, točna and back as 151 at 13:42 (one round). The 13:12 and the 13:42 have slots, on 48 here and 151 on Brno-venkov, but with two buses; the 13:38 from Prace has none. '
     '302 and 303 are designed there with all their operators\' trips (pointer cards here).',
     '<b>With Vyškovsko</b>: 73 + 611 and 73 + 610 are on this page (the through lines go where 73 is); 611 and 610 themselves are on Vyškovsko.',
 ]
@@ -105,9 +105,9 @@ lo = [
     '<b>78 Modřice → Slatina, sídliště</b> (17:55, one trip), <b>50 to Komárov</b>, <b>75 and E75 to Areál Slatina</b>: single trips to or from the garage.',
     '<b>72 Technologický park – Královo Pole, nádraží</b>: from 16:48, when 72 stops serving Poliklinika Lesná; the line\'s form after the peak.',
     '<b>77 Úzká → Areál Slatina</b>: three trips 15:00–18:00; the 77A buses go back to Areál Slatina empty, as most of them do.',
-    '<b>391</b> Brno – Pardubice – Praha – Karlovy Vary – Jáchymov (Karel Mudroch): its timetable is from March 2017, the operator\'s sister licences ended in 2017 and 2018, and no coach is recorded.',
+    '<b>391</b> Brno – Pardubice – Praha – Karlovy Vary – Jáchymov (Karel Mudroch): its timetable is from March 2017, the last timetables of the operator\'s two other licences are from 2017 and 2018, and no coach is recorded.',
     '<b>BOBOSPED 801</b> Bojkovice – Uherské Hradiště – Brno: Monday, Friday and Sunday only, with another timetable each day; all its towns have 802 Uherský Brod.',
-    '<b>308 Olomouc – Přerov – Zlín</b>: no stop in Brno (Olomoucký and Zlínský kraj). <b>101</b> Praha – Jihlava – Třebíč (licence 172101): no stop in Brno; it belongs to Třebíčsko (not on the site yet).',
+    '<b>308 Olomouc – Přerov – Zlín</b>: no stop in Brno (Olomoucký and Zlínský kraj). <b>101</b> Praha – Jihlava – Třebíč (licence 172101): no stop in Brno before 1 July 2027 (then one coach a day each way to Praha); it belongs to Třebíčsko (not on the site yet).',
 ]
 sec.append(dict(id='leftout', nav='Left out', html='<h2 id="leftout">Left out</h2><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{x}</li>' for x in lo) + '</ul>'))
 # ---- pak objects, garages, not counted: the render's own sections, with the coaches added to the two that count buses
