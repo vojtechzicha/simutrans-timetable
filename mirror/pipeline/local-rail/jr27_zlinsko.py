@@ -4,7 +4,7 @@ jr27_slovacko.py, jr27_valassko.py. JR2027, Mon–Fri 11–15 Jan 2027, save exp
 Built on jr27_msk.py (its change list, track names and page()); its altered Moravskoslezský legs are not used.
 - the save: every rail line of data/raw/save/2026-12-22/full_export.json, in the layout of rail_line_entries.tsv (that file has another kraj's lines only).
 - load(): the shared loader plus the legs that are not one plain real train (S5 Bojkovice's empty run, S43's siding), each explained where it is made.
-- build_line(): the shared line plus 'fold' (S96: the round runs the same stops twice, typed once with Also at).
+- build_line(): the shared line plus 'fold' (S6 Uherské Hradiště: the round runs the same stops twice, typed once with Also at).
 - arrive {stop: [tracks]}: entries of their own before a departure, everyone off, no timetable (S4 at Rožnov and Kojetín, as in the save).
 - the change list stops the build when an entry that stays has no track under it, or an added stop with several tracks names none.
 - the real trains of a card show the minute at the station in the heading, the origin in brackets; trains that don't stop there get a list of their own.
@@ -281,7 +281,7 @@ LONG = {  # cards on Trains: long distance -> the kraj page that shows them
     'r18': 'Uherskohradišťsko', 'r18l': 'Uherskohradišťsko', 'ld-ex2': 'Vsetínsko · Valašsko', 'ld-ex2w': 'Vsetínsko · Valašsko',
     'ld-ex4-krakow': 'Břeclavsko · Hodonínsko', 'ld-ex4-warszawa': 'Břeclavsko · Hodonínsko', 'le-bratislava': 'Brno-venkov'}
 LISTED_ELSEWHERE = {  # CIS line -> the page whose Not modelled list has the line's other trains
-    '6009': 'S9, Břeclavsko · Hodonínsko', '6006': 'S6 and R56, Vyškovsko', '8006': 'S6, Frýdecko · Těšínsko', '7107': 'M7, Přerovsko',
+    '6009': 'S9, Břeclavsko · Hodonínsko', '6006': 'S6 and S6 Sp, Vyškovsko', '8006': 'S6, Frýdecko · Těšínsko', '7107': 'M7, Přerovsko',
     '7102': 'M2 Vyškov, Přerovsko', '6071': 'M2 Vyškov, Přerovsko', '7120': 'M20 Sp, Olomoucko', '13': 'R13, Olomoucko'}
 
 
@@ -384,7 +384,7 @@ def changes(x, lid):
     for i in L_first(x):
         items.append(i)
     gone = {n for i in items for a in re.findall(r'^remove entr(?:y|ies) ([\d–]+)', i) for n in range(int(a.split('–')[0]), int(a.split('–')[-1]) + 1)}
-    for r in rows:  # an entry that stays has to have track under it (S96 at Veselí nad Moravou had not)
+    for r in rows:  # an entry that stays has to have track under it (S6 Uherské Hradiště at Veselí nad Moravou had not)
         assert int(r['entry']) + 1 in gone or r['x'] == '0' or (int(r['x']), int(r['y'])) in TRACK, (lid, int(r['entry']) + 1, 'no track under it')
     full = [r for r in rows if r['min_loading_pct'] not in ('0', '') and int(r['entry']) + 1 not in gone]
 

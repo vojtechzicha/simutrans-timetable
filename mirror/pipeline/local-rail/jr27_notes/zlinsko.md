@@ -19,7 +19,7 @@ the save's entry numbers are in the parts' `changes` (ids chg-r18, chg-r18l, chg
 
 #### Inventory (whole kraj): 587 workday trains
 On the four pages' cards 252, on cards of other pages 185, left out with a reason 106, on other pages' lists 44. `check_kraj()` stops on an undecided train and on one decided twice. Cards of other pages are read from
-their parts: S9 and R13 Staré Město (Břeclavsko · Hodonínsko), S6 and R56 (Vyškovsko), S6 branches (Frýdecko · Těšínsko), Ex4, LE, R18, Ex2 (Trains: long distance).
+their parts: S9 and R13 Staré Město (Břeclavsko · Hodonínsko), S6 and S6 Sp (Vyškovsko; R56 in the save), S6 branches (Frýdecko · Těšínsko), Ex4, LE, R18, Ex2 (Trains: long distance).
 Olomoucký pages (published around the same time): M7 Olomouc – Vsetín, M7 Přerov – Vsetín and M2 Vyškov (Přerov – Chropyně – Kojetín – Nezamyslice / Vyškov) on Přerovsko; R13 Brno – Olomouc and R13 Sp Olomouc – Staré Město on Olomoucko (M2 Uničov – Přerov, also there, does not reach this kraj); R12 (no stop in this kraj) on Zábřežsko · Mohelnicko.
 Five single S9 trains (Přerov 6:39, 16:43 and 23:05, Otrokovice 12:46, Uherské Hradiště 4:15) are named on Přerovsko; here S9 is only named as on Břeclavsko · Hodonínsko.
 
@@ -27,10 +27,10 @@ Five single S9 trains (Přerov 6:39, 16:43 and 23:05, Otrokovice 12:46, Uherské
 - The full export has every track tile, signal and platform. Used here: passenger platforms (building with passengers enabled), tiles per track, single and double track between stations, reachability without reversing.
 - The owner's **labels** on the map are platform signs with line and save line ("N3: Staré Město u Uh.Hradiště [S5, Os341/1]"). Where a track had to be chosen, they decide.
 - A track is typed on a card only where a train stands long or two trains would be sent to one track; otherwise a train takes a free platform track by itself (station boundaries and choose signals).
-- Occupancy was laid out over 4 h for every station of these cards with all lines there (this kraj, R18, Ex2, Ex4, S9, R13, S6, R56, S6 branches, M7 and R13 in the Olomoucký parts of 22 Dec 20:12): enough platform tracks everywhere. Full: Bylnice
+- Occupancy was laid out over 4 h for every station of these cards with all lines there (this kraj, R18, Ex2, Ex4, S9, R13, S6, S6 Sp, S6 branches, M7 and R13 in the Olomoucký parts of 22 Dec 20:12): enough platform tracks everywhere. Full: Bylnice
   at S:00 (S2, S5, Sp5 on 3 of 3), Uherský Brod at S:53 (3 of 3), Bojkovice at S:36 (3 of 3), Vsetín at S:55 (4 of 4).
 - `check_track.py jr27_<page>`: 0 flags on Zlínsko, Kroměřížsko, Uherskohradišťsko; 4 on Valašsko, all S23 at Huslenky zastávka, false (it moves both ways of the first train by 54 min; the second train's real
-  minutes cross at Halenkov). All four pages with R18 Luhačovice, S6 and R56 on one layout, S6 Uherské Hradiště and S23 train by train: 0 flags.
+  minutes cross at Halenkov). All four pages with R18 Luhačovice, S6 and S6 Sp on one layout, S6 Uherské Hradiště and S23 train by train: 0 flags.
 - No two lines leave a station the same way within 2 min of each other.
 - **Slots against the game's own speed:** the save's learned running times (`run_time`) are 14 min for Vizovice – Zlín, not the real 25. Without a time at Lípa the train to Otrokovice reaches Zlín 13 min after the slot before its own,
   finds it open (window 15) and leaves an interval early. With Lípa timed it does not. The same check over every timed entry of the 13 lines (rules A and B of fork-schedule.md) finds one more early arrival, Sp5 at Bylnice, which rule B holds (Terminal stop).
