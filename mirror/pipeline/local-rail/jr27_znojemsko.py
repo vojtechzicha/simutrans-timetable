@@ -13,7 +13,7 @@ Design:
 - S82: every 2 h, Znojmo S:57, Retz S:17. The extra peak pair (Znojmo 15:57, Retz 15:17) is listed. 1 vehicle.
 Checked against the planned 2027 unit rounds on vagonweb (19 Dec 2026; owner's decisions of 19 Dec 2026): S81 as it is, 2 trains; the
 Moravské Budějovice short trains (worked by the Okříšky units in their Znojmo stand) are two out and one back, no afternoon pattern: named,
-not modelled. S82 has no 2027 page yet (timetable fit only).
+not modelled. S82 has no 2027 page yet (timetable fit only; its 2026 trains 2222 – 2265 are ÖBB REX3 with a Wiesel set).
 """
 import os
 import sys
@@ -46,7 +46,7 @@ LINES = [
             'Turns: 4 min at Okříšky (in :58, out :02, the real minutes), 1 h 16 min at Znojmo.',
             'In the Znojmo stand the real units twice run a short train to Moravské Budějovice: 14:38 (back 16:38, in 17:22) and 16:38 (stays the night there). Two out and one back, no pattern: not modelled (listed).',
             'Okříšky is in okres Třebíč (Kraj Vysočina), on the Brno – Jihlava line.',
-            'Vehicles: ČD 814 RegioNova (vagonweb 2027).', LEAVE[120],
+            'Vehicles: ČD 814 RegioNova, one unit (914 + 814; vagonweb 2027).', LEAVE[120],
         ],
     },
     {
@@ -58,7 +58,7 @@ LINES = [
             'Turns: 1 h 03 min at Retz, 21 min at Znojmo. In the hour with two trains the real ones turn at Retz in 3 min (in 15:14, out 15:17; in 16:14, out 16:17); the line waits for the next S:17.',
             'Retz and Unterretzbach are in Austria; the data ends at Retz (the real trains run on to Wien). If you do not build them, end the line at Šatov.',
             'Znojmo-Nový Šaldorf is served towards Znojmo only.',
-            'Vehicles: type not known yet (ČD and ÖBB trains).', LEAVE[120],
+            'Vehicles: ÖBB double-deck Cityjet set: control car 86-33, four 26-33 cars, 1116 at the rear (vagonweb 2026).', LEAVE[120],
         ],
     },
 ]

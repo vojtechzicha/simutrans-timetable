@@ -1,0 +1,2585 @@
+{
+ "network_date": "2026-12-15",
+ "jdf": "CIS JŘ JDF_bus.zip of 11 Dec 2026, versions valid 13 Dec 2026 – 3 Jul 2027",
+ "vehicle_day": "2026-09-30",
+ "save": "2026-12-22",
+ "cards": {
+  "l27": {
+   "kind": "game",
+   "chg": [
+    [
+     "Game line 800027K (27A), Hrabůvka, Poliklinika",
+     "the departure entry (every 30, Offset 7) is All off, so nobody can get on there: stop type All off → Regular"
+    ],
+    [
+     "Game line 800027 (27C), towards Hrabová, statek, between Tesco and Šídlovec",
+     "stop out: Žižkovská (the buses call there only the other way)"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800027K",
+     "entry": 12,
+     "field": "type",
+     "old": "2",
+     "new": "0"
+    },
+    {
+     "line": "800027",
+     "entry": 19,
+     "field": "stops",
+     "old": [
+      "Žižkovská"
+     ],
+     "new": []
+    }
+   ]
+  },
+  "l28": {
+   "kind": "values",
+   "rows_new": [
+    {
+     "fr": "Hranečník",
+     "to": "Václavovice, točna",
+     "via": "střed",
+     "nth": 0,
+     "every": 40,
+     "typed": [
+      23
+     ],
+     "real": [
+      "16:04"
+     ],
+     "fit": {
+      "text": "exact 12:44–16:04 (6 dep.); outside the run: 16:42",
+      "slots": [
+       "15:24",
+       "16:04",
+       "16:44",
+       "17:24"
+      ],
+      "dev": [
+       [
+        "15:24",
+        0
+       ],
+       [
+        "16:04",
+        0
+       ],
+       [
+        "16:44",
+        -2
+       ],
+       [
+        "17:24",
+        40
+       ]
+      ],
+      "exact": true
+     },
+     "rt": 23
+    },
+    {
+     "fr": "Václavovice, točna",
+     "to": "Hranečník",
+     "via": "U Slívy",
+     "nth": 0,
+     "every": 40,
+     "typed": [
+      6
+     ],
+     "real": [
+      "15:47"
+     ],
+     "fit": {
+      "text": "exact 13:07–16:27 (6 dep.); outside the run: 17:05",
+      "slots": [
+       "15:07",
+       "15:47",
+       "16:27",
+       "17:07",
+       "17:47"
+      ],
+      "dev": [
+       [
+        "15:07",
+        0
+       ],
+       [
+        "15:47",
+        0
+       ],
+       [
+        "16:27",
+        0
+       ],
+       [
+        "17:07",
+        -2
+       ],
+       [
+        "17:47",
+        39
+       ]
+      ],
+      "exact": true
+     },
+     "rt": 21
+    }
+   ],
+   "tt": true,
+   "why": "From 13 Dec the buses via Václavovice, střed leave Hranečník 2 min earlier.",
+   "chg": [
+    [
+     "Game line 800028, Hranečník, the round out via Václavovice, střed",
+     "All off Offset 25 → 23, departure Offset 26 → 24 (real 16:06 → 16:04)"
+    ],
+    [
+     "The same round, between Šenov, Lapačka and Šenov, křižovatka k Dolní Datyni",
+     "stop out: Šenov, U Pekárny (no 28 calls there)"
+    ],
+    [
+     "The other round and the buses",
+     "unchanged (Václavovice, točna has no timetable in the game: the bus turns at once, as in reality)"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800028",
+     "entry": 0,
+     "field": "offset",
+     "old": "25",
+     "new": "23"
+    },
+    {
+     "line": "800028",
+     "entry": 1,
+     "field": "offset",
+     "old": "26",
+     "new": "24"
+    },
+    {
+     "line": "800028",
+     "entry": 14,
+     "field": "stops",
+     "old": [
+      "Šenov, U Pekárny"
+     ],
+     "new": []
+    }
+   ]
+  },
+  "l32": {
+   "kind": "game",
+   "tt": true,
+   "rows_new": [
+    {
+     "fr": "Přívoz, Outlet centrum",
+     "to": "Moravská Ostrava, Křižíkova",
+     "via": null,
+     "nth": 0,
+     "every": 60,
+     "typed": [
+      30
+     ],
+     "real": [
+      "14:31"
+     ],
+     "fit": {
+      "text": "within 1 min 11:31–19:31 (9 dep.)",
+      "slots": [
+       "15:31",
+       "16:31",
+       "17:31"
+      ],
+      "dev": [
+       [
+        "15:31",
+        0
+       ],
+       [
+        "16:31",
+        0
+       ],
+       [
+        "17:31",
+        0
+       ]
+      ],
+      "exact": true
+     },
+     "rt": 13
+    },
+    {
+     "fr": "Přívoz, Outlet centrum",
+     "to": "Moravská Ostrava, Křižíkova",
+     "via": null,
+     "nth": 1,
+     "every": 60,
+     "typed": [
+      1
+     ],
+     "real": [
+      "14:02"
+     ],
+     "fit": {
+      "text": "within 1 min 11:02–19:02 (9 dep.)",
+      "slots": [
+       "15:02",
+       "16:02",
+       "17:02"
+      ],
+      "dev": [
+       [
+        "15:02",
+        1
+       ],
+       [
+        "16:02",
+        1
+       ],
+       [
+        "17:02",
+        0
+       ]
+      ],
+      "exact": true
+     },
+     "rt": 13
+    }
+   ],
+   "chg": [
+    [
+     "Game lines 800032 (32A) and 800032P (32B), Přívoz, Outlet centrum",
+     "the departure entries (every 60, Offset 31 and Offset 2) are All off, so nobody can get on there: stop type All off → Regular on both"
+    ],
+    [
+     "Game line 800032P (32B), towards Outlet centrum, between Hálkova and Outlet centrum",
+     "stop out: Přívoz, Hlučínská, which is in twice (only the 32A road calls there)"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800032",
+     "entry": 1,
+     "field": "type",
+     "old": "2",
+     "new": "0"
+    },
+    {
+     "line": "800032P",
+     "entry": 1,
+     "field": "type",
+     "old": "2",
+     "new": "0"
+    },
+    {
+     "line": "800032P",
+     "entry": 17,
+     "field": "stops",
+     "old": [
+      "Přívoz, Hlučínská"
+     ],
+     "new": []
+    }
+   ]
+  },
+  "l33": {
+   "kind": "need",
+   "designed": {
+    "7758": "designed, not recorded that day: 42 weekday records on line 33, last 2026-06-22 (line history)"
+   },
+   "designed_type": "Solaris Urbino 12 III",
+   "tt": true,
+   "why": "From 13 Dec 33 runs 1 to 2 min longer: a bus comes in to Křižíkova at :29 and :59, a minute after its next departure, so the line needs 2 buses.",
+   "chg": [
+    [
+     "Game line 800033, bus in",
+     "7758 (Solaris Urbino 12 III, Garáže Hranečník): 2 buses for 1"
+    ],
+    [
+     "Values",
+     "unchanged"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800033",
+     "entry": null,
+     "field": "convoys",
+     "old": 1,
+     "new": 2
+    }
+   ],
+   "size": {
+    "n": 2,
+    "round": 60,
+    "waits": [
+     2,
+     29
+    ],
+    "runtimes": [
+     13,
+     16
+    ]
+   }
+  },
+  "l34": {
+   "kind": "need",
+   "sim": "34B",
+   "rows_new": [
+    {
+     "fr": "Hlučín, autobusové nádraží",
+     "to": "Moravská Ostrava, Křižíkova",
+     "via": null,
+     "nth": 0,
+     "every": 20,
+     "typed": [
+      17
+     ],
+     "real": [
+      "14:38"
+     ],
+     "fit": {
+      "text": "up to 12 min off in 13:40–16:40; real: 14:10, 14:40, 15:10, 15:40, 16:00, 16:30",
+      "slots": [
+       "13:58",
+       "14:18",
+       "14:38",
+       "14:58",
+       "15:18",
+       "15:38",
+       "15:58",
+       "16:18",
+       "16:38"
+      ],
+      "dev": [
+       [
+        "13:58",
+        12
+       ],
+       [
+        "14:18",
+        -8
+       ],
+       [
+        "14:38",
+        2
+       ],
+       [
+        "14:58",
+        12
+       ],
+       [
+        "15:18",
+        -8
+       ],
+       [
+        "15:38",
+        2
+       ],
+       [
+        "15:58",
+        2
+       ],
+       [
+        "16:18",
+        12
+       ],
+       [
+        "16:38",
+        -8
+       ]
+      ],
+      "exact": false
+     },
+     "rt": 31
+    }
+   ],
+   "designed": {
+    "5016": "designed, not recorded that day: 53 weekday records on line 34, last 2026-06-26 (line history); seen on 34 on 22 Dec 2026"
+   },
+   "designed_type": "Solaris Urbino 12 IV electric",
+   "tt": true,
+   "why": "From 13 Dec Křižíkova – Hlučín, autobusové nádraží takes 29 and 31 min, so the round no longer fits in 60 min: 34B needs 4 buses. Hlučín leaves 2 min earlier, so the bus has 2 min to turn at Křižíkova.",
+   "chg": [
+    [
+     "Game line 800034 (34B), Hlučín, autobusové nádraží",
+     "All off Offset 19 → 17 (real :00 → :58)"
+    ],
+    [
+     "Bus in",
+     "5016 (Solaris Urbino 12 IV electric, Garáže Hranečník): 4 buses for 3"
+    ],
+    [
+     "Game line 800034B (34A)",
+     "unchanged"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800034",
+     "entry": 20,
+     "field": "offset",
+     "old": "19",
+     "new": "17"
+    },
+    {
+     "line": "800034",
+     "entry": null,
+     "field": "convoys",
+     "old": 3,
+     "new": 4
+    }
+   ],
+   "size": {
+    "n": 4,
+    "round": 80,
+    "waits": [
+     18,
+     2
+    ],
+    "runtimes": [
+     29,
+     31
+    ]
+   },
+   "sizes": {
+    "34A": {
+     "n": 3,
+     "round": 60,
+     "waits": [
+      1,
+      13
+     ],
+     "runtimes": [
+      23,
+      23
+     ]
+    }
+   }
+  },
+  "l37": {
+   "kind": "game",
+   "chg": [
+    [
+     "Game line 800037, towards Náměstí Republiky, between Bytostav and Svinov, náměstí",
+     "stops out: Fibichova, Jelínkova; stop in: Svinov, Malá strana (as the other way)"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800037",
+     "entry": 41,
+     "field": "stops",
+     "old": [
+      "Fibichova",
+      "Jelínkova"
+     ],
+     "new": [
+      "Malá strana"
+     ]
+    }
+   ]
+  },
+  "l40": {
+   "kind": "game",
+   "chg": [
+    [
+     "Game line 800040G (40C), towards Plesná, Globus, between Poruba, Opavská and Globus",
+     "stop in: Plesná, U Osošníku (not in the game yet: build it; 47 calls there too)"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800040G",
+     "entry": 34,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "U Osošníku"
+     ]
+    }
+   ]
+  },
+  "l44": {
+   "kind": "game",
+   "chg": [
+    [
+     "Game line 800044D (44C), towards Dubí, between Svinov, mosty and Dubí",
+     "stop in: Svinov, PZ Dubí"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800044D",
+     "entry": 17,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "průmyslová zóna Dubí"
+     ]
+    }
+   ]
+  },
+  "l45": {
+   "kind": "values",
+   "rename": {
+    "Vítkovice, průmyslová zóna Rudná": "Vítkovice, Hobbymarket"
+   },
+   "title": "Vítkovice, Hobbymarket – Poruba, Dílny Dopravního podniku Ostrava",
+   "tt": true,
+   "rows_new": [
+    {
+     "fr": "Vítkovice, Hobbymarket",
+     "to": "Poruba, Dílny Dopravního podniku Ostrava",
+     "via": null,
+     "nth": 0,
+     "every": 20,
+     "typed": [
+      1
+     ],
+     "real": [
+      "15:02"
+     ],
+     "fit": {
+      "text": "exact 15:02–16:22 (5 dep.); outside the run: 13:26, 13:49, 14:04, 14:16, 14:26, 14:46",
+      "slots": [
+       "13:22",
+       "13:42",
+       "14:02",
+       "14:22",
+       "14:42",
+       "15:02",
+       "15:22",
+       "15:42",
+       "16:02"
+      ],
+      "dev": [
+       [
+        "13:22",
+        4
+       ],
+       [
+        "13:42",
+        7
+       ],
+       [
+        "14:02",
+        2
+       ],
+       [
+        "14:22",
+        4
+       ],
+       [
+        "14:42",
+        4
+       ],
+       [
+        "15:02",
+        0
+       ],
+       [
+        "15:22",
+        0
+       ],
+       [
+        "15:42",
+        0
+       ],
+       [
+        "16:02",
+        0
+       ]
+      ],
+      "exact": true
+     },
+     "rt": 37
+    }
+   ],
+   "why": "From 13 Dec the terminus Vítkovice, PZ Rudná is called Vítkovice, Hobbymarket and a new stop about 300 m to the north has the name PZ Rudná. The buses call there both ways, at Důl Jeremenko towards Hobbymarket, and leave Hobbymarket 2 min earlier.",
+   "chg": [
+    [
+     "Stop Vítkovice, PZ Rudná",
+     "rename it to Vítkovice, Hobbymarket (45's terminus, same place), then build the new Vítkovice, PZ Rudná about 300 m north of it (62 calls there too)"
+    ],
+    [
+     "Game line 800045, Hobbymarket, the departure entry",
+     "Offset 4 → 2 (real :04 → :02)"
+    ],
+    [
+     "Towards Hobbymarket",
+     "stops in: Svinov, Malá strana (between Bytostav and Jelínkova), Svinov, Fibichova (between Jelínkova and U Korýtka), Důl Jeremenko and the new PZ Rudná (between Bivojova and Hobbymarket); stop out: Shopping Park (the buses call there only towards Poruba)"
+    ],
+    [
+     "Towards Poruba",
+     "stops in: the new PZ Rudná (between Hobbymarket and Bivojova), Svinov, Malá strana (between Jelínkova and Bytostav)"
+    ],
+    [
+     "Buses",
+     "unchanged: 5"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800045",
+     "entry": 22,
+     "field": "name",
+     "old": "Vítkovice, PZ Rudná",
+     "new": "Vítkovice, Hobbymarket"
+    },
+    {
+     "line": "800045",
+     "entry": 23,
+     "field": "offset",
+     "old": "4",
+     "new": "2"
+    },
+    {
+     "line": "800045",
+     "entry": 11,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Malá strana"
+     ]
+    },
+    {
+     "line": "800045",
+     "entry": 13,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Fibichova"
+     ]
+    },
+    {
+     "line": "800045",
+     "entry": 21,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Důl Jeremenko",
+      "průmyslová zóna Rudná"
+     ]
+    },
+    {
+     "line": "800045",
+     "entry": 23,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "průmyslová zóna Rudná"
+     ]
+    },
+    {
+     "line": "800045",
+     "entry": 33,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Malá strana"
+     ]
+    },
+    {
+     "line": "800045",
+     "entry": 16,
+     "field": "stops",
+     "old": [
+      "Shopping Park"
+     ],
+     "new": []
+    }
+   ],
+   "size": {
+    "n": 5,
+    "round": 100,
+    "waits": [
+     8,
+     13
+    ],
+    "runtimes": [
+     42,
+     37
+    ]
+   }
+  },
+  "l46": {
+   "kind": "game",
+   "sim": "46A",
+   "tt": true,
+   "rows_new": [
+    {
+     "fr": "Krásné Pole",
+     "to": "Polanka",
+     "via": null,
+     "nth": 0,
+     "every": 30,
+     "typed": [
+      20
+     ],
+     "real": [
+      "14:21"
+     ],
+     "fit": {
+      "text": "within 1 min 12:21–18:21 (13 dep.); outside the run: 15:36, 16:06",
+      "slots": [
+       "15:21",
+       "15:51",
+       "16:21",
+       "16:51",
+       "17:21",
+       "17:51"
+      ],
+      "dev": [
+       [
+        "15:21",
+        0
+       ],
+       [
+        "15:51",
+        0
+       ],
+       [
+        "16:21",
+        0
+       ],
+       [
+        "16:51",
+        1
+       ],
+       [
+        "17:21",
+        1
+       ],
+       [
+        "17:51",
+        1
+       ]
+      ],
+      "exact": true
+     },
+     "rt": 48
+    },
+    {
+     "fr": "Polanka",
+     "to": "Krásné Pole",
+     "via": null,
+     "nth": 0,
+     "every": 30,
+     "typed": [
+      13
+     ],
+     "real": [
+      "14:14"
+     ],
+     "fit": {
+      "text": "exact 11:14–17:44 (14 dep.)",
+      "slots": [
+       "15:14",
+       "15:44",
+       "16:14",
+       "16:44",
+       "17:14",
+       "17:44"
+      ],
+      "dev": [
+       [
+        "15:14",
+        0
+       ],
+       [
+        "15:44",
+        0
+       ],
+       [
+        "16:14",
+        0
+       ],
+       [
+        "16:44",
+        0
+       ],
+       [
+        "17:14",
+        0
+       ],
+       [
+        "17:44",
+        0
+       ]
+      ],
+      "exact": true
+     },
+     "rt": 49
+    }
+   ],
+   "why": "46A leaves both ends at the timetable's minutes: Krásné Pole at :21 and :51 (two more trips leave at 15:36 and 16:06), Polanka at :14 and :44. With 46B the buses leave Svinov, mosty for Polanka every 15 min.",
+   "chg": [
+    [
+     "Game line 800046 (46A), Krásné Pole",
+     "All off Offset 13 → 20, departure Offset 14 → 21 (real :14 → :21)"
+    ],
+    [
+     "Towards Polanka, between Francouzská and Jižní svahy",
+     "stop in: Poruba, Kubánská (as the other way)"
+    ],
+    [
+     "Towards Krásné Pole, between Záuliční and Krásné Pole, škola",
+     "stop out: Družební (the buses call there only the other way)"
+    ],
+    [
+     "Polanka and the buses",
+     "unchanged: Offset 13 and 14, 4 buses"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800046",
+     "entry": 42,
+     "field": "offset",
+     "old": "13",
+     "new": "20"
+    },
+    {
+     "line": "800046",
+     "entry": 43,
+     "field": "offset",
+     "old": "14",
+     "new": "21"
+    },
+    {
+     "line": "800046",
+     "entry": 56,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Kubánská"
+     ]
+    },
+    {
+     "line": "800046",
+     "entry": 37,
+     "field": "stops",
+     "old": [
+      "Družební"
+     ],
+     "new": []
+    }
+   ],
+   "size": {
+    "n": 4,
+    "round": 120,
+    "waits": [
+     5,
+     18
+    ],
+    "runtimes": [
+     48,
+     49
+    ]
+   }
+  },
+  "l47": {
+   "kind": "game",
+   "chg": [
+    [
+     "Game line 800047, towards Plesná",
+     "stops in: Plesná, U Osošníku (between Spojovací and Kopaniny) and Plesná, Stavebniny (between Vlnitá and Plesenka)"
+    ],
+    [
+     "Towards Studentská",
+     "stops in: Plesná, Liščí (between Plesenka and Plesná, statek) and Plesná, U Osošníku (between Kopaniny and Spojovací)"
+    ],
+    [
+     "Stops to build",
+     "Plesná, U Osošníku and Plesná, Liščí are not in the game yet"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800047",
+     "entry": 9,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "U Osošníku"
+     ]
+    },
+    {
+     "line": "800047",
+     "entry": 12,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Stavebniny"
+     ]
+    },
+    {
+     "line": "800047",
+     "entry": 21,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Liščí"
+     ]
+    },
+    {
+     "line": "800047",
+     "entry": 23,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "U Osošníku"
+     ]
+    }
+   ]
+  },
+  "l48": {
+   "kind": "game",
+   "chg": [
+    [
+     "Game line 800048, bus in",
+     "7878 (Solaris Urbino 18 IV CNG, Garáže Hranečník): the line needs 11 buses (every 10, a round of 110 min), the game has 10"
+    ],
+    [
+     "Towards Poruba, between Hrabová, Tesco and Hrabůvka, Benzina",
+     "stop out: Žižkovská (the buses call there only the other way)"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800048",
+     "entry": null,
+     "field": "convoys",
+     "old": 10,
+     "new": 11
+    },
+    {
+     "line": "800048",
+     "entry": 36,
+     "field": "stops",
+     "old": [
+      "Žižkovská"
+     ],
+     "new": []
+    }
+   ]
+  },
+  "l49": {
+   "kind": "game",
+   "chg": [
+    [
+     "Game line 800049 (49B), between sad Boženy Němcové and Bohumínská",
+     "stop in: Muglinov, Keramická, on all six runs (three each way)"
+    ],
+    [
+     "The third run out (Offset 34), between Svinov, mosty and Nová Ves, vodárna",
+     "stop out: Nová Ves (no 49 calls there)"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800049",
+     "entry": 16,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Keramická"
+     ]
+    },
+    {
+     "line": "800049",
+     "entry": 51,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Keramická"
+     ]
+    },
+    {
+     "line": "800049",
+     "entry": 85,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Keramická"
+     ]
+    },
+    {
+     "line": "800049",
+     "entry": 117,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Keramická"
+     ]
+    },
+    {
+     "line": "800049",
+     "entry": 152,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Keramická"
+     ]
+    },
+    {
+     "line": "800049",
+     "entry": 184,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Keramická"
+     ]
+    },
+    {
+     "line": "800049",
+     "entry": 147,
+     "field": "stops",
+     "old": [
+      "Nová Ves"
+     ],
+     "new": []
+    }
+   ]
+  },
+  "l56": {
+   "kind": "game",
+   "tt": true,
+   "chg": [
+    [
+     "Game line 800056K (56A): the values of the two ends are swapped. Křižíkova (the All off entry at Plynárny)",
+     "Offset 10 → 28, Also at 48 → 41"
+    ],
+    [
+     "Ludgeřovice, kostel (the All off entry at Ludgeřovice, Nádražní)",
+     "Offset 28 → 10, Also at 41 → 48"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800056K",
+     "entry": 0,
+     "field": "offset",
+     "old": "10",
+     "new": "28"
+    },
+    {
+     "line": "800056K",
+     "entry": 0,
+     "field": "also",
+     "old": "48",
+     "new": "41"
+    },
+    {
+     "line": "800056K",
+     "entry": 12,
+     "field": "offset",
+     "old": "28",
+     "new": "10"
+    },
+    {
+     "line": "800056K",
+     "entry": 12,
+     "field": "also",
+     "old": "41",
+     "new": "48"
+    }
+   ],
+   "sizes": {
+    "56A": {
+     "n": 2,
+     "round": 60,
+     "waits": [
+      20,
+      2
+     ],
+     "runtimes": [
+      20,
+      18
+     ]
+    },
+    "56B": {
+     "n": 1,
+     "round": 60,
+     "waits": [
+      2,
+      3
+     ],
+     "runtimes": [
+      28,
+      27
+     ]
+    },
+    "56C": {
+     "n": 2,
+     "round": 120,
+     "waits": [
+      52,
+      5
+     ],
+     "runtimes": [
+      30,
+      33
+     ]
+    },
+    "56D": {
+     "n": 2,
+     "round": 120,
+     "waits": [
+      36,
+      13
+     ],
+     "runtimes": [
+      35,
+      36
+     ]
+    }
+   }
+  },
+  "l57": {
+   "kind": "game",
+   "chg": [
+    [
+     "Game line 800057 (57 garáže), between Vítkovice, Mírové náměstí and Štramberská",
+     "stop out: Stará Ocelárna; stops in: Kotkova, Nová ocelárna, Drátovny (Romo in the game), Lékařská fakulta (the road of 57)"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800057",
+     "entry": 10,
+     "field": "stops",
+     "old": [
+      "Stará Ocelárna"
+     ],
+     "new": [
+      "Kotkova",
+      "Nová ocelárna",
+      "Drátovny",
+      "Lékařská fakulta"
+     ]
+    }
+   ]
+  },
+  "l62": {
+   "kind": "build",
+   "rename": {
+    "Kunčice, Nová huť garáže": "Kunčice, Nová huť jižní brána"
+   },
+   "tt_pairs": [
+    [
+     "Kunčice, Nová huť jižní brána",
+     "Hrabůvka, Sámova"
+    ],
+    [
+     "Hrabůvka, náměstí Ostrava-Jih",
+     "Kunčice, Nová huť jižní brána"
+    ]
+   ],
+   "rows_all": [
+    {
+     "fr": "Kunčice, Nová huť jižní brána",
+     "to": "Hrabůvka, Sámova",
+     "via": null,
+     "every": 480,
+     "typed": [
+      309
+     ],
+     "real": [
+      "14:10"
+     ],
+     "fit": {
+      "text": "exact: the 14:10"
+     },
+     "rt": 19
+    },
+    {
+     "fr": "Hrabůvka, Sámova",
+     "to": "Kunčice, Nová huť jižní brána",
+     "empty": true,
+     "fit": {
+      "text": "no timetable: the bus goes back empty"
+     }
+    },
+    {
+     "fr": "Kunčice, Nová huť jižní brána",
+     "to": "Hrabůvka, Sámova",
+     "via": null,
+     "every": 480,
+     "typed": [
+      361
+     ],
+     "real": [
+      "15:02"
+     ],
+     "fit": {
+      "text": "exact: the 15:02"
+     },
+     "rt": 19
+    },
+    {
+     "fr": "Hrabůvka, náměstí Ostrava-Jih",
+     "to": "Kunčice, Nová huť jižní brána",
+     "via": null,
+     "every": 480,
+     "typed": [
+      233
+     ],
+     "real": [
+      "12:54"
+     ],
+     "fit": {
+      "text": "exact: the 12:54"
+     },
+     "rt": 17
+    }
+   ],
+   "why": "62 has three trips in the afternoon: 12:54 to Nová huť, 14:10 and 15:02 back, before and after the shift change. One bus runs them all as they are, every 480: after the 14:10 it goes back empty, after the 15:02 it waits for the next trip from náměstí Ostrava-Jih. From 13 Dec 62 also calls at the new Vítkovice, PZ Rudná.",
+   "chg": [
+    [
+     "Game line 800062",
+     "the game has no line 62: build this card, one round of three timed entries, each every 480: Nová huť jižní brána Offset 309, Nová huť jižní brána Offset 361, náměstí Ostrava-Jih Offset 233; bus 7158. The stop Vítkovice, PZ Rudná is the new one (see 45)"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800062",
+     "entry": null,
+     "field": "missing",
+     "old": null,
+     "new": null
+    }
+   ],
+   "size": {
+    "n": 1,
+    "text": "one round in 480 min: 19 min out, back empty, 19 min out, 17 min back; the rest is waiting"
+   }
+  },
+  "l64": {
+   "kind": "game",
+   "chg": [
+    [
+     "Game line 800064, towards Svinov, between Na Kopci and Nad Vodárnou",
+     "stop in: Klimkovice, Hýlov, V Důlkách (as the other way)"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800064",
+     "entry": 26,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "V Důlkách"
+     ]
+    }
+   ]
+  },
+  "l67": {
+   "kind": "stops",
+   "tt": true,
+   "why": "The bridge at Vrablovec is open again: towards Křižíkova 67 runs straight from Ludgeřovice, Vrablovec, samoobsluha to Petřkovice, náměstí. Towards Hlučín its trips call at Ludgeřovice, Nádražní, then Motel TAXI.",
+   "chg": [
+    [
+     "Game line 800067, towards Křižíkova",
+     "stop out: Ludgeřovice, Motel Taxi, with the waypoints round it (straight from Vrablovec, samoobsluha to Petřkovice, náměstí)"
+    ],
+    [
+     "Towards Hlučín",
+     "stop out: the first Ludgeřovice, Motel Taxi, before Nádražní (the one after Nádražní stays)"
+    ],
+    [
+     "Values and buses",
+     "unchanged"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800067",
+     "entry": 33,
+     "field": "stops",
+     "old": [
+      "Ludgeřovice, Motel Taxi"
+     ],
+     "new": []
+    },
+    {
+     "line": "800067",
+     "entry": 9,
+     "field": "stops",
+     "old": [
+      "Ludgeřovice, Motel Taxi"
+     ],
+     "new": []
+    }
+   ]
+  },
+  "l68": {
+   "kind": "game",
+   "tt": true,
+   "rows_new": [
+    {
+     "fr": "Šilheřovice, Ricka",
+     "to": "Moravská Ostrava, Křižíkova",
+     "via": null,
+     "nth": 0,
+     "every": 80,
+     "typed": [
+      18,
+      41,
+      61
+     ],
+     "real": [
+      "14:39",
+      "13:42",
+      "14:02"
+     ],
+     "fit": {
+      "text": "up to 21 min off in 13:10–16:10; real: 13:48, 14:33, 15:23, 15:33",
+      "slots": [
+       "13:19",
+       "13:42",
+       "14:02",
+       "14:39",
+       "15:02",
+       "15:22",
+       "15:59"
+      ],
+      "dev": [
+       [
+        "13:19",
+        -21
+       ],
+       [
+        "13:42",
+        6
+       ],
+       [
+        "14:02",
+        -14
+       ],
+       [
+        "14:39",
+        -6
+       ],
+       [
+        "15:02",
+        21
+       ],
+       [
+        "15:22",
+        1
+       ],
+       [
+        "15:59",
+        14
+       ]
+      ],
+      "exact": false
+     },
+     "rt": 33
+    }
+   ],
+   "why": "68A leaves Šilheřovice, Ricka a minute earlier than before: from 13 Dec the run to Křižíkova takes 33 min, and the bus needs 2 min to turn there.",
+   "chg": [
+    [
+     "Game line 800068 (68A), Šilheřovice, Ricka: it has the values of Křižíkova",
+     "All off Offset 16 → 18, Also at 53, 76 → 41, 61 (with the values of the game the line needs 4 buses, with these its 3)"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800068",
+     "entry": 19,
+     "field": "offset",
+     "old": "16",
+     "new": "18"
+    },
+    {
+     "line": "800068",
+     "entry": 19,
+     "field": "also",
+     "old": "53,76",
+     "new": "41,61"
+    }
+   ],
+   "sizes": {
+    "68A": {
+     "n": 3,
+     "round": 80,
+     "waits": [
+      2,
+      15
+     ],
+     "runtimes": [
+      33,
+      30
+     ]
+    },
+    "68B": {
+     "n": 1,
+     "round": 80,
+     "waits": [
+      4,
+      4
+     ],
+     "runtimes": [
+      34,
+      38
+     ]
+    }
+   }
+  },
+  "l76": {
+   "kind": "game",
+   "chg": [
+    [
+     "Game line 800076, towards Klimkovice, between U Cihelny and Polanka, střed",
+     "stop in: Polanka, Horní Polanka"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800076",
+     "entry": 16,
+     "field": "stops",
+     "old": [],
+     "new": [
+      "Horní Polanka"
+     ]
+    }
+   ]
+  },
+  "l99": {
+   "kind": "need",
+   "designed": {
+    "5304": "designed, not recorded that day: 33 weekday records on line 99, last 2026-05-21 (line history); seen on 99 on 22 Dec 2026"
+   },
+   "designed_type": "Rošero-P First FCLEI CNG / FCLLI Electric",
+   "tt": true,
+   "why": "From 13 Dec 99 runs towards Hladnov via Náměstí Republiky, Karolina, Elektra and Stodolní, 4 min longer: every 30 needs 2 buses.",
+   "chg": [
+    [
+     "Game line 800099, towards Hladnov, between Městská nemocnice and Husův sad",
+     "stops out: Českobratrská, Konzervatoř; stops in: Náměstí Republiky, Karolina, Elektra, Stodolní"
+    ],
+    [
+     "Bus in",
+     "5304 (Rošero-P First FCLLI Electric, Garáže Hranečník): 2 buses for 1"
+    ],
+    [
+     "Values",
+     "unchanged"
+    ]
+   ],
+   "chk": [
+    {
+     "line": "800099",
+     "entry": 12,
+     "field": "stops",
+     "old": [
+      "Českobratrská",
+      "Konzervatoř"
+     ],
+     "new": [
+      "Náměstí Republiky",
+      "Karolina",
+      "Elektra",
+      "Stodolní"
+     ]
+    },
+    {
+     "line": "800099",
+     "entry": null,
+     "field": "convoys",
+     "old": 1,
+     "new": 2
+    }
+   ],
+   "size": {
+    "n": 2,
+    "round": 60,
+    "waits": [
+     0,
+     28
+    ],
+    "runtimes": [
+     13,
+     19
+    ]
+   }
+  },
+  "l52": {
+   "kind": "text",
+   "tt": true,
+   "sizes": {
+    "": {
+     "n": 3,
+     "round": 90,
+     "waits": [
+      3,
+      30
+     ],
+     "runtimes": [
+      29,
+      28
+     ]
+    }
+   }
+  },
+  "l78": {
+   "kind": "text",
+   "rows_new": [
+    {
+     "fr": "Hrabová, průmyslová zóna jih",
+     "to": "Poruba, Opavská",
+     "via": null,
+     "nth": 0,
+     "every": 20,
+     "typed": [
+      2
+     ],
+     "real": [
+      "15:03"
+     ],
+     "fit": {
+      "text": "exact 14:23–15:43 (5 dep.); outside the run: 16:13",
+      "slots": [
+       "14:23",
+       "14:43",
+       "15:03",
+       "15:23",
+       "15:43",
+       "16:03",
+       "16:23",
+       "16:43",
+       "17:03"
+      ],
+      "dev": [
+       [
+        "14:23",
+        0
+       ],
+       [
+        "14:43",
+        0
+       ],
+       [
+        "15:03",
+        0
+       ],
+       [
+        "15:23",
+        0
+       ],
+       [
+        "15:43",
+        0
+       ],
+       [
+        "16:03",
+        10
+       ],
+       [
+        "16:23",
+        -10
+       ],
+       [
+        "16:43",
+        -30
+       ],
+       [
+        "17:03",
+        10
+       ]
+      ],
+      "exact": true
+     },
+     "rt": 43
+    }
+   ]
+  },
+  "l83": {
+   "kind": "text",
+   "rows_new": [
+    {
+     "fr": "Dubina",
+     "to": "Mošnov, Airport nádraží",
+     "via": null,
+     "every": 120,
+     "typed": [
+      1
+     ],
+     "real": [
+      "13:02"
+     ],
+     "says": "leaves",
+     "fit": {
+      "text": "the trips: Mon 13:32, 19:09; Tue, Thu, Fri, Sun 12:57; Sat 9:04, 9:19; none on Wed"
+     }
+    },
+    {
+     "fr": "Mošnov, Airport nádraží",
+     "to": "Dubina",
+     "via": null,
+     "every": 120,
+     "typed": [
+      100
+     ],
+     "real": [
+      "14:41"
+     ],
+     "says": "leaves",
+     "fit": {
+      "text": "the trips: Mon 15:40, 21:00; Tue, Thu, Fri, Sun 14:40; Sat 10:55, 11:25; none on Wed"
+     }
+    }
+   ],
+   "tt_rows": [
+    [
+     "Dubina",
+     "Mošnov, Airport nádraží",
+     "one or two trips a day, none on Wed",
+     "12:57 (Mon 13:32, 19:09)",
+     18
+    ],
+    [
+     "Mošnov, Airport nádraží",
+     "Dubina",
+     "one or two trips a day, none on Wed",
+     "14:40 (Mon 15:40, 21:00)",
+     18
+    ]
+   ]
+  },
+  "l273": {
+   "kind": "new",
+   "badge": "000273",
+   "title": "Ostrava, Svinov, nádraží – Olomouc – Brno – Praha – Hradec Králové – Pardubice",
+   "rows": [
+    {
+     "fr": "Ostrava, Svinov, nádraží",
+     "to": "Pardubice, Hlavní nádraží",
+     "every": 480,
+     "real": "08:10",
+     "typed": [
+      429
+     ],
+     "arr": "15:55",
+     "calls": [
+      {
+       "stop": "Ostrava, Svinov, nádraží",
+       "arr": "08:05",
+       "dep": "08:10"
+      },
+      {
+       "stop": "Olomouc, aut.nádr.",
+       "arr": "09:25",
+       "dep": "09:30"
+      },
+      {
+       "stop": "Brno, ÚAN Zvonařka",
+       "arr": "10:30",
+       "dep": "10:35"
+      },
+      {
+       "stop": "Praha, ÚAN Florenc",
+       "arr": "13:15",
+       "dep": "13:25"
+      },
+      {
+       "stop": "Mladá Boleslav, aut.st.",
+       "arr": "14:15",
+       "dep": "14:20"
+      },
+      {
+       "stop": "Hradec Králové, Terminál HD",
+       "arr": "15:25",
+       "dep": "15:30"
+      },
+      {
+       "stop": "Pardubice, Hlavní nádraží",
+       "arr": "15:55",
+       "dep": ""
+      }
+     ]
+    },
+    {
+     "fr": "Pardubice, Hlavní nádraží",
+     "to": "Ostrava, Svinov, nádraží",
+     "every": 480,
+     "real": "08:30",
+     "typed": [
+      449
+     ],
+     "arr": "17:05",
+     "calls": [
+      {
+       "stop": "Pardubice, Hlavní nádraží",
+       "arr": "",
+       "dep": "08:30"
+      },
+      {
+       "stop": "Hradec Králové, Terminál HD",
+       "arr": "08:50",
+       "dep": "09:00"
+      },
+      {
+       "stop": "Mladá Boleslav, aut.st.",
+       "arr": "10:25",
+       "dep": "10:30"
+      },
+      {
+       "stop": "Praha, ÚAN Florenc",
+       "arr": "11:30",
+       "dep": "12:00"
+      },
+      {
+       "stop": "Brno, ÚAN Zvonařka",
+       "arr": "14:40",
+       "dep": "14:50"
+      },
+      {
+       "stop": "Olomouc, aut.nádr.",
+       "arr": "15:50",
+       "dep": "16:00"
+      },
+      {
+       "stop": "Ostrava, Svinov, nádraží",
+       "arr": "17:05",
+       "dep": "17:10"
+      }
+     ]
+    }
+   ],
+   "size": {
+    "n": 3,
+    "round": 1440,
+    "waits": [
+     35,
+     425
+    ],
+    "runtimes": [
+     465,
+     515
+    ]
+   }
+  }
+ },
+ "keep": {
+  "values": [
+   {
+    "line": "800026",
+    "why": "every 20 with 3 buses, the card every 30 with 2; the timetable has 2 to 3 trips an hour"
+   },
+   {
+    "line": "800028",
+    "why": "no timetable at Václavovice, točna: the bus turns at once, 0 min in the timetable"
+   },
+   {
+    "line": "800022",
+    "why": "no timetable at most Miloše Sýkory: the bus turns at once, 0 min in the timetable"
+   },
+   {
+    "line": "800097",
+    "why": "no timetable at Petřvald, pošta: the bus turns at once, 0 min in the timetable"
+   },
+   {
+    "line": "800099",
+    "why": "no timetable at Městská nemocnice: the bus turns at once, 0 min in the timetable"
+   },
+   {
+    "line": "800033",
+    "why": "Oderská a minute later than the card"
+   },
+   {
+    "line": "800044P",
+    "why": "PZ Dubí a minute earlier than the card (Terminal stop)"
+   },
+   {
+    "line": "800052",
+    "why": "Křižíkova a minute earlier than the card"
+   },
+   {
+    "line": "800096",
+    "why": "Korýtko a minute earlier than the card (the departure entry has the card's value)"
+   },
+   {
+    "line": "800035",
+    "why": "the timetable's own minute; the card moved it 3 min to space 35 from 39"
+   },
+   {
+    "line": "800044D",
+    "why": "a minute after the timetable; the card moved it 4 min to space the branches"
+   }
+  ],
+  "stops": [
+   {
+    "line": "800033",
+    "extra": [
+     "Oderská"
+    ],
+    "why": "Oderská before Čistička odpadních vod on the way in"
+   },
+   {
+    "line": "800056K",
+    "extra": [
+     "Ludgeřovice, Nádražní",
+     "Ludgeřovice, kostel"
+    ],
+    "why": "the turning place"
+   },
+   {
+    "line": "800050",
+    "extra": [
+     "Jubilejní kolonie"
+    ],
+    "why": "under To check"
+   },
+   {
+    "line": "800096",
+    "extra": [
+     "Jubilejní kolonie"
+    ],
+    "why": "under To check"
+   },
+   {
+    "line": "800061",
+    "extra": [
+     "Vratimovská"
+    ],
+    "why": "under To check"
+   },
+   {
+    "line": "800059",
+    "extra": [
+     "Klimkovice, Požárnická",
+     "Tylova",
+     "SPORT ARÉNA"
+    ],
+    "why": "under To check"
+   },
+   {
+    "line": "800059K",
+    "extra": [
+     "Klimkovice, Požárnická",
+     "Tylova",
+     "SPORT ARÉNA"
+    ],
+    "why": "under To check"
+   }
+  ],
+  "buses": [
+   {
+    "line": "800026",
+    "game": "7754",
+    "card": ""
+   },
+   {
+    "line": "800034",
+    "game": "",
+    "card": "7203"
+   },
+   {
+    "line": "800050",
+    "game": "7254",
+    "card": "7524"
+   },
+   {
+    "line": "800061",
+    "game": "7141",
+    "card": "7196"
+   },
+   {
+    "line": "800099",
+    "game": "3505",
+    "card": "5305"
+   }
+  ],
+  "notrip": [
+   {
+    "line": "800027",
+    "card": "27C",
+    "entries": [
+     19
+    ],
+    "stop": "Hrabová, Žižkovská",
+    "to": "Hrabová, statek"
+   },
+   {
+    "line": "800028",
+    "card": "28",
+    "entries": [
+     14
+    ],
+    "stop": "Šenov, U Pekárny",
+    "to": "Václavovice, točna"
+   },
+   {
+    "line": "800032P",
+    "card": "32B",
+    "entries": [
+     17,
+     18
+    ],
+    "stop": "Přívoz, Hlučínská",
+    "to": "Přívoz, Outlet centrum"
+   },
+   {
+    "line": "800045",
+    "card": "45",
+    "entries": [
+     16
+    ],
+    "stop": "Zábřeh, Shopping Park",
+    "to": "Vítkovice, Hobbymarket"
+   },
+   {
+    "line": "800046",
+    "card": "46A",
+    "entries": [
+     37
+    ],
+    "stop": "Krásné Pole, Družební",
+    "to": "Krásné Pole"
+   },
+   {
+    "line": "800048",
+    "card": "48",
+    "entries": [
+     36
+    ],
+    "stop": "Hrabová, Žižkovská",
+    "to": "Poruba, Opavská"
+   },
+   {
+    "line": "800049",
+    "card": "49B",
+    "entries": [
+     147
+    ],
+    "stop": "Nová Ves",
+    "to": "Michálkovice"
+   },
+   {
+    "line": "800050",
+    "card": "50",
+    "entries": [
+     16
+    ],
+    "stop": "Hrabůvka, Jubilejní kolonie",
+    "to": "Nová Bělá, Krmelínská"
+   },
+   {
+    "line": "800059K",
+    "card": "59A",
+    "entries": [
+     39
+    ],
+    "stop": "Klimkovice, Požárnická",
+    "to": "Vítkovice, Mírové náměstí"
+   },
+   {
+    "line": "800059K",
+    "card": "59A",
+    "entries": [
+     60
+    ],
+    "stop": "Tylova",
+    "to": "Vítkovice, Mírové náměstí"
+   },
+   {
+    "line": "800059K",
+    "card": "59A",
+    "entries": [
+     61
+    ],
+    "stop": "SPORT ARÉNA",
+    "to": "Vítkovice, Mírové náměstí"
+   },
+   {
+    "line": "800059",
+    "card": "59B",
+    "entries": [
+     69
+    ],
+    "stop": "Klimkovice, Požárnická",
+    "to": "Vítkovice, Mírové náměstí"
+   },
+   {
+    "line": "800059",
+    "card": "59B",
+    "entries": [
+     90
+    ],
+    "stop": "Tylova",
+    "to": "Vítkovice, Mírové náměstí"
+   },
+   {
+    "line": "800059",
+    "card": "59B",
+    "entries": [
+     91
+    ],
+    "stop": "SPORT ARÉNA",
+    "to": "Vítkovice, Mírové náměstí"
+   },
+   {
+    "line": "800061",
+    "card": "61",
+    "entries": [
+     13
+    ],
+    "stop": "Kunčice, Vratimovská",
+    "to": "Hranečník"
+   },
+   {
+    "line": "800096",
+    "card": "96",
+    "entries": [
+     22
+    ],
+    "stop": "Hrabůvka, Jubilejní kolonie",
+    "to": "Hrabůvka, Poliklinika"
+   }
+  ]
+ },
+ "line_class": {
+  "21": {
+   "cls": "peak",
+   "name": "Ostrava - Vratimov",
+   "trips": 66,
+   "first": "4:39",
+   "last": "23:14",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "22": {
+   "cls": "peak",
+   "name": "Hranečník - Mor.Ostrava,Most M. Sýkory",
+   "trips": 57,
+   "first": "4:28",
+   "last": "22:55",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "23": {
+   "cls": "peak",
+   "name": "Ostrava - Rychvald - Bohumín",
+   "trips": 76,
+   "first": "0:24",
+   "last": "23:38",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "24": {
+   "cls": "peak",
+   "name": "Mor.Ostrava,Muglinovská - Mar.Hory",
+   "trips": 79,
+   "first": "4:53",
+   "last": "22:08",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "25": {
+   "cls": "morning",
+   "name": "Ostrava – Řepiště/Vratimov",
+   "trips": 19,
+   "first": "0:20",
+   "last": "23:14",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "26": {
+   "cls": "peak",
+   "name": "Dubina - Proskovice",
+   "trips": 70,
+   "first": "2:04",
+   "last": "21:49",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "27": {
+   "cls": "peak",
+   "name": "Hrabová,statek - Proskovice",
+   "trips": 101,
+   "first": "0:27",
+   "last": "23:10",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "28": {
+   "cls": "peak",
+   "name": "Ostrava - Šenov - Václavovice",
+   "trips": 83,
+   "first": "3:54",
+   "last": "23:10",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "29": {
+   "cls": "peak",
+   "name": "Ostrava - Petřvald - Šenov",
+   "trips": 28,
+   "first": "4:39",
+   "last": "22:33",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "30": {
+   "cls": "peak",
+   "name": "Ostrava - Petřvald",
+   "trips": 54,
+   "first": "0:01",
+   "last": "22:51",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "31": {
+   "cls": "peak",
+   "name": "Výškovice - Kunčice,NH jižní brána",
+   "trips": 46,
+   "first": "4:26",
+   "last": "22:08",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "32": {
+   "cls": "peak",
+   "name": "Mor.Ostrava,Křižíkova - Přívoz,Outlet centrum",
+   "trips": 60,
+   "first": "7:23",
+   "last": "22:38",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "33": {
+   "cls": "peak",
+   "name": "Přívoz,Oderská - Mor.Ostrava,Křižíkova",
+   "trips": 45,
+   "first": "4:53",
+   "last": "22:12",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "34": {
+   "cls": "peak",
+   "name": "Ostrava - Hlučín",
+   "trips": 133,
+   "first": "0:24",
+   "last": "23:32",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "35": {
+   "cls": "peak",
+   "name": "Poruba,Otakara Jeremiáše - Hrabová,PZ jih",
+   "trips": 39,
+   "first": "4:25",
+   "last": "17:10",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "37": {
+   "cls": "peak",
+   "name": "Poruba,Studentské koleje - Mor.Ostrava,Náměstí Republiky",
+   "trips": 158,
+   "first": "0:00",
+   "last": "22:40",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "38": {
+   "cls": "peak",
+   "name": "Hranečník - Bartovice,Ještěrka",
+   "trips": 62,
+   "first": "3:44",
+   "last": "23:25",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "39": {
+   "cls": "peak",
+   "name": "Ostrava - Paskov",
+   "trips": 122,
+   "first": "0:00",
+   "last": "22:51",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "40": {
+   "cls": "peak",
+   "name": "Poruba,radnice - Plesná,Globus",
+   "trips": 142,
+   "first": "4:51",
+   "last": "22:13",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "41": {
+   "cls": "peak",
+   "name": "Ostrava - Vratimov",
+   "trips": 55,
+   "first": "4:22",
+   "last": "23:33",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "43": {
+   "cls": "morning",
+   "name": "Poruba,Opavská - Svinov,mosty",
+   "trips": 25,
+   "first": "0:00",
+   "last": "23:11",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "44": {
+   "cls": "peak",
+   "name": "Třebovice,Tesco - Poruba,Otakara Jeremiáše",
+   "trips": 144,
+   "first": "4:28",
+   "last": "22:47",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "45": {
+   "cls": "peak",
+   "name": "Poruba,dílny DP Ostrava - Kunčice,NH hl.brána",
+   "trips": 102,
+   "first": "4:10",
+   "last": "22:42",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "46": {
+   "cls": "peak",
+   "name": "Polanka - Krásné Pole",
+   "trips": 118,
+   "first": "0:00",
+   "last": "23:37",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "47": {
+   "cls": "peak",
+   "name": "Poruba,Studentská - Plesná",
+   "trips": 38,
+   "first": "4:23",
+   "last": "22:58",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "48": {
+   "cls": "peak",
+   "name": "Poruba,Opavská - Hrabová,PZ jih",
+   "trips": 202,
+   "first": "1:11",
+   "last": "23:13",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "49": {
+   "cls": "peak",
+   "name": "Poruba,Opavská - Michálkovice",
+   "trips": 122,
+   "first": "4:05",
+   "last": "22:41",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "50": {
+   "cls": "peak",
+   "name": "Mor.Ostrava,Porážková - Nová Bělá,Krmelínská",
+   "trips": 64,
+   "first": "4:07",
+   "last": "22:18",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "52": {
+   "cls": "peak",
+   "name": "Ostrava - Šilheřovice",
+   "trips": 73,
+   "first": "0:00",
+   "last": "23:37",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "54": {
+   "cls": "peak",
+   "name": "Mor.Ostrava,Vozovna trolejbusů - Poruba,Studentské koleje",
+   "trips": 168,
+   "first": "4:20",
+   "last": "22:51",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "55": {
+   "cls": "peak",
+   "name": "Výškovice - Hrabůvka,Poliklinika",
+   "trips": 68,
+   "first": "2:30",
+   "last": "23:02",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "56": {
+   "cls": "peak",
+   "name": "Ostrava - Ludgeřovice - Hlučín",
+   "trips": 114,
+   "first": "0:05",
+   "last": "23:26",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "57": {
+   "cls": "peak",
+   "name": "Hulváky - Kunčice,NH jižní brána",
+   "trips": 81,
+   "first": "2:58",
+   "last": "22:37",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "58": {
+   "cls": "peak",
+   "name": "Plesná - Poruba,Studentská",
+   "trips": 104,
+   "first": "4:58",
+   "last": "22:37",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "59": {
+   "cls": "peak",
+   "name": "Vítkovice,Mírové nám. - Svinov,mosty",
+   "trips": 31,
+   "first": "0:39",
+   "last": "22:20",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "61": {
+   "cls": "peak",
+   "name": "Výškovice - Hranečník",
+   "trips": 68,
+   "first": "4:21",
+   "last": "22:25",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "62": {
+   "cls": "peak",
+   "name": "Hrabůvka,Sámova - Kunčice,NH jižní brána",
+   "trips": 9,
+   "first": "4:51",
+   "last": "22:15",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "64": {
+   "cls": "peak",
+   "name": "Ostrava - Klimkovice",
+   "trips": 20,
+   "first": "4:45",
+   "last": "18:05",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "67": {
+   "cls": "peak",
+   "name": "Ostrava - Hlučín",
+   "trips": 28,
+   "first": "4:21",
+   "last": "22:47",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "68": {
+   "cls": "peak",
+   "name": "Ostrava - Šilheřovice",
+   "trips": 54,
+   "first": "4:23",
+   "last": "22:51",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "71": {
+   "cls": "night",
+   "name": "Ostrava - Petřvald - Ostrava - Šenov",
+   "trips": 11,
+   "first": "0:16",
+   "last": "23:31",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "72": {
+   "cls": "none",
+   "name": "Mor.Ostrava,Křižíkova - Hrušov,Žižkova",
+   "trips": 0,
+   "first": null,
+   "last": null,
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "73": {
+   "cls": "night",
+   "name": "Hranečník - Hrabová,PZ jih",
+   "trips": 1,
+   "first": "22:08",
+   "last": "22:08",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "74": {
+   "cls": "morning",
+   "name": "Hranečník - Hrabová,PZ jih",
+   "trips": 3,
+   "first": "5:17",
+   "last": "22:20",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "76": {
+   "cls": "peak",
+   "name": "Ostrava - Klimkovice",
+   "trips": 49,
+   "first": "1:20",
+   "last": "23:20",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "77": {
+   "cls": "night",
+   "name": "Výškovice - Hrabová,statek",
+   "trips": 12,
+   "first": "0:00",
+   "last": "23:13",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "78": {
+   "cls": "peak",
+   "name": "Poruba,Opavská - Hrabová,PZ jih",
+   "trips": 36,
+   "first": "5:00",
+   "last": "22:14",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "79": {
+   "cls": "peak",
+   "name": "Svinov,nádraží - Svinov,Dubí",
+   "trips": 12,
+   "first": "4:50",
+   "last": "19:46",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "81": {
+   "cls": "peak",
+   "name": "Ostrava - Řepiště",
+   "trips": 57,
+   "first": "4:09",
+   "last": "19:44",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "83": {
+   "cls": "peak",
+   "name": "Ostrava - Mošnov",
+   "trips": 2,
+   "first": "12:57",
+   "last": "14:40",
+   "not_every_workday": [
+    [
+     5,
+     "12:57",
+     "Dubina",
+     "Mošnov, Airport nádraží"
+    ],
+    [
+     6,
+     "14:40",
+     "Mošnov, Airport nádraží",
+     "Dubina"
+    ]
+   ],
+   "by_day": {
+    "2026-12-14": [
+     "13:32",
+     "15:40"
+    ],
+    "2026-12-15": [
+     "14:40"
+    ],
+    "2026-12-16": [],
+    "2026-12-17": [
+     "14:40"
+    ],
+    "2026-12-18": [
+     "14:40"
+    ]
+   }
+  },
+  "92": {
+   "cls": "morning",
+   "name": "Sl.Ostrava,Gymnázium - Kunčice,nádraží Kunčice",
+   "trips": 1,
+   "first": "7:24",
+   "last": "7:24",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "96": {
+   "cls": "peak",
+   "name": "Hrabůvka,Poliklinika - Zábřeh,Korýtko",
+   "trips": 20,
+   "first": "6:38",
+   "last": "16:03",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "97": {
+   "cls": "peak",
+   "name": "Ostrava - Petřvald",
+   "trips": 34,
+   "first": "5:19",
+   "last": "19:52",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "98": {
+   "cls": "peak",
+   "name": "Petřkovice,náměstí - Petřkovice,Nordpól",
+   "trips": 59,
+   "first": "4:35",
+   "last": "20:35",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "99": {
+   "cls": "peak",
+   "name": "Sl.Ostrava,Hladnov - Mor.Ostrava,Městská nemocnice",
+   "trips": 46,
+   "first": "6:09",
+   "last": "17:33",
+   "not_every_workday": [],
+   "by_day": null
+  },
+  "201": {
+   "cls": "morning",
+   "name": "Hlavní nádraží - Radvanice,Ludvíkova",
+   "trips": 3,
+   "first": "4:37",
+   "last": "5:40",
+   "not_every_workday": [],
+   "by_day": null
+  }
+ }
+}

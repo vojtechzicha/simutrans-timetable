@@ -7,7 +7,15 @@ for s in list(S.values()):
         if False and t['key'] in OV and OV[t['key']]!=s['id']: s['trains'].remove(t); S[OV[t['key']]]['trains'].append(t)
 sheets={x['slug']:x for x in json.load(open(REPO+'data/sheets.json'))['sheets']}
 built=json.load(open(REPO+'data/built.json'))['sheets']
+import os
+# a sheet that has left the site (catalog "retired", 18 Dec 2026 on) is no longer in sheets.json: its cards keep the page the last plan gave them
+_old=json.load(open('data/derived/plan.json'))['S'] if os.path.exists('data/derived/plan.json') else {}
 def put(slug,f):
+    if slug not in sheets:
+        for i,s in _old.items():
+            for c in s['cards']:
+                if c[0]==slug: S[i]['cards'].append(tuple(c))
+        return
     for l in sheets[slug]['lines']:
         t=f(l); assert t in S,(slug,l['label'],t); S[t]['cards'].append((slug,l['id'],l['label'],l['id'] in (built.get(slug,{}).get('lines') or {})))
 for a in 'benesovsko kladensko kolinsko kutnohorsko melnicko mladoboleslavsko nymbursko praha-vychod praha-zapad pribramsko'.split(): put('pid-'+a,lambda l,a=a:a)

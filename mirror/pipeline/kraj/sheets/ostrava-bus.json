@@ -4,12 +4,20 @@
  "output": "Ostrava buses.html",
  "title": "Ostrava: buses",
  "eyebrow": "Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026",
- "lede": "The city buses of Ostrava (DPO) in the afternoon peak, and the coach 000273. Timetable of Tuesday 15 Dec 2026; buses as DPO's live feed showed them on Wednesday 30 Sep 2026 (no newer record). Each card lists its stops in the order to build them.",
- "stats": [],
+ "lede": "The city buses of Ostrava (DPO) in the afternoon peak, and the coach 000273. Timetable of Tuesday 15 Dec 2026; buses as they ran on Wednesday 30 Sep 2026. Each card lists its stops in the order to build them.",
+ "stats": [
+  [
+   "65",
+   "Simutrans lines (DPO)"
+  ],
+  [
+   "185",
+   "DPO buses"
+  ]
+ ],
  "how": [
   "<b>Typing the values.</b> Offsets count from 01:00. Every terminus is a loop, so each value is 1 min early, with the real minute under it; 41's Poliklinika entries keep the timetable minute. Leave up to stays automatic.",
-  "<b>Two lines on one card</b> (21 + 81, 22 + 30, 32 + 33, 76 + 64, 54 + 49): the buses really run the two lines in turn, so they are one Simutrans line; the other line's card says what to delete.",
-  "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
+  "<b>Line badges:</b> pale = not built, full = built, orange frame = something to type (see In the game)."
  ],
  "groups": [
   {
@@ -21,12 +29,20 @@
     [
      "%ostrava-bus",
      "l21",
-     {}
+     {
+      "notes": [
+       "At Hranečník buses that come in as 21 often leave as 81 about 15 min later; everyone gets off there, so 21 and 81 are separate lines, as in the game."
+      ]
+     }
     ],
     [
      "%ostrava-bus",
      "l22",
-     {}
+     {
+      "notes": [
+       "At Hranečník buses that come in as 22 often leave as 30 about 12 min later; everyone gets off there, so 22 and 30 are separate lines, as in the game."
+      ]
+     }
     ],
     [
      "%ostrava-bus",
@@ -48,7 +64,7 @@
      "l27",
      {
       "notes": [
-       "Výškovice → Poliklinika: the 41 buses also run this stretch, as 27, on their way back to Poliklinika (card 41). At Hrabová, statek 3 of 5 arrivals of 27 went on as 39 on 20 Oct, at 22 min: too few for one line."
+       "27C, Hrabová, statek → Proskovice: typed for :38, the real trips leave at :35. The bus from Proskovice comes in at :35, so :38 gives it time to turn; leaving at :35 would take a third bus."
       ]
      }
     ],
@@ -65,26 +81,34 @@
     [
      "%ostrava-bus",
      "l30",
-     {}
-    ],
-    [
-     "%ostrava-bus",
-     "l31",
      {
       "notes": [
-       "At Výškovice 4 of 9 buses that came in as 31 went on as 61 on 20 Oct: too few for one line."
+       "At Hranečník buses that come in as 30 often leave as 22 about 12 min later; everyone gets off there, so 30 and 22 are separate lines, as in the game."
       ]
      }
     ],
     [
      "%ostrava-bus",
-     "l32",
+     "l31",
      {}
     ],
     [
      "%ostrava-bus",
+     "l32",
+     {
+      "notes": [
+       "At Křižíkova buses that come in as 32 often leave as 33 about 12 min later. Joined, 32 and 33 would need 3 buses instead of 4, but as one line of eight timed entries, so they stay separate, as in the game."
+      ]
+     }
+    ],
+    [
+     "%ostrava-bus",
      "l33",
-     {}
+     {
+      "notes": [
+       "At Křižíkova buses that come in as 33 often leave as 32 about 16 min later. Joined, 32 and 33 would need 3 buses instead of 4, but as one line of eight timed entries, so they stay separate, as in the game."
+      ]
+     }
     ],
     [
      "%ostrava-bus",
@@ -121,7 +145,7 @@
      "l41",
      {
       "notes": [
-       "The 41 buses come back from Vratimov to Výškovice and run on to Hrabůvka, Poliklinika as line 27 (live map, Tue 20 Oct 2026: 8 of 8 arrivals; wait 26 min). The circuit's untimed Výškovice → Poliklinika stretch is that trip, so the bus there carries 27's passengers."
+       "At Výškovice, Klášterského everyone gets off and the bus goes to Hrabůvka, Poliklinika empty. The real buses make that run as 27, which has its own buses here."
       ]
      }
     ],
@@ -143,11 +167,7 @@
     [
      "%ostrava-bus",
      "l47",
-     {
-      "notes": [
-       "At Studentská 3 of 5 buses that came in as 47 went on as 58 on 20 Oct (4 min later on the timetable): too few for one line."
-      ]
-     }
+     {}
     ],
     [
      "%ostrava-bus",
@@ -157,7 +177,11 @@
     [
      "%ostrava-bus",
      "l49",
-     {}
+     {
+      "notes": [
+       "At sad Boženy Němcové buses that come in as 49 often leave as 54 from Vozovna trolejbusů a minute later; everyone gets off there, so 49 and 54 are separate lines, as in the game."
+      ]
+     }
     ],
     [
      "%ostrava-bus",
@@ -167,12 +191,20 @@
     [
      "%ostrava-bus",
      "l52",
-     {}
+     {
+      "notes": [
+       "At Šilheřovice, Paseky buses that come in as 52 sometimes leave as 68; everyone gets off there, so 52 and 68 are separate lines, as in the game."
+      ]
+     }
     ],
     [
      "%ostrava-bus",
      "l54",
-     {}
+     {
+      "notes": [
+       "At sad Boženy Němcové buses that come in as 54 sometimes leave as 49 from Vozovna trolejbusů; everyone gets off there, so 54 and 49 are separate lines, as in the game."
+      ]
+     }
     ],
     [
      "%ostrava-bus",
@@ -212,7 +244,11 @@
     [
      "%ostrava-bus",
      "l64",
-     {}
+     {
+      "notes": [
+       "At Svinov, mosty buses that come in as 64 often leave as 76; everyone gets off there, so 64 and 76 are separate lines, as in the game."
+      ]
+     }
     ],
     [
      "%ostrava-bus",
@@ -224,14 +260,18 @@
      "l68",
      {
       "notes": [
-       "At Šilheřovice, Paseky 4 of 5 buses that came in as 68 went back as 52 on 20 Oct, at waits of 4 to 23 min. Not one Simutrans line: 68 to Paseky runs every 80 and 52 every 30, so the 68 buses' trips back would be 52 trips typed twice."
+       "At Šilheřovice, Paseky buses that come in as 68 often leave as 52; everyone gets off there, so 68 and 52 are separate lines, as in the game."
       ]
      }
     ],
     [
      "%ostrava-bus",
      "l76",
-     {}
+     {
+      "notes": [
+       "At Svinov, mosty buses that come in as 76 often leave as 64; everyone gets off there, so 76 and 64 are separate lines, as in the game."
+      ]
+     }
     ],
     [
      "%ostrava-bus",
@@ -246,12 +286,20 @@
     [
      "%ostrava-bus",
      "l81",
-     {}
+     {
+      "notes": [
+       "At Hranečník buses that come in as 81 often leave as 21 about 18 min later; everyone gets off there, so 81 and 21 are separate lines, as in the game."
+      ]
+     }
     ],
     [
      "%ostrava-bus",
      "l83",
-     {}
+     {
+      "notes": [
+       "From 13 Dec 83 runs on Mon (13:32 and 19:09 from Dubina, 15:40 and 21:00 from Mošnov), Tue, Thu, Fri and Sun (12:57 and 14:40) and Sat (9:04 and 9:19, 10:55 and 11:25), not on Wed. It stays every 120, as in the game: its 13:02 from Dubina stands for the 12:57 and its 14:41 from Mošnov for the 14:40; the other departures have no real bus."
+      ]
+     }
     ],
     [
      "%ostrava-bus",
@@ -294,39 +342,44 @@
    "id": "chg",
    "nav": "In the game",
    "place": "top",
-   "html": "<h2 id=\"chg\">In the game: changes for 15 Dec 2026</h2><p class=\"sub\">Every line here is built. These are the entries to type, compared with the cards you built (sheet of 2 Dec 2026). Every other card is unchanged.</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l21\"><a href=\"#l21\"><b>21</b></a><ul><li><b>Game line 21:</b> add the two 81 entries after its own (Hranečník → Řepiště, u kříže: every 20, Offset 2; Řepiště, u kříže → Hranečník: every 20, Offset 8); the 21 entries keep their values</li><li><b>Game line 81:</b> delete; its buses 7201, 7215, 7241 and 7754 move to game line 21</li><li><b>Bus in:</b> 7228 (Solaris Urbino 12 IV CNG, Garáže Hranečník) on game line 21: 9 buses for 8</li></ul></li><li id=\"chg-l22\"><a href=\"#l22\"><b>22</b></a><ul><li><b>Game line 22:</b> add the two 30 entries after its own (Hranečník → Petřvald, Březiny: every 30, Offset 9; Petřvald, Březiny → Hranečník: every 30, Offset 0); the 22 entries keep their values</li><li><b>Game line 30:</b> delete; its buses 7197 and 7774 move to game line 22</li></ul></li><li id=\"chg-l28\"><a href=\"#l28\"><b>28</b></a><ul><li><b>Hranečník → Václavovice, točna (via Václavovice, střed):</b> Offset 25 → 23 (real 16:06 → 16:04)</li><li><b>Václavovice, točna → Hranečník (via Václavovice, U Slívy):</b> Offset 8 → 6 (real 15:49 → 15:47)</li><li><b>Buses:</b> unchanged: 3</li></ul></li><li id=\"chg-l30\"><a href=\"#l30\"><b>30</b></a><ul><li><b>Game line 30:</b> delete; buses 7197, 7774 move to game line 22 (card 22)</li></ul></li><li id=\"chg-l32\"><a href=\"#l32\"><b>32</b></a><ul><li><b>Game line 32A:</b> type the 8 entries in this order, each every 60: Křižíkova → Outlet centrum via Hlučínská Offset 14; Outlet centrum → Křižíkova Offset 30 (these two as now); Křižíkova → Oderská Offset 57; Oderská → Křižíkova Offset 12; Křižíkova → Outlet centrum via Hálkova Offset 44; Outlet centrum → Křižíkova Offset 2 (32B had 1: real 16:02 → 16:03); Křižíkova → Oderská Offset 27; Oderská → Křižíkova Offset 42 (33 was every 30 at 27 and 12: now two entries each, every 60)</li><li><b>Game line 32B:</b> delete; its bus 7194 moves to 32A</li><li><b>Game line 33:</b> delete; its bus 7185 moves to 32A (see card 33)</li></ul></li><li id=\"chg-l33\"><a href=\"#l33\"><b>33</b></a><ul><li><b>Game line 33:</b> delete; bus 7185 moves to game line 32A (card 32)</li></ul></li><li id=\"chg-l34\"><a href=\"#l34\"><b>34</b></a><ul><li><b>Game line 34B:</b> values unchanged</li><li><b>Bus in:</b> 5016 (Solaris Urbino 12 IV electric, Garáže Hranečník) on 34B: 4 buses for 3</li></ul></li><li id=\"chg-l45\"><a href=\"#l45\"><b>45</b></a><ul><li><b>Terminus:</b> Vítkovice, PZ Rudná is now Vítkovice, Hobbymarket (rename the stop)</li><li><b>Stops:</b> add Vítkovice, Důl Jeremenko and the new Vítkovice, PZ Rudná (by the P3 industrial park) towards Hobbymarket, and the new PZ Rudná towards Poruba</li><li><b>Hobbymarket → Poruba, Dílny DP Ostrava:</b> Offset 3 → 1 (real :04 → :02)</li><li><b>Buses:</b> unchanged: 5</li></ul></li><li id=\"chg-l49\"><a href=\"#l49\"><b>49</b></a><ul><li><b>Game line 49A:</b> now the 54 + 49 circuit: see card 54</li><li><b>Game line 49B:</b> unchanged</li></ul></li><li id=\"chg-l50\"><a href=\"#l50\"><b>50</b></a><ul><li><b>Stops towards Porážková:</b> Petra Křičky, Náměstí Republiky, Českobratrská (instead of Ostrava-střed station)</li><li><b>Values and buses:</b> unchanged</li></ul></li><li id=\"chg-l54\"><a href=\"#l54\"><b>54</b></a><ul><li><b>Game line 54:</b> Vozovna trolejbusů → Studentské koleje: every 10 → 20, Offset 2 (real 16:03); Studentské koleje → sad Boženy Němcové: every 10 → 20, Offset 8 → 18 (real 16:09 → 16:19)</li><li><b>Game line 49A:</b> add two 54 entries before its own: Vozovna trolejbusů → Studentské koleje every 20, Offset 12 (real 16:13); Studentské koleje → sad Boženy Němcové every 20, Offset 8 (real 16:09); the 49A entries keep their values (every 20, Offset 17 and 4)</li><li><b>Buses:</b> 7881, 7911 and 7916 move from game line 54 to game line 49A (54: 4 buses; 49A: 6)</li></ul></li><li id=\"chg-l56\"><a href=\"#l56\"><b>56</b></a><ul><li><b>Game line 56B:</b> Hlučín, autobusové nádraží → Moravská Ostrava, Křižíkova: Offset 51 → 50 (real :52 → :51)</li></ul></li><li id=\"chg-l62\"><a href=\"#l62\"><b>62</b></a><ul><li><b>Stops:</b> add Vítkovice, PZ Rudná between Kunčice, Nová huť učiliště and Vítkovice, Důl Jeremenko</li><li><b>Values and buses:</b> unchanged</li></ul></li><li id=\"chg-l64\"><a href=\"#l64\"><b>64</b></a><ul><li><b>Game line 64:</b> delete; bus 5031 moves to game line 76 (card 76)</li></ul></li><li id=\"chg-l67\"><a href=\"#l67\"><b>67</b></a><ul><li><b>Stops towards Hlučín:</b> Petřkovice, náměstí → Ludgeřovice, Nádražní → Ludgeřovice, Motel TAXI → Ludgeřovice, Vrablovec, samoobsluha (Nádražní now before Motel TAXI)</li><li><b>Stops towards Křižíkova:</b> remove Ludgeřovice, Motel TAXI (Vrablovec, samoobsluha → Petřkovice, náměstí)</li><li><b>Values and buses:</b> unchanged</li></ul></li><li id=\"chg-l76\"><a href=\"#l76\"><b>76</b></a><ul><li><b>Game line 76:</b> add the two 64 entries after its own (Svinov, mosty → Klimkovice, Hýlov, Sanatoria via Klimkovice, Viola: every 60, Offset 14; Sanatoria → Svinov, mosty: every 60, Offset 46)</li><li><b>Game line 64:</b> delete; its bus 5031 moves to game line 76</li></ul></li><li id=\"chg-l81\"><a href=\"#l81\"><b>81</b></a><ul><li><b>Game line 81:</b> delete; buses 7201, 7215, 7241, 7754 move to game line 21 (card 21)</li></ul></li><li id=\"chg-l83\"><a href=\"#l83\"><b>83</b></a><ul><li><b>Dubina → Mošnov, Airport nádraží:</b> every 120 → 480, Offset 1 → 236 (real 13:02 → 12:57)</li><li><b>Mošnov, Airport nádraží → Dubina:</b> every 120 → 480, Offset 100 → 339 (real 14:41 → 14:40)</li><li><b>Buses:</b> unchanged: 1</li></ul></li><li id=\"chg-l99\"><a href=\"#l99\"><b>99</b></a><ul><li><b>Stops towards Hladnov:</b> Městská nemocnice, Náměstí Republiky, Karolina, Elektra, Stodolní, Husův sad (instead of Českobratrská, Konzervatoř)</li><li><b>Values:</b> unchanged</li><li><b>Bus in:</b> 7309 (Dekstra LE 37 CNG, Garáže Hranečník): 2 buses for 1</li></ul></li></ul>"
+   "html": "<h2 id=\"chg\">In the game: what to type (21 lines)</h2><p class=\"sub\">Compared with the save of 22 Dec 2026. 28, 33, 34, 45, 67, 99 change with the timetable of 13 Dec; line 62 is missing in the game; the others have a wrong value, a wrong stop or a bus too few. Offsets are the ones in the game: an All off entry a minute before the departure entry. Every line not named here can stay as it is; small differences are under To check.</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l27\"><a href=\"#l27\"><b>27</b></a><ul><li><b>Game line 800027K (27A), Hrabůvka, Poliklinika:</b> the departure entry (every 30, Offset 7) is All off, so nobody can get on there: stop type All off → Regular</li><li><b>Game line 800027 (27C), towards Hrabová, statek, between Tesco and Šídlovec:</b> stop out: Žižkovská (the buses call there only the other way)</li></ul></li><li id=\"chg-l28\"><a href=\"#l28\"><b>28</b></a><ul><li><b>Game line 800028, Hranečník, the round out via Václavovice, střed:</b> All off Offset 25 → 23, departure Offset 26 → 24 (real 16:06 → 16:04)</li><li><b>The same round, between Šenov, Lapačka and Šenov, křižovatka k Dolní Datyni:</b> stop out: Šenov, U Pekárny (no 28 calls there)</li><li><b>The other round and the buses:</b> unchanged (Václavovice, točna has no timetable in the game: the bus turns at once, as in reality)</li></ul></li><li id=\"chg-l32\"><a href=\"#l32\"><b>32</b></a><ul><li><b>Game lines 800032 (32A) and 800032P (32B), Přívoz, Outlet centrum:</b> the departure entries (every 60, Offset 31 and Offset 2) are All off, so nobody can get on there: stop type All off → Regular on both</li><li><b>Game line 800032P (32B), towards Outlet centrum, between Hálkova and Outlet centrum:</b> stop out: Přívoz, Hlučínská, which is in twice (only the 32A road calls there)</li></ul></li><li id=\"chg-l33\"><a href=\"#l33\"><b>33</b></a><ul><li><b>Game line 800033, bus in:</b> 7758 (Solaris Urbino 12 III, Garáže Hranečník): 2 buses for 1</li><li><b>Values:</b> unchanged</li></ul></li><li id=\"chg-l34\"><a href=\"#l34\"><b>34</b></a><ul><li><b>Game line 800034 (34B), Hlučín, autobusové nádraží:</b> All off Offset 19 → 17 (real :00 → :58)</li><li><b>Bus in:</b> 5016 (Solaris Urbino 12 IV electric, Garáže Hranečník): 4 buses for 3</li><li><b>Game line 800034B (34A):</b> unchanged</li></ul></li><li id=\"chg-l37\"><a href=\"#l37\"><b>37</b></a><ul><li><b>Game line 800037, towards Náměstí Republiky, between Bytostav and Svinov, náměstí:</b> stops out: Fibichova, Jelínkova; stop in: Svinov, Malá strana (as the other way)</li></ul></li><li id=\"chg-l40\"><a href=\"#l40\"><b>40</b></a><ul><li><b>Game line 800040G (40C), towards Plesná, Globus, between Poruba, Opavská and Globus:</b> stop in: Plesná, U Osošníku (not in the game yet: build it; 47 calls there too)</li></ul></li><li id=\"chg-l44\"><a href=\"#l44\"><b>44</b></a><ul><li><b>Game line 800044D (44C), towards Dubí, between Svinov, mosty and Dubí:</b> stop in: Svinov, PZ Dubí</li></ul></li><li id=\"chg-l45\"><a href=\"#l45\"><b>45</b></a><ul><li><b>Stop Vítkovice, PZ Rudná:</b> rename it to Vítkovice, Hobbymarket (45's terminus, same place), then build the new Vítkovice, PZ Rudná about 300 m north of it (62 calls there too)</li><li><b>Game line 800045, Hobbymarket, the departure entry:</b> Offset 4 → 2 (real :04 → :02)</li><li><b>Towards Hobbymarket:</b> stops in: Svinov, Malá strana (between Bytostav and Jelínkova), Svinov, Fibichova (between Jelínkova and U Korýtka), Důl Jeremenko and the new PZ Rudná (between Bivojova and Hobbymarket); stop out: Shopping Park (the buses call there only towards Poruba)</li><li><b>Towards Poruba:</b> stops in: the new PZ Rudná (between Hobbymarket and Bivojova), Svinov, Malá strana (between Jelínkova and Bytostav)</li><li><b>Buses:</b> unchanged: 5</li></ul></li><li id=\"chg-l46\"><a href=\"#l46\"><b>46</b></a><ul><li><b>Game line 800046 (46A), Krásné Pole:</b> All off Offset 13 → 20, departure Offset 14 → 21 (real :14 → :21)</li><li><b>Towards Polanka, between Francouzská and Jižní svahy:</b> stop in: Poruba, Kubánská (as the other way)</li><li><b>Towards Krásné Pole, between Záuliční and Krásné Pole, škola:</b> stop out: Družební (the buses call there only the other way)</li><li><b>Polanka and the buses:</b> unchanged: Offset 13 and 14, 4 buses</li></ul></li><li id=\"chg-l47\"><a href=\"#l47\"><b>47</b></a><ul><li><b>Game line 800047, towards Plesná:</b> stops in: Plesná, U Osošníku (between Spojovací and Kopaniny) and Plesná, Stavebniny (between Vlnitá and Plesenka)</li><li><b>Towards Studentská:</b> stops in: Plesná, Liščí (between Plesenka and Plesná, statek) and Plesná, U Osošníku (between Kopaniny and Spojovací)</li><li><b>Stops to build:</b> Plesná, U Osošníku and Plesná, Liščí are not in the game yet</li></ul></li><li id=\"chg-l48\"><a href=\"#l48\"><b>48</b></a><ul><li><b>Game line 800048, bus in:</b> 7878 (Solaris Urbino 18 IV CNG, Garáže Hranečník): the line needs 11 buses (every 10, a round of 110 min), the game has 10</li><li><b>Towards Poruba, between Hrabová, Tesco and Hrabůvka, Benzina:</b> stop out: Žižkovská (the buses call there only the other way)</li></ul></li><li id=\"chg-l49\"><a href=\"#l49\"><b>49</b></a><ul><li><b>Game line 800049 (49B), between sad Boženy Němcové and Bohumínská:</b> stop in: Muglinov, Keramická, on all six runs (three each way)</li><li><b>The third run out (Offset 34), between Svinov, mosty and Nová Ves, vodárna:</b> stop out: Nová Ves (no 49 calls there)</li></ul></li><li id=\"chg-l56\"><a href=\"#l56\"><b>56</b></a><ul><li><b>Game line 800056K (56A): the values of the two ends are swapped. Křižíkova (the All off entry at Plynárny):</b> Offset 10 → 28, Also at 48 → 41</li><li><b>Ludgeřovice, kostel (the All off entry at Ludgeřovice, Nádražní):</b> Offset 28 → 10, Also at 41 → 48</li></ul></li><li id=\"chg-l57\"><a href=\"#l57\"><b>57</b></a><ul><li><b>Game line 800057 (57 garáže), between Vítkovice, Mírové náměstí and Štramberská:</b> stop out: Stará Ocelárna; stops in: Kotkova, Nová ocelárna, Drátovny (Romo in the game), Lékařská fakulta (the road of 57)</li></ul></li><li id=\"chg-l62\"><a href=\"#l62\"><b>62</b></a><ul><li><b>Game line 800062:</b> the game has no line 62: build this card, one round of three timed entries, each every 480: Nová huť jižní brána Offset 309, Nová huť jižní brána Offset 361, náměstí Ostrava-Jih Offset 233; bus 7158. The stop Vítkovice, PZ Rudná is the new one (see 45)</li></ul></li><li id=\"chg-l64\"><a href=\"#l64\"><b>64</b></a><ul><li><b>Game line 800064, towards Svinov, between Na Kopci and Nad Vodárnou:</b> stop in: Klimkovice, Hýlov, V Důlkách (as the other way)</li></ul></li><li id=\"chg-l67\"><a href=\"#l67\"><b>67</b></a><ul><li><b>Game line 800067, towards Křižíkova:</b> stop out: Ludgeřovice, Motel Taxi, with the waypoints round it (straight from Vrablovec, samoobsluha to Petřkovice, náměstí)</li><li><b>Towards Hlučín:</b> stop out: the first Ludgeřovice, Motel Taxi, before Nádražní (the one after Nádražní stays)</li><li><b>Values and buses:</b> unchanged</li></ul></li><li id=\"chg-l68\"><a href=\"#l68\"><b>68</b></a><ul><li><b>Game line 800068 (68A), Šilheřovice, Ricka: it has the values of Křižíkova:</b> All off Offset 16 → 18, Also at 53, 76 → 41, 61 (with the values of the game the line needs 4 buses, with these its 3)</li></ul></li><li id=\"chg-l76\"><a href=\"#l76\"><b>76</b></a><ul><li><b>Game line 800076, towards Klimkovice, between U Cihelny and Polanka, střed:</b> stop in: Polanka, Horní Polanka</li></ul></li><li id=\"chg-l99\"><a href=\"#l99\"><b>99</b></a><ul><li><b>Game line 800099, towards Hladnov, between Městská nemocnice and Husův sad:</b> stops out: Českobratrská, Konzervatoř; stops in: Náměstí Republiky, Karolina, Elektra, Stodolní</li><li><b>Bus in:</b> 5304 (Rošero-P First FCLLI Electric, Garáže Hranečník): 2 buses for 1</li><li><b>Values:</b> unchanged</li></ul></li></ul>"
   },
   {
    "id": "tocheck",
    "nav": "To check",
    "place": "top",
-   "html": "<h2 id=\"tocheck\">To check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b><a href=\"#l83\">83</a> (airport):</b> from 13 Dec it runs on no every-workday pattern: Mon 13:32 and 19:09 out, 15:40 and 21:00 back; Tue, Thu and Fri 12:57 out, 14:40 back; Wed nothing. The card keeps the Tue/Thu/Fri pair, every 480, 1 bus. The other way: the Monday pattern (two round trips), or leave 83 out.</li></ul><p class=\"sub\">Rows that stay approximate (the real timetable is irregular there; values as built unless the card says otherwise):</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b><a href=\"#l26\">26</a>:</b> Proskovice → Dubina: every 30, Offset 25, up to 5 min off (15:31, 15:51, 16:31, 16:51).</li><li><b><a href=\"#l27\">27</a>:</b> Hrabová, statek → Proskovice (27C): typed :38, the trips leave at :35.</li><li><b><a href=\"#l28\">28</a>:</b> The circuit's legs to Václavovice via U Slívy and back via střed hit 1 of 3 slots in 15:30–17:30 (the paths alternate irregularly after 16:00).</li><li><b><a href=\"#l29\">29</a>:</b> both ways every 60, up to 3 min off.</li><li><b><a href=\"#l38\">38</a>:</b> both ways every 30, up to 7 and 9 min off. The slower option: every 40, Hranečník :24, Bartovice :25 (its own pattern 13:00–17:00), 2 buses.</li><li><b><a href=\"#l45\">45</a>:</b> Hobbymarket → Poruba, Dílny: every 20 at :02 is exact from 15:02; before it the trips are irregular (13:26, 13:49, 14:04, 14:16, 14:26, 14:46).</li><li><b><a href=\"#l52\">52</a>:</b> Šilheřovice, Paseky → Křižíkova: every 30, up to 10 min off (13:35, 14:05, 14:35, 14:55, 15:15).</li><li><b><a href=\"#l54\">54</a>:</b> The 54 + 49 circuit's 49 legs: 49 runs every 20 until 16:57; after that the slots have no trip.</li><li><b><a href=\"#l56\">56</a>:</b> 56B Hlučín, autobusové nádraží → Křižíkova at :51: the trips leave at :49 (13:49, 14:49), 15:29, 15:59.</li><li><b><a href=\"#l57\">57</a>:</b> 57 garáže: every 480 at 14:08; the evening trip is 22:13 (5 min after its slot).</li><li><b><a href=\"#l62\">62</a>:</b> every 60 at :06: two trips (14:10, 15:02), up to 4 min off.</li><li><b><a href=\"#l67\">67</a>:</b> both ways every 60, up to 15 and 10 min off (13:16, 13:56, 14:46 / 13:26, 14:06).</li><li><b><a href=\"#l76\">76</a>:</b> The 64 legs of the 76 + 64 circuit: 64 has no regular afternoon pattern (Svinov, mosty 16:05, 16:25, 17:25), up to 10 min off.</li><li><b><a href=\"#l79\">79</a>:</b> every 120, one real trip each way in the afternoon (17:40 / 17:46).</li><li><b><a href=\"#l96\">96</a>:</b> both ways every 60, up to 5 and 3 min off.</li></ul>"
+   "html": "<h2 id=\"tocheck\">To check</h2><p class=\"sub\">The game differs from the card, and both work. Nothing to type unless you want the other values:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b><a href=\"#l26\">26</a>:</b> the card runs every 30 with 2 buses, the game every 20 with 3. The timetable has 2 to 3 trips an hour, so both are close.</li><li><b><a href=\"#l34\">34</a>:</b> 34A: the bus turns at Křižíkova in 1 min (in at :00, out at :01). To give it 2 min, leave Hlučín, Bobrovníky a minute earlier: Offset 16 → 15. The buses stay the same.</li><li><b><a href=\"#l35\">35</a>:</b> from Hrabová, průmyslová zóna jih the game leaves at :10, :30, :50, the timetable's own minutes. There 35 passes Hrabůvka, Benzina 6 min after a 39; the card, 3 min later, keeps the two 9 to 11 min apart.</li><li><b><a href=\"#l44\">44</a>:</b> 44C from Svinov, Dubí: the game leaves at :46, the timetable at :45. The card has :42, spaced from the other branches.</li><li><b><a href=\"#l49\">49</a>:</b> at Poruba, Opavská the buses turn in 1 min (49A in at :44, out at :45; 49B in at :54, out at :55). To give them 2 min, leave the other end a minute earlier: Vozovna trolejbusů 17 and 18 → 16 and 17; Michálkovice 9 and 10 → 8 and 9, 49 and 50 → 48 and 49, 29 and 30 → 28 and 29. The buses stay the same.</li></ul><p class=\"sub\">Stops in the game where no trip of that direction calls. Take them out when you open the line:</p><div class=\"tw\"><table class=\"tlist\"><thead><tr><th>Game line</th><th>Card</th><th>Stop</th><th>Towards</th><th></th></tr></thead><tbody><tr><td class='mono'>800027</td><td><a href=\"#l27\">27C</a></td><td>Hrabová, Žižkovská</td><td>Hrabová, statek</td><td>on the list above</td></tr><tr><td class='mono'>800028</td><td><a href=\"#l28\">28</a></td><td>Šenov, U Pekárny</td><td>Václavovice, točna</td><td>on the list above</td></tr><tr><td class='mono'>800032P</td><td><a href=\"#l32\">32B</a></td><td>Přívoz, Hlučínská</td><td>Přívoz, Outlet centrum</td><td>on the list above</td></tr><tr><td class='mono'>800045</td><td><a href=\"#l45\">45</a></td><td>Zábřeh, Shopping Park</td><td>Vítkovice, Hobbymarket</td><td>on the list above</td></tr><tr><td class='mono'>800046</td><td><a href=\"#l46\">46A</a></td><td>Krásné Pole, Družební</td><td>Krásné Pole</td><td>on the list above</td></tr><tr><td class='mono'>800048</td><td><a href=\"#l48\">48</a></td><td>Hrabová, Žižkovská</td><td>Poruba, Opavská</td><td>on the list above</td></tr><tr><td class='mono'>800049</td><td><a href=\"#l49\">49B</a></td><td>Nová Ves</td><td>Michálkovice</td><td>on the list above</td></tr><tr><td class='mono'>800050</td><td><a href=\"#l50\">50</a></td><td>Hrabůvka, Jubilejní kolonie</td><td>Nová Bělá, Krmelínská</td><td></td></tr><tr><td class='mono'>800059K</td><td><a href=\"#l59\">59A</a></td><td>Klimkovice, Požárnická, Tylova, SPORT ARÉNA</td><td>Vítkovice, Mírové náměstí</td><td></td></tr><tr><td class='mono'>800059</td><td><a href=\"#l59\">59B</a></td><td>Klimkovice, Požárnická, Tylova, SPORT ARÉNA</td><td>Vítkovice, Mírové náměstí</td><td></td></tr><tr><td class='mono'>800061</td><td><a href=\"#l61\">61</a></td><td>Kunčice, Vratimovská</td><td>Hranečník</td><td></td></tr><tr><td class='mono'>800096</td><td><a href=\"#l96\">96</a></td><td>Hrabůvka, Jubilejní kolonie</td><td>Hrabůvka, Poliklinika</td><td></td></tr></tbody></table></div><p class=\"sub\">Small differences, nothing to type:</p><div class=\"tw\"><table class=\"tlist\"><thead><tr><th>Game line</th><th>In the game</th><th>On the card</th></tr></thead><tbody><tr><td class='mono'>800026</td><td>the third bus is 7754, which is also on 81</td><td>two buses, 7187 and 7253</td></tr><tr><td class='mono'>800034 (34B)</td><td>one bus has no number</td><td>7203</td></tr><tr><td class='mono'>800050</td><td>bus 7254, which is also on 24</td><td>7524</td></tr><tr><td class='mono'>800061</td><td>bus 7141, which is also on 59A</td><td>7196</td></tr><tr><td class='mono'>800099</td><td>bus 3505</td><td>5305</td></tr><tr><td class='mono'>800033</td><td>Přívoz, Oderská Offset 13; Oderská comes before Čistička odpadních vod on the way in</td><td>Offset 12; Oderská is the end</td></tr><tr><td class='mono'>800044P (44B)</td><td>Svinov, PZ Dubí, a Terminal stop, Offset 3, Also at 23</td><td>real :04 and :24</td></tr><tr><td class='mono'>800052</td><td>Křižíkova Offset 5</td><td>Offset 6</td></tr><tr><td class='mono'>800096</td><td>Korýtko departure Offset 5</td><td>real :06</td></tr><tr><td class='mono'>800022</td><td>no timetable at most Miloše Sýkory</td><td>Offset 27; the bus turns at once</td></tr><tr><td class='mono'>800028</td><td>no timetable at Václavovice, točna</td><td>Offsets 6 and 25; the bus turns at once</td></tr><tr><td class='mono'>800097</td><td>no timetable at Petřvald, pošta</td><td>Offset 1; the bus turns at once</td></tr><tr><td class='mono'>800099</td><td>no timetable at Městská nemocnice</td><td>Offset 2; the bus turns at once</td></tr></tbody></table></div><p class=\"sub\">Rows with an even pattern where the real timetable is irregular:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b><a href=\"#l26\">26</a>:</b> Dubina and Proskovice every 30: the trips are 10 to 50 min apart.</li><li><b><a href=\"#l27\">27</a>:</b> 27C from Hrabová, statek at :38: the trips leave at :35.</li><li><b><a href=\"#l28\">28</a>:</b> after 16:04 the trips to Václavovice leave at 16:19, 16:42 and 17:22, the slots at 16:24, 16:44 and 17:24.</li><li><b><a href=\"#l29\">29</a>:</b> every 60 both ways, up to 3 min off.</li><li><b><a href=\"#l34\">34</a>:</b> 34B from Hlučín, autobusové nádraží at :18, :38, :58: the trips leave at 14:10, 14:40, 15:10, 15:40, 16:00, 16:30.</li><li><b><a href=\"#l38\">38</a>:</b> every 30 both ways, up to 9 min off. The slower option: every 40, Hranečník :24, Bartovice :25, as it runs 13:00–17:00, with 2 buses.</li><li><b><a href=\"#l39\">39</a>:</b> 39B from Paskov, Folvark at :50: the trips leave at 14:08, 14:38, 15:28 and 16:28.</li><li><b><a href=\"#l45\">45</a>:</b> from Hobbymarket every 20 at :02 is exact from 15:02 to 16:22; before that the trips are irregular (13:26, 13:49, 14:04, 14:16, 14:26, 14:46).</li><li><b><a href=\"#l52\">52</a>:</b> from Šilheřovice, Paseky every 30, up to 10 min off (13:35, 14:05, 14:35, 14:55, 15:15).</li><li><b><a href=\"#l56\">56</a>:</b> each branch runs every hour (56A twice an hour), the trips are irregular: from Hlučín, autobusové nádraží 13:49, 14:49, 15:29, 15:59, from Darkovičky 13:00, 15:00, 15:40, from sídliště OKD 14:04, 14:24, 17:02.</li><li><b><a href=\"#l57\">57</a>:</b> 57 garáže every 480 at 14:08: the evening trip leaves at 22:13, 5 min after its slot.</li><li><b><a href=\"#l59\">59</a>:</b> each branch every 60; the trips are up to 5 min off from Vítkovice (13:03, 14:13, 15:03, 16:13) and irregular from Svinov (13:45, 14:05, 15:45, 16:45).</li><li><b><a href=\"#l64\">64</a>:</b> every 60 both ways, up to 10 min off (from Svinov 13:15, 14:15, 15:15, 16:25).</li><li><b><a href=\"#l67\">67</a>:</b> every 60 both ways, up to 15 and 10 min off (13:16, 13:56, 14:46 and 13:26, 14:06, 15:26).</li><li><b><a href=\"#l68\">68</a>:</b> 68A from Šilheřovice, Ricka: three trips every 80 min, the real ones irregular (13:48, 14:33, 15:23, 15:33, 16:13).</li><li><b><a href=\"#l78\">78</a>:</b> from Hrabová every 20 is exact until 15:43; then the trips leave at 16:13 and 17:13.</li><li><b><a href=\"#l79\">79</a>:</b> every 120; the trips leave Svinov at 13:00 and 17:40 and Dubí at 13:06 and 17:46.</li><li><b><a href=\"#l83\">83</a>:</b> every 120, with one or two real trips a day each way and none on Wed. The other way: every 480 with the 12:57 from Dubina (Offset 236) and the 14:40 from Mošnov (Offset 339).</li><li><b><a href=\"#l96\">96</a>:</b> every 60 both ways, up to 5 min off.</li></ul><p class=\"sub\"><b><a href=\"#l273\">000273</a>:</b> the timetable in force closes Mladá Boleslav, Hradec Králové and Pardubice until 14 Dec 2026 and gives no new times for them; the card uses the minutes from before the closure.</p>"
   },
   {
    "id": "net",
    "nav": "Network state",
    "place": "top",
-   "html": "<h2 id=\"net\">Network state, 15 Dec 2026</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Na Karolině (21, 25, 81, 92):</b> From 25 May 2026, until further notice: 21 and 81 via Škrobálkova, Vratimovská, Lihovarská and Šenovská streets, 25 and 92 via Frýdecká street; Důl Alexander and Hradní náměstí closed; at Hranečník 21 and 81 leave from stand 6. The 15 Dec timetables run it.</li><li><b>Klimkovice, centrum (59, 64, 76):</b> Until further notice: served at Klimkovice, výkupní závod on Lidická street (before the roundabout towards Svinov and Vítkovice, past it towards Hýlov). The timetable data still lists centrum and Požárnická; in the game the three lines run via Lidická street. Minutes unchanged.</li><li><b>Polanka, Hraničky (46, 59, 76):</b> From 13 Dec moved for good to new stops on 1. května street. Same name, same minutes: move the stop.</li><li><b>Vítkovice, PZ Rudná and Hobbymarket (45, 62):</b> From 13 Dec the old PZ Rudná (45's terminus, by the Hornbach store) is named Vítkovice, Hobbymarket, and a new Vítkovice, PZ Rudná is by the P3 industrial park.</li><li><b>Most Mládeže (45):</b> From 1 Oct 2026, until further notice: the stop towards Městský stadion is 160 m further on, on Rudná street. A stop move only.</li><li><b>Náměstí Republiky (50, 99):</b> From 13 Dec 50 runs towards Porážková via Náměstí Republiky again, and 99 towards Hladnov via Náměstí Republiky, Karolina, Elektra and Stodolní.</li><li><b>Vrablovec bridge (67):</b> Ended 20 Nov 2026: towards Křižíkova 67 runs straight from Ludgeřovice, Vrablovec to Petřkovice, náměstí again; towards Hlučín its afternoon trips call at Ludgeřovice, Nádražní before Motel TAXI.</li></ul>"
+   "html": "<h2 id=\"net\">Network state, 15 Dec 2026</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Na Karolině (21, 25, 81, 92):</b> from 25 May 2026 until further notice 21 and 81 run via Škrobálkova, Vratimovská, Lihovarská and Šenovská, 25 and 92 via Frýdecká. The cards and the game have it.</li><li><b>Klimkovice, centrum (59, 64, 76):</b> still served at Klimkovice, výkupní závod on Lidická street until further notice. The timetable, the cards and the game keep Klimkovice, centrum; the minutes are the same.</li><li><b>Polanka, Hraničky (46, 59):</b> from 13 Dec at new stops on 1. května street for good. Same name, same minutes: move the stop if you like.</li><li><b>Vítkovice, Hobbymarket and PZ Rudná (45, 62):</b> from 13 Dec the old PZ Rudná is called Hobbymarket, and a new PZ Rudná is about 300 m to the north.</li><li><b>Most Mládeže (45):</b> from 1 Oct 2026 until further notice the stop towards Městský stadion is 160 m further on.</li><li><b>Náměstí Republiky (50, 99):</b> from 13 Dec 50 calls there towards Porážková again (one stop with Ostrava střed in the game, so nothing changes), and 99 runs towards Hladnov via Náměstí Republiky, Karolina, Elektra and Stodolní.</li><li><b>Vrablovec bridge (67):</b> open again since 20 Nov 2026.</li></ul>"
+  },
+  {
+   "id": "hubs",
+   "nav": "Hranečník, sad B. Němcové",
+   "html": "<h2 id=\"hubs\">Regional lines at Hranečník and sad Boženy Němcové</h2><p class=\"sub\">Their cards are on the pages of their regions.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Hranečník:</b> 440, 441, 442, 531, 534, 535 on <a href=\"/sheet/karvinsko-orlovsko-havirovsko\">Karvinsko · Orlovsko · Havířovsko</a>; 383, 387 on <a href=\"/sheet/frydecko-tesinsko\">Frýdecko · Těšínsko</a>. City buses here: <a href=\"#l21\">21</a>, <a href=\"#l22\">22</a>, <a href=\"#l23\">23</a>, <a href=\"#l28\">28</a>, <a href=\"#l29\">29</a>, <a href=\"#l30\">30</a>, <a href=\"#l38\">38</a>, <a href=\"#l61\">61</a>, <a href=\"#l81\">81</a>, <a href=\"#l97\">97</a>.</li><li><b>Sad Boženy Němcové and Muglinovská:</b> 281, 282, 283, 290, 292 on <a href=\"/sheet/opavsko-hlucinsko\">Opavsko · Hlučínsko</a>; 543, 553 on <a href=\"/sheet/karvinsko-orlovsko-havirovsko\">Karvinsko · Orlovsko · Havířovsko</a>; 331 on <a href=\"/sheet/novojicinsko\">Novojičínsko</a>. City buses at sad Boženy Němcové: <a href=\"#l24\">24</a>, <a href=\"#l32\">32</a>, <a href=\"#l33\">33</a>, <a href=\"#l34\">34</a>, <a href=\"#l49\">49</a>, <a href=\"#l52\">52</a>, <a href=\"#l54\">54</a>, <a href=\"#l56\">56</a>, <a href=\"#l67\">67</a>, <a href=\"#l68\">68</a>.</li></ul>"
   },
   {
    "id": "switch",
    "nav": "Changing line",
-   "html": "<h2 id=\"switch\">Buses that change line</h2><p class=\"sub\">Afternoon hand-overs at a terminus: the ODIS live map of Tue 20 Oct 2026 (every DPO bus, each minute), the DPO feed's course numbers of Wed 30 Sep 2026, the 15 Dec waits. Two of three arrivals going on, by two or more buses, seen on both days: one Simutrans line.</p><div class=\"tw\"><table class=\"tlist\"><thead><tr><th>Lines</th><th>At</th><th class=\"n\">20 Oct</th><th class=\"n\">Buses</th><th class=\"n\">Courses 30 Sep</th><th class=\"n\">Wait 15 Dec</th><th>On the page</th></tr></thead><tbody><tr><td>41 → 27</td><td>Výškovice, Klášterského</td><td class='n'>8 of 8</td><td class='n'>4</td><td class='n'>1</td><td class='n'>26</td><td>in the 41 circuit (card 41)</td></tr><tr><td>49 → 54</td><td>Sad B.Němcové</td><td class='n'>11 of 12</td><td class='n'>10</td><td class='n'>5</td><td class='n'>1</td><td>one line: card 54</td></tr><tr><td>76 → 64</td><td>Svinov, mosty</td><td class='n'>4 of 5</td><td class='n'>3</td><td class='n'>2</td><td class='n'>33</td><td>one line: card 76</td></tr><tr><td>68 → 52</td><td>Šilheřovice, Paseky</td><td class='n'>4 of 5</td><td class='n'>4</td><td class='n'>1</td><td class='n'>14</td><td>apart: every 80 against every 30 (card 68)</td></tr><tr><td>30 → 22</td><td>Hranečník</td><td class='n'>7 of 9</td><td class='n'>6</td><td class='n'>1</td><td class='n'>12</td><td>one line: card 22</td></tr><tr><td>33 → 32</td><td>Křižíkova</td><td class='n'>7 of 9</td><td class='n'>3</td><td class='n'>3</td><td class='n'>16</td><td>one line: card 32</td></tr><tr><td>32 → 33</td><td>Křižíkova</td><td class='n'>7 of 10</td><td class='n'>3</td><td class='n'>3</td><td class='n'>12</td><td>one line: card 32</td></tr><tr><td>81 → 21</td><td>Hranečník</td><td class='n'>6 of 9</td><td class='n'>6</td><td class='n'>3</td><td class='n'>18</td><td>one line: card 21</td></tr><tr><td>27 → 39</td><td>Hrabová, statek</td><td class='n'>3 of 5</td><td class='n'>3</td><td class='n'>3</td><td class='n'>22</td><td>apart: not regular</td></tr><tr><td>47 → 58</td><td>Poruba, Studentská</td><td class='n'>3 of 5</td><td class='n'>3</td><td class='n'>4</td><td class='n'>4</td><td>apart: not regular</td></tr><tr><td>21 → 81</td><td>Hranečník</td><td class='n'>6 of 11</td><td class='n'>6</td><td class='n'>3</td><td class='n'>15</td><td>one line: card 21</td></tr><tr><td>39 → 27</td><td>Hrabová, statek</td><td class='n'>4 of 8</td><td class='n'>4</td><td class='n'>3</td><td class='n'>49</td><td>apart: not regular</td></tr><tr><td>68 → 52</td><td>Křižíkova</td><td class='n'>4 of 9</td><td class='n'>3</td><td class='n'>1</td><td class='n'>14</td><td>apart: every 80 against every 30 (card 68)</td></tr><tr><td>31 → 61</td><td>Výškovice</td><td class='n'>4 of 9</td><td class='n'>4</td><td class='n'>2</td><td class='n'>7</td><td>apart: not regular</td></tr><tr><td>27 → 41</td><td>Hrabůvka, Poliklinika</td><td class='n'>6 of 15</td><td class='n'>3</td><td class='n'>1</td><td class='n'>51</td><td>apart: not regular</td></tr><tr><td>56 → 34</td><td>Křižíkova</td><td class='n'>6 of 16</td><td class='n'>5</td><td class='n'>7</td><td class='n'>4</td><td>apart: not regular</td></tr><tr><td>54 → 49</td><td>Sad B.Němcové</td><td class='n'>10 of 28</td><td class='n'>9</td><td class='n'>5</td><td class='n'>11</td><td>one line: card 54</td></tr><tr><td>52 → 34</td><td>Křižíkova</td><td class='n'>4 of 11</td><td class='n'>4</td><td class='n'>1</td><td class='n'>7</td><td>apart: not regular</td></tr><tr><td>34 → 56</td><td>Hlučín, autobusové nádraží</td><td class='n'>4 of 12</td><td class='n'>4</td><td class='n'>7</td><td class='n'>29</td><td>apart: not regular</td></tr><tr><td>52 → 68</td><td>Šilheřovice, Paseky</td><td class='n'>3 of 10</td><td class='n'>3</td><td class='n'>1</td><td class='n'>47</td><td>apart: not regular</td></tr><tr><td>34 → 56</td><td>Křižíkova</td><td class='n'>5 of 17</td><td class='n'>4</td><td class='n'>7</td><td class='n'>11</td><td>apart: not regular</td></tr><tr><td>56 → 68</td><td>Křižíkova</td><td class='n'>3 of 16</td><td class='n'>3</td><td class='n'>3</td><td class='n'>1</td><td>apart: not regular</td></tr><tr><td>58 → 47</td><td>Poruba, Studentská</td><td class='n'>3 of 16</td><td class='n'>3</td><td class='n'>4</td><td class='n'>24</td><td>apart: not regular</td></tr><tr><td>34 → 68</td><td>Křižíkova</td><td class='n'>3 of 17</td><td class='n'>3</td><td class='n'>4</td><td class='n'>16</td><td>apart: not regular</td></tr></tbody></table></div>"
+   "html": "<h2 id=\"switch\">Buses that change line</h2><p class=\"sub\">Afternoon arrivals whose bus went on as the other line on Tue 20 Oct 2026. Everyone gets off at these turns, so the lines stay separate, as in the game. 32 and 33 would need a bus less as one line, but of eight timed entries. The rest of the pool at Křižíkova and Hlučín (34, 52, 56, 67, 68) changes without a pattern.</p><div class=\"tw\"><table class=\"tlist\"><thead><tr><th>Lines</th><th>At</th><th class=\"n\">Buses going on</th></tr></thead><tbody><tr><td>41 → 27</td><td>Výškovice, Klášterského</td><td class='n'>8 of 8</td></tr><tr><td>49 → 54</td><td>sad Boženy Němcové</td><td class='n'>11 of 12</td></tr><tr><td>76 → 64</td><td>Svinov, mosty</td><td class='n'>4 of 5</td></tr><tr><td>68 → 52</td><td>Šilheřovice, Paseky</td><td class='n'>4 of 5</td></tr><tr><td>30 → 22</td><td>Hranečník</td><td class='n'>7 of 9</td></tr><tr><td>33 → 32</td><td>Křižíkova</td><td class='n'>7 of 9</td></tr><tr><td>32 → 33</td><td>Křižíkova</td><td class='n'>7 of 10</td></tr><tr><td>81 → 21</td><td>Hranečník</td><td class='n'>6 of 9</td></tr><tr><td>27 → 39</td><td>Hrabová, statek</td><td class='n'>3 of 5</td></tr><tr><td>47 → 58</td><td>Poruba, Studentská</td><td class='n'>3 of 5</td></tr><tr><td>21 → 81</td><td>Hranečník</td><td class='n'>6 of 11</td></tr><tr><td>39 → 27</td><td>Hrabová, statek</td><td class='n'>4 of 8</td></tr></tbody></table></div>"
   },
   {
    "id": "leftout",
-   "nav": "Left out",
-   "html": "<h2 id=\"leftout\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>25</b> (Ostrava – Řepiště/Vratimov): no trip 13:00–19:00, 19 trips 0:20–23:14.</li><li><b>43</b> (Poruba,Opavská - Svinov,mosty): no trip 13:00–19:00, 25 trips 0:00–23:11.</li><li><b>71</b> (Ostrava - Petřvald - Ostrava - Šenov): night only, 11 trips 0:16–23:31.</li><li><b>72</b> (Mor.Ostrava,Křižíkova - Hrušov,Žižkova): no trip on a workday.</li><li><b>73</b> (Hranečník - Hrabová,PZ jih): night only, 1 trips 22:08–22:08.</li><li><b>74</b> (Hranečník - Hrabová,PZ jih): no trip 13:00–19:00, 3 trips 5:17–22:20.</li><li><b>77</b> (Výškovice - Hrabová,statek): night only, 12 trips 0:00–23:13.</li><li><b>92</b> (Sl.Ostrava,Gymnázium - Kunčice,nádraží Kunčice): no trip 13:00–19:00, 1 trips 7:24–7:24.</li><li><b>201</b> (Hlavní nádraží - Radvanice,Ludvíkova): no trip 13:00–19:00, 3 trips 4:37–5:40.</li><li><b>Stop coverage:</b> 468 stops are served by DPO buses 13:00–19:00 (trips to and from the garages left out); 466 are on a modelled Simutrans line. The rest, only on single trips outside the model hours: Heřmanice, Dolina (22 18:30 Hranečník → Heřmanice, Důl Heřmanice, 22 18:55 Heřmanice, Důl Heřmanice → Hranečník); Heřmanice, Parcelní (22 18:30 Hranečník → Heřmanice, Důl Heřmanice, 22 18:55 Heřmanice, Důl Heřmanice → Hranečník).</li><li><b>383, 387 (Transdev, at Hranečník):</b> on the Frýdecko · Těšínsko page by the plan; <b>440, 441, 442, 531, 534, 535</b>: on the Karvinsko · Orlovsko · Havířovsko page. They were cards of the old Ostrava bus sheet (built there); they are not drawn here.</li></ul>"
+   "nav": "Not here",
+   "html": "<h2 id=\"leftout\">Not on this page</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>25</b> (Ostrava – Řepiště/Vratimov): no trip 13:00–19:00, 19 trips 0:20–23:14.</li><li><b>43</b> (Poruba, Opavská - Svinov, mosty): no trip 13:00–19:00, 25 trips 0:00–23:11.</li><li><b>71</b> (Ostrava - Petřvald - Ostrava - Šenov): night only, 11 trips 0:16–23:31.</li><li><b>72</b> (Moravská Ostrava, Křižíkova - Hrušov, Žižkova): no trip on a workday.</li><li><b>73</b> (Hranečník - Hrabová, průmyslová zóna jih): night only, 1 trip 22:08.</li><li><b>74</b> (Hranečník - Hrabová, průmyslová zóna jih): no trip 13:00–19:00, 3 trips 5:17–22:20.</li><li><b>77</b> (Výškovice - Hrabová, statek): night only, 12 trips 0:00–23:13.</li><li><b>92</b> (Slezská Ostrava, Gymnázium - Kunčice, nádraží Kunčice): no trip 13:00–19:00, 1 trip 7:24.</li><li><b>201</b> (Hlavní nádraží - Radvanice, Ludvíkova): no trip 13:00–19:00, 3 trips 4:37–5:40.</li><li><b>Stop coverage:</b> DPO buses serve 468 stops 13:00–19:00 (garage trips left out); 466 are on a line of this page. The rest have single trips only: Heřmanice, Dolina (22 18:30 Hranečník → Heřmanice, Důl Heřmanice, 22 18:55 Heřmanice, Důl Heřmanice → Hranečník); Heřmanice, Parcelní (22 18:30 Hranečník → Heřmanice, Důl Heřmanice, 22 18:55 Heřmanice, Důl Heřmanice → Hranečník).</li></ul>"
   },
   {
-   "from": "ostrava-bus-vypravenost",
    "id": "pak",
-   "nav": "Pak objects"
+   "nav": "Pak objects",
+   "html": "<h2 id=\"pak\">Pak128 objects</h2>\n<p class=\"sub\">Each real type and its object in VZ-DPOstrava-bus. The cards show only the last part of the name. Length in car units (16 = one tile). The electric Urbino 12 IV is a battery bus and needs no wire. The Rošero-P First CNG uses the same object as the electric one.</p>\n<div class=\"types\"><table><thead><tr><th>Real type</th><th>Pak128 object</th><th>Object livery</th><th class=\"n\">Length</th><th class=\"n\">Buses at 16:00</th></tr></thead><tbody><tr><td>Dekstra LE 37 CNG</td><td><b class='core'>DekstraLE37</b><div class='pak'>VZ-DPOstrava-DekstraLE37-dpotyrkysova-DekstraLE37</div></td><td>turquoise (dpotyrkysova)<div class='lv'>real: 3× DPO blue with white stripe</div></td><td class='n'>8</td><td class='n'>3</td></tr><tr><td>Rošero-P First FCLLI Electric</td><td><b class='core'>RoseroFirst</b><div class='pak'>VZ-DPOstrava-RoseroFirst-dpotyrkysova-RoseroFirst</div></td><td>turquoise (dpotyrkysova)<div class='lv'>real: 2× DPO blue with white stripe</div></td><td class='n'>6</td><td class='n'>2</td></tr><tr><td>Scania UNVI Urbis 2.5 DD CNG</td><td><b class='core'>ScaniaUNVIUrbisDD</b><div class='pak'>VZ-DPOstrava-ScaniaUNVIUrbisDD-dpotyrkysova-ScaniaUNVIUrbisDD</div></td><td>turquoise (dpotyrkysova)<div class='lv'>real: 1× DPO blue with white stripe</div></td><td class='n'>8</td><td class='n'>1</td></tr><tr><td>Solaris Urbino 10 III</td><td><b class='core'>SolarisUrbino10_s3</b><div class='pak'>VZ-DPOstrava-SolarisUrbino10_s3-dpomodrozluta-SolarisUrbino10_s3</div></td><td>blue-yellow (dpomodrozluta)<div class='lv'>real: 5× DPO blue-white-yellow</div></td><td class='n'>7</td><td class='n'>5</td></tr><tr><td>Solaris Urbino 12 III</td><td><b class='core'>SolarisUrbino12_s3</b><div class='pak'>VZ-DPOstrava-SolarisUrbino12_s3-dpomodrozluta-SolarisUrbino12_s3</div></td><td>blue-yellow (dpomodrozluta)<div class='lv'>real: 17× DPO blue-white-yellow</div></td><td class='n'>8</td><td class='n'>17</td></tr><tr><td>Solaris Urbino 12 III CNG</td><td><b class='core'>SolarisUrbino12_s3_CNG · blue-yellow</b><div class='pak'>VZ-DPOstrava-SolarisUrbino12_s3_CNG-dpomodrozluta-SolarisUrbino12_s3_CNG</div><div class='pak subst'>nearest: real paint advertising wrap is shown in blue-yellow</div></td><td>blue-yellow (dpomodrozluta)<div class='lv'>real: 51× DPO blue-white-yellow, 3× advertising wrap</div></td><td class='n'>8</td><td class='n'>54</td></tr><tr><td>Solaris Urbino 12 III CNG</td><td><b class='core'>SolarisUrbino12_s3_CNG · turquoise</b><div class='pak'>VZ-DPOstrava-SolarisUrbino12_s3_CNG-dpotyrkysova-SolarisUrbino12_s3_CNG</div></td><td>turquoise (dpotyrkysova)<div class='lv'>real: 5× DPO blue with white stripe</div></td><td class='n'>8</td><td class='n'>5</td></tr><tr><td>Solaris Urbino 12 IV CNG</td><td><b class='core'>SolarisUrbino12_s4</b><div class='pak'>VZ-DPOstrava-SolarisUrbino12_s4-dpotyrkysova-SolarisUrbino12_s4</div></td><td>turquoise (dpotyrkysova)<div class='lv'>real: 41× DPO blue with white stripe</div></td><td class='n'>8</td><td class='n'>41</td></tr><tr><td>Solaris Urbino 12 IV electric</td><td><b class='core'>SolarisUrbino12_s4_electric</b><div class='pak'>VZ-DPOstrava-SolarisUrbino12_s4_electric-dpotyrkysova-SolarisUrbino12_s4_electric</div></td><td>turquoise (dpotyrkysova)<div class='lv'>real: 19× DPO blue with white stripe</div></td><td class='n'>8</td><td class='n'>19</td></tr><tr><td>Solaris Urbino 18 III</td><td><b class='core'>SolarisUrbino18_s3 · turquoise</b><div class='pak'>VZ-DPOstrava-SolarisUrbino18_s3-dpotyrkysova-SolarisUrbino18_s3 → VZ-DPOstrava-SolarisUrbino18_s3-dpotyrkysova-SolarisUrbino18_s3_2</div></td><td>turquoise (dpotyrkysova)<div class='lv'>real: 1× DPO blue with white stripe</div></td><td class='n'>8 + 6</td><td class='n'>1</td></tr><tr><td>Solaris Urbino 18 III CNG</td><td><b class='core'>SolarisUrbino18_s3_CNG</b><div class='pak'>VZ-DPOstrava-SolarisUrbino18_s3_CNG-dpomodrozluta-SolarisUrbino18_s3_CNG → VZ-DPOstrava-SolarisUrbino18_s3_CNG-dpomodrozluta-SolarisUrbino18_s3_CNG_2</div></td><td>blue-yellow (dpomodrozluta)<div class='lv'>real: 7× DPO blue-white-yellow</div></td><td class='n'>8 + 6</td><td class='n'>7</td></tr><tr><td>Solaris Urbino 18 IV CNG</td><td><b class='core'>SolarisUrbino18_s4</b><div class='pak'>VZ-DPOstrava-SolarisUrbino18_s4-dpotyrkysova-SolarisUrbino18_s4 → VZ-DPOstrava-SolarisUrbino18_s4-dpotyrkysova-SolarisUrbino18_s4_2</div></td><td>turquoise (dpotyrkysova)<div class='lv'>real: 30× DPO blue with white stripe</div></td><td class='n'>8 + 6</td><td class='n'>30</td></tr></tbody></table></div>\n\n"
   },
   {
-   "from": "ostrava-bus-vypravenost",
    "id": "fleet",
-   "nav": "Vehicle types"
+   "nav": "Vehicle types",
+   "html": "<h2 id=\"fleet\">Vehicle types</h2>\n<p class=\"sub\">Buses of each garage, with seats and standing places.</p>\n<div class=\"types\"><table><thead><tr><th>Vehicle type</th><th class=\"n\">Length</th><th>Drive</th><th class=\"n\">Seats + standing</th><th class=\"n\">Hranečník</th><th class=\"n\">Poruba</th><th class=\"n\">At 16:00</th></tr></thead><tbody><tr><td><b>Solaris Urbino 12 III / IV CNG</b></td><td class='n'>12 m</td><td>compressed natural gas</td><td class='n'>28–30 + 58–59</td><td class='n'>81</td><td class='n'>73</td><td class='n'>100</td></tr><tr><td><b>Solaris Urbino 12 III</b></td><td class='n'>12 m</td><td>diesel</td><td class='n'>34 + 62–63</td><td class='n'>31</td><td class='n'>7</td><td class='n'>17</td></tr><tr><td><b>Solaris Urbino 12 IV electric</b></td><td class='n'>12 m</td><td>battery electric</td><td class='n'>28 + 57</td><td class='n'>20</td><td class='n'>4</td><td class='n'>19</td></tr><tr><td><b>Ekova Electron 12</b></td><td class='n'>12 m</td><td>battery electric</td><td class='n'>—</td><td class='n'>0</td><td class='n'>3</td><td class='n'>0</td></tr><tr><td><b>Solaris Urbino 18 III / IV (CNG and diesel)</b></td><td class='n'>18 m</td><td>compressed natural gas; 7804–7806 diesel</td><td class='n'>40–45 + 97–127</td><td class='n'>27</td><td class='n'>37</td><td class='n'>38</td></tr><tr><td><b>Solaris Urbino 10 III</b></td><td class='n'>10 m</td><td>diesel</td><td class='n'>—</td><td class='n'>3</td><td class='n'>2</td><td class='n'>5</td></tr><tr><td><b>Dekstra LE 37 CNG (Iveco 70C14G chassis)</b></td><td class='n'>mini</td><td>compressed natural gas</td><td class='n'>16 + 17</td><td class='n'>7</td><td class='n'>0</td><td class='n'>3</td></tr><tr><td><b>Rošero-P First FCLEI CNG / FCLLI Electric</b></td><td class='n'>mini</td><td>compressed natural gas or battery electric</td><td class='n'>11–14 + 13–15</td><td class='n'>5</td><td class='n'>0</td><td class='n'>2</td></tr><tr><td><b>Scania UNVI Urbis 2.5 DD CNG</b></td><td class='n'>double-deck</td><td>compressed natural gas</td><td class='n'>69 + 0</td><td class='n'>2</td><td class='n'>0</td><td class='n'>1</td></tr></tbody></table></div>\n\n\n"
   }
  ]
 }

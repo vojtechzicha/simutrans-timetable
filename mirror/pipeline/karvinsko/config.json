@@ -1,0 +1,4864 @@
+{
+ "snapshot": "2026-10-20",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "15 Dec 2026",
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "export_label": "CIS JŘ bus export of 11 Dec 2026, timetable of Tue 15 Dec 2026",
+  "operator_ic": "45192081",
+  "extra_lics": {
+   "863365": "havirovsko",
+   "904555": "orlovsko"
+  }
+ },
+ "live": {
+  "dir": "../havirov-karvina-orlova/data/raw/2026-10-20/live",
+  "fleet": "../havirov-karvina-orlova/data/derived/fleet.json",
+  "label": "Tue 20 Oct 2026",
+  "note": "ODIS live map (mpvnet.cz): every bus with licence, line, trip number (= JDF spoj) and number plate; polled every minute 13:05–19:30 on Tue 20 Oct 2026, whole region, by the Havířov/Karviná/Orlová pipeline."
+ },
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "nám.Svobody",
+   "náměstí Svobody"
+  ],
+  [
+   "Petrovice u Karv.",
+   "Petrovice u Karviné"
+  ],
+  [
+   "sad B.Němcové",
+   "sad Boženy Němcové"
+  ],
+  [
+   "Mor.Ostrava",
+   "Moravská Ostrava"
+  ],
+  [
+   "NH hl.brána",
+   "NH hlavní brána"
+  ],
+  [
+   "Nová Ves Pramen",
+   "Nová Ves pramen"
+  ],
+  [
+   "EDĚ aut.st.",
+   "Elektrárna Dětmarovice, autobusová stanice"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "rozc.k žel.st.",
+   "rozcestí k železniční stanici"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "rest.",
+   "restaurace "
+  ],
+  [
+   "zast.",
+   "zastávka "
+  ],
+  [
+   "J.Kotase",
+   "Josefa Kotase"
+  ],
+  [
+   "H.Malířové",
+   "Heleny Malířové"
+  ],
+  [
+   "M.Pujmanové",
+   "Marie Pujmanové"
+  ],
+  [
+   "Kpt.Jasioka",
+   "Kapitána Jasioka"
+  ],
+  [
+   "Nám.Republiky",
+   "Náměstí Republiky"
+  ],
+  [
+   "Národní tř.",
+   "Národní třída"
+  ],
+  [
+   "Děl.dům",
+   "Dělnický dům"
+  ],
+  [
+   "nákup.stř.",
+   "nákupní středisko"
+  ],
+  [
+   "čerp.st.",
+   "čerpací stanice"
+  ],
+  [
+   "čist.st.",
+   "čisticí stanice"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "obch.dům",
+   "obchodní dům"
+  ],
+  [
+   "rehab.sanatorium",
+   "rehabilitační sanatorium"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka "
+  ],
+  [
+   "Pr.Suchá",
+   "Prostřední Suchá"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "2.etapa",
+   "2. etapa"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "terminus_alias": {},
+ "terminus_alias_why": "none: Podlesí, Těšínská and Podlesí, autobusové nádraží keep their own names (a bus sets down at one and leaves from the other)",
+ "pak": {
+  "repo": "~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128",
+  "package": "VZ-ODIS-bus",
+  "why": "Pak session f3, 20 Oct 2026: VZ-ODIS-bus holds the ODIS regional fleet; every regional line uses it. Transdev Slezsko's 3ČSAD white-green is 3csadbilozelena, white with the kraj logo is bilazelenykruh (the green ring of Havířovsko), and 43-1101 and 43-1112 have a bright green CNG pod (3csadbilozelenazelenybox).",
+  "types": {
+   "Crossway LE LINE 12M": "Crossway_LE_Line_12M_NP",
+   "Crossway LE CITY 12M": "Crossway_LE_City_12M",
+   "SOR CNG 12": "SOR_CNG_12",
+   "Citywide LE 12M CNG": "Citywide_LE_12M_CNG",
+   "Citywide LE 15M CNG": "Citywide_LE_15M_CNG",
+   "Citywide Suburban LE 15M CNG": "Citywide_Suburban_LE_15M_CNG",
+   "Dekstra LE 37 L CNG": "Dekstra_LE_37_CNG",
+   "SOR CNG 10,5": "SOR_CNG_10_5",
+   "Urbanway 10,5M CNG": "Urbanway_10_5M_CNG",
+   "SOR ICNG 12,3": "SOR_ICNG_12_3"
+  },
+  "paints": [
+   [
+    "schéma ODIS",
+    "odiscervenocerna"
+   ],
+   [
+    "3ČSAD, bílo-zelená",
+    "3csadbilozelena"
+   ],
+   [
+    "bílá & logo dopravy Moravskoslezského kraje",
+    "bilazelenykruh"
+   ],
+   [
+    "bílá",
+    "bila"
+   ]
+  ],
+  "special": {
+   "43-1101": "3csadbilozelenazelenybox",
+   "43-1112": "3csadbilozelenazelenybox"
+  }
+ },
+ "other_sheets": {},
+ "owner_checks": [],
+ "unmodelled": {
+  "562": "its timetable ended on 12 Dec 2026.",
+  "566": "one school trip on the day, 7:00 from Dolní Lutyně to Bohumín."
+ },
+ "network_state": [],
+ "coverage_exceptions": {},
+ "title": "Karvinsko · Orlovsko · Havířovsko",
+ "output_html": "Karvinsko - Orlovsko - Havířovsko.html",
+ "areas": [
+  {
+   "id": "havirovsko",
+   "name": "Havířovsko",
+   "prefix": "912",
+   "branch": "Transdev Slezsko pr. Havířov",
+   "depot": "provozovna Havířov",
+   "fleet": [
+    "42",
+    "43"
+   ]
+  },
+  {
+   "id": "karvinsko",
+   "name": "Karvinsko",
+   "prefix": "873",
+   "branch": "Transdev Slezsko pr. Karviná",
+   "depot": "provozovna Karviná",
+   "fleet": [
+    "52"
+   ]
+  },
+  {
+   "id": "orlovsko",
+   "name": "Orlovsko",
+   "prefix": "874",
+   "branch": "Transdev Slezsko pr. Orlová",
+   "depot": "provozovna Orlová",
+   "fleet": [
+    "51"
+   ]
+  },
+  {
+   "id": "karvina",
+   "name": "Karviná",
+   "prefix": "877",
+   "kind": "mhd",
+   "town": "Karviná",
+   "branch": "Transdev Slezsko pr. Karviná",
+   "depot": "provozovna Karviná",
+   "fleet": [
+    "50",
+    "52"
+   ]
+  },
+  {
+   "id": "orlova",
+   "name": "Orlová",
+   "prefix": "878",
+   "kind": "mhd",
+   "town": "Orlová",
+   "branch": "Transdev Slezsko pr. Orlová",
+   "depot": "provozovna Orlová",
+   "fleet": [
+    "50",
+    "51"
+   ]
+  }
+ ],
+ "towns": [
+  "Dolní Lutyně",
+  "Dětmarovice",
+  "Rychvald",
+  "Karviná",
+  "Orlová"
+ ],
+ "regular_not_diversion": {},
+ "lines": {
+  "511": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "Ring line Fryštát – Nové Město – Hranice – Mizerov – Ráj – Nové Město – Fryštát, twice an hour. Simplified: after 16:20 the real line runs once an hour.",
+   "sim": [
+    {
+     "name": "511",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        0,
+        20
+       ],
+       "lines": [
+        "511"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "16:30"
+     ]
+    }
+   ]
+  },
+  "512": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "The same ring the other way round (Nové Město – Ráj – Mizerov – Hranice), every 40 minutes. With 518 there is a bus every 20 minutes. Simplified: the real buses leave at :10, :50 and sometimes :30.",
+   "sim": [
+    {
+     "name": "512",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        10
+       ],
+       "lines": [
+        "512"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "513": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží",
+    "Karviná, Ráj, Na kopci",
+    "Karviná, Staré Město, konečná"
+   ],
+   "note": "A school-day line Fryštát – Ráj, Na kopci – Staré Město: two rounds in eight hours. Simplified: the real 15:30 from Ráj ends at Fryštát, and the 16:30 and 18:30 from Staré Město to Fryštát are on card 520.",
+   "sim": [
+    {
+     "name": "513",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Ráj, Na kopci",
+       "at": [
+        "13:48",
+        "14:58"
+       ],
+       "starts": true,
+       "lines": [
+        "513"
+       ]
+      },
+      {
+       "fr": "Karviná, Ráj, Na kopci",
+       "to": "Karviná, Staré Město, konečná",
+       "at": [
+        "14:10",
+        "15:30"
+       ],
+       "core_to": "Karviná, Fryštát, autobusové nádraží",
+       "rt": 27,
+       "lines": [
+        "513"
+       ],
+       "stops": [
+        "Karviná, Ráj, Na kopci",
+        "Karviná, Ráj, Kosmonautů",
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Fryštát, univerzita",
+        "Karviná, Nové Město, obchodní dům",
+        "Karviná, Nové Město, Osvobození",
+        "Karviná, Nové Město, úřad práce",
+        "Karviná, Nové Město, U Bažantnice",
+        "Karviná, Nové Město, gymnázium",
+        "Karviná, Nové Město, ČSAD",
+        "Karviná, Fryštát, autobusové nádraží",
+        "Karviná, Staré Město, škola",
+        "Karviná, Staré Město, střed",
+        "Karviná, Staré Město, Nové pole",
+        "Karviná, Staré Město, Olšiny rozcestí",
+        "Karviná, Staré Město, konečná"
+       ]
+      },
+      {
+       "fr": "Karviná, Staré Město, konečná",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "untimed": true,
+       "rt": 10,
+       "stops": [
+        "Karviná, Staré Město, konečná",
+        "Karviná, Fryštát, autobusové nádraží"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "513"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "514": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží",
+    "Karviná, Ráj, státní hranice",
+    "Karviná, Staré Město, konečná"
+   ],
+   "note": "Fryštát – Ráj, státní hranice every hour, one more bus in the early afternoon, and two rounds in eight hours that run through Fryštát between Staré Město and Ráj. The hourly buses Fryštát – Staré Město go on there as 520 and are on card 520. Simplified: the real 13:05 and 13:55 from Fryštát are the 13:10 and 14:10.",
+   "sim": [
+    {
+     "name": "514",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Ráj, státní hranice",
+       "at": [
+        10
+       ],
+       "lines": [
+        "514"
+       ]
+      },
+      {
+       "fr": "Karviná, Ráj, státní hranice",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        30
+       ],
+       "lines": [
+        "514"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "514 13:35",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Ráj, státní hranice",
+       "at": [
+        "13:35"
+       ],
+       "starts": true,
+       "lines": [
+        "514"
+       ]
+      },
+      {
+       "fr": "Karviná, Ráj, státní hranice",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "14:13"
+       ],
+       "starts": true,
+       "lines": [
+        "514"
+       ]
+      }
+     ],
+     "why": "The extra bus of the early afternoon.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "514 Ráj – Staré Město",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Staré Město, konečná",
+       "to": "Karviná, Ráj, státní hranice",
+       "at": [
+        "12:34",
+        "14:10"
+       ],
+       "lines": [
+        "514"
+       ]
+      },
+      {
+       "fr": "Karviná, Ráj, státní hranice",
+       "to": "Karviná, Staré Město, konečná",
+       "at": [
+        "13:10",
+        "14:43"
+       ],
+       "only": [
+        "13:10",
+        "13:22",
+        "14:43"
+       ],
+       "core_to": "Karviná, Fryštát, autobusové nádraží",
+       "rt": 28,
+       "lines": [
+        "514"
+       ],
+       "stops": [
+        "Karviná, Ráj, státní hranice",
+        "Karviná, Ráj, hostinec",
+        "Karviná, Ráj, sídliště",
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Fryštát, univerzita",
+        "Karviná, Nové Město, obchodní dům",
+        "Karviná, Nové Město, Osvobození",
+        "Karviná, Nové Město, stadion házené",
+        "Karviná, Nové Město, ČSAD",
+        "Karviná, Fryštát, autobusové nádraží",
+        "Karviná, Fryštát, Lešetínská",
+        "Karviná, Staré Město, osada",
+        "Karviná, Staré Město, škola",
+        "Karviná, Staré Město, střed",
+        "Karviná, Staré Město, Nové pole",
+        "Karviná, Staré Město, Olšiny rozcestí",
+        "Karviná, Staré Město, konečná"
+       ]
+      }
+     ],
+     "why": "The buses that run through Fryštát. The real 14:43 ends at Fryštát; the real 13:22 to Staré Město is the 13:10.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "515": {
+   "core": [
+    "Karviná, Nové Město, obchodní dům",
+    "Karviná, Staré Město, Nové pole",
+    "Karviná, Ráj, nemocnice",
+    "Karviná, Fryštát, autobusové nádraží",
+    "Karviná, Důl Darkov"
+   ],
+   "note": "Shift line of the Darkov mine and Staré Město.",
+   "sim": [
+    {
+     "name": "515",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Nové Město, obchodní dům",
+       "to": "Karviná, Staré Město, Nové pole",
+       "at": [
+        "13:05"
+       ],
+       "lines": [
+        "515"
+       ]
+      },
+      {
+       "fr": "Karviná, Staré Město, Nové pole",
+       "to": "Karviná, Ráj, nemocnice",
+       "at": [
+        "14:15"
+       ],
+       "lines": [
+        "515"
+       ]
+      },
+      {
+       "fr": "Karviná, Ráj, nemocnice",
+       "to": "Karviná, Nové Město, obchodní dům",
+       "untimed": true,
+       "rt": 5,
+       "stops": [
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Nové Město, obchodní dům"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "515"
+       ]
+      }
+     ],
+     "why": "Ráj, nemocnice is two stops from the start.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "515 Důl Darkov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Důl Darkov",
+       "at": [
+        "13:11"
+       ],
+       "lines": [
+        "515"
+       ]
+      },
+      {
+       "fr": "Karviná, Důl Darkov",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "14:10"
+       ],
+       "lines": [
+        "515"
+       ]
+      }
+     ],
+     "why": "The way out is the real 5:11.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "515 14:45",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Staré Město, Nové pole",
+       "to": "Karviná, Ráj, nemocnice",
+       "at": [
+        "14:45"
+       ],
+       "lines": [
+        "515"
+       ]
+      },
+      {
+       "fr": "Karviná, Ráj, nemocnice",
+       "to": "Karviná, Staré Město, Nové pole",
+       "untimed": true,
+       "rt": 18,
+       "stops": [
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Staré Město, Nové pole"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "515"
+       ]
+      }
+     ],
+     "why": "The second bus from Staré Město, Nové pole.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "516": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "Ring line Fryštát – Nové Město, hornická nemocnice – Hranice – Ráj – Fryštát every hour. Simplified: the real 17:10 and 18:10 are the 16:40 and 17:40.",
+   "sim": [
+    {
+     "name": "516",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        40
+       ],
+       "lines": [
+        "516"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "16:00"
+     ]
+    }
+   ]
+  },
+  "517": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží",
+    "Karviná, Darkov, lázně"
+   ],
+   "note": "Fryštát – Nové Město – Hranice – Darkov, lázně every hour. Simplified: from 17:15 the real buses leave 7 to 17 minutes later.",
+   "sim": [
+    {
+     "name": "517",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Darkov, lázně",
+       "at": [
+        8
+       ],
+       "lines": [
+        "517"
+       ]
+      },
+      {
+       "fr": "Karviná, Darkov, lázně",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        29
+       ],
+       "lines": [
+        "517"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "518": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "Ring line Fryštát – Nové Město, hornická nemocnice – Ráj – Mizerov – Hranice – Fryštát every 40 minutes, halfway between the buses of 512. Simplified: the real line has nine buses between 12:00 and 20:00, at :10 and :30.",
+   "sim": [
+    {
+     "name": "518",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        30
+       ],
+       "lines": [
+        "518"
+       ]
+      }
+     ],
+     "why": "The bus turns in three minutes.",
+     "window": [
+      "12:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "519": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "Ring line Fryštát – Ráj – Hranice – Ráj – Fryštát every hour, and one school bus at 13:42.",
+   "sim": [
+    {
+     "name": "519",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        12
+       ],
+       "lines": [
+        "519"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    },
+    {
+     "name": "519 13:42",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "13:42"
+       ],
+       "lines": [
+        "519"
+       ]
+      }
+     ],
+     "why": "The school bus.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "520": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží",
+    "Karviná, Staré Město, konečná"
+   ],
+   "note": "Fryštát – Staré Město as 514, and back as 520 on the long round Fryštát – Ráj – Mizerov – Ráj, Na kopci – Fryštát (60 minutes), every hour: one Simutrans line saves a bus. Simplified: the real 16:30 and 18:30 from Staré Město go straight to Fryštát as 513, and the real 12:42, 14:15 and 16:42 of 520 begin or end at another point of the round.",
+   "sim": [
+    {
+     "name": "514 + 520",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Karviná, Staré Město, konečná",
+       "at": [
+        10
+       ],
+       "lines": [
+        "514"
+       ],
+       "starts": true
+      },
+      {
+       "fr": "Karviná, Staré Město, konečná",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        30
+       ],
+       "core_to": "Karviná, Ráj, Na kopci",
+       "rt": 60,
+       "lines": [
+        "520"
+       ],
+       "stops": [
+        "Karviná, Staré Město, konečná",
+        "Karviná, Staré Město, Olšiny rozcestí",
+        "Karviná, Staré Město, Nové pole",
+        "Karviná, Staré Město, střed",
+        "Karviná, Staré Město, škola",
+        "Karviná, Staré Město, osada",
+        "Karviná, Fryštát, Lešetínská",
+        "Karviná, Fryštát, autobusové nádraží",
+        "Karviná, Nové Město, ČSAD",
+        "Karviná, Nové Město, stadion házené",
+        "Karviná, Nové Město, Osvobození",
+        "Karviná, Nové Město, obchodní dům",
+        "Karviná, Fryštát, univerzita",
+        "Karviná, Ráj, TESCO",
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Ráj, Kosmonautů",
+        "Karviná, Mizerov, urnový háj",
+        "Karviná, Hranice, poliklinika",
+        "Karviná, Hranice, rehabilitační sanatorium",
+        "Karviná, Mizerov, restaurace Tesarčík",
+        "Karviná, Ráj, rozhraní",
+        "Karviná, Ráj, Pod lesem",
+        "Karviná, Ráj, Ščerba",
+        "Karviná, Ráj, hřbitov",
+        "Karviná, Ráj, Na kopci",
+        "Karviná, Ráj, Kosmonautů",
+        "Karviná, Ráj, TESCO",
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Fryštát, univerzita",
+        "Karviná, Nové Město, obchodní dům",
+        "Karviná, Nové Město, Osvobození",
+        "Karviná, Nové Město, stadion házené",
+        "Karviná, Nové Město, ČSAD",
+        "Karviná, Fryštát, autobusové nádraží"
+       ]
+      }
+     ],
+     "why": "Out as 514, back as 520; the bus waits at both ends.",
+     "window": [
+      "15:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "501": {
+   "core": [
+    "Orlová, Lazy, u Kornase",
+    "Orlová, Lutyně, autobusové nádraží",
+    "Dětmarovice, Koukolná",
+    "Dětmarovice, Elektrárna Dětmarovice, autobusová stanice"
+   ],
+   "note": "Orlová, Lazy – Lutyně twice in eight hours at the real minutes, and beyond Lutyně to Dětmarovice, Koukolná and the power station. The buses between are on card 504, with the real 16:18 from Dětmarovice.",
+   "sim": [
+    {
+     "name": "501",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lazy, u Kornase",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "12:58",
+        "17:00"
+       ],
+       "lines": [
+        "501"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Orlová, Lazy, u Kornase",
+       "at": [
+        "12:30",
+        "16:30"
+       ],
+       "fill": [
+        "12:30"
+       ],
+       "starts": true,
+       "lines": [
+        "501"
+       ]
+      }
+     ],
+     "why": "The 12:30 from Lutyně goes back together with the bus from the power station.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "501 Koukolná",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Dětmarovice, Koukolná",
+       "at": [
+        "17:28"
+       ],
+       "lines": [
+        "501"
+       ]
+      },
+      {
+       "fr": "Dětmarovice, Koukolná",
+       "to": "Orlová, Lazy, u Kornase",
+       "at": [
+        "18:09"
+       ],
+       "lines": [
+        "501"
+       ]
+      },
+      {
+       "fr": "Orlová, Lazy, u Kornase",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "19:56"
+       ],
+       "only": [
+        "19:56"
+       ],
+       "lines": [
+        "501"
+       ]
+      }
+     ],
+     "why": "One bus: Lutyně – Koukolná – Lazy – Lutyně.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "501 Elektrárna",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lazy, u Kornase",
+       "to": "Dětmarovice, Elektrárna Dětmarovice, autobusová stanice",
+       "at": [
+        "11:00"
+       ],
+       "lines": [
+        "501"
+       ]
+      },
+      {
+       "fr": "Dětmarovice, Elektrárna Dětmarovice, autobusová stanice",
+       "to": "Orlová, Lazy, u Kornase",
+       "at": [
+        "12:15"
+       ],
+       "lines": [
+        "501"
+       ]
+      }
+     ],
+     "why": "The bus to the power station: 11:00 out (in the game also 19:00) and 12:15 back.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "502": {
+   "core": [
+    "Orlová, Lutyně, autobusové nádraží",
+    "Orlová, Město, náměstí",
+    "Orlová, Lutyně, pošta",
+    "Orlová, Lazy, u Kornase"
+   ],
+   "note": "Lutyně – Město, náměstí at 12:01 and back at 12:18, and two school rounds Lutyně – Mezilesí – Město – Lazy after 13:00. Simplified: in the morning the real line to Město runs every hour or so from 8:01.",
+   "sim": [
+    {
+     "name": "502",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Orlová, Město, náměstí",
+       "at": [
+        "12:01"
+       ],
+       "notvia": [
+        "Orlová, Lazy, u Kornase"
+       ],
+       "lines": [
+        "502"
+       ]
+      },
+      {
+       "fr": "Orlová, Město, náměstí",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "12:18"
+       ],
+       "starts": true,
+       "lines": [
+        "502"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "502 Lazy",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, pošta",
+       "to": "Orlová, Lazy, u Kornase",
+       "at": [
+        "13:00",
+        "13:59"
+       ],
+       "lines": [
+        "502"
+       ]
+      },
+      {
+       "fr": "Orlová, Lazy, u Kornase",
+       "to": "Orlová, Lutyně, pošta",
+       "at": [
+        "13:32",
+        "14:30"
+       ],
+       "core_to": "Orlová, Lutyně, nákupní středisko",
+       "lines": [
+        "502"
+       ]
+      }
+     ],
+     "why": "The school rounds. The real 14:30 ends at Lutyně, autobusové nádraží; here it goes on to pošta like the 13:32.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "503": {
+   "core": [
+    "Orlová, Lazy, u Kornase",
+    "Orlová, Lutyně, autobusové nádraží",
+    "Orlová, Město, Mezilesí"
+   ],
+   "note": "Lazy – Lutyně by Lazy, Důl Lazy and Poliklinika: one bus each way in eight hours. The way to Lazy is the real 4:37.",
+   "sim": [
+    {
+     "name": "503",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lazy, u Kornase",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "14:00"
+       ],
+       "lines": [
+        "503"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Orlová, Město, Mezilesí",
+       "untimed": true,
+       "rt": 7,
+       "stops": [
+        "Orlová, Lutyně, autobusové nádraží",
+        "Orlová, Město, Mezilesí"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "503"
+       ]
+      },
+      {
+       "fr": "Orlová, Město, Mezilesí",
+       "to": "Orlová, Lazy, u Kornase",
+       "at": [
+        "12:37"
+       ],
+       "lines": [
+        "503"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "504": {
+   "core": [
+    "Orlová, Lazy, u Kornase",
+    "Orlová, Lutyně, autobusové nádraží",
+    "Dětmarovice, železniční stanice"
+   ],
+   "note": "Lazy – Lutyně every two hours, and two buses in eight hours that go on to Dětmarovice. With 501 and 503 there is a bus about every hour. Simplified: the real 14:30 from Lutyně has no bus near it.",
+   "sim": [
+    {
+     "name": "504",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Orlová, Lazy, u Kornase",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        0
+       ],
+       "lines": [
+        "504"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Orlová, Lazy, u Kornase",
+       "at": [
+        93
+       ],
+       "lines": [
+        "504"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "19:40"
+     ]
+    },
+    {
+     "name": "504 Dětmarovice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lazy, u Kornase",
+       "to": "Dětmarovice, železniční stanice",
+       "at": [
+        "15:00",
+        "18:03"
+       ],
+       "lines": [
+        "504"
+       ]
+      },
+      {
+       "fr": "Dětmarovice, železniční stanice",
+       "to": "Orlová, Lazy, u Kornase",
+       "at": [
+        "16:18",
+        "19:20"
+       ],
+       "lines": [
+        "504"
+       ]
+      }
+     ],
+     "why": "To Dětmarovice, železniční stanice. 16:18 back is the real 8:18; the real 16:18 is numbered 501 and ends at Lutyně, pošta.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "505": {
+   "core": [
+    "Orlová, Lutyně, pošta",
+    "Rychvald, rozcestí",
+    "Dolní Lutyně, obecní úřad",
+    "Orlová, Lutyně, autobusové nádraží",
+    "Dolní Lutyně, Věřňovice, restaurace"
+   ],
+   "note": "Lutyně – Rychvald, rozcestí, Dolní Lutyně and Věřňovice at the real minutes, one bus for each road.",
+   "sim": [
+    {
+     "name": "505",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, pošta",
+       "to": "Rychvald, rozcestí",
+       "at": [
+        "12:48",
+        "13:45",
+        "16:21",
+        "18:23"
+       ],
+       "notvia": [
+        "Dolní Lutyně, Zbytky škola"
+       ],
+       "lines": [
+        "505"
+       ]
+      },
+      {
+       "fr": "Rychvald, rozcestí",
+       "to": "Orlová, Lutyně, pošta",
+       "at": [
+        "13:04",
+        "14:16",
+        "16:38",
+        "18:39"
+       ],
+       "starts": true,
+       "lines": [
+        "505"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "505 Dolní Lutyně",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, pošta",
+       "to": "Dolní Lutyně, obecní úřad",
+       "at": [
+        "11:25",
+        "14:38"
+       ],
+       "notvia": [
+        "Dolní Lutyně, Věřňovice, restaurace"
+       ],
+       "lines": [
+        "505"
+       ]
+      },
+      {
+       "fr": "Dolní Lutyně, obecní úřad",
+       "to": "Orlová, Lutyně, pošta",
+       "at": [
+        "12:03",
+        "15:10"
+       ],
+       "starts": true,
+       "lines": [
+        "505"
+       ]
+      }
+     ],
+     "why": "To Dolní Lutyně, obecní úřad.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "505 Věřňovice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Dolní Lutyně, Věřňovice, restaurace",
+       "at": [],
+       "knot": "Orlová, Lutyně, pošta",
+       "knot_at": [
+        "15:18",
+        "17:07"
+       ],
+       "lines": [
+        "505"
+       ]
+      },
+      {
+       "fr": "Dolní Lutyně, Věřňovice, restaurace",
+       "to": "Orlová, Lutyně, pošta",
+       "at": [
+        "15:50",
+        "17:52"
+       ],
+       "starts": true,
+       "lines": [
+        "505"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, pošta",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "untimed": true,
+       "rt": 5,
+       "stops": [
+        "Orlová, Lutyně, pošta",
+        "Orlová, Lutyně, autobusové nádraží"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "505"
+       ]
+      }
+     ],
+     "why": "To Věřňovice. The 17:07 starts at Lutyně, pošta in reality; here at the bus station, six minutes before.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "365": {
+   "title": "Frýdek-Místek – Dobrá – Horní Domaslavice – Soběšovice – Havířov",
+   "core": [
+    "Havířov, Podlesí, Těšínská",
+    "Frýdek-Místek, Místek, Anenská",
+    "Havířov, Podlesí, autobusové nádraží",
+    "Dolní Domaslavice, Vidíkov"
+   ],
+   "note": "Frýdek-Místek – Dobrá – Horní Domaslavice – Soběšovice – Havířov every 80 minutes, and a school bus to Dolní Domaslavice, Vidíkov. In reality the 11:50 and 17:50 from Frýdek-Místek run on from Havířov as 369 without a change, the 13:40 runs on from Žermanice as 366, and the 17:12 from Havířov comes in as 369. Simplified: the real buses leave Podlesí at 12:25, 14:05, 15:00, 16:45 and 17:24. The 13:11 from Žermanice to Vidíkov is on card 366.",
+   "sim": [
+    {
+     "name": "365",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, Těšínská",
+       "to": "Frýdek-Místek, Místek, Anenská",
+       "at": [
+        25
+       ],
+       "lines": [
+        "365"
+       ]
+      },
+      {
+       "fr": "Frýdek-Místek, Místek, Anenská",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        20
+       ],
+       "core_to": "Havířov, Podlesí, Těšínská",
+       "lines": [
+        "365"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "18:30"
+     ]
+    },
+    {
+     "name": "365 Vidíkov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Frýdek-Místek, Místek, Anenská",
+       "to": "Dolní Domaslavice, Vidíkov",
+       "at": [
+        "12:40"
+       ],
+       "notvia": [
+        "Havířov, Podlesí, Těšínská",
+        "Žermanice, rozcestí"
+       ],
+       "lines": [
+        "365"
+       ]
+      },
+      {
+       "fr": "Dolní Domaslavice, Vidíkov",
+       "to": "Frýdek-Místek, Místek, Anenská",
+       "at": [
+        "13:21"
+       ],
+       "starts": true,
+       "lines": [
+        "365"
+       ]
+      }
+     ],
+     "why": "The school bus.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "366": {
+   "core": [
+    "Frýdek-Místek, Místek, Anenská",
+    "Havířov, Podlesí, autobusové nádraží",
+    "Havířov, Podlesí, Těšínská",
+    "Žermanice, rozcestí",
+    "Dolní Domaslavice, Vidíkov"
+   ],
+   "note": "Frýdek-Místek – Dobrá – Lučina – Žermanice – Havířov every hour. In reality the 13:20 and 16:58 from Frýdek-Místek run on from Havířov as 369 without a change and the 18:58 as 443, and the 12:36 and 14:31 from Žermanice come in as 465 and 365. Simplified: the real buses do not keep a minute.",
+   "sim": [
+    {
+     "name": "366",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Frýdek-Místek, Místek, Anenská",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        10
+       ],
+       "core_to": "Havířov, Podlesí, Těšínská",
+       "lines": [
+        "366"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, Těšínská",
+       "to": "Frýdek-Místek, Místek, Anenská",
+       "at": [
+        20
+       ],
+       "lines": [
+        "366"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:00",
+      "19:15"
+     ]
+    },
+    {
+     "name": "366 + 365 + 465",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Frýdek-Místek, Místek, Anenská",
+       "to": "Žermanice, rozcestí",
+       "at": [
+        "12:35"
+       ],
+       "only": [
+        "12:35"
+       ],
+       "lines": [
+        "366"
+       ]
+      },
+      {
+       "fr": "Žermanice, rozcestí",
+       "to": "Dolní Domaslavice, Vidíkov",
+       "untimed": true,
+       "lines": [
+        "365"
+       ],
+       "through": true,
+       "note": "the same bus runs on as 365, passengers stay on"
+      },
+      {
+       "fr": "Dolní Domaslavice, Vidíkov",
+       "to": "Žermanice, rozcestí",
+       "at": [
+        "13:35"
+       ],
+       "lines": [
+        "465"
+       ],
+       "only": [
+        "13:35"
+       ]
+      },
+      {
+       "fr": "Žermanice, rozcestí",
+       "to": "Frýdek-Místek, Místek, Anenská",
+       "untimed": true,
+       "lines": [
+        "366"
+       ],
+       "through": true,
+       "note": "the same bus runs on as 366, passengers stay on"
+      }
+     ],
+     "why": "The bus to Vidíkov by Žermanice: 366, then 365, and back as 465 and 366. Passengers stay on at Žermanice both times.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "367": {
+   "core": [
+    "Frýdek-Místek, Místek, Anenská",
+    "Havířov, Podlesí, autobusové nádraží",
+    "Havířov, Podlesí, Těšínská"
+   ],
+   "note": "Frýdek-Místek – Sedliště – Bruzovice – Žermanice – Havířov at the real minutes. In reality the 15:40 and 18:24 from Těšínská come in from Frýdek-Místek as 369 without a change. Simplified: every bus back takes the road of the 18:24 by Bruzovice, Zámostí; the real 12:28 and 15:40 go by Žermanice, Zbytky.",
+   "sim": [
+    {
+     "name": "367",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Frýdek-Místek, Místek, Anenská",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "13:25",
+        "14:20",
+        "16:35"
+       ],
+       "lines": [
+        "367"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, Těšínská",
+       "to": "Frýdek-Místek, Místek, Anenská",
+       "at": [
+        "12:28",
+        "15:40",
+        "18:24"
+       ],
+       "stops_via": [
+        "Bruzovice, Zámostí"
+       ],
+       "lines": [
+        "367"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "368": {
+   "core": [
+    "Frýdek-Místek, Místek, Anenská",
+    "Havířov, Podlesí, autobusové nádraží",
+    "Havířov, Podlesí, Těšínská"
+   ],
+   "note": "Frýdek-Místek – Sedliště – Bruzovice – Horní Bludovice – Havířov at the real minutes. In reality the 16:35 from Těšínská comes in from Frýdek-Místek as 369 without a change.",
+   "sim": [
+    {
+     "name": "368",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Frýdek-Místek, Místek, Anenská",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "12:40",
+        "15:30"
+       ],
+       "lines": [
+        "368"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, Těšínská",
+       "to": "Frýdek-Místek, Místek, Anenská",
+       "at": [
+        "13:35",
+        "16:35"
+       ],
+       "lines": [
+        "368"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "369": {
+   "core": [
+    "Frýdek-Místek, Místek, Anenská",
+    "Havířov, Podlesí, autobusové nádraží",
+    "Havířov, Podlesí, Těšínská"
+   ],
+   "note": "Frýdek-Místek – Sedliště – Šenov – Havířov every hour. In reality the 14:45 and 17:30 from Frýdek-Místek run on from Havířov as 367 without a change, the 15:40 as 368, the 16:30 as 365 and the 18:30 as 465, and the buses back at 12:45 and 18:45 come in as 365, at 14:10 and 17:45 as 366 and at 16:40 as 465. Simplified: five of the real buses from Frýdek-Místek end at Město, železniční stanice, and the 14:25 is a school bus to Kaňovice.",
+   "sim": [
+    {
+     "name": "369",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Frýdek-Místek, Místek, Anenská",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        30
+       ],
+       "core_to": "Havířov, Město, železniční stanice",
+       "lines": [
+        "369"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, Těšínská",
+       "to": "Frýdek-Místek, Místek, Anenská",
+       "at": [
+        45
+       ],
+       "lines": [
+        "369"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "465": {
+   "core": [
+    "Havířov, Podlesí, Těšínská",
+    "Třanovice, křižovatka",
+    "Havířov, Podlesí, autobusové nádraží"
+   ],
+   "note": "Třanovice – Dolní Domaslavice – Soběšovice – Žermanice – Havířov at the real minutes. In reality the 16:06 from Třanovice runs on from Havířov as 369 without a change, the 19:24 from Těšínská comes in as 369, and the school bus of 12:29 from Dolní Domaslavice, škola runs on from Žermanice as 366. Simplified: the real 14:45 from Havířov ends at Třanovice, U Paverů, and the 12:29 is the 12:11 from Třanovice (the real 20:11). The 13:35 from Vidíkov to Žermanice is on card 366.",
+   "sim": [
+    {
+     "name": "465",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, Těšínská",
+       "to": "Třanovice, křižovatka",
+       "at": [
+        "13:40",
+        "14:45",
+        "15:30",
+        "19:24"
+       ],
+       "core_to": "Třanovice, U Paverů",
+       "lines": [
+        "465"
+       ]
+      },
+      {
+       "fr": "Třanovice, křižovatka",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "12:11",
+        "13:16",
+        "14:16",
+        "16:06"
+       ],
+       "core_to": "Havířov, Podlesí, Těšínská",
+       "lines": [
+        "465"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "440": {
+   "core": [
+    "Havířov, Šumbark, točna 2. etapa",
+    "Ostrava, Hranečník",
+    "Vratimov, Kartonážka"
+   ],
+   "note": "Havířov, Šumbark – Šenov – Ostrava, Hranečník every 30 minutes, a second road by Bartovice and Kunčice every two hours, and the shift bus to Vratimov, Kartonážka. Simplified: by Bartovice the real buses leave Šumbark at 12:45 and 16:47 and Hranečník at 13:48, 14:13, 14:28, 17:43, 18:18 and 18:58.",
+   "sim": [
+    {
+     "name": "440",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Havířov, Šumbark, točna 2. etapa",
+       "to": "Ostrava, Hranečník",
+       "at": [
+        27
+       ],
+       "stops_via": [
+        "Ostrava, Radvanice, škola"
+       ],
+       "lines": [
+        "440"
+       ]
+      },
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Havířov, Šumbark, točna 2. etapa",
+       "at": [
+        13
+       ],
+       "stops_via": [
+        "Ostrava, Radvanice, škola"
+       ],
+       "lines": [
+        "440"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    },
+    {
+     "name": "440 Bartovice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Havířov, Šumbark, točna 2. etapa",
+       "to": "Ostrava, Hranečník",
+       "at": [
+        46
+       ],
+       "via": [
+        "Ostrava, Bartovice, Pod Tratí"
+       ],
+       "lines": [
+        "440"
+       ]
+      },
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Havířov, Šumbark, točna 2. etapa",
+       "at": [
+        118
+       ],
+       "via": [
+        "Ostrava, Bartovice, Pod Tratí"
+       ],
+       "lines": [
+        "440"
+       ]
+      }
+     ],
+     "why": "By Bartovice, u Plodiny and Kunčice, NH Zářičí.",
+     "window": [
+      "12:00",
+      "18:00"
+     ]
+    },
+    {
+     "name": "440 Kartonážka",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Šumbark, točna 2. etapa",
+       "to": "Vratimov, Kartonážka",
+       "at": [
+        "13:05"
+       ],
+       "lines": [
+        "440"
+       ]
+      },
+      {
+       "fr": "Vratimov, Kartonážka",
+       "to": "Havířov, Šumbark, točna 2. etapa",
+       "at": [
+        "14:15"
+       ],
+       "lines": [
+        "440"
+       ]
+      }
+     ],
+     "why": "The shift bus.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "441": {
+   "core": [
+    "Ostrava, Hranečník",
+    "Havířov, Podlesí, autobusové nádraží"
+   ],
+   "note": "Havířov, Podlesí – Šenov – Ostrava, Hranečník every hour, and three more buses in eight hours. The buses that run on to Karviná as 583 are on card 583, and the 441 of :17 and :47 on card 442.",
+   "sim": [
+    {
+     "name": "441",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        30
+       ],
+       "lines": [
+        "441"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Hranečník",
+       "at": [
+        32
+       ],
+       "lines": [
+        "441"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:15",
+      "18:45"
+     ]
+    },
+    {
+     "name": "441 B",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "18:00",
+        "19:16",
+        "20:21"
+       ],
+       "lines": [
+        "441"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Hranečník",
+       "at": [
+        "18:40",
+        "19:48",
+        "20:53"
+       ],
+       "rt": 31,
+       "lines": [
+        "441"
+       ]
+      }
+     ],
+     "why": "The evening buses. The 20:21 also stands for the real 12:04; the buses back run between those of 441.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "442": {
+   "core": [
+    "Ostrava, Hranečník",
+    "Havířov, Podlesí, autobusové nádraží"
+   ],
+   "note": "The fast line Ostrava, Hranečník – Havířov, Podlesí, five buses an hour. Two of them go back as 441, as the real buses do; that round is one Simutrans line and saves a bus. Simplified: this is the real timetable of 14:00 to 17:30; outside those hours the real line has fewer buses.",
+   "sim": [
+    {
+     "name": "442",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        10,
+        20,
+        50
+       ],
+       "lines": [
+        "442"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Hranečník",
+       "at": [
+        21,
+        36,
+        51
+       ],
+       "lines": [
+        "442"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "17:30"
+     ]
+    },
+    {
+     "name": "442 + 441",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        5,
+        40
+       ],
+       "lines": [
+        "442"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Hranečník",
+       "at": [
+        17,
+        47
+       ],
+       "lines": [
+        "441"
+       ]
+      }
+     ],
+     "why": "Out as 442, back as 441; everyone gets off at both ends.",
+     "window": [
+      "14:30",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "443": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Ostrava, Moravská Ostrava, Náměstí Republiky"
+   ],
+   "note": "Havířov – Ostrava, Náměstí Republiky every hour, and one more round after 13:41. In reality the 19:46 from Těšínská comes in from Frýdek-Místek as 366 without a change. Simplified: the real 13:01 goes by PZ Rudná instead of Důl Jeremenko.",
+   "sim": [
+    {
+     "name": "443",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "at": [
+        1
+       ],
+       "lines": [
+        "443"
+       ]
+      },
+      {
+       "fr": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        40
+       ],
+       "lines": [
+        "443"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "443 13:41",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "at": [
+        "13:41"
+       ],
+       "lines": [
+        "443"
+       ]
+      },
+      {
+       "fr": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "14:15"
+       ],
+       "lines": [
+        "443"
+       ]
+      }
+     ],
+     "why": "The second bus of the early afternoon; back by PZ Rudná.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "444": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Ostrava, Kunčice, NH jižní brána",
+    "Ostrava, Hrabová, PZ jih"
+   ],
+   "note": "Shift line Havířov – Ostrava, Kunčice (NH) and Hrabová (industrial zone).",
+   "sim": [
+    {
+     "name": "444 NH",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Kunčice, NH jižní brána",
+       "at": [
+        "12:43"
+       ],
+       "lines": [
+        "444"
+       ]
+      },
+      {
+       "fr": "Ostrava, Kunčice, NH jižní brána",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "14:15"
+       ],
+       "lines": [
+        "444"
+       ]
+      }
+     ],
+     "why": "To Kunčice, NH jižní brána.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "444 Hrabová",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Hrabová, PZ jih",
+       "at": [
+        "12:40",
+        "12:47"
+       ],
+       "stops_via": [
+        "Ostrava, Hrabová, Žižkovská"
+       ],
+       "lines": [
+        "444"
+       ]
+      },
+      {
+       "fr": "Ostrava, Hrabová, PZ jih",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "14:17",
+        "14:40"
+       ],
+       "stops_via": [
+        "Havířov, Podlesí, Nad Terasou"
+       ],
+       "lines": [
+        "444"
+       ]
+      }
+     ],
+     "why": "To Hrabová, PZ jih. 12:40 is the real 4:40.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "445": {
+   "core": [
+    "Ostrava, Poruba, Opavská",
+    "Havířov, Podlesí, autobusové nádraží"
+   ],
+   "note": "Havířov – Ostrava, Poruba every 80 minutes. The evening bus that runs through as 448 is on card 448. Simplified: the real buses leave Podlesí at 12:57, 14:12, 15:12 and 16:47 and Poruba at 12:44, 14:14, 15:32, 16:32 and 18:10.",
+   "sim": [
+    {
+     "name": "445",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Ostrava, Poruba, Opavská",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        45
+       ],
+       "lines": [
+        "445"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Poruba, Opavská",
+       "at": [
+        45
+       ],
+       "starts": true,
+       "lines": [
+        "445"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:30",
+      "18:30"
+     ]
+    }
+   ]
+  },
+  "446": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Šenov, bytovky"
+   ],
+   "note": "School bus Havířov – Šenov, bytovky, once in eight hours each way. The way back is the real 7:10.",
+   "sim": [
+    {
+     "name": "446",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Šenov, bytovky",
+       "at": [
+        "13:40"
+       ],
+       "lines": [
+        "446"
+       ]
+      },
+      {
+       "fr": "Šenov, bytovky",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "15:10"
+       ],
+       "lines": [
+        "446"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "448": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Ostrava, Hrabůvka, Poliklinika",
+    "Ostrava, Zábřeh, AVION",
+    "Ostrava, Poruba, Opavská"
+   ],
+   "note": "Havířov – Vratimov – Ostrava, Hrabůvka every two hours, the buses by Vratimov, Kartonážka and Hrabová, and the evening bus that runs on to Poruba as 445. Simplified: the real 15:05 from Havířov and 15:55 back take the shorter road.",
+   "sim": [
+    {
+     "name": "448",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Hrabůvka, Poliklinika",
+       "at": [
+        5
+       ],
+       "notvia": [
+        "Ostrava, Zábřeh, AVION",
+        "Vratimov, Kartonážka"
+       ],
+       "lines": [
+        "448"
+       ]
+      },
+      {
+       "fr": "Ostrava, Hrabůvka, Poliklinika",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        50
+       ],
+       "notvia": [
+        "Vratimov, Kartonážka"
+       ],
+       "lines": [
+        "448"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "18:00"
+     ]
+    },
+    {
+     "name": "448 Kartonážka",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Hrabůvka, Poliklinika",
+       "at": [
+        "13:03",
+        "15:05",
+        "17:03"
+       ],
+       "via": [
+        "Vratimov, Kartonážka"
+       ],
+       "notvia": [
+        "Ostrava, Zábřeh, AVION"
+       ],
+       "lines": [
+        "448"
+       ]
+      },
+      {
+       "fr": "Ostrava, Hrabůvka, Poliklinika",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "14:00",
+        "15:55",
+        "18:05"
+       ],
+       "via": [
+        "Vratimov, Kartonážka"
+       ],
+       "lines": [
+        "448"
+       ]
+      }
+     ],
+     "why": "By Vratimov, Kartonážka and Hrabová, with the 15:05 and 15:55 between the shift buses.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "448 + 445",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Ostrava, Zábřeh, AVION",
+       "at": [
+        "18:50"
+       ],
+       "lines": [
+        "448"
+       ]
+      },
+      {
+       "fr": "Ostrava, Zábřeh, AVION",
+       "to": "Ostrava, Poruba, Opavská",
+       "untimed": true,
+       "lines": [
+        "445"
+       ],
+       "through": true,
+       "note": "the same bus runs on as 445, passengers stay on"
+      },
+      {
+       "fr": "Ostrava, Poruba, Opavská",
+       "to": "Ostrava, Zábřeh, AVION",
+       "at": [
+        "12:57"
+       ],
+       "lines": [
+        "445"
+       ],
+       "only": [
+        "20:57"
+       ]
+      },
+      {
+       "fr": "Ostrava, Zábřeh, AVION",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "untimed": true,
+       "lines": [
+        "448"
+       ],
+       "through": true,
+       "note": "the same bus runs on as 448, passengers stay on"
+      }
+     ],
+     "why": "The evening bus to Zábřeh, AVION that runs on to Poruba as 445 with its passengers, and the same way back (the real 20:57).",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "451": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Orlová, Lutyně, autobusové nádraží",
+    "Dětmarovice, Elektrárna Dětmarovice, autobusová stanice"
+   ],
+   "note": "Havířov – Orlová, Lutyně every 30 minutes, and two shift buses in eight hours to the power station in Dětmarovice. Simplified: the real 12:00, 14:00, 14:35, 16:30 and 17:30 from Havířov and 13:16 and 16:16 back go by Orlová, Město, náměstí; the real 13:08 is a fast bus with ten stops; around 17:30 the real buses also call at the Dukla industrial zone, which 452 serves.",
+   "sim": [
+    {
+     "name": "451",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        0
+       ],
+       "lines": [
+        "451"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        16
+       ],
+       "lines": [
+        "451"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    },
+    {
+     "name": "451 Elektrárna",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Dětmarovice, Elektrárna Dětmarovice, autobusová stanice",
+       "at": [
+        "13:00",
+        "14:15"
+       ],
+       "lines": [
+        "451"
+       ]
+      },
+      {
+       "fr": "Dětmarovice, Elektrárna Dětmarovice, autobusová stanice",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "14:10",
+        "15:10"
+       ],
+       "lines": [
+        "451"
+       ]
+      }
+     ],
+     "why": "To the power station.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "452": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Orlová, Lutyně, autobusové nádraží"
+   ],
+   "note": "Havířov – Prostřední Suchá – Orlová, Lutyně by the Dukla industrial zone, at the real minutes. Simplified: only the real 17:00 and 18:20 from Havířov and 16:48 back call at the zone; the others take three other roads.",
+   "sim": [
+    {
+     "name": "452",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "12:45",
+        "14:35",
+        "15:45",
+        "17:00",
+        "18:20"
+       ],
+       "fill": [
+        "15:45"
+       ],
+       "stops_via": [
+        "Havířov, Dolní Suchá, Průmyslová zóna Dukla"
+       ],
+       "lines": [
+        "452"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "13:50",
+        "14:40",
+        "15:35",
+        "16:48",
+        "19:30"
+       ],
+       "fill": [
+        "19:30"
+       ],
+       "stops_via": [
+        "Havířov, Dolní Suchá, Průmyslová zóna Dukla"
+       ],
+       "lines": [
+        "452"
+       ]
+      }
+     ],
+     "why": "15:45 from Havířov and 19:30 from Lutyně are the bus coming back.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "453": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Bohumín, Nový Bohumín, autobusová stanice",
+    "Bohumín, Pudlov, ŽD točna"
+   ],
+   "note": "Havířov – Petřvald – Rychvald – Bohumín: the shift bus to Pudlov, ŽD točna and the one to the bus station, each once in eight hours.",
+   "sim": [
+    {
+     "name": "453",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Bohumín, Nový Bohumín, autobusová stanice",
+       "at": [
+        "18:05"
+       ],
+       "notvia": [
+        "Bohumín, Pudlov, ŽD točna"
+       ],
+       "lines": [
+        "453"
+       ]
+      },
+      {
+       "fr": "Bohumín, Nový Bohumín, autobusová stanice",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "16:10"
+       ],
+       "starts": true,
+       "lines": [
+        "453"
+       ]
+      }
+     ],
+     "why": "To Nový Bohumín, autobusová stanice.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "453 Pudlov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Bohumín, Pudlov, ŽD točna",
+       "at": [
+        "12:45"
+       ],
+       "lines": [
+        "453"
+       ]
+      },
+      {
+       "fr": "Bohumín, Pudlov, ŽD točna",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "14:18"
+       ],
+       "lines": [
+        "453"
+       ]
+      }
+     ],
+     "why": "The shift bus to Pudlov.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "455": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Karviná, Důl Darkov"
+   ],
+   "note": "Shift bus Havířov – Karviná, Důl Darkov. The way out is the real 5:20.",
+   "sim": [
+    {
+     "name": "455",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Karviná, Důl Darkov",
+       "at": [
+        "13:20"
+       ],
+       "lines": [
+        "455"
+       ]
+      },
+      {
+       "fr": "Karviná, Důl Darkov",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "14:05"
+       ],
+       "lines": [
+        "455"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "457": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Stonava, Důl ČSM-Sever"
+   ],
+   "note": "Shift bus Havířov – Stonava, Důl ČSM.",
+   "sim": [
+    {
+     "name": "457",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Stonava, Důl ČSM-Sever",
+       "at": [
+        "12:38"
+       ],
+       "lines": [
+        "457"
+       ]
+      },
+      {
+       "fr": "Stonava, Důl ČSM-Sever",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "14:10"
+       ],
+       "lines": [
+        "457"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "460": {
+   "core": [
+    "Orlová, Lutyně, autobusové nádraží",
+    "Nošovice, PZ Hyundai - hlavní brána"
+   ],
+   "note": "Shift bus Orlová – Nošovice, Hyundai.",
+   "sim": [
+    {
+     "name": "460",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Nošovice, PZ Hyundai - hlavní brána",
+       "at": [
+        "12:30"
+       ],
+       "lines": [
+        "460"
+       ]
+      },
+      {
+       "fr": "Nošovice, PZ Hyundai - hlavní brána",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "14:25"
+       ],
+       "lines": [
+        "460"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "461": {
+   "core": [
+    "Havířov, Šumbark, točna 2. etapa",
+    "Nošovice, PZ Hyundai - hlavní brána",
+    "Havířov, Město, Magistrát"
+   ],
+   "note": "Shift buses Havířov – Nošovice, Hyundai: one from Šumbark, one from Magistrát by Lučina.",
+   "sim": [
+    {
+     "name": "461 Šumbark",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Šumbark, točna 2. etapa",
+       "to": "Nošovice, PZ Hyundai - hlavní brána",
+       "at": [
+        "12:37"
+       ],
+       "lines": [
+        "461"
+       ]
+      },
+      {
+       "fr": "Nošovice, PZ Hyundai - hlavní brána",
+       "to": "Havířov, Šumbark, točna 2. etapa",
+       "at": [
+        "14:22"
+       ],
+       "lines": [
+        "461"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "461 Magistrát",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Město, Magistrát",
+       "to": "Nošovice, PZ Hyundai - hlavní brána",
+       "at": [
+        "12:49"
+       ],
+       "starts": true,
+       "lines": [
+        "461"
+       ]
+      },
+      {
+       "fr": "Nošovice, PZ Hyundai - hlavní brána",
+       "to": "Havířov, Město, Magistrát",
+       "at": [
+        "14:24"
+       ],
+       "notvia": [
+        "Havířov, Šumbark, točna 2. etapa"
+       ],
+       "lines": [
+        "461"
+       ]
+      }
+     ],
+     "why": "By Horní Bludovice, Lučina and Dobrá.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "463": {
+   "core": [
+    "Horní Suchá, dvůr",
+    "Nošovice, PZ Hyundai - hlavní brána"
+   ],
+   "note": "Shift bus Horní Suchá – Havířov – Nošovice, Hyundai.",
+   "sim": [
+    {
+     "name": "463",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Horní Suchá, dvůr",
+       "to": "Nošovice, PZ Hyundai - hlavní brána",
+       "at": [
+        "12:40"
+       ],
+       "lines": [
+        "463"
+       ]
+      },
+      {
+       "fr": "Nošovice, PZ Hyundai - hlavní brána",
+       "to": "Horní Suchá, dvůr",
+       "at": [
+        "14:20"
+       ],
+       "lines": [
+        "463"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "531": {
+   "core": [
+    "Ostrava, Hranečník",
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "Karviná – Orlová – Petřvald – Ostrava, Hranečník every 30 minutes. Simplified: from 15:40 the real :40 from Hranečník and the 16:01 and 17:01 from Karviná take the fast road without Petřvald and Orlová.",
+   "sim": [
+    {
+     "name": "531",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        10
+       ],
+       "stops_via": [
+        "Petřvald, pošta"
+       ],
+       "lines": [
+        "531"
+       ]
+      },
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Ostrava, Hranečník",
+       "at": [
+        1
+       ],
+       "stops_via": [
+        "Petřvald, pošta"
+       ],
+       "lines": [
+        "531"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:00",
+      "17:00"
+     ]
+    }
+   ]
+  },
+  "532": {
+   "core": [
+    "Ostrava, Moravská Ostrava, Náměstí Republiky",
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "Karviná – Orlová – Ostrava, Náměstí Republiky every hour, and the shift buses by PZ Rudná. Simplified: from Karviná the real buses leave at :03, :20, :38 and :51.",
+   "sim": [
+    {
+     "name": "532",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        39
+       ],
+       "lines": [
+        "532"
+       ]
+      },
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "at": [
+        38
+       ],
+       "lines": [
+        "532"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "532 PZ Rudná",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "at": [
+        "12:33"
+       ],
+       "via": [
+        "Ostrava, Vítkovice, PZ Rudná"
+       ],
+       "lines": [
+        "532"
+       ]
+      },
+      {
+       "fr": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "14:09"
+       ],
+       "via": [
+        "Ostrava, Vítkovice, PZ Rudná"
+       ],
+       "lines": [
+        "532"
+       ]
+      }
+     ],
+     "why": "The shift bus by Vítkovice, PZ Rudná.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "533": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží",
+    "Havířov, Podlesí, autobusové nádraží"
+   ],
+   "note": "Karviná – Horní Suchá – Havířov every 30 minutes. Simplified: the real 13:00, 14:25, 15:40 and 16:40 from Havířov and 14:07 and 15:07 from Karviná take shorter roads.",
+   "sim": [
+    {
+     "name": "533",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        8,
+        38
+       ],
+       "lines": [
+        "533"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        5,
+        40
+       ],
+       "stops_via": [
+        "Karviná, Doly, zastávka Barbora"
+       ],
+       "lines": [
+        "533"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "534": {
+   "core": [
+    "Ostrava, Hranečník",
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "Karviná – Doubrava – Orlová – Petřvald – Ostrava, Hranečník every hour. Together with 535 there is a bus every 30 minutes; the real 534 of :25 from Hranečník are on card 535.",
+   "sim": [
+    {
+     "name": "534",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        55
+       ],
+       "lines": [
+        "534"
+       ]
+      },
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Ostrava, Hranečník",
+       "at": [
+        20
+       ],
+       "lines": [
+        "534"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "535": {
+   "core": [
+    "Ostrava, Hranečník",
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "Karviná – Doubrava – Orlová, Lutyně – Petřvald – Ostrava, Hranečník every hour, between the buses of 534, and a school pair without Petřvald. Simplified: the real 13:25, 14:25, 15:25 and 18:25 from Hranečník are numbered 534 and take its road, the 17:25 and 18:55 end at Orlová, Lutyně, and the 13:51 from Karviná goes round by Mizerov and Ráj.",
+   "sim": [
+    {
+     "name": "535",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        25
+       ],
+       "lines": [
+        "535",
+        "534"
+       ],
+       "core_to": "Orlová, Lutyně, věžáky",
+       "skip": [
+        "15:17"
+       ],
+       "rt": 71,
+       "stops": [
+        "Ostrava, Hranečník",
+        "Ostrava, Radvanice, U Káňů",
+        "Ostrava, Radvanice, LDN",
+        "Petřvald, Hedvika",
+        "Petřvald, lékárna",
+        "Petřvald, pošta",
+        "Petřvald, Pod Sokolovnou",
+        "Petřvald, Parcelace",
+        "Petřvald, Březiny",
+        "Orlová, Město, Zimný důl",
+        "Orlová, Poruba, zastávka u Dolu Fučík 5",
+        "Orlová, Poruba, restaurace Horník",
+        "Orlová, Poruba, Fojtství",
+        "Orlová, Poruba, samoobsluha",
+        "Orlová, Lutyně, věžáky",
+        "Orlová, Lutyně, pošta",
+        "Orlová, Lutyně, střed",
+        "Orlová, Lutyně, nemocnice",
+        "Orlová, Lutyně, autobusové nádraží",
+        "Orlová, Lutyně, STS",
+        "Orlová, Lutyně, Výhoda",
+        "Orlová, Město, Dvě hranice",
+        "Orlová, Město, Mezilesí",
+        "Orlová, Město, Kopaniny",
+        "Doubrava, DinoPark",
+        "Doubrava, Vrchovec",
+        "Doubrava, pekárna",
+        "Karviná, Doly, Jánská",
+        "Karviná, Doly, Sovinec",
+        "Karviná, Fryštát, hasičská zbrojnice",
+        "Karviná, Nové Město, obchodní dům",
+        "Karviná, Fryštát, univerzita",
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Ráj, Kosmonautů",
+        "Karviná, Mizerov, urnový háj",
+        "Karviná, Hranice, bazén",
+        "Karviná, Nové Město, koupaliště",
+        "Karviná, Nové Město, stadion házené",
+        "Karviná, Nové Město, ČSAD",
+        "Karviná, Fryštát, autobusové nádraží"
+       ]
+      },
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Ostrava, Hranečník",
+       "at": [
+        1
+       ],
+       "skip": [
+        "14:14"
+       ],
+       "stops_via": [
+        "Karviná, Nové Město, Osvobození"
+       ],
+       "lines": [
+        "535"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:00",
+      "18:30"
+     ]
+    },
+    {
+     "name": "535 škola",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Ostrava, Hranečník",
+       "at": [
+        "14:14"
+       ],
+       "only": [
+        "14:14"
+       ],
+       "lines": [
+        "535"
+       ]
+      },
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "15:17"
+       ],
+       "only": [
+        "15:17"
+       ],
+       "lines": [
+        "535"
+       ]
+      }
+     ],
+     "why": "The school pair without Petřvald.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "537": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží",
+    "Petrovice u Karviné, Závada, konečná",
+    "Dětmarovice, železniční stanice",
+    "Petrovice u Karviné, Dolní Marklovice, kostel",
+    "Orlová, Lutyně, věžáky"
+   ],
+   "note": "Karviná – Petrovice – Závada, Dětmarovice and Orlová, Lutyně at the real minutes: from Karviná at :37 to Závada or Dětmarovice.",
+   "sim": [
+    {
+     "name": "537",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Petrovice u Karviné, Závada, konečná",
+       "at": [
+        "12:37",
+        "13:37",
+        "15:37",
+        "18:37"
+       ],
+       "lines": [
+        "537"
+       ]
+      },
+      {
+       "fr": "Petrovice u Karviné, Závada, konečná",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "12:05",
+        "13:05",
+        "14:05",
+        "17:00"
+       ],
+       "lines": [
+        "537"
+       ]
+      }
+     ],
+     "why": "The bus turns at Závada in one minute, as the real one does. 12:05 is the real 12:10, 17:00 the real 9:00.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "537 Dětmarovice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Dětmarovice, železniční stanice",
+       "at": [
+        "14:37",
+        "17:37"
+       ],
+       "lines": [
+        "537"
+       ]
+      },
+      {
+       "fr": "Dětmarovice, železniční stanice",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "16:15",
+        "18:15"
+       ],
+       "starts": true,
+       "lines": [
+        "537"
+       ]
+      }
+     ],
+     "why": "On to Dětmarovice, železniční stanice.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "537 Lutyně",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Petrovice u Karviné, Dolní Marklovice, kostel",
+       "to": "Orlová, Lutyně, věžáky",
+       "at": [
+        "12:32"
+       ],
+       "starts": true,
+       "lines": [
+        "537"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, věžáky",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "14:55"
+       ],
+       "lines": [
+        "537"
+       ]
+      },
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Petrovice u Karviné, Dolní Marklovice, kostel",
+       "untimed": true,
+       "rt": 17,
+       "stops": [
+        "Karviná, Fryštát, autobusové nádraží",
+        "Petrovice u Karviné, Dolní Marklovice, kostel"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "537"
+       ]
+      }
+     ],
+     "why": "From Dolní Marklovice to Orlová, Lutyně, and back to Karviná.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "538": {
+   "core": [
+    "Petrovice u Karviné, Prstná, konečná",
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "Karviná – Petrovice – Prstná every hour. Simplified: the real 13:29, 16:29 and 17:29 from Karviná go by Ráj and Mizerov.",
+   "sim": [
+    {
+     "name": "538",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Petrovice u Karviné, Prstná, konečná",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        8
+       ],
+       "lines": [
+        "538"
+       ]
+      },
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Petrovice u Karviné, Prstná, konečná",
+       "at": [
+        35
+       ],
+       "stops_via": [
+        "Karviná, Nové Město, Osvobození"
+       ],
+       "rt": 25,
+       "lines": [
+        "538"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "17:30"
+     ]
+    }
+   ]
+  },
+  "540": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží",
+    "Stonava, Důl ČSM-Jih"
+   ],
+   "note": "Shift bus Karviná – Stonava, Důl ČSM-Jih.",
+   "sim": [
+    {
+     "name": "540",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Stonava, Důl ČSM-Jih",
+       "at": [
+        "12:35"
+       ],
+       "lines": [
+        "540"
+       ]
+      },
+      {
+       "fr": "Stonava, Důl ČSM-Jih",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "14:00"
+       ],
+       "lines": [
+        "540"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "541": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží",
+    "Stonava, Důl ČSM-Jih"
+   ],
+   "note": "Shift bus Karviná – Stonava, Důl ČSM-Jih by the other road. The way out is the real 5:05.",
+   "sim": [
+    {
+     "name": "541",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Stonava, Důl ČSM-Jih",
+       "at": [
+        "13:05"
+       ],
+       "lines": [
+        "541"
+       ]
+      },
+      {
+       "fr": "Stonava, Důl ČSM-Jih",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "14:15"
+       ],
+       "lines": [
+        "541"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "581": {
+   "core": [
+    "Albrechtice, sídliště",
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "Karviná – Stonava – Albrechtice, sídliště every hour.",
+   "sim": [
+    {
+     "name": "581",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Albrechtice, sídliště",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        0
+       ],
+       "lines": [
+        "581"
+       ]
+      },
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Albrechtice, sídliště",
+       "at": [
+        10
+       ],
+       "lines": [
+        "581"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "582": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží",
+    "Horní Suchá, škola",
+    "Stonava, PZKO"
+   ],
+   "note": "Karviná – Stonava – Albrechtice – Horní Suchá every hour, the shift bus by the Stonava mines and a school bus. Simplified: several real buses run a part of the road only; from 17:36 they all run between Albrechtice and Stonava, základní škola by Stonava, PZKO, where 581 and 583 also stop.",
+   "sim": [
+    {
+     "name": "582",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Horní Suchá, škola",
+       "at": [
+        40
+       ],
+       "core_to": "Albrechtice, železniční stanice",
+       "rt": 42,
+       "lines": [
+        "582"
+       ],
+       "stops": [
+        "Karviná, Fryštát, autobusové nádraží",
+        "Karviná, Nové Město, ČSAD",
+        "Karviná, Nové Město, stadion házené",
+        "Karviná, Nové Město, Osvobození",
+        "Karviná, Nové Město, obchodní dům",
+        "Karviná, Fryštát, univerzita",
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Ráj, TESCO",
+        "Karviná, Darkov, Karvinské moře",
+        "Karviná, Darkov, nadjezd",
+        "Stonava, Pindur",
+        "Stonava, Bonkov rozcestí",
+        "Stonava, Bonkov",
+        "Stonava, zdravotní středisko",
+        "Stonava, Dělnický dům",
+        "Stonava, u Böhmu",
+        "Stonava, sídliště Hořany",
+        "Stonava, Hořany",
+        "Stonava, rozcestí Albrechtice",
+        "Stonava, kaple",
+        "Albrechtice, Wawreczka",
+        "Albrechtice, železniční stanice",
+        "Stonava, sídliště Nový svět",
+        "Stonava, Nový svět u Bulače",
+        "Horní Suchá, penzijní domy",
+        "Horní Suchá, dvůr",
+        "Horní Suchá, škola"
+       ]
+      },
+      {
+       "fr": "Horní Suchá, škola",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [],
+       "knot": "Horní Suchá, dvůr",
+       "knot_at": [
+        33
+       ],
+       "core_to": "Stonava, Bonkov rozcestí",
+       "notvia": [
+        "Stonava, Mexico"
+       ],
+       "rt": 42,
+       "lines": [
+        "582"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:30",
+      "17:00"
+     ]
+    },
+    {
+     "name": "582 ČSM",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Horní Suchá, škola",
+       "at": [
+        "12:40"
+       ],
+       "via": [
+        "Stonava, Mexico"
+       ],
+       "lines": [
+        "582"
+       ],
+       "stops": [
+        "Karviná, Fryštát, autobusové nádraží",
+        "Karviná, Nové Město, ČSAD",
+        "Karviná, Nové Město, stadion házené",
+        "Karviná, Nové Město, Osvobození",
+        "Karviná, Nové Město, obchodní dům",
+        "Karviná, Fryštát, univerzita",
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Ráj, TESCO",
+        "Karviná, Darkov, Karvinské moře",
+        "Karviná, Darkov, nadjezd",
+        "Stonava, Pindur",
+        "Stonava, Bonkov rozcestí",
+        "Stonava, Bonkov",
+        "Stonava, zdravotní středisko",
+        "Stonava, Dělnický dům",
+        "Stonava, u Böhmu",
+        "Stonava, sídliště Hořany",
+        "Stonava, Důl ČSM-Jih",
+        "Stonava, Mexico",
+        "Stonava, Důl ČSM-Sever",
+        "Stonava, Hořany",
+        "Stonava, rozcestí Albrechtice",
+        "Stonava, kaple",
+        "Albrechtice, Wawreczka",
+        "Albrechtice, železniční stanice",
+        "Stonava, sídliště Nový svět",
+        "Stonava, Nový svět u Bulače",
+        "Horní Suchá, penzijní domy",
+        "Horní Suchá, dvůr",
+        "Horní Suchá, škola"
+       ]
+      },
+      {
+       "fr": "Horní Suchá, škola",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "14:00"
+       ],
+       "via": [
+        "Stonava, Mexico"
+       ],
+       "lines": [
+        "582"
+       ]
+      }
+     ],
+     "why": "The shift bus by the Stonava mines: the only service of Stonava, Mexico.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "582 škola",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Horní Suchá, škola",
+       "to": "Stonava, PZKO",
+       "at": [
+        "12:55"
+       ],
+       "lines": [
+        "582"
+       ]
+      },
+      {
+       "fr": "Stonava, PZKO",
+       "to": "Horní Suchá, škola",
+       "at": [
+        "15:21"
+       ],
+       "starts": true,
+       "lines": [
+        "582"
+       ],
+       "stops": [
+        "Stonava, PZKO",
+        "Stonava, základní škola",
+        "Stonava, U Palírny",
+        "Stonava, rozcestí Albrechtice",
+        "Stonava, kaple",
+        "Albrechtice, Wawreczka",
+        "Albrechtice, železniční stanice",
+        "Stonava, sídliště Nový svět",
+        "Stonava, Nový svět u Bulače",
+        "Horní Suchá, penzijní domy",
+        "Horní Suchá, dvůr",
+        "Horní Suchá, škola"
+       ]
+      }
+     ],
+     "why": "The school bus Horní Suchá – Stonava; the way back is the real 7:21.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "583": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží",
+    "Havířov, Město, nemocnice",
+    "Ostrava, Hranečník",
+    "Havířov, Město, železniční stanice",
+    "Havířov, Podlesí, autobusové nádraží"
+   ],
+   "note": "Karviná – Stonava – Havířov – Ostrava, Hranečník every hour: at Havířov the bus runs on between 583 and 441 without a change, both ways, and in the evening it runs to Podlesí. Simplified: the real buses run through to Ostrava from 12:21 to 17:21 only.",
+   "sim": [
+    {
+     "name": "583 + 441",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Havířov, Město, nemocnice",
+       "at": [
+        21
+       ],
+       "only": [
+        "5:21",
+        "6:21",
+        "7:21",
+        "12:21",
+        "13:21",
+        "14:21",
+        "15:21",
+        "16:21"
+       ],
+       "lines": [
+        "583"
+       ]
+      },
+      {
+       "fr": "Havířov, Město, nemocnice",
+       "to": "Ostrava, Hranečník",
+       "untimed": true,
+       "lines": [
+        "441"
+       ],
+       "through": true,
+       "note": "the same bus runs on as 441, passengers stay on"
+      },
+      {
+       "fr": "Ostrava, Hranečník",
+       "to": "Havířov, Město, železniční stanice",
+       "at": [
+        0
+       ],
+       "lines": [
+        "441"
+       ],
+       "only": [
+        "6:00",
+        "6:40",
+        "7:45",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "21:22"
+       ]
+      },
+      {
+       "fr": "Havířov, Město, železniční stanice",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "untimed": true,
+       "lines": [
+        "583"
+       ],
+       "through": true,
+       "note": "the same bus runs on as 583, passengers stay on"
+      }
+     ],
+     "why": "The through buses.",
+     "window": [
+      "12:00",
+      "17:30"
+     ]
+    },
+    {
+     "name": "583 Podlesí",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "17:30",
+        "18:30",
+        "19:30"
+       ],
+       "lines": [
+        "583"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "12:22",
+        "18:22",
+        "19:22"
+       ],
+       "lines": [
+        "583"
+       ]
+      }
+     ],
+     "why": "The evening buses to Podlesí, and the noon one back (the real 12:15).",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "543": {
+   "core": [
+    "Ostrava, hlavní nádraží",
+    "Dětmarovice, železniční stanice",
+    "Karviná, Fryštát, autobusové nádraží"
+   ],
+   "note": "Ostrava, hlavní nádraží – Rychvald – Dolní Lutyně – Dětmarovice every hour, and one bus from Karviná. Simplified: only the 13:04 and 15:04 of the real buses come back this way; the others go on to Bohumín as 546.",
+   "sim": [
+    {
+     "name": "543",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, hlavní nádraží",
+       "to": "Dětmarovice, železniční stanice",
+       "at": [
+        12
+       ],
+       "lines": [
+        "543"
+       ]
+      },
+      {
+       "fr": "Dětmarovice, železniční stanice",
+       "to": "Ostrava, hlavní nádraží",
+       "at": [
+        4
+       ],
+       "starts": true,
+       "lines": [
+        "543"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:00",
+      "16:30"
+     ]
+    },
+    {
+     "name": "543 Karviná",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Ostrava, hlavní nádraží",
+       "at": [
+        "15:26"
+       ],
+       "lines": [
+        "543"
+       ]
+      },
+      {
+       "fr": "Ostrava, hlavní nádraží",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "untimed": true,
+       "rt": 45,
+       "stops": [
+        "Ostrava, hlavní nádraží",
+        "Karviná, Fryštát, autobusové nádraží"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "543"
+       ]
+      }
+     ],
+     "why": "The 15:26 from Karviná.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "546": {
+   "core": [
+    "Karviná, Fryštát, autobusové nádraží",
+    "Bohumín, Nový Bohumín, železniční stanice",
+    "Bohumín, Pudlov, ŽD točna"
+   ],
+   "note": "Bohumín – Dolní Lutyně – Dětmarovice – Karviná every hour, and the shift bus from Pudlov. Simplified: half of the real buses only run between Bohumín and Dětmarovice, obecní úřad, and the school bus of 13:45 from Nový Bohumín, Eduarda Beneše is the 13:50; 555 serves that stop.",
+   "sim": [
+    {
+     "name": "546",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Bohumín, Nový Bohumín, železniční stanice",
+       "at": [
+        15
+       ],
+       "lines": [
+        "546"
+       ]
+      },
+      {
+       "fr": "Bohumín, Nový Bohumín, železniční stanice",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        50
+       ],
+       "notvia": [
+        "Bohumín, Pudlov, ŽD točna"
+       ],
+       "lines": [
+        "546"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "546 Pudlov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Bohumín, Pudlov, ŽD točna",
+       "at": [
+        "12:30"
+       ],
+       "lines": [
+        "546"
+       ]
+      },
+      {
+       "fr": "Bohumín, Pudlov, ŽD točna",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        "14:30"
+       ],
+       "lines": [
+        "546"
+       ]
+      }
+     ],
+     "why": "The shift bus.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "550": {
+   "core": [
+    "Orlová, Lutyně, autobusové nádraží",
+    "Ostrava, Hrabůvka, Poliklinika"
+   ],
+   "note": "Shift bus Orlová – Šenov – Vratimov – Ostrava, Hrabůvka.",
+   "sim": [
+    {
+     "name": "550",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Ostrava, Hrabůvka, Poliklinika",
+       "at": [
+        "12:42"
+       ],
+       "lines": [
+        "550"
+       ]
+      },
+      {
+       "fr": "Ostrava, Hrabůvka, Poliklinika",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "14:01"
+       ],
+       "lines": [
+        "550"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "552": {
+   "core": [
+    "Ostrava, Moravská Ostrava, Náměstí Republiky",
+    "Orlová, Lutyně, autobusové nádraží"
+   ],
+   "note": "Orlová – Petřvald – Ostrava, Náměstí Republiky at the real minutes. Simplified: the real 14:35 from Ostrava and 12:40 from Lutyně also call at PZ Rudná.",
+   "sim": [
+    {
+     "name": "552",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "12:50",
+        "13:30",
+        "14:35",
+        "15:35"
+       ],
+       "lines": [
+        "552"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "at": [
+        "12:40",
+        "13:40",
+        "14:45",
+        "17:30"
+       ],
+       "lines": [
+        "552"
+       ]
+      }
+     ],
+     "why": "17:30 is the real 9:30.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "553": {
+   "core": [
+    "Ostrava, hlavní nádraží",
+    "Karviná, Fryštát, autobusové nádraží",
+    "Orlová, Lutyně, autobusové nádraží"
+   ],
+   "note": "Ostrava, hlavní nádraží – Rychvald – Orlová – Karviná every hour, the buses that turn at Orlová, Lutyně, and the shift bus of Rychvald, Autopal. Simplified: the real 13:32 from Ostrava and 13:06 from Karviná also call at the Dětmarovice power station, and the 12:32 and 15:32 from Ostrava leave out Mizerov and Ráj.",
+   "sim": [
+    {
+     "name": "553",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, hlavní nádraží",
+       "to": "Karviná, Fryštát, autobusové nádraží",
+       "at": [
+        32
+       ],
+       "lines": [
+        "553"
+       ],
+       "stops": [
+        "Ostrava, hlavní nádraží",
+        "Ostrava, Moravská Ostrava, Muglinovská",
+        "Ostrava, Přívoz, sad Boženy Němcové",
+        "Ostrava, Muglinov, Bohumínská",
+        "Ostrava, Hrušov, Na Liščině",
+        "Ostrava, Heřmanice, Důl Heřmanice",
+        "Ostrava, Heřmanice, U Dvora",
+        "Rychvald, zámek",
+        "Rychvald, Skříšovský",
+        "Rychvald, Městský úřad",
+        "Rychvald, u závor",
+        "Rychvald, Dělnický dům",
+        "Orlová, Poruba, u rybníku",
+        "Orlová, Poruba, čisticí stanice",
+        "Orlová, Lutyně, Zátiší",
+        "Orlová, Lutyně, věžáky",
+        "Orlová, Lutyně, pošta",
+        "Orlová, Lutyně, střed",
+        "Orlová, Lutyně, nemocnice",
+        "Orlová, Lutyně, autobusové nádraží",
+        "Orlová, Lutyně, Olmovec",
+        "Dolní Lutyně, Výšina",
+        "Dětmarovice, nadjezd",
+        "Dětmarovice, Pod Skotnicí",
+        "Dětmarovice, obecní úřad",
+        "Dětmarovice, mateřská škola",
+        "Dětmarovice, Koukolná",
+        "Dětmarovice, rozcestí Závada",
+        "Karviná, Staré Město, hranice",
+        "Karviná, Staré Město, Olšiny",
+        "Karviná, Staré Město, u mostu",
+        "Karviná, Nové Město, ČSAD",
+        "Karviná, Nové Město, stadion házené",
+        "Karviná, Hranice, bazén",
+        "Karviná, Mizerov, urnový háj",
+        "Karviná, Ráj, Kosmonautů",
+        "Karviná, Ráj, nemocnice",
+        "Karviná, Fryštát, univerzita",
+        "Karviná, Nové Město, obchodní dům",
+        "Karviná, Fryštát, hasičská zbrojnice",
+        "Karviná, Fryštát, autobusové nádraží"
+       ]
+      },
+      {
+       "fr": "Karviná, Fryštát, autobusové nádraží",
+       "to": "Ostrava, hlavní nádraží",
+       "at": [
+        53
+       ],
+       "lines": [
+        "553"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:00",
+      "18:00"
+     ]
+    },
+    {
+     "name": "553 Lutyně",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, hlavní nádraží",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        2
+       ],
+       "notvia": [
+        "Karviná, Fryštát, autobusové nádraží",
+        "Rychvald, Autopal"
+       ],
+       "lines": [
+        "553"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Ostrava, hlavní nádraží",
+       "at": [
+        1
+       ],
+       "starts": true,
+       "notvia": [
+        "Rychvald, Autopal"
+       ],
+       "lines": [
+        "553"
+       ]
+      }
+     ],
+     "why": "The buses that turn at Lutyně; the real ones leave Ostrava at 14:52, 15:52, 17:02, 18:02 and 19:02.",
+     "window": [
+      "14:00",
+      "19:30"
+     ]
+    },
+    {
+     "name": "553 Autopal",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Ostrava, hlavní nádraží",
+       "at": [
+        "13:17"
+       ],
+       "via": [
+        "Rychvald, Autopal"
+       ],
+       "starts": true,
+       "lines": [
+        "553"
+       ]
+      },
+      {
+       "fr": "Ostrava, hlavní nádraží",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "14:00"
+       ],
+       "via": [
+        "Rychvald, Autopal"
+       ],
+       "notvia": [
+        "Karviná, Fryštát, autobusové nádraží"
+       ],
+       "lines": [
+        "553"
+       ]
+      }
+     ],
+     "why": "The shift bus: the only service of Rychvald, Autopal. The real way back leaves at 13:59.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "554": {
+   "core": [
+    "Orlová, Lutyně, autobusové nádraží",
+    "Ostrava, Kunčice, NH jižní brána"
+   ],
+   "note": "Shift bus Orlová – Petřvald – Ostrava, Kunčice (NH).",
+   "sim": [
+    {
+     "name": "554",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Ostrava, Kunčice, NH jižní brána",
+       "at": [
+        "12:35"
+       ],
+       "lines": [
+        "554"
+       ]
+      },
+      {
+       "fr": "Ostrava, Kunčice, NH jižní brána",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "14:20"
+       ],
+       "lines": [
+        "554"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "555": {
+   "core": [
+    "Bohumín, Starý Bohumín, náměstí Svobody",
+    "Ostrava, Moravská Ostrava, Náměstí Republiky"
+   ],
+   "note": "Starý Bohumín – Nový Bohumín – Ostrava, Náměstí Republiky twice an hour, in turn on two roads through Nový Bohumín: by Okružní and by Mírová. Each road is a Simutrans line. The buses to Orlová wait for it at Nový Bohumín, but no bus runs through.",
+   "sim": [
+    {
+     "name": "555",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Bohumín, Starý Bohumín, náměstí Svobody",
+       "to": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "at": [
+        28
+       ],
+       "via": [
+        "Bohumín, Nový Bohumín, Okružní"
+       ],
+       "lines": [
+        "555"
+       ]
+      },
+      {
+       "fr": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "to": "Bohumín, Starý Bohumín, náměstí Svobody",
+       "at": [
+        20
+       ],
+       "via": [
+        "Bohumín, Nový Bohumín, Okružní"
+       ],
+       "lines": [
+        "555"
+       ]
+      }
+     ],
+     "why": "By Pudlov, Rybena and Okružní.",
+     "window": [
+      "14:00",
+      "18:30"
+     ]
+    },
+    {
+     "name": "555 Mírová",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Bohumín, Starý Bohumín, náměstí Svobody",
+       "to": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "at": [
+        0
+       ],
+       "via": [
+        "Bohumín, Nový Bohumín, Mírová"
+       ],
+       "lines": [
+        "555"
+       ]
+      },
+      {
+       "fr": "Ostrava, Moravská Ostrava, Náměstí Republiky",
+       "to": "Bohumín, Starý Bohumín, náměstí Svobody",
+       "at": [
+        50
+       ],
+       "via": [
+        "Bohumín, Nový Bohumín, Mírová"
+       ],
+       "lines": [
+        "555"
+       ]
+      }
+     ],
+     "why": "By Mírová.",
+     "window": [
+      "14:30",
+      "18:30"
+     ]
+    }
+   ]
+  },
+  "557": {
+   "core": [
+    "Orlová, Lutyně, autobusové nádraží",
+    "Bohumín, Nový Bohumín, železniční stanice"
+   ],
+   "note": "Orlová – Rychvald – Bohumín every 80 minutes. Simplified: the real buses leave Lutyně at 12:57, 14:40 and 15:42 and Nový Bohumín at 13:14 (from Eduarda Beneše), 14:18, 14:58 and 19:14.",
+   "sim": [
+    {
+     "name": "557",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Bohumín, Nový Bohumín, železniční stanice",
+       "at": [
+        3
+       ],
+       "lines": [
+        "557"
+       ]
+      },
+      {
+       "fr": "Bohumín, Nový Bohumín, železniční stanice",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        46
+       ],
+       "lines": [
+        "557"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "19:40"
+     ]
+    }
+   ]
+  },
+  "558": {
+   "core": [
+    "Orlová, Lutyně, autobusové nádraží",
+    "Bohumín, Nový Bohumín, železniční stanice",
+    "Bohumín, Pudlov, střed"
+   ],
+   "note": "Orlová – Petřvald – Rychvald – Bohumín every hour, and the bus from Pudlov. Simplified: from Bohumín the real buses leave at :16, and at 12:04, 13:44 and 15:50.",
+   "sim": [
+    {
+     "name": "558",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Bohumín, Nový Bohumín, železniční stanice",
+       "at": [
+        2
+       ],
+       "lines": [
+        "558"
+       ]
+      },
+      {
+       "fr": "Bohumín, Nový Bohumín, železniční stanice",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        16
+       ],
+       "notvia": [
+        "Bohumín, Pudlov, střed"
+       ],
+       "lines": [
+        "558"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:30"
+     ]
+    },
+    {
+     "name": "558 Pudlov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Bohumín, Pudlov, střed",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "14:40"
+       ],
+       "lines": [
+        "558"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Bohumín, Pudlov, střed",
+       "untimed": true,
+       "rt": 35,
+       "stops": [
+        "Orlová, Lutyně, autobusové nádraží",
+        "Bohumín, Pudlov, střed"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "558"
+       ]
+      }
+     ],
+     "why": "The 14:40 from Pudlov, střed.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "559": {
+   "core": [
+    "Orlová, Lutyně, autobusové nádraží",
+    "Bohumín, Nový Bohumín, autobusová stanice"
+   ],
+   "note": "Orlová – Dolní Lutyně – Bohumín, Skřečoň every hour, and the shift bus of Nový Bohumín, Kovošrot. Simplified: the real line has five buses to Bohumín and nine back between 12:00 and 20:00, at no fixed minute.",
+   "sim": [
+    {
+     "name": "559",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Bohumín, Nový Bohumín, autobusová stanice",
+       "at": [
+        15
+       ],
+       "notvia": [
+        "Bohumín, Nový Bohumín, Kovošrot"
+       ],
+       "lines": [
+        "559"
+       ]
+      },
+      {
+       "fr": "Bohumín, Nový Bohumín, autobusová stanice",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        50
+       ],
+       "notvia": [
+        "Bohumín, Nový Bohumín, Kovošrot"
+       ],
+       "lines": [
+        "559"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "559 Kovošrot",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Bohumín, Nový Bohumín, autobusová stanice",
+       "at": [
+        "13:00"
+       ],
+       "via": [
+        "Bohumín, Nový Bohumín, Kovošrot"
+       ],
+       "lines": [
+        "559"
+       ]
+      },
+      {
+       "fr": "Bohumín, Nový Bohumín, autobusová stanice",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "14:30"
+       ],
+       "via": [
+        "Bohumín, Nový Bohumín, Kovošrot"
+       ],
+       "lines": [
+        "559"
+       ]
+      }
+     ],
+     "why": "The shift bus.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "560": {
+   "core": [
+    "Orlová, Lutyně, autobusové nádraží",
+    "Bohumín, Nový Bohumín, autobusová stanice",
+    "Dětmarovice, Elektrárna Dětmarovice, autobusová stanice"
+   ],
+   "note": "Orlová – Dolní Lutyně, Borek – Bohumín every hour, and the shift bus to the Dětmarovice power station. Simplified: the real line has five buses each way between 12:00 and 20:00.",
+   "sim": [
+    {
+     "name": "560",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Bohumín, Nový Bohumín, autobusová stanice",
+       "at": [
+        40
+       ],
+       "lines": [
+        "560"
+       ]
+      },
+      {
+       "fr": "Bohumín, Nový Bohumín, autobusová stanice",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        10
+       ],
+       "lines": [
+        "560"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:30",
+      "18:00"
+     ]
+    },
+    {
+     "name": "560 Elektrárna",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Bohumín, Nový Bohumín, autobusová stanice",
+       "to": "Dětmarovice, Elektrárna Dětmarovice, autobusová stanice",
+       "at": [
+        "13:30"
+       ],
+       "lines": [
+        "560"
+       ]
+      },
+      {
+       "fr": "Dětmarovice, Elektrárna Dětmarovice, autobusová stanice",
+       "to": "Bohumín, Nový Bohumín, autobusová stanice",
+       "at": [
+        "14:12"
+       ],
+       "lines": [
+        "560"
+       ]
+      }
+     ],
+     "why": "The shift bus; the way out is the real 5:30.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "563": {
+   "core": [
+    "Dolní Lutyně, Věřňovice, restaurace",
+    "Orlová, Lutyně, autobusové nádraží",
+    "Stonava, Důl ČSM-Jih"
+   ],
+   "note": "Shift bus Věřňovice – Orlová – Stonava, Důl ČSM-Jih: 564 to Lutyně and 563 from there without a change; the same way back.",
+   "sim": [
+    {
+     "name": "564 + 563",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Dolní Lutyně, Věřňovice, restaurace",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "12:25"
+       ],
+       "lines": [
+        "564"
+       ],
+       "only": [
+        "12:25"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Stonava, Důl ČSM-Jih",
+       "untimed": true,
+       "lines": [
+        "563"
+       ],
+       "through": true,
+       "note": "the same bus runs on as 563, passengers stay on"
+      },
+      {
+       "fr": "Stonava, Důl ČSM-Jih",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "14:07"
+       ],
+       "lines": [
+        "563"
+       ]
+      },
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Dolní Lutyně, Věřňovice, restaurace",
+       "untimed": true,
+       "lines": [
+        "564"
+       ],
+       "through": true,
+       "note": "the same bus runs on as 564, passengers stay on"
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "564": {
+   "core": [
+    "Orlová, Lutyně, autobusové nádraží",
+    "Dolní Lutyně, Věřňovice, restaurace",
+    "Orlová, Lutyně, věžáky"
+   ],
+   "note": "Orlová – Dolní Lutyně – Věřňovice: the buses that do not run through to Stonava (those are on card 563).",
+   "sim": [
+    {
+     "name": "564",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, autobusové nádraží",
+       "to": "Dolní Lutyně, Věřňovice, restaurace",
+       "at": [
+        "12:45"
+       ],
+       "notvia": [
+        "Orlová, Lutyně, věžáky"
+       ],
+       "lines": [
+        "564"
+       ]
+      },
+      {
+       "fr": "Dolní Lutyně, Věřňovice, restaurace",
+       "to": "Orlová, Lutyně, autobusové nádraží",
+       "at": [
+        "19:15"
+       ],
+       "notvia": [
+        "Orlová, Lutyně, věžáky"
+       ],
+       "lines": [
+        "564"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "564 škola",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Orlová, Lutyně, věžáky",
+       "to": "Dolní Lutyně, Věřňovice, restaurace",
+       "at": [
+        "13:40",
+        "14:50"
+       ],
+       "fill": [
+        "14:50"
+       ],
+       "lines": [
+        "564"
+       ]
+      },
+      {
+       "fr": "Dolní Lutyně, Věřňovice, restaurace",
+       "to": "Orlová, Lutyně, věžáky",
+       "at": [
+        "14:15",
+        "15:25"
+       ],
+       "lines": [
+        "564"
+       ]
+      }
+     ],
+     "why": "The buses to and from Lutyně, věžáky; 14:50 is the bus going back.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "565": {
+   "core": [
+    "Bohumín, Pudlov, střed",
+    "Dolní Lutyně, Věřňovice, restaurace",
+    "Bohumín, Nový Bohumín, autobusová stanice",
+    "Bohumín, Kopytov, točna"
+   ],
+   "note": "Bohumín – Kopytov – Skřečoň – Věřňovice at the real minutes, and the short bus to Kopytov. Simplified: every bus to Věřňovice starts at Pudlov, střed, as the real 14:30 does; the real 13:00 from Věřňovice leaves out Kopytov.",
+   "sim": [
+    {
+     "name": "565",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Bohumín, Pudlov, střed",
+       "to": "Dolní Lutyně, Věřňovice, restaurace",
+       "at": [],
+       "knot": "Bohumín, Nový Bohumín, autobusová stanice",
+       "knot_at": [
+        "14:35",
+        "16:10",
+        "18:30"
+       ],
+       "rt": 39,
+       "lines": [
+        "565"
+       ],
+       "stops": [
+        "Bohumín, Pudlov, střed",
+        "Bohumín, Pudlov, drátovny",
+        "Bohumín, Nový Bohumín, autobusová stanice",
+        "Bohumín, Nový Bohumín, železniční stanice",
+        "Bohumín, Nový Bohumín, Studentská",
+        "Bohumín, Nový Bohumín, Dvořákova",
+        "Bohumín, Šunychl, křižovatka",
+        "Bohumín, Šunychl, samoobsluha",
+        "Bohumín, Šunychl, ZD",
+        "Bohumín, Šunychl, škola",
+        "Bohumín, Kopytov, Stružka",
+        "Bohumín, Kopytov, točna",
+        "Bohumín, Kopytov, Stružka",
+        "Bohumín, Šunychl, škola",
+        "Bohumín, Šunychl, ZD",
+        "Bohumín, Šunychl, samoobsluha",
+        "Bohumín, Šunychl, křižovatka",
+        "Bohumín, Skřečoň, Martinov",
+        "Bohumín, Skřečoň, Nová Ves pramen",
+        "Bohumín, Skřečoň, u Haladů",
+        "Dolní Lutyně, Borek les",
+        "Dolní Lutyně, Borek kolonie",
+        "Dolní Lutyně, požární zbrojnice",
+        "Dolní Lutyně, Nerad, vlaková zastávka",
+        "Dolní Lutyně, Věřňovice, restaurace"
+       ]
+      },
+      {
+       "fr": "Dolní Lutyně, Věřňovice, restaurace",
+       "to": "Bohumín, Nový Bohumín, autobusová stanice",
+       "at": [
+        "13:00",
+        "15:15",
+        "16:45"
+       ],
+       "stops_via": [
+        "Bohumín, Kopytov, točna"
+       ],
+       "lines": [
+        "565"
+       ]
+      },
+      {
+       "fr": "Bohumín, Nový Bohumín, autobusová stanice",
+       "to": "Bohumín, Pudlov, střed",
+       "untimed": true,
+       "rt": 7,
+       "stops": [
+        "Bohumín, Nový Bohumín, autobusová stanice",
+        "Bohumín, Pudlov, střed"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "565"
+       ]
+      }
+     ],
+     "why": "The bus turns at Věřňovice in one minute, as the real one does.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "565 Kopytov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Bohumín, Nový Bohumín, autobusová stanice",
+       "to": "Bohumín, Kopytov, točna",
+       "at": [
+        "13:10",
+        "14:05"
+       ],
+       "notvia": [
+        "Dolní Lutyně, Věřňovice, restaurace"
+       ],
+       "lines": [
+        "565"
+       ]
+      },
+      {
+       "fr": "Bohumín, Kopytov, točna",
+       "to": "Bohumín, Nový Bohumín, autobusová stanice",
+       "at": [
+        "13:25",
+        "15:07"
+       ],
+       "starts": true,
+       "lines": [
+        "565"
+       ]
+      }
+     ],
+     "why": "The short bus; 15:07 is the real 7:07.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  }
+ }
+}

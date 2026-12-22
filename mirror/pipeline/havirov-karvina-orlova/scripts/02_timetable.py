@@ -12,11 +12,11 @@ Class on the vehicle day: "peak" if it has a trip in 13:00–19:00, "morning" if
 import csv, datetime, io, os, re, zipfile
 from lib import CONFIG, RAW, jdf_open, pick_version, jdf_tables, jdf_trips, day, save, hm
 
-d = day(CONFIG['vehicle_day']); J = CONFIG['jdf']
+d = day(CONFIG.get('timetable_day', CONFIG['vehicle_day'])); J = CONFIG['jdf']   # timetable_day: a state's timetable on another day than its vehicles
 want = set()
 for x in J['licences']:
     a, _, b = x.partition('-'); want |= {str(i) for i in range(int(a), int(b or a) + 1)}
-outer = jdf_open(os.path.join(RAW, 'JDF.zip'))
+outer = jdf_open(os.path.normpath(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), J['zip'])) if J.get('zip') else os.path.join(RAW, 'JDF.zip'))
 vers = []
 for n in outer.namelist():
     try: inner = zipfile.ZipFile(io.BytesIO(outer.read(n)))
@@ -33,6 +33,7 @@ trips, chosen, cls = {}, {}, {}
 for code in codes:
     L = code[-3:]
     vs = [x for x in vers if x['line'] == code]
+    if code in CONFIG.get('regular_not_diversion', {}): vs = [x for x in vs if not x['diversion']]   # a short diversion: the regular route
     v = pick_version(vs, d)
     if not v: cls[L] = dict(cls='none', name=vs[0]['name'], why='no version valid on the day'); continue
     tb = jdf_tables(outer, v['inner'])
@@ -44,7 +45,7 @@ for code in codes:
     elif any(270 <= x < 1320 for x in deps): c = 'morning'
     elif deps: c = 'night'
     else: c = 'none'
-    v = dict(v, diversion_valid=sum(1 for x in vs if x['diversion'] and x['valid_from'] <= CONFIG['vehicle_day'] <= x['valid_to']))
+    v = dict(v, diversion_valid=sum(1 for x in vs if x['diversion'] and x['valid_from'] <= CONFIG.get('timetable_day', CONFIG['vehicle_day']) <= x['valid_to']))
     cls[L] = dict(cls=c, name=v['name'], code=code, trips=len(tr), first=hm(deps[0]) if deps else None, last=hm(deps[-1]) if deps else None)
     chosen[L] = v
     if c == 'peak': trips[L] = tr

@@ -558,5 +558,5 @@ for (t, pnt), ns in sorted(PAKREQ.items()):
     n0 = sorted(ns)[0]; L0 = next(L for L in order for u in roster[L] if n0 in u[1]) if any(n0 in u[1] for L in order for u in roster[L]) else order[0]
     req.append(f"| {t} | {pnt} | {', '.join(sorted(ns))} | {pak(n0, L0)['core']} ({pak(n0, L0)['reason']}) |")
 if not PAKREQ: req = req[:4] + ['None: every bus on the sheet has an exact object.']
-open(os.path.join(ROOT, 'pak_request.md'), 'w', encoding='utf-8').write('\n'.join(req) + '\n')
+open(os.path.join(ROOT, C['pak_request']) if C.get('pak_request') else os.path.join(ROOT, 'pak_request.md'), 'w', encoding='utf-8').write('\n'.join(req) + '\n')
 print('wrote', out, 'need', need, 'observed', len(OBS), 'mode', MODE, 'pak substitutes', len(PAKREQ))

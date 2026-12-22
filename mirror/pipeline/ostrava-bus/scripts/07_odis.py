@@ -42,7 +42,7 @@ _odt = {}
 for code in sorted({v['line'] for v in vers}):
     v_ = pick_version([x for x in vers if x['line'] == code], d)
     if v_:
-        _odt[code[-3:]] = jdf_trips(jdf_tables(outer, v_['inner']), d)
+        _odt[code[-3:]] = jdf_trips(jdf_tables(outer, v_['inner']), d, file_order=True)
         for t in _odt[code[-3:]]:
             if 780 <= t['dep'] < 1140:
                 for s_ in t['stops']: _srv[nm0(s_)].add(code[-3:])
@@ -51,7 +51,7 @@ for code in codes:
     L = code[-3:]
     v = pick_version([x for x in vers if x['line'] == code], d)
     if not v: continue
-    tr = [dict(t, o=nm(t['fr']), d=nm(t['to'])) for t in jdf_trips(jdf_tables(outer, v['inner']), d)]
+    tr = [dict(t, o=nm(t['fr']), d=nm(t['to'])) for t in jdf_trips(jdf_tables(outer, v['inner']), d, file_order=True)]
     if not any(780 <= t['dep'] < 1140 for t in tr): continue
     op = C['odis']['carriers'].get(v['ic'], {}).get('name', v['ic'])
     meta[L] = dict(code=code, name=v['name'], operator=op, version=f"{v['valid_from']} – {v['valid_to']}", inner=v['inner'],

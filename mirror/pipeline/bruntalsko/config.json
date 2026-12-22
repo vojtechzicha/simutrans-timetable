@@ -1,0 +1,6273 @@
+{
+ "snapshot": "2026-10-20",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "15 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 2,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "aut.st.pod",
+   "autobusová stanice pod"
+  ],
+  [
+   "EDĚ aut.st.",
+   "Elektrárna Dětmarovice, autobusová stanice"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "rozc.k žel.st.",
+   "rozcestí k železniční stanici"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "rest.",
+   "restaurace "
+  ],
+  [
+   "zast.",
+   "zastávka "
+  ],
+  [
+   "J.Kotase",
+   "Josefa Kotase"
+  ],
+  [
+   "H.Malířové",
+   "Heleny Malířové"
+  ],
+  [
+   "M.Pujmanové",
+   "Marie Pujmanové"
+  ],
+  [
+   "Kpt.Jasioka",
+   "Kapitána Jasioka"
+  ],
+  [
+   "Nám.Republiky",
+   "Náměstí Republiky"
+  ],
+  [
+   "Národní tř.",
+   "Národní třída"
+  ],
+  [
+   "Děl.dům",
+   "Dělnický dům"
+  ],
+  [
+   "nákup.stř.",
+   "nákupní středisko"
+  ],
+  [
+   "čerp.st.",
+   "čerpací stanice"
+  ],
+  [
+   "čist.st.",
+   "čisticí stanice"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "obch.dům",
+   "obchodní dům"
+  ],
+  [
+   "rehab.sanatorium",
+   "rehabilitační sanatorium"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka "
+  ],
+  [
+   "Pr.Suchá",
+   "Prostřední Suchá"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "2.etapa",
+   "2. etapa"
+  ]
+ ],
+ "stop_name_fixed": {
+  "Krnov,žel.st.Cvilín": "Krnov,žel.st. Cvilín"
+ },
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "export_label": "CIS JŘ bus JDF export of 11 Dec 2026",
+  "operator_ic": "06738346",
+  "why": "The kraj numbers each contract area's licences with its own prefix: 852 Krnovsko, 853 Bruntálsko, 854 Rýmařovsko (Transdev Morava); town lines 856 (MHD Krnov) and 855 (MHD Bruntál), Transdev Morava.",
+  "extra_lics": {
+   "857891": "jelinek",
+   "850152": "coach"
+  }
+ },
+ "title": "Bruntálsko",
+ "output_html": "pipeline/bruntalsko/data/derived/ODIS cards 2026-12-15.html",
+ "artifact_url": "https://claude.ai/artifact/ApSB65b8skppcUGCfFHtnZ",
+ "areas": [
+  {
+   "id": "krnovsko",
+   "name": "Krnovsko",
+   "prefix": "852",
+   "kind": "regional",
+   "operator": "Transdev Morava",
+   "branch": "Transdev Morava, pr. Bruntál",
+   "depot": "provozovna Bruntál",
+   "fleet": [
+    "82"
+   ],
+   "near": [
+    "82",
+    "83",
+    "81",
+    "84"
+   ],
+   "note": "Krnovsko is the Osoblaha and Zlaté Hory side of Krnov; its buses carry 82- fleet numbers."
+  },
+  {
+   "id": "bruntalsko",
+   "name": "Bruntálsko",
+   "prefix": "853",
+   "kind": "regional",
+   "operator": "Transdev Morava",
+   "branch": "Transdev Morava, pr. Bruntál",
+   "depot": "provozovna Bruntál",
+   "fleet": [
+    "83"
+   ],
+   "near": [
+    "83",
+    "84",
+    "82"
+   ],
+   "note": "Bruntálsko holds the Krnov – Bruntál corridor, the Krnov villages and the Jeseníky lines out of Bruntál; 83- buses."
+  },
+  {
+   "id": "rymarovsko",
+   "name": "Rýmařovsko",
+   "prefix": "854",
+   "kind": "regional",
+   "operator": "Transdev Morava",
+   "branch": "Transdev Morava, pr. Bruntál",
+   "depot": "provozovna Bruntál",
+   "fleet": [
+    "84"
+   ],
+   "near": [
+    "84",
+    "83"
+   ],
+   "note": "Rýmařovsko holds the Rýmařov lines and Bruntál – Moravský Beroun; 84- buses."
+  },
+  {
+   "id": "mhd-krnov",
+   "name": "MHD Krnov",
+   "prefix": "856",
+   "kind": "mhd",
+   "town": "Krnov",
+   "operator": "Transdev Morava",
+   "branch": "Transdev Morava, pr. Bruntál",
+   "depot": "provozovna Bruntál",
+   "fleet": [
+    "81"
+   ],
+   "near": [
+    "81",
+    "82",
+    "83"
+   ],
+   "note": "Town buses (81-, white with the blue-yellow Krnov wrap) take the town pak VZ-MHDKrnov-bus; regional buses lent to town lines keep their VZ-ODIS-bus object."
+  },
+  {
+   "id": "mhd-bruntal",
+   "name": "MHD Bruntál",
+   "prefix": "855",
+   "kind": "mhd",
+   "town": "Bruntál",
+   "operator": "Transdev Morava",
+   "branch": "Transdev Morava, pr. Bruntál",
+   "depot": "provozovna Bruntál",
+   "fleet": [],
+   "near": [
+    "83",
+    "84"
+   ],
+   "note": "On the vehicle day the two Bruntál town loops were worked by regional buses, which keep their VZ-ODIS-bus object."
+  },
+  {
+   "id": "jelinek",
+   "name": "Malá Morávka – Karlova Studánka",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "73141224",
+   "operator": "Zdeněk Jelínek",
+   "branch": "Zdeněk Jelínek",
+   "depot": "",
+   "fleet": [],
+   "near": [],
+   "note": "A small private operator; no live-map or register record."
+  },
+  {
+   "id": "coach",
+   "name": "Coach",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "73141224",
+   "operator": "Zdeněk Jelínek",
+   "branch": "Zdeněk Jelínek",
+   "depot": "",
+   "fleet": [],
+   "near": [],
+   "note": "Coach Krnov – Bruntál – Olomouc – Brno."
+  }
+ ],
+ "live": {
+  "dir": "../havirov-karvina-orlova/data/raw/2026-10-20/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "Tue 20 Oct 2026",
+  "note": "ODIS live map (mpvnet.cz): every bus with licence, line, trip number (= JDF spoj) and number plate; polled every minute 13:05–19:30 on Tue 20 Oct 2026, whole region, by the Havířov/Karviná/Orlová pipeline.",
+  "carriers": [
+   "Transdev Morava"
+  ]
+ },
+ "fleet": {
+  "carriers": [
+   {
+    "id": 7546,
+    "name": "Transdev Morava",
+    "tractions": [
+     "autobus",
+     "elektrobus"
+    ]
+   }
+  ]
+ },
+ "plate_lookup": true,
+ "designed_same_area": true,
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "801": {
+   "core": [],
+   "sim": [
+    {
+     "name": "801",
+     "every": 60,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, nemocnice",
+       "to": "Krnov, Petrův důl",
+       "lay": 2,
+       "at": [
+        "14:42"
+       ],
+       "stops": [
+        "Krnov, nemocnice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, dílny KOS",
+        "Krnov, Partyzánů",
+        "Krnov, Partyzánů Depo",
+        "Krnov, obchodní centrum",
+        "Krnov, Albert",
+        "Krnov, hřbitov",
+        "Krnov, synagoga",
+        "Krnov, Kaufland",
+        "Krnov, Opavská škola",
+        "Krnov, Opavská sídliště",
+        "Krnov, Opavská kotelna",
+        "Krnov, Petrův důl"
+       ],
+       "notvia": [
+        "Krnov, průmyslová zóna IV",
+        "Krnov, st.hranice CLO"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Krnov, Petrův důl",
+       "to": "Krnov, nemocnice",
+       "lay": 2,
+       "at": [
+        "15:10"
+       ],
+       "stops": [
+        "Krnov, Petrův důl",
+        "Krnov, Opavská kotelna",
+        "Krnov, Opavská sídliště",
+        "Krnov, Kaufland",
+        "Krnov, synagoga",
+        "Krnov, hřbitov",
+        "Krnov, Albert",
+        "Krnov, obchodní centrum",
+        "Krnov, Partyzánů Depo",
+        "Krnov, Partyzánů",
+        "Krnov, dílny KOS",
+        "Krnov, Albrechtická věžák",
+        "Krnov, ZŠ Janáčkovo náměstí",
+        "Krnov, nemocnice"
+       ],
+       "notvia": [
+        "Krnov, průmyslová zóna IV",
+        "Krnov, st.hranice CLO"
+       ],
+       "rt": 21
+      }
+     ]
+    },
+    {
+     "name": "801 PZ",
+     "every": 60,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, nemocnice",
+       "to": "Krnov, průmyslová zóna IV",
+       "lay": 2,
+       "at": [
+        "14:12"
+       ],
+       "stops": [
+        "Krnov, nemocnice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, dílny KOS",
+        "Krnov, Partyzánů",
+        "Krnov, Partyzánů Depo",
+        "Krnov, obchodní centrum",
+        "Krnov, Albert",
+        "Krnov, hřbitov",
+        "Krnov, synagoga",
+        "Krnov, Kaufland",
+        "Krnov, Opavská škola",
+        "Krnov, Opavská sídliště",
+        "Krnov, Opavská kotelna",
+        "Krnov, Petrův důl",
+        "Krnov, průmyslová zóna I",
+        "Krnov, průmyslová zóna II",
+        "Krnov, průmyslová zóna III",
+        "Krnov, průmyslová zóna IV"
+       ],
+       "notvia": [
+        "Krnov, st.hranice CLO"
+       ],
+       "rt": 25
+      },
+      {
+       "fr": "Krnov, průmyslová zóna IV",
+       "to": "Krnov, nemocnice",
+       "lay": 2,
+       "at": [
+        "13:40"
+       ],
+       "stops": [
+        "Krnov, průmyslová zóna IV",
+        "Krnov, průmyslová zóna III",
+        "Krnov, průmyslová zóna II",
+        "Krnov, průmyslová zóna I",
+        "Krnov, Petrův důl",
+        "Krnov, Opavská kotelna",
+        "Krnov, Opavská sídliště",
+        "Krnov, Kaufland",
+        "Krnov, synagoga",
+        "Krnov, hřbitov",
+        "Krnov, Albert",
+        "Krnov, obchodní centrum",
+        "Krnov, Partyzánů Depo",
+        "Krnov, Partyzánů",
+        "Krnov, dílny KOS",
+        "Krnov, Albrechtická věžák",
+        "Krnov, ZŠ Janáčkovo náměstí",
+        "Krnov, nemocnice"
+       ],
+       "notvia": [
+        "Krnov, st.hranice CLO"
+       ],
+       "rt": 27
+      }
+     ]
+    },
+    {
+     "name": "801 CLO",
+     "every": 240,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, průmyslová zóna IV",
+       "to": "Krnov, st.hranice CLO",
+       "lay": 2,
+       "knot": "Krnov, Petrův důl",
+       "knot_at": [
+        "13:10"
+       ],
+       "stops": [
+        "Krnov, průmyslová zóna IV",
+        "Krnov, průmyslová zóna III",
+        "Krnov, průmyslová zóna II",
+        "Krnov, průmyslová zóna I",
+        "Krnov, Petrův důl",
+        "Krnov, Opavská kotelna",
+        "Krnov, Opavská sídliště",
+        "Krnov, Kaufland",
+        "Krnov, synagoga",
+        "Krnov, hřbitov",
+        "Krnov, Albert",
+        "Krnov, obchodní centrum",
+        "Krnov, Partyzánů Depo",
+        "Krnov, Partyzánů",
+        "Krnov, dílny KOS",
+        "Krnov, Albrechtická věžák",
+        "Krnov, nemocnice",
+        "Krnov, Rooseveltova",
+        "Krnov, U stadionů",
+        "Krnov, Petrovická ul.",
+        "Krnov, Dřevosklad",
+        "Krnov, st.hranice CLO"
+       ]
+      },
+      {
+       "fr": "Krnov, st.hranice CLO",
+       "to": "Krnov, průmyslová zóna IV",
+       "lay": 2,
+       "at": [
+        "13:40"
+       ],
+       "stops": [
+        "Krnov, st.hranice CLO",
+        "Krnov, Dřevosklad",
+        "Krnov, Petrovická ul.",
+        "Krnov, U stadionů",
+        "Krnov, Rooseveltova",
+        "Krnov, nemocnice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, dílny KOS",
+        "Krnov, Partyzánů",
+        "Krnov, Partyzánů Depo",
+        "Krnov, obchodní centrum",
+        "Krnov, Albert",
+        "Krnov, hřbitov",
+        "Krnov, synagoga",
+        "Krnov, Kaufland",
+        "Krnov, Opavská škola",
+        "Krnov, Opavská sídliště",
+        "Krnov, Opavská kotelna",
+        "Krnov, Petrův důl",
+        "Krnov, průmyslová zóna I",
+        "Krnov, průmyslová zóna II",
+        "Krnov, průmyslová zóna III",
+        "Krnov, průmyslová zóna IV"
+       ],
+       "core_to": "Krnov, nemocnice"
+      }
+     ]
+    }
+   ],
+   "note": "Krnov town line nemocnice – Albert – Petrův důl. Three Simutrans lines: 801 to Petrův důl and 801 PZ on to průmyslová zóna IV, each every hour, half an hour apart, and 801 CLO from the zone through to the state border and back every 4 hours. Simplified: the real buses leave nemocnice about every 30 minutes at uneven minutes; the short trips to Albert count as departures of 801, and the three trips round by Kostelec take the straight road (814 and 819 stop at Kostelec)."
+  },
+  "802": {
+   "core": [],
+   "sim": [
+    {
+     "name": "802",
+     "every": 80,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, Cvilín točna",
+       "to": "Krnov, Ježník, točna",
+       "lay": 2,
+       "at": [
+        "14:55"
+       ],
+       "stops": [
+        "Krnov, Cvilín točna",
+        "Krnov, Cvilín Výletní",
+        "Krnov, Cvilín rozcestí Šelenburk",
+        "Krnov, Cvilín zahrádky",
+        "Krnov, Nová Cvilínská",
+        "Krnov, Střelecký dům",
+        "Krnov, Kaufland",
+        "Krnov, Sokolovská ul.",
+        "Krnov, Chářovská restaurace",
+        "Krnov, Chářovská garáže",
+        "Krnov, Čsl.armády",
+        "Krnov, Lázně",
+        "Krnov, Albert",
+        "Krnov, obchodní centrum",
+        "Krnov, železniční stanice",
+        "Krnov, Bezručova",
+        "Krnov, Albrechtická věžák",
+        "Krnov, dílny KOS",
+        "Krnov, Švermova",
+        "Krnov, Pod Ježníkem",
+        "Krnov, Kabátův kopec",
+        "Krnov, Ježník, Ježečkův palouček",
+        "Krnov, Ježník, zvonice",
+        "Krnov, Ježník, K rozhledně",
+        "Krnov, Ježník, točna"
+       ],
+       "core_to": "Krnov, Albert",
+       "rt": 36
+      },
+      {
+       "fr": "Krnov, Ježník, točna",
+       "to": "Krnov, Cvilín točna",
+       "lay": 2,
+       "at": [
+        "14:15"
+       ],
+       "stops": [
+        "Krnov, Ježník, točna",
+        "Krnov, Ježník, K rozhledně",
+        "Krnov, Ježník, zvonice",
+        "Krnov, Ježník, Ježečkův palouček",
+        "Krnov, Kabátův kopec",
+        "Krnov, Pod Ježníkem",
+        "Krnov, Švermova",
+        "Krnov, dílny KOS",
+        "Krnov, Albrechtická věžák",
+        "Krnov, Bezručova",
+        "Krnov, železniční stanice",
+        "Krnov, obchodní centrum",
+        "Krnov, Albert",
+        "Krnov, Lázně",
+        "Krnov, Čsl.armády",
+        "Krnov, Chářovská garáže",
+        "Krnov, Chářovská restaurace",
+        "Krnov, Sokolovská ul.",
+        "Krnov, Kaufland",
+        "Krnov, Opavská škola",
+        "Krnov, Střelecký dům",
+        "Krnov, Nová Cvilínská",
+        "Krnov, Cvilín zahrádky",
+        "Krnov, Cvilín rozcestí Šelenburk",
+        "Krnov, Cvilín Výletní",
+        "Krnov, Cvilín točna"
+       ],
+       "core_to": "Krnov, Albert",
+       "rt": 38
+      }
+     ]
+    }
+   ],
+   "note": "Krnov town line Cvilín – Kaufland – Albert – station – Ježník, one bus going to and fro. Simplified to every 80 minutes, the bus's own round (five real trips each way); the short trips that start or end at Albert run the whole way."
+  },
+  "805": {
+   "core": [],
+   "sim": [
+    {
+     "name": "805",
+     "every": 90,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, Hlubčická točna",
+       "to": "Krnov, Chomýž, točna",
+       "lay": 2,
+       "at": [
+        "14:40"
+       ],
+       "stops": [
+        "Krnov, Hlubčická točna",
+        "Krnov, železniční stanice Cvilín",
+        "Krnov, ZŠ Žižkova",
+        "Krnov, Kaufland",
+        "Krnov, synagoga",
+        "Krnov, hřbitov",
+        "Krnov, Rooseveltova",
+        "Krnov, M.Gorkého",
+        "Krnov, Albert",
+        "Krnov, obchodní centrum",
+        "Krnov, železniční stanice",
+        "Krnov, Bezručova",
+        "Krnov, ZŠ Janáčkovo náměstí",
+        "Krnov, nemocnice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, dílny KOS",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Chomýž, Blatná",
+        "Krnov, Chomýž, sportovní areál",
+        "Krnov, Chomýž, točna"
+       ],
+       "core_to": "Krnov, nemocnice",
+       "rt": 32
+      },
+      {
+       "fr": "Krnov, Chomýž, točna",
+       "to": "Krnov, Hlubčická točna",
+       "lay": 2,
+       "at": [
+        "15:32"
+       ],
+       "stops": [
+        "Krnov, Chomýž, točna",
+        "Krnov, Chomýž, sportovní areál",
+        "Krnov, Chomýž, Blatná",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, dílny KOS",
+        "Krnov, Albrechtická věžák",
+        "Krnov, nemocnice",
+        "Krnov, ZŠ Janáčkovo náměstí",
+        "Krnov, Bezručova",
+        "Krnov, železniční stanice",
+        "Krnov, obchodní centrum",
+        "Krnov, Albert",
+        "Krnov, M.Gorkého",
+        "Krnov, Rooseveltova",
+        "Krnov, hřbitov",
+        "Krnov, synagoga",
+        "Krnov, Kaufland",
+        "Krnov, Opavská škola",
+        "Krnov, ZŠ Žižkova",
+        "Krnov, železniční stanice Cvilín",
+        "Krnov, Hlubčická točna"
+       ],
+       "rt": 36
+      }
+     ]
+    }
+   ],
+   "note": "Krnov town line Hlubčická – Albert – station – nemocnice – Chomýž, one bus going to and fro. Simplified to every 90 minutes (four real trips each way); the evening trip between nemocnice and Hlubčická and the 12:43 from Albrechtická bytovky run the whole way."
+  },
+  "807": {
+   "core": [],
+   "sim": [
+    {
+     "name": "807",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, Albert",
+       "to": "Krnov, Guntramovice",
+       "lay": 2,
+       "at": [
+        "14:17"
+       ],
+       "stops": [
+        "Krnov, Albert",
+        "Krnov, Lázně",
+        "Krnov, Čsl.armády",
+        "Krnov, mlékárna",
+        "Krnov, Brantická statek",
+        "Krnov, Pastýřská",
+        "Krnov, Kaprasova",
+        "Krnov, Guntramovice"
+       ]
+      },
+      {
+       "fr": "Krnov, Guntramovice",
+       "to": "Krnov, Albert",
+       "lay": 1,
+       "at": [
+        "14:28"
+       ],
+       "stops": [
+        "Krnov, Guntramovice",
+        "Krnov, Kaprasova",
+        "Krnov, Pastýřská",
+        "Krnov, Brantická statek",
+        "Krnov, mlékárna",
+        "Krnov, Čsl.armády",
+        "Krnov, Lázně",
+        "Krnov, Albert"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Krnov town line Albert – Guntramovice and back, one round in the afternoon. Guntramovice has no other line."
+  },
+  "851": {
+   "core": [],
+   "sim": [
+    {
+     "name": "851 + 852",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Bruntál, KARLA",
+       "lay": 2,
+       "at": [
+        "12:50",
+        "16:40"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, bazén",
+        "Bruntál, Seliko",
+        "Bruntál, Jezdecká",
+        "Bruntál, LIDL",
+        "Bruntál, Lesanka",
+        "Bruntál, Uhlířská",
+        "Bruntál, Dolní",
+        "Bruntál, restaurace Sport",
+        "Bruntál, nový hřbitov",
+        "Bruntál, Květná",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, ČUS",
+        "Bruntál, OHS",
+        "Bruntál, Správa silnic",
+        "Bruntál, Alfun",
+        "Bruntál, Styroprofile",
+        "Bruntál, OSRAM",
+        "Bruntál, KARLA"
+       ],
+       "lines": [
+        "851"
+       ]
+      },
+      {
+       "fr": "Bruntál, KARLA",
+       "to": "Bruntál, KARLA",
+       "lay": 2,
+       "at": [
+        "14:12",
+        "17:27"
+       ],
+       "stops": [
+        "Bruntál, KARLA",
+        "Bruntál, OSRAM",
+        "Bruntál, Styroprofile",
+        "Bruntál, Alfun",
+        "Bruntál, Správa silnic",
+        "Bruntál, OHS",
+        "Bruntál, ČUS",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, bazén",
+        "Bruntál, Seliko",
+        "Bruntál, Jezdecká",
+        "Bruntál, LIDL",
+        "Bruntál, Lesanka",
+        "Bruntál, Uhlířská",
+        "Bruntál, Dolní",
+        "Bruntál, Květná",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, ČUS",
+        "Bruntál, OHS",
+        "Bruntál, Správa silnic",
+        "Bruntál, Alfun",
+        "Bruntál, Styroprofile",
+        "Bruntál, OSRAM",
+        "Bruntál, KARLA"
+       ],
+       "core_to": "Bruntál, železniční stanice",
+       "rt": 44,
+       "lines": [
+        "851"
+       ]
+      },
+      {
+       "fr": "Bruntál, KARLA",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "at": [
+        "15:12",
+        "18:27"
+       ],
+       "stops": [
+        "Bruntál, KARLA",
+        "Bruntál, OSRAM",
+        "Bruntál, Styroprofile",
+        "Bruntál, Alfun",
+        "Bruntál, Správa silnic",
+        "Bruntál, OHS",
+        "Bruntál, ČUS",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Květná",
+        "Bruntál, Dolní",
+        "Bruntál, Uhlířská",
+        "Bruntál, Lesanka",
+        "Bruntál, LIDL",
+        "Bruntál, Jezdecká",
+        "Bruntál, Seliko",
+        "Bruntál, bazén",
+        "Bruntál, Dukelská",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ],
+       "rt": 37,
+       "lines": [
+        "852"
+       ]
+      },
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Bruntál, železniční stanice",
+       "lay": 1,
+       "at": [
+        "15:50",
+        "20:00"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, bazén",
+        "Bruntál, Seliko",
+        "Bruntál, Jezdecká",
+        "Bruntál, LIDL",
+        "Bruntál, Lesanka",
+        "Bruntál, Uhlířská",
+        "Bruntál, Dolní",
+        "Bruntál, Květná",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ],
+       "only": [
+        "15:50",
+        "20:00"
+       ],
+       "rt": 22,
+       "lines": [
+        "851",
+        "852"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál town lines 851 and 852, one bus: from the station round the town to KARLA (851), from KARLA by the station round the town and back to KARLA (851), from KARLA the other way round to the station (852), and one round from the station to the station (15:50 as 851; the 20:00 really goes the other way round as 852)."
+  },
+  "852": {
+   "core": [],
+   "sim": [],
+   "note": ""
+  },
+  "811": {
+   "core": [],
+   "sim": [
+    {
+     "name": "811",
+     "every": 120,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Horní Benešov, RD závod",
+       "lay": 2,
+       "at": [
+        "15:05"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, Čsl.armády",
+        "Býkov, rozcestí",
+        "Býkov, Láryšov, rozcestí Dubnice",
+        "Lichnov, Dubnice, rozcestí",
+        "Lichnov, transformátor",
+        "Lichnov, u kostela",
+        "Lichnov, rozcestí Sosnová",
+        "Lichnov, požární zbrojnice",
+        "Lichnov, č.127",
+        "Lichnov, č.73",
+        "Horní Benešov, Luhy",
+        "Horní Benešov, Luhy, č.79",
+        "Horní Benešov, pod městem",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, Leskovecká",
+        "Horní Benešov, RD závod"
+       ],
+       "core_to": "Horní Benešov, autobusová stanice",
+       "rt": 41
+      },
+      {
+       "fr": "Horní Benešov, RD závod",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "knot": "Horní Benešov, autobusová stanice",
+       "knot_at": [
+        "14:20"
+       ],
+       "stops": [
+        "Horní Benešov, RD závod",
+        "Horní Benešov, Leskovecká",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, pod městem",
+        "Horní Benešov, Luhy, č.79",
+        "Horní Benešov, Luhy",
+        "Lichnov, č.73",
+        "Lichnov, č.127",
+        "Lichnov, požární zbrojnice",
+        "Lichnov, rozcestí Sosnová",
+        "Lichnov, u kostela",
+        "Lichnov, transformátor",
+        "Lichnov, Dubnice, rozcestí",
+        "Lichnov, Dubnice, pohostinství",
+        "Býkov, Láryšov, rozcestí Dubnice",
+        "Býkov, rozcestí",
+        "Krnov, Čsl.armády",
+        "Krnov, autobusová stanice"
+       ],
+       "rt": 43
+      }
+     ]
+    },
+    {
+     "name": "811 Sosnová",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Sosnová, Obecní úřad",
+       "lay": 2,
+       "at": [
+        "14:10",
+        "15:40"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, Čsl.armády",
+        "Býkov, rozcestí",
+        "Býkov, Láryšov, rozcestí Dubnice",
+        "Lichnov, Dubnice, rozcestí",
+        "Lichnov, transformátor",
+        "Lichnov, u kostela",
+        "Lichnov, rozcestí Sosnová",
+        "Sosnová, Obecní úřad"
+       ]
+      },
+      {
+       "fr": "Sosnová, Obecní úřad",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "14:40",
+        "16:10"
+       ],
+       "stops": [
+        "Sosnová, Obecní úřad",
+        "Lichnov, rozcestí Sosnová",
+        "Lichnov, u kostela",
+        "Lichnov, transformátor",
+        "Lichnov, Dubnice, rozcestí",
+        "Býkov, Láryšov, rozcestí Dubnice",
+        "Býkov, rozcestí",
+        "Krnov, Čsl.armády",
+        "Krnov, autobusová stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Lichnov – Horní Benešov (811) and Krnov – Lichnov – Sosnová, two exact rounds (811 Sosnová). 811 is simplified to every 2 hours, four trips each way as in reality. Every 811 runs to RD závod, two stops past Horní Benešov bus station, where half of the trips really end, and comes back by Lichnov, Dubnice, pohostinství, which has no other bus."
+  },
+  "814": {
+   "core": [],
+   "sim": [
+    {
+     "name": "814",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Čaková, konečná",
+       "lay": 2,
+       "at": [
+        "13:40",
+        "15:25",
+        "18:20",
+        "11:45"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, obchodní centrum",
+        "Krnov, Kostelec, tělocvična",
+        "Krnov, Kostelec, kostel",
+        "Krnov, Kostelec, Kostelecký vrch",
+        "Brantice, Jednota",
+        "Brantice, u kříže",
+        "Brantice, obecní úřad",
+        "Brantice, restaurace Pod Velehradem",
+        "Brantice, rozcestí k železniční stanici",
+        "Zátor, u mostu",
+        "Zátor, škola",
+        "Zátor, Iktus",
+        "Čaková, Jednota",
+        "Čaková, restaurace",
+        "Čaková, škola",
+        "Čaková, garáž ČSAD",
+        "Čaková, konečná"
+       ]
+      },
+      {
+       "fr": "Čaková, konečná",
+       "to": "Krnov, autobusová stanice",
+       "lay": 0,
+       "at": [
+        "12:40",
+        "14:15",
+        "15:55",
+        "18:50"
+       ],
+       "stops": [
+        "Čaková, konečná",
+        "Čaková, garáž ČSAD",
+        "Čaková, škola",
+        "Čaková, restaurace",
+        "Čaková, Jednota",
+        "Zátor, Iktus",
+        "Zátor, škola",
+        "Zátor, točna",
+        "Zátor, pod točnou",
+        "Zátor, č.68",
+        "Zátor, DPS",
+        "Zátor, kyselka",
+        "Zátor, obecní úřad",
+        "Zátor, u mostu",
+        "Brantice, rozcestí k železniční stanici",
+        "Brantice, restaurace Pod Velehradem",
+        "Brantice, obecní úřad",
+        "Brantice, u kříže",
+        "Brantice, Jednota",
+        "Krnov, Kostelec, Kostelecký vrch",
+        "Krnov, Kostelec, kostel",
+        "Krnov, Kostelec, tělocvična",
+        "Krnov, obchodní centrum",
+        "Krnov, autobusová stanice"
+       ],
+       "rt": 40,
+       "full_rt": true
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Brantice – Zátor – Čaková, one bus. The way back goes by Zátor, točna, as the 12:40 does; the 14:15, 15:55 and 18:50 really go straight and are 10 minutes faster. The 15:00 from Krnov to Zátor comes back as 815 and is on the card of 815."
+  },
+  "815": {
+   "core": [],
+   "sim": [
+    {
+     "name": "814 + 815",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Zátor, škola",
+       "lay": 2,
+       "at": [
+        "15:00"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, obchodní centrum",
+        "Krnov, Kostelec, tělocvična",
+        "Krnov, Kostelec, kostel",
+        "Krnov, Kostelec, Kostelecký vrch",
+        "Brantice, Jednota",
+        "Brantice, u kříže",
+        "Brantice, obecní úřad",
+        "Brantice, restaurace Pod Velehradem",
+        "Brantice, rozcestí k železniční stanici",
+        "Zátor, u mostu",
+        "Zátor, obecní úřad",
+        "Zátor, kyselka",
+        "Zátor, DPS",
+        "Zátor, č.68",
+        "Zátor, pod točnou",
+        "Zátor, točna",
+        "Zátor, pod točnou",
+        "Zátor, č.68",
+        "Zátor, DPS",
+        "Zátor, kyselka",
+        "Zátor, obecní úřad",
+        "Zátor, škola"
+       ],
+       "lines": [
+        "814z"
+       ]
+      },
+      {
+       "fr": "Zátor, škola",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "15:40"
+       ],
+       "stops": [
+        "Zátor, škola",
+        "Zátor, Iktus",
+        "Čaková, Jednota",
+        "Čaková, restaurace",
+        "Čaková, škola",
+        "Čaková, garáž ČSAD",
+        "Čaková, konečná",
+        "Krasov, rozcestí Čaková",
+        "Krasov, obecní úřad",
+        "Krasov, garáže ČSAD",
+        "Krasov, točna",
+        "Krasov, garáže ČSAD",
+        "Krasov, obecní úřad",
+        "Krasov, rozcestí Čaková",
+        "Krasov, rekr.stř.",
+        "Brantice, Radim, Radímek",
+        "Brantice, Radim, střed",
+        "Krnov, Kostelec, kostel",
+        "Krnov, obchodní centrum",
+        "Krnov, autobusová stanice"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "816 + 815",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, železniční stanice",
+       "to": "Krasov, točna",
+       "lay": 2,
+       "at": [
+        "13:50"
+       ],
+       "stops": [
+        "Krnov, železniční stanice",
+        "Krnov, obchodní centrum",
+        "Krnov, autobusová stanice",
+        "Krnov, Lázně",
+        "Krnov, Čsl.armády",
+        "Krnov, mlékárna",
+        "Krnov, Brantická statek",
+        "Krnov, Pastýřská",
+        "Krnov, Kaprasova",
+        "Brantice, Jednota",
+        "Brantice, u kříže",
+        "Brantice, obecní úřad",
+        "Brantice, Radim, střed",
+        "Brantice, Radim, Radímek",
+        "Krasov, rekr.stř.",
+        "Krasov, rozcestí Čaková",
+        "Krasov, obecní úřad",
+        "Krasov, garáže ČSAD",
+        "Krasov, točna"
+       ],
+       "lines": [
+        "816"
+       ],
+       "only": [
+        "13:50"
+       ]
+      },
+      {
+       "fr": "Krasov, točna",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "14:30"
+       ],
+       "stops": [
+        "Krasov, točna",
+        "Krasov, garáže ČSAD",
+        "Krasov, obecní úřad",
+        "Krasov, rozcestí Čaková",
+        "Krasov, rekr.stř.",
+        "Brantice, Radim, Radímek",
+        "Brantice, Radim, střed",
+        "Krnov, obchodní centrum",
+        "Krnov, autobusová stanice"
+       ],
+       "starts": true
+      },
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Krnov, železniční stanice",
+       "untimed": true,
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice"
+       ],
+       "road": [
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice"
+       ],
+       "rt": 4,
+       "note": "empty"
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Krasov – Čaková – Zátor runs only towards Krnov in the afternoon, each time as the way back of a bus that came as another line: Krnov 15:00 as 814 to Zátor, škola, back at 15:40 as 815 (814 + 815), and Krnov station 13:50 as 816 to Krasov, back at 14:30 as 815 (816 + 815)."
+  },
+  "816": {
+   "core": [],
+   "sim": [
+    {
+     "name": "816",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, železniční stanice",
+       "to": "Krasov, točna",
+       "lay": 2,
+       "at": [
+        "15:10",
+        "17:45",
+        "11:55"
+       ],
+       "stops": [
+        "Krnov, železniční stanice",
+        "Krnov, obchodní centrum",
+        "Krnov, autobusová stanice",
+        "Krnov, Lázně",
+        "Krnov, Čsl.armády",
+        "Krnov, mlékárna",
+        "Krnov, Brantická statek",
+        "Krnov, Pastýřská",
+        "Krnov, Kaprasova",
+        "Brantice, Jednota",
+        "Brantice, u kříže",
+        "Brantice, obecní úřad",
+        "Brantice, Radim, střed",
+        "Brantice, Radim, Radímek",
+        "Krasov, rekr.stř.",
+        "Krasov, rozcestí Čaková",
+        "Krasov, obecní úřad",
+        "Krasov, garáže ČSAD",
+        "Krasov, točna"
+       ],
+       "skip": [
+        "13:50"
+       ]
+      },
+      {
+       "fr": "Krasov, točna",
+       "to": "Krnov, železniční stanice",
+       "lay": 0,
+       "at": [
+        "12:30",
+        "15:45",
+        "19:00"
+       ],
+       "stops": [
+        "Krasov, točna",
+        "Krasov, garáže ČSAD",
+        "Krasov, obecní úřad",
+        "Krasov, rozcestí Čaková",
+        "Krasov, rekr.stř.",
+        "Brantice, Radim, Radímek",
+        "Brantice, Radim, střed",
+        "Brantice, obecní úřad",
+        "Brantice, u kříže",
+        "Brantice, Jednota",
+        "Krnov, Kaprasova",
+        "Krnov, Pastýřská",
+        "Krnov, Brantická statek",
+        "Krnov, mlékárna",
+        "Krnov, Čsl.armády",
+        "Krnov, Lázně",
+        "Krnov, autobusová stanice",
+        "Krnov, obchodní centrum",
+        "Krnov, železniční stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Krnov station – bus station – Brantice – Krasov, one bus. The 13:50 comes back as 815 and is on the card of 815."
+  },
+  "817": {
+   "core": [],
+   "sim": [
+    {
+     "name": "817",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "14:00"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, ZŠ Žižkova",
+        "Krnov, Opavská sídliště",
+        "Krnov, Opavská kotelna",
+        "Krnov, Petrův důl",
+        "Krnov, Červený dvůr",
+        "Úvalno, Dolní rozcestí",
+        "Úvalno, Kostel",
+        "Úvalno, K Pochni",
+        "Úvalno, hájenka",
+        "Býkov, Jednota",
+        "Býkov, rozcestí",
+        "Býkov, Láryšov, rozcestí Dubnice",
+        "Krnov, Čsl.armády",
+        "Krnov, autobusová stanice"
+       ],
+       "only": [
+        "5:40",
+        "8:30",
+        "11:40",
+        "14:00"
+       ]
+      },
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "15:05"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, Kaufland",
+        "Krnov, Opavská sídliště",
+        "Krnov, Opavská kotelna",
+        "Krnov, Petrův důl",
+        "Krnov, Červený dvůr",
+        "Úvalno, Dolní rozcestí",
+        "Úvalno, Kostel",
+        "Úvalno, K Pochni",
+        "Úvalno, hájenka",
+        "Býkov, Jednota",
+        "Býkov, rozcestí",
+        "Býkov, Láryšov, rozcestí Dubnice",
+        "Krnov, Čsl.armády",
+        "Krnov, autobusová stanice"
+       ],
+       "only": [
+        "15:05"
+       ]
+      },
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "16:30"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, Čsl.armády",
+        "Býkov, Láryšov, rozcestí Dubnice",
+        "Býkov, rozcestí",
+        "Býkov, Jednota",
+        "Úvalno, hájenka",
+        "Úvalno, K Pochni",
+        "Úvalno, Kostel",
+        "Úvalno, Dolní rozcestí",
+        "Krnov, Červený dvůr",
+        "Krnov, Petrův důl",
+        "Krnov, Opavská kotelna",
+        "Krnov, Opavská sídliště",
+        "Krnov, Kaufland",
+        "Krnov, autobusová stanice"
+       ],
+       "only": [
+        "4:55",
+        "7:00",
+        "9:20",
+        "16:30"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "817 Úvalno",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Úvalno, K Pochni",
+       "lay": 2,
+       "at": [
+        "13:05"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, ZŠ Žižkova",
+        "Krnov, Opavská sídliště",
+        "Krnov, Opavská kotelna",
+        "Krnov, Petrův důl",
+        "Krnov, Červený dvůr",
+        "Úvalno, Dolní rozcestí",
+        "Úvalno, Kostel",
+        "Úvalno, K Pochni"
+       ],
+       "only": [
+        "13:05"
+       ]
+      },
+      {
+       "fr": "Úvalno, K Pochni",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "13:25"
+       ],
+       "stops": [
+        "Úvalno, K Pochni",
+        "Úvalno, Kostel",
+        "Úvalno, Dolní rozcestí",
+        "Krnov, Červený dvůr",
+        "Krnov, Petrův důl",
+        "Krnov, Opavská kotelna",
+        "Krnov, Opavská sídliště",
+        "Krnov, Kaufland",
+        "Krnov, autobusová stanice"
+       ],
+       "starts": true
+      }
+     ]
+    }
+   ],
+   "note": "Rounds from Krnov by Úvalno and Býkov, one bus (817): at 14:00 and 15:05 out by Úvalno and back by Býkov, at 16:30 the other way round. 817 Úvalno is the 13:05 to Úvalno, K Pochni and back."
+  },
+  "818": {
+   "core": [],
+   "sim": [
+    {
+     "name": "818",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Brumovice, Úblo, točna",
+       "lay": 2,
+       "at": [
+        "15:10",
+        "17:40",
+        "11:05"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, Kaufland",
+        "Krnov, Opavská sídliště",
+        "Krnov, Opavská kotelna",
+        "Krnov, Petrův důl",
+        "Krnov, Červený dvůr",
+        "Úvalno, Dolní rozcestí",
+        "Úvalno, Kostel",
+        "Úvalno, K Pochni",
+        "Úvalno, Kostel",
+        "Úvalno, Dolní rozcestí",
+        "Brumovice, Skrochovice, železniční stanice",
+        "Brumovice, č.91",
+        "Brumovice, U Parku",
+        "Brumovice, rozcestí Heraltice",
+        "Brumovice, Úblo, škola",
+        "Brumovice, Úblo, točna"
+       ],
+       "full_rt": true
+      },
+      {
+       "fr": "Brumovice, Úblo, točna",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "15:03",
+        "17:40",
+        "19:40"
+       ],
+       "stops": [
+        "Brumovice, Úblo, točna",
+        "Brumovice, Úblo, škola",
+        "Brumovice, rozcestí Heraltice",
+        "Brumovice, U Parku",
+        "Brumovice, č.91",
+        "Brumovice, Skrochovice, železniční stanice",
+        "Úvalno, Kulturní dům",
+        "Krnov, Červený dvůr",
+        "Krnov, Petrův důl",
+        "Krnov, Opavská kotelna",
+        "Krnov, Opavská sídliště",
+        "Krnov, Kaufland",
+        "Krnov, autobusová stanice"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "818 Skrochovice",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Brumovice, Úblo, točna",
+       "to": "Brumovice, Skrochovice, most",
+       "lay": 2,
+       "at": [
+        "14:30",
+        "15:40",
+        "19:00",
+        "11:41"
+       ],
+       "stops": [
+        "Brumovice, Úblo, točna",
+        "Brumovice, Úblo, škola",
+        "Brumovice, rozcestí Heraltice",
+        "Brumovice, U Parku",
+        "Brumovice, č.91",
+        "Brumovice, Skrochovice, železniční stanice",
+        "Brumovice, Skrochovice, most"
+       ],
+       "notvia": [
+        "Neplachovice, škola"
+       ]
+      },
+      {
+       "fr": "Brumovice, Skrochovice, most",
+       "to": "Brumovice, Úblo, točna",
+       "lay": 2,
+       "at": [
+        "12:00",
+        "14:50",
+        "16:00",
+        "19:20"
+       ],
+       "stops": [
+        "Brumovice, Skrochovice, most",
+        "Brumovice, Skrochovice, železniční stanice",
+        "Brumovice, č.91",
+        "Brumovice, U Parku",
+        "Brumovice, rozcestí Heraltice",
+        "Brumovice, Úblo, škola",
+        "Brumovice, Úblo, točna"
+       ],
+       "starts": true
+      }
+     ]
+    },
+    {
+     "name": "818 Neplachovice",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Brumovice, Úblo, točna",
+       "to": "Neplachovice, škola",
+       "lay": 2,
+       "at": [
+        "12:30",
+        "13:30"
+       ],
+       "stops": [
+        "Brumovice, Úblo, točna",
+        "Brumovice, Úblo, škola",
+        "Brumovice, rozcestí Heraltice",
+        "Brumovice, U Parku",
+        "Brumovice, č.91",
+        "Brumovice, Skrochovice, železniční stanice",
+        "Brumovice, Skrochovice, most",
+        "Holasovice, železniční stanice",
+        "Neplachovice, škola"
+       ]
+      },
+      {
+       "fr": "Neplachovice, škola",
+       "to": "Brumovice, Úblo, točna",
+       "lay": 1,
+       "at": [
+        "13:05",
+        "14:10"
+       ],
+       "stops": [
+        "Neplachovice, škola",
+        "Holasovice, železniční stanice",
+        "Brumovice, Skrochovice, most",
+        "Brumovice, Skrochovice, železniční stanice",
+        "Brumovice, č.91",
+        "Brumovice, U Parku",
+        "Brumovice, rozcestí Heraltice",
+        "Brumovice, Úblo, škola",
+        "Brumovice, Úblo, točna"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Úvalno – Brumovice – Úblo (818) and two shuttles from Úblo: to Skrochovice, most (818 Skrochovice) and to Neplachovice, škola (818 Neplachovice). 818 goes out by Úvalno, K Pochni, as the 17:40 does. The 15:10 really goes straight and is at Úblo at 15:39; here it comes about 15:46, so it misses the 15:40 to Skrochovice (next at 19:00)."
+  },
+  "819": {
+   "core": [],
+   "sim": [
+    {
+     "name": "819",
+     "every": 60,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Bruntál, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "16:00"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, obchodní centrum",
+        "Krnov, Kostelec, tělocvična",
+        "Krnov, Kostelec, kostel",
+        "Krnov, Kostelec, Kostelecký vrch",
+        "Brantice, Jednota",
+        "Brantice, u kříže",
+        "Brantice, obecní úřad",
+        "Brantice, restaurace Pod Velehradem",
+        "Brantice, rozcestí k železniční stanici",
+        "Zátor, u mostu",
+        "Zátor, škola",
+        "Zátor, Iktus",
+        "Nové Heřminovy",
+        "Nové Heřminovy, UNEKO",
+        "Nové Heřminovy, pošta",
+        "Oborná, dol.zastávka",
+        "Oborná, zastávka",
+        "Oborná, požární zbrojnice",
+        "Bruntál, Krnovská",
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, autobusová stanice"
+       ],
+       "rt": 43
+      },
+      {
+       "fr": "Bruntál, autobusová stanice",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "12:00"
+       ],
+       "stops": [
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice",
+        "Bruntál, Krnovská",
+        "Oborná, požární zbrojnice",
+        "Oborná, zastávka",
+        "Oborná, dol.zastávka",
+        "Nové Heřminovy, pošta",
+        "Nové Heřminovy, UNEKO",
+        "Nové Heřminovy",
+        "Zátor, Iktus",
+        "Zátor, škola",
+        "Zátor, u mostu",
+        "Brantice, rozcestí k železniční stanici",
+        "Brantice, restaurace Pod Velehradem",
+        "Brantice, obecní úřad",
+        "Brantice, u kříže",
+        "Brantice, Jednota",
+        "Krnov, Kostelec, Kostelecký vrch",
+        "Krnov, Kostelec, kostel",
+        "Krnov, Kostelec, tělocvična",
+        "Krnov, obchodní centrum",
+        "Krnov, autobusová stanice"
+       ],
+       "rt": 47
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Brantice – Zátor – Nové Heřminovy – Bruntál, the main line between the two towns. Simplified to every hour from both ends (six real trips to Bruntál, seven back)."
+  },
+  "822": {
+   "core": [],
+   "sim": [
+    {
+     "name": "822",
+     "every": 90,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Hošťálkovy, Staré Purkartice, točna",
+       "lay": 2,
+       "at": [
+        "14:25"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Krnov, Krásné Loučky, pila",
+        "Hošťálkovy, dolní zastávka",
+        "Hošťálkovy, kulturní dům",
+        "Hošťálkovy, Vraclávek, hasičská louka",
+        "Hošťálkovy, Vraclávek, střed",
+        "Hošťálkovy, Vraclávek, restaurace",
+        "Hošťálkovy, Křížová",
+        "Hošťálkovy, Staré Purkartice, vlek",
+        "Hošťálkovy, Staré Purkartice, točna"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Hošťálkovy, Staré Purkartice, točna",
+       "to": "Krnov, autobusová stanice",
+       "lay": 0,
+       "at": [
+        "14:55"
+       ],
+       "stops": [
+        "Hošťálkovy, Staré Purkartice, točna",
+        "Hošťálkovy, Staré Purkartice, vlek",
+        "Hošťálkovy, Křížová",
+        "Hošťálkovy, Vraclávek, restaurace",
+        "Hošťálkovy, Vraclávek, střed",
+        "Hošťálkovy, Vraclávek, hasičská louka",
+        "Hošťálkovy, kulturní dům",
+        "Hošťálkovy, dolní zastávka",
+        "Krnov, Krásné Loučky, pila",
+        "Krnov, Krásné Loučky, obchod",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Albrechtická věžák",
+        "Krnov, železniční stanice",
+        "Krnov, autobusová stanice"
+       ],
+       "rt": 31
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Krásné Loučky – Hošťálkovy – Staré Purkartice, one bus. Simplified to every 90 minutes (four real trips out, five back); two trips back really go round by Chomýž, which is on 805."
+  },
+  "824": {
+   "core": [],
+   "sim": [
+    {
+     "name": "824",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Vrbno p.Prad., zámeček",
+       "lay": 2,
+       "at": [
+        "12:05"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Město Albrechtice, Linhartovy, rozcestí",
+        "Město Albrechtice, rozcestí Burkvíz",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, Pod Lipami",
+        "Město Albrechtice, Hynčice, U rybníčku",
+        "Město Albrechtice, Hynčice, střed",
+        "Město Albrechtice, Hynčice, rozcestí Valštejn",
+        "Město Albrechtice, Hynčice, rozcestí Dl.Voda",
+        "Holčovice, Hejnov",
+        "Holčovice, bytovky",
+        "Holčovice, pošta",
+        "Holčovice, Komora",
+        "Holčovice, Spálené",
+        "Holčovice, Spálené, točna",
+        "Holčovice, Spálené, rozcestí",
+        "Heřmanovice, hájenka",
+        "Heřmanovice, zastávka",
+        "Heřmanovice, restaurace",
+        "Heřmanovice, rozcestí",
+        "Heřmanovice, Drakov",
+        "Vrbno p.Prad., Mnichov, Dom.důch.",
+        "Vrbno p.Prad., Mnichov, Rákosí",
+        "Vrbno p.Prad., Železná, rozcestí",
+        "Vrbno p.Prad., rozcestí Ludvíkov",
+        "Vrbno p.Prad., Dřevokombinát",
+        "Vrbno p.Prad., centrum",
+        "Vrbno p.Prad., železniční stanice",
+        "Vrbno p.Prad., zámeček"
+       ]
+      },
+      {
+       "fr": "Vrbno p.Prad., zámeček",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "14:18"
+       ],
+       "stops": [
+        "Vrbno p.Prad., zámeček",
+        "Vrbno p.Prad., železniční stanice",
+        "Vrbno p.Prad., centrum",
+        "Vrbno p.Prad., Dřevokombinát",
+        "Vrbno p.Prad., rozcestí Ludvíkov",
+        "Vrbno p.Prad., Železná, rozcestí",
+        "Vrbno p.Prad., Mnichov, Rákosí",
+        "Vrbno p.Prad., Mnichov, Dom.důch.",
+        "Heřmanovice, Drakov",
+        "Heřmanovice, rozcestí",
+        "Heřmanovice, restaurace",
+        "Heřmanovice, zastávka",
+        "Heřmanovice, hájenka",
+        "Holčovice, Spálené, rozcestí",
+        "Holčovice, Spálené, točna",
+        "Holčovice, Spálené",
+        "Holčovice, Komora",
+        "Holčovice, pošta",
+        "Holčovice, bytovky",
+        "Holčovice, Hejnov",
+        "Město Albrechtice, Hynčice, rozcestí Dl.Voda",
+        "Město Albrechtice, Hynčice, rozcestí Valštejn",
+        "Město Albrechtice, Hynčice, střed",
+        "Město Albrechtice, Hynčice, U rybníčku",
+        "Město Albrechtice, Pod Lipami",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, škola",
+        "Město Albrechtice, Opavice, statek",
+        "Město Albrechtice, Opavice",
+        "Město Albrechtice, Linhartovy, č.21",
+        "Město Albrechtice, Linhartovy, restaurace",
+        "Krnov, Krásné Loučky, obchod",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Albrechtická věžák",
+        "Krnov, železniční stanice",
+        "Krnov, autobusová stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Město Albrechtice – Heřmanovice – Vrbno, zámeček: one round in the afternoon."
+  },
+  "831": {
+   "core": [],
+   "sim": [
+    {
+     "name": "831",
+     "every": 240,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Slezské Pavlovice",
+       "lay": 2,
+       "at": [
+        "14:45"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Město Albrechtice, Linhartovy, restaurace",
+        "Město Albrechtice, Linhartovy, č.21",
+        "Město Albrechtice, Opavice",
+        "Město Albrechtice, Opavice, statek",
+        "Město Albrechtice, škola",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, silo",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Třemešná, železniční stanice",
+        "Liptaň, na kopci",
+        "Liptaň",
+        "Dívčí Hrad, rozcestí",
+        "Dívčí Hrad, škola",
+        "Dívčí Hrad, bažantnice",
+        "Liptaň, Horní Povelice, rozcestí",
+        "Bohušov, Dolní Povelice",
+        "Bohušov, Benzina",
+        "Bohušov, Karlov",
+        "Osoblaha, škola",
+        "Osoblaha, autobusová stanice",
+        "Osoblaha, rozcestí Hlinka",
+        "Osoblaha, jatky",
+        "Slezské Pavlovice"
+       ]
+      },
+      {
+       "fr": "Slezské Pavlovice",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "16:17"
+       ],
+       "stops": [
+        "Slezské Pavlovice",
+        "Osoblaha, jatky",
+        "Osoblaha, rozcestí Hlinka",
+        "Osoblaha, autobusová stanice",
+        "Osoblaha, škola",
+        "Bohušov, Benzina",
+        "Bohušov, Dolní Povelice",
+        "Liptaň, Horní Povelice, rozcestí",
+        "Dívčí Hrad, bažantnice",
+        "Dívčí Hrad, rozcestí",
+        "Liptaň",
+        "Liptaň, na kopci",
+        "Třemešná, železniční stanice",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Město Albrechtice, silo",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, škola",
+        "Město Albrechtice, Opavice, statek",
+        "Město Albrechtice, Opavice",
+        "Město Albrechtice, Linhartovy, č.21",
+        "Město Albrechtice, Linhartovy, restaurace",
+        "Krnov, Krásné Loučky, obchod",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Albrechtická věžák",
+        "Krnov, železniční stanice",
+        "Krnov, autobusová stanice"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "831 Město Albrechtice",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Město Albrechtice, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "14:05"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Město Albrechtice, Linhartovy, restaurace",
+        "Město Albrechtice, Linhartovy, č.21",
+        "Město Albrechtice, Opavice",
+        "Město Albrechtice, Opavice, statek",
+        "Město Albrechtice, škola",
+        "Město Albrechtice, autobusová stanice"
+       ],
+       "only": [
+        "14:05"
+       ]
+      },
+      {
+       "fr": "Město Albrechtice, autobusová stanice",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "14:51"
+       ],
+       "stops": [
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, škola",
+        "Město Albrechtice, Opavice, statek",
+        "Město Albrechtice, Opavice",
+        "Město Albrechtice, Linhartovy, č.21",
+        "Město Albrechtice, Linhartovy, restaurace",
+        "Krnov, Krásné Loučky, obchod",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Albrechtická věžák",
+        "Krnov, železniční stanice",
+        "Krnov, autobusová stanice"
+       ],
+       "starts": true
+      }
+     ]
+    },
+    {
+     "name": "831 zóna",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Slezské Pavlovice",
+       "to": "Krnov, průmyslová zóna I",
+       "lay": 2,
+       "at": [
+        "19:47"
+       ],
+       "stops": [
+        "Slezské Pavlovice",
+        "Osoblaha, jatky",
+        "Osoblaha, rozcestí Hlinka",
+        "Osoblaha, autobusová stanice",
+        "Osoblaha, škola",
+        "Bohušov, Benzina",
+        "Bohušov, Dolní Povelice",
+        "Liptaň, Horní Povelice, rozcestí",
+        "Dívčí Hrad, bažantnice",
+        "Dívčí Hrad, rozcestí",
+        "Liptaň",
+        "Liptaň, na kopci",
+        "Třemešná, železniční stanice",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Město Albrechtice, silo",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, škola",
+        "Město Albrechtice, Opavice, statek",
+        "Město Albrechtice, Opavice",
+        "Město Albrechtice, Linhartovy, č.21",
+        "Město Albrechtice, Linhartovy, restaurace",
+        "Krnov, Krásné Loučky, obchod",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Albrechtická věžák",
+        "Krnov, železniční stanice",
+        "Krnov, autobusová stanice",
+        "Krnov, Kaufland",
+        "Krnov, Opavská sídliště",
+        "Krnov, Opavská kotelna",
+        "Krnov, Petrův důl",
+        "Krnov, průmyslová zóna II",
+        "Krnov, průmyslová zóna I"
+       ]
+      },
+      {
+       "fr": "Krnov, průmyslová zóna I",
+       "to": "Krnov, průmyslová zóna II",
+       "untimed": true,
+       "stops": [
+        "Krnov, průmyslová zóna I",
+        "Krnov, průmyslová zóna II"
+       ],
+       "road": [
+        "Krnov, průmyslová zóna I",
+        "Krnov, průmyslová zóna II"
+       ],
+       "rt": 1,
+       "note": "empty"
+      },
+      {
+       "fr": "Krnov, průmyslová zóna II",
+       "to": "Slezské Pavlovice",
+       "lay": 2,
+       "at": [
+        "22:25"
+       ],
+       "stops": [
+        "Krnov, průmyslová zóna II",
+        "Krnov, průmyslová zóna I",
+        "Krnov, Petrův důl",
+        "Krnov, Opavská kotelna",
+        "Krnov, Opavská sídliště",
+        "Krnov, Kaufland",
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Město Albrechtice, Linhartovy, restaurace",
+        "Město Albrechtice, Linhartovy, č.21",
+        "Město Albrechtice, Opavice",
+        "Město Albrechtice, Opavice, statek",
+        "Město Albrechtice, škola",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, silo",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Třemešná, železniční stanice",
+        "Liptaň, na kopci",
+        "Liptaň",
+        "Dívčí Hrad, rozcestí",
+        "Dívčí Hrad, bažantnice",
+        "Liptaň, Horní Povelice, rozcestí",
+        "Bohušov, Dolní Povelice",
+        "Bohušov, Benzina",
+        "Osoblaha, škola",
+        "Osoblaha, autobusová stanice",
+        "Osoblaha, rozcestí Hlinka",
+        "Osoblaha, jatky",
+        "Slezské Pavlovice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Město Albrechtice – Dívčí Hrad – Osoblaha – Slezské Pavlovice every 4 hours (831), the 14:05 to Město Albrechtice and back (831 Město Albrechtice), and the night-shift bus Slezské Pavlovice 19:47 – Krnov, průmyslová zóna, back at 22:25 (831 zóna). The 12:17 from Slezské Pavlovice is the bus of the 832 from Krnov at 10:30, passengers stay on. The 14:17 Osoblaha – Dolní Povelice is on the card of 833."
+  },
+  "832": {
+   "core": [],
+   "sim": [
+    {
+     "name": "832",
+     "every": 120,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Slezské Pavlovice",
+       "lay": 2,
+       "at": [
+        "16:20"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Město Albrechtice, Linhartovy, restaurace",
+        "Město Albrechtice, Linhartovy, č.21",
+        "Město Albrechtice, Opavice",
+        "Město Albrechtice, Opavice, statek",
+        "Město Albrechtice, škola",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, silo",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Třemešná, železniční stanice",
+        "Liptaň, na kopci",
+        "Liptaň",
+        "Liptaň, rozcestí Bučávka",
+        "Liptaň, Bučávka",
+        "Liptaň, Horní Povelice, obchod",
+        "Slezské Rudoltice, Amalín, železniční stanice",
+        "Slezské Rudoltice, u kostela",
+        "Slezské Rudoltice, náměstí",
+        "Rusín, Hrozová",
+        "Rusín",
+        "Rusín, Matějovice",
+        "Bohušov, Kašnice",
+        "Bohušov, obchod",
+        "Bohušov, Karlov",
+        "Osoblaha, škola",
+        "Osoblaha, autobusová stanice",
+        "Osoblaha, rozcestí Hlinka",
+        "Osoblaha, jatky",
+        "Slezské Pavlovice"
+       ],
+       "core_to": "Osoblaha, autobusová stanice",
+       "rt": 98
+      },
+      {
+       "fr": "Slezské Pavlovice",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "14:23"
+       ],
+       "stops": [
+        "Slezské Pavlovice",
+        "Osoblaha, jatky",
+        "Osoblaha, rozcestí Hlinka",
+        "Osoblaha, autobusová stanice",
+        "Osoblaha, škola",
+        "Bohušov, obchod",
+        "Bohušov, Kašnice",
+        "Rusín, Matějovice",
+        "Rusín",
+        "Rusín, Hrozová",
+        "Slezské Rudoltice, náměstí",
+        "Slezské Rudoltice, u kostela",
+        "Slezské Rudoltice, Víno",
+        "Slezské Rudoltice, u kostela",
+        "Slezské Rudoltice, Amalín, železniční stanice",
+        "Liptaň, Horní Povelice, obchod",
+        "Liptaň, rozcestí Bučávka",
+        "Liptaň",
+        "Liptaň, na kopci",
+        "Třemešná, železniční stanice",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Město Albrechtice, silo",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, škola",
+        "Město Albrechtice, Opavice, statek",
+        "Město Albrechtice, Opavice",
+        "Město Albrechtice, Linhartovy, č.21",
+        "Město Albrechtice, Linhartovy, restaurace",
+        "Krnov, Krásné Loučky, obchod",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Albrechtická věžák",
+        "Krnov, železniční stanice",
+        "Krnov, autobusová stanice"
+       ],
+       "core_to": "Město Albrechtice, autobusová stanice",
+       "rt": 93
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Město Albrechtice – Slezské Rudoltice – Rusín – Osoblaha – Slezské Pavlovice. Simplified to every 2 hours (four real trips out, three back); the trips that end or start at Osoblaha run on from and to Slezské Pavlovice. The way back goes by Slezské Rudoltice, Víno, as the 14:23 does. The 832 from Krnov at 10:30 runs on as 833 and 831 (Slezské Pavlovice 12:17) without a change."
+  },
+  "833": {
+   "core": [],
+   "sim": [
+    {
+     "name": "833 + 902",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Jindřichov, železniční stanice",
+       "lay": 2,
+       "at": [
+        "14:25"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Město Albrechtice, Linhartovy, rozcestí",
+        "Město Albrechtice, rozcestí Burkvíz",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, rozcestí Dakon",
+        "Město Albrechtice, silo",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Třemešná, železniční stanice",
+        "Třemešná, obecní úřad",
+        "Třemešná, rozcestí Damašek",
+        "Jindřichov, železniční stanice"
+       ],
+       "notvia": [
+        "Osoblaha, autobusová stanice",
+        "Vysoká, Bartultovice"
+       ],
+       "skip": [
+        "12:35",
+        "15:45"
+       ],
+       "lines": [
+        "833"
+       ]
+      },
+      {
+       "fr": "Jindřichov, železniční stanice",
+       "to": "Jindřichov, škola",
+       "untimed": true,
+       "stops": [
+        "Jindřichov, železniční stanice",
+        "Jindřichov, škola"
+       ],
+       "road": [
+        "Jindřichov, železniční stanice",
+        "Jindřichov, u zámku",
+        "Jindřichov, kino",
+        "Jindřichov, škola"
+       ],
+       "rt": 4,
+       "note": "empty"
+      },
+      {
+       "fr": "Jindřichov, škola",
+       "to": "Osoblaha, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "15:33"
+       ],
+       "stops": [
+        "Jindřichov, škola",
+        "Jindřichov, kino",
+        "Jindřichov, u zámku",
+        "Jindřichov, železniční stanice",
+        "Jindřichov, u zámku",
+        "Jindřichov, statek",
+        "Jindřichov, Arnultovice, kulturní dům",
+        "Vysoká, rozcestí",
+        "Vysoká, střed",
+        "Vysoká, Bartultovice",
+        "Vysoká, střed",
+        "Vysoká, rozcestí",
+        "Vysoká, Pitárné, u Grossmanů",
+        "Vysoká, Pitárné, rozcestí",
+        "Vysoká, Pitárné, u Němečků",
+        "Dívčí Hrad, Životice",
+        "Dívčí Hrad, škola",
+        "Hlinka, střed",
+        "Hlinka, Rylovka",
+        "Slezské Pavlovice",
+        "Osoblaha, jatky",
+        "Osoblaha, rozcestí Hlinka",
+        "Osoblaha, autobusová stanice"
+       ],
+       "lines": [
+        "902o"
+       ]
+      },
+      {
+       "fr": "Osoblaha, autobusová stanice",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "16:44"
+       ],
+       "stops": [
+        "Osoblaha, autobusová stanice",
+        "Osoblaha, rozcestí Hlinka",
+        "Hlinka, Rylovka",
+        "Hlinka, střed",
+        "Dívčí Hrad, škola",
+        "Dívčí Hrad, Životice",
+        "Vysoká, Pitárné, u Němečků",
+        "Vysoká, Pitárné, rozcestí",
+        "Vysoká, rozcestí",
+        "Vysoká, střed",
+        "Vysoká, Bartultovice",
+        "Vysoká, střed",
+        "Vysoká, rozcestí",
+        "Jindřichov, Arnultovice, kulturní dům",
+        "Jindřichov, statek",
+        "Jindřichov, u zámku",
+        "Jindřichov, železniční stanice",
+        "Třemešná, rozcestí Damašek",
+        "Třemešná, obecní úřad",
+        "Třemešná, železniční stanice",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Město Albrechtice, silo",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, rozcestí Burkvíz",
+        "Město Albrechtice, Linhartovy, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Albrechtická věžák",
+        "Krnov, železniční stanice",
+        "Krnov, autobusová stanice"
+       ],
+       "lines": [
+        "833"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "833 + 831",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Bohušov, Dolní Povelice",
+       "lay": 2,
+       "at": [
+        "12:35"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Město Albrechtice, Linhartovy, rozcestí",
+        "Město Albrechtice, rozcestí Burkvíz",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, silo",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Třemešná, železniční stanice",
+        "Třemešná, obecní úřad",
+        "Třemešná, rozcestí Damašek",
+        "Jindřichov, železniční stanice",
+        "Jindřichov, škola",
+        "Jindřichov, u zámku",
+        "Jindřichov, statek",
+        "Jindřichov, Arnultovice, kulturní dům",
+        "Vysoká, rozcestí",
+        "Vysoká, náves",
+        "Vysoká, Bartultovice",
+        "Vysoká, střed",
+        "Vysoká, rozcestí",
+        "Vysoká, Pitárné, u Grossmanů",
+        "Vysoká, Pitárné, rozcestí",
+        "Vysoká, Pitárné, u Němečků",
+        "Dívčí Hrad, Životice",
+        "Dívčí Hrad, škola",
+        "Hlinka, střed",
+        "Hlinka, Rylovka",
+        "Slezské Pavlovice",
+        "Osoblaha, jatky",
+        "Osoblaha, rozcestí Hlinka",
+        "Osoblaha, autobusová stanice",
+        "Osoblaha, škola",
+        "Bohušov, Karlov",
+        "Bohušov, Benzina",
+        "Bohušov, Dolní Povelice"
+       ],
+       "lines": [
+        "833o"
+       ]
+      },
+      {
+       "fr": "Bohušov, Dolní Povelice",
+       "to": "Osoblaha, autobusová stanice",
+       "untimed": true,
+       "stops": [
+        "Bohušov, Dolní Povelice",
+        "Osoblaha, autobusová stanice"
+       ],
+       "road": [
+        "Bohušov, Dolní Povelice",
+        "Osoblaha, autobusová stanice"
+       ],
+       "rt": 11,
+       "note": "empty"
+      },
+      {
+       "fr": "Osoblaha, autobusová stanice",
+       "to": "Krnov, autobusová stanice",
+       "lay": 0,
+       "at": [
+        "14:44"
+       ],
+       "stops": [
+        "Osoblaha, autobusová stanice",
+        "Osoblaha, rozcestí Hlinka",
+        "Hlinka, Rylovka",
+        "Hlinka, střed",
+        "Dívčí Hrad, škola",
+        "Dívčí Hrad, Životice",
+        "Vysoká, Pitárné, u Němečků",
+        "Vysoká, Pitárné, rozcestí",
+        "Vysoká, rozcestí",
+        "Vysoká, střed",
+        "Vysoká, Bartultovice",
+        "Vysoká, střed",
+        "Vysoká, rozcestí",
+        "Jindřichov, Arnultovice, kulturní dům",
+        "Jindřichov, statek",
+        "Jindřichov, u zámku",
+        "Jindřichov, železniční stanice",
+        "Třemešná, rozcestí Damašek",
+        "Třemešná, obecní úřad",
+        "Třemešná, železniční stanice",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Město Albrechtice, silo",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, rozcestí Burkvíz",
+        "Město Albrechtice, Linhartovy, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Albrechtická věžák",
+        "Krnov, železniční stanice",
+        "Krnov, autobusová stanice"
+       ],
+       "core_to": "Jindřichov, železniční stanice",
+       "skip": [
+        "16:44"
+       ],
+       "rt": 72
+      }
+     ]
+    },
+    {
+     "name": "833 Vysoká",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Vysoká, Bartultovice",
+       "lay": 2,
+       "at": [
+        "15:45",
+        "18:05"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Město Albrechtice, Linhartovy, rozcestí",
+        "Město Albrechtice, rozcestí Burkvíz",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, silo",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Třemešná, železniční stanice",
+        "Třemešná, obecní úřad",
+        "Třemešná, rozcestí Damašek",
+        "Jindřichov, železniční stanice",
+        "Jindřichov, u zámku",
+        "Jindřichov, statek",
+        "Jindřichov, Arnultovice, kulturní dům",
+        "Vysoká, rozcestí",
+        "Vysoká, střed",
+        "Vysoká, Bartultovice"
+       ],
+       "notvia": [
+        "Osoblaha, autobusová stanice"
+       ],
+       "core_to": "Jindřichov, železniční stanice",
+       "skip": [
+        "12:35",
+        "14:25"
+       ]
+      },
+      {
+       "fr": "Vysoká, Bartultovice",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "16:40",
+        "19:07"
+       ],
+       "stops": [
+        "Vysoká, Bartultovice",
+        "Vysoká, střed",
+        "Vysoká, rozcestí",
+        "Jindřichov, Arnultovice, kulturní dům",
+        "Jindřichov, statek",
+        "Jindřichov, u zámku",
+        "Jindřichov, železniční stanice",
+        "Třemešná, rozcestí Damašek",
+        "Třemešná, obecní úřad",
+        "Třemešná, železniční stanice",
+        "Třemešná, Rudíkovy, rozcestí",
+        "Město Albrechtice, silo",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, rozcestí Burkvíz",
+        "Město Albrechtice, Linhartovy, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Albrechtická věžák",
+        "Krnov, železniční stanice",
+        "Krnov, autobusová stanice"
+       ],
+       "starts": true
+      }
+     ]
+    },
+    {
+     "name": "833 Hlinka",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Osoblaha, autobusová stanice",
+       "to": "Slezské Pavlovice",
+       "lay": 2,
+       "at": [
+        "11:56",
+        "18:14"
+       ],
+       "stops": [
+        "Osoblaha, autobusová stanice",
+        "Osoblaha, rozcestí Hlinka",
+        "Hlinka, Rylovka",
+        "Hlinka, střed",
+        "Hlinka, Rylovka",
+        "Slezské Pavlovice"
+       ],
+       "lines": [
+        "833h",
+        "833i"
+       ]
+      },
+      {
+       "fr": "Slezské Pavlovice",
+       "to": "Osoblaha, autobusová stanice",
+       "untimed": true,
+       "stops": [
+        "Slezské Pavlovice",
+        "Osoblaha, autobusová stanice"
+       ],
+       "road": [
+        "Slezské Pavlovice",
+        "Osoblaha, jatky",
+        "Osoblaha, rozcestí Hlinka",
+        "Osoblaha, autobusová stanice"
+       ],
+       "rt": 8,
+       "note": "empty"
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Město Albrechtice – Jindřichov – Vysoká – Osoblaha: a few trips a day to different ends, four buses on their real minutes. 833 + 902: the 14:25 to Jindřichov, the school bus on to Osoblaha (15:33 from Jindřichov, škola as 902, from the station as 833, passengers stay on), 16:44 back to Krnov. 833 + 831: the 12:35 to Osoblaha and on as 831 to Bohušov, Dolní Povelice, passengers stay on; back from Osoblaha at 14:44. 833 Vysoká: the 15:45 and the 18:05. 833 Hlinka: 11:56 and 18:14 Osoblaha – Hlinka – Slezské Pavlovice, back empty; the 11:56 is the bus of the 832 from Krnov at 10:30 and goes on as the 831 at 12:17, passengers stay on. Simplified: the 14:44 and the 15:45 really end at Jindřichov; here they run on."
+  },
+  "901": {
+   "core": [],
+   "sim": [
+    {
+     "name": "901",
+     "every": 120,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Zlaté Hory, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "15:05"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, železniční stanice",
+        "Krnov, Albrechtická věžák",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Město Albrechtice, Linhartovy, rozcestí",
+        "Město Albrechtice, rozcestí Burkvíz",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, Pod Lipami",
+        "Město Albrechtice, Hynčice, U rybníčku",
+        "Město Albrechtice, Hynčice, střed",
+        "Město Albrechtice, Hynčice, rozcestí Valštejn",
+        "Město Albrechtice, Hynčice, rozcestí Dl.Voda",
+        "Holčovice, Hejnov",
+        "Holčovice, bytovky",
+        "Holčovice, pošta",
+        "Holčovice, Komora",
+        "Holčovice, Spálené",
+        "Holčovice, Spálené, točna",
+        "Holčovice, Spálené, rozcestí",
+        "Heřmanovice, hájenka",
+        "Heřmanovice, zastávka",
+        "Heřmanovice, restaurace",
+        "Heřmanovice, rozcestí",
+        "Heřmanovice, hřeben",
+        "Zlaté Hory, poutní kostel",
+        "Zlaté Hory, RD",
+        "Zlaté Hory, rozcestí k areálu BOHEMA",
+        "Zlaté Hory, Jednota",
+        "Zlaté Hory, autobusová stanice"
+       ],
+       "rt": 77
+      },
+      {
+       "fr": "Zlaté Hory, autobusová stanice",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "15:44"
+       ],
+       "stops": [
+        "Zlaté Hory, autobusová stanice",
+        "Zlaté Hory, Jednota",
+        "Zlaté Hory, rozcestí k areálu BOHEMA",
+        "Zlaté Hory, RD",
+        "Zlaté Hory, poutní kostel",
+        "Heřmanovice, hřeben",
+        "Heřmanovice, rozcestí",
+        "Heřmanovice, restaurace",
+        "Heřmanovice, zastávka",
+        "Heřmanovice, hájenka",
+        "Holčovice, Spálené, rozcestí",
+        "Holčovice, Spálené, točna",
+        "Holčovice, Spálené",
+        "Holčovice, Komora",
+        "Holčovice, pošta",
+        "Holčovice, bytovky",
+        "Holčovice, Hejnov",
+        "Město Albrechtice, Hynčice, rozcestí Dl.Voda",
+        "Město Albrechtice, Hynčice, rozcestí Valštejn",
+        "Město Albrechtice, Hynčice, střed",
+        "Město Albrechtice, Hynčice, U rybníčku",
+        "Město Albrechtice, Pod Lipami",
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, rozcestí Burkvíz",
+        "Město Albrechtice, Linhartovy, rozcestí",
+        "Krnov, Krásné Loučky, obchod",
+        "Krnov, Chomýž, rozcestí",
+        "Krnov, Albrechtická bytovky",
+        "Krnov, Albrechtická věžák",
+        "Krnov, železniční stanice",
+        "Krnov, autobusová stanice"
+       ],
+       "rt": 72
+      }
+     ]
+    },
+    {
+     "name": "901 Holčovice",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Město Albrechtice, autobusová stanice",
+       "to": "Holčovice, pošta",
+       "lay": 2,
+       "at": [
+        "13:24"
+       ],
+       "stops": [
+        "Město Albrechtice, autobusová stanice",
+        "Město Albrechtice, Pod Lipami",
+        "Město Albrechtice, Hynčice, U rybníčku",
+        "Město Albrechtice, Hynčice, střed",
+        "Město Albrechtice, Hynčice, rozcestí Valštejn",
+        "Město Albrechtice, Hynčice, rozcestí Dl.Voda",
+        "Holčovice, Hejnov",
+        "Holčovice, bytovky",
+        "Holčovice, pošta"
+       ],
+       "starts": true
+      },
+      {
+       "fr": "Holčovice, pošta",
+       "to": "Město Albrechtice, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "13:59"
+       ],
+       "stops": [
+        "Holčovice, pošta",
+        "Holčovice, bytovky",
+        "Holčovice, Hejnov",
+        "Město Albrechtice, Hynčice, rozcestí Dl.Voda",
+        "Město Albrechtice, Hynčice, rozcestí Valštejn",
+        "Město Albrechtice, Hynčice, střed",
+        "Město Albrechtice, Hynčice, U rybníčku",
+        "Město Albrechtice, Pod Lipami",
+        "Město Albrechtice, autobusová stanice"
+       ],
+       "notvia": [
+        "Krnov, autobusová stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Město Albrechtice – Holčovice – Heřmanovice – Zlaté Hory every 2 hours (901), on the real 15:44, 17:44 and 19:44 from Zlaté Hory, and the 13:24 Město Albrechtice – Holčovice and back (901 Holčovice). Simplified: the 13:45, 15:05 and 17:15 from Krnov are bent onto every 2 hours."
+  },
+  "902": {
+   "core": [],
+   "sim": [
+    {
+     "name": "902",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Jindřichov, železniční stanice",
+       "to": "Petrovice, restaurace U hájenky",
+       "lay": 2,
+       "at": [
+        "15:41",
+        "17:46",
+        "11:41"
+       ],
+       "stops": [
+        "Jindřichov, železniční stanice",
+        "Jindřichov, u zámku",
+        "Jindřichov, kino",
+        "Jindřichov, škola",
+        "Jindřichov, u váhy",
+        "Jindřichov, restaurace U Pepana",
+        "Jindřichov, u Setlových",
+        "Janov, pod náměstí",
+        "Janov, Slezanka",
+        "Janov, Na pomezí",
+        "Petrovice, rozcestí",
+        "Petrovice, restaurace U hájenky"
+       ],
+       "notvia": [
+        "Zlaté Hory, autobusová stanice"
+       ]
+      },
+      {
+       "fr": "Petrovice, restaurace U hájenky",
+       "to": "Jindřichov, železniční stanice",
+       "lay": 2,
+       "at": [
+        "12:06",
+        "16:06",
+        "18:06"
+       ],
+       "stops": [
+        "Petrovice, restaurace U hájenky",
+        "Petrovice, rozcestí",
+        "Janov, Na pomezí",
+        "Janov, Slezanka",
+        "Janov, pod náměstí",
+        "Jindřichov, u Setlových",
+        "Jindřichov, restaurace U Pepana",
+        "Jindřichov, u váhy",
+        "Jindřichov, škola",
+        "Jindřichov, kino",
+        "Jindřichov, u zámku",
+        "Jindřichov, železniční stanice"
+       ],
+       "notvia": [
+        "Zlaté Hory, autobusová stanice"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "902 Zlaté Hory",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Jindřichov, železniční stanice",
+       "to": "Zlaté Hory, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "13:21"
+       ],
+       "stops": [
+        "Jindřichov, železniční stanice",
+        "Jindřichov, u zámku",
+        "Jindřichov, kino",
+        "Jindřichov, škola",
+        "Jindřichov, u váhy",
+        "Jindřichov, restaurace U Pepana",
+        "Jindřichov, u Setlových",
+        "Janov, pod náměstí",
+        "Janov, Slezanka",
+        "Janov, Na pomezí",
+        "Petrovice, rozcestí",
+        "Petrovice, restaurace U hájenky",
+        "Zlaté Hory, Petrovy Boudy, hřeben",
+        "Zlaté Hory, autobusová stanice"
+       ]
+      },
+      {
+       "fr": "Zlaté Hory, autobusová stanice",
+       "to": "Jindřichov, železniční stanice",
+       "lay": 2,
+       "at": [
+        "14:36"
+       ],
+       "stops": [
+        "Zlaté Hory, autobusová stanice",
+        "Zlaté Hory, Petrovy Boudy, hřeben",
+        "Petrovice, rozcestí",
+        "Janov, Na pomezí",
+        "Janov, Slezanka",
+        "Janov, pod náměstí",
+        "Jindřichov, u Setlových",
+        "Jindřichov, restaurace U Pepana",
+        "Jindřichov, u váhy",
+        "Jindřichov, škola",
+        "Jindřichov, kino",
+        "Jindřichov, u zámku",
+        "Jindřichov, železniční stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Jindřichov – Petrovice (902) and one trip on to Zlaté Hory and back (902 Zlaté Hory). The school trip Jindřichov, škola 15:33 runs on as 833 and is on the card of 833."
+  },
+  "861": {
+   "core": [],
+   "sim": [
+    {
+     "name": "861",
+     "every": 60,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, KARLA",
+       "to": "Karlova Studánka, Hvězda autobusová stanice",
+       "lay": 2,
+       "knot": "Bruntál, železniční stanice",
+       "knot_at": [
+        "15:40"
+       ],
+       "stops": [
+        "Bruntál, KARLA",
+        "Bruntál, OSRAM",
+        "Bruntál, Styroprofile",
+        "Bruntál, Polní",
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, Seliko",
+        "Staré Město, zastávka",
+        "Staré Město, škola",
+        "Staré Město, Větrovan",
+        "Světlá Hora, rozcestí",
+        "Světlá Hora, autobusová stanice",
+        "Andělská Hora, autobusová stanice",
+        "Andělská Hora, Pustá Rudná, samota",
+        "Karlovice, rozcestí",
+        "Vrbno p.Prad., zámeček",
+        "Vrbno p.Prad., železniční stanice",
+        "Vrbno p.Prad., centrum",
+        "Vrbno p.Prad., Dřevokombinát",
+        "Vrbno p.Prad., rozcestí Ludvíkov",
+        "Ludvíkov, Koliba",
+        "Ludvíkov, U sudárny",
+        "Ludvíkov, pošta",
+        "Ludvíkov, U náhonu",
+        "Ludvíkov, restaurace Stonožka",
+        "Ludvíkov, Stáje",
+        "Karlova Studánka, dolní parkoviště",
+        "Karlova Studánka, restaurace Hubertus",
+        "Karlova Studánka, Hvězda autobusová stanice"
+       ],
+       "core_to": "Vrbno p.Prad., rozcestí Ludvíkov",
+       "rt": 71
+      },
+      {
+       "fr": "Karlova Studánka, Hvězda autobusová stanice",
+       "to": "Bruntál, KARLA",
+       "lay": 2,
+       "at": [
+        "14:50"
+       ],
+       "stops": [
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Karlova Studánka, restaurace Hubertus",
+        "Karlova Studánka, dolní parkoviště",
+        "Ludvíkov, Stáje",
+        "Ludvíkov, restaurace Stonožka",
+        "Ludvíkov, U náhonu",
+        "Ludvíkov, pošta",
+        "Ludvíkov, U sudárny",
+        "Ludvíkov, Koliba",
+        "Vrbno p.Prad., rozcestí Ludvíkov",
+        "Vrbno p.Prad., Dřevokombinát",
+        "Vrbno p.Prad., centrum",
+        "Vrbno p.Prad., železniční stanice",
+        "Vrbno p.Prad., zámeček",
+        "Karlovice, rozcestí",
+        "Andělská Hora, Pustá Rudná, samota",
+        "Andělská Hora, autobusová stanice",
+        "Světlá Hora, autobusová stanice",
+        "Světlá Hora, rozcestí",
+        "Staré Město, škola",
+        "Staré Město, zastávka",
+        "Bruntál, Seliko",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice",
+        "Bruntál, Polní",
+        "Bruntál, Styroprofile",
+        "Bruntál, OSRAM",
+        "Bruntál, KARLA"
+       ],
+       "core_to": "Bruntál, železniční stanice",
+       "rt": 71
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál, KARLA – station – Světlá Hora – Vrbno – Karlova Studánka, Hvězda every hour. Simplified: six real trips each way, on the hour pattern of the afternoon (station 15:40, 16:40; Hvězda 14:50, 15:50, 16:50). All trips run the whole way; in reality most start and end at the station, and one round turns at Vrbno, rozcestí Ludvíkov."
+  },
+  "862": {
+   "core": [],
+   "sim": [
+    {
+     "name": "862",
+     "every": 90,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Karlova Studánka, dolní parkoviště",
+       "lay": 2,
+       "at": [
+        "15:15"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, Seliko",
+        "Staré Město, zastávka",
+        "Staré Město, škola",
+        "Staré Město, u kaštanu",
+        "Staré Město, Nová Véska, pálenice",
+        "Rudná p.Prad., dolní I",
+        "Rudná p.Prad., kulturní dům",
+        "Rudná p.Prad., horní",
+        "Rudná p.Prad., Nová Rudná",
+        "Malá Morávka, zastávka",
+        "Malá Morávka, škola",
+        "Malá Morávka, Pod Kopřivnou",
+        "Malá Morávka, horní",
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Karlova Studánka, restaurace Hubertus",
+        "Karlova Studánka, dolní parkoviště"
+       ],
+       "rt": 39
+      },
+      {
+       "fr": "Karlova Studánka, dolní parkoviště",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "at": [
+        "16:03"
+       ],
+       "stops": [
+        "Karlova Studánka, dolní parkoviště",
+        "Karlova Studánka, restaurace Hubertus",
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Malá Morávka, horní",
+        "Malá Morávka, Pod Kopřivnou",
+        "Malá Morávka, škola",
+        "Malá Morávka, zastávka",
+        "Rudná p.Prad., Nová Rudná",
+        "Rudná p.Prad., horní",
+        "Rudná p.Prad., kulturní dům",
+        "Rudná p.Prad., dolní I",
+        "Staré Město, Nová Véska, pálenice",
+        "Staré Město, u kaštanu",
+        "Staré Město, škola",
+        "Staré Město, zastávka",
+        "Bruntál, Seliko",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ],
+       "rt": 40
+      }
+     ]
+    },
+    {
+     "name": "862 Karlov",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Malá Morávka, Karlov, garáž",
+       "lay": 2,
+       "at": [
+        "14:05"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, Seliko",
+        "Staré Město, zastávka",
+        "Staré Město, škola",
+        "Staré Město, u kaštanu",
+        "Staré Město, Nová Véska, pálenice",
+        "Rudná p.Prad., dolní I",
+        "Rudná p.Prad., kulturní dům",
+        "Rudná p.Prad., horní",
+        "Rudná p.Prad., Nová Rudná",
+        "Malá Morávka, zastávka",
+        "Malá Morávka, Karlov, SPD",
+        "Malá Morávka, Karlov, restaurace Praděd",
+        "Malá Morávka, Karlov, garáž"
+       ],
+       "notvia": [
+        "Karlova Studánka, dolní parkoviště"
+       ]
+      },
+      {
+       "fr": "Malá Morávka, Karlov, garáž",
+       "to": "Bruntál, železniční stanice",
+       "lay": 1,
+       "at": [
+        "14:40"
+       ],
+       "stops": [
+        "Malá Morávka, Karlov, garáž",
+        "Malá Morávka, Karlov, restaurace Praděd",
+        "Malá Morávka, Karlov, SPD",
+        "Malá Morávka, zastávka",
+        "Rudná p.Prad., Nová Rudná",
+        "Rudná p.Prad., horní",
+        "Rudná p.Prad., kulturní dům",
+        "Rudná p.Prad., dolní I",
+        "Staré Město, Nová Véska, pálenice",
+        "Staré Město, u kaštanu",
+        "Staré Město, škola",
+        "Staré Město, zastávka",
+        "Bruntál, Seliko",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ],
+       "starts": true
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál station – Rudná – Malá Morávka – Karlova Studánka (862), simplified to every 90 minutes (five real trips each way), and one round to Malá Morávka, Karlov on its real minutes (862 Karlov)."
+  },
+  "863": {
+   "core": [],
+   "sim": [
+    {
+     "name": "863",
+     "every": 90,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, autobusová stanice",
+       "to": "Karlova Studánka, Hvězda autobusová stanice",
+       "lay": 2,
+       "at": [
+        "18:25"
+       ],
+       "stops": [
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice",
+        "Bruntál, Krnovská",
+        "Oborná, požární zbrojnice",
+        "Oborná, zastávka",
+        "Oborná, dol.zastávka",
+        "Nové Heřminovy, restaurace",
+        "Nové Heřminovy, Kunov",
+        "Široká Niva, kolárna",
+        "Široká Niva, restaurace",
+        "Široká Niva, U lomu",
+        "Široká Niva, Pocheň, Jednota",
+        "Karlovice, zem.dům",
+        "Karlovice, Slezan",
+        "Karlovice, železniční stanice",
+        "Karlovice, rozcestí",
+        "Vrbno p.Prad., zámeček",
+        "Vrbno p.Prad., železniční stanice",
+        "Vrbno p.Prad., centrum",
+        "Vrbno p.Prad., Dřevokombinát",
+        "Vrbno p.Prad., rozcestí Ludvíkov",
+        "Ludvíkov, Koliba",
+        "Ludvíkov, U sudárny",
+        "Ludvíkov, pošta",
+        "Ludvíkov, U náhonu",
+        "Ludvíkov, restaurace Stonožka",
+        "Ludvíkov, Stáje",
+        "Karlova Studánka, dolní parkoviště",
+        "Karlova Studánka, restaurace Hubertus",
+        "Karlova Studánka, Hvězda autobusová stanice"
+       ],
+       "core_to": "Vrbno p.Prad., rozcestí Ludvíkov",
+       "rt": 64
+      },
+      {
+       "fr": "Karlova Studánka, Hvězda autobusová stanice",
+       "to": "Bruntál, autobusová stanice",
+       "lay": 2,
+       "knot": "Vrbno p.Prad., rozcestí Ludvíkov",
+       "knot_at": [
+        "12:35"
+       ],
+       "stops": [
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Karlova Studánka, restaurace Hubertus",
+        "Karlova Studánka, dolní parkoviště",
+        "Ludvíkov, Stáje",
+        "Ludvíkov, restaurace Stonožka",
+        "Ludvíkov, U náhonu",
+        "Ludvíkov, pošta",
+        "Ludvíkov, U sudárny",
+        "Ludvíkov, Koliba",
+        "Vrbno p.Prad., rozcestí Ludvíkov",
+        "Vrbno p.Prad., Dřevokombinát",
+        "Vrbno p.Prad., centrum",
+        "Vrbno p.Prad., železniční stanice",
+        "Vrbno p.Prad., zámeček",
+        "Karlovice, rozcestí",
+        "Karlovice, železniční stanice",
+        "Karlovice, Slezan",
+        "Karlovice, zem.dům",
+        "Široká Niva, Pocheň, Jednota",
+        "Široká Niva, U lomu",
+        "Široká Niva, restaurace",
+        "Široká Niva, kolárna",
+        "Nové Heřminovy, Kunov",
+        "Nové Heřminovy, restaurace",
+        "Oborná, dol.zastávka",
+        "Oborná, zastávka",
+        "Oborná, požární zbrojnice",
+        "Bruntál, Krnovská",
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, autobusová stanice"
+       ],
+       "rt": 68
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál bus station – Široká Niva – Karlovice – Vrbno – Karlova Studánka, Hvězda. Simplified to every 90 minutes, all trips the whole way (five real trips out, six back). In reality three trips from Bruntál end at Vrbno, rozcestí Ludvíkov and four back start there, and the 13:15 from Hvězda ends at Vrbno."
+  },
+  "865": {
+   "core": [],
+   "sim": [
+    {
+     "name": "865 + 866",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Andělská Hora, autobusová stanice",
+       "to": "Andělská Hora, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "13:10"
+       ],
+       "stops": [
+        "Andělská Hora, autobusová stanice",
+        "Světlá Hora, autobusová stanice",
+        "Světlá Hora, Dětřichovice, Jednota",
+        "Světlá Hora, Dětřichovice, točna",
+        "Světlá Hora, Dětřichovice, Jednota",
+        "Světlá Hora, autobusová stanice",
+        "Andělská Hora, autobusová stanice",
+        "Světlá Hora, autobusová stanice",
+        "Světlá Hora, Stará Voda",
+        "Světlá Hora, Suchá Rudná, Klenoty",
+        "Světlá Hora, Suchá Rudná, točna",
+        "Světlá Hora, Podlesí",
+        "Světlá Hora, Podlesí, rozcestí",
+        "Světlá Hora, autobusová stanice",
+        "Andělská Hora, autobusová stanice"
+       ],
+       "lines": [
+        "865a"
+       ],
+       "rt": 56
+      },
+      {
+       "fr": "Andělská Hora, autobusová stanice",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "at": [
+        "14:15"
+       ],
+       "stops": [
+        "Andělská Hora, autobusová stanice",
+        "Světlá Hora, autobusová stanice",
+        "Světlá Hora, Stará Voda",
+        "Světlá Hora, Suchá Rudná, Klenoty",
+        "Světlá Hora, Suchá Rudná, točna",
+        "Světlá Hora, Podlesí",
+        "Světlá Hora, Podlesí, rozcestí",
+        "Světlá Hora, autobusová stanice",
+        "Světlá Hora, rozcestí",
+        "Staré Město, škola",
+        "Staré Město, zastávka",
+        "Bruntál, Seliko",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ],
+       "lines": [
+        "865b"
+       ]
+      },
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Andělská Hora, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "11:50"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, Seliko",
+        "Staré Město, zastávka",
+        "Staré Město, škola",
+        "Světlá Hora, rozcestí",
+        "Světlá Hora, autobusová stanice",
+        "Andělská Hora, autobusová stanice"
+       ],
+       "notvia": [
+        "Světlá Hora, Dětřichovice, točna"
+       ],
+       "lines": [
+        "865"
+       ],
+       "skip": [
+        "13:50"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "865",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Andělská Hora, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "13:50"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, Seliko",
+        "Staré Město, zastávka",
+        "Staré Město, škola",
+        "Světlá Hora, rozcestí",
+        "Světlá Hora, autobusová stanice",
+        "Andělská Hora, autobusová stanice"
+       ],
+       "notvia": [
+        "Světlá Hora, Dětřichovice, točna"
+       ],
+       "skip": [
+        "11:50"
+       ]
+      },
+      {
+       "fr": "Andělská Hora, autobusová stanice",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "at": [
+        "14:15"
+       ],
+       "stops": [
+        "Andělská Hora, autobusová stanice",
+        "Světlá Hora, autobusová stanice",
+        "Světlá Hora, rozcestí",
+        "Staré Město, škola",
+        "Staré Město, zastávka",
+        "Bruntál, Seliko",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ],
+       "notvia": [
+        "Světlá Hora, Dětřichovice, točna"
+       ],
+       "skip": [
+        "16:55"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "865 + 866 Dětřichovice",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Světlá Hora, Dětřichovice, točna",
+       "lay": 2,
+       "at": [
+        "15:05"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, Seliko",
+        "Staré Město, zastávka",
+        "Staré Město, škola",
+        "Světlá Hora, rozcestí",
+        "Světlá Hora, autobusová stanice",
+        "Světlá Hora, autobusová stanice",
+        "Světlá Hora, Dětřichovice, Jednota",
+        "Světlá Hora, Dětřichovice, točna"
+       ],
+       "lines": [
+        "865"
+       ]
+      },
+      {
+       "fr": "Světlá Hora, Dětřichovice, točna",
+       "to": "Světlá Hora, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "15:37"
+       ],
+       "stops": [
+        "Světlá Hora, Dětřichovice, točna",
+        "Světlá Hora, Dětřichovice, Jednota",
+        "Světlá Hora, autobusová stanice"
+       ],
+       "notvia": [
+        "Andělská Hora, autobusová stanice",
+        "Bruntál, železniční stanice"
+       ],
+       "lines": [
+        "865"
+       ]
+      },
+      {
+       "fr": "Světlá Hora, autobusová stanice",
+       "to": "Andělská Hora, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "15:50"
+       ],
+       "stops": [
+        "Světlá Hora, autobusová stanice",
+        "Světlá Hora, Stará Voda",
+        "Světlá Hora, Suchá Rudná, Klenoty",
+        "Světlá Hora, Suchá Rudná, točna",
+        "Světlá Hora, Podlesí",
+        "Světlá Hora, autobusová stanice",
+        "Andělská Hora, autobusová stanice"
+       ],
+       "only": [
+        "15:50"
+       ],
+       "rt": 25,
+       "lines": [
+        "866"
+       ]
+      },
+      {
+       "fr": "Andělská Hora, autobusová stanice",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "at": [
+        "16:55"
+       ],
+       "stops": [
+        "Andělská Hora, autobusová stanice",
+        "Světlá Hora, autobusová stanice",
+        "Světlá Hora, rozcestí",
+        "Staré Město, škola",
+        "Staré Město, zastávka",
+        "Bruntál, Seliko",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ],
+       "notvia": [
+        "Světlá Hora, Dětřichovice, točna"
+       ],
+       "lines": [
+        "865"
+       ],
+       "skip": [
+        "14:15"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál – Světlá Hora – Andělská Hora and Dětřichovice (865) and the round of Suchá Rudná, Stará Voda and Podlesí (866), three buses on their real minutes. 865 + 866: Andělská Hora 13:10 to Dětřichovice, from Světlá Hora on as 866 round by Podlesí to Andělská Hora, then 14:15 as 865 and 866 the same round to Bruntál (passengers stay on at Světlá Hora both times), and the 11:50 back to Andělská Hora. 865: the 13:50 to Andělská Hora and straight back. 865 + 866 Dětřichovice: the 15:05 to Dětřichovice and Světlá Hora, 15:50 as 866 round to Andělská Hora, 16:55 to Bruntál."
+  },
+  "866": {
+   "core": [],
+   "sim": [
+    {
+     "name": "866 Stará Voda",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Andělská Hora, autobusová stanice",
+       "to": "Světlá Hora, Stará Voda",
+       "lay": 2,
+       "at": [
+        "12:20"
+       ],
+       "stops": [
+        "Andělská Hora, autobusová stanice",
+        "Světlá Hora, Suchá Rudná, Klenoty",
+        "Světlá Hora, Suchá Rudná, točna",
+        "Světlá Hora, Suchá Rudná, Klenoty",
+        "Světlá Hora, Stará Voda"
+       ]
+      },
+      {
+       "fr": "Světlá Hora, Stará Voda",
+       "to": "Andělská Hora, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "12:40"
+       ],
+       "stops": [
+        "Světlá Hora, Stará Voda",
+        "Světlá Hora, Suchá Rudná, Klenoty",
+        "Světlá Hora, Suchá Rudná, točna",
+        "Světlá Hora, Suchá Rudná, Klenoty",
+        "Andělská Hora, autobusová stanice"
+       ],
+       "starts": true
+      }
+     ]
+    }
+   ],
+   "note": "Andělská Hora – Suchá Rudná – Stará Voda and back at midday (866 Stará Voda). The other trips of 866 run on from 865 or back to it and are on the card of 865."
+  },
+  "872": {
+   "core": [],
+   "sim": [
+    {
+     "name": "872",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, autobusová stanice",
+       "to": "Milotice n.Opavou, škola",
+       "lay": 2,
+       "at": [
+        "13:50",
+        "15:15"
+       ],
+       "stops": [
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice",
+        "Milotice n.Opavou, rozcestí",
+        "Milotice n.Opavou, I",
+        "Milotice n.Opavou, II",
+        "Milotice n.Opavou, III",
+        "Milotice n.Opavou, škola"
+       ]
+      },
+      {
+       "fr": "Milotice n.Opavou, škola",
+       "to": "Bruntál, autobusová stanice",
+       "lay": 1,
+       "at": [
+        "14:10",
+        "15:35"
+       ],
+       "stops": [
+        "Milotice n.Opavou, škola",
+        "Milotice n.Opavou, III",
+        "Milotice n.Opavou, II",
+        "Milotice n.Opavou, I",
+        "Milotice n.Opavou, rozcestí",
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, autobusová stanice"
+       ],
+       "core_to": "Bruntál, železniční stanice"
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál – Milotice nad Opavou, two rounds in the afternoon, one bus."
+  },
+  "873": {
+   "core": [],
+   "sim": [
+    {
+     "name": "873",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Václavov, dolní",
+       "lay": 2,
+       "at": [
+        "12:35",
+        "13:38"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, Seliko",
+        "Václavov, střed",
+        "Václavov, dolní"
+       ],
+       "core_to": "Václavov, střed"
+      },
+      {
+       "fr": "Václavov, dolní",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "at": [
+        "12:54",
+        "14:05"
+       ],
+       "stops": [
+        "Václavov, dolní",
+        "Václavov, restaurace",
+        "Václavov, horní",
+        "Václavov, střed",
+        "Bruntál, Seliko",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál – Václavov, dolní: two rounds, one bus. The 12:35 really turns at Václavov, střed at 12:52; here it runs to the end and passes střed on the way back at 13:03."
+  },
+  "874": {
+   "core": [],
+   "sim": [
+    {
+     "name": "874",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Horní Benešov, autobusová stanice",
+       "to": "Horní Benešov, pod městem",
+       "lay": 2,
+       "at": [
+        "12:45"
+       ],
+       "stops": [
+        "Horní Benešov, autobusová stanice",
+        "Horní Životice, rozcestí",
+        "Horní Životice, střed",
+        "Horní Životice, statek",
+        "Svobodné Heřmanice, rozcestí",
+        "Svobodné Heřmanice, obecní úřad",
+        "Svobodné Heřmanice, rozcestí",
+        "Svobodné Heřmanice, železniční stanice",
+        "Staré Heřminovy, obecní úřad",
+        "Horní Benešov, Bělidlo",
+        "Horní Benešov, RD závod",
+        "Horní Benešov, Leskovecká",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, pod městem"
+       ],
+       "only": [
+        "12:45"
+       ]
+      },
+      {
+       "fr": "Horní Benešov, pod městem",
+       "to": "Horní Benešov, autobusová stanice",
+       "untimed": true,
+       "stops": [
+        "Horní Benešov, pod městem",
+        "Horní Benešov, autobusová stanice"
+       ],
+       "road": [
+        "Horní Benešov, pod městem",
+        "Horní Benešov, autobusová stanice"
+       ],
+       "rt": 3,
+       "note": "empty"
+      },
+      {
+       "fr": "Horní Benešov, autobusová stanice",
+       "to": "Bruntál, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "14:31"
+       ],
+       "stops": [
+        "Horní Benešov, autobusová stanice",
+        "Horní Životice, rozcestí",
+        "Horní Životice, střed",
+        "Horní Životice, statek",
+        "Svobodné Heřmanice, rozcestí",
+        "Svobodné Heřmanice, obecní úřad",
+        "Svobodné Heřmanice, rozcestí",
+        "Svobodné Heřmanice, železniční stanice",
+        "Staré Heřminovy, obecní úřad",
+        "Horní Benešov, Bělidlo",
+        "Horní Benešov, RD závod",
+        "Horní Benešov, Leskovecká",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, pod městem",
+        "Milotice n.Opavou, rozcestí",
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, autobusová stanice"
+       ],
+       "only": [
+        "14:31",
+        "7:15"
+       ]
+      },
+      {
+       "fr": "Bruntál, autobusová stanice",
+       "to": "Horní Benešov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "17:13"
+       ],
+       "stops": [
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice",
+        "Milotice n.Opavou, rozcestí",
+        "Horní Benešov, pod městem",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, Leskovecká",
+        "Horní Benešov, RD závod",
+        "Horní Benešov, Bělidlo",
+        "Staré Heřminovy, obecní úřad",
+        "Svobodné Heřmanice, železniční stanice",
+        "Svobodné Heřmanice, rozcestí",
+        "Svobodné Heřmanice, obecní úřad",
+        "Svobodné Heřmanice, rozcestí",
+        "Svobodné Heřmanice, železniční stanice",
+        "Staré Heřminovy, obecní úřad",
+        "Horní Benešov, Bělidlo",
+        "Horní Benešov, RD závod",
+        "Horní Benešov, Leskovecká",
+        "Horní Benešov, autobusová stanice"
+       ],
+       "lines": [
+        "874b"
+       ],
+       "rt": 60
+      }
+     ]
+    },
+    {
+     "name": "874 Životice",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Horní Benešov, pod městem",
+       "to": "Svobodné Heřmanice, rozcestí",
+       "lay": 2,
+       "at": [
+        "14:22"
+       ],
+       "stops": [
+        "Horní Benešov, pod městem",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, Leskovecká",
+        "Horní Benešov, RD závod",
+        "Horní Benešov, Bělidlo",
+        "Staré Heřminovy, obecní úřad",
+        "Svobodné Heřmanice, železniční stanice",
+        "Svobodné Heřmanice, rozcestí",
+        "Svobodné Heřmanice, obecní úřad",
+        "Svobodné Heřmanice, rozcestí"
+       ],
+       "rt": 21,
+       "starts": true
+      },
+      {
+       "fr": "Svobodné Heřmanice, rozcestí",
+       "to": "Horní Benešov, autobusová stanice",
+       "untimed": true,
+       "stops": [
+        "Svobodné Heřmanice, rozcestí",
+        "Horní Benešov, autobusová stanice"
+       ],
+       "road": [
+        "Svobodné Heřmanice, rozcestí",
+        "Horní Benešov, autobusová stanice"
+       ],
+       "rt": 18,
+       "note": "empty"
+      },
+      {
+       "fr": "Horní Benešov, autobusová stanice",
+       "to": "Horní Životice, střed",
+       "lay": 2,
+       "at": [
+        "15:10"
+       ],
+       "stops": [
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, Leskovecká",
+        "Horní Benešov, RD závod",
+        "Horní Benešov, Bělidlo",
+        "Staré Heřminovy, obecní úřad",
+        "Svobodné Heřmanice, železniční stanice",
+        "Svobodné Heřmanice, rozcestí",
+        "Svobodné Heřmanice, obecní úřad",
+        "Svobodné Heřmanice, rozcestí",
+        "Horní Životice, statek",
+        "Horní Životice, střed"
+       ],
+       "only": [
+        "3:55",
+        "15:10"
+       ]
+      },
+      {
+       "fr": "Horní Životice, střed",
+       "to": "Horní Benešov, pod městem",
+       "lay": 2,
+       "at": [
+        "15:44"
+       ],
+       "stops": [
+        "Horní Životice, střed",
+        "Horní Životice, statek",
+        "Svobodné Heřmanice, rozcestí",
+        "Svobodné Heřmanice, obecní úřad",
+        "Svobodné Heřmanice, rozcestí",
+        "Svobodné Heřmanice, železniční stanice",
+        "Staré Heřminovy, obecní úřad",
+        "Horní Benešov, Bělidlo",
+        "Horní Benešov, RD závod",
+        "Horní Benešov, Leskovecká",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, pod městem"
+       ],
+       "core_to": "Horní Benešov, autobusová stanice",
+       "starts": true,
+       "rt": 27
+      }
+     ]
+    }
+   ],
+   "note": "Around Horní Benešov, two buses on their real minutes. 874: the school round at 12:45 by the villages to Horní Benešov, pod městem; the 14:31 round the same villages and on to Bruntál; the 17:13 from Bruntál by Horní Benešov to Svobodné Heřmanice and back. 874 Životice: the 14:22 from pod městem to Svobodné Heřmanice, then the 15:10 from Horní Benešov to Horní Životice and back (on to pod městem, 3 minutes past the real end)."
+  },
+  "885": {
+   "core": [],
+   "sim": [
+    {
+     "name": "885",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Malá Morávka, Ovčárna točna",
+       "lay": 2,
+       "at": [
+        "16:40",
+        "11:40"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Malá Morávka, zastávka",
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Malá Morávka, Ovčárna točna"
+       ],
+       "notvia": [
+        "Krnov, autobusová stanice"
+       ],
+       "skip": [
+        "14:40"
+       ]
+      },
+      {
+       "fr": "Malá Morávka, Ovčárna točna",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "at": [
+        "13:30",
+        "17:30"
+       ],
+       "stops": [
+        "Malá Morávka, Ovčárna točna",
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Malá Morávka, zastávka",
+        "Bruntál, železniční stanice"
+       ],
+       "notvia": [
+        "Krnov, autobusová stanice"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "885 Krnov",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Malá Morávka, Ovčárna točna",
+       "lay": 2,
+       "at": [
+        "14:40"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Malá Morávka, zastávka",
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Malá Morávka, Ovčárna točna"
+       ],
+       "notvia": [
+        "Krnov, autobusová stanice"
+       ],
+       "only": [
+        "14:40"
+       ]
+      },
+      {
+       "fr": "Malá Morávka, Ovčárna točna",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "15:30"
+       ],
+       "stops": [
+        "Malá Morávka, Ovčárna točna",
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Malá Morávka, zastávka",
+        "Bruntál, železniční stanice",
+        "Krnov, obchodní centrum",
+        "Krnov, autobusová stanice"
+       ]
+      },
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Bruntál, železniční stanice",
+       "untimed": true,
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Bruntál, železniční stanice"
+       ],
+       "road": [
+        "Krnov, autobusová stanice",
+        "Krnov, obchodní centrum",
+        "Bruntál, železniční stanice"
+       ],
+       "rt": 25,
+       "note": "empty"
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál – Malá Morávka – Karlova Studánka – Ovčárna and back (885), and the 14:40 from Bruntál whose bus goes back from Ovčárna at 15:30 through Bruntál to Krnov, then empty to Bruntál (885 Krnov)."
+  },
+  "891": {
+   "core": [],
+   "sim": [
+    {
+     "name": "891",
+     "every": 60,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Malá Morávka, Ovčárna točna",
+       "to": "Karlova Studánka, dolní parkoviště",
+       "lay": 2,
+       "at": [
+        "15:30"
+       ],
+       "stops": [
+        "Malá Morávka, Ovčárna točna",
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Karlova Studánka, restaurace Hubertus",
+        "Karlova Studánka, dolní parkoviště"
+       ],
+       "notvia": [
+        "Malá Morávka, pila"
+       ]
+      },
+      {
+       "fr": "Karlova Studánka, dolní parkoviště",
+       "to": "Malá Morávka, Ovčárna točna",
+       "lay": 2,
+       "at": [
+        "15:50"
+       ],
+       "stops": [
+        "Karlova Studánka, dolní parkoviště",
+        "Karlova Studánka, restaurace Hubertus",
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Malá Morávka, Ovčárna točna"
+       ],
+       "starts": true
+      }
+     ]
+    },
+    {
+     "name": "891 pila",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Malá Morávka, Ovčárna točna",
+       "to": "Malá Morávka, pila",
+       "lay": 2,
+       "at": [
+        "17:30"
+       ],
+       "stops": [
+        "Malá Morávka, Ovčárna točna",
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Karlova Studánka, restaurace Hubertus",
+        "Karlova Studánka, dolní parkoviště",
+        "Karlova Studánka, restaurace Hubertus",
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Malá Morávka, horní",
+        "Malá Morávka, Pod Kopřivnou",
+        "Malá Morávka, škola",
+        "Malá Morávka, u Rychty",
+        "Malá Morávka, Karlov, SPD",
+        "Malá Morávka, Karlov, restaurace Praděd",
+        "Malá Morávka, Karlov, ubytovna",
+        "Malá Morávka, Karlov, garáž",
+        "Malá Morávka, zastávka",
+        "Malá Morávka, pila"
+       ],
+       "only": [
+        "17:30"
+       ]
+      },
+      {
+       "fr": "Malá Morávka, pila",
+       "to": "Malá Morávka, Ovčárna točna",
+       "lay": 2,
+       "at": [
+        "8:32"
+       ],
+       "stops": [
+        "Malá Morávka, pila",
+        "Malá Morávka, zastávka",
+        "Malá Morávka, Karlov, garáž",
+        "Malá Morávka, Karlov, ubytovna",
+        "Malá Morávka, Karlov, restaurace Praděd",
+        "Malá Morávka, Karlov, SPD",
+        "Malá Morávka, u Rychty",
+        "Malá Morávka, škola",
+        "Malá Morávka, Pod Kopřivnou",
+        "Malá Morávka, horní",
+        "Karlova Studánka, Hvězda autobusová stanice",
+        "Malá Morávka, Ovčárna točna"
+       ],
+       "only": [
+        "8:32"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Malá Morávka, Ovčárna – Karlova Studánka, Hvězda – dolní parkoviště every hour on the real minutes (891), and the 17:30 to Malá Morávka, pila (891 pila), back on the minutes of the 8:32 from pila. The other trip to pila, at 16:30, is not typed: the way back takes 43 minutes, so one bus cannot do both."
+  },
+  "907": {
+   "core": [],
+   "sim": [
+    {
+     "name": "907",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Vrbno p.Prad., železniční stanice",
+       "to": "Zlaté Hory, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "12:50",
+        "15:15",
+        "17:30"
+       ],
+       "stops": [
+        "Vrbno p.Prad., železniční stanice",
+        "Vrbno p.Prad., centrum",
+        "Vrbno p.Prad., Dřevokombinát",
+        "Vrbno p.Prad., Mnichov, Rákosí",
+        "Vrbno p.Prad., Mnichov, Dom.důch.",
+        "Vrbno p.Prad., Mnichov, u mostu",
+        "Vrbno p.Prad., Mnichov, hájenka",
+        "Vrbno p.Prad., Mnichov, konečná",
+        "Heřmanovice, Drakov",
+        "Heřmanovice, rozcestí",
+        "Heřmanovice, hřeben",
+        "Zlaté Hory, poutní kostel",
+        "Zlaté Hory, RD",
+        "Zlaté Hory, rozcestí k areálu BOHEMA",
+        "Zlaté Hory, Jednota",
+        "Zlaté Hory, autobusová stanice"
+       ]
+      },
+      {
+       "fr": "Zlaté Hory, autobusová stanice",
+       "to": "Vrbno p.Prad., železniční stanice",
+       "lay": 2,
+       "at": [
+        "14:25",
+        "16:30",
+        "18:20"
+       ],
+       "stops": [
+        "Zlaté Hory, autobusová stanice",
+        "Zlaté Hory, Jednota",
+        "Zlaté Hory, rozcestí k areálu BOHEMA",
+        "Zlaté Hory, RD",
+        "Zlaté Hory, poutní kostel",
+        "Heřmanovice, hřeben",
+        "Heřmanovice, rozcestí",
+        "Heřmanovice, Drakov",
+        "Vrbno p.Prad., Mnichov, konečná",
+        "Vrbno p.Prad., Mnichov, hájenka",
+        "Vrbno p.Prad., Mnichov, u mostu",
+        "Vrbno p.Prad., Mnichov, Dom.důch.",
+        "Vrbno p.Prad., Mnichov, Rákosí",
+        "Vrbno p.Prad., Dřevokombinát",
+        "Vrbno p.Prad., centrum",
+        "Vrbno p.Prad., železniční stanice"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "907 Mnichov",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Vrbno p.Prad., železniční stanice",
+       "to": "Vrbno p.Prad., Mnichov, konečná",
+       "lay": 2,
+       "at": [
+        "19:50"
+       ],
+       "stops": [
+        "Vrbno p.Prad., železniční stanice",
+        "Vrbno p.Prad., centrum",
+        "Vrbno p.Prad., Dřevokombinát",
+        "Vrbno p.Prad., Mnichov, Rákosí",
+        "Vrbno p.Prad., Mnichov, Dom.důch.",
+        "Vrbno p.Prad., Mnichov, u mostu",
+        "Vrbno p.Prad., Mnichov, hájenka",
+        "Vrbno p.Prad., Mnichov, konečná"
+       ],
+       "notvia": [
+        "Zlaté Hory, autobusová stanice"
+       ]
+      },
+      {
+       "fr": "Vrbno p.Prad., Mnichov, konečná",
+       "to": "Vrbno p.Prad., železniční stanice",
+       "lay": 0,
+       "at": [
+        "20:05"
+       ],
+       "stops": [
+        "Vrbno p.Prad., Mnichov, konečná",
+        "Vrbno p.Prad., Mnichov, hájenka",
+        "Vrbno p.Prad., Mnichov, u mostu",
+        "Vrbno p.Prad., Mnichov, Dom.důch.",
+        "Vrbno p.Prad., Mnichov, Rákosí",
+        "Vrbno p.Prad., Dřevokombinát",
+        "Vrbno p.Prad., centrum",
+        "Vrbno p.Prad., železniční stanice"
+       ],
+       "starts": true
+      }
+     ]
+    }
+   ],
+   "note": "Vrbno – Mnichov – Heřmanovice – Zlaté Hory, three rounds in the afternoon, one bus (907), and one evening round to Mnichov (907 Mnichov). They run on the diversion timetable, valid to 11 Dec 2027: rozcestí Ludvíkov is out, and all but the 12:50 also leave out Železná, rozcestí."
+  },
+  "876": {
+   "core": [],
+   "sim": [
+    {
+     "name": "876",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Ryžoviště, náměstí",
+       "lay": 2,
+       "at": [
+        "11:55"
+       ],
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, tř.Hrdinů",
+        "Rýmařov, Ondřejov, točna",
+        "Rýmařov, Ondřejov, bytovky",
+        "Rýmařov, Stránské, Polesí",
+        "Břidličná, Albrechtice u Rým., Jednota",
+        "Břidličná, Vajglov, restaurace",
+        "Břidličná, autobusová stanice",
+        "Břidličná, Vajglov, restaurace",
+        "Břidličná, Vajglov, sídliště",
+        "Ryžoviště, náměstí"
+       ]
+      },
+      {
+       "fr": "Ryžoviště, náměstí",
+       "to": "Rýmařov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "12:44"
+       ],
+       "stops": [
+        "Ryžoviště, náměstí",
+        "Břidličná, Vajglov, sídliště",
+        "Břidličná, Vajglov, restaurace",
+        "Břidličná, autobusová stanice",
+        "Břidličná, Kovohutě",
+        "Břidličná, autobusová stanice",
+        "Břidličná, Vajglov, restaurace",
+        "Břidličná, Albrechtice u Rým., Jednota",
+        "Rýmařov, Stránské, Polesí",
+        "Rýmařov, tř.Hrdinů",
+        "Rýmařov, autobusová stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Rýmařov – Břidličná – Ryžoviště: one round at midday (Rýmařov 11:55, Ryžoviště 12:44)."
+  },
+  "877": {
+   "core": [],
+   "sim": [
+    {
+     "name": "877",
+     "every": 60,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Bruntál, KARLA",
+       "lay": 2,
+       "at": [
+        "12:40"
+       ],
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, 8.května křižovatka",
+        "Rýmařov, 8.května RD",
+        "Rýmařov, GP závod",
+        "Rýmařov, STS",
+        "Rýmařov, Jamartice, restaurace",
+        "Velká Štáhle, rozcestí",
+        "Velká Štáhle, Kovohutě",
+        "Velká Štáhle, restaurace",
+        "Velká Štáhle, nad výkupem",
+        "Břidličná, autobusová stanice",
+        "Břidličná, Kovohutě",
+        "Břidličná, lesy",
+        "Valšov, železniční stanice",
+        "Moravskoslezský Kočov, viadukt",
+        "Moravskoslezský Kočov, točna",
+        "Moravskoslezský Kočov, střed",
+        "Moravskoslezský Kočov, restaurace",
+        "Moravskoslezský Kočov, řadovka",
+        "Moravskoslezský Kočov, zastávka",
+        "Bruntál, restaurace Sport",
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice",
+        "Bruntál, Polní",
+        "Bruntál, Styroprofile",
+        "Bruntál, OSRAM",
+        "Bruntál, KARLA"
+       ],
+       "core_to": "Bruntál, železniční stanice",
+       "rt": 55
+      },
+      {
+       "fr": "Bruntál, KARLA",
+       "to": "Rýmařov, autobusová stanice",
+       "lay": 2,
+       "knot": "Bruntál, železniční stanice",
+       "knot_at": [
+        "13:20"
+       ],
+       "stops": [
+        "Bruntál, KARLA",
+        "Bruntál, OSRAM",
+        "Bruntál, Styroprofile",
+        "Bruntál, Polní",
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, autobusová stanice",
+        "Bruntál, restaurace Sport",
+        "Moravskoslezský Kočov, zastávka",
+        "Moravskoslezský Kočov, řadovka",
+        "Moravskoslezský Kočov, restaurace",
+        "Moravskoslezský Kočov, střed",
+        "Moravskoslezský Kočov, točna",
+        "Moravskoslezský Kočov, viadukt",
+        "Valšov, železniční stanice",
+        "Břidličná, lesy",
+        "Břidličná, Kovohutě",
+        "Břidličná, autobusová stanice",
+        "Velká Štáhle, nad výkupem",
+        "Velká Štáhle, restaurace",
+        "Velká Štáhle, Kovohutě",
+        "Velká Štáhle, rozcestí",
+        "Rýmařov, Jamartice, restaurace",
+        "Rýmařov, STS",
+        "Rýmařov, GP závod",
+        "Rýmařov, 8.května RD",
+        "Rýmařov, 8.května křižovatka",
+        "Rýmařov, autobusová stanice"
+       ],
+       "rt": 54
+      }
+     ]
+    },
+    {
+     "name": "877 Kovohutě",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Břidličná, Kovohutě",
+       "to": "Rýmařov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "14:31"
+       ],
+       "stops": [
+        "Břidličná, Kovohutě",
+        "Břidličná, autobusová stanice",
+        "Velká Štáhle, nad výkupem",
+        "Velká Štáhle, restaurace",
+        "Velká Štáhle, Kovohutě",
+        "Velká Štáhle, rozcestí",
+        "Rýmařov, Jamartice, restaurace",
+        "Rýmařov, STS",
+        "Rýmařov, GP závod",
+        "Rýmařov, 8.května RD",
+        "Rýmařov, 8.května křižovatka",
+        "Rýmařov, autobusová stanice"
+       ],
+       "starts": true
+      },
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Břidličná, Kovohutě",
+       "untimed": true,
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Břidličná, Kovohutě"
+       ],
+       "road": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, 8.května křižovatka",
+        "Rýmařov, 8.května RD",
+        "Rýmařov, GP závod",
+        "Rýmařov, STS",
+        "Rýmařov, Jamartice, restaurace",
+        "Velká Štáhle, rozcestí",
+        "Velká Štáhle, Kovohutě",
+        "Velká Štáhle, restaurace",
+        "Velká Štáhle, nad výkupem",
+        "Břidličná, autobusová stanice",
+        "Břidličná, Kovohutě"
+       ],
+       "rt": 24,
+       "note": "empty"
+      }
+     ]
+    }
+   ],
+   "note": "Rýmařov – Břidličná – Bruntál station – KARLA every hour (877), and the shift bus from Kovohutě Břidličná at 14:31 to Rýmařov, back empty (877 Kovohutě). Simplified: seven real trips to Bruntál and six back, from Rýmařov mostly at :40, from Bruntál station mostly at :20; all run on to KARLA, in reality one each way does. The 14:00 from Rýmařov really goes round by Malá Štáhle, restaurace, which 920 (Opavsko page) serves both ways."
+  },
+  "878": {
+   "core": [],
+   "sim": [
+    {
+     "name": "878",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Malá Morávka, Karlov, garáž",
+       "lay": 2,
+       "at": [
+        "14:10",
+        "15:30",
+        "18:05"
+       ],
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, Opavská Hedva",
+        "Rýmařov, závod RD",
+        "Rýmařov, Jamartice, hřbitov",
+        "Malá Štáhle, rozcestí",
+        "Dolní Moravice, rozcestí",
+        "Dolní Moravice, hotel Avalanche",
+        "Václavov, hájenka",
+        "Malá Morávka, pila",
+        "Malá Morávka, zastávka",
+        "Malá Morávka, u Rychty",
+        "Malá Morávka, Karlov, SPD",
+        "Malá Morávka, Karlov, restaurace Praděd",
+        "Malá Morávka, Karlov, ubytovna",
+        "Malá Morávka, Karlov, garáž"
+       ],
+       "core_to": "Malá Morávka, zastávka"
+      },
+      {
+       "fr": "Malá Morávka, Karlov, garáž",
+       "to": "Rýmařov, autobusová stanice",
+       "lay": 2,
+       "knot": "Malá Morávka, zastávka",
+       "knot_at": [
+        "15:05",
+        "16:20",
+        "19:35"
+       ],
+       "stops": [
+        "Malá Morávka, Karlov, garáž",
+        "Malá Morávka, Karlov, ubytovna",
+        "Malá Morávka, Karlov, restaurace Praděd",
+        "Malá Morávka, Karlov, SPD",
+        "Malá Morávka, u Rychty",
+        "Malá Morávka, zastávka",
+        "Malá Morávka, pila",
+        "Václavov, hájenka",
+        "Dolní Moravice, hotel Avalanche",
+        "Dolní Moravice, rozcestí",
+        "Malá Štáhle, rozcestí",
+        "Rýmařov, Jamartice, hřbitov",
+        "Rýmařov, závod RD",
+        "Rýmařov, Opavská Hedva",
+        "Rýmařov, autobusová stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Rýmařov – Malá Morávka – Karlov, three rounds, one bus. The evening round (18:05, back 19:35) really turns at Malá Morávka, zastávka, 10 minutes before Karlov."
+  },
+  "879": {
+   "core": [],
+   "sim": [
+    {
+     "name": "879",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Dolní Moravice, Nová Ves, konečná",
+       "lay": 2,
+       "at": [
+        "12:00",
+        "13:50"
+       ],
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, 8.května křižovatka",
+        "Rýmařov, GP závod",
+        "Rýmařov, STS",
+        "Rýmařov, Jamartice, restaurace",
+        "Malá Štáhle, rozcestí",
+        "Dolní Moravice, rozcestí",
+        "Dolní Moravice, střed",
+        "Dolní Moravice, kaplička",
+        "Dolní Moravice, Nová Ves, konečná"
+       ]
+      },
+      {
+       "fr": "Dolní Moravice, Nová Ves, konečná",
+       "to": "Rýmařov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "12:30",
+        "14:20"
+       ],
+       "stops": [
+        "Dolní Moravice, Nová Ves, konečná",
+        "Dolní Moravice, kaplička",
+        "Dolní Moravice, střed",
+        "Dolní Moravice, rozcestí",
+        "Malá Štáhle, rozcestí",
+        "Rýmařov, Jamartice, restaurace",
+        "Rýmařov, STS",
+        "Rýmařov, GP závod",
+        "Rýmařov, 8.května křižovatka",
+        "Rýmařov, autobusová stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Rýmařov – Dolní Moravice – Nová Ves, two rounds, one bus."
+  },
+  "880": {
+   "core": [],
+   "sim": [
+    {
+     "name": "880",
+     "every": 60,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Rýmařov, železniční stanice",
+       "to": "Stará Ves, Anenská Huť",
+       "lay": 2,
+       "knot": "Rýmařov, autobusová stanice",
+       "knot_at": [
+        "15:15"
+       ],
+       "stops": [
+        "Rýmařov, železniční stanice",
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, Sokolovská KB",
+        "Rýmařov, Edrovice",
+        "Rýmařov, Janovice, Dětský domov",
+        "Rýmařov, Janovice, zámek",
+        "Rýmařov, Janovice, křižovatka Růžová",
+        "Stará Ves, škola",
+        "Stará Ves, turbína",
+        "Stará Ves, pila",
+        "Stará Ves, Anenská Huť"
+       ],
+       "core_to": "Stará Ves, škola",
+       "rt": 20
+      },
+      {
+       "fr": "Stará Ves, Anenská Huť",
+       "to": "Rýmařov, železniční stanice",
+       "lay": 2,
+       "at": [
+        "15:35"
+       ],
+       "stops": [
+        "Stará Ves, Anenská Huť",
+        "Stará Ves, pila",
+        "Stará Ves, turbína",
+        "Stará Ves, škola",
+        "Rýmařov, Janovice, křižovatka Růžová",
+        "Rýmařov, Janovice, zámek",
+        "Rýmařov, Janovice, Dětský domov",
+        "Rýmařov, Edrovice",
+        "Rýmařov, Sokolovská KB",
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, železniční stanice"
+       ],
+       "core_to": "Rýmařov, autobusová stanice",
+       "rt": 18
+      }
+     ]
+    }
+   ],
+   "note": "Rýmařov station – bus station – Stará Ves, Anenská Huť, one bus. Simplified to every hour (six real trips out, five back); in reality most trips start at the bus station, and the evening ones turn at Stará Ves, škola."
+  },
+  "909": {
+   "core": [],
+   "sim": [
+    {
+     "name": "909",
+     "every": 90,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Moravský Beroun, železniční stanice",
+       "lay": 2,
+       "at": [
+        "13:45"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, autobusová stanice",
+        "Bruntál, Zelenina",
+        "Mezina, rozcestí",
+        "Mezina, U lomu",
+        "Dlouhá Stráň, rozcestí",
+        "Razová, škola",
+        "Razová, kino",
+        "Razová, restaurace",
+        "Razová, škola",
+        "Razová, u Zaoralů",
+        "Razová, Bártek",
+        "Razová, kaple",
+        "Razová, škola",
+        "Leskovec n.Moravicí, U Strmeňů",
+        "Bílčice, hráz",
+        "Bílčice, kamenolom",
+        "Bílčice, obecní úřad",
+        "Bílčice, Májůvka",
+        "Dvorce, U hřiště",
+        "Dvorce, náměstí",
+        "Dvorce, u Farmy",
+        "Moravský Beroun, Čabová",
+        "Moravský Beroun, náměstí",
+        "Moravský Beroun, U Sedmi Dvorů",
+        "Moravský Beroun, železniční stanice"
+       ],
+       "core_to": "Dvorce, náměstí",
+       "rt": 71
+      },
+      {
+       "fr": "Moravský Beroun, železniční stanice",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "knot": "Moravský Beroun, náměstí",
+       "knot_at": [
+        "17:15"
+       ],
+       "stops": [
+        "Moravský Beroun, železniční stanice",
+        "Moravský Beroun, U Sedmi Dvorů",
+        "Moravský Beroun, náměstí",
+        "Moravský Beroun, Granitol",
+        "Moravský Beroun, Janáčkova",
+        "Moravský Beroun, Čabová",
+        "Dvorce, u Farmy",
+        "Dvorce, náměstí",
+        "Dvorce, U hřiště",
+        "Bílčice, Májůvka",
+        "Bílčice, obecní úřad",
+        "Bílčice, kamenolom",
+        "Bílčice, hráz",
+        "Leskovec n.Moravicí, U Strmeňů",
+        "Razová, škola",
+        "Dlouhá Stráň, rozcestí",
+        "Mezina, U lomu",
+        "Mezina, rozcestí",
+        "Bruntál, Zelenina",
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ],
+       "core_to": "Bílčice, obecní úřad",
+       "rt": 59
+      }
+     ]
+    },
+    {
+     "name": "909 Leskovec",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Leskovec n.Moravicí, rozcestí Bohdanovice",
+       "lay": 2,
+       "at": [
+        "12:25",
+        "15:10",
+        "18:35"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, autobusová stanice",
+        "Bruntál, Zelenina",
+        "Mezina, rozcestí",
+        "Mezina, mateřská škola",
+        "Mezina, kostel",
+        "Mezina, mateřská škola",
+        "Mezina, U lomu",
+        "Dlouhá Stráň, rozcestí",
+        "Razová, škola",
+        "Leskovec n.Moravicí, rozcestí Bohdanovice"
+       ]
+      },
+      {
+       "fr": "Leskovec n.Moravicí, rozcestí Bohdanovice",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "at": [
+        "12:50",
+        "15:43",
+        "19:05"
+       ],
+       "stops": [
+        "Leskovec n.Moravicí, rozcestí Bohdanovice",
+        "Razová, škola",
+        "Dlouhá Stráň, rozcestí",
+        "Mezina, U lomu",
+        "Mezina, kostel",
+        "Mezina, mateřská škola",
+        "Mezina, rozcestí",
+        "Bruntál, Zelenina",
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál – Razová – Bílčice – Dvorce – Moravský Beroun station, simplified to every 90 minutes (909), and the trips to Leskovec, rozcestí Bohdanovice on their real minutes (909 Leskovec). The trips that turn at Dvorce and the short round Moravský Beroun – Bílčice count as departures of 909; most trips really turn at the square, 5 minutes before the station."
+  },
+  "910": {
+   "core": [],
+   "sim": [
+    {
+     "name": "910",
+     "every": 80,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Moravský Beroun, železniční stanice",
+       "lay": 2,
+       "at": [
+        "15:23"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, autobusová stanice",
+        "Bruntál, restaurace Sport",
+        "Moravskoslezský Kočov, zastávka",
+        "Moravskoslezský Kočov, řadovka",
+        "Moravskoslezský Kočov, restaurace",
+        "Moravskoslezský Kočov, střed",
+        "Moravskoslezský Kočov, točna",
+        "Moravskoslezský Kočov, viadukt",
+        "Valšov, železniční stanice",
+        "Valšov, chaty",
+        "Nová Pláň, zastávka",
+        "Roudno, Volárna",
+        "Roudno, rozcestí",
+        "Roudno, kostel",
+        "Roudno, točna",
+        "Roudno, kostel",
+        "Křišťanovice, kostel",
+        "Křišťanovice, rozcestí",
+        "Dvorce, náměstí",
+        "Dvorce, u Farmy",
+        "Moravský Beroun, Čabová",
+        "Moravský Beroun, Janáčkova",
+        "Moravský Beroun, Granitol",
+        "Moravský Beroun, náměstí",
+        "Moravský Beroun, U Sedmi Dvorů",
+        "Moravský Beroun, železniční stanice"
+       ],
+       "core_to": "Moravský Beroun, náměstí",
+       "rt": 66
+      },
+      {
+       "fr": "Moravský Beroun, železniční stanice",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "knot": "Moravský Beroun, náměstí",
+       "knot_at": [
+        "15:48"
+       ],
+       "stops": [
+        "Moravský Beroun, železniční stanice",
+        "Moravský Beroun, náměstí",
+        "Moravský Beroun, Granitol",
+        "Moravský Beroun, Janáčkova",
+        "Moravský Beroun, Čabová",
+        "Dvorce, u Farmy",
+        "Dvorce, náměstí",
+        "Křišťanovice, rozcestí",
+        "Křišťanovice, kostel",
+        "Roudno, kostel",
+        "Roudno, rozcestí",
+        "Roudno, Volárna",
+        "Nová Pláň, zastávka",
+        "Valšov, chaty",
+        "Valšov, železniční stanice",
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ],
+       "rt": 58
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál – Valšov – Roudno – Dvorce – Moravský Beroun station. Simplified to every 80 minutes, six trips each way as in reality: the short trips to and from Dvorce and the one to Moravskoslezský Kočov count as its departures. The way back goes past Kočov, as three of the six do; 877 stops there every hour. Most trips really turn at the square, 5 minutes before the station."
+  },
+  "911": {
+   "core": [],
+   "sim": [
+    {
+     "name": "911",
+     "every": 240,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Moravský Beroun, Granitol",
+       "lay": 2,
+       "at": [
+        "12:58"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, autobusová stanice",
+        "Valšov, železniční stanice",
+        "Valšov, u Malovaných",
+        "Lomnice, Tylov",
+        "Lomnice, obecní úřad",
+        "Lomnice, farma",
+        "Lomnice, zastávka u hřiště",
+        "Lomnice, konečná",
+        "Dětřichov n.Bystř., pila",
+        "Dětřichov n.Bystř., škola",
+        "Dětřichov n.Bystř., Krahulčí, rozcestí",
+        "Moravský Beroun, Ondrášov",
+        "Moravský Beroun, náměstí",
+        "Moravský Beroun, Granitol"
+       ]
+      },
+      {
+       "fr": "Moravský Beroun, Granitol",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "at": [
+        "14:15"
+       ],
+       "stops": [
+        "Moravský Beroun, Granitol",
+        "Moravský Beroun, náměstí",
+        "Moravský Beroun, Ondrášov",
+        "Dětřichov n.Bystř., Krahulčí, rozcestí",
+        "Dětřichov n.Bystř., škola",
+        "Dětřichov n.Bystř., pila",
+        "Lomnice, konečná",
+        "Lomnice, zastávka u hřiště",
+        "Lomnice, farma",
+        "Lomnice, obecní úřad",
+        "Lomnice, Tylov",
+        "Valšov, u Malovaných",
+        "Valšov, železniční stanice",
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "911 Dětřichov",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, Seliko",
+       "to": "Dětřichov n.Bystř., škola",
+       "lay": 2,
+       "at": [
+        "14:45"
+       ],
+       "stops": [
+        "Bruntál, Seliko",
+        "Bruntál, autobusová stanice",
+        "Valšov, železniční stanice",
+        "Valšov, u Malovaných",
+        "Lomnice, Tylov",
+        "Lomnice, obecní úřad",
+        "Lomnice, farma",
+        "Lomnice, zastávka u hřiště",
+        "Lomnice, konečná",
+        "Dětřichov n.Bystř., pila",
+        "Dětřichov n.Bystř., škola"
+       ]
+      },
+      {
+       "fr": "Dětřichov n.Bystř., škola",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "at": [
+        "15:15"
+       ],
+       "stops": [
+        "Dětřichov n.Bystř., škola",
+        "Dětřichov n.Bystř., pila",
+        "Lomnice, konečná",
+        "Lomnice, zastávka u hřiště",
+        "Lomnice, farma",
+        "Lomnice, obecní úřad",
+        "Lomnice, Tylov",
+        "Valšov, u Malovaných",
+        "Valšov, železniční stanice",
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ],
+       "starts": true
+      },
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Bruntál, Seliko",
+       "untimed": true,
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, Seliko"
+       ],
+       "road": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, Seliko"
+       ],
+       "rt": 8,
+       "note": "empty"
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál – Lomnice – Dětřichov – Moravský Beroun, Granitol every 4 hours, one bus (911), and one round from Bruntál, Seliko to Dětřichov, škola and back to the station (911 Dětřichov)."
+  },
+  "912": {
+   "core": [],
+   "sim": [
+    {
+     "name": "912",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Šternberk, Dvorská",
+       "lay": 2,
+       "at": [
+        "13:40"
+       ],
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, tř.Hrdinů",
+        "Rýmařov, Ondřejov, točna",
+        "Rýmařov, Ondřejov, bytovky",
+        "Břidličná, Albrechtice u Rým., Jednota",
+        "Rýmařov, Stránské, Polesí",
+        "Jiříkov, Kněžpole",
+        "Jiříkov, kostel",
+        "Jiříkov, Těchanov, točna",
+        "Jiříkov, Křížov, kovárna",
+        "Jiříkov, Sovinec",
+        "Paseka, sanatorium",
+        "Dlouhá Loučka, rozcestí",
+        "Dlouhá Loučka, radnice",
+        "Dlouhá Loučka, restaurace U Hvězdy",
+        "Dlouhá Loučka, radnice",
+        "Dlouhá Loučka, rozcestí",
+        "Paseka, sanatorium",
+        "Paseka, rozcestí",
+        "Paseka, VEPA",
+        "Komárov",
+        "Řídeč, MŠ",
+        "Šternberk, Krákořice",
+        "Babice, čekárna",
+        "Šternberk, Dlouhá",
+        "Šternberk, autobusová stanice",
+        "Šternberk, nem.",
+        "Šternberk, Svatoplukova",
+        "Šternberk, Sadová",
+        "Šternberk, Opavská MěÚ",
+        "Šternberk, Dvorská"
+       ]
+      },
+      {
+       "fr": "Šternberk, Dvorská",
+       "to": "Rýmařov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "15:25"
+       ],
+       "stops": [
+        "Šternberk, Dvorská",
+        "Šternberk, Opavská MěÚ",
+        "Šternberk, Svatoplukova",
+        "Šternberk, nem.",
+        "Šternberk, autobusová stanice",
+        "Šternberk, Dlouhá",
+        "Babice, čekárna",
+        "Šternberk, Krákořice",
+        "Řídeč, MŠ",
+        "Komárov",
+        "Paseka, VEPA",
+        "Paseka, rozcestí",
+        "Paseka, sanatorium",
+        "Dlouhá Loučka, rozcestí",
+        "Dlouhá Loučka, radnice",
+        "Dlouhá Loučka, restaurace U Hvězdy",
+        "Dlouhá Loučka, radnice",
+        "Dlouhá Loučka, rozcestí",
+        "Paseka, sanatorium",
+        "Jiříkov, Sovinec",
+        "Jiříkov, Křížov, kovárna",
+        "Jiříkov, kostel",
+        "Jiříkov, Kněžpole",
+        "Rýmařov, Stránské, Polesí",
+        "Rýmařov, tř.Hrdinů",
+        "Rýmařov, autobusová stanice"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "912 Jiříkov",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Jiříkov, kostel",
+       "lay": 2,
+       "at": [
+        "16:26"
+       ],
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, tř.Hrdinů",
+        "Rýmařov, Ondřejov, točna",
+        "Rýmařov, Ondřejov, bytovky",
+        "Břidličná, Albrechtice u Rým., Jednota",
+        "Rýmařov, Stránské, Polesí",
+        "Jiříkov, Kněžpole",
+        "Jiříkov, kostel"
+       ],
+       "notvia": [
+        "Šternberk, Dvorská"
+       ],
+       "only": [
+        "16:26"
+       ]
+      },
+      {
+       "fr": "Jiříkov, kostel",
+       "to": "Rýmařov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "17:02"
+       ],
+       "stops": [
+        "Jiříkov, kostel",
+        "Jiříkov, Kněžpole",
+        "Rýmařov, Stránské, Polesí",
+        "Rýmařov, tř.Hrdinů",
+        "Rýmařov, autobusová stanice"
+       ],
+       "starts": true
+      }
+     ]
+    }
+   ],
+   "note": "Rýmařov – Jiříkov – Dlouhá Loučka – Šternberk, one round in the afternoon (912), and one round to Jiříkov (912 Jiříkov)."
+  },
+  "913": {
+   "core": [],
+   "sim": [
+    {
+     "name": "913",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Olomouc, autobusové nádraží",
+       "lay": 2,
+       "at": [
+        "5:55"
+       ],
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Býkov, Láryšov, rozcestí Dubnice",
+        "Lichnov, transformátor",
+        "Lichnov, u kostela",
+        "Lichnov, požární zbrojnice",
+        "Horní Benešov, Luhy",
+        "Horní Benešov, pod městem",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, Leskovecká",
+        "Horní Benešov, RD závod",
+        "Leskovec n.Moravicí, U Strmeňů",
+        "Bílčice, hráz",
+        "Bílčice, kamenolom",
+        "Bílčice, bytovky",
+        "Bílčice, Májůvka",
+        "Dvorce, U hřiště",
+        "Dvorce, náměstí",
+        "Moravský Beroun, Čabová",
+        "Moravský Beroun, náměstí",
+        "Horní Loděnice, restaurace",
+        "Lipina, rozcestí",
+        "Šternberk, Svatoplukova",
+        "Šternberk, Dvorská",
+        "Šternberk, autobusová stanice",
+        "Šternberk, Olomoucká",
+        "Šternberk, Aleš",
+        "Dolany, Dolánky, rozcestí",
+        "Olomouc, Týneček",
+        "Olomouc, Chválkovická-Epava",
+        "Olomouc, Na Pile",
+        "Olomouc, Na Špici",
+        "Olomouc, hl.nádr.",
+        "Olomouc, Fibichova",
+        "Olomouc, autobusové nádraží"
+       ]
+      },
+      {
+       "fr": "Olomouc, autobusové nádraží",
+       "to": "Krnov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "14:10"
+       ],
+       "stops": [
+        "Olomouc, autobusové nádraží",
+        "Olomouc, Fibichova",
+        "Olomouc, hl.nádr.",
+        "Olomouc, Na Špici",
+        "Olomouc, Na Pile",
+        "Olomouc, Chválkovická-Epava",
+        "Olomouc, Týneček",
+        "Dolany, Dolánky, rozcestí",
+        "Šternberk, Aleš",
+        "Šternberk, Olomoucká",
+        "Šternberk, autobusová stanice",
+        "Šternberk, Dvorská",
+        "Šternberk, Svatoplukova",
+        "Lipina, rozcestí",
+        "Horní Loděnice, restaurace",
+        "Moravský Beroun, náměstí",
+        "Moravský Beroun, Čabová",
+        "Dvorce, náměstí",
+        "Dvorce, U hřiště",
+        "Bílčice, Májůvka",
+        "Bílčice, bytovky",
+        "Bílčice, kamenolom",
+        "Bílčice, hráz",
+        "Leskovec n.Moravicí, U Strmeňů",
+        "Horní Benešov, RD závod",
+        "Horní Benešov, Leskovecká",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, pod městem",
+        "Horní Benešov, Luhy",
+        "Lichnov, požární zbrojnice",
+        "Lichnov, u kostela",
+        "Lichnov, transformátor",
+        "Býkov, Láryšov, rozcestí Dubnice",
+        "Krnov, autobusová stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Krnov – Horní Benešov – Šternberk – Olomouc: one return a day, Krnov 5:55 and Olomouc 14:10, both typed as they run, two buses (one bus cannot be back in time every 8 hours)."
+  },
+  "914": {
+   "core": [],
+   "sim": [
+    {
+     "name": "914",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Olomouc, autobusové nádraží",
+       "lay": 2,
+       "at": [
+        "6:35"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, nemocnice",
+        "Bruntál, Dukelská",
+        "Bruntál, autobusová stanice",
+        "Valšov, železniční stanice",
+        "Valšov, u Malovaných",
+        "Lomnice, Tylov",
+        "Lomnice, farma",
+        "Lomnice, zastávka u hřiště",
+        "Dětřichov n.Bystř., pila",
+        "Dětřichov n.Bystř., škola",
+        "Dětřichov n.Bystř., Krahulčí, rozcestí",
+        "Horní Loděnice, restaurace",
+        "Horní Loděnice, Nové Dvorce",
+        "Lipina, rozcestí",
+        "Šternberk, nem.",
+        "Šternberk, autobusová stanice",
+        "Šternberk, Olomoucká",
+        "Šternberk, Aleš",
+        "Dolany, Dolánky, rozcestí",
+        "Olomouc, Týneček",
+        "Olomouc, Chválkovická-Epava",
+        "Olomouc, Na Pile",
+        "Olomouc, Na Špici",
+        "Olomouc, hl.nádr.",
+        "Olomouc, Fibichova",
+        "Olomouc, autobusové nádraží"
+       ]
+      },
+      {
+       "fr": "Olomouc, autobusové nádraží",
+       "to": "Bruntál, železniční stanice",
+       "lay": 2,
+       "at": [
+        "11:50"
+       ],
+       "stops": [
+        "Olomouc, autobusové nádraží",
+        "Olomouc, Fibichova",
+        "Olomouc, hl.nádr.",
+        "Olomouc, Na Špici",
+        "Olomouc, Na Pile",
+        "Olomouc, Chválkovická-Epava",
+        "Olomouc, Týneček",
+        "Dolany, Dolánky, rozcestí",
+        "Šternberk, Aleš",
+        "Šternberk, Olomoucká",
+        "Šternberk, autobusová stanice",
+        "Šternberk, nem.",
+        "Lipina, rozcestí",
+        "Horní Loděnice, Nové Dvorce",
+        "Horní Loděnice, restaurace",
+        "Dětřichov n.Bystř., Krahulčí, rozcestí",
+        "Dětřichov n.Bystř., škola",
+        "Dětřichov n.Bystř., pila",
+        "Lomnice, zastávka u hřiště",
+        "Lomnice, farma",
+        "Lomnice, Tylov",
+        "Valšov, u Malovaných",
+        "Valšov, železniční stanice",
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, nemocnice",
+        "Bruntál, železniční stanice"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Bruntál – Lomnice – Dětřichov – Šternberk – Olomouc: one return a day, Bruntál 6:35 and Olomouc 11:50. It is here because Horní Loděnice, Nové Dvorce has no other bus."
+  },
+  "921": {
+   "core": [],
+   "sim": [
+    {
+     "name": "921",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Olomouc, autobusové nádraží",
+       "lay": 2,
+       "at": [
+        "12:25"
+       ],
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, 8.května křižovatka",
+        "Rýmařov, 8.května RD",
+        "Rýmařov, RD dopravní závod",
+        "Rýmařov, GP závod",
+        "Rýmařov, STS",
+        "Rýmařov, Jamartice, restaurace",
+        "Velká Štáhle, rozcestí",
+        "Velká Štáhle, Kovohutě",
+        "Velká Štáhle, restaurace",
+        "Velká Štáhle, nad výkupem",
+        "Břidličná, autobusová stanice",
+        "Břidličná, Vajglov, restaurace",
+        "Břidličná, Vajglov, sídliště",
+        "Ryžoviště, náměstí",
+        "Huzová, Arnoltice",
+        "Huzová, myslivna",
+        "Huzová, sad",
+        "Huzová, restaurace",
+        "Huzová, mlýn",
+        "Mutkov, střed",
+        "Šternberk, Chabičov",
+        "Hlásnice",
+        "Šternberk, Jesenická",
+        "Šternberk, Dvorská",
+        "Šternberk, Masarykova",
+        "Šternberk, autobusová stanice",
+        "Šternberk, Olomoucká",
+        "Šternberk, Aleš",
+        "Dolany, Dolánky, rozcestí",
+        "Olomouc, Týneček",
+        "Olomouc, Chválkovická-Epava",
+        "Olomouc, Na Pile",
+        "Olomouc, Na Špici",
+        "Olomouc, hl.nádr.",
+        "Olomouc, Fibichova",
+        "Olomouc, autobusové nádraží"
+       ]
+      },
+      {
+       "fr": "Olomouc, autobusové nádraží",
+       "to": "Rýmařov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "16:55"
+       ],
+       "stops": [
+        "Olomouc, autobusové nádraží",
+        "Olomouc, Fibichova",
+        "Olomouc, hl.nádr.",
+        "Olomouc, Na Špici",
+        "Olomouc, Na Pile",
+        "Olomouc, Chválkovická-Epava",
+        "Olomouc, Týneček",
+        "Dolany, Dolánky, rozcestí",
+        "Šternberk, Aleš",
+        "Šternberk, Olomoucká",
+        "Šternberk, autobusová stanice",
+        "Šternberk, Masarykova",
+        "Šternberk, Dvorská",
+        "Šternberk, Jesenická",
+        "Hlásnice",
+        "Šternberk, Chabičov",
+        "Mutkov, střed",
+        "Huzová, mlýn",
+        "Huzová, restaurace",
+        "Huzová, sad",
+        "Huzová, myslivna",
+        "Huzová, Arnoltice",
+        "Ryžoviště, náměstí",
+        "Břidličná, Vajglov, sídliště",
+        "Břidličná, Vajglov, restaurace",
+        "Břidličná, autobusová stanice",
+        "Břidličná, Kovohutě",
+        "Břidličná, autobusová stanice",
+        "Velká Štáhle, nad výkupem",
+        "Velká Štáhle, restaurace",
+        "Velká Štáhle, Kovohutě",
+        "Velká Štáhle, rozcestí",
+        "Rýmařov, Jamartice, restaurace",
+        "Rýmařov, GP závod",
+        "Rýmařov, RD dopravní závod",
+        "Rýmařov, 8.května RD",
+        "Rýmařov, 8.května křižovatka",
+        "Rýmařov, autobusová stanice"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "921 Huzová",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Břidličná, Kovohutě",
+       "to": "Huzová, restaurace",
+       "lay": 2,
+       "knot": "Břidličná, autobusová stanice",
+       "knot_at": [
+        "14:28",
+        "16:10"
+       ],
+       "stops": [
+        "Břidličná, Kovohutě",
+        "Břidličná, autobusová stanice",
+        "Břidličná, Vajglov, restaurace",
+        "Břidličná, Vajglov, sídliště",
+        "Ryžoviště, náměstí",
+        "Huzová, Arnoltice",
+        "Huzová, myslivna",
+        "Huzová, sad",
+        "Huzová, restaurace"
+       ],
+       "notvia": [
+        "Olomouc, autobusové nádraží"
+       ]
+      },
+      {
+       "fr": "Huzová, restaurace",
+       "to": "Břidličná, autobusová stanice",
+       "lay": 0,
+       "at": [
+        "14:55",
+        "16:30"
+       ],
+       "stops": [
+        "Huzová, restaurace",
+        "Huzová, sad",
+        "Huzová, myslivna",
+        "Huzová, Arnoltice",
+        "Ryžoviště, náměstí",
+        "Břidličná, Vajglov, sídliště",
+        "Břidličná, Vajglov, restaurace",
+        "Břidličná, autobusová stanice"
+       ],
+       "core_to": "Ryžoviště, náměstí",
+       "starts": true
+      },
+      {
+       "fr": "Břidličná, autobusová stanice",
+       "to": "Břidličná, Kovohutě",
+       "untimed": true,
+       "stops": [
+        "Břidličná, autobusová stanice",
+        "Břidličná, Kovohutě"
+       ],
+       "road": [
+        "Břidličná, autobusová stanice",
+        "Břidličná, Kovohutě"
+       ],
+       "rt": 3,
+       "note": "empty"
+      }
+     ]
+    }
+   ],
+   "note": "Rýmařov – Břidličná – Huzová – Šternberk – Olomouc, one return in the afternoon (921), and the shift bus Břidličná, Kovohutě – Huzová, two rounds (921 Huzová)."
+  },
+  "922": {
+   "core": [],
+   "sim": [
+    {
+     "name": "922",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Rýmařov, železniční stanice",
+       "to": "Tvrdkov, Ruda, restaurace",
+       "lay": 2,
+       "knot": "Rýmařov, autobusová stanice",
+       "knot_at": [
+        "13:55",
+        "15:50",
+        "17:25"
+       ],
+       "stops": [
+        "Rýmařov, železniční stanice",
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, Hornoměstská KB",
+        "Rýmařov, Hornoměstská nemocnice",
+        "Horní Město, Skály, restaurace",
+        "Horní Město, Skály",
+        "Horní Město, kulturní dům",
+        "Tvrdkov, kostel",
+        "Tvrdkov, Ruda, hájenka",
+        "Tvrdkov, Ruda, restaurace"
+       ],
+       "notvia": [
+        "Uničov, autobusová stanice"
+       ]
+      },
+      {
+       "fr": "Tvrdkov, Ruda, restaurace",
+       "to": "Rýmařov, železniční stanice",
+       "lay": 2,
+       "at": [
+        "14:20",
+        "16:20",
+        "17:50"
+       ],
+       "stops": [
+        "Tvrdkov, Ruda, restaurace",
+        "Tvrdkov, Ruda, hájenka",
+        "Tvrdkov, kostel",
+        "Horní Město, kulturní dům",
+        "Horní Město, Skály",
+        "Horní Město, Skály, restaurace",
+        "Rýmařov, Hornoměstská nemocnice",
+        "Rýmařov, Hornoměstská KB",
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, železniční stanice"
+       ],
+       "core_to": "Rýmařov, autobusová stanice",
+       "starts": true
+      }
+     ]
+    },
+    {
+     "name": "922 Uničov",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Uničov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "12:30"
+       ],
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, Hornoměstská KB",
+        "Rýmařov, Hornoměstská nemocnice",
+        "Horní Město, Skály, restaurace",
+        "Horní Město, Skály",
+        "Horní Město, kulturní dům",
+        "Tvrdkov, kostel",
+        "Tvrdkov, Ruda, hájenka",
+        "Tvrdkov, Ruda, restaurace",
+        "Dlouhá Loučka, Křivá",
+        "Dlouhá Loučka, rozcestí",
+        "Dlouhá Loučka, radnice",
+        "Dlouhá Loučka, restaurace U Hvězdy",
+        "Dlouhá Loučka, u spálené hospody",
+        "Uničov, Horní Sukolom, restaurace",
+        "Uničov, Dolní Sukolom, restaurace",
+        "Uničov, UNEX",
+        "Uničov, Šumperská",
+        "Uničov, železniční stanice",
+        "Uničov, autobusová stanice"
+       ]
+      },
+      {
+       "fr": "Uničov, autobusová stanice",
+       "to": "Rýmařov, železniční stanice",
+       "lay": 2,
+       "at": [
+        "15:09"
+       ],
+       "stops": [
+        "Uničov, autobusová stanice",
+        "Uničov, železniční stanice",
+        "Uničov, Šumperská",
+        "Uničov, UNEX",
+        "Uničov, Dolní Sukolom, restaurace",
+        "Uničov, Horní Sukolom, restaurace",
+        "Dlouhá Loučka, u spálené hospody",
+        "Dlouhá Loučka, restaurace U Hvězdy",
+        "Dlouhá Loučka, radnice",
+        "Dlouhá Loučka, rozcestí",
+        "Dlouhá Loučka, Křivá",
+        "Tvrdkov, Ruda, restaurace",
+        "Tvrdkov, Ruda, hájenka",
+        "Tvrdkov, kostel",
+        "Horní Město, kulturní dům",
+        "Horní Město, Skály",
+        "Horní Město, Skály, restaurace",
+        "Rýmařov, Hornoměstská nemocnice",
+        "Rýmařov, Hornoměstská KB",
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, železniční stanice"
+       ],
+       "core_to": "Rýmařov, autobusová stanice"
+      },
+      {
+       "fr": "Rýmařov, železniční stanice",
+       "to": "Rýmařov, autobusová stanice",
+       "untimed": true,
+       "stops": [
+        "Rýmařov, železniční stanice",
+        "Rýmařov, autobusová stanice"
+       ],
+       "road": [
+        "Rýmařov, železniční stanice",
+        "Rýmařov, autobusová stanice"
+       ],
+       "rt": 5,
+       "note": "empty"
+      }
+     ]
+    },
+    {
+     "name": "922 Horní Město",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Horní Město, kulturní dům",
+       "lay": 2,
+       "at": [
+        "14:30"
+       ],
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, Hornoměstská KB",
+        "Rýmařov, Hornoměstská nemocnice",
+        "Horní Město, Skály, restaurace",
+        "Horní Město, Skály",
+        "Horní Město, kulturní dům"
+       ],
+       "notvia": [
+        "Tvrdkov, Ruda, restaurace",
+        "Tvrdkov, kostel"
+       ]
+      },
+      {
+       "fr": "Horní Město, kulturní dům",
+       "to": "Rýmařov, autobusová stanice",
+       "lay": 2,
+       "at": [
+        "14:50"
+       ],
+       "stops": [
+        "Horní Město, kulturní dům",
+        "Horní Město, Skály",
+        "Horní Město, Skály, restaurace",
+        "Rýmařov, Hornoměstská nemocnice",
+        "Rýmařov, Hornoměstská KB",
+        "Rýmařov, autobusová stanice"
+       ],
+       "starts": true
+      }
+     ]
+    }
+   ],
+   "note": "Rýmařov station – bus station – Horní Město – Tvrdkov – Ruda, three rounds in the afternoon, one bus (922), one trip on to Uničov and back (922 Uničov) and one short round to Horní Město (922 Horní Město). 922 starts and ends at Rýmařov station, 5 min before the bus station, as the 13:50 and the 15:45 do."
+  },
+  "152": {
+   "core": [],
+   "sim": [
+    {
+     "name": "152",
+     "every": 480,
+     "window": [
+      "12:00",
+      "20:00"
+     ],
+     "legs": [
+      {
+       "fr": "Krnov, Opavská sídliště",
+       "to": "Brno, ÚAN Zvonařka",
+       "lay": 2,
+       "at": [
+        "5:50"
+       ],
+       "stops": [
+        "Krnov, Opavská sídliště",
+        "Krnov, autobusová stanice",
+        "Bruntál, železniční stanice",
+        "Bruntál, autobusová stanice",
+        "Valšov, železniční stanice",
+        "Šternberk, nem.",
+        "Šternberk, autobusová stanice",
+        "Olomouc, hl.nádr.",
+        "Olomouc, Tržnice plocha",
+        "Olomouc, Fakultní nem.",
+        "Brno, ÚAN Zvonařka"
+       ]
+      },
+      {
+       "fr": "Brno, ÚAN Zvonařka",
+       "to": "Krnov, Opavská sídliště",
+       "lay": 2,
+       "at": [
+        "13:30"
+       ],
+       "stops": [
+        "Brno, ÚAN Zvonařka",
+        "Olomouc, Pionýrská",
+        "Olomouc, Tržnice plocha",
+        "Olomouc, hl.nádr.",
+        "Šternberk, autobusová stanice",
+        "Šternberk, nem.",
+        "Valšov, železniční stanice",
+        "Bruntál, autobusová stanice",
+        "Bruntál, železniční stanice",
+        "Krnov, autobusová stanice",
+        "Krnov, Opavská sídliště"
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Coach Krnov – Bruntál – Šternberk – Olomouc – Brno (Zdeněk Jelínek), two coaches. It runs on Mondays, Thursdays and Fridays, Krnov 5:50 and back from Brno 13:30, as typed; on Sundays Krnov 15:40 and Brno 19:30. Not on the other days."
+  }
+ },
+ "unmodelled": {
+  "803": "Krnov town line průmyslová zóna – nemocnice – station – Albert: four trips a day (4:40, 6:37, 21:29, 22:08), none between 12:00 and 20:00. Its stops are on 801 and 802.",
+  "806": "No timetable from 13 Dec 2026: Krnov renumbered its town lines. Its Cvilín end is on 802, its trips to the state border on 801 (801 CLO).",
+  "151": "Coach Karlova Studánka – Rýmařov – Olomouc – Brno: no timetable from 13 Dec 2026."
+ },
+ "network_state": [
+  [
+   "out",
+   "260 and 920",
+   "their cards are on the Opavsko page."
+  ]
+ ],
+ "owner_checks": [],
+ "texts": {
+  "eyebrow": "ODIS regional and town buses · Krnovsko · Bruntálsko · Rýmařovsko · MHD Krnov · MHD Bruntál",
+  "lede_who": "The ODIS bus lines of three regional contract areas around Krnov, Bruntál and Rýmařov (Krnovsko, Bruntálsko, Rýmařovsko) and the town lines of Krnov and Bruntál, all run by Transdev Morava from its Bruntál branch",
+  "swap_places": "Krnov, Bruntál, Rýmařov and Moravský Beroun",
+  "scope": "Transdev Morava licences with the area prefixes 852 (Krnovsko), 853 (Bruntálsko), 854 (Rýmařovsko), 856 (MHD Krnov) and 855 (MHD Bruntál)",
+  "scope_check": "The prefixes match the live map (Transdev Morava, pr. Bruntál) and the fleet numbers: 82- buses run 852, 83- run 853, 84- run 854 and 81- are the Krnov town buses. 260 and 920 also hold Opavsko licences and are on that sheet.",
+  "buses_extra": " The fleet is the seznam-autobusu register of Transdev Morava (01c_fleet.py); every bus seen on these licences is in it.",
+  "search_example": "82-2003",
+  "depots": "Transdev Morava, branch Bruntál (with its Krnov and Rýmařov outstations). A seen bus counts at the branch the live map reports for it; a designed bus at its home branch.",
+  "sources_extra": ", <a href=\"https://seznam-autobusu.cz/seznam?prov=1&amp;trakce=autobus&amp;iddopravce=7546\">Transdev Morava register</a>",
+  "unmodelled_intro": "Sparse lines whose stops other lines already serve (method Step 8: a long-interval line only where it is a place’s only service) and lines with no afternoon trips."
+ },
+ "pak": {
+  "repo": "~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128",
+  "package": "VZ-ODIS-bus",
+  "packages": [
+   "VZ-ODIS-bus",
+   "VZ-MHDKrnov-bus"
+  ],
+  "why": "Regional buses take VZ-ODIS-bus; Transdev Morava's white with the red Transdev logo and the kraj logo is the transdev livery. Krnov's town buses take the town package VZ-MHDKrnov-bus (krnovbila). A regional bus lent to a town line keeps its VZ-ODIS-bus object. The pak fleet desk confirmed every object on 21 Oct 2026 (transdev is Transdev Morava's white with the red Transdev figure and the kraj ring; krnovbila is the Krnov white with blue-yellow chevrons); nothing new is needed.",
+  "types": {},
+  "paints": [],
+  "special": {},
+  "rules": [
+   [
+    "*",
+    "Streetway 12M",
+    "Krnov",
+    "VZ-MHDKrnov-Streetway_12M-krnovbila-Streetway_12M"
+   ],
+   [
+    "*",
+    "SOR BN 9,5",
+    "Krnov",
+    "VZ-MHDKrnov-SOR_BN_9_5-krnovbila-SOR_BN_9_5"
+   ],
+   [
+    "*",
+    "SOR NS 12",
+    "Krnov",
+    "VZ-MHDKrnov-SOR_NS_12-krnovbila-SOR_NS_12"
+   ],
+   [
+    "*",
+    "SOR CN 10,5",
+    "",
+    "VZ-ODIS-SOR_CN_10_5-transdev-SOR_CN_10_5"
+   ],
+   [
+    "*",
+    "SOR CN 12",
+    "",
+    "VZ-ODIS-SOR_CN_12-transdev-SOR_CN_12"
+   ],
+   [
+    "*",
+    "SOR CN 9,5",
+    "",
+    "VZ-ODIS-SOR_CN_9_5-transdev-SOR_CN_9_5"
+   ],
+   [
+    "*",
+    "SOR CNG 12",
+    "",
+    "VZ-ODIS-SOR_CNG_12-transdev-SOR_CNG_12"
+   ],
+   [
+    "*",
+    "SOR CNG 10,5",
+    "",
+    "VZ-ODIS-SOR_CNG_10_5-transdev-SOR_CNG_10_5"
+   ],
+   [
+    "*",
+    "SOR C 12",
+    "",
+    "VZ-ODIS-SOR_C_12-transdev-SOR_C_12"
+   ],
+   [
+    "*",
+    "SOR ICNG 12",
+    "",
+    "VZ-ODIS-SOR_ICNG_12-transdev-SOR_ICNG_12"
+   ],
+   [
+    "*",
+    "Crossway LE LINE 12M",
+    "",
+    "VZ-ODIS-Crossway_LE_Line_12M-transdev-Crossway_LE_Line_12M"
+   ]
+  ]
+ },
+ "other_sheets": {
+  "ostrava": {
+   "lines": [],
+   "label": "Ostrava Bus Vypravenost, section All lines at Hranečník",
+   "derived": "../ostrava-bus/data/derived/odis.json",
+   "url": "https://claude.ai/artifact/6rNwavbbnG4H2aJVZPNx8R"
+  },
+  "hko": {
+   "label": "Havířov Karviná Orlová Bus Vypravenost (town lines)",
+   "derived": "../havirov-karvina-orlova/data/derived/roster.json",
+   "url": "https://claude.ai/artifact/UmPg6guEAbmSune5YnFTVb"
+  },
+  "hko_regional": {
+   "lines": [],
+   "label": "ODIS Regional Havířovsko Karvinsko Orlovsko",
+   "derived": "../odis-regional-hko/data/derived/roster.json",
+   "schedule": "../odis-regional-hko/data/derived/schedule.json",
+   "url": "https://claude.ai/artifact/SFgd2KE6xRv9PLKtS5qMnw",
+   "heading": "On the Havířovsko/Karvinsko/Orlovsko regional sheet",
+   "why": "365 Havířov – Frýdek-Místek holds a licence in Havířovsko (912365) and one here in Frýdecko-Místecko (863365). It is one line, modelled once with its buses on the"
+  },
+  "tfj": {
+   "lines": [],
+   "label": "ODIS Těšínsko Třinecko Frýdecko",
+   "short": "Těšínsko/Třinecko/Frýdecko sheet",
+   "derived": "../odis-regional-tfj/data/derived/roster.json",
+   "schedule": "../odis-regional-tfj/data/derived/schedule.json",
+   "url": "https://claude.ai/artifact/2LecoKwCYb2Lmk1sRDTjrx"
+  },
+  "opavsko": {
+   "lines": [
+    "260",
+    "920"
+   ],
+   "label": "ODIS Opavsko Vítkovsko Hlučínsko",
+   "short": "Opavsko/Vítkovsko/Hlučínsko sheet",
+   "heading": "On the Opavsko/Vítkovsko/Hlučínsko sheet",
+   "why": "These lines hold a licence here and one in Opavsko, where most of their trips are; they are modelled once, with their buses, on the",
+   "url": "https://claude.ai/artifact/K5ZeDCY2YYqV1Sz3tQwj3j",
+   "derived": "../odis-regional-opavsko/data/derived/roster.json",
+   "schedule": "../odis-regional-opavsko/data/derived/schedule.json"
+  },
+  "novojicinsko": {
+   "lines": [],
+   "label": "ODIS Novojičínsko Bílovecko",
+   "short": "Novojičínsko/Bílovecko sheet",
+   "derived": "../odis-regional-novojicinsko/data/derived/roster.json",
+   "url": "https://claude.ai/artifact/YFgUu62jD8YqfpuoL8FZpp"
+  }
+ },
+ "towns": [
+  "Andělská Hora",
+  "Babice",
+  "Bohušov",
+  "Brantice",
+  "Brumovice",
+  "Bruntál",
+  "Bílčice",
+  "Býkov",
+  "Bělkovice-Lašťany",
+  "Břidličná",
+  "Dlouhá Loučka",
+  "Dlouhá Stráň",
+  "Dolany",
+  "Dolní Moravice",
+  "Dvorce",
+  "Dívčí Hrad",
+  "Dětřichov n.Bystř.",
+  "Heřmanovice",
+  "Hlinka",
+  "Hlásnice",
+  "Holasovice",
+  "Holčovice",
+  "Horní Benešov",
+  "Horní Loděnice",
+  "Horní Město",
+  "Horní Životice",
+  "Hošťálkovy",
+  "Huzová",
+  "Janov",
+  "Jindřichov",
+  "Jiříkov",
+  "Karlova Studánka",
+  "Karlovice",
+  "Komárov",
+  "Krasov",
+  "Krnov",
+  "Křišťanovice",
+  "Leskovec n.Moravicí",
+  "Lichnov",
+  "Lipina",
+  "Liptaň",
+  "Lomnice",
+  "Ludvíkov",
+  "Malá Morávka",
+  "Malá Štáhle",
+  "Mezina",
+  "Milotice n.Opavou",
+  "Moravskoslezský Kočov",
+  "Moravský Beroun",
+  "Mutkov",
+  "Město Albrechtice",
+  "Neplachovice",
+  "Nová Pláň",
+  "Nové Heřminovy",
+  "Oborná",
+  "Olomouc",
+  "Opava",
+  "Osoblaha",
+  "Paseka",
+  "Petrovice",
+  "Razová",
+  "Roudno",
+  "Rudná p.Prad.",
+  "Rusín",
+  "Ryžoviště",
+  "Rýmařov",
+  "Slezské Pavlovice",
+  "Slezské Rudoltice",
+  "Sosnová",
+  "Stará Ves",
+  "Staré Heřminovy",
+  "Staré Město",
+  "Svobodné Heřmanice",
+  "Světlá Hora",
+  "Tovéř",
+  "Tvrdkov",
+  "Třemešná",
+  "Uničov",
+  "Valšov",
+  "Velká Štáhle",
+  "Velké Heraltice",
+  "Vrbno p.Prad.",
+  "Vysoká",
+  "Václavov",
+  "Zlaté Hory",
+  "Zátor",
+  "Úvalno",
+  "Čaková",
+  "Řídeč",
+  "Široká Niva",
+  "Šternberk"
+ ],
+ "towns_why": "the first part of every stop of the regional licences (new_sheet.py)",
+ "regular_not_diversion": {
+  "854876": "The diversion of 876 (1 Sep – 23 Oct 2026) ends two days after the vehicle day, so the regular timetable is modelled (shared rule: short-term closures as the regular state).",
+  "854912": "The diversion of 912 (15 – 21 Oct 2026) ends the day after the vehicle day, so the regular timetable is modelled.",
+  "854921": "The diversion of 921 (1 Sep – 23 Oct 2026) ends two days after the vehicle day, so the regular timetable is modelled.",
+  "853861": "The diversion of 861 (to Vrbno pod Pradědem, zámeček instead of Karlova Studánka) is valid until 20 Dec 2026, five days after the timetable day, so the regular timetable from 13 Dec is modelled (shared rule: short-term closures as the regular state)."
+ },
+ "keep_roster": "data/published/roster_v2.json",
+ "keep_roster_why": "The owner may have the sheet in the game (published v2). A rebuild keeps each published bus on its Simutrans line wherever it is still evidence for that line (shared 04_roster step 6), so the 25 Oct method check moves the fewest buses.",
+ "cross_trips": {
+  "833o": "data/derived/joined.json",
+  "832h": "data/derived/joined.json",
+  "832d": "data/derived/joined.json",
+  "833h": "data/derived/joined.json",
+  "833i": "data/derived/joined.json",
+  "902o": "data/derived/joined.json",
+  "865a": "data/derived/joined.json",
+  "865b": "data/derived/joined.json",
+  "874b": "data/derived/joined.json",
+  "814z": "data/derived/joined.json"
+ },
+ "other_page": {
+  "260": "Opavsko",
+  "920": "Opavsko"
+ },
+ "no_slot_why": {
+  "885/6": "891 leaves Ovčárna at the same minute, over the same road",
+  "885/7": "891 leaves Karlova Studánka, dolní parkoviště at 12:50 and 13:50 and passes Hvězda about 10 minutes later",
+  "851/15": "the 851 bus is on its round from the station then, and that round does not stop at nový hřbitov. The 12:50 from the station does",
+  "910/26": "877 stops there every hour on the way to Bruntál; the way back of 910 goes past Kočov",
+  "891/32": "one bus cannot do both this and the 17:30. 891 leaves at the same minute as far as dolní parkoviště; 862 goes on to Malá Morávka",
+  "901/60": "the 901 slots at Zlaté Hory are 11:44 and 13:44; the 11:44 is the real 12:17 from Holčovice"
+ },
+ "spare_why": {
+  "909 Leskovec|15:43": "the way back of the 15:10, no real trip",
+  "833 Vysoká|16:40": "the way back of the 15:45, no real trip",
+  "891|17:30": "the real 17:30 goes on to Malá Morávka: 891 pila"
+ },
+ "thin_stops": [
+  {
+   "line": "818",
+   "stops": [
+    "Úvalno, Kulturní dům"
+   ],
+   "text": "Úvalno, Kulturní dům towards Brumovice: one real bus (818, 15:22), none here: 818 goes out by Úvalno, K Pochni, whose stops have no other bus that way. 250 (Opavsko page, Krnov 18:25) stops at Kulturní dům."
+  },
+  {
+   "line": "877",
+   "stops": [
+    "Malá Štáhle, restaurace"
+   ],
+   "text": "Malá Štáhle, restaurace on 877: one real bus towards Bruntál (14:16), none here. 920 (Opavsko page) stops there both ways, every 90 minutes."
+  },
+  {
+   "line": "862",
+   "stops": [
+    "Malá Morávka, Karlov, SPD",
+    "Malá Morávka, Karlov, restaurace Praděd",
+    "Malá Morávka, Karlov, garáž"
+   ],
+   "text": "Malá Morávka, Karlov on the way from Bruntál to Karlova Studánka: one real bus (862, 16:36), none here. Karlov has 862 Karlov (Bruntál), 878 (Rýmařov) and 891 pila (Karlova Studánka)."
+  },
+  {
+   "line": "801",
+   "stops": [
+    "Krnov, Kostelec, kostel",
+    "Krnov, Kostelec, Kostelecký vrch",
+    "Krnov, Kostelec, tělocvična"
+   ],
+   "text": "Krnov, Kostelec on the town line: three real buses (801, 12:10, 14:00 and 19:50), none here. 814 and 819 stop there."
+  },
+  {
+   "line": "822",
+   "stops": [
+    "Krnov, Chomýž, Blatná",
+    "Krnov, Chomýž, sportovní areál",
+    "Krnov, Chomýž, točna"
+   ],
+   "text": "Krnov, Chomýž (Blatná, sportovní areál, točna) on 822: two real buses back (12:45, 16:15), none here. 805 stops there."
+  },
+  {
+   "line": "909",
+   "stops": [
+    "Mezina, mateřská škola",
+    "Mezina, kostel"
+   ],
+   "text": "Mezina, kostel and mateřská škola on the long trips of 909: one real bus each way (13:45 out, 15:10 back), none here. 909 Leskovec stops there."
+  },
+  {
+   "line": "878",
+   "stops": [
+    "Malá Morávka, škola",
+    "Malá Morávka, Pod Kopřivnou"
+   ],
+   "text": "Malá Morávka, škola and Pod Kopřivnou on 878: one real bus (14:10), none here. 862 stops there."
+  },
+  {
+   "line": "851",
+   "stops": [
+    "Bruntál, Zeyerova"
+   ],
+   "text": "Bruntál, Zeyerova: one real bus in the afternoon (851, 12:15), none here."
+  }
+ ],
+ "coverage_exceptions": {}
+}

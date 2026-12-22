@@ -19,6 +19,7 @@ PO = 'Praha odstavné nádraží'
 ZM = 'Praha-Zahradní Město'
 PH, OVA, BOH, PCE, OLC, PRE, BR = 'Praha hl. n.', 'Ostrava hl. n.', 'Bohumín', 'Pardubice hl. n.', 'Olomouc hl. n.', 'Přerov', 'Břeclav'
 JIH_O, JIH_V = 'Vl.01435 PHAjih odj.', 'Vl.01435 PHAjih vj.'
+SVI = 'Ostrava-Svinov'
 CHA, WAW, KRK, CAD, WIEN, PUC = 'Chałupki', 'Warszawa Wschodnia', 'Kraków Główny', 'Čadca', 'Wien Hbf', 'Púchov'
 IMP = 'important station'
 REV = 'reverses'
@@ -49,6 +50,14 @@ def legs(by):
     # R Ostrava-Svinov – Čadca: R 347 (Svinov 13:41), R 346 (Čadca 13:02)
     U.foreign(by, '347', 'R 347 Čadca', out=[CAD])
     U.foreign(by, '346', 'R 346 Čadca', back=[CAD])
+    # at Ostrava-Svinov it stood on track 3 for 204 of 240 min, which S2 (Trains, Frýdecko · Těšínsko) needs twice an hour (22 Dec 2026): everyone
+    # gets off on track 2 (:17), the train waits empty on track 14 and comes back to track 1 to pick up for the :41
+    st, dep = by['R 346 Čadca']['stops'], by['R 347 Čadca']['stops'][0]['dep'] + 240
+    assert st[-1]['name'] == SVI and int(st[-1]['arr']) % 60 == 17 and int(dep) % 60 == 41, 'R Ostrava – Čadca changed: redo the wait at Ostrava-Svinov'
+    a = st[-1]['arr']
+    st[-1]['dep'] = a + 1
+    st += [{'name': SVI, 'arr': a + 2, 'dep': dep - 3, 'req': False, 'note': 'waits empty'}, {'name': SVI, 'arr': dep - 2, 'dep': None, 'req': False}]
+    by['R 347 Čadca']['stops'][0]['note'] = 'picks up on track 1'
     # Ex2: EC 127 (Praha 11:08 → Horní Lideč 15:22 → Lúky pod Makytou), EC 126 (Lúky → Horní Lideč 12:38 → Praha 16:46)
     U.foreign(by, '127', 'EC 127 Púchov', out=[PUC])
     U.foreign(by, '126', 'EC 126 Púchov', back=[PUC])
@@ -118,6 +127,10 @@ LINES = [
         'wait_points': wp((('out', BOH), IMP), (('in', BOH), IMP)),
         'notes': [
             'R Ostrava-Svinov – Ostrava – Bohumín – Karviná – Třinec – Čadca every 4 h: Svinov :41 (13:41, 17:41), back from Čadca :02. The real trains go on to Žilina.',
+            'At Ostrava-Svinov everyone gets off on track 2 (:17). The train waits empty on track 14 and comes back to track 1 to pick up (:41), so that track 3 is free for S2.',
+            'To type: first take the third train out (the line needs two; with three, the second finds track 14 taken). Then at Ostrava-Svinov put two entries before the one with the timetable: '
+            'track 2 at 5997,2480, All off, no timetable; track 14, All off, every 240, offset 38, Leave up to 30. The old entry after them: track 3 → 1 at 5998,2481, offset 41 stays, Leave up to 60 → 30. '
+            'Do this before S2 goes to track 3.',
         ],
     },
     {
@@ -188,6 +201,7 @@ LINES = [
         'notes': [
             'RegioJet Praha – Pardubice – Olomouc – Ostrava-Svinov – Opava východ: the one real pair a day, every 8 h in the game. Out from Praha hl. n. at 15:40 (Opava 19:21), as the real train.',
             'Back from Opava at :33 (the real 6:33), but in the game 12 min after it arrives (19:33), not at 6:33: that hour would meet RJ Havířov at Praha hl. n. (:25). From and to Praha-Malešice on the real empty runs.',
+            'Tracks: Ostrava-Svinov 1 (at 5998,2481) towards Opava and 2 (at 5997,2480) back; Opava východ 2.',
         ],
     },
     {
@@ -258,8 +272,8 @@ VEHICLES = {
     'ld-sc': 'Vehicles: as in 2026 (ČD 680 Pendolino on the SC; the IC / rj in its slots are locomotive-hauled).',
     'ld-ex2': 'Vehicles: as in 2026 (ČD EC: locomotive with coaches).',
     'ld-ex2w': None,
-    'ld-ex4-krakow': 'Vehicles: as in 2026 (PKP Intercity / ÖBB EC: locomotive with coaches).',
-    'ld-ex4-warszawa': 'Vehicles: as in 2026 (PKP Intercity / ÖBB EC: locomotive with coaches).',
+    'ld-ex4-krakow': 'Vehicles: ČD 384 with seven PKP Intercity coaches: A9, WR, B10, three B9, B11 (vagonweb 2027).',
+    'ld-ex4-warszawa': 'Vehicles: ČD 384 with seven PKP Intercity coaches: A9, WR, B10, three B9, B11 (vagonweb 2027).',
     'rj-havirov': 'Vehicles: RegioJet locomotive with RegioJet coaches.',
     'rj-opava': 'Vehicles: RegioJet locomotive with RegioJet coaches.',
     'rj-cadca': 'Vehicles: RegioJet locomotive with RegioJet coaches.',
@@ -320,6 +334,19 @@ def fill_real(by, wd):
                 ex[leg] += nums
         L['extra_real'] = ex
 
+
+_build_line = base.build_line
+
+
+def build_line(L, by, wd):
+    x = _build_line(L, by, wd)
+    for t in x['entries']:  # the wait on track 14: the row, and the change list made from it, say where it is
+        if L['id'] == 'ld-r-cadca' and t['stop'] == SVI and t['stay'].startswith('waits empty'):
+            t['dir'] = 'track 14, All off, a new entry: see To type on the card'
+    return x
+
+
+base.build_line = build_line
 
 LISTED = set()  # filled from the coverage check below: every stretch left is one of the trains in NOT_MODELLED
 NOT_MODELLED = [

@@ -118,7 +118,7 @@ def _mins(s):
     if not s or not s[:1].isdigit(): return None
     return int(s[:2]) * 60 + int(s[2:4])
 
-def jdf_trips(tables, d):
+def jdf_trips(tables, d, file_order=False):
     """trips running on date d. The Zasspoje time columns are found by row length (JDF 1.8: 10 fields, times at
     8/9; 1.10: 12 fields, 9/10; 1.11: 15 fields, 10/11). Caskody: type 4 "does not run" in a range; types 1 ("runs
     in") and 3 ("runs only in") restrict the trip to their ranges, OR-ed; type 2 "also runs". Both fixes ported on
@@ -152,7 +152,11 @@ def jdf_trips(tables, d):
             if typ == '2' and inr: ok = True
         if only and not any(only): ok = False
         if not ok or sp not in stops: continue
-        st = sorted(stops[sp], key=lambda x: x[3])
+        # stops of the same minute in the order the trip runs them (22 Dec 2026): tariff numbers rise on one direction and fall on the other;
+        # sorting by time alone left them in file order, wrong on return trips (Ostrava 107: Olšák before Bartovická)
+        up = sum((b[0] > a[0]) - (b[0] < a[0]) for a in stops[sp] for b in stops[sp] if b[3] > a[3])
+        # (file_order=True keeps the old order: the DPO tram and trolleybus sheets, so that their published states rebuild as they are)
+        st = sorted(stops[sp], key=(lambda x: x[3]) if file_order else (lambda x: (x[3], x[0] if up >= 0 else -x[0])))
         trips.append(dict(sp=int(sp), lf='@' in codes, dep=st[0][3], arr=st[-1][2], fr=st[0][1], to=st[-1][1],
                           stops=[s[1] for s in st], times=[s[3] for s in st]))
     return trips

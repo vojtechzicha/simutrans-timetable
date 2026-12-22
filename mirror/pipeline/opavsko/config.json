@@ -1,0 +1,7147 @@
+{
+ "snapshot": "2026-12-15",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "15 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "aut.st.pod",
+   "autobusová stanice pod"
+  ],
+  [
+   "EDĚ aut.st.",
+   "Elektrárna Dětmarovice, autobusová stanice"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "rozc.k žel.st.",
+   "rozcestí k železniční stanici"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "rest.",
+   "restaurace "
+  ],
+  [
+   "zast.",
+   "zastávka "
+  ],
+  [
+   "J.Kotase",
+   "Josefa Kotase"
+  ],
+  [
+   "H.Malířové",
+   "Heleny Malířové"
+  ],
+  [
+   "M.Pujmanové",
+   "Marie Pujmanové"
+  ],
+  [
+   "Kpt.Jasioka",
+   "Kapitána Jasioka"
+  ],
+  [
+   "Nám.Republiky",
+   "Náměstí Republiky"
+  ],
+  [
+   "Národní tř.",
+   "Národní třída"
+  ],
+  [
+   "Děl.dům",
+   "Dělnický dům"
+  ],
+  [
+   "nákup.stř.",
+   "nákupní středisko"
+  ],
+  [
+   "čerp.st.",
+   "čerpací stanice"
+  ],
+  [
+   "čist.st.",
+   "čisticí stanice"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "obch.dům",
+   "obchodní dům"
+  ],
+  [
+   "rehab.sanatorium",
+   "rehabilitační sanatorium"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka "
+  ],
+  [
+   "Pr.Suchá",
+   "Prostřední Suchá"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "2.etapa",
+   "2. etapa"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "export_label": "CIS JŘ bus export of 9 Dec 2026 (downloaded 11 Dec), the version valid on Tue 15 Dec 2026",
+  "operator_ic": "45192120",
+  "why": "The kraj numbers each contract area's licences with its own prefix: 902 Opavsko and 903 Vítkovsko (Z-Group bus), 904 Hlučínsko (Transdev Slezsko); the Opava town lines are 905 (Městský dopravní podnik Opava).",
+  "extra_zips": [
+   "../cr-plan/data/raw/jdf/2026-12-11/JDF_mestske.zip"
+  ],
+  "extra_label": "CIS JŘ city-transport export of 11 Dec 2026, for the Opava trolleybus lines 905201–905204",
+  "extra_lics": {
+   "853260": "opavsko",
+   "884263": "opavsko",
+   "884270": "opavsko",
+   "884285": "hlucinsko",
+   "882261": "opavsko",
+   "884678": "vitkovsko",
+   "854920": "opavsko"
+  }
+ },
+ "title": "Opavsko · Hlučínsko",
+ "areas": [
+  {
+   "id": "opavsko",
+   "name": "Opavsko",
+   "prefix": "902",
+   "kind": "regional",
+   "operator": "Z-Group bus",
+   "branch": "Z-Group, pr. Opava",
+   "depot": "provozovna Opava",
+   "fleet": [
+    "22"
+   ],
+   "near": [
+    "22",
+    "23"
+   ],
+   "note": ""
+  },
+  {
+   "id": "vitkovsko",
+   "name": "Vítkovsko",
+   "prefix": "903",
+   "kind": "regional",
+   "operator": "Z-Group bus",
+   "branch": "Z-Group, pr. Opava",
+   "depot": "provozovna Opava (Vítkov buses 23-)",
+   "fleet": [
+    "23"
+   ],
+   "near": [
+    "23",
+    "22"
+   ],
+   "note": ""
+  },
+  {
+   "id": "hlucinsko",
+   "name": "Hlučínsko",
+   "prefix": "904",
+   "kind": "regional",
+   "ic": "45192081",
+   "operator": "Transdev Slezsko",
+   "branch": "Transdev Slezsko pr. Ostrava",
+   "depot": "provozovna Ostrava",
+   "fleet": [
+    "24"
+   ],
+   "near": [
+    "24"
+   ],
+   "note": "Some of the 24- buses are registered under Transdev Morava."
+  }
+ ],
+ "live": {
+  "dir": "../havirov-karvina-orlova/data/raw/2026-10-20/live",
+  "fleet": "../odis-regional-opavsko/data/derived/fleet.json",
+  "label": "Tue 20 Oct 2026",
+  "note": "No poll on the new timetable is read here.",
+  "carriers": [
+   "Z-Group",
+   "Transdev Slezsko",
+   "MDPO"
+  ]
+ },
+ "fleet": {
+  "carriers": [
+   {
+    "id": 240,
+    "name": "Z-Group bus",
+    "tractions": [
+     "autobus",
+     "elektrobus"
+    ]
+   },
+   {
+    "id": 28,
+    "name": "Transdev Slezsko",
+    "tractions": [
+     "autobus",
+     "elektrobus"
+    ]
+   },
+   {
+    "id": 338,
+    "name": "MDPO",
+    "tractions": [
+     "autobus",
+     "elektrobus",
+     "trolejbus"
+    ],
+    "live_plate": "MDPO{num}"
+   },
+   {
+    "id": 7546,
+    "name": "Transdev Morava",
+    "tractions": [
+     "autobus",
+     "elektrobus"
+    ]
+   }
+  ]
+ },
+ "plate_lookup": true,
+ "designed_same_area": true,
+ "terminus_alias": {
+  "Opava, Jaktař škola": "Opava, Jaktař, škola"
+ },
+ "terminus_alias_why": "The Opava town JDF writes Opava, Jaktař škola, the regional JDFs Opava, Jaktař, škola: one stop.",
+ "lines": {
+  "075": {
+   "core": [
+    "Hlučín, sídliště OKD",
+    "Hlučín, autobusové nádraží",
+    "Ostrava, Poruba, Studentská"
+   ],
+   "sim": [
+    {
+     "name": "075",
+     "every": 20,
+     "legs": [
+      {
+       "fr": "Hlučín, sídliště OKD",
+       "to": "Ostrava, Poruba, Studentská",
+       "at": [
+        "16:12"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hlučín, sídliště OKD",
+        "Hlučín, Poliklinika",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, štěrkovny",
+        "Děhylov, železniční stanice",
+        "Děhylov, U Potoka",
+        "Děhylov, rozcestí",
+        "Ostrava, Plesná, Žižkov",
+        "Ostrava, Poruba, Duha",
+        "Ostrava, Pustkovec",
+        "Ostrava, Poruba, VŠB-TUO",
+        "Ostrava, Poruba, U nemocnice",
+        "Ostrava, Poruba, Studentská"
+       ],
+       "rt": 27
+      },
+      {
+       "fr": "Ostrava, Poruba, Studentská",
+       "to": "Hlučín, sídliště OKD",
+       "at": [
+        "15:59"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Poruba, Studentská",
+        "Ostrava, Poruba, VŠB-TUO",
+        "Ostrava, Pustkovec",
+        "Ostrava, Poruba, Duha",
+        "Ostrava, Plesná, Žižkov",
+        "Děhylov, rozcestí",
+        "Děhylov, U Potoka",
+        "Děhylov, železniční stanice",
+        "Hlučín, štěrkovny",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, sídliště OKD"
+       ],
+       "rt": 30
+      }
+     ]
+    }
+   ],
+   "note": "Hlučín – Děhylov – Ostrava, Poruba, every 20 minutes with 4 buses, as built. The real line runs every 10 minutes in 13:20–14:30 and every 30 at midday and after 18:30. The buses that reach Hlučín, autobusové nádraží at 14:35 and 15:05 go on as 281 to Bolatice; those trips are on 281 (281 Kobeřice)."
+  },
+  "232": {
+   "core": [
+    "Vítkov, autobusová stanice",
+    "Fulnek, železniční stanice",
+    "Odry, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "232",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Odry, autobusová stanice",
+       "at": [
+        "13:30",
+        "14:00"
+       ],
+       "lay": 2,
+       "rt": 47,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, střední škola",
+        "Vítkov, Hráz družby",
+        "Odry, Kaménka, restaurace",
+        "Heřmanice u Oder, křižovatka",
+        "Heřmanice u Oder, Véska, křižovatka",
+        "Fulnek, Vlkovice, u Vlčků",
+        "Fulnek, Vlkovice, restaurace",
+        "Fulnek, Dolejší Kunčice, dolní",
+        "Fulnek, Dolejší Kunčice, střed",
+        "Fulnek, Dolejší Kunčice, dolní",
+        "Fulnek, Vlkovice, restaurace",
+        "Fulnek, Vlkovice, u kříže",
+        "Odry, Tošovice, rozcestí",
+        "Fulnek, Jerlochovice, hor.konec",
+        "Fulnek, Jerlochovice, restaurace",
+        "Fulnek, náměstí",
+        "Fulnek, železniční stanice",
+        "Fulnek, náměstí",
+        "Odry, Hvězdová",
+        "Odry, autobusová stanice"
+       ]
+      },
+      {
+       "fr": "Odry, autobusová stanice",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "12:48",
+        "14:37"
+       ],
+       "lay": 2,
+       "stops": [
+        "Odry, autobusová stanice",
+        "Odry, Hvězdová",
+        "Fulnek, náměstí",
+        "Fulnek, železniční stanice",
+        "Fulnek, náměstí",
+        "Fulnek, Jerlochovice, restaurace",
+        "Fulnek, Jerlochovice, hor.konec",
+        "Odry, Tošovice, rozcestí",
+        "Fulnek, Vlkovice, u kříže",
+        "Fulnek, Vlkovice, restaurace",
+        "Fulnek, Vlkovice, u Vlčků",
+        "Heřmanice u Oder, Véska, křižovatka",
+        "Heřmanice u Oder, křižovatka",
+        "Odry, Kaménka, restaurace",
+        "Vítkov, Hráz družby",
+        "Vítkov, střední škola",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 45
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Vítkov – Fulnek – Odry. The real 13:30 from Vítkov ends at Fulnek and the 14:35 starts there for Odry; the 13:00 starts at Fulnek for Vítkov. Simplified: all of them run the whole line, so Vítkov 14:00 passes Fulnek at 14:35 and Odry 12:48 passes it at 13:00."
+  },
+  "233": {
+   "core": [
+    "Vítkov, autobusová stanice",
+    "Moravice, střed",
+    "Melč, střed"
+   ],
+   "sim": [
+    {
+     "name": "233",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Melč, střed",
+       "at": [
+        "12:00",
+        "14:45",
+        "16:15"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, Lhotka, střed",
+        "Vítkov, Nové Těch.",
+        "Vítkov, Zálužné, rozcestí",
+        "Staré Těchanovice, kostel",
+        "Staré Těchanovice, dol.konec",
+        "Staré Těchanovice, lihovar",
+        "Kružberk, Proletář",
+        "Kružberk, škola",
+        "Nové Lublice, střed",
+        "Nové Lublice, ZD",
+        "Moravice, střed",
+        "Melč, rozcestí Moravice",
+        "Melč, střed"
+       ],
+       "rt": 42
+      },
+      {
+       "fr": "Melč, střed",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "13:00",
+        "14:01",
+        "15:45"
+       ],
+       "lay": 2,
+       "stops": [
+        "Melč, střed",
+        "Melč, rozcestí Moravice",
+        "Moravice, střed",
+        "Nové Lublice, ZD",
+        "Nové Lublice, střed",
+        "Kružberk, škola",
+        "Kružberk, Proletář",
+        "Staré Těchanovice, lihovar",
+        "Staré Těchanovice, dol.konec",
+        "Staré Těchanovice, kostel",
+        "Vítkov, Zálužné, rozcestí",
+        "Vítkov, Nové Těch.",
+        "Vítkov, Lhotka, střed",
+        "Vítkov, Hedva",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 40
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Vítkov – Kružberk – Moravice – Melč. The 15:02 from Melč and the 18:35 from Vítkov are the 240 bus running on, so they are on 240 (240 + 233); the 19:15 from Melč is on 240 too (245 + 240 + 233). The 13:45 from Moravice to Melč is on 247 (247 + 233)."
+  },
+  "234": {
+   "core": [
+    "Vítkov, autobusová stanice",
+    "Březová, škola"
+   ],
+   "sim": [
+    {
+     "name": "234",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Březová, škola",
+       "at": [
+        "12:11",
+        "14:45",
+        "16:20"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, Horní Ves",
+        "Vítkov, Prostřední Dvůr",
+        "Větřkovice, rozcestí Jelenice",
+        "Vítkov, Jelenice, střed",
+        "Březová, Lesní Albrechtice, křižovatka",
+        "Březová, škola",
+        "Březová, Leskovec, střed",
+        "Březová, Leskovec, škola",
+        "Březová, Leskovec, střed",
+        "Březová, škola"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Březová, škola",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "13:15",
+        "15:55",
+        "17:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Březová, škola",
+        "Březová, Lesní Albrechtice, křižovatka",
+        "Vítkov, Jelenice, střed",
+        "Větřkovice, rozcestí Jelenice",
+        "Větřkovice, mlýn",
+        "Větřkovice, Nové Vrbno",
+        "Vítkov, střední škola",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 22
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "234 + 261",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Březová, škola",
+       "at": [
+        "12:30"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, Horní Ves",
+        "Vítkov, Prostřední Dvůr",
+        "Větřkovice, rozcestí Jelenice",
+        "Vítkov, Jelenice, střed",
+        "Březová, Lesní Albrechtice, křižovatka",
+        "Březová, škola",
+        "Březová, Leskovec, střed",
+        "Březová, Leskovec, škola",
+        "Březová, Leskovec, střed",
+        "Březová, škola"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Březová, škola",
+       "to": "Fulnek, železniční stanice",
+       "at": [
+        "13:14"
+       ],
+       "lay": 2,
+       "lines": [
+        "261"
+       ],
+       "stops": [
+        "Březová, škola",
+        "Březová, Gručovice, střed",
+        "Březová, Gručovice, rozcestí",
+        "Vrchy, restaurace",
+        "Vrchy, hájenka",
+        "Fulnek, železniční stanice"
+       ],
+       "rt": 16
+      },
+      {
+       "fr": "Fulnek, železniční stanice",
+       "to": "Březová, škola",
+       "at": [
+        "5:35"
+       ],
+       "lay": 2,
+       "lines": [
+        "261"
+       ],
+       "stops": [
+        "Fulnek, železniční stanice",
+        "Vrchy, hájenka",
+        "Vrchy, restaurace",
+        "Březová, Gručovice, rozcestí",
+        "Březová, Gručovice, střed",
+        "Březová, škola"
+       ],
+       "rt": 19
+      },
+      {
+       "fr": "Březová, škola",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "6:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Březová, škola",
+        "Březová, Lesní Albrechtice, křižovatka",
+        "Vítkov, Jelenice, střed",
+        "Větřkovice, rozcestí Jelenice",
+        "Vítkov, Prostřední Dvůr",
+        "Vítkov, Horní Ves",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 17
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Vítkov – Větřkovice – Březová, the real trips; Vítkov 16:20 is the bus going back for the 17:05. The 12:30 from Vítkov waits at Březová, škola and runs on as 261 to Fulnek at 13:14 without a change, and the morning bus back does the same the other way (234 + 261). Březová, střed has no bus until 28 Feb 2027 (works); 234 stops at the school instead."
+  },
+  "235": {
+   "core": [
+    "Vítkov, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "235",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "13:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, železniční stanice",
+        "Vítkov, Klokočov, has.zbroj.",
+        "Vítkov, Klokočov, ozdravovna",
+        "Vítkov, Klokočov, kostel",
+        "Vítkov, Klokočov, has.zbroj.",
+        "Vítkov, železniční stanice",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 23
+      }
+     ]
+    }
+   ],
+   "note": "A loop from Vítkov through Klokočov and back, 23 minutes. Simplified: every 80 minutes with one bus, about as often as the real one. The 15:25 from Klokočůvek is the 238 bus from Odry running on without a change; it is on 238 (238 + 235)."
+  },
+  "236": {
+   "core": [
+    "Vítkov, autobusová stanice",
+    "Budišov n.Bud., autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "236",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Budišov n.Bud., autobusová stanice",
+       "at": [
+        "16:22"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, LIDL",
+        "Čermná ve Slezsku, střed",
+        "Svatoňovice, železniční stanice",
+        "Budišov n.Bud., autobusová stanice"
+       ],
+       "rt": 16
+      },
+      {
+       "fr": "Budišov n.Bud., autobusová stanice",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "16:50"
+       ],
+       "lay": 2,
+       "stops": [
+        "Budišov n.Bud., autobusová stanice",
+        "Svatoňovice, železniční stanice",
+        "Čermná ve Slezsku, střed",
+        "Vítkov, LIDL",
+        "Vítkov, železniční stanice",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 19
+      }
+     ]
+    },
+    {
+     "name": "236 Podlesí",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Budišov n.Bud., autobusová stanice",
+       "at": [
+        "14:40",
+        "19:55"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, LIDL",
+        "Čermná ve Slezsku, střed",
+        "Svatoňovice, železniční stanice",
+        "Budišov n.Bud., autobusová stanice"
+       ],
+       "rt": 16
+      },
+      {
+       "fr": "Budišov n.Bud., autobusová stanice",
+       "to": "Budišov n.Bud., Podlesí, točna",
+       "at": [
+        "12:55",
+        "15:20"
+       ],
+       "lay": 2,
+       "stops": [
+        "Budišov n.Bud., autobusová stanice",
+        "Budišov n.Bud., Podlesí, střed",
+        "Budišov n.Bud., Podlesí, točna"
+       ],
+       "rt": 9
+      },
+      {
+       "fr": "Budišov n.Bud., Podlesí, točna",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "13:06",
+        "15:31"
+       ],
+       "lay": 2,
+       "stops": [
+        "Budišov n.Bud., Podlesí, točna",
+        "Budišov n.Bud., Podlesí, střed",
+        "Budišov n.Bud., autobusová stanice",
+        "Svatoňovice, železniční stanice",
+        "Čermná ve Slezsku, střed",
+        "Vítkov, LIDL",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 25
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "236 + 237",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Budišov n.Bud., autobusová stanice",
+       "at": [
+        "16:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, LIDL",
+        "Čermná ve Slezsku, střed",
+        "Svatoňovice, železniční stanice",
+        "Budišov n.Bud., autobusová stanice"
+       ],
+       "rt": 16
+      },
+      {
+       "fr": "Budišov n.Bud., autobusová stanice",
+       "to": "Dvorce, náměstí",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "237"
+       ],
+       "stops": [
+        "Budišov n.Bud., autobusová stanice",
+        "Budišov n.Bud., U Rybníka",
+        "Budišov n.Bud., Guntramovice, střed",
+        "Budišov n.Bud., Guntramovice, hor.konec",
+        "Dvorce, náměstí"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Dvorce, náměstí",
+       "to": "Budišov n.Bud., autobusová stanice",
+       "at": [
+        "17:13"
+       ],
+       "lay": 2,
+       "lines": [
+        "237"
+       ],
+       "stops": [
+        "Dvorce, náměstí",
+        "Budišov n.Bud., Guntramovice, hor.konec",
+        "Budišov n.Bud., Guntramovice, střed",
+        "Budišov n.Bud., U Rybníka",
+        "Budišov n.Bud., autobusová stanice"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Budišov n.Bud., autobusová stanice",
+       "to": "Vítkov, autobusová stanice",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "236"
+       ],
+       "stops": [
+        "Budišov n.Bud., autobusová stanice",
+        "Svatoňovice, železniční stanice",
+        "Čermná ve Slezsku, střed",
+        "Vítkov, LIDL",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 16
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Vítkov – Čermná – Svatoňovice – Budišov. Simplified: every hour with one bus; the real buses run at uneven times, most often in 13:20–16:20. The two Podlesí trips are a line of their own: Vítkov – Budišov – Podlesí and back to Vítkov. The 16:00 from Vítkov runs on at Budišov as 237 to Dvorce with the passengers on board and comes back the same way (236 + 237)."
+  },
+  "237": {
+   "core": [
+    "Budišov n.Bud., autobusová stanice",
+    "Budišov n.Bud., St.Oldřůvky, točna",
+    "Dvorce, náměstí"
+   ],
+   "sim": [
+    {
+     "name": "237 Dvorce",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Budišov n.Bud., autobusová stanice",
+       "to": "Dvorce, náměstí",
+       "at": [
+        "14:57",
+        "11:57"
+       ],
+       "lay": 2,
+       "stops": [
+        "Budišov n.Bud., autobusová stanice",
+        "Budišov n.Bud., U Rybníka",
+        "Budišov n.Bud., Guntramovice, střed",
+        "Budišov n.Bud., Guntramovice, hor.konec",
+        "Dvorce, náměstí"
+       ],
+       "rt": 16
+      },
+      {
+       "fr": "Dvorce, náměstí",
+       "to": "Budišov n.Bud., autobusová stanice",
+       "at": [
+        "15:20",
+        "12:35"
+       ],
+       "lay": 2,
+       "stops": [
+        "Dvorce, náměstí",
+        "Budišov n.Bud., Guntramovice, hor.konec",
+        "Budišov n.Bud., Guntramovice, střed",
+        "Budišov n.Bud., U Rybníka",
+        "Budišov n.Bud., autobusová stanice"
+       ],
+       "rt": 17
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "237 Staré Oldřůvky",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Budišov n.Bud., autobusová stanice",
+       "to": "Budišov n.Bud., St.Oldřůvky, točna",
+       "at": [
+        "12:52",
+        "14:57",
+        "15:52"
+       ],
+       "lay": 2,
+       "stops": [
+        "Budišov n.Bud., autobusová stanice",
+        "Budišov n.Bud., St.Oldřůvky, hor.konec",
+        "Budišov n.Bud., St.Oldřůvky, střed",
+        "Budišov n.Bud., St.Oldřůvky, točna"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Budišov n.Bud., St.Oldřůvky, točna",
+       "to": "Budišov n.Bud., autobusová stanice",
+       "at": [
+        "13:04",
+        "15:09",
+        "16:05"
+       ],
+       "lay": 1,
+       "stops": [
+        "Budišov n.Bud., St.Oldřůvky, točna",
+        "Budišov n.Bud., St.Oldřůvky, střed",
+        "Budišov n.Bud., St.Oldřůvky, hor.konec",
+        "Budišov n.Bud., autobusová stanice"
+       ],
+       "rt": 11
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "From Budišov to Dvorce and to Staré Oldřůvky. The third Dvorce trip (Budišov 16:17, Dvorce 17:13) is the 236 bus running on, on 236 (236 + 237). The real 12:35 from Dvorce goes on from Budišov to Staré Oldřůvky; here that is the 12:52 of the Staré Oldřůvky line."
+  },
+  "238": {
+   "core": [
+    "Vítkov, autobusová stanice",
+    "Odry, Klokočůvek, restaurace",
+    "Odry, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "238",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Odry, autobusová stanice",
+       "at": [
+        "12:50"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, střední škola",
+        "Vítkov, Hráz družby",
+        "Odry, Kaménka, restaurace",
+        "Heřmanice u Oder, Véska, křižovatka",
+        "Heřmanice u Oder, restaurace",
+        "Heřmánky",
+        "Odry, Klokočůvek, restaurace",
+        "Heřmánky",
+        "Jakubčovice n.Odrou, požární zbrojnice",
+        "Jakubčovice n.Odrou, ROMO",
+        "Odry, Loučky, osada",
+        "Odry, Loučky, pila",
+        "Odry, autobusová stanice"
+       ],
+       "rt": 39
+      },
+      {
+       "fr": "Odry, autobusová stanice",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "12:03"
+       ],
+       "lay": 2,
+       "stops": [
+        "Odry, autobusová stanice",
+        "Odry, Loučky, pila",
+        "Odry, Loučky, osada",
+        "Jakubčovice n.Odrou, ROMO",
+        "Jakubčovice n.Odrou, požární zbrojnice",
+        "Heřmánky",
+        "Odry, Klokočůvek, restaurace",
+        "Heřmánky",
+        "Heřmanice u Oder, restaurace",
+        "Heřmanice u Oder, Véska, křižovatka",
+        "Odry, Kaménka, restaurace",
+        "Vítkov, Hráz družby",
+        "Vítkov, střední škola",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 39
+      }
+     ]
+    },
+    {
+     "name": "238 + 235",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Odry, autobusová stanice",
+       "at": [
+        "14:12"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, střední škola",
+        "Vítkov, Hráz družby",
+        "Odry, Kaménka, restaurace",
+        "Heřmanice u Oder, Véska, křižovatka",
+        "Heřmanice u Oder, restaurace",
+        "Heřmánky",
+        "Odry, Klokočůvek, restaurace",
+        "Heřmánky",
+        "Jakubčovice n.Odrou, požární zbrojnice",
+        "Jakubčovice n.Odrou, ROMO",
+        "Odry, Loučky, škola",
+        "Odry, Loučky, u mostu",
+        "Odry, Loučky, pila",
+        "Odry, Tř.Osvobození",
+        "Odry, autobusová stanice"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Odry, autobusová stanice",
+       "to": "Odry, Klokočůvek, restaurace",
+       "at": [
+        "15:10"
+       ],
+       "lay": 2,
+       "stops": [
+        "Odry, autobusová stanice",
+        "Odry, Loučky, pila",
+        "Odry, Loučky, osada",
+        "Jakubčovice n.Odrou, ROMO",
+        "Jakubčovice n.Odrou, požární zbrojnice",
+        "Heřmánky",
+        "Odry, Klokočůvek, restaurace"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Odry, Klokočůvek, restaurace",
+       "to": "Vítkov, autobusová stanice",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "235"
+       ],
+       "stops": [
+        "Odry, Klokočůvek, restaurace",
+        "Vítkov, Klokočov, kostel",
+        "Vítkov, Klokočov, ozdravovna",
+        "Vítkov, Klokočov, has.zbroj.",
+        "Vítkov, železniční stanice",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 20
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Vítkov – Jakubčovice – Odry. Simplified: every 90 minutes with one bus, always by Klokočůvek, where about half the real buses go. The 15:10 from Odry runs on at Klokočůvek as 235 to Vítkov without a change (238 + 235); the bus for it is the one that stops at Loučky, škola and u mostu."
+  },
+  "240": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Melč, střed",
+    "Vítkov, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "240",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "12:18"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Hradecká",
+        "Otice, Rybníčky rozcestí",
+        "Branka u Opavy",
+        "Branka u Opavy, továrna",
+        "Hradec n.Moravicí, železniční stanice",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, Žimrovice, restaurace",
+        "Hradec n.Moravicí, Domoradovice",
+        "Hradec n.Moravicí, Břemí, osada",
+        "Hradec n.Moravicí, Filipovice, rozcestí",
+        "Melč, Dubí, osada",
+        "Melč, střed",
+        "Radkov, restaurace",
+        "Radkov, has.zbroj.",
+        "Radkov, Dubová",
+        "Vítkov, Podhradí",
+        "Vítkov, nem.",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 61
+      },
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "12:36"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, nem.",
+        "Vítkov, Podhradí",
+        "Radkov, Dubová",
+        "Radkov, has.zbroj.",
+        "Radkov, restaurace",
+        "Melč, střed",
+        "Melč, Dubí, osada",
+        "Hradec n.Moravicí, Filipovice, rozcestí",
+        "Hradec n.Moravicí, Břemí, osada",
+        "Hradec n.Moravicí, Domoradovice",
+        "Hradec n.Moravicí, Žimrovice, restaurace",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, most",
+        "Hradec n.Moravicí, železniční stanice",
+        "Branka u Opavy, továrna",
+        "Branka u Opavy",
+        "Otice, Rybníčky rozcestí",
+        "Opava, Rooseveltova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 58
+      }
+     ]
+    },
+    {
+     "name": "240 + 233",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Melč, střed",
+       "at": [
+        "14:24"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Hradecká",
+        "Otice, Rybníčky rozcestí",
+        "Branka u Opavy",
+        "Branka u Opavy, továrna",
+        "Hradec n.Moravicí, železniční stanice",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, Žimrovice, restaurace",
+        "Hradec n.Moravicí, Domoradovice",
+        "Hradec n.Moravicí, Břemí, osada",
+        "Hradec n.Moravicí, Filipovice, rozcestí",
+        "Melč, Dubí, osada",
+        "Melč, střed"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Melč, střed",
+       "to": "Vítkov, autobusová stanice",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "233"
+       ],
+       "stops": [
+        "Melč, střed",
+        "Melč, rozcestí Moravice",
+        "Moravice, střed",
+        "Nové Lublice, ZD",
+        "Nové Lublice, střed",
+        "Kružberk, škola",
+        "Kružberk, Proletář",
+        "Staré Těchanovice, lihovar",
+        "Staré Těchanovice, dol.konec",
+        "Staré Těchanovice, kostel",
+        "Vítkov, Zálužné, rozcestí",
+        "Vítkov, Nové Těch.",
+        "Vítkov, Lhotka, střed",
+        "Vítkov, Hedva",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 44
+      },
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Melč, střed",
+       "at": [
+        "18:35"
+       ],
+       "lay": 2,
+       "lines": [
+        "233"
+       ],
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, Lhotka, střed",
+        "Vítkov, Nové Těch.",
+        "Vítkov, Zálužné, rozcestí",
+        "Staré Těchanovice, kostel",
+        "Staré Těchanovice, dol.konec",
+        "Staré Těchanovice, lihovar",
+        "Kružberk, Proletář",
+        "Kružberk, škola",
+        "Nové Lublice, střed",
+        "Nové Lublice, ZD",
+        "Moravice, střed",
+        "Melč, rozcestí Moravice",
+        "Melč, střed"
+       ],
+       "rt": 38
+      },
+      {
+       "fr": "Melč, střed",
+       "to": "Opava, Bílovecká TQM",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "240"
+       ],
+       "stops": [
+        "Melč, střed",
+        "Melč, Dubí, osada",
+        "Hradec n.Moravicí, Filipovice, rozcestí",
+        "Hradec n.Moravicí, Břemí, osada",
+        "Hradec n.Moravicí, Domoradovice",
+        "Hradec n.Moravicí, Žimrovice, restaurace",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, most",
+        "Hradec n.Moravicí, železniční stanice",
+        "Branka u Opavy, továrna",
+        "Branka u Opavy",
+        "Otice, Rybníčky rozcestí",
+        "Opava, Rooseveltova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 37
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "245 + 240 + 233",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Hradec n.Moravicí, Žimrovice, restaurace",
+       "at": [
+        "18:23"
+       ],
+       "lay": 2,
+       "lines": [
+        "245"
+       ],
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Hradecká",
+        "Otice, Rybníčky rozcestí",
+        "Branka u Opavy",
+        "Branka u Opavy, továrna",
+        "Hradec n.Moravicí, železniční stanice",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, Benkovice, střed",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, Žimrovice, restaurace"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Hradec n.Moravicí, Žimrovice, restaurace",
+       "to": "Melč, střed",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "240"
+       ],
+       "stops": [
+        "Hradec n.Moravicí, Žimrovice, restaurace",
+        "Hradec n.Moravicí, Domoradovice",
+        "Hradec n.Moravicí, Břemí, osada",
+        "Hradec n.Moravicí, Filipovice, rozcestí",
+        "Melč, Dubí, osada",
+        "Melč, střed"
+       ],
+       "rt": 12
+      },
+      {
+       "fr": "Melč, střed",
+       "to": "Vítkov, autobusová stanice",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "233"
+       ],
+       "stops": [
+        "Melč, střed",
+        "Melč, rozcestí Moravice",
+        "Moravice, střed",
+        "Nové Lublice, ZD",
+        "Nové Lublice, střed",
+        "Kružberk, škola",
+        "Kružberk, Proletář",
+        "Staré Těchanovice, lihovar",
+        "Staré Těchanovice, dol.konec",
+        "Staré Těchanovice, kostel",
+        "Vítkov, Zálužné, rozcestí",
+        "Vítkov, Nové Těch.",
+        "Vítkov, Lhotka, střed",
+        "Vítkov, Hedva",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 42
+      },
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "17:22"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, nem.",
+        "Vítkov, Podhradí",
+        "Radkov, Dubová",
+        "Radkov, has.zbroj.",
+        "Radkov, restaurace",
+        "Melč, střed",
+        "Melč, Dubí, osada",
+        "Hradec n.Moravicí, Filipovice, rozcestí",
+        "Hradec n.Moravicí, Břemí, osada",
+        "Hradec n.Moravicí, Domoradovice",
+        "Hradec n.Moravicí, Žimrovice, restaurace",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, most",
+        "Hradec n.Moravicí, železniční stanice",
+        "Branka u Opavy, továrna",
+        "Branka u Opavy",
+        "Otice, Rybníčky rozcestí",
+        "Opava, Rooseveltova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 56
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Hradec – Melč – Vítkov. Simplified: every 80 minutes, all the way; the real buses run at uneven times, and one afternoon trip each way turns at Domoradovice. Some buses change number on the way without a change of bus: Opava 14:24 goes on from Melč as 233 to Vítkov, and Vítkov 18:35 comes as 233 to Melč and goes on as 240 to Opava (240 + 233); Opava 18:23 leaves as 245 by Benkovice, is 240 from Žimrovice and 233 from Melč to Vítkov, and the bus for it comes from Vítkov at 17:22 (245 + 240 + 233)."
+  },
+  "241": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Melč, střed",
+    "Vítkov, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "241",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "12:53"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Olbrichova",
+        "Opava, Nemocnice",
+        "Otice, střed",
+        "Uhlířov, střed",
+        "Štáblovice, U Křížku",
+        "Mikolajice, střed",
+        "Melč, škola",
+        "Melč, střed",
+        "Radkov, restaurace",
+        "Radkov, has.zbroj.",
+        "Radkov, Dubová",
+        "Vítkov, Podhradí",
+        "Vítkov, nem.",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 59
+      },
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "12:38"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, nem.",
+        "Vítkov, Podhradí",
+        "Radkov, Dubová",
+        "Radkov, has.zbroj.",
+        "Radkov, restaurace",
+        "Melč, střed",
+        "Mikolajice, střed",
+        "Štáblovice, U Křížku",
+        "Uhlířov, střed",
+        "Otice, střed",
+        "Opava, Nemocnice",
+        "Opava, Mírová",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 56
+      }
+     ]
+    },
+    {
+     "name": "241 Zálužné",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "15:04"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Olbrichova",
+        "Opava, Nemocnice",
+        "Otice, střed",
+        "Uhlířov, střed",
+        "Štáblovice, U Křížku",
+        "Mikolajice, střed",
+        "Melč, škola",
+        "Melč, střed",
+        "Melč, rozcestí Mokřinky",
+        "Melč, Mokřinky",
+        "Vítkov, Zálužné",
+        "Vítkov, Zálužné, rozcestí",
+        "Vítkov, Nové Těch.",
+        "Vítkov, Lhotka, střed",
+        "Vítkov, Hedva",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 66
+      },
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "13:37"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, Lhotka, střed",
+        "Vítkov, Nové Těch.",
+        "Vítkov, Zálužné, rozcestí",
+        "Vítkov, Zálužné",
+        "Melč, Mokřinky",
+        "Melč, rozcestí Mokřinky",
+        "Melč, střed",
+        "Mikolajice, střed",
+        "Štáblovice, U Křížku",
+        "Uhlířov, střed",
+        "Otice, střed",
+        "Opava, Nemocnice",
+        "Opava, Mírová",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 55
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "241 Lipina",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Štáblovice, Lipina, střed",
+       "at": [
+        "14:28"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Olbrichova",
+        "Opava, Nemocnice",
+        "Otice, střed",
+        "Uhlířov, střed",
+        "Štáblovice, U Křížku",
+        "Štáblovice, zámek",
+        "Štáblovice, Vendelín, rozcestí",
+        "Štáblovice, Lipina, střed"
+       ],
+       "rt": 33
+      },
+      {
+       "fr": "Štáblovice, Lipina, střed",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "15:01"
+       ],
+       "lay": 0,
+       "stops": [
+        "Štáblovice, Lipina, střed",
+        "Štáblovice, Vendelín, rozcestí",
+        "Štáblovice, zámek",
+        "Štáblovice, U Křížku",
+        "Uhlířov, střed",
+        "Otice, střed",
+        "Opava, Nemocnice",
+        "Opava, Mírová",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 27
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Štáblovice – Melč – Vítkov. Simplified: every 80 minutes by Radkov both ways; real trips that end at Štáblovice or Melč run all the way here. 241 Zálužné is the road by Mokřinky and Zálužné, the real 15:04 from Opava and 13:37 from Vítkov (the 15:15 back goes by Radkov here); 241 Lipina is the short line to Lipina. No other bus uses these two roads. 241 no longer stops at Opava, Psychiatrická léčebna."
+  },
+  "242": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Březová, škola",
+    "Vítkov, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "242",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "16:33"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Hradecká",
+        "Otice, Rybníčky rozcestí",
+        "Branka u Opavy",
+        "Branka u Opavy, továrna",
+        "Hradec n.Moravicí, železniční stanice",
+        "Hradec n.Moravicí, škola",
+        "Hradec n.Moravicí, Kajlovec, střed",
+        "Hradec n.Moravicí, Kajlovec, hájovna",
+        "Hradec n.Moravicí, Kajlovec, lom",
+        "Březová, rozcestí Skřipov",
+        "Březová, Lesní Albrechtice, střed",
+        "Březová, škola",
+        "Březová, Gručovice, rozcestí",
+        "Březová, Jančí, rozcestí",
+        "Březová, Jančí, has.zbroj.",
+        "Větřkovice, kulturní dům",
+        "Vítkov, Prostřední Dvůr",
+        "Vítkov, Horní Ves",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 57
+      },
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "15:33"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, Horní Ves",
+        "Vítkov, Prostřední Dvůr",
+        "Větřkovice, kulturní dům",
+        "Březová, Jančí, has.zbroj.",
+        "Březová, Jančí, rozcestí",
+        "Březová, Gručovice, rozcestí",
+        "Březová, škola",
+        "Březová, Lesní Albrechtice, střed",
+        "Březová, rozcestí Skřipov",
+        "Hradec n.Moravicí, Kajlovec, hájovna",
+        "Hradec n.Moravicí, Kajlovec, střed",
+        "Hradec n.Moravicí, škola",
+        "Hradec n.Moravicí, železniční stanice",
+        "Branka u Opavy, továrna",
+        "Branka u Opavy",
+        "Otice, Rybníčky rozcestí",
+        "Opava, Rooseveltova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 51
+      }
+     ]
+    }
+   ],
+   "note": "Opava – Hradec – Březová – Větřkovice – Vítkov. Simplified: every hour; the real buses run at uneven times, and one trip each way (Opava 14:45, Vítkov 14:30) is a fast bus with few stops. Březová, střed has no bus until 28 Feb 2027 (works)."
+  },
+  "243": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Melč, střed",
+    "Budišov n.Bud., autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "243",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Budišov n.Bud., autobusová stanice",
+       "at": [
+        "12:25",
+        "16:37"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Olbrichova",
+        "Opava, Nemocnice",
+        "Otice, střed",
+        "Uhlířov, střed",
+        "Štáblovice, U Křížku",
+        "Mikolajice, střed",
+        "Melč, střed",
+        "Melč, rozcestí Mokřinky",
+        "Melč, Mokřinky",
+        "Melč, Mokřinky, DPS",
+        "Staré Těchanovice, Jánské Koupele",
+        "Kružberk, Proletář",
+        "Staré Těchanovice, lihovar",
+        "Staré Těchanovice, dol.konec",
+        "Staré Těchanovice, kostel",
+        "Svatoňovice, železniční stanice",
+        "Budišov n.Bud., autobusová stanice"
+       ],
+       "rt": 70
+      },
+      {
+       "fr": "Budišov n.Bud., autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "12:10",
+        "6:35"
+       ],
+       "lay": 2,
+       "stops": [
+        "Budišov n.Bud., autobusová stanice",
+        "Svatoňovice, železniční stanice",
+        "Staré Těchanovice, kostel",
+        "Staré Těchanovice, dol.konec",
+        "Staré Těchanovice, lihovar",
+        "Kružberk, Proletář",
+        "Staré Těchanovice, Jánské Koupele",
+        "Melč, Mokřinky, DPS",
+        "Melč, Mokřinky",
+        "Melč, rozcestí Mokřinky",
+        "Melč, střed",
+        "Mikolajice, střed",
+        "Štáblovice, U Křížku",
+        "Uhlířov, střed",
+        "Otice, střed",
+        "Opava, Nemocnice",
+        "Opava, Mírová",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 65
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Melč – Kružberk – Budišov, two trips each way. It no longer stops at Opava, Psychiatrická léčebna."
+  },
+  "244": {
+   "core": [
+    "Hradec n.Moravicí, škola",
+    "Opava, Východní nádraží"
+   ],
+   "sim": [
+    {
+     "name": "244",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Východní nádraží",
+       "to": "Branka u Opavy, továrna",
+       "at": [
+        "4:54"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Východní nádraží",
+        "Opava, Kylešovice, Bílovecká",
+        "Opava, Kylešovice, SÚS",
+        "Raduň, Jednota",
+        "Raduň, škola",
+        "Vršovice",
+        "Chvalíkovice, Obecní úřad",
+        "Branka u Opavy",
+        "Branka u Opavy, továrna"
+       ],
+       "rt": 25
+      },
+      {
+       "fr": "Branka u Opavy, továrna",
+       "to": "Hradec n.Moravicí, škola",
+       "untimed": true,
+       "rt": 5,
+       "stops": [
+        "Branka u Opavy, továrna",
+        "Hradec n.Moravicí, škola"
+       ],
+       "note": "empty run, everyone gets off before it"
+      },
+      {
+       "fr": "Hradec n.Moravicí, škola",
+       "to": "Opava, Východní nádraží",
+       "at": [
+        "14:20"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hradec n.Moravicí, škola",
+        "Hradec n.Moravicí, železniční stanice",
+        "Branka u Opavy, továrna",
+        "Branka u Opavy",
+        "Branka u Opavy, škola",
+        "Chvalíkovice, Obecní úřad",
+        "Vršovice",
+        "Raduň, škola",
+        "Raduň, Jednota",
+        "Opava, Kylešovice, SÚS",
+        "Opava, Kylešovice, Bílovecká",
+        "Opava, Východní nádraží"
+       ],
+       "rt": 26
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "The school bus from Hradec by Chvalíkovice and Raduň to Opava, 1 bus. Out it is the early bus to Branka, továrna; from there it runs empty to the school."
+  },
+  "245": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Hradec n.Moravicí, Benkovice, střed"
+   ],
+   "sim": [
+    {
+     "name": "245",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Hradec n.Moravicí, Benkovice, střed",
+       "at": [
+        "14:08",
+        "15:28"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Hradecká",
+        "Otice, Rybníčky rozcestí",
+        "Branka u Opavy",
+        "Branka u Opavy, továrna",
+        "Hradec n.Moravicí, železniční stanice",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, Benkovice, střed"
+       ],
+       "rt": 25
+      },
+      {
+       "fr": "Hradec n.Moravicí, Benkovice, střed",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "14:35",
+        "15:55"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hradec n.Moravicí, Benkovice, střed",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, most",
+        "Hradec n.Moravicí, železniční stanice",
+        "Branka u Opavy, továrna",
+        "Branka u Opavy",
+        "Otice, Rybníčky rozcestí",
+        "Opava, Rooseveltova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 24
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "245 + 262",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Hradec n.Moravicí, Benkovice, střed",
+       "at": [
+        "12:48"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Hradecká",
+        "Otice, Rybníčky rozcestí",
+        "Branka u Opavy",
+        "Branka u Opavy, továrna",
+        "Hradec n.Moravicí, železniční stanice",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, Benkovice, střed"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Hradec n.Moravicí, Benkovice, střed",
+       "to": "Hradec n.Moravicí, zámek",
+       "at": [
+        "13:15"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hradec n.Moravicí, Benkovice, střed",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, most",
+        "Hradec n.Moravicí, škola",
+        "Hradec n.Moravicí, zámek"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Hradec n.Moravicí, zámek",
+       "to": "Hradec n.Moravicí, Benkovice, střed",
+       "at": [
+        "13:52"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hradec n.Moravicí, zámek",
+        "Hradec n.Moravicí, škola",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, Benkovice, střed"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Hradec n.Moravicí, Benkovice, střed",
+       "to": "Branka u Opavy, továrna",
+       "at": [
+        "14:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hradec n.Moravicí, Benkovice, střed",
+        "Hradec n.Moravicí, rozcestí Benkovice",
+        "Hradec n.Moravicí, most",
+        "Hradec n.Moravicí, železniční stanice",
+        "Branka u Opavy, továrna"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Branka u Opavy, továrna",
+       "to": "Opava, Bílovecká TQM",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "262"
+       ],
+       "stops": [
+        "Branka u Opavy, továrna",
+        "Branka u Opavy",
+        "Otice, Rybníčky",
+        "Otice, střed",
+        "Opava, Nemocnice",
+        "Opava, Olbrichova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 24
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Hradec – Benkovice. 245 + 262 is one early-afternoon bus: to Benkovice, to the castle and back, and to Opava; that last trip runs on at Branka, továrna as 262 by Otice, Rybníčky with the passengers on board. The 18:23 from Opava runs on as 240 and 233 to Vítkov; it is on 240."
+  },
+  "246": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Dolní Životice, hor.konec",
+    "Jakartovice, Hoř.Kunčice, točna"
+   ],
+   "sim": [
+    {
+     "name": "246",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Jakartovice, Hoř.Kunčice, točna",
+       "at": [
+        "16:33"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Olbrichova",
+        "Opava, Nemocnice",
+        "Opava, Psychiatrická léčebna",
+        "Slavkov, Černá cesta",
+        "Slavkov, škola",
+        "Dolní Životice, Hertice, střed",
+        "Dolní Životice, střed",
+        "Dolní Životice, hor.konec",
+        "Litultovice, střed",
+        "Litultovice, točna",
+        "Mladecko, železniční stanice",
+        "Mladecko, točna",
+        "Jakartovice, Deštné, rozcestí",
+        "Jakartovice, střed",
+        "Jakartovice, mateřská škola",
+        "Jakartovice, hor.konec",
+        "Jakartovice, Bohdanovice, střed",
+        "Jakartovice, Hoř.Kunčice, rozcestí",
+        "Jakartovice, Hoř.Kunčice, točna"
+       ],
+       "rt": 60
+      },
+      {
+       "fr": "Jakartovice, Hoř.Kunčice, točna",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "14:35"
+       ],
+       "lay": 2,
+       "stops": [
+        "Jakartovice, Hoř.Kunčice, točna",
+        "Jakartovice, Hoř.Kunčice, rozcestí",
+        "Jakartovice, Bohdanovice, střed",
+        "Jakartovice, hor.konec",
+        "Jakartovice, mateřská škola",
+        "Jakartovice, střed",
+        "Jakartovice, Deštné, rozcestí",
+        "Mladecko, železniční stanice",
+        "Litultovice, točna",
+        "Litultovice, střed",
+        "Dolní Životice, U Sušárny",
+        "Dolní Životice, Hertice, rozcestí",
+        "Slavkov, škola",
+        "Slavkov, Černá cesta",
+        "Opava, Psychiatrická léčebna",
+        "Opava, Nemocnice",
+        "Opava, Mírová",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 48
+      }
+     ]
+    },
+    {
+     "name": "246 Dolní Životice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Dolní Životice, hor.konec",
+       "at": [
+        "13:18",
+        "14:18"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Olbrichova",
+        "Opava, Nemocnice",
+        "Opava, Psychiatrická léčebna",
+        "Slavkov, Černá cesta",
+        "Slavkov, škola",
+        "Dolní Životice, Hertice, střed",
+        "Dolní Životice, střed",
+        "Dolní Životice, hor.konec"
+       ],
+       "rt": 29
+      },
+      {
+       "fr": "Dolní Životice, hor.konec",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "13:47",
+        "14:47"
+       ],
+       "lay": 0,
+       "stops": [
+        "Dolní Životice, hor.konec",
+        "Dolní Životice, U Sušárny",
+        "Dolní Životice, Hertice, rozcestí",
+        "Slavkov, škola",
+        "Slavkov, Černá cesta",
+        "Slavkov, Latarna",
+        "Opava, Psychiatrická léčebna",
+        "Opava, Nemocnice",
+        "Opava, Mírová",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 25
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Litultovice – Jakartovice – Hořejší Kunčice. Simplified: every hour, all the way; the real buses run at uneven times and some turn at Litultovice, Hlavnice or Jakartovice. Two trips in the early afternoon turn at Dolní Životice (246 Dolní Životice)."
+  },
+  "247": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Litultovice, točna",
+    "Moravice, střed",
+    "Kružberk, Proletář"
+   ],
+   "sim": [
+    {
+     "name": "247",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Kružberk, Proletář",
+       "at": [
+        "15:00",
+        "18:40"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Jaktař",
+        "Opava, Jaktař, STS",
+        "Opava, Zlatníky, rozcestí",
+        "Stěbořice, škola",
+        "Stěbořice, střed",
+        "Stěbořice, ZD",
+        "Jezdkovice, restaurace",
+        "Litultovice, Choltice, rozcestí",
+        "Litultovice, střed",
+        "Litultovice, točna",
+        "Litultovice, Pilný Mlýn, železniční stanice",
+        "Lhotka u Litultovic, střed",
+        "Lhotka u Litultovic, Hory, střed",
+        "Lhotka u Litultovic, Hory, rozcestí",
+        "Moravice, střed",
+        "Nové Lublice, ZD",
+        "Nové Lublice, střed",
+        "Kružberk, škola",
+        "Kružberk, Proletář"
+       ],
+       "rt": 67
+      },
+      {
+       "fr": "Kružberk, Proletář",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "12:25",
+        "16:46"
+       ],
+       "lay": 2,
+       "stops": [
+        "Kružberk, Proletář",
+        "Kružberk, škola",
+        "Nové Lublice, střed",
+        "Nové Lublice, ZD",
+        "Moravice, střed",
+        "Lhotka u Litultovic, Hory, rozcestí",
+        "Lhotka u Litultovic, Hory, střed",
+        "Lhotka u Litultovic, střed",
+        "Litultovice, Pilný Mlýn, železniční stanice",
+        "Litultovice, točna",
+        "Litultovice, střed",
+        "Litultovice, Choltice, rozcestí",
+        "Jezdkovice, restaurace",
+        "Stěbořice, ZD",
+        "Stěbořice, střed",
+        "Stěbořice, škola",
+        "Opava, Zlatníky, rozcestí",
+        "Opava, Jaktař, STS",
+        "Opava, Jaktař",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Šeděnkova",
+        "Opava, Stará silnice",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 66
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "247 + 233",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Litultovice, točna",
+       "to": "Moravice, střed",
+       "at": [
+        "13:30"
+       ],
+       "lay": 2,
+       "stops": [
+        "Litultovice, točna",
+        "Litultovice, Pilný Mlýn, železniční stanice",
+        "Lhotka u Litultovic, střed",
+        "Lhotka u Litultovic, Hory, střed",
+        "Lhotka u Litultovic, Hory, rozcestí",
+        "Moravice, střed"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Moravice, střed",
+       "to": "Melč, střed",
+       "at": [
+        "13:45"
+       ],
+       "lay": 0,
+       "lines": [
+        "233"
+       ],
+       "stops": [
+        "Moravice, střed",
+        "Melč, rozcestí Moravice",
+        "Melč, střed"
+       ],
+       "rt": 6
+      },
+      {
+       "fr": "Melč, střed",
+       "to": "Moravice, střed",
+       "untimed": true,
+       "rt": 7,
+       "stops": [
+        "Melč, střed",
+        "Moravice, střed"
+       ],
+       "note": "empty run, everyone gets off before it"
+      },
+      {
+       "fr": "Moravice, střed",
+       "to": "Litultovice, točna",
+       "at": [
+        "12:53"
+       ],
+       "lay": 2,
+       "stops": [
+        "Moravice, střed",
+        "Lhotka u Litultovic, Hory, rozcestí",
+        "Lhotka u Litultovic, střed",
+        "Litultovice, Pilný Mlýn, železniční stanice",
+        "Litultovice, točna"
+       ],
+       "rt": 13
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "247 + 267",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Jezdkovice, rozcestí",
+       "at": [
+        "15:39"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Jaktař",
+        "Opava, Jaktař, STS",
+        "Opava, Zlatníky, rozcestí",
+        "Stěbořice, škola",
+        "Stěbořice, střed",
+        "Stěbořice, ZD",
+        "Stěbořice, Nový Dvůr, ARBORETUM",
+        "Jezdkovice, rozcestí"
+       ],
+       "rt": 35
+      },
+      {
+       "fr": "Jezdkovice, rozcestí",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "16:15"
+       ],
+       "lay": 1,
+       "lines": [
+        "267"
+       ],
+       "stops": [
+        "Jezdkovice, rozcestí",
+        "Dolní Životice, U Sušárny",
+        "Dolní Životice, Hertice, rozcestí",
+        "Slavkov, škola",
+        "Opava, Psychiatrická léčebna",
+        "Opava, Nemocnice",
+        "Opava, Mírová",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 20
+      },
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Nové Lublice, střed",
+       "at": [
+        "17:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Jaktař",
+        "Opava, Jaktař, STS",
+        "Opava, Zlatníky, rozcestí",
+        "Stěbořice, škola",
+        "Stěbořice, střed",
+        "Stěbořice, ZD",
+        "Jezdkovice, restaurace",
+        "Litultovice, Choltice, rozcestí",
+        "Litultovice, střed",
+        "Litultovice, točna",
+        "Litultovice, Pilný Mlýn, železniční stanice",
+        "Lhotka u Litultovic, střed",
+        "Lhotka u Litultovic, Hory, střed",
+        "Lhotka u Litultovic, Hory, rozcestí",
+        "Moravice, střed",
+        "Nové Lublice, ZD",
+        "Nové Lublice, střed"
+       ],
+       "rt": 60
+      },
+      {
+       "fr": "Nové Lublice, střed",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "18:02"
+       ],
+       "lay": 2,
+       "lines": [
+        "267"
+       ],
+       "stops": [
+        "Nové Lublice, střed",
+        "Nové Lublice, ZD",
+        "Moravice, střed",
+        "Lhotka u Litultovic, Hory, rozcestí",
+        "Lhotka u Litultovic, střed",
+        "Litultovice, Pilný Mlýn, železniční stanice",
+        "Litultovice, točna",
+        "Litultovice, střed",
+        "Dolní Životice, U Sušárny",
+        "Dolní Životice, Hertice, rozcestí",
+        "Slavkov, škola",
+        "Opava, Psychiatrická léčebna",
+        "Opava, Nemocnice",
+        "Opava, Mírová",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 36
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Stěbořice – Litultovice – Moravice – Kružberk. The real 15:00 from Opava ends at Moravice; back, the real 17:00 starts at Moravice and the 12:57 at Litultovice; here all run from and to Kružberk. 247 + 233 is one bus on the short trips: Litultovice – Moravice as 247, on to Melč as 233 (everyone gets off at Moravice), and back from Moravice. 247 + 267 is one bus that goes out as 247 and comes back as 267 by Dolní Životice, first from Jezdkovice, rozcestí, then from Nové Lublice."
+  },
+  "248": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Stěbořice, škola",
+    "Svobodné Heřmanice, rozcestí"
+   ],
+   "sim": [
+    {
+     "name": "248",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Svobodné Heřmanice, rozcestí",
+       "at": [
+        "14:53"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Jaktař, škola",
+        "Opava, Jaktař, STS",
+        "Opava, Zlatníky, rozcestí",
+        "Stěbořice, škola",
+        "Stěbořice, střed",
+        "Stěbořice, ZD",
+        "Jezdkovice, restaurace",
+        "Stěbořice, Nový Dvůr, ARBORETUM",
+        "Hlavnice, střed",
+        "Bratříkovice, střed",
+        "Svobodné Heřmanice, dolní konec",
+        "Svobodné Heřmanice, obecní úřad",
+        "Svobodné Heřmanice, rozcestí"
+       ],
+       "rt": 52
+      },
+      {
+       "fr": "Svobodné Heřmanice, rozcestí",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "15:47"
+       ],
+       "lay": 2,
+       "stops": [
+        "Svobodné Heřmanice, rozcestí",
+        "Svobodné Heřmanice, obecní úřad",
+        "Svobodné Heřmanice, dolní konec",
+        "Bratříkovice, střed",
+        "Hlavnice, střed",
+        "Stěbořice, Nový Dvůr, ARBORETUM",
+        "Stěbořice, ZD",
+        "Stěbořice, střed",
+        "Stěbořice, škola",
+        "Opava, Zlatníky, rozcestí",
+        "Opava, Milostovice",
+        "Opava, Jaktař, STS",
+        "Opava, Jaktař",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Šeděnkova",
+        "Opava, Stará silnice",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 45
+      }
+     ]
+    },
+    {
+     "name": "248 + 249 Stěbořice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Stěbořice, Nový Dvůr, ARBORETUM",
+       "to": "Stěbořice, škola",
+       "at": [
+        "13:30"
+       ],
+       "lay": 2,
+       "stops": [
+        "Stěbořice, Nový Dvůr, ARBORETUM",
+        "Stěbořice, ZD",
+        "Stěbořice, střed",
+        "Stěbořice, škola"
+       ],
+       "rt": 6
+      },
+      {
+       "fr": "Stěbořice, škola",
+       "to": "Opava, Milostovice",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "248"
+       ],
+       "stops": [
+        "Stěbořice, škola",
+        "Opava, Zlatníky, rozcestí",
+        "Opava, Zlatníky, střed",
+        "Opava, Milostovice"
+       ],
+       "rt": 8
+      },
+      {
+       "fr": "Opava, Milostovice",
+       "to": "Stěbořice, škola",
+       "at": [
+        "13:45"
+       ],
+       "lay": 1,
+       "stops": [
+        "Opava, Milostovice",
+        "Opava, Zlatníky, rozcestí",
+        "Stěbořice, škola"
+       ],
+       "rt": 4
+      },
+      {
+       "fr": "Stěbořice, škola",
+       "to": "Stěbořice, škola",
+       "at": [
+        "13:55"
+       ],
+       "lay": 2,
+       "core_to": "Stěbořice, Jamnice, rybník",
+       "rt": 15,
+       "stops": [
+        "Stěbořice, škola",
+        "Stěbořice, Jamnice, rybník",
+        "Stěbořice, Nový Dvůr, Březová",
+        "Stěbořice, škola"
+       ],
+       "lines": [
+        "249"
+       ]
+      },
+      {
+       "fr": "Stěbořice, škola",
+       "to": "Stěbořice, Nový Dvůr, ARBORETUM",
+       "untimed": true,
+       "rt": 6,
+       "stops": [
+        "Stěbořice, škola",
+        "Stěbořice, Nový Dvůr, ARBORETUM"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Stěbořice – Hlavnice – Svobodné Heřmanice. Simplified: every hour; the real buses skip some hours. 248 + 249 Stěbořice is the school bus around Stěbořice: to Milostovice and back as 248, then the loop by Jamnice as 249."
+  },
+  "249": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Velké Heraltice, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "249",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Velké Heraltice, autobusová stanice",
+       "at": [
+        "15:02"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Vlaštovičky, střed",
+        "Stěbořice, Jamnice, rybník",
+        "Stěbořice, Nový Dvůr, Březová",
+        "Stěbořice, Nový Dvůr, Březová u Řehulky",
+        "Velké Heraltice, Sádek, U Kostela",
+        "Velké Heraltice, Sádek, dvůr",
+        "Velké Heraltice, autobusová stanice"
+       ],
+       "rt": 42
+      },
+      {
+       "fr": "Velké Heraltice, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "15:52"
+       ],
+       "lay": 2,
+       "stops": [
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, Sádek, dvůr",
+        "Velké Heraltice, Sádek, U Kostela",
+        "Stěbořice, Nový Dvůr, Březová u Řehulky",
+        "Stěbořice, Nový Dvůr, Březová",
+        "Stěbořice, Jamnice, rybník",
+        "Opava, Vlaštovičky, střed",
+        "Opava, Jaktař",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Šeděnkova",
+        "Opava, Stará silnice",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 37
+      }
+     ]
+    },
+    {
+     "name": "249 + 260 školní",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Neplachovice, škola",
+       "to": "Holasovice, Kamenec, střed",
+       "at": [
+        "13:07"
+       ],
+       "lay": 2,
+       "lines": [
+        "250"
+       ],
+       "stops": [
+        "Neplachovice, škola",
+        "Holasovice, Loděnice, střed",
+        "Holasovice, Štemplovec, Charita",
+        "Holasovice, Kamenec, střed"
+       ],
+       "rt": 8
+      },
+      {
+       "fr": "Holasovice, Kamenec, střed",
+       "to": "Velké Heraltice, škola",
+       "untimed": true,
+       "rt": 10,
+       "stops": [
+        "Holasovice, Kamenec, střed",
+        "Velké Heraltice, škola"
+       ],
+       "note": "empty run, everyone gets off before it"
+      },
+      {
+       "fr": "Velké Heraltice, škola",
+       "to": "Velké Heraltice, Tábor, střed",
+       "at": [
+        "13:28"
+       ],
+       "lay": 2,
+       "stops": [
+        "Velké Heraltice, škola",
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, Tábor, střed"
+       ],
+       "rt": 6
+      },
+      {
+       "fr": "Velké Heraltice, Tábor, střed",
+       "to": "Velké Heraltice, škola",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "249"
+       ],
+       "stops": [
+        "Velké Heraltice, Tábor, střed",
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, škola"
+       ],
+       "rt": 8
+      },
+      {
+       "fr": "Velké Heraltice, škola",
+       "to": "Velké Heraltice, Malé Heral., has.zbroj.",
+       "at": [
+        "13:45"
+       ],
+       "lay": 2,
+       "lines": [
+        "260"
+       ],
+       "stops": [
+        "Velké Heraltice, škola",
+        "Velké Heraltice, Malé Heral., has.zbroj."
+       ],
+       "rt": 4
+      },
+      {
+       "fr": "Velké Heraltice, Malé Heral., has.zbroj.",
+       "to": "Velké Heraltice, škola",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "260"
+       ],
+       "stops": [
+        "Velké Heraltice, Malé Heral., has.zbroj.",
+        "Velké Heraltice, Košetice, kostel",
+        "Velké Heraltice, škola"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Velké Heraltice, škola",
+       "to": "Neplachovice, škola",
+       "untimed": true,
+       "rt": 16,
+       "stops": [
+        "Velké Heraltice, škola",
+        "Neplachovice, škola"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Jamnice – Sádek – Velké Heraltice. Simplified: every 90 minutes with one bus; the real 14:48 from Opava turns at Jamnice. 249 + 260 školní is one school bus: Neplachovice – Kamenec as 250, then from the Velké Heraltice school to Tábor and back as 249 and to Malé Heraltice and back as 260. The loop at Stěbořice is on 248, the 15:00 to Tábor on 250."
+  },
+  "250": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Brumovice, Úblo, točna",
+    "Krnov, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "250 Úblo",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Brumovice, Úblo, točna",
+       "at": [
+        "15:40"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Neplachovice, Černý chodník",
+        "Neplachovice, škola",
+        "Holasovice, železniční stanice",
+        "Holasovice, Loděnice, střed",
+        "Brumovice, Skrochovice, most",
+        "Brumovice, Skrochovice, železniční stanice",
+        "Brumovice, č.91",
+        "Brumovice, U Parku",
+        "Brumovice, rozcestí Heraltice",
+        "Brumovice, Úblo, škola",
+        "Brumovice, Úblo, točna"
+       ],
+       "rt": 46
+      },
+      {
+       "fr": "Brumovice, Úblo, točna",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "16:27"
+       ],
+       "lay": 1,
+       "stops": [
+        "Brumovice, Úblo, točna",
+        "Brumovice, Úblo, škola",
+        "Brumovice, rozcestí Heraltice",
+        "Brumovice, U Parku",
+        "Brumovice, č.91",
+        "Brumovice, Skrochovice, železniční stanice",
+        "Brumovice, Skrochovice, most",
+        "Holasovice, železniční stanice",
+        "Neplachovice, Černý chodník",
+        "Opava, Jaktař",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Šeděnkova",
+        "Opava, Stará silnice",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 33
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "250 Krnov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Krnov, autobusová stanice",
+       "at": [
+        "16:32"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Neplachovice, Černý chodník",
+        "Holasovice, železniční stanice",
+        "Brumovice, Skrochovice, most",
+        "Brumovice, Skrochovice, železniční stanice",
+        "Úvalno, Kulturní dům",
+        "Krnov, Červený dvůr",
+        "Krnov, Petrův důl",
+        "Krnov, Opavská sídliště",
+        "Krnov, Kaufland",
+        "Krnov, autobusová stanice"
+       ],
+       "rt": 39
+      },
+      {
+       "fr": "Krnov, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "18:25"
+       ],
+       "lay": 2,
+       "stops": [
+        "Krnov, autobusová stanice",
+        "Krnov, Kaufland",
+        "Krnov, Opavská sídliště",
+        "Krnov, Petrův důl",
+        "Krnov, Červený dvůr",
+        "Úvalno, Kulturní dům",
+        "Brumovice, Skrochovice, železniční stanice",
+        "Brumovice, Skrochovice, most",
+        "Holasovice, železniční stanice",
+        "Neplachovice, Černý chodník",
+        "Opava, Jaktař",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Šeděnkova",
+        "Opava, Stará silnice",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 41
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "250 + 260 + 249",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Neplachovice, škola",
+       "at": [
+        "13:45"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Vlaštovičky, střed",
+        "Neplachovice, Zadky",
+        "Holasovice, Štemplovec, rozcestí",
+        "Holasovice, Štemplovec, střed",
+        "Holasovice, Loděnice, střed",
+        "Neplachovice, škola"
+       ],
+       "rt": 32
+      },
+      {
+       "fr": "Neplachovice, škola",
+       "to": "Holasovice, Kamenec, střed",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "250"
+       ],
+       "stops": [
+        "Neplachovice, škola",
+        "Holasovice, Loděnice, střed",
+        "Holasovice, Štemplovec, Charita",
+        "Holasovice, Kamenec, střed"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Holasovice, Kamenec, střed",
+       "to": "Svobodné Heřmanice, rozcestí",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "260"
+       ],
+       "stops": [
+        "Holasovice, Kamenec, střed",
+        "Velké Heraltice, hosp.družstvo",
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, škola",
+        "Velké Heraltice, Košetice, náves",
+        "Svobodné Heřmanice, rozcestí"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Svobodné Heřmanice, rozcestí",
+       "to": "Velké Heraltice, autobusová stanice",
+       "at": [
+        "14:48"
+       ],
+       "lay": 2,
+       "lines": [
+        "260"
+       ],
+       "stops": [
+        "Svobodné Heřmanice, rozcestí",
+        "Velké Heraltice, Košetice, náves",
+        "Velké Heraltice, škola",
+        "Velké Heraltice, autobusová stanice"
+       ],
+       "rt": 10
+      },
+      {
+       "fr": "Velké Heraltice, autobusová stanice",
+       "to": "Velké Heraltice, Tábor, střed",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "249"
+       ],
+       "stops": [
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, Tábor, střed"
+       ],
+       "rt": 7
+      },
+      {
+       "fr": "Velké Heraltice, Tábor, střed",
+       "to": "Holasovice, mateřská škola",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "250"
+       ],
+       "stops": [
+        "Velké Heraltice, Tábor, střed",
+        "Brumovice, Skrochovice, most",
+        "Holasovice, mateřská škola"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Holasovice, mateřská škola",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "15:38"
+       ],
+       "lay": 2,
+       "stops": [
+        "Holasovice, mateřská škola",
+        "Neplachovice, škola",
+        "Holasovice, Loděnice, střed",
+        "Holasovice, Štemplovec, Charita",
+        "Holasovice, Kamenec, střed",
+        "Holasovice, Štemplovec, rozcestí",
+        "Neplachovice, Zadky",
+        "Opava, Vlaštovičky, střed",
+        "Opava, Jaktař",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Šeděnkova",
+        "Opava, Stará silnice",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 39
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Neplachovice – Brumovice, Úblo or Krnov, one afternoon trip each. 250 + 260 + 249 is one school bus that changes number on the way with the passengers on board: Opava – Neplachovice – Kamenec as 250, to Svobodné Heřmanice and Velké Heraltice as 260, to Tábor as 249, to the Holasovice nursery school and back to Opava as 250. The earlier school trip Neplachovice 13:07 – Kamenec is on 249."
+  },
+  "251": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Chlebičov, točna"
+   ],
+   "sim": [
+    {
+     "name": "251",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Chlebičov, točna",
+       "at": [
+        "12:33"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Zámecký okruh",
+        "Opava, Ratibořská",
+        "Opava, Kateřinky",
+        "Opava, Malé Hoštice, restaurace",
+        "Velké Hoštice, has.zbroj.",
+        "Velké Hoštice, rozcestí Chlebičov",
+        "Chlebičov, hor.konec",
+        "Chlebičov, točna"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Chlebičov, točna",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "15:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Chlebičov, točna",
+        "Chlebičov, rozcestí",
+        "Velké Hoštice, rozcestí Chlebičov",
+        "Velké Hoštice, has.zbroj.",
+        "Opava, Malé Hoštice, restaurace",
+        "Opava, Ratibořská",
+        "Opava, Zámecký okruh",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 26
+      }
+     ]
+    }
+   ],
+   "note": "Opava – Velké Hoštice – Chlebičov, 24 minutes. Simplified: every hour with one bus; the real buses skip some hours and have one more at 15:05 from Opava."
+  },
+  "252": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Kobeřice, autobusová stanice",
+    "Chuchelná, rehabilitační ústav",
+    "Třebom, náměstí"
+   ],
+   "sim": [
+    {
+     "name": "252 + 255",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Kobeřice, autobusová stanice",
+       "at": [
+        "12:35"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Zámecký okruh",
+        "Opava, Ratibořská",
+        "Opava, Kateřinky",
+        "Opava, Malé Hoštice, restaurace",
+        "Velké Hoštice, restaurace",
+        "Kravaře, Novodvorská",
+        "Kravaře, Nádražní",
+        "Kravaře, HD směr Štěpánkovice",
+        "Kravaře, Hanůvka, dvůr",
+        "Štěpánkovice, železniční stanice",
+        "Štěpánkovice, has.zbroj.",
+        "Štěpánkovice, Svoboda",
+        "Kobeřice, Střední dvůr",
+        "Kobeřice, U Kříže",
+        "Kobeřice, autobusová stanice"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Kobeřice, autobusová stanice",
+       "to": "Chuchelná, rehabilitační ústav",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "255"
+       ],
+       "stops": [
+        "Kobeřice, autobusová stanice",
+        "Kobeřice, most",
+        "Rohov, křižovatka",
+        "Sudice, náměstí",
+        "Rohov, restaurace",
+        "Strahovice, kaple",
+        "Chuchelná, LNH vodárna",
+        "Chuchelná, rehabilitační ústav"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Chuchelná, rehabilitační ústav",
+       "to": "Kobeřice, autobusová stanice",
+       "at": [
+        "13:48"
+       ],
+       "lay": 2,
+       "lines": [
+        "255"
+       ],
+       "stops": [
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, LNH vodárna",
+        "Strahovice, kaple",
+        "Rohov, restaurace",
+        "Sudice, náměstí",
+        "Rohov, křižovatka",
+        "Kobeřice, most",
+        "Kobeřice, autobusová stanice"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Kobeřice, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "252"
+       ],
+       "stops": [
+        "Kobeřice, autobusová stanice",
+        "Kobeřice, U Kříže",
+        "Kobeřice, Střední dvůr",
+        "Štěpánkovice, has.zbroj.",
+        "Štěpánkovice, Albertovec",
+        "Štěpánkovice, železniční stanice",
+        "Kravaře, Hanůvka, dvůr",
+        "Kravaře, HD směr Štěpánkovice",
+        "Kravaře, Nádražní",
+        "Kravaře, Novodvorská",
+        "Velké Hoštice, restaurace",
+        "Opava, Malé Hoštice, restaurace",
+        "Opava, Ratibořská",
+        "Opava, Zámecký okruh",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 43
+      }
+     ]
+    },
+    {
+     "name": "252 + 255 Třebom",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Kobeřice, autobusová stanice",
+       "at": [
+        "18:25"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Zámecký okruh",
+        "Opava, Ratibořská",
+        "Opava, Kateřinky",
+        "Opava, Malé Hoštice, restaurace",
+        "Velké Hoštice, restaurace",
+        "Kravaře, Novodvorská",
+        "Kravaře, Nádražní",
+        "Kravaře, HD směr Štěpánkovice",
+        "Kravaře, Hanůvka, dvůr",
+        "Štěpánkovice, železniční stanice",
+        "Štěpánkovice, has.zbroj.",
+        "Štěpánkovice, Svoboda",
+        "Kobeřice, Střední dvůr",
+        "Kobeřice, U Kříže",
+        "Kobeřice, autobusová stanice"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Kobeřice, autobusová stanice",
+       "to": "Třebom, náměstí",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "255"
+       ],
+       "stops": [
+        "Kobeřice, autobusová stanice",
+        "Kobeřice, most",
+        "Rohov, restaurace",
+        "Strahovice, kaple",
+        "Rohov, restaurace",
+        "Rohov, křižovatka",
+        "Sudice, náměstí",
+        "Třebom, náměstí"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Třebom, náměstí",
+       "to": "Kobeřice, autobusová stanice",
+       "at": [
+        "16:20"
+       ],
+       "lay": 2,
+       "lines": [
+        "255"
+       ],
+       "stops": [
+        "Třebom, náměstí",
+        "Sudice, náměstí",
+        "Rohov, restaurace",
+        "Strahovice, kaple",
+        "Rohov, restaurace",
+        "Rohov, křižovatka",
+        "Kobeřice, most",
+        "Kobeřice, autobusová stanice"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Kobeřice, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "252"
+       ],
+       "stops": [
+        "Kobeřice, autobusová stanice",
+        "Kobeřice, U Kříže",
+        "Kobeřice, Střední dvůr",
+        "Štěpánkovice, Svoboda",
+        "Štěpánkovice, has.zbroj.",
+        "Štěpánkovice, železniční stanice",
+        "Kravaře, Hanůvka, dvůr",
+        "Kravaře, HD směr Štěpánkovice",
+        "Kravaře, Nádražní",
+        "Kravaře, Novodvorská",
+        "Velké Hoštice, restaurace",
+        "Opava, Malé Hoštice, restaurace",
+        "Opava, Ratibořská",
+        "Opava, Zámecký okruh",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 41
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "252",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Kobeřice, autobusová stanice",
+       "at": [
+        "12:47"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Zámecký okruh",
+        "Opava, Ratibořská",
+        "Opava, Kateřinky",
+        "Opava, Malé Hoštice, restaurace",
+        "Velké Hoštice, restaurace",
+        "Kravaře, Novodvorská",
+        "Kravaře, Nádražní",
+        "Kravaře, HD směr Štěpánkovice",
+        "Kravaře, Hanůvka, dvůr",
+        "Štěpánkovice, železniční stanice",
+        "Štěpánkovice, has.zbroj.",
+        "Štěpánkovice, Svoboda",
+        "Kobeřice, Střední dvůr",
+        "Kobeřice, U Kříže",
+        "Kobeřice, autobusová stanice"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Kobeřice, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "12:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Kobeřice, autobusová stanice",
+        "Kobeřice, U Kříže",
+        "Kobeřice, Střední dvůr",
+        "Štěpánkovice, Svoboda",
+        "Štěpánkovice, has.zbroj.",
+        "Štěpánkovice, železniční stanice",
+        "Kravaře, Hanůvka, dvůr",
+        "Kravaře, HD směr Štěpánkovice",
+        "Kravaře, Nádražní",
+        "Kravaře, Novodvorská",
+        "Velké Hoštice, restaurace",
+        "Opava, Malé Hoštice, restaurace",
+        "Opava, Ratibořská",
+        "Opava, Zámecký okruh",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 40
+      }
+     ]
+    }
+   ],
+   "note": "Opava – Kravaře – Štěpánkovice – Kobeřice. Through the day buses run on at Kobeřice as 255 without a change: to Chuchelná (252 + 255, simplified to every 2 hours) or to Třebom, one afternoon trip each way (252 + 255 Třebom). The other buses end at Kobeřice or Štěpánkovice: 252, simplified to every 90 minutes with one bus, all to Kobeřice."
+  },
+  "253": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Kobeřice, autobusová stanice",
+    "Služovice, Vrbka, točna"
+   ],
+   "sim": [
+    {
+     "name": "253",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Kobeřice, autobusová stanice",
+       "at": [
+        "14:30"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Zámecký okruh",
+        "Opava, Ratibořská",
+        "Opava, Kateřinky, ZEMPRO",
+        "Opava, Pusté Jakartice, restaurace",
+        "Oldřišov, Arnoštov, statek",
+        "Oldřišov, Masospol",
+        "Služovice, obecní úřad",
+        "Hněvošice, hájenka",
+        "Hněvošice, hor.konec",
+        "Hněvošice, restaurace",
+        "Hněvošice, U Dvoru",
+        "Kobeřice, bytovky",
+        "Kobeřice, autobusová stanice"
+       ],
+       "rt": 39
+      },
+      {
+       "fr": "Kobeřice, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "14:20"
+       ],
+       "lay": 2,
+       "stops": [
+        "Kobeřice, autobusová stanice",
+        "Kobeřice, bytovky",
+        "Hněvošice, U Dvoru",
+        "Hněvošice, restaurace",
+        "Hněvošice, hor.konec",
+        "Hněvošice, hájenka",
+        "Služovice, obecní úřad",
+        "Oldřišov, Masospol",
+        "Oldřišov, Arnoštov, statek",
+        "Opava, Pusté Jakartice, restaurace",
+        "Opava, Kateřinky, ZEMPRO",
+        "Opava, Ratibořská",
+        "Opava, Zámecký okruh",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 32
+      }
+     ]
+    },
+    {
+     "name": "253 Vrbka",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Služovice, Vrbka, točna",
+       "at": [
+        "14:20",
+        "15:20",
+        "17:10",
+        "11:55"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Zámecký okruh",
+        "Opava, Ratibořská",
+        "Opava, Kateřinky, ZEMPRO",
+        "Opava, Pusté Jakartice, restaurace",
+        "Oldřišov, U Kříže",
+        "Oldřišov, lihovar",
+        "Oldřišov, U Hřiště",
+        "Oldřišov, Masospol",
+        "Služovice, obecní úřad",
+        "Služovice, škola",
+        "Služovice, Vrbka, točna"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Služovice, Vrbka, točna",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "12:50",
+        "15:00",
+        "16:30",
+        "18:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Služovice, Vrbka, točna",
+        "Služovice, škola",
+        "Služovice, obecní úřad",
+        "Oldřišov, Masospol",
+        "Oldřišov, U Hřiště",
+        "Oldřišov, lihovar",
+        "Oldřišov, U Kříže",
+        "Opava, Pusté Jakartice, restaurace",
+        "Opava, Kateřinky, ZEMPRO",
+        "Opava, Ratibořská",
+        "Opava, Zámecký okruh",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 31
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Oldřišov – Hněvošice – Kobeřice, and 253 Vrbka to Služovice, Vrbka at its real times. Simplified: Kobeřice every hour; the real buses run at uneven times."
+  },
+  "254": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Bolatice, Borová, Bělská",
+    "Chuchelná, rehabilitační ústav"
+   ],
+   "sim": [
+    {
+     "name": "254",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Chuchelná, rehabilitační ústav",
+       "at": [
+        "14:28"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Zámecký okruh",
+        "Opava, Ratibořská",
+        "Opava, Kateřinky",
+        "Opava, Malé Hoštice, restaurace",
+        "Velké Hoštice, restaurace",
+        "Kravaře, Novodvorská",
+        "Kravaře, Nádražní",
+        "Kravaře, HD",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, Bolatická",
+        "Bolatice, U hřiště",
+        "Bolatice, náměstí",
+        "Bolatice, škola",
+        "Bolatice, Borová, Bělská",
+        "Bolatice, Borová, rozcestí",
+        "Chuchelná, LNH vodárna",
+        "Chuchelná, rehabilitační ústav"
+       ],
+       "rt": 47
+      },
+      {
+       "fr": "Chuchelná, rehabilitační ústav",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "14:30"
+       ],
+       "lay": 2,
+       "stops": [
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, LNH vodárna",
+        "Bolatice, Borová, rozcestí",
+        "Bolatice, Borová, Bělská",
+        "Bolatice, škola",
+        "Bolatice, zdravotní středisko",
+        "Bolatice, náměstí",
+        "Bolatice, U hřiště",
+        "Kravaře, Bolatická",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, HD",
+        "Kravaře, Nádražní",
+        "Kravaře, Novodvorská",
+        "Velké Hoštice, restaurace",
+        "Opava, Malé Hoštice, restaurace",
+        "Opava, Ratibořská",
+        "Opava, Zámecký okruh",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 47
+      }
+     ]
+    }
+   ],
+   "note": "Opava – Kravaře – Bolatice – Chuchelná. Simplified: every hour, all the way; some real buses turn at Bolatice, Borová. The real 14:38 from Opava runs on at Chuchelná at 15:31 as 292 to Bělá without a change; both are departures of the lines as they stand (254 at 14:28, 292 Strahovice through Chuchelná at 15:40). The 14:40 from Bolatice to Strahovice is on 281 (281 + 254)."
+  },
+  "256": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Kravaře, Kouty, Olšinky",
+    "Píšť, kostel"
+   ],
+   "sim": [
+    {
+     "name": "256",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Píšť, kostel",
+       "at": [
+        "14:11"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Zámecký okruh",
+        "Opava, Ratibořská",
+        "Opava, Malé Hoštice, restaurace",
+        "Velké Hoštice, restaurace",
+        "Kravaře, Novodvorská",
+        "Kravaře, Nádražní",
+        "Kravaře, HD",
+        "Kravaře, Kouty, kulturní dům",
+        "Dolní Benešov, Zábřeh, kostel",
+        "Dolní Benešov, Zábřeh, Mexiko",
+        "Dolní Benešov, kaple",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, železniční stanice",
+        "Bohuslavice, hřiště",
+        "Bohuslavice, škola",
+        "Bohuslavice, restaurace Jednota",
+        "Bohuslavice, U Veverky",
+        "Bohuslavice, č.253",
+        "Závada, restaurace",
+        "Píšť, Na Pile",
+        "Píšť, Mýto",
+        "Píšť, koupaliště",
+        "Píšť, kostel"
+       ],
+       "rt": 55
+      },
+      {
+       "fr": "Píšť, kostel",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "15:10"
+       ],
+       "lay": 2,
+       "core_to": "Dolní Benešov, kaple",
+       "stops": [
+        "Píšť, kostel",
+        "Píšť, koupaliště",
+        "Píšť, Mýto",
+        "Píšť, Na Pile",
+        "Závada, restaurace",
+        "Bohuslavice, č.253",
+        "Bohuslavice, U Veverky",
+        "Bohuslavice, restaurace Jednota",
+        "Bohuslavice, škola",
+        "Bohuslavice, hřiště",
+        "Dolní Benešov, železniční stanice",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, kaple",
+        "Dolní Benešov, Zábřeh, Mexiko",
+        "Dolní Benešov, Zábřeh, kostel",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, HD",
+        "Kravaře, Nádražní",
+        "Kravaře, Novodvorská",
+        "Velké Hoštice, restaurace",
+        "Opava, Malé Hoštice, restaurace",
+        "Opava, Ratibořská",
+        "Opava, Zámecký okruh",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 63
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "256 Kouty",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Kravaře, Kouty, Olšinky",
+       "at": [
+        "14:02"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Zámecký okruh",
+        "Opava, Ratibořská",
+        "Opava, Malé Hoštice, restaurace",
+        "Velké Hoštice, restaurace",
+        "Kravaře, Novodvorská",
+        "Kravaře, Nádražní",
+        "Kravaře, HD",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, Kouty, Olšinky"
+       ],
+       "rt": 28
+      },
+      {
+       "fr": "Kravaře, Kouty, Olšinky",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "14:30"
+       ],
+       "lay": 0,
+       "stops": [
+        "Kravaře, Kouty, Olšinky",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, HD",
+        "Kravaře, Nádražní",
+        "Kravaře, Novodvorská",
+        "Velké Hoštice, restaurace",
+        "Opava, Malé Hoštice, restaurace",
+        "Opava, Ratibořská",
+        "Opava, Zámecký okruh",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 29
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "One afternoon trip to Píšť and one to Kravaře, Kouty. The real 15:10 from Píšť ends at Dolní Benešov; here it runs on to Opava by the road of the morning bus."
+  },
+  "257": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Štítina, škola",
+    "Kravaře, Kouty, Olšinky"
+   ],
+   "sim": [
+    {
+     "name": "257",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Kravaře, Kouty, Olšinky",
+       "at": [
+        "12:00",
+        "14:10"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Těšínská",
+        "Opava, Ostroj",
+        "Opava, Globus",
+        "Opava, Komárov, Oasa",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, TEVA 2",
+        "Opava, Komárov, Kravařov",
+        "Nové Sedlice, rozcestí",
+        "Štítina, železniční stanice",
+        "Štítina, škola",
+        "Kravaře, Dvořisko, č.85",
+        "Kravaře, Dvořisko, U Kříže",
+        "Kravaře, Tyršova",
+        "Kravaře, kino",
+        "Kravaře, Novodvorská",
+        "Kravaře, Nádražní",
+        "Kravaře, HD",
+        "Kravaře, Jednota",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, Kouty, Olšinky"
+       ],
+       "rt": 38
+      },
+      {
+       "fr": "Kravaře, Kouty, Olšinky",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "12:45",
+        "8:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Kravaře, Kouty, Olšinky",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, Jednota",
+        "Kravaře, HD",
+        "Kravaře, Nádražní",
+        "Kravaře, Novodvorská",
+        "Kravaře, kino",
+        "Kravaře, Tyršova",
+        "Kravaře, Dvořisko, U Kříže",
+        "Kravaře, Dvořisko, č.85",
+        "Štítina, škola",
+        "Štítina, železniční stanice",
+        "Nové Sedlice, rozcestí Štítina",
+        "Nové Sedlice, střed",
+        "Opava, Suché Lazce, Přerovec",
+        "Opava, Suché Lazce, Sedlinka",
+        "Opava, Suché Lazce, horní",
+        "Opava, Suché Lazce, střed",
+        "Opava, Komárov, Kravařov",
+        "Opava, Komárov, TEVA 2",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, Oasa",
+        "Opava, Globus",
+        "Opava, Ostroj",
+        "Opava, Těšínská",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 55
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "257 Suché Lazce",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kravaře, Kouty, Olšinky",
+       "to": "Opava, Suché Lazce, střed",
+       "at": [
+        "15:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Kravaře, Kouty, Olšinky",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, Jednota",
+        "Kravaře, HD",
+        "Kravaře, Nádražní",
+        "Kravaře, Novodvorská",
+        "Kravaře, kino",
+        "Kravaře, Tyršova",
+        "Kravaře, Dvořisko, U Kříže",
+        "Kravaře, Dvořisko, č.85",
+        "Štítina, škola",
+        "Štítina, železniční stanice",
+        "Nové Sedlice, rozcestí Štítina",
+        "Nové Sedlice, střed",
+        "Opava, Suché Lazce, Přerovec",
+        "Opava, Suché Lazce, Sedlinka",
+        "Opava, Suché Lazce, horní",
+        "Opava, Suché Lazce, střed"
+       ],
+       "rt": 29
+      },
+      {
+       "fr": "Opava, Suché Lazce, střed",
+       "to": "Kravaře, Kouty, Olšinky",
+       "at": [
+        "15:30"
+       ],
+       "lay": 1,
+       "stops": [
+        "Opava, Suché Lazce, střed",
+        "Nové Sedlice, rozcestí",
+        "Štítina, železniční stanice",
+        "Kravaře, Dvořisko, č.85",
+        "Kravaře, Dvořisko, U Kříže",
+        "Kravaře, Tyršova",
+        "Kravaře, kino",
+        "Kravaře, Novodvorská",
+        "Kravaře, Nádražní",
+        "Kravaře, HD",
+        "Kravaře, Jednota",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, Kouty, Olšinky"
+       ],
+       "rt": 24
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "257 + 285 + 270",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Štítina, škola",
+       "at": [
+        "12:37"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Těšínská",
+        "Opava, Ostroj",
+        "Opava, Globus",
+        "Opava, Komárov, Oasa",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, Kravařov",
+        "Nové Sedlice, rozcestí",
+        "Štítina, železniční stanice",
+        "Štítina, škola"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Štítina, škola",
+       "to": "Ostrava, Poruba, Dílny DP Ostrava",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "285"
+       ],
+       "stops": [
+        "Štítina, škola",
+        "Štítina, železniční stanice",
+        "Nové Sedlice, rozcestí Štítina",
+        "Mokré Lazce, restaurace",
+        "Mokré Lazce, has.zbroj.",
+        "Mokré Lazce, Sokolská",
+        "Háj ve Slezsku, Lhota",
+        "Háj ve Slezsku, Smolkov, Luční",
+        "Háj ve Slezsku, Smolkov, Jednota",
+        "Háj ve Slezsku, zdravotní středisko",
+        "Háj ve Slezsku, centrum",
+        "Háj ve Slezsku, školní",
+        "Háj ve Slezsku, Chabičov, rozcestí",
+        "Háj ve Slezsku, Jilešovice, náves",
+        "Dobroslavice",
+        "Děhylov, rozcestí",
+        "Ostrava, Plesná, Žižkov",
+        "Ostrava, Martinov, U Hůry",
+        "Ostrava, Martinov, střed",
+        "Ostrava, Martinov",
+        "Ostrava, Poruba, Dílny DP Ostrava"
+       ],
+       "rt": 43
+      },
+      {
+       "fr": "Ostrava, Poruba, Dílny DP Ostrava",
+       "to": "Mokré Lazce, restaurace",
+       "at": [
+        "15:49"
+       ],
+       "lay": 2,
+       "core_to": "Mokré Lazce, has.zbroj.",
+       "lines": [
+        "285"
+       ],
+       "stops": [
+        "Ostrava, Poruba, Dílny DP Ostrava",
+        "Ostrava, Martinov",
+        "Ostrava, Martinov, střed",
+        "Ostrava, Martinov, U Hůry",
+        "Ostrava, Plesná, Žižkov",
+        "Děhylov, rozcestí",
+        "Dobroslavice",
+        "Háj ve Slezsku, Chabičov, rozcestí",
+        "Háj ve Slezsku, školní",
+        "Háj ve Slezsku, centrum",
+        "Háj ve Slezsku, Smolkov, Jednota",
+        "Háj ve Slezsku, Smolkov, Luční",
+        "Háj ve Slezsku, Lhota",
+        "Mokré Lazce, Sokolská",
+        "Mokré Lazce, has.zbroj.",
+        "Mokré Lazce, restaurace"
+       ],
+       "rt": 28
+      },
+      {
+       "fr": "Mokré Lazce, restaurace",
+       "to": "Opava, Bílovecká TQM",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "270"
+       ],
+       "stops": [
+        "Mokré Lazce, restaurace",
+        "Nové Sedlice, rozcestí",
+        "Opava, Komárov, Kravařov",
+        "Opava, Komárov, Komas",
+        "Opava, Ostroj",
+        "Opava, Těšínská",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 22
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Štítina – Kravaře, Kouty. 257 Suché Lazce is the short trip Kouty – Suché Lazce and back. The 12:37 from Opava runs on at Štítina as 285 to Ostrava, Poruba without a change; back it is the 15:49 from Poruba, which goes on from Mokré Lazce as 270 to Opava, as the morning bus does (257 + 285 + 270)."
+  },
+  "259": {
+   "core": [
+    "Jakartovice, Hoř.Kunčice, točna",
+    "Litultovice, kostel",
+    "Bratříkovice, střed"
+   ],
+   "sim": [
+    {
+     "name": "259",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Jakartovice, Hoř.Kunčice, točna",
+       "to": "Litultovice, kostel",
+       "at": [
+        "12:15"
+       ],
+       "lay": 2,
+       "stops": [
+        "Jakartovice, Hoř.Kunčice, točna",
+        "Jakartovice, Hoř.Kunčice, rozcestí",
+        "Jakartovice, Deštné, střed",
+        "Mladecko, točna",
+        "Mladecko, železniční stanice",
+        "Litultovice, točna",
+        "Litultovice, kostel"
+       ],
+       "rt": 20
+      },
+      {
+       "fr": "Litultovice, kostel",
+       "to": "Mladecko, točna",
+       "untimed": true,
+       "rt": 6,
+       "stops": [
+        "Litultovice, kostel",
+        "Mladecko, točna"
+       ],
+       "note": "empty run, everyone gets off before it"
+      },
+      {
+       "fr": "Mladecko, točna",
+       "to": "Litultovice, kostel",
+       "at": [
+        "13:15"
+       ],
+       "lay": 2,
+       "stops": [
+        "Mladecko, točna",
+        "Litultovice, točna",
+        "Litultovice, kostel"
+       ],
+       "rt": 7
+      },
+      {
+       "fr": "Litultovice, kostel",
+       "to": "Bratříkovice, střed",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "259"
+       ],
+       "stops": [
+        "Litultovice, kostel",
+        "Litultovice, točna",
+        "Mladecko, železniční stanice",
+        "Mladecko, točna",
+        "Mladecko, škola",
+        "Hlavnice, střed",
+        "Bratříkovice, střed"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Bratříkovice, střed",
+       "to": "Litultovice, střed",
+       "at": [
+        "13:47"
+       ],
+       "lay": 2,
+       "stops": [
+        "Bratříkovice, střed",
+        "Hlavnice, střed",
+        "Litultovice, točna",
+        "Litultovice, kostel",
+        "Litultovice, střed"
+       ],
+       "rt": 12
+      },
+      {
+       "fr": "Litultovice, střed",
+       "to": "Jakartovice, Hoř.Kunčice, točna",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "259"
+       ],
+       "stops": [
+        "Litultovice, střed",
+        "Litultovice, točna",
+        "Hlavnice, střed",
+        "Mladecko, škola",
+        "Jakartovice, Deštné, rozcestí",
+        "Jakartovice, střed",
+        "Jakartovice, mateřská škola",
+        "Jakartovice, hor.konec",
+        "Jakartovice, Bohdanovice, střed",
+        "Jakartovice, Hoř.Kunčice, rozcestí",
+        "Jakartovice, Hoř.Kunčice, točna"
+       ],
+       "rt": 40
+      },
+      {
+       "fr": "Jakartovice, Hoř.Kunčice, točna",
+       "to": "Litultovice, kostel",
+       "at": [
+        "14:42"
+       ],
+       "lay": 2,
+       "stops": [
+        "Jakartovice, Hoř.Kunčice, točna",
+        "Jakartovice, Hoř.Kunčice, rozcestí",
+        "Jakartovice, Bohdanovice, střed",
+        "Jakartovice, hor.konec",
+        "Jakartovice, mateřská škola",
+        "Jakartovice, střed",
+        "Mladecko, škola",
+        "Hlavnice, střed",
+        "Bratříkovice, střed",
+        "Hlavnice, střed",
+        "Mladecko, škola",
+        "Mladecko, točna",
+        "Litultovice, točna",
+        "Litultovice, kostel"
+       ],
+       "rt": 51
+      },
+      {
+       "fr": "Litultovice, kostel",
+       "to": "Bratříkovice, střed",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "259"
+       ],
+       "stops": [
+        "Litultovice, kostel",
+        "Litultovice, točna",
+        "Hlavnice, střed",
+        "Bratříkovice, střed"
+       ],
+       "rt": 14
+      },
+      {
+       "fr": "Bratříkovice, střed",
+       "to": "Jakartovice, Hoř.Kunčice, točna",
+       "untimed": true,
+       "rt": 25,
+       "stops": [
+        "Bratříkovice, střed",
+        "Jakartovice, Hoř.Kunčice, točna"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "259 Hlavnice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Litultovice, kostel",
+       "to": "Hlavnice, střed",
+       "at": [
+        "12:44"
+       ],
+       "lay": 2,
+       "stops": [
+        "Litultovice, kostel",
+        "Litultovice, střed",
+        "Hlavnice, střed"
+       ],
+       "rt": 7
+      },
+      {
+       "fr": "Hlavnice, střed",
+       "to": "Litultovice, točna",
+       "at": [
+        "12:51"
+       ],
+       "lay": 0,
+       "stops": [
+        "Hlavnice, střed",
+        "Litultovice, točna"
+       ],
+       "rt": 5
+      },
+      {
+       "fr": "Litultovice, točna",
+       "to": "Litultovice, kostel",
+       "untimed": true,
+       "rt": 1,
+       "stops": [
+        "Litultovice, točna",
+        "Litultovice, kostel"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "The school buses around Litultovice. 259 is one bus: Hořejší Kunčice – Litultovice, then Mladecko – Litultovice – Bratříkovice, Bratříkovice – Litultovice – Hořejší Kunčice and back to Bratříkovice. 259 Hlavnice is the short trip from Litultovice to Hlavnice and back."
+  },
+  "260": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Velké Heraltice, autobusová stanice",
+    "Horní Benešov, autobusová stanice",
+    "Bruntál, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "260",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Bruntál, autobusová stanice",
+       "at": [
+        "12:22"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Vlaštovičky, střed",
+        "Neplachovice, Zadky",
+        "Holasovice, Štemplovec, rozcestí",
+        "Holasovice, Štemplovec, střed",
+        "Holasovice, Kamenec, střed",
+        "Velké Heraltice, hosp.družstvo",
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, Košetice, kostel",
+        "Velké Heraltice, Malé Heral., has.zbroj.",
+        "Velké Heraltice, Malé Heral., restaurace",
+        "Sosnová, Obecní úřad",
+        "Horní Životice, rozcestí",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, pod městem",
+        "Milotice n.Opavou, rozcestí",
+        "Bruntál, železniční stanice",
+        "Bruntál, Dukelská",
+        "Bruntál, autobusová stanice"
+       ],
+       "rt": 73
+      },
+      {
+       "fr": "Bruntál, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "12:20"
+       ],
+       "lay": 2,
+       "stops": [
+        "Bruntál, autobusová stanice",
+        "Bruntál, bazén",
+        "Bruntál, železniční stanice",
+        "Milotice n.Opavou, rozcestí",
+        "Horní Benešov, pod městem",
+        "Horní Benešov, autobusová stanice",
+        "Horní Životice, rozcestí",
+        "Sosnová, Obecní úřad",
+        "Velké Heraltice, Malé Heral., restaurace",
+        "Velké Heraltice, Malé Heral., has.zbroj.",
+        "Velké Heraltice, Košetice, kostel",
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, U Zámku",
+        "Velké Heraltice, hosp.družstvo",
+        "Holasovice, Kamenec, střed",
+        "Holasovice, Štemplovec, střed",
+        "Holasovice, Štemplovec, rozcestí",
+        "Neplachovice, Zadky",
+        "Opava, Vlaštovičky, střed",
+        "Opava, Jaktař",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Šeděnkova",
+        "Opava, Stará silnice",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 69
+      }
+     ]
+    },
+    {
+     "name": "260 + 920",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Bruntál, železniční stanice",
+       "at": [
+        "15:06"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Vlaštovičky, střed",
+        "Neplachovice, Zadky",
+        "Holasovice, Štemplovec, rozcestí",
+        "Holasovice, Štemplovec, střed",
+        "Holasovice, Kamenec, střed",
+        "Velké Heraltice, hosp.družstvo",
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, Košetice, kostel",
+        "Velké Heraltice, Malé Heral., has.zbroj.",
+        "Velké Heraltice, Malé Heral., restaurace",
+        "Sosnová, Obecní úřad",
+        "Horní Životice, rozcestí",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, pod městem",
+        "Milotice n.Opavou, rozcestí",
+        "Bruntál, železniční stanice"
+       ],
+       "rt": 75
+      },
+      {
+       "fr": "Bruntál, železniční stanice",
+       "to": "Rýmařov, autobusová stanice",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "920"
+       ],
+       "stops": [
+        "Bruntál, železniční stanice",
+        "Bruntál, Dukelská",
+        "Bruntál, Seliko",
+        "Václavov, střed",
+        "Malá Štáhle, restaurace",
+        "Rýmařov, Jamartice, hřbitov",
+        "Rýmařov, závod RD",
+        "Rýmařov, Opavská Hedva",
+        "Rýmařov, autobusová stanice"
+       ],
+       "rt": 29
+      },
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "17:02"
+       ],
+       "lay": 2,
+       "lines": [
+        "920"
+       ],
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, Opavská Hedva",
+        "Rýmařov, závod RD",
+        "Rýmařov, Jamartice, hřbitov",
+        "Malá Štáhle, restaurace",
+        "Václavov, střed",
+        "Bruntál, Seliko",
+        "Bruntál, bazén",
+        "Bruntál, železniční stanice",
+        "Milotice n.Opavou, rozcestí",
+        "Horní Benešov, pod městem",
+        "Horní Benešov, autobusová stanice",
+        "Horní Životice, rozcestí",
+        "Velké Heraltice, Malé Heral., restaurace",
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, U Zámku",
+        "Velké Heraltice, hosp.družstvo",
+        "Holasovice, Kamenec, rozcestí",
+        "Holasovice, Štemplovec, rozcestí",
+        "Neplachovice, Zadky",
+        "Opava, Vlaštovičky, střed",
+        "Opava, Stará silnice",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 86
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Velké Heraltice – Horní Benešov – Bruntál. Simplified: every 90 minutes, all the way; many real buses run only to or from Velké Heraltice or Horní Benešov. The 15:06 from Opava runs on at Bruntál as 920 to Rýmařov with the passengers on board (260 + 920). The school trips to Svobodné Heřmanice are on 250, those to Malé Heraltice on 249."
+  },
+  "261": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Březová, škola",
+    "Fulnek, náměstí",
+    "Nový Jičín, autobusové nádraží"
+   ],
+   "sim": [
+    {
+     "name": "261",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "12:15"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Hradecká",
+        "Otice, Rybníčky rozcestí",
+        "Branka u Opavy",
+        "Branka u Opavy, továrna",
+        "Hradec n.Moravicí, železniční stanice",
+        "Hradec n.Moravicí, škola",
+        "Hradec n.Moravicí, Kajlovec, střed",
+        "Hradec n.Moravicí, Kajlovec, hájovna",
+        "Hradec n.Moravicí, Kajlovec, lom",
+        "Březová, rozcestí Skřipov",
+        "Březová, Lesní Albrechtice, střed",
+        "Březová, škola",
+        "Březová, Gručovice, rozcestí",
+        "Vrchy, restaurace",
+        "Vrchy, hájenka",
+        "Fulnek, náměstí",
+        "Fulnek, železniční stanice",
+        "Kunín, restaurace",
+        "Kunín, u kovárny",
+        "Kunín, zdrav.stř.",
+        "Kunín, mlékárna",
+        "Šenov u N.Jičína, kostel",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "rt": 76
+      },
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "12:15"
+       ],
+       "lay": 2,
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, kostel",
+        "Kunín, mlékárna",
+        "Kunín, zdrav.stř.",
+        "Kunín, u kovárny",
+        "Kunín, restaurace",
+        "Fulnek, železniční stanice",
+        "Fulnek, náměstí",
+        "Vrchy, hájenka",
+        "Vrchy, restaurace",
+        "Březová, Gručovice, rozcestí",
+        "Březová, škola",
+        "Březová, Lesní Albrechtice, střed",
+        "Březová, rozcestí Skřipov",
+        "Hradec n.Moravicí, Kajlovec, lom",
+        "Hradec n.Moravicí, Kajlovec, hájovna",
+        "Hradec n.Moravicí, Kajlovec, střed",
+        "Hradec n.Moravicí, škola",
+        "Hradec n.Moravicí, železniční stanice",
+        "Branka u Opavy, továrna",
+        "Branka u Opavy",
+        "Otice, Rybníčky rozcestí",
+        "Opava, Rooseveltova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 72
+      }
+     ]
+    }
+   ],
+   "note": "Opava – Hradec – Březová – Fulnek – Nový Jičín, the trips of both operators. Simplified: every 80 minutes, all the way, straight between Fulnek and Kunín both ways; three real buses go by Hladké Životice, which 614 serves every hour (Novojičínsko page). The 13:14 from Březová to Fulnek is the 234 bus running on (on 234). Until 28 Feb 2027 the line skips Březová, střed (works) and stops at Šenov u Nového Jičína, Jeremenkova."
+  },
+  "262": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Skřipov, Hrabství, točna",
+    "Bílovec, železniční stanice"
+   ],
+   "sim": [
+    {
+     "name": "262",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Bílovec, železniční stanice",
+       "at": [
+        "16:40"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Hradecká",
+        "Otice, Rybníčky rozcestí",
+        "Branka u Opavy",
+        "Branka u Opavy, továrna",
+        "Hradec n.Moravicí, železniční stanice",
+        "Hradec n.Moravicí, škola",
+        "Hradec n.Moravicí, Bohučovice, střed",
+        "Hradec n.Moravicí, Bohučovice, lom",
+        "Hradec n.Moravicí, Jakubčovice, restaurace",
+        "Skřipov, hájenka Mostky",
+        "Skřipov, U Kostela",
+        "Skřipov, Hrabství, točna",
+        "Skřipov, Hrabství, restaurace",
+        "Bílovec, Výškovice, transformátor",
+        "Slatina",
+        "Slatina, Nový Svět",
+        "Tísek, Karlovice, rozcestí",
+        "Tísek, garáž",
+        "Tísek, u kostela",
+        "Tísek, obecní úřad",
+        "Bílovec, požární zbrojnice",
+        "Bílovec, železniční stanice"
+       ],
+       "rt": 62
+      },
+      {
+       "fr": "Bílovec, železniční stanice",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "17:22"
+       ],
+       "lay": 2,
+       "stops": [
+        "Bílovec, železniční stanice",
+        "Bílovec, požární zbrojnice",
+        "Tísek, u kostela",
+        "Tísek, obecní úřad",
+        "Tísek, garáž",
+        "Tísek, Karlovice, rozcestí",
+        "Bílovec, Výškovice, kaple",
+        "Bílovec, Výškovice, transformátor",
+        "Skřipov, Hrabství, restaurace",
+        "Skřipov, Hrabství, točna",
+        "Skřipov, U Kostela",
+        "Skřipov, hájenka Mostky",
+        "Hradec n.Moravicí, Jakubčovice, restaurace",
+        "Hradec n.Moravicí, Bohučovice, lom",
+        "Hradec n.Moravicí, Bohučovice, střed",
+        "Hradec n.Moravicí, škola",
+        "Hradec n.Moravicí, železniční stanice",
+        "Branka u Opavy, továrna",
+        "Branka u Opavy",
+        "Otice, Rybníčky rozcestí",
+        "Opava, Rooseveltova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 57
+      }
+     ]
+    }
+   ],
+   "note": "Opava – Hradec – Skřipov – Bílovec. Simplified: every hour, all the way, out by Slatina and back by Výškovice, kaple; a few real buses take the other road, and four trips turn at Bohučovice, Jakubčovice or Hrabství. The 14:20 from Branka, továrna is the 245 bus running on (on 245). 262 no longer stops at Opava, Psychiatrická léčebna."
+  },
+  "263": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Hlubočec, točna",
+    "Pustá Polom, autobusová stanice",
+    "Těškovice, střed"
+   ],
+   "sim": [
+    {
+     "name": "263",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Těškovice, střed",
+       "at": [
+        "12:14"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Těšínská",
+        "Opava, Ostroj",
+        "Opava, Globus",
+        "Opava, Komárov, Oasa",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, Kravařov",
+        "Nové Sedlice, rozcestí",
+        "Štítina, železniční stanice",
+        "Mokré Lazce, has.zbroj.",
+        "Hrabyně, obecní úřad",
+        "Hrabyně, rehab.centrum",
+        "Budišovice, ZD",
+        "Budišovice, střed",
+        "Budišovice, U Křížku",
+        "Pustá Polom, autobusová stanice",
+        "Pustá Polom, škola",
+        "Hlubočec, střed",
+        "Hlubočec, točna",
+        "Hlubočec, střed",
+        "Pustá Polom, škola",
+        "Pustá Polom, autobusová stanice",
+        "Pustá Polom, Nový Dvůr",
+        "Kyjovice, U Lípy",
+        "Kyjovice, has.zbroj.",
+        "Kyjovice, transformátor",
+        "Kyjovice, mlýn",
+        "Těškovice, dol.konec",
+        "Těškovice, střed"
+       ],
+       "rt": 69
+      },
+      {
+       "fr": "Těškovice, střed",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "12:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Těškovice, střed",
+        "Těškovice, dol.konec",
+        "Kyjovice, mlýn",
+        "Kyjovice, transformátor",
+        "Kyjovice, U Lípy",
+        "Kyjovice, has.zbroj.",
+        "Pustá Polom, Nový Dvůr",
+        "Pustá Polom, autobusová stanice",
+        "Pustá Polom, škola",
+        "Hlubočec, střed",
+        "Hlubočec, točna",
+        "Hlubočec, střed",
+        "Pustá Polom, škola",
+        "Pustá Polom, autobusová stanice",
+        "Budišovice, U Křížku",
+        "Budišovice, střed",
+        "Budišovice, ZD",
+        "Hrabyně, rehab.centrum",
+        "Hrabyně, obecní úřad",
+        "Mokré Lazce, has.zbroj.",
+        "Štítina, železniční stanice",
+        "Nové Sedlice, rozcestí Štítina",
+        "Opava, Komárov, Kravařov",
+        "Opava, Komárov, TEVA 2",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, Oasa",
+        "Opava, Globus",
+        "Opava, Ostroj",
+        "Opava, Těšínská",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 75
+      }
+     ]
+    }
+   ],
+   "note": "Opava – Hrabyně – Budišovice – Pustá Polom – Těškovice. Simplified: every 90 minutes, all the way, by Hlubočec both ways; many real buses turn at Budišovice or Pustá Polom. It stops at Opava, Praskova and not at Dolní náměstí, where four real buses go. The 12:05 from Těškovice is the 692 bus of 11:45 from Bílovec running on without a change; 692 is on the Novojičínsko page."
+  },
+  "264": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Hlubočec, točna",
+    "Pustá Polom, autobusová stanice",
+    "Těškovice, střed"
+   ],
+   "sim": [
+    {
+     "name": "264",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Těškovice, střed",
+       "at": [
+        "14:21",
+        "15:01",
+        "16:44"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Těšínská",
+        "Opava, Ostroj",
+        "Opava, Globus",
+        "Opava, Komárov, Oasa",
+        "Opava, Komárov, Balakom",
+        "Opava, Podvihov, Kom.Chaloupky",
+        "Opava, Podvihov, hostinec",
+        "Opava, Podvihov, Na Nové",
+        "Hlubočec, střed",
+        "Hlubočec, točna",
+        "Hlubočec, střed",
+        "Pustá Polom, škola",
+        "Pustá Polom, autobusová stanice",
+        "Pustá Polom, Nový Dvůr",
+        "Kyjovice, U Lípy",
+        "Kyjovice, has.zbroj.",
+        "Kyjovice, transformátor",
+        "Kyjovice, mlýn",
+        "Těškovice, dol.konec",
+        "Těškovice, střed"
+       ],
+       "rt": 50
+      },
+      {
+       "fr": "Těškovice, střed",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "13:30",
+        "15:30",
+        "16:03"
+       ],
+       "lay": 2,
+       "stops": [
+        "Těškovice, střed",
+        "Těškovice, dol.konec",
+        "Kyjovice, mlýn",
+        "Kyjovice, transformátor",
+        "Kyjovice, U Lípy",
+        "Kyjovice, has.zbroj.",
+        "Pustá Polom, Nový Dvůr",
+        "Pustá Polom, autobusová stanice",
+        "Pustá Polom, škola",
+        "Hlubočec, střed",
+        "Hlubočec, točna",
+        "Hlubočec, střed",
+        "Opava, Podvihov, Na Nové",
+        "Opava, Podvihov, hostinec",
+        "Opava, Podvihov, Kom.Chaloupky",
+        "Opava, Komárov, Balakom",
+        "Opava, Komárov, Oasa",
+        "Opava, Globus",
+        "Opava, Ostroj",
+        "Opava, Těšínská",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 49
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "264 Suché Lazce",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Těškovice, střed",
+       "at": [
+        "14:11"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Těšínská",
+        "Opava, Ostroj",
+        "Opava, Komárov, Oasa",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, Kravařov",
+        "Opava, Suché Lazce, střed",
+        "Opava, Suché Lazce, horní",
+        "Opava, Suché Lazce, Přerovec",
+        "Pustá Polom, Podvihovský mlýnek",
+        "Pustá Polom, autobusová stanice",
+        "Pustá Polom, Nový Dvůr",
+        "Kyjovice, U Lípy",
+        "Kyjovice, has.zbroj.",
+        "Kyjovice, transformátor",
+        "Kyjovice, mlýn",
+        "Těškovice, dol.konec",
+        "Těškovice, střed"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Těškovice, střed",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "12:40"
+       ],
+       "lay": 2,
+       "stops": [
+        "Těškovice, střed",
+        "Těškovice, dol.konec",
+        "Kyjovice, mlýn",
+        "Kyjovice, transformátor",
+        "Kyjovice, U Lípy",
+        "Kyjovice, has.zbroj.",
+        "Pustá Polom, Nový Dvůr",
+        "Pustá Polom, autobusová stanice",
+        "Pustá Polom, Podvihovský mlýnek",
+        "Opava, Suché Lazce, Přerovec",
+        "Opava, Suché Lazce, horní",
+        "Opava, Suché Lazce, střed",
+        "Opava, Komárov, Kravařov",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, Oasa",
+        "Opava, Globus",
+        "Opava, Ostroj",
+        "Opava, Těšínská",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 44
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Podvihov – Hlubočec – Pustá Polom – Těškovice, the real trips. The real 13:30 from Těškovice goes by Suché Lazce; the 15:30 is the bus going back for the 16:44. 264 Suché Lazce is the road by Suché Lazce and Podvihovský mlýnek, one bus; the real 14:11 ends at Pustá Polom."
+  },
+  "270": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Ostrava, Svinov, nádraží"
+   ],
+   "sim": [
+    {
+     "name": "270",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Ostrava, Svinov, nádraží",
+       "at": [
+        "13:22"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Těšínská",
+        "Opava, Ostroj",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, Kravařov",
+        "Nové Sedlice, rozcestí",
+        "Mokré Lazce, restaurace",
+        "Hrabyně, obecní úřad",
+        "Hrabyně, rehab.centrum",
+        "Hrabyně, Josefovice, osada",
+        "Velká Polom, rozcestí Hor.Lhota",
+        "Velká Polom, U Lihovaru",
+        "Velká Polom, střed",
+        "Velká Polom, autobusová stanice",
+        "Ostrava, Poruba, Opavská",
+        "Ostrava, Pustkovec, Pustkovecká",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Svinov, nádraží"
+       ],
+       "rt": 63
+      },
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "13:23"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Svinov, nádraží",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Poruba, U nemocnice",
+        "Ostrava, Pustkovec, Pustkovecká",
+        "Ostrava, Poruba, Opavská",
+        "Velká Polom, autobusová stanice",
+        "Velká Polom, střed",
+        "Velká Polom, U Lihovaru",
+        "Velká Polom, rozcestí Hor.Lhota",
+        "Hrabyně, Josefovice, osada",
+        "Hrabyně, rehab.centrum",
+        "Hrabyně, obecní úřad",
+        "Mokré Lazce, restaurace",
+        "Nové Sedlice, rozcestí",
+        "Opava, Komárov, Kravařov",
+        "Opava, Komárov, Komas",
+        "Opava, Ostroj",
+        "Opava, Těšínská",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 66
+      }
+     ]
+    }
+   ],
+   "note": "Opava – Hrabyně – Velká Polom – Ostrava, Svinov, the trips of both operators. Simplified: every 90 minutes; the real buses run five times each way in 12:00–20:00, at uneven times. Two of the five stop at Opava, Globus, where the town lines stop all day; here none does."
+  },
+  "275": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Hlučín, autobusové nádraží"
+   ],
+   "sim": [
+    {
+     "name": "275",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Hlučín, autobusové nádraží",
+       "at": [
+        "12:20",
+        "14:33",
+        "15:21"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Zámecký okruh",
+        "Opava, Ratibořská",
+        "Opava, Malé Hoštice, restaurace",
+        "Velké Hoštice, restaurace",
+        "Kravaře, Novodvorská",
+        "Kravaře, Nádražní",
+        "Kravaře, HD",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, Kouty, Olšinky",
+        "Dolní Benešov, Zábřeh, kostel",
+        "Dolní Benešov, Zábřeh, Mexiko",
+        "Dolní Benešov, kaple",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, U Kříže",
+        "Kozmice, restaurace Jednota",
+        "Hlučín, autobusové nádraží"
+       ],
+       "rt": 49
+      },
+      {
+       "fr": "Hlučín, autobusové nádraží",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "14:47",
+        "4:47",
+        "10:57"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hlučín, autobusové nádraží",
+        "Kozmice, restaurace Jednota",
+        "Dolní Benešov, U Kříže",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, kaple",
+        "Dolní Benešov, Zábřeh, Mexiko",
+        "Dolní Benešov, Zábřeh, kostel",
+        "Kravaře, Kouty, Olšinky",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, HD",
+        "Kravaře, Nádražní",
+        "Kravaře, Novodvorská",
+        "Velké Hoštice, restaurace",
+        "Opava, Malé Hoštice, restaurace",
+        "Opava, Ratibořská",
+        "Opava, Zámecký okruh",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 44
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Kravaře – Dolní Benešov – Hlučín, the real trips: three from Opava in the afternoon, one from Hlučín. All three are on the road at 15:21, so the line takes 3 buses."
+  },
+  "678": {
+   "core": [
+    "Ostrava, Svinov, nádraží",
+    "Bílovec, železniční stanice",
+    "Fulnek, náměstí",
+    "Vítkov, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "678",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Vítkov, autobusová stanice",
+       "at": [
+        "12:45"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Svinov, nádraží",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Poruba, VŠB-TUO",
+        "Ostrava, Poruba, Fakultní nemocnice",
+        "Ostrava, Poruba, PZ",
+        "Klimkovice, Václavovice",
+        "Klimkovice, hřbitov",
+        "Klimkovice, centrum",
+        "Klimkovice, Josefovice, rozcestí",
+        "Bravantice, rozcestí Bílovec",
+        "Velké Albrechtice, Plemenářská farma",
+        "Bílovec, restaurace Beseda",
+        "Bílovec, železniční stanice",
+        "Bílov, střed",
+        "Fulnek, Pohořílky, střed",
+        "Kujavy, rozcestí Pohořílky",
+        "Fulnek, Děrné, rozcestí",
+        "Fulnek, železniční stanice",
+        "Fulnek, náměstí",
+        "Fulnek, Jerlochovice, restaurace",
+        "Fulnek, Jerlochovice, hor.konec",
+        "Odry, Tošovice, rozcestí",
+        "Fulnek, Vlkovice, u kříže",
+        "Fulnek, Vlkovice, restaurace",
+        "Fulnek, Dolejší Kunčice, dolní",
+        "Fulnek, Dolejší Kunčice, střed",
+        "Větřkovice, Nové Vrbno",
+        "Větřkovice, mlýn",
+        "Větřkovice, kulturní dům",
+        "Vítkov, Prostřední Dvůr",
+        "Vítkov, Horní Ves",
+        "Vítkov, autobusová stanice"
+       ],
+       "rt": 89
+      },
+      {
+       "fr": "Vítkov, autobusová stanice",
+       "to": "Ostrava, Svinov, nádraží",
+       "at": [
+        "13:01"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vítkov, autobusová stanice",
+        "Vítkov, Horní Ves",
+        "Vítkov, Prostřední Dvůr",
+        "Větřkovice, kulturní dům",
+        "Větřkovice, mlýn",
+        "Větřkovice, Nové Vrbno",
+        "Fulnek, Dolejší Kunčice, střed",
+        "Fulnek, Dolejší Kunčice, dolní",
+        "Fulnek, Vlkovice, restaurace",
+        "Fulnek, Vlkovice, u kříže",
+        "Odry, Tošovice, rozcestí",
+        "Fulnek, Jerlochovice, hor.konec",
+        "Fulnek, Jerlochovice, restaurace",
+        "Fulnek, náměstí",
+        "Fulnek, železniční stanice",
+        "Fulnek, Děrné, rozcestí",
+        "Kujavy, rozcestí Pohořílky",
+        "Fulnek, Pohořílky, střed",
+        "Bílov, střed",
+        "Bílovec, železniční stanice",
+        "Bílovec, restaurace Beseda",
+        "Velké Albrechtice, Plemenářská farma",
+        "Bravantice, rozcestí Bílovec",
+        "Klimkovice, Josefovice, rozcestí",
+        "Klimkovice, centrum",
+        "Klimkovice, hřbitov",
+        "Klimkovice, Václavovice",
+        "Ostrava, Poruba, PZ",
+        "Ostrava, Poruba, Splavní",
+        "Ostrava, Poruba, Fakultní nemocnice",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Svinov, nádraží"
+       ],
+       "rt": 90
+      }
+     ]
+    },
+    {
+     "name": "678 Fulnek",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Fulnek, náměstí",
+       "at": [
+        "5:15",
+        "15:55"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Svinov, nádraží",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Poruba, VŠB-TUO",
+        "Ostrava, Poruba, Fakultní nemocnice",
+        "Ostrava, Poruba, PZ",
+        "Klimkovice, Václavovice",
+        "Klimkovice, hřbitov",
+        "Klimkovice, centrum",
+        "Klimkovice, Josefovice, rozcestí",
+        "Bravantice, Lidl",
+        "Bravantice, rozcestí Bílovec",
+        "Bílovec, restaurace Beseda",
+        "Bílovec, železniční stanice",
+        "Bílov, střed",
+        "Fulnek, Pohořílky, střed",
+        "Kujavy, rozcestí Pohořílky",
+        "Fulnek, Děrné, rozcestí",
+        "Fulnek, železniční stanice",
+        "Fulnek, náměstí"
+       ],
+       "rt": 61
+      },
+      {
+       "fr": "Fulnek, náměstí",
+       "to": "Ostrava, Svinov, nádraží",
+       "at": [
+        "14:20",
+        "9:55"
+       ],
+       "lay": 2,
+       "stops": [
+        "Fulnek, náměstí",
+        "Fulnek, železniční stanice",
+        "Fulnek, Děrné, rozcestí",
+        "Kujavy, rozcestí Pohořílky",
+        "Fulnek, Pohořílky, střed",
+        "Bílovec, železniční stanice",
+        "Bílovec, restaurace Beseda",
+        "Velké Albrechtice, Plemenářská farma",
+        "Bravantice, rozcestí Bílovec",
+        "Bravantice, Lidl",
+        "Klimkovice, Josefovice, rozcestí",
+        "Klimkovice, centrum",
+        "Klimkovice, hřbitov",
+        "Ostrava, Polanka, Janová",
+        "Ostrava, Svinov, Jelínkova",
+        "Ostrava, Svinov, náměstí",
+        "Ostrava, Svinov, nádraží"
+       ],
+       "rt": 54
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Ostrava, Svinov – Klimkovice – Bílovec – Fulnek – Vítkov, the trips of both operators. Simplified: every 80 minutes, all the way, by Poruba. 678 Fulnek is one bus for the trips that turn at Fulnek: it stops at Bravantice, Lidl both ways and comes back by Polanka. The 14:20 from Fulnek runs on at Svinov as the 15:17 of 920 to Rýmařov without a change."
+  },
+  "920": {
+   "core": [
+    "Ostrava, Svinov, nádraží",
+    "Opava, Bílovecká TQM",
+    "Bruntál, autobusová stanice",
+    "Rýmařov, autobusová stanice",
+    "Šumperk, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "920",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Rýmařov, autobusová stanice",
+       "at": [
+        "12:03"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Svinov, nádraží",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Pustkovec, Pustkovecká",
+        "Opava, Komárov, Komas",
+        "Opava, Těšínská",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Opava, Vlaštovičky, střed",
+        "Neplachovice, Zadky",
+        "Holasovice, Štemplovec, rozcestí",
+        "Holasovice, Kamenec, rozcestí",
+        "Velké Heraltice, hosp.družstvo",
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, Malé Heral., restaurace",
+        "Horní Životice, rozcestí",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, pod městem",
+        "Milotice n.Opavou, rozcestí",
+        "Bruntál, železniční stanice",
+        "Bruntál, Dukelská",
+        "Bruntál, Seliko",
+        "Václavov, střed",
+        "Malá Štáhle, restaurace",
+        "Rýmařov, závod RD",
+        "Rýmařov, Opavská Hedva",
+        "Rýmařov, autobusová stanice"
+       ],
+       "rt": 121
+      },
+      {
+       "fr": "Rýmařov, autobusová stanice",
+       "to": "Ostrava, Svinov, nádraží",
+       "at": [
+        "12:48"
+       ],
+       "lay": 2,
+       "stops": [
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, Opavská Hedva",
+        "Rýmařov, závod RD",
+        "Malá Štáhle, restaurace",
+        "Václavov, střed",
+        "Bruntál, Seliko",
+        "Bruntál, bazén",
+        "Bruntál, železniční stanice",
+        "Milotice n.Opavou, rozcestí",
+        "Horní Benešov, pod městem",
+        "Horní Benešov, autobusová stanice",
+        "Horní Životice, rozcestí",
+        "Velké Heraltice, Malé Heral., restaurace",
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, U Zámku",
+        "Opava, Stará silnice",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Těšínská",
+        "Opava, Komárov, Komas",
+        "Ostrava, Pustkovec, Pustkovecká",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Svinov, nádraží"
+       ],
+       "rt": 118
+      }
+     ]
+    },
+    {
+     "name": "920 Šumperk",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Šumperk, autobusová stanice",
+       "at": [
+        "14:17",
+        "16:47",
+        "10:17"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Svinov, nádraží",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Pustkovec, Pustkovecká",
+        "Opava, Komárov, Komas",
+        "Opava, Těšínská",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Stará silnice",
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, Malé Heral., restaurace",
+        "Horní Životice, rozcestí",
+        "Horní Benešov, autobusová stanice",
+        "Horní Benešov, pod městem",
+        "Milotice n.Opavou, rozcestí",
+        "Bruntál, železniční stanice",
+        "Bruntál, Dukelská",
+        "Bruntál, Seliko",
+        "Václavov, střed",
+        "Malá Štáhle, restaurace",
+        "Rýmařov, závod RD",
+        "Rýmařov, Opavská Hedva",
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, Janovice, zámek",
+        "Stará Ves, škola",
+        "Stará Ves, Žďárský Potok, Jednota",
+        "Sobotín, Rudoltice, motorest Skřítek",
+        "Sobotín, Rudoltice, lesní školka",
+        "Sobotín, Klepáčov, rekr.stř.",
+        "Sobotín, Rudoltice, myslivna",
+        "Sobotín, Rudoltice, Rychta",
+        "Sobotín, č.46",
+        "Sobotín, u kostela",
+        "Sobotín, koliba",
+        "Petrov n.Des., ObÚ",
+        "Petrov n.Des., zastávka",
+        "Petrov n.Des., rozcestí k železniční stanici",
+        "Rapotín, u hřiště",
+        "Šumperk, Jesenická",
+        "Šumperk, autobusová stanice"
+       ],
+       "rt": 179
+      },
+      {
+       "fr": "Šumperk, autobusová stanice",
+       "to": "Ostrava, Svinov, nádraží",
+       "at": [
+        "12:35",
+        "14:35",
+        "18:35"
+       ],
+       "lay": 2,
+       "stops": [
+        "Šumperk, autobusová stanice",
+        "Šumperk, Jesenická",
+        "Rapotín, u hřiště",
+        "Petrov n.Des., rozcestí k železniční stanici",
+        "Petrov n.Des., zastávka",
+        "Petrov n.Des., u konečné železniční stanice",
+        "Sobotín, koliba",
+        "Sobotín, u kostela",
+        "Sobotín, č.46",
+        "Sobotín, Rudoltice, Rychta",
+        "Sobotín, Rudoltice, myslivna",
+        "Sobotín, Klepáčov, rekr.stř.",
+        "Sobotín, Rudoltice, lesní školka",
+        "Sobotín, Rudoltice, motorest Skřítek",
+        "Stará Ves, Žďárský Potok, Jednota",
+        "Stará Ves, škola",
+        "Rýmařov, Janovice, zámek",
+        "Rýmařov, autobusová stanice",
+        "Rýmařov, Opavská Hedva",
+        "Rýmařov, závod RD",
+        "Malá Štáhle, restaurace",
+        "Václavov, střed",
+        "Bruntál, Seliko",
+        "Bruntál, bazén",
+        "Bruntál, železniční stanice",
+        "Milotice n.Opavou, rozcestí",
+        "Horní Benešov, pod městem",
+        "Horní Benešov, autobusová stanice",
+        "Horní Životice, rozcestí",
+        "Velké Heraltice, Malé Heral., restaurace",
+        "Velké Heraltice, autobusová stanice",
+        "Velké Heraltice, U Zámku",
+        "Opava, Stará silnice",
+        "Opava, Nákladní - Witzenmann",
+        "Opava, Těšínská",
+        "Opava, Komárov, Komas",
+        "Ostrava, Pustkovec, Pustkovecká",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Svinov, nádraží"
+       ],
+       "rt": 175
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Ostrava, Svinov – Opava – Bruntál – Rýmařov, and three times each way on to Šumperk (920 Šumperk), the trips of both operators. Simplified: 920 every 90 minutes, all the way; many real buses run only Opava – Bruntál, Opava – Rýmařov or Bruntál – Rýmařov. The 15:17 from Svinov, here at 15:03, is the 678 bus from Fulnek running on without a change; the 16:21 from Bruntál is the 260 bus (260 + 920, on 260). Bruntál, nemocnice, where the buses that end at Bruntál stop, is on the Bruntálsko page."
+  },
+  "923": {
+   "core": [
+    "Opava, Bílovecká TQM",
+    "Olomouc, autobusové nádraží"
+   ],
+   "sim": [
+    {
+     "name": "923",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Bílovecká TQM",
+       "to": "Olomouc, autobusové nádraží",
+       "at": [
+        "14:20"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Bílovecká TQM",
+        "Opava, Východní nádraží",
+        "Opava, Olbrichova",
+        "Opava, Nemocnice",
+        "Slavkov, škola",
+        "Dolní Životice, Hertice, rozcestí",
+        "Dolní Životice, U Sušárny",
+        "Litultovice, střed",
+        "Mladecko, železniční stanice",
+        "Jakartovice, Deštné, střed",
+        "Jakartovice, Hoř.Kunčice, rozcestí",
+        "Jakartovice, Hoř.Kunčice, U Mor.Harty",
+        "Bílčice, obecní úřad",
+        "Bílčice, Májůvka",
+        "Dvorce, U hřiště",
+        "Dvorce, náměstí",
+        "Dvorce, u Farmy",
+        "Moravský Beroun, Čabová",
+        "Moravský Beroun, náměstí",
+        "Moravský Beroun, Ondrášov",
+        "Horní Loděnice, restaurace",
+        "Horní Loděnice, Nové Dvorce",
+        "Lipina, rozcestí",
+        "Šternberk, nem.",
+        "Šternberk, autobusová stanice",
+        "Šternberk, Olomoucká",
+        "Šternberk, Aleš",
+        "Dolany, Dolánky, rozcestí",
+        "Olomouc, Týneček",
+        "Olomouc, Chválkovická-Epava",
+        "Olomouc, Na Pile",
+        "Olomouc, Na Špici",
+        "Olomouc, hl.nádr.",
+        "Olomouc, Fibichova",
+        "Olomouc, autobusové nádraží"
+       ],
+       "rt": 123
+      },
+      {
+       "fr": "Olomouc, autobusové nádraží",
+       "to": "Opava, Bílovecká TQM",
+       "at": [
+        "18:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Olomouc, autobusové nádraží",
+        "Olomouc, Fibichova",
+        "Olomouc, hl.nádr.",
+        "Olomouc, Na Špici",
+        "Olomouc, Na Pile",
+        "Olomouc, Chválkovická-Epava",
+        "Olomouc, Týneček",
+        "Dolany, Dolánky, rozcestí",
+        "Bělkovice-Lašťany, Bělkovice",
+        "Bělkovice-Lašťany, Lašťany, pod lipami",
+        "Šternberk, Aleš",
+        "Šternberk, Olomoucká",
+        "Šternberk, autobusová stanice",
+        "Šternberk, nem.",
+        "Lipina, rozcestí",
+        "Horní Loděnice, Nové Dvorce",
+        "Horní Loděnice, restaurace",
+        "Moravský Beroun, Ondrášov",
+        "Moravský Beroun, náměstí",
+        "Moravský Beroun, Čabová",
+        "Dvorce, u Farmy",
+        "Dvorce, náměstí",
+        "Dvorce, U hřiště",
+        "Bílčice, Májůvka",
+        "Bílčice, obecní úřad",
+        "Jakartovice, Hoř.Kunčice, U Mor.Harty",
+        "Jakartovice, Hoř.Kunčice, rozcestí",
+        "Jakartovice, Deštné, střed",
+        "Mladecko, železniční stanice",
+        "Litultovice, střed",
+        "Dolní Životice, U Sušárny",
+        "Dolní Životice, Hertice, rozcestí",
+        "Slavkov, škola",
+        "Opava, Nemocnice",
+        "Opava, Olbrichova",
+        "Opava, Východní nádraží",
+        "Opava, Bílovecká TQM"
+       ],
+       "rt": 121
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Opava – Dvorce – Šternberk – Olomouc, 1 bus. The buses of the other operator between Olomouc and Opava (Opava 17:30, Olomouc 14:30) belong to Olomoucko."
+  },
+  "281": {
+   "core": [
+    "Třebom, náměstí",
+    "Kobeřice, autobusová stanice",
+    "Hlučín, autobusové nádraží",
+    "Ostrava, Přívoz, sad B.Němcové"
+   ],
+   "sim": [
+    {
+     "name": "281",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Mor.Ostrava, Muglinovská",
+       "to": "Třebom, náměstí",
+       "at": [
+        "14:15"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Mor.Ostrava, Muglinovská",
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Hlučín, cihelna",
+        "Hlučín, pneuservis",
+        "Hlučín, U Kuchaře",
+        "Hlučín, autobusové nádraží",
+        "Kozmice, restaurace Jednota",
+        "Dolní Benešov, U Kříže",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, kaple",
+        "Bolatice, Na Výhodě",
+        "Bolatice, kaple",
+        "Bolatice, náměstí",
+        "Bolatice, U hřiště",
+        "Bolatice, náměstí",
+        "Bolatice, železniční stanice",
+        "Kobeřice, autobusová stanice",
+        "Kobeřice, most",
+        "Rohov, restaurace",
+        "Strahovice, kaple",
+        "Rohov, restaurace",
+        "Rohov, křižovatka",
+        "Sudice, náměstí",
+        "Třebom, náměstí"
+       ],
+       "rt": 77
+      },
+      {
+       "fr": "Třebom, náměstí",
+       "to": "Ostrava, Přívoz, sad B.Němcové",
+       "at": [
+        "14:58"
+       ],
+       "lay": 2,
+       "stops": [
+        "Třebom, náměstí",
+        "Sudice, náměstí",
+        "Rohov, křižovatka",
+        "Kobeřice, most",
+        "Kobeřice, autobusová stanice",
+        "Bolatice, železniční stanice",
+        "Bolatice, náměstí",
+        "Bolatice, U hřiště",
+        "Bolatice, náměstí",
+        "Bolatice, kaple",
+        "Bolatice, Na Výhodě",
+        "Dolní Benešov, kaple",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, U Kříže",
+        "Kozmice, restaurace Jednota",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, pneuservis",
+        "Hlučín, cihelna",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, sad B.Němcové"
+       ],
+       "rt": 58
+      },
+      {
+       "fr": "Ostrava, Přívoz, sad B.Němcové",
+       "to": "Ostrava, Mor.Ostrava, Muglinovská",
+       "untimed": true,
+       "rt": 2,
+       "stops": [
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Mor.Ostrava, Muglinovská"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ]
+    },
+    {
+     "name": "281 Kobeřice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Ostrava, Mor.Ostrava, Muglinovská",
+       "to": "Kobeřice, autobusová stanice",
+       "at": [
+        "12:48"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Mor.Ostrava, Muglinovská",
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Hlučín, cihelna",
+        "Hlučín, pneuservis",
+        "Hlučín, U Kuchaře",
+        "Hlučín, autobusové nádraží",
+        "Kozmice, restaurace Jednota",
+        "Dolní Benešov, U Kříže",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, kaple",
+        "Bolatice, Na Výhodě",
+        "Bolatice, kaple",
+        "Bolatice, náměstí",
+        "Bolatice, U hřiště",
+        "Bolatice, náměstí",
+        "Bolatice, škola",
+        "Bolatice, Borová, Bělská",
+        "Bolatice, škola",
+        "Bolatice, zdravotní středisko",
+        "Bolatice, železniční stanice",
+        "Kobeřice, autobusová stanice"
+       ],
+       "rt": 57
+      },
+      {
+       "fr": "Kobeřice, autobusová stanice",
+       "to": "Ostrava, Přívoz, sad B.Němcové",
+       "at": [
+        "13:47"
+       ],
+       "lay": 2,
+       "stops": [
+        "Kobeřice, autobusová stanice",
+        "Bolatice, železniční stanice",
+        "Bolatice, škola",
+        "Bolatice, Borová, Bělská",
+        "Bolatice, škola",
+        "Bolatice, zdravotní středisko",
+        "Bolatice, náměstí",
+        "Bolatice, U hřiště",
+        "Bolatice, náměstí",
+        "Bolatice, kaple",
+        "Bolatice, Na Výhodě",
+        "Dolní Benešov, kaple",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, U Kříže",
+        "Kozmice, restaurace Jednota",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, pneuservis",
+        "Hlučín, cihelna",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, sad B.Němcové"
+       ],
+       "rt": 49
+      },
+      {
+       "fr": "Ostrava, Přívoz, sad B.Němcové",
+       "to": "Ostrava, Mor.Ostrava, Muglinovská",
+       "untimed": true,
+       "rt": 2,
+       "stops": [
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Mor.Ostrava, Muglinovská"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ]
+    },
+    {
+     "name": "281 + 254",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Dolní Benešov, železniční stanice",
+       "to": "Bolatice, U hřiště",
+       "at": [
+        "14:30"
+       ],
+       "lay": 2,
+       "stops": [
+        "Dolní Benešov, železniční stanice",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, kaple",
+        "Bolatice, Na Výhodě",
+        "Bolatice, kaple",
+        "Bolatice, náměstí",
+        "Bolatice, U hřiště"
+       ],
+       "rt": 10
+      },
+      {
+       "fr": "Bolatice, U hřiště",
+       "to": "Strahovice, kaple",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "254"
+       ],
+       "stops": [
+        "Bolatice, U hřiště",
+        "Bolatice, náměstí",
+        "Bolatice, škola",
+        "Bolatice, Borová, rozcestí",
+        "Chuchelná, LNH vodárna",
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, LNH vodárna",
+        "Strahovice, kaple"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Strahovice, kaple",
+       "to": "Bolatice, náměstí",
+       "at": [
+        "4:58"
+       ],
+       "lay": 2,
+       "lines": [
+        "254"
+       ],
+       "stops": [
+        "Strahovice, kaple",
+        "Chuchelná, LNH vodárna",
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, LNH vodárna",
+        "Bolatice, Borová, rozcestí",
+        "Bolatice, škola",
+        "Bolatice, zdravotní středisko",
+        "Bolatice, náměstí"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Bolatice, náměstí",
+       "to": "Hlučín, autobusové nádraží",
+       "untimed": true,
+       "note": "runs on with the passengers on board",
+       "lines": [
+        "281"
+       ],
+       "stops": [
+        "Bolatice, náměstí",
+        "Bolatice, U hřiště",
+        "Bolatice, náměstí",
+        "Bolatice, kaple",
+        "Bolatice, Na Výhodě",
+        "Dolní Benešov, kaple",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, U Kříže",
+        "Kozmice, restaurace Jednota",
+        "Hlučín, autobusové nádraží"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Hlučín, autobusové nádraží",
+       "to": "Dolní Benešov, železniční stanice",
+       "untimed": true,
+       "rt": 9,
+       "stops": [
+        "Hlučín, autobusové nádraží",
+        "Dolní Benešov, železniční stanice"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Třebom – Kobeřice – Bolatice – Hlučín – Ostrava. Simplified: every hour, all the way, out by Strahovice, where the real 15:45 and 16:10 end. 281 Kobeřice runs every 2 hours with one bus by Bolatice, Borová to Kobeřice, where the real 12:45 ends; the real short trips to Borová start at Hlučín (13:40, 14:40, 15:10; the last two are 075 buses going on). The 14:30 from Dolní Benešov runs on at Bolatice as 254 to Strahovice without a change, and the morning bus back does the same (281 + 254)."
+  },
+  "282": {
+   "core": [
+    "Píšť, kostel",
+    "Závada, restaurace",
+    "Hlučín, autobusové nádraží",
+    "Ostrava, Přívoz, sad B.Němcové"
+   ],
+   "sim": [
+    {
+     "name": "282",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Ostrava, Mor.Ostrava, Muglinovská",
+       "to": "Píšť, kostel",
+       "at": [
+        "14:15",
+        "14:50",
+        "16:51"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Mor.Ostrava, Muglinovská",
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ludgeřovice, Chovatelská",
+        "Hlučín, pneuservis",
+        "Hlučín, U Kuchaře",
+        "Hlučín, autobusové nádraží",
+        "Kozmice, restaurace Jednota",
+        "Dolní Benešov, U Kříže",
+        "Dolní Benešov, železniční stanice",
+        "Bohuslavice, hřiště",
+        "Bohuslavice, škola",
+        "Bohuslavice, restaurace Jednota",
+        "Bohuslavice, U Veverky",
+        "Bohuslavice, č.253",
+        "Závada, restaurace",
+        "Píšť, Na Pile",
+        "Píšť, Mýto",
+        "Píšť, koupaliště",
+        "Píšť, kostel"
+       ],
+       "rt": 50
+      },
+      {
+       "fr": "Píšť, kostel",
+       "to": "Ostrava, Přívoz, sad B.Němcové",
+       "at": [
+        "15:55",
+        "4:02",
+        "5:10"
+       ],
+       "lay": 2,
+       "stops": [
+        "Píšť, kostel",
+        "Píšť, koupaliště",
+        "Píšť, Mýto",
+        "Píšť, Na Pile",
+        "Závada, restaurace",
+        "Bohuslavice, č.253",
+        "Bohuslavice, U Veverky",
+        "Bohuslavice, restaurace Jednota",
+        "Bohuslavice, škola",
+        "Bohuslavice, hřiště",
+        "Dolní Benešov, železniční stanice",
+        "Dolní Benešov, U Kříže",
+        "Kozmice, restaurace Jednota",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, pneuservis",
+        "Ludgeřovice, Chovatelská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, sad B.Němcové"
+       ],
+       "rt": 45
+      },
+      {
+       "fr": "Ostrava, Přívoz, sad B.Němcové",
+       "to": "Ostrava, Mor.Ostrava, Muglinovská",
+       "untimed": true,
+       "rt": 2,
+       "stops": [
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Mor.Ostrava, Muglinovská"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "282 Hlučín",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Hlučín, autobusové nádraží",
+       "to": "Píšť, kostel",
+       "at": [
+        "12:58"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hlučín, autobusové nádraží",
+        "Kozmice, restaurace Jednota",
+        "Dolní Benešov, U Kříže",
+        "Dolní Benešov, železniční stanice",
+        "Bohuslavice, hřiště",
+        "Bohuslavice, škola",
+        "Bohuslavice, restaurace Jednota",
+        "Bohuslavice, U Veverky",
+        "Bohuslavice, č.253",
+        "Závada, restaurace",
+        "Píšť, Na Pile",
+        "Píšť, Mýto",
+        "Píšť, koupaliště",
+        "Píšť, kostel"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Píšť, kostel",
+       "to": "Hlučín, autobusové nádraží",
+       "at": [
+        "12:25"
+       ],
+       "lay": 2,
+       "stops": [
+        "Píšť, kostel",
+        "Píšť, koupaliště",
+        "Píšť, Mýto",
+        "Píšť, Na Pile",
+        "Závada, restaurace",
+        "Bohuslavice, č.253",
+        "Bohuslavice, U Veverky",
+        "Bohuslavice, restaurace Jednota",
+        "Bohuslavice, škola",
+        "Bohuslavice, hřiště",
+        "Dolní Benešov, železniční stanice",
+        "Dolní Benešov, U Kříže",
+        "Kozmice, restaurace Jednota",
+        "Hlučín, autobusové nádraží"
+       ],
+       "rt": 29
+      }
+     ]
+    }
+   ],
+   "note": "Píšť – Bohuslavice – Hlučín – Ostrava, the real trips: three from Ostrava in the afternoon, one from Píšť; the 14:15 and 14:50 overlap, so 2 buses. 282 Hlučín runs between Hlučín and Píšť, simplified to every 90 minutes with one bus; two real trips each way turn at Závada. The 13:36 of 292 from Strahovice runs on at Píšť as the 13:55 of 282 to Dolní Benešov without a change; here that is 282 Hlučín."
+  },
+  "283": {
+   "core": [
+    "Kobeřice, autobusová stanice",
+    "Hlučín, autobusové nádraží",
+    "Ostrava, Přívoz, sad B.Němcové"
+   ],
+   "sim": [
+    {
+     "name": "283",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kobeřice, autobusová stanice",
+       "to": "Ostrava, Přívoz, sad B.Němcové",
+       "at": [
+        "18:48"
+       ],
+       "lay": 2,
+       "stops": [
+        "Kobeřice, autobusová stanice",
+        "Kobeřice, U Kříže",
+        "Kobeřice, Střední dvůr",
+        "Štěpánkovice, has.zbroj.",
+        "Štěpánkovice, železniční stanice",
+        "Kravaře, Hanůvka, dvůr",
+        "Kravaře, HD",
+        "Kravaře, Jednota",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, Bolatická",
+        "Bolatice, U hřiště",
+        "Bolatice, náměstí",
+        "Bolatice, kaple",
+        "Bolatice, Na Výhodě",
+        "Dolní Benešov, kaple",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, U Kříže",
+        "Kozmice, restaurace Jednota",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, pneuservis",
+        "Hlučín, cihelna",
+        "Ludgeřovice, kostel",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, sad B.Němcové"
+       ],
+       "rt": 53
+      },
+      {
+       "fr": "Ostrava, Přívoz, sad B.Němcové",
+       "to": "Ostrava, Mor.Ostrava, Muglinovská",
+       "untimed": true,
+       "rt": 2,
+       "stops": [
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Mor.Ostrava, Muglinovská"
+       ],
+       "note": "empty run, everyone gets off before it"
+      },
+      {
+       "fr": "Ostrava, Mor.Ostrava, Muglinovská",
+       "to": "Kobeřice, autobusová stanice",
+       "at": [
+        "21:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Mor.Ostrava, Muglinovská",
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ludgeřovice, kostel",
+        "Hlučín, cihelna",
+        "Hlučín, pneuservis",
+        "Hlučín, U Kuchaře",
+        "Hlučín, autobusové nádraží",
+        "Kozmice, restaurace Jednota",
+        "Dolní Benešov, U Kříže",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, kaple",
+        "Bolatice, Na Výhodě",
+        "Bolatice, kaple",
+        "Bolatice, náměstí",
+        "Bolatice, U hřiště",
+        "Kravaře, Bolatická",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, Jednota",
+        "Kravaře, HD",
+        "Kravaře, HD směr Štěpánkovice",
+        "Kravaře, Hanůvka, dvůr",
+        "Štěpánkovice, železniční stanice",
+        "Štěpánkovice, has.zbroj.",
+        "Kobeřice, Střední dvůr",
+        "Kobeřice, U Kříže",
+        "Kobeřice, autobusová stanice"
+       ],
+       "rt": 54
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Kobeřice – Štěpánkovice – Kravaře – Hlučín – Ostrava, two trips a day: Kobeřice 18:48 and Ostrava 21:05."
+  },
+  "284": {
+   "core": [
+    "Hlučín, autobusové nádraží",
+    "Štěpánkovice, Svoboda"
+   ],
+   "sim": [
+    {
+     "name": "284",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hlučín, autobusové nádraží",
+       "to": "Štěpánkovice, Svoboda",
+       "at": [
+        "14:45",
+        "15:15",
+        "16:15",
+        "17:28",
+        "19:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hlučín, autobusové nádraží",
+        "Kozmice, restaurace Jednota",
+        "Dolní Benešov, U Kříže",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, kaple",
+        "Dolní Benešov, Zábřeh, Mexiko",
+        "Dolní Benešov, Zábřeh, kostel",
+        "Kravaře, Kouty, kulturní dům",
+        "Kravaře, Jednota",
+        "Kravaře, HD",
+        "Kravaře, HD směr Štěpánkovice",
+        "Kravaře, Hanůvka, dvůr",
+        "Štěpánkovice, železniční stanice",
+        "Štěpánkovice, has.zbroj.",
+        "Štěpánkovice, Svoboda"
+       ],
+       "rt": 29
+      },
+      {
+       "fr": "Štěpánkovice, Svoboda",
+       "to": "Hlučín, autobusové nádraží",
+       "at": [
+        "16:24",
+        "6:14",
+        "7:40",
+        "17:30",
+        "11:59"
+       ],
+       "lay": 2,
+       "stops": [
+        "Štěpánkovice, Svoboda",
+        "Štěpánkovice, has.zbroj.",
+        "Štěpánkovice, železniční stanice",
+        "Kravaře, Hanůvka, dvůr",
+        "Kravaře, HD",
+        "Kravaře, Jednota",
+        "Kravaře, Kouty, kulturní dům",
+        "Dolní Benešov, Zábřeh, kostel",
+        "Dolní Benešov, Zábřeh, Mexiko",
+        "Dolní Benešov, kaple",
+        "Dolní Benešov, kulturní dům",
+        "Dolní Benešov, U Kříže",
+        "Kozmice, restaurace Jednota",
+        "Hlučín, autobusové nádraží"
+       ],
+       "rt": 30
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Hlučín – Kravaře – Štěpánkovice, the real trips: five from Hlučín in the afternoon, one back (16:24). The other rides back bring the bus to Hlučín; the 17:30 has no real bus."
+  },
+  "285": {
+   "core": [
+    "Ostrava, Poruba, Dílny DP Ostrava",
+    "Dobroslavice",
+    "Háj ve Slezsku, Smolkov, Jednota",
+    "Štítina, škola"
+   ],
+   "sim": [
+    {
+     "name": "285",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Poruba, Dílny DP Ostrava",
+       "to": "Štítina, škola",
+       "at": [
+        "15:09"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Poruba, Dílny DP Ostrava",
+        "Ostrava, Martinov",
+        "Ostrava, Martinov, střed",
+        "Ostrava, Martinov, U Hůry",
+        "Ostrava, Plesná, Žižkov",
+        "Děhylov, rozcestí",
+        "Dobroslavice",
+        "Háj ve Slezsku, Chabičov, rozcestí",
+        "Háj ve Slezsku, školní",
+        "Háj ve Slezsku, centrum",
+        "Háj ve Slezsku, Smolkov, Jednota",
+        "Háj ve Slezsku, Smolkov, Luční",
+        "Háj ve Slezsku, Lhota",
+        "Mokré Lazce, Sokolská",
+        "Mokré Lazce, has.zbroj.",
+        "Mokré Lazce, restaurace",
+        "Nové Sedlice, rozcestí",
+        "Štítina, železniční stanice",
+        "Štítina, škola"
+       ],
+       "rt": 34
+      },
+      {
+       "fr": "Štítina, škola",
+       "to": "Ostrava, Poruba, Dílny DP Ostrava",
+       "at": [
+        "15:50"
+       ],
+       "lay": 2,
+       "stops": [
+        "Štítina, škola",
+        "Štítina, železniční stanice",
+        "Nové Sedlice, rozcestí Štítina",
+        "Mokré Lazce, restaurace",
+        "Mokré Lazce, has.zbroj.",
+        "Mokré Lazce, Sokolská",
+        "Háj ve Slezsku, Lhota",
+        "Háj ve Slezsku, Smolkov, Luční",
+        "Háj ve Slezsku, Smolkov, Jednota",
+        "Háj ve Slezsku, zdravotní středisko",
+        "Háj ve Slezsku, centrum",
+        "Háj ve Slezsku, školní",
+        "Háj ve Slezsku, Chabičov, rozcestí",
+        "Háj ve Slezsku, Jilešovice, náves",
+        "Dobroslavice",
+        "Děhylov, rozcestí",
+        "Ostrava, Plesná, Žižkov",
+        "Ostrava, Martinov, U Hůry",
+        "Ostrava, Martinov, střed",
+        "Ostrava, Martinov",
+        "Ostrava, Poruba, Dílny DP Ostrava"
+       ],
+       "rt": 40
+      }
+     ]
+    }
+   ],
+   "note": "Ostrava, Poruba – Dobroslavice – Háj ve Slezsku – Štítina, the trips of both operators. Simplified: every hour, all the way; the real buses turn in part at Dobroslavice, Smolkov or Mokré Lazce. The 13:03 from Štítina is the 257 bus running on (on 257)."
+  },
+  "290": {
+   "core": [
+    "Hať, točna",
+    "Hlučín, autobusové nádraží",
+    "Ostrava, Přívoz, sad B.Němcové"
+   ],
+   "sim": [
+    {
+     "name": "290",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Ostrava, Přívoz, sad B.Němcové",
+       "to": "Hať, točna",
+       "at": [
+        "14:44",
+        "14:59",
+        "15:24",
+        "15:54"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Mor.Ostrava, Muglinovská",
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ludgeřovice, Chovatelská",
+        "Markvartovice, Za Chodníky",
+        "Hlučín, pneuservis",
+        "Hlučín, U Kuchaře",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, sídliště OKD",
+        "Hlučín, Darkovičky, rozcestí Píšť",
+        "Hlučín, Darkovičky, škola",
+        "Hlučín, Darkovičky, U Dvora",
+        "Hlučín, Darkovičky, bunkry",
+        "Darkovice, obecní úřad",
+        "Darkovice, has.zbroj.",
+        "Darkovice, U Kříže",
+        "Hať, Šelvická",
+        "Hať, garáž ČSAD",
+        "Hať, mlékárna",
+        "Hať, pošta",
+        "Hať, Hostinec u sv.Mikuláše",
+        "Hať, točna"
+       ],
+       "rt": 40
+      },
+      {
+       "fr": "Hať, točna",
+       "to": "Ostrava, Přívoz, sad B.Němcové",
+       "at": [
+        "14:47",
+        "15:31",
+        "16:07",
+        "16:37"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hať, točna",
+        "Hať, Hostinec u sv.Mikuláše",
+        "Hať, pošta",
+        "Hať, mlékárna",
+        "Hať, garáž ČSAD",
+        "Hať, Šelvická",
+        "Darkovice, U Kříže",
+        "Darkovice, has.zbroj.",
+        "Darkovice, obecní úřad",
+        "Hlučín, Darkovičky, bunkry",
+        "Hlučín, Darkovičky, U Dvora",
+        "Hlučín, Darkovičky, škola",
+        "Hlučín, Darkovičky, rozcestí Píšť",
+        "Hlučín, sídliště OKD",
+        "Hlučín, Poliklinika",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, pneuservis",
+        "Markvartovice, Za Chodníky",
+        "Ludgeřovice, Chovatelská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, sad B.Němcové"
+       ],
+       "rt": 41
+      }
+     ],
+     "window": [
+      "14:40",
+      "16:40"
+     ]
+    }
+   ],
+   "note": "Hať – Hlučín – Ostrava, Přívoz, every 2 hours with four departures each way and 4 buses, as built. In 14:40–16:40 they are the real ones. It leaves Muglinovská 3 minutes after the real minute; on the minute, a bus that comes in at 17:20 would have to leave at 17:21, and the line would need a fifth bus. The 16:24 from Ostrava takes a bus home to Hať and has no departure here.",
+   "anchor": "15:10"
+  },
+  "292": {
+   "core": [
+    "Chuchelná, železniční stanice",
+    "Strahovice, kaple",
+    "Píšť, kostel",
+    "Hlučín, autobusové nádraží",
+    "Ostrava, Přívoz, sad B.Němcové"
+   ],
+   "sim": [
+    {
+     "name": "292",
+     "every": 160,
+     "legs": [
+      {
+       "fr": "Ostrava, Mor.Ostrava, Muglinovská",
+       "to": "Chuchelná, železniční stanice",
+       "at": [
+        "15:30"
+       ],
+       "lay": 2,
+       "notvia": [
+        "Strahovice, kaple"
+       ],
+       "stops": [
+        "Ostrava, Mor.Ostrava, Muglinovská",
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ludgeřovice, Chovatelská",
+        "Hlučín, pneuservis",
+        "Hlučín, U Kuchaře",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, sídliště OKD",
+        "Hlučín, Darkovičky, rozcestí Píšť",
+        "Hlučín, Darkovičky, Pod Františkem",
+        "Vřesina, restaurace",
+        "Vřesina, Dařanec",
+        "Vřesina, U Hájenky",
+        "Píšť, kostel",
+        "Píšť, koupaliště",
+        "Píšť, Mýto",
+        "Bělá, střed",
+        "Chuchelná, Resta, osada",
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, LNH vodárna",
+        "Chuchelná, železniční stanice"
+       ],
+       "rt": 59
+      },
+      {
+       "fr": "Chuchelná, železniční stanice",
+       "to": "Ostrava, Přívoz, sad B.Němcové",
+       "at": [
+        "14:21"
+       ],
+       "lay": 2,
+       "stops": [
+        "Chuchelná, železniční stanice",
+        "Chuchelná, LNH vodárna",
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, Resta, osada",
+        "Bělá, střed",
+        "Píšť, Mýto",
+        "Píšť, koupaliště",
+        "Píšť, kostel",
+        "Vřesina, U Hájenky",
+        "Vřesina, Dařanec",
+        "Vřesina, restaurace",
+        "Hlučín, Darkovičky, Pod Františkem",
+        "Hlučín, Darkovičky, rozcestí Píšť",
+        "Hlučín, sídliště OKD",
+        "Hlučín, Poliklinika",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, pneuservis",
+        "Ludgeřovice, Chovatelská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, sad B.Němcové"
+       ],
+       "rt": 56
+      },
+      {
+       "fr": "Ostrava, Přívoz, sad B.Němcové",
+       "to": "Ostrava, Mor.Ostrava, Muglinovská",
+       "untimed": true,
+       "rt": 2,
+       "stops": [
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Mor.Ostrava, Muglinovská"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ]
+    },
+    {
+     "name": "292 Strahovice",
+     "every": 160,
+     "legs": [
+      {
+       "fr": "Ostrava, Mor.Ostrava, Muglinovská",
+       "to": "Strahovice, kaple",
+       "at": [
+        "14:30"
+       ],
+       "lay": 2,
+       "via": [
+        "Chuchelná, železniční stanice"
+       ],
+       "stops": [
+        "Ostrava, Mor.Ostrava, Muglinovská",
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ludgeřovice, Chovatelská",
+        "Hlučín, pneuservis",
+        "Hlučín, U Kuchaře",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, sídliště OKD",
+        "Hlučín, Darkovičky, rozcestí Píšť",
+        "Hlučín, Darkovičky, Pod Františkem",
+        "Vřesina, restaurace",
+        "Vřesina, Dařanec",
+        "Vřesina, U Hájenky",
+        "Píšť, kostel",
+        "Píšť, koupaliště",
+        "Píšť, Mýto",
+        "Bělá, střed",
+        "Chuchelná, Resta, osada",
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, železniční stanice",
+        "Chuchelná, LNH vodárna",
+        "Strahovice, kaple"
+       ],
+       "rt": 63
+      },
+      {
+       "fr": "Strahovice, kaple",
+       "to": "Ostrava, Přívoz, sad B.Němcové",
+       "at": [
+        "15:36"
+       ],
+       "lay": 2,
+       "stops": [
+        "Strahovice, kaple",
+        "Chuchelná, LNH vodárna",
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, Resta, osada",
+        "Bělá, střed",
+        "Píšť, Mýto",
+        "Píšť, koupaliště",
+        "Píšť, kostel",
+        "Vřesina, U Hájenky",
+        "Vřesina, Dařanec",
+        "Vřesina, restaurace",
+        "Hlučín, Darkovičky, Pod Františkem",
+        "Hlučín, Darkovičky, rozcestí Píšť",
+        "Hlučín, sídliště OKD",
+        "Hlučín, Poliklinika",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, pneuservis",
+        "Ludgeřovice, Chovatelská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, sad B.Němcové"
+       ],
+       "rt": 58
+      },
+      {
+       "fr": "Ostrava, Přívoz, sad B.Němcové",
+       "to": "Ostrava, Mor.Ostrava, Muglinovská",
+       "untimed": true,
+       "rt": 2,
+       "stops": [
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Mor.Ostrava, Muglinovská"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ]
+    },
+    {
+     "name": "292 B",
+     "every": 160,
+     "legs": [
+      {
+       "fr": "Ostrava, Mor.Ostrava, Muglinovská",
+       "to": "Strahovice, kaple",
+       "at": [
+        "13:26"
+       ],
+       "lay": 2,
+       "stops": [
+        "Ostrava, Mor.Ostrava, Muglinovská",
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ludgeřovice, Chovatelská",
+        "Hlučín, pneuservis",
+        "Hlučín, U Kuchaře",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, sídliště OKD",
+        "Hlučín, Darkovičky, rozcestí Píšť",
+        "Hlučín, Darkovičky, Pod Františkem",
+        "Vřesina, restaurace",
+        "Vřesina, Dařanec",
+        "Vřesina, U Hájenky",
+        "Píšť, kostel",
+        "Píšť, koupaliště",
+        "Píšť, Mýto",
+        "Bělá, střed",
+        "Chuchelná, Resta, osada",
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, LNH vodárna",
+        "Strahovice, kaple"
+       ],
+       "rt": 62
+      },
+      {
+       "fr": "Strahovice, kaple",
+       "to": "Ostrava, Přívoz, sad B.Němcové",
+       "at": [
+        "14:57"
+       ],
+       "lay": 2,
+       "stops": [
+        "Strahovice, kaple",
+        "Chuchelná, LNH vodárna",
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, Resta, osada",
+        "Bělá, střed",
+        "Píšť, Mýto",
+        "Píšť, koupaliště",
+        "Píšť, kostel",
+        "Vřesina, U Hájenky",
+        "Vřesina, Dařanec",
+        "Vřesina, restaurace",
+        "Hlučín, Darkovičky, Pod Františkem",
+        "Hlučín, Darkovičky, rozcestí Píšť",
+        "Hlučín, sídliště OKD",
+        "Hlučín, Poliklinika",
+        "Hlučín, autobusové nádraží",
+        "Hlučín, pneuservis",
+        "Ludgeřovice, Chovatelská",
+        "Ostrava, Petřkovice, Hornické muzeum",
+        "Ostrava, Přívoz, Hlučínská",
+        "Ostrava, Přívoz, Důl Odra",
+        "Ostrava, Přívoz, sad B.Němcové"
+       ],
+       "rt": 56
+      },
+      {
+       "fr": "Ostrava, Přívoz, sad B.Němcové",
+       "to": "Ostrava, Mor.Ostrava, Muglinovská",
+       "untimed": true,
+       "rt": 2,
+       "stops": [
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Mor.Ostrava, Muglinovská"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ]
+    },
+    {
+     "name": "292 Hlučín",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hlučín, autobusové nádraží",
+       "to": "Strahovice, kaple",
+       "at": [
+        "14:00",
+        "14:30",
+        "18:10"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hlučín, autobusové nádraží",
+        "Hlučín, sídliště OKD",
+        "Hlučín, Darkovičky, rozcestí Píšť",
+        "Hlučín, Darkovičky, Pod Františkem",
+        "Vřesina, restaurace",
+        "Vřesina, Dařanec",
+        "Vřesina, U Hájenky",
+        "Píšť, kostel",
+        "Píšť, koupaliště",
+        "Píšť, Mýto",
+        "Bělá, střed",
+        "Chuchelná, Resta, osada",
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, železniční stanice",
+        "Chuchelná, LNH vodárna",
+        "Strahovice, kaple"
+       ],
+       "rt": 42
+      },
+      {
+       "fr": "Strahovice, kaple",
+       "to": "Hlučín, autobusové nádraží",
+       "at": [
+        "13:36",
+        "16:43",
+        "19:53"
+       ],
+       "lay": 2,
+       "stops": [
+        "Strahovice, kaple",
+        "Chuchelná, LNH vodárna",
+        "Chuchelná, rehabilitační ústav",
+        "Chuchelná, Resta, osada",
+        "Bělá, střed",
+        "Píšť, Mýto",
+        "Píšť, koupaliště",
+        "Píšť, kostel",
+        "Vřesina, U Hájenky",
+        "Vřesina, Dařanec",
+        "Vřesina, restaurace",
+        "Hlučín, Darkovičky, Pod Františkem",
+        "Hlučín, Darkovičky, rozcestí Píšť",
+        "Hlučín, sídliště OKD",
+        "Hlučín, Poliklinika",
+        "Hlučín, autobusové nádraží"
+       ],
+       "rt": 40
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Ostrava – Hlučín – Píšť – Bělá, half the buses to Chuchelná (292) and half to Strahovice (292 Strahovice, 292S in the game); both are built and every 160 minutes. The real line runs more often, so two lines are new: 292 B, one more bus every 160 minutes between them, and 292 Hlučín, the real trips that start at Hlučín. Simplified: all of them run all the way; some real ones turn at Vřesina or Píšť. The 13:36 from Strahovice runs on at Píšť as 282 to Dolní Benešov without a change; the 15:31 from Chuchelná to Bělá is the 254 bus running on, here 292 Strahovice at 15:40."
+  },
+  "293": {
+   "core": [
+    "Hlučín, autobusové nádraží",
+    "Šilheřovice, Ricka",
+    "Bohumín, Nový Bohumín, autobusová stanice"
+   ],
+   "sim": [
+    {
+     "name": "293",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Hlučín, autobusové nádraží",
+       "to": "Bohumín, Nový Bohumín, autobusová stanice",
+       "at": [
+        "13:55"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hlučín, autobusové nádraží",
+        "Hlučín, pneuservis",
+        "Hlučín, cihelna",
+        "Ludgeřovice, kostel",
+        "Markvartovice, Wybranetz",
+        "Markvartovice, obecní úřad",
+        "Markvartovice, Hříbovec",
+        "Markvartovice, rozcestí Štípky",
+        "Šilheřovice, Fulneček",
+        "Šilheřovice, obecní úřad",
+        "Šilheřovice, Ricka",
+        "Bohumín, Starý Bohumín, náměstíSvobody",
+        "Bohumín, Starý Bohumín, nemocnice",
+        "Bohumín, Nový Bohumín, transformátor",
+        "Bohumín, Nový Bohumín, Mírová",
+        "Bohumín, Nový Bohumín, Studentská",
+        "Bohumín, Nový Bohumín, železniční stanice",
+        "Bohumín, Nový Bohumín, autobusová stanice"
+       ],
+       "rt": 38
+      },
+      {
+       "fr": "Bohumín, Nový Bohumín, autobusová stanice",
+       "to": "Hlučín, autobusové nádraží",
+       "at": [
+        "14:47"
+       ],
+       "lay": 2,
+       "stops": [
+        "Bohumín, Nový Bohumín, autobusová stanice",
+        "Bohumín, Nový Bohumín, železniční stanice",
+        "Bohumín, Nový Bohumín, Studentská",
+        "Bohumín, Nový Bohumín, Mírová",
+        "Bohumín, Nový Bohumín, transformátor",
+        "Bohumín, Starý Bohumín, nemocnice",
+        "Bohumín, Starý Bohumín, náměstíSvobody",
+        "Šilheřovice, Ricka",
+        "Šilheřovice, SOU",
+        "Šilheřovice, obecní úřad",
+        "Šilheřovice, Fulneček",
+        "Markvartovice, rozcestí Štípky",
+        "Markvartovice, Hříbovec",
+        "Markvartovice, obecní úřad",
+        "Markvartovice, Wybranetz",
+        "Ludgeřovice, obecní úřad",
+        "Ludgeřovice, kostel",
+        "Hlučín, cihelna",
+        "Hlučín, pneuservis",
+        "Hlučín, U Kuchaře",
+        "Hlučín, autobusové nádraží"
+       ],
+       "rt": 41
+      }
+     ]
+    },
+    {
+     "name": "293 ŽD",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Hlučín, autobusové nádraží",
+       "to": "Bohumín, Nový Bohumín, ŽD vrát.III",
+       "at": [
+        "13:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Hlučín, autobusové nádraží",
+        "Hlučín, pneuservis",
+        "Hlučín, cihelna",
+        "Ludgeřovice, kostel",
+        "Markvartovice, Wybranetz",
+        "Markvartovice, obecní úřad",
+        "Markvartovice, Hříbovec",
+        "Markvartovice, rozcestí Štípky",
+        "Šilheřovice, Fulneček",
+        "Šilheřovice, obecní úřad",
+        "Šilheřovice, Ricka",
+        "Bohumín, Pudlov, Rybena",
+        "Bohumín, Pudlov, Jateční",
+        "Bohumín, Pudlov, drátovny",
+        "Bohumín, Nový Bohumín, autobusová stanice",
+        "Bohumín, Nový Bohumín, ŽD",
+        "Bohumín, Nový Bohumín, ŽD vrát.II",
+        "Bohumín, Nový Bohumín, ŽD vrát.III"
+       ],
+       "rt": 41
+      },
+      {
+       "fr": "Bohumín, Nový Bohumín, ŽD vrát.III",
+       "to": "Hlučín, autobusové nádraží",
+       "at": [
+        "14:13"
+       ],
+       "lay": 2,
+       "stops": [
+        "Bohumín, Nový Bohumín, ŽD vrát.III",
+        "Bohumín, Nový Bohumín, ŽD vrát.II",
+        "Bohumín, Nový Bohumín, ŽD",
+        "Bohumín, Nový Bohumín, autobusová stanice",
+        "Bohumín, Pudlov, drátovny",
+        "Bohumín, Pudlov, Jateční",
+        "Bohumín, Pudlov, Rybena",
+        "Šilheřovice, Ricka",
+        "Šilheřovice, SOU",
+        "Šilheřovice, obecní úřad",
+        "Šilheřovice, Fulneček",
+        "Markvartovice, rozcestí Štípky",
+        "Markvartovice, Hříbovec",
+        "Markvartovice, obecní úřad",
+        "Markvartovice, Wybranetz",
+        "Ludgeřovice, obecní úřad",
+        "Ludgeřovice, kostel",
+        "Hlučín, cihelna",
+        "Hlučín, pneuservis",
+        "Hlučín, U Kuchaře",
+        "Hlučín, autobusové nádraží"
+       ],
+       "rt": 45
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Hlučín – Markvartovice – Šilheřovice – Bohumín. Simplified: every 2 hours with one bus. 293 ŽD is the bus for the shift change at the ŽD works."
+  }
+ },
+ "unmodelled": {
+  "555": "Bohumín – Ostrava, Náměstí Republiky: on the Karvinsko page, with 558.",
+  "255 and 267": "no card of their own. 255 is the 252 bus running on from Kobeřice (card 252); the afternoon trips of 267 are 247 buses coming back (card 247).",
+  "140 (900140)": "the replacement buses of S11 and S12, with the Kravaře – Kouty shuttle: among the trains (S11 NAD, S12 NAD, NAD Kouty).",
+  "615, 620, 691, 692, 693": "on the Novojičínsko page. The 692 of 11:45 from Bílovec (licence 902692) runs on at Těškovice as the 12:05 of 263 without a change; that trip is a departure of 263 here.",
+  "Bruntál, nemocnice": "the 920 buses that turn at Bruntál stop there; 920 runs through here, and the stop is on the lines of the Bruntálsko page."
+ },
+ "network_state": [],
+ "owner_checks": [
+  "<b>290</b>, paints. In your save 24-1102, 24-1104 and 24-1111 have the ČSAD white and green paints and 24-1009 the white one with the green circle. The real ones are white with the red Transdev logo and white with the red circle, as on the card."
+ ],
+ "pak": {
+  "repo": "~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128",
+  "package": "VZ-ODIS-bus",
+  "packages": [
+   "VZ-ODIS-bus",
+   "VZ-DPOpava-bus",
+   "VZ-DPOpava-trolleybus",
+   "VZ-MHDHavirov-bus"
+  ],
+  "why": "Fleet desk (pak session simutrans-custom-czech-pak128-35), 21 Oct 2026: regional buses take VZ-ODIS-bus; Z-Group's white with the kraj logo is bila, Transdev Slezsko's Hlučínsko scheme is the red ring (bilacervenykruh) or the red Transdev logo (transdev); MDPO's buses take VZ-DPOpava-bus and its trolleybuses VZ-DPOpava-trolleybus (advertising wraps run in the plain livery, final). 22 Oct: the battery 32 Tr (314–323) take 32Tr_battery and the diesel-generator 26 Tr (305–306) 26TrDG, which can leave the wire (204's Vrchní street and Kylešovice škola).",
+  "types": {},
+  "paints": [],
+  "special": {},
+  "rules": [
+   [
+    "*",
+    "32 Tr battery",
+    "",
+    "VZ-DPOpava-32Tr-mdpobilocervena-32Tr_battery"
+   ],
+   [
+    "*",
+    "26 Tr diesel generator",
+    "",
+    "VZ-DPOpava-26Tr-mdpobilocervena-26TrDG"
+   ],
+   [
+    "*",
+    "26 Tr",
+    "",
+    "VZ-DPOpava-26Tr-mdpobilocervena-26Tr"
+   ],
+   [
+    "*",
+    "32 Tr",
+    "",
+    "VZ-DPOpava-32Tr-mdpobilocervena-32Tr"
+   ],
+   [
+    "*",
+    "36 Tr",
+    "",
+    "VZ-DPOpava-36Tr-mdpobilocervena-36Tr"
+   ],
+   [
+    "*",
+    "Citelis 12M",
+    "",
+    "VZ-DPOpava-Citelis_12M-mdpobilocervena-Citelis_12M"
+   ],
+   [
+    "*",
+    "Urbanway 10,5M",
+    "městské",
+    "VZ-DPOpava-Urbanway_10_5M-mdpobilocervena-Urbanway_10_5M"
+   ],
+   [
+    "*",
+    "Urbanway 12M",
+    "městské",
+    "VZ-DPOpava-Urbanway_12M-mdpobilocervena-Urbanway_12M"
+   ],
+   [
+    "*",
+    "SOR NSG 12",
+    "MDPO",
+    "VZ-DPOpava-SOR_NSG_12-mdpobilocervena-SOR_NSG_12"
+   ],
+   [
+    "*",
+    "SOR NS 12 electric",
+    "elektrobus",
+    "VZ-DPOpava-SOR_NS_12_electric-mdpobilagrafika-SOR_NS_12_electric"
+   ],
+   [
+    "*",
+    "SOR CNG 12",
+    "Transdev",
+    "VZ-ODIS-SOR_CNG_12-transdev-SOR_CNG_12"
+   ],
+   [
+    "*",
+    "SOR CNG 12",
+    "3ČSAD",
+    "VZ-ODIS-SOR_CNG_12-3csadbilozelena-SOR_CNG_12"
+   ],
+   [
+    "*",
+    "SOR CNG 12",
+    "bílá & logo dopravy",
+    "VZ-ODIS-SOR_CNG_12-bila-SOR_CNG_12"
+   ],
+   [
+    "*",
+    "SOR CNG 12",
+    "logo dopravy",
+    "~VZ-ODIS-SOR_CNG_12-bilazelenykruh-SOR_CNG_12"
+   ],
+   [
+    "*",
+    "SOR CNG 10,5",
+    "logo dopravy",
+    "VZ-ODIS-SOR_CNG_10_5-bila-SOR_CNG_10_5"
+   ],
+   [
+    "*",
+    "SOR BNG 10,5",
+    "",
+    "~VZ-MHDHavirov-SOR_BNG_10_5-havirovmodra-SOR_BNG_10_5"
+   ],
+   [
+    "*",
+    "Crossway LE LINE 12M",
+    "logo dopravy",
+    "VZ-ODIS-Crossway_LE_Line_12M_NP-bilacervenykruh-Crossway_LE_Line_12M_NP"
+   ],
+   [
+    "*",
+    "Citywide LE 13,7M",
+    "",
+    "VZ-ODIS-Citywide_LE_13_7M_CNG-bilacervenykruh-Citywide_LE_13_7M_CNG"
+   ],
+   [
+    "*",
+    "Citywide Suburban LE 12,6M",
+    "",
+    "VZ-ODIS-Citywide_Suburban_LE_12_6M_CNG-bila-Citywide_Suburban_LE_12_6M_CNG"
+   ],
+   [
+    "*",
+    "Citywide LE 12M",
+    "",
+    "VZ-ODIS-Citywide_LE_12M_CNG-bila-Citywide_LE_12M_CNG"
+   ],
+   [
+    "*",
+    "Lion",
+    "",
+    "VZ-ODIS-Lions_City_U_CNG-bila-Lions_City_U_CNG"
+   ]
+  ]
+ },
+ "other_sheets": {
+  "karvinsko": {
+   "lines": [
+    "555"
+   ],
+   "label": "Karvinsko · Orlovsko · Havířovsko",
+   "short": "Karvinsko page",
+   "why": "555"
+  },
+  "novojicinsko": {
+   "lines": [
+    "615",
+    "620",
+    "691",
+    "692",
+    "693"
+   ],
+   "label": "Novojičínsko",
+   "short": "Novojičínsko page",
+   "schedule": "../novojicinsko/data/derived/schedule.json",
+   "why": "615, 620 and 691–693"
+  },
+  "bruntalsko": {
+   "lines": [],
+   "label": "Bruntálsko",
+   "short": "Bruntálsko page",
+   "schedule": "../bruntalsko/data/derived/schedule.json"
+  },
+  "opava": {
+   "lines": [],
+   "label": "Opava",
+   "short": "Opava page",
+   "schedule": "../opava/data/derived/schedule.json"
+  }
+ },
+ "towns": [
+  "Bernartice n.Odrou",
+  "Bohumín",
+  "Bohuslavice",
+  "Bolatice",
+  "Branka u Opavy",
+  "Bratříkovice",
+  "Bravantice",
+  "Brumovice",
+  "Bruntál",
+  "Budišov n.Bud.",
+  "Budišovice",
+  "Bílov",
+  "Bílovec",
+  "Bílčice",
+  "Bítov",
+  "Bělkovice-Lašťany",
+  "Bělá",
+  "Březová",
+  "Chalupki",
+  "Chlebičov",
+  "Chuchelná",
+  "Chvalíkovice",
+  "Darkovice",
+  "Dobroslavice",
+  "Dolany",
+  "Dolní Benešov",
+  "Dolní Životice",
+  "Dvorce",
+  "Děhylov",
+  "Fulnek",
+  "Hať",
+  "Heřmanice u Oder",
+  "Heřmánky",
+  "Hladké Životice",
+  "Hlavnice",
+  "Hlubočec",
+  "Hlučín",
+  "Hněvošice",
+  "Holasovice",
+  "Horní Benešov",
+  "Horní Loděnice",
+  "Horní Životice",
+  "Hrabyně",
+  "Hradec n.Moravicí",
+  "Háj ve Slezsku",
+  "Jakartovice",
+  "Jakubčovice n.Odrou",
+  "Jeseník n.Odrou",
+  "Jezdkovice",
+  "Klimkovice",
+  "Kobeřice",
+  "Kozmice",
+  "Kravaře",
+  "Krnov",
+  "Kružberk",
+  "Kujavy",
+  "Kunín",
+  "Kyjovice",
+  "Lhotka u Litultovic",
+  "Lipina",
+  "Litultovice",
+  "Ludgeřovice",
+  "Malá Štáhle",
+  "Mankovice",
+  "Markvartovice",
+  "Melč",
+  "Mikolajice",
+  "Milotice n.Opavou",
+  "Mladecko",
+  "Mokré Lazce",
+  "Moravice",
+  "Moravský Beroun",
+  "Neplachovice",
+  "Nové Lublice",
+  "Nové Sedlice",
+  "Nový Jičín",
+  "Nowe Chalupki",
+  "Odry",
+  "Olbramice",
+  "Oldřišov",
+  "Olomouc",
+  "Opava",
+  "Ostrava",
+  "Otice",
+  "Petrov n.Des.",
+  "Pustá Polom",
+  "Píšť",
+  "Radkov",
+  "Raduň",
+  "Rapotín",
+  "Rohov",
+  "Rýmařov",
+  "Skřipov",
+  "Slatina",
+  "Slavkov",
+  "Služovice",
+  "Sobotín",
+  "Sosnová",
+  "Stará Ves",
+  "Staré Heřminovy",
+  "Staré Těchanovice",
+  "Strahovice",
+  "Stěbořice",
+  "Suchdol n.Odrou",
+  "Sudice",
+  "Svatoňovice",
+  "Svobodné Heřmanice",
+  "Tísek",
+  "Těškovice",
+  "Třebom",
+  "Uhlířov",
+  "Velká Polom",
+  "Velké Albrechtice",
+  "Velké Heraltice",
+  "Velké Hoštice",
+  "Vražné",
+  "Vrchy",
+  "Vršovice",
+  "Václavov",
+  "Vítkov",
+  "Větřkovice",
+  "Vřesina",
+  "Závada",
+  "Úvalno",
+  "Čermná ve Slezsku",
+  "Šenov u N.Jičína",
+  "Šilheřovice",
+  "Šternberk",
+  "Štáblovice",
+  "Štítina",
+  "Štěpánkovice",
+  "Šumperk"
+ ],
+ "towns_why": "the first part of every stop of the regional licences (new_sheet.py)",
+ "regular_not_diversion": {},
+ "area_home": {
+  "233": "vitkovsko",
+  "240": "vitkovsko",
+  "241": "vitkovsko",
+  "242": "vitkovsko",
+  "243": "vitkovsko",
+  "254": "opavsko",
+  "285": "hlucinsko",
+  "292": "hlucinsko"
+ },
+ "service_day_label_en": "Tuesday 15 Dec 2026",
+ "vehicles_from": {
+  "day": "2026-10-20",
+  "label": "Tuesday 20 Oct 2026",
+  "why": "ODIS live map poll of 20 Oct 2026 and the registers of 22 Oct, as on the source sheet (v11)"
+ },
+ "coverage_exceptions": {}
+}

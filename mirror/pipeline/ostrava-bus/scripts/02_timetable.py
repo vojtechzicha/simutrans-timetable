@@ -31,7 +31,7 @@ for code in codes:
     L = str(int(code[3:]))
     v = pick_version([x for x in vers if x['line'] == code], d)
     if not v: cls[L] = dict(cls='none', name=vers[0]['name'], why='no version valid on the day'); continue
-    tr = jdf_trips(jdf_tables(outer, v['inner']), d)
+    tr = jdf_trips(jdf_tables(outer, v['inner']), d, file_order=True)          # the published sheet's stop order (../ostrava/scripts/lib.py)
     deps = sorted(t['dep'] for t in tr)
     day_deps = [x for x in deps if 270 <= x < 1320]
     if any(780 <= x < 1140 for x in deps): c = 'peak'

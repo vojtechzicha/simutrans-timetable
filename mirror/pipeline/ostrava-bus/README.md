@@ -211,3 +211,36 @@ value and no bus changed.
   sheet: `run.py`, copy `odis.json` and `hubs.json` from `../_snapshots/2026-10-25/derived/ostrava-bus/` into `data/derived/`,
   then `PYTHONHASHSEED=4 python 04_roster.py && python 06_render.py`. Lasting fix (shared lib, not done): iterate a sorted list
   in `slot_need`.
+
+## 15 Dec 2026 state (per-kraj page "Ostrava: buses", 12 Dec 2026, redone 22 Dec 2026)
+
+The published sheet (30 Sep 2026) is not re-run. `scripts/new_state_2026_12_15.py` reads the CIS JŘ export of 11 Dec
+(`../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip`, every DPO line has a version valid 13 Dec 2026 – 3 Jul 2027) into
+`data/derived/2026-12-15/` and writes `states/2026-12-15.json`: the cards with something to type (`cards`, each with its `chg` text and
+the machine-readable `chk` lines) and what differs between card and game without being on the list (`keep`, with reasons).
+Order: new_state → ../kraj/ostrava_stops.py → ../kraj/ostrava_bus_spec.py → `kraj/build.py ostrava-bus` → `kraj/ostrava_bus_check.py`
+(`check.py` skips adapter cards). Evidence: `method-check-2026-12-12.md`.
+- **The change list is written against the save** (export of 22 Dec 2026), not against the cards: the owner typed many lines before the
+  sheet's changes of 20–22 Oct and built them on older game lines. Rule: the game stays unless nobody can board, the line cannot run its
+  slots with its buses, its slots miss the 15 Dec trips by 2 min or more where the right value is known, or a stop is wrong. 21 cards: 28, 33, 34, 45,
+  67, 99 from the 13 Dec timetable, 62 (not in the save), the rest mistakes in the game (27, 32, 37, 40, 44, 46, 47, 48, 49, 56, 57, 64, 68, 76).
+  What stays different (values, stops no trip of that direction makes, bus numbers) is under To check; the convoy names in the save carry the bus numbers.
+- **46A** leaves Krásné Pole at the timetable's :21 / :51 and Polanka at :14 / :44 (review of 22 Dec): the 22 Oct override (:16 / :12, away from 44) is dropped,
+  the real 44 and 46 bunch there too. **68A** leaves Ricka a minute earlier than the card (18, 41, 61) for a 2-min turn at Křižíkova.
+- **62** is one round of three timed entries every 480 (14:10, 15:02 out, 12:54 back) with one bus.
+- **Text only:** 52, 78 and 83 had September facts; state kind "text" corrects them and the card keeps the ticked card's hash, so the mark stays built.
+- **Buses that change line stay separate lines** (owner's rule of 18 Dec: a switching join only where it saves a bus and stays plain). The 12 Dec
+  draft had joined 21 + 81, 22 + 30, 32 + 33, 76 + 64 and 49A + 54; all five are undone. `scripts/switching_2026_12.py` keeps the evidence.
+- Buses: the 30 Sep roster plus 7758 on 33, 5016 on 34B, 5304 on 99 (free on every card; line history; 5016 and 5304 seen on the lines on 22 Dec).
+- 83 stays every 120 as built: from 13 Dec it runs on no every-workday pattern (Mon; Tue, Thu, Fri, Sun; Sat; never Wed).
+- Coach 000273 (EASTTRANS, Charkov – Pardubice, every day): its Czech part Ostrava-Svinov – Olomouc – Brno – Praha – Mladá Boleslav – Hradec Králové – Pardubice,
+  every 480, 3 coaches. The last three stops were closed until 14 Dec 2026; their minutes come from the older of the two versions in force.
+- **Same-minute stops:** the shared reader (`../ostrava/scripts/lib.py` `jdf_trips`) sorts a trip's stops by time only, so on even (return) trips two stops
+  with one minute come out in the wrong order. `trips_of` in the state script puts them right; since the evening of 22 Dec the
+  shared reader does it too, and `02_timetable.py` / `07_odis.py` ask for the old order (`file_order=True`), so the 30 Sep sheet still rebuilds.
+- The export names Svinov, PZ Dubí "Vítkovice, PZ Rudná" on 44 and 79 (the September export and DPO's own timetable have PZ Dubí); fixed in the state script.
+- Vítkovice, Hobbymarket is the old PZ Rudná terminus: DPO's live positions of 30 Sep and 22 Dec are the same place (49.8058, 18.281); the new PZ Rudná is
+  at 49.8087, 18.2795.
+- Rebuilding the 30 Sep sheet: `run.py`, then keep the published `data/derived/hubs.json` (the snapshot copy of 25 Oct is older than the
+  published one: the sad B. Němcové section reads the Opavsko sheet as it is now). Checked again on 22 Dec with `PYTHONHASHSEED=4`
+  and the published `odis.json` and `hubs.json`: byte-identical. `06_render.py` reads live polls only up to the vehicle day (the 22 Dec poll had moved a seat count).

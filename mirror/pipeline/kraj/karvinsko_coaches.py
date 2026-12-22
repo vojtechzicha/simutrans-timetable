@@ -11,7 +11,10 @@ The game line runs between the coach's first and last stop in Czechia (customs p
 a coach is in when it has more than one Czech stop). Both ends are timed at the real departure, every 480 (the longest interval; a coach
 runs once or twice a day, so two of the three slots a day have no real coach: the bend the owner allowed for sparse lines, 20 Oct 2026);
 the coach waits only at its ends. Two trips a day the same way (316: Wien - Brno twice, Ostrava once) are typed as Also at only where both
-reach the same Czech end. Buses: none recorded; the coordinator picks them."""
+reach the same Czech end. Vehicles: hko_buses.COACHES; only 870107 has a card
+on the page (adapters/karvinsko.py), the others are the list "Coaches: to come" of karvinsko_spec.py, from the fields of this file.
+22 Dec 2026: the card names the days each direction runs (28 days from 14 Dec 2026), 870107 runs every 180 (FORM: the real coaches leave Brno at
+10:10, 12:40 and 15:42, gaps of 150 and 182 minutes, so three hours is the plain interval near them, and two coaches do it), and 910145 is left out: its timetable ended on 12 Dec 2026."""
 import collections, csv, datetime as dt, io, json, math, os, re, sys, zipfile, html
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE)
 E = lambda s: html.escape(str(s), quote=True)
@@ -87,10 +90,18 @@ def czech(s, line):
 def nice(s):
     s = re.sub(r',(?=\S)', ', ', s.replace(',,', ','))
     for a, b_ in (('ÚAN', 'ÚAN'), ('aut.nádr.', 'autobusové nádraží'), ('hl.nádr.', 'hlavní nádraží'), ('Mor.Ostrava', 'Moravská Ostrava'), ('n.Vlt.', 'nad Vltavou'),
-                  ('žel.st.', 'železniční stanice'), ('aut.nád', 'autobusové nádraží'), ('tř.', 'třída '), ('nám.', 'náměstí')):
+                  ('žel.st.', 'železniční stanice'), ('aut.nád', 'autobusové nádraží'), ('tř.hotel', 'třída, hotel'), ('tř.', 'třída '), ('nám.', 'náměstí'), ('Fakultní nem.', 'Fakultní nemocnice')):
         s = s.replace(a, b_)
     return re.sub(r'\s+', ' ', s).strip()
 OUT = {}; REPORT = []
+SCAN = [dt.date(2026, 12, 14) + dt.timedelta(k) for k in range(28)]; WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+FORM = {'870107': dict(every=180, deps={0: [760], 1: [910]}, note='The real coaches leave Brno at 10:10 (to Olomouc), 12:40 and 15:42 and Ostrava at 7:15, 8:20 and 15:10 (to Prostějov) on workdays; here every three hours, at the minutes of the 12:40 and the 15:10.')}
+def days_of(lic, k, line):
+    """the weekdays a direction (parity of the trip numbers) runs on, as text"""
+    n = collections.Counter(d.weekday() for d in SCAN if any(t['sp'] % 2 == k and len([x for x in t['raw'] if czech(x[0], line)]) >= 2 for t in trips(lic, d)[1]))
+    if lic in FORM: return 'workdays (and Sundays at other times)'
+    on = [w for w in range(7) if n[w] >= 2]                # 2 of 4 weeks: the Christmas holidays may take a day or two
+    return 'every day' if len(on) == 7 else 'workdays' if on == [0, 1, 2, 3, 4] else ' and '.join([', '.join(WD[w] for w in on[:-1]), WD[on[-1]]]) if len(on) > 1 else WD[on[0]] if on else 'some days'
 DAYS = [dt.date(2026, 12, 15)] + [dt.date(2026, 12, 15) + dt.timedelta(k) for k in (1, 2, 3, 4, 5, 6)]
 for line in COACH:
     lic = line['lic'][0]
@@ -105,7 +116,7 @@ for line in COACH:
             elif dirs[k][0] == day: dirs[k][2].append(t)
         if len(dirs) == 2 and all(dirs[k][0] for k in dirs): break
     if not dirs:
-        REPORT.append((lic, line['name'], 'no trip with two Czech stops on 15-21 Dec 2026')); continue
+        REPORT.append((lic, line['name'], 'its timetable ended on 12 Dec 2026 and the export has no new one' if not version(lic, DAYS[0]) else 'no trip with two Czech stops')); continue
     # all trips of the day of each direction, Czech part
     legs = []
     for k, (day, cz, _) in sorted(dirs.items()):
@@ -122,7 +133,11 @@ for line in COACH:
     a, z = legs
     if a['fr'] != z['to'] or a['to'] != z['fr']:
         REPORT.append((lic, line['name'], 'the two directions have different Czech ends: %s -> %s, %s -> %s' % (a['fr'], a['to'], z['fr'], z['to'])))
-    P = 480; lay = 15
+    P = FORM.get(lic, {}).get('every', 480); lay = 12 if lic in FORM else 15
+    kk = sorted(dirs)
+    if lic in FORM:
+        for g, k in ((a, kk[0]), (z, kk[1])): g['real'] = g['deps']; g['deps'] = FORM[lic]['deps'][k]
+    a['on'], z['on'] = days_of(lic, kk[0], line), days_of(lic, kk[1], line)
     def typed(deps): return sorted({(d - 61) % P for d in deps})
     # need: follow one coach round its slots (every 480): from a's slot to z's first slot after arrival + lay, back to a's
     def nxt(t, slots):
@@ -141,22 +156,23 @@ for line in COACH:
     need = coaches
     rows_ = ''
     for g, s in ((a, s_a), (z, s_z)):
-        cell = lambda x: f'<span class="sv">{x}</span><small class="real">{" · ".join(hm((x + 61 + k * P) % 1440) for k in range(3))}</small>'
-        fit = (f'{len(g["deps"])} real coach{"es" if len(g["deps"]) > 1 else ""} a day ({", ".join(hm(d) for d in g["deps"])}'
-               + ('' if g['day'] == DAYS[0] else f', on {g["day"].strftime("%a %-d %b")}: none on Tuesday') + f'); {g["rt"]} min to {E(g["to"])}')
+        cell = lambda x: f'<span class="sv">{x}</span><small class="real">{" · ".join(hm(t) for t in sorted((x + 61 + k * P) % 1440 for k in range(1440 // P)))}</small>'
+        fit = f'real: {", ".join(hm(d) for d in g.get("real", g["deps"]))}, {g["on"]}; {g["rt"]} min to {E(g["to"])}'
         rows_ += (f'<tr><td>{E(g["fr"])} <span class="arr">→ {E(g["to"])}</span></td><td class="n sv">{P}</td><td class="n">{cell(s[0])}</td>'
                   f'<td>{" ".join(cell(x) for x in s[1:]) or "–"}</td><td class="fit">{fit}</td></tr>')
     st = a['stops'] + z['stops'][1:-1] if z['stops'][0] == a['stops'][-1] else a['stops'] + z['stops']
     li = ''.join(f'<li>{"<b>" + E(x) + "</b>" if x in (a["fr"], z["fr"]) and (i in (0, len(a["stops"]) - 1)) else E(x)}</li>' for i, x in enumerate(st))
-    other = [o for g in legs for o in g['other']]
-    body = (f'<p class="lnote"><b>1 Simutrans line:</b> {E(line["name"])}, the part in Czechia: {E(a["fr"])} – {E(a["to"])}, every 480, {need} coach{"es" if need > 1 else ""}. '
-            'The real coach runs once a day each way (see the rows); the other two slots of each 8 hours have no real coach. Customs points are not stops.</p>'
+    other = [] if lic in FORM else [o for g in legs for o in g['other']]
+    run = f'Runs {a["on"]}.' if a['on'] == z['on'] else f'From {a["fr"]} {a["on"]}, from {z["fr"]} {z["on"]}.'
+    # the game repeats the timetable: how many of the departures a day are the real coach's
+    rest = FORM[lic]['note'] if lic in FORM else ('The game runs it every eight hours; one departure in three is the real coach.' if len(a['deps']) == 1 else 'The game runs it every eight hours; two departures in six are the real coaches.')
+    body = (f'<p class="lnote"><b>1 Simutrans line:</b> every {P}, {need} coach{"es" if need > 1 else ""}. {E(line["name"])}: the part in Czechia. {E(run)} {E(rest)}</p>'
             + (f'<p class="lnote">Not this variant: {", ".join(E(" – ".join(nice(s) for s, _, _ in (o[0], o[-1]))) for o in other)} (other Czech ends).</p>' if other else '')
-            + f'<div class="sched"><h4>Simutrans line {E(line["no"])} · every 480 min · {need} coach{"es" if need > 1 else ""}</h4><div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{rows_}</tbody></table></div>'
-            + f'<div class="stops"><h5>Stops to build, in order ({len(st)}) · bold = timed</h5><ol>{li}</ol><p>Then {E(a["fr"])} again, stop 1.</p></div></div>'
-            + f'<p class="brsub">Coaches on {E(line["no"])} · {need} needed</p><ul class="vs">' + ('<li class="v added"><div class="num">to come</div><div class="vt">no record of this coach yet; the coordinator picks it (' + E(line['op']) + ')</div></li>') * need + '</ul>')
+            + f'<div class="sched"><h4>Simutrans line {E(line["no"])} · every {P} min · {need} coach{"es" if need > 1 else ""}</h4><div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{rows_}</tbody></table></div>'
+            + f'<div class="stops"><h5>Stops to build, in order ({len(st)}) · bold = timed</h5><ol>{li}</ol><p>Then {E(a["fr"])} again, stop 1.</p></div></div>')
     OUT[lic] = dict(label=line['no'], title=f'{a["fr"]} – {a["to"]}', sub=f'{line["op"]} · licence {lic} · {line["name"]}', need=need, body=body,
-                    ends=[a['fr'], a['to']], deps=[a['deps'], z['deps']], days=[str(a['day']), str(z['day'])], typed=[s_a, s_z])
+                    ends=[a['fr'], a['to']], deps=[a['deps'], z['deps']], days=[a['on'], z['on']], every=P, typed=[s_a, s_z], stops=[a['stops'], z['stops']],
+                    op=line['op'], route=line['name'], real=[a.get('real', a['deps']), z.get('real', z['deps'])], rt=[a['rt'], z['rt']])
     print(lic, line['no'], a['fr'], '->', a['to'], [hm(x) for x in a['deps']], a['day'], '|', z['fr'], '->', z['to'], [hm(x) for x in z['deps']], z['day'], '| need', need, '| stops', len(st))
 json.dump(OUT, open(os.path.join(HERE, 'data', 'karvinsko_coaches.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 json.dump(REPORT, open(os.path.join(HERE, 'data', 'karvinsko_coaches_left.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

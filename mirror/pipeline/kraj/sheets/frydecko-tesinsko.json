@@ -4,12 +4,17 @@
  "output": "Frýdecko · Těšínsko.html",
  "title": "Frýdecko · Těšínsko",
  "eyebrow": "Moravskoslezský kraj · okresy Frýdek-Místek and Karviná (Těšínsko) · timetable of Tuesday 15 Dec 2026",
- "lede": "The regional buses of Frýdecko-Místecko, Frýdlantsko, Jablunkovsko–Třinecko and Českotěšínsko, the town buses of Český Těšín and the trains of the area. Buses: timetable of Tuesday 15 Dec 2026, vehicles as seen on Tuesday 20 Oct 2026; trains: 11–15 Jan 2027.",
- "stats": [],
+ "lede": "The regional buses of Frýdecko-Místecko, Frýdlantsko, Jablunkovsko, Třinecko and Českotěšínsko, the town buses of Český Těšín and the trains of the area. Buses: timetable of Tuesday 15 Dec 2026, vehicles as seen on 22 Dec and 20 Oct 2026; trains: 11–15 Jan 2027.",
+ "stats": [
+  [
+   "130",
+   "buses needed"
+  ]
+ ],
  "how": [
-  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
-  "<b>Stops.</b> Each Simutrans line lists its stops in the order to type them, both ways: the route its own typed minutes run. Other routes of the same trips are named under the list with their times. Bold = a timed entry.",
-  "<b>Buses.</b> As seen on the ODIS live map on Tuesday 20 Oct 2026 (no newer poll), each kept on its line where it ran the same trip; “designed” buses are chosen from the operator’s fleet."
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the departure minus 61 (mod the interval); the time itself is under it.",
+  "<b>Stops.</b> Each Simutrans line lists its stops in the order to type them, there and back. Bold = a timed entry.",
+  "<b>Buses.</b> Green: seen on the line on the ODIS live map, on 22 Dec 2026 or on 20 Oct 2026. The others are free buses of the same operator, or extra ones it does not have."
  ],
  "groups": [
   {
@@ -20,19 +25,38 @@
    "cards": [
     [
      "%frydecko-tesinsko",
-     "l-721"
+     "l-721",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 40 min and every 60 min."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-722"
+     "l-722",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 40 min."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-723"
+     "l-723",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 60 min."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-724"
+     "l-724",
+     {
+      "simplified": "Simplified: the line runs every 80 min all day, the real one has gaps."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-725",
+     {
+      "simplified": ""
+     }
     ]
    ]
   },
@@ -44,216 +68,402 @@
    "cards": [
     [
      "%frydecko-tesinsko",
-     "l-340"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-341"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-342"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-343"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-344"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-345"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-346"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-347"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-348"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-349"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-351"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-354"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-357"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-358"
-    ],
-    [
-     "%frydecko-tesinsko",
-     "l-365",
+     "l-340",
      {
-      "home": "odis-regional-havirovsko-karvinsko-orlovsko"
+      "simplified": ""
      }
     ],
     [
      "%frydecko-tesinsko",
-     "l-371",
+     "l-341",
      {
-      "home": "odis-novojicinsko-bilovecko"
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 90 min."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-342",
+     {
+      "simplified": ""
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-343",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 60 min."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-344",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here 344 runs every 60 min."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-345",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 80 min."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-346",
+     {
+      "simplified": ""
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-347",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 60 min."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-348",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 60 min."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-351",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here 351 runs every 60 min."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-352",
+     {
+      "simplified": ""
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-354",
+     {
+      "simplified": ""
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-355",
+     {
+      "simplified": ""
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-357",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here 357 Raškovice runs every 120 min."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-358",
+     {
+      "simplified": ""
      }
     ],
     [
      "%frydecko-tesinsko",
      "l383",
      {
-      "from": "ostrava-bus-vypravenost",
-      "keep_hash": true
+      "simplified": "Simplified: 383 runs every 80 min all day, the real one has gaps."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-385",
+     {
+      "simplified": ""
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-386",
+     {
+      "simplified": ""
      }
     ],
     [
      "%frydecko-tesinsko",
      "l387",
      {
-      "from": "ostrava-bus-vypravenost",
-      "keep_hash": true
+      "simplified": ""
      }
     ],
     [
      "%frydecko-tesinsko",
-     "l-662",
+     "l-730",
      {
-      "home": "odis-novojicinsko-bilovecko"
+      "simplified": ""
      }
     ],
     [
      "%frydecko-tesinsko",
-     "l-731"
+     "l-731",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-732"
+     "l-732",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 30 min."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-733"
+     "l-733",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 60 min."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-734"
+     "l-734",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 120 min."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-735"
+     "l-735",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here 735 runs every 60 min."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-736"
+     "l-736",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 60 min."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-738"
+     "l-738",
+     {
+      "simplified": "Simplified: 738 runs every 30 min all day, the real one has gaps."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-739"
+     "l-739",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-743"
+     "l-740",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-745"
+     "l-741",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-747"
+     "l-743",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-750"
+     "l-745",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-754"
+     "l-747",
+     {
+      "simplified": "Simplified: the line runs every 60 min all day, the real one has gaps."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-764"
+     "l-748",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-766"
+     "l-750",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here 750 runs every 60 min."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-768"
+     "l-751",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-769"
+     "l-752",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-770"
+     "l-754",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-771"
+     "l-763",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-772"
+     "l-764",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-773"
+     "l-766",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-781"
+     "l-768",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-782"
+     "l-769",
+     {
+      "simplified": "Simplified: the line runs every 60 min all day, the real one has gaps."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-783"
+     "l-770",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 60 min."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-784"
+     "l-771",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here 771 runs every 60 min."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-786"
+     "l-772",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-787"
+     "l-773",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-788"
+     "l-776",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-980"
+     "l-781",
+     {
+      "simplified": "Simplified: 781 runs every 60 min all day, the real one has gaps."
+     }
     ],
     [
      "%frydecko-tesinsko",
-     "l-985"
+     "l-782",
+     {
+      "simplified": ""
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-783",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here 783, 783 Návsí, 783 Písečná and 783 Jablunkov run every 60 min."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-784",
+     {
+      "simplified": ""
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-786",
+     {
+      "simplified": ""
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-787",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 60 min."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-788",
+     {
+      "simplified": ""
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-980",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 30 min."
+     }
+    ],
+    [
+     "%frydecko-tesinsko",
+     "l-985",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 90 min and every 120 min."
+     }
     ]
    ]
   },
@@ -264,68 +474,74 @@
    "mode": "rail",
    "cards": [
     [
-     "trains-odis",
-     "o-s1"
+     "@frydecko-tesinsko_rail",
+     "o-s7",
+     {}
     ],
     [
-     "trains-odis",
-     "o-s2"
+     "@frydecko-tesinsko_rail",
+     "o-s7o",
+     {}
     ],
     [
-     "trains-odis",
-     "o-s5"
+     "@frydecko-tesinsko_rail",
+     "o-s2",
+     {}
     ],
     [
-     "trains-odis",
-     "o-s6"
+     "@frydecko-tesinsko_rail",
+     "o-s6",
+     {}
     ],
     [
-     "trains-odis",
-     "o-s6v"
+     "@frydecko-tesinsko_rail",
+     "o-s6v",
+     {}
     ],
     [
-     "trains-odis",
-     "o-s6f"
-    ],
-    [
-     "trains-odis",
-     "o-s7"
+     "@frydecko-tesinsko_rail",
+     "o-s5",
+     {}
     ]
    ]
   }
  ],
  "sections": [
   {
-   "id": "tocheck",
-   "nav": "To check",
+   "id": "chg",
+   "nav": "In the game",
    "place": "top",
-   "html": "<h2 id=\"tocheck\">To check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>770</b>: every 180 with two exact slots each way (station 13:45, 14:51; Paseky 13:30, 15:05), the real afternoon rate, two buses. <i>Slower option:</i> one bus every 120 (station 13:45, Paseky 15:05): one bus fewer, half the real afternoon rate.</li><li><b>722</b>: every 180 with five slots (13:22, 14:01, 14:25, 14:55, 15:15), exact, two buses. <i>Slower option:</i> every 40, one bus (one fewer); two of its three slots in 13:20–15:20 have no real trip.</li><li><b>346 Paseky</b>: the loop runs both ways: 346 every 90 one way, 346 Paseky every 480 the other way (13:50, 15:24), two buses. <i>Slower option:</i> one bus every 90 for both, as until 12 Dec; 13:50 and 15:24 then run the wrong way round, and křižovatka and Paseky lose their line.</li><li><b>786</b>: the one afternoon round, Jablunkov 13:38 → Třinec and Třinec 14:33 → Jablunkov, on the real minutes: two buses. <i>Slower option:</i> one bus, Třinec 14:38 (5 min late) instead of 14:33.</li><li><b>980</b>: every 30 as before (Ostrava :23 / :53, Rožnov :05 / :35), seven buses; approximate out of Ostrava: the 13:53 slot stands for the real 13:40 (13 min off). <i>Slower option:</i> every 120 with four slots each way (Ostrava 13:40, 14:23, 14:53, 15:23; Rožnov every 30), also seven buses: it passes the method check but adds a :40 departure to every odd hour and takes 8 typed values instead of 2.</li><li><b>985</b>: the Frenštát short trips are the afternoon burst as the buses ran it: 985 every 480 and 985B out only (empty return). <i>Slower option:</i> one two-way line every 90 (two buses), the burst trips off the pattern.</li></ul>"
+   "html": "<h2 id=\"chg\">In the game</h2><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l383\"><a href=\"#l383\">383</a>: the game’s line 800383 has no times and no buses: build this card.</li><li id=\"chg-l387\"><a href=\"#l387\">387</a>: the game’s line 800387 has no times and one bus: build this card.</li><li id=\"chg-t-o-s7\"><a href=\"#t-o-s7\">S7 + S21</a>: In your save: Os322/1 [S7] Frýdek-Místek - Cieszyn (1 train). To type: entry 1, Frýdek-Místek (towards Český Těšín): every 120, offset 11 → every 60, offset 9; entry 9, Český Těšín (towards Cieszyn): set every 60, offset 51; entry 10, Cieszyn (towards Český Těšín): every 120, offset 67 → every 60, offset 5; entry 11, Český Těšín (towards Frýdek-Místek): every 120, offset 80 → every 60, offset 13; entry 15, Hnojník (towards Frýdek-Místek): track 2 → 1; delete Os322/2 [S7] Frýdek-Místek – Český Těšín: this line takes its hours; trains 1 → 2, both one 814: your double 814 split in two, or one of its halves and the 814 of Os322/2.</li><li id=\"chg-t-o-s7o\"><a href=\"#t-o-s7o\">S7 Ostrava</a>: In your save: Os320/1 [S2] Mosty u/J - Ostrava-Svinov (2 trains). To type (entry numbers as they are before any change): remove entries 1–10 (Mosty u Jablunkova, Bocanovice, Návsí, Hrádek, Bystřice, Vendryně, Třinec centrum, Třinec, Třinec-Konská, Ropice zastávka); remove entries 29–38 (Český Těšín, Ropice zastávka, Třinec-Konská, Třinec, Třinec centrum, Vendryně, Bystřice, Hrádek, Návsí, Bocanovice); entry 11, Český Těšín (towards Ostrava-Svinov): offset 46 → 48, stop type Regular → Terminal, track 2 → 5; entry 17, Bohumín (towards Ostrava-Svinov): track 2 → 4; entry 20, Ostrava-Svinov (towards Český Těšín): offset 32 → 24; trains 2 → 3, one more CityElefant (new).</li><li id=\"chg-t-o-s2\"><a href=\"#t-o-s2\">S2</a>: In your save: Sp321/1 [R61] Návsí - Opava východ (2 trains). To type: the round, in order: Opava východ (track 3, Terminal, every 120, offset 43, Leave up to 30) – Opava-Komárov (track 4 at 5779,2316) – Štítina (track 2) – Mokré Lazce (track 1) – Lhota u Opavy (track 1) – Háj ve Slezsku (track 2) – Jilešovice (track 1) – Děhylov (track 2) – Ostrava-Třebovice (track 1) – Ostrava-Svinov (track 3 at 5999,2481, every 120, offset 80, Leave up to 30) – Ostrava hl. n. (track 3f) – Ostrava-Stodolní (track 1) – Ostrava střed (track 1 at 6100,2465) – Ostrava-Kunčice (track 1) – Havířov (track 1 at 6256,2541) – Havířov střed (track 2) – Havířov-Suchá (track 2) – Horní Suchá (track 2) – Albrechtice u Českého Těšína (track 1 at 6401,2548) – Český Těšín (track 1 at 6528,2619, every 120, offset 13, Leave up to 30) – Ropice zastávka (track 2) – Třinec-Konská (track 1) – Třinec (track 1) – Třinec centrum (track 1) – Vendryně (track 1) – Bystřice (track 1) – Hrádek (track 1) – Návsí (track 1 at 6653,2838) – Bocanovice (track 1) – Mosty u Jablunkova (track 2) – Mosty u Jablunkova zastávka (track 1, All off) – Mosty u Jablunkova (track 1, All off, every 120, offset 60, Leave up to 30) – Mosty u Jablunkova zastávka (track 1, every 120, offset 64, Leave up to 30) – Mosty u Jablunkova (track 4) – Bocanovice (track 2) – Návsí (track 5) – Hrádek (track 2) – Bystřice (track 3 at 6627,2783, every 120, offset 86, Leave up to 30) – Vendryně (track 2) – Třinec centrum (track 2) – Třinec (track 2) – Třinec-Konská (track 2) – Ropice zastávka (track 1) – Český Těšín (track 2, every 120, offset 106, Leave up to 30) – Albrechtice u Českého Těšína (track 2) – Horní Suchá (track 1) – Havířov-Suchá (track 1) – Havířov střed (track 1) – Havířov (track 2 at 6257,2540) – Ostrava-Kunčice (track 2) – Ostrava střed (track 3) – Ostrava-Stodolní (track 2) – Ostrava hl. n. (track 1f) – Ostrava-Svinov (track 3 at 5999,2481, every 120, offset 43, Leave up to 30) – Ostrava-Třebovice (track 1) – Děhylov (track 2) – Jilešovice (track 1) – Háj ve Slezsku (track 2) – Lhota u Opavy (track 1) – Mokré Lazce (track 1) – Štítina (track 2) – Opava-Komárov (track 4 at 5779,2316) – Opava východ (track 3, Terminal, every 120, offset 103, Leave up to 30) – Opava-Komárov (track 4 at 5779,2316) – Štítina (track 2) – Mokré Lazce (track 1) – Lhota u Opavy (track 1) – Háj ve Slezsku (track 2) – Jilešovice (track 1) – Děhylov (track 2) – Ostrava-Třebovice (track 1) – Ostrava-Svinov (track 3 at 5999,2481, every 120, offset 20, Leave up to 30) – Ostrava hl. n. (track 3f) – Ostrava-Stodolní (track 1) – Ostrava střed (track 1 at 6100,2465) – Ostrava-Kunčice (track 1) – Havířov (track 1 at 6256,2541) – Havířov střed (track 2) – Havířov-Suchá (track 2) – Horní Suchá (track 2) – Albrechtice u Českého Těšína (track 1 at 6401,2548) – Český Těšín (track 1 at 6528,2619, every 120, offset 73, Leave up to 30) – Ropice zastávka (track 2) – Třinec-Konská (track 1) – Třinec (track 1) – Třinec centrum (track 1) – Vendryně (track 1) – Bystřice (track 1) – Hrádek (track 1) – Návsí (track 1 at 6653,2838) – Bocanovice (track 1) – Mosty u Jablunkova (track 4, Terminal, every 120, offset 6, Leave up to 30) – Bocanovice (track 2) – Návsí (track 5) – Hrádek (track 2) – Bystřice (track 3 at 6627,2783, every 120, offset 26, Leave up to 30) – Vendryně (track 2) – Třinec centrum (track 2) – Třinec (track 2) – Třinec-Konská (track 2) – Ropice zastávka (track 1) – Český Těšín (track 2, every 120, offset 46, Leave up to 30) – Albrechtice u Českého Těšína (track 2) – Horní Suchá (track 1) – Havířov-Suchá (track 1) – Havířov střed (track 1) – Havířov (track 2 at 6257,2540) – Ostrava-Kunčice (track 2) – Ostrava střed (track 3) – Ostrava-Stodolní (track 2) – Ostrava hl. n. (track 1f) – Ostrava-Svinov (track 3 at 5999,2481, every 120, offset 103, Leave up to 30) – Ostrava-Třebovice (track 1) – Děhylov (track 2) – Jilešovice (track 1) – Háj ve Slezsku (track 2) – Lhota u Opavy (track 1) – Mokré Lazce (track 1) – Štítina (track 2) – Opava-Komárov (track 4 at 5779,2316); and again; delete Os320/2 [S2]: its turn at Mosty u Jablunkova zastávka is on this line now; trains 2 → 5, all CityElefant: the two here, the two from Os320/2 and one new.</li><li id=\"chg-t-o-s6\"><a href=\"#t-o-s6\">S6</a>: In your save: Os323/1 [S6] Ostrava hl.n. - Frýdlant n/O (3 trains). To type: entry 1, Ostrava hl. n. (towards Frýdlant nad Ostravicí): offset 25 → 23; entry 5, Ostrava-Kunčice (towards Frýdlant nad Ostravicí): offset 9 → 8; entry 15, Frýdek-Místek (towards Ostrava hl. n.): offset 1 → 6; entry 19, Ostrava-Kunčice (towards Ostrava hl. n.): offset 20 → 0; trains 3 → 5, two more 750.7 push-pull sets (new).</li><li id=\"chg-t-o-s6v\"><a href=\"#t-o-s6v\">S6 branches</a>: In your save: Os323/2 [S6] Frýdlant n/O - Valašské Meziříčí (2 trains). To type (entry numbers as they are before any change): after entry 16 (Čeladná) add: Frýdlant nad Ostravicí (track 4, Terminal, every 60, offset 51) – Čeladná (track 1) – Kunčice pod Ondřejníkem (track 1) – Frenštát pod Radhoštěm (track 2) – Frenštát pod Radhoštěm město (track 1, Terminal, every 60, offset 38) – Frenštát pod Radhoštěm (track 1, every 60, offset 55) – Kunčice pod Ondřejníkem (track 2) – Čeladná (track 1); entry 1, Frýdlant nad Ostravicí (towards Valašské Meziříčí): offset 20 → 21; entry 4, Frenštát pod Radhoštěm (towards Valašské Meziříčí): track 1 → 2; entry 6, Veřovice (towards Valašské Meziříčí): offset 0 → 59, track 3 → 4; entry 9, Valašské Meziříčí (towards Frýdlant nad Ostravicí): offset 38 → 37; entry 14, Frenštát pod Radhoštěm (towards Frýdlant nad Ostravicí): set every 60, offset 25; delete Os323/3 [S6] Frýdlant n/O – Frenštát p/R město: this line runs its trains; trains 2 → 4: the 842 with trailer and the 814 from Os323/3.</li><li id=\"chg-t-o-s5\"><a href=\"#t-o-s5\">S5</a>: In your save: Os323/4 [S5] Frýdlant n/O - Ostravice (1 train). To type: entry 1, Frýdlant nad Ostravicí (towards Ostravice): offset 8 → 18; trains: 1, but one 814 instead of two coupled ones.</li></ul>"
   },
   {
-   "id": "chg",
-   "nav": "Changes",
-   "place": "top",
-   "html": "<h2 id=\"chg\">Changes from the sheet of 25 Oct 2026</h2><p class=\"sub\">The register has none of these lines in the game. If you built from the earlier sheet, this is what to type: old → new values per entry, and buses.</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l-340\"><a href=\"#l-340\">340</a><ul><li><b>340</b>: Mor.Ostrava, Náměstí Republiky: every 480, Offset 311 → every 480, Offset 314</li></ul></li><li id=\"chg-l-343\"><a href=\"#l-343\">343</a><ul><li><b>343</b>: stops in: rozcestí; stops out: rozcestí Frýdlant</li><li><b>343 Podolánky</b>: Frýdlant n.Ost., železniční stanice: every 480, Offset 359 → every 480, Offset 199; Podolánky, Plucnarka: every 480, Offset 394 → every 480, Offset 234; stops in: rozcestí; stops out: rozcestí Frýdlant</li></ul></li><li id=\"chg-l-345\"><a href=\"#l-345\">345</a><ul><li><b>345 Hutě</b>: no longer a line of its own; delete it in the game</li></ul></li><li id=\"chg-l-346\"><a href=\"#l-346\">346</a><ul><li><b>346</b>: Frýdlant n.Ost., železniční stanice: every 90, Offset 53, Also at 81 → every 90, Offset 81; stops in: rozcestí; stops out: Žáček</li><li><b>346 Paseky</b>: a line to build, 1 bus: Frýdlant n.Ost., železniční stanice every 480, Offset 289, Also at 383</li></ul></li><li id=\"chg-l-351\"><a href=\"#l-351\">351</a><ul><li><b>351</b>: Lipové: every 120, Offset 85 → every 120, Offset 84; buses 3 → 2</li><li><b>351 Bebek</b>: Mor.Ostrava, Náměstí Republiky: every 180, Offset 101 → every 180, Offset 103; Bebek: every 180, Offset 137 → every 180, Offset 136</li></ul></li><li id=\"chg-l-357\"><a href=\"#l-357\">357</a><ul><li><b>357</b>: Frýdek, autobusové nádraží: every 240, Offset 219 → every 480, Offset 324; křižovatka k Dobraticím: new entry, every 480, Offset 331; Nošovice, střed: new entry, every 480, Offset 349; křižovatka k Dobraticím → Frýdek, autobusové nádraží: entry no longer in the line; buses 1 → 2; stops in: PZ - jih, PZ - sever, PZ Hyundai - hlavní brána; stops out: Frýdek, železniční stanice</li></ul></li><li id=\"chg-l-358\"><a href=\"#l-358\">358</a><ul><li><b>358</b>: no longer a line of its own; delete it in the game</li></ul></li><li id=\"chg-l-365\"><a href=\"#l-365\">365</a><ul><li><b>365</b>: Podlesí, autobusové nádraží: new entry, no timetable (Departure every 0); Podlesí, Těšínská: new entry, every 80, Offset 64; Podlesí, autobusové nádraží → Místek, Anenská: entry no longer in the line; stops in: Podlesí, Těšínská</li></ul></li><li id=\"chg-l-662\"><a href=\"#l-662\">662</a><ul><li><b>662</b>: Kopřivnice, autobusové nádraží: every 120, Offset 102 → every 120, Offset 106</li></ul></li><li id=\"chg-l-721\"><a href=\"#l-721\">721</a><ul><li><b>721</b>: Český Těšín, železniční stanice: every 120, Offset 30, Also at 74, 110 → every 120, Offset 30, Also at 79, 110; buses 1 → 2; stops in: Hřbitovní, centrální hřbitov; stops out: Lípová prům.zóna</li></ul></li><li id=\"chg-l-732\"><a href=\"#l-732\">732</a><ul><li><b>732</b>: Třinec, autobusová stanice: every 180, Offset 24, Also at 114 → every 120, Offset 34, Also at 69, 84, 119; Město, železniční stanice: every 180, Offset 51, Also at 86 → every 120, Offset 21, Also at 56, 86, 116; buses 2 → 6</li></ul></li><li id=\"chg-l-733\"><a href=\"#l-733\">733</a><ul><li><b>733</b>: Český Těšín, autobusová stanice: every 120, Offset 109 → every 180, Offset 30, Also at 150; Hradiště, U Stonávky: every 120, Offset 28 → every 180, Offset 53, Also at 178</li></ul></li><li id=\"chg-l-734\"><a href=\"#l-734\">734</a><ul><li><b>734</b>: Třinec, autobusová stanice: every 180, Offset 79, Also at 149 → every 120, Offset 29; Český Těšín, autobusová stanice: every 180, Offset 4, Also at 124 → every 120, Offset 79</li></ul></li><li id=\"chg-l-735\"><a href=\"#l-735\">735</a><ul><li><b>735</b>: Český Těšín, autobusová stanice: every 96, Offset 85 → every 120, Offset 50, Also at 110; Těrlicko, střed: every 96, Offset 87 → every 120, Offset 53, Also at 108</li></ul></li><li id=\"chg-l-736\"><a href=\"#l-736\">736</a><ul><li><b>736</b>: Český Těšín, autobusová stanice: every 160, Offset 4, Also at 114 → every 80, Offset 6, Also at 36; hájenka: every 160, Offset 24, Also at 134 → every 80, Offset 27, Also at 57; buses 1 → 2</li></ul></li><li id=\"chg-l-738\"><a href=\"#l-738\">738</a><ul><li><b>738</b>: Fryštát, autobusové nádraží: every 90, Offset 3, Also at 21, 41, 68 → every 90, Offset 3, Also at 21, 41, 63</li></ul></li><li id=\"chg-l-743\"><a href=\"#l-743\">743</a><ul><li><b>743</b>: škola polská: every 180, Offset 13 → every 480, Offset 255; Řeka, konečná: every 180, Offset 34 → every 480, Offset 274</li><li><b>743 Střítež</b>: a line to build, 1 bus: Obecní úřad every 480, Offset 4, Also at 64, 124, 184, 304, 364, 424; Řeka, konečná every 480, Offset 34, Also at 94, 154, 214, 334, 394, 454</li></ul></li><li id=\"chg-l-745\"><a href=\"#l-745\">745</a><ul><li><b>745 Třanovice</b>: Komorní Lhotka, konečná: every 120, Offset 30 → every 120, Offset 36, Also at 106; křižovatka: every 120, Offset 65 → every 120, Offset 4, Also at 64; buses 1 → 2</li><li><b>745</b>: no longer a line of its own; delete it in the game</li></ul></li><li id=\"chg-l-747\"><a href=\"#l-747\">747</a><ul><li><b>747</b>: Český Těšín, autobusová stanice: every 60, Offset 44 → every 60, Offset 34; Obecní úřad: every 60, Offset 14 → every 60, Offset 9</li></ul></li><li id=\"chg-l-750\"><a href=\"#l-750\">750</a><ul><li><b>750</b>: Třinec, autobusová stanice: every 180, Offset 49, Also at 79 → every 60, Offset 34; Frýdek, autobusové nádraží: every 180, Offset 109, Also at 159 → every 60, Offset 29; buses 2 → 3; stops in: Frýdek, železniční stanice</li></ul></li><li id=\"chg-l-754\"><a href=\"#l-754\">754</a><ul><li><b>754</b>: Třinec, autobusová stanice: every 144, Offset 5, Also at 44, 81 → every 120, Offset 35, Also at 65, 80; Český Těšín, autobusová stanice: every 144, Offset 39, Also at 79, 129 → every 120, Offset 24, Also at 44, 84; buses 2 → 3</li></ul></li><li id=\"chg-l-773\"><a href=\"#l-773\">773</a><ul><li><b>773</b>: Střelmá: every 480, Offset 221 → every 480, Offset 224</li></ul></li><li id=\"chg-l-783\"><a href=\"#l-783\">783</a><ul><li><b>783</b>: Třinec, autobusová stanice: every 180, Offset 27, Also at 74, 132 → every 180, Offset 27, Also at 75, 132</li></ul></li><li id=\"chg-l-786\"><a href=\"#l-786\">786</a><ul><li><b>786</b>: Jablunkov, autobusová stanice: new entry, every 480, Offset 277; Třinec, autobusová stanice: new entry, every 480, Offset 332; Jablunkov, autobusová stanice → Na Paseky: entry no longer in the line; Na Paseky → Jablunkov, autobusová stanice: entry no longer in the line; buses 1 → 2; stops in: Bystřice, železniční stanice, Centrum, Lyžbice, náměstíT.G.Masaryka, Moržol, Na Černovském, Silnička, Třinec, autobusová stanice</li></ul></li><li id=\"chg-l-787\"><a href=\"#l-787\">787</a><ul><li><b>787</b>: Třinec, autobusová stanice: new entry, every 240, Offset 24; Jablunkov, autobusová stanice: new entry, every 240, Offset 114; Na Paseky → Jablunkov, autobusová stanice: entry no longer in the line; Jablunkov, autobusová stanice → Na Paseky: entry no longer in the line; stops in: Bystřice, železniční stanice, Centrum, Lyžbice, náměstíT.G.Masaryka, Moržol, Na Černovském, Silnička, Třinec, autobusová stanice</li><li><b>787 Košařiska</b>: a line to build, 2 buses: Bystřice, železniční stanice every 480, Offset 350, Also at 373, 468; Milíř every 480, Offset 37, Also at 382, 397</li><li><b>787 Třinec</b>: no longer a line of its own; delete it in the game</li></ul></li><li id=\"chg-l-980\"><a href=\"#l-980\">980</a><ul><li><b>980</b>: stops in: Místek, Bezručova; stops out: Místek, Kino P. Bezruče</li></ul></li><li id=\"chg-l-985\"><a href=\"#l-985\">985</a><ul><li><b>985 Rožnov</b>: stops in: Místek, Bezručova; stops out: Místek, Kino P. Bezruče</li></ul></li><li><a href=\"#l-743\">748</a><ul><li><b>748</b> (Střítež – Řeka): since 13 Dec numbered 743; rename it to 743 Střítež (rename service) and type the values on the 743 card. Line 748 itself has one round a day and no line of its own.</li></ul></li></ul>"
+   "id": "tocheck",
+   "nav": "To check",
+   "html": "<h2 id=\"tocheck\">To check</h2><p class=\"sub\">How the plain lines differ from the real timetable, 12:00–20:00. A real trip counts as typed when a slot of its line leaves within 10 minutes.</p><ul class=\"sub\" style=\"padding-left:20px\"><li>Paskov, towards Frýdek-Místek: 14 real buses at 12:00–20:00, 11 here (<a href=\"#l-351\">351</a> and 351 Frýdek). The real <a href=\"#l-980\">980</a> and <a href=\"#l-985\">985</a> that go by Paskov run straight here.</li><li>Stops with clearly fewer buses than in reality (12:00–20:00, both ways): Bukovec, Ski areál - Kempaland 3 instead of 7 (783); Hnojník, škola polská 7 instead of 9 (743, 745, 747); Vendryně, vápenka 4 instead of 6 (768, 769); Český Těšín, Svibice, škola 8 instead of 11 (723).</li></ul><div class=\"types\"><table class=\"tlist\"><thead><tr><th>Line</th><th>Real trips with no slot</th><th>Slots with no real bus</th><th>Real trips that start or end elsewhere</th></tr></thead><tbody><tr><td><a href=\"#l-340\">340</a></td><td>–</td><td>340, Místek, Anenská 13:03 (real at 5:03)</td><td>–</td></tr><tr><td><a href=\"#l-341\">341</a></td><td>Beskyd → Janovice, konečná 14:14; Janovice, konečná → Frýdlant n.Ost., železniční stanice 15:00; short trips (up to 15 min): Pržno, železniční stanice → Beskyd 13:14</td><td>341, Frýdlant n.Ost., železniční stanice 12:04, 15:04, 19:34; 341, Janovice, konečná 15:30</td><td>13:29 Beskyd → Janovice, škola</td></tr><tr><td><a href=\"#l-343\">343</a></td><td>Frýdlant n.Ost., železniční stanice → Podolánky, Plucnarka 12:20, 15:00; Podolánky, Plucnarka → zahradnictví 12:55; zahradnictví → restaurace Kněhyně 14:05; restaurace Kněhyně → Frýdlant n.Ost., železniční stanice 14:35; Podolánky, Plucnarka → Čeladná, železniční stanice 15:35; short trips (up to 15 min): Čeladná, železniční stanice → restaurace Kněhyně 19:30</td><td>343, Frýdlant n.Ost., železniční stanice 12:48, 13:48, 14:48, 18:48, 19:48; 343, Podolánky, Plucnarka 12:07, 13:07, 14:07, 15:07, 19:07</td><td>–</td></tr><tr><td><a href=\"#l-344\">344</a></td><td>Raškovice, pošta → Frýdlant n.Ost., železniční stanice 12:14, 13:14; Frýdlant n.Ost., železniční stanice → Raškovice, škola 13:35; Beskyd → Raškovice, škola 14:25; Raškovice, škola → Frýdlant n.Ost., železniční stanice 15:16</td><td>344, Frýdlant n.Ost., železniční stanice 14:05, 17:05, 19:05; 344, Raškovice, škola 12:04, 15:04, 18:04</td><td>–</td></tr><tr><td><a href=\"#l-345\">345</a></td><td>Frýdlant n.Ost., železniční stanice → Malenovice, parkoviště 13:30, 15:00, 16:55; Malenovice, parkoviště → Frýdlant n.Ost., železniční stanice 15:25; short trips (up to 15 min): zahradnictví → Frýdlant n.Ost., železniční stanice 14:05</td><td>345, Frýdlant n.Ost., železniční stanice 13:15, 17:15, 19:55; 345, Malenovice, parkoviště 12:15</td><td>13:42 Malenovice, parkoviště → zahradnictví</td></tr><tr><td><a href=\"#l-346\">346</a></td><td>–</td><td>346, Frýdlant n.Ost., železniční stanice 12:20, 16:50, 18:20, 19:50</td><td>12:47 zahradnictví → Frýdlant n.Ost., železniční stanice; 14:17 zahradnictví → Frýdlant n.Ost., železniční stanice; 15:47 zahradnictví → Frýdlant n.Ost., železniční stanice</td></tr><tr><td><a href=\"#l-347\">347</a></td><td>Frýdlant n.Ost., železniční stanice → Palkovice, transformátor 12:45; Beskyd → Palkovice, transformátor 13:50; Palkovice, transformátor → Frýdlant n.Ost., železniční stanice 14:22; short trips (up to 15 min): Tomis parkoviště → Frýdlant n.Ost., železniční stanice 12:15; Frýdlant n.Ost., železniční stanice → Tomis parkoviště 18:55; Tomis parkoviště → Frýdlant n.Ost., železniční stanice 19:45</td><td>347, Frýdlant n.Ost., železniční stanice 12:30, 13:30, 16:30, 18:30, 19:30; 347, Palkovice, transformátor 13:57, 16:57, 18:57, 19:57</td><td>13:07 Palkovice, transformátor → Norma; 14:20 Beskyd → Palkovice, transformátor</td></tr><tr><td><a href=\"#l-348\">348</a></td><td>Frýdlant n.Ost., železniční stanice → Bílá, zámeček 12:23; Bílá, zámeček → Frýdlant n.Ost., železniční stanice 14:31, 15:16; Ostravice, autobusová stanice → Bílá, zámeček 17:34, 18:34; short trips (up to 15 min): Frýdlant n.Ost., železniční stanice → Ostravice, autobusová stanice 13:43; Ostravice, autobusová stanice → Frýdlant n.Ost., železniční stanice 13:58</td><td>348 + 349, Frýdlant n.Ost., železniční stanice 12:53, 16:53, 17:53, 18:53, 19:53; 348 + 349, Bílá, Konečná, st.hr. 14:52</td><td>13:08 Bílá, zámeček → Bílá, Konečná, st.hr.; 19:06 Bílá, zámeček → Bílá, Konečná, st.hr.</td></tr><tr><td><a href=\"#l-351\">351</a></td><td>Mor.Ostrava, Náměstí Republiky → Bebek 12:55; Lipové → Mor.Ostrava, Náměstí Republiky 12:55; Místek, Anenská → Lipové 19:25; Bebek → Místek, Anenská 19:37; short trips (up to 15 min): Raškovice, škola → Lipové 12:32</td><td>351, Mor.Ostrava, Náměstí Republiky 18:43, 19:43; 351, Bebek 12:12, 13:12, 18:12, 19:12; 351 Frýdek, Frýdek, autobusové nádraží 17:00; 351 Místek, Lipové 13:55 (real at 21:55), 16:40</td><td>15:13 Mor.Ostrava, Náměstí Republiky → Lipové</td></tr><tr><td><a href=\"#l-352\">352</a></td><td>–</td><td>352, Frýdek, autobusové nádraží 15:38 (real at 7:38)</td><td>–</td></tr><tr><td><a href=\"#l-354\">354</a></td><td>–</td><td>354, Mor.Ostrava, Náměstí Republiky 13:00 (real at 5:00)</td><td>–</td></tr><tr><td><a href=\"#l-357\">357</a></td><td>Vojkovice, křižovatka k Dobraticím → hotel Ondráš 12:50; short trips (up to 15 min): restaurace Maryčka → Vojkovice, křižovatka k Dobraticím 15:54; restaurace Maryčka → Vojkovice, křižovatka k Dobraticím 18:46</td><td>357 + 358, Vojkovice, křižovatka k Dobraticím 13:25 (real at 5:25); 357 Raškovice, hotel Ondráš 16:00, 18:00; 357 Raškovice, Vojkovice, křižovatka k Dobraticím 13:27, 19:27</td><td>–</td></tr><tr><td><a href=\"#l-358\">358</a></td><td>–</td><td>358 Frýdek, Frýdek, autobusové nádraží 13:57 (real at 5:57), 17:57 (real at 9:57)</td><td>–</td></tr><tr><td><a href=\"#l383\">383</a></td><td>Hranečník → u kříže 13:33; u kříže → Hranečník 16:47</td><td>383, Hranečník 12:48, 18:08, 19:28; 383, u kříže 17:07, 19:47</td><td>12:32 u kříže → Hranečník</td></tr><tr><td><a href=\"#l-386\">386</a></td><td>–</td><td>386, Svinov, mosty 12:42 (real at 4:42)</td><td>–</td></tr><tr><td><a href=\"#l387\">387</a></td><td>–</td><td>387, Na husarůvce 13:09 (real at 5:09)</td><td>–</td></tr><tr><td><a href=\"#l-721\">721</a></td><td>Český Těšín, železniční stanice → Český Těšín, železniční stanice 14:20, 15:50, 17:14, 19:59; Český Těšín, železniční stanice → Mosty, osada Antoníček 16:26; Mosty, osada Antoníček → Nová Tovární točna 16:44; short trips (up to 15 min): Český Těšín, železniční stanice → Lípová prům.zóna 13:45</td><td>721, Český Těšín, železniční stanice 12:11, 16:51, 17:31, 18:11, 19:31; 721 Mosty, Český Těšín, železniční stanice 15:55, 16:55, 17:55, 18:55, 19:55; 721 Mosty, Mosty, osada Antoníček 16:19, 17:19, 18:19, 19:19</td><td>–</td></tr><tr><td><a href=\"#l-722\">722</a></td><td>Český Těšín, železniční stanice → Český Těšín, železniční stanice 12:21, 14:25, 18:15</td><td>722, Český Těšín, železniční stanice 12:05, 12:45, 18:45</td><td>–</td></tr><tr><td><a href=\"#l-723\">723</a></td><td>Český Těšín, železniční stanice → Horní Žukov, točna 17:55, 18:53; Horní Žukov, točna → Český Těšín, železniční stanice 18:23; short trips (up to 15 min): Horní Žukov, točna → Český Těšín, autobusová stanice 19:15</td><td>723, Český Těšín, železniční stanice 17:35, 18:35, 19:35; 723, Horní Žukov, točna 18:00, 19:00</td><td>–</td></tr><tr><td><a href=\"#l-724\">724</a></td><td>Český Těšín, železniční stanice → centrální hřbitov 18:25; centrální hřbitov → Český Těšín, železniční stanice 18:37</td><td>724, Český Těšín, železniční stanice 14:13, 15:33, 16:53, 18:13, 19:33; 724, centrální hřbitov 14:26, 15:46, 17:06, 18:26, 19:46</td><td>–</td></tr><tr><td><a href=\"#l-725\">725</a></td><td>–</td><td>–</td><td>14:07 Nová Tovární točna → Český Těšín, železniční stanice</td></tr><tr><td><a href=\"#l-730\">730</a></td><td>–</td><td>730, Jablunkov, autobusová stanice 14:30 (real at 6:30)</td><td>–</td></tr><tr><td><a href=\"#l-732\">732</a></td><td>Město, železniční stanice → Třinec, autobusová stanice 12:17; Český Těšín, autobusová stanice → Třinec, autobusová stanice 14:03; Třinec, autobusová stanice → Město, železniční stanice 14:25; Třinec, autobusová stanice → Podlesí, Těšínská 15:18; Třinec, autobusová stanice → Český Těšín, autobusová stanice 15:50</td><td>732, Třinec, autobusová stanice 15:35, 17:05, 18:05, 19:05; 732, Město, železniční stanice 15:57, 16:57, 17:57, 18:57, 19:57</td><td>–</td></tr><tr><td><a href=\"#l-733\">733</a></td><td>Těrlicko, obecní úřad → Český Těšín, autobusová stanice 12:32; Český Těšín, autobusová stanice → Hradiště, U Stonávky 18:51; short trips (up to 15 min): Český Těšín, autobusová stanice → Hradiště, Kaménka 13:51</td><td>733, Český Těšín, autobusová stanice 12:31, 17:31, 18:31, 19:31; 733, Hradiště, U Stonávky 12:54, 14:54, 17:54, 18:54</td><td>–</td></tr><tr><td><a href=\"#l-734\">734</a></td><td>Český Těšín, autobusová stanice → Třinec, autobusová stanice 13:05, 15:20; Třinec, autobusová stanice → Český Těšín, autobusová stanice 14:25</td><td>734, Český Těšín, autobusová stanice 12:20, 18:20; 734, Třinec, autobusová stanice 13:30, 17:30, 19:30</td><td>–</td></tr><tr><td><a href=\"#l-735\">735</a></td><td>Český Těšín, autobusová stanice → Těrlicko, střed 12:16, 15:16; Český Těšín, autobusová stanice → Těrlicko, obecní úřad 13:06; Těrlicko, střed → Český Těšín, autobusová stanice 15:19; short trips (up to 15 min): Český Těšín, autobusová stanice → Třanovice, křižovatka 13:21</td><td>735, Český Těšín, autobusová stanice 12:51, 13:51, 14:51, 17:51; 735, Těrlicko, obecní úřad 12:46, 14:46, 18:46</td><td>–</td></tr><tr><td><a href=\"#l-736\">736</a></td><td>Český Těšín, autobusová stanice → hájenka 13:37, 14:57, 18:57; hájenka → Český Těšín, autobusová stanice 13:58, 15:18, 19:18</td><td>736, Český Těšín, autobusová stanice 13:22, 15:22, 18:22, 19:22; 736, hájenka 13:43, 15:43, 18:43, 19:43</td><td>–</td></tr><tr><td><a href=\"#l-738\">738</a></td><td>Fryštát, autobusové nádraží → Svibice, Slovenská 14:52; Svibice, Slovenská → Fryštát, autobusové nádraží 14:57</td><td>738, Svibice, Slovenská 17:47, 18:47, 19:17; 738, Fryštát, autobusové nádraží 18:37, 19:37</td><td>–</td></tr><tr><td><a href=\"#l-739\">739</a></td><td>–</td><td>739 Tošanovice, statek 14:07</td><td>–</td></tr><tr><td><a href=\"#l-743\">743</a></td><td>–</td><td>743, Střítež, Obecní úřad 13:05, 14:05; 743, Řeka, konečná 13:35; 743 Hnojník, Řeka, konečná 14:35 (real at 6:35)</td><td>–</td></tr><tr><td><a href=\"#l-745\">745</a></td><td>short trips (up to 15 min): Třanovice, křižovatka → Hnojník, škola polská 13:35</td><td>745, Komorní Lhotka, konečná 12:37, 19:37; 745, Třanovice, křižovatka 12:05, 13:05; 745 Hnojník, Komorní Lhotka, konečná 15:20</td><td>–</td></tr><tr><td><a href=\"#l-747\">747</a></td><td>Střítež, Obecní úřad → Český Těšín, autobusová stanice 12:55; Hnojník, škola polská → Český Těšín, autobusová stanice 13:48</td><td>747, Český Těšín, autobusová stanice 13:35, 17:35, 18:35, 19:35; 747, obch.stř. 12:05, 13:05, 14:05, 18:05, 19:05</td><td>–</td></tr><tr><td><a href=\"#l-750\">750</a></td><td>Třinec, autobusová stanice → Frýdek, autobusové nádraží 12:50, 13:55; Frýdek, autobusové nádraží → Třinec, autobusová stanice 14:00, 15:00; Třinec, autobusová stanice → obch.stř. 15:10</td><td>750, Třinec, autobusová stanice 12:31, 14:31, 15:31, 19:31; 750, Frýdek, autobusové nádraží 13:30, 19:30</td><td>–</td></tr><tr><td><a href=\"#l-751\">751</a></td><td>–</td><td>751, Frýdek, autobusové nádraží 18:30 (real at 10:30)</td><td>–</td></tr><tr><td><a href=\"#l-752\">752</a></td><td>–</td><td>752, Třinec, autobusová stanice 16:30, 17:30</td><td>–</td></tr><tr><td><a href=\"#l-754\">754</a></td><td>Český Těšín, autobusová stanice → Třinec, autobusová stanice 13:45; Třinec, autobusová stanice → Český Těšín, autobusová stanice 14:06</td><td>754, Třinec, autobusová stanice 19:16; 754, Český Těšín, autobusová stanice 13:25</td><td>–</td></tr><tr><td><a href=\"#l-764\">764</a></td><td>Třinec, autobusová stanice → Třinec, autobusová stanice 14:20</td><td>764, Třinec, autobusová stanice 15:35, 17:35, 19:35</td><td>–</td></tr><tr><td><a href=\"#l-768\">768</a></td><td>Vendryně, konečná → Třinec, autobusová stanice 13:53</td><td>768, vápenka 15:02</td><td>14:27 Konská, železniční stanice → vápenka</td></tr><tr><td><a href=\"#l-769\">769</a></td><td>short trips (up to 15 min): vápenka → školy 15:02</td><td>769, Třinec, autobusová stanice 17:35, 19:35; 769, Vendryně, konečná 12:00, 14:00, 18:00</td><td>–</td></tr><tr><td><a href=\"#l-770\">770</a></td><td>Paseky, konečná → Třinec, autobusová stanice 12:41; Třinec, autobusová stanice → Paseky, konečná 12:50; Třinec, autobusová stanice → Suchý 14:34; short trips (up to 15 min): Paseky, konečná → Bystřice, železniční stanice 13:30; Bystřice, železniční stanice → Paseky, konečná 16:00; Paseky, konečná → Bystřice, železniční stanice 16:50</td><td>770, Třinec, autobusová stanice 12:25, 15:25, 16:25, 19:25; 770, Paseky, konečná 12:02, 13:02, 16:02, 17:02</td><td>–</td></tr><tr><td><a href=\"#l-771\">771</a></td><td>Nýdek, náměstí → Třinec, autobusová stanice 13:25; Třinec, autobusová stanice → Nýdek, náměstí 14:10; short trips (up to 15 min): Bystřice, železniční stanice → Nýdek, náměstí 13:05</td><td>771, Třinec, autobusová stanice 12:30, 14:30, 15:30, 19:30; 771, Nýdek, náměstí 13:00, 16:00, 17:00</td><td>14:50 Třinec, autobusová stanice → Hluchová, Setinka</td></tr><tr><td><a href=\"#l-772\">772</a></td><td>short trips (up to 15 min): Gora, konečná → Nýdek, náměstí 15:05</td><td>–</td><td>–</td></tr><tr><td><a href=\"#l-781\">781</a></td><td>Mosty u Jablunkova, Centrum → Třinec, autobusová stanice 12:04; Třinec, autobusová stanice → Šance, opevnění 14:10</td><td>781, Návsí, železniční stanice 12:03, 15:03, 19:03; 781, Šance, opevnění 16:30, 19:30</td><td>12:25 Šance, opevnění → Třinec, autobusová stanice</td></tr><tr><td><a href=\"#l-783\">783</a></td><td>Jablunkov, autobusová stanice → Třinec, autobusová stanice 12:57; Třinec, autobusová stanice → Bukovec, škola 13:28; Bukovec, škola → Jablunkov, autobusová stanice 13:50; Třinec, autobusová stanice → Jablunkov, točna Písečná 14:15; Jablunkov, točna Písečná → Návsí, železniční stanice 15:15; Návsí, železniční stanice → Jablunkov, točna Písečná 16:05; Třinec, autobusová stanice → Jablunkov, autobusová stanice 16:20, 17:35; short trips (up to 15 min): Jablunkov, točna Písečná → Jablunkov, autobusová stanice 14:20; Jablunkov, autobusová stanice → Bukovec, škola 14:25</td><td>783, Třinec, autobusová stanice 13:13, 17:13, 19:13; 783, Bukovec, škola 14:32, 15:32, 17:32, 19:32; 783 Návsí, Návsí, železniční stanice 12:05, 19:05; 783 Návsí, Bukovec, škola 12:37, 13:37, 16:37, 19:37; 783 Písečná, Návsí, železniční stanice 14:30, 15:30, 16:30, 17:30, 18:30, 19:30; 783 Písečná, Jablunkov, točna Písečná 14:45, 15:45, 17:45, 19:45; 783 Jablunkov, Třinec, autobusová stanice 12:05, 15:05, 16:05, 19:05; 783 Jablunkov, Jablunkov, autobusová stanice 13:32, 19:32</td><td>12:40 Jablunkov, točna Písečná → Třinec, autobusová stanice; 13:00 Třinec, autobusová stanice → Bukovec, škola; 14:05 Návsí, železniční stanice → Jablunkov, točna Písečná; 14:17 Bukovec, škola → Třinec, autobusová stanice; 14:35 Třinec, autobusová stanice → Bukovec, škola; 15:15 Bukovec, škola → Třinec, autobusová stanice; 18:05 Třinec, autobusová stanice → Jablunkov, točna Písečná</td></tr><tr><td><a href=\"#l-787\">787</a></td><td>Milíkov, pila → Jablunkov, autobusová stanice 12:15; Bystřice, železniční stanice → Milíř 12:29, 15:14; Jablunkov, autobusová stanice → Třinec, autobusová stanice 12:40, 14:55; Třinec, autobusová stanice → Jablunkov, autobusová stanice 14:15; Milíř → Bystřice, železniční stanice 15:38; Milíř → Třinec, autobusová stanice 17:38; Bystřice, železniční stanice → Jablunkov, autobusová stanice 17:49</td><td>787, Třinec, autobusová stanice 16:30, 19:30; 787, Jablunkov, autobusová stanice 13:25, 18:25, 19:25; 787 Košařiska, Bystřice, železniční stanice 12:49, 13:49, 14:49, 15:49, 17:49, 18:49, 19:49; 787 Košařiska, Milíř 12:23, 13:23, 14:23, 16:23, 17:23, 18:23</td><td>12:48 Milíř → Třinec, autobusová stanice; 14:30 Třinec, autobusová stanice → Milíř; 19:00 Jablunkov, autobusová stanice → Bystřice, železniční stanice</td></tr><tr><td><a href=\"#l-788\">788</a></td><td>Jablunkov, autobusová stanice → Návsí, železniční stanice 14:10</td><td>–</td><td>–</td></tr><tr><td><a href=\"#l-980\">980</a></td><td>Rožnov p.Radh., autobusová stanice → Mor.Ostrava, Náměstí Republiky 12:50; Mor.Ostrava, Náměstí Republiky → Rožnov p.Radh., autobusová stanice 13:40; Mor.Ostrava, Náměstí Republiky → u škol 14:05; u škol → Mor.Ostrava, Náměstí Republiky 14:17, 15:42</td><td>980, Mor.Ostrava, Náměstí Republiky 12:23, 13:23, 13:53, 16:53, 18:23, 19:23; 980, Rožnov p.Radh., autobusová stanice 12:35, 15:35, 16:35, 18:05, 19:05, 19:35</td><td>–</td></tr><tr><td><a href=\"#l-985\">985</a></td><td>Mor.Ostrava, Náměstí Republiky → u škol 14:33, 16:03; u škol → Mor.Ostrava, Náměstí Republiky 14:42</td><td>985 Frenštát, Mor.Ostrava, Náměstí Republiky 19:58; 985 Frenštát, u škol 14:07, 15:37; 985 Rožnov, Mor.Ostrava, Náměstí Republiky 17:07, 19:07; 985 Rožnov, Rožnov p.Radh., autobusová stanice 13:30, 17:30</td><td>12:20 Mor.Ostrava, Náměstí Republiky → Rožnov p.Radh., autobusová stanice; 13:53 Mor.Ostrava, Náměstí Republiky → Rožnov p.Radh., autobusová stanice; 16:35 Rožnov p.Radh., autobusová stanice → Mor.Ostrava, Náměstí Republiky; 16:53 Mor.Ostrava, Náměstí Republiky → Rožnov p.Radh., autobusová stanice</td></tr></tbody></table></div>"
+  },
+  {
+   "id": "oneway",
+   "nav": "Stops",
+   "html": "<h2 id=\"oneway\">Stops served one way only</h2><p class=\"sub\">Every stop the real lines serve at 13:00–19:00 is on a card. These lose one direction, because only the trips named here serve it.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Písečná, jižní konec</b>: towards Písek only by the 17:05 from Návsí; 783 Písečná ends in Písečná.</li><li><b>Havířov, Dolní Datyně, točna Josefa Kotase</b>: towards Šenov by the 12:32, 14:32 and 18:17 from Řepiště; the other trips go by Havířov, Bludovice.</li><li><b>Frýdlant, zahradnictví</b>: towards Metylovice only by the 14:20; 340, 341 and 344 stop here.</li><li><b>Bukovec, Ski areál</b>: towards Bukovec by the 13:00 and 14:35 from Třinec and the 16:00 from Návsí; 783 Ski areál ends there.</li><li><b>Metylovice, Mužný and Palkovice, Tomis parkoviště</b>: towards Palkovice by the evening trips that end at Tomis; the others stop at restaurace U Tomisů next to it.</li><li><b>Nýdek, náměstí and Nýdek, Hluchová</b>: towards Hluchová only by the 14:50 from Třinec; from Hluchová the 15:42 ends at náměstí, the others run on to Bystřice.</li><li><b>Ostrava, Hrabová, PZ sever</b>: towards Rožnov only by the 14:05 of 980; 351 Frýdek and 354 stop here.</li><li><b>Vendryně, vápenka</b>: towards konečná only by the 18:35 from Třinec; 768 ends here.</li><li><b>Český Těšín, Svibice, Slovenská</b>: towards Lípová, prům. zóna only by the 16:59 of 738; 721 and 722 run there.</li></ul>"
+  },
+  {
+   "id": "through",
+   "nav": "Through buses",
+   "html": "<h2 id=\"through\">Buses that run on as another line</h2><p class=\"sub\">Passengers stay on in all of these; the time is the real second trip. The first ones are one Simutrans line, on the card named. The others are two lines here, both trips on their own cards.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>One Simutrans line:</b> <a href=\"#l-340\">340 → 351</a> at Frýdek, Revoluční (15:00); <a href=\"#l-348\">348 → 349</a> at Bílá, zámeček (13:08, 15:26, 16:36, 19:06) and 349 → 348 (12:01, 16:06, 17:06); <a href=\"#l-357\">357 → 358</a> at Nošovice (14:50); <a href=\"#l383\">383 → 387</a> at Kaňovice (19:07) and back at Sedliště (20:38); <a href=\"#l-735\">735 → 751</a> at Třanovice (14:25); <a href=\"#l-786\">786 → 787</a> at Jasení (14:48).</li><li><b>Two lines, change there:</b> <a href=\"#l-340\">340 → 348</a> at Frýdlant (14:53) and 348 → 340 (15:06); <a href=\"#l-344\">344 → 348</a> there (13:43; here 13:53); <a href=\"#l-341\">341 → 346</a> there (14:17; here 14:26 from the station); <a href=\"#l-352\">352 → 351</a> at Frýdek, Revoluční (18:00; here at the bus station, to the 17:43 from Ostrava); <a href=\"#l-745\">745 → 739</a> at Třanovice (13:55); <a href=\"#l-750\">750 → 745</a> at Hnojník (15:36); <a href=\"#l-769\">769 → 763</a> at Vendryně, školy (15:06); <a href=\"#l-752\">752 → 783</a> at Třinec (14:05; 16:20, here the next one is 17:05); <a href=\"#l-732\">732 → 783</a> there (17:35; here the next one is 18:05) and 783 → 732 (12:35, 13:35, 19:35); 651 → <a href=\"#l-985\">985</a> at Frenštát (14:42; here the next one is 15:37).</li></ul>"
   },
   {
    "id": "leftout",
    "nav": "Left out",
-   "html": "<h2 id=\"leftout\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>317</b> No timetable valid on 15 Dec 2026 in the CIS JŘ export of 11 Dec (the version of 14 Dec 2025 ended on 12 Dec): to recheck.</li><li><b>331</b> Ostrava – Mošnov (863331 with 883331, 884331): on the Novojičínsko page (per-kraj plan).</li><li><b>352</b> Ostrava – Vratimov – Frýdek-Místek: 6 trips a day at irregular times (13:28 from Frýdek; 17:27, 18:17 from Ostrava in the afternoon). Its stops are on 351, 354, the Frýdek-Místek town lines and the Ostrava DPO lines.</li><li><b>379</b> Ostrava, Zábřeh – Krmelín – Stará Ves – Petřvald (863379 with 883379): on the Karvinsko · Orlovsko · Havířovsko page (per-kraj plan).</li><li><b>385</b> Shift line Ostrava, Náměstí Republiky – Nošovice, Hyundai (4:54, 12:54, 20:54; back 6:18, 14:15, 22:18, each in two buses). Its stops are all on other lines.</li><li><b>386</b> Shift line Ostrava, Svinov – Nošovice, Hyundai (4:40, 12:40, 20:40; back 6:23, 14:19, 22:23). Its stops are on other lines; the Ostrava ones on DPO lines.</li><li><b>398</b> No timetable valid on 15 Dec 2026 in the CIS JŘ export of 11 Dec (the version of 14 Jun 2026 ended on 12 Dec): to recheck.</li><li><b>670</b> Nový Jičín – Mošnov – Ostrava (863670 with 883670, 884670): on the Novojičínsko page (per-kraj plan).</li><li><b>690</b> Nový Jičín – Štramberk – Kopřivnice (863690 with 883690): on the Novojičínsko page (per-kraj plan).</li><li><b>698</b> Nový Jičín – Rybí – Kopřivnice (863698 with 883698): on the Novojičínsko page (per-kraj plan).</li><li><b>725</b> Český Těšín shift trips to Nová Tovární (5:41, 6:05, 13:52, 14:07). Nová Tovární is on 721 Mosty and 721/722 (diversion via Nová Tovární).</li><li><b>730</b> Express Jablunkov – Třinec – Český Těšín – Havířov: one round a day (Jablunkov 6:30, Havířov 14:35). Its stops are on 732, 783 and the Havířov lines.</li><li><b>740</b> Shift line Karviná – Český Těšín – Nošovice, Hyundai, every 8 h (Karviná 4:28, 12:28, 20:28; back 6:25, 14:27, 22:25), as 741 by another road. Its stops are all on other lines (738, 358 and the Karviná lines).</li><li><b>741</b> Shift line Karviná – Český Těšín – Nošovice, Hyundai (Karviná 4:34, 12:34, 20:34; back 6:25, 14:25, 22:25). Its stops are all on other lines.</li><li><b>746</b> Komorní Lhotka – Hnojník – Třanovice – Český Těšín: two trips a day (7:00, 11:51), none in the afternoon.</li><li><b>748</b> Třinec – Nebory – Ropice – Střítež – Řeka: one afternoon round (Třinec 14:25, Řeka 15:05). Its stops are on 750, 754 and 743. The Střítež – Řeka shuttle that was 748 until 12 Dec is 743 Střítež since 13 Dec.</li><li><b>751</b> Třinec – Hnojník – Třanovice – Dobrá – Frýdek-Místek: 2 trips each way in the afternoon (Třinec 14:30, 15:35; Frýdek 13:25, 14:30), at irregular times. Its stops are on 750, 745, 739 and the Frýdek-Místek lines.</li><li><b>752</b> Třinec – Frýdek-Místek express: in the afternoon 2 out of Třinec (14:10, 15:20) and 4 back from Místek, Anenská (13:15, 14:35, 15:35, 16:40), at irregular times. Every stop is on 750, 751, 739 or the Frýdek-Místek lines.</li><li><b>763</b> Třinec – Vendryně, Záolší: 5 trips a day (Třinec 12:37 and 13:37 out, school trips in the morning and at 15:06). Its stops are on 769 and the Třinec lines.</li><li><b>776</b> Shift line Jablunkov – Třinec – Nošovice, Hyundai (Jablunkov 4:20, 12:20, 20:20; back 6:25, 14:25, 22:25). Its stops are all on other lines.</li></ul>"
+   "html": "<h2 id=\"leftout\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>349</b> Every trip is the end of a 348 bus: card 348.</li><li><b>398</b> No timetable from 13 Dec 2026.</li><li><b>746</b> Two trips a day (7:00, 11:51), none in the afternoon; its stops are on 735 and 745.</li></ul><p class=\"sub\">On other pages: 365 on Karvinsko · Orlovsko · Havířovsko; 331, 371, 374, 379, 621, 655, 662, 670, 690 and 698 on Novojičínsko.</p><h3>Trains</h3><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S7 short trains:</b> Frýdek-Místek 14:34 – Hnojník, back 15:02, and the early pair (4:02, back 4:27).</li><li><b>S7 single trains:</b> Bohumín 13:45 – Karviná – Český Těšín – Návsí (14:46; back only to Český Těšín, 14:55) and Ostrava-Svinov 22:46 – Návsí.</li><li><b>S2:</b> the early and late trains that start or end at Havířov střed, Ostrava-Svinov or Český Těšín, Mosty u Jablunkova 3:59 – Hranice na Moravě, and the pair with Čadca (from Čadca 4:42, to Čadca 22:57).</li><li><b>S6 through trains</b> Ostrava – Frenštát or Valašské Meziříčí: all of them outside 13:00 – 16:30, when the branch trains run separately. In the game passengers change at Frýdlant.</li><li><b>S6 short trains:</b> the early and late ones from and to Frýdek-Místek, and the midday trains Frenštát – Valašské Meziříčí.</li><li><b>S1, S9, long distance:</b> S1 (Ostrava-Svinov – Ostrava-Kunčice), S9 (Ostrava – Havířov – Český Těšín – Třinec – Návsí), Ex1, RegioJet and Leo Express through Třinec are on Karvinsko · Orlovsko · Havířovsko. R62 on your boards is the ČD R Ostrava-Svinov – Čadca, on Trains: long distance.</li></ul>"
   },
   {
-   "id": "notes",
-   "nav": "Through buses",
-   "html": "<h2 id=\"notes\">Through and switching buses</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>348 and 349</b> at Bílá, zámeček: the 349 rounds are run by 348 buses (zámeček 15:25 → 349 15:26 → back 16:02 → 348 16:06 to Ostravice; 16:36 → 16:50 → 17:06 the same; the timetable links them and the live map of 20 Oct showed it). Still two lines here: to be designed as one.</li><li><b>357 → 358</b> at Nošovice, střed: 357’s way back (Vojkovice 14:32) runs on as 358 14:50 to Frýdek; modelled on 357.</li><li><b>340 → 351</b> at Frýdek, Revoluční: the 14:15 from Ostrava runs on as 351 15:00 to Morávka, Lipové (once a day; 352 17:27 → 351 18:00 the same).</li><li><b>Into other sheets:</b> 365 with 366 / 369 at Havířov (Havířov sheet), 371 with 374 / 376 at Ostrava, Dubina (Novojičínsko), 980 with 985 at Ostrava, Náměstí Republiky (both here).</li></ul>"
-  },
-  {
-   "from": "odis-tesinsko-trinecko-frydecko",
-   "id": "pak",
-   "nav": "Pak128 objects"
-  },
-  {
-   "from": "odis-tesinsko-trinecko-frydecko",
    "id": "depots",
-   "nav": "Operators"
+   "nav": "Operators",
+   "html": "<h2 id=\"depots\">Operators</h2><p class=\"sub\">122 buses were seen on their line, 5 are free buses of the same operator, 3 are extra: the operator has no free bus left, so one more of its commonest type.</p><div class=\"depots\"><div class=\"depot\"><header><h3>Transdev Slezsko<small>garage Frýdek-Místek</small></h3><b class=\"core\">48</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1020\"><b>33-1020</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 340 + 351: seen on line 340 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1104\"><b>32-1104</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 340: seen on line 340 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1110\"><b>32-1110</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 340: seen on line 340 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1005\"><b>32-1005</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 341: seen on this line&#x27;s trip 341/24 on 22 Dec at 18:30, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1002\"><b>32-1002</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 342: seen on line 342 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1006\"><b>32-1006</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 343: seen on line 343 (trip 27) on 22 Dec at 18:19</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1101\"><b>32-1101</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 343: seen on line 343 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1004\"><b>32-1004</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 344: seen on line 344 (trip 19) on 22 Dec at 17:08</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1103\"><b>32-1103</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 344: seen on line 344 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1102\"><b>32-1102</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 344 Hyundai: seen on line 344 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1105\"><b>32-1105</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 345: seen on line 345 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1003\"><b>32-1003</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 346: seen on this line&#x27;s trip 346/11 on 22 Dec at 17:19</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1106\"><b>32-1106</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 347: seen on this line&#x27;s trip 347/23 on 22 Dec at 17:41</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1001\"><b>32-1001</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 348 + 349: seen on line 348 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1007\"><b>32-1007</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 348 + 349: seen on this line&#x27;s trip 349/12 on 22 Dec at 17:00</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1017\"><b>33-1017</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 351: seen on line 351 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1023\"><b>33-1023</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 351: seen on this line&#x27;s trip 351/23 on 22 Dec at 17:45</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1019\"><b>33-1019</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 351: seen on line 351 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1005\"><b>33-1005</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 351: seen on this line&#x27;s trip 351/59 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1003\"><b>33-1003</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 351 Frýdek: seen on this line&#x27;s trip 351/13 on 22 Dec at 18:15</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1021\"><b>33-1021</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 351 Místek: seen on this line&#x27;s trip 351/28 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1007\"><b>33-1007</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 352: seen on line 352 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1022\"><b>33-1022</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 352: seen on this line&#x27;s trip 352/7 on 22 Dec at 18:16</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1057\"><b>33-1057</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 354: seen on line 354 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1013\"><b>33-1013</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 355: seen on line 355 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1024\"><b>33-1024</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 357 + 358: seen on this line&#x27;s trip 357/19 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1025\"><b>33-1025</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 357 + 358: seen on line 357 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1009\"><b>33-1009</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 357 Raškovice: seen on line 357 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1008\"><b>33-1008</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 358: seen on line 358 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1108\"><b>32-1108</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 358 Steel: seen on line 358 on 20 Oct</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"33-1002\"><b>33-1002</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\">line 358 Frýdek: not seen on the line: a free Iveco Crossway LE CITY 12M NP of Transdev Slezsko, Frýdek-Místek</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-4003\"><b>33-4003</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Dekstra LE 37 L CNG · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Dekstra_LE_37_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 383: seen on this line&#x27;s trip 383/25 on 22 Dec at 18:16, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-4001\"><b>33-4001</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Dekstra LE 37 L CNG · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Dekstra_LE_37_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 383: seen on this line&#x27;s trip 383/23 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1056\"><b>33-1056</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 383 + 387: seen on line 383 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1055\"><b>33-1055</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 385: seen on line 385 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1011\"><b>33-1011</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 385: seen on line 385 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1026\"><b>33-1026</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 386: seen on line 386 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1109\"><b>32-1109</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 386: seen on line 386 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"628\"><b>628</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 387: seen on line 387 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1004\"><b>33-1004</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 387: seen on line 387 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1001\"><b>33-1001</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 980: seen on this line&#x27;s trip 980/76 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1012\"><b>33-1012</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 980: seen on this line&#x27;s trip 980/73 on 22 Dec at 17:55</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1006\"><b>33-1006</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 980: seen on line 980 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"32-1107\"><b>32-1107</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 980: seen on line 980 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"624\"><b>624</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE LINE 12M · 3ČSAD, bílo-zelená</span><span class=\"pak\">ODIS-Crossway_LE_Line_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 980: seen on line 980 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1015\"><b>33-1015</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 985 Frenštát: seen on line 985 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1016\"><b>33-1016</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 985 Rožnov: seen on this line&#x27;s trip 985/72 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"33-1010\"><b>33-1010</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 985 Rožnov: seen on this line&#x27;s trip 985/80 on 22 Dec at 16:47</span></li></ul></div><div class=\"depot\"><header><h3>Transdev Slezsko<small>garage Český Těšín</small></h3><b class=\"core\">40</b></header><ul class=\"vs\"><li class=\"v added\"><span class=\"num veh\" data-v=\"73-0023\"><b>73-0023</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 10,5 · 10.5 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_10_5-3csadbilozelena</span><span class=\"addn\">line 730: not seen on the line: a free SOR CNG 10,5 of Transdev Slezsko, Český Těšín</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"73-0024\"><b>73-0024</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 10,5 · 10.5 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_10_5-3csadbilozelena</span><span class=\"addn\">line 730: not seen on the line: a free SOR CNG 10,5 of Transdev Slezsko, Český Těšín</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0016\"><b>73-0016</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 731: seen on line 731 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0036\"><b>73-0036</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 10,5 · 10.5 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_10_5-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 731 Darkov: seen on line 731 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1106\"><b>75-1106</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 732: seen on line 732 (trip 55) on 22 Dec at 18:34</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1120\"><b>75-1120</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 732: seen on line 732 (trip 62) on 22 Dec at 18:40</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-2111\"><b>75-2111</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 10,5 · 10.5 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_10_5-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 732: seen on line 732 (trip 49) on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0001\"><b>73-0001</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 732: seen on line 732 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0008\"><b>73-0008</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 732: seen on line 732 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1117\"><b>75-1117</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 733: seen on this line&#x27;s trip 733/18 on 22 Dec at 16:56, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0003\"><b>73-0003</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 734: seen on line 734 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-2106\"><b>75-2106</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 10,5 · 10.5 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_10_5-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 735: seen on this line&#x27;s trip 735/30 on 22 Dec at 17:49, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1105\"><b>75-1105</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 735: seen on this line&#x27;s trip 735/28 on 22 Dec at 16:49</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0006\"><b>73-0006</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 735 Třinec: seen on line 735 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0011\"><b>73-0011</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 735 + 751: seen on line 735 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-2102\"><b>75-2102</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 10,5 · 10.5 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_10_5-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 736: seen on this line&#x27;s trip 736/24 on 22 Dec at 17:43, 3 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1111\"><b>75-1111</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 738: seen on this line&#x27;s trip 738/62 on 22 Dec at 18:05, 3 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1108\"><b>75-1108</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 738: seen on this line&#x27;s trip 738/60 on 22 Dec at 17:41, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1118\"><b>75-1118</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 738: seen on this line&#x27;s trip 738/58 on 22 Dec at 16:58</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1116\"><b>75-1116</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 738 Jäkl: seen on line 738 (trip 55) on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0007\"><b>73-0007</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 739: seen on line 739 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-2113\"><b>75-2113</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 10,5 · 10.5 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_10_5-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 739 Tošanovice: seen on this line&#x27;s trip 739/8 on 22 Dec at 18:11, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0047\"><b>73-0047</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 741: seen on line 741 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1109\"><b>75-1109</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 743: seen on this line&#x27;s trip 743/30 on 22 Dec at 18:34, 3 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1119\"><b>75-1119</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 743 Hnojník: seen on line 743 (trip 28) on 22 Dec at 17:41</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-2101\"><b>75-2101</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 10,5 · 10.5 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_10_5-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 745: seen on this line&#x27;s trip 745/37 on 22 Dec at 18:37, 3 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0021\"><b>73-0021</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 10,5 · 10.5 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_10_5-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 745 Hnojník: seen on line 745 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-2110\"><b>75-2110</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 10,5 · 10.5 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_10_5-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 747: seen on this line&#x27;s trip 747/19 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0022\"><b>73-0022</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 10,5 · 10.5 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_10_5-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 748: seen on line 748 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-2112\"><b>75-2112</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 10,5 · 10.5 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_10_5-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 750: seen on this line&#x27;s trip 750/35 on 22 Dec at 18:34, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1102\"><b>75-1102</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 750: seen on this line&#x27;s trip 750/38 on 22 Dec at 18:30, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1115\"><b>75-1115</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 750 peak: seen on line 750 (trip 33) on 22 Dec at 17:41</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0005\"><b>73-0005</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 751: seen on line 751 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0030\"><b>73-0030</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 10,5 · 10.5 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_10_5-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 751: seen on line 751 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1114\"><b>75-1114</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 752: seen on this line&#x27;s trip 752/10 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0018\"><b>73-0018</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 752: seen on line 752 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0009\"><b>73-0009</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 754: seen on line 754 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0012\"><b>73-0012</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 754: seen on line 754 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"73-0019\"><b>73-0019</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">SOR CNG 12 · 12 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-SOR_CNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 754 peak: seen on line 754 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"75-1004\"><b>75-1004</b> · Transdev Slezsko · Český Těšín</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-Crossway_LE_Line_12M_NP_2025-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 783 Jablunkov: seen on this line&#x27;s trip 783/114 on 22 Dec at 17:41</span></li></ul></div><div class=\"depot\"><header><h3>Transdev Slezsko<small>garage Jablunkov</small></h3><b class=\"core\">32</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1101\"><b>74-1101</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 763 + 766: seen on line 763 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1123\"><b>74-1123</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 764: seen on this line&#x27;s trip 764/25 on 22 Dec at 18:34, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1111\"><b>74-1111</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 766: seen on line 766 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1112\"><b>74-1112</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 768: seen on line 768 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1125\"><b>74-1125</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 769: seen on this line&#x27;s trip 769/19 on 22 Dec at 18:34, 3 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1118\"><b>74-1118</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 770: seen on line 770 (trip 28) on 22 Dec at 18:01</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1003\"><b>74-1003</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-Crossway_LE_Line_12M_NP_2025-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 770: seen on line 770 (trip 26) on 22 Dec at 16:49</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1106\"><b>74-1106</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 771: seen on this line&#x27;s trip 771/33 on 22 Dec at 18:30, 3 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1122\"><b>74-1122</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 771 Hluchová: seen on line 771 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1117\"><b>74-1117</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 772: seen on line 772 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1124\"><b>74-1124</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 772: seen on line 772 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1119\"><b>74-1119</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 773: seen on line 773 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1113\"><b>74-1113</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 776: seen on line 776 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1126\"><b>74-1126</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 781: seen on this line&#x27;s trip 781/42 on 22 Dec at 17:41, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1115\"><b>74-1115</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 781 Hrčava: seen on line 781 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1103\"><b>74-1103</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 781 Hrčava: seen on line 781 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1005\"><b>74-1005</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-Crossway_LE_Line_12M_NP_2025-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 782: seen on line 782 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1109\"><b>74-1109</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 783: seen on this line&#x27;s trip 783/77 on 22 Dec at 18:16, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1108\"><b>74-1108</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 783: seen on line 783 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1110\"><b>74-1110</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 783: seen on line 783 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1102\"><b>74-1102</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 783 Návsí: seen on this line&#x27;s trip 783/84 on 22 Dec at 18:37, 3 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1107\"><b>74-1107</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 783 Písečná: seen on this line&#x27;s trip 783/82 on 22 Dec at 18:41, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1116\"><b>74-1116</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 783 Ski areál: seen on line 783 (trip 80) on 22 Dec at 18:31</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1121\"><b>74-1121</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 784: seen on line 784 (trip 38) on 22 Dec at 18:35</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1105\"><b>74-1105</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 784: seen on line 784 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1002\"><b>74-1002</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-Crossway_LE_Line_12M_NP_2025-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 786: seen on line 786 on 20 Oct</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"74-1104\"><b>74-1104</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\">line 786: not seen on the line: a free SOR ICNG 12,3 of Transdev Slezsko, Jablunkov</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1001\"><b>74-1001</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-Crossway_LE_Line_12M_NP_2025-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 786 + 787: seen on this line&#x27;s trip 787/47 on 22 Dec at 17:45</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-4002\"><b>74-4002</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">Rošero-P First FCLLI CNG · midibus · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-Rosero_First_CNG-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 787: seen on line 787 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1120\"><b>74-1120</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 787: seen on line 787 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"74-1004\"><b>74-1004</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">Iveco Crossway LE LINE 12M NP · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-Crossway_LE_Line_12M_NP_2025-odiscervenocerna</span><span class=\"addn\" style=\"color:var(--ok)\">line 787 Košařiska: seen on this line&#x27;s trip 787/51 on 22 Dec at 18:30, 3 trips in all</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"74-1114\"><b>74-1114</b> · Transdev Slezsko · Jablunkov</span><span class=\"vt\">SOR ICNG 12,3 · 12 m · schéma ODIS, červeno-černá</span><span class=\"pak\">ODIS-SOR_ICNG_12_3-odiscervenocerna</span><span class=\"addn\">line 788: not seen on the line: a free SOR ICNG 12,3 of Transdev Slezsko, Jablunkov</span></li></ul></div><div class=\"depot\"><header><h3>ARRIVA autobusy<small>garage Třinec</small></h3><b class=\"core\">3</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"001 TESIN\"><b>001 TESIN</b> · ARRIVA autobusy · Třinec</span><span class=\"vt\">Scania Citywide LF 10,9M · 10.9 m · MHD Český Těšín, bílo-žlutá s grafikou</span><span class=\"pak\">MHDCeskyTesin-Citywide_LF_10_9M-ceskytesinbilozluta</span><span class=\"addn\" style=\"color:var(--ok)\">line 721: seen on line 721 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"004 TESIN\"><b>004 TESIN</b> · ARRIVA autobusy · Třinec</span><span class=\"vt\">Scania Citywide LF 10,9M · 10.9 m · MHD Český Těšín, bílo-žlutá s grafikou</span><span class=\"pak\">MHDCeskyTesin-Citywide_LF_10_9M-ceskytesinbilozluta</span><span class=\"addn\" style=\"color:var(--ok)\">line 721 Mosty: seen on line 721 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"1TC 7145\"><b>1TC 7145</b> · ARRIVA autobusy · Třinec</span><span class=\"vt\">Iveco Crossway LE CITY 10,8M · 10.8 m · žluto-černá grafika Český Těšín</span><span class=\"pak\">MHDCeskyTesin-Crossway_LE_City_10_8M-ceskytesinbilozluta</span><span class=\"addn\" style=\"color:var(--ok)\">line 723: seen on this line&#x27;s trip 723/46 on 22 Dec at 18:22, 2 trips in all</span></li></ul></div><div class=\"depot\"><header><h3>ARRIVA autobusy<small>extra buses</small></h3><b class=\"core\">3</b></header><ul class=\"vs\"><li class=\"v added\"><span class=\"num veh\" data-v=\"extra tfj 1\"><b>extra 1</b> · ARRIVA autobusy · Třinec</span><span class=\"vt\">Scania Citywide LF 10,9M · 10.9 m · MHD Český Těšín, bílo-žlutá s grafikou</span><span class=\"pak\">MHDCeskyTesin-Citywide_LF_10_9M-ceskytesinbilozluta</span><span class=\"addn\">line 722: extra bus: ARRIVA autobusy has no free bus left in Třinec, so one more Scania Citywide LF 10,9M</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"extra tfj 2\"><b>extra 2</b> · ARRIVA autobusy · Třinec</span><span class=\"vt\">Iveco Crossway LE CITY 10,8M · 10.8 m · žluto-černá grafika Český Těšín</span><span class=\"pak\">MHDCeskyTesin-Crossway_LE_City_10_8M-ceskytesinbilozluta</span><span class=\"addn\">line 724: extra bus: ARRIVA autobusy has no free bus left in Třinec, so one more Iveco Crossway LE CITY 10,8M</span></li><li class=\"v added\"><span class=\"num veh\" data-v=\"extra tfj 4\"><b>extra 4</b> · ARRIVA autobusy · Třinec</span><span class=\"vt\">SOR NS 12 · 12 m · bílo-zelená</span><span class=\"pak\">MHDTrinec-SOR_NS_12-trinecbilozelena</span><span class=\"addn\">line 725: extra bus: ARRIVA autobusy has no free bus left in Třinec, so one more SOR NS 12</span></li></ul></div><div class=\"depot\"><header><h3>Z-Group bus<small>garage Kopřivnice</small></h3><b class=\"core\">3</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1308\"><b>63-1308</b> · Z-Group bus · Kopřivnice</span><span class=\"vt\">Setra S 415 LE business · 12 m · bílá &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Setra_S_415_LE_business-bila</span><span class=\"addn\" style=\"color:var(--ok)\">line 980: seen on line 980 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1324\"><b>63-1324</b> · Z-Group bus · Kopřivnice</span><span class=\"vt\">Setra S 415 LE business · 12 m · bílá &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Setra_S_415_LE_business-bila</span><span class=\"addn\" style=\"color:var(--ok)\">line 980: seen on line 980 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"63-1004\"><b>63-1004</b> · Z-Group bus · Kopřivnice</span><span class=\"vt\">Iveco Crossway LE CITY 12M NP · 12 m · bílá &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Crossway_LE_City_12M-bila</span><span class=\"addn\" style=\"color:var(--ok)\">line 985 Frenštát: seen on line 985 on 20 Oct</span></li></ul></div><div class=\"depot\"><header><h3>Transdev Slezsko<small>garage Karviná</small></h3><b class=\"core\">1</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"52-0004\"><b>52-0004</b> · Transdev Slezsko · Karviná</span><span class=\"vt\">Scania Citywide Suburban LE 15M CNG · 15 m · 3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span><span class=\"pak\">ODIS-Citywide_Suburban_LE_15M_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 740: seen on line 740 on 20 Oct</span></li></ul></div></div>"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "html": "<h2 id=\"pak\">Pak128 objects</h2><div class=\"types\"><table class=\"tlist\"><thead><tr><th>Type and paint</th><th>Object</th><th class=\"n\">Buses</th></tr></thead><tbody><tr><td>SOR ICNG 12,3 · 12 m<br><span class=\"pak\">schéma ODIS, červeno-černá</span></td><td class=\"mono\">VZ-ODIS-SOR_ICNG_12_3-odiscervenocerna</td><td class=\"n\">39</td></tr><tr><td>Iveco Crossway LE CITY 12M NP · 12 m<br><span class=\"pak\">3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-Crossway_LE_City_12M-3csadbilozelena</td><td class=\"n\">31</td></tr><tr><td>SOR CNG 12 · 12 m<br><span class=\"pak\">3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-SOR_CNG_12-3csadbilozelena</td><td class=\"n\">26</td></tr><tr><td>SOR ICNG 10,5 · 10.5 m<br><span class=\"pak\">schéma ODIS, červeno-černá</span></td><td class=\"mono\">VZ-ODIS-SOR_ICNG_10_5-odiscervenocerna</td><td class=\"n\">7</td></tr><tr><td>SOR CNG 10,5 · 10.5 m<br><span class=\"pak\">3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-SOR_CNG_10_5-3csadbilozelena</td><td class=\"n\">6</td></tr><tr><td>Iveco Crossway LE LINE 12M NP · 12 m<br><span class=\"pak\">schéma ODIS, červeno-černá</span></td><td class=\"mono\">VZ-ODIS-Crossway_LE_Line_12M_NP_2025-odiscervenocerna</td><td class=\"n\">6</td></tr><tr><td>Scania Citywide LF 10,9M · 10.9 m<br><span class=\"pak\">MHD Český Těšín, bílo-žlutá s grafikou</span></td><td class=\"mono\">VZ-MHDCeskyTesin-Citywide_LF_10_9M-ceskytesinbilozluta</td><td class=\"n\">3</td></tr><tr><td>Dekstra LE 37 L CNG · 12 m<br><span class=\"pak\">3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-Dekstra_LE_37_CNG-3csadbilozelena</td><td class=\"n\">2</td></tr><tr><td>Iveco Crossway LE CITY 10,8M · 10.8 m<br><span class=\"pak\">žluto-černá grafika Český Těšín</span></td><td class=\"mono\">VZ-MHDCeskyTesin-Crossway_LE_City_10_8M-ceskytesinbilozluta</td><td class=\"n\">2</td></tr><tr><td>Setra S 415 LE business · 12 m<br><span class=\"pak\">bílá &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-Setra_S_415_LE_business-bila</td><td class=\"n\">2</td></tr><tr><td>SOR CNG 12 · 12 m<br><span class=\"pak\">3ČSAD, bílo-zelená</span></td><td class=\"mono\">VZ-ODIS-SOR_CNG_12-3csadbilozelena</td><td class=\"n\">1</td></tr><tr><td>SOR NS 12 · 12 m<br><span class=\"pak\">bílo-zelená</span></td><td class=\"mono\">VZ-MHDTrinec-SOR_NS_12-trinecbilozelena</td><td class=\"n\">1</td></tr><tr><td>Scania Citywide Suburban LE 15M CNG · 15 m<br><span class=\"pak\">3ČSAD, bílo-zelená &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-Citywide_Suburban_LE_15M_CNG-3csadbilozelena</td><td class=\"n\">1</td></tr><tr><td>Rošero-P First FCLLI CNG · midibus<br><span class=\"pak\">schéma ODIS, červeno-černá</span></td><td class=\"mono\">VZ-ODIS-Rosero_First_CNG-odiscervenocerna</td><td class=\"n\">1</td></tr><tr><td>Iveco Crossway LE LINE 12M<br><span class=\"pak\">3ČSAD, bílo-zelená</span></td><td class=\"mono\">VZ-ODIS-Crossway_LE_Line_12M-3csadbilozelena</td><td class=\"n\">1</td></tr><tr><td>Iveco Crossway LE CITY 12M NP · 12 m<br><span class=\"pak\">bílá &amp; logo dopravy Moravskoslezského kraje</span></td><td class=\"mono\">VZ-ODIS-Crossway_LE_City_12M-bila</td><td class=\"n\">1</td></tr></tbody></table></div>"
   }
  ]
 }

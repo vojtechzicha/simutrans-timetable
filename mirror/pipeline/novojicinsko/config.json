@@ -1,0 +1,7321 @@
+{
+ "snapshot": "2026-12-15",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "15 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "aut.st.pod",
+   "autobusová stanice pod"
+  ],
+  [
+   "EDĚ aut.st.",
+   "Elektrárna Dětmarovice, autobusová stanice"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "rozc.k žel.st.",
+   "rozcestí k železniční stanici"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "rest.",
+   "restaurace "
+  ],
+  [
+   "zast.",
+   "zastávka "
+  ],
+  [
+   "J.Kotase",
+   "Josefa Kotase"
+  ],
+  [
+   "H.Malířové",
+   "Heleny Malířové"
+  ],
+  [
+   "M.Pujmanové",
+   "Marie Pujmanové"
+  ],
+  [
+   "Kpt.Jasioka",
+   "Kapitána Jasioka"
+  ],
+  [
+   "Nám.Republiky",
+   "Náměstí Republiky"
+  ],
+  [
+   "Národní tř.",
+   "Národní třída"
+  ],
+  [
+   "Děl.dům",
+   "Dělnický dům"
+  ],
+  [
+   "nákup.stř.",
+   "nákupní středisko"
+  ],
+  [
+   "čerp.st.",
+   "čerpací stanice"
+  ],
+  [
+   "čist.st.",
+   "čisticí stanice"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "obch.dům",
+   "obchodní dům"
+  ],
+  [
+   "rehab.sanatorium",
+   "rehabilitační sanatorium"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka "
+  ],
+  [
+   "Pr.Suchá",
+   "Prostřední Suchá"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "2.etapa",
+   "2. etapa"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "export_label": "CIS JŘ bus and town JDF exports of 11 Dec 2026",
+  "operator_ic": "06738346",
+  "why": "The kraj numbers each contract area's licences with its own prefix: 883 Novojičínsko Východ (Z-Group bus), 882 Novojičínsko Západ and 884 Bílovecko (Transdev Morava); town lines 886 (MHD Nový Jičín, ARRIVA autobusy) and 887 (Studénka, Transdev Morava).",
+  "extra_zips": [
+   "../cr-plan/data/raw/jdf/2026-12-11/JDF_mestske.zip"
+  ],
+  "prefer_diversion": true,
+  "pick": {
+   "882665": "6885.zip",
+   "882695": "16894.zip",
+   "882696": "13488.zip",
+   "883696": "15758.zip"
+  },
+  "extra_lics": {
+   "863331": "nj-vychod",
+   "863379": "nj-vychod",
+   "863655": "nj-vychod",
+   "863662": "nj-vychod",
+   "863670": "nj-vychod",
+   "863690": "nj-vychod",
+   "863698": "nj-vychod",
+   "902692": "bilovecko",
+   "902693": "bilovecko",
+   "903691": "bilovecko"
+  }
+ },
+ "title": "Novojičínsko",
+ "output_html": "novojicinsko-state.html",
+ "areas": [
+  {
+   "id": "nj-vychod",
+   "name": "Novojičínsko Východ",
+   "prefix": "883",
+   "kind": "regional",
+   "ic": "45192120",
+   "operator": "Z-Group bus",
+   "branch": "Z-Group, pr. Kopřivnice",
+   "depot": "provozovna Kopřivnice",
+   "fleet": [
+    "63"
+   ],
+   "near": [
+    "63",
+    "62",
+    "64"
+   ],
+   "note": "Kopřivnice, Příbor, Frenštát pod Radhoštěm and the Ostrava – Brušperk – Hukvaldy corridor. The Kopřivnice town loop (station – Kolonie – Družební) runs inside licence 883653."
+  },
+  {
+   "id": "nj-zapad",
+   "name": "Novojičínsko Západ",
+   "prefix": "882",
+   "kind": "regional",
+   "operator": "Transdev Morava",
+   "branch": "Transdev Morava, pr. Nový Jičín",
+   "depot": "provozovna Nový Jičín",
+   "fleet": [
+    "62"
+   ],
+   "near": [
+    "62",
+    "64",
+    "63"
+   ],
+   "note": "Nový Jičín, Odry, Fulnek and the roads to Valašské Meziříčí, Hranice and Frenštát."
+  },
+  {
+   "id": "bilovecko",
+   "name": "Bílovecko",
+   "prefix": "884",
+   "kind": "regional",
+   "operator": "Transdev Morava",
+   "branch": "Transdev Morava, pr. Ostrava",
+   "depot": "provozovna Ostrava",
+   "fleet": [
+    "64"
+   ],
+   "near": [
+    "64",
+    "62"
+   ],
+   "note": "Bílovec, Studénka, Klimkovice and the lines into Ostrava-Svinov."
+  },
+  {
+   "id": "mhd-nj",
+   "name": "MHD Nový Jičín",
+   "prefix": "886",
+   "kind": "mhd",
+   "ic": "25945408",
+   "town": "Nový Jičín",
+   "operator": "ARRIVA autobusy",
+   "branch": "ARRIVA busy Nový Jičín",
+   "depot": "garage Nový Jičín",
+   "fleet": [],
+   "near": [],
+   "note": "Town buses take the town pak VZ-MHDNovyJicin-bus. ARRIVA's three buses run all four town lines in turn (see 601–604)."
+  },
+  {
+   "id": "mhd-studenka",
+   "name": "MHD Studénka",
+   "prefix": "887",
+   "kind": "mhd",
+   "town": "Studénka",
+   "operator": "Transdev Morava",
+   "branch": "Transdev Morava, pr. Nový Jičín",
+   "depot": "provozovna Nový Jičín",
+   "fleet": [],
+   "near": [
+    "64",
+    "62"
+   ],
+   "note": "Town bus in the town pak VZ-MHDStudenka-bus."
+  }
+ ],
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "Tue 20 Oct 2026",
+  "note": "Not used for the page: its buses are the handout for the whole kraj, ../registers/MSK."
+ },
+ "fleet": {
+  "carriers": [
+   {
+    "id": 240,
+    "name": "Z-Group bus",
+    "tractions": [
+     "autobus",
+     "elektrobus"
+    ]
+   },
+   {
+    "id": 7546,
+    "name": "Transdev Morava",
+    "tractions": [
+     "autobus",
+     "elektrobus"
+    ]
+   }
+  ]
+ },
+ "plate_lookup": true,
+ "designed_same_area": true,
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "286": {
+   "core": [
+    "Hradec n.Moravicí, železniční stanice",
+    "Hlubočec, točna",
+    "Velká Polom, střed",
+    "Ostrava, Svinov, nádraží",
+    "Vratimov, Kartonážka"
+   ],
+   "note": "Ostrava-Svinov – Hrabyně – Hlubočec, and Vratimov – Svinov – Hradec nad Moravicí every four hours.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "286",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Hlubočec, točna",
+       "at": [
+        49
+       ]
+      },
+      {
+       "fr": "Hlubočec, točna",
+       "to": "Ostrava, Svinov, nádraží",
+       "at": [
+        48
+       ],
+       "stops": [
+        "Hlubočec, točna",
+        "Hlubočec, střed",
+        "Pustá Polom, škola",
+        "Pustá Polom, autobusová stanice",
+        "Budišovice, U Křížku",
+        "Budišovice, střed",
+        "Budišovice, ZD",
+        "Hrabyně, rehab.centrum",
+        "Hrabyně, obecní úřad",
+        "Hrabyně, Josefovice, osada",
+        "Velká Polom, rozcestí Hor.Lhota",
+        "Velká Polom, U Lihovaru",
+        "Velká Polom, střed",
+        "Velká Polom, autobusová stanice",
+        "Ostrava, Poruba, Opavská",
+        "Ostrava, Pustkovec, Pustkovecká",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Svinov, nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "286 Hradec",
+     "every": 240,
+     "legs": [
+      {
+       "fr": "Vratimov, Kartonážka",
+       "to": "Hradec n.Moravicí, železniční stanice",
+       "at": [
+        "14:13"
+       ],
+       "stops": [
+        "Vratimov, Kartonážka",
+        "Vratimov, náměstí",
+        "Ostrava, Hrabová, PZ sever",
+        "Ostrava, Hrabová, Žižkovská",
+        "Ostrava, Hrabůvka, Benzina",
+        "Ostrava, Vítkovice, Důl Jeremenko",
+        "Ostrava, Vítkovice, Český dům",
+        "Ostrava, Vítkovice, Bivojova",
+        "Ostrava, Vítkovice, Ocelářská",
+        "Ostrava, Zábřeh, Výškovická",
+        "Ostrava, Zábřeh, Shopping Park",
+        "Ostrava, Svinov, nádraží",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Pustkovec, Pustkovecká",
+        "Ostrava, Poruba, Opavská",
+        "Velká Polom, střed",
+        "Velká Polom, U Lihovaru",
+        "Velká Polom, rozcestí Hor.Lhota",
+        "Hrabyně, Josefovice, osada",
+        "Hrabyně, obecní úřad",
+        "Hrabyně, rehab.centrum",
+        "Budišovice, ZD",
+        "Budišovice, střed",
+        "Budišovice, U Křížku",
+        "Pustá Polom, autobusová stanice",
+        "Pustá Polom, škola",
+        "Hlubočec, garáž ČSAD",
+        "Hradec n.Moravicí, Jakubčovice, restaurace",
+        "Hradec n.Moravicí, Bohučovice, lom",
+        "Hradec n.Moravicí, Bohučovice, střed",
+        "Hradec n.Moravicí, škola",
+        "Hradec n.Moravicí, železniční stanice"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Hradec n.Moravicí, železniční stanice",
+       "to": "Vratimov, Kartonážka",
+       "at": [
+        "15:58"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "287": {
+   "core": [
+    "Pustá Polom, autobusová stanice",
+    "Kyjovice, has.zbroj.",
+    "Velká Polom, střed",
+    "Ostrava, Svinov, nádraží"
+   ],
+   "note": "Ostrava-Svinov – Velká Polom – Kyjovice – Pustá Polom.",
+   "cut": "most of them only to Kyjovice, two stops before Pustá Polom",
+   "sim": [
+    {
+     "name": "287",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Pustá Polom, autobusová stanice",
+       "at": [
+        47
+       ]
+      },
+      {
+       "fr": "Pustá Polom, autobusová stanice",
+       "to": "Ostrava, Svinov, nádraží",
+       "at": [
+        37
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "288": {
+   "core": [
+    "Zbyslavice, střed",
+    "Ostrava, Svinov, nádraží"
+   ],
+   "note": "Two rounds from Ostrava-Svinov to Zbyslavice: 288 by Velká Polom, 679 by Vřesina and Klimkovice, 674 by Poruba and Klimkovice. At Zbyslavice the bus changes its number and goes straight back by another road, and passengers stay on. In reality the 17:20 of 679 and the 19:04 of 671 also run on as 288 (18:05 and 19:45), without a change, and the 12:19 from Zbyslavice goes back as 674 by Poruba.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "288 + 679",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Zbyslavice, střed",
+       "at": [
+        "13:27"
+       ]
+      },
+      {
+       "fr": "Zbyslavice, střed",
+       "to": "Ostrava, Svinov, nádraží",
+       "lines": [
+        "679"
+       ],
+       "untimed": true,
+       "stops": [
+        "Zbyslavice, střed",
+        "Olbramice, kostel",
+        "Olbramice, hostinec",
+        "Klimkovice, Josefovice, Jednota",
+        "Klimkovice, Josefovice, rozcestí",
+        "Klimkovice, centrum",
+        "Klimkovice, starý hřbitov",
+        "Vřesina, Mexiko",
+        "Vřesina, u potoka",
+        "Vřesina, kaple",
+        "Vřesina, samoobsluha",
+        "Vřesina, hřbitov",
+        "Ostrava, Poruba, Vřesinská",
+        "Ostrava, Poruba, Fakultní nemocnice",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Svinov, nádraží"
+       ],
+       "rt": 40,
+       "hand": true,
+       "note": "through",
+       "src": "15:45"
+      }
+     ],
+     "why": "Out as 288, back as 679.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "674 + 288",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Zbyslavice, střed",
+       "lines": [
+        "674"
+       ],
+       "at": [
+        "13:24"
+       ],
+       "stops": [
+        "Ostrava, Svinov, nádraží",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Poruba, VŠB-TUO",
+        "Ostrava, Poruba, Fakultní nemocnice",
+        "Ostrava, Poruba, PZ",
+        "Klimkovice, Václavovice",
+        "Klimkovice, hřbitov",
+        "Klimkovice, centrum",
+        "Klimkovice, Josefovice, rozcestí",
+        "Klimkovice, Josefovice, Jednota",
+        "Olbramice, hostinec",
+        "Olbramice, kostel",
+        "Zbyslavice, střed"
+       ],
+       "hand": true,
+       "rt": 36
+      },
+      {
+       "fr": "Zbyslavice, střed",
+       "to": "Ostrava, Svinov, nádraží",
+       "lines": [
+        "288"
+       ],
+       "untimed": true,
+       "stops": [
+        "Zbyslavice, střed",
+        "Čavisov, obecní úřad",
+        "Dolní Lhota",
+        "Dolní Lhota, has.zbroj.",
+        "Dolní Lhota, křižovatka",
+        "Velká Polom, kaple",
+        "Velká Polom, autobusová stanice",
+        "Ostrava, Poruba, Opavská",
+        "Ostrava, Pustkovec, Pustkovecká",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Svinov, nádraží"
+       ],
+       "rt": 34,
+       "hand": true,
+       "note": "through",
+       "src": "14:00"
+      }
+     ],
+     "why": "Out as 674, back as 288.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "679": {
+   "core": [
+    "Zbyslavice, střed",
+    "Klimkovice, centrum",
+    "Vřesina, samoobsluha",
+    "Ostrava, Svinov, nádraží"
+   ],
+   "note": "Ostrava-Svinov – Vřesina – Klimkovice – Zbyslavice; every two hours one more bus comes back from Zbyslavice as 679, out as 288 (card 288). In reality the 17:20 from Svinov runs on from Zbyslavice as 288 (18:05), without a change. The timetable with the road works, used here, runs to 30 Apr 2027.",
+   "cut": "half of them only to Klimkovice",
+   "sim": [
+    {
+     "name": "679",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Zbyslavice, střed",
+       "at": [
+        45
+       ]
+      },
+      {
+       "fr": "Zbyslavice, střed",
+       "to": "Ostrava, Svinov, nádraží",
+       "at": [
+        35
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "628": {
+   "core": [
+    "Bílovec, železniční stanice",
+    "Jistebník, železniční stanice",
+    "Stará Ves n.Ondř., křižovatka",
+    "Ostrava, Dubina"
+   ],
+   "note": "Bílovec – Jistebník – Stará Ves – Ostrava, Dubina. In reality the 12:49 of 692 runs on as 628 to Dubina (13:43), and the 14:20 from Jistebník runs on from Bílovec as 629 (14:38), without a change.",
+   "cut": "half of them only between Bílovec and Jistebník station",
+   "sim": [
+    {
+     "name": "628",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Bílovec, železniční stanice",
+       "to": "Ostrava, Dubina",
+       "at": [
+        45
+       ],
+       "stops": [
+        "Bílovec, železniční stanice",
+        "Bílovec, restaurace Beseda",
+        "Bravantice, rozcestí Bílovec",
+        "Bravantice, transformátor",
+        "Bravantice, u mostu",
+        "Klimkovice, Josefovice, rozcestí Jistebník",
+        "Jistebník, u kapličky",
+        "Jistebník, náves",
+        "Jistebník, Můstek",
+        "Jistebník, Dolní dvůr",
+        "Jistebník, železniční stanice",
+        "Stará Ves n.Ondř., Košatka, restaurace Odra",
+        "Stará Ves n.Ondř., Košatka, M.Košatka",
+        "Stará Ves n.Ondř., Košatka, u mostu",
+        "Stará Ves n.Ondř., Pod Hůrkou",
+        "Stará Ves n.Ondř., pošta",
+        "Stará Ves n.Ondř., Na drahách",
+        "Stará Ves n.Ondř., křižovatka",
+        "Krmelín, Světlov",
+        "Krmelín, u lesa",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Ostrava, Dubina"
+       ]
+      },
+      {
+       "fr": "Ostrava, Dubina",
+       "to": "Bílovec, železniční stanice",
+       "at": [
+        49
+       ],
+       "stops": [
+        "Ostrava, Dubina",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Krmelín, u lesa",
+        "Krmelín, Světlov",
+        "Stará Ves n.Ondř., křižovatka",
+        "Stará Ves n.Ondř., Na drahách",
+        "Stará Ves n.Ondř., pošta",
+        "Stará Ves n.Ondř., Pod Hůrkou",
+        "Stará Ves n.Ondř., Košatka, u mostu",
+        "Stará Ves n.Ondř., Košatka, M.Košatka",
+        "Stará Ves n.Ondř., Košatka, restaurace Odra",
+        "Jistebník, železniční stanice",
+        "Jistebník, Dolní dvůr",
+        "Jistebník, Můstek",
+        "Jistebník, náves",
+        "Jistebník, u kapličky",
+        "Klimkovice, Josefovice, rozcestí Jistebník",
+        "Bravantice, Lidl",
+        "Bravantice, rozcestí Bílovec",
+        "Bílovec, restaurace Beseda",
+        "Bílovec, železniční stanice"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "629": {
+   "core": [
+    "Bílovec, restaurace Beseda",
+    "Velké Albrechtice, sokolovna",
+    "Studénka, železniční stanice",
+    "Nový Jičín, autobusové nádraží"
+   ],
+   "note": "Bílovec – Velké Albrechtice – Studénka – Nový Jičín. In reality the 14:38 from Bílovec is the 628 bus from Jistebník (14:20), without a change.",
+   "cut": "one each way only between Bílovec and Studénka",
+   "sim": [
+    {
+     "name": "629",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Bílovec, restaurace Beseda",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "12:30"
+       ]
+      },
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Bílovec, restaurace Beseda",
+       "at": [
+        "12:27"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "626": {
+   "core": [
+    "Bílovec, restaurace Beseda",
+    "Studénka, Butovice, STS",
+    "Studénka, železniční stanice",
+    "Nový Jičín, autobusové nádraží"
+   ],
+   "note": "Bílovec – Studénka – Bartošovice – Nový Jičín, past the main gate of the Vagónka works at Studénka, where three real 626 buses stop between 13:16 and 14:40.",
+   "cut": "two of them only from Bílovec to Studénka station",
+   "sim": [
+    {
+     "name": "626",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Bílovec, restaurace Beseda",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "13:06"
+       ],
+       "stops": [
+        "Bílovec, restaurace Beseda",
+        "Bílovec, železniční stanice",
+        "Bílovec, u schodů",
+        "Bílovec, most k Vel.Albrechticím",
+        "Studénka, Butovice, STS",
+        "Studénka, Butovice, transformátor",
+        "Studénka, Butovice, restaurace Obecní",
+        "Studénka, Butovice, lékárna",
+        "Studénka, Butovice, Mírová",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, Vagónka hl.vrát.",
+        "Studénka, Butovice, LIDL",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, železniční stanice",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, Nová Horka",
+        "Bartošovice, u žel.mostu",
+        "Bartošovice, obecní úřad",
+        "Bartošovice, Hukovice, sídliště",
+        "Bartošovice, Hukovice, Jednota",
+        "Kunín, restaurace",
+        "Kunín, u kovárny",
+        "Kunín, zdrav.stř.",
+        "Kunín, mlékárna",
+        "Šenov u N.Jičína, kostel",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Bílovec, restaurace Beseda",
+       "at": [
+        "12:38"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, kostel",
+        "Kunín, mlékárna",
+        "Kunín, zdrav.stř.",
+        "Kunín, u kovárny",
+        "Kunín, restaurace",
+        "Bartošovice, Hukovice, Jednota",
+        "Bartošovice, Hukovice, sídliště",
+        "Bartošovice, obecní úřad",
+        "Bartošovice, u žel.mostu",
+        "Studénka, Nová Horka",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, železniční stanice",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, Butovice, LIDL",
+        "Studénka, Butovice, Vagónka hl.vrát.",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, Mírová",
+        "Studénka, Butovice, lékárna",
+        "Studénka, Butovice, restaurace Obecní",
+        "Studénka, Butovice, transformátor",
+        "Studénka, Butovice, STS",
+        "Bílovec, most k Vel.Albrechticím",
+        "Bílovec, u schodů",
+        "Bílovec, železniční stanice",
+        "Bílovec, restaurace Beseda"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "611": {
+   "core": [
+    "Studénka, Butovice, STS",
+    "Studénka, Dělnický dům",
+    "Studénka, železniční stanice, bílovecké nást."
+   ],
+   "note": "Studénka town line: Butovice – Dělnický dům – station. The bus runs straight through at Butovice, as in reality.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "611",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Studénka, Butovice, STS",
+       "to": "Studénka, železniční stanice, bílovecké nást.",
+       "at": [
+        35
+       ],
+       "stops": [
+        "Studénka, Butovice, STS",
+        "Studénka, Butovice, transformátor",
+        "Studénka, Butovice, restaurace Obecní",
+        "Studénka, Butovice, lékárna",
+        "Studénka, Butovice, LIDL",
+        "Studénka, Butovice, Vagónka hl.vrát.",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, Kotvice",
+        "Studénka, stavebniny",
+        "Studénka, základní škola",
+        "Studénka, Dělnický dům",
+        "Studénka, základní škola",
+        "Studénka, jesle",
+        "Studénka, železniční stanice, bílovecké nást."
+       ],
+       "hand": true,
+       "lay": 0
+      },
+      {
+       "fr": "Studénka, železniční stanice, bílovecké nást.",
+       "to": "Studénka, Butovice, STS",
+       "at": [
+        13
+       ],
+       "stops": [
+        "Studénka, železniční stanice, bílovecké nást.",
+        "Studénka, Butovice, Vagónka vrát.2",
+        "Studénka, jesle",
+        "Studénka, základní škola",
+        "Studénka, Dělnický dům",
+        "Studénka, základní škola",
+        "Studénka, stavebniny",
+        "Studénka, Butovice, Kotvice",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, LIDL",
+        "Studénka, Butovice, lékárna",
+        "Studénka, Butovice, restaurace Obecní",
+        "Studénka, Butovice, transformátor",
+        "Studénka, Butovice, STS"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "613": {
+   "core": [
+    "Fulnek, náměstí",
+    "Pustějov, pošta",
+    "Studénka, železniční stanice"
+   ],
+   "note": "Fulnek – Pustějov – Studénka, towards Studénka by Jílovec, which has no other line.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "613",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Fulnek, náměstí",
+       "to": "Studénka, železniční stanice",
+       "at": [
+        "15:58"
+       ],
+       "stops": [
+        "Fulnek, náměstí",
+        "Fulnek, železniční stanice",
+        "Fulnek, Děrné, střed",
+        "Fulnek, Děrné, rozcestí",
+        "Fulnek, Jílovec, střed",
+        "Kujavy, rozcestí Pohořílky",
+        "Kujavy, U Vlachů",
+        "Kujavy, rozcestí Hladké Životice",
+        "Pustějov, rozcestí Bílovec",
+        "Pustějov, pošta",
+        "Studénka, Butovice, restaurace Obecní",
+        "Studénka, Butovice, lékárna",
+        "Studénka, Butovice, Mírová",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, LIDL",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, železniční stanice"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Studénka, železniční stanice",
+       "to": "Fulnek, náměstí",
+       "at": [
+        "15:08"
+       ],
+       "stops": [
+        "Studénka, železniční stanice",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, Butovice, LIDL",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, Mírová",
+        "Studénka, Butovice, lékárna",
+        "Studénka, Butovice, restaurace Obecní",
+        "Pustějov, pošta",
+        "Pustějov, rozcestí Bílovec",
+        "Kujavy, rozcestí Hladké Životice",
+        "Kujavy, U Vlachů",
+        "Kujavy, rozcestí Pohořílky",
+        "Fulnek, Děrné, rozcestí",
+        "Fulnek, Děrné, střed",
+        "Fulnek, železniční stanice",
+        "Fulnek, náměstí"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "673": {
+   "core": [
+    "Březová, škola",
+    "Fulnek, Lukavec, rozcestí",
+    "Bílovec, železniční stanice",
+    "Klimkovice, centrum",
+    "Ostrava, Svinov, nádraží"
+   ],
+   "note": "Ostrava-Svinov – Klimkovice – Bílovec – Březová. In reality the 18:06 from Fulnek to Ostrava is the 691 bus from Veselí (17:35), without a change. The timetable with the road works, used here, runs to 28 Feb 2027.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "673",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Březová, škola",
+       "at": [
+        "12:29"
+       ]
+      },
+      {
+       "fr": "Březová, škola",
+       "to": "Ostrava, Svinov, nádraží",
+       "at": [
+        "12:26"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "691": {
+   "core": [
+    "Bílovec, restaurace Beseda",
+    "Fulnek, Lukavec, rozcestí",
+    "Fulnek, náměstí",
+    "Odry, autobusová stanice",
+    "Odry, Veselí, horní konec"
+   ],
+   "note": "Bílovec – Fulnek – Odry – Veselí. In reality the 17:35 from Veselí runs on from Fulnek to Ostrava as 673 (18:06), without a change.",
+   "cut": "most of them only on a part of the road",
+   "sim": [
+    {
+     "name": "691",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Bílovec, restaurace Beseda",
+       "to": "Odry, Veselí, horní konec",
+       "at": [
+        43
+       ]
+      },
+      {
+       "fr": "Odry, Veselí, horní konec",
+       "to": "Bílovec, restaurace Beseda",
+       "at": [
+        35
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "692": {
+   "core": [
+    "Bílovec, železniční stanice",
+    "Těškovice, střed",
+    "Slatina",
+    "Tísek, obecní úřad"
+   ],
+   "note": "A circle from Bílovec by Těškovice and Slatina, 49 minutes; 693 runs it the other way round. In reality the 11:45 to Těškovice runs on as 263 to Opava (12:05, Opavsko · Hlučínsko page), and the 12:49 runs on as 628 to Ostrava, Dubina (13:43), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "692",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Bílovec, železniční stanice",
+       "to": "Bílovec, železniční stanice",
+       "at": [
+        49
+       ],
+       "stops": [
+        "Bílovec, železniční stanice",
+        "Bílovec, požární zbrojnice",
+        "Bílovec, Údolí mladých",
+        "Bílovec, Lubojaty, dvůr",
+        "Bílovec, Lubojaty, rozcestí Bílovec",
+        "Bílovec, Lubojaty, Niva",
+        "Bítov, Obecní dům",
+        "Těškovice, ZD",
+        "Těškovice, střed",
+        "Bílovec, Výškovice, restaurace",
+        "Tísek, Karlovice, rozcestí",
+        "Slatina, Nový Svět",
+        "Slatina",
+        "Slatina, u skály",
+        "Bílovec, Ohrada",
+        "Bílovec, Stará Ves, restaurace Madzia",
+        "Bílovec, Stará Ves, kostel",
+        "Bílovec, Stará Ves, váha",
+        "Bílovec, Stará Ves, rozcestí Bravinné",
+        "Bílovec, čerpací stanice",
+        "Bílovec, železniční stanice"
+       ],
+       "hand": true,
+       "rt": 49
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "693": {
+   "core": [
+    "Bílovec, železniční stanice",
+    "Slatina",
+    "Těškovice, střed"
+   ],
+   "note": "The circle of 692 the other way round, by Slatina and Těškovice.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "693",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Bílovec, železniční stanice",
+       "to": "Bílovec, železniční stanice",
+       "at": [
+        44
+       ],
+       "stops": [
+        "Bílovec, železniční stanice",
+        "Bílovec, čerpací stanice",
+        "Bílovec, Stará Ves, rozcestí Bravinné",
+        "Bílovec, Stará Ves, váha",
+        "Bílovec, Stará Ves, kostel",
+        "Bílovec, Stará Ves, restaurace Madzia",
+        "Bílovec, Ohrada",
+        "Slatina, u skály",
+        "Slatina",
+        "Slatina, Nový Svět",
+        "Tísek, Karlovice, rozcestí",
+        "Bílovec, Výškovice, restaurace",
+        "Těškovice, střed",
+        "Těškovice, ZD",
+        "Bítov, Obecní dům",
+        "Bílovec, Lubojaty, Niva",
+        "Bílovec, Lubojaty, rozcestí Bílovec",
+        "Bílovec, Lubojaty, dvůr",
+        "Bílovec, Údolí mladých",
+        "Bílovec, požární zbrojnice",
+        "Bílovec, železniční stanice"
+       ],
+       "hand": true,
+       "rt": 46
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "671": {
+   "core": [
+    "Skřipov, U Kostela",
+    "Bílovec, Výškovice, restaurace",
+    "Klimkovice, centrum",
+    "Ostrava, Svinov, mosty"
+   ],
+   "note": "Ostrava-Svinov – Klimkovice – Těškovice – Výškovice – Skřipov. In reality the 19:04 from Výškovice runs on from Svinov as 288 (19:45), without a change.",
+   "cut": "half of them only to Výškovice, four stops before Skřipov",
+   "sim": [
+    {
+     "name": "671",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, mosty",
+       "to": "Skřipov, U Kostela",
+       "at": [
+        "16:10"
+       ]
+      },
+      {
+       "fr": "Skřipov, U Kostela",
+       "to": "Ostrava, Svinov, mosty",
+       "at": [
+        "16:15"
+       ],
+       "stops": [
+        "Skřipov, U Kostela",
+        "Skřipov, Hrabství, restaurace",
+        "Bílovec, Výškovice, transformátor",
+        "Bílovec, Výškovice, restaurace",
+        "Těškovice, střed",
+        "Těškovice, ZD",
+        "Bítov, Obecní dům",
+        "Bílovec, Lubojaty, Niva",
+        "Bílovec, Lubojaty, rozcestí Bílovec",
+        "Bílovec, Lubojaty, rozcestí Klimkovice",
+        "Bílovec, Lhotka",
+        "Olbramice, rozcestí",
+        "Klimkovice, u rybníčku",
+        "Klimkovice, centrum",
+        "Klimkovice, hřbitov",
+        "Klimkovice, Viola",
+        "Ostrava, Polanka, Tomáškova",
+        "Ostrava, Polanka, Janová",
+        "Ostrava, Svinov, Přemyšov",
+        "Ostrava, Svinov, hřbitov",
+        "Ostrava, Svinov, Jelínkova",
+        "Ostrava, Svinov, náměstí",
+        "Ostrava, Svinov, škola",
+        "Ostrava, Svinov, nádraží",
+        "Ostrava, Svinov, mosty"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "672": {
+   "core": [
+    "Slatina",
+    "Tísek, obecní úřad",
+    "Klimkovice, centrum",
+    "Ostrava, Svinov, mosty"
+   ],
+   "note": "Ostrava-Svinov – Klimkovice – Tísek – Slatina. One afternoon bus runs on to Bílovec.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "672",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, mosty",
+       "to": "Slatina",
+       "at": [
+        "12:30"
+       ]
+      },
+      {
+       "fr": "Slatina",
+       "to": "Ostrava, Svinov, mosty",
+       "at": [
+        "13:14"
+       ],
+       "stops": [
+        "Slatina",
+        "Slatina, Nový Svět",
+        "Tísek, Karlovice, rozcestí",
+        "Tísek, garáž",
+        "Tísek, obecní úřad",
+        "Bílovec, Lubojaty, Niva",
+        "Bílovec, Lubojaty, rozcestí Klimkovice",
+        "Bílovec, Lhotka",
+        "Olbramice, rozcestí",
+        "Klimkovice, u rybníčku",
+        "Klimkovice, centrum",
+        "Klimkovice, Požárnická",
+        "Klimkovice, hřbitov",
+        "Klimkovice, Viola",
+        "Ostrava, Polanka, Tomáškova",
+        "Ostrava, Polanka, Janová",
+        "Ostrava, Svinov, Přemyšov",
+        "Ostrava, Svinov, hřbitov",
+        "Ostrava, Svinov, Jelínkova",
+        "Ostrava, Svinov, náměstí",
+        "Ostrava, Svinov, škola",
+        "Ostrava, Svinov, nádraží",
+        "Ostrava, Svinov, mosty"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "672 Bílovec",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, mosty",
+       "to": "Bílovec, železniční stanice",
+       "at": [
+        "14:50"
+       ],
+       "stops": [
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Svinov, nádraží",
+        "Ostrava, Svinov, škola",
+        "Ostrava, Svinov, náměstí",
+        "Ostrava, Svinov, Jelínkova",
+        "Ostrava, Svinov, hřbitov",
+        "Ostrava, Svinov, Přemyšov",
+        "Ostrava, Polanka, Janová",
+        "Ostrava, Polanka, Tomáškova",
+        "Klimkovice, Viola",
+        "Klimkovice, hřbitov",
+        "Klimkovice, centrum",
+        "Klimkovice, u rybníčku",
+        "Olbramice, rozcestí",
+        "Bílovec, Lhotka",
+        "Bílovec, Lubojaty, rozcestí Klimkovice",
+        "Bílovec, Lubojaty, Niva",
+        "Tísek, obecní úřad",
+        "Tísek, garáž",
+        "Tísek, Karlovice, rozcestí",
+        "Slatina, Nový Svět",
+        "Slatina",
+        "Slatina, u skály",
+        "Bílovec, Ohrada",
+        "Bílovec, Stará Ves, restaurace Madzia",
+        "Bílovec, Stará Ves, kostel",
+        "Bílovec, Stará Ves, váha",
+        "Bílovec, Stará Ves, rozcestí Bravinné",
+        "Bílovec, čerpací stanice",
+        "Bílovec, železniční stanice"
+       ],
+       "hand": true,
+       "rt": 61
+      },
+      {
+       "fr": "Bílovec, železniční stanice",
+       "to": "Ostrava, Svinov, mosty",
+       "untimed": true,
+       "stops": [
+        "Bílovec, železniční stanice",
+        "Ostrava, Svinov, mosty"
+       ],
+       "rt": 35,
+       "hand": true,
+       "note": "empty",
+       "lines": [
+        "672"
+       ]
+      }
+     ],
+     "why": "One trip; the bus goes back empty.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "675": {
+   "core": [
+    "Skřipov, U Kostela",
+    "Bílovec, Výškovice, restaurace",
+    "Klimkovice, centrum",
+    "Ostrava, Vítkovice, Český dům",
+    "Ostrava, Kunčice, NH jižní brána"
+   ],
+   "note": "Shift line of the Ostrava works, every eight hours as the shifts change: Skřipov – Vítkovice, and Výškovice – Kunčice, NH.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "675",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Skřipov, U Kostela",
+       "to": "Ostrava, Vítkovice, Český dům",
+       "at": [
+        "12:10"
+       ],
+       "stops": [
+        "Skřipov, U Kostela",
+        "Skřipov, Hrabství, restaurace",
+        "Bílovec, Výškovice, transformátor",
+        "Bílovec, Výškovice, restaurace",
+        "Těškovice, střed",
+        "Těškovice, ZD",
+        "Bítov, Obecní dům",
+        "Bílovec, Lubojaty, Niva",
+        "Bílovec, Lubojaty, rozcestí Klimkovice",
+        "Bílovec, Lhotka",
+        "Olbramice, rozcestí",
+        "Klimkovice, u rybníčku",
+        "Klimkovice, centrum",
+        "Klimkovice, hřbitov",
+        "Klimkovice, Viola",
+        "Ostrava, Polanka, Tomáškova",
+        "Ostrava, Polanka, Janová",
+        "Ostrava, Svinov, Přemyšov",
+        "Ostrava, Svinov, hřbitov",
+        "Ostrava, Svinov, Fibichova",
+        "Ostrava, Zábřeh, Shopping Park",
+        "Ostrava, Zábřeh, Výškovická",
+        "Ostrava, Vítkovice, Městský stadion",
+        "Ostrava, Vítkovice, Ředitel.Vítkovic",
+        "Ostrava, Vítkovice, Mírové náměstí",
+        "Ostrava, Vítkovice, Český dům"
+       ]
+      },
+      {
+       "fr": "Ostrava, Vítkovice, Český dům",
+       "to": "Skřipov, U Kostela",
+       "at": [
+        "14:30"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "675 NH",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Ostrava, Kunčice, NH jižní brána",
+       "to": "Bílovec, Výškovice, restaurace",
+       "at": [
+        "14:15"
+       ]
+      },
+      {
+       "fr": "Bílovec, Výškovice, restaurace",
+       "to": "Ostrava, Kunčice, NH jižní brána",
+       "at": [
+        "4:29"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "265": {
+   "core": [
+    "Opava, Východní nádraží",
+    "Hradec n.Moravicí, železniční stanice",
+    "Skřipov, U Kostela",
+    "Bílovec, restaurace Beseda"
+   ],
+   "note": "Opava – Hradec nad Moravicí – Skřipov – Bílovec, three buses an afternoon.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "265",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Východní nádraží",
+       "to": "Bílovec, restaurace Beseda",
+       "at": [
+        "13:32",
+        "15:32"
+       ]
+      },
+      {
+       "fr": "Bílovec, restaurace Beseda",
+       "to": "Opava, Východní nádraží",
+       "at": [
+        "14:20",
+        "16:20"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "623": {
+   "core": [
+    "Studénka, Dělnický dům",
+    "Studénka, železniční stanice",
+    "Albrechtičky, mateřská škola",
+    "Sedlnice, obecní úřad",
+    "Nový Jičín, autobusové nádraží"
+   ],
+   "note": "Studénka – Albrechtičky – Sedlnice – Nový Jičín.",
+   "cut": "three of them only between Studénka and Albrechtičky",
+   "sim": [
+    {
+     "name": "623",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Studénka, Dělnický dům",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "12:47"
+       ],
+       "stops": [
+        "Studénka, Dělnický dům",
+        "Studénka, základní škola",
+        "Studénka, stavebniny",
+        "Studénka, Butovice, Kotvice",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, Vagónka hl.vrát.",
+        "Studénka, Butovice, LIDL",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, železniční stanice",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, Nová Horka",
+        "Albrechtičky, Jednota",
+        "Albrechtičky, mateřská škola",
+        "Albrechtičky, Jednota",
+        "Studénka, Nová Horka, rozcestí Albrechtičky",
+        "Sedlnice, ČSSS",
+        "Sedlnice, Jednota",
+        "Sedlnice, rozcestí Bartošovice",
+        "Sedlnice, obecní úřad",
+        "Sedlnice, u Čuntů",
+        "Sedlnice, škola",
+        "Sedlnice, Borovec",
+        "Libhošť, Malá Vídeň",
+        "Libhošť, u kovárny",
+        "Libhošť, restaurace u Leidů",
+        "Libhošť, transformátor",
+        "Nový Jičín, Sirné lázně",
+        "Nový Jičín, průmyslový park",
+        "Nový Jičín, Hasičská zbrojnice",
+        "Nový Jičín, Suvorovova Tech.služby",
+        "Nový Jičín, Suvorovova Správa silnic",
+        "Nový Jičín, Autopal",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Studénka, Dělnický dům",
+       "at": [
+        "12:43"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "625": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Pustějov, pošta",
+    "Bílovec, restaurace Beseda",
+    "Tísek, obecní úřad",
+    "Slatina"
+   ],
+   "note": "Nový Jičín – Pustějov – Bílovec by two lines, together every hour from Nový Jičín: one ends at Bílovec, one runs on by Tísek to Slatina.",
+   "cut": "one of them to Slatina, two only to Tísek, the others only to Bílovec",
+   "sim": [
+    {
+     "name": "625",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Bílovec, restaurace Beseda",
+       "at": [
+        "12:32"
+       ],
+       "notvia": [
+        "Tísek, obecní úřad"
+       ]
+      },
+      {
+       "fr": "Bílovec, restaurace Beseda",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "13:15"
+       ],
+       "notvia": [
+        "Tísek, obecní úřad"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "625 Slatina",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Slatina",
+       "at": [
+        "13:32"
+       ],
+       "core_to": "Tísek, obecní úřad",
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, kostel",
+        "Kunín, mlékárna",
+        "Kunín, zdrav.stř.",
+        "Kunín, u kovárny",
+        "Kunín, restaurace",
+        "Hladké Životice, kolonie",
+        "Hladké Životice, železniční stanice",
+        "Pustějov, transformátor",
+        "Pustějov, pošta",
+        "Pustějov, rozcestí Bílovec",
+        "Kujavy, rozcestí Hladké Životice",
+        "Kujavy, U Vlachů",
+        "Kujavy, rozcestí Pohořílky",
+        "Fulnek, Pohořílky, střed",
+        "Bílov, střed",
+        "Bílovec, železniční stanice",
+        "Bílovec, požární zbrojnice",
+        "Bílovec, Údolí mladých",
+        "Bílovec, Lubojaty, dvůr",
+        "Bílovec, Lubojaty, rozcestí Bílovec",
+        "Bílovec, Lubojaty, Niva",
+        "Tísek, obecní úřad",
+        "Tísek, garáž",
+        "Tísek, Karlovice, rozcestí",
+        "Slatina, Nový Svět",
+        "Slatina"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Slatina",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "13:52"
+       ],
+       "stops": [
+        "Slatina",
+        "Slatina, Nový Svět",
+        "Tísek, Karlovice, rozcestí",
+        "Tísek, garáž",
+        "Tísek, obecní úřad",
+        "Tísek, u kostela",
+        "Bílovec, požární zbrojnice",
+        "Bílovec, železniční stanice",
+        "Bílov, střed",
+        "Fulnek, Pohořílky, střed",
+        "Kujavy, rozcestí Pohořílky",
+        "Kujavy, U Vlachů",
+        "Kujavy, rozcestí Hladké Životice",
+        "Pustějov, rozcestí Bílovec",
+        "Pustějov, pošta",
+        "Pustějov, transformátor",
+        "Hladké Životice, železniční stanice",
+        "Hladké Životice, kolonie",
+        "Kunín, restaurace",
+        "Kunín, u kovárny",
+        "Kunín, zdrav.stř.",
+        "Kunín, mlékárna",
+        "Šenov u N.Jičína, kostel",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 65
+      }
+     ],
+     "why": "Beyond Bílovec by Tísek to Slatina.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "614": {
+   "core": [
+    "Odry, autobusová stanice",
+    "Fulnek, železniční stanice",
+    "Nový Jičín, autobusové nádraží"
+   ],
+   "note": "Nový Jičín – Fulnek – Odry. In reality the 17:10 from Nový Jičín runs on from Odry as 620 (18:08), without a change.",
+   "cut": "four of them only between Fulnek and Odry",
+   "sim": [
+    {
+     "name": "614",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Odry, ZŠ Komenského",
+       "at": [
+        30
+       ],
+       "core_to": "Odry, autobusová stanice",
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, kostel",
+        "Kunín, mlékárna",
+        "Kunín, zdrav.stř.",
+        "Kunín, u kovárny",
+        "Kunín, restaurace",
+        "Hladké Životice, kolonie",
+        "Hladké Životice, železniční stanice",
+        "Hladké Životice, restaurace Kukačka",
+        "Hladké Životice, výrobna",
+        "Hladké Životice, křižovatka",
+        "Hladké Životice, kaple",
+        "Fulnek, Stachovice, kostel",
+        "Fulnek, Stachovice, Křístek",
+        "Fulnek, železniční stanice",
+        "Fulnek, náměstí",
+        "Fulnek, Jerlochovice, restaurace",
+        "Fulnek, Jerlochovice, hor.konec",
+        "Odry, Tošovice, kostel",
+        "Odry, Tošovice, škola",
+        "Odry, Vítovka, ČSSS",
+        "Odry, Vítovka, střed",
+        "Odry, Tř.Osvobození",
+        "Odry, autobusová stanice",
+        "Odry, ZŠ Komenského"
+       ],
+       "hand": true,
+       "rt": 59
+      },
+      {
+       "fr": "Odry, ZŠ Komenského",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        40
+       ],
+       "stops": [
+        "Odry, ZŠ Komenského",
+        "Odry, autobusová stanice",
+        "Odry, Tř.Osvobození",
+        "Odry, Vítovka, střed",
+        "Odry, Vítovka, ČSSS",
+        "Odry, Tošovice, škola",
+        "Odry, Tošovice, kostel",
+        "Fulnek, Jerlochovice, hor.konec",
+        "Fulnek, Jerlochovice, restaurace",
+        "Fulnek, náměstí",
+        "Fulnek, železniční stanice",
+        "Fulnek, Stachovice, Křístek",
+        "Fulnek, Stachovice, kostel",
+        "Hladké Životice, kaple",
+        "Hladké Životice, křižovatka",
+        "Hladké Životice, výrobna",
+        "Hladké Životice, restaurace Kukačka",
+        "Hladké Životice, železniční stanice",
+        "Hladké Životice, kolonie",
+        "Kunín, restaurace",
+        "Kunín, u kovárny",
+        "Kunín, zdrav.stř.",
+        "Kunín, mlékárna",
+        "Šenov u N.Jičína, kostel",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 66
+      }
+     ],
+     "why": "The bus turns at ZŠ Komenského, where the real 13:40 starts, one stop beyond the bus station.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "615": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Odry, autobusová stanice",
+    "Odry, Dobešov, restaurace",
+    "Luboměř, Heltinov"
+   ],
+   "note": "Nový Jičín – Odry – Spálov – Luboměř, and Nový Jičín – Vražné – Odry. In reality the 13:58 from Luboměř runs on from Nový Jičín as 987 (15:20), the 14:08 from Dobešov runs on as 620 (14:33), and the 12:13 and 16:38 of 620 run on as 615 (12:26 and 16:48), without a change.",
+   "cut": "some of them only on a part of the road",
+   "sim": [
+    {
+     "name": "615",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Luboměř, Heltinov",
+       "at": [
+        35
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, Salaš",
+        "Bernartice n.Odrou, rozcestí",
+        "Jeseník n.Odrou, Hůrka, rozcestí",
+        "Jeseník n.Odrou, rozcestí Suchdol",
+        "Jeseník n.Odrou, ZD",
+        "Jeseník n.Odrou, rozcestí k mlýnu",
+        "Mankovice, rozcestí Jeseník",
+        "Mankovice, restaurace",
+        "Mankovice, škola",
+        "Mankovice, Tatra",
+        "Mankovice, kafilerie",
+        "Odry, Potoční",
+        "Odry, Skřivánčí",
+        "Odry, autobusová stanice",
+        "Odry, Tř.Osvobození",
+        "Odry, Loučky, pila",
+        "Odry, Loučky, u mostu",
+        "Odry, Loučky, škola",
+        "Jakubčovice n.Odrou, ROMO",
+        "Jakubčovice n.Odrou, požární zbrojnice",
+        "Jakubčovice n.Odrou, u mostu",
+        "Odry, Dobešov, dolní konec",
+        "Odry, Dobešov, restaurace",
+        "Spálov, pod kopcem",
+        "Spálov, dolní konec",
+        "Spálov, obecní úřad",
+        "Spálov, Na Kocandě",
+        "Luboměř, farma",
+        "Luboměř, obecní úřad",
+        "Luboměř, Heltinov"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Luboměř, Heltinov",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        6
+       ],
+       "stops": [
+        "Luboměř, Heltinov",
+        "Luboměř, obecní úřad",
+        "Luboměř, farma",
+        "Spálov, Na Kocandě",
+        "Spálov, obecní úřad",
+        "Spálov, dolní konec",
+        "Spálov, pod kopcem",
+        "Odry, Dobešov, restaurace",
+        "Odry, Dobešov, dolní konec",
+        "Jakubčovice n.Odrou, u mostu",
+        "Jakubčovice n.Odrou, požární zbrojnice",
+        "Jakubčovice n.Odrou, ROMO",
+        "Odry, Loučky, škola",
+        "Odry, Loučky, u mostu",
+        "Odry, Loučky, pila",
+        "Odry, Tř.Osvobození",
+        "Odry, ZŠ Komenského",
+        "Odry, autobusová stanice",
+        "Odry, náměstí",
+        "Mankovice, kafilerie",
+        "Mankovice, Tatra",
+        "Mankovice, škola",
+        "Mankovice, restaurace",
+        "Mankovice, rozcestí Jeseník",
+        "Jeseník n.Odrou, rozcestí k mlýnu",
+        "Jeseník n.Odrou, ZD",
+        "Jeseník n.Odrou, rozcestí Suchdol",
+        "Jeseník n.Odrou, Hůrka, rozcestí",
+        "Bernartice n.Odrou, rozcestí",
+        "Šenov u N.Jičína, Salaš",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "615 Odry",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Odry, autobusová stanice",
+       "at": [
+        "14:05"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, Salaš",
+        "Bernartice n.Odrou, rozcestí",
+        "Jeseník n.Odrou, Hůrka, rozcestí",
+        "Jeseník n.Odrou, rozcestí Suchdol",
+        "Vražné, restaurace",
+        "Vražné, u mlýna",
+        "Odry, Potoční",
+        "Odry, Skřivánčí",
+        "Odry, autobusová stanice"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Odry, autobusová stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "12:41"
+       ],
+       "stops": [
+        "Odry, autobusová stanice",
+        "Odry, náměstí",
+        "Vražné, u mlýna",
+        "Vražné, restaurace",
+        "Jeseník n.Odrou, rozcestí Suchdol",
+        "Jeseník n.Odrou, Hůrka, rozcestí",
+        "Bernartice n.Odrou, rozcestí",
+        "Šenov u N.Jičína, Salaš",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "By Vražné.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "620": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Suchdol n.Odrou, železniční stanice",
+    "Odry, autobusová stanice",
+    "Odry, Pohoř, dolní konec"
+   ],
+   "note": "Nový Jičín – Suchdol – Odry – Pohoř. In reality the 17:10 of 614 and the 14:08 of 615 run on from Odry as 620 (18:08 and 14:33), and the 12:13 and 16:38 of 620 run on as 615 (12:26 and 16:48), without a change.",
+   "cut": "half of them only to Odry, and four only between Odry and Pohoř",
+   "sim": [
+    {
+     "name": "620",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Odry, Pohoř, dolní konec",
+       "at": [
+        50
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, kostel",
+        "Kunín, mlékárna",
+        "Kunín, zdrav.stř.",
+        "Suchdol n.Odrou, železniční stanice",
+        "Suchdol n.Odrou, činžovní domy",
+        "Suchdol n.Odrou, u sila",
+        "Mankovice, restaurace",
+        "Mankovice, škola",
+        "Mankovice, Tatra",
+        "Vražné, restaurace",
+        "Vražné, pošta",
+        "Vražné, U hřiště",
+        "Vražné, Hynčice",
+        "Vražné, Emauzy",
+        "Odry, Potoční",
+        "Odry, Skřivánčí",
+        "Odry, autobusová stanice",
+        "Odry, Pohoř, horní konec",
+        "Odry, Pohoř, dolní konec"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Odry, Pohoř, dolní konec",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        48
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "616": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Jeseník n.Odrou, rozcestí Suchdol",
+    "Jeseník n.Odrou, Blahutovice, restaurace",
+    "Starý Jičín, Heřmanice, točna"
+   ],
+   "note": "Nový Jičín – Starý Jičín – Jeseník – Blahutovice – Heřmanice. Only the 18:20 really runs on to Heřmanice, two stops beyond Blahutovice. Two more 616 buses run with 619 (card 619).",
+   "cut": null,
+   "sim": [
+    {
+     "name": "616",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Starý Jičín, Heřmanice, točna",
+       "at": [
+        "13:45",
+        "18:20"
+       ],
+       "core_to": "Jeseník n.Odrou, Blahutovice, restaurace",
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, B.Martinů Kaufland",
+        "Nový Jičín, Bohuslava Martinů Monta",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, rozcestí",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, Žlabec",
+        "Starý Jičín, náměstí",
+        "Starý Jičín, Vlčnov, rozcestí",
+        "Jeseník n.Odrou, Hůrka, mateřská škola",
+        "Jeseník n.Odrou, rozcestí Suchdol",
+        "Jeseník n.Odrou, transformátor",
+        "Jeseník n.Odrou, rozcestí Hrabětice",
+        "Jeseník n.Odrou, Polouvsí, u kapličky",
+        "Jeseník n.Odrou, Polouvsí, restaurace",
+        "Jeseník n.Odrou, Polouvsí, rozcestí",
+        "Starý Jičín, Dub, restaurace",
+        "Jeseník n.Odrou, Blahutovice, restaurace",
+        "Starý Jičín, Heřmanice, rozcestí",
+        "Starý Jičín, Heřmanice, točna"
+       ],
+       "hand": true,
+       "rt": 41
+      },
+      {
+       "fr": "Starý Jičín, Heřmanice, točna",
+       "to": "Nový Jičín, autobusové nádraží",
+       "knot": "Jeseník n.Odrou, Blahutovice, restaurace",
+       "knot_at": [
+        "12:50",
+        "16:50"
+       ],
+       "knot_rt": 4,
+       "stops": [
+        "Starý Jičín, Heřmanice, točna",
+        "Starý Jičín, Heřmanice, rozcestí",
+        "Jeseník n.Odrou, Blahutovice, restaurace",
+        "Starý Jičín, Dub, restaurace",
+        "Jeseník n.Odrou, Polouvsí, rozcestí",
+        "Jeseník n.Odrou, Polouvsí, restaurace",
+        "Jeseník n.Odrou, Polouvsí, u kapličky",
+        "Jeseník n.Odrou, rozcestí Hrabětice",
+        "Jeseník n.Odrou, transformátor",
+        "Jeseník n.Odrou, rozcestí Suchdol",
+        "Jeseník n.Odrou, Hůrka, mateřská škola",
+        "Starý Jičín, Vlčnov, rozcestí",
+        "Starý Jičín, náměstí",
+        "Nový Jičín, Loučka, Žlabec",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, rozcestí",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Bohuslava Martinů Monta",
+        "Nový Jičín, B.Martinů Kaufland",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 40
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "618": {
+   "core": [
+    "Fulnek, železniční stanice",
+    "Suchdol n.Odrou, škola",
+    "Nový Jičín, autobusové nádraží"
+   ],
+   "note": "Fulnek – Suchdol – Kunín – Nový Jičín.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "618",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Fulnek, železniční stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        40
+       ]
+      },
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Fulnek, železniční stanice",
+       "at": [
+        35
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "619": {
+   "core": [
+    "Fulnek, železniční stanice",
+    "Suchdol n.Odrou, železniční stanice",
+    "Jeseník n.Odrou, Blahutovice, restaurace",
+    "Nový Jičín, autobusové nádraží"
+   ],
+   "note": "Fulnek – Suchdol – Jeseník – Blahutovice. The 13:25 goes on from Blahutovice to Nový Jičín as 616.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "619",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Fulnek, železniční stanice",
+       "to": "Jeseník n.Odrou, Blahutovice, restaurace",
+       "knot": "Suchdol n.Odrou, železniční stanice",
+       "knot_at": [
+        "12:07",
+        "18:13"
+       ],
+       "stops": [
+        "Fulnek, železniční stanice",
+        "Fulnek, náměstí",
+        "Fulnek, k zámku",
+        "Fulnek, Jestřabí",
+        "Suchdol n.Odrou, Kletné",
+        "Suchdol n.Odrou, restaurace Plšek",
+        "Suchdol n.Odrou, kostel",
+        "Suchdol n.Odrou, škola",
+        "Suchdol n.Odrou, nákupní středisko",
+        "Suchdol n.Odrou, podjezd",
+        "Suchdol n.Odrou, železniční stanice",
+        "Suchdol n.Odrou, činžovní domy",
+        "Suchdol n.Odrou, u sila",
+        "Mankovice, rozcestí Jeseník",
+        "Jeseník n.Odrou, rozcestí k mlýnu",
+        "Jeseník n.Odrou, ZD",
+        "Jeseník n.Odrou, rozcestí Suchdol",
+        "Jeseník n.Odrou, transformátor",
+        "Jeseník n.Odrou, rozcestí Hrabětice",
+        "Jeseník n.Odrou, Hrabětice, točna",
+        "Jeseník n.Odrou, Blahutovice, restaurace"
+       ]
+      },
+      {
+       "fr": "Jeseník n.Odrou, Blahutovice, restaurace",
+       "to": "Fulnek, železniční stanice",
+       "at": [
+        "15:45",
+        "18:55"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "619 + 616",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Fulnek, železniční stanice",
+       "to": "Jeseník n.Odrou, Blahutovice, restaurace",
+       "at": [
+        "13:25"
+       ],
+       "stops": [
+        "Fulnek, železniční stanice",
+        "Fulnek, náměstí",
+        "Fulnek, k zámku",
+        "Fulnek, Jestřabí",
+        "Suchdol n.Odrou, Kletné",
+        "Suchdol n.Odrou, restaurace Plšek",
+        "Suchdol n.Odrou, kostel",
+        "Suchdol n.Odrou, škola",
+        "Suchdol n.Odrou, nákupní středisko",
+        "Suchdol n.Odrou, podjezd",
+        "Suchdol n.Odrou, železniční stanice",
+        "Suchdol n.Odrou, činžovní domy",
+        "Suchdol n.Odrou, u sila",
+        "Mankovice, restaurace",
+        "Mankovice, škola",
+        "Mankovice, Tatra",
+        "Vražné, restaurace",
+        "Jeseník n.Odrou, rozcestí Suchdol",
+        "Jeseník n.Odrou, transformátor",
+        "Jeseník n.Odrou, rozcestí Hrabětice",
+        "Jeseník n.Odrou, Hrabětice, točna",
+        "Jeseník n.Odrou, Blahutovice, restaurace"
+       ],
+       "hand": true,
+       "rt": 50
+      },
+      {
+       "fr": "Jeseník n.Odrou, Blahutovice, restaurace",
+       "to": "Nový Jičín, autobusové nádraží",
+       "lines": [
+        "616"
+       ],
+       "untimed": true,
+       "stops": [
+        "Jeseník n.Odrou, Blahutovice, restaurace",
+        "Starý Jičín, Dub, restaurace",
+        "Jeseník n.Odrou, Polouvsí, rozcestí",
+        "Jeseník n.Odrou, Polouvsí, restaurace",
+        "Jeseník n.Odrou, Polouvsí, u kapličky",
+        "Jeseník n.Odrou, rozcestí Hrabětice",
+        "Jeseník n.Odrou, transformátor",
+        "Jeseník n.Odrou, rozcestí Suchdol",
+        "Jeseník n.Odrou, Hůrka, mateřská škola",
+        "Starý Jičín, Vlčnov, rozcestí",
+        "Starý Jičín, náměstí",
+        "Nový Jičín, Loučka, Žlabec",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, rozcestí",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Bohuslava Martinů Monta",
+        "Nový Jičín, B.Martinů Kaufland",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "rt": 36,
+       "hand": true,
+       "note": "through",
+       "src": "14:15"
+      },
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Jeseník n.Odrou, Blahutovice, restaurace",
+       "lines": [
+        "616"
+       ],
+       "at": [
+        "15:15"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, B.Martinů Kaufland",
+        "Nový Jičín, Bohuslava Martinů Monta",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, rozcestí",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, Žlabec",
+        "Starý Jičín, náměstí",
+        "Starý Jičín, Vlčnov, rozcestí",
+        "Jeseník n.Odrou, Hůrka, mateřská škola",
+        "Jeseník n.Odrou, rozcestí Suchdol",
+        "Jeseník n.Odrou, transformátor",
+        "Jeseník n.Odrou, rozcestí Hrabětice",
+        "Jeseník n.Odrou, Polouvsí, u kapličky",
+        "Jeseník n.Odrou, Polouvsí, restaurace",
+        "Jeseník n.Odrou, Polouvsí, rozcestí",
+        "Starý Jičín, Dub, restaurace",
+        "Jeseník n.Odrou, Blahutovice, restaurace"
+       ],
+       "hand": true,
+       "rt": 39
+      },
+      {
+       "fr": "Jeseník n.Odrou, Blahutovice, restaurace",
+       "to": "Fulnek, železniční stanice",
+       "untimed": true,
+       "stops": [
+        "Jeseník n.Odrou, Blahutovice, restaurace",
+        "Fulnek, železniční stanice"
+       ],
+       "rt": 30,
+       "hand": true,
+       "note": "empty",
+       "lines": [
+        "616"
+       ]
+      }
+     ],
+     "why": "Out as 619, straight on as 616 to Nový Jičín, and passengers stay on. The bus comes back as the 15:15 (616) and goes empty to Fulnek.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "667": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Starý Jičín, náměstí",
+    "Starý Jičín, Heřmanice, točna"
+   ],
+   "note": "Nový Jičín – Starý Jičín – Heřmanice.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "667",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Starý Jičín, Heřmanice, točna",
+       "at": [
+        "12:25"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Bocheta",
+        "Nový Jičín, Loučka, kolonie",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, Žlabec",
+        "Starý Jičín, náměstí",
+        "Starý Jičín, Na Vsetíně",
+        "Starý Jičín, Starojická Lhota, pož.zbroj",
+        "Jeseník n.Odrou, Polouvsí, rozcestí",
+        "Starý Jičín, Dub, restaurace",
+        "Jeseník n.Odrou, Blahutovice, restaurace",
+        "Starý Jičín, Heřmanice, rozcestí",
+        "Starý Jičín, Heřmanice, točna"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Starý Jičín, Heřmanice, točna",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "13:06"
+       ],
+       "stops": [
+        "Starý Jičín, Heřmanice, točna",
+        "Starý Jičín, Heřmanice, rozcestí",
+        "Jeseník n.Odrou, Blahutovice, restaurace",
+        "Starý Jičín, Dub, restaurace",
+        "Jeseník n.Odrou, Polouvsí, rozcestí",
+        "Starý Jičín, Starojická Lhota, pož.zbroj",
+        "Starý Jičín, Na Vsetíně",
+        "Starý Jičín, náměstí",
+        "Nový Jičín, Loučka, Žlabec",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, kolonie",
+        "Nový Jičín, Bocheta",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "689": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Bernartice n.Odrou, točna"
+   ],
+   "note": "Nový Jičín – Bernartice.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "689",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Bernartice n.Odrou, točna",
+       "at": [
+        45
+       ]
+      },
+      {
+       "fr": "Bernartice n.Odrou, točna",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        10
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "908": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Starý Jičín, náměstí",
+    "Starý Jičín, Palačov, restaurace",
+    "Hustopeče n.Bečvou, železniční stanice"
+   ],
+   "note": "Nový Jičín – Starý Jičín – Hustopeče nad Bečvou by two roads in turn, together every hour: one by Starojická Lhota, one by Jičina.",
+   "cut": "two rounds only to Poruba or Palačov",
+   "sim": [
+    {
+     "name": "908",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Hustopeče n.Bečvou, železniční stanice",
+       "at": [
+        "12:40"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Bocheta",
+        "Nový Jičín, Loučka, kolonie",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, Žlabec",
+        "Starý Jičín, náměstí",
+        "Starý Jičín, Na Vsetíně",
+        "Starý Jičín, Starojická Lhota, pož.zbroj",
+        "Starý Jičín, Starojická Lhota, u hřiště",
+        "Starý Jičín, Starojická Lhota, Palesek",
+        "Starý Jičín, Palačov, restaurace",
+        "Hustopeče n.Bečvou, Poruba, dvůr",
+        "Hustopeče n.Bečvou, Poruba, točna",
+        "Hustopeče n.Bečvou, křižovatka k Porubě",
+        "Hustopeče n.Bečvou, náměstí",
+        "Hustopeče n.Bečvou, železniční stanice"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Hustopeče n.Bečvou, železniční stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "13:29"
+       ],
+       "stops": [
+        "Hustopeče n.Bečvou, železniční stanice",
+        "Hustopeče n.Bečvou, náměstí",
+        "Hustopeče n.Bečvou, křižovatka k Porubě",
+        "Hustopeče n.Bečvou, Poruba, točna",
+        "Hustopeče n.Bečvou, Poruba, dvůr",
+        "Starý Jičín, Palačov, restaurace",
+        "Starý Jičín, Starojická Lhota, Palesek",
+        "Starý Jičín, Starojická Lhota, u hřiště",
+        "Starý Jičín, Starojická Lhota, pož.zbroj",
+        "Starý Jičín, Na Vsetíně",
+        "Starý Jičín, náměstí",
+        "Nový Jičín, Loučka, Žlabec",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, rozcestí",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Bohuslava Martinů Monta",
+        "Nový Jičín, B.Martinů Kaufland",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "By Starojická Lhota.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "908 Jičina",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Hustopeče n.Bečvou, železniční stanice",
+       "at": [
+        "13:40"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, B.Martinů Kaufland",
+        "Nový Jičín, Bohuslava Martinů Monta",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, rozcestí",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, Žlabec",
+        "Starý Jičín, náměstí",
+        "Starý Jičín, škola",
+        "Starý Jičín, Jičina, kaple",
+        "Starý Jičín, Janovice, rozcestí Palačov",
+        "Starý Jičín, Palačov, restaurace",
+        "Hustopeče n.Bečvou, Poruba, dvůr",
+        "Hustopeče n.Bečvou, Poruba, točna",
+        "Hustopeče n.Bečvou, křižovatka k Porubě",
+        "Hustopeče n.Bečvou, náměstí",
+        "Hustopeče n.Bečvou, železniční stanice"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Hustopeče n.Bečvou, železniční stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "12:29"
+       ],
+       "stops": [
+        "Hustopeče n.Bečvou, železniční stanice",
+        "Hustopeče n.Bečvou, náměstí",
+        "Hustopeče n.Bečvou, křižovatka k Porubě",
+        "Hustopeče n.Bečvou, Poruba, točna",
+        "Hustopeče n.Bečvou, Poruba, dvůr",
+        "Starý Jičín, Palačov, restaurace",
+        "Starý Jičín, Janovice, rozcestí Palačov",
+        "Starý Jičín, Jičina, kaple",
+        "Starý Jičín, škola",
+        "Starý Jičín, náměstí",
+        "Nový Jičín, Loučka, Žlabec",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, rozcestí",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Bohuslava Martinů Monta",
+        "Nový Jičín, B.Martinů Kaufland",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "By Jičina.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "929": {
+   "core": [
+    "Odry, autobusová stanice",
+    "Hranice, CTP zadní brána"
+   ],
+   "note": "Shift bus Odry – Hranice, industrial zone CTP, every eight hours. The timetable with the road works, used here, runs to 30 Apr 2027.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "929",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Odry, autobusová stanice",
+       "to": "Hranice, CTP zadní brána",
+       "at": [
+        "13:12"
+       ]
+      },
+      {
+       "fr": "Hranice, CTP zadní brána",
+       "to": "Odry, autobusová stanice",
+       "at": [
+        "14:12"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "987": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Hodslavice, rod.dům Fr.Palackého",
+    "Valašské Meziříčí, autobusová stanice"
+   ],
+   "note": "Nový Jičín – Hodslavice – Valašské Meziříčí. In reality the 14:37 from Hodslavice is the 697 bus from Nový Jičín (14:13), and the 15:20 from Nový Jičín is the 615 bus from Luboměř (13:58), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "987",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Valašské Meziříčí, autobusová stanice",
+       "at": [
+        55
+       ],
+       "lay": 2
+      },
+      {
+       "fr": "Valašské Meziříčí, autobusová stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        24
+       ],
+       "lay": 2
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "988": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Starý Jičín, škola",
+    "Starý Jičín, Petřkovice",
+    "Valašské Meziříčí, autobusová stanice"
+   ],
+   "note": "Nový Jičín – Starý Jičín – Lešná – Valašské Meziříčí by two roads out of Nový Jičín in turn, together every hour: one by the hospital, one by Palackého.",
+   "cut": "one round only to Petřkovice",
+   "sim": [
+    {
+     "name": "988",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Valašské Meziříčí, autobusová stanice",
+       "at": [
+        "13:40"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, B.Martinů Kaufland",
+        "Nový Jičín, Bohuslava Martinů Monta",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, rozcestí",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, Žlabec",
+        "Starý Jičín, náměstí",
+        "Starý Jičín, škola",
+        "Starý Jičín, Jičina, kaple",
+        "Starý Jičín, Janovice, křižovatka",
+        "Starý Jičín, Petřkovice",
+        "Lešná, Perná, střed",
+        "Lešná, požární zbrojnice",
+        "Lešná, ObÚ",
+        "Lešná, škola",
+        "Lešná, rozcestí Vysoká",
+        "Lešná, Příluky, kaple",
+        "Lešná, Mštěnovice, škola",
+        "Lešná, Mštěnovice, CS CABOT",
+        "Valašské Meziříčí, DEZA I",
+        "Valašské Meziříčí, Tesco",
+        "Valašské Meziříčí, Masarykova rozcestí",
+        "Valašské Meziříčí, autobusová stanice"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Valašské Meziříčí, autobusová stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "14:30"
+       ],
+       "stops": [
+        "Valašské Meziříčí, autobusová stanice",
+        "Valašské Meziříčí, Tesco",
+        "Valašské Meziříčí, DEZA I",
+        "Lešná, Mštěnovice, CS CABOT",
+        "Lešná, Mštěnovice, škola",
+        "Lešná, Příluky, kaple",
+        "Lešná, rozcestí Vysoká",
+        "Lešná, škola",
+        "Lešná, ObÚ",
+        "Lešná, požární zbrojnice",
+        "Lešná, Perná, střed",
+        "Starý Jičín, Petřkovice",
+        "Starý Jičín, Janovice, křižovatka",
+        "Starý Jičín, Jičina, kaple",
+        "Starý Jičín, škola",
+        "Starý Jičín, náměstí",
+        "Nový Jičín, Loučka, Žlabec",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, rozcestí",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Bohuslava Martinů Monta",
+        "Nový Jičín, B.Martinů Kaufland",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "By the hospital.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "988 Palackého",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Valašské Meziříčí, autobusová stanice",
+       "at": [
+        "16:40"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Palackého gymnázium",
+        "Nový Jičín, Palackého garáže",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, Žlabec",
+        "Starý Jičín, škola",
+        "Starý Jičín, Jičina, kaple",
+        "Starý Jičín, Janovice, křižovatka",
+        "Starý Jičín, Petřkovice",
+        "Lešná, Perná, střed",
+        "Lešná, požární zbrojnice",
+        "Lešná, ObÚ",
+        "Lešná, škola",
+        "Lešná, rozcestí Vysoká",
+        "Lešná, Příluky, kaple",
+        "Lešná, Mštěnovice, škola",
+        "Lešná, Mštěnovice, CS CABOT",
+        "Valašské Meziříčí, DEZA I",
+        "Valašské Meziříčí, Tesco",
+        "Valašské Meziříčí, Masarykova rozcestí",
+        "Valašské Meziříčí, autobusová stanice"
+       ],
+       "hand": true,
+       "rt": 43
+      },
+      {
+       "fr": "Valašské Meziříčí, autobusová stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "17:30"
+       ],
+       "stops": [
+        "Valašské Meziříčí, autobusová stanice",
+        "Valašské Meziříčí, Tesco",
+        "Valašské Meziříčí, DEZA I",
+        "Lešná, Mštěnovice, CS CABOT",
+        "Lešná, Mštěnovice, škola",
+        "Lešná, Příluky, kaple",
+        "Lešná, rozcestí Vysoká",
+        "Lešná, škola",
+        "Lešná, ObÚ",
+        "Lešná, požární zbrojnice",
+        "Lešná, Perná, střed",
+        "Starý Jičín, Petřkovice",
+        "Starý Jičín, Janovice, křižovatka",
+        "Starý Jičín, Jičina, kaple",
+        "Starý Jičín, škola",
+        "Starý Jičín, náměstí",
+        "Nový Jičín, Loučka, Žlabec",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, rozcestí",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Palackého garáže",
+        "Nový Jičín, Palackého gymnázium",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 44
+      }
+     ],
+     "why": "By Palackého.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "601": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Nový Jičín, Nemocnice"
+   ],
+   "note": "The town lines of Nový Jičín: three buses leave the bus station at :10, each on a round of its own that fits in the hour. The bus of 602 goes straight on as 601, and passengers stay on. 603 runs only a few rounds a day. In reality the 18:30 of 602 runs on as 604 (19:10), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "602 + 601",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Nový Jičín, autobusové nádraží",
+       "lines": [
+        "602"
+       ],
+       "at": [
+        10
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, U Máje",
+        "Nový Jičín, Gregorova zdrav.stř.",
+        "Nový Jičín, Dlouhá",
+        "Nový Jičín, Sportovní",
+        "Nový Jičín, Bohuslava Martinů Monta",
+        "Nový Jičín, B.Martinů Kaufland",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Sokolovská",
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Tyršova",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Máchova",
+        "Nový Jičín, Riegrova",
+        "Nový Jičín, Hřbitovní nákupní středisko",
+        "Nový Jičín, Hřbitovní domov důchodců",
+        "Nový Jičín, Hasičská zbrojnice",
+        "Nový Jičín, Suvorovova Tech.služby",
+        "Nový Jičín, Suvorovova Správa silnic",
+        "Nový Jičín, Finanční úřad",
+        "Nový Jičín, Riegrova",
+        "Nový Jičín, Máchova",
+        "Nový Jičín, Sokolovská",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 39
+      },
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Nový Jičín, autobusové nádraží",
+       "lines": [
+        "601"
+       ],
+       "untimed": true,
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Tyršova",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, B.Martinů Kaufland",
+        "Nový Jičín, Bohuslava Martinů Monta",
+        "Nový Jičín, Sportovní",
+        "Nový Jičín, Dlouhá",
+        "Nový Jičín, Gregorova zdrav.stř.",
+        "Nový Jičín, U Máje",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "rt": 17,
+       "hand": true,
+       "note": "through",
+       "src": "13:50"
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "603",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Šenov u N.Jičína, Tesco",
+       "lines": [
+        "603"
+       ],
+       "at": [
+        "15:10",
+        "16:10",
+        "10:10"
+       ]
+      },
+      {
+       "fr": "Šenov u N.Jičína, Tesco",
+       "to": "Nový Jičín, autobusové nádraží",
+       "lines": [
+        "603"
+       ],
+       "knot": "Nový Jičín, autobusové nádraží",
+       "knot_at": [
+        "13:50",
+        "15:50",
+        "16:50"
+       ],
+       "knot_rt": 4,
+       "stops": [
+        "Šenov u N.Jičína, Tesco",
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Palackého gymnázium",
+        "Nový Jičín, Palackého garáže",
+        "Nový Jičín, Loučka, kaštany",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, rozcestí",
+        "Nový Jičín, Loučka, kolonie",
+        "Nový Jičín, Bocheta",
+        "Nový Jičín, Pod Skalkou Kaufland",
+        "Nový Jičín, Pod Skalkou",
+        "Nový Jičín, Smetanovy sady",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Sokolovská",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 23
+      }
+     ],
+     "why": "The 13:50 real round starts at the bus station, not at Tesco.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "604",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Nový Jičín, autobusové nádraží",
+       "lines": [
+        "604"
+       ],
+       "at": [
+        10
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Tyršova",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Pod Skalkou Kaufland",
+        "Nový Jičín, Pod Skalkou",
+        "Nový Jičín, Skalky",
+        "Nový Jičín, Pod Svincem",
+        "Nový Jičín, Nad Čerťákem",
+        "Nový Jičín, Kojetín, Napajedlo",
+        "Nový Jičín, Kojetín",
+        "Nový Jičín, Nad Čerťákem",
+        "Nový Jičín, Skalky",
+        "Nový Jičín, Pod Skalkou",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Sokolovská",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 29
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "622": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Hodslavice, dolní konec",
+    "Mořkov, železniční stanice"
+   ],
+   "note": "Nový Jičín – Hodslavice – Mořkov.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "622",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Mořkov, železniční stanice",
+       "at": [
+        "13:05"
+       ]
+      },
+      {
+       "fr": "Mořkov, železniční stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "13:27"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "665": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Životice u N.Jičína, kostel",
+    "Mořkov, železniční stanice"
+   ],
+   "note": "Nový Jičín – Žilina – Životice – Mořkov.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "665",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Mořkov, železniční stanice",
+       "at": [
+        "13:15"
+       ]
+      },
+      {
+       "fr": "Mořkov, železniční stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "12:10"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "696": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Mořkov, rozcestí Frenštát p.Radh.",
+    "Frenštát p.Radh., u škol",
+    "Frenštát p.Radh., železniční stanice"
+   ],
+   "note": "Nový Jičín – Mořkov – Veřovice – Frenštát. In reality the 13:45 from Nový Jičín runs on from Mořkov to Kopřivnice as 697 (14:06), and the 14:45 from Frenštát is the 657 bus from Kunčice (14:30), without a change.",
+   "cut": "half of them only to Frenštát, u škol, one stop before the station",
+   "sim": [
+    {
+     "name": "696",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Frenštát p.Radh., železniční stanice",
+       "at": [
+        "12:38"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Bezručova",
+        "Nový Jičín, Žilina, zemědělská škola",
+        "Nový Jičín, Žilina, kulturní dům",
+        "Nový Jičín, Žilina, u partyzána",
+        "Nový Jičín, Žilina, požární zbrojnice",
+        "Životice u N.Jičína, u Jana",
+        "Životice u N.Jičína, obecní úřad",
+        "Životice u N.Jičína, kostel",
+        "Mořkov, rozcestí Frenštát p.Radh.",
+        "Mořkov, pomník rudoarmějce",
+        "Veřovice, rozcestí směr Mořkov",
+        "Veřovice, SITEX",
+        "Veřovice, škola",
+        "Veřovice, nákupní středisko",
+        "Veřovice, železniční stanice",
+        "Bordovice, Růže",
+        "Bordovice, rozcestí",
+        "Lichnov, Na Březinách",
+        "Lichnov, u Přibylů",
+        "Frenštát p.Radh., Dolní",
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., železniční stanice"
+       ],
+       "hand": true,
+       "rt": 46
+      },
+      {
+       "fr": "Frenštát p.Radh., železniční stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "13:02"
+       ],
+       "stops": [
+        "Frenštát p.Radh., železniční stanice",
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., Dolní",
+        "Lichnov, u Přibylů",
+        "Lichnov, Na Březinách",
+        "Bordovice, rozcestí",
+        "Bordovice, Růže",
+        "Veřovice, železniční stanice",
+        "Veřovice, nákupní středisko",
+        "Veřovice, škola",
+        "Veřovice, SITEX",
+        "Veřovice, rozcestí směr Mořkov",
+        "Mořkov, pomník rudoarmějce",
+        "Mořkov, rozcestí Frenštát p.Radh.",
+        "Životice u N.Jičína, kostel",
+        "Životice u N.Jičína, obecní úřad",
+        "Životice u N.Jičína, u Jana",
+        "Nový Jičín, Žilina, požární zbrojnice",
+        "Nový Jičín, Žilina, u partyzána",
+        "Nový Jičín, Žilina, kulturní dům",
+        "Nový Jičín, Žilina, zemědělská škola",
+        "Nový Jičín, Bezručova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 51
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "696 Continental",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Frenštát p.Radh., železniční stanice",
+       "at": [
+        "12:45"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Bezručova",
+        "Nový Jičín, Žilina, zemědělská škola",
+        "Nový Jičín, Žilina, kulturní dům",
+        "Nový Jičín, Žilina, u partyzána",
+        "Nový Jičín, Žilina, požární zbrojnice",
+        "Životice u N.Jičína, u Jana",
+        "Životice u N.Jičína, obecní úřad",
+        "Životice u N.Jičína, kostel",
+        "Mořkov, rozcestí Frenštát p.Radh.",
+        "Mořkov, pomník rudoarmějce",
+        "Veřovice, rozcestí směr Mořkov",
+        "Veřovice, SITEX",
+        "Veřovice, škola",
+        "Veřovice, nákupní středisko",
+        "Veřovice, železniční stanice",
+        "Bordovice, Růže",
+        "Bordovice, rozcestí",
+        "Lichnov, Na Březinách",
+        "Lichnov, u Přibylů",
+        "Frenštát p.Radh., Dolní",
+        "Frenštát p.Radh., Continental",
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., železniční stanice"
+       ],
+       "hand": true,
+       "rt": 46
+      },
+      {
+       "fr": "Frenštát p.Radh., železniční stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "knot": "Frenštát p.Radh., Continental",
+       "knot_at": [
+        "14:12"
+       ],
+       "knot_rt": 4,
+       "stops": [
+        "Frenštát p.Radh., železniční stanice",
+        "Frenštát p.Radh., Continental",
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., Dolní",
+        "Nový Jičín, Bezručova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 44
+      }
+     ],
+     "why": "The two buses by the Continental stop. The 14:12, a school-day bus, starts there and runs direct to Nový Jičín.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "697": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Hodslavice, rod.dům Fr.Palackého",
+    "Mořkov, rozcestí Frenštát p.Radh.",
+    "Kopřivnice, autobusové nádraží",
+    "Kopřivnice, Tymphany"
+   ],
+   "note": "Nový Jičín – Hodslavice – Mořkov – Štramberk – Kopřivnice – Tymphany. In reality the 14:06 from Mořkov is the 696 bus from Nový Jičín (13:45), and the 14:13 from Nový Jičín runs on from Hodslavice back to Nový Jičín as 987 (14:37), without a change.",
+   "cut": "two rounds to Tymphany, two to Kopřivnice bus station and four only to Hodslavice or Mořkov",
+   "sim": [
+    {
+     "name": "697",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Kopřivnice, Tymphany",
+       "at": [
+        "12:08"
+       ],
+       "lay": 2
+      },
+      {
+       "fr": "Kopřivnice, Tymphany",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "12:35"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "621": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Příbor, Tatra",
+    "Frýdek-Místek, Frýdek, autobusové nádraží",
+    "Ostrava, Mor.Ostrava, Náměstí Republiky"
+   ],
+   "note": "Nový Jičín – Příbor – Frýdek-Místek, and Nový Jičín – Příbor – Ostrava. At midday one bus runs through to the Hyundai works and back. In reality the 12:11 from Frýdek-Místek and the 14:45 from Ostrava run on from Nový Jičín as 927 (13:01 and 16:01), and the 13:54 of 927 runs on as the 14:42 to Ostrava, without a change. The timetable with the road works, used here, runs to 15 Apr 2027.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "621",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Frýdek-Místek, Frýdek, autobusové nádraží",
+       "at": [
+        12
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Autopal",
+        "Nový Jičín, Suvorovova Správa silnic",
+        "Nový Jičín, Suvorovova Tech.služby",
+        "Příbor, Šibeňák",
+        "Příbor, u pošty",
+        "Příbor, Tatra",
+        "Příbor, Hájov, rozcestí",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Hukvaldy, Krnalovice",
+        "Frýdek-Místek, Chlebovice, průmyslová zóna",
+        "Frýdek-Místek, Chlebovice, střed",
+        "Frýdek-Místek, Zelinkovice",
+        "Frýdek-Místek, Místek, u Václavíků",
+        "Frýdek-Místek, Místek, Příborská",
+        "Frýdek-Místek, Místek, Politických obětí",
+        "Frýdek-Místek, Frýdek, autobusové nádraží"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Frýdek-Místek, Frýdek, autobusové nádraží",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        11
+       ],
+       "stops": [
+        "Frýdek-Místek, Frýdek, autobusové nádraží",
+        "Frýdek-Místek, Místek, poliklinika",
+        "Frýdek-Místek, Místek, Příborská",
+        "Frýdek-Místek, Místek, u Václavíků",
+        "Frýdek-Místek, Zelinkovice",
+        "Frýdek-Místek, Chlebovice, střed",
+        "Frýdek-Místek, Chlebovice, průmyslová zóna",
+        "Hukvaldy, Krnalovice",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Příbor, Hájov, rozcestí",
+        "Příbor, Tatra",
+        "Příbor, u kostela",
+        "Příbor, Šibeňák",
+        "Sedlnice, Borovec",
+        "Libhošť, Malá Vídeň",
+        "Libhošť, u kovárny",
+        "Libhošť, restaurace u Leidů",
+        "Libhošť, transformátor",
+        "Nový Jičín, Sirné lázně",
+        "Nový Jičín, průmyslový park",
+        "Nový Jičín, Hasičská zbrojnice",
+        "Nový Jičín, Suvorovova Tech.služby",
+        "Nový Jičín, Suvorovova Správa silnic",
+        "Nový Jičín, Autopal",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "621 Ostrava",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "at": [
+        "16:37"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Autopal",
+        "Nový Jičín, Suvorovova Správa silnic",
+        "Nový Jičín, Suvorovova Tech.služby",
+        "Nový Jičín, Hasičská zbrojnice",
+        "Nový Jičín, průmyslový park",
+        "Nový Jičín, Sirné lázně",
+        "Libhošť, transformátor",
+        "Libhošť, restaurace u Leidů",
+        "Libhošť, u kovárny",
+        "Libhošť, Malá Vídeň",
+        "Sedlnice, Borovec",
+        "Příbor, Šibeňák",
+        "Příbor, u pošty",
+        "Příbor, Tatra",
+        "Příbor, Hájov, rozcestí",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Hukvaldy, Krnalovice",
+        "Frýdek-Místek, Chlebovice, průmyslová zóna",
+        "Frýdek-Místek, Chlebovice, střed",
+        "Frýdek-Místek, Zelinkovice",
+        "Frýdek-Místek, Místek, u Václavíků",
+        "Frýdek-Místek, Místek, Příborská",
+        "Frýdek-Místek, Místek, Anenská",
+        "Sviadnov, ČSAD",
+        "Sviadnov, Husinec",
+        "Sviadnov, restaurace Pod Šimlem",
+        "Sviadnov, Důl Staříč 1",
+        "Žabeň, střed",
+        "Paskov, Biocel",
+        "Paskov, autoopravna",
+        "Paskov, u hřbitova",
+        "Paskov, podchod",
+        "Paskov, rozcestí k dolu",
+        "Ostrava, Hrabůvka, Benzina",
+        "Ostrava, Hrabůvka, Dřevoprodej",
+        "Ostrava, Vítkovice, Důl Jeremenko",
+        "Ostrava, Vítkovice, Český dům-Místecká",
+        "Ostrava, Vítkovice, Dolní Vítkovice",
+        "Ostrava, Mor.Ostrava, Náměstí Republiky"
+       ]
+      },
+      {
+       "fr": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "15:15"
+       ],
+       "stops": [
+        "Ostrava, Mor.Ostrava, Náměstí Republiky",
+        "Ostrava, Vítkovice, Dolní Vítkovice",
+        "Ostrava, Vítkovice, Český dům-Místecká",
+        "Ostrava, Vítkovice, Důl Jeremenko",
+        "Ostrava, Hrabůvka, Dřevoprodej",
+        "Ostrava, Hrabůvka, Benzina",
+        "Paskov, rozcestí k dolu",
+        "Paskov, podchod",
+        "Paskov, u hřbitova",
+        "Paskov, autoopravna",
+        "Paskov, Biocel",
+        "Žabeň, střed",
+        "Sviadnov, Důl Staříč 1",
+        "Sviadnov, restaurace Pod Šimlem",
+        "Sviadnov, Husinec",
+        "Sviadnov, ČSAD",
+        "Frýdek-Místek, Místek, Anenská",
+        "Frýdek-Místek, Místek, Příborská",
+        "Frýdek-Místek, Místek, u Václavíků",
+        "Frýdek-Místek, Zelinkovice",
+        "Frýdek-Místek, Chlebovice, střed",
+        "Frýdek-Místek, Chlebovice, průmyslová zóna",
+        "Hukvaldy, Krnalovice",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Příbor, Hájov, rozcestí",
+        "Příbor, Tatra",
+        "Příbor, u kostela",
+        "Příbor, Šibeňák",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "621 Hyundai",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Frýdek-Místek, Frýdek, autobusové nádraží",
+       "at": [
+        "12:35"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Autopal",
+        "Nový Jičín, Suvorovova Správa silnic",
+        "Nový Jičín, Suvorovova Tech.služby",
+        "Příbor, Šibeňák",
+        "Příbor, u pošty",
+        "Příbor, Tatra",
+        "Příbor, Hájov, rozcestí",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Hukvaldy, Krnalovice",
+        "Frýdek-Místek, Chlebovice, průmyslová zóna",
+        "Frýdek-Místek, Chlebovice, střed",
+        "Frýdek-Místek, Zelinkovice",
+        "Frýdek-Místek, Místek, u Václavíků",
+        "Frýdek-Místek, Místek, Příborská",
+        "Frýdek-Místek, Místek, Politických obětí",
+        "Frýdek-Místek, Frýdek, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 42
+      },
+      {
+       "fr": "Frýdek-Místek, Frýdek, autobusové nádraží",
+       "to": "Nošovice, PZ Hyundai - hlavní brána",
+       "lines": [
+        "621"
+       ],
+       "untimed": true,
+       "stops": [
+        "Frýdek-Místek, Frýdek, autobusové nádraží",
+        "Nošovice, PZ - jih",
+        "Nošovice, PZ Hyundai - hlavní brána"
+       ],
+       "rt": 13,
+       "hand": true,
+       "note": "through",
+       "src": "13:18"
+      },
+      {
+       "fr": "Nošovice, PZ Hyundai - hlavní brána",
+       "to": "Frýdek-Místek, Frýdek, autobusové nádraží",
+       "at": [
+        "14:18"
+       ],
+       "stops": [
+        "Nošovice, PZ Hyundai - hlavní brána",
+        "Nošovice, PZ - jih",
+        "Frýdek-Místek, Frýdek, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 17
+      },
+      {
+       "fr": "Frýdek-Místek, Frýdek, autobusové nádraží",
+       "to": "Nový Jičín, autobusové nádraží",
+       "lines": [
+        "621"
+       ],
+       "untimed": true,
+       "stops": [
+        "Frýdek-Místek, Frýdek, autobusové nádraží",
+        "Frýdek-Místek, Místek, poliklinika",
+        "Frýdek-Místek, Místek, Příborská",
+        "Frýdek-Místek, Místek, u Václavíků",
+        "Frýdek-Místek, Zelinkovice",
+        "Frýdek-Místek, Chlebovice, střed",
+        "Frýdek-Místek, Chlebovice, průmyslová zóna",
+        "Hukvaldy, Krnalovice",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Příbor, Hájov, rozcestí",
+        "Příbor, Tatra",
+        "Příbor, u kostela",
+        "Příbor, Šibeňák",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "rt": 43,
+       "hand": true,
+       "note": "through",
+       "src": "14:36"
+      }
+     ],
+     "why": "The 12:35 goes straight on from Frýdek to the Hyundai works, and the 14:18 from there straight on to Nový Jičín; passengers stay on.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "927": {
+   "core": [
+    "Kopřivnice, železniční stanice",
+    "Příbor, u škol",
+    "Nový Jičín, autobusové nádraží",
+    "Hranice, autobusová stanice"
+   ],
+   "note": "Příbor – Nový Jičín – Hranice, and one round by Polom and Bělotín, which have no other line. In reality the 13:01 and 16:01 from Nový Jičín are 621 buses from Frýdek-Místek (12:11) and Ostrava (14:45), and the 13:54 from Hranice runs on to Ostrava as 621 (14:42), without a change. The timetable with the road works, used here, runs to 30 Apr 2027.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "927",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Příbor, u škol",
+       "to": "Hranice, autobusová stanice",
+       "at": [
+        "15:44",
+        "18:14"
+       ],
+       "stops": [
+        "Příbor, u škol",
+        "Příbor, Tatra",
+        "Nový Jičín, Bezručova",
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Palackého gymnázium",
+        "Nový Jičín, Palackého garáže",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Loučka, ZD",
+        "Starý Jičín, náměstí",
+        "Starý Jičín, Starojická Lhota, pož.zbroj",
+        "Starý Jičín, Dub, restaurace",
+        "Hranice, autobusová stanice"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Hranice, autobusová stanice",
+       "to": "Kopřivnice, železniční stanice",
+       "at": [
+        "17:00",
+        "20:00"
+       ],
+       "stops": [
+        "Hranice, autobusová stanice",
+        "Starý Jičín, Dub, restaurace",
+        "Starý Jičín, Starojická Lhota, pož.zbroj",
+        "Starý Jičín, náměstí",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Loučka, Koruna",
+        "Nový Jičín, Palackého garáže",
+        "Nový Jičín, Palackého gymnázium",
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Bezručova",
+        "Příbor, Tatra",
+        "Příbor, u škol",
+        "Příbor, železniční stanice",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, železniční stanice"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Kopřivnice, železniční stanice",
+       "to": "Příbor, u škol",
+       "untimed": true,
+       "stops": [
+        "Kopřivnice, železniční stanice",
+        "Příbor, u škol"
+       ],
+       "rt": 8,
+       "hand": true,
+       "note": "empty",
+       "lines": [
+        "927"
+       ]
+      }
+     ],
+     "why": "From Kopřivnice station the bus goes empty to Příbor.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "927 Polom",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Hranice, autobusová stanice",
+       "at": [
+        "13:01"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Loučka, ZD",
+        "Starý Jičín, náměstí",
+        "Starý Jičín, Starojická Lhota, pož.zbroj",
+        "Starý Jičín, Dub, restaurace",
+        "Polom, rozcestí k železniční stanici",
+        "Polom, pošta",
+        "Polom, rozcestí k Lučicím",
+        "Bělotín, střed",
+        "Hranice, nem.",
+        "Hranice, gymnázium",
+        "Hranice, pošta",
+        "Hranice, autobusová stanice"
+       ],
+       "hand": true,
+       "rt": 44
+      },
+      {
+       "fr": "Hranice, autobusová stanice",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "13:54"
+       ],
+       "stops": [
+        "Hranice, autobusová stanice",
+        "Hranice, nem.",
+        "Hranice, gymnázium",
+        "Hranice, pošta",
+        "Bělotín, střed",
+        "Polom, rozcestí k Lučicím",
+        "Polom, pošta",
+        "Polom, rozcestí k železniční stanici",
+        "Starý Jičín, Dub, restaurace",
+        "Starý Jičín, Starojická Lhota, pož.zbroj",
+        "Starý Jičín, náměstí",
+        "Nový Jičín, Loučka, ZD",
+        "Nový Jičín, Nemocnice",
+        "Nový Jičín, Karla Kryla",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 41
+      }
+     ],
+     "why": "By Polom and Bělotín, which have no other line.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "698": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Závišice, u mostu",
+    "Kopřivnice, autobusové nádraží",
+    "Kopřivnice, Tymphany"
+   ],
+   "note": "Nový Jičín – Rybí – Kopřivnice – Tymphany by two roads out of Nový Jičín in turn: one by Bezručova and Riegrova, one by Autopal and Suvorovova. The last real bus of the afternoon leaves at 16:40.",
+   "cut": "half of them only to Kopřivnice bus station",
+   "sim": [
+    {
+     "name": "698",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Kopřivnice, Tymphany",
+       "at": [
+        "12:10"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Bezručova",
+        "Nový Jičín, Riegrova",
+        "Nový Jičín, Hřbitovní nákupní středisko",
+        "Nový Jičín, Hřbitovní domov důchodců",
+        "Nový Jičín, průmyslový park",
+        "Nový Jičín, Sirné lázně",
+        "Rybí, horní",
+        "Rybí, Fojtství",
+        "Závišice, u mostu",
+        "Závišice, rozcestí Příbor Palička",
+        "Kopřivnice, kolonie",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Tatra vrát.2",
+        "Kopřivnice, DURA",
+        "Kopřivnice, CIREX",
+        "Kopřivnice, Tymphany"
+       ],
+       "hand": true,
+       "rt": 40
+      },
+      {
+       "fr": "Kopřivnice, Tymphany",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "12:55"
+       ],
+       "stops": [
+        "Kopřivnice, Tymphany",
+        "Kopřivnice, CIREX",
+        "Kopřivnice, DURA",
+        "Kopřivnice, Tatra vrát.2",
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, kolonie",
+        "Závišice, rozcestí Příbor Palička",
+        "Závišice, u mostu",
+        "Rybí, Fojtství",
+        "Rybí, horní",
+        "Nový Jičín, Sirné lázně",
+        "Nový Jičín, průmyslový park",
+        "Nový Jičín, Hřbitovní domov důchodců",
+        "Nový Jičín, Hřbitovní nákupní středisko",
+        "Nový Jičín, Riegrova",
+        "Nový Jičín, Bezručova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 42
+      }
+     ],
+     "why": "By Bezručova and Riegrova.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "698 Autopal",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Kopřivnice, Tymphany",
+       "at": [
+        "13:10"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Autopal",
+        "Nový Jičín, Suvorovova Správa silnic",
+        "Nový Jičín, Suvorovova Tech.služby",
+        "Nový Jičín, Hasičská zbrojnice",
+        "Nový Jičín, průmyslový park",
+        "Nový Jičín, Sirné lázně",
+        "Rybí, horní",
+        "Rybí, Fojtství",
+        "Závišice, u mostu",
+        "Závišice, rozcestí Příbor Palička",
+        "Kopřivnice, kolonie",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Tatra vrát.2",
+        "Kopřivnice, DURA",
+        "Kopřivnice, CIREX",
+        "Kopřivnice, Tymphany"
+       ],
+       "hand": true,
+       "rt": 40,
+       "lay": 2
+      },
+      {
+       "fr": "Kopřivnice, Tymphany",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "13:52"
+       ],
+       "stops": [
+        "Kopřivnice, Tymphany",
+        "Kopřivnice, CIREX",
+        "Kopřivnice, DURA",
+        "Kopřivnice, Tatra vrát.2",
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, kolonie",
+        "Závišice, rozcestí Příbor Palička",
+        "Závišice, u mostu",
+        "Rybí, Fojtství",
+        "Rybí, horní",
+        "Nový Jičín, Sirné lázně",
+        "Nový Jičín, průmyslový park",
+        "Nový Jičín, Hasičská zbrojnice",
+        "Nový Jičín, Suvorovova Tech.služby",
+        "Nový Jičín, Suvorovova Správa silnic",
+        "Nový Jičín, Autopal",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 42,
+       "lay": 2
+      }
+     ],
+     "why": "By Autopal and Suvorovova.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "690": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Štramberk, restaurace Pod Bílou horou",
+    "Kopřivnice, autobusové nádraží",
+    "Kopřivnice, Tymphany"
+   ],
+   "note": "Nový Jičín – Rybí – Štramberk – Kopřivnice – Tymphany.",
+   "cut": "half of them only to Kopřivnice bus station",
+   "sim": [
+    {
+     "name": "690",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Kopřivnice, Tymphany",
+       "at": [
+        40
+       ]
+      },
+      {
+       "fr": "Kopřivnice, Tymphany",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        40
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "646": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Štramberk, restaurace Pod Bílou horou",
+    "Kopřivnice, autobusové nádraží"
+   ],
+   "note": "Nový Jičín – Rybí – Štramberk – Kopřivnice. The 14:30 from Nový Jičín goes on to Bílovec as 649 (card 649).",
+   "cut": null,
+   "sim": [
+    {
+     "name": "646",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "12:10"
+       ]
+      },
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        "13:00"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "699": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Příbor, u škol",
+    "Kopřivnice, autobusové nádraží"
+   ],
+   "note": "Nový Jičín – Libhošť – Příbor – Kopřivnice.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "699",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        25
+       ]
+      },
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        25
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "677": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Studénka, železniční stanice",
+    "Klimkovice, centrum",
+    "Ostrava, Svinov, nádraží"
+   ],
+   "note": "Nový Jičín – Studénka – Klimkovice – Ostrava-Svinov.",
+   "cut": "three of them only between Studénka and Svinov",
+   "sim": [
+    {
+     "name": "677",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Ostrava, Svinov, nádraží",
+       "knot": "Studénka, železniční stanice",
+       "knot_at": [
+        34
+       ]
+      },
+      {
+       "fr": "Ostrava, Svinov, nádraží",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        35
+       ],
+       "stops": [
+        "Ostrava, Svinov, nádraží",
+        "Ostrava, Svinov, mosty",
+        "Ostrava, Poruba, vozovna",
+        "Ostrava, Poruba, VŠB-TUO",
+        "Ostrava, Poruba, Fakultní nemocnice",
+        "Ostrava, Poruba, PZ",
+        "Klimkovice, Václavovice",
+        "Klimkovice, hřbitov",
+        "Klimkovice, centrum",
+        "Klimkovice, u rybníčku",
+        "Olbramice, rozcestí",
+        "Bravantice, hřbitov",
+        "Bravantice, u mostu",
+        "Bravantice, transformátor",
+        "Bravantice, rozcestí Studénka",
+        "Studénka, hor.konec",
+        "Studénka, Dělnický dům",
+        "Studénka, základní škola",
+        "Studénka, stavebniny",
+        "Studénka, Butovice, Kotvice",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, LIDL",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, železniční stanice",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, Nová Horka",
+        "Bartošovice, u žel.mostu",
+        "Bartošovice, obecní úřad",
+        "Bartošovice, Hukovice, sídliště",
+        "Bartošovice, Hukovice, Jednota",
+        "Kunín, restaurace",
+        "Kunín, u kovárny",
+        "Kunín, zdrav.stř.",
+        "Kunín, mlékárna",
+        "Šenov u N.Jičína, kostel",
+        "Šenov u N.Jičína, opravárenský závod",
+        "Šenov u N.Jičína, Tatra",
+        "Šenov u N.Jičína, autoservis",
+        "Šenov u N.Jičína, Jeremenkova",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "670": {
+   "core": [
+    "Nový Jičín, autobusové nádraží",
+    "Sedlnice, obecní úřad",
+    "Mošnov, Airport nádraží",
+    "Ostrava, Dubina",
+    "Ostrava, Hrabůvka, Poliklinika",
+    "Ostrava, Mor.Ostrava, Náměstí Republiky"
+   ],
+   "note": "Nový Jičín – Sedlnice – Mošnov, Airport – Ostrava, Dubina – Náměstí Republiky. Shift buses run between Ostrava and the Mošnov industrial zone.",
+   "cut": "most of them only to Dubina or Hrabůvka",
+   "sim": [
+    {
+     "name": "670",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "at": [
+        5
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Autopal",
+        "Nový Jičín, Suvorovova Správa silnic",
+        "Nový Jičín, Suvorovova Tech.služby",
+        "Nový Jičín, Hasičská zbrojnice",
+        "Nový Jičín, průmyslový park",
+        "Nový Jičín, Sirné lázně",
+        "Libhošť, transformátor",
+        "Libhošť, restaurace u Leidů",
+        "Libhošť, u kovárny",
+        "Libhošť, Malá Vídeň",
+        "Sedlnice, Borovec",
+        "Sedlnice, škola",
+        "Sedlnice, u Čuntů",
+        "Sedlnice, obecní úřad",
+        "Sedlnice, rozcestí Bartošovice",
+        "Sedlnice, Jednota",
+        "Sedlnice, PZ Mošnov OAMP 2",
+        "Mošnov, PZ Mobis",
+        "Mošnov, OAMP",
+        "Mošnov, PZ Cromodora",
+        "Mošnov, PZ BEHR",
+        "Mošnov, Malá Strana",
+        "Mošnov, u kruháče",
+        "Mošnov, Airport nádraží",
+        "Petřvald, Vysocký",
+        "Petřvald, kino",
+        "Petřvald, náměstí",
+        "Petřvald, u Ševčíků",
+        "Petřvald, u Klimků",
+        "Stará Ves n.Ondř., křižovatka",
+        "Krmelín, Světlov",
+        "Krmelín, u lesa",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Ostrava, Dubina",
+        "Ostrava, Hrabůvka, Poliklinika",
+        "Ostrava, Hrabůvka, Dřevoprodej",
+        "Ostrava, Vítkovice, Důl Jeremenko",
+        "Ostrava, Vítkovice, Český dům-Místecká",
+        "Ostrava, Vítkovice, Dolní Vítkovice",
+        "Ostrava, Mor.Ostrava, Náměstí Republiky"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "to": "Nový Jičín, autobusové nádraží",
+       "at": [
+        35
+       ],
+       "stops": [
+        "Ostrava, Mor.Ostrava, Náměstí Republiky",
+        "Ostrava, Vítkovice, Dolní Vítkovice",
+        "Ostrava, Vítkovice, Český dům-Místecká",
+        "Ostrava, Vítkovice, Důl Jeremenko",
+        "Ostrava, Hrabůvka, Dřevoprodej",
+        "Ostrava, Hrabůvka, Poliklinika",
+        "Ostrava, Dubina",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Krmelín, u lesa",
+        "Krmelín, Světlov",
+        "Stará Ves n.Ondř., křižovatka",
+        "Petřvald, u Klimků",
+        "Petřvald, u Ševčíků",
+        "Petřvald, náměstí",
+        "Petřvald, kino",
+        "Petřvald, Vysocký",
+        "Petřvald, Dvorek",
+        "Mošnov, tělocvična",
+        "Mošnov, Airport nádraží",
+        "Mošnov, u kruháče",
+        "Mošnov, Malá Strana",
+        "Mošnov, PZ BEHR",
+        "Mošnov, PZ Cromodora",
+        "Mošnov, OAMP",
+        "Mošnov, PZ Mobis",
+        "Sedlnice, PZ Mošnov OAMP 2",
+        "Sedlnice, Jednota",
+        "Sedlnice, rozcestí Bartošovice",
+        "Sedlnice, obecní úřad",
+        "Sedlnice, u Čuntů",
+        "Sedlnice, škola",
+        "Sedlnice, Borovec",
+        "Libhošť, Malá Vídeň",
+        "Libhošť, u kovárny",
+        "Libhošť, restaurace u Leidů",
+        "Libhošť, transformátor",
+        "Nový Jičín, Sirné lázně",
+        "Nový Jičín, průmyslový park",
+        "Nový Jičín, Hasičská zbrojnice",
+        "Nový Jičín, Suvorovova Tech.služby",
+        "Nový Jičín, Suvorovova Správa silnic",
+        "Nový Jičín, Autopal",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "670 Mošnov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "to": "Mošnov, PZ Mobis",
+       "at": [
+        "12:57"
+       ],
+       "notvia": [
+        "Nový Jičín, autobusové nádraží"
+       ]
+      },
+      {
+       "fr": "Mošnov, PZ Mobis",
+       "to": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "at": [
+        "14:14"
+       ],
+       "notvia": [
+        "Nový Jičín, autobusové nádraží"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "331": {
+   "core": [
+    "Ostrava, Mor.Ostrava, Muglinovská",
+    "Ostrava, Přívoz, sad B.Němcové",
+    "Ostrava, Dubina",
+    "Mošnov, Airport nádraží"
+   ],
+   "note": "Shift bus Ostrava, Přívoz – Mošnov industrial zone, every eight hours. The real 19:26 from Mošnov, OAMP to Ostrava, Dubina has no departure here.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "331",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Ostrava, Přívoz, sad B.Němcové",
+       "to": "Mošnov, Airport nádraží",
+       "at": [
+        "12:50"
+       ],
+       "stops": [
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Mor.Ostrava, Nákladní",
+        "Ostrava, Nová Ves, vodárna",
+        "Ostrava, Zábřeh, Hotel Bělský les",
+        "Ostrava, Stará Bělá, Bělský les",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Krmelín, u lesa",
+        "Krmelín, Světlov",
+        "Stará Ves n.Ondř., křižovatka",
+        "Mošnov, Airport nádraží",
+        "Mošnov, PZ BEHR",
+        "Mošnov, PZ Cromodora",
+        "Mošnov, OAMP",
+        "Mošnov, PZ Mobis",
+        "Sedlnice, PZ Mošnov OAMP 2",
+        "Sedlnice, PZ Mošnov Contera Park",
+        "Mošnov, Airport nádraží"
+       ],
+       "hand": true,
+       "rt": 49
+      },
+      {
+       "fr": "Mošnov, Airport nádraží",
+       "to": "Ostrava, Mor.Ostrava, Muglinovská",
+       "at": [
+        "14:10"
+       ],
+       "stops": [
+        "Mošnov, Airport nádraží",
+        "Sedlnice, PZ Mošnov Contera Park",
+        "Sedlnice, PZ Mošnov OAMP 2",
+        "Mošnov, PZ Mobis",
+        "Mošnov, OAMP",
+        "Mošnov, PZ Cromodora",
+        "Mošnov, PZ BEHR",
+        "Mošnov, Airport nádraží",
+        "Stará Ves n.Ondř., křižovatka",
+        "Krmelín, Světlov",
+        "Krmelín, u lesa",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Ostrava, Dubina",
+        "Ostrava, Stará Bělá, Bělský les",
+        "Ostrava, Zábřeh, Hotel Bělský les",
+        "Ostrava, Nová Ves, vodárna",
+        "Ostrava, Mor.Ostrava, Nákladní",
+        "Ostrava, Přívoz, sad B.Němcové",
+        "Ostrava, Mor.Ostrava, Muglinovská"
+       ],
+       "hand": true,
+       "rt": 54
+      },
+      {
+       "fr": "Ostrava, Mor.Ostrava, Muglinovská",
+       "to": "Ostrava, Přívoz, sad B.Němcové",
+       "untimed": true,
+       "stops": [
+        "Ostrava, Mor.Ostrava, Muglinovská",
+        "Ostrava, Přívoz, sad B.Němcové"
+       ],
+       "rt": 3,
+       "hand": true,
+       "note": "empty",
+       "lines": [
+        "331"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "632": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Příbor, u škol",
+    "Mošnov, Airport nádraží"
+   ],
+   "note": "Shift buses Kopřivnice – Příbor – Mošnov industrial zone, every eight hours: one round by Mobis and Cromodora, one by Contera Park.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "632",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Mošnov, Airport nádraží",
+       "at": [
+        "12:55"
+       ],
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Příbor, železniční stanice",
+        "Příbor, u škol",
+        "Příbor, u Volného",
+        "Skotnice, na dálnici",
+        "Mošnov, Malá Strana",
+        "Mošnov, u kruháče",
+        "Mošnov, PZ Mobis",
+        "Mošnov, OAMP",
+        "Mošnov, PZ Cromodora",
+        "Mošnov, PZ BEHR",
+        "Mošnov, Airport nádraží"
+       ],
+       "hand": true,
+       "rt": 40,
+       "notvia": [
+        "Sedlnice, PZ Mošnov Contera Park"
+       ]
+      },
+      {
+       "fr": "Mošnov, Airport nádraží",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "14:13"
+       ],
+       "stops": [
+        "Mošnov, Airport nádraží",
+        "Mošnov, PZ BEHR",
+        "Mošnov, PZ Cromodora",
+        "Mošnov, OAMP",
+        "Mošnov, PZ Mobis",
+        "Mošnov, u kruháče",
+        "Mošnov, Malá Strana",
+        "Skotnice, na dálnici",
+        "Příbor, u Volného",
+        "Příbor, u škol",
+        "Příbor, železniční stanice",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 37,
+       "notvia": [
+        "Sedlnice, PZ Mošnov Contera Park"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "632 Contera Park",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Mošnov, Airport nádraží",
+       "at": [
+        "12:58"
+       ],
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Příbor, železniční stanice",
+        "Příbor, u škol",
+        "Příbor, u Volného",
+        "Skotnice, na dálnici",
+        "Mošnov, Malá Strana",
+        "Mošnov, u kruháče",
+        "Sedlnice, PZ Mošnov OAMP 2",
+        "Sedlnice, PZ Mošnov Contera Park",
+        "Mošnov, Airport nádraží"
+       ],
+       "hand": true,
+       "rt": 41,
+       "via": [
+        "Sedlnice, PZ Mošnov Contera Park"
+       ]
+      },
+      {
+       "fr": "Mošnov, Airport nádraží",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "14:08"
+       ],
+       "stops": [
+        "Mošnov, Airport nádraží",
+        "Sedlnice, PZ Mošnov Contera Park",
+        "Sedlnice, PZ Mošnov OAMP 2",
+        "Mošnov, u kruháče",
+        "Mošnov, Malá Strana",
+        "Skotnice, na dálnici",
+        "Příbor, u Volného",
+        "Příbor, u škol",
+        "Příbor, železniční stanice",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 35,
+       "via": [
+        "Sedlnice, PZ Mošnov Contera Park"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "633": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Veřovice, škola",
+    "Bordovice, rozcestí",
+    "Frenštát p.Radh., železniční stanice"
+   ],
+   "note": "Kopřivnice – Štramberk – Ženklava – Veřovice, one round Tymphany – Bordovice – Kopřivnice and one trip on to Frenštát.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "633",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kopřivnice, Tymphany",
+       "to": "Bordovice, rozcestí",
+       "at": [
+        "14:03"
+       ],
+       "stops": [
+        "Kopřivnice, Tymphany",
+        "Kopřivnice, CIREX",
+        "Kopřivnice, DURA",
+        "Kopřivnice, Tatra vrát.2",
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, restaurace Pod kaštany",
+        "Kopřivnice, Štramberská",
+        "Kopřivnice, Uhelné sklady",
+        "Štramberk, restaurace Palárna",
+        "Štramberk, sídliště Bařiny",
+        "Ženklava, most",
+        "Ženklava, kostel",
+        "Ženklava, Lacina",
+        "Veřovice, rozcestí směr Ženklava",
+        "Veřovice, SITEX",
+        "Veřovice, škola",
+        "Veřovice, nákupní středisko",
+        "Veřovice, železniční stanice",
+        "Bordovice, Růže",
+        "Bordovice, rozcestí"
+       ],
+       "hand": true,
+       "rt": 49
+      },
+      {
+       "fr": "Bordovice, rozcestí",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "14:52"
+       ],
+       "stops": [
+        "Bordovice, rozcestí",
+        "Bordovice, Růže",
+        "Veřovice, železniční stanice",
+        "Veřovice, nákupní středisko",
+        "Veřovice, škola",
+        "Veřovice, SITEX",
+        "Veřovice, rozcestí směr Ženklava",
+        "Ženklava, Lacina",
+        "Ženklava, kostel",
+        "Ženklava, most",
+        "Štramberk, sídliště Bařiny",
+        "Štramberk, restaurace Palárna",
+        "Kopřivnice, Uhelné sklady",
+        "Kopřivnice, Štramberská",
+        "Kopřivnice, restaurace Pod kaštany",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 32,
+       "lay": 0
+      },
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Kopřivnice, Tymphany",
+       "untimed": true,
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Tymphany"
+       ],
+       "rt": 9,
+       "hand": true,
+       "note": "empty",
+       "lines": [
+        "633"
+       ]
+      }
+     ],
+     "why": "At Bordovice the bus turns at once, as in reality.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "633 Frenštát",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Frenštát p.Radh., železniční stanice",
+       "at": [
+        "13:00"
+       ]
+      },
+      {
+       "fr": "Frenštát p.Radh., železniční stanice",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "11:17"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "634": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Kopřivnice, Mniší, střed",
+    "Lichnov, obecní úřad",
+    "Frenštát p.Radh., u škol",
+    "Frenštát p.Radh., železniční stanice"
+   ],
+   "note": "Kopřivnice – Vlčovice – Mniší – Lichnov – Frenštát by two roads out of Kopřivnice, one by Lubina and one by the Tatra works. In reality the 19:17 from Frenštát runs on from Kopřivnice as 653 (20:00), without a change.",
+   "cut": "half of them only to Frenštát, u škol, one stop before the station",
+   "sim": [
+    {
+     "name": "634",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Frenštát p.Radh., železniční stanice",
+       "at": [
+        "13:38"
+       ],
+       "via": [
+        "Kopřivnice, Lubina, rozcestí"
+       ]
+      },
+      {
+       "fr": "Frenštát p.Radh., železniční stanice",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "14:25"
+       ],
+       "via": [
+        "Kopřivnice, Lubina, rozcestí"
+       ]
+      }
+     ],
+     "why": "By Lubina.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "634 Tatra",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Frenštát p.Radh., železniční stanice",
+       "at": [
+        "14:28"
+       ],
+       "via": [
+        "Kopřivnice, Tatra vrát.2"
+       ]
+      },
+      {
+       "fr": "Frenštát p.Radh., železniční stanice",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "13:15"
+       ],
+       "via": [
+        "Kopřivnice, Tatra vrát.2"
+       ]
+      }
+     ],
+     "why": "By the Tatra works.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "635": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Kopřivnice, Vlčovice, rozcestí",
+    "Frenštát p.Radh., u škol"
+   ],
+   "note": "Kopřivnice – Vlčovice – Frenštát, the short road without Mniší and Lichnov. In reality the 13:51 runs on from Frenštát to Kunčice as 651 (14:20), and the 14:25 from Frenštát is the 660 bus from Trojanovice, konečná (14:16), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "635",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Frenštát p.Radh., u škol",
+       "at": [
+        "12:28"
+       ],
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Tatra vrát.2",
+        "Kopřivnice, DURA",
+        "Kopřivnice, Erich Jaeger",
+        "Kopřivnice, Vlčovice, Zábřežky",
+        "Kopřivnice, Vlčovice, rozcestí",
+        "Kopřivnice, Vlčovice, u kostela",
+        "Tichá, rozcestí Tichá",
+        "Lichnov, restaurace Na Okluku",
+        "Frenštát p.Radh., restaurace Na šenku",
+        "Frenštát p.Radh., Dolní",
+        "Frenštát p.Radh., u škol"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "12:55"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "635 Continental",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., Continental",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "14:12"
+       ],
+       "stops": [
+        "Frenštát p.Radh., Continental",
+        "Frenštát p.Radh., u škol",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 18
+      },
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Frenštát p.Radh., Continental",
+       "at": [
+        "5:13"
+       ]
+      }
+     ],
+     "why": "A school-day bus from the Continental stop straight to Kopřivnice; back at the time of the morning bus (5:13).",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "637": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Tichá, kulturní dům",
+    "Kozlovice, střed",
+    "Lhotka, střed"
+   ],
+   "note": "Kopřivnice – Tatra works – Tichá – Kozlovice; the 18:50 runs on to Lhotka. The 14:26 from Kopřivnice carries the number 636.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "637",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Kozlovice, střed",
+       "lines": [
+        "637",
+        "636"
+       ],
+       "at": [
+        "14:26",
+        "16:32"
+       ],
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Tatra vrát.2",
+        "Kopřivnice, DURA",
+        "Kopřivnice, Erich Jaeger",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Vlčovice, Zábřežky",
+        "Kopřivnice, Vlčovice, rozcestí",
+        "Kopřivnice, Vlčovice, u kostela",
+        "Tichá, rozcestí Tichá",
+        "Tichá, restaurace Pod Hůrkou",
+        "Tichá, u lomu",
+        "Tichá, u lávky",
+        "Tichá, kulturní dům",
+        "Tichá, u Adamce",
+        "Kozlovice, na kopci",
+        "Kozlovice, u kříže",
+        "Kozlovice, U váhy",
+        "Kozlovice, střed"
+       ],
+       "hand": true,
+       "rt": 30,
+       "notvia": [
+        "Lhotka, střed"
+       ]
+      },
+      {
+       "fr": "Kozlovice, střed",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "15:03",
+        "17:13"
+       ],
+       "notvia": [
+        "Lhotka, střed"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "637 Lhotka",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Lhotka, střed",
+       "at": [
+        "18:50"
+       ]
+      },
+      {
+       "fr": "Lhotka, střed",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "21:06"
+       ]
+      }
+     ],
+     "why": "Back at the time of the evening bus from Lhotka (21:06); it passes Kozlovice at 13:13, where a real bus starts.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "638": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Kopřivnice, Lubina, točna",
+    "Hukvaldy, Rychaltice, pod mostem"
+   ],
+   "note": "Kopřivnice – Lubina – Hájov – Hukvaldy, Rychaltice.",
+   "cut": "one round only to Lubina",
+   "sim": [
+    {
+     "name": "638",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Hukvaldy, Rychaltice, pod mostem",
+       "at": [
+        43
+       ]
+      },
+      {
+       "fr": "Hukvaldy, Rychaltice, pod mostem",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        19
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "641": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Příbor, u škol",
+    "Mošnov, kulturní dům",
+    "Ostrava, Dubina",
+    "Ostrava, Hrabůvka, Poliklinika",
+    "Ostrava, Mor.Ostrava, Náměstí Republiky"
+   ],
+   "note": "Kopřivnice – Příbor – Mošnov – Petřvald – Ostrava, Dubina – Náměstí Republiky, from Kopřivnice every hour at :25.",
+   "cut": "most of them only to Dubina or Hrabůvka",
+   "sim": [
+    {
+     "name": "641",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "at": [
+        25
+       ],
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, kolonie",
+        "Závišice, rozcestí Příbor Palička",
+        "Závišice, Paseky",
+        "Příbor, točna",
+        "Příbor, kolonie",
+        "Příbor, Štramberská",
+        "Příbor, u škol",
+        "Příbor, u Volného",
+        "Skotnice, na dálnici",
+        "Skotnice, Stikovec",
+        "Skotnice, Skorotín",
+        "Mošnov, mlýn",
+        "Mošnov, kulturní dům",
+        "Petřvald, Dvorek",
+        "Petřvald, Vysocký",
+        "Petřvald, kino",
+        "Petřvald, náměstí",
+        "Petřvald, u Ševčíků",
+        "Petřvald, u Klimků",
+        "Stará Ves n.Ondř., křižovatka",
+        "Krmelín, Světlov",
+        "Krmelín, u lesa",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Ostrava, Dubina",
+        "Ostrava, Hrabůvka, Poliklinika",
+        "Ostrava, Hrabůvka, Dřevoprodej",
+        "Ostrava, Vítkovice, Důl Jeremenko",
+        "Ostrava, Vítkovice, Český dům-Místecká",
+        "Ostrava, Vítkovice, Dolní Vítkovice",
+        "Ostrava, Mor.Ostrava, Náměstí Republiky"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        15
+       ],
+       "stops": [
+        "Ostrava, Mor.Ostrava, Náměstí Republiky",
+        "Ostrava, Vítkovice, Dolní Vítkovice",
+        "Ostrava, Vítkovice, Český dům-Místecká",
+        "Ostrava, Vítkovice, Důl Jeremenko",
+        "Ostrava, Hrabůvka, Dřevoprodej",
+        "Ostrava, Hrabůvka, Poliklinika",
+        "Ostrava, Dubina",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Krmelín, u lesa",
+        "Krmelín, Světlov",
+        "Stará Ves n.Ondř., křižovatka",
+        "Petřvald, u Klimků",
+        "Petřvald, u Ševčíků",
+        "Petřvald, náměstí",
+        "Petřvald, kino",
+        "Petřvald, Vysocký",
+        "Petřvald, Dvorek",
+        "Mošnov, kulturní dům",
+        "Mošnov, mlýn",
+        "Skotnice, Skorotín",
+        "Skotnice, Stikovec",
+        "Skotnice, na dálnici",
+        "Příbor, u Volného",
+        "Příbor, u škol",
+        "Příbor, Štramberská",
+        "Příbor, kolonie",
+        "Příbor, točna",
+        "Závišice, Paseky",
+        "Závišice, rozcestí Příbor Palička",
+        "Kopřivnice, kolonie",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "641 Tatra",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kopřivnice, Tatra vrát.2",
+       "to": "Ostrava, Hrabůvka, Poliklinika",
+       "at": [
+        "14:45"
+       ],
+       "stops": [
+        "Kopřivnice, Tatra vrát.2",
+        "Kopřivnice, DURA",
+        "Kopřivnice, Erich Jaeger",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, kolonie",
+        "Závišice, rozcestí Příbor Palička",
+        "Závišice, Paseky",
+        "Příbor, točna",
+        "Příbor, kolonie",
+        "Příbor, Štramberská",
+        "Příbor, u škol",
+        "Příbor, u Volného",
+        "Skotnice, na dálnici",
+        "Skotnice, Stikovec",
+        "Skotnice, Skorotín",
+        "Mošnov, mlýn",
+        "Mošnov, kulturní dům",
+        "Petřvald, Dvorek",
+        "Petřvald, Vysocký",
+        "Petřvald, kino",
+        "Petřvald, náměstí",
+        "Petřvald, u Ševčíků",
+        "Petřvald, u Klimků",
+        "Stará Ves n.Ondř., křižovatka",
+        "Krmelín, Světlov",
+        "Krmelín, u lesa",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Ostrava, Dubina",
+        "Ostrava, Hrabůvka, Poliklinika"
+       ],
+       "hand": true,
+       "rt": 67
+      },
+      {
+       "fr": "Ostrava, Hrabůvka, Poliklinika",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "15:52"
+       ],
+       "stops": [
+        "Ostrava, Hrabůvka, Poliklinika",
+        "Ostrava, Dubina",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Krmelín, u lesa",
+        "Krmelín, Světlov",
+        "Stará Ves n.Ondř., křižovatka",
+        "Petřvald, u Klimků",
+        "Petřvald, u Ševčíků",
+        "Petřvald, náměstí",
+        "Petřvald, kino",
+        "Petřvald, Vysocký",
+        "Petřvald, Dvorek",
+        "Mošnov, kulturní dům",
+        "Mošnov, mlýn",
+        "Skotnice, Skorotín",
+        "Skotnice, Stikovec",
+        "Skotnice, na dálnici",
+        "Příbor, u Volného",
+        "Příbor, u škol",
+        "Příbor, Štramberská",
+        "Příbor, kolonie",
+        "Příbor, točna",
+        "Závišice, Paseky",
+        "Závišice, rozcestí Příbor Palička",
+        "Kopřivnice, kolonie",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 60,
+       "lay": 0
+      },
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Kopřivnice, Tatra vrát.2",
+       "untimed": true,
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Tatra vrát.2"
+       ],
+       "rt": 3,
+       "hand": true,
+       "note": "empty",
+       "lines": [
+        "641"
+       ]
+      }
+     ],
+     "why": "The extra 14:45 from the gate of the Tatra works. It turns at Hrabůvka at once, ends at Kopřivnice bus station and goes empty to the gate.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "373": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Příbor, u škol",
+    "Trnávka, požární zbrojnice",
+    "Petřvald, náměstí",
+    "Ostrava, Dubina"
+   ],
+   "note": "Kopřivnice – Příbor – Trnávka – Petřvald – Ostrava, Dubina, every hour as in reality. One early afternoon round runs on from Trnávka to Brušperk as 374. In reality the 12:38 also runs on from Trnávka, to Ostrava-Svinov as 374 (13:20), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "373",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Ostrava, Dubina",
+       "at": [
+        38
+       ]
+      },
+      {
+       "fr": "Ostrava, Dubina",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        20
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "373 + 374",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Trnávka, dvorek",
+       "at": [
+        "13:08"
+       ],
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Příbor, železniční stanice",
+        "Příbor, u škol",
+        "Příbor, Tatra",
+        "Příbor, Hájov, ČSSS",
+        "Příbor, Hájov, kaple",
+        "Příbor, Hájov, U Matulů",
+        "Příbor, Hájov, Brus",
+        "Příbor, Hájov, rozcestí",
+        "Kateřinice, horní konec",
+        "Kateřinice, garáž ČSAD",
+        "Kateřinice, požární zbrojnice",
+        "Kateřinice, u dubu",
+        "Trnávka, dvorek"
+       ],
+       "hand": true,
+       "rt": 42
+      },
+      {
+       "fr": "Trnávka, dvorek",
+       "to": "Brušperk, střed",
+       "lines": [
+        "374"
+       ],
+       "untimed": true,
+       "stops": [
+        "Trnávka, dvorek",
+        "Brušperk, u Chamrádů",
+        "Brušperk, střed"
+       ],
+       "rt": 6,
+       "hand": true,
+       "note": "through",
+       "src": "13:50"
+      },
+      {
+       "fr": "Brušperk, střed",
+       "to": "Trnávka, požární zbrojnice",
+       "lines": [
+        "374"
+       ],
+       "at": [
+        "14:10"
+       ],
+       "stops": [
+        "Brušperk, střed",
+        "Brušperk, u Chamrádů",
+        "Trnávka, dvorek",
+        "Trnávka, Jednota",
+        "Trnávka, požární zbrojnice"
+       ],
+       "hand": true,
+       "rt": 8
+      },
+      {
+       "fr": "Trnávka, požární zbrojnice",
+       "to": "Kopřivnice, autobusové nádraží",
+       "lines": [
+        "373"
+       ],
+       "untimed": true,
+       "stops": [
+        "Trnávka, požární zbrojnice",
+        "Trnávka, Jednota",
+        "Trnávka, dvorek",
+        "Kateřinice, u dubu",
+        "Kateřinice, požární zbrojnice",
+        "Kateřinice, garáž ČSAD",
+        "Kateřinice, horní konec",
+        "Příbor, Hájov, rozcestí",
+        "Příbor, Tatra",
+        "Příbor, u škol",
+        "Příbor, železniční stanice",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "rt": 39,
+       "hand": true,
+       "note": "through",
+       "src": "14:18"
+      }
+     ],
+     "why": "Out as 373, straight on from Trnávka to Brušperk as 374, and the same way back; passengers stay on.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "374": {
+   "core": [
+    "Ostrava, Svinov, mosty",
+    "Ostrava, Zábřeh, Kotva",
+    "Stará Ves n.Ondř., pošta",
+    "Brušperk, střed",
+    "Trnávka, požární zbrojnice"
+   ],
+   "note": "Ostrava, Svinov – Stará Ves – Brušperk – Trnávka, every hour as in reality. One more round runs with 373 (card 373). In reality the 13:20 from Trnávka is the 373 bus from Kopřivnice (12:38), and the 15:35 from Brušperk is the 376 bus from Dubina (15:10), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "374",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Svinov, mosty",
+       "to": "Trnávka, požární zbrojnice",
+       "at": [
+        30
+       ]
+      },
+      {
+       "fr": "Trnávka, požární zbrojnice",
+       "to": "Ostrava, Svinov, mosty",
+       "at": [
+        35
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "374 Stará Ves",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Stará Ves n.Ondř., pošta",
+       "to": "Brušperk, střed",
+       "at": [
+        "12:39"
+       ],
+       "notvia": [
+        "Trnávka, požární zbrojnice",
+        "Ostrava, Svinov, mosty"
+       ]
+      },
+      {
+       "fr": "Brušperk, střed",
+       "to": "Stará Ves n.Ondř., pošta",
+       "at": [
+        "13:16"
+       ],
+       "core_to": "Stará Ves n.Ondř., Na drahách",
+       "stops": [
+        "Brušperk, střed",
+        "Brušperk, Staroveská",
+        "Stará Ves n.Ondř., Na hůře",
+        "Stará Ves n.Ondř., u dubu",
+        "Stará Ves n.Ondř., Na drahách",
+        "Stará Ves n.Ondř., pošta"
+       ],
+       "hand": true,
+       "rt": 9
+      }
+     ],
+     "why": "On school days. The 13:16 really ends one stop earlier, at Na drahách.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "371": {
+   "core": [
+    "Ostrava, Dubina",
+    "Brušperk, střed",
+    "Hukvaldy, Rychaltice, pod mostem",
+    "Hukvaldy, hotel",
+    "Kozlovice, střed",
+    "Ostrava, Mor.Ostrava, Náměstí Republiky"
+   ],
+   "note": "Ostrava, Dubina – Brušperk – Hukvaldy by two lines in turn, together every hour from Dubina: one runs on to Kozlovice, the other from Náměstí Republiky to Horní Sklenov.",
+   "cut": "half of them only to Hukvaldy, one to Horní Sklenov, and only two evening buses to Náměstí Republiky",
+   "sim": [
+    {
+     "name": "371",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Ostrava, Dubina",
+       "to": "Kozlovice, střed",
+       "at": [
+        "17:55"
+       ]
+      },
+      {
+       "fr": "Kozlovice, střed",
+       "to": "Ostrava, Dubina",
+       "at": [
+        "15:09"
+       ]
+      }
+     ],
+     "why": "To Kozlovice.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "371 Horní Sklenov",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "to": "Hukvaldy, Horní Sklenov, restaurace",
+       "at": [
+        "16:40"
+       ],
+       "stops": [
+        "Ostrava, Mor.Ostrava, Náměstí Republiky",
+        "Ostrava, Vítkovice, Dolní Vítkovice",
+        "Ostrava, Vítkovice, Český dům-Místecká",
+        "Ostrava, Vítkovice, Důl Jeremenko",
+        "Ostrava, Hrabůvka, Dřevoprodej",
+        "Ostrava, Hrabůvka, Poliklinika",
+        "Ostrava, Dubina",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Krmelín, u lesa",
+        "Krmelín, has.zbroj.",
+        "Krmelín, Benátky",
+        "Brušperk, Petřín",
+        "Brušperk, Krmelínská",
+        "Brušperk, střed",
+        "Brušperk, u Chamrádů",
+        "Fryčovice, koupaliště",
+        "Fryčovice, u bramborárny",
+        "Fryčovice, u Konečných",
+        "Fryčovice, Chamrád",
+        "Fryčovice, Uhelný průzkum",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Hukvaldy, Rychaltice, u dvora",
+        "Hukvaldy, Dolní Sklenov, restaurace",
+        "Hukvaldy, Dolní Sklenov, škola",
+        "Hukvaldy, Dolní Sklenov, rozcestí",
+        "Hukvaldy, hotel",
+        "Hukvaldy, Drážky",
+        "Hukvaldy, Horní Sklenov, restaurace"
+       ],
+       "hand": true,
+       "rt": 52
+      },
+      {
+       "fr": "Hukvaldy, Horní Sklenov, restaurace",
+       "to": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "at": [
+        "17:45"
+       ],
+       "stops": [
+        "Hukvaldy, Horní Sklenov, restaurace",
+        "Hukvaldy, Drážky",
+        "Hukvaldy, hotel",
+        "Hukvaldy, Dolní Sklenov, rozcestí",
+        "Hukvaldy, Dolní Sklenov, škola",
+        "Hukvaldy, Dolní Sklenov, restaurace",
+        "Hukvaldy, Rychaltice, u dvora",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Fryčovice, Uhelný průzkum",
+        "Fryčovice, Chamrád",
+        "Fryčovice, u Konečných",
+        "Fryčovice, u bramborárny",
+        "Fryčovice, koupaliště",
+        "Brušperk, u Chamrádů",
+        "Brušperk, střed",
+        "Brušperk, Krmelínská",
+        "Brušperk, Petřín",
+        "Krmelín, Benátky",
+        "Krmelín, u lesa",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Ostrava, Dubina",
+        "Ostrava, Hrabůvka, Poliklinika",
+        "Ostrava, Hrabůvka, Dřevoprodej",
+        "Ostrava, Vítkovice, Důl Jeremenko",
+        "Ostrava, Vítkovice, Český dům-Místecká",
+        "Ostrava, Vítkovice, Dolní Vítkovice",
+        "Ostrava, Mor.Ostrava, Náměstí Republiky"
+       ],
+       "hand": true,
+       "rt": 47
+      }
+     ],
+     "why": "Ostrava, Náměstí Republiky – Dubina – Hukvaldy – Horní Sklenov.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "372 + 371",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "to": "Brušperk, střed",
+       "lines": [
+        "372"
+       ],
+       "at": [
+        "14:35"
+       ],
+       "stops": [
+        "Ostrava, Mor.Ostrava, Náměstí Republiky",
+        "Ostrava, Vítkovice, Dolní Vítkovice",
+        "Ostrava, Vítkovice, Český dům-Místecká",
+        "Ostrava, Vítkovice, Důl Jeremenko",
+        "Ostrava, Hrabůvka, Dřevoprodej",
+        "Ostrava, Hrabůvka, Benzina",
+        "Ostrava, Hrabová, Žižkovská",
+        "Ostrava, Nová Bělá, pod kopcem",
+        "Ostrava, Nová Bělá, U Balcara",
+        "Krmelín, u lesa",
+        "Krmelín, has.zbroj.",
+        "Krmelín, Benátky",
+        "Brušperk, Petřín",
+        "Brušperk, Krmelínská",
+        "Brušperk, střed"
+       ],
+       "hand": true,
+       "rt": 29
+      },
+      {
+       "fr": "Brušperk, střed",
+       "to": "Kozlovice, střed",
+       "lines": [
+        "371"
+       ],
+       "untimed": true,
+       "stops": [
+        "Brušperk, střed",
+        "Brušperk, u Chamrádů",
+        "Fryčovice, koupaliště",
+        "Fryčovice, u bramborárny",
+        "Fryčovice, u Konečných",
+        "Fryčovice, Chamrád",
+        "Fryčovice, Uhelný průzkum",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Hukvaldy, Rychaltice, u dvora",
+        "Hukvaldy, Dolní Sklenov, restaurace",
+        "Hukvaldy, Dolní Sklenov, škola",
+        "Hukvaldy, Dolní Sklenov, rozcestí",
+        "Hukvaldy, hotel",
+        "Hukvaldy, Dolní Sklenov, rozcestí",
+        "Hukvaldy, Losert",
+        "Kozlovice, hájenka",
+        "Kozlovice, Rybí",
+        "Kozlovice, Měrkovice, Dvůr",
+        "Kozlovice, pila",
+        "Kozlovice, Peterek",
+        "Kozlovice, střed"
+       ],
+       "rt": 31,
+       "hand": true,
+       "note": "through",
+       "src": "15:05"
+      },
+      {
+       "fr": "Kozlovice, střed",
+       "to": "Brušperk, střed",
+       "at": [
+        "12:10"
+       ],
+       "stops": [
+        "Kozlovice, střed",
+        "Kozlovice, Peterek",
+        "Kozlovice, pila",
+        "Kozlovice, Měrkovice, Dvůr",
+        "Kozlovice, Rybí",
+        "Kozlovice, hájenka",
+        "Hukvaldy, Losert",
+        "Hukvaldy, Dolní Sklenov, rozcestí",
+        "Hukvaldy, hotel",
+        "Hukvaldy, Dolní Sklenov, rozcestí",
+        "Hukvaldy, Dolní Sklenov, škola",
+        "Hukvaldy, Dolní Sklenov, restaurace",
+        "Hukvaldy, Rychaltice, u dvora",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Fryčovice, Uhelný průzkum",
+        "Fryčovice, Chamrád",
+        "Fryčovice, u Konečných",
+        "Fryčovice, u bramborárny",
+        "Fryčovice, koupaliště",
+        "Brušperk, u Chamrádů",
+        "Brušperk, střed"
+       ],
+       "hand": true,
+       "rt": 28
+      },
+      {
+       "fr": "Brušperk, střed",
+       "to": "Ostrava, Mor.Ostrava, Náměstí Republiky",
+       "lines": [
+        "372"
+       ],
+       "untimed": true,
+       "stops": [
+        "Brušperk, střed",
+        "Brušperk, Krmelínská",
+        "Brušperk, Petřín",
+        "Krmelín, Benátky",
+        "Krmelín, u lesa",
+        "Ostrava, Nová Bělá, U Balcara",
+        "Ostrava, Nová Bělá, pod kopcem",
+        "Ostrava, Hrabová, Žižkovská",
+        "Ostrava, Hrabůvka, Benzina",
+        "Ostrava, Hrabůvka, Dřevoprodej",
+        "Ostrava, Vítkovice, Důl Jeremenko",
+        "Ostrava, Vítkovice, Český dům-Místecká",
+        "Ostrava, Vítkovice, Dolní Vítkovice",
+        "Ostrava, Mor.Ostrava, Náměstí Republiky"
+       ],
+       "rt": 27,
+       "hand": true,
+       "note": "through",
+       "src": "12:40"
+      }
+     ],
+     "why": "Ostrava, Náměstí Republiky – Brušperk as 372, straight on to Kozlovice as 371, and the same way back; passengers stay on.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "370": {
+   "core": [
+    "Ostrava, Dubina",
+    "Paskov, zámek",
+    "Řepiště, u kříže"
+   ],
+   "note": "Ostrava, Dubina – Krmelín – Paskov – Řepiště.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "370",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Dubina",
+       "to": "Řepiště, u kříže",
+       "at": [
+        38
+       ],
+       "lay": 2
+      },
+      {
+       "fr": "Řepiště, u kříže",
+       "to": "Ostrava, Dubina",
+       "at": [
+        2
+       ],
+       "lay": 2
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "376": {
+   "core": [
+    "Ostrava, Dubina",
+    "Brušperk, střed",
+    "Hukvaldy, Rychaltice, pod mostem",
+    "Příbor, Tatra",
+    "Kopřivnice, autobusové nádraží"
+   ],
+   "note": "Ostrava, Dubina – Stará Ves – Brušperk – Hukvaldy, Rychaltice – Příbor – Kopřivnice. The bus turns at Dubina in two minutes. In reality the 15:10 from Dubina runs on from Brušperk to Trnávka as 374 (15:35), without a change.",
+   "cut": "some of them only to Brušperk, Rychaltice or Příbor",
+   "sim": [
+    {
+     "name": "376",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ostrava, Dubina",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        35
+       ],
+       "stops": [
+        "Ostrava, Dubina",
+        "Ostrava, Nová Bělá, Plzeňská rozcestí",
+        "Krmelín, u lesa",
+        "Krmelín, has.zbroj.",
+        "Krmelín, Světlov",
+        "Stará Ves n.Ondř., křižovatka",
+        "Stará Ves n.Ondř., u dubu",
+        "Stará Ves n.Ondř., Na hůře",
+        "Brušperk, Staroveská",
+        "Brušperk, střed",
+        "Brušperk, u Chamrádů",
+        "Fryčovice, koupaliště",
+        "Fryčovice, u bramborárny",
+        "Fryčovice, u Konečných",
+        "Fryčovice, Chamrád",
+        "Fryčovice, Uhelný průzkum",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Příbor, Hájov, rozcestí",
+        "Příbor, Tatra",
+        "Příbor, u škol",
+        "Příbor, železniční stanice",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true,
+       "lay": 2
+      },
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Ostrava, Dubina",
+       "at": [
+        42
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "379": {
+   "core": [
+    "Ostrava, Zábřeh, Kotva",
+    "Stará Ves n.Ondř., křižovatka",
+    "Petřvald, náměstí"
+   ],
+   "note": "Ostrava, Zábřeh – Krmelín – Stará Ves – Petřvald.",
+   "cut": "one of them only from Stará Ves to Petřvald",
+   "sim": [
+    {
+     "name": "379",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Petřvald, náměstí",
+       "to": "Ostrava, Zábřeh, Kotva",
+       "at": [
+        "14:20"
+       ]
+      },
+      {
+       "fr": "Ostrava, Zábřeh, Kotva",
+       "to": "Petřvald, náměstí",
+       "at": [
+        "12:22"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "643": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Příbor, u škol",
+    "Bartošovice, obecní úřad",
+    "Bartošovice, rozcestí k pískovně"
+   ],
+   "note": "Kopřivnice – Příbor – Sedlnice – Bartošovice. Here every bus runs to the end of Bartošovice; the real 17:00 ends at the municipal office and the 16:04 starts there. One more round runs only between Kopřivnice and Příbor, Tatra.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "643",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Bartošovice, rozcestí k pískovně",
+       "at": [
+        "14:40",
+        "17:00"
+       ],
+       "core_to": "Bartošovice, obecní úřad"
+      },
+      {
+       "fr": "Bartošovice, rozcestí k pískovně",
+       "to": "Kopřivnice, autobusové nádraží",
+       "knot": "Bartošovice, obecní úřad",
+       "knot_at": [
+        "13:04",
+        "16:04"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "643 Příbor",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Příbor, Tatra",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "14:14"
+       ]
+      },
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Příbor, Tatra",
+       "at": [
+        "5:15"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "644": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Štramberk, restaurace Pod Bílou horou",
+    "Štramberk, Libotín, koupaliště"
+   ],
+   "note": "Kopřivnice – Štramberk – Libotín; the bus turns at Libotín in a minute, as in reality.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "644",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Štramberk, Libotín, koupaliště",
+       "at": [
+        "15:45"
+       ]
+      },
+      {
+       "fr": "Štramberk, Libotín, koupaliště",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "13:12"
+       ],
+       "lay": 1
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "645": {
+   "core": [
+    "Ženklava, kostel",
+    "Štramberk, restaurace Pod Bílou horou",
+    "Štramberk, Libotín, koupaliště"
+   ],
+   "note": "Ženklava – Štramberk – Libotín, mostly on school days. The 14:01 to Ženklava really starts in the middle of Štramberk.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "645",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Štramberk, Libotín, koupaliště",
+       "to": "Ženklava, kostel",
+       "knot": "Štramberk, restaurace Pod Bílou horou",
+       "knot_at": [
+        "12:34",
+        "14:01"
+       ]
+      },
+      {
+       "fr": "Ženklava, kostel",
+       "to": "Štramberk, Libotín, koupaliště",
+       "at": [
+        "12:53",
+        "14:28"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "649": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Příbor, Šibeňák",
+    "Albrechtičky, mateřská škola",
+    "Studénka, Butovice, STS",
+    "Bílovec, restaurace Beseda"
+   ],
+   "note": "Kopřivnice – Příbor – Sedlnice – Studénka – Bílovec. The 13:23 and 14:23 from Kopřivnice really end at Studénka, Butovice, and the 12:28 starts there.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "649",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Bílovec, restaurace Beseda",
+       "at": [
+        "13:23",
+        "14:23"
+       ],
+       "core_to": "Studénka, Butovice, restaurace Obecní",
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Příbor, Šibeňák",
+        "Příbor, u pošty",
+        "Příbor, u kostela",
+        "Příbor, Šibeňák",
+        "Sedlnice, ZD",
+        "Sedlnice, škola",
+        "Sedlnice, u Čuntů",
+        "Sedlnice, obecní úřad",
+        "Sedlnice, rozcestí Bartošovice",
+        "Sedlnice, Jednota",
+        "Sedlnice, ČSSS",
+        "Studénka, Nová Horka, rozcestí Albrechtičky",
+        "Albrechtičky, Jednota",
+        "Albrechtičky, mateřská škola",
+        "Albrechtičky, Jednota",
+        "Studénka, Nová Horka",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, železniční stanice",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, Butovice, LIDL",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, Mírová",
+        "Studénka, Butovice, lékárna",
+        "Studénka, Butovice, restaurace Obecní",
+        "Studénka, Butovice, transformátor",
+        "Studénka, Butovice, STS",
+        "Bílovec, most k Vel.Albrechticím",
+        "Bílovec, u schodů",
+        "Bílovec, železniční stanice",
+        "Bílovec, restaurace Beseda"
+       ],
+       "hand": true,
+       "rt": 66
+      },
+      {
+       "fr": "Bílovec, restaurace Beseda",
+       "to": "Kopřivnice, autobusové nádraží",
+       "knot": "Studénka, Butovice, Mírová",
+       "knot_at": [
+        "12:18",
+        "12:28"
+       ],
+       "stops": [
+        "Bílovec, restaurace Beseda",
+        "Bílovec, železniční stanice",
+        "Bílovec, u schodů",
+        "Bílovec, most k Vel.Albrechticím",
+        "Studénka, Butovice, STS",
+        "Studénka, Butovice, transformátor",
+        "Studénka, Butovice, restaurace Obecní",
+        "Studénka, Butovice, lékárna",
+        "Studénka, Butovice, Mírová",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, LIDL",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, železniční stanice",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, Nová Horka",
+        "Albrechtičky, Jednota",
+        "Albrechtičky, mateřská škola",
+        "Albrechtičky, Jednota",
+        "Studénka, Nová Horka, rozcestí Albrechtičky",
+        "Sedlnice, ČSSS",
+        "Sedlnice, Jednota",
+        "Sedlnice, rozcestí Bartošovice",
+        "Sedlnice, obecní úřad",
+        "Sedlnice, u Čuntů",
+        "Sedlnice, škola",
+        "Sedlnice, ZD",
+        "Příbor, Šibeňák",
+        "Příbor, u pošty",
+        "Příbor, u kostela",
+        "Příbor, Šibeňák",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "646 + 649",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Nový Jičín, autobusové nádraží",
+       "to": "Kopřivnice, autobusové nádraží",
+       "lines": [
+        "646"
+       ],
+       "at": [
+        "14:30"
+       ],
+       "stops": [
+        "Nový Jičín, autobusové nádraží",
+        "Nový Jičín, Autopal",
+        "Nový Jičín, Suvorovova Správa silnic",
+        "Nový Jičín, Suvorovova Tech.služby",
+        "Nový Jičín, Hasičská zbrojnice",
+        "Nový Jičín, průmyslový park",
+        "Nový Jičín, Sirné lázně",
+        "Rybí, horní",
+        "Rybí, Fojtství",
+        "Rybí, u Hanzelků",
+        "Štramberk, Kateřina",
+        "Štramberk, restaurace Pod Bílou horou",
+        "Štramberk, Městský úřad",
+        "Štramberk, restaurace Prosek",
+        "Kopřivnice, Uhelné sklady",
+        "Kopřivnice, Štramberská",
+        "Kopřivnice, restaurace Pod kaštany",
+        "Kopřivnice, náměstí",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 34
+      },
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Bílovec, restaurace Beseda",
+       "at": [
+        "15:08"
+       ],
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Příbor, Šibeňák",
+        "Příbor, u pošty",
+        "Příbor, u kostela",
+        "Příbor, u Volného",
+        "Skotnice, na dálnici",
+        "Sedlnice, PZ Mošnov OAMP 2",
+        "Sedlnice, ČSSS",
+        "Studénka, Nová Horka, rozcestí Albrechtičky",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, Mírová",
+        "Studénka, Butovice, lékárna",
+        "Studénka, Butovice, restaurace Obecní",
+        "Studénka, Butovice, transformátor",
+        "Studénka, Butovice, STS",
+        "Bílovec, most k Vel.Albrechticím",
+        "Bílovec, u schodů",
+        "Bílovec, železniční stanice",
+        "Bílovec, restaurace Beseda"
+       ],
+       "hand": true,
+       "rt": 54
+      },
+      {
+       "fr": "Bílovec, restaurace Beseda",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "16:51"
+       ],
+       "stops": [
+        "Bílovec, restaurace Beseda",
+        "Bílovec, železniční stanice",
+        "Bílovec, u schodů",
+        "Bílovec, most k Vel.Albrechticím",
+        "Studénka, Butovice, STS",
+        "Studénka, Butovice, transformátor",
+        "Studénka, Butovice, restaurace Obecní",
+        "Studénka, Butovice, lékárna",
+        "Studénka, Butovice, Mírová",
+        "Studénka, Butovice, Budovatelská",
+        "Studénka, Butovice, LIDL",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, železniční stanice",
+        "Studénka, rozcestí k železniční stanici",
+        "Studénka, Nová Horka",
+        "Albrechtičky, Jednota",
+        "Albrechtičky, mateřská škola",
+        "Albrechtičky, Jednota",
+        "Studénka, Nová Horka, rozcestí Albrechtičky",
+        "Sedlnice, ČSSS",
+        "Sedlnice, Jednota",
+        "Sedlnice, rozcestí Bartošovice",
+        "Sedlnice, obecní úřad",
+        "Sedlnice, u Čuntů",
+        "Sedlnice, škola",
+        "Sedlnice, ZD",
+        "Příbor, Šibeňák",
+        "Příbor, u pošty",
+        "Příbor, u kostela",
+        "Příbor, Šibeňák",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 73
+      },
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Nový Jičín, autobusové nádraží",
+       "untimed": true,
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Nový Jičín, autobusové nádraží"
+       ],
+       "rt": 30,
+       "hand": true,
+       "note": "empty",
+       "lines": [
+        "649"
+       ]
+      }
+     ],
+     "why": "Nový Jičín – Kopřivnice as 646, on to Bílovec as 649, and passengers stay on. The bus comes back to Kopřivnice as the 16:51 (649) and goes empty to Nový Jičín.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "653": {
+   "core": [
+    "Kopřivnice, autobusové nádraží",
+    "Tichá, restaurace Fojtství",
+    "Frenštát p.Radh., u škol",
+    "Frenštát p.Radh., železniční stanice"
+   ],
+   "note": "Kopřivnice – Vlčovice – Tichá – Frenštát; one round runs by the Continental stop to Frenštát station. In reality the 20:00 from Kopřivnice is the 634 bus from Frenštát (19:17), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "653",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Frenštát p.Radh., u škol",
+       "at": [
+        "13:15"
+       ],
+       "notvia": [
+        "Frenštát p.Radh., železniční stanice"
+       ]
+      },
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "13:55"
+       ],
+       "stops": [
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., Místecká",
+        "Tichá, u hřbitova",
+        "Tichá, restaurace Fojtství",
+        "Tichá, u lávky",
+        "Tichá, u lomu",
+        "Tichá, restaurace Pod Hůrkou",
+        "Tichá, rozcestí Tichá",
+        "Kopřivnice, Vlčovice, u mostu",
+        "Kopřivnice, Vlčovice, u kostela",
+        "Kopřivnice, Vlčovice, rozcestí",
+        "Kopřivnice, Vlčovice, Zábřežky",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true,
+       "notvia": [
+        "Frenštát p.Radh., železniční stanice"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "653 Continental",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Frenštát p.Radh., železniční stanice",
+       "at": [
+        "13:10"
+       ],
+       "stops": [
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Vlčovice, Zábřežky",
+        "Kopřivnice, Vlčovice, rozcestí",
+        "Kopřivnice, Vlčovice, u kostela",
+        "Tichá, rozcestí Tichá",
+        "Tichá, restaurace Pod Hůrkou",
+        "Tichá, u lomu",
+        "Tichá, u lávky",
+        "Tichá, restaurace Fojtství",
+        "Tichá, u hřbitova",
+        "Frenštát p.Radh., Místecká",
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., Continental",
+        "Frenštát p.Radh., železniční stanice"
+       ],
+       "hand": true,
+       "rt": 35
+      },
+      {
+       "fr": "Frenštát p.Radh., železniční stanice",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "14:20"
+       ],
+       "stops": [
+        "Frenštát p.Radh., železniční stanice",
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., Místecká",
+        "Tichá, u hřbitova",
+        "Tichá, restaurace Fojtství",
+        "Tichá, u lávky",
+        "Tichá, u lomu",
+        "Tichá, restaurace Pod Hůrkou",
+        "Tichá, rozcestí Tichá",
+        "Kopřivnice, Vlčovice, u mostu",
+        "Kopřivnice, Vlčovice, u kostela",
+        "Kopřivnice, Vlčovice, rozcestí",
+        "Kopřivnice, Mniší, střed",
+        "Kopřivnice, Vlčovice, rozcestí Mniší",
+        "Kopřivnice, Vlčovice, Zábřežky",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 37
+      }
+     ],
+     "why": "The round by the Continental stop.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "663": {
+   "core": [
+    "Kopřivnice, železniční stanice",
+    "Kopřivnice, autobusové nádraží"
+   ],
+   "note": "The Kopřivnice town loop every 30 minutes, 27 minutes round; in reality until 17:45.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "663",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Kopřivnice, železniční stanice",
+       "to": "Kopřivnice, železniční stanice",
+       "at": [
+        15
+       ],
+       "stops": [
+        "Kopřivnice, železniční stanice",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, Školní",
+        "Kopřivnice, Ke Koryčce",
+        "Kopřivnice, kolonie",
+        "Kopřivnice, 17.listopadu",
+        "Kopřivnice, Francouzská",
+        "Kopřivnice, Družební",
+        "Kopřivnice, Čs.armády",
+        "Kopřivnice, autobusové nádraží",
+        "Kopřivnice, Kaufland",
+        "Kopřivnice, železniční stanice"
+       ],
+       "hand": true,
+       "rt": 27
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "664": {
+   "core": [
+    "Ostrava, Hrabůvka, Poliklinika",
+    "Příbor, u škol",
+    "Frenštát p.Radh., u škol"
+   ],
+   "note": "Ostrava, Hrabůvka – Mošnov – Příbor – Frenštát, one afternoon bus; back at the time of the morning bus (5:10).",
+   "cut": null,
+   "sim": [
+    {
+     "name": "664",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Ostrava, Hrabůvka, Poliklinika",
+       "to": "Frenštát p.Radh., u škol",
+       "at": [
+        "15:32"
+       ]
+      },
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Ostrava, Hrabůvka, Poliklinika",
+       "at": [
+        "5:10"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "662": {
+   "core": [
+    "Frýdek-Místek, Frýdek, autobusové nádraží",
+    "Hukvaldy, Rychaltice, pod mostem",
+    "Příbor, u škol",
+    "Kopřivnice, autobusové nádraží"
+   ],
+   "note": "Frýdek-Místek – Příbor – Kopřivnice, by two operators.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "662",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Frýdek-Místek, Frýdek, autobusové nádraží",
+       "to": "Kopřivnice, autobusové nádraží",
+       "at": [
+        "12:33"
+       ],
+       "stops": [
+        "Frýdek-Místek, Frýdek, autobusové nádraží",
+        "Frýdek-Místek, Místek, poliklinika",
+        "Frýdek-Místek, Místek, Příborská",
+        "Frýdek-Místek, Místek, u Václavíků",
+        "Frýdek-Místek, Zelinkovice",
+        "Frýdek-Místek, Chlebovice, střed",
+        "Frýdek-Místek, Chlebovice, průmyslová zóna",
+        "Hukvaldy, Krnalovice",
+        "Hukvaldy, Rychaltice, pod mostem",
+        "Příbor, Hájov, rozcestí",
+        "Příbor, Tatra",
+        "Příbor, u škol",
+        "Příbor, železniční stanice",
+        "Kopřivnice, Lubina, Na Holotě",
+        "Kopřivnice, Lubina, rozcestí",
+        "Kopřivnice, autobusové nádraží"
+       ],
+       "hand": true,
+       "rt": 39
+      },
+      {
+       "fr": "Kopřivnice, autobusové nádraží",
+       "to": "Frýdek-Místek, Frýdek, autobusové nádraží",
+       "at": [
+        "13:17"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "651": {
+   "core": [
+    "Frenštát p.Radh., u škol",
+    "Kunčice p.Ondřejníkem, kostel",
+    "Kunčice p.Ondřejníkem, železniční stanice"
+   ],
+   "note": "Frenštát – Kunčice pod Ondřejníkem by Žuchov. In reality the 14:20 from Frenštát is the 635 bus from Kopřivnice (13:51), and the 14:22 from Kunčice runs on from Frenštát to Ostrava as 985 (14:42, Frýdecko · Těšínsko page), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "651",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Kunčice p.Ondřejníkem, točna",
+       "at": [
+        "12:20"
+       ],
+       "core_to": "Kunčice p.Ondřejníkem, železniční stanice",
+       "stops": [
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., požární zbrojnice",
+        "Frenštát p.Radh., Na špici",
+        "Frenštát p.Radh., Žuchov",
+        "Kunčice p.Ondřejníkem, Rákovec",
+        "Kunčice p.Ondřejníkem, kostel",
+        "Kunčice p.Ondřejníkem, Huťařství",
+        "Kunčice p.Ondřejníkem, Holubjanky",
+        "Kunčice p.Ondřejníkem, rozcestí k železniční stanici",
+        "Kunčice p.Ondřejníkem, železniční stanice",
+        "Kunčice p.Ondřejníkem, točna"
+       ],
+       "hand": true,
+       "rt": 17
+      },
+      {
+       "fr": "Kunčice p.Ondřejníkem, točna",
+       "to": "Frenštát p.Radh., u škol",
+       "at": [
+        "14:22"
+       ],
+       "stops": [
+        "Kunčice p.Ondřejníkem, točna",
+        "Kunčice p.Ondřejníkem, rozcestí k železniční stanici",
+        "Kunčice p.Ondřejníkem, Holubjanky",
+        "Kunčice p.Ondřejníkem, Huťařství",
+        "Kunčice p.Ondřejníkem, kostel",
+        "Kunčice p.Ondřejníkem, Rákovec",
+        "Frenštát p.Radh., Žuchov",
+        "Frenštát p.Radh., Na špici",
+        "Frenštát p.Radh., požární zbrojnice",
+        "Frenštát p.Radh., u škol"
+       ],
+       "hand": true,
+       "rt": 14
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "651 + 657",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Kunčice p.Ondřejníkem, kostel",
+       "at": [
+        "14:20"
+       ],
+       "stops": [
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., požární zbrojnice",
+        "Frenštát p.Radh., Na špici",
+        "Frenštát p.Radh., Žuchov",
+        "Kunčice p.Ondřejníkem, Rákovec",
+        "Kunčice p.Ondřejníkem, kostel"
+       ],
+       "hand": true,
+       "rt": 9
+      },
+      {
+       "fr": "Kunčice p.Ondřejníkem, kostel",
+       "to": "Frenštát p.Radh., u škol",
+       "lines": [
+        "657"
+       ],
+       "untimed": true,
+       "stops": [
+        "Kunčice p.Ondřejníkem, kostel",
+        "Kunčice p.Ondřejníkem, Hučadlo",
+        "Kunčice p.Ondřejníkem, u lávky",
+        "Tichá, u mostu",
+        "Tichá, u Adamce",
+        "Tichá, kulturní dům",
+        "Tichá, restaurace Fojtství",
+        "Tichá, u hřbitova",
+        "Frenštát p.Radh., Místecká",
+        "Frenštát p.Radh., u škol"
+       ],
+       "rt": 13,
+       "hand": true,
+       "note": "through",
+       "src": "14:30"
+      }
+     ],
+     "why": "Out to Kunčice church as 651, straight on as 657 back to Frenštát by Tichá, and passengers stay on. One time to type.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "657": {
+   "core": [
+    "Frenštát p.Radh., u škol",
+    "Tichá, kulturní dům",
+    "Kunčice p.Ondřejníkem, točna",
+    "Čeladná, náměstí",
+    "Frýdlant n.Ost., zahradnictví"
+   ],
+   "note": "Frenštát – Tichá – Kunčice – Čeladná – Frýdlant, and short trips only to Kunčice station. At Frýdlant the bus turns in a minute, as in reality. The 14:30 from Kunčice runs with 651 (card 651); in reality it also runs on from Frenštát to Nový Jičín as 696 (14:45), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "657",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Frýdlant n.Ost., zahradnictví",
+       "at": [
+        "13:32"
+       ]
+      },
+      {
+       "fr": "Frýdlant n.Ost., zahradnictví",
+       "to": "Frenštát p.Radh., u škol",
+       "at": [
+        "14:13"
+       ],
+       "stops": [
+        "Frýdlant n.Ost., zahradnictví",
+        "Frýdlant n.Ost., pomník partyzán",
+        "Frýdlant n.Ost., železniční stanice",
+        "Frýdlant n.Ost., pošta",
+        "Frýdlant n.Ost., Norma",
+        "Frýdlant n.Ost., Beskyd",
+        "Frýdlant n.Ost., Nová Dědina, Menšík",
+        "Frýdlant n.Ost., Nová Dědina, střed",
+        "Pstruží, rozcestí",
+        "Čeladná, u Bělidla",
+        "Čeladná, náměstí",
+        "Čeladná, požární zbrojnice",
+        "Čeladná, u Indrstů",
+        "Kunčice p.Ondřejníkem, Skalka",
+        "Kunčice p.Ondřejníkem, točna",
+        "Kunčice p.Ondřejníkem, rozcestí k železniční stanici",
+        "Kunčice p.Ondřejníkem, Holubjanky",
+        "Kunčice p.Ondřejníkem, Huťařství",
+        "Kunčice p.Ondřejníkem, kostel",
+        "Kunčice p.Ondřejníkem, Hučadlo",
+        "Kunčice p.Ondřejníkem, u lávky",
+        "Tichá, u mostu",
+        "Tichá, u Adamce",
+        "Tichá, kulturní dům",
+        "Tichá, restaurace Fojtství",
+        "Tichá, u hřbitova",
+        "Frenštát p.Radh., Místecká",
+        "Frenštát p.Radh., u škol"
+       ],
+       "hand": true,
+       "rt": 43,
+       "lay": 1
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "657 Kunčice",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Kunčice p.Ondřejníkem, železniční stanice",
+       "at": [
+        "12:30"
+       ],
+       "notvia": [
+        "Frýdlant n.Ost., zahradnictví"
+       ]
+      },
+      {
+       "fr": "Kunčice p.Ondřejníkem, železniční stanice",
+       "to": "Frenštát p.Radh., u škol",
+       "at": [
+        "12:56"
+       ],
+       "stops": [
+        "Kunčice p.Ondřejníkem, železniční stanice",
+        "Kunčice p.Ondřejníkem, rozcestí k železniční stanici",
+        "Kunčice p.Ondřejníkem, Holubjanky",
+        "Kunčice p.Ondřejníkem, Huťařství",
+        "Kunčice p.Ondřejníkem, kostel",
+        "Kunčice p.Ondřejníkem, Rákovec",
+        "Frenštát p.Radh., Žuchov",
+        "Kunčice p.Ondřejníkem, Rákovec",
+        "Kunčice p.Ondřejníkem, kostel",
+        "Kunčice p.Ondřejníkem, Hučadlo",
+        "Kunčice p.Ondřejníkem, u lávky",
+        "Tichá, u mostu",
+        "Tichá, u Adamce",
+        "Tichá, kulturní dům",
+        "Tichá, restaurace Fojtství",
+        "Tichá, u hřbitova",
+        "Frenštát p.Radh., Místecká",
+        "Frenštát p.Radh., u škol"
+       ],
+       "hand": true,
+       "rt": 27,
+       "notvia": [
+        "Frýdlant n.Ost., zahradnictví"
+       ]
+      }
+     ],
+     "why": "Back by Rákovec and Žuchov.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "655": {
+   "core": [
+    "Frenštát p.Radh., u škol",
+    "Trojanovice, hotel Beskyd",
+    "Trojanovice, restaurace Ráztoka"
+   ],
+   "note": "Frenštát – Trojanovice, Ráztoka. In reality the 13:48 from Frenštát is the 659 bus from Trojanovice, točna (13:36), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "655",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Trojanovice, restaurace Ráztoka",
+       "at": [
+        "12:18"
+       ]
+      },
+      {
+       "fr": "Trojanovice, restaurace Ráztoka",
+       "to": "Frenštát p.Radh., u škol",
+       "at": [
+        "12:35"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "656": {
+   "core": [
+    "Frenštát p.Radh., u škol",
+    "Trojanovice, u Jandů",
+    "Trojanovice, Bystré, Maralův kopec"
+   ],
+   "note": "Frenštát – Trojanovice, Bystré, straight by u Braunů, and two rounds by Beskyd and pod Dílem. The bus turns at Bystré in two minutes, as in reality.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "656",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Trojanovice, Bystré, Maralův kopec",
+       "at": [
+        50
+       ],
+       "stops": [
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., železniční stanice",
+        "Frenštát p.Radh., u Braunů",
+        "Trojanovice, u Bartoňů",
+        "Trojanovice, u Jandů",
+        "Trojanovice, restaurace U šenku",
+        "Trojanovice, Bystré, u kříže",
+        "Trojanovice, Bystré, Maralův kopec"
+       ],
+       "hand": true
+      },
+      {
+       "fr": "Trojanovice, Bystré, Maralův kopec",
+       "to": "Frenštát p.Radh., u škol",
+       "at": [
+        5
+       ],
+       "stops": [
+        "Trojanovice, Bystré, Maralův kopec",
+        "Trojanovice, Bystré, u kříže",
+        "Trojanovice, restaurace U šenku",
+        "Trojanovice, u Jandů",
+        "Trojanovice, u Bartoňů",
+        "Frenštát p.Radh., u Braunů",
+        "Frenštát p.Radh., železniční stanice",
+        "Frenštát p.Radh., u škol"
+       ],
+       "hand": true,
+       "lay": 2
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "656 pod Dílem",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., Continental",
+       "to": "Trojanovice, Bystré, Maralův kopec",
+       "knot": "Frenštát p.Radh., u škol",
+       "knot_at": [
+        "13:15",
+        "18:15"
+       ],
+       "rt": 22,
+       "via": [
+        "Trojanovice, pod Dílem"
+       ]
+      },
+      {
+       "fr": "Trojanovice, Bystré, Maralův kopec",
+       "to": "Frenštát p.Radh., Continental",
+       "at": [
+        "13:35",
+        "18:35"
+       ],
+       "core_to": "Frenštát p.Radh., u škol",
+       "stops": [
+        "Trojanovice, Bystré, Maralův kopec",
+        "Trojanovice, Bystré, u kříže",
+        "Trojanovice, restaurace U šenku",
+        "Trojanovice, u Jandů",
+        "Trojanovice, u Bartoňů",
+        "Trojanovice, pod Dílem",
+        "Trojanovice, hotel Beskyd",
+        "Trojanovice, restaurace u Balitů",
+        "Frenštát p.Radh., mech.stř.",
+        "Frenštát p.Radh., Bezručova",
+        "Frenštát p.Radh., železniční stanice",
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., Continental"
+       ],
+       "hand": true,
+       "rt": 22,
+       "lay": 1
+      }
+     ],
+     "why": "The only buses by pod Dílem. The 13:35 back really runs by u Braunů, and the 13:15 starts at u škol, one stop later.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "659": {
+   "core": [
+    "Frenštát p.Radh., u škol",
+    "Trojanovice, točna",
+    "Trojanovice, restaurace Ráztoka"
+   ],
+   "note": "Frenštát – Trojanovice, točna; the bus turns in a minute, as in reality. In reality the 13:36 from točna runs on from Frenštát to Ráztoka as 655 (13:48), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "659",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Trojanovice, točna",
+       "at": [
+        "14:38",
+        "15:23"
+       ]
+      },
+      {
+       "fr": "Trojanovice, točna",
+       "to": "Frenštát p.Radh., u škol",
+       "at": [
+        "14:51",
+        "15:36"
+       ],
+       "lay": 1
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "660": {
+   "core": [
+    "Frenštát p.Radh., u škol",
+    "Trojanovice, konečná",
+    "Trojanovice, u Hutyrů"
+   ],
+   "note": "Frenštát – Trojanovice, u Hutyrů, every hour as in reality. One round runs only to konečná and back by Horečky; in reality it runs on from Frenštát to Kopřivnice as 635 (14:25), without a change.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "660",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Trojanovice, u Hutyrů",
+       "at": [
+        48
+       ]
+      },
+      {
+       "fr": "Trojanovice, u Hutyrů",
+       "to": "Frenštát p.Radh., u škol",
+       "at": [
+        6
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "660 Horečky",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Trojanovice, konečná",
+       "at": [
+        "14:08"
+       ],
+       "stops": [
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., sídliště",
+        "Frenštát p.Radh., Papratná",
+        "Trojanovice, Horečky",
+        "Trojanovice, konečná"
+       ],
+       "hand": true,
+       "rt": 7
+      },
+      {
+       "fr": "Trojanovice, konečná",
+       "to": "Frenštát p.Radh., u škol",
+       "lines": [
+        "660"
+       ],
+       "untimed": true,
+       "stops": [
+        "Trojanovice, konečná",
+        "Trojanovice, Horečky",
+        "Frenštát p.Radh., Papratná",
+        "Frenštát p.Radh., sídliště",
+        "Frenštát p.Radh., u škol"
+       ],
+       "rt": 8,
+       "hand": true,
+       "note": "through",
+       "src": "14:16"
+      }
+     ],
+     "why": "Only to konečná, and straight back by Horečky and Papratná.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "661": {
+   "core": [
+    "Frenštát p.Radh., u škol"
+   ],
+   "note": "Frenštát town loop by Planiska, two rounds an afternoon on school days, 13 minutes.",
+   "cut": null,
+   "sim": [
+    {
+     "name": "661",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Frenštát p.Radh., u škol",
+       "to": "Frenštát p.Radh., u škol",
+       "at": [
+        "13:00",
+        "14:20"
+       ],
+       "stops": [
+        "Frenštát p.Radh., u škol",
+        "Frenštát p.Radh., požární zbrojnice",
+        "Frenštát p.Radh., Na špici",
+        "Frenštát p.Radh., sklady",
+        "Frenštát p.Radh., u pily",
+        "Frenštát p.Radh., Pramen",
+        "Frenštát p.Radh., rozcestí Planiska",
+        "Trojanovice, u Bartoňů",
+        "Frenštát p.Radh., u Braunů",
+        "Frenštát p.Radh., železniční stanice",
+        "Frenštát p.Radh., u škol"
+       ],
+       "hand": true,
+       "rt": 13
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  }
+ },
+ "unmodelled": {
+  "639": "one morning trip (Hukvaldy, Rychaltice 7:00 – Kopřivnice). 638 runs the same road.",
+  "666": "three trips a day, none between 4:00 and 21:00 (Heřmanice 3:55 and 21:05, Nový Jičín 23:00). 667 serves Heřmanice.",
+  "695": "two morning trips between Nový Jičín and Kopřivnice (6:35, 6:46), none in the afternoon. 699 serves the towns."
+ },
+ "network_state": [
+  [
+   "in",
+   "D48 works round Nový Jičín, all timetable year",
+   "The lines from the west stop at the temporary stop Šenov u N.Jičína, Jeremenkova, and 621 from Příbor runs past Příbor, Šibeňák."
+  ],
+  [
+   "in",
+   "Long works",
+   "621 to 15 Apr 2027, 673 to 28 Feb 2027, 679, 927 and 929 to 30 Apr 2027."
+  ],
+  [
+   "out",
+   "355 and 985",
+   "on the Frýdecko · Těšínsko page."
+  ],
+  [
+   "out",
+   "261, 263, 270, 285 and 678",
+   "on the Opavsko page."
+  ]
+ ],
+ "owner_checks": [],
+ "pak": {
+  "repo": "~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128",
+  "package": "VZ-ODIS-bus",
+  "packages": [
+   "VZ-ODIS-bus",
+   "VZ-MHDNovyJicin-bus",
+   "VZ-MHDStudenka-bus"
+  ],
+  "why": "VZ-ODIS-bus holds the ODIS regional fleet; Transdev Morava's white with the red Transdev logo is transdev, Z-Group's white with the kraj logo bila, BORS Břeclav's yellow-blue borszlutomodra. The Nový Jičín and Studénka town buses take their town packages. Objects confirmed by the pak fleet desk on 21 Oct 2026; the Z-Group-livery Crossway LE Line (21 Oct) and ARRIVA's red-black SOR BN 10,5 no. 7577 (22 Oct; its layout is unverified, as no photo after the 2025 repaint exists) were drawn for this sheet.",
+  "types": {},
+  "paints": [],
+  "special": {},
+  "rules": [
+   [
+    "*",
+    "SOR EBN 9,5",
+    "",
+    "VZ-MHDNovyJicin-SOR_EBN_9_5-cervenametaliza-SOR_EBN_9_5"
+   ],
+   [
+    "*",
+    "SOR BN 10,5",
+    "",
+    "VZ-MHDNovyJicin-SOR_BN_10_5-cervenocerna-SOR_BN_10_5"
+   ],
+   [
+    "*",
+    "SOR BN 12",
+    "",
+    "VZ-MHDStudenka-SOR_BN_12-transdevbila-SOR_BN_12"
+   ],
+   [
+    "*",
+    "Setra S 415 LE business",
+    "",
+    "VZ-ODIS-Setra_S_415_LE_business-bila-Setra_S_415_LE_business"
+   ],
+   [
+    "*",
+    "SOR CN 12",
+    "BORS",
+    "VZ-ODIS-SOR_CN_12-borszlutomodra-SOR_CN_12"
+   ],
+   [
+    "*",
+    "SOR CN 12",
+    "",
+    "VZ-ODIS-SOR_CN_12-transdev-SOR_CN_12"
+   ],
+   [
+    "*",
+    "SOR CN 9,5",
+    "",
+    "VZ-ODIS-SOR_CN_9_5-transdev-SOR_CN_9_5"
+   ],
+   [
+    "*",
+    "Crossway LE LINE 12M",
+    "Z-Group",
+    "VZ-ODIS-Crossway_LE_Line_12M-bilazelenomodra-Crossway_LE_Line_12M"
+   ],
+   [
+    "*",
+    "Crossway LE LINE 12M",
+    "",
+    "VZ-ODIS-Crossway_LE_Line_12M-transdev-Crossway_LE_Line_12M"
+   ],
+   [
+    "*",
+    "Crossway LE CITY 12M",
+    "",
+    "VZ-ODIS-Crossway_LE_City_12M-bila-Crossway_LE_City_12M"
+   ],
+   [
+    "*",
+    "Citywide LE 12M CNG",
+    "",
+    "VZ-ODIS-Citywide_LE_12M_CNG-bila-Citywide_LE_12M_CNG"
+   ],
+   [
+    "*",
+    "SOR CNG 12",
+    "Transdev",
+    "VZ-ODIS-SOR_CNG_12-transdev-SOR_CNG_12"
+   ],
+   [
+    "*",
+    "SOR CNG 12",
+    "",
+    "VZ-ODIS-SOR_CNG_12-bila-SOR_CNG_12"
+   ],
+   [
+    "*",
+    "SOR CNG 10,5",
+    "Transdev",
+    "VZ-ODIS-SOR_CNG_10_5-transdev-SOR_CNG_10_5"
+   ],
+   [
+    "*",
+    "SOR CNG 10,5",
+    "",
+    "VZ-ODIS-SOR_CNG_10_5-bila-SOR_CNG_10_5"
+   ],
+   [
+    "*",
+    "SOR CN 10,5",
+    "",
+    "VZ-ODIS-SOR_CN_10_5-transdev-SOR_CN_10_5"
+   ],
+   [
+    "*",
+    "SOR C 12",
+    "",
+    "VZ-ODIS-SOR_C_12-transdev-SOR_C_12"
+   ]
+  ]
+ },
+ "other_sheets": {
+  "ostrava": {
+   "lines": [],
+   "label": "Ostrava Bus Vypravenost, section All lines at Hranečník",
+   "derived": "../ostrava-bus/data/derived/odis.json",
+   "url": "https://claude.ai/artifact/6rNwavbbnG4H2aJVZPNx8R"
+  },
+  "hko": {
+   "label": "Havířov Karviná Orlová Bus Vypravenost (town lines)",
+   "derived": "../havirov-karvina-orlova/data/derived/roster.json",
+   "url": "https://claude.ai/artifact/UmPg6guEAbmSune5YnFTVb"
+  },
+  "hko_regional": {
+   "lines": [],
+   "label": "ODIS Regional Havířovsko Karvinsko Orlovsko",
+   "derived": "../odis-regional-hko/data/derived/roster.json",
+   "schedule": "../odis-regional-hko/data/derived/schedule.json",
+   "url": "https://claude.ai/artifact/SFgd2KE6xRv9PLKtS5qMnw",
+   "heading": "On the Havířovsko/Karvinsko/Orlovsko regional sheet",
+   "why": "365 Havířov – Frýdek-Místek holds a licence in Havířovsko (912365) and one here in Frýdecko-Místecko (863365). It is one line, modelled once with its buses on the"
+  },
+  "tfj": {
+   "lines": [
+    "351",
+    "355",
+    "980",
+    "985"
+   ],
+   "label": "Frýdecko · Těšínsko",
+   "short": "Frýdecko · Těšínsko page",
+   "derived": "../odis-regional-tfj/data/derived/roster.json",
+   "schedule": "../odis-regional-tfj/states/2026-12-15/data/derived/schedule.json",
+   "url": "https://claude.ai/artifact/2LecoKwCYb2Lmk1sRDTjrx",
+   "heading": "On the Těšínsko/Třinecko/Frýdecko sheet",
+   "why": "These lines hold a licence here (Novojičínsko Východ, a few trips) and one in Frýdecko-Místecko, where most of their trips are; they are modelled once, with their buses, on the"
+  },
+  "opavsko": {
+   "lines": [
+    "261",
+    "263",
+    "270",
+    "285",
+    "678"
+   ],
+   "label": "Opavsko · Hlučínsko",
+   "short": "Opavsko · Hlučínsko page",
+   "heading": "On the Opavsko/Vítkovsko/Hlučínsko sheet",
+   "why": "These lines hold a licence here and one in Opavsko or Vítkovsko, where most of their trips are; they are modelled once, with their buses, on the",
+   "url": "https://claude.ai/artifact/K5ZeDCY2YYqV1Sz3tQwj3j",
+   "derived": "../odis-regional-opavsko/data/derived/roster.json",
+   "schedule": "../opavsko/data/derived/schedule.json"
+  }
+ },
+ "towns": [
+  "Albrechtičky",
+  "Bartošovice",
+  "Bernartice n.Odrou",
+  "Bordovice",
+  "Branka u Opavy",
+  "Bravantice",
+  "Brušperk",
+  "Budišovice",
+  "Bílov",
+  "Bílovec",
+  "Bítov",
+  "Bělotín",
+  "Březová",
+  "Dobroslavice",
+  "Dolní Lhota",
+  "Děhylov",
+  "Frenštát p.Radh.",
+  "Fryčovice",
+  "Frýdek-Místek",
+  "Frýdlant n.Ost.",
+  "Fulnek",
+  "Heřmanice u Oder",
+  "Hladké Životice",
+  "Hlubočec",
+  "Hodslavice",
+  "Horní Lhota",
+  "Hostašovice",
+  "Hrabyně",
+  "Hradec n.Moravicí",
+  "Hranice",
+  "Hukvaldy",
+  "Hustopeče n.Bečvou",
+  "Háj ve Slezsku",
+  "Jakubčovice n.Odrou",
+  "Jeseník n.Odrou",
+  "Jistebník",
+  "Kateřinice",
+  "Klimkovice",
+  "Kopřivnice",
+  "Kozlovice",
+  "Krhová",
+  "Krmelín",
+  "Kujavy",
+  "Kunín",
+  "Kunčice p.Ondřejníkem",
+  "Kyjovice",
+  "Lešná",
+  "Lhotka",
+  "Libhošť",
+  "Lichnov",
+  "Luboměř",
+  "Mankovice",
+  "Metylovice",
+  "Mokré Lazce",
+  "Mořkov",
+  "Mošnov",
+  "Nové Sedlice",
+  "Nový Jičín",
+  "Nošovice",
+  "Odry",
+  "Olbramice",
+  "Opava",
+  "Ostrava",
+  "Otice",
+  "Palkovice",
+  "Paskov",
+  "Petřvald",
+  "Polom",
+  "Pstruží",
+  "Pustá Polom",
+  "Pustějov",
+  "Příbor",
+  "Rožnov p.Radh.",
+  "Rybí",
+  "Sedlnice",
+  "Skotnice",
+  "Skřipov",
+  "Slatina",
+  "Spálov",
+  "Stará Ves n.Ondř.",
+  "Starý Jičín",
+  "Studénka",
+  "Suchdol n.Odrou",
+  "Sviadnov",
+  "Tichá",
+  "Trnávka",
+  "Trojanovice",
+  "Tísek",
+  "Těškovice",
+  "Valašské Meziříčí",
+  "Velká Polom",
+  "Velké Albrechtice",
+  "Veřovice",
+  "Vratimov",
+  "Vražné",
+  "Vrchy",
+  "Vítkov",
+  "Větřkovice",
+  "Vřesina",
+  "Zbyslavice",
+  "Závišice",
+  "Čavisov",
+  "Čeladná",
+  "Řepiště",
+  "Šenov u N.Jičína",
+  "Štramberk",
+  "Žabeň",
+  "Ženklava",
+  "Životice u N.Jičína"
+ ],
+ "towns_why": "the first part of every stop of the regional licences (new_sheet.py)",
+ "regular_not_diversion": {},
+ "lines_elsewhere": {
+  "261": "Opavsko",
+  "263": "Opavsko",
+  "270": "Opavsko",
+  "285": "Opavsko",
+  "678": "Opavsko",
+  "980": "Frýdecko · Těšínsko",
+  "985": "Frýdecko · Těšínsko"
+ },
+ "on_card": {
+  "674": "288",
+  "602": "601",
+  "603": "601",
+  "604": "601",
+  "372": "371",
+  "636": "637"
+ },
+ "coverage_exceptions": {}
+}

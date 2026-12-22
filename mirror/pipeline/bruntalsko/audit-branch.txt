@@ -1,0 +1,69 @@
+======== bruntalsko 34 legs read at a midpoint
+[ok] 801 CLO: průmyslová zóna IV -> st.hranice CLO (knot Krnov, Petrův důl)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:05', 'term', 'Krnov, průmyslová zóna IV'), ('17:05', 'path', 'Krnov, Petrův důl')]
+[ok] 801 CLO: st.hranice CLO -> průmyslová zóna IV (core_to Krnov, nemocnice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:40', 'term', 'Krnov, průmyslová zóna IV'), ('17:40', 'path', 'Krnov, nemocnice')]
+[ok] 802: Cvilín točna -> Ježník, točna (core_to Krnov, Albert)
+      afternoon trips {'term': 2}; window slots [('12:15', 'empty', ''), ('13:35', 'empty', ''), ('14:55', 'term', 'Krnov, Ježník, točna'), ('16:15', 'empty', ''), ('17:35', 'empty', ''), ('18:55', 'empty', '')]
+[ok] 802: Ježník, točna -> Cvilín točna (core_to Krnov, Albert)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('12:55', 'empty', ''), ('14:15', 'term', 'Krnov, Cvilín točna'), ('15:35', 'term', 'Krnov, Cvilín točna'), ('16:55', 'empty', ''), ('18:15', 'empty', ''), ('19:35', 'empty', '')]
+[ok] 805: Hlubčická točna -> Chomýž, točna (core_to Krnov, nemocnice)
+      afternoon trips {'term': 3}; window slots [('13:10', 'empty', ''), ('14:40', 'term', 'Krnov, Chomýž, točna'), ('16:10', 'term', 'Krnov, Chomýž, točna'), ('17:40', 'empty', ''), ('19:10', 'empty', '')]
+[ok] 851 + 852: KARLA -> KARLA (core_to Bruntál, železniční stanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:12', 'path', 'Bruntál, železniční stanice'), ('17:27', 'term', 'Bruntál, KARLA')]
+[ok] 811: autobusová stanice -> RD závod (core_to Horní Benešov, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:05', 'empty', ''), ('15:05', 'path', 'Horní Benešov, autobusová stanice'), ('17:05', 'empty', ''), ('19:05', 'empty', '')]
+[ok] 811: RD závod -> autobusová stanice (knot Horní Benešov, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:17', 'empty', ''), ('14:17', 'term', 'Horní Benešov, RD závod'), ('16:17', 'empty', ''), ('18:17', 'empty', '')]
+[ok] 832: autobusová stanice -> Slezské Pavlovice (core_to Osoblaha, autobusová stanice)
+      afternoon trips {'term': 1}; window slots [('12:20', 'empty', ''), ('14:20', 'empty', ''), ('16:20', 'term', 'Slezské Pavlovice'), ('18:20', 'empty', '')]
+[ok] 832: Slezské Pavlovice -> autobusová stanice (core_to Město Albrechtice, autobusová stanice)
+      afternoon trips {'term': 1}; window slots [('12:23', 'empty', ''), ('14:23', 'term', 'Krnov, autobusová stanice'), ('16:23', 'empty', ''), ('18:23', 'empty', '')]
+[ok] 833 + 831: autobusová stanice -> autobusová stanice (core_to Jindřichov, železniční stanice)
+      afternoon trips {'path': 1}; window slots [('14:44', 'path', 'Jindřichov, železniční stanice')]
+[ok] 833 Vysoká: autobusová stanice -> Bartultovice (core_to Jindřichov, železniční stanice)
+      afternoon trips {'path': 1}; window slots [('15:45', 'path', 'Jindřichov, železniční stanice'), ('18:05', 'term', 'Vysoká, Bartultovice')]
+[ok] 861: KARLA -> Hvězda autobusová stanice (core_to Vrbno p.Prad., rozcestí Ludvíkov)
+      afternoon trips {'term': 4}; window slots [('12:30', 'empty', ''), ('13:30', 'empty', ''), ('14:30', 'empty', ''), ('15:30', 'term', 'Karlova Studánka, Hvězda autobusová stanice'), ('16:30', 'term', 'Karlova Studánka, Hvězda autobusová stanice'), ('17:30', 'empty', ''), ('18:30', 'empty', ''), ('19:30', 'term', 'Karlova Studánka, Hvězda autobusová stanice')]
+[ok] 861: Hvězda autobusová stanice -> KARLA (core_to Bruntál, železniční stanice)
+      afternoon trips {'path': 3}; window slots [('12:50', 'empty', ''), ('13:50', 'empty', ''), ('14:50', 'path', 'Bruntál, železniční stanice'), ('15:50', 'path', 'Bruntál, železniční stanice'), ('16:50', 'path', 'Bruntál, železniční stanice'), ('17:50', 'empty', ''), ('18:50', 'empty', ''), ('19:50', 'empty', '')]
+[ok] 863: autobusová stanice -> Hvězda autobusová stanice (core_to Vrbno p.Prad., rozcestí Ludvíkov)
+      afternoon trips {'path': 3}; window slots [('12:25', 'empty', ''), ('13:55', 'empty', ''), ('15:25', 'empty', ''), ('16:55', 'empty', ''), ('18:25', 'term', 'Karlova Studánka, Hvězda autobusová stanice'), ('19:55', 'empty', '')]
+[ok] 863: Hvězda autobusová stanice -> autobusová stanice (knot Vrbno p.Prad., rozcestí Ludvíkov)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('12:20', 'path', 'Vrbno p.Prad., rozcestí Ludvíkov'), ('13:50', 'empty', ''), ('15:20', 'empty', ''), ('16:50', 'empty', ''), ('18:20', 'empty', ''), ('19:50', 'empty', '')]
+[ok] 872: škola -> autobusová stanice (core_to Bruntál, železniční stanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:10', 'path', 'Bruntál, železniční stanice'), ('15:35', 'term', 'Bruntál, autobusová stanice')]
+[ok] 873: železniční stanice -> dolní (core_to Václavov, střed)
+      afternoon trips {'term': 1}; window slots [('12:35', 'path', 'Václavov, střed'), ('13:38', 'term', 'Václavov, dolní')]
+[ok] 874 Životice: střed -> pod městem (core_to Horní Benešov, autobusová stanice)
+      afternoon trips {'path': 1}; window slots [('15:44', 'path', 'Horní Benešov, autobusová stanice')]
+[ok] 877: autobusová stanice -> KARLA (core_to Bruntál, železniční stanice)
+      afternoon trips {'path': 6}; window slots [('12:40', 'term', 'Bruntál, KARLA'), ('13:40', 'empty', ''), ('14:40', 'path', 'Bruntál, železniční stanice'), ('15:40', 'path', 'Bruntál, železniční stanice'), ('16:40', 'path', 'Bruntál, železniční stanice'), ('17:40', 'path', 'Bruntál, železniční stanice'), ('18:40', 'empty', ''), ('19:40', 'empty', '')]
+[ok] 877: KARLA -> autobusová stanice (knot Bruntál, železniční stanice)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('12:12', 'empty', ''), ('13:12', 'path', 'Bruntál, železniční stanice'), ('14:12', 'empty', ''), ('15:12', 'empty', ''), ('16:12', 'path', 'Bruntál, železniční stanice'), ('17:12', 'empty', ''), ('18:12', 'path', 'Bruntál, železniční stanice'), ('19:12', 'empty', '')]
+[ok] 878: autobusová stanice -> Karlov, garáž (core_to Malá Morávka, zastávka)
+      afternoon trips {'term': 2}; window slots [('14:10', 'term', 'Malá Morávka, Karlov, garáž'), ('15:30', 'term', 'Malá Morávka, Karlov, garáž'), ('18:05', 'path', 'Malá Morávka, zastávka')]
+[ok] 878: Karlov, garáž -> autobusová stanice (knot Malá Morávka, zastávka)
+      afternoon trips {'term': 2}; window slots [('14:55', 'term', 'Malá Morávka, Karlov, garáž'), ('16:10', 'term', 'Malá Morávka, Karlov, garáž'), ('19:25', 'path', 'Malá Morávka, zastávka')]
+[ok] 880: železniční stanice -> Anenská Huť (core_to Stará Ves, škola)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('12:10', 'empty', ''), ('13:10', 'term', 'Stará Ves, Anenská Huť'), ('14:10', 'empty', ''), ('15:10', 'term', 'Stará Ves, Anenská Huť'), ('16:10', 'empty', ''), ('17:10', 'empty', ''), ('18:10', 'empty', ''), ('19:10', 'empty', '')]
+[ok] 880: Anenská Huť -> železniční stanice (core_to Rýmařov, autobusová stanice)
+      afternoon trips {'path': 4}; window slots [('12:35', 'empty', ''), ('13:35', 'empty', ''), ('14:35', 'empty', ''), ('15:35', 'path', 'Rýmařov, autobusová stanice'), ('16:35', 'empty', ''), ('17:35', 'empty', ''), ('18:35', 'empty', ''), ('19:35', 'empty', '')]
+[ok] 909: železniční stanice -> železniční stanice (core_to Dvorce, náměstí)
+      afternoon trips {'path': 3}; window slots [('12:15', 'empty', ''), ('13:45', 'path', 'Dvorce, náměstí'), ('15:15', 'empty', ''), ('16:45', 'empty', ''), ('18:15', 'empty', ''), ('19:45', 'empty', '')]
+[ok] 909: železniční stanice -> železniční stanice (core_to Bílčice, obecní úřad)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('12:40', 'empty', ''), ('14:10', 'empty', ''), ('15:40', 'empty', ''), ('17:10', 'term', 'Bruntál, železniční stanice'), ('18:40', 'empty', '')]
+[ok] 910: železniční stanice -> železniční stanice (core_to Moravský Beroun, náměstí)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:43', 'path', 'Moravský Beroun, náměstí'), ('14:03', 'path', 'Moravský Beroun, náměstí'), ('15:23', 'empty', ''), ('16:43', 'term', 'Moravský Beroun, železniční stanice'), ('18:03', 'empty', ''), ('19:23', 'empty', '')]
+[ok] 910: železniční stanice -> železniční stanice (knot Moravský Beroun, náměstí)
+      afternoon trips {'path': 3}; window slots [('13:03', 'empty', ''), ('14:23', 'path', 'Moravský Beroun, náměstí'), ('15:43', 'path', 'Moravský Beroun, náměstí'), ('17:03', 'empty', ''), ('18:23', 'empty', ''), ('19:43', 'empty', '')]
+[ok] 921 Huzová: Kovohutě -> restaurace (knot Břidličná, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:25', 'term', 'Břidličná, Kovohutě'), ('16:07', 'path', 'Břidličná, autobusová stanice')]
+[ok] 921 Huzová: restaurace -> autobusová stanice (core_to Ryžoviště, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:55', 'term', 'Břidličná, autobusová stanice'), ('16:30', 'path', 'Ryžoviště, náměstí')]
+[ok] 922: železniční stanice -> Ruda, restaurace (knot Rýmařov, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:50', 'term', 'Rýmařov, železniční stanice'), ('15:45', 'term', 'Rýmařov, železniční stanice'), ('17:20', 'path', 'Rýmařov, autobusová stanice')]
+[ok] 922: Ruda, restaurace -> železniční stanice (core_to Rýmařov, autobusová stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:20', 'path', 'Rýmařov, autobusová stanice'), ('16:20', 'path', 'Rýmařov, autobusová stanice'), ('17:50', 'term', 'Rýmařov, železniční stanice')]
+[ok] 922 Uničov: autobusová stanice -> železniční stanice (core_to Rýmařov, autobusová stanice)
+      afternoon trips {'term': 1}; window slots [('15:09', 'term', 'Rýmařov, železniční stanice')]

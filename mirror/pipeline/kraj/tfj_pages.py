@@ -1,156 +1,150 @@
 """Writes sheets/frydek-mistek.json, sheets/trinec.json and sheets/frydecko-tesinsko.json from the 15 Dec 2026 state of the ODIS Těšínsko /
-Třinecko / Frýdecko sheet (odis-regional-tfj/states/2026-12-15) and the per-kraj plan (cr-plan/data/derived/structure.json), and prints the
-plan's lines of each page: on a card, on another card, or left out with the reason.   python3 -I kraj/tfj_pages.py; then build.py / check.py.
-Cards are drawn by adapters/<page>.py (tfj_common.py). The change list compares every Simutrans line with the 20 Oct state (old -> new)."""
-import html, json, os, re
+Třinecko / Frýdecko sheet (odis-regional-tfj/states/2026-12-15).   python3 -X utf8 kraj/tfj_pages.py (after tfj_stops.py); then build.py, check.py,
+tfj_check.py (tfj_build.py runs all of it). Cards are drawn by adapters/<page>.py (tfj_common.py), their buses come from registers/MSK (tfj_buses.py). The "To check" tables are worked out by tfj_check.fit(): real trips with no slot
+within 10 minutes, slots with no real bus, trips that start or end elsewhere. Trains: data/frydecko-tesinsko_rail.json when it is there, else the
+cards of the ODIS train sheet."""
+import collections, glob, html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE)
-E = lambda s: html.escape(str(s), quote=True)
-NEW = json.load(open(os.path.join(PIPE, 'odis-regional-tfj/states/2026-12-15/data/derived/schedule.json'), encoding='utf-8'))
-OLD = json.load(open(os.path.join(PIPE, 'odis-regional-tfj/data/derived/schedule.json'), encoding='utf-8'))
-CN = json.load(open(os.path.join(PIPE, 'odis-regional-tfj/states/2026-12-15/config.json'), encoding='utf-8'))
-HOME = {'365': ('odis-regional-havirovsko-karvinsko-orlovsko', 'odis-regional-hko'), '371': ('odis-novojicinsko-bilovecko', 'odis-regional-novojicinsko'),
-        '662': ('odis-novojicinsko-bilovecko', 'odis-regional-novojicinsko')}
-for L, (_, folder) in HOME.items():
-    OLD[L] = json.load(open(os.path.join(PIPE, folder, 'data/derived/schedule.json'), encoding='utf-8'))[L]
-ST = json.load(open(os.path.join(PIPE, 'cr-plan/data/derived/structure.json'), encoding='utf-8'))['sheets']
-hm = lambda t: '%d:%02d' % (t // 60 % 24, t % 60)
-num = lambda L: int(re.sub(r'\D', '', L) or 0)
-
-def typed(s, g):
-    if g['untimed']: return 'no timetable (Departure every 0)'
-    v = g['set']; P = s['every']
-    return f"every {P}, Offset {v[0]}" + (f", Also at {', '.join(map(str, v[1:]))}" if len(v) > 1 else '')
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(PIPE, 'odis-regional-tfj', 'authoring'))
+from tfj_check import fit, hm
+from notes_2026_12_22 import NOTES, LEFT, ONEWAY, NOLINE
+E = lambda s: html.escape(str(s), quote=False); L0 = lambda L: 'l' + ('' if L in ('383', '387') else '-') + L
+F = fit(); S = F['S']; COV = json.load(open(os.path.join(HERE, 'data', 'tfj_cover.json'), encoding='utf-8'))
+LINES = [L for L in S if not L.startswith('_')]; num = lambda L: int(re.sub(r'\D', '', L))
+LIC = json.load(open(os.path.join(PIPE, 'odis-regional-tfj', 'states', '2026-12-15', 'data', 'derived', 'line_class.json'), encoding='utf-8'))
 def short(x):
-    """the stop without its town, unless that leaves only a generic name (autobusová stanice, železniční stanice, …)"""
-    t = x.split(', ', 1)[-1] if x.count(', ') >= 1 else x
-    return x if t in ('autobusová stanice', 'železniční stanice', 'autobusové nádraží', 'konečná', 'střed', 'náměstí', 'škola') else t
-def change_items(lines):
+    """the stop without its town, unless that leaves only a generic name"""
+    x = re.sub(r'náměstí(?=[A-ZÁ-Ž])', 'náměstí ', x).replace('T.G.Masaryka', 'T. G. Masaryka')
+    t = x.split(', ', 1)[-1]
+    return x if re.match(r'(autobusová stanice|železniční stanice|autobusové nádraží|konečná|střed|náměstí|škola|centrum|kostel|točna|pošta|parkoviště|transformátor|obchod|křižovatka|pila|obecní úřad|přehrada|zámeček|ves)', t, re.I) else t
+# ---- how far a plain interval is from the real minutes, per Simutrans line
+ghost = collections.defaultdict(list)
+for g in F['ghosts']: ghost[(g['H'], g['sim'])].append(g)
+host = {}                                  # public line -> the cards its trips are on
+for l in F['legs']:
+    for q in l['nums']: host.setdefault(q, set()).add(l['H'])
+def other_hour(g, m, P):
+    """a pad of an every-480 line: the real trip at another hour of the day it stands for (the nearest minute)"""
+    got = []
+    for t in F['all']:
+        if t['L'] in {q for l in F['legs'] if l['g']['fr'] == g['fr'] and l['sim'] == g['sim'] for q in l['nums']} and g['fr'] in t['st'][:-1]:
+            i = t['st'].index(g['fr']); d = t['tm'][i]
+            if (d - m) % 480 <= 3 or (m - d) % 480 <= 3:
+                if not 720 <= d < 1200 and any(z in t['st'][i + 1:] for z in [g['to']] + [x for l in F['legs'] if l['g']['fr'] == g['fr'] and l['sim'] == g['sim'] for x in l['st'][len(l['st']) // 2:]]): got.append((min((d - m) % 480, (m - d) % 480), d))
+    return min(got)[1] if got else None
+ENDS = {frozenset((l['g']['fr'], l['g']['to'])) for l in F['legs']}
+def hop_(t):
+    """a short hop on the road of other trips (up to 15 minutes, not between two terminals): named, not typed"""
+    return t['tm'][-1] - t['tm'][0] <= 15 and frozenset((t['st'][0], t['st'][-1])) not in ENDS
+def check_rows(cards):
     out = []
-    for L in sorted(lines, key=num):
-        n = NEW.get(L); o = OLD.get(L)
-        if not n: continue
-        items = []
-        on = {s['name']: s for s in (o or {}).get('sim', [])}; nn = {s['name']: s for s in n['sim']}
-        for name, s in nn.items():
-            os_ = on.get(name)
-            if not os_:
-                items.append(f"<li><b>{E(name)}</b>: a line to build, {E(s['need'])} bus{'es' if s['need'] != 1 else ''}: " + '; '.join(
-                    f"{E(short(g['fr']))} {E(typed(s, g))}" for g in s['legs']) + '</li>'); continue
-            ch = []
-            for g in s['legs']:
-                h = next((x for x in os_['legs'] if x['fr'] == g['fr'] and x['to'] == g['to'] and x['untimed'] == g['untimed']), None)
-                if not h: ch.append(f"{E(short(g['fr']))}: new entry, {E(typed(s, g))}")
-                elif (os_['every'], h['set']) != (s['every'], g['set']): ch.append(f"{E(short(g['fr']))}: {E(typed(os_, h))} → {E(typed(s, g))}")
-            for h in os_['legs']:
-                if not any(x['fr'] == h['fr'] and x['to'] == h['to'] and x['untimed'] == h['untimed'] for x in s['legs']):
-                    ch.append(f"{E(short(h['fr']))} → {E(short(h['to']))}: entry no longer in the line")
-            if os_['need'] != s['need']: ch.append(f"buses {os_['need']} → {s['need']}")
-            # stops the line gains or loses (a stop renamed shows as one out, one in)
-            so = {z for x in os_['legs'] for z in x['stops']}; sn = {z for x in s['legs'] for z in x['stops']}
-            if sn - so: ch.append('stops in: ' + ', '.join(sorted(map(short, sn - so))))
-            if so - sn: ch.append('stops out: ' + ', '.join(sorted(map(short, so - sn))))
-            if ch: items.append(f"<li><b>{E(name)}</b>: " + '; '.join(ch) + '</li>')
-        for name in on:
-            if name not in nn: items.append(f"<li><b>{E(name)}</b>: no longer a line of its own; delete it in the game</li>")
-        if items: out.append(f'<li id="chg-l-{E(L)}"><a href="#l-{E(L)}">{E(L)}</a><ul>{"".join(items)}</ul></li>')
-    return out
-
-def section_changes(lines, extra=()):
-    it = change_items(lines) + list(extra)
-    if not it: return None
-    return dict(id='chg', nav='Changes', place='top', html='<h2 id="chg">Changes from the sheet of 25 Oct 2026</h2><p class="sub">The register has '
-                'none of these lines in the game. If you built from the earlier sheet, this is what to type: old → new values per entry, '
-                'and buses.</p><ul class="sub" style="padding-left:20px">' + ''.join(it) + '</ul>')
-def section_left(items):
-    return dict(id='leftout', nav='Left out', html='<h2 id="leftout">Left out</h2><ul class="sub" style="padding-left:20px">' +
-                ''.join(f'<li><b>{E(L)}</b> {E(r)}</li>' for L, r in items) + '</ul>')
-def section_checks(keys):
-    it = [x for x in CN['owner_checks'] if x[0].split()[0] in keys]
-    if not it: return None
-    return dict(id='tocheck', nav='To check', place='top', html='<h2 id="tocheck">To check</h2><ul class="sub" style="padding-left:20px">' +
-                ''.join(f'<li><b>{E(a)}</b>: {E(b)} <i>Slower option:</i> {E(c)}</li>' for a, b, c in it) + '</ul>')
-
+    for H in sorted(cards, key=num):
+        nums = sorted({q for l in F['legs'] if l['H'] == H for q in l['nums']})
+        # real trips of the card's own number (a joined number is listed on its own card), and of numbers that have no card
+        own = [q for q in nums if q == H or q not in S]
+        no = [t for t in F['trips'] if t['L'] in own and not t['served'] and not hop_(t)]
+        a = collections.defaultdict(list)
+        for t in no: a[(t['L'], short(t['st'][0]), short(t['st'][-1]))].append(hm(t['tm'][0]))
+        ta = '; '.join((f'{k[0]} ' if k[0] != H else '') + f'{E(k[1])} → {E(k[2])} {", ".join(v)}' for k, v in a.items())
+        hop = [f'{E(short(t["st"][0]))} → {E(short(t["st"][-1]))} {hm(t["tm"][0])}' for t in F['trips'] if t['L'] in own and not t['served'] and hop_(t)]
+        if hop: ta += ('; ' if ta else '') + 'short trips (up to 15 min): ' + '; '.join(hop)
+        b = []
+        for s in S[H]['sim']:
+            for g in ghost[(H, s['name'])]:
+                if not g['at']: continue
+                if s['every'] == 480:
+                    q = []
+                    for m in g['at']:
+                        d = other_hour(g, m, 480); q.append(hm(m) + (f' (real at {hm(d)})' if d is not None else ''))
+                    b.append(f'{E(s["name"])}, {E(short(g["fr"]))} {", ".join(q)}')
+                else: b.append(f'{E(s["name"])}, {E(short(g["fr"]))} {", ".join(hm(m) for m in g["at"])}')
+        c = [f'{hm(t["tm"][0])} {E(short(t["st"][0]))} → {E(short(t["st"][-1]))}' for t in F['trips'] if t['L'] in own and t['served'] and (t['late_start'] or t['early_end'])]
+        if ta or b or c: out.append(f'<tr><td><a href="#{L0(H)}">{H}</a></td><td>{ta or "–"}</td><td>{"; ".join(b) or "–"}</td><td>{"; ".join(c) or "–"}</td></tr>')
+    return ''.join(out)
+def thin_stops(cards):
+    """stops with clearly fewer buses than in reality, over all pages of the kraj (registers/MSK/kraj_check.py writes kraj_thin.json)"""
+    fs = sorted(glob.glob(os.path.join(PIPE, 'registers', 'MSK', '*', 'kraj_thin.json')))
+    own = {re.sub(r'\D', '', c)[:3] for c in cards}
+    v = [f'{E(x["stop"])} {x["typed"]} instead of {x["real"]} ({", ".join(x["lines"])})' for x in (json.load(open(fs[-1], encoding='utf-8')) if fs else []) if own & set(x['lines'])]
+    return ['Stops with clearly fewer buses than in reality (12:00–20:00, both ways): ' + '; '.join(v) + '.'] if v else []
+def section_checks(cards, extra=()):
+    extra = list(extra) + thin_stops(cards)
+    return dict(id='tocheck', nav='To check', html='<h2 id="tocheck">To check</h2><p class="sub">How the plain lines differ from the real timetable, 12:00–20:00. A real trip counts as '
+                'typed when a slot of its line leaves within 10 minutes.</p>' + ('<ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{x}</li>' for x in extra) + '</ul>' if extra else '')
+                + '<div class="types"><table class="tlist"><thead><tr><th>Line</th><th>Real trips with no slot</th><th>Slots with no real bus</th><th>Real trips that start or end elsewhere</th></tr></thead><tbody>'
+                + check_rows(cards) + '</tbody></table></div>')
+def section_left(items, elsewhere=''):
+    if not items and not elsewhere: return None
+    return dict(id='leftout', nav='Left out', html='<h2 id="leftout">Left out</h2>' + ('<ul class="sub" style="padding-left:20px">' + ''.join(f'<li><b>{E(L)}</b> {E(r)}</li>' for L, r in items) + '</ul>' if items else '') + elsewhere)
+def simplified(H):
+    """the sentence on the card: which of its lines are plain intervals where the real minutes wander, or where the real line has gaps"""
+    w, gaps = [], []
+    for s in S[H]['sim']:
+        if s['every'] == 480: continue
+        nums = {q for l in F['legs'] if l['H'] == H and l['sim'] == s['name'] for q in l['nums']}
+        no = sum(not t['served'] for t in F['trips'] if t['L'] in nums); g = sum(len(x['at']) for x in ghost[(H, s['name'])])
+        if no >= 3: w.append(s)
+        elif g >= 5: gaps.append(s)
+    def names(x): return 'the line' if len(S[H]['sim']) == 1 or len(x) == len(S[H]['sim']) else ', '.join(s['name'] for s in x[:-1]) + (' and ' if len(x) > 1 else '') + x[-1]['name']
+    def often(x): return ' and '.join(dict.fromkeys(('twice every ' if len(s['legs'][0]['real']) == 2 else 'every ') + str(s['every']) + ' min' for s in x))
+    return ' '.join(([f'Simplified: the real trips leave at uneven minutes, here {names(w)} {"runs" if len(w) == 1 or names(w) == "the line" else "run"} {often(w)}.'] if w else [])
+                    + ([f'{"Simplified: " if not w else "Also "}{names(gaps)} {"runs" if len(gaps) == 1 or names(gaps) == "the line" else "run"} {often(gaps)} all day, the real one has gaps.'] if gaps else []))
 HOW = ['<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count '
-       'from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.',
-       '<b>Stops.</b> Each Simutrans line lists its stops in the order to type them, both ways: the route its own typed minutes run. Other routes '
-       'of the same trips are named under the list with their times. Bold = a timed entry.',
-       '<b>Buses.</b> As seen on the ODIS live map on Tuesday 20 Oct 2026 (no newer poll), each kept on its line where it ran the same trip; '
-       '“designed” buses are chosen from the operator’s fleet.']
-CARD_LINES = [L for L in NEW if not L.startswith('_')]
-def cards_of(prefixes=None, only=None, extra=()):
-    ls = [L for L in CARD_LINES if (only and L in only) or (prefixes and any(lic.startswith(prefixes) for lic in NEW[L]['lics']))]
-    return [[p, f'l-{L}'] for L in sorted(ls, key=num) for p in [None]] + list(extra)
-
-def page(name, title, eyebrow, lede, groups, sections, plan_id):
-    sp = dict(slug=name, page_title=title, output=f'{title}.html', title=title, eyebrow=eyebrow, lede=lede, stats=[], how=HOW, groups=groups,
-              sections=[x for x in sections if x])
-    json.dump(sp, open(os.path.join(HERE, 'sheets', name + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    # the plan's lines of this page: on a card, on another card, or left out
-    on = {c[1] for g in groups for c in g['cards']}
-    print(f'== {name}: {sum(len(g["cards"]) for g in groups)} cards')
-    for l in sorted(ST[plan_id]['lines'], key=lambda l: int(l['no'])):
-        L = l['no']; cid = f'l-{L}'
-        where = ('card ' + cid) if cid in on else ('card l383/l387' if f'l{L}' in on else
-                ('on the card of 316' if L == '315' else 'LEFT OUT: ' + CN['unmodelled'].get(L, 'no version on 15 Dec (none in the 11 Dec export)' if L == '317' else '??')))
-        print(f'   {L} {"/".join(l["lic"])}: {where}')
-    for t in ST[plan_id]['trains']: print('   train', t['key'], t['n'], t['ends'][:1])
-    return sp
-
-def G(id_, label, title, mode, cards, slug):
-    return dict(id=id_, label=label, title=title, mode=mode, cards=[[f'%{slug}', c[1]] + ([c[2]] if len(c) > 2 else []) for c in cards])
-
-# ---- Frýdek-Místek: MHD 865xxx
-fm_lines = [L for L in CARD_LINES if any(x.startswith('865') for x in NEW[L]['lics'])]
-LEFT_FM = [('315', 'Its trips are the way out of the 316 bus: on the card of 316.'),
-           ('317', 'No timetable valid on 15 Dec 2026 in the CIS JŘ export of 11 Dec (the old one ended on 12 Dec): left out, to recheck.')] + \
-          [(L, CN['unmodelled'][L]) for L in ('319', '320')]
+       'from 01:00 and every terminal is a loop, so each value is the departure minus 61 (mod the interval); the time itself is under it.',
+       '<b>Stops.</b> Each Simutrans line lists its stops in the order to type them, there and back. Bold = a timed entry.',
+       '<b>Buses.</b> Green: seen on the line on the ODIS live map, on 22 Dec 2026 or on 20 Oct 2026. The others are free buses of the same operator, or extra ones it does not have.']
+def fleet(ls):
+    """operators and pak128 objects of the page's buses (registers/MSK, tfj_buses.py)"""
+    import tfj_buses as tb
+    kind = lambda L: tb.KIND[LIC[L]['areas'][0]]
+    us = [(v, s['name'], kind(L)) for L in sorted(ls, key=num) for s in S[L]['sim'] for v in tb.of(s['name'], s['need'])]
+    g = collections.defaultdict(list); n = collections.Counter()
+    for v, line, k in us: g[(v['operator'], 'extra' if v['src'] == 'extra' else v['garage'])].append((v, line, k)); n[(tb.full(v), v['paint'], *tb.pak(v, k))] += 1
+    c = collections.Counter(v['src'] for v, *_ in us)
+    for (t, p, o, there, near), q in n.items():
+        if not there: print('   ', 'to draw' if near is not None else 'not installed', q, o, '| until then', near or '-')
+    ops = (f'<h2 id="depots">Operators</h2><p class="sub">{c["seen"]} buses were seen on their line' + (f', {c["designed"]} are free buses of the same operator' if c['designed'] else '') + (f', {c["extra"]} {"is" if c["extra"] == 1 else "are"} extra: the operator has no free bus left, so one more of its commonest type' if c['extra'] else '')
+           + '.</p><div class="depots">' + ''.join(f'<div class="depot"><header><h3>{E(op)}<small>{"extra buses" if ga == "extra" else E("garage " + ga) if ga else "garage not in the register"}</small></h3><b class="core">{len(x)}</b></header><ul class="vs">'
+           + ''.join(tb.li(v, k, line) for v, line, k in x) + '</ul></div>' for (op, ga), x in sorted(g.items(), key=lambda q: -len(q[1]))) + '</div>')
+    pk = ('<h2 id="pak">Pak128 objects</h2><div class="types"><table class="tlist"><thead><tr><th>Type and paint</th><th>Object</th><th class="n">Buses</th></tr></thead><tbody>'
+          + ''.join(f'<tr><td>{E(t)}<br><span class="pak">{E(p)}</span></td><td class="mono">{E(o) if there else ("to draw: " if near is not None else "drawn, not installed yet: ") + E(o) + (f"<br>until then ≈ {E(near)}" if near else "")}</td><td class="n">{k}</td></tr>'
+                    for (t, p, o, there, near), k in sorted(n.items(), key=lambda q: (q[0][3], -q[1]))) + '</tbody></table></div>')
+    return [dict(id='depots', nav='Operators', html=ops), dict(id='pak', nav='Pak128 objects', html=pk)]
+def page(name, title, eyebrow, lede, groups, sections):
+    json.dump(dict(slug=name, page_title=title, output=f'{title}.html', title=title, eyebrow=eyebrow, lede=lede, stats=[[str(sum(s['need'] for g in groups for c in g['cards'] if c[0].startswith('%') for s in S[re.search(r'\d+', c[1]).group(0)]['sim'])), 'buses needed']],
+                   how=HOW, groups=groups, sections=[x for x in sections if x]), open(os.path.join(HERE, 'sheets', name + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(name, {g['id']: len(g['cards']) for g in groups})
+def G(id_, label, title, mode, ls, slug):
+    return dict(id=id_, label=label, title=title, mode=mode, cards=[[f'%{slug}', L0(L), {'simplified': simplified(L)}] for L in sorted(ls, key=num)])
+of = lambda *p: [L for L in LINES if any(x.startswith(p) for x in LIC[L]['lics'])]
+fm, tr, ct = of('865'), of('866'), of('875'); reg = [L for L in LINES if L not in fm + tr + ct]
+def oneway(ls):
+    it = [(z, t) for z, l, t in ONEWAY if l in ls]
+    if not it: return None
+    return dict(id='oneway', nav='Stops', html='<h2 id="oneway">Stops served one way only</h2><p class="sub">Every stop the real lines serve at 13:00–19:00 is on a card. These lose one direction, because only the trips named here serve it.</p>'
+                '<ul class="sub" style="padding-left:20px">' + ''.join(f'<li><b>{E(z)}</b>: {E(t)}</li>' for z, t in it) + '</ul>')
 page('frydek-mistek', 'Frýdek-Místek', 'Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026',
-     'The town buses of Frýdek-Místek (Transdev Slezsko) on the timetable of Tuesday 15 Dec 2026, which changed the network on 13 Dec; '
-     'buses as seen on Tuesday 20 Oct 2026. Each card lists its stops in the order to build them.',
-     [G('town', 'Town buses', 'Town buses', 'town', cards_of(only=fm_lines), 'frydek-mistek')],
-     [section_checks({'302'}), section_changes(fm_lines), section_left(LEFT_FM),
-      dict(id='notes', nav='Notes', html='<h2 id="notes">Notes</h2><ul class="sub" style="padding-left:20px"><li>Through buses: 315 and 316 are one '
-           'bus round (on the card of 316).</li><li>Not shown to switch: 307 arrivals followed by 306, 309 or 312 departures at the station and '
-           'the poliklinika within 3–5 min. These are the two hubs where most lines leave at those minutes, and the live map of 20 Oct predates '
-           'the 13 Dec network, so there is no evidence that the buses run on; to recheck at the next poll.</li></ul>')], 'frydek-mistek')
-
-# ---- Třinec: MHD 866xxx
-tr_lines = [L for L in CARD_LINES if any(x.startswith('866') for x in NEW[L]['lics'])]
+     'The town buses of Frýdek-Místek (Transdev Slezsko) on the timetable of Tuesday 15 Dec 2026, with the buses seen on 22 Dec and 20 Oct 2026.', [G('town', 'Town buses', 'Town buses', 'town', fm, 'frydek-mistek')],
+     [section_checks(fm), oneway(fm), section_left(LEFT['frydek-mistek']), *fleet(fm)])
 page('trinec', 'Třinec', 'Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026',
-     'The town buses of Třinec (ARRIVA autobusy) on the timetable of Tuesday 15 Dec 2026; buses as seen on Tuesday 20 Oct 2026. Each card lists '
-     'its stops in the order to build them.',
-     [G('town', 'Town buses', 'Town buses', 'town', cards_of(only=tr_lines), 'trinec')],
-     [section_checks({'702', '703', '706', '708'}), section_changes(tr_lines), section_left([(L, CN['unmodelled'][L]) for L in ('705', '710', '711')]),
-      dict(id='notes', nav='Notes', html='<h2 id="notes">Notes</h2><ul class="sub" style="padding-left:20px"><li>At Třinec, Dolní Líštná, Sosna nemocnice '
-           'the 701 and 715 buses sometimes swap (the live map of 20 Oct: 8 swaps, most buses stayed on one line all afternoon), so they stay two '
-           'lines. Třinec, autobusová stanice and Třinec, autobusová stanice pod Kanadou are two stands of the bus station; the stop lists show '
-           'which one a trip uses.</li></ul>')], 'trinec')
-
-# ---- Frýdecko · Těšínsko: regional 861/863/864/871 + MHD Český Těšín 875 + 365, 371, 662 + 383, 387 (Ostrava bus sheet) + trains
-ct_lines = [L for L in CARD_LINES if any(x.startswith('875') for x in NEW[L]['lics'])]
-reg_lines = [L for L in CARD_LINES if L not in fm_lines + tr_lines + ct_lines and L != '355']
-reg_cards = [[None, f'l-{L}'] for L in sorted(reg_lines + ['383', '387'], key=num)]
-bus = dict(id='bus', label='Regional buses', title='Regional buses', mode='bus',
-           cards=[['%frydecko-tesinsko', c[1] if c[1] not in ('l-383', 'l-387') else c[1].replace('l-', 'l'),
-                   *([{'from': 'ostrava-bus-vypravenost', 'keep_hash': True}] if c[1] in ('l-383', 'l-387') else
-                     [{'home': HOME[c[1][2:]][0]}] if c[1][2:] in HOME else [])] for c in reg_cards])
-rail = dict(id='rail', label='Trains', title='Trains', mode='rail', cards=[['trains-odis', x] for x in ('o-s1', 'o-s2', 'o-s5', 'o-s6', 'o-s6v', 'o-s6f', 'o-s7')])
-LEFT_R = [(L, CN['unmodelled'][L]) for L in sorted(CN['unmodelled'], key=num) if L not in ('315', '319', '320', '705', '710', '711')
-          and not CN['unmodelled'][L].startswith('No trips on the day')]
+     'The town buses of Třinec (ARRIVA autobusy) on the timetable of Tuesday 15 Dec 2026, with the buses seen on 22 Dec and 20 Oct 2026. The bus station has two stands, autobusová stanice and autobusová stanice pod Kanadou; the stop lists say which.',
+     [G('town', 'Town buses', 'Town buses', 'town', tr, 'trinec')], [section_checks(tr), oneway(tr), section_left(LEFT['trinec']), *fleet(tr)])
+rf = os.path.join(HERE, 'data', 'frydecko-tesinsko_rail.json'); RAIL = {}
+if os.path.exists(rf):
+    RAIL = json.load(open(rf, encoding='utf-8')); R = RAIL; rail = [list(c) for c in R.get('moved', [])] + [['@frydecko-tesinsko_rail', l['id'], {}] for l in R['lines'] if not l['id'].endswith('-built')]
+else: rail = [['trains-odis', x] for x in ('o-s1', 'o-s2', 'o-s5', 'o-s6', 'o-s6v', 'o-s6f', 'o-s7')]
+chg = dict(id='chg', nav='In the game', place='top', html='<h2 id="chg">In the game</h2><ul class="sub" style="padding-left:20px">'
+           '<li id="chg-l383"><a href="#l383">383</a>: the game’s line 800383 has no times and no buses: build this card.</li>'
+           '<li id="chg-l387"><a href="#l387">387</a>: the game’s line 800387 has no times and one bus: build this card.</li>'
+           + ''.join(f'<li id="chg-t-{c["id"].removeprefix("chg-").removeprefix("t-")}"><a href="#t-{c["id"].removeprefix("chg-").removeprefix("t-")}">{c["line"]}</a>: {c["text"]}</li>' for c in RAIL.get('changes', [])) + '</ul>')
+PASKOV = ['Paskov, towards Frýdek-Místek: 14 real buses at 12:00–20:00, 11 here (<a href="#l-351">351</a> and 351 Frýdek). The real <a href="#l-980">980</a> and <a href="#l-985">985</a> that go by Paskov run straight here.']
+THROUGH = ''.join(f'<li>{x}</li>' for x in NOLINE)
 page('frydecko-tesinsko', 'Frýdecko · Těšínsko', 'Moravskoslezský kraj · okresy Frýdek-Místek and Karviná (Těšínsko) · timetable of Tuesday 15 Dec 2026',
-     'The regional buses of Frýdecko-Místecko, Frýdlantsko, Jablunkovsko–Třinecko and Českotěšínsko, the town buses of Český Těšín and the '
-     'trains of the area. Buses: timetable of Tuesday 15 Dec 2026, vehicles as seen on Tuesday 20 Oct 2026; trains: 11–15 Jan 2027.',
-     [G('town', 'Town', 'Town buses of Český Těšín', 'town', cards_of(only=ct_lines), 'frydecko-tesinsko'), bus, rail],
-     [section_checks({'770', '722', '786', '980', '985', '346'}), section_changes(ct_lines + reg_lines, extra=[
-         '<li><a href="#l-743">748</a><ul><li><b>748</b> (Střítež – Řeka): since 13 Dec numbered 743; rename it to 743 Střítež (rename service) '
-         'and type the values on the 743 card. Line 748 itself has one round a day and no line of its own.</li></ul></li>']),
-      section_left(LEFT_R),
-      dict(id='notes', nav='Through buses', html='<h2 id="notes">Through and switching buses</h2><ul class="sub" style="padding-left:20px">'
-           '<li><b>348 and 349</b> at Bílá, zámeček: the 349 rounds are run by 348 buses (zámeček 15:25 → 349 15:26 → back 16:02 → 348 16:06 '
-           'to Ostravice; 16:36 → 16:50 → 17:06 the same; the timetable links them and the live map of 20 Oct showed it). Still two lines here: '
-           'to be designed as one.</li><li><b>357 → 358</b> at Nošovice, střed: 357’s way back (Vojkovice 14:32) runs on as 358 14:50 to '
-           'Frýdek; modelled on 357.</li><li><b>340 → 351</b> at Frýdek, Revoluční: the 14:15 from Ostrava runs on as 351 15:00 to Morávka, '
-           'Lipové (once a day; 352 17:27 → 351 18:00 the same).</li><li><b>Into other sheets:</b> 365 with 366 / 369 at Havířov (Havířov '
-           'sheet), 371 with 374 / 376 at Ostrava, Dubina (Novojičínsko), 980 with 985 at Ostrava, Náměstí Republiky (both here).</li></ul>'),
-      dict(**{'from': 'odis-tesinsko-trinecko-frydecko', 'id': 'pak', 'nav': 'Pak128 objects'}),
-      dict(**{'from': 'odis-tesinsko-trinecko-frydecko', 'id': 'depots', 'nav': 'Operators'})], 'frydecko-tesinsko')
+     'The regional buses of Frýdecko-Místecko, Frýdlantsko, Jablunkovsko, Třinecko and Českotěšínsko, the town buses of Český Těšín and the trains of the area. Buses: timetable of Tuesday 15 Dec 2026, vehicles as seen on 22 Dec and 20 Oct 2026; trains: 11–15 Jan 2027.',
+     [G('town', 'Town', 'Town buses of Český Těšín', 'town', ct, 'frydecko-tesinsko'), G('bus', 'Regional buses', 'Regional buses', 'bus', reg, 'frydecko-tesinsko'),
+      dict(id='rail', label='Trains', title='Trains', mode='rail', cards=rail)],
+     [chg, section_checks(ct + reg, PASKOV), oneway(ct + reg),
+      dict(id='through', nav='Through buses', html='<h2 id="through">Buses that run on as another line</h2><p class="sub">Passengers stay on in all of these; the time is the real second trip. The first ones are one Simutrans line, on the card named. The others are two lines here, both trips on their own cards.</p><ul class="sub" style="padding-left:20px">' + THROUGH + '</ul>'),
+      section_left(LEFT['frydecko-tesinsko'], '<p class="sub">On other pages: 365 on Karvinsko · Orlovsko · Havířovsko; 331, 371, 374, 379, 621, 655, 662, 670, 690 and 698 on Novojičínsko.</p>'
+                   + (f'<h3>Trains</h3><ul class="sub" style="padding-left:20px">{RAIL["sections"]["unmodelled"]}</ul>' if RAIL.get('sections', {}).get('unmodelled') else '')),
+      *fleet(ct + reg)])

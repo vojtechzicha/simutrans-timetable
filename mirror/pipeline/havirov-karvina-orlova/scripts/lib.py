@@ -30,9 +30,12 @@ branch_pairs, line_anchor, interleave, path_variants, circuitize = buslib.branch
 simplify_rows, thin_rows = buslib.simplify_rows, buslib.thin_rows   # owner rule via 0b, 20 Oct 2026: evenly spaced slots at the plain interval
 mark_spares = _load('brnotrolleylib', os.path.join(PIPE, 'brno-trolleybus', 'scripts', 'common.py')).mark_spares
 
-CONFIG = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))
+# a later timetable state (12 Dec 2026): HKO_STATE=<name> reads states/<name>.json (a whole config) and writes data/derived/<name>/;
+# without it the sheet of 20 Oct 2026 is rebuilt exactly as before (config.json, data/derived/)
+STATE = os.environ.get('HKO_STATE') or None
+CONFIG = json.load(open(os.path.join(ROOT, 'states', STATE + '.json') if STATE else os.path.join(ROOT, 'config.json'), encoding='utf-8'))
 RAW = os.path.join(ROOT, 'data', 'raw', CONFIG['snapshot'])
-DERIVED = os.path.join(ROOT, 'data', 'derived')
+DERIVED = os.path.join(ROOT, 'data', 'derived', STATE) if STATE else os.path.join(ROOT, 'data', 'derived')
 os.makedirs(DERIVED, exist_ok=True)
 
 def dpath(name): return os.path.join(DERIVED, name)

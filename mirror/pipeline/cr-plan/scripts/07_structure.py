@@ -149,7 +149,11 @@ TRAIN_SHEET={'Pardubický kraj: Holice – Moravany':'pardubicko',          # a 
              'Pardubický kraj: Moravská Třebová – Česká Třebová':'svitavsko', 'Pardubický kraj: Moravská Třebová – Třebovice v Čechách':'svitavsko',  # 017
              'Pardubický kraj: Chrudim – Pardubice centrum':'chrudimsko', 'Pardubický kraj: Pardubice centrum – Slatiňany':'chrudimsko',
              'Pardubický kraj: Chrudim – Pardubice hl. n.':'chrudimsko'}  # short workings of 238
-LINE_SHEET={'000174':'pardubicko','000273':'ostrava-bus','655101':'pardubicko'}
+LINE_SHEET={'000174':'pardubicko','000273':'ostrava-bus','655101':'pardubicko',
+            # Moravskoslezský kraj, 22 Dec 2026: by the partner lines, the buses that run them and the page their design is on
+            '912365':'karvinsko','863365':'karvinsko', '883371':'novojicinsko','884371':'novojicinsko', '883662':'novojicinsko','863662':'novojicinsko',
+            '883374':'novojicinsko','884374':'novojicinsko', '883379':'novojicinsko','863379':'novojicinsko', '902261':'opavsko','882261':'opavsko',
+            '903678':'opavsko','884678':'opavsko', '854920':'opavsko','902920':'opavsko', '863355':'frydecko-tesinsko','883355':'frydecko-tesinsko'}
 for x in list(S.values()):
     for t in list(x['trains']):
         if TRAIN_SHEET.get(t['key'],x['id'])!=x['id']: x['trains'].remove(t); t['sheet']=TRAIN_SHEET[t['key']]; S[t['sheet']]['trains'].append(t)

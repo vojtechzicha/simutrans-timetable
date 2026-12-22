@@ -1,0 +1,30 @@
+======== karvinsko 14 legs read at a midpoint
+[ok] 513: Ráj, Na kopci -> Staré Město, konečná (core_to Karviná, Fryštát, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:10', 'term', 'Karviná, Staré Město, konečná'), ('15:30', 'path', 'Karviná, Fryštát, autobusové nádraží')]
+[ok] 514 Ráj – Staré Město: Ráj, státní hranice -> Staré Město, konečná (core_to Karviná, Fryštát, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:10', 'term', 'Karviná, Staré Město, konečná'), ('14:43', 'path', 'Karviná, Fryštát, autobusové nádraží')]
+[ok] 514 + 520: Staré Město, konečná -> Fryštát, autobusové nádraží (core_to Karviná, Ráj, Na kopci)
+      afternoon trips {'term': 3}; window slots [('15:30', 'term', 'Karviná, Fryštát, autobusové nádraží'), ('16:30', 'empty', ''), ('17:30', 'term', 'Karviná, Fryštát, autobusové nádraží'), ('18:30', 'empty', ''), ('19:30', 'term', 'Karviná, Fryštát, autobusové nádraží')]
+[SLOT-BRANCH] 502 Lazy: Lazy, u Kornase -> Lutyně, pošta (core_to Orlová, Lutyně, nákupní středisko)
+      afternoon trips {'term': 1, 'branch': 1}; window slots [('13:32', 'term', 'Orlová, Lutyně, pošta'), ('14:30', 'branch', 'Orlová, Lutyně, autobusové nádraží')]
+      ends off the path: {'branch: Orlová, Lutyně, autobusové nádraží': 1}
+[ok] 505 Věřňovice: Lutyně, autobusové nádraží -> Věřňovice, restaurace (knot Orlová, Lutyně, pošta)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:12', 'term', 'Orlová, Lutyně, autobusové nádraží'), ('17:01', 'path', 'Orlová, Lutyně, pošta')]
+[ok] 365: Místek, Anenská -> Podlesí, autobusové nádraží (core_to Havířov, Podlesí, Těšínská)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('12:20', 'empty', ''), ('13:40', 'empty', ''), ('15:00', 'term', 'Havířov, Podlesí, autobusové nádraží'), ('16:20', 'empty', ''), ('17:40', 'empty', '')]
+[ok] 366: Místek, Anenská -> Podlesí, autobusové nádraží (core_to Havířov, Podlesí, Těšínská)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('13:10', 'empty', ''), ('14:10', 'empty', ''), ('15:10', 'term', 'Havířov, Podlesí, autobusové nádraží'), ('16:10', 'term', 'Havířov, Podlesí, autobusové nádraží'), ('17:10', 'empty', ''), ('18:10', 'empty', ''), ('19:10', 'empty', '')]
+[ok] 369: Místek, Anenská -> Podlesí, autobusové nádraží (core_to Havířov, Město, železniční stanice)
+      afternoon trips {'term': 1, 'path': 4}; window slots [('12:30', 'term', 'Havířov, Podlesí, autobusové nádraží'), ('13:30', 'term', 'Havířov, Podlesí, autobusové nádraží'), ('14:30', 'empty', ''), ('15:30', 'empty', ''), ('16:30', 'path', 'Havířov, Město, železniční stanice'), ('17:30', 'path', 'Havířov, Město, železniční stanice'), ('18:30', 'path', 'Havířov, Město, železniční stanice')]
+[ok] 465: Podlesí, Těšínská -> křižovatka (core_to Třanovice, U Paverů)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:40', 'term', 'Třanovice, křižovatka'), ('14:45', 'path', 'Třanovice, U Paverů'), ('15:30', 'term', 'Třanovice, křižovatka'), ('19:24', 'term', 'Třanovice, křižovatka')]
+[ok] 465: křižovatka -> Podlesí, autobusové nádraží (core_to Havířov, Podlesí, Těšínská)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('12:11', 'empty', ''), ('13:16', 'term', 'Havířov, Podlesí, autobusové nádraží'), ('14:16', 'term', 'Havířov, Podlesí, autobusové nádraží'), ('16:06', 'path', 'Havířov, Podlesí, Těšínská')]
+[ok] 535: Hranečník -> Fryštát, autobusové nádraží (core_to Orlová, Lutyně, věžáky)
+      afternoon trips {'term': 9, 'path': 1}; window slots [('13:25', 'term', 'Karviná, Fryštát, autobusové nádraží'), ('14:25', 'term', 'Karviná, Fryštát, autobusové nádraží'), ('15:25', 'term', 'Karviná, Fryštát, autobusové nádraží'), ('16:25', 'term', 'Karviná, Fryštát, autobusové nádraží'), ('17:25', 'path', 'Orlová, Lutyně, autobusové nádraží'), ('18:25', 'term', 'Karviná, Fryštát, autobusové nádraží')]
+[ok] 582: Fryštát, autobusové nádraží -> škola (core_to Albrechtice, železniční stanice)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('13:40', 'term', 'Horní Suchá, škola'), ('14:40', 'term', 'Horní Suchá, škola'), ('15:40', 'path', 'Horní Suchá, dvůr'), ('16:40', 'path', 'Albrechtice, železniční stanice')]
+[ok] 582: škola -> Fryštát, autobusové nádraží (core_to Stonava, Bonkov rozcestí)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('13:30', 'empty', ''), ('14:30', 'path', 'Stonava, Bonkov rozcestí'), ('15:30', 'term', 'Karviná, Fryštát, autobusové nádraží'), ('16:30', 'empty', '')]
+[ok] 565: Pudlov, střed -> Věřňovice, restaurace (knot Bohumín, Nový Bohumín, autobusová stanic)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:30', 'term', 'Bohumín, Pudlov, střed'), ('16:05', 'path', 'Bohumín, Nový Bohumín, autobusová stanice'), ('18:25', 'path', 'Bohumín, Nový Bohumín, autobusová stanice')]

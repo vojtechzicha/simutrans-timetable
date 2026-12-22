@@ -1,0 +1,95 @@
+# Simplify check, karvinsko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 7 Simutrans lines change number; each must be a through join
+   520 514 + 520: 514 / 520
+   366 366 + 365 + 465: 365 / 366 / 465
+   442 442 + 441: 441 / 442
+   448 448 + 445: 445 / 448
+   535 535: 534 / 535
+   583 583 + 441: 441 / 583
+   563 564 + 563: 563 / 564
+
+3-4. TRIPS and RATE of the public lines that changed (27): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   365      real  12 |   4 →   5 |   8 |   6 →   8 |  12 →  14
+   366      real  12 |   6 →   5 |   8 |   6 →   8 |  16 →  17
+   367      real   6 |   2 →   6 |   6 |   3 →   6 |   6 →   6
+   368      real   4 |   3 →   4 |   4 |   4 →   4 |   6 →   4
+   369      real  15 |   7 →   8 |  13 |  13 →  13 |  16 →  16
+   443      real  15 |  12 →  14 |  14 |   6 →  14 |  16 →  18
+   445      real  10 |   4 →   2 |   6 |   4 →   6 |  10 →  13
+   448      real  13 |  10 →  13 |  13 |  12 →  13 |  16 →  15
+   451      real  33 |  25 →  27 |  31 |  29 →  31 |  34 →  36
+   452      real   8 |   4 →   8 |   8 |   8 →   8 |  40 →  10
+   453      real   4 |   2 →   4 |   4 |   2 →   4 |   2 →   4
+   465      real   9 |   3 →   8 |   9 |   4 →   9 |   8 →   9
+   532      real  14 |   8 →  10 |  10 |   6 →  10 |  16 →  18
+   537      real  13 |   8 →  12 |  13 |   3 →  13 |  16 →  14
+   538      real  14 |   9 →   6 |  13 |   6 →  13 |  16 →  16
+   543      real   8 |   4 →   7 |   7 |   4 →   7 |   8 →  17
+   546      real  11 |   4 →   7 |  11 |   2 →  11 |   8 →  18
+   552      real   7 |   4 →   7 |   7 |   2 →   7 |   8 →   8
+   553      real  24 |  12 →  16 |  22 |  15 →  22 |  18 →  34
+   558      real  13 |   9 →   9 |  10 |  11 →  10 |  17 →  17
+   559      real  14 |   6 →   6 |   7 |   7 →   7 |  10 →  18
+   560      real  11 |   5 →   5 |   9 |   8 →   8 |  16 →  18
+   563      real   2 |   2 →   1 |   1 |   2 →   1 |   2 →   1   THIN
+   565      real   9 |   5 →   9 |   9 |   6 →   9 |  13 →  10
+   581      real  14 |  12 →  12 |  14 |  14 →  14 |  16 →  16
+   582      real  16 |  14 →  14 |  15 |   9 →  12 |  16 →  20
+   583      real  16 |  15 →  10 |  11 |  13 →  11 |  16 →  14   THIN
+
+LOST trips (had a slot, now none within 10 min or cut short): 21
+   365/32 Havířov, Podlesí, Těšínská 14:05 → Frýdek-Místek, Místek, Anenská 14:59: nearest slot 20 min off
+   365/18 Havířov, Podlesí, Těšínská 16:45 → Frýdek-Místek, Místek, Anenská 17:40: nearest slot 20 min off
+   366/20 Žermanice, rozcestí 13:47 → Frýdek-Místek, Místek, Anenská 14:21: nearest slot 17 min off
+   366/23 Frýdek-Místek, Místek, Anenská 16:58 → Havířov, Podlesí, Těšínská 17:44: nearest slot 12 min off
+   366/25 Frýdek-Místek, Místek, Anenská 18:58 → Havířov, Podlesí, Těšínská 19:45: nearest slot 12 min off
+   445/17 Havířov, Podlesí, autobusové nádraží 15:12 → Ostrava, Poruba, Opavská 16:07: nearest slot 13 min off
+   445/18 Ostrava, Poruba, Opavská 16:32 → Havířov, Podlesí, autobusové nádraží 17:27: nearest slot 13 min off
+   532/17 Karviná, Fryštát, autobusové nádraží 16:20 → Ostrava, Moravská Ostrava, Náměstí Republiky 17:13: nearest slot 18 min off
+   532/19 Karviná, Fryštát, autobusové nádraží 16:51 → Ostrava, Moravská Ostrava, Náměstí Republiky 17:43: nearest slot 13 min off
+   558/20 Bohumín, Nový Bohumín, železniční stanice 13:44 → Orlová, Lutyně, autobusové nádraží 14:28: nearest slot 28 min off
+   558/26 Bohumín, Nový Bohumín, železniční stanice 15:50 → Orlová, Lutyně, autobusové nádraží 16:34: nearest slot 26 min off
+   559/23 Orlová, Lutyně, autobusové nádraží 16:55 → Bohumín, Nový Bohumín, autobusová stanice 17:18: nearest slot 20 min off
+   559/26 Bohumín, Nový Bohumín, autobusová stanice 17:20 → Orlová, Lutyně, autobusové nádraží 17:43: nearest slot 30 min off
+   560/16 Bohumín, Nový Bohumín, autobusová stanice 14:35 → Orlová, Lutyně, autobusové nádraží 14:59: nearest slot 25 min off
+   560/22 Bohumín, Nový Bohumín, autobusová stanice 17:50 → Orlová, Lutyně, autobusové nádraží 18:14: nearest slot 20 min off
+   563/3 Orlová, Lutyně, autobusové nádraží 12:45 → Stonava, Důl ČSM-Jih 13:25: no slot
+   583/24 Havířov, Město, železniční stanice 13:22 → Karviná, Fryštát, autobusové nádraží 14:09: nearest slot 60 min off
+   583/26 Havířov, Město, železniční stanice 14:22 → Karviná, Fryštát, autobusové nádraží 15:09: nearest slot 120 min off
+   583/30 Havířov, Město, železniční stanice 15:22 → Karviná, Fryštát, autobusové nádraží 16:09: nearest slot 180 min off
+   583/34 Havířov, Město, železniční stanice 16:22 → Karviná, Fryštát, autobusové nádraží 17:09: nearest slot 120 min off
+   583/36 Havířov, Město, železniční stanice 17:22 → Karviná, Fryštát, autobusové nádraží 18:09: nearest slot 60 min off
+
+5. STOPS no longer served by any line: 25
+   Bohumín, Skřečoň, Nová Ves Pramen
+   Karviná, Doly, Důl ČSA
+   Ostrava, Mor.Ostrava, Hlubinská
+   Ostrava, Mor.Ostrava, Muglinovská
+   Ostrava, Mor.Ostrava, Náměstí Republiky
+   Ostrava, Přívoz, sad B.Němcové
+   Petrovice u Karv., Dolní Marklovice, Pustky
+   Petrovice u Karv., Dolní Marklovice, dvůr
+   Petrovice u Karv., Dolní Marklovice, kostel
+   Petrovice u Karv., Dolní Marklovice, rozcestí
+   Petrovice u Karv., Dolní Marklovice, škola
+   Petrovice u Karv., Kořec
+   Petrovice u Karv., Obecní úřad
+   Petrovice u Karv., Prstná, Návsí
+   Petrovice u Karv., Prstná, Plýtkovec
+   Petrovice u Karv., Prstná, U Hanačky
+   Petrovice u Karv., Prstná, konečná
+   Petrovice u Karv., Prstná, rozcestí
+   Petrovice u Karv., U pálenice
+   Petrovice u Karv., Závada, hřiště
+   Petrovice u Karv., Závada, konečná
+   Petrovice u Karv., Závada, železniční stanice
+   Petrovice u Karv., hranice
+   Petrovice u Karv., střed
+   Petrovice u Karv., železniční stanice
+
+6. BUSES 61 → 152; Simutrans lines 35 → 104, unchanged 5
+   gone: 583 (2), 563 (1)
+   new: 511 (2), 512 (1), 513 (1), 514 (1), 514 13:35 (1), 514 Ráj – Staré Město (1), 515 (1), 515 Důl Darkov (1), 515 14:45 (1), 516 (1), 517 (1), 518 (1), 519 (1), 519 13:42 (1), 514 + 520 (2), 501 (1), 501 Koukolná (1), 501 Elektrárna (1), 502 (1), 502 Lazy (1), 503 (1), 504 (1), 504 Dětmarovice (1), 505 (1), 505 Dolní Lutyně (1), 505 Věřňovice (1), 365 Vidíkov (1), 366 + 365 + 465 (1), 440 (3), 440 Bartovice (1), 440 Kartonážka (1), 441 (2), 441 B (1), 442 (3), 442 + 441 (3), 443 13:41 (1), 444 NH (1), 444 Hrabová (2), 446 (1), 448 Kartonážka (1), 448 + 445 (1), 453 Pudlov (1), 455 (1), 457 (1), 461 Šumbark (1), 461 Magistrát (1), 463 (1), 531 (4), 532 PZ Rudná (1), 534 (3), 535 (3), 535 škola (1), 537 Dětmarovice (1), 537 Lutyně (1), 540 (1), 541 (1), 582 škola (1), 583 + 441 (3), 583 Podlesí (2), 543 Karviná (1), 546 Pudlov (1), 550 (1), 553 Lutyně (2), 554 (1), 555 (2), 555 Mírová (2), 557 (1), 560 Elektrárna (1), 564 + 563 (1), 564 (1), 564 škola (1)
+   changed: 365 (2 → 2), 366 (3 → 2), 367 (1 → 2), 368 (1 → 1), 369 (3 → 3), 465 (1 → 2), 443 (2 → 2), 445 (2 → 2), 448 (2 → 1), 451 Elektrárna (1 → 2), 452 (1 → 2), 453 (1 → 1), 532 (3 → 2), 537 (2 → 1), 538 (2 → 1), 581 (2 → 2), 582 (2 → 2), 582 ČSM (1 → 1), 543 (1 → 2), 546 (2 → 3), 552 (2 → 2), 553 (3 → 3), 553 Autopal (1 → 1), 558 (2 → 2), 559 (1 → 1), 560 (2 → 1), 565 (1 → 1), 565 Kopytov (1 → 1)

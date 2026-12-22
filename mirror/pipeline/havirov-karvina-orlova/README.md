@@ -137,3 +137,17 @@ Changed, each with the same bus:
 - **410B** (Podlesí ⇄ Dolní Datyně) fails too (14:32 from Dolní Datyně has no trip; only every second bus comes back) and
   would run every 120 at the inbound rate, but hand-setting 410 moved buses on six lines, so it is left for the owner.
 - No keep_roster here: a change to a hand-set slot moves the observation window, so `roster.json` was diffed after each one.
+
+## State of 15 Dec 2026 (12 Dec 2026, per-kraj pages)
+
+`HKO_STATE=2026-12-15 python3 -X utf8 scripts/run.py` reads `states/2026-12-15.json` (written by `scripts/new_state_2026_12_15.py`, whose
+docstring lists every timetable change and every rule applied) and writes `data/derived/2026-12-15/` and
+`states/Havirov-Karvina-Orlova Bus Vypravenost 2026-12-15.html`; without `HKO_STATE` the sheet of 20 Oct is rebuilt byte-identical (checked
+on 12 Dec). The state switch is in `lib.py`; `02_timetable.py` takes `jdf.zip`, `timetable_day` and `regular_not_diversion` when a state
+gives them. The per-kraj pages Havířov and Karvinsko · Orlovsko · Havířovsko draw these cards (`../kraj/adapters/hko_mhd.py`), with the
+buses of the published sheet (not the state's re-matched ones) and the stops from `../kraj/hko_mhd_stops.py`.
+
+## 22 Dec 2026: the per-kraj pages no longer use the 15 Dec state
+
+The Havířov page now takes its lines from `havirov/` (regional scripts; 401 and 406 are one ring of four rows, every other line runs on its own), the Karviná and Orlová lines from `../karvinsko`. The 15 Dec state
+(`states/2026-12-15.json`, `data/derived/2026-12-15/`) was the draft of 12 Dec and feeds nothing any more; the 20 Oct sheet rebuilds as before.

@@ -524,6 +524,7 @@ for key, c in sorted(agg.items()):
 # types table, capacity from every stored live snapshot
 cap = collections.defaultdict(set)
 for f in glob.glob(os.path.join(ROOT, 'data', 'raw', '*', 'live', '*.json')):
+    if os.path.relpath(f, os.path.join(ROOT, 'data', 'raw')).split(os.sep)[0] > C['vehicle_day']: continue      # later polls (22 Dec 2026) are not this sheet's
     for v in json.load(open(f, encoding='utf-8')):
         if v['n'] in fleet and v.get('seat') is not None: cap[fleet[v['n']]['cat']].add((v['seat'], v['stand']))
 def rng(xs): xs = sorted(set(xs)); return str(xs[0]) if len(xs) == 1 else f'{xs[0]}–{xs[-1]}'

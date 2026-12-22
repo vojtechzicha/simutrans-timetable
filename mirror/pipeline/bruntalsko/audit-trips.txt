@@ -1,0 +1,321 @@
+line  real each way | typed each way
+152     0   1 |   1   1
+801    16  14 |  18  18
+802     5   5 |   6   6
+805     4   4 |   5   5
+807     1   1 |   1   1
+811     6   6 |   6   6
+814     4   4 |   4   5
+815     2   0 |   2   0
+816     3   3 |   3   4
+817     2   3 |   2   3
+818     8   8 |   9   9
+819     6   7 |   8   8
+822     5   4 |   5   5
+824     1   1 |   1   1
+831     4   2 |   4   4
+832     4   3 |   4   4
+833     4   5 |   6   4   THIN
+851     5   1 |   6   0   THIN
+852     2   0 |   2   0
+861     6   6 |   8   8
+862     6   6 |   7   6
+863     5   6 |   6   6
+865     5   2 |   5   3
+866     3   0 |   3   0
+872     2   2 |   2   2
+873     2   2 |   2   2
+874     3   3 |   3   3
+876     1   0 |   1   1
+877     7   7 |   9   8
+878     3   3 |   3   3
+879     2   2 |   2   2
+880     6   5 |   8   8
+885     3   4 |   3   3   THIN
+891     5   7 |   9   9
+901     4   6 |   5   5   THIN
+902     5   3 |   5   4
+907     4   3 |   4   4
+909     6   8 |   8   9
+910     6   6 |   6   6
+911     3   3 |   3   3
+912     2   2 |   2   2
+913     0   1 |   1   1
+914     0   0 |   1   1
+921     3   3 |   3   3
+922     5   5 |   5   5
+
+Simutrans line | every | rows + empty | slots a row | buses | typed 12-20 | real runs on it | exact, within 3, of | worst
+  801                            60 2+0 [1, 1] 1 | [8, 8] | [8, 6] | 1 4 14 | 33
+  801 PZ                         60 2+0 [1, 1] 1 | [8, 8] | [6, 5] | 1 5 11 | 30
+  801 CLO                       240 2+0 [1, 1] 1 | [2, 2] | [2, 2] | 2 4 4 | 3
+  802                            80 2+0 [1, 1] 1 | [6, 6] | [5, 5] | 2 3 10 | 41
+  805                            90 2+0 [1, 1] 1 | [5, 5] | [4, 4] | 2 4 8 | 33
+  807                           480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  851 + 852                     480 4+0 [2, 2, 2, 2] 1 | [2, 2, 2, 2] | [2, 2, 2, 1] | 7 7 7 | 0   LONG
+  811                           120 2+0 [1, 1] 1 | [4, 4] | [4, 4] | 2 2 8 | 40
+  811 Sosnová                   480 2+0 [2, 2] 1 | [2, 2] | [2, 2] | 4 4 4 | 0
+  814                           480 2+0 [4, 4] 1 | [4, 4] | [3, 4] | 7 7 7 | 0
+  814 + 815                     480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  816 + 815                     480 2+1 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  816                           480 2+0 [3, 3] 1 | [3, 3] | [2, 3] | 5 5 5 | 0
+  817                           480 3+0 [1, 1, 1] 1 | [1, 1, 1] | [1, 1, 1] | 3 3 3 | 0   LONG
+  817 Úvalno                    480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  818                           480 2+0 [3, 3] 2 | [3, 3] | [2, 3] | 5 5 5 | 0
+  818 Skrochovice               480 2+0 [4, 4] 1 | [4, 4] | [3, 4] | 7 7 7 | 0
+  818 Neplachovice              480 2+0 [2, 2] 1 | [2, 2] | [2, 2] | 4 4 4 | 0
+  819                            60 2+0 [1, 1] 2 | [8, 8] | [6, 7] | 3 3 13 | 25
+  822                            90 2+0 [1, 1] 1 | [5, 5] | [4, 5] | 4 4 9 | 40
+  824                           480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  831                           240 2+0 [1, 1] 1 | [2, 2] | [1, 2] | 3 3 3 | 0
+  831 Město Albrechtice         480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  831 zóna                      480 2+1 [1, 1] 1 | [1, 1] | [1, 0] | 1 1 1 | 0
+  832                           120 2+0 [1, 1] 2 | [4, 4] | [4, 3] | 2 2 7 | 46
+  833 + 902                     480 3+1 [1, 1, 1] 1 | [1, 1, 1] | [1, 1, 1] | 3 3 3 | 0   LONG
+  833 + 831                     480 2+1 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  833 Vysoká                    480 2+0 [2, 2] 1 | [2, 2] | [2, 1] | 3 3 3 | 0
+  833 Hlinka                    480 1+1 [2] 1 | [2] | [2] | 2 2 2 | 0
+  901                           120 2+0 [1, 1] 2 | [4, 4] | [3, 4] | 5 5 7 | 40
+  901 Holčovice                 480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  902                           480 2+0 [3, 3] 1 | [3, 3] | [2, 3] | 5 5 5 | 0
+  902 Zlaté Hory                480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  861                            60 2+0 [1, 1] 3 | [8, 8] | [6, 6] | 6 6 12 | 25
+  862                            90 2+0 [1, 1] 1 | [6, 5] | [5, 5] | 1 2 10 | 40
+  862 Karlov                    480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  863                            90 2+0 [1, 1] 2 | [6, 6] | [5, 4] | 2 2 9 | 40
+  865 + 866                     480 3+0 [1, 1, 1] 1 | [1, 1, 1] | [1, 1, 0] | 2 2 2 | 0   LONG
+  865                           480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  865 + 866 Dětřichovice        480 4+0 [1, 1, 1, 1] 1 | [1, 1, 1, 1] | [1, 1, 1, 1] | 4 4 4 | 0   LONG
+  866 Stará Voda                480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  872                           480 2+0 [2, 2] 1 | [2, 2] | [2, 2] | 4 4 4 | 0
+  873                           480 2+0 [2, 2] 1 | [2, 2] | [2, 2] | 3 3 4 | 12
+  874                           480 3+1 [1, 1, 1] 1 | [1, 1, 1] | [1, 1, 1] | 3 3 3 | 0   LONG
+  874 Životice                  480 3+1 [1, 1, 1] 1 | [1, 1, 1] | [1, 1, 1] | 3 3 3 | 0   LONG
+  885                           480 2+0 [2, 2] 1 | [2, 2] | [1, 2] | 3 3 3 | 0
+  885 Krnov                     480 2+1 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  891                            60 2+0 [1, 1] 1 | [8, 8] | [5, 5] | 10 10 10 | 0
+  891 pila                      480 2+0 [1, 1] 1 | [1, 1] | [1, 0] | 1 1 1 | 0
+  907                           480 2+0 [3, 3] 1 | [3, 3] | [3, 3] | 6 6 6 | 0
+  907 Mnichov                   480 2+0 [1, 1] 1 | [1, 1] | [1, 0] | 1 1 1 | 0
+  876                           480 2+0 [1, 1] 1 | [1, 1] | [0, 1] | 1 1 1 | 0
+  877                            60 2+0 [1, 1] 3 | [8, 8] | [6, 6] | 8 8 12 | 20
+  877 Kovohutě                  480 1+1 [1] 1 | [1] | [1] | 1 1 1 | 0
+  878                           480 2+0 [3, 3] 1 | [3, 3] | [3, 3] | 6 6 6 | 0
+  879                           480 2+0 [2, 2] 1 | [2, 2] | [2, 2] | 4 4 4 | 0
+  880                            60 2+0 [1, 1] 1 | [8, 8] | [6, 5] | 3 3 11 | 25
+  909                            90 2+0 [1, 1] 2 | [6, 5] | [4, 4] | 2 2 8 | 45
+  909 Leskovec                  480 2+0 [3, 3] 1 | [3, 3] | [3, 2] | 5 5 5 | 0
+  910                            80 2+0 [1, 1] 2 | [6, 6] | [5, 4] | 1 6 9 | 22
+  911                           240 2+0 [1, 1] 1 | [2, 2] | [2, 2] | 4 4 4 | 0
+  911 Dětřichov                 480 2+1 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  912                           480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  912 Jiříkov                   480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  913                           480 2+0 [1, 1] 2 | [1, 1] | [0, 1] | 1 1 1 | 0
+  914                           480 2+0 [1, 1] 1 | [1, 1] | [0, 0] | 0 0 0 | 0
+  921                           480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  921 Huzová                    480 2+1 [2, 2] 1 | [2, 2] | [2, 2] | 4 4 4 | 0
+  922                           480 2+0 [3, 3] 1 | [3, 3] | [3, 3] | 6 6 6 | 0
+  922 Uničov                    480 2+1 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  922 Horní Město               480 2+0 [1, 1] 1 | [1, 1] | [1, 1] | 2 2 2 | 0
+  152                           480 2+0 [1, 1] 2 | [1, 1] | [0, 1] | 1 1 1 | 0
+
+NO SLOT
+   901/60 Zlaté Hory, autobusová stanice 12:19 -> Krnov, autobusová stanice 13:31 | nearest typed bus there ('901', '11:44', 35)
+   863/18 Karlova Studánka, Hvězda autobusová stanice 13:15 -> Vrbno p.Prad., železniční stanice 13:35 | nearest typed bus there ('863', '13:50', 35)
+   863/22 Karlova Studánka, Hvězda autobusová stanice 14:25 -> Bruntál, autobusová stanice 15:33 | nearest typed bus there ('863', '13:50', 35)
+   885/6 Malá Morávka, Ovčárna točna 12:30 -> Karlova Studánka, Hvězda autobusová stanice 12:40 | nearest typed bus there ('885', '13:30', 60)
+   885/7 Karlova Studánka, Hvězda autobusová stanice 13:10 -> Malá Morávka, Ovčárna točna 13:25 | nearest typed bus there ('885', '12:10', 60)
+   877/17 Rýmařov, autobusová stanice 14:00 -> Bruntál, železniční stanice 14:51 | nearest typed bus there ('877', '13:40', 20)
+   909/21 Bílčice, obecní úřad 15:05 -> Moravský Beroun, náměstí 15:21 | nearest typed bus there ('909', '14:20', 45)
+   910/20 Moravský Beroun, náměstí 16:30 -> Bruntál, železniční stanice 17:21 | nearest typed bus there ('910', '17:08', 38)
+   910/23 Bruntál, železniční stanice 17:15 -> Moravskoslezský Kočov, točna 17:28 | nearest typed bus there ('910', '16:43', 32)
+   910/26 Moravskoslezský Kočov, točna 17:30 -> Bruntál, železniční stanice 17:41 | nearest typed bus there -
+   851/15 Bruntál, nový hřbitov 12:08 -> Bruntál, železniční stanice 12:20 | nearest typed bus there ('851 + 852', '13:11', 63)
+   801/48 Krnov, průmyslová zóna IV 14:16 -> Krnov, nemocnice 14:46 | nearest typed bus there ('801 PZ', '14:40', 24)
+   891/32 Malá Morávka, Ovčárna točna 16:30 -> Malá Morávka, pila 17:00 | nearest typed bus there ('891 pila', '17:30', 60)
+
+SHORT
+
+BEYOND
+   833/20 Osoblaha, autobusová stanice 14:44 -> Jindřichov, železniční stanice 15:20 | on 833 + 831 | the row starts 0 min earlier, ends 36 min later
+   909/18 Moravský Beroun, železniční stanice 14:20 -> Bílčice, obecní úřad 14:43 | on 909 | the row starts 0 min earlier, ends 36 min later
+   901/72 Holčovice, pošta 12:17 -> Krnov, autobusová stanice 12:56 | on 901 | the row starts 33 min earlier, ends 0 min later
+   801/71 Krnov, st.hranice CLO 17:38 -> Krnov, nemocnice 17:45 | on 801 CLO | the row starts 0 min earlier, ends 28 min later
+   861/18 Vrbno p.Prad., rozcestí Ludvíkov 14:15 -> Bruntál, železniční stanice 15:01 | on 861 | the row starts 15 min earlier, ends 10 min later
+   861/17 Bruntál, železniční stanice 12:50 -> Vrbno p.Prad., rozcestí Ludvíkov 13:33 | on 861 | the row starts 10 min earlier, ends 14 min later
+   802/19 Krnov, Cvilín točna 19:05 -> Krnov, Albert 19:14 | on 802 | the row starts 0 min earlier, ends 22 min later
+   802/22 Krnov, Albert 18:48 -> Krnov, Cvilín točna 19:05 | on 802 | the row starts 21 min earlier, ends 0 min later
+   909/19 Bruntál, železniční stanice 13:45 -> Dvorce, náměstí 14:36 | on 909 | the row starts 0 min earlier, ends 19 min later
+   909/27 Bruntál, železniční stanice 16:30 -> Dvorce, náměstí 17:11 | on 909 | the row starts 0 min earlier, ends 19 min later
+   910/22 Dvorce, náměstí 17:35 -> Bruntál, železniční stanice 18:21 | on 910 | the row starts 17 min earlier, ends 0 min later
+   802/14 Krnov, Ježník, točna 13:30 -> Krnov, Albert 13:51 | on 802 | the row starts 0 min earlier, ends 17 min later
+   802/20 Krnov, Ježník, točna 16:48 -> Krnov, Albert 17:09 | on 802 | the row starts 0 min earlier, ends 17 min later
+   910/17 Bruntál, železniční stanice 15:23 -> Dvorce, náměstí 16:16 | on 910 | the row starts 0 min earlier, ends 16 min later
+   863/32 Vrbno p.Prad., rozcestí Ludvíkov 12:35 -> Bruntál, autobusová stanice 13:28 | on 863 | the row starts 15 min earlier, ends 0 min later
+   863/20 Vrbno p.Prad., rozcestí Ludvíkov 14:15 -> Bruntál, autobusová stanice 15:08 | on 863 | the row starts 15 min earlier, ends 0 min later
+   863/24 Vrbno p.Prad., rozcestí Ludvíkov 16:15 -> Bruntál, autobusová stanice 17:08 | on 863 | the row starts 15 min earlier, ends 0 min later
+   863/26 Vrbno p.Prad., rozcestí Ludvíkov 18:15 -> Bruntál, autobusová stanice 19:08 | on 863 | the row starts 15 min earlier, ends 0 min later
+   863/17 Bruntál, autobusová stanice 14:20 -> Vrbno p.Prad., rozcestí Ludvíkov 15:10 | on 863 | the row starts 0 min earlier, ends 14 min later
+   863/19 Bruntál, autobusová stanice 15:00 -> Vrbno p.Prad., rozcestí Ludvíkov 15:50 | on 863 | the row starts 0 min earlier, ends 14 min later
+   863/21 Bruntál, autobusová stanice 16:25 -> Vrbno p.Prad., rozcestí Ludvíkov 17:15 | on 863 | the row starts 0 min earlier, ends 14 min later
+   802/11 Krnov, Albert 13:10 -> Krnov, Ježník, točna 13:29 | on 802 | the row starts 14 min earlier, ends 0 min later
+   802/13 Krnov, Albert 13:55 -> Krnov, Ježník, točna 14:14 | on 802 | the row starts 14 min earlier, ends 0 min later
+   880/17 Rýmařov, autobusová stanice 17:30 -> Stará Ves, škola 17:40 | on 880 | the row starts 5 min earlier, ends 6 min later
+   832/11+19 Krnov, autobusová stanice 13:35 -> Osoblaha, autobusová stanice 15:16 | on 832 | the row starts 0 min earlier, ends 10 min later
+   832/15 Krnov, autobusová stanice 18:30 -> Osoblaha, autobusová stanice 19:54 | on 832 | the row starts 0 min earlier, ends 10 min later
+   833/21 Krnov, autobusová stanice 15:45 -> Jindřichov, železniční stanice 16:25 | on 833 Vysoká | the row starts 0 min earlier, ends 10 min later
+   861/20 Karlova Studánka, Hvězda autobusová stanice 14:50 -> Bruntál, železniční stanice 15:51 | on 861 | the row starts 0 min earlier, ends 10 min later
+   861/21 Bruntál, železniční stanice 15:40 -> Karlova Studánka, Hvězda autobusová stanice 16:37 | on 861 | the row starts 10 min earlier, ends 0 min later
+   861/22 Karlova Studánka, Hvězda autobusová stanice 15:50 -> Bruntál, železniční stanice 16:51 | on 861 | the row starts 0 min earlier, ends 10 min later
+   861/23 Bruntál, železniční stanice 16:40 -> Karlova Studánka, Hvězda autobusová stanice 17:37 | on 861 | the row starts 10 min earlier, ends 0 min later
+   861/24 Karlova Studánka, Hvězda autobusová stanice 16:50 -> Bruntál, železniční stanice 17:51 | on 861 | the row starts 0 min earlier, ends 10 min later
+   861/25 Bruntál, železniční stanice 17:45 -> Karlova Studánka, Hvězda autobusová stanice 18:42 | on 861 | the row starts 10 min earlier, ends 0 min later
+   861/26 Karlova Studánka, Hvězda autobusová stanice 19:15 -> Bruntál, železniční stanice 20:16 | on 861 | the row starts 0 min earlier, ends 10 min later
+   861/27 Bruntál, železniční stanice 19:40 -> Karlova Studánka, Hvězda autobusová stanice 20:37 | on 861 | the row starts 10 min earlier, ends 0 min later
+   873/2 Václavov, střed 12:52 -> Bruntál, železniční stanice 13:04 | on 873 | the row starts 10 min earlier, ends 0 min later
+   878/11 Rýmařov, autobusová stanice 18:05 -> Malá Morávka, zastávka 18:27 | on 878 | the row starts 0 min earlier, ends 10 min later
+   878/12 Malá Morávka, zastávka 19:35 -> Rýmařov, autobusová stanice 19:56 | on 878 | the row starts 10 min earlier, ends 0 min later
+   921/62 Huzová, restaurace 16:30 -> Ryžoviště, náměstí 16:45 | on 921 Huzová | the row starts 0 min earlier, ends 10 min later
+   805/19 Krnov, nemocnice 17:45 -> Krnov, Hlubčická točna 18:00 | on 805 | the row starts 10 min earlier, ends 0 min later
+   801/47 Krnov, nemocnice 14:00 -> Krnov, Albert 14:16 | on 801 | the row starts 0 min earlier, ends 9 min later
+   801/77 Krnov, nemocnice 18:40 -> Krnov, Albert 18:48 | on 801 | the row starts 0 min earlier, ends 9 min later
+   805/22 Krnov, Hlubčická točna 18:01 -> Krnov, nemocnice 18:14 | on 805 | the row starts 0 min earlier, ends 9 min later
+   832/12 Osoblaha, autobusová stanice 12:51 -> Krnov, autobusová stanice 14:06 | on 832 | the row starts 8 min earlier, ends 0 min later
+   832/16 Osoblaha, autobusová stanice 15:45 -> Krnov, autobusová stanice 17:02 | on 832 | the row starts 8 min earlier, ends 0 min later
+   833/11 Hlinka, střed 12:04 -> Slezské Pavlovice 12:12 | on 833 Hlinka | the row starts 8 min earlier, ends 0 min later
+   877/12 Bruntál, železniční stanice 12:05 -> Rýmařov, autobusová stanice 12:51 | on 877 | the row starts 8 min earlier, ends 0 min later
+   877/14 Bruntál, železniční stanice 13:20 -> Rýmařov, autobusová stanice 14:06 | on 877 | the row starts 8 min earlier, ends 0 min later
+   877/15 Rýmařov, autobusová stanice 13:20 -> Bruntál, železniční stanice 14:04 | on 877 | the row starts 0 min earlier, ends 8 min later
+   877/19 Rýmařov, autobusová stanice 14:40 -> Bruntál, železniční stanice 15:27 | on 877 | the row starts 0 min earlier, ends 8 min later
+   877/20 Bruntál, železniční stanice 15:40 -> Rýmařov, autobusová stanice 16:26 | on 877 | the row starts 8 min earlier, ends 0 min later
+   877/21 Rýmařov, autobusová stanice 15:40 -> Bruntál, železniční stanice 16:27 | on 877 | the row starts 0 min earlier, ends 8 min later
+   877/22 Bruntál, železniční stanice 16:20 -> Rýmařov, autobusová stanice 17:06 | on 877 | the row starts 8 min earlier, ends 0 min later
+   877/23 Rýmařov, autobusová stanice 16:40 -> Bruntál, železniční stanice 17:27 | on 877 | the row starts 0 min earlier, ends 8 min later
+   877/25 Rýmařov, autobusová stanice 17:40 -> Bruntál, železniční stanice 18:27 | on 877 | the row starts 0 min earlier, ends 8 min later
+   877/24 Bruntál, železniční stanice 18:20 -> Rýmařov, autobusová stanice 19:06 | on 877 | the row starts 8 min earlier, ends 0 min later
+   880/18 Stará Ves, škola 17:45 -> Rýmařov, autobusová stanice 17:55 | on 880 | the row starts 5 min earlier, ends 2 min later
+   851/19 Bruntál, KARLA 14:12 -> Bruntál, železniční stanice 14:52 | on 851 + 852 | the row starts 0 min earlier, ends 7 min later
+   880/25 Rýmařov, železniční stanice 19:45 -> Stará Ves, škola 19:58 | on 880 | the row starts 0 min earlier, ends 6 min later
+   805/11 Krnov, Albrechtická bytovky 12:43 -> Krnov, Hlubčická točna 13:06 | on 805 | the row starts 6 min earlier, ends 0 min later
+   811/15 Krnov, autobusová stanice 15:05 -> Horní Benešov, autobusová stanice 15:45 | on 811 | the row starts 0 min earlier, ends 5 min later
+   811/21 Krnov, autobusová stanice 19:45 -> Horní Benešov, autobusová stanice 20:21 | on 811 | the row starts 0 min earlier, ends 5 min later
+   872/8 Milotice n.Opavou, škola 14:10 -> Bruntál, železniční stanice 14:24 | on 872 | the row starts 0 min earlier, ends 5 min later
+   880/27 Rýmařov, autobusová stanice 13:15 -> Stará Ves, Anenská Huť 13:30 | on 880 | the row starts 5 min earlier, ends 0 min later
+   880/21 Rýmařov, autobusová stanice 15:15 -> Stará Ves, Anenská Huť 15:30 | on 880 | the row starts 5 min earlier, ends 0 min later
+   880/23 Rýmařov, autobusová stanice 16:00 -> Stará Ves, Anenská Huť 16:15 | on 880 | the row starts 5 min earlier, ends 0 min later
+   909/16 Moravský Beroun, náměstí 13:30 -> Bruntál, železniční stanice 14:24 | on 909 | the row starts 5 min earlier, ends 0 min later
+   909/20 Moravský Beroun, náměstí 15:10 -> Bruntál, železniční stanice 16:07 | on 909 | the row starts 5 min earlier, ends 0 min later
+   909/26 Moravský Beroun, náměstí 17:15 -> Bruntál, železniční stanice 18:06 | on 909 | the row starts 5 min earlier, ends 0 min later
+   910/14 Moravský Beroun, náměstí 14:30 -> Bruntál, železniční stanice 15:24 | on 910 | the row starts 5 min earlier, ends 0 min later
+   910/18 Moravský Beroun, náměstí 15:50 -> Bruntál, železniční stanice 16:46 | on 910 | the row starts 5 min earlier, ends 0 min later
+   922/73 Rýmařov, autobusová stanice 17:25 -> Tvrdkov, Ruda, restaurace 17:48 | on 922 | the row starts 5 min earlier, ends 0 min later
+   801/64 Krnov, Petrův důl 17:10 -> Krnov, st.hranice CLO 17:37 | on 801 CLO | the row starts 5 min earlier, ends 0 min later
+
+ONE WAY (a stop with a real bus 13:00-19:00 from which no typed row runs on that way; ~ = it does, but not to the end of that trip)
+   822 ~Krnov, Chomýž, Blatná | 13:08 to Krnov, autobusová stanice; 13:13 to Krnov, autobusová stanice; 16:38 to Krnov, autobusová stanice; 16:43 to Krnov, autobusová stanice
+   822 ~Krnov, Chomýž, sportovní areál | 13:09 to Krnov, autobusová stanice; 13:12 to Krnov, autobusová stanice; 16:39 to Krnov, autobusová stanice; 16:42 to Krnov, autobusová stanice
+   822 ~Krnov, Chomýž, točna | 13:11 to Krnov, autobusová stanice; 16:41 to Krnov, autobusová stanice
+   818 Úvalno, Kulturní dům | 15:22 to Brumovice, Úblo, točna
+   862 ~Malá Morávka, Karlov, SPD | 16:32 to Karlova Studánka, dolní parkoviště; 16:40 to Karlova Studánka, dolní parkoviště
+   862 ~Malá Morávka, Karlov, restaurace Praděd | 16:34 to Karlova Studánka, dolní parkoviště; 16:38 to Karlova Studánka, dolní parkoviště
+   862 ~Malá Morávka, Karlov, garáž | 16:36 to Karlova Studánka, dolní parkoviště
+   877 Malá Štáhle, restaurace | 14:16 to Bruntál, železniční stanice
+   909 ~Mezina, mateřská škola | 14:00 to Dvorce, náměstí
+   909 ~Mezina, kostel | 14:02 to Dvorce, náměstí
+   801 ~Krnov, Kostelec, kostel | 14:07 to Krnov, Albert; 14:11 to Krnov, Albert
+   801 ~Krnov, Kostelec, Kostelecký vrch | 14:09 to Krnov, Albert
+   801 ~Krnov, Kostelec, tělocvična | 14:13 to Krnov, Albert
+
+ROAD
+   832/11+19 Krnov, autobusová stanice 13:35 -> Osoblaha, autobusová stanice 15:16 | on 832 | leaves out Dívčí Hrad, rozcestí, Dívčí Hrad, škola, Dívčí Hrad, bažantnice, Liptaň, Horní Povelice, rozcestí, Bohušov, Dolní Povelice
+   822/10 Hošťálkovy, Staré Purkartice, točna 12:45 -> Krnov, autobusová stanice 13:24 | on 822 | leaves out Krnov, Chomýž, Blatná, Krnov, Chomýž, sportovní areál, Krnov, Chomýž, točna, Krnov, Chomýž, sportovní areál, Krnov, Chomýž, Blatná
+   822/14 Hošťálkovy, Staré Purkartice, točna 16:15 -> Krnov, autobusová stanice 16:54 | on 822 | leaves out Krnov, Chomýž, Blatná, Krnov, Chomýž, sportovní areál, Krnov, Chomýž, točna, Krnov, Chomýž, sportovní areál, Krnov, Chomýž, Blatná
+   832/15 Krnov, autobusová stanice 18:30 -> Osoblaha, autobusová stanice 19:54 | on 832 | leaves out Dívčí Hrad, rozcestí, Dívčí Hrad, škola, Dívčí Hrad, bažantnice, Liptaň, Horní Povelice, rozcestí
+   818/17 Krnov, autobusová stanice 15:10 -> Brumovice, Úblo, točna 15:39 | on 818 | leaves out Úvalno, Kulturní dům
+   818/22 Brumovice, Úblo, točna 17:40 -> Krnov, autobusová stanice 18:21 | on 818 | leaves out Úvalno, Dolní rozcestí, Úvalno, Kostel, Úvalno, K Pochni, Úvalno, Kostel, Úvalno, Dolní rozcestí
+   862/23 Bruntál, železniční stanice 16:05 -> Karlova Studánka, dolní parkoviště 16:54 | on 862 | leaves out Malá Morávka, Karlov, SPD, Malá Morávka, Karlov, restaurace Praděd, Malá Morávka, Karlov, garáž, Malá Morávka, Karlov, restaurace Praděd, Malá Morávka, Karlov, SPD
+   907/13 Vrbno p.Prad., železniční stanice 12:50 -> Zlaté Hory, autobusová stanice 13:29 | on 907 | leaves out Vrbno p.Prad., Železná, rozcestí
+   878/7 Rýmařov, autobusová stanice 14:10 -> Malá Morávka, Karlov, garáž 14:52 | on 878 | leaves out Malá Morávka, škola, Malá Morávka, Pod Kopřivnou, Malá Morávka, škola
+   909/15 Bruntál, železniční stanice 12:50 -> Moravský Beroun, náměstí 13:43 | on 909 | leaves out Moravský Beroun, Janáčkova, Moravský Beroun, Granitol
+   909/19 Bruntál, železniční stanice 13:45 -> Dvorce, náměstí 14:36 | on 909 | leaves out Mezina, mateřská škola, Mezina, kostel
+   909/20 Moravský Beroun, náměstí 15:10 -> Bruntál, železniční stanice 16:07 | on 909 | leaves out Mezina, kostel, Mezina, mateřská škola
+   910/18 Moravský Beroun, náměstí 15:50 -> Bruntál, železniční stanice 16:46 | on 910 | leaves out Moravskoslezský Kočov, viadukt, Moravskoslezský Kočov, točna, Moravskoslezský Kočov, střed, Moravskoslezský Kočov, restaurace, Moravskoslezský Kočov, řadovka, Moravskoslezský Kočov, zastávka, Bruntál, restaurace Sport
+   910/22 Dvorce, náměstí 17:35 -> Bruntál, železniční stanice 18:21 | on 910 | leaves out Moravskoslezský Kočov, viadukt, Moravskoslezský Kočov, točna, Moravskoslezský Kočov, střed, Moravskoslezský Kočov, restaurace, Moravskoslezský Kočov, řadovka, Moravskoslezský Kočov, zastávka, Bruntál, restaurace Sport
+   801/39 Krnov, nemocnice 12:10 -> Krnov, Petrův důl 12:35 | on 801 | leaves out Krnov, Kostelec, kostel, Krnov, Kostelec, Kostelecký vrch, Krnov, Kostelec, kostel, Krnov, Kostelec, tělocvična
+   801/47 Krnov, nemocnice 14:00 -> Krnov, Albert 14:16 | on 801 | leaves out Krnov, Kostelec, kostel, Krnov, Kostelec, Kostelecký vrch, Krnov, Kostelec, kostel, Krnov, Kostelec, tělocvična
+   801/76 Krnov, Petrův důl 19:50 -> Krnov, nemocnice 20:20 | on 801 | leaves out Krnov, Kostelec, tělocvična, Krnov, Kostelec, kostel, Krnov, Kostelec, Kostelecký vrch, Krnov, Kostelec, kostel
+
+SPARE
+   801 Krnov, nemocnice 12:42 -> Krnov, Petrův důl 
+   801 Krnov, Petrův důl 14:10 -> Krnov, nemocnice 
+   801 Krnov, Petrův důl 17:10 -> Krnov, nemocnice 
+   801 Krnov, Petrův důl 19:10 -> Krnov, nemocnice 
+   801 PZ Krnov, nemocnice 18:12 -> Krnov, průmyslová zóna IV 
+   801 PZ Krnov, nemocnice 19:12 -> Krnov, průmyslová zóna IV 
+   801 PZ Krnov, průmyslová zóna IV 12:40 -> Krnov, nemocnice 
+   801 PZ Krnov, průmyslová zóna IV 17:40 -> Krnov, nemocnice 
+   801 PZ Krnov, průmyslová zóna IV 19:40 -> Krnov, nemocnice 
+   802 Krnov, Cvilín točna 17:35 -> Krnov, Ježník, točna 
+   802 Krnov, Ježník, točna 19:35 -> Krnov, Cvilín točna 
+   805 Krnov, Hlubčická točna 19:10 -> Krnov, Chomýž, točna 
+   805 Krnov, Chomýž, točna 18:32 -> Krnov, Hlubčická točna 
+   851 + 852 Bruntál, železniční stanice 12:00 -> Bruntál, železniční stanice | real at 20:00
+   814 Krnov, autobusová stanice 19:45 -> Čaková, konečná | real at 11:45
+   816 Krnov, železniční stanice 19:55 -> Krasov, točna | real at 11:55
+   818 Krnov, autobusová stanice 19:05 -> Brumovice, Úblo, točna | real at 11:05
+   818 Skrochovice Brumovice, Úblo, točna 19:41 -> Brumovice, Skrochovice, most | real at 11:41
+   819 Krnov, autobusová stanice 18:00 -> Bruntál, autobusová stanice 
+   819 Krnov, autobusová stanice 19:00 -> Bruntál, autobusová stanice 
+   819 Bruntál, autobusová stanice 18:00 -> Krnov, autobusová stanice 
+   822 Krnov, autobusová stanice 12:55 -> Hošťálkovy, Staré Purkartice, točna 
+   831 Krnov, autobusová stanice 18:45 -> Slezské Pavlovice 
+   831 zóna Krnov, průmyslová zóna II 14:25 -> Slezské Pavlovice | real at 22:25
+   832 Slezské Pavlovice 18:23 -> Krnov, autobusová stanice 
+   833 Vysoká Vysoká, Bartultovice 16:40 -> Krnov, autobusová stanice 
+   833 Hlinka Osoblaha, autobusová stanice 19:56 -> Slezské Pavlovice | real at 11:56
+   901 Krnov, autobusová stanice 19:05 -> Zlaté Hory, autobusová stanice 
+   901 Zlaté Hory, autobusová stanice 13:44 -> Krnov, autobusová stanice 
+   902 Jindřichov, železniční stanice 19:41 -> Petrovice, restaurace U hájenky | real at 11:41
+   861 Bruntál, KARLA 13:30 -> Karlova Studánka, Hvězda autobusová stanice 
+   861 Bruntál, KARLA 18:30 -> Karlova Studánka, Hvězda autobusová stanice 
+   861 Karlova Studánka, Hvězda autobusová stanice 12:50 -> Bruntál, KARLA 
+   861 Karlova Studánka, Hvězda autobusová stanice 17:50 -> Bruntál, KARLA 
+   861 Karlova Studánka, Hvězda autobusová stanice 19:50 -> Bruntál, KARLA 
+   862 Bruntál, železniční stanice 13:45 -> Karlova Studánka, dolní parkoviště 
+   863 Bruntál, autobusová stanice 19:55 -> Karlova Studánka, Hvězda autobusová stanice 
+   863 Karlova Studánka, Hvězda autobusová stanice 16:50 -> Bruntál, autobusová stanice 
+   863 Karlova Studánka, Hvězda autobusová stanice 19:50 -> Bruntál, autobusová stanice 
+   865 + 866 Bruntál, železniční stanice 19:50 -> Andělská Hora, autobusová stanice | real at 11:50
+   885 Bruntál, železniční stanice 19:40 -> Malá Morávka, Ovčárna točna | real at 11:40
+   891 Malá Morávka, Ovčárna točna 17:30 -> Karlova Studánka, dolní parkoviště 
+   891 Malá Morávka, Ovčárna točna 18:30 -> Karlova Studánka, dolní parkoviště 
+   891 Malá Morávka, Ovčárna točna 19:30 -> Karlova Studánka, dolní parkoviště 
+   891 Karlova Studánka, dolní parkoviště 17:50 -> Malá Morávka, Ovčárna točna 
+   891 Karlova Studánka, dolní parkoviště 18:50 -> Malá Morávka, Ovčárna točna 
+   891 Karlova Studánka, dolní parkoviště 19:50 -> Malá Morávka, Ovčárna točna 
+   891 pila Malá Morávka, pila 16:32 -> Malá Morávka, Ovčárna točna | real at 8:32
+   907 Mnichov Vrbno p.Prad., Mnichov, konečná 12:05 -> Vrbno p.Prad., železniční stanice | real at 20:05
+   876 Rýmařov, autobusová stanice 19:55 -> Ryžoviště, náměstí | real at 11:55
+   877 Rýmařov, autobusová stanice 18:40 -> Bruntál, KARLA 
+   877 Rýmařov, autobusová stanice 19:40 -> Bruntál, KARLA 
+   877 Bruntál, KARLA 17:12 -> Rýmařov, autobusová stanice 
+   877 Bruntál, KARLA 19:12 -> Rýmařov, autobusová stanice 
+   880 Rýmařov, železniční stanice 12:10 -> Stará Ves, Anenská Huť 
+   880 Rýmařov, železniční stanice 18:10 -> Stará Ves, Anenská Huť 
+   880 Rýmařov, železniční stanice 19:10 -> Stará Ves, Anenská Huť 
+   880 Stará Ves, Anenská Huť 12:35 -> Rýmařov, železniční stanice 
+   880 Stará Ves, Anenská Huť 18:35 -> Rýmařov, železniční stanice 
+   880 Stará Ves, Anenská Huť 19:35 -> Rýmařov, železniční stanice 
+   909 Bruntál, železniční stanice 18:15 -> Moravský Beroun, železniční stanice 
+   909 Bruntál, železniční stanice 19:45 -> Moravský Beroun, železniční stanice 
+   909 Moravský Beroun, železniční stanice 18:40 -> Bruntál, železniční stanice 
+   909 Leskovec Leskovec n.Moravicí, rozcestí Bohdanovice 15:43 -> Bruntál, železniční stanice 
+   910 Bruntál, železniční stanice 19:23 -> Moravský Beroun, železniční stanice 
+   910 Moravský Beroun, železniční stanice 13:03 -> Bruntál, železniční stanice 
+   910 Moravský Beroun, železniční stanice 19:43 -> Bruntál, železniční stanice 
+   913 Krnov, autobusová stanice 13:55 -> Olomouc, autobusové nádraží | real at 5:55
+   914 Bruntál, železniční stanice 14:35 -> Olomouc, autobusové nádraží | real at 6:35
+   914 Olomouc, autobusové nádraží 19:50 -> Bruntál, železniční stanice | real at 11:50
+   152 Krnov, Opavská sídliště 13:50 -> Brno, ÚAN Zvonařka | real at 5:50
+
+{"real": 359, "typed": 398, "noslot": 13, "spare": 71, "beyond10": 23, "lines": 72, "buses": 85, "old_measure": 145, "exact": 217, "near": 235, "over15": 58, "runs": 346}

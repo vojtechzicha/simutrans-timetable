@@ -1,12 +1,13 @@
 """Cards of the Ostrava bus sheet (DPO) on the per-kraj page "Ostrava: buses" (sheets/ostrava-bus.json, spec slug "%ostrava-bus"),
 on the timetable of Tue 15 Dec 2026 (pipeline/ostrava-bus/states/2026-12-15.json, written by new_state_2026_12_15.py).
 
-- A card whose line has the same afternoon trips and values on 15 Dec: the published card as it is (Ostrava Bus Vypravenost.html), its
-  badge made a link, its old "Stops" box replaced by the stops to build in order (data/ostrava-bus_stops.json, ../ostrava_stops.py).
-  It keeps its place in the register (data-src = the published card, data-hash = its hash), so a built card shows as built.
-- A card the 15 Dec state changes (values, buses, stops, or two lines that become one Simutrans line): drawn again from the state, with
-  the published card's buses; data-hash "HASH" (build.py hashes the new text), so a built card shows "changed" and its box says what to
-  type. A line now typed into another line's Simutrans line keeps a short card saying where it went and what to delete.
+- A card with nothing to type in the game: the published card as it is (Ostrava Bus Vypravenost.html), its badge made a link, its old
+  "Stops" box replaced by the stops in building order (data/ostrava-bus_stops.json, ../ostrava_stops.py), and one note where the spec has
+  one (opt `notes`). data-src = the published card, data-hash = its hash: a built card shows as built.
+- A card the state names has something to type: the 13 Dec timetable changed it, or the game has it wrong. It is the published card with
+  the state's edits (rows, a bus, stops, names) and a box "To type in the game"; data-hash "HASH" (build.py hashes the new text), so a
+  built card shows "changed" and leads to its entry on the change list.
+- A card whose text gave September facts (52, 78, 83; state kind "text") is corrected the same way but keeps the ticked card's hash.
 - l273: the coach 000273 (new; its home is this page).
 build.py bakes the register snapshot only for the sheets of its own cards; _bake() adds this sheet's entry (as the ostrava-koleje
 adapter does), so the page shows built / changed offline too."""
@@ -58,7 +59,7 @@ def stops_html(legs, sim=None):
     AL = {'Přívoz, sad Boženy Němcové': 'Moravská Ostrava, Vozovna trolejbusů', 'Kunčice, Nová huť jižní brána': 'Kunčice, Nová huť garáže'}
     closed = live and (live[-1]['to'] == live[0]['fr'] or AL.get(live[-1]['to']) == live[0]['fr'] or legs[-1].get('empty'))
     return (f'<div class="stops"><h5>Stops to build, in order ({n}) · bold = timed</h5><ol>{li}</ol>'
-            + (f'<p>Then {E(live[0]["fr"])} again, stop 1.</p>' if closed else '') + ''.join(f'<p>{E(x)}.</p>' for x in notes) + '</div>')
+            + (f'<p>Then {E(live[0]["stops"][0])} again, stop 1.</p>' if closed else '') + ''.join(f'<p>{E(x)}.</p>' for x in notes) + '</div>')
 def card_stops(cid):
     S = STOPS.get(cid, [])
     return ''.join((f'<p class="need"><b>{E(x["sim"]) if x["sim"] != "-" else "Simutrans line"}</b></p>' if len(S) > 1 else '') + stops_html(x['legs']) for x in S)
@@ -82,43 +83,41 @@ def li_of(car):
         for m in re.finditer(r'<article class="card" id="(l\d+)">', src().html):
             for v, x, sp in lis_of(art(m.group(1))): ALL_LI.setdefault((v, sp), (m.group(1), x))
     return ALL_LI.get((car, False)) or ALL_LI.get((car, True))
-def li_used(car, note=None):
-    c, x = li_of(car)
-    x = re.sub(r'<li class="v [a-z ]+">', '<li class="v seen">' if 'class="v seen"' in x else '<li class="v added">', x, count=1)
-    return x.replace('</li>', f'<div class="addn">{note}</div></li>') if note else x
 def li_designed(car, why):
     c, x = li_of(car)
     x = re.sub(r'<li class="v [a-z ]+">', '<li class="v added">', x, count=1)
     return re.sub(r'<div class="vt">not needed[\s\S]*?</div>', f'<div class="addn">{E(why)}</div>', x, count=1)
-def types_sub(cars):
-    c = collections.Counter()
-    for v in cars:
-        x = li_of(v)[1]; t = b.text_of(re.search(r'<div class="vt">([\s\S]*?)</div>', x).group(1)).split(' · ')[0]
-        c[re.sub(r' (III|IV)( |$)', ' III / IV ', t).replace('  ', ' ').strip() if 'Urbino' in t else t] += 1
-    return ', '.join(f'{n}× {t}' for t, n in c.most_common())
 
 # ---------------------------------------------------------------- drawing a changed card
-def row_tr(g, tag=''):
-    lp = (f"<span class='lp lnt'>via {E(g['via'])}</span>" if g.get('via') else '') + (f"<span class='lp lnt'>{E(tag)}</span>" if tag else '') \
-        + ("<span class='lp'>1 min early</span>" if g.get('loop', True) else "<span class='lp'>timetable minute</span>")
-    if 60 % g['every'] == 0: off = f"{g['typed'][0]}<small class='real'>real {P(g['clock'][0]) % 60}</small>"
-    else: off = f"{g['typed'][0]}<small class='real'>real {g['clock'][0]}, every {g['every']}</small>"
-    also = '&mdash;' if len(g['typed']) < 2 else ', '.join(str(x) for x in g['typed'][1:])
-    return (f"<tr><td>{E(g['fr'])} &rarr; {E(g['to'])}{lp}</td><td class='n sv'>{g['every']}</td><td class='n sv'>{off}</td><td class='sv'>{also}</td>"
-            f"<td class='n'>auto</td><td class='fit'>{E(g['fit']['text']) if g.get('fit') else ''}</td></tr>")
 TH = ("<thead><tr><th>Terminus entry</th><th class=\"n\">Departure every (min)</th><th class=\"n\">Offset (min)</th><th>Also at (min)</th>"
       "<th class=\"n\">Leave up to</th><th>Fit</th></tr></thead>")
+def headway(d):
+    """what the trips keep, in words: an interval only where every slot of it from the first to the last trip of the run is a trip (within a
+    minute), the one or two other trips named; else the shortest and longest gap"""
+    g = [y - x for x, y in zip(d, d[1:])]; best = None
+    for k in sorted(set(g) | {x + y for x, y in zip(g, g[1:])} | {round((x + y) / 2) for x, y in zip(g, g[1:])}):
+        for a in d:
+            run = [a]
+            while (n := next((x for x in d if abs(x - a - k * len(run)) <= 1), None)) is not None and n > run[-1]: run.append(n)
+            rest = [x for x in d if x not in run]
+            if len(run) >= 3 and max(y - x for x, y in zip(run, run[1:])) - min(y - x for x, y in zip(run, run[1:])) <= 2 and len(rest) <= 2 and (best is None or len(rest) < len(best[2])): best = (k, run, rest)
+    if not best: return f'{min(g)} to {max(g)} min apart'
+    k, run, rest = best
+    pre, mid, post = [x for x in rest if x < run[0]], [x for x in rest if run[0] < x < run[-1]], [x for x in rest if x > run[-1]]; t = lambda xs: ', '.join(map(hm, xs))
+    return f'every {k} min' + (f' from {hm(run[0])}, before it {t(pre)}' if pre else '') + (f' to {hm(run[-1])}, then {t(post)}' if post else '') + (f', also {t(mid)}' if mid else '')
 def tt_table(pairs, t0):
-    """From / To / Headway / Leaves HH:xx / Runtime, read from the 15 Dec trips (as the published cards)"""
+    """From / To / Headway / Leaves HH:xx / Runtime, read from the 15 Dec trips (as the published cards). The label and the minutes beside it are the
+    same trips: the interval where three or more run in the model hours and some in the hour shown, else all afternoon trips, counted and listed"""
     rows = ''
     for L, fr, to in pairs:
         tr = [t for t in TR[L] if ST_nm(t['fr']) == fr and ST_nm(t['to']) == to] or [t for t in TR[L] if ST_nm(t['fr']).startswith(fr.split(',')[0]) and ST_nm(t['to']) == to]
-        lo, hi = (t0 - 60, t0 + 120) if any(t0 - 60 <= t['dep'] < t0 + 120 for t in tr) else (720, 1200)
-        d = sorted(t['dep'] for t in tr if lo <= t['dep'] < hi); g = collections.Counter(y - x for x, y in zip(d, d[1:])).most_common(1)
-        hr = sorted({x % 60 for x in d if t0 // 60 * 60 <= x < t0 // 60 * 60 + 60}) or sorted({x % 60 for x in d})
-        rt = [t['arr'] - t['dep'] for t in tr if lo <= t['dep'] < hi]
-        rows += (f"<tr><td>{E(fr)}</td><td class='arr'>&rarr;</td><td>{E(to)}</td><td class='n'>{'every %d min' % g[0][0] if g else '–'}</td>"
-                 f"<td class='n mono'>{' '.join(':%02d' % x for x in hr) or '–'}</td><td class='n'>{round(sum(rt) / len(rt)) if rt else '–'} min</td></tr>")
+        span = lambda lo, hi: sorted((t['dep'], t['arr'] - t['dep']) for t in tr if lo <= t['dep'] < hi)
+        d = pk = span(t0 - 60, t0 + 120); h = [x for x, _ in d if x // 60 == t0 // 60]
+        if len(d) >= 3 and h: head = headway([x for x, _ in d]); mm = ' '.join(':%02d' % (x % 60) for x in h)
+        else:
+            d = span(780, 1140) or span(720, 1200); head = 'single trip' if len(d) == 1 else f'{len(d)} trips' if d else '–'; mm = ' '.join(hm(x) for x, _ in d) or '–'
+        rows += (f"<tr><td>{E(fr)}</td><td class='arr'>&rarr;</td><td>{E(to)}</td><td class='n'>{head}</td>"
+                 f"<td class='n mono'>{mm}</td><td class='n'>{round(sum(r for _, r in pk or d) / len(pk or d)) if d else '–'} min</td></tr>")
     return (f'<div class="tw"><table class="tt"><thead><tr><th>From</th><th></th><th>To</th><th class="n">Headway</th><th class="n">Leaves {t0 // 60}:xx</th>'
             f'<th class="n">Runtime</th></tr></thead><tbody>{rows}</tbody></table></div>')
 _NM = None
@@ -135,93 +134,41 @@ def ST_nm(s):
         _NM = nm
     return _NM(s)
 def chgbox(items):
-    return ('<!--chg--><div class="chgbox"><p>Changed since you built it. To type:</p><ul>'
+    return ('<!--chg--><div class="chgbox"><p>To type in the game:</p><ul>'
             + ''.join(f'<li><b>{E(a)}:</b> {E(c)}</li>' for a, c in items) + '</ul></div><!--/chg-->')
-def spares_of(cids, used):
-    seen = set(); out = []
-    for c in cids:
-        for v, x, sp in lis_of(art(c)):
-            if sp and v not in used and v not in seen: seen.add(v); out.append(x)
-    return out
-def header(cid, mode, badge, title, sub, n, unit, data):
-    return (f'<article class="card{b.MODE[mode]}" id="{E(cid)}" {data}><header><a class="badge{b.MODE[mode]}" href="#{E(cid)}">{E(badge)}</a>'
-            f'<div class="hd"><h3>{E(title)}</h3><p>{E(sub)}</p></div><div class="cnt"><b>{E(n)}</b><span>{E(unit)}</span></div></header>')
-
-def merged(cid, s, mode, data):
-    """a card drawn from the state's Simutrans lines (28, the circuits of two lines, 54 + 49A)"""
-    old = art(cid); unit = b.text_of(re.search(r'<div class="cnt"><b>[\s\S]*?</b><span>([\s\S]*?)</span>', old).group(1))
-    cars = [v for x in s['sims'] for v in x['buses']]; n = sum(x['n'] for x in s['sims'])
-    assert len(cars) == n, (cid, len(cars), n)
-    title = s.get('title') or b.text_of(re.search(r'<h3>([\s\S]*?)</h3>', old).group(1))
-    sub = types_sub(cars) + f' · {len(s["sims"])} Simutrans line' + ('s' if len(s['sims']) > 1 else '')
-    h = header(cid, mode, s.get('badge') or cid[1:], title, sub, n, unit, data) + chgbox(s['chg'])
-    h += f'<p class="lnote">{E(s["why"])}</p>'
-    pairs = []
-    for x in s['sims']:
-        for g in x['rows']:
-            if (g['line'], g['fr'], g['to']) not in pairs: pairs.append((g['line'], g['fr'], g['to']))
-    h += tt_table(pairs, s['sims'][0]['t0'])
-    body = ''
-    for x in s['sims']:
-        multi = len({g['line'] for g in x['rows']}) > 1
-        ends = ' → '.join([x['rows'][0]['fr']] + [g['to'] for g in x['rows']])
-        body += f"<tr class='brh'><td colspan='6'>Simutrans line {E(x['label'])}{', one circuit' if x.get('circuit') else ''}: {E(ends)} · typed into {E(x['game'])}</td></tr>"
-        body += ''.join(row_tr(g, f'as {g["line"]}' if multi else '') for g in x['rows'])
-    h += f'<div class="sched"><h4>Simutrans schedule · departures set 1 min early</h4><div class="tw0"><table class="st2">{TH}<tbody>{body}</tbody></table></div></div>'
-    used = set(cars)
-    for x in s['sims']:
-        w = ', '.join(f'{a} min' for a in x['waits'])
-        h += (f'<p class="brsub">Simutrans line {E(x["label"])} · {x["n"]} buses needed (round {x["round"]} min on the slots above, '
-              f'running {" + ".join(str(r) for r in x["runtimes"])} min, waits {w})</p><ul class="vs">')
-        for v in x['buses']:
-            if v in x.get('designed', {}): h += li_designed(v, x['designed'][v])
-            else: h += li_used(v, (f'from card {x["moved"][v][1:]}' if v in x.get('moved', {}) else None))
-        h += '</ul>'
-    sp = spares_of([cid] + [m for x in s['sims'] for m in x.get('moved', {}).values()], used)
-    if sp: h += f'<details class="nn"><summary>Not needed: {len(sp)} more buses from the lines’ history, free that day (not counted)</summary><ul class="vs">{"".join(sp)}</ul></details>'
-    return h + card_stops(cid) + '</article>'
-
-def stub(cid, s, mode, data):
-    old = art(cid); title = b.text_of(re.search(r'<h3>([\s\S]*?)</h3>', old).group(1))
-    return (header(cid, mode, cid[1:], title, f'on the card of {s["on"][1:]}', 0, 'buses (counted on card ' + s['on'][1:] + ')', data)
-            + chgbox(s['chg']) + f'<p class="lnote">{E(s["text"])} (<a href="#{E(s["on"])}">card {E(s["on"][1:])}</a>)</p></article>')
-
-def patched(cid, s, mode, data):
-    """the published card with the state's edits: values of single rows, a dropped Simutrans line, an added bus, new stops"""
+def patched(cid, s, mode, data, notes=()):
+    """the published card with the state's edits: rows typed anew, one more bus, a renamed stop, the stops to build"""
     h = art(cid); h = head_fix(h, cid, mode, data)
     h = re.sub(r'<details><summary>Stops</summary>[\s\S]*?</details>', '', h, count=1)
     if s.get('rename'):
         for a, c in s['rename'].items(): h = h.replace(a, c)
     if s.get('title'): h = re.sub(r'<h3>[\s\S]*?</h3>', f'<h3>{E(s["title"])}</h3>', h, count=1)
-    if s.get('row_new'):                                                      # one row: new Offset, real minute and fit
-        fr, to = s['row']; r = s['row_new']
-        pat = re.compile(rf"(<tr(?: class=chk)?><td>{re.escape(E(fr))} &rarr; {re.escape(E(to))}[\s\S]*?</tr>)")
-        m = pat.search(h); tr = m.group(1)
-        lab = f"real {P(r['real']) % 60}" if 60 % s['every'] == 0 else f"real {r['real']}, every {s['every']}"
-        tr2 = re.sub(r"<td class='n sv'>(\d+)<small class='real'>[\s\S]*?</small>", f"<td class='n sv'>{r['typed'][0]}<small class='real'>{lab}</small>", tr, count=1)
-        tr2 = re.sub(r"<td class='fit'>[\s\S]*</td></tr>$", f"<td class='fit'>{E(r['fit']['text'])}</td></tr>", tr2)
-        h = h.replace(tr, tr2.replace('<tr class=chk>', '<tr>'), 1)
-    for r in s.get('rows_new', []):                                           # 83: every 120 -> 480
-        pat = re.compile(rf"(<tr(?: class=chk)?><td>{re.escape(E(r['fr']))} &rarr; {re.escape(E(r['to']))}[\s\S]*?</tr>)")
-        tr = pat.search(h).group(1)
-        tr2 = re.sub(r"</span></td><td class='n sv'>\d+</td><td class='n sv'>\d+<small class='real'>[\s\S]*?</small>",
-                      f"</span></td><td class='n sv'>{r['every']}</td><td class='n sv'>{r['typed'][0]}<small class='real'>real {r['real']}, every {r['every']}</small>", tr, count=1)
-        tr2 = re.sub(r"<td class='fit'>[\s\S]*</td></tr>$", f"<td class='fit'>{E(r['fit']['text'])}</td></tr>", tr2)
-        h = h.replace(tr, tr2.replace('<tr class=chk>', '<tr>'), 1)
-    if s.get('kind') == 'drop49A':                                            # 49: 49A goes to the card of 54
-        h = re.sub(r"<tr class='brh'><td colspan='6'>Simutrans line 49A[\s\S]*?(?=<tr class='brh')", '', h, count=1)
-        m = re.search(r'<p class="brsub">Simutrans line 49A[\s\S]*?</ul>', h); h = h.replace(m.group(0), '', 1)
-        for a in ('Moravská Ostrava, Vozovna trolejbusů</td><td class=\'arr\'>&rarr;</td><td>Poruba, Opavská', 'Poruba, Opavská</td><td class=\'arr\'>&rarr;</td><td>Přívoz, sad Boženy Němcové'):
-            h = re.sub(r'<tr><td>' + re.escape(a) + r'[\s\S]*?</tr>', '', h, count=1)
-        h = re.sub(r'<div class="cnt"><b>8</b>', '<div class="cnt"><b>5</b>', h, count=1)
-        h = re.sub(r'<h3>[\s\S]*?</h3><p>[\s\S]*?</p>', '<h3>Poruba, Opavská – Michálkovice</h3><p>' + E(types_sub([v for v, x, sp in lis_of(h) if not sp])) + ' · 1 Simutrans line</p>', h, count=1)
+    lab = lambda r, x: f"{r.get('says', 'real')} {P(x) % 60 if 60 % r['every'] == 0 else hm(P(x)) + ', every ' + str(r['every'])}"
+    val = lambda r: [f"{v}<small class='real'>{lab(r, x)}</small>" for v, x in zip(r['typed'], r['real'])]
+    name = lambda t: re.sub(r',(?= →|$)', '', b.text_of(re.sub(r"<span class='lp[\s\S]*?</span>", '', t[:t.index('</td>')])))
+    for r in s.get('rows_new', []):                                           # a row typed anew: every, offset, also at, real minutes, fit
+        ms = [m for m in re.finditer(r"<tr(?: class=chk)?><td>[\s\S]*?</tr>", h)
+              if name(m.group(0)) == f"{r['fr']} → {r['to']}" and (not r['via'] or r['via'] in b.text_of(m.group(0)[:m.group(0).index('</td>')]))]
+        m = ms[r.get('nth', 0)]; c = re.findall(r"<td[\s\S]*?</td>", m.group(0)); v = val(r)
+        c[1] = f"<td class='n sv'>{r['every']}</td>"; c[2] = f"<td class='n sv'>{v[0]}</td>"; c[3] = f"<td class='sv'>{', '.join(v[1:]) or '&mdash;'}</td>"
+        c[5] = f"<td class='fit'>{E(r['fit']['text'])}</td>"
+        h = h[:m.start()] + '<tr>' + ''.join(c) + '</tr>' + h[m.end():]
+    if s.get('rows_all'):                                                     # a card typed anew row by row (62)
+        rows = ''.join(f"<tr><td>{E(r['fr'])} &rarr; {E(r['to'])}<span class='lp'>{'empty' if r.get('empty') else '1 min early'}</span></td>"
+                       + ("<td class='n sv'>0</td><td class='n sv'>&mdash;</td>" if r.get('empty') else f"<td class='n sv'>{r['every']}</td><td class='n sv'>{val(r)[0]}</td>")
+                       + f"<td class='sv'>&mdash;</td><td class='n'>auto</td><td class='fit'>{E(r['fit']['text'])}</td></tr>" for r in s['rows_all'])
+        h = re.sub(r'(<table class="st2">[\s\S]*?<tbody>)[\s\S]*?(</tbody>)', lambda m: m.group(1) + rows + m.group(2), h, count=1)
     if s.get('designed'):                                                     # one more bus on the card's last (or named) Simutrans line
         v, why = next(iter(s['designed'].items()))
-        cnt = int(re.search(r'<div class="cnt"><b>(\d+)</b>', h).group(1))
+        cnt = int(re.search(r'<div class="cnt"><b>(\d+)</b>', h).group(1)); cat = s['designed_type']
+        def sub_(m):                                                          # the header's "2× type, 1× type · N Simutrans lines"
+            t, _, rest = m.group(2).partition(' · '); x = [(int(y.split('× ')[0]), y.split('× ', 1)[1]) for y in t.split(', ')]
+            x = [(n + (c == cat), c) for n, c in x] + ([] if any(c == cat for _, c in x) else [(1, cat)])
+            return m.group(1) + ', '.join(f'{n}× {c}' for n, c in sorted(x, key=lambda y: -y[0])) + ' · ' + rest + '</p>'
+        h = re.sub(r'(<div class="hd"><h3>[\s\S]*?</h3><p>)([\s\S]*?)</p>', sub_, h, count=1)
         h = re.sub(r'<div class="cnt"><b>\d+</b>', f'<div class="cnt"><b>{cnt + 1}</b>', h, count=1)
         sz = s['size']; grp = list(re.finditer(r'<p class="brsub">([\s\S]*?)</p><ul class="vs">([\s\S]*?)</ul>', h))
         g = next((x for x in grp if s.get('sim') and f'Simutrans line {s["sim"]}' in x.group(1)), grp[-1])
-        n_old = int(re.search(r'(\d+) needed', g.group(1)).group(1))
         bs = re.sub(r'(\d+) assigned', lambda m: f'{int(m.group(1)) + 1} assigned', g.group(1), count=1)
         bs = re.sub(r'\d+ needed \([\s\S]*$', f'{sz["n"]} needed (round {sz["round"]} min on the suggested pattern: {" + ".join(map(str, sz["runtimes"]))} min running, waits {" and ".join(map(str, sz["waits"]))} min at the termini; 15 Dec running times)', bs)
         h = h.replace(g.group(0), f'<p class="brsub">{bs}</p><ul class="vs">{g.group(2)}{li_designed(v, why)}</ul>', 1)
@@ -230,34 +177,49 @@ def patched(cid, s, mode, data):
     if s.get('size') and not s.get('designed'):                              # the need re-read on the 15 Dec running times
         sz = s['size']; grp = list(re.finditer(r'<p class="brsub">([\s\S]*?)</p>', h))
         g = next((x for x in grp if s.get('sim') and f'Simutrans line {s["sim"]}' in x.group(1)), grp[-1])
-        bs = re.sub(r'\d+ needed \([\s\S]*$', f'{sz["n"]} needed (round {sz["round"]} min on the slots: {" + ".join(map(str, sz["runtimes"]))} min running, waits {" and ".join(map(str, sz["waits"]))} min at the termini; 15 Dec running times)', g.group(1))
+        if sz.get('text'): bs = re.sub(r'\d+ needed \([\s\S]*$', f'{sz["n"]} needed ({sz["text"]})', g.group(1))
+        else: bs = re.sub(r'\d+ needed \([\s\S]*$', f'{sz["n"]} needed (round {sz["round"]} min on the slots: {" + ".join(map(str, sz["runtimes"]))} min running, waits {" and ".join(map(str, sz["waits"]))} min at the termini; 15 Dec running times)', g.group(1))
         h = h.replace(g.group(0), f'<p class="brsub">{bs}</p>', 1)
+    for lb, sz in s.get('sizes', {}).items():                                 # the same need on the 15 Dec running times, per Simutrans line
+        g = next(x for x in re.finditer(r'<p class="brsub">([\s\S]*?)</p>', h) if not lb or b.text_of(x.group(1)).startswith(f'Simutrans line {lb}:'))
+        h = h.replace(g.group(0), '<p class="brsub">' + re.sub(r'\(round [\s\S]*$', f'(round {sz["round"]} min on the slots: {" + ".join(map(str, sz["runtimes"]))} min running, waits {" and ".join(map(str, sz["waits"]))} min at the termini)', g.group(1)) + '</p>', 1)
     m = re.search(r'<div class="tw"><table class="tt">[\s\S]*?</table></div>', h)            # the timetable facts, read again from the 15 Dec trips
-    if m:
-        pairs = [(cid[1:], b.text_of(a), b.text_of(c)) for a, c in re.findall(r"<tr><td>([\s\S]*?)</td><td class='arr'>&rarr;</td><td>([\s\S]*?)</td>", m.group(0))]
-        h = h.replace(m.group(0), tt_table(pairs, PK.get(cid[1:], {}).get('anchor', 960)), 1)
-    note = f'<p class="lnote">{E(s["why"])}</p>' if s.get('why') else (f'<p class="lnote">{E(s["text"])} (<a href="#l54">card 54</a>)</p>' if s.get('text') else '')
-    h = h.replace('</header>', '</header>' + chgbox(s['chg']) + note, 1)
+    if m and s.get('tt_rows'):                                                # facts written by hand (83: another timetable each day)
+        x = ''.join(f"<tr><td>{E(a)}</td><td class='arr'>&rarr;</td><td>{E(c)}</td><td class='n'>{E(d)}</td><td class='n mono'>{E(e)}</td><td class='n'>{r} min</td></tr>" for a, c, d, e, r in s['tt_rows'])
+        h = h.replace(m.group(0), re.sub(r'(<tbody>)[\s\S]*?(</tbody>)', lambda k: k.group(1) + x + k.group(2), re.sub(r'Leaves \d+:xx', 'Leaves', m.group(0)), count=1), 1)
+    elif m and (s.get('tt') or s.get('tt_pairs')):
+        pairs = [(cid[1:], a, c) for a, c in s.get('tt_pairs', [])] or [(cid[1:], b.text_of(a).strip(' ,'), b.text_of(c).strip(' ,')) for a, c in re.findall(r"<tr><td>([\s\S]*?)</td><td class='arr'>&rarr;</td><td>([\s\S]*?)</td>", m.group(0))]
+        t = tt_table(pairs, PK.get(cid[1:], {}).get('anchor', 960))
+        if s['kind'] == 'text':                                               # a card whose mark stays: only the running times are replaced
+            rt = iter(re.findall(r"<td class='n'>(?:\d+|–) min</td></tr>", t)); t = re.sub(r"<td class='n'>(?:\d+|–) min</td></tr>", lambda k: next(rt), m.group(0))
+        h = h.replace(m.group(0), t, 1)
+    note = f'<p class="lnote">{E(s["why"])}</p>' if s.get('why') else ''
+    h = h.replace('</header>', '</header>' + (chgbox(s['chg']) if s.get('chg') else '') + note, 1)
     m = re.search(r'<div class="sched">', h); sd = b.element(h, m.start(), 'div')
-    return h.replace(sd, sd + card_stops(cid), 1)
+    return h.replace(sd, sd + card_stops(cid) + ''.join(f'<p class="lnote">{x}</p>' for x in notes), 1)
 
 def coach(cid, s, mode):
     r1, r2 = s['rows']; sz = s['size']
     rows = ''.join(f"<tr><td>{E(r['fr'])} &rarr; {E(r['to'])}<span class='lp'>1 min early</span></td><td class='n sv'>{r['every']}</td>"
-                   f"<td class='n sv'>{r['typed'][0]}<small class='real'>real {r['real']}, every {r['every']}</small></td><td class='sv'>&mdash;</td><td class='n'>auto</td>"
+                   f"<td class='n sv'>{r['typed'][0]}<small class='real'>real {hm(P(r['real']))}, every {r['every']}</small></td><td class='sv'>&mdash;</td><td class='n'>auto</td>"
                    f"<td class='fit'>the coach's one trip a day, exact; arrives {E(r['arr'])}</td></tr>" for r in s['rows'])
-    calls = lambda r: ', '.join(f"{c['stop']} {c['dep'] or c['arr']}" for c in r['calls'])
-    body = (f'<p class="lnote">EASTTRANS coach Charkov – Kyiv – Lviv – Kraków – Katowice – Ostrava – Olomouc – Brno – Praha (licence 000273), every day. '
-            f'Its Czech calls are the Simutrans line, from the end away from Praha: towards Praha {E(calls(r1))}; back {E(calls(r2))}. '
-            f'The Polish and Ukrainian part and the customs points are not modelled. Every 480 at the real minutes (the longest interval): '
-            f'the round with the waits for the next slot at each end takes {sz["round"]} min, so {sz["n"]} coaches.</p>'
+    t_ = lambda x: hm(P(x)); calls = lambda r: ', '.join(f"{c['stop']} {t_(c['arr'] if c is r['calls'][-1] else c['dep'])}" for c in r['calls'])
+    body = (f'<p class="lnote">The coach Charkov – Kyiv – Lviv – Kraków – Katowice – Ostrava – Brno – Praha – Pardubice of EASTTRANS runs every day, once each way. '
+            f'The line is its Czech part: {E(calls(r1))}; back {E(calls(r2))}. Mladá Boleslav, Hradec Králové and Pardubice were closed to it until 14 Dec 2026. '
+            f'Every 480 is the longest interval, so the line makes three round trips a day '
+            f'where the real coach makes one. A round takes 24 hours with the waits for the next departure, so it needs {sz["n"]} coaches.</p>'
             f'<div class="sched"><h4>Simutrans schedule · departures set 1 min early</h4><div class="tw0"><table class="st2">{TH}<tbody>{rows}</tbody></table></div></div>'
-            f'<p class="brsub">Simutrans line 000273 · {sz["n"]} coaches needed (round {sz["round"]} min: {" + ".join(map(str, sz["runtimes"]))} min running, waits {" and ".join(map(str, sz["waits"]))} min)</p>'
-            '<ul class="vs"><li class="v added"><span class="vt">No record of this coach: the vehicles are chosen with the kraj roster.</span></li></ul>' + card_stops(cid))
-    return b.article(cid, mode, '000273', E(s['title']), 'EASTTRANS s.r.o. · Charkov (UA) – Pardubice (CZ) · Czech part only', sz['n'], 'coaches needed', body,
+            f'<p class="brsub">Coaches on 000273 · {sz["n"]} needed ({" + ".join(map(str, sz["runtimes"]))} min running, waits {" and ".join(map(str, sz["waits"]))} min)</p>'
+            '<ul class="vs">' + '<li class="v added"><div class="num">to come</div><div class="vt">EASTTRANS s.r.o.: no record of its coach yet</div></li>' * sz['n'] + '</ul>' + card_stops(cid))
+    return b.article(cid, mode, '000273', E(s['title']), 'EASTTRANS s.r.o. · licence 000273, Charkov – Pardubice · every day · the part in Czechia', sz['n'], 'coaches needed', body,
                      'data-src="ostrava-bus#l273" data-hash="HASH" data-new="1"')
 
 def card(cid, opt, spec, group):
+    # the old sheet's working note on 48 A (22 Dec 2026): plain words; the mark follows data-fromhash, so it stays
+    return (card_(cid, opt, spec, group).replace('<b>Exception approved by the owner.</b> An exception the owner approved for this case (20 Oct 2026): local lines are otherwise modelled only at their afternoon peak. ', '')
+            .replace(' The timetables sit on the terminals only (bus schedule method, 20 Oct 2026)', ' The timetables sit on the terminals only'))
+
+def card_(cid, opt, spec, group):
     mode = group['mode']; s = ST.get(cid); S_ = src()
     if cid == 'l273': return coach(cid, s, mode)
     hs = S_.lines[cid]['hash'] if cid in S_.lines else b.thash(art(cid))
@@ -266,7 +228,6 @@ def card(cid, opt, spec, group):
         h = re.sub(r'<details><summary>Stops</summary>[\s\S]*?</details>', '', h, count=1)
         m = re.search(r'<div class="sched">', h); sd = b.element(h, m.start(), 'div')
         return h.replace(sd, sd + card_stops(cid) + ''.join(f'<p class="lnote">{x}</p>' for x in opt.get('notes', [])), 1)
-    data = f'data-src="{SLUG}#{E(cid)}" data-hash="HASH"'
-    if s['kind'] == 'stub': return stub(cid, s, mode, data)
-    if s.get('sims'): return merged(cid, s, mode, data)
-    return patched(cid, s, mode, data)
+    # kind "text": nothing to type, only facts of the text corrected: the card keeps the hash the owner ticked, so its mark stays "built"
+    data = f'data-src="{SLUG}#{E(cid)}" data-hash="{E(hs) if s["kind"] == "text" else "HASH"}"'
+    return patched(cid, s, mode, data, opt.get('notes', []))

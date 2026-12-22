@@ -1,0 +1,32 @@
+# Simplify check, opava
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 0 Simutrans lines change number; each must be a through join
+
+3-4. TRIPS and RATE of the public lines that changed (9): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   211      real  17 |  10 →  12 |  13 |  11 →  13 |  16 →  18
+   212      real  19 |   7 →   8 |  13 |  10 →  13 |  24 →  24
+   215      real  17 |  10 →   9 |  16 |  16 →  16 |  24 →  24
+   216      real  27 |  10 →  11 |  22 |  19 →  22 |  32 →  32
+   217      real  20 |  12 →  19 |  19 |  12 →  18 |  16 →  24
+   218      real  36 |   9 →  15 |  25 |  15 →  23 |  16 →  36
+   219      real  29 |  14 →  15 |  27 |  26 →  27 |  32 →  32
+   222      real   3 |   2 →   3 |   3 |   2 →   3 |   2 →   4
+   223      real   1 |   1 →   1 |   1 |   1 →   1 |   2 →   2
+
+LOST trips (had a slot, now none within 10 min or cut short): 8
+   212/89 Opava, Divadlo 16:02 → Opava, Vlaštovičky 16:23: nearest slot 12 min off
+   212/98 Opava, Vlaštovičky 16:39 → Opava, Divadlo 17:01: nearest slot 13 min off
+   216/112 Opava, Dolní náměstí 16:42 → Opava, Vávrovice, Držkovice 17:04: nearest slot 15 min off
+   216/122 Opava, Dolní náměstí 18:42 → Opava, Vávrovice, Držkovice 19:01: nearest slot 15 min off
+   218/60 Opava, Praskova 12:32 → Raduň, škola 12:45: nearest slot 11 min off
+   218/80 Opava, Koupaliště 14:17 → Chvalíkovice 14:49: its slot stops short of the last stop
+   218/121 Chvalíkovice 16:10 → Opava, Koupaliště 16:39: nearest slot 19 min off
+   218/92 Opava, Koupaliště 16:19 → Chvalíkovice 16:49: nearest slot 12 min off
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 34 → 41; Simutrans lines 15 → 20, unchanged 5
+   gone: 
+   new: 211 špička (1), 214 (1), 217 Divadlo (1), 217 Otice (1), 218 Dolní náměstí (1)
+   changed: 211 (1 → 1), 212 (2 → 2), 215 (2 → 2), 216 (2 → 2), 218 (2 → 2), 219 (2 → 2), 222 (1 → 1), 223 (1 → 1), 202 (3 → 4), 203 (4 → 5)

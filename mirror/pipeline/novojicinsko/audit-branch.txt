@@ -1,0 +1,36 @@
+======== novojicinsko 17 legs read at a midpoint
+[ok] 625 Slatina: autobusové nádraží -> Slatina (core_to Tísek, obecní úřad)
+      afternoon trips {'path': 2}; window slots [('13:32', 'empty', ''), ('15:32', 'path', 'Tísek, obecní úřad'), ('17:32', 'empty', ''), ('19:32', 'empty', '')]
+[ok] 614: autobusové nádraží -> ZŠ Komenského (core_to Odry, autobusová stanice)
+      afternoon trips {'path': 3}; window slots [('12:30', 'empty', ''), ('13:30', 'path', 'Odry, autobusová stanice'), ('14:30', 'empty', ''), ('15:30', 'path', 'Odry, autobusová stanice'), ('16:30', 'empty', ''), ('17:30', 'empty', ''), ('18:30', 'empty', ''), ('19:30', 'empty', '')]
+[ok] 616: autobusové nádraží -> Heřmanice, točna (core_to Jeseník n.Odrou, Blahutovice, restaur)
+      afternoon trips {'path': 2}; window slots [('13:45', 'path', 'Jeseník n.Odrou, Blahutovice, restaurace'), ('18:20', 'term', 'Starý Jičín, Heřmanice, točna')]
+[ok] 616: Heřmanice, točna -> autobusové nádraží (knot Jeseník n.Odrou, Blahutovice, restaurace)
+      afternoon trips {'path': 2}; window slots [('12:46', 'path', 'Jeseník n.Odrou, Blahutovice, restaurace'), ('16:46', 'path', 'Jeseník n.Odrou, Blahutovice, restaurace')]
+[ok] 619: železniční stanice -> Blahutovice, restaurace (knot Suchdol n.Odrou, železniční stanice)
+      afternoon trips {'term': 2}; window slots [('17:47', 'term', 'Fulnek, železniční stanice'), ('19:41', 'empty', '')]
+[ok] 603: Tesco -> autobusové nádraží (knot Nový Jičín, autobusové nádraží)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('13:46', 'path', 'Nový Jičín, autobusové nádraží'), ('15:46', 'term', 'Šenov u N.Jičína, Tesco'), ('16:46', 'term', 'Šenov u N.Jičína, Tesco')]
+[ok] 696 Continental: železniční stanice -> autobusové nádraží (knot Frenštát p.Radh., Continental)
+      afternoon trips {'path': 1}; window slots [('14:08', 'path', 'Frenštát p.Radh., Continental')]
+[ok] 677: autobusové nádraží -> Svinov, nádraží (knot Studénka, železniční stanice)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('12:06', 'term', 'Nový Jičín, autobusové nádraží'), ('13:06', 'empty', ''), ('14:06', 'path', 'Studénka, železniční stanice'), ('15:06', 'term', 'Nový Jičín, autobusové nádraží'), ('16:06', 'term', 'Nový Jičín, autobusové nádraží'), ('17:06', 'empty', ''), ('18:06', 'empty', ''), ('19:06', 'empty', '')]
+[beyond] 374 Stará Ves: střed -> pošta (core_to Stará Ves n.Ondř., Na drahách)
+      afternoon trips {'path': 1, 'beyond': 5}; window slots [('13:16', 'path', 'Stará Ves n.Ondř., Na drahách')]
+      ends off the path: {'beyond: Ostrava, Svinov, mosty': 5}
+[ok] 643: autobusové nádraží -> rozcestí k pískovně (core_to Bartošovice, obecní úřad)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:40', 'term', 'Bartošovice, rozcestí k pískovně'), ('17:00', 'path', 'Bartošovice, obecní úřad')]
+[ok] 643: rozcestí k pískovně -> autobusové nádraží (knot Bartošovice, obecní úřad)
+      afternoon trips {'path': 1}; window slots [('12:56', 'term', 'Bartošovice, rozcestí k pískovně'), ('15:56', 'path', 'Bartošovice, obecní úřad')]
+[ok] 645: Libotín, koupaliště -> kostel (knot Štramberk, restaurace Pod Bílou horou)
+      afternoon trips {'path': 1}; window slots [('12:30', 'term', 'Štramberk, Libotín, koupaliště'), ('13:57', 'path', 'Štramberk, restaurace Pod Bílou horou')]
+[ok] 649: autobusové nádraží -> restaurace Beseda (core_to Studénka, Butovice, restaurace Obecní)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('13:23', 'path', 'Studénka, Butovice, STS'), ('14:23', 'path', 'Studénka, Butovice, STS')]
+[ok] 649: restaurace Beseda -> autobusové nádraží (knot Studénka, Butovice, Mírová)
+      afternoon trips {'term': 1}; window slots [('12:05', 'term', 'Bílovec, restaurace Beseda'), ('12:15', 'path', 'Studénka, Butovice, Mírová')]
+[ok] 651: u škol -> točna (core_to Kunčice p.Ondřejníkem, železniční sta)
+      afternoon trips {}; window slots [('12:20', 'path', 'Kunčice p.Ondřejníkem, železniční stanice')]
+[ok] 656 pod Dílem: Continental -> Bystré, Maralův kopec (knot Frenštát p.Radh., u škol)
+      afternoon trips {'path': 1}; window slots [('13:12', 'path', 'Frenštát p.Radh., u škol'), ('18:12', 'term', 'Frenštát p.Radh., Continental')]
+[ok] 656 pod Dílem: Bystré, Maralův kopec -> Continental (core_to Frenštát p.Radh., u škol)
+      afternoon trips {'path': 1}; window slots [('13:35', 'path', 'Frenštát p.Radh., u škol'), ('18:35', 'path', 'Frenštát p.Radh., u škol')]

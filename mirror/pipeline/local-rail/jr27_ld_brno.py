@@ -222,10 +222,10 @@ VEHICLES = {
     'r9-jihlava': 'Vehicles: as R9 (RegioJet).',
     'r9-hb': 'Vehicles: as R9 (RegioJet; the save of 2 December still has ČD trains here).',
     'r19': 'Vehicles: as in 2026 (ČD: locomotive with coaches).',
-    'ld-ex3-budapest': 'Vehicles: as in 2026 (ČD, ZSSK and MÁV EC / rj: locomotive with coaches).',
-    'ld-ex3-wien': 'Vehicles: as in 2026 (ČD / ÖBB railjet).',
-    'rj-budapest': 'Vehicles: RegioJet locomotive with RegioJet coaches.',
-    'rj-bratislava': 'Vehicles: RegioJet locomotive with RegioJet coaches.',
+    'ld-ex3-budapest': 'Vehicles: ČD 384 with eight coaches: Bmz 245, Bmz 245, Bdmpz 227, Bhmpz 228, Bmz 232, WRmz 815, Ampz 143 and a ZSSK Bmpz (vagonweb 2027, EC 281; EC 283 is a ZSSK set).',
+    'ld-ex3-wien': 'Vehicles: ÖBB 1216 with a nine-car ČD ComfortJet: Bdmpz 883, four Bmpz 885, Bbmpz 884, BRmpz 882, Ampz 881, Afmpz 880 (vagonweb 2027).',
+    'rj-budapest': 'Vehicles: RegioJet 388.2 with five coaches: Ap100, A000, AB000, Bm000, Bp200 (vagonweb 2027; shorter than usual while R9 needs coaches).',
+    'rj-bratislava': 'Vehicles: RegioJet 388.2 with five coaches: Ap100, A000, AB000, Bm000, Bp200 (vagonweb 2027; shorter than usual while R9 needs coaches).',
     'le-bratislava': 'Vehicles: Leo Express FLIRT (class 480).',
 }
 for _L in LINES:

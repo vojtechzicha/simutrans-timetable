@@ -8,8 +8,10 @@ the row's stop to its end (alias pairs of the pipeline count as one end: sad Bo�
 brána), on the row's path (its "via" / "not via" label), and leave at the row's real minutes (+-1) within 2 h of the line's model hour
 vote; the trip nearest the model hour breaks a tie. Every other variant of the row in 12:00-20:00 is kept in `other` with its times.
 Both stops of an alias pair stay in the list (a bus arrives at one and leaves from the other).
-Fixes of the export: Svinov, PZ Dubí is named "Vítkovice, PZ Rudná" on 44 and 79 in the 11 Dec export (DPO's own timetable has PZ Dubí);
-a stop the export repeats on consecutive calls is one stop.
+A row with no timetable is an empty run, as in the game (22 Dec 2026): 57 garáže goes back empty, 62 once in its round, and the 41 buses go empty from
+Výškovice, Klášterského (everyone gets off) to Hrabůvka, Poliklinika, where the real buses run on as 27, which has its own buses here.
+Fixes of the export, made in new_state_2026_12_15.py: Svinov, PZ Dubí on 44 and 79, and the order of stops that share a minute; here: a stop
+the export repeats on consecutive calls is one stop.
 Checks printed: each leg runs from its row's stop to its end; fewer than 256 entries a Simutrans line.   python3 -I kraj/ostrava_stops.py"""
 import collections, html, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE); ROOT = os.path.dirname(PIPE)
@@ -34,7 +36,6 @@ def seq(L, t):
     out = []
     for x in t['stops']:
         n = nm(x)
-        if L in ('44', '79') and n == 'Vítkovice, průmyslová zóna Rudná': n = 'Svinov, průmyslová zóna Dubí'
         if not out or out[-1] != n: out.append(n)
     return out
 
@@ -95,22 +96,22 @@ for cid in ids + ['l273']:
     L = cid[1:]
     if L not in TR and cid != 'l273': continue                                    # the Hranečník ODIS cards stay on their own sheets
     s = ST.get(cid, {}); t0 = PK.get(L, {}).get('anchor', 960)
-    if s.get('kind') == 'stub': continue
     sims = collections.OrderedDict()
-    if s.get('sims'):                                                             # rows set by the 15 Dec state
-        for x in s['sims']:
-            sims[x['label']] = [(g['line'], g['fr'], g['to'], g['via'], g['notvia'], g['every'], g['real'], x['t0'], g['untimed']) for g in x['rows']]
-    elif cid == 'l273':
-        for r in s['rows']:
-            sims.setdefault('000273', []).append(dict(coach=r))
+    if cid == 'l273':
+        for r in s['rows']: sims.setdefault('000273', []).append(dict(coach=r))
     else:
-        for (h, fr, to, via, notvia, e, rv) in card_rows(cid):
-            if cid == 'l49' and h.startswith('Simutrans line 49A'): continue      # 49A runs with 54 (card 54)
+        seen = collections.Counter()
+        for (h, fr, to, via, notvia, e, rv) in (card_rows(cid) if not s.get('rows_all') else []):
             if s.get('rename'): fr, to = s['rename'].get(fr, fr), s['rename'].get(to, to)
-            if s.get('row') and (fr, to) == tuple(s['row']): rv = [P(s['real']) % s['every']]
-            if s.get('kind') == 'every':
-                r_ = next(x for x in s['rows_new'] if (x['fr'], x['to']) == (fr, to)); e = r_['every']; rv = [P(r_['real']) % e]
+            for r_ in s.get('rows_new', []):                                          # a row the 15 Dec state types anew
+                if (r_['fr'], r_['to'], r_['via'], r_.get('nth', 0)) == (fr, to, via, seen[fr, to, via]): e = r_['every']; rv = [P(x) % e for x in r_['real']]
+            seen[fr, to, via] += 1
             sims.setdefault(h, []).append((L, fr, to, via, notvia, e, rv, t0, e == 0))
+        at = None
+        for r_ in s.get('rows_all', []):                                              # 62: a round typed trip by trip; an empty run wherever the next row starts elsewhere
+            if at and at != r_['fr']: sims['-'].append((L, at, r_['fr'], None, None, 0, [], t0, True))
+            e = r_.get('every', 0); at = r_['to']
+            sims.setdefault('-', []).append((L, r_['fr'], r_['to'], None, None, e, [P(x) % e for x in r_['real']] if e else [], t0, not e))
     res = []
     for h, rows in sims.items():
         legs = []
@@ -118,17 +119,12 @@ for cid in ids + ['l273']:
             if isinstance(r, dict):                                               # the coach: its Czech calls
                 c = r['coach']; legs.append(dict(line='000273', fr=c['fr'], to=c['to'], stops=[x['stop'] for x in c['calls']], times=[c['real']], other=[])); continue
             L_, fr, to, via, notvia, e, rv, t_, untimed = r
-            if untimed:                                                           # no afternoon trip runs this way: the stops of the trips at other times
-                u = leg(L_, fr, to, 60, [], t_)
-                if u: u.update(untimed=True, times=[], other=[], note='no timetable: no trip runs this way in the afternoon'); legs.append(u)
-                else: legs.append(dict(line=L_, fr=fr, to=to, stops=[], times=[], other=[], untimed=True, empty=True))
-                continue
+            if untimed: legs.append(dict(line=L_, fr=fr, to=to, stops=[], times=[], other=[], untimed=True, empty=True)); continue
             g = leg(L_, fr, to, e, rv, t_, via, notvia)
             if not g: bad.append((cid, h, fr, to)); continue
             g['untimed'] = False; legs.append(g)
-            if L_ == '41' and to == 'Výškovice, Klášterského':                    # the 41 circuit runs on to Poliklinika on 27's road (untimed)
-                u = leg('27', 'Výškovice, Klášterského', 'Hrabůvka, Poliklinika', 30, [], t_)
-                u.update(untimed=True, note='no timetable here: in reality the bus runs this stretch as line 27'); legs.append(u)
+            if L_ == '41' and to == 'Výškovice, Klášterského':
+                legs.append(dict(line='41', fr=to, to='Hrabůvka, Poliklinika', stops=[], times=[], other=[], untimed=True, empty=True))
         res.append(dict(sim=h, legs=legs))
     OUT[cid] = res
 

@@ -4,12 +4,17 @@
  "output": "Frýdek-Místek.html",
  "title": "Frýdek-Místek",
  "eyebrow": "Moravskoslezský kraj · city sheet · timetable of Tuesday 15 Dec 2026",
- "lede": "The town buses of Frýdek-Místek (Transdev Slezsko) on the timetable of Tuesday 15 Dec 2026, which changed the network on 13 Dec; buses as seen on Tuesday 20 Oct 2026. Each card lists its stops in the order to build them.",
- "stats": [],
+ "lede": "The town buses of Frýdek-Místek (Transdev Slezsko) on the timetable of Tuesday 15 Dec 2026, with the buses seen on 22 Dec and 20 Oct 2026.",
+ "stats": [
+  [
+   "42",
+   "buses needed"
+  ]
+ ],
  "how": [
-  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
-  "<b>Stops.</b> Each Simutrans line lists its stops in the order to type them, both ways: the route its own typed minutes run. Other routes of the same trips are named under the list with their times. Bold = a timed entry.",
-  "<b>Buses.</b> As seen on the ODIS live map on Tuesday 20 Oct 2026 (no newer poll), each kept on its line where it ran the same trip; “designed” buses are chosen from the operator’s fleet."
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the departure minus 61 (mod the interval); the time itself is under it.",
+  "<b>Stops.</b> Each Simutrans line lists its stops in the order to type them, there and back. Bold = a timed entry.",
+  "<b>Buses.</b> Green: seen on the line on the ODIS live map, on 22 Dec 2026 or on 20 Oct 2026. The others are free buses of the same operator, or extra ones it does not have."
  ],
  "groups": [
   {
@@ -20,67 +25,115 @@
    "cards": [
     [
      "%frydek-mistek",
-     "l-301"
+     "l-301",
+     {
+      "simplified": "Simplified: 301 and 301 Pavlíkova run every 30 min all day, the real one has gaps."
+     }
     ],
     [
      "%frydek-mistek",
-     "l-302"
+     "l-302",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydek-mistek",
-     "l-303"
+     "l-303",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydek-mistek",
-     "l-304"
+     "l-304",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 60 min."
+     }
     ],
     [
      "%frydek-mistek",
-     "l-305"
+     "l-305",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydek-mistek",
-     "l-306"
+     "l-306",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydek-mistek",
-     "l-307"
+     "l-307",
+     {
+      "simplified": "Simplified: the line runs every 30 min all day, the real one has gaps."
+     }
     ],
     [
      "%frydek-mistek",
-     "l-308"
+     "l-308",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here 308 Záhoří runs every 60 min."
+     }
     ],
     [
      "%frydek-mistek",
-     "l-309"
+     "l-309",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 30 min."
+     }
     ],
     [
      "%frydek-mistek",
-     "l-310"
+     "l-310",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 30 min."
+     }
     ],
     [
      "%frydek-mistek",
-     "l-311"
+     "l-311",
+     {
+      "simplified": "Simplified: the line runs every 30 min all day, the real one has gaps."
+     }
     ],
     [
      "%frydek-mistek",
-     "l-312"
+     "l-312",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 30 min."
+     }
     ],
     [
      "%frydek-mistek",
-     "l-313"
+     "l-313",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydek-mistek",
-     "l-314"
+     "l-314",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 60 min."
+     }
     ],
     [
      "%frydek-mistek",
-     "l-316"
+     "l-316",
+     {
+      "simplified": ""
+     }
     ],
     [
      "%frydek-mistek",
-     "l-318"
+     "l-318",
+     {
+      "simplified": "Simplified: the real trips leave at uneven minutes, here the line runs every 60 min."
+     }
     ]
    ]
   }
@@ -89,24 +142,27 @@
   {
    "id": "tocheck",
    "nav": "To check",
-   "place": "top",
-   "html": "<h2 id=\"tocheck\">To check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>302 Tesco</b>: Tesco, which only 302 serves, is a short line Letná, točna – Tesco every 480 at the shift-change times (one bus), so the every-30 line is not doubled. <i>Slower option:</i> run the Tesco trips from Frýdecká skládka as they do (every 480 at 13:08, 13:38, 14:08; back 13:55, 14:25, 14:55): then two Simutrans buses leave skládka together three times a shift.</li></ul>"
+   "html": "<h2 id=\"tocheck\">To check</h2><p class=\"sub\">How the plain lines differ from the real timetable, 12:00–20:00. A real trip counts as typed when a slot of its line leaves within 10 minutes.</p><div class=\"types\"><table class=\"tlist\"><thead><tr><th>Line</th><th>Real trips with no slot</th><th>Slots with no real bus</th><th>Real trips that start or end elsewhere</th></tr></thead><tbody><tr><td><a href=\"#l-301\">301</a></td><td>–</td><td>301, Místek, Riviéra 18:33, 19:33; 301, Lískovec, Marlenka 16:43, 17:13, 18:13, 19:13; 301 Pavlíkova, Místek, Pavlíkova točna 16:07, 16:37, 17:07, 17:37, 18:37, 19:37; 301 Pavlíkova, Lískovec, Marlenka 18:33, 19:33; 301 Řepiště, Lískovec, Marlenka 16:43, 17:38</td><td>16:52 U kříže → Místek, Riviéra</td></tr><tr><td><a href=\"#l-302\">302</a></td><td>–</td><td>302 Tesco, Místek, Tesco 12:06 (real at 20:06)</td><td>19:05 Místek, Tesco → Frýdek, Dobrovského; 19:25 Frýdek, Dobrovského → Místek, Tesco; 19:38 Nové Dvory, Frýdecká skládka → Baška, Obecní úřad; 19:42 Baška, Obecní úřad → Nové Dvory, Frýdecká skládka</td></tr><tr><td><a href=\"#l-303\">303</a></td><td>–</td><td>303, VÚHŽ parkoviště 18:31, 19:31; 303, Baška, Obecní úřad 18:35, 19:35; 303 Hodoňovice, Frýdek, Dobrovského 19:05; 303 Hodoňovice, Hodoňovice, Kamenec 19:00</td><td>16:53 Hodoňovice, Kamenec → VÚHŽ parkoviště; 18:05 VÚHŽ parkoviště → Baška, Obecní úřad</td></tr><tr><td><a href=\"#l-304\">304</a></td><td>Frýdek, železniční stanice → garáž ČSAD 12:57, 14:05; garáž ČSAD → Frýdek, železniční stanice 12:57, 13:55, 19:05; short trips (up to 15 min): Kozlovice, střed → garáž ČSAD 12:50; garáž ČSAD → Měrkovice, transformátor 15:02; Měrkovice, transformátor → garáž ČSAD 15:17</td><td>304, Frýdek, železniční stanice 12:32, 13:32, 19:32; 304, garáž ČSAD 13:35, 14:35, 18:35, 19:35</td><td>–</td></tr><tr><td><a href=\"#l-305\">305</a></td><td>Frýdek, železniční stanice → Horní Sklenov, restaurace 18:36; Horní Sklenov, restaurace → Frýdek, železniční stanice 19:24</td><td>305, Frýdek, železniční stanice 18:13, 19:13; 305, Horní Sklenov, restaurace 18:59, 19:59</td><td>12:16 Chlebovice, průmyslová zóna → Lískovec, Marlenka; 12:54 Lískovec, Marlenka → Horní Sklenov, restaurace; 12:59 Horní Sklenov, restaurace → Lískovec, Marlenka; 14:07 Lískovec, Marlenka → Horní Sklenov, restaurace; 17:09 Frýdek, magistrát → Horní Sklenov, restaurace</td></tr><tr><td><a href=\"#l-306\">306</a></td><td>–</td><td>306, Místek, poliklinika 19:00; 306, Frýdek, železniční stanice 19:33</td><td>–</td></tr><tr><td><a href=\"#l-307\">307</a></td><td>–</td><td>307, Frýdek, železniční stanice 12:16, 16:16, 17:16, 18:16, 19:16; 307, Místek, poliklinika 12:33, 13:33, 15:33, 16:33, 17:33, 18:33, 19:33</td><td>–</td></tr><tr><td><a href=\"#l-308\">308</a></td><td>Skalice, Záhoří → Místek, poliklinika 12:27, 18:27; Místek, poliklinika → Skalice, Záhoří 16:13, 17:58</td><td>308 Záhoří, Místek, poliklinika 12:28, 13:28, 16:28, 17:28, 18:28, 19:28; 308 Záhoří, Skalice, Záhoří 12:57, 13:57, 16:57, 17:57, 18:57, 19:57; 308 Mitrovice, Nová Bělá, Mitrovice 15:34</td><td>15:00 Frýdek, železniční stanice → Nová Bělá, Mitrovice</td></tr><tr><td><a href=\"#l-309\">309</a></td><td>Místek, poliklinika → Místek, poliklinika 13:30, 14:02, 16:30</td><td>309, Místek, poliklinika 12:15, 13:15, 14:15, 16:45, 18:15, 19:15, 19:45</td><td>–</td></tr><tr><td><a href=\"#l-310\">310</a></td><td>Místek, poliklinika → Místek, poliklinika 12:15, 13:15, 14:15</td><td>310, Místek, poliklinika 12:00, 12:30, 13:00, 13:30, 14:00, 16:30, 17:30, 18:30, 19:00, 19:30</td><td>–</td></tr><tr><td><a href=\"#l-311\">311</a></td><td>–</td><td>311, Místek, Riviéra 18:53, 19:53; 311, U kříže 16:42, 17:42, 18:42, 19:42</td><td>16:17 Místek, Pavlíkova točna → U kříže; 16:47 Místek, Pavlíkova točna → U kříže; 17:17 Místek, Pavlíkova točna → U kříže; 17:47 Místek, Pavlíkova točna → Lískovec, Marlenka</td></tr><tr><td><a href=\"#l-312\">312</a></td><td>Frýdek, železniční stanice → Staříč, kostel 13:50, 14:20; Chamrád → Frýdek, železniční stanice 14:15</td><td>312, Frýdek, železniční stanice 12:05, 13:35, 17:05, 18:05, 19:05, 19:35; 312, Brušperk, točna 12:47, 13:17, 16:17, 17:47, 18:47, 19:47</td><td>–</td></tr><tr><td><a href=\"#l-313\">313</a></td><td>short trips (up to 15 min): Nošovice, střed → U lesa 13:55</td><td>–</td><td>–</td></tr><tr><td><a href=\"#l-314\">314</a></td><td>Frýdek, Revoluční → Janovice, konečná 13:28, 14:57, 16:07; Janovice, konečná → Frýdek, Revoluční 14:15; Janovice, škola → Frýdek, Revoluční 15:00; Frýdek, železniční stanice → Janovice, konečná 18:44; Janovice, konečná → Frýdek, železniční stanice 19:15; short trips (up to 15 min): Baška, Obecní úřad → Frýdek, železniční stanice 17:40</td><td>314, Frýdek, Revoluční 12:21, 15:21, 16:21, 18:21, 19:21; 314, Janovice, konečná 13:40, 14:40, 18:40, 19:40</td><td>14:20 Místek, poliklinika → Janovice, škola; 16:40 Janovice, konečná → Místek, poliklinika; 17:06 Místek, poliklinika → Janovice, konečná</td></tr><tr><td><a href=\"#l-316\">316</a></td><td>–</td><td>–</td><td>15:38 Frýdek, železniční stanice → Palkovice, centrum</td></tr><tr><td><a href=\"#l-318\">318</a></td><td>Vyšní Mohelnice, hotel Visalaje → hotel Ondráš 12:18; Místek, poliklinika → hotel Ondráš 12:33, 13:15; hotel Ondráš → Místek, poliklinika 13:03, 13:53; hotel Ondráš → Vyšní Mohelnice, hotel Visalaje 13:19; Vyšní Mohelnice, hotel Visalaje → Místek, poliklinika 13:42</td><td>318, Místek, poliklinika 12:58, 15:58, 17:58; 318, Vyšní Mohelnice, hotel Visalaje 12:57, 13:57, 16:57, 18:57, 19:57</td><td>–</td></tr></tbody></table></div>"
   },
   {
-   "id": "chg",
-   "nav": "Changes",
-   "place": "top",
-   "html": "<h2 id=\"chg\">Changes from the sheet of 25 Oct 2026</h2><p class=\"sub\">The register has none of these lines in the game. If you built from the earlier sheet, this is what to type: old → new values per entry, and buses.</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-l-301\"><a href=\"#l-301\">301</a><ul><li><b>301 Pavlíkova</b>: a line to build, 3 buses: Místek, Pavlíkova točna every 30, Offset 6; Lískovec, Marlenka every 30, Offset 2</li><li><b>301</b>: Místek, Riviéra: every 60, Offset 2, Also at 12, 32, 42 → every 60, Offset 2, Also at 32; Lískovec, Marlenka: every 60, Offset 2, Also at 22, 32, 42 → every 60, Offset 22, Also at 42; buses 5 → 3</li></ul></li><li id=\"chg-l-302\"><a href=\"#l-302\">302</a><ul><li><b>302</b>: Nové Dvory, Frýdecká skládka: new entry, every 30, Offset 7; Místek, Letná, točna: new entry, every 30, Offset 27; Nové Dvory, Frýdecká skládka → Místek, Riviéra: entry no longer in the line; Místek, Riviéra → Nové Dvory, Frýdecká skládka: entry no longer in the line; stops in: Místek, Baseballové hřiště, Místek, Domov seniorů, Místek, Letná, točna, Místek, Mozartova, Místek, Myslivečka; stops out: Místek, Riviéra</li><li><b>302 Tesco</b>: Místek, Myslivečka: new entry, every 480, Offset 280, Also at 310, 340; Místek, Tesco: new entry, every 480, Offset 294, Also at 324, 354; Místek, Riviéra → Místek, Tesco: entry no longer in the line; Místek, Tesco → Místek, Riviéra: entry no longer in the line; stops in: Místek, Myslivečka; stops out: Místek, Riviéra</li></ul></li><li id=\"chg-l-303\"><a href=\"#l-303\">303</a><ul><li><b>303</b>: VÚHŽ parkoviště: every 60, Offset 34 → every 60, Offset 30; Obecní úřad: every 60, Offset 26 → every 60, Offset 34; stops in: Místek, Anenská; stops out: Frýdek, autobusové nádraží, Místek, Ostravská, Místek, gymnázium, Místek, osmá ZŠ, Místek, ČSA věž.domy</li><li><b>303 Hodoňovice</b>: Frýdek, Dobrovského: every 60, Offset 58 → every 60, Offset 4; Hodoňovice, Kamenec: every 60, Offset 51 → every 60, Offset 59; stops in: Místek, Anenská; stops out: Frýdek, autobusové nádraží, Místek, Ostravská, Místek, gymnázium, Místek, osmá ZŠ, Místek, ČSA věž.domy</li></ul></li><li id=\"chg-l-304\"><a href=\"#l-304\">304</a><ul><li><b>304</b>: stops out: Měrkovice, Dvůr, Měrkovice, Jednota, Měrkovice, Vrchovina, Měrkovice, transformátor</li><li><b>304 Měrkovice</b>: a line to build, 1 bus: garáž ČSAD every 480, Offset 361; Měrkovice, transformátor every 480, Offset 376</li></ul></li><li id=\"chg-l-305\"><a href=\"#l-305\">305</a><ul><li><b>305</b>: Frýdek, železniční stanice: every 120, Offset 11, Also at 67 → every 60, Offset 12; Horní Sklenov, restaurace: every 120, Offset 58, Also at 118 → every 60, Offset 58</li></ul></li><li id=\"chg-l-306\"><a href=\"#l-306\">306</a><ul><li><b>306</b>: Místek, poliklinika: new entry, every 30, Offset 29; Frýdek, železniční stanice: new entry, every 30, Offset 2; Místek, Pavlíkova točna → Frýdek, autobusové nádraží: entry no longer in the line; Frýdek, autobusové nádraží → Místek, Pavlíkova točna: entry no longer in the line; stops in: Místek, gymnázium, Místek, osmá ZŠ, Místek, ČSA věž.domy; stops out: Frýdek, autobusové nádraží, Frýdek, myslivna, Frýdek, restaurace U lesa, Frýdek, Černá cesta-zahrádky, Frýdek, černá cesta, Místek, Anenská, Místek, Baseballové hřiště, Místek, Beskydská, Místek, Domov seniorů, Místek, Frýdlantská, Místek, Mozartova, Místek, Myslivečka, Místek, Pavlíkova, Místek, Pavlíkova točna, Místek, Pod Puklí, Místek, Politických obětí</li></ul></li><li id=\"chg-l-307\"><a href=\"#l-307\">307</a><ul><li><b>307</b>: Frýdek, železniční stanice: new entry, every 60, Offset 45; Místek, poliklinika: new entry, every 60, Offset 2; Místek, Letná, točna → Místek, poliklinika: entry no longer in the line; Místek, poliklinika → Místek, Letná, točna: entry no longer in the line; stops out: Frýdek, Sportovní hala Polárka, Frýdek, autobusové nádraží, Místek, Baseballové hřiště, Místek, Domov seniorů, Místek, Letná, točna, Místek, Mozartova, Místek, Myslivečka, Místek, Politických obětí</li></ul></li><li id=\"chg-l-308\"><a href=\"#l-308\">308</a><ul><li><b>308</b>: no longer a line of its own; delete it in the game</li></ul></li><li id=\"chg-l-309\"><a href=\"#l-309\">309</a><ul><li><b>309</b>: Místek, poliklinika: every 30, Offset 14 → every 90, Offset 14, Also at 29, 74; buses 1 → 2</li></ul></li><li id=\"chg-l-312\"><a href=\"#l-312\">312</a><ul><li><b>312</b>: stops in: Místek, Koloredovský park</li></ul></li><li id=\"chg-l-314\"><a href=\"#l-314\">314</a><ul><li><b>314</b>: Janovice, konečná: every 120, Offset 34, Also at 71 → every 120, Offset 35, Also at 70</li></ul></li><li id=\"chg-l-316\"><a href=\"#l-316\">316</a><ul><li><b>316</b>: Místek, poliklinika: every 90, Offset 71 → every 480, Offset 232, Also at 292, 402; centrum: every 90, Offset 14 → every 480, Offset 257, Also at 317, 427; stops in: Adámek, Podhůří, u Kožuchů</li><li><b>316 Riviéra</b>: no longer a line of its own; delete it in the game</li></ul></li><li id=\"chg-l-318\"><a href=\"#l-318\">318</a><ul><li><b>318</b>: stops in: Frýdek, Sportovní hala Polárka</li></ul></li></ul>"
+   "id": "oneway",
+   "nav": "Stops",
+   "html": "<h2 id=\"oneway\">Stops served one way only</h2><p class=\"sub\">Every stop the real lines serve at 13:00–19:00 is on a card. These lose one direction, because only the trips named here serve it.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Baška, Hodoňovice, škola</b>: towards Dobrá only by the 16:53 from Kamenec, which runs on to Dobrá; 303 Hodoňovice passes it on the way out.</li><li><b>Frýdek-Místek, Lískovec, U Hřbitova and požární zbrojnice</b>: towards Marlenka only by the 17:47 from Pavlíkova točna; 311 serves them on the way to and from Řepiště.</li><li><b>Kozlovice, Měrkovice</b>: towards Kozlovice only by the 15:17; 304 passes on the way from Kozlovice to Frýdek.</li></ul>"
   },
   {
    "id": "leftout",
    "nav": "Left out",
-   "html": "<h2 id=\"leftout\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>315</b> Its trips are the way out of the 316 bus: on the card of 316.</li><li><b>317</b> No timetable valid on 15 Dec 2026 in the CIS JŘ export of 11 Dec (the old one ended on 12 Dec): left out, to recheck.</li><li><b>319</b> Four trips a day (4:41, 7:00, 7:37, 22:49), none in the afternoon.</li><li><b>320</b> No trips on Tuesdays.</li></ul>"
+   "html": "<h2 id=\"leftout\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>315</b> Its afternoon trips are the way out of the 316 bus: card 316.</li><li><b>317</b> No timetable from 13 Dec 2026.</li><li><b>319</b> Four trips a day (4:41, 7:00, 7:37, 22:49), none in the afternoon.</li><li><b>320</b> No trips on a Tuesday.</li></ul>"
   },
   {
-   "id": "notes",
-   "nav": "Notes",
-   "html": "<h2 id=\"notes\">Notes</h2><ul class=\"sub\" style=\"padding-left:20px\"><li>Through buses: 315 and 316 are one bus round (on the card of 316).</li><li>Not shown to switch: 307 arrivals followed by 306, 309 or 312 departures at the station and the poliklinika within 3–5 min. These are the two hubs where most lines leave at those minutes, and the live map of 20 Oct predates the 13 Dec network, so there is no evidence that the buses run on; to recheck at the next poll.</li></ul>"
+   "id": "depots",
+   "nav": "Operators",
+   "html": "<h2 id=\"depots\">Operators</h2><p class=\"sub\">42 buses were seen on their line.</p><div class=\"depots\"><div class=\"depot\"><header><h3>Transdev Slezsko<small>garage Frýdek-Místek</small></h3><b class=\"core\">42</b></header><ul class=\"vs\"><li class=\"v seen\"><span class=\"num veh\" data-v=\"717\"><b>717</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Urbanway 12M CNG · 12 m · bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-Urbanway_12M_CNG-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 301: seen on this line&#x27;s trip 301/69 on 22 Dec at 18:05, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"734\"><b>734</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NS 12 electric (battery) · 12 m · bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NS_12_electric-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 301: seen on this line&#x27;s trip 301/89 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"714\"><b>714</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 301: seen on this line&#x27;s trip 301/68 on 22 Dec at 18:07</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"689\"><b>689</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Scania Citywide LF 12M CNG · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Citywide_LF_12M_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 301 Pavlíkova: seen on this line&#x27;s trip 301/70 on 22 Dec at 18:16, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"594\"><b>594</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M · 12 m · zelená metalíza</span><span class=\"pak\">MHDFrydekMistek-Crossway_LE_City_12M-3csadzelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 301 Pavlíkova: seen on this line&#x27;s trip 301/63 on 22 Dec at 17:08</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"690\"><b>690</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Scania Citywide LF 12M CNG · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Citywide_LF_12M_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 301 Pavlíkova: seen on line 301 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"704\"><b>704</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 301 Řepiště: seen on this line&#x27;s trip 301/67 on 22 Dec at 17:46</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"707\"><b>707</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 302: seen on this line&#x27;s trip 302/59 on 22 Dec at 17:08, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"702\"><b>702</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 302: seen on this line&#x27;s trip 302/68 on 22 Dec at 17:58</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"647\"><b>647</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Scania Citywide LF 12M CNG · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Citywide_LF_12M_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 302: seen on this line&#x27;s trip 302/57 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"729\"><b>729</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NS 12 electric (battery) · 12 m · bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NS_12_electric-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 302 Tesco: seen on this line&#x27;s trip 302/70 on 22 Dec at 18:25, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"724\"><b>724</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NS 12 electric (battery) · 12 m · bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NS_12_electric-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 303: seen on this line&#x27;s trip 303/51 on 22 Dec at 16:53</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"730\"><b>730</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NS 12 electric (battery) · 12 m · bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NS_12_electric-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 303: seen on this line&#x27;s trip 303/50 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"722\"><b>722</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 303 Hodoňovice: seen on this line&#x27;s trip 303/55 on 22 Dec at 17:59, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"731\"><b>731</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NS 12 electric (battery) · 12 m · bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NS_12_electric-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 303 Hodoňovice: seen on line 303 (trip 54) on 22 Dec at 17:41</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"706\"><b>706</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 304: seen on this line&#x27;s trip 304/25 on 22 Dec at 17:41</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"701\"><b>701</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 304: seen on line 304 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"723\"><b>723</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NS 12 electric (battery) · 12 m · bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NS_12_electric-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 305: seen on this line&#x27;s trip 305/39 on 22 Dec at 18:02, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"705\"><b>705</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 305: seen on this line&#x27;s trip 305/37 on 22 Dec at 16:58, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"641\"><b>641</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Urbanway 12M CNG · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Urbanway_12M_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 306: seen on this line&#x27;s trip 306/50 on 22 Dec at 17:02, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"721\"><b>721</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 306: seen on this line&#x27;s trip 306/51 on 22 Dec at 17:00</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"709\"><b>709</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 307: seen on this line&#x27;s trip 307/38 on 22 Dec at 17:44, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"703\"><b>703</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 307: seen on line 307 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"598\"><b>598</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 307: seen on line 307 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"712\"><b>712</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 308 Záhoří: seen on this line&#x27;s trip 308/29 on 22 Dec at 18:27, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"710\"><b>710</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 308 Mitrovice: seen on this line&#x27;s trip 308/27 on 22 Dec at 17:18</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"726\"><b>726</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NS 12 electric (battery) · 12 m · bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NS_12_electric-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 309: seen on this line&#x27;s trip 309/39 on 22 Dec at 17:41, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"645\"><b>645</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NS 12 electric (battery) · 12 m · zelená metalíza</span><span class=\"pak\">MHDFrydekMistek-SOR_NS_12_electric-zelenametaliza</span><span class=\"addn\" style=\"color:var(--ok)\">line 310: seen on line 310 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"646\"><b>646</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Scania Citywide LF 12M CNG · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Citywide_LF_12M_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 311: seen on this line&#x27;s trip 311/59 on 22 Dec at 18:15, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"692\"><b>692</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Scania Citywide LF 12M CNG · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Citywide_LF_12M_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 311: seen on this line&#x27;s trip 311/57 on 22 Dec at 17:11, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"708\"><b>708</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 311: seen on this line&#x27;s trip 311/69 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"711\"><b>711</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 312: seen on this line&#x27;s trip 312/43 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"688\"><b>688</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Scania Citywide LF 12M CNG · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Citywide_LF_12M_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 312: seen on this line&#x27;s trip 312/41 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"597\"><b>597</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Crossway LE CITY 12M · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Crossway_LE_City_12M-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 312: seen on line 312 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"609\"><b>609</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR BNG 12 (CNG) · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-SOR_BNG_12-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 312: seen on line 312 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"620\"><b>620</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Urbanway 12M CNG · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Urbanway_12M_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 313: seen on this line&#x27;s trip 313/17 on 22 Dec at 17:06, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"625\"><b>625</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Urbanway 12M CNG · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Urbanway_12M_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 313 Sviadnov: seen on line 313 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"700\"><b>700</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 314: seen on this line&#x27;s trip 314/31 on 22 Dec at 17:05</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"691\"><b>691</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Scania Citywide LF 12M CNG · 12 m · 3ČSAD, bílo-zelená</span><span class=\"pak\">MHDFrydekMistek-Citywide_LF_12M_CNG-3csadbilozelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 314: seen on this line&#x27;s trip 314/28 on 22 Dec at 16:47</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"631\"><b>631</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">Iveco Urbanway 12M CNG · 12 m · zelená metalíza</span><span class=\"pak\">MHDFrydekMistek-Urbanway_12M_CNG-3csadzelena</span><span class=\"addn\" style=\"color:var(--ok)\">line 316: seen on line 316 on 20 Oct</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"713\"><b>713</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NSG 12 (CNG) · 12 m · zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 318: seen on this line&#x27;s trip 318/26 on 22 Dec at 18:05, 2 trips in all</span></li><li class=\"v seen\"><span class=\"num veh\" data-v=\"733\"><b>733</b> · Transdev Slezsko · Frýdek-Místek</span><span class=\"vt\">SOR NS 12 electric (battery) · 12 m · bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span><span class=\"pak\">MHDFrydekMistek-SOR_NS_12_electric-frydekmistekpolep</span><span class=\"addn\" style=\"color:var(--ok)\">line 318: seen on line 318 on 20 Oct</span></li></ul></div></div>"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "html": "<h2 id=\"pak\">Pak128 objects</h2><div class=\"types\"><table class=\"tlist\"><thead><tr><th>Type and paint</th><th>Object</th><th class=\"n\">Buses</th></tr></thead><tbody><tr><td>SOR NSG 12 (CNG) · 12 m<br><span class=\"pak\">zeleno-bílá &amp; polep města F-M, bílá s modrou grafikou</span></td><td class=\"mono\">VZ-MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</td><td class=\"n\">15</td></tr><tr><td>SOR NS 12 electric (battery) · 12 m<br><span class=\"pak\">bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span></td><td class=\"mono\">VZ-MHDFrydekMistek-SOR_NS_12_electric-frydekmistekpolep</td><td class=\"n\">8</td></tr><tr><td>Scania Citywide LF 12M CNG · 12 m<br><span class=\"pak\">3ČSAD, bílo-zelená</span></td><td class=\"mono\">VZ-MHDFrydekMistek-Citywide_LF_12M_CNG-3csadbilozelena</td><td class=\"n\">7</td></tr><tr><td>Iveco Urbanway 12M CNG · 12 m<br><span class=\"pak\">3ČSAD, bílo-zelená</span></td><td class=\"mono\">VZ-MHDFrydekMistek-Urbanway_12M_CNG-3csadbilozelena</td><td class=\"n\">3</td></tr><tr><td>SOR NSG 12 (CNG) · 12 m<br><span class=\"pak\">bílo-černá &amp; polep města F-M, bílá s modrou grafikou</span></td><td class=\"mono\">VZ-MHDFrydekMistek-SOR_NSG_12-frydekmistekpolep</td><td class=\"n\">2</td></tr><tr><td>Iveco Crossway LE CITY 12M · 12 m<br><span class=\"pak\">3ČSAD, bílo-zelená</span></td><td class=\"mono\">VZ-MHDFrydekMistek-Crossway_LE_City_12M-3csadbilozelena</td><td class=\"n\">2</td></tr><tr><td>Iveco Urbanway 12M CNG · 12 m<br><span class=\"pak\">bílá &amp; polep města F-M, bílá s modrou grafikou</span></td><td class=\"mono\">VZ-MHDFrydekMistek-Urbanway_12M_CNG-frydekmistekpolep</td><td class=\"n\">1</td></tr><tr><td>Iveco Crossway LE CITY 12M · 12 m<br><span class=\"pak\">zelená metalíza</span></td><td class=\"mono\">VZ-MHDFrydekMistek-Crossway_LE_City_12M-3csadzelena</td><td class=\"n\">1</td></tr><tr><td>SOR NS 12 electric (battery) · 12 m<br><span class=\"pak\">zelená metalíza</span></td><td class=\"mono\">VZ-MHDFrydekMistek-SOR_NS_12_electric-zelenametaliza</td><td class=\"n\">1</td></tr><tr><td>SOR BNG 12 (CNG) · 12 m<br><span class=\"pak\">3ČSAD, bílo-zelená</span></td><td class=\"mono\">VZ-MHDFrydekMistek-SOR_BNG_12-3csadbilozelena</td><td class=\"n\">1</td></tr><tr><td>Iveco Urbanway 12M CNG · 12 m<br><span class=\"pak\">zelená metalíza</span></td><td class=\"mono\">VZ-MHDFrydekMistek-Urbanway_12M_CNG-3csadzelena</td><td class=\"n\">1</td></tr></tbody></table></div>"
   }
  ]
 }

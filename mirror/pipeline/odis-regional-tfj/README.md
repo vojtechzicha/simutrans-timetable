@@ -84,3 +84,19 @@ As the HKO sheet, plus:
 4. Review the To check list and each changed line with `authoring/dump.py`; adjust `authoring/tfj_spec.py`, rerun it and the pipeline.
 5. Run the HKO sheet first when both change: this sheet excludes its buses.
 6. Republish to `artifact_url`.
+
+## 15 Dec 2026 state (per-kraj pages; redesigned 22 Dec 2026)
+
+`states/2026-12-15/` holds every line of the pages Frýdek-Místek, Třinec and Frýdecko · Těšínsko on the CIS JŘ export of 11 Dec 2026 (`../cr-plan/data/raw/jdf/2026-12-11`).
+Edit `authoring/lines_2026_12_22.py` (the Simutrans lines) and `authoring/notes_2026_12_22.py` (card texts, lines left out, one-way stops, through buses), then from `..`:
+
+1. `python3 -X utf8 kraj/tfj_build.py --lines`: the state's config, joined trips and live file (`authoring/new_state_2026_12_15.py`, `authoring/through_trips.py`), the schedule
+   (`05_schedule.py --base`) and the stop lists (`kraj/tfj_stops.py`). After a new timetable run the whole `run.py --base odis-regional-tfj/states/2026-12-15` of `odis-regional-hko/scripts` first.
+2. `python3 -I registers/MSK/roster.py <date>`: the buses of the whole kraj, one bus on one line (page key `tfj`). Needed whenever a line or its number of buses changed.
+3. `python3 -X utf8 kraj/tfj_build.py`: the state's own page (`authoring/msk_buses.py`, `06_render.py`), the three pages, `kraj/check.py` and `kraj/tfj_check.py` (the real check: values, buses,
+   stops, real trips against slots). This alone after a new roster.json; the newest `registers/MSK/<date>/` that has one is read.
+
+Buses and pak objects: `kraj/tfj_buses.py` (`kraj/data/pak_MSK.json` first, then its own short list, then the rules in the state's config).
+Both states write `ODIS Tesinsko Trinecko Frydecko.html`: run the 20 Oct state (`--base odis-regional-tfj`) first if you need it, the 15 Dec state last.
+Reasons and counts per line: `method-check-2026-12-22.md` (`method-check-2026-12-15.md` is the 12 Dec draft, replaced).
+On these pages: 355, 383 and 387 (383 and 387 keep their register place on the Ostrava bus sheet); not on them: 365 (Karvinsko), 371 and 662 (Novojičínsko).

@@ -1,0 +1,1375 @@
+{
+ "snapshot": "2026-10-20",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "15 Dec 2026",
+ "jdf": {
+  "zip": "../../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "export_label": "CIS JŘ bus export of 11 Dec 2026, timetable of Tue 15 Dec 2026",
+  "operator_ic": "45192081"
+ },
+ "live": {
+  "dir": "../../havirov-karvina-orlova/data/raw/2026-10-20/live",
+  "fleet": "../../havirov-karvina-orlova/data/derived/fleet.json",
+  "label": "Tue 20 Oct 2026",
+  "note": "ODIS live map (mpvnet.cz): every bus with licence, line, trip number (= JDF spoj) and number plate; polled every minute 13:05–19:30 on Tue 20 Oct 2026, whole region, by the Havířov/Karviná/Orlová pipeline."
+ },
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "nám.Svobody",
+   "náměstí Svobody"
+  ],
+  [
+   "Petrovice u Karv.",
+   "Petrovice u Karviné"
+  ],
+  [
+   "sad B.Němcové",
+   "sad Boženy Němcové"
+  ],
+  [
+   "Mor.Ostrava",
+   "Moravská Ostrava"
+  ],
+  [
+   "NH hl.brána",
+   "NH hlavní brána"
+  ],
+  [
+   "Nová Ves Pramen",
+   "Nová Ves pramen"
+  ],
+  [
+   "EDĚ aut.st.",
+   "Elektrárna Dětmarovice, autobusová stanice"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "rozc.k žel.st.",
+   "rozcestí k železniční stanici"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "rest.",
+   "restaurace "
+  ],
+  [
+   "zast.",
+   "zastávka "
+  ],
+  [
+   "J.Kotase",
+   "Josefa Kotase"
+  ],
+  [
+   "H.Malířové",
+   "Heleny Malířové"
+  ],
+  [
+   "M.Pujmanové",
+   "Marie Pujmanové"
+  ],
+  [
+   "Kpt.Jasioka",
+   "Kapitána Jasioka"
+  ],
+  [
+   "Nám.Republiky",
+   "Náměstí Republiky"
+  ],
+  [
+   "Národní tř.",
+   "Národní třída"
+  ],
+  [
+   "Děl.dům",
+   "Dělnický dům"
+  ],
+  [
+   "nákup.stř.",
+   "nákupní středisko"
+  ],
+  [
+   "čerp.st.",
+   "čerpací stanice"
+  ],
+  [
+   "čist.st.",
+   "čisticí stanice"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "obch.dům",
+   "obchodní dům"
+  ],
+  [
+   "rehab.sanatorium",
+   "rehabilitační sanatorium"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka "
+  ],
+  [
+   "Pr.Suchá",
+   "Prostřední Suchá"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "2.etapa",
+   "2. etapa"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "terminus_alias": {},
+ "terminus_alias_why": "none: Podlesí, Těšínská and Podlesí, autobusové nádraží keep their own names (a bus sets down at one and leaves from the other)",
+ "pak": {
+  "repo": "~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128",
+  "package": "VZ-ODIS-bus",
+  "why": "Pak session f3, 20 Oct 2026: VZ-ODIS-bus holds the ODIS regional fleet; every regional line uses it. Transdev Slezsko's 3ČSAD white-green is 3csadbilozelena, white with the kraj logo is bilazelenykruh (the green ring of Havířovsko), and 43-1101 and 43-1112 have a bright green CNG pod (3csadbilozelenazelenybox).",
+  "types": {
+   "Crossway LE LINE 12M": "Crossway_LE_Line_12M_NP",
+   "Crossway LE CITY 12M": "Crossway_LE_City_12M",
+   "SOR CNG 12": "SOR_CNG_12",
+   "Citywide LE 12M CNG": "Citywide_LE_12M_CNG",
+   "Citywide LE 15M CNG": "Citywide_LE_15M_CNG",
+   "Citywide Suburban LE 15M CNG": "Citywide_Suburban_LE_15M_CNG",
+   "Dekstra LE 37 L CNG": "Dekstra_LE_37_CNG",
+   "SOR CNG 10,5": "SOR_CNG_10_5",
+   "Urbanway 10,5M CNG": "Urbanway_10_5M_CNG",
+   "SOR ICNG 12,3": "SOR_ICNG_12_3"
+  },
+  "paints": [
+   [
+    "schéma ODIS",
+    "odiscervenocerna"
+   ],
+   [
+    "3ČSAD, bílo-zelená",
+    "3csadbilozelena"
+   ],
+   [
+    "bílá & logo dopravy Moravskoslezského kraje",
+    "bilazelenykruh"
+   ],
+   [
+    "bílá",
+    "bila"
+   ]
+  ],
+  "special": {
+   "43-1101": "3csadbilozelenazelenybox",
+   "43-1112": "3csadbilozelenazelenybox"
+  }
+ },
+ "other_sheets": {},
+ "owner_checks": [],
+ "unmodelled": {
+  "407": "night line, 23:45, 3:40 and 3:42.",
+  "408": "night line, 23:20, 0:15, 1:30 and 2:30.",
+  "414": "no line of its own: three buses on the day. The 12:40 and 14:40 from Dolní Datyně to Podlesí run on 410 Podlesí (12:38 and 14:38), the third is a school bus at 6:57."
+ },
+ "network_state": [],
+ "coverage_exceptions": {},
+ "title": "Havířov",
+ "output_html": "Havířov.html",
+ "areas": [
+  {
+   "id": "havirov",
+   "name": "Havířov",
+   "prefix": "876",
+   "kind": "mhd",
+   "branch": "Transdev Slezsko pr. Havířov",
+   "depot": "provozovna Havířov",
+   "fleet": [
+    "40",
+    "41",
+    "42"
+   ],
+   "town": null
+  }
+ ],
+ "regular_not_diversion": {
+  "876420": "the diversion of 13–21 Dec 2026 is over; the regular timetable is modelled"
+ },
+ "lines": {
+  "401": {
+   "badge": "401+406",
+   "title": "Šumbark – Prostřední Suchá – Horní Suchá and Podlesí – Prostřední Suchá – Horní Suchá",
+   "with": [
+    "406"
+   ],
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Horní Suchá, Pašůvka",
+    "Havířov, Šumbark, točna 2. etapa",
+    "Havířov, Prostřední Suchá, železniční stanice"
+   ],
+   "note": "Lines 401 and 406 as one ring, every 30 minutes, as the real buses do: Podlesí – Horní Suchá, Pašůvka as 406, Pašůvka – Šumbark as 401, Šumbark – Prostřední Suchá as 401, and back to Podlesí as 406. Four more 401 in eight hours run between Šumbark and Prostřední Suchá in the early afternoon. Simplified: a few real 401 also start at Prostřední Suchá and a few 406 end there, two minutes from Pašůvka.",
+   "sim": [
+    {
+     "name": "401 + 406",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Horní Suchá, Pašůvka",
+       "at": [
+        12
+       ],
+       "lines": [
+        "406"
+       ],
+       "core_to": "Havířov, Prostřední Suchá, železniční stanice"
+      },
+      {
+       "fr": "Horní Suchá, Pašůvka",
+       "to": "Havířov, Šumbark, točna 2. etapa",
+       "at": [
+        11
+       ],
+       "lines": [
+        "401"
+       ]
+      },
+      {
+       "fr": "Havířov, Šumbark, točna 2. etapa",
+       "to": "Havířov, Prostřední Suchá, železniční stanice",
+       "at": [
+        29
+       ],
+       "lines": [
+        "401"
+       ]
+      },
+      {
+       "fr": "Havířov, Prostřední Suchá, železniční stanice",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        28
+       ],
+       "lines": [
+        "406"
+       ]
+      }
+     ],
+     "why": "One line saves a bus. Everyone gets off at each end.",
+     "window": [
+      "12:00",
+      "18:30"
+     ]
+    },
+    {
+     "name": "401 B",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Šumbark, točna 2. etapa",
+       "to": "Havířov, Prostřední Suchá, železniční stanice",
+       "at": [
+        "13:14",
+        "14:14",
+        "15:14",
+        "16:14"
+       ],
+       "lines": [
+        "401"
+       ]
+      },
+      {
+       "fr": "Havířov, Prostřední Suchá, železniční stanice",
+       "to": "Havířov, Šumbark, točna 2. etapa",
+       "at": [
+        "13:58",
+        "14:58",
+        "15:58",
+        "16:58"
+       ],
+       "starts": true,
+       "lines": [
+        "401"
+       ]
+      }
+     ],
+     "why": "The extra buses between Šumbark and Prostřední Suchá.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "402": {
+   "core": [
+    "Havířov, Šumbark, točna Lidická",
+    "Albrechtice, železniční stanice",
+    "Stonava, sídliště Nový svět"
+   ],
+   "note": "Šumbark – Město – Podlesí – Albrechtice every 30 minutes, and three buses in eight hours that go on to Stonava. Simplified: the real 16:37 from Albrechtice goes to the garage.",
+   "sim": [
+    {
+     "name": "402",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Havířov, Šumbark, točna Lidická",
+       "to": "Albrechtice, železniční stanice",
+       "at": [
+        23
+       ],
+       "lines": [
+        "402"
+       ]
+      },
+      {
+       "fr": "Albrechtice, železniční stanice",
+       "to": "Havířov, Šumbark, točna Lidická",
+       "at": [
+        7
+       ],
+       "lines": [
+        "402"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    },
+    {
+     "name": "402 Stonava",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Šumbark, točna Lidická",
+       "to": "Stonava, sídliště Nový svět",
+       "at": [
+        "11:23",
+        "12:23",
+        "12:53"
+       ],
+       "lines": [
+        "402"
+       ]
+      },
+      {
+       "fr": "Stonava, sídliště Nový svět",
+       "to": "Havířov, Šumbark, točna Lidická",
+       "at": [
+        "12:05",
+        "13:05",
+        "13:35"
+       ],
+       "lines": [
+        "402"
+       ]
+      }
+     ],
+     "why": "The buses that go on to Stonava, sídliště Nový svět. They leave Šumbark together with a bus of 402.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "403": {
+   "core": [
+    "Petřvald, Březiny",
+    "Havířov, Podlesí, autobusové nádraží"
+   ],
+   "note": "Petřvald, Březiny – Šumbark – Město – Podlesí every 30 minutes. Simplified: after 17:00 the real line runs hourly.",
+   "sim": [
+    {
+     "name": "403",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Petřvald, Březiny",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        9
+       ],
+       "lines": [
+        "403"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Petřvald, Březiny",
+       "at": [
+        16
+       ],
+       "lines": [
+        "403"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "404": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Havířov, Šumbark, točna Lidická"
+   ],
+   "note": "Podlesí – Město – Šumbark every 15 minutes. Simplified: from 17:35 the real line runs every 30 minutes.",
+   "sim": [
+    {
+     "name": "404",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Šumbark, točna Lidická",
+       "at": [
+        12
+       ],
+       "lines": [
+        "404"
+       ]
+      },
+      {
+       "fr": "Havířov, Šumbark, točna Lidická",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        0
+       ],
+       "lines": [
+        "404"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "405": {
+   "core": [
+    "Havířov, Podlesí, lesopark",
+    "Havířov, Šumbark, točna 2. etapa",
+    "Havířov, Podlesí, autobusové nádraží"
+   ],
+   "note": "Podlesí, lesopark – Prostřední Suchá – Šumbark every hour, and the evening buses that turn at the bus station. Simplified: the real 18:36 from Šumbark to the bus station is the 18:44 to lesopark.",
+   "sim": [
+    {
+     "name": "405",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, lesopark",
+       "to": "Havířov, Šumbark, točna 2. etapa",
+       "at": [
+        22
+       ],
+       "lines": [
+        "405"
+       ]
+      },
+      {
+       "fr": "Havířov, Šumbark, točna 2. etapa",
+       "to": "Havířov, Podlesí, lesopark",
+       "at": [
+        44
+       ],
+       "lines": [
+        "405"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    },
+    {
+     "name": "405 Podlesí",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Šumbark, točna 2. etapa",
+       "at": [
+        "18:59",
+        "19:59"
+       ],
+       "lines": [
+        "405"
+       ]
+      },
+      {
+       "fr": "Havířov, Šumbark, točna 2. etapa",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "19:07",
+        "20:05"
+       ],
+       "lines": [
+        "405"
+       ]
+      }
+     ],
+     "why": "The evening buses to and from the bus station.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "409": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Havířov, Šumbark, točna Petřvaldská"
+   ],
+   "note": "Evening line Podlesí – Šumbark: 16:46 to 18:52 at the real minutes. The 16:52 back is the real 8:52.",
+   "sim": [
+    {
+     "name": "409",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Šumbark, točna Petřvaldská",
+       "at": [
+        "16:46",
+        "17:46",
+        "18:46"
+       ],
+       "lines": [
+        "409"
+       ]
+      },
+      {
+       "fr": "Havířov, Šumbark, točna Petřvaldská",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "16:52",
+        "17:52",
+        "18:52"
+       ],
+       "lines": [
+        "409"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "410": {
+   "core": [
+    "Havířov, Dolní Datyně, točna Josefa Kotase",
+    "Havířov, Šumbark, točna Lidická",
+    "Havířov, Podlesí, Těšínská",
+    "Havířov, Podlesí, autobusové nádraží"
+   ],
+   "note": "Šumbark – Město – Podlesí – Dolní Datyně every hour, short buses between Podlesí and Dolní Datyně, and one bus in eight hours by Bludovice, pošta. Simplified: the short buses run every hour at the minutes most real ones keep, and stand for the two buses of 414 (Dolní Datyně 12:40 and 14:40 to Podlesí) too.",
+   "sim": [
+    {
+     "name": "410",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Havířov, Dolní Datyně, točna Josefa Kotase",
+       "to": "Havířov, Šumbark, točna Lidická",
+       "at": [
+        5
+       ],
+       "notvia": [
+        "Havířov, Bludovice, pošta"
+       ],
+       "lines": [
+        "410"
+       ]
+      },
+      {
+       "fr": "Havířov, Šumbark, točna Lidická",
+       "to": "Havířov, Dolní Datyně, točna Josefa Kotase",
+       "at": [
+        9
+       ],
+       "notvia": [
+        "Havířov, Bludovice, pošta"
+       ],
+       "lines": [
+        "410"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    },
+    {
+     "name": "410 Podlesí",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, Těšínská",
+       "to": "Havířov, Dolní Datyně, točna Josefa Kotase",
+       "at": [
+        12
+       ],
+       "starts": true,
+       "lines": [
+        "410"
+       ]
+      },
+      {
+       "fr": "Havířov, Dolní Datyně, točna Josefa Kotase",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        38
+       ],
+       "lines": [
+        "410"
+       ]
+      }
+     ],
+     "why": "The short buses between Podlesí and Dolní Datyně.",
+     "window": [
+      "12:00",
+      "16:00"
+     ]
+    },
+    {
+     "name": "410 pošta",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Šumbark, točna Lidická",
+       "to": "Havířov, Dolní Datyně, točna Josefa Kotase",
+       "at": [
+        "14:12"
+       ],
+       "via": [
+        "Havířov, Bludovice, pošta"
+       ],
+       "lines": [
+        "410"
+       ]
+      },
+      {
+       "fr": "Havířov, Dolní Datyně, točna Josefa Kotase",
+       "to": "Havířov, Šumbark, točna Lidická",
+       "at": [
+        "15:06"
+       ],
+       "via": [
+        "Havířov, Bludovice, pošta"
+       ],
+       "lines": [
+        "410"
+       ]
+      }
+     ],
+     "why": "The only service of Havířov, Bludovice, pošta. The way back is the school bus of 7:00, six minutes later so that one bus is enough.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "411": {
+   "core": [
+    "Havířov, Podlesí, Těšínská",
+    "Horní Bludovice, Adámek",
+    "Havířov, Podlesí, autobusové nádraží",
+    "Šenov, Lapačka"
+   ],
+   "note": "Podlesí – Horní Bludovice, Adámek at the real minutes, and the evening bus to Šenov, Lapačka. The 12:21 from Adámek is the real 20:21 and the 12:16.",
+   "sim": [
+    {
+     "name": "411",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, Těšínská",
+       "to": "Horní Bludovice, Adámek",
+       "at": [
+        "14:09",
+        "15:05",
+        "16:50",
+        "19:50"
+       ],
+       "notvia": [
+        "Šenov, Lapačka"
+       ],
+       "lines": [
+        "411"
+       ]
+      },
+      {
+       "fr": "Horní Bludovice, Adámek",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "12:21",
+        "14:38",
+        "15:33",
+        "17:21"
+       ],
+       "starts": true,
+       "lines": [
+        "411"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "411 Lapačka",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, Těšínská",
+       "to": "Šenov, Lapačka",
+       "at": [
+        "18:25"
+       ],
+       "lines": [
+        "411"
+       ]
+      },
+      {
+       "fr": "Šenov, Lapačka",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "19:05"
+       ],
+       "lines": [
+        "411"
+       ]
+      }
+     ],
+     "why": "The evening bus on to Šenov, Lapačka.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "412": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Havířov, Šumbark, točna Lidická"
+   ],
+   "note": "Podlesí – Město, nemocnice – Šumbark every 30 minutes.",
+   "sim": [
+    {
+     "name": "412",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Šumbark, točna Lidická",
+       "at": [
+        1
+       ],
+       "lines": [
+        "412"
+       ]
+      },
+      {
+       "fr": "Havířov, Šumbark, točna Lidická",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        5
+       ],
+       "lines": [
+        "412"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "413": {
+   "core": [
+    "Havířov, Šumbark, točna Petřvaldská",
+    "Horní Suchá, konečná"
+   ],
+   "note": "Šumbark – Město – Podlesí – Horní Suchá every 30 minutes. Simplified: after 17:42 the real line runs hourly.",
+   "sim": [
+    {
+     "name": "413",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Havířov, Šumbark, točna Petřvaldská",
+       "to": "Horní Suchá, konečná",
+       "at": [
+        10
+       ],
+       "lines": [
+        "413"
+       ]
+      },
+      {
+       "fr": "Horní Suchá, konečná",
+       "to": "Havířov, Šumbark, točna Petřvaldská",
+       "at": [
+        21
+       ],
+       "lines": [
+        "413"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "415": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Havířov, Šumbark, točna Petřvaldská"
+   ],
+   "note": "Podlesí – Město – Šumbark every hour.",
+   "sim": [
+    {
+     "name": "415",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Šumbark, točna Petřvaldská",
+       "at": [
+        8
+       ],
+       "lines": [
+        "415"
+       ]
+      },
+      {
+       "fr": "Havířov, Šumbark, točna Petřvaldská",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        32
+       ],
+       "lines": [
+        "415"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "416": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Havířov, Šumbark, točna 2. etapa"
+   ],
+   "note": "Podlesí – Město – Šumbark every 15 minutes. Simplified: from 17:50 the real line runs every 30 minutes.",
+   "sim": [
+    {
+     "name": "416",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Šumbark, točna 2. etapa",
+       "at": [
+        5
+       ],
+       "lines": [
+        "416"
+       ]
+      },
+      {
+       "fr": "Havířov, Šumbark, točna 2. etapa",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        6
+       ],
+       "lines": [
+        "416"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ]
+  },
+  "417": {
+   "core": [
+    "Těrlicko, obecní úřad",
+    "Havířov, Šumbark, točna Petřvaldská",
+    "Havířov, Podlesí, Těšínská",
+    "Havířov, Podlesí, autobusové nádraží",
+    "Těrlicko, Hradiště, U Stonávky"
+   ],
+   "note": "Šumbark – Město – Podlesí – Těrlicko every hour, the short buses Podlesí – Těrlicko, and two evening buses on to Hradiště. Simplified: the real buses to Šumbark end at 16:37.",
+   "sim": [
+    {
+     "name": "417",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Těrlicko, obecní úřad",
+       "to": "Havířov, Šumbark, točna Petřvaldská",
+       "at": [
+        37
+       ],
+       "lines": [
+        "417"
+       ]
+      },
+      {
+       "fr": "Havířov, Šumbark, točna Petřvaldská",
+       "to": "Těrlicko, obecní úřad",
+       "at": [
+        1
+       ],
+       "lines": [
+        "417"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:30",
+      "16:45"
+     ]
+    },
+    {
+     "name": "417 Podlesí",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, Těšínská",
+       "to": "Těrlicko, obecní úřad",
+       "at": [
+        "14:50",
+        "15:50",
+        "19:30"
+       ],
+       "starts": true,
+       "lines": [
+        "417"
+       ]
+      },
+      {
+       "fr": "Těrlicko, obecní úřad",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "15:00",
+        "16:00",
+        "19:48"
+       ],
+       "lines": [
+        "417"
+       ]
+      }
+     ],
+     "why": "The short buses between Podlesí and Těrlicko.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "417 Hradiště",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Šumbark, točna Petřvaldská",
+       "to": "Těrlicko, Hradiště, U Stonávky",
+       "at": [
+        "17:03",
+        "18:03"
+       ],
+       "lines": [
+        "417"
+       ]
+      },
+      {
+       "fr": "Těrlicko, Hradiště, U Stonávky",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "17:43",
+        "18:43"
+       ],
+       "lines": [
+        "417"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Šumbark, točna Petřvaldská",
+       "untimed": true,
+       "rt": 24,
+       "stops": [
+        "Havířov, Podlesí, autobusové nádraží",
+        "Havířov, Šumbark, točna Petřvaldská"
+       ],
+       "empty": true,
+       "note": "empty, everyone gets off before",
+       "lines": [
+        "417"
+       ]
+      }
+     ],
+     "why": "The only service of Zelené Město – Hradiště on this line. The way back ends at Podlesí.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "418": {
+   "core": [
+    "Havířov, Město, železniční stanice",
+    "Havířov, Podlesí, autobusové nádraží"
+   ],
+   "note": "Havířov, Město – Šenov, bytovky – Podlesí every 90 minutes. Simplified: the real bus has a different run almost every time (from Město or Podlesí to bytovky, to Bludovice, or the whole way); they are all parts of this road.",
+   "sim": [
+    {
+     "name": "418",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Havířov, Město, železniční stanice",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        15
+       ],
+       "core_to": "Šenov, bytovky",
+       "rt": 36,
+       "lines": [
+        "418"
+       ],
+       "stops": [
+        "Havířov, Město, železniční stanice",
+        "Havířov, Šumbark, bazén",
+        "Havířov, Šumbark, U Nádraží",
+        "Šenov, ČSAD",
+        "Šenov, Pod Šodkem",
+        "Šenov, Nová",
+        "Šenov, V Družstvu-Březová",
+        "Šenov, V Družstvu",
+        "Šenov, křižovatka",
+        "Šenov, U hřbitova",
+        "Šenov, náměstí",
+        "Šenov, Škrbeň",
+        "Šenov, Lapačka",
+        "Šenov, Březůvka",
+        "Šenov, Na Šimšce",
+        "Šenov, rozcestí Šimška",
+        "Šenov, Na Škrbeni",
+        "Šenov, bytovky",
+        "Havířov, Město, Na Prostředňáku",
+        "Havířov, Město, Formanská",
+        "Havířov, Bludovice, točna Datyňská",
+        "Havířov, Bludovice, Mezidolí",
+        "Havířov, Bludovice, Na Důlňáku",
+        "Havířov, Bludovice, u Lučiny",
+        "Havířov, Město, Na Fojtství",
+        "Havířov, Město, Lípová",
+        "Havířov, Město, Tolstého",
+        "Havířov, Podlesí, autobusové nádraží"
+       ]
+      },
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Město, železniční stanice",
+       "at": [
+        55
+       ],
+       "core_to": "Šenov, bytovky",
+       "rt": 38,
+       "lines": [
+        "418"
+       ],
+       "stops": [
+        "Havířov, Podlesí, autobusové nádraží",
+        "Havířov, Město, Tolstého",
+        "Havířov, Město, Lípová",
+        "Havířov, Město, Na Fojtství",
+        "Havířov, Bludovice, u Lučiny",
+        "Havířov, Bludovice, Na Důlňáku",
+        "Havířov, Bludovice, Mezidolí",
+        "Havířov, Bludovice, točna Datyňská",
+        "Havířov, Město, Formanská",
+        "Havířov, Město, Na Prostředňáku",
+        "Šenov, bytovky",
+        "Šenov, Na Škrbeni",
+        "Šenov, rozcestí Šimška",
+        "Šenov, Na Šimšce",
+        "Šenov, Březůvka",
+        "Šenov, Lapačka",
+        "Šenov, Škrbeň",
+        "Šenov, náměstí",
+        "Šenov, křižovatka",
+        "Šenov, V Družstvu",
+        "Šenov, V Družstvu-Březová",
+        "Šenov, Nová",
+        "Šenov, Pod Šodkem",
+        "Šenov, ČSAD",
+        "Havířov, Šumbark, U Nádraží",
+        "Havířov, Šumbark, bazén",
+        "Havířov, Město, železniční stanice"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "19:45"
+     ]
+    }
+   ]
+  },
+  "419": {
+   "core": [
+    "Havířov, Šumbark, točna 2. etapa",
+    "Havířov, Město, obchodní dům"
+   ],
+   "note": "Město – Dolní Suchá – Šumbark every hour. Simplified: the real line has seven buses one way and six the other between 12:00 and 20:00, at no fixed minute.",
+   "sim": [
+    {
+     "name": "419",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Havířov, Šumbark, točna 2. etapa",
+       "to": "Havířov, Město, obchodní dům",
+       "at": [
+        15
+       ],
+       "lines": [
+        "419"
+       ]
+      },
+      {
+       "fr": "Havířov, Město, obchodní dům",
+       "to": "Havířov, Šumbark, točna 2. etapa",
+       "at": [
+        50
+       ],
+       "lines": [
+        "419"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "17:15"
+     ]
+    }
+   ]
+  },
+  "420": {
+   "core": [
+    "Havířov, Podlesí, Těšínská",
+    "Těrlicko, Zelené Město U Goduly",
+    "Havířov, Podlesí, autobusové nádraží"
+   ],
+   "note": "Podlesí – Těrlicko, Zelené Město three times in the afternoon. Simplified: the real 17:30 turns at Těrlicko, obecní úřad (back at 18:00); here it runs on to Zelené Město.",
+   "sim": [
+    {
+     "name": "420",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, Těšínská",
+       "to": "Těrlicko, Zelené Město U Goduly",
+       "at": [
+        "12:30",
+        "15:10",
+        "17:30"
+       ],
+       "core_to": "Těrlicko, obecní úřad",
+       "lines": [
+        "420"
+       ]
+      },
+      {
+       "fr": "Těrlicko, Zelené Město U Goduly",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "13:03",
+        "15:38",
+        "17:57"
+       ],
+       "lines": [
+        "420"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "421": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Havířov, Prostřední Suchá, železniční stanice"
+   ],
+   "note": "School line Podlesí – Město, Jitřenka – Prostřední Suchá: three rounds an hour apart, 13:41 to 15:59.",
+   "sim": [
+    {
+     "name": "421",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Prostřední Suchá, železniční stanice",
+       "at": [
+        "13:41",
+        "14:41",
+        "15:41"
+       ],
+       "lines": [
+        "421"
+       ]
+      },
+      {
+       "fr": "Havířov, Prostřední Suchá, železniční stanice",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        "13:42",
+        "14:42",
+        "15:42"
+       ],
+       "lines": [
+        "421"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "434": {
+   "core": [
+    "Havířov, Podlesí, autobusové nádraží",
+    "Havířov, Prostřední Suchá, GLOBUS"
+   ],
+   "note": "Podlesí – Město – Prostřední Suchá, GLOBUS every hour.",
+   "sim": [
+    {
+     "name": "434",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Havířov, Podlesí, autobusové nádraží",
+       "to": "Havířov, Prostřední Suchá, GLOBUS",
+       "at": [
+        50
+       ],
+       "lines": [
+        "434"
+       ]
+      },
+      {
+       "fr": "Havířov, Prostřední Suchá, GLOBUS",
+       "to": "Havířov, Podlesí, autobusové nádraží",
+       "at": [
+        10
+       ],
+       "lines": [
+        "434"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ]
+  }
+ }
+}

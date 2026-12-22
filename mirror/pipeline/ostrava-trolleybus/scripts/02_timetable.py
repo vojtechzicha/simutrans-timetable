@@ -15,7 +15,7 @@ for code, L in lines.items():
     v = pick_version([x for x in vers if x['line'] == code], d)
     if not v: print('no valid version for', code); continue
     chosen[L] = v
-    trips[L] = jdf_trips(jdf_tables(outer, v['inner']), d)
+    trips[L] = jdf_trips(jdf_tables(outer, v['inner']), d, file_order=True)
     print(L, v['inner'], v['valid_from'], '–', v['valid_to'], len(trips[L]), 'trips')
 save('versions.json', dict(all=vers, chosen=chosen))
 save('trips.json', trips)

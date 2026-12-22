@@ -91,3 +91,29 @@ Shared rules for all cities are in `../README.md`; this file holds only what is 
 
 - **Needs come from the suggested pattern (user rule, 20 Oct 2026, all lines):** `pattern_need` in `ostrava/scripts/lib.py` follows a vehicle round the sheet's own schedule slots (real running times, at least the terminus layover) and counts the slots of one round. 05_schedule therefore runs before 04_roster. Lines without a timed pattern at both ends keep the timetable sizing. The variant extra (buses of unmodelled variants) is dropped.
   Tram, 20 Oct 2026: 95 → 93. Line 5 needs 2 (every 30, 60 min round; 1723 not needed). 8B needs 8 (1362 not needed, so the 1756 swap-in is dropped). 04b_rebase takes the needs from the fresh branches and marks extra units 'unneeded', dropping swapped-in units first.
+
+## 15 Dec 2026 state (per-kraj page "Ostrava: trams, trolleybuses")
+
+`states/2026-12-15.json` is an overlay on `config.json`; `python3 -I scripts/run_state.py 2026-12-15` applies it in-process (patches lib's
+CONFIG, DERIVED and jdf_open) and writes `data/derived/2026-12-15/` with the state's own page `Ostrava trams 15 Dec.html`. The per-kraj page draws its cards, depots, pak and
+type tables from that page. The published sheet in the root (`Ostrava Tram Vypravenost.html`) is not touched; `python3 -I scripts/run.py` still rebuilds the 20 Oct sheet.
+- `scripts/state_steps.py`, the state's extra steps (22 Dec 2026, after the independent review; fewest moves in the game):
+  - `resize`: 3 needs 5 trams, not 4. 04_roster averages the running time over 15:00-18:00 (36 min, with the faster trips after 17:00); in the peak it is 37, so the turn at
+    Poruba, vozovna is 1 min, and the real trams do not make it (22 Dec: in 16:54, out 17:13; 5 trams).
+  - `game_roster`: the trams as the game has them: 3 gets 1723 (one too many on 5), 7A keeps its four trams, which carry 7B's numbers (1758, 1771, 1722, 1256), and gets 1756 (one too
+    many on 8B). The "not needed" lists are recomputed only on the cards that change anyway (3, 4, 5, 7, 8, 15, 17); 1, 2, 10-13 are built and stay word for word.
+  - `entry_kind`: 4B at Nová huť jižní brána and 5 at Poruba, Vřesinská are T stops in the game and take the real minute.
+- Timetable: DPO versions 13 Dec 2026 – 3 Jul 2027 in the CIS JŘ city export of 11 Dec 2026 (`../cr-plan/data/raw/jdf/2026-12-11/JDF_mestske.zip`),
+  Tue 15 Dec. Same departures at every terminus and the same end-to-end running times as 21 Oct; only Moravská Ostrava, Náměstí Republiky is passed
+  1 min earlier or later (1, 2, 4, 8, 10, 12, 13), and two pull-ins moved 1 min. schedule.json and lines.json are identical, so no typed
+  value moves because of the timetable. Network state: the platforms at Náměstí Republiky are reached by detours since 8 Dec (dpo.cz, read 12 Dec).
+- Trams stay those of 25 Sep 2026. Stop lists: `../kraj/ostrava_koleje.py`; what the game has different (stops, values, trams): `../kraj/ostrava_koleje_game.py`,
+  listed on the per-kraj page (In the game).
+- Live feed of Tue 22 Dec 2026 from 16:47, the first weekday afternoon of the trams: `data/raw/2026-12-22/live/`, read with
+  `../kraj/ostrava_koleje_turns.py 2026-12-22`. What it shows (16:47–17:51): 1 ⇄ 2 change at Hlavní nádraží at every turn (12 of 12; one line of
+  both 16 trams, apart 15) and 12 ⇄ 15 at Dubina (every turn: 15 → 12 after 8 min, 12 → 15 only after 11-14, not after the timetable's 4; 13 either way by the typed times), so all four stay apart (rule of 18 Dec: a switching join only where it saves a vehicle). 7, 17, 5 and
+  8 turn on their own line at Poruba, Vřesinská (2, 2, 2 and 11 turns): no 7 + 17 and no 5 + 8. 3 runs with 5 trams. 12 stands 20-23 min at Hranečník
+  (the card's 2-min turn is under To check). 17's trams serve both ends in turn at Dubina, 8's at Vřesinská, contrary to `sheet_branches` and the cards' "each tram keeps to one end" (which came from chaining
+  the timetable): 17 as one alternating line would need 8 trams instead of 5 + 4 (To check), 8 would need 18 instead of 17. 7 could be the same (8 instead of 9), seen once.
+- Stops of one minute: since 22 Dec 2026 the shared reader (`scripts/lib.py` `jdf_trips`) puts them in route order. 02_timetable asks for the old order
+  (`file_order=True`), so both states rebuild as published (checked 22 Dec 2026); the per-kraj page's stop lists are in route order by themselves.

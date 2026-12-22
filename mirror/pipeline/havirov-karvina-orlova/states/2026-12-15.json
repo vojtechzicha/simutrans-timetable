@@ -1,0 +1,1835 @@
+{
+ "city": "Havířov, Karviná, Orlová",
+ "mode": "bus",
+ "operator": "Transdev Slezsko a.s., IČO 45192081 (branches Havířov, Karviná, Orlová)",
+ "title": "Havířov Karviná Orlová Bus Vypravenost",
+ "output_html": "pipeline/havirov-karvina-orlova/states/Havirov-Karvina-Orlova Bus Vypravenost 2026-12-15.html",
+ "artifact_url": "https://claude.ai/artifact/UmPg6guEAbmSune5YnFTVb",
+ "snapshot": "2026-10-20",
+ "vehicle_day": "2026-10-20",
+ "vehicle_day_label": "úterý 20. 10. 2026",
+ "vehicle_day_label_en": "Tuesday 20 Oct 2026",
+ "network_state_day": "2026-12-15",
+ "network_state_label": "15 Dec 2026",
+ "peak_minute": 960,
+ "peak_label": "16:00",
+ "jdf": {
+  "url": "https://portal.cisjr.cz/pub/jdf/JDF.zip",
+  "export_label": "CIS JŘ bus JDF export of 11 Dec 2026 (timetable of Tue 15 Dec 2026)",
+  "operator_ic": "45192081",
+  "licences": [
+   "876401-876421",
+   "876434",
+   "877511-877520",
+   "878501-878505"
+  ],
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip"
+ },
+ "towns": [
+  {
+   "name": "Havířov",
+   "id": "havirov",
+   "lines": [
+    [
+     401,
+     421
+    ],
+    [
+     434,
+     434
+    ]
+   ],
+   "pak": "VZ-MHDHavirov-",
+   "branch": "Transdev Slezsko pr. Havířov"
+  },
+  {
+   "name": "Karviná",
+   "id": "karvina",
+   "lines": [
+    [
+     511,
+     520
+    ]
+   ],
+   "pak": "VZ-MHDKarvina-",
+   "branch": "Transdev Slezsko pr. Karviná"
+  },
+  {
+   "name": "Orlová",
+   "id": "orlova",
+   "lines": [
+    [
+     501,
+     505
+    ]
+   ],
+   "pak": "VZ-MHDOrlova-",
+   "branch": "Transdev Slezsko pr. Orlová"
+  }
+ ],
+ "fit": {
+  "window": [
+   900,
+   1080
+  ],
+  "core": [
+   930,
+   990
+  ],
+  "lo": 780,
+  "hi": 1200
+ },
+ "cycle_t0": 960,
+ "cycle_lay": 3,
+ "table_window": [
+  900,
+  1020
+ ],
+ "branch_rule": {
+  "window": [
+   900,
+   1080
+  ],
+  "min_trips": 3,
+  "hour": [
+   960,
+   1020
+  ],
+  "afternoon": [
+   780,
+   1140
+  ],
+  "afternoon_min": 3
+ },
+ "depot_stops": [],
+ "all_termini_are_loops": true,
+ "terminus_alias": {
+  "Podlesí, Těšínská": "Podlesí, autobusové nádraží"
+ },
+ "stop_name_fixed": {},
+ "stop_name_expansions": [
+  [
+   "EDĚ aut.st.",
+   "Elektrárna Dětmarovice, autobusová stanice"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "rozc.k žel.st.",
+   "rozcestí k železniční stanici"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "rest.",
+   "restaurace "
+  ],
+  [
+   "zast.",
+   "zastávka "
+  ],
+  [
+   "J.Kotase",
+   "Josefa Kotase"
+  ],
+  [
+   "H.Malířové",
+   "Heleny Malířové"
+  ],
+  [
+   "M.Pujmanové",
+   "Marie Pujmanové"
+  ],
+  [
+   "Kpt.Jasioka",
+   "Kapitána Jasioka"
+  ],
+  [
+   "Nám.Republiky",
+   "Náměstí Republiky"
+  ],
+  [
+   "Národní tř.",
+   "Národní třída"
+  ],
+  [
+   "Děl.dům",
+   "Dělnický dům"
+  ],
+  [
+   "nákup.stř.",
+   "nákupní středisko"
+  ],
+  [
+   "čerp.st.",
+   "čerpací stanice"
+  ],
+  [
+   "čist.st.",
+   "čisticí stanice"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "obch.dům",
+   "obchodní dům"
+  ],
+  [
+   "rehab.sanatorium",
+   "rehabilitační sanatorium"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka "
+  ],
+  [
+   "Pr.Suchá",
+   "Prostřední Suchá"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "2.etapa",
+   "2. etapa"
+  ]
+ ],
+ "fleet": {
+  "carrier_id": 28,
+  "list_urls": {
+   "p": "https://seznam-autobusu.cz/seznam?prov=1&trakce=autobus&iddopravce=28&vcetneSluzebnich=1",
+   "e_p": "https://seznam-autobusu.cz/seznam?prov=1&trakce=elektrobus&iddopravce=28&vcetneSluzebnich=1"
+  }
+ },
+ "records": {
+  "line_url": "https://seznam-autobusu.cz/vypravenost/odis/vypis?linka={line}",
+  "day_url": "https://seznam-autobusu.cz/vypravenost/odis/vypis?datum={date}",
+  "since": "2025-01-01",
+  "why": "Designed buses come from the line's own weekday records. Most lines have few records in 2026 (401: none since Dec 2025), so the window starts in January 2025; only buses still active in the register count."
+ },
+ "type_rules": [
+  [
+   "Iveco Streetway 12M CNG",
+   "Streetway 12M CNG",
+   "Iveco Streetway 12M CNG",
+   "12 m",
+   "Streetway_12M_CNG"
+  ],
+  [
+   "Iveco Streetway 18M CNG",
+   "Streetway 18M CNG",
+   "Iveco Streetway 18M CNG (articulated)",
+   "18 m",
+   "Streetway_18M_CNG"
+  ],
+  [
+   "Iveco Urbanway 12M CNG",
+   "Urbanway 12M CNG",
+   "Iveco Urbanway 12M CNG",
+   "12 m",
+   "Urbanway_12M_CNG"
+  ],
+  [
+   "Iveco Urbanway 10,5M CNG",
+   "Urbanway 10,5M CNG",
+   "Iveco Urbanway 10,5M CNG",
+   "10.5 m",
+   "Urbanway_12M_CNG"
+  ],
+  [
+   "SOR NBG 18",
+   "SOR NBG 18",
+   "SOR NBG 18 (articulated, CNG)",
+   "18 m",
+   "SOR_NBG_18"
+  ],
+  [
+   "SOR NSG 18",
+   "SOR NSG 18",
+   "SOR NSG 18 (articulated, CNG)",
+   "18 m",
+   "SOR_NSG_18"
+  ],
+  [
+   "SOR NSG 12",
+   "SOR NSG 12",
+   "SOR NSG 12 (CNG)",
+   "12 m",
+   "SOR_NSG_12"
+  ],
+  [
+   "SOR NS 12",
+   "SOR NS 12",
+   "SOR NS 12 (diesel)",
+   "12 m",
+   "SOR_NS_12"
+  ],
+  [
+   "SOR NS 12 electric",
+   "SOR NS 12 electric",
+   "SOR NS 12 electric (battery)",
+   "12 m",
+   "SOR_NS_12_electric"
+  ],
+  [
+   "Dekstra LF 38 CNG",
+   "Dekstra LF 38 CNG",
+   "Dekstra LF 38 CNG",
+   "midibus",
+   "Dekstra_LF_38_CNG"
+  ],
+  [
+   "ROŠERO - P First FCLLI CNG",
+   "Rošero First CNG",
+   "Rošero-P First FCLLI CNG",
+   "midibus",
+   "Rosero_First_CNG"
+  ],
+  [
+   "ROŠERO - P First FCLLI",
+   "Rošero First",
+   "Rošero-P First FCLLI (diesel)",
+   "midibus",
+   "Rosero_First_CNG"
+  ],
+  [
+   "Irisbus Citelis 12M CNG",
+   "Citelis 12M CNG",
+   "Irisbus Citelis 12M CNG",
+   "12 m",
+   "Citelis_12M_CNG"
+  ],
+  [
+   "Scania Citywide LF 12M CNG",
+   "Citywide LF 12M CNG",
+   "Scania Citywide LF 12M CNG",
+   "12 m",
+   "Citywide_LF_12M_CNG"
+  ],
+  [
+   "Scania Citywide LE 15M CNG",
+   "Citywide LE 15M CNG",
+   "Scania Citywide LE 15M CNG",
+   "15 m",
+   "Citywide_LE_15M_CNG"
+  ],
+  [
+   "SOR BNG 10,5",
+   "SOR BNG 10,5",
+   "SOR BNG 10,5 (CNG)",
+   "10.5 m",
+   "SOR_BNG_10_5"
+  ],
+  [
+   "SOR CNG 10,5",
+   "SOR CNG 10,5",
+   "SOR CNG 10,5",
+   "10.5 m",
+   "SOR_CNG_10_5"
+  ],
+  [
+   "SOR BN 9,5",
+   "SOR BN 9,5",
+   "SOR BN 9,5",
+   "9.5 m",
+   "SOR_BN_9_5"
+  ],
+  [
+   "SKD Iveco Stratos LF 38 CNG",
+   "Stratos LF 38 CNG",
+   "SKD Iveco Stratos LF 38 CNG",
+   "midibus",
+   "Stratos_LF_38_CNG"
+  ],
+  [
+   "SKD Iveco Stratos LF 38",
+   "Stratos LF 38",
+   "SKD Iveco Stratos LF 38 (diesel)",
+   "midibus",
+   "Stratos_LF_38_CNG"
+  ],
+  [
+   "Iveco Crossway LE LINE 10,8M",
+   "Crossway LE LINE 10,8M",
+   "Iveco Crossway LE LINE 10,8M",
+   "10.8 m",
+   "Crossway_LE_Line_10_8M"
+  ],
+  [
+   "Irisbus Crossway LE 10,8M",
+   "Crossway LE 10,8M",
+   "Irisbus Crossway LE 10,8M",
+   "10.8 m",
+   "Crossway_LE_Line_10_8M"
+  ],
+  [
+   "Isuzu NOVO Citi Life Class I.",
+   "Novociti Life",
+   "Isuzu Novociti Life",
+   "midibus",
+   "NovoCiti_Life"
+  ],
+  [
+   "SOR CNG 12",
+   "SOR CNG 12",
+   "SOR CNG 12",
+   "12 m",
+   "Urbanway_12M_CNG"
+  ],
+  [
+   "SOR BNG 12",
+   "SOR BNG 12",
+   "SOR BNG 12 (CNG)",
+   "12 m",
+   "Urbanway_12M_CNG"
+  ],
+  [
+   "Iveco Crossway LE CITY 12M NP",
+   "Crossway LE CITY 12M",
+   "Iveco Crossway LE CITY 12M NP",
+   "12 m",
+   "Urbanway_12M_CNG"
+  ],
+  [
+   "Iveco Crossway LE CITY 12M",
+   "Crossway LE CITY 12M",
+   "Iveco Crossway LE CITY 12M",
+   "12 m",
+   "Urbanway_12M_CNG"
+  ],
+  [
+   "Iveco Crossway LE LINE 12M NP",
+   "Crossway LE LINE 12M",
+   "Iveco Crossway LE LINE 12M NP",
+   "12 m",
+   "Urbanway_12M_CNG"
+  ],
+  [
+   "Irisbus Crossway LE 12M",
+   "Crossway LE 12M",
+   "Irisbus Crossway LE 12M",
+   "12 m",
+   "Irisbus_Crossway_LE_12M"
+  ],
+  [
+   "Scania Citywide LE 12M CNG",
+   "Citywide LE 12M CNG",
+   "Scania Citywide LE 12M CNG",
+   "12 m",
+   "Citywide_LF_12M_CNG"
+  ],
+  [
+   "Scania Citywide Suburban LE 15M CNG",
+   "Citywide Suburban LE 15M CNG",
+   "Scania Citywide Suburban LE 15M CNG",
+   "15 m",
+   "Citywide_LE_15M_CNG"
+  ],
+  [
+   "Dekstra LE 37 L CNG",
+   "Dekstra LE 37 L CNG",
+   "Dekstra LE 37 L CNG",
+   "12 m",
+   "Urbanway_12M_CNG"
+  ],
+  [
+   "SOR EBN 9,5",
+   "SOR EBN 9,5",
+   "SOR EBN 9,5 (battery)",
+   "9.5 m",
+   "SOR_NS_12_electric"
+  ],
+  [
+   "SOR ICNG 12,3",
+   "SOR ICNG 12,3",
+   "SOR ICNG 12,3",
+   "12 m",
+   "Urbanway_12M_CNG"
+  ]
+ ],
+ "paint_rules": [
+  [
+   "schéma města Havířov",
+   "havirovmodra"
+  ],
+  [
+   "bílo-černá",
+   "karvinabilocerna"
+  ],
+  [
+   "3ČSAD, bílo-zelená",
+   "3csadbilozelena"
+  ],
+  [
+   "zelená metalíza",
+   "zelenametaliza"
+  ],
+  [
+   "bílá",
+   "bila"
+  ]
+ ],
+ "pak": {
+  "repo": "~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128",
+  "commit": "e81ad0d (20 Oct 2026)",
+  "packages": [
+   "VZ-MHDHavirov-bus",
+   "VZ-MHDKarvina-bus",
+   "VZ-MHDOrlova-bus",
+   "VZ-ODIS-bus"
+  ],
+  "why": "Pak session simutrans-custom-czech-pak128-f3, 20 Oct 2026: town (MHD) lines use only the VZ-MHD<Town> objects, never CZ-ODIS / CZR-ODIS.",
+  "odis_why": "Pak session f3, 20 Oct 2026: VZ-ODIS-bus holds the ODIS regional (non-MHD) fleet. Town lines keep the MHD<Town> objects; a regional bus that works a town line (kraj or ODIS paint) takes its exact VZ-ODIS object instead of a town stand-in."
+ },
+ "live": {
+  "url": "https://mpvnet.cz/Odis/map/mapData",
+  "label": "Tue 20 Oct",
+  "half_window": 20,
+  "why_window": "Each line is observed in its own window: 20 min either side of its peak anchor (line_anchor), so a line peaking at 14:30 is counted at 14:30, not at 16:00.",
+  "busy_window": [
+   870,
+   1050
+  ],
+  "provisional": {
+   "window": [
+    390,
+    480
+   ],
+   "label": "Tue 20 Oct 6:30–8:00",
+   "why": "Published before the afternoon peak: buses seen on each line in the morning peak (6:30–8:00) stand in until the afternoon peak of the same day is observed."
+  },
+  "note": "ODIS live map (mpvnet.cz, behind mapa.kodis.cz): every bus with licence, line, course, trip start and final stop, and number plate; polled every minute 13:00–19:30 on Tue 20 Oct 2026."
+ },
+ "min_afternoon_trips": 3,
+ "depots": {
+  "Havířov": "provozovna Havířov",
+  "Karviná": "provozovna Karviná",
+  "Orlová": "provozovna Orlová"
+ },
+ "network_state": [
+  [
+   "out",
+   "Lines 407 and 408 (night)",
+   "Night lines only; not in the afternoon model."
+  ],
+  [
+   "out",
+   "Lines 414 and 503 (occasional trips)",
+   "One afternoon trip each on the vehicle day (414 Dolní Datyně – Podlesí, 503 Lazy – Lutyně); run by buses of other lines, not modelled."
+  ],
+  [
+   "in",
+   "Line 420 on its regular route",
+   "A diversion timetable for 420 runs 13-21 Dec 2026 only; the regular one is modelled. Their afternoon trips are the same."
+  ]
+ ],
+ "branches_why": "A line's terminus pairs are its Simutrans lines when they carry at least 3 trips each way in 15:00–18:00 with a departure in the peak hour, or at least 3 trips each way in 13:00–19:00 (regular afternoon branches); the pair with the most trips is always one. Short workings and depot runs are folded into the main row. Circular lines are one Simutrans line with one timed entry.",
+ "regional_paints": [
+  "logo dopravy Moravskoslezského kraje",
+  "schéma ODIS"
+ ],
+ "terminus_alias_why": "Buses for Bludovice, Těrlicko and Dolní Datyně leave from Podlesí, Těšínská, 2 min from the bus station where they arrive (as Ostrava's Vozovna trolejbusů / sad Boženy Němcové): one terminus.",
+ "coverage_rule": "Owner, 20 Oct 2026: \"501 is the only line running to Dětmarovice, how can we not model that?\" Every stop the sheet's lines serve in 13:00–19:00 must be on a modelled Simutrans line, or be listed with the reason. Where the branch rule misses a place, the line is set by hand (config.line_overrides, as Ostrava 41).",
+ "line_overrides": {
+  "501": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "501",
+     "every": 480,
+     "window": [
+      600,
+      1140
+     ],
+     "fitwin": [
+      300,
+      1380
+     ],
+     "why": "Read at its core points (Lazy, Lutyně, Dětmarovice, železniční stanice), the Orlová trunk is one hourly bus: Lazy :00, back from Lutyně :30–:35. In odd hours it goes on to Dětmarovice (Lazy :00, Dětmarovice :18 in even hours, also on the trips that start further out at Elektrárna or Koukolná). As in Ex4: 501 is that Dětmarovice service, every 2 hours, written as every 480 with three slots so that the fourth slot belongs to 501B (Koukolná). 501's own trips use the path via Poruba, kulturní dům and Lutyně, Zátiší.",
+     "legs": [
+      {
+       "fr": "Lazy, u Kornase",
+       "to": "Dětmarovice, železniční stanice",
+       "at": [
+        660,
+        780,
+        900
+       ],
+       "deps": [
+        "11:00",
+        "15:00"
+       ],
+       "rt": 37,
+       "stops_from": [
+        [
+         "501",
+         "11:00"
+        ]
+       ],
+       "stops_cut": [
+        "Lazy, u Kornase",
+        "Dětmarovice, železniční stanice"
+       ],
+       "src": "501 11:00 (to Elektrárna, passes Dětmarovice, železniční stanice 11:37); 504 15:00; the 13:00 slot is the real 12:58, which turns at Lutyně"
+      },
+      {
+       "fr": "Dětmarovice, železniční stanice",
+       "to": "Lazy, u Kornase",
+       "at": [
+        738,
+        858,
+        978
+       ],
+       "deps": [
+        "12:18",
+        "16:18"
+       ],
+       "rt": 37,
+       "stops_from": [
+        [
+         "501",
+         "12:15"
+        ]
+       ],
+       "stops_cut": [
+        "Dětmarovice, železniční stanice",
+        "Lazy, u Kornase"
+       ],
+       "src": "501 12:15 from Elektrárna (Dětmarovice, železniční stanice 12:18); 501 16:18 (on at 16:30 from Lutyně); the 14:18 slot is the real 504 14:30 from Lutyně (from Dětmarovice in the game)"
+      }
+     ]
+    },
+    {
+     "name": "501B",
+     "every": 480,
+     "window": [
+      480,
+      1170
+     ],
+     "fitwin": [
+      300,
+      1380
+     ],
+     "why": "The Dětmarovice trips that go beyond the railway station to Elektrárna Dětmarovice and Koukolná (the only service to Elektrárna, mateřská škola and Koukolná): Lazy 9:00 and 17:00 (8 hours apart), back from Koukolná at :09 (10:09, 18:09) so that it passes the railway station at :18, the knot it shares with 501. The fourth slot of 501's 2-hour pattern, as Ex4/2 and Ex4/3 are every 480 beside Ex4/1.",
+     "legs": [
+      {
+       "fr": "Lazy, u Kornase",
+       "to": "Dětmarovice, Koukolná",
+       "at": [
+        540
+       ],
+       "deps": [
+        "09:00",
+        "17:00"
+       ],
+       "rt": 48,
+       "stops_from": [
+        [
+         "501",
+         "17:00"
+        ],
+        [
+         "501",
+         "17:28"
+        ]
+       ],
+       "src": "504 9:00 (to Elektrárna), 501 17:00 (to Lutyně, on at 17:28 to Koukolná)"
+      },
+      {
+       "fr": "Dětmarovice, Koukolná",
+       "to": "Lazy, u Kornase",
+       "at": [
+        618
+       ],
+       "deps": [
+        "10:18",
+        "18:18"
+       ],
+       "knot": "Dětmarovice, železniční stanice",
+       "knot_rt": 9,
+       "rt": 44,
+       "stops_from": [
+        [
+         "501",
+         "18:09"
+        ]
+       ],
+       "src": "501 10:15 from Elektrárna and 18:09 from Koukolná, both through Dětmarovice, železniční stanice at :18; timed at Koukolná (:09) so the bus passes the station at :18"
+      }
+     ]
+    }
+   ]
+  },
+  "504": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "504",
+     "every": 240,
+     "window": [
+      600,
+      1140
+     ],
+     "fitwin": [
+      300,
+      1380
+     ],
+     "why": "The other half of the hourly Orlová trunk. In even hours the bus leaves Lazy at :00 and turns at Lutyně, back at :35 in odd hours. 503's 14:00 trip is that even-hour departure by the other path, via Lazy, Důl Lazy, Veverka, Poliklinika and škola, so 504 is one circuit every 240 that alternates the two paths: via Poruba, škola at 8:00, 12:00, 16:00 (real 16:03), via Důl Lazy at 10:00, 14:00, 18:00. 504's own Dětmarovice trips (8:00 and 18:03 to the railway station, 9:00 to Elektrárna) are the odd ones out: Dětmarovice is 501's and 501B's.",
+     "legs": [
+      {
+       "fr": "Lazy, u Kornase",
+       "to": "Lutyně, autobusové nádraží",
+       "core": true,
+       "lines": [
+        "504"
+       ],
+       "at": [
+        0
+       ],
+       "stops_from": [
+        [
+         "504",
+         "16:03"
+        ]
+       ],
+       "note": "via Poruba, škola",
+       "src": "504 through Lutyně: 8:00 (on to Dětmarovice in reality), 12:00, 16:03"
+      },
+      {
+       "fr": "Lutyně, autobusové nádraží",
+       "to": "Lazy, u Kornase",
+       "core": true,
+       "lines": [
+        "504"
+       ],
+       "at": [
+        95
+       ],
+       "stops_from": [
+        [
+         "504",
+         "15:35"
+        ]
+       ],
+       "src": "504 through Lutyně to Lazy at :35 in odd hours (9:18 from Dětmarovice passes Lutyně 9:30, 13:35, 17:35)"
+      },
+      {
+       "fr": "Lazy, u Kornase",
+       "to": "Lutyně, autobusové nádraží",
+       "deps": [
+        "14:00"
+       ],
+       "at": [
+        120
+       ],
+       "rt": 26,
+       "stops_from": [
+        [
+         "503",
+         "14:00"
+        ]
+       ],
+       "note": "via Důl Lazy (503)",
+       "src": "503 14:00 via Důl Lazy (exact); 504 10:00 and 18:03 take this slot via Poruba, škola in reality"
+      },
+      {
+       "fr": "Lutyně, autobusové nádraží",
+       "to": "Lazy, u Kornase",
+       "core": true,
+       "lines": [
+        "504"
+       ],
+       "at": [
+        215
+       ],
+       "stops_from": [
+        [
+         "504",
+         "15:35"
+        ]
+       ],
+       "src": "504 through Lutyně to Lazy at :35 in odd hours (11:30, 15:35, 19:20 from Dětmarovice passes Lutyně 19:30)"
+      }
+     ]
+    }
+   ]
+  },
+  "502": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "502",
+     "every": 60,
+     "window": [
+      480,
+      900
+     ],
+     "why": "Lutyně ⇄ Město, náměstí, hourly 8:01-12:18 (Lutyně :01, Město :18); no Lutyně - Město trips after 12:18, so it is modelled at its daytime pattern. Its Lutyně, pošta ⇄ Lazy trips 13:00-14:54 run on the trunk (504) and are off the pattern.",
+     "legs": [
+      {
+       "fr": "Lutyně, autobusové nádraží",
+       "to": "Město, náměstí",
+       "lines": [
+        "502"
+       ],
+       "src": "502 Lutyně, autobusové nádraží → Město, náměstí"
+      },
+      {
+       "fr": "Město, náměstí",
+       "to": "Lutyně, autobusové nádraží",
+       "lines": [
+        "502"
+       ],
+       "src": "502 Město, náměstí → Lutyně, autobusové nádraží"
+      }
+     ]
+    }
+   ]
+  },
+  "503": {
+   "mode": "carried",
+   "by": "504",
+   "why": "503's afternoon trip (Lazy 14:00 via Důl Lazy to Lutyně) is the even-hour trunk departure by the other path: it is a leg of Simutrans line 504, which alternates the two paths every 2 hours. Its other trip (4:37 Město, Mezilesí → Lazy) is morning only."
+  },
+  "505": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "505",
+     "every": 120,
+     "window": [
+      900,
+      1170
+     ],
+     "why": "One bus all afternoon, alternating from Lutyně, pošta to Věřňovice and to Rychvald: one circuit every 2 hours.",
+     "legs": [
+      {
+       "fr": "Lutyně, pošta",
+       "to": "Dolní Lutyně, Věřňovice, restaurace",
+       "deps": [
+        "15:12",
+        "17:07"
+       ],
+       "stops_from": [
+        [
+         "505",
+         "17:07"
+        ]
+       ],
+       "src": "505 15:12 (from Lutyně, autobusové nádraží), 17:07"
+      },
+      {
+       "fr": "Dolní Lutyně, Věřňovice, restaurace",
+       "to": "Lutyně, pošta",
+       "lines": [
+        "505"
+       ],
+       "src": "505 15:50, 17:52"
+      },
+      {
+       "fr": "Lutyně, pošta",
+       "to": "Rychvald, rozcestí",
+       "lines": [
+        "505"
+       ],
+       "src": "505 16:21, 18:23"
+      },
+      {
+       "fr": "Rychvald, rozcestí",
+       "to": "Lutyně, pošta",
+       "lines": [
+        "505"
+       ],
+       "src": "505 16:38, 18:39"
+      }
+     ]
+    }
+   ]
+  },
+  "417": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "417",
+     "every": 60,
+     "window": [
+      900,
+      1020
+     ],
+     "why": "Šumbark ⇄ Těrlicko, exactly hourly (Šumbark :01, Těrlicko :37), two buses. The automatic fit had folded the Podlesí shuttle and the evening Hradiště trips into it.",
+     "legs": [
+      {
+       "fr": "Šumbark, točna Petřvaldská",
+       "to": "Těrlicko, obecní úřad",
+       "src": "417 14:01, 15:01, 16:01"
+      },
+      {
+       "fr": "Těrlicko, obecní úřad",
+       "to": "Šumbark, točna Petřvaldská",
+       "src": "417 13:37, 14:37, 15:37, 16:37"
+      }
+     ]
+    },
+    {
+     "name": "417B",
+     "every": 60,
+     "window": [
+      1020,
+      1140
+     ],
+     "why": "From 17:00 the 417 buses run Šumbark → Těrlicko, Hradiště → Podlesí, the only service to Hradiště (U Stonávky, u Káňů, Zelmer).",
+     "legs": [
+      {
+       "fr": "Šumbark, točna Petřvaldská",
+       "to": "Těrlicko, Hradiště, U Stonávky",
+       "src": "417 17:03, 18:03"
+      },
+      {
+       "fr": "Těrlicko, Hradiště, U Stonávky",
+       "to": "Podlesí, autobusové nádraží",
+       "src": "417 17:43, 18:43"
+      },
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Šumbark, točna Petřvaldská",
+       "untimed": true,
+       "rt_from": [
+        "415",
+        "Podlesí, autobusové nádraží",
+        "Šumbark, točna Petřvaldská"
+       ],
+       "note": "no 417 trip back: the real bus goes on as another line; running time of 415"
+      }
+     ]
+    },
+    {
+     "name": "417C",
+     "every": 60,
+     "window": [
+      870,
+      975
+     ],
+     "why": "A third 417 bus shuttles Podlesí (Těšínská) :50 → Těrlicko, obecní úřad, back :00, at 14:50 and 15:50 (about nine trips a day in all).",
+     "legs": [
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Těrlicko, obecní úřad",
+       "src": "417 14:50, 15:50 (from Podlesí, Těšínská)"
+      },
+      {
+       "fr": "Těrlicko, obecní úřad",
+       "to": "Podlesí, autobusové nádraží",
+       "src": "417 15:00, 16:00"
+      }
+     ]
+    }
+   ]
+  },
+  "418": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "418",
+     "every": 240,
+     "window": [
+      780,
+      1020
+     ],
+     "fitwin": [
+      300,
+      1380
+     ],
+     "why": "One bus from Město, železniční stanice: to Podlesí 13:30 and back 14:18, to Šenov 15:15 and back 15:45. Bent onto a circuit every 240 (no daily lines, owner): Podlesí at 9:30, 13:30, 17:30 …, Šenov at 11:15, 15:15, 19:15 …, 1 bus. It is the only service to Město, Na Prostředňáku, Formanská and Na Fojtství and to the Šenov stops. Off the pattern: the 12:45 and 18:10 Šenov trips and the 16:50 trip to Bludovice (other lines serve Bludovice).",
+     "legs": [
+      {
+       "fr": "Město, železniční stanice",
+       "to": "Podlesí, autobusové nádraží",
+       "at": [
+        90
+       ],
+       "src": "418 7:15, 10:15, 13:30"
+      },
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Město, železniční stanice",
+       "at": [
+        138
+       ],
+       "src": "418 5:23, 11:38, 14:18"
+      },
+      {
+       "fr": "Město, železniční stanice",
+       "to": "Šenov, bytovky",
+       "at": [
+        195
+       ],
+       "src": "418 12:45, 15:15, 18:10"
+      },
+      {
+       "fr": "Šenov, bytovky",
+       "to": "Město, železniční stanice",
+       "at": [
+        225
+       ],
+       "src": "418 6:47, 8:10, 13:12, 15:45"
+      }
+     ]
+    }
+   ]
+  },
+  "402": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "402 + 404",
+     "every": 30,
+     "window": [
+      840,
+      1140
+     ],
+     "fitwin": [
+      780,
+      1140
+     ],
+     "why": "Every 402 bus runs on as 404 at Šumbark, točna Lidická and back: 404 from Podlesí arrives at :22 / :52 and leaves as 402 to Albrechtice at :23 / :53; 402 from Albrechtice arrives at :15 / :45 and leaves at once as 404 to Podlesí. One Simutrans line, timed at Podlesí and Albrechtice; Lidická gets no time (the bus runs straight on; in reality it waits 0-1 min).",
+     "legs": [
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Šumbark, točna Lidická",
+       "lines": [
+        "404"
+       ],
+       "at": [
+        27
+       ],
+       "src": "404 Podlesí :27 / :57"
+      },
+      {
+       "fr": "Šumbark, točna Lidická",
+       "to": "Albrechtice, železniční stanice",
+       "lines": [
+        "402"
+       ],
+       "untimed": true,
+       "rt_from": [
+        "402",
+        "Šumbark, točna Lidická",
+        "Albrechtice, železniční stanice"
+       ],
+       "note": "through: the 404 bus leaves as 402 at :23 / :53, 1 min after it arrives"
+      },
+      {
+       "fr": "Albrechtice, železniční stanice",
+       "to": "Šumbark, točna Lidická",
+       "lines": [
+        "402"
+       ],
+       "at": [
+        7
+       ],
+       "src": "402 Albrechtice :07 / :37"
+      },
+      {
+       "fr": "Šumbark, točna Lidická",
+       "to": "Podlesí, autobusové nádraží",
+       "lines": [
+        "404"
+       ],
+       "untimed": true,
+       "rt_from": [
+        "404",
+        "Šumbark, točna Lidická",
+        "Podlesí, autobusové nádraží"
+       ],
+       "note": "through: the 402 bus leaves as 404 at :15 / :45, the minute it arrives"
+      }
+     ]
+    },
+    {
+     "name": "402B",
+     "every": 480,
+     "window": [
+      600,
+      900
+     ],
+     "why": "Stonava, sídliště Nový svět is served only by 402. At midday the Šumbark :23 departure goes to Stonava instead of Albrechtice. Bent onto every 480 (no daily lines, owner): Šumbark 12:23 (also 4:23, 20:23, clear of the afternoon peak), back from Stonava 13:05 (5:05, 21:05). Real Stonava trips also run at 5:25–8:20, 11:23 and 12:53 (off the pattern).",
+     "legs": [
+      {
+       "fr": "Šumbark, točna Lidická",
+       "to": "Stonava, sídliště Nový svět",
+       "at": [
+        263
+       ],
+       "src": "402 to Stonava 5:25, 6:25, 6:50, 8:20, 11:23, 12:23, 12:53"
+      },
+      {
+       "fr": "Stonava, sídliště Nový svět",
+       "to": "Šumbark, točna Lidická",
+       "at": [
+        305
+       ],
+       "src": "402 from Stonava 6:05, 9:05, 12:05, 13:05, 13:35"
+      }
+     ],
+     "fitwin": [
+      300,
+      1380
+     ]
+    }
+   ]
+  },
+  "411": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "411",
+     "every": 480,
+     "window": [
+      840,
+      1080
+     ],
+     "why": "One bus, back to back: Podlesí (Těšínská) 14:09, 15:05 and 16:50 → Horní Bludovice, Adámek, back 14:38, 15:33 and 17:21 (then 18:25 to Lapačka as 411B, and 19:50 / 20:21). Method check, 25 Oct 2026: the hand-set hourly pattern (Podlesí :05 / Adámek :33) had 4 slots in 14:00-18:00 and only 15:05 / 15:33 on the real trips (14:09 and 14:38 4-5 min off, nothing at 16:05 / 16:33, 16:50 and 17:21 12-15 min off), so it failed the Step 4 test; no hourly or 2-hourly pattern passes. Every 480 with the three afternoon trips each way is exact (the 290 precedent: an exact multi-slot row on a long interval), 1 bus as before; it repeats at 6:09 / 7:05 / 8:50 (real 6:05) and 22:09-1:21. The simpler option, hourly at :05 / :33 (1 bus), is the owner's choice.",
+     "legs": [
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Horní Bludovice, Adámek",
+       "at": [
+        369,
+        425,
+        50
+       ],
+       "src": "411 14:09, 15:05, 16:50 (from Podlesí, Těšínská)"
+      },
+      {
+       "fr": "Horní Bludovice, Adámek",
+       "to": "Podlesí, autobusové nádraží",
+       "at": [
+        398,
+        453,
+        81
+       ],
+       "src": "411 14:38, 15:33, 17:21"
+      }
+     ]
+    },
+    {
+     "name": "411B",
+     "every": 480,
+     "why": "The evening trip to Šenov, Lapačka is the only service to Šenov, křižovatka k Dolní Datyni. Bent onto every 480 (no daily lines, owner): Podlesí 18:25 (also 2:25, 10:25), back 19:05.",
+     "legs": [
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Šenov, Lapačka",
+       "at": [
+        145
+       ],
+       "src": "411 18:25 (from Podlesí, Těšínská)"
+      },
+      {
+       "fr": "Šenov, Lapačka",
+       "to": "Podlesí, autobusové nádraží",
+       "at": [
+        185
+       ],
+       "src": "411 19:05"
+      }
+     ],
+     "window": [
+      1080,
+      1200
+     ],
+     "fitwin": [
+      300,
+      1380
+     ]
+    }
+   ]
+  },
+  "515": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "515",
+     "every": 480,
+     "window": [
+      700,
+      900
+     ],
+     "fitwin": [
+      300,
+      1380
+     ],
+     "why": "A mine shift line, the only service to Důl Darkov and Doly, zastávka ČSA. One trip there a day (Fryštát 5:11) and one back in the afternoon (Důl Darkov 14:10); every 480 at both: Fryštát 5:11 (also 13:11 and 21:11, no real trip), Důl Darkov 14:10 (also 6:10, real 6:05 to Staré Město, Nové pole; and 22:10).",
+     "legs": [
+      {
+       "fr": "Fryštát, autobusové nádraží",
+       "to": "Důl Darkov",
+       "at": [
+        311
+       ],
+       "src": "515 5:11 (the only trip to Důl Darkov)"
+      },
+      {
+       "fr": "Důl Darkov",
+       "to": "Fryštát, autobusové nádraží",
+       "at": [
+        370
+       ],
+       "src": "515 14:10 (6:05 goes to Staré Město, Nové pole)"
+      }
+     ]
+    },
+    {
+     "name": "515B",
+     "every": 480,
+     "window": [
+      700,
+      960
+     ],
+     "fitwin": [
+      300,
+      1380
+     ],
+     "why": "The shift trips between Staré Město, Nové pole and Ráj, nemocnice, exactly every 480 both ways: from Nové Město, obchodní dům 5:05, 13:05, 21:05 (Ráj, nemocnice :09) to Staré Město, Nové pole, and back 6:15, 14:15, 22:15. The only service to Staré Město, u mostu and Hranice, Jäkl. 1 bus. The 14:45 extra is off the pattern.",
+     "legs": [
+      {
+       "fr": "Staré Město, Nové pole",
+       "to": "Ráj, nemocnice",
+       "at": [
+        375
+       ],
+       "src": "515 6:15, 14:15, 22:15 (and 14:45)"
+      },
+      {
+       "fr": "Ráj, nemocnice",
+       "to": "Staré Město, Nové pole",
+       "core": true,
+       "at": [
+        309
+       ],
+       "stops_from": [
+        [
+         "515",
+         "13:05"
+        ]
+       ],
+       "stops_cut": [
+        "Ráj, nemocnice",
+        "Staré Město, Nové pole"
+       ],
+       "src": "515 from Nové Město, obchodní dům 5:05, 13:05, 21:05, at Ráj, nemocnice :09"
+      }
+     ]
+    }
+   ]
+  },
+  "514": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "514",
+     "every": 120,
+     "window": [
+      900,
+      1140
+     ],
+     "fitwin": [
+      480,
+      1200
+     ],
+     "why": "514 Fryštát -> Staré Město (:10, 12 min) and the way back, which alternates by the hour as the real buses do: in odd hours round the 520 loop (Staré Město :30 -> Fryštát -> Ráj, Na kopci -> Mizerov -> Hranice -> Fryštát, 60 min), in even hours straight back as 513 (:30, 10 min). One circuit, every 120 per entry, 2 buses.",
+     "legs": [
+      {
+       "fr": "Fryštát, autobusové nádraží",
+       "to": "Staré Město, konečná",
+       "lines": [
+        "514"
+       ],
+       "at": [
+        70
+       ],
+       "src": "514 Fryštát -> Staré Město 15:10, 17:10, 19:10 (odd hours)"
+      },
+      {
+       "fr": "Staré Město, konečná",
+       "to": "Fryštát, autobusové nádraží",
+       "lines": [
+        "520"
+       ],
+       "at": [
+        90
+       ],
+       "src": "520 Staré Město 15:30, 17:30, 19:30 (9:30, 10:30, 11:30 in the morning)"
+      },
+      {
+       "fr": "Fryštát, autobusové nádraží",
+       "to": "Staré Město, konečná",
+       "lines": [
+        "514"
+       ],
+       "at": [
+        10
+       ],
+       "src": "514 Fryštát -> Staré Město 14:10?, 16:10, 18:10 (even hours)"
+      },
+      {
+       "fr": "Staré Město, konečná",
+       "to": "Fryštát, autobusové nádraží",
+       "lines": [
+        "513"
+       ],
+       "at": [
+        30
+       ],
+       "src": "513 Staré Město 16:30, 18:30"
+      }
+     ]
+    },
+    {
+     "name": "514 Ráj",
+     "every": 60,
+     "window": [
+      900,
+      1140
+     ],
+     "fitwin": [
+      480,
+      1260
+     ],
+     "why": "514 Fryštát -> Ráj, státní hranice and back, exactly hourly all day (Fryštát :10, Ráj :30), 1 bus.",
+     "legs": [
+      {
+       "fr": "Fryštát, autobusové nádraží",
+       "to": "Ráj, státní hranice",
+       "lines": [
+        "514"
+       ],
+       "at": [
+        10
+       ],
+       "src": "514 Fryštát :10 (8:10 … 20:10)"
+      },
+      {
+       "fr": "Ráj, státní hranice",
+       "to": "Fryštát, autobusové nádraží",
+       "lines": [
+        "514"
+       ],
+       "at": [
+        30
+       ],
+       "src": "514 Ráj :30 (8:30 … 20:30)"
+      }
+     ]
+    }
+   ]
+  },
+  "520": {
+   "mode": "carried",
+   "by": "514",
+   "why": "520's afternoon loop from Staré Město (:30 in odd hours) is the way back of the 514 buses (Simutrans line 514). Its other trips (14:45 and 18:12 from Staré Město, 16:42 from Fryštát, the Nové pole trips) run over the same stops and are off the pattern."
+  },
+  "401": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "401 + 405 + 406",
+     "every": 60,
+     "window": [
+      840,
+      1140
+     ],
+     "fitwin": [
+      780,
+      1140
+     ],
+     "why": "The buses of 401, 405 and 406 are one circulation: a bus comes from Podlesí to Pašůvka as 406 and leaves as 401 to Šumbark; there it runs either the 401 shuttle to Prostřední Suchá and back, or the 405 round to Podlesí, lesopark and back, and then goes as 401 to Prostřední Suchá and on as 406 to Podlesí. The two Podlesí departures an hour (:12, :42) are the two halves of the round. One Simutrans line every 60, 7 buses (the three lines apart needed 9).",
+     "legs": [
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Horní Suchá, Pašůvka",
+       "lines": [
+        "406"
+       ],
+       "at": [
+        12
+       ],
+       "src": "406 Podlesí :12 (13:12 … 17:12)"
+      },
+      {
+       "fr": "Horní Suchá, Pašůvka",
+       "to": "Šumbark, točna 2. etapa",
+       "lines": [
+        "401"
+       ],
+       "at": [
+        41
+       ],
+       "src": "401 Pašůvka :41 (13:41 … 16:41)"
+      },
+      {
+       "fr": "Šumbark, točna 2. etapa",
+       "to": "Prostřední Suchá, železniční stanice",
+       "lines": [
+        "401"
+       ],
+       "at": [
+        14
+       ],
+       "src": "401 Šumbark :14, the shuttle (13:14 … 17:14)"
+      },
+      {
+       "fr": "Prostřední Suchá, železniční stanice",
+       "to": "Šumbark, točna 2. etapa",
+       "lines": [
+        "401"
+       ],
+       "at": [
+        58
+       ],
+       "src": "401 Prostřední Suchá :58 (13:58 … 16:58)"
+      },
+      {
+       "fr": "Šumbark, točna 2. etapa",
+       "to": "Prostřední Suchá, železniční stanice",
+       "lines": [
+        "401"
+       ],
+       "at": [
+        29
+       ],
+       "src": "401 Šumbark :29 (13:29 … 17:29), on at :58 as 406"
+      },
+      {
+       "fr": "Prostřední Suchá, železniční stanice",
+       "to": "Podlesí, autobusové nádraží",
+       "lines": [
+        "406"
+       ],
+       "at": [
+        58
+       ],
+       "src": "406 Prostřední Suchá :58 (12:58 … 17:58)"
+      },
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Horní Suchá, Pašůvka",
+       "lines": [
+        "406"
+       ],
+       "at": [
+        42
+       ],
+       "src": "406 Podlesí :42 (12:42 … 17:42)"
+      },
+      {
+       "fr": "Horní Suchá, Pašůvka",
+       "to": "Šumbark, točna 2. etapa",
+       "lines": [
+        "401"
+       ],
+       "at": [
+        11
+       ],
+       "src": "401 Pašůvka :11 (13:11 … 18:10)"
+      },
+      {
+       "fr": "Šumbark, točna 2. etapa",
+       "to": "Podlesí, lesopark",
+       "lines": [
+        "405"
+       ],
+       "at": [
+        44
+       ],
+       "src": "405 Šumbark :44 (12:44 … 17:44)"
+      },
+      {
+       "fr": "Podlesí, lesopark",
+       "to": "Šumbark, točna 2. etapa",
+       "lines": [
+        "405"
+       ],
+       "at": [
+        22
+       ],
+       "src": "405 Podlesí, lesopark :22 (12:22 … 18:24; 14:18 and 17:24 are off by 4 and 2)"
+      },
+      {
+       "fr": "Šumbark, točna 2. etapa",
+       "to": "Prostřední Suchá, železniční stanice",
+       "lines": [
+        "401"
+       ],
+       "at": [
+        59
+       ],
+       "src": "401 Šumbark :59 (12:59 … 16:59), on at :28 as 406"
+      },
+      {
+       "fr": "Prostřední Suchá, železniční stanice",
+       "to": "Podlesí, autobusové nádraží",
+       "lines": [
+        "406"
+       ],
+       "at": [
+        28
+       ],
+       "src": "406 Prostřední Suchá :28 (12:28 … 18:28)"
+      }
+     ]
+    }
+   ]
+  },
+  "406": {
+   "mode": "carried",
+   "by": "401",
+   "why": "406 is the Podlesí half of the 401 + 405 + 406 circulation (see 401): its buses go on as 401 at Pašůvka and come from 401 at Prostřední Suchá, železniční stanice."
+  },
+  "409": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "409",
+     "every": 60,
+     "window": [
+      960,
+      1170
+     ],
+     "why": "An evening line: exactly hourly from 16:46 (Podlesí :46, Šumbark :52), two buses alternating. The automatic fit had every 120, up to 30 min off.",
+     "legs": [
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Šumbark, točna Petřvaldská",
+       "src": "409 16:46, 17:46, 18:46"
+      },
+      {
+       "fr": "Šumbark, točna Petřvaldská",
+       "to": "Podlesí, autobusové nádraží",
+       "src": "409 17:52, 18:52"
+      }
+     ]
+    }
+   ]
+  },
+  "420": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "420",
+     "every": 160,
+     "window": [
+      720,
+      1020
+     ],
+     "fitwin": [
+      300,
+      1380
+     ],
+     "why": "Separate trips a few times a day to Těrlicko, Zelené Město U Goduly (its only service): 12:30 and 15:10, exactly 160 min apart, back 13:03 and 15:38 (155 apart), so the way back is set at 13:01 / 15:41, within 2 and 3 min of both (method check, 25 Oct 2026: at 13:03 / 15:43 the 15:38 trip was 5 min off and the row failed the Step 4 test). Bent onto every 160 (no daily lines, owner; 160 divides 1440): also 7:10, 9:50, 17:50, 20:30. The 17:30 / 18:00 trips to Těrlicko, obecní úřad run over 417's stops.",
+     "legs": [
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Těrlicko, Zelené Město U Goduly",
+       "at": [
+        110
+       ],
+       "src": "420 6:35, 12:30, 15:10 (from Podlesí, Těšínská)"
+      },
+      {
+       "fr": "Těrlicko, Zelené Město U Goduly",
+       "to": "Podlesí, autobusové nádraží",
+       "at": [
+        141
+       ],
+       "src": "420 13:03, 15:38"
+      }
+     ]
+    }
+   ]
+  },
+  "419": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "419",
+     "every": 160,
+     "window": [
+      900,
+      1140
+     ],
+     "why": "One bus shuttling Šumbark, točna 2. etapa ⇄ Město, obchodní dům about hourly but irregularly (Šumbark 13:15, 14:10, 15:30, 16:20, 18:07, 19:00; obchodní dům 13:50, 14:50, 15:50, 17:00, 18:30). Method check, 25 Oct 2026: the automatic fit, every 60 at :25 / :55, had none of the line's real departures within 3 min all day (every one 5-25 min off) and failed the Step 4 test. Every 160 with two slots each way is the real afternoon: Šumbark 15:30 and 16:20, obchodní dům 15:50 and 17:00, repeating at 18:10 / 19:00 and 18:30 (real 18:07, 19:00, 18:30), 1 bus as before. The simpler option, every 60 at :25 / :55 (up to 5 min off in 15:30-17:30, 1 bus), is the owner's choice.",
+     "legs": [
+      {
+       "fr": "Šumbark, točna 2. etapa",
+       "to": "Město, obchodní dům",
+       "at": [
+        20,
+        130
+       ],
+       "src": "419 15:30, 16:20, 18:07, 19:00"
+      },
+      {
+       "fr": "Město, obchodní dům",
+       "to": "Šumbark, točna 2. etapa",
+       "at": [
+        60,
+        150
+       ],
+       "src": "419 15:50, 17:00, 18:30"
+      }
+     ]
+    }
+   ]
+  },
+  "513": {
+   "mode": "carried",
+   "by": "514",
+   "why": "513's Staré Město -> Fryštát trips (16:30, 18:30) are the even-hour way back of the 514 buses (Simutrans line 514). Its Fryštát <-> Ráj, Na kopci trips (13:48, 14:58; 14:10, 15:30) run over the stops of 514 and the Karviná loops: listed, no line of their own."
+  },
+  "405": {
+   "mode": "carried",
+   "by": "401",
+   "why": "405 is the Podlesí, lesopark round of the 401 + 405 + 406 circulation (see 401): its buses come from 401 at Šumbark, točna 2. etapa and go on as 401."
+  },
+  "516": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "516",
+     "every": 60,
+     "window": [
+      900,
+      1080
+     ],
+     "fitwin": [
+      300,
+      1380
+     ],
+     "why": "Circular from Fryštát, hourly at :40 from 7:40 to 15:40 (12:40 and 13:40 take 35 min); after that 17:10 and 18:10.",
+     "legs": [
+      {
+       "fr": "Fryštát, autobusové nádraží",
+       "to": "Fryštát, autobusové nádraží",
+       "src": "516 7:40 … 15:40 every hour, then 17:10, 18:10"
+      }
+     ]
+    }
+   ]
+  },
+  "517": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "517",
+     "every": 60,
+     "window": [
+      900,
+      1080
+     ],
+     "fitwin": [
+      300,
+      1380
+     ],
+     "why": "One bus to Darkov, lázně and back, exactly hourly 8:08-16:08 (Fryštát :08) and 8:29-16:29 (Darkov :29); 17:15, 18:25 and 17:36, 19:11 are off the pattern.",
+     "legs": [
+      {
+       "fr": "Fryštát, autobusové nádraží",
+       "to": "Darkov, lázně",
+       "src": "517 Fryštát :08 (8:08 … 16:08)"
+      },
+      {
+       "fr": "Darkov, lázně",
+       "to": "Fryštát, autobusové nádraží",
+       "src": "517 Darkov :29 (8:29 … 16:29)"
+      }
+     ]
+    }
+   ]
+  },
+  "412": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "412 + 404",
+     "every": 30,
+     "window": [
+      840,
+      1140
+     ],
+     "fitwin": [
+      780,
+      1140
+     ],
+     "why": "412 from Podlesí reaches Šumbark, točna Lidická at :00 / :30 and the bus leaves at once as 404 back to Podlesí (the direct road). Timed at Podlesí only.",
+     "legs": [
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Šumbark, točna Lidická",
+       "lines": [
+        "412"
+       ],
+       "at": [
+        1
+       ],
+       "src": "412 Podlesí :01 / :31"
+      },
+      {
+       "fr": "Šumbark, točna Lidická",
+       "to": "Podlesí, autobusové nádraží",
+       "lines": [
+        "404"
+       ],
+       "untimed": true,
+       "rt_from": [
+        "404",
+        "Šumbark, točna Lidická",
+        "Podlesí, autobusové nádraží"
+       ],
+       "note": "through: the 412 bus leaves as 404 at :00 / :30, the minute it arrives"
+      }
+     ]
+    },
+    {
+     "name": "404 + 412",
+     "every": 30,
+     "window": [
+      840,
+      1140
+     ],
+     "fitwin": [
+      780,
+      1140
+     ],
+     "why": "The other 404 trips from Podlesí (:12 / :42) reach Lidická at :37 / :07; the bus waits there and goes back as 412 at :05 / :35 (the long road). Timed at both ends.",
+     "legs": [
+      {
+       "fr": "Podlesí, autobusové nádraží",
+       "to": "Šumbark, točna Lidická",
+       "lines": [
+        "404"
+       ],
+       "at": [
+        12
+       ],
+       "src": "404 Podlesí :12 / :42"
+      },
+      {
+       "fr": "Šumbark, točna Lidická",
+       "to": "Podlesí, autobusové nádraží",
+       "lines": [
+        "412"
+       ],
+       "at": [
+        5
+       ],
+       "src": "412 Lidická :05 / :35"
+      }
+     ]
+    }
+   ]
+  },
+  "404": {
+   "mode": "carried",
+   "by": "402",
+   "why": "Every 404 trip in the afternoon is part of a 402 or 412 bus round (see 402 and 412): 402 + 404 (Albrechtice), 412 + 404 and 404 + 412."
+  },
+  "512": {
+   "mode": "replace",
+   "lines": [
+    {
+     "name": "512",
+     "every": 60,
+     "window": [
+      900,
+      1080
+     ],
+     "fitwin": [
+      300,
+      1380
+     ],
+     "why": "Circular from Fryštát at :10 and :50 all day (7:50-13:10); in the afternoon 13:30, 13:50, 14:50, 15:50, 16:10, 16:50, 17:25. The typed :10 / :50 have no real bus at 15:10 and 17:10 (17:25 is 15 min later): approximate, as on 20 Oct the slots were exact.",
+     "legs": [
+      {
+       "fr": "Fryštát, autobusové nádraží",
+       "to": "Fryštát, autobusové nádraží",
+       "at": [
+        10,
+        50
+       ],
+       "src": "512 :10 / :50"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "odis_types": {
+  "SOR CNG 12": "SOR_CNG_12",
+  "SOR CNG 10,5": "SOR_CNG_10_5",
+  "Iveco Crossway LE CITY 12M NP": "Crossway_LE_City_12M",
+  "Iveco Crossway LE CITY 12M": "Crossway_LE_City_12M",
+  "Iveco Crossway LE LINE 12M NP": "Crossway_LE_Line_12M_NP",
+  "Scania Citywide LE 12M CNG": "Citywide_LE_12M_CNG",
+  "Scania Citywide Suburban LE 15M CNG": "Citywide_Suburban_LE_15M_CNG",
+  "Scania Citywide LE 15M CNG": "Citywide_LE_15M_CNG",
+  "Scania Citywide LE 13,7M CNG": "Citywide_LE_13_7M_CNG",
+  "Dekstra LE 37 L CNG": "Dekstra_LE_37_CNG",
+  "Iveco Urbanway 10,5M CNG": "Urbanway_10_5M_CNG",
+  "SOR ICNG 12,3": "SOR_ICNG_12_3",
+  "ROŠERO - P First FCLLI CNG": "Rosero_First_CNG"
+ },
+ "odis_paint_rules": [
+  [
+   "schéma ODIS",
+   "odiscervenocerna"
+  ],
+  [
+   "3ČSAD, bílo-zelená",
+   "3csadbilozelena"
+  ],
+  [
+   "bílá & logo dopravy Moravskoslezského kraje",
+   "bilazelenykruh|Hlučínsko:bilacervenykruh"
+  ],
+  [
+   "bílá",
+   "bila"
+  ]
+ ],
+ "review": "Owner, 20 Oct 2026: \"Is the lines the best schedule that fits my intent (not necessarily the scripts)? Or can you do a version that fits better\". Each line was checked by hand against its real afternoon timetable; where the automatic fit was approximate for an artefact (merged variant minutes, a sparse-window rule) the line is hand-set in line_overrides.",
+ "core_points_rule": "Owner, 20 Oct 2026: \"Look at how I did in the save game Ex4 - there is also a very irregular service, but I defined it in core points, created a repeating interval and it suddenly made sense. 501 mostly goes to Dětmarovice, žel.st. some elsewhere.\" Ex4 in the save: one line per destination (Ex4/1 every 240, Ex4/2 and Ex4/3 every 480), timetabled only at core points (termini, Bohumín, Břeclav). Here: a line's trips are read at its core points over the whole day, the repeating interval is found there, and destination variants get their own Simutrans line on a longer interval, offset so they don't run together.",
+ "max_interval_rule": "Owner, 20 Oct 2026: \"Now I don't like 1440 lines - in game that is not found. 8 hrs should be the very maximal interval (still not preferred). If the only way to model 1440 is 1440 reconsider - we can bend the reality a bit.\" No daily timetables; the longest interval is 480, shorter where the real trips repeat; sparse trips are bent onto a repeating slot or folded into a line they belong to.",
+ "timetable_day": "2026-12-15",
+ "regular_not_diversion": {
+  "876420": "the 420 diversion version runs 13-21 Dec only (short): the regular route; its afternoon trips are the same on both versions"
+ },
+ "pak_request": "states/pak_request_2026-12-15.md"
+}

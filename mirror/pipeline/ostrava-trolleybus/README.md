@@ -80,3 +80,22 @@ JDF reader and version rule, `blocks`, `cycle_need`, `runfit`, `loop_shift`, `pl
 - **Needs come from the suggested pattern (user rule, 20 Oct 2026, all lines):** `pattern_need` in `ostrava/scripts/lib.py` follows a vehicle round the sheet's own schedule slots (real running times, at least the terminus layover) and counts the slots of one round. 05_schedule therefore runs before 04_roster. Lines without a timed pattern at both ends keep the timetable sizing. The variant extra (buses of unmodelled variants) is dropped.
   Trolleybus, 20 Oct 2026: every branch's timetable need already equals its pattern need (46), so nothing changed. The trolleybus 04 still sizes by cycle_need_peak; switch it to pattern_need if its schedules change.
 - **Pak objects, 20 Oct 2026 (pak main 2cdf3f3):** 27Tr Solaris uses the paint to pick the livery (3805–3810 blue-yellow `dpomodrozluta`, 3811–3812 turquoise). The fourth-generation 3813–3818 use `27TrSolaris_partial` (Urbino IV body; engine_type electric, no battery; '27Tr (2024)' in game). The 27Tr rear section is length 6, per the dat.
+
+## 15 Dec 2026 state (per-kraj page "Ostrava: trams, trolleybuses")
+
+`states/2026-12-15.json` + `python3 -I scripts/run_state.py 2026-12-15` (overlay applied in-process) write `data/derived/2026-12-15/` with the state's own page
+`Ostrava trolleybuses 15 Dec.html`, from which the per-kraj page draws its cards and tables. The published sheet in the root (`Ostrava Trolleybus Vypravenost.html`) is not touched;
+`python3 -I scripts/run.py` still rebuilds the 29 Sep sheet. The state reads the 15 Dec timetable (`timetable_day`) while the roster stays the live day of 29 Sep, keeps the
+published row order (`row_order_from`: the new export lists 102, 105 and 108 the other way round) and corrects the intro sentence. `entry_kind` (`../ostrava/scripts/state_steps.py`):
+105 at Karolina U lávky is an Only load entry after the loop in the game and takes the real minute, Offset 14 (22 Dec 2026).
+- Timetable: versions 13 Dec 2026 – 3 Jul 2027 (CIS JŘ export of 11 Dec). Every trip 13:00–19:00 is the same as on 29 Sep; changes are in the
+  evening and early morning only (105 hourly after about 19:20 instead of every 20; depot runs of 102, 103, 104, 108, 109 moved). schedule.json (but 105's entry),
+  lines.json and roster.json identical; every card but 105 unchanged.
+- On the per-kraj page all nine lines stay as on this sheet and in the game (coordinator, 22 Dec 2026). 108 ⇄ 109 change at Hulváky and 103 ⇄ 105 at Koblov
+  in the peak, and by the typed times one line of both would need one trolleybus fewer (9, 5), but the real ones stand 20-30 min at Hlavní nádraží and Karolina U lávky and
+  10 and 6 run (29 Sep and 22 Dec), as many as apart, so they are not joined; the cards name the turn. What the game has different is found by `../kraj/ostrava_koleje_game.py` and listed on the page (In the game).
+- Live feed of Tue 22 Dec 2026 from 16:47: `data/raw/2026-12-22/live/`; read it with `../kraj/ostrava_koleje_turns.py 2026-12-22`.
+- SOR TNB 12 (3912) has its own pak object since the sheet was made (`VZ-DPOstrava-SOR_TNB_12-bilamodrastrecha-SOR_TNB_12`, length 8) and the game uses it. `config.pak`
+  still says "nearest: Trollino 12", because changing it would change the built card 103; the per-kraj page's pak table names the new object.
+- Stops of one minute: since 22 Dec 2026 the shared reader (`../ostrava/scripts/lib.py` `jdf_trips`) puts them in route order. 02_timetable asks for the old order
+  (`file_order=True`), so both states rebuild as published (checked 22 Dec 2026); the per-kraj page's stop lists are in route order by themselves.

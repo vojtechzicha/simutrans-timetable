@@ -1,0 +1,185 @@
+# Simplify check, opavsko
+
+1. LIMIT: 3 every-480 Simutrans lines over the limit (before: 0)
+   249 249 + 260 školní: 7 rows, 3 line number(s)
+   250 250 + 260 + 249: 7 rows, 3 line number(s)
+   259 259: 9 rows, 1 line number(s)
+2. SWITCH: 16 Simutrans lines change number; each must be a through join
+   234 234 + 261: 234 / 261
+   236 236 + 237: 236 / 237
+   238 238 + 235: 235 / 238
+   240 240 + 233: 233 / 240
+   240 245 + 240 + 233: 233 / 240 / 245
+   245 245 + 262: 245 / 262
+   247 247 + 233: 233 / 247
+   247 247 + 267: 247 / 267
+   248 248 + 249 Stěbořice: 248 / 249
+   249 249 + 260 školní: 249 / 250 / 260
+   250 250 + 260 + 249: 249 / 250 / 260
+   252 252 + 255: 252 / 255
+   252 252 + 255 Třebom: 252 / 255
+   257 257 + 285 + 270: 257 / 270 / 285
+   260 260 + 920: 260 / 920
+   281 281 + 254: 254 / 281
+
+3-4. TRIPS and RATE of the public lines that changed (42): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   232      real   4 |   2 →   3 |   4 |   2 →   4 |   2 →   4
+   233      real  10 |   2 →   8 |   8 |   2 →   8 |   8 →   8
+   234      real   5 |   2 →   5 |   5 |   2 →   5 |   5 →   8
+   235      real   7 |   1 →   2 |   5 |   2 →   5 |   6 →   6
+   236      real  20 |   8 →  12 |  14 |  11 →  14 |  18 →  23
+   237      real  10 |   4 →   9 |   9 |   5 →   9 |  16 →  11
+   238      real  13 |   5 →   2 |   4 |   7 →   4 |  15 →  13
+   240      real  14 |   4 →   5 |   5 |   6 →   5 |  16 →  14
+   241      real  14 |   6 →   8 |   9 |   8 →   9 |  18 →  16
+   242      real  11 |   5 →   4 |   7 |   8 →   7 |  16 →  16
+   243      real   3 |   2 →   3 |   3 |   2 →   3 |   2 →   4
+   244      real   1 |   1 →   1 |   1 |   1 →   1 |   1 →   2
+   245      real   9 |   7 →   9 |   9 |   7 →   9 |  14 →   9
+   246      real  19 |   4 →  10 |  14 |   5 →  13 |  16 →  20
+   247      real   8 |   2 →   7 |   8 |   2 →   8 |   2 →   8
+   248      real  13 |   6 →   8 |  10 |   8 →  10 |  16 →  18
+   249      real  15 |   4 →   7 |   9 |   4 →   9 |  10 →  13
+   250      real   9 |   5 →   7 |   7 |   5 →   7 |   6 →   7
+   251      real  12 |   9 →  10 |  11 |  11 →  11 |  16 →  16
+   252      real  16 |   6 →   4 |  12 |  10 →  12 |  16 →  16
+   253      real  20 |  11 →  15 |  18 |  14 →  18 |  24 →  24
+   254      real  13 |   3 →   6 |  10 |   4 →  10 |  10 →  17
+   255      real   8 |   4 →   1 |   1 |   4 →   1 |   8 →   5   THIN
+   257      real   6 |   2 →   6 |   6 |   2 →   6 |   2 →   7
+   259      real   9 |   1 →   6 |   6 |   1 →   6 |   1 →   6
+   260      real  15 |   4 →   5 |   7 |   5 →   7 |   6 →  15
+   261      real  11 |   4 →   2 |   4 |   6 →   4 |   8 →  14
+   262      real  16 |   7 →   7 |   8 |  10 →   8 |  18 →  16
+   263      real  12 |   2 →   4 |   4 |   3 →   4 |   8 →  12
+   264      real   7 |   2 →   7 |   7 |   2 →   7 |   8 →   8
+   267      real   2 |   1 →   2 |   2 |   1 →   2 |   2 →   2
+   270      real  10 |   4 →   4 |   5 |   4 →   5 |  12 →  10
+   281      real  22 |   6 →   9 |  15 |   7 →  11 |  16 →  25
+   282      real  15 |   6 →   7 |   8 |   9 →   8 |   8 →  17
+   284      real   6 |   2 →   6 |   6 |   2 →   6 |   8 →  10
+   285      real  15 |   8 →   9 |  11 |  10 →  11 |  16 →  17
+   290      real  24 |  11 →  13 |  18 |  18 →  18 |  32 →  32
+   292      real  23 |   5 →  13 |  16 |   7 →  15 |  12 →  24
+   293      real   9 |   5 →   3 |   4 |   5 →   4 |  12 →  10
+   555      real  27 |  18 →   0 |   0 |  24 →   0 |  32 →   0   THIN
+   678      real  15 |   2 →   5 |   9 |   5 →   8 |   7 →  16
+   920      real  20 |  11 →   6 |   9 |  10 →   9 |  18 →  18
+
+LOST trips (had a slot, now none within 10 min or cut short): 83
+   235/23 Odry, Klokočůvek, restaurace 15:25 → Vítkov, autobusová stanice 15:45: nearest slot 25 min off
+   236/21 Vítkov, autobusová stanice 13:35 → Budišov n.Bud., autobusová stanice 13:51: nearest slot 13 min off
+   236/29 Vítkov, autobusová stanice 15:35 → Budišov n.Bud., autobusová stanice 15:51: nearest slot 13 min off
+   236/36 Budišov n.Bud., autobusová stanice 17:30 → Vítkov, autobusová stanice 17:46: nearest slot 20 min off
+   236/40 Budišov n.Bud., autobusová stanice 19:30 → Vítkov, autobusová stanice 19:49: nearest slot 20 min off
+   237/23 Budišov n.Bud., autobusová stanice 16:17 → Dvorce, náměstí 16:33: nearest slot 80 min off
+   238/12 Odry, autobusová stanice 12:20 → Vítkov, autobusová stanice 12:53: nearest slot 17 min off
+   238/13 Vítkov, autobusová stanice 13:50 → Odry, autobusová stanice 14:20: nearest slot 22 min off
+   238/14 Odry, autobusová stanice 14:40 → Vítkov, autobusová stanice 15:12: nearest slot 23 min off
+   238/17 Vítkov, autobusová stanice 15:23 → Odry, autobusová stanice 15:55: nearest slot 27 min off
+   238/18 Odry, autobusová stanice 16:10 → Vítkov, autobusová stanice 16:49: nearest slot 23 min off
+   238/20 Odry, autobusová stanice 17:30 → Vítkov, autobusová stanice 18:04: nearest slot 33 min off
+   240/10 Opava, Bílovecká TQM 14:06 → Vítkov, autobusová stanice 15:07: nearest slot 18 min off
+   240/15 Vítkov, autobusová stanice 14:32 → Opava, Bílovecká TQM 15:30: nearest slot 36 min off
+   241/13 Vítkov, autobusová stanice 14:51 → Opava, Bílovecká TQM 15:47: nearest slot 18 min off
+   241/19 Vítkov, autobusová stanice 18:47 → Opava, Bílovecká TQM 19:42: nearest slot 31 min off
+   242/15 Vítkov, autobusová stanice 14:15 → Opava, Bílovecká TQM 15:06: nearest slot 18 min off
+   242/12 Opava, Bílovecká TQM 14:45 → Vítkov, autobusová stanice 15:21: nearest slot 12 min off
+   242/21 Vítkov, autobusová stanice 16:15 → Opava, Bílovecká TQM 17:06: nearest slot 18 min off
+   246/21 Opava, Bílovecká TQM 13:20 → Jakartovice, Hoř.Kunčice, točna 14:12: its slot stops short of the last stop
+   246/30 Litultovice, točna 15:26 → Opava, Bílovecká TQM 15:49: nearest slot 26 min off
+   249/16 Velké Heraltice, Tábor, střed 13:35 → Velké Heraltice, škola 13:42: no slot
+   249/22 Velké Heraltice, škola 14:05 → Opava, Bílovecká TQM 14:45: nearest slot 15 min off
+   252/36 Kobeřice, autobusová stanice 14:45 → Opava, Bílovecká TQM 15:25: nearest slot 20 min off
+   252/31 Opava, Bílovecká TQM 14:50 → Kobeřice, autobusová stanice 15:37: nearest slot 15 min off
+   253/21 Opava, Bílovecká TQM 12:15 → Kobeřice, autobusová stanice 12:47: nearest slot 15 min off
+   254/11 Opava, Bílovecká TQM 12:08 → Bolatice, Borová, Bělská 12:46: nearest slot 20 min off
+   255/18 Chuchelná, rehabilitační ústav 14:18 → Kobeřice, autobusová stanice 14:42: nearest slot 30 min off
+   255/13 Kobeřice, autobusová stanice 15:09 → Chuchelná, rehabilitační ústav 15:32: no slot
+   255/15 Kobeřice, autobusová stanice 17:09 → Chuchelná, rehabilitační ústav 17:32: no slot
+   255/17 Kobeřice, autobusová stanice 19:09 → Třebom, náměstí 19:30: no slot
+   260/43 Holasovice, Kamenec, střed 14:28 → Svobodné Heřmanice, rozcestí 14:45: nearest slot 14 min off
+   260/42 Horní Benešov, autobusová stanice 16:30 → Velké Heraltice, autobusová stanice 16:52: nearest slot 39 min off
+   261/9 Opava, Bílovecká TQM 14:22 → Nový Jičín, autobusové nádraží 15:41: nearest slot 33 min off
+   261/10 Nový Jičín, autobusové nádraží 14:35 → Opava, Bílovecká TQM 15:47: nearest slot 20 min off
+   261/12 Nový Jičín, autobusové nádraží 16:35 → Opava, Bílovecká TQM 17:47: nearest slot 20 min off
+   261/14 Nový Jičín, autobusové nádraží 18:25 → Opava, Bílovecká TQM 19:43: nearest slot 30 min off
+   262/23 Opava, Bílovecká TQM 12:21 → Bílovec, železniční stanice 13:26: nearest slot 19 min off
+   262/29 Opava, Bílovecká TQM 14:15 → Bílovec, železniční stanice 15:11: nearest slot 25 min off
+   262/28 Branka u Opavy, továrna 14:20 → Opava, Bílovecká TQM 14:40: nearest slot 21 min off
+   262/32 Bílovec, železniční stanice 14:45 → Opava, Bílovecká TQM 15:42: nearest slot 23 min off
+   262/36 Bílovec, železniční stanice 15:45 → Opava, Bílovecká TQM 16:42: nearest slot 23 min off
+   262/40 Bílovec, železniční stanice 18:40 → Opava, Bílovecká TQM 19:37: nearest slot 18 min off
+   263/11 Opava, Bílovecká TQM 15:31 → Pustá Polom, autobusová stanice 16:08: nearest slot 17 min off
+   263/18 Pustá Polom, autobusová stanice 16:12 → Opava, Bílovecká TQM 16:57: nearest slot 36 min off
+   270/59 Opava, Bílovecká TQM 13:42 → Ostrava, Svinov, nádraží 14:51: nearest slot 20 min off
+   282/27 Píšť, kostel 17:55 → Hlučín, autobusové nádraží 18:24: nearest slot 30 min off
+   282/30 Hlučín, autobusové nádraží 19:15 → Píšť, kostel 19:45: nearest slot 17 min off
+   285/55 Štítina, škola 13:03 → Ostrava, Poruba, Dílny DP Ostrava 13:43: nearest slot 13 min off
+   293/20 Bohumín, Nový Bohumín, autobusová stanice 16:22 → Hlučín, autobusové nádraží 17:03: nearest slot 25 min off
+   293/17 Hlučín, autobusové nádraží 17:05 → Bohumín, Nový Bohumín, autobusová stanice 17:43: nearest slot 50 min off
+   555/28 Ostrava, Mor.Ostrava, Náměstí Republiky 12:30 → Bohumín, Starý Bohumín, náměstíSvobody 13:12: no slot
+   555/29 Bohumín, Starý Bohumín, náměstíSvobody 12:30 → Ostrava, Mor.Ostrava, Náměstí Republiky 13:13: no slot
+   555/31 Bohumín, Starý Bohumín, náměstíSvobody 13:08 → Ostrava, Mor.Ostrava, Náměstí Republiky 13:53: no slot
+   555/32 Ostrava, Mor.Ostrava, Náměstí Republiky 13:20 → Bohumín, Starý Bohumín, náměstíSvobody 14:00: no slot
+   555/34 Ostrava, Mor.Ostrava, Náměstí Republiky 14:00 → Bohumín, Starý Bohumín, náměstíSvobody 14:45: no slot
+   555/35 Bohumín, Starý Bohumín, náměstíSvobody 14:03 → Bohumín, Nový Bohumín, autobusová stanice 14:18: no slot
+   555/37 Bohumín, Starý Bohumín, náměstíSvobody 14:28 → Ostrava, Mor.Ostrava, Náměstí Republiky 15:13: no slot
+   555/36 Ostrava, Mor.Ostrava, Náměstí Republiky 14:30 → Bohumín, Starý Bohumín, náměstíSvobody 15:15: no slot
+   555/38 Ostrava, Mor.Ostrava, Náměstí Republiky 14:50 → Bohumín, Starý Bohumín, náměstíSvobody 15:33: no slot
+   555/39 Bohumín, Starý Bohumín, náměstíSvobody 15:00 → Ostrava, Mor.Ostrava, Náměstí Republiky 15:43: no slot
+   555/40 Ostrava, Mor.Ostrava, Náměstí Republiky 15:20 → Bohumín, Starý Bohumín, náměstíSvobody 16:05: no slot
+   555/41 Bohumín, Starý Bohumín, náměstíSvobody 15:28 → Ostrava, Mor.Ostrava, Náměstí Republiky 16:13: no slot
+   555/42 Ostrava, Mor.Ostrava, Náměstí Republiky 15:50 → Bohumín, Starý Bohumín, náměstíSvobody 16:33: no slot
+   555/43 Bohumín, Starý Bohumín, náměstíSvobody 16:00 → Ostrava, Mor.Ostrava, Náměstí Republiky 16:43: no slot
+   555/44 Ostrava, Mor.Ostrava, Náměstí Republiky 16:20 → Bohumín, Starý Bohumín, náměstíSvobody 17:02: no slot
+   555/45 Bohumín, Starý Bohumín, náměstíSvobody 16:28 → Ostrava, Mor.Ostrava, Náměstí Republiky 17:13: no slot
+   555/46 Ostrava, Mor.Ostrava, Náměstí Republiky 16:50 → Bohumín, Starý Bohumín, náměstíSvobody 17:30: no slot
+   555/47 Bohumín, Starý Bohumín, náměstíSvobody 17:00 → Ostrava, Mor.Ostrava, Náměstí Republiky 17:43: no slot
+   555/48 Ostrava, Mor.Ostrava, Náměstí Republiky 17:20 → Bohumín, Starý Bohumín, náměstíSvobody 18:02: no slot
+   555/49 Bohumín, Starý Bohumín, náměstíSvobody 17:28 → Ostrava, Mor.Ostrava, Náměstí Republiky 18:13: no slot
+   555/50 Ostrava, Mor.Ostrava, Náměstí Republiky 17:50 → Bohumín, Starý Bohumín, náměstíSvobody 18:30: no slot
+   555/52 Ostrava, Mor.Ostrava, Náměstí Republiky 18:20 → Bohumín, Starý Bohumín, náměstíSvobody 19:02: no slot
+   555/53 Bohumín, Starý Bohumín, náměstíSvobody 19:05 → Ostrava, Mor.Ostrava, Náměstí Republiky 19:50: no slot
+   555/54 Ostrava, Mor.Ostrava, Náměstí Republiky 19:10 → Bohumín, Starý Bohumín, náměstíSvobody 19:50: no slot
+   678/20 Ostrava, Svinov, nádraží 18:55 → Vítkov, autobusová stanice 20:24: nearest slot 30 min off
+   920/19 Ostrava, Svinov, nádraží 12:17 → Bruntál, autobusová stanice 13:53: nearest slot 14 min off
+   920/25 Ostrava, Svinov, nádraží 13:17 → Rýmařov, autobusová stanice 15:18: nearest slot 16 min off
+   920/23 Opava, Bílovecká TQM 13:24 → Rýmařov, autobusová stanice 14:50: nearest slot 45 min off
+   920/32 Rýmařov, autobusová stanice 15:02 → Opava, Bílovecká TQM 16:28: nearest slot 30 min off
+   920/31 Ostrava, Svinov, nádraží 15:17 → Rýmařov, autobusová stanice 17:18: nearest slot 14 min off
+   920/37 Opava, Bílovecká TQM 16:54 → Bruntál, autobusová stanice 17:55: nearest slot 15 min off
+   920/42 Rýmařov, autobusová stanice 17:32 → Ostrava, Svinov, nádraží 19:30: nearest slot 14 min off
+
+5. STOPS no longer served by any line: 26
+   Bohumín, Nový Bohumín, Eduarda Beneše
+   Bohumín, Nový Bohumín, Okružní
+   Bohumín, Pudlov, Louny
+   Bohumín, Pudlov, střed
+   Bohumín, Vrbice, jezero
+   Bohumín, Vrbice, samoobsluha
+   Bohumín, Vrbice, čerpací stanice
+   Bruntál, nemocnice
+   Fulnek, Stachovice, Křístek
+   Fulnek, Stachovice, kostel
+   Hladké Životice, kaple
+   Hladké Životice, kolonie
+   Hladké Životice, křižovatka
+   Hladké Životice, restaurace Kukačka
+   Hladké Životice, výrobna
+   Hladké Životice, železniční stanice
+   Ostrava, Hrušov, Hrušovské mosty
+   Ostrava, Hrušov, Žižkova
+   Ostrava, Kamenec
+   Ostrava, Mor.Ostrava, Konzervatoř
+   Ostrava, Mor.Ostrava, Náměstí Republiky
+   Ostrava, Mor.Ostrava, Českobratrská
+   Ostrava, Muglinov, Lávka
+   Ostrava, Muglinov, Mexiko
+   Ostrava, most Pionýrů
+   Štěpánkovice, Albertovec
+
+6. BUSES 96 → 118; Simutrans lines 59 → 79, unchanged 6
+   gone: 236 + 237 Staré Oldřůvky (1), 236 + 237 Dvorce (1), 238 Klokočůvek (1), 245 zámek (1), 249 Tábor (1), 250 (1), 250 Holasovice (1), 260 Heřmanice (1), 262 Skřipov (1), 267 (1), 920 Rýmařov (3), 920 Opava (1), 555 (2), 555 Mírová (2)
+   new: 234 + 261 (1), 236 (1), 236 + 237 (1), 237 Dvorce (1), 237 Staré Oldřůvky (1), 238 + 235 (1), 240 + 233 (1), 245 + 240 + 233 (1), 241 Zálužné (1), 245 + 262 (1), 246 Dolní Životice (1), 247 + 233 (1), 247 + 267 (1), 248 + 249 Stěbořice (1), 249 + 260 školní (1), 250 Úblo (1), 250 + 260 + 249 (1), 252 + 255 Třebom (1), 256 (1), 256 Kouty (1), 257 Suché Lazce (1), 257 + 285 + 270 (1), 259 Hlavnice (1), 260 + 920 (1), 264 Suché Lazce (1), 275 (3), 678 Fulnek (1), 920 Šumperk (3), 281 Kobeřice (1), 281 + 254 (1), 282 Hlučín (1), 283 (1), 292 B (1), 292 Hlučín (2)
+   changed: 232 (1 → 2), 233 (2 → 2), 234 (1 → 1), 235 (1 → 1), 236 Podlesí (1 → 1), 238 (1 → 1), 240 (3 → 2), 241 (4 → 2), 242 (3 → 2), 243 (1 → 2), 244 (1 → 1), 245 (1 → 1), 246 (3 → 2), 247 (1 → 1), 248 (2 → 2), 249 (1 → 1), 251 (1 → 1), 252 + 255 (2 → 2), 252 (1 → 1), 253 Vrbka (1 → 2), 254 (2 → 2), 257 (1 → 1), 259 (1 → 1), 260 (1 → 2), 261 (2 → 2), 262 (3 → 3), 263 (2 → 2), 264 (2 → 2), 270 (2 → 2), 678 (2 → 3), 920 (4 → 3), 281 (3 → 3), 282 (1 → 2), 284 (1 → 2), 285 (2 → 2), 290 (4 → 4), 292 (1 → 1), 292 Strahovice (1 → 1), 293 (1 → 1)

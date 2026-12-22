@@ -1,0 +1,41 @@
+{
+ "_why": "Timetable valid on Tue 15 Dec 2026: the DPO trolleybus versions of 13 Dec 2026 - 3 Jul 2027 in the CIS JŘ city export of 11 Dec 2026. Overlay on config.json, applied by scripts/run_state.py; config.json alone still rebuilds the 29 Sep sheet byte-identical. The trolleybuses stay those seen live on Tue 29 Sep 2026 (no newer source).",
+ "derived": "data/derived/2026-12-15",
+ "output_html": "pipeline/ostrava-trolleybus/data/derived/2026-12-15/Ostrava trolleybuses 15 Dec.html",
+ "entry_kind": {"_why": "the owner's entry in the game (save of 22 Dec 2026) is an Only load entry after the loop; his other departure entries take the real minute",
+  "105": {"Moravská Ostrava, Karolina U lávky > Koblov": "Only load entry"}},
+ "jdf_file": "../cr-plan/data/raw/jdf/2026-12-11/JDF_mestske.zip",
+ "timetable_day": "2026-12-15",
+ "lede_replace": [
+  "Timetable and network of the same day.",
+  "Timetable of Tue 15 Dec 2026, network as on 15 Dec 2026."
+ ],
+ "jdf": {
+  "export_label": "CIS JŘ JDF export of 11 Dec 2026 (timetable versions valid on Tue 15 Dec 2026)"
+ },
+ "network_state_day": "2026-12-15",
+ "network_state_label": "15 Dec 2026",
+ "network_state": [
+  [
+   "in",
+   "Battery operation on 101, 106 and 107",
+   "Long-term: 101 to Radvanice and 107 to Bartovice run beyond the wire from Hranečník, and all of line 106 crosses the unwired Dědičná – Michálkovická stretch by Všehrdův sad. New wire there is planned but not built. See Battery sections."
+  ],
+  [
+   "in",
+   "Náměstí Republiky: trolleybus boarding moved",
+   "From 17 Sep 2026, during the interchange rebuild, lines 103 and 104 board at the provisional stop Náměstí Republiky C on Českobratrská street. Routes and running times are as in the timetable."
+  ],
+  [
+   "out",
+   "Lines 106 (and 22, night 113), Dědičná street repair",
+   "5–16 Oct 2026: one direction was diverted via Jaklovecká and Stadion Bazaly. It was short-term and has ended (checked 20 Oct 2026), so line 106 keeps its regular route."
+  ],
+  [
+   "out",
+   "Night lines 111, 112, 113",
+   "Night trolleybus lines, not in the afternoon peak."
+  ]
+ ],
+ "row_order_from": "data/derived/schedule.json"
+}

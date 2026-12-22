@@ -1,0 +1,32 @@
+{
+ "_why": "Timetable valid on Tue 15 Dec 2026: the DPO tram versions of 13 Dec 2026 - 3 Jul 2027 in the CIS JŘ city export of 11 Dec 2026. Overlay on config.json, applied by scripts/run_state.py; config.json alone still rebuilds the 20 Oct sheet byte-identical. Trams stay those of Fri 25 Sep 2026 (no newer source).",
+ "derived": "data/derived/2026-12-15",
+ "output_html": "pipeline/ostrava/data/derived/2026-12-15/Ostrava trams 15 Dec.html",
+ "resize": {"lines": ["3"], "min_turn": 2},
+ "entry_kind": {"_why": "how the owner typed these entries in the game (save of 22 Dec 2026); they take the real minute, the loops 1 min early",
+  "4": {"Kunčice, Nová huť jižní brána > Martinov": "T stop"}, "5": {"Poruba, Vřesinská > Budišovice, Zátiší": "T stop"}},
+ "game_roster": {"_why": "coordinator, 22 Dec 2026, fewest moves in the game: 3 needs 5 trams (no 1-min turn at Poruba, vozovna; resize) and takes the tram line 5 has too many; 7A keeps its four trams, which carry the numbers of 7B's, and takes the one 8B has too many",
+  "3": {"0": ["1319", "1759", "1711", "1208", "1723"]}, "7": {"0": ["1758", "1771", "1722", "1256", "1756"]}, "drop_surplus": {"5": [1723]},
+  "spares_of": ["3", "4", "5", "7", "8", "15", "17"]},
+ "line_notes": {
+  "8": "The 5-minute Poruba trunk. While the Hlučínská underpass is closed, it runs as two Simutrans lines, 8A to Hlavní nádraží and 8B to Moravská Ostrava, Plynárny, each every 10 min and interleaved to 5 min from Poruba, Vřesinská.",
+  "17": "Two Simutrans lines, 17A to Poruba, Vřesinská and 17B to Poruba, vozovna, each every 20 min and interleaved to 10 min at Dubina."
+ },
+ "jdf_file": "../cr-plan/data/raw/jdf/2026-12-11/JDF_mestske.zip",
+ "timetable": {"snapshot": "2026-12-11", "day": "2026-12-15", "label": "Tue 15 Dec 2026", "why": "Versions valid 13 Dec 2026 - 3 Jul 2027. Against 21 Oct: the same departures at every terminus and the same running times end to end; only the passing time at Moravská Ostrava, Náměstí Republiky moves by 1 min on 1, 2, 4, 8, 10, 12 and 13. Two pull-in trips moved by 1 min (13 at 4:24, 14 at 21:00)."},
+ "jdf": {"export_label": "CIS JŘ JDF export of 11 Dec 2026 (timetable versions valid on Tue 15 Dec 2026)"},
+ "network_state_day": "2026-12-15",
+ "network_state_label": "15 Dec 2026",
+ "network_state": [
+  ["in", "Hlučínská underpass closed", "15 Apr 2026 – 31 Oct 2027 (DPO list read on 12 Dec 2026, lines 8 and 14). Přívoz, Hlučínská is cut off: line 8 ends alternately at Hlavní nádraží and Moravská Ostrava, Plynárny; line 14 is down to a few shift trips with no tram at 16:00."],
+  ["in", "Don Bosco served", "Lines 1, 2, 10 and 13 stop at Don Bosco; Dolní Vítkovice Hlubina is served by 1 and 2 only (10 and 13 pass it). As on 20 Oct, in the timetable of 13 Dec too."],
+  ["in", "Náměstí Republiky interchange rebuild", "Since 8 Dec 2026 the tram platforms are reached by detour paths (DPO list, read 12 Dec 2026). The 13 Dec timetable passes the stop 1 min earlier or later than before; routes, terminus departures and running times are unchanged."],
+  ["out", "Past short works", "Weekend track repair on 15 and 17 (19–20 and 26–27 Sep) and day works on line 5 to Zátiší (19 and 26–28 Sep). Both have ended; they were never modelled."]
+ ],
+ "sheet_network_state": {
+  "Hlučínská underpass closed": "15 Apr 2026 – 31 Oct 2027. Přívoz, Hlučínská is cut off: line 8 ends alternately at Hlavní nádraží and Moravská Ostrava, Plynárny; line 14 has no tram at 16:00.",
+  "Don Bosco served": "Lines 1, 2, 10 and 13 stop at Don Bosco; Dolní Vítkovice Hlubina is served by 1 and 2 only (10 and 13 pass it).",
+  "Náměstí Republiky interchange rebuild": "Since 8 Dec 2026 the tram platforms are reached by detour paths. Routes and running times are unchanged.",
+  "Past short works": "Weekend track repair on 15 and 17 and day works on line 5 to Zátiší in September 2026. Both have ended."
+ }
+}

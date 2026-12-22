@@ -1,0 +1,1837 @@
+{
+ "snapshot": "2026-12-15",
+ "vehicle_day": "2026-12-15",
+ "vehicle_day_label_en": "Tuesday 15 Dec 2026",
+ "network_state_label": "15 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "aut.st.pod",
+   "autobusová stanice pod"
+  ],
+  [
+   "EDĚ aut.st.",
+   "Elektrárna Dětmarovice, autobusová stanice"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "aut.st.",
+   "autobusová stanice"
+  ],
+  [
+   "rozc.k žel.st.",
+   "rozcestí k železniční stanici"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "rest.",
+   "restaurace "
+  ],
+  [
+   "zast.",
+   "zastávka "
+  ],
+  [
+   "J.Kotase",
+   "Josefa Kotase"
+  ],
+  [
+   "H.Malířové",
+   "Heleny Malířové"
+  ],
+  [
+   "M.Pujmanové",
+   "Marie Pujmanové"
+  ],
+  [
+   "Kpt.Jasioka",
+   "Kapitána Jasioka"
+  ],
+  [
+   "Nám.Republiky",
+   "Náměstí Republiky"
+  ],
+  [
+   "Národní tř.",
+   "Národní třída"
+  ],
+  [
+   "Děl.dům",
+   "Dělnický dům"
+  ],
+  [
+   "nákup.stř.",
+   "nákupní středisko"
+  ],
+  [
+   "čerp.st.",
+   "čerpací stanice"
+  ],
+  [
+   "čist.st.",
+   "čisticí stanice"
+  ],
+  [
+   "kult.dům",
+   "kulturní dům"
+  ],
+  [
+   "obch.dům",
+   "obchodní dům"
+  ],
+  [
+   "rehab.sanatorium",
+   "rehabilitační sanatorium"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka "
+  ],
+  [
+   "Pr.Suchá",
+   "Prostřední Suchá"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "2.etapa",
+   "2. etapa"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
+  "export_label": "CIS JŘ bus export of 9 Dec 2026 (downloaded 11 Dec), the version valid on Tue 15 Dec 2026",
+  "operator_ic": "45192120",
+  "why": "The kraj numbers each contract area's licences with its own prefix: 902 Opavsko and 903 Vítkovsko (Z-Group bus), 904 Hlučínsko (Transdev Slezsko); the Opava town lines are 905 (Městský dopravní podnik Opava).",
+  "extra_zips": [
+   "../cr-plan/data/raw/jdf/2026-12-11/JDF_mestske.zip"
+  ],
+  "extra_label": "CIS JŘ city-transport export of 11 Dec 2026, for the Opava trolleybus lines 905201–905204"
+ },
+ "title": "Opava",
+ "areas": [
+  {
+   "id": "mhd-opava-trol",
+   "name": "MHD Opava (trolleybuses)",
+   "prefix": "90520",
+   "kind": "mhd",
+   "traction": "T",
+   "ic": "64610250",
+   "town": "Opava",
+   "operator": "Městský dopravní podnik Opava",
+   "branch": "MDPO",
+   "depot": "depot",
+   "fleet": [],
+   "near": [],
+   "note": "Trolleybus lines; timetables from CIS JŘ's city-transport JDF. Trolleybuses take VZ-DPOpava-trolleybus. 201, 202 and 203 run under the wire all the way; 204 leaves it on Vrchní street (Ratibořská – Divadlo) and at Kylešovice, škola, so MDPO runs it with trolleybuses that have an auxiliary drive: the ten 32 Tr 314–323 with traction batteries, or the two 26 Tr 305 and 306 with diesel generators (each card has an Overhead wire table).",
+   "licences": "Licences 905201–905204 (trolleybus lines 201–204)",
+   "operator_short": "MDPO"
+  },
+  {
+   "id": "mhd-opava",
+   "name": "MHD Opava (buses)",
+   "prefix": "905",
+   "kind": "mhd",
+   "ic": "64610250",
+   "town": "Opava",
+   "operator": "Městský dopravní podnik Opava",
+   "branch": "MDPO",
+   "depot": "depot",
+   "fleet": [],
+   "near": [],
+   "note": "Town buses take VZ-DPOpava-bus.",
+   "operator_short": "MDPO"
+  }
+ ],
+ "live": {
+  "dir": "../havirov-karvina-orlova/data/raw/2026-10-20/live",
+  "fleet": "../odis-regional-opavsko/data/derived/fleet.json",
+  "label": "Tue 20 Oct 2026",
+  "note": "No poll on the new timetable is read here.",
+  "carriers": [
+   "Z-Group",
+   "Transdev Slezsko",
+   "MDPO"
+  ]
+ },
+ "fleet": {
+  "carriers": [
+   {
+    "id": 240,
+    "name": "Z-Group bus",
+    "tractions": [
+     "autobus",
+     "elektrobus"
+    ]
+   },
+   {
+    "id": 28,
+    "name": "Transdev Slezsko",
+    "tractions": [
+     "autobus",
+     "elektrobus"
+    ]
+   },
+   {
+    "id": 338,
+    "name": "MDPO",
+    "tractions": [
+     "autobus",
+     "elektrobus",
+     "trolejbus"
+    ],
+    "live_plate": "MDPO{num}"
+   },
+   {
+    "id": 7546,
+    "name": "Transdev Morava",
+    "tractions": [
+     "autobus",
+     "elektrobus"
+    ]
+   }
+  ]
+ },
+ "plate_lookup": true,
+ "designed_same_area": true,
+ "terminus_alias": {
+  "Opava, Jaktař škola": "Opava, Jaktař, škola"
+ },
+ "terminus_alias_why": "The Opava town JDF writes Opava, Jaktař škola, the regional JDFs Opava, Jaktař, škola: one stop.",
+ "lines": {
+  "211": {
+   "core": [
+    "Opava, Praskova",
+    "Opava, Podvihov Na Nové"
+   ],
+   "sim": [
+    {
+     "name": "211",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Opava, Praskova",
+       "to": "Opava, Podvihov Na Nové",
+       "at": [
+        "15:27"
+       ],
+       "lay": 2,
+       "via": [
+        "Opava, Globus"
+       ],
+       "stops": [
+        "Opava, Praskova",
+        "Opava, Anenská",
+        "Opava, Těšínská",
+        "Opava, Jatky",
+        "Opava, Ostroj",
+        "Opava, Globus",
+        "Opava, Komárov, Oasa",
+        "Opava, Komárov, Balakom",
+        "Opava, Komárov, tělocvična",
+        "Opava, Komárov, Podvihovská",
+        "Opava, Komárov, Drůb.záv.",
+        "Opava, Podvihov, Kom.Chal.",
+        "Opava, Podvihov hostinec",
+        "Opava, Podvihov Na Nové"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Opava, Podvihov Na Nové",
+       "to": "Opava, Praskova",
+       "at": [
+        "16:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Podvihov Na Nové",
+        "Opava, Podvihov hostinec",
+        "Opava, Podvihov, Kom.Chal.",
+        "Opava, Komárov, Drůb.záv.",
+        "Opava, Komárov, Podvihovská",
+        "Opava, Komárov, střed",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, Oasa",
+        "Opava, Globus",
+        "Opava, Ostroj",
+        "Opava, Jatky",
+        "Opava, Těšínská",
+        "Opava, Anenská",
+        "Opava, Praskova"
+       ],
+       "rt": 23
+      }
+     ]
+    },
+    {
+     "name": "211 špička",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Praskova",
+       "to": "Opava, Podvihov Na Nové",
+       "at": [
+        "14:45"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Praskova",
+        "Opava, Anenská",
+        "Opava, Těšínská",
+        "Opava, Jatky",
+        "Opava, Ostroj",
+        "Opava, Papírny",
+        "Opava, Komárov, Oasa",
+        "Opava, Komárov, Balakom",
+        "Opava, Komárov, tělocvična",
+        "Opava, Komárov, Podvihovská",
+        "Opava, Komárov, Drůb.záv.",
+        "Opava, Podvihov, Kom.Chal.",
+        "Opava, Podvihov hostinec",
+        "Opava, Podvihov Na Nové"
+       ],
+       "rt": 21
+      },
+      {
+       "fr": "Opava, Podvihov Na Nové",
+       "to": "Opava, Praskova",
+       "at": [
+        "15:19"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Podvihov Na Nové",
+        "Opava, Podvihov hostinec",
+        "Opava, Podvihov, Kom.Chal.",
+        "Opava, Komárov, Drůb.záv.",
+        "Opava, Komárov, Podvihovská",
+        "Opava, Komárov, střed",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, Oasa",
+        "Opava, Ostroj",
+        "Opava, Jatky",
+        "Opava, Těšínská",
+        "Opava, Anenská",
+        "Opava, Praskova"
+       ],
+       "rt": 23
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Praskova – Komárov – Podvihov. Simplified: every hour with one bus, by Globus, where not all real buses stop. 211 špička is the extra peak trip each way."
+  },
+  "212": {
+   "core": [
+    "Opava, Divadlo",
+    "Opava, Milostovice",
+    "Opava, Vlaštovičky"
+   ],
+   "sim": [
+    {
+     "name": "212",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Opava, Divadlo",
+       "to": "Opava, Vlaštovičky",
+       "at": [
+        "16:14"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Divadlo",
+        "Opava, SME",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Jaktař",
+        "Opava, Jaktař, škola",
+        "Opava, Jaktař STS",
+        "Opava, Zlatníky, střed",
+        "Opava, Milostovice 6.května",
+        "Opava, Milostovice",
+        "Opava, Vlaštovičky, Lužní",
+        "Opava, Vlaštovičky"
+       ],
+       "rt": 21
+      },
+      {
+       "fr": "Opava, Vlaštovičky",
+       "to": "Opava, Divadlo",
+       "at": [
+        "15:06"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Vlaštovičky",
+        "Opava, Vlaštovičky, Lužní",
+        "Opava, Milostovice",
+        "Opava, Milostovice 6.května",
+        "Opava, Zlatníky",
+        "Opava, Zlatníky, střed",
+        "Opava, Jaktař STS",
+        "Opava, Jaktař, škola",
+        "Opava, Jaktař",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Šeděnkova",
+        "Opava, Stará silnice",
+        "Opava, SME",
+        "Opava, Divadlo"
+       ],
+       "rt": 22
+      }
+     ]
+    }
+   ],
+   "note": "Divadlo – Jaktař – Milostovice – Vlaštovičky. Simplified: every 40 minutes, all to Vlaštovičky; half the real buses turn at Milostovice, two stops before."
+  },
+  "214": {
+   "core": [
+    "Opava, Dobrovského",
+    "Opava, Komárov, TEVA 2"
+   ],
+   "sim": [
+    {
+     "name": "214",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Dobrovského",
+       "to": "Opava, Komárov, TEVA 2",
+       "at": [
+        "13:03"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Dobrovského",
+        "Opava, Rolnická",
+        "Opava, U Cukrovaru",
+        "Opava, Partyzánská",
+        "Opava, Holasická",
+        "Opava, Praskova",
+        "Opava, Anenská",
+        "Opava, Těšínská",
+        "Opava, Jatky",
+        "Opava, Ostroj",
+        "Opava, Papírny",
+        "Opava, Komárov, Oasa",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, TEVA 2"
+       ],
+       "rt": 20
+      },
+      {
+       "fr": "Opava, Komárov, TEVA 2",
+       "to": "Opava, Praskova",
+       "at": [
+        "6:15"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Komárov, TEVA 2",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, Oasa",
+        "Opava, Ostroj",
+        "Opava, Jatky",
+        "Opava, Těšínská",
+        "Opava, Anenská",
+        "Opava, Praskova"
+       ],
+       "rt": 11
+      },
+      {
+       "fr": "Opava, Praskova",
+       "to": "Opava, Dobrovského",
+       "untimed": true,
+       "rt": 10,
+       "stops": [
+        "Opava, Praskova",
+        "Opava, Dobrovského"
+       ],
+       "note": "empty run, everyone gets off before it"
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "The shift bus from Kateřinky to the TEVA works at Komárov: Dobrovského 13:03, the same minute as the real 5:03; back to Praskova after the shift change. 1 bus."
+  },
+  "215": {
+   "core": [
+    "Opava, Liliová",
+    "Opava, Kylešovice, škola",
+    "Opava, Globus"
+   ],
+   "sim": [
+    {
+     "name": "215",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Opava, Liliová",
+       "to": "Opava, Globus",
+       "at": [
+        "16:46"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Liliová",
+        "Opava, Sluneční",
+        "Opava, Vančurova",
+        "Opava, Prokopa Holého",
+        "Opava, Stará silnice",
+        "Opava, SME",
+        "Opava, Divadlo",
+        "Opava, Dolní náměstí",
+        "Opava, Praskova",
+        "Opava, Hradecká",
+        "Opava, Hobzíkova",
+        "Opava, Kylešovice, hřbitov",
+        "Opava, Kylešovice, Hlavní",
+        "Opava, Kylešovice, škola",
+        "Opava, Kylešovice, Bavaria",
+        "Opava, Kylešovice, Na Dolní hrázi",
+        "Opava, Kylešovice, obalovna",
+        "Opava, Globus"
+       ],
+       "rt": 28
+      },
+      {
+       "fr": "Opava, Globus",
+       "to": "Opava, Liliová",
+       "at": [
+        "16:16"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Globus",
+        "Opava, Kylešovice, obalovna",
+        "Opava, Kylešovice, Na Dolní hrázi",
+        "Opava, Kylešovice, Bavaria",
+        "Opava, Kylešovice, škola",
+        "Opava, Kylešovice, hřbitov",
+        "Opava, Hobzíkova",
+        "Opava, Vaškovo náměstí",
+        "Opava, Rooseveltova",
+        "Opava, Praskova",
+        "Opava, Dolní náměstí",
+        "Opava, Divadlo",
+        "Opava, SME",
+        "Opava, Stará silnice",
+        "Opava, Prokopa Holého",
+        "Opava, Šeříková",
+        "Opava, Liliová"
+       ],
+       "rt": 27
+      }
+     ]
+    }
+   ],
+   "note": "Liliová – Divadlo – Praskova – Kylešovice – Globus. Simplified: every 40 minutes, all to Globus; about half the real buses turn at Kylešovice, škola."
+  },
+  "216": {
+   "core": [
+    "Opava, Dolní náměstí",
+    "Opava, Vávrovice, Držkovice"
+   ],
+   "sim": [
+    {
+     "name": "216",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Opava, Dolní náměstí",
+       "to": "Opava, Vávrovice, Držkovice",
+       "at": [
+        "14:57"
+       ],
+       "lay": 2,
+       "via": [
+        "Opava, Vávrovice, OPAVIA"
+       ],
+       "stops": [
+        "Opava, Dolní náměstí",
+        "Opava, Divadlo",
+        "Opava, SME",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Jaktař",
+        "Opava, Jaktař, Palhanecká",
+        "Opava, Jaktař, mrazírny",
+        "Opava, Vávrovice, Palhanec kaple",
+        "Opava, Vávrovice, Cukrovar",
+        "Opava, Vávrovice, Femont",
+        "Opava, Vávrovice, sokolovna",
+        "Opava, Vávrovice, dům služeb",
+        "Opava, Vávrovice, OPAVIA",
+        "Opava, Vávrovice, škola",
+        "Opava, Vávrovice, Držkovice"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Opava, Vávrovice, Držkovice",
+       "to": "Opava, Dolní náměstí",
+       "at": [
+        "14:02"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Vávrovice, Držkovice",
+        "Opava, Vávrovice, škola",
+        "Opava, Vávrovice, OPAVIA",
+        "Opava, Vávrovice, dům služeb",
+        "Opava, Vávrovice, sokolovna",
+        "Opava, Vávrovice, Femont",
+        "Opava, Vávrovice, Cukrovar",
+        "Opava, Vávrovice, Palhanec kaple",
+        "Opava, Jaktař, mrazírny",
+        "Opava, Jaktař, Palhanecká",
+        "Opava, Jaktař",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Šeděnkova",
+        "Opava, Stará silnice",
+        "Opava, SME",
+        "Opava, Divadlo",
+        "Opava, Dolní náměstí"
+       ],
+       "rt": 23
+      }
+     ]
+    }
+   ],
+   "note": "Dolní náměstí – Jaktař – Vávrovice – Držkovice. Simplified: every 30 minutes, always by OPAVIA; the real buses run every 25 to 40 minutes, some of them by OPAVIA."
+  },
+  "217": {
+   "core": [
+    "Opava, Koupaliště",
+    "Opava, Divadlo",
+    "Slavkov"
+   ],
+   "sim": [
+    {
+     "name": "217",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Opava, Koupaliště",
+       "to": "Slavkov",
+       "at": [
+        "17:04"
+       ],
+       "lay": 1,
+       "stops": [
+        "Opava, Koupaliště",
+        "Opava, Stará silnice",
+        "Opava, SME",
+        "Opava, Divadlo",
+        "Opava, U soudu",
+        "Opava, Horovo náměstí",
+        "Opava, Nemocnice",
+        "Opava, Psychiatrická léčebna",
+        "Slavkov, Latarna",
+        "Slavkov, Černá cesta",
+        "Slavkov, u areálu",
+        "Slavkov, škola",
+        "Slavkov, Zámecká",
+        "Slavkov"
+       ],
+       "rt": 20
+      },
+      {
+       "fr": "Slavkov",
+       "to": "Opava, Koupaliště",
+       "at": [
+        "17:25"
+       ],
+       "lay": 1,
+       "stops": [
+        "Slavkov",
+        "Slavkov, u areálu",
+        "Slavkov, Černá cesta",
+        "Slavkov, Latarna",
+        "Opava, Psychiatrická léčebna",
+        "Opava, Nemocnice",
+        "Opava, Horovo náměstí",
+        "Opava, U soudu",
+        "Opava, Divadlo",
+        "Opava, SME",
+        "Opava, Stará silnice",
+        "Opava, Koupaliště"
+       ],
+       "rt": 16
+      }
+     ]
+    },
+    {
+     "name": "217 Divadlo",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Divadlo",
+       "to": "Slavkov",
+       "at": [
+        "12:44",
+        "14:38",
+        "15:43"
+       ],
+       "lay": 1,
+       "stops": [
+        "Opava, Divadlo",
+        "Opava, U soudu",
+        "Opava, Horovo náměstí",
+        "Opava, Nemocnice",
+        "Opava, Psychiatrická léčebna",
+        "Slavkov, Latarna",
+        "Slavkov, Černá cesta",
+        "Slavkov, u areálu",
+        "Slavkov, škola",
+        "Slavkov, Zámecká",
+        "Slavkov"
+       ],
+       "rt": 14
+      },
+      {
+       "fr": "Slavkov",
+       "to": "Opava, Divadlo",
+       "at": [
+        "13:00",
+        "14:53",
+        "15:58"
+       ],
+       "lay": 1,
+       "stops": [
+        "Slavkov",
+        "Slavkov, u areálu",
+        "Slavkov, Černá cesta",
+        "Slavkov, Latarna",
+        "Opava, Psychiatrická léčebna",
+        "Opava, Nemocnice",
+        "Opava, Horovo náměstí",
+        "Opava, U soudu",
+        "Opava, Divadlo"
+       ],
+       "rt": 14
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "217 Otice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Divadlo",
+       "to": "Slavkov",
+       "at": [
+        "15:25"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Divadlo",
+        "Opava, U soudu",
+        "Opava, Horovo náměstí",
+        "Opava, Nemocnice",
+        "Opava, Zem.tech.škola",
+        "Opava, Městský hřbitov",
+        "Otice, Opavská",
+        "Otice, škola",
+        "Otice, Slavkovská",
+        "Otice, statek",
+        "Slavkov, Černá cesta",
+        "Slavkov, u areálu",
+        "Slavkov, škola",
+        "Slavkov, Zámecká",
+        "Slavkov"
+       ],
+       "rt": 19
+      },
+      {
+       "fr": "Slavkov",
+       "to": "Opava, Divadlo",
+       "at": [
+        "14:12"
+       ],
+       "lay": 2,
+       "stops": [
+        "Slavkov",
+        "Slavkov, u areálu",
+        "Slavkov, Černá cesta",
+        "Otice, statek",
+        "Otice, Slavkovská",
+        "Otice, škola",
+        "Otice, Opavská",
+        "Opava, Městský hřbitov",
+        "Opava, Zem.tech.škola",
+        "Opava, Nemocnice",
+        "Opava, Horovo náměstí",
+        "Opava, U soudu",
+        "Opava, Divadlo"
+       ],
+       "rt": 21
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "Koupaliště – Divadlo – Slavkov. Simplified: every hour with one bus, all the way; in the early afternoon the real buses run only from Divadlo and more often, so 217 Divadlo adds the trips between the hours. One afternoon trip from Slavkov runs by Otice, statek and Slavkovská, which have no other bus (217 Otice); the real one out that way is at 7:10."
+  },
+  "218": {
+   "core": [
+    "Opava, Koupaliště",
+    "Opava, Dolní náměstí",
+    "Opava, Praskova",
+    "Chvalíkovice"
+   ],
+   "sim": [
+    {
+     "name": "218",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Opava, Koupaliště",
+       "to": "Chvalíkovice",
+       "at": [
+        "15:11"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Koupaliště",
+        "Opava, Městské sady",
+        "Opava, Mostní",
+        "Opava, Mařádkova",
+        "Opava, SME",
+        "Opava, Divadlo",
+        "Opava, Dolní náměstí",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Stadion",
+        "Opava, Kylešovice, Bílovecká",
+        "Opava, Kylešovice, SÚS",
+        "Raduň, Jednota",
+        "Raduň, škola",
+        "Vršovice",
+        "Chvalíkovice, Obecní úřad",
+        "Chvalíkovice"
+       ],
+       "rt": 30
+      },
+      {
+       "fr": "Chvalíkovice",
+       "to": "Opava, Koupaliště",
+       "at": [
+        "13:09"
+       ],
+       "lay": 2,
+       "stops": [
+        "Chvalíkovice",
+        "Chvalíkovice, Obecní úřad",
+        "Vršovice",
+        "Raduň, škola",
+        "Raduň, Jednota",
+        "Opava, Kylešovice, SÚS",
+        "Opava, Kylešovice, Hlavní",
+        "Opava, Kylešovice, Bílovecká",
+        "Opava, Stadion",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Dolní náměstí",
+        "Opava, Divadlo",
+        "Opava, Mařádkova",
+        "Opava, Mostní",
+        "Opava, Městské sady",
+        "Opava, Koupaliště"
+       ],
+       "rt": 29
+      }
+     ]
+    },
+    {
+     "name": "218 Dolní náměstí",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Opava, Koupaliště",
+       "to": "Opava, Dolní náměstí",
+       "at": [
+        "12:51"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Koupaliště",
+        "Opava, Městské sady",
+        "Opava, Mostní",
+        "Opava, Mařádkova",
+        "Opava, SME",
+        "Opava, Divadlo",
+        "Opava, Dolní náměstí"
+       ],
+       "rt": 10
+      },
+      {
+       "fr": "Opava, Dolní náměstí",
+       "to": "Opava, Koupaliště",
+       "at": [
+        "13:10"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Dolní náměstí",
+        "Opava, Divadlo",
+        "Opava, Mařádkova",
+        "Opava, Mostní",
+        "Opava, Městské sady",
+        "Opava, Koupaliště"
+       ],
+       "rt": 8
+      }
+     ]
+    }
+   ],
+   "note": "Koupaliště – Praskova – Kylešovice – Raduň – Chvalíkovice. Simplified: every 40 minutes, all the way; the real buses run every 25 to 60 minutes. Between every second pair of them a bus runs only Koupaliště – Dolní náměstí (218 Dolní náměstí, every 80 minutes)."
+  },
+  "219": {
+   "core": [
+    "Opava, Malé Hoštice",
+    "Opava, Praskova",
+    "Otice, kaple"
+   ],
+   "sim": [
+    {
+     "name": "219",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Opava, Malé Hoštice",
+       "to": "Otice, kaple",
+       "at": [
+        "15:46"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Malé Hoštice",
+        "Opava, Malé Hoštice, restaurace",
+        "Opava, Kaufland",
+        "Opava, Švédská kaple",
+        "Opava, Ratibořská",
+        "Opava, Holasická",
+        "Opava, Praskova",
+        "Opava, Vaškovo náměstí",
+        "Opava, Pekárny",
+        "Opava, Městský hřbitov",
+        "Otice, Opavská",
+        "Otice, škola",
+        "Otice, kaple"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Otice, kaple",
+       "to": "Opava, Malé Hoštice",
+       "at": [
+        "15:42"
+       ],
+       "lay": 2,
+       "stops": [
+        "Otice, kaple",
+        "Otice, škola",
+        "Otice, Opavská",
+        "Opava, Městský hřbitov",
+        "Opava, Pekárny",
+        "Opava, Vaškovo náměstí",
+        "Opava, Rooseveltova",
+        "Opava, Praskova",
+        "Opava, Holasická",
+        "Opava, Ratibořská",
+        "Opava, Švédská kaple",
+        "Opava, Kateřinky",
+        "Opava, Malé Hoštice, restaurace",
+        "Opava, Malé Hoštice"
+       ],
+       "rt": 20
+      }
+     ]
+    }
+   ],
+   "note": "Malé Hoštice – Praskova – Otice. Simplified: every 30 minutes, as the real buses run in 13:12–16:42; at midday and in the evening they are fewer."
+  },
+  "222": {
+   "core": [
+    "Raduň, škola",
+    "Opava, Podvihov Na Nové"
+   ],
+   "sim": [
+    {
+     "name": "222",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Raduň, škola",
+       "to": "Opava, Podvihov Na Nové",
+       "at": [
+        "12:49",
+        "14:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Raduň, škola",
+        "Raduň, Komárovská",
+        "Opava, Podvihov, Kom.Chal.vodárna",
+        "Opava, Podvihov, Kom.Chal.hlavní",
+        "Opava, Podvihov hostinec",
+        "Opava, Podvihov Na Nové"
+       ],
+       "rt": 10
+      },
+      {
+       "fr": "Opava, Podvihov Na Nové",
+       "to": "Raduň, škola",
+       "at": [
+        "13:48",
+        "7:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Podvihov Na Nové",
+        "Opava, Podvihov hostinec",
+        "Opava, Podvihov, Kom.Chal.vodárna",
+        "Raduň, Komárovská",
+        "Raduň, škola"
+       ],
+       "rt": 10
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "The school bus Raduň – Podvihov, 1 bus."
+  },
+  "223": {
+   "core": [
+    "Opava, Praskova",
+    "Opava, Komárov, TEVA 2"
+   ],
+   "sim": [
+    {
+     "name": "223",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Opava, Praskova",
+       "to": "Opava, Komárov, TEVA 2",
+       "at": [
+        "21:27"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Stadion",
+        "Opava, Kylešovice, Vaníčkova",
+        "Opava, Kylešovice, Bílovecká",
+        "Opava, Kylešovice, Hlavní",
+        "Opava, Kylešovice, škola",
+        "Opava, Kylešovice, Bavaria",
+        "Opava, Kylešovice, Na Dolní hrázi",
+        "Opava, Kylešovice, obalovna",
+        "Opava, Komárov, Oasa",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, TEVA 2"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Opava, Komárov, TEVA 2",
+       "to": "Opava, Praskova",
+       "at": [
+        "14:13"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Komárov, TEVA 2",
+        "Opava, Komárov, Komas",
+        "Opava, Komárov, Oasa",
+        "Opava, Kylešovice, obalovna",
+        "Opava, Kylešovice, Na Dolní hrázi",
+        "Opava, Kylešovice, Bavaria",
+        "Opava, Kylešovice, škola",
+        "Opava, Kylešovice, Hlavní",
+        "Opava, Kylešovice, Bílovecká",
+        "Opava, Kylešovice, Vaníčkova",
+        "Opava, Stadion",
+        "Opava, Východní nádraží",
+        "Opava, Praskova"
+       ],
+       "rt": 19
+      }
+     ],
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "note": "The shift bus Praskova – Kylešovice – TEVA works: back from the works at 14:13; out at 13:27, the minute of the real 21:27. 1 bus."
+  },
+  "201": {
+   "core": [
+    "Opava, Kylešovice, Bílovecká",
+    "Opava, Praskova",
+    "Opava, Městský hřbitov"
+   ],
+   "sim": [
+    {
+     "name": "201",
+     "every": 12,
+     "legs": [
+      {
+       "fr": "Opava, Kylešovice, Bílovecká",
+       "to": "Opava, Městský hřbitov",
+       "at": [
+        "16:07"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Kylešovice, Bílovecká",
+        "Opava, Kylešovice, Vaníčkova",
+        "Opava, Stadion",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Dolní náměstí",
+        "Opava, Divadlo",
+        "Opava, U soudu",
+        "Opava, Horovo náměstí",
+        "Opava, Nemocnice",
+        "Opava, Zem.tech.škola",
+        "Opava, Městský hřbitov"
+       ],
+       "rt": 20
+      },
+      {
+       "fr": "Opava, Městský hřbitov",
+       "to": "Opava, Kylešovice, Bílovecká",
+       "at": [
+        "16:09"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Městský hřbitov",
+        "Opava, Zem.tech.škola",
+        "Opava, Purkyňova",
+        "Opava, Nemocnice",
+        "Opava, Horovo náměstí",
+        "Opava, U soudu",
+        "Opava, Divadlo",
+        "Opava, Dolní náměstí",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Stadion",
+        "Opava, Kylešovice, Vaníčkova",
+        "Opava, Kylešovice, Bílovecká"
+       ],
+       "rt": 20
+      }
+     ]
+    }
+   ],
+   "note": "Trolleybus Kylešovice, Bílovecká – Praskova – Městský hřbitov, every 12 minutes in the afternoon. At 12:33, 18:19, 18:35 and 19:11 one bus changes between 201 and 203 at Praskova or Divadlo."
+  },
+  "202": {
+   "core": [
+    "Opava, Kateřinky",
+    "Opava, Divadlo",
+    "Opava, Albert hypermarket"
+   ],
+   "sim": [
+    {
+     "name": "202",
+     "every": 12,
+     "legs": [
+      {
+       "fr": "Opava, Kateřinky",
+       "to": "Opava, Albert hypermarket",
+       "at": [
+        "16:07"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Kateřinky",
+        "Opava, Švédská kaple",
+        "Opava, Ratibořská",
+        "Opava, Holasická",
+        "Opava, Dolní náměstí",
+        "Opava, Divadlo",
+        "Opava, U soudu",
+        "Opava, Horovo náměstí",
+        "Opava, Nemocnice",
+        "Opava, Psychiatrická léčebna",
+        "Opava, Albert hypermarket"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Opava, Albert hypermarket",
+       "to": "Opava, Kateřinky",
+       "at": [
+        "16:02"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Albert hypermarket",
+        "Opava, Purkyňova",
+        "Opava, Nemocnice",
+        "Opava, Horovo náměstí",
+        "Opava, U soudu",
+        "Opava, Divadlo",
+        "Opava, Dolní náměstí",
+        "Opava, Holasická",
+        "Opava, Ratibořská",
+        "Opava, Švédská kaple",
+        "Opava, Kateřinky"
+       ],
+       "rt": 16
+      }
+     ]
+    }
+   ],
+   "note": "Trolleybus Kateřinky – Divadlo – Albert hypermarket, every 12 minutes in the afternoon. At 18:12 and 18:25 a bus from Kateřinky goes on at Holasická as 204."
+  },
+  "203": {
+   "core": [
+    "Opava, Globus",
+    "Opava, Divadlo",
+    "Opava, Jaktař"
+   ],
+   "sim": [
+    {
+     "name": "203",
+     "every": 12,
+     "legs": [
+      {
+       "fr": "Opava, Globus",
+       "to": "Opava, Jaktař",
+       "at": [
+        "16:07"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Globus",
+        "Opava, Ostroj",
+        "Opava, Jatky",
+        "Opava, Těšínská",
+        "Opava, Anenská",
+        "Opava, Zimní stadion",
+        "Opava, Dolní náměstí",
+        "Opava, Divadlo",
+        "Opava, SME",
+        "Opava, Stará silnice",
+        "Opava, Šeděnkova",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Jaktař"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Opava, Jaktař",
+       "to": "Opava, Globus",
+       "at": [
+        "16:11"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Jaktař",
+        "Opava, Jaktař, U Jaktarky",
+        "Opava, Šeděnkova",
+        "Opava, Stará silnice",
+        "Opava, SME",
+        "Opava, Divadlo",
+        "Opava, Dolní náměstí",
+        "Opava, Zimní stadion",
+        "Opava, Anenská",
+        "Opava, Těšínská",
+        "Opava, Jatky",
+        "Opava, Ostroj",
+        "Opava, Papírny",
+        "Opava, Globus"
+       ],
+       "rt": 19
+      }
+     ]
+    }
+   ],
+   "note": "Trolleybus Globus – Divadlo – Jaktař, every 12 minutes in the afternoon."
+  },
+  "204": {
+   "core": [
+    "Opava, Kylešovice, škola",
+    "Opava, Praskova",
+    "Opava, Englišova"
+   ],
+   "sim": [
+    {
+     "name": "204",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Opava, Kylešovice, škola",
+       "to": "Opava, Englišova",
+       "at": [
+        "16:00",
+        "16:24",
+        "16:36"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Kylešovice, škola",
+        "Opava, Kylešovice, Hlavní",
+        "Opava, Kylešovice, Bílovecká",
+        "Opava, Kylešovice, Vaníčkova",
+        "Opava, Stadion",
+        "Opava, Východní nádraží",
+        "Opava, Praskova",
+        "Opava, Holasická",
+        "Opava, Ratibořská",
+        "Opava, Vrchní",
+        "Opava, U Cukrovaru",
+        "Opava, Pekařská",
+        "Opava, Divadlo",
+        "Opava, U soudu",
+        "Opava, Horovo náměstí",
+        "Opava, Nemocnice",
+        "Opava, Psychiatrická léčebna",
+        "Opava, Albert hypermarket",
+        "Opava, Zem.tech.škola",
+        "Opava, Englišova"
+       ],
+       "rt": 33
+      },
+      {
+       "fr": "Opava, Englišova",
+       "to": "Opava, Kylešovice, škola",
+       "at": [
+        "16:09",
+        "16:33",
+        "16:57"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Englišova",
+        "Opava, Dostojevského",
+        "Opava, Horovo náměstí",
+        "Opava, U soudu",
+        "Opava, Divadlo",
+        "Opava, Pekařská",
+        "Opava, U Cukrovaru",
+        "Opava, Vrchní",
+        "Opava, Ratibořská",
+        "Opava, Holasická",
+        "Opava, Praskova",
+        "Opava, Východní nádraží",
+        "Opava, Stadion",
+        "Opava, Kylešovice, Vaníčkova",
+        "Opava, Kylešovice, Bílovecká",
+        "Opava, Kylešovice, Hlavní",
+        "Opava, Kylešovice, škola"
+       ],
+       "rt": 28
+      }
+     ]
+    }
+   ],
+   "note": "Trolleybus Kylešovice, škola – Praskova – Englišova, three trips an hour. It leaves the wire on Vrchní street and at Kylešovice, škola, so its trolleybuses have batteries or a diesel generator."
+  },
+  "213": {
+   "core": [
+    "Opava, Kylešovice, SÚS",
+    "Opava, Divadlo",
+    "Opava, Vávrovice, Karlovec"
+   ],
+   "sim": [
+    {
+     "name": "213",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Opava, Kylešovice, SÚS",
+       "to": "Opava, Vávrovice, Karlovec",
+       "at": [
+        "16:26"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Kylešovice, SÚS",
+        "Opava, Kylešovice, Kroftova",
+        "Opava, Kylešovice, Hlavní",
+        "Opava, Kylešovice, Gudrichova",
+        "Opava, Kylešovský kopec",
+        "Opava, Bartoníčkova",
+        "Opava, Zukalova",
+        "Opava, Rooseveltova",
+        "Opava, Olbrichova",
+        "Opava, Divadlo",
+        "Opava, Dolní náměstí",
+        "Opava, Holasická",
+        "Opava, Partyzánská",
+        "Opava, U Cukrovaru",
+        "Opava, Rolnická",
+        "Opava, Dobrovského",
+        "Opava, Kateřinky, Stříbrné jezero",
+        "Opava, Vávrovice, Karlovec"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Opava, Vávrovice, Karlovec",
+       "to": "Opava, Kylešovice, SÚS",
+       "at": [
+        "16:26"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Vávrovice, Karlovec",
+        "Opava, Kateřinky, Stříbrné jezero",
+        "Opava, Dobrovského",
+        "Opava, Rolnická",
+        "Opava, U Cukrovaru",
+        "Opava, Partyzánská",
+        "Opava, Holasická",
+        "Opava, Dolní náměstí",
+        "Opava, Divadlo",
+        "Opava, Olbrichova",
+        "Opava, Rooseveltova",
+        "Opava, Zukalova",
+        "Opava, Bartoníčkova",
+        "Opava, Kylešovský kopec",
+        "Opava, Kylešovice, Gudrichova",
+        "Opava, Kylešovice, Kroftova",
+        "Opava, Kylešovice, SÚS"
+       ],
+       "rt": 26
+      }
+     ]
+    }
+   ],
+   "note": "Kylešovice, SÚS – Divadlo – Vávrovice, Karlovec, every 30 minutes from both ends at :26 and :56."
+  },
+  "220": {
+   "core": [
+    "Opava, Praskova",
+    "Opava, Suché Lazce, Přerovec"
+   ],
+   "sim": [
+    {
+     "name": "220",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Opava, Praskova",
+       "to": "Opava, Suché Lazce, Přerovec",
+       "at": [
+        "16:15",
+        "16:40"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Praskova",
+        "Opava, Anenská",
+        "Opava, Těšínská",
+        "Opava, Jatky",
+        "Opava, Ostroj",
+        "Opava, Papírny",
+        "Opava, Komárov, Oasa",
+        "Opava, Komárov, Balakom",
+        "Opava, Komárov, tělocvična",
+        "Opava, Komárov, střed",
+        "Opava, Komárov, Kravařov",
+        "Opava, Suché Lazce, dolní",
+        "Opava, Suché Lazce, ZD",
+        "Opava, Suché Lazce, střed",
+        "Opava,Suché Lazce, horní",
+        "Opava, Suché Lazce, Sedlinka",
+        "Opava, Suché Lazce, Přerovec"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Opava, Suché Lazce, Přerovec",
+       "to": "Opava, Praskova",
+       "at": [
+        "16:12",
+        "16:50"
+       ],
+       "lay": 2,
+       "stops": [
+        "Opava, Suché Lazce, Přerovec",
+        "Opava, Suché Lazce, Sedlinka",
+        "Opava,Suché Lazce, horní",
+        "Opava, Suché Lazce, střed",
+        "Opava, Suché Lazce, ZD",
+        "Opava, Suché Lazce, dolní",
+        "Opava, Komárov, Kravařov",
+        "Opava, Komárov, střed",
+        "Opava, Komárov, tělocvična",
+        "Opava, Komárov, Balakom",
+        "Opava, Komárov, Oasa",
+        "Opava, Ostroj",
+        "Opava, Jatky",
+        "Opava, Těšínská",
+        "Opava, Anenská",
+        "Opava, Praskova"
+       ],
+       "rt": 22
+      }
+     ]
+    }
+   ],
+   "note": "Praskova – Komárov – Suché Lazce, Přerovec, two trips an hour each way. About half the real buses also stop at Globus; here none does, and 203, 211 and 215 stop there."
+  }
+ },
+ "unmodelled": {
+  "228 and 229": "night lines, 23:20–3:15 only, over stops of the day lines."
+ },
+ "network_state": [],
+ "owner_checks": [],
+ "pak": {
+  "repo": "~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128",
+  "package": "VZ-ODIS-bus",
+  "packages": [
+   "VZ-ODIS-bus",
+   "VZ-DPOpava-bus",
+   "VZ-DPOpava-trolleybus",
+   "VZ-MHDHavirov-bus"
+  ],
+  "why": "Fleet desk (pak session simutrans-custom-czech-pak128-35), 21 Oct 2026: regional buses take VZ-ODIS-bus; Z-Group's white with the kraj logo is bila, Transdev Slezsko's Hlučínsko scheme is the red ring (bilacervenykruh) or the red Transdev logo (transdev); MDPO's buses take VZ-DPOpava-bus and its trolleybuses VZ-DPOpava-trolleybus (advertising wraps run in the plain livery, final). 22 Oct: the battery 32 Tr (314–323) take 32Tr_battery and the diesel-generator 26 Tr (305–306) 26TrDG, which can leave the wire (204's Vrchní street and Kylešovice škola).",
+  "types": {},
+  "paints": [],
+  "special": {},
+  "rules": [
+   [
+    "*",
+    "32 Tr battery",
+    "",
+    "VZ-DPOpava-32Tr-mdpobilocervena-32Tr_battery"
+   ],
+   [
+    "*",
+    "26 Tr diesel generator",
+    "",
+    "VZ-DPOpava-26Tr-mdpobilocervena-26TrDG"
+   ],
+   [
+    "*",
+    "26 Tr",
+    "",
+    "VZ-DPOpava-26Tr-mdpobilocervena-26Tr"
+   ],
+   [
+    "*",
+    "32 Tr",
+    "",
+    "VZ-DPOpava-32Tr-mdpobilocervena-32Tr"
+   ],
+   [
+    "*",
+    "36 Tr",
+    "",
+    "VZ-DPOpava-36Tr-mdpobilocervena-36Tr"
+   ],
+   [
+    "*",
+    "Citelis 12M",
+    "",
+    "VZ-DPOpava-Citelis_12M-mdpobilocervena-Citelis_12M"
+   ],
+   [
+    "*",
+    "Urbanway 10,5M",
+    "městské",
+    "VZ-DPOpava-Urbanway_10_5M-mdpobilocervena-Urbanway_10_5M"
+   ],
+   [
+    "*",
+    "Urbanway 12M",
+    "městské",
+    "VZ-DPOpava-Urbanway_12M-mdpobilocervena-Urbanway_12M"
+   ],
+   [
+    "*",
+    "SOR NSG 12",
+    "MDPO",
+    "VZ-DPOpava-SOR_NSG_12-mdpobilocervena-SOR_NSG_12"
+   ],
+   [
+    "*",
+    "SOR NS 12 electric",
+    "elektrobus",
+    "VZ-DPOpava-SOR_NS_12_electric-mdpobilagrafika-SOR_NS_12_electric"
+   ],
+   [
+    "*",
+    "SOR CNG 12",
+    "Transdev",
+    "VZ-ODIS-SOR_CNG_12-transdev-SOR_CNG_12"
+   ],
+   [
+    "*",
+    "SOR CNG 12",
+    "3ČSAD",
+    "VZ-ODIS-SOR_CNG_12-3csadbilozelena-SOR_CNG_12"
+   ],
+   [
+    "*",
+    "SOR CNG 12",
+    "bílá & logo dopravy",
+    "VZ-ODIS-SOR_CNG_12-bila-SOR_CNG_12"
+   ],
+   [
+    "*",
+    "SOR CNG 12",
+    "logo dopravy",
+    "~VZ-ODIS-SOR_CNG_12-bilazelenykruh-SOR_CNG_12"
+   ],
+   [
+    "*",
+    "SOR CNG 10,5",
+    "logo dopravy",
+    "VZ-ODIS-SOR_CNG_10_5-bila-SOR_CNG_10_5"
+   ],
+   [
+    "*",
+    "SOR BNG 10,5",
+    "",
+    "~VZ-MHDHavirov-SOR_BNG_10_5-havirovmodra-SOR_BNG_10_5"
+   ],
+   [
+    "*",
+    "Crossway LE LINE 12M",
+    "logo dopravy",
+    "VZ-ODIS-Crossway_LE_Line_12M_NP-bilacervenykruh-Crossway_LE_Line_12M_NP"
+   ],
+   [
+    "*",
+    "Citywide LE 13,7M",
+    "",
+    "VZ-ODIS-Citywide_LE_13_7M_CNG-bilacervenykruh-Citywide_LE_13_7M_CNG"
+   ],
+   [
+    "*",
+    "Citywide Suburban LE 12,6M",
+    "",
+    "VZ-ODIS-Citywide_Suburban_LE_12_6M_CNG-bila-Citywide_Suburban_LE_12_6M_CNG"
+   ],
+   [
+    "*",
+    "Citywide LE 12M",
+    "",
+    "VZ-ODIS-Citywide_LE_12M_CNG-bila-Citywide_LE_12M_CNG"
+   ],
+   [
+    "*",
+    "Lion",
+    "",
+    "VZ-ODIS-Lions_City_U_CNG-bila-Lions_City_U_CNG"
+   ]
+  ]
+ },
+ "other_sheets": {
+  "opavsko": {
+   "lines": [],
+   "label": "Opavsko · Hlučínsko",
+   "short": "Opavsko · Hlučínsko page",
+   "schedule": "../opavsko/data/derived/schedule.json"
+  }
+ },
+ "towns": [
+  "Bernartice n.Odrou",
+  "Bohumín",
+  "Bohuslavice",
+  "Bolatice",
+  "Branka u Opavy",
+  "Bratříkovice",
+  "Bravantice",
+  "Brumovice",
+  "Bruntál",
+  "Budišov n.Bud.",
+  "Budišovice",
+  "Bílov",
+  "Bílovec",
+  "Bílčice",
+  "Bítov",
+  "Bělkovice-Lašťany",
+  "Bělá",
+  "Březová",
+  "Chalupki",
+  "Chlebičov",
+  "Chuchelná",
+  "Chvalíkovice",
+  "Darkovice",
+  "Dobroslavice",
+  "Dolany",
+  "Dolní Benešov",
+  "Dolní Životice",
+  "Dvorce",
+  "Děhylov",
+  "Fulnek",
+  "Hať",
+  "Heřmanice u Oder",
+  "Heřmánky",
+  "Hladké Životice",
+  "Hlavnice",
+  "Hlubočec",
+  "Hlučín",
+  "Hněvošice",
+  "Holasovice",
+  "Horní Benešov",
+  "Horní Loděnice",
+  "Horní Životice",
+  "Hrabyně",
+  "Hradec n.Moravicí",
+  "Háj ve Slezsku",
+  "Jakartovice",
+  "Jakubčovice n.Odrou",
+  "Jeseník n.Odrou",
+  "Jezdkovice",
+  "Klimkovice",
+  "Kobeřice",
+  "Kozmice",
+  "Kravaře",
+  "Krnov",
+  "Kružberk",
+  "Kujavy",
+  "Kunín",
+  "Kyjovice",
+  "Lhotka u Litultovic",
+  "Lipina",
+  "Litultovice",
+  "Ludgeřovice",
+  "Malá Štáhle",
+  "Mankovice",
+  "Markvartovice",
+  "Melč",
+  "Mikolajice",
+  "Milotice n.Opavou",
+  "Mladecko",
+  "Mokré Lazce",
+  "Moravice",
+  "Moravský Beroun",
+  "Neplachovice",
+  "Nové Lublice",
+  "Nové Sedlice",
+  "Nový Jičín",
+  "Nowe Chalupki",
+  "Odry",
+  "Olbramice",
+  "Oldřišov",
+  "Olomouc",
+  "Opava",
+  "Ostrava",
+  "Otice",
+  "Petrov n.Des.",
+  "Pustá Polom",
+  "Píšť",
+  "Radkov",
+  "Raduň",
+  "Rapotín",
+  "Rohov",
+  "Rýmařov",
+  "Skřipov",
+  "Slatina",
+  "Slavkov",
+  "Služovice",
+  "Sobotín",
+  "Sosnová",
+  "Stará Ves",
+  "Staré Heřminovy",
+  "Staré Těchanovice",
+  "Strahovice",
+  "Stěbořice",
+  "Suchdol n.Odrou",
+  "Sudice",
+  "Svatoňovice",
+  "Svobodné Heřmanice",
+  "Tísek",
+  "Těškovice",
+  "Třebom",
+  "Uhlířov",
+  "Velká Polom",
+  "Velké Albrechtice",
+  "Velké Heraltice",
+  "Velké Hoštice",
+  "Vražné",
+  "Vrchy",
+  "Vršovice",
+  "Václavov",
+  "Vítkov",
+  "Větřkovice",
+  "Vřesina",
+  "Závada",
+  "Úvalno",
+  "Čermná ve Slezsku",
+  "Šenov u N.Jičína",
+  "Šilheřovice",
+  "Šternberk",
+  "Štáblovice",
+  "Štítina",
+  "Štěpánkovice",
+  "Šumperk"
+ ],
+ "towns_why": "the first part of every stop of the regional licences (new_sheet.py)",
+ "regular_not_diversion": {},
+ "area_home": {},
+ "service_day_label_en": "Tuesday 15 Dec 2026",
+ "vehicles_from": {
+  "day": "2026-10-20",
+  "label": "Tuesday 20 Oct 2026",
+  "why": "ODIS live map poll of 20 Oct 2026 and the registers of 22 Oct, as on the source sheet (v11)"
+ },
+ "coverage_exceptions": {}
+}
