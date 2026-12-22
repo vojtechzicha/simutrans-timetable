@@ -6657,12 +6657,12 @@
    "region": "Jihomoravský kraj",
    "kind": "kraj",
    "planId": "znojemsko",
-   "summary": "The regional buses, town buses and trains of Znojemsko, new design; buses that run on as another line are one Simutrans line where the bus really does. .",
+   "summary": "The regional buses, town buses and trains of Znojemsko: plain cards on regular intervals, every line at its real frequency. 71 Simutrans lines, 111 buses and 2 coaches, 109 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
-   "build": "python3 znojemsko/scripts/run.py --audits; python3 -I kraj/roster.py znojemsko registers/JMK/2026-12-18 --after <Brno buses taken list> <sheets before>; python3 kraj/new_spec.py znojemsko --force; python3 kraj/build.py znojemsko; python3 kraj/check.py znojemsko (from kraj/)",
-   "vehicleDay": "seznam-autobusu.cz IDS JMK records 1–18 Dec 2026 (registers/JMK/2026-12-18)",
+   "build": "python3 znojemsko/scripts/run.py --audits; python3 -I kraj/roster.py znojemsko registers/JMK/2026-12-22 --after registers/JMK/2026-12-22/brno_taken <sheets before>; python3 kraj/new_spec.py znojemsko --force; python3 kraj/build.py znojemsko; python3 kraj/check.py znojemsko (from kraj/)",
+   "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/JMK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
-   "notes": "Per-kraj page (kb/plan-per-kraj.md), designed and checked 18 Dec 2026 (designer, independent xhigh review, fixes, confirmation, kraj-wide cross-check). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Reviewed 22 Dec 2026: cards simplified (kb/rules/bus-sheets.md, \"Simplified cards\"), thin lines brought to their real frequency, vehicles reread, each step with a designer, an independent review and a confirmation, then the kraj-wide check (pipeline/audit/kraj_check.py). The design before it: pipeline/_snapshots/jmk-2026-12-22. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
      "at": "2026-12-19T00:30:00.000Z",
@@ -6678,6 +6678,11 @@
      "at": "2026-12-19T20:00:00.000Z",
      "version": 3,
      "note": "trains redesigned from the real unit rounds (owner, 19 Dec): S2 circuit, S3 Tišnov circuit, S4 real pairing, the JMK 550 extras coupled"
+    },
+    {
+     "at": "2026-12-22T18:08:00.000Z",
+     "version": 4,
+     "note": "simplified cards, real frequency, recorded buses back to 1 Sep, pak objects of VZ-IDSJMK; the coach Praha – Znojmo added; Znojmo – Retz an ÖBB double-deck set"
     }
    ]
   },

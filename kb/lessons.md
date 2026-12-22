@@ -927,7 +927,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   all become an hourly or two-hourly line with bent minutes and one or two buses. Read what was *accepted*, not only what was refused. With the interval first: 86 buses.
 - **22 Dec:** the same check found about 60 Jihomoravský lines thinner than the timetable, published on 19 Dec: 663 with 26 real trips each way typed 16 times, MHD Znojmo 803 with 21 typed 8 times.
   An every-480 row holds at most 8 departures, so a busy line typed that way can never be right. Now on plain intervals (`thin_both.py`), with fewer buses.
-- **22 Dec, result:** 423 → 418 Simutrans lines, 1,529 → 1,004 rows, 2,144 → 1,215 typed values, 669 → 666 buses, of them recorded on their own line 569 → 622, made up 65 → 9.
+- **22 Dec, result:** 423 → 417 Simutrans lines, 1,529 → 998 rows, 2,144 → 1,200 typed values, 669 → 663 buses, of them recorded on their own line 569 → 619, made up 65 → 9.
   Five designers, five independent reviewers, each sheet confirmed after its fixes; every review found something the scripts and the designer had not.
 - **22 Dec:** "Coaches: to come, no coach of these lines is in the records" was wrong: only the IDS JMK page had been read. The ČR page has up to 300 rows a line.
 - **22 Dec, last reading of the whole kraj:** the designer, the reviewer and three scripts had all accepted a "reason" why Znojemsko 810 was thin; a reader who counted buses per *village* saw that

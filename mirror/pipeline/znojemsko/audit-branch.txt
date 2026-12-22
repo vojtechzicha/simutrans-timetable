@@ -1,13 +1,55 @@
-======== znojemsko 5 legs read at a midpoint
+======== znojemsko 24 legs read at a midpoint
+[ok] 819: nádraží -> Hatě, FREEPORT (core_to Chvalovice)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('12:00', 'empty', ''), ('13:00', 'empty', ''), ('14:00', 'empty', ''), ('15:00', 'term', 'Chvalovice, Hatě, FREEPORT'), ('16:00', 'path', 'Chvalovice'), ('17:00', 'term', 'Chvalovice, Hatě, FREEPORT'), ('18:00', 'empty', ''), ('19:00', 'term', 'Chvalovice, Hatě, FREEPORT')]
+[ok] 819: Hatě, FREEPORT -> nádraží (knot Chvalovice)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('12:32', 'empty', ''), ('13:32', 'empty', ''), ('14:32', 'path', 'Chvalovice'), ('15:32', 'term', 'Chvalovice, Hatě, FREEPORT'), ('16:32', 'path', 'Chvalovice'), ('17:32', 'term', 'Chvalovice, Hatě, FREEPORT'), ('18:32', 'empty', ''), ('19:32', 'term', 'Chvalovice, Hatě, FREEPORT')]
+[ok] 815 Blanné: nádraží -> Blanné (core_to Kravsko, škola)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:40', 'empty', ''), ('14:40', 'path', 'Pavlice, na kopci'), ('16:40', 'empty', ''), ('18:40', 'empty', '')]
 [beyond] 158: obecní úřad -> u hostince (knot Miroslav, autobusová stanice)
       afternoon trips {'beyond': 3, 'term': 2}; window slots [('13:06', 'beyond', 'Višňové, náměstí'), ('14:06', 'beyond', 'Tavíkovice, hostinec'), ('15:06', 'term', 'Horní Dunajovice, obecní úřad'), ('16:06', 'beyond', 'Tavíkovice, hostinec'), ('17:06', 'term', 'Horní Dunajovice, obecní úřad')]
       ends off the path: {'beyond: Višňové, náměstí': 1, 'beyond: Tavíkovice, hostinec': 2}
 [beyond] 158: u hostince -> obecní úřad (knot Miroslav, autobusová stanice)
       afternoon trips {'beyond': 2, 'term': 2, 'path': 1}; window slots [('11:42', 'beyond', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('13:42', 'beyond', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('14:42', 'beyond', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('15:42', 'term', 'Břežany, u hostince'), ('16:42', 'path', 'Jiřice u Miroslavi'), ('17:42', 'term', 'Břežany, u hostince')]
       ends off the path: {'beyond: Hrušovany nad Jevišovkou, Lidická VÚPP': 2}
+[ok] 820: škola -> nádraží (core_to Jaroslavice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('12:59', 'empty', ''), ('13:59', 'empty', ''), ('14:59', 'term', 'Znojmo, nádraží'), ('15:59', 'term', 'Znojmo, nádraží'), ('16:59', 'term', 'Znojmo, nádraží'), ('17:59', 'path', 'Jaroslavice'), ('18:59', 'empty', ''), ('19:59', 'empty', '')]
 [ok] 811 + 444: nádraží -> Trstěnice (core_to Višňové, náměstí)
       afternoon trips {'path': 1, 'term': 4}; window slots [('15:58', 'term', 'Trstěnice'), ('16:58', 'term', 'Trstěnice')]
 [ok] 811 + 444: Trstěnice -> autobusové nádraží (core_to Vémyslice, u kostela)
       afternoon trips {'term': 4, 'path': 1}; window slots [('15:59', 'term', 'Moravský Krumlov, autobusové nádraží'), ('16:59', 'path', 'Vémyslice, u kostela')]
-[ok] 835: požární zbrojnice -> zámek (core_to Prosiměřice, hostinec)
-      afternoon trips {'term': 2, 'path': 1}; window slots [('14:31', 'term', 'Lechovice, zámek'), ('15:31', 'term', 'Lechovice, zámek'), ('17:31', 'path', 'Prosiměřice, hostinec')]
+[beyond] 812: nádraží -> hostinec (core_to Plaveč)
+      afternoon trips {'term': 3, 'path': 1, 'beyond': 1}; window slots [('13:41', 'path', 'Plaveč'), ('15:41', 'empty', ''), ('17:41', 'empty', ''), ('19:41', 'empty', '')]
+      ends off the path: {'beyond: Rouchovany': 1}
+[ok] 812: hostinec -> nádraží (core_to Mikulovice, škola)
+      afternoon trips {'term': 4}; window slots [('12:45', 'empty', ''), ('14:45', 'empty', ''), ('16:45', 'term', 'Znojmo, nádraží'), ('18:45', 'path', 'Mikulovice, škola')]
+[beyond] 810: nádraží -> hostinec (core_to Vítonice)
+      afternoon trips {'term': 1, 'path': 1, 'beyond': 3}; window slots [('12:42', 'term', 'Oleksovice, hostinec'), ('13:42', 'term', 'Oleksovice, hostinec'), ('14:42', 'empty', ''), ('15:42', 'empty', ''), ('16:42', 'beyond', 'Hostěradice, náměstí'), ('17:42', 'empty', ''), ('18:42', 'empty', ''), ('19:42', 'empty', '')]
+      ends off the path: {'beyond: Miroslav, autobusová stanice': 2, 'beyond: Hostěradice, náměstí': 1}
+[beyond] 810: hostinec -> nádraží (knot Vítonice)
+      afternoon trips {'term': 2, 'path': 1, 'beyond': 1}; window slots [('12:20', 'empty', ''), ('13:20', 'empty', ''), ('14:20', 'term', 'Oleksovice, hostinec'), ('15:20', 'path', 'Vítonice'), ('16:20', 'empty', ''), ('17:20', 'empty', ''), ('18:20', 'empty', ''), ('19:20', 'empty', '')]
+      ends off the path: {'beyond: Hostěradice, náměstí': 1}
+[ok] 830: penzion -> škola (core_to Štítary, obecní úřad)
+      afternoon trips {'term': 1, 'path': 3}; window slots [('12:25', 'term', 'Lubnice, škola'), ('13:25', 'empty', ''), ('14:25', 'term', 'Lubnice, škola'), ('15:25', 'empty', ''), ('16:25', 'path', 'Štítary, obecní úřad'), ('17:25', 'path', 'Lubnice, u kostela'), ('18:25', 'empty', ''), ('19:25', 'path', 'Bítov, náměstí')]
+[ok] 830: škola -> penzion (knot Štítary, obecní úřad)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('12:20', 'path', 'Bítov, náměstí'), ('13:20', 'term', 'Lubnice, škola'), ('14:20', 'path', 'Štítary, obecní úřad'), ('15:20', 'term', 'Lubnice, škola'), ('16:20', 'empty', ''), ('17:20', 'path', 'Bítov, náměstí'), ('18:20', 'empty', ''), ('19:20', 'empty', '')]
+[ok] 441: železniční stanice -> autobusové nádraží (core_to Dukovany, obec)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('12:42', 'empty', ''), ('13:42', 'path', 'Dukovany, obec'), ('14:42', 'path', 'Dukovany, EDU'), ('15:42', 'term', 'Hrotovice, autobusové nádraží'), ('16:42', 'path', 'Dukovany, EDU'), ('17:42', 'empty', ''), ('18:42', 'term', 'Hrotovice, autobusové nádraží'), ('19:42', 'path', 'Dukovany, obec')]
+[ok] 441: autobusové nádraží -> železniční stanice (knot Dukovany, obec)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('12:30', 'path', 'Dukovany, obec'), ('13:30', 'empty', ''), ('14:30', 'empty', ''), ('15:30', 'path', 'Dukovany, EDU'), ('16:30', 'term', 'Hrotovice, autobusové nádraží'), ('17:30', 'path', 'Dukovany, EDU'), ('18:30', 'empty', ''), ('19:30', 'term', 'Hrotovice, autobusové nádraží')]
+[ok] 442: železniční stanice -> autobusové nádraží (core_to Rešice, restaurace)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('12:42', 'empty', ''), ('13:42', 'path', 'Rouchovany'), ('14:42', 'term', 'Hrotovice, autobusové nádraží'), ('15:42', 'path', 'Rešice, restaurace'), ('16:42', 'path', 'Rouchovany'), ('17:42', 'empty', ''), ('18:42', 'path', 'Rouchovany'), ('19:42', 'empty', '')]
+[ok] 442: autobusové nádraží -> železniční stanice (knot Rouchovany)
+      afternoon trips {'term': 2}; window slots [('12:45', 'empty', ''), ('13:45', 'empty', ''), ('14:45', 'empty', ''), ('15:45', 'empty', ''), ('16:45', 'empty', ''), ('17:45', 'empty', ''), ('18:45', 'empty', ''), ('19:45', 'empty', '')]
+[beyond] 164 + 446: náměstí -> obecní úřad (core_to Loděnice, škola)
+      afternoon trips {'path': 1, 'beyond': 6}; window slots [('13:39', 'path', 'Loděnice, škola'), ('18:44', 'term', 'Loděnice, obecní úřad')]
+      ends off the path: {'beyond: Moravský Krumlov, autobusové nádraží': 5, 'beyond: Kubšice, křižovatka': 1}
+[ok] 835: zámek -> požární zbrojnice (core_to Kyjovice)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('12:00', 'empty', ''), ('13:00', 'empty', ''), ('14:00', 'term', 'Žerotice, požární zbrojnice'), ('15:00', 'term', 'Žerotice, požární zbrojnice'), ('16:00', 'empty', ''), ('17:00', 'term', 'Žerotice, požární zbrojnice'), ('18:00', 'empty', ''), ('19:00', 'empty', '')]
+[ok] 835: požární zbrojnice -> zámek (knot Prosiměřice, hostinec)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('12:31', 'empty', ''), ('13:31', 'path', 'Kyjovice'), ('14:31', 'term', 'Žerotice, požární zbrojnice'), ('15:31', 'term', 'Žerotice, požární zbrojnice'), ('16:31', 'empty', ''), ('17:31', 'empty', ''), ('18:31', 'empty', ''), ('19:31', 'empty', '')]
+[ok] MHD Znojmo 801: točna -> Hradiště, sýpka (core_to Znojmo, nádraží)
+      afternoon trips {'term': 5, 'path': 3}; window slots [('12:41', 'path', 'Znojmo, náměstí Komenského'), ('13:41', 'term', 'Znojmo, Hradiště, sýpka'), ('14:41', 'path', 'Znojmo, nádraží'), ('15:41', 'term', 'Znojmo, Hradiště, sýpka'), ('16:41', 'path', 'Znojmo, nádraží'), ('17:41', 'term', 'Znojmo, Hradiště, sýpka'), ('18:41', 'path', 'Znojmo, nádraží'), ('19:41', 'term', 'Znojmo, Hradiště, sýpka')]
+[ok] MHD Znojmo 801: Hradiště, sýpka -> točna (knot Znojmo, nádraží)
+      afternoon trips {'path': 5, 'term': 4}; window slots [('12:11', 'empty', ''), ('13:11', 'empty', ''), ('14:11', 'empty', ''), ('15:11', 'term', 'Znojmo, Hradiště, sýpka'), ('16:11', 'term', 'Znojmo, Hradiště, sýpka'), ('17:11', 'empty', ''), ('18:11', 'empty', ''), ('19:11', 'empty', '')]
+[ok] MHD Znojmo 803: požární zbrojnice -> Nemocnice (core_to Znojmo, Pod Soudním vrchem)
+      afternoon trips {'term': 10, 'path': 4}; window slots [('12:09', 'empty', ''), ('12:29', 'empty', ''), ('12:49', 'empty', ''), ('13:09', 'empty', ''), ('13:29', 'term', 'Znojmo, Nemocnice'), ('13:49', 'term', 'Znojmo, Nemocnice'), ('14:09', 'term', 'Znojmo, Nemocnice'), ('14:29', 'term', 'Znojmo, Nemocnice'), ('14:49', 'term', 'Znojmo, Nemocnice'), ('15:09', 'term', 'Znojmo, Nemocnice'), ('15:29', 'term', 'Znojmo, Nemocnice'), ('15:49', 'path', 'Znojmo, Pod Soudním vrchem'), ('16:09', 'term', 'Znojmo, Nemocnice'), ('16:29', 'path', 'Znojmo, Pod Soudním vrchem'), ('16:49', 'empty', ''), ('17:09', 'empty', ''), ('17:29', 'empty', ''), ('17:49', 'empty', ''), ('18:09', 'empty', ''), ('18:29', 'empty', ''), ('18:49', 'empty', ''), ('19:09', 'empty', ''), ('19:29', 'empty', ''), ('19:49', 'empty', '')]

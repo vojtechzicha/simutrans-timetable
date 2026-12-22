@@ -40,7 +40,7 @@ c.update(
        'Every licence, the town lines included, is in the bus export; the city-transport export holds none of them.'),
   line_numbers={**{l: l for l in MHD}, **{l: l for l in COACH}},
   extra_lics={**{l: a for a, *_ in OPS for l in of(a)}, **{l: 'coach' for l in COACH}, **{l: 'mhdznojmo' for l in MHD}}),
- line_labels={**{l: f'MHD Znojmo {l[-3:]}' for l in MHD}, '183102': 'Coach Praha – Znojmo'},
+ line_labels={**{l: f'MHD Znojmo {l[-3:]}' for l in MHD}, '183102': 'Coach 102'},
  areas=[dict(id=a, name=f'Regional lines, {s}', prefix='NONE', kind='regional', ic=ic, operator=op, operator_short=s, branch=s, depot='', fleet=[],
              licences=('Licences ' if len(of(a)) > 1 else 'Licence ') + ', '.join(of(a))) for a, ic, op, s in OPS] +
   [dict(id='mhdznojmo', name='MHD Znojmo', prefix='NONE', kind='mhd', ic='25332473', town='Znojmo', operator='AKV bus a.s.', operator_short='AKV bus', branch='AKV bus', depot='', fleet=[], licences='Licences ' + ', '.join(MHD)),

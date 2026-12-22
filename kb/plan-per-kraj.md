@@ -150,7 +150,7 @@ Published 18 Dec 2026 as per-kraj pages (Mladá Boleslav new, its buses from the
 
 ### Jihomoravský: 7 sheets
 Published 19 Dec 2026; the four old Brno sheets left the site (catalog `retired`, `supersededBy`), the 11 built tram marks moved over. Reviewed 22 Dec 2026: simplified cards, every line at
-its real frequency, coaches added, real vehicles (622 of the 666 regional buses are recorded on their line). None of it is built yet: the save of 22 Dec has only older lines (600…, no timetable, 15 buses on eleven of them), listed on each page under "In the game".
+its real frequency, coaches added, real vehicles (619 of the 663 regional buses are recorded on their line). None of it is built yet: the save of 22 Dec has only older lines (600…, no timetable, 15 buses on eleven of them), listed on each page under "In the game".
 
 | Sheet | Cards | Simutrans lines | Vehicles | Built | State |
 |---|---:|---:|---:|---|---|
@@ -160,7 +160,7 @@ its real frequency, coaches added, real vehicles (622 of the 666 regional buses 
 | Brno-venkov | 70 | 100 | 170 buses, 3 coaches; 15 train cards | 0 | reviewed |
 | Břeclavsko · Hodonínsko | 69 | 97 | 164 buses; 11 train cards | 0 | reviewed |
 | Vyškovsko | 35 | 60 | 86 buses; 2 train cards | – | reviewed |
-| Znojemsko | 39 | 72 | 114 buses, 2 coaches; 2 train cards | – | reviewed |
+| Znojemsko | 39 | 71 | 111 buses, 2 coaches; 2 train cards | – | reviewed |
 
 ### Olomoucký: 6 sheets
 
