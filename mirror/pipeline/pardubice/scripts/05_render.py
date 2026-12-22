@@ -7,12 +7,17 @@ from pipeline/brno-trolleybus/assets/extra.css.html) plus assets/page_extra.css.
 bus red). Sections: network at 16:00, Simutrans schedule, vehicles by line (trolleybus and bus groups), pak128 objects,
 depot, and the reference kept from the old per-line sheet (battery sections, stops and their lines, termini, specials and
 closures, lines left out), then "Not counted" and the method.
+
+State flag typed_rows (22 Dec 2026): every row says in one line which real departures it stands for (row['x'] from 03), every typed value
+carries its own real time, and the cards say in plain words which vehicles were logged, chosen or left over (state.branch_note: one
+sentence per branch line).
 """
 import argparse, collections, datetime, html, os, re
 from common import ASSETS, PROJECT, BRNO_STYLE, BRNO_EXTRA, state, load, der, mm, hm
 
 ap = argparse.ArgumentParser(); ap.add_argument('--state', required=True); S = state(ap.parse_args().state)
 X = S['texts']
+PLAIN = bool(S.get('typed_rows'))
 NET = load(der(S, 'network.json')); FL = load(der(S, 'fleet.json'))
 PM = load(os.path.join(ASSETS, 'pak_map.json')); INST = load(os.path.join(ASSETS, 'pak_installed.json'))
 REF = load(os.path.join(ASSETS, 'reference.json'))
@@ -52,7 +57,7 @@ def cell(u, dep=True):
     num = (f'<span class="dot dk"></span>' if dep else '') + f'<span class="veh" data-v="{E(u["num"])}">{E(u["num"])}</span>' + \
           (f' <span class="vd">· {E(DEPOT_NAME.get(u["depot"], u["depot"]))}</span>' if dep else '')
     marks = (' <span class="batmark">traction battery</span>' if u['battery'] else '') + \
-            (' <span class="chip des">designed</span>' if u.get('designed') and not u.get('spare') else '') + \
+            ('' if PLAIN and dep else f' <span class="chip des">{"other day" if PLAIN and u.get("lastrun") else "designed"}</span>' if u.get('designed') and not u.get('spare') else '') + \
             (' <span class="chip bus">bus</span>' if u.get('sub') else '')
     ty = E(u['pak'].get('full') or u['type']) + f' <span class="muted">· {length(u)}</span>' + marks
     return f'<div class="vb"><span class="vn">{num}</span><span class="vt">{ty}</span><span class="vp">{pakcore(u)}</span></div>'
@@ -107,7 +112,18 @@ w('</table></div>')
 w(f'<p class="sub" style="margin-top:12px">{X["network_after"]}</p>')
 
 # ---- schedule -------------------------------------------------------------------------------------------------------
+rows3 = lambda xs: ' <br>'.join(' '.join(xs[i:i + 3]) for i in range(0, len(xs), 3))      # three times a line: the cell does not wrap
 def match(r):
+    if PLAIN:
+        x = r['x']; ex = [m for m in x['real'] if x['n'] and x['a'] <= m <= x['b']]; rest = [m for m in x['real'] if m not in ex]; tm = lambda ms: ', '.join(hm(m) for m in ms)
+        if r['every'] >= 60 and x['n'] < 3:       # a slot or two in the afternoon: which of them are real trips, and the real trips beside them
+            slots = [m for m in range(*((720, 1200) if r['every'] == 480 else (780, 1111))) if m % r['every'] in r['real']]
+            ex = [m for m in slots if m in x['real']]; rest = [m for m in x['real'] if m not in ex]
+            ok = len(ex) == len(slots) if r['every'] == 480 else ex and (x['n'] == 2 or len(ex) * 2 >= len(slots))
+            t = tm(ex) + (f'; other real trip{"s" if len(rest) > 1 else ""} {tm(rest)}' if rest else '')
+        else: ok, t = x['n'] >= 3, (f'{hm(x["a"])}–{hm(x["b"])}' if x['n'] else '')
+        t = f'<span class="chip ok">exact</span> {t}' if ok else f'<span class="chip warn">approximate</span> real trips {tm(x["real"])}'
+        return t + (f'<br><span class="muted">{E(r["note"])}</span>' if r.get('note') else '')
     return match_(r) + (f'<br><span class="muted">{E(r["note"])}</span>' if r.get('note') else '')
 def match_(r):
     if S.get('size_from_pattern') and r['how'] in ('approx', 'override') and not (r['how'] == 'override' and r['exact']):
@@ -148,7 +164,14 @@ for grp in S['groups']:
             else:
                 real = f'<small class="real">real {", ".join(hm(x) if r["every"] == 1440 else str(x) for x in r["real"][:1])}' + (f'; {", ".join(hm(x) if r["every"] == 1440 else str(x) for x in r["real"][1:])}' if r['real'][1:] else '') + '</small>'
                 setv = r['set']; daily = r['every'] == 1440
-                if r['every'] != 1440 and 60 % r['every']:      # every 45, 48, 90, 96, 120, 180, 480 (11 Dec 2026): each typed value with its real clock time
+                if PLAIN:       # each typed value with its own real time: the minutes of the hour, or the first departure from 13:00 on
+                    I = r['every']
+                    # (every 40 and more: all departures 13:00-18:30; every 480: the one between 12:00 and 20:00)
+                    lab = lambda v: rows3([':%02d' % m for m in range((v + 1) % I, 60, I)] if 60 % I == 0 else
+                                          [hm(t) for t in range(720 if I == 480 else 780, 1200 if I == 480 else 1111) if t % I == (v + 61) % I])
+                    real = f'<small class="real">leaves {lab(setv[0])}</small>'
+                    also = ' '.join(f'<span class="dv">{x}<small class="real">leaves {lab(x)}</small></span>' for x in setv[1:]) or '–'
+                elif r['every'] != 1440 and 60 % r['every']:      # every 45, 48, 90, 96, 120, 180, 480 (11 Dec 2026): each typed value with its real clock time
                     f0 = int(r['span'].split('–')[0].split(':')[0]) * 60 + int(r['span'].split('–')[0].split(':')[1])
                     clock = lambda v: hm(next(t for t in range(f0, f0 + r['every']) if t % r['every'] == (v + 61) % r['every']))
                     real = f'<small class="real">{clock(setv[0])} real</small>'
@@ -158,15 +181,20 @@ for grp in S['groups']:
                     real = f'<small class="real">{hm(r["real"][0])} real</small>'
                 else:
                     also = ', '.join(map(str, setv[1:])) or '–'
-                w(f'<td>{lbl}</td><td class="big">{r["every"]}</td><td class="big">{setv[0]}{real}</td><td class="big{" wrapv" if daily or 60 % r["every"] else ""}">{also}</td><td class="muted">auto</td>'
+                w(f'<td>{lbl}</td><td class="big">{r["every"]}</td><td class="big">{setv[0]}{real}</td><td class="big{" wrapv" if PLAIN or daily or 60 % r["every"] else ""}">{also}</td><td class="muted">auto</td>'
                   f'<td class="n">{("%g" % r["perh"]) if r.get("perh") is not None else "–"}</td><td class="note">{match(r)}'
                   + (f'<br><span class="muted">merged minutes of other patterns from this stop: {" ".join(r["merged"])}</span>' if r.get('merged') and r.get('how') not in ('override', 'approx') else '') + '</td>')
             if i == 0:
                 us = LINES.get(s['id'], []); nn = sum(1 for u in us if not u.get('spare')); nd = sum(1 for u in us if u.get('designed') and not u.get('spare'))
                 how = {'round trip': 'by timetable cycle', 'loop round trip': 'by timetable cycle (loop)'}.get(s['how'], s['how'])
-                if S.get('size_from_pattern') and not s.get('need_why'):     # 11 Dec 2026: the round of the typed slots
+                if S.get('size_from_pattern') and not PLAIN and not s.get('need_why'):     # 11 Dec 2026: the round of the typed slots
                     how = f'{s["pattern"]} by the typed slots (round {s["cycle"]} min)' + (f', +{s["onroad_extra"]} for the most on the road at once ({DL[s["line"]]["onroad"]} on line {s["line"]})' if s.get('onroad_extra') else '')
                     s = dict(s, need_why=how)
+                no_ = sum(1 for u in us if u.get('designed') and not u.get('spare') and u.get('lastrun'))
+                if PLAIN:
+                    w(f'<td rowspan="{n}" class="note"><b>{s["need"]}</b> needed' + (f': {E(s["need_why"])}' if s.get('need_why') else f' (round {s["cycle"]} min)' if s['rows'][0]['every'] < 480 else '')
+                      + f'<br><b>{nn - nd}</b> recorded that day' + (f', <b>{no_}</b> on other days' if no_ else '') + (f', <b>{nd - no_}</b> designed' if nd - no_ else '') + (f', {sum(1 for u in us if u.get("spare") and not u.get("designed"))} more not needed' if any(u.get('spare') and not u.get('designed') for u in us) else '') + '</td></tr>')
+                    continue
                 w(f'<td rowspan="{n}" class="note"><b>{s["need"]}</b> needed{":" if S.get("size_from_pattern") else ""} ' + (E(s['need_why']) if s.get('need_why') else E(how) + (f' ({s["cycle"]} min)' if s.get('cycle') else '')
                   + (f', incl. +{s["onroad_extra"]} for the most on the road at once' if s.get('onroad_extra') else '')
                   + (', at least 1 for a thin line' if s.get('min_one') else ''))
@@ -179,6 +207,9 @@ w(f'<p class="sub" style="margin-top:12px">{X["schedule_after"]}</p>')
 # ---- vehicles by line -------------------------------------------------------------------------------------------------
 w(f'<h2 id="lines">Vehicles by line</h2><p class="sub">{X["lines"]}</p>')
 groups_of = collections.defaultdict(list)
+def plain_note(n):        # the records' Czech notes
+    n = re.sub(r'^náhrada za (\S+)$', r'replaced \1 that day', n.strip()); n = re.sub(r'^nahrazen (\S+)$', r'replaced by \1', n)
+    return {'odpoledne': 'afternoon', 'ráno': 'morning'}.get(n, n)
 for s in SIM: groups_of[S.get('records_of', {}).get(s['line'], s['line'])].append(s['id'])
 for grp in S['groups']:
     w(f'<h3 class="grouphead">{"Trolleybus lines" if grp == "trolleybus" else "Bus lines"}</h3><div class="grid">')
@@ -190,20 +221,37 @@ for grp in S['groups']:
         for k, c in mix.most_common(): w(f'<span class="tchip"><b>{c}×</b> {E(k)}</span>')
         w(f'</div></div><div class="count"><b>{len(uc)}</b><span>{"trolleybuses" if grp == "trolleybus" else "buses"}</span></div></header>')
         ref = REF['lines'].get(s['line'], {})
-        if s['main'] and ref.get('note'): w(f'<p class="pooltext">{ref["note"]}</p>')
-        if s['id'] in S['battery_required']:
+        if PLAIN:
+            if s['main']: w(f'<p class="pooltext">{ref["note"]}</p>')
+            elif S['branch_note'].get(s['id']): w(f'<p class="pooltext">{S["branch_note"][s["id"]]}</p>')
+            if s['id'] in S['battery_required']: w(f'<p class="pooltext"><span class="chip bat">battery</span> {E(S["battery_required"][s["id"]])}. Only trolleybuses with a traction battery run here.</p>')
+            R = FL.get('records_of', S.get('records_of', {})).get(s['line']); veh_ = 'trolleybuses' if grp == 'trolleybus' else 'buses'
+            own = [x['id'] for x in SIM if x['line'] == s['line']]; nd = sum(1 for u in uc if u.get('designed')); nl = len(uc) - nd
+            if R: w(f'<p class="pooltext"><span class="chip pool">pool</span> {E(S["pool_text"][s["line"]])}</p>')
+            elif len(own) > 1 and nl: w(f'<p class="pooltext"><span class="chip">split</span> The records name only line {E(s["line"])}: which of its {veh_} run {E(", ".join(own[:-1]))} and {E(own[-1])} is a choice.</p>')
+            if nd:
+                one = 'trolleybus' if grp == 'trolleybus' else 'bus'; W_ = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five'}
+                no_ = sum(1 for u in uc if u.get('lastrun') and u.get('designed')); nn_ = nd - no_; day_ = E(nice(S['vehicles_date']).rsplit(' ', 1)[0])
+                t = (f'{W_.get(nl, nl)} of the {s["need"]} {"was" if nl == 1 else "were"} recorded on the line on {day_}. ' if nl else f'no {one} was recorded on the line on {day_}. ')
+                if no_: t += f'{W_.get(no_, no_).capitalize()} ran it on {"another day" if no_ == 1 else "other days"} (below) and {"was" if no_ == 1 else "were"} not out on {day_}. '
+                if nn_: t += f'{W_.get(nn_, nn_).capitalize()} {"is" if nn_ == 1 else "are"} designed: a free real {one} of the line’s usual type.'
+                t = t[0].upper() + t[1:]
+                w('<p class="pooltext"><span class="chip des">vehicles</span> ' + t.strip() + '</p>')
+        elif s['main'] and ref.get('note'): w(f'<p class="pooltext">{ref["note"]}</p>')
+        if s['id'] in S['battery_required'] and not PLAIN:
             w(f'<p class="pooltext"><span class="chip bat">battery</span> {E(S["battery_required"][s["id"]])}: only trolleybuses with a traction battery run this line.</p>')
         R = S.get('records_of', {}).get(s['line'])
-        if R:
+        if PLAIN: pass
+        elif R:
             w(f'<p class="pooltext"><span class="chip pool">pool</span> {E(S["pool_text"][s["line"]])}</p>')
         elif len([x for x in groups_of[s['line']]]) > 1:
             sibs = groups_of[s['line']]
             w(f'<p class="pooltext"><span class="chip">split, a choice</span> DPMP records line {E(s["line"])} as one set of kurzy, shared here between Simutrans lines {", ".join(sibs)} by timetable need'
               + (' (battery cars to the battery line first)' if any(x in S['battery_required'] for x in sibs) else '') + '. The records do not say which branch a kurz ran.</p>')
         nsp = len(us) - len(uc); nlog = sum(1 for u in us if not u.get('designed')); nd = sum(1 for u in uc if u.get('designed'))
-        if nd:
+        if nd and not PLAIN:
             w(f'<p class="pooltext"><span class="chip des">designed</span> {nlog} logged against {s["need"]} needed. {nd} designed, not recorded: real cars from the line’s history that were not out anywhere on {E(nice(S["vehicles_date"]))}. {E(S.get("short_text", {}).get(s["id"], ""))}</p>')
-        if nsp:
+        if nsp and not PLAIN:
             nlog_sp = sum(1 for u in us if u.get('spare') and not u.get('designed'))
             if nlog_sp: w(f'<p class="pooltext"><span class="chip spare">not needed</span> {len([u for u in us if not u.get("designed")])} logged against {s["need"]} needed; {nlog_sp} marked not needed, keeping every type of the line among the counted vehicles and dropping afternoon-only kurzy, then the highest kurz numbers, first.</p>')
             if nsp - nlog_sp: w(f'<p class="pooltext"><span class="chip spare">not needed</span> {nsp - nlog_sp} more free cars of the line’s history, not used.</p>')
@@ -211,7 +259,11 @@ for grp in S['groups']:
         for u in us:
             sp = u.get('spare')
             k = f'{E(u["rec"])}/{u["kurz"]}' if u['kurz'] is not None else '–'
-            if u.get('designed'):
+            if PLAIN:
+                w_ = re.sub(r"^covers the .*? type of the line's roster; ", '', u.get('why', '')); w_ = re.sub(r'last (ran line \S+ on \w+ \d+ \w+ \d+)(?:,.*)?$', r'\1', w_)
+                w_ = re.sub(r"^no free car in the line's own history; a free (.*?) \(the line's usual type.*$", r'a free \1, the usual type of the line', w_); w_ = re.sub(r"^free car of the line's history, last", 'last', w_)
+                note = ('<span class="chip spare">not needed</span> ' if sp else f'<span class="chip des">{"other day:" if u.get("lastrun") else "designed:"}</span> ' if u.get('designed') else '') + E(w_ if u.get('designed') else plain_note(u['note']))
+            elif u.get('designed'):
                 note = ('<span class="chip spare">not needed</span> ' if sp else '<b>designed, not recorded.</b> ') + E(u['why'])
             else:
                 note = ('<span class="chip spare">not needed</span> ' if sp else '') + E(u['note'])
@@ -290,13 +342,13 @@ w('</div>')
 
 # ---- not counted ---------------------------------------------------------------------------------------------------------
 V = load(der(S, 'vehicles.json'))
-w(f'<h2 id="excluded">Not counted</h2><p class="sub">Records from {E(nice(S["vehicles_date"]))} left out of the afternoon count: morning duties, replaced cars and the night lines.</p>'
+w(f'<h2 id="excluded">Not counted</h2><p class="sub">Records {"of" if PLAIN else "from"} {E(nice(S["vehicles_date"]))} {"that are on no card, and why." if PLAIN else "left out of the afternoon count: morning duties, replaced cars and the night lines."}</p>'
   '<div class="scroll"><table><tr><th>Kurz</th><th>Vehicle · type · pak object</th><th>Why</th></tr>')
 for x in FL['excluded']:
     v = V.get(x['cid'], {})
     u = dict(num=x['num'], type=v.get('type', '?'), depot=v.get('depot', ''), battery=False, pak=dict(full=PM['types'].get(v.get('type'), {}).get('full', v.get('type')), m=PM['types'].get(v.get('type'), {}).get('m')))
     u['pak'].update(obj=None)
-    w(f'<tr><td class="n">{E(x["line"])}/{E(x["kurz"])}</td><td><div class="vb"><span class="vn"><span class="veh">{E(u["num"])}</span> <span class="vd">· {E(DEPOT_NAME.get(u["depot"], u["depot"]))}</span></span><span class="vt">{E(u["pak"]["full"])} <span class="muted">· {length(u)}</span></span></div></td><td class="note">{E(x["why"])}</td></tr>')
+    w(f'<tr><td class="n">{E(x["line"])}/{E(x["kurz"])}</td><td><div class="vb"><span class="vn"><span class="veh">{E(u["num"])}</span> <span class="vd">· {E(DEPOT_NAME.get(u["depot"], u["depot"]))}</span></span><span class="vt">{E(u["pak"]["full"])} <span class="muted">· {length(u)}</span></span></div></td><td class="note">{E(re.sub(r" \((ráno|ranní)\)", "", re.sub(r"replaced during the day .nahrazen (.*?).$", r"replaced during the day by \1", x["why"])) if PLAIN else x["why"])}</td></tr>')
 w('</table></div>')
 w(f'<p class="sub" style="margin-top:16px"><b>DPMP lines left out of the model:</b></p><div class="scroll"><table><tr><th>Line</th><th>Why</th></tr>')
 for L, why in S['left_out'].items(): w(f'<tr><td><span class="badge sm off">{E(L)}</span></td><td class="note">{why}</td></tr>')
@@ -321,6 +373,9 @@ w('''<script>
   });
 })();
 </script>''')
+if PLAIN:      # plain words outside the cards' own vehicle table (kraj/build.py reads that one by its header "Kurz")
+    i = max(k for k, x in enumerate(out) if '<h2 id="pak">' in x)
+    for k in range(i, len(out)): out[k] = out[k].replace('<th>Kurz</th>', '<th>Course</th>').replace('<td class="n">designed</td>', '<td class="n">–</td>').replace('vehicles at 16:00', 'vehicles on the lines').replace('Vehicles at 16:00', 'Vehicles').replace('works another kurz', 'works another course').replace('line 98/99 is not on the sheet', 'night line')
 dest = os.path.join(PROJECT, S['output'])
 open(dest, 'w', encoding='utf-8').write(''.join(out))
 print('rendered', dest, len(units), 'vehicles,', ndes, 'designed,', NSP, 'not needed')

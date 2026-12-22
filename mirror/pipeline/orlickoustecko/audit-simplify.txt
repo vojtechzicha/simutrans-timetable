@@ -1,0 +1,116 @@
+# Simplify check, orlickoustecko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 1)
+2. SWITCH: 6 Simutrans lines change number; each must be a through join
+   870 910 + 870: 870 / 910
+   870 870 + 871: 870 / 871
+   904 904 + 907: 904 / 907
+   950 950 + 980: 950 / 980
+   963 963 + 960: 960 / 963
+   903 903 + 940: 903 / 940
+
+3-4. TRIPS and RATE of the public lines that changed (33): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   705100   real  21 |  14 →  11 |  15 |  18 →  15 |  20 →  24
+   860      real  13 |  11 →  10 |  12 |  12 →  12 |  16 →  16
+   870      real  18 |  11 →   9 |  15 |  14 →  14 |  18 →  22
+   871      real   9 |   4 →   1 |   2 |   4 →   2 |   4 →   6
+   903      real  12 |   6 →   8 |   9 |   7 →   9 |   8 →  12
+   906      real   6 |   4 →   1 |   2 |   4 →   2 |   4 →   8
+   910      real  12 |   7 →   5 |   5 |   9 →   5 |  16 →   8   THIN
+   912      real  13 |  13 →  13 |  13 |  13 →  13 |  16 →  16
+   913      real  18 |  16 →  14 |  16 |  14 →  16 |  24 →  24
+   922      real   7 |   5 →   2 |   7 |   5 →   7 |   5 →  12
+   923      real  14 |   7 →   3 |   8 |   7 →   8 |   6 →  18
+   924      real   5 |   4 →   5 |   5 |   4 →   4 |   4 →   6
+   925      real   8 |   6 →   6 |   8 |   7 →   7 |  12 →  16
+   926      real   9 |   6 →   4 |   7 |   6 →   7 |   6 →  11
+   927      real   9 |   4 →   2 |   3 |   6 →   3 |   8 →   8
+   930      real  21 |  16 →   8 |  14 |  20 →  14 |  26 →  24
+   931      real   7 |   5 →   7 |   7 |   5 →   7 |   6 →   7
+   932      real  16 |  15 →   5 |   6 |  16 →   6 |  24 →  12   THIN
+   934      real  14 |  10 →   9 |  14 |  14 →  14 |  16 →  16
+   935      real   7 |   7 →   3 |   5 |   6 →   5 |  16 →   8
+   940      real  11 |   9 →   2 |   3 |   9 →   2 |  14 →  12
+   950      real  18 |  18 →  16 |  16 |  18 →  15 |  26 →  20
+   951      real   3 |   3 →   3 |   3 |   3 →   3 |   4 →   8
+   953      real   9 |   3 →   5 |   5 |   3 →   4 |   6 →   9
+   954      real   5 |   3 →   2 |   2 |   3 →   2 |   6 →   8
+   960      real  11 |  10 →  11 |  11 |   9 →  11 |  16 →  16
+   963      real  13 |  13 →  13 |  13 |  13 →  13 |  16 →  16
+   964      real  22 |   8 →  14 |  17 |   9 →  17 |  10 →  18
+   970      real  26 |  23 →  25 |  26 |  25 →  26 |  32 →  34
+   971      real  12 |   6 →   1 |   6 |   6 →   6 |  10 →  12
+   973      real   5 |   5 →   3 |   5 |   5 →   5 |  16 →   6
+   980      real  20 |  17 →  17 |  17 |  17 →  17 |  20 →  26
+   982      real   6 |   2 →   4 |   4 |   2 →   4 |   2 →   6
+
+LOST trips (had a slot, now none within 10 min or cut short): 58
+   705100/40 Ústí nad Orlicí, Kerhartice, splav 12:43 → Ústí nad Orlicí, Kerhartice, splav 13:23: no slot
+   705100/21 Ústí nad Orlicí, Kerhartice, splav 12:50 → Ústí nad Orlicí, Kerhartice, splav 13:31: no slot
+   705100/33 Ústí nad Orlicí, Kerhartice, splav 16:41 → Ústí nad Orlicí, Kerhartice, splav 17:23: no slot
+   705100/50 Ústí nad Orlicí, Kerhartice, splav 16:41 → Ústí nad Orlicí, železniční stanice 17:17: nearest slot 12 min off
+   705100/52 Ústí nad Orlicí, železniční stanice 17:47 → Ústí nad Orlicí, železniční stanice 18:17: nearest slot 15 min off
+   870/74 Tatenice, točna 14:19 → Lanškroun, autobusové nádraží 14:35: nearest slot 11 min off
+   871/6 Tatenice, točna 12:14 → Cotkytle, Herbortice, točna 12:38: no slot
+   871/7 Cotkytle, Herbortice, točna 12:39 → Tatenice, točna 13:13: nearest slot 25 min off
+   871/8 Tatenice, točna 13:19 → Cotkytle, Herbortice, točna 13:43: no slot
+   906/9 Ústí nad Orlicí, autobusové nádraží 12:50 → Ústí nad Orlicí, Dolní Houžovec 13:14: nearest slot 20 min off
+   906/12 Ústí nad Orlicí, Dolní Houžovec 13:20 → Ústí nad Orlicí, autobusové nádraží 13:37: nearest slot 25 min off
+   906/14 Ústí nad Orlicí, Dolní Houžovec 15:00 → Ústí nad Orlicí, autobusové nádraží 15:17: nearest slot 45 min off
+   910/26 Lanškroun, autobusové nádraží 12:30 → Svitavy, autobusové nádraží 13:25: nearest slot 50 min off
+   910/54 Lanškroun, autobusové nádraží 14:20 → Svitavy, autobusové nádraží 14:55: nearest slot 60 min off
+   910/28 Lanškroun, autobusové nádraží 14:30 → Svitavy, autobusové nádraží 15:25: nearest slot 50 min off
+   910/19 Svitavy, autobusové nádraží 15:05 → Lanškroun, autobusové nádraží 15:40: nearest slot 60 min off
+   923/10 Proseč, náměstí 14:45 → Vysoké Mýto, autobusové nádraží 15:30: nearest slot 35 min off
+   923/17 Vysoké Mýto, autobusové nádraží 14:45 → Proseč, náměstí 15:22: nearest slot 39 min off
+   926/14 Choceň, kino 16:00 → Vysoké Mýto, autobusové nádraží 16:39: nearest slot 25 min off
+   926/17 Vysoké Mýto, autobusové nádraží 16:15 → Choceň, kino 16:32: nearest slot 34 min off
+   927/5 Vysoké Mýto, autobusové nádraží 12:05 → Jenišovice, obecní úřad 12:30: nearest slot 15 min off
+   927/8 Jenišovice, obecní úřad 12:45 → Vysoké Mýto, autobusové nádraží 13:17: nearest slot 59 min off
+   927/7 Vysoké Mýto, autobusové nádraží 14:45 → Luže, autobusová stanice 15:26: nearest slot 25 min off
+   927/12 Jenišovice, obecní úřad 16:38 → Vysoké Mýto, autobusové nádraží 17:00: nearest slot 54 min off
+   930/25 Česká Třebová, Terminál Jana Pernera 12:08 → Litomyšl, autobusové nádraží 12:30: nearest slot 11 min off
+   930/34 Litomyšl, autobusové nádraží 13:38 → Česká Třebová, Terminál Jana Pernera 14:04: nearest slot 12 min off
+   930/38 Litomyšl, autobusové nádraží 14:58 → Česká Třebová, Terminál Jana Pernera 15:22: nearest slot 12 min off
+   930/35 Česká Třebová, Terminál Jana Pernera 15:10 → Litomyšl, autobusové nádraží 15:32: nearest slot 11 min off
+   930/40 Litomyšl, autobusové nádraží 15:28 → Česká Třebová, Terminál Jana Pernera 15:52: nearest slot 18 min off
+   930/46 Litomyšl, autobusové nádraží 17:23 → Česká Třebová, Terminál Jana Pernera 17:46: nearest slot 15 min off
+   932/99 Česká Třebová, Terminál Jana Pernera 13:20 → Řetůvka, křižovatka 13:41: nearest slot 21 min off
+   932/96 Vysoké Mýto, autobusové nádraží 13:33 → Sloupnice, autobusová stanice 14:01: nearest slot 20 min off
+   932/90 Řetůvka, křižovatka 13:50 → Česká Třebová, Terminál Jana Pernera 14:11: nearest slot 39 min off
+   932/15 Česká Třebová, Terminál Jana Pernera 14:21 → Vysoké Mýto, autobusové nádraží 15:28: nearest slot 40 min off
+   932/12 Vysoké Mýto, autobusové nádraží 14:33 → Česká Třebová, Terminál Jana Pernera 15:39: nearest slot 40 min off
+   932/95 Česká Třebová, Terminál Jana Pernera 15:20 → Řetůvka, křižovatka 15:41: nearest slot 19 min off
+   932/14 Vysoké Mýto, autobusové nádraží 15:33 → Sloupnice, autobusová stanice 16:01: nearest slot 20 min off
+   932/17 Sloupnice, autobusová stanice 16:03 → Vysoké Mýto, autobusové nádraží 16:28: nearest slot 30 min off
+   932/21 Česká Třebová, Terminál Jana Pernera 18:29 → Sloupnice, autobusová stanice 19:01: nearest slot 32 min off
+   932/18 Vysoké Mýto, autobusové nádraží 18:35 → Sloupnice, autobusová stanice 19:01: nearest slot 38 min off
+   935/5 Česká Třebová, Terminál Jana Pernera 13:33 → Ostrov, pošta 13:52: nearest slot 60 min off
+   935/8 Ostrov, pošta 14:06 → Česká Třebová, Terminál Jana Pernera 14:26: nearest slot 52 min off
+   940/23 Choceň, kino 12:25 → Sloupnice, autobusová stanice 12:56: nearest slot 39 min off
+   940/26 Sloupnice, autobusová stanice 13:04 → Choceň, kino 13:35: its slot stops short of the last stop
+   940/25 Choceň, kino 14:25 → Sloupnice, autobusová stanice 14:56: nearest slot 39 min off
+   940/11 Vysoké Mýto, autobusové nádraží 15:15 → Ústí nad Orlicí, autobusové nádraží 16:04: nearest slot 26 min off
+   940/27 Choceň, železniční stanice 16:30 → Sloupnice, autobusová stanice 16:56: nearest slot 39 min off
+   940/13 Vysoké Mýto, autobusové nádraží 18:15 → Ústí nad Orlicí, autobusové nádraží 19:04: nearest slot 34 min off
+   940/12 Ústí nad Orlicí, autobusové nádraží 18:46 → Vysoké Mýto, autobusové nádraží 19:37: nearest slot 15 min off
+   950/77 Červená Voda, obecní úřad 13:04 → Králíky, autobusová stanice 13:15: nearest slot 20 min off
+   950/62 Králíky, autobusová stanice 13:22 → Červená Voda, Moravský Karlov, točna 13:38: its slot stops short of the last stop
+   950/75 Červená Voda, Moravský Karlov, točna 16:01 → Králíky, autobusová stanice 16:20: nearest slot 15 min off
+   954/7 Králíky, autobusová stanice 12:41 → Červená Voda, obecní úřad 13:00: nearest slot 35 min off
+   971/27 Klášterec nad Orlicí, škola 14:13 → České Petrovice, křižovatka na Adam 14:22: nearest slot 25 min off
+   971/18 České Petrovice, křižovatka na Adam 14:34 → Letohrad, kulturní dům 15:23: nearest slot 33 min off
+   971/15 Letohrad, kulturní dům 15:30 → České Petrovice, křižovatka na Adam 16:22: nearest slot 15 min off
+   980/42 Králíky, autobusová stanice 15:23 → Dolní Morava, Velká Morava, konečná 15:37: nearest slot 30 min off
+   980/41 Dolní Morava, Velká Morava, konečná 15:48 → Králíky, železniční stanice 16:08: nearest slot 30 min off
+
+5. STOPS no longer served by any line: 4
+   Cotkytle, odbočka Janoušov
+   Nekoř, rozcestí U Lehků
+   Vinary, obecní úřad
+   Vysoké Mýto, náměstíJablonského
+
+6. BUSES 87 → 81; Simutrans lines 59 → 58, unchanged 18
+   gone: 870 Tatenice + 871 (1), 964 Jablonné (1), 954 + 950 (1), 971 Nekoř (1), 930 :40 (1), 932 Řetůvka (1), 932 Sloupnice (1), 940 Sloupnice (1)
+   new: 870 (1), 870 + 871 (2), 954 (1), 964 Horní Heřmanice (1), 964 Výprachtice (1), 970 OEZ (1), 903 + 940 (2)
+   changed: 860 (2 → 1), 860 Rychnov horní (1 → 1), 910 + 870 (4 → 2), 906 (1 → 1), 912 (3 → 2), 913 (2 → 2), 934 (2 → 2), 935 (1 → 1), 964 (1 → 1), 951 (1 → 1), 953 (1 → 1), 980 Dolní Morava (1 → 1), 963 + 960 (2 → 2), 971 (1 → 2), 973 (2 → 1), 982 (1 → 1), 902 (3 → 3), 920 (2 → 2), 930 (2 → 1), 930 Svinná (1 → 1), 931 (1 → 1), 931 Česká Třebová (1 → 1), 932 (2 → 2), MHD Ústí nad Orlicí, bus station first (1 → 1), MHD Ústí nad Orlicí, Hylváty first (1 → 1), 940 (2 → 1), 922 (1 → 1), 923 (2 → 2), 923 Javorník (1 → 1), 924 (1 → 1), 925 (1 → 1), 926 (2 → 1), 927 (1 → 1)

@@ -127,14 +127,18 @@ Published 18 Dec 2026 as per-kraj pages (Mladá Boleslav new, its buses from the
 | Trutnovsko | 50 | 7 | 7 | 0 | – | new |
 
 ### Pardubický: 5 sheets
+First published 12 Dec 2026; redone 22 Dec 2026 on the rules of that day (plain intervals, never thinner per stretch and direction, run-ons, real vehicles): designer, independent review and confirmation per page and for the trains, then the kraj-wide checks. 262 of the 281 regional and town buses were recorded on their own line in the last months; none is on two lines (`registers/PAK/roster.py`).
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| Pardubice (city) | 37 | – | 0 | 37 | 0 | designed |
-| Pardubicko | 34 | 0 | 7 | 1 | 1 | new |
-| Chrudimsko | 46 | 0 | 4 | 0 | – | new |
-| Svitavsko | 46 | 1 | 7 | 4 | 4 | new |
-| Orlickoústecko | 49 | 0 | 13 | 0 | – | new |
+| Sheet | Cards | Simutrans lines | Vehicles | Built | State |
+|---|---:|---:|---|---|---|
+| Pardubice (city) | 44 | 44 | 84 trolleybuses and buses, 71 of them recorded on 15 Dec | 0 | published |
+| Pardubicko | 38 | 47 | 60 buses, 60 of them recorded on their line; 5 train cards | 010 and both 031 | published |
+| Chrudimsko | 43 | 57 | 69 buses, 67 of them recorded on their line; 2 train cards | 238 | published |
+| Svitavsko | 52 | 58 | 71 buses, 62 of them recorded on their line; 8 train cards | – | published |
+| Orlickoústecko | 49 | 58 | 81 buses, 73 of them recorded on their line; 6 train cards | – | published |
+
+- Lines over the border of the kraj: 600, 601 and 650 to Hradec Králové, 602 to Dobřenice, 607 to Chlumec nad Cidlinou. 910 stands on two pages, each with its own road: Svitavsko, and Orlickoústecko (with 870).
+- Coaches 000174, 680075 and 721852 have cards; 000324 has no record at all and is left out; 000296 (last seen July 2025) too.
 
 ### Vysočina: 7 sheets
 
@@ -236,7 +240,7 @@ the site; 77 built marks moved over, 38 with something to type.
    **Svitavsko** (new region with no vehicle source known: town buses, a coach, trains built only in part).
 2. The kraj home page.
 3. The designed sheets move to the new structure, built marks included.
-4. New sheets, one kraj at a time. Pardubický kraj done 12 Dec 2026 (Pardubice, Pardubicko, Chrudimsko, Svitavsko, Orlickoústecko).
+4. New sheets, one kraj at a time. Pardubický kraj done 12 Dec 2026 and redone 22 Dec 2026 (Pardubice, Pardubicko, Chrudimsko, Svitavsko, Orlickoústecko).
    Decisions made while designing win over the counts: `TRAIN_SHEET` / `LINE_SHEET` in `cr-plan/scripts/07_structure.py`.
    Each kraj: a designer, a verifier per sheet, then a cross-verifier per kraj (a line on two sheets, a stop on none,
    a bus used twice, trains at the kraj border) and one at the end for the whole country.

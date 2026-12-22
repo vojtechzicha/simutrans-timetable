@@ -28,7 +28,7 @@ c.update(
   ['n.Orl.', 'nad Orlicí'], ['n.L.', 'nad Labem'], ['ins.st.', 'inseminační stanice']],
  stop_name_fixed={},
  jdf=dict(zip='../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip', export_label='CIS JŘ bus export of 9 Dec 2026', operator_ic='NONE',
-  why='Scope: scope.json (45 lines, 46 licences, and 650652 of the Pardubicko sheet, whose buses run with 651). Line number = the last three digits of the licence (606 = 650606 UMBRELLA + 620606 ARRIVA, one line); the town lines keep the whole licence.',
+  why='Scope: scope.json (46 lines, 47 licences; 650652 is a Pardubice licence whose buses run with 651). Line number = the last three digits of the licence (606 = 650606 UMBRELLA + 620606 ARRIVA, one line); the town lines keep the whole licence.',
   line_numbers={l: l for l in MHD},
   extra_lics=AR),
  line_labels={l: f'MHD Chrudim {int(l[-3:])}' for l in MHD},

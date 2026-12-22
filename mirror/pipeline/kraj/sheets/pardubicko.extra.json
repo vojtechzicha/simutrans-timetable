@@ -1,0 +1,19 @@
+{
+ "vehicles": "vehicles recorded up to 22 Dec 2026",
+ "simplified": {
+  "intro": "{n} entries. Most are lines simplified to a plain interval: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost."
+ },
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> your save of 22 Dec has one older bus line of this page, without a timetable: 520607 Chlumec n. C. – Pardubice, AN (1 bus). Build card 607 here instead, then delete it.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 22 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-l031s\"><b>031 Stéblová:</b> In your save: Os031/1 Pardubice centrum - Hradec Králové hl.n. (1 train). To type: entry 13 is a waypoint at 3724,2044, one tile before the platform of Stéblová obec, so the train to Pardubice passes it. Replace it with the stop Stéblová obec, track 1 (3724,2045). No time changes.</li><li id=\"chg-t-l031p\"><b>031 Pohřebačka:</b> In your save: Os031/2 Pardubice centrum - Hradec Králové hl.n. (1 train). To type: entry 13 is a waypoint at 3724,2044, one tile before the platform of Stéblová obec, so the train to Pardubice passes it. Replace it with the stop Stéblová obec, track 1 (3724,2045). No time changes.</li></ul><p class=\"sub\"><b>Trains to delete:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Os010/1 Kolín - Svitavy has no trains any more: 010 runs as Os010/1 Kolín - Česká Třebová / Svitavy. Delete it.</li></ul>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Drawn after the real stations; every name starts with VZ-StationsPAK-. Each platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest. With two tracks at one island build the second track on the far side of the first (west or north), so that the two halves of the roof meet. Buildings are one tile each and turn towards the platform beside them; the pieces are given from left to right, seen from the street.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Pardubice hl. n.:</b> platforms Rail-Pardubice and -Open; building in a row: Building-Pardubice-Wing, -Hall, -Tower, -Wing (repeat the wings as needed)</li><li><b>Pardubice-Rosice nad Labem:</b> platforms Rail-Rosice and -Open</li><li><b>Přelouč:</b> Building-Prelouc</li></ul><p class=\"sub\"><b>Bus stations and stops.</b> Every name starts with VZ-StationsPAK- and ends with -L for the far side of the road (north or west), -P for the near side, -BS for both sides where given.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Pardubice, Hlavní nádraží, Terminál B:</b> Bus-Pardubice-TerminalB (-L, -P)</li><li><b>Pardubice, Terminál Univerzita:</b> Bus-Pardubice-Univerzita (-L, -P)</li><li><b>Stops shared with the Pardubice city lines:</b> Stop-DPMP-Shelter or Stop-DPMP-Sign (-L, -P, -BS)</li></ul>"
+  }
+ ]
+}

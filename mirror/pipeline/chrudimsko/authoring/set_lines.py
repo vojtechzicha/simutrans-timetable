@@ -1,304 +1,171 @@
-"""The line designs of the Chrudimsko sheet: config.json -> lines, unmodelled, coverage_exceptions, owner_checks, network_state.
-Designed by hand with the bus schedule method v4 (11 Dec 2026, timetable of Tue 15 Dec 2026); the reasoning is in
-method-check-2026-12-11.md. Stop names are found by substring among the line's own stops, so a renamed stop stops the run.
-Line 606 holds two licences (650606, 620606) whose trip numbers overlap: its trips are named (licence, trip).
-Edit and rerun scripts/run.py."""
-import json, os, re, sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PIPE = os.path.dirname(ROOT); P = os.path.join(ROOT, 'config.json')
-sys.argv = sys.argv[:1]; os.environ['ODIS_BASE'] = ROOT; sys.path.insert(0, os.path.join(PIPE, 'odis-regional-hko', 'scripts'))
-import lib
-T = lib.load('trips.json')
-for tr in T.values():
-    for t in tr: t['S'] = [lib.AL(lib.nm(x)) for x in t['stops']]
-c = json.load(open(P, encoding='utf-8')); LINES = {}
-CUR = None
-def S(key):
-    pool = sorted({s for t in T[CUR] for s in t['S']})
-    if key in pool: return key
-    hit = [s for s in pool if key in s]
-    assert len(hit) == 1, f'{CUR} {key}: {hit}'
-    return hit[0]
-def trip(sp):
-    """a trip of the current line by its number, or by (licence, number) where two licences share numbers (606)"""
-    hit = [t for t in T[CUR] if (t['lic'], t['sp']) == sp] if isinstance(sp, tuple) else [t for t in T[CUR] if t['sp'] == sp]
-    assert len(hit) == 1, f'{CUR} trip {sp}: {len(hit)} found'
-    return hit[0]
-def path(sp, L=None):
-    global CUR
-    me, CUR = CUR, L or CUR
-    try: return trip(sp)['S']
-    finally: CUR = me
-def leg(fr, to, at=None, sp=None, **k):
-    d = dict(fr=S(fr), to=S(to))
-    if sp:                                               # the stops and the running time of one real trip, fr to to
-        t = trip(sp); i = t['S'].index(d['fr']); j = t['S'].index(d['to'], i + 1)
-        k.update(stops=t['S'][i:j + 1], rt=t['times'][j] - t['times'][i])
-    if at is not None: d['at'] = at if isinstance(at, list) else [at]
-    for x in ('via', 'notvia', 'stops_via'):
-        if x in k: k[x] = [S(v) for v in k[x]]
-    for x in ('core_to', 'knot'):
-        if x in k: k[x] = S(k[x])
-    if at is None and 'knot_at' not in k: k['untimed'] = True
-    d.update(k); return d
-def leg8(L, *a, **k):
-    """a leg run as another line: the bus changes number at the terminus (its trips are read from that line)"""
-    global CUR
-    me, CUR = CUR, L
-    try: return leg(*a, lines=[L], **k)
-    finally: CUR = me
-def sim(name, every, why, *legs, window=None):
-    d = dict(name=name, every=every, legs=list(legs), why=why)
-    if window: d['window'] = window
-    return d
-def line(L, core, note, *sims, anchor=None):
-    LINES[L] = dict(core=[S(x) for x in core], note=note, sim=list(sims), **({'anchor': anchor} if anchor else {}))
+"""config.json -> lines, unmodelled, coverage_exceptions, owner_checks, network_state of the Chrudimsko sheet. The rows are in design.py, the minutes in minutes.py, the counts
+in facts.py: this file holds the words. Minutes, running times and buses of every Simutrans line are written from the design, so a changed row changes its text.
+Designed on 22 Dec 2026 from the real trips of Tue 15 Dec 2026; the reasoning is in method-check-2026-12-22.md. Edit and rerun scripts/run.py."""
+import json, re
+from facts import *
+c = json.load(open(P_, encoding='utf-8'))
+def lst(xs, last=' and '): xs = list(xs); return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + last + xs[-1]
+def sh(z):
+    """a stop as the texts call it"""
+    for a in ('Chrudim, autobusová stanice', 'Pardubice, Hlavní nádraží', 'Heřmanův Městec, nádraží', 'Třemošnice, autobusová stanice', 'Miřetice, autobusová stanice', 'Čáslav, železniční stanice', 'Polička, autobusová stanice',
+              'Luže, autobusová stanice', 'Vysoké Mýto, autobusové nádraží', 'Krucemburk, náměstí Jana Zrzavého', 'Uhersko, železniční stanice', 'Běstvina, zámek', 'Krouna, kampelička'):
+        if z == a: return z.split(', ')[0]
+    if z.endswith(', náměstí'): return z[:-9]
+    return {'Prachovice, závod': 'Prachovice works', 'Chrast, železniční stanice': 'Chrast railway station', 'Skuteč, Žďárec u Skutče, železniční stanice': 'Žďárec railway station', 'Krouna, Čachnov, železniční stanice': 'Čachnov',
+            'Bojanov, Kovářov, muzeum': 'Kovářov', 'Bojanov, kostel': 'Bojanov, kostel', 'Slatiňany, Trpišov': 'Trpišov', 'Licibořice, Šiškovice': 'Šiškovice', 'Krásné, Chlum, zvonice': 'Chlum', 'Lukavice, Lukavička': 'Lukavička',
+            'Míčov-Sušice, Míčov, točna': 'Míčov', 'Seč, Hoješín': 'Hoješín', 'Pardubice, Hostovice': 'Hostovice', 'Horní Bradlo, Vršov': 'Vršov', 'Hluboká, Střítež': 'Střítež', 'Svratouch, horní': 'Svratouch', 'Bořice, Podbor': 'Podbor',
+            'Vortová, točna': 'Vortová', 'Chrudim, Dopravní terminál': 'the terminal', 'Chrudim, Na Větrníku': 'Na Větrníku', 'Chrudim, Markovice, hřiště': 'Markovice', 'Chrudim, Průmyslová II': 'Průmyslová II', 'Hlinsko, Srní': 'Srní',
+            'Seč, Proseč': 'Proseč'}.get(z, z)
+def mins(every, g):
+    """the departures of a row, as the cards say them"""
+    d = deps(every, g)
+    if every == 480: return lst(g.get('at') or [hm(tmin(a) - g['knot_rt']) for a in g['knot_at']])
+    if every == 60: return f':{d[0] % 60:02d}'
+    if every == 120: return f':{d[0] % 60:02d} in {"even" if d[0] // 60 % 2 == 0 else "odd"} hours'
+    return lst(hm(m) for m in d)
+VIA = {   # the road of each timed row, where the ends don't say it
+ 'MHD Chrudim 3 + 5 + 1': ('as 3', 'as 5 round the town, past the terminal and Na Větrníku without a time', 'as 1'), 'MHD Chrudim 3 + 5 + 4': ('as 3', 'as 5 round the town', 'as 4 by V Malecku'),
+ 'MHD Chrudim 2': ('by the terminal, nemocnice and the shopping centre', ''), '750': ('by Veselý Kopec', 'by Veselý Kopec'),
+ '754 + 750': ('as 750 by Veselý Kopec', 'as 754', 'as 754', 'as 750, the direct road'), '754 Údavy': ('by Vítanov, Všeradov and Údavy', 'the same way'),
+ '702': ('by Lukavice, škola and Smrček', 'by Tisovec and Smrček', 'by Tisovec', 'by Dolní Babákov'), '702 Lukavička': ('by Výsonín', ''), '705': ('by nemocnice, Škrovád and Svídnice', 'by Kunčí, rybník and Škrovád'),
+ '730': ('', '', '', 'by Krupín and Bošov'), '730 Miřetice': ('through Miřetice', ''), '731': ('by Hodonín', 'by Hodonín', 'by Vedralka', 'by Hodonín'),
+ '704': ('by Topol, MŠ and Přestavlky', 'by Trojovice, hřiště, Nabočany and Topol', 'by Novoměstská and Přestavlky', 'by Přestavlky'), '709 Vejvanovice': ('through Tuněchody', ''), '706': ('', 'by Šiškovice'),
+ '707': ('by Padrťský mlýn and Seč', 'by Seč', 'by Mladoňovice and Rtenín', 'by Nové Lhotice'), '707 Proseč': ('by Prosíčka, Proseč, the dam and Seč', 'by Seč and Padrťský mlýn'),
+ '708 + 706': ('as 708 by Morašice and Kovářov', 'as 706 round Horní Bezděkov', 'as 708'), '711': ('', '', 'by Dřenice and Čepí', 'by Rozhovice'),
+ '713': ('by Markovice and Lány', 'by Lány and Markovice'), '713 Stolany': ('by Sobětuchy and Stolany', 'by Stolany and Sobětuchy'), '712': ('through Biskupice, Kněžice and Moravany',),
+ '714': ('by Rozhovice, Kostelec, Prachovice works and Skoranov', 'the same way'), '714 Ronov': ('round Žlebské Chvalovice and through Třemošnice', ''),
+ '715': ('by Počátky', 'by Počátky and Seč', 'through Seč', ''), '720': ('by Slavkovice, Míčov and Třemošnice', 'by Třemošnice and Míčov', 'by Vlastějov and Sušice', ''), '606': ('by Čepí and Vápenný Podol', 'the same way'),
+ '604': ('by Dřenice, Kostelec, Prachovice, hájovna and Třemošnice', 'the same way'), '755': ('by Svratka and Svratouch', 'the same way'), '755 Dědová': ('by Filipov', '', 'by Filipov, Dědová, Chlumětín and Svratka', 'by Svratka and Filipov'),
+ '758': ('by škola Smetanova and Studnice', 'by Studnice and Tylovo náměstí'), '777': ('by Vojtěchov and Pokřikov', 'the same way'), '778': ('by Mrákotín and Prosetín', 'the same way, and by Malinné'),
+ '832': ('by Krouna, Otradov and Rychnov', 'by Čachnov, Krouna and Kladno'), '831': ('by Proseč, Zderaz and Skuteč', 'the same way'), '831 Miřetín': ('by Česká Rybná and Miřetín', 'the same way'),
+ '238': ('through Žďárec, Malinné, Mrákotín and Prosetín',), '770': ('by KB, Lešany, Otradov and Krouna', 'by Krouna, Otradov and Lešany'), '771': ('by Prosetín and Tisovec', ''), '774': ('by Perálec', '', 'by Perálec and Hluboká', 'by Střemošice'),
+ '780': ('by Vlčnov, Chrast and Chacholice', 'by Chacholice, Chrast and Bítovany'), '780 Nová Ves': ('by Vlčnov, Chrast and Nová Ves', 'the same way'), '780 Slatiňany': ('by Slatiňany', 'by Bítovany and Slatiňany'),
+ '781': ('by the railway station and Smrček', 'by Louka and Hlína', 'by Osady Ležáků and Smrček', 'by Smrček'), '782': ('by Rosice and Chroustovice', 'the same way'), '783': ('by Přestavlky and Hrochův Týnec', 'by Hrochův Týnec, Trojovice and Honbice'),
+ '785': ('by Hroubovice', 'the same way'), '785 Střemošice': ('through Luže and Košumberk', ''), '651': ('by Luže, Jenišovice and Chroustovice', 'the same way'),
+ '651 + 652': ('as 651 by Luže and Chroustovice', 'as 652', 'as 652', 'as 651 by Moravany, Turov and Slepotice'),
+ '703': ('by Dolní Bezděkov and Ostrov', 'the same way'), '703 Blížňovice': ('by Dolní Bezděkov, Čankovice, bytovky and Blížňovice', 'by Ostrov'), '703 Poděčely': ('by Blansko, Poděčely and Mentour', 'by Mentour and Poděčely')}
+def why(n, every, legs):
+    nb = need(every, legs); v = iter(VIA.get(n, ())); o = []; seen = False
+    for g in legs:
+        if g.get('untimed'): o.append(f"then {'empty' if 'empty' in g['note'] else 'untimed'} to {sh(g['to'])} ({g['rt']} minutes)"); continue
+        r = next(v, ''); to = 'round and back' if g['fr'] == g['to'] else f"to {sh(g['to'])}"
+        fr = sh(g['fr']); o.append(f"{fr if o else fr[0].upper() + fr[1:]} {mins(every, g)} {to} ({g['rt']} minutes{', ' + r if r else ''})")
+    return f"Every {every}, {nb} bus{'es' if nb != 1 else ''}. " + '; '.join(o) + '.'
 
-PZST = 'Polička, železniční stanice'; CH = 'Chrudim, autobusová stanice'; PA = 'Pardubice, Hlavní nádraží'; HL = 'Hlinsko, nádraží'; SK = 'Skuteč, náměstí'
-HM = 'Heřmanův Městec, nádraží'; TR = 'Třemošnice, autobusová stanice'; RO = 'Ronov nad Doubravou, náměstí'; SE = 'Seč, náměstí'
-CR = 'Chrast, náměstí'; CRZ = 'Chrast, železniční stanice'; TK = 'Trhová Kamenice, náměstí'; PL = 'Polička, autobusová stanice'
+N = {
+ '625003': 'The town buses run lines 3, 5 and 1 or 4 in turn: 3 from Na Větrníku to Markovice, 5 from Markovice through the terminal, the hospital and Na Větrníku back to the terminal, then 1 (terminal :48) or 4 (terminal :17) to Na Větrníku, where the bus starts again as 3. From 4 to 3 passengers stay on. '
+           'The real buses run every 30 minutes until 16:32, then at 17:12, 18:12 and 19:30 from Na Větrníku; here every 30 all day. Joined the four numbers need 4 buses, apart at least 6. One trip of 5 (Markovice 12:40) also stops at Strojařů.',
+ '625001': 'Terminal :48 to Na Větrníku through Poděbradova and Tovární, 12:48 to 16:48, and four morning trips. On the card of MHD Chrudim 3: the same buses run 3, 5 and 1 or 4 in turn.',
+ '625004': 'Terminal :17 to Na Větrníku through Poděbradova, Tovární and V Malecku, hourly 7:17 to 17:17. Until 16:17 the bus runs on from Na Větrníku to Markovice as 3 and passengers stay on. On the card of MHD Chrudim 3: the same buses run 3, 5 and 1 or 4 in turn.',
+ '625005': 'Markovice :12 and :42 round the town to the terminal, 51 minutes, until 16:42; then 17:12, 18:12 and 19:07. In the morning the 5:08 runs on from the terminal as 2 to Průmyslová II and, on school days, the 6:40 as 6 to Novoměstská; neither is typed. On the card of MHD Chrudim 3: the same buses run 3, 5 and 1 or 4 in turn.',
+ '625002': 'In the afternoon Průmyslová II 14:25 through the terminal, the stadium estate and the shopping centre to Na Větrníku, back 14:53 to the terminal; 17:53 and 19:00 from the terminal to Na Větrníku. Průmyslová I and II, K Píšťovům and the shopping centre have no other line in the afternoon. '
+           'Every round starts at Průmyslová II, so 17:43 and 18:50 pass the terminal at the real 17:53 and 19:00; their trips back (18:11, 19:18) have no real bus.',
+ '625006': 'Two afternoon trips by one bus: Obce Ležáků 13:47 to Topol, Topol 14:05 to the terminal. No line of its own: every stop is on MHD Chrudim 3, 5 or 704. Topol gets four buses from the town instead of five.',
+ '037': 'Fast bus Hlinsko – Trhová Kamenice – Nasavrky – Slatiňany – Chrudim – Pardubice. In the afternoon Pardubice 13:40 and 17:25, Hlinsko 11:45 and 15:20, typed as they are. The short 13:10 from Trhová Kamenice to Chrudim has no slot; 750 leaves there at 13:05.',
+ '750': 'Pardubice – Chrudim – Slatiňany – Nasavrky – Trhová Kamenice – Hlinsko, all stops. The real buses run it in pieces at no fixed minute: Pardubice 12:08, 15:15 and 19:50, Chrudim 12:03, 14:45 and 18:33 towards Hlinsko; Hlinsko 14:35 and 18:10, Chrudim 14:26 towards Pardubice. '
+        'Simplified: one line every two hours from end to end. The shuttles Hlinsko – Trhová Kamenice, which run on as 754, are on the card of 754.',
+ '754': 'Trhová Kamenice – Horní Bradlo – Vršov, and Trhová Kamenice – Údavy – Hlinsko. At Trhová Kamenice the shuttle of 750 from Hlinsko arrives and 754 leaves within a minute (12:35 / 12:36, 17:35 / 17:36): one bus runs Hlinsko – Trhová Kamenice as 750, on to Vršov and back as 754 and back to Hlinsko as 750. The 13:50 from Hlinsko really takes the direct road, twelve minutes shorter. '
+        'Joined they need 1 bus, apart 2. The 17:36 really turns at Horní Bradlo; here it goes on to Vršov. The road by Údavy is a plain line every two hours, as most of the real buses run it; the short trips of 778 to Vítanov count with it.',
+ '702': 'Chrudim – Slatiňany – Žumberk – Miřetice – Hlinsko, most trips on to Srní. From Chrudim 12:25, 13:21, 14:21, 15:21 and 16:35 to Hlinsko, 17:35 and 18:40 to Miřetice; from Hlinsko 12:22, 14:20, 15:47, 16:31 and 17:28 to Chrudim, 13:23 and 18:15 to Miřetice; short trips to Chrudim from Bítovany (13:02) and Miřetice (14:10). '
+        'Simplified: every hour from end to end, 3 buses; every second bus out runs by Lukavice, škola. The roads by Tisovec and by Dolní Babákov take turns, so Chrudim and Srní are each twice in the schedule. Chrudim 13:51 to Lukavička and back is a line of its own: the stop Lukavice, Výsonín has no other bus. The real buses don\'t serve Bítovany and Žumberk, náměstí for now (detour); the regular road is typed.',
+ '705': 'Chrudim – Slatiňany – Škrovád – Svídnice – Trpišov – Šiškovice. From Chrudim 11:35 (to Trpišov), 13:35, 14:45 and 16:05; back 12:10 (from Trpišov), 14:10 and 15:36. All typed, at most six minutes off, by one bus. Out they all run by the hospital, Škrovád and Svídnice, as three of the four really do; Lukavice, škola, where the 13:35 and the 14:45 stop, has 702, but no direct bus to Svídnice (really 13:56 and 15:12), and Chrudim, autoservis – Slatiňany, hřebčín has seven buses for eight. The 16:43 back has no real bus.',
+ '730': 'Chrudim – Lukavice – Nasavrky, and Nasavrky – Miřetice. From Chrudim 13:20, 14:51 and 16:20; from Nasavrky 13:20 (through Miřetice) and 15:35; Nasavrky 14:48 to Miřetice and back 15:05. Every trip has its slot, at most four minutes off, on two lines of one bus each. The 19:18 from Nasavrky is the real 11:18; the second round to Miřetice (17:11, back 17:28) has no real bus.',
+ '731': 'Nasavrky – České Lhotice – Hodonín – Krásné – Chlum. Nasavrky 14:05 by Hodonín and 15:35 by Vedralka, back from Chlum 14:30, and a short round to Hodonín at 15:20. Simplified: both roads in turn every 240, back by Hodonín, 1 bus; the 15:20 has no slot of its own. Vedralka has no other bus.',
+ '704': 'Chrudim – Kočí – Honbice – Přestavlky – Chrast: Chrudim 12:40, 14:50, 16:40 and 18:40, Chrast 13:45, 15:50 and 17:38, each by its own road. Simplified: two rounds every 240 with one bus, so every road keeps its stops.',
+ '709': 'Chrudim – Tuněchody: Chrudim 11:47, 13:49 and 15:47, back 12:01, 14:03 and 16:01. The 14:47 goes on to Vejvanovice, back 15:13, on a line of its own. Typed as they are.',
+ '706': 'Chrudim – Rabštejnská Lhota – Křižanovice – Bojanov – Seč every two hours: Chrudim 12:38, 14:43, 16:38 and 18:15, Seč 13:35, 15:35 and 16:41. Typed every 120 at the minutes most trips keep. The two short trips Bojanov, kostel – Kovářov (13:38, 15:33) are run by the buses of 708: on the card of 708.',
+ '707': 'Chrudim – Mladoňovice – Bojanov – Seč – Běstvina. From Chrudim 11:38, 14:38 and 17:35 to Seč, on to Běstvina at 12:35 and 15:32; from Běstvina 12:52 to Chrudim and 15:45 to Seč; Chrudim 15:45 through the village of Mladoňovice to Bojanov and back 16:17. Only the 14:38 runs by Proseč and the Seč dam. '
+        'Simplified: two lines every 240 with one bus each, both to Běstvina: one by the dam, one by Padrťský mlýn with the round through Mladoňovice.',
+ '708': 'Chrudim – Morašice – Hrbokov – Kovářov – Bojanov: Chrudim 12:46, 14:42, 16:46 and 18:37, back from Kovářov 13:49, 15:44 and 17:28. The bus that comes to Bojanov, kostel runs the short trip of line 706 round Horní Bezděkov to Kovářov (13:38, 15:33) and leaves from there as 708. '
+        'Simplified: this round every two hours. Joined they need 1 bus, apart 2.',
+ '710': 'Chrudim – Heřmanův Městec – Podhořany – Čáslav. Chrudim 13:42, 14:42, 15:42 and 17:42 (the 12:42 ends at Heřmanův Městec), Čáslav 12:18, 14:18, 15:18, 17:18 and 19:18. Simplified: five each way, so every 90 with 2 buses.',
+ '711': 'Chrudim – Sobětuchy – Bylany – Dřenice – Čepí – Heřmanův Městec. Chrudim 13:20 to Dřenice and back 13:36, Chrudim 14:45 to Heřmanův Městec and 15:05 back by Rozhovice. One bus runs all four; the 15:05 really leaves before the 14:45 arrives, so here it leaves at 15:17.',
+ '712': 'A loop from Ronov through Biskupice, Kněžice and Moravany and back to Ronov: 12:42, 13:40 and 15:45, typed at these minutes. The 12:42 really leaves out Biskupice.',
+ '713': 'Chrudim – Heřmanův Městec – Načešice – Podhořany – Ronov nad Doubravou. From Chrudim about every hour, by Lány or by Stolany: 12:44, 14:44, 15:46, 17:49 and 19:33 to Ronov, 13:46 and 18:36 to Heřmanův Městec. From Ronov 13:36, 15:50, 16:47 and 17:26, short trips from Heřmanův Městec at 12:52, 14:52, 18:15 and 19:00. '
+        'Simplified: two lines every two hours, an hour apart, one by Lány and one by Stolany, both to Ronov and back.',
+ '714': 'Chrudim – Rozhovice – Heřmanův Městec – Kostelec – Prachovice – Třemošnice. Chrudim 13:10, 14:20, 15:38, 16:35 and 18:40, Heřmanův Městec 12:02 and 19:00; Třemošnice 13:35, 14:16, 15:15, 16:30 and 17:35. Simplified: every 80, always by the works and Skoranov; 604 takes the road by hájovna. '
+        'The real 16:35 runs through Lány and Morašice; from there it is now 713 and a change at Heřmanův Městec. Ronov 14:07 round Žlebské Chvalovice to the works and Třemošnice 15:45 and 19:21 to Ronov are a line of their own; the 19:35 from Ronov stands at 18:45 there, and 720 runs from Ronov to Třemošnice too.',
+ '715': 'Seč – Počátky – Prachovice works – Třemošnice, and Hoješín. One bus runs Seč 12:55 to the works, 14:31 back through Seč to Hoješín, 15:18 to Třemošnice and 19:55 back to Seč; between them shorter trips (the works 13:16, Seč 16:00 to Starý Dvůr, back 16:20). Simplified: these four in turn every 240 with one bus.',
+ '720': 'Heřmanův Městec – Vyžice – Míčov – Třemošnice. Heřmanův Městec 13:15 and 16:05 to Třemošnice, 18:02 on to Ronov, 14:13 (by Vlastějov) and 15:15 to Míčov; Třemošnice 12:07, 14:30 and 17:10, Míčov 14:25 and 15:34 back. '
+        'Simplified: a long and a short round every two hours with one bus. The long one goes on to Ronov as the 18:02, which really runs by Sušice before Míčov: Sušice has the short round, but no bus to Třemošnice here. Back from Ronov 720 has no real bus in the afternoon, only from Třemošnice. The short one runs by Vlastějov, which has no other bus.',
+ '606': 'Pardubice – Čepí – Heřmanův Městec – Vápenný Podol – Seč, run by UMBRELLA and ARRIVA. From Pardubice every hour at about :20: to Seč 14:20, 15:20, 17:20, 18:28 and 19:37, to Heřmanův Městec 12:26, 13:20 and 16:22. From Seč 12:33, 13:33, 15:35, 16:40 and 18:31, more from Heřmanův Městec and Vápenný Podol. '
+        'Simplified: every hour from end to end, 3 buses.',
+ '604': 'Pardubice – Dřenice – Heřmanův Městec – Kostelec – Prachovice – Třemošnice – Běstvina. From Pardubice 12:54, 13:54 and 15:54 to Heřmanův Městec, 14:54, 17:25 and 19:25 on to Třemošnice (the 17:25 to Běstvina); from Třemošnice 12:33, 14:28, 16:07 and 18:36, the last two from Běstvina; Heřmanův Městec 13:02 and 14:02 to Třemošnice and 18:02 to Pardubice; Třemošnice 14:56 to Běstvina. '
+        'Simplified: every 80 from end to end, 2 buses, always by Prachovice, hájovna. The 14:28 and the 14:54 really run by the works and Skoranov: that road has 714.',
+ '751': 'Hourly from Hlinsko at :10, to Herálec in odd hours and to Vortová in even hours, back :35 to :40. One bus. The real 18:10 goes to Herálec.',
+ '755': 'Hlinsko – Kameničky – Svratka – Svratouch – Krouna. From Hlinsko 13:06, 14:20 and 15:28 to Krouna, 16:20 and 18:10 to Svratouch, 14:45 to Dědová, 17:10 through Dědová to Svratka; from Krouna 14:10 and 15:35, from Svratouch 13:00, 17:10 and 19:20, from Dědová 15:15. '
+        'Simplified: every two hours to Krouna, and every 240 a round to Dědová and one through Dědová to Svratouch: one bus each.',
+ '758': 'Hlinsko – Studnice – Vojnův Městec – Krucemburk. Hlinsko 12:10, 14:35, 16:22 and 18:22, Krucemburk 12:35, 15:18, 17:15 and 19:40, and a short round to Studnice (14:15, back 14:23). Simplified: one line every 90 stands for all of them. The real 16:22 and 18:22 leave Hlinsko by Tylovo náměstí.',
+ '777': 'Hlinsko – Holetín – Raná – Skuteč. Hlinsko 12:40, 15:00, 17:20 and 18:35, Skuteč 13:05, 15:45 and 18:03, and shuttles Skuteč – Pokřikov (12:10, 14:18, back 12:40, 14:40). Simplified: one line every 80 from end to end, always by Pokřikov, 1 bus.',
+ '778': 'Hlinsko – Vojtěchov – Mrákotín – Skuteč. Hlinsko 12:25, 13:45, 14:33, 16:35 and 18:15, Skuteč 12:03, 13:03, 14:28, 15:50 and 17:12. Simplified: every 90 with 1 bus. The short trip Hlinsko 13:45 – Vítanov and back 14:10 has no slot here: 754 Údavy stops in Vítanov four times each way.',
+ '832': 'Hlinsko – Krouna – Borová – Polička. Hlinsko 13:10, 15:10 and 18:10 to Polička, 14:20 and 16:10 to Borová; Polička 12:50, 14:08 and 16:13, Borová 15:20 to Hlinsko. Simplified: every 90 to Polička and back, out by Otradov and back by Čachnov and Kladno, which only some of the real buses serve. '
+        'In Polička the buses set down at the railway station and leave from the bus station.',
+ '831': 'Polička – Borová – Proseč – Zderaz – Skuteč – Žďárec u Skutče. Polička 12:05 and every hour 14:05 to 19:05; Žďárec 12:53 to 16:53, then 18:00 and 19:00, which end at Proseč. Simplified: every hour all the way, Žďárec at :00, 2 buses; the real waits at Proseč and Skuteč, up to seven minutes, are left out. In Polička the buses set down at the railway station and leave from the bus station. Proseč – Miřetín – Skuteč has its own line: Proseč 12:45, 13:40, 15:05 and 16:45, Skuteč 12:05, 14:20, 16:10 and 17:10, simplified to every two hours with 1 bus.',
+ '238': 'A loop from Skuteč through Žďárec, Mrákotín and Prosetín, 22 minutes: 13:46 and 15:46, typed as they are.',
+ '770': 'Skuteč – Předhradí – Otradov – Krouna – Čachnov. From Skuteč 13:08 and 14:53 to Čachnov, 17:30 and 18:15 to Krouna; from Čachnov 13:45 and 15:27, from Krouna 12:45 and 16:30. Simplified: every two hours, all the way to Čachnov, 1 bus.',
+ '771': 'Skuteč – Prosetín – Tisovec – Miřetice: Skuteč 12:48 and 14:28, Miřetice 13:20 and 15:01, typed as they are.',
+ '774': 'Skuteč – Perálec – Hluboká – Luže. Skuteč 13:25 to Střítež and back 14:01, 15:15 and 16:50 to Luže, back 16:55 by Střemošice. Simplified: these two rounds every 240 with one bus; the 16:50 to Luže has no slot of its own.',
+ '780': 'Chrudim – Chrast – Skuteč. Chrudim :08 every hour to Skuteč: by Chacholice at 12:08, 14:08, 15:08 and 17:08, by Nová Ves at 13:08 and 16:10; the 18:38 ends at Chrast. From Skuteč 13:20, 15:10 and 17:05 by Chacholice, 14:14 and 18:16 by Nová Ves. Simplified: the two roads take turns, two hours each, one bus each. '
+        'The short trips Chrudim – Chrast by Slatiňany (12:38, 13:55, 15:38, back 14:55, and 16:28 by Vlčnov) are a line of their own at the real minutes from Chrudim; the 12:38 really ends at Bítovany, and the 13:05 from Chrast has no real bus. From 1 January to 30 April 2027 the real buses don\'t serve Bítovany; the regular road is typed.',
+ '781': 'Chrast – Horka – Miřetice, hourly in the afternoon: Chrast 12:35, 13:38, 14:38, 15:40 and 16:40, Miřetice 13:04, 14:06, 15:07 and 16:06. Typed every hour with one bus. Two roads take turns, out by the railway station or Osady Ležáků, back by Louka or Smrček: Chrast and Miřetice are each twice in the schedule.',
+ '782': 'Chrast – Rosice – Chroustovice – Uhersko. Chrast 14:08 and 16:15 to Uhersko, 12:40 and 19:02 to Chroustovice, 15:21 to Rosice, Bor; back from Uhersko 15:15 and 17:13, Chroustovice 13:22 and Bor 15:36; Chroustovice 12:30 to Uhersko. Simplified: one line every 90 from end to end, 1 bus.',
+ '783': 'Chrast – Hrochův Týnec – Bořice, Podbor. Hrochův Týnec 12:57 to Podbor and back 13:02, 13:20 to Chrast, and 14:45 a loop from Chrast through Hrochův Týnec back to Chrast (15:25). Simplified: Chrast – Hrochův Týnec – Podbor and back, twice in the afternoon with one bus. The 12:36 from Chrast has no real bus: it brings the bus for the 12:57.',
+ '785': 'Chrast railway station – Chrast – Hroubovice – Luže, hourly: from the station 13:35, 14:30, 15:39, 16:35, 17:39 and 18:32, from Luže 14:04, 15:00, 16:01 and 17:51, and a 19:20 from Chrast. Simplified: every hour at the minutes most of them keep, 1 bus. Chrast 12:32 to Střemošice and back 12:56 is a line of its own.',
+ '651': 'Skuteč – Luže – Jenišovice – Chroustovice – Uhersko or Dašice, no two trips alike. Skuteč 12:13 and 14:05 to Dašice, 16:05 to Chroustovice, 18:17 to Uhersko; back Uhersko 13:13, 16:13 (to Luže) and 19:13, Dašice 14:05 and 15:30, Chroustovice 17:18 and Luže 18:02. Simplified: Skuteč – Uhersko every two hours and Skuteč – Dašice every 160. The 15:30 from Dašice really turns off to Uhersko; from there it is now a change at Chroustovice. The 12:13 to Dašice has its next bus at 14:15, and the 16:13 from Uhersko stands between 15:13 and 17:13. '
+        'At Dašice the bus runs a round of line 652 to Hostovice and back while it waits: joined they need 1 bus, apart 2.',
+ '652': 'Line 650652: Dašice – Kostěnice – Pardubice, Hostovice and back, 13:40 and 15:08, run by the bus of 651 at 12:40, 15:20 and 18:00. On the card of 651.',
+ '703': 'Chrudim – Hrochův Týnec – Chroustovice – Vysoké Mýto (BusLine), on its detour timetable valid to 30 June 2027. Chrudim 12:36, 13:36, 14:40, 15:36, 16:36 and 17:36; Vysoké Mýto 12:27, 13:27, 14:24 and 16:35, 14:50 to Hrochův Týnec, and Hrochův Týnec 16:05 to Chrudim. '
+        'Simplified: every hour on two lines, one by Blížňovice and one with Dolní Bezděkov both ways, one bus each. The 14:40 and the 14:24 go by Poděčely and Mentour, which have no other bus: a line of their own, with the 14:24 at 13:30 so that one bus runs both.'}
+assert set(N) == set(D), set(N) ^ set(D)
+# ------------------------------------------------------------------------------------------------ what differs from the real trips: one entry a line
+def nm1(z): return sh(z)
+def grp(xs):
+    o = {}
+    for z, m in xs: o.setdefault(z, []).append(m)
+    return '; '.join(f'{z} {lst(hm(m) for m in sorted(set(v)))}' for z, v in o.items())
+OTHER = {
+ '714': 'the real minutes, every 480: 4 buses, or 3 with empty runs between the trips; 3 here.',
+ '037': 'the 13:10 on a line of its own, 1 bus more.',
+ '625003': 'MHD Chrudim 3 + 5 + 4 alone, every 60, 2 buses: half of the real service of 3 and 5.', '710': 'every 60 at the real :42 and :18, 3 buses: eight each way for five real ones.',
+ '606': 'every second bus only to Heřmanův Městec: also 3 buses, on two lines.', '703': 'without 703 Poděčely 1 bus fewer; Poděčely and Mentour then have no bus.', '720': 'every 90 on one road to Ronov, 1 bus: five each way, but Vlastějov without a bus.',
+ '832': 'every 60 at :10 and :08, also 2 buses: eight each way for five and four real ones.', '831': 'with the waits at Proseč and Skuteč and Žďárec at :53 as really: 1 bus more.', '709': 'one line, all four trips on to Vejvanovice: 1 bus fewer, Tuněchody ten minutes later on the way back.',
+ '781': 'every 90, also 1 bus: five each way, half of them 30 minutes from the real ones.', '751': 'the 18:10 on to Herálec needs a line of its own, 1 bus more.', '774': 'the 16:50 on a line of its own, 1 bus more.', '731': 'the 15:20 to Hodonín on a line of its own, 1 bus more.',
+ '785': 'without 785 Střemošice 1 bus fewer; 774 and line 924 also stop in Střemošice.', '705': 'without the 11:35 and the 16:43, also 1 bus; Svídnice then has three of its four buses.',
+ '730': 'the 16:20 on a line of its own instead of the second round to Miřetice, 1 bus more.', '625002': 'only the 14:25 and the 14:53, 1 bus: 17:53 and 19:00 then have no slot.', '783': 'the 15:05 from Hrochův Týnec without Podbor: the same bus, a line of three rows.'}
+SKIP = {'625001', '625004', '625005', '625006', '652'}          # named on another card
+WITH = {'625003': ['625001', '625004', '625005'], '651': ['652']}                  # numbers whose rows are on this card
+def alt(rn, nb): return f"the real minutes, every 480: at least {rn} buses instead of {nb}." if rn > nb else f"the real minutes, every 480, with the real turns of 0 or 1 minute: at least {rn} bus{'es' if rn != 1 else ''}, {'the same as' if rn == nb else str(nb)} here."
+_n = [t for t in T['714'] if IN(t['dep'])]; assert (real_need(_n, False), real_need(_n)) == (4, 3)
+chk = []
+for L in D:
+    if L in SKIP: continue
+    far = []; idl = []; early = []; tr_ = []
+    for l in [L] + WITH.get(L, []):
+        rows, tr, near, hit = look(l); tr_ += tr
+        far += [(nm1(t['S'][0]), t['dep']) for t in tr if near[id(t)] is None or abs(near[id(t)][2]) > FAR]
+        for z, m, e in idle(l): (early if e else idl).append((nm1(z), m) if not e else f'{nm1(z)} {hm(m)} is the real {hm(e)}')
+    if not far and not idl and not early: continue
+    nb = sum(need(x['every'], x['legs']) for x in D[L]['sims']); ty = [f"{x['name']} every {x['every']}" for x in D[L]['sims']]
+    txt = 'Typed: ' + lst(ty) + '.' + (f' Real trips more than {FAR} minutes from a slot: {grp(far)}.' if far else '') + (f' Slots with no real bus from that stop within {FAR} minutes: {grp(idl)}.' if idl else '') + (f" {lst(early)}." if early else '')
+    if L == '831': txt = txt[:-1] + '; and from Proseč to Polička after 18:00, where the real buses from Žďárec end.'
+    chk.append([L, txt, OTHER.get(L) or alt(real_need(tr_), nb)])
+c['owner_checks'] = [[c['line_labels'].get(x[0], x[0])] + x[1:] for x in chk]
 
-# ------------------------------------------------------------------------------------------------ MHD Chrudim
-DT, NV, MK = 'Chrudim, Dopravní terminál', 'Chrudim, Na Větrníku', 'Chrudim, Markovice, hřiště'
-WHERE = 'The town buses run lines 3, 5 and 1 or 4 in turn: 3 from Na Větrníku to Markovice, 5 from Markovice through the terminal, the hospital and Na Větrníku back to the terminal, then 1 or 4 from the terminal to Na Větrníku, where the bus starts again as 3.'
-CUR = '625003'; P5 = path(539, '625005')        # 5 passes the terminal twice: its whole path, Markovice to the end at the terminal
-assert P5[0] == MK and P5[-1] == DT and len(P5) == 31
-line(CUR, [NV, MK, DT],
- WHERE + ' Every 30 minutes until 16:32 (Na Větrníku :02 and :32, Markovice :12 and :42); after that 17:12, 18:12 and 19:30 from Na Větrníku. A bus that leaves Na Větrníku at :02 comes back as 1 (terminal :48), one that leaves at :32 comes back as 4 (terminal :17). Two Simutrans lines, two buses each.',
- sim('MHD Chrudim 3 + 5 + 1', 60, 'Na Větrníku :02 as 3 to Markovice (38 minutes), Markovice :42 as 5 round the town to the terminal (51 minutes; it passes the terminal and Na Větrníku on the way without a time), terminal :48 as 1 to Na Větrníku (12 minutes). Two buses.',
-     leg(NV, MK, 2, sp=355), leg8('625005', MK, DT, 42, stops=P5, rt=51), leg8('625001', DT, NV, 48)),
- sim('MHD Chrudim 3 + 5 + 4', 60, 'Na Větrníku :32 as 3 to Markovice, Markovice :12 as 5 round the town to the terminal, terminal :17 as 4 through V Malecku to Na Větrníku (14 minutes). Two buses.',
-     leg(NV, MK, 32, sp=355), leg8('625005', MK, DT, 12, stops=P5, rt=51), leg8('625004', DT, NV, 17)))
-for L_, n_ in (('625001', 'Terminal :48 to Na Větrníku through Poděbradova and Tovární, 12:48 to 16:48, and four morning trips.'),
-               ('625004', 'Terminal :17 to Na Větrníku through Poděbradova, Tovární and V Malecku, hourly 7:17 to 17:17.'),
-               ('625005', 'Markovice :12 and :42 round the town to the terminal, 51 minutes, until 16:42; then 17:12, 18:12 and two evening trips that end at Na Větrníku.')):
-    CUR = L_; line(CUR, [DT, NV], n_ + ' On the card of MHD Chrudim 3: the same buses run 3, 5 and 1 or 4 in turn.')
-
-CUR = '625002'; PR2 = 'Chrudim, Průmyslová II'
-line(CUR, [PR2, DT, NV], 'In the afternoon one trip each way: Průmyslová II 14:25 through the terminal, the stadium estate and the shopping centre to Na Větrníku, back from Na Větrníku 14:53 to the terminal. Průmyslová I and II, K Píšťovům and the shopping centre have no other line. The evening 17:53 and 19:00 from the terminal reach Na Větrníku in time for the 18:12 and 19:30 of line 3.',
- sim('MHD Chrudim 2', 480, 'The real 14:25 and 14:53. No afternoon trip goes out to Průmyslová II, so the bus runs there from the terminal as the morning 5:25 does, untimed.',
-     leg(PR2, NV, '14:25', sp=211), leg(NV, DT, '14:53', sp=218), leg(DT, PR2, sp=206, note='as the morning 5:25, no time'), window=['14:00', '16:00']))
-
-CUR = '625006'
-line(CUR, [DT, 'Chrudim, Topol'], 'Two afternoon trips by one bus: Obce Ležáků 13:47 to Topol, Topol 14:05 to the terminal. Every stop is on another line (2, 3, 5 and 704).')
-
-# ------------------------------------------------------------------------------------------------ Chrudim – Hlinsko, Pardubice
-CUR = '037'
-line(CUR, [HL, TK, 'Nasavrky, náměstí', CH, PA], 'Fast bus Hlinsko – Trhová Kamenice – Nasavrky – Slatiňany – Chrudim – Pardubice, four pairs a day. In the afternoon Pardubice 13:40 and 17:25, Hlinsko 15:20 (and 11:45). The 13:10 from Trhová Kamenice to Chrudim is off the pattern.',
- sim('037', 480, 'The real trips of one bus: Pardubice 13:40 and 17:25 (64 to 67 minutes), Hlinsko 15:20 and 11:45 (72 minutes).', leg(PA, HL, ['13:40', '17:25']), leg(HL, PA, ['15:20', '11:45'])))
-
-CUR = '702'; MI, SR = 'Miřetice, autobusová stanice', 'Hlinsko, Srní'; LV = 'Lukavice, Lukavička'
-line(CUR, [CH, 'Bítovany, u rybníčka', MI, HL, SR], 'Chrudim – Slatiňany – Žumberk – Miřetice – Hlinsko. From Chrudim 13:21, 14:21, 15:21 and 16:35 to Hlinsko, most on to Srní, from where the bus comes back to the station as a short trip; from Hlinsko 14:20, 15:47, 16:31 and 17:28. Four buses. Short trips to and from Miřetice and Bítovany are off the pattern; their stops are on the line. Chrudim 13:51 to Lukavička through Výsonín and back 14:15 is its own line: Výsonín has no other bus.',
- sim('702', 480, 'The real afternoon trips: Chrudim 13:21, 14:21, 15:21, 16:35 to Srní (63 to 74 minutes; the 14:21 ends at the station), Srní to the station as the short trips 13:45, 14:38, 16:38 (5 minutes), Hlinsko 14:20, 15:47, 16:31, 17:28 to Chrudim through Dolní Babákov as the 15:47 (62 to 78 minutes); the 14:20 and 16:31 really go round by Tisovec.',
-     leg(CH, SR, ['13:21', '14:21', '15:21', '16:35'], core_to=HL), leg(SR, HL, rt=5, sp=33, note='as the short trips from Srní'), leg(HL, CH, ['14:20', '15:47', '16:31', '17:28'], stops_via=['Včelákov, Dolní Babákov']), window=['13:00', '18:00']),
- sim('702 Lukavička', 480, 'Chrudim – Slatiňany – Lukavice, Výsonín – Lukavička, the real 13:51 (23 minutes) and 14:15 back (18 minutes). One bus.', leg(CH, LV, '13:51', sp=34), leg(LV, CH, '14:15', sp=25)))
-
-CUR = '750'; NA = 'Nasavrky, náměstí'
-line(CUR, [HL, TK, NA, CH, PA], 'Hlinsko – Trhová Kamenice – Nasavrky – Slatiňany – Chrudim – Pardubice, all stops. In the afternoon Pardubice 15:15 to Hlinsko, Hlinsko 18:10 to Pardubice; Hlinsko (škola Smetanova) 14:35 to Chrudim, Chrudim 14:45 and 18:33 to Hlinsko. Shuttles Hlinsko – Trhová Kamenice run with line 754. On 750 Chrudim everyone gets off at Hlinsko, nádraží and the bus runs empty to škola Smetanova.',
- sim('750', 480, 'Pardubice – Hlinsko, the real 15:15 and 18:10, 77 to 80 minutes. One bus.', leg(PA, HL, '15:15'), leg(HL, PA, '18:10')),
- sim('750 Chrudim', 480, 'Hlinsko, škola Smetanova 14:35 to Chrudim (67 minutes), Chrudim 18:33 to Hlinsko (45 minutes). One bus. The 14:45 from Chrudim is off the pattern.', leg('Hlinsko, škola Smetanova', CH, '14:35'), leg(CH, HL, '18:33', note='everyone gets off at Hlinsko, nádraží; the bus goes on empty to škola Smetanova')))
-
-CUR = '754'; HB, VR, HS = 'Horní Bradlo, autobusová stanice', 'Horní Bradlo, Vršov', 'Hlinsko, škola Smetanova'
-line(CUR, [TK, HB, VR, 'Ždírec nad Doubravou, Údavy', HS], 'The trips of 754 and two Hlinsko shuttles of 750 fit one bus all afternoon: Vršov at 12:36 and 15:22, Hlinsko by Údavy at 13:10 and back at 14:35, as 750 to Hlinsko at 16:50 and back at 17:10, and to Horní Bradlo at 17:36. At Trhová Kamenice 750 arrives and 754 leaves within a minute (12:35 / 12:36, 17:35 / 17:36). The 16:35 Hlinsko – Údavy and 17:20 back are another bus, off the pattern.',
- sim('754 + 750', 480, 'The real afternoon of one bus as one circuit: Trhová Kamenice 12:36 to Vršov and back 12:53; 13:10 by Údavy to Hlinsko, škola Smetanova, back 14:35; 15:22 to Vršov and back 15:40; 16:50 as 750 to Hlinsko and back 17:10; 17:36 to Horní Bradlo and back 17:47.',
-     leg(TK, VR, '12:36', sp=20), leg(VR, TK, '12:53', sp=19), leg(TK, HS, '13:10', sp=11), leg(HS, TK, '14:35', sp=14), leg(TK, VR, '15:22', sp=12), leg(VR, TK, '15:40', sp=15),
-     leg8('750', TK, HL, '16:50'), leg8('750', HL, TK, '17:10'), leg(TK, HB, '17:36', sp=24), leg(HB, TK, '17:47', sp=21), window=['12:30', '18:00']))
-
-CUR = '705'; LS = 'Licibořice, Šiškovice'
-line(CUR, [CH, 'Slatiňany, Sokolovo', 'Slatiňany, Trpišov', LS], 'Chrudim – Slatiňany – Svídnice – Licibořice, Šiškovice: Chrudim 13:35, 14:45, 16:05, Šiškovice 14:10, 15:36, one bus that turns at once. Each trip takes another road through Slatiňany; the line runs the first two rounds as the real ones. The 16:05 is off the pattern: more buses go out than come back.',
- sim('705', 480, 'Chrudim 13:35 by Škrovád and Lukavice (35 minutes), back 14:10 (30 minutes); Chrudim 14:45 by the hospital and Svídnice (40 minutes), back 15:36 (24 minutes). Chrudim and Šiškovice are each twice in the schedule.',
-     leg(CH, LS, '13:35', sp=12), leg(LS, CH, '14:10', sp=13, lay=0), leg(CH, LS, '14:45', sp=14), leg(LS, CH, '15:36', sp=15), window=['13:30', '16:00']))
-
-CUR = '709'; TU, VE = 'Tuněchody', 'Vejvanovice'
-line(CUR, [CH, TU, VE], 'One bus Chrudim – Tuněchody every two hours (Chrudim :47, Tuněchody :01), and once to Vejvanovice (Chrudim 14:47, back 15:13).',
- sim('709', 120, 'One line with Chrudim twice in its schedule: to Tuněchody and back in odd hours (12 minutes), to Vejvanovice through Úhřetice and back in even hours (17 minutes). The 13:49 and 14:03 are 2 minutes off.',
-     leg(CH, TU, '15:47', notvia=[VE]), leg(TU, CH, '16:01', notvia=[VE]), leg(CH, VE, '14:47'), leg(VE, CH, '15:13'), window=['13:30', '16:30']))
-
-CUR = '704'
-line(CUR, [CH, 'Přestavlky, kaple', CR], 'Chrudim – Kočí – Přestavlky – Chrast, one bus every two hours: Chrudim 12:40, 14:50, 16:40 (and 18:40), Chrast 13:45, 15:50, 17:38. No repeating minute, so the three afternoon rounds are typed as they are, each by its own road: the 16:40 through Topol, MŠ, the 13:45 and 17:38 back by the short road through Trojovice, hřiště.',
- sim('704', 480, 'Three rounds, each trip by its real road: Chrudim 12:40 by Přestavlky (45 minutes), Chrast 13:45 by Trojovice (39), Chrudim 14:50 by Přestavlky (46), Chrast 15:50 by Přestavlky (40), Chrudim 16:40 by Topol, MŠ and Přestavlky (42), Chrast 17:38 by Trojovice and Nabočany (30). Chrudim and Chrast are each three times in the schedule.',
-     leg(CH, CR, '12:40', sp=9), leg(CR, CH, '13:45', sp=12), leg(CH, CR, '14:50', sp=11), leg(CR, CH, '15:50', sp=14), leg(CH, CR, '16:40', sp=13), leg(CR, CH, '17:38', sp=16), window=['12:30', '18:30']))
-
-CUR = '730'; NA = 'Nasavrky, náměstí'; KC = 'Krásné, Chlum, zvonice'
-line(CUR, [CH, 'Lukavice, Lukavička', NA, MI], 'Chrudim – Lukavice – Nasavrky, with shuttles from Nasavrky to Miřetice and, as line 731, to Krásné. One bus runs them in turn every afternoon: Chrudim 13:20 to Nasavrky, 731 at 14:05 to Krásné, Chlum and back, 730 at 14:48 to Miřetice and back, 731 at 15:20 to Hodonín and back, and 15:35 back to Chrudim. A second bus runs Nasavrky 13:20 through Miřetice to Chrudim and back at 14:51, then as 731 to Krásné, Chlum (15:35, off the pattern). The 16:20 from Chrudim is off the pattern.',
- sim('730 + 731', 480, 'The real afternoon of one bus: Chrudim 13:20 to Nasavrky (45 minutes); 14:05 as 731 to Krásné, Chlum (25 minutes) and back at 14:30; 14:48 to Miřetice and back at 15:05; 15:20 as 731 to Hodonín and back at 15:23; 15:35 to Chrudim (50 minutes). The 14:05 is typed by the road of the 15:35 to Krásné, through Vedralka, which has no other bus; the real 14:05 goes by Hodonín, which the 15:20 serves.',
-     leg(CH, NA, '13:20', sp=10), leg8('731', NA, KC, '14:05', sp=12, lay=0), leg8('731', KC, NA, '14:30', sp=9, lay=0), leg(NA, MI, '14:48', sp=17), leg(MI, NA, '15:05', sp=12),
-     leg8('731', NA, 'Hodonín', '15:20', sp=10), leg8('731', 'Hodonín', NA, '15:23', sp=11, lay=0), leg(NA, CH, '15:35', sp=19), window=['13:00', '17:00']),
- sim('730', 480, 'The second bus: Nasavrky 13:20 through Miřetice to Chrudim (60 minutes), Chrudim 14:51 back to Nasavrky (43 minutes). At Nasavrky three buses arrive in the afternoon and two leave, so the 16:20 from Chrudim is off the pattern; the 15:35 to Krásné after the 14:51 is too.',
-     leg(NA, CH, '13:20', sp=21), leg(CH, NA, '14:51', sp=14)))
-CUR = '731'
-line(CUR, [NA, KC, 'Hodonín'], 'On the card of 730: one bus runs 730 and 731 in turn in the afternoon. The 15:35 to Krásné, Chlum follows the 14:51 from Chrudim (at Nasavrky 15:34); no bus leaves Krásné, Chlum again until 6:12.')
-
-# ------------------------------------------------------------------------------------------------ Chrudim – Seč, Bojanov, Heřmanův Městec, Třemošnice, Ronov
-CUR = '706'; BK, KM = 'Bojanov, kostel', 'Bojanov, Kovářov, muzeum'
-line(CUR, [CH, BK, SE], 'Chrudim – Rabštejnská Lhota – Křižanovice – Bojanov – Seč every two hours: Chrudim :38 (14:43 is 5 minutes later), Seč :35. The 16:41 from Seč and the 18:15 from Chrudim are off the pattern. The two short trips Bojanov, kostel – Kovářov are run by the buses of 708 (on its card). At Seč 715 arrives 1 to 6 minutes before 706 leaves (11:29 / 11:30, 13:29 / 13:35, 16:39 / 16:41), but the 13:35 is the turn of 706\'s own 13:25 arrival and ARRIVA\'s 606 leaves 13:33 and 16:40 as well, so only the 11:30 and the 16:41 are clear: once each in the afternoon, not joined.',
- sim('706', 120, 'Chrudim – Seč, 47 minutes; back by Šiškovice, 53 minutes. One bus.', leg(CH, SE, '14:38'), leg(SE, CH, '15:35')))
-
-CUR = '707'; BE = 'Běstvina, zámek'
-line(CUR, [CH, BK, SE, BE], 'Chrudim – Mladoňovice – Bojanov – Seč – Běstvina. Chrudim 11:38, 14:38 and 17:35 to Seč, on to Běstvina at 12:35 and 15:32; from Běstvina only the 12:52 runs back to Chrudim, the 15:45 ends at Seč and the 17:35 stays there: at Seč three 707 buses arrive from Chrudim and one leaves for it. The Simutrans line runs out as the 14:38 (the only bus by the Seč dam and Prosíčka) and back as the 12:52. The 11:38, 12:35, 15:45 and 17:35 and the 15:45 to Bojanov, kostel and back (16:17) are off the pattern; their stops are on the line. Once a day the 14:38 bus goes on from Seč as 715 to Starý Dvůr (16:00).',
- sim('707', 480, 'One bus, every 8 hours: Chrudim 14:38 by Mladoňovice, Bojanov, the dam and Prosíčka to Seč (54 minutes), on to Běstvina at once (15:32, 13 minutes), back from Běstvina at 12:52 (typed 20:52, the same minute 8 hours on) through Seč and Bojanov to Chrudim (59 minutes).',
-     leg(CH, SE, '14:38', sp=13), leg(SE, BE, '15:32', sp=23, lay=0), leg(BE, CH, '12:52', sp=10), window=['12:30', '16:00']))
-
-CUR = '708'
-line(CUR, [CH, 'Morašice, Skupice', KM, BK], 'Chrudim – Morašice – Hrbokov – Bojanov, one bus: Chrudim 12:46, 14:42, 16:46, back from Kovářov 13:49, 15:44, 17:28. The bus that comes to Bojanov, kostel (13:32, 15:32) runs the short trip of line 706 round Horní Bezděkov to Kovářov (13:38, 15:33) and leaves from there as 708 (13:49, 15:44): the church is the end of the 708 trip and the start of the 706 trip, and 706 runs these two trips only. The 16:46 turns at Kovářov without the loop. The 18:37 to Kovářov, dolní is off the pattern.',
- sim('708 + 706', 480, 'Three rounds of one bus as the real ones: Chrudim 12:46 and 14:42 to Bojanov, kostel as 708 (46 and 50 minutes), round Bojanov to Kovářov as 706 (10 minutes), back to Chrudim as 708 (35 minutes); Chrudim 16:46 to Kovářov (41 minutes) and back at 17:28 (32 minutes).',
-     leg(CH, BK, '12:46', sp=7), leg8('706', BK, KM, '13:38', sp=17), leg(KM, CH, '13:49', sp=10), leg(CH, BK, '14:42', sp=9), leg8('706', BK, KM, '15:33', sp=19), leg(KM, CH, '15:44', sp=12),
-     leg(CH, KM, '16:46', sp=11, notvia=[BK]), leg(KM, CH, '17:28', sp=14), window=['12:30', '18:00']))
-
-CUR = '710'; CA = 'Čáslav, železniční stanice'
-line(CUR, [CH, HM, CA], 'Chrudim – Heřmanův Městec – Čáslav, hourly: Chrudim :42, Čáslav :18. Chrudim has no 16:42 to Čáslav; Čáslav has no 13:18 and 16:18. Earlier buses at :42 turn at Heřmanův Městec.',
- sim('710', 60, 'Chrudim – Heřmanův Městec – Podhořany – Čáslav, 60 minutes; back 59 minutes.', leg(CH, CA, 42), leg(CA, CH, 18)))
-
-CUR = '711'; DR = 'Dřenice'
-line(CUR, [CH, DR, HM], 'Chrudim – Sobětuchy – Bylany – Čepí – Heřmanův Městec, two trips each way a day. In the afternoon Chrudim 13:20 to Dřenice and back 13:36, Chrudim 14:45 to Heřmanův Městec; the 15:05 from Heřmanův Městec leaves before the 14:45 arrives.',
- sim('711', 480, 'Chrudim 13:20 to Dřenice and back 13:36 (15 and 13 minutes); Chrudim 14:45 by Sobětuchy, Třibřichy and Čepí to Heřmanův Městec (30 minutes); back by Rozhovice as the 15:05, not timed: the bus leaves when it arrives.',
-     leg(CH, DR, '13:20', sp=5), leg(DR, CH, '13:36', sp=14), leg(CH, HM, '14:45', sp=7), leg(HM, CH, sp=12, note='no time: the real 15:05 leaves before the 14:45 arrives')))
-
-CUR = '713'; MO = 'Ronov nad Doubravou, Moravany'; PZ, HO, SD = 'Prachovice, závod', 'Seč, Hoješín', 'Třemošnice, Starý Dvůr'
-line(CUR, [CH, HM, RO], 'Chrudim – Heřmanův Městec – Načešice – Podhořany – Ronov nad Doubravou. The buses from Chrudim run the Ronov loop of line 712 when they arrive (12:42, 13:40, 15:45). The 11:46 and 14:44 then go back to Chrudim (13:36, 16:47). The 12:44 goes on from Ronov as 714 to Prachovice, as 715 to Hoješín and to Třemošnice, as 714 back to Ronov and as 713 to Chrudim at 15:50. The 13:46 to Heřmanův Městec goes on as 720 to Míčov and back, and returns as 713 at 14:52. Off the pattern: the 15:46 and 17:49 from Chrudim and the other short trips to Heřmanův Městec.',
- sim('713 + 712', 480, 'Chrudim to Ronov as 713, the loop to Moravany as 712 (12 to 18 minutes, through Biskupice except the 12:42), back to Ronov as 712 without a time (8 to 10 minutes; the real buses leave Moravany at 12:55 and 16:04, a minute after arriving), back to Chrudim as 713 (45 to 59 minutes). The real 11:46 and 14:44 (53 and 57 minutes to Ronov); the 11:46 goes by Sobětuchy and Stolany, the 14:44 by Lány. One bus.',
-     leg(CH, RO, ['11:46', '14:44'], stops=path(15)[:path(15).index(RO) + 1], rt=53), leg8('712', RO, MO, ['12:42', '15:45'], sp=1), leg8('712', MO, RO, sp=2, note='no time: the bus leaves Moravany when it arrives'), leg(RO, CH, ['13:36', '16:47'], sp=16), window=['11:30', '17:00']),
- sim('713 + 712 + 714 + 715', 480, 'The real afternoon of one bus: Chrudim 12:44 to Ronov as 713 (55 minutes); 13:40 the loop to Moravany as 712 (18 minutes) and back without a time; 14:07 round Žlebské Chvalovice and through Třemošnice to Prachovice, závod as 714 (23 minutes); 14:31 by Počátky and Seč to Hoješín as 715 (31 minutes); 15:18 through Seč to Třemošnice as 715 (25 minutes); 15:45 to Ronov as 714 (5 minutes); 15:50 to Chrudim as 713 (50 minutes).',
-     leg(CH, RO, '12:44', sp=11), leg8('712', RO, MO, '13:40', sp=11), leg8('712', MO, RO, sp=14, note='no time: the bus leaves Moravany when it arrives'),
-     leg8('714', RO, PZ, '14:07', sp=10, lay=0), leg8('715', PZ, HO, '14:31', sp=18), leg8('715', HO, TR, '15:18', sp=1), leg8('714', TR, RO, '15:45', sp=21), leg(RO, CH, '15:50', sp=20, lay=0), window=['12:30', '17:00']),
- sim('713 + 720', 480, 'Chrudim 13:46 by Sobětuchy and Morašice to Heřmanův Městec as 713 (26 minutes), 14:13 through Načešice to Míčov as 720 (12 minutes), back 14:25 as 720 (14 minutes), 14:52 back to Chrudim as 713 by Stolany (26 minutes). One bus.',
-     leg(CH, HM, '13:46', sp=13), leg8('720', HM, 'Míčov-Sušice, Míčov, točna', '14:13', sp=16, lay=0), leg8('720', 'Míčov-Sušice, Míčov, točna', HM, '14:25', sp=17, lay=0), leg(HM, CH, '14:52', sp=18), window=['13:30', '15:30']))
-CUR = '712'
-line(CUR, [RO, MO], 'Ronov – Biskupice – Kněžice – Moravany and back to Ronov: 12:42, 13:40, 15:45. On the card of 713: the buses of 713 run it.')
-
-CUR = '714'; ZC = 'Žlebské Chvalovice'
-line(CUR, [CH, HM, 'Prachovice, závod', TR, RO], 'Chrudim – Heřmanův Městec – Kostelec – Prachovice – Třemošnice: Chrudim 13:10, 14:20, 15:38, 16:35, Třemošnice 13:35, 14:16, 15:15, 16:30, by two buses at no fixed minute. Ronov 14:07 round Žlebské Chvalovice to Prachovice and Třemošnice 15:45 to Ronov are on the card of 713. The trips to and from Heřmanův Městec are off the pattern. Typed by the road of the 14:20 (Rozhovice, Nová Doubrava, Třemošnice, Skoranov): the 16:35 runs Bylany, hlavní silnice – Lány – Morašice – Chotěnice instead of Rozhovice – Nová Doubrava; the 13:10, 13:35 and 14:16 go by Prachovice, hájovna instead of Třemošnice, Skoranov, and the 14:16 also by Prachovice, závod and without Rozhovice and Nová Doubrava.',
- sim('714', 480, 'Chrudim – Třemošnice, 43 to 51 minutes; back 43 to 46 minutes. The 13:35 from Třemošnice arrives at 14:20 and leaves again at once. Two buses.',
-     leg(CH, TR, ['13:10', '14:20', '15:38', '16:35'], lay=0), leg(TR, CH, ['13:35', '14:16', '15:15', '16:30'], rt=45), window=['13:00', '17:00']))
-
-CUR = '715'
-line(CUR, [SE, PZ, TR, SD, HO], 'Seč – Počátky – Třemošnice – Prachovice, and Hoješín. One bus runs Seč 12:55 to Prachovice and back 13:16. Prachovice 14:31 through Seč to Hoješín and Hoješín 15:18 to Třemošnice are run by a bus of 713 (on its card). The 16:00 Seč – Starý Dvůr and 16:20 back are off the pattern.',
- sim('715', 480, 'Seč 12:55 by Počátky to Prachovice (21 minutes), back 13:16 by Starý Dvůr and Žďárec (13 minutes). One bus.', leg(SE, PZ, '12:55', sp=19, lay=0), leg(PZ, SE, '13:16', sp=2, lay=0)))
-
-CUR = '720'; MC = 'Míčov-Sušice, Míčov, točna'
-line(CUR, [HM, MC, TR, RO], 'Heřmanův Městec – Vyžice – Míčov – Třemošnice: Heřmanův Městec 13:15 and 16:05, Třemošnice 14:30 and 17:10, and between them a trip to Míčov and back (15:15, 15:34), all one bus. The 14:13 through Načešice to Míčov and back is run by a bus of 713 (on its card); the 18:02 to Ronov also follows a 713.',
- sim('720', 480, 'The real afternoon of one bus: Heřmanův Městec 13:15 to Třemošnice (32 minutes), back 14:30 (30 minutes), 15:15 to Míčov and back 15:34, 16:05 to Třemošnice, back 17:10.',
-     leg(HM, TR, '13:15', sp=8), leg(TR, HM, '14:30', sp=9), leg(HM, MC, '15:15', sp=10), leg(MC, HM, '15:34', sp=11), leg(HM, TR, '16:05', sp=8), leg(TR, HM, '17:10', sp=9), window=['13:00', '17:30']))
-
-CUR = '606'; VP = 'Vápenný Podol'; BE = 'Běstvina, zámek'
-line(CUR, [PA, HM, VP, SE], 'Pardubice – Čepí – Heřmanův Městec – Vápenný Podol – Seč, run by UMBRELLA and five trips by ARRIVA. Pardubice about :20 every hour: to Seč 14:20, 15:20, 17:20, 18:28, to Heřmanův Městec 12:26, 13:20, 16:22; back from Seč 12:33, 13:33, 15:35, 18:31, from Heřmanův Městec 13:32, 15:32, 17:02. At Heřmanův Městec the UMBRELLA buses go on under another number within 2 to 5 minutes: the 12:26 and 13:20 from Pardubice leave as 604 to Třemošnice (13:02, 14:02), the 604 from Pardubice at 12:54 leaves as 606 back (13:32). Off the pattern: the 15:32 to Pardubice, Heřmanův Městec – Vápenný Podol and back (13:47, 14:14) and the 16:40 Seč – Heřmanův Městec.',
- sim('606', 480, 'Pardubice – Seč, 61 to 73 minutes, the real afternoon trips: Pardubice 14:20, 15:20, 17:20, 18:28, Seč 12:33, 13:33, 15:35, 18:31. Three buses.',
-     leg(PA, SE, ['14:20', '15:20', '17:20', '18:28']), leg(SE, PA, ['12:33', '13:33', '15:35', '18:31']), window=['12:30', '19:00']),
- sim('606 + 604', 480, 'One bus: Pardubice 12:26 to Heřmanův Městec as 606 (33 minutes), 13:02 to Třemošnice as 604 (23 minutes), 14:28 back to Pardubice as 604 (69 minutes).',
-     leg(PA, HM, '12:26', sp=('650606', 39), notvia=[SE]), leg8('604', HM, TR, '13:02', sp=13), leg8('604', TR, PA, '14:28', sp=18)),
- sim('606 + 604 Běstvina', 480, 'One bus: Pardubice 13:20 to Heřmanův Městec as 606 (37 minutes), 14:02 to Třemošnice as 604 (29 minutes), 14:56 to Běstvina (8 minutes), 16:01 to Pardubice (63 minutes), 17:25 to Běstvina (61 minutes), 18:30 back (62 minutes).',
-     leg(PA, HM, '13:20', sp=('650606', 23), notvia=[SE]), leg8('604', HM, TR, '14:02', sp=15), leg8('604', TR, BE, '14:56', sp=41), leg8('604', BE, PA, '16:01', sp=20), leg8('604', PA, BE, '17:25', sp=27), leg8('604', BE, PA, '18:30', sp=26), window=['13:00', '19:00']),
- sim('606 Heřmanův Městec', 480, 'The short trip Pardubice 16:22 to Heřmanův Městec (37 minutes) and back 17:02 (33 minutes). One bus.',
-     leg(PA, HM, '16:22', sp=('650606', 29), notvia=[SE]), leg(HM, PA, '17:02', sp=('650606', 26), notvia=[SE])))
-
-CUR = '604'
-line(CUR, [PA, 'Třibřichy, hostinec', HM, TR, 'Běstvina, zámek'], 'Pardubice – Dřenice – Heřmanův Městec – Kostelec – Prachovice – Třemošnice – Běstvina. The trips from Heřmanův Městec at 13:02 and 14:02 and on to Třemošnice, Běstvina and Pardubice are run by buses that come in as 606: on the card of 606. The 12:54 by Dřenice to Heřmanův Městec goes back as 606 at 13:32. The 13:54 and 15:54 to Heřmanův Městec go on as 605 and the 18:02 from Heřmanův Městec comes as 627: they are drawn as 604 + 605 and 627 + 605 + 604 on the Pardubicko sheet. Off the pattern: the 14:54 and 19:25 to Třemošnice and the 12:33 from there.',
- sim('604 + 606', 480, 'One bus: Pardubice 12:54 by Dřenice and Rozhovice to Heřmanův Městec as 604 (36 minutes), 13:32 back to Pardubice by Čepí as 606 (33 minutes).',
-     leg(PA, HM, '12:54', sp=19), leg8('606', HM, PA, '13:32', sp=('650606', 18), notvia=[SE])))
-
-# ------------------------------------------------------------------------------------------------ Hlinsko
-CUR = '751'; HE, VO = 'Herálec', 'Vortová, točna'
-line(CUR, [HL, HE, VO], 'Hourly from Hlinsko at :10, to Herálec in odd hours and to Vortová in even hours, back :35 to :40. One bus. The 18:10 to Herálec is off the pattern. The 16:10 to Vortová skips Hlinsko, sídliště.',
- sim('751', 120, 'One line with Hlinsko twice in its schedule: Herálec in odd hours (22 minutes out, 25 back), Vortová in even hours (13 to 20 minutes out, 15 back).',
-     leg(HL, HE, '15:10'), leg(HE, HL, '15:35'), leg(HL, VO, '16:10'), leg(VO, HL, '16:40')))
-
-CUR = '755'; KR, SV, DE, SA = 'Krouna, kampelička', 'Svratouch, horní', 'Dědová', 'Svratka, autobusová stanice'
-line(CUR, [HL, SA, SV, KR, DE], 'Hlinsko – Kameničky – Svratka – Svratouch – Krouna. To Krouna 13:06, 14:20, 15:28, back 14:10 and 15:35; to Svratouch 16:20 and 18:10, back 13:00, 17:10 and 19:20; to Dědová 14:45, back 15:15, and 17:10 through Dědová and Filipov to Svratka. At Krouna three buses arrive in the afternoon and two leave; the next trip from Krouna is at 4:42, so the 15:28 is off the pattern. The 14:20 to Krouna goes without the Dědová detour (Ovčín – Dědová – Ovčín) that the line types.',
- sim('755 Krouna', 480, 'Hlinsko – Krouna, 54 minutes; back 44 to 45 minutes. The real 13:06 / 14:10 and 14:20 / 15:35. Two buses.', leg(HL, KR, ['13:06', '14:20']), leg(KR, HL, ['14:10', '15:35'])),
- sim('755 Svratouch', 480, 'One bus: Hlinsko 16:20 to Svratouch, back 17:10, 18:10 to Svratouch, back 19:20 (30 to 36 minutes each way).',
-     leg(HL, SV, '16:20', sp=37), leg(SV, HL, '17:10', sp=34), leg(HL, SV, '18:10', sp=39), leg(SV, HL, '19:20', sp=42), window=['16:00', '19:30']),
- sim('755 Dědová', 480, 'One bus: Hlinsko 14:45 to Dědová and back 15:15, then 17:10 through Dědová, Filipov and Kameničky to Svratka (41 minutes) and back from Svratka at 20:40, the evening trip.',
-     leg(HL, DE, '14:45', sp=27), leg(DE, HL, '15:15', sp=28, lay=0), leg(HL, SA, '17:10', sp=21), leg(SA, HL, '20:40', sp=38), window=['14:30', '17:30']))
-
-CUR = '758'; KB_ = 'Krucemburk'
-line(CUR, [HL, 'Studnice', KB_], 'Hlinsko – Studnice – Vojnův Městec – Krucemburk, one bus at no fixed minute: Hlinsko 12:10, 14:35, 16:22, Krucemburk 12:35, 15:18, 17:15. The 18:22 from Hlinsko and the short trip to Studnice (14:15, back 14:23) are off the pattern. The 12:10 and 14:35 leave Hlinsko by škola Smetanova and pošta instead of Tylovo náměstí.',
- sim('758', 480, 'The real three rounds, 23 to 30 minutes each way.', leg(HL, KB_, ['12:10', '14:35', '16:22']), leg(KB_, HL, ['12:35', '15:18', '17:15']), window=['12:00', '17:30']))
-
-CUR = '777'
-line(CUR, [HL, 'Pokřikov', SK], 'Hlinsko – Holetín – Raná – Skuteč, one bus: Hlinsko 12:40, 15:00, 17:20 (and 18:35), Skuteč 13:05, 15:45, 18:03. The 15:00 and 17:20 go by Pokřikov, as do the 13:05 and 15:45 back; the 18:03 skips it. The 12:40 / 13:05 round (25 minutes, the same bus turning in no time) and the Pokřikov trips (14:18, back 14:40) are off the pattern.',
- sim('777', 480, 'The real rounds of the afternoon by Pokřikov: Hlinsko 15:00 and 17:20 (30 minutes), Skuteč 15:45 and 18:03 (25 to 33 minutes). One bus.',
-     leg(HL, SK, ['15:00', '17:20'], stops_via=['Pokřikov']), leg(SK, HL, ['15:45', '18:03'], stops_via=['Pokřikov']), window=['14:30', '18:30']))
-
-CUR = '778'; VI = 'Vítanov'
-line(CUR, [HL, 'Mrákotín, obecní úřad', SK], 'Hlinsko – Vojtěchov – Mrákotín – Skuteč, by two buses at no fixed minute: Hlinsko 12:25, 13:45, 14:33, 16:35, 18:15, Skuteč 12:03, 13:03, 14:28, 15:50, 17:12. Typed as they are; the 12:25, 14:33 and 18:15 also call at Skuteč, gymnázium, and the 12:03, 15:50 and 17:12 skip Prosetín, Malinné. Hlinsko – Vítanov and back (13:45, 14:10) is off the pattern: its stops are on 754 + 750.',
- sim('778', 480, 'Hlinsko – Skuteč, 33 to 36 minutes; back 34 to 40 minutes.', leg(HL, SK, ['12:25', '13:45', '14:33', '16:35', '18:15']), leg(SK, HL, ['12:03', '13:03', '14:28', '15:50', '17:12']), window=['12:00', '18:30']))
-
-CUR = '832'; BO = 'Borová, železniční stanice'
-line(CUR, [HL, BO, PL], 'Hlinsko – Krouna – Borová – Polička, one bus: Hlinsko 13:10 and 15:10, Polička 14:08 and 16:13. In Polička the buses set down at the railway station and leave from the bus station. The 12:50 from Polička, the 18:10 from Hlinsko and the short trips Hlinsko – Borová (14:20, 16:10, back 15:20) are off the pattern. The 16:13 from Polička skips Kladno.',
- sim('832', 480, 'Hlinsko – Polička, železniční stanice, 52 minutes; Polička, autobusová stanice – Hlinsko, 43 to 48 minutes. The real two rounds of one bus.', leg(HL, PL, ['13:10', '15:10'], stops=path(14)[:-1] + [PZST], rt=52, note='everyone gets off at Polička, železniční stanice; the bus goes on empty to the bus station'), leg(PL, HL, ['14:08', '16:13'])))
-
-# ------------------------------------------------------------------------------------------------ Skuteč, Chrast, Luže
-CUR = '831'; ZD, PRO = 'Skuteč, Žďárec u Skutče, železniční stanice', 'Proseč, náměstí'
-line(CUR, [PL, PRO, SK, ZD], 'Polička – Borová – Proseč – Zderaz – Skuteč – Žďárec u Skutče, hourly: Polička :05, Žďárec :53. In Polička the buses set down at the railway station and leave from the bus station. A second bus shuttles Proseč – Miřetín – Skuteč: Proseč 13:40, 15:05, 16:45, Skuteč 14:20, 16:10, 17:10.',
- sim('831', 60, 'Polička – Proseč – Skuteč – Žďárec, železniční stanice, 54 to 61 minutes; back 54 to 59 minutes. Three buses.', leg(PL, ZD, 5), leg(ZD, PL, 53, stops=path(30)[:-1] + [PZST], rt=59, note='everyone gets off at Polička, železniční stanice; the bus goes on empty to the bus station')),
- sim('831 Miřetín', 480, 'Proseč – Česká Rybná – Miřetín – Předhradí – Skuteč, 21 minutes, the real three rounds of one bus.', leg(PRO, SK, ['13:40', '15:05', '16:45'], sp=17), leg(SK, PRO, ['14:20', '16:10', '17:10'], sp=24), window=['13:30', '17:30']))
-
-CUR = '238'
-line(CUR, [SK], 'A loop from Skuteč through Žďárec, Prosetín and Mrákotín, 22 minutes: 13:46 and 15:46 (and 7:36).',
- sim('238', 120, 'Skuteč – Žďárec – Malinné – Mrákotín – Prosetín – Skuteč. One bus.', leg(SK, SK, '15:46')))
-
-CUR = '770'; KB2, CA_ = 'Skuteč, KB', 'Krouna, Čachnov, železniční stanice'
-line(CUR, [SK, KB2, 'Krouna, kampelička', CA_], 'Skuteč – Předhradí – Otradov – Krouna – Čachnov: one bus to Čachnov at 13:08 (from Skuteč, KB) and 14:53 (from Skuteč, náměstí, through KB), back 13:45 (by Lešany) and 15:27 to Skuteč, náměstí. After the 15:27 everyone gets off at the square and the bus runs empty to KB. Trips that turn at Krouna (12:45, 16:30, 17:30, 18:15) are off the pattern; their stops are on the line.',
- sim('770', 480, 'Two rounds, each trip by its real road: Skuteč, KB 13:08 to Čachnov (31 minutes), back 13:45 by Lešany (31 minutes); Skuteč, náměstí 14:53 to Čachnov (29 minutes), back 15:27 (23 minutes).',
-     leg(KB2, CA_, '13:08', sp=5), leg(CA_, SK, '13:45', sp=32), leg(SK, CA_, '14:53', sp=35), leg(CA_, SK, '15:27', sp=40, note='everyone gets off at Skuteč, náměstí; the bus goes on empty to Skuteč, KB'), window=['13:00', '16:00']))
-
-CUR = '771'
-line(CUR, [SK, MI], 'Skuteč – Prosetín – Tisovec – Miřetice, one bus: Skuteč 12:48 and 14:28, Miřetice 13:20 and 15:01. The 12:48 skips Tisovec, the 15:01 skips Skuteč, gymnázium.',
- sim('771', 480, 'The real two rounds, 25 to 27 minutes each way.', leg(SK, MI, ['12:48', '14:28']), leg(MI, SK, ['13:20', '15:01'])))
-
-CUR = '774'; HS_ = 'Hluboká, Střítež'; LK = 'Luže, kostel'
-line(CUR, [KB2, HS_, LK, 'Střemošice'], 'Skuteč – Hluboká – Perálec – Hněvětice – Luže, one bus in the afternoon: Skuteč, KB 13:25 to Hluboká, Střítež and back 14:01, 15:15 to Luže, kostel and back 16:55 through Střemošice. The 16:50 to Luže, autobusová stanice is another bus, off the pattern.',
- sim('774', 480, 'The real afternoon of one bus: 13:25 / 14:01 to Hluboká and back (21 to 34 minutes), 15:15 to Luže (45 minutes), 16:55 back through Střemošice (32 minutes).',
-     leg(KB2, HS_, '13:25'), leg(HS_, KB2, '14:01'), leg(KB2, LK, '15:15'), leg(LK, KB2, '16:55'), window=['13:00', '17:30']))
-
-CUR = '780'; ZC2 = 'Zaječice, škola'
-line(CUR, [CH, CR, SK], 'Chrudim – Chrast – Skuteč. Chrudim :08 every hour to Skuteč: by Chacholice at 12:08, 14:08, 15:08 and 17:08, by Nová Ves at 13:08 and 16:10 (to Skuteč, KB). From Skuteč by Chacholice and Bítovany 13:20, 15:10, 17:05, by Nová Ves 14:14 and 18:16. Short trips Chrudim – Chrast by Slatiňany: 13:55 and 15:38, back 14:55 through Bítovany and 16:28. Three Simutrans lines; the 18:38 to Chrast and the 16:10 are off the pattern.',
- sim('780', 480, 'Chrudim – Vlčnov – Chrast – Chacholice – Skuteč at the real 12:08, 14:08, 15:08, 17:08 (47 to 53 minutes); back at 13:20, 15:10, 17:05 and 18:16, through Bítovany as the 15:10 (63 minutes). The 13:20 takes Bítovany the other way round, the 17:05 skips it and the 18:16 goes by Nová Ves. Two buses.',
-     leg(CH, SK, ['12:08', '14:08', '15:08', '17:08'], sp=26), leg(SK, CH, ['13:20', '15:10', '17:05', '18:16'], sp=31), window=['12:00', '18:30']),
- sim('780 Nová Ves', 480, 'Chrudim 13:08 through Chrast and Nová Ves to Skuteč (37 minutes), back 14:14 the same road (39 minutes). One bus.', leg(CH, SK, '13:08', sp=22), leg(SK, CH, '14:14', sp=27)),
- sim('780 Slatiňany', 480, 'Chrudim – Slatiňany, prodejna – Chrast: Chrudim 13:55 (22 minutes), Chrast 14:55 through Bítovany and Slatiňany (32 minutes), Chrudim 15:38, Chrast 16:28 by Vlčnov (25 minutes). One bus.',
-     leg(CH, CR, '13:55', sp=24), leg(CR, CH, '14:55', sp=29), leg(CH, CR, '15:38', sp=32), leg(CR, CH, '16:28', sp=35)))
-
-CUR = '781'
-line(CUR, [CR, MI], 'Chrast – Horka – Miřetice, one bus about every hour: Chrast 12:35, 13:38, 14:38, 15:40, 16:40, Miřetice 13:04, 14:06, 15:07, 16:06. At Miřetice five buses arrive in the afternoon and four leave; the 16:40 from Chrast is off the pattern. Typed by the commonest road: the 13:04 back goes by Na Perku and Smrček instead of Dubová – Havlovice – Louka – Hlína, the 12:35 starts by Osady Ležáků instead of the railway station, the 13:38 skips Smrček.',
- sim('781', 480, 'The real four rounds, 20 to 23 minutes out, 13 to 19 minutes back.', leg(CR, MI, ['12:35', '13:38', '14:38', '15:40']), leg(MI, CR, ['13:04', '14:06', '15:07', '16:06']), window=['12:30', '16:30']))
-
-CUR = '782'; UH = 'Uhersko, železniční stanice'; BOR = 'Rosice, Bor u Chroustovic'
-line(CUR, [CR, 'Chroustovice, náměstí', UH], 'Chrast – Rosice – Chroustovice – Uhersko. The buses to Uhersko come from 608 at Chrast (14:05 / 14:08, 16:11 / 16:15) and go back from Uhersko at 15:15 and 17:13: drawn as 608 + 782 on the Pardubicko sheet. The 19:02 to Chroustovice, also from 608, is not modelled. Here: the two short rounds of 782 alone, Chrast 12:40 to Chroustovice and back 13:22, and Chrast 15:21 to Rosice, Bor and back 15:36.',
- sim('782', 480, 'One bus: Chrast 12:40 to Chroustovice (23 minutes), back 13:22 (21 minutes); Chrast 15:21 to Rosice, Bor (11 minutes), back 15:36 (14 minutes).',
-     leg(CR, 'Chroustovice, náměstí', '12:40', sp=19), leg('Chroustovice, náměstí', CR, '13:22', sp=10), leg(CR, BOR, '15:21', sp=17), leg(BOR, CR, '15:36', sp=18)))
-
-CUR = '783'; HT = 'Hrochův Týnec, náměstí'
-line(CUR, [CR, HT, 'Bořice, Podbor'], 'One bus: Hrochův Týnec 12:57 to Bořice, Podbor and back, 13:20 to Chrast, then 14:45 a loop from Chrast through Honbice, Hrochův Týnec and Rosice back to Chrast.',
- sim('783', 480, 'The real afternoon of the bus: Hrochův Týnec 12:57 to Bořice and back 13:02, 13:20 to Chrast (23 minutes), 14:45 round the loop (40 minutes); everyone gets off at Chrast, náměstí and the bus runs empty to Hrochův Týnec.',
-     leg(HT, 'Bořice, Podbor', '12:57'), leg('Bořice, Podbor', HT, '13:02'), leg(HT, CR, '13:20'), leg(CR, CR, '14:45'), leg(CR, HT, stops=[S(CR), S(HT)], rt=20, note='everyone gets off at Chrast, náměstí; the bus runs empty to Hrochův Týnec')))
-
-CUR = '785'; LU = 'Luže, autobusová stanice'
-line(CUR, [CRZ, CR, LU], 'Chrast, železniční stanice – Chrast – Bělá – Luže, one bus about every hour at no fixed minute: from the station 13:35, 14:30, 15:39, 16:35 (and 17:39, 18:32), from Luže 14:04 (to Chrast, náměstí), 15:00, 16:01 and 17:51.',
- sim('785', 480, 'The real four rounds: Chrast, železniční stanice through Bělá, hřbitov as the 13:35 (20 to 22 minutes); Luže back as the 15:00 (21 to 27 minutes). The 14:04 ends at Chrast, náměstí; here it runs on to the station like the others.',
-     leg(CRZ, LU, ['13:35', '14:30', '15:39', '16:35'], stops_via=['Luže, Bělá, hřbitov']), leg(LU, CRZ, ['14:04', '15:00', '16:01', '17:51'], core_to=CR), window=['13:00', '18:30']))
-
-CUR = '651'; DA = 'Dašice, náměstí'; CHO = 'Chroustovice, náměstí'
-HO2 = 'Pardubice, Hostovice'
-line(CUR, [SK, LU, CHO, UH, DA], 'Skuteč – Luže – Jenišovice – Chroustovice – Uhersko, and Dašice. No two trips alike. The trips fit one bus: Uhersko 13:13 to Skuteč, 14:05 to Dašice, 15:08 as line 650652 to Pardubice, Hostovice and back (15:21), 15:30 by Moravany and Slepotice to Uhersko, 16:13 to Luže, 18:02 to Skuteč and 18:17 to Uhersko. The bus changes number at Dašice: in as 651, out and back as 650652, out again as 651. The other bus (Skuteč 12:13 to Dašice, the 13:40 to Hostovice, Dašice 14:05 to Skuteč, 16:05 to Chroustovice and 17:18 back) is off the pattern.',
- sim('651 + 650652', 480, 'The real afternoon of one bus: Uhersko 13:13 to Skuteč (45 minutes), Skuteč 14:05 to Dašice (62 minutes), 15:08 as 650652 through Kostěnice to Pardubice, Hostovice (13 minutes) and back 15:21 (8 minutes), Dašice 15:30 to Uhersko (36 minutes), Uhersko 16:13 to Luže (30 minutes), Luže 18:02 to Skuteč (13 minutes), Skuteč 18:17 to Uhersko (36 minutes).',
-     leg(UH, SK, '13:13', sp=9), leg(SK, DA, '14:05', sp=12, lay=0), leg8('652', DA, HO2, '15:08', sp=3, lay=0), leg8('652', HO2, DA, '15:21', sp=4, lay=0), leg(DA, UH, '15:30', sp=15, lay=0), leg(UH, LU, '16:13', sp=29), leg(LU, SK, '18:02', sp=21), leg(SK, UH, '18:17', sp=4), window=['13:00', '19:00']))
-
-CUR = '652'
-line(CUR, ['Dašice, náměstí', 'Pardubice, Hostovice'], 'Line 650652 (a Pardubice licence): Dašice – Kostěnice – Pardubice, Hostovice and back, 13:40 and 15:08. Its buses are those of 651: on the card of 651.')
-
-CUR = '703'; VM = 'Vysoké Mýto, autobusové nádraží'
-line(CUR, [CH, HT, VM], 'Chrudim – Hrochův Týnec – Chroustovice – Vysoké Mýto (BusLine), on its detour timetable valid to 30 June 2027 (through Vysoké Mýto, železniční stanice and Vraclav instead of Zámrsk, Nová Ves). Chrudim sends six buses (12:36, 13:36, 14:40, 15:36, 16:36, 17:36) and Vysoké Mýto four back (12:27, 13:27, 14:24, 16:35), so the line runs four rounds, each trip by its own road: out 13:36 by Dolní Bezděkov, Blížňovice and Čankovice, bytovky; 14:40 by Blansko, Poděčely and Mentour; 15:36 and 17:36 by the Čankovice turn (the 17:36 also without Dolní Bezděkov); back 12:27 and 13:27 by Ostrov, 14:24 by Mentour and Poděčely, 16:35 by Ostrov. The 12:36 and 16:36 from Chrudim, the 14:50 to Hrochův Týnec and the 16:05 from there are off the pattern.',
- sim('703', 480, 'Four rounds, as the real trips: Vysoké Mýto 12:27 (59 minutes), Chrudim 13:36 (62), Vysoké Mýto 13:27 (61), Chrudim 14:40 (70), Vysoké Mýto 14:24 (62), Chrudim 15:36 (56), Vysoké Mýto 16:35 (53), Chrudim 17:36 (54). Chrudim and Vysoké Mýto are each four times in the schedule.',
-     leg(VM, CH, '12:27', sp=11), leg(CH, VM, '13:36', sp=14), leg(VM, CH, '16:35', sp=19), leg(CH, VM, '17:36', sp=22),
-     leg(VM, CH, '13:27', sp=23), leg(CH, VM, '14:40', sp=26), leg(VM, CH, '14:24', sp=13), leg(CH, VM, '15:36', sp=18), window=['12:00', '18:00']))
-
-c['lines'] = LINES
-c['unmodelled'] = {'625006': 'Two afternoon trips, Obce Ležáků 13:47 to Topol and Topol 14:05 to the terminal; every stop is on MHD Chrudim 2, the 3 + 5 lines or 704.'}
-c['coverage_exceptions'] = {}
-c['owner_checks'] = [
- ['625003', 'MHD Chrudim 3 + 5 + 1 and 3 + 5 + 4 run every 30 minutes all day with 4 buses; the real town buses run every 30 minutes only until 16:32, then 17:12 and 18:12.', 'MHD Chrudim 3 + 5 + 4 alone, every 60 minutes, 2 buses (1 and the :02 / :42 trips of 3 and 5 not modelled).']]
+strip = lambda g: {k: v for k, v in g.items() if k[0] != '_'}
+c['lines'] = {L: dict(core=x['core'], note=N[L], sim=[dict(name=s['name'], every=s['every'], legs=[strip(g) for g in s['legs']], why=why(s['name'], s['every'], s['legs']), **({'window': s['window']} if s.get('window') else {}))
+                                                          for s in x['sims']]) for L, x in D.items()}
+assert set(VIA) <= {s['name'] for x in D.values() for s in x['sims']}, set(VIA) - {s['name'] for x in D.values() for s in x['sims']}
+c['unmodelled'] = {'625006': 'Two afternoon trips, Obce Ležáků 13:47 to Topol and Topol 14:05 to the terminal. Every stop is on MHD Chrudim 3, 5 or 704; Topol gets four buses from the town instead of five.'}
+c['coverage_exceptions'] = {
+ 'Kameničky': 'One afternoon trip of 755 (17:10 from Hlinsko), four before 9:00 and the 11:10 from Hlinsko. Kameničky, škola and Kameničky, pošta are on 755.',
+ 'Chlumětín, Krejcar': 'One afternoon trip of 755 (17:10 from Hlinsko), four before 9:00 and the 11:10 from Hlinsko. Chlumětín and paseky in the same village are on 755.'}
 c['network_state'] = [
  ['in', '703 Vysoké Mýto – Chrudim, detour until 30 June 2027', 'The detour timetable is modelled: the buses run through Vysoké Mýto, železniční stanice and Vraclav instead of Zámrsk, Nová Ves.'],
+ ['in', '702 and 780, closed road at Bítovany', 'The regular roads are modelled. The real 702 runs by detour now, without Bítovany and Žumberk, náměstí; the real 780 leaves out Bítovany from 1 January to 30 April 2027.'],
  ['in', 'Timetables valid from 13 December 2026', 'Every other line runs its regular timetable.']]
-json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('lines set:', len(LINES), 'Simutrans lines:', sum(len(x['sim']) for x in LINES.values()))
+json.dump(c, open(P_, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(len(D), 'lines,', sum(len(x['sims']) for x in D.values()), 'Simutrans lines,', sum(len(s['legs']) for x in D.values() for s in x['sims']), 'rows,', sum(need(s['every'], s['legs']) for x in D.values() for s in x['sims']), 'buses')
+if os.environ.get('SHOW'):
+    for L, x in c['lines'].items():
+        print(f"\n[{L}] {x['note']}"); [print(f"   {s['name']}: {s['why']}") for s in x['sim']]
+    print(); [print(*o, sep=' | ') for o in c['owner_checks']]

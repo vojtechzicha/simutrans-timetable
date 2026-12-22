@@ -5923,12 +5923,12 @@
    ],
    "region": "Pardubický kraj",
    "kind": "kraj",
-   "summary": "A region designed from nothing: the town buses, regional buses, a coach and the trains of okres Svitavy on one page.",
+   "summary": "Town buses, regional buses, two coaches and the trains of okres Svitavy, each line at its real frequency on a plain interval, with real vehicles.",
    "pipeline": "pipeline/kraj",
-   "build": "python3 svitavsko/scripts/run.py; python3 svitavsko/scripts/roster.py; RAIL_YEAR=2027 RAIL_PART=kraj/data/svitavsko_rail.json python3 local-rail/jr27_svitavsko.py; python3 kraj/build.py svitavsko; python3 kraj/check.py svitavsko",
-   "vehicleDay": "Fri 11 Dec 2026 (register)",
+   "build": "python3 svitavsko/scripts/run.py --audits; python3 registers/PAK/roster.py 2026-12-22; python3 registers/PAK/page_extra.py; RAIL_YEAR=2027 RAIL_PART=kraj/data/svitavsko_rail.json python3 local-rail/jr27_svitavsko.py; cd kraj; python3 new_spec.py svitavsko --force; python3 build.py svitavsko; python3 check.py svitavsko",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026 (registers/PAK/2026-12-22)",
    "networkDate": "Tue 15 Dec 2026 (trains: 11–15 Jan 2027)",
-   "notes": "Pilot of the per-kraj sheets (kb/plan-per-kraj.md), the first region with no older sheet. Cards are drawn by kraj/regional.py.",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Redone 22 Dec 2026 with a designer, an independent review and a confirmation, then the kraj-wide checks. Buses are handed out over the whole kraj, so none is on two pages (registers/PAK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
      "at": "2026-12-11T19:35:00.000Z",
@@ -5939,6 +5939,11 @@
      "at": "2026-12-12T00:30:00.000Z",
      "version": 2,
      "note": "approved: a regular page; 910 by Rudoltice moved to Orlickoústecko (910 + 870)"
+    },
+    {
+     "at": "2026-12-22T21:40:00.000Z",
+     "version": 3,
+     "note": "redone on the rules of 22 Dec: plain intervals, real frequency per stretch and direction, coaches 680075 and 721852, 71 buses, trains checked against the save, bus stations in the pakset"
     }
    ],
    "planId": "svitavsko",
@@ -5957,17 +5962,22 @@
    "region": "Pardubický kraj",
    "kind": "kraj",
    "planId": "pardubicko",
-   "summary": "Regional buses, the Přelouč town line, a coach and the trains of okres Pardubice.",
+   "summary": "Regional buses, the Přelouč town line, a coach and the trains of okres Pardubice, each line at its real frequency on a plain interval, with real vehicles.",
    "pipeline": "pipeline/kraj",
-   "build": "python3 pardubicko/scripts/run.py --audits; python3 kraj/roster.py <sheet> registers/PAK/2026-12-11 --after <sheets before>; python3 kraj/new_spec.py <sheet> --force; python3 kraj/build.py <sheet>; python3 kraj/check.py <sheet>",
-   "vehicleDay": "Fri 11 Dec 2026 (records)",
+   "build": "python3 pardubicko/scripts/run.py --audits; python3 registers/PAK/roster.py 2026-12-22; python3 registers/PAK/page_extra.py; RAIL_YEAR=2027 RAIL_PART=kraj/data/pardubicko_rail.json python3 local-rail/jr27_pardubicko.py; cd kraj; python3 new_spec.py pardubicko --force; python3 build.py pardubicko; python3 check.py pardubicko",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026 (registers/PAK/2026-12-22)",
    "networkDate": "Tue 15 Dec 2026 (trains: 11–15 Jan 2027)",
-   "notes": "Per-kraj sheet (kb/plan-per-kraj.md): designed with the bus method, checked alone and with the other sheets of the kraj.",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Redone 22 Dec 2026 with a designer, an independent review and a confirmation, then the kraj-wide checks. Buses are handed out over the whole kraj, so none is on two pages (registers/PAK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
      "at": "2026-12-12T00:30:00.000Z",
      "version": 1,
      "note": "first page of the Pardubický kraj, after the independent and kraj checks"
+    },
+    {
+     "at": "2026-12-22T21:40:00.000Z",
+     "version": 2,
+     "note": "redone on the rules of 22 Dec: plain intervals, real frequency per stretch and direction, 60 buses all recorded on their line, coach 000174, stations and stops in the pakset"
     }
    ]
   },
@@ -5982,12 +5992,12 @@
    "region": "Pardubický kraj",
    "kind": "kraj",
    "planId": "chrudimsko",
-   "summary": "Town buses of Chrudim, regional buses and trains of okres Chrudim.",
+   "summary": "Town buses of Chrudim, regional buses and trains of okres Chrudim, each line at its real frequency on a plain interval, with real vehicles.",
    "pipeline": "pipeline/kraj",
-   "build": "python3 chrudimsko/scripts/run.py --audits; python3 kraj/roster.py <sheet> registers/PAK/2026-12-11 --after <sheets before>; python3 kraj/new_spec.py <sheet> --force; python3 kraj/build.py <sheet>; python3 kraj/check.py <sheet>",
-   "vehicleDay": "Fri 11 Dec 2026 (records)",
+   "build": "python3 chrudimsko/scripts/run.py --audits; python3 registers/PAK/roster.py 2026-12-22; python3 registers/PAK/page_extra.py; RAIL_YEAR=2027 RAIL_PART=kraj/data/chrudimsko_rail.json python3 local-rail/jr27_chrudimsko.py; cd kraj; python3 new_spec.py chrudimsko --force; python3 build.py chrudimsko; python3 check.py chrudimsko",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026 (registers/PAK/2026-12-22)",
    "networkDate": "Tue 15 Dec 2026 (trains: 11–15 Jan 2027)",
-   "notes": "Per-kraj sheet (kb/plan-per-kraj.md): designed with the bus method, checked alone and with the other sheets of the kraj.",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Redone 22 Dec 2026 with a designer, an independent review and a confirmation, then the kraj-wide checks. Buses are handed out over the whole kraj, so none is on two pages (registers/PAK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
      "at": "2026-12-12T00:30:00.000Z",
@@ -5998,6 +6008,11 @@
      "at": "2026-12-15T21:00:00.000Z",
      "version": 2,
      "note": "238 Skuteč and 238 Sp are one line (7 trains instead of 8), so two tracks at Pardubice centrum are enough; no typed value changed"
+    },
+    {
+     "at": "2026-12-22T21:40:00.000Z",
+     "version": 3,
+     "note": "redone on the rules of 22 Dec: plain intervals, real frequency per stretch and direction, run-ons of MHD Chrudim, 69 buses, bus stations in the pakset"
     }
    ]
   },
@@ -6012,17 +6027,22 @@
    "region": "Pardubický kraj",
    "kind": "kraj",
    "planId": "orlickoustecko",
-   "summary": "Town buses of Ústí nad Orlicí, regional buses and trains of okres Ústí nad Orlicí.",
+   "summary": "Town buses of Ústí nad Orlicí, regional buses and trains of okres Ústí nad Orlicí, each line at its real frequency on a plain interval, with real vehicles.",
    "pipeline": "pipeline/kraj",
-   "build": "python3 orlickoustecko/scripts/run.py --audits; python3 kraj/roster.py <sheet> registers/PAK/2026-12-11 --after <sheets before>; python3 kraj/new_spec.py <sheet> --force; python3 kraj/build.py <sheet>; python3 kraj/check.py <sheet>",
-   "vehicleDay": "Fri 11 Dec 2026 (records)",
+   "build": "python3 orlickoustecko/scripts/run.py --audits; python3 registers/PAK/roster.py 2026-12-22; python3 registers/PAK/page_extra.py; RAIL_YEAR=2027 RAIL_PART=kraj/data/orlickoustecko_rail.json python3 local-rail/jr27_orlickoustecko.py; cd kraj; python3 new_spec.py orlickoustecko --force; python3 build.py orlickoustecko; python3 check.py orlickoustecko",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026 (registers/PAK/2026-12-22)",
    "networkDate": "Tue 15 Dec 2026 (trains: 11–15 Jan 2027)",
-   "notes": "Per-kraj sheet (kb/plan-per-kraj.md): designed with the bus method, checked alone and with the other sheets of the kraj.",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Redone 22 Dec 2026 with a designer, an independent review and a confirmation, then the kraj-wide checks. Buses are handed out over the whole kraj, so none is on two pages (registers/PAK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
      "at": "2026-12-12T00:30:00.000Z",
      "version": 1,
      "note": "first page of the Pardubický kraj, after the independent and kraj checks"
+    },
+    {
+     "at": "2026-12-22T21:40:00.000Z",
+     "version": 2,
+     "note": "redone on the rules of 22 Dec: plain intervals, real frequency per stretch and direction, 81 buses, trains checked against the save, stations and stops in the pakset"
     }
    ]
   },
@@ -6039,15 +6059,20 @@
    "planId": "pardubice",
    "summary": "Trolleybuses and buses of Pardubice (DPMP), on the timetable of 15 Dec 2026, each line with its stops.",
    "pipeline": "pipeline/kraj",
-   "build": "python3 pardubice/scripts/run.py --state 2026-12-15; python3 kraj/pardubice_stops.py; python3 kraj/build.py pardubice; python3 kraj/check.py pardubice",
-   "vehicleDay": "Fri 25 Sep 2026",
-   "networkDate": "Tue 15 Dec 2026 (trains: 11–15 Jan 2027)",
+   "build": "python3 pardubice/scripts/run.py --state 2026-12-15; python3 kraj/pardubice_stops.py; python3 registers/PAK/page_extra.py; python3 kraj/build.py pardubice; python3 kraj/check.py pardubice",
+   "vehicleDay": "Tue 15 Dec 2026 (seznam-autobusu.cz); 13 of 84 from other days",
+   "networkDate": "Tue 15 Dec 2026",
    "notes": "Per-kraj sheet (kb/plan-per-kraj.md): designed with the bus method, checked alone and with the other sheets of the kraj.",
    "publishes": [
     {
      "at": "2026-12-12T00:30:00.000Z",
      "version": 1,
      "note": "first page of the Pardubický kraj, after the independent and kraj checks"
+    },
+    {
+     "at": "2026-12-22T21:40:00.000Z",
+     "version": 2,
+     "note": "vehicles of 15 Dec 2026 (71 of 84 recorded that day); city stops and terminals in the pakset"
     }
    ]
   },

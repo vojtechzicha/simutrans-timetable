@@ -9,7 +9,7 @@ import hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import regional
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE); ROOT = os.path.dirname(PIPE)
-REPO = os.path.expanduser('~/Developer/github-vojtechzicha/simutrans-timetable')
+REPO = os.environ.get('SIMU_REPO') or os.path.expanduser('~/Developer/github-vojtechzicha/simutrans-timetable')   # SIMU_REPO: another clone (a session's publish clone) for the card hashes and marks
 E = lambda s: html.escape(str(s), quote=True)
 IDX = {s['slug']: s for s in json.load(open(os.path.join(REPO, 'data', 'sheets.json'), encoding='utf-8'))['sheets']}
 REG = json.load(open(os.path.join(REPO, 'data', 'built.json'), encoding='utf-8'))['sheets']
@@ -265,7 +265,7 @@ def city_bus_card(s, cid, data, mode='bus', scheds=None, stops=None):
         if sp: spare += li
         else: used += li
     ns = spare.count('<li')
-    body += f'<p class="brsub">Buses on {E(lb)}</p><ul class="vs">{used}</ul>' + (f'<details class="nn"><summary>{ns} more, not needed</summary><ul class="vs">{spare}</ul></details>' if spare else '')
+    body += f'<p class="brsub">{"Trolleybuses" if mode == "trolley" else "Buses"} on {E(lb)}</p><ul class="vs">{used}</ul>' + (f'<details class="nn"><summary>{ns} more, not needed</summary><ul class="vs">{spare}</ul></details>' if spare else '')
     return article(cid, mode, lb, title, '', n, f'{unit} needed', body, data)
 
 # ---------------------------------------------------------------------------- the page
@@ -395,6 +395,7 @@ def build(name):
             if x.get('only_cards'):      # a change list with one <li> per card: keep this sheet's cards
                 h = only_items(h, x['only_cards'], x.get('rename', ''), x.get('title'))
             if not h: continue
+        if x.get('h2'): h = re.sub(r'(<h2[^>]*>).*?(</h2>)', lambda m: m.group(1) + E(x['h2']) + m.group(2), h, count=1, flags=re.S)   # its own heading where a page takes the same section from two sheets
         if x.get('new_id'): h = re.sub(r'<h2([^>]*?) id="[^"]*"', rf'<h2\1 id="{x["new_id"]}"', h, count=1)
         x['_h'] = h
     for x in sp.get('sections', []):
@@ -433,7 +434,8 @@ OWN_REGISTER = {'praha-koleje', 'praha-bus', 'mlada-boleslav', 'benesovsko', 'pr
                 'ostrava-koleje', 'ostrava-bus', 'havirov', 'karvinsko', 'frydek-mistek', 'trinec', 'frydecko-tesinsko', 'opava', 'opavsko',
                 'novojicinsko', 'bruntalsko',   # Moravskoslezský, 22 Dec 2026: the old Ostrava, Havířov and ODIS sheets leave the site
                 'olomouc', 'olomoucko', 'prostejovsko', 'prerovsko', 'sumpersko-jesenicko', 'zabrezsko',
-                'zlin', 'zlinsko', 'kromerizsko', 'slovacko', 'valassko'}   # Olomoucký, 22 Dec 2026: the two old Olomouc sheets leave the site
+                'zlin', 'zlinsko', 'kromerizsko', 'slovacko', 'valassko', 'pardubice', 'pardubicko', 'chrudimsko', 'svitavsko', 'orlickoustecko',
+                'hradec', 'hradecko-jicinsko', 'nachodsko', 'rychnovsko', 'trutnovsko'}   # Olomoucký, 22 Dec 2026: the two old Olomouc sheets leave the site
 def site_slug(fn):
     import unicodedata
     t = ''.join(ch for ch in unicodedata.normalize('NFD', re.sub(r'\.html$', '', fn, flags=re.I)) if not unicodedata.combining(ch))

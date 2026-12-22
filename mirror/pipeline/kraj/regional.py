@@ -18,7 +18,7 @@ CITY_PAK = {'hradec': 'DPHradecKralove', 'zlin': 'DSZO', 'jihlava': 'DPJihlava',
 def ascii_(x):
     import unicodedata
     return ''.join(c for c in unicodedata.normalize('NFKD', x) if not unicodedata.combining(c))
-KP = {}; NEAR = {}   # data/pak_<KRAJ>.json (22 Dec 2026): {"type|paint": object, or [object still to draw, the nearest one until then]}; read first
+KP = {}; NEAR = {}; LIKE = set()   # data/pak_<KRAJ>.json (22 Dec 2026): {"type|paint": object, or [object still to draw, the nearest one until then], or ["", the nearest one] for a paint the pakset leaves out on purpose}; read first
 GAME = os.path.expanduser('~/Library/CloudStorage/OneDrive-Personal/Games/Simutrans/pak128.cs'); _GP = {}; DRAWN = set()
 def installed(o):
     """is the object in the pak files the game loads (drawn in the build folder is not yet in the game; pakset session, 22 Dec 2026)"""
@@ -32,6 +32,7 @@ def pak(v, kraj='PAK', town=None, city=None):
         f = os.path.join(HERE, 'data', f'pak_{kraj}.json'); KP[kraj] = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
     m = KP[kraj].get(f"{v['type']}|{v['paint']}")
     if m:
+        if not isinstance(m, str) and not m[0]: LIKE.add((v['type'], v['paint'])); return m[1], m[1] in BUILT
         o = m if isinstance(m, str) else m[0]
         if o not in BUILT and not isinstance(m, str): NEAR[o] = m[1]
         if o in BUILT and not installed(o): DRAWN.add(o); return o, False
@@ -48,6 +49,8 @@ def pak(v, kraj='PAK', town=None, city=None):
     elif town:
         cand = 'MHD' + re.sub(r'[^A-Za-z]', '', ascii_(town).title()); have = {x.split('-')[1].lower(): x.split('-')[1] for x in BUILT}
         o = f"VZ-{have.get(cand.lower(), cand)}-{t}-{paint}"
+        reg = f"VZ-{SYSTEM.get(kraj, 'CR')}-{t}-{paint}"   # a regional bus on a town line keeps its regional object (Litomyšl 921's Arriva SOR, Ústí's white Rošero; 22 Dec 2026)
+        if o not in BUILT and reg in BUILT: o = reg
     else: o = f"VZ-{SYSTEM.get(kraj, 'CR')}-{t}-{paint}"
     return o, o in BUILT
 def clock(P, r):
@@ -57,9 +60,11 @@ def clock(P, r):
     return ' · '.join(hm(t) for t in ts if 720 <= t < 1200) + ' …'
 
 FULL = [('n.Svit.', 'nad Svitavou'), ('n.Orl.', 'nad Orlicí'), ('n.Loučnou', 'nad Loučnou'), ('Sk.', 'Skutče'), ('Mor.', 'Moravská '), ('aut.st.', 'autobusová stanice'), ('Smetanovo nám.', 'Smetanovo náměstí')]
+WHOLE = ('Bělkovice-Lašťany', 'Lipová-lázně', 'Hradec-Nová Ves', 'Sušilova-škola')   # one place with a hyphen in its name, not two stops (Olomoucký kraj, 22 Dec 2026)
 def full(x):
+    for w in WHOLE: x = x.replace(w, w.replace('-', '\u2011'))
     for a, b in FULL: x = x.replace(a, b)
-    x = re.sub(r',\s*,', ',', x); x = re.sub(r'\s*-\s*', ' – ', x); x = re.sub(r',(?=\S)', ', ', x); return re.sub(r'\s+', ' ', x)
+    x = re.sub(r',\s*,', ',', x); x = re.sub(r'\s*-\s*', ' – ', x); x = re.sub(r',(?=\S)', ', ', x); return re.sub(r'\s+', ' ', x).replace('\u2011', '-')
 
 def OPER(o):
     """the operator as the timetable names it, without the legal form"""
@@ -85,8 +90,10 @@ class Region:
                 if P % p == 0 and len(ss) >= 2 and {(v + p) % P for v in ss} == ss: Q = p; sets = sorted({v % p for v in sets}); break
             lp = 0 if g.get('timing_point') else loop   # a timing point mid-trip has no loop minute (blanensko 05c_timing.py, 18 Dec 2026)
             cell = lambda v: f'<span class="sv">{v}</span><small class="real">{clock(Q, (v + 60 + lp) % Q)}</small>'
-            st = g['stat']; emp = g['window']['empty']
-            fit = f'{st["exact"]} of {st["n"]} real departures on the minute, {st["w3"]} within 3 min; {g["rt"]} min' + (f'<small>no real bus at {", ".join(hm(t) for t in emp)}</small>' if emp else '')
+            st = g['stat']; emp = g['window']['empty']; none = 'no real bus at'
+            if s.CF.get('fit_whole_afternoon'):   # config.json: the note looks at 12:00-20:00, not at the two hours the line is timed for (Olomoucký kraj, 22 Dec 2026)
+                emp = [t for t in range(720, 1200) if t % P in g['real'] and not any(abs(t - q['d']) <= 3 for q in g['trips'])]; none = 'no real bus all the way at'
+            fit = f'{st["exact"]} of {st["n"]} real departures on the minute, {st["w3"]} within 3 min; {g["rt"]} min' + (f'<small>{none} {", ".join(hm(t) for t in emp)}</small>' if emp else '')
             out += f'<tr><td>{ent}</td><td class="n sv">{Q}</td><td class="n">{cell(sets[0])}</td><td>{" ".join(cell(v) for v in sets[1:]) or "–"}</td><td class="fit">{fit}</td></tr>'
         return out
     def stops(s, x):
@@ -110,7 +117,7 @@ class Region:
         return m.group(1) if m else None
     def bus(s, v, name, L=None):
         o, ok = pak(v, s.kraj, s.town_of(L) if L else None, s.city); s.pk[(v['type'], v['paint'], o, ok)] += 1; s.units.append((v['operator'], v['garage'], v, name))
-        core = '-'.join(o.split('-')[2:])
+        core = ('≈ ' if (v['type'], v['paint']) in LIKE else '') + '-'.join(o.split('-')[2:])
         return (f'<li class="v {"seen" if v["src"] == "seen" else "added"}"><span class="num veh" data-v="{E(v["num"])}"><b>{E(v["num"])}</b> · {E(v["operator"])}{" · " + E(v["garage"]) if v["garage"] else ""}</span>'
                 f'<span class="vt">{E(v["type"])} · {E(v["paint"])}</span><span class="pak{"" if ok else " subst"}">{"" if ok else "drawn, not installed yet: " if o in DRAWN else "requested: "}{E(core)}{" (until then ≈ " + E(NEAR[o]) + ")" if not ok and o in NEAR else ""}</span>'
                 f'<span class="addn"{" style=" + chr(34) + "color:var(--ok)" + chr(34) if v["src"] == "seen" else ""}>{E(v["why"])}</span></li>')
@@ -127,8 +134,8 @@ class Region:
             b += f'<p class="brsub">Buses on {E(y["name"])}</p><ul class="vs">{"".join(s.bus(v, y["name"], l) for v in s.R["lines"][y["name"]])}</ul>'
         return title or s.L(l), E(full(re.sub(r'^MHD [^:]*: ?', '', c['name']))), f'{E(", ".join(ops))} · licence {", ".join(sorted(set(c["lics"]) | {k for y in x["sim"] for g in y["legs"] for q in g["lines"] for k in s.C[q]["lics"]}))} · {c["trips"]} trips on the day, {c["first"]}–{c["last"]}', need, b
     def pak_html(s):
-        r = ''.join(f'<tr><td>{E(t)}<br><span class="pak">{E(p)}</span></td><td class="mono">{E(o) if ok else ("drawn, not installed yet: " if o in DRAWN else "to draw: ") + E(o) + ("<br>until then ≈ " + E(NEAR[o]) if o in NEAR else "")}</td><td class="n">{n}</td></tr>' for (t, p, o, ok), n in sorted(s.pk.items(), key=lambda x: (x[0][3], -x[1])))
-        return f'<h2 id="pak">Pak128 objects</h2><p class="sub">"To draw" objects do not exist yet; they go on the list for the art session.</p><div class="types"><table class="tlist"><thead><tr><th>Type and paint</th><th>Object</th><th class="n">Buses</th></tr></thead><tbody>{r}</tbody></table></div>'
+        r = ''.join(f'<tr><td>{E(t)}<br><span class="pak">{E(p)}</span></td><td class="mono">{("≈ " + E(o) + "<br>nearest; this paint has no object") if (t, p) in LIKE else E(o) if ok else ("drawn, not installed yet: " if o in DRAWN else "to draw: ") + E(o) + ("<br>until then ≈ " + E(NEAR[o]) if o in NEAR else "")}</td><td class="n">{n}</td></tr>' for (t, p, o, ok), n in sorted(s.pk.items(), key=lambda x: (x[0][3], -x[1])))
+        return f'<h2 id="pak">Pak128 objects</h2><p class="sub">"To draw" objects do not exist yet; use the nearest one until they do.</p><div class="types"><table class="tlist"><thead><tr><th>Type and paint</th><th>Object</th><th class="n">Buses</th></tr></thead><tbody>{r}</tbody></table></div>'
     def ops_html(s):
         g = collections.defaultdict(list)
         for op, ga, v, n in s.units: g[(op, 'extra' if v['num'].startswith('extra ') else ga)].append((v, n))

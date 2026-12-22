@@ -3,7 +3,7 @@
  "output": "Pardubice.html",
  "title": "Pardubice",
  "eyebrow": "Pardubický kraj · city sheet · timetable of Tuesday 15 Dec 2026",
- "lede": "The trolleybuses and city buses of Pardubice (DPMP) in the afternoon peak. Timetable of Tuesday 15 Dec 2026 (line 90: Friday 18 Dec); vehicles as logged on Friday 25 Sep 2026, the latest records. Each card lists its stops in the order to build them.",
+ "lede": "The trolleybuses and city buses of Pardubice (DPMP) in the afternoon peak. Timetable of Tuesday 15 Dec 2026 (line 90: Friday 18 Dec), with the vehicles recorded that day (13 from other days, marked). Each card lists its stops in the order to build them.",
  "stats": [],
  "groups": [
   {
@@ -176,6 +176,10 @@
     ],
     [
      "pardubice-mhd-peak-sheet",
+     "line-23R"
+    ],
+    [
+     "pardubice-mhd-peak-sheet",
      "line-24"
     ],
     [
@@ -193,17 +197,9 @@
     [
      "pardubice-mhd-peak-sheet",
      "line-90"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-902"
-    ],
-    [
-     "pardubice-mhd-peak-sheet",
-     "line-906"
     ]
    ],
-   "sub": "Line 12 is licensed as a trolleybus line; buses run it in the day."
+   "sub": "Line 12 is licensed as a trolleybus line, but buses run it."
   }
  ],
  "sections": [
@@ -211,12 +207,12 @@
    "id": "tocheck",
    "nav": "To check",
    "place": "top",
-   "html": "<h2 id=\"tocheck\">To check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>14</b> hits no real departure exactly (every 30, Polabiny :16, Staré Čívice :10, within 7 min of trips timed to shift changes). The slower option is every 40 (Polabiny :21, Staré Čívice :25), up to 19 min off.</li><li><b>902 and 906</b> are bridge replacement lines that the timetable valid on 15 Dec still has (902 every 8–15 min, 906 every 30 until 16:06). The old sheet said they ended on 31 Aug 2026. If they no longer run, leave them out.</li><li><b>12M</b> leaves Hlavní nádraží at :51, 1 min after the real 15:50, so one bus makes the 60-min round; at the real :50 it needs 2.</li><li><b>18Z</b> is typed for a battery trolleybus, as the timetable gives the whole line. The old sheet said the Živanice trips run by bus; then 18Z is a bus line.</li><li><b>Thin lines</b> repeat one real round trip: 16 every 180, 23, 25 and 90 every 480. Denser options: 16 every 120, 23 and 25 every 240 (more trips than the real line).</li></ul>"
+   "html": "<h2 id=\"tocheck\">To check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>902 and 906</b> are left out: the bus lines that stood in for the closed Kapitána Bartoše bridge ended on 31 Aug 2026, but the national timetable still lists them. No bus was recorded on them on 15 December. Only the stop Karla Šípka has no other line.</li><li><b>25</b> needs 2 buses for its two trips each way. With 1 bus only 13:35 and 14:15 are left.</li><li><b>90</b> has one bus and one trip each way. A second bus adds the other departure for the same flights (Also at 444 at Hlavní nádraží, 89 at the airport).</li><li><b>18Z</b> is typed for a battery trolleybus, as the timetable gives all of line 18. Buses may still run the Živanice trips; then it is a bus line.</li><li><b>Approximate minutes:</b> 9, 9S, 12, 12M, 12U, 14, 15, 16, 17, 18Z, 24, 28 and 28V have no steady minute in reality. Each row lists the real departures. 6H, 10N and 23 have rows that differ by 1 or 2 min or in single trips; their cards say how.</li></ul>"
   },
   {
    "id": "notmodelled",
    "nav": "Not modelled",
-   "html": "<h2 id=\"notmodelled\">Not modelled</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Left out:</b> night lines 98 and 99, school line 29 and the Škola Svítání service 910 (see Not counted).</li><li><b>Rybitví, Stavební škola:</b> served on school days only (33 at 13:04, 13:50, 14:40, back until 15:05; 18 from there at 14:20 and 15:08), like line 29.</li><li><b>Single afternoon trips</b> to stops no modelled line serves: 1 to Mikulovice (14:06, back 14:36); 6 to Rybitví, zadní brána (13:27, back 14:14) and 906 there (13:45, back 14:08); 9 to Sezemice (18:50, back 19:21); 12 via Černá za Bory, u pošty (15:40).</li><li><b>11 to Rybitví, UMA točna</b> at the shift changes (from Dubina 14:00, 14:25, 16:57, 17:32): no repeating minute; the stops are on 3 and 18.</li><li><b>4 to Globus and 7 to Rybitví:</b> these trips replace the line’s usual end before and after the peak rather than run beside it; the cards say so.</li><li><b>Other short and extended trips</b> folded into a line are named on its card and in the “Not this variant” lines of the stop lists. Depot runs are never modelled.</li></ul>"
+   "html": "<h2 id=\"notmodelled\">Not modelled</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Whole lines:</b> night lines 98 and 99, school line 29, the Škola Svítání service 910, and 902 and 906, which no longer run (see Not counted).</li><li><b>School-day trips to Rybitví, Stavební škola:</b> 33 at 13:04, 13:50 and 14:40 (back 13:28, 14:15, 15:05), 18 from there at 14:20 and 15:08.</li><li><b>Single trips to stops no line here serves:</b> 1 to Mikulovice (14:06, back 14:36), 6 to Rybitví, zadní brána (13:27, back 14:14), 9 to Sezemice (18:50, back 19:21), 12 by Černá za Bory, u pošty (12:59 and 15:40). Mikulovice and Sezemice have regional lines.</li><li><b>Longer trips:</b> 11 to Rybitví, UMA točna (from Dubina 14:00, 14:25, 16:57 and 17:32, back 14:34, 15:04, 17:30 and 18:06) and 33 from there (14:05). Lines 7 and 3 run there.</li><li><b>Shift trips of 23</b> from Polabiny at 13:16 and 13:40.</li><li><b>Shorter trips:</b> 5 to Židov (17:33, back 18:11), 27 to Dukla, točna (17:05, 18:15, 18:45), 28 to Černá za Bory (17:57, back 13:14 and 18:42), 12 to Tuněchody, kostel (14:02, back 14:35), 12 from Zdravotnická škola (13:30, school days) and from Černá za Bory, ELDIS (14:35), and the trips of 8 and 88 that start or end at Dubina, točna. Their stops are on the lines above.</li><li>Depot runs.</li></ul>"
   },
   {
    "from": "pardubice-mhd-peak-sheet",
@@ -227,6 +223,11 @@
    "from": "pardubice-mhd-peak-sheet",
    "id": "specials",
    "nav": "Specials"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Bus stations and stops.</b> Every name starts with VZ-StationsPAK- and ends with -L for the far side of the road (north or west), -P for the near side, -BS for both sides where given.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Ordinary stop with a shelter:</b> Stop-DPMP-Shelter (-L, -P, -BS), instead of SedaMHD_ModernShelter</li><li><b>Ordinary stop with a sign only:</b> Stop-DPMP-Sign (-L, -P, -BS), instead of SedaMHD_Plain</li><li><b>U Kostelíčka, Slovany Spojilská, Ulice Svobody, Chrudimská, Sukova, Náměstí Republiky:</b> Stop-DPMP-Panel (-L, -P): sign, name and timetable in one flat frame</li><li><b>Třída Míru:</b> Stop-TridaMiru-Shelter and Stop-TridaMiru-Sign (-L, -P)</li><li><b>Vápenka:</b> Stop-TridaMiru-Shelter with the black pillar Stop-DPMP-Pillar (-L, -P)</li><li><b>Hlavní nádraží, Terminál A:</b> Bus-Pardubice-TerminalA (-L, -P): the city buses and trolleybuses</li><li><b>Hlavní nádraží, Terminál B:</b> Bus-Pardubice-TerminalB (-L, -P): the regional buses</li><li><b>Terminál Univerzita:</b> Bus-Pardubice-Univerzita (-L, -P)</li></ul>"
   },
   {
    "from": "pardubice-mhd-peak-sheet",
@@ -245,8 +246,8 @@
   }
  ],
  "how": [
-  "<b>Typing the values.</b> Offsets count from 01:00. Every DPMP terminus is a loop or turning point, so each value is 1 min early, with the real time under it. Leave up to stays automatic. Each branch is its own Simutrans line.",
-  "<b>Battery:</b> a line marked battery takes only trolleybuses with a traction battery. <b>Designed:</b> a real car from the line’s history, where the line was logged short.",
+  "<b>Typing the values.</b> Offsets count from 01:00. Every DPMP terminus is a loop or turning point, so each value is typed 1 min early; the time under it is when the vehicle leaves. Leave up to stays automatic. Each branch is its own Simutrans line.",
+  "<b>Battery:</b> only trolleybuses with a traction battery run the line. <b>Other day:</b> a vehicle that ran the line on a day in June or September 2026, where too few were recorded on 15 Dec. <b>Exact / approximate:</b> how the typed minutes meet the real departures.",
   "<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it."
  ],
  "stops": "pardubice_stops.json"

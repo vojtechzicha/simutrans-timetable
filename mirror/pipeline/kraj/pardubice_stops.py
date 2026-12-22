@@ -27,7 +27,7 @@ out = {}; bad = []
 PAIRS = {x['id']: {frozenset((r['stop'], r['to'])) for r in x['rows']} for x in N['simutrans']}
 SIBS = {x['id']: [y['id'] for y in N['simutrans'] if y['line'] == x['line'] and y['id'] != x['id']] for x in N['simutrans']}
 # a stop no other line serves, on some trips of the row (one of them at a typed minute): the row takes the variant that stops there
-PREFER = {('line-17', 'Srch, točna'): 'Globus, parkoviště', ('line-12', 'Hlavní nádraží'): 'Černá za Bory, u pošty', ('line-12', 'Černá za Bory'): 'Drozdice'}
+PREFER = {('line-17', 'Srch, točna'): 'Globus, parkoviště', ('line-12', 'Hlavní nádraží'): 'Drozdice', ('line-12', 'Černá za Bory'): 'Drozdice'}
 
 def leg(sim, line, fr, to, every, real, t0):
     P_ = []

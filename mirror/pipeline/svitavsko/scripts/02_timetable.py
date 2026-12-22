@@ -40,6 +40,25 @@ def jdf_trips(tables, d):
     return trips
 lib.jdf_trips = jdf_trips
 runpy.run_path(os.path.join(HKO, '02_timetable.py'), run_name='__main__')
+# lines that do not run on the service day (scope.json other_days {date: [trip numbers]}): the named trips of those days are added to the derived files
+import json, re
+def other_days():
+    sc = json.load(open(os.path.join(ROOT, 'scope.json'), encoding='utf-8')); T = lib.load('trips.json'); C = lib.load('line_class.json'); V = lib.load('versions.json')
+    outer = lib.jdf_open(lib.rel(lib.CONFIG['jdf']['zip'])); LN = lib.CONFIG['jdf']['line_numbers']
+    for x in sc['lines']:
+        if not x.get('other_days'): continue
+        lic = x['lic'][0]; L = LN.get(lic, lic[-3:]); got = []
+        for d, sps in x['other_days'].items():
+            v = lib.pick_version([z for z in V['all'] if z['lic'] == lic], lib.day(d)); tb = lib.jdf_tables(outer, v['inner'])
+            tb['Caskody'] = [r for r in tb['Caskody'] if len(r) >= 7 and re.fullmatch(r'\d{8}', r[5])]
+            tb['Pevnykod'] = [[r[0], '7'] + list(r[2:]) if r[1] == '+' else r for r in tb['Pevnykod']]      # '+' = Sundays and holidays; the shared reader knows only 7
+            new = [dict(t, lic=lic, day=d) for t in jdf_trips(tb, lib.day(d)) if t['sp'] in sps]
+            assert [t['sp'] for t in new] == sorted(sps), (lic, d, sps, [t['sp'] for t in new]); got += new
+        got.sort(key=lambda t: t['dep']); T[L] = got; V['chosen'][lic] = dict(v, area=lib.CONFIG['jdf']['extra_lics'][lic], trips=len(got))
+        C[L] = dict(C[L], cls='afternoon', trips=len(got), first=lib.hm(got[0]['dep']), last=lib.hm(got[-1]['dep']), afternoon=len(got))
+        print('other days:', lic, [(t['day'], t['sp'], t['fr'], lib.hm(t['dep']), t['to'], lib.hm(t['arr'])) for t in got])
+    for n, o in (('trips.json', T), ('line_class.json', C), ('versions.json', V)): lib.save(n, o)
+other_days()
 print('local fixes:', dict(FIXED))
 
 # the sheet's scope: every line of scope.json, its trips on the day as counted there

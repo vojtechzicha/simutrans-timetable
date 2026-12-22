@@ -25,6 +25,11 @@ city and show me clearly which."
   Plain white: IREDO `bilapk` before IREDO `bila` (that one carries the kraj sticker). Per-kraj pages read `kraj/data/pak_<KRAJ>.json` ("type|paint" → object, or
   [object to come, nearest until then]) first. All of it is installed (22 Dec 2026), the coaches too; the pages check the game's own pak files and write "drawn, not installed yet"
   by themselves where one is missing. Stations of the kraj: `VZ-StationsBrno-rail` / `-road` / `-tram`, `VZ-StationsJMK-rail` / `-road`.
+- **Pardubický kraj, stations and ordinary stops** (installed 22 Dec 2026): `VZ-StationsPAK-rail` (platforms `Rail-<town>` and `-Open`, buildings in pieces `Building-<town>-…`) and `VZ-StationsPAK-road`. Ordinary stops: `Stop-DPMP-Shelter` and
+  `Stop-DPMP-Sign` (-L, -P, -BS) replace `SedaMHD_ModernShelter` and `SedaMHD_Plain` in Pardubice; `Stop-DPMP-Panel`, `Stop-DPMP-Pillar`, `Stop-TridaMiru-Shelter` / `-Sign`, `Stop-CeskaTrebova-Shelter`, `Stop-Chrudim-Sign` (also Jevíčko). Bus stations
+  `Bus-<town>`: Pardubice TerminalA / TerminalB / Univerzita, Chrudim, Chrudim-Terminal, Hlinsko, HermanuvMestec, Litomysl, Policka, Svitavy, CeskaTrebova. -L = far kerb (north or west), -P = near one, -BS = both. The pages name them under "Stations and stops"
+  (`registers/PAK/station_objects.json`); the research is in `registers/PAK/2026-12-22/stations.md` and `stops_town.md`. The village stops (kraj signs, masonry hut, nameplate shelter, glass shelter) are one shared set for the Královéhradecký and
+  Pardubický kraj (`registers/HKK/2026-12-22/stations_regular_bus.md`, `stations_regular_rail.md`).
 - ODIS: regional buses `VZ-ODIS-bus` (livery by real paint: 3ČSAD → `3csadbilozelena`, white → `bilazelenykruh`, Transdev
   `transdev`, Z-Group `bila`…); town lines `VZ-MHD<Town>` for the town's own paint (a town-line bus in PID paint uses the PID object; fleet desk, 2 Nov 2026) (Havířov, Karviná, Orlová, Krnov, Nový Jičín, Třinec…).
 - Trolleybuses `VZ-<City>-trolleybus` (waytype road, electric engine — wire is information only). Battery/diesel-generator variants

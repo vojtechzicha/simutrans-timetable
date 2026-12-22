@@ -1,7 +1,7 @@
 {
  "title": "Pardubice MHD Peak Sheet",
  "output": "Pardubice MHD Peak Sheet.html",
- "vehicles_date": "2026-09-25",
+ "vehicles_date": "2026-12-15",
  "network_date": "2026-12-15",
  "register_date": "2026-09-29",
  "jdf": {
@@ -20,7 +20,7 @@
  "records": {
   "slug": "mhd-pardubice",
   "days": [
-   "2026-09-25"
+   "2026-12-15"
   ]
  },
  "register": {
@@ -106,9 +106,7 @@
    "24",
    "25",
    "28",
-   "90",
-   "902",
-   "906"
+   "90"
   ]
  },
  "service_date_overrides": {
@@ -116,7 +114,9 @@
  },
  "t0": 960,
  "line_t0": {
-  "20": 450
+  "20": 840,
+  "23": 840,
+  "25": 840
  },
  "branch_rule": {
   "window": [
@@ -133,16 +133,7 @@
   "lo": 780,
   "hi": 1200
  },
- "fit_windows": {
-  "20": {
-   "core": [
-    420,
-    480
-   ],
-   "lo": 330,
-   "hi": 600
-  }
- },
+ "fit_windows": {},
  "layover": 3,
  "all_termini_are_loops": true,
  "depot_stops": [
@@ -181,7 +172,9 @@
   "30|Ohrazenice, točna": "30Oh",
   "12|Úhřetice": "12U",
   "18|Živanice, Nerad": "18Z",
-  "28|Sezemice, Veská, most": "28V"
+  "28|Sezemice, Veská, most": "28V",
+  "23|Hlavní nádraží": "23R",
+  "23|Staré Čívice, Průmyslová zóna": "23R"
  },
  "records_of": {
   "33": "3",
@@ -189,13 +182,13 @@
   "18": "30"
  },
  "battery_required": {
-  "1D": "Jesničánky – Dražkovice is off the wire",
-  "17": "beyond Semtín / Ohrazenice to Doubravice and Srch is off the wire",
-  "18": "Rybitví – Černá u Bohdanče is off the wire (inferred)",
-  "27": "Pardubičky – Zámeček – ERA – Zdravotnická škola is off the wire (inferred)",
-  "30C": "beyond U Josefa to Cihelna is off the wire",
-  "18Z": "beyond Rybitví to Černá u Bohdanče and Živanice is off the wire (inferred)",
-  "30Oh": "beyond U Josefa to Staré Hradiště and Ohrazenice is off the wire"
+  "1D": "Jesničánky – Dražkovice has no wire",
+  "17": "Semtín – Doubravice – Srch has no wire",
+  "18": "Rybitví – Černá u Bohdanče probably has no wire",
+  "18Z": "Rybitví – Černá u Bohdanče – Živanice probably has no wire",
+  "27": "Pardubičky – Zámeček – Zdravotnická škola probably has no wire",
+  "30C": "Univerzita – Cihelna has no wire",
+  "30Oh": "Univerzita – Staré Hradiště – Ohrazenice has no wire"
  },
  "fleet": {
   "morning_notes": [
@@ -221,62 +214,57 @@
   "Duk": "Vozovna Dukla"
  },
  "pool_text": {
-  "33": "No record of line 33 exists since 2020: its cars are logged under line 3. 33 takes its need from line 3’s kurzy left over once 3 and 3U have theirs; which kurz runs 33 is a choice.",
-  "88": "Lines 8 and 88 run as a pair (the Svítkov loop in opposite directions), and no record of 88 exists since March 2024: its cars are logged under line 8. 88 takes line 8’s kurzy left over once 8 and 8S have theirs; on 25 Sep none were left, so its bus is designed from line 8’s history.",
-  "18": "No record of line 18 exists since it became a trolleybus line on 1 Sep 2026, while line 30 logged 7 battery trolleybuses on 25 Sep against a need of 3. So 18 and 18Z take 30’s logged trolleybuses left over once 30, 30C and 30Oh have theirs; which 30 kurz runs 18 is a choice."
+  "18": "No trolleybus was recorded on 18, and line 30 has more battery trolleybuses than it needs: 18 and 18Z take those. Which ones is a choice.",
+  "33": "Trolleybuses on 33 are recorded under line 3. Which of them run 33 is a choice.",
+  "88": "Buses on 88 are recorded under line 8. Which of them run 88 is a choice."
  },
  "battery_sections": {
   "1": {
-   "section": "Jesničánky – Dražkovice (– Mikulovice)",
-   "detail": "The trunk Slovany – Jesničánky is wired. Every Dražkovice trip (and the few Mikulovice trips) runs beyond Jesničánky on batteries, so the Simutrans line 1D takes battery cars. Source: old sheet (DPMP; Deník, 24 Aug 2022: the Dražkovice and Mikulovice extensions)."
+   "section": "Jesničánky – Dražkovice",
+   "detail": "Slovany – Jesničánky is under the wire; the Dražkovice trips (1D) run on by battery."
   },
   "17": {
-   "section": "Semtín / Ohrazenice – Doubravice – Srch",
-   "detail": "Hlavní nádraží – Globus – Semtín (or via Ohrazenice, škola) is wired; Doubravice and Srch are served on batteries. Only battery 32 Tr work 17."
+   "section": "Semtín – Doubravice – Srch",
+   "detail": "Hlavní nádraží – Globus – Semtín, or via Ohrazenice, škola, is under the wire; Doubravice and Srch are served by battery."
   },
   "18": {
-   "section": "Rybitví – Černá u Bohdanče (inferred)",
-   "detail": "Since 1 Sep 2026 line 18 is a trolleybus line over the provisional Kapitána Bartoše bridge; the trips to Rybitví, Černá u Bohdanče and Živanice run beyond the wire on batteries (inferred). Simutrans lines 18 and 18Z take battery cars."
+   "section": "Rybitví – Černá u Bohdanče – Živanice (not certain)",
+   "detail": "A trolleybus line since 1 Sep 2026. Beyond Rybitví it probably runs by battery."
   },
   "27": {
-   "section": "Pardubičky – Zámeček – ERA – Zdravotnická škola (inferred)",
-   "detail": "The half-loop Zdravotnická škola – Nemocnice – centre – Dukla – centre runs under the wire in town; the Zdravotnická škola end is served on batteries (inferred on the old sheet). Only battery 32 Tr work 27."
+   "section": "Pardubičky – Zámeček – Zdravotnická škola (not certain)",
+   "detail": "Under the wire in the city; the Zdravotnická škola end is probably served by battery."
   },
   "30": {
-   "section": "U Josefa – Cihelna – Fáblovka – Staré Hradiště – Ohrazenice",
-   "detail": "Wired only as far as Studentská / U Josefa (the Univerzita trips stay under the wire); Cihelna and the Ohrazenice trips via Staré Hradiště run on batteries. Simutrans lines 30C (Cihelna) and 30Oh (Ohrazenice) take battery cars."
+   "section": "Univerzita – Cihelna – Staré Hradiště – Ohrazenice",
+   "detail": "Under the wire only to Univerzita. Cihelna (30C) and Ohrazenice (30Oh) are served by battery."
   }
  },
  "left_out": {
-  "29": "School line: one morning trip Staré Čívice → Popkovice, školka → Gorkého (7:04 from 1 Oct) and one afternoon trip back, school days only.",
+  "29": "School line: Staré Čívice – Gorkého at 7:04 and a 14:00 trip back, on school days only.",
   "98": "Night line (about 0:00–4:30) from the Dukla depot: one vehicle on big loops through Polabiny and Svítkov. Its car is under “Not counted”.",
   "99": "Night line (about 0:00–4:30): one vehicle on loops through Dubina, Slovany and Černá za Bory.",
-  "910": "Non-public service for Škola Svítání, school days only (not in CIS JŘ)."
+  "902": "Bus round Polabiny while the Kapitána Bartoše bridge was closed. It ended on 31 Aug 2026; the national timetable still lists it, but no bus was recorded on it on 15 December.",
+  "906": "Bus to Rosice while the Kapitána Bartoše bridge was closed. It ended on 31 Aug 2026; the national timetable still lists it, but no bus was recorded on it on 15 December.",
+  "910": "Service for Škola Svítání on school days, not open to the public."
  },
- "short_text": {
-  "16": "Line 16 is logged only at weekends; the designed bus is from those records.",
-  "22": "Line 22 runs in the school year only and has no record since June 2026; the designed bus is from its June records.",
-  "90": "The airport line runs on Fridays and Sundays (no service on Tuesdays); the designed bus is from its September records.",
-  "2": "The cycle of the Pardubičky branch (2P, a school-day reinforcement ending at 16:13 from Polabiny) and of the main line together need more than the 7 kurzy logged; the two designed cars are from line 2’s September history.",
-  "902": "The line has no vehicle record; the designed buses are free 12 m buses of DPMP’s usual types.",
-  "906": "The line has no vehicle record; the designed buses are free 12 m buses of DPMP’s usual types."
- },
+ "short_text": {},
  "texts": {
   "eyebrow": "Pardubice city transport (DPMP) · afternoon peak · Simutrans reference",
-  "lede": "Every DPMP trolleybus and bus line in the afternoon peak, on the timetable of Tue 15 Dec 2026, with the vehicles logged on Fri 25 Sep 2026 (no later vehicle records). Each line has its Simutrans schedule and each vehicle its pak128 object.",
-  "network": "All DPMP day lines with afternoon service: the trip patterns starting 15:00–17:59. Line 20 (ends 14:43) is shown at 6:30–9:29; airport line 90 (Fridays and Sundays, no service on Tuesdays) at its trips of Fri 18 Dec. “Leaves at”: the minutes in 16:00–16:59. School-day trips run; depot runs are left out.",
-  "network_after": "The terminus pair with the most trips is the Simutrans line. Another pair is a line of its own with at least 6 trips in 15:00–17:59 (3 for a loop) and a departure in the 16:00 hour, or 3 trips each way in 13:00–19:00, or stops no other line serves. Everything else is merged into the line leaving the same terminus; each card says what.",
-  "schedule": "<b>Typing the values.</b> Scheduling tab of the stop entry each vehicle leaves from, calendar on; Leave up to stays automatic. Offset counts from 01:00, as the fork does. <b>Every DPMP terminus is a loop or turning point, so every departure is set 1 min early</b>: Offset and Also at are the real minute − 1, with the real time underneath. Each branch is its own line. A row with a note is set by hand.",
-  "schedule_after": "Vehicles needed at 16:00: one vehicle followed round the line from about 16:00, with at least 3 min at each end or the timetable’s faster turn. A DPMP line never gets fewer than the most of its trips on the road at once in 16:00–16:59; the extra goes to its main line. Lines set by hand say how one bus follows the typed slots.",
+  "lede": "Every DPMP trolleybus and bus line in the afternoon peak, on the timetable of Tue 15 Dec 2026, with the vehicles recorded on Tue 15 Dec 2026. Each line has its Simutrans schedule and each vehicle its pak128 object.",
+  "network": "All DPMP day lines with afternoon service: the trip patterns starting 15:00–17:59 (lines 20, 23 and 25: 13:00–15:59). Airport line 90 runs on Fridays and Sundays: its trips of Fri 18 Dec. “Leaves at”: the minutes of the reference hour. Depot runs are left out.",
+  "network_after": "Trips with no line of their own are named on the card of their line.",
+  "schedule": "<b>Typing the values.</b> Scheduling tab of the stop entry each vehicle leaves from, calendar on; Leave up to stays automatic. Offset counts from 01:00, as the fork does. <b>Every DPMP terminus is a loop or turning point, so every departure is set 1 min early</b>: Offset and Also at are the real minute − 1, with the real time underneath. Each branch is its own line.",
+  "schedule_after": "Vehicles needed: one vehicle followed round the typed departures with the real running times and at least 2 min at each end.",
   "lines": "One row per vehicle, by Simutrans line, trolleybuses first; kurzy are written line/kurz. Each vehicle: number and depot, type, length and traction battery, pak128 core. <b>Designed, not recorded</b>: a real car from the line’s history, free that day, where the line was logged short. <b>Not needed</b>: logged surplus, dimmed at the bottom of the card and not counted.",
-  "pak": "Each type and livery at 16:00 in VZ-DPPardubice-trolleybus and VZ-DPPardubice-bus; the cards show the core. Advert wraps keep the type’s normal DPMP livery; plain white is a livery of its own. A requested object isn’t built yet, and no stand-in is used.",
+  "pak": "Each type and livery on the cards, in VZ-DPPardubice-trolleybus and VZ-DPPardubice-bus. Advert wraps take the type’s normal DPMP livery; plain white is a livery of its own. A requested object isn’t built yet.",
   "pak_after": "Car units per object (16 = one tile). The trolleybus objects need no wire in the game, so the battery sections are for information only.",
-  "depot": "One depot, Vozovna Dukla, for every trolleybus and bus. Vehicles at 16:00, by Simutrans line.",
-  "battery": "Where DPMP trolleybuses run on traction batteries (the 18 and 27 sections are inferred). Battery cars: 30 Tr 480–483 and 32 Tr 460–469 and 476–497. Every Simutrans line that leaves the wire has only battery cars.",
-  "battery_after": "Line 12 is a bus line here: every weekday sampled in 2026 had buses, apart from the evening line 2 trolleybuses that continue as 12 from Zámeček. The rest of the network (2, 3, 4, 5, 7, 11, 13, 21, 33) runs under the wire, including the new wire to Lázně Bohdaneč, U Mlýnů and over the provisional Kapitána Bartoše bridge.",
-  "stops": "Every stop served by a modelled trip in 15:00–17:59 (line 20: 6:30–9:29), with the trips towards each destination in those three hours. Depot runs are left out.",
-  "termini": "Stops where trips start in 15:00–17:59 (line 20: 6:30–9:29), busiest first, with every departure by line and the trips that end there.",
-  "specials": "Through-running, guaranteed connections, express trips and closures. Long-term closures are modelled as they run; short-term ones are ignored."
+  "depot": "One depot, Vozovna Dukla, for every trolleybus and bus.",
+  "battery": "Where DPMP trolleybuses run off the wire (on 18 and 27 it is not certain). Trolleybuses with a traction battery: 30 Tr 480–483 and 32 Tr 460–469 and 476–497. Every Simutrans line that leaves the wire has only these.",
+  "battery_after": "Line 12 is licensed as a trolleybus line, but buses run it. Lines 2, 3, 4, 5, 7, 11, 13, 21 and 33 run under the wire all the way.",
+  "stops": "Every stop served in 15:00–17:59 (lines 20, 23 and 25: 13:00–15:59), with the trips towards each destination in those three hours. Depot runs are left out.",
+  "termini": "Stops where trips start in 15:00–17:59 (lines 20, 23 and 25: 13:00–15:59), busiest first, with every departure by line and the trips that end there.",
+  "specials": "A connection, express trips and works that last. Short closures are ignored."
  },
  "_texts_record": {
   "_why": "The longer page texts used until 2 Dec 2026, kept as the record; the page shows texts (kb/rules/sheet-wording.md).",
@@ -306,6 +294,18 @@
   ]
  },
  "fit_overrides": {
+  "1|Slovany, točna|Jesničánky, točna": {
+   "I": 60,
+   "R": [
+    18,
+    30,
+    54
+   ],
+   "first": 918,
+   "last": 954,
+   "how": "override",
+   "note": ""
+  },
   "1|Jesničánky, točna|Slovany, točna": {
    "I": 60,
    "R": [
@@ -313,52 +313,72 @@
     30,
     54
    ],
-   "first": 870,
-   "last": 990,
+   "first": 906,
+   "last": 954,
    "how": "override",
-   "note": "Exact 14:30–16:30; the 16:58 departure (16:54 in the pattern) is the first of the after-peak form."
+   "note": ""
+  },
+  "1D|Slovany, točna|Dražkovice": {
+   "I": 60,
+   "R": [
+    6,
+    42
+   ],
+   "first": 906,
+   "last": 942,
+   "how": "override",
+   "note": ""
+  },
+  "1D|Dražkovice|Slovany, točna": {
+   "I": 60,
+   "R": [
+    15,
+    39
+   ],
+   "first": 915,
+   "last": 939,
+   "how": "override",
+   "note": ""
   },
   "2|Polabiny, točna|Zámeček": {
-   "I": 30,
+   "I": 20,
    "R": [
-    13
+    3
    ],
-   "first": 883,
-   "last": 943,
+   "first": 843,
+   "last": 843,
    "how": "override",
-   "note": "The peak form until about 16:15: 2 every 30 (:13 :43) between the 2P departures (:03 :23 :33 :53), together every 10 from Polabiny. From 16:13 the 2P buses come back as 2 and 2 runs every 15 from 16:43."
+   "note": "Between 2P’s :13, :33 and :53. From 16:23 to 19:12 every real trip runs to Zámeček."
   },
   "2|Zámeček|Polabiny, točna": {
-   "I": 30,
+   "I": 20,
    "R": [
     12
    ],
-   "first": 912,
-   "last": 972,
+   "first": 852,
+   "last": 852,
    "how": "override",
-   "note": "The peak form until about 16:15 (every 30, :12 :42); from 16:57 2 runs every 15."
+   "note": ""
   },
   "2P|Polabiny, točna|Pardubičky, točna": {
-   "I": 30,
+   "I": 20,
    "R": [
-    3,
-    23
+    13
    ],
-   "first": 873,
-   "last": 953,
+   "first": 853,
+   "last": 853,
    "how": "override",
-   "note": "The Pardubičky branch runs 14:13–16:13 only: 4 an hour (:03 :23 :33 :53) exact 14:33–15:53; its last departure, 16:13, takes the 2 slot."
+   "note": "Between 2’s :03, :23 and :43. The last real one of the afternoon leaves at 16:13."
   },
   "2P|Pardubičky, točna|Polabiny, točna": {
-   "I": 30,
+   "I": 20,
    "R": [
-    4,
-    24
+    4
    ],
-   "first": 904,
-   "last": 984,
+   "first": 884,
+   "last": 884,
    "how": "override",
-   "note": "4 an hour (:04 :24 :34 :54) exact 15:04–16:24; the last return is 16:44."
+   "note": ""
   },
   "3|Hlavní nádraží|Lázně Bohdaneč, točna": {
    "I": 60,
@@ -367,80 +387,132 @@
     27,
     42
    ],
-   "first": 852,
-   "last": 1032,
+   "first": 912,
+   "last": 942,
    "how": "override",
-   "note": "The line’s own trips (3 an hour, as at the other end). The hourly U Mlýnů trips (:57, back :26) are line 3U."
+   "note": "The :57 is 3U."
+  },
+  "3|Lázně Bohdaneč, točna|Hlavní nádraží": {
+   "I": 60,
+   "R": [
+    14,
+    44,
+    59
+   ],
+   "first": 914,
+   "last": 959,
+   "how": "override",
+   "note": "3U passes at :29."
+  },
+  "3U|Hlavní nádraží|Lázně Bohdaneč, U Mlýnů": {
+   "I": 60,
+   "R": [
+    57
+   ],
+   "first": 897,
+   "last": 897,
+   "how": "override",
+   "note": ""
+  },
+  "3U|Lázně Bohdaneč, U Mlýnů|Hlavní nádraží": {
+   "I": 60,
+   "R": [
+    26
+   ],
+   "first": 866,
+   "last": 866,
+   "how": "override",
+   "note": ""
+  },
+  "33|Globus|Hlavní nádraží": {
+   "I": 30,
+   "R": [
+    3
+   ],
+   "first": 903,
+   "last": 903,
+   "how": "override",
+   "note": ""
+  },
+  "33|Hlavní nádraží|Globus": {
+   "I": 30,
+   "R": [
+    18
+   ],
+   "first": 918,
+   "last": 918,
+   "how": "override",
+   "note": ""
+  },
+  "4|Dukla, točna|Globus": {
+   "I": 30,
+   "R": [
+    22
+   ],
+   "first": 862,
+   "last": 862,
+   "how": "override",
+   "note": "From 15:22 on the real trips end at Polabiny, točna."
+  },
+  "4|Globus|Dukla, točna": {
+   "I": 30,
+   "R": [
+    22
+   ],
+   "first": 862,
+   "last": 862,
+   "how": "override",
+   "note": "It passes Polabiny, točna at :27 and :57, as the later trips that start there."
   },
   "5|Dubina, sever|Dukla, točna": {
    "I": 10,
    "R": [
     1
    ],
-   "first": 841,
-   "last": 1001,
+   "first": 901,
+   "last": 901,
    "how": "override",
-   "note": "Every 10, exact 14:01–16:41 (16:52 is the first departure of the after-peak every 15)."
+   "note": ""
   },
-  "6|Vápenka|Rosice, točna": {
-   "I": 20,
+  "5|Dukla, točna|Dubina, sever": {
+   "I": 10,
    "R": [
-    0
+    7
    ],
-   "first": 860,
-   "last": 980,
+   "first": 907,
+   "last": 907,
    "how": "override",
-   "note": "The peak form: every 20, exact 14:20–16:20, interleaved with 6H (:10 :30 :50), together every 10 from Vápenka. After 16:20 6 runs every 30."
+   "note": ""
   },
-  "6|Rosice, točna|Vápenka": {
-   "I": 20,
-   "R": [
-    16
-   ],
-   "first": 876,
-   "last": 976,
-   "how": "override",
-   "note": "Every 20, exact 14:36–16:16; every 30 from 16:43."
-  },
-  "6H|Vápenka|Hlavní nádraží": {
-   "I": 20,
-   "R": [
-    10
-   ],
-   "first": 850,
-   "last": 970,
-   "how": "override",
-   "note": "The peak form: every 20, exact 14:10–16:10, between the 6 departures to Rosice. Every 30 from 16:42."
-  },
-  "6H|Hlavní nádraží|Vápenka": {
-   "I": 20,
-   "R": [
-    17
-   ],
-   "first": 878,
-   "last": 978,
-   "how": "approx",
-   "note": "Every 20 at :17, 1 min after the real :16 :36 :56, so a bus from Vápenka arriving at :35 leaves after the 2-min turn. Every 30 from 16:38."
-  },
-  "8|Dubina, Dubinská|Hlavní nádraží": {
+  "7|Hlavní nádraží|Rybitví, UMA točna": {
    "I": 30,
    "R": [
-    11
+    21
    ],
-   "first": 881,
-   "last": 971,
+   "first": 861,
+   "last": 861,
    "how": "override",
-   "note": "Every 30, exact 14:41–16:11, the same rate as the other end."
+   "note": "The real trips 14:51–16:21 and from 17:52 on end at Globus."
   },
-  "10|Hlavní nádraží|Ostřešany, točna": {
-   "I": 60,
+  "7|Rybitví, UMA točna|Hlavní nádraží": {
+   "I": 30,
    "R": [
-    22
+    13
    ],
-   "first": 862,
-   "last": 1042,
+   "first": 883,
+   "last": 883,
    "how": "override",
-   "note": "The line’s own trips only (hourly, as at the other end). The :52 trips to Nemošice and Ostřešany, park are line 10N."
+   "note": "It passes Globus at :20 and :50, as the trips that start there."
+  },
+  "11|Globus|Dubina, sever": {
+   "I": 30,
+   "R": [
+    12
+   ],
+   "first": 942,
+   "last": 942,
+   "how": "override",
+   "note": ""
   },
   "11|Dubina, sever|Globus": {
    "I": 30,
@@ -448,89 +520,384 @@
     15
    ],
    "first": 915,
-   "last": 975,
+   "last": 915,
    "how": "override",
-   "note": "Every 30, exact 15:15–16:15, the same rate as the other end; the Rybitví trips and the 16:35 departure are not modelled."
+   "note": ""
   },
   "13|Dubina, sever|Ohrazenice, točna": {
    "I": 10,
    "R": [
     7
    ],
-   "first": 847,
-   "last": 1007,
+   "first": 907,
+   "last": 907,
    "how": "override",
-   "note": "Every 10, exact 14:07–16:47; every 15 from 16:59."
+   "note": ""
   },
   "13|Ohrazenice, točna|Dubina, sever": {
    "I": 10,
    "R": [
     5
    ],
-   "first": 845,
-   "last": 995,
+   "first": 905,
+   "last": 905,
    "how": "override",
-   "note": "Every 10, exact 14:05–16:35; every 15 from 16:46."
+   "note": ""
+  },
+  "17|Hlavní nádraží|Srch, točna": {
+   "I": 30,
+   "R": [
+    15
+   ],
+   "first": 945,
+   "last": 945,
+   "how": "override",
+   "note": ""
+  },
+  "17|Srch, točna|Hlavní nádraží": {
+   "I": 30,
+   "R": [
+    13
+   ],
+   "first": 943,
+   "last": 943,
+   "how": "override",
+   "note": ""
+  },
+  "18|Černá u Bohdanče, sever|Hlavní nádraží": {
+   "I": 60,
+   "R": [
+    35
+   ],
+   "first": 935,
+   "last": 935,
+   "how": "override",
+   "note": ""
+  },
+  "18|Hlavní nádraží|Černá u Bohdanče, sever": {
+   "I": 60,
+   "R": [
+    5
+   ],
+   "first": 905,
+   "last": 905,
+   "how": "override",
+   "note": "The 17:05 runs on to Živanice."
+  },
+  "18Z|Hlavní nádraží|Živanice, Nerad": {
+   "I": 90,
+   "R": [
+    25
+   ],
+   "first": 925,
+   "last": 925,
+   "how": "override",
+   "note": ""
+  },
+  "18Z|Živanice, Nerad|Hlavní nádraží": {
+   "I": 90,
+   "R": [
+    67
+   ],
+   "first": 967,
+   "last": 967,
+   "how": "override",
+   "note": ""
+  },
+  "21|Polabiny, Sluneční|Polabiny, Sluneční": {
+   "I": 20,
+   "R": [
+    9
+   ],
+   "first": 909,
+   "last": 909,
+   "how": "override",
+   "note": ""
+  },
+  "27|Zdravotnická škola|Zdravotnická škola": {
+   "I": 30,
+   "R": [
+    15
+   ],
+   "first": 915,
+   "last": 915,
+   "how": "override",
+   "note": ""
+  },
+  "30|Univerzita|Hlavní nádraží": {
+   "I": 30,
+   "R": [
+    8
+   ],
+   "first": 908,
+   "last": 908,
+   "how": "override",
+   "note": ""
   },
   "30|Hlavní nádraží|Univerzita": {
    "I": 30,
    "R": [
     25
    ],
-   "first": 865,
-   "last": 1075,
+   "first": 925,
+   "last": 925,
    "how": "override",
-   "note": "The line’s own trips only (every 30, as at the other end). The Ohrazenice trips (:10 in the peak) are line 30Oh."
+   "note": ""
   },
-  "9|Hlavní nádraží|Hůrka": {
+  "30C|Hlavní nádraží|Cihelna, točna": {
    "I": 60,
    "R": [
-    23
+    40
    ],
-   "first": 983,
-   "last": 983,
-   "how": "approx",
-   "note": "Hourly at both ends, one bus (the need): the real 16:23 → Hůrka 16:48 turn. The real trips run about every 30–65 min (15:16, 16:23, 16:52, 17:35); every 30 would need a second bus."
+   "first": 940,
+   "last": 940,
+   "how": "override",
+   "note": "Outside the peak these leave at :10."
+  },
+  "30C|Cihelna, točna|Hlavní nádraží": {
+   "I": 60,
+   "R": [
+    21
+   ],
+   "first": 921,
+   "last": 921,
+   "how": "override",
+   "note": "Outside the peak these leave at :51."
+  },
+  "30Oh|Hlavní nádraží|Ohrazenice, točna": {
+   "I": 60,
+   "R": [
+    10
+   ],
+   "first": 910,
+   "last": 910,
+   "how": "override",
+   "note": "Outside the peak these leave at :40."
+  },
+  "30Oh|Ohrazenice, točna|Hlavní nádraží": {
+   "I": 60,
+   "R": [
+    43
+   ],
+   "first": 943,
+   "last": 943,
+   "how": "override",
+   "note": "Outside the peak these leave at :13."
+  },
+  "6|Vápenka|Rosice, točna": {
+   "I": 20,
+   "R": [
+    0
+   ],
+   "first": 900,
+   "last": 900,
+   "how": "override",
+   "note": "Between 6H’s :10, :30 and :50."
+  },
+  "6|Rosice, točna|Vápenka": {
+   "I": 20,
+   "R": [
+    16
+   ],
+   "first": 916,
+   "last": 916,
+   "how": "override",
+   "note": ""
+  },
+  "6H|Vápenka|Hlavní nádraží": {
+   "I": 20,
+   "R": [
+    10
+   ],
+   "first": 910,
+   "last": 910,
+   "how": "override",
+   "note": "Between 6’s :00, :20 and :40."
+  },
+  "6H|Hlavní nádraží|Vápenka": {
+   "I": 20,
+   "R": [
+    17
+   ],
+   "first": 917,
+   "last": 917,
+   "how": "override",
+   "note": "Set 1 min later than the real trips, so a bus can turn."
+  },
+  "8|Dubina, Dubinská|Hlavní nádraží": {
+   "I": 30,
+   "R": [
+    11
+   ],
+   "first": 911,
+   "last": 911,
+   "how": "override",
+   "note": ""
+  },
+  "8|Hlavní nádraží|Dubina, Dubinská": {
+   "I": 30,
+   "R": [
+    21
+   ],
+   "first": 921,
+   "last": 921,
+   "how": "override",
+   "note": ""
+  },
+  "8S|Dubina, Dubinská|Dubina, Dubinská": {
+   "I": 60,
+   "R": [
+    31,
+    51
+   ],
+   "first": 931,
+   "last": 951,
+   "how": "override",
+   "note": ""
+  },
+  "88|Dubina, Dubinská|Dubina, Dubinská": {
+   "I": 60,
+   "R": [
+    1,
+    21
+   ],
+   "first": 901,
+   "last": 921,
+   "how": "override",
+   "note": "The 15:21 ends two stops early, at Dubina, točna.",
+   "plus": [
+    921
+   ]
   },
   "9|Hůrka|Hlavní nádraží": {
-   "I": 60,
+   "I": 48,
    "R": [
-    48
+    20
    ],
-   "first": 1008,
-   "last": 1008,
-   "how": "approx",
-   "note": "Hourly, the return of the 16:23 bus (real 15:36, 16:48, 17:13, 17:54)."
+   "first": 884,
+   "last": 884,
+   "how": "override",
+   "note": ""
+  },
+  "9|Hlavní nádraží|Hůrka": {
+   "I": 48,
+   "R": [
+    2
+   ],
+   "first": 866,
+   "last": 866,
+   "how": "override",
+   "note": ""
   },
   "9S|Hlavní nádraží|Spojil, točna": {
-   "I": 60,
+   "I": 48,
    "R": [
-    1
+    22
    ],
-   "first": 961,
-   "last": 961,
-   "how": "approx",
-   "note": "Hourly at both ends, one bus (the need): the real 16:01 → Spojil 16:22 turn (real 15:39, 16:01, 17:13); every 30 would need a second bus."
+   "first": 886,
+   "last": 886,
+   "how": "override",
+   "note": ""
   },
   "9S|Spojil, točna|Hlavní nádraží": {
+   "I": 48,
+   "R": [
+    42
+   ],
+   "first": 858,
+   "last": 858,
+   "how": "override",
+   "note": ""
+  },
+  "10|Ostřešany, točna|Hlavní nádraží": {
+   "I": 60,
+   "R": [
+    46
+   ],
+   "first": 946,
+   "last": 946,
+   "how": "override",
+   "note": ""
+  },
+  "10|Hlavní nádraží|Ostřešany, točna": {
    "I": 60,
    "R": [
     22
    ],
-   "first": 982,
-   "last": 982,
-   "how": "approx",
-   "note": "Hourly, the return of the 16:01 bus (real 15:08, 16:01, 16:22, 17:35)."
+   "first": 922,
+   "last": 922,
+   "how": "override",
+   "note": ""
+  },
+  "10N|Hlavní nádraží|Nemošice, točna": {
+   "I": 120,
+   "R": [
+    52
+   ],
+   "first": 892,
+   "last": 892,
+   "how": "override",
+   "note": ""
+  },
+  "10N|Nemošice, točna|Hlavní nádraží": {
+   "I": 120,
+   "R": [
+    81
+   ],
+   "first": 921,
+   "last": 921,
+   "how": "override",
+   "note": ""
+  },
+  "10N|Hlavní nádraží|Ostřešany, park": {
+   "I": 120,
+   "R": [
+    112
+   ],
+   "first": 952,
+   "last": 952,
+   "how": "override",
+   "note": ""
+  },
+  "10N|Ostřešany, park|Hlavní nádraží": {
+   "I": 120,
+   "R": [
+    20
+   ],
+   "first": 980,
+   "last": 980,
+   "how": "override",
+   "note": ""
+  },
+  "12|Černá za Bory|Hlavní nádraží": {
+   "I": 30,
+   "R": [
+    5
+   ],
+   "first": 935,
+   "last": 935,
+   "how": "override",
+   "note": ""
+  },
+  "12|Hlavní nádraží|Černá za Bory": {
+   "I": 30,
+   "R": [
+    3
+   ],
+   "first": 933,
+   "last": 933,
+   "how": "override",
+   "note": ""
   },
   "12M|Hlavní nádraží|Mnětice": {
    "I": 60,
    "R": [
-    51
+    50
    ],
-   "first": 951,
-   "last": 951,
-   "how": "approx",
-   "note": "Hourly at both ends, one bus (the need): :51, 1 min after the real 15:50, so the bus back from Mnětice (:22, arriving :48) makes the 60-min round (real 14:24, 15:50, 17:03, 17:33)."
+   "first": 950,
+   "last": 950,
+   "how": "override",
+   "note": ""
   },
   "12M|Mnětice|Hlavní nádraží": {
    "I": 60,
@@ -539,88 +906,8 @@
    ],
    "first": 982,
    "last": 982,
-   "how": "approx",
-   "note": "Hourly, the return of the 15:50 bus (real 15:00, 16:22, 17:33)."
-  },
-  "14|Polabiny, točna|Staré Čívice, Průmyslová zóna": {
-   "I": 30,
-   "R": [
-    16
-   ],
-   "first": 916,
-   "last": 976,
-   "how": "approx",
-   "note": "Every 30 at both ends (3 buses, the need), within 5 min of the real 15:12, 15:41, 16:21, 17:12 and 17:20; the slower option is every 40 (Polabiny :21, Staré Čívice :25, up to 19 min off)."
-  },
-  "14|Staré Čívice, Průmyslová zóna|Polabiny, točna": {
-   "I": 30,
-   "R": [
-    10
-   ],
-   "first": 910,
-   "last": 1000,
-   "how": "approx",
-   "note": "Every 30, within 7 min of the real 15:03, 15:45, 16:11 (to K Polabinám) and 16:36."
-  },
-  "17|Hlavní nádraží|Srch, točna": {
-   "I": 30,
-   "R": [
-    15
-   ],
-   "first": 915,
-   "last": 975,
-   "how": "approx",
-   "note": "Every 30 at both ends (2 buses, the need), within 2 min of the real 15:13, 15:45 and 16:16; after that the real line runs every 40–45 (17:02, 17:44)."
-  },
-  "17|Srch, točna|Hlavní nádraží": {
-   "I": 30,
-   "R": [
-    13
-   ],
-   "first": 943,
-   "last": 1003,
-   "how": "approx",
-   "note": "Every 30, within 3 min of the real 15:43, 16:13 and 16:46."
-  },
-  "3U|Hlavní nádraží|Lázně Bohdaneč, U Mlýnů": {
-   "I": 60,
-   "R": [
-    57
-   ],
-   "first": 837,
-   "last": 1017,
    "how": "override",
-   "note": "Hourly, exact 13:57–16:57 (18:00 is 3 min later). One trolleybus runs the U Mlýnů trips all afternoon."
-  },
-  "3U|Lázně Bohdaneč, U Mlýnů|Hlavní nádraží": {
-   "I": 60,
-   "R": [
-    26
-   ],
-   "first": 866,
-   "last": 1046,
-   "how": "override",
-   "note": "Hourly, exact 14:26–17:26 (13:16 and 18:28 are off the hour)."
-  },
-  "30Oh|Hlavní nádraží|Ohrazenice, točna": {
-   "I": 60,
-   "R": [
-    10
-   ],
-   "first": 910,
-   "last": 970,
-   "how": "override",
-   "note": "Hourly, exact 15:10–16:10; 13:40, 17:40 and 18:40 leave at :40."
-  },
-  "30Oh|Ohrazenice, točna|Hlavní nádraží": {
-   "I": 60,
-   "R": [
-    43
-   ],
-   "first": 943,
-   "last": 1003,
-   "how": "override",
-   "note": "Hourly, exact 15:43–16:43; 13:13, 14:13 and 18:13 leave at :13."
+   "note": ""
   },
   "12U|Hlavní nádraží|Úhřetice": {
    "I": 90,
@@ -628,9 +915,9 @@
     13
    ],
    "first": 913,
-   "last": 1003,
-   "how": "approx",
-   "note": "Every 90: 15:13 exact, 16:43 for the real 16:38 (5 min later); 18:27 is 14 min after the 18:13 slot."
+   "last": 913,
+   "how": "override",
+   "note": ""
   },
   "12U|Úhřetice|Hlavní nádraží": {
    "I": 90,
@@ -638,232 +925,125 @@
     46
    ],
    "first": 946,
-   "last": 1036,
+   "last": 946,
    "how": "override",
-   "note": "Every 90, exact 15:46 and 17:16."
+   "note": ""
   },
-  "12|Hlavní nádraží|Černá za Bory": {
-   "I": 60,
+  "14|Polabiny, točna|Staré Čívice, Průmyslová zóna": {
+   "I": 24,
    "R": [
-    3
+    0
    ],
-   "first": 963,
-   "last": 963,
+   "first": 912,
+   "last": 912,
    "how": "override",
-   "note": "Hourly at :03, the only Černá za Bory departure of the 16:00 hour (16:03), exact; 14:59 and 15:40 are off the hour, 16:38 is an Úhřetice trip (12U)."
+   "note": "Four more trips start at Masarykovo náměstí, 7 min down the road: 13:19, 13:52, 16:49, 17:49."
   },
-  "12|Černá za Bory|Hlavní nádraží": {
-   "I": 60,
+  "14|Staré Čívice, Průmyslová zóna|Polabiny, točna": {
+   "I": 24,
    "R": [
-    36
+    9
    ],
-   "first": 936,
-   "last": 996,
-   "how": "approx",
-   "note": "Hourly at :36, as many as leave the other end: 15:36 exact, 16:36 for the real 16:41, so the 16:03 bus makes the 60-min round (16:10 is off the pattern)."
-  },
-  "18Z|Hlavní nádraží|Živanice, Nerad": {
-   "I": 96,
-   "R": [
-    61
-   ],
-   "first": 925,
-   "last": 1021,
-   "how": "approx",
-   "note": "Every 96: 15:25 exact, 17:01 for the real 17:05 (4 min earlier)."
-  },
-  "18Z|Živanice, Nerad|Hlavní nádraží": {
-   "I": 96,
-   "R": [
-    7
-   ],
-   "first": 967,
-   "last": 1063,
-   "how": "approx",
-   "note": "Every 96: 16:07 exact, 17:43 for the real 17:37 (6 min later)."
-  },
-  "28V|Závodu míru|Sezemice, Veská, most": {
-   "I": 96,
-   "R": [
-    44
-   ],
-   "first": 812,
-   "last": 1004,
-   "how": "approx",
-   "note": "Every 96: 15:08 exact, 13:32 and 16:44 for the real 13:39 and 16:53 (7 and 9 min earlier)."
-  },
-  "28V|Sezemice, Veská, most|Závodu míru": {
-   "I": 96,
-   "R": [
-    84
-   ],
-   "first": 852,
-   "last": 1044,
-   "how": "approx",
-   "note": "Every 96: 15:48 exact, 14:12 and 17:24 for the real 14:18 and 17:36 (6 and 12 min earlier)."
-  },
-  "28|Závodu míru|Hostovice": {
-   "I": 45,
-   "R": [
-    33
-   ],
-   "first": 888,
-   "last": 978,
-   "how": "approx",
-   "note": "Every 45 at both ends: 14:48 and 15:33 exact, 16:18 for the real 16:20; the Veská trips are line 28V."
-  },
-  "28|Hostovice|Závodu míru": {
-   "I": 45,
-   "R": [
-    25
-   ],
-   "first": 925,
-   "last": 1015,
-   "how": "approx",
-   "note": "Every 45: 15:25 exact, 16:10 and 16:55 for the real 16:09 and 16:56."
+   "first": 945,
+   "last": 945,
+   "how": "override",
+   "note": "The trips at 13:21, 16:11, 17:17 and 18:57 end at K Polabinám."
   },
   "15|Opočínek|Hlavní nádraží": {
-   "I": 36,
+   "I": 40,
    "R": [
-    26
+    2
    ],
-   "first": 890,
-   "last": 998,
-   "how": "approx",
-   "note": "Every 36 at both ends: 14:50 and 16:02 exact, 15:26 and 16:38 for the real 15:25 and 16:37 (17:17 is 3 min after 17:14)."
+   "first": 882,
+   "last": 882,
+   "how": "override",
+   "note": ""
   },
   "15|Hlavní nádraží|Opočínek": {
-   "I": 36,
-   "R": [
-    28
-   ],
-   "first": 892,
-   "last": 1000,
-   "how": "approx",
-   "note": "Every 36: 14:52 and 16:04 exact, 15:28 and 16:40 for the real 15:30 and 16:45."
-  },
-  "10N|Hlavní nádraží|Nemošice, točna": {
-   "I": 120,
-   "R": [
-    52
-   ],
-   "first": 892,
-   "last": 1012,
-   "how": "override",
-   "note": "Every 120 in the even hours, exact 14:52 and 16:52 (13:52 and 18:23 are off the pattern)."
-  },
-  "10N|Nemošice, točna|Hlavní nádraží": {
-   "I": 120,
-   "R": [
-    81
-   ],
-   "first": 921,
-   "last": 1041,
-   "how": "override",
-   "note": "Every 120, exact 15:21 and 17:21."
-  },
-  "10N|Hlavní nádraží|Ostřešany, park": {
-   "I": 120,
-   "R": [
-    112
-   ],
-   "first": 952,
-   "last": 1072,
-   "how": "override",
-   "note": "Every 120 in the odd hours, exact 15:52 and 17:52."
-  },
-  "10N|Ostřešany, park|Hlavní nádraží": {
-   "I": 120,
-   "R": [
-    20
-   ],
-   "first": 980,
-   "last": 1100,
-   "how": "approx",
-   "note": "Every 120: 16:20 exact, 18:20 for the real 18:19."
-  },
-  "8S|Dubina, Dubinská|Dubina, Dubinská": {
-   "I": 60,
-   "R": [
-    31,
-    51
-   ],
-   "first": 871,
-   "last": 951,
-   "how": "override",
-   "note": "Two loops an hour at :31 and :51, exact 14:31–15:51 (the longest exact stretch); 16:21, 16:31 and 17:08 are off the pattern."
-  },
-  "902|Hlavní nádraží|Hlavní nádraží": {
-   "I": 8,
-   "R": [
-    6
-   ],
-   "first": 870,
-   "last": 990,
-   "how": "override",
-   "note": "Every 8, exact 14:30–16:30; then every 10 until 16:50 and every 15."
-  },
-  "906|Hlavní nádraží|Rosice, točna": {
-   "I": 30,
-   "R": [
-    25
-   ],
-   "first": 865,
-   "last": 955,
-   "how": "override",
-   "note": "Every 30, exact 14:25–15:55, the last departure (the line ends at 16:06)."
-  },
-  "906|Rosice, točna|Hlavní nádraží": {
-   "I": 30,
+   "I": 40,
    "R": [
     10
    ],
-   "first": 880,
-   "last": 940,
+   "first": 890,
+   "last": 890,
    "how": "override",
-   "note": "Every 30, exact 14:40–15:40."
+   "note": ""
   },
   "16|Hlavní nádraží|Dříteč": {
-   "I": 180,
+   "I": 120,
    "R": [
-    130
+    4
    ],
-   "first": 850,
-   "last": 1030,
-   "how": "approx",
-   "note": "Every 180: 17:10 exact, 14:10 for the real 14:04. The other trips of the day (5:55, 8:29, 12:00, 19:25) are off the pattern."
+   "first": 844,
+   "last": 844,
+   "how": "override",
+   "note": ""
   },
   "16|Dříteč|Hlavní nádraží": {
-   "I": 180,
+   "I": 120,
    "R": [
-    160
+    37
    ],
-   "first": 880,
-   "last": 1060,
-   "how": "approx",
-   "note": "Every 180: 17:40 exact, 14:40 for the real 14:37."
+   "first": 877,
+   "last": 877,
+   "how": "override",
+   "note": ""
+  },
+  "20|Závodu míru|Závodu míru": {
+   "I": 30,
+   "R": [
+    13
+   ],
+   "first": 793,
+   "last": 793,
+   "how": "override",
+   "note": ""
   },
   "22|Závodu míru|Nemošice, točna": {
    "I": 60,
    "R": [
     24
    ],
-   "first": 804,
-   "last": 984,
+   "first": 864,
+   "last": 864,
    "how": "override",
-   "note": "Hourly, exact 13:24–16:24 (the school-year afternoon service)."
+   "note": ""
   },
   "22|Nemošice, točna|Závodu míru": {
    "I": 60,
    "R": [
     50
    ],
-   "first": 830,
-   "last": 950,
+   "first": 890,
+   "last": 890,
    "how": "override",
-   "note": "Hourly, exact 13:50–15:50."
+   "note": ""
   },
-  "23|Hlavní nádraží|Staré Čívice, Průmyslová zóna": {
+  "23|Polabiny, točna|Staré Čívice, Průmyslová zóna": {
+   "I": 480,
+   "R": [
+    108,
+    321,
+    420
+   ],
+   "first": 801,
+   "last": 1068,
+   "how": "override",
+   "note": "The 17:48 is the real 17:55 from Hlavní nádraží (here about 17:59)."
+  },
+  "23|Staré Čívice, Průmyslová zóna|Polabiny, točna": {
+   "I": 480,
+   "R": [
+    80,
+    138,
+    372
+   ],
+   "first": 852,
+   "last": 1098,
+   "how": "override",
+   "note": "The real 17:20 ends at Hlavní nádraží; 18:18 is the real 18:16. Those two are express trips; here they make every stop."
+  },
+  "23R|Hlavní nádraží|Staré Čívice, Průmyslová zóna": {
    "I": 480,
    "R": [
     328
@@ -871,9 +1051,9 @@
    "first": 808,
    "last": 808,
    "how": "override",
-   "note": "Every 480 at 13:28, exact, with 21:28 and 5:28 (real 5:55); 17:55 is off the pattern."
+   "note": "That one is on 23."
   },
-  "23|Staré Čívice, Průmyslová zóna|Hlavní nádraží": {
+  "23R|Staré Čívice, Průmyslová zóna|Hlavní nádraží": {
    "I": 480,
    "R": [
     374
@@ -881,17 +1061,7 @@
    "first": 854,
    "last": 854,
    "how": "override",
-   "note": "Every 480 at 14:14, exact, with 22:14 and 6:14 (real 6:15); 17:20 is off the pattern. The Polabiny trips are not modelled."
-  },
-  "24|Hlavní nádraží|Čepí, prodejna": {
-   "I": 60,
-   "R": [
-    25
-   ],
-   "first": 865,
-   "last": 985,
-   "how": "approx",
-   "note": "Hourly at :25: 16:25 exact, within 5 min of the real 14:30 and 15:20."
+   "note": "That one is on 23."
   },
   "24|Čepí, prodejna|Hlavní nádraží": {
    "I": 60,
@@ -899,29 +1069,81 @@
     53
    ],
    "first": 893,
-   "last": 1013,
-   "how": "approx",
-   "note": "Hourly at :53: 16:53 exact, within 6 min of the real 14:57 and 15:47."
+   "last": 893,
+   "how": "override",
+   "note": ""
+  },
+  "24|Hlavní nádraží|Čepí, prodejna": {
+   "I": 60,
+   "R": [
+    25
+   ],
+   "first": 865,
+   "last": 865,
+   "how": "override",
+   "note": ""
   },
   "25|Dubina, sever|Staré Čívice, Průmyslová zóna": {
    "I": 480,
    "R": [
+    300,
     335
    ],
-   "first": 815,
+   "first": 780,
    "last": 815,
    "how": "override",
-   "note": "Every 480 at 13:35, exact (21:35 for the real 21:15); 13:00 is off the pattern."
+   "note": ""
   },
   "25|Staré Čívice, Průmyslová zóna|Dubina, sever": {
    "I": 480,
    "R": [
-    375
+    375,
+    458
    ],
    "first": 855,
-   "last": 855,
+   "last": 938,
    "how": "override",
-   "note": "Every 480 at 14:15, exact (22:15 for the real 22:23); 15:38 is off the pattern."
+   "note": ""
+  },
+  "28|Závodu míru|Hostovice": {
+   "I": 40,
+   "R": [
+    11
+   ],
+   "first": 851,
+   "last": 851,
+   "how": "override",
+   "note": ""
+  },
+  "28|Hostovice|Závodu míru": {
+   "I": 40,
+   "R": [
+    12
+   ],
+   "first": 892,
+   "last": 892,
+   "how": "override",
+   "note": ""
+  },
+  "28V|Závodu míru|Sezemice, Veská, most": {
+   "I": 90,
+   "R": [
+    8
+   ],
+   "first": 908,
+   "last": 908,
+   "how": "override",
+   "note": ""
+  },
+  "28V|Sezemice, Veská, most|Závodu míru": {
+   "I": 90,
+   "R": [
+    48
+   ],
+   "first": 948,
+   "last": 948,
+   "how": "override",
+   "note": ""
   },
   "90|Hlavní nádraží|Letiště terminál": {
    "I": 480,
@@ -931,7 +1153,7 @@
    "first": 955,
    "last": 955,
    "how": "override",
-   "note": "Fridays: every 480 at 15:55, exact (7:55 for the real 8:30); the second departure for the same flight, 16:25, is off the pattern."
+   "note": "The 16:25, for the same flight, has no slot."
   },
   "90|Letiště terminál|Hlavní nádraží": {
    "I": 480,
@@ -941,9 +1163,15 @@
    "first": 1080,
    "last": 1080,
    "how": "override",
-   "note": "Every 480 at 18:00, exact (10:00 for the real 10:35); 18:30 is off the pattern."
+   "note": "The 18:30, from the same flight, has no slot."
   }
  },
+ "car_course": {
+  "188": "6/9"
+ },
+ "typed_rows": true,
+ "size_from_pattern": true,
+ "turn_min": 2,
  "branches_forced": {
   "3": [
    [
@@ -982,6 +1210,26 @@
     "Závodu míru",
     "Sezemice,Veská,most"
    ]
+  ],
+  "23": [
+   [
+    "Hlavní nádraží",
+    "Staré Čívice,Průmyslová zóna"
+   ]
+  ]
+ },
+ "branches_dropped": {
+  "4": [
+   [
+    "Dukla,točna",
+    "Polabiny,točna"
+   ]
+  ],
+  "7": [
+   [
+    "Hlavní nádraží",
+    "Globus"
+   ]
   ]
  },
  "circuits": [
@@ -1012,122 +1260,166 @@
    ]
   }
  ],
- "size_from_pattern": true,
- "need_overrides": {
-  "88": [
-   1,
-   "by the typed slots: one loop an hour, round 60 min (the second bus on the road at 16:xx runs the 15:21 trip to Dubina, točna, not modelled)"
-  ]
- },
+ "need_overrides": {},
  "pin_units": {
   "3": [
    "406",
    "409"
   ]
  },
+ "branch_note": {
+  "1D": "The trips of line 1 that run on from Jesničánky to Dražkovice.",
+  "2P": "The trips of line 2 that end at Pardubičky, točna, two stops before Zámeček.",
+  "3U": "The hourly trip of line 3 that runs on to Lázně Bohdaneč, U Mlýnů.",
+  "18Z": "The trips of line 18 that run on to Živanice: three each way between 12:00 and 20:00, here every 90.",
+  "30C": "The trips of line 30 to Cihelna, hourly.",
+  "30Oh": "The trips of line 30 via Staré Hradiště to Ohrazenice, hourly.",
+  "6H": "The trips of line 6 that end at Hlavní nádraží. On the real :16, :36 and :56 back, a bus from Vápenka would miss its turn by a minute and the line would need 4 buses.",
+  "8S": "The trips of line 8 that run on from Hlavní nádraží round Závodiště – Svítkov – Popkovice – K Letišti – Závodiště and back to Dubina, twice an hour.",
+  "9S": "The trips of line 9 to Spojil.",
+  "10N": "The :52 trips of line 10: one bus runs in turn to Nemošice (even hours) and to Ostřešany, park (odd hours), as the real one does.",
+  "12M": "The trips of line 12 to Mnětice, hourly. Typed out over the direct road and back via ELDIS and Lipiny, as the real 15:50 and 16:22; other trips differ there.",
+  "12U": "The trips of line 12 via Tuněchody to Úhřetice, here every 90. The 14:02 ends at Tuněchody, kostel (back 14:35).",
+  "23R": "The express trip of the 14:00 shift change. It stops only at Závodiště and in the zone, on the way back also at Popkovice, hostinec.",
+  "28V": "The trips of line 28 via Dašice, Pod Dubem to Sezemice, Veská, most, here every 90."
+ },
  "reference_patch": {
   "lines": {
-   "10": {
-    "note": "Hourly from Hlavní nádraží at :22 to Ostřešany, točna; one bus runs the :52 trips, to Nemošice in the even hours and to Ostřešany, park in the odd ones. Some trips detour via Dukla, u náměstí and Dukla, kulturní dům."
+   "1": {
+    "note": "Every 12 min from Slovany in the peak, together with 1D: three departures an hour to Jesničánky (this line), two on to Dražkovice. One afternoon trip runs on to Mikulovice (14:06, back 14:36): not modelled, regional line 700 serves the village."
    },
-   "12": {
-    "note": "A branching suburban line: about every 20 min from Hlavní nádraží, spread over Černá za Bory, Mnětice and Úhřetice (via Tuněchody, served again since the road works ended). Some trips also serve Drozdice, Zdravotnická škola or the Lipiny / ELDIS / Řempo loop. Licensed as a trolleybus line; buses run it in the day."
-   },
-   "13": {
-    "note": "Every 10 min, the second 10-min trunk line. Since 13 Dec 2026 it runs over the provisional Kapitána Bartoše bridge again: Dubina – centre – Hlavní nádraží – Polabiny, Lidická – Ohrazenice, instead of the Bělehradská detour."
-   },
-   "21": {
-    "note": "Trolleybus line from 1 Sep 2026, every 20 min: Polabiny, Sluneční – Hlavní nádraží – Masarykovo náměstí – Třída Míru and back."
-   },
-   "28": {
-    "note": "About every 30–45 min, spread over Hostovice (via Žižín, some via Staročernsko or Zdravotnická škola), Černá za Bory and Sezemice, Veská, most (via Dašice, Pod Dubem; one bus all afternoon, line 28V). The Černá za Bory trips (13:14, 17:57) are not modelled; their stops are on 12."
-   },
-   "90": {
-    "note": "Non-stop airport shuttle, 8 min each way, tied to flights (it waits for delayed ones). Winter timetable from 25 Oct 2026: Fridays 8:30, 9:00, 15:55 and 16:25 to the airport, 10:35, 11:05, 18:00 and 18:30 back; Sundays in the morning; Mondays only 21 Dec – 4 Jan. No service on Tuesdays: the sheet uses Friday 18 Dec."
+   "2": {
+    "note": "Every 10 min from Polabiny in the peak, in turn to Zámeček (this line) and only to Pardubičky (2P), each every 20. Between 14:53 and 15:53 the real line sends two of three trips to Pardubičky."
    },
    "3": {
-    "note": "Every 15 min from Hlavní nádraží. The hourly trips to Lázně Bohdaneč, U Mlýnů (via Na Pískách, under new wire since 1 Sep 2026) are line 3U, one trolleybus. The two 15 m three-axle Škoda 28 Tr (406, 409) run on 3."
-   },
-   "7": {
-    "note": "Every 30 min. Until 14:21 from Hlavní nádraží, and at 16:51 and 17:21, trips run on from Globus to Rybitví, UMA točna. They replace the Globus trips rather than run beside them, so they are not a line of their own; their stops are on 3 and 18. Still ends at Hlavní nádraží."
-   },
-   "11": {
-    "note": "A tangential line: Dubina – Krajský úřad – Polabiny – Globus, bypassing Hlavní nádraží, about every 30 min. Four trips each way at the shift changes run on to Rybitví, UMA točna (from Dubina 14:00, 14:25, 16:57, 17:32): not modelled, no repeating pattern; their stops are on 3 and 18 (see Not modelled)."
-   },
-   "18": {
-    "note": "Hourly to Černá u Bohdanče. The Živanice trips are line 18Z. The school-day trips from Rybitví, Stavební škola (14:20, 15:08) are not modelled."
-   },
-   "33": {
-    "note": "Every 30 min to Globus (:18, :48), fully wired. The school-day trips to Rybitví, Stavební škola (13:04–15:05) are not modelled."
-   },
-   "1": {
-    "note": "Trunk every 12 min in the peak. From Slovany, one departure in three runs through to Dražkovice. Mikulovice gets 5 trips a day (14:06 in the peak). Heading into town, the Dražkovice trips join the Jesničánky departures to give the same 12-min trunk. The afternoon Mikulovice trip (14:06, back 14:36) is not modelled."
+    "note": "Every 15 min from Hlavní nádraží together with 3U: three departures an hour to Lázně Bohdaneč, točna (this line), one on to U Mlýnů. The two 15 m Škoda 28 Tr (406, 409) run here."
    },
    "4": {
-    "note": "Every 30 min. Fully wired, including Globus. Around midday and the early afternoon (12:52–15:22 from Dukla) trips run on from Polabiny, točna to Globus. From 15:52 they end at Polabiny again. Those Globus trips replace the Polabiny trips rather than run beside them, so they are not a line of their own; their stops are on 7, 11, 17 and 33."
+    "note": "Every 30 min to Globus. The real trips run there from 12:52 to 14:52 (back until 15:22); the later ones end at Polabiny, točna."
    },
-   "6": {
-    "note": "Every 10 min from Vápenka in the peak. Departures alternate between the full route to Rosice, točna and short trips ending at Hlavní nádraží, so the Rosice branch gets a bus every 20 min. Daytime trips run via Krematorium – Zborovské náměstí; early-morning and evening trips run via U kapitána – Ulice Svobody. Back over the provisional Kapitána Bartoše bridge since 1. 9. 2026. One trip runs on to Rybitví, zadní brána (13:27, back 14:14): not modelled."
+   "5": {
+    "note": "Every 10 min in the peak, every 15 before and after it."
    },
-   "9": {
-    "note": "Roughly every 25 min, not on a clock pattern. Trips alternate between Hůrka and Spojil, točna. A few trips a day (none in the peak) run on to Sezemice over the new bypass (zámostí, Havlíčkova), in use since 1. 9. 2026. The 18:50 Sezemice trip is not modelled."
+   "7": {
+    "note": "Every 30 min to Rybitví, UMA točna. The real trips run there until 14:21 and at 16:51 and 17:21; the others end at Globus."
+   },
+   "11": {
+    "note": "Dubina – Polabiny – Globus without calling at Hlavní nádraží, about every 30 min. Four trips each way at the shift changes run on to Rybitví, UMA točna (from Dubina 14:00, 14:25, 16:57 and 17:32): typed only to Globus, as 7 and 3 run to Rybitví."
+   },
+   "13": {
+    "note": "Every 10 min in the peak. Since 13 Dec 2026 it runs over the provisional Kapitána Bartoše bridge again (Hlavní nádraží – Polabiny, Lidická)."
    },
    "17": {
-    "note": "About every 30 min in the peak (hourly outside it). Daytime trips alternate between the Globus route and the Ohrazenice, škola route. Some inbound trips call at Globus, parkoviště. The Simutrans line takes the variants of its typed minutes: out via Globus, back with Globus, parkoviště (on no other line). Every stop of the line is on it."
+    "note": "About every 30 min in the peak. Real trips out run in turn via Globus and via Ohrazenice, škola; typed out via Globus and back via Ohrazenice and Globus, parkoviště, so every stop of the line has it."
    },
-   "23": {
-    "note": "A shift-change line for the industrial zone: in the afternoon, trips leave the zone at 14:12/14:14 and 17:20, and head out towards it around 13:16–13:40, 15:00 and 17:55. Express trips (R, RYCHLÍK) stop only at Popkovice, hostinec, Závodiště and Hlavní nádraží. The Simutrans line runs the express trips at its typed minutes (13:28 out, 14:14 back). The all-stops and Polabiny trips are not modelled; their stops are on 14, 25, 4, 7 and 8S."
+   "18": {
+    "note": "Hourly to Černá u Bohdanče; the trips on to Živanice are 18Z. Two school-day trips from Rybitví, Stavební škola (14:20, 15:08) are not modelled."
    },
-   "24": {
-    "note": "Roughly hourly. Trips alternate between Čepí, prodejna and Starý Mateřov, točna. The Starý Mateřov trips (13:15, 17:25) are not modelled; every stop is on the Čepí route."
+   "21": {
+    "note": "Every 20 min round Polabiny, Sluneční – Hlavní nádraží – Masarykovo náměstí – Třída Míru and back."
+   },
+   "27": {
+    "note": "Every 30 min until 17:45, round Zdravotnická škola – Nemocnice – centre – Dukla and back another way. The trips at 17:05, 18:15 and 18:45 end at Dukla, točna: not modelled."
+   },
+   "30": {
+    "note": "Every 15 min from Hlavní nádraží: every 30 to Univerzita (this line), once an hour to Cihelna (30C) and once an hour via Staré Hradiště to Ohrazenice (30Oh)."
+   },
+   "33": {
+    "note": "Every 30 min to Globus in the afternoon peak. Three school-day trips to Rybitví, Stavební škola (13:04, 13:50, 14:40) are not modelled."
+   },
+   "6": {
+    "note": "Every 10 min from Vápenka in the peak, in turn to Rosice (this line) and only to Hlavní nádraží (6H), each every 20. One trip runs on to Rybitví, zadní brána (13:27, back 14:14): not modelled. The trips out between 12:57 and 14:20 also stop at Polabiny, Okrajová."
+   },
+   "8": {
+    "note": "The trips between Dubina and Hlavní nádraží. With the loops 8S and 88 a bus leaves Dubina, Dubinská every 10 min, as really from 14:21 to 16:11."
+   },
+   "88": {
+    "note": "The loop of 8S run the other way: Závodiště – K Letišti – Popkovice – Svítkov – Závodiště, twice an hour."
+   },
+   "9": {
+    "note": "A bus leaves Hlavní nádraží about every 24 min, in turn to Hůrka (this line) and to Spojil (9S), each every 48. One evening trip runs to Sezemice (18:50, back 19:21): not modelled, regional lines 603 and 610 serve the town."
+   },
+   "10": {
+    "note": "Every 30 min from Hlavní nádraží: at :22 to Ostřešany, točna (this line), at :52 in turn to Nemošice and to Ostřešany, park (10N)."
+   },
+   "12": {
+    "note": "Three branches from Hlavní nádraží: Černá za Bory every 30 (this line), Mnětice every 60 (12M) and Úhřetice every 90 (12U). Typed with the stop at Drozdice, as the real 14:33 and 16:03; other trips skip it. Licensed as a trolleybus line, but run with buses."
    },
    "14": {
-    "note": "Serves the Staré Čívice industrial zone (Panasonic, Acurion, KYB). About every 30 min, not on a clock pattern, timed to shift changes. Some trips run via Svítkov or end at K Polabinám; their stops are on 15, 8S, 88 and 20."
+    "note": "To the Staré Čívice industrial zone (Panasonic, Acurion, KYB). The real trips follow the shifts, five each way in the busiest two hours; here every 24. Some run via Svítkov, on the road of 8S, 88 and 15 (14:55 and 15:41 from Polabiny, 13:52 from Masarykovo náměstí, 14:16 and 16:11 from the zone)."
    },
-   "902": {
-    "note": "A loop Hlavní nádraží – Polabiny, Lidická – Karla Šípka – Polabiny, točna – Hlavní nádraží, every 8–15 min. It was a bridge replacement line; it is in the timetable valid on 15 Dec 2026."
+   "15": {
+    "note": "About every 35–40 min, here every 40. One trip each way uses Závodu míru instead of Hlavní nádraží (13:31 from Opočínek, 14:17 back)."
    },
-   "906": {
-    "note": "Hlavní nádraží – Polabiny – Kréta – Rosice, every 30 min until 16:06. A bridge replacement line, in the timetable valid on 15 Dec 2026."
+   "16": {
+    "note": "Four trips each way between 12:00 and 20:00, here every 120. Regional line 601 runs the same road to Dříteč."
+   },
+   "20": {
+    "note": "City-centre loop every 30 min from 6:43 to 14:43 (none at 11:43); it does not run in the afternoon peak."
+   },
+   "22": {
+    "note": "Hourly in the afternoon: four trips out, three back. It runs in the school year only (1 Sep – 30 Jun)."
+   },
+   "23": {
+    "note": "Shift line to the Staré Čívice industrial zone, one bus at the real shift times. The trips at 13:16 and 13:40 from Polabiny have no slot: 14 leaves there at 13:12 and 13:36, and 23R and 25 run then too."
+   },
+   "24": {
+    "note": "About once an hour. The trips at 13:15 and 17:25 (back 13:41 and 18:24) end one stop short, at Starý Mateřov, točna; here every trip runs to Čepí."
+   },
+   "25": {
+    "note": "Shift line from Dubina to the Staré Čívice industrial zone round the centre: the two real trips each way of the afternoon."
+   },
+   "28": {
+    "note": "To Hostovice, here every 40 at both ends. Typed over the road of the real 14:11 and 14:52, by Zdravotnická škola and Staročernsko; some trips skip one or the other, and the 17:57 ends at Černá za Bory. The trips to Sezemice, Veská are 28V."
+   },
+   "90": {
+    "note": "Airport shuttle, 8 min, timed to the flights: Fridays and Sundays (Mondays only 21 Dec – 4 Jan), none on Tuesdays. Typed after Friday 18 Dec: one trip there for the departing flight and one back from the arriving one."
    }
   },
   "specials": [
    {
-    "title": "Most Kapitána Bartoše: provisional bridge",
+    "title": "Provisional Kapitána Bartoše bridge",
     "lines": [
      "2",
      "6",
      "13",
      "18",
-     "21",
-     "7"
+     "21"
     ],
     "tag": [
      "warn",
-     "long-term, until about 2028"
+     "until about 2028"
     ],
     "body": [
-     "The old Labe bridge in Kapitána Bartoše street closed to buses and trolleybuses on 6 Feb 2023. A provisional bridge, with trolley wire, opened on <b>1 Sep 2026</b>; the new bridge should open in <b>spring 2028</b>.",
-     "On the provisional bridge: lines <b>2, 6, 18</b>, night line 98 and, <b>from 13 Dec 2026, line 13</b> (back from its Bělehradská detour, now via Hlavní nádraží). <b>Line 21</b> still runs. Line 7 still ends at Hlavní nádraží."
+     "The old bridge over the Labe has been closed since February 2023. A provisional one, with trolley wire, opened on <b>1 Sep 2026</b>; the new bridge should open in spring 2028.",
+     "Lines <b>2, 6, 18, 21</b> and, since <b>13 Dec 2026, 13</b> run over it. Line <b>7</b> still ends at Hlavní nádraží."
     ]
    },
    {
-    "title": "Line 2 continues as line 12 in the evening (through-running)",
+    "title": "Line 23: express trips",
     "lines": [
-     "2",
-     "12"
+     "23"
     ],
     "tag": [
-     "tb",
-     "přímý spoj"
+     "warn",
+     "express"
     ],
     "body": [
-     "Some late-evening line 2 trips from Polabiny do not end at Zámeček: marked A they continue as <b>line 12 towards Mnětice</b>, marked B <b>towards Černá za Bory</b>. A battery trolleybus runs the off-wire section of line 12. This is why line 12 is licensed as a trolleybus line, even though buses do all of its daytime work.",
-     "Not in the modelled peak. In Simutrans you can ignore it, or run one battery trolleybus on a 2+12 evening schedule."
+     "From the industrial zone at 14:14, 17:20 and 18:16 (the last runs on from Hlavní nádraží to Polabiny), stopping before Hlavní nádraží only at Popkovice, hostinec and Závodiště; to the zone at 13:28, stopping only at Závodiště. The other trips of 23 make every stop."
     ]
    },
    {
-    "title": "Line 22 waits for lines 12 and 28 at Pardubičky",
+    "title": "8 and 88: one loop, both directions",
+    "lines": [
+     "8",
+     "88"
+    ],
+    "body": [
+     "Both run Dubina – centre – Hlavní nádraží and then round Svítkov and Popkovice, 8 by Svítkov first, 88 by K Letišti first."
+    ]
+   },
+   {
+    "title": "Line 22 waits for 12 and 28",
     "lines": [
      "22",
      "12",
@@ -1135,73 +1427,23 @@
     ],
     "tag": [
      "ok",
-     "přípoj"
+     "connection"
     ],
     "body": [
-     "The morning line 22 trip waits at Pardubičky, točna until <b>7:23</b> for connecting line 12 and 28 buses from Černá za Bory, Hostovice and Úhřetice, then carries passengers on to Nemošice (school). This is the only guaranteed connection printed in the current line timetables. There are no printed train connections.",
-     "Line <b>90</b> is the other timed service: it is tied to flights at Pardubice airport and waits for delayed arrivals."
-    ]
-   },
-   {
-    "title": "Line 23 express trips",
-    "lines": [
-     "23"
-    ],
-    "tag": [
-     "warn",
-     "rychlík"
-    ],
-    "body": [
-     "Shift trips marked <b>R – RYCHLÍK</b> stop only at Popkovice, hostinec, Závodiště and Hlavní nádraží between the industrial zone and the centre. Afternoon trips leave the zone at 14:12/14:14 and 17:20, timed to shift ends at Panasonic, Acurion and KYB."
-    ]
-   },
-   {
-    "title": "8 + 88: one Svítkov loop run in both directions",
-    "lines": [
-     "8",
-     "88"
-    ],
-    "body": [
-     "Lines 8 and 88 share the Dubina – centre – Hlavní nádraží trunk and serve the Svítkov – Popkovice loop in opposite directions. Model them as two lines with a common trunk. DPMP publishes them together (8+88)."
+     "In the morning only: the 7:10 from Nemošice waits at Pardubičky, točna until 7:23 and runs on to Dubina, sever."
     ]
    },
    {
     "title": "Line 12: Úhřetice again",
     "lines": [
-     "12",
-     "28"
+     "12"
     ],
     "tag": [
      "ok",
-     "from 13 Dec 2026"
+     "since 1 Nov 2026"
     ],
     "body": [
-     "The Tuněchody road works are over: line 12 runs to Úhřetice via Tuněchody again (15:13, 16:38 and 18:27 from Hlavní nádraží), and one afternoon trip ends at Tuněchody, kostel (14:02). Line 28’s school-day morning trip goes to Hostovice instead."
-    ]
-   },
-   {
-    "title": "Short-term closures (ignored)",
-    "lines": [],
-    "tag": [
-     "ok",
-     "short-term"
-    ],
-    "body": [
-     "Short-term closures are ignored: the sheet follows the timetable valid on 15 Dec 2026 as published in CIS JŘ."
-    ]
-   },
-   {
-    "title": "Lines left out of the model",
-    "lines": [
-     "29",
-     "98",
-     "99",
-     "910"
-    ],
-    "body": [
-     "<b>29</b>: school line, one morning trip and one afternoon trip, school days only.",
-     "<b>98, 99</b>: night lines (about 0:00–4:30) from Dukla depot.",
-     "<b>910</b>: non-public service for Škola Svítání, school days only."
+     "The road works in Tuněchody are over: 12 runs through to Úhřetice again (15:13, 16:38 and 18:27 from Hlavní nádraží)."
     ]
    }
   ]

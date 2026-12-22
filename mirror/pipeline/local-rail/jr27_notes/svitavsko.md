@@ -1,77 +1,75 @@
-### JR2027: Svitavsko trains (jr27_svitavsko.py, 11 Dec 2026)
+### JR2027: Svitavsko trains (jr27_svitavsko.py, 11 Dec 2026, reviewed 22 Dec 2026)
 
-Pilot sheet Svitavsko, okres Svitavy. JR2027 (our copy of 2 Dec 2026; the zip of 4 Dec on the CIS server differs only by two trains
-elsewhere), Mon–Fri 11–15 Jan 2027. Save export of 2 Dec 2026.
+Sheet Svitavsko, okres Svitavy. JR2027 (our copy of 2 Dec 2026; the zip of 4 Dec on the CIS server differs only by two trains
+elsewhere), Mon–Fri 11–15 Jan 2027. The game: `local-rail/data/raw/save/2026-12-22/full_export.json`, decisions per line in `registers/PAK/2026-12-22/save/line_decisions.tsv`.
+Part JSON: `RAIL_YEAR=2027 RAIL_PART=<W>/pipeline/kraj/data/svitavsko_rail.json python3 jr27_svitavsko.py`; it has `changes` and `sections.delete` for "In the game".
+
+#### Review of 22 Dec 2026
+- Every typed value read again with a reader of its own: all are real minutes, but Čachnov S:02 on 261 short (the real train leaves at S:00).
+- Real / typed 12:00 – 20:00: Svitavy – Pustá Kamenice 7 / 8 out, 6 / 8 back; Pustá Kamenice – Čachnov 5 / 8 out, 4 / 8 back; Skuteč 4 / 4 out, 3 / 4 back; 017 7 / 8 and 6 / 8; Litomyšl 2 / 2 out (the typed 14:39 for the
+  real 14:53), 3 / 3 back; **Choceň – Vysoké Mýto město 9 / 8 each way**.
+- **261 short runs on to Čachnov** (until the review it ended at Pustá Kamenice and left Čachnov one train short on the way out). Out as Os 15306 (Svitavy 15:03 – Čachnov 16:00), back as Os 15307 two minutes later (16:02).
+  Still one train. Os 15307 stands 1 min at Polička (16:29 – 16:30); in the game the train comes in at :31, leaves at once and is in Svitavy at :58, out again at L:03. The slot at Polička stays the real :30. The 261 to Skuteč waits for it at
+  Polička until :31 and wins the minute back at Čachnov (in :59, out :00). At Čachnov 261 short stands S:00 – :02 and the Skuteč trains L:49 – L:00: two tracks. `check_track.py` flags this one meeting Polička – Sádek u Poličky.
+  In the part: the leg `15307 later` (load()) and `typed` (build_line()).
+- **Vysoké Mýto, one short each way:** the ninth is the pair through to Česká Třebová (15052 Česká Třebová 14:27 – Litomyšl 15:33, 15051 Vysoké Mýto město 14:36 – Česká Třebová 15:23). It is also the ninth Os
+  Choceň – Česká Třebová each way. As a line every 480 it costs **two** more 841.2 (Česká Třebová 14:27 – Vysoké Mýto město 15:07, next slot there 22:36, back at 23:23, after the 22:27 slot), and 15051 (Vysoké Mýto 14:39 – Choceň 14:50) meets the typed 14:39 from Choceň on the single track; the real train of that hour leaves
+  Choceň at 14:28. Left out, named on the card and under Left out.
+- **018, how real it is** (vagonweb 2026): Os 15018 (Choceň 17:39) runs with two cars, one for Litomyšl and one for Vysoké Mýto město; Os 15016 and 15023 are one car on workdays. The game joins the two on the way back from
+  Litomyšl, because the second car has to get back to Choceň within the 3 hours. The coupling has not been tried in the game. The way out is on the card: 018 Vysoké Mýto with one round trip only (Choceň 159, Vysoké Mýto město 126), no coupling.
+- Vysoké Mýto město needs two tracks in both forms.
+- 260 Os is one 841.2 on most days (vagonweb 2027, Os 4771), two coupled in the game; 260 Sp a 362 with two Bdmtee, as in the game; their cards on Trains: PID say 650. All eight Sp pass Opatov the whole year, as the card has it.
+- Track in the game: 018 62 tiles from Choceň, to just after Dvořisko; 017 24 tiles after Třebovice v Čechách; 261 9 tiles after Svitavy. Empty lines: Os261/1 (678), Os017/1 (679), Os018/1 (653), Os018/2 (654).
+- Formations: one `VZ-CeskeDrahy-841_2-pardubickykraj-841_2` on every line here (vagonweb 2026: Os 24773 as text, Os 15308, 15018 and 24769 read as pictures on 11 Dec).
 
 | Card | Route | Every | Round trip | Vehicles | Trains | In the save |
 |---|---|---|---|---|---|---|
 | 261 | Svitavy – Polička – Skuteč | 120 | 4 h | 2 | Os 15308 / 15311 | not built |
-| 261 short | Svitavy – Pustá Kamenice | 120 | 2 h | 1 | Os 15330 / 15339 | not built |
+| 261 short | Svitavy – Čachnov | 120 | 2 h | 1 | Os 15306 / 15307 | not built |
 | 017 | Česká Třebová – Moravská Třebová | 60 | 2 h | 2 | Os 24769 / 24772 | not built beyond Třebovice v Čechách |
-| 018 | Choceň – Litomyšl | 180 | 3 h | 1 | Os 15018 / 15023 | not built |
+| 018 Litomyšl | Choceň – Litomyšl, then Choceň – Vysoké Mýto město | 180 | 3 h | 1 | Os 15018 / 15023, 15056 / 15025 | not built |
+| 018 Vysoké Mýto | Choceň – Vysoké Mýto město, three times | 180 | 3 h | 1 | Os 15020, 15056 / 15025, 15022 / 15059 | not built; couples with 018 Litomyšl |
 
-Built already and unchanged: 010S, 260 Os, 260 Sp (jr27_local_mb.py), R19 (jr27_ld_brno.py).
+Built already, shown from other sheets: 010, 260 Os, 260 Sp (jr27_local_mb.py), R19 (jr27_ld_brno.py).
 
-**How to build.** `build_trains.py part jr27_svitavsko.py` stops with StopIteration: a part must be registered in `jr27_parts/*.json`, and
-its name goes without `.py`. Not registered (11 Dec). Checks only: `RAIL_YEAR=2027 python3 jr27_svitavsko.py`. The part as JSON, as
-`kraj/full_south.py` does it: add `RAIL_PART=<file>.json`. Fragment, if it should join Trains PID:
-`{"sheet": "pid", "parts": [["jr27_svitavsko", "Svitavsko", "", []]], "save": {"l261": [678], "l017": [679], "l018": [653]}}`.
-The preview `data/_logs/jr27_svitavsko.html` was made with the part registered in memory only. `--inventory` prints every train.
-
-#### Trap in the shared load(): trains published as Mon–Thu + Fri
-`base.load()` counts a train as a workday train only when ONE record runs on all five days. Os 15304, 15305, 15308, 15309, 15310 and 15311 (the
-afternoon of 261), 4779 and 4786 are two records each, Mon–Thu and Fri, so it drops them without a word. `load()` in jr27_svitavsko.py merges them
-(same stops and minutes only). Nationwide 143 train numbers of that week are covered only by several records together, 68 of them with the same minutes
-throughout. The other parts still drop theirs (Os 5030 on 010, for one; also Kolín – Rumburk and Liberec – Pardubice R trains).
+#### Trains published as Mon–Thu + Fri
+Os 15304, 15305, 15308, 15309, 15310 and 15311 (the afternoon of 261), 15332, 4779 and 4786 are two records each. The shared `base.load()` merges such trains since 11 Dec 2026. Checked on 22 Dec for all four parts of the
+kraj: 445, 145, 131 and 467 workday trains, the same as a reader of its own finds. Not taken, because they change number on Friday: Os 6242 / 6262 and 6245 / 6265 (031, Pardubice centrum 14:28 and Hradec Králové 15:04).
 
 #### Design
 - **261:** hourly from Svitavy 12:02 – 18:02, to alternating ends: 12 Pustá Kamenice, 13 and 15 Skuteč, 14 Čachnov, 16 Skuteč, 17 Pustá Kamenice,
   18 Skuteč (– Žďárec). Back into Svitavy hourly at :57: 13 Pustá Kamenice, 14 Borová, 15 Skuteč, 16 Čachnov, 17 Skuteč, 18 Pustá
   Kamenice, 19 Skuteč. From Skuteč the trains leave only at S:31, so the Skuteč line must leave Svitavy at S:02 (16:02, 18:02; the weekend
-  trains run these minutes all day); leaving at L:03 it would lose the Čachnov crossing. The other hours end at Pustá Kamenice,
-  the middle one of the three real ends (Borová, Pustá Kamenice, Čachnov). The real 13:00 and 15:03 run to Skuteč: in the game they end at Pustá Kamenice.
+  trains run these minutes all day); leaving at L:03 it would lose the Čachnov crossing. The other hours end at Čachnov,
+  the furthest of the three real ends (Borová, Pustá Kamenice, Čachnov). The real 13:00 and 15:03 run to Skuteč: in the game they end at Čachnov.
 - 261 back leg is 15311, not 15309 (Svitavy :58), which would miss S:02 and need a 3rd vehicle. The 5-min Svitavy turn fits the real minutes; whether
   the real units turn that way is not known.
 - Polička and Čachnov are timed in both directions: crossings, and they hold the long all-stops run.
 - **017:** hourly 13:11 – 17:11 and 13:19 – 17:19. Třebovice v Čechách towards Česká Třebová (4 min) is timed: the train waits there before the main line.
-- **018:** from Litomyšl exactly every 3 h (9:37, 12:37, 15:37, 18:37); from Choceň 10:39, 14:53 (from Česká Třebová) and 17:39 only
-  roughly, so that end is approximate. 180 is new on rail: offset by the usual rule (real − 60) mod 180. Every 120 would also take 1 vehicle (18 min at Choceň
-  instead of 1 h 18 min) but run 12 trains a day for the real 7.
-  **1 h 18 min at Choceň is over the owner's 20 min.** With the Vysoké Mýto shuttles (Orlickoústecko, not designed) one circuit fits the real minutes:
-  Choceň :39 → Litomyšl → Choceň :21, :39 → Vysoké Mýto město :53, :06 → Choceň :21, every 180, still 1 vehicle, 18-min stays. Only if the same
-  vehicles run both. Until then: 018 takes the Choceň :39 slot of every third hour from those shuttles.
-
-#### The save, per line
-Evidence is only which stations the save's rail lines call at (`rail_lines.tsv`, `rail_line_entries.tsv`); a station built without a line would not show.
-- **261, 261 short:** Svitavy only. The save's Os261/1 (678) is an empty placeholder. No Built part.
-- **017:** Česká Třebová and Třebovice v Čechách (both on Os270/2 to Lanškroun, 671). Os017/1 (679) is empty. Recommended: no Built part, because it
-  would be a Česká Třebová – Třebovice shuttle that no real train runs, over track Os270/2 already serves, and the train would stand 33 min on the main
-  line. If wanted: every 60, Česká Třebová offset 11, Třebovice v Čechách offset 49, 1 vehicle.
-- **018:** Choceň only. Os018/1 (653) is empty. No Built part.
-- **010S, 260 Os, 260 Sp, R19:** every station, with trains (4, 1, 2, 5; as on the cards). The save's Svitavy-Lačnov is the timetable's Opatovec.
+- **018:** from Litomyšl exactly every 3 h (9:37, 12:37, 15:37, 18:37); from Choceň 10:39, 14:53 (from Česká Třebová) and 17:39 only roughly, so that end is approximate. 180: offset by the usual rule
+  (real − 60) mod 180. The real 17:39 leaves Choceň with two units, and one stays at Vysoké Mýto město (vagonweb 2026). So two lines, both every 180: 018 Litomyšl leads, 018 Vysoké Mýto
+  rides behind it for four of its six runs and carries "Couple with 018 Litomyšl, wait up to 10 min" at one entry only (Vysoké Mýto město, offset 6). Both stand 18 min at Choceň.
 
 #### The four built cards
-Rebuilt from JR2027: same values as the published sheets, so still right. `pnpm built` shows all four as changed: the 2027 minutes are not ticked as
-typed yet. Vehicles differ from the save: the cards say ČD 650 for 260 Os and 260 Sp, the save runs 841.2 Pardubický kraj (260 Os) and a 362 with
+010 is typed as on the card. 260 Os, 260 Sp and R19 still have the 2026 minutes in the game (to type: line_decisions.tsv). Vehicles differ from the save: the cards say ČD 650 for 260 Os and 260 Sp, the save runs 841.2 Pardubický kraj (260 Os) and a 362 with
 Bdmtee coaches (260 Sp).
 On workdays after 13:04 the next Os to Letovice is 19:04 (Sp in between); the card keeps every 2 h.
 
-#### Inventory: 130 workday trains stop in okres Svitavy (55 new cards, 41 built cards, 34 not modelled)
+#### Inventory: 131 workday trains stop in okres Svitavy (57 new cards, 41 built cards, 33 not modelled)
 `okres_inventory()` stops the build on an undecided one.
 - **261** (9): Svitavy – Skuteč 5:01, 15:03, 16:02, 18:02 (to Žďárec u Skutče); Skuteč – Svitavy 4:35 (from Žďárec), 6:41, 14:31, 16:31, 18:31.
   (6:41, Os 15303, school days.)
-- **261 short** (9): Svitavy – Pustá Kamenice 8:02, 10:02, 12:02, 17:03; back 6:02, 9:03, 11:03, 13:02, 18:02.
+- **261 short** (11): Svitavy – Pustá Kamenice 8:02, 10:02, 12:02, 17:03; back 6:02, 9:03, 11:03, 13:02, 18:02; Svitavy – Čachnov 14:02, back 16:00.
 - **017** (24): Česká Třebová 5:44, 6:34, 8:16, 10:16, 12:16, 13:11 – 17:11 hourly, 18:20, 20:16; Moravská Třebová 5:02, 5:52, 6:42, 7:11, 9:11, 11:11,
   13:19 – 17:19 hourly, 19:16.
 - **018** (13): Choceň 4:48, 6:00, 7:00, 10:39, 17:39, 22:34; Litomyšl 4:03, 5:41, 6:41, 9:37, 12:37, 15:37, 18:37.
-- **010S** (4): 5015, 5017, 5018, 5020. **260 Os** (12): 4761, 4765, 4767, 4769, 4771, 4777, 4779; 4760, 4770, 4772, 4774, 4778. **260 Sp** (7): 1751,
+- **010** (4 of its trains): 5015, 5017, 5018, 5020. **260 Os** (12): 4761, 4765, 4767, 4769, 4771, 4777, 4779; 4760, 4770, 4772, 4774, 4778. **260 Sp** (7): 1751,
   1755, 1757, 1759; 1752, 1754, 1756. **R19** (18): 861 – 875 odd, 879; 860 – 876 even.
 
-Not modelled (34):
+Not modelled (33):
 | Trains | Why |
 |---|---|
-| Os 15321 (Borová 3:50), 15337 (14:13), 15322 (Svitavy 6:02), 15334 (22:40): Svitavy – Borová u Poličky | short workings, early, late and one of the afternoon's hourly ones; the line slots cover them |
-| Os 15304 / 15307 Svitavy 14:02 – Čachnov, back 16:00 | one pair; covered by the slots |
+| Os 15321 (Borová 3:50), 15337 (14:13), 15322 (Svitavy 6:02), 15332 (20:02, Mon – Thu), 15334 (22:40): Svitavy – Borová u Poličky | short workings, early, late and one of the afternoon's hourly ones; the line slots cover them |
 | Os 15360 / 15361 Svitavy 7:03 – Polička, back 8:06 | one pair, school days |
 | Os 15302 Česká Třebová 12:04 – Svitavy (39 min) – Skuteč | one train one way; the owner may want it |
 | Os 24750, 24782 / 24751, 24781 Moravská Třebová – Třebovice v Čechách | first and last trains |
@@ -96,13 +94,8 @@ Neighbours that share track but do not stop in the okres: Choceň – Vysoké M�
 - `jr27_audit.py`: RUNON (15302, 15310) and THIN (261 short, 018: one real train each way-pattern 13 – 20 h), explained above.
 - Same stop and minute: Polička S:30, 261 and 261 short, opposite directions (the crossing).
 
-#### Works (cd.cz, read 11 Dec 2026)
-ČD's works list, filtered by line, for 11 and 14 Dec, 11 and 13 Jan, and mid-month Feb – Jun and Sep 2027. Nothing on 261, 018, 238 or 010.
-- **017:** buses Česká Třebová – Moravská Třebová until 14 Dec 2026, 13:00 (notice 25560, cz-k017-2027vyluka01).
-- **260:** Česká Třebová – Svitavy, 14 – 18 Dec 2026, 6 – 17 h: buses for the Os, other trains up to 10 min late (26182, cz-k260-2027vyluka01). Also 26 Nov – 11 Dec (25566).
-- **270:** Česká Třebová – Třebovice v Čechách, 13 Dec 2026 – 1 Feb 2027: delays only (26163).
-All end before the modelled week or only delay: listed, not modelled. The CIS cancellations of December for these trains match them (sampled).
+#### Works
+`registers/PAK/2026-12-22/works_2027.md` (22 Dec 2026): no line of the kraj is closed for two months or more in this timetable. Nothing to change on the cards; none is named there.
 
-#### Vehicles to look up
-Os 15308 / 15311 (261), 15330 / 15339 (261 short), 24769 / 24772 (017), 15018 / 15023 (018). Also whether the same units run 261 and 261 short, and
-018 and the Vysoké Mýto shuttles (Os 15016, 15057).
+#### Vehicles
+Read: `registers/PAK/2026-12-22/vagonweb.md`.

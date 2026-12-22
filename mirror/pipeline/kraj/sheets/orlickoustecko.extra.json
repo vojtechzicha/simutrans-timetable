@@ -1,6 +1,19 @@
-{"_doc": "Hand additions to the generated spec (new_spec.py merges them): a lead sentence per card.",
- "lead": {
-  "l270l": "<b>In the game already</b> as Os270/2 (2 trains, on no sheet before). To type: Česká Třebová offset 6 → 8, Also at 31 → 35; Lanškroun Also at 28 → 31. Stops and trains stay.",
-  "l270z": "<b>In the game already</b> as Os270/1 (1 train, on no sheet before). To type: Rudoltice v Čechách offset 78 → 83; Zábřeh na Moravě offset 11 → 10. Stops and train stay. On weekdays it does not couple with the Lanškroun trains at Rudoltice (vagonweb: only Fri – Sun).",
-  "lex32": "In the game the line exists as Ex32/1 without trains, turning at Kolín – odstavné koleje sever; Sp024/2 is also there without trains. Build the built part below from Praha odstavné nádraží, and delete or reuse those two."
- }}
+{
+ "vehicles": "vehicles recorded up to 22 Dec 2026",
+ "simplified": {
+  "intro": "{n} entries. Most are lines simplified to a plain interval: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost."
+ },
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 22 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-l270l\"><b>270 Lanškroun:</b> In your save: Os270/2 Česká Třebová - Lanškroun (2 trains). To type: entry 1, Česká Třebová: offset 6 → 8, also at 31 → 35; entry 4, Lanškroun: also at 28 → 31 (offset 0 stays).</li><li id=\"chg-t-l270z\"><b>270 Zábřeh:</b> In your save: Os270/1 [M11] Rudoltice v/Č - Zábřeh n/M (1 train). To type: entry 1, Rudoltice v Čechách: offset 78 → 83; entry 8, Zábřeh na Moravě: offset 11 → 10; Leave up to 30 min on both (now automatic).</li></ul><p class=\"sub\"><b>Trains to delete:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Sp024/1 Praha hl.n. - Králíky is empty, and no train runs Praha – Králíky: delete it.</li><li>Sp024/2 Praha hl.n. - Wroclav has no trains and is the same run as Ex32/1: delete it.</li></ul>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Drawn after the real stations; every name starts with VZ-StationsPAK-. Each platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest. With two tracks at one island build the second track on the far side of the first (west or north), so that the two halves of the roof meet. Buildings are one tile each and turn towards the platform beside them; the pieces are given from left to right, seen from the street.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Česká Třebová:</b> platforms Rail-CeskaTrebova and -Open; building in a row: Building-CeskaTrebova-Pavilion, -Wing, -Hall, -Wing, -Pavilion</li><li><b>Choceň:</b> platforms Rail-Chocen and -Open; building in a row: Building-Chocen-Block, -Wing, -Block, -End</li><li><b>Ústí nad Orlicí:</b> platforms Rail-UstiNadOrlici and -Open; old building in a row: Building-UstiNadOrlici-Wing, -Main</li><li><b>Ústí nad Orlicí město:</b> building in a row: Building-UstiMesto-Garden, -Wing, -Tower, -Wing</li><li><b>Brandýs nad Orlicí:</b> Rail-BrandysNadOrlici (a shelter, for an outer platform) and -Open; building in a row: Building-BrandysNadOrlici-Main, -Hall</li><li><b>Letohrad:</b> platforms Rail-Letohrad and -Open; building in a row: Building-Letohrad-Main, -Wing</li><li><b>Lanškroun, Rudoltice v Čechách, Dlouhá Třebová:</b> Building-Lanskroun, Building-Rudoltice, Building-DlouhaTrebova</li></ul><p class=\"sub\"><b>Bus stations and stops.</b> Every name starts with VZ-StationsPAK- and ends with -L for the far side of the road (north or west), -P for the near side, -BS for both sides where given.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Česká Třebová, Terminál Jana Pernera:</b> Bus-CeskaTrebova: an island platform; -P on the road above it and -L on the road below give the whole roof</li><li><b>Česká Třebová, town stops:</b> Stop-CeskaTrebova-Shelter (-L, -P), with the name board on the roof</li></ul>"
+  }
+ ]
+}

@@ -169,18 +169,21 @@
    "inseminační stanice"
   ]
  ],
- "stop_name_fixed": {},
+ "stop_name_fixed": {
+  "Velké Opatovice,aut.st.": "Velké Opatovice, autobusové stanoviště"
+ },
  "jdf": {
   "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
   "export_label": "CIS JŘ bus export of 9 Dec 2026",
   "operator_ic": "NONE",
-  "why": "Scope: scope.json (45 licences). Line number = the last three digits of the licence; the town lines and the coach keep the whole licence (721852 would clash with 680852).",
+  "why": "Scope: scope.json (47 licences; 680075 runs only on some days and is read on the days named there). Line number = the last three digits of the licence; the town lines and the coaches keep the whole licence (721852 would clash with 680852).",
   "line_numbers": {
    "685001": "685001",
    "685002": "685002",
    "685003": "685003",
    "685010": "685010",
-   "721852": "721852"
+   "721852": "721852",
+   "680075": "680075"
   },
   "extra_lics": {
    "680800": "busline",
@@ -228,7 +231,8 @@
    "685002": "mhdpol",
    "685003": "mhdpol",
    "685010": "mhdlit",
-   "721852": "coach"
+   "721852": "coach",
+   "680075": "poass"
   }
  },
  "line_labels": {
@@ -304,6 +308,19 @@
    "depot": "",
    "fleet": [],
    "licences": "Licence 721852"
+  },
+  {
+   "id": "poass",
+   "name": "Coach",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "06400086",
+   "operator": "POASS Technologies",
+   "operator_short": "POASS",
+   "branch": "POASS Technologies",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licence 680075"
   }
  ],
  "towns": [
@@ -331,7 +348,7 @@
     "Holice, autobusové nádraží",
     "Hradec Králové, Terminál HD"
    ],
-   "note": "Express Svitavy – Litomyšl – Vysoké Mýto – Holice – Hradec Králové, hourly at :05 from both ends. Svitavy has no 16:05 and nothing after 17:05, so the hourly slot there has no real bus at 16:05 and 18:05.",
+   "note": "Express Svitavy – Litomyšl – Vysoké Mýto – Holice – Hradec Králové every hour, at :05 from both ends as the real buses. Five real buses leave Svitavy and eight come back: from Svitavy there is none at 16:05 and none after 17:05.",
    "sim": [
     {
      "name": "036",
@@ -340,19 +357,51 @@
       {
        "fr": "Svitavy, železniční stanice",
        "to": "Hradec Králové, Terminál HD",
+       "stops": [
+        "Svitavy, železniční stanice",
+        "Svitavy, autobusové nádraží",
+        "Litomyšl, autobusové nádraží",
+        "Vysoké Mýto, autobusové nádraží",
+        "Ostřetín, bytovky",
+        "Holice, autobusové nádraží",
+        "Chvojenec, obecní úřad",
+        "Býšť, škola",
+        "Hradec Králové, Na Brně",
+        "Hradec Králové, Zimní stadion",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Terminál HD"
+       ],
+       "rt": 108,
+       "lay": 2,
        "at": [
-        5
+        "12:05"
        ]
       },
       {
        "fr": "Hradec Králové, Terminál HD",
        "to": "Svitavy, železniční stanice",
+       "stops": [
+        "Hradec Králové, Terminál HD",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Zimní stadion",
+        "Hradec Králové, Na Brně",
+        "Býšť, škola",
+        "Chvojenec, obecní úřad",
+        "Holice, autobusové nádraží",
+        "Ostřetín, bytovky",
+        "Vysoké Mýto, autobusové nádraží",
+        "Litomyšl, autobusové nádraží",
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice"
+       ],
+       "rt": 109,
+       "lay": 2,
        "at": [
-        5
+        "12:05"
        ]
       }
      ],
-     "why": "Svitavy, železniční stanice – Hradec Králové, every hour, 108 to 110 minutes."
+     "why": "Every 60, 4 buses: Svitavy railway station :05 – Litomyšl – Vysoké Mýto – Holice – Hradec Králové, 108 minutes; Hradec Králové :05 back the same way, 109 minutes."
     }
    ]
   },
@@ -363,7 +412,7 @@
     "Moravská Třebová, autobusové nádraží",
     "Svitavy, autobusové nádraží"
    ],
-   "note": "Hourly Jevíčko – Moravská Třebová – Svitavy: Jevíčko :50 (the 14:48 and 15:55 are 2 and 5 minutes off), Svitavy :05. The evening 17:50 ends at Moravská Třebová. One afternoon bus goes to Biskupice, Zálesí and back; three Biskupice stops have no other service.",
+   "note": "Jevíčko – Moravská Třebová – Svitavy every hour, within five minutes of the real buses except the 13:32 from Svitavy. Seven real buses run each way; the 17:50 from Jevíčko ends at Moravská Třebová. One afternoon bus goes to Biskupice, Zálesí and back (800 Biskupice): three stops in Biskupice have no other bus.",
    "sim": [
     {
      "name": "800",
@@ -372,19 +421,69 @@
       {
        "fr": "Jevíčko, náměstí",
        "to": "Svitavy, autobusové nádraží",
+       "stops": [
+        "Jevíčko, náměstí",
+        "Jaroměřice, železniční stanice",
+        "Jaroměřice, hřiště",
+        "Jaroměřice, náves",
+        "Biskupice, lihovar",
+        "Chornice, Biskupická",
+        "Chornice, ZD",
+        "Městečko Trnávka, Lázy",
+        "Městečko Trnávka, kulturní dům",
+        "Městečko Trnávka, Miltra",
+        "Malíkov, rozcestí",
+        "Rozstání, horní",
+        "Linhartice, dolní",
+        "Linhartice, škola",
+        "Linhartice, závod",
+        "Moravská Třebová, autobusové nádraží",
+        "Moravská Třebová, nemocnice",
+        "Moravská Třebová, U komína",
+        "Koclířov, spáleniště",
+        "Svitavy, železniční stanice",
+        "Svitavy, autobusové nádraží"
+       ],
+       "rt": 64,
+       "lay": 2,
        "at": [
-        50
+        "12:50"
        ]
       },
       {
        "fr": "Svitavy, autobusové nádraží",
        "to": "Jevíčko, náměstí",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice",
+        "Koclířov, spáleniště",
+        "Moravská Třebová, U komína",
+        "Moravská Třebová, nemocnice",
+        "Moravská Třebová, autobusové nádraží",
+        "Linhartice, závod",
+        "Linhartice, škola",
+        "Linhartice, dolní",
+        "Rozstání, horní",
+        "Malíkov, rozcestí",
+        "Městečko Trnávka, Miltra",
+        "Městečko Trnávka, kulturní dům",
+        "Městečko Trnávka, Lázy",
+        "Chornice, ZD",
+        "Chornice, Biskupická",
+        "Biskupice, lihovar",
+        "Jaroměřice, náves",
+        "Jaroměřice, hřiště",
+        "Jaroměřice, železniční stanice",
+        "Jevíčko, náměstí"
+       ],
+       "rt": 65,
+       "lay": 2,
        "at": [
-        5
+        "12:05"
        ]
       }
      ],
-     "why": "The whole line, about 64 minutes each way."
+     "why": "Every 60, 3 buses: Jevíčko :50 – Městečko Trnávka – Moravská Třebová – Svitavy, 64 minutes; Svitavy :05 back the same way, 65 minutes."
     },
     {
      "name": "800 Biskupice",
@@ -393,26 +492,45 @@
       {
        "fr": "Jevíčko, náměstí",
        "to": "Biskupice, Zálesí",
+       "stops": [
+        "Jevíčko, náměstí",
+        "Jaroměřice, železniční stanice",
+        "Jaroměřice, hřiště",
+        "Jaroměřice, náves",
+        "Biskupice, obecní úřad",
+        "Biskupice, Flintor",
+        "Biskupice, Zálesí"
+       ],
+       "rt": 11,
+       "lay": 2,
        "at": [
         "15:03"
-       ],
-       "notvia": [
-        "Biskupice, lihovar"
        ]
       },
       {
        "fr": "Biskupice, Zálesí",
        "to": "Jevíčko, náměstí",
+       "stops": [
+        "Biskupice, Zálesí",
+        "Biskupice, Flintor",
+        "Biskupice, obecní úřad",
+        "Jaroměřice, náves",
+        "Jaroměřice, hřiště",
+        "Jaroměřice, železniční stanice",
+        "Jevíčko, náměstí"
+       ],
+       "rt": 13,
+       "lay": 0,
        "at": [
         "15:14"
-       ],
-       "lay": 0,
-       "notvia": [
-        "Biskupice, lihovar"
        ]
       }
      ],
-     "why": "Jevíčko – Biskupice, Zálesí, the real 15:03 out and 15:14 back. The bus turns in the same minute, as in the timetable."
+     "why": "Every 480, 1 bus: Jevíčko 15:03 to Biskupice, Zálesí, 11 minutes; 15:14 back, 13 minutes. The bus turns in the same minute, as the real one does.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
     }
    ]
   },
@@ -423,7 +541,7 @@
     "Svitavy, autobusové nádraží",
     "Svitavy, železniční stanice"
    ],
-   "note": "Hourly Svitavy – Janov – Litomyšl. Svitavy, železniční stanice at :12 (14:12, 16:12, 17:12, 18:12). Litomyšl about :20 (15:20 and 16:20; 13:10 and 14:10 are 10 minutes earlier, 17:15 is 5). The 14:35 and 15:35 from Litomyšl and the 13:25 and 15:05 from Svitavy are extra buses off the pattern. The 17:12 skips Strakov.",
+   "note": "Svitavy – Janov – Litomyšl every hour. Simplified: really seven buses go to Litomyšl and eight come back, at uneven minutes. Some of them start or end at the Svitavy bus station, here all go to the railway station; the 13:25 and the 17:12 to Litomyšl really miss Strakov.",
    "sim": [
     {
      "name": "801",
@@ -432,43 +550,114 @@
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Svitavy, železniční stanice",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, krytý bazén",
+        "Litomyšl, Černá Hora",
+        "Strakov",
+        "Janov, dolní konec",
+        "Janov, transformátor",
+        "Janov, pošta",
+        "Janov, pila",
+        "Janov, Gajer",
+        "Mikuleč",
+        "Kukle",
+        "Javorník, škola",
+        "Javorník, u Jelena",
+        "Svitavy, Orlík",
+        "Svitavy, Vigona 02",
+        "Svitavy, Národní dům",
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice"
+       ],
+       "rt": 36,
+       "lay": 2,
        "at": [
-        20
+        "12:20"
        ],
        "core_to": "Svitavy, autobusové nádraží"
       },
       {
        "fr": "Svitavy, železniční stanice",
        "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Svitavy, železniční stanice",
+        "Svitavy, autobusové nádraží",
+        "Svitavy, Vigona 02",
+        "Svitavy, Orlík",
+        "Javorník, u Jelena",
+        "Javorník, škola",
+        "Kukle",
+        "Mikuleč",
+        "Janov, Gajer",
+        "Janov, pila",
+        "Janov, pošta",
+        "Janov, transformátor",
+        "Janov, dolní konec",
+        "Strakov",
+        "Litomyšl, Černá Hora",
+        "Litomyšl, krytý bazén",
+        "Litomyšl, autobusové nádraží"
+       ],
+       "rt": 37,
+       "lay": 2,
        "at": [
-        12
+        "12:12"
        ]
       }
      ],
-     "why": "Svitavy, železniční stanice – Litomyšl through Janov. Some real buses end at the Svitavy bus station; the line runs on to the railway station."
+     "why": "Every 60, 2 buses: Litomyšl :20 – Strakov – Janov – Svitavy railway station, 36 minutes; Svitavy railway station :12 back the same way, 37 minutes."
     }
    ]
   },
   "802": {
    "core": [
     "Svitavy, autobusové nádraží",
+    "Hradec nad Svitavou, obecní úřad",
     "Radiměř, točna"
    ],
-   "note": "Three round trips in the afternoon, run by one bus: Svitavy 15:04, 16:35, 18:19 and Radiměř 13:33, 15:43, 17:08. No short interval fits them, so these are typed as they are.",
+   "note": "Svitavy – Hradec nad Svitavou – Radiměř at the minutes of the real trips, four out and three back. Three of the seven also stop at the Svitavy railway station.",
    "sim": [
     {
      "name": "802",
      "every": 480,
      "legs": [
       {
+       "fr": "Svitavy, autobusové nádraží",
+       "to": "Radiměř, točna",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, Lány samoobsluha",
+        "Svitavy, Lány MŠ",
+        "Svitavy, Lány škola",
+        "Hradec nad Svitavou, MOVOS",
+        "Hradec nad Svitavou, odbočka ČOV",
+        "Hradec nad Svitavou, čerpací stanice",
+        "Hradec nad Svitavou, obecní úřad",
+        "Hradec nad Svitavou, odbočka železniční zastávka",
+        "Hradec nad Svitavou, samoobsluha",
+        "Hradec nad Svitavou, dolní",
+        "Radiměř, dolní",
+        "Radiměř, MŠ",
+        "Radiměř, lihovar",
+        "Radiměř, Jednota",
+        "Radiměř, u kostela",
+        "Radiměř, transformátor",
+        "Radiměř, hostinec",
+        "Radiměř, točna"
+       ],
+       "rt": 32,
+       "lay": 2,
+       "at": [
+        "12:57",
+        "15:04",
+        "16:35",
+        "18:19"
+       ]
+      },
+      {
        "fr": "Radiměř, točna",
        "to": "Svitavy, autobusové nádraží",
-       "at": [
-        "13:33",
-        "15:43",
-        "17:08"
-       ],
-       "rt": 31,
        "stops": [
         "Radiměř, točna",
         "Radiměř, hostinec",
@@ -490,41 +679,22 @@
         "Svitavy, Lány MŠ",
         "Svitavy, Lány samoobsluha",
         "Svitavy, autobusové nádraží"
-       ]
-      },
-      {
-       "fr": "Svitavy, autobusové nádraží",
-       "to": "Radiměř, točna",
-       "at": [
-        "15:04",
-        "16:35",
-        "18:19"
        ],
-       "rt": 32,
-       "stops": [
-        "Svitavy, autobusové nádraží",
-        "Svitavy, Lány samoobsluha",
-        "Svitavy, Lány MŠ",
-        "Svitavy, Lány škola",
-        "Hradec nad Svitavou, MOVOS",
-        "Hradec nad Svitavou, odbočka ČOV",
-        "Hradec nad Svitavou, čerpací stanice",
-        "Hradec nad Svitavou, obecní úřad",
-        "Hradec nad Svitavou, odbočka železniční zastávka",
-        "Hradec nad Svitavou, samoobsluha",
-        "Hradec nad Svitavou, dolní",
-        "Radiměř, dolní",
-        "Radiměř, MŠ",
-        "Radiměř, lihovar",
-        "Radiměř, Jednota",
-        "Radiměř, u kostela",
-        "Radiměř, transformátor",
-        "Radiměř, hostinec",
-        "Radiměř, točna"
+       "rt": 31,
+       "lay": 1,
+       "at": [
+        "11:43",
+        "13:33",
+        "15:43",
+        "17:08"
        ]
       }
      ],
-     "why": "Svitavy – Radiměř, točna, 32 minutes, without the Svitavy railway station, where some real trips also stop. At Radiměř the bus turns in one to four minutes, as in the timetable."
+     "why": "Every 480, 1 bus: Svitavy 12:57, 15:04, 16:35 and 18:19 – Hradec nad Svitavou – Radiměř, 32 minutes; Radiměř 11:43, 13:33, 15:43 and 17:08 back the same way, 31 minutes. At Radiměř the bus turns in one to four minutes, as the real one does. The 11:43 from Radiměř repeats at 19:43, when no real bus runs.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
     }
    ]
   },
@@ -533,7 +703,7 @@
     "Svitavy, autobusové nádraží",
     "Kamenná Horka, horní"
    ],
-   "note": "Three round trips in the afternoon by one bus: Svitavy 13:05, 15:15, 17:35, back from Kamenná Horka 13:25, 15:35, 17:55.",
+   "note": "Svitavy – Kamenná Horka, three trips each way at their real minutes.",
    "sim": [
     {
      "name": "803",
@@ -542,6 +712,19 @@
       {
        "fr": "Svitavy, autobusové nádraží",
        "to": "Kamenná Horka, horní",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, Lány samoobsluha",
+        "Svitavy, Lány MŠ",
+        "Svitavy, Lány u kříže",
+        "Kamenná Horka, dolní",
+        "Kamenná Horka, bytovky",
+        "Kamenná Horka, kostel",
+        "Kamenná Horka, zahrádky",
+        "Kamenná Horka, horní"
+       ],
+       "rt": 18,
+       "lay": 2,
        "at": [
         "13:05",
         "15:15",
@@ -551,6 +734,19 @@
       {
        "fr": "Kamenná Horka, horní",
        "to": "Svitavy, autobusové nádraží",
+       "stops": [
+        "Kamenná Horka, horní",
+        "Kamenná Horka, zahrádky",
+        "Kamenná Horka, kostel",
+        "Kamenná Horka, bytovky",
+        "Kamenná Horka, dolní",
+        "Svitavy, Lány u kříže",
+        "Svitavy, Lány MŠ",
+        "Svitavy, Lány samoobsluha",
+        "Svitavy, autobusové nádraží"
+       ],
+       "rt": 18,
+       "lay": 2,
        "at": [
         "13:25",
         "15:35",
@@ -558,7 +754,11 @@
        ]
       }
      ],
-     "why": "Svitavy – Kamenná Horka, 18 minutes, two minutes at the far end as in the timetable."
+     "why": "Every 480, 1 bus: Svitavy 13:05, 15:15 and 17:35 – Kamenná Horka, 18 minutes; Kamenná Horka 13:25, 15:35 and 17:55 back the same way, 18 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
     }
    ]
   },
@@ -569,7 +769,7 @@
     "Vítějeves, zdravotní středisko",
     "Bohuňov, náves"
    ],
-   "note": "Two round trips in the afternoon by one bus: Svitavy 14:45 and 17:14, back from Bohuňov 15:44 and 18:14. The 12:49 and the evening trips are off the pattern.",
+   "note": "Svitavy – Hradec nad Svitavou – Banín – Vítějeves – Bohuňov, three trips each way at their real minutes. 853 runs through Bělá, Banín and Vítějeves too.",
    "sim": [
     {
      "name": "804",
@@ -578,21 +778,77 @@
       {
        "fr": "Svitavy, autobusové nádraží",
        "to": "Bohuňov, náves",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice",
+        "Svitavy, Lány samoobsluha",
+        "Svitavy, Lány MŠ",
+        "Svitavy, Lány škola",
+        "Hradec nad Svitavou, MOVOS",
+        "Hradec nad Svitavou, odbočka ČOV",
+        "Hradec nad Svitavou, čerpací stanice",
+        "Hradec nad Svitavou, obecní úřad",
+        "Hradec nad Svitavou, odbočka železniční zastávka",
+        "Hradec nad Svitavou, samoobsluha",
+        "Hradec nad Svitavou, dolní",
+        "Banín, statek",
+        "Banín, obecní úřad",
+        "Lavičné",
+        "Bělá nad Svitavou, horní",
+        "Bělá nad Svitavou, rozcestí",
+        "Vítějeves, horní",
+        "Vítějeves, zdravotní středisko",
+        "Vítějeves, dolní zastávka",
+        "Bohuňov, náves"
+       ],
+       "rt": 40,
+       "lay": 2,
        "at": [
         "14:45",
-        "17:14"
+        "17:14",
+        "19:30"
        ]
       },
       {
        "fr": "Bohuňov, náves",
        "to": "Svitavy, autobusové nádraží",
+       "stops": [
+        "Bohuňov, náves",
+        "Vítějeves, dolní zastávka",
+        "Vítějeves, zdravotní středisko",
+        "Vítějeves, horní",
+        "Bělá nad Svitavou, rozcestí",
+        "Bělá nad Svitavou, horní",
+        "Lavičné",
+        "Banín, obecní úřad",
+        "Banín, statek",
+        "Hradec nad Svitavou, dolní",
+        "Hradec nad Svitavou, samoobsluha",
+        "Hradec nad Svitavou, odbočka železniční zastávka",
+        "Hradec nad Svitavou, obecní úřad",
+        "Hradec nad Svitavou, čerpací stanice",
+        "Hradec nad Svitavou, odbočka ČOV",
+        "Hradec nad Svitavou, MOVOS",
+        "Svitavy, Lány škola",
+        "Svitavy, Lány u kříže",
+        "Svitavy, Lány MŠ",
+        "Svitavy, Lány samoobsluha",
+        "Svitavy, autobusové nádraží"
+       ],
+       "rt": 40,
+       "lay": 2,
        "at": [
+        "12:49",
         "15:44",
         "18:14"
        ]
       }
      ],
-     "why": "Svitavy – Banín – Vítějeves – Bohuňov, about 40 minutes."
+     "why": "Every 480, 1 bus: Svitavy 14:45, 17:14 and 19:30 – Hradec nad Svitavou – Banín – Lavičné – Bělá – Vítějeves – Bohuňov, 40 minutes; Bohuňov 12:49, 15:44 and 18:14 back the same way, 40 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
     }
    ]
   },
@@ -602,40 +858,180 @@
     "Opatov, obecní úřad",
     "Česká Třebová, Terminál Jana Pernera"
    ],
-   "note": "About every two hours: Svitavy 15:05 and 17:05, Česká Třebová 14:10, 16:20 and 18:15. One bus.",
+   "note": "Svitavy – Opatov – Česká Třebová every two hours with one bus, by turns round by Opatovec and straight. Simplified: three real buses each way. The 17:05 out and the 14:10 back go round by Opatovec, the only buses from there to Opatov and Česká Třebová besides one of 910 to Anenská Studánka; the 12:05 and 15:05 out go by Třebovice. All but the 12:05 leave within five minutes of a bus here; the 18:15 back really goes straight.",
    "sim": [
     {
      "name": "805",
-     "every": 120,
+     "every": 240,
      "legs": [
       {
        "fr": "Svitavy, autobusové nádraží",
        "to": "Česká Třebová, Terminál Jana Pernera",
-       "at": [
-        "15:05"
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice",
+        "Svitavy, STS",
+        "Svitavy, Lačnov VKUS",
+        "Svitavy, Lačnov škola",
+        "Svitavy, Lačnov náves",
+        "Svitavy, Lačnov hostinec",
+        "Opatovec, Český Lačnov",
+        "Opatovec, Košíře",
+        "Opatovec, mlýn",
+        "Opatovec, hostinec",
+        "Opatovec, železniční přejezd",
+        "Opatov, u Vidláku",
+        "Opatov, obecní úřad",
+        "Opatov, samoobsluha",
+        "Opatov, rozcestí Helvíkov 3.0",
+        "Opatov, dolní konec",
+        "Opatov, V Zádolkách",
+        "Semanín, náves",
+        "Semanín, dolní",
+        "Česká Třebová, sídliště Borek",
+        "Česká Třebová, VČE",
+        "Česká Třebová, rozcestí Rybník",
+        "Česká Třebová, Korado",
+        "Česká Třebová, Terminál Jana Pernera"
        ],
-       "stops_via": [
-        "Třebovice, u parku"
+       "rt": 45,
+       "lay": 2,
+       "at": [
+        "13:05"
+       ],
+       "via": [
+        "Opatovec, hostinec"
        ]
       },
       {
        "fr": "Česká Třebová, Terminál Jana Pernera",
        "to": "Svitavy, autobusové nádraží",
+       "stops": [
+        "Česká Třebová, Terminál Jana Pernera",
+        "Česká Třebová, Korado",
+        "Česká Třebová, rozcestí Rybník",
+        "Česká Třebová, VČE",
+        "Česká Třebová, sídliště Borek",
+        "Semanín, dolní",
+        "Semanín, náves",
+        "Opatov, V Zádolkách",
+        "Opatov, dolní konec",
+        "Opatov, rozcestí Helvíkov 3.0",
+        "Opatov, samoobsluha",
+        "Opatov, obecní úřad",
+        "Opatov, u Vidláku",
+        "Opatovec, železniční přejezd",
+        "Opatovec, hostinec",
+        "Opatovec, mlýn",
+        "Opatovec, Košíře",
+        "Opatovec, Český Lačnov",
+        "Svitavy, Lačnov hostinec",
+        "Svitavy, Lačnov náves",
+        "Svitavy, Lačnov škola",
+        "Svitavy, Lačnov MŠ",
+        "Svitavy, Lačnov VKUS",
+        "Svitavy, STS",
+        "Svitavy, železniční stanice",
+        "Svitavy, autobusové nádraží"
+       ],
+       "rt": 45,
+       "lay": 2,
        "at": [
-        "16:20"
+        "14:10"
+       ],
+       "via": [
+        "Opatovec, hostinec"
+       ]
+      },
+      {
+       "fr": "Svitavy, autobusové nádraží",
+       "to": "Česká Třebová, Terminál Jana Pernera",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice",
+        "Svitavy, STS",
+        "Svitavy, Lačnov VKUS",
+        "Svitavy, Lačnov škola",
+        "Svitavy, Lačnov náves",
+        "Svitavy, Lačnov hostinec",
+        "Opatov, rozcestí Opatovec",
+        "Opatov, u Vidláku",
+        "Opatov, obecní úřad",
+        "Opatov, samoobsluha",
+        "Opatov, rozcestí Helvíkov 3.0",
+        "Opatov, dolní konec",
+        "Třebovice, u parku",
+        "Třebovice, rybník Hvězda",
+        "Opatov, V Zádolkách",
+        "Semanín, náves",
+        "Semanín, dolní",
+        "Česká Třebová, sídliště Borek",
+        "Česká Třebová, VČE",
+        "Česká Třebová, rozcestí Rybník",
+        "Česká Třebová, Korado",
+        "Česká Třebová, Terminál Jana Pernera"
+       ],
+       "rt": 45,
+       "lay": 2,
+       "at": [
+        "15:05"
+       ],
+       "notvia": [
+        "Opatovec, hostinec"
+       ]
+      },
+      {
+       "fr": "Česká Třebová, Terminál Jana Pernera",
+       "to": "Svitavy, autobusové nádraží",
+       "stops": [
+        "Česká Třebová, Terminál Jana Pernera",
+        "Česká Třebová, Korado",
+        "Česká Třebová, rozcestí Rybník",
+        "Česká Třebová, VČE",
+        "Česká Třebová, sídliště Borek",
+        "Semanín, dolní",
+        "Semanín, náves",
+        "Opatov, V Zádolkách",
+        "Opatov, dolní konec",
+        "Opatov, rozcestí Helvíkov 3.0",
+        "Opatov, samoobsluha",
+        "Opatov, obecní úřad",
+        "Opatov, u Vidláku",
+        "Opatov, rozcestí Opatovec",
+        "Svitavy, Lačnov hostinec",
+        "Svitavy, Lačnov náves",
+        "Svitavy, Lačnov škola",
+        "Svitavy, Lačnov MŠ",
+        "Svitavy, Lačnov VKUS",
+        "Svitavy, STS",
+        "Svitavy, železniční stanice",
+        "Svitavy, autobusové nádraží"
+       ],
+       "rt": 40,
+       "lay": 2,
+       "at": [
+        "12:20"
+       ],
+       "notvia": [
+        "Opatovec, hostinec"
        ]
       }
      ],
-     "why": "Svitavy – Opatov – Třebovice – Česká Třebová out, as the 15:05 runs; back through Opatov without Třebovice."
+     "why": "Every 240, 1 bus, four rows with one time each: Svitavy 13:05 and 17:05 round by Opatovec, 45 minutes; Česká Třebová 14:10 and 18:10 round by Opatovec, 45 minutes; Svitavy 15:05 and 19:05 by Třebovice, 45 minutes; Česká Třebová 12:20 and 16:20 straight, 40 minutes.",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
     }
    ]
   },
   "808": {
    "core": [
     "Svitavy, autobusové nádraží",
+    "Opatovec, hostinec",
     "Dětřichov, Víska"
    ],
-   "note": "Svitavy 13:35, 14:35, 16:08, 18:05 and Dětřichov 13:01, 14:01, 15:01, 16:34, 18:31, run by one bus that turns at Dětřichov in one minute. Every 90 minutes meets the 14:35 / 15:01 and the 16:08 / 16:34 within 3 minutes; the other trips are off the pattern.",
+   "note": "Svitavy – Lačnov – Opatovec – Dětřichov every 90 minutes; the 16:08 from Svitavy and the 16:34 back are real minutes, the 14:35 and the 15:01 three minutes off. Simplified: five real buses each way, about an hour apart until 15:00, then 90 minutes and two hours.",
    "sim": [
     {
      "name": "808",
@@ -644,56 +1040,141 @@
       {
        "fr": "Svitavy, autobusové nádraží",
        "to": "Dětřichov, Víska",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice",
+        "Svitavy, STS",
+        "Svitavy, Lačnov VKUS",
+        "Svitavy, Lačnov škola",
+        "Svitavy, Lačnov náves",
+        "Svitavy, Lačnov hostinec",
+        "Opatovec, Český Lačnov",
+        "Opatovec, Košíře",
+        "Opatovec, mlýn",
+        "Opatovec, hostinec",
+        "Opatovec, železniční přejezd",
+        "Dětřichov, MŠ",
+        "Dětřichov, požární zbrojnice",
+        "Dětřichov, Víska"
+       ],
+       "rt": 25,
+       "lay": 2,
        "at": [
-        "16:08"
+        "13:08"
        ]
       },
       {
        "fr": "Dětřichov, Víska",
        "to": "Svitavy, autobusové nádraží",
+       "stops": [
+        "Dětřichov, Víska",
+        "Dětřichov, požární zbrojnice",
+        "Dětřichov, MŠ",
+        "Opatovec, železniční přejezd",
+        "Opatovec, hostinec",
+        "Opatovec, mlýn",
+        "Opatovec, Košíře",
+        "Opatovec, Český Lačnov",
+        "Svitavy, Lačnov hostinec",
+        "Svitavy, Lačnov náves",
+        "Svitavy, Lačnov škola",
+        "Svitavy, Lačnov MŠ",
+        "Svitavy, Lačnov VKUS",
+        "Svitavy, STS",
+        "Svitavy, železniční stanice",
+        "Svitavy, autobusové nádraží"
+       ],
+       "rt": 24,
+       "lay": 1,
        "at": [
-        "16:34"
+        "12:04"
        ]
       }
      ],
-     "why": "Svitavy – Lačnov – Opatovec – Dětřichov, Víska, 25 minutes."
+     "why": "Every 90, 1 bus: Svitavy 13:08, 14:38, 16:08, 17:38 and 19:08 – Lačnov – Opatovec – Dětřichov, 25 minutes; Dětřichov 12:04, 13:34, 15:04, 16:34, 18:04 and 19:34 back the same way, 24 minutes. The bus turns at Dětřichov in a minute, as the real one does."
     }
    ]
   },
   "809": {
    "core": [
     "Svitavy, autobusové nádraží",
+    "Radiměř, lihovar",
     "Rohozná, škola",
     "Svojanov, rozcestí"
    ],
-   "note": "Svitavy 14:39, 16:19, 17:42 and Svojanov 15:27, 16:47, 18:37. Every 180 minutes is within 10 minutes of four of them with one bus; the 16:19 and 16:47 are off the pattern. The 16:47 is the 853 from Březová, which changes number at Svojanov.",
+   "note": "Svitavy – Radiměř – Rohozná – Svojanov every two hours. Simplified: four real buses each way at uneven minutes. Three of the four go out by Banín and three of the four come back straight, as here; the 14:39 out really goes straight and the 16:47 back goes by Banín.",
    "sim": [
     {
      "name": "809",
-     "every": 180,
+     "every": 120,
      "legs": [
       {
        "fr": "Svitavy, autobusové nádraží",
        "to": "Svojanov, rozcestí",
-       "at": [
-        "14:39"
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice",
+        "Svitavy, Lány samoobsluha",
+        "Svitavy, Lány MŠ",
+        "Svitavy, Lány škola",
+        "Hradec nad Svitavou, MOVOS",
+        "Hradec nad Svitavou, odbočka ČOV",
+        "Hradec nad Svitavou, čerpací stanice",
+        "Hradec nad Svitavou, obecní úřad",
+        "Hradec nad Svitavou, kostel",
+        "Radiměř, Nový Svět",
+        "Radiměř, lihovar",
+        "Radiměř, MŠ",
+        "Radiměř, dolní",
+        "Banín, statek",
+        "Banín, obecní úřad",
+        "Rohozná, u kaple",
+        "Rohozná, obecní úřad",
+        "Rohozná, pošta",
+        "Rohozná, škola",
+        "Rohozná, u mostu",
+        "Svojanov, městečko",
+        "Svojanov, rozcestí"
        ],
-       "stops_via": [
-        "Radiměř, obecní úřad"
+       "rt": 48,
+       "lay": 2,
+       "at": [
+        "13:45"
        ]
       },
       {
        "fr": "Svojanov, rozcestí",
        "to": "Svitavy, autobusové nádraží",
-       "at": [
-        "15:27"
+       "stops": [
+        "Svojanov, rozcestí",
+        "Svojanov, městečko",
+        "Rohozná, u mostu",
+        "Rohozná, škola",
+        "Rohozná, pošta",
+        "Rohozná, obecní úřad",
+        "Rohozná, u kaple",
+        "Radiměř, obecní úřad",
+        "Radiměř, lihovar",
+        "Radiměř, Nový Svět",
+        "Hradec nad Svitavou, kostel",
+        "Hradec nad Svitavou, obecní úřad",
+        "Hradec nad Svitavou, čerpací stanice",
+        "Hradec nad Svitavou, odbočka ČOV",
+        "Hradec nad Svitavou, MOVOS",
+        "Svitavy, Lány škola",
+        "Svitavy, Lány u kříže",
+        "Svitavy, Lány MŠ",
+        "Svitavy, Lány samoobsluha",
+        "Svitavy, autobusové nádraží"
        ],
-       "stops_via": [
-        "Radiměř, obecní úřad"
+       "rt": 40,
+       "lay": 2,
+       "at": [
+        "12:40"
        ]
       }
      ],
-     "why": "Svitavy – Radiměř, obecní úřad – Rohozná – Svojanov, rozcestí, about 43 minutes, by the road of the 14:39 and the 15:27 (not through Banín)."
+     "why": "Every 120, 1 bus: Svitavy :45 in odd hours – Hradec nad Svitavou – Radiměř – Banín – Rohozná – Svojanov, 48 minutes; Svojanov :40 in even hours back straight by Radiměř, obecní úřad, 40 minutes."
     }
    ]
   },
@@ -702,9 +1183,10 @@
     "Svitavy, autobusové nádraží",
     "Vendolí, škola",
     "Karle, škola",
+    "Čistá, pohostinství",
     "Litomyšl, autobusové nádraží"
    ],
-   "note": "Hourly Svitavy – Vendolí – Karle – Trstěnice – Litomyšl: Svitavy :20, Litomyšl :00, in the early afternoon 5 minutes earlier at both. One afternoon bus (15:15) goes round by Vendolí, točna, some go by Trstěnice, škola; every second bus here takes those roads. The short trips Litomyšl – Čistá (14:15, back 14:27) and Litomyšl – Karle (17:55) are off the pattern.",
+   "note": "Svitavy – Vendolí – Karle – Čistá – Litomyšl every hour, by turns by Trstěnice, škola (811) and round by Vendolí, točna (811 Vendolí): neither stop has another bus. Simplified: seven real buses go to Litomyšl at :15 to :25 and five come back, with short trips from Litomyšl to Čistá and Karle in between; two each way call at Trstěnice, škola and one each way at Vendolí, točna.",
    "sim": [
     {
      "name": "811",
@@ -713,45 +1195,170 @@
       {
        "fr": "Svitavy, autobusové nádraží",
        "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        "16:20"
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, Poličská",
+        "Vendolí, ZD",
+        "Vendolí, škola",
+        "Vendolí, pod železniční zastávkou",
+        "Karle, Ostrý Kámen",
+        "Karle, u rybníka",
+        "Karle, škola",
+        "Karle, požární zbrojnice",
+        "Chmelík, pod kostelem",
+        "Chmelík, dolní",
+        "Trstěnice, škola",
+        "Trstěnice, u Zachrových",
+        "Trstěnice, u Sajdlových",
+        "Trstěnice, u Prostřední",
+        "Trstěnice, hasičská zbrojnice",
+        "Trstěnice, dolní",
+        "Čistá, u pily",
+        "Čistá, pohostinství",
+        "Čistá, kulturní dům",
+        "Čistá, pod sokolovnou",
+        "Čistá, dolní zastávka",
+        "Benátky",
+        "Litomyšl, DUKOR",
+        "Litomyšl, sokolovna",
+        "Litomyšl, autobusové nádraží"
        ],
-       "stops_via": [
-        "Trstěnice, škola"
+       "rt": 51,
+       "lay": 2,
+       "at": [
+        "12:20"
        ]
       },
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Svitavy, autobusové nádraží",
-       "at": [
-        "16:00"
-       ]
-      },
-      {
-       "fr": "Svitavy, autobusové nádraží",
-       "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        "17:20"
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, sokolovna",
+        "Litomyšl, DUKOR",
+        "Benátky",
+        "Čistá, dolní zastávka",
+        "Čistá, pod sokolovnou",
+        "Čistá, kulturní dům",
+        "Čistá, pohostinství",
+        "Čistá, u pily",
+        "Trstěnice, dolní",
+        "Trstěnice, hasičská zbrojnice",
+        "Trstěnice, u Prostřední",
+        "Trstěnice, u Sajdlových",
+        "Trstěnice, u Zachrových",
+        "Trstěnice, škola",
+        "Chmelík, dolní",
+        "Chmelík, pod kostelem",
+        "Karle, požární zbrojnice",
+        "Karle, škola",
+        "Karle, u rybníka",
+        "Karle, Ostrý Kámen",
+        "Vendolí, pod železniční zastávkou",
+        "Vendolí, škola",
+        "Vendolí, ZD",
+        "Svitavy, Poličská",
+        "Svitavy, Národní dům",
+        "Svitavy, autobusové nádraží"
        ],
-       "stops_via": [
-        "Vendolí, točna"
-       ]
-      },
-      {
-       "fr": "Litomyšl, autobusové nádraží",
-       "to": "Svitavy, autobusové nádraží",
+       "rt": 52,
+       "lay": 2,
        "at": [
-        "17:00"
-       ],
-       "stops_via": [
-        "Trstěnice, škola"
+        "13:13"
        ]
       }
      ],
-     "why": "One line with both ends twice in its schedule, so together every hour. From Svitavy in even hours by Trstěnice, škola, in odd hours by Vendolí, točna; from Litomyšl in odd hours by Trstěnice, škola. Vendolí, točna and Trstěnice, škola have no other bus."
+     "why": "Every 120, 1 bus: Svitavy :20 in even hours – Vendolí – Karle – Trstěnice, škola – Čistá – Litomyšl, 51 minutes; Litomyšl :13 in odd hours back the same way, 52 minutes."
+    },
+    {
+     "name": "811 Vendolí",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Svitavy, autobusové nádraží",
+       "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, Poličská",
+        "Vendolí, kříž u bytovky",
+        "Vendolí, dolní",
+        "Vendolí, točna",
+        "Vendolí, dolní",
+        "Vendolí, kříž u bytovky",
+        "Vendolí, škola",
+        "Vendolí, pod železniční zastávkou",
+        "Karle, Ostrý Kámen",
+        "Karle, u rybníka",
+        "Karle, škola",
+        "Karle, požární zbrojnice",
+        "Chmelík, pod kostelem",
+        "Chmelík, dolní",
+        "Trstěnice, u Zachrových",
+        "Trstěnice, u Sajdlových",
+        "Trstěnice, u Prostřední",
+        "Trstěnice, hasičská zbrojnice",
+        "Trstěnice, dolní",
+        "Čistá, u pily",
+        "Čistá, pohostinství",
+        "Čistá, kulturní dům",
+        "Čistá, pod sokolovnou",
+        "Čistá, dolní zastávka",
+        "Benátky",
+        "Litomyšl, DUKOR",
+        "Litomyšl, sokolovna",
+        "Litomyšl, autobusové nádraží"
+       ],
+       "rt": 55,
+       "lay": 2,
+       "at": [
+        "13:15"
+       ]
+      },
+      {
+       "fr": "Litomyšl, autobusové nádraží",
+       "to": "Svitavy, autobusové nádraží",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, sokolovna",
+        "Litomyšl, DUKOR",
+        "Benátky",
+        "Čistá, dolní zastávka",
+        "Čistá, pod sokolovnou",
+        "Čistá, kulturní dům",
+        "Čistá, pohostinství",
+        "Čistá, u pily",
+        "Trstěnice, dolní",
+        "Trstěnice, hasičská zbrojnice",
+        "Trstěnice, u Prostřední",
+        "Trstěnice, u Sajdlových",
+        "Trstěnice, u Zachrových",
+        "Chmelík, dolní",
+        "Chmelík, pod kostelem",
+        "Karle, požární zbrojnice",
+        "Karle, škola",
+        "Karle, u rybníka",
+        "Karle, Ostrý Kámen",
+        "Vendolí, pod železniční zastávkou",
+        "Vendolí, škola",
+        "Vendolí, kříž u bytovky",
+        "Vendolí, dolní",
+        "Vendolí, točna",
+        "Vendolí, dolní",
+        "Vendolí, kříž u bytovky",
+        "Svitavy, Poličská",
+        "Svitavy, Národní dům",
+        "Svitavy, autobusové nádraží"
+       ],
+       "rt": 58,
+       "lay": 2,
+       "at": [
+        "12:12"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Svitavy :15 in odd hours – Vendolí, točna – Karle – Trstěnice – Čistá – Litomyšl, 55 minutes; Litomyšl :12 in even hours back the same way, 58 minutes."
     }
-   ],
-   "anchor": "16:00"
+   ]
   },
   "850": {
    "core": [
@@ -759,60 +1366,84 @@
     "Březová nad Svitavou, náměstí",
     "Brněnec, Moravská Chrastová, pošta"
    ],
-   "note": "The same buses run 850 and 851 (three buses are recorded on both): a bus that goes out as 851 through Pohledy comes back as 850, and one that goes out as 850 comes back as 851. Svitavy 14:34, 15:37, 17:42 on 850 and 13:30, 15:10, 15:32, 16:32 on 851; back from Brněnec 16:18 on 850 and 13:55, 14:45, 16:55 on 851, from the Březová railway station 14:20 and 17:51 on 850. Some real buses change number at Březová (the 13:30, 15:32 and 16:32 end there); here every bus runs on to Brněnec. The 14:34, 15:10, 16:32 and 14:45 are off the pattern.",
+   "note": "Svitavy – Hradec nad Svitavou – Březová – Brněnec every 90 minutes, between the buses of 851. Simplified: four real buses each way at uneven minutes. The 15:37 from Svitavy and the 16:18 from Brněnec are two and three minutes off. Two of the trips back start at the Březová railway station.",
    "sim": [
     {
-     "name": "851 + 850",
-     "every": 120,
+     "name": "850",
+     "every": 90,
      "legs": [
       {
        "fr": "Svitavy, autobusové nádraží",
        "to": "Brněnec, Moravská Chrastová, pošta",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice",
+        "Svitavy, Lány samoobsluha",
+        "Svitavy, Lány MŠ",
+        "Svitavy, Lány škola",
+        "Hradec nad Svitavou, MOVOS",
+        "Hradec nad Svitavou, odbočka ČOV",
+        "Hradec nad Svitavou, čerpací stanice",
+        "Hradec nad Svitavou, obecní úřad",
+        "Hradec nad Svitavou, odbočka železniční zastávka",
+        "Hradec nad Svitavou, samoobsluha",
+        "Hradec nad Svitavou, dolní",
+        "Březová nad Svitavou, Dlouhá",
+        "Březová nad Svitavou, Příční",
+        "Březová nad Svitavou, náměstí",
+        "Březová nad Svitavou, stolárna",
+        "Březová nad Svitavou, železniční stanice",
+        "Brněnec, mlýn",
+        "Brněnec, prodejna",
+        "Brněnec, Moravská Chrastová, železniční stanice",
+        "Brněnec, Moravská Chrastová, pošta"
+       ],
+       "rt": 40,
+       "lay": 2,
        "at": [
-        "15:32"
+        "12:35"
        ],
-       "lines": [
-        "851"
-       ],
-       "core_to": "Březová nad Svitavou, náměstí",
-       "rt": 42
+       "core_to": "Březová nad Svitavou, železniční stanice"
       },
       {
        "fr": "Brněnec, Moravská Chrastová, pošta",
        "to": "Svitavy, autobusové nádraží",
-       "at": [
-        "16:18"
-       ]
-      }
-     ],
-     "why": "Out as 851 through Pohledy, back as 850 straight; the bus changes number at both ends. One bus."
-    },
-    {
-     "name": "850 + 851",
-     "every": 120,
-     "legs": [
-      {
-       "fr": "Svitavy, autobusové nádraží",
-       "to": "Brněnec, Moravská Chrastová, pošta",
-       "at": [
-        "15:37"
-       ]
-      },
-      {
-       "fr": "Brněnec, Moravská Chrastová, pošta",
-       "to": "Svitavy, autobusové nádraží",
-       "at": [
-        "16:55"
+       "stops": [
+        "Brněnec, Moravská Chrastová, pošta",
+        "Brněnec, Moravská Chrastová, železniční stanice",
+        "Brněnec, prodejna",
+        "Brněnec, mlýn",
+        "Březová nad Svitavou, železniční stanice",
+        "Březová nad Svitavou, stolárna",
+        "Březová nad Svitavou, náměstí",
+        "Březová nad Svitavou, Příční",
+        "Březová nad Svitavou, Dlouhá",
+        "Hradec nad Svitavou, dolní",
+        "Hradec nad Svitavou, samoobsluha",
+        "Hradec nad Svitavou, odbočka železniční zastávka",
+        "Hradec nad Svitavou, obecní úřad",
+        "Hradec nad Svitavou, čerpací stanice",
+        "Hradec nad Svitavou, odbočka ČOV",
+        "Hradec nad Svitavou, MOVOS",
+        "Svitavy, Lány škola",
+        "Svitavy, Lány u kříže",
+        "Svitavy, Lány MŠ",
+        "Svitavy, Lány samoobsluha",
+        "Svitavy, železniční stanice",
+        "Svitavy, autobusové nádraží"
        ],
-       "lines": [
-        "851"
+       "rt": 39,
+       "lay": 2,
+       "knot": "Březová nad Svitavou, železniční stanice",
+       "knot_rt": 5,
+       "knot_at": [
+        "13:26"
        ]
       }
      ],
-     "why": "Out as 850 straight, back as 851 through Pohledy; the bus changes number at both ends. One bus."
+     "why": "Every 90, 1 bus: Svitavy 12:35, 14:05, 15:35, 17:05 and 18:35 – Hradec nad Svitavou – Březová – Brněnec, 40 minutes; Brněnec 13:21, 14:51, 16:21, 17:51 and 19:21 back the same way, 39 minutes. The way out calls at the Svitavy railway station too, as the real 14:34 does."
     }
-   ],
-   "anchor": "15:30"
+   ]
   },
   "851": {
    "core": [
@@ -821,37 +1452,163 @@
     "Březová nad Svitavou, náměstí",
     "Brněnec, Moravská Chrastová, pošta"
    ],
-   "note": "On the card of 850: the same buses run both, out as one and back as the other.",
-   "sim": []
+   "note": "Svitavy – Sklené – Pohledy – Březová – Brněnec every 90 minutes. Simplified: six real buses go out and four come back, at uneven minutes; the 13:30, 15:32 and 16:32 out end at Březová and the 12:41 back starts there.",
+   "sim": [
+    {
+     "name": "851",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Svitavy, autobusové nádraží",
+       "to": "Brněnec, Moravská Chrastová, pošta",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice",
+        "Svitavy, Lány samoobsluha",
+        "Svitavy, Lány MŠ",
+        "Svitavy, Lány škola",
+        "Hradec nad Svitavou, MOVOS",
+        "Hradec nad Svitavou, odbočka ČOV",
+        "Hradec nad Svitavou, čerpací stanice",
+        "Hradec nad Svitavou, obecní úřad",
+        "Sklené, dolní",
+        "Sklené, obecní úřad",
+        "Sklené, horní",
+        "Pohledy, Na Samotě",
+        "Pohledy, bytovka",
+        "Pohledy, Horní Hynčina, horní",
+        "Pohledy, Horní Hynčina, obecní úřad",
+        "Pohledy, Horní Hynčina, hasičská zbrojnice",
+        "Pohledy, Horní Hynčina, Skřivánčí stráň",
+        "Pohledy, Horní Hynčina, dolní",
+        "Březová nad Svitavou, Sluneční údolí bytovky",
+        "Březová nad Svitavou, Sluneční údolí prodejna",
+        "Březová nad Svitavou, náměstí",
+        "Březová nad Svitavou, stolárna",
+        "Brněnec, Moravská Chrastová, pošta"
+       ],
+       "rt": 42,
+       "lay": 2,
+       "at": [
+        "12:01"
+       ],
+       "core_to": "Březová nad Svitavou, náměstí"
+      },
+      {
+       "fr": "Brněnec, Moravská Chrastová, pošta",
+       "to": "Svitavy, autobusové nádraží",
+       "stops": [
+        "Brněnec, Moravská Chrastová, pošta",
+        "Březová nad Svitavou, stolárna",
+        "Březová nad Svitavou, náměstí",
+        "Březová nad Svitavou, Sluneční údolí prodejna",
+        "Březová nad Svitavou, Sluneční údolí bytovky",
+        "Pohledy, Horní Hynčina, dolní",
+        "Pohledy, Horní Hynčina, Skřivánčí stráň",
+        "Pohledy, Horní Hynčina, hasičská zbrojnice",
+        "Pohledy, Horní Hynčina, obecní úřad",
+        "Pohledy, Horní Hynčina, horní",
+        "Pohledy, bytovka",
+        "Pohledy, Na Samotě",
+        "Sklené, horní",
+        "Sklené, obecní úřad",
+        "Sklené, dolní",
+        "Hradec nad Svitavou, obecní úřad",
+        "Hradec nad Svitavou, čerpací stanice",
+        "Hradec nad Svitavou, odbočka ČOV",
+        "Hradec nad Svitavou, MOVOS",
+        "Svitavy, Lány škola",
+        "Svitavy, Lány u kříže",
+        "Svitavy, Lány MŠ",
+        "Svitavy, Lány samoobsluha",
+        "Svitavy, autobusové nádraží"
+       ],
+       "rt": 39,
+       "lay": 2,
+       "knot": "Březová nad Svitavou, náměstí",
+       "knot_rt": 5,
+       "knot_at": [
+        "12:50"
+       ]
+      }
+     ],
+     "why": "Every 90, 1 bus: Svitavy 12:01, 13:31, 15:01, 16:31, 18:01 and 19:31 – Hradec nad Svitavou – Sklené – Pohledy – Březová – Brněnec, 42 minutes; Brněnec 12:45, 14:15, 15:45, 17:15 and 18:45 back the same way, 39 minutes."
+    }
+   ]
   },
   "852": {
    "core": [
+    "Březová nad Svitavou, náměstí",
     "Brněnec, Moravská Chrastová, pošta",
     "Študlov, točna"
    ],
-   "note": "A shuttle of one bus: Brněnec 14:45, 15:45, 18:30 and Študlov 15:00, 16:10. Every three hours at the 15:45 and the 16:10.",
+   "note": "Březová – Brněnec – Chrastavec – Študlov, the only bus of Chrastavec and Študlov, at the real minutes: four trips to Študlov and three back. The 14:40 out and the 12:45 back really run from and to Březová, the others start or end at Brněnec: there the bus leaves at the real 12:30, 15:45 and 18:30.",
    "sim": [
     {
      "name": "852",
-     "every": 180,
+     "every": 480,
      "legs": [
       {
-       "fr": "Brněnec, Moravská Chrastová, pošta",
+       "fr": "Březová nad Svitavou, náměstí",
        "to": "Študlov, točna",
-       "at": [
-        "15:45"
+       "stops": [
+        "Březová nad Svitavou, náměstí",
+        "Březová nad Svitavou, stolárna",
+        "Brněnec, Moravská Chrastová, pošta",
+        "Brněnec, Moravská Chrastová, železniční stanice",
+        "Brněnec, škola",
+        "Chrastavec, Půlpecen, vila",
+        "Chrastavec, Půlpecen",
+        "Chrastavec, dolní",
+        "Chrastavec, kostel",
+        "Chrastavec, horní",
+        "Študlov, obecní úřad",
+        "Študlov, točna"
+       ],
+       "rt": 18,
+       "lay": 2,
+       "knot": "Brněnec, Moravská Chrastová, pošta",
+       "knot_rt": 5,
+       "knot_at": [
+        "12:30",
+        "14:45",
+        "15:45",
+        "18:30"
        ]
       },
       {
        "fr": "Študlov, točna",
-       "to": "Brněnec, Moravská Chrastová, pošta",
+       "to": "Březová nad Svitavou, náměstí",
+       "stops": [
+        "Študlov, točna",
+        "Študlov, obecní úřad",
+        "Chrastavec, horní",
+        "Chrastavec, kostel",
+        "Chrastavec, dolní",
+        "Chrastavec, Půlpecen",
+        "Chrastavec, Půlpecen, vila",
+        "Brněnec, škola",
+        "Brněnec, Moravská Chrastová, železniční stanice",
+        "Brněnec, Moravská Chrastová, pošta",
+        "Březová nad Svitavou, stolárna",
+        "Březová nad Svitavou, náměstí"
+       ],
+       "rt": 17,
+       "lay": 2,
        "at": [
-        "16:10"
+        "12:45",
+        "15:00",
+        "16:10",
+        "18:45"
        ],
        "core_to": "Brněnec, Moravská Chrastová, pošta"
       }
      ],
-     "why": "Brněnec, Moravská Chrastová – Chrastavec – Študlov, 13 minutes. One real bus each way runs on to Březová, which 850 and 851 serve."
+     "why": "Every 480, 1 bus: Březová nad Svitavou 12:25, 14:40, 15:40 and 18:25 – Brněnec – Chrastavec – Študlov, 18 minutes; Študlov 12:45, 15:00, 16:10 and 18:45 back the same way, 17 minutes. No real bus leaves Študlov at 18:45.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
     }
    ]
   },
@@ -862,19 +1619,15 @@
     "Vítějeves, zdravotní středisko",
     "Bohuňov, náves"
    ],
-   "note": "Březová 13:15, 14:40, 16:20, 17:30, back from Bohuňov 12:45 and 15:50: more buses go out than come back. Both ends run twice in eight hours, at 14:40 and 17:30 out, 15:50 and 20:45 (the 12:45) back. The 16:20 goes on from Svojanov to Svitavy as 809; once a day, so it has no line of its own.",
+   "note": "Březová – Bělá – Banín – Vítějeves – Svojanov – Bohuňov every 90 minutes. Simplified: five real buses go out and three come back. The 12:03 and 16:20 out and the 12:45 and 13:56 back go straight, without Lavičné and Banín; the 13:15 and the 13:56 back turn at Vítějeves and the 16:20 ends at Svojanov.",
    "sim": [
     {
      "name": "853",
-     "every": 480,
+     "every": 90,
      "legs": [
       {
        "fr": "Březová nad Svitavou, náměstí",
        "to": "Bohuňov, náves",
-       "at": [
-        "14:40",
-        "17:30"
-       ],
        "stops": [
         "Březová nad Svitavou, náměstí",
         "Březová nad Svitavou, stolárna",
@@ -903,22 +1656,45 @@
         "Bohuňov, Podskalí",
         "Bohuňov, náves"
        ],
-       "rt": 48
+       "rt": 48,
+       "lay": 2,
+       "at": [
+        "13:17"
+       ],
+       "core_to": "Vítějeves, zdravotní středisko"
       },
       {
        "fr": "Bohuňov, náves",
        "to": "Březová nad Svitavou, náměstí",
-       "at": [
-        "15:50",
-        "20:45"
+       "stops": [
+        "Bohuňov, náves",
+        "Vítějeves, dolní zastávka",
+        "Vítějeves, zdravotní středisko",
+        "Vítějeves, horní",
+        "Bělá nad Svitavou, rozcestí",
+        "Bělá nad Svitavou, horní",
+        "Lavičné",
+        "Banín, obecní úřad",
+        "Lavičné",
+        "Bělá nad Svitavou, horní",
+        "Bělá nad Svitavou, prodejna",
+        "Bělá nad Svitavou, dolní",
+        "Bělá nad Svitavou, Amerika",
+        "Brněnec, prodejna",
+        "Brněnec, Moravská Chrastová, železniční stanice",
+        "Březová nad Svitavou, stolárna",
+        "Březová nad Svitavou, náměstí"
        ],
-       "stops_via": [
-        "Banín, obecní úřad"
-       ],
-       "rt": 33
+       "rt": 33,
+       "lay": 2,
+       "knot": "Vítějeves, zdravotní středisko",
+       "knot_rt": 6,
+       "knot_at": [
+        "12:48"
+       ]
       }
      ],
-     "why": "Březová – Bělá – Banín – Vítějeves – Svojanov – Bohuňov, by the road of the 14:40 (48 minutes); back by the road of the 15:50 (33 minutes)."
+     "why": "Every 90, 1 bus: Březová nad Svitavou 13:17, 14:47, 16:17, 17:47 and 19:17 – Brněnec – Bělá – Banín – Vítějeves – Svojanov – Bohuňov, 48 minutes; Bohuňov 12:42, 14:12, 15:42, 17:12 and 18:42 back by Vítějeves, Banín and Bělá, without Svojanov, 33 minutes."
     }
    ]
   },
@@ -928,7 +1704,7 @@
     "Koclířov, pošta",
     "Moravská Třebová, autobusové nádraží"
    ],
-   "note": "The same buses run 880 and the Borušov loop 882: a bus from Svitavy goes round the loop at Moravská Třebová and back to Svitavy, every hour of the afternoon (in :41, loop :48 to :16, out :20). Svitavy :03, Moravská Třebová :20; Svitavy has no 17:03, and the 15:05 and 15:22 are 2 minutes later.",
+   "note": "Svitavy – Koclířov – Moravská Třebová every hour, and in the wait at Moravská Třebová the same bus runs the loop of 882 through Staré Město and Borušov. Everyone gets off at the bus station, where the number changes. Two buses; two separate lines need three. The real buses leave within seven minutes of these (six from Svitavy, none at 12:03 and 17:03, seven back, five loops), only the 12:16 loop is half an hour off.",
    "sim": [
     {
      "name": "880 + 882",
@@ -937,15 +1713,56 @@
       {
        "fr": "Svitavy, autobusové nádraží",
        "to": "Moravská Třebová, autobusové nádraží",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice",
+        "Svitavy, státní statek",
+        "Svitavy, rozvodna",
+        "Koclířov, spáleniště",
+        "Koclířov, škola",
+        "Koclířov, pošta",
+        "Koclířov, Hřebeč, U Tety",
+        "Moravská Třebová, Boršov, drůbežárna",
+        "Moravská Třebová, Boršov, hájovna",
+        "Moravská Třebová, Boršov, hostinec",
+        "Moravská Třebová, Boršov, MŠ",
+        "Moravská Třebová, Boršov, dolní",
+        "Moravská Třebová, Boršov, odbočka",
+        "Moravská Třebová, Lidl",
+        "Moravská Třebová, Brněnská",
+        "Moravská Třebová, autobusové nádraží"
+       ],
+       "rt": 38,
+       "lay": 2,
        "at": [
-        3
+        "12:03"
        ]
       },
       {
        "fr": "Moravská Třebová, autobusové nádraží",
        "to": "Moravská Třebová, autobusové nádraží",
+       "stops": [
+        "Moravská Třebová, autobusové nádraží",
+        "Moravská Třebová, Lanškrounská",
+        "Moravská Třebová, železniční stanice",
+        "Moravská Třebová, Sušice",
+        "Staré Město, autobusová stanice",
+        "Staré Město, odbočka Bílá Studně",
+        "Staré Město, u Dětřichova",
+        "Dětřichov u Moravské Třebové, obchod",
+        "Dětřichov u Moravské Třebové, kaplička",
+        "Borušov, rozcestí",
+        "Borušov, náves",
+        "Borušov, točna",
+        "Borušov, náves",
+        "Borušov, rozcestí",
+        "Linhartice, odbočka střelnice",
+        "Moravská Třebová, autobusové nádraží"
+       ],
+       "rt": 28,
+       "lay": 2,
        "at": [
-        48
+        "12:48"
        ],
        "lines": [
         "882"
@@ -954,22 +1771,53 @@
       {
        "fr": "Moravská Třebová, autobusové nádraží",
        "to": "Svitavy, autobusové nádraží",
+       "stops": [
+        "Moravská Třebová, autobusové nádraží",
+        "Moravská Třebová, Brněnská",
+        "Moravská Třebová, Lidl",
+        "Moravská Třebová, Boršov, odbočka",
+        "Moravská Třebová, Boršov, dolní",
+        "Moravská Třebová, Boršov, MŠ",
+        "Moravská Třebová, Boršov, hostinec",
+        "Moravská Třebová, Boršov, hájovna",
+        "Moravská Třebová, Boršov, drůbežárna",
+        "Koclířov, Hřebeč, U Tety",
+        "Koclířov, pošta",
+        "Koclířov, škola",
+        "Koclířov, spáleniště",
+        "Svitavy, rozvodna",
+        "Svitavy, státní statek",
+        "Svitavy, železniční stanice",
+        "Svitavy, autobusové nádraží"
+       ],
+       "rt": 38,
+       "lay": 2,
        "at": [
-        20
+        "12:20"
        ]
       }
      ],
-     "why": "Svitavy – Moravská Třebová as 880, round the loop through Staré Město and Borušov as 882, back to Svitavy as 880. Two buses; two separate lines would need three."
+     "why": "Every 60, 2 buses: 880 from Svitavy :03 to Moravská Třebová, 38 minutes; 882 from there at :48 round Staré Město and Borušov, 28 minutes; 880 back to Svitavy at :20, 38 minutes. Three rows, one time each."
     }
    ]
+  },
+  "882": {
+   "core": [
+    "Moravská Třebová, autobusové nádraží",
+    "Borušov, točna"
+   ],
+   "note": "On the card of 880: the same buses run both.",
+   "sim": []
   },
   "910": {
    "core": [
     "Svitavy, autobusové nádraží",
     "Opatov, obecní úřad",
+    "Anenská Studánka, rozcestí",
+    "Luková, náměstí",
     "Lanškroun, autobusové nádraží"
    ],
-   "note": "Two roads between Opatov and Lanškroun. The fast one by Rudoltice: Svitavy 14:05, 15:05, 16:05, 18:05, Lanškroun 13:20, 14:20, 15:20. The one by Anenská Studánka, Damníkov and Luková: Svitavy 13:35 and 15:35 (the 15:35 ends at Anenská Studánka), Lanškroun 12:30, 14:30 and 16:40. Every bus by Rudoltice (Svitavy :05, Lanškroun :20, hourly) is on the Orlickoústecko sheet as 910 + 870: the 15:05, 16:05 and 18:05 run on from Lanškroun as 870. Here is the other road, by Luková.",
+   "note": "Svitavy – Opatov – Anenská Studánka – Trpík – Luková – Lanškroun every two hours: the 13:35 and 15:35 from Svitavy and the 12:30 and 14:30 from Lanškroun are real minutes. Simplified: the 15:35 really ends at Anenská Studánka, and the third bus from Lanškroun, at 16:40, goes straight to Luková, without Rudoltice and Damníkov. The fast 910 by Rudoltice is on Orlickoústecko as 910 + 870: its buses run on from Lanškroun as 870 with the passengers on board.",
    "sim": [
     {
      "name": "910 Luková",
@@ -978,29 +1826,83 @@
       {
        "fr": "Svitavy, autobusové nádraží",
        "to": "Lanškroun, autobusové nádraží",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, železniční stanice",
+        "Svitavy, STS",
+        "Svitavy, Lačnov VKUS",
+        "Svitavy, Lačnov škola",
+        "Svitavy, Lačnov náves",
+        "Svitavy, Lačnov hostinec",
+        "Opatov, rozcestí Opatovec",
+        "Opatov, u Vidláku",
+        "Opatov, obecní úřad",
+        "Opatov, samoobsluha",
+        "Opatov, rozcestí Helvíkov 3.0",
+        "Opatov, dolní konec",
+        "Anenská Studánka, rozcestí",
+        "Anenská Studánka, Domov u studánky",
+        "Damníkov, železniční zastávka Anenská Studánka",
+        "Trpík",
+        "Luková, Květná",
+        "Luková, náměstí",
+        "Luková, pomník",
+        "Luková, železniční zastávka",
+        "Lanškroun, Rehabilitace",
+        "Lanškroun, autobusové nádraží"
+       ],
+       "rt": 45,
+       "lay": 2,
        "at": [
-        "15:35"
+        "13:35"
        ],
        "core_to": "Anenská Studánka, rozcestí"
       },
       {
        "fr": "Lanškroun, autobusové nádraží",
        "to": "Svitavy, autobusové nádraží",
+       "stops": [
+        "Lanškroun, autobusové nádraží",
+        "Rudoltice, Zámeček",
+        "Rudoltice, hlavní silnice",
+        "Damníkov, u Vašíčků",
+        "Damníkov, samoobsluha",
+        "Damníkov, škola",
+        "Luková, most",
+        "Luková, náměstí",
+        "Luková, Květná",
+        "Trpík",
+        "Damníkov, železniční zastávka Anenská Studánka",
+        "Anenská Studánka, Domov u studánky",
+        "Anenská Studánka, rozcestí",
+        "Opatov, dolní konec",
+        "Opatov, rozcestí Helvíkov 3.0",
+        "Opatov, samoobsluha",
+        "Opatov, obecní úřad",
+        "Opatov, u Vidláku",
+        "Opatov, rozcestí Opatovec",
+        "Svitavy, Lačnov hostinec",
+        "Svitavy, Lačnov náves",
+        "Svitavy, Lačnov škola",
+        "Svitavy, Lačnov MŠ",
+        "Svitavy, Lačnov VKUS",
+        "Svitavy, STS",
+        "Svitavy, železniční stanice",
+        "Svitavy, autobusové nádraží"
+       ],
+       "rt": 55,
+       "lay": 2,
        "at": [
-        "14:30"
+        "12:30"
        ],
        "via": [
         "Luková, náměstí"
-       ],
-       "stops_via": [
-        "Damníkov, škola"
        ]
       }
      ],
-     "why": "By Anenská Studánka, Trpík and Luková: 45 minutes out as the 13:35, 55 minutes back as the 14:30, which also goes through Damníkov. The 16:40 is 10 minutes off."
+     "why": "Every 120, 1 bus: Svitavy :35 in odd hours – Opatov – Anenská Studánka – Trpík – Luková – Lanškroun, 45 minutes; Lanškroun :30 in even hours back by Rudoltice, Damníkov and Luková, 55 minutes."
     }
-   ],
-   "anchor": "14:30"
+   ]
   },
   "814": {
    "core": [
@@ -1009,7 +1911,7 @@
     "Holice, autobusové nádraží",
     "Pardubice, Hlavní nádraží"
    ],
-   "note": "Three pairs a day Litomyšl – Pardubice, in the afternoon 14:25 from Litomyšl and 15:53 and 17:18 from Pardubice, and short trips Vysoké Mýto – Holice (Vysoké Mýto 12:45 and 17:50, Holice 13:48 and 18:48).",
+   "note": "Litomyšl – Vysoké Mýto – Holice – Dašice – Pardubice at the real minutes: the 14:25 out and the 15:53 and 17:18 back (814). The 11:20 from Litomyšl, which passes Holice after noon, is typed too, because two buses come back. Vysoké Mýto – Holice every 160 minutes (814 Holice). Simplified: five short trips really run there, two out and three back. 036 runs between Litomyšl and Holice every hour too, with few stops.",
    "sim": [
     {
      "name": "814",
@@ -1018,30 +1920,105 @@
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Pardubice, Hlavní nádraží",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, Nedošín, Rybářství",
+        "Řídký",
+        "Cerekvice nad Loučnou, hlavní silnice",
+        "Hrušová, prodejna",
+        "Vysoké Mýto, u penzionu",
+        "Vysoké Mýto, autobusové nádraží",
+        "Zámrsk, Nová Ves",
+        "Zámrsk, Janovičky, železniční stanice",
+        "Týnišťko, hlavní silnice",
+        "Jaroslav, náves",
+        "Ostřetín, Vysoká u Holic, Dašická",
+        "Ostřetín, bytovky",
+        "Ostřetín, u Vosáhlů",
+        "Ostřetín",
+        "Holice, autobusové nádraží",
+        "Dolní Roveň, obecní úřad",
+        "Dolní Roveň, Komárov",
+        "Dašice, náměstí",
+        "Dašice, Mrazírny",
+        "Dašice, Zminný",
+        "Pardubice, k nemocnici",
+        "Pardubice, Hlaváčova",
+        "Pardubice, Hlavní nádraží"
+       ],
+       "rt": 90,
+       "lay": 2,
        "at": [
+        "11:20",
         "14:25"
        ]
       },
       {
        "fr": "Pardubice, Hlavní nádraží",
        "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Hlaváčova",
+        "Pardubice, k nemocnici",
+        "Dašice, Zminný",
+        "Dašice, Mrazírny",
+        "Dašice, náměstí",
+        "Dolní Roveň, Komárov",
+        "Dolní Roveň, obecní úřad",
+        "Holice, autobusové nádraží",
+        "Ostřetín",
+        "Ostřetín, u Vosáhlů",
+        "Ostřetín, bytovky",
+        "Ostřetín, Vysoká u Holic, Dašická",
+        "Jaroslav, náves",
+        "Týnišťko, hlavní silnice",
+        "Zámrsk, Janovičky, železniční stanice",
+        "Zámrsk, Nová Ves",
+        "Vysoké Mýto, autobusové nádraží",
+        "Vysoké Mýto, u penzionu",
+        "Hrušová, prodejna",
+        "Cerekvice nad Loučnou, hlavní silnice",
+        "Řídký",
+        "Litomyšl, Nedošín, Rybářství",
+        "Litomyšl, autobusové nádraží"
+       ],
+       "rt": 77,
+       "lay": 2,
        "at": [
+        "15:53",
         "17:18"
        ]
       }
      ],
-     "why": "Litomyšl – Pardubice, the real 14:25 and 17:18, 77 to 90 minutes. The 15:53 is off the pattern."
+     "why": "Every 480, 2 buses: Litomyšl 11:20 and 14:25 – Vysoké Mýto – Holice – Dašice – Pardubice, 90 minutes; Pardubice 15:53 and 17:18 back the same way, 77 minutes. The 11:20 from Litomyšl repeats at 19:20, when no real bus runs.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
     },
     {
      "name": "814 Holice",
-     "every": 480,
+     "every": 160,
      "legs": [
       {
        "fr": "Vysoké Mýto, autobusové nádraží",
        "to": "Holice, autobusové nádraží",
+       "stops": [
+        "Vysoké Mýto, autobusové nádraží",
+        "Zámrsk, Nová Ves",
+        "Zámrsk, Janovičky, železniční stanice",
+        "Týnišťko, hlavní silnice",
+        "Jaroslav, náves",
+        "Ostřetín, Vysoká u Holic, Dašická",
+        "Ostřetín, bytovky",
+        "Ostřetín, u Vosáhlů",
+        "Ostřetín",
+        "Holice, autobusové nádraží"
+       ],
+       "rt": 27,
+       "lay": 2,
        "at": [
-        "17:50",
-        "20:45"
+        "12:45"
        ],
        "notvia": [
         "Pardubice, Hlavní nádraží"
@@ -1050,16 +2027,29 @@
       {
        "fr": "Holice, autobusové nádraží",
        "to": "Vysoké Mýto, autobusové nádraží",
+       "stops": [
+        "Holice, autobusové nádraží",
+        "Ostřetín",
+        "Ostřetín, u Vosáhlů",
+        "Ostřetín, bytovky",
+        "Ostřetín, Vysoká u Holic, Dašická",
+        "Jaroslav, náves",
+        "Týnišťko, hlavní silnice",
+        "Zámrsk, Janovičky, železniční stanice",
+        "Zámrsk, Nová Ves",
+        "Vysoké Mýto, autobusové nádraží"
+       ],
+       "rt": 26,
+       "lay": 2,
        "at": [
-        "13:48",
-        "18:48"
+        "13:31"
        ],
        "notvia": [
         "Pardubice, Hlavní nádraží"
        ]
       }
      ],
-     "why": "Vysoké Mýto – Holice, the short trips of one bus: 17:50 and 20:45 (the 12:45) out, 13:48 and 18:48 back."
+     "why": "Every 160, 1 bus: Vysoké Mýto 12:45, 15:25 and 18:05 – Zámrsk – Ostřetín – Holice, 27 minutes; Holice 13:31, 16:11 and 18:51 back the same way, 26 minutes."
     }
    ]
   },
@@ -1067,34 +2057,87 @@
    "core": [
     "Litomyšl, autobusové nádraží",
     "Dolní Újezd, pošta",
+    "Budislav, hasičská zbrojnice",
     "Proseč, náměstí"
    ],
-   "note": "Hourly Litomyšl – Horní Újezd – Proseč: Proseč :35 (14:45 and 15:40 are 10 and 5 minutes late), Litomyšl about :50 (15:50 and 18:50; 13:45, 15:00, 16:55 and 17:40 are up to 10 minutes off; the 18:50 goes by Desná). Buses that go by Desná instead, short or on to Poříčí and Budislav, are the second line; it also takes the road by Jiříkov and Václavky, which has no other service.",
+   "note": "Litomyšl – Dolní Újezd – Proseč on two roads, each every two hours: by Horní Újezd (816, Litomyšl :00) and by Desná (816 Desná, Litomyšl :50). Litomyšl – Desná – Budislav every two hours too (816 Budislav). From Proseč both lines come back by Horní Újezd, 816 also past Jiříkov and Václavky, which have no other bus. Simplified: twelve real buses leave Litomyšl and 11 come back, all but two within 15 minutes of these; the short ones really turn at Desná, Poříčí or Budislav.",
    "sim": [
     {
      "name": "816",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Proseč, náměstí",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Osík, drůbežárna",
+        "Osík, u mostu",
+        "Osík, cihelna",
+        "Osík, pošta",
+        "Osík, inseminační stanice",
+        "Dolní Újezd, lihovar",
+        "Dolní Újezd, pošta",
+        "Dolní Újezd, most",
+        "Horní Újezd, Víska",
+        "Horní Újezd, kulturní dům",
+        "Horní Újezd, Cikov",
+        "Desná, Podháj",
+        "Poříčí u Litomyšle, Mladočov",
+        "Poříčí u Litomyšle",
+        "Budislav, hasičská zbrojnice",
+        "Budislav, pošta",
+        "Budislav, Borek",
+        "Proseč, Posekanec",
+        "Proseč, Borka",
+        "Proseč, náměstí"
+       ],
+       "rt": 35,
+       "lay": 2,
        "at": [
-        50
+        "12:00"
        ],
-       "stops_via": [
-        "Horní Újezd, kulturní dům"
-       ],
-       "rt": 35
+       "notvia": [
+        "Desná, obecní úřad"
+       ]
       },
       {
        "fr": "Proseč, náměstí",
        "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Proseč, náměstí",
+        "Proseč, Borka",
+        "Proseč, Posekanec",
+        "Budislav, Borek",
+        "Budislav, pošta",
+        "Budislav, hasičská zbrojnice",
+        "Poříčí u Litomyšle",
+        "Poříčí u Litomyšle, Mladočov",
+        "Desná, Podháj",
+        "Horní Újezd, Cikov",
+        "Horní Újezd, kulturní dům",
+        "Horní Újezd, Víska",
+        "Dolní Újezd, most",
+        "Dolní Újezd, pošta",
+        "Dolní Újezd, Jiříkov",
+        "Dolní Újezd, Václavky",
+        "Dolní Újezd, Jiříkov",
+        "Dolní Újezd, lihovar",
+        "Osík, inseminační stanice",
+        "Osík, pošta",
+        "Osík, cihelna",
+        "Osík, u mostu",
+        "Osík, drůbežárna",
+        "Litomyšl, autobusové nádraží"
+       ],
+       "rt": 46,
+       "lay": 2,
        "at": [
-        35
+        "12:38"
        ]
       }
      ],
-     "why": "Litomyšl – Horní Újezd – Poříčí – Budislav – Proseč, 35 to 37 minutes."
+     "why": "Every 120, 1 bus: Litomyšl :00 in even hours – Dolní Újezd – Horní Újezd – Budislav – Proseč, 35 minutes; Proseč :38 in even hours back by Horní Újezd, Jiříkov and Václavky, 46 minutes."
     },
     {
      "name": "816 Desná",
@@ -1102,36 +2145,134 @@
      "legs": [
       {
        "fr": "Litomyšl, autobusové nádraží",
-       "to": "Poříčí u Litomyšle",
-       "at": [
-        "15:23"
-       ],
-       "core_to": "Desná, obecní úřad",
-       "stops_via": [
+       "to": "Proseč, náměstí",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Osík, drůbežárna",
+        "Osík, u mostu",
+        "Osík, cihelna",
+        "Osík, pošta",
+        "Osík, inseminační stanice",
+        "Dolní Újezd, lihovar",
+        "Dolní Újezd, pošta",
+        "Dolní Újezd, u Koruny",
+        "Desná, u Zavoralů",
         "Desná, obecní úřad",
-        "Dolní Újezd, u Koruny"
+        "Desná, Podháj",
+        "Poříčí u Litomyšle, Mladočov",
+        "Poříčí u Litomyšle",
+        "Budislav, hasičská zbrojnice",
+        "Budislav, pošta",
+        "Budislav, Borek",
+        "Proseč, Posekanec",
+        "Proseč, Borka",
+        "Proseč, náměstí"
        ],
-       "rt": 22
+       "rt": 34,
+       "lay": 2,
+       "at": [
+        "12:50"
+       ],
+       "via": [
+        "Desná, obecní úřad"
+       ]
       },
       {
-       "fr": "Poříčí u Litomyšle",
+       "fr": "Proseč, náměstí",
        "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Proseč, náměstí",
+        "Proseč, Borka",
+        "Proseč, Posekanec",
+        "Budislav, Borek",
+        "Budislav, pošta",
+        "Budislav, hasičská zbrojnice",
+        "Poříčí u Litomyšle",
+        "Poříčí u Litomyšle, Mladočov",
+        "Desná, Podháj",
+        "Horní Újezd, Cikov",
+        "Horní Újezd, kulturní dům",
+        "Horní Újezd, Víska",
+        "Dolní Újezd, most",
+        "Dolní Újezd, pošta",
+        "Dolní Újezd, lihovar",
+        "Osík, inseminační stanice",
+        "Osík, pošta",
+        "Osík, cihelna",
+        "Osík, u mostu",
+        "Osík, drůbežárna",
+        "Litomyšl, autobusové nádraží"
+       ],
+       "rt": 38,
+       "lay": 2,
        "at": [
-        "15:53"
-       ],
-       "notvia": [
-        "Budislav, hasičská zbrojnice"
-       ],
-       "stops_via": [
-        "Dolní Újezd, Václavky"
+        "13:35"
        ]
       }
      ],
-     "why": "Litomyšl – Desná – Poříčí u Litomyšle as the 15:23, back by Horní Újezd and Václavky as the 15:53.",
-     "window": [
-      "14:30",
-      "16:30"
-     ]
+     "why": "Every 120, 1 bus: Litomyšl :50 in even hours – Dolní Újezd – Desná – Budislav – Proseč, 34 minutes; Proseč :35 in odd hours back by Horní Újezd, 38 minutes."
+    },
+    {
+     "name": "816 Budislav",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Litomyšl, autobusové nádraží",
+       "to": "Budislav, hasičská zbrojnice",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Osík, drůbežárna",
+        "Osík, u mostu",
+        "Osík, cihelna",
+        "Osík, pošta",
+        "Osík, inseminační stanice",
+        "Dolní Újezd, lihovar",
+        "Dolní Újezd, pošta",
+        "Dolní Újezd, u Koruny",
+        "Desná, u Zavoralů",
+        "Desná, obecní úřad",
+        "Desná, Podháj",
+        "Poříčí u Litomyšle, Mladočov",
+        "Poříčí u Litomyšle",
+        "Budislav, hasičská zbrojnice"
+       ],
+       "rt": 25,
+       "lay": 2,
+       "at": [
+        "13:23"
+       ],
+       "core_to": "Desná, obecní úřad"
+      },
+      {
+       "fr": "Budislav, hasičská zbrojnice",
+       "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Budislav, hasičská zbrojnice",
+        "Poříčí u Litomyšle",
+        "Poříčí u Litomyšle, Mladočov",
+        "Desná, Podháj",
+        "Desná, obecní úřad",
+        "Desná, u Zavoralů",
+        "Dolní Újezd, u Koruny",
+        "Dolní Újezd, pošta",
+        "Dolní Újezd, lihovar",
+        "Osík, inseminační stanice",
+        "Osík, pošta",
+        "Osík, cihelna",
+        "Osík, u mostu",
+        "Osík, drůbežárna",
+        "Litomyšl, autobusové nádraží"
+       ],
+       "rt": 23,
+       "lay": 2,
+       "knot": "Desná, obecní úřad",
+       "knot_rt": 4,
+       "knot_at": [
+        "12:33"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Litomyšl :23 in odd hours – Dolní Újezd – Desná – Poříčí – Budislav, 25 minutes; Budislav :29 in even hours back the same way, 23 minutes."
     }
    ]
   },
@@ -1141,7 +2282,7 @@
     "České Heřmanice, náměstí",
     "Choceň, železniční stanice"
    ],
-   "note": "Hourly: Litomyšl :55, Choceň :36. The 18:22 from Litomyšl and the 17:43 from Choceň are off the pattern.",
+   "note": "Litomyšl – České Heřmanice – Choceň every hour. Really six buses go to Choceň and eight come back, all but the 18:22 from Litomyšl within nine minutes of these; one runs on to Choceň, kino and two start there.",
    "sim": [
     {
      "name": "818",
@@ -1150,19 +2291,61 @@
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Choceň, železniční stanice",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, Havlíčkova",
+        "Litomyšl, Nedošín, Rybářství",
+        "Litomyšl, Nedošín, hlavní silnice",
+        "Sedliště",
+        "Bohuňovice, točna",
+        "Bohuňovice, odbočka Cerekvice",
+        "České Heřmanice, Netřeby",
+        "České Heřmanice, náměstí",
+        "České Heřmanice, Chotěšiny",
+        "Vračovice-Orlov",
+        "Vračovice-Orlov, u Morávků",
+        "Zálší, požární zbrojnice",
+        "Zálší, škola",
+        "Kosořín, obec",
+        "Kosořín, drůbežárna",
+        "Choceň, železniční stanice"
+       ],
+       "rt": 34,
+       "lay": 2,
        "at": [
-        55
+        "12:55"
        ]
       },
       {
        "fr": "Choceň, železniční stanice",
        "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Choceň, železniční stanice",
+        "Kosořín, drůbežárna",
+        "Kosořín, obec",
+        "Zálší, škola",
+        "Zálší, požární zbrojnice",
+        "Vračovice-Orlov, u Morávků",
+        "Vračovice-Orlov",
+        "České Heřmanice, Chotěšiny",
+        "České Heřmanice, náměstí",
+        "České Heřmanice, Netřeby",
+        "Bohuňovice, odbočka Cerekvice",
+        "Bohuňovice, točna",
+        "Sedliště",
+        "Litomyšl, Nedošín, hlavní silnice",
+        "Litomyšl, Nedošín, Rybářství",
+        "Litomyšl, Havlíčkova",
+        "Litomyšl, autobusové nádraží"
+       ],
+       "rt": 34,
+       "lay": 2,
        "at": [
-        36
+        "12:36"
        ]
       }
      ],
-     "why": "Litomyšl – České Heřmanice – Choceň, železniční stanice, 34 minutes. Two afternoon trips start or end at Choceň, kino."
+     "why": "Every 60, 2 buses: Litomyšl :55 – České Heřmanice – Choceň, 34 minutes; Choceň :36 back the same way, 34 minutes."
     }
    ]
   },
@@ -1172,7 +2355,7 @@
     "Morašice, obecní úřad",
     "Nové Hrady, náměstí"
    ],
-   "note": "Hourly from Litomyšl in the afternoon, :25 in even and :20 in odd hours, by two buses. One comes back from Nové Hrady by the short road through Makov, Haberka (17:20; the 15:25 is 5 minutes off), the other by all the villages (16:32). Each bus is its own Simutrans line. The 14:10 from Nové Hrady is off the pattern.",
+   "note": "Litomyšl – Morašice – Nové Hrady every hour, by two buses that take turns: 819 goes out by Újezdec and Suchá Lhota, 819 Haberka comes back by the short road through Makov, Haberka. Simplified: six real buses go out and five come back.",
    "sim": [
     {
      "name": "819",
@@ -1181,26 +2364,74 @@
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Nové Hrady, náměstí",
-       "at": [
-        "17:20"
-       ],
-       "stops_via": [
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, Havlíčkova",
+        "Litomyšl, Husova čtvrť",
+        "Morašice, Říkovice, Višňáry",
+        "Morašice, Říkovice, rozcestí",
+        "Morašice, Lažany, náves",
+        "Morašice, obecní úřad",
         "Újezdec",
-        "Suchá Lhota"
+        "Morašice, obecní úřad",
+        "Újezdec, U tří kocourů",
+        "Makov",
+        "Vidlatá Seč, ZD",
+        "Vidlatá Seč, náves",
+        "Chotěnov, obecní úřad",
+        "Chotěnov, Olšany",
+        "Jarošov, u bytovky",
+        "Jarošov, rozcestí",
+        "Nová Ves u Jarošova",
+        "Chotovice, Charita",
+        "Příluka, hasičská zbrojnice",
+        "Suchá Lhota",
+        "Příluka, hasičská zbrojnice",
+        "Příluka, Přílucký dům",
+        "Nové Hrady, Na Šárovci",
+        "Nové Hrady, náměstí"
+       ],
+       "rt": 67,
+       "lay": 2,
+       "at": [
+        "13:20"
        ]
       },
       {
        "fr": "Nové Hrady, náměstí",
        "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Nové Hrady, náměstí",
+        "Chotovice, rozcestí",
+        "Chotovice, Charita",
+        "Nová Ves u Jarošova",
+        "Jarošov, rozcestí",
+        "Jarošov, u bytovky",
+        "Chotěnov, Olšany",
+        "Chotěnov, obecní úřad",
+        "Vidlatá Seč, náves",
+        "Vidlatá Seč, ZD",
+        "Makov",
+        "Újezdec, U tří kocourů",
+        "Morašice, obecní úřad",
+        "Morašice, Lažany, náves",
+        "Morašice, Říkovice, rozcestí",
+        "Morašice, Říkovice, Višňáry",
+        "Litomyšl, Husova čtvrť",
+        "Litomyšl, Havlíčkova",
+        "Litomyšl, autobusové nádraží"
+       ],
+       "rt": 44,
+       "lay": 2,
        "at": [
-        "16:32"
+        "12:32"
        ],
        "notvia": [
         "Makov, Haberka"
        ]
       }
      ],
-     "why": "Litomyšl 15:20 and 17:20 through Újezdec and Suchá Lhota (67 minutes), Nové Hrady 16:32 through Vidlatá Seč (44 minutes)."
+     "why": "Every 120, 1 bus: Litomyšl :20 in odd hours – Morašice – Újezdec – Vidlatá Seč – Jarošov – Suchá Lhota – Nové Hrady, 67 minutes; Nové Hrady :32 in even hours back by all the villages, without Újezdec and Suchá Lhota, 44 minutes."
     },
     {
      "name": "819 Haberka",
@@ -1209,19 +2440,38 @@
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Nové Hrady, náměstí",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, Havlíčkova",
+        "Litomyšl, Husova čtvrť",
+        "Morašice, Říkovice, Višňáry",
+        "Morašice, Říkovice, rozcestí",
+        "Morašice, Lažany, náves",
+        "Morašice, obecní úřad",
+        "Újezdec, U tří kocourů",
+        "Makov",
+        "Vidlatá Seč, ZD",
+        "Vidlatá Seč, náves",
+        "Chotěnov, obecní úřad",
+        "Chotěnov, Olšany",
+        "Jarošov, u bytovky",
+        "Jarošov, rozcestí",
+        "Nová Ves u Jarošova",
+        "Chotovice, Charita",
+        "Příluka, hasičská zbrojnice",
+        "Příluka, Přílucký dům",
+        "Nové Hrady, Na Šárovci",
+        "Nové Hrady, náměstí"
+       ],
+       "rt": 49,
+       "lay": 2,
        "at": [
-        "16:25"
+        "12:25"
        ]
       },
       {
        "fr": "Nové Hrady, náměstí",
        "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        "17:20"
-       ],
-       "via": [
-        "Makov, Haberka"
-       ],
        "stops": [
         "Nové Hrady, náměstí",
         "Nové Hrady, Na Šárovci",
@@ -1239,10 +2489,17 @@
         "Litomyšl, základní školy",
         "Litomyšl, autobusové nádraží"
        ],
-       "rt": 28
+       "rt": 28,
+       "lay": 2,
+       "at": [
+        "13:20"
+       ],
+       "via": [
+        "Makov, Haberka"
+       ]
       }
      ],
-     "why": "Litomyšl 14:25 and 16:25 through Vidlatá Seč (48 minutes), Nové Hrady 17:20 by the short road through Chotovice, Pod Křížkem and Makov, Haberka (28 minutes), past the Litomyšl primary schools as the 15:25."
+     "why": "Every 120, 1 bus: Litomyšl :25 in even hours – Morašice – Vidlatá Seč – Jarošov – Nové Hrady, 49 minutes; Nové Hrady :20 in odd hours back by the short road through Makov, Haberka, 28 minutes."
     }
    ]
   },
@@ -1252,56 +2509,133 @@
     "Sloupnice, autobusová stanice",
     "Ústí nad Orlicí, autobusové nádraží"
    ],
-   "note": "Hourly Litomyšl – Sloupnice – Ústí nad Orlicí: Ústí nad Orlicí :28 (3 minutes later from 16:31), Litomyšl :41 (within 4 minutes). Every two hours a short bus goes to Vlčkov through Němčice.",
+   "note": "Litomyšl – Sloupnice – Ústí nad Orlicí every hour, about 4 minutes before the real buses from Litomyšl and 3 minutes after most of them from Ústí nad Orlicí: so two buses are enough, on the real minutes it would be three. Seven real buses each way, the 17:25 from Ústí nad Orlicí only to Sloupnice; some miss the hospital and the shopping zone there. 901 Vlčkov is the only bus of Vlčkov and runs its two trips at their real minutes. The line runs on a detour timetable until 31 May 2027, without Nedošín and Kornice on the way out of Litomyšl.",
    "sim": [
     {
      "name": "901",
      "every": 60,
      "legs": [
       {
-       "fr": "Ústí nad Orlicí, autobusové nádraží",
-       "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        28
-       ],
-       "core_to": "Sloupnice, autobusová stanice",
-       "rt": 52
-      },
-      {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Ústí nad Orlicí, autobusové nádraží",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, Havlíčkova",
+        "Sloupnice, odbočka Vlčkov",
+        "Sloupnice, transformátor",
+        "Sloupnice, obecní úřad",
+        "Sloupnice, u kina",
+        "Sloupnice, škola",
+        "Sloupnice, autobusová stanice",
+        "Sloupnice, škola",
+        "Sloupnice, u kina",
+        "Sloupnice, obecní úřad",
+        "Sloupnice, transformátor",
+        "Sloupnice, Vesnička",
+        "Řetová, Na Mandlu",
+        "Řetová, kampelička",
+        "Řetová, dolní",
+        "Řetůvka, křižovatka",
+        "Ústí nad Orlicí, Andrlův Chlum",
+        "Ústí nad Orlicí, Lázeňská",
+        "Ústí nad Orlicí, železniční zastávka město",
+        "Ústí nad Orlicí, nemocnice",
+        "Ústí nad Orlicí, Letohradská",
+        "Ústí nad Orlicí, nákupní zóna",
+        "Ústí nad Orlicí, autobusové nádraží"
+       ],
+       "rt": 53,
+       "lay": 2,
        "at": [
-        41
+        "12:36"
+       ]
+      },
+      {
+       "fr": "Ústí nad Orlicí, autobusové nádraží",
+       "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Ústí nad Orlicí, autobusové nádraží",
+        "Ústí nad Orlicí, nákupní zóna",
+        "Ústí nad Orlicí, Tvardkova",
+        "Ústí nad Orlicí, nemocnice",
+        "Ústí nad Orlicí, železniční zastávka město",
+        "Ústí nad Orlicí, Lázeňská",
+        "Ústí nad Orlicí, Andrlův Chlum",
+        "Řetůvka, křižovatka",
+        "Řetová, dolní",
+        "Řetová, kampelička",
+        "Řetová, Na Mandlu",
+        "Sloupnice, Vesnička",
+        "Sloupnice, transformátor",
+        "Sloupnice, obecní úřad",
+        "Sloupnice, u kina",
+        "Sloupnice, škola",
+        "Sloupnice, autobusová stanice",
+        "Sloupnice, škola",
+        "Sloupnice, u kina",
+        "Sloupnice, obecní úřad",
+        "Sloupnice, transformátor",
+        "Sloupnice, odbočka Vlčkov",
+        "Litomyšl, Havlíčkova",
+        "Litomyšl, autobusové nádraží"
        ],
-       "stops_via": [
-        "Ústí nad Orlicí, Letohradská"
+       "rt": 51,
+       "lay": 2,
+       "at": [
+        "12:31"
        ],
-       "rt": 53
+       "core_to": "Sloupnice, autobusová stanice"
       }
      ],
-     "why": "52 minutes to Litomyšl and 53 back, by the Ústí nad Orlicí hospital and shopping zone as the 13:41 and 14:38; later buses skip them."
+     "why": "Every 60, 2 buses: Litomyšl :36 – Sloupnice – Řetová – Ústí nad Orlicí, 53 minutes; Ústí nad Orlicí :31 back the same way, 51 minutes."
     },
     {
      "name": "901 Vlčkov",
-     "every": 120,
+     "every": 480,
      "legs": [
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Vlčkov",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, zámek",
+        "Litomyšl, Záhradí, socha svatého Prokopa",
+        "Němčice, škola",
+        "Němčice, dolní odbočka",
+        "Sloupnice, odbočka Vlčkov",
+        "Vlčkov"
+       ],
+       "rt": 15,
+       "lay": 2,
        "at": [
+        "13:45",
         "15:45"
        ]
       },
       {
        "fr": "Vlčkov",
        "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        "16:00"
+       "stops": [
+        "Vlčkov",
+        "Němčice, dolní odbočka",
+        "Němčice, škola",
+        "Litomyšl, Záhradí, socha svatého Prokopa",
+        "Litomyšl, zámek",
+        "Litomyšl, autobusové nádraží"
        ],
-       "lay": 0
+       "rt": 15,
+       "lay": 0,
+       "at": [
+        "14:00",
+        "16:00"
+       ]
       }
      ],
-     "why": "Litomyšl – Němčice – Vlčkov, 15 minutes; the bus turns at Vlčkov in the same minute, as in the timetable."
+     "why": "Every 480, 1 bus: Litomyšl 13:45 and 15:45 – Litomyšl, Záhradí – Němčice – Vlčkov, 15 minutes; Vlčkov 14:00 and 16:00 back the same way, 15 minutes. The bus turns at Vlčkov in the same minute, as the real one does.",
+     "window": [
+      "13:00",
+      "17:00"
+     ]
     }
    ]
   },
@@ -1311,7 +2645,7 @@
     "Cerekvice nad Loučnou, hostinec",
     "Litomyšl, autobusové nádraží"
    ],
-   "note": "Two roads between Cerekvice and Litomyšl. Straight by Řídký: Litomyšl 13:48, 16:18, 18:23, Vysoké Mýto 17:18. Through Nová Sídla and Morašice: Vysoké Mýto 14:35, 15:55, 17:50, Litomyšl 13:19, 15:10, 17:25. Each is its own Simutrans line. The real trips have no repeating minute, so several are off the pattern.",
+   "note": "Vysoké Mýto – Cerekvice – Litomyšl on two roads, each every two hours: straight by Řídký (921) and by Horky, Nová Sídla and Morašice (921 Nová Sídla). Simplified: seven real buses go to Litomyšl, five of them by Nová Sídla, and eight come back, four on each road. A fifth trip to Litomyšl by Nová Sídla would need a second bus.",
    "sim": [
     {
      "name": "921",
@@ -1320,8 +2654,26 @@
       {
        "fr": "Vysoké Mýto, autobusové nádraží",
        "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Vysoké Mýto, autobusové nádraží",
+        "Vysoké Mýto, u penzionu",
+        "Vysoké Mýto, ČSAD",
+        "Vysoké Mýto, Voštice",
+        "Hrušová, prodejna",
+        "Hrušová, pekárna",
+        "Cerekvice nad Loučnou, škola vchod",
+        "Cerekvice nad Loučnou, hostinec",
+        "Řídký",
+        "Tržek, rozcestí",
+        "Litomyšl, Nedošín, hlavní silnice",
+        "Litomyšl, Nedošín, Rybářství",
+        "Litomyšl, Havlíčkova",
+        "Litomyšl, autobusové nádraží"
+       ],
+       "rt": 28,
+       "lay": 2,
        "at": [
-        "17:18"
+        "13:18"
        ],
        "via": [
         "Řídký"
@@ -1330,30 +2682,41 @@
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Vysoké Mýto, autobusové nádraží",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, Havlíčkova",
+        "Litomyšl, Nedošín, Rybářství",
+        "Litomyšl, Nedošín, hlavní silnice",
+        "Tržek, rozcestí",
+        "Řídký",
+        "Cerekvice nad Loučnou, hostinec",
+        "Cerekvice nad Loučnou, škola vchod",
+        "Hrušová, pekárna",
+        "Hrušová, prodejna",
+        "Vysoké Mýto, Voštice",
+        "Vysoké Mýto, ČSAD",
+        "Vysoké Mýto, u penzionu",
+        "Vysoké Mýto, autobusové nádraží"
+       ],
+       "rt": 32,
+       "lay": 2,
        "at": [
-        "16:18"
+        "12:18"
        ],
        "via": [
         "Řídký"
        ]
       }
      ],
-     "why": "By Řídký, about 30 minutes."
+     "why": "Every 120, 1 bus: Vysoké Mýto :18 in odd hours – Cerekvice – Řídký – Litomyšl, 28 minutes; Litomyšl :18 in even hours back the same way, 32 minutes."
     },
     {
      "name": "921 Nová Sídla",
-     "every": 480,
+     "every": 120,
      "legs": [
       {
        "fr": "Vysoké Mýto, autobusové nádraží",
        "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        "15:55",
-        "19:05"
-       ],
-       "via": [
-        "Nová Sídla"
-       ],
        "stops": [
         "Vysoké Mýto, autobusové nádraží",
         "Vysoké Mýto, u penzionu",
@@ -1367,6 +2730,8 @@
         "Cerekvice nad Loučnou, hostinec",
         "Nová Sídla",
         "Nová Sídla, Sedlišťka",
+        "Morašice, škola",
+        "Nová Sídla, Sedlišťka",
         "Tržek, hostinec",
         "Tržek, rozcestí",
         "Litomyšl, Nedošín, hlavní silnice",
@@ -1374,18 +2739,18 @@
         "Litomyšl, Havlíčkova",
         "Litomyšl, autobusové nádraží"
        ],
-       "rt": 45
+       "rt": 51,
+       "lay": 2,
+       "at": [
+        "12:32"
+       ],
+       "via": [
+        "Nová Sídla"
+       ]
       },
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Vysoké Mýto, autobusové nádraží",
-       "at": [
-        "15:10",
-        "17:25"
-       ],
-       "via": [
-        "Nová Sídla"
-       ],
        "stops": [
         "Litomyšl, autobusové nádraží",
         "Litomyšl, Havlíčkova",
@@ -1406,10 +2771,17 @@
         "Vysoké Mýto, u penzionu",
         "Vysoké Mýto, autobusové nádraží"
        ],
-       "rt": 41
+       "rt": 41,
+       "lay": 2,
+       "at": [
+        "13:25"
+       ],
+       "via": [
+        "Nová Sídla"
+       ]
       }
      ],
-     "why": "From Vysoké Mýto at 15:55 and 19:05 by Horky and Nová Sídla (45 minutes), from Litomyšl at 15:10 and 17:25 by Morašice and Nová Sídla (41 minutes); four real trips of one bus. The 14:35 and 17:50 from Vysoké Mýto are off the pattern."
+     "why": "Every 120, 1 bus: Vysoké Mýto :32 in even hours – Cerekvice – Horky – Nová Sídla – Morašice, škola – Litomyšl, 51 minutes; Litomyšl :25 in odd hours back by Morašice, škola and Nová Sídla, without Horky, 41 minutes."
     }
    ]
   },
@@ -1417,183 +2789,62 @@
    "core": [
     "Polička, autobusová stanice",
     "Sebranice, obecní úřad",
-    "Poříčí u Litomyšle",
+    "Dolní Újezd, pošta",
     "Litomyšl, autobusové nádraží"
    ],
-   "note": "The same buses run 824 and 827: a bus that comes to Litomyšl as 824 (13:40, 15:40, 17:25) goes back as 827 (13:45, 15:45, 17:45), and one that comes as 827 goes back as 824. So 824 from Polička is here with 827 back, and 824 from Litomyšl is on the card of 827. Polička 12:50, 14:50, 16:45, 18:55; the 16:45 goes by Horní Újezd, Krásnoves.",
+   "note": "Polička – Sebranice – Lubná – Desná – Dolní Újezd – Litomyšl every two hours, back by Horní Újezd, and one trip each way at its real minutes by Horní Újezd, Krásnoves, a stop with no other bus (824 Krásnoves). Simplified: four real buses leave Polička, three by Desná, within five minutes of these, and the 16:45 by Krásnoves; three come back, at 12:50, 14:50 and 17:30, the first by Desná.",
    "sim": [
     {
-     "name": "824 + 827",
-     "every": 240,
-     "legs": [
-      {
-       "fr": "Polička, autobusová stanice",
-       "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        "14:50"
-       ],
-       "notvia": [
-        "Horní Újezd, Krásnoves"
-       ]
-      },
-      {
-       "fr": "Litomyšl, autobusové nádraží",
-       "to": "Polička, autobusová stanice",
-       "at": [
-        "15:45"
-       ],
-       "lines": [
-        "827"
-       ],
-       "stops": [
-        "Litomyšl, autobusové nádraží",
-        "Litomyšl, nemocnice",
-        "Litomyšl, Nová Ves u Litomyšle",
-        "Litomyšl, Pohodlí, autoservis",
-        "Dolní Újezd, odbočka",
-        "Sebranice, obecní úřad",
-        "Lubná, most",
-        "Lubná, obecní úřad",
-        "Lubná, Skalka",
-        "Lubná, lípa",
-        "Široký Důl, kulturní dům",
-        "Široký Důl, Flídr",
-        "Polička, odbočka masokombinát",
-        "Polička, Starohradská",
-        "Polička, u divadla",
-        "Polička, most",
-        "Polička, autobusová stanice"
-       ],
-       "rt": 35
-      },
-      {
-       "fr": "Polička, autobusová stanice",
-       "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        "16:45"
-       ],
-       "via": [
-        "Horní Újezd, Krásnoves"
-       ]
-      },
-      {
-       "fr": "Litomyšl, autobusové nádraží",
-       "to": "Polička, autobusová stanice",
-       "at": [
-        "17:45"
-       ],
-       "lines": [
-        "827"
-       ],
-       "stops": [
-        "Litomyšl, autobusové nádraží",
-        "Litomyšl, nemocnice",
-        "Litomyšl, Nová Ves u Litomyšle",
-        "Litomyšl, Pohodlí, autoservis",
-        "Litomyšl, Pohodlí, průmyslová zóna",
-        "Litomyšl, Pohodlí, Bohemiatex",
-        "Dolní Újezd, odbočka",
-        "Sebranice, obecní úřad",
-        "Lubná, most",
-        "Lubná, obecní úřad",
-        "Lubná, Skalka",
-        "Lubná, lípa",
-        "Široký Důl, kulturní dům",
-        "Široký Důl, Flídr",
-        "Polička, odbočka masokombinát",
-        "Polička, Starohradská",
-        "Polička, u divadla",
-        "Polička, most",
-        "Polička, autobusová stanice"
-       ],
-       "rt": 40
-      }
-     ],
-     "why": "Out as 824, back as 827; the bus changes number at Litomyšl and at Polička. Both ends are twice in its schedule: from Polička at 14:50 through Lubná, Poříčí and Desná, at 16:45 through Krásnoves; from Litomyšl at 15:45 and 17:45 by Flídr. One bus."
-    }
-   ]
-  },
-  "825": {
-   "core": [
-    "Polička, autobusová stanice",
-    "Litomyšl, autobusové nádraží"
-   ],
-   "note": "Fast bus Polička – Litomyšl, hourly in the early afternoon: Polička 12:35, 13:35, 14:35, 15:35 and Litomyšl 14:03, 15:03, 16:10. The 13:55 is off the pattern.",
-   "sim": [
-    {
-     "name": "825",
-     "every": 60,
-     "legs": [
-      {
-       "fr": "Polička, autobusová stanice",
-       "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        35
-       ]
-      },
-      {
-       "fr": "Litomyšl, autobusové nádraží",
-       "to": "Polička, autobusová stanice",
-       "at": [
-        3
-       ]
-      }
-     ],
-     "why": "Polička – Litomyšl along the main road, 21 minutes, one bus."
-    }
-   ]
-  },
-  "827": {
-   "core": [
-    "Polička, autobusová stanice",
-    "Sebranice, obecní úřad",
-    "Litomyšl, autobusové nádraží"
-   ],
-   "note": "Polička 13:25, 14:05, 15:45, 16:35, 17:40 and Litomyšl about hourly at :45. Between Polička and Široký Důl most buses go by Flídr, some by Střítež. The buses also run 824: 827 from Litomyšl by Flídr (13:45, 15:45, 17:45) is the way back of the line on the card of 824. The 14:15 and 16:55 from Litomyšl and the trip Polička – Široký Důl and back (14:55) are off the pattern.",
-   "sim": [
-    {
-     "name": "827 + 824",
+     "name": "824",
      "every": 120,
      "legs": [
       {
        "fr": "Polička, autobusová stanice",
        "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        "15:45"
-       ],
-       "notvia": [
-        "Polička, Střítež"
-       ],
        "stops": [
         "Polička, autobusová stanice",
-        "Polička, most",
-        "Polička, u divadla",
-        "Polička, Starohradská",
-        "Polička, odbočka masokombinát",
-        "Široký Důl, Flídr",
-        "Široký Důl, kulturní dům",
-        "Lubná, lípa",
-        "Lubná, Skalka",
-        "Lubná, obecní úřad",
-        "Lubná, most",
+        "Polička, Lezník, Haná",
+        "Polička, Lezník, škola",
+        "Polička, Lezník, dolní",
+        "Sebranice, Pohora, horní",
+        "Sebranice, Pohora, ZD",
+        "Sebranice, Třemošná",
         "Sebranice, obecní úřad",
-        "Dolní Újezd, odbočka",
-        "Litomyšl, Pohodlí, autoservis",
-        "Litomyšl, Nová Ves u Litomyšle",
-        "Litomyšl, nemocnice",
+        "Lubná, most",
+        "Lubná, obecní úřad",
+        "Lubná, Skalka",
+        "Lubná, lípa",
+        "Lubná, horní",
+        "Lubná, hájovna",
+        "Poříčí u Litomyšle, Zrnětín, rozcestí",
+        "Poříčí u Litomyšle, Zrnětín, kaple",
+        "Poříčí u Litomyšle",
+        "Poříčí u Litomyšle, Mladočov",
+        "Desná, Podháj",
+        "Desná, obecní úřad",
+        "Desná, u Zavoralů",
+        "Dolní Újezd, u Koruny",
+        "Dolní Újezd, pošta",
+        "Dolní Újezd, lihovar",
+        "Osík, inseminační stanice",
+        "Osík, pošta",
+        "Osík, cihelna",
+        "Osík, u mostu",
+        "Osík, drůbežárna",
         "Litomyšl, autobusové nádraží"
        ],
-       "rt": 37
+       "rt": 50,
+       "lay": 2,
+       "at": [
+        "12:50"
+       ],
+       "notvia": [
+        "Horní Újezd, Krásnoves"
+       ]
       },
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Polička, autobusová stanice",
-       "at": [
-        "14:50"
-       ],
-       "lines": [
-        "824"
-       ],
        "stops": [
         "Litomyšl, autobusové nádraží",
         "Osík, drůbežárna",
@@ -1628,31 +2879,188 @@
         "Polička, Lezník, Haná",
         "Polička, autobusová stanice"
        ],
-       "rt": 53
+       "rt": 53,
+       "lay": 2,
+       "at": [
+        "13:45"
+       ]
       }
      ],
-     "why": "Out as 827 by Flídr (Polička 15:45), back as 824 through Desná, Horní Újezd and Lubná (Litomyšl 14:50); the bus changes number at Litomyšl and at Polička. One bus."
+     "why": "Every 120, 1 bus: Polička :50 in even hours – Lubná – Zrnětín – Desná – Dolní Újezd – Litomyšl, 50 minutes; Litomyšl :45 in odd hours back by Horní Újezd, Desná, Podháj and Lubná, 53 minutes."
     },
     {
-     "name": "827 Střítež",
-     "every": 240,
+     "name": "824 Krásnoves",
+     "every": 480,
      "legs": [
       {
        "fr": "Polička, autobusová stanice",
        "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, Lezník, Haná",
+        "Polička, Lezník, škola",
+        "Polička, Lezník, dolní",
+        "Sebranice, Pohora, horní",
+        "Sebranice, Pohora, ZD",
+        "Sebranice, Třemošná",
+        "Sebranice, obecní úřad",
+        "Horní Újezd, Krásnoves",
+        "Horní Újezd, Černý mlýn",
+        "Horní Újezd, Víska",
+        "Dolní Újezd, most",
+        "Dolní Újezd, pošta",
+        "Dolní Újezd, lihovar",
+        "Osík, inseminační stanice",
+        "Osík, pošta",
+        "Osík, cihelna",
+        "Osík, u mostu",
+        "Osík, drůbežárna",
+        "Litomyšl, autobusové nádraží"
+       ],
+       "rt": 40,
+       "lay": 2,
        "at": [
-        "16:35"
+        "16:45"
        ],
        "via": [
-        "Polička, Střítež"
+        "Horní Újezd, Krásnoves"
+       ]
+      },
+      {
+       "fr": "Litomyšl, autobusové nádraží",
+       "to": "Polička, autobusová stanice",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Osík, drůbežárna",
+        "Osík, u mostu",
+        "Osík, cihelna",
+        "Osík, pošta",
+        "Osík, inseminační stanice",
+        "Dolní Újezd, lihovar",
+        "Dolní Újezd, pošta",
+        "Dolní Újezd, most",
+        "Horní Újezd, Víska",
+        "Horní Újezd, Černý mlýn",
+        "Horní Újezd, kulturní dům",
+        "Horní Újezd, Cikov",
+        "Desná, Podháj",
+        "Poříčí u Litomyšle, Mladočov",
+        "Poříčí u Litomyšle",
+        "Poříčí u Litomyšle, Zrnětín, kaple",
+        "Poříčí u Litomyšle, Zrnětín, rozcestí",
+        "Lubná, hájovna",
+        "Lubná, horní",
+        "Lubná, lípa",
+        "Lubná, Skalka",
+        "Lubná, obecní úřad",
+        "Lubná, most",
+        "Sebranice, obecní úřad",
+        "Sebranice, Třemošná",
+        "Sebranice, Pohora, ZD",
+        "Sebranice, Pohora, horní",
+        "Polička, Lezník, dolní",
+        "Polička, Lezník, škola",
+        "Polička, Lezník, Haná",
+        "Polička, autobusová stanice"
        ],
+       "rt": 53,
+       "lay": 2,
+       "at": [
+        "17:30"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Polička 16:45 – Sebranice – Horní Újezd, Krásnoves – Dolní Újezd – Litomyšl, 40 minutes; Litomyšl 17:30 back by Horní Újezd, Desná, Podháj and Lubná, 53 minutes.",
+     "window": [
+      "16:00",
+      "18:30"
+     ]
+    }
+   ]
+  },
+  "825": {
+   "core": [
+    "Polička, autobusová stanice",
+    "Litomyšl, autobusové nádraží"
+   ],
+   "note": "Fast bus Polička – Litomyšl every hour: Polička :35 and Litomyšl :03, as most real buses. Five real buses go to Litomyšl, none after 15:35, and four come back, at 14:03, 15:03, 16:10 and 19:03.",
+   "sim": [
+    {
+     "name": "825",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Polička, autobusová stanice",
+       "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, Lezník, Haná",
+        "Polička, Lezník, škola",
+        "Polička, Lezník, dolní",
+        "Sebranice, Pohora, odbočka Vysoký Les",
+        "Sebranice, Kaliště, odbočka",
+        "Dolní Újezd, odbočka",
+        "Litomyšl, Pohodlí, autoservis",
+        "Litomyšl, Nová Ves u Litomyšle",
+        "Litomyšl, nemocnice",
+        "Litomyšl, autobusové nádraží"
+       ],
+       "rt": 21,
+       "lay": 2,
+       "at": [
+        "12:35"
+       ]
+      },
+      {
+       "fr": "Litomyšl, autobusové nádraží",
+       "to": "Polička, autobusová stanice",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, nemocnice",
+        "Litomyšl, Nová Ves u Litomyšle",
+        "Litomyšl, Pohodlí, autoservis",
+        "Dolní Újezd, odbočka",
+        "Sebranice, Kaliště, odbočka",
+        "Sebranice, Pohora, odbočka Vysoký Les",
+        "Polička, Lezník, dolní",
+        "Polička, Lezník, škola",
+        "Polička, Lezník, Haná",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 21,
+       "lay": 2,
+       "at": [
+        "12:03"
+       ]
+      }
+     ],
+     "why": "Every 60, 1 bus: Polička :35 – Polička, Lezník – Litomyšl, 21 minutes; Litomyšl :03 back the same way, 21 minutes."
+    }
+   ]
+  },
+  "827": {
+   "core": [
+    "Polička, autobusová stanice",
+    "Široký Důl, kulturní dům",
+    "Sebranice, obecní úřad",
+    "Litomyšl, autobusové nádraží"
+   ],
+   "note": "Polička – Široký Důl – Lubná – Sebranice – Litomyšl every hour, by turns by Flídr (827) and by Střítež (827 Střítež). Simplified: nine real buses come from Litomyšl, most of them at about :45, five go there at uneven minutes, and one goes from Polička to Široký Důl and back.",
+   "sim": [
+    {
+     "name": "827",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Polička, autobusová stanice",
+       "to": "Litomyšl, autobusové nádraží",
        "stops": [
         "Polička, autobusová stanice",
         "Polička, most",
         "Polička, u divadla",
-        "Polička, provozovna ČSAD",
-        "Polička, Střítež",
-        "Sebranice, Střítež, Široký Důl",
+        "Polička, Starohradská",
+        "Polička, odbočka masokombinát",
+        "Široký Důl, Flídr",
         "Široký Důl, kulturní dům",
         "Lubná, lípa",
         "Lubná, Skalka",
@@ -1667,17 +3075,90 @@
         "Litomyšl, nemocnice",
         "Litomyšl, autobusové nádraží"
        ],
-       "rt": 47
+       "rt": 42,
+       "lay": 2,
+       "at": [
+        "12:35"
+       ],
+       "via": [
+        "Široký Důl, Flídr"
+       ]
       },
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Polička, autobusová stanice",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, nemocnice",
+        "Litomyšl, Nová Ves u Litomyšle",
+        "Litomyšl, Pohodlí, autoservis",
+        "Litomyšl, Pohodlí, průmyslová zóna",
+        "Litomyšl, Pohodlí, Bohemiatex",
+        "Dolní Újezd, odbočka",
+        "Sebranice, obecní úřad",
+        "Lubná, most",
+        "Lubná, obecní úřad",
+        "Lubná, Skalka",
+        "Lubná, lípa",
+        "Široký Důl, kulturní dům",
+        "Široký Důl, Flídr",
+        "Polička, odbočka masokombinát",
+        "Polička, Starohradská",
+        "Polička, u divadla",
+        "Polička, most",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 40,
+       "lay": 2,
        "at": [
-        "14:45"
+        "13:48"
        ],
        "via": [
-        "Polička, Střítež"
+        "Široký Důl, Flídr"
+       ]
+      }
+     ],
+     "why": "Every 120, 1 bus: Polička :35 in even hours – Široký Důl, Flídr – Lubná – Sebranice – Litomyšl, 42 minutes; Litomyšl :48 in odd hours back the same way, 40 minutes."
+    },
+    {
+     "name": "827 Střítež",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Polička, autobusová stanice",
+       "to": "Litomyšl, autobusové nádraží",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, most",
+        "Polička, u divadla",
+        "Polička, provozovna ČSAD",
+        "Polička, Střítež",
+        "Sebranice, Střítež, Široký Důl",
+        "Široký Důl, kulturní dům",
+        "Lubná, lípa",
+        "Lubná, Skalka",
+        "Lubná, obecní úřad",
+        "Lubná, most",
+        "Sebranice, obecní úřad",
+        "Dolní Újezd, odbočka",
+        "Litomyšl, Pohodlí, autoservis",
+        "Litomyšl, Nová Ves u Litomyšle",
+        "Litomyšl, nemocnice",
+        "Litomyšl, autobusové nádraží"
        ],
+       "rt": 42,
+       "lay": 2,
+       "at": [
+        "13:45"
+       ],
+       "core_to": "Široký Důl, kulturní dům",
+       "via": [
+        "Polička, Střítež"
+       ]
+      },
+      {
+       "fr": "Litomyšl, autobusové nádraží",
+       "to": "Polička, autobusová stanice",
        "stops": [
         "Litomyšl, autobusové nádraží",
         "Litomyšl, nemocnice",
@@ -1697,14 +3178,17 @@
         "Polička, most",
         "Polička, autobusová stanice"
        ],
-       "rt": 40
+       "rt": 40,
+       "lay": 2,
+       "at": [
+        "12:55"
+       ],
+       "via": [
+        "Polička, Střítež"
+       ]
       }
      ],
-     "why": "827 by Střítež: Polička 16:35 (47 minutes), Litomyšl 14:45 (40 minutes).",
-     "window": [
-      "14:40",
-      "16:40"
-     ]
+     "why": "Every 120, 1 bus: Polička :45 in odd hours – Střítež – Široký Důl – Lubná – Sebranice – Litomyšl, 42 minutes; Litomyšl :55 in even hours back the same way, 40 minutes."
     }
    ]
   },
@@ -1714,43 +3198,15 @@
     "Květná, hostinec",
     "Svitavy, autobusové nádraží"
    ],
-   "note": "Two buses an hour in the early afternoon: Polička :10 through Pomezí and :40 straight, Svitavy bus station :20 through Pomezí and :55 straight. After 15:30 about half of them run. Every second Pomezí bus starts or ends at the Svitavy railway station; here all of them do.",
+   "note": "Polička – Květná – Svitavy on two lines every 80 minutes that take turns: straight to the bus station (828) and by Pomezí to the railway station (828 Pomezí). Simplified: nine real buses go to Svitavy, every half hour until 15:10 and then two more, and eleven come back.",
    "sim": [
     {
      "name": "828",
-     "every": 60,
+     "every": 80,
      "legs": [
       {
        "fr": "Polička, autobusová stanice",
-       "to": "Svitavy, železniční stanice",
-       "at": [
-        10
-       ],
-       "via": [
-        "Pomezí, škola"
-       ],
-       "core_to": "Svitavy, autobusové nádraží"
-      },
-      {
-       "fr": "Svitavy, autobusové nádraží",
-       "to": "Polička, autobusová stanice",
-       "at": [
-        55
-       ],
-       "notvia": [
-        "Pomezí, škola"
-       ]
-      },
-      {
-       "fr": "Polička, autobusová stanice",
-       "to": "Svitavy, železniční stanice",
-       "at": [
-        40
-       ],
-       "notvia": [
-        "Pomezí, škola"
-       ],
-       "core_to": "Svitavy, autobusové nádraží",
+       "to": "Svitavy, autobusové nádraží",
        "stops": [
         "Polička, autobusová stanice",
         "Polička, Hegerova",
@@ -1760,25 +3216,106 @@
         "Květná, Borová Krčma",
         "Svitavy, Poličská",
         "Svitavy, Národní dům",
+        "Svitavy, autobusové nádraží"
+       ],
+       "rt": 23,
+       "lay": 2,
+       "at": [
+        "12:40"
+       ],
+       "notvia": [
+        "Pomezí, škola"
+       ]
+      },
+      {
+       "fr": "Svitavy, autobusové nádraží",
+       "to": "Polička, autobusová stanice",
+       "stops": [
+        "Svitavy, autobusové nádraží",
+        "Svitavy, Poličská",
+        "Květná, Borová Krčma",
+        "Květná, posádka",
+        "Květná, hostinec",
+        "Polička, prodejna",
+        "Polička, Hegerova",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 21,
+       "lay": 2,
+       "at": [
+        "13:13"
+       ],
+       "notvia": [
+        "Pomezí, škola"
+       ]
+      }
+     ],
+     "why": "Every 80, 1 bus: Polička 12:40, 14:00, 15:20, 16:40, 18:00 and 19:20 – Květná – Svitavy, 23 minutes; Svitavy 13:13, 14:33, 15:53, 17:13, 18:33 and 19:53 back the same way, 21 minutes."
+    },
+    {
+     "name": "828 Pomezí",
+     "every": 80,
+     "legs": [
+      {
+       "fr": "Polička, autobusová stanice",
+       "to": "Svitavy, železniční stanice",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, Hegerova",
+        "Polička, prodejna",
+        "Pomezí, Pomezský rybník",
+        "Pomezí, škola",
+        "Pomezí, hřiště",
+        "Pomezí, odbočka Květná",
+        "Květná, hostinec",
+        "Květná, posádka",
+        "Květná, Borová Krčma",
+        "Svitavy, Poličská",
+        "Svitavy, Národní dům",
         "Svitavy, autobusové nádraží",
         "Svitavy, železniční stanice"
        ],
-       "rt": 27
+       "rt": 36,
+       "lay": 2,
+       "at": [
+        "13:10"
+       ],
+       "core_to": "Svitavy, autobusové nádraží",
+       "via": [
+        "Pomezí, škola"
+       ]
       },
       {
        "fr": "Svitavy, železniční stanice",
        "to": "Polička, autobusová stanice",
-       "knot": "Svitavy, autobusové nádraží",
-       "knot_at": [
-        20
+       "stops": [
+        "Svitavy, železniční stanice",
+        "Svitavy, autobusové nádraží",
+        "Svitavy, Poličská",
+        "Květná, Borová Krčma",
+        "Květná, posádka",
+        "Květná, hostinec",
+        "Pomezí, odbočka Květná",
+        "Pomezí, hřiště",
+        "Pomezí, škola",
+        "Pomezí, Pomezský rybník",
+        "Polička, prodejna",
+        "Polička, Hegerova",
+        "Polička, autobusová stanice"
        ],
+       "rt": 33,
+       "lay": 2,
+       "knot": "Svitavy, autobusové nádraží",
        "knot_rt": 5,
+       "knot_at": [
+        "12:40"
+       ],
        "via": [
         "Pomezí, škola"
        ]
       }
      ],
-     "why": "One line with both ends twice in its schedule: out through Pomezí to the railway station and back straight from the bus station, then out straight and back through Pomezí from the railway station. 3 buses; two separate lines would need 4."
+     "why": "Every 80, 1 bus: Polička 13:10, 14:30, 15:50, 17:10, 18:30 and 19:50 – Pomezí – Květná – Svitavy railway station, 36 minutes; Svitavy railway station 12:35, 13:55, 15:15, 16:35, 17:55 and 19:15 back the same way, 33 minutes."
     }
    ]
   },
@@ -1790,7 +3327,7 @@
     "Pardubice, Hlavní nádraží",
     "Hradec Králové, Terminál HD"
    ],
-   "note": "Long regional line Polička – Proseč – Chrudim – Pardubice – Hradec Králové, three trips each way a day. The only afternoon one leaves Hradec Králové at 13:25.",
+   "note": "Long line Hradec Králové – Pardubice – Chrudim – Proseč – Polička. One afternoon trip, the 13:25 from Hradec Králové at its real minute; no real bus goes the other way in the afternoon.",
    "sim": [
     {
      "name": "830",
@@ -1799,6 +3336,54 @@
       {
        "fr": "Hradec Králové, Terminál HD",
        "to": "Polička, autobusová stanice",
+       "stops": [
+        "Hradec Králové, Terminál HD",
+        "Hradec Králové, Lipky",
+        "Opatovice nad Labem, točna",
+        "Opatovice nad Labem, obecní úřad",
+        "Opatovice nad Labem, elektrárna",
+        "Hrobice",
+        "Staré Hradiště, Hradiště na Písku",
+        "Staré Hradiště, hostinec",
+        "Pardubice, Terminál Univerzita",
+        "Pardubice, Masarykovo náměstí",
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Zborovské náměstí",
+        "Mikulovice",
+        "Chrudim, Medlešice",
+        "Chrudim, Masarykovo náměstí",
+        "Chrudim, autobusová stanice",
+        "Chrudim, nemocnice",
+        "Chrudim, Vlčnov",
+        "Orel",
+        "Zaječice",
+        "Chrast, náměstí",
+        "Chrast, Podlažice",
+        "Luže, Dobrkov",
+        "Luže, Radim, horní",
+        "Luže, ALFA",
+        "Luže, kostel",
+        "Luže, odbočka léčebna",
+        "Střemošice, Bílý Kůň, kaple",
+        "Leština, Doubravice, odbočka",
+        "Leština, u hřbitova",
+        "Nové Hrady, Mokrá Lhota",
+        "Nové Hrady, náměstí",
+        "Bor u Skutče",
+        "Proseč, náměstí",
+        "Proseč, Záboří, odbočka",
+        "Proseč, Paseky, pomník",
+        "Proseč, Paseky, rozhledna",
+        "Borová, Svatá Kateřina",
+        "Borová, železniční stanice",
+        "Oldřiš, Babka, II",
+        "Široký Důl, Babka",
+        "Polička, most",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 169,
+       "lay": 2,
        "at": [
         "13:25"
        ]
@@ -1806,10 +3391,62 @@
       {
        "fr": "Polička, autobusová stanice",
        "to": "Hradec Králové, Terminál HD",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, most",
+        "Široký Důl, Babka",
+        "Oldřiš, Babka, II",
+        "Borová, železniční stanice",
+        "Borová, Svatá Kateřina",
+        "Proseč, Paseky, rozhledna",
+        "Proseč, Paseky, pomník",
+        "Proseč, Záboří, odbočka",
+        "Proseč, náměstí",
+        "Bor u Skutče",
+        "Nové Hrady, náměstí",
+        "Nové Hrady, Mokrá Lhota",
+        "Leština, u hřbitova",
+        "Leština, Doubravice, odbočka",
+        "Střemošice, Bílý Kůň, kaple",
+        "Luže, odbočka léčebna",
+        "Luže, náměstí",
+        "Luže, ALFA",
+        "Luže, Radim, horní",
+        "Luže, Dobrkov",
+        "Chrast, Podlažice",
+        "Chrast, náměstí",
+        "Zaječice",
+        "Orel",
+        "Chrudim, Vlčnov",
+        "Chrudim, nemocnice",
+        "Chrudim, autobusová stanice",
+        "Chrudim, městské sady",
+        "Chrudim, Medlešice",
+        "Mikulovice",
+        "Pardubice, Zborovské náměstí",
+        "Pardubice, 17. listopadu",
+        "Pardubice, Hlavní nádraží",
+        "Pardubice, Masarykovo náměstí",
+        "Pardubice, Terminál Univerzita",
+        "Staré Hradiště, hostinec",
+        "Staré Hradiště, Hradiště na Písku",
+        "Hrobice",
+        "Opatovice nad Labem, elektrárna",
+        "Opatovice nad Labem, obecní úřad",
+        "Hradec Králové, Labská",
+        "Hradec Králové, Lipky",
+        "Hradec Králové, Terminál HD"
+       ],
+       "rt": 164,
+       "lay": 2,
        "untimed": true
       }
      ],
-     "why": "Hradec Králové – Polička at the real 13:25 (169 minutes). The way back has no afternoon trip, so it is not timed: the bus leaves Polička when it arrives."
+     "why": "Every 480, 1 bus: Hradec Králové 13:25 – Pardubice – Chrudim – Chrast – Luže – Proseč – Polička, 169 minutes. The way back has no time: the bus leaves Polička when it arrives.",
+     "window": [
+      "12:00",
+      "18:00"
+     ]
     }
    ]
   },
@@ -1818,28 +3455,70 @@
     "Polička, autobusová stanice",
     "Telecí, Lukásova lípa"
    ],
-   "note": "Every two hours: Polička 13:37 and 15:37, Telecí 14:00 and 16:00.",
+   "note": "Polička – Sádek – Telecí, two trips each way at their real minutes. 141 stops at the same places every two hours.",
    "sim": [
     {
      "name": "833",
-     "every": 120,
+     "every": 480,
      "legs": [
       {
        "fr": "Polička, autobusová stanice",
        "to": "Telecí, Lukásova lípa",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, most",
+        "Kamenec u Poličky, horní",
+        "Kamenec u Poličky, obecní úřad",
+        "Sádek, škola",
+        "Sádek, kopeček",
+        "Sádek, mlýn Mastný",
+        "Korouhev, Lačnov, Maksičky",
+        "Korouhev, Lačnov, rozcestí",
+        "Telecí, dolní",
+        "Telecí, prádelna",
+        "Telecí, pomník",
+        "Telecí, středisko",
+        "Telecí, Lukásova lípa"
+       ],
+       "rt": 22,
+       "lay": 2,
        "at": [
+        "13:37",
         "15:37"
        ]
       },
       {
        "fr": "Telecí, Lukásova lípa",
        "to": "Polička, autobusová stanice",
+       "stops": [
+        "Telecí, Lukásova lípa",
+        "Telecí, středisko",
+        "Telecí, pomník",
+        "Telecí, prádelna",
+        "Telecí, dolní",
+        "Korouhev, Lačnov, rozcestí",
+        "Korouhev, Lačnov, Maksičky",
+        "Sádek, mlýn Mastný",
+        "Sádek, kopeček",
+        "Sádek, škola",
+        "Kamenec u Poličky, obecní úřad",
+        "Kamenec u Poličky, horní",
+        "Polička, most",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 20,
+       "lay": 1,
        "at": [
+        "14:00",
         "16:00"
        ]
       }
      ],
-     "why": "Polička – Sádek – Telecí, 22 minutes, one minute at the far end as in the timetable."
+     "why": "Every 480, 1 bus: Polička 13:37 and 15:37 – Kamenec – Sádek – Telecí, 22 minutes; Telecí 14:00 and 16:00 back the same way, 20 minutes. The bus turns at Telecí in a minute, as the real one does.",
+     "window": [
+      "13:00",
+      "17:00"
+     ]
     }
    ]
   },
@@ -1850,7 +3529,7 @@
     "Svojanov, městečko",
     "Bohuňov, náves"
    ],
-   "note": "Polička 12:40, 14:40, 16:40; Bohuňov 12:45 and 15:45. Every two hours with one bus, which turns in 3 minutes at Bohuňov as the real one does.",
+   "note": "Polička – Modřec – Jedlová – Bystré – Svojanov – Bohuňov every two hours: the 12:40, 14:40 and 16:40 from Polička are real minutes, Bohuňov leaves a minute before the real 15:45. Three real buses go out and two come back, the other one at 12:45. The 16:40 out and the 15:45 back really miss Modřec. The bus is always on the road, with two minutes at each end.",
    "sim": [
     {
      "name": "834",
@@ -1859,23 +3538,87 @@
       {
        "fr": "Polička, autobusová stanice",
        "to": "Bohuňov, náves",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, most",
+        "Polička, Modřec, obalovna",
+        "Polička, Modřec, rybník",
+        "Jedlová, Horní Jedlová",
+        "Jedlová, hostinec",
+        "Jedlová, obecní úřad",
+        "Jedlová, sokolovna",
+        "Jedlová, Dolní Jedlová",
+        "Jedlová, Čtyři Dvory",
+        "Bystré, Hamry, rozcestí",
+        "Bystré, Jaroslava Vrchlického",
+        "Bystré, městský úřad",
+        "Bystré, Jaroslava Vrchlického",
+        "Bystré, Hamry, rozcestí",
+        "Bystré, Hamry, hostinec",
+        "Bystré, Hamry, mlýn",
+        "Bystré, Hamry, hotel Otakar",
+        "Svojanov, odbočka Manova Lhota",
+        "Svojanov, městečko",
+        "Svojanov, Starý Svojanov, dolní",
+        "Svojanov, Starý Svojanov, MŠ",
+        "Svojanov, Starý Svojanov, horní",
+        "Svojanov, rozcestí",
+        "Svojanov, Předměstí",
+        "Svojanov, Dolní Lhota",
+        "Svojanov, Hutě, mlýn",
+        "Svojanov, Hutě",
+        "Bohuňov, Podskalí",
+        "Bohuňov, náves"
+       ],
+       "rt": 62,
+       "lay": 2,
        "at": [
-        "14:40"
-       ],
-       "stops_via": [
-        "Polička, Modřec, rybník"
-       ],
-       "rt": 62
+        "12:40"
+       ]
       },
       {
        "fr": "Bohuňov, náves",
        "to": "Polička, autobusová stanice",
+       "stops": [
+        "Bohuňov, náves",
+        "Bohuňov, Podskalí",
+        "Svojanov, Hutě",
+        "Svojanov, Hutě, mlýn",
+        "Svojanov, Dolní Lhota",
+        "Svojanov, Předměstí",
+        "Svojanov, rozcestí",
+        "Svojanov, Starý Svojanov, horní",
+        "Svojanov, Starý Svojanov, MŠ",
+        "Svojanov, Starý Svojanov, dolní",
+        "Svojanov, městečko",
+        "Svojanov, odbočka Manova Lhota",
+        "Bystré, Hamry, hotel Otakar",
+        "Bystré, Hamry, mlýn",
+        "Bystré, Hamry, hostinec",
+        "Bystré, Hamry, rozcestí",
+        "Bystré, Jaroslava Vrchlického",
+        "Bystré, městský úřad",
+        "Bystré, Jaroslava Vrchlického",
+        "Bystré, Hamry, rozcestí",
+        "Jedlová, Čtyři Dvory",
+        "Jedlová, Dolní Jedlová",
+        "Jedlová, sokolovna",
+        "Jedlová, obecní úřad",
+        "Jedlová, hostinec",
+        "Jedlová, Horní Jedlová",
+        "Polička, Modřec, rybník",
+        "Polička, Modřec, obalovna",
+        "Polička, most",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 54,
+       "lay": 2,
        "at": [
-        "15:45"
+        "13:44"
        ]
       }
      ],
-     "why": "Polička – Jedlová – Bystré – Svojanov – Bohuňov, out through Modřec (62 minutes), back straight as the 15:45 (50 minutes)."
+     "why": "Every 120, 1 bus: Polička :40 in even hours – Modřec – Jedlová – Bystré – Svojanov – Bohuňov, 62 minutes; Bohuňov :44 in odd hours back the same way, 54 minutes."
     }
    ]
   },
@@ -1885,28 +3628,63 @@
     "Nedvězí, obecní úřad",
     "Bystré, městský úřad"
    ],
-   "note": "Polička 13:23, 14:53, 16:53 (to Nedvězí), Bystré 13:08, 14:23, 15:23. Every 90 minutes with one bus; the 13:08, the 15:23 and the 16:53 are off the pattern.",
+   "note": "Polička – Korouhev – Nedvězí – Bystré every two hours: the 14:53 and 16:53 from Polička and the 15:23 from Bystré are real minutes. Simplified: three real buses each way; the 16:53 ends at Nedvězí.",
    "sim": [
     {
      "name": "835",
-     "every": 90,
+     "every": 120,
      "legs": [
       {
        "fr": "Polička, autobusová stanice",
        "to": "Bystré, městský úřad",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, most",
+        "Polička, Zákrejsova",
+        "Polička, Poličské strojírny I",
+        "Polička, Poličské strojírny II",
+        "Korouhev, Na Mýtě",
+        "Korouhev, prodejna",
+        "Korouhev, horní",
+        "Nedvězí, háj",
+        "Nedvězí, obecní úřad",
+        "Nedvězí, horní zastávka",
+        "Bystré, Terézy Novákové",
+        "Bystré, městský úřad"
+       ],
+       "rt": 27,
+       "lay": 2,
        "at": [
-        "14:53"
-       ]
+        "12:53"
+       ],
+       "core_to": "Nedvězí, obecní úřad"
       },
       {
        "fr": "Bystré, městský úřad",
        "to": "Polička, autobusová stanice",
+       "stops": [
+        "Bystré, městský úřad",
+        "Bystré, Terézy Novákové",
+        "Nedvězí, horní zastávka",
+        "Nedvězí, obecní úřad",
+        "Nedvězí, háj",
+        "Korouhev, horní",
+        "Korouhev, prodejna",
+        "Korouhev, Na Mýtě",
+        "Polička, Poličské strojírny II",
+        "Polička, Poličské strojírny I",
+        "Polička, Zákrejsova",
+        "Polička, most",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 24,
+       "lay": 2,
        "at": [
-        "14:23"
+        "13:23"
        ]
       }
      ],
-     "why": "Polička – Korouhev – Nedvězí – Bystré, 27 to 29 minutes; one minute at Polička as in the timetable."
+     "why": "Every 120, 1 bus: Polička :53 in even hours – Korouhev – Nedvězí – Bystré, 27 minutes; Bystré :23 in odd hours back the same way, 24 minutes."
     }
    ]
   },
@@ -1916,7 +3694,7 @@
     "Stašov, kostel",
     "Rohozná, škola"
    ],
-   "note": "Polička 14:45, 15:45, 16:45, Rohozná 13:25, 14:25, 15:40, 17:15. Every two hours with one bus; the others are off the pattern. The 15:45 runs on to Bohuňov, where 834 and 804 go.",
+   "note": "Polička – Pomezí – Stašov – Rohozná every two hours, and the one real trip each way on to Bohuňov at its real minutes (839 Bohuňov: 15:45 from Polička, 14:06 from Bohuňov). Simplified: five real buses each way in all, at uneven minutes; the 14:45 and the 16:45 from Polička are real ones.",
    "sim": [
     {
      "name": "839",
@@ -1925,19 +3703,148 @@
       {
        "fr": "Polička, autobusová stanice",
        "to": "Rohozná, škola",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, Hegerova",
+        "Polička, prodejna",
+        "Pomezí, Pomezský rybník",
+        "Pomezí, škola",
+        "Pomezí, hřiště",
+        "Pomezí, odbočka Květná",
+        "Pomezí, obecní úřad",
+        "Pomezí, lesní správa",
+        "Stašov, rozcestí",
+        "Stašov, transformátor",
+        "Stašov, rybník",
+        "Stašov, kostel",
+        "Stašov, lom",
+        "Rohozná, obecní úřad",
+        "Rohozná, u kaple",
+        "Rohozná, obecní úřad",
+        "Rohozná, pošta",
+        "Rohozná, škola"
+       ],
+       "rt": 35,
+       "lay": 2,
        "at": [
-        "16:45"
+        "12:45"
        ]
       },
       {
        "fr": "Rohozná, škola",
        "to": "Polička, autobusová stanice",
+       "stops": [
+        "Rohozná, škola",
+        "Rohozná, pošta",
+        "Stašov, lom",
+        "Stašov, kostel",
+        "Stašov, rybník",
+        "Stašov, transformátor",
+        "Stašov, rozcestí",
+        "Pomezí, lesní správa",
+        "Pomezí, obecní úřad",
+        "Pomezí, odbočka Květná",
+        "Pomezí, hřiště",
+        "Pomezí, škola",
+        "Pomezí, Pomezský rybník",
+        "Polička, prodejna",
+        "Polička, Hegerova",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 24,
+       "lay": 2,
        "at": [
-        "15:40"
+        "13:25"
        ]
       }
      ],
-     "why": "Polička – Pomezí – Stašov – Rohozná, škola, 29 to 35 minutes."
+     "why": "Every 120, 1 bus: Polička :45 in even hours – Pomezí – Stašov – Rohozná, 35 minutes; Rohozná :25 in odd hours back the same way, 24 minutes."
+    },
+    {
+     "name": "839 Bohuňov",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Polička, autobusová stanice",
+       "to": "Bohuňov, náves",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, Hegerova",
+        "Polička, prodejna",
+        "Pomezí, Pomezský rybník",
+        "Pomezí, škola",
+        "Pomezí, hřiště",
+        "Pomezí, odbočka Květná",
+        "Pomezí, obecní úřad",
+        "Pomezí, lesní správa",
+        "Stašov, rozcestí",
+        "Stašov, transformátor",
+        "Stašov, rybník",
+        "Stašov, kostel",
+        "Stašov, lom",
+        "Rohozná, obecní úřad",
+        "Rohozná, u kaple",
+        "Rohozná, obecní úřad",
+        "Rohozná, pošta",
+        "Rohozná, škola",
+        "Rohozná, u mostu",
+        "Svojanov, městečko",
+        "Svojanov, rozcestí",
+        "Svojanov, Předměstí",
+        "Svojanov, Dolní Lhota",
+        "Svojanov, Hutě, mlýn",
+        "Svojanov, Hutě",
+        "Bohuňov, Podskalí",
+        "Bohuňov, náves"
+       ],
+       "rt": 50,
+       "lay": 2,
+       "at": [
+        "15:45"
+       ]
+      },
+      {
+       "fr": "Bohuňov, náves",
+       "to": "Polička, autobusová stanice",
+       "stops": [
+        "Bohuňov, náves",
+        "Bohuňov, Podskalí",
+        "Svojanov, Hutě",
+        "Svojanov, Hutě, mlýn",
+        "Svojanov, Dolní Lhota",
+        "Svojanov, Předměstí",
+        "Svojanov, rozcestí",
+        "Svojanov, městečko",
+        "Rohozná, u mostu",
+        "Rohozná, škola",
+        "Rohozná, pošta",
+        "Stašov, lom",
+        "Stašov, kostel",
+        "Stašov, rybník",
+        "Stašov, transformátor",
+        "Stašov, rozcestí",
+        "Pomezí, lesní správa",
+        "Pomezí, obecní úřad",
+        "Pomezí, odbočka Květná",
+        "Pomezí, hřiště",
+        "Pomezí, škola",
+        "Pomezí, Pomezský rybník",
+        "Polička, prodejna",
+        "Polička, Hegerova",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 43,
+       "lay": 2,
+       "at": [
+        "14:06"
+       ]
+      }
+     ],
+     "why": "Every 480, 1 bus: Polička 15:45 – Pomezí – Stašov – Rohozná – Svojanov – Bohuňov, 50 minutes; Bohuňov 14:06 back the same way, 43 minutes.",
+     "window": [
+      "13:30",
+      "17:00"
+     ]
     }
    ]
   },
@@ -1947,7 +3854,7 @@
     "Bystré, městský úřad",
     "Olešnice, náměstí"
    ],
-   "note": "Hourly: Polička :35, at Bystré towards Polička about :07. The 15:35 from Polička and the 17:04 to Polička only run between Polička and Bystré, the 17:35 ends at Trpín; the Simutrans line goes the whole way every hour.",
+   "note": "Polička – Jedlová – Bystré – Olešnice every hour: Polička :35 as the real buses, at Bystré towards Polička about :07. Every bus goes round by Trpín, Hlásnice, točna, which has no other bus. Six real buses each way, one out and three back by Hlásnice; the 15:35 from Polička and the 12:04 and 17:04 back run only between Polička and Bystré, and the 17:35 ends at Trpín.",
    "sim": [
     {
      "name": "840",
@@ -1956,27 +3863,72 @@
       {
        "fr": "Polička, autobusová stanice",
        "to": "Olešnice, náměstí",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, most",
+        "Polička, Modřec, obalovna",
+        "Polička, Modřec, rybník",
+        "Jedlová, Horní Jedlová",
+        "Jedlová, hostinec",
+        "Jedlová, obecní úřad",
+        "Bystré, Na Drahách",
+        "Bystré, městský úřad",
+        "Bystré, Jaroslava Vrchlického",
+        "Bystré, Hamry, rozcestí",
+        "Hartmanice, dolní",
+        "Hartmanice, horní",
+        "Hartmanice, hájovna",
+        "Trpín, Hlásnice, rozcestí",
+        "Trpín, Hlásnice, točna",
+        "Trpín, Hlásnice, rozcestí",
+        "Trpín, horní",
+        "Trpín, dolní",
+        "Kněževes, rozcestí 1.0",
+        "Olešnice, náměstí"
+       ],
+       "rt": 46,
+       "lay": 2,
        "at": [
-        35
+        "12:35"
        ],
        "core_to": "Bystré, městský úřad"
       },
       {
        "fr": "Olešnice, náměstí",
        "to": "Polička, autobusová stanice",
-       "knot": "Bystré, městský úřad",
-       "knot_at": [
-        7
-       ],
-       "knot_rt": 23,
-       "stops_via": [
+       "stops": [
         "Olešnice, náměstí",
-        "Kněževes"
+        "Kněževes, rozcestí 1.0",
+        "Kněževes",
+        "Kněževes, rozcestí 1.0",
+        "Trpín, dolní",
+        "Trpín, horní",
+        "Trpín, Hlásnice, rozcestí",
+        "Trpín, Hlásnice, točna",
+        "Trpín, Hlásnice, rozcestí",
+        "Hartmanice, hájovna",
+        "Hartmanice, horní",
+        "Hartmanice, dolní",
+        "Bystré, Hamry, rozcestí",
+        "Bystré, Jaroslava Vrchlického",
+        "Bystré, městský úřad",
+        "Bystré, Na Drahách",
+        "Jedlová, obecní úřad",
+        "Jedlová, hostinec",
+        "Jedlová, Horní Jedlová",
+        "Polička, most",
+        "Polička, autobusová stanice"
        ],
-       "rt": 42
+       "rt": 42,
+       "lay": 2,
+       "knot": "Bystré, městský úřad",
+       "knot_rt": 23,
+       "knot_at": [
+        "13:07"
+       ]
       }
      ],
-     "why": "Polička – Jedlová – Bystré – Trpín – Olešnice, 44 minutes; back through Kněževes as the 14:44, about 42 minutes."
+     "why": "Every 60, 2 buses: Polička :35 – Modřec – Jedlová – Bystré – Trpín, Hlásnice – Olešnice, 46 minutes; Olešnice :44 back by Kněževes and Trpín, Hlásnice, without Modřec, 42 minutes. The way out goes by Trpín, Hlásnice, točna as the real 14:35 does."
     }
    ]
   },
@@ -1987,7 +3939,7 @@
     "Pustá Rybná, hostinec",
     "Svratka, autobusová stanice"
    ],
-   "note": "Every two hours: Polička 12:37, 14:37, 16:37, Svratka 12:29, 14:27, 16:29. Krásné is served on the way out.",
+   "note": "Polička – Telecí – Pustá Rybná – Krásné – Svratka every two hours, within three minutes of the four real buses each way. From Svratka only the real 14:27 goes by Krásné, here all do; the 18:27 ends at Pustá Rybná.",
    "sim": [
     {
      "name": "141",
@@ -1996,9 +3948,6 @@
       {
        "fr": "Polička, autobusová stanice",
        "to": "Svratka, autobusová stanice",
-       "at": [
-        "16:37"
-       ],
        "stops": [
         "Polička, autobusová stanice",
         "Polička, most",
@@ -2035,14 +3984,15 @@
         "Svratka, Mars",
         "Svratka, autobusová stanice"
        ],
-       "rt": 56
+       "rt": 56,
+       "lay": 2,
+       "at": [
+        "12:37"
+       ]
       },
       {
        "fr": "Svratka, autobusová stanice",
        "to": "Polička, autobusová stanice",
-       "at": [
-        "16:29"
-       ],
        "stops": [
         "Svratka, autobusová stanice",
         "Svratka, Mars",
@@ -2054,6 +4004,10 @@
         "Březiny, u Valeckých",
         "Březiny, u Luňáčků",
         "Březiny, u Musílků",
+        "Březiny, rozcestí Krásné",
+        "Krásné, nad řekou",
+        "Krásné",
+        "Krásné, nad řekou",
         "Březiny, rozcestí Krásné",
         "Březiny, Drašarova lípa",
         "Pustá Rybná, hostinec",
@@ -2075,10 +4029,15 @@
         "Polička, most",
         "Polička, autobusová stanice"
        ],
-       "rt": 50
+       "rt": 56,
+       "lay": 2,
+       "at": [
+        "12:29"
+       ],
+       "core_to": "Polička, autobusová stanice"
       }
      ],
-     "why": "Polička – Telecí – Pustá Rybná – Krásné – Svratka, 56 minutes; back without Krásné as the 16:29, 50 minutes."
+     "why": "Every 120, 2 buses: Polička :37 in even hours – Telecí – Pustá Rybná – Krásné – Svratka, 56 minutes; Svratka :29 in even hours back the same way, 56 minutes. The way back is the road of the real 14:27."
     }
    ]
   },
@@ -2088,7 +4047,7 @@
     "Křenov, pošta",
     "Jevíčko, náměstí"
    ],
-   "note": "Hourly Moravská Třebová :35, Jevíčko :48. Between Bělá and Jevíčko some buses go by Velké Opatovice and some by the dam (přehrada); here every second one, each road its own Simutrans line with one bus. Towards Jevíčko they also take in Slatina and Březina, důl Anna, as the 14:40 and the 13:45 do.",
+   "note": "Moravská Třebová – Křenov – Jevíčko every hour, by turns by Velké Opatovice and by the dam (přehrada). Simplified: six real buses to Jevíčko, and a seventh from Křenov (16:14); seven back, five of them by the dam. Two of the buses to Jevíčko go by Slatina and one by Březina, důl Anna.",
    "sim": [
     {
      "name": "861 Velké Opatovice",
@@ -2097,26 +4056,75 @@
       {
        "fr": "Moravská Třebová, autobusové nádraží",
        "to": "Jevíčko, náměstí",
-       "at": [
-        "15:35"
-       ],
-       "stops_via": [
+       "stops": [
+        "Moravská Třebová, autobusové nádraží",
+        "Moravská Třebová, Brněnská",
+        "Moravská Třebová, Lidl",
+        "Moravská Třebová, Boršov, odbočka",
+        "Útěchov",
+        "Dlouhá Loučka, samota",
+        "Dlouhá Loučka, hostinec",
+        "Dlouhá Loučka, škola",
+        "Dlouhá Loučka, horní",
+        "Křenov, rozcestí Přední Arnoštov 2.5",
+        "Křenov, pošta",
+        "Březina, Šnekov",
+        "Březina, kaple",
         "Slatina, náves",
-        "Velké Opatovice, autobusová stanice"
+        "Březina, kaple",
+        "Bělá u Jevíčka, prodejna",
+        "Bělá u Jevíčka, Smolná",
+        "Velké Opatovice, závod",
+        "Velké Opatovice, autobusové stanoviště",
+        "Velké Opatovice, sídliště",
+        "Jevíčko, Brněnská",
+        "Jevíčko, náměstí"
+       ],
+       "rt": 48,
+       "lay": 2,
+       "at": [
+        "13:35"
+       ],
+       "via": [
+        "Velké Opatovice, autobusové stanoviště"
        ]
       },
       {
        "fr": "Jevíčko, náměstí",
        "to": "Moravská Třebová, autobusové nádraží",
-       "at": [
-        "16:48"
+       "stops": [
+        "Jevíčko, náměstí",
+        "Jevíčko, Brněnská",
+        "Velké Opatovice, sídliště",
+        "Velké Opatovice, autobusové stanoviště",
+        "Velké Opatovice, závod",
+        "Bělá u Jevíčka, Smolná",
+        "Bělá u Jevíčka, prodejna",
+        "Březina, kaple",
+        "Březina, Šnekov",
+        "Křenov, pošta",
+        "Křenov, rozcestí Přední Arnoštov 2.5",
+        "Dlouhá Loučka, horní",
+        "Dlouhá Loučka, škola",
+        "Dlouhá Loučka, hostinec",
+        "Dlouhá Loučka, samota",
+        "Útěchov",
+        "Moravská Třebová, Boršov, odbočka",
+        "Moravská Třebová, Lidl",
+        "Moravská Třebová, Brněnská",
+        "Moravská Třebová, autobusové nádraží"
        ],
-       "stops_via": [
-        "Velké Opatovice, autobusová stanice"
+       "rt": 40,
+       "lay": 2,
+       "at": [
+        "12:48"
+       ],
+       "via": [
+        "Velké Opatovice, autobusové stanoviště"
        ]
       }
      ],
-     "why": "Moravská Třebová in odd hours (15:35, 17:35), through Slatina and Velké Opatovice (48 minutes); Jevíčko in even hours (14:48), by Velké Opatovice (40 minutes)."
+     "why": "Every 120, 1 bus: Moravská Třebová :35 in odd hours – Křenov – Slatina – Velké Opatovice – Jevíčko, 48 minutes; Jevíčko :48 in even hours back by Velké Opatovice, without Slatina, 40 minutes."
     },
     {
      "name": "861 přehrada",
@@ -2125,63 +4133,158 @@
       {
        "fr": "Moravská Třebová, autobusové nádraží",
        "to": "Jevíčko, náměstí",
-       "at": [
-        "16:35"
-       ],
-       "stops_via": [
+       "stops": [
+        "Moravská Třebová, autobusové nádraží",
+        "Moravská Třebová, Brněnská",
+        "Moravská Třebová, Lidl",
+        "Moravská Třebová, Boršov, odbočka",
+        "Útěchov",
+        "Dlouhá Loučka, samota",
+        "Dlouhá Loučka, hostinec",
+        "Dlouhá Loučka, škola",
+        "Dlouhá Loučka, horní",
+        "Křenov, rozcestí Přední Arnoštov 2.5",
+        "Křenov, pošta",
+        "Březina, Šnekov",
+        "Březina, kaple",
         "Březina, důl Anna",
+        "Březina, kaple",
+        "Bělá u Jevíčka, prodejna",
+        "Bělá u Jevíčka, Smolná",
+        "Bělá u Jevíčka, Smolná, rozcestí k sanatoriu",
+        "Jevíčko, přehrada",
+        "Jevíčko, škola",
+        "Jevíčko, náměstí"
+       ],
+       "rt": 40,
+       "lay": 2,
+       "at": [
+        "12:35"
+       ],
+       "via": [
         "Jevíčko, přehrada"
        ]
       },
       {
        "fr": "Jevíčko, náměstí",
        "to": "Moravská Třebová, autobusové nádraží",
-       "at": [
-        "15:48"
+       "stops": [
+        "Jevíčko, náměstí",
+        "Jevíčko, domov mládeže",
+        "Jevíčko, přehrada",
+        "Bělá u Jevíčka, Smolná, rozcestí k sanatoriu",
+        "Bělá u Jevíčka, Smolná",
+        "Bělá u Jevíčka, prodejna",
+        "Březina, kaple",
+        "Březina, Šnekov",
+        "Křenov, pošta",
+        "Křenov, rozcestí Přední Arnoštov 2.5",
+        "Dlouhá Loučka, horní",
+        "Dlouhá Loučka, škola",
+        "Dlouhá Loučka, hostinec",
+        "Dlouhá Loučka, samota",
+        "Útěchov",
+        "Moravská Třebová, Boršov, odbočka",
+        "Moravská Třebová, Lidl",
+        "Moravská Třebová, Brněnská",
+        "Moravská Třebová, autobusové nádraží"
        ],
-       "stops_via": [
+       "rt": 37,
+       "lay": 2,
+       "at": [
+        "13:48"
+       ],
+       "via": [
         "Jevíčko, přehrada"
        ]
       }
      ],
-     "why": "Moravská Třebová in even hours (16:35), through Březina, důl Anna and the dam (40 minutes); Jevíčko in odd hours (13:48, 15:48), by the dam (37 minutes)."
+     "why": "Every 120, 1 bus: Moravská Třebová :35 in even hours – Křenov – Březina, důl Anna – the dam (přehrada) – Jevíčko, 40 minutes; Jevíčko :48 in odd hours back by the dam, without důl Anna, 37 minutes."
     }
    ]
   },
   "862": {
    "core": [
     "Jevíčko, náměstí",
+    "Víska u Jevíčka, rozcestí",
     "Vrážné, rozcestí",
     "Kladky, ZŠ"
    ],
-   "note": "Jevíčko 15:20, 17:15, 18:50, Kladky 16:00 and 19:10: more buses go out than come back. Both ends run every four hours, at the 15:20 and the 16:00. The 13:55 to Víska is off the pattern.",
+   "note": "Jevíčko – Chornice – Vrážné – Kladky every two hours; the 17:15 from Jevíčko and the 16:00 from Kladky are real minutes. Simplified: three real buses each way and a short one to Víska (13:55, back 14:00); one each way goes by Hartinkov, which has no other bus.",
    "sim": [
     {
      "name": "862",
-     "every": 240,
+     "every": 120,
      "legs": [
       {
        "fr": "Jevíčko, náměstí",
        "to": "Kladky, ZŠ",
-       "at": [
-        "15:20"
+       "stops": [
+        "Jevíčko, náměstí",
+        "Jevíčko, ZD",
+        "Víska u Jevíčka, rozcestí",
+        "Víska u Jevíčka, zvonička",
+        "Víska u Jevíčka, rozcestí",
+        "Chornice, hostinec",
+        "Chornice, závod",
+        "Chornice, škola",
+        "Vrážné, rozcestí",
+        "Vrážné, náves",
+        "Vrážné, rozcestí",
+        "Chornice, Nectavský mlýn",
+        "Březinky, Nectava, železniční zastávka",
+        "Březinky, hasičská zbrojnice",
+        "Vysoká, rozcestí",
+        "Hartinkov",
+        "Vysoká, rozcestí",
+        "Vysoká, hasičská zbrojnice",
+        "Kladky, Trpín",
+        "Kladky, Ošíkov",
+        "Kladky, Vyšehrad",
+        "Kladky, ZŠ"
        ],
-       "stops_via": [
-        "Hartinkov"
-       ]
+       "rt": 34,
+       "lay": 2,
+       "at": [
+        "13:15"
+       ],
+       "core_to": "Víska u Jevíčka, rozcestí"
       },
       {
        "fr": "Kladky, ZŠ",
        "to": "Jevíčko, náměstí",
-       "at": [
-        "16:00"
+       "stops": [
+        "Kladky, ZŠ",
+        "Kladky, Vyšehrad",
+        "Kladky, Ošíkov",
+        "Kladky, Trpín",
+        "Vysoká, hasičská zbrojnice",
+        "Vysoká, rozcestí",
+        "Hartinkov",
+        "Vysoká, rozcestí",
+        "Březinky, hasičská zbrojnice",
+        "Březinky, Nectava, železniční zastávka",
+        "Chornice, Nectavský mlýn",
+        "Vrážné, rozcestí",
+        "Vrážné, náves",
+        "Vrážné, rozcestí",
+        "Chornice, škola",
+        "Chornice, závod",
+        "Chornice, hostinec",
+        "Víska u Jevíčka, rozcestí",
+        "Víska u Jevíčka, zvonička",
+        "Víska u Jevíčka, rozcestí",
+        "Jevíčko, ZD",
+        "Jevíčko, náměstí"
        ],
-       "stops_via": [
-        "Vrážné, náves"
+       "rt": 35,
+       "lay": 2,
+       "at": [
+        "12:00"
        ]
       }
      ],
-     "why": "Jevíčko – Chornice – Kladky, out by Hartinkov as the 15:20 (34 minutes), back as the 16:00 (30 minutes)."
+     "why": "Every 120, 1 bus: Jevíčko :15 in odd hours – Chornice – Vrážné – Březinky – Hartinkov – Vysoká – Kladky, 34 minutes; Kladky :00 in even hours back the same way, 35 minutes. The way back is the road of the real 12:10."
     }
    ]
   },
@@ -2192,16 +4295,35 @@
     "Městečko Trnávka, kulturní dům",
     "Jevíčko, náměstí"
    ],
-   "note": "Brněnec – Křenov – Městečko Trnávka: Brněnec 15:20 and 17:00, Městečko Trnávka 13:25 and 16:15. In the afternoon one bus each way runs through to Jevíčko (Březová 13:30, Jevíčko 14:47); Želivsko, Petrůvka and the Chornice railway station have no other service. The same bus then leaves Brněnec at 15:55 and runs on from Křenov as 861.",
+   "note": "Brněnec – Křenov – Městečko Trnávka, two trips each way at their real minutes (864), and the three trips of another real bus (864 Jevíčko): the 13:30 from Březová to Jevíčko, the 14:47 back to Brněnec and the 15:55 from Brněnec to Křenov. Želivsko, the stop Petrůvka in Městečko Trnávka and the Chornice railway station have no other bus. The real 13:25 from Městečko Trnávka runs on from Brněnec to Březová, where 850, 851 and 852 go.",
    "sim": [
     {
      "name": "864",
-     "every": 120,
+     "every": 480,
      "legs": [
       {
        "fr": "Brněnec, Moravská Chrastová, pošta",
        "to": "Městečko Trnávka, kulturní dům",
+       "stops": [
+        "Brněnec, Moravská Chrastová, pošta",
+        "Brněnec, Moravská Chrastová, Lidový dům",
+        "Brněnec, Moravská Chrastová, Mariánské údolí",
+        "Brněnec, Moravská Chrastová, odbočka Horákova Lhota",
+        "Brněnec, Moravská Chrastová, odbočka Želivsko",
+        "Rudná, dolní",
+        "Rudná, horní",
+        "Janůvky",
+        "Křenov, pošta",
+        "Křenov, rozcestí Přední Arnoštov 2.5",
+        "Městečko Trnávka, Přední Arnoštov",
+        "Městečko Trnávka, Pacov",
+        "Městečko Trnávka, Borová",
+        "Městečko Trnávka, kulturní dům"
+       ],
+       "rt": 33,
+       "lay": 2,
        "at": [
+        "15:20",
         "17:00"
        ],
        "notvia": [
@@ -2211,33 +4333,115 @@
       {
        "fr": "Městečko Trnávka, kulturní dům",
        "to": "Brněnec, Moravská Chrastová, pošta",
+       "stops": [
+        "Městečko Trnávka, kulturní dům",
+        "Městečko Trnávka, Borová",
+        "Městečko Trnávka, Ludvíkov",
+        "Městečko Trnávka, Pacov",
+        "Městečko Trnávka, Přední Arnoštov",
+        "Křenov, rozcestí Přední Arnoštov 2.5",
+        "Křenov, pošta",
+        "Janůvky",
+        "Rudná, horní",
+        "Rudná, dolní",
+        "Brněnec, Moravská Chrastová, odbočka Želivsko",
+        "Brněnec, Moravská Chrastová, odbočka Horákova Lhota",
+        "Brněnec, Moravská Chrastová, Mariánské údolí",
+        "Brněnec, Moravská Chrastová, Lidový dům",
+        "Brněnec, Moravská Chrastová, pošta"
+       ],
+       "rt": 38,
+       "lay": 2,
        "at": [
+        "13:25",
         "16:15"
        ],
-       "notvia": [
-        "Jevíčko, náměstí"
-       ],
-       "stops_via": [
-        "Městečko Trnávka, Ludvíkov"
-       ]
+       "core_to": "Brněnec, Moravská Chrastová, pošta"
       }
      ],
-     "why": "Brněnec, Moravská Chrastová – Městečko Trnávka, 33 to 38 minutes, at the real 17:00 and 16:15."
+     "why": "Every 480, 1 bus: Brněnec 15:20 and 17:00 – Rudná – Křenov – Městečko Trnávka, 33 minutes; Městečko Trnávka 13:25 and 16:15 back the same way, 38 minutes.",
+     "window": [
+      "13:00",
+      "18:00"
+     ]
     },
     {
-     "name": "864 + 861",
+     "name": "864 Jevíčko",
      "every": 480,
      "legs": [
       {
-       "fr": "Brněnec, Moravská Chrastová, pošta",
+       "fr": "Březová nad Svitavou, náměstí",
        "to": "Jevíčko, náměstí",
+       "stops": [
+        "Březová nad Svitavou, náměstí",
+        "Březová nad Svitavou, stolárna",
+        "Brněnec, Moravská Chrastová, pošta",
+        "Brněnec, Moravská Chrastová, Lidový dům",
+        "Brněnec, Moravská Chrastová, Mariánské údolí",
+        "Brněnec, Moravská Chrastová, odbočka Horákova Lhota",
+        "Brněnec, Moravská Chrastová, odbočka Želivsko",
+        "Želivsko, obecní úřad",
+        "Brněnec, Moravská Chrastová, odbočka Želivsko",
+        "Rudná, dolní",
+        "Rudná, horní",
+        "Janůvky",
+        "Křenov, pošta",
+        "Křenov, rozcestí Přední Arnoštov 2.5",
+        "Městečko Trnávka, Přední Arnoštov",
+        "Městečko Trnávka, Pacov",
+        "Městečko Trnávka, Borová",
+        "Městečko Trnávka, kulturní dům",
+        "Městečko Trnávka, škola",
+        "Městečko Trnávka, Mezihoří",
+        "Bezděčí u Trnávky, Unerázka",
+        "Bezděčí u Trnávky, rozcestí",
+        "Bezděčí u Trnávky, náves",
+        "Bezděčí u Trnávky, rozcestí",
+        "Chornice, železniční stanice",
+        "Chornice, závod",
+        "Chornice, hostinec",
+        "Jevíčko, náměstí"
+       ],
+       "rt": 72,
+       "lay": 2,
        "at": [
-        "13:35"
+        "13:30"
        ]
       },
       {
        "fr": "Jevíčko, náměstí",
        "to": "Brněnec, Moravská Chrastová, pošta",
+       "stops": [
+        "Jevíčko, náměstí",
+        "Chornice, hostinec",
+        "Chornice, závod",
+        "Chornice, železniční stanice",
+        "Bezděčí u Trnávky, rozcestí",
+        "Bezděčí u Trnávky, náves",
+        "Bezděčí u Trnávky, rozcestí",
+        "Bezděčí u Trnávky, Unerázka",
+        "Městečko Trnávka, Plechtinec",
+        "Městečko Trnávka, Petrůvka, hostinec",
+        "Městečko Trnávka, Petrůvka",
+        "Městečko Trnávka, Mezihoří",
+        "Městečko Trnávka, škola",
+        "Městečko Trnávka, kulturní dům",
+        "Městečko Trnávka, Borová",
+        "Městečko Trnávka, Pacov",
+        "Městečko Trnávka, Přední Arnoštov",
+        "Křenov, rozcestí Přední Arnoštov 2.5",
+        "Křenov, pošta",
+        "Janůvky",
+        "Rudná, horní",
+        "Rudná, dolní",
+        "Brněnec, Moravská Chrastová, odbočka Želivsko",
+        "Brněnec, Moravská Chrastová, odbočka Horákova Lhota",
+        "Brněnec, Moravská Chrastová, Mariánské údolí",
+        "Brněnec, Moravská Chrastová, Lidový dům",
+        "Brněnec, Moravská Chrastová, pošta"
+       ],
+       "rt": 63,
+       "lay": 2,
        "at": [
         "14:47"
        ]
@@ -2245,10 +4449,6 @@
       {
        "fr": "Brněnec, Moravská Chrastová, pošta",
        "to": "Křenov, pošta",
-       "at": [
-        "15:55"
-       ],
-       "core_to": "Křenov, pošta",
        "stops": [
         "Brněnec, Moravská Chrastová, pošta",
         "Brněnec, Moravská Chrastová, Lidový dům",
@@ -2260,42 +4460,29 @@
         "Janůvky",
         "Křenov, pošta"
        ],
-       "rt": 18
+       "rt": 18,
+       "lay": 2,
+       "at": [
+        "15:55"
+       ],
+       "notvia": [
+        "Městečko Trnávka, kulturní dům"
+       ]
       },
       {
        "fr": "Křenov, pošta",
-       "to": "Jevíčko, náměstí",
-       "lines": [
-        "861"
-       ],
-       "note": "the bus runs on as 861",
+       "to": "Březová nad Svitavou, náměstí",
        "stops": [
         "Křenov, pošta",
-        "Březina, Šnekov",
-        "Březina, kaple",
-        "Bělá u Jevíčka, prodejna",
-        "Bělá u Jevíčka, Smolná",
-        "Bělá u Jevíčka, Smolná, rozcestí k sanatoriu",
-        "Jevíčko, přehrada",
-        "Jevíčko, škola",
-        "Jevíčko, náměstí"
+        "Březová nad Svitavou, náměstí"
        ],
-       "rt": 17,
-       "untimed": true
-      },
-      {
-       "fr": "Jevíčko, náměstí",
-       "to": "Brněnec, Moravská Chrastová, pošta",
-       "stops": [
-        "Jevíčko, náměstí",
-        "Brněnec, Moravská Chrastová, pošta"
-       ],
-       "rt": 38,
+       "rt": 22,
        "note": "empty, no stops on the way",
-       "untimed": true
+       "untimed": true,
+       "lay": 0
       }
      ],
-     "why": "One real bus: past Brněnec at 13:35 to Jevíčko, back at 14:47, then at 15:55 from Brněnec as 864 to Křenov and on as 861 to Jevíčko. It goes back to Brněnec empty.",
+     "why": "Every 480, 1 bus, four rows: Březová 13:30 – Brněnec – Želivsko – Křenov – Městečko Trnávka – Chornice – Jevíčko, 72 minutes; Jevíčko 14:47 by Petrůvka to Brněnec, 63 minutes; Brněnec 15:55 to Křenov, 18 minutes. Everyone gets off there and the bus goes back to Březová empty, without a time.",
      "window": [
       "13:00",
       "17:00"
@@ -2306,10 +4493,10 @@
   "865": {
    "core": [
     "Městečko Trnávka, kulturní dům",
-    "Bezděčí u Trnávky, náves",
+    "Městečko Trnávka, Stará Roveň",
     "Vranová Lhota, obecní úřad"
    ],
-   "note": "Městečko Trnávka 14:25, 15:15, 17:15, Vranová Lhota 14:52 and 16:21. Every two hours with one bus. The short trips to Stará Roveň (13:30, back 13:46) are off the pattern.",
+   "note": "Městečko Trnávka – Bezděčí – Stará Roveň – Vranová Lhota every two hours. Simplified: three real buses each way and a short one to Stará Roveň (13:30, back 13:46). The 14:52 and 16:21 from Vranová Lhota really go straight, about 20 minutes faster.",
    "sim": [
     {
      "name": "865",
@@ -2318,28 +4505,68 @@
       {
        "fr": "Městečko Trnávka, kulturní dům",
        "to": "Vranová Lhota, obecní úřad",
-       "at": [
-        "17:15"
+       "stops": [
+        "Městečko Trnávka, kulturní dům",
+        "Městečko Trnávka, škola",
+        "Městečko Trnávka, Mezihoří",
+        "Bezděčí u Trnávky, Unerázka",
+        "Bezděčí u Trnávky, rozcestí",
+        "Bezděčí u Trnávky, náves",
+        "Bezděčí u Trnávky, rozcestí",
+        "Bezděčí u Trnávky, Unerázka",
+        "Městečko Trnávka, Plechtinec",
+        "Městečko Trnávka, Stará Roveň",
+        "Městečko Trnávka, Plechtinec",
+        "Městečko Trnávka, Petrůvka, hostinec",
+        "Městečko Trnávka, Pěčíkov, odbočka Bohdalov",
+        "Městečko Trnávka, Bohdalov",
+        "Městečko Trnávka, Pěčíkov",
+        "Vranová Lhota, Hraničky",
+        "Vranová Lhota, Vranová",
+        "Vranová Lhota, obecní úřad"
        ],
-       "stops_via": [
-        "Městečko Trnávka, Stará Roveň"
-       ]
+       "rt": 39,
+       "lay": 2,
+       "at": [
+        "13:15"
+       ],
+       "core_to": "Městečko Trnávka, Plechtinec"
       },
       {
        "fr": "Vranová Lhota, obecní úřad",
        "to": "Městečko Trnávka, kulturní dům",
-       "at": [
-        "16:21"
+       "stops": [
+        "Vranová Lhota, obecní úřad",
+        "Vranová Lhota, Vranová",
+        "Vranová Lhota, Hraničky",
+        "Městečko Trnávka, Pěčíkov",
+        "Městečko Trnávka, Bohdalov",
+        "Městečko Trnávka, Pěčíkov, odbočka Bohdalov",
+        "Městečko Trnávka, Petrůvka, hostinec",
+        "Městečko Trnávka, Plechtinec",
+        "Městečko Trnávka, Stará Roveň",
+        "Městečko Trnávka, Plechtinec",
+        "Bezděčí u Trnávky, Unerázka",
+        "Bezděčí u Trnávky, rozcestí",
+        "Bezděčí u Trnávky, náves",
+        "Bezděčí u Trnávky, rozcestí",
+        "Bezděčí u Trnávky, Unerázka",
+        "Městečko Trnávka, Mezihoří",
+        "Městečko Trnávka, škola",
+        "Městečko Trnávka, kulturní dům"
        ],
-       "stops_via": [
-        "Bezděčí u Trnávky, náves"
+       "rt": 38,
+       "lay": 2,
+       "knot": "Městečko Trnávka, Plechtinec",
+       "knot_rt": 18,
+       "knot_at": [
+        "12:39"
        ]
       }
      ],
-     "why": "Out through Bezděčí, Stará Roveň and Bohdalov as the 15:15 (39 minutes), back through Bezděčí as the 16:21 (21 minutes)."
+     "why": "Every 120, 1 bus: Městečko Trnávka :15 in odd hours – Bezděčí – Stará Roveň – Bohdalov – Vranová Lhota, 39 minutes; Vranová Lhota :21 in even hours back the same way, 38 minutes. The way back is the road of the real 12:20."
     }
-   ],
-   "anchor": "16:00"
+   ]
   },
   "881": {
    "core": [
@@ -2347,7 +4574,7 @@
     "Kunčina, obecní úřad",
     "Kunčina, Nová Ves, točna"
    ],
-   "note": "Hourly: Moravská Třebová :50 (3 minutes earlier before 15:00), Nová Ves :08 (3 minutes earlier before 16:00). Nová Ves has no 17:08.",
+   "note": "Moravská Třebová – Kunčina – Nová Ves every hour, within nine minutes of the real buses: six from Moravská Třebová and five back, none of them at 17:08.",
    "sim": [
     {
      "name": "881",
@@ -2356,62 +4583,123 @@
       {
        "fr": "Moravská Třebová, autobusové nádraží",
        "to": "Kunčina, Nová Ves, točna",
+       "stops": [
+        "Moravská Třebová, autobusové nádraží",
+        "Moravská Třebová, Lanškrounská",
+        "Moravská Třebová, železniční stanice",
+        "Moravská Třebová, Sušice",
+        "Kunčina, Samoty",
+        "Kunčina, dolní",
+        "Kunčina, bytovky",
+        "Kunčina, škola",
+        "Kunčina, obecní úřad",
+        "Kunčina, u kříže",
+        "Kunčina, Nová Ves, dolní",
+        "Kunčina, Nová Ves, kulturní dům",
+        "Kunčina, Nová Ves, točna"
+       ],
+       "rt": 17,
+       "lay": 2,
        "at": [
-        50
+        "12:50"
        ]
       },
       {
        "fr": "Kunčina, Nová Ves, točna",
        "to": "Moravská Třebová, autobusové nádraží",
+       "stops": [
+        "Kunčina, Nová Ves, točna",
+        "Kunčina, Nová Ves, kulturní dům",
+        "Kunčina, Nová Ves, dolní",
+        "Kunčina, u kříže",
+        "Kunčina, obecní úřad",
+        "Kunčina, škola",
+        "Kunčina, bytovky",
+        "Kunčina, dolní",
+        "Kunčina, Samoty",
+        "Moravská Třebová, Sušice",
+        "Moravská Třebová, Lanškrounská",
+        "Moravská Třebová, autobusové nádraží"
+       ],
+       "rt": 16,
+       "lay": 1,
        "at": [
-        8
+        "12:08"
        ]
       }
      ],
-     "why": "Moravská Třebová – Kunčina – Nová Ves, 17 minutes, one minute at the far end as in the timetable."
+     "why": "Every 60, 1 bus: Moravská Třebová :50 – Kunčina – Nová Ves, 17 minutes; Nová Ves :08 back the same way, 16 minutes. The bus turns at Nová Ves in a minute, as the real one does."
     }
    ]
-  },
-  "882": {
-   "core": [
-    "Moravská Třebová, autobusové nádraží",
-    "Borušov, točna"
-   ],
-   "note": "On the card of 880: the same buses run both.",
-   "sim": []
   },
   "883": {
    "core": [
     "Moravská Třebová, autobusové nádraží",
+    "Rozstání, železniční zastávka",
     "Malíkov, náves",
     "Městečko Trnávka, kulturní dům"
    ],
-   "note": "Moravská Třebová 14:35, 15:50 and 18:35, Městečko Trnávka 13:35 and 15:15, one bus. The 15:50 and the 16:14 back only run to and from Malíkov.",
+   "note": "Moravská Třebová – Gruna – Malíkov – Městečko Trnávka every two hours. Simplified: four real buses each way. The 15:50 from Moravská Třebová and the 16:14 back turn at Malíkov, and the 18:35 misses it.",
    "sim": [
     {
      "name": "883",
-     "every": 480,
+     "every": 120,
      "legs": [
       {
        "fr": "Moravská Třebová, autobusové nádraží",
        "to": "Městečko Trnávka, kulturní dům",
-       "at": [
-        "14:35",
-        "15:50"
+       "stops": [
+        "Moravská Třebová, autobusové nádraží",
+        "Linhartice, závod",
+        "Borušov, odbočka",
+        "Gruna, čekárna",
+        "Gruna, Na Rychtě",
+        "Gruna, hrad Radkov",
+        "Radkov",
+        "Rozstání, železniční zastávka",
+        "Rozstání, horní",
+        "Malíkov, rozcestí",
+        "Malíkov, náves",
+        "Malíkov, rozcestí",
+        "Městečko Trnávka, Miltra",
+        "Městečko Trnávka, kulturní dům"
        ],
-       "core_to": "Malíkov, náves",
-       "rt": 30
+       "rt": 30,
+       "lay": 2,
+       "at": [
+        "12:35"
+       ],
+       "core_to": "Rozstání, železniční zastávka"
       },
       {
        "fr": "Městečko Trnávka, kulturní dům",
        "to": "Moravská Třebová, autobusové nádraží",
-       "at": [
-        "13:35",
-        "15:15"
+       "stops": [
+        "Městečko Trnávka, kulturní dům",
+        "Městečko Trnávka, Miltra",
+        "Malíkov, rozcestí",
+        "Malíkov, náves",
+        "Malíkov, rozcestí",
+        "Rozstání, horní",
+        "Rozstání, železniční zastávka",
+        "Radkov",
+        "Gruna, hrad Radkov",
+        "Gruna, Na Rychtě",
+        "Gruna, čekárna",
+        "Borušov, odbočka",
+        "Linhartice, odbočka střelnice",
+        "Moravská Třebová, autobusové nádraží"
+       ],
+       "rt": 30,
+       "lay": 2,
+       "knot": "Rozstání, horní",
+       "knot_rt": 10,
+       "knot_at": [
+        "13:30"
        ]
       }
      ],
-     "why": "Moravská Třebová – Gruna – Malíkov – Městečko Trnávka, 30 minutes; the real 13:35, 14:35, 15:15 and 15:50."
+     "why": "Every 120, 1 bus: Moravská Třebová :35 in even hours – Gruna – Radkov – Malíkov – Městečko Trnávka, 30 minutes; Městečko Trnávka :20 in odd hours back the same way, 30 minutes."
     }
    ]
   },
@@ -2421,49 +4709,61 @@
     "Jevíčko, léčebna",
     "Jevíčko, Zadní Arnoštov"
    ],
-   "note": "One bus from Jevíčko, in the afternoon 14:30 to the sanatorium (léčebna) and 15:30 to Zadní Arnoštov.",
+   "note": "Jevíčko – sanatorium (léčebna) – Zadní Arnoštov, three trips each way at the real minutes from Jevíčko. The 14:30 really turns at the sanatorium and the 15:30 goes straight to Zadní Arnoštov; here every trip serves both.",
    "sim": [
     {
      "name": "884",
-     "every": 120,
+     "every": 480,
      "legs": [
       {
        "fr": "Jevíčko, náměstí",
-       "to": "Jevíčko, léčebna",
-       "at": [
-        "14:30"
-       ],
-       "notvia": [
-        "Jevíčko, Zadní Arnoštov"
-       ]
-      },
-      {
-       "fr": "Jevíčko, léčebna",
-       "to": "Jevíčko, náměstí",
-       "at": [
-        "14:40"
-       ],
-       "notvia": [
-        "Jevíčko, Zadní Arnoštov"
-       ]
-      },
-      {
-       "fr": "Jevíčko, náměstí",
        "to": "Jevíčko, Zadní Arnoštov",
+       "stops": [
+        "Jevíčko, náměstí",
+        "Jevíčko, Svitavská",
+        "Jevíčko, Eden",
+        "Jevíčko, léčebna",
+        "Jevíčko, u kostelíčka",
+        "Jevíčko, Zadní Arnoštov, hájovna",
+        "Jevíčko, Zadní Arnoštov"
+       ],
+       "rt": 11,
+       "lay": 2,
        "at": [
+        "12:25",
+        "14:30",
         "15:30"
-       ]
+       ],
+       "core_to": "Jevíčko, Svitavská"
       },
       {
        "fr": "Jevíčko, Zadní Arnoštov",
        "to": "Jevíčko, náměstí",
-       "at": [
-        "15:38"
+       "stops": [
+        "Jevíčko, Zadní Arnoštov",
+        "Jevíčko, Zadní Arnoštov, hájovna",
+        "Jevíčko, u kostelíčka",
+        "Jevíčko, léčebna",
+        "Jevíčko, Eden",
+        "Jevíčko, Svitavská",
+        "Jevíčko, náměstí"
        ],
-       "lay": 0
+       "rt": 11,
+       "lay": 2,
+       "knot": "Jevíčko, Svitavská",
+       "knot_rt": 9,
+       "knot_at": [
+        "12:47",
+        "14:52",
+        "15:52"
+       ]
       }
      ],
-     "why": "One line with Jevíčko twice in its schedule: to the sanatorium and back in even hours, to Zadní Arnoštov and back past the sanatorium in odd hours. At Zadní Arnoštov the bus turns in the same minute, as in the timetable."
+     "why": "Every 480, 1 bus: Jevíčko 12:25, 14:30 and 15:30 – the sanatorium (léčebna) – Zadní Arnoštov, 11 minutes; Zadní Arnoštov 12:38, 14:43 and 15:43 back the same way, 11 minutes. The bus leaves Zadní Arnoštov two and five minutes after the real 12:36 and 15:38, so that it has time to turn.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
     }
    ]
   },
@@ -2472,15 +4772,28 @@
     "Polička, autobusová stanice",
     "Široký Důl, kulturní dům"
    ],
-   "note": "One bus runs the three town lines 1, 2 and 3 in turn, all day; it changes number at the bus station. All three are one Simutrans line: 1 at 13:10, 2 at 13:45, 3 at 15:05, 1 at 15:30.",
+   "note": "One bus runs the three town lines 1, 2 and 3 in turn; it changes number at the bus station, where everyone gets off. Three separate lines would need three buses. Simplified: between 12:00 and 20:00 the real bus makes this round once, here it runs twice instead of standing for five hours.",
    "sim": [
     {
      "name": "MHD Polička 1 + 2 + 3",
-     "every": 480,
+     "every": 240,
      "legs": [
       {
        "fr": "Polička, autobusová stanice",
        "to": "Polička, autobusová stanice",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, Prima",
+        "Polička, sídliště",
+        "Polička, Starohradská",
+        "Polička, odbočka masokombinát",
+        "Široký Důl, kulturní dům",
+        "Polička, Střítež",
+        "Polička, provozovna ČSAD",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 20,
+       "lay": 2,
        "at": [
         "13:10"
        ]
@@ -2488,12 +4801,6 @@
       {
        "fr": "Polička, autobusová stanice",
        "to": "Polička, autobusová stanice",
-       "at": [
-        "13:45"
-       ],
-       "lines": [
-        "685002"
-       ],
        "stops": [
         "Polička, autobusová stanice",
         "Polička, Prima",
@@ -2514,17 +4821,18 @@
         "Polička, Palackého náměstí",
         "Polička, autobusová stanice"
        ],
-       "rt": 30
+       "rt": 30,
+       "lay": 2,
+       "at": [
+        "13:45"
+       ],
+       "lines": [
+        "685002"
+       ]
       },
       {
        "fr": "Polička, autobusová stanice",
        "to": "Polička, autobusová stanice",
-       "at": [
-        "15:05"
-       ],
-       "lines": [
-        "685003"
-       ],
        "stops": [
         "Polička, autobusová stanice",
         "Polička, most",
@@ -2539,17 +4847,37 @@
         "Polička, most",
         "Polička, autobusová stanice"
        ],
-       "rt": 20
+       "rt": 20,
+       "lay": 2,
+       "at": [
+        "15:05"
+       ],
+       "lines": [
+        "685003"
+       ]
       },
       {
        "fr": "Polička, autobusová stanice",
        "to": "Polička, autobusová stanice",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, Prima",
+        "Polička, sídliště",
+        "Polička, Starohradská",
+        "Polička, odbočka masokombinát",
+        "Široký Důl, kulturní dům",
+        "Polička, Střítež",
+        "Polička, provozovna ČSAD",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 20,
+       "lay": 2,
        "at": [
         "15:30"
        ]
       }
      ],
-     "why": "Four loops from the bus station: line 1 at 13:10 and 15:30 (housing estate, Široký Důl, Střítež; 20 minutes), line 2 at 13:45 (round the town; 30 minutes), line 3 at 15:05 (dam and Modřec; 20 minutes). One bus.",
+     "why": "Every 240, 1 bus, four rows with one time each, all from the bus station and back: line 1 at 13:10 and 17:10 (housing estate, Široký Důl, Střítež; 20 minutes), line 2 at 13:45 and 17:45 (round the town; 30 minutes), line 3 at 15:05 and 19:05 (dam and Modřec; 20 minutes), line 1 again at 15:30 and 19:30.",
      "window": [
       "13:00",
       "16:00"
@@ -2562,7 +4890,7 @@
     "Polička, autobusová stanice",
     "Polička, Penzion"
    ],
-   "note": "A loop round the town, in the afternoon at 13:45. One bus runs the three town lines 1, 2 and 3 in turn, all day; it changes number at the bus station. It is on the card of MHD Polička 1.",
+   "note": "A loop round the town, really at 13:45. On the card of MHD Polička 1: one bus runs the three town lines in turn.",
    "sim": []
   },
   "685003": {
@@ -2570,7 +4898,7 @@
     "Polička, autobusová stanice",
     "Polička, Modřec, rybník"
    ],
-   "note": "A loop to the dam and Modřec, in the afternoon at 15:05. One bus runs the three town lines 1, 2 and 3 in turn, all day; it changes number at the bus station. It is on the card of MHD Polička 1.",
+   "note": "A loop to the dam and Modřec, really at 15:05. On the card of MHD Polička 1: one bus runs the three town lines in turn.",
    "sim": []
   },
   "685010": {
@@ -2588,16 +4916,6 @@
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        "12:15"
-       ],
-       "via": [
-        "Litomyšl, Kornice"
-       ],
-       "notvia": [
-        "Litomyšl, Lidická",
-        "Litomyšl, Pazucha"
-       ],
        "stops": [
         "Litomyšl, autobusové nádraží",
         "Litomyšl, Dukelská",
@@ -2656,22 +4974,64 @@
         "Litomyšl, Dukelská",
         "Litomyšl, autobusové nádraží"
        ],
-       "rt": 107
+       "rt": 107,
+       "lay": 2,
+       "at": [
+        "12:15"
+       ],
+       "via": [
+        "Litomyšl, Kornice"
+       ],
+       "notvia": [
+        "Litomyšl, Lidická",
+        "Litomyšl, Pazucha"
+       ]
       },
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Litomyšl, Pazucha",
+       "stops": [
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, Průmyslová",
+        "Litomyšl, Trstěnická",
+        "Litomyšl, sokolovna",
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, nemocnice",
+        "Litomyšl, Zdeňka Kopala",
+        "Litomyšl, U Plovárny",
+        "Litomyšl, Smetanovo náměstí-u věže",
+        "Litomyšl, Havlíčkova",
+        "Litomyšl, Zahájí, Družstevní",
+        "Litomyšl, Zahájí, Končinská",
+        "Litomyšl, Lány, vodovody",
+        "Litomyšl, Lány, U Babky",
+        "Litomyšl, Kornice",
+        "Litomyšl, Nedošín, Teroz",
+        "Litomyšl, Nedošín, Žabárna",
+        "Litomyšl, Nedošín, točna",
+        "Litomyšl, Nedošín, Žabárna",
+        "Litomyšl, Adfors",
+        "Litomyšl, Nedošín, Rybářství",
+        "Litomyšl, Husova čtvrť",
+        "Litomyšl, vlakové nádraží",
+        "Litomyšl, T. G. Masaryka-u nadchodu",
+        "Litomyšl, poliklinika",
+        "Litomyšl, ulice 17. listopadu",
+        "Litomyšl, Dukelská",
+        "Litomyšl, autobusové nádraží",
+        "Litomyšl, zámek",
+        "Litomyšl, Suchá",
+        "Litomyšl, Pazucha"
+       ],
+       "rt": 69,
+       "lay": 2,
        "at": [
         "14:15"
-       ],
-       "rt": 69
+       ]
       },
       {
        "fr": "Litomyšl, Pazucha",
        "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        "15:25"
-       ],
        "stops": [
         "Litomyšl, Pazucha",
         "Litomyšl, Suchá",
@@ -2698,17 +5058,15 @@
         "Litomyšl, Na Výsluní",
         "Litomyšl, autobusové nádraží"
        ],
-       "rt": 45
+       "rt": 45,
+       "lay": 1,
+       "at": [
+        "15:25"
+       ]
       },
       {
        "fr": "Litomyšl, autobusové nádraží",
        "to": "Litomyšl, autobusové nádraží",
-       "at": [
-        "16:30"
-       ],
-       "via": [
-        "Litomyšl, Lidická"
-       ],
        "stops": [
         "Litomyšl, autobusové nádraží",
         "Litomyšl, Lidická",
@@ -2745,10 +5103,17 @@
         "Litomyšl, sportovní areál",
         "Litomyšl, autobusové nádraží"
        ],
-       "rt": 62
+       "rt": 62,
+       "lay": 2,
+       "at": [
+        "16:30"
+       ],
+       "via": [
+        "Litomyšl, Lidická"
+       ]
       }
      ],
-     "why": "One circuit: bus station 12:15 (Nedošín ring, Záhradí loop, Nedošín ring the other way), 14:15 (Trstěnická, Nedošín ring, Pazucha), Pazucha 15:25 (Nedošín ring), bus station 16:30 (Záhradí loop, Nedošín ring, sports ground). The bus station is passed several times on the way without a time."
+     "why": "Every 360, 1 bus, one circuit in four rows: bus station 12:15 (Nedošín ring, Záhradí loop, Nedošín ring the other way), 14:15 (Trstěnická, Nedošín ring, Pazucha), Pazucha 15:25 (Nedošín ring), bus station 16:30 (Záhradí loop, Nedošín ring, sports ground). The bus passes the bus station several times on the way without a time."
     }
    ]
   },
@@ -2760,7 +5125,7 @@
     "Litomyšl, autobusové nádraží",
     "Hradec Králové, Terminál HD"
    ],
-   "note": "Coach Olomouc – Svitavy – Litomyšl – Hradec Králové. This timetable has no trip beyond these two cities, although the line is named Veselí nad Moravou – Praha. On workdays Olomouc 7:35 and Hradec Králové 11:40.",
+   "note": "Coach Olomouc – Svitavy – Litomyšl – Hradec Králové at its real minutes, one trip each way a day. The line is named Veselí nad Moravou – Praha, but no trip of this timetable goes beyond these two cities. The afternoon repeats, 15:35 and 19:40, have no real coach.",
    "sim": [
     {
      "name": "721852",
@@ -2769,6 +5134,21 @@
       {
        "fr": "Olomouc, Tržnice plocha",
        "to": "Hradec Králové, Terminál HD",
+       "stops": [
+        "Olomouc, Tržnice plocha",
+        "Mohelnice, autobusová stanice",
+        "Moravská Třebová, autobusové nádraží",
+        "Svitavy, autobusové nádraží",
+        "Litomyšl, autobusové nádraží",
+        "Vysoké Mýto, autobusové nádraží",
+        "Holice, autobusové nádraží",
+        "Chvojenec, obecní úřad",
+        "Býšť, škola",
+        "Hradec Králové, Na Brně",
+        "Hradec Králové, Terminál HD"
+       ],
+       "rt": 165,
+       "lay": 2,
        "at": [
         "7:35"
        ]
@@ -2776,36 +5156,346 @@
       {
        "fr": "Hradec Králové, Terminál HD",
        "to": "Olomouc, Tržnice plocha",
+       "stops": [
+        "Hradec Králové, Terminál HD",
+        "Hradec Králové, Na Brně",
+        "Býšť, škola",
+        "Chvojenec, obecní úřad",
+        "Holice, autobusové nádraží",
+        "Vysoké Mýto, autobusové nádraží",
+        "Litomyšl, autobusové nádraží",
+        "Svitavy, autobusové nádraží",
+        "Moravská Třebová, autobusové nádraží",
+        "Mohelnice, autobusová stanice",
+        "Olomouc, Tržnice plocha"
+       ],
+       "rt": 170,
+       "lay": 2,
        "at": [
         "11:40"
        ]
       }
      ],
-     "why": "The real 7:35 and 11:40, 165 and 170 minutes, one coach; the afternoon repeats are 15:35 and 19:40.",
+     "why": "Every 480, one coach: Olomouc 7:35 – Mohelnice – Moravská Třebová – Svitavy – Litomyšl – Vysoké Mýto – Holice – Hradec Králové, 165 minutes; Hradec Králové 11:40 back the same way, 170 minutes.",
      "window": [
       "7:00",
       "13:00"
      ]
     }
    ]
+  },
+  "680075": {
+   "core": [
+    "Polička, autobusová stanice",
+    "Skuteč, náměstí",
+    "Chrudim, autobusová stanice",
+    "Čáslav, autobusová stanice",
+    "Praha, Černý Most"
+   ],
+   "note": "Coach Praha – Čáslav – Chrudim – Skuteč – Proseč – Polička. It runs only on some days: the 15:00 from Praha on Fridays, the 16:45 from Polička on Sundays and holidays, with a few exceptions, and neither between 24 December and 2 January. Its other trips are not typed: Chrudim – Praha at 12:12 and Polička – Pardubice at 19:00 on Fridays, Pardubice – Polička and back on Saturdays and Sundays, and on Sundays Pardubice – Chrudim at 17:45, Chrudim – Pardubice at 18:05 and Praha – Slatiňany at 21:00.",
+   "sim": [
+    {
+     "name": "680075",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Praha, Černý Most",
+       "to": "Polička, autobusová stanice",
+       "stops": [
+        "Praha, Černý Most",
+        "Čáslav, železniční stanice",
+        "Čáslav, autobusová stanice",
+        "Vrdy, Horní Bučice",
+        "Vrdy, Dolní Bučice",
+        "Podhořany u Ronova, hostinec",
+        "Podhořany u Ronova, Nový Dvůr",
+        "Bukovina u Přelouče",
+        "Stojice, hlavní silnice",
+        "Heřmanův Městec, náměstí",
+        "Bylany, hlavní silnice",
+        "Chrudim, Markovice, prodejna",
+        "Chrudim, Čáslavská",
+        "Chrudim, autobusová stanice",
+        "Chrudim, Kalábrie",
+        "Slatiňany, prodejna",
+        "Orel",
+        "Zaječice",
+        "Chrast, náměstí",
+        "Chrast, Podlažice",
+        "Skuteč, Přibylov",
+        "Skuteč, náměstí",
+        "Skuteč, Lažany",
+        "Předhradí",
+        "Perálec, Kutřín",
+        "Perálec",
+        "Zderaz, obecní úřad",
+        "Proseč, náměstí",
+        "Proseč, Paseky, rozhledna",
+        "Borová, železniční stanice",
+        "Široký Důl, Babka",
+        "Polička, u divadla",
+        "Polička, most",
+        "Polička, autobusová stanice"
+       ],
+       "rt": 188,
+       "lay": 2,
+       "at": [
+        "15:00"
+       ]
+      },
+      {
+       "fr": "Polička, autobusová stanice",
+       "to": "Praha, Černý Most",
+       "stops": [
+        "Polička, autobusová stanice",
+        "Polička, most",
+        "Polička, u divadla",
+        "Široký Důl, Babka",
+        "Borová, železniční stanice",
+        "Proseč, Paseky, rozhledna",
+        "Proseč, náměstí",
+        "Zderaz, obecní úřad",
+        "Perálec",
+        "Perálec, Kutřín",
+        "Předhradí",
+        "Skuteč, Lažany",
+        "Skuteč, náměstí",
+        "Skuteč, Přibylov",
+        "Chrast, Chacholice",
+        "Chrast, Podlažice, most",
+        "Chrast, Podlažice",
+        "Chrast, náměstí",
+        "Zaječice",
+        "Orel",
+        "Slatiňany, prodejna",
+        "Chrudim, Borzna",
+        "Chrudim, autobusová stanice",
+        "Chrudim, Čáslavská",
+        "Chrudim, Markovice, prodejna",
+        "Bylany, hlavní silnice",
+        "Heřmanův Městec, náměstí",
+        "Stojice, hlavní silnice",
+        "Bukovina u Přelouče",
+        "Podhořany u Ronova, Nový Dvůr",
+        "Podhořany u Ronova, hostinec",
+        "Vrdy, Dolní Bučice",
+        "Vrdy, Horní Bučice",
+        "Čáslav, autobusová stanice",
+        "Čáslav, železniční stanice",
+        "Praha, Černý Most"
+       ],
+       "rt": 190,
+       "lay": 2,
+       "at": [
+        "16:45"
+       ]
+      }
+     ],
+     "why": "Every 480, 2 buses: Praha, Černý Most 15:00 – Čáslav – Heřmanův Městec – Chrudim – Chrast – Skuteč – Proseč – Polička, 188 minutes; Polička 16:45 back the same way, 190 minutes.",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ]
   }
  },
- "unmodelled": {},
+ "unmodelled": {
+  "Třebařov, Koruna, Rychnov na Moravě": "860 and 870, on Orlickoústecko.",
+  "Němčice, Zhoř and Člupek; Litomyšl, Záhradí, Invekta": "930 and 933, on Orlickoústecko.",
+  "Sloupnice, lihovar": "932, on Orlickoústecko.",
+  "Březová nad Svitavou – Rozhraní – Letovice": "273 (728273), on Blanensko · Boskovicko.",
+  "Jevíčko, Jaroměřice and Slatina, the lines of Jihomoravský kraj": "251, 272, 290 and 291, on Blanensko · Boskovicko.",
+  "Jevíčko – Jaroměřice – Konice": "935 (780935), on Prostějovsko.",
+  "Korouhev, dolní, pošta and kostel": "135 (842135), on Žďársko.",
+  "Pustá Kamenice; Borová, pletárna": "832, 770 and 831, on Chrudimsko.",
+  "Gruna, Žipotín; Borušov, Svojanov": "251 (933251) and 241 (933241) to Mohelnice, on Zábřežsko · Mohelnicko.",
+  "Coach Brno – Svitavy – Litomyšl – Hradec Králové (371)": "On the page Brno: buses.",
+  "Coach Konice – Moravská Třebová – Králíky – Hanušovice (780853)": "On Prostějovsko.",
+  "Litomyšl, Kornice, Končiny": "No bus until 31 May 2027, while 901 runs on its detour.",
+  "Mohelnice – Vranová Lhota": "245 (933245), on Zábřežsko · Mohelnicko.",
+  "Coach Plzeň – Praha – Litomyšl – Ukraine (000324)": "No coach has ever been recorded on it, so it seems not to run."
+ },
  "coverage_exceptions": {
-  "Choceň, kino": "A stop in Choceň, five minutes past the railway station, on two afternoon trips of 818 (17:32 and 18:31). Six lines of the neighbouring sheets stop there all afternoon (903, 926, 940, 943, 615 and 222)."
+  "Choceň, kino": "A stop five minutes past the railway station, on three afternoon trips of 818 (Litomyšl 16:55, Choceň 12:31 and 18:31). Six lines of the neighbouring pages stop there all afternoon: 903, 926, 940 and 943 (Orlickoústecko), 615 (Pardubicko) and 222 (Královéhradecký kraj)."
  },
  "owner_checks": [
   [
    "036",
-   "036 runs every hour from both ends with 4 buses, although Svitavy has no bus at 16:05 and after 17:05.",
-   "every two hours (Svitavy 13:05, 15:05, 17:05; Hradec Králové 13:05, 15:05, 17:05), 2 buses."
+   "Typed: 036 every 60. Real trips more than 15 minutes from a slot: Hradec Králové 19:35. Slots with no real bus within 15 minutes: Hradec Králové 19:05; Svitavy railway station 16:05, 18:05, 19:05.",
+   "every two hours (Svitavy 13:05, 15:05, 17:05; Hradec Králové the same), 2 buses instead of 4, but then only half of the real buses from Hradec Králové."
+  ],
+  [
+   "800",
+   "Typed: 800 every 60. Real trips more than 15 minutes from a slot: Svitavy 13:32. Slots with no real bus within 15 minutes: Jevíčko 19:50; Svitavy 13:05, 19:05.",
+   "the real minutes, every 480: at least 4 buses, the same as here."
+  ],
+  [
+   "801",
+   "Typed: 801 every 60. Real trips more than 15 minutes from a slot: Litomyšl 18:40; Svitavy 12:55. Slots with no real bus within 15 minutes: Litomyšl 12:20, 18:20, 19:20; Svitavy railway station 12:12, 19:12.",
+   "the real minutes, every 480: at least 3 buses instead of 2."
+  ],
+  [
+   "805",
+   "Typed: 805 every 240. Real trips more than 15 minutes from a slot: Svitavy 12:05. Slots with no real bus within 15 minutes: Svitavy 13:05, 19:05; Česká Třebová 12:20.",
+   "the three real trips each way every 480, by Třebovice out and straight back, also 1 bus; Opatovec would then have no bus to or from Opatov and Česká Třebová."
+  ],
+  [
+   "808",
+   "Typed: 808 every 90. Real trips more than 15 minutes from a slot: Dětřichov 13:01, 14:01, 18:31; Svitavy 12:36, 13:35, 18:05. Slots with no real bus within 15 minutes: Dětřichov 12:04, 13:34, 18:04, 19:34; Svitavy 13:08, 17:38, 19:08.",
+   "every 60 (Svitavy :35, Dětřichov :01, the real minutes until 15:00), also 1 bus, eight each way."
+  ],
+  [
+   "809",
+   "Typed: 809 every 120. Real trips more than 15 minutes from a slot: Svitavy 12:42, 14:39, 16:19; Svojanov 15:27. Slots with no real bus within 15 minutes: Svitavy 13:45, 15:45, 19:45; Svojanov 14:40.",
+   "the real minutes, every 480: at least 2 buses instead of 1."
+  ],
+  [
+   "811",
+   "Typed: 811 every 120 and 811 Vendolí every 120. Real trips more than 15 minutes from a slot: Litomyšl 12:45, 13:55, 14:55, 17:55; Čistá 14:27. Slots with no real bus within 15 minutes: Litomyšl 12:12, 13:13, 15:13, 18:12; Svitavy 19:15.",
+   "both ends at :20 and :00 as most real buses, 3 buses instead of 2."
+  ],
+  [
+   "850",
+   "Typed: 850 every 90. Real trips more than 15 minutes from a slot: Brněnec 12:25; Březová nad Svitavou 14:20; Svitavy 14:34, 17:42, 19:32. Slots with no real bus within 15 minutes: Brněnec 13:21, 14:51, 19:21; Svitavy 12:35, 14:05, 17:05, 18:35.",
+   "the real minutes, every 480: at least 2 buses instead of 1."
+  ],
+  [
+   "851",
+   "Typed: 851 every 90. Real trips more than 15 minutes from a slot: Brněnec 13:55, 14:45, 16:55; Svitavy 12:37, 15:32, 18:32. Slots with no real bus within 15 minutes: Brněnec 14:15, 15:45, 17:15, 18:45; Svitavy 12:01, 18:01, 19:31.",
+   "the real minutes, every 480: at least 2 buses instead of 1."
+  ],
+  [
+   "853",
+   "Typed: 853 every 90. Real trips more than 15 minutes from a slot: Březová nad Svitavou 12:03, 17:30; Vítějeves 13:56. Slots with no real bus within 15 minutes: Bohuňov 14:12, 17:12, 18:42; Březová nad Svitavou 17:47, 19:17.",
+   "the real minutes, every 480: at least 2 buses instead of 1."
+  ],
+  [
+   "880",
+   "Typed: 880 + 882 every 60. Real trips more than 15 minutes from a slot: Moravská Třebová 12:16. Slots with no real bus within 15 minutes: Moravská Třebová 12:48, 17:48, 18:48, 19:20, 19:48; Svitavy 12:03, 17:03.",
+   "880 every 60 and 882 on its own every 90, 3 buses instead of 2."
+  ],
+  [
+   "910",
+   "Typed: 910 Luková every 120. Slots with no real bus within 15 minutes: Lanškroun 18:30; Svitavy 17:35, 19:35.",
+   "the real minutes, every 480: at least 1 bus, the same as here."
+  ],
+  [
+   "814",
+   "Typed: 814 Holice every 160. Real trips more than 15 minutes from a slot: Holice 12:48, 13:48. Slots with no real bus within 15 minutes: Holice 13:31, 16:11; Vysoké Mýto 15:25.",
+   "814 Holice at the real minutes, every 480: 2 buses instead of 1. 814 every 240 (Litomyšl 14:25, Pardubice 15:57): 1 bus instead of 2, but no bus near the real 17:18."
+  ],
+  [
+   "816",
+   "Typed: 816 every 120, 816 Desná every 120 and 816 Budislav every 120. Real trips more than 15 minutes from a slot: Litomyšl 16:20, 17:40. Slots with no real bus within 15 minutes: Budislav 12:29, 16:29, 18:29; Litomyšl 12:00, 17:23, 18:00, 19:23.",
+   "the real minutes, every 480: at least 3 buses, the same as here."
+  ],
+  [
+   "818",
+   "Typed: 818 every 60. Real trips more than 15 minutes from a slot: Litomyšl 18:22. Slots with no real bus within 15 minutes: Litomyšl 17:55, 18:55, 19:55.",
+   "the real minutes, every 480: at least 2 buses, the same as here."
+  ],
+  [
+   "819",
+   "Typed: 819 every 120 and 819 Haberka every 120. Real trips more than 15 minutes from a slot: Litomyšl 12:50, 19:55; Nové Hrady 14:10. Slots with no real bus within 15 minutes: Litomyšl 12:25, 13:20, 18:25, 19:20; Nové Hrady 13:20, 14:32, 18:32, 19:20.",
+   "the real minutes, every 480: at least 2 buses, the same as here."
+  ],
+  [
+   "901",
+   "Typed: 901 every 60. Slots with no real bus within 15 minutes: Litomyšl 18:36; Ústí nad Orlicí 19:31.",
+   "Litomyšl :41 and Ústí nad Orlicí :28 as most real buses, 3 buses instead of 2."
+  ],
+  [
+   "921",
+   "Typed: 921 every 120 and 921 Nová Sídla every 120. Real trips more than 15 minutes from a slot: Litomyšl 12:45, 13:48; Vysoké Mýto 12:50, 15:55, 17:50. Slots with no real bus within 15 minutes: Litomyšl 14:18, 19:25; Vysoké Mýto 13:18, 15:18, 16:32, 18:32.",
+   "the real minutes, every 480: at least 3 buses instead of 2."
+  ],
+  [
+   "824",
+   "Typed: 824 every 120. Real trips more than 15 minutes from a slot: Litomyšl 12:50, 14:50. Slots with no real bus within 15 minutes: Litomyšl 13:45, 15:45, 19:45.",
+   "one line every 240 with four rows, by Desná and by Krásnoves in turn: 1 bus instead of 2, but Zrnětín would have two buses to Litomyšl, really three."
+  ],
+  [
+   "825",
+   "Typed: 825 every 60. Real trips more than 15 minutes from a slot: Polička 13:55. Slots with no real bus within 15 minutes: Litomyšl 12:03, 13:03, 17:03, 18:03; Polička 16:35, 17:35, 18:35, 19:35.",
+   "every 90 minutes (Polička 12:35, Litomyšl 12:03), also 1 bus, five from Polička and six from Litomyšl."
+  ],
+  [
+   "827",
+   "Typed: 827 every 120 and 827 Střítež every 120. Real trips more than 15 minutes from a slot: Litomyšl 12:05, 14:15; Polička 13:25, 14:05, 14:55. Slots with no real bus within 15 minutes: Litomyšl 18:55; Polička 12:35, 13:45, 14:35, 18:35, 19:45.",
+   "the real minutes, every 480: at least 3 buses instead of 2."
+  ],
+  [
+   "828",
+   "Typed: 828 every 80 and 828 Pomezí every 80. Real trips more than 15 minutes from a slot: Polička 12:10, 13:40; Svitavy 14:55; Svitavy railway station 12:15, 16:15. Slots with no real bus within 15 minutes: Polička 15:50, 18:00, 18:30, 19:20, 19:50; Svitavy 19:53; Svitavy railway station 12:35, 16:35, 17:55.",
+   "one line every 60 with four rows at the real minutes (Polička :10 and :40, Svitavy :20 and :55), 3 buses instead of 2. As two lines it would take 4."
+  ],
+  [
+   "834",
+   "Typed: 834 every 120. Real trips more than 15 minutes from a slot: Bohuňov 12:45. Slots with no real bus within 15 minutes: Bohuňov 13:44, 17:44, 19:44; Polička 18:40.",
+   "the real trips every 480, 2 buses instead of 1."
+  ],
+  [
+   "835",
+   "Typed: 835 every 120. Real trips more than 15 minutes from a slot: Bystré 14:23; Polička 13:23. Slots with no real bus within 15 minutes: Bystré 17:23, 19:23; Polička 12:53, 18:53.",
+   "the real trips every 480, 2 buses instead of 1."
+  ],
+  [
+   "839",
+   "Typed: 839 every 120. Real trips more than 15 minutes from a slot: Polička 19:05; Rohozná 12:50. Slots with no real bus within 15 minutes: Polička 18:45; Rohozná 19:25.",
+   "every 90 minutes to Rohozná only, 1 bus instead of 2, but no bus on to Bohuňov."
+  ],
+  [
+   "840",
+   "Typed: 840 every 60. Slots with no real bus within 15 minutes: Olešnice 13:44, 18:44, 19:44; Polička 12:35, 18:35.",
+   "the real minutes, every 480: at least 2 buses, the same as here."
+  ],
+  [
+   "861",
+   "Typed: 861 Velké Opatovice every 120 and 861 přehrada every 120. Real trips more than 15 minutes from a slot: Křenov 16:14. Slots with no real bus within 15 minutes: Jevíčko 17:48; Moravská Třebová 18:35, 19:35.",
+   "the real minutes, every 480: at least 3 buses instead of 2."
+  ],
+  [
+   "862",
+   "Typed: 862 every 120. Real trips more than 15 minutes from a slot: Jevíčko 13:55, 18:50; Kladky 19:10; Víska u Jevíčka 14:00. Slots with no real bus within 15 minutes: Jevíčko 13:15, 19:15; Kladky 14:00, 18:00.",
+   "the real minutes, every 480: at least 2 buses instead of 1."
+  ],
+  [
+   "865",
+   "Typed: 865 every 120. Real trips more than 15 minutes from a slot: Městečko Trnávka 14:25; Stará Roveň 13:46; Vranová Lhota 14:52. Slots with no real bus within 15 minutes: Městečko Trnávka 19:15; Vranová Lhota 14:21, 18:21.",
+   "the real minutes, every 480: at least 2 buses instead of 1."
+  ],
+  [
+   "881",
+   "Typed: 881 every 60. Slots with no real bus within 15 minutes: Moravská Třebová 18:50, 19:50; Nová Ves 12:08, 17:08, 19:08.",
+   "the real minutes, every 480: at least 2 buses instead of 1."
+  ],
+  [
+   "883",
+   "Typed: 883 every 120. Real trips more than 15 minutes from a slot: Malíkov 16:14; Moravská Třebová 15:50; Městečko Trnávka 12:50. Slots with no real bus within 15 minutes: Moravská Třebová 16:35; Městečko Trnávka 17:20, 19:20.",
+   "the real minutes, every 480: at least 2 buses instead of 1."
+  ],
+  [
+   "685001",
+   "Typed every 240: lines 1, 2, 3 and 1 at 13:10, 13:45, 15:05 and 15:30, as in reality, and again at 17:10, 17:45, 19:05 and 19:30, when no real bus runs.",
+   "the round every 480, only the four real trips, also 1 bus."
+  ],
+  [
+   "680075",
+   "Typed at the real 15:00 from Praha (Fridays) and 16:45 from Polička (Sundays). The coach from Praha is at Polička at 18:08, after the 16:45, so the round takes 2 coaches; really there is one.",
+   "Polička at 18:12 instead of 16:45: 1 coach."
   ]
  ],
  "network_state": [
   [
    "in",
+   "Polička, bus station and railway station",
+   "The regional buses set everyone down at the railway station and start at the bus station beside it, so both are in the stop lists. The time is typed at the bus station."
+  ],
+  [
+   "in",
    "901 Litomyšl – Ústí nad Orlicí, detour until 31 May 2027",
-   "The detour timetable is modelled; it skips Nedošín and Kornice on the way out of Litomyšl."
+   "The detour timetable is typed; it misses Nedošín and Kornice on the way out of Litomyšl."
   ],
   [
    "in",
@@ -2814,8 +5504,8 @@
   ],
   [
    "out",
-   "Polička – Praha (680075) and Moravská Třebová – Mohelnice (680885)",
-   "They run only on Fridays, weekends or Sundays."
+   "Moravská Třebová – Mohelnice (680885)",
+   "It runs only on Sundays and holidays."
   ]
  ]
 }

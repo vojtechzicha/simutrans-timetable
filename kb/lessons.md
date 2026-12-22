@@ -989,3 +989,13 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **The plan does not know lines that don't run on its Tuesday.** A copy of `registers/HKK/coach_days.py` with this kraj's towns found 21: weekend coaches, and 762 Rožnov – Pustevny, a line for the season on top of 662. Run it for every kraj and name what is left out.
 - **A run of 390 register pages at one every 4 seconds was too fast** (429 and a browser check). After a 21-minute break one page every 8.5 – 9 seconds went through. Sessions share the site: one reads at a time, and says "go" to the next.
 - **Town lines carry the town in their name** ("MHD Uherské Hradiště 1"): two towns of one kraj both had an "MHD 1".
+
+## 22 Dec — Pardubický kraj redone, and 38 thin places in Jihomoravský
+- **"No village is thin" was wrong.** `village_check.py` adds both directions and all parts of a village together. Counted per direction, per part and per town the buses go to, five published Jihomoravský pages had 38 real gaps (a village with a bus out and none back; a part of a village on no line). A sum hides a one-way gap:
+  count the way a passenger stands at the stop. The owner had been told "0 thin"; the correction went out the same evening, with a table of the existing lines that changed.
+- **Two valid versions of one licence.** An export can hold a regular and a diversion timetable for the same day, and a comparison that accepts any of them calls everything identical. Compare version by version (`registers/PAK/jdfdiff_strict.py`), then decide per line which one is typed and say so on the card.
+- **"Continues as line…" has local wording.** MHD Chrudim writes "pokračuje ze zastávky … jako linka č. …", the fourth form after "(přímý vůz)", "(bez přestupu)" and "pokračuje na lince číslo". Print the distinct notes of a kraj once and read them all.
+- **Intervals of 45, 80 and 90 minutes are fine** where they fit the real buses and save a bus; the interval must divide 1440.
+- **A town line's regional bus keeps its regional object.** The page asked for "VZ-MHDLitomysl-…" while the same bus existed as "VZ-IREDO-…". Before a vehicle goes on the art list, look for it under every system name.
+- **What the pakset leaves out on purpose is not "to draw".** Its TODO.md has the list (stand-in buses in another operator's paint): name the nearest object and say that this paint has none.
+- **Notes that no page prints are lost.** `network_state` "in" entries (detours, the two stops at Polička) were written by the designers and shown nowhere. A page-only sentence goes into `extra.json` "how" or on the card.

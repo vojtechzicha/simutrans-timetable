@@ -1,3 +1,102 @@
-======== pardubicko 1 legs read at a midpoint
+======== pardubicko 47 legs read at a midpoint
+[ok] 602: Hlavní nádraží -> bytovky (core_to Syrovátka, železniční stanice Dobřeni)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('15:20', 'empty', '')]
+[ok] 602: bytovky -> Hlavní nádraží (knot Osičky, Agrodružstvo)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:29', 'term', 'Dobřenice, bytovky')]
+[ok] 617: Terminál HD -> obecní úřad (core_to Opatovice nad Labem, obecní úřad)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:25', 'term', 'Čeperka, obecní úřad'), ('15:10', 'path', 'Opatovice nad Labem, obecní úřad')]
+[ok] 617: obecní úřad -> Terminál HD (knot Opatovice nad Labem, obecní úřad)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:00', 'term', 'Čeperka, obecní úřad'), ('15:46', 'path', 'Opatovice nad Labem, obecní úřad')]
+[ok] 200: Hlavní nádraží -> nemocnice (core_to Rychnov nad Kněžnou, střed)
+      afternoon trips {'term': 2}; window slots [('16:07', 'term', 'Rychnov nad Kněžnou, nemocnice')]
+[ok] 610: Hlavní nádraží -> náměstí (core_to Holice, autobusové nádraží)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('15:32', 'term', 'Horní Jelení, náměstí'), ('16:32', 'empty', '')]
+[ok] 610: náměstí -> Hlavní nádraží (knot Holice, autobusové nádraží)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('15:30', 'path', 'Holice, autobusové nádraží'), ('16:30', 'path', 'Holice, autobusové nádraží')]
+[BRANCH] 603: Hlavní nádraží -> Soběslavova (core_to Býšť, střed)
+      afternoon trips {'term': 1, 'branch': 1}; window slots [('13:20', 'empty', '')]
+      ends off the path: {'branch: Holice, autobusové nádraží': 1}
+[BRANCH] 603: Soběslavova -> Hlavní nádraží (core_to Sezemice, pošta)
+      afternoon trips {'branch': 2}; window slots [('14:25', 'empty', '')]
+      ends off the path: {'branch: Sezemice, Havlíčkova': 2}
+[ok] 603 Bělečko: Hlavní nádraží -> Bělečko (core_to Býšť, střed)
+      afternoon trips {'term': 2}; window slots [('14:20', 'empty', '')]
+[ok] 603 Bělečko: Bělečko -> Hlavní nádraží (core_to Sezemice, pošta)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('13:27', 'empty', '')]
+[ok] 680: pošta -> pošta (core_to Sezemice, Počaply, Chalupy)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('13:40', 'term', 'Sezemice, pošta'), ('14:40', 'path', 'Sezemice, zámostí')]
+[ok] 650: náměstí -> Terminál HD (core_to Býšť, hostinec)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:28', 'empty', '')]
+[ok] 650: Terminál HD -> náměstí (core_to Holice, autobusové nádraží)
+      afternoon trips {'path': 2}; window slots [('16:21', 'empty', '')]
+[ok] 650 Bělečko: autobusové nádraží -> Terminál HD (core_to Býšť, Koliba, vysílač)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('16:37', 'empty', '')]
+[ok] 609: Hlavní nádraží -> náměstí (core_to Dašice, náměstí)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('15:35', 'path', 'Ostřetín, Vysoká u Holic, motorest'), ('16:35', 'term', 'Horní Jelení, náměstí')]
+[ok] 609: náměstí -> Hlavní nádraží (knot Dašice, náměstí)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('15:36', 'empty', ''), ('16:36', 'empty', '')]
+[ok] 608: Hlavní nádraží -> náměstí (core_to Hrochův Týnec, Stíčany, hostinec)
+      afternoon trips {'term': 2}; window slots [('16:10', 'term', 'Chrast, náměstí')]
+[ok] 611: autobusové nádraží -> autobusové nádraží (knot Jaroslav, náves)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:14', 'path', 'Jaroslav, náves'), ('15:46', 'term', 'Vysoké Mýto, autobusové nádraží')]
+[ok] 615: autobusové nádraží -> železniční stanice (knot Horní Jelení, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:45', 'empty', '')]
+[ok] 615: železniční stanice -> autobusové nádraží (core_to Horní Jelení, náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:35', 'term', 'Holice, autobusové nádraží')]
+[ok] 616: autobusové nádraží -> Trusnov (core_to Uhersko, železniční stanice-přejezd)
+      afternoon trips {'term': 1}; window slots [('13:20', 'empty', ''), ('14:50', 'term', 'Trusnov')]
+[ok] 616: Trusnov -> autobusové nádraží (knot Uhersko)
+      afternoon trips {'term': 2}; window slots [('13:52', 'term', 'Trusnov')]
+[ok] 607: Hlavní nádraží -> železniční stanice (core_to Rohovládova Bělá, BUS terminál)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('16:10', 'term', 'Chlumec nad Cidlinou, železniční stanice'), ('17:10', 'term', 'Chlumec nad Cidlinou, železniční stanice')]
 [ok] 607: železniční stanice -> Hlavní nádraží (core_to Rohovládova Bělá, BUS terminál)
       afternoon trips {'term': 3, 'path': 1}; window slots [('15:45', 'term', 'Pardubice, Hlavní nádraží'), ('16:45', 'path', 'Rohovládova Bělá, BUS terminál')]
+[ok] 635: železniční stanice Dobřenice -> autobusové nádraží (core_to Rohovládova Bělá, BUS terminál)
+      afternoon trips {'path': 2}; window slots [('16:02', 'empty', '')]
+[ok] 620: autobusové nádraží -> Terminál HD (core_to Lázně Bohdaneč, autobusové nádraží)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:40', 'term', 'Hradec Králové, Terminál HD')]
+[ok] 620: Terminál HD -> autobusové nádraží (core_to Břehy, hostinec)
+      afternoon trips {'term': 1}; window slots [('15:43', 'term', 'Přelouč, autobusové nádraží')]
+[ok] 620 Lohenice: Terminál HD -> autobusové nádraží (core_to Břehy, hostinec)
+      afternoon trips {'term': 2}; window slots [('14:38', 'term', 'Přelouč, autobusové nádraží')]
+[beyond] 628: BUS terminál -> autobusové nádraží (core_to Sopřeč, socha svatého Václava)
+      afternoon trips {'beyond': 1, 'term': 1, 'path': 2}; window slots [('16:39', 'empty', '')]
+      ends off the path: {'beyond: Přelouč, Jaselská': 1}
+[ok] 605 Heřmanův Městec: náměstí -> Hlavní nádraží (core_to Choltice, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:40', 'empty', '')]
+[ok] 627: autobusové nádraží -> náměstí (core_to Choltice, náměstí)
+      afternoon trips {'term': 1}; window slots [('14:26', 'term', 'Heřmanův Městec, náměstí')]
+[ok] 627: náměstí -> autobusové nádraží (core_to Choltice, náměstí)
+      afternoon trips {'term': 2}; window slots [('15:14', 'term', 'Přelouč, autobusové nádraží')]
+[ok] 627: autobusové nádraží -> náměstí (core_to Choltice, náměstí)
+      afternoon trips {'path': 2, 'term': 1}; window slots []
+[ok] 627: náměstí -> autobusové nádraží (knot Choltice, náměstí)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('13:53', 'path', 'Choltice, náměstí')]
+[ok] 621 Bílé Vchynice: autobusové nádraží -> Bílé Vchynice, točna (core_to Hlavečník)
+      afternoon trips {'term': 2}; window slots [('14:25', 'empty', '')]
+[beyond] 621 Bílé Vchynice: Bílé Vchynice, točna -> autobusové nádraží (core_to Břehy, obecní úřad)
+      afternoon trips {'beyond': 1, 'term': 2}; window slots [('15:07', 'term', 'Přelouč, autobusové nádraží')]
+      ends off the path: {'beyond: Přelouč, Jaselská': 1}
+[ok] 621 Labské Chrčice: autobusové nádraží -> Labské Chrčice (core_to Selmice)
+      afternoon trips {'term': 2}; window slots [('15:25', 'term', 'Labské Chrčice')]
+[ok] 621 Labské Chrčice: Labské Chrčice -> autobusové nádraží (core_to Selmice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:12', 'empty', '')]
+[ok] 622: autobusové nádraží -> železniční stanice (core_to Újezd u Přelouče)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('15:45', 'path', 'Újezd u Přelouče'), ('17:15', 'empty', '')]
+[beyond] 622: železniční stanice -> autobusové nádraží (core_to Strašov, křižovatka)
+      afternoon trips {'beyond': 1, 'term': 1, 'path': 2}; window slots [('16:29', 'empty', '')]
+      ends off the path: {'beyond: Přelouč, Jaselská': 1}
+[ok] 623: železniční stanice -> křižovatka (core_to Zdechovice, lom)
+      afternoon trips {'path': 1}; window slots [('14:25', 'empty', '')]
+[ok] 623: křižovatka -> železniční stanice (knot Zdechovice, lom)
+      afternoon trips {'term': 1}; window slots [('15:30', 'term', 'Řečany nad Labem, křižovatka')]
+[beyond] 625: železniční stanice -> železniční stanice (core_to Litošice)
+      afternoon trips {'beyond': 1, 'path': 1, 'term': 2}; window slots [('14:25', 'empty', '')]
+      ends off the path: {'beyond: Semtěš, za křižovatkou': 1}
+[beyond] 625: železniční stanice -> železniční stanice (core_to Brloh)
+      afternoon trips {'term': 2, 'beyond': 1}; window slots [('15:25', 'beyond', 'Lipoltice, stará hasičská zbrojnice')]
+      ends off the path: {'beyond: Lipoltice, stará hasičská zbrojnice': 1}
+[ok] MHD Přelouč: Lipiny -> Štěpánov (core_to Přelouč, železniční stanice)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('16:25', 'path', 'Přelouč, železniční stanice'), ('17:25', 'empty', '')]
+[ok] MHD Přelouč: Štěpánov -> železniční stanice (core_to Přelouč, Masarykovo náměstí)
+      afternoon trips {'term': 4}; window slots [('15:46', 'term', 'Přelouč, železniční stanice'), ('16:46', 'term', 'Přelouč, železniční stanice')]

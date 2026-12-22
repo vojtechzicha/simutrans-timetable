@@ -1,0 +1,11 @@
+
+svitavsko: 800 (every 60) + svitavsko: 880 + 882 (every 60)
+   Svitavy, autobusové nádraží -> Moravská Třebová, autobusové nádraží: 4 together; mean wait real 27, typed 28 min; different departures real 11, typed 9
+      shift 800 by +3: wait here -4.1 min, its fit 3.5 -> 4.5, worst other road +0.9
+
+orlickoustecko: 860 Rychnov horní (every 120) + orlickoustecko: 910 + 870 (every 120)
+   Moravská Třebová, autobusové nádraží -> Lanškroun, autobusové nádraží: 4 together; mean wait real 26, typed 24 min; different departures real 12, typed 12
+      shift 860 Rychnov horní by -28: wait here -6.1 min, its fit 29.2 -> 28.3, worst other road -2.5
+      shift 910 + 870 by +6: wait here -1.7 min, its fit 29.4 -> 31.0, worst other road +0.5
+
+7 pairs leave together 4 times or more; 5 of them left out: the wait is no longer than really, and no shift shortens it by 3 minutes (--all shows them)

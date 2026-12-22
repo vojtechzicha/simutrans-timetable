@@ -25,6 +25,11 @@
    departures plus the merged minutes. A terminus with no exact stretch of 2+ departures but at most 8 departures in the
    whole day gets "Departure every 1440" with every departure of the day as Offset + Also at (exact, the fork allows
    intervals dividing 1440). Every terminus is a turning loop or turning point, so every value is set 1 min early (-1).
+5. State flag typed_rows (22 Dec 2026): every row is hand-set in fit_overrides; row['x'] holds what the card says about it
+   (the longest stretch 13:00-18:30, nearest 16:00, where the typed slots are exactly the real departures, and the real departures of the
+   afternoon), row['run'] the running time of the real trip at the typed minutes. Vehicles = fifo_need: total minutes of
+   running and waiting over the period of the typed slots, every turn at least turn_min; nothing is added for trips that
+   have no slot.
 """
 import argparse, collections, math, re
 from common import state, load, save, der, runfit, loop_shift, cycle_need_peak, min_turnaround, blocks, active_at, hm, hhmm
@@ -79,6 +84,49 @@ def deviation(f, deps, lo, hi):
     slots = [x for x in range(lo - 60, hi + 60) if (x in f['R'] if f['I'] == 1440 else x % f['I'] in set(f['R']))]
     ds = [min(abs(x - y) for y in slots) for x in deps if lo <= x < hi] if slots else []
     return max(ds) if ds else 0
+
+def fifo_need(rows, runs, turn):
+    """vehicles for the typed rows of one line, exact: each arrival takes the next free slot of the next entry at least `turn` min
+    later, first in first out, over the common period of the intervals. rows = dict(every, real); returns (vehicles, waits)."""
+    P = 1
+    for r in rows: P = math.lcm(P, r['every'])
+    tot = 0; waits = []; sl = [sorted(t for t in range(P) if t % r['every'] in {x % r['every'] for x in r['real']}) for r in rows]
+    assert len({len(x) for x in sl}) == 1, ('ends at different rates', [(r['every'], r['real']) for r in rows])
+    n = len(sl[0])
+    for i, dep in enumerate(sl):
+        nx = sl[(i + 1) % len(sl)]; k = 0
+        while True:
+            w = [nx[(j + k) % n] + P * ((j + k) // n) - t - runs[i] for j, t in enumerate(dep)]
+            if min(w) >= turn: break
+            k += 1
+        tot += runs[i] * n + sum(w); waits.append([min(w), max(w)])
+    assert tot % P == 0, (tot, P)
+    return tot // P, waits
+
+def typed_row(tr, sibs, f, o, d, t0):
+    """what a hand-set row stands for: the line's trips that run from o to d (or past them), but not a sibling line's own trips"""
+    P_ = []
+    for t in tr:
+        ns = [nm(x) for x in t['stops']]
+        if o not in ns or {ns[0], ns[-1]} & DEPOTS or frozenset((ns[0], ns[-1])) in sibs: continue
+        i = ns.index(o); j = [k for k in range(i + 1, len(ns)) if ns[k] == d]
+        if j:
+            j = j[-1] if o == d else j[0]
+            P_.append((t['times'][i], t['times'][j] - t['times'][i], tuple(ns[i:j + 1])))
+    P_.sort(); I, R = f['I'], {x % f['I'] for x in f['R']}
+    typed = lambda m, k=0: any((m + e) % I in R for e in range(-k, k + 1))
+    real = sorted([m for m, _, _ in P_ if 780 <= m <= 1110] + f.get('plus', [])); best = (0, None, None)      # 13:00-18:30
+    for i in range(len(real)):
+        for j in range(i, len(real)):
+            a, b = real[i], real[j]
+            if real[i:j + 1] == [x for x in range(a, b + 1) if x % I in R] and (j - i + 1, -abs(a + b - 1920)) > (best[0], -abs((best[1] or 0) + (best[2] or 0) - 1920)): best = (j - i + 1, a, b)
+    hit = []
+    for k, lo, hi in ((0, t0 - 120, t0 + 120), (1, t0 - 120, t0 + 120), (1, 720, 1200), (5, 720, 1200), (1440, 0, 2000)):
+        hit = [p for p in P_ if lo <= p[0] < hi and typed(p[0], min(k, 60))] if k < 1440 else P_
+        if hit: break
+    c = collections.Counter(p[2] for p in hit); top = max(c.values())
+    run = min((p for p in hit if c[p[2]] == top), key=lambda p: abs(p[0] - t0 - 15))[1]
+    return dict(n=best[0], a=best[1], b=best[2], real=real), run
 
 out = {}; sim = []
 order = [(g, L) for g, ls in S['groups'].items() for L in ls]
@@ -197,6 +245,10 @@ for grp, L in order:
                            deps=[hhmm(x) for x in allm if W[0] <= x < W[1]], note=fo.get('note', '') if fo else '')
             else:
                 row = dict(stop=o, to=d, every=None, hour=[x % 60 for x in real16], deps=[hhmm(x) for x in allm if W[0] <= x < W[1]])
+            if S.get('typed_rows'):
+                assert fo and f, ('row not set by hand', b['id'], o, d)
+                sibs = {q for q, _ in chosen} - ({frozenset((o, d))} if not b.get('legs') else {frozenset(x) for x in b['legs']})
+                row['x'], row['run'] = typed_row(tr, sibs, dict(f, plus=fo.get('plus', [])), o, d, t0); row['run'] = fo.get('run', row['run'])
             rows.append(row)
         b['rows'] = rows
         if not S.get('size_from_pattern'): sim.append(dict(id=b['id'], line=L, group=grp, main=i == 0, **{k: v for k, v in b.items() if k != 'id'}))
@@ -215,8 +267,10 @@ for grp, L in order:
             n, cyc, _w = tl.pattern_need([dict(every=r['every'], real=set(r['real'])) for r in R_], [run(r['stop'], r['to']) for r in R_],
                                          [max(2, lay.get(r['stop'], S['layover'])) for r in R_], t0)
             for k in ('onroad_extra', 'min_one'): b.pop(k, None)
+            if S.get('typed_rows'):
+                n, w = fifo_need(R_, [r['run'] for r in R_], S['turn_min']); cyc = round(n * R_[0]['every'] / len(R_[0]['real'])); b['waits'] = w
             b.update(need=n, cycle=cyc, how='typed slots', pattern=n)
-        extra = onroad - sum(b['need'] for b in brs)
+        extra = 0 if S.get('typed_rows') else onroad - sum(b['need'] for b in brs)
         if extra > 0: brs[0]['need'] += extra; brs[0]['onroad_extra'] = extra
         for b in brs:
             no = S.get('need_overrides', {}).get(b['id'])

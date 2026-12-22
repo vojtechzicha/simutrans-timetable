@@ -1,0 +1,121 @@
+# Simplify check, chrudimsko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 9)
+2. SWITCH: 5 Simutrans lines change number; each must be a through join
+   625003 MHD Chrudim 3 + 5 + 1: 625001 / 625003 / 625005
+   625003 MHD Chrudim 3 + 5 + 4: 625003 / 625004 / 625005
+   754 754 + 750: 750 / 754
+   708 708 + 706: 706 / 708
+   651 651 + 652: 651 / 652
+
+3-4. TRIPS and RATE of the public lines that changed (38): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   238      real   2 |   2 →   2 |   2 |   2 →   2 |   4 →   2
+   604      real  14 |   8 →   3 |   5 |   8 →   5 |   8 →  12
+   606      real  19 |  13 →  11 |  15 |  13 →  15 |  13 →  16
+   625002   real   4 |   2 →   4 |   4 |   2 →   4 |   2 →   6
+   651      real  11 |   6 →   5 |   7 |   6 →   5 |   6 →  14
+   652      real   4 |   2 →   0 |   0 |   2 →   0 |   2 →   6
+   702      real  21 |  10 →   7 |  11 |  10 →  11 |  10 →  18
+   703      real  12 |   8 →   9 |  10 |   8 →  10 |   8 →  18
+   704      real   7 |   6 →   5 |   7 |   6 →   7 |   6 →   8
+   705      real   6 |   4 →   5 |   6 |   4 →   6 |   4 →   8
+   706      real   9 |   6 →   5 |   7 |   7 →   7 |  10 →  12
+   707      real   8 |   3 →   5 |   6 |   3 →   6 |   3 →  12
+   708      real   7 |   6 →   3 |   6 |   6 →   5 |   6 →   8
+   709      real   7 |   7 →   7 |   7 |   7 →   7 |  16 →   8
+   710      real  10 |  10 →   4 |   4 |  10 →   4 |  16 →  10
+   711      real   4 |   3 →   3 |   3 |   3 →   3 |   3 →   4
+   712      real   6 |   3 →   4 |   6 |   3 →   6 |   3 →   3
+   713      real  15 |   7 →   6 |  10 |   7 →  10 |   8 →  16
+   714      real  15 |  10 →   6 |   8 |  10 →   8 |  10 →  16
+   715      real   7 |   4 →   4 |   4 |   4 →   4 |   4 →   8
+   720      real  10 |   8 →   3 |   4 |   8 →   4 |   8 →  16
+   730      real   7 |   6 →   6 |   7 |   6 →   7 |   6 →  10
+   731      real   5 |   4 →   3 |   3 |   4 →   3 |   4 →   8
+   750      real  15 |   6 →   8 |   8 |   6 →   7 |   6 →  14
+   754      real  11 |   8 →  10 |  11 |   8 →  11 |   8 →  14
+   755      real  13 |  11 →   6 |   9 |  11 →   8 |  12 →  16
+   758      real  10 |   6 →   2 |   4 |   6 →   4 |   6 →  11
+   770      real   8 |   4 →   2 |   2 |   4 →   2 |   4 →   8
+   774      real   5 |   4 →   3 |   4 |   4 →   4 |   4 →   8
+   777      real  11 |   4 →   4 |   5 |   4 →   5 |   4 →  12
+   778      real  12 |  10 →   3 |   7 |  10 →   7 |  10 →  11
+   780      real  17 |  14 →  14 |  15 |  14 →  13 |  14 →  22
+   781      real   9 |   8 →   9 |   9 |   8 →   9 |   8 →  16
+   782      real  10 |   5 →   2 |   3 |   5 →   3 |   4 →  11
+   783      real   4 |   4 →   2 |   2 |   4 →   2 |   4 →   4
+   785      real  15 |   8 →   8 |  12 |   8 →  12 |   8 →  18
+   831      real  24 |  19 →  13 |  21 |  17 →  16 |  22 →  24
+   832      real   9 |   4 →   2 |   3 |   2 →   2 |   4 →  10
+
+LOST trips (had a slot, now none within 10 min or cut short): 61
+   604/19 Pardubice, Hlavní nádraží 12:54 → Heřmanův Městec, nádraží 13:30: nearest slot 40 min off
+   604/13 Heřmanův Městec, nádraží 13:02 → Třemošnice, autobusová stanice 13:25: nearest slot 20 min off
+   604/18 Třemošnice, autobusová stanice 14:28 → Pardubice, Hlavní nádraží 15:37: nearest slot 22 min off
+   604/41 Třemošnice, autobusová stanice 14:56 → Běstvina, zámek 15:04: nearest slot 27 min off
+   604/26 Běstvina, zámek 18:30 → Pardubice, Hlavní nádraží 19:32: nearest slot 14 min off
+   606/18 Heřmanův Městec, nádraží 13:32 → Pardubice, Hlavní nádraží 14:05: nearest slot 27 min off
+   651/12 Skuteč, náměstí 14:05 → Dašice, náměstí 15:07: its slot stops short of the last stop
+   651/15 Dašice, náměstí 15:30 → Uhersko, železniční stanice 16:06: nearest slot 15 min off
+   651/21 Luže, autobusová stanice 18:02 → Skuteč, náměstí 18:15: nearest slot 25 min off
+   651/4 Skuteč, náměstí 18:17 → Uhersko, železniční stanice 18:53: nearest slot 12 min off
+   652/3 Dašice, náměstí 15:08 → Pardubice, Hostovice 15:21: nearest slot 12 min off
+   652/4 Pardubice, Hostovice 15:21 → Dašice, náměstí 15:29: nearest slot 14 min off
+   702/31 Hlinsko, nádraží 14:20 → Chrudim, autobusová stanice 15:38: nearest slot 26 min off
+   702/39 Hlinsko, nádraží 16:31 → Chrudim, autobusová stanice 17:40: nearest slot 15 min off
+   702/40 Chrudim, autobusová stanice 16:35 → Hlinsko, Srní 17:38: nearest slot 14 min off
+   702/41 Hlinsko, nádraží 17:28 → Chrudim, autobusová stanice 18:30: nearest slot 18 min off
+   703/13 Vysoké Mýto, autobusové nádraží 14:24 → Chrudim, autobusová stanice 15:26: nearest slot 11 min off
+   708/14 Bojanov, Kovářov, muzeum 17:28 → Chrudim, autobusová stanice 18:00: nearest slot 21 min off
+   710/18 Čáslav, železniční stanice 12:18 → Chrudim, autobusová stanice 13:17: nearest slot 30 min off
+   710/21 Chrudim, autobusová stanice 12:42 → Heřmanův Městec, nádraží 12:59: nearest slot 30 min off
+   710/23 Chrudim, autobusová stanice 13:42 → Čáslav, železniční stanice 14:42: nearest slot 30 min off
+   710/26 Čáslav, železniční stanice 15:18 → Chrudim, autobusová stanice 16:17: nearest slot 30 min off
+   710/1019 Chrudim, autobusová stanice 15:42 → Čáslav, železniční stanice 16:42: nearest slot 30 min off
+   710/36 Čáslav, železniční stanice 19:18 → Chrudim, autobusová stanice 20:14: nearest slot 30 min off
+   713/18 Heřmanův Městec, nádraží 14:52 → Chrudim, autobusová stanice 15:18: nearest slot 23 min off
+   714/8 Třemošnice, autobusová stanice 13:35 → Chrudim, autobusová stanice 14:20: nearest slot 38 min off
+   714/16 Třemošnice, autobusová stanice 15:15 → Chrudim, autobusová stanice 16:01: nearest slot 21 min off
+   714/12 Třemošnice, autobusová stanice 16:30 → Chrudim, autobusová stanice 17:16: nearest slot 26 min off
+   714/17 Chrudim, autobusová stanice 16:35 → Třemošnice, autobusová stanice 17:26: nearest slot 25 min off
+   715/2 Prachovice, závod 13:16 → Seč, náměstí 13:29: nearest slot 75 min off
+   720/16 Heřmanův Městec, nádraží 14:13 → Míčov-Sušice, Míčov, točna 14:25: nearest slot 30 min off
+   720/9 Třemošnice, autobusová stanice 14:30 → Heřmanův Městec, nádraží 15:00: nearest slot 12 min off
+   720/11 Míčov-Sušice, Míčov, točna 15:34 → Heřmanův Městec, nádraží 15:49: nearest slot 37 min off
+   720/12 Heřmanův Městec, nádraží 16:05 → Třemošnice, autobusová stanice 16:37: nearest slot 38 min off
+   720/13 Třemošnice, autobusová stanice 17:10 → Heřmanův Městec, nádraží 17:40: nearest slot 28 min off
+   731/10 Nasavrky, náměstí 15:20 → Hodonín 15:23: nearest slot 75 min off
+   731/11 Hodonín 15:23 → Nasavrky, náměstí 15:26: nearest slot 40 min off
+   750/24 Pardubice, Hlavní nádraží 15:15 → Hlinsko, nádraží 16:35: nearest slot 28 min off
+   750/3 Hlinsko, nádraží 18:10 → Pardubice, Hlavní nádraží 19:27: nearest slot 32 min off
+   755/23 Hlinsko, nádraží 13:06 → Krouna, kampelička 14:00: its slot stops short of the last stop
+   755/26 Krouna, kampelička 14:10 → Hlinsko, nádraží 14:54: nearest slot 21 min off
+   755/30 Krouna, kampelička 15:35 → Hlinsko, nádraží 16:20: nearest slot 26 min off
+   758/15 Hlinsko, nádraží 14:35 → Krucemburk, náměstí Jana Zrzavého 15:05: nearest slot 35 min off
+   758/22 Krucemburk, náměstí Jana Zrzavého 15:18 → Hlinsko, nádraží 15:43: nearest slot 24 min off
+   758/5 Hlinsko, nádraží 16:22 → Krucemburk, náměstí Jana Zrzavého 16:45: nearest slot 18 min off
+   770/35 Skuteč, náměstí 14:53 → Krouna, Čachnov, železniční stanice 15:22: nearest slot 14 min off
+   770/40 Krouna, Čachnov, železniční stanice 15:27 → Skuteč, náměstí 15:50: nearest slot 18 min off
+   777/12 Hlinsko, nádraží 17:20 → Skuteč, náměstí 17:50: nearest slot 20 min off
+   777/13 Skuteč, náměstí 18:03 → Hlinsko, nádraží 18:28: nearest slot 22 min off
+   778/20 Skuteč, náměstí 12:03 → Hlinsko, nádraží 12:37: nearest slot 35 min off
+   778/9 Hlinsko, nádraží 14:33 → Skuteč, náměstí 15:08: nearest slot 42 min off
+   778/14 Skuteč, náměstí 17:12 → Hlinsko, nádraží 17:48: nearest slot 16 min off
+   780/23 Skuteč, náměstí 13:20 → Chrudim, autobusová stanice 14:20: nearest slot 17 min off
+   782/10 Chroustovice, náměstí 13:22 → Chrast, náměstí 13:43: nearest slot 20 min off
+   782/17 Chrast, náměstí 15:21 → Rosice, Bor u Chroustovic 15:32: nearest slot 19 min off
+   782/18 Rosice, Bor u Chroustovic 15:36 → Chrast, náměstí 15:50: nearest slot 16 min off
+   783/1 Bořice, Podbor 13:02 → Hrochův Týnec, náměstí 13:06: nearest slot 14 min off
+   783/5 Chrast, náměstí 14:45 → Chrast, náměstí 15:25: no slot
+   831/23 Proseč, náměstí 16:45 → Skuteč, náměstí 17:06: nearest slot 12 min off
+   832/13 Polička, autobusová stanice 14:08 → Hlinsko, nádraží 14:56: nearest slot 42 min off
+   832/14 Hlinsko, nádraží 15:10 → Polička, autobusová stanice 16:02: nearest slot 30 min off
+
+5. STOPS no longer served by any line: 2
+   Chlumětín, Krejcar
+   Kameničky
+
+6. BUSES 70 → 69; Simutrans lines 53 → 57, unchanged 7
+   gone: 750 Chrudim (1), 730 + 731 (1), 713 + 712 (1), 713 + 712 + 714 + 715 (1), 713 + 720 (1), 606 + 604 (1), 606 + 604 Běstvina (1), 606 Heřmanův Městec (1), 604 + 606 (1), 755 Krouna (2), 755 Svratouch (1), 651 + 650652 (1)
+   new: 754 Údavy (1), 730 Miřetice (1), 731 (1), 709 Vejvanovice (1), 707 Proseč (1), 713 (1), 713 Stolany (1), 712 (1), 714 Ronov (1), 604 (2), 755 (1), 785 Střemošice (1), 651 (1), 651 + 652 (1), 703 Blížňovice (1), 703 Poděčely (1)
+   changed: MHD Chrudim 2 (1 → 1), 750 (1 → 2), 754 + 750 (1 → 1), 702 (4 → 3), 705 (1 → 1), 730 (1 → 1), 704 (1 → 1), 709 (1 → 1), 707 (1 → 1), 708 + 706 (1 → 1), 710 (3 → 2), 711 (1 → 1), 714 (2 → 2), 715 (1 → 1), 720 (1 → 1), 606 (3 → 3), 755 Dědová (1 → 1), 758 (1 → 1), 777 (1 → 1), 778 (2 → 1), 832 (1 → 2), 831 (3 → 2), 831 Miřetín (1 → 1), 238 (1 → 1), 770 (1 → 1), 774 (1 → 1), 780 (2 → 1), 780 Nová Ves (1 → 1), 780 Slatiňany (1 → 1), 781 (1 → 1), 782 (1 → 1), 783 (1 → 1), 785 (1 → 1), 703 (3 → 1)

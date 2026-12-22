@@ -1,5 +1,133 @@
-======== chrudimsko 2 legs read at a midpoint
-[ok] 702: autobusová stanice -> Srní (core_to Hlinsko, nádraží)
-      afternoon trips {'term': 3, 'path': 1}; window slots [('13:21', 'term', 'Hlinsko, Srní'), ('14:21', 'path', 'Hlinsko, nádraží'), ('15:21', 'term', 'Hlinsko, Srní'), ('16:35', 'term', 'Hlinsko, Srní')]
+======== chrudimsko 64 legs read at a midpoint
+[ok] MHD Chrudim 2: Průmyslová II -> Na Větrníku (knot Chrudim, Dopravní terminál)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:25', 'term', 'Chrudim, Průmyslová II'), ('17:43', 'path', 'Chrudim, Dopravní terminál'), ('18:50', 'path', 'Chrudim, Dopravní terminál')]
+[ok] 750: Hlavní nádraží -> nádraží (core_to Trhová Kamenice, náměstí)
+      afternoon trips {'term': 2}; window slots [('14:25', 'empty', '')]
+[ok] 750: nádraží -> Hlavní nádraží (core_to Trhová Kamenice, náměstí)
+      afternoon trips {'path': 3}; window slots [('14:42', 'path', 'Chrudim, autobusová stanice')]
+[ok] 754 + 750: náměstí -> Vršov (core_to Horní Bradlo, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:36', 'term', 'Horní Bradlo, Vršov'), ('15:22', 'term', 'Horní Bradlo, Vršov'), ('17:36', 'path', 'Horní Bradlo, autobusová stanice')]
+[ok] 754 + 750: Vršov -> náměstí (knot Horní Bradlo, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:53', 'term', 'Horní Bradlo, Vršov'), ('15:40', 'term', 'Horní Bradlo, Vršov'), ('17:53', 'empty', '')]
+[ok] 754 Údavy: škola Smetanova -> náměstí (core_to Ždírec nad Doubravou, Údavy)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:35', 'path', 'Ždírec nad Doubravou, Údavy')]
+[ok] 754 Údavy: náměstí -> škola Smetanova (core_to Hlinsko, nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:10', 'path', 'Hlinsko, nádraží')]
+[ok] 702: autobusová stanice -> Srní (core_to Miřetice, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:21', 'term', 'Hlinsko, Srní')]
+[ok] 702: Srní -> autobusová stanice (core_to Slatiňany, střed)
+      afternoon trips {'term': 2}; window slots [('14:42', 'empty', '')]
+[ok] 702: autobusová stanice -> Srní (core_to Miřetice, autobusová stanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:21', 'path', 'Hlinsko, nádraží')]
+[ok] 702: Srní -> autobusová stanice (core_to Slatiňany, střed)
+      afternoon trips {'term': 3}; window slots [('13:42', 'empty', '')]
+[ok] 705: autobusová stanice -> Šiškovice (core_to Slatiňany, Trpišov)
+      afternoon trips {'term': 3}; window slots [('13:35', 'term', 'Licibořice, Šiškovice'), ('14:45', 'term', 'Licibořice, Šiškovice'), ('16:05', 'term', 'Licibořice, Šiškovice'), ('19:35', 'empty', '')]
+[ok] 705: Šiškovice -> autobusová stanice (knot Slatiňany, Trpišov)
+      afternoon trips {'term': 2}; window slots [('12:12', 'empty', ''), ('14:12', 'term', 'Licibořice, Šiškovice'), ('15:34', 'term', 'Licibořice, Šiškovice'), ('16:43', 'empty', '')]
+[ok] 731: náměstí -> Chlum, zvonice (core_to Hodonín)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:05', 'term', 'Krásné, Chlum, zvonice')]
+[ok] 707: autobusová stanice -> zámek (core_to Bojanov, kostel)
+      afternoon trips {'path': 1}; window slots []
+[ok] 707: zámek -> autobusová stanice (core_to Seč, náměstí)
+      afternoon trips {'path': 1}; window slots []
+[ok] 707 Proseč: autobusová stanice -> zámek (core_to Bojanov, kostel)
+      afternoon trips {'path': 1}; window slots []
+[ok] 707 Proseč: zámek -> autobusová stanice (core_to Seč, náměstí)
+      afternoon trips {}; window slots [('16:52', 'empty', '')]
+[ok] 708 + 706: autobusová stanice -> kostel (core_to Bojanov, Hrbokov, točna)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:46', 'path', 'Bojanov, Kovářov, muzeum')]
+[ok] 710: autobusová stanice -> železniční stanice (core_to Heřmanův Městec, nádraží)
+      afternoon trips {'term': 4}; window slots [('14:42', 'term', 'Čáslav, železniční stanice')]
+[ok] 713: autobusová stanice -> náměstí (core_to Heřmanův Městec, nádraží)
+      afternoon trips {'term': 1}; window slots [('16:44', 'empty', '')]
+[ok] 713: náměstí -> autobusová stanice (knot Heřmanův Městec, nádraží)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:43', 'empty', '')]
+[ok] 713 Stolany: autobusová stanice -> náměstí (core_to Heřmanův Městec, nádraží)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('15:46', 'term', 'Ronov nad Doubravou, náměstí')]
+[ok] 713 Stolany: náměstí -> autobusová stanice (knot Heřmanův Městec, nádraží)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:47', 'term', 'Ronov nad Doubravou, náměstí')]
+[ok] 712: náměstí -> náměstí (core_to Ronov nad Doubravou, Moravany)
+      afternoon trips {'path': 2}; window slots [('12:42', 'path', 'Ronov nad Doubravou, Moravany'), ('13:40', 'path', 'Ronov nad Doubravou, Moravany'), ('15:45', 'path', 'Ronov nad Doubravou, Moravany')]
+[ok] 714: autobusová stanice -> autobusová stanice (core_to Heřmanův Městec, nádraží)
+      afternoon trips {}; window slots [('15:40', 'empty', ''), ('17:00', 'empty', '')]
+[ok] 714: autobusová stanice -> autobusová stanice (core_to Heřmanův Městec, nádraží)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:36', 'empty', ''), ('16:56', 'empty', '')]
+[ok] 714 Ronov: náměstí -> závod (core_to Třemošnice, autobusová stanice)
+      afternoon trips {'term': 1}; window slots [('14:07', 'term', 'Prachovice, závod'), ('18:45', 'empty', '')]
+[ok] 715: náměstí -> závod (core_to Třemošnice, Starý Dvůr)
+      afternoon trips {}; window slots [('16:55', 'empty', '')]
+[ok] 715: závod -> Hoješín (core_to Seč, náměstí)
+      afternoon trips {'path': 1, 'term': 1}; window slots []
+[ok] 715: Hoješín -> autobusová stanice (core_to Třemošnice, Starý Dvůr)
+      afternoon trips {'term': 1, 'path': 1}; window slots []
+[ok] 720: nádraží -> náměstí (core_to Třemošnice, autobusová stanice)
+      afternoon trips {'path': 2}; window slots [('15:15', 'empty', '')]
+[ok] 720: náměstí -> nádraží (knot Třemošnice, autobusová stanice)
+      afternoon trips {'path': 2}; window slots [('16:05', 'empty', '')]
+[ok] 606: Hlavní nádraží -> náměstí (core_to Heřmanův Městec, nádraží)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('16:20', 'path', 'Heřmanův Městec, nádraží'), ('17:20', 'term', 'Seč, náměstí')]
+[ok] 606: náměstí -> Hlavní nádraží (knot Heřmanův Městec, nádraží)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('15:33', 'term', 'Seč, náměstí'), ('16:33', 'path', 'Heřmanův Městec, nádraží')]
+[ok] 604: Hlavní nádraží -> zámek (core_to Heřmanův Městec, nádraží)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('13:34', 'empty', ''), ('14:54', 'path', 'Třemošnice, autobusová stanice')]
+[ok] 604: zámek -> Hlavní nádraží (knot Heřmanův Městec, nádraží)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('13:24', 'empty', ''), ('14:44', 'empty', '')]
+[ok] 755: nádraží -> kampelička (core_to Svratka, autobusová stanice)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('14:20', 'term', 'Krouna, kampelička')]
+[ok] 755: kampelička -> nádraží (knot Svratouch, horní)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:09', 'empty', '')]
+[beyond] 755 Dědová: nádraží -> horní (core_to Dědová)
+      afternoon trips {'beyond': 1, 'path': 1}; window slots []
+      ends off the path: {'beyond: Krouna, kampelička': 1}
+[ok] 758: nádraží -> náměstí Jana Zrzavého (core_to Studnice, Košinov)
+      afternoon trips {'term': 2}; window slots [('15:10', 'empty', '')]
+[ok] 758: náměstí Jana Zrzavého -> nádraží (knot Studnice, Košinov)
+      afternoon trips {'term': 2}; window slots [('14:12', 'empty', ''), ('15:42', 'empty', '')]
+[ok] 777: náměstí -> nádraží (core_to Pokřikov)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:25', 'empty', ''), ('15:45', 'term', 'Hlinsko, nádraží')]
+[ok] 832: nádraží -> autobusová stanice (core_to Borová, železniční stanice)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('16:10', 'path', 'Borová, železniční stanice')]
+[ok] 832: autobusová stanice -> nádraží (knot Borová, železniční stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:20', 'empty', '')]
+[ok] 831: autobusová stanice -> Žďárec u Skutče, železniční  (core_to Proseč, náměstí)
+      afternoon trips {'term': 4}; window slots [('16:05', 'term', 'Skuteč, Žďárec u Skutče, železniční stanice'), ('17:05', 'term', 'Skuteč, Žďárec u Skutče, železniční stanice')]
+[ok] 831: Žďárec u Skutče, železniční  -> autobusová stanice (core_to Proseč, náměstí)
+      afternoon trips {'term': 4}; window slots [('16:00', 'empty', ''), ('17:00', 'empty', '')]
+[ok] 770: náměstí -> Čachnov, železniční stanice (core_to Krouna, kampelička)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:07', 'empty', '')]
+[ok] 770: Čachnov, železniční stanice -> náměstí (knot Krouna, kampelička)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:45', 'empty', '')]
+[BRANCH] 780: autobusová stanice -> náměstí (core_to Chrast, náměstí)
+      afternoon trips {'path': 2, 'term': 1, 'branch': 1}; window slots [('14:08', 'term', 'Skuteč, náměstí')]
+      ends off the path: {'branch: Skuteč, KB': 1}
+[ok] 780: náměstí -> autobusová stanice (knot Chrast, náměstí)
+      afternoon trips {'term': 3}; window slots [('15:03', 'empty', '')]
+[ok] 780 Nová Ves: autobusová stanice -> náměstí (core_to Chrast, náměstí)
+      afternoon trips {'term': 3}; window slots [('15:08', 'term', 'Skuteč, náměstí')]
+[ok] 780 Nová Ves: náměstí -> autobusová stanice (knot Chrast, náměstí)
+      afternoon trips {'term': 1}; window slots [('14:14', 'term', 'Skuteč, náměstí')]
+[SLOT-BRANCH] 780 Slatiňany: autobusová stanice -> náměstí (core_to Orel)
+      afternoon trips {'beyond': 5, 'term': 2}; window slots [('12:38', 'branch', 'Bítovany, u rybníčka'), ('13:55', 'term', 'Chrast, náměstí'), ('15:38', 'term', 'Chrast, náměstí')]
+      ends off the path: {'beyond: Skuteč, náměstí': 4, 'beyond: Skuteč, KB': 1}
+[ok] 782: náměstí -> železniční stanice (core_to Rosice, Bor u Chroustovic)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:40', 'empty', ''), ('17:10', 'empty', '')]
+[ok] 782: železniční stanice -> náměstí (knot Rosice, Bor u Chroustovic)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('16:35', 'empty', '')]
+[ok] 783: náměstí -> Podbor (core_to Hrochův Týnec, náměstí)
+      afternoon trips {'path': 1}; window slots [('12:36', 'empty', ''), ('14:45', 'path', 'Chrast, náměstí')]
+[ok] 783: Podbor -> náměstí (knot Hrochův Týnec, náměstí)
+      afternoon trips {'path': 2}; window slots [('13:16', 'path', 'Hrochův Týnec, náměstí'), ('15:11', 'empty', '')]
+[ok] 785: železniční stanice -> autobusová stanice (core_to Hroubovice)
+      afternoon trips {'term': 5}; window slots [('15:35', 'empty', ''), ('16:35', 'term', 'Luže, autobusová stanice')]
 [ok] 785: autobusová stanice -> železniční stanice (core_to Chrast, náměstí)
-      afternoon trips {'path': 1, 'term': 3}; window slots [('14:04', 'path', 'Chrast, náměstí'), ('15:00', 'term', 'Chrast, železniční stanice'), ('16:01', 'term', 'Chrast, železniční stanice'), ('17:51', 'term', 'Chrast, železniční stanice')]
+      afternoon trips {'path': 1, 'term': 3}; window slots [('16:01', 'term', 'Chrast, železniční stanice'), ('17:01', 'empty', '')]
+[BRANCH] 651: náměstí -> železniční stanice (core_to Chroustovice, náměstí)
+      afternoon trips {'branch': 1, 'path': 1}; window slots [('16:05', 'path', 'Chroustovice, náměstí')]
+      ends off the path: {'branch: Dašice, náměstí': 1}
+[ok] 651: železniční stanice -> náměstí (core_to Luže, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:13', 'empty', '')]
+[ok] 703: autobusové nádraží -> autobusová stanice (core_to Hrochův Týnec, náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:35', 'term', 'Chrudim, autobusová stanice')]
+[ok] 703 Blížňovice: autobusové nádraží -> autobusová stanice (core_to Hrochův Týnec, náměstí)
+      afternoon trips {'term': 1}; window slots [('15:40', 'empty', '')]

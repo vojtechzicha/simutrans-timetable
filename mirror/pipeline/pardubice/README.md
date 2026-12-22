@@ -7,7 +7,7 @@ One sheet for both modes: trolleybus lines and bus lines are separate groups, an
 | State file | Network | Vehicles | Built |
 |---|---|---|---|
 | `states/2026-09-29.json` | Tue 29 Sep 2026 (CIS JŘ JDF export of 28 Sep) | Fri 25 Sep 2026 | 29 Sep 2026, session simutrans-timetable-a2 |
-| `states/2026-12-15.json` | Tue 15 Dec 2026 (JDF exports of 11 Dec in `../cr-plan/data/raw/jdf/2026-12-11`; line 90 Fri 18 Dec) | Fri 25 Sep 2026 (no newer records) | 11 Dec 2026, written by `scripts/new_state_2026_12_15.py`; feeds the per-kraj page `Pardubice.html` (`../kraj/sheets/pardubice.json`) |
+| `states/2026-12-15.json` | Tue 15 Dec 2026 (JDF exports of 11 Dec in `../cr-plan/data/raw/jdf/2026-12-11`; line 90 Fri 18 Dec) | Tue 15 Dec 2026 (the coordinator’s `records.tsv`; history of September) | 11 Dec 2026, redesigned 22 Dec 2026; written by `scripts/new_state_2026_12_15.py`; feeds the per-kraj page `Pardubice.html` (`../kraj/sheets/pardubice.json`) |
 
 ```
 cd pipeline/pardubice/scripts
@@ -16,7 +16,7 @@ python run.py --state 2026-09-29 --fetch      # fetch whatever raw data is missi
 python run.py --state 2026-09-29 --pak        # also re-read the pak checkout (00_pak_objects.py)
 ```
 
-Python 3, standard library only. Playwright (python, channel `msedge`) is used only to check the page by hand.
+Python 3, standard library only (on the Mac `python3 -I run.py …`). Playwright (python, channel `msedge`) is used only to check the page by hand.
 
 ## The old sheet
 
@@ -119,20 +119,49 @@ Sheet wording (2 Dec 2026, `kb/rules/sheet-wording.md` in the timetable repo): t
 
 ## 15 Dec 2026 state (per-kraj page)
 
-`scripts/new_state_2026_12_15.py` writes it from the 29 Sep state; its docstring lists every change. Run the scripts with `python3 -I`
-(they read downloaded exports). Both states write `Pardubice MHD Peak Sheet.html`: run 29 Sep first if you need it, 15 Dec last.
-Script additions, all inert for the 29 Sep state (it rebuilds byte-identical): `circuits` and `need_overrides` (03), `pin_units` (04),
-`reference_patch` and clock-time "real" labels for intervals that do not divide 60 (05).
-- Timetable: 13 back over the provisional bridge (Ohrazenice :05); 12 to Úhřetice again; 90 Fridays/Sundays (Fri 18 Dec used);
-  small stop changes on 6, 9, 16; renamed stops. Other lines have the same trips.
-- Rules of 11 Dec applied: new Simutrans lines 3U, 30Oh, 12U, 18Z, 28V and the 10N circuit (Nemošice / Ostřešany, park in turn);
-  no every-1440 rows (16 every 180, 22 and 24 hourly, 23, 25 and 90 every 480); 15 every 36 and 28 every 45 (sized by
-  `pattern_need`, the old rows needed 4 buses for 2); 12 Černá rows re-set (16:38 is an Úhřetice trip).
-- Sizing (`size_from_pattern`, after the independent check): every Simutrans line from its typed slots with `pattern_need` (no turn under
-  2 min); the main line keeps at least the on-road count less its branches; 88 set to 1 by hand. 13 = 7, 2 = 2, 12 = 1 + 2 on road. Total 90.
-- After the check: 33R removed (Stavební škola is school days only); 902 and 906 modelled (in the 15 Dec export; only the old sheet says
-  they ended); 8S :31/:51; 6H :17; 12 Černá hourly :03 / :36; 12M stays :51 (at :50 it needs 2 buses); 406 and 409 on line 3.
-- Vehicles: 25 Sep records; a line whose need is unchanged keeps its cars; 406 and 409 on line 3 (pin_units); 18 and 18Z take
-  line 30's logged surplus battery trolleybuses (`records_of` 18 -> 30, a choice: 18 has no record as a trolleybus line).
-- Switching: none regular (8 + 88 FIFO 3 hand-overs, 23 -> 25 once; hub constant waits are pulses). Details in the state script docstring.
-- Stop lists: `../kraj/pardubice_stops.py` -> `../kraj/data/pardubice_stops.json`.
+`scripts/new_state_2026_12_15.py` writes the state from the 29 Sep one: every typed row (as real times), the branches, the texts and the vehicle day.
+Change that script, never the JSON. Run with `python3 -I` (the scripts read downloaded exports):
+
+```
+cd pipeline/pardubice/scripts && python3 -I new_state_2026_12_15.py && python3 -I run.py --state 2026-12-15
+cd ../.. && python3 -I kraj/pardubice_stops.py
+cd kraj && python3 build.py pardubice && python3 check.py pardubice
+```
+
+Both states write `Pardubice MHD Peak Sheet.html` (the source page of the cards): run 29 Sep first if you need it, 15 Dec last.
+
+- **Timetable:** 13 back over the provisional bridge (since 13 Dec), 12 to Úhřetice again (since 1 Nov), 90 Fridays and Sundays (Fri 18 Dec used). The export of
+  22 Dec has the same trips on January, February and March workdays.
+- **Design (22 Dec 2026, `method-check-2026-12-22.md`, line by line):** 44 Simutrans lines, 84 vehicles. State flag `typed_rows`: all rows are hand-set in
+  `fit_overrides`; `03_network.py` adds what each row stands for (`row.x`) and the running time of its road (`row.run`), `05_render.py` writes the plain texts.
+  Every line at its own busiest two hours 13:00–18:00, both ends at one rate; shift lines 23, 23R, 25 and the flight line 90 every 480 with real times.
+- **Vehicles needed** (`fifo_need`, `turn_min` 2): the typed departures followed round with real running times, nothing added for trips that have no slot (the
+  on-the-road count of 11 Dec had counted a bus twice while it turned in 2 min). No number is set by hand.
+- **Farther ends:** 7 runs to Rybitví, UMA točna and 4 to Globus all afternoon (`branches_dropped` drops the shorter pair): 3 or more trips each way 13:00–19:00
+  go there. 11 stays at Globus; with 7 the road to Rybitví has its real number.
+- **902 and 906 are out:** the bridge replacement lines ended on 31 Aug 2026; the CIS JŘ still holds their version of 1 Jan 2026. Evidence in the method check.
+  No bus was recorded on them on 25 Sep or 15 Dec. If a later day has one, they do run: put them back in `groups` with rows of their own (902 every 8 at :06, 3 minibuses;
+  906 every 30 at :25 / :10, 1).
+- **Pools:** 33 on line 3’s courses, 88 on line 8’s, 18 and 18Z on what line 30 logs beyond its need. A line with rows of its own on the vehicle day uses those.
+- **Switching:** none saves a vehicle (3 + 33, 8 + 88 checked; no regular number changes in the records of 25 Sep and 15 Dec).
+
+### Moving the vehicle day
+
+The page shows the vehicles of Tue 15 Dec 2026, the day of its timetable (moved from Fri 25 Sep on 22 Dec 2026). To move them to a later day:
+
+1. **Records of the day**, every row of `vypravenost/mhd-pardubice/vypis?datum=D`, all pages, in one of two forms in `data/raw/vypravenost/<D>/`:
+   - the saved pages `vypis_p1.html`, `vypis_p2.html` …, and `overview.html` (`vypravenost/mhd-pardubice?datum=D`; optional now), or
+   - `records.tsv`: tab-separated, UTF-8, first line `line<TAB>kurz<TAB>car<TAB>note`, one row per record; `car` = fleet number, `note` as on the site (`ráno`,
+     `odpoledne`, `nahrazen 476`, `náhrada za 209` or empty). Keep the rows of 98/99 and of any other line: they keep a car from being used twice.
+2. **Register:** the one of 29 Sep 2026 stays usable. Cars it lacks go in `data/raw/register/<register_date>/register_extra.tsv`: first line
+   `car<TAB>type<TAB>year<TAB>paint<TAB>depot`, the type spelled as in `assets/pak_map.json` `types`, depot `Duk`. The run stops with the car’s number if one is missing.
+   A new register: the pages `trolejbus_p1.html`, `autobus_p1.html` in `data/raw/register/<date>/`.
+3. **History** (only for lines with too few logged; optional): `data/raw/vypravenost/history/<since>/records.tsv`, first line `date<TAB>line<TAB>kurz<TAB>car<TAB>note`,
+   date as 2026-12-10, days before D. Lines missing in it fall back to the pages of `history/latest/`. Without a new file keep `history_since` at 2026-09-01.
+4. In `scripts/new_state_2026_12_15.py` set the one line `VEHICLES = dict(vehicles_date='<D>', register_date='<register date>', history_since='<since>')`. The date in the
+   texts of the cards and of “Not counted” follows by itself.
+   A car recorded on courses of one line is counted once by itself; on courses of two lines the run stops until `CAR_COURSE` says on which it counts (`{'188': '6/9'}`).
+5. In `../kraj/sheets/pardubice.json` change the dates and the number of vehicles from other days in `lede` (“with the vehicles recorded that day (13 from other days, marked)”), the months in `how` and the 902 / 906 entry under To check; in the state script
+   the 902 / 906 lines of `left_out`.
+6. Run the commands above. Read the output of `04_fleet.py` (`run.py` prints it): `battery issues []`, no line short, and the `excluded` rows. A 902 or 906 there means the line
+   runs. `pin_units` holds 406 and 409 on line 3; if they ran elsewhere that day, it does nothing.

@@ -339,7 +339,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
     a trip on two sheets), `village_check.py <all sheets of the kraj>` (villages with a quarter fewer buses than really, across the sheets: 810 had passed every line check because its
     gap had a "reason", while Bantice kept 5 of 11 buses). `double_check.py <sheets>` (two lines typed to leave together for one real bus
     while another real bus has no slot: trip counts cannot see it). Scripts miss roads: a reviewer reads every changed line's stops against the real trips (22 Dec: villages left with a bus one way only, a branch
-    leaving in the same minute as the main line all day). Briefs: `pipeline/audit/SIMPLIFY_BRIEF.md`, `THIN_BRIEF.md`, `SIMPLIFY_REVIEW.md`.
+    leaving in the same minute as the main line all day). `registers/PAK/settle_check.py <all sheets of the kraj> --min 2` counts per part of a village (Hrušovany, Sibiřská is not Hrušovany), per direction and per
+    town the buses go to, and `oneway_check.py <sheets>` finds stretches served one way only: `village_check.py` adds both directions together and missed 38 places in Jihomoravský (22 Dec). A loop that passes a village twice counts once in all of them, so read those by hand. Briefs: `pipeline/audit/SIMPLIFY_BRIEF.md`, `THIN_BRIEF.md`, `SIMPLIFY_REVIEW.md`.
   - A two- to four-row every-480 line of real trips is not too complicated ("apart means typed apart" asks for it): leave it.
 - **Which run-ons are typed (owner, 22 Dec 2026, evening; every kraj):** "I like these - they are fun to see in game, fun to balance. But yes, the mess of 480 lines it produces and the typing lessens the fan.
   So in general keep those that make sense, there's more evidence for it but if it is one off with nasty sideeffects, drop it." This is the guideline for the *through* joins of 18 Dec (passengers stay on, the
@@ -381,6 +382,7 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
     read its records.
   - *Coaches* (on the pages since 22 Dec 2026; they had been held back because "no coach is in the records"): the records are on the ČR page, `/vypravenost/cr/vypis?linka=<licence>`,
     not on the IDS JMK one. Plain lines as for buses. A coach with no record for a year or more seems not to run: left out, with that reason (721345, 721390).
+    Used for every kraj since 22 Dec 2026, also for coaches the plan does not know because they don't run on its Tuesday (`registers/PAK/coach_sweep.py`, `registers/HKK/coach_days.py`): recorded within the last year = a card with its run days, else named under Left out.
     A coach line really driven with an 8-seat van keeps the van: 375 Brno – Opava, 310 Brno – Praha airport (owner, 22 Dec 2026).
     Look for the other half: `Navaznosti.txt` in the JDF export joins trips of two licences where passengers stay on (380 Brno – Hulín is 811 to Zlín and Vsetín: one line, one card).
     Run days: the code `+` is Sundays and holidays. A plate can move to another coach (BOBOSPED's 0BUS5): check the date of the last record against the coach's own page.

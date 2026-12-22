@@ -1,218 +1,280 @@
-"""states/2026-09-29.json -> states/2026-12-15.json: the DPMP timetable valid on Tue 15 Dec 2026, read on 11 Dec 2026 from the CIS JŘ
-JDF exports of that day (cr-plan/data/raw/jdf/2026-12-11: JDF_mestske.zip has the trolleybus lines and 12, JDF_bus.zip the bus lines);
-the vehicles stay those logged on Fri 25 Sep 2026 (no newer vehicle source).   python3 new_state_2026_12_15.py  (from scripts/)
+"""states/2026-09-29.json -> states/2026-12-15.json: the DPMP timetable valid on Tue 15 Dec 2026, read from the CIS JŘ JDF exports of
+11 Dec 2026 (cr-plan/data/raw/jdf/2026-12-11: JDF_mestske.zip has the trolleybus lines and 12, JDF_bus.zip the bus lines). The vehicle day
+is VEHICLES below.   python3 -I new_state_2026_12_15.py  (from scripts/)
 
-What changed in the timetable (02_timetable.py on both states, trips compared):
-- 13 is back over the provisional Kapitána Bartoše bridge (Masarykovo náměstí – Hlavní nádraží – Polabiny, Lidická) instead of the
-  Bělehradská detour: new running times, Ohrazenice departures 3 min earlier (:05 instead of :08).
-- 12 serves Úhřetice again (the Tuněchody works are over): the Tuněchody trips run on to Úhřetice; one Tuněchody trip is left (14:02).
-- 90 (airport) has a winter timetable from 25 Oct: Fridays and Sundays, Mondays only 21 Dec - 4 Jan; nothing on Tuesdays. Fri 18 Dec.
-- New stops on some trips: 6 Polabiny, Okrajová; 9 Sezemice, Počaply, Chalupy; 16 Ráby, Perníková chaloupka. Renamed: Staré Čívice, JTEKT
-  -> Acurion; Černá za Bory, pošta -> STK; Černá za Bory, Dělnická -> ELDIS. 28's 6:31 runs to Hostovice instead of Úhřetice.
-- Everything else (1, 3, 4, 5, 7, 8, 11, 15, 17, 18, 20-22, 24, 27, 30, 33, 88) has the same trips on both days.
+First written on 11 Dec; redesigned on 22 Dec 2026 (method-check-2026-12-22.md holds the evidence, line by line). The export of 22 Dec has the
+same trips on a January workday for every DPMP licence.
 
-What the rules of 11 Dec 2026 change in the model (nothing of Pardubice is built, so it is redesigned where a rule says so):
-- Regular afternoon branches (3+ trips each way 13:00-19:00) and stops no modelled line serves get Simutrans lines: 3U (Lázně Bohdaneč,
-  U Mlýnů), 30Oh (Ohrazenice), 12U (Úhřetice), 18Z (Živanice), 28V (Sezemice, Veská) and the
-  10N circuit (Nemošice / Ostřešany, park, one bus in turn, as the real one). 4 Globus, 7 and 11 to Rybitví stay folded (reasons on the cards).
-- 902 and 906 run on 15 Dec by the export (only the old sheet says they ended): modelled. Rybitví, Stavební škola (33, 18) is school days
-  only: not modelled, as line 29. Every line is sized from its typed slots (size_from_pattern; 88 by hand).
-- No every-1440 rows (max 480, both ends at one rate): 16, 22, 23, 24, 25 and 90 are hand-set.
-- Switching / through buses: none regular in the afternoon. No Navaznosti in DPMP's JDF; the 25 Sep records show no car on two lines in
-  the afternoon; FIFO chains of 8 + 88 hand over 3 times (8->88 13:06/13:23 and 14:59/15:01, 88->8 once), 23->25 once (15:28/15:38); the
-  constant waits at hubs (30 :02 -> 18 :05, 3 :10 -> 30 :10, 4 :17 -> 5 :17) are pulses: each line leaves again on its own within 2-8 min.
+Timetable since 29 Sep: 13 back over the provisional Kapitána Bartoše bridge, 12 to Úhřetice again (since 1 Nov), 90 Fridays and Sundays (Fri 18 Dec used),
+small stop changes on 6, 9 and 16, renamed stops (Acurion, STK, ELDIS).
+
+The design of 22 Dec:
+- every row is hand-set below as real times (flag typed_rows): the busiest two hours of the line 13:00-18:00, both ends at one rate, a plain
+  interval; every 480 with the real departures for the shift lines 23, 25 and the flight line 90;
+- 7 to Rybitví, UMA točna and 4 to Globus: 3 or more trips each way 13:00-19:00 go there (after the review);
+- vehicles = the typed slots followed round with the real running times, turns of at least 2 min (turn_min, fifo_need in 03); nothing is added
+  for trips without a slot;
+- 902 and 906 left out: they ended with the bridge on 31 Aug 2026 (DPMP's notice on the old sheet; the only DPMP licences still on a version of
+  1 Jan 2026, 906 with the school holidays of 2025/26; no bus recorded on them on 25 Sep or 15 Dec; the lines 2, 6, 13, 18 and 21 run the road again).
 """
-import json, os
+import datetime, json, os
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 s = json.load(open(os.path.join(B, 'states', '2026-09-29.json'), encoding='utf-8'))
+
+# ---- the vehicle day: change these three (and fetch or place the raw pages, README "Moving the vehicle day"), then run this script and run.py
+VEHICLES = dict(vehicles_date='2026-12-15', register_date='2026-09-29', history_since='2026-09-01')
+_d = datetime.date.fromisoformat(VEHICLES['vehicles_date']); VDAY = f"{_d:%a} {_d.day} {_d:%b} {_d.year}"
+# a car recorded on courses of two lines that day, without notes: the course it is counted on. 188 was on 6/9 and 12/2: the afternoon half of 6/9 was
+# another car than the morning one on 15 of the 20 September workdays read, 12/2 changed on 3 of 19, and the site lists the latest change first (6/9)
+CAR_COURSE = {'2026-12-15': {'188': '6/9'}}.get(VEHICLES['vehicles_date'], {})
+s['car_course'] = CAR_COURSE
+s['vehicles_date'] = VEHICLES['vehicles_date']; s['records']['days'] = [VEHICLES['vehicles_date']]
+s['register_date'] = VEHICLES['register_date']; s['history']['since'] = VEHICLES['history_since']
+
 s['network_date'] = '2026-12-15'
 s['jdf'].update(export_date='2026-12-11', sources={'city': '../cr-plan/data/raw/jdf/2026-12-11/JDF_mestske.zip', 'bus': '../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip'})
 s['service_date_overrides'] = {'90': '2026-12-18'}      # Friday: the first day 90 runs from the target date on (no Tuesday service)
-s['line_t0'].pop('90', None); s['fit_windows'].pop('90', None)
-hm = lambda m: '%d:%02d' % (m // 60, m % 60)
-ov = s['fit_overrides']
+s['line_t0'] = {'20': 840, '23': 840, '25': 840}        # their busiest two hours start at 13:00
+s['fit_windows'] = {}
+s['typed_rows'] = True; s['size_from_pattern'] = True; s['turn_min'] = 2
 
-# ---- 13: back over the bridge, Ohrazenice departures 3 min earlier
-ov['13|Ohrazenice, točna|Dubina, sever'] = dict(I=10, R=[5], first=845, last=995, how='override', note='Every 10, exact 14:05–16:35; every 15 from 16:46.')
-
-# ---- branches by rule (3+ trips each way 13:00-19:00, or stops no modelled line serves)
+# ---- Simutrans lines besides each line's main one: branches with 3 or more trips each way 13:00-19:00 beside the main line, ends of their own
 s['branches_forced'] = {
     '3': [['Hlavní nádraží', 'Lázně Bohdaneč,U Mlýnů']],
     '30': [['Hlavní nádraží', 'Cihelna,točna'], ['Hlavní nádraží', 'Ohrazenice,točna']],
     '12': [['Hlavní nádraží', 'Mnětice'], ['Hlavní nádraží', 'Úhřetice']],
     '18': [['Hlavní nádraží', 'Živanice,Nerad']],
     '28': [['Závodu míru', 'Sezemice,Veská,most']],
+    '23': [['Hlavní nádraží', 'Staré Čívice,Průmyslová zóna']],
 }
+# lines 4 and 7 run to their farther end all afternoon: the shorter pair is no line of its own
+s['branches_dropped'] = {'4': [['Dukla,točna', 'Polabiny,točna']], '7': [['Hlavní nádraží', 'Globus']]}
 s['branch_ids'].update({'3|Lázně Bohdaneč, U Mlýnů': '3U', '30|Ohrazenice, točna': '30Oh', '12|Úhřetice': '12U', '18|Živanice, Nerad': '18Z',
-                        '28|Sezemice, Veská, most': '28V'})
+                        '28|Sezemice, Veská, most': '28V', '23|Hlavní nádraží': '23R', '23|Staré Čívice, Průmyslová zóna': '23R'})
 s['circuits'] = [dict(line='10', id='10N', name='Hlavní nádraží – Nemošice, točna / Ostřešany, park', need=1, cycle=120,
                       how='one bus round both ends', legs=[['Hlavní nádraží', 'Nemošice, točna'], ['Nemošice, točna', 'Hlavní nádraží'],
                                                            ['Hlavní nádraží', 'Ostřešany, park'], ['Ostřešany, park', 'Hlavní nádraží']])]
-HN = 'Hlavní nádraží'
-def o(key, I, real, how='override', note='', first=None, last=None):
-    ov[key] = dict(I=I, R=sorted({r % I for r in real}), first=first or min(real), last=last or max(real), how=how, note=note)
-o('3U|Hlavní nádraží|Lázně Bohdaneč, U Mlýnů', 60, [837, 1017], note='Hourly, exact 13:57–16:57 (18:00 is 3 min later). One trolleybus runs the U Mlýnů trips all afternoon.')
-o('3U|Lázně Bohdaneč, U Mlýnů|Hlavní nádraží', 60, [866, 1046], note='Hourly, exact 14:26–17:26 (13:16 and 18:28 are off the hour).')
-ov['3|Hlavní nádraží|Lázně Bohdaneč, točna']['note'] = 'The line’s own trips (3 an hour, as at the other end). The hourly U Mlýnů trips (:57, back :26) are line 3U.'
-o('30Oh|Hlavní nádraží|Ohrazenice, točna', 60, [910, 970], note='Hourly, exact 15:10–16:10; 13:40, 17:40 and 18:40 leave at :40.')
-o('30Oh|Ohrazenice, točna|Hlavní nádraží', 60, [943, 1003], note='Hourly, exact 15:43–16:43; 13:13, 14:13 and 18:13 leave at :13.')
-ov['30|Hlavní nádraží|Univerzita']['note'] = 'The line’s own trips only (every 30, as at the other end). The Ohrazenice trips (:10 in the peak) are line 30Oh.'
-o('12U|Hlavní nádraží|Úhřetice', 90, [913, 1003], how='approx', note='Every 90: 15:13 exact, 16:43 for the real 16:38 (5 min later); 18:27 is 14 min after the 18:13 slot.')
-o('12U|Úhřetice|Hlavní nádraží', 90, [946, 1036], note='Every 90, exact 15:46 and 17:16.')
-o('12|Hlavní nádraží|Černá za Bory', 60, [963], note='Hourly at :03, the only Černá za Bory departure of the 16:00 hour (16:03), exact; 14:59 and 15:40 are off the hour, 16:38 is an Úhřetice trip (12U).')
-o('12|Černá za Bory|Hlavní nádraží', 60, [936, 996], how='approx', note='Hourly at :36, as many as leave the other end: 15:36 exact, 16:36 for the real 16:41, so the 16:03 bus makes the 60-min round (16:10 is off the pattern).')
-o('18Z|Hlavní nádraží|Živanice, Nerad', 96, [925, 1021], how='approx', note='Every 96: 15:25 exact, 17:01 for the real 17:05 (4 min earlier).')
-o('18Z|Živanice, Nerad|Hlavní nádraží', 96, [967, 1063], how='approx', note='Every 96: 16:07 exact, 17:43 for the real 17:37 (6 min later).')
-o('28V|Závodu míru|Sezemice, Veská, most', 96, [812, 908, 1004], how='approx', note='Every 96: 15:08 exact, 13:32 and 16:44 for the real 13:39 and 16:53 (7 and 9 min earlier).')
-o('28V|Sezemice, Veská, most|Závodu míru', 96, [852, 948, 1044], how='approx', note='Every 96: 15:48 exact, 14:12 and 17:24 for the real 14:18 and 17:36 (6 and 12 min earlier).')
-o('28|Závodu míru|Hostovice', 45, [888, 933, 978], how='approx', note='Every 45 at both ends: 14:48 and 15:33 exact, 16:18 for the real 16:20; the Veská trips are line 28V.')
-o('28|Hostovice|Závodu míru', 45, [925, 970, 1015], how='approx', note='Every 45: 15:25 exact, 16:10 and 16:55 for the real 16:09 and 16:56.')
-# 15 (trips as on 29 Sep): the 16:00 hour's own minutes (:02 :37 / :04 :45) made the buses wait up to 39 min (4 buses by the pattern
-# against 2); the real line runs about every 36-40, so every 36 at both ends: 2 buses, as on the road
-o('15|Opočínek|Hlavní nádraží', 36, [890, 926, 962, 998], how='approx', note='Every 36 at both ends: 14:50 and 16:02 exact, 15:26 and 16:38 for the real 15:25 and 16:37 (17:17 is 3 min after 17:14).')
-o('15|Hlavní nádraží|Opočínek', 36, [892, 928, 964, 1000], how='approx', note='Every 36: 14:52 and 16:04 exact, 15:28 and 16:40 for the real 15:30 and 16:45.')
-o('10N|Hlavní nádraží|Nemošice, točna', 120, [892, 1012], note='Every 120 in the even hours, exact 14:52 and 16:52 (13:52 and 18:23 are off the pattern).')
-o('10N|Nemošice, točna|Hlavní nádraží', 120, [921, 1041], note='Every 120, exact 15:21 and 17:21.')
-o('10N|Hlavní nádraží|Ostřešany, park', 120, [952, 1072], note='Every 120 in the odd hours, exact 15:52 and 17:52.')
-o('10N|Ostřešany, park|Hlavní nádraží', 120, [980, 1100], how='approx', note='Every 120: 16:20 exact, 18:20 for the real 18:19.')
-ov['10|Hlavní nádraží|Ostřešany, točna']['note'] = 'The line’s own trips only (hourly, as at the other end). The :52 trips to Nemošice and Ostřešany, park are line 10N.'
-ov['6H|Hlavní nádraží|Vápenka'].update(R=[17], note='Every 20 at :17, 1 min after the real :16 :36 :56, so a bus from Vápenka arriving at :35 leaves after the 2-min turn. Every 30 from 16:38.')
-o('8S|Dubina, Dubinská|Dubina, Dubinská', 60, [871, 891, 931, 951], note='Two loops an hour at :31 and :51, exact 14:31–15:51 (the longest exact stretch); 16:21, 16:31 and 17:08 are off the pattern.')
-# ---- 902 and 906: in the CIS JŘ timetable valid on 15 Dec (versions 2026-2035); only the old sheet says they ended on 31 Aug 2026
-s['groups']['bus'] += ['902', '906']
-for L in ('902', '906'): s['left_out'].pop(L, None)
-o('902|Hlavní nádraží|Hlavní nádraží', 8, [870, 990], note='Every 8, exact 14:30–16:30; then every 10 until 16:50 and every 15.')
-o('906|Hlavní nádraží|Rosice, točna', 30, [865, 955], note='Every 30, exact 14:25–15:55, the last departure (the line ends at 16:06).')
-o('906|Rosice, točna|Hlavní nádraží', 30, [880, 940], note='Every 30, exact 14:40–15:40.')
-s['short_text']['902'] = s['short_text']['906'] = 'The line has no vehicle record; the designed buses are free 12 m buses of DPMP’s usual types.'
 
-# ---- thin lines: no every 1440 (max 480), one slot pair at both ends, one bus
-o('16|Hlavní nádraží|Dříteč', 180, [850, 1030], how='approx', note='Every 180: 17:10 exact, 14:10 for the real 14:04. The other trips of the day (5:55, 8:29, 12:00, 19:25) are off the pattern.')
-o('16|Dříteč|Hlavní nádraží', 180, [880, 1060], how='approx', note='Every 180: 17:40 exact, 14:40 for the real 14:37.')
-o('22|Závodu míru|Nemošice, točna', 60, [804, 984], note='Hourly, exact 13:24–16:24 (the school-year afternoon service).')
-o('22|Nemošice, točna|Závodu míru', 60, [830, 950], note='Hourly, exact 13:50–15:50.')
-o('23|Hlavní nádraží|Staré Čívice, Průmyslová zóna', 480, [808], note='Every 480 at 13:28, exact, with 21:28 and 5:28 (real 5:55); 17:55 is off the pattern.')
-o('23|Staré Čívice, Průmyslová zóna|Hlavní nádraží', 480, [854], note='Every 480 at 14:14, exact, with 22:14 and 6:14 (real 6:15); 17:20 is off the pattern. The Polabiny trips are not modelled.')
-o('24|Hlavní nádraží|Čepí, prodejna', 60, [865, 985], how='approx', note='Hourly at :25: 16:25 exact, within 5 min of the real 14:30 and 15:20.')
-o('24|Čepí, prodejna|Hlavní nádraží', 60, [893, 1013], how='approx', note='Hourly at :53: 16:53 exact, within 6 min of the real 14:57 and 15:47.')
-o('25|Dubina, sever|Staré Čívice, Průmyslová zóna', 480, [815], note='Every 480 at 13:35, exact (21:35 for the real 21:15); 13:00 is off the pattern.')
-o('25|Staré Čívice, Průmyslová zóna|Dubina, sever', 480, [855], note='Every 480 at 14:15, exact (22:15 for the real 22:23); 15:38 is off the pattern.')
-o('90|Hlavní nádraží|Letiště terminál', 480, [955], note='Fridays: every 480 at 15:55, exact (7:55 for the real 8:30); the second departure for the same flight, 16:25, is off the pattern.')
-o('90|Letiště terminál|Hlavní nádraží', 480, [1080], note='Every 480 at 18:00, exact (10:00 for the real 10:35); 18:30 is off the pattern.')
+# ---- the typed rows, as real times
+ov = s['fit_overrides'] = {}
+HN = 'Hlavní nádraží'; PZ = 'Staré Čívice, Průmyslová zóna'; DD = 'Dubina, Dubinská'; DS = 'Dubina, sever'; PT = 'Polabiny, točna'
+def T(sid, a, b, every, times, note='', run=None, plus=None):      # plus: a real trip on these minutes that ends short of b
+    m = sorted(int(x.split(':')[0]) * 60 + int(x.split(':')[1]) for x in times.split())
+    ov[f'{sid}|{a}|{b}'] = dict(I=every, R=sorted({x % every for x in m}), first=m[0], last=m[-1], how='override', note=note, **({'run': run} if run else {}),
+                                 **({'plus': [int(plus.split(':')[0]) * 60 + int(plus.split(':')[1])]} if plus else {}))
+# trolleybuses
+T('1', 'Slovany, točna', 'Jesničánky, točna', 60, '15:18 15:30 15:54')
+T('1', 'Jesničánky, točna', 'Slovany, točna', 60, '15:06 15:30 15:54')
+T('1D', 'Slovany, točna', 'Dražkovice', 60, '15:06 15:42')
+T('1D', 'Dražkovice', 'Slovany, točna', 60, '15:15 15:39')
+T('2', PT, 'Zámeček', 20, '14:03', 'Between 2P’s :13, :33 and :53. From 16:23 to 19:12 every real trip runs to Zámeček.')
+T('2', 'Zámeček', PT, 20, '14:12')
+T('2P', PT, 'Pardubičky, točna', 20, '14:13', 'Between 2’s :03, :23 and :43. The last real one of the afternoon leaves at 16:13.')
+T('2P', 'Pardubičky, točna', PT, 20, '14:44')
+T('3', HN, 'Lázně Bohdaneč, točna', 60, '15:12 15:27 15:42', 'The :57 is 3U.')
+T('3', 'Lázně Bohdaneč, točna', HN, 60, '15:14 15:44 15:59', '3U passes at :29.')
+T('3U', HN, 'Lázně Bohdaneč, U Mlýnů', 60, '14:57')
+T('3U', 'Lázně Bohdaneč, U Mlýnů', HN, 60, '14:26')
+T('33', 'Globus', HN, 30, '15:03')
+T('33', HN, 'Globus', 30, '15:18')
+T('4', 'Dukla, točna', 'Globus', 30, '14:22', 'From 15:22 on the real trips end at Polabiny, točna.')
+T('4', 'Globus', 'Dukla, točna', 30, '14:22', 'It passes Polabiny, točna at :27 and :57, as the later trips that start there.')
+T('5', DS, 'Dukla, točna', 10, '15:01')
+T('5', 'Dukla, točna', DS, 10, '15:07')
+T('7', HN, 'Rybitví, UMA točna', 30, '14:21', 'The real trips 14:51–16:21 and from 17:52 on end at Globus.')
+T('7', 'Rybitví, UMA točna', HN, 30, '14:43', 'It passes Globus at :20 and :50, as the trips that start there.')
+T('11', 'Globus', DS, 30, '15:42')
+T('11', DS, 'Globus', 30, '15:15')
+T('13', DS, 'Ohrazenice, točna', 10, '15:07')
+T('13', 'Ohrazenice, točna', DS, 10, '15:05')
+T('17', HN, 'Srch, točna', 30, '15:45')
+T('17', 'Srch, točna', HN, 30, '15:43')
+T('18', 'Černá u Bohdanče, sever', HN, 60, '15:35')
+T('18', HN, 'Černá u Bohdanče, sever', 60, '15:05', 'The 17:05 runs on to Živanice.')
+T('18Z', HN, 'Živanice, Nerad', 90, '15:25')
+T('18Z', 'Živanice, Nerad', HN, 90, '16:07')
+T('21', 'Polabiny, Sluneční', 'Polabiny, Sluneční', 20, '15:09')
+T('27', 'Zdravotnická škola', 'Zdravotnická škola', 30, '15:15')
+T('30', 'Univerzita', HN, 30, '15:08')
+T('30', HN, 'Univerzita', 30, '15:25')
+T('30C', HN, 'Cihelna, točna', 60, '15:40', 'Outside the peak these leave at :10.')
+T('30C', 'Cihelna, točna', HN, 60, '15:21', 'Outside the peak these leave at :51.')
+T('30Oh', HN, 'Ohrazenice, točna', 60, '15:10', 'Outside the peak these leave at :40.')
+T('30Oh', 'Ohrazenice, točna', HN, 60, '15:43', 'Outside the peak these leave at :13.')
+# buses
+T('6', 'Vápenka', 'Rosice, točna', 20, '15:00', 'Between 6H’s :10, :30 and :50.')
+T('6', 'Rosice, točna', 'Vápenka', 20, '15:16')
+T('6H', 'Vápenka', HN, 20, '15:10', 'Between 6’s :00, :20 and :40.')
+T('6H', HN, 'Vápenka', 20, '15:17', 'Set 1 min later than the real trips, so a bus can turn.')
+T('8', DD, HN, 30, '15:11')
+T('8', HN, DD, 30, '15:21')
+T('8S', DD, DD, 60, '15:31 15:51')
+T('88', DD, DD, 60, '15:01 15:21', 'The 15:21 ends two stops early, at Dubina, točna.', plus='15:21')
+T('9', 'Hůrka', HN, 48, '14:44')
+T('9', HN, 'Hůrka', 48, '14:26')
+T('9S', HN, 'Spojil, točna', 48, '14:46')
+T('9S', 'Spojil, točna', HN, 48, '14:18')
+T('10', 'Ostřešany, točna', HN, 60, '15:46')
+T('10', HN, 'Ostřešany, točna', 60, '15:22')
+T('10N', HN, 'Nemošice, točna', 120, '14:52')
+T('10N', 'Nemošice, točna', HN, 120, '15:21')
+T('10N', HN, 'Ostřešany, park', 120, '15:52')
+T('10N', 'Ostřešany, park', HN, 120, '16:20')
+T('12', 'Černá za Bory', HN, 30, '15:35')
+T('12', HN, 'Černá za Bory', 30, '15:33')
+T('12M', HN, 'Mnětice', 60, '15:50')
+T('12M', 'Mnětice', HN, 60, '16:22')
+T('12U', HN, 'Úhřetice', 90, '15:13')
+T('12U', 'Úhřetice', HN, 90, '15:46')
+T('14', PT, PZ, 24, '15:12', 'Four more trips start at Masarykovo náměstí, 7 min down the road: 13:19, 13:52, 16:49, 17:49.')
+T('14', PZ, PT, 24, '15:45', 'The trips at 13:21, 16:11, 17:17 and 18:57 end at K Polabinám.')
+T('15', 'Opočínek', HN, 40, '14:42')
+T('15', HN, 'Opočínek', 40, '14:50')
+T('16', HN, 'Dříteč', 120, '14:04')
+T('16', 'Dříteč', HN, 120, '14:37')
+T('20', 'Závodu míru', 'Závodu míru', 30, '13:13')
+T('22', 'Závodu míru', 'Nemošice, točna', 60, '14:24')
+T('22', 'Nemošice, točna', 'Závodu míru', 60, '14:50')
+T('23', PT, PZ, 480, '13:21 15:00 17:48', 'The 17:48 is the real 17:55 from Hlavní nádraží (here about 17:59).')
+T('23', PZ, PT, 480, '14:12 17:20 18:18', 'The real 17:20 ends at Hlavní nádraží; 18:18 is the real 18:16. Those two are express trips; here they make every stop.')
+T('23R', HN, PZ, 480, '13:28', 'That one is on 23.')
+T('23R', PZ, HN, 480, '14:14', 'That one is on 23.')
+T('24', 'Čepí, prodejna', HN, 60, '14:53')
+T('24', HN, 'Čepí, prodejna', 60, '14:25')
+T('25', DS, PZ, 480, '13:00 13:35')
+T('25', PZ, DS, 480, '14:15 15:38')
+T('28', 'Závodu míru', 'Hostovice', 40, '14:11')
+T('28', 'Hostovice', 'Závodu míru', 40, '14:52')
+T('28V', 'Závodu míru', 'Sezemice, Veská, most', 90, '15:08')
+T('28V', 'Sezemice, Veská, most', 'Závodu míru', 90, '15:48')
+T('90', HN, 'Letiště terminál', 480, '15:55', 'The 16:25, for the same flight, has no slot.')
+T('90', 'Letiště terminál', HN, 480, '18:00', 'The 18:30, from the same flight, has no slot.')
 
+s['need_overrides'] = {}
+s['left_out'].update({
+    '29': 'School line: Staré Čívice – Gorkého at 7:04 and a 14:00 trip back, on school days only.',
+    '902': 'Bus round Polabiny while the Kapitána Bartoše bridge was closed. It ended on 31 Aug 2026; the national timetable still lists it, but no bus was recorded on it on 15 December.',
+    '906': 'Bus to Rosice while the Kapitána Bartoše bridge was closed. It ended on 31 Aug 2026; the national timetable still lists it, but no bus was recorded on it on 15 December.'})
+s['left_out']['910'] = 'Service for Škola Svítání on school days, not open to the public.'
+s['left_out'] = {k: s['left_out'][k] for k in ('29', '98', '99', '902', '906', '910')}
 
-s['size_from_pattern'] = True
-s['need_overrides'] = {'88': [1, 'by the typed slots: one loop an hour, round 60 min (the second bus on the road at 16:xx runs the 15:21 trip to Dubina, točna, not modelled)']}
-# the two 15 m Škoda 28 Tr (406, 409) on line 3, the busiest of its kurzy (the longest vehicles on the busiest line)
+# ---- vehicles
+# the two 15 m Škoda 28 Tr (406, 409) on line 3 itself, not on 3U or 33
 s['pin_units'] = {'3': ['406', '409']}
-
-# off the wire (battery sections of 18 and 30, as on 29 Sep): the new branch lines take battery cars only
-s['battery_required']['18Z'] = 'beyond Rybitví to Černá u Bohdanče and Živanice is off the wire (inferred)'
-s['battery_required']['30Oh'] = 'beyond U Josefa to Staré Hradiště and Ohrazenice is off the wire'
-
-# 18 has no record since it became a trolleybus line (1 Sep); line 30 logged 7 battery trolleybuses on 25 Sep for 3 needed. As 33 runs on
-# line 3's kurzy, 18 and 18Z take 30's logged surplus instead of designed cars (a choice; no record names the line those kurzy ran)
+s['battery_required'] = {'1D': 'Jesničánky – Dražkovice has no wire', '17': 'Semtín – Doubravice – Srch has no wire',
+                         '18': 'Rybitví – Černá u Bohdanče probably has no wire', '18Z': 'Rybitví – Černá u Bohdanče – Živanice probably has no wire',
+                         '27': 'Pardubičky – Zámeček – Zdravotnická škola probably has no wire', '30C': 'Univerzita – Cihelna has no wire',
+                         '30Oh': 'Univerzita – Staré Hradiště – Ohrazenice has no wire'}
+# 18 has no record as a trolleybus line, while 30 has more battery trolleybuses than its three lines need: 18 and 18Z take those
 s['records_of']['18'] = '30'
-s['pool_text']['18'] = ('No record of line 18 exists since it became a trolleybus line on 1 Sep 2026, while line 30 logged 7 battery trolleybuses on '
-                        '25 Sep against a need of 3. So 18 and 18Z take 30’s logged trolleybuses left over once 30, 30C and 30Oh have theirs; '
-                        'which 30 kurz runs 18 is a choice.')
-s['short_text'].pop('18', None); s['short_text'].pop('18Z', None)
+s['pool_text'] = {
+    '18': 'No trolleybus was recorded on 18, and line 30 has more battery trolleybuses than it needs: 18 and 18Z take those. Which ones is a choice.',
+    '33': 'Trolleybuses on 33 are recorded under line 3. Which of them run 33 is a choice.',
+    '88': 'Buses on 88 are recorded under line 8. Which of them run 88 is a choice.'}
+s['short_text'] = {}
 
-# ---- texts (sheet wording: short; the record is in the README and this script)
+# ---- texts (sheet wording: short; the record is in the README and the method check)
 X = s['texts']
-X['lede'] = ('Every DPMP trolleybus and bus line in the afternoon peak, on the timetable of Tue 15 Dec 2026, with the vehicles logged on '
-             'Fri 25 Sep 2026 (no later vehicle records). Each line has its Simutrans schedule and each vehicle its pak128 object.')
-X['network'] = ('All DPMP day lines with afternoon service: the trip patterns starting 15:00–17:59. Line 20 (ends 14:43) is shown at 6:30–9:29; '
-                'airport line 90 (Fridays and Sundays, no service on Tuesdays) at its trips of Fri 18 Dec. “Leaves at”: the minutes in 16:00–16:59. '
-                'School-day trips run; depot runs are left out.')
-X['network_after'] = ('The terminus pair with the most trips is the Simutrans line. Another pair is a line of its own with at least 6 trips in 15:00–17:59 '
-                      '(3 for a loop) and a departure in the 16:00 hour, or 3 trips each way in 13:00–19:00, or stops no other line serves. '
-                      'Everything else is merged into the line leaving the same terminus; each card says what.')
+X['lede'] = ('Every DPMP trolleybus and bus line in the afternoon peak, on the timetable of Tue 15 Dec 2026, with the vehicles recorded on '
+             f'{VDAY}. Each line has its Simutrans schedule and each vehicle its pak128 object.')
+X['network'] = ('All DPMP day lines with afternoon service: the trip patterns starting 15:00–17:59 (lines 20, 23 and 25: 13:00–15:59). '
+                'Airport line 90 runs on Fridays and Sundays: its trips of Fri 18 Dec. “Leaves at”: the minutes of the reference hour. Depot runs are left out.')
+X['network_after'] = 'Trips with no line of their own are named on the card of their line.'
 X['schedule'] = ('<b>Typing the values.</b> Scheduling tab of the stop entry each vehicle leaves from, calendar on; Leave up to stays automatic. '
                  'Offset counts from 01:00, as the fork does. <b>Every DPMP terminus is a loop or turning point, so every departure is set 1 min early</b>: '
-                 'Offset and Also at are the real minute − 1, with the real time underneath. Each branch is its own line. A row with a note is set by hand.')
-X['schedule_after'] = ('Vehicles needed at 16:00: one vehicle followed round the line from about 16:00, with at least 3 min at each end or the timetable’s '
-                       'faster turn. A DPMP line never gets fewer than the most of its trips on the road at once in 16:00–16:59; the extra goes to its main line. '
-                       'Lines set by hand say how one bus follows the typed slots.')
-X['stops'] = ('Every stop served by a modelled trip in 15:00–17:59 (line 20: 6:30–9:29), with the trips towards each destination in those three hours. '
-              'Depot runs are left out.')
-X['termini'] = 'Stops where trips start in 15:00–17:59 (line 20: 6:30–9:29), busiest first, with every departure by line and the trips that end there.'
-s['short_text']['90'] = ('The airport line runs on Fridays and Sundays (no service on Tuesdays); the designed bus is from its September records.')
+                 'Offset and Also at are the real minute − 1, with the real time underneath. Each branch is its own line.')
+X['schedule_after'] = 'Vehicles needed: one vehicle followed round the typed departures with the real running times and at least 2 min at each end.'
+X['stops'] = 'Every stop served in 15:00–17:59 (lines 20, 23 and 25: 13:00–15:59), with the trips towards each destination in those three hours. Depot runs are left out.'
+X['termini'] = 'Stops where trips start in 15:00–17:59 (lines 20, 23 and 25: 13:00–15:59), busiest first, with every departure by line and the trips that end there.'
+X['battery'] = ('Where DPMP trolleybuses run off the wire (on 18 and 27 it is not certain). Trolleybuses with a traction battery: 30 Tr 480–483 and 32 Tr 460–469 and '
+                '476–497. Every Simutrans line that leaves the wire has only these.')
+X['battery_after'] = 'Line 12 is licensed as a trolleybus line, but buses run it. Lines 2, 3, 4, 5, 7, 11, 13, 21 and 33 run under the wire all the way.'
+X['specials'] = 'A connection, express trips and works that last. Short closures are ignored.'
+X['pak'] = ('Each type and livery on the cards, in VZ-DPPardubice-trolleybus and VZ-DPPardubice-bus. Advert wraps take the type’s normal DPMP livery; plain white '
+            'is a livery of its own. A requested object isn’t built yet.')
+X['depot'] = 'One depot, Vozovna Dukla, for every trolleybus and bus.'
 
-# ---- the shared reference text (assets/reference.json) as of 15 Dec
-s['reference_patch'] = {'lines': {
-    '10': {'note': 'Hourly from Hlavní nádraží at :22 to Ostřešany, točna; one bus runs the :52 trips, to Nemošice in the even hours and to '
-                   'Ostřešany, park in the odd ones. Some trips detour via Dukla, u náměstí and Dukla, kulturní dům.'},
-    '12': {'note': 'A branching suburban line: about every 20 min from Hlavní nádraží, spread over Černá za Bory, Mnětice and Úhřetice (via '
-                   'Tuněchody, served again since the road works ended). Some trips also serve Drozdice, Zdravotnická škola or the Lipiny / '
-                   'ELDIS / Řempo loop. Licensed as a trolleybus line; buses run it in the day.'},
-    '13': {'note': 'Every 10 min, the second 10-min trunk line. Since 13 Dec 2026 it runs over the provisional Kapitána Bartoše bridge again: '
-                   'Dubina – centre – Hlavní nádraží – Polabiny, Lidická – Ohrazenice, instead of the Bělehradská detour.'},
-    '21': {'note': 'Trolleybus line from 1 Sep 2026, every 20 min: Polabiny, Sluneční – Hlavní nádraží – Masarykovo náměstí – Třída Míru and back.'},
-    '28': {'note': 'About every 30–45 min, spread over Hostovice (via Žižín, some via Staročernsko or Zdravotnická škola), Černá za Bory and '
-                   'Sezemice, Veská, most (via Dašice, Pod Dubem; one bus all afternoon, line 28V).'},
-    '90': {'note': 'Non-stop airport shuttle, 8 min each way, tied to flights (it waits for delayed ones). Winter timetable from 25 Oct 2026: '
-                   'Fridays 8:30, 9:00, 15:55 and 16:25 to the airport, 10:35, 11:05, 18:00 and 18:30 back; Sundays in the morning; Mondays '
-                   'only 21 Dec – 4 Jan. No service on Tuesdays: the sheet uses Friday 18 Dec.'},
-}}
-REF0 = json.load(open(os.path.join(B, 'assets', 'reference.json'), encoding='utf-8'))['lines']
-add = lambda L, t: s['reference_patch']['lines'].setdefault(L, {}).update(note=(s['reference_patch']['lines'].get(L, {}).get('note') or REF0[L]['note']) + ' ' + t)
-s['reference_patch']['lines']['3'] = {'note': 'Every 15 min from Hlavní nádraží. The hourly trips to Lázně Bohdaneč, U Mlýnů (via Na Pískách, under new wire since '
-                                      '1 Sep 2026) are line 3U, one trolleybus. The two 15 m three-axle Škoda 28 Tr (406, 409) run on 3.'}
-s['reference_patch']['lines']['7'] = {'note': 'Every 30 min. Until 14:21 from Hlavní nádraží, and at 16:51 and 17:21, trips run on from Globus to Rybitví, UMA točna. '
-                                      'They replace the Globus trips rather than run beside them, so they are not a line of their own; their stops are on 3 and 18. Still ends at Hlavní nádraží.'}
-s['reference_patch']['lines']['11'] = {'note': 'A tangential line: Dubina – Krajský úřad – Polabiny – Globus, bypassing Hlavní nádraží, about every 30 min. Four trips each '
-                                       'way at the shift changes run on to Rybitví, UMA točna (from Dubina 14:00, 14:25, 16:57, 17:32): not modelled, no repeating '
-                                       'pattern; their stops are on 3 and 18 (see Not modelled).'}
-s['reference_patch']['lines']['18'] = {'note': 'Hourly to Černá u Bohdanče. The Živanice trips are line 18Z. '
-                                       'The school-day trips from Rybitví, Stavební škola (14:20, 15:08) are not modelled.'}
-s['reference_patch']['lines']['33'] = {'note': 'Every 30 min to Globus (:18, :48), fully wired. The school-day trips to Rybitví, Stavební škola (13:04–15:05) are not modelled.'}
-add('1', 'The afternoon Mikulovice trip (14:06, back 14:36) is not modelled.')
-add('4', 'Those Globus trips replace the Polabiny trips rather than run beside them, so they are not a line of their own; their stops are on 7, 11, 17 and 33.')
-add('6', 'One trip runs on to Rybitví, zadní brána (13:27, back 14:14): not modelled.')
-add('9', 'The 18:50 Sezemice trip is not modelled.')
-add('17', 'The Simutrans line takes the variants of its typed minutes: out via Globus, back with Globus, parkoviště (on no other line). Every stop of the line is on it.')
-add('23', 'The Simutrans line runs the express trips at its typed minutes (13:28 out, 14:14 back). The all-stops and Polabiny trips are not modelled; their stops are on 14, 25, 4, 7 and 8S.')
-add('24', 'The Starý Mateřov trips (13:15, 17:25) are not modelled; every stop is on the Čepí route.')
-add('28', 'The Černá za Bory trips (13:14, 17:57) are not modelled; their stops are on 12.')
-s['reference_patch']['lines']['14'] = {'note': 'Serves the Staré Čívice industrial zone (Panasonic, Acurion, KYB). About every 30 min, not on a clock pattern, timed to shift '
-                                       'changes. Some trips run via Svítkov or end at K Polabinám; their stops are on 15, 8S, 88 and 20.'}
-s['reference_patch']['lines']['902'] = {'note': 'A loop Hlavní nádraží – Polabiny, Lidická – Karla Šípka – Polabiny, točna – Hlavní nádraží, every 8–15 min. It was a bridge '
-                                        'replacement line; it is in the timetable valid on 15 Dec 2026.'}
-s['reference_patch']['lines']['906'] = {'note': 'Hlavní nádraží – Polabiny – Kréta – Rosice, every 30 min until 16:06. A bridge replacement line, in the timetable valid on 15 Dec 2026.'}
-s['battery_sections']['18']['detail'] = ('Since 1 Sep 2026 line 18 is a trolleybus line over the provisional Kapitána Bartoše bridge; the trips to Rybitví, Černá u Bohdanče '
-                                         'and Živanice run beyond the wire on batteries (inferred). Simutrans lines 18 and 18Z take battery cars.')
-s['battery_sections']['30']['detail'] = ('Wired only as far as Studentská / U Josefa (the Univerzita trips stay under the wire); Cihelna and the Ohrazenice trips via '
-                                         'Staré Hradiště run on batteries. Simutrans lines 30C (Cihelna) and 30Oh (Ohrazenice) take battery cars.')
-s['pool_text']['33'] = ('No record of line 33 exists since 2020: its cars are logged under line 3. 33 takes its need from line 3’s kurzy left over once 3 and 3U '
-                        'have theirs; which kurz runs 33 is a choice.')
-s['pool_text']['88'] = ('Lines 8 and 88 run as a pair (the Svítkov loop in opposite directions), and no record of 88 exists since March 2024: its cars are logged '
-                        'under line 8. 88 takes line 8’s kurzy left over once 8 and 8S have theirs; on 25 Sep none were left, so its bus is designed from line 8’s history.')
-REFS = json.load(open(os.path.join(B, 'assets', 'reference.json'), encoding='utf-8'))['specials']
-sp = []
-for x in REFS:
-    x = json.loads(json.dumps(x))
-    if x['title'].startswith('Most Kapitána Bartoše'):
-        x['title'] = 'Most Kapitána Bartoše: provisional bridge'
-        x['body'] = ['The old Labe bridge in Kapitána Bartoše street closed to buses and trolleybuses on 6 Feb 2023. A provisional bridge, with trolley wire, '
-                     'opened on <b>1 Sep 2026</b>; the new bridge should open in <b>spring 2028</b>.',
-                     'On the provisional bridge: lines <b>2, 6, 18</b>, night line 98 and, <b>from 13 Dec 2026, line 13</b> (back from its Bělehradská '
-                     'detour, now via Hlavní nádraží). <b>Line 21</b> still runs. Line 7 still ends at Hlavní nádraží.']
-    elif x['title'].startswith('Line 12: Tuněchody'):
-        x['title'] = 'Line 12: Úhřetice again'
-        x['body'] = ['The Tuněchody road works are over: line 12 runs to Úhřetice via Tuněchody again (15:13, 16:38 and 18:27 from Hlavní nádraží), '
-                     'and one afternoon trip ends at Tuněchody, kostel (14:02). Line 28’s school-day morning trip goes to Hostovice instead.']
-        x['tag'] = ['ok', 'from 13 Dec 2026']
-    elif x['title'].startswith('Line 23 express'):
-        x['body'] = [b.replace('Panasonic, JTEKT and KYB', 'Panasonic, Acurion and KYB') for b in x['body']]
-    elif x['title'].startswith('Lines left out'):
-        x['body'] = ['<b>29</b>: school line, one morning trip and one afternoon trip, school days only.',
-                     '<b>98, 99</b>: night lines (about 0:00–4:30) from Dukla depot.', '<b>910</b>: non-public service for Škola Svítání, school days only.']
-        x['lines'] = ['29', '98', '99', '910']
-    elif x['title'].startswith('Short-term closures'):
-        x['body'] = ['Short-term closures are ignored: the sheet follows the timetable valid on 15 Dec 2026 as published in CIS JŘ.']
-        x['lines'] = []
-    sp.append(x)
-s['reference_patch']['specials'] = sp
+# the note of each line (its main card) and of each branch card
+N = {
+    '1': 'Every 12 min from Slovany in the peak, together with 1D: three departures an hour to Jesničánky (this line), two on to Dražkovice. One afternoon trip runs on to '
+         'Mikulovice (14:06, back 14:36): not modelled, regional line 700 serves the village.',
+    '2': 'Every 10 min from Polabiny in the peak, in turn to Zámeček (this line) and only to Pardubičky (2P), each every 20. Between 14:53 and 15:53 the real line sends two '
+         'of three trips to Pardubičky.',
+    '3': 'Every 15 min from Hlavní nádraží together with 3U: three departures an hour to Lázně Bohdaneč, točna (this line), one on to U Mlýnů. The two 15 m Škoda 28 Tr '
+         '(406, 409) run here.',
+    '4': 'Every 30 min to Globus. The real trips run there from 12:52 to 14:52 (back until 15:22); the later ones end at Polabiny, točna.',
+    '5': 'Every 10 min in the peak, every 15 before and after it.',
+    '7': 'Every 30 min to Rybitví, UMA točna. The real trips run there until 14:21 and at 16:51 and 17:21; the others end at Globus.',
+    '11': 'Dubina – Polabiny – Globus without calling at Hlavní nádraží, about every 30 min. Four trips each way at the shift changes run on to Rybitví, UMA točna (from Dubina 14:00, '
+          '14:25, 16:57 and 17:32): typed only to Globus, as 7 and 3 run to Rybitví.',
+    '13': 'Every 10 min in the peak. Since 13 Dec 2026 it runs over the provisional Kapitána Bartoše bridge again (Hlavní nádraží – Polabiny, Lidická).',
+    '17': 'About every 30 min in the peak. Real trips out run in turn via Globus and via Ohrazenice, škola; typed out via Globus and back via Ohrazenice and Globus, '
+          'parkoviště, so every stop of the line has it.',
+    '18': 'Hourly to Černá u Bohdanče; the trips on to Živanice are 18Z. Two school-day trips from Rybitví, Stavební škola (14:20, 15:08) are not modelled.',
+    '21': 'Every 20 min round Polabiny, Sluneční – Hlavní nádraží – Masarykovo náměstí – Třída Míru and back.',
+    '27': 'Every 30 min until 17:45, round Zdravotnická škola – Nemocnice – centre – Dukla and back another way. The trips at 17:05, 18:15 and 18:45 end at Dukla, točna: not modelled.',
+    '30': 'Every 15 min from Hlavní nádraží: every 30 to Univerzita (this line), once an hour to Cihelna (30C) and once an hour via Staré Hradiště to Ohrazenice (30Oh).',
+    '33': 'Every 30 min to Globus in the afternoon peak. Three school-day trips to Rybitví, Stavební škola (13:04, 13:50, 14:40) are not modelled.',
+    '6': 'Every 10 min from Vápenka in the peak, in turn to Rosice (this line) and only to Hlavní nádraží (6H), each every 20. One trip runs on to Rybitví, zadní brána '
+         '(13:27, back 14:14): not modelled. The trips out between 12:57 and 14:20 also stop at Polabiny, Okrajová.',
+    '8': 'The trips between Dubina and Hlavní nádraží. With the loops 8S and 88 a bus leaves Dubina, Dubinská every 10 min, as really from 14:21 to 16:11.',
+    '88': 'The loop of 8S run the other way: Závodiště – K Letišti – Popkovice – Svítkov – Závodiště, twice an hour.',
+    '9': 'A bus leaves Hlavní nádraží about every 24 min, in turn to Hůrka (this line) and to Spojil (9S), each every 48. One evening trip runs to Sezemice (18:50, back '
+         '19:21): not modelled, regional lines 603 and 610 serve the town.',
+    '10': 'Every 30 min from Hlavní nádraží: at :22 to Ostřešany, točna (this line), at :52 in turn to Nemošice and to Ostřešany, park (10N).',
+    '12': 'Three branches from Hlavní nádraží: Černá za Bory every 30 (this line), Mnětice every 60 (12M) and Úhřetice every 90 (12U). Typed with the stop at Drozdice, as '
+          'the real 14:33 and 16:03; other trips skip it. Licensed as a trolleybus line, but run with buses.',
+    '14': 'To the Staré Čívice industrial zone (Panasonic, Acurion, KYB). The real trips follow the shifts, five each way in the busiest two hours; here every 24. Some '
+          'run via Svítkov, on the road of 8S, 88 and 15 (14:55 and 15:41 from Polabiny, 13:52 from Masarykovo náměstí, 14:16 and 16:11 from the zone).',
+    '15': 'About every 35–40 min, here every 40. One trip each way uses Závodu míru instead of Hlavní nádraží (13:31 from Opočínek, 14:17 back).',
+    '16': 'Four trips each way between 12:00 and 20:00, here every 120. Regional line 601 runs the same road to Dříteč.',
+    '20': 'City-centre loop every 30 min from 6:43 to 14:43 (none at 11:43); it does not run in the afternoon peak.',
+    '22': 'Hourly in the afternoon: four trips out, three back. It runs in the school year only (1 Sep – 30 Jun).',
+    '23': 'Shift line to the Staré Čívice industrial zone, one bus at the real shift times. The trips at 13:16 and 13:40 from Polabiny have no slot: 14 leaves there at 13:12 '
+          'and 13:36, and 23R and 25 run then too.',
+    '24': 'About once an hour. The trips at 13:15 and 17:25 (back 13:41 and 18:24) end one stop short, at Starý Mateřov, točna; here every trip runs to Čepí.',
+    '25': 'Shift line from Dubina to the Staré Čívice industrial zone round the centre: the two real trips each way of the afternoon.',
+    '28': 'To Hostovice, here every 40 at both ends. Typed over the road of the real 14:11 and 14:52, by Zdravotnická škola and Staročernsko; some trips skip one or the other, '
+          'and the 17:57 ends at Černá za Bory. The trips to Sezemice, Veská are 28V.',
+    '90': 'Airport shuttle, 8 min, timed to the flights: Fridays and Sundays (Mondays only 21 Dec – 4 Jan), none on Tuesdays. Typed after Friday 18 Dec: one trip there for the '
+          'departing flight and one back from the arriving one.',
+}
+s['branch_note'] = {
+    '1D': 'The trips of line 1 that run on from Jesničánky to Dražkovice.',
+    '2P': 'The trips of line 2 that end at Pardubičky, točna, two stops before Zámeček.',
+    '3U': 'The hourly trip of line 3 that runs on to Lázně Bohdaneč, U Mlýnů.',
+    '18Z': 'The trips of line 18 that run on to Živanice: three each way between 12:00 and 20:00, here every 90.',
+    '30C': 'The trips of line 30 to Cihelna, hourly.',
+    '30Oh': 'The trips of line 30 via Staré Hradiště to Ohrazenice, hourly.',
+    '6H': 'The trips of line 6 that end at Hlavní nádraží. On the real :16, :36 and :56 back, a bus from Vápenka would miss its turn by a minute and the line would need 4 buses.',
+    '8S': 'The trips of line 8 that run on from Hlavní nádraží round Závodiště – Svítkov – Popkovice – K Letišti – Závodiště and back to Dubina, twice an hour.',
+    '9S': 'The trips of line 9 to Spojil.',
+    '10N': 'The :52 trips of line 10: one bus runs in turn to Nemošice (even hours) and to Ostřešany, park (odd hours), as the real one does.',
+    '12M': 'The trips of line 12 to Mnětice, hourly. Typed out over the direct road and back via ELDIS and Lipiny, as the real 15:50 and 16:22; other trips differ there.',
+    '12U': 'The trips of line 12 via Tuněchody to Úhřetice, here every 90. The 14:02 ends at Tuněchody, kostel (back 14:35).',
+    '23R': 'The express trip of the 14:00 shift change. It stops only at Závodiště and in the zone, on the way back also at Popkovice, hostinec.',
+    '28V': 'The trips of line 28 via Dašice, Pod Dubem to Sezemice, Veská, most, here every 90.',
+}
+s['reference_patch'] = {'lines': {L: {'note': t} for L, t in N.items()}}
+s['battery_sections'] = {
+    '1': dict(section='Jesničánky – Dražkovice', detail='Slovany – Jesničánky is under the wire; the Dražkovice trips (1D) run on by battery.'),
+    '17': dict(section='Semtín – Doubravice – Srch', detail='Hlavní nádraží – Globus – Semtín, or via Ohrazenice, škola, is under the wire; Doubravice and Srch are served by battery.'),
+    '18': dict(section='Rybitví – Černá u Bohdanče – Živanice (not certain)', detail='A trolleybus line since 1 Sep 2026. Beyond Rybitví it probably runs by battery.'),
+    '27': dict(section='Pardubičky – Zámeček – Zdravotnická škola (not certain)', detail='Under the wire in the city; the Zdravotnická škola end is probably served by battery.'),
+    '30': dict(section='Univerzita – Cihelna – Staré Hradiště – Ohrazenice', detail='Under the wire only to Univerzita. Cihelna (30C) and Ohrazenice (30Oh) are served by battery.')}
+s['reference_patch']['specials'] = [
+    dict(title='Provisional Kapitána Bartoše bridge', lines=['2', '6', '13', '18', '21'], tag=['warn', 'until about 2028'], body=[
+        'The old bridge over the Labe has been closed since February 2023. A provisional one, with trolley wire, opened on <b>1 Sep 2026</b>; the new bridge should open in spring 2028.',
+        'Lines <b>2, 6, 18, 21</b> and, since <b>13 Dec 2026, 13</b> run over it. Line <b>7</b> still ends at Hlavní nádraží.']),
+    dict(title='Line 23: express trips', lines=['23'], tag=['warn', 'express'], body=[
+        'From the industrial zone at 14:14, 17:20 and 18:16 (the last runs on from Hlavní nádraží to Polabiny), stopping before Hlavní nádraží only at Popkovice, hostinec and '
+        'Závodiště; to the zone at 13:28, stopping only at Závodiště. The other trips of 23 make every stop.']),
+    dict(title='8 and 88: one loop, both directions', lines=['8', '88'], body=[
+        'Both run Dubina – centre – Hlavní nádraží and then round Svítkov and Popkovice, 8 by Svítkov first, 88 by K Letišti first.']),
+    dict(title='Line 22 waits for 12 and 28', lines=['22', '12', '28'], tag=['ok', 'connection'], body=[
+        'In the morning only: the 7:10 from Nemošice waits at Pardubičky, točna until 7:23 and runs on to Dubina, sever.']),
+    dict(title='Line 12: Úhřetice again', lines=['12'], tag=['ok', 'since 1 Nov 2026'], body=[
+        'The road works in Tuněchody are over: 12 runs through to Úhřetice again (15:13, 16:38 and 18:27 from Hlavní nádraží).']),
+]
 json.dump(s, open(os.path.join(B, 'states', '2026-12-15.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('states/2026-12-15.json written')
+print('states/2026-12-15.json written; vehicles', VDAY)

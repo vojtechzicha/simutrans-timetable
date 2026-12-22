@@ -3,14 +3,14 @@
  "page_title": "Svitavsko",
  "output": "Svitavsko.html",
  "title": "Svitavsko",
- "eyebrow": "Pardubický kraj · okres Svitavy · timetable of Tuesday 15 Dec 2026",
- "lede": "The town buses of Polička and Litomyšl, the regional buses, a coach and the trains of okres Svitavy. Nothing here was designed before except four trains.",
+ "eyebrow": "Pardubický kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded up to 22 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses, coaches and trains of Svitavsko.",
  "stats": [],
  "how": [
-  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7). Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
   "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
-  "<b>Polička:</b> the regional buses set everyone down at the railway station and start at the bus station beside it, so both are in the stop lists. The time is typed at the bus station.",
-  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines.",
+  "<b>Polička:</b> regional buses set everyone down at the railway station and start at the bus station beside it. Both are in the stop lists; the time is typed at the bus station."
  ],
  "groups": [
   {
@@ -28,7 +28,8 @@
     ],
     [
      "@svitavsko",
-     "l-685010"
+     "l-685010",
+     {}
     ]
    ]
   },
@@ -166,9 +167,12 @@
     [
      "@svitavsko",
      "l-850",
-     {
-      "label": "850 + 851"
-     }
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-851",
+     {}
     ],
     [
      "@svitavsko",
@@ -241,13 +245,19 @@
   },
   {
    "id": "coach",
-   "label": "Coach",
-   "title": "Coach",
+   "label": "Coaches",
+   "title": "Coaches",
    "mode": "coach",
    "cards": [
     [
      "@svitavsko",
-     "l-721852"
+     "l-721852",
+     {}
+    ],
+    [
+     "@svitavsko",
+     "l-680075",
+     {}
     ]
    ]
   },
@@ -263,10 +273,6 @@
     ],
     [
      "trains-pid",
-     "l010"
-    ],
-    [
-     "trains-pid",
      "l260os"
     ],
     [
@@ -276,52 +282,53 @@
     [
      "@svitavsko_rail",
      "l261",
-     {
-      "lead": "The game has none of this line's own track yet."
-     }
+     {}
     ],
     [
      "@svitavsko_rail",
      "l261z",
-     {
-      "lead": "The game has none of this line's own track yet."
-     }
+     {}
     ],
     [
      "@svitavsko_rail",
      "l017",
-     {
-      "lead": "The game has none of this line's own track yet."
-     }
+     {}
     ],
     [
      "@svitavsko_rail",
      "l018",
-     {
-      "lead": "The game has none of this line's own track yet."
-     }
+     {}
     ],
     [
      "@svitavsko_rail",
      "l018v",
-     {
-      "lead": "The game has none of this line's own track yet."
-     }
+     {}
     ]
    ]
   }
  ],
  "sections": [
   {
-   "id": "checks",
-   "nav": "Approximate",
+   "id": "ingame",
+   "nav": "In the game",
    "place": "top",
-   "html": "<h2 id=\"checks\">Approximate</h2><p class=\"sub\">The real buses have no regular pattern here, so some typed departures have no real bus.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>036:</b> every hour from both ends, 4 buses. Svitavy has no bus at 16:05 and none after 17:05; every two hours would take 2 buses.</li><li><b>880 + 882:</b> Svitavy has no 17:03. <b>881:</b> Nová Ves has no 17:08.</li><li><b>800, 801, 816:</b> every hour; some real buses are up to 10 minutes off.</li></ul>"
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Drawn after the real stations; every name starts with VZ-StationsPAK-. Each platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest. With two tracks at one island build the second track on the far side of the first (west or north), so that the two halves of the roof meet. Buildings are one tile each and turn towards the platform beside them; the pieces are given from left to right, seen from the street.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Svitavy:</b> platforms Rail-Svitavy and -Open; building in a row: Building-Svitavy-Wing, -Hall, -Wing, -End</li></ul><p class=\"sub\"><b>Bus stations and stops.</b> Every name starts with VZ-StationsPAK- and ends with -L for the far side of the road (north or west), -P for the near side, -BS for both sides where given.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Svitavy, bus station:</b> Bus-Svitavy (-L, -P); beside it the white and blue station building, Building-Svitavy-Bus</li><li><b>Litomyšl, bus station:</b> Bus-Litomysl (-L, -P)</li><li><b>Polička, bus station:</b> Bus-Policka (-L, -P)</li><li><b>Jevíčko:</b> the blue sign Stop-Chrudim-Sign (-L, -P)</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">33 entries. Most are lines simplified to a plain interval: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 33 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>036:</b> Typed: 036 every 60. Real trips more than 15 minutes from a slot: Hradec Králové 19:35. Slots with no real bus within 15 minutes: Hradec Králové 19:05; Svitavy railway station 16:05, 18:05, 19:05. The other way: every two hours (Svitavy 13:05, 15:05, 17:05; Hradec Králové the same), 2 buses instead of 4, but then only half of the real buses from Hradec Králové.</p><p class=\"sub\"><b>800:</b> Typed: 800 every 60. Real trips more than 15 minutes from a slot: Svitavy 13:32. Slots with no real bus within 15 minutes: Jevíčko 19:50; Svitavy 13:05, 19:05. The other way: the real minutes, every 480: at least 4 buses, the same as here.</p><p class=\"sub\"><b>801:</b> Typed: 801 every 60. Real trips more than 15 minutes from a slot: Litomyšl 18:40; Svitavy 12:55. Slots with no real bus within 15 minutes: Litomyšl 12:20, 18:20, 19:20; Svitavy railway station 12:12, 19:12. The other way: the real minutes, every 480: at least 3 buses instead of 2.</p><p class=\"sub\"><b>805:</b> Typed: 805 every 240. Real trips more than 15 minutes from a slot: Svitavy 12:05. Slots with no real bus within 15 minutes: Svitavy 13:05, 19:05; Česká Třebová 12:20. The other way: the three real trips each way every 480, by Třebovice out and straight back, also 1 bus; Opatovec would then have no bus to or from Opatov and Česká Třebová.</p><p class=\"sub\"><b>808:</b> Typed: 808 every 90. Real trips more than 15 minutes from a slot: Dětřichov 13:01, 14:01, 18:31; Svitavy 12:36, 13:35, 18:05. Slots with no real bus within 15 minutes: Dětřichov 12:04, 13:34, 18:04, 19:34; Svitavy 13:08, 17:38, 19:08. The other way: every 60 (Svitavy :35, Dětřichov :01, the real minutes until 15:00), also 1 bus, eight each way.</p><p class=\"sub\"><b>809:</b> Typed: 809 every 120. Real trips more than 15 minutes from a slot: Svitavy 12:42, 14:39, 16:19; Svojanov 15:27. Slots with no real bus within 15 minutes: Svitavy 13:45, 15:45, 19:45; Svojanov 14:40. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>811:</b> Typed: 811 every 120 and 811 Vendolí every 120. Real trips more than 15 minutes from a slot: Litomyšl 12:45, 13:55, 14:55, 17:55; Čistá 14:27. Slots with no real bus within 15 minutes: Litomyšl 12:12, 13:13, 15:13, 18:12; Svitavy 19:15. The other way: both ends at :20 and :00 as most real buses, 3 buses instead of 2.</p><p class=\"sub\"><b>850:</b> Typed: 850 every 90. Real trips more than 15 minutes from a slot: Brněnec 12:25; Březová nad Svitavou 14:20; Svitavy 14:34, 17:42, 19:32. Slots with no real bus within 15 minutes: Brněnec 13:21, 14:51, 19:21; Svitavy 12:35, 14:05, 17:05, 18:35. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>851:</b> Typed: 851 every 90. Real trips more than 15 minutes from a slot: Brněnec 13:55, 14:45, 16:55; Svitavy 12:37, 15:32, 18:32. Slots with no real bus within 15 minutes: Brněnec 14:15, 15:45, 17:15, 18:45; Svitavy 12:01, 18:01, 19:31. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>853:</b> Typed: 853 every 90. Real trips more than 15 minutes from a slot: Březová nad Svitavou 12:03, 17:30; Vítějeves 13:56. Slots with no real bus within 15 minutes: Bohuňov 14:12, 17:12, 18:42; Březová nad Svitavou 17:47, 19:17. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>880:</b> Typed: 880 + 882 every 60. Real trips more than 15 minutes from a slot: Moravská Třebová 12:16. Slots with no real bus within 15 minutes: Moravská Třebová 12:48, 17:48, 18:48, 19:20, 19:48; Svitavy 12:03, 17:03. The other way: 880 every 60 and 882 on its own every 90, 3 buses instead of 2.</p><p class=\"sub\"><b>910:</b> Typed: 910 Luková every 120. Slots with no real bus within 15 minutes: Lanškroun 18:30; Svitavy 17:35, 19:35. The other way: the real minutes, every 480: at least 1 bus, the same as here.</p><p class=\"sub\"><b>814:</b> Typed: 814 Holice every 160. Real trips more than 15 minutes from a slot: Holice 12:48, 13:48. Slots with no real bus within 15 minutes: Holice 13:31, 16:11; Vysoké Mýto 15:25. The other way: 814 Holice at the real minutes, every 480: 2 buses instead of 1. 814 every 240 (Litomyšl 14:25, Pardubice 15:57): 1 bus instead of 2, but no bus near the real 17:18.</p><p class=\"sub\"><b>816:</b> Typed: 816 every 120, 816 Desná every 120 and 816 Budislav every 120. Real trips more than 15 minutes from a slot: Litomyšl 16:20, 17:40. Slots with no real bus within 15 minutes: Budislav 12:29, 16:29, 18:29; Litomyšl 12:00, 17:23, 18:00, 19:23. The other way: the real minutes, every 480: at least 3 buses, the same as here.</p><p class=\"sub\"><b>818:</b> Typed: 818 every 60. Real trips more than 15 minutes from a slot: Litomyšl 18:22. Slots with no real bus within 15 minutes: Litomyšl 17:55, 18:55, 19:55. The other way: the real minutes, every 480: at least 2 buses, the same as here.</p><p class=\"sub\"><b>819:</b> Typed: 819 every 120 and 819 Haberka every 120. Real trips more than 15 minutes from a slot: Litomyšl 12:50, 19:55; Nové Hrady 14:10. Slots with no real bus within 15 minutes: Litomyšl 12:25, 13:20, 18:25, 19:20; Nové Hrady 13:20, 14:32, 18:32, 19:20. The other way: the real minutes, every 480: at least 2 buses, the same as here.</p><p class=\"sub\"><b>901:</b> Typed: 901 every 60. Slots with no real bus within 15 minutes: Litomyšl 18:36; Ústí nad Orlicí 19:31. The other way: Litomyšl :41 and Ústí nad Orlicí :28 as most real buses, 3 buses instead of 2.</p><p class=\"sub\"><b>921:</b> Typed: 921 every 120 and 921 Nová Sídla every 120. Real trips more than 15 minutes from a slot: Litomyšl 12:45, 13:48; Vysoké Mýto 12:50, 15:55, 17:50. Slots with no real bus within 15 minutes: Litomyšl 14:18, 19:25; Vysoké Mýto 13:18, 15:18, 16:32, 18:32. The other way: the real minutes, every 480: at least 3 buses instead of 2.</p><p class=\"sub\"><b>824:</b> Typed: 824 every 120. Real trips more than 15 minutes from a slot: Litomyšl 12:50, 14:50. Slots with no real bus within 15 minutes: Litomyšl 13:45, 15:45, 19:45. The other way: one line every 240 with four rows, by Desná and by Krásnoves in turn: 1 bus instead of 2, but Zrnětín would have two buses to Litomyšl, really three.</p><p class=\"sub\"><b>825:</b> Typed: 825 every 60. Real trips more than 15 minutes from a slot: Polička 13:55. Slots with no real bus within 15 minutes: Litomyšl 12:03, 13:03, 17:03, 18:03; Polička 16:35, 17:35, 18:35, 19:35. The other way: every 90 minutes (Polička 12:35, Litomyšl 12:03), also 1 bus, five from Polička and six from Litomyšl.</p><p class=\"sub\"><b>827:</b> Typed: 827 every 120 and 827 Střítež every 120. Real trips more than 15 minutes from a slot: Litomyšl 12:05, 14:15; Polička 13:25, 14:05, 14:55. Slots with no real bus within 15 minutes: Litomyšl 18:55; Polička 12:35, 13:45, 14:35, 18:35, 19:45. The other way: the real minutes, every 480: at least 3 buses instead of 2.</p><p class=\"sub\"><b>828:</b> Typed: 828 every 80 and 828 Pomezí every 80. Real trips more than 15 minutes from a slot: Polička 12:10, 13:40; Svitavy 14:55; Svitavy railway station 12:15, 16:15. Slots with no real bus within 15 minutes: Polička 15:50, 18:00, 18:30, 19:20, 19:50; Svitavy 19:53; Svitavy railway station 12:35, 16:35, 17:55. The other way: one line every 60 with four rows at the real minutes (Polička :10 and :40, Svitavy :20 and :55), 3 buses instead of 2. As two lines it would take 4.</p><p class=\"sub\"><b>834:</b> Typed: 834 every 120. Real trips more than 15 minutes from a slot: Bohuňov 12:45. Slots with no real bus within 15 minutes: Bohuňov 13:44, 17:44, 19:44; Polička 18:40. The other way: the real trips every 480, 2 buses instead of 1.</p><p class=\"sub\"><b>835:</b> Typed: 835 every 120. Real trips more than 15 minutes from a slot: Bystré 14:23; Polička 13:23. Slots with no real bus within 15 minutes: Bystré 17:23, 19:23; Polička 12:53, 18:53. The other way: the real trips every 480, 2 buses instead of 1.</p><p class=\"sub\"><b>839:</b> Typed: 839 every 120. Real trips more than 15 minutes from a slot: Polička 19:05; Rohozná 12:50. Slots with no real bus within 15 minutes: Polička 18:45; Rohozná 19:25. The other way: every 90 minutes to Rohozná only, 1 bus instead of 2, but no bus on to Bohuňov.</p><p class=\"sub\"><b>840:</b> Typed: 840 every 60. Slots with no real bus within 15 minutes: Olešnice 13:44, 18:44, 19:44; Polička 12:35, 18:35. The other way: the real minutes, every 480: at least 2 buses, the same as here.</p><p class=\"sub\"><b>861:</b> Typed: 861 Velké Opatovice every 120 and 861 přehrada every 120. Real trips more than 15 minutes from a slot: Křenov 16:14. Slots with no real bus within 15 minutes: Jevíčko 17:48; Moravská Třebová 18:35, 19:35. The other way: the real minutes, every 480: at least 3 buses instead of 2.</p><p class=\"sub\"><b>862:</b> Typed: 862 every 120. Real trips more than 15 minutes from a slot: Jevíčko 13:55, 18:50; Kladky 19:10; Víska u Jevíčka 14:00. Slots with no real bus within 15 minutes: Jevíčko 13:15, 19:15; Kladky 14:00, 18:00. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>865:</b> Typed: 865 every 120. Real trips more than 15 minutes from a slot: Městečko Trnávka 14:25; Stará Roveň 13:46; Vranová Lhota 14:52. Slots with no real bus within 15 minutes: Městečko Trnávka 19:15; Vranová Lhota 14:21, 18:21. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>881:</b> Typed: 881 every 60. Slots with no real bus within 15 minutes: Moravská Třebová 18:50, 19:50; Nová Ves 12:08, 17:08, 19:08. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>883:</b> Typed: 883 every 120. Real trips more than 15 minutes from a slot: Malíkov 16:14; Moravská Třebová 15:50; Městečko Trnávka 12:50. Slots with no real bus within 15 minutes: Moravská Třebová 16:35; Městečko Trnávka 17:20, 19:20. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Polička 1:</b> Typed every 240: lines 1, 2, 3 and 1 at 13:10, 13:45, 15:05 and 15:30, as in reality, and again at 17:10, 17:45, 19:05 and 19:30, when no real bus runs. The other way: the round every 480, only the four real trips, also 1 bus.</p><p class=\"sub\"><b>680075:</b> Typed at the real 15:00 from Praha (Fridays) and 16:45 from Polička (Sundays). The coach from Praha is at Polička at 18:08, after the 16:45, so the round takes 2 coaches; really there is one. The other way: Polička at 18:12 instead of 16:45: 1 coach.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>802</b> from Radiměř, točna: no real bus within 3 minutes of 19:43.</li><li><b>852</b> from Študlov, točna: no real bus within 3 minutes of 18:45.</li><li><b>814</b> from Litomyšl, autobusové nádraží: no real bus within 3 minutes of 19:20.</li><li><b>884</b> from Jevíčko, Zadní Arnoštov: no real bus within 3 minutes of 12:38, 14:43, 15:43.</li><li><b>721852</b> from Olomouc, Tržnice plocha: no real bus within 3 minutes of 15:35.</li><li><b>721852</b> from Hradec Králové, Terminál HD: no real bus within 3 minutes of 19:40.</li></ul></details>"
   },
   {
    "id": "unmodelled",
    "nav": "Left out",
-   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Choceň, kino:</b> two late trips of 818 stop there; six lines of the neighbouring sheets serve it all afternoon.</li><li><b>On the sheets of the neighbours,</b> whose lines they are: Třebařov, Koruna and Rychnov na Moravě (860, 870), Němčice Zhoř and Člupek (930), three Litomyšl stops (933), Sloupnice lihovar (932): Orlickoústecko. Rozhraní and Chrastová Lhota (728273), part of Jevíčko, Jaroměřice and Slatina (728272, 729290, 729291): Blanensko. Korouhev (842135): Žďársko. Pustá Kamenice (680832, 620770) and one stop in Borová (680831): Chrudimsko. Gruna Žipotín and a Borušov stop (933251, 933241): Zábřežsko.</li><li><b>Coach Brno – Hradec Králové (721371):</b> on the Brno bus sheet.</li><li><b>Kornice, Končiny:</b> no bus until 31 May 2027, while 901 runs on its detour.</li><li><b>261:</b> the trains to Borová u Poličky (early, late and one at 14:13), the pair to Čachnov (Svitavy 14:02, back 16:00), the school-day pair to Polička, and the stretch on to Žďárec u Skutče (one train a day each way).</li><li><b>Česká Třebová 12:04 – Svitavy – Skuteč:</b> one train a day, one way.</li><li><b>017:</b> the first and last trains Moravská Třebová – Třebovice v Čechách, a Friday train (Moravská Třebová 12:54), and the weekend trains on to Chornice and Dzbel.</li><li><b>018:</b> Česká Třebová 14:27 – Litomyšl, one train a day.</li><li><b>260:</b> the short trains Letovice – Březová nad Svitavou, Letovice – Svitavy and Česká Třebová – Svitavy, and Letovice 6:31 – Ústí nad Orlicí.</li><li><b>Long distance at Svitavy:</b> single early and late trains to and from Praha (ČD and RegioJet), and Leo Express Praha – Brno, which starts on 1 March 2027.</li><li><b>No passenger trains:</b> Jevíčko.</li></ul>"
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Choceň, kino</b> (818): A stop five minutes past the railway station, on three afternoon trips of 818 (Litomyšl 16:55, Choceň 12:31 and 18:31). Six lines of the neighbouring pages stop there all afternoon: 903, 926, 940 and 943 (Orlickoústecko), 615 (Pardubicko) and 222 (Královéhradecký kraj).</li><li><b>Třebařov, Koruna, Rychnov na Moravě:</b> 860 and 870, on Orlickoústecko.</li><li><b>Němčice, Zhoř and Člupek; Litomyšl, Záhradí, Invekta:</b> 930 and 933, on Orlickoústecko.</li><li><b>Sloupnice, lihovar:</b> 932, on Orlickoústecko.</li><li><b>Březová nad Svitavou – Rozhraní – Letovice:</b> 273 (728273), on Blanensko · Boskovicko.</li><li><b>Jevíčko, Jaroměřice and Slatina, the lines of Jihomoravský kraj:</b> 251, 272, 290 and 291, on Blanensko · Boskovicko.</li><li><b>Jevíčko – Jaroměřice – Konice:</b> 935 (780935), on Prostějovsko.</li><li><b>Korouhev, dolní, pošta and kostel:</b> 135 (842135), on Žďársko.</li><li><b>Pustá Kamenice; Borová, pletárna:</b> 832, 770 and 831, on Chrudimsko.</li><li><b>Gruna, Žipotín; Borušov, Svojanov:</b> 251 (933251) and 241 (933241) to Mohelnice, on Zábřežsko · Mohelnicko.</li><li><b>Coach Brno – Svitavy – Litomyšl – Hradec Králové (371):</b> On the page Brno: buses.</li><li><b>Coach Konice – Moravská Třebová – Králíky – Hanušovice (780853):</b> On Prostějovsko.</li><li><b>Litomyšl, Kornice, Končiny:</b> No bus until 31 May 2027, while 901 runs on its detour.</li><li><b>Mohelnice – Vranová Lhota:</b> 245 (933245), on Zábřežsko · Mohelnicko.</li><li><b>Coach Plzeň – Praha – Litomyšl – Ukraine (000324):</b> No coach has ever been recorded on it, so it seems not to run.</li><li><b>Moravská Třebová – Mohelnice (680885):</b> It runs only on Sundays and holidays.</li><li><b>Also in the okres, on the sheets of their own region (licences):</b> 727274, 728251+727251, 728272+729272, 728273, 729290, 729291 (Blanensko · Boskovicko); 721371 (Brno: buses); 620770, 680831, 680832 (Chrudimsko); 700860, 700866, 700870, 700922, 700930, 700931, 700932, 700933, 700940 (Orlickoústecko); 780446, 780853, 780935 (Prostějovsko); 841133+842133 (Velkomeziříčsko · Bystřicko); 933241, 933245, 933251 (Zábřežsko · Mohelnicko); 842135 (Žďársko).</li><li><b>261:</b> the trains to Borová u Poličky (early, late and one back at 14:13), the school-day pair to Polička, and the stretch on to Žďárec u Skutče (one train a day each way).</li><li><b>Česká Třebová 12:04 – Svitavy – Skuteč:</b> one train a day, one way.</li><li><b>017:</b> the first and last trains Moravská Třebová – Třebovice v Čechách, a Friday train (Moravská Třebová 12:54), and the weekend trains on to Chornice and Dzbel.</li><li><b>018:</b> the trains through to Česká Třebová: Česká Třebová 14:27 – Litomyšl, Vysoké Mýto město 14:36 and 22:12 – Česká Třebová, Česká Třebová 22:55 – Vysoké Mýto město. Fridays only: Choceň 14:20 – Vysoké Mýto město.</li><li><b>260:</b> the short trains Letovice – Březová nad Svitavou, Letovice – Svitavy and Česká Třebová – Svitavy, and Letovice 6:31 – Ústí nad Orlicí.</li><li><b>010 Kolín – Svitavy:</b> on Pardubicko; it reaches Svitavy every 2 hours.</li><li><b>Long distance at Svitavy:</b> single early and late trains to and from Praha (ČD and RegioJet), and Leo Express Praha – Brno, which starts on 1 March 2027.</li><li><b>No passenger trains:</b> Jevíčko.</li></ul>"
   },
   {
    "id": "depots",

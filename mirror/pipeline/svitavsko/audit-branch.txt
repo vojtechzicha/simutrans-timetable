@@ -1,25 +1,56 @@
-======== svitavsko 11 legs read at a midpoint
+======== svitavsko 26 legs read at a midpoint
 [ok] 801: autobusové nádraží -> železniční stanice (core_to Svitavy, autobusové nádraží)
       afternoon trips {'term': 4, 'path': 3}; window slots [('16:20', 'term', 'Svitavy, železniční stanice'), ('17:20', 'empty', '')]
-[BRANCH] 851 + 850: autobusové nádraží -> Moravská Chrastová, pošta (core_to Březová nad Svitavou, náměstí)
-      afternoon trips {'branch': 2, 'term': 1, 'path': 1}; window slots [('15:32', 'path', 'Březová nad Svitavou, náměstí')]
+[ok] 850: autobusové nádraží -> Moravská Chrastová, pošta (core_to Březová nad Svitavou, železniční stan)
+      afternoon trips {'term': 3}; window slots [('15:35', 'term', 'Brněnec, Moravská Chrastová, pošta')]
+[ok] 850: Moravská Chrastová, pošta -> autobusové nádraží (knot Březová nad Svitavou, železniční stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:51', 'empty', '')]
+[SLOT-BRANCH] 851: autobusové nádraží -> Moravská Chrastová, pošta (core_to Březová nad Svitavou, náměstí)
+      afternoon trips {'branch': 2, 'term': 1, 'path': 1}; window slots [('16:31', 'branch', 'Březová nad Svitavou, železniční stanice')]
       ends off the path: {'branch: Březová nad Svitavou, železniční stanice': 2}
+[ok] 851: Moravská Chrastová, pošta -> autobusové nádraží (knot Březová nad Svitavou, náměstí)
+      afternoon trips {'term': 3}; window slots [('15:45', 'empty', ''), ('17:15', 'empty', '')]
+[ok] 852: náměstí -> točna (knot Brněnec, Moravská Chrastová, pošta)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:25', 'path', 'Brněnec, Moravská Chrastová, pošta'), ('14:40', 'term', 'Březová nad Svitavou, náměstí'), ('15:40', 'path', 'Brněnec, Moravská Chrastová, pošta'), ('18:25', 'path', 'Brněnec, Moravská Chrastová, pošta')]
+[ok] 852: točna -> náměstí (core_to Brněnec, Moravská Chrastová, pošta)
+      afternoon trips {'path': 2}; window slots [('12:45', 'term', 'Březová nad Svitavou, náměstí'), ('15:00', 'path', 'Brněnec, Moravská Chrastová, pošta'), ('16:10', 'path', 'Brněnec, Moravská Chrastová, pošta'), ('18:45', 'empty', '')]
+[ok] 853: náměstí -> náves (core_to Vítějeves, zdravotní středisko)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('16:17', 'path', 'Svojanov, rozcestí')]
+[ok] 853: náves -> náměstí (knot Vítějeves, zdravotní středisko)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('15:42', 'empty', ''), ('17:12', 'empty', '')]
 [ok] 910 Luková: autobusové nádraží -> autobusové nádraží (core_to Anenská Studánka, rozcestí)
       afternoon trips {'term': 1, 'path': 1}; window slots [('15:35', 'path', 'Anenská Studánka, rozcestí')]
-[beyond] 816 Desná: autobusové nádraží -> Poříčí u Litomyšle (core_to Desná, obecní úřad)
-      afternoon trips {'path': 2, 'beyond': 3, 'term': 1}; window slots [('15:23', 'term', 'Poříčí u Litomyšle')]
-      ends off the path: {'beyond: Proseč, náměstí': 2, 'beyond: Budislav, hasičská zbrojnice': 1}
+[beyond] 816 Budislav: autobusové nádraží -> hasičská zbrojnice (core_to Desná, obecní úřad)
+      afternoon trips {'path': 3, 'beyond': 2, 'term': 1}; window slots [('17:23', 'empty', '')]
+      ends off the path: {'beyond: Proseč, náměstí': 2}
+[beyond] 816 Budislav: hasičská zbrojnice -> autobusové nádraží (knot Desná, obecní úřad)
+      afternoon trips {'path': 2, 'beyond': 1}; window slots [('16:29', 'empty', '')]
+      ends off the path: {'beyond: Proseč, náměstí': 1}
 [ok] 901: autobusové nádraží -> autobusové nádraží (core_to Sloupnice, autobusová stanice)
-      afternoon trips {'term': 4, 'path': 1}; window slots [('16:28', 'term', 'Litomyšl, autobusové nádraží'), ('17:28', 'path', 'Sloupnice, autobusová stanice')]
-[ok] 828: autobusová stanice -> železniční stanice (core_to Svitavy, autobusové nádraží)
-      afternoon trips {'term': 3, 'path': 1}; window slots [('14:10', 'path', 'Svitavy, autobusové nádraží'), ('15:10', 'term', 'Svitavy, železniční stanice')]
-[ok] 828: autobusová stanice -> železniční stanice (core_to Svitavy, autobusové nádraží)
-      afternoon trips {'path': 3}; window slots [('13:40', 'path', 'Svitavy, autobusové nádraží'), ('14:40', 'path', 'Svitavy, autobusové nádraží')]
-[ok] 828: železniční stanice -> autobusová stanice (knot Svitavy, autobusové nádraží)
-      afternoon trips {'term': 2, 'path': 1}; window slots [('14:15', 'term', 'Svitavy, železniční stanice'), ('15:15', 'path', 'Svitavy, autobusové nádraží')]
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:31', 'term', 'Litomyšl, autobusové nádraží'), ('16:31', 'term', 'Litomyšl, autobusové nádraží')]
+[ok] 827 Střítež: autobusová stanice -> autobusové nádraží (core_to Široký Důl, kulturní dům)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:45', 'empty', '')]
+[ok] 828 Pomezí: autobusová stanice -> železniční stanice (core_to Svitavy, autobusové nádraží)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:30', 'empty', '')]
+[ok] 828 Pomezí: železniční stanice -> autobusová stanice (knot Svitavy, autobusové nádraží)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:55', 'empty', ''), ('15:15', 'path', 'Svitavy, autobusové nádraží')]
+[ok] 835: autobusová stanice -> městský úřad (core_to Nedvězí, obecní úřad)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:53', 'term', 'Bystré, městský úřad')]
 [ok] 840: autobusová stanice -> náměstí (core_to Bystré, městský úřad)
       afternoon trips {'term': 3, 'path': 2}; window slots [('15:35', 'path', 'Bystré, městský úřad'), ('16:35', 'term', 'Olešnice, náměstí')]
 [ok] 840: náměstí -> autobusová stanice (knot Bystré, městský úřad)
       afternoon trips {'term': 3, 'path': 1}; window slots [('15:44', 'term', 'Olešnice, náměstí'), ('16:44', 'path', 'Bystré, městský úřad')]
-[ok] 883: autobusové nádraží -> kulturní dům (core_to Malíkov, náves)
-      afternoon trips {'term': 1, 'path': 1}; window slots [('15:50', 'path', 'Malíkov, náves')]
+[ok] 862: náměstí -> ZŠ (core_to Víska u Jevíčka, rozcestí)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('17:15', 'term', 'Kladky, ZŠ')]
+[ok] 865: kulturní dům -> obecní úřad (core_to Městečko Trnávka, Plechtinec)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('15:15', 'term', 'Vranová Lhota, obecní úřad')]
+[ok] 865: obecní úřad -> kulturní dům (knot Městečko Trnávka, Plechtinec)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('14:21', 'empty', '')]
+[ok] 883: autobusové nádraží -> kulturní dům (core_to Rozstání, železniční zastávka)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:35', 'empty', '')]
+[ok] 883: kulturní dům -> autobusové nádraží (knot Rozstání, horní)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:20', 'empty', '')]
+[ok] 884: náměstí -> Zadní Arnoštov (core_to Jevíčko, Svitavská)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:25', 'term', 'Jevíčko, Zadní Arnoštov'), ('14:30', 'path', 'Jevíčko, léčebna'), ('15:30', 'term', 'Jevíčko, Zadní Arnoštov')]
+[ok] 884: Zadní Arnoštov -> náměstí (knot Jevíčko, Svitavská)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:38', 'empty', ''), ('14:43', 'empty', ''), ('15:43', 'empty', '')]

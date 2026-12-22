@@ -1,0 +1,19 @@
+{
+ "vehicles": "vehicles recorded up to 22 Dec 2026",
+ "simplified": {
+  "intro": "{n} entries. Most are lines simplified to a plain interval: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost."
+ },
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p><p class=\"sub\"><b>Trains to delete:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Os238/1 Pardubice hl.n. - Žďárec u Skutče has no trains, and 238 is one line (Sp238/1): delete it.</li><li>Os238/2 Hlinsko v/Č - Havlíčkův Brod is empty, and 238 is one line (Sp238/1): delete it.</li></ul>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Drawn after the real stations; every name starts with VZ-StationsPAK-. Each platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest. With two tracks at one island build the second track on the far side of the first (west or north), so that the two halves of the roof meet. Buildings are one tile each and turn towards the platform beside them; the pieces are given from left to right, seen from the street.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Chrudim:</b> building in a row: Building-Chrudim-Wing, -Hall, -Wing</li><li><b>Hlinsko v Čechách:</b> Building-Hlinsko</li></ul><p class=\"sub\"><b>Bus stations and stops.</b> Every name starts with VZ-StationsPAK- and ends with -L for the far side of the road (north or west), -P for the near side, -BS for both sides where given.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Chrudim, bus station:</b> Bus-Chrudim (-L, -P)</li><li><b>Chrudim, Dopravní terminál:</b> Bus-Chrudim-Terminal (-L, -P), with the blue sign Stop-Chrudim-Sign (-L, -P)</li><li><b>Hlinsko, bus station:</b> Bus-Hlinsko (-L, -P)</li><li><b>Heřmanův Městec, bus terminal:</b> Bus-HermanuvMestec: -L has the rust-brown building, -P the open concrete roof</li></ul>"
+  }
+ ]
+}

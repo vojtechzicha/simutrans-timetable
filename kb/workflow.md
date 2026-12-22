@@ -63,6 +63,8 @@ Known refresh triggers:
 - **Zlínský** (22 Dec 2026): **23 Dec 2026, 20:30** the live map poll ends (`registers/ZLK/live_poll.py`): `live.py 2026-12-22 2026-12-22 2026-12-23`, then `roster.py`, `pak_map.py` and each page's build command; it can replace chosen buses.
   **31 Jan 2027** the diversion of the Uherské Hradiště town buses (Východ Větrná) ends. **8 Feb 2027** trains Horní Lideč – Bylnice again (592 stands in until then). **28 Feb 2027** 442 and 443 by Fryšták, náměstí again (typed that way already).
   **8 Apr 2027** Ex2 beyond Vsetín again (its own change list). **30 Apr 2027** the detour of 950 to Hranice ends. **12 June 2027** 100, 101, 502 and 001101 get a new timetable when S2 runs Vsetín – Střelná again: read all four anew.
+- **Pardubický** (22 Dec 2026): **30 Apr 2027** 780 through Bítovany again (typed that way already; 702 stays on its detour until 30 April 2028, regular road typed). **31 May 2027** 901 through Nedošín and Kornice again. **30 June 2027** the detours of 703, 925 and 927 end: read all three anew.
+  **December 2027 and June 2028** works at Česká Třebová: trains 010, 270 and 024 change. DPMP publishes each day's vehicles, so a newer workday can replace the 13 chosen ones (`registers/PAK/2026-12-22`, then `roster.py`, `page_extra.py`, `kraj/new_spec.py`, `build.py`).
 - New pak objects installed (stand-ins `≈` can become exact): re-run the fleet/render steps.
 
 ## Create a new sheet

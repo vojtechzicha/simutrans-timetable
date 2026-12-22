@@ -1,0 +1,84 @@
+# Simplify check, svitavsko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 2 Simutrans lines change number; each must be a through join
+   880 880 + 882: 880 / 882
+   685001 MHD Polička 1 + 2 + 3: 685001 / 685002 / 685003
+
+3-4. TRIPS and RATE of the public lines that changed (27): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   685001   real   2 |   2 →   2 |   2 |   2 →   2 |   2 →   4
+   685002   real   1 |   1 →   1 |   1 |   1 →   1 |   1 →   2
+   685003   real   1 |   1 →   1 |   1 |   1 →   1 |   1 →   2
+   802      real   7 |   6 →   7 |   7 |   6 →   7 |   6 →   8
+   804      real   6 |   4 →   6 |   6 |   4 →   6 |   4 →   6
+   805      real   6 |   3 →   4 |   5 |   5 →   5 |   8 →   8
+   809      real   8 |   3 →   3 |   4 |   4 →   4 |   5 →   8
+   811      real  16 |   6 →   6 |   9 |  11 →   9 |  16 →  16
+   814      real   8 |   6 →   5 |   5 |   6 →   5 |   6 →  10
+   816      real  23 |  10 →   8 |  20 |  20 →  19 |  24 →  24
+   824      real   7 |   4 →   4 |   5 |   6 →   5 |   8 →  10
+   827      real  16 |   7 →   7 |  11 |   9 →  11 |  12 →  16
+   828      real  20 |  18 →   9 |  13 |  20 →  12 |  32 →  24
+   833      real   4 |   4 →   4 |   4 |   4 →   4 |   8 →   4
+   834      real   5 |   4 →   4 |   4 |   4 →   4 |   8 →   8
+   835      real   6 |   3 →   3 |   3 |   3 →   3 |  10 →   8
+   839      real  10 |   3 →   5 |   7 |   4 →   7 |   8 →  10
+   850      real   8 |   3 →   2 |   3 |   6 →   3 |   8 →  10
+   851      real  10 |   3 →   2 |   4 |   3 →   2 |   8 →  11
+   852      real   7 |   2 →   7 |   7 |   2 →   7 |   6 →   8
+   853      real   8 |   4 →   3 |   5 |   4 →   5 |   4 →  10
+   862      real   8 |   2 →   2 |   4 |   3 →   4 |   4 →   8
+   864      real   7 |   5 →   7 |   7 |   5 →   6 |  11 →   7
+   883      real   8 |   4 →   2 |   3 |   4 →   3 |   4 →   8
+   884      real   6 |   5 →   4 |   6 |   5 →   6 |  16 →   6
+   901      real  18 |  17 →  11 |  18 |  16 →  16 |  24 →  20
+   921      real  15 |   6 →   4 |   8 |   8 →   8 |  12 →  16
+
+LOST trips (had a slot, now none within 10 min or cut short): 39
+   809/9 Svitavy, autobusové nádraží 14:39 → Svojanov, rozcestí 15:22: nearest slot 54 min off
+   809/12 Svojanov, rozcestí 15:27 → Svitavy, autobusové nádraží 16:07: nearest slot 47 min off
+   811/22 Litomyšl, autobusové nádraží 13:55 → Svitavy, autobusové nádraží 14:49: nearest slot 17 min off
+   811/26 Litomyšl, autobusové nádraží 14:55 → Svitavy, autobusové nádraží 15:47: nearest slot 18 min off
+   811/30 Litomyšl, autobusové nádraží 16:00 → Svitavy, autobusové nádraží 16:48: nearest slot 12 min off
+   811/32 Litomyšl, autobusové nádraží 17:00 → Svitavy, železniční stanice 17:52: nearest slot 13 min off
+   811/6 Litomyšl, autobusové nádraží 17:55 → Karle, škola 18:23: nearest slot 17 min off
+   814/12 Holice, autobusové nádraží 13:48 → Vysoké Mýto, autobusové nádraží 14:14: nearest slot 17 min off
+   814/15 Vysoké Mýto, autobusové nádraží 17:50 → Holice, autobusové nádraží 18:17: nearest slot 15 min off
+   816/27 Litomyšl, autobusové nádraží 13:45 → Proseč, náměstí 14:20: nearest slot 15 min off
+   816/41 Litomyšl, autobusové nádraží 17:40 → Proseč, náměstí 18:13: nearest slot 17 min off
+   824/10 Litomyšl, autobusové nádraží 12:50 → Polička, autobusová stanice 13:38: nearest slot 55 min off
+   824/12 Litomyšl, autobusové nádraží 14:50 → Polička, autobusová stanice 15:43: nearest slot 55 min off
+   828/21 Polička, autobusová stanice 12:10 → Svitavy, autobusové nádraží 12:40: nearest slot 20 min off
+   828/18 Svitavy, železniční stanice 12:15 → Polička, autobusová stanice 12:48: nearest slot 20 min off
+   828/25 Polička, autobusová stanice 13:40 → Svitavy, autobusové nádraží 14:03: nearest slot 20 min off
+   828/26 Svitavy, železniční stanice 14:15 → Polička, autobusová stanice 14:48: nearest slot 13 min off
+   828/24 Svitavy, autobusové nádraží 14:55 → Polička, autobusová stanice 15:16: nearest slot 22 min off
+   828/31 Polička, autobusová stanice 15:10 → Svitavy, železniční stanice 15:46: its slot stops short of the last stop
+   828/30 Svitavy, železniční stanice 16:15 → Polička, autobusová stanice 16:48: nearest slot 20 min off
+   828/34 Svitavy, železniční stanice 18:15 → Polička, autobusová stanice 18:48: nearest slot 13 min off
+   835/11 Polička, autobusová stanice 13:23 → Bystré, městský úřad 13:50: nearest slot 30 min off
+   835/14 Bystré, městský úřad 14:23 → Polička, autobusová stanice 14:52: nearest slot 60 min off
+   839/18 Rohozná, škola 15:40 → Polička, autobusová stanice 16:04: nearest slot 15 min off
+   850/6 Brněnec, Moravská Chrastová, pošta 12:25 → Svitavy, autobusové nádraží 13:03: nearest slot 34 min off
+   850/10 Březová nad Svitavou, železniční stanice 14:20 → Svitavy, autobusové nádraží 14:54: nearest slot 36 min off
+   850/11 Svitavy, autobusové nádraží 17:42 → Brněnec, Moravská Chrastová, pošta 18:17: nearest slot 37 min off
+   850/15 Svitavy, autobusové nádraží 19:32 → Brněnec, Moravská Chrastová, pošta 20:09: nearest slot 33 min off
+   851/18 Brněnec, Moravská Chrastová, pošta 14:45 → Svitavy, autobusové nádraží 15:27: nearest slot 30 min off
+   851/5 Svitavy, autobusové nádraží 15:32 → Březová nad Svitavou, náměstí 16:09: nearest slot 31 min off
+   851/2 Brněnec, Moravská Chrastová, pošta 16:55 → Svitavy, autobusové nádraží 17:34: nearest slot 20 min off
+   853/15 Březová nad Svitavou, náměstí 17:30 → Bohuňov, náves 18:00: nearest slot 17 min off
+   883/12 Městečko Trnávka, kulturní dům 13:35 → Moravská Třebová, autobusové nádraží 14:05: nearest slot 15 min off
+   883/13 Moravská Třebová, autobusové nádraží 15:50 → Malíkov, náves 16:13: nearest slot 45 min off
+   901/21 Litomyšl, autobusové nádraží 13:41 → Ústí nad Orlicí, autobusové nádraží 14:34: its slot stops short of the last stop
+   901/25 Litomyšl, autobusové nádraží 15:41 → Ústí nad Orlicí, autobusové nádraží 16:31: its slot stops short of the last stop
+   921/34 Litomyšl, autobusové nádraží 15:10 → Vysoké Mýto, autobusové nádraží 15:51: nearest slot 15 min off
+   921/31 Vysoké Mýto, autobusové nádraží 15:55 → Litomyšl, autobusové nádraží 16:40: nearest slot 37 min off
+   921/37 Vysoké Mýto, autobusové nádraží 19:05 → Litomyšl, autobusové nádraží 19:36: nearest slot 13 min off
+
+5. STOPS no longer served by any line: 1
+   Velké Opatovice, autobusová stanice
+
+6. BUSES 69 → 71; Simutrans lines 52 → 58, unchanged 18
+   gone: 851 + 850 (1), 850 + 851 (1), 824 + 827 (1), 827 + 824 (1), 864 + 861 (1)
+   new: 811 Vendolí (1), 850 (1), 851 (1), 816 Budislav (1), 824 (1), 824 Krásnoves (1), 827 (1), 828 Pomezí (1), 839 Bohuňov (1), 864 Jevíčko (1), 680075 (2)
+   changed: 802 (1 → 1), 804 (1 → 1), 805 (1 → 1), 809 (1 → 1), 811 (3 → 1), 852 (1 → 1), 853 (1 → 1), 814 (1 → 2), 814 Holice (1 → 1), 816 (2 → 1), 816 Desná (1 → 1), 901 (3 → 2), 901 Vlčkov (1 → 1), 921 Nová Sídla (1 → 1), 827 Střítež (1 → 1), 828 (3 → 1), 833 (1 → 1), 834 (1 → 1), 835 (1 → 1), 839 (1 → 1), 840 (2 → 2), 141 (2 → 2), 861 Velké Opatovice (1 → 1), 862 (1 → 1), 864 (1 → 1), 865 (1 → 1), 883 (1 → 1), 884 (1 → 1), MHD Polička 1 + 2 + 3 (1 → 1)

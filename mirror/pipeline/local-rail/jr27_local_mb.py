@@ -74,7 +74,7 @@ LINES = [
             'Line number: S10 (PID) only Kolín – Přelouč; no line number from Přelouč through Pardubice and Česká Třebová to Svitavy. The real trains are numbered the same way.',
             'Timed: Přelouč, Choceň and Česká Třebová (long real stays), Pardubice hl. n. and Zámrsk (timing points at the real minute).',
             'Turns: 1 h 17 min at Svitavy (the 17-min turn would take 260 Os\'s slot), the real 4 min at Česká Třebová, 34 min at Kolín each time.',
-            'Vehicles: ČD 650 RegioPanter.',
+            'Vehicles: ČD 640.1 RegioPanter, three cars: 640.1 + 642.1 + 641.1, as in the save.',
         ],
     },
     {
@@ -84,7 +84,7 @@ LINES = [
         'notes': [
             'Česká Třebová – Svitavy – Letovice: every 2 h from Česká Třebová at L:04 and from Letovice at S:09. With 010, Česká Třebová – Svitavy has an Os every hour.',
             'Turns: 18 min at Letovice, 10 min at Česká Třebová.',
-            'Vehicles: ČD 650 RegioPanter.',
+            'Vehicles: ČD 841.2 RegioSpider, one car. The two coupled in your game may stay.',
         ],
     },
     {
@@ -94,7 +94,7 @@ LINES = [
         'notes': [
             'The Sp Česká Třebová – Svitavy – Letovice (stops everywhere south of Svitavy): from Česká Třebová at S:49 and from Letovice at S:33. The real Sp runs only in the peaks; the game runs it all day.',
             'Turns: 1 h 4 min at Letovice, 1 h 38 min at Česká Třebová.',
-            'Vehicles: ČD 650 RegioPanter.',
+            'Vehicles: ČD 362 with two Bdmtee coaches, as in the save.',
         ],
     },
 ]

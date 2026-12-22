@@ -1,7 +1,7 @@
-"""JR2027 part: the trains of okres Pardubice for the Pardubicko sheet (11 Dec 2026), built like jr27_svitavsko.py.
+"""JR2027 part: the trains of okres Pardubice for the Pardubicko sheet (11 Dec 2026, reviewed 22 Dec 2026).
 
-New cards: 031 Pardubice centrum – Hradec Králové (two lines, one per stopping pattern), 015 Přelouč – Heřmanův Městec,
-016 Holice (Moravany – Holice). Moves here as it is, with its built mark: 010 (Trains PID, card l010).
+Cards: 031 Pardubice centrum – Hradec Králové (two lines, one per stopping pattern), 015 Přelouč – Heřmanův Městec,
+016 Holice (Moravany – Holice). Shown from another sheet, with its built mark: 010 (Trains PID, card l010).
 Inventory, the save's state and checks: jr27_notes/pardubicko.md.
 
 JR2027, Mon–Fri 11–15 Jan 2027. okres_inventory() stops the build when a workday train that stops anywhere in okres Pardubice
@@ -11,11 +11,13 @@ Design:
 - 031: hourly both ways (Pardubice centrum :28, Hradec Králové :04). The trains alternate which halt they skip: the even hours
   from Pardubice and the odd hours from Hradec stop at Stéblová and pass Opatovice nad Labem-Pohřebačka, the others the other
   way round. Each unit keeps its pattern (in at Hradec :55, out :04; back at Pardubice centrum :31, out :28 the next hour), so
-  each pattern is its own line, every 120, 1 vehicle. The save has the track Pardubice hl. n. – Hradec Králové (Os031/1,2,
-  an empty placeholder) but no Pardubice centrum: each line has a Full line and a Built part (to Pardubice hl. n.).
+  each pattern is its own line, every 120, 1 vehicle. Both are in the save of 22 Dec 2026 in full (Os031/1, Os031/2), so there
+  is no Built part any more.
 - 015: hourly, Přelouč :33, Heřmanův Městec :07; real 6-min turn at Přelouč.
 - 016 Holice: hourly, Moravany :04, Holice :42.
+GAME: what the card says about the owner's save, and what goes on the list "In the game" (JSON: changes, sections.delete).
 """
+import json
 import os
 import sys
 
@@ -53,42 +55,31 @@ _in = lambda v: [n for n in v if _b[n]['stops'][0]['name'] == HK]  # noqa: E731
 LEAVE = {60: 'Leave up to: automatic.', 120: 'Leave up to: 30 min.', 240: 'Leave up to: 30 min.'}
 
 
-def line_031(lid, name, out, back, halt, other, built=False):
+def line_031(lid, name, out, back, halt, other):
     v = V_ST if halt == ST else V_PO
-    L = {
-        'id': lid, 'name': name + (' (built part)' if built else ''), 'area': A_031, 'svc': 'none', 'every': 120, 'real_cat': 'Os', 'min_turn': 5,
-        'legs': [{'cut': (out, PH, HK)}, {'cut': (back, HK, PH)}] if built else [out, back],
+    return {
+        'id': lid, 'name': name, 'area': A_031, 'svc': 'none', 'every': 120, 'real_cat': 'Os', 'min_turn': 5,
+        'legs': [out, back],
         'extra_real': {'out': _out(v), 'in': _in(v)},
         'wait_points': {},
+        'notes': [f'Every 2 h from Pardubice centrum at {"S" if halt == ST else "L"}:28 and from Hradec Králové at {"L" if halt == ST else "S"}:04. It stops at {halt} and passes {other}; {L031P if halt == ST else L031S} runs the other hours the other way round, so the two together are hourly.',
+                  'The trains to Jaroměř and R14 share the line; their cards are on the pages of the Královéhradecký kraj.',
+                  'Turns: 9 min at Hradec Králové, 57 min at Pardubice centrum. The two 031 trains stand there one after the other and fill one of its two tracks; 238, 031 Jaroměř and R14 share the other.',
+                  'Vehicles: ČD 640.1 RegioPanter, three cars: 640.1 + 642.1 + 641.1, as in the save.', LEAVE[120]],
     }
-    if built:
-        L['cut_at'] = [PH]
-        L['temporary'] = 'built part'  # the same vehicles as the full line: not counted twice
-        L['same_vehicles_as'] = name
-        L['inv_svcs'] = {'built part: the full line has the inventory'}
-        L['notes'] = [f'The part the save has now: Pardubice hl. n. – Hradec Králové hl. n. The Full line runs on to Pardubice centrum, which the save does not have.',
-                      'It waits 65 min at Pardubice hl. n. (the real trains wait 57 min at Pardubice centrum). Until Pardubice centrum is built, set it to a track the main-line trains do not need.',
-                      'Vehicles: ČD 640.1 RegioPanter, one unit.', LEAVE[120]]
-    else:
-        L['notes'] = [f'Every 2 h from Pardubice centrum and from Hradec Králové. It stops at {halt} and passes {other}; {L031P if halt == ST else L031S} runs the other hours the other way round, so the two together are hourly.',
-                      'Turns: 9 min at Hradec Králové, 57 min at Pardubice centrum.',
-                      'Pardubice centrum is not in the save: it is 2 min beyond Pardubice hl. n.',
-                      'Vehicles: ČD 640.1 RegioPanter, one unit.', LEAVE[120]]
-    return L
 
 
 LINES = [
     line_031('l031s', L031S, '6246', '6249', ST, PO),
-    line_031('l031s-built', L031S, '6246', '6249', ST, PO, built=True),
     line_031('l031p', L031P, '6244', '6247', PO, ST),
-    line_031('l031p-built', L031P, '6244', '6247', PO, ST, built=True),
     {
         'id': 'l015', 'name': '015', 'area': A_015, 'svc': None, 'every': 60,
         'rep_out': '25019', 'rep_in': '25020', 'min_turn': 5,  # Přelouč: in :27, out :33
         'wait_points': {},
         'notes': ['Every hour from Přelouč at :33 and from Heřmanův Městec at :07.',
                   'Turns: 6 min at Přelouč, 14 min at Heřmanův Městec. One train, as in reality.',
-                  'Vehicles: ČD 814 Regionova, one unit.', LEAVE[60]],
+                  'Real departures 12:00 – 20:00: six each way (from Přelouč at 12:08, 13:33, 14:33, 15:33, 16:35 and 18:35); in the game every hour.',
+                  'Vehicles: ČD 814 RegioNova, one unit: 814 + 914.', LEAVE[60]],
     },
     {
         'id': 'l016h', 'name': '016 Holice', 'area': A_016, 'svc': None, 'every': 60,
@@ -96,19 +87,29 @@ LINES = [
         'wait_points': {},
         'notes': ['Every hour from Moravany at :04 and from Holice at :42, between the 010 trains at Moravany (in :58 from Pardubice, out :01 to Pardubice).',
                   'Turns: 26 min at Holice, 10 min at Moravany. One train, as in reality.',
-                  'Every 2 h the 016 train from Chrudim (Chrudimsko) stands at Moravany at the same time (in :54, out :05).',
-                  'Vehicles: ČD 814 Regionova, one unit.', LEAVE[60]],
+                  'Every 2 h the 016 train from Chrudim (Chrudimsko) stands at Moravany at the same time (in :54, out :05), so Moravany needs a track for each.',
+                  'Vehicles: ČD 814 RegioNova, one unit: 814 + 914.', LEAVE[60]],
     },
 ]
 
-# the save of 2 Dec 2026 (rail_lines.tsv, rail_line_entries.tsv): which stations of each line a save line calls at, and the
-# save's own line for it. state: full / part / none
+# the save of 22 Dec 2026 (registers/PAK/2026-12-22/save/, local-rail/data/raw/save/2026-12-22/full_export.json): which stations of
+# each line are there, and the save's own line for it. state: full / part / none
+_031 = [PC, PH, RO, 'Pardubice-Semtín', 'Stéblová obec', ST, 'Čeperka', 'Opatovice nad Labem', PO, HK]
 STATE = {
-    'l031s': {'state': 'part', 'stations': [PH, RO, 'Pardubice-Semtín', 'Stéblová obec', ST, 'Čeperka', 'Opatovice nad Labem', PO, HK], 'save_line': 605},
-    'l031p': {'state': 'part', 'stations': [PH, RO, 'Pardubice-Semtín', 'Stéblová obec', ST, 'Čeperka', 'Opatovice nad Labem', PO, HK], 'save_line': 605},
-    'l015': {'state': 'none', 'stations': [PR], 'save_line': None},
-    'l016h': {'state': 'none', 'stations': [MO], 'save_line': None},
+    'l031s': {'state': 'full', 'stations': _031, 'save_line': 2273},
+    'l031p': {'state': 'full', 'stations': _031, 'save_line': 2274},
+    'l015': {'state': 'none', 'stations': [PR, 'Valy u Přelouče zastávka'], 'save_line': None},  # 72 tiles from Přelouč, no line
+    'l016h': {'state': 'none', 'stations': [MO], 'save_line': 656},
 }
+_OBEC = ('To type: entry 13 is a waypoint at 3724,2044, one tile before the platform of Stéblová obec, so the train to Pardubice passes it. '
+         'Replace it with the stop Stéblová obec, track 1 (3724,2045). No time changes.')
+GAME = {
+    'l031s': f'In your save: Os031/1 Pardubice centrum - Hradec Králové hl.n. (1 train). {_OBEC}',
+    'l031p': f'In your save: Os031/2 Pardubice centrum - Hradec Králové hl.n. (1 train). {_OBEC}',
+    'l015': 'Not in your save. Its track runs from Přelouč to just after Valy u Přelouče zastávka; there is no line for it yet.',
+    'l016h': 'Not in your save. Os016/2 is an empty line for it, and the track ends 14 tiles after the platforms of Moravany.',
+}
+DELETE = {2628: 'Os010/1 Kolín - Svitavy has no trains any more: 010 runs as Os010/1 Kolín - Česká Třebová / Svitavy. Delete it.'}
 
 # --- every workday train that stops in okres Pardubice -------------------------------------------------------------
 OKRES = {'Kojice', 'Chvaletice', 'Řečany nad Labem', 'Lhota pod Přeloučí', PR, 'Valy u Přelouče', 'Pardubice-Opočínek', 'Pardubice-Svítkov',
@@ -117,17 +118,16 @@ OKRES = {'Kojice', 'Chvaletice', 'Řečany nad Labem', 'Lhota pod Přeloučí', 
          'Pardubice závodiště', 'Staré Jesenčany', 'Platěnice', 'Roveň', HO,
          'Valy u Přelouče zastávka', 'Veselí u Přelouče', 'Choltice zastávka', 'Jeníkovice'}
 BUILT = {  # built cards that move to this sheet as they are
-    '010 (Trains PID, l010)': '2841 5000 5001 5002 5004 5005 5006 5007 5008 5010 5011 5012 5013 5014 5016 5019 5021 5022 5023 5024 5025 5026 5027 5029 5030',
+    '010 (Trains PID, l010; with the former 010S, also on Svitavsko)': '5015 5017 5018 5020 2841 5000 5001 5002 5004 5005 5006 5007 5008 5010 5011 5012 5013 5014 5016 5019 5021 5022 5023 5024 5025 5026 5027 5029 5030',
 }
 ELSEWHERE = {  # on a card of another sheet (or of a sheet not designed yet)
-    '010S (Trains PID, l010s; on Svitavsko)': '5015 5017 5018 5020',
     '238 Pardubice – Chrudim – Skuteč / Havlíčkův Brod (Chrudimsko)': '2800 2801 2802 2805 2806 2807 2808 2809 2810 2811 2813 2814 2815 2816 2845 '
         '5300 5302 5303 5304 5305 5306 5307 5308 5309 5314 5316 5317 5319 5320 5321 5323 5324 5330 5331 5332 5333 5337 5338 5339 5340 '
         '5341 5342 5343 5344 5345 5350 5351 5352 5353 5354 5355 5356 5357 5358 5359 5361 5362 5370 5371 5372',
     '016 Chrudim – Moravany (Chrudimsko)': '25040 25041 25042 25043 25044 25045 25046 25047 25048 25049 25050 25051 25052 25053 25054 25055',
-    'Pardubice – Hradec Králové – Jaroměř, Sp and Os (Hradecko · Jičínsko, not designed yet)': '2821 2822 2823 2824 2825 2826 2827 2829 2830 2832 2833 2835 2837 2838 6200 6201 6202',
-    'Sp Pardubice – Hradec Králové – Trutnov (Trutnovsko, not designed yet)': '2004 2081',
-    'R14 Pardubice – Liberec (Liberecko, not designed yet)': '1060 1061 1062 1063 1064 1065 1066 1067 1068 1069 1070 1071 1072 1073 1074 1075 1076 1077',
+    'Pardubice – Hradec Králové – Jaroměř, Sp and Os (pages of the Královéhradecký kraj)': '2821 2822 2823 2824 2825 2826 2827 2829 2830 2832 2833 2835 2837 2838 6200 6201 6202',
+    'Sp Pardubice – Hradec Králové and Svoboda nad Úpou – Pardubice, one a day each (pages of the Královéhradecký kraj)': '2004 2081',
+    'R14 Pardubice – Liberec (pages of the Královéhradecký kraj)': '1060 1061 1062 1063 1064 1065 1066 1067 1068 1069 1070 1071 1072 1073 1074 1075 1076 1077',
     'Ex32 Praha – Międzylesie (Orlickoústecko)': '160 161 260 261 262 263 264 265 460 461',
     'R18 (Trains long distance: r18, r18l)': '882 883 884 886 887 888 889 890 891 893',
     'R19 (Trains long distance: r19; on Svitavsko)': '860 862 863 864 865 866 867 868 869 870 871 872 873 874 875 876 879',
@@ -149,7 +149,7 @@ ELSEWHERE = {  # on a card of another sheet (or of a sheet not designed yet)
 NOT_HERE = {  # not modelled, and why
     '010: short trains and trains outside its 2-hour pattern (Not modelled on the 010 card)': '2840 5028 5031 5040 5041 5042 5044 5045 5047 5050 5053 5057',
     '015: one train a day from Pardubice hl. n.': '25063',
-    '031: Sp Pardubice centrum 6:35 and 20:05 – Hradec Králové, short trains of the Sp to Jaroměř (Hradecko · Jičínsko)': '2820 2834',
+    '031: Sp Pardubice centrum 6:35 and 20:05 – Hradec Králové, short trains of the Sp to Jaroměř (pages of the Královéhradecký kraj)': '2820 2834',
     'single long-distance trains, early, late or once a day (Not modelled on the long-distance sheet)':
         '174 175 177 250 251 442 443 456 457 500 503 504 512 515 520 546 547 576 577 578 579 877 885 892 894 895 896 897 898 899 998 999 '
         '1000 1005 1014 1019 1021 1022 1023 1040 1042 1049 1053 1248 1250',
@@ -194,7 +194,7 @@ def both(*pairs):
 
 
 LISTED = both(
-    # 031: the Jaroměř Sp / Os, R14 and the Trutnov Sp share the whole line (Hradecko · Jičínsko, Liberecko, Trutnovsko)
+    # 031: the Jaroměř Sp / Os, R14 and the Trutnov Sp share the whole line (pages of the Královéhradecký kraj)
     (PC, HK), (PH, HK), (PC, RO), (PC, PH),
     # the Os Pardubice – Jaroměř pass one of the two halts, so their runs on each line break there
     (PC, 'Opatovice nad Labem'), (PC, 'Stéblová obec'), ('Čeperka', HK),
@@ -204,9 +204,10 @@ LISTED = both(
     # 016 Holice: nothing else
 )
 NOT_MODELLED = [
-    '<b>031:</b> the Sp Pardubice – Hradec Králové – Jaroměř, the Os Pardubice – Jaroměř and the Sp to Trutnov (on the Hradecko · Jičínsko and Trutnovsko sheets), and R14 Pardubice – Liberec (Liberecko). The Os at 14:28 from Pardubice centrum and 15:04 from Hradec Králové run under two numbers on different days (6242 / 6262, 6245 / 6265); the lines run those slots too.',
-    '<b>015:</b> Pardubice hl. n. 22:04 – Přelouč 22:17 – Heřmanův Městec, one train a day.',
-    '<b>010:</b> the trains outside its 2-hour pattern and the short trains: Kolín – Pardubice (Os 5040, 5041, 5042, 5044, 5045, 5047), Pardubice – Česká Třebová and back (Os 5050, 5053, 5057, 2840), and the late Kolín – Choceň and Kolín – Česká Třebová (Os 5028, 5031).',
+    '<b>031:</b> the Sp and Os Pardubice – Hradec Králové – Jaroměř and R14 Pardubice – Liberec are on the pages of the Královéhradecký kraj. Not in the game: the single Sp Pardubice centrum 6:35, 7:35 and 20:05 – Hradec Králové and the morning Sp from Svoboda nad Úpou. Fridays only: Sp Hradec Králové 13:59 and 21:33 – Pardubice centrum.',
+    '<b>015:</b> Pardubice hl. n. 22:04 – Přelouč 22:17 – Heřmanův Městec, one train a day. Fridays only: Heřmanův Městec 22:45 – Přelouč.',
+    '<b>016:</b> Chrudim 6:23 – Moravany – Holice and Holice 6:42 – Moravany – Chrudim, one through train a day each way.',
+    '<b>010:</b> the short trains Kolín – Pardubice and Pardubice – Česká Třebová and the late trains to Přelouč and Choceň; 010 has a train every hour at their stations.',
 ]
 SHARED = {
     A_031: [f'From Pardubice centrum every hour at :28 to Hradec Králové: {L031S} in even hours, {L031P} in odd hours. From Hradec Králové every hour at :04.'],
@@ -215,6 +216,9 @@ SHARED = {
 }
 
 if __name__ == '__main__':
+    for L in LINES:
+        if L['id'] in GAME:
+            L['notes'] = L['notes'] + [GAME[L['id']]]
     b_, w_ = base.load()
     inv = okres_inventory([base.build_line(L, b_, w_) for L in LINES])
     if '--inventory' in sys.argv:  # the table in jr27_notes/pardubicko.md
@@ -223,3 +227,9 @@ if __name__ == '__main__':
             print(f"| {base.cat_of(r, {})} {r['num']} | {o['name']} {base.hm(o['dep'])} | {d['name']} {base.hm(d['arr'])} | {t} |")
         sys.exit()
     base.run(LINES, None, LISTED, shared=SHARED, not_modelled=NOT_MODELLED)
+    if os.environ.get('RAIL_PART'):  # what the page puts under "In the game"
+        d = json.load(open(os.environ['RAIL_PART'], encoding='utf-8'))
+        d['sections'] = {'unmodelled': d['not_modelled_html'], 'references': [], 'delete': DELETE}
+        d['changes'] = [{'id': 'chg-' + L['id'], 'line': L['name'], 'text': GAME[L['id']]} for L in LINES if 'To type' in GAME.get(L['id'], '')]
+        d['gone'] = {}
+        json.dump(d, open(os.environ['RAIL_PART'], 'w', encoding='utf-8'), ensure_ascii=False)

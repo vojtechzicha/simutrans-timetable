@@ -53,9 +53,9 @@ for L, x in S.items():
 sections = list(X.get('sections', []))       # hand sections first (extra.json)
 oc = CF.get('owner_checks', [])
 if SIMP:
-    ap_ = ('<p class="sub">These typed departures of the every-480 lines (12:00–20:00) have no real bus within 3 minutes:</p><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{a}.</li>' for a in ap) + '</ul>') if ap else ''
+    ap_ = ('<p class="sub">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{a}.</li>' for a in ap) + '</ul>') if ap else ''
     sections.append(dict(id='checks', nav='To check', place='top', html='<h2 id="checks">To check</h2><p class="sub">' + SIMP['intro'].replace('{n}', str(len(oc))) + '</p>'
-        + f'<details class="sub"><summary>The {len(oc)} lines, what differs from the real buses, and the other way</summary>'
+        + f'<details class="sub"><summary>The {len(oc)} entries: what differs from the real buses, and the other way</summary>'
         + ''.join(f'<p class="sub"><b>{E(lab.get(L, L))}:</b> {E(what)} The other way: {E(alt)}</p>' for L, what, alt in oc) + ap_ + '</details>'))
 elif ap or oc: sections.append(dict(id='checks', nav='To check', place='top', html='<h2 id="checks">To check</h2>'
     + (''.join(f'<p class="sub"><b>{E(lab.get(L, L))}:</b> {E(what)} The other way: {E(alt)}</p>' for L, what, alt in oc))
@@ -84,10 +84,11 @@ for d in os.listdir(PIPE):
         if os.path.exists(lcf):
             for v in ld(lcf).values():
                 for k in v.get('lics', []): where.setdefault(k, d)
+where.update(X.get('okres_home', {}))        # extra.json "okres_home" {licence: sheet}: two designs have the licence in their scope, this one has its card
 for k, s in ST.items():
     for l in s['lines']:
         home = next((where[x] for x in l['lic'] if x in where), k)
-        if home == sid or not l.get('trips'): continue
+        if home == sid or not l.get('trips') or set(l['lic']) & set(X.get('okres_skip', [])): continue   # extra.json "okres_skip": licences whose card is not where the plan puts them, or that no page has
         if ok & {o for o, _ in l.get('okmix', [])}: nb[ST[home]['name']].append('+'.join(l['lic']))
 for k in nb: nb[k] = sorted(set(nb[k]))
 if nb: lo.append('<b>Also in the okres, on the sheets of their own region (licences):</b> ' + '; '.join(f"{', '.join(sorted(v))} ({E(k)})" for k, v in sorted(nb.items())) + '.')
@@ -100,7 +101,7 @@ spec = dict(slug=sid if '--status' not in sys.argv or sys.argv[sys.argv.index('-
             eyebrow=f"{KN[me['kraj']]} · buses: timetable of Tuesday 15 Dec 2026, {X.get('vehicles', 'vehicles recorded up to 11 Dec')} · trains: 11–15 Jan 2027", lede=f"The {'town buses, ' if town else ''}regional buses{', coaches' if coach else ''} and trains of {me['name']}.",
             stats=[], how=['<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.',
                            '<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.',
-                           '<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator\'s, the longest on the busiest lines.'],
+                           '<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator\'s, the longest on the busiest lines.'] + list(X.get('how', [])),   # extra.json "how": sentences of this page only
             groups=groups, sections=sections)
 if X.get('lead'):
     for g in groups:

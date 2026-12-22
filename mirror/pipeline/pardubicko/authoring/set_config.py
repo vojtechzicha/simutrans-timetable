@@ -26,15 +26,15 @@ c.update(
   ['n.Kněž.', 'nad Kněžnou'], ['n.O.', 'nad Orlicí'], ['n.L.', 'nad Labem']],
  stop_name_fixed={},
  jdf=dict(zip='../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip', export_label='CIS JŘ bus export of 9 Dec 2026', operator_ic='NONE',
-  why='Scope: scope.json (41 licences; 620782 and 650604 are drawn here with 608 and 605 for Chrudimsko). Line number = the last three digits of the licence (the IREDO line number). Two IREDO lines are run by two operators under two licences each, and each is one line here: 200 (650200 CAR - TOUR, 661200 Transdev Čechy) and 607 (650607 UMBRELLA, 611607 BusLine KHK). The coach keeps its whole licence.',
-  line_numbers={'000273': '000273', '000174': '000174', '655101': '655101'},
+  why='Scope: scope.json (37 licences). 650604, 620782 and 650652 are on the Chrudimsko sheet, the coach 000273 on the Ostrava buses sheet. Line number = the last three digits of the licence (the IREDO line number). Two IREDO lines are run by two operators under two licences each, and each is one line here: 200 (650200 CAR - TOUR, 661200 Transdev Čechy) and 607 (650607 UMBRELLA, 611607 BusLine KHK). The coach keeps its whole licence.',
+  line_numbers={'000174': '000174', '655101': '655101'},
   prefer_inner={'650614': '9490.zip'}, prefer_inner_why='650614 has two versions valid 13 Dec 2026 - 11 Dec 2027; 9490.zip runs its afternoon trips every workday, 31.zip has the second round on Tuesdays only.',
   extra_lics={**{l: a for a, *_ in OPS for l in of(a)}, **{l: 'coach' for l in COACH}, '655101': 'mhdprelouc'}),
  line_labels={'655101': 'MHD Přelouč'},
  areas=[dict(id=a, name=f'Regional lines, {s}', prefix='NONE', kind='regional', ic=ic, operator=next(x['operator'] for l, x in lic.items() if x['operator'].startswith(p)),
              operator_short=s, branch=s, depot='', fleet=[], licences=('Licences ' if len(of(a)) > 1 else 'Licence ') + ', '.join(of(a))) for a, p, s, ic in OPS] +
   [dict(id='mhdprelouc', name='MHD Přelouč', prefix='NONE', kind='mhd', ic='25945408', town='Přelouč', operator='ARRIVA autobusy a.s.', operator_short='ARRIVA', branch='ARRIVA autobusy', depot='', fleet=[], licences='Licence 655101'),
-   dict(id='coach', name='Coaches', prefix='NONE', kind='regional', ic='', operator='EASTTRANS s.r.o.; VOVA AD s.r.o.', operator_short='EASTTRANS, VOVA AD', branch='', depot='', fleet=[], licences='Licences 000174, 000273')],
+   dict(id='coach', name='Coaches', prefix='NONE', kind='regional', ic='', operator='VOVA AD s.r.o.', operator_short='VOVA AD', branch='', depot='', fleet=[], licences='Licence 000174')],
  towns=[], towns_why='The Přelouč town line 655101 writes its stops with the town.',
  live=dict(dir='data/raw/live', fleet='data/derived/fleet.json', label='', note='No buses yet: they are assigned after the design.'),
  other_sheets={}, hubs=[])

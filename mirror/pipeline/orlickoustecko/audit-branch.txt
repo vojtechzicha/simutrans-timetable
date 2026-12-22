@@ -1,11 +1,83 @@
-======== orlickoustecko 5 legs read at a midpoint
+======== orlickoustecko 39 legs read at a midpoint
+[ok] 910 + 870: autobusové nádraží -> autobusové nádraží (core_to Třebařov, škola)
+      afternoon trips {'term': 3}; window slots [('16:45', 'term', 'Moravská Třebová, autobusové nádraží')]
+[ok] 870: autobusové nádraží -> autobusové nádraží (core_to Třebařov, škola)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('15:45', 'term', 'Moravská Třebová, autobusové nádraží')]
+[ok] 906: autobusové nádraží -> autobusové nádraží (core_to Ústí nad Orlicí, Dolní Houžovec)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:30', 'empty', '')]
+[ok] 906: autobusové nádraží -> autobusové nádraží (knot Ústí nad Orlicí, Dolní Houžovec)
+      afternoon trips {'path': 1}; window slots [('17:20', 'empty', '')]
+[ok] 913: autobusové nádraží -> OEZ (core_to Letohrad, autobusové nádraží)
+      afternoon trips {'term': 1, 'path': 3}; window slots [('15:36', 'path', 'Letohrad, autobusové nádraží'), ('16:36', 'path', 'Letohrad, autobusové nádraží')]
+[ok] 913: OEZ -> autobusové nádraží (knot Letohrad, autobusové nádraží)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('15:38', 'path', 'Letohrad, autobusové nádraží'), ('16:38', 'path', 'Letohrad, autobusové nádraží')]
+[ok] 935: Terminál Jana Pernera -> autobusové nádraží (core_to Ostrov, pošta)
+      afternoon trips {'path': 3}; window slots [('14:33', 'path', 'Ostrov, pošta')]
+[ok] 935: autobusové nádraží -> Terminál Jana Pernera (knot Ostrov, pošta)
+      afternoon trips {'path': 3}; window slots [('15:04', 'empty', '')]
+[ok] 954: autobusová stanice -> Moravský Karlov, točna (core_to Králíky, Heřmanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('15:16', 'term', 'Červená Voda, Moravský Karlov, točna')]
+[ok] 964: autobusové nádraží -> autobusová stanice (core_to Výprachtice, škola)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('15:36', 'empty', '')]
+[ok] 964: autobusová stanice -> autobusové nádraží (knot Výprachtice, škola)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:25', 'empty', '')]
+[ok] 964 Výprachtice: autobusová stanice -> autobusová stanice (knot Výprachtice, škola)
+      afternoon trips {}; window slots [('12:20', 'path', 'Výprachtice, škola')]
+[beyond] 964 Výprachtice: autobusová stanice -> škola (core_to Orličky, obecní úřad)
+      afternoon trips {'term': 2, 'path': 1, 'beyond': 1}; window slots [('13:10', 'term', 'Výprachtice, škola')]
+      ends off the path: {'beyond: Lanškroun, autobusové nádraží': 1}
+[beyond] 964 Výprachtice: škola -> autobusová stanice (knot Orličky, obecní úřad)
+      afternoon trips {'term': 2, 'path': 1, 'beyond': 1}; window slots [('14:01', 'term', 'Výprachtice, škola')]
+      ends off the path: {'beyond: Lanškroun, autobusové nádraží': 1}
+[beyond] 964 Výprachtice: autobusová stanice -> autobusová stanice (knot Výprachtice, škola)
+      afternoon trips {'path': 2, 'beyond': 1}; window slots [('14:30', 'path', 'Výprachtice, škola')]
+      ends off the path: {'beyond: Lanškroun, autobusové nádraží': 1}
+[ok] 953: Dolní Hedeč, klášter -> Horní Lipka, konečná (knot Králíky, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:33', 'empty', '')]
+[ok] 980 Dolní Morava: železniční stanice -> Velká Morava, konečná (knot Králíky, autobusová stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:49', 'empty', '')]
+[ok] 980 Dolní Morava: Velká Morava, konečná -> železniční stanice (core_to Králíky, autobusová stanice)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('14:48', 'term', 'Králíky, železniční stanice'), ('16:18', 'empty', '')]
+[ok] 963 + 960: autobusová stanice -> OEZ (core_to Letohrad, autobusové nádraží)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('16:10', 'path', 'Letohrad, autobusové nádraží'), ('17:10', 'path', 'Letohrad, autobusové nádraží')]
+[ok] 963 + 960: OEZ -> autobusová stanice (knot Letohrad, autobusové nádraží)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('15:30', 'path', 'Letohrad, autobusové nádraží'), ('16:30', 'path', 'Letohrad, autobusové nádraží')]
+[ok] 971: kulturní dům -> křižovatka na Adam (core_to Klášterec nad Orlicí, škola)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:15', 'empty', '')]
 [ok] 971: křižovatka na Adam -> kulturní dům (core_to Letohrad, autobusové nádraží)
-      afternoon trips {'term': 1, 'path': 1}; window slots [('14:34', 'term', 'Letohrad, kulturní dům')]
-[ok] 902: železniční stanice -> železniční stanice (core_to Kunvald, Kampelička)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:07', 'empty', '')]
+[ok] 982: autobusové nádraží -> škola (core_to Česká Rybná, dolní točna)
+      afternoon trips {'term': 1}; window slots [('12:25', 'path', 'Záchlumí, Bohousová, železniční zastávka'), ('15:00', 'term', 'Slatina nad Zdobnicí, škola'), ('18:35', 'path', 'Česká Rybná, dolní točna')]
+[ok] 982: škola -> autobusové nádraží (knot Česká Rybná, dolní točna)
+      afternoon trips {'term': 1}; window slots [('13:07', 'empty', ''), ('15:47', 'term', 'Slatina nad Zdobnicí, škola'), ('19:17', 'empty', '')]
+[ok] 902: železniční stanice -> železniční stanice (core_to Žamberk, autobusové nádraží)
       afternoon trips {'term': 4, 'path': 1}; window slots [('15:41', 'term', 'Rokytnice v Orlických horách, železniční stanice'), ('16:41', 'path', 'Kunvald, Kampelička')]
 [ok] 902: železniční stanice -> železniční stanice (core_to Ústí nad Orlicí, autobusové nádraží)
-      afternoon trips {'term': 2, 'path': 1}; window slots [('16:00', 'term', 'Ústí nad Orlicí, železniční stanice'), ('17:00', 'path', 'Ústí nad Orlicí, autobusové nádraží')]
-[ok] 903: autobusové nádraží -> autobusové nádraží (core_to Choceň, kino)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:00', 'term', 'Ústí nad Orlicí, železniční stanice'), ('17:00', 'path', 'Ústí nad Orlicí, autobusové nádraží')]
+[ok] 903: autobusové nádraží -> autobusové nádraží (knot Choceň, železniční stanice)
+      afternoon trips {'term': 2}; window slots [('16:15', 'term', 'Vysoké Mýto, autobusové nádraží')]
+[ok] 903: autobusové nádraží -> autobusové nádraží (core_to Orlické Podhůří, Rviště)
       afternoon trips {'term': 1, 'path': 3}; window slots [('16:17', 'path', 'Choceň, kino')]
-[ok] 940 Sloupnice: autobusová stanice -> kino (core_to Choceň, železniční stanice)
-      afternoon trips {'term': 1, 'path': 1}; window slots [('13:04', 'term', 'Choceň, kino'), ('15:04', 'path', 'Choceň, železniční stanice')]
+[ok] 931 Česká Třebová: nemocnice -> Terminál Jana Pernera (core_to Ústí nad Orlicí, autobusové nádraží)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('15:14', 'term', 'Česká Třebová, Terminál Jana Pernera'), ('18:44', 'path', 'Ústí nad Orlicí, autobusové nádraží')]
+[ok] 932: Terminál Jana Pernera -> autobusové nádraží (core_to Řetůvka, křižovatka)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('16:21', 'term', 'Vysoké Mýto, autobusové nádraží')]
+[ok] 932: autobusové nádraží -> Terminál Jana Pernera (core_to Sloupnice, autobusová stanice)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('16:33', 'term', 'Česká Třebová, Terminál Jana Pernera')]
+[ok] 923: autobusové nádraží -> náměstí (core_to Nové Hrady, náměstí)
+      afternoon trips {'term': 3}; window slots [('16:44', 'empty', '')]
+[ok] 923: náměstí -> autobusové nádraží (knot Nové Hrady, náměstí)
+      afternoon trips {'term': 3}; window slots [('15:30', 'empty', ''), ('16:50', 'empty', '')]
+[ok] 923 Javorník: autobusové nádraží -> náměstí (core_to Nové Hrady, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:55', 'empty', '')]
+[ok] 923 Javorník: náměstí -> autobusové nádraží (knot Nové Hrady, náměstí)
+      afternoon trips {'path': 2}; window slots [('16:34', 'empty', '')]
+[SLOT-BRANCH] 924: autobusové nádraží -> náměstí (core_to Luže, Košumberk)
+      afternoon trips {'term': 1, 'branch': 1}; window slots [('12:30', 'term', 'Skuteč, náměstí'), ('14:30', 'term', 'Skuteč, náměstí'), ('17:15', 'branch', 'Luže, autobusová stanice')]
+      ends off the path: {'branch: Luže, autobusová stanice': 1}
+[ok] 925: autobusové nádraží -> Popovec (core_to Vysoké Mýto, Domoradice, rozcestí Pop)
+      afternoon trips {'term': 1}; window slots [('16:52', 'empty', '')]
+[ok] 927: autobusové nádraží -> autobusová stanice (core_to Vraclav, Sedlec)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:20', 'empty', '')]
+[ok] 927: autobusová stanice -> autobusové nádraží (knot Jenišovice, obecní úřad)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:30', 'term', 'Luže, autobusová stanice')]

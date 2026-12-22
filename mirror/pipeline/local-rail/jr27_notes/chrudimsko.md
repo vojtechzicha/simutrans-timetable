@@ -1,23 +1,36 @@
-### JR2027: Chrudimsko trains (jr27_chrudimsko.py, 11 Dec 2026)
+### JR2027: Chrudimsko trains (jr27_chrudimsko.py, 11 Dec 2026, reviewed 22 Dec 2026)
 
-Sheet Chrudimsko, okres Chrudim. JR2027 (copy of 2 Dec 2026), Mon–Fri 11–15 Jan 2027. Save export of 2 Dec 2026. Built like Svitavsko.
-Part JSON: `RAIL_YEAR=2027 RAIL_PART=<W>/pipeline/kraj/data/chrudimsko_rail.json python3 jr27_chrudimsko.py`. Not registered in `jr27_parts/`.
+Sheet Chrudimsko, okres Chrudim. JR2027 (copy of 2 Dec 2026), Mon–Fri 11–15 Jan 2027. The game: `local-rail/data/raw/save/2026-12-22/full_export.json`, decisions per line in `registers/PAK/2026-12-22/save/line_decisions.tsv`.
+Part JSON: `RAIL_YEAR=2027 RAIL_PART=<W>/pipeline/kraj/data/chrudimsko_rail.json python3 jr27_chrudimsko.py`. Not registered in `jr27_parts/`. The JSON has `changes` and `sections.delete` for "In the game".
+
+#### Review of 22 Dec 2026
+- **238 in the game:** Sp238/1 (614) Pardubice centrum – Medlešice, one 847, is exactly the built part. The track ends 4 tiles after Medlešice, so the part cannot grow yet; later the full circuit goes into the same
+  line. Os238/1 (615) and Os238/2 (1518) have no trains and are not needed: delete.
+- Every typed value read again: all are real minutes. No value changed. Every train reverses at Pardubice-Rosice nad Labem, 3 min, both ways (a connection by Medlešice will not be built).
+- Real / typed 12:00 – 20:00: Pardubice – Chrudim 14 / 16 out, 13 / 16 back (the short trains to Chrudim and Slatiňany are in these numbers); Skuteč 5 / 8 and 4 / 8; Havlíčkův Brod 7 / 8 each way; 016 4 / 4.
+- Skuteč, 238 ↔ 261: 238 is an 847 and 261 an 841.2 (Os 15309, vagonweb 2026), so no unit runs through.
+- **The one circuit is what the real units do** (vagonweb 2027): Sp 2806 → Os 5341 → Os 5342 and Sp 2807 → Sp 2814 → Os 5371 at Pardubice centrum.
+- **Chrudim needs three tracks:** the 016 train stands there L:36 – S:23, and 238 trains cross at S:13 – :17 and L:43 – :46.
+- Pardubice hl. n. – Pardubice centrum has one track in the game (y 2158, x 3738 – 3753): 238 (in :05) and 031 Jaroměř (out S:05) meet there, and the two 031 at :28 – :31; 1 – 2 min each.
+- Fridays only, named under Left out: Os 5360, 5363 – 5369 Pardubice hl. n. – Chrudim, 15376 / 15377 Skuteč – Žďárec u Skutče.
+- Formations: 238 `VZ-CeskeDrahy-847-pardubickykraj-847` + `-847b` (the seven units 847.011 – 017 of these colours are as many as the circuit needs); 016 814 + 914 (`VZ-CeskeDrahy-814_0-pardubickykraj-914` + `-814_0`).
+- 016: Os016/1 (655) is empty. The track ends 27 tiles from the platforms of Moravany; a loose piece of 35 tiles with Tuněchody.
 
 | Card | Route | Every | Round trip | Vehicles | Trains | In the save |
 |---|---|---|---|---|---|---|
-| 238 (l238) | Pardubice centrum – Skuteč – Pardubice centrum – Havlíčkův Brod – Pardubice centrum (one circuit) | 60 each branch | 7 h | 7 | Os 5341 / 5342, Sp 2811 / 2814 | part: Pardubice centrum – Medlešice (Os238/1, empty) |
-| 016 (l016) | Chrudim – Moravany | 120 | 2 h | 1 | Os 25050 / 25051 | not built (Moravany only) |
+| 238 (l238) | Pardubice centrum – Skuteč – Pardubice centrum – Havlíčkův Brod – Pardubice centrum (one circuit) | 60 each branch | 7 h | 7 | Os 5341 / 5342, Sp 2811 / 2814 | part: Pardubice centrum – Medlešice (Sp238/1, 1 train) |
+| 016 (l016) | Chrudim – Moravany | 120 | 2 h | 1 | Os 25050 / 25051 | not built (Os016/1, empty) |
 
 Built part l238-built (16 Dec 2026, the owner has built Pardubice centrum): Pardubice centrum – Medlešice, every 60, 1 vehicle. Out as Os 5341, back on the minutes of
 Os 5358 (Medlešice :47, the slot of the Sp to Pardubice): 8 min at Medlešice, centrum :07 – :20 as in the full line. Before: Pardubice hl. n. – Medlešice with
-Os 5341 / 5342, 2 vehicles waiting 40 and 49 min. Not run in the game: no save with centrum yet.
+Os 5341 / 5342, 2 vehicles waiting 40 and 49 min. In the game since 16 Dec.
 
 No built card moves here.
 
 #### Design
 - **15 Dec 2026: 238 Skuteč and 238 Sp are one circuit** (owner: yes). Pardubice centrum has two tracks, and as two lines the trains waited 41 and 47 min there; in turn they
   wait 15 (:39 – :54) and 13 min (:07 – :20). Both are single 847 units (vagonweb 2026: Sp 1456, 1457, Os 5336, 5341). No typed value changed, 7 vehicles instead of 8.
-  The swap is inferred from the minutes. Below, "238 Skuteč" and "238 Sp" are the two halves.
+  Below, "238 Skuteč" and "238 Sp" are the two halves.
 - **238 Skuteč:** Pardubice centrum :20, Skuteč :27 (the real :27 / :30 alternate; all leave Chrast u Chrudimi at :00). Real 5-min turn at
   Skuteč (min_turn 4: the arrival is :22½). Single track from Pardubice-Rosice: crossings timed at Chrudim (238 Sp both ways), Chrast u
   Chrudimi (the two 238 Skuteč trains; the train to Pardubice waits 10 min) and Žďárec u Skutče (238 Sp to Pardubice). The train to
@@ -32,11 +45,7 @@ No built card moves here.
   Chrudim / Slatiňany, keyed to Pardubicko by the dry run, are its short workings: not modelled here.
 
 #### Through vehicles, splits and joins
-None proven. Candidates for vagonweb:
-- Skuteč: 238 Skuteč arrives :22 / :24 and 261 (Svitavsko) leaves for Svitavy at :31; 261 arrives :18 and 238 leaves :27 / :30. The units
-  may run Pardubice – Skuteč – Svitavy (Os 5341 → 15309, 15306 → 5342).
-- Pardubice centrum: 238 Sp (in :07, out :54) and 238 Skuteč (out :20, in :39) and 031: units may swap (7 vehicles instead of 8 if Sp ↔ Os).
-- Moravany: 016 and 016 Holice (Pardubicko), see pardubicko.md; the early pair 25042 / 25043 runs through Chrudim – Moravany – Holice.
+None on the cards. Skuteč and Pardubice centrum: settled, see the review above. Open: 016 and 016 Holice at Moravany (pardubicko.md); the early pair 25042 / 25043 runs through Chrudim – Moravany – Holice.
 
 #### Inventory: 145 workday trains stop in okres Chrudim
 On this part's cards 40 (238 Skuteč 11, 238 Sp 15, 016 14); elsewhere 68; not modelled 37.
@@ -67,8 +76,7 @@ On this part's cards 40 (238 Skuteč 11, 238 Sp 15, 016 14); elsewhere 68; not m
 - Schedule entries: at most 20 stops each way (238 Sp), far under 256.
 
 #### Works
-Not checked (no browser here). To check: ČD notices for 238, 016.
+`registers/PAK/2026-12-22/works_2027.md` (22 Dec 2026): no line of the kraj is closed for two months or more in this timetable. Nothing to change on the cards; none is named there.
 
-#### Vehicles to look up (vagonweb, 2026 pages)
-- 238: done, 847 (15 Dec 2026). Still open: whether the unit runs on as 261 Os 15309 to Svitavy.
-- 016: Os 25050 / 25051 (Chrudim 14:23, Moravany 15:05).
+#### Vehicles
+Read: `registers/PAK/2026-12-22/vagonweb.md`. Open: the units at Moravany.

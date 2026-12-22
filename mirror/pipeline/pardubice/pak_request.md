@@ -17,8 +17,8 @@ Operator of every car: Dopravní podnik města Pardubic a.s. (DPMP), the only op
 - Package: VZ-DPPardubice-bus (next to the existing Citelis_12M objects in dpmpbilocervena)
 - Type: Irisbus Citelis 12M CNG (Irisbus Citelis 12M CNG in the register), 12 m, car units 8 like the existing object
 - Livery: plain white (register paint: bílá)
-- Cars at the 16:00 peak: 227, 228 (Simutrans lines 902, 906)
-- Other active DPMP cars in this paint: none
+- Cars at the 16:00 peak: 228 (Simutrans lines 10N)
+- Other active DPMP cars in this paint: 227
 
 ## VZ-DPPardubice-Crossway_LE_City_12M-bila-Crossway_LE_City_12M
 
@@ -33,5 +33,5 @@ Operator of every car: Dopravní podnik města Pardubic a.s. (DPMP), the only op
 - Package: VZ-DPPardubice-bus (next to the existing Urbanway_12M objects in dpmpbilocervena)
 - Type: Iveco Urbanway 12M (Iveco Urbanway 12M in the register), 12 m, car units 8 like the existing object
 - Livery: plain white (register paint: bílá; bílá & bokolep Velká pardubická)
-- Cars at the 16:00 peak: 113 (Simutrans lines 22)
-- Other active DPMP cars in this paint: 106
+- Cars at the 16:00 peak: 106, 113 (Simutrans lines 28, 6)
+- Other active DPMP cars in this paint: none
