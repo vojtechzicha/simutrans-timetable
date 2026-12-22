@@ -6696,9 +6696,9 @@
    "summary": "Every tram and trolleybus line of Ostrava: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 kraj/ostrava_koleje_spec.py; python3 kraj/build.py ostrava-koleje; python3 kraj/ostrava_koleje_check.py (from pipeline/)",
-   "vehicleDay": "DPO records and live map, 22 Dec 2026",
+   "vehicleDay": "trams as chosen for Fri 25 Sep 2026, trolleybuses Tue 29 Sep 2026 (DPO live map); the vehicles the built lines have in the game",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026",
-   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/MSK/roster.py). Refresh: a new ODIS or DPO poll on a workday, 13:00–19:30. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Moved 22 Dec 2026 to the timetable of 15 Dec with the fewest changes: 13 cards stay as built, 9 have something to type (\"In the game\"). Independent review and confirmation. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
      "at": "2026-12-22T18:03:00.000Z",
@@ -6721,9 +6721,9 @@
    "summary": "Every city bus line of Ostrava: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 kraj/ostrava_bus_spec.py; python3 kraj/build.py ostrava-bus; python3 kraj/ostrava_bus_check.py (from pipeline/)",
-   "vehicleDay": "DPO records and live map, 22 Dec 2026",
+   "vehicleDay": "Wed 30 Sep 2026 (DPO live map); the buses the built lines have in the game",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026",
-   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/MSK/roster.py). Refresh: a new ODIS or DPO poll on a workday, 13:00–19:30. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Moved 22 Dec 2026 to the timetable of 15 Dec with the fewest changes: 26 cards stay as built, 21 have something to type (\"In the game\"). Independent review: the change list applied to a copy of the save gives exactly the cards. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
      "at": "2026-12-22T18:03:00.000Z",

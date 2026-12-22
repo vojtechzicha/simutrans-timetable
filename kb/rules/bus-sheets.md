@@ -116,6 +116,16 @@ No every 1440 / 720 — max 480 ("we can bend the reality a bit"). Shift-change 
 - Town lines use `VZ-MHD<Town>` objects only; regional (kraj livery) buses use `VZ-ODIS-bus`. `CZ-ODIS` / `CZR-ODIS` are only for
   the old save.
 
+### ODIS, 22 Dec 2026: the whole Moravskoslezský kraj
+- **Read every licence of a line number.** A line can have two or three operators, each with its own licence and trips: nine licences of Novojičínsko's own lines were on no page (379 had 7 and 5 real
+  buses, the card said 4 and 3), because the scope went by the operator the old sheet had. Check over the kraj: every licence with a trip on the day is used by the page that has the line's card.
+- **Run-ons "bez přestupu":** a through link gets a line of its own when it runs twice or more 12:00–20:00, or when one part has no other line that carries it. A single link whose two trips are slots of
+  the lines' own intervals (within 15 min) is named on both cards and typed nowhere. Never string leftovers of three or four lines onto one bus.
+- **Interval:** the plainest one that gives at least the real number of departures each way and is nearest to it. Three or fewer trips each way: exact, every 480.
+- **Side lines** (one bus, every 480) only for an end or stop the main line does not serve, for shift, factory and school trips, or a real peak bus. Not for minutes.
+- **One bus, one line over the whole kraj:** `registers/MSK/roster.py` hands out buses to all pages at once from the live map (`live.py`). A bus seen on the line first, then a free one of the
+  same garage, type and paint, then one more of the kind the line had. Prototypes, pool and stored buses stay out. Lines built in the game keep their buses (`pin.json`, GAME).
+
 ## PID regional sheets specifics (1–3 Nov 2026)
 Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavsko), all PID lines should be in." Pipeline
 `pipeline/pid-regional` (README has every decision), one sheet per okres + "PID: all lines".

@@ -16,7 +16,7 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   TRAINs"): through trains stay through (S54 Smíchov – Hostivice – Středokluky / Noutonice is one train, not split at
   Hostivice); separate trains stay separate (S6 Ostrava – Frýdlant plus separate Frýdlant – Frenštát / Valašské Meziříčí trains,
   even though a few evening trains run through); never invent a train that does not exist (no Vítkov – Budišov shuttle) and
-  never extend a line past where its real trains end (S33 ends at Vítkov). "Fewest moves" never outranks the real structure:
+  never extend a line past where its real trains end. "Fewest moves" never outranks the real structure:
   when the real trains change, model them and put the move on the change list. Partial through trains get their own line in alternate hours. Trains the owner
   cares about are modelled even if short-lived — ask before dropping.
 - Lines on a shared section alternate hours; uneven combined headways are fine ("don't fix, I like it uneven").
@@ -176,3 +176,9 @@ Monthly folders on the FTP (`2027/2026-12/` …) hold cancellations and works va
 JR2028, December 2027.
 - **"No vehicle page yet" is not "type unknown"** (22 Dec 2026): vagonweb lists trains by carrier. S8, S52 and S91 were missing under ČD because ARRIVA vlaky runs them (class 848). Look
   through `/razeni/<year>/CZ/` (ČD, RJ, LE, ARV, GWTR) and the year before (ÖBB on Znojmo – Retz and Břeclav – Hohenau) before writing "not known". Name the pak's cars in order.
+- **Moravskoslezský on JR2027 (22 Dec 2026):** S33 is hourly Suchdol – Vítkov and three trains of four go on to Budišov: three lines, S33 Vítkov being
+  one unit coupled to a Budišov train between Suchdol and Vítkov. S7 is timetabled
+  through Český Těšín but runs as two trains (471 Ostrava – Český Těšín, 814 with S21 to Frýdek-Místek): modelled as they run, until the battery units come. The S6 branches to Valašské Meziříčí and
+  Frenštát are one line of 4 trains: vagonweb's unit records show one set alternating.
+- **Change lists for built trains:** say after which entry (its number and stop in the save) the new block goes, one block per change, removals first or "numbers before any change", and the coordinate where a
+  station has two tracks of one number. A reviewer applies the list to a copy of the save's entries.

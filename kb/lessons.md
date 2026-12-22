@@ -934,3 +934,13 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   Bantice kept 5 of 11. Count from the passenger's side too (`village_check.py`). The same reader found sentences about other pages that had stopped being true: after a redesign, reread every "on sheet X".
 - **22 Dec:** S8, S52 and S91 said "type not known yet": they are ARRIVA vlaky trains, on vagonweb under another carrier.
 - **22 Dec:** with the owner away 1Password locks, and with it signed commits and pushes. Don't switch signing off: finish the work in the working folder, notify once, publish when it answers.
+
+## 22 Dec — Moravskoslezský onto per-kraj pages
+- **Fewer rows, fewer buses, same service.** The first designs of the regional pages had 20–30 % more buses than needed, most from one-bus lines for a single trip or a single run-on. Three rules settled
+  it: run-ons once a day are named, the nearest interval that isn't thinner, side lines only for a stop or an end of their own.
+- **The reviewer inherits the designer's blind spot when he uses the designer's list.** Nine licences were missed by both; the confirm round found them by reading the plan instead. Give reviewers the source, not the
+  design's own files.
+- **vagonweb works:** its check clears by itself after a few seconds. Wait, read slowly, never go around it, and never leave a source out because it was slow once.
+- **Unit records beat a guess about pairing:** I had split the S6 branches into two lines; the records of the same set on both branches on one day proved one line.
+- **Same minute, wrong order:** stops of a CIS JŘ trip with equal times came out in file order. Sort by tariff number in the direction of the trip (`ostrava/scripts/lib.py` `jdf_trips`).
+- **Look at the pages.** Agents checked numbers for hours; one minute in a browser found an S6 badge that pushed the count off a phone screen and 25 cards still telling what the old sheet had.

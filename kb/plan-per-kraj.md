@@ -184,20 +184,23 @@ its real frequency, coaches added, real vehicles (622 of the 666 regional buses 
 | Vsetínsko · Valašsko | 55 | 1 | 5 | 2 | 0 | new |
 
 ### Moravskoslezský: 11 sheets
+Published 22 Dec 2026, whole kraj in one go: designer, independent review and confirmation per page, then a kraj-wide check of 10,011 trips and 2,800 stops (`registers/MSK/kraj_check.py`,
+`audit/village_check.py`: no village thin). 746 of the 797 regional and town buses were seen on their own line; none is on two lines. The Ostrava, Havířov and five ODIS sheets and Trains ODIS left
+the site; 77 built marks moved over, 38 with something to type.
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| Ostrava: trams, trolleybuses | 22 | – | 0 | 22 | 22 | designed |
-| Ostrava: buses | 55 | – | 0 | 55 | 55 | designed |
-| Havířov (city) | 19 | – | 0 | 19 | 19 not recorded | designed |
-| Frýdek-Místek (city) | 16 | – | 0 | 16 | 0 | designed |
-| Třinec (city) | 13 | – | 0 | 13 | 0 | designed |
-| Opava (city) | 15 | – | 0 | 15 | 0 | designed |
-| Karvinsko · Orlovsko · Havířovsko | 43 | – | 13 | 54 | 2 + 16 not recorded | designed |
-| Frýdecko · Těšínsko | 50 | – | 7 | 57 | 7 not recorded | designed |
-| Novojičínsko | 63 | – | 8 | 71 | 8 not recorded | designed |
-| Opavsko · Hlučínsko | 44 | – | 7 | 51 | 6 not recorded | designed |
-| Bruntálsko | 43 | – | 6 | 43 | 3 not recorded | designed |
+| Sheet | Cards | Simutrans lines | Vehicles | Built | State |
+|---|---:|---:|---:|---|---|
+| Ostrava: trams, trolleybuses | 22 | 22 | 94 trams, 46 trolleybuses | 22 (9 to type) | published |
+| Ostrava: buses | 48 | 65 | 185 buses (3 coaches to come) | 47 (21 to type) | published |
+| Havířov (city) | 18 | 26 | 55 buses | 0 | published |
+| Frýdek-Místek (city) | 16 | 22 | 42 buses | 0 | published |
+| Třinec (city) | 16 | 24 | 30 buses | 0 | published |
+| Opava (city) | 16 | 20 | 41 buses and trolleybuses | 0 | published |
+| Karvinsko · Orlovsko · Havířovsko | 77 | 105 | 152 buses, 2 coaches; 13 train cards | 6 without times in the save | published |
+| Frýdecko · Těšínsko | 68 | 89 | 130 buses; 6 train cards | 2 without times in the save | published |
+| Novojičínsko | 82 | 107 | 144 buses; 9 train cards | – | published |
+| Opavsko · Hlučínsko | 52 | 79 | 118 buses; 8 train cards | 075, 290, 292 not recorded | published |
+| Bruntálsko | 51 | 72 | 85 buses; 7 train cards | – | published |
 
 ## Outside 35–60 lines
 55 of the 67 regional sheets have 35–60 lines (33 have 40–50). The other twelve stay as they are for now:
