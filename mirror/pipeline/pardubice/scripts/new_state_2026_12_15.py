@@ -190,8 +190,8 @@ X['battery'] = ('Where DPMP trolleybuses run off the wire (on 18 and 27 it is no
                 '476–497. Every Simutrans line that leaves the wire has only these.')
 X['battery_after'] = 'Line 12 is licensed as a trolleybus line, but buses run it. Lines 2, 3, 4, 5, 7, 11, 13, 21 and 33 run under the wire all the way.'
 X['specials'] = 'A connection, express trips and works that last. Short closures are ignored.'
-X['pak'] = ('Each type and livery on the cards, in VZ-DPPardubice-trolleybus and VZ-DPPardubice-bus. Advert wraps take the type’s normal DPMP livery; plain white '
-            'is a livery of its own. A requested object isn’t built yet.')
+X['pak'] = ('Each type and livery on the cards, in VZ-DPPardubice-trolleybus and VZ-DPPardubice-bus. Advert wraps and the five vehicles that are plain '
+            'white in the register take the type’s normal DPMP livery.')
 X['depot'] = 'One depot, Vozovna Dukla, for every trolleybus and bus.'
 
 # the note of each line (its main card) and of each branch card
