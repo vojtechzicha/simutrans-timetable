@@ -317,6 +317,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - *The limit:* an every-480 Simutrans line has two rows, four at most; a through join (below) six. The owner, 22 Dec 2026 (passed on by the
     Moravskoslezský session): "during the Mladá Boleslav and PID, we found some new mistakes with many rowed 480 services". Also too complicated:
     a public line cut into one-bus strings (257, 257 B … G). Lines the owner has already built stay as they are (`in-game.md`).
+    The limit is about every-480 lines. An interval circuit with one value a row that really runs joined stays joined, however many rows: Brno trolleybuses 25 + 26 (8 rows) and
+    35 + 38 + 39 (6 rows); split they have as many rows and need 3 and 2 more vehicles (owner, 22 Dec 2026: "keep as they are").
   - *Instead:* plain lines there and back, **two rows, one pair of ends**. Compare two forms and take the plainer one: an **interval** (30, 60, 90, 120, 180, 240) that gives
     at least the real number of departures, minutes bent to the ones most trips keep, as the owner's four cards all became; or **every 480 with the real departures**
     (Offset + Also at, up to 8 a row; 2 rows with 14 values were built without complaint). The interval wins with 4 or more trips each way unless it needs more buses;
@@ -370,6 +372,7 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
     read its records.
   - *Coaches* (on the pages since 22 Dec 2026; they had been held back because "no coach is in the records"): the records are on the ČR page, `/vypravenost/cr/vypis?linka=<licence>`,
     not on the IDS JMK one. Plain lines as for buses. A coach with no record for a year or more seems not to run: left out, with that reason (721345, 721390).
+    A coach line really driven with an 8-seat van keeps the van: 375 Brno – Opava, 310 Brno – Praha airport (owner, 22 Dec 2026).
     Look for the other half: `Navaznosti.txt` in the JDF export joins trips of two licences where passengers stay on (380 Brno – Hulín is 811 to Zlín and Vsetín: one line, one card).
     Run days: the code `+` is Sundays and holidays. A plate can move to another coach (BOBOSPED's 0BUS5): check the date of the last record against the coach's own page.
   - *Second licences:* one line number can have licences of several operators. Every licence with a trip on the data day must be read by the page that has the card, or end before that day (729511 and 729514 did).
