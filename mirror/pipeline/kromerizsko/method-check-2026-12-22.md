@@ -55,7 +55,7 @@ Real trips leaving 12:00–20:00: 12.
 
 | Simutrans line | Every | From | Minutes | Run | Buses |
 |---|---|---|---|---|---|
-| 155 | 120 | Holešov → Lechotice | 12:19 … | 30 | 1 |
+| 155 Lechotice | 120 | Holešov → Lechotice | 12:19 … | 30 | 1 |
 |  |  | Lechotice → Holešov | 12:51 … | 29 |  |
 | 155 Otrokovice | 480 | Holešov → Otrokovice, pneumatikárna | 13:10 | 39 | 1 |
 |  |  | Otrokovice, pneumatikárna → Holešov | 14:22 | 39 |  |
@@ -63,7 +63,7 @@ Real trips leaving 12:00–20:00: 12.
 |  |  | Otrokovice, Baťov → Holešov | 14:25 | 48 |  |
 
 Counted 12:00–20:00, there / back, this line only: Holešov – Ludslavice 6 / 4 real, 6 / 5 typed; Holešov – Lechotice 3 / 3 real, 4 / 4 typed; Holešov – Otrokovice, Baťov 2 / 2 real, 2 / 2 typed.
-Buses: 2 (155 every 480, 155 Otrokovice every 480) → 3 (155 every 120, 155 Otrokovice every 480, 155 Tečovice every 480).
+Buses: 2 (155 every 480, 155 Otrokovice every 480) → 3 (155 Lechotice every 120, 155 Otrokovice every 480, 155 Tečovice every 480).
 
 Decided by hand: Holešov – Ludslavice – Lechotice: 4 / 4 with the short 14:05 / 14:18 → every 120, on the 16:20 / 16:51 round. The two Otrokovice trips are two real buses at the same time and go to different ends, so two lines of two rows; the draft had joined the 13:10 out with the 14:25 back and left the other two off.
 

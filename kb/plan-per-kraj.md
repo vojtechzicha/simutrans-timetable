@@ -182,10 +182,10 @@ all five pages. 401 of the 456 trolleybuses and buses were recorded or seen on t
 | Sheet | Cards | Simutrans lines | Vehicles | Built | State |
 |---|---:|---:|---|---|---|
 | Zlín · Otrokovice (city) | 25 | 29 | 52 trolleybuses, 26 buses | – | published |
-| Zlínsko | 57 | 75 | 113 buses, 25 of them coaches; 1 train cards | – | published |
-| Kroměřížsko | 41 | 59 | 75 buses, 1 of them coaches; 3 train cards | – | published |
-| Uherskohradišťsko | 56 | 66 | 87 buses, 5 of them coaches; 8 train cards | R18 and R18 Luhačovice | published |
-| Vsetínsko · Valašsko | 58 | 78 | 103 buses, 2 of them coaches; 5 train cards | Ex2 cards read theirs from Trains: long distance | published |
+| Zlínsko | 57 | 75 | 113 buses, 25 of them coaches; 1 train card | – | published |
+| Kroměřížsko | 41 | 59 | 75 buses, 1 of them a coach; 3 train cards | – | published |
+| Uherskohradišťsko | 56 | 66 | 87 buses, 4 of them coaches; 8 train cards | R18 and R18 Luhačovice | published |
+| Vsetínsko · Valašsko | 58 | 78 | 103 buses; 5 train cards | Ex2 cards read theirs from Trains: long distance | published |
 
 - **380 + 811** (Brno – Kroměříž – Zlín – Vsetín) stands on Zlínsko with its four coaches (7Z9 6869, 4Z3 1951, 4Z3 1950, 2Z6 1844); Brno: buses gets a pointer.
 - Licences shared with Olomoucký: the 940s, 950 and 931 – 933 (each kraj types its own licence), 308 and coach 940831 on Olomoucko.

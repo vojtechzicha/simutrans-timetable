@@ -248,6 +248,10 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   really has (its garage there), and hand them out by line: the longest to the busiest lines, the shortest to the quiet
   ones. Busy is read from the afternoon peak (departures an hour, then the line's length and the towns it joins). A type seen on the
   line always wins, and a line keeps one length unless its records show several.
+  **Who may stand in (Zlínský session's own rule, 22 Dec 2026):** the line's own operator first, only garages of this kraj, touring coaches only on coach lines, no low-entry or town bus on a coach line,
+  the oldest types last, no bus that a published page of another kraj uses (`registers/ZLK/roster.py`, `fleet_build.py`). Then read the list of stand-ins line by line: a rule-true choice can still be absurd (a football team's coach on a village line).
+  An object in another paint than the bus is a stand-in too: the page says "until then ≈", never shows it as exact.
+- **No line name twice in a kraj (22 Dec 2026):** town lines carry the town ("MHD Uherské Hradiště 1"), and a number that two towns or two roads share gets its road ("940 Kroměříž – Chropyně"). `audit/kraj_check.py` point 4 lists them.
 - **Through vehicles are modelled, always** (owner, 11 Dec 2026: "I am interested in přímé vozy across trains (splitting/uncoupling)
   and must be models, přímé vozy across buses (when one line changes the number) and these switching. Only limit - the number of stops
   must be less than 256"; before it: "\"arrive by 19, leave as 12\" is just the fun thing", "look across the republic where it makes
@@ -351,6 +355,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
 - **Spacing on a shared road (owner, 22 Dec 2026).** Lines on intervals that share a road must not leave together all afternoon when the real buses are spread out: 614 and 691, both every 60, left Fulnek for
   Odry within 2 minutes of each other 8 times of 8, on a road with 12 real departures. Trip, stop and village counts don't show it. Choose the offsets of lines on one road together from the first
   design, both directions at once.
+  - *Close is as bad as together (22 Dec 2026):* the check lists lines within 2 minutes of each other; 946 followed the neighbour kraj's 943 by 3 – 5 minutes all afternoon (wait 52 minutes, really 35; 30 after a move by 40 minutes). Run it once with a window of 6 minutes too,
+    over the kraj and its neighbours, and move a line where a road gains 3 minutes or more and none loses 3.
   - *Measure the wait, not the doubles:* `audit/spacing_check.py <all designs of the kraj>` gives the mean wait of a passenger who comes at any minute 12:00–20:00, real against typed, with the real running
     times, and tries every shift of a whole line. (`double_check.py` only counts departures within 2 minutes: moving a bus by 3 minutes mends that count and helps nobody.)
   - *Move a line* when the wait gets clearly shorter (3 minutes or more) and isn't already shorter than the real one, at no extra bus and with turn-rounds of 2 min or more. Move the one whose minutes are already
