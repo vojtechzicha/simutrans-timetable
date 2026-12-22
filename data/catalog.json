@@ -6477,7 +6477,7 @@
    "region": "Jihomoravský kraj",
    "kind": "kraj",
    "planId": "brno-bus",
-   "summary": "The DPMB city buses, with lines 33B, 49D, 63, 211 and the regional through lines 73 + 610 / 611, and 16 long-distance coach lines. 61 Simutrans lines, 172 buses, 43 coaches.",
+   "summary": "The DPMB city buses, with lines 33B, 49D, 63, 211 and the regional through lines 73 + 610 / 611, and 17 long-distance coach lines. 62 Simutrans lines, 172 buses, 43 coaches.",
    "pipeline": "pipeline/kraj",
    "build": "brno-bus pipeline (README, state 2026-12-15); python3 kraj/brno_bus_spec.py; python3 kraj/build.py brno-bus; python3 kraj/check.py brno-bus; python3 kraj/brno_bus_check.py",
    "vehicleDay": "bmhd.cz records of Fri 25 Sep 2026; seznam-autobusu.cz IDS JMK records 1–18 Dec 2026 (registers/JMK/2026-12-18) for the regional buses; ČR records 1 Sep – 22 Dec 2026 for the coaches (registers/JMK/2026-12-22/coaches.txt)",
@@ -6503,6 +6503,11 @@
      "at": "2026-12-22T18:38:00.000Z",
      "version": 4,
      "note": "texts of 48, 101 and 391 corrected after the second reading"
+    },
+    {
+     "at": "2026-12-22T21:25:00.000Z",
+     "version": 5,
+     "note": "coaches: 031, 063 and 329 with recorded vehicles; 380 + 811 is on Zlínsko; 446 and 21 others without a record in the last year are left out"
     }
    ]
   },

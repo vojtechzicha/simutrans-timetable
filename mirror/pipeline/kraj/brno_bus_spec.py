@@ -63,9 +63,10 @@ tc = [
     '<b>47, 49P, 77L</b> are typed in their busiest form (two hours before about 15:40, when they run more often than at 16:00): 47 and 49P one bus more each. The 16:00 form is the cheaper option.',
     '<b>Rows that are only partly real:</b> 72L Technologický park 16:48 (72 serves Lesná only until 16:38), 75 every 15 after 15:46 / 16:29 (it runs every 30 then).',
     '<b>375</b> Brno – Opava is really driven with a van (Peugeot Expert), which carries only 8 passengers. The other way is to leave the line out.',
-    f'<b>No coach recorded</b> on 100 and 446: 100 has the FlixBus coach of the pak, 446 has {sum(1 for x, v in CB if x["label"] == "446")} plain white coaches.',
+    '<b>No coach recorded</b> on 100: it has the FlixBus coach of the pak.',
     '<b>371</b> needs 2 coaches because the coach from Hradec Králové comes into Brno 5 min after a slot. Leaving Hradec Králové at 14:35 instead of 14:45 it needs 1.',
-    '<b>380 + 811:</b> the real 17:00 from Brno goes by Holešov (3 stops), which this line does not reach. The Setra 2Z6 1844 was last recorded in June 2026.',
+    '<b>063</b> Plzeň – Brno is typed from its timetable of 2027. The one of 2026 has only the Sunday coach from Plzeň and none back, but a coach was recorded on Wednesday 11 November 2026. The timetables of 2024 and 2025 had the same pause until 31 December, so 2027 may get one too. The other way is to leave the line out. '
+    'It needs 3 coaches because the coach from Plzeň comes into Brno 15 min after a slot. Leaving Brno at 2:45 instead of 2:25 it needs 2.',
     '<b>309</b> runs every 4 hours with three values a row, 5 coaches. Every 2 hours needs 3 coaches, but leaves Praha 4 times between 12:00 and 20:00, the real one 5 times.',
     '<b>310</b> runs every 3 hours, 2 minibuses, with 4 of the 10 real departures at their minute. Every 2 hours needs 3 minibuses and has 7 or 8 of the 10. The two real Sprinters carry only 8 passengers each; a RegioJet coach is the other choice.',
     '<b>308 Olomouc</b> runs every 4 hours. Every 2 hours needs no more coaches, but every second one would leave Brno at the same minute as a coach to Ostrava or Frýdek-Místek.',
@@ -88,13 +89,20 @@ rn = [
     '<b>Not in the afternoon pattern</b>: 52 and 54 run through each other at Kamechy and Ondrouškova 12:48–14:11 (the midday form of both, whose receiving trips '
     'are trips of the every-10 lines); 41 on as 57 at Vranov (19:23, 19:37; evening); 64 on as 67 at Hněvkovského and 70 on as 72 at Královo Pole in the morning; '
     '54 on as E50 at Kamechy at 7:23 and 20:55.',
-    '<b>Coaches</b>: 380 + 811 at Hulín, náměstí, passengers stay on (card 380 + 811).',
     '<b>With Brno-venkov</b>: a 151 bus runs on at Kobylnice, obecní úřad as 48 at 13:12 to Prace, točna and back as 151 at 13:42 (one round). The 13:12 and the 13:42 have slots, on 48 here and 151 on Brno-venkov, but with two buses; the 13:38 from Prace has none. '
     '302 and 303 are designed there with all their operators\' trips (pointer cards here).',
     '<b>With Vyškovsko</b>: 73 + 611 and 73 + 610 are on this page (the through lines go where 73 is); 611 and 610 themselves are on Vyškovsko.',
 ]
 sec.append(dict(id='runon', nav='Buses that run on', html='<h2 id="runon">Buses that run on as another line</h2><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{x}</li>' for x in rn) + '</ul>'))
 # ---- left out
+GONE = collections.defaultdict(list)                                          # the foreign coaches left out (ABROAD in brno_bus_coaches.py)
+for x in json.load(open(os.path.join(b.HERE, 'data', 'brno-bus_coaches_decisions.json'), encoding='utf-8')):
+    if x.get('group'): GONE[x['group']].append(x)
+def abroad(g):
+    """'000049 Teplice – Drahovo, 000143 and 000150 Praha – Chișinău': one route named once"""
+    r = collections.OrderedDict()
+    for x in GONE[g]: r.setdefault((x['route'], x['last']), []).append(x['lic'])
+    return ', '.join(f'{andl(ls)} {E(ro)}' + (f' (last on {la})' if la else '') for (ro, la), ls in r.items())
 lo = [
     '<b>62</b> Mendlovo náměstí – Červený kopec has left the network: the IDS JMK data of 18 Dec has no line 62 and no stop Červený kopec.',
     '<b>Night lines</b> N89–N99 and the night replacement x94: no afternoon service.',
@@ -108,6 +116,9 @@ lo = [
     '<b>391</b> Brno – Pardubice – Praha – Karlovy Vary – Jáchymov (Karel Mudroch): its timetable is from March 2017, the last timetables of the operator\'s two other licences are from 2017 and 2018, and no coach is recorded.',
     '<b>BOBOSPED 801</b> Bojkovice – Uherské Hradiště – Brno: Monday, Friday and Sunday only, with another timetable each day; all its towns have 802 Uherský Brod.',
     '<b>308 Olomouc – Přerov – Zlín</b>: no stop in Brno (Olomoucký and Zlínský kraj). <b>101</b> Praha – Jihlava – Třebíč (licence 172101): no stop in Brno before 1 July 2027 (then one coach a day each way to Praha); it belongs to Třebíčsko (not on the site yet).',
+    '<b>Coaches on other pages:</b> 380 + 811 Brno – Kroměříž – Zlín – Vsetín is on <a href="/sheet/zlinsko" target="_top">Zlínsko</a>. Coaches whose last stop in Czechia is elsewhere are on that region\'s page, or left out there.',
+    '<b>Foreign coaches that seem not to run:</b> their last stop in Czechia is Brno, but no coach has been recorded on them for a year or more. '
+    + '; '.join((g[0].upper() + g[1:] if i == 0 else g) + ': ' + abroad(g) for i, g in enumerate(('to Ukraine', 'to Moldova', 'others'))) + f'. {andl(x["lic"] + " " + x["route"] for x in GONE["FlixBus"])} run with FlixBus; no coach of theirs could be found.',
 ]
 sec.append(dict(id='leftout', nav='Left out', html='<h2 id="leftout">Left out</h2><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{x}</li>' for x in lo) + '</ul>'))
 # ---- pak objects, garages, not counted: the render's own sections, with the coaches added to the two that count buses
@@ -118,7 +129,7 @@ def pak_coaches(h):
     for x, v in sorted(CB, key=lambda t: (not t[1]['inpak'], not t[1]['type'][0].isupper())): g.setdefault((v['type'], v['op'] if not v['chosen'] or x['spare'] or any(not w['chosen'] for w in x['coaches']) else 'chosen coaches', v['paint'].split(', advert')[0], v['paktext']), []).append((x, v))
     rows = ''
     for (ty, op, paint, pak), L in g.items():
-        inpak = L[0][1]['inpak']; name = L[0][1]['pak']; lines = andl(dict.fromkeys(x['label'] if ' + ' in x['label'] else x['label'].split()[0] for x, _ in L)); read = ty != 'type not read'
+        inpak = L[0][1]['inpak']; name = L[0][1]['pak']; lines = andl(dict.fromkeys(x['label'].split()[0] for x, _ in L)); read = ty != 'type not read'
         state = pak.split(':')[0]      # "drawn, not installed yet", "to draw"
         note = '<span class="chip ok">in the pak</span>' if inpak else (state + (', needed only if 375 stays' if lines == '375' else '')) if read else 'type not known yet'
         rows += (f'<tr><td><b>{E(ty)}</b><br><span class="muted">{E(op)} · {E(lines)}</span></td><td class="n">{E(L[0][1]["length"] or "–")}</td><td class="vp big2">'
@@ -173,7 +184,7 @@ spec = dict(
          'a stop the bus passes keeps the real minute, as does a stop where a through bus waits before it runs on as another number (73+610 at Sokolnice). '
          'Every 0 = no timetable: the bus heads on at once (an empty run back, the far end of 63, or a stop where a through bus runs straight on as another number). Leave up to stays automatic. Each branch is its own Simutrans line.',
          '<b>Buses:</b> number · garage, type and length, pak core. <b>Designed:</b> a real bus free on the vehicle day, for a line with no record. Dimmed = not needed.',
-         '<b>Coaches:</b> plate · operator, type, length, paint, pak object' + ('' if all(v['inpak'] for _, v in CB) else ' ("drawn, not installed yet" = it comes with the next pak install; "to draw" = no object yet)') + '. <b>Chosen, not recorded:</b> no real coach is known for that place.',
+         '<b>Coaches:</b> plate · operator, type, length, paint, pak object' + ''.join(f' ("{k}" = {t})' for k, t in (('drawn, not installed yet', 'it comes with the next pak install'), ('to draw', 'no object yet')) if any(v['paktext'].startswith(k) for _, v in CB)) + '. <b>Chosen, not recorded:</b> no real coach is known for that place.',
          '<b>Line badges:</b> pale = not built, full = built, orange frame = changed since you built it.'])
 json.dump(spec, open(os.path.join(b.HERE, 'sheets', 'brno-bus.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 merged = {'line-70': 'line-42', 'line-58N': 'line-78N', 'line-55': 'line-58Z', 'line-41L': 'line-41V'}
