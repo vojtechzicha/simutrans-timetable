@@ -7,7 +7,7 @@
   "raw": "2026-12-11",
   "url": "https://www.dpmo.cz/doc/dpmo-olomouc-cz.zip",
   "service_date": "20261215",
-  "_why": "DPMO feed of 11 Dec 2026 (valid 22 Nov 2026 - 11 Dec 2027); no tram departure differs from the 18 Sep timetable."
+  "_why": "DPMO feed of 11 Dec 2026 (valid 22 Nov 2026 - 11 Dec 2027). Checked on 22 Dec 2026: every trip is the same in the CIS JR export of 22 Dec for Tue 12 Jan 2027."
  },
  "register": {
   "raw": "2026-09-28",
@@ -59,13 +59,13 @@
     "5"
    ],
    "recorded_as": "3",
-   "note": "3 and 5 share their trams: four of the six run 3 and 5 in turn (a tram comes to U Kapličky as 3 and leaves as 5, then the other way round), two stay on 3. U Kapličky is a stub, so only EVO1/o and VarioLF plus/o sets can run here."
+   "note": "3 and 5 are two Simutrans lines, as in your game. Four of the six real trams run 3 and 5 in turn; one line for both would need the same 6 trams. U Kapličky is a stub, so only EVO1/o and VarioLF plus/o sets can run here."
   }
  },
  "splits": {
   "3/5": [
    {
-    "label": "3 + 5 in turn",
+    "label": "3",
     "line": "3",
     "course_line": "3",
     "route": [
@@ -74,39 +74,59 @@
     ],
     "courses": [
      1,
-     2,
      3,
-     6
+     4,
+     5
     ],
-    "why": "One Simutrans line, 4 trams: each runs 3 to Fibichova and back, then 5 to Fibichova and back.",
+    "why": "One Simutrans line, 4 trams.",
     "hand": {
      "need": 4,
-     "cycle": 120,
+     "cycle": 60,
      "rows": [
       {
        "line": "3",
        "o": "U Kapličky",
        "d": "Fibichova",
-       "every": 30,
+       "every": 15,
        "real": [
-        21
+        6
        ],
-       "first": 801,
+       "first": 786,
        "last": 1011,
-       "n": 8
+       "n": 16
       },
       {
        "line": "3",
        "o": "Fibichova",
        "d": "U Kapličky",
-       "every": 30,
+       "every": 15,
        "real": [
-        21
+        6
        ],
-       "first": 801,
+       "first": 786,
        "last": 1041,
-       "n": 9
-      },
+       "n": 18
+      }
+     ]
+    }
+   },
+   {
+    "label": "5",
+    "line": "5",
+    "course_line": "3",
+    "route": [
+     "Fibichova",
+     "U Kapličky"
+    ],
+    "courses": [
+     2,
+     6
+    ],
+    "why": "One Simutrans line, 2 trams.",
+    "hand": {
+     "need": 2,
+     "cycle": 60,
+     "rows": [
       {
        "line": "5",
        "o": "U Kapličky",
@@ -133,50 +153,6 @@
       }
      ]
     }
-   },
-   {
-    "label": "3 alone",
-    "line": "3",
-    "course_line": "3",
-    "route": [
-     "Fibichova",
-     "U Kapličky"
-    ],
-    "courses": [
-     4,
-     5
-    ],
-    "why": "One Simutrans line, 2 trams that stay on 3.",
-    "hand": {
-     "need": 2,
-     "cycle": 60,
-     "rows": [
-      {
-       "line": "3",
-       "o": "U Kapličky",
-       "d": "Fibichova",
-       "every": 30,
-       "real": [
-        6
-       ],
-       "first": 786,
-       "last": 996,
-       "n": 8
-      },
-      {
-       "line": "3",
-       "o": "Fibichova",
-       "d": "U Kapličky",
-       "every": 30,
-       "real": [
-        6
-       ],
-       "first": 786,
-       "last": 1026,
-       "n": 9
-      }
-     ]
-    }
    }
   ]
  },
@@ -198,13 +174,11 @@
    "_source": "register page car_156.html: withdrawn 18.9.2026, so it is not in the in-service list"
   }
  },
- "course_notes": {
-  "7/1": "Car 156 was withdrawn on 18 Sep 2026 (register: odstaven 18.9.2026), so this was its last day in service. The course normally runs another T3R.P pair."
- },
+ "course_notes": {},
  "flags": {
   "7": [
    "info",
-   "Lines 2 and 7 both run Neředín, krematorium – Fibichova and together give a 7–8 minute interval."
+   "2 and 7 both run Neředín, krematorium – Fibichova: together every 7–8 min from Neředín, 6 and 9 min apart from Fibichova."
   ]
  },
  "cross_check": {
@@ -247,5 +221,25 @@
   "Koželužská": "The only tram depot in Olomouc; the Jeremenkova hall by Fibichova is used for layovers."
  },
  "output_html": "Olomouc Tram Peak Fleet.html",
- "artifact_url": "https://claude.ai/artifact/EQDL7ZoM9ENcFuj6LHHn7F"
+ "artifact_url": "https://claude.ai/artifact/EQDL7ZoM9ENcFuj6LHHn7F",
+ "replaced_sets": {
+  "7/1": {
+   "set": "162+163",
+   "dates": [
+    "2026-11-26"
+   ],
+   "note": "On line 7 on Thu 26 Nov 2026.",
+   "_why": "156 was withdrawn on 18 Sep 2026. 162+163 is the pair recorded on 7 on a workday that costs the fewest other changes: 232+234 (17 Dec) has cars of 2/3 and 4/1, 236+234 (23 Nov) is 4/1, 147+148 is 7/3."
+  },
+  "1/2": {
+   "set": "205",
+   "dates": [
+    "2026-12-10",
+    "2026-12-14",
+    "2026-12-21"
+   ],
+   "note": "On line 1 on 10, 14 and 21 Dec 2026.",
+   "_why": "163 left 178+163 for 7/1. 205 is free and is recorded on 1 (course 3) on three December workdays; the game has a 01 Trio on 1."
+  }
+ }
 }

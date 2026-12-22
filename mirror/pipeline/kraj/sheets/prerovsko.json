@@ -1,0 +1,366 @@
+{
+ "slug": "prerovsko",
+ "page_title": "Přerovsko",
+ "output": "Přerovsko.html",
+ "title": "Přerovsko",
+ "eyebrow": "Olomoucký kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded up to 22 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses, coaches and trains of Přerovsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@prerovsko",
+     "l-925101",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-925102",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-925103",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-925104",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-925105",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-925106",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-925107",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-925108",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-925112",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-926001",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-926002",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-926003",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-926004",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-926008",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@prerovsko",
+     "l-403",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-501",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-502",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-503",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-510",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-511",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-512",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-513",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-514",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-515",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-516",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-517",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-518",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-519",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-520",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-521",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-522",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-523",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-524",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-531",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-532",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-533",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-534",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-535",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-536",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-537",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-538",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-539",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-928",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-929",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-940",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-941",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-942",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-943",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-944",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-949",
+     {}
+    ],
+    [
+     "@prerovsko",
+     "l-950",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "@prerovsko",
+     "l-920930",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-long-distance",
+     "ld-r8"
+    ],
+    [
+     "@prerovsko_rail",
+     "lm7",
+     {}
+    ],
+    [
+     "@prerovsko_rail",
+     "lm7p",
+     {}
+    ],
+    [
+     "@prerovsko_rail",
+     "lm2v",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> your save of 22 Dec has 71 older bus lines of this page (87 buses), none with a timetable: 700101, 700102, 700102A, 700103, 700103A, 700104, 700105, 700106, 700107, 700108, 700115/105, 700403, 700403T, 700501, 700502, 700503, 700510, 700511, 700512, 700513, 700514, 700515, 700516, 700517, 700518, 700519, 700520, 700521, 700522, 700522T, 700523, 700523O, 700524, 700531, 700532, 700533, 700534, 700535, 700536, 700536H, 700536S, 700537, 700538, 700539, 700539O, 700928, 700928P, 700929, 700929P, 700930, 700930H, 700940, 700940S, 700940V, 700942, 700942R, 700943, 700944, 700949, 700950, 701001, 701001M, 701002, 701002A, 701003, 701004, 701005, 701006, 701007, 701008, 701013. Build the cards here instead, then delete them.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 22 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-lm7\"><b>M7:</b> In your save: Os280/1 [M7] Olomouc hl.n. - Lipník n/B (2 trains). Type it together with M7 Přerov (your Os280/2), with the game paused. S2 (Vsetínsko · Valašsko) comes first, R13 Sp (Olomoucko) comes after. To type (in this order, from the last entry to the first, so that the numbers stay right): entry 11, Přerov (towards Olomouc hl. n.): set every 120, offset 28, track 6 → 4; entry 8, Lipník nad Bečvou (towards Olomouc hl. n.): remove the timetable (every 60, offset 11), stop type Terminal → Regular, track 4 → 2; after entry 7 (Osek nad Bečvou) add: Lipník nad Bečvou (track 4 at 5412,2886) – Drahotuše (track 3) – Hranice na Moravě (track 2 at 5557,2854) – Hranice na Moravě město (track 1 at 5562,2897) – Teplice nad Bečvou (track 1) – Černotín (track 2) – Špičky (track 2) – Milotice nad Bečvou (track 2) – Hustopeče nad Bečvou (track 3) – Lhotka nad Bečvou (track 1 at 5730,2923) – Valašské Meziříčí (track 1 at 5759,2954, every 120, offset 37, Leave up to 30) – Brňov (track 1) – Bystřička (track 1) – Jablůnka (track 3) – Vsetín (track 2, Terminal, every 120, offset 60, Leave up to 30) – Jablůnka (track 2) – Bystřička (track 2) – Brňov (track 2) – Valašské Meziříčí (track 2 at 5760,2954, every 120, offset 88, Leave up to 30) – Lhotka nad Bečvou (track 2 at 5730,2922) – Hustopeče nad Bečvou (track 2) – Milotice nad Bečvou (track 1) – Špičky (track 1) – Černotín (track 1) – Teplice nad Bečvou (track 2) – Hranice na Moravě město (track 2) – Hranice na Moravě (track 3) – Drahotuše (track 2); entry 5, Přerov (towards Vsetín): set every 120, offset 94, track 6 → 4; entry 1, Olomouc hl. n. (towards Vsetín): every 60, offset 55 → every 120, offset 68, track 6 → 3 at 5170,2803; Leave up to 30 min on every timed entry (now automatic).</li><li id=\"chg-t-lm7p\"><b>M7 Přerov:</b> In your save: Os280/2 [M7] Vsetín - Hranice n/M (2 trains). Type S2 (Vsetínsko · Valašsko) first: it takes Os280/3 off track 2 at Vsetín. Then type this list together with M7 (your Os280/1), with the game paused. To type (in this order, from the last entry to the first, so that the numbers stay right): entry 21, Valašské Meziříčí (towards Vsetín): every 60, offset 31 → every 120, offset 88; entry 13, Hranice na Moravě (towards Vsetín): remove the timetable (every 60, offset 2), stop type Terminal → Regular, track 3 → 2 at 5557,2854; after entry 12 (Hranice na Moravě město) add: Hranice na Moravě (track 3) – Drahotuše (track 2) – Lipník nad Bečvou (track 2) – Osek nad Bečvou (track 1) – Prosenice (track 2) – Přerov (track 3, Terminal, every 120, offset 34, Leave up to 30) – Prosenice (track 3) – Osek nad Bečvou (track 2) – Lipník nad Bečvou (track 4 at 5412,2886) – Drahotuše (track 3); entry 5, Valašské Meziříčí (towards Přerov): every 60, offset 28 → every 120, offset 28; entry 1, Vsetín (towards Přerov): every 60, offset 0 → every 120, offset 8; Leave up to 30 min on every timed entry (now automatic).</li><li id=\"chg-t-lm2v\"><b>M2 Vyškov:</b> In your save: Os290/1 [M2,S71] Šumperk - Vyškov na Moravě (2 trains). Type it together with M2 (Olomoucko, your Os290/2), with the game paused. M2 Šternberk (Olomoucko), R12 and R12 Jeseník (Zábřežsko · Mohelnicko) come after. To type (in this order, from the last entry to the first, so that the numbers stay right): remove entries 31–37 (Rokytnice u Přerova, Brodek u Přerova, Grygov, Olomouc hl. n., Hlušovice, Bohuňovice, Štarnov); entry 30, Přerov (towards Nezamyslice): set every 120, offset 112, stop type Regular → Terminal, track 14 → 9; after entry 30 (Přerov) add: Věžky (track 1 at 5281,3042) – Chropyně (track 2 at 5241,3083) – Kojetín (track 2 at 5189,3118) – Měrovice nad Hanou (track 1) – Němčice nad Hanou (track 2, every 120, offset 30, Leave up to 30) – Nezamyslice (track 2j, Terminal, every 120, offset 85, Leave up to 30) – Němčice nad Hanou (track 3 at 5125,3113) – Měrovice nad Hanou (track 1) – Kojetín (track 2 at 5189,3118) – Chropyně (track 2 at 5241,3083, every 120, offset 109, Leave up to 30) – Věžky (track 2, every 120, offset 1, Leave up to 30); remove entry 29 (waypoint); entry 28, Věžky (towards Přerov): set every 120, offset 61, track 1 → 2; entry 27, Chropyně (towards Přerov): set every 120, offset 49; entry 24, Němčice nad Hanou (towards Přerov): track 2 → 3 at 5125,3113; entry 21, Ivanovice na Hané (towards Přerov): set every 120, offset 15; entry 19, Vyškov na Moravě (towards Přerov): offset 4 → 3, stop type Regular → Terminal; entry 17, Ivanovice na Hané (towards Vyškov na Moravě): set every 120, offset 108; entry 14, Němčice nad Hanou (towards Vyškov na Moravě): set every 120, offset 90; entry 9, Přerov (towards Vyškov na Moravě): offset 61 → 52, stop type Regular → Terminal, track 8 → 9; remove entries 1–8 (Šternberk, Štarnov, Bohuňovice, Hlušovice, Olomouc hl. n., Grygov, Brodek u Přerova, Rokytnice u Přerova); Leave up to 30 min on every timed entry (now automatic); trains 2 → 3: one new 640.2.</li><li id=\"chg-t-ld-r8\"><b>R8:</b> changed since you built it; what to type is on its card.</li></ul><p class=\"sub\"><b>Trains to delete or leave:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Os304 Kojetín - Tovačov has no trains, and no passenger train runs there: delete it.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">Lipník nad Bečvou – Drahotuše is closed from 15 February to 25 March: buses Lipník – Hranice, at times from Přerov, instead of M7. From 1 September to 26 October one track is closed between Prosenice and Lipník, with buses for some M7 trains. The trains run past Věžky until 11 December 2027. Vsetín – Horní Lideč is closed until 8 April: Ex2, not M7. The cards show the regular timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Station objects",
+   "html": "<h2 id=\"stations\">Station objects</h2><p class=\"sub\">Drawn after the real stations; every name starts with VZ-StationsOLK-. Buildings turn towards the stop beside them. Each platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Přerov:</b> platforms Rail-Prerov and -Open; building in a row: Building-Prerov-Wing, -Hall, -Wing</li><li><b>Přerov, bus station:</b> Bus-Prerov-L (kerb north or west of the road), Bus-Prerov-P (the near kerb)</li><li><b>Hranice na Moravě:</b> platforms Rail-Hranice and -Open; Building-Hranice-Hall with Building-Hranice-Wing on its right, seen from the street (no photo shows the street side, so that side is a guess)</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">46 entries. Most are lines simplified to a plain interval: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost. The distances are to the next slot on the same road.</p><details class=\"sub\"><summary>The 46 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>MHD Přerov 101:</b> Typed every 60. Real trips more than 10 minutes from a slot: Předmostí, škola 13:45, 14:45 and 15:45; nemocnice brána 14:13 and 16:12; Kozlovice, točna 15:19. Slots with no real bus within 20 minutes: nemocnice brána 16:58, 18:58 and 19:58. The other way: the real minutes, every 480, on three lines: 5 buses instead of 2.</p><p class=\"sub\"><b>MHD Přerov 108:</b> Typed every 80. Real trips more than 10 minutes from a slot: Předmostí, škola 13:35; nemocnice brána 14:13, 15:06 and 17:06. Slots with no real bus within 20 minutes: Předmostí, škola 12:50, 16:50, 18:10 and 19:30; nemocnice brána 12:03, 14:43, 16:03 and 18:43. The other way: the real minutes, every 480, some buses back empty: 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Přerov 102:</b> Typed every 60. Real trips more than 10 minutes from a slot: strojírny 14:15; Přerov 15:25, 16:25, 17:30 and 18:30. Slots with no real bus within 20 minutes: Vinary, restaurace 12:40, 18:10, 19:10 and 19:40; Přerov 12:08 and 19:08; strojírny 19:40. The other way: line 102 every 30 and the line to strojírny every 120, 3 buses instead of 2; strojírny then has the real four buses each way.</p><p class=\"sub\"><b>MHD Přerov 103:</b> Typed every 80. Real trips more than 10 minutes from a slot: Lověšice, točna 12:25, 13:10, 15:00, 17:00 and 17:50; Přerov 13:40, 13:55 and 15:47; Henčlov, náves 14:05 and 16:05. Slots with no real bus within 20 minutes: Lověšice, točna 17:25, 18:45 and 19:25; Přerov 18:04 and 19:24; Henčlov, náves 18:34 and 19:54. The other way: the real minutes, every 480: 4 buses instead of 2.</p><p class=\"sub\"><b>MHD Přerov 106:</b> Typed every 80. Real trips more than 10 minutes from a slot: Přerov 13:00, 13:30, 14:30 and 15:00; Kopaniny, výstaviště 13:10, 13:40, 14:40 and 15:10. Slots with no real bus within 20 minutes: Přerov 16:40, 18:00 and 19:20; Kopaniny, výstaviště 16:52, 18:12 and 19:32. The other way: every 30 at :00 and :12, the real minutes until 15:51 and the same bus, but 16 each way for the real six.</p><p class=\"sub\"><b>MHD Přerov 107:</b> Typed every 60. Real trips more than 10 minutes from a slot: Žeravice 14:10; Přerov 15:05. Slots with no real bus within 20 minutes: Přerov 16:50, 17:50 and 19:50; Žeravice 17:22 and 18:22. The other way: the real minutes, every 480, some buses back empty: 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Přerov 112:</b> Typed every 120. Real trips more than 10 minutes from a slot: Vinary, restaurace 18:55; Lověšice, točna 19:48. Slots with no real bus within 20 minutes: Vinary, restaurace 13:55 and 15:55; Lověšice, točna 12:53, 14:53 and 16:53. The other way: only the real evening trips, every 480 with two times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Hranice 2:</b> Typed every 80. Real trips more than 10 minutes from a slot: Zbrašov 12:05, 14:10, 15:30 and 18:05; Hranice 12:40 and 16:40. Slots with no real bus within 20 minutes: Lhotka 18:57; Zbrašov 19:41. The other way: the real minutes, every 480, some buses back empty: 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Hranice 3:</b> Typed every 60. Real trips more than 10 minutes from a slot: Schäfer 15:38; Slavíč, škola 16:02. Slots with no real bus within 20 minutes: Schäfer 12:10, 15:10 and 18:10; Slavíč, škola 12:35, 15:35 and 18:35. The other way: the real minutes, every 480, some buses back empty: 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Hranice 4:</b> Typed every 60. Real trips more than 10 minutes from a slot: domov seniorů 12:47; Struhlovsko 15:54. Slots with no real bus within 20 minutes: Studentská 19:25. The other way: the real minutes, every 480, on a line each from Studentská, Schäfer and the bus station besides the CTP one, 4 buses instead of 2.</p><p class=\"sub\"><b>MHD Hranice 8:</b> Typed every 120. Slots with no real bus within 20 minutes: Hranice 17:07 and 19:07; Albert hypermarket 17:37 and 19:37. The other way: only the real 13:05 and 15:10 and their ways back, every 480, the same bus; the trips of line 7 past Hřbitovní then have none.</p><p class=\"sub\"><b>403:</b> Typed every 90. Real trips more than 10 minutes from a slot: Přerov 14:35; Prostějov 14:45, 16:10 and 16:45. Slots with no real bus within 20 minutes: Přerov 14:10 and 15:40; Prostějov 14:10, 15:40 and 17:10. The other way: every 120, the same buses and closer to the real minutes; Biskupice from Prostějov and Luková to Přerov then have four buses for the real five.</p><p class=\"sub\"><b>501:</b> Typed every 60. Real trips more than 10 minutes from a slot: Přerov 13:45, 17:40 and 18:40; Kojetín 14:00, 14:47, 17:35 and 18:36; Tovačov 16:15. Slots with no real bus within 20 minutes: Přerov 13:21, 15:21 and 19:21; Kojetín 14:24. The other way: the real minutes, every 480, some buses back empty: 3 buses instead of 2.</p><p class=\"sub\"><b>502:</b> Typed every 80. Real trips more than 10 minutes from a slot: Přerov 12:35, 13:55 and 18:45; Líšná 13:05 and 14:25. Slots with no real bus within 20 minutes: Líšná 19:30. The other way: the real minutes, every 480, some buses back empty: the same bus.</p><p class=\"sub\"><b>503:</b> Typed every 60. Real trips more than 10 minutes from a slot: Horní Nětčice 12:30, 16:00 and 18:15; Přerov 13:30, 16:00 and 17:15; Soběchleby 14:10; Oprostovice 15:15. Slots with no real bus within 20 minutes: Přerov 12:45, 16:45, 17:45 and 19:45; Horní Nětčice 17:48, 18:48 and 19:48. The other way: the real minutes, every 480: 3 buses instead of 2.</p><p class=\"sub\"><b>510:</b> Typed every 60. Real trips more than 10 minutes from a slot: Tršice 12:45; Přerov 15:10 and 18:40. Slots with no real bus within 20 minutes: Přerov 12:28 and 19:28; Tršice 18:58 and 19:58. The other way: every 80, the same bus; Penčice then has six buses each way instead of the real seven (one of them 513).</p><p class=\"sub\"><b>511:</b> Typed every 80. Real trips more than 10 minutes from a slot: Přerov 13:00, 13:50, 14:45 and 19:05; Brodek u Přerova 13:45; Císařov 14:23; Citov 16:30. Slots with no real bus within 20 minutes: Přerov 18:34 and 19:54; Brodek u Přerova 12:41 and 19:21. The other way: the real minutes, every 480, some buses back empty: 3 buses instead of 2.</p><p class=\"sub\"><b>513:</b> Typed every 80. Real trips more than 10 minutes from a slot: Lipňany 12:15 and 19:15; Žeravice 12:32. The other way: the real minutes, every 480, some buses back empty: 2 buses instead of 1.</p><p class=\"sub\"><b>514:</b> Typed every 90. Real trips more than 10 minutes from a slot: Zábeštní Lhota 12:55; Přerov 13:30; Buk 15:00. Slots with no real bus within 20 minutes: Přerov 17:48 and 19:18; Zábeštní Lhota 12:22, 18:22 and 19:52. The other way: the real minutes, every 480, some buses back empty: 3 buses instead of 1.</p><p class=\"sub\"><b>515:</b> Typed every 90. Real trips more than 10 minutes from a slot: Přerov 14:35 and 17:15; Velký Újezd 16:05 and 18:15. Slots with no real bus within 20 minutes: Přerov 16:20, 17:50 and 19:20; Velký Újezd 12:35, 15:35 and 17:05. The other way: Velký Újezd on the real minutes, every 480 with three times each way, the same 2 buses; Grymov then has five buses each way instead of the real seven and six.</p><p class=\"sub\"><b>516:</b> Typed every 60. Real trips more than 10 minutes from a slot: Dolní Újezd 12:45 and 15:30; Přerov 13:30, 14:50, 14:55, 18:30 and 19:50; Staměřice 17:18 and 18:40. Slots with no real bus within 20 minutes: Přerov 12:15, 14:15 and 19:15; Staměřice 12:05, 13:05, 18:05 and 19:05. The other way: the real minutes, every 480, some buses back empty: the same 2 buses.</p><p class=\"sub\"><b>518:</b> Typed every 90. Real trips more than 10 minutes from a slot: Přerov 12:25, 13:45 and 14:40; Lipník 13:35, 16:00 and 18:10. Slots with no real bus within 20 minutes: Přerov 14:15 and 15:45; Lipník 19:20. The other way: the real minutes, every 480, some buses back empty: 2 buses instead of 1.</p><p class=\"sub\"><b>522:</b> Typed every 80 and every 120. Real trips more than 10 minutes from a slot: Lipník 12:48, 13:05, 15:45 and 16:45; Přerov 14:40, 15:45 and 18:40; Týn nad Bečvou 17:30. Real trips with no slot: Lipník, Osecká-škola 12:44. Slots with no real bus within 20 minutes: Přerov 15:09 and 19:09; Lipník 12:05, 12:12, 14:12, 16:12 and 18:12; Lhota 12:34 and 13:54. The other way: the real minutes, every 480, some buses back empty: 4 buses instead of 2.</p><p class=\"sub\"><b>523:</b> The school trip Pavlovice 12:30 to Oprostovice and back at 12:45 has no slot of its own; 503 runs there every hour. The other way: a line of its own for that round, one bus more.</p><p class=\"sub\"><b>941:</b> Typed every 60. Real trips more than 10 minutes from a slot: Přerov 12:35, 16:05, 17:05 and 18:35; Bystřice 13:50, 16:15 and 17:00; Dřevohostice 14:05. Slots with no real bus within 20 minutes: Přerov 17:50; Bystřice 15:38, 16:38 and 17:38. The other way: the real minutes, every 480, some buses back empty: 3 buses instead of 2.</p><p class=\"sub\"><b>942:</b> Typed every 120. Real trips more than 10 minutes from a slot: Kostelec 12:55 and 15:28; Přerov 14:45, 16:15 and 17:45; Karlovice 17:05 and 19:05. Slots with no real bus within 20 minutes: Přerov 12:28 and 18:28; Karlovice 15:50, 17:50 and 19:50. The other way: back from Karlovice at 13:05, 15:05, 17:05 and 19:05, the last two real minutes, with the same bus; it then runs ten minutes before the bus from Holešov all afternoon.</p><p class=\"sub\"><b>943:</b> Typed every 120. Real trips more than 10 minutes from a slot: Přerov 14:50 and 16:05; Všechovice 14:55 and 17:33; Dřevohostice 19:00. Slots with no real bus within 20 minutes: Přerov 15:40, 17:40 and 19:40; Všechovice 18:43. The other way: the real minutes, every 480, some buses back empty: 3 buses instead of 2.</p><p class=\"sub\"><b>940:</b> Typed every 90 and every 120. Real trips more than 10 minutes from a slot: Stříbrnice 13:20 and 15:08; Kojetín 13:35 and 14:45; Přerov 13:50 and 17:30; Vlkoš 14:08 and 18:40. Slots with no real bus within 20 minutes: Přerov 18:00; Stříbrnice 19:50. The other way: the real minutes on the two short lines, every 480: Vlkoš six times each way with the same bus, Stříbrnice four times with one bus more.</p><p class=\"sub\"><b>517:</b> Typed every 120. Real trips more than 10 minutes from a slot: Lipník 13:05 and 16:30; Veselíčko 19:00. Slots with no real bus within 20 minutes: Lazníky 17:30 and 19:30. The other way: the real minutes, every 480, some buses back empty: the same bus.</p><p class=\"sub\"><b>519:</b> Typed every 60. Real trips more than 10 minutes from a slot: Lipník 14:50. Slots with no real bus within 20 minutes: Lipník 13:04, 18:04 and 19:04; Dolní Újezd 13:33, 18:33 and 19:33. The other way: every 90, the same bus: with 520 as many buses to Dolní Újezd as in reality, but 16 minutes from the real ones on average instead of 4.</p><p class=\"sub\"><b>944:</b> Typed every 80. Real trips more than 10 minutes from a slot: Soběchleby 12:10 and 13:10; Lhota 12:25; Žákovice 12:56, 14:20 and 17:55; Bystřice 14:05 and 16:40; Lipník 14:10; Hlinsko 15:20. Slots with no real bus within 20 minutes: Lipník 13:10, 15:50 and 19:50; Bystřice 12:08, 13:28, 16:08 and 18:48. The other way: the real minutes, every 480, some buses back empty: 4 buses instead of 2.</p><p class=\"sub\"><b>531:</b> Typed every 90. Real trips more than 10 minutes from a slot: Středolesí 12:35; Hranice 18:40. Slots with no real bus within 20 minutes: Hranice 12:05, 18:05 and 19:35; Středolesí 18:47. The other way: every 120, the same bus and four each way as in reality, but 23 minutes from the real ones on average instead of 8.</p><p class=\"sub\"><b>532:</b> Typed every 90. Real trips more than 10 minutes from a slot: Hranice 14:40 and 18:50. Slots with no real bus within 20 minutes: Hranice 12:15, 15:15, 18:15 and 19:45; Radíkov 18:52. The other way: every 120, the same bus and four each way as in reality, but 22 minutes from the real ones on average instead of 11.</p><p class=\"sub\"><b>533:</b> Typed every 120. Real trips more than 10 minutes from a slot: Hranice 12:35; Boškov 13:00, 15:55 and 17:15; Luboměř pod Strážnou 13:50; Potštát 19:25. Real trips with no slot: Potštát 12:15; Potštát, škola 15:50. Slots with no real bus within 20 minutes: Boškov 13:27 and 15:27; Hranice 13:18 and 17:18; Luboměř pod Strážnou 12:12, 14:12, 16:12 and 18:12. The other way: the real minutes, every 480, some buses back empty: 3 buses instead of 2.</p><p class=\"sub\"><b>534:</b> Typed every 60. Real trips more than 10 minutes from a slot: Hranice 12:20; Jindřichov 12:50. Slots with no real bus within 20 minutes: Hranice 12:50, 13:50, 17:50 and 19:50; Jindřichov 12:20, 13:20, 14:20, 18:20 and 19:20. The other way: every 90, the same bus; Střítež then has five buses from Hranice instead of the real seven (two of them 928).</p><p class=\"sub\"><b>535:</b> Typed every 120. Real trips more than 10 minutes from a slot: Hustopeče 12:10 and 12:55; Poruba 12:50, 14:25 and 16:55; Vysoká 13:03, 15:27 and 17:05; Milotice 14:15; Špičky 15:45; Nejdek 17:20; Bělotín 19:35. Slots with no real bus within 20 minutes: Vysoká 17:41 and 19:41; Hranice 18:29; Nejdek 19:06. The other way: the real minutes, every 480, some buses back empty: 5 buses instead of 2.</p><p class=\"sub\"><b>536:</b> Typed every 120. Real trips more than 10 minutes from a slot: Hranice 13:25, 13:45 and 14:50; Vysoká 14:24; Hluzov 15:15. Slots with no real bus within 20 minutes: Vysoká 16:07. The other way: the real minutes, every 480, some buses back empty: 4 buses instead of 2.</p><p class=\"sub\"><b>537:</b> Typed every 80. Real trips more than 10 minutes from a slot: Hranice 14:15 and 18:45; Všechovice 14:49; Rouské 14:54. Slots with no real bus within 20 minutes: Hranice 12:36, 17:56 and 19:16; Provodovice 18:33 and 19:53. The other way: the real minutes, every 480, some buses back empty: 2 buses instead of 1.</p><p class=\"sub\"><b>538:</b> Typed every 90. Real trips more than 10 minutes from a slot: Horní Újezd 13:00 and 15:40; Hranice 13:50 and 18:40; Všechovice 15:01. Slots with no real bus within 20 minutes: Hranice 13:12, 17:42 and 19:12; Horní Újezd 12:27, 18:27 and 19:57. The other way: the real minutes, every 480, some buses back empty: 2 buses instead of 1.</p><p class=\"sub\"><b>539:</b> Typed every 120. Real trips more than 10 minutes from a slot: Hranice 14:30. Slots with no real bus within 20 minutes: Hranice 12:50, 17:50 and 19:50; Soběchleby 12:00 and 18:55. The other way: one line every 60 on the direct road, the same 2 buses; Býškovice then has four buses each way on this page instead of five.</p><p class=\"sub\"><b>928:</b> Typed every 120. Real trips more than 10 minutes from a slot: Hranice 12:20, 13:40, 14:40 and 16:50; Spálov 14:20 and 17:45. Slots with no real bus within 20 minutes: Hranice 13:05, 14:05 and 18:05; Spálov 12:05, 17:05 and 19:05. The other way: the real minutes, every 480, some buses back empty: 3 buses instead of 2.</p><p class=\"sub\"><b>929:</b> The bus to Polom leaves Odry at 12:22 and 18:50, where the real one starts in Bělotín at 12:45 and 19:10, and the 15:18 and 19:33 from Polom to Odry have no real bus. The other way: the real trips from and to Bělotín, with empty runs, the same 2 buses.</p><p class=\"sub\"><b>949:</b> Typed every 90. Real trips more than 10 minutes from a slot: Hranice 12:05, 13:00, 13:50 and 18:50; Kelč 14:33. Slots with no real bus within 20 minutes: Hranice 17:50 and 19:20; Dolní Těšice 14:05 and 18:35. The other way: the real minutes, every 480, some buses back empty: 3 buses instead of 1.</p><p class=\"sub\"><b>950:</b> Typed every 120. Real trips more than 10 minutes from a slot: Hranice 12:40; Býškovice 13:25 and 16:25; Bystřice 16:50. Slots with no real bus within 20 minutes: Hranice 16:59; Bystřice 18:08. The other way: the real minutes, every 480, some buses back empty: 3 buses instead of 1.</p><p class=\"sub\"><b>MHD Hranice 7:</b> Line 7 has no card of its own. Between the bus station and Nová ulice there are 16 buses to the bus station and 17 from it, 12:00–20:00, for the real 19 each way: the four trips there of the two lines 7 all run between 14:02 and 15:02. The other way: a line of its own for these trips, one bus more.</p><p class=\"sub\"><b>MHD Hranice 4:</b> From sídliště kapitána Jaroše towards Struhlovsko there are eight buses, all of line 1, for the real ten (14:25 from Schäfer and 15:30 from Studentská are the other two). The other way: the hourly bus of line 4 by Struhlovsko towards the home, one bus more.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>115 + 105 Dluhonice</b> from Přerov, autobusové nádraží: no real bus within 3 minutes of 19:45.</li><li><b>512</b> from Přerov, autobusové nádraží: no real bus within 3 minutes of 19:50.</li><li><b>523</b> from Přerov, autobusové nádraží: no real bus within 3 minutes of 13:40.</li><li><b>523</b> from Pavlovice u Přerova, Prusinky: no real bus within 3 minutes of 13:00, 14:07.</li><li><b>943 Turovice</b> from Přerov, autobusové nádraží: no real bus within 3 minutes of 12:05.</li><li><b>943 Turovice</b> from Turovice, náves: no real bus within 3 minutes of 12:53, 15:24.</li><li><b>940 Chropyně</b> from Chropyně, závod: no real bus within 3 minutes of 14:23.</li><li><b>519 Slavkov</b> from Lipník nad Bečvou, železniční stanice: no real bus within 3 minutes of 12:05.</li><li><b>519 Slavkov</b> from Kozlov, Slavkov, konečná: no real bus within 3 minutes of 12:37, 16:32.</li><li><b>520</b> from Lipník nad Bečvou, železniční stanice: no real bus within 3 minutes of 15:55.</li><li><b>536 Skalička</b> from Milotice nad Bečvou, E-TECHNIK: no real bus within 3 minutes of 14:15.</li><li><b>929 Polom</b> from Odry, autobusová stanice: no real bus within 3 minutes of 12:22, 18:50.</li><li><b>929 Polom</b> from Polom, rozcestí k železniční stanici: no real bus within 3 minutes of 15:18, 19:33.</li><li><b>930 Hranice</b> from Přerov, autobusové nádraží: no real bus within 3 minutes of 19:00.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Biskupice, hřbitov</b> (403): On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404 Biskupice (Prostějovsko) stops there on its way to Tovačov and Přerov, 14:15 from Prostějov.</li><li><b>Klopotovice; Tovačov, Prostějovská</b> (403): On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404, 404 Biskupice and 405 (Prostějovsko) stop there.</li><li><b>Ivaň, rozcestí</b> (403): On this page only the real 403 of 16:10 from Prostějov to Tovačov stops there. 404 (Prostějovsko) stops there, 12:45 from Prostějov, and 404 Biskupice on its way back.</li><li><b>Olomouc, autobusové nádraží</b> (512): The real 512 of 13:58 ends there and the 15:35 starts there, 6 minutes from the main station, where 512 ends here.</li><li><b>Lipník nad Bečvou, Trnávka</b> (520): Three real trips of 520 between Lipník and Dolní Újezd stop there. 345 (Olomoucko) stops there all afternoon.</li><li><b>Lipník nad Bečvou, Loučka, hřbitov</b> (520): One real trip of 520 stops there, at 19:14 (18:45 from Lipník). Loučka, škola and Loučka, střed are on 519 and 520.</li><li><b>Potštát, škola</b> (533): The real 12:35 from Hranice and one school trip to Boškov (15:50, 4 minutes) call there, 3 minutes from the bus station.</li><li><b>Milotice nad Bečvou, u kaple</b> (535): A stop on one school trip of 535 (15:45 from Špičky). Milotice, E-TECHNIK is on 535 and 536.</li><li><b>MHD Přerov 111:</b> Evening line, three trips between 19:00 and 20:00 (Kozlovice – bus station – Předmostí – Dluhonice). Its stops are on 101, 104, 105, 510 and 511, which here run through the evening; the direct ride from Kozlovice and Kopaniny to Dluhonice needs a change.</li><li><b>MHD Hranice 5:</b> Three trips from Lhotka to the bus station, probably the bus that comes to Lhotka as line 2. They are on MHD Hranice 2.</li><li><b>MHD Hranice 6:</b> ARRIVA's town line, one trip to the old people's home (13:40) and back (14:05) in the afternoon. MHD Hranice 4 runs there every hour.</li><li><b>MHD Hranice 7:</b> Transdev's line 7: bus station – home – Schäfer 14:20, Schäfer – bus station 14:45, Schäfer – home – Albert 16:08, bus station – home 18:45 and two hops of 2 minutes to Schäfer. MHD Hranice 3, 4 and 8 serve every stop, and 8 runs more often for it; between the bus station and Nová ulice there are 16 or 17 buses an afternoon each way instead of 19.</li><li><b>MHD Hranice 13:</b> One trip each way of line 3 under another number: 13:28 from Slavíč and 19:14 from Struhlovsko. They are on MHD Hranice 3.</li><li><b>MHD Hranice 7:</b> ARRIVA's line 7: bus station – Schäfer 13:44, a round by CVH 14:02, Schäfer – CVH – bus station 14:07. MHD Hranice 3 and 4 serve every stop.</li><li><b>Detour through the centre of Hranice, December 2026:</b> A short detour (třída 1. máje, Slávie and pošta closed). The regular roads of 531 and the town lines are typed.</li><li><b>MHD Hranice, timetable to 31 December 2026:</b> the town lines have a timetable only until the end of the year, and no newer one is out yet.</li><li><b>MHD Přerov 14 (925114) and MHD Hranice 12 (926012):</b> They run only at weekends and on holidays.</li><li><b>Also in the okres, on the sheets of their own region (licences):</b> 721370 (Brno: buses); 771931, 771940, 771941+943941+947941, 771942+773942, 771945, 771946, 771950, 771981 (Kroměřížsko); 882908, 882929, 883927 (Novojičínsko); 891344, 891345+890345, 891346, 891350, 891351, 920500 (Olomoucko); 780404, 780405, 780931, 780932 (Prostějovsko); 948631+947631 (Vsetínsko · Valašsko); 950904 (Šumpersko · Jesenicko).</li><li><b>M7:</b> the short trains Přerov – Hranice na Moravě (early, 15:28 and 20:04 from Hranice, 19:34 from Přerov), Přerov 4:28 – Olomouc, Olomouc 14:08 – Hranice, Hranice 6:57 – Olomouc, Valašské Meziříčí 4:21 – Olomouc and Přerov 22:34 – Valašské Meziříčí.</li><li><b>M7 Sp:</b> Olomouc 14:28 – Vsetín and Vsetín 6:00 – Olomouc (the minute of M7), one a day each way on workdays, without a stop at Přerov. On Saturdays Sp 2445 Přerov 7:38 – Vsetín 8:47.</li><li><b>S3 and S3/S4 Hranice – Studénka:</b> on Novojičínsko.</li><li><b>S9 Přerov – Břeclav:</b> on Břeclavsko · Hodonínsko. Not in the game: its single trains Přerov 6:39 and 16:43 – Staré Město and Otrokovice 12:46 – Přerov, and Přerov 23:05 – Uherské Hradiště with the 4:15 back.</li><li><b>M2 Přerov – Olomouc – Uničov</b> and <b>R13:</b> on Olomoucko.</li><li><b>M2:</b> the early trains Nezamyslice 5:21 and 6:59 – Vyškov and Vyškov 7:22 – Nezamyslice.</li><li><b>Kojetín – Tovačov:</b> no passenger trains.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "prerovsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "prerovsko"
+  }
+ ]
+}

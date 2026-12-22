@@ -1,0 +1,32 @@
+{
+ "vehicles": "vehicles recorded up to 22 Dec 2026",
+ "simplified": {
+  "intro": "{n} entries. Most are lines simplified to a plain interval: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost. The distances are to the next slot on the same road."
+ },
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> your save of 22 Dec has 22 older bus lines of this page (26 buses), none with a timetable: 700400, 700400B, 700404, 700405, 700406, 700409, 700410, 700931, 700934, 700934N, 702002, 702004, 702005, 702007, 702009, 702011, 702016, 702019, 702021, 702032, 702041, 702061. Build the cards here instead, then delete them. 600957 Vyškov – Prostějov (3 buses) is line 957, here and on Vyškovsko.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 22 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-lm44\"><b>M44:</b> Not in your save: your Os306 [M44] Prostějov hl.n. - Dzbel is a placeholder without times or trains: use it when the track reaches Dzbel.</li><li id=\"chg-t-lm10p\"><b>M10 Prostějov:</b> In your save: Sp301 [M10] Olomouc hl.n. - Prostějov hl.n. (1 train). To type: entry 1, Olomouc hl. n. (towards Prostějov hl. n.): offset 65 → 66, stop type Regular → Terminal; entry 2, Prostějov hl. n. (towards Olomouc hl. n.): stop type Regular → Terminal; Leave up to 30 min on every timed entry (now automatic).</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">Olomouc – Blatec is closed from 11 August to 30 November: buses for M1, M10 Prostějov and R12. Ptení – Dzbel is closed from 1 to 29 October: buses for M44. The cards show the regular timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Station objects",
+   "html": "<h2 id=\"stations\">Station objects</h2><p class=\"sub\">Drawn after the real stations; every name starts with VZ-StationsOLK-. Buildings turn towards the stop beside them. </p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Prostějov hl. n.:</b> Building-Prostejov-Hall, Building-Prostejov-Hotel</li></ul>"
+  }
+ ],
+ "okres_skip": [
+  "000415",
+  "000107",
+  "320926"
+ ],
+ "okres_home": {
+  "940831": "olomoucko"
+ }
+}

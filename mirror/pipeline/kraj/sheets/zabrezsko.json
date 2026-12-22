@@ -1,0 +1,259 @@
+{
+ "slug": "zabrezsko",
+ "page_title": "Zábřežsko · Mohelnicko",
+ "output": "Zábřežsko - Mohelnicko.html",
+ "title": "Zábřežsko · Mohelnicko",
+ "eyebrow": "Olomoucký kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded up to 22 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses and trains of Zábřežsko · Mohelnicko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@zabrezsko",
+     "l-936001",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-936002",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@zabrezsko",
+     "l-207",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-212",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-241",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-242",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-243",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-244",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-245",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-246",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-247",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-248",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-249",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-250",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-251",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-252",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-253",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-271",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-272",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-273",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-274",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-275",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-276",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-277",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-278",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-279",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-280",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-283",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-284",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-286",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-287",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-289",
+     {}
+    ],
+    [
+     "@zabrezsko",
+     "l-291",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@zabrezsko_rail",
+     "lr12",
+     {}
+    ],
+    [
+     "@zabrezsko_rail",
+     "lr12j",
+     {}
+    ],
+    [
+     "@zabrezsko_rail",
+     "lm1z",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 22 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-lr12\"><b>R12:</b> In your save: R12 [R12] Brno hl.n. - Šumperk (3 trains). Type it together with R12 Jeseník (your Sp292/1), with the game paused: the two run coupled. M1 (Šumpersko · Jesenicko) and M2 Vyškov (Přerovsko) come first: their trains now stand on Zábřeh 4 and Nezamyslice 3. To type: entry 7, Vyškov na Moravě (towards Šumperk): set every 120, offset 61, track 3 → 2 at 4938,3202; entry 8, Ivanovice na Hané (towards Šumperk): set every 120, offset 75; entry 13, Zábřeh na Moravě (towards Šumperk): set every 120, offset 26; entry 16, Postřelmov (towards Brno hl. n.): track 1 → 2; entry 17, Zábřeh na Moravě (towards Brno hl. n.): set every 120, offset 94; entry 19, Olomouc hl. n. (towards Brno hl. n.): set every 120, offset 6, track 5 → 3 at 5170,2803; entry 22, Ivanovice na Hané (towards Brno hl. n.): set every 120, offset 48; entry 23, Vyškov na Moravě (towards Brno hl. n.): set every 120, offset 59; Leave up to 30 min on every timed entry (now automatic).</li><li id=\"chg-t-lr12j\"><b>R12 Jeseník (built part):</b> In your save: Sp292/1 [R12] Brno hl.n. - Jeseník (4 trains). Type it together with R12 (your R12), with the game paused: the two run coupled. M1 (Šumpersko · Jesenicko) and M2 Vyškov (Přerovsko) come first: their trains now stand on Zábřeh 4 and Nezamyslice 3. To type: entry 7, Vyškov na Moravě (towards Zábřeh na Moravě): set every 120, offset 61, track 3 → 2 at 4938,3202; entry 8, Ivanovice na Hané (towards Zábřeh na Moravě): set every 120, offset 75; entry 13, Zábřeh na Moravě (towards Česká Třebová branch station): set every 120, offset 31; entry 14, Česká Třebová branch station (towards Zábřeh na Moravě): set every 120, offset 78, stop type Regular → All off, minimum load 100 → 0; entry 15, Zábřeh na Moravě (towards Brno hl. n.): set every 120, offset 94, Couple with R12: wait up to 80 → 15 min; entry 17, Olomouc hl. n. (towards Brno hl. n.): set every 120, offset 6, track 5 → 3 at 5170,2803; entry 20, Ivanovice na Hané (towards Brno hl. n.): set every 120, offset 48; entry 21, Vyškov na Moravě (towards Brno hl. n.): set every 120, offset 59; Leave up to 30 min on every timed entry (now automatic); trains 4 → 3: send one set to the depot from the siding, where it is not coupled (it comes back for the full line).</li><li id=\"chg-t-lm1z\"><b>M1 Zábřeh:</b> In your save: Os291/1 [M1] Zábřeh n/M - Šumperk (0 trains). To type (in this order, from the last entry to the first, so that the numbers stay right): entry 7, Postřelmov (towards Zábřeh na Moravě): set every 120, offset 16; entry 6, Šumperk (towards Zábřeh na Moravě): set every 120, offset 7, stop type Regular → Terminal, track 2z → 4z, minimum load 100 → 0; remove entries 4–5 (Šumperk, Šumperk); after entry 3 (Postřelmov) add: Bludov (track 3, every 120, offset 100, Leave up to 30); entry 1, Zábřeh na Moravě (towards Šumperk): set every 120, offset 86, stop type Regular → Terminal, minimum load 100 → 0; Leave up to 30 min on every timed entry (now automatic); trains 0 → 1: one new 640.2.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">Olomouc – Blatec is closed from 11 August to 30 November: buses for R12; its route in those months is not published yet. The cards show the regular timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Station objects",
+   "html": "<h2 id=\"stations\">Station objects</h2><p class=\"sub\">Drawn after the real stations; every name starts with VZ-StationsOLK-. Buildings turn towards the stop beside them. Each platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Zábřeh na Moravě:</b> platforms Rail-Zabreh and -Open; Building-Zabreh-Hall (the glass hall) beside Building-Zabreh-Old</li><li><b>Mohelnice, bus station:</b> Bus-Mohelnice-L (kerb north or west of the road), Bus-Mohelnice-P (the near kerb), Building-Mohelnice-Bus</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">21 entries. Most are lines simplified to a plain interval: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost. The distances are to the next slot on the same road.</p><details class=\"sub\"><summary>The 21 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>207:</b> Typed every 80. The real 13:58 from Zábřeh and the 15:40 from Šumperk are 20 minutes from a slot; no real bus leaves Šumperk at 13:20 or Zábřeh at 18:18. The other way: the real minutes, every 480 with five times each way, 3 buses instead of 2.</p><p class=\"sub\"><b>212:</b> Left out: the 18:00 from Leština to Zábřeh. No real bus leaves Šumperk at 19:35. The other way: a line of its own for the 18:00, 1 bus more.</p><p class=\"sub\"><b>246:</b> From Šumperk to Zábřeh 18 buses are typed for 18 real ones; the 13:25, 14:25 and 15:25 are 15 minutes from a slot. No real bus leaves Šumperk at 12:10, 13:40 and 19:10, Loštice at 12:15, 13:15, 15:15 and 19:15 or Mohelnice at 14:51 and from 16:51 on. The other way: without 246 Zábřeh, 1 bus fewer and two trips fewer each way; or 246 Mohelnice every 120 and a short line to Zábřeh every 120, 1 bus fewer, but then the buses leave Mohelnice at :09, 18 to 42 minutes from the real ones.</p><p class=\"sub\"><b>280:</b> The real 14:20 from Šumperk is typed at 14:37. The real 13:13 calls at Kolšov and at the Zábřeh bus station. The other way: each at its own minute and on its own road, 2 buses instead of 1.</p><p class=\"sub\"><b>275:</b> Typed every 90. The real 14:45 and 17:45 from Zábřeh are 25 minutes from a slot, the 12:15 and 18:15 from Mohelnice 42; no real 275 leaves Zábřeh at 18:50 or Mohelnice at 17:27. The other way: the real minutes, every 480 with five times each way (the 12:10 of 272 counted in), 4 buses instead of 2.</p><p class=\"sub\"><b>271:</b> Typed every 120 to Kamenná. The real 16:45 to Leština is 25 minutes from a slot, the 16:05 from Kamenná 15; no real bus leaves Zábřeh at 13:10 and 19:10 for Kamenná or Kamenná at 12:20, 14:20 and 18:20. The other way: every 90, 1 bus more.</p><p class=\"sub\"><b>283:</b> Left out: the 15:46 from Bušín to Jakubovice. The other way: a line of its own for it, 1 bus more.</p><p class=\"sub\"><b>286:</b> Typed every 120 at the minutes of the two shift buses. The real 12:28 and 18:34 from Zábřeh and the 12:40, 15:30 and 16:55 from Štíty are 30 to 45 minutes from a slot, the 16:38 from Chromeč about 50; no real bus leaves Štíty at 18:07. One bus a day (15:05) goes by Bohutín instead of Chromeč. The other way: the real minutes, every 480 with four times each way, 3 buses instead of 1.</p><p class=\"sub\"><b>274:</b> Typed every 90. The real 14:40 and 17:47 from Zábřeh and the 15:25 and 16:20 from Štíty are 23 to 30 minutes from a slot, as is the short round Zábřeh 14:17 – Jedlí; no real bus leaves Zábřeh at 12:10, 16:40 and 19:40 or Štíty at 17:25. The other way: the real minutes, every 480 with four times each way, 3 buses instead of 1.</p><p class=\"sub\"><b>276:</b> Typed every 90. The real 13:00 and 14:55 from Hněvkov, the 16:45 from Zábřeh to Pobučí and the 17:09 back are 30 to 35 minutes from a slot. The 18:40 from Zábřeh really goes on from Maletín to Hynčina; no real bus leaves Maletín at 18:59. The other way: the real minutes, every 480 with six times each way, 3 buses instead of 2.</p><p class=\"sub\"><b>277:</b> Typed every 96. The real 14:56 from Zábřeh is 26 minutes from a slot, the 18:15 19, the 14:01 from Kosov 36; no real bus leaves Zábřeh at 12:10 and 16:58 or Hynčina at 17:48 and 19:24. The other way: every 90, 2 buses instead of 1.</p><p class=\"sub\"><b>278:</b> Typed every 120. The real 13:53, 16:18 and 18:08 from Zábřeh and the 13:00 and 15:50 from Drozdov are 27 to 57 minutes from a slot; no real bus leaves NH at 12:45. The other way: NH :03 and Drozdov :34 in even hours, the same 1 bus, nearer to these buses but not to the shift bus (14:45).</p><p class=\"sub\"><b>241:</b> Typed every 120. The real 16:21 from Mohelnice and the 16:56 from Borušov are 14 and 16 minutes from a slot. In the evening the real bus goes by Mírov, back only in even weeks. The other way: the real minutes, every 480 with four times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>243:</b> Typed every 120. The real 12:55, 16:10 and 19:20 from Mohelnice are 18 to 43 minutes from a slot; no real bus leaves Veselí at 19:15. The other way: the real minutes, every 480 with three times each way, the same 1 bus, one trip fewer from Mohelnice than really.</p><p class=\"sub\"><b>245:</b> Typed every 120. The real 13:30 from SIEMENS to Jeřmaň is 55 minutes from a slot, the 16:20 from Loštice about 20, the 12:45 and 15:37 from Vranová, the 14:00 from Jeřmaň and the 16:46 from Vranová Lhota 25 to 31. The other way: the real minutes, every 480 with four times each way, 3 buses instead of 1.</p><p class=\"sub\"><b>247:</b> All eight buses run on to Palonín, really the 14:05 from Moravičany and the 18:50 from Loštice. The other way: turn at Loštice, the same 1 bus; Palonín then has only the buses of 244.</p><p class=\"sub\"><b>248:</b> Typed every 120. The real 16:20 and 19:20 from Loštice and the 16:50 and 19:40 from Radnice are 20 to 36 minutes from a slot. The other way: the real minutes, every 480 with four times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>251:</b> To Moravská Třebová typed every 120. The real 14:46, 16:06 and 18:46 from Mohelnice are 34 to 46 minutes from a slot, the 19:33 back 63. The other way: the real minutes, every 480 with four times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>252:</b> Typed every 90. The real 16:15 from Mohelnice is 15 minutes from a slot and the 16:10 from Zvole 40; no real bus leaves Mohelnice at 13:00 and 19:00 or Zvole at 12:20 and 13:50. From Zvole Hrabová and Police have one bus for two. The other way: the real minutes for these too, 1 bus more.</p><p class=\"sub\"><b>253:</b> Typed every 90. The real 15:30 and 17:10 from Mohelnice and the 15:58 and 17:30 from Mírov are 33 to 36 minutes from a slot; no real bus leaves Mohelnice at 19:05 or Mírov at 12:04 and 19:34. The 13:34 reaches SIEMENS at 13:55, the real one at 13:38. The other way: the real minutes, every 480 with four times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Zábřeh 2:</b> No real bus of line 2 leaves Skalička at 16:21, 18:21 and 19:21; the real 14:31 is typed at 14:21. The other way: the real rounds, every 480, the same 1 bus.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>212 Zábřeh</b> from Šumperk, autobusová stanice: no real bus within 3 minutes of 19:35.</li><li><b>280</b> from Šumperk, autobusová stanice: no real bus within 3 minutes of 14:37.</li><li><b>273 Písařov</b> from Písařov, škola: no real bus within 3 minutes of 19:10.</li><li><b>287</b> from Štíty, závod: no real bus within 3 minutes of 17:40.</li><li><b>244</b> from Litovel, autobusové nádraží: no real bus within 3 minutes of 20:00.</li><li><b>249</b> from Mohelnice, autobusová stanice: no real bus within 3 minutes of 19:20.</li><li><b>250</b> from Bílá Lhota, Hradečná, náves: no real bus within 3 minutes of 18:55.</li><li><b>250 Měrotín</b> from Mohelnice, autobusová stanice: no real bus within 3 minutes of 14:03.</li><li><b>251 Líšnice</b> from Mohelnice, SIEMENS autobusová stanice: no real bus within 3 minutes of 12:55, 15:40, 17:15.</li><li><b>252 Lukavice</b> from Mohelnice, autobusová stanice: no real bus within 3 minutes of 20:00.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Zábřeh, Strejcova</b> (286): One afternoon bus stops here, the 14:05 of 286 from Zábřeh, NH to Chromeč. Town lines 1 and 2 stop at ulice Strejcova every hour.</li><li><b>The weekend trips of 207 (931207) and Šumperk – Leština – Úsov – Klopina (932217):</b> They run at weekends only.</li><li><b>Zábřeh – Jestřebí – Dolní Bušínov (932294):</b> It runs in July and August only.</li><li><b>Mohelnice – Loštice – Bouzov (933240):</b> It runs at weekends from May to September only.</li><li><b>R12:</b> Olomouc 5:57 – Brno and Brno 19:21 – Olomouc.</li><li><b>270 Zábřeh na Moravě – Rudoltice v Čechách / Česká Třebová:</b> on Orlickoústecko.</li><li><b>M1 Nezamyslice – Olomouc – Šumperk – Kouty nad Desnou</b> and <b>M10 Velké Losiny:</b> on Šumpersko · Jesenicko.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "zabrezsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "zabrezsko"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+======== zabrezsko 60 legs read at a midpoint
+[ok] 246: autobusová stanice -> náměstí (core_to Zábřeh, poliklinika)
+      afternoon trips {'path': 4, 'term': 3}; window slots [('15:40', 'term', 'Loštice, náměstí'), ('16:40', 'term', 'Loštice, náměstí')]
+[ok] 246: náměstí -> autobusová stanice (core_to Mohelnice, autobusová stanice)
+      afternoon trips {'term': 4}; window slots [('16:15', 'term', 'Šumperk, autobusová stanice'), ('17:15', 'term', 'Šumperk, autobusová stanice')]
+[beyond] 246 Mohelnice: autobusová stanice -> autobusová stanice (core_to Zábřeh, poliklinika)
+      afternoon trips {'path': 3, 'beyond': 1, 'term': 1}; window slots [('16:10', 'path', 'Zábřeh, železniční stanice'), ('17:10', 'path', 'Lukavice, Vlachov')]
+      ends off the path: {'beyond: Loštice, náměstí': 1}
+[ok] 246 Mohelnice: autobusová stanice -> autobusová stanice (core_to Zábřeh, poliklinika)
+      afternoon trips {'term': 5}; window slots [('15:51', 'term', 'Šumperk, autobusová stanice'), ('16:51', 'empty', '')]
+[ok] 207: autobusová stanice -> železniční stanice (core_to Zábřeh, autobusová stanice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:40', 'empty', ''), ('16:00', 'empty', '')]
+[ok] 207 Postřelmov: autobusová stanice -> železniční stanice (knot Chromeč, náves)
+      afternoon trips {'path': 1}; window slots [('14:15', 'path', 'Chromeč, náves')]
+[ok] 212 Zábřeh: železniční stanice -> autobusová stanice (knot Zábřeh, autobusová stanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('13:46', 'path', 'Zábřeh, autobusová stanice'), ('18:27', 'term', 'Zábřeh, železniční stanice')]
+[beyond] 212 Benkov: náves -> železniční stanice (core_to Brníčko, rozcestí)
+      afternoon trips {'path': 3, 'beyond': 1}; window slots [('13:00', 'path', 'Brníčko, rozcestí')]
+      ends off the path: {'beyond: Zábřeh, Olomoucká': 1}
+[SLOT-BRANCH] 280: autobusová stanice -> železniční stanice (core_to Zábřeh, poliklinika)
+      afternoon trips {'branch': 1, 'term': 1}; window slots [('13:13', 'branch', 'Zábřeh, autobusová stanice'), ('14:37', 'empty', '')]
+      ends off the path: {'branch: Zábřeh, autobusová stanice': 1}
+[ok] 275: autobusová stanice -> autobusová stanice (core_to Úsov, náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:20', 'empty', ''), ('15:50', 'empty', '')]
+[ok] 275: autobusová stanice -> autobusová stanice (core_to Úsov, náměstí)
+      afternoon trips {'term': 2}; window slots [('14:27', 'term', 'Zábřeh, autobusová stanice'), ('15:57', 'empty', '')]
+[ok] 271: autobusová stanice -> ŽD (core_to Leština, obecní úřad)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:10', 'empty', '')]
+[ok] 272 Uničov: střední zastávka -> UNEX (core_to Uničov, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:05', 'term', 'Uničov, UNEX'), ('16:20', 'path', 'Uničov, autobusová stanice')]
+[ok] 272 Uničov: UNEX -> restaurace (knot Uničov, autobusová stanice)
+      afternoon trips {'term': 1}; window slots [('14:55', 'term', 'Uničov, UNEX'), ('18:25', 'path', 'Uničov, autobusová stanice')]
+[ok] 272 Kamenná: restaurace -> ŽD (core_to Troubelice, u kaple)
+      afternoon trips {'path': 1}; window slots [('13:15', 'path', 'Troubelice, u kaple')]
+[ok] 272 Kamenná: ŽD -> restaurace (core_to Troubelice, u Kropáčů)
+      afternoon trips {'path': 1}; window slots [('14:10', 'path', 'Troubelice, u Kropáčů')]
+[ok] 272 Kamenná: restaurace -> restaurace (core_to Troubelice, u kaple)
+      afternoon trips {'path': 1}; window slots [('15:10', 'path', 'Troubelice, u kaple')]
+[ok] 272 Kamenná: restaurace -> restaurace (core_to Troubelice, u kaple)
+      afternoon trips {'path': 1}; window slots [('16:40', 'path', 'Troubelice, u kaple')]
+[beyond] 284 Úsov: náměstí -> ŽD (knot Klopina, restaurace)
+      afternoon trips {'term': 1, 'beyond': 1, 'path': 1}; window slots [('13:20', 'term', 'Úsov, náměstí'), ('16:33', 'path', 'Klopina, restaurace')]
+      ends off the path: {'beyond: Mohelnice, autobusová stanice': 1}
+[beyond] 284 Úsov: ŽD -> náměstí (core_to Klopina, restaurace)
+      afternoon trips {'beyond': 1, 'path': 1}; window slots [('12:25', 'term', 'Úsov, náměstí'), ('16:05', 'path', 'Klopina, restaurace')]
+      ends off the path: {'beyond: Mohelnice, autobusová stanice': 1}
+[ok] 273: železniční stanice -> závod (core_to Štíty, náměstí)
+      afternoon trips {'path': 1}; window slots [('16:17', 'path', 'Štíty, náměstí')]
+[beyond] 273 Písařov: náměstí -> škola (core_to Písařov, točna)
+      afternoon trips {'term': 1, 'beyond': 1}; window slots [('12:30', 'term', 'Písařov, škola'), ('13:30', 'term', 'Písařov, škola'), ('18:50', 'path', 'Písařov, točna')]
+      ends off the path: {'beyond: Zábřeh, železniční stanice': 1}
+[BRANCH] 273 Písařov: škola -> náměstí (knot Písařov, Kocanda)
+      afternoon trips {'term': 1, 'branch': 1}; window slots [('12:50', 'term', 'Písařov, škola'), ('13:50', 'term', 'Písařov, škola'), ('19:10', 'empty', '')]
+      ends off the path: {'branch: Zábřeh, železniční stanice': 1}
+[ok] 283: náměstí -> železniční stanice (core_to Bušín, hřbitov)
+      afternoon trips {'path': 1}; window slots [('14:55', 'path', 'Bušín, hřbitov')]
+[ok] 286: NH -> závod (core_to Zborov)
+      afternoon trips {'path': 1}; window slots [('17:05', 'empty', '')]
+[BRANCH] 286: závod -> NH (core_to Zborov)
+      afternoon trips {'term': 1, 'branch': 1, 'path': 1}; window slots [('16:07', 'empty', '')]
+      ends off the path: {'branch: Chromeč, náves': 1}
+[ok] 274: náměstí -> železniční stanice (core_to Zábřeh, autobusová stanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('15:55', 'empty', '')]
+[ok] 287: železniční stanice -> závod (core_to Štíty, náměstí)
+      afternoon trips {'path': 2}; window slots [('13:02', 'path', 'Štíty, nový závod'), ('16:25', 'path', 'Štíty, náměstí')]
+[BRANCH] 276: Hněvkov, obchod -> točna (core_to Zábřeh, autobusová stanice)
+      afternoon trips {'branch': 1, 'term': 1, 'path': 2}; window slots [('14:00', 'empty', ''), ('15:30', 'path', 'Zábřeh, železniční stanice')]
+      ends off the path: {'branch: Zábřeh, NH': 1}
+[ok] 276: točna -> Hněvkov, obchod (core_to Zábřeh, železniční stanice)
+      afternoon trips {'term': 1}; window slots [('14:29', 'empty', ''), ('15:59', 'term', 'Zábřeh, Hněvkov, obchod')]
+[ok] 277: železniční stanice -> Dlouhá Ves (core_to Hoštejn, škola)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:46', 'empty', ''), ('15:22', 'empty', '')]
+[ok] 278: NH -> Drozdov (knot Zábřeh, železniční stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:45', 'term', 'Zábřeh, NH')]
+[ok] 278: Drozdov -> NH (core_to Zábřeh, autobusová stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:17', 'term', 'Zábřeh, NH')]
+[ok] 241: SIEMENS autobusová stanice -> Svojanov, točna (core_to Maletín, točna)
+      afternoon trips {'term': 1}; window slots [('16:30', 'empty', '')]
+[ok] 241: Svojanov, točna -> SIEMENS autobusová stanice (core_to Maletín, točna)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('17:12', 'empty', '')]
+[beyond] 241 Řepová: Řepová, rozcestí Mírov -> SIEMENS autobusová stanice (core_to Mohelnice, kino)
+      afternoon trips {'term': 2, 'path': 1, 'beyond': 1}; window slots [('13:53', 'path', 'Mohelnice, kino')]
+      ends off the path: {'beyond: Mohelnice, železniční stanice': 1}
+[ok] 243: SIEMENS autobusová stanice -> Veselí, restaurace (knot Mohelnice, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:30', 'empty', '')]
+[ok] 243: Veselí, restaurace -> SIEMENS autobusová stanice (core_to Mohelnice, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('17:15', 'empty', '')]
+[BRANCH] 244: SIEMENS autobusová stanice -> Papcel (core_to Bílá Lhota, Řimice, rozcestí Červená )
+      afternoon trips {'term': 1, 'path': 1, 'branch': 2}; window slots [('12:05', 'path', 'Litovel, autobusové nádraží'), ('13:15', 'term', 'Litovel, Papcel')]
+      ends off the path: {'branch: Bouzov, Podolí, rozcestí náves': 1, 'branch: Bílá Lhota, náměstí': 1}
+[ok] 244: Papcel -> SIEMENS autobusová stanice (core_to Loštice, náměstí)
+      afternoon trips {'path': 3}; window slots [('12:55', 'term', 'Mohelnice, SIEMENS autobusová stanice'), ('14:15', 'path', 'Mohelnice, autobusová stanice')]
+[SLOT-BRANCH] 244: SIEMENS autobusová stanice -> autobusové nádraží (core_to Bílá Lhota, náměstí)
+      afternoon trips {'term': 1, 'branch': 1, 'path': 1}; window slots [('14:25', 'term', 'Litovel, autobusové nádraží'), ('16:08', 'branch', 'Bouzov, Podolí, rozcestí náves')]
+      ends off the path: {'branch: Bouzov, Podolí, rozcestí náves': 1}
+[ok] 244: autobusové nádraží -> SIEMENS autobusová stanice (core_to Loštice, náměstí)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('12:00', 'path', 'Mohelnice, autobusová stanice'), ('15:40', 'path', 'Loštice, náměstí')]
+[ok] 244 Bílá Lhota: náměstí -> SIEMENS autobusová stanice (core_to Loštice, náměstí)
+      afternoon trips {}; window slots [('18:00', 'path', 'Loštice, náměstí')]
+[ok] 245: SIEMENS autobusová stanice -> Vranová (core_to Bouzov, Jeřmaň, náves)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:25', 'empty', '')]
+[ok] 245: Vranová -> SIEMENS autobusová stanice (core_to Bouzov, Jeřmaň, náves)
+      afternoon trips {'path': 1}; window slots [('17:12', 'empty', '')]
+[ok] 247: u kostela -> železniční stanice (knot Loštice, náměstí)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('15:30', 'path', 'Loštice, náměstí'), ('16:30', 'path', 'Loštice, náměstí')]
+[ok] 247: železniční stanice -> u kostela (core_to Loštice, náměstí)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('16:05', 'path', 'Loštice, náměstí'), ('17:05', 'path', 'Loštice, náměstí')]
+[ok] 248: SIEMENS autobusová stanice -> Radnice (core_to Loštice, náměstí)
+      afternoon trips {'term': 1}; window slots [('16:30', 'empty', '')]
+[ok] 248: Radnice -> SIEMENS autobusová stanice (core_to Loštice, náměstí)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('17:10', 'empty', '')]
+[ok] 249: autobusová stanice -> Bohuslavice (core_to Luká, náměstí)
+      afternoon trips {'term': 1}; window slots [('14:20', 'term', 'Bohuslavice'), ('19:20', 'empty', '')]
+[ok] 249: Bohuslavice -> autobusová stanice (core_to Bouzov, náměstí)
+      afternoon trips {'path': 1}; window slots [('12:40', 'term', 'Mohelnice, autobusová stanice'), ('15:50', 'path', 'Bouzov, náměstí')]
+[ok] 249 Bouzov: náměstí -> autobusová stanice (core_to Mohelnice, SIEMENS autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:55', 'path', 'Mohelnice, SIEMENS autobusová stanice')]
+[ok] 250 Měrotín: most -> autobusová stanice (core_to Mohelnice, SIEMENS autobusová stanice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:17', 'path', 'Mohelnice, SIEMENS autobusová stanice')]
+[ok] 251: autobusové nádraží -> železniční stanice (core_to Mohelnice, autobusová stanice)
+      afternoon trips {'term': 2}; window slots [('14:30', 'term', 'Mohelnice, železniční stanice')]
+[ok] 251 Líšnice: SIEMENS autobusová stanice -> autobusová stanice (core_to Líšnice, rozcestí)
+      afternoon trips {'term': 1}; window slots [('12:55', 'empty', ''), ('14:25', 'term', 'Mohelnice, autobusová stanice'), ('15:40', 'empty', ''), ('17:15', 'empty', ''), ('18:10', 'term', 'Mohelnice, autobusová stanice')]
+[ok] 252 Lukavice: náves -> autobusová stanice (core_to Mohelnice, železniční stanice)
+      afternoon trips {'path': 1}; window slots [('14:35', 'path', 'Mohelnice, železniční stanice')]
+[ok] 253: Mírov -> železniční stanice (core_to Mohelnice, kino)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('16:34', 'empty', '')]
+[ok] MHD Zábřeh 1: Skalička, rozcestí -> Skalička, rozcestí (core_to Zábřeh, sídliště Výsluní)
+      afternoon trips {'term': 2}; window slots [('15:51', 'term', 'Zábřeh, Skalička, rozcestí'), ('16:51', 'empty', '')]
+[ok] MHD Zábřeh 2: Skalička, rozcestí -> Skalička, rozcestí (core_to Zábřeh, Krytý bazén)
+      afternoon trips {'path': 2}; window slots [('16:21', 'empty', '')]
+[ok] MHD Zábřeh 2: Skalička, rozcestí -> Skalička, rozcestí (core_to Zábřeh, sídliště Výsluní)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:21', 'empty', '')]

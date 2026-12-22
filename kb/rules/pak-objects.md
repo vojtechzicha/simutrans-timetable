@@ -32,6 +32,8 @@ city and show me clearly which."
   Pardubický kraj, `VZ-StationsIREDO-road`: `Stop-<KHK or PAK>-<kind>-<L, P or BS>`, kinds Sign-Verge, Sign-Paving, Masonry, NamePlate, Glass, Timber, Curved, Arched, Tilted, Leaning, Plastered (here -BS = shelter on the far kerb, only the sign on the near one);
   `Stop-DPMHK-Sign` / `-Shelter` for Hradec, `Stop-Old-Hoop` / `-Old-Arch` for older years. Which kind stands where: `registers/HKK/2026-12-22/stations_regular_bus.md`; railway: `stations_regular_rail.md`.
   **Ordinary railway stations** (every kraj): `VZ-Stations-rail`, `VZ-Stations-Platform-<Ribbed, Console or Low>-<Open or shelter>` and `VZ-Stations-House-<shape>-<colour>`, 53 objects; the two kraje's stops, one by one, are in `stations_regular_rail.md`.
+- Olomoucký kraj (pakset session, 22 Dec 2026): `VZ-IDSOK-bus` (the operators' own paints, coaches too), `VZ-MHDZabreh-bus`, `VZ-MHDHranice-bus`; plain white uses the IREDO objects. Map: `kraj/data/pak_OLK.json`. Stations: `VZ-StationsOLK-rail` / `-road` / `-tram`
+  (Olomouc, Přerov, Hranice na Moravě, Šumperk, Hanušovice, Zábřeh, Prostějov, Mohelnice, Štěpánov, Grygov).
 - ODIS: regional buses `VZ-ODIS-bus` (livery by real paint: 3ČSAD → `3csadbilozelena`, white → `bilazelenykruh`, Transdev
   `transdev`, Z-Group `bila`…); town lines `VZ-MHD<Town>` for the town's own paint (a town-line bus in PID paint uses the PID object; fleet desk, 2 Nov 2026) (Havířov, Karviná, Orlová, Krnov, Nový Jičín, Třinec…).
 - Trolleybuses `VZ-<City>-trolleybus` (waytype road, electric engine — wire is information only). Battery/diesel-generator variants

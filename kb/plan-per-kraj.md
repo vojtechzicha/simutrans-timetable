@@ -169,15 +169,22 @@ its real frequency, coaches added, real vehicles (619 of the 662 regional buses 
 | Znojemsko | 39 | 70 | 110 buses, 2 coaches; 2 train cards | – | reviewed |
 
 ### Olomoucký: 6 sheets
+Published 22 Dec 2026, whole kraj in one go: designer, independent review and confirmation per page and for the trains, then two fresh readers over all six pages, one for the texts, one for values, buses and trains.
+350 of the 403 buses on the five regional pages were recorded on their own line; none is on two lines, other kraje included (`registers/OLK/roster.py`). The two old Olomouc sheets left the site.
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| Olomouc (city) | 24 | – | 0 | 24 | 0 | designed |
-| Olomoucko | 57 | 2 | 7 | 0 | – | new |
-| Prostějovsko | 52 | 1 | 1 | 0 | – | new |
-| Přerovsko | 59 | 1 | 2 | 1 | 0 | new |
-| Šumpersko · Jesenicko | 44 | 4 | 7 | 0 | – | new |
-| Zábřežsko · Mohelnicko | 31 | 0 | 1 | 0 | – | new |
+| Sheet | Cards | Simutrans lines | Vehicles | Built | State |
+|---|---:|---:|---|---|---|
+| Olomouc (city) | 25 | 26 | 26 trams, 51 buses | 0 | published |
+| Olomoucko | 64 | 81 | 100 buses, 8 of them coaches; 10 train cards | parts of M2 and M41 | published |
+| Prostějovsko | 52 | 67 | 87 buses, 2 of them coaches; 2 train cards | – | published |
+| Přerovsko | 56 | 74 | 84 buses, 3 of them coaches; 4 train cards | R8 reads its card from Trains: long distance | published |
+| Šumpersko · Jesenicko | 46 | 58 | 74 buses, 8 of them coaches; 6 train cards | – | published |
+| Zábřežsko · Mohelnicko | 36 | 49 | 58 buses; 3 train cards | part of R12 Jeseník | published |
+
+- The save has about 100 old bus lines of this kraj, none with a timetable: each page lists its own under "In the game", to delete when the new cards are built.
+- M2 is two lines, split at Přerov (M2 on Olomoucko, M2 Vyškov on Přerovsko). M5 runs two rounds every 120, the plain form.
+- 721308 is on Olomoucko as 308 Zlín (the rest of 308 is on Brno: buses), 940831 too. 000015 and 000277 (Ukraine coaches that sell Czech seats) are left out: no coach is recorded on them.
+- MHD Hranice: the licences end on 31 December 2026 and no newer timetable was out on 22 December.
 
 ### Zlínský: 5 sheets
 Published 22 Dec 2026, whole kraj in one go: designer, independent review and confirmation per page and for the trains, a kraj-wide check (`audit/kraj_check.py`, `village_check.py`, `spacing_check.py`, `double_check.py`) and one fresh reader over

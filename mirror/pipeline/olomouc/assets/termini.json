@@ -1,5 +1,5 @@
 {
- "_doc": "Terminus kind for the loop -1 min rule (from the Olomouc Tram Termini sheet).",
+ "_doc": "Terminus kind for the loop -1 min rule (from the Olomouc Tram Termini sheet). The game decides (kb/rules/fork-schedule.md): a T stop keeps the real minute, \"tstop\" (read in the save of 22 Dec 2026).",
  "termini": {
   "Fibichova": {
    "kind": "loop",
@@ -14,12 +14,12 @@
    "description": "two-track loop"
   },
   "Pavlovičky": {
-   "kind": "loop",
-   "description": "block loop with a passing track"
+   "kind": "tstop",
+   "description": "block loop with a passing track; one T stop in the game"
   },
   "U Kapličky": {
-   "kind": "stub",
-   "description": "temporary stub with crossover; bidirectional trams only"
+   "kind": "tstop",
+   "description": "temporary stub with crossover; bidirectional trams only; T stop in the game"
   },
   "Náměstí Hrdinů": {
    "kind": "other",

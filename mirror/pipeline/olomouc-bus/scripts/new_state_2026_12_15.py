@@ -75,4 +75,56 @@ def walk(v):
     if isinstance(v,dict): return {k:walk(x) for k,x in v.items()}
     return v
 s['texts']=walk(s['texts'])
+# ---- 22 Dec 2026: read again against the January 2027 timetable (the same trips) and the real buses' courses (the number in the feed's trip ids).
+# 11, 20, 25 and 42 ran less often than the real lines; line 61 (ARRIVA, licence 895061) is new in the CIS JR export of 22 Dec.
+by={x['id']:x for x in s['simutrans_lines']}
+r11,z11,l11=by['11R'],by['11Z'],by['11L']
+r11.update(id='11R+Z',name='11 Hlavní nádraží – Radíkov / Svatý Kopeček, ZOO',rate=1,need=[3,120],chip='one circuit',entries=r11['entries']+z11['entries'],
+    text='The Radíkov and ZOO trips of 11 as one line: a bus runs to Radíkov and back, then to the ZOO and back. As two lines they would need 4 buses. Together with 11L a bus leaves Hlavní nádraží every 10 min, as in the timetable between 14:10 and 16:20. The way back from the ZOO goes through Droždín, dol. konec: only three trips a day stop there in the afternoon (from Lošov at 12:57, 13:45 and 14:05), and no other line does.')
+l11.update(rate=3,need=[3,60],chip='own line',text='The Lošov end of 11. In reality the buses of 11 change between the three ends; in the game Lošov is a line of its own.')
+s['simutrans_lines']=[x for x in s['simutrans_lines'] if x['id']!='11Z']
+for x in s['simutrans_lines']: x.setdefault('need',{'13':[2,60],'14':[3,90],'15':[2,60],'16':[5,150],'17':[3,90],'18':[1,60],'20':[5,100],'21':[3,90],'22':[3,90],'25':[3,90],'26':[1,60],'27':[1,45],'28':[1,60]}.get(x['id']))
+by['20'].update(rate=3,chip='every 20',text='From Chomoutov exactly the real minutes, 14:20 to 16:40. From Na Vlčinci within 3 min until 15:55; the real buses leave there every 17 to 23 min, and less often after 16:00. Three real trips end at Tržnice (15:20, 16:00 and 16:20); here every bus runs the whole way.')
+by['25'].update(need=[3,90],rate=2,chip='simplified',text='The real 25 has many ends: Nový Dvůr, Kaufland, sklad, Hamerská and Holice. On the common road between Hlavní nádraží and Hamerská that makes a bus about every 30 min, so here every bus runs Kaufland – Nový Dvůr every 30 min. The end is Kaufland, two stops before Hlavní nádraží; no other line stops there. Some real trips go by U Mlýna and Holice (named under the stop list; also the 14:30 from Hlavní nádraží); both stops are on 12+19.')
+by['42'].update(need=[1,18],text='The hospital shuttle, one bus round Fakultní nemocnice until 15:44. The real bus makes ten rounds between 12:45 and 15:44, most of them 11 to 16 min apart; here it leaves every 18 min. Four stops are only on this line.')
+by['12+19']['text']='12 and 19 are one line in the game, as the real buses run them: a bus comes to Holice as 12 and leaves as 19, comes to Průmyslová as 19 and leaves as 12. Every stop of both lines is on it, at the real minutes, with 9 buses, the real number. As two lines, 12 turning at Holice and 19 at Průmyslová, they would need 9 too.'
+by['14']['text']='Many afternoon trips of 14 run only part of the way: Ahold to Hlavní nádraží, Hlavní nádraží to Panelárna. Some turn at Čistička, one stop before Ahold: Panelárna 14:01 and Civilní obrana 15:40 end there, the 14:50 to Civilní obrana and the 16:19 to Hlavní nádraží start there. Here every bus runs the whole way, as many an hour as the real ones have together. Until 14:35 the real Panelárna end is busier, with a bus every 14 to 25 min.'
+by['15']['text']='Early in the afternoon a few trips run on to Černovír (from Bukovany at 13:21 and 14:24, back at 13:30, 14:10 and 15:05). They are over before the peak; all their stops are on 20, 21 and 22.'
+by['16']['text']='The timetable cuts 16 in two at Nové Sady, but the same buses run on at once. One line does both halves; Nové Sady comes twice and keeps the real minute.'
+by['21']['text']='Until 16:12 every trip runs the whole way, every 30 min. Later some turn at Tabulový vrch or go to the garage; here all of them run the whole way.'
+by['27']['text']='From Tržnice to Globus and straight back, every 45 min with one bus. Only Tržnice has a time.'
+by['28']['text']='On the way back 28 ends at Tržnice, plocha, next to Tržnice: everyone gets off there and the bus moves over. Every hour, one bus.'
+by['31']['text']='One bus runs to Sigma and to Týneček in turn, as the real one does (14:34 Sigma, 14:56 Týneček). Only the two departures from Hlavní nádraží have a time; the bus turns straight back at Sigma and Týneček.'
+by['26']['note']='Hlavní nádraží 14:55 and 15:55 are real; the next real bus leaves at 17:00, 5 min after its slot.'
+s['simutrans_lines'].append(dict(id='61',records='61',name='61 Tržnice, plocha – Velký Týnec, Olympia',rate=0.5,need=[1,120],chip='ARRIVA',entries=[['61','Tržnice, plocha','Velký Týnec, Vsisko, Olympia'],['61','Velký Týnec, Vsisko, Olympia','Tržnice, plocha']],
+    text='The bus of ARRIVA autobusy to the Olympia shopping centre, every 2 hours with one bus; IDSOK tickets are not valid on it. In the city it only takes people on on the way out and only lets them off on the way back.'))
+s['lines'].append('61')
+s['jdf_lines']={'61':dict(licence='895061',export='2026-12-22',zip='JDF_bus.zip',names={'Olomouc,Tržnice plocha':'Tržnice, plocha','Olomouc,Kosmonautů':'Kosmonautů','Olomouc,aut.nádr.podchod':'Aut.nádraží podchod','Olomouc,U Mlýna':'U Mlýna','Olomouc,Holice':'Holice'})}
+# buses that are not DPMO's (coordinator, 22 Dec 2026): ARRIVA Olomouc has one bus in the centre's own paint (CVR Olympia, lososova; built 2013, in service); no record of it on the line; its object is in the pak (VZ-IDSOK-bus)
+s['late_records']='registers/OLK/2026-12-22/dpmo_records.tsv'      # 23 Nov - 21 Dec 2026, workdays only; the vehicle day stays 29 Sep
+s['fixed_buses']={'61':[dict(car='9T2 8711',type='SOR CN 12',m=12,operator='ARRIVA autobusy',object='VZ-IDSOK-SOR_CN_12-olympia-SOR_CN_12',len=8,note="Designed, not recorded: the centre's own bus, in the centre's own pink paint (2013, in service).")]}
+s['alias'].pop('25',None)
+s['alias'].pop('14',None)      # it read the trips from Čistička as departures of Ahold (review, 22 Dec 2026)
+by['14'].update(rate=2,entries=[['14','Panelárna','Ahold',{'merge':[['14','Panelárna','Čistička']]}],['14','Ahold','Panelárna',{'merge':[['14','Ahold','Hlavní nádraží']]}]])
+for k in ('25|Kaufland','25|Nový Dvůr','20|'+CG,'20|Chomoutov, škola','42|Nová Ulice'): ov.pop(k)
+def F(I,R,first,last,why,show=''): return dict(I=I,R=R,first=first,last=last,_why=why,**({'show':show} if show else {}))
+ov['14|Ahold']=F(30,[17],1007,1038,'16:47 and 17:18; 2 min after the buses come in, the real turn','real 14:00–18:00: 14:15, 15:22, 15:52, 16:47, 17:18, 17:58; from Čistička 14:50 and 16:19')
+ov['11R+Z|Hlavní nádraží|Radíkov']=F(40,[20],900,940,'15:00 and 15:40')
+ov['11R+Z|Radíkov']=F(40,[10],930,970,'15:30 and 16:10')
+ov['11R+Z|Hlavní nádraží|Svatý Kopeček, ZOO']=F(40,[0],920,960,'15:20 and 16:00')
+ov['11R+Z|Svatý Kopeček, ZOO']=F(40,[33],953,993,'15:53 and 16:33','real 14:00–18:00, trips that start here: 14:23, 15:23, 15:53, 16:33, 16:53, 17:38')
+ov['11L|Hlavní nádraží']=F(20,[10],910,970,'15:10, 15:30, 15:50, 16:10, 16:50')
+ov['11L|Lošov, Svolinského']=F(20,[17],937,997,'15:37, 15:57, 16:17, 16:37, 17:17')
+ov['20|'+CG]=F(20,[13],855,955,'14:15 to 15:55 every 17 to 23 min, each within 3 min of a slot')
+ov['20|Chomoutov, škola']=F(20,[0],860,1000,'every 20 from 14:20 to 16:40')
+ov['25|Kaufland']=F(30,[22],982,982,'16:22, 14:25, 15:20 and 15:55 within 3 min','real buses from Hlavní nádraží towards Hamerská, 4 min after the slot: 14:30, 15:24, 15:30, 15:59, 16:26, 17:15, 17:36, 17:53')
+ov['25|Nový Dvůr']=F(30,[22],950,1010,'14:51, 15:50 and 16:50, 2 min later for the turn','real 14:51, 15:50 and 16:50; more buses join at Kaufland, sklad (14:15, 16:16), Hamerská (15:40) and Holice (17:35)')
+ov['42|Nová Ulice']=F(18,[9],874,944,'14:34, 15:09 and 15:44 within 1 min; ten rounds 12:45-15:44')
+ov['61|Tržnice, plocha']=F(120,[50],890,1010,'14:50 and 16:50')
+ov['61|Velký Týnec, Vsisko, Olympia']=F(120,[75],915,1035,'15:15 and 17:15')
+s['turn']=[x for x in s['turn']]+['11R+Z|'+z for z in ('Hlavní nádraží','Radíkov','Svatý Kopeček, ZOO')]
+s['not_peak'].update({'10':'last departures 15:07, 15:20 and 15:55','24':'last departure 15:20','29':'morning only'})
+s['texts'].update(schedule='Type these at the stop entries named for each Simutrans line. Where the bus turns, each value is 1 min early, with the real minute under it; through stops keep the real minute. Offsets count from 01:00. Leave up to stays automatic.',
+    lede='Olomouc city buses (DPMO, one garage) and ARRIVA line 61 in the afternoon peak. Timetable of Tue 15 Dec 2026, the same in January 2027; buses logged on Tue 29 Sep 2026, and other real buses of the line where none were logged.',
+    depot='DPMO keeps every bus at one garage, Dolní Hejčínská. Line 61 is not DPMO: its ARRIVA bus is not counted here.')
 json.dump(s,open('states/2026-12-15.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)

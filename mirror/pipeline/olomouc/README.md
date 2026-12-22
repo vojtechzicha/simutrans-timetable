@@ -26,6 +26,16 @@ before choosing the vehicle day.
 
 As in `../praha/README.md`: 01_fetch → 02_parse → 03_timetable → 04_courses → 05_render (run.py runs 02–05).
 
+## State 2026-12-15, read again on 22 Dec 2026
+
+- **Timetable:** no tram departure differs between Tue 15 Dec 2026, Tue 12 Jan 2027 and the CIS JR export of 22 Dec.
+- **3 + 5 are two Simutrans lines** (3 every 15, 4 trams; 5 every 30, 2 trams), one card. The circuit of 11 Dec (3 and 5 in turn) needs the same 6 trams; a line where everyone gets off at the change is
+  joined only where it saves a vehicle, and the game has them apart (kb/rules/bus-sheets.md, 18 Dec 2026). The real trams: courses 3/1, 2, 3 and 6 run 3 and 5 in turn, 3/4 and 3/5 stay on 3. Courses 2 and 6 are put on 5, as the game's types there.
+- **Pavlovičky keeps the real minute** (3, it was 2): one T stop in the save of 22 Dec. U Kapličky is a T stop too. `assets/termini.json` kind `tstop`.
+- **In the game** (page section, `../kraj/olomouc_spec.py`): the seven lines have the cards' stops and intervals; eleven loop entries are 1 min late, the trams differ. Rerun it after a new save (registers/OLK/<day>) or new vehicles.
+- **Later sets** (state `replaced_sets`, records of 23 Nov - 21 Dec 2026 in `../registers/OLK/2026-12-22/dpmo_records.tsv`): car 156 is withdrawn since 18 Sep, so 7/1 is 162 + 163 (on 7 on Thu 26 Nov). No pair recorded on 7 on
+  a workday was free: 232 + 234 has cars of 2/3 and 4/1, 236 + 234 is 4/1, 147 + 148 is 7/3, 163 was in 1/2. 1/2 (178 + 163) is now 205 (01 Trio), free and on 1 on 10, 14 and 21 Dec. 153 and 178 are left over. The rest is the vehicle day, 18 Sep.
+
 ## Manual decisions (state 2026-09-27)
 
 - **Day:** Fri 25 Sep has only 7 sets recorded, so the vehicles are from Fri 18 Sep (26 sets, every line, matching the timetable need). One real day, not a mix of days: cars rotate between courses (147 + 148 ran 7/3 on the 18th, 1/2 on the 25th). The 25 Sep sets are shown as a cross-check (`cross_check`).

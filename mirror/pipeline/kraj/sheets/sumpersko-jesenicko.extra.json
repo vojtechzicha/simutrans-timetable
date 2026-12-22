@@ -1,0 +1,28 @@
+{
+ "vehicles": "vehicles recorded up to 22 Dec 2026",
+ "simplified": {
+  "intro": "{n} entries. Most are lines simplified to a plain interval: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost. The distances are to the next slot on the same road."
+ },
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 22 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-lm1\"><b>M1:</b> In your save: Os301 [M1] Nezamyslice - Kouty n/D (4 trains). Type it together with M10 Velké Losiny (your Sp290/1), with the game paused: until then its train stands on Šumperk 2z. R12 and R12 Jeseník (Zábřežsko · Mohelnicko) come after. To type: entry 25, Šumperk (towards Kouty nad Desnou): offset 28 → 26; entry 36, Loučná nad Desnou (towards Kouty nad Desnou): set every 60, offset 57; entry 38, Kouty nad Desnou (towards Nezamyslice): offset 40 → 48; entry 40, Loučná nad Desnou (towards Nezamyslice): set every 60, offset 57; entry 51, Šumperk (towards Nezamyslice): offset 8 → 28; entry 52, Bludov (towards Nezamyslice): set every 60, offset 37; entry 62, Olomouc hl. n. (towards Nezamyslice): track 5 → 3 at 5170,2803; entry 70, Prostějov hl. n. (towards Nezamyslice): track 4 → 5; trains 4 → 6: two new 640.2.</li><li id=\"chg-t-lm10v\"><b>M10 Velké Losiny:</b> In your save: Sp290/1 [M10] Olomouc hl.n. - Velké Losiny (1 train). Type it together with M1 (your Os301), with the game paused. To type (in this order, from the last entry to the first, so that the numbers stay right): after entry 24 (Zábřeh na Moravě) add: Olomouc hl. n. (track 6, All off) – Olomouc - odstavy sever (track 3, All off, every 480, offset 380, Leave up to 30); after entry 23 (Postřelmov) add: Zábřeh na Moravě zastávka (track 1); remove entry 22 (Bludov); entry 21, Šumperk (towards Olomouc hl. n.): every 120, offset 51 → every 480, offset 290; entry 17, Petrov nad Desnou (towards Olomouc hl. n.): track 2 → 1; entry 13, Velké Losiny (towards Olomouc hl. n.): every 120, offset 0 → every 480, offset 269, minimum load 100 → 0; entry 9, Petrov nad Desnou (towards Velké Losiny): set every 480, offset 437; entry 5, Šumperk (towards Velké Losiny): every 120, offset 65 → every 480, offset 425; remove entries 3–4 (Postřelmov, Bludov); entry 2, Zábřeh na Moravě (towards Velké Losiny): track 4 → 3; entry 1, Olomouc hl. n. (towards Velké Losiny): every 120, offset 28 → every 480, offset 388; Leave up to 30 min on every timed entry (now automatic at Olomouc hl. n., Šumperk, Petrov nad Desnou; 29 at Velké Losiny).</li></ul><p class=\"sub\"><b>Trains to delete or leave:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Os291/2 [M14] Petrov n/D - Sobotín has no trains, and in reality it runs only at weekends: it can stay empty.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">Olomouc – Blatec is closed from 11 August to 30 November: buses for M1. Hanušovice – Dolní Lipka is closed from 4 to 24 October: the trains to Lichkov (Orlickoústecko). The cards show the regular timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Station objects",
+   "html": "<h2 id=\"stations\">Station objects</h2><p class=\"sub\">Drawn after the real stations; every name starts with VZ-StationsOLK-. Buildings turn towards the stop beside them. </p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Šumperk:</b> building in a row: Building-Sumperk-Wing, -Hall, -Wing</li><li><b>Šumperk, bus station:</b> Bus-Sumperk-L (kerb north or west of the road), Bus-Sumperk-P (the near kerb)</li><li><b>Hanušovice:</b> building in a row: Building-Hanusovice-Wing, -Hall, -Wing</li></ul>"
+  }
+ ],
+ "okres_skip": [],
+ "okres_home": {
+  "940831": "olomoucko"
+ }
+}

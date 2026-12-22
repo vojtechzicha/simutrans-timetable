@@ -1,0 +1,101 @@
+# Simplify check, zabrezsko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 9)
+2. SWITCH: 3 Simutrans lines change number; each must be a through join
+   284 284 Úsov: 271 / 284
+   289 289 + 275: 275 / 289
+   241 241 Řepová: 241 / 253
+
+3-4. TRIPS and RATE of the public lines that changed (29): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   207      real  12 |   8 →   6 |  10 |   8 →  10 |   8 →  14
+   212      real  15 |   8 →  13 |  13 |   7 →  12 |   8 →  14
+   241      real   9 |   4 →   4 |   7 |   4 →   7 |   4 →   9
+   243      real   7 |   6 →   3 |   3 |   5 →   3 |   6 →   8
+   244      real  10 |   8 →   9 |  10 |   8 →   9 |   8 →  10
+   245      real   8 |   4 →   1 |   2 |   4 →   2 |   4 →   8
+   246      real  36 |  24 →  27 |  32 |  25 →  30 |  32 →  36
+   247      real  17 |  15 →   8 |  15 |  14 →  15 |  16 →  16
+   248      real   8 |   4 →   2 |   4 |   4 →   4 |   4 →   8
+   249      real   7 |   3 →   7 |   7 |   3 →   7 |   3 →   8
+   250      real   9 |   6 →   9 |   9 |   6 →   9 |   6 →  10
+   251      real  14 |   7 →   9 |  10 |   7 →  10 |   7 →  13
+   252      real  11 |   4 →   4 |   8 |   4 →   8 |   4 →  15
+   253      real  11 |   8 →   2 |   3 |   8 →   3 |   8 →  12
+   271      real   6 |   2 →   4 |   4 |   2 →   3 |   2 →  12
+   272      real  13 |  11 →  12 |  12 |  12 →  12 |  12 →  10   THIN
+   273      real   8 |   4 →   7 |   8 |   4 →   7 |   4 →   8
+   274      real   9 |   6 →   3 |   3 |   6 →   2 |   6 →  11
+   275      real  10 |   7 →   2 |   4 |   7 →   4 |   7 →  11
+   276      real  14 |  11 →   4 |   6 |   9 →   5 |  11 →  10   THIN
+   277      real   9 |   2 →   1 |   5 |   2 →   5 |   2 →  10
+   278      real   8 |   8 →   2 |   2 |   7 →   2 |   8 →   8
+   279      real   2 |   1 →   2 |   2 |   1 →   2 |   2 →   2
+   280      real   4 |   4 →   3 |   3 |   3 →   2 |   4 →   4
+   283      real   5 |   5 →   4 |   4 |   5 →   4 |   5 →   4   THIN
+   284      real   5 |   2 →   5 |   5 |   2 →   5 |   2 →   6
+   286      real  11 |   5 →   2 |   2 |   4 →   2 |   5 →   8
+   287      real   3 |   2 →   3 |   3 |   1 →   3 |   2 →   4
+   289      real   9 |   3 →   5 |   5 |   3 →   5 |   3 →   5
+
+LOST trips (had a slot, now none within 10 min or cut short): 47
+   207/20 Zábřeh, železniční stanice 13:58 → Šumperk, autobusová stanice 14:40: nearest slot 20 min off
+   241/17 Mohelnice, autobusová stanice 16:21 → Borušov, Svojanov, točna 16:56: nearest slot 14 min off
+   241/18 Borušov, Svojanov, točna 16:56 → Mohelnice, SIEMENS autobusová stanice 17:35: nearest slot 16 min off
+   243/11 Mohelnice, autobusová stanice 16:10 → Pavlov, Veselí, restaurace 16:29: nearest slot 24 min off
+   243/14 Pavlov, Veselí, restaurace 17:00 → Mohelnice, autobusová stanice 17:20: nearest slot 15 min off
+   243/13 Mohelnice, autobusová stanice 19:20 → Pavlov, Veselí, restaurace 19:38: nearest slot 46 min off
+   244/15 Loštice, náměstí 16:20 → Bouzov, Podolí, rozcestí náves 16:39: its slot stops short of the last stop
+   245/10 Vranová Lhota, Vranová 15:37 → Loštice, náměstí 16:05: nearest slot 25 min off
+   245/9 Loštice, náměstí 16:20 → Vranová Lhota, obecní úřad 16:45: nearest slot 15 min off
+   245/12 Vranová Lhota, obecní úřad 16:46 → Loštice, náměstí 17:11: nearest slot 29 min off
+   248/11 Loštice, náměstí 16:20 → Pavlov, Radnice 16:35: nearest slot 22 min off
+   248/14 Pavlov, Radnice 16:50 → Loštice, náměstí 17:05: nearest slot 20 min off
+   251/23 Mohelnice, železniční stanice 14:46 → Moravská Třebová, autobusové nádraží 15:32: nearest slot 24 min off
+   252/18 Zvole 16:10 → Mohelnice, autobusová stanice 16:45: nearest slot 40 min off
+   253/7 Mohelnice, autobusová stanice 13:00 → Mírov 13:17: nearest slot 11 min off
+   253/8 Mírov 13:20 → Mohelnice, SIEMENS autobusová stanice 13:38: nearest slot 14 min off
+   253/11 Mohelnice, železniční stanice 15:30 → Mírov 15:55: nearest slot 35 min off
+   253/14 Mírov 15:58 → Mohelnice, autobusová stanice 16:15: nearest slot 36 min off
+   253/13 Mohelnice, autobusová stanice 17:10 → Mírov 17:29: nearest slot 31 min off
+   253/16 Mírov 17:30 → Mohelnice, SIEMENS autobusová stanice 17:48: nearest slot 34 min off
+   271/12 Kamenná, ŽD 16:05 → Zábřeh, autobusová stanice 16:50: its slot stops short of the last stop
+   274/9 Zábřeh, NH 14:36 → Štíty, náměstí 15:23: nearest slot 30 min off
+   274/11 Zábřeh, železniční stanice 15:22 → Štíty, náměstí 16:05: nearest slot 12 min off
+   274/12 Štíty, náměstí 15:25 → Zábřeh, autobusová stanice 15:58: nearest slot 30 min off
+   274/14 Štíty, náměstí 16:20 → Zábřeh, železniční stanice 17:02: nearest slot 25 min off
+   274/13 Zábřeh, železniční stanice 17:47 → Štíty, náměstí 18:30: nearest slot 23 min off
+   275/13 Zábřeh, autobusová stanice 14:45 → Mohelnice, autobusová stanice 15:54: nearest slot 25 min off
+   275/18 Mohelnice, autobusová stanice 16:10 → Zábřeh, autobusová stanice 17:05: nearest slot 13 min off
+   275/20 Mohelnice, autobusová stanice 18:15 → Zábřeh, autobusová stanice 19:13: nearest slot 42 min off
+   276/17 Zábřeh, Hněvkov, obchod 13:00 → Zábřeh, NH 13:28: nearest slot 30 min off
+   276/16 Zábřeh, NH 14:03 → Zábřeh, Hněvkov, obchod 14:33: nearest slot 38 min off
+   276/19 Zábřeh, autobusová stanice 14:05 → Jestřebí, Pobučí, kulturní dům 14:30: nearest slot 12 min off
+   276/21 Zábřeh, Hněvkov, obchod 14:55 → Maletín, točna 15:54: nearest slot 35 min off
+   276/27 Zábřeh, autobusová stanice 16:45 → Jestřebí, Pobučí, kulturní dům 17:08: nearest slot 32 min off
+   276/22 Jestřebí, Pobučí, kulturní dům 17:09 → Zábřeh, autobusová stanice 17:30: nearest slot 34 min off
+   276/24 Zábřeh, NH 18:11 → Zábřeh, Hněvkov, obchod 18:40: nearest slot 16 min off
+   278/6 Drozdov 13:00 → Zábřeh, autobusová stanice 13:15: nearest slot 43 min off
+   278/7 Zábřeh, železniční stanice 13:53 → Drozdov 14:15: nearest slot 54 min off
+   278/10 Drozdov 15:50 → Zábřeh, železniční stanice 16:09: nearest slot 27 min off
+   278/11 Zábřeh, železniční stanice 16:18 → Drozdov 16:42: nearest slot 29 min off
+   278/13 Zábřeh, železniční stanice 18:08 → Drozdov 18:30: nearest slot 39 min off
+   278/12 Drozdov 18:30 → Zábřeh, autobusová stanice 18:44: nearest slot 13 min off
+   280/7 Šumperk, autobusová stanice 14:20 → Zábřeh, železniční stanice 14:52: nearest slot 17 min off
+   283/7 Bušín, hřbitov 15:46 → Jakubovice, kostel 15:51: nearest slot 164 min off
+   286/17 Zábřeh, NH 14:05 → Chromeč, náves 14:30: nearest slot 60 min off
+   286/22 Štíty, náměstí 16:55 → Zábřeh, železniční stanice 17:37: nearest slot 46 min off
+   286/25 Zábřeh, železniční stanice 18:34 → Štíty, náměstí 19:23: nearest slot 34 min off
+
+5. STOPS no longer served by any line: 7
+   Bouzov, Podolí, rozcestí náves
+   Bouzov, Podolí, v Boří
+   Bušín, č.127
+   Bílá Lhota, Hrabí, střed
+   Mladeč, Sobáčov, restauraceSTOP
+   Písařov, Bukovice, č.4
+   Zábřeh, Strejcova
+
+6. BUSES 49 → 58; Simutrans lines 39 → 49, unchanged 3
+   gone: 286 + 207 (1), 272 Troubelice (1), 276 Pobučí (1), 244 Papcel (1)
+   new: 246 Mohelnice (3), 207 Postřelmov (1), 212 Benkov (1), 271 Úsov (1), 272 Kamenná (1), 284 Úsov (1), 273 Písařov (1), 241 Řepová (1), 244 Bílá Lhota (1), 249 Bouzov (1), 250 Měrotín (1), 252 Lukavice (1), MHD Zábřeh 1 (1), MHD Zábřeh 2 (1)
+   changed: 246 (3 → 3), 246 Zábřeh (2 → 1), 207 (2 → 2), 212 (1 → 1), 212 Zábřeh (1 → 1), 280 (2 → 1), 279 (1 → 1), 275 (2 → 2), 271 (1 → 1), 272 Uničov (1 → 1), 284 (1 → 1), 273 (1 → 1), 283 (1 → 1), 286 (1 → 1), 274 (2 → 1), 287 (1 → 1), 276 (1 → 2), 277 (1 → 1), 278 (2 → 1), 289 (1 → 1), 241 (1 → 1), 243 (1 → 1), 244 (1 → 2), 245 (1 → 1), 247 (1 → 1), 248 (1 → 1), 249 (1 → 1), 250 (1 → 1), 251 (2 → 1), 251 Líšnice (1 → 1), 252 (1 → 1), 253 (1 → 1)

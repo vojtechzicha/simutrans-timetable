@@ -1,0 +1,253 @@
+# Simplify check, olomoucko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 20)
+2. SWITCH: 5 Simutrans lines change number; each must be a through join
+   310 310: 308 / 310
+   335 335 Dětřichov: 310 / 335
+   343 343 Bukovany: 343 / 347
+   348 348: 342 / 348
+   364 364 + 346: 346 / 364
+
+3-4. TRIPS and RATE of the public lines that changed (52): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   302      real  29 |  19 →  13 |  22 |  20 →  17 |  21 →  35
+   303      real  12 |   8 →   2 |   6 |   8 →   6 |   9 →  12
+   304      real  11 |   4 →   2 |   5 |   4 →   5 |   5 →  12
+   305      real   3 |   2 →   3 |   3 |   3 →   3 |   4 →   4
+   306      real   5 |   5 →   5 |   5 |   5 →   5 |   5 →   6
+   307      real  12 |  10 →  11 |  12 |  10 →  11 |  11 →  12
+   308      real   7 |   7 →   5 |   6 |   7 →   6 |   8 →   5   THIN
+   309      real   4 |   2 →   4 |   4 |   2 →   4 |   4 →   4
+   310      real   7 |   2 →   7 |   7 |   2 →   7 |   2 →   5
+   312      real   5 |   5 →   4 |   4 |   5 →   4 |   5 →   4   THIN
+   313      real   9 |   8 →   4 |   4 |   8 →   4 |   8 →  10
+   321      real  13 |   9 →   4 |   6 |   8 →   6 |  10 →  16
+   323      real  13 |   7 →   6 |   6 |   6 →   6 |   6 →  14
+   325      real  12 |  10 →   2 |   3 |  10 →   3 |  10 →  12
+   326      real  17 |  10 →   7 |  12 |  10 →  10 |  11 →  16
+   327      real   2 |   2 →   2 |   2 |   2 →   2 |   2 →   2
+   328      real   6 |   5 →   4 |   6 |   5 →   6 |   6 →   6
+   329      real   9 |   6 →   0 |   3 |   6 →   2 |   7 →   8
+   330      real   4 |   4 →   4 |   4 |   4 →   4 |   5 →   4
+   331      real  17 |   4 →   2 |   4 |   6 →   4 |   4 →   8
+   332      real   8 |   8 →   6 |   6 |   8 →   6 |   8 →   8
+   332001   real   3 |   2 →   2 |   2 |   2 →   2 |   4 →   6
+   333      real  12 |   8 →   7 |   9 |   9 →   9 |  12 →   8   THIN
+   334      real  18 |  16 →   9 |  11 |  17 →  10 |  19 →  12   THIN
+   335      real  19 |  14 →   6 |  12 |  14 →  11 |  16 →  26
+   336      real  10 |   5 →   2 |   5 |   5 →   3 |  10 →  12
+   340      real  19 |  16 →   3 |  10 |  16 →  10 |  16 →  24
+   341      real  12 |   5 →   5 |   7 |   5 →   7 |   7 →  16
+   342      real   4 |   2 →   4 |   4 |   2 →   4 |   2 →   4
+   343      real  21 |  12 →  10 |  14 |  14 →  13 |  16 →  17
+   344      real  10 |   9 →   2 |   3 |   9 →   3 |   8 →   8
+   345      real  16 |  10 →   3 |   8 |  10 →   7 |  11 →  16
+   346      real  19 |  13 →   5 |  10 |  14 →   5 |  14 →  12   THIN
+   347      real  18 |  10 →   5 |   7 |  10 →   7 |  10 →  18
+   348      real   6 |   5 →   5 |   5 |   5 →   5 |   7 →   5   THIN
+   349      real   3 |   3 →   0 |   0 |   3 →   0 |   4 →   0   THIN
+   350      real   5 |   5 →   4 |   4 |   5 →   4 |   7 →   8
+   351      real   8 |   6 →   2 |   3 |   6 →   3 |   7 →   8
+   364      real  34 |  26 →  10 |  22 |  26 →  15 |  24 →  32
+   370      real  28 |  24 →  12 |  20 |  24 →  19 |  26 →  28
+   371      real   9 |   4 →   2 |   4 |   5 →   4 |   5 →  12
+   372      real   3 |   3 →   3 |   3 |   3 →   3 |   5 →   3
+   374      real  16 |  12 →   8 |  10 |  13 →   8 |  12 →  18
+   375      real   7 |   4 →   6 |   7 |   4 →   6 |   6 →   6
+   377      real   7 |   3 →   0 |   1 |   3 →   0 |   6 →   8
+   378      real   4 |   1 →   2 |   2 |   1 →   2 |   1 →   2
+   392      real  20 |  15 →   5 |  10 |  15 →   9 |  15 →  21
+   411      real  12 |  10 →   4 |   7 |  10 →   5 |  10 →  12
+   500      real  18 |  14 →   5 |  10 |  14 →  10 |  16 →  18
+   921      real   8 |   6 →   6 |   7 |   5 →   6 |   6 →   8
+   922      real   1 |   1 →   1 |   1 |   1 →   1 |   2 →   2
+   923      real   6 |   4 →   4 |   6 |   4 →   6 |   4 →   8
+
+LOST trips (had a slot, now none within 10 min or cut short): 169
+   302/44 Olomouc, hlavní nádraží 13:43 → Litovel, autobusové nádraží 14:20: nearest slot 18 min off
+   302/53 Litovel, autobusové nádraží 14:05 → Olomouc, tržnice 14:35: its slot stops short of the last stop
+   302/59 Litovel, autobusové nádraží 15:05 → Olomouc, autobusové nádraží 15:44: its slot stops short of the last stop
+   302/56 Olomouc, autobusové nádraží 15:20 → Litovel, rozcestí k cukrovaru 16:17: its slot stops short of the last stop
+   302/61 Litovel, autobusové nádraží 15:20 → Olomouc, autobusové nádraží 16:08: nearest slot 12 min off
+   302/63 Litovel, autobusové nádraží 16:00 → Olomouc, autobusové nádraží 16:48: nearest slot 12 min off
+   302/67 Litovel, autobusové nádraží 17:10 → Olomouc, autobusové nádraží 17:59: nearest slot 18 min off
+   302/70 Olomouc, autobusové nádraží 18:20 → Litovel, autobusové nádraží 19:10: nearest slot 14 min off
+   303/20 Bouzov, náměstí 13:10 → Litovel, autobusové nádraží 13:50: nearest slot 33 min off
+   303/13 Litovel, autobusové nádraží 14:25 → Bouzov, náměstí 15:05: nearest slot 15 min off
+   303/17 Litovel, autobusové nádraží 16:15 → Bouzov, náměstí 16:47: nearest slot 15 min off
+   303/30 Bouzov, náměstí 17:20 → Litovel, autobusové nádraží 17:50: nearest slot 37 min off
+   304/17 Litovel, autobusové nádraží 13:25 → Konice, autobusová stanice 14:15: nearest slot 20 min off
+   307/25 Litovel, autobusové nádraží 14:45 → Měrotín, náves 15:00: its slot stops short of the last stop
+   308/12 Střeň, obchod 14:50 → Náklo, rozcestí 14:58: nearest slot 19 min off
+   312/11 Litovel, škola 14:15 → Litovel, Palackého 14:22: no slot
+   313/6 Šternberk, Dvorská 12:10 → Litovel, autobusové nádraží 12:58: nearest slot 18 min off
+   313/11 Litovel, autobusové nádraží 13:10 → Šternberk, Dvorská 13:51: nearest slot 13 min off
+   313/10 Šternberk, Dvorská 14:40 → Litovel, Palackého 15:33: nearest slot 12 min off
+   313/15 Litovel, Palackého 15:35 → Šternberk, Dvorská 16:24: nearest slot 15 min off
+   321/15 Uničov, autobusová stanice 13:05 → Oskava, Bedřichov, konečná 13:49: nearest slot 17 min off
+   321/18 Oskava, Bedřichov, konečná 14:05 → Uničov, autobusová stanice 14:45: nearest slot 25 min off
+   321/38 Šumvald, Břevenec, křižovatka 14:15 → Uničov, UNEX 14:45: nearest slot 16 min off
+   321/23 Uničov, autobusová stanice 15:25 → Šumvald, Břevenec, křižovatka 15:49: nearest slot 23 min off
+   321/24 Oskava, Bedřichov, konečná 16:00 → Uničov, autobusová stanice 16:40: nearest slot 20 min off
+   323/9 Uničov, autobusová stanice 12:15 → Úsov, náměstí 12:50: nearest slot 36 min off
+   323/16 Úsov, náměstí 12:55 → Uničov, UNEX 13:30: nearest slot 40 min off
+   323/8 Medlov, Zadní Újezd 15:45 → Uničov, UNEX 16:08: nearest slot 12 min off
+   325/9 Uničov, TESCO 12:52 → Libina, náměstí 1. máje 13:35: nearest slot 35 min off
+   325/11 Uničov, autobusová stanice 14:00 → Libina, u Cásků 14:29: nearest slot 30 min off
+   325/16 Libina, u Cásků 15:10 → Uničov, autobusová stanice 15:40: nearest slot 39 min off
+   325/15 Uničov, autobusová stanice 16:25 → Libina, u Cásků 16:49: nearest slot 15 min off
+   325/20 Libina, u Cásků 16:50 → Uničov, autobusová stanice 17:10: nearest slot 21 min off
+   325/17 Uničov, autobusová stanice 17:10 → Libina, náměstí 1. máje 17:49: nearest slot 20 min off
+   325/22 Libina, náměstí 1. máje 17:50 → Uničov, TESCO 18:24: nearest slot 30 min off
+   326/80 Uničov, autobusová stanice 14:43 → Dlouhá Loučka, Plinkout, Jednota 15:34: its slot stops short of the last stop
+   326/32 Dlouhá Loučka, Plinkout, Jednota 15:35 → Dlouhá Loučka, radnice 15:42: nearest slot 55 min off
+   329/7 Šternberk, Dvorská 12:45 → Štěpánov, Moravská Huzová, Benátky 13:20: nearest slot 60 min off
+   329/8 Štěpánov, Moravská Huzová, Benátky 13:25 → Šternberk, Dvorská 14:01: nearest slot 60 min off
+   329/9 Šternberk, Dvorská 13:50 → Štěpánov, Novoveská 14:18: its slot stops short of the last stop
+   329/11 Šternberk, Dvorská 14:50 → Štěpánov, Moravská Huzová, Benátky 15:25: nearest slot 55 min off
+   329/12 Štěpánov, Moravská Huzová, Benátky 15:30 → Šternberk, Dvorská 16:00: nearest slot 55 min off
+   331/29 Šternberk, autobusová stanice 13:00 → Moravský Beroun, náměstí 13:45: nearest slot 15 min off
+   331/35 Šternberk, Dlouhá 14:08 → Šternberk, Dvorská 14:22: nearest slot 56 min off
+   331/37 Šternberk, autobusová stanice 14:15 → Moravský Beroun, náměstí 14:58: nearest slot 60 min off
+   331/38 Moravský Beroun, náměstí 15:00 → Šternberk, autobusová stanice 15:40: nearest slot 40 min off
+   331/60 Šternberk, Dvorská 16:35 → Šternberk, autobusová stanice 16:40: nearest slot 15 min off
+   332/11 Řídeč, točna 13:15 → Šternberk, Dvorská 13:38: nearest slot 24 min off
+   332/17 Řídeč, točna 17:42 → Šternberk, Dvorská 17:50: nearest slot 18 min off
+   333/16 Norberčany, Stará Libavá, křižovatka 15:35 → Domašov nad Bystřicí, železniční stanice 16:02: nearest slot 23 min off
+   333/19 Domašov nad Bystřicí, železniční stanice 16:25 → Norberčany, Stará Libavá, křižovatka 16:57: nearest slot 14 min off
+   333/24 Norberčany, Stará Libavá, křižovatka 17:05 → Domašov nad Bystřicí, železniční stanice 17:33: nearest slot 28 min off
+   334/15 Moravský Beroun, železniční stanice 12:16 → Moravský Beroun, náměstí 12:19: nearest slot 64 min off
+   334/28 Moravský Beroun, náměstí 13:40 → Moravský Beroun, železniční stanice 13:44: nearest slot 76 min off
+   334/27 Moravský Beroun, železniční stanice 15:56 → Moravský Beroun, náměstí 15:59: nearest slot 19 min off
+   334/40 Moravský Beroun, náměstí 16:02 → Moravský Beroun, železniční stanice 16:05: nearest slot 26 min off
+   334/35 Moravský Beroun, náměstí 17:40 → Horní Loděnice, restaurace 17:50: its slot stops short of the last stop
+   334/48 Horní Loděnice, restaurace 17:52 → Moravský Beroun, náměstí 18:02: nearest slot 17 min off
+   334/50 Moravský Beroun, náměstí 18:05 → Moravský Beroun, železniční stanice 18:08: nearest slot 24 min off
+   335/22 Uničov, autobusová stanice 13:25 → Litovel, Nasobůrky, průmyslová zóna 13:49: nearest slot 20 min off
+   335/17 Litovel, Palackého 14:08 → Uničov, autobusová stanice 14:24: nearest slot 11 min off
+   335/23 Litovel, Nasobůrky, průmyslová zóna 15:10 → Uničov, autobusová stanice 15:35: nearest slot 15 min off
+   335/52 Uničov, autobusová stanice 16:28 → Litovel, Palackého 17:08: its slot stops short of the last stop
+   335/27 Litovel, Palackého 17:14 → Uničov, autobusová stanice 17:35: nearest slot 15 min off
+   336/22 Uničov, železniční stanice 15:25 → Uničov, sídliště Pionýrů 15:35: nearest slot 22 min off
+   336/27 Uničov, sídliště Pionýrů 16:34 → Uničov, železniční stanice 16:42: nearest slot 21 min off
+   340/64 Dolany, restaurace 14:45 → Olomouc, autobusové nádraží 15:05: nearest slot 18 min off
+   340/19 Olomouc, autobusové nádraží 15:10 → Bělkovice-Lašťany, Lašťany, garáž 15:41: nearest slot 15 min off
+   340/324 Bělkovice-Lašťany, Lašťany, garáž 15:25 → Olomouc, autobusové nádraží 15:56: nearest slot 13 min off
+   340/326 Bělkovice-Lašťany, Lašťany, garáž 15:50 → Olomouc, autobusové nádraží 16:23: nearest slot 12 min off
+   340/356 Bělkovice-Lašťany, Lašťany, garáž 16:30 → Olomouc, autobusové nádraží 17:00: nearest slot 12 min off
+   340/27 Olomouc, autobusové nádraží 17:10 → Bělkovice-Lašťany, Lašťany, garáž 17:40: nearest slot 15 min off
+   340/150 Bělkovice-Lašťany, Lašťany, garáž 17:50 → Olomouc, autobusové nádraží 18:20: nearest slot 12 min off
+   341/12 Dolany, Pohořany, horní konec 17:00 → Olomouc, autobusové nádraží 17:35: nearest slot 17 min off
+   343/33 Olomouc, hlavní nádraží 13:24 → Hlubočky, Mariánské Údolí, sídliště 13:48: nearest slot 16 min off
+   343/45 Olomouc, hlavní nádraží 14:05 → Hlubočky, Mariánské Údolí, MORA 14:30: nearest slot 25 min off
+   343/17 Hlubočky, Mariánské Údolí, MORA 14:25 → Hlubočky, Posluchov, náves 14:30: no slot
+   343/41 Olomouc, hlavní nádraží 15:29 → Hlubočky, Mariánské Údolí, MORA 15:55: nearest slot 19 min off
+   343/18 Hlubočky, Mariánské Údolí, MORA 15:35 → Olomouc, hlavní nádraží 15:56: nearest slot 30 min off
+   344/319 Olomouc, autobusové nádraží 12:30 → Kozlov, kasárna 13:15: nearest slot 30 min off
+   344/8 Kozlov, kasárna 14:50 → Olomouc, autobusové nádraží 15:30: nearest slot 18 min off
+   344/7 Olomouc, autobusové nádraží 15:40 → Potštát, autobusová stanice 16:25: nearest slot 20 min off
+   344/10 Potštát, autobusová stanice 16:30 → Olomouc, autobusové nádraží 17:28: nearest slot 27 min off
+   344/11 Olomouc, autobusové nádraží 18:15 → Velký Újezd, autobusová stanice 18:45: nearest slot 15 min off
+   344/12 Velký Újezd, autobusová stanice 19:00 → Olomouc, autobusové nádraží 19:33: nearest slot 21 min off
+   345/15 Olomouc, autobusové nádraží 12:30 → Hranice, autobusová stanice 13:55: its slot stops short of the last stop
+   345/20 Hranice, autobusová stanice 13:40 → Olomouc, autobusové nádraží 14:55: nearest slot 18 min off
+   345/48 Velký Újezd, autobusová stanice 14:30 → Olomouc, autobusové nádraží 14:55: nearest slot 18 min off
+   345/19 Velký Újezd, autobusová stanice 15:05 → Lipník nad Bečvou, autobusová stanice 15:30: nearest slot 20 min off
+   345/24 Lipník nad Bečvou, autobusová stanice 15:55 → Olomouc, autobusové nádraží 16:50: nearest slot 35 min off
+   345/27 Olomouc, autobusové nádraží 17:15 → Lipník nad Bečvou, autobusová stanice 18:10: nearest slot 25 min off
+   345/28 Lipník nad Bečvou, autobusová stanice 18:30 → Velký Újezd, autobusová stanice 18:55: nearest slot 29 min off
+   346/24 Tršice, náměstí 12:40 → Tršice, Přestavlky, křižovatka 12:53: nearest slot 15 min off
+   346/415 Olomouc, hlavní nádraží 13:26 → Tršice, náměstí 14:05: nearest slot 55 min off
+   346/414 Tršice, náměstí 14:35 → Olomouc, hlavní nádraží 15:12: nearest slot 20 min off
+   346/23 Olomouc, autobusové nádraží 15:00 → Nelešovice, náves 15:30: nearest slot 25 min off
+   346/405 Olomouc, hlavní nádraží 15:00 → Tršice, náměstí 15:35: nearest slot 29 min off
+   346/328 Tršice, náměstí 15:35 → Tršice, Přestavlky, křižovatka 15:48: nearest slot 11 min off
+   346/327 Tršice, Přestavlky, křižovatka 15:48 → Tršice, náměstí 16:00: nearest slot 52 min off
+   346/330 Tršice, náměstí 15:55 → Olomouc, autobusové nádraží 16:25: its slot stops short of the last stop
+   346/428 Tršice, náměstí 17:05 → Olomouc, autobusové nádraží 17:35: its slot stops short of the last stop
+   346/18 Tršice, náměstí 17:40 → Olomouc, autobusové nádraží 18:15: its slot stops short of the last stop
+   346/419 Olomouc, autobusové nádraží 17:40 → Tršice, náměstí 18:13: nearest slot 55 min off
+   347/15 Olomouc, hlavní nádraží 14:10 → Doloplazy, u lípy 14:38: nearest slot 15 min off
+   347/34 Doloplazy, u lípy 17:05 → Olomouc, hlavní nádraží 17:28: nearest slot 16 min off
+   347/1 Olomouc, hlavní nádraží 17:30 → Doloplazy, u lípy 17:50: nearest slot 15 min off
+   349/18 Výkleky, čekárna 13:20 → Hlubočky, Mariánské Údolí, MORA 13:45: no slot
+   349/17 Hlubočky, Mariánské Údolí, MORA 14:35 → Výkleky, čekárna 15:00: no slot
+   349/15 Hlubočky, Mariánské Údolí, MORA 14:40 → Velký Újezd, autobusová stanice 15:00: no slot
+   350/13 Tršice, náměstí 16:00 → Lazníky, náves 16:13: nearest slot 55 min off
+   351/15 Olomouc, autobusové nádraží 13:50 → Kokory, restaurace U Dohnalů 14:25: nearest slot 45 min off
+   351/324 Kokory, restaurace U Dohnalů 15:45 → Olomouc, autobusové nádraží 16:15: nearest slot 43 min off
+   351/19 Olomouc, autobusové nádraží 16:25 → Kokory, restaurace U Dohnalů 17:02: nearest slot 40 min off
+   351/30 Kokory, restaurace U Dohnalů 17:30 → Olomouc, autobusové nádraží 18:05: nearest slot 58 min off
+   364/510 Olomouc, autobusové nádraží 12:40 → Žerotín, u kaple 13:35: nearest slot 15 min off
+   364/512 Olomouc, hlavní nádraží 13:39 → Štěpánov, Novoveská 14:14: nearest slot 21 min off
+   364/505 Štěpánov, Novoveská 14:17 → Olomouc, hlavní nádraží 14:58: nearest slot 22 min off
+   364/37 Uničov, autobusová stanice 14:35 → Olomouc, autobusové nádraží 15:46: nearest slot 12 min off
+   364/40 Olomouc, autobusové nádraží 15:05 → Uničov, autobusová stanice 16:10: nearest slot 20 min off
+   364/342 Olomouc, tržnice 15:10 → Štěpánov, Novoveská 15:42: nearest slot 22 min off
+   364/44 Olomouc, hlavní nádraží 15:13 → Žerotín, u kaple 16:06: nearest slot 17 min off
+   364/311 Štěpánov, Novoveská 15:25 → Olomouc, tržnice 15:58: its slot stops short of the last stop
+   364/348 Olomouc, tržnice 16:05 → Štěpánov, Novoveská 16:35: nearest slot 12 min off
+   364/16 Olomouc, autobusové nádraží 16:10 → Uničov, autobusová stanice 17:08: its slot stops short of the last stop
+   364/519 Žerotín, u kaple 16:40 → Olomouc, autobusové nádraží 17:34: its slot stops short of the last stop
+   364/17 Uničov, autobusová stanice 16:45 → Olomouc, autobusové nádraží 17:40: nearest slot 11 min off
+   364/63 Štěpánov, Novoveská 16:45 → Olomouc, autobusové nádraží 17:26: its slot stops short of the last stop
+   364/522 Olomouc, autobusové nádraží 18:05 → Žerotín, u kaple 19:01: nearest slot 20 min off
+   370/21 Olomouc, autobusové nádraží 12:00 → Slatinice, lázně 12:50: nearest slot 12 min off
+   370/24 Slatinice, lázně 13:00 → Olomouc, autobusové nádraží 13:50: nearest slot 20 min off
+   370/60 Lutín, Sigma 13:45 → Olomouc, autobusové nádraží 14:16: nearest slot 19 min off
+   370/23 Olomouc, autobusové nádraží 14:00 → Slatinice, lázně 14:51: nearest slot 12 min off
+   370/65 Olomouc, autobusové nádraží 14:25 → Lutín, Sigma 15:05: nearest slot 13 min off
+   370/67 Olomouc, Tržnice plocha 15:45 → Lutín, Sigma 16:07: its slot stops short of the last stop
+   370/49 Olomouc, autobusové nádraží 16:40 → Slatinice, lázně 17:20: nearest slot 12 min off
+   371/7 Olomouc, autobusové nádraží 13:45 → Luběnice, náves 14:26: nearest slot 20 min off
+   371/23 Olomouc, autobusové nádraží 14:25 → Hněvotín, škola 14:53: nearest slot 20 min off
+   371/24 Hněvotín, škola 14:57 → Olomouc, autobusové nádraží 15:22: nearest slot 35 min off
+   374/24 Náměšť na Hané, náměstí 12:30 → Drahanovice, Na Nové 12:37: nearest slot 20 min off
+   374/30 Loučka, náves 12:55 → Lutín, Sigma 13:45: nearest slot 42 min off
+   374/34 Loučka, náves 13:50 → Lutín, Sigma 14:25: its slot stops short of the last stop
+   374/302 Loučka, náves 15:38 → Senice na Hané, železniční stanice 16:03: its slot stops short of the last stop
+   374/346 Loučka, náves 16:20 → Senice na Hané, železniční stanice 16:45: nearest slot 18 min off
+   377/7 Olomouc, autobusové nádraží 15:00 → Olbramice, čekárna 15:53: nearest slot 20 min off
+   377/8 Olbramice, čekárna 15:54 → Náměšť na Hané, náměstí 16:02: nearest slot 19 min off
+   377/6 Náměšť na Hané, Nové Dvory, točna 16:13 → Olomouc, autobusové nádraží 17:00: nearest slot 29 min off
+   392/474 Olomouc, autobusové nádraží 13:55 → Křelov-Břuchotín, Břuchotín, náves 14:22: nearest slot 15 min off
+   392/473 Křelov-Břuchotín, Břuchotín, náves 14:27 → Olomouc, tržnice 14:45: nearest slot 15 min off
+   392/458 Olomouc, tržnice 14:50 → Křelov-Břuchotín, Břuchotín, náves 15:08: nearest slot 15 min off
+   392/455 Křelov-Břuchotín, Břuchotín, náves 15:15 → Olomouc, tržnice 15:36: nearest slot 20 min off
+   392/486 Olomouc, tržnice 15:40 → Křelov-Břuchotín, Břuchotín, náves 15:58: nearest slot 20 min off
+   392/460 Olomouc, tržnice 16:35 → Příkazy, Hynkov, restaurace 17:05: nearest slot 15 min off
+   392/488 Olomouc, autobusové nádraží 17:05 → Příkazy, Hynkov, restaurace 17:50: nearest slot 20 min off
+   392/477 Příkazy, Hynkov, restaurace 17:10 → Olomouc, autobusové nádraží 17:47: nearest slot 20 min off
+   392/479 Příkazy, Hynkov, restaurace 17:55 → Olomouc, autobusové nádraží 18:34: nearest slot 12 min off
+   411/409 Lutín, Sigma 12:15 → Olomouc, autobusové nádraží 13:00: nearest slot 30 min off
+   411/411 Lutín, Sigma 14:15 → Olomouc, autobusové nádraží 15:00: its slot stops short of the last stop
+   411/412 Olomouc, autobusové nádraží 15:20 → Bystročice, Žerůvky, kaplička 15:53: nearest slot 32 min off
+   411/413 Bystročice, Žerůvky, kaplička 16:00 → Olomouc, Tržnice plocha 16:25: nearest slot 25 min off
+   411/414 Olomouc, Tržnice plocha 16:30 → Bystročice, Žerůvky, kaplička 16:52: nearest slot 28 min off
+   411/417 Bystročice, Žerůvky, kaplička 18:00 → Olomouc, Tržnice plocha 18:25: nearest slot 15 min off
+   500/21 Tovačov, autobusová stanice 12:35 → Olomouc, autobusové nádraží 13:25: nearest slot 22 min off
+   500/20 Olomouc, autobusové nádraží 12:55 → Tovačov, autobusová stanice 13:52: nearest slot 20 min off
+   500/23 Tovačov, autobusová stanice 12:55 → Olomouc, autobusové nádraží 14:00: nearest slot 18 min off
+   500/22 Olomouc, autobusové nádraží 13:50 → Tovačov, autobusová stanice 14:48: nearest slot 25 min off
+   500/27 Tovačov, autobusová stanice 14:30 → Olomouc, autobusové nádraží 15:15: nearest slot 17 min off
+   500/50 Olomouc, autobusové nádraží 14:30 → Tovačov, autobusová stanice 15:25: nearest slot 15 min off
+   500/47 Tovačov, autobusová stanice 14:45 → Olomouc, autobusové nádraží 15:35: nearest slot 28 min off
+   500/28 Olomouc, autobusové nádraží 15:45 → Tovačov, autobusová stanice 16:40: nearest slot 30 min off
+
+5. STOPS no longer served by any line: 11
+   Blatec, náves
+   Litovel, Savín, náves
+   Olomouc, Dvořákova
+   Olomouc, Technologický park
+   Olomouc, Zenit
+   Olomouc, Řepčín, Máchova
+   Olomouc, Řepčín, železárny
+   Tovačov, U učiliště
+   Troubelice, u kaple
+   Újezd, Rybníček, rozcestí
+   Šumvald, rozcestí Libina
+
+6. BUSES 100 → 100; Simutrans lines 95 → 81, unchanged 4
+   gone: 302 + 307 (1), 302 + 307 Měrotín (1), 302 Křelov (1), 307 + 302 (1), 303 + 306 (1), 304 Červenka (1), 308 + 310 (1), 321 Břevenec (1), 325 Libina (1), 325 Cásků (1), 326 Újezd (1), 335 průmyslová zóna (1), 335 Červenka (1), 335 Nasobůrky (1), 335 Litovel (1), 329 Novoveská (1), 333 Domašov (1), 340 Dolany (1), 340 Bělkovice (1), 343 MORA (1), 349 + 345 (1), 346 + 364 (1), 346 Nelešovice (1), 348 Hlubočky (1), 349 (1), 364 Uničov (3), 370 Lutín (1), 370 Slatinice (1), 370 Neptun (1), 371 Hněvotín (1), 374 Loučka (1), 375 Loučka (1), 374 + 378 (1), 500 Dub (1), 500 Charváty (1), 500 Tovačov (1)
+   new: 302 Tržnice (1), 306 (1), 307 (1), 307 Bílá Lhota (1), 308 (1), 309 Bohuslavice (1), 310 (1), 313 Hnojice (1), 323 Medlov (1), 326 Brníčko (1), 335 Dětřichov (1), 333 Město Libavá (1), 343 Bukovany (1), 347 Svésedlice (1), 348 Grygov (1), 364 Hnojice (1), 364 Štěpánov (1), 374 Cholina (1), 378 (1), 332001 Pelhřimov (1), 308 Zlín (2), 940831 (1)
+   changed: 302 (1 → 3), 303 (1 → 1), 304 (1 → 2), 305 (1 → 1), 309 (1 → 1), 312 (1 → 1), 313 (1 → 1), 321 (1 → 2), 323 (1 → 1), 325 (1 → 2), 326 (1 → 1), 326 Paseka (1 → 1), 327 (1 → 1), 335 (1 → 2), 336 (1 → 1), 922 (1 → 1), 328 (1 → 1), 329 (1 → 1), 330 (1 → 1), 331 (2 → 1), 332 (1 → 1), 333 (1 → 2), 334 (1 → 1), 921 (1 → 2), 921 Chabičov (1 → 1), 923 (1 → 1), 923 Moravský Beroun (1 → 1), 340 (1 → 2), 341 (1 → 1), 341 Jívová (1 → 1), 343 (1 → 1), 343 Domov důchodců (1 → 1), 344 (1 → 1), 345 (1 → 2), 345 Hranice (1 → 1), 346 (1 → 1), 347 (1 → 1), 348 (1 → 1), 350 (1 → 1), 351 (1 → 1), 364 + 346 (1 → 2), 364 (1 → 2), 370 (1 → 3), 370 Sigma (1 → 1), 371 (1 → 1), 372 (1 → 1), 374 (1 → 1), 374 Senice (1 → 1), 375 (1 → 2), 377 (1 → 1), 392 (1 → 1), 392 Břuchotín (1 → 1), 411 (1 → 1), 500 (1 → 2), 500 Kojetín (1 → 1)
+

@@ -999,3 +999,16 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **A town line's regional bus keeps its regional object.** The page asked for "VZ-MHDLitomysl-…" while the same bus existed as "VZ-IREDO-…". Before a vehicle goes on the art list, look for it under every system name.
 - **What the pakset leaves out on purpose is not "to draw".** Its TODO.md has the list (stand-in buses in another operator's paint): name the nearest object and say that this paint has none.
 - **Notes that no page prints are lost.** `network_state` "in" entries (detours, the two stops at Polička) were written by the designers and shown nowhere. A page-only sentence goes into `extra.json` "how" or on the card.
+
+## 22 Dec — Olomoucký kraj, whole kraj in one evening
+- **Count per part of a village and per direction.** `village_check.py` adds both ways and the whole village, so it called pages clean on which one side of a village had half its buses. `registers/PAK/settle_check.py` counts each part and each way: 37 gaps on five drafts here, 38 more on the published
+  Jihomoravský pages. It still counts empty runs as service, looks only towards places with 30 or more trips, and takes an outlying stop for the town: look at those by hand.
+- **"The neighbours carry the rest" must be counted, not said.** Lines that were one bus short on purpose pointed at another line on the road; in several places that line pointed back. Name the other line and its real and typed number.
+- **One bus, one line holds for the whole republic.** The handout knew its own kraj only and took five buses that stand on the Brno coach and Třinec pages. `registers/OLK/roster.py` now drops every plate printed on another kraj's page.
+- **Read the chosen buses as a list, line by line.** A 15-metre bus on a town line and motorway coaches on village lines followed the rule "longest on the busiest". `choice.json` holds the ones picked by hand.
+- **Odd and even weeks.** The shared reader `odis-regional-hko/scripts/02_timetable.py` skips the week marks (`Caskody.txt` types 5 and 6), so trips of the other week count as running: 15 Dec 2026 is in an odd week, and seven cards say one or two trips too many. `prerovsko/scripts/02_timetable.py` reads them.
+  The shared one is to be fixed for all sheets at once.
+- **The seconds in the train data decide.** M2 at Přerov looked like one train running through; the raw half minutes showed two trains, one coming in after the other had left.
+- **Write change lists from the last entry to the first.** Every insert or removal moves the numbers behind it; from the end the numbers of the save stay right to the last step.
+- **Two last readers, not one:** one reads only sentences against the timetable and the other pages, one recomputes values, buses and waits on the finished pages. Three findings were shared (the list of old lines, a coach sent to the wrong page, a train without its change list); all others came from one of them only.
+- **The register's operator lists give type, garage and paint of a whole fleet on a few pages.** 170 single car pages in a row brought up its browser check; the lists would have been enough for most.

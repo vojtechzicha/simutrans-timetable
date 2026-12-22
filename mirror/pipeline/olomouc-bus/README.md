@@ -45,6 +45,28 @@ Fetching: plain browser User-Agent, ~1.2 s between requests.
    writes `fleet.json`, `pak_request.json` and `../pak_request.md` (for the pak session; the user sends it).
 5. `05_render.py`: the HTML (Brno bus page style copied into `assets/`; sticky bar with lines, depot, sections and `#q` search).
 
+## State 2026-12-15, read again on 22 Dec 2026 (these win over the September decisions below)
+
+Build: `python3 scripts/new_state_2026_12_15.py && python3 scripts/run.py --state 2026-12-15`, then the page: `../kraj/olomouc_stops.py`, `../kraj/olomouc_spec.py`, `../kraj/build.py olomouc`,
+`../kraj/check.py olomouc`, `../kraj/olomouc_check.py` (its own reader of the feeds). `KRAJ_LIVE=1` for build and check while the repo index is older than the working folder.
+
+- **Timetable:** the DPMO GTFS of 11 Dec has the same trips on Tue 15 Dec 2026 and Tue 12 Jan 2027, and they equal the CIS JR export of 22 Dec trip by trip, all stop times (licences 895001-895052). Left over in the
+  export: 6 + 1 + 3 trips of 11, 20 and 22 that run in the school holidays only (time code type 1), and line 61. 27 loses two late trips each way on 24 Dec (22:01, 22:31 and back, run 19-23 Dec only); nothing in the afternoon.
+- **The real buses' courses are in the feed's trip ids** (`<route>_<course>_<n>_<id>`): 1-2 digits = a course of the line itself, 3 digits = course + line it belongs to (`212` on 19 = course 12/2 or 12/12; on 5 and 7 it is two digits, `23` on 5 = course 3/2).
+  Chained they give every bus's day without an overlap: 54 buses out at some time between 15:00 and 17:00 (51 after 16:00), 26 trams. Used for the turns (0-1 min turns that are real), the bus counts and 12 + 19.
+- **Anchor:** a line whose busiest 2 h of 13-18 has more than one departure over 15-17 is typed in that form (kb/rules/city-fleet-sheets.md). `olomouc_check.py` tests it for every stretch of every line.
+- **11:** Radíkov + ZOO one circuit every 40 (3 buses; 4 as two lines), Lošov every 20 (3). Before: hourly Radíkov (3 real in 15-17, 2 typed), ZOO every 30, Lošov every 30 with 3 buses for 2 buses' work.
+- **20:** every 20, 5 buses (the real five courses); it was every 30 with 4. **25:** every 30, 3 buses; it was hourly with 2. **42:** every 18 (ten rounds 12:45-15:44); it was every 36.
+- **12 + 19** stays one circuit: 9 buses, the real nine courses; as two lines 9 too (12 to Holice 4, 19 to Průmyslová 5; 10 if both reach Průmyslová). It stays one line because the owner named this pair (11 Dec) and the real buses do it.
+- **61** (ARRIVA autobusy, licence 895061, valid from 13 Dec 2026, in the export of 22 Dec): read by `common.jdf_trips` (state `jdf_lines`). Its bus (state `fixed_buses`) is designed: 9T2 8711, SOR CN 12 in the centre's own paint, no record on the line; object `VZ-IDSOK-SOR_CN_12-olympia-SOR_CN_12`. The register calls the paint "CVR Olympia, lososová"; a photo of April 2026 (line 343, Hlubočky) shows pink with magenta ends.
+- **14** (review, 22 Dec): Ahold every 30 at real 17 and 47. The old 19 and 47 came from the alias Čistička -> Ahold, which read the 16:19 of Čistička as a departure of Ahold; the alias is gone. An alias may only join stops with the same minute.
+- **662** (recorded on 28 on 29 Sep) is "dočasně odstaven" in the register: a recorded car that is not in service is shown as not needed and its place filled (04_fleet.py).
+- **olomouc_check.py** follows every typed slot of every row over the rows' common period (14, 15 and 22 have rows of 30 and 60) and fails on two vehicles for one slot, a wrong number, and a turn under 2 min that To check does not name.
+- **Later records** (state `late_records`, `../registers/OLK/2026-12-22/dpmo_records.tsv`, workdays only): a bus recorded on the line takes a place 29 Sep leaves open, before any bus is designed: 413 on 16 (21 Dec), 639 and 552 on 25 (26 Nov).
+  Not used: 640 and 643 on 11 (on 20 and 21 on 29 Sep), 641 on 14 (no open place), 658 on 14 and all other weekend records.
+- **Needs** are set from the typed pattern with the real running times (`need` in the state, proved by `olomouc_check.py`), not from the buses on the road at 16:00.
+- The pak folder is read from `~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128` (assets/pak_map.json).
+
 ## Decisions (state 2026-09-29)
 
 - **Vehicle day: Tue 29 Sep 2026**, the network day itself. DPMO bus records are thin: Fri 25 Sep has none, Fri 18 Sep (the tram

@@ -32,7 +32,7 @@ REC = load(os.path.join(DER, f'records_{D}.json'))
 DAY = set(load(os.path.join(DER, f'day_{D}.json'))['cars'])
 HIST = load(os.path.join(DER, 'history.json'))
 TT = load(os.path.join(DER, S['name'], 'timetable.json'))
-PM = load(os.path.join(ASSETS, 'pak_map.json'))
+PM = load(os.path.join(ASSETS, 'pak_map.json')); PM['pak_dir'] = os.path.expanduser(PM['pak_dir'])
 need = {s['id']: s['need']['vehicles'] for s in TT['schedule']}
 SL = S['simutrans_lines']
 
@@ -41,7 +41,7 @@ snap = os.path.join(ASSETS, 'pak_objects.json')
 if os.path.isdir(PM['pak_dir']):
     names = sorted({m for f in glob.glob(os.path.join(PM['pak_dir'], '*.dat'))
                     for m in re.findall(r'^name=(\S+)', open(f, encoding='utf-8', errors='ignore').read(), flags=re.M)})
-    save(dict(source=PM['pak_dir'], read=datetime.date.today().isoformat(), objects=names), snap)
+    save(dict(source=load(os.path.join(ASSETS, 'pak_map.json'))['pak_dir'], read=datetime.date.today().isoformat(), objects=names), snap)
 INSTALLED = set(load(snap)['objects'])
 
 def livery(v):
@@ -66,7 +66,7 @@ main_of = {}
 for sl in SL:
     main_of.setdefault(sl['records'], sl['id'])
     for x in sl.get('pool', []): main_of.setdefault(x, sl['id'])     # two real lines on one circuit (12 + 19)
-used = set()
+used = set(); laid = []          # recorded that day but laid up in the register (662): shown, not counted
 for rl, rs in REC.items():
     if rl not in main_of:
         if rs: print('WARNING: records on a line not modelled', rl, [r['car'] for r in rs])
@@ -76,6 +76,7 @@ for rl, rs in REC.items():
             assert c in V, ('car not in the register', c)
             assert c not in used, ('car twice', c)
             used.add(c)
+            if not V[c]['active']: laid.append((main_of[rl], unit(c, rec=rl, kurz=99, src='logged', spare='not needed', laid=True, note='', spare_why='')) ); print('laid up, not counted:', c, 'on', rl); continue
             lines[main_of[rl]].append(unit(c, rec=rl, kurz=i + 1, src='logged', note=r['note'],
                                            logged_course=r['course'], author=r['author']))
 
@@ -91,6 +92,10 @@ for L, rs in HIST.items():
 for sl in SL:      # a pooled line's records count for the circuit
     for x in sl.get('pool', []):
         for c, ds in aff[x].items(): aff[sl['records']][c] = sorted(set(aff[sl['records']][c]) | set(ds))
+FIXED = S.get('fixed_buses', {})          # lines of another operator (61): places set in the state, none of DPMO's buses
+for sid, us in FIXED.items():
+    lines[sid] = [dict(car=u['car'], type=u['type'], depot=u['operator'], paint='', year='', state='', pak=None, rec=sid, kurz=0, src='designed', designed=True, other=True, m=u.get('m'), object=u.get('object', ''), len=u.get('len'), note=u['note']) for u in us]
+POOL = {sl['records']: 'lines ' + ' and '.join([sl['records']] + sl['pool']) for sl in SL if sl.get('pool')}; lname = lambda L: POOL.get(L, 'line ' + L)
 def roster(L):
     rec = {c: [d for d in ds if d >= '2026-01-01'] for c, ds in aff[L].items() if c in V}
     if sum(len(x) for x in rec.values()) < 5:
@@ -104,10 +109,27 @@ for sl in SL:
     R0 = roster(sl['records']); us = lines[sl['id']]
     us.sort(key=lambda u: -R0.get(u['type'], 0))                     # stable: record order within a type
 spares = {sid: mark_spares(us, need[sid]) for sid, us in lines.items()}
+for sid, u in laid: lines[sid].append(u)
 for sid, us in lines.items(): us.sort(key=lambda u: u['kurz'])
 for sid, us in lines.items():
     for u in us:
-        if u.get('spare'): u['spare_why'] = f"{len(us)} logged on the line against {need[sid]} needed; kept one of every type first"
+        if u.get('laid'): u['spare_why'] = 'temporarily laid up in the register'
+        elif u.get('spare'): u['spare_why'] = f"{len(us)} logged on the line against {need[sid]} needed; kept one of every type first"
+
+# ---- 2b. later records (state "late_records": day, date, car, line, course; 22 Dec 2026): a bus recorded on the line on a workday of the
+# present timetable takes a place the vehicle day leaves open. A car the vehicle day has on another line stays there; one car, one line.
+if S.get('late_records'):
+    late = collections.defaultdict(list)
+    for r in open(os.path.join(os.path.dirname(os.path.dirname(DER)), '..', S['late_records']), encoding='utf-8').read().splitlines()[2:]:
+        day_, dm, car, ln = (r.split('\t') + [''] * 4)[:4]
+        if day_ in ('SO', 'NE') or ln not in main_of or car not in V: continue
+        d_, m_ = [int(x) for x in dm.strip('. ').split('.')]; late[(ln, car)].append(datetime.date(int(S['network_date'][:4]), m_, d_).isoformat())
+    for (ln, car), ds in sorted(late.items(), key=lambda kv: max(kv[1]), reverse=True):
+        sid = main_of[ln]; ds = sorted(set(ds)); nm = ', '.join(f"{datetime.date.fromisoformat(x):%a} {datetime.date.fromisoformat(x).day} {datetime.date.fromisoformat(x):%b %Y}" for x in ds)
+        open_ = need[sid] - sum(1 for u in lines[sid] if not u.get('spare'))
+        if car in used or car in DAY: print('late record not used:', car, 'on', ln, nm, '(on another line on the vehicle day)'); continue
+        if open_ <= 0: print('late record not used:', car, 'on', ln, nm, '(no open place)'); continue
+        used.add(car); lines[sid].append(unit(car, rec=ln, kurz=50 + len(lines[sid]), src='logged', late=ds[-1], note=f'Recorded on the line on {nm}.')); print('late record used:', car, 'on', ln, nm)
 
 # ---- 3. designed buses --------------------------------------------------------------------------------------------------
 def free(c): return c in V and V[c]['active'] and c not in used and c not in DAY
@@ -118,7 +140,7 @@ for sl in order:
     sid, L = sl['id'], sl['records']
     have = [u for u in lines[sid] if not u.get('spare')]
     slots = need[sid] - len(have)
-    if slots <= 0: continue
+    if slots <= 0 or sid in FIXED: continue
     R = roster(L)
     for u in have: R[u['type']] += 1
     main_t = R.most_common(1)[0][0] if R else None
@@ -148,10 +170,10 @@ for sl in order:
         used.add(pick)
         ds = sorted(set(aff[L].get(pick, [])), reverse=True)
         if tier[0] in 'AB':
-            why = f"{len(aff[L][pick])} weekday record{'s' if len(aff[L][pick]) != 1 else ''} on line {L}, last {', '.join(dd(x) for x in ds[:3])}"
+            why = f"{len(aff[L][pick])} weekday record{'s' if len(aff[L][pick]) != 1 else ''} on {lname(L)}, last {', '.join(dd(x) for x in ds[:3])}"
             picked_from_hist[sid].add(pick)
         elif tier[0] == 'C':
-            why = f"no free bus with a record on line {L}; a free bus of the line's roster type"
+            why = f"no free bus with a record on {lname(L)}; a free bus of the line's roster type"
         else:
             why = f"no free bus of the line's types; a free bus of the same size"
         if tier.endswith('+type'): why = f"covers the {V[pick]['full']} type of the line roster; " + why
@@ -170,7 +192,7 @@ for sl in hist_sids:
 for c, ((last, n), sid, L) in sorted(left.items(), key=lambda kv: int(kv[0])):
     ds = sorted(set(aff[L][c]), reverse=True)
     lines[sid].append(unit(c, rec=L, kurz=0, src='history', spare='not needed', last=ds[:3],
-                           note=f"Free, not needed: {len(aff[L][c])} weekday record{'s' if len(aff[L][c]) != 1 else ''} on line {L}, last {', '.join(dd(x) for x in ds[:3])}"))
+                           note=f"Free, not needed: {len(aff[L][c])} weekday record{'s' if len(aff[L][c]) != 1 else ''} on {lname(L)}, last {', '.join(dd(x) for x in ds[:3])}"))
 
 # ---- 4. pak request ---------------------------------------------------------------------------------------------------------
 req = collections.defaultdict(list)

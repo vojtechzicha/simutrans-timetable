@@ -93,6 +93,40 @@ def gtfs_trips(zip_path, service_date, route_type='3'):
                         stops=[stops[x[1]] for x in s], times=[mins(x[3]) for x in s]))
     return out
 
+def jdf_trips(cfg, line, service_date):
+    """Trips of a line that is not in the DPMO feed (61, ARRIVA), from the CIS JR export (../cr-plan/data/raw/jdf/<export>/<zip>):
+    the version valid on the day, workday trips (code X or every day; dates marked "does not run" are left out). JDF 1.10 / 1.11."""
+    J = os.path.join(PIPE, 'cr-plan', 'data', 'raw', 'jdf', cfg['export'], cfg['zip']); day = datetime.date(int(service_date[:4]), int(service_date[4:6]), int(service_date[6:]))
+    d8 = lambda s: datetime.date(int(s[4:]), int(s[2:4]), int(s[:2])); out = []; Z = zipfile.ZipFile(J)
+    def rd(z, n):
+        for x in z.namelist():
+            if x.lower() == n.lower(): return list(csv.reader(io.StringIO(z.read(x).decode('cp1250', 'replace').replace(';\r\n', '\r\n').replace(';\n', '\n'))))
+        return []
+    for n in Z.namelist():
+        raw = Z.read(n)
+        try: z = zipfile.ZipFile(io.BytesIO(raw))
+        except zipfile.BadZipFile: continue
+        L = [r for r in rd(z, 'Linky.txt') if r[0] == cfg['licence']]
+        if not L: continue
+        a, b = [d8(x) for x in L[0] if re.fullmatch(r'\d{4}20\d\d', x)][-2:]
+        if not a <= day <= b: continue
+        code = {r[0]: r[1] for r in rd(z, 'Pevnykod.txt')}; name = {r[0]: ','.join(x for x in r[1:4] if x) for r in rd(z, 'Zastavky.txt')}
+        off = {(r[1]) for r in rd(z, 'Caskody.txt') if r[0] == cfg['licence'] and r[4] == '4' and r[5] and d8(r[5]) <= day <= d8(r[6] or r[5])}
+        run = {}
+        for r in rd(z, 'Spoje.txt'):
+            c = {code.get(x, x) for x in r[2:12] if x} & {'X', '+', '1', '2', '3', '4', '5', '6', '7'}
+            if r[0] == cfg['licence'] and r[1] not in off and (not c or ('X' in c and day.weekday() < 5) or str(day.weekday() + 1) in c): run[r[1]] = []
+        for r in rd(z, 'Zasspoje.txt'):
+            if r[0] != cfg['licence'] or r[1] not in run: continue
+            arr, dep = (r[10], r[11]) if len(r) >= 14 else (r[-3], r[-2])
+            if arr.isdigit() or dep.isdigit(): run[r[1]].append((int(r[2]), r[3], arr if arr.isdigit() else dep, dep if dep.isdigit() else arr))
+        t = lambda s: int(s[:2]) * 60 + int(s[2:])
+        for k, st in run.items():
+            st.sort(reverse=int(k) % 2 == 0); nm = [cfg['names'].get(name[x[1]], name[x[1]].replace(',', ', ')) for x in st]
+            out.append(dict(id=f'{cfg["licence"]}/{k}', line=line, o=nm[0], d=nm[-1], dep=t(st[0][3]), arr=t(st[-1][2]), stops=nm, times=[t(x[3]) for x in st]))
+    assert out, (cfg, 'no trips')
+    return out
+
 def cycle_need_peak(trips, a, b, t0=960, lay=3, max_wait=30):
     """cycle_need (the shared tram rule) restricted to round trips that stay on the branch: follow a vehicle
     leaving a within +-30 min of t0 through a -> b -> a, always taking the first departure at least the layover

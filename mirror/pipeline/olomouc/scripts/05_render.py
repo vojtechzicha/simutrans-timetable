@@ -94,7 +94,7 @@ def main():
             order = [(i, r, brlabel(r, i)) for i in ids for r in TT['lines'].get(i, {}).get('schedule', [])]
         for i, r, sub in order:
             if True:
-                ltag = '<span class="lp">loop · 1 min early</span>' if r['loop'] else '<span class="lp st">no loop · as timetabled</span>'
+                ltag = '<span class="lp">loop · 1 min early</span>' if r['loop'] else '<span class="lp st">no loop · T stop, the real minute</span>'
                 also = ', '.join(str(a) for a in r['set'][1:]) or '—'
                 real_o = f'<small class="real">real {r["real"][0]}</small>' if r['loop'] else ''
                 real_a = f'<small class="real">real {", ".join(str(x) for x in r["real"][1:])}</small>' if r['loop'] and len(r['real']) > 1 else ''
@@ -170,7 +170,7 @@ def main():
             elif c['uncertain'] == 'am': notcounted.append(c)
             chain = '<div class="arr">then</div>'.join(unit_html(x, next(v for v in c['veh'] if v['set'] == x)['types'], next(v for v in c['veh'] if v['set'] == x)['depot']) for x in c['chain'])
             tr = f'<span class="tag">→{c["transfer"]}</span>' if c['transfer'] and G in pools and c['transfer'] in pools[G]['lines'] else ''
-            if G in pools: tr += '<span class="flag pool">pool</span>'
+            if G in pools: tr += f' <span class="flag pool">{"on Simutrans line " + esc(c["branch"]) if c.get("branch") else "pool"}</span>'
             split = '<span class="flag pm">PM part</span>' if c['split'] else ''
             rows.append(f'<tr class="{"spare" if c["uncertain"] == "spare" else ("unc" if c["uncertain"] else "")}"><td class="k">{c["id"]}{tr}</td><td class="v">{chain}</td><td class="n">{split}{TAG.get(c["uncertain"], "")}<span class="nt">{esc(c["note"])}</span></td></tr>')
             for v in c['veh']:

@@ -1,0 +1,221 @@
+# Simplify check, prerovsko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 9)
+2. SWITCH: 2 Simutrans lines change number; each must be a through join
+   925105 115 + 105 Dluhonice: 925105 / 925115
+   926004 MHD Hranice 4 + 3 CTP: 926003 / 926004
+
+3-4. TRIPS and RATE of the public lines that changed (49): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   403      real   9 |   5 →   2 |   5 |   7 →   5 |   9 →  10
+   501      real  16 |   7 →   2 |   8 |  10 →   8 |  12 →  16
+   502      real  11 |   6 →   3 |   6 |   6 →   6 |  12 →  12
+   503      real  12 |   6 →   2 |   4 |   8 →   4 |  12 →  16
+   510      real  12 |   7 →   7 |   9 |   9 →   9 |  12 →  16
+   511      real  15 |  10 →   9 |  10 |  10 →   9 |  18 →  18
+   513      real  13 |   7 →   5 |  10 |   7 →   9 |   7 →  12
+   514      real   8 |   6 →   2 |   5 |   7 →   5 |  12 →  11
+   515      real  11 |   7 →   6 |   7 |  10 →   7 |  12 →  14
+   516      real  13 |   6 →   4 |   4 |   6 →   4 |  12 →  16
+   517      real   7 |   7 →   1 |   4 |   7 →   4 |   7 →   8
+   518      real   9 |   6 →   2 |   3 |   6 →   3 |   6 →  10
+   519      real   9 |   9 →   7 |   8 |   9 →   8 |  13 →  22
+   520      real   9 |   9 →   5 |   6 |   9 →   6 |  10 →   5   THIN
+   522      real  14 |  10 →   5 |   8 |  10 →   7 |  12 →  20
+   523      real   8 |   6 →   6 |   6 |   6 →   6 |  12 →   6   THIN
+   531      real   8 |   8 →   4 |   6 |   8 →   6 |   8 →  11
+   532      real   8 |   8 →   3 |   6 |   8 →   6 |   8 →  11
+   533      real  14 |   8 →   2 |   7 |   8 →   6 |   8 →  16
+   535      real  21 |   9 →   6 |   9 |  10 →   8 |  14 →  16
+   536      real  10 |   8 →   5 |   6 |   9 →   6 |   8 →  10
+   537      real   9 |   6 →   3 |   5 |   6 →   5 |   6 →  12
+   538      real   9 |   6 →   1 |   4 |   5 →   3 |   6 →  11
+   539      real  12 |  10 →   3 |  10 |  12 →  10 |  20 →  16
+   920930   real   6 |   6 →   6 |   6 |   6 →   6 |   6 →   8
+   925101   real  31 |  19 →  16 |  25 |  18 →  22 |  30 →  32
+   925102   real  31 |  21 →   9 |  26 |  25 →  25 |  54 →  32
+   925103   real  23 |  14 →   3 |  13 |  23 →  12 |  48 →  24
+   925104   real  29 |  27 →  28 |  29 |  29 →  29 |  32 →  32
+   925105   real  26 |  25 →  26 |  26 |  26 →  26 |  36 →  35
+   925106   real  12 |  12 →   2 |   4 |  12 →   4 |  32 →  12
+   925107   real  11 |   6 →   3 |   9 |   6 →   9 |  12 →  16
+   925108   real   7 |   3 →   2 |   3 |   3 →   3 |   6 →  12
+   925115   real   2 |   1 →   2 |   2 |   1 →   2 |   4 →   3
+   926001   real  15 |  12 →  12 |  15 |  15 →  15 |  16 →  16
+   926002   real  11 |   4 →   2 |   5 |   6 →   5 |  11 →  12
+   926003   real  10 |   7 →   5 |   7 |   7 →   7 |  12 →  17
+   926004   real  12 |  10 →   6 |  10 |  11 →   9 |  20 →  17
+   926005   real   3 |   1 →   0 |   0 |   2 →   0 |   5 →   0   THIN
+   926008   real   4 |   4 →   4 |   4 |   4 →   4 |   8 →   8
+   928      real  13 |  12 →   1 |   6 |  12 →   6 |  16 →  16
+   929      real   6 |   5 →   4 |   4 |   3 →   4 |   5 →   8
+   940      real  28 |  16 →  17 |  20 |  17 →  19 |  28 →  28
+   941      real  17 |   9 →   3 |   9 |  11 →   9 |  16 →  16
+   942      real   9 |   6 →   4 |   4 |   6 →   4 |   6 →  10
+   943      real  12 |  10 →   7 |   9 |   9 →   8 |  14 →  12
+   944      real  16 |   8 →   3 |   6 |   8 →   6 |   8 →  12
+   949      real  10 |   8 →   1 |   5 |   9 →   5 |  16 →  10
+   950      real   9 |   4 →   3 |   5 |   5 →   5 |   8 →   8
+
+LOST trips (had a slot, now none within 10 min or cut short): 147
+   403/8 Přerov, autobusové nádraží 14:35 → Prostějov, autobusová stanice 15:40: nearest slot 25 min off
+   403/35 Prostějov, autobusová stanice 14:45 → Přerov, autobusové nádraží 15:55: nearest slot 35 min off
+   403/9 Prostějov, autobusová stanice 16:10 → Tovačov, autobusová stanice 16:43: nearest slot 30 min off
+   403/11 Prostějov, autobusová stanice 16:45 → Přerov, autobusové nádraží 17:48: nearest slot 25 min off
+   501/17 Přerov, autobusové nádraží 13:45 → Kojetín, železniční stanice 14:45: nearest slot 24 min off
+   501/20 Kojetín, železniční stanice 14:47 → Přerov, autobusové nádraží 15:40: nearest slot 23 min off
+   501/24 Kojetín, železniční stanice 17:35 → Přerov, autobusové nádraží 18:25: nearest slot 11 min off
+   501/23 Přerov, autobusové nádraží 17:40 → Kojetín, železniční stanice 18:35: nearest slot 19 min off
+   501/25 Přerov, autobusové nádraží 18:40 → Kojetín, železniční stanice 19:30: nearest slot 19 min off
+   502/11 Přerov, autobusové nádraží 13:55 → Líšná, náves 14:23: nearest slot 15 min off
+   502/14 Líšná, náves 14:25 → Přerov, autobusové nádraží 14:54: nearest slot 15 min off
+   503/17 Přerov, autobusové nádraží 16:00 → Horní Nětčice, rozcestí 16:45: nearest slot 15 min off
+   503/18 Horní Nětčice, rozcestí 16:00 → Přerov, autobusové nádraží 16:55: nearest slot 12 min off
+   503/19 Přerov, autobusové nádraží 17:15 → Horní Nětčice, rozcestí 18:09: nearest slot 30 min off
+   503/22 Horní Nětčice, rozcestí 18:15 → Přerov, autobusové nádraží 19:05: nearest slot 27 min off
+   510/22 Tršice, náměstí 12:45 → Přerov, autobusové nádraží 13:12: nearest slot 13 min off
+   510/27 Přerov, autobusové nádraží 15:10 → Tršice, náměstí 15:35: nearest slot 18 min off
+   511/13 Přerov, autobusové nádraží 13:00 → Brodek u Přerova, škola 13:30: nearest slot 14 min off
+   511/18 Brodek u Přerova, škola 13:45 → Přerov, autobusové nádraží 14:15: nearest slot 16 min off
+   511/15 Přerov, autobusové nádraží 13:50 → Císařov, u křižovatky 14:21: nearest slot 36 min off
+   511/20 Císařov, u křižovatky 14:23 → Přerov, autobusové nádraží 14:48: nearest slot 16 min off
+   511/33 Přerov, autobusové nádraží 14:45 → Brodek u Přerova, škola 15:27: its slot stops short of the last stop
+   514/8 Zábeštní Lhota, restaurace 12:55 → Přerov, autobusové nádraží 13:25: nearest slot 33 min off
+   514/5 Přerov, autobusové nádraží 13:30 → Zábeštní Lhota, restaurace 14:00: nearest slot 12 min off
+   515/16 Velký Újezd, autobusová stanice 16:05 → Přerov, autobusové nádraží 16:50: nearest slot 30 min off
+   515/19 Přerov, autobusové nádraží 17:15 → Velký Újezd, autobusová stanice 17:55: nearest slot 35 min off
+   515/20 Velký Újezd, autobusová stanice 18:15 → Přerov, autobusové nádraží 18:55: nearest slot 20 min off
+   516/20 Dolní Újezd, Staměřice, restaurace 17:18 → Přerov, autobusové nádraží 17:55: nearest slot 13 min off
+   516/21 Přerov, autobusové nádraží 18:30 → Dolní Újezd, Staměřice, restaurace 19:10: nearest slot 15 min off
+   516/22 Dolní Újezd, Staměřice, restaurace 18:40 → Přerov, autobusové nádraží 19:20: nearest slot 25 min off
+   517/15 Lipník nad Bečvou, autobusová stanice 13:05 → Lazníky, náves 13:30: nearest slot 20 min off
+   517/9 Lipník nad Bečvou, autobusová stanice 16:30 → Lazníky, náves 16:55: nearest slot 15 min off
+   517/12 Veselíčko, Tupec, náves 19:00 → Lipník nad Bečvou, autobusová stanice 19:20: nearest slot 39 min off
+   518/10 Přerov, autobusové nádraží 12:25 → Lipník nad Bečvou, autobusová stanice 12:55: nearest slot 20 min off
+   518/9 Lipník nad Bečvou, autobusová stanice 13:35 → Přerov, autobusové nádraží 14:06: nearest slot 15 min off
+   518/14 Přerov, autobusové nádraží 14:40 → Lipník nad Bečvou, autobusová stanice 15:12: nearest slot 25 min off
+   518/13 Lipník nad Bečvou, autobusová stanice 16:00 → Přerov, autobusové nádraží 16:30: nearest slot 20 min off
+   518/15 Lipník nad Bečvou, autobusová stanice 18:10 → Přerov, autobusové nádraží 18:38: nearest slot 20 min off
+   519/13 Lipník nad Bečvou, železniční stanice 14:50 → Dolní Újezd, kostel 15:17: nearest slot 14 min off
+   520/6 Lipník nad Bečvou, autobusová stanice 14:05 → Dolní Újezd, kostel 14:15: nearest slot 15 min off
+   520/8 Dolní Újezd, kostel 15:30 → Lipník nad Bečvou, železniční stanice 16:03: nearest slot 25 min off
+   520/15 Lipník nad Bečvou, autobusová stanice 15:57 → Lipník nad Bečvou, železniční stanice 16:32: nearest slot 30 min off
+   522/17 Lipník nad Bečvou, autobusová stanice 12:48 → Přerov, autobusové nádraží 13:35: nearest slot 34 min off
+   522/19 Lipník nad Bečvou, železniční stanice 13:05 → Týn nad Bečvou, točna 13:20: nearest slot 20 min off
+   522/20 Přerov, autobusové nádraží 15:45 → Lipník nad Bečvou, železniční stanice 16:36: nearest slot 13 min off
+   522/27 Lipník nad Bečvou, železniční stanice 15:45 → Přerov, autobusové nádraží 16:47: nearest slot 20 min off
+   522/29 Lipník nad Bečvou, železniční stanice 16:45 → Přerov, autobusové nádraží 17:40: nearest slot 33 min off
+   531/10 Hranice, Středolesí, kostel 12:35 → Hranice, autobusová stanice 13:15: nearest slot 12 min off
+   531/17 Hranice, autobusová stanice 18:40 → Hranice, Středolesí, kostel 19:20: nearest slot 35 min off
+   532/13 Hranice, autobusová stanice 14:40 → Radíkov, točna 15:15: nearest slot 35 min off
+   532/29 Hranice, autobusová stanice 18:50 → Radíkov, točna 19:20: nearest slot 35 min off
+   533/9 Hranice, autobusová stanice 12:35 → Luboměř pod Strážnou 13:38: its slot stops short of the last stop
+   533/18 Potštát, Boškov, točna 13:00 → Hranice, autobusová stanice 13:25: nearest slot 27 min off
+   533/24 Luboměř pod Strážnou 13:50 → Hranice, autobusová stanice 14:30: nearest slot 22 min off
+   533/26 Potštát, Boškov, točna 15:55 → Hranice, autobusová stanice 16:20: nearest slot 28 min off
+   533/30 Potštát, Boškov, točna 17:15 → Hranice, autobusová stanice 17:40: nearest slot 12 min off
+   535/20 Hustopeče nad Bečvou, Vysoká, točna 13:03 → Hranice, autobusová stanice 13:47: nearest slot 17 min off
+   535/26 Hustopeče nad Bečvou, Poruba, točna 14:25 → Hranice, autobusová stanice 15:18: nearest slot 16 min off
+   535/33 Hranice, autobusová stanice 16:45 → Bělotín, Nejdek, svatý Jan Nepomucký 17:20: its slot stops short of the last stop
+   535/34 Hustopeče nad Bečvou, Vysoká, točna 17:05 → Hranice, autobusová stanice 17:45: nearest slot 18 min off
+   536/19 Hranice, autobusová stanice 13:45 → Hustopeče nad Bečvou, Vysoká, točna 14:24: nearest slot 28 min off
+   536/22 Hustopeče nad Bečvou, Vysoká, točna 14:24 → Hranice, autobusová stanice 14:50: nearest slot 17 min off
+   536/13 Hranice, autobusová stanice 14:50 → Černotín, Hluzov, točna 15:12: nearest slot 13 min off
+   536/16 Černotín, Hluzov, točna 15:15 → Hranice, autobusová stanice 15:35: nearest slot 37 min off
+   537/11 Hranice, autobusová stanice 14:15 → Všechovice, autobusová stanice 14:48: nearest slot 19 min off
+   538/8 Horní Újezd, točna 13:00 → Hranice, autobusová stanice 13:40: nearest slot 33 min off
+   538/14 Horní Újezd, točna 15:40 → Hranice, autobusová stanice 16:15: nearest slot 13 min off
+   538/13 Hranice, autobusová stanice 18:40 → Horní Újezd, točna 19:20: nearest slot 32 min off
+   539/24 Rakov, restaurace 14:22 → Hranice, autobusová stanice 14:48: nearest slot 11 min off
+   539/15 Hranice, autobusová stanice 14:30 → Rakov, restaurace 15:00: nearest slot 20 min off
+   925101/49 Přerov, Předmostí, škola 13:10 → Přerov, nemocnice brána 13:36: its slot stops short of the last stop
+   925101/61 Přerov, Předmostí, škola 15:00 → Přerov, nemocnice brána 15:26: its slot stops short of the last stop
+   925102/39 Přerov, Vinary, restaurace 13:45 → Přerov, strojírny 14:11: its slot stops short of the last stop
+   925102/32 Přerov, strojírny 14:15 → Přerov, Vinary, restaurace 14:49: nearest slot 17 min off
+   925102/44 Přerov, autobusové nádraží 16:25 → Přerov, Vinary, restaurace 16:45: nearest slot 17 min off
+   925102/54 Přerov, autobusové nádraží 18:30 → Přerov, Vinary, restaurace 18:52: nearest slot 14 min off
+   925103/25 Přerov, Lověšice, točna 12:25 → Přerov, autobusové nádraží 12:40: nearest slot 20 min off
+   925103/27 Přerov, Lověšice, točna 13:10 → Přerov, autobusové nádraží 13:25: nearest slot 15 min off
+   925103/26 Přerov, autobusové nádraží 13:40 → Přerov, Lověšice, točna 14:00: nearest slot 18 min off
+   925103/29 Přerov, autobusové nádraží 13:55 → Přerov, Henčlov, náves 14:05: nearest slot 24 min off
+   925103/28 Přerov, Henčlov, náves 14:05 → Přerov, Lověšice, točna 14:35: nearest slot 13 min off
+   925103/33 Přerov, Lověšice, točna 14:40 → Přerov, Henčlov, náves 15:05: its slot stops short of the last stop
+   925103/35 Přerov, Lověšice, točna 15:00 → Přerov, autobusové nádraží 15:15: nearest slot 15 min off
+   925103/34 Přerov, autobusové nádraží 15:47 → Přerov, Lověšice, točna 16:07: nearest slot 15 min off
+   925103/36 Přerov, Henčlov, náves 16:05 → Přerov, Lověšice, točna 16:35: nearest slot 11 min off
+   925103/43 Přerov, Lověšice, točna 17:00 → Přerov, autobusové nádraží 17:15: nearest slot 15 min off
+   925103/45 Přerov, Lověšice, točna 17:50 → Přerov, autobusové nádraží 18:05: nearest slot 15 min off
+   925106/15 Přerov, autobusové nádraží 13:00 → Přerov, Kopaniny, výstaviště 13:10: nearest slot 20 min off
+   925106/14 Přerov, Kopaniny, výstaviště 13:10 → Přerov, autobusové nádraží 13:21: nearest slot 18 min off
+   925106/17 Přerov, autobusové nádraží 13:30 → Přerov, Kopaniny, výstaviště 13:40: nearest slot 30 min off
+   925106/16 Přerov, Kopaniny, výstaviště 13:40 → Přerov, autobusové nádraží 13:54: nearest slot 32 min off
+   925106/21 Přerov, autobusové nádraží 14:30 → Přerov, Kopaniny, výstaviště 14:40: nearest slot 30 min off
+   925106/20 Přerov, Kopaniny, výstaviště 14:40 → Přerov, autobusové nádraží 14:51: nearest slot 28 min off
+   925106/23 Přerov, autobusové nádraží 15:00 → Přerov, Kopaniny, výstaviště 15:10: nearest slot 20 min off
+   925106/22 Přerov, Kopaniny, výstaviště 15:10 → Přerov, autobusové nádraží 15:21: nearest slot 22 min off
+   925107/16 Přerov, Žeravice, náves 14:10 → Přerov, autobusové nádraží 14:36: nearest slot 12 min off
+   925107/17 Přerov, autobusové nádraží 15:05 → Přerov, Žeravice, náves 15:30: nearest slot 15 min off
+   925108/51 Přerov, Předmostí, škola 13:35 → Přerov, nemocnice brána 13:57: nearest slot 35 min off
+   925108/58 Přerov, nemocnice brána 14:13 → Přerov, Předmostí, škola 14:37: nearest slot 30 min off
+   926002/16 Teplice nad Bečvou, Zbrašov 14:10 → Hranice, Lhotka, náves 14:40: nearest slot 11 min off
+   926002/18 Teplice nad Bečvou, Zbrašov 15:30 → Hranice, Lhotka, náves 16:00: nearest slot 11 min off
+   926002/19 Hranice, autobusová stanice 16:40 → Teplice nad Bečvou, Zbrašov 16:58: nearest slot 12 min off
+   926003/7 Hranice, Schäfer 15:38 → Hranice, Slavíč, škola 16:01: nearest slot 28 min off
+   926003/8 Hranice, Slavíč, škola 16:02 → Hranice, autobusová stanice 16:25: nearest slot 27 min off
+   926004/12 Hranice, domov seniorů 12:47 → Hranice, Schäfer 13:11: nearest slot 13 min off
+   926004/17 Hranice, Studentská 15:30 → Hranice, Struhlovsko 15:47: its slot stops short of the last stop
+   926004/18 Hranice, Struhlovsko 15:54 → Hranice, Schäfer 16:06: nearest slot 15 min off
+   926005/6 Hranice, Lhotka, náves 14:40 → Hranice, autobusová stanice 14:50: no slot
+   926005/12 Hranice, Lhotka, náves 16:00 → Hranice, autobusová stanice 16:10: no slot
+   928/13 Hranice, autobusová stanice 12:20 → Spálov, obecní úřad 13:02: nearest slot 15 min off
+   928/45 Hranice, autobusová stanice 13:40 → Spálov, obecní úřad 14:15: nearest slot 25 min off
+   928/42 Spálov, obecní úřad 14:20 → Hranice, autobusová stanice 14:55: nearest slot 15 min off
+   928/41 Hranice, autobusová stanice 14:40 → Partutovice, horní konec 15:10: nearest slot 25 min off
+   928/26 Partutovice, horní konec 16:30 → Hranice, autobusová stanice 16:45: nearest slot 13 min off
+   928/19 Hranice, autobusová stanice 16:50 → Spálov, obecní úřad 17:40: nearest slot 15 min off
+   928/20 Spálov, obecní úřad 17:45 → Hranice, autobusová stanice 18:15: nearest slot 20 min off
+   929/6 Bělotín, střed 12:45 → Polom, rozcestí k železniční stanici 13:03: nearest slot 11 min off
+   940/28 Stříbrnice, restaurace 13:20 → Kojetín, železniční stanice 13:34: nearest slot 30 min off
+   940/23 Kojetín, železniční stanice 13:35 → Stříbrnice, restaurace 13:58: nearest slot 25 min off
+   940/32 Vlkoš, u kostela 14:08 → Přerov, autobusové nádraží 14:27: nearest slot 14 min off
+   940/29 Přerov, autobusové nádraží 14:40 → Vlkoš, u kostela 15:00: its slot stops short of the last stop
+   940/31 Kojetín, železniční stanice 14:45 → Stříbrnice, restaurace 15:08: nearest slot 15 min off
+   940/34 Stříbrnice, restaurace 15:08 → Kojetín, železniční stanice 15:28: nearest slot 42 min off
+   940/37 Přerov, autobusové nádraží 17:30 → Vlkoš, u kostela 17:45: nearest slot 30 min off
+   941/16 Bystřice pod Hostýnem, autobusová stanice 13:50 → Přerov, autobusové nádraží 14:27: nearest slot 12 min off
+   941/18 Dřevohostice, náměstí 14:05 → Přerov, autobusové nádraží 14:25: nearest slot 15 min off
+   941/19 Přerov, autobusové nádraží 16:05 → Bystřice pod Hostýnem, autobusová stanice 16:42: nearest slot 15 min off
+   941/24 Bystřice pod Hostýnem, autobusová stanice 16:15 → Přerov, autobusové nádraží 16:50: nearest slot 23 min off
+   941/26 Bystřice pod Hostýnem, autobusová stanice 17:00 → Přerov, autobusové nádraží 17:37: nearest slot 22 min off
+   941/23 Přerov, autobusové nádraží 17:05 → Bystřice pod Hostýnem, autobusová stanice 17:42: nearest slot 15 min off
+   942/9 Přerov, autobusové nádraží 14:45 → Kostelec u Holešova, náměstí 15:15: nearest slot 17 min off
+   942/12 Kostelec u Holešova, náměstí 15:28 → Přerov, autobusové nádraží 15:55: nearest slot 21 min off
+   942/11 Přerov, autobusové nádraží 16:15 → Kostelec u Holešova, Karlovice, restaurace 16:47: nearest slot 13 min off
+   943/23 Přerov, autobusové nádraží 14:50 → Všechovice, autobusová stanice 15:48: its slot stops short of the last stop
+   943/25 Přerov, autobusové nádraží 16:05 → Všechovice, autobusová stanice 17:05: nearest slot 25 min off
+   943/26 Všechovice, autobusová stanice 17:33 → Dřevohostice, náměstí 18:13: nearest slot 50 min off
+   943/29 Dřevohostice, náměstí 19:00 → Všechovice, autobusová stanice 19:30: nearest slot 59 min off
+   944/17 Soběchleby, kostel 13:10 → Bystřice pod Hostýnem, autobusová stanice 13:35: nearest slot 25 min off
+   944/18 Bystřice pod Hostýnem, autobusová stanice 14:05 → Žákovice, kulturní dům 14:20: nearest slot 37 min off
+   944/21 Žákovice, kulturní dům 14:20 → Bystřice pod Hostýnem, autobusová stanice 14:35: nearest slot 35 min off
+   944/28 Bystřice pod Hostýnem, autobusová stanice 16:40 → Lipník nad Bečvou, železniční stanice 17:40: nearest slot 32 min off
+   944/30 Žákovice, kulturní dům 17:55 → Lipník nad Bečvou, autobusová stanice 18:31: nearest slot 12 min off
+   949/9 Hranice, autobusová stanice 12:05 → Dolní Těšice, Obecní úřad 12:45: nearest slot 15 min off
+   949/15 Hranice, autobusová stanice 13:50 → Kelč, autobusová stanice 14:26: nearest slot 30 min off
+   949/16 Kelč, autobusová stanice 14:33 → Hranice, autobusová stanice 15:09: nearest slot 23 min off
+   949/23 Hranice, autobusová stanice 18:50 → Dolní Těšice, Obecní úřad 19:30: nearest slot 30 min off
+   950/14 Bystřice pod Hostýnem, autobusová stanice 16:50 → Hranice, autobusová stanice 17:35: nearest slot 42 min off
+
+5. STOPS no longer served by any line: 8
+   Biskupice, hřbitov
+   Ivaň, rozcestí
+   Klopotovice
+   Lipník nad Bečvou, Trnávka
+   Polom, rozcestí k železniční stanice
+   Potštát, škola
+   Přerov, Drůbežárny
+   Tovačov, Prostějovská
+
+6. BUSES 106 → 84; Simutrans lines 78 → 74, unchanged 5
+   gone: 101 + 108 nemocnice (1), 108 + 101 nemocnice (1), 102 Lipnická (1), MHD Hranice 2 + 5 (1), MHD Hranice 4 + 3 (1), 403 Tovačov (1), 511 Brodek (1), 511 Císařov (1), 522 Týn (2), 517 + 520 (1), 519 + 520 (1), 944 Žákovice (1), 940 Kojetín (1), 533 (1), 535 Poruba (1), 536 Hluzov (1), 536 Milotice (1), 537 Provodovice (1), 539 Rakov (2), 928 Partutovice (2), 949 Kelč (2), 920930 (1), 920930 Opava (1)
+   new: 101 nemocnice (1), 108 (1), 112 (1), MHD Hranice 2 (1), MHD Hranice 4 + 3 CTP (1), 511 (1), 522 Lhota (1), 942 Říkovice (1), 940 Stříbrnice (1), 940 Chropyně (1), 519 Slavkov (1), 520 Dolní Újezd (1), 533 Boškov (1), 536 Skalička (1), 539 Býškovice (1), 928 Luboměř (1), 929 Polom (1), 930 Opava (1), 930 Hranice (2)
+   changed: 101 Kozlovice (1 → 1), 102 (3 → 1), 102 strojírny (3 → 1), 103 (2 → 1), 103 Henčlov (2 → 1), 104 (2 → 2), 115 + 105 Dluhonice (1 → 1), 106 (1 → 1), 107 (1 → 1), MHD Hranice 1 (1 → 1), MHD Hranice 3 (1 → 1), MHD Hranice 4 (1 → 1), MHD Hranice 8 (1 → 1), 403 (2 → 2), 501 (2 → 2), 502 (1 → 1), 503 (2 → 2), 510 (1 → 1), 511 Krčmaň (1 → 1), 512 (1 → 1), 513 (1 → 1), 514 (2 → 1), 515 (1 → 1), 515 Kozlov (1 → 1), 516 (2 → 2), 518 (1 → 1), 522 (2 → 1), 523 (1 → 1), 941 (2 → 2), 942 (1 → 1), 943 (2 → 1), 943 Turovice (1 → 1), 940 Vlkoš (1 → 1), 517 (1 → 1), 519 (1 → 1), 520 (1 → 1), 944 (1 → 2), 531 (1 → 1), 532 (1 → 1), 533 Luboměř (1 → 1), 535 (2 → 1), 535 Nejdek (2 → 1), 536 (1 → 1), 537 (2 → 1), 538 (1 → 1), 539 (2 → 1), 928 (2 → 1), 929 (1 → 1), 949 (2 → 1), 950 (2 → 1)

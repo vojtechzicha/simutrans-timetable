@@ -1,0 +1,184 @@
+# Simplify check, prostejovsko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 10)
+2. SWITCH: 1 Simutrans lines change number; each must be a through join
+   445 444 + 445: 444 / 445
+
+3-4. TRIPS and RATE of the public lines that changed (43): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   301      real   7 |   2 →   2 |   5 |   2 →   4 |   2 →   8
+   400      real  23 |  17 →   7 |  10 |  14 →   9 |  16 →  21
+   401      real  16 |  10 →   4 |   7 |  10 →   7 |  10 →  16
+   402      real  14 |  12 →   7 |  11 |  12 →  11 |  12 →  16
+   404      real   5 |   4 →   5 |   5 |   4 →   5 |   4 →   6
+   405      real  10 |   4 →   2 |   4 |   4 →   4 |   4 →  11
+   406      real   8 |   6 →   2 |   3 |   6 →   3 |   6 →   8
+   408      real   8 |   6 →   5 |   6 |   6 →   6 |   9 →   8
+   409      real   9 |   5 →   5 |   7 |   5 →   6 |   5 →  12
+   410      real  13 |   8 →   6 |  11 |  11 →  11 |  16 →  16
+   412      real  12 |   9 →   2 |   5 |   9 →   5 |   9 →  12
+   430      real  13 |   8 →   5 |   7 |   8 →   6 |   8 →  16
+   431      real   8 |   6 →   7 |   7 |   6 →   7 |   6 →  14
+   433      real   4 |   3 →   2 |   2 |   3 →   2 |   3 →   3
+   434      real  11 |   8 →   4 |   5 |   8 →   5 |   8 →  10
+   435      real   4 |   4 →   4 |   4 |   4 →   4 |   4 →   4
+   436      real   8 |   5 →   4 |   5 |   5 →   5 |   6 →  11
+   437      real  12 |   8 →   4 |   5 |   8 →   5 |   8 →  16
+   438      real  11 |   7 →   4 |   8 |   7 →   8 |   8 →  16
+   439      real  14 |   6 →   7 |   8 |   6 →   6 |   6 →  14
+   440      real   9 |   3 →   1 |   2 |   3 →   2 |   4 →  12
+   441      real   9 |   6 →   4 |   5 |   6 →   5 |   6 →  11
+   442      real   7 |   4 →   3 |   4 |   4 →   4 |   4 →  10
+   446      real   6 |   6 →   4 |   4 |   6 →   4 |   6 →   4   THIN
+   447      real  14 |  11 →   9 |  11 |  11 →  11 |  11 →  14
+   449      real   4 |   0 →   4 |   4 |   0 →   4 |   4 →   4
+   785002   real  22 |  14 →   5 |  19 |  17 →  19 |  24 →  24
+   785004   real  35 |  24 →  15 |  32 |  33 →  32 |  48 →  32   THIN
+   785005   real  35 |  21 →  23 |  34 |  35 →  34 |  32 →  32
+   785007   real   4 |   4 →   4 |   4 |   4 →   4 |   4 →   4
+   785009   real  19 |  13 →   6 |  12 |  13 →  12 |  12 →  16
+   785011   real  14 |  14 →   4 |  10 |  14 →  10 |  14 →  16
+   785019   real  22 |   8 →   8 |  18 |   8 →  18 |   8 →  24
+   785021   real   7 |   6 →   3 |   4 |   6 →   4 |   6 →   8
+   785032   real  17 |   9 →  11 |  14 |  14 →  14 |  20 →  20
+   785041   real   8 |   8 →   2 |   4 |   8 →   4 |   8 →   8
+   785061   real  19 |  10 →   6 |  10 |  13 →  10 |  10 →  16
+   931      real   7 |   6 →   4 |   4 |   6 →   4 |   6 →  13
+   932      real  21 |  15 →  11 |  15 |  15 →  13 |  15 →  20
+   933      real  14 |  11 →   4 |   5 |  11 →   5 |  11 →  11
+   934      real  20 |  13 →   6 |   9 |  13 →   7 |  13 →  15
+   957      real  14 |   9 →   8 |  11 |  11 →  11 |  16 →  16
+   961      real  20 |  13 →  12 |  14 |  13 →  11 |  14 →  22
+
+LOST trips (had a slot, now none within 10 min or cut short): 114
+   400/65 Prostějov, autobusová stanice 13:30 → Olomouc, Tržnice plocha 14:02: nearest slot 15 min off
+   400/27 Prostějov, autobusová stanice 14:05 → Olomouc, Tržnice plocha 14:35: nearest slot 20 min off
+   400/29 Olšany u Prostějova, u parku 15:05 → Olomouc, Tržnice plocha 15:28: nearest slot 20 min off
+   400/74 Olšany u Prostějova, u parku 15:07 → Prostějov, autobusová stanice 15:26: nearest slot 12 min off
+   400/42 Olomouc, Tržnice plocha 15:35 → Prostějov, autobusová stanice 16:10: nearest slot 20 min off
+   400/31 Prostějov, autobusová stanice 15:45 → Olomouc, Tržnice plocha 16:19: nearest slot 15 min off
+   400/23 Prostějov, autobusová stanice 16:30 → Olomouc, autobusové nádraží 17:15: nearest slot 15 min off
+   400/44 Olomouc, autobusové nádraží 17:25 → Prostějov, autobusová stanice 18:15: nearest slot 15 min off
+   400/35 Prostějov, autobusová stanice 17:50 → Olomouc, Tržnice plocha 18:25: nearest slot 20 min off
+   400/32 Olomouc, Tržnice plocha 18:35 → Prostějov, autobusová stanice 19:10: nearest slot 20 min off
+   401/16 Lutín, Sigma 12:50 → Prostějov, autobusová stanice 13:28: nearest slot 20 min off
+   401/15 Prostějov, autobusová stanice 13:10 → Lutín, Sigma 13:50: nearest slot 20 min off
+   401/19 Prostějov, autobusová stanice 14:45 → Lutín, Sigma 15:27: nearest slot 15 min off
+   401/24 Lutín, Sigma 16:15 → Prostějov, autobusová stanice 16:50: nearest slot 15 min off
+   401/26 Lutín, Sigma 17:00 → Prostějov, autobusová stanice 17:36: nearest slot 30 min off
+   401/25 Prostějov, autobusová stanice 17:15 → Lutín, Sigma 17:52: nearest slot 15 min off
+   402/16 Držovice, točna 14:05 → Prostějov, autobusová stanice 14:20: nearest slot 15 min off
+   402/17 Prostějov, autobusová stanice 14:50 → Držovice, točna 15:08: nearest slot 15 min off
+   402/18 Držovice, točna 15:10 → Prostějov, autobusová stanice 15:25: nearest slot 20 min off
+   405/18 Oplocany, restaurace 16:00 → Prostějov, autobusová stanice 16:43: nearest slot 15 min off
+   405/22 Oplocany, restaurace 18:00 → Prostějov, autobusová stanice 18:40: nearest slot 45 min off
+   406/9 Otaslavice, pošta 12:55 → Nezamyslice, ZŠ 13:20: nearest slot 35 min off
+   406/8 Nezamyslice, ZŠ 13:25 → Brodek u Prostějova 13:47: nearest slot 55 min off
+   406/11 Otaslavice, pošta 13:45 → Nezamyslice, ZŠ 14:45: nearest slot 15 min off
+   406/10 Nezamyslice, ZŠ 14:50 → Otaslavice, pošta 15:22: nearest slot 20 min off
+   409/17 Prostějov, autobusová stanice 14:15 → Otaslavice, pošta 14:43: nearest slot 35 min off
+   409/16 Otaslavice, pošta 14:45 → Prostějov, autobusová stanice 15:10: nearest slot 20 min off
+   412/105 Biskupice 13:33 → Olšany u Prostějova, u parku 13:49: nearest slot 21 min off
+   412/110 Olšany u Prostějova, u parku 13:50 → Biskupice 14:09: nearest slot 30 min off
+   412/111 Biskupice 14:10 → Lutín, Sigma 14:30: nearest slot 16 min off
+   412/29 Prostějov, autobusová stanice 14:35 → Olšany u Prostějova, u parku 15:04: nearest slot 25 min off
+   412/112 Lutín, Sigma 14:50 → Biskupice 15:14: nearest slot 34 min off
+   430/13 Prostějov, autobusová stanice 13:35 → Prostějovičky, točna 14:12: nearest slot 20 min off
+   430/15 Prostějov, autobusová stanice 15:00 → Prostějovičky, točna 15:32: nearest slot 15 min off
+   430/22 Prostějovičky, točna 15:40 → Prostějov, autobusová stanice 16:15: nearest slot 33 min off
+   430/24 Prostějovičky, točna 17:50 → Prostějov, autobusová stanice 18:25: nearest slot 23 min off
+   433/13 Protivanov 14:20 → Protivanov, ZŠ 14:55: nearest slot 28 min off
+   434/9 Prostějov, autobusová stanice 12:15 → Lipová, točna 13:06: nearest slot 15 min off
+   434/16 Lipová, točna 14:50 → Prostějov, autobusová stanice 15:35: nearest slot 17 min off
+   434/17 Prostějov, autobusová stanice 14:50 → Protivanov 15:44: nearest slot 40 min off
+   434/30 Plumlov, Ohrozimská 17:11 → Prostějov, autobusová stanice 17:31: nearest slot 41 min off
+   436/20 Horní Štěpánov, točna 16:30 → Prostějov, autobusová stanice 17:33: nearest slot 30 min off
+   437/5 Prostějov, autobusová stanice 12:50 → Konice, autobusová stanice 13:50: nearest slot 25 min off
+   437/211 Prostějov, autobusová stanice 13:25 → Stražisko, Maleny 14:01: nearest slot 15 min off
+   437/212 Stražisko, Maleny 14:03 → Prostějov, autobusová stanice 14:39: nearest slot 17 min off
+   437/9 Prostějov, autobusová stanice 14:45 → Stražisko, Maleny 15:23: nearest slot 20 min off
+   437/218 Stražisko, Maleny 15:25 → Prostějov, autobusová stanice 16:00: nearest slot 21 min off
+   438/20 Konice, autobusová stanice 14:30 → Prostějov, autobusová stanice 15:12: nearest slot 14 min off
+   439/19 Konice, autobusová stanice 13:13 → Olomouc, autobusové nádraží 14:30: nearest slot 25 min off
+   439/22 Olomouc, autobusové nádraží 15:05 → Čechy pod Kosířem, pošta 15:58: its slot stops short of the last stop
+   439/25 Konice, autobusová stanice 15:35 → Olomouc, autobusové nádraží 17:19: nearest slot 35 min off
+   439/27 Čechy pod Kosířem, pošta 16:02 → Olomouc, autobusové nádraží 16:50: nearest slot 31 min off
+   440/18 Kladky, ZŠ 15:35 → Prostějov, autobusová stanice 16:52: nearest slot 24 min off
+   441/15 Prostějov, autobusová stanice 14:50 → Polomí 15:48: nearest slot 40 min off
+   441/18 Polomí 15:55 → Prostějov, autobusová stanice 16:53: nearest slot 42 min off
+   442/8 Olomouc, autobusové nádraží 15:00 → Raková u Konice 16:20: nearest slot 30 min off
+   442/9 Raková u Konice 16:30 → Olomouc, autobusové nádraží 17:46: nearest slot 32 min off
+   446/10 Kladky, ZŠ 13:51 → Ludmírov, Na srdéčku 14:03: nearest slot 28 min off
+   446/14 Vysoká, hasičská zbrojnice 15:18 → Kladky, ZŠ 15:25: nearest slot 37 min off
+   447/27 Hvozd 16:05 → Ludmírov, Ospělov 16:17: nearest slot 13 min off
+   785004/71 Prostějov, autobusová stanice 14:22 → Prostějov, Domamyslice 14:42: nearest slot 13 min off
+   785004/62 Prostějov, Domamyslice 15:40 → Prostějov, autobusová stanice 15:59: nearest slot 13 min off
+   785005/58 Prostějov, nemocnice 15:25 → Prostějov, Čechůvky 15:49: nearest slot 13 min off
+   785009/48 Prostějov, nemocnice 12:35 → Prostějov, autobusová stanice 12:48: nearest slot 20 min off
+   785009/14 Prostějov, autobusová stanice 13:35 → Prostějov, Průmyslová zóna B 13:43: nearest slot 11 min off
+   785009/33 Prostějov, Průmyslová zóna B 14:15 → Prostějov, nemocnice 14:37: nearest slot 25 min off
+   785011/31 Prostějov, autobusová stanice 12:45 → Prostějov, Žešov 13:01: nearest slot 15 min off
+   785011/34 Prostějov, Žešov 13:05 → Prostějov, autobusová stanice 13:22: nearest slot 15 min off
+   785011/29 Prostějov, autobusová stanice 17:12 → Prostějov, Žešov 17:27: nearest slot 18 min off
+   785011/32 Prostějov, Žešov 17:28 → Prostějov, autobusová stanice 17:45: nearest slot 22 min off
+   785021/25 Prostějov, autobusová stanice 13:20 → Prostějov, nemocnice 13:40: nearest slot 50 min off
+   785021/13 Prostějov, autobusová stanice 16:40 → Prostějov, nemocnice 17:00: nearest slot 30 min off
+   785021/16 Prostějov, nemocnice 17:10 → Prostějov, autobusová stanice 17:30: nearest slot 30 min off
+   785041/13 Prostějov, autobusová stanice 13:58 → Prostějov, Domamyslice 14:13: nearest slot 58 min off
+   785041/6 Prostějov, Domamyslice 14:20 → Prostějov, autobusová stanice 14:35: nearest slot 23 min off
+   785041/2 Prostějov, Domamyslice 15:00 → Prostějov, autobusová stanice 15:15: nearest slot 17 min off
+   785041/17 Prostějov, autobusová stanice 15:35 → Prostějov, Domamyslice 15:50: nearest slot 35 min off
+   785061/33 Prostějov, autobusová stanice 13:30 → Prostějov, Domamyslice 13:50: nearest slot 20 min off
+   785061/21 Prostějov, autobusová stanice 13:40 → Prostějov, Domamyslice 14:00: nearest slot 30 min off
+   785061/48 Prostějov, Domamyslice 13:52 → Prostějov, autobusová stanice 14:14: nearest slot 17 min off
+   785061/16 Prostějov, Domamyslice 14:10 → Prostějov, autobusová stanice 14:32: nearest slot 25 min off
+   785061/23 Prostějov, autobusová stanice 14:35 → Prostějov, Domamyslice 14:55: nearest slot 25 min off
+   785061/18 Prostějov, Domamyslice 14:52 → Prostějov, autobusová stanice 15:14: nearest slot 17 min off
+   785061/51 Prostějov, nemocnice 14:54 → Prostějov, Domamyslice 15:00: nearest slot 27 min off
+   785061/20 Prostějov, Domamyslice 15:52 → Prostějov, autobusová stanice 16:14: nearest slot 17 min off
+   931/15 Prostějov, autobusová stanice 14:45 → Kojetín, železniční stanice 15:25: nearest slot 30 min off
+   931/18 Kojetín, železniční stanice 19:40 → Prostějov, autobusová stanice 20:15: nearest slot 38 min off
+   932/3 Prostějov, autobusová stanice 13:40 → Obědkovice, U křížku 14:07: nearest slot 18 min off
+   932/38 Vřesovice 14:05 → Prostějov, autobusová stanice 14:33: nearest slot 42 min off
+   932/34 Obědkovice, U křížku 14:07 → Prostějov, autobusová stanice 14:35: nearest slot 39 min off
+   932/21 Skalka, lázně 14:21 → Němčice nad Hanou, nákupní středisko 14:43: nearest slot 11 min off
+   932/22 Němčice nad Hanou, nákupní středisko 14:45 → Skalka, lázně 15:14: its slot stops short of the last stop
+   933/21 Prostějov, autobusová stanice 12:30 → Dřínov 13:51: nearest slot 35 min off
+   933/25 Prostějov, autobusová stanice 13:55 → Pavlovice u Kojetína, Unčice 15:10: nearest slot 30 min off
+   933/27 Prostějov, autobusová stanice 14:35 → Dřínov 15:26: nearest slot 20 min off
+   933/23 Němčice nad Hanou, nákupní středisko 15:00 → Pavlovice u Kojetína 15:11: nearest slot 17 min off
+   933/24 Dřínov 15:30 → Prostějov, autobusová stanice 16:10: nearest slot 17 min off
+   933/31 Němčice nad Hanou, železniční stanice 15:35 → Pavlovice u Kojetína, Unčice 16:05: nearest slot 15 min off
+   933/26 Pavlovice u Kojetína, Unčice 16:05 → Němčice nad Hanou, železniční stanice 16:20: nearest slot 35 min off
+   933/28 Dřínov 18:00 → Prostějov, autobusová stanice 18:55: nearest slot 13 min off
+   934/25 Prostějov, autobusová stanice 12:55 → Morkovice-Slížany, Morkovice, železniční stanice 14:08: nearest slot 25 min off
+   934/27 Prostějov, autobusová stanice 13:38 → Vřesovice 14:03: nearest slot 22 min off
+   934/38 Morkovice-Slížany, Morkovice, železniční stanice 14:15 → Nezamyslice, železniční stanice 14:40: nearest slot 19 min off
+   934/37 Nezamyslice, železniční stanice 14:45 → Morkovice-Slížany, Morkovice, náměstí 15:09: its slot stops short of the last stop
+   934/29 Prostějov, autobusová stanice 15:10 → Nezamyslice, železniční stanice 15:50: nearest slot 20 min off
+   934/40 Morkovice-Slížany, Morkovice, náměstí 15:12 → Nezamyslice, železniční stanice 15:34: nearest slot 16 min off
+   934/41 Nezamyslice, železniční stanice 15:45 → Uhřice 16:14: nearest slot 22 min off
+   961/20 Plumlov, Hamry, točna 13:21 → Plumlov, Ohrozimská 13:29: its slot stops short of the last stop
+   961/29 Prostějov, autobusová stanice 14:40 → Protivanov 15:25: its slot stops short of the last stop
+   961/50 Boskovice, autobusové stanoviště 14:40 → Prostějov, autobusová stanice 16:05: nearest slot 20 min off
+   961/1 Protivanov, ZŠ 15:08 → Protivanov, ZŠ 15:24: nearest slot 25 min off
+   961/45 Prostějov, autobusová stanice 15:15 → Boskovice, autobusové stanoviště 16:48: nearest slot 30 min off
+   961/30 Protivanov 16:48 → Plumlov, Ohrozimská 17:10: its slot stops short of the last stop
+   961/34 Protivanov 18:00 → Prostějov, autobusová stanice 18:45: nearest slot 27 min off
+
+5. STOPS no longer served by any line: 11
+   Boskovice, autobusová stanice
+   Bystročice, Žerůvky, kaplička
+   Laškov, Dvorek
+   Mořice, křižovatka
+   Němčice nad Hanou, Novosady
+   Obědkovice, U křížku
+   Olomouc, Foerstrova
+   Olšany u Prostějova, sokolovna
+   Prostějov, sídliště E.Beneše
+   Tištín, Trávník
+   Vrchoslavice, kostel
+
+6. BUSES 100 → 87; Simutrans lines 72 → 67, unchanged 8
+   gone: 412 + 400 (1), 409 + 406 + 408 (1), 406 + 409 (1), 431 Niva (1), 431 Otinoves (1), 433 + 961 (1), 961 + 434 (1), 961 Hamry + 434 (1), 434 + 435 (1), 436 + 435 (1), 438 Březsko (1), 439 Luběnice (1), 439 Čechy (1), 446 + 447 (1), 933 + 932 Dřínov (1), 934 + 932 + 933 (1), 933 + 934 Unčice (1), 934 Morkovice (1), 934 + 933 (1)
+   new: 405 Bedihošť (1), 406 (1), 430 Ohrozim (1), 431 Nové Sady (1), 433 (1), 435 (1), 435 Skřípov (1), 961 Hamry (2), 439 Lutín (2), 447 (1), 932 Pivín (1), 933 (2), 934 Němčice (1), 780853 (2)
+   changed: 400 (2 → 1), 400 Bystročice (3 → 2), 401 (3 → 2), 402 (1 → 1), 412 (1 → 1), 404 (1 → 2), 405 (1 → 1), 409 (1 → 1), 410 (2 → 2), 957 (2 → 2), 430 (1 → 1), 431 (1 → 2), 434 (2 → 2), 961 (1 → 1), 961 Boskovice (1 → 1), 961 Benešov (1 → 1), 436 (2 → 2), 437 (1 → 1), 437 Maleny (1 → 1), 438 (1 → 2), 439 (1 → 1), 440 (2 → 2), 441 (1 → 2), 442 (2 → 2), 446 (1 → 1), 447 Březsko (1 → 1), 449 (1 → 1), 935 (1 → 1), 301 (1 → 1), 931 (1 → 1), 932 (1 → 1), 932 Skalka (1 → 2), 934 (1 → 2), MHD Prostějov 2 (3 → 1), MHD Prostějov 4 (4 → 2), MHD Prostějov 5 (3 → 2), MHD Prostějov 7 (1 → 1), MHD Prostějov 9 (4 → 1), MHD Prostějov 11 (2 → 1), MHD Prostějov 19 (1 → 1), MHD Prostějov 21 (1 → 1), MHD Prostějov 32 (2 → 1), MHD Prostějov 32 OC (1 → 1), MHD Prostějov 41 (3 → 1), MHD Prostějov 61 (4 → 1)

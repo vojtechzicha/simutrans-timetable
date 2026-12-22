@@ -1,0 +1,128 @@
+======== sumpersko-jesenicko 61 legs read at a midpoint
+[ok] 206: autobusová stanice -> hřbitov (core_to Chromeč, náves)
+      afternoon trips {'term': 3, 'path': 3}; window slots [('13:27', 'empty', ''), ('14:47', 'empty', '')]
+[ok] 206: hřbitov -> autobusová stanice (knot Chromeč, náves)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('14:10', 'path', 'Olšany, závod')]
+[ok] 206 Štíty: autobusová stanice -> náměstí (core_to Písařov, točna)
+      afternoon trips {'term': 1}; window slots [('15:05', 'term', 'Štíty, náměstí')]
+[ok] 206 Štíty: náměstí -> autobusová stanice (knot Písařov, točna)
+      afternoon trips {'term': 1}; window slots []
+[ok] 219: autobusová stanice -> kostel (core_to Olšany, závod)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('16:15', 'empty', '')]
+[ok] 219: kostel -> autobusová stanice (knot Olšany, závod)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('17:17', 'term', 'Janoušov, kostel')]
+[beyond] 203: autobusová stanice -> obecní úřad (core_to Dolní Studénky, kostel)
+      afternoon trips {'beyond': 1, 'path': 1, 'term': 1}; window slots [('13:57', 'empty', ''), ('15:27', 'empty', '')]
+      ends off the path: {'beyond: Brníčko, pod lipami': 1}
+[SLOT-BRANCH] 203: obecní úřad -> autobusová stanice (knot Dolní Studénky, kostel)
+      afternoon trips {'branch': 3, 'term': 2}; window slots [('14:31', 'branch', 'Brníčko, pod lipami')]
+      ends off the path: {'branch: Dlouhomilov, u Langrů': 1, 'branch: Brníčko, rozcestí': 1, 'branch: Brníčko, pod lipami': 1}
+[ok] 203 Dlouhomilov: autobusová stanice -> u Langrů (core_to Dolní Studénky, kostel)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('14:42', 'empty', '')]
+[ok] 203 Dlouhomilov: u Langrů -> autobusová stanice (knot Dolní Studénky, kostel)
+      afternoon trips {'path': 2}; window slots [('14:02', 'path', 'Dolní Studénky, kostel'), ('15:32', 'empty', '')]
+[ok] 203 + 232: autobusová stanice -> autobusová stanice (core_to Dolní Studénky, Třemešek)
+      afternoon trips {}; window slots []
+[ok] 203 + 232: Lidická krytý bazén -> Lidická krytý bazén (core_to Dolní Studénky, Třemešek)
+      afternoon trips {'term': 1}; window slots [('15:50', 'term', 'Šumperk, Lidická krytý bazén')]
+[ok] 204: autobusová stanice -> Třemešek, konečná (core_to Libina, náměstí)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('16:10', 'empty', ''), ('17:30', 'empty', '')]
+[ok] 204: Třemešek, konečná -> autobusová stanice (knot Libina, náměstí)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('16:33', 'path', 'Oskava, horní závod')]
+[ok] 205: autobusová stanice -> Třemešek, konečná (core_to Nový Malín, č. 212)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:50', 'term', 'Oskava, Třemešek, konečná')]
+[ok] 205: Třemešek, konečná -> autobusová stanice (knot Nový Malín, č. 212)
+      afternoon trips {'path': 2}; window slots [('15:55', 'empty', '')]
+[ok] 209: autobusová stanice -> rozcestí Habartice (core_to Hanušovice, Potraviny)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('14:00', 'empty', '')]
+[ok] 209: rozcestí Habartice -> autobusová stanice (knot Hanušovice, Potraviny)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('14:16', 'empty', '')]
+[ok] 227: Potraviny -> pošta (core_to Malá Morava, Podlesí, radnice)
+      afternoon trips {'term': 1}; window slots []
+[ok] 213: náměstí -> náměstí (core_to Staré Město, Kunčice, točna)
+      afternoon trips {'term': 1}; window slots [('13:30', 'term', 'Staré Město, náměstí')]
+[ok] 213: náměstí -> náměstí (core_to Staré Město, Chrastice, točna)
+      afternoon trips {'path': 1}; window slots [('14:05', 'path', 'Staré Město, Chrastice, točna')]
+[ok] 213: náměstí -> Potraviny (core_to Staré Město, Kunčice, točna)
+      afternoon trips {'path': 1}; window slots []
+[BRANCH] 220: železniční stanice -> Horní Bohdíkov (core_to Jindřichov, Habartice, konečná)
+      afternoon trips {'branch': 1, 'path': 1}; window slots [('15:45', 'path', 'Jindřichov, železniční stanice')]
+      ends off the path: {'branch: Hanušovice, Potraviny': 1}
+[BRANCH] 215: autobusová stanice -> Rudoltice, Rychta (core_to Petrov nad Desnou, zastávka)
+      afternoon trips {'branch': 1, 'term': 1, 'path': 1}; window slots [('15:24', 'empty', '')]
+      ends off the path: {'branch: Vernířovice, Sedm Dvorů, hájenka': 1}
+[ok] 215: Rudoltice, Rychta -> autobusová stanice (knot Petrov nad Desnou, u konečné železniční )
+      afternoon trips {'term': 1}; window slots [('14:57', 'empty', '')]
+[ok] 215 Vernířovice: železniční stanice -> Sedm Dvorů, hájenka (core_to Vernířovice, kostel)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:47', 'term', 'Vernířovice, Sedm Dvorů, hájenka'), ('15:43', 'term', 'Vernířovice, Sedm Dvorů, hájenka')]
+[ok] 215 Vernířovice: Sedm Dvorů, hájenka -> železniční stanice (knot Vernířovice, kostel)
+      afternoon trips {'term': 3}; window slots [('14:12', 'term', 'Vernířovice, Sedm Dvorů, hájenka'), ('15:12', 'term', 'Vernířovice, Sedm Dvorů, hájenka')]
+[ok] 218 Horní Bohdíkov: autobusová stanice -> Horní Bohdíkov (knot Velké Losiny, rozcestí Ludvíkov)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('16:09', 'empty', '')]
+[ok] 218 Horní Bohdíkov: Horní Bohdíkov -> autobusová stanice (core_to Velké Losiny, rozcestí Ludvíkov)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('16:55', 'empty', '')]
+[ok] 112: autobusové nádraží -> Lázně, Priessnitz (knot Jeseník, železniční stanice)
+      afternoon trips {'term': 8}; window slots [('13:35', 'term', 'Jeseník, autobusové nádraží'), ('14:05', 'empty', ''), ('14:35', 'term', 'Jeseník, autobusové nádraží'), ('15:05', 'term', 'Jeseník, autobusové nádraží')]
+[ok] 112: Lázně, Priessnitz -> autobusové nádraží (core_to Jeseník, železniční stanice)
+      afternoon trips {'term': 7}; window slots [('13:35', 'term', 'Jeseník, autobusové nádraží'), ('14:05', 'term', 'Jeseník, autobusové nádraží'), ('14:35', 'term', 'Jeseník, autobusové nádraží'), ('15:05', 'term', 'Jeseník, autobusové nádraží')]
+[ok] 113 průmyslová zóna: autobusové nádraží -> autobusové nádraží (core_to Jeseník, průmyslová zóna)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:31', 'term', 'Jeseník, autobusové nádraží'), ('14:15', 'term', 'Jeseník, autobusové nádraží'), ('15:15', 'path', 'Jeseník, průmyslová zóna')]
+[ok] 115: autobusové nádraží -> letiště (core_to Hradec-Nová Ves, železniční stanice)
+      afternoon trips {'term': 2}; window slots [('16:30', 'empty', '')]
+[ok] 115 Velké Kunětice: autobusové nádraží -> škola (knot Mikulovice, Kolnovice, u Bláhů)
+      afternoon trips {'term': 1}; window slots [('17:20', 'empty', '')]
+[ok] 115 Velké Kunětice: škola -> autobusové nádraží (core_to Mikulovice, železniční stanice)
+      afternoon trips {'term': 1}; window slots [('15:47', 'term', 'Jeseník, autobusové nádraží')]
+[ok] 116: autobusová stanice -> konečná (knot Lipová-lázně, obecní úřad)
+      afternoon trips {'path': 2}; window slots [('15:46', 'path', 'Jeseník, autobusové nádraží'), ('16:46', 'empty', '')]
+[ok] 116: konečná -> autobusová stanice (core_to Lipová-lázně, obecní úřad)
+      afternoon trips {'term': 3}; window slots [('16:03', 'empty', ''), ('17:03', 'term', 'Zlaté Hory, autobusová stanice')]
+[ok] 124: autobusové nádraží -> Velamos (core_to Zlaté Hory, Rejvíz, zotavovna)
+      afternoon trips {'term': 1}; window slots [('15:40', 'term', 'Zlaté Hory, Velamos')]
+[ok] 124: Velamos -> autobusové nádraží (knot Zlaté Hory, Rejvíz, zotavovna)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:18', 'empty', '')]
+[ok] 120: autobusové nádraží -> léčebna (knot Javorník, Bílý potok)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('14:35', 'term', 'Jeseník, autobusové nádraží')]
+[ok] 120: léčebna -> autobusové nádraží (core_to Žulová, autobusová stanice)
+      afternoon trips {'term': 2}; window slots [('14:10', 'empty', '')]
+[ok] 120: autobusové nádraží -> autobusová stanice (core_to Vlčice, obecní úřad)
+      afternoon trips {'term': 3}; window slots [('13:35', 'term', 'Javorník, autobusová stanice')]
+[ok] 120: autobusová stanice -> autobusové nádraží (core_to Vlčice, obecní úřad)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('13:30', 'term', 'Jeseník, autobusové nádraží')]
+[beyond] 120 Žulová: autobusová stanice -> autobusová stanice (core_to Vlčice, obecní úřad)
+      afternoon trips {'beyond': 5, 'path': 1}; window slots [('14:10', 'path', 'Vlčice, obecní úřad')]
+      ends off the path: {'beyond: Jeseník, autobusové nádraží': 5}
+[ok] 117: autobusové nádraží -> autobusová stanice (core_to Bernartice, obecní úřad)
+      afternoon trips {'term': 2}; window slots [('14:30', 'term', 'Javorník, autobusová stanice'), ('16:00', 'term', 'Javorník, autobusová stanice')]
+[ok] 117: autobusová stanice -> autobusové nádraží (core_to Bernartice, obecní úřad)
+      afternoon trips {'path': 2}; window slots [('14:35', 'path', 'Žulová, autobusová stanice'), ('16:20', 'path', 'Žulová, autobusová stanice')]
+[ok] 126: autobusové nádraží -> náměstí (knot Kobylá nad Vidnavkou, škola)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('16:00', 'empty', '')]
+[ok] 126: náměstí -> autobusové nádraží (core_to Velká Kraš, železniční stanice)
+      afternoon trips {'path': 4}; window slots [('17:00', 'path', 'Velká Kraš, železniční stanice')]
+[ok] 125 Nové Vilémovice: Nové Vilémovice, konečná -> náměstí (core_to Javorník, autobusová stanice)
+      afternoon trips {'path': 1}; window slots [('16:28', 'path', 'Javorník, autobusová stanice')]
+[ok] 121: autobusové nádraží -> autobusová stanice (core_to Supíkovice, Národní dům)
+      afternoon trips {'path': 2, 'term': 4}; window slots [('14:50', 'empty', '')]
+[ok] 121: autobusová stanice -> autobusové nádraží (knot Velké Kunětice, škola)
+      afternoon trips {'path': 1}; window slots [('15:00', 'empty', '')]
+[ok] 118: autobusová stanice -> náměstí (core_to Stará Červená Voda, obecní úřad)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('15:10', 'term', 'Vidnava, náměstí')]
+[ok] 118: náměstí -> autobusová stanice (core_to Stará Červená Voda, pošta)
+      afternoon trips {}; window slots [('14:10', 'empty', '')]
+[ok] 119: autobusové nádraží -> železniční stanice (core_to Vidnava, náměstí)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:50', 'empty', '')]
+[ok] 119: železniční stanice -> autobusové nádraží (knot Vidnava, náměstí)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('15:50', 'empty', ''), ('17:20', 'term', 'Velká Kraš, železniční stanice')]
+[ok] MHD Šumperk 1: PVT -> Temenice konečná (knot Šumperk, Jesenická železniční stanice)
+      afternoon trips {'path': 5, 'term': 1}; window slots [('14:28', 'term', 'Šumperk, PVT'), ('15:28', 'path', 'Šumperk, Jesenická železniční stanice')]
+[ok] MHD Šumperk 1: Temenice konečná -> PVT (core_to Šumperk, Jesenická železniční stanice)
+      afternoon trips {'term': 1, 'path': 5}; window slots [('13:59', 'term', 'Šumperk, PVT'), ('14:59', 'path', 'Šumperk, Jesenická železniční stanice')]
+[ok] MHD Šumperk 2: Lidická krytý bazén -> Lidická krytý bazén (core_to Šumperk, autobusová stanice)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('16:05', 'term', 'Šumperk, Lidická krytý bazén'), ('17:05', 'empty', '')]
+[ok] MHD Šumperk 3: Jesenická železniční stanice -> Jesenická železniční stanice (core_to Šumperk, Zábřežská samoobsluha)
+      afternoon trips {'term': 8}; window slots [('15:50', 'empty', ''), ('16:30', 'empty', ''), ('17:10', 'empty', '')]
+[ok] MHD Šumperk 4: autobusová stanice -> autobusová stanice (core_to Šumperk, náměstí Republiky)
+      afternoon trips {'term': 5}; window slots [('14:28', 'term', 'Šumperk, autobusová stanice')]
+[ok] 950904 Přerov: autobusové nádraží -> autobusové nádraží (knot Olomouc, autobusové nádraží)
+      afternoon trips {'path': 1}; window slots []

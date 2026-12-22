@@ -45,13 +45,14 @@
   "42",
   "50",
   "51",
-  "52"
+  "52",
+  "61"
  ],
  "simutrans_lines": [
   {
-   "id": "11R",
+   "id": "11R+Z",
    "records": "11",
-   "name": "11 Hlavní nádraží – Radíkov",
+   "name": "11 Hlavní nádraží – Radíkov / Svatý Kopeček, ZOO",
    "entries": [
     [
      "11",
@@ -62,16 +63,7 @@
      "11",
      "Radíkov",
      "Hlavní nádraží"
-    ]
-   ],
-   "chip": "split, a choice",
-   "text": "Line 11 runs from Hlavní nádraží to three ends: Radíkov, Svatý Kopeček, ZOO and Lošov, Svolinského. Also at cannot change the route, so each end is its own Simutrans line. The record of 29 Sep does not say which end the logged bus ran; it is put on 11 Radíkov, a choice."
-  },
-  {
-   "id": "11Z",
-   "records": "11",
-   "name": "11 Hlavní nádraží – Svatý Kopeček, ZOO",
-   "entries": [
+    ],
     [
      "11",
      "Hlavní nádraží",
@@ -83,8 +75,13 @@
      "Hlavní nádraží"
     ]
    ],
-   "chip": "split, a choice",
-   "text": "The trips of line 11 that end at Svatý Kopeček, ZOO as their own Simutrans line (see 11 Radíkov). Its buses are designed."
+   "chip": "one circuit",
+   "text": "The Radíkov and ZOO trips of 11 as one line: a bus runs to Radíkov and back, then to the ZOO and back. As two lines they would need 4 buses. Together with 11L a bus leaves Hlavní nádraží every 10 min, as in the timetable between 14:10 and 16:20. The way back from the ZOO goes through Droždín, dol. konec: only three trips a day stop there in the afternoon (from Lošov at 12:57, 13:45 and 14:05), and no other line does.",
+   "rate": 1,
+   "need": [
+    3,
+    120
+   ]
   },
   {
    "id": "11L",
@@ -102,8 +99,13 @@
      "Hlavní nádraží"
     ]
    ],
-   "chip": "split, a choice",
-   "text": "The Lošov end of line 11 as its own Simutrans line (see 11 Radíkov). No bus of line 11 was logged for this end, so all of its buses are designed."
+   "chip": "own line",
+   "text": "The Lošov end of 11. In reality the buses of 11 change between the three ends; in the game Lošov is a line of its own.",
+   "rate": 3,
+   "need": [
+    3,
+    60
+   ]
   },
   {
    "id": "12+19",
@@ -158,7 +160,7 @@
      "Řepčín, železárny"
     ]
    ],
-   "text": "12 and 19 are one line in the game, as the real buses run them: a bus comes to Holice as 12 and leaves as 19, comes to Průmyslová as 19 and leaves as 12. Every stop of both lines is on it, at the real minutes, with 9 buses, as many as the two lines apart."
+   "text": "12 and 19 are one line in the game, as the real buses run them: a bus comes to Holice as 12 and leaves as 19, comes to Průmyslová as 19 and leaves as 12. Every stop of both lines is on it, at the real minutes, with 9 buses, the real number. As two lines, 12 turning at Holice and 19 at Průmyslová, they would need 9 too."
   },
   {
    "id": "13",
@@ -175,6 +177,10 @@
      "Šlechtitelů",
      "Hlavní nádraží"
     ]
+   ],
+   "need": [
+    2,
+    60
    ]
   },
   {
@@ -185,7 +191,16 @@
     [
      "14",
      "Panelárna",
-     "Ahold"
+     "Ahold",
+     {
+      "merge": [
+       [
+        "14",
+        "Panelárna",
+        "Čistička"
+       ]
+      ]
+     }
     ],
     [
      "14",
@@ -203,7 +218,12 @@
     ]
    ],
    "chip": "irregular",
-   "text": "14 runs Panelárna – Hlavní nádraží – Ahold, but in the peak many trips run only part of it: Ahold (or Čistička, one stop before) to Hlavní nádraží, Hlavní nádraží to Panelárna, and a pull-out from Civilní obrana. The Simutrans line runs the whole route; the Ahold row takes the Ahold → Hlavní nádraží departures; the Hlavní nádraží → Panelárna short trips are not modelled, and their bus is counted by the on-the-road rule."
+   "text": "Many afternoon trips of 14 run only part of the way: Ahold to Hlavní nádraží, Hlavní nádraží to Panelárna. Some turn at Čistička, one stop before Ahold: Panelárna 14:01 and Civilní obrana 15:40 end there, the 14:50 to Civilní obrana and the 16:19 to Hlavní nádraží start there. Here every bus runs the whole way, as many an hour as the real ones have together. Until 14:35 the real Panelárna end is busier, with a bus every 14 to 25 min.",
+   "need": [
+    3,
+    90
+   ],
+   "rate": 2
   },
   {
    "id": "15",
@@ -221,7 +241,11 @@
      "Hlavní nádraží"
     ]
    ],
-   "text": "Two or three trips in the early afternoon come from Černovír or run on there; that is too few for a branch."
+   "text": "Early in the afternoon a few trips run on to Černovír (from Bukovany at 13:21 and 14:24, back at 13:30, 14:10 and 15:05). They are over before the peak; all their stops are on 20, 21 and 22.",
+   "need": [
+    2,
+    60
+   ]
   },
   {
    "id": "16",
@@ -250,7 +274,11 @@
     ]
    ],
    "chip": "through line",
-   "text": "The feed splits 16 at Nové Sady: buses run Tabulový vrch – Nové Sady – Centrum Haná and back (4 of 6 trips chain straight through). One Simutrans line with Nové Sady twice as a through stop (real minute)."
+   "text": "The timetable cuts 16 in two at Nové Sady, but the same buses run on at once. One line does both halves; Nové Sady comes twice and keeps the real minute.",
+   "need": [
+    5,
+    150
+   ]
   },
   {
    "id": "17",
@@ -267,6 +295,10 @@
      "Nemilany",
      "Na Vlčinci CZECH-GEN"
     ]
+   ],
+   "need": [
+    3,
+    90
    ]
   },
   {
@@ -285,7 +317,11 @@
      "Tržnice"
     ]
    ],
-   "rate": 1
+   "rate": 1,
+   "need": [
+    1,
+    60
+   ]
   },
   {
    "id": "20",
@@ -312,9 +348,13 @@
      }
     ]
    ],
-   "chip": "short workings",
-   "text": "Three peak trips run Chomoutov – Tržnice only (15:20, 16:00, 16:20); they are folded into the Chomoutov row, where the Simutrans line takes two of the three departures an hour.",
-   "rate": 2
+   "chip": "every 20",
+   "text": "From Chomoutov exactly the real minutes, 14:20 to 16:40. From Na Vlčinci within 3 min until 15:55; the real buses leave there every 17 to 23 min, and less often after 16:00. Three real trips end at Tržnice (15:20, 16:00 and 16:20); here every bus runs the whole way.",
+   "rate": 3,
+   "need": [
+    5,
+    100
+   ]
   },
   {
    "id": "21",
@@ -352,7 +392,11 @@
    ],
    "rate": 2,
    "chip": "post-peak change",
-   "text": "21 runs Hlavní nádraží – Aquapark every 30 min until 16:12; after that some trips turn at Tabulový vrch or run to the garage. Those are folded into the rows."
+   "text": "Until 16:12 every trip runs the whole way, every 30 min. Later some turn at Tabulový vrch or go to the garage; here all of them run the whole way.",
+   "need": [
+    3,
+    90
+   ]
   },
   {
    "id": "22",
@@ -369,6 +413,10 @@
      "Šlechtitelů",
      "Černovír"
     ]
+   ],
+   "need": [
+    3,
+    90
    ]
   },
   {
@@ -387,12 +435,13 @@
      "Kaufland"
     ]
    ],
-   "chip": "irregular",
-   "text": "25 is an hourly, irregular line: Kaufland – Hlavní nádraží – Hamerská – Nový Dvůr. Most buses in the afternoon start and end at Kaufland, two stops before Hlavní nádraží, which no other line serves. The short trips (to Hamerská, Holice and Kaufland, sklad) are left out. The real buses turn in no time at both ends; the Simutrans line has 2 buses, so each can wait.",
+   "chip": "simplified",
+   "text": "The real 25 has many ends: Nový Dvůr, Kaufland, sklad, Hamerská and Holice. On the common road between Hlavní nádraží and Hamerská that makes a bus about every 30 min, so here every bus runs Kaufland – Nový Dvůr every 30 min. The end is Kaufland, two stops before Hlavní nádraží; no other line stops there. Some real trips go by U Mlýna and Holice (named under the stop list; also the 14:30 from Hlavní nádraží); both stops are on 12+19.",
    "need": [
-    2,
-    120
-   ]
+    3,
+    90
+   ],
+   "rate": 2
   },
   {
    "id": "26",
@@ -410,7 +459,11 @@
      "Hlavní nádraží"
     ]
    ],
-   "note": "Approximate (method check 25 Oct 2026): Hlavní nádraží → Topolany runs about hourly, 14:55 and 15:55, then 17:00, 5 min after the :55 slot; largest deviation 5 min. One bus, so there is no slower option."
+   "note": "Hlavní nádraží 14:55 and 15:55 are real; the next real bus leaves at 17:00, 5 min after its slot.",
+   "need": [
+    1,
+    60
+   ]
   },
   {
    "id": "27",
@@ -424,7 +477,11 @@
     ]
    ],
    "chip": "circular",
-   "text": "27 runs from Tržnice to Globus and straight back, every 45 min in the afternoon, with one bus. One timed entry, at Tržnice; Globus needs no time (45 divides 1440)."
+   "text": "From Tržnice to Globus and straight back, every 45 min with one bus. Only Tržnice has a time.",
+   "need": [
+    1,
+    45
+   ]
   },
   {
    "id": "28",
@@ -443,7 +500,11 @@
     ]
    ],
    "chip": "terminus",
-   "text": "28 ends at Tržnice, plocha (the bus stand next to Tržnice) on the way back; it is folded into Tržnice. Hourly, one bus."
+   "text": "On the way back 28 ends at Tržnice, plocha, next to Tržnice: everyone gets off there and the bus moves over. Every hour, one bus.",
+   "need": [
+    1,
+    60
+   ]
   },
   {
    "id": "31",
@@ -462,7 +523,7 @@
     ]
    ],
    "chip": "variants",
-   "text": "31 has two ends, Sigma and Týneček, three trips each way to both in the afternoon, and one bus that runs them in turn (14:34 Sigma, 14:56 Týneček). The Simutrans line does the same: Hlavní nádraží – Sigma – Hlavní nádraží – Týneček – Hlavní nádraží, every hour. Only the two departures from Hlavní nádraží are timed; the bus turns straight back at Sigma and Týneček (no timetable there).",
+   "text": "One bus runs to Sigma and to Týneček in turn, as the real one does (14:34 Sigma, 14:56 Týneček). Only the two departures from Hlavní nádraží have a time; the bus turns straight back at Sigma and Týneček.",
    "rate": 1,
    "need": [
     1,
@@ -483,9 +544,33 @@
    "chip": "circular",
    "need": [
     1,
-    36
+    18
    ],
-   "text": "The hospital shuttle: a loop from Nová Ulice round Fakultní nemocnice, about every 35 min until 15:44 (every 36 here, which divides the day). Four stops are only on it."
+   "text": "The hospital shuttle, one bus round Fakultní nemocnice until 15:44. The real bus makes ten rounds between 12:45 and 15:44, most of them 11 to 16 min apart; here it leaves every 18 min. Four stops are only on this line."
+  },
+  {
+   "id": "61",
+   "records": "61",
+   "name": "61 Tržnice, plocha – Velký Týnec, Olympia",
+   "rate": 0.5,
+   "need": [
+    1,
+    120
+   ],
+   "chip": "ARRIVA",
+   "entries": [
+    [
+     "61",
+     "Tržnice, plocha",
+     "Velký Týnec, Vsisko, Olympia"
+    ],
+    [
+     "61",
+     "Velký Týnec, Vsisko, Olympia",
+     "Tržnice, plocha"
+    ]
+   ],
+   "text": "The bus of ARRIVA autobusy to the Olympia shopping centre, every 2 hours with one bus; IDSOK tickets are not valid on it. In the city it only takes people on on the way out and only lets them off on the way back."
   }
  ],
  "depot_stops": [
@@ -493,15 +578,8 @@
   "Na Střelnici"
  ],
  "alias": {
-  "25": {
-   "Hlavní nádraží": "Kaufland"
-  },
   "28": {
    "Tržnice, plocha": "Tržnice"
-  },
-  "14": {
-   "Čistička": "Ahold",
-   "Civilní obrana": "Panelárna"
   }
  },
  "fit": {
@@ -537,33 +615,6 @@
     "last": 1015,
     "_why": "16:55 (14:56 is 1 min later)"
    },
-   "25|Kaufland": {
-    "I": 60,
-    "R": [
-     22
-    ],
-    "first": 982,
-    "last": 982,
-    "_why": "16:22 (15:20 is 2 min earlier)"
-   },
-   "25|Nový Dvůr": {
-    "I": 60,
-    "R": [
-     50
-    ],
-    "first": 950,
-    "last": 1010,
-    "_why": "15:50 and 16:50 (14:51 is 1 min later)"
-   },
-   "42|Nová Ulice": {
-    "I": 36,
-    "R": [
-     9
-    ],
-    "first": 874,
-    "last": 944,
-    "_why": "14:34, 15:09 and 15:44 within 1 min"
-   },
    "18|Tržnice": {
     "I": 60,
     "R": [
@@ -581,26 +632,6 @@
     "first": 956,
     "last": 956,
     "_why": "15:56 (14:58 and 17:01 are 2 and 5 min later)"
-   },
-   "20|Na Vlčinci CZECH-GEN": {
-    "I": 60,
-    "R": [
-     25,
-     50
-    ],
-    "first": 985,
-    "last": 1010,
-    "_why": "16:25 and 16:50; from 15:10 to 15:55 the buses run every 22 or 23 min"
-   },
-   "20|Chomoutov, škola": {
-    "I": 60,
-    "R": [
-     0,
-     40
-    ],
-    "first": 900,
-    "last": 1000,
-    "_why": "two of the three real departures an hour (every 20 min, 14:20 to 16:40), as many as leave the other end: the ones that really run on past Tržnice at :40, and at :00 (15:00; the 16:00 ends at Tržnice)"
    },
    "15|Hlavní nádraží": {
     "I": 30,
@@ -646,6 +677,136 @@
     "first": 863,
     "last": 983,
     "_why": "14:23, 14:43, 15:03, 16:03 and 16:23; the others start at Holice, at the same minutes there"
+   },
+   "14|Ahold": {
+    "I": 30,
+    "R": [
+     17
+    ],
+    "first": 1007,
+    "last": 1038,
+    "_why": "16:47 and 17:18; 2 min after the buses come in, the real turn",
+    "show": "real 14:00–18:00: 14:15, 15:22, 15:52, 16:47, 17:18, 17:58; from Čistička 14:50 and 16:19"
+   },
+   "11R+Z|Hlavní nádraží|Radíkov": {
+    "I": 40,
+    "R": [
+     20
+    ],
+    "first": 900,
+    "last": 940,
+    "_why": "15:00 and 15:40"
+   },
+   "11R+Z|Radíkov": {
+    "I": 40,
+    "R": [
+     10
+    ],
+    "first": 930,
+    "last": 970,
+    "_why": "15:30 and 16:10"
+   },
+   "11R+Z|Hlavní nádraží|Svatý Kopeček, ZOO": {
+    "I": 40,
+    "R": [
+     0
+    ],
+    "first": 920,
+    "last": 960,
+    "_why": "15:20 and 16:00"
+   },
+   "11R+Z|Svatý Kopeček, ZOO": {
+    "I": 40,
+    "R": [
+     33
+    ],
+    "first": 953,
+    "last": 993,
+    "_why": "15:53 and 16:33",
+    "show": "real 14:00–18:00, trips that start here: 14:23, 15:23, 15:53, 16:33, 16:53, 17:38"
+   },
+   "11L|Hlavní nádraží": {
+    "I": 20,
+    "R": [
+     10
+    ],
+    "first": 910,
+    "last": 970,
+    "_why": "15:10, 15:30, 15:50, 16:10, 16:50"
+   },
+   "11L|Lošov, Svolinského": {
+    "I": 20,
+    "R": [
+     17
+    ],
+    "first": 937,
+    "last": 997,
+    "_why": "15:37, 15:57, 16:17, 16:37, 17:17"
+   },
+   "20|Na Vlčinci CZECH-GEN": {
+    "I": 20,
+    "R": [
+     13
+    ],
+    "first": 855,
+    "last": 955,
+    "_why": "14:15 to 15:55 every 17 to 23 min, each within 3 min of a slot"
+   },
+   "20|Chomoutov, škola": {
+    "I": 20,
+    "R": [
+     0
+    ],
+    "first": 860,
+    "last": 1000,
+    "_why": "every 20 from 14:20 to 16:40"
+   },
+   "25|Kaufland": {
+    "I": 30,
+    "R": [
+     22
+    ],
+    "first": 982,
+    "last": 982,
+    "_why": "16:22, 14:25, 15:20 and 15:55 within 3 min",
+    "show": "real buses from Hlavní nádraží towards Hamerská, 4 min after the slot: 14:30, 15:24, 15:30, 15:59, 16:26, 17:15, 17:36, 17:53"
+   },
+   "25|Nový Dvůr": {
+    "I": 30,
+    "R": [
+     22
+    ],
+    "first": 950,
+    "last": 1010,
+    "_why": "14:51, 15:50 and 16:50, 2 min later for the turn",
+    "show": "real 14:51, 15:50 and 16:50; more buses join at Kaufland, sklad (14:15, 16:16), Hamerská (15:40) and Holice (17:35)"
+   },
+   "42|Nová Ulice": {
+    "I": 18,
+    "R": [
+     9
+    ],
+    "first": 874,
+    "last": 944,
+    "_why": "14:34, 15:09 and 15:44 within 1 min; ten rounds 12:45-15:44"
+   },
+   "61|Tržnice, plocha": {
+    "I": 120,
+    "R": [
+     50
+    ],
+    "first": 890,
+    "last": 1010,
+    "_why": "14:50 and 16:50"
+   },
+   "61|Velký Týnec, Vsisko, Olympia": {
+    "I": 120,
+    "R": [
+     75
+    ],
+    "first": 915,
+    "last": 1035,
+    "_why": "15:15 and 17:15"
    }
   }
  },
@@ -656,10 +817,13 @@
   "12+19|Řepčín, železárny",
   "12+19|Holice",
   "12+19|Tabulový vrch",
-  "12+19|Průmyslová"
+  "12+19|Průmyslová",
+  "11R+Z|Hlavní nádraží",
+  "11R+Z|Radíkov",
+  "11R+Z|Svatý Kopeček, ZOO"
  ],
  "not_peak": {
-  "10": "last departure 15:55",
+  "10": "last departures 15:07, 15:20 and 15:55",
   "24": "last departure 15:20",
   "29": "morning only",
   "50": "night line",
@@ -668,14 +832,14 @@
  },
  "texts": {
   "eyebrow": "DPMO city buses · afternoon peak · Simutrans reference",
-  "lede": "Olomouc city buses (DPMO, one garage) in the afternoon peak, for the Simutrans model. Timetable of Tue 15 Dec 2026; buses logged on Tue 29 Sep 2026, and designed buses with real car numbers where none were logged.",
+  "lede": "Olomouc city buses (DPMO, one garage) and ARRIVA line 61 in the afternoon peak. Timetable of Tue 15 Dec 2026, the same in January 2027; buses logged on Tue 29 Sep 2026, and other real buses of the line where none were logged.",
   "day": "<b>Tue 29 Sep 2026</b> has the most DPMO bus records of September: 29 buses on 15 of the 17 afternoon lines. Fri 25 and Fri 18 Sep have none. The records carry no kurz and no time, so every logged bus counts for its line.",
   "network": "The bus timetable of Tue 15 Dec 2026: trips 15:00–18:00 per terminus pair, departures at 16:00–16:59, the usual headway and the runtime. Garage runs (Ladova, Na Střelnici) are left out.",
-  "schedule": "Type these into the fork’s Scheduling tab on the stop entries listed for each Simutrans line, in calendar minutes; Leave up to stays automatic. <b>Where the bus turns, each value is set 1 min early: the real minute − 1, mod the interval</b>, with the real minute underneath. <b>Through stops</b> (Nové Sady on 16) keep the real minute. Offsets count from 01:00, so on an interval that does not divide 60 the value is (real − 60) mod the interval, less 1 where the bus turns. A partial row lists the minutes left out or added; a “+” line under a stop names a variant folded into that row.",
+  "schedule": "Type these at the stop entries named for each Simutrans line. Where the bus turns, each value is 1 min early, with the real minute under it; through stops keep the real minute. Offsets count from 01:00. Leave up to stays automatic.",
   "need": "Needed: the buses one round trip takes at 16:00, with at least 3 min at each terminus, and never fewer than the most a line has on the road at once in 16:00–16:59 (the difference goes to its first Simutrans line).",
   "lines": "<span class=\"chip ok\">logged</span>: recorded on the line on Tue 29 Sep 2026. <span class=\"chip des\">designed</span>: a real DPMO bus in service that ran the line on earlier weekdays (dates given) and was not logged anywhere on 29 Sep. <span class=\"chip spare\">not needed</span>: dimmed at the bottom and not counted; logged buses beyond the line’s need (one of every type kept) and unused history buses. Each bus shows its number and garage, type and length, and the pak128 core.",
   "pak": "The objects of package VZ-DPOlomouc-bus. Full names follow VZ-DPOlomouc-&lt;family&gt;-&lt;livery&gt;-&lt;core&gt;. Urbino 12 II and III share one body (Urbino_12), whose core shows the livery: DPMO white-blue-red, plain lime green (616–618) or plain white (615). Advert wraps use the normal livery. Articulated buses are two objects (front -A, rear -B), shown by the first core. Car units: 16 = one tile.",
-  "depot": "DPMO keeps every bus at one garage, Dolní Hejčínská. Counted buses only.",
+  "depot": "DPMO keeps every bus at one garage, Dolní Hejčínská. Line 61 is not DPMO: its ARRIVA bus is not counted here.",
   "notcounted": "Buses shown on the line cards but not counted: logged buses beyond the need and unused history buses.",
   "method": [
    "<b>Which day.</b> Network: the DPMO timetable in force on Tue 29 Sep 2026. Buses: Tue 29 Sep 2026, the only September weekday with a useful number of DPMO bus records (Fri 25 Sep and Fri 18 Sep have none). See “Which day”.",
@@ -685,6 +849,34 @@
    "<b>Timetable.</b> DPMO GTFS (dpmo.cz, version 17 Sep 2026, the file stored by the Olomouc tram pipeline; the current download is identical), bus routes (route_type 3), service day 29 Sep 2026. The feed has no vehicle blocks; the order of legs on 16 and the split of 11 come from chaining trips (scripts/propose.py).",
    "<b>Simutrans schedule.</b> Shared fit rule (pipeline/README.md): the longest exact run of one Departure every / Offset / Also at pattern (at most 8 slots) around the peak core 15:30–16:30, one rate per Simutrans line; turning points −1 min.",
    "<b>Rebuild.</b> Generated by pipeline/olomouc-bus (state “2026-09-29”), stdlib-only Python; see its README for every decision and the update recipe."
+  ]
+ },
+ "jdf_lines": {
+  "61": {
+   "licence": "895061",
+   "export": "2026-12-22",
+   "zip": "JDF_bus.zip",
+   "names": {
+    "Olomouc,Tržnice plocha": "Tržnice, plocha",
+    "Olomouc,Kosmonautů": "Kosmonautů",
+    "Olomouc,aut.nádr.podchod": "Aut.nádraží podchod",
+    "Olomouc,U Mlýna": "U Mlýna",
+    "Olomouc,Holice": "Holice"
+   }
+  }
+ },
+ "late_records": "registers/OLK/2026-12-22/dpmo_records.tsv",
+ "fixed_buses": {
+  "61": [
+   {
+    "car": "9T2 8711",
+    "type": "SOR CN 12",
+    "m": 12,
+    "operator": "ARRIVA autobusy",
+    "object": "VZ-IDSOK-SOR_CN_12-olympia-SOR_CN_12",
+    "len": 8,
+    "note": "Designed, not recorded: the centre's own bus, in the centre's own pink paint (2013, in service)."
+   }
   ]
  }
 }

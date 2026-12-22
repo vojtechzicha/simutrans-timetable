@@ -1,0 +1,103 @@
+======== prerovsko 49 legs read at a midpoint
+[ok] 105: autobusové nádraží -> autobusové nádraží (core_to Přerov, nemocnice Meopta)
+      afternoon trips {'term': 18}; window slots [('15:30', 'term', 'Přerov, autobusové nádraží'), ('15:45', 'term', 'Přerov, autobusové nádraží'), ('16:00', 'term', 'Přerov, autobusové nádraží'), ('16:15', 'term', 'Přerov, autobusové nádraží'), ('16:30', 'term', 'Přerov, autobusové nádraží'), ('16:45', 'term', 'Přerov, autobusové nádraží'), ('17:00', 'term', 'Přerov, autobusové nádraží'), ('17:15', 'term', 'Přerov, autobusové nádraží')]
+[ok] MHD Hranice 2: Lhotka, náves -> Zbrašov (core_to Hranice, Motošín)
+      afternoon trips {'term': 2}; window slots [('16:17', 'empty', '')]
+[ok] MHD Hranice 2: Zbrašov -> Lhotka, náves (core_to Hranice, autobusová stanice)
+      afternoon trips {'term': 4}; window slots [('15:41', 'empty', ''), ('17:01', 'term', 'Hranice, Lhotka, náves')]
+[ok] MHD Hranice 3: Schäfer -> Slavíč, škola (knot Hranice, autobusová stanice)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('14:10', 'term', 'Hranice, Schäfer'), ('15:10', 'empty', '')]
+[ok] MHD Hranice 3: Slavíč, škola -> Schäfer (core_to Hranice, autobusová stanice)
+      afternoon trips {'path': 3}; window slots [('14:35', 'path', 'Hranice, autobusová stanice'), ('15:35', 'empty', '')]
+[BRANCH] MHD Hranice 4: Studentská -> domov seniorů (knot Hranice, autobusová stanice)
+      afternoon trips {'branch': 1, 'path': 2}; window slots [('16:25', 'path', 'Hranice, autobusová stanice'), ('17:25', 'path', 'Hranice, autobusová stanice')]
+      ends off the path: {'branch: Hranice, Schäfer': 1}
+[ok] MHD Hranice 4: domov seniorů -> Studentská (core_to Hranice, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:00', 'empty', ''), ('17:00', 'path', 'Hranice, autobusová stanice')]
+[ok] 503: autobusové nádraží -> rozcestí (core_to Oprostovice, restaurace)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('14:45', 'empty', ''), ('15:45', 'empty', '')]
+[ok] 503: rozcestí -> autobusové nádraží (knot Oprostovice, restaurace)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('14:48', 'empty', ''), ('15:48', 'empty', '')]
+[ok] 510: autobusové nádraží -> náměstí (core_to Přerov, Penčice, Penčičky náves)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:28', 'term', 'Tršice, náměstí'), ('17:28', 'term', 'Tršice, náměstí')]
+[ok] 510: náměstí -> autobusové nádraží (knot Přerov, Penčice, Penčičky náves)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:58', 'term', 'Tršice, náměstí'), ('16:58', 'empty', '')]
+[ok] 511: autobusové nádraží -> škola (core_to Císařov, u pomníku)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('15:54', 'path', 'Citov, Jednota')]
+[beyond] 511: škola -> autobusové nádraží (knot Císařov, u pomníku)
+      afternoon trips {'beyond': 3, 'term': 1, 'path': 2}; window slots [('15:21', 'empty', '')]
+      ends off the path: {'beyond: Krčmaň, náves': 3}
+[ok] 513: autobusové nádraží -> Lipňany, náves (core_to Nelešovice, náves)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('16:03', 'path', 'Suchonice, náves'), ('17:23', 'empty', '')]
+[ok] 513: Lipňany, náves -> autobusové nádraží (knot Nelešovice, náves)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('16:47', 'empty', '')]
+[ok] 514: restaurace -> autobusové nádraží (knot Buk, hasičská nádrž)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('16:52', 'empty', '')]
+[ok] 515: autobusové nádraží -> autobusová stanice (core_to Buk, hasičská nádrž)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:50', 'term', 'Velký Újezd, autobusová stanice'), ('16:20', 'empty', '')]
+[ok] 516: autobusové nádraží -> Staměřice, restaurace (core_to Dolní Újezd, kostel)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('15:15', 'empty', ''), ('16:15', 'term', 'Dolní Újezd, Staměřice, restaurace')]
+[ok] 516: Staměřice, restaurace -> autobusové nádraží (knot Dolní Újezd, kostel)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('15:05', 'empty', ''), ('16:05', 'term', 'Dolní Újezd, Staměřice, restaurace')]
+[ok] 522: železniční stanice -> autobusové nádraží (core_to Hlinsko, požární zbrojnice)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('16:12', 'empty', '')]
+[beyond] 522 Lhota: železniční stanice -> náves (core_to Týn nad Bečvou, náves)
+      afternoon trips {'path': 2, 'beyond': 2}; window slots [('16:05', 'empty', ''), ('17:25', 'empty', '')]
+      ends off the path: {'beyond: Hlinsko, požární zbrojnice': 1, 'beyond: Přerov, autobusové nádraží': 1}
+[ok] 522 Lhota: náves -> železniční stanice (core_to Lipník nad Bečvou, autobusová stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('16:34', 'empty', '')]
+[ok] 941: autobusové nádraží -> autobusová stanice (core_to Dřevohostice, náměstí)
+      afternoon trips {'path': 2, 'term': 4}; window slots [('13:50', 'empty', ''), ('14:50', 'term', 'Bystřice pod Hostýnem, autobusová stanice')]
+[ok] 941: autobusová stanice -> autobusové nádraží (knot Dřevohostice, náměstí)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('14:38', 'empty', ''), ('15:38', 'empty', '')]
+[ok] 942: autobusové nádraží -> Karlovice, restaurace (core_to Kostelec u Holešova, náměstí)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('16:28', 'empty', '')]
+[ok] 942: Karlovice, restaurace -> autobusové nádraží (knot Kostelec u Holešova, náměstí)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('15:50', 'empty', '')]
+[ok] 943: autobusová stanice -> autobusové nádraží (core_to Dřevohostice, náměstí)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('16:43', 'path', 'Dřevohostice, náměstí')]
+[ok] 517: autobusová stanice -> náves (core_to Veselíčko, restaurace)
+      afternoon trips {'term': 3}; window slots [('16:45', 'empty', '')]
+[ok] 520: železniční stanice -> železniční stanice (core_to Lipník nad Bečvou, Podhoří, náves)
+      afternoon trips {'term': 2}; window slots [('15:55', 'empty', ''), ('16:53', 'term', 'Lipník nad Bečvou, železniční stanice')]
+[ok] 520 Dolní Újezd: železniční stanice -> železniční stanice (core_to Lipník nad Bečvou, Podhoří, náves)
+      afternoon trips {'term': 1}; window slots []
+[ok] 944: železniční stanice -> autobusová stanice (core_to Soběchleby, kostel)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:30', 'empty', ''), ('15:50', 'empty', '')]
+[ok] 944: autobusová stanice -> železniční stanice (knot Soběchleby, kostel)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:48', 'empty', '')]
+[BRANCH] 533 Luboměř: autobusová stanice -> Luboměř pod Strážnou (core_to Potštát, Kyžlířov, točna)
+      afternoon trips {'branch': 1, 'term': 1}; window slots [('17:18', 'empty', '')]
+      ends off the path: {'branch: Potštát, Boškov, točna': 1}
+[ok] 535 Nejdek: autobusová stanice -> Nejdek, svatý Jan Nepomucký (core_to Bělotín, rozcestí Nejdek)
+      afternoon trips {'term': 2}; window slots [('14:29', 'term', 'Bělotín, Nejdek, svatý Jan Nepomucký')]
+[ok] 535 Nejdek: Nejdek, svatý Jan Nepomucký -> autobusová stanice (core_to Bělotín, střed)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:06', 'term', 'Hranice, autobusová stanice')]
+[ok] 536: autobusová stanice -> Vysoká, točna (core_to Černotín, rozcestí)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('15:03', 'empty', '')]
+[ok] 537: autobusová stanice -> rozcestí (core_to Všechovice, autobusová stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:16', 'term', 'Provodovice, rozcestí')]
+[ok] 537: rozcestí -> autobusová stanice (knot Všechovice, autobusová stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:33', 'empty', ''), ('15:53', 'term', 'Provodovice, rozcestí')]
+[ok] 538: autobusová stanice -> točna (core_to Malhotice, náves)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('14:42', 'term', 'Horní Újezd, točna')]
+[ok] 538: točna -> autobusová stanice (knot Malhotice, náves)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('13:57', 'path', 'Malhotice, náves'), ('15:27', 'empty', '')]
+[ok] 539: autobusová stanice -> kostel (core_to Rakov, restaurace)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('14:50', 'empty', '')]
+[ok] 539: kostel -> autobusová stanice (knot Rakov, restaurace)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('16:00', 'term', 'Soběchleby, kostel')]
+[ok] 928: autobusová stanice -> obecní úřad (core_to Partutovice, dolní konec)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('16:05', 'empty', '')]
+[ok] 928: obecní úřad -> autobusová stanice (knot Partutovice, dolní konec)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:05', 'empty', '')]
+[ok] 928 Luboměř: obecní úřad -> autobusová stanice (knot Partutovice, dolní konec)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('16:05', 'empty', '')]
+[ok] 949: autobusová stanice -> Obecní úřad (core_to Skalička, škola)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('14:50', 'empty', ''), ('16:20', 'empty', '')]
+[ok] 949: Obecní úřad -> autobusová stanice (knot Kelč, autobusová stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:35', 'term', 'Dolní Těšice, Obecní úřad')]
+[ok] 950: autobusová stanice -> autobusová stanice (core_to Opatovice, restaurace)
+      afternoon trips {'term': 2}; window slots [('16:59', 'empty', '')]
+[ok] 950: autobusová stanice -> autobusová stanice (knot Býškovice, DESTA)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('16:08', 'empty', '')]

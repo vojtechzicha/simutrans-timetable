@@ -1,0 +1,166 @@
+# Simplify check, sumpersko-jesenicko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 9)
+2. SWITCH: 2 Simutrans lines change number; each must be a through join
+   232 203 + 232: 203 / 232
+   209 209 + 227: 209 / 227
+
+3-4. TRIPS and RATE of the public lines that changed (37): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   112      real  24 |  18 →  17 |  23 |  24 →  23 |  32 →  32
+   113      real   6 |   6 →   6 |   6 |   6 →   6 |   6 →   5   THIN
+   115      real  11 |   8 →   7 |   8 |   8 →   8 |   8 →  19
+   116      real  20 |   6 →  10 |  15 |   7 →  14 |   8 →  16
+   117      real   9 |   3 →   6 |   6 |   3 →   6 |   3 →   6
+   118      real   8 |   2 →   1 |   1 |   2 →   1 |   2 →   8
+   119      real   7 |   4 →   2 |   4 |   4 →   4 |   4 →  11
+   120      real  18 |  10 →  13 |  14 |  10 →  14 |  12 →  18
+   121      real  11 |   2 →   3 |   7 |   2 →   7 |   2 →  12
+   122      real   6 |   5 →   6 |   6 |   5 →   6 |   8 →   6
+   124      real  14 |  12 →   7 |   7 |  12 →   7 |  16 →  12   THIN
+   125      real  11 |  10 →  11 |  11 |  10 →  11 |  10 →  11
+   126      real  18 |  16 →   8 |   8 |  16 →   8 |  26 →  12   THIN
+   202      real   5 |   4 →   5 |   5 |   4 →   5 |   4 →   6
+   203      real  19 |  10 →   6 |  13 |  14 →  10 |  22 →  22
+   204      real  13 |   6 →   3 |   4 |   6 →   4 |   4 →  12
+   205      real   7 |   1 →   4 |   4 |   1 →   4 |   2 →   6
+   206      real  15 |  11 →   6 |   9 |  12 →   9 |   9 →  16
+   209      real  17 |   9 →   4 |   8 |   9 →   7 |   9 →  15
+   210      real   8 |   8 →   4 |   6 |   8 →   6 |   8 →   8
+   213      real   5 |   4 →   5 |   5 |   4 →   5 |   4 →   4
+   215      real  26 |  19 →  16 |  21 |  20 →  17 |  18 →  21
+   218      real  18 |  14 →   4 |  11 |  14 →   8 |  14 →  19
+   219      real  13 |  10 →   5 |   7 |  10 →   7 |  10 →  10
+   220      real   7 |   7 →   4 |   4 |   7 →   4 |   7 →  10
+   227      real   9 |   7 →   6 |   6 |   7 →   6 |   7 →  13
+   229      real   6 |   6 →   6 |   6 |   6 →   6 |   6 →   6
+   230      real   6 |   6 →   6 |   6 |   6 →   6 |   6 →   6
+   232      real   1 |   1 →   1 |   1 |   1 →   1 |   2 →   1
+   935231   real  17 |  10 →   6 |  12 |  11 →  12 |  16 →  16
+   935232   real   7 |   5 →   3 |   6 |   7 →   6 |   8 →   8
+   935233   real  11 |   7 →   2 |  11 |   9 →  11 |  12 →  12
+   935234   real   5 |   4 →   2 |   2 |   4 →   2 |   8 →   5
+   936001   real   0 |   0 →   0 |   0 |   0 →   0 |   4 →   0
+   936002   real   0 |   0 →   0 |   0 |   0 →   0 |   4 →   0
+   950901   real   3 |   3 →   3 |   3 |   3 →   3 |   4 →   4
+   950904   real   4 |   3 →   4 |   4 |   4 →   4 |   4 →   4
+
+LOST trips (had a slot, now none within 10 min or cut short): 73
+   112/33 Jeseník, autobusové nádraží 18:20 → Jeseník, Lázně, Priessnitz 18:37: nearest slot 15 min off
+   117/20 Žulová, autobusová stanice 13:45 → Jeseník, autobusové nádraží 14:20: nearest slot 51 min off
+   118/13 Žulová, autobusová stanice 16:05 → Vidnava, náměstí 16:35: nearest slot 55 min off
+   119/12 Vidnava, náměstí 15:30 → Jeseník, autobusové nádraží 16:15: nearest slot 30 min off
+   120/22 Bílá Voda, léčebna 14:30 → Jeseník, autobusové nádraží 15:40: nearest slot 20 min off
+   121/13 Jeseník, autobusové nádraží 14:00 → Žulová, autobusová stanice 15:00: nearest slot 30 min off
+   124/13 Zlaté Hory, autobusová stanice 14:15 → Zlaté Hory, Velamos 14:18: nearest slot 30 min off
+   124/18 Zlaté Hory, Velamos 14:20 → Jeseník, autobusové nádraží 15:20: nearest slot 18 min off
+   124/22 Zlaté Hory, Velamos 16:28 → Zlaté Hory, autobusová stanice 16:30: nearest slot 50 min off
+   124/24 Zlaté Hory, autobusová stanice 16:35 → Jeseník, autobusové nádraží 17:25: nearest slot 30 min off
+   124/23 Jeseník, autobusové nádraží 19:00 → Zlaté Hory, autobusová stanice 19:50: nearest slot 40 min off
+   126/41 Jeseník, autobusové nádraží 13:30 → Vidnava, náměstí 14:28: nearest slot 30 min off
+   126/28 Vidnava, náměstí 14:35 → Žulová, autobusová stanice 15:00: nearest slot 25 min off
+   126/25 Žulová, autobusová stanice 15:05 → Vidnava, náměstí 15:30: nearest slot 30 min off
+   126/32 Vidnava, náměstí 15:40 → Žulová, autobusová stanice 16:04: nearest slot 40 min off
+   126/29 Žulová, autobusová stanice 16:05 → Vidnava, náměstí 16:30: nearest slot 30 min off
+   126/35 Velká Kraš, železniční stanice 17:47 → Vidnava, náměstí 17:55: nearest slot 57 min off
+   126/40 Vidnava, náměstí 18:00 → Velká Kraš, železniční stanice 18:08: nearest slot 60 min off
+   126/39 Velká Kraš, železniční stanice 19:47 → Vidnava, náměstí 19:55: nearest slot 57 min off
+   203/24 Brníčko, rozcestí 13:30 → Šumperk, autobusová stanice 14:03: nearest slot 30 min off
+   203/21 Šumperk, autobusová stanice 13:47 → Brníčko, pod lipami 14:29: its slot stops short of the last stop
+   203/23 Šumperk, autobusová stanice 14:27 → Leština, obecní úřad 14:59: its slot stops short of the last stop
+   203/28 Leština, obecní úřad 15:00 → Šumperk, autobusová stanice 15:33: nearest slot 29 min off
+   203/30 Leština, obecní úřad 16:17 → Šumperk, autobusová stanice 16:48: nearest slot 16 min off
+   203/29 Šumperk, autobusová stanice 16:27 → Dlouhomilov, u Langrů 17:15: nearest slot 15 min off
+   203/34 Dlouhomilov, u Langrů 17:55 → Šumperk, autobusová stanice 18:33: nearest slot 30 min off
+   204/18 Oskava, Třemešek, konečná 14:05 → Šumperk, autobusová stanice 15:05: nearest slot 12 min off
+   204/16 Libina, u Cásků 14:25 → Šumperk, autobusová stanice 14:55: nearest slot 13 min off
+   204/24 Oskava, Třemešek, konečná 17:25 → Šumperk, autobusová stanice 18:20: nearest slot 28 min off
+   204/22 Libina, u Cásků 17:42 → Libina, náměstí 17:46: nearest slot 30 min off
+   204/25 Šumperk, autobusová stanice 18:35 → Oskava, Třemešek, konečná 19:25: nearest slot 15 min off
+   206/15 Šumperk, autobusová stanice 13:15 → Bušín, hřbitov 13:56: nearest slot 12 min off
+   206/37 Šumperk, autobusová stanice 13:15 → Chromeč, náves 13:32: nearest slot 12 min off
+   206/17 Šumperk, autobusová stanice 13:45 → Olšany, závod 14:19: nearest slot 18 min off
+   206/19 Šumperk, autobusová stanice 13:45 → Olšany, závod 14:17: nearest slot 18 min off
+   206/30 Bušín, hřbitov 18:47 → Šumperk, autobusová stanice 19:20: nearest slot 37 min off
+   209/21 Šumperk, autobusová stanice 14:40 → Hanušovice, rozcestí Habartice 15:24: nearest slot 40 min off
+   209/46 Hanušovice, Potraviny 14:44 → Šumperk, autobusová stanice 15:20: nearest slot 23 min off
+   209/45 Šumperk, autobusová stanice 15:10 → Malá Morava, Sklené, konečná 16:14: its slot stops short of the last stop
+   209/23 Šumperk, autobusová stanice 16:25 → Hanušovice, Potraviny 17:01: nearest slot 15 min off
+   209/29 Šumperk, autobusová stanice 18:25 → Hanušovice, Potraviny 19:00: nearest slot 15 min off
+   209/34 Hanušovice, Potraviny 19:10 → Šumperk, autobusová stanice 19:45: nearest slot 31 min off
+   210/9 Šumperk, autobusová stanice 15:05 → Rejchartice, konečná 15:30: nearest slot 30 min off
+   210/10 Rejchartice, konečná 15:30 → Šumperk, autobusová stanice 15:55: nearest slot 30 min off
+   215/21 Šumperk, autobusová stanice 12:25 → Sobotín, škola 12:51: its slot stops short of the last stop
+   215/26 Sobotín, škola 13:01 → Šumperk, autobusová stanice 13:22: its slot stops short of the last stop
+   215/33 Petrov nad Desnou, železniční stanice 15:43 → Sobotín, Rudoltice, Rychta 15:56: its slot stops short of the last stop
+   215/37 Petrov nad Desnou, železniční stanice 16:43 → Sobotín, Rudoltice, Rychta 16:56: nearest slot 21 min off
+   215/40 Sobotín, Rudoltice, Rychta 17:17 → Petrov nad Desnou, železniční stanice 17:32: nearest slot 20 min off
+   215/39 Petrov nad Desnou, železniční stanice 17:43 → Sobotín, Rudoltice, Rychta 17:56: its slot stops short of the last stop
+   218/57 Velké Losiny, hotel Praděd 12:37 → Velké Losiny, Horní Bohdíkov 12:59: nearest slot 40 min off
+   218/58 Velké Losiny, Horní Bohdíkov 13:00 → Velké Losiny, hotel Praděd 13:14: nearest slot 31 min off
+   218/59 Šumperk, autobusová stanice 13:55 → Velké Losiny, Horní Bohdíkov 14:28: nearest slot 30 min off
+   218/60 Velké Losiny, Horní Bohdíkov 14:32 → Šumperk, autobusová stanice 15:05: nearest slot 37 min off
+   218/13 Šumperk, autobusová stanice 14:45 → Velké Losiny, Bukovice, konečná 15:24: its slot stops short of the last stop
+   218/15 Šumperk, autobusová stanice 16:00 → Velké Losiny, Bukovice, konečná 16:39: its slot stops short of the last stop
+   218/20 Velké Losiny, Bukovice, konečná 16:40 → Šumperk, autobusová stanice 17:10: nearest slot 17 min off
+   218/65 Šumperk, autobusová stanice 18:25 → Velké Losiny, Horní Bohdíkov 18:57: its slot stops short of the last stop
+   218/66 Velké Losiny, Horní Bohdíkov 18:57 → Šumperk, autobusová stanice 19:28: nearest slot 19 min off
+   219/12 Olšany, závod 14:20 → Šumperk, autobusová stanice 14:58: nearest slot 36 min off
+   219/15 Šumperk, autobusová stanice 15:05 → Olšany, závod 15:38: nearest slot 50 min off
+   219/18 Bušín, hřbitov 16:50 → Šumperk, autobusová stanice 17:28: nearest slot 36 min off
+   219/21 Šumperk, autobusová stanice 17:40 → Janoušov, kostel 18:36: nearest slot 35 min off
+   219/22 Janoušov, kostel 18:37 → Bušín, hřbitov 18:46: nearest slot 40 min off
+   220/8 Jindřichov, železniční stanice 12:57 → Jindřichov, železniční stanice 13:10: nearest slot 48 min off
+   220/7 Jindřichov, železniční stanice 13:30 → Hanušovice, Potraviny 14:09: nearest slot 15 min off
+   220/18 Jindřichov, železniční stanice 16:10 → Velké Losiny, Horní Bohdíkov 16:33: nearest slot 25 min off
+   227/26 Malá Morava, Sklené, konečná 16:20 → Hanušovice, železniční stanice 16:50: nearest slot 18 min off
+   227/30 Malá Morava, pošta 18:40 → Hanušovice, železniční stanice 19:00: nearest slot 30 min off
+   935232/25 Šumperk, Lidická krytý bazén 16:50 → Šumperk, Lidická krytý bazén 17:35: nearest slot 15 min off
+   935234/17 Šumperk, autobusová stanice 13:52 → Šumperk, autobusová stanice 14:24: nearest slot 36 min off
+   935234/21 Šumperk, autobusová stanice 14:58 → Šumperk, autobusová stanice 15:31: nearest slot 30 min off
+   935234/23 Šumperk, autobusová stanice 15:38 → Šumperk, autobusová stanice 16:11: nearest slot 20 min off
+
+5. STOPS no longer served by any line: 39
+   Javorník, rozcestí k železniční stanice
+   Kolšov, hájenka
+   Lipová-lázně, rozcestí k železniční stanice
+   Nový Malín, u zdravotní středisko
+   Oskava, Mostkov, kaple
+   Petrov nad Desnou, rozcestí k železniční stanice
+   Sobotín, škola
+   Velké Losiny, rozcestí k rekreační středisko
+   Vyšehoří, u kaple
+   Zábřeh, IV. škola
+   Zábřeh, Krytý bazén
+   Zábřeh, MEP
+   Zábřeh, Motel
+   Zábřeh, NH
+   Zábřeh, Na Křtaltě
+   Zábřeh, Na špici
+   Zábřeh, Nemilská
+   Zábřeh, Olomoucká
+   Zábřeh, Ráječek
+   Zábřeh, Skalička, rozcestí
+   Zábřeh, Sladovna závod
+   Zábřeh, Sušilova-škola
+   Zábřeh, Zubní oddělení
+   Zábřeh, autobusová stanice
+   Zábřeh, nemocnice
+   Zábřeh, náměstí Masarykovo
+   Zábřeh, náměstí Osvobození
+   Zábřeh, pod hřbitovem
+   Zábřeh, poliklinika
+   Zábřeh, rozcestí Kouty
+   Zábřeh, sídliště Výsluní
+   Zábřeh, ulice B. Němcové
+   Zábřeh, ulice Dvořákova
+   Zábřeh, ulice Havlíčkova
+   Zábřeh, ulice Strejcova
+   Zábřeh, ulice Třešňová
+   Zábřeh, ČSA
+   Zábřeh, železniční stanice
+   Šumperk, rozcestí k nemocnice
+
+6. BUSES 74 → 74; Simutrans lines 63 → 58, unchanged 9
+   gone: 203 Brníčko (2), 206 + 219 Olšany (1), 206 + 219 Bušín (1), 209 Habartice (1), 209 + 227 Sklené (1), 215 Rudoltice (1), 218 Velké Losiny (1), 229 straight (1), 213 + 230 (1), 120 Bílá Voda (2), 125 Vidnava (1), 126 Velká Kraš (1), 126 + 119 (2), 121 + 118 + 119 (1), 121 + 118 + 119 Nová Červená Voda (1), MHD Šumperk 2 + 232 (1), MHD Zábřeh, bus A (1), MHD Zábřeh, bus B (1), 950901 Krnov (2)
+   new: 203 + 232 (1), 229 Mladoňov (1), 209 + 227 (1), 213 (1), 230 (1), 220 Hanušovice (1), 215 (1), 120 Žulová (1), 125 Travná (1), 125 Nové Vilémovice (1), 121 (2), 118 (1), 119 (2), MHD Šumperk 2 (1)
+   changed: 202 (1 → 2), 206 (2 → 1), 206 Štíty (1 → 1), 219 (1 → 1), 222 (1 → 1), 203 (1 → 1), 203 Dlouhomilov (1 → 1), 204 (1 → 2), 205 (1 → 1), 229 (1 → 1), 209 (1 → 2), 227 (1 → 1), 220 (1 → 1), 210 (1 → 1), 215 Vernířovice (1 → 1), 218 (1 → 1), 218 Horní Bohdíkov (1 → 1), 122 (2 → 2), 112 (2 → 2), 113 (1 → 1), 113 průmyslová zóna (1 → 1), 115 (1 → 1), 115 Velké Kunětice (1 → 1), 116 (2 → 3), 124 (1 → 1), 124 Dětřichov (1 → 1), 120 (2 → 3), 117 (1 → 2), 126 (1 → 1), 125 (1 → 1), MHD Šumperk 1 (1 → 1), MHD Šumperk 3 (1 → 1), MHD Šumperk 4 (1 → 1), 950901 (1 → 3), 950904 Přerov (2 → 2)

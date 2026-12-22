@@ -1,0 +1,28 @@
+{
+ "vehicles": "vehicles recorded up to 22 Dec 2026",
+ "simplified": {
+  "intro": "{n} entries. Most are lines simplified to a plain interval: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost. The distances are to the next slot on the same road."
+ },
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 22 Dec.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 22 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-lr12\"><b>R12:</b> In your save: R12 [R12] Brno hl.n. - Šumperk (3 trains). Type it together with R12 Jeseník (your Sp292/1), with the game paused: the two run coupled. M1 (Šumpersko · Jesenicko) and M2 Vyškov (Přerovsko) come first: their trains now stand on Zábřeh 4 and Nezamyslice 3. To type: entry 7, Vyškov na Moravě (towards Šumperk): set every 120, offset 61, track 3 → 2 at 4938,3202; entry 8, Ivanovice na Hané (towards Šumperk): set every 120, offset 75; entry 13, Zábřeh na Moravě (towards Šumperk): set every 120, offset 26; entry 16, Postřelmov (towards Brno hl. n.): track 1 → 2; entry 17, Zábřeh na Moravě (towards Brno hl. n.): set every 120, offset 94; entry 19, Olomouc hl. n. (towards Brno hl. n.): set every 120, offset 6, track 5 → 3 at 5170,2803; entry 22, Ivanovice na Hané (towards Brno hl. n.): set every 120, offset 48; entry 23, Vyškov na Moravě (towards Brno hl. n.): set every 120, offset 59; Leave up to 30 min on every timed entry (now automatic).</li><li id=\"chg-t-lr12j\"><b>R12 Jeseník (built part):</b> In your save: Sp292/1 [R12] Brno hl.n. - Jeseník (4 trains). Type it together with R12 (your R12), with the game paused: the two run coupled. M1 (Šumpersko · Jesenicko) and M2 Vyškov (Přerovsko) come first: their trains now stand on Zábřeh 4 and Nezamyslice 3. To type: entry 7, Vyškov na Moravě (towards Zábřeh na Moravě): set every 120, offset 61, track 3 → 2 at 4938,3202; entry 8, Ivanovice na Hané (towards Zábřeh na Moravě): set every 120, offset 75; entry 13, Zábřeh na Moravě (towards Česká Třebová branch station): set every 120, offset 31; entry 14, Česká Třebová branch station (towards Zábřeh na Moravě): set every 120, offset 78, stop type Regular → All off, minimum load 100 → 0; entry 15, Zábřeh na Moravě (towards Brno hl. n.): set every 120, offset 94, Couple with R12: wait up to 80 → 15 min; entry 17, Olomouc hl. n. (towards Brno hl. n.): set every 120, offset 6, track 5 → 3 at 5170,2803; entry 20, Ivanovice na Hané (towards Brno hl. n.): set every 120, offset 48; entry 21, Vyškov na Moravě (towards Brno hl. n.): set every 120, offset 59; Leave up to 30 min on every timed entry (now automatic); trains 4 → 3: send one set to the depot from the siding, where it is not coupled (it comes back for the full line).</li><li id=\"chg-t-lm1z\"><b>M1 Zábřeh:</b> In your save: Os291/1 [M1] Zábřeh n/M - Šumperk (0 trains). To type (in this order, from the last entry to the first, so that the numbers stay right): entry 7, Postřelmov (towards Zábřeh na Moravě): set every 120, offset 16; entry 6, Šumperk (towards Zábřeh na Moravě): set every 120, offset 7, stop type Regular → Terminal, track 2z → 4z, minimum load 100 → 0; remove entries 4–5 (Šumperk, Šumperk); after entry 3 (Postřelmov) add: Bludov (track 3, every 120, offset 100, Leave up to 30); entry 1, Zábřeh na Moravě (towards Šumperk): set every 120, offset 86, stop type Regular → Terminal, minimum load 100 → 0; Leave up to 30 min on every timed entry (now automatic); trains 0 → 1: one new 640.2.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">Olomouc – Blatec is closed from 11 August to 30 November: buses for R12; its route in those months is not published yet. The cards show the regular timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Station objects",
+   "html": "<h2 id=\"stations\">Station objects</h2><p class=\"sub\">Drawn after the real stations; every name starts with VZ-StationsOLK-. Buildings turn towards the stop beside them. Each platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Zábřeh na Moravě:</b> platforms Rail-Zabreh and -Open; Building-Zabreh-Hall (the glass hall) beside Building-Zabreh-Old</li><li><b>Mohelnice, bus station:</b> Bus-Mohelnice-L (kerb north or west of the road), Bus-Mohelnice-P (the near kerb), Building-Mohelnice-Bus</li></ul>"
+  }
+ ],
+ "okres_skip": [],
+ "okres_home": {
+  "940831": "olomoucko"
+ }
+}

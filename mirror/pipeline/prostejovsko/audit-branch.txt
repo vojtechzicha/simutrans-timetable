@@ -1,0 +1,146 @@
+======== prostejovsko 69 legs read at a midpoint
+[ok] 400 Bystročice: autobusová stanice -> autobusové nádraží (core_to Olomouc, Tržnice plocha)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('14:30', 'term', 'Olomouc, autobusové nádraží')]
+[ok] 400 Bystročice: autobusové nádraží -> autobusová stanice (knot Olomouc, Tržnice plocha)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('14:55', 'empty', '')]
+[ok] 401: autobusová stanice -> Sigma (core_to Čelechovice na Hané, Světničky)
+      afternoon trips {'term': 5, 'path': 2}; window slots [('14:30', 'path', 'Čelechovice na Hané, Světničky'), ('15:30', 'term', 'Lutín, Sigma')]
+[ok] 401: Sigma -> autobusová stanice (knot Čelechovice na Hané, Světničky)
+      afternoon trips {'path': 2, 'term': 4}; window slots [('14:30', 'term', 'Lutín, Sigma'), ('15:30', 'term', 'Lutín, Sigma')]
+[ok] 412: autobusová stanice -> Sigma (core_to Olšany u Prostějova, u parku)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('13:40', 'empty', ''), ('15:00', 'path', 'Olšany u Prostějova, u parku')]
+[ok] 412: Sigma -> autobusová stanice (core_to Biskupice)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('14:16', 'empty', '')]
+[ok] 405: autobusová stanice -> restaurace (core_to Hrubčice, obecní úřad)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:45', 'empty', '')]
+[ok] 405: restaurace -> autobusová stanice (knot Hrubčice, obecní úřad)
+      afternoon trips {}; window slots [('15:45', 'empty', '')]
+[ok] 405 Bedihošť: autobusová stanice -> restaurace (core_to Hrubčice, obecní úřad)
+      afternoon trips {'term': 1, 'path': 1}; window slots []
+[BRANCH] 405 Bedihošť: restaurace -> autobusová stanice (knot Hrubčice, obecní úřad)
+      afternoon trips {'branch': 1, 'path': 1}; window slots [('17:15', 'empty', '')]
+      ends off the path: {'branch: Hrubčice, Otonovice': 1}
+[ok] 406: ZŠ -> pošta (core_to Brodek u Prostějova, zámek)
+      afternoon trips {'term': 2}; window slots [('16:30', 'term', 'Otaslavice, pošta')]
+[BRANCH] 430: točna -> autobusová stanice (core_to Krumsín, u kostela)
+      afternoon trips {'branch': 1}; window slots [('16:58', 'empty', '')]
+      ends off the path: {'branch: Plumlov, Žárovice': 1}
+[ok] 430 Ohrozim: točna -> autobusová stanice (core_to Krumsín, u kostela)
+      afternoon trips {'term': 3}; window slots [('16:13', 'empty', '')]
+[ok] 431: autobusová stanice -> Baldovec, točna (core_to Drahany)
+      afternoon trips {'term': 2}; window slots [('16:40', 'empty', '')]
+[ok] 431: Baldovec, točna -> autobusová stanice (core_to Drahany, kostel)
+      afternoon trips {'term': 1}; window slots [('16:30', 'empty', '')]
+[ok] 431 Nové Sady: autobusová stanice -> Baldovec, točna (core_to Otinoves, pohostinství)
+      afternoon trips {'path': 1}; window slots [('14:40', 'path', 'Otinoves, pohostinství')]
+[ok] 433: ZŠ -> ZŠ (core_to Drahany)
+      afternoon trips {}; window slots [('12:45', 'path', 'Protivanov')]
+[ok] 433: ZŠ -> ZŠ (core_to Drahany)
+      afternoon trips {'term': 1}; window slots [('14:15', 'term', 'Protivanov, ZŠ')]
+[ok] 433: ZŠ -> ZŠ (core_to Bousín, Repechy, rozcestí)
+      afternoon trips {'path': 1}; window slots [('15:26', 'path', 'Protivanov')]
+[ok] 434: autobusová stanice -> Protivanov (core_to Lipová, točna)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:30', 'term', 'Protivanov')]
+[ok] 434: Protivanov -> autobusová stanice (knot Lipová, točna)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:51', 'term', 'Protivanov')]
+[BRANCH] 961: Protivanov -> autobusová stanice (core_to Malé Hradisko, Okluky)
+      afternoon trips {'term': 2, 'branch': 1}; window slots [('14:48', 'empty', '')]
+      ends off the path: {'branch: Plumlov, Ohrozimská': 1}
+[ok] 961 Boskovice: autobusová stanice -> autobusové stanoviště (core_to Protivanov, dolní zastávka)
+      afternoon trips {}; window slots []
+[ok] 961 Boskovice: autobusové stanoviště -> autobusová stanice (core_to Malé Hradisko, Okluky)
+      afternoon trips {'term': 1}; window slots [('15:00', 'empty', '')]
+[ok] 961 Benešov: autobusová stanice -> autobusové stanoviště (core_to Protivanov, dolní zastávka)
+      afternoon trips {'term': 1}; window slots [('14:45', 'empty', '')]
+[ok] 961 Benešov: autobusové stanoviště -> autobusová stanice (core_to Malé Hradisko, Okluky)
+      afternoon trips {}; window slots []
+[SLOT-BRANCH] 961 Hamry: Hamry, točna -> autobusová stanice (core_to Plumlov, Soběsuky)
+      afternoon trips {'branch': 1, 'term': 2}; window slots [('13:21', 'branch', 'Plumlov, Ohrozimská'), ('14:25', 'term', 'Prostějov, autobusová stanice'), ('15:13', 'term', 'Prostějov, autobusová stanice')]
+      ends off the path: {'branch: Plumlov, Ohrozimská': 1}
+[ok] 437: autobusová stanice -> autobusová stanice (core_to Ptení, Ptenský Dvorek, restaurace)
+      afternoon trips {'path': 1, 'term': 1}; window slots []
+[ok] 437: autobusová stanice -> autobusová stanice (knot Ptení, Ptenský Dvorek, restaurace)
+      afternoon trips {'term': 1}; window slots [('14:43', 'term', 'Konice, autobusová stanice')]
+[ok] 437: autobusová stanice -> autobusová stanice (core_to Ptení, Ptenský Dvorek, restaurace)
+      afternoon trips {'term': 1}; window slots [('15:40', 'term', 'Konice, autobusová stanice')]
+[ok] 437: autobusová stanice -> autobusová stanice (knot Ptení, Ptenský Dvorek, restaurace)
+      afternoon trips {'term': 1}; window slots [('16:35', 'term', 'Konice, autobusová stanice')]
+[ok] 437 Maleny: autobusová stanice -> Maleny (core_to Ptení, Ptenský Dvorek, restaurace)
+      afternoon trips {'term': 1}; window slots [('16:25', 'empty', '')]
+[ok] 437 Maleny: Maleny -> autobusová stanice (knot Ptení, Ptenský Dvorek, restaurace)
+      afternoon trips {'term': 2}; window slots [('15:46', 'empty', '')]
+[ok] 438: autobusová stanice -> autobusová stanice (core_to Přemyslovice, obchod)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:40', 'empty', ''), ('16:40', 'empty', '')]
+[ok] 438: autobusová stanice -> autobusová stanice (knot Přemyslovice, obchod)
+      afternoon trips {'term': 4}; window slots [('15:44', 'empty', ''), ('16:44', 'term', 'Konice, autobusová stanice')]
+[ok] 439 Lutín: autobusová stanice -> autobusové nádraží (core_to Drahanovice, škola)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('16:10', 'empty', '')]
+[ok] 439 Lutín: autobusové nádraží -> autobusová stanice (core_to Čechy pod Kosířem, sokolovna)
+      afternoon trips {'path': 1}; window slots [('16:05', 'empty', '')]
+[ok] 440: autobusová stanice -> ZŠ (core_to Konice, autobusová stanice)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('16:30', 'empty', '')]
+[ok] 440: ZŠ -> autobusová stanice (knot Konice, autobusová stanice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:41', 'empty', '')]
+[ok] 441: autobusová stanice -> náměstí (core_to Bohuslavice)
+      afternoon trips {'path': 2}; window slots [('15:30', 'empty', ''), ('17:00', 'path', 'Polomí')]
+[ok] 441: náměstí -> autobusová stanice (knot Bohuslavice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:38', 'empty', '')]
+[ok] 442: autobusové nádraží -> Raková u Konice (knot Olomouc, Tržnice plocha)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:30', 'empty', ''), ('17:00', 'empty', '')]
+[ok] 443: autobusová stanice -> autobusová stanice (core_to Suchdol, Jednov)
+      afternoon trips {'term': 3}; window slots [('13:25', 'term', 'Konice, autobusová stanice')]
+[ok] 443: autobusová stanice -> autobusová stanice (core_to Skřípov, střed)
+      afternoon trips {'term': 2}; window slots [('15:00', 'term', 'Konice, autobusová stanice')]
+[ok] 443: autobusová stanice -> autobusová stanice (core_to Skřípov, střed)
+      afternoon trips {'term': 1}; window slots [('16:35', 'term', 'Konice, autobusová stanice')]
+[beyond] 444: autobusová stanice -> autobusová stanice (core_to Skřípov, střed)
+      afternoon trips {'term': 1, 'beyond': 1}; window slots [('12:20', 'term', 'Konice, autobusová stanice')]
+      ends off the path: {'beyond: Horní Štěpánov, točna': 1}
+[ok] 444: autobusová stanice -> autobusová stanice (core_to Suchdol, Jednov)
+      afternoon trips {'term': 1}; window slots [('14:35', 'term', 'Konice, autobusová stanice')]
+[ok] 444 + 445: autobusová stanice -> autobusová stanice (core_to Šubířov)
+      afternoon trips {'term': 1}; window slots [('15:05', 'term', 'Konice, autobusová stanice')]
+[ok] 446: hasičská zbrojnice -> autobusová stanice (knot Kladky, ZŠ)
+      afternoon trips {'path': 1}; window slots [('15:55', 'path', 'Kladky, ZŠ')]
+[ok] 447: autobusová stanice -> Ospělov (knot Hvozd, Klužínek)
+      afternoon trips {'term': 1}; window slots [('13:46', 'empty', ''), ('14:50', 'term', 'Konice, autobusová stanice'), ('16:05', 'empty', '')]
+[ok] 447: Ospělov -> autobusová stanice (core_to Hvozd)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:15', 'term', 'Konice, autobusová stanice'), ('14:18', 'term', 'Konice, autobusová stanice'), ('15:33', 'path', 'Hvozd')]
+[ok] 448: autobusová stanice -> autobusová stanice (core_to Budětsko)
+      afternoon trips {'term': 2}; window slots [('14:03', 'term', 'Konice, autobusová stanice')]
+[ok] 448: autobusová stanice -> autobusová stanice (core_to Přemyslovice, Štarnov)
+      afternoon trips {'term': 2}; window slots [('14:30', 'term', 'Konice, autobusová stanice')]
+[ok] 301: autobusová stanice -> Hvozd (core_to Luká, náměstí)
+      afternoon trips {'path': 2}; window slots [('14:12', 'empty', '')]
+[ok] 301: Hvozd -> autobusová stanice (core_to Polomí)
+      afternoon trips {'term': 1}; window slots [('14:50', 'empty', '')]
+[beyond] 932: autobusová stanice -> nákupní středisko (core_to Němčice nad Hanou, železniční stanice)
+      afternoon trips {'term': 2, 'beyond': 1}; window slots [('15:58', 'term', 'Němčice nad Hanou, nákupní středisko')]
+      ends off the path: {'beyond: Pavlovice u Kojetína, Unčice': 1}
+[BRANCH] 932: nákupní středisko -> autobusová stanice (core_to Čelčice)
+      afternoon trips {'branch': 3, 'term': 1}; window slots [('16:42', 'term', 'Prostějov, autobusová stanice')]
+      ends off the path: {'branch: Skalka, lázně': 2, 'branch: Čelčice, železniční stanice': 1}
+[ok] 932 Skalka: autobusová stanice -> Unčice (core_to Němčice nad Hanou, železniční stanice)
+      afternoon trips {'path': 2}; window slots [('16:50', 'path', 'Dřínov')]
+[ok] 932 Skalka: Unčice -> autobusová stanice (core_to Čelčice, železniční stanice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('16:56', 'empty', '')]
+[ok] 933: autobusová stanice -> Unčice (core_to Dobromilice, pohostinství)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:55', 'empty', '')]
+[ok] 933: Unčice -> autobusová stanice (knot Dobromilice, pohostinství)
+      afternoon trips {'path': 3}; window slots [('15:10', 'empty', '')]
+[ok] 934: autobusová stanice -> Uhřice (core_to Vřesovice)
+      afternoon trips {'path': 5}; window slots [('15:30', 'empty', '')]
+[ok] 934: Uhřice -> autobusová stanice (core_to Tištín, náměstí)
+      afternoon trips {'path': 3}; window slots [('15:21', 'empty', '')]
+[ok] MHD Prostějov 5: Čechůvky -> nemocnice (core_to Prostějov, autobusová stanice)
+      afternoon trips {'term': 10, 'path': 1}; window slots [('15:43', 'empty', ''), ('16:13', 'term', 'Prostějov, nemocnice'), ('16:43', 'term', 'Prostějov, nemocnice'), ('17:13', 'empty', '')]
+[ok] MHD Prostějov 5: nemocnice -> Čechůvky (core_to Prostějov, autobusová stanice)
+      afternoon trips {'term': 11}; window slots [('15:38', 'term', 'Prostějov, Čechůvky'), ('16:08', 'term', 'Prostějov, Čechůvky'), ('16:38', 'term', 'Prostějov, Čechůvky'), ('17:08', 'term', 'Prostějov, Čechůvky')]
+[ok] MHD Prostějov 9: Průmyslová zóna B -> nemocnice (core_to Prostějov, autobusová stanice)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('14:40', 'term', 'Prostějov, nemocnice'), ('15:40', 'term', 'Prostějov, nemocnice')]
+[ok] MHD Prostějov 9: nemocnice -> Průmyslová zóna B (core_to Prostějov, autobusová stanice)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('14:15', 'empty', ''), ('15:15', 'term', 'Prostějov, Průmyslová zóna B')]
+[ok] MHD Prostějov 19: autobusová stanice -> Krasice (core_to Prostějov, nemocnice)
+      afternoon trips {'path': 5, 'term': 3}; window slots [('14:50', 'path', 'Prostějov, nemocnice'), ('15:30', 'term', 'Prostějov, Krasice'), ('16:10', 'empty', '')]
+[ok] MHD Prostějov 19: Krasice -> autobusová stanice (knot Prostějov, nemocnice)
+      afternoon trips {'term': 5, 'path': 2}; window slots [('15:10', 'empty', ''), ('15:50', 'term', 'Prostějov, Krasice'), ('16:30', 'path', 'Prostějov, nemocnice')]

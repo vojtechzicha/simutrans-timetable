@@ -18,11 +18,12 @@ min(3 min, the shortest timetabled turnaround at that terminus)); the extra goes
 Writes data/derived/<state>/timetable.json.
 """
 import argparse, collections, math, os, statistics
-from common import DER, state, save, gtfs_trips, gtfs_path, circuit_need, turnarounds, runfit, runfit_rate, loop_shift, DIV1440, hm
+from common import DER, state, save, gtfs_trips, gtfs_path, jdf_trips, circuit_need, turnarounds, runfit, runfit_rate, loop_shift, DIV1440, hm
 
 p = argparse.ArgumentParser(); p.add_argument('--state', required=True); a = p.parse_args()
 S = state(a.state); F = S['fit']; DEP = set(S['depot_stops']); AL = S.get('alias', {})
 raw = gtfs_trips(gtfs_path(S), S['gtfs']['service_date'], '3')
+for l_, cfg in S.get('jdf_lines', {}).items(): raw += jdf_trips(cfg, l_, S['gtfs']['service_date'])   # lines of another operator (61)
 trips = []
 for t in raw:
     al = AL.get(t['line'], {})
@@ -58,6 +59,8 @@ for sl in S['simutrans_lines']:
     hour = {i: sorted(t['dep_fit'] for t in entry_trips(e) if 960 <= t['dep_fit'] < 1020) for i, e in enumerate(E)}
     cnt = collections.Counter(len(h) for h in hour.values() if h); top = max(cnt.values(), default=0)
     rate = sl.get('rate') or min((r for r, n in cnt.items() if n == top), default=1)   # 42 has no 16:xx departure
+    def passing(l, o, ends):          # real departures at the stop 14:00-18:00 by trips that start further back and run to the row's end
+        return {t['times'][t['stops'].index(o)] for t in raw if t['line'] == l and t['d'] in ends and o in t['stops'][1:-1] and o != t['d'] and 840 <= t['times'][t['stops'].index(o)] < 1080}
     def pattern_hour(I, R): return sorted(m for m in range(960, 1020) if m % I in R)
     rows = []
     for i, e in enumerate(E):
@@ -102,7 +105,8 @@ for sl in S['simutrans_lines']:
         rows.append(dict(line=l, stop=o, to=d, every=I, real=R, set=loop_shift(I, R, turn), loop=turn,
                          perh=len(R) * 60 / I, span=f"{hm(f['first'])}–{hm(f['last'])}", run=run,
                          exact=not missing and not extra, missing=[m - 960 for m in missing], extra=[m - 960 for m in extra], override=key in F['overrides'],
-                         hour=[m - 960 for m in H], deps=[x for x in D if 900 <= x < 1080],
+                         hour=[m - 960 for m in H], deps=[x for x in D if 900 <= x < 1080], pm=sorted({x for x in D if 840 <= x < 1080} | passing(l, o, {e[2]} | {x[2] for x in (e[3].get('merge', []) if len(e) > 3 else [])})),
+                         show=F['overrides'][key].get('show', '') if key in F['overrides'] else '',
                          merged=[x[1:] for x in (e[3].get('merge', []) if len(e) > 3 else [])]))
     own, klegs = [], []
     for i, e in enumerate(E):
@@ -132,7 +136,7 @@ for rec, ss in grp.items():
     onroad = max(sum(1 for t in ts if t['dep'] <= m < t['arr'] + lay[t['d']]) for m in range(960, 1020))
     total = sum(s['need']['vehicles'] for s in ss)
     for s in ss: s['need']['onroad_line'] = onroad
-    if onroad > total:
+    if onroad > total and not any(sl.get('need') for sl in S['simutrans_lines'] if sl['records'] == rec):   # a need set from the typed pattern stands
         main = ss[0]; main['need']['onroad_extra'] = onroad - total; main['need']['vehicles'] += onroad - total
 
 left = collections.Counter((t['line'], t['o_real'], t['d_real']) for t in alltrips

@@ -54,6 +54,9 @@ def main():
                                 chain=chain, am=[r['car'] for r in am], split=bool(pm), swap=len(chain) > 1,
                                 transfer=transfer, raw_notes=[r['note'] for r in rr if r['note']],
                                 veh=[vinfo(x) for x in dict.fromkeys(chain)], source=s['vehicle_date']))
+    for cid, x in s.get('replaced_sets', {}).items():      # a later recorded set of the line instead of the vehicle day's (Olomouc, 22 Dec 2026)
+        c = next(c for c in courses if c['id'] == cid)
+        c.update(chain=[x['set']], am=[], split=False, swap=False, raw_notes=[], veh=[vinfo(x['set'])], source=x['dates'][-1], late_note=x['note'])
     for a in s.get('added_courses', []):
         L = a['line']
         courses.append(dict(id=f'{L}/{a["course"]}', line=L, course=a['course'], pm_line=L, group=pool_of.get(L, L),
@@ -98,6 +101,7 @@ def main():
             n.append(f'Same set later replaced a car on {o["id"]}, so this course probably ends before the afternoon peak (not counted).')
         if c.get('added_note'): n.append(c['added_note'])
         if c['id'] in s.get('course_notes', {}): n.append(s['course_notes'][c['id']])
+        if c.get('late_note'): n.append(c['late_note'])
         c['note'] = ' '.join(n)
         c['final'] = c['chain'][-1]
     # branches of split lines (state "splits"): which course runs which branch

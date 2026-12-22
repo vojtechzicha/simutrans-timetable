@@ -287,6 +287,7 @@ article.card[hidden]{display:none}
 h2.grp{border-top:3px solid var(--rule2);padding-top:12px}
 h2.grp small{font:500 15px var(--font-body);color:var(--muted);margin-left:8px}
 .st2 td.sv small.real,.st2 small.real{display:block}
+.st2 td small.real{white-space:normal}
 .controls .nav.lines .lab{flex-shrink:0;margin-left:10px}.controls .nav.lines .lab:first-child{margin-left:0}
 .chgbox{display:none;margin:4px 16px 0;padding:8px 12px;background:var(--warn-soft,#fbefd9);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;font-size:13px;color:var(--ink)}
 .chgbox p{font:600 12px var(--font-display);text-transform:uppercase;letter-spacing:.08em;color:var(--warn)}.chgbox ul{margin:4px 0 0;padding-left:18px}

@@ -1,0 +1,349 @@
+{
+ "slug": "prostejovsko",
+ "page_title": "Prostějovsko",
+ "output": "Prostějovsko.html",
+ "title": "Prostějovsko",
+ "eyebrow": "Olomoucký kraj · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded up to 22 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses, coaches and trains of Prostějovsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@prostejovsko",
+     "l-785002",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-785004",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-785005",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-785007",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-785009",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-785011",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-785016",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-785019",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-785021",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-785032",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-785041",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-785061",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@prostejovsko",
+     "l-301",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-400",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-401",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-402",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-404",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-405",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-406",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-408",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-409",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-410",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-412",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-430",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-431",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-433",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-434",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-435",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-436",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-437",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-438",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-439",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-440",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-441",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-442",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-443",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-444",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-445",
+     {
+      "label": "444 + 445"
+     }
+    ],
+    [
+     "@prostejovsko",
+     "l-446",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-447",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-448",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-449",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-931",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-932",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-933",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-934",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-935",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-957",
+     {}
+    ],
+    [
+     "@prostejovsko",
+     "l-961",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "@prostejovsko",
+     "l-780853",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@prostejovsko_rail",
+     "lm44",
+     {}
+    ],
+    [
+     "@prostejovsko_rail",
+     "lm10p",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> your save of 22 Dec has 22 older bus lines of this page (26 buses), none with a timetable: 700400, 700400B, 700404, 700405, 700406, 700409, 700410, 700931, 700934, 700934N, 702002, 702004, 702005, 702007, 702009, 702011, 702016, 702019, 702021, 702032, 702041, 702061. Build the cards here instead, then delete them. 600957 Vyškov – Prostějov (3 buses) is line 957, here and on Vyškovsko.</p><p class=\"sub\"><b>Trains with something to type</b> (entry numbers are those of your save of 22 Dec, before any change):</p><ul class=\"sub\" style=\"padding-left:20px\"><li id=\"chg-t-lm44\"><b>M44:</b> Not in your save: your Os306 [M44] Prostějov hl.n. - Dzbel is a placeholder without times or trains: use it when the track reaches Dzbel.</li><li id=\"chg-t-lm10p\"><b>M10 Prostějov:</b> In your save: Sp301 [M10] Olomouc hl.n. - Prostějov hl.n. (1 train). To type: entry 1, Olomouc hl. n. (towards Prostějov hl. n.): offset 65 → 66, stop type Regular → Terminal; entry 2, Prostějov hl. n. (towards Olomouc hl. n.): stop type Regular → Terminal; Leave up to 30 min on every timed entry (now automatic).</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">Olomouc – Blatec is closed from 11 August to 30 November: buses for M1, M10 Prostějov and R12. Ptení – Dzbel is closed from 1 to 29 October: buses for M44. The cards show the regular timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Station objects",
+   "html": "<h2 id=\"stations\">Station objects</h2><p class=\"sub\">Drawn after the real stations; every name starts with VZ-StationsOLK-. Buildings turn towards the stop beside them. </p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Prostějov hl. n.:</b> Building-Prostejov-Hall, Building-Prostejov-Hotel</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">43 entries. Most are lines simplified to a plain interval: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost. The distances are to the next slot on the same road.</p><details class=\"sub\"><summary>The 43 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>400:</b> 400 every 90 and 400 Bystročice every 90. Real trips more than 15 minutes from a slot: Prostějov 14:05 and 17:50; Lutín 14:15; Olšany u Prostějova, u parku 15:05 and 15:07; Olomouc, Tržnice plocha 15:35 and 18:35. Slots with no real bus within 15 minutes: Prostějov 15:15, 17:30, 18:15 and 19:45; Olomouc, Tržnice plocha 15:55 and 18:55; Olomouc, bus station 17:55 and 19:25. The other way: the real minutes, every 480: at least 5 buses instead of 3.</p><p class=\"sub\"><b>401:</b> Typed every 60. Real trips more than 15 minutes from a slot: Lutín 12:50 and 17:00; Prostějov 13:10 and 13:55; Čelechovice na Hané, Světničky 14:21 and 15:05. Slots with no real bus within 15 minutes: Prostějov 12:30, 13:30 and 19:30; Lutín 12:30, 13:30, 17:30 and 18:30. The other way: the real minutes, every 480: at least 4 buses instead of 2.</p><p class=\"sub\"><b>402:</b> Typed every 60. Real trips more than 15 minutes from a slot: Držovice 15:10. Slots with no real bus within 15 minutes: Prostějov 18:35; Držovice 14:50 and 18:50. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>412:</b> Typed every 80. Real trips more than 15 minutes from a slot: Olšany u Prostějova, u parku 12:21 and 13:50; Biskupice 13:33 and 14:10; Prostějov 14:35; Lutín 14:50 and 17:52. Slots with no real bus within 15 minutes: Prostějov 16:20, 17:40 and 19:00; Lutín 14:16, 16:56, 18:16 and 19:36. The other way: the real minutes, every 480: at least 3 buses instead of 1.</p><p class=\"sub\"><b>404:</b> Typed with the real minutes, three each way on two lines with 3 buses. The slot at Prostějov 19:25 has no real bus: the real one leaves at 11:25. The other way: every 160, 1 bus: also three each way, up to 45 minutes from the real ones.</p><p class=\"sub\"><b>405:</b> 405 every 180 and 405 Bedihošť every 180. Real trips more than 15 minutes from a slot: Hrubčice, Otonovice 14:11; Tovačov 16:48; Prostějov 17:45 and 18:45; Oplocany 18:00. Slots with no real bus within 15 minutes: Prostějov 18:05 and 19:45; Oplocany 14:15, 17:15 and 18:45. The other way: the real minutes, every 480: at least 2 buses, the same as here.</p><p class=\"sub\"><b>406:</b> Typed every 120. Real trips more than 15 minutes from a slot: Otaslavice 12:55 and 17:05; Nezamyslice 13:25 and 14:50. Slots with no real bus within 15 minutes: Otaslavice 17:30 and 19:30; Nezamyslice 12:30 and 14:30. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>408:</b> Typed every 120. Real trips more than 15 minutes from a slot: Podivice 12:40. Slots with no real bus within 15 minutes: Prostějov 12:40; Podivice 19:40. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>409:</b> Typed every 160. Real trips more than 15 minutes from a slot: Prostějov 14:15, 15:00 and 16:18; Otaslavice 14:45. Slots with no real bus within 15 minutes: Otaslavice 13:09, 14:25, 15:49, 18:29 and 19:45; Prostějov 13:40 and 19:00. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>410:</b> Typed every 60. Real trips more than 15 minutes from a slot: Myslejovice, Kobylničky 14:00 and 15:00. Slots with no real bus within 15 minutes: Prostějov 17:50; Myslejovice, Kobylničky 13:40, 14:40, 18:40 and 19:40. The other way: the real minutes, every 480: at least 2 buses, the same as here.</p><p class=\"sub\"><b>957:</b> Typed every 60. Real trips more than 15 minutes from a slot: Prostějov 12:15 and 19:20; Vyškov 12:17. Slots with no real bus within 15 minutes: Prostějov 12:45, 18:45 and 19:45; Vyškov 12:47 and 19:47. The other way: the real minutes, every 480: at least 2 buses, the same as here.</p><p class=\"sub\"><b>430:</b> 430 every 120 and 430 Ohrozim every 120. Real trips more than 15 minutes from a slot: Prostějov 13:35 and 18:40; Prostějovičky 15:40, 17:50 and 19:45. Slots with no real bus within 15 minutes: Prostějov 13:15, 14:20, 18:20 and 19:15; Prostějovičky 14:58, 16:13, 18:13 and 18:58. The other way: the real minutes, every 480: at least 2 buses, the same as here.</p><p class=\"sub\"><b>431:</b> 431 every 90. Real trips more than 15 minutes from a slot: Prostějov 18:45. Slots with no real bus within 15 minutes: Prostějov 12:10, 18:10 and 19:40; Rozstání 12:00, 13:30, 18:00 and 19:30. The other way: without 431 Nové Sady, 1 bus fewer; Nové Sady then has no bus to Prostějov.</p><p class=\"sub\"><b>434:</b> Typed every 90. Real trips more than 15 minutes from a slot: Lipová 14:50; Prostějov 14:50 and 19:00; Plumlov, Ohrozimská 17:11; Buková 17:53. Slots with no real bus within 15 minutes: Prostějov 14:00 and 18:30; Protivanov 14:21, 17:21 and 18:51. The other way: the real minutes, every 480: at least 3 buses instead of 2.</p><p class=\"sub\"><b>961:</b> 961 every 120, 961 Boskovice every 240 and 961 Benešov every 240. Real trips more than 15 minutes from a slot: Boskovice 12:10 and 14:40; Prostějov 13:10 and 15:15; Protivanov 13:30; Protivanov, ZŠ 15:08. Slots with no real bus within 15 minutes: Prostějov 17:45; Protivanov 18:48; Boskovice 13:00, 15:00 and 19:00. At 13:45 two buses are typed for one real one. The other way: 961 Hamry with two rounds (12:40 and 14:40), 1 bus fewer.</p><p class=\"sub\"><b>436:</b> Typed every 90. Real trips more than 15 minutes from a slot: Prostějov 14:40 and 18:45; Horní Štěpánov 16:30. Slots with no real bus within 15 minutes: Prostějov 12:15, 13:45, 18:15 and 19:45; Horní Štěpánov 14:00 and 17:00. The other way: the real minutes, every 480: at least 3 buses instead of 2.</p><p class=\"sub\"><b>437:</b> 437 every 240 and 437 Maleny every 120. Real trips more than 15 minutes from a slot: Prostějov 12:50 and 14:45; Stražisko, Maleny 14:03 and 15:25. Slots with no real bus within 15 minutes: Prostějov 12:25, 17:40, 18:25 and 19:40; Konice 12:35 and 18:43; Stražisko, Maleny 13:46, 15:46, 17:46 and 19:46. The other way: the real minutes, every 480: at least 4 buses instead of 2.</p><p class=\"sub\"><b>438:</b> Typed every 60. Real trips more than 15 minutes from a slot: Přemyslovice, sokolovna 19:35. Slots with no real bus within 15 minutes: Prostějov 12:40, 17:40 and 19:40; Konice 13:44, 18:44 and 19:44. The other way: every 90, 1 bus: five or six each way, but most of them 15 to 40 minutes from the real buses.</p><p class=\"sub\"><b>439:</b> 439 every 160 and 439 Lutín every 120. Real trips more than 15 minutes from a slot: Přemyslovice, obchod 13:00; Konice 13:13 and 15:35; Olomouc, bus station 15:05; Čechy pod Kosířem 16:02. Slots with no real bus within 15 minutes: Konice 12:10, 18:10 and 18:58; Olomouc, bus station 17:45. The other way: the real minutes, every 480: at least 4 buses instead of 3.</p><p class=\"sub\"><b>440:</b> Typed every 90. Real trips more than 15 minutes from a slot: Prostějov 14:20, 17:32 and 18:50; Konice 15:15; Kladky 15:35. Slots with no real bus within 15 minutes: Prostějov 12:00, 18:00 and 19:30; Kladky 13:41, 15:11, 16:41, 18:11 and 19:41. The other way: the real minutes, every 480: at least 4 buses instead of 2.</p><p class=\"sub\"><b>441:</b> Typed every 90. Real trips more than 15 minutes from a slot: Prostějov 14:50 and 19:40; Polomí 15:55; Čechy pod Kosířem 16:10. Slots with no real bus within 15 minutes: Prostějov 14:00 and 18:30; Luká 12:08, 15:08, 16:38 and 19:38. The other way: every 120 only to Polomí, 1 bus: four each way for the real five.</p><p class=\"sub\"><b>442:</b> Typed every 90. Real trips more than 15 minutes from a slot: Olomouc, bus station 15:00; Olomouc, Tržnice plocha 16:10; Raková u Konice 16:30. Slots with no real bus within 15 minutes: Raková u Konice 14:02, 15:32 and 17:02; Olomouc, bus station 12:30, 14:00 and 15:30. The other way: the real minutes, every 480: at least 3 buses instead of 2.</p><p class=\"sub\"><b>446:</b> The bus leaves Vysoká at 15:55; the real one leaves at 15:18 and waits at Kladky, ZŠ until 16:02. The 13:51 from Kladky to Na srdéčku is left off. The other way: the real 15:18 from Vysoká; the bus then passes Kladky 37 minutes before the real 16:02.</p><p class=\"sub\"><b>447:</b> The 13:46 from Konice stands for the 14:03 from Na srdéčku, and the 16:05 reaches Hvozd 14 minutes after the real bus leaves there. The round to Hvozd (12:30, back 12:55) is left off. The other way: a line for that round, 1 bus more.</p><p class=\"sub\"><b>448:</b> Only the two school loops are typed. The 12:13, 12:22 and 12:40 between Raková, Polomí and Bohuslavice, the 12:44 from Bohuslavice and the 17:15 from Konice are left off; 301 runs there every two hours. The other way: a line for the 12:44 and the 17:15, 1 bus more.</p><p class=\"sub\"><b>449:</b> The bus has one set of times on Monday, Thursday and Friday (typed) and another on Tuesday and Wednesday. The other way: the Tuesday and Wednesday times (15:00, 15:07, 15:15, 15:34), the same 1 bus.</p><p class=\"sub\"><b>935:</b> Typed at the real minutes. The slot at Konice 19:40 has no real bus: the real one leaves at 11:40. The other way: every 160 with the same 1 bus, up to 25 minutes from the real ones.</p><p class=\"sub\"><b>301:</b> Typed every 120. Real trips more than 15 minutes from a slot: Konice 12:35 and 13:40. Slots with no real bus within 15 minutes: Konice 12:12, 16:12 and 18:12; Hvozd 16:50 and 18:50. The other way: the real minutes, every 480: at least 3 buses instead of 1.</p><p class=\"sub\"><b>931:</b> 931 every 90. Real trips more than 15 minutes from a slot: Prostějov 18:45; Kojetín, railway station 19:40. Slots with no real bus within 15 minutes: Prostějov 12:20, 13:50, 15:20, 18:20 and 19:50; Kojetín, railway station 14:32, 17:32 and 19:02. The 11:30 from Zlín is left off. The other way: with the 11:30 from Zlín typed too, 1 bus more.</p><p class=\"sub\"><b>932:</b> 932 every 120 and 932 Skalka every 120. Real trips more than 15 minutes from a slot: Prostějov 12:14, 13:40 and 16:20; Vřesovice 14:05; Obědkovice, U křížku 14:07; Němčice nad Hanou, nákupní středisko 15:40. Slots with no real bus within 15 minutes: Prostějov 12:50 and 18:50; Pavlovice u Kojetína, Unčice 14:56, 16:56 and 18:56. The other way: 932 Skalka only to Pavlovice, 1 bus fewer; Unčice then has five buses from Němčice for the seven real ones.</p><p class=\"sub\"><b>933:</b> Typed every 90. Real trips more than 15 minutes from a slot: Prostějov 12:30, 13:55, 14:35 and 19:05; Němčice nad Hanou, nákupní středisko 15:00; Pavlovice u Kojetína, Unčice 16:05. Slots with no real bus within 15 minutes: Prostějov 13:25, 16:25, 17:55 and 19:25; Pavlovice u Kojetína, Unčice 16:40 and 19:40. The other way: every 60, 3 buses: eight each way.</p><p class=\"sub\"><b>934:</b> 934 every 90. Real trips more than 15 minutes from a slot: Nezamyslice 12:30; Prostějov 12:55, 13:38, 15:10 and 16:25; Morkovice-Slížany, Morkovice, railway station 14:15; Morkovice-Slížany 15:12; Nezamyslice, railway station 15:45 and 18:40; Koválovice-Osíčany, Osíčany, kaple 18:07 and 18:54. Slots with no real bus within 15 minutes: Prostějov 12:30 and 18:30; Uhřice 12:21, 13:51, 16:51, 18:21 and 19:51. The other way: without 934 Němčice, 1 bus fewer; no other line here then joins Nezamyslice and Němčice.</p><p class=\"sub\"><b>MHD Prostějov 2:</b> Typed every 40. Real trips more than 15 minutes from a slot: Prostějov 14:40 and 18:40. Slots with no real bus within 15 minutes: Prostějov 14:20, 18:20 and 19:00; nemocnice 18:40. The other way: every 30, 2 buses: 16 each way.</p><p class=\"sub\"><b>MHD Prostějov 4:</b> Typed every 30. Slots with no real bus within 15 minutes: Prostějov 13:05, 17:05 and 19:05; Domamyslice 17:27, 18:27 and 19:27. Three more real buses run from Domamyslice to the bus station, one way only. The other way: every 20, 3 buses: 24 each way.</p><p class=\"sub\"><b>MHD Prostějov 5:</b> Typed every 30. Slots with no real bus within 15 minutes: nemocnice 19:38. The other way: every 20, 3 buses: 24 each way.</p><p class=\"sub\"><b>MHD Prostějov 9:</b> Typed every 60. Real trips more than 15 minutes from a slot: nemocnice 12:35; Prostějov 14:09, 17:06 and 18:10; Průmyslová zóna B 14:15. Slots with no real bus within 15 minutes: Průmyslová zóna B 12:40, 13:40, 17:40 and 18:40; nemocnice 12:15 and 18:15. The other way: every 40, 2 buses: 12 each way.</p><p class=\"sub\"><b>MHD Prostějov 11:</b> Typed every 60. Real trips more than 15 minutes from a slot: Prostějov 17:12; Žešov 17:28. Slots with no real bus within 15 minutes: Prostějov 17:30 and 19:30; Žešov 17:50 and 19:50. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Prostějov 19:</b> Typed every 40. Real trips more than 15 minutes from a slot: Krasice 14:50. Slots with no real bus within 15 minutes: Prostějov 16:50, 18:10 and 19:30; Krasice 13:50, 17:10 and 19:50. The other way: every 30, 2 buses: 16 each way.</p><p class=\"sub\"><b>MHD Prostějov 21:</b> Typed every 120. Real trips more than 15 minutes from a slot: Prostějov 13:20 and 16:40; nemocnice 17:10. Slots with no real bus within 15 minutes: Prostějov 16:10 and 18:10; nemocnice 17:40 and 19:40. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Prostějov 32:</b> MHD Prostějov 32 every 60. Real trips more than 15 minutes from a slot: nemocnice 13:43 and 15:08; Prostějov 19:30. Slots with no real bus within 15 minutes: Prostějov 18:55 and 19:55; nemocnice 15:25 and 19:25. At 13:55 two buses are typed for one real one. The other way: one line every 60 to the shopping centre, also 2 buses: eight each way instead of ten.</p><p class=\"sub\"><b>MHD Prostějov 41:</b> Typed every 120. Real trips more than 15 minutes from a slot: Prostějov 13:58 and 15:35; Domamyslice 14:20 and 15:00. Slots with no real bus within 15 minutes: Prostějov 15:00 and 19:00; Domamyslice 12:43 and 18:43. The other way: the real minutes, every 480: at least 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Prostějov 61:</b> Typed every 60. Real trips more than 15 minutes from a slot: Prostějov 13:30, 13:40 and 14:35; Domamyslice 13:52, 14:10, 14:52 and 15:52; nemocnice 14:54. Slots with no real bus within 15 minutes: Prostějov 16:10, 17:10 and 18:10; Domamyslice 13:35, 15:35 and 16:35. Two more real buses run from nemocnice to Domamyslice and one to the bus station, one way only. The other way: every 40, 2 buses: 12 each way.</p><p class=\"sub\"><b>Coach 780853:</b> Typed at the real 10:25 and 17:00. One coach runs both in reality; here the next round starts before it is back, so the line has 2. The other way: the way back from Hanušovice at 14:55 instead of 17:00, 1 coach.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>404</b> from Prostějov, autobusová stanice: no real bus within 3 minutes of 19:25.</li><li><b>447</b> from Konice, autobusová stanice: no real bus within 3 minutes of 13:46, 16:05.</li><li><b>447 Březsko</b> from Konice, autobusová stanice: no real bus within 3 minutes of 15:23.</li><li><b>447 Březsko</b> from Březsko: no real bus within 3 minutes of 15:34, 16:31.</li><li><b>935</b> from Konice, autobusová stanice: no real bus within 3 minutes of 19:40.</li><li><b>934 Němčice</b> from Nezamyslice, železniční stanice: no real bus within 3 minutes of 14:51.</li><li><b>780853</b> from Konice, autobusová stanice: no real bus within 3 minutes of 18:25.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Olšany u Prostějova, sokolovna; Bystročice, Žerůvky, kaplička</b> (400): One trip of 400 (15:05 from Olšany). Line 411 on Olomoucko stops there all day.</li><li><b>Myslejovice, točna</b> (410): One trip of 410 (14:50) runs by it; Myslejovice and Kobylničky are on 410.</li><li><b>Olomouc, Foerstrova</b> (439): A town stop between Dvořákova and Neředín, krematorium, on one trip of 439 (14:05 from Olomouc).</li><li><b>Laškov, Dvorek</b> (441): One trip of 441 (13:38 from Luká); čekárna and Kandia, čekárna in Laškov are on 441 and 442.</li><li><b>Obědkovice, U křížku</b> (932): A second stop in Obědkovice, on four trips of 932 (to Obědkovice, to Tovačov and two back); the village is on 931.</li><li><b>Vrchoslavice, kostel</b> (933): A second stop in Vrchoslavice, on some trips of 933; the village is on 932 Skalka and 933.</li><li><b>Mořice, křižovatka</b> (933): A second stop at Mořice, on the 933 trips that take the straight road to Pavlovice; Mořice, sokolovna is on 932 Skalka and 933.</li><li><b>Němčice nad Hanou, Novosady</b> (933): Two trips of 933 (14:55 from Prostějov, 15:30 from Dřínov) take the straight road past it; two other stops in Němčice have 932, 933 and 934.</li><li><b>Tištín, Trávník</b> (934): One trip of 934 (14:45 from Nezamyslice); Tištín, náměstí is on 934.</li><li><b>Litovel, autobusové nádraží; Litovel, Palackého; Litovel, Nasobůrky, Alibona; Litovel, Chudobín, pošta; Litovel, Nová Ves, rozcestí; Litovel, Savín, rozcestí; Slavětín, restaurace; Luká, Ješov, rozcestí</b> (301): One trip of 301 (Litovel 14:24 to Kladky). Line 304 on Olomoucko stops there all afternoon.</li><li><b>MHD Prostějov 1:</b> Bus station – Hřbitov, three rounds between 9:45 and 12:32. All its stops are on MHD 11 and MHD 2.</li><li><b>785103:</b> The works bus to MB Tool in Prostějov has no timetable after 12 December 2026.</li><li><b>780843 and 780848:</b> Prostějov – Jedovnice and Prostějov – Olomouc – Bouzov, weekend buses of the summer season.</li><li><b>Also in the okres, on the sheets of their own region (licences):</b> 727277, 728231, 728232, 729291, 729961+728961 (Blanensko · Boskovicko); 721341 (Brno: buses); 870107 (Karvinsko · Orlovsko · Havířovsko); 771280, 771931, 771933, 771981 (Kroměřížsko); 332001, 780411, 890304, 890305, 890309, 891370+890370, 891373, 920500, 940831 (Olomoucko); 780403+920403, 920940 (Přerovsko); 680862 (Svitavsko); 729957+728957 (Vyškovsko); 933249 (Zábřežsko · Mohelnicko); 950157 (Šumpersko · Jesenicko).</li><li><b>M10:</b> Sp Nezamyslice 7:12 – Olomouc, one train a day.</li><li><b>Dzbel – Chornice – Česká Třebová:</b> trains only at weekends.</li><li><b>M44:</b> the early and late trains (Prostějov 4:35, 5:30, 6:33, 22:30; Dzbel 4:35, 5:30, 6:30, 12:39) run in the slots of the line.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "prostejovsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "prostejovsko"
+  }
+ ]
+}
