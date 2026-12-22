@@ -943,4 +943,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **vagonweb works:** its check clears by itself after a few seconds. Wait, read slowly, never go around it, and never leave a source out because it was slow once.
 - **Unit records beat a guess about pairing:** I had split the S6 branches into two lines; the records of the same set on both branches on one day proved one line.
 - **Same minute, wrong order:** stops of a CIS JŘ trip with equal times came out in file order. Sort by tariff number in the direction of the trip (`ostrava/scripts/lib.py` `jdf_trips`).
+- **Counts can be right and the timetable still poor.** On about ten roads two hourly lines left together all afternoon (614 + 691 Fulnek – Odry), found after publishing with `double_check.py`. Now a rule
+  (`rules/bus-sheets.md`, "Spacing on a shared road") for every kraj.
+- **`live.py` with a path instead of a date** wrote the evening's poll into a stray folder and nothing complained; it now refuses. A handout also reshuffled 130 lines for 20 more minutes of polling:
+  `published.json` makes a published bus stay on its line.
 - **Look at the pages.** Agents checked numbers for hours; one minute in a browser found an S6 badge that pushed the count off a phone screen and 25 cards still telling what the old sheet had.
