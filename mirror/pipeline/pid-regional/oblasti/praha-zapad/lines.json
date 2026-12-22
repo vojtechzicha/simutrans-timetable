@@ -1477,7 +1477,7 @@
     "Mníšek pod Brdy, OPS Magdaléna",
     "Voznice, Chouzavá"
    ],
-   "note": "Mníšek pod Brdy, náměstí – Pražská – Čisovická – u hřbitova – železniční stanice (– OPS Magdaléna), and by kaple and Kytín to Voznice, Chouzavá: one bus on irregular single trips, náměstí 14:11 (Chouzavá), 14:46 (OPS Magdaléna), 15:11 (Chouzavá), 16:46, 18:30 (železniční stanice). In the afternoon the 447 and 449 buses change line at Mníšek pod Brdy, náměstí (live map of 15 Dec; PID's vehicle blocks: 449 13:56 → 447 14:11, 449 14:57 → 447 15:11): each bus's afternoon is one Simutrans line: 447 + 449 every 240 (card 447), 449 + 447 and 447 + 449 16:46 every 480 (card 449).",
+   "note": "Mníšek pod Brdy, náměstí – Pražská – Čisovická – u hřbitova – železniční stanice (– OPS Magdaléna), and by kaple and Kytín to Voznice, Chouzavá: one bus on irregular single trips, náměstí 14:11 (Chouzavá), 14:46 (OPS Magdaléna), 15:11 (Chouzavá), 16:46, 18:30 (železniční stanice). In the afternoon the 447 and 449 buses change line at Mníšek pod Brdy, náměstí (live map of 15 Dec; PID's vehicle blocks: 449 13:56 → 447 14:11, 449 14:57 → 447 15:11): each bus's afternoon is one Simutrans line, every 240: 447 + 449 (card 447), 449 + 447 and 447 + 449 16:46 (card 449).",
    "sim": [
     {
      "name": "447 + 449",
@@ -1706,7 +1706,7 @@
     "Čisovice, Bojov",
     "Líšnice, Spálený Mlýn"
    ],
-   "note": "Mníšek pod Brdy, náměstí – Čisovice – Čisovice, u školy – Bojov, Višňovka – Bojov – Bojov, železniční stanice – Líšnice, Spálený Mlýn, and on by Klínec to Jíloviště, or by Klínec and Líšnice to Řitka. About hourly at no fixed minute: Mníšek 14:11 (to Klínec), 14:35 (Řitka), 15:35, 16:38 (Jíloviště), 17:35 (Spálený Mlýn), 18:45 (Řitka); back from Řitka 13:25, Klínec 14:37, Jíloviště 15:18, Řitka 16:25, Spálený Mlýn 18:11. The Simutrans line ends at Spálený Mlýn, the last stop only 449 serves (Klínec, Líšnice, Řitka and Jíloviště are on 318), every 480 with three departures each way: Mníšek 14:35, 15:35, 16:38 and Spálený Mlýn 15:30, 16:40, 19:29; the other trips are on the joint lines. Two 318 buses go on at Jíloviště as 449 (15:17 → 15:18, 19:16 → 19:17) and one 449 bus as 318 (17:06 → 17:07): not at a repeating minute, so 318 is typed apart. In the afternoon the 447 and 449 buses change line at Mníšek pod Brdy, náměstí (live map of 15 Dec; PID's vehicle blocks: 449 13:56 → 447 14:11, 449 14:57 → 447 15:11): each bus's afternoon is one Simutrans line: 447 + 449 every 240 (card 447), 449 + 447 and 447 + 449 16:46 every 480 (card 449).",
+   "note": "Mníšek pod Brdy, náměstí – Čisovice – Čisovice, u školy – Bojov, Višňovka – Bojov – Bojov, železniční stanice – Líšnice, Spálený Mlýn, and on by Klínec to Jíloviště, or by Klínec and Líšnice to Řitka. About hourly at no fixed minute: Mníšek 14:11 (to Klínec), 14:35 (Řitka), 15:35, 16:38 (Jíloviště), 17:35 (Spálený Mlýn), 18:45 (Řitka); back from Řitka 13:25, Klínec 14:37, Jíloviště 15:18, Řitka 16:25, Spálený Mlýn 18:11. The Simutrans line ends at Spálený Mlýn, the last stop only 449 serves (Klínec, Líšnice, Řitka and Jíloviště are on 318), every 480 with three departures each way: Mníšek 14:35, 15:35, 16:38 and Spálený Mlýn 15:30, 16:40, 19:29; the other trips are on the joint lines. Two 318 buses go on at Jíloviště as 449 (15:17 → 15:18, 19:16 → 19:17) and one 449 bus as 318 (17:06 → 17:07): not at a repeating minute, so 318 is typed apart. In the afternoon the 447 and 449 buses change line at Mníšek pod Brdy, náměstí (live map of 15 Dec; PID's vehicle blocks: 449 13:56 → 447 14:11, 449 14:57 → 447 15:11): each bus's afternoon is one Simutrans line, every 240: 447 + 449 (card 447), 449 + 447 and 447 + 449 16:46 (card 449).",
    "sim": [
     {
      "name": "449",
@@ -1735,7 +1735,7 @@
     },
     {
      "name": "449 + 447",
-     "every": 480,
+     "every": 240,
      "legs": [
       {
        "fr": "Mníšek pod Brdy, náměstí",
@@ -1896,12 +1896,12 @@
        ]
       }
      ],
-     "why": "One bus's afternoon, as it runs (live map of Tue 15 Dec 2026, bus 1111): 449 12:42 náměstí → Řitka, 449 13:25 Řitka → náměstí, 447 14:11 náměstí → Chouzavá, 447 14:29 Chouzavá → náměstí, 447 14:46 náměstí → OPS Magdaléna, 447 14:52 OPS Magdaléna → náměstí. Every 480, 1 bus.",
+     "why": "One bus's afternoon, as it runs (live map of Tue 15 Dec 2026, bus 1111): 449 12:42 náměstí → Řitka, 449 13:25 Řitka → náměstí, 447 14:11 náměstí → Chouzavá, 447 14:29 Chouzavá → náměstí, 447 14:46 náměstí → OPS Magdaléna, 447 14:52 OPS Magdaléna → náměstí. Every 240, 1 bus: the real round leaves náměstí at 12:42; the round four hours later (16:42) has no real bus and keeps the bus from standing half the day.",
      "stop_list": true
     },
     {
      "name": "447 + 449 16:46",
-     "every": 480,
+     "every": 240,
      "legs": [
       {
        "fr": "Mníšek pod Brdy, náměstí",
@@ -2090,7 +2090,7 @@
        "empty": true
       }
      ],
-     "why": "One bus's afternoon, as it runs (live map of Tue 15 Dec 2026, bus 1147): 447 16:46 náměstí → železniční stanice, 447 16:51 železniční stanice → náměstí*, 449 17:35 náměstí → Spálený Mlýn, 449 18:11 Spálený Mlýn → náměstí, 447 18:30 náměstí → železniční stanice, 447 18:36 železniční stanice → náměstí, 449 18:45 náměstí → Řitka. Then empty back to Mníšek pod Brdy, náměstí (about 7 min). (* a timetable trip in a gap the live map did not show) Every 480, 1 bus.",
+     "why": "One bus's afternoon, as it runs (live map of Tue 15 Dec 2026, bus 1147): 447 16:46 náměstí → železniční stanice, 447 16:51 železniční stanice → náměstí*, 449 17:35 náměstí → Spálený Mlýn, 449 18:11 Spálený Mlýn → náměstí, 447 18:30 náměstí → železniční stanice, 447 18:36 železniční stanice → náměstí, 449 18:45 náměstí → Řitka. Then empty back to Mníšek pod Brdy, náměstí (about 7 min). (* a timetable trip in a gap the live map did not show) Every 240, 1 bus: the real round leaves náměstí at 16:46; the round four hours earlier (12:46) has no real bus and keeps the bus from standing half the day.",
      "stop_list": true
     }
    ]

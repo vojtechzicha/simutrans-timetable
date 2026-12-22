@@ -957,5 +957,6 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 ## 22 Dec — 447 + 449: a long round that stays
 - **22 Dec:** "if it needs so many legs (I think it does) I don't like that it sits idle for 240 mins. Could we just double the frequency?" (Praha-západ, not built) → 447 + 449 keeps its 7 rows
   and runs every 240 instead of 480, still 1 bus: the round takes about 160 min, so the wait at Mníšek pod Brdy, náměstí falls from 321 to 81 min. The extra round (17:16) has no real bus; the card says so.
-  When a long one-bus round has to stay, look for a shorter interval it still fits in before leaving the bus standing, and check the added trips against the other lines on the road. The two sister lines
-  on card 449 (449 + 447, 447 + 449 16:46) stay every 480: repeated every 240 as they are, 449 + 447 would leave for Řitka 4 min after 449's 16:38 and 447 + 449 16:46 10 min after its 14:35.
+  When a long one-bus round has to stay, look for a shorter interval it still fits in before leaving the bus standing, and check the added trips against the other lines on the road.
+  Then the two sister lines on card 449 (449 + 447, 447 + 449 16:46) too, on the owner's yes: every 240, 1 bus each, waits 342 → 102 and 323 → 83 min, although 449 + 447 now leaves for Řitka 4 min
+  after 449's 16:38 and 447 + 449 16:46 10 min after its 14:35. Offered a simpler set with fewer legs, the owner said "no need": the legs stay.
