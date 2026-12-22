@@ -6904,7 +6904,7 @@
    "region": "Jihomoravský kraj",
    "kind": "kraj",
    "planId": "znojemsko",
-   "summary": "The regional buses, town buses and trains of Znojemsko: plain cards on regular intervals, every line at its real frequency. 76 Simutrans lines, 116 buses and 2 coaches, 111 of them recorded on their line.",
+   "summary": "The regional buses, town buses and trains of Znojemsko: plain cards on regular intervals, every line at its real frequency. 77 Simutrans lines, 118 buses and 2 coaches, 113 of them recorded on their line.",
    "pipeline": "pipeline/kraj",
    "build": "python3 znojemsko/scripts/run.py --audits; python3 -I kraj/roster.py znojemsko registers/JMK/2026-12-22 --after registers/JMK/2026-12-22/brno_taken <sheets before>; python3 kraj/new_spec.py znojemsko --force; python3 kraj/build.py znojemsko; python3 kraj/check.py znojemsko (from kraj/)",
    "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/JMK/2026-12-22)",
@@ -6945,6 +6945,11 @@
      "at": "2026-12-22T21:54:00.000Z",
      "version": 7,
      "note": "real buses from the register instead of extra ones on the lines added tonight; line number on every train card"
+    },
+    {
+     "at": "2026-12-22T22:01:00.000Z",
+     "version": 8,
+     "note": "108 rychlík: the non-stop buses Brno – Znojmo every hour, 2 buses"
     }
    ]
   },

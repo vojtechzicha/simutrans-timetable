@@ -1132,7 +1132,7 @@
     "Lechovice, zámek",
     "Znojmo, nádraží"
    ],
-   "note": "Brno – Pohořelice – Miroslav, rozcestí – Znojmo, every 30 minutes in the afternoon: Brno :25 and :55 (12:25 to 17:55), Znojmo :12 and :42 (13:12 to 16:12), 75 minutes. After 16:12 Znojmo is hourly at :12, so its :42 slots (16:42 to 18:42, and 12:42 before the 30-minute pattern starts) have no real bus: approximate there. From Brno the 18:55 and 19:55 slots have no real bus to Znojmo: approximate (the real 18:55 runs to Hostěradice, on its own line below). The express buses Brno – Znojmo without stops (Brno 12:55, 13:55, 14:25, 14:55, 15:25, 15:55, 16:25, 16:55; Znojmo 15:42) serve no stop of their own: listed, not modelled. The four short buses Brno – Miroslav, rozcestí run on as 158 (through buses): 13:40, 14:40 and 16:40 to the Miroslav bus station, 18:55 to Hostěradice. The 13:40 comes back round Kašenec, točna, so it has a line of its own.",
+   "note": "Brno – Pohořelice – Miroslav, rozcestí – Znojmo, every 30 minutes in the afternoon: Brno :25 and :55 (12:25 to 17:55), Znojmo :12 and :42 (13:12 to 16:12), 75 minutes. After 16:12 Znojmo is hourly at :12, so its :42 slots (16:42 to 18:42, and 12:42 before the 30-minute pattern starts) have no real bus: approximate there. From Brno the 18:55 and 19:55 slots have no real bus to Znojmo: approximate (the real 18:55 runs to Hostěradice, on its own line below). The fast buses Brno – Znojmo without stops, 52 minutes, are 108 rychlík: eight real ones from Brno (12:55, 13:55, 14:25, 14:55, 15:25, 15:55, 16:25, 16:55) and one from Znojmo (15:42), here one every hour each way. The four short buses Brno – Miroslav, rozcestí run on as 158 (through buses): 13:40, 14:40 and 16:40 to the Miroslav bus station, 18:55 to Hostěradice. The 13:40 comes back round Kašenec, točna, so it has a line of its own.",
    "sim": [
     {
      "name": "108",
@@ -1163,6 +1163,39 @@
      "window": [
       "14:00",
       "16:00"
+     ]
+    },
+    {
+     "name": "108 rychlík",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Brno, ÚAN Zvonařka",
+       "to": "Znojmo, nádraží",
+       "at": [
+        55
+       ],
+       "notvia": [
+        "Pohořelice, náměstí",
+        "Miroslav, rozcestí 4.0"
+       ]
+      },
+      {
+       "fr": "Znojmo, nádraží",
+       "to": "Brno, ÚAN Zvonařka",
+       "at": [
+        57
+       ],
+       "notvia": [
+        "Pohořelice, náměstí",
+        "Miroslav, rozcestí 4.0"
+       ]
+      }
+     ],
+     "why": "Every 60, 2 buses: Brno :55 – Znojmo :47 without stops, 52 minutes, with the slow bus of the same minute as in reality; Znojmo :57 back, halfway between two slow buses.",
+     "window": [
+      "12:50",
+      "17:00"
      ]
     },
     {
@@ -6609,8 +6642,8 @@
   ],
   [
    "108",
-   "108 + 158 Miroslav: two trips each way, 1 bus. No real bus leaves Miroslav at 15:45; the 14:40 from Brno stays there until 6:17. 108 + 158 Hostěradice goes back at the morning's 4:59 (20:59), so also at 12:59, when no real bus does.",
-   "108 + 158 Miroslav back at the real 6:17 (22:17) instead of 15:45, 2 buses."
+   "108 + 158 Miroslav: two trips each way, 1 bus. No real bus leaves Miroslav at 15:45; the 14:40 from Brno stays there until 6:17. 108 + 158 Hostěradice goes back at the morning's 4:59 (20:59), so also at 12:59, when no real bus does. 108 rychlík every 60, 2 buses: Brno 12:55, 13:55, 14:55, 15:55 and 16:55 are exact, the real 14:25, 15:25 and 16:25 are 30 minutes from a slot; no real fast bus leaves Brno at 17:55, 18:55 and 19:55, and from Znojmo only the 15:42 (here 15:57).",
+   "108 + 158 Miroslav back at the real 6:17 (22:17) instead of 15:45, 2 buses. 108 rychlík every 30, as from Brno between 14 and 17: 4 buses instead of 2."
   ],
   [
    "820",

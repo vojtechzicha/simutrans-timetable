@@ -160,12 +160,14 @@ CUR = '108'; PO = 'Pohořelice, náměstí'; HOS_ = 'Hostěradice, náměstí'
 line(CUR, [BR, PO, MIR, 'Lechovice, zámek', ZN],
  'Brno – Pohořelice – Miroslav, rozcestí – Znojmo, every 30 minutes in the afternoon: Brno :25 and :55 (12:25 to 17:55), Znojmo :12 and :42 '
  '(13:12 to 16:12), 75 minutes. After 16:12 Znojmo is hourly at :12, so its :42 slots (16:42 to 18:42, and 12:42 before the 30-minute pattern starts) have no real bus: approximate there. '
- 'From Brno the 18:55 and 19:55 slots have no real bus to Znojmo: approximate (the real 18:55 runs to Hostěradice, on its own line below). The express '
- 'buses Brno – Znojmo without stops (Brno 12:55, 13:55, 14:25, 14:55, 15:25, 15:55, 16:25, 16:55; Znojmo 15:42) serve no stop of their own: listed, not modelled. The four short buses '
+ 'From Brno the 18:55 and 19:55 slots have no real bus to Znojmo: approximate (the real 18:55 runs to Hostěradice, on its own line below). The fast '
+ 'buses Brno – Znojmo without stops, 52 minutes, are 108 rychlík: eight real ones from Brno (12:55, 13:55, 14:25, 14:55, 15:25, 15:55, 16:25, 16:55) and one from Znojmo (15:42), here one every hour each way. The four short buses '
  'Brno – Miroslav, rozcestí run on as 158 (through buses): 13:40, 14:40 and 16:40 to the Miroslav bus station, 18:55 to Hostěradice. The 13:40 comes back round Kašenec, točna, so it has a line of its own. '
  'Simplified: before 22 Dec these through buses were one bus every 480 with 11 rows and a second one with 3 rows.',
  sim('108', 30, 'Brno, ÚAN Zvonařka – Pohořelice – Miroslav, rozcestí – Lechovice – Znojmo, every stop, 75 minutes out, 73 back.',
      leg(BR, ZN, 25, via=[PO]), leg(ZN, BR, 12, via=[PO]), window=['14:00', '16:00']),
+ sim('108 rychlík', 60, 'Every 60, 2 buses: Brno :55 – Znojmo :47 without stops, 52 minutes, with the slow bus of the same minute as in reality; Znojmo :57 back, halfway between two slow buses.',
+     leg(BR, ZN, 55, notvia=[PO, MIR]), leg(ZN, BR, 57, notvia=[PO, MIR]), window=['12:50', '17:00']),
  sim('108 + 158 Miroslav', 480, 'Through buses: Brno 14:40 and 16:40 – Miroslav, rozcestí, on as 158 to the Miroslav bus station, 53 minutes; back 15:45 and 17:47 as 158 straight to Miroslav, rozcestí (8 minutes) and on as 108 to Brno, '
      '53 minutes. The real 14:40 bus stays at Miroslav; here it goes back at 15:45. The number changes at Miroslav, rozcestí without a stop. 1 bus.',
      go(BR, MIR, ['14:40', '16:40'], 109, notvia=[ZN]), leg8('158', MIR, MI, sp=78, starts=True, note='the bus runs on as 158'),
@@ -548,7 +550,8 @@ c['owner_checks'] = [
  ['104', '104 Hrušovany: Brno 14:40 and Hrušovany, lékárna 13:10 are exact, 1 bus; the 11:30 is the real bus from Pohořelice at 12:00. The 11:30 also runs at 19:30, when no real bus does, and no real bus leaves Hrušovany at 16:05. The real 13:41 from Hrušovany is 4 minutes after the hourly 104. Pastviny has a bus only towards Pohořelice, as in the real afternoon.',
   '104 every 45 instead of every 60, 5 buses in all as well: every real minute goes.'],
  ['108', '108 + 158 Miroslav: two trips each way, 1 bus. No real bus leaves Miroslav at 15:45; the 14:40 from Brno stays there until 6:17. 108 + 158 Hostěradice goes back at the morning\'s 4:59 (20:59), so also at 12:59, when no real '
-  'bus does.', '108 + 158 Miroslav back at the real 6:17 (22:17) instead of 15:45, 2 buses.'],
+  'bus does. 108 rychlík every 60, 2 buses: Brno 12:55, 13:55, 14:55, 15:55 and 16:55 are exact, the real 14:25, 15:25 and 16:25 are 30 minutes from a slot; no real fast bus leaves Brno at 17:55, 18:55 and 19:55, and from Znojmo only the 15:42 (here 15:57).',
+  '108 + 158 Miroslav back at the real 6:17 (22:17) instead of 15:45, 2 buses. 108 rychlík every 30, as from Brno between 14 and 17: 4 buses instead of 2.'],
  ['820', 'Every 60, 2 buses: exact for every Hevlín bus. No real bus to Hevlín at Znojmo 12:00, 13:00 and 18:00, and none from Hevlín at 12:59, 13:59, 18:59 and 19:59. 820 Jaroslavice: Znojmo 12:15, 13:30 and 14:15 and Jaroslavice 13:32 are exact and the 14:12 is a minute later, 2 buses; no real bus leaves Jaroslavice at 14:58, the real 12:15 goes on to Hrádek and the 14:15 ends at Strachotice. '
   'The Znojmo 14:30 to Jaroslavice is 15 minutes from a trip.', 'the real Hevlín trips only, every 480, the same 2 buses and fewer trips than the real line.'],
  ['821', 'Every 90, 1 bus: five trips from Znojmo and six from Velký Karlov between 12:00 and 20:00, for four and two real ones, which leave 5 to 35 minutes from a trip; the 12:30 out and the 13:38 back are exact on 821 Křídlůvky, 1 bus. From Velký Karlov the two leave five minutes apart (13:33 and 13:38).', '821 without a line for Křídlůvky, 1 bus fewer: that village then has no afternoon bus towards Znojmo.'],

@@ -1027,3 +1027,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **The owner's memory is a lead, not a source.** "S2 in Zlínský kraj" was the other train on the same track; the timetable, the printed table and IDZK's own map all said M7 to Vsetín. Say so plainly.
 - **One place for all pages.** Four sessions were building pages; a module called by the shared builders reached every card without touching anybody's part files. They were told before it landed and again when it was ready.
 - **A OneDrive write can time out and leave an empty file.** `Trains PID.html` was empty for a minute, and other pages are built from it. `build_trains.py` now tries again; check the size after writing a shared file.
+
+## 22 Dec — rychlíky
+- **22 Dec (night):** asked whether the eight non-stop 108 buses Brno – Znojmo should get a line (listed until then, "serve no stop of their own") → "yes, rychlíks are good to add! that is general rule", and a minute later "I don't like the 480 cards unless necessary. Keep rychlík, when they can be made part of the
+  pattern (similar to through buses)". Rule in `rules/bus-sheets.md`. A line can be worth typing for its speed, not only for its stops; the stop-coverage checks never see that.
