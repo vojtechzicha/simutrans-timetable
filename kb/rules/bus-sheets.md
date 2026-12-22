@@ -302,6 +302,21 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   so no bus is on two sheets. The register of a kraj (`pipeline/registers/<KRAJ>/<date>/records_cr.txt`, `fleet.txt`) is read in the
   owner's Chrome: the newest page of `vypravenost/cr/vypis?linka=<licence>` per line, then the car page of every bus seen.
 - **The art list:** at the end one list of every bus type and livery the sheets use that the pak lacks, for the art session.
+- **Simplified cards (22 Dec 2026; read from four cards the owner turned down on 19–21 Dec: 462, 664, Mladá Boleslav 20 + 70 + 72 and 40 + 41):**
+  a card must be quick to type. The four refused cards were every-480 lines of 7 to 20 rows (one bus's day typed trip by trip, or a bus
+  changing number at a turn where everyone gets off); of the 58 every-480 lines the owner has built, 56 have 6 rows or fewer. So:
+  - *Too complicated:* an every-480 Simutrans line with 7 rows or more; one with 6 rows and more than 100 stops to build; a switching
+    circuit (number changes, passengers get off) of 5 rows or more; a public line cut into one-bus strings (257, 257 B … G).
+  - *Instead:* plain lines there and back, **two rows, one pair of ends, one line number**. First choice: the interval the real trips keep
+    (30, 60, 120, 240). Second: every 480 with the real departures as Offset + Also at (up to 8 a row; 2 rows with 14 values were built
+    without complaint). Third, where the ends do not balance or the minutes wander: the interval nearest the real number of trips, at the
+    minute most of them keep, as 664 and 70.
+  - *Never thinner than reality, real ends* (owner, 19 Dec 2026): as many typed departures each way 12:00–20:00 as real ones, or more; every
+    village and factory that had a bus keeps one. Shift, school and only-service trips stay exact, every 480, on a two-row line of their own.
+  - *Through joins stay* (the bus is linked in the vehicle blocks and passengers stay on), as plain as they can be. None of the four split one.
+  - More buses are fine; the card says how many it had. Its note says in one sentence what was simplified; the real trips with no slot and
+    the slots with no real bus go under To check. Write "simplified", and "on the owner's word" only where the owner said it for that line.
+  - A two- to four-row every-480 line of real trips is not too complicated ("apart means typed apart" asks for it): leave it.
 - **IDS JMK specifics (Jihomoravský kraj, 18 Dec 2026):**
   - *Through joins:* the IDS JMK GTFS (`kordis-jmk.cz/gtfs/gtfs.zip`; the 28 Sep feed is the one with trips) sets `block_id` on about
     14 % of trips, in pairs and threes: the linked trips are one bus with passengers staying on, so a through join as in PID. A trip's

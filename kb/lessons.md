@@ -915,3 +915,9 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   Klementa, All off at autobusové stanoviště and 2 min empty back as B, 1 bus (8 of 10 real departures exact; 16:32 has no real bus);
   41 Škoda every 480 (12:20 out, 14:10 back at Škoda Hala M8), 1 bus; the school-day 41 unchanged. 3 buses against 2. No line on the
   sheet changes number now (`JOINT` empty); the pins kept A, B, C, RA, RB on their buses, only unbuilt cards got other recorded buses.
+
+## 22 Dec — Jihomoravský review: simplification as a rule
+- **22 Dec:** "for all of them first verify the latest rule on "simplification", then go through assets" → there was no such rule in the KB: 462, 664, 20 + 70 + 72
+  and 40 + 41 were filed as four exceptions. A thing the owner asks for four times in three days is a rule. Measured on the cards themselves (rows per
+  Simutrans line, git history against `data/built.json`): refused 7 to 20 rows every 480, built 6 or fewer in 56 of 58. Rule in `kb/rules/bus-sheets.md`,
+  "Simplified cards". By that measure about 63 of the 423 Jihomoravský bus lines were too complicated, most of them on Brno-venkov, Vyškovsko, Blanensko and Znojemsko.
