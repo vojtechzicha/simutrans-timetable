@@ -36,6 +36,10 @@ P = ld(os.path.join(PIPE, 'cr-plan', 'data', 'derived', 'plan.json'))['S'][sid]
 moved += [[c[0], c[1]] for c in P['cards'] if c[0].startswith('trains-') and [c[0], c[1]] not in moved]
 new = [['@' + sid + '_rail', l['id'], {}] for l in (R or {}).get('lines', []) if not l['id'].endswith('-built')]
 if moved or new: groups.append(dict(id='rail', label='Trains', title='Trains', mode='rail', cards=[c[:2] for c in moved] + new))
+# hand additions: sheets/<id>.extra.json {"lead": {card id: html}, "vehicles": the vehicle part of the eyebrow, "simplified": {"intro": html}}; "simplified" (Jihomoravský
+# kraj, 22 Dec 2026): the owner checks of simplified lines go into one folded list, and the no-real-bus list keeps only every-480 lines (an interval line is bent on purpose)
+xf = os.path.join(HERE, 'sheets', sid + '.extra.json'); X = ld(xf) if os.path.exists(xf) else {}
+SIMP = X.get('simplified')
 # Approximate: every typed departure 12:00-20:00 with no real departure of its leg within 3 min (all trips of the line that leave there)
 ap = []
 for L, x in S.items():
@@ -45,14 +49,24 @@ for L, x in S.items():
             if g.get('untimed') or not g.get('real'): continue
             deps = [t['d'] for t in g.get('trips', [])]
             miss = [t for t in range(720, 1201) if t % P in g['real'] and not any(abs(t - d) <= 3 for d in deps)]
-            if miss: ap.append(f"<b>{E(y['name'])}</b> from {E(g['fr'])}: no real bus within 3 minutes of {', '.join(hm(t) for t in miss)}")
-sections = []
+            if miss and not (SIMP and P < 480): ap.append(f"<b>{E(y['name'])}</b> from {E(g['fr'])}: no real bus within 3 minutes of {', '.join(hm(t) for t in miss)}")
+sections = list(X.get('sections', []))       # hand sections first (extra.json)
 oc = CF.get('owner_checks', [])
-if ap or oc: sections.append(dict(id='checks', nav='To check', place='top', html='<h2 id="checks">To check</h2>'
+if SIMP:
+    ap_ = ('<p class="sub">These typed departures of the every-480 lines (12:00–20:00) have no real bus within 3 minutes:</p><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{a}.</li>' for a in ap) + '</ul>') if ap else ''
+    sections.append(dict(id='checks', nav='To check', place='top', html='<h2 id="checks">To check</h2><p class="sub">' + SIMP['intro'].replace('{n}', str(len(oc))) + '</p>'
+        + f'<details class="sub"><summary>The {len(oc)} lines, what differs from the real buses, and the other way</summary>'
+        + ''.join(f'<p class="sub"><b>{E(lab.get(L, L))}:</b> {E(what)} The other way: {E(alt)}</p>' for L, what, alt in oc) + ap_ + '</details>'))
+elif ap or oc: sections.append(dict(id='checks', nav='To check', place='top', html='<h2 id="checks">To check</h2>'
     + (''.join(f'<p class="sub"><b>{E(lab.get(L, L))}:</b> {E(what)} The other way: {E(alt)}</p>' for L, what, alt in oc))
     + ('<p class="sub">These typed departures (12:00–20:00) have no real bus on the road of their row within 3 minutes (the game repeats each line all day; a shorter real trip may leave then):</p><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{a}.</li>' for a in ap) + '</ul>' if ap else '')))
 lo = []
-for s_, v in COV.get('uncovered', {}).items(): lo.append(f"<b>{E(s_)}</b> ({E(', '.join(v['lines']))}): {E(v.get('why') or CF.get('coverage_exceptions', {}).get(s_, ''))}")
+if SIMP:   # stops left out for the same reason share one entry
+    gr = collections.OrderedDict()
+    for s_, v in COV.get('uncovered', {}).items(): gr.setdefault((v.get('why') or CF.get('coverage_exceptions', {}).get(s_, ''), ', '.join(v['lines'])), []).append(s_)
+    for (why, ls), ss in gr.items(): lo.append(f"<b>{E('; '.join(ss))}</b> ({E(ls)}): {E(why)}")
+else:
+  for s_, v in COV.get('uncovered', {}).items(): lo.append(f"<b>{E(s_)}</b> ({E(', '.join(v['lines']))}): {E(v.get('why') or CF.get('coverage_exceptions', {}).get(s_, ''))}")
 for L, why in CF.get('unmodelled', {}).items(): lo.append(f"<b>{E(lab.get(L, L))}:</b> {E(why)}")
 for st, what, why in CF.get('network_state', []):
     if st == 'out': lo.append(f'<b>{E(what)}:</b> {E(why)}')
@@ -83,14 +97,12 @@ sections += [dict(id='depots', nav='Operators', region=sid), dict(id='pak', nav=
 okres = CF.get('title', me['name'])
 spec = dict(slug=sid if '--status' not in sys.argv or sys.argv[sys.argv.index('--status') + 1] != 'pilot' else 'pilot-' + sid,
             page_title=me['name'], output=f"{me['name']}.html".replace(' · ', ' - '), title=me['name'],
-            eyebrow=f"{KN[me['kraj']]} · buses: timetable of Tuesday 15 Dec 2026, vehicles recorded up to 11 Dec · trains: 11–15 Jan 2027", lede=f"The {'town buses, ' if town else ''}regional buses{', coaches' if coach else ''} and trains of {me['name']}.",
+            eyebrow=f"{KN[me['kraj']]} · buses: timetable of Tuesday 15 Dec 2026, {X.get('vehicles', 'vehicles recorded up to 11 Dec')} · trains: 11–15 Jan 2027", lede=f"The {'town buses, ' if town else ''}regional buses{', coaches' if coach else ''} and trains of {me['name']}.",
             stats=[], how=['<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.',
                            '<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. Leave up to: 30 min on lines every 120 or more, automatic on the others.',
                            '<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator\'s, the longest on the busiest lines.'],
             groups=groups, sections=sections)
-xf = os.path.join(HERE, 'sheets', sid + '.extra.json')            # hand additions: {"lead": {card id: html}}
-if os.path.exists(xf):
-    X = ld(xf)
+if X.get('lead'):
     for g in groups:
         for c in g['cards']:
             cid = c[1].removeprefix('l-') if not c[0].startswith('@' + sid + '_rail') else c[1]

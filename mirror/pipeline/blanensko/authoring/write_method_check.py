@@ -1,6 +1,7 @@
 """Writes method-check-2026-12-18.md: the hand-written reading and choice of each line, with the Step 4 figures taken from
 data/derived/schedule.json and the audit counts from the audit files. Rerun after scripts/run.py --audits."""
 import json, os, re, sys, collections
+if '--rewrite-18-dec' not in sys.argv: sys.exit('method-check-2026-12-18.md is the record of 18 Dec; the lines changed on 22 Dec (method-check-2026-12-22.md)')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(ROOT, 'data', 'derived')
 S = json.load(open(os.path.join(D, 'schedule.json'), encoding='utf-8')); C = json.load(open(os.path.join(D, 'line_class.json'), encoding='utf-8'))
 B = {b['sim']: b for b in json.load(open(os.path.join(D, 'busy.json'), encoding='utf-8'))}; CF = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))

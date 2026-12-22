@@ -130,7 +130,7 @@ LINES = [
             'To check: the turn at Zastávka u Brna from the :15 to the :52 (vagonweb 2027 has no page for these Os trains yet; 2026 shows ČD 640 on both).',
             'No real train in the slots Zastávka 18:45 (Sp) and 18:52 (the last :52 is 17:52; 18:43 is listed).',
             'Zastávka u Brna: two S4 trains stand there at once (:11 – :14, :42 – :45), and the Třebíčsko trains start there: three tracks.',
-            'Vehicles: ČD 640 RegioPanter, three cars (vagonweb 2027).', LEAVE[60],
+            'Vehicles: ČD 640 RegioPanter, three cars (640 + 642 + 641; vagonweb 2027).', LEAVE[60],
         ],
     },
     {
@@ -142,7 +142,7 @@ LINES = [
             'Every hour from Brno hl. n. at :33, all stops (also Brno-Starý Lískovec and Omice), and from Zastávka u Brna at :14 (Rosice, Tetčice, Střelice, Brno-Horní Heršpice).',
             'Turns: 11 min at Zastávka u Brna, 51 min at Brno hl. n. No real train in the Zastávka 13:14 slot (the real :14 trains run 14:14 – 18:14).',
             'Brno-Horní Heršpice is timed towards Brno at :38 (the real 7-min wait). That holds the 51-min stand at Brno: a train in at :42 cannot take the :33 it has just missed.',
-            'Vehicles: ČD 650 RegioShark, two cars (vagonweb 2026; not yet published for 2027).', LEAVE[60],
+            'Vehicles: ČD 650 RegioPanter, two cars (650 + 651; vagonweb 2026, 2027 not yet published).', LEAVE[60],
         ],
     },
     {
@@ -158,7 +158,7 @@ LINES = [
             'Brno hl. n. – Moravské Bránice coupled with S41 Ivančice (S41 leads): they part at Moravské Bránice (in :25, S41 on at :29, S41 Ivančice at :31) and join there towards Brno (S41 Ivančice in :26, S41 in :28, both out :31). The coupling is set on S41 Ivančice.',
             'Single track Střelice – Moravské Bránice: going out it leaves Střelice at :13 (real :12), so that S41 Hrušovany towards Brno (passing Střelice at :12, in odd hours) is through first; the real morning trains cross there the same way.',
             'Turns: 9 or 17 min at Bohutice, 50 min at Brno hl. n.',
-            'Vehicles: ČD 842 with a Bfbrdtn794 trailer (vagonweb 2027).', LEAVE[60],
+            'Vehicles: ČD 842 with one Bfbrdtn 794 control trailer (842 + 954 in the game; vagonweb 2027).', LEAVE[60],
         ],
     },
     {
@@ -205,7 +205,7 @@ LINES = [
             'Turns: 8 min at Tišnov, 1 h 17 min at Žďár nad Sázavou, 5 min at Nedvědice.',
             'In its stand at Žďár nad Sázavou the real unit runs to Nové Město na Moravě and back (Žďár L:38 → L:57, back S:02 → Žďár S:21; Os 14969 – 14974, ordered by Kraj Vysočina): not on this card, they belong to Žďársko (256).',
             'Věžná – Žďár nad Sázavou is in okres Žďár nad Sázavou (Kraj Vysočina), where 256 (Žďársko) runs the other hours Žďár – Nové Město na Moravě.',
-            'Vehicles: ČD 847 RegioFox, one unit (vagonweb 2027).', LEAVE[120],
+            'Vehicles: ČD 847 RegioFox, one unit (847 + 847b; vagonweb 2027).', LEAVE[120],
         ],
     },
 ]

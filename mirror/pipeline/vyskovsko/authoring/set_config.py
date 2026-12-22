@@ -40,7 +40,7 @@ c.update(
   ['zdrav.stř.', 'zdravotní středisko'], ['st.statek', 'státní statek'], ['sídl.', 'sídliště '], ['křiž.', 'křižovatka'], ['transf.', 'transformátor'],
   ['host.', 'hostinec '], ['nám.', 'náměstí'], ['ul.17.listopadu', 'ulice 17. listopadu'], ['17.listopadu', '17. listopadu'], ['ObÚ', 'obecní úřad'],
   ['T.G.Masaryka', 'T. G. Masaryka']],
- stop_name_fixed={'Vyškov,nem.': 'Vyškov,nemocnice', 'Milešovice,zast.': 'Milešovice,zastávka'},
+ stop_name_fixed={'Vyškov,nem.': 'Vyškov,nemocnice', 'Milešovice,zast.': 'Milešovice,zastávka', 'Blansko,aut.st.': 'Blansko,autobusové stanoviště'},
  jdf=dict(zip='../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip', export_label='CIS JŘ bus export of 9 Dec 2026', operator_ic='NONE',
   why='Scope: scope.json (34 lines, 63 licences). Line number = the last three digits of the licence (the IDS JMK line number); a line run by several operators '
       'has one licence each (750: five), all read as one line. The Vyškov town lines 815741–815744 are IDS JMK lines 741–744. All of them are in the bus export.',

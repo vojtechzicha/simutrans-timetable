@@ -923,3 +923,14 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   "Simplified cards". By that measure about 63 of the 423 Jihomoravský bus lines were too complicated, most of them on Brno-venkov, Vyškovsko, Blanensko and Znojemsko.
 - **22 Dec (passed on by the Moravskoslezský session):** "one last note, then I am off - during the Maldá Boleslav and PID, we found some new mistakes with many rowed 480
   services, make sure you and jihomoravský know about this one" → one limit for every kraj: two rows for an every-480 line, four at most, six for a through join.
+- **22 Dec, first sheet done wrong:** my brief put exact minutes (every 480, real departures) ahead of a plain interval, and Vyškovsko went from 82 to 114 buses. The owner's own four cards had
+  all become an hourly or two-hourly line with bent minutes and one or two buses. Read what was *accepted*, not only what was refused. With the interval first: 86 buses.
+- **22 Dec:** the same check found about 60 Jihomoravský lines thinner than the timetable, published on 19 Dec: 663 with 26 real trips each way typed 16 times, MHD Znojmo 803 with 21 typed 8 times.
+  An every-480 row holds at most 8 departures, so a busy line typed that way can never be right. Now on plain intervals (`thin_both.py`), with fewer buses.
+- **22 Dec, result:** 423 → 418 Simutrans lines, 1,529 → 1,004 rows, 2,144 → 1,215 typed values, 669 → 666 buses, of them recorded on their own line 569 → 622, made up 65 → 9.
+  Five designers, five independent reviewers, each sheet confirmed after its fixes; every review found something the scripts and the designer had not.
+- **22 Dec:** "Coaches: to come, no coach of these lines is in the records" was wrong: only the IDS JMK page had been read. The ČR page has up to 300 rows a line.
+- **22 Dec, last reading of the whole kraj:** the designer, the reviewer and three scripts had all accepted a "reason" why Znojemsko 810 was thin; a reader who counted buses per *village* saw that
+  Bantice kept 5 of 11. Count from the passenger's side too (`village_check.py`). The same reader found sentences about other pages that had stopped being true: after a redesign, reread every "on sheet X".
+- **22 Dec:** S8, S52 and S91 said "type not known yet": they are ARRIVA vlaky trains, on vagonweb under another carrier.
+- **22 Dec:** with the owner away 1Password locks, and with it signed commits and pushes. Don't switch signing off: finish the work in the working folder, notify once, publish when it answers.

@@ -123,6 +123,12 @@
     "why": "seen on 610 and 611 in December (records of 1-18 Dec), the operator that runs the 15:21 of 73 (BORS Břeclav)"
    },
    {
+    "line": "49D",
+    "car": "7051",
+    "rec": "49D",
+    "why": "no bus of its own in the records: the second round to Dvůr v lese takes one more Iveco Urbanway 12M CNG of Slatina, as most of 49; free on 25 Sep"
+   },
+   {
     "line": "x75",
     "car": "7536",
     "rec": "x75",
@@ -247,6 +253,26 @@
     "first": 843,
     "last": 856,
     "why": "14:03 and 14:16"
+   },
+   "49D|49|Hlavní nádraží|Dvůr v lese": {
+    "I": 480,
+    "R": [
+     371,
+     401
+    ],
+    "first": 851,
+    "last": 881,
+    "why": "14:11 and 14:41"
+   },
+   "49D|49|Dvůr v lese|Hlavní nádraží": {
+    "I": 480,
+    "R": [
+     427,
+     457
+    ],
+    "first": 907,
+    "last": 937,
+    "why": "15:07 and 15:37"
    },
    "211|211|Bílovice nad Svitavou, Soběšická|Bílovice nad Svitavou, žel. stanice": {
     "I": 60,
@@ -500,7 +526,7 @@
    "period": 120,
    "note": "",
    "chip": "branch",
-   "text": "Every 30 at both ends, but every other hour the trip runs on two stops past Prace, točna to Prace, Mohyla míru (Úzká 13:43, 15:43, 17:43; back 14:31, 16:31, 18:31), the only service of Prace, Aloise Slováka and Prace, Mohyla míru: those trips are line 48M. Here the other three trips of every two hours, every 120 with three slots each way. At 13:12 a bus of line 151 (Brno-venkov; the 12:45 from Brno, Jírova) runs on at Kobylnice, obecní úřad as 48 to Prace, točna (13:16) and back at 13:38 to Kobylnice (13:42), where it goes on as 151 to Brno, Jírova (one round, the same bus). Neither 48 trip is a slot of this line and Brno-venkov does not type them either: the two 48 trips and the 151 13:42 are typed on no page."
+   "text": "Every 30 at both ends, but every other hour the trip runs on two stops past Prace, točna to Prace, Mohyla míru (Úzká 13:43, 15:43, 17:43; back 14:31, 16:31, 18:31), the only service of Prace, Aloise Slováka and Prace, Mohyla míru: those trips are line 48M. Here the other three trips of every two hours, every 120 with three slots each way. At 13:12 a bus of line 151 (Brno-venkov; the 12:45 from Brno, Jírova) runs on at Kobylnice, obecní úřad as 48 to Prace, točna (13:16) and back at 13:38 to Kobylnice (13:42), where it goes on as 151 to Brno, Jírova (one round, the same bus). The 13:12 from Kobylnice is the 12:43 slot of this line, the 13:38 from Prace leaves here at 13:34, and the 151 from Kobylnice at 13:42 is a slot of 151 on Brno-venkov."
   },
   {
    "id": "48M",
@@ -1238,7 +1264,7 @@
      30
     ]
    },
-   "text": "73 is a few trips between Sokolnice and the Černovická terasa works at Areál Slatina (ČSAD Ústí nad Orlicí, BORS Břeclav). The 14:06 from Areál Slatina runs on at Sokolnice, železniční stanice as 611 to Otnice (14:26–14:56; one bus, passengers stay on: the data that shows it is of 28 Sep, the trips of 15 Dec are the same). Here as one line every 480: in from Sokolnice 13:04, out 14:06, on as 611, then back empty to Sokolnice. Sokolnice before 611 has no time (the bus waits 2 min there). The slots repeat every 480: from Sokolnice 13:04 and 21:04 are this bus's real trips (ČSAD Ústí nad Orlicí) and 5:04 is a real trip of BORS Břeclav; from Areál Slatina 14:06 is real, 6:06 is a real trip of BORS Břeclav, and 22:06 is approximate (the real trip leaves at 22:16). The 611 after the 22:06 and 6:06 slots has no real trip (approximate). 1 bus: the round runs about 99 min (19 + 18 + 30 min with passengers, 2 min at Sokolnice, 30 min empty) of the 480. 611 is otherwise on Vyškovsko. The bus is one of the operator's seen on 611 in December."
+   "text": "73 is a few trips between Sokolnice and the Černovická terasa works at Areál Slatina (ČSAD Ústí nad Orlicí, BORS Břeclav). The 14:06 from Areál Slatina runs on at Sokolnice, železniční stanice as 611 to Otnice (14:26–14:56; one bus, passengers stay on: the data that shows it is of 28 Sep, the trips of 15 Dec are the same). Here as one line every 480: in from Sokolnice 13:04, out 14:06, on as 611, then back empty to Sokolnice. Sokolnice before 611 has no time (the bus waits 2 min there). The slots repeat every 480: from Sokolnice 13:04 and 21:04 are this bus's real trips (ČSAD Ústí nad Orlicí) and 5:04 is a real trip of BORS Břeclav; from Areál Slatina 14:06 is real, 6:06 is a real trip of BORS Břeclav, and 22:06 is approximate (the real trip leaves at 22:16). The 611 after the 22:06 and 6:06 slots has no real trip (approximate). 1 bus: the round runs about 99 min (19 + 18 + 30 min with passengers, 2 min at Sokolnice, 30 min empty) of the 480. 611 is otherwise on Vyškovsko, whose hourly line leaves Sokolnice at 14:26 too. The bus is one of the operator's seen on 611 in December."
   },
   {
    "id": "73+610",
@@ -1282,7 +1308,7 @@
      30
     ]
    },
-   "text": "The 15:21 of 73 from Areál Slatina runs on at Sokolnice, železniční stanice as 610 to Lovčičky (15:56–16:13; one bus, passengers stay on, BORS Břeclav: the data that shows it is of 28 Sep, the trips of 15 Dec are the same). One line every 480, back empty to Areál Slatina. The bus waits 9 min at Sokolnice (in as 73 at 15:47, out as 610 at 15:56), so Sokolnice is timed like a terminus, at its real minute. The slots repeat every 480: 15:21 and 15:56 are real; 23:21, 7:21 and their 23:56, 7:56 have no real trip (approximate). 610 is otherwise on Vyškovsko. The bus is one of the operator's seen on 610 in December."
+   "text": "The 15:21 of 73 from Areál Slatina runs on at Sokolnice, železniční stanice as 610 to Lovčičky (15:56–16:13; one bus, passengers stay on, BORS Břeclav: the data that shows it is of 28 Sep, the trips of 15 Dec are the same). One line every 480, back empty to Areál Slatina. The bus waits 9 min at Sokolnice (in as 73 at 15:47, out as 610 at 15:56), so Sokolnice is timed like a terminus, at its real minute. The slots repeat every 480: 15:21 and 15:56 are real; 23:21, 7:21 and their 23:56, 7:56 have no real trip (approximate). 610 is otherwise on Vyškovsko; its bus at 15:56 is another real one, to Dambořice. The bus is one of the operator's seen on 610 in December."
   },
   {
    "id": "75+78",
@@ -1332,6 +1358,50 @@
     ]
    },
    "text": "Twice before the afternoon peak a 75 bus from Černovičky runs on at Areál Slatina as 78 to Modřice, Olympia (Černovičky 14:03 and 14:16, on as 78 at 14:11 and 14:24; one bus each, passengers stay on: the data that shows it is of 28 Sep, the trips of 15 Dec are the same). One line, every 480 with both slots, back empty; Areál Slatina, where the number changes, has no time. The slots repeat every 480: 22:03, 22:16, 6:03 and 6:16 from Černovičky have no real trip (approximate). 2 buses, two of the 75 buses not needed on line 75."
+  },
+  {
+   "id": "49D",
+   "records": "49D",
+   "take": {
+    "47": [
+     5
+    ]
+   },
+   "card": "line-49D",
+   "chip": "branch",
+   "name": "49 Hlavní nádraží – Dvůr v lese",
+   "rate": 2,
+   "need": [
+    2,
+    480
+   ],
+   "entries": [
+    [
+     "49",
+     "Hlavní nádraží",
+     "Dvůr v lese",
+     {
+      "mod": 480,
+      "keep": [
+       371,
+       401
+      ]
+     }
+    ],
+    [
+     "49",
+     "Dvůr v lese",
+     "Hlavní nádraží",
+     {
+      "mod": 480,
+      "keep": [
+       427,
+       457
+      ]
+     }
+    ]
+   ],
+   "text": "Two rounds of 49 in the afternoon run to Dvůr v lese: Hlavní nádraží 14:11 and 14:41, back 15:07 and 15:37 (exact). They are the only bus of Modřice, čistička and Dvůr v lese. Its own Simutrans line, every 480. The 6:11 and 6:41 slots are real trips too (back 7:07 and 7:32); 22:11 and 22:41 are the pattern repeating. In the game a 49 to Modřice, Olympia (49M) leaves Hlavní nádraží in the same minutes; in reality only the Dvůr v lese bus runs then."
   },
   {
    "id": "211",

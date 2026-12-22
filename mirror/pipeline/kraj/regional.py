@@ -18,8 +18,24 @@ CITY_PAK = {'hradec': 'DPHradecKralove', 'zlin': 'DSZO', 'jihlava': 'DPJihlava',
 def ascii_(x):
     import unicodedata
     return ''.join(c for c in unicodedata.normalize('NFKD', x) if not unicodedata.combining(c))
+KP = {}; NEAR = {}   # data/pak_<KRAJ>.json (22 Dec 2026): {"type|paint": object, or [object still to draw, the nearest one until then]}; read first
+GAME = os.path.expanduser('~/Library/CloudStorage/OneDrive-Personal/Games/Simutrans/pak128.cs'); _GP = {}; DRAWN = set()
+def installed(o):
+    """is the object in the pak files the game loads (drawn in the build folder is not yet in the game; pakset session, 22 Dec 2026)"""
+    f = os.path.join(GAME, '-'.join(o.split('-')[:2]) + '-bus.pak')
+    if not os.path.isdir(GAME): return True
+    if f not in _GP: _GP[f] = open(f, 'rb').read() if os.path.exists(f) else b''
+    return o.encode() + b'-' in _GP[f]
 def pak(v, kraj='PAK', town=None, city=None):
     """the pak128 object of a bus: VZ-<system or town or city company>-<type>-<paint>"""
+    if kraj not in KP:
+        f = os.path.join(HERE, 'data', f'pak_{kraj}.json'); KP[kraj] = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    m = KP[kraj].get(f"{v['type']}|{v['paint']}")
+    if m:
+        o = m if isinstance(m, str) else m[0]
+        if o not in BUILT and not isinstance(m, str): NEAR[o] = m[1]
+        if o in BUILT and not installed(o): DRAWN.add(o); return o, False
+        return o, o in BUILT
     t = TYPES.get(v['type']) or re.sub(r'_+', '_', re.sub(r'[^A-Za-z0-9]+', '_', ascii_(v['type']).replace('ROSERO - P ', 'Rosero_'))).strip('_')
     paint = PAINT.get(v['paint'], re.sub(r'[^a-z]+', '', ascii_(v['paint']).lower()))
     if paint == 'bilapk' and kraj != 'PAK': paint = 'bila'
@@ -43,7 +59,7 @@ def clock(P, r):
 FULL = [('n.Svit.', 'nad Svitavou'), ('n.Orl.', 'nad Orlicí'), ('n.Loučnou', 'nad Loučnou'), ('Sk.', 'Skutče'), ('Mor.', 'Moravská '), ('aut.st.', 'autobusová stanice'), ('Smetanovo nám.', 'Smetanovo náměstí')]
 def full(x):
     for a, b in FULL: x = x.replace(a, b)
-    x = re.sub(r'\s*-\s*', ' – ', x); x = re.sub(r',(?=\S)', ', ', x); return re.sub(r'\s+', ' ', x)
+    x = re.sub(r',\s*,', ',', x); x = re.sub(r'\s*-\s*', ' – ', x); x = re.sub(r',(?=\S)', ', ', x); return re.sub(r'\s+', ' ', x)
 
 def OPER(o):
     """the operator as the timetable names it, without the legal form"""
@@ -96,7 +112,7 @@ class Region:
         o, ok = pak(v, s.kraj, s.town_of(L) if L else None, s.city); s.pk[(v['type'], v['paint'], o, ok)] += 1; s.units.append((v['operator'], v['garage'], v, name))
         core = '-'.join(o.split('-')[2:])
         return (f'<li class="v {"seen" if v["src"] == "seen" else "added"}"><span class="num veh" data-v="{E(v["num"])}"><b>{E(v["num"])}</b> · {E(v["operator"])}{" · " + E(v["garage"]) if v["garage"] else ""}</span>'
-                f'<span class="vt">{E(v["type"])} · {E(v["paint"])}</span><span class="pak{"" if ok else " subst"}">{"" if ok else "requested: "}{E(core)}</span>'
+                f'<span class="vt">{E(v["type"])} · {E(v["paint"])}</span><span class="pak{"" if ok else " subst"}">{"" if ok else "drawn, not installed yet: " if o in DRAWN else "requested: "}{E(core)}{" (until then ≈ " + E(NEAR[o]) + ")" if not ok and o in NEAR else ""}</span>'
                 f'<span class="addn"{" style=" + chr(34) + "color:var(--ok)" + chr(34) if v["src"] == "seen" else ""}>{E(v["why"])}</span></li>')
     def card(s, l, title=None):
         x = s.S[l]; c = s.C[l]; need = sum(y['need'] for y in x['sim']); ops = sorted({OPER(s.SC[k]['operator']) for k in c['lics'] if k in s.SC})
@@ -111,7 +127,7 @@ class Region:
             b += f'<p class="brsub">Buses on {E(y["name"])}</p><ul class="vs">{"".join(s.bus(v, y["name"], l) for v in s.R["lines"][y["name"]])}</ul>'
         return title or s.L(l), E(full(re.sub(r'^MHD [^:]*: ?', '', c['name']))), f'{E(", ".join(ops))} · licence {", ".join(sorted(set(c["lics"]) | {k for y in x["sim"] for g in y["legs"] for q in g["lines"] for k in s.C[q]["lics"]}))} · {c["trips"]} trips on the day, {c["first"]}–{c["last"]}', need, b
     def pak_html(s):
-        r = ''.join(f'<tr><td>{E(t)}<br><span class="pak">{E(p)}</span></td><td class="mono">{E(o) if ok else "to draw: " + E(o)}</td><td class="n">{n}</td></tr>' for (t, p, o, ok), n in sorted(s.pk.items(), key=lambda x: (x[0][3], -x[1])))
+        r = ''.join(f'<tr><td>{E(t)}<br><span class="pak">{E(p)}</span></td><td class="mono">{E(o) if ok else ("drawn, not installed yet: " if o in DRAWN else "to draw: ") + E(o) + ("<br>until then ≈ " + E(NEAR[o]) if o in NEAR else "")}</td><td class="n">{n}</td></tr>' for (t, p, o, ok), n in sorted(s.pk.items(), key=lambda x: (x[0][3], -x[1])))
         return f'<h2 id="pak">Pak128 objects</h2><p class="sub">"To draw" objects do not exist yet; they go on the list for the art session.</p><div class="types"><table class="tlist"><thead><tr><th>Type and paint</th><th>Object</th><th class="n">Buses</th></tr></thead><tbody>{r}</tbody></table></div>'
     def ops_html(s):
         g = collections.defaultdict(list)
@@ -120,4 +136,4 @@ class Region:
         h = ''
         for (op, ga), us in sorted(g.items(), key=lambda x: -len(x[1])):
             h += f'<div class="depot"><header><h3>{E(op)}<small>{"extra buses: no free bus of the operator was left, so these are buses it does not have" if ga == 'extra' else E("garage " + ga) if ga else "garage not in the register"}</small></h3><b class="core">{len(us)}</b></header><ul class="vs">' + ''.join(f'<li class="v {"seen" if v["src"] == "seen" else "added"}"><span class="num veh" data-v="{E(v["num"])}"><b>{E(v["num"])}</b> · line {E(n)}</span><span class="vt">{E(v["type"])}</span></li>' for v, n in sorted(us, key=lambda u: u[0]['num'])) + '</ul></div>'
-        return f'<h2 id="depots">Operators</h2>' + (f'<p class="sub">{nx} buses are extra: the game runs every line all day, which takes more buses than the operator has. Each is its commonest type.</p>' if nx else '') + f'<div class="depots">{h}</div>'
+        return f'<h2 id="depots">Operators</h2>' + (f'<p class="sub">{nx} {"bus is" if nx == 1 else "buses are"} extra: the game runs every line all day, which takes more buses than the operator has. {"It" if nx == 1 else "Each"} is its commonest type.</p>' if nx else '') + f'<div class="depots">{h}</div>'

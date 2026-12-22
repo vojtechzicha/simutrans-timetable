@@ -65,7 +65,7 @@ def coach_card(cid, opt, spec, group):
     global _CO
     if _CO is None: _CO = json.load(open(os.path.join(b.HERE, 'data', 'brno-bus_coaches.json'), encoding='utf-8'))
     x = _CO[cid]; data = f'data-src="{E(spec["slug"])}#{E(cid)}" data-hash="HASH" data-new="1"'
-    return b.article(cid, 'coach', x['label'], E(x['title']), E(x['sub']), x['need'], 'coaches needed', x['body'], data)
+    return b.article(cid, 'coach', x['label'], E(x['title']), E(x['sub']), x['need'], 'coaches needed' if x['need'] != 1 else 'coach needed', x['body'], data)
 
 POINTER = {'302': ('Brno – Kuřim', 'DPMB runs the trips between Zoologická zahrada and U Luhu; ČSAD Tišnov the rest.'),
            '303': ('Brno – Veverská Bítýška', 'DPMB runs part of the trips; ČSAD Tišnov the rest.')}
@@ -75,6 +75,13 @@ def pointer_card(cid, opt, spec, group):
     body = (f'<p class="lnote"><b>On the page {E(opt["where"])}.</b> IDS JMK line {E(opt["pointer"])} ({E(t)}) is one line run by two operators: {E(why)} '
             f'It is designed once, with all its trips and both operators\' buses, on {E(opt["where"])}. Nothing to type here.</p>')
     return b.article(cid, group['mode'], opt['pointer'], E(t), E('on ' + opt['where']), 0, 'buses here', body, data)
+
+# names the timetable abbreviates, written out as on the regional pages (the pipeline keeps the timetable's own: they are its keys)
+FULL = {'Otnice, zdrav.stř.': 'Otnice, zdravotní středisko', 'Otnice, host. U Marků': 'Otnice, hostinec U Marků', 'Milešovice, zast.': 'Milešovice, zastávka',
+        'Milešovice, host. Laštůvka': 'Milešovice, hostinec Laštůvka', 'Bílovice nad Svitavou, žel. stanice': 'Bílovice nad Svitavou, železniční stanice'}
+def full(h):
+    for a, z in FULL.items(): h = h.replace(E(a), E(z))
+    return h
 
 def card(cid, opt, spec, group):
     if opt.get('coach'): return coach_card(cid, opt, spec, group)
@@ -92,4 +99,4 @@ def card(cid, opt, spec, group):
     k = h.index('<p class="need">'); k = h.index('</p>', k) + 4; h = h[:k] + st + h[k:]
     notes = ''.join(f'<p class="lnote">{x}</p>' for x in opt.get('notes', []))
     if notes: h = h.replace('</header>', '</header>' + notes, 1)
-    return h
+    return full(h)

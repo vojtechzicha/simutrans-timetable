@@ -13,7 +13,7 @@ JR2027, Mon–Fri 11–15 Jan 2027. okres_inventory() stops the build when a wor
 on no card of this part and not in BUILT / MOVED / ELSEWHERE / NOT_HERE.
 
 Checked on 19 Dec 2026 against the planned 2027 unit rounds on vagonweb (owner's decisions of 19 Dec 2026): S51, S61 and R13 confirmed;
-S8, S9, S91 and S52 have no 2027 page yet and stay on the timetable fit.
+S8, S91 and S52 are ARRIVA vlaky trains (class 848; vagonweb lists them under ARV, read 22 Dec 2026); S9 has no 2027 page yet and stays on the timetable fit.
 
 In the owner's save (not on any sheet, so treated as built; change lists against the save of 2 Dec 2026): S9 (Os330/1, 4 trains),
 R13 Staré Město (Sp330/1, 2 trains), S61 (Os342, 1 train), S51 (Os252/1, timetable, no trains), the Built part of S91 Velká (Os343/1,
@@ -69,7 +69,7 @@ S91M = {
         'The train reverses at Veselí nad Moravou (12 min going out, 15 min back): both entries are timed. It crosses S91 Velká at Sudoměřice nad Moravou.',
         'Turns: 35 min at Myjava, 26 min at Hodonín.',
         'Vrbovce, Vrbovce zastávka, Brestovec and Myjava are in Slovakia and not in the game: build them, or use the Built part.',
-        'Vehicles: type not known yet.', LEAVE[120],
+        'Vehicles: ARRIVA 848, one unit (848A + 848M + 848B) in the Jihomoravský kraj paint (vagonweb 2027).', LEAVE[120],
     ],
 }
 S91V = {
@@ -81,7 +81,7 @@ S91V = {
         'The train reverses at Veselí nad Moravou (17 min going out, 19 min back): both entries are timed. It crosses S91 Myjava at Sudoměřice nad Moravou.',
         'The real 13:17 waits 4 min at Strážnice for a once-a-day train (Os 4173 Kyjov – Strážnice); the line runs the other hours\' minutes there (:42).',
         'Turns: 1 h 09 min at Velká nad Veličkou, 26 min at Hodonín.',
-        'Vehicles: type not known yet.', LEAVE[120],
+        'Vehicles: ARRIVA 848, one unit (848A + 848M + 848B) in the Jihomoravský kraj paint (vagonweb 2027).', LEAVE[120],
     ],
 }
 R13 = {
@@ -94,7 +94,7 @@ R13 = {
         'It reverses at Břeclav (7 min towards Staré Město, 9 min towards Brno): both entries are timed.',
         'Approximate: the real Brno 17:35 and 19:35 end at Hodonín; in the game they run on to Staré Město, and the Staré Město 13:01 and 19:01 slots have no real train (the real ones leave 15:01 and 17:01).',
         'Turns: 7 min at Staré Město, 1 h 12 min at Brno hl. n.',
-        'Vehicles: ČD 660 InterPanter, five cars (vagonweb 2027).', LEAVE[120],
+        'Vehicles: ČD 660 InterPanter, five cars (660.1 + 662.1 + 064.1 + 662.2 + 661.1; vagonweb 2027).', LEAVE[120],
     ],
 }
 
@@ -107,7 +107,7 @@ LINES = [
             'Every hour from Břeclav at :41 and from Znojmo at :59. Approximate: the real trains leave Břeclav at :43 in even hours.',
             'Single track: the trains cross at Hrušovany nad Jevišovkou-Šanov (:25 – :29), timed both ways, and at Mikulov na Moravě, where the trains towards Břeclav wait 2 – 3 min (timed).',
             'Turns: 5 min at Znojmo (the real minutes), 25 min at Břeclav.',
-            'Vehicles: type not known yet.', LEAVE[60],
+            'Vehicles: ARRIVA 848, one unit (848A + 848M + 848B) in the Jihomoravský kraj paint; two on Fridays (vagonweb 2027).', LEAVE[60],
         ],
     },
     {
@@ -120,7 +120,7 @@ LINES = [
             'Waits: 13 min at Hulín going out, 12 min coming back; 7 and 5 min at Staré Město u Uherského Hradiště.',
             'Turns: 10 min at Břeclav, 12 min at Přerov.',
             'Přerov is in Olomoucký kraj, Hulín to Huštěnovice in Zlínský kraj.',
-            'Vehicles: ČD 640 RegioPanter, three cars (vagonweb 2026; 2027 not yet published).', LEAVE[60],
+            'Vehicles: ČD 640 RegioPanter, three cars (640 + 642 + 641; vagonweb 2026, 2027 not yet published).', LEAVE[60],
         ],
     },
     {
@@ -130,7 +130,7 @@ LINES = [
         'notes': [
             'Every 2 h from Břeclav at S:33 and from Šakvice at L:03. The real Břeclav 13:36 and Šakvice 14:08 have no slot.',
             'Turns: 9 min at Šakvice, 1 h 09 min at Břeclav.',
-            'Vehicles: JMK 550, one unit (vagonweb 2027).', LEAVE[120],
+            'Vehicles: JMK 550, one unit (550 + 551; vagonweb 2027).', LEAVE[120],
         ],
     },
     {
@@ -140,7 +140,7 @@ LINES = [
         'notes': [
             'Every hour from Zaječí at :06 and from Kobylí na Moravě at :33.',
             'Turns: 8 min at Kobylí na Moravě, 13 min at Zaječí. One train, as in reality.',
-            'Vehicles: type not known yet.', LEAVE[60],
+            'Vehicles: ARRIVA 848, one unit (848A + 848M + 848B) in the Jihomoravský kraj paint (vagonweb 2027).', LEAVE[60],
         ],
     },
     {
@@ -160,12 +160,12 @@ LINES = [
     built_part(S91M, ('2715', 'Hodonín', VE), ('2716', VE, 'Hodonín'), VE, [
         'The part the save has now: Hodonín – Veselí nad Moravou (your Os343/1 has these stops; the S91 Velká Built part uses that line, this one is new).',
         'It waits 21 min at Veselí nad Moravou (in S:51, out L:12), the real stays there of the trains to and from Myjava.',
-        'Vehicles: type not known yet.', LEAVE[120]]),
+        'Vehicles: ARRIVA 848, one unit (848A + 848M + 848B) in the Jihomoravský kraj paint (vagonweb 2027).', LEAVE[120]]),
     S91V,
     built_part(S91V, ('2721', 'Hodonín', VE), ('2718', VE, 'Hodonín'), VE, [
         'The part the save has now: Hodonín – Veselí nad Moravou (Os343/1).',
         'It waits 21 min at Veselí nad Moravou (in L:51, out S:12), the real stays there of the trains to and from Velká nad Veličkou.',
-        'Vehicles: type not known yet.', LEAVE[120]]),
+        'Vehicles: ARRIVA 848, one unit (848A + 848M + 848B) in the Jihomoravský kraj paint (vagonweb 2027).', LEAVE[120]]),
     R13,
     {
         'id': 'lhoh', 'name': 'ÖBB Hohenau', 'area': A_HOH, 'svc': None, 'inv_svcs': {None}, 'every': 60,
@@ -177,7 +177,7 @@ LINES = [
             'Turns: 1 h at Břeclav (in :29, out on the next :29: the real train leaving at the same minute is another one), 32 min at Hohenau.',
             'Bernhardsthal, Rabensburg and Hohenau (Austria) are on the track to Wien and not in the game: build them.',
             'The real Břeclav 15:01 and 17:01 and Hohenau 14:45 and 16:45 have no slot.',
-            'Vehicles: ÖBB unit, type not known yet.', LEAVE[60],
+            'Vehicles: ÖBB double-deck Cityjet set: control car 86-33, four 26-33 cars, 1116 at the rear (vagonweb 2026).', LEAVE[60],
         ],
     },
 ]

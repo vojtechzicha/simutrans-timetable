@@ -27,7 +27,7 @@ c.update(
   ['T.G.Masaryka', 'T. G. Masaryka'], ['n.Svit.', 'nad Svitavou'], ['sv.Prokopa', 'svatého Prokopa'], ['nový záv.', 'nový závod'], ['záv.', 'závod '], ['chat.obl.', 'chatová oblast'], ['horní zast.', 'horní zastávka'], ['dolní zast.', 'dolní zastávka'], ['Vyškov,nem.', 'Vyškov,nemocnice'],
   ['Mor.Chrastová', 'Moravská Chrastová'], ['n.Kunštátem', 'nad Kunštátem'], ['Svat.Čecha', 'Svatopluka Čecha'],
   ['háj.', 'hájovna'], ['rest.', 'restaurace']],
- stop_name_fixed={},
+ stop_name_fixed={'Vyškov,nem.': 'Vyškov,nemocnice'},
  jdf=dict(zip='../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip', export_label='CIS JŘ bus export of 9 Dec 2026', operator_ic='NONE',
   why='Scope: scope.json (47 licence groups). Line number = the IDS JMK number, the last three digits of the licence; a line run by two or three '
       'operators has a licence of each (221 = 716221 + 729221). No licence of this sheet is in the town-transport export (JDF_mestske.zip).',

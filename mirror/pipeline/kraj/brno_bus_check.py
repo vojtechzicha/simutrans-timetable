@@ -99,7 +99,7 @@ for x in note: print('  note', x)
 for cid, h in cards.items():
     if not cid.startswith('c-'): continue
     need = int(b.text_of(re.search(r'<div class="cnt"><b>(.*?)</b>', h).group(1)))
-    if len(re.findall(r'<li class="v added">', h)) != need: fail(cid, 'coach places', need)
+    if len(re.findall(r'<li class="v (?:seen|added)">', h)) != need: fail(cid, 'coach places', need)      # 22 Dec 2026: recorded coaches (seen) count too, not only chosen ones
     if '<div class="stops">' not in h: fail(cid, 'no stop list')
     if int(re.search(r'Stops to build, in order \((\d+)\)', h).group(1)) >= 256: fail(cid, 'stop list over 255')
 print(len(T['schedule']), 'Simutrans lines,', sum(nums.values()), 'buses listed (with not needed),', len(typed), 'real trips typed')

@@ -61,7 +61,7 @@ c.update(
   ['zdrav.stř.', 'zdravotní středisko'], ['st.statek', 'státní statek'], ['sídl.', 'sídliště '], ['křiž.', 'křižovatka '], ['transf.', 'transformátor'],
   ['host.', 'hostinec'], ['nám.', 'náměstí'], ['ObÚ', 'obecní úřad'], ['OÚ', 'obecní úřad'], ['T.G.Masaryka', 'T. G. Masaryka'],
   ['n.Svit.', 'nad Svitavou'], ['n.Osl.', 'nad Oslavou'], ['n.Rok.', 'nad Rokytnou'], ['n.Jihl.', 'nad Jihlavou'], ['u Br.', 'u Brna']],
- stop_name_fixed={},
+ stop_name_fixed={'Otnice,děl.dům': 'Otnice,dělnický dům'},
  jdf=dict(zip='../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip', export_label='CIS JŘ bus export of 9 Dec 2026', operator_ic='NONE',
   why=('Scope: scope.json (114 licences, 58 lines, and 728610 of the Vyškovsko sheet, read because the 151 bus from Jírova 13:15 runs on as 610). Line number = the last three digits of the licence (IDS JMK numbers; a line has one licence per '
        'operator); the coaches 721330 and 721345, the Vysočina line 841314 (it would clash with 729314) and 726048 keep the whole licence. '
@@ -72,7 +72,7 @@ c.update(
   # 18 Dec 2026 has the same trip number and departure (all 26 and 25 do). 02_timetable adds them to lines 303 and 302.
   dpmb=dict(day='2026-12-08', versions={'738053': ['11728.zip', '303', [1005, 1007, 1009, 1011, 1012, 1013, 1014, 1016, 1017, 1018, 1020, 1021, 1024, 1027, 1028, 1034, 1035, 1039, 1042, 1045, 1048, 1051, 1052, 1054, 1055, 1057]], '738302': ['11537.zip', '302', [1003, 1004, 1007, 1008, 1011, 1014, 1015, 1023, 1027, 1037, 1056, 1060, 1064, 1069, 1072, 1073, 1076, 1077, 1085, 1089, 1096, 1100, 1101, 1107, 1109]]}),
   extra_lics={l: area_of(l) for l in lics}),
- line_labels={'721330': 'Coach 721330', '721345': 'Coach 721345', '841314': '841314', '726048': '726048 (city line 48)'},
+ line_labels={'721330': 'Coach 330', '721345': 'Coach 721345', '841314': '841314', '726048': '726048 (city line 48)'},
  areas=areas,
  towns=[], towns_why='The regional JDFs write every stop with its town.',
  live=dict(dir='data/raw/live', fleet='data/derived/fleet.json', label='', note='No buses yet: they are assigned after the design.'),

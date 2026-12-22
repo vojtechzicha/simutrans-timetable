@@ -1,36 +1,39 @@
-"""The coaches of "Brno: buses" -> data/brno-bus_coaches.json {licence: card} for adapters/brno-bus.py, and data/brno-bus_coaches_decisions.json
-(each coach the plan puts here: a card, or left out with the reason).   python3 -I kraj/brno_bus_coaches.py   (18 Dec 2026)
+"""The coaches of "Brno: buses" -> data/brno-bus_coaches.json {card id: card} for adapters/brno-bus.py and brno_bus_spec.py, and
+data/brno-bus_coaches_decisions.json.   python3 -I kraj/brno_bus_coaches.py   (18 Dec 2026; the cards redesigned 22 Dec 2026)
 
-Reader and interval rule copied from praha-bus_coaches.py (CIS JŘ bus export of 11 Dec 2026, the version valid on the day; stops in timetable
-order with their state code, so a stop abroad is never taken for a Czech one; customs points are not stops; a trip is placed on the day of its
-first Czech call; the interval is the one the real departures have: every real departure exact on a slot, at most 8 slots, fewest typed
-departures with no coach, then fewest slots, then the longer interval, at most 480). Coach rule (owner, 11 Dec 2026): every coach with more
-than one stop in Czechia is on a sheet; here the coaches the plan gives this page (their end away from Praha is Brno, or a JMK licence),
-plus 000446 (Jablonec nad Nisou - Oděsa, Brno stop; coordinator, 18 Dec 2026). The Simutrans line runs between the first and last Czech stop
-of the most common trip each way, every stop of the longest such trip in between. Day: Tue 15 Dec 2026, else the nearest day it runs (to
-Mon 21 Dec). Coaches: none recorded on the JMK records of 1-18 Dec; each place is a designed coach of the operator, its type to be read.
-Plan corrections: 101 has no Brno stop on Tue 15 Dec (Praha - Třebíč): Vysočina. 802 has no trip on a Tuesday: left out.
-"""
-import collections, csv, datetime as dt, io, json, math, os, re, sys, zipfile, html
+Reader (18 Dec): CIS JŘ bus export of 11 Dec 2026, the version valid on the day; stops in timetable order with their state code, so a stop
+abroad is never taken for a Czech one; customs points are not stops; a trip is placed on the day of its first Czech call; code X = working
+days, + = Sundays and holidays. 802 is read from the export of 21 Dec 2026 (a version valid from 17 Dec). Coach rule (owner,
+11 Dec 2026): every coach with more than one stop in Czechia is on a sheet; here the coaches the plan gives this page, plus 000446.
+
+Cards (22 Dec, kb/rules/bus-sheets.md "Simplified cards"): two rows, there and back between the first and last Czech stop, set by hand in
+CARDS; the script reads the real departures and days, proves that each slot is a real minute, that both ends have the same rate, that no wait
+is under 5 min and that 12:00–20:00 is not thinner than reality, and counts the slots with no real coach inside the coach's own hours.
+Real coaches: registers/JMK/2026-12-22/coaches.txt, most often recorded first, one coach on one line. Day: Tue 15 Dec 2026, else the next
+day it runs. 101 has no stop in Brno (Vysočina); 391 is dead (LEFT). 802 has another timetable every day it runs and none on a Tuesday: typed
+from Thursday, one line per road (road_trips). 380 + 811 is one through coach (Navaznosti.txt, "bez přestupu" at Hulín). An object is "in the pak" when the pak file the game loads has it, whatever coaches.txt says; a CZR- one always."""
+import collections, csv, datetime as dt, glob, io, json, math, os, re, sys, zipfile, html
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE)
 E = lambda s: html.escape(str(s), quote=True)
 hm = lambda m: '%d:%02d' % (m // 60 % 24, m % 60)
-Z = zipfile.ZipFile(os.path.join(PIPE, 'cr-plan', 'data', 'raw', 'jdf', '2026-12-11', 'JDF_bus.zip'))
+EXPORT = collections.defaultdict(lambda: '2026-12-11', {'800802': '2026-12-22'})     # licence -> the export it is read from
+ZIPS = {x: zipfile.ZipFile(os.path.join(PIPE, 'cr-plan', 'data', 'raw', 'jdf', x, 'JDF_bus.zip')) for x in ('2026-12-11', '2026-12-22')}
+HOL = {dt.date(2026, 12, 24), dt.date(2026, 12, 25), dt.date(2026, 12, 26), dt.date(2027, 1, 1)}
 ST = json.load(open(os.path.join(PIPE, 'cr-plan', 'data', 'derived', 'structure.json'), encoding='utf-8'))['sheets']['brno-bus']
-COACH = [l for l in ST['lines'] if l['cls'] == 'long'] + [dict(no='446', lic=['000446'], op='', name='Jablonec nad Nisou - Oděsa', xborder=True, cz=[])]
+COACH = [l for l in ST['lines'] if l['cls'] == 'long'] + [dict(no='446', lic=['000446'], op='', name='Jablonec nad Nisou - Oděsa', xborder=True, cz=[]), dict(no='811', lic=['820811'], op='Z-Group bus a.s.', name='Zlín-Kroměříž-Brno', cz=[])]
 WANT = {k for l in COACH for k in l['lic']}
 def rows(b_): return list(csv.reader(io.StringIO(b_.decode('cp1250', 'replace').replace(';\r\n', '\n').replace(';\n', '\n'))))
 def d8(s):
     try: return dt.date(int(s[4:8]), int(s[2:4]), int(s[:2]))
     except Exception: return None
-VER = collections.defaultdict(list); RESTR = {}     # (licence, trip, stop) -> {'(' alighting only, ')' boarding only} (JDF fixed codes 21 / 22)
-for n in Z.namelist():
-    try: i = zipfile.ZipFile(io.BytesIO(Z.read(n)))
+VER = collections.defaultdict(list); JOIN = {}; RESTR = {}     # (licence, trip, stop) -> {'(' alighting only, ')' boarding only} (JDF fixed codes 21 / 22)
+for x, n in [(x, n) for x, z_ in ZIPS.items() for n in z_.namelist()]:
+    try: i = zipfile.ZipFile(io.BytesIO(ZIPS[x].read(n)))
     except zipfile.BadZipFile: continue
     F = {x.lower(): x for x in i.namelist()}
     if 'linky.txt' not in F: continue
     for L in rows(i.read(F['linky.txt'])):
-        if L and L[0] in WANT:
+        if L and L[0] in WANT and EXPORT[L[0]] == x:
             ds = [x for x in (d8(c) for c in L[3:] if len(c) == 8 and c.isdigit()) if x and 2000 < x.year < 2100]
             if len(ds) >= 2: VER[L[0]].append((ds[0], ds[1], n, L[1]))
 def version(lic, day):
@@ -40,15 +43,18 @@ def mins(s): return int(s[:2]) * 60 + int(s[2:]) if len(s) == 4 and s.isdigit() 
 def trips(lic, day):
     v = version(lic, day)
     if not v: return None, []
-    i = zipfile.ZipFile(io.BytesIO(Z.read(v[2]))); F = {x.lower(): x for x in i.namelist()}; g = lambda k: rows(i.read(F[k])) if k in F else []
+    i = zipfile.ZipFile(io.BytesIO(ZIPS[EXPORT[lic]].read(v[2]))); F = {x.lower(): x for x in i.namelist()}; g = lambda k: rows(i.read(F[k])) if k in F else []
     zst = {r[0]: (','.join(x for x in r[1:4] if x), r[5] if len(r) > 5 else '', r[4] if len(r) > 4 else '') for r in g('zastavky.txt')}
     pk = {r[0]: r[1] for r in g('pevnykod.txt') if len(r) > 1}
+    for r in g('navaznosti.txt'):                        # M = the same coach runs on, "bez přestupu"
+        m = re.search(r'spoj (\d+) linky (\d+) .*bez přestupu', ' '.join(r)) if r and r[0] == 'M' else None
+        if m: JOIN[(lic, int(r[2]))] = (m.group(2), int(m.group(1)))
     ck = collections.defaultdict(list)
     for r in g('caskody.txt'):
         if len(r) > 6: ck[r[1]].append((r[4], d8(r[5]), d8(r[6]) or d8(r[5])))
     def runs(sp):
         days = [pk.get(x, '') for x in sp[2:12] if x]; days = [x for x in days if x and (x in ('X', '+') or x in '1234567')]
-        ok = not days or ('X' in days and day.isoweekday() <= 5) or str(day.isoweekday()) in days
+        ok = not days or ('X' in days and day.isoweekday() <= 5 and day not in HOL) or ('+' in days and (day.isoweekday() == 7 or day in HOL)) or str(day.isoweekday()) in days
         T = ck.get(sp[1], []); inr = lambda t: t[1] and t[2] and t[1] <= day <= t[2]
         if any(t[0] == '3' for t in T): return any(inr(t) for t in T if t[0] == '3')
         if any(inr(t) for t in T if t[0] == '2'): return True
@@ -85,8 +91,10 @@ def czech(s, line):
     return any(s.startswith(t) and (not p or p in s) and (not n or n in s) for t, p, n in line['cz'])
 def nice(s):
     s = re.sub(r',(?=\S)', ', ', s.replace(',,', ','))
-    for a, b_ in (('ÚAN', 'ÚAN'), ('aut.nádr.', 'autobusové nádraží'), ('hl.nádr.', 'hlavní nádraží'), ('Mor.Ostrava', 'Moravská Ostrava'), ('n.Vlt.', 'nad Vltavou'),
-                  ('žel.st.', 'železniční stanice'), ('aut.nád', 'autobusové nádraží'), ('tř.', 'třída '), ('nám.', 'náměstí')):
+    for a, b_ in (('aut.nádr.', 'autobusové nádraží'), ('aut. nádr.', 'autobusové nádraží'), ('aut.st.', 'autobusové stanoviště'), ('hl.nádr.', 'hlavní nádraží'), ('Mor.Ostrava', 'Moravská Ostrava'),
+                  ('n.Vlt.', 'nad Vltavou'), ('n.Sáz.', 'nad Sázavou'), ('n.Doubr.', 'nad Doubravou'), ('n.Nisou', 'nad Nisou'), ('n.Moravicí', 'nad Moravicí'), ('n.Svit.', 'nad Svitavou'),
+                  ('rozc.k žel.st.0.4', 'rozcestí k železniční stanici'), ('žel.st.', 'železniční stanice'), ('žel.zast.', 'železniční zastávka'), ('Fakultní nem.', 'Fakultní nemocnice'), ('křiž.', 'křižovatka'), ('rozc.', 'rozcestí'),
+                  ('třída hotel', 'třída, hotel'), ('tř.hotel', 'třída, hotel'), ('tř.', 'třída '), ('sídl.', 'sídliště'), ('nám.', 'náměstí'), ('Hlinsko, nádr.', 'Hlinsko, nádraží')):
         s = s.replace(a, b_)
     return re.sub(r'\s+', ' ', s).strip()
 ALL = json.load(open(os.path.join(PIPE, 'cr-plan', 'data', 'derived', 'structure.json'), encoding='utf-8'))['sheets']
@@ -102,7 +110,8 @@ def cz_of(t, line):
         return c == 'CZ' if c else czech(s, line)
     return [x for x in t['raw'] if ok(x[0])]
 DAYS = [dt.date(2026, 12, 15) + dt.timedelta(k) for k in range(7)]             # Czech days looked at, from Tue 15 Dec
-STARTS = [dt.date(2026, 12, 13) + dt.timedelta(k) for k in range(9)]            # first-stop days that can reach them (and 14-20 Dec)
+STARTS = [dt.date(2026, 12, 11) + dt.timedelta(k) for k in range(11)]           # first-stop days that can reach them (and 14-20 Dec; Odesa – Brno takes two nights)
+JAN = [dt.date(2027, 1, 11) + dt.timedelta(k) for k in range(7)]                 # a plain week for 802 (its version of 17 Dec) and 380 + 811 (no Sunday coach from 20 Dec to 2 Jan)
 def cz_off(t, line):
     """days from the trip's first stop to its first Czech call"""
     raw = t['raw']; back = lambda r: sum(1 for x, y in zip(r, r[1:]) if y[1] < x[2])
@@ -116,132 +125,285 @@ def cz_off(t, line):
     return off
 _TR = {}
 def czech_trips(lic, line):
-    """[(Czech day, trip)] of every trip with two Czech calls, over the first-stop days STARTS"""
+    """[(Czech day, trip)] of every trip with two Czech calls, over the first-stop days STARTS (JAN: 802, 380 + 811)"""
     if lic not in _TR:
-        _TR[lic] = [(d + dt.timedelta(cz_off(t, line)), t) for d in STARTS for t in trips(lic, d)[1] if len(cz_of(t, line)) >= 2]
+        _TR[lic] = [(d + dt.timedelta(cz_off(t, line)), t) for d in (JAN if lic in ('800802', '721380', '820811') else STARTS) for t in trips(lic, d)[1] if len(cz_of(t, line)) >= 2]
     return _TR[lic]
-OUT = {}; DEC = []
-PRAHA = lambda s, t: t['cc'].get(s, ('', ''))[1] == 'AB' or s.startswith('Praha')
-DIV = [480, 360, 288, 240, 180, 160, 144, 120, 96, 90, 80, 72, 60]
-def pick(deps):
-    """the interval the real trips have: every real departure exact on a slot, at most 8 slots, fewest typed departures with no coach,
-    then fewest slots, then the longer interval (at most 480)"""
-    best = None
-    for I in DIV:
-        sl = sorted({(d - 61) % I for d in deps})
-        if len(sl) > 8: continue
-        key = (len(sl) * 1440 // I - len(deps), len(sl), -I)
-        if best is None or key < best[0]: best = (key, I, sl)
-    return best[1], best[2]
+# ---------------------------------------------------------------------------- the cards (22 Dec 2026)
+# A = from Brno, Z = to Brno; the slots are real minutes. `far` = how the other Czech end's stop begins, `label` = the badge.
+# Interval: the one the real departures keep, else the plain one with about the real number of departures over the coach's own hours, at the
+# minute most of them keep; every 480 with the real departures for a coach with one to three trips a day each way.
+CARDS = [
+    dict(cid='c-000032', lic='000032', label='032', far='Praha', every=240, A=['10:00'], Z=['7:00'], op='STUDENT AGENCY (RegioJet)', route='Praha – Brno – Wien',
+         lead='every 4 hours, as most of the real coaches run.', cover={'Z': {'18:00': '309'}},
+         slot='No slot for the real 21:20 from Brno; the 18:00 from Praha has one on 309.', tail='It runs on to Wien; only the stops in Czechia are typed.'),
+    dict(cid='c-172100', lic='172100', label='100', far='Praha', every=120, A=['12:10'], Z=['11:35'], op='FlixBus', route='', plain=dict(type='Scania Irizar 15M', paint='FlixBus green', pak='CZR-Flixbus-ScaniaIrizar_15M', why='Chosen, not recorded: the FlixBus coach in the pak'),
+         lead='simplified to every 2 hours, as the real times wander.', tail='4 of the 7 each way skip Jihlava; the 8:40 from Brno and the 20:35 from Praha also stop at Praha, Roztyly.'),
+    dict(cid='c-721308-olomouc', lic='721308', label='308 Olomouc', far='Olomouc', every=240, A=['13:30'], Z=['14:00'], op='STUDENT AGENCY (RegioJet)', route='Brno – Ostrava',
+         lead='every 4 hours, between the coaches of 308 Ostrava and 308 Frýdek-Místek, which stop in Olomouc too.',
+         cover={'A': {'8:30': '308 Ostrava', '11:30': '308 Ostrava', '15:30': '308 Frýdek-Místek'}}, tail='The three from Brno are slots of those two cards.'),
+    dict(cid='c-721308-ostrava', lic='721308', label='308 Ostrava', far='Ostrava', every=480, A=['10:30', '16:30', '19:30'], Z=['5:30', '7:00', '14:00'], op='STUDENT AGENCY (RegioJet)', route='Brno – Ostrava',
+         lead='every 8 hours at the real minutes.'),
+    dict(cid='c-721308-frydek', lic='721308', label='308 Frýdek-Místek', far='Frýdek-Místek', every=480, A=['6:30', '7:30'], Z=['10:35', '11:35'], op='STUDENT AGENCY (RegioJet)', route='Brno – Ostrava',
+         lead='every 8 hours at the real minutes.'),
+    dict(cid='c-721309', lic='721309', label='309', far='Praha', every=240, A=['7:00', '9:00', '12:00'], Z=['8:00', '10:00', '13:00'], op='STUDENT AGENCY (RegioJet)', route='Brno – Jihlava – Praha',
+         lead='three coaches every 4 hours; 032 runs in the fourth hour, so together they leave both ends every hour.', cover={'Z': {'19:00': '032'}}, lent={'Z': {'18:00': '032'}},
+         slot='No slot for the real 5:30 from Brno. From Praha each has the minute the other lacks: 032 the real 19:00 of 309, 309 the real 18:00 of 032.', tail='The real 12:00 from Brno skips Jihlava.'),
+    dict(cid='c-721310', lic='721310', label='310', far='Praha', every=180, A=['10:00'], Z=['13:00'], op='STUDENT AGENCY (RegioJet)', route='airport line', away='the airport',
+         lead='simplified to every 3 hours, as the real times wander.', twice={'14:45': '14:45 or 15:00'}, tail='The 1:40 from Brno and the 22:30 from the airport also stop at Praha, Hlavní nádraží.'),
+    dict(cid='c-721311', lic='721311', label='311', far='Zlín', every=480, A=['9:00', '14:00', '19:00'], Z=['6:00', '11:30', '16:30'], op='STUDENT AGENCY (RegioJet)', route='Brno – Zlín',
+         lead='every 8 hours at the real minutes.'),
+    dict(cid='c-721341', lic='721341', label='341', far='Olomouc', every=60, A=['7:15'], Z=['5:35'], op='ARRIVA autobusy', route='Brno – Prostějov – Olomouc', lead='every hour, as in reality.', weekend='; 12 on Sunday too, fewer on Saturday'),
+    dict(cid='c-721370', lic='721370', label='370', far='Ostrava', every=360, A=['7:30'], Z=['10:30'], op='PG-BUS (Pavel Gajdičiar)', route='Brno – Přerov – Ostrava',
+         lead='every 6 hours, as the one real coach runs.', slot='Every real coach has a slot.', days=' Monday, Thursday and Friday; on Sunday only the 13:30 from Brno and the 16:30 from Ostrava.',
+         weekis=({450: [0, 3, 4], 810: [0, 3, 4, 6]}, {630: [0, 3, 4], 990: [0, 3, 4, 6]})),
+    dict(cid='c-721371', lic='721371', label='371', far='Hradec Králové', every=480, A=['9:30'], Z=['14:45'], op='PG-BUS (Pavel Gajdičiar)', route='Brno – Hradec Králové', lead='every 8 hours at the real minutes.'),
+    dict(cid='c-721375', lic='721375', label='375', far='Opava', every=480, A=['16:30'], Z=['19:05'], op='Štěpán Kučák', route='Brno – Opava', lead='every 8 hours at the real minutes.',
+         tail='The real vehicle is an 8-seat van (see To check).'),
+    # one through coach (JOIN); it would belong to Zlínsko. The way back is read at Zlín, where one of the three coaches starts
+    dict(cid='c-380-811', lic='721380', lics=('820811', '721380'), rec='820811', label='380 + 811', far='Vsetín', every=480, A=['12:00', '14:40', '17:00'], Z=['5:50', '7:35', '13:15'], op='Z-Group bus', lictxt='licences 820811 and 721380',
+         route='Brno – Kroměříž – Zlín – Vsetín', at='Zlín, autobusové nádraží', full='Otrokovice', ref=1, dtxt='valid from 13 Dec 2026', num={'A': ('Hulín, náměstí', '380'), 'Z': ('Hulín, náměstí', '811')},
+         known=({720: [0, 1, 2, 3, 4], 880: [0, 1, 2, 3, 4], 884: [4], 1020: [0, 1, 2, 3, 4], 1105: [6]}, {405: [0, 1, 2, 3, 4], 510: [0, 1, 2, 3, 4], 850: [0, 1, 2, 3, 4], 930: [6]}),
+         per='3 real coaches a day each way', lead='every 8 hours at the real minutes.',
+         slot='The coach runs through: 811 between Brno and Hulín, 380 between Hulín and Vsetín, and passengers stay on.',
+         tail='The real 12:00 from Brno ends in Zlín (811 all the way) and one coach to Brno starts there at 14:10 (811, from Hulín 380). The 17:00 runs by Holešov instead of Otrokovice. The line belongs to Zlínsko, which is not on the site yet.',
+         days=' Monday–Friday. No slot for the Sunday coach (18:25 from Brno, 14:35 from Vsetín) and for one more pair on Fridays between Brno and Hulín (14:44 from Brno, 12:40 from Hulín).',
+         fitA='3 real coaches on a Tuesday: 12:00 (to Zlín), 14:40 and 17:00. {run} min to {to}. All 3 slots 12:00–17:00 have a real coach.',
+         fitZ='3 real coaches on a Tuesday: 5:50, 7:35 and 14:10 from Zlín; the 13:15 is set for that one. {run} min to {to}.'),
+    dict(cid='c-000446', lic='000446', label='446', far='Jablonec', every=480, A=['2:30'], Z=['13:00'], op='POPOVICH-BUS', route='Jablonec nad Nisou – Odesa', lead='every 8 hours at the real minutes.', tail='It runs on to Odesa; only the stops in Czechia are typed. Its timetable forbids rides within one country, so Brno – Praha can\'t really be ridden on it.'),
+    # 802, by road: `via` the stop that marks it, `at` the stop the way back is read at (few coaches start in Valašské Klobouky), `known` = the real departures by
+    # weekday (0 = Monday) the texts below were written from (from Brno; towards Brno at `at`)
+    dict(cid='c-800802-zlin', lic='800802', label='802 Zlín', far='Valašské Klobouky', every=480, A=['13:00', '15:00', '17:00'], Z=['9:05', '11:05', '13:05'], op='BOBOSPED', route='via Zlín and Luhačovice', via='Zlín', at='Zlín, autobusové nádraží', ref=3, dtxt='valid from 17 Dec 2026',
+         known=({490: [0], 630: [0, 4, 5], 780: [0, 3, 4], 900: [0, 2, 3, 4, 6], 1020: [3, 4, 6], 1105: [0, 6]}, {475: [0, 4], 630: [3, 4], 750: [3, 4], 870: [3, 4], 865: [6], 1035: [0, 6]}),
+         per='3 real coaches each way on a Thursday', lead='every 8 hours at the real minutes.',
+         slot='Every one has a slot. The real 13:00 from Brno ends in Zlín and the 17:00 in Uherský Brod.',
+         days=' every day but Tuesday (back also not on Wednesday and Saturday), with another timetable each day; typed from Thursday and Friday. No slot for the real 8:10 (Monday), 10:30 (Monday, Friday and Saturday) and 18:25 (Monday and Sunday) from Brno and 7:55 (Monday and Friday) and 17:15 (Monday and Sunday) from Zlín.',
+         fitA='3 real coaches on a Thursday: 13:00 (to Zlín), 15:00 and 17:00 (to Uherský Brod). {run} min to {to}. All 3 slots 13:00–17:00 have a real coach.',
+         fitZ='3 real coaches on a Thursday, all from a nearer stop: Zlín 10:30 (from Uherský Brod 9:50), 12:30 and 14:30. {run} min to {to}. The slots 9:05, 11:05 and 13:05 are set for them; the 13:05 is real on Sundays.'),
+    dict(cid='c-800802-ub', lic='800802', label='802 Uherský Brod', far='Valašské Klobouky', every=480, A=['13:00', '17:05'], Z=['6:40', '10:00'], op='BOBOSPED', more='BUS B0B04', route='via Uherské Hradiště and Uherský Brod', via='Uherský Brod', at='Slavičín, Radnice', ref=3, dtxt='valid from 17 Dec 2026',
+         known=({780: [3, 4], 1025: [3, 4]}, {420: [0, 2, 3, 4, 5], 620: [0, 3, 4, 6], 970: [6]}),
+         per='2 real coaches each way on a Thursday', lead='every 8 hours at the real minutes, for the stops that 802 Zlín does not reach.',
+         slot='Every one has a slot. The real 13:00 from Brno goes straight to Uherský Brod, and the 10:20 from Slavičín goes by Luhačovice.',
+         days=' from Brno on Thursday and Friday only, back every day but Tuesday. The Sunday 15:50 from Valašské Klobouky has no slot.',
+         fitA='2 real coaches on a Thursday: 13:00 and 17:05. {run} min to {to}. Both slots 13:00–17:05 have a real coach.',
+         fitZ='2 real coaches on a Thursday: 6:40 and 10:20 from Slavičín; the 10:00 is set for that one. {run} min to {to}.'),
+]
+LEFT = {'172101': 'no stop in Brno (Praha – Třebíč): Vysočina', '721391': 'timetable of March 2017, no coach recorded, the operator\'s sister licences ended in 2017 and 2018: dead'}
+LAY = 5                                                        # the least wait at an end, min
+WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+WEEK = [dt.date(2026, 12, 14) + dt.timedelta(k) for k in range(7)]
+REF = [dt.date(2026, 12, 15) + dt.timedelta(k) for k in range(6)]           # Tuesday, else the nearest day it runs
+mn = lambda s: int(s.split(':')[0]) * 60 + int(s.split(':')[1])
+def andlist(xs): xs = list(xs); return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+def days_text(ds, on=False):
+    ds = sorted(ds)
+    if len(ds) == 7: return 'every day'
+    if len(ds) == 1 and on: return f'on {WD[ds[0]]}s'
+    if len(ds) >= 3 and ds == list(range(ds[0], ds[-1] + 1)): return f'{WD[ds[0]]}–{WD[ds[-1]]}'
+    if len(ds) >= 5 and ds[-1] == 6 and ds[:-1] == list(range(ds[0], ds[-2] + 1)): return f'{WD[ds[0]]}–{WD[ds[-2]]} and Sunday'
+    return andlist(WD[d] for d in ds)
 
-LEFT = {'172101': 'no Brno stop on Tue 15 Dec (Praha – Třebíč only): goes to Vysočina',
-        '800802': 'no trip on a Tuesday (it runs at weekends): left out'}
-for line in COACH:
-    lic = line['lic'][0]; base = dict(lic=lic, no=line['no'], name=line['name'] or (VER.get(lic) or [[0, 0, 0, '']])[0][3], op=line['op'])
-    if lic in LEFT: DEC.append(dict(base, decision='left out', why=LEFT[lic])); continue
-    ALLCT = czech_trips(lic, line)
-    vends = lambda t: frozenset((nice(cz_of(t, line)[0][0]).split(',')[0], nice(cz_of(t, line)[-1][0]).split(',')[0]))    # by town: one coach line may end at two stops of a town
-    V = collections.Counter(vends(t) for d_, t in ALLCT if d_ in DAYS)
-    brno = sorted((v for v in V if any(x.startswith('Brno') for x in v)), key=lambda v: -V[v])
-    oth = [v for v in V if v not in brno]
-    if oth: DEC.append(dict(base, decision='other sheet', why='its trips between ' + '; '.join(' – '.join(sorted(v)) for v in oth) + ' have no Brno stop'))
-    if not brno: DEC.append(dict(base, decision='left out', why='no trip with a Brno stop on 15–21 Dec')); continue
-    for vi, vv in enumerate(brno):
-      info = dict(base); CT = [(d_, t) for d_, t in ALLCT if vends(t) == vv]; dirs = {}
-      if True:
-        for day in DAYS:
-            for cday, t in CT:
-                if cday != day: continue
-                k = t['sp'] % 2; cz = cz_of(t, line)
-                if k in dirs and dirs[k][0] != day: continue
-                dirs.setdefault(k, (day, []))[1].append((t, mono(cz)))
-            if len(dirs) == 2: break
-        if len(dirs) < 2:
-            info.update(decision='left out', why='no trip with two Czech stops both ways on Tue 15 – Mon 21 Dec 2026'); DEC.append(info); continue
-        legs = []
-        for k, (day, L) in sorted(dirs.items()):
-            ends = collections.Counter((c[0][0], c[-1][0]) for _, c in L).most_common(1)[0][0]
-            mine = [c for _, c in L if (c[0][0], c[-1][0]) == ends]
-            legs.append(dict(day=day, fr=nice(ends[0]), to=nice(ends[1]), stops=[nice(s) for s, _, _ in max(mine, key=len)],
-                             deps=sorted({c[0][2] % 1440 for c in mine}), rt=round(sum(c[-1][1] - c[0][2] for c in mine) / len(mine)),
-                             other=[c for _, c in L if (c[0][0], c[-1][0]) != ends]))
-        a, z = legs
-        if (a['fr'], a['to']) != (z['to'], z['fr']): info['ends_differ'] = f'{a["fr"]} → {a["to"]}, {z["fr"]} → {z["to"]}'
-        # one interval for both ways: the fewest typed departures a day (the coaches a repeating pattern needs), then the fewest slots; a slot
-        # holds the real departures within 2 min of it, and up to a fifth of the real coaches may be left off the pattern (listed on the card)
-        def slots(deps, I):
-            c = collections.Counter((d - 61) % I for d in deps); sl = []
-            for m, _ in c.most_common():
-                if not any(min((m - x) % I, (x - m) % I) <= 2 for x in sl): sl.append(m)
-            sl = sorted(sl, key=lambda m: -sum(1 for d in deps if min(((d - 61) - m) % I, (m - (d - 61)) % I) <= 2))
-            best = None
-            for k in range(1, min(8, len(sl)) + 1):
-                S_ = sorted(sl[:k]); hit = sum(1 for d in deps if any(min(((d - 61) - m) % I, (m - (d - 61)) % I) <= 2 for m in S_))
-                if hit >= 0.8 * len(deps): best = S_; break
-            return best
-        def need_of(P, sa, sz, lay=15):
-            ev = sorted([(s_ + 61 + k * P, 'A') for s_ in sa for k in range(3 * 1440 // P)] + [(s_ + 61 + k * P, 'Z') for s_ in sz for k in range(3 * 1440 // P)])
-            idle = {'A': [], 'Z': []}; n = 0; arr = []
-            for tm, end in ev:
-                arr.sort()
-                while arr and arr[0][0] <= tm: x = arr.pop(0); idle[x[1]].append(x[0])
-                okk = [c for c in idle[end] if c + lay <= tm]
-                if okk: idle[end].remove(min(okk))
-                else: n += 1
-                g = a if end == 'A' else z; arr.append((tm + g['rt'], 'Z' if end == 'A' else 'A'))
-            return n
-        cand = []                         # the fewest coaches, then the fewest typed departures with no real coach, then the fewest slots
-        for I in [480, 360, 288, 240, 180, 160, 144, 120, 96, 90, 80, 72, 60]:
-            A_, Z_ = slots(a['deps'], I), slots(z['deps'], I)
-            if A_ is None or Z_ is None: continue
-            cand.append((need_of(I, A_, Z_), (len(A_) + len(Z_)) * 1440 // I, len(A_) + len(Z_), -I, I, A_, Z_))
-        _, _, _, _, P, sa, sz = min(cand)
-        off = {k: [hm(d) for d in g['deps'] if not any(min(((d - 61) - m) % P, (m - (d - 61)) % P) <= 2 for m in sl_)] for k, g, sl_ in (('a', a, sa), ('z', z, sz))}
-        lay = 15
-        ev = sorted([(s_ + 61 + k * P, 'A') for s_ in sa for k in range(3 * 1440 // P)] + [(s_ + 61 + k * P, 'Z') for s_ in sz for k in range(3 * 1440 // P)])
-        idle = {'A': [], 'Z': []}; coaches = 0; arr = []
-        for tm, end in ev:
-            arr.sort()
-            while arr and arr[0][0] <= tm: x = arr.pop(0); idle[x[1]].append(x[0])
-            okk = [c for c in idle[end] if c + lay <= tm]
-            if okk: idle[end].remove(min(okk))
-            else: coaches += 1
-            g = a if end == 'A' else z; arr.append((tm + g['rt'], 'Z' if end == 'A' else 'A'))
-        need = coaches; per = 1440 // P
-        WEEK = [dt.date(2026, 12, 14) + dt.timedelta(k) for k in range(7)]
-        def week(k): return sorted({d_ for d_, t in CT if t['sp'] % 2 == k and d_ in WEEK})
-        for g, k in zip(legs, sorted(dirs)): g['week'] = week(k)
-        rows_ = ''
-        for g, s in ((a, sa), (z, sz)):
-            cell = lambda x: f'<span class="sv">{x}</span><small class="real">{" · ".join(hm((x + 61 + k * P) % 1440) for k in range(per))}</small>'
-            part_ = len(g['week']) < 7
-            fit = (f'{len(g["deps"])} real coach{"es" if len(g["deps"]) > 1 else ""} {"on the days it runs" if part_ else "a day"} ({", ".join(hm(d) for d in g["deps"])}'
-                   + (f'; in the week of 14–20 Dec only on {", ".join(d_.strftime("%a") for d_ in g["week"])}' if part_ else '') + f'); {g["rt"]} min to {E(g["to"])}; '
-                   + f'{len(s) * per - (len(g["deps"]) - len(off["a" if g is a else "z"]))} of the {len(s) * per} slots a day have no real coach'
-                   + (f'; off the pattern: {", ".join(off["a" if g is a else "z"])}' if off['a' if g is a else 'z'] else ''))
-            rows_ += (f'<tr><td>{E(g["fr"])} <span class="arr">→ {E(g["to"])}</span><br><span class="lp">terminus · 1 min early</span></td><td class="n sv">{P}</td><td class="n">{cell(s[0])}</td>'
-                      f'<td>{" ".join(cell(x) for x in s[1:]) or "–"}</td><td class="fit">{fit}</td></tr>')
-        st = a['stops'] + z['stops'][1:-1] if z['stops'][0] == a['stops'][-1] else a['stops'] + z['stops']
-        tm_ = {a['fr'], z['fr']}
-        li = ''.join(f'<li>{"<b>" + E(x) + "</b>" if (i == 0 or (i == len(a["stops"]) - 1 and x in tm_)) else E(x)}</li>' for i, x in enumerate(st))
-        other = [o for g in legs for o in g['other']]
-        fmt = lambda d_: d_.strftime('%a ') + str(d_.day) + d_.strftime(' %b %Y')
-        daytxt = fmt(a['day']) if a['day'] == z['day'] else f'{fmt(a["day"])} ({a["fr"]} → {a["to"]}) and {fmt(z["day"])} ({z["fr"]} → {z["to"]})'
-        op = line['op'] or 'the operator'
-        cid = 'c-' + lic + (f'-{vi + 1}' if len(brno) > 1 else '')
-        veh = ''.join(f'<li class="v added"><span class="num veh" data-v="{E(cid[2:])}-{n + 1}"><b>coach {n + 1}</b></span><span class="vt">a coach of {E(op)}; type not in the records</span>'
-                      f'<span class="pak">to be picked</span><span class="addn">designed: no record of this coach line on 1–18 Dec</span></li>' for n in range(need))
-        body = (f'<p class="lnote"><b>1 Simutrans line:</b> {E(info["name"])}, the part in Czechia: {E(a["fr"])} – {E(a["to"])}, every {P}, {need} coach{"es" if need > 1 else ""}. '
-                + (f'{len(a["deps"])} real coach{"es" if len(a["deps"]) > 1 else ""} a day each way' if len(a['deps']) == len(z['deps'])
-                   else f'{len(a["deps"])} real coaches a day one way, {len(z["deps"])} the other') + f'; the other slots repeat them every {P} min. Customs points are not stops.</p>'
-                + (f'<p class="lnote">Not this variant: {", ".join(sorted({E(" – ".join(nice(s) for s, _, _ in (o[0], o[-1]))) for o in other}))} (other Czech ends).</p>' if other else '')
-                + f'<div class="sched"><h4>Simutrans line {E(line["no"])} · every {P} min · {need} coach{"es" if need > 1 else ""}</h4><div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{rows_}</tbody></table></div>'
-                + f'<div class="stops"><h5>Stops to build, in order ({len(st)}) · timetable of {daytxt} · bold = timed</h5><ol>{li}</ol><p>Then {E(a["fr"])} again, stop 1.</p></div></div>'
-                + f'<p class="brsub">Coaches on {E(line["no"])} · {need} needed</p><ul class="vs">{veh}</ul>')
-        OUT[cid] = dict(lic=lic, cid=cid, label=line['no'], title=f'{a["fr"]} – {a["to"]}', sub=f'{op} · licence {lic} · {info["name"]}', need=need, body=body,
-                        every=P, typed=[sa, sz], deps=[a['deps'], z['deps']], stops=st)
-        info.update(decision='card here', cid=cid, every=P, need=need, deps=[[hm(x) for x in a['deps']], [hm(x) for x in z['deps']]], legs=f'{a["fr"]} → {a["to"]} / {z["fr"]} → {z["to"]}')
-        DEC.append(info)
+# ---- the recorded coaches (registers/JMK/2026-12-22/coaches.txt)
+PAINT = {'Regiojet, žlutá': 'RegioJet yellow', '(silver-yellow, paint empty in the register)': 'RegioJet silver-yellow', 'Regiojet yellow, advert on the rear': 'RegioJet yellow, advert on the rear',
+         'red wrap': 'red', 'Arriva, světle modrá': 'Arriva light blue', 'bílá': 'white', 'white with blue stripes (ex ČSAD Tišnov)': 'white with blue stripes',
+         'green landscape graphics': 'green landscape picture', 'ČSAD Vsetín, white with a green and a grey stripe': 'white with a green and a grey stripe'}
+OPN = {'STUDENT AGENCY': 'RegioJet', 'Pavel Gajdičiar - PG-BUS': 'PG-BUS'}
+LEN = [('Setra S 531 DT', '14 m'), ('Irizar i8 15M', '15 m'), ('Irizar i6s', '15.4 m'), ('Lion\'s Coach L', '13.9 m'), ('Evadys H 12,8M', '12.8 m'), ('Evadys 13M', '13 m'), ('Scania Irizar 15M', '15 m'), ('Crossway', '12 m'), ('Tourismo', '12.1 m')]
+def length(t): return next((l for k, l in LEN if k in t), '')
+REC = collections.defaultdict(list)
+for r in open(os.path.join(PIPE, 'registers', 'JMK', '2026-12-22', 'coaches.txt'), encoding='utf-8'):
+    if r.startswith('#') or not r.strip(): continue
+    lic, plate, n, typ, op, paint, pak = r.rstrip('\n').split('|')
+    ls = re.search(r'last seen ([^)]+)', pak)
+    m_ = re.match(r'\d+ (\w{3}) (\d{4})$', ls.group(1)) if ls else None; last = f"{dt.datetime.strptime(m_.group(1), '%b').month}/{m_.group(2)}" if m_ else ls.group(1) if ls else ''
+    REC[lic].append(dict(plate=plate, n=int(n) if n.isdigit() else None, last=last, type=typ.replace(' 211 CDI', ''), op=OPN.get(op, op), paint=PAINT.get(paint, paint), pak=re.sub(r'\s*\([^)]*\)$', '', pak)))
+for k in REC: REC[k].sort(key=lambda c: (c['type'] == 'type not read', -(c['n'] or 0)))      # stable: the file's order on a tie; a coach whose type is not read comes last
+PAKB = os.path.expanduser('~/Developer/github-vojtechzicha/simutrans-custom-czech-pak128/build'); assert glob.glob(os.path.join(PAKB, 'VZ-*')), 'no pak build folder'
+def pakof(s):
+    """(object name or '', is it in the pak, the text a card shows) of a pak column: a name, "to draw: <planned name>", "to draw", "type not read" """
+    m = re.search(r'\b(?:VZ|CZR)-[^\s,]+-[^\s,]+', s); name = m.group(0) if m else ''
+    if name and name.startswith('CZR-'): return name, True, name      # an old CZR- object: installed
+    if name and glob.glob(os.path.join(PAKB, 'VZ-*', name + '.dat')):     # drawn; in the game only when the installed pak file has it (22 Dec 2026)
+        f = os.path.join(os.path.expanduser('~/Library/CloudStorage/OneDrive-Personal/Games/Simutrans/pak128.cs'), '-'.join(name.split('-')[:2]) + '-bus.pak')
+        if os.path.exists(f) and name.encode() + b'-' in open(f, 'rb').read(): return name, True, name
+        return name, False, 'drawn, not installed yet: ' + name
+    return name, False, s if not name else 'to draw: ' + name
+ON380 = {c['plate']: c['n'] for c in REC.pop('721380')}; assert set(ON380) <= {c['plate'] for c in REC['820811']}     # one through coach with 811: the same coaches
+ALLREC = {'800802', '820811'}                                    # counted over all records of the line, not since 1 Sep
+_pl = [c['plate'] for v in REC.values() for c in v]; assert len(_pl) == len(set(_pl)), 'a coach recorded on two lines'
+PLAIN = dict(type='Mercedes-Benz Tourismo 15 RHD', paint='white', pak='VZ-DPPraha-Tourismo_15_RHD-bila')     # the plain coach where a line has no record
+
+# ---- one card
+def ref_trips(card, line):
+    """per direction (A from Brno, Z to Brno): the day read, its trips with the most common pair of ends, and every day's departures"""
+    CT = [(d, t, [(nice(s), a, dp) for s, a, dp in mono(cz_of(t, line))]) for d, t in czech_trips(card['lic'], line)]
+    out = {}
+    for k in 'AZ':
+        mine = [(d, c) for d, t, c in CT if (c[0][0].startswith('Brno') and c[-1][0].startswith(card['far'])) == (k == 'A') and {c[0][0].split(',')[0], c[-1][0].split(',')[0]} == {'Brno', FAR[card['cid']]}]
+        day = next(d for d in REF if any(x == d for x, _ in mine)); L = [c for d, c in mine if d == day]
+        ends = collections.Counter((c[0][0], c[-1][0]) for c in L).most_common(1)[0][0]
+        L = [c for c in L if (c[0][0], c[-1][0]) == ends]
+        pat = collections.Counter(tuple(s for s, _, _ in c) for c in {c[0][2]: c for c in L}.values()); top = max(pat, key=lambda p: (pat[p], len(p)))      # the stops most coaches have; a tie: the longer list
+        run = collections.Counter(c[-1][1] - c[0][2] for c in L if tuple(s for s, _, _ in c) == top).most_common(1)[0][0]
+        wk = collections.defaultdict(set)                                    # departure -> weekdays, trips of any day with this pair of ends
+        for d, c in mine:
+            if d in WEEK and (c[0][0], c[-1][0]) == ends: wk[c[0][2] % 1440].add(d.weekday())
+        out[k] = dict(day=day, fr=ends[0], to=ends[1], stops=list(top), run=run, deps=sorted({c[0][2] % 1440 for c in L}), week={m: sorted(v) for m, v in sorted(wk.items())})
+    return out
+def through(lics):
+    """[(day, calls)] of the trips of two licences, joined where Navaznosti.txt says the same coach runs on without a change"""
+    T = {(l, d, t['sp']): [(nice(s), a, dp) for s, a, dp in mono(cz_of(t, LINE[l]))] for l in lics for d, t in czech_trips(l, LINE[l])}; out = []; used = set()
+    for (l, d, sp), c in T.items():
+        nx = JOIN.get((l, sp)); k = (nx[0], d, nx[1]) if nx else None
+        if k in T:
+            e = T[k]; assert e[0][0] == c[-1][0] and 0 <= e[0][2] - c[-1][1] <= 2, (l, sp, nx)
+            out.append((d, c[:-1] + [(c[-1][0], c[-1][1], e[0][2])] + e[1:])); used |= {(l, d, sp), k}
+    return out + [(k[1], c) for k, c in T.items() if k not in used]
+def road_trips(card, line):
+    """as ref_trips, for 802 (one road, whatever the other end) and 380 + 811 (through): the trips of the weekday `ref`; the way back in minutes of the far end, worked back from `at`"""
+    CT = through(card['lics']) if card.get('lics') else [(d, [(nice(s), a, dp) for s, a, dp in mono(cz_of(t, line))]) for d, t in czech_trips(card['lic'], line)]; REFD = JAN[card['ref']]; out = {}
+    CT = [(d, c) for d, c in CT if d in JAN and 'Brno' in (c[0][0][:4], c[-1][0][:4])]
+    has = lambda c, x: any(s.startswith(x) for s, _, _ in c)
+    if card.get('via'): CT = [(d, c) for d, c in CT if (has(c, 'Zlín') if card['via'] == 'Zlín' else has(c, card['via']) and not has(c, 'Zlín'))]
+    for k in 'AZ':
+        mine = [(d, c) for d, c in CT if c[0][0].startswith('Brno') == (k == 'A')]; vk = lambda c: c[-1 if k == 'A' else 0][0].startswith(card['far']) and has(c, card.get('full', ''))
+        full = max(((d, c) for d, c in mine if vk(c)), key=lambda x: (len(x[1]), x[0] == REFD)); day, c = full; pos = lambda c: next((dp for s, _, dp in c if s == card['at']), None)
+        back = 0 if k == 'A' else pos(c) - c[0][2]; wk = collections.defaultdict(set)
+        for d, x in mine:
+            m = x[0][2] if k == 'A' else pos(x)
+            if m is not None: wk[m % 1440].add(d.weekday())
+        assert {m: sorted(v) for m, v in wk.items()} == card['known'][k == 'Z'], (card['cid'], k, 'the timetable is not the one the texts were written from', {m: sorted(v) for m, v in wk.items()})
+        out[k] = dict(day=day, fr=c[0][0], to=c[-1][0], stops=[s for s, _, _ in c], run=c[-1][1] - c[0][2], deps=sorted(m - back for m, v in wk.items() if card['ref'] in v), week={m - back: sorted(v) for m, v in sorted(wk.items())})
+    return out
+FAR = {c['cid']: c['far'] for c in CARDS}; FAR['c-000446'] = 'Jablonec nad Nisou'
+def fleet(P, sa, sz, ra, rz):
+    """coaches of a repeating pattern: each takes the next free slot at least LAY min after it came in; (coaches, the waits at each end)"""
+    ev = sorted([(m + k * P, e) for e, sl in (('A', sa), ('Z', sz)) for m in sl for k in range(20 * 1440 // P)])
+    at = {'A': [], 'Z': []}; n = 0; w = {'A': [], 'Z': []}
+    for tm, e in ev:
+        ok = sorted(x for x in at[e] if x + LAY <= tm)
+        if ok: at[e].remove(ok[0]); w[e].append((tm, tm - ok[0]))
+        else: n += 1
+        at['Z' if e == 'A' else 'A'].append(tm + (ra if e == 'A' else rz))
+    late = {e: sorted({x for t, x in v if t > 10 * 1440}) for e, v in w.items()}
+    tot = len(sa) * ra + len(sz) * rz + sum(x for e, v in w.items() for t, x in v if 10 * 1440 <= t < 10 * 1440 + P)
+    assert tot == n * P, (tot, n, P)
+    return n, late
+OUT = {}; DEC = []; LINE = {l['lic'][0]: l for l in COACH}; PASS = {}
+free = {k: list(v) for k, v in REC.items()}
+order = sorted(CARDS, key=lambda c: (c['lic'], -len(c['A']) * 1440 // c['every']))     # 308: its busiest line takes the coaches seen most
+BUSES = {}
+for c in order:
+    r = (road_trips if c.get('at') else ref_trips)(c, LINE[c['lic']]); P = c['every']; a, z = r['A'], r['Z']
+    assert P in (60, 120, 180, 240, 360, 480), P
+    need, waits = fleet(P, [mn(x) % P for x in c['A']], [mn(x) % P for x in c['Z']], a['run'], z['run'])
+    assert min(waits['A'] + waits['Z']) >= LAY
+    c.update(r=r, need=need, waits=waits)
+    lr = c.get('rec', c['lic']); take = free.get(lr, [])[:need]; free[lr] = free.get(lr, [])[need:]
+    bs = [dict(b_, id=b_['plate'], chosen=False) for b_ in take]
+    if len(bs) < need:
+        base = next(b_ for b_ in REC[lr] if b_['plate'] == c.get('more', REC[lr][0]['plate'])) if REC.get(lr) else dict(c.get('plain', PLAIN), op=c['op'])
+        bs += [dict(base, id=f'{c["label"]} coach {k + 1}', plate=f'coach {k + 1}', chosen=True, plain=not REC.get(lr)) for k in range(len(bs), need)]
+    BUSES[c['cid']] = bs
+for c in CARDS:
+    r, P, need = c['r'], c['every'], c['need']; line = LINE[c['lic']]; rows_ = ''; st = {}; miss = {}; other = []; gone = []
+    if c.get('weekis'): assert (r['A']['week'], r['Z']['week']) == c['weekis'], (c['cid'], r['A']['week'], r['Z']['week'])
+    if c.get('weekend'): assert [[sum(1 for d in r[k]['week'].values() if w in d) for k in 'AZ'] for w in (1, 6)] == [[12, 12], [12, 12]] and all(sum(1 for d in r[k]['week'].values() if 5 in d) < 12 for k in 'AZ')
+    for k in 'AZ':
+        g = r[k]; S = [mn(x) for x in c[k]]; real = set(g['deps']); allr = {m: d for m, d in g['week'].items()}
+        for m in S: assert m in allr, (c['cid'], k, hm(m), 'no real coach at this minute')
+        assert len({m % P for m in S}) == len(S) <= 8
+        lo, hi = min(real), max(real); on = lambda m: any((m - s) % P == 0 for s in S)
+        slots = [m for m in range(lo, hi + 1) if on(m)]; empty = [m for m in slots if m not in real]
+        lent = c.get('lent', {}).get(k, {}); cover = c.get('cover', {}).get(k, {}); assert {mn(x) for x in lent} <= set(empty)
+        empty = [m for m in empty if hm(m) not in lent]
+        miss[k] = [m for m in g['deps'] if not on(m)]; assert {mn(x) for x in cover} <= set(miss[k]), (c['cid'], cover)
+        gone += [(m, g['fr'], d) for m, d in allr.items() if m not in real and not on(m)]
+        extra = [(m, d) for m, d in allr.items() if m not in real and on(m)]
+        refd = WD[g['day'].weekday()]; rd = {x for m in real for x in allr[m]} | {x for _, d in extra for x in d}; few = len(rd) < 7; wd = f'{WD[min(rd)]}s only' if len(rd) == 1 else 'runs ' + days_text(rd)
+        part = [m for m in g['deps'] if set(allr[m]) != rd]; one = lambda m: c.get('twice', {}).get(hm(m), hm(m)) + (f' ({days_text(allr[m])})' if m in part and len(part) <= 3 else '')
+        off = sorted(((m - 61) % P, m) for m in S)
+        def cell(o, m, first):
+            t = [x for x in range(lo, hi + 1) if (x - m) % P == 0] or [m]
+            txt = f'{hm(t[0])}, then every hour' if P == 60 else ' · '.join(hm(x) for x in t)
+            return f'<span class="sv">{o}</span><small class="real">{txt}</small>'
+        fit = (f'{len(real)} real coach{"es" if len(real) > 1 else ""} on a {refd}: {", ".join(one(m) for m in g["deps"])}' + (f'; {wd}' if few else '') + c.get('weekend', '')
+               + (f'; also {andlist(f"{andlist(hm(m) for m, d in extra if d == e)} on {days_text(e)}" for e in [list(y) for y in dict.fromkeys(tuple(d) for _, d in extra)])}' if extra else '') + f'. {g["run"]} min to {E(g["to"])}.'
+               + (f' {"Both" if len(slots) == 2 else "All " + str(len(slots))} slots {hm(lo)}–{hm(hi)} have a real coach.' if not empty and len(slots) > 1 else '' if not empty else
+                  f' {len(empty)} of the {len(slots)} slots {hm(lo)}–{hm(hi)} ha{"s" if len(empty) == 1 else "ve"} no real coach on a {refd}: {", ".join(hm(m) for m in empty)}.')
+               + "".join(f' The {x} slot is the real {x} of {y}.' for x, y in lent.items()))
+        if c.get('fit' + k): fit = c['fit' + k].format(run=g['run'], to=E(g['to']))
+        rows_ += (f'<tr><td><b>{E(g["fr"])}</b> <span class="arr">→ {E(g["to"])}</span><br><small>turn −1 min</small></td><td class="n sv">{P}</td><td class="n">{cell(*off[0], True)}</td>'
+                  f'<td>{" ".join(cell(*x, False) for x in off[1:]) or "–"}</td><td class="fit">{fit}</td></tr>')
+        st[k] = dict(slots=[hm(m) for m in slots], empty=[hm(m) for m in empty], off=[o for o, _ in off], miss=[c.get('twice', {}).get(hm(m), hm(m)) for m in miss[k] if hm(m) not in cover])
+    if c.get('miss_z'): st['Z']['miss'] = []
+    a, z = r['A'], r['Z']; assert (a['fr'], a['to']) == (z['to'], z['fr']), (c['cid'], a['fr'], a['to'], z['fr'], z['to'])
+    n1, n2 = len(a['deps']), len(z['deps']); tail_ = lambda s: s.split(',')[0]
+    nm = {'A': 'Brno', 'Z': c.get('away', tail_(z['fr']))}
+    ms = [f'{andlist(c.get("twice", {}).get(hm(m), hm(m)) for m in miss[k])} from {nm[k]}' for k in 'AZ' if miss[k]]
+    gl = [andlist(f'{hm(m)} ({days_text(d)})' for m, f, d in sorted(gone) if f == r[k]['fr']) + f' from {nm[k]}' for k in 'AZ' if any(f == r[k]['fr'] for _, f, _ in gone)]
+    slot_ = c['slot'] if c.get('slot') else ('Every Monday–Friday coach has a slot.' if c.get('days') else 'Every real coach has a slot.' if not ms and not gone else
+             f'Every real coach has a slot but {" and ".join(gl)}.' if not ms else 'No slot for the real ' + ' and '.join(ms) + '.')
+    assert c.get('slot') or not (ms and gone), c['cid']
+    da, dz = ({x for d in r[k]['week'].values() for x in d} for k in 'AZ')
+    days = '' if len(da) == len(dz) == 7 else f' {days_text(da, True)}{" only" if len(da) < 5 else ""}.' if da == dz else f' from {tail_(a["fr"])} {days_text(da, True)}{" only" if len(da) < 5 else ""}, from {tail_(z["fr"])} {days_text(dz, True)}.'
+    if c.get('days'): days = c['days']
+    per = f'{n1} real coach{"es" if n1 > 1 else ""} a day each way' if n1 == n2 else f'{n1} real coaches a day from Brno, {n2} back'
+    per = c.get('per', per)
+    c['slot_'], c['days_'] = slot_, days.strip()
+    note = (f'<p class="lnote"><b>{per[0].upper() + per[1:]}, 1 Simutrans line:</b> {c["lead"]} {slot_}{(" " + c["tail"]) if c.get("tail") else ""}</p>' + (f'<p class="lnote"><b>Run days:</b>{days}</p>' if days else ''))
+    num = lambda k, s: s + (f' <small>(numbered {c["num"][k][1]} from here)</small>' if c.get('num') and c['num'][k][0] == s else '')
+    seq = [(s, i == 0) for i, s in enumerate(a['stops'])] + [(s, i == 0) for i, s in enumerate(z['stops'][:-1])]; seq.pop(len(a['stops']) - 1)      # Brno … far end (timed as the start of the way back) … Brno
+    na = len(a['stops']) - 1; li = ''.join(f'<li>{"<b>" + E(s) + "</b>" if t else num("A" if i < na else "Z", E(s))}</li>' for i, (s, t) in enumerate(seq)); fmt = lambda d: d.strftime('%a ') + str(d.day) + d.strftime(' %b %Y')
+    daytxt = c['dtxt'] if c.get('dtxt') else fmt(a['day']) if a['day'] == z['day'] else f'{fmt(z["day"])}, from {tail_(a["fr"])} {fmt(a["day"])}'
+    mw = min(c['waits']['A'] + c['waits']['Z']); co = lambda n: f'{n} coach{"es" if n != 1 else ""}'
+    ndt = f'{co(need)}: {a["run"]} min out, {z["run"]} min back, at least {mw} min at each end'
+    def veh(b_, cls):
+        vt = ' · '.join(x for x in (b_['type'], length(b_['type']), b_['paint']) if x)      # type not read: the two others are empty
+        name, inpak, txt = pakof(b_['pak'])
+        pak = f'<span class="pak">{E(name)}</span>' if inpak else f'<span class="pak subst"><em>{E(txt.split(":")[0])}</em>{E(txt[len(txt.split(":")[0]):])}</span>'
+        if b_['chosen']: why = ('Chosen, not recorded: no record of this line\'s coaches, so a plain white one' if b_['plain'] and not b_.get('why') else b_['why'] if b_['plain'] else f'Chosen, not recorded: one more of a type recorded on {c["label"].split()[0]}')
+        elif c.get('rec', c['lic']) in ALLREC:
+            why = f'recorded {"on 811 " if c.get("rec") else ""}{b_["n"]} times' + (f', last in {b_["last"]}' if b_['last'] else '') + (f'; on 380 {ON380[b_["plate"]]} times since 1 Sep 2026' if c.get('rec') and b_['plate'] in ON380 else '')
+        elif b_['n'] is None: why = f'recorded on {c["label"].split()[0]} since 1 Sep 2026' + (f', last on {b_["last"]}' if b_['last'] else '')
+        else: why = f'recorded on {c["label"].split()[0]} {b_["n"]} time{"s" if b_["n"] != 1 else ""} since 1 Sep 2026'
+        return (f'<li class="v {cls}"><span class="num veh" data-v="{E(b_["id"])}"><b>{E(b_["plate"])}</b> · {E(b_["op"].split(" (")[0])}</span><span class="vt">{E(vt)}</span>{pak}'
+                f'<span class="addn"{"" if b_["chosen"] or cls == "spare" else " style=" + chr(34) + "color:var(--ok)" + chr(34)}>{E(why)}</span></li>')
+    spare = free.get(c.get('rec', c['lic']), []) if not c['lic'] == '721308' else []
+    body = (note + f'<div class="sched"><h4>Simutrans line {E(c["label"])} · {E(a["fr"])} – {E(a["to"])}</h4><div class="tw0"><table class="st2"><thead><tr><th>Entry</th><th class="n">Every</th><th class="n">Offset</th><th>Also at</th><th>Fit</th></tr></thead><tbody>{rows_}</tbody></table></div>'
+            + f'<p class="need">{E(ndt)}</p><div class="stops"><h5>Stops to build, in order ({len(seq)}) · timetable {'' if c.get('dtxt') else 'of '}{daytxt} · bold = timed</h5><ol>{li}</ol><p>Then {E(a["fr"])} again, stop 1.</p></div></div>'
+            + f'<p class="brsub">Coaches on {E(c["label"])}</p><ul class="vs">{"".join(veh(b_, "added" if b_["chosen"] else "seen") for b_ in BUSES[c["cid"]])}</ul>'
+            + (f'<details class="nn"><summary>{len(spare)} more recorded, not needed</summary><ul class="vs">{"".join(veh(dict(b_, chosen=False, id=b_["plate"]), "spare") for b_ in spare)}</ul></details>' if spare else ''))
+    route = '' if not c['route'] or c['route'] == f'{tail_(a["fr"])} – {tail_(a["to"])}' else ' · ' + c['route']
+    OUT[c['cid']] = dict(lic=c['lic'], cid=c['cid'], label=c['label'], title=f'{a["fr"]} – {a["to"]}', sub=f'{c["op"]} · {c.get("lictxt", "licence " + c["lic"])}{route}', need=need, body=body, every=P, op=c['op'].split(' (')[0],
+                         slots=st, deps={k: [hm(m) for m in r[k]['deps']] for k in 'AZ'}, week={k: {hm(m): d for m, d in r[k]['week'].items()} for k in 'AZ'}, run=[a['run'], z['run']], waits=c['waits'], days=c['days_'], slot_text=slot_, miss_extra=c.get('miss_z', ''),
+                         stops=[s for s, _ in seq], coaches=[dict({k: b_[k] for k in ('id', 'plate', 'type', 'op', 'paint', 'chosen')}, length=length(b_['type']), **dict(zip(('pak', 'inpak', 'paktext'), pakof(b_['pak'])))) for b_ in BUSES[c['cid']]], spare=[b_['plate'] for b_ in spare])
+    DEC.append(dict(lic=c['lic'], no=c['label'], decision='card here', cid=c['cid'], every=P, need=need, legs=f'{a["fr"]} / {a["to"]}', real={k: OUT[c['cid']]['deps'][k] for k in 'AZ'}, typed={'A': c['A'], 'Z': c['Z']}, no_slot={k: st[k]['miss'] for k in 'AZ'}, no_coach={k: st[k]['empty'] for k in 'AZ'}))
+
+# ---- never thinner than reality 12:00–20:00 (the three 308 lines together at Olomouc and Brno), and no two 308 coaches at one minute
+def typed_day(c, k, plus=0): return [m + plus for m in range(-1440, 2880) if any((m - mn(x)) % c['every'] == 0 for x in c[k]) and 0 <= m + plus < 1440]
+def real_day(c, k, plus=0): return [m + plus for m in c['r'][k]['deps']]
+def oloff(c):                                                    # minutes from the start of the way back to Olomouc, hlavní nádraží
+    if c['far'] == 'Olomouc': return 0
+    for d, t in czech_trips(c['lic'], LINE[c['lic']]):
+        x = mono(cz_of(t, LINE[c['lic']])); n = [nice(s) for s, _, _ in x]
+        if n[0].startswith(c['far']) and n[-1].startswith('Brno'): return x[n.index('Olomouc, hlavní nádraží')][2] - x[0][2]
+RJ = sorted(m % 240 for c in CARDS if c['lic'] in ('721309', '000032') for m in typed_day(c, 'A')); assert set(RJ) == {0, 60, 120, 180} and len(RJ) == 24     # 309 + 032 leave Brno every hour, once
+RJ = sorted(m % 240 for c in CARDS if c['lic'] in ('721309', '000032') for m in typed_day(c, 'Z')); assert set(RJ) == {0, 60, 120, 180} and len(RJ) == 24     # and Praha
+G308 = [c for c in CARDS if c['lic'] == '721308']; G802 = [c for c in CARDS if c['lic'] == '800802']; cnt = lambda xs: sum(1 for m in xs if 720 <= m < 1200)
+for grp, off in [([c], {c['cid']: 0}) for c in CARDS if c['lic'] not in ('721308', '800802')] + [(G308, {c['cid']: oloff(c) for c in G308}), (G802, {c['cid']: 0 for c in G802})]:
+    for k in 'AZ':
+        pl = lambda c: off[c['cid']] if k == 'Z' else 0
+        ty = [m for c in grp for m in typed_day(c, k, pl(c))]; re_ = [m for c in grp for m in real_day(c, k, pl(c))]
+        assert cnt(ty) >= cnt(re_), (grp[0]['cid'], k, 'thinner than reality', cnt(ty), cnt(re_))
+        if len(grp) > 1:
+            dbl = {m for m in ty if ty.count(m) > 1 and m in re_}; assert dbl <= {m for m in re_ if re_.count(m) > 1} and len(ty) - len(set(ty)) <= 3 * len(dbl), ('two coaches of one line at one minute', grp[0]['lic'], k)
+            lo, hi = min(re_), max(re_); sl = sorted(m for m in ty if lo <= m <= hi)
+            print(grp[0]['label'].split()[0], 'together', k, len(re_), 'real,', len(sl), 'slots; no slot at', [hm(m) for m in sorted(re_) if m not in sl], '; no coach at', [hm(m) for m in sl if m not in re_])
+for lic, why in LEFT.items(): DEC.append(dict(lic=lic, no=LINE[lic]['no'], decision='left out', why=why))
 json.dump(OUT, open(os.path.join(HERE, 'data', 'brno-bus_coaches.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 json.dump(DEC, open(os.path.join(HERE, 'data', 'brno-bus_coaches_decisions.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-for d in DEC: print(d['lic'], d['no'], d['decision'], d.get('why', ''), d.get('legs', ''), d.get('deps', ''), 'every', d.get('every', ''), 'need', d.get('need', ''), d.get('ends_differ', ''))
+for x in OUT.values():
+    print(x['label'], '| every', x['every'], x['slots']['A']['off'], x['slots']['Z']['off'], '| need', x['need'], '| run', x['run'], '| waits', x['waits'], '\n    real', x['deps'], '\n    no slot', x['slots']['A']['miss'], x['slots']['Z']['miss'], '| no coach', x['slots']['A']['empty'], 'of', len(x['slots']['A']['slots']), x['slots']['Z']['empty'], 'of', len(x['slots']['Z']['slots']),
+          '\n    ', x['days'], '|', [b_['plate'] + (' (chosen)' if b_['chosen'] else '') for b_ in x['coaches']], 'spare', x['spare'])
+print(len(OUT), 'cards,', sum(x['need'] for x in OUT.values()), 'coaches; slots in the coaches\' own hours with no real coach:', sum(len(x['slots'][k]['empty']) for x in OUT.values() for k in 'AZ'), 'of', sum(len(x['slots'][k]['slots']) for x in OUT.values() for k in 'AZ'))

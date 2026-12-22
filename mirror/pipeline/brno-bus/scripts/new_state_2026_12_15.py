@@ -155,7 +155,7 @@ for x in s['simutrans_lines']:
         x['text'] = ('Every 30 at both ends, but every other hour the trip runs on two stops past Prace, točna to Prace, Mohyla míru (Úzká 13:43, '
                      '15:43, 17:43; back 14:31, 16:31, 18:31), the only service of Prace, Aloise Slováka and Prace, Mohyla míru: those trips are line '
                      '48M. Here the other three trips of every two hours, every 120 with three slots each way. At 13:12 a bus of line 151 (Brno-venkov; the 12:45 from Brno, Jírova) '
-                     'runs on at Kobylnice, obecní úřad as 48 to Prace, točna (13:16) and back at 13:38 to Kobylnice (13:42), where it goes on as 151 to Brno, Jírova (one round, the same bus). Neither 48 trip is a slot of this line and Brno-venkov does not type them either: the two 48 trips and the 151 13:42 are typed on no page.')
+                     'runs on at Kobylnice, obecní úřad as 48 to Prace, točna (13:16) and back at 13:38 to Kobylnice (13:42), where it goes on as 151 to Brno, Jírova (one round, the same bus). The 13:12 from Kobylnice is the 12:43 slot of this line, the 13:38 from Prace leaves here at 13:34, and the 151 from Kobylnice at 13:42 is a slot of 151 on Brno-venkov.')
         out.append(x)
         out.append(dict(id='48M', records='48', card='line-48M', chip='branch', name='48 Úzká – Prace, Mohyla míru', rate=1, period=120,
                         entries=[['48', 'Úzká', 'Prace, Mohyla míru'], ['48', 'Prace, Mohyla míru', 'Úzká']],
@@ -199,7 +199,7 @@ out.append(dict(id='73+611', records='73', card='line-73', chip='through buses',
                      'Sokolnice 13:04 and 21:04 are this bus\'s real trips (ČSAD Ústí nad Orlicí) and 5:04 is a real trip of BORS Břeclav; from Areál '
                      'Slatina 14:06 is real, 6:06 is a real trip of BORS Břeclav, and 22:06 is approximate (the real trip leaves at 22:16). The 611 '
                      'after the 22:06 and 6:06 slots has no real trip (approximate). 1 bus: the round runs about 99 min (19 + 18 + 30 min with '
-                     'passengers, 2 min at Sokolnice, 30 min empty) of the 480. 611 is otherwise on Vyškovsko. The bus is one of the operator\'s seen on 611 in December.'))
+                     'passengers, 2 min at Sokolnice, 30 min empty) of the 480. 611 is otherwise on Vyškovsko, whose hourly line leaves Sokolnice at 14:26 too. The bus is one of the operator\'s seen on 611 in December.'))
 OV['73+611|73|Sokolnice, železniční stanice|Areál Slatina'] = dict(I=480, R=[304], first=784, last=784, why='13:04 (5:04, 21:04)')
 OV['73+611|73|Areál Slatina|Sokolnice, železniční stanice'] = dict(I=480, R=[366], first=846, last=846, why='14:06')
 out.append(dict(id='73+610', records='73', card='line-73-610', chip='through buses', name='73+610 Areál Slatina – Sokolnice – Lovčičky', rate=1, need=[1, 480], kind='oneway',
@@ -210,7 +210,7 @@ out.append(dict(id='73+610', records='73', card='line-73-610', chip='through bus
                      'stay on, BORS Břeclav: the data that shows it is of 28 Sep, the trips of 15 Dec are the same). One line every 480, back empty to '
                      'Areál Slatina. The bus waits 9 min at Sokolnice (in as 73 at 15:47, out as 610 at 15:56), so Sokolnice is timed like a '
                      'terminus, at its real minute. The slots repeat every 480: 15:21 and 15:56 are real; 23:21, 7:21 and their 23:56, 7:56 '
-                     'have no real trip (approximate). 610 is otherwise on Vyškovsko. The bus is one of the operator\'s seen on 610 in December.'))
+                     'have no real trip (approximate). 610 is otherwise on Vyškovsko; its bus at 15:56 is another real one, to Dambořice. The bus is one of the operator\'s seen on 610 in December.'))
 OV['73+610|73|Areál Slatina|Sokolnice, železniční stanice'] = dict(I=480, R=[441], first=921, last=921, why='15:21')
 OV['73+610|610|Sokolnice, železniční stanice|Lovčičky'] = dict(I=480, R=[476], first=956, last=956, why='15:56, after the bus has waited 9 min (73 in 15:47)')
 out.append(dict(id='75+78', records='75+78', take={'75': [9, 13]}, card='line-75-78', chip='through buses', name='75+78 Černovičky – Areál Slatina – Modřice, Olympia',
@@ -223,6 +223,14 @@ out.append(dict(id='75+78', records='75+78', take={'75': [9, 13]}, card='line-75
                      'every 480: 22:03, 22:16, 6:03 and 6:16 from Černovičky have no real trip (approximate). 2 buses, two of the 75 buses not '
                      'needed on line 75.'))
 OV['75+78|75|Černovičky|Areál Slatina'] = dict(I=480, R=[363, 376], first=843, last=856, why='14:03 and 14:16')
+# 22 Dec 2026: the only bus of Modřice, čistička and Dvůr v lese (a line's unique stops are modelled on a big-city sheet)
+out.append(dict(id='49D', records='49D', take={'47': [5]}, card='line-49D', chip='branch', name='49 Hlavní nádraží – Dvůr v lese', rate=2, need=[2, 480],
+                entries=[['49', 'Hlavní nádraží', 'Dvůr v lese', {'mod': 480, 'keep': [371, 401]}], ['49', 'Dvůr v lese', 'Hlavní nádraží', {'mod': 480, 'keep': [427, 457]}]],
+                text='Two rounds of 49 in the afternoon run to Dvůr v lese: Hlavní nádraží 14:11 and 14:41, back 15:07 and 15:37 (exact). They are the only bus of '
+                     'Modřice, čistička and Dvůr v lese. Its own Simutrans line, every 480. The 6:11 and 6:41 slots are real trips too (back 7:07 and 7:32); 22:11 and 22:41 are the pattern repeating. '
+                     'In the game a 49 to Modřice, Olympia (49M) leaves Hlavní nádraží in the same minutes; in reality only the Dvůr v lese bus runs then.'))
+OV['49D|49|Hlavní nádraží|Dvůr v lese'] = dict(I=480, R=[371, 401], first=851, last=881, why='14:11 and 14:41')
+OV['49D|49|Dvůr v lese|Hlavní nádraží'] = dict(I=480, R=[427, 457], first=907, last=937, why='15:07 and 15:37')
 out.append(dict(id='211', records='211', chip='regional line, DPMB', name='211 Bílovice nad Svitavou: Soběšická – železniční stanice', card='line-211', rate=1, need=[1, 60],
                 entries=[['211', 'Bílovice nad Svitavou, Soběšická', 'Bílovice nad Svitavou, žel. stanice', {'mod': 60, 'keep': [8]}],
                          ['211', 'Bílovice nad Svitavou, žel. stanice', 'Bílovice nad Svitavou, Soběšická', {'mod': 60, 'keep': [46]}]],
@@ -248,6 +256,7 @@ s['fleet']['designed'] = [dict(line='63', car='7528', rec='63', why=WHY), dict(l
                           dict(line='33B', car='2011', rec='33B', why=WHY33), dict(line='33B', car='2013', rec='33B', why=WHY33),
                           dict(line='73+611', car='7E10410', rec='73', why='seen on 611 in December (records of 1-18 Dec), the operator that runs the 14:06 of 73 (ČSAD Ústí nad Orlicí)'),
                           dict(line='73+610', car='1BX4072', rec='73', why='seen on 610 and 611 in December (records of 1-18 Dec), the operator that runs the 15:21 of 73 (BORS Břeclav)')]
+s['fleet']['designed'] += [dict(line='49D', car='7051', rec='49D', why="no bus of its own in the records: the second round to Dvůr v lese takes one more Iveco Urbanway 12M CNG of Slatina, as most of 49; free on 25 Sep")]
 s['pointers'] = {'302': 'Brno-venkov', '303': 'Brno-venkov'}
 s['fleet']['give_away'] = {'7539': 'on 302 in December (records of 1-18 Dec): goes with 302 to Brno-venkov',
                            '2676': 'on 303 in December (records of 1-18 Dec): goes with 303 to Brno-venkov'}

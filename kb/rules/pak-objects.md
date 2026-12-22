@@ -20,6 +20,11 @@ city and show me clearly which."
 - Neighbouring regions' own paints (owner via the fleet desk, 2 Nov 2026): `VZ-DUK-bus` (Ústecký kraj: DSÚK, Platil…), `VZ-IDOL-bus`
   (Liberecký: ČSAD Liberec, BusLine LK, ČSAD Česká Lípa…), `VZ-JIKORD-bus` (Jihočeský: ČSAD AUTOBUSY České Budějovice…), as
   `VZ-ODIS` / `VZ-IREDO`; `VZ-<agency>-<Type>-<livery>`. A plain white bus uses the existing white object (IREDO / DPPraha).
+- Jihomoravský kraj (pakset session, 22 Dec 2026): `VZ-IDSJMK-bus` (IDS JMK scheme `idsjmk` and the operators' own paints), `VZ-MHDZnojmo-bus`, `VZ-MHDVyskov-bus`; SOR CN 12 and
+  Crossway LE City 12M in the IDS JMK scheme stay in `VZ-Brno-bus`. Coaches sit in the pak of their operator's kraj (`VZ-IDSOK` Olomoucký, `VZ-IDZK` Zlínský, `VZ-RegioJet`).
+  Plain white: IREDO `bilapk` before IREDO `bila` (that one carries the kraj sticker). Per-kraj pages read `kraj/data/pak_<KRAJ>.json` ("type|paint" → object, or
+  [object to come, nearest until then]) first. All of it is installed (22 Dec 2026), the coaches too; the pages check the game's own pak files and write "drawn, not installed yet"
+  by themselves where one is missing. Stations of the kraj: `VZ-StationsBrno-rail` / `-road` / `-tram`, `VZ-StationsJMK-rail` / `-road`.
 - ODIS: regional buses `VZ-ODIS-bus` (livery by real paint: 3ČSAD → `3csadbilozelena`, white → `bilazelenykruh`, Transdev
   `transdev`, Z-Group `bila`…); town lines `VZ-MHD<Town>` for the town's own paint (a town-line bus in PID paint uses the PID object; fleet desk, 2 Nov 2026) (Havířov, Karviná, Orlová, Krnov, Nový Jičín, Třinec…).
 - Trolleybuses `VZ-<City>-trolleybus` (waytype road, electric engine — wire is information only). Battery/diesel-generator variants

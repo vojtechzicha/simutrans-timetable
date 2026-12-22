@@ -1,24 +1,94 @@
-======== brnensko 11 legs read at a midpoint
+======== brnensko 44 legs read at a midpoint
+[SLOT-BRANCH] 401 Javůrek: Nemocnice Bohunice -> Javůrek (core_to Domašov)
+      afternoon trips {'branch': 2, 'path': 3}; window slots [('14:12', 'branch', 'Velká Bíteš, náměstí'), ('17:12', 'path', 'Domašov'), ('18:12', 'path', 'Domašov')]
+      ends off the path: {'branch: Velká Bíteš, PBS': 1, 'branch: Velká Bíteš, náměstí': 1}
+[ok] 423: Javůrek -> Mohelno (knot Rosice, Kamínky)
+      afternoon trips {'path': 4}; window slots [('13:05', 'empty', ''), ('14:35', 'path', 'Rosice, Kamínky'), ('16:05', 'empty', ''), ('17:35', 'empty', ''), ('19:05', 'empty', '')]
+[ok] 423 Tetčice: Javůrek -> železniční stanice (knot Domašov)
+      afternoon trips {'path': 3}; window slots [('12:11', 'empty', ''), ('13:41', 'empty', ''), ('15:11', 'path', 'Domašov'), ('16:41', 'empty', ''), ('18:11', 'empty', ''), ('19:41', 'empty', '')]
+[ok] 423 Tetčice: železniční stanice -> Javůrek (core_to Rosice, Kamínky)
+      afternoon trips {'path': 3}; window slots [('12:44', 'empty', ''), ('14:14', 'path', 'Rosice, Kamínky'), ('15:44', 'empty', ''), ('17:14', 'path', 'Rosice, Kamínky'), ('18:44', 'empty', '')]
+[ok] 420 Zálesná Zhoř: železniční stanice -> Zálesná Zhoř (core_to Stanoviště, rozcestí 1.0)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:49', 'empty', ''), ('14:19', 'path', 'Stanoviště, rozcestí 1.0'), ('15:49', 'empty', ''), ('17:19', 'term', 'Zálesná Zhoř'), ('18:49', 'empty', '')]
+[ok] 420 Zálesná Zhoř: Zálesná Zhoř -> železniční stanice (knot Stanoviště, rozcestí 1.0)
+      afternoon trips {'path': 1}; window slots [('12:05', 'empty', ''), ('13:35', 'empty', ''), ('15:05', 'empty', ''), ('16:35', 'empty', ''), ('18:05', 'term', 'Zálesná Zhoř'), ('19:35', 'empty', '')]
 [ok] 430: železniční stanice -> náměstí (core_to Oslavany, autobusová stanice)
       afternoon trips {'term': 4, 'path': 1}; window slots [('13:19', 'term', 'Ivančice, náměstí'), ('14:19', 'term', 'Ivančice, náměstí'), ('15:19', 'term', 'Ivančice, náměstí'), ('16:19', 'path', 'Oslavany, autobusová stanice'), ('17:19', 'term', 'Ivančice, náměstí')]
+[ok] 411 Velká Bíteš: PBS -> obecní úřad (knot Velká Bíteš, náměstí)
+      afternoon trips {}; window slots [('12:46', 'path', 'Velká Bíteš, škola')]
+[ok] 411 Velká Bíteš: obecní úřad -> PBS (core_to Velká Bíteš, náměstí)
+      afternoon trips {'term': 1}; window slots [('13:15', 'term', 'Velká Bíteš, PBS')]
+[ok] 411 Velká Bíteš: PBS -> Pod cihelnou (core_to Svatoslav, obecní úřad)
+      afternoon trips {'path': 1}; window slots [('14:11', 'path', 'Svatoslav, obecní úřad')]
+[ok] 411 Velká Bíteš: Pod cihelnou -> PBS (core_to Velká Bíteš, náměstí)
+      afternoon trips {'path': 1}; window slots [('17:51', 'path', 'Velká Bíteš, náměstí')]
+[ok] 163: železniční stanice -> náměstí (core_to Křižínkov)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('13:08', 'term', 'Velká Bíteš, náměstí'), ('14:08', 'term', 'Velká Bíteš, náměstí'), ('15:08', 'term', 'Velká Bíteš, náměstí'), ('16:08', 'term', 'Velká Bíteš, náměstí'), ('17:08', 'path', 'Křižínkov'), ('18:08', 'term', 'Velká Bíteš, náměstí')]
+[ok] 163: náměstí -> železniční stanice (core_to Níhov)
+      afternoon trips {'term': 3}; window slots [('13:30', 'empty', ''), ('14:30', 'empty', ''), ('15:30', 'term', 'Tišnov, železniční stanice'), ('16:30', 'term', 'Tišnov, železniční stanice'), ('17:30', 'empty', ''), ('18:30', 'empty', '')]
+[ok] 153: náměstí -> železniční stanice (core_to Zastávka, železniční stanice)
+      afternoon trips {'term': 4, 'path': 2}; window slots [('12:00', 'term', 'Tišnov, železniční stanice'), ('13:00', 'term', 'Tišnov, železniční stanice'), ('14:00', 'term', 'Tišnov, železniční stanice'), ('15:00', 'term', 'Tišnov, železniční stanice'), ('16:00', 'term', 'Tišnov, železniční stanice'), ('17:00', 'path', 'Zastávka, železniční stanice'), ('18:00', 'path', 'Říčany'), ('19:00', 'path', 'Zastávka, železniční stanice')]
+[ok] 153: železniční stanice -> náměstí (core_to Říčany)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('12:06', 'empty', ''), ('13:06', 'empty', ''), ('14:06', 'term', 'Ivančice, náměstí'), ('15:06', 'empty', ''), ('16:06', 'path', 'Zastávka, železniční stanice'), ('17:06', 'empty', ''), ('18:06', 'empty', ''), ('19:06', 'empty', '')]
 [ok] 154: železniční stanice -> náměstí (knot Dolní Kounice, Masarykovo náměstí)
       afternoon trips {'term': 2, 'path': 1}; window slots [('13:22', 'term', 'Židlochovice, železniční stanice'), ('14:22', 'term', 'Židlochovice, železniční stanice'), ('15:22', 'path', 'Dolní Kounice, Masarykovo náměstí')]
 [beyond] 512: Kupařovice -> železniční stanice (knot Dolní Kounice, Masarykovo náměstí)
       afternoon trips {'term': 3, 'beyond': 1, 'path': 2}; window slots [('12:45', 'term', 'Kupařovice'), ('13:45', 'term', 'Kupařovice'), ('14:45', 'beyond', 'Malešovice, obecní úřad'), ('15:45', 'path', 'Dolní Kounice, Masarykovo náměstí'), ('16:45', 'term', 'Kupařovice'), ('17:45', 'term', 'Kupařovice'), ('18:45', 'path', 'Trboušany')]
       ends off the path: {'beyond: Malešovice, obecní úřad': 1}
+[ok] 105: ÚAN Zvonařka -> železniční stanice (core_to Mikulov, u parku)
+      afternoon trips {'term': 7}; window slots [('14:35', 'term', 'Mikulov, železniční stanice'), ('15:35', 'term', 'Mikulov, železniční stanice'), ('16:35', 'term', 'Mikulov, železniční stanice'), ('17:35', 'term', 'Mikulov, železniční stanice'), ('18:35', 'term', 'Mikulov, železniční stanice')]
 [ok] 509 Modřice: CTP DHL -> váha (core_to Brno, Chrlice, smyčka)
       afternoon trips {'term': 5, 'path': 2}; window slots [('13:40', 'term', 'Rajhradice, váha'), ('14:10', 'term', 'Rajhradice, váha'), ('14:40', 'term', 'Rajhradice, váha'), ('15:10', 'term', 'Rajhradice, váha'), ('15:40', 'term', 'Rajhradice, váha'), ('16:10', 'path', 'Brno, Chrlice, smyčka')]
 [ok] 509 Modřice: váha -> CTP DHL (knot Brno, Chrlice, smyčka)
       afternoon trips {'path': 3, 'term': 5}; window slots [('13:45', 'path', 'Brno, Chrlice, smyčka'), ('14:15', 'term', 'Rajhradice, váha'), ('14:45', 'term', 'Rajhradice, váha'), ('15:15', 'term', 'Rajhradice, váha'), ('15:45', 'empty', ''), ('16:15', 'term', 'Rajhradice, váha')]
+[ok] 511 Popovice: železniční stanice -> Popovice (core_to Syrovice)
+      afternoon trips {'path': 1}; window slots [('12:56', 'path', 'Syrovice'), ('14:11', 'path', 'Syrovice')]
+[SLOT-BRANCH] 511 Popovice: Popovice -> železniční stanice (core_to Rajhrad, městský úřad)
+      afternoon trips {'branch': 1, 'term': 1}; window slots [('13:22', 'branch', 'Rajhrad, hospic'), ('14:37', 'term', 'Rajhrad, železniční stanice')]
+      ends off the path: {'branch: Rajhrad, hospic': 1}
+[ok] 511 Rajhrad: železniční stanice -> železniční stanice (core_to Modřice, smyčka)
+      afternoon trips {'path': 1}; window slots [('15:12', 'path', 'Modřice, smyčka')]
+[ok] 151: Jírova -> železniční stanice (core_to Sokolnice, železniční stanice)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('12:15', 'term', 'Židlochovice, železniční stanice'), ('13:15', 'empty', ''), ('14:15', 'term', 'Židlochovice, železniční stanice'), ('15:15', 'path', 'Měnín, obchodní středisko'), ('16:15', 'empty', ''), ('17:15', 'path', 'Měnín, obchodní středisko'), ('18:15', 'path', 'Sokolnice, železniční stanice')]
+[ok] 151: železniční stanice -> Jírova (core_to Měnín, obchodní středisko)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('12:56', 'empty', ''), ('13:56', 'term', 'Brno, Jírova'), ('14:56', 'term', 'Brno, Jírova'), ('15:56', 'empty', ''), ('16:56', 'term', 'Brno, Jírova'), ('17:56', 'empty', ''), ('18:56', 'empty', '')]
 [ok] 151 + 612: železniční stanice -> náves (knot Újezd u Brna, škola)
       afternoon trips {'term': 2, 'path': 1}; window slots [('13:04', 'term', 'Sokolnice, železniční stanice'), ('14:04', 'path', 'Újezd u Brna, škola'), ('15:34', 'term', 'Sokolnice, železniční stanice')]
+[ok] 304: NC Královo Pole -> Podlesí (core_to Kuřim, TOS)
+      afternoon trips {'term': 10}; window slots [('13:38', 'term', 'Kuřim, Podlesí'), ('14:08', 'term', 'Kuřim, Podlesí'), ('14:38', 'term', 'Kuřim, Podlesí'), ('15:08', 'term', 'Kuřim, Podlesí'), ('15:38', 'term', 'Kuřim, Podlesí'), ('16:08', 'term', 'Kuřim, Podlesí'), ('16:38', 'term', 'Kuřim, Podlesí'), ('17:08', 'term', 'Kuřim, Podlesí'), ('17:38', 'term', 'Kuřim, Podlesí'), ('18:08', 'path', 'Kuřim, TOS')]
+[ok] 304: Podlesí -> NC Královo Pole (core_to Brno, Královo Pole, nádraží)
+      afternoon trips {'term': 7, 'path': 2}; window slots [('14:06', 'path', 'Brno, Královo Pole, nádraží'), ('14:36', 'term', 'Brno, NC Královo Pole'), ('15:06', 'term', 'Brno, NC Královo Pole'), ('15:36', 'term', 'Brno, NC Královo Pole'), ('16:06', 'term', 'Brno, NC Královo Pole'), ('16:36', 'term', 'Brno, NC Královo Pole'), ('17:06', 'term', 'Brno, NC Královo Pole'), ('17:36', 'path', 'Brno, Královo Pole, nádraží'), ('18:06', 'term', 'Brno, NC Královo Pole')]
+[SLOT-BRANCH] 311: železniční stanice -> Prefa (core_to Kuřim, železniční stanice)
+      afternoon trips {'term': 2, 'path': 3, 'branch': 1}; window slots [('12:09', 'path', 'Kuřim, železniční stanice'), ('13:09', 'term', 'Kuřim, Prefa'), ('14:09', 'term', 'Kuřim, Prefa'), ('15:09', 'path', 'Kuřim, železniční stanice'), ('16:09', 'path', 'Kuřim, železniční stanice'), ('17:09', 'branch', 'Kuřim, TE'), ('18:09', 'empty', ''), ('19:09', 'path', 'Kuřim, železniční stanice')]
+      ends off the path: {'branch: Kuřim, TE': 1}
+[SLOT-BRANCH] 311: Prefa -> železniční stanice (knot Kuřim, železniční stanice)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('12:13', 'path', 'Kuřim, železniční stanice'), ('13:13', 'path', 'Kuřim, železniční stanice'), ('14:13', 'term', 'Kuřim, Prefa'), ('15:13', 'path', 'Kuřim, železniční stanice'), ('16:13', 'path', 'Kuřim, železniční stanice'), ('17:13', 'path', 'Kuřim, železniční stanice'), ('18:13', 'branch', 'Kuřim, TE'), ('19:13', 'path', 'Kuřim, železniční stanice')]
+[ok] 312: železniční stanice -> TE (core_to Kuřim, železniční stanice)
+      afternoon trips {'path': 5, 'term': 1}; window slots [('14:36', 'path', 'Kuřim, železniční stanice'), ('15:36', 'path', 'Kuřim, železniční stanice'), ('16:36', 'term', 'Kuřim, TE'), ('17:36', 'path', 'Kuřim, železniční stanice'), ('18:36', 'path', 'Kuřim, TOS')]
+[BRANCH] 312: TE -> železniční stanice (knot Kuřim, železniční stanice)
+      afternoon trips {'branch': 1, 'term': 1, 'path': 3}; window slots [('14:14', 'term', 'Kuřim, TE'), ('15:14', 'path', 'Kuřim, železniční stanice'), ('16:14', 'path', 'Kuřim, železniční stanice'), ('17:14', 'path', 'Kuřim, železniční stanice'), ('18:14', 'term', 'Kuřim, TE')]
+      ends off the path: {'branch: Kuřim, škola Jungmannova': 1}
+[ok] 312 Lažánky: železniční stanice -> Braníškov (core_to Lažánky)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('14:53', 'term', 'Braníškov'), ('15:53', 'path', 'Lažánky'), ('16:53', 'path', 'Lažánky'), ('17:53', 'path', 'Lažánky')]
+[ok] 312 Lažánky: Braníškov -> železniční stanice (knot Lažánky)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('14:29', 'term', 'Braníškov'), ('15:29', 'empty', ''), ('16:29', 'path', 'Lažánky'), ('17:29', 'path', 'Lažánky')]
 [ok] 321 + 320: chaloupky -> obecní úřad (core_to Čebín, železniční stanice)
-      afternoon trips {'term': 2}; window slots [('16:37', 'term', 'Sentice, obecní úřad')]
-[ok] 321 + 320: obecní úřad -> Lipůvka (knot Čebín, železniční stanice)
-      afternoon trips {'path': 1, 'term': 2}; window slots [('17:24', 'term', 'Sentice, obecní úřad')]
-[ok] 321 + 320: chaloupky -> obecní úřad (core_to Čebín, železniční stanice)
-      afternoon trips {'term': 3}; window slots [('15:37', 'term', 'Sentice, obecní úřad')]
-[ok] 321 + 320: obecní úřad -> Nuzířov (knot Čebín, železniční stanice)
-      afternoon trips {'term': 2}; window slots [('16:24', 'term', 'Sentice, obecní úřad')]
+      afternoon trips {'term': 5}; window slots [('13:37', 'term', 'Sentice, obecní úřad'), ('14:37', 'term', 'Sentice, obecní úřad'), ('15:37', 'term', 'Sentice, obecní úřad'), ('16:37', 'term', 'Sentice, obecní úřad'), ('17:37', 'term', 'Sentice, obecní úřad'), ('18:37', 'path', 'Čebín, železniční stanice')]
+[ok] 321 + 320: obecní úřad -> Lipůvka (core_to Malhostovice, Nuzířov)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('13:24', 'term', 'Lipůvka'), ('14:24', 'path', 'Malhostovice, Nuzířov'), ('15:24', 'term', 'Lipůvka'), ('16:24', 'path', 'Malhostovice, Nuzířov'), ('17:24', 'term', 'Lipůvka'), ('18:24', 'path', 'Malhostovice, Nuzířov')]
+[ok] 321 + 320: Lipůvka -> železniční stanice (knot Malhostovice, Nuzířov)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('13:06', 'path', 'Malhostovice, Nuzířov'), ('14:06', 'term', 'Lipůvka'), ('15:06', 'path', 'Malhostovice, Nuzířov'), ('16:06', 'term', 'Lipůvka'), ('17:06', 'path', 'Malhostovice, Nuzířov'), ('18:06', 'term', 'Lipůvka')]
+[ok] 332: železniční stanice -> hostinec (core_to Hluboké Dvory)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('12:06', 'empty', ''), ('13:36', 'path', 'Hluboké Dvory'), ('15:06', 'empty', ''), ('16:36', 'path', 'Hluboké Dvory'), ('18:06', 'term', 'Rašov, hostinec'), ('19:36', 'empty', '')]
+[ok] 335: železniční stanice -> autobusová stanice (core_to Drahonín)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('12:36', 'empty', ''), ('13:36', 'empty', ''), ('14:36', 'term', 'Dolní Rožínka, autobusová stanice'), ('15:36', 'path', 'Drahonín'), ('16:36', 'term', 'Dolní Rožínka, autobusová stanice'), ('17:36', 'path', 'Drahonín'), ('18:36', 'term', 'Dolní Rožínka, autobusová stanice')]
+[ok] 336: železniční stanice -> Strážek (core_to Dolní Loučky, škola)
+      afternoon trips {'term': 3}; window slots [('13:08', 'term', 'Strážek'), ('14:38', 'term', 'Strážek'), ('16:08', 'empty', ''), ('17:38', 'empty', ''), ('19:08', 'empty', '')]
+[ok] 350: železniční stanice -> Milešín (core_to Borovník)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('13:05', 'term', 'Milešín'), ('14:35', 'empty', ''), ('16:05', 'empty', ''), ('17:35', 'empty', ''), ('19:05', 'empty', '')]
+[ok] 701 Pozořice: Úzká -> škola (core_to Pozořice, náměstí)
+      afternoon trips {'path': 5}; window slots [('14:06', 'empty', ''), ('15:06', 'empty', ''), ('16:06', 'path', 'Pozořice, náměstí'), ('17:06', 'path', 'Pozořice, náměstí'), ('18:06', 'empty', '')]
+[ok] 701 Pozořice: škola -> Úzká (knot Pozořice, náměstí)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:03', 'empty', ''), ('15:03', 'empty', ''), ('16:03', 'empty', ''), ('17:03', 'empty', ''), ('18:03', 'empty', '')]
 [ok] 702: točna -> Úzká (knot Pozořice, náměstí)
       afternoon trips {'path': 2, 'term': 12}; window slots [('14:44', 'empty', ''), ('14:59', 'term', 'Viničné Šumice, točna'), ('15:14', 'term', 'Viničné Šumice, točna'), ('15:29', 'term', 'Viničné Šumice, točna'), ('15:44', 'term', 'Viničné Šumice, točna'), ('15:59', 'path', 'Pozořice, náměstí'), ('16:14', 'term', 'Viničné Šumice, točna'), ('16:29', 'term', 'Viničné Šumice, točna')]

@@ -308,15 +308,22 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - *The limit:* an every-480 Simutrans line has two rows, four at most; a through join (below) six. The owner, 22 Dec 2026 (passed on by the
     Moravskoslezský session): "during the Mladá Boleslav and PID, we found some new mistakes with many rowed 480 services". Also too complicated:
     a public line cut into one-bus strings (257, 257 B … G). Lines the owner has already built stay as they are (`in-game.md`).
-  - *Instead:* plain lines there and back, **two rows, one pair of ends, one line number**. First choice: the interval the real trips keep
-    (30, 60, 90, 120, 180, 240). Second: every 480 with the real departures as Offset + Also at (up to 8 a row; 2 rows with 14 values were built
-    without complaint). Third, where the ends do not balance or the minutes wander: the interval nearest the real number of trips, at the
-    minute most of them keep, as 664 and 70.
+  - *Instead:* plain lines there and back, **two rows, one pair of ends**. Compare two forms and take the plainer one: an **interval** (30, 60, 90, 120, 180, 240) that gives
+    at least the real number of departures, minutes bent to the ones most trips keep, as the owner's four cards all became; or **every 480 with the real departures**
+    (Offset + Also at, up to 8 a row; 2 rows with 14 values were built without complaint). The interval wins with 4 or more trips each way unless it needs more buses;
+    exact for 3 trips or fewer and for shift, factory, school and only-service trips. Short variants on a longer line's road count as its departures.
   - *Never thinner than reality, real ends* (owner, 19 Dec 2026): as many typed departures each way 12:00–20:00 as real ones, or more; every
     village and factory that had a bus keeps one. Shift, school and only-service trips stay exact, every 480, on a two-row line of their own.
   - *Through joins stay* (the bus is linked in the vehicle blocks and passengers stay on), as plain as they can be. None of the four split one.
-  - More buses are fine; the card says how many it had. Its note says in one sentence what was simplified; the real trips with no slot and
-    the slots with no real bus go under To check. Write "simplified", and "on the owner's word" only where the owner said it for that line.
+  - *A switching pair stays one line* where it saves buses (18 Dec 2026, below) and fits in two to four rows: Vyškov 741 out, 742 back is one line of
+    two rows, not two lines that each drive back empty. What goes is the long circuit, not the pair.
+  - A few more buses are fine (the owner took 5 for 3 and 3 for 2); more than twice as many means a better set of lines exists. The note says in one sentence what is simplified, without
+    the old design (`audit/history.py` cuts "before 22 Dec …"); the real trips with no slot and the slots with no real bus go under To check. Write "simplified", and "on the owner's word" only where the owner said it for that line.
+  - *Checks:* `pipeline/audit/simplify_check.py <sheet> --before <folder>` (rows, number changes, lost trips, buses before and after), `thin_both.py <sheet>` (lines that type
+    fewer departures than reality both ways: an every-480 row holds 8, so 9 to 26 real trips need an interval), `kraj_check.py <sheets>` (a bus twice, a line short of buses,
+    a trip on two sheets), `village_check.py <all sheets of the kraj>` (villages with a quarter fewer buses than really, across the sheets: 810 had passed every line check because its
+    gap had a "reason", while Bantice kept 5 of 11 buses). Scripts miss roads: a reviewer reads every changed line's stops against the real trips (22 Dec: villages left with a bus one way only, a branch
+    leaving in the same minute as the main line all day). Briefs: `pipeline/audit/SIMPLIFY_BRIEF.md`, `THIN_BRIEF.md`, `SIMPLIFY_REVIEW.md`.
   - A two- to four-row every-480 line of real trips is not too complicated ("apart means typed apart" asks for it): leave it.
 - **IDS JMK specifics (Jihomoravský kraj, 18 Dec 2026):**
   - *Through joins:* the IDS JMK GTFS (`kordis-jmk.cz/gtfs/gtfs.zip`; the 28 Sep feed is the one with trips) sets `block_id` on about
@@ -326,11 +333,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - *A run-on whose trip is a slot of a periodic line stays apart* (406 → 432, 151 → 610, 530 → 174): the receiving sheet types the
     trip in its line's interval and both cards name the run-on. The trip before it is still typed, on a short line of its own (every 480, the
     bus back empty): owner, 19 Dec 2026, "apart means typed apart" (406 12:19, 153 Čebín, 512 15:45, 505 19:14, 174 19:45).
-  - *Interval:* where the real trips keep an interval the line uses it, and every slot of 12:00–20:00 (or of the line's own span) is a
-    real trip; `every 480` only for irregular lines. A core interval line plus every-480 extras, not one line per bus unless that saves
-    buses. A turn is at least 2 min unless a loop pass point or the block evidence shows the real one (the first JMK publish had
-    ~40 lines on same-minute turns; with the rule they took 37 more buses). A join is *through* only where the block links the trips
-    it types: 731 + 732's links were all morning trips, so in the afternoon it is a switching join (a tie, so apart).
+  - *Interval:* "Simplified cards" above holds since 22 Dec 2026 (it replaced "every slot of 12:00–20:00 is a real trip"). A turn is at least 2 min unless a loop pass
+    point or the block evidence shows the real one. A join is *through* only where the block links the trips it types: 731 + 732's links were all morning trips.
   - *Records:* seznam-autobusu reads IDS JMK lines at `/vypravenost/ids-jmk` (POST since/to/route; the route is the licence's last
     three digits), 50 rows a page. DPMB buses are fleet numbers, not plates: `roster.py` spaces only plates of 7+ characters.
     An operator with no records page (ČAD Blansko) gets its in-service list from `/dopravce/<slug>/spz/autobusy` (class `zar`).
@@ -338,6 +342,11 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
     line); a licence holder with no bus of its own in the register (SDS Opava on 732) first takes free buses recorded on its other
     lines, then made-up ones of the types seen there. A cross-border regional line (910 via Skalica, licence 001910) is not a coach:
     read its records.
-  - *Coaches held back:* where no real coach type is known, the page lists its coaches under "Coaches: to come" instead of typing
-    them with made-up buses (Brno buses, Brno-venkov, Znojemsko); they come once the operators' coaches are known.
+  - *Coaches* (on the pages since 22 Dec 2026; they had been held back because "no coach is in the records"): the records are on the ČR page, `/vypravenost/cr/vypis?linka=<licence>`,
+    not on the IDS JMK one. Plain lines as for buses. A coach with no record for a year or more seems not to run: left out, with that reason (721345, 721390).
+    Look for the other half: `Navaznosti.txt` in the JDF export joins trips of two licences where passengers stay on (380 Brno – Hulín is 811 to Zlín and Vsetín: one line, one card).
+    Run days: the code `+` is Sundays and holidays. A plate can move to another coach (BOBOSPED's 0BUS5): check the date of the last record against the coach's own page.
+  - *Second licences:* one line number can have licences of several operators. Every licence with a trip on the data day must be read by the page that has the card, or end before that day (729511 and 729514 did).
+  - *How far back to read:* from the first day of the timetable, not the last weeks. Reading 1 Sep – 22 Dec instead of 1–18 Dec gave a recorded bus to 53 more places and cut the made-up
+    ("extra") buses from 65 to 9; whole town fleets (MHD Znojmo, Břeclav) appeared.
   - *Approximate:* `kraj/new_spec.py` lists every typed slot of 12:00–20:00 with no real bus within 3 min on the page.

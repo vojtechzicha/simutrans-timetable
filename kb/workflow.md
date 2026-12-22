@@ -56,6 +56,7 @@ Known refresh triggers:
   The Mac must be on power with the lid open; launchd starts it at 04:55 or on the next wake.
 - **Open: where RegioJet's R9 waits in Brno** (from 13 Dec 2026; the sheet uses Brno odstavné nádraží until it is known). When the
   owner finds out, change both R9 cards that end in Brno (`jr27_ld_brno.py`).
+- **1 Jan 2027** the timetable of coach 330 Praha – Ivančice (721330, Brno-venkov) ends: read the new one. **Trains S4 and S9** (Jihomoravský) have no 2027 formation on vagonweb yet (2026's typed).
 - Ostrava bus 582 / TFJ 731 diversions to 30 Nov; Novojičínsko diversions to 12 Dec.
 - New pak objects installed (stand-ins `≈` can become exact): re-run the fleet/render steps.
 

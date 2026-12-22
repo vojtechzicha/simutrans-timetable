@@ -149,18 +149,18 @@ Published 18 Dec 2026 as per-kraj pages (Mladá Boleslav new, its buses from the
 | Velkomeziříčsko · Bystřicko | 30 | 0 | 0 | 0 | – | new |
 
 ### Jihomoravský: 7 sheets
-Published 19 Dec 2026; the four old Brno sheets left the site (catalog `retired`, `supersededBy`), the 11 built tram marks moved over. Republished the same day after a second kraj-wide check: 569 of the
-664 regional buses are recorded ones (531 of 626 at first).
+Published 19 Dec 2026; the four old Brno sheets left the site (catalog `retired`, `supersededBy`), the 11 built tram marks moved over. Reviewed 22 Dec 2026: simplified cards, every line at
+its real frequency, coaches added, real vehicles (622 of the 666 regional buses are recorded on their line). None of it is built yet: the save of 22 Dec has only older lines (600…, no timetable, 15 buses on eleven of them), listed on each page under "In the game".
 
 | Sheet | Cards | Simutrans lines | Vehicles | Built | State |
 |---|---:|---:|---:|---|---|
 | Brno: trams, trolleybuses | 24 | 24 | 150 trams, 79 trolleybuses + 1 bus | 11 (nothing to type) | published |
-| Brno: buses | 46 | 44 | 170 buses (coaches to come) | 0 | published |
-| Blanensko · Boskovicko | 45 | 105 | 136 buses; 5 train cards | – | published |
-| Brno-venkov | 69 | 99 | 159 buses (coaches to come); 15 train cards | 0 | published |
-| Břeclavsko · Hodonínsko | 67 | 92 | 179 buses; 11 train cards | 0 | published |
-| Vyškovsko | 35 | 50 | 82 buses; 2 train cards | – | published |
-| Znojemsko | 38 | 72 | 108 buses (coaches to come); 2 train cards | – | published |
+| Brno: buses | 63 | 61 | 172 buses, 43 coaches | 0 | reviewed |
+| Blanensko · Boskovicko | 46 | 89 | 127 buses; 5 train cards | – | reviewed |
+| Brno-venkov | 70 | 100 | 170 buses, 3 coaches; 15 train cards | 0 | reviewed |
+| Břeclavsko · Hodonínsko | 69 | 97 | 164 buses; 11 train cards | 0 | reviewed |
+| Vyškovsko | 35 | 60 | 86 buses; 2 train cards | – | reviewed |
+| Znojemsko | 39 | 72 | 114 buses, 2 coaches; 2 train cards | – | reviewed |
 
 ### Olomoucký: 6 sheets
 

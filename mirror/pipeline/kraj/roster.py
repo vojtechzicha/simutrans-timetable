@@ -29,6 +29,9 @@ LEN = [('14,5M', 14.5), ('BN 8,5', 8.5), ('Travego 17', 13.9), ('Tourismo 17', 1
        ('NB 12', 12.0), ('BN 12', 12.0), ('EBN 10,5', 10.5), ('Urbanway 12M', 12.0), ('First FC', 8.0), ('Feniksbus', 7.7), ('CN 12,3', 12.3), ('CN 12', 12.0), ('LE LINE 12M', 12.0), ('LE LINE 13M', 13.0), ('Crossway LE 12M', 12.0), ('Crossway LE 13M', 13.0),
        ('Crossway 12M', 12.0), ('Crossway 12,8M', 12.8), ('Crossway 13M', 13.0), ('Crossway 10,8M', 10.8), ('Intercity LE 12', 12.0), ('Intercity 13', 13.0),
        ('12,8M', 12.8), ('13M', 13.0), ('12M', 12.0), ('10,8M', 10.8), ('10,5', 10.5), ('NOVO Citi', 8.0), ('Daily', 7.5), ('First FCLEI', 8.0), ('Master', 6.2), ('18M', 18.0)]
+# <register dir>/bus_len.json [[part of the type name, metres]]: lengths of types this list does not know (Jihomoravský kraj, 22 Dec 2026: Conecto, S 515 ...); a type with no length
+# is never a designed bus. A register without the file is read as before.
+if os.path.exists(os.path.join(R, 'bus_len.json')): LEN = [tuple(x) for x in json.load(open(os.path.join(R, 'bus_len.json'), encoding='utf-8'))] + LEN
 for v in list(F.values()) + list(ALL.values()): v['len'] = next((x for k, x in LEN if k in v['type']), None)
 REC = {}
 for l in open(os.path.join(R, 'records_cr.txt'), encoding='utf-8'):
@@ -136,7 +139,7 @@ for s in sorted(sims, key=lambda s: (-s['busy'], -s['minutes'])):
         elif s['busy'] >= 1: pool.sort(key=lambda v: (g[v['garage']], -v['len'], v['num']))
         else: pool.sort(key=lambda v: (v['len'], g[v['garage']], v['num']))
         v = pool[0]; used[v['num']] = s['name']
-        out[s['name']].append(dict(v, src='designed', why=f"no record on the line: a free {v['len']:g} m bus of {v['operator']}, {v['garage']}, for a line with {s['busy']:g} departures an hour"))
+        out[s['name']].append(dict(v, src='designed', why=f"no record on the line: a free {v['len']:g} m bus of {', '.join(x for x in (v['operator'], v['garage']) if x)}, for a line with {s['busy']:g} departures an hour"))
 json.dump(dict(lines=out, short=short), open(os.path.join(D, 'roster.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('need', sum(s['need'] for s in sims), 'seen', sum(v['src'] == 'seen' for x in out.values() for v in x), 'designed', sum(v['src'] != 'seen' for x in out.values() for v in x), 'short', short)
 if short:   # a Simutrans line with no bus cannot run in the game (owner, 18 Dec 2026, 594 + 595): regroup the trips as the real buses run them

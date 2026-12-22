@@ -1,17 +1,45 @@
-======== breclavsko-hodoninsko 8 legs read at a midpoint
+======== breclavsko-hodoninsko 21 legs read at a midpoint
+[ok] 521: autobusové nádraží -> železniční stanice (core_to Velké Němčice, Brněnská)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('13:51', 'term', 'Hrušovany u Brna, železniční stanice'), ('15:21', 'term', 'Hrušovany u Brna, železniční stanice')]
 [ok] 555: železniční stanice -> Úvaly, na konci (core_to Valtice, autobusová stanice)
       afternoon trips {'term': 3, 'path': 1}; window slots [('13:18', 'term', 'Valtice, Úvaly, na konci'), ('14:18', 'term', 'Valtice, Úvaly, na konci'), ('16:18', 'term', 'Valtice, Úvaly, na konci')]
 [ok] 555: Úvaly, na konci -> železniční stanice (knot Valtice, autobusová stanice)
       afternoon trips {'term': 3}; window slots [('12:05', 'path', 'Valtice, autobusová stanice'), ('12:55', 'path', 'Valtice, autobusová stanice'), ('14:05', 'term', 'Valtice, Úvaly, na konci'), ('15:05', 'term', 'Valtice, Úvaly, na konci'), ('17:05', 'term', 'Valtice, Úvaly, na konci'), ('18:05', 'path', 'Valtice, autobusová stanice')]
+[ok] 574 Rakvice: Gumotex -> kostel (knot Podivín, železniční stanice)
+      afternoon trips {'term': 1}; window slots [('12:12', 'path', 'Podivín, železniční stanice'), ('14:20', 'term', 'Břeclav, Gumotex')]
+[ok] 574 Rakvice: kostel -> autobusové nádraží (core_to Podivín, železniční stanice)
+      afternoon trips {'term': 1}; window slots [('12:56', 'path', 'Podivín, železniční stanice'), ('15:04', 'term', 'Břeclav, autobusové nádraží')]
 [ok] 174: železniční stanice -> lékárna (core_to Drnholec)
       afternoon trips {'path': 2, 'term': 2}; window slots [('14:12', 'path', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('15:07', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('17:17', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('18:07', 'term', 'Hrušovany nad Jevišovkou, lékárna')]
 [ok] 174: lékárna -> železniční stanice (knot Hrušovany nad Jevišovkou, Lidická VÚPP)
       afternoon trips {'path': 1, 'term': 1}; window slots [('12:51', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('15:06', 'path', 'Hrušovany nad Jevišovkou, Lidická VÚPP'), ('16:01', 'term', 'Hrušovany nad Jevišovkou, lékárna'), ('18:11', 'term', 'Hrušovany nad Jevišovkou, lékárna')]
 [ok] 655: Ždánice -> náměstí (knot Násedlovice, mlýn)
-      afternoon trips {'term': 3, 'path': 2}; window slots [('15:20', 'term', 'Ždánice'), ('16:20', 'path', 'Násedlovice, mlýn'), ('17:20', 'term', 'Ždánice')]
+      afternoon trips {'path': 2, 'term': 2}; window slots [('16:15', 'empty', ''), ('17:15', 'empty', '')]
 [ok] 666: železniční stanice -> Osvětimany (knot Kyjov, autobusová stanice)
-      afternoon trips {'path': 2, 'term': 3}; window slots [('12:42', 'term', 'Kyjov, železniční stanice'), ('13:12', 'path', 'Kyjov, autobusová stanice'), ('13:42', 'term', 'Kyjov, železniční stanice'), ('14:42', 'term', 'Kyjov, železniční stanice'), ('15:42', 'term', 'Kyjov, železniční stanice'), ('17:12', 'path', 'Kyjov, autobusová stanice'), ('18:22', 'path', 'Kyjov, autobusová stanice')]
+      afternoon trips {'path': 2, 'term': 3}; window slots [('13:42', 'term', 'Kyjov, železniční stanice'), ('14:42', 'term', 'Kyjov, železniční stanice')]
 [ok] 666: Osvětimany -> železniční stanice (core_to Kyjov, autobusová stanice)
-      afternoon trips {'term': 2, 'path': 3}; window slots [('12:49', 'term', 'Kyjov, železniční stanice'), ('13:35', 'term', 'Kyjov, železniční stanice'), ('14:07', 'path', 'Kyjov, autobusová stanice'), ('15:23', 'term', 'Kyjov, železniční stanice'), ('16:23', 'path', 'Kyjov, autobusová stanice'), ('17:09', 'path', 'Kyjov, autobusová stanice'), ('18:04', 'path', 'Kyjov, autobusová stanice')]
+      afternoon trips {'term': 2, 'path': 3}; window slots [('13:48', 'empty', ''), ('14:48', 'empty', '')]
+[ok] 672: Bohuslavice, železniční stan -> nemocnice (core_to Kyjov, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:05', 'term', 'Kyjov, nemocnice'), ('15:05', 'path', 'Kyjov, Langobardská')]
+[ok] 671: nemocnice -> Bohuslavice, železniční stan (core_to Kyjov, ČSAD)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:18', 'path', 'Kyjov, Boršov, horní zastávka')]
+[ok] 671: Bohuslavice, železniční stan -> nemocnice (core_to Kyjov, autobusová stanice)
+      afternoon trips {}; window slots [('16:47', 'empty', '')]
+[ok] 673: Traktorka -> nemocnice (core_to Kyjov, smuteční síň)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:20', 'empty', ''), ('15:50', 'path', 'Kyjov, Langobardská')]
+[SLOT-BRANCH] 911: autobusové nádraží -> železniční stanice (core_to Strážnice, autobusová stanice)
+      afternoon trips {'branch': 1, 'term': 6, 'path': 3}; window slots [('13:20', 'branch', 'Strážnice, Úprkova'), ('13:50', 'term', 'Veselí nad Moravou, železniční stanice'), ('14:20', 'term', 'Veselí nad Moravou, železniční stanice'), ('14:50', 'term', 'Veselí nad Moravou, železniční stanice')]
+      ends off the path: {'branch: Strážnice, Úprkova': 1}
+[BRANCH] 911: železniční stanice -> autobusové nádraží (knot Strážnice, autobusová stanice)
+      afternoon trips {'term': 7, 'branch': 1, 'path': 2}; window slots [('13:39', 'term', 'Veselí nad Moravou, železniční stanice'), ('14:09', 'term', 'Veselí nad Moravou, železniční stanice'), ('14:39', 'term', 'Veselí nad Moravou, železniční stanice'), ('15:09', 'term', 'Veselí nad Moravou, železniční stanice')]
+      ends off the path: {'branch: Strážnice, Úprkova': 1}
+[ok] 159: škola -> Ratíškovice (core_to Dubňany, kostel)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('17:09', 'path', 'Dubňany, kostel'), ('18:09', 'path', 'Dubňany, kostel')]
+[ok] 159: Ratíškovice -> škola (knot Dubňany, kostel)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('16:39', 'empty', ''), ('17:39', 'empty', '')]
+[ok] 930: železniční stanice -> Vápenky (core_to Lipov)
+      afternoon trips {'path': 6, 'term': 2}; window slots [('14:56', 'empty', ''), ('15:56', 'empty', '')]
+[ok] 930: Vápenky -> železniční stanice (knot Javorník)
+      afternoon trips {'path': 4, 'term': 2}; window slots [('14:56', 'empty', ''), ('15:56', 'path', 'Javorník')]
 [ok] 910: autobusové nádraží -> železniční stanice (core_to Strážnice, autobusová stanice)
       afternoon trips {'path': 1, 'term': 1}; window slots [('16:16', 'term', 'Veselí nad Moravou, železniční stanice')]

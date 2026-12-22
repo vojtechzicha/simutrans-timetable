@@ -174,3 +174,5 @@ The rail data is JR2027 (`ftp.cisjr.cz/draha/celostatni/szdc/2027/JR2027.ZIP`, f
 `md-cr/scripts/01_parse.py --year 2027`). The 2026 sheets stay on JR2026 (`md-cr/data/derived/trains.json`) and are superseded.
 Monthly folders on the FTP (`2027/2026-12/` …) hold cancellations and works variants; they are not read. Next full change:
 JR2028, December 2027.
+- **"No vehicle page yet" is not "type unknown"** (22 Dec 2026): vagonweb lists trains by carrier. S8, S52 and S91 were missing under ČD because ARRIVA vlaky runs them (class 848). Look
+  through `/razeni/<year>/CZ/` (ČD, RJ, LE, ARV, GWTR) and the year before (ÖBB on Znojmo – Retz and Břeclav – Hohenau) before writing "not known". Name the pak's cars in order.

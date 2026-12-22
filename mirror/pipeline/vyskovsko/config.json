@@ -171,7 +171,8 @@
  ],
  "stop_name_fixed": {
   "Vyškov,nem.": "Vyškov,nemocnice",
-  "Milešovice,zast.": "Milešovice,zastávka"
+  "Milešovice,zast.": "Milešovice,zastávka",
+  "Blansko,aut.st.": "Blansko,autobusové stanoviště"
  },
  "jdf": {
   "zip": "../cr-plan/data/raw/jdf/2026-12-11/JDF_bus.zip",
@@ -382,98 +383,58 @@
     "Rousínov, autobusová stanice",
     "Brno, ÚAN Zvonařka"
    ],
-   "note": "Vyškov – Rousínov – Brno. From Vyškov about every 30 minutes at :16 and :46 (12:46 – 19:16; there is no 13:16 and no 18:46, and an extra 14:31). From Brno every 15 minutes 13:34 – 16:04 (:04, :19, :34, :49; there is no 13:19), then every 20 (16:24 – 18:04), then 18:34 and 19:34. 13:00 – 19:00, 19 buses leave Brno for Vyškov and 11 go back on 107 (4 more come by Luleč and run on as 107 from Rousínov, card of 730). Typed: Vyškov :46 with Brno :04 and Vyškov :16 with Brno :34 (16:24 and 17:24 in the 20-minute hours). Off the pattern: Vyškov 14:31 and Brno 13:49, 14:19, 14:49, 15:19, 15:49, 16:44, 17:44, 19:34 (buses that stay at Vyškov).",
+   "note": "Vyškov – Rousínov – Brno. From Vyškov about every 30 minutes at :16 and :46 (12:46 – 19:16; there is no 13:16 and no 18:46, and an extra 14:31). From Brno every 15 minutes 13:34 – 16:04 (:04, :19, :34, :49; there is no 13:19), then every 20 (16:24 – 18:04), then 18:34 and 19:34. 13:00 – 19:00, 19 buses leave Brno for Vyškov and 11 go back on 107 (4 more come by Luleč and run on as 107 from Rousínov, card of 730). Simplified: one plain line every 30. Off the pattern: Brno 13:49, 14:19, 14:49, 15:49, 16:44, 17:44 (buses that stay at Vyškov). The Brno 15:19 is on the line 730 + 107 (card of 730).",
    "sim": [
     {
      "name": "107",
-     "every": 480,
+     "every": 30,
      "legs": [
       {
        "fr": "Vyškov, autobusové nádraží",
        "to": "Brno, ÚAN Zvonařka",
        "at": [
-        "12:46",
-        "13:46",
-        "14:46",
-        "15:46",
-        "16:46",
-        "17:46"
+        "14:46"
        ],
-       "only": [
-        "12:46",
-        "13:46",
-        "14:46",
-        "15:46",
-        "16:46",
-        "17:46"
-       ]
+       "lay": 2,
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, garáže ČSAD",
+        "Vyškov, Nouzka",
+        "Vyškov, Drnovská Bioveta",
+        "Luleč, rozcestí",
+        "Tučapy, rozcestí 0.1",
+        "Komořany, EDP",
+        "Rousínov, Čechyně, rozcestí 0.5",
+        "Rousínov, autobusová stanice",
+        "Brno, Tržní",
+        "Brno, ÚAN Zvonařka"
+       ],
+       "rt": 42
       },
       {
        "fr": "Brno, ÚAN Zvonařka",
        "to": "Vyškov, autobusové nádraží",
        "at": [
-        "13:04",
-        "14:04",
-        "15:04",
-        "16:04",
-        "17:04",
-        "18:04"
+        "15:02"
        ],
-       "only": [
-        "13:04",
-        "14:04",
-        "15:04",
-        "16:04",
-        "17:04",
-        "18:04"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Brno, ÚAN Zvonařka",
-       "at": [
-        "14:16",
-        "15:16",
-        "16:16",
-        "17:16",
-        "18:16",
-        "19:16"
+       "lay": 2,
+       "stops": [
+        "Brno, ÚAN Zvonařka",
+        "Brno, Tržní",
+        "Rousínov, autobusová stanice",
+        "Rousínov, Čechyně, rozcestí 0.5",
+        "Komořany, EDP",
+        "Tučapy, rozcestí 0.1",
+        "Luleč, rozcestí",
+        "Vyškov, Drnovská Bioveta",
+        "Vyškov, Nouzka",
+        "Vyškov, garáže ČSAD",
+        "Vyškov, autobusové nádraží"
        ],
-       "only": [
-        "14:16",
-        "15:16",
-        "16:16",
-        "17:16",
-        "18:16",
-        "19:16"
-       ]
-      },
-      {
-       "fr": "Brno, ÚAN Zvonařka",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "13:34",
-        "14:34",
-        "15:34",
-        "16:24",
-        "17:24",
-        "18:34"
-       ],
-       "only": [
-        "13:34",
-        "14:34",
-        "15:34",
-        "16:24",
-        "17:24",
-        "18:34"
-       ]
+       "rt": 42
       }
      ],
-     "why": "One line with both ends twice in its schedule: Vyškov 12:46, 13:46, 14:46, 15:46, 16:46, 17:46 to Brno, back from Brno 13:04, 14:04, 15:04, 16:04, 17:04, 18:04; Vyškov 14:16, 15:16, 16:16, 17:16, 18:16, 19:16 to Brno, back 13:34, 14:34, 15:34, 16:24, 17:24, 18:34. 42 minutes each way.",
-     "window": [
-      "12:30",
-      "19:30"
-     ]
+     "why": "Every 30, 3 buses: Vyškov :16 and :46 to Brno, Brno :02 and :32 back, 42 minutes each way. The real buses leave Vyškov at the same minutes and Brno mostly at :04 and :34."
     }
    ]
   },
@@ -485,7 +446,7 @@
     "Rousínov, autobusová stanice",
     "Rousínov, EDP"
    ],
-   "note": "Vyškov – Drnovice – Luleč – Nemojany – Tučapy – Rousínov, about every 30 minutes each way. Some buses run on (IDS JMK vehicle blocks of 28 Sep 2026, the same trips on 15 Dec): from Vyškov at 13:56, 14:30, 15:30 and 16:30 on from Rousínov as 107 to Brno (14:30, 15:00, 16:00, 17:00), and 602 from Brno at 14:21, 15:21 and 16:21 on from Rousínov as 730 to Vyškov (15:00, 16:00, 17:00). Rousínov, EDP has its own short round.",
+   "note": "Vyškov – Drnovice – Luleč – Nemojany – Tučapy – Rousínov, about every 30 minutes each way. Some buses run on (IDS JMK vehicle blocks of 28 Sep 2026, the same trips on 15 Dec): from Vyškov at 13:56, 14:30, 15:30 and 16:30 on from Rousínov as 107 to Brno (14:30, 15:00, 16:00, 17:00), and 602 from Brno at 14:21, 15:21 and 16:21 on from Rousínov as 730 to Vyškov (15:00, 16:00, 17:00). The other buses turn at Rousínov: they are the line 730. Rousínov, EDP has its own short round. Simplified: 730 is one plain line every 60, and the 13:56 that runs on is a line of its own.",
    "sim": [
     {
      "name": "602 + 730 + 107",
@@ -568,19 +529,64 @@
      ]
     },
     {
-     "name": "730 + 107",
-     "every": 480,
+     "name": "730",
+     "every": 60,
      "legs": [
+      {
+       "fr": "Vyškov, autobusové nádraží",
+       "to": "Rousínov, autobusová stanice",
+       "at": [
+        "15:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, nemocnice",
+        "Drnovice",
+        "Drnovice, Na vrchu",
+        "Luleč, kamenolom",
+        "Luleč, obecní úřad",
+        "Luleč, rozcestí k železniční stanici 0.2",
+        "Nemojany",
+        "Tučapy, obecní úřad",
+        "Tučapy, rozcestí 0.1",
+        "Komořany, EDP",
+        "Rousínov, Čechyně, rozcestí 0.5",
+        "Rousínov, autobusová stanice"
+       ],
+       "rt": 27
+      },
       {
        "fr": "Rousínov, autobusová stanice",
        "to": "Vyškov, autobusové nádraží",
        "at": [
-        "13:00"
+        "15:30"
        ],
-       "only": [
-        "13:00"
-       ]
-      },
+       "lay": 2,
+       "stops": [
+        "Rousínov, autobusová stanice",
+        "Rousínov, Čechyně, rozcestí 0.5",
+        "Komořany, EDP",
+        "Tučapy, rozcestí 0.1",
+        "Tučapy, obecní úřad",
+        "Nemojany",
+        "Luleč, rozcestí k železniční stanici 0.2",
+        "Luleč, obecní úřad",
+        "Luleč, kamenolom",
+        "Drnovice, Na vrchu",
+        "Drnovice",
+        "Vyškov, nemocnice",
+        "Vyškov, autobusové nádraží"
+       ],
+       "rt": 27
+      }
+     ],
+     "why": "Every 60, 1 bus: Vyškov :00 by Luleč to Rousínov, Rousínov :30 back, 27 minutes each way. The real buses leave each end at :00 or :30, but for the 13:26 from Vyškov. The 18:30 from Rousínov is the bus that leaves Rousínov, EDP at 18:20 (typed as far as Rousínov on 730 EDP)."
+    },
+    {
+     "name": "730 + 107",
+     "every": 480,
+     "legs": [
       {
        "fr": "Vyškov, autobusové nádraží",
        "to": "Rousínov, autobusová stanice",
@@ -609,109 +615,22 @@
       {
        "fr": "Brno, ÚAN Zvonařka",
        "to": "Vyškov, autobusové nádraží",
-       "untimed": true,
-       "rt": 40,
-       "stops": [
-        "Brno, ÚAN Zvonařka",
-        "Vyškov, autobusové nádraží"
-       ],
-       "note": "empty, no passengers"
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Rousínov, autobusová stanice",
        "at": [
-        "17:00"
+        "15:19"
        ],
-       "only": [
-        "17:00"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "17:30"
+       "lines": [
+        "107"
        ],
+       "lay": 2,
        "only": [
-        "17:30"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "18:00"
-       ],
-       "only": [
-        "18:00"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "18:30"
-       ],
-       "only": [
-        "18:30"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "13:26"
-       ],
-       "only": [
-        "13:26"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "14:00"
-       ],
-       "only": [
-        "14:00"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "15:00"
-       ],
-       "only": [
-        "15:00"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "15:30"
-       ],
-       "only": [
-        "15:30"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "17:30"
-       ],
-       "only": [
-        "17:30"
+        "15:19"
        ]
       }
      ],
-     "why": "The other two 730 buses, as they run. First: Rousínov 13:00 to Vyškov; Vyškov 13:56 by Luleč to Rousínov, on as 107 to Brno (14:53), everyone off, empty back to Vyškov; Vyškov 17:00, Rousínov 17:30, Vyškov 18:00, Rousínov 18:30 (from Rousínov, EDP at 18:20). Second: Vyškov 13:26, Rousínov 14:00, Vyškov 15:00, Rousínov 15:30, Vyškov 17:30.",
+     "why": "Vyškov 13:56 as 730 by Luleč to Rousínov (14:27), on at 14:30 as 107 to Brno (14:53), passengers stay on; Brno 15:19 as 107 back to Vyškov (16:01). 1 bus.",
      "window": [
       "12:00",
-      "19:30"
+      "20:00"
      ]
     },
     {
@@ -722,27 +641,38 @@
        "fr": "Rousínov, autobusová stanice",
        "to": "Rousínov, EDP",
        "at": [
-        "14:35"
+        "14:35",
+        "18:15"
        ],
+       "lay": 2,
        "only": [
-        "14:35"
+        "14:35",
+        "18:15"
        ]
       },
       {
        "fr": "Rousínov, EDP",
        "to": "Rousínov, autobusová stanice",
        "at": [
-        "14:45"
+        "14:45",
+        "18:20"
        ],
+       "lay": 1,
+       "stops": [
+        "Rousínov, EDP",
+        "Rousínov, autobusová stanice"
+       ],
+       "rt": 4,
        "only": [
-        "14:45"
+        "14:45",
+        "18:20"
        ]
       }
      ],
-     "why": "Rousínov – Rousínov, EDP and back: 14:35 out, 14:45 back. The 18:15 out goes on from EDP to Vyškov at 18:20 (on the line 730 at 18:30).",
+     "why": "Rousínov 14:35, 18:15 to Rousínov, EDP; EDP 14:45, 18:20 back. 4 minutes each way, 1 bus; at 18:19 it turns in 1 minute, as in the timetable. The real bus of the 18:20 goes on to Vyškov: from Rousínov it is the 18:30 of the line 730, so here everyone changes at Rousínov.",
      "window": [
       "12:00",
-      "19:30"
+      "20:00"
      ]
     }
    ]
@@ -756,7 +686,7 @@
     "Dražovice",
     "Bučovice, autobusová stanice"
    ],
-   "note": "Brno – Holubice – Rousínov – Komořany – Letonice – Bučovice, hourly: Brno :51, Bučovice :02 (the 13:02 and 14:00 start at Bučovice, u školy; the 18:02 ends at Rousínov). The short buses Brno – Rousínov at 14:21, 15:21, 16:21 run on as 730 to Vyškov (card of 730). The 15:07 from Komořany is the 631 from Vyškov running on (card of 631). Short trips Rousínov – Bučovice (12:29, 14:01), Bučovice – Rousínov (13:27) and Bučovice – Dražovice (15:30) are off the pattern; their stops are on the line. The 12:57 from Bučovice, u školy runs by Velešovice, u hřiště and Holubice, nadjezd; Holubice, nadjezd is on line 106 (Břeclavsko · Hodonínsko sheet), 18 buses 13:00 – 19:00. Approximate: the 18:02 from Bučovice really ends at Rousínov (the game bus goes on to Brno), and the 19:02 slot has no bus (next 20:07).",
+   "note": "Brno – Holubice – Rousínov – Komořany – Letonice – Bučovice, hourly: Brno :51, Bučovice :02 (the 13:02 and 14:00 start at Bučovice, u školy; the 18:02 ends at Rousínov). The short buses Brno – Rousínov at 14:21, 15:21, 16:21 run on as 730 to Vyškov (card of 730). The 15:07 from Komořany is the 631 from Vyškov running on (card of 631). Short trips Rousínov – Bučovice (12:29, 14:01), Bučovice – Rousínov (13:27) and Bučovice – Dražovice (15:30) are off the pattern; their stops are on the line. The 12:57 from Bučovice, u školy runs by Velešovice, u hřiště and Holubice, nadjezd; Holubice, nadjezd is on line 106 (Břeclavsko · Hodonínsko sheet), every hour each way. Approximate: the 18:02 from Bučovice really ends at Rousínov (the game bus goes on to Brno), and the 19:02 slot has no bus (next 20:07).",
    "sim": [
     {
      "name": "602",
@@ -799,7 +729,7 @@
     "Nížkovice",
     "Kobeřice, pohostinství"
    ],
-   "note": "Vyškov – Rousínov – Slavkov – Heršpice – Nížkovice – Kobeřice, hourly: Vyškov :14, Slavkov towards Vyškov :13 (from Kobeřice at :48, in odd hours :43). The 14:44 from Vyškov (at Kobeřice 13:00 – 19:00 eight buses arrive from Vyškov, five leave for Vyškov and one for Slavkov) and the short trips around Slavkov (13:37, 13:47, 14:03, 14:57) are off the pattern; their stops are on the line. Two buses run on as another line (IDS JMK vehicle blocks): Vyškov 14:56 on from Komořany as 602 to Bučovice, and Kobeřice 14:53 (the bus of the 13:44 from Vyškov) on from Slavkov as 601 to Brno. Approximate: Kobeřice 17:48 has no bus (the 18:13 towards Vyškov starts at Slavkov), and the 19:14 from Vyškov is the 19:15 that ends at Slavkov.",
+   "note": "Vyškov – Rousínov – Slavkov – Heršpice – Nížkovice – Kobeřice, hourly: Vyškov :14, Slavkov towards Vyškov :13 (from Kobeřice at :48, in odd hours :43). Between Vyškov and Slavkov more buses run: Vyškov 14:44 (on to Kobeřice), poliklinika 12:37, 13:37 and 14:57 (to Rousínov); they have a line of their own, every 120. The short trips around Slavkov (13:47, 14:03) are off the pattern; their stops are on the line. Two buses run on as another line (IDS JMK vehicle blocks): Vyškov 14:56 on from Komořany as 602 to Bučovice, and Kobeřice 14:53 (the bus of the 13:44 from Vyškov) on from Slavkov as 601 to Brno. Approximate: Kobeřice 17:48 has no bus (the 18:13 towards Vyškov starts at Slavkov), and the 19:14 from Vyškov is the 19:15 that ends at Slavkov.",
    "sim": [
     {
      "name": "631",
@@ -946,6 +876,83 @@
       "12:00",
       "19:30"
      ]
+    },
+    {
+     "name": "631 Slavkov",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Vyškov, autobusové nádraží",
+       "to": "Slavkov u Brna, autobusová stanice",
+       "at": [
+        "14:44"
+       ],
+       "only": [
+        "14:44"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, nemocnice",
+        "Vyškov, Drnovská Bioveta",
+        "Luleč, rozcestí",
+        "Tučapy, rozcestí 0.1",
+        "Komořany, EDP",
+        "Rousínov, Čechyně, rozcestí 0.5",
+        "Rousínov, autobusová stanice",
+        "Rousínov, rozcestí k železniční stanici 0.1",
+        "Velešovice, u mostu",
+        "Velešovice, obecní úřad",
+        "Velešovice, u hřiště",
+        "Slavkov u Brna, poliklinika",
+        "Slavkov u Brna, autobusová stanice"
+       ],
+       "rt": 43
+      },
+      {
+       "fr": "Slavkov u Brna, autobusová stanice",
+       "to": "Slavkov u Brna, poliklinika",
+       "untimed": true,
+       "rt": 2,
+       "stops": [
+        "Slavkov u Brna, autobusová stanice",
+        "Slavkov u Brna, poliklinika"
+       ],
+       "note": "empty, no passengers"
+      },
+      {
+       "fr": "Slavkov u Brna, poliklinika",
+       "to": "Vyškov, autobusové nádraží",
+       "at": [
+        "13:37"
+       ],
+       "core_to": "Rousínov, autobusová stanice",
+       "only": [
+        "12:37",
+        "13:37",
+        "14:57"
+       ],
+       "lay": 2,
+       "stops": [
+        "Slavkov u Brna, poliklinika",
+        "Slavkov u Brna, autobusová stanice",
+        "Velešovice, u hřiště",
+        "Velešovice, obecní úřad",
+        "Velešovice, u mostu",
+        "Rousínov, rozcestí k železniční stanici 0.1",
+        "Rousínov, autobusová stanice",
+        "Rousínov, Čechyně, rozcestí 0.5",
+        "Komořany, EDP",
+        "Tučapy, rozcestí 0.1",
+        "Luleč, rozcestí",
+        "Vyškov, Drnovská Bioveta",
+        "Vyškov, nemocnice",
+        "Vyškov, autobusové nádraží"
+       ],
+       "rt": 39
+      }
+     ],
+     "why": "Every 120, 1 bus: Vyškov 12:44, 14:44, 16:44, 18:44 by poliklinika to Slavkov, the bus station, 43 minutes; empty to poliklinika; poliklinika 13:37, 15:37, 17:37, 19:37 by the bus station back to Vyškov, 39 minutes. The real 14:44 runs on to Kobeřice."
     }
    ]
   },
@@ -1110,10 +1117,11 @@
   "620": {
    "core": [
     "Slavkov u Brna, autobusová stanice",
+    "Slavkov u Brna, poliklinika",
     "Slavkov u Brna, železniční stanice",
     "Křenovice, horní železniční stanice"
    ],
-   "note": "Slavkov – Vážany nad Litavou – Hrušky – Křenovice, horní železniční stanice: Křenovice hourly at :40, Slavkov at :24 until 15:24, then :36; two buses after 16:00. Both buses run on as 630 (IDS JMK vehicle blocks): the 630 from Hodějice at 14:10 goes on from Slavkov at 14:24 as 620 and stays on 620 for the afternoon, and the second bus goes from Křenovice at 18:40 to Slavkov, železniční stanice and on as 630 to Hodějice. Each bus is one Simutrans line. Slavkov, poliklinika 13:31 and Křenovice 13:40 are off the pattern; their stops are on the line.",
+   "note": "Slavkov – Vážany nad Litavou – Hrušky – Křenovice, horní železniční stanice: Křenovice hourly at :40, Slavkov, autobusová stanice :36 (14:24 and 15:24 in between). Two buses run on as another line (IDS JMK vehicle blocks): the 630 from Hodějice at 14:10 goes on from Slavkov at 14:24 as 620, and the 620 from Křenovice at 18:40 goes on from Slavkov, železniční stanice as 630 to Hodějice. Each of them is a line of its own; the other trips are the line 620. Simplified: 620 is one plain line every 60.",
    "sim": [
     {
      "name": "630 + 620",
@@ -1154,68 +1162,6 @@
       },
       {
        "fr": "Křenovice, horní železniční stanice",
-       "to": "Slavkov u Brna, autobusová stanice",
-       "at": [
-        "14:40"
-       ],
-       "lay": 0,
-       "only": [
-        "14:40"
-       ]
-      },
-      {
-       "fr": "Slavkov u Brna, autobusová stanice",
-       "to": "Křenovice, horní železniční stanice",
-       "at": [
-        "15:24"
-       ],
-       "only": [
-        "15:24"
-       ]
-      },
-      {
-       "fr": "Křenovice, horní železniční stanice",
-       "to": "Slavkov u Brna, autobusová stanice",
-       "at": [
-        "15:40"
-       ],
-       "lay": 0,
-       "only": [
-        "15:40"
-       ]
-      },
-      {
-       "fr": "Slavkov u Brna, autobusová stanice",
-       "to": "Křenovice, horní železniční stanice",
-       "at": [
-        "16:36"
-       ],
-       "only": [
-        "16:36"
-       ]
-      },
-      {
-       "fr": "Křenovice, horní železniční stanice",
-       "to": "Slavkov u Brna, autobusová stanice",
-       "at": [
-        "17:40"
-       ],
-       "only": [
-        "17:40"
-       ]
-      },
-      {
-       "fr": "Slavkov u Brna, autobusová stanice",
-       "to": "Křenovice, horní železniční stanice",
-       "at": [
-        "18:36"
-       ],
-       "only": [
-        "18:36"
-       ]
-      },
-      {
-       "fr": "Křenovice, horní železniční stanice",
        "to": "Hodějice, točna",
        "untimed": true,
        "rt": 25,
@@ -1226,7 +1172,7 @@
        "note": "empty, no passengers"
       }
      ],
-     "why": "The first bus: Hodějice 14:10 as 630 to Slavkov (14:22), on as 620 at 14:24 to Křenovice; then 620 Křenovice 14:40, Slavkov 15:24, Křenovice 15:40, Slavkov 16:36, Křenovice 17:40, Slavkov 18:36; empty back to Hodějice. At Křenovice it turns in the same minute at 14:40 and 15:40, as in the timetable.",
+     "why": "Hodějice 14:10 as 630 to Slavkov (14:22), on at 14:24 as 620 to Křenovice (14:40), passengers stay on; everyone off, empty back to Hodějice. 1 bus. The 14:40 from Křenovice is on the line 620.",
      "window": [
       "12:00",
       "19:30"
@@ -1305,11 +1251,59 @@
        "note": "empty, no passengers"
       }
      ],
-     "why": "The second bus: Křenovice 16:40 to Slavkov, Slavkov 17:36 to Křenovice, Křenovice 18:40 to Slavkov, železniční stanice (18:55), on as 630 at 18:58 to Hodějice (19:25); empty back to Křenovice.",
+     "why": "Křenovice 16:40 to Slavkov, Slavkov 17:36 to Křenovice, Křenovice 18:40 to Slavkov, železniční stanice (18:55), on as 630 at 18:58 to Hodějice (19:25); empty back to Křenovice. 1 bus.",
      "window": [
       "12:00",
       "19:30"
      ]
+    },
+    {
+     "name": "620",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Slavkov u Brna, poliklinika",
+       "to": "Křenovice, horní železniční stanice",
+       "knot": "Slavkov u Brna, autobusová stanice",
+       "knot_at": [
+        "15:22"
+       ],
+       "knot_rt": 5,
+       "lay": 2,
+       "stops": [
+        "Slavkov u Brna, poliklinika",
+        "Slavkov u Brna, autobusová stanice",
+        "Slavkov u Brna, rozcestí k železniční stanici 0.5",
+        "Vážany nad Litavou",
+        "Vážany nad Litavou, u mlýna",
+        "Hrušky",
+        "Křenovice, u hřbitova",
+        "Křenovice, Sokolská",
+        "Křenovice, horní železniční stanice"
+       ],
+       "rt": 21
+      },
+      {
+       "fr": "Křenovice, horní železniční stanice",
+       "to": "Slavkov u Brna, poliklinika",
+       "at": [
+        "15:40"
+       ],
+       "lay": 2,
+       "core_to": "Slavkov u Brna, autobusová stanice",
+       "stops": [
+        "Křenovice, horní železniční stanice",
+        "Hrušky",
+        "Vážany nad Litavou, u mlýna",
+        "Vážany nad Litavou",
+        "Slavkov u Brna, rozcestí k železniční stanici 0.5",
+        "Slavkov u Brna, autobusová stanice",
+        "Slavkov u Brna, poliklinika"
+       ],
+       "rt": 17
+      }
+     ],
+     "why": "Every 60, 1 bus: Slavkov, poliklinika :17 (the bus station :22) to Křenovice, 21 minutes; Křenovice :40 back, 17 minutes. Every real trip from Křenovice leaves at :40; from the bus station the real ones leave at :24 or :36."
     }
    ]
   },
@@ -1454,151 +1448,35 @@
     "Milešovice, hostinec Laštůvka",
     "Otnice, zdravotní středisko"
    ],
-   "note": "Sokolnice – Újezd u Brna – Hostěrádky – Šaratice – Milešovice (– Otnice), hourly: Sokolnice :26, Milešovice towards Sokolnice :39. Most buses turn at Milešovice, hostinec Laštůvka; Sokolnice 14:26 and 15:26 go on to Otnice, zdravotní středisko, and Otnice 13:31, 15:31, 16:31 start there. The 14:26 is the bus of Brno line 73 (Areál Slatina 14:06 → Sokolnice 14:24, IDS JMK vehicle block; on the Brno buses sheet). The 13:31 from Otnice is off the pattern. Sokolnice 14:56 and 15:56 to Šaratice and Hostěrádky 14:22 and 15:22 to Sokolnice are buses of 630 (card of 630).",
+   "note": "Sokolnice – Újezd u Brna – Hostěrádky – Šaratice – Milešovice – Otnice, hourly: Sokolnice :26 (13:26 – 19:26), Milešovice towards Sokolnice :39 (12:39 – 19:39). Simplified: every bus runs to Otnice, zdravotní středisko and back. In the timetable only the 14:26 and 15:26 from Sokolnice go on to Otnice and only the 12:31, 13:31, 15:31 and 16:31 start there; the others turn at Milešovice, 8 minutes before. The 12:26 from Sokolnice has no real bus. The 14:26 is the bus of Brno line 73 (Areál Slatina 14:06 → Sokolnice 14:24, IDS JMK vehicle block); the Brno buses sheet types it too, as 73 + 611. Sokolnice 14:56 and 15:56 to Šaratice and Hostěrádky 14:22 and 15:22 to Sokolnice are buses of 630 (card of 630).",
    "sim": [
     {
      "name": "611",
-     "every": 480,
+     "every": 60,
      "legs": [
       {
        "fr": "Sokolnice, železniční stanice",
-       "to": "Milešovice, hostinec Laštůvka",
-       "at": [
-        "13:26"
-       ],
-       "only": [
-        "13:26"
-       ]
-      },
-      {
-       "fr": "Milešovice, hostinec Laštůvka",
-       "to": "Sokolnice, železniční stanice",
-       "at": [
-        "14:39"
-       ],
-       "only": [
-        "14:39"
-       ]
-      },
-      {
-       "fr": "Sokolnice, železniční stanice",
        "to": "Otnice, zdravotní středisko",
        "at": [
-        "15:26"
+        26
        ],
-       "only": [
-        "15:26"
-       ]
+       "core_to": "Milešovice, hostinec Laštůvka",
+       "lay": 2
       },
       {
        "fr": "Otnice, zdravotní středisko",
        "to": "Sokolnice, železniční stanice",
-       "at": [
-        "16:31"
+       "knot": "Milešovice, hostinec Laštůvka",
+       "knot_at": [
+        39
        ],
-       "only": [
-        "16:31"
-       ]
-      },
-      {
-       "fr": "Sokolnice, železniční stanice",
-       "to": "Milešovice, hostinec Laštůvka",
-       "at": [
-        "17:26"
-       ],
-       "only": [
-        "17:26"
-       ]
-      },
-      {
-       "fr": "Milešovice, hostinec Laštůvka",
-       "to": "Sokolnice, železniční stanice",
-       "at": [
-        "18:39"
-       ],
-       "only": [
-        "18:39"
-       ]
-      },
-      {
-       "fr": "Sokolnice, železniční stanice",
-       "to": "Milešovice, hostinec Laštůvka",
-       "at": [
-        "19:26"
-       ],
-       "only": [
-        "19:26"
-       ]
-      },
-      {
-       "fr": "Milešovice, hostinec Laštůvka",
-       "to": "Otnice, zdravotní středisko",
-       "untimed": true,
-       "rt": 8,
-       "stops": [
-        "Milešovice, hostinec Laštůvka",
-        "Otnice, zdravotní středisko"
-       ],
-       "note": "empty, no passengers"
-      },
-      {
-       "fr": "Otnice, zdravotní středisko",
-       "to": "Sokolnice, železniční stanice",
-       "at": [
-        "15:31"
-       ],
-       "only": [
-        "15:31"
-       ]
-      },
-      {
-       "fr": "Sokolnice, železniční stanice",
-       "to": "Milešovice, hostinec Laštůvka",
-       "at": [
-        "16:26"
-       ],
-       "only": [
-        "16:26"
-       ]
-      },
-      {
-       "fr": "Milešovice, hostinec Laštůvka",
-       "to": "Sokolnice, železniční stanice",
-       "at": [
-        "17:39"
-       ],
-       "only": [
-        "17:39"
-       ]
-      },
-      {
-       "fr": "Sokolnice, železniční stanice",
-       "to": "Milešovice, hostinec Laštůvka",
-       "at": [
-        "18:26"
-       ],
-       "only": [
-        "18:26"
-       ]
-      },
-      {
-       "fr": "Milešovice, hostinec Laštůvka",
-       "to": "Sokolnice, železniční stanice",
-       "at": [
-        "19:39"
-       ],
-       "only": [
-        "19:39"
-       ]
+       "lay": 2
       }
      ],
-     "why": "Two buses, their real trips. First: Sokolnice 13:26 to Milešovice, back 14:39; 15:26 to Otnice, back 16:31; 17:26 to Milešovice, back 18:39; 19:26 to Milešovice, then empty to Otnice (8 minutes). Second: Otnice 15:31; Sokolnice 16:26 to Milešovice, back 17:39; 18:26 to Milešovice, back 19:39. Sokolnice – Milešovice 22 minutes, on to Otnice 8 more.",
-     "window": [
-      "13:00",
-      "20:00"
-     ]
+     "why": "Sokolnice :26 by Milešovice to Otnice, zdravotní středisko, Otnice :31 back. 30 minutes each way, 2 buses."
     }
-   ]
+   ],
+   "anchor": "16:00"
   },
   "610": {
    "core": [
@@ -1608,56 +1486,19 @@
     "Dambořice",
     "Lovčičky"
    ],
-   "note": "Sokolnice – Újezd u Brna – Otnice – Bošovice – Velké Hostěrádky – Dambořice, hourly at :26 from both ends all day, and in the afternoon buses at :56 (Sokolnice 13:56, 14:56, 16:56, Dambořice 14:56, 15:56, 17:56). Off the pattern: Sokolnice 15:56 (by Bohumilice), 17:56, 18:56. The 13:56 from Sokolnice is the bus of 151 from Brno, Jírova 13:15 running on (Sokolnice 13:50; IDS JMK vehicle block), and the same bus comes back from Dambořice at 14:56: both trips are typed on the Brno-venkov sheet, line 151 + 610 (the 151 part has more stops). Brno city 73 Areál Slatina 15:21 → Sokolnice 15:47 runs on as 610 15:56 to Lovčičky (on the Brno buses sheet). The short trips Sokolnice – Lovčičky (14:56, 15:30, 16:26; back 14:13, 15:13, 15:58, 17:13) are off the pattern; Lovčičky is on 630.",
+   "note": "Sokolnice – Újezd u Brna – Otnice – Bošovice – Velké Hostěrádky – Dambořice, hourly at :26 from both ends all day, and in the afternoon more buses at :56 (Sokolnice 13:56 – 18:56, Dambořice 14:56, 15:56, 17:56); eight afternoon trips run Sokolnice – Lovčičky. The 13:56 from Sokolnice is the bus of 151 from Brno, Jírova 13:15 running on (Sokolnice 13:50; IDS JMK vehicle block), and the same bus comes back from Dambořice at 14:56 (here 14:49): both trips are typed on the Brno-venkov sheet too, line 151 + 610. Brno city 73 Areál Slatina 15:21 → Sokolnice 15:47 runs on as 610 15:56 to Lovčičky (on the Brno buses sheet). Simplified: Dambořice every 30 and Lovčičky every 120.",
    "sim": [
     {
      "name": "610",
-     "every": 60,
+     "every": 30,
      "legs": [
       {
        "fr": "Sokolnice, železniční stanice",
        "to": "Dambořice",
        "at": [
-        26
+        "14:26"
        ],
-       "notvia": [
-        "Klobouky u Brna, Bohumilice"
-       ],
-       "skip": [
-        "13:56",
-        "14:56",
-        "16:56"
-       ]
-      },
-      {
-       "fr": "Dambořice",
-       "to": "Sokolnice, železniční stanice",
-       "at": [
-        26
-       ],
-       "notvia": [
-        "Klobouky u Brna, Bohumilice"
-       ],
-       "skip": [
-        "14:56",
-        "15:56",
-        "17:56"
-       ]
-      }
-     ],
-     "why": "Sokolnice – Dambořice, 35 minutes each way."
-    },
-    {
-     "name": "610 :56",
-     "every": 480,
-     "legs": [
-      {
-       "fr": "Sokolnice, železniční stanice",
-       "to": "Dambořice",
-       "at": [
-        "14:56",
-        "16:56"
-       ],
+       "lay": 2,
        "stops": [
         "Sokolnice, železniční stanice",
         "Újezd u Brna, Revoluční",
@@ -1675,30 +1516,81 @@
         "Dambořice, u pomníku",
         "Dambořice"
        ],
-       "rt": 35,
-       "only": [
-        "14:56",
-        "16:56"
-       ]
+       "rt": 35
       },
       {
        "fr": "Dambořice",
        "to": "Sokolnice, železniční stanice",
        "at": [
-        "15:56",
-        "17:56"
+        "14:19"
        ],
-       "only": [
-        "15:56",
-        "17:56"
-       ]
+       "lay": 2,
+       "stops": [
+        "Dambořice",
+        "Dambořice, u pomníku",
+        "Klobouky u Brna, Bohumilice, rozcestí",
+        "Velké Hostěrádky, obecní úřad",
+        "Velké Hostěrádky, u bytovky",
+        "Bošovice, Plaňava",
+        "Bošovice, obecní úřad",
+        "Bošovice, u parku",
+        "Otnice, dělnický dům",
+        "Otnice, hostinec u Marků",
+        "Otnice, Na Konci",
+        "Újezd u Brna, Rychmanov",
+        "Újezd u Brna, městský úřad",
+        "Újezd u Brna, Revoluční",
+        "Sokolnice, železniční stanice"
+       ],
+       "rt": 35
       }
      ],
-     "why": "Sokolnice 14:56 and 16:56 to Dambořice, 35 minutes the direct road (the 16:56 goes round Klobouky u Brna, Bohumilice), Dambořice 15:56 and 17:56 back. Sokolnice 13:56 and Dambořice 14:56 are on the Brno-venkov sheet (151 + 610).",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 30, 3 buses: Sokolnice :26 and :56 to Dambořice, Dambořice :19 and :49 back, 35 minutes each way. The real buses leave Dambořice at :26 and :56."
+    },
+    {
+     "name": "610 Lovčičky",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Sokolnice, železniční stanice",
+       "to": "Lovčičky",
+       "at": [
+        "16:26"
+       ],
+       "lay": 2,
+       "stops": [
+        "Sokolnice, železniční stanice",
+        "Újezd u Brna, Revoluční",
+        "Újezd u Brna, městský úřad",
+        "Újezd u Brna, Rychmanov",
+        "Otnice, Na Konci",
+        "Otnice, hostinec u Marků",
+        "Otnice, dělnický dům",
+        "Lovčičky"
+       ],
+       "rt": 17
+      },
+      {
+       "fr": "Lovčičky",
+       "to": "Sokolnice, železniční stanice",
+       "at": [
+        "15:13"
+       ],
+       "lay": 2,
+       "stops": [
+        "Lovčičky",
+        "Otnice, dělnický dům",
+        "Otnice, hostinec u Marků",
+        "Otnice, Na Konci",
+        "Újezd u Brna, Rychmanov",
+        "Újezd u Brna, městský úřad",
+        "Újezd u Brna, Revoluční",
+        "Sokolnice, železniční stanice"
+       ],
+       "rt": 18
+      }
+     ],
+     "why": "Every 120, 1 bus: Sokolnice 12:26, 14:26, 16:26, 18:26 to Lovčičky, 17 minutes; Lovčičky 13:13, 15:13, 17:13, 19:13 back, 18 minutes. The real buses leave Sokolnice at 14:56, 15:30, 15:56 and 16:26, Lovčičky at 14:13, 15:13, 15:58 and 17:13."
     }
    ],
    "anchor": "15:00"
@@ -1737,241 +1629,145 @@
    "core": [
     "Rousínov, autobusová stanice",
     "Rousínov, Vítovice",
+    "Rousínov, Slavíkovice",
     "Olšany"
    ],
-   "note": "Rousínov – Vítovice and Rousínov – Habrovany – Olšany. One bus runs Rousínov – Vítovice every hour (:05, back :17) until 16:17 and then Rousínov – Olšany by Vítovice (16:35, 17:35; back 17:07, 18:07). In the timetable it stands at the bus station 13:27 – 14:05 and 15:27 – 16:05, when the town line 732 runs (13:40 – 14:00, 15:45 – 15:55, same operator), so the real bus may run 732 too; no IDS JMK vehicle block links those afternoon trips (everyone changes), and joined they need 4 buses with 2-minute turns, apart 4 too (731 one, 732 three), so the lines are apart (card of 732). The other bus runs from Olšany: 13:07 and 15:17 round Rousínov, škola to Slavíkovice and back, 14:17 and 16:17 to Rousínov and 14:35 back. Each bus is one Simutrans line.",
+   "note": "Rousínov – Vítovice, hourly 12:05 – 16:05 (back at :17), and Olšany – Habrovany – Rousínov, about hourly. Until 15:34 the Olšany buses run by Rousínov, škola, two of them on to Slavíkovice; from 16:35 the buses out of Rousínov go to Olšany by Vítovice and mostly come back straight. Simplified: three plain lines, one for each road.",
    "sim": [
     {
      "name": "731",
-     "every": 480,
+     "every": 120,
      "legs": [
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Rousínov, Vítovice",
-       "at": [
-        "13:05"
-       ],
-       "only": [
-        "13:05"
-       ]
-      },
-      {
-       "fr": "Rousínov, Vítovice",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "13:17"
-       ],
-       "only": [
-        "13:17"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Rousínov, Vítovice",
-       "at": [
-        "14:05"
-       ],
-       "only": [
-        "14:05"
-       ]
-      },
-      {
-       "fr": "Rousínov, Vítovice",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "14:17"
-       ],
-       "only": [
-        "14:17"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Rousínov, Vítovice",
-       "at": [
-        "15:05"
-       ],
-       "only": [
-        "15:05"
-       ]
-      },
-      {
-       "fr": "Rousínov, Vítovice",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "15:17"
-       ],
-       "only": [
-        "15:17"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Rousínov, Vítovice",
-       "at": [
-        "16:05"
-       ],
-       "only": [
-        "16:05"
-       ]
-      },
-      {
-       "fr": "Rousínov, Vítovice",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "16:17"
-       ],
-       "only": [
-        "16:17"
-       ]
-      },
       {
        "fr": "Rousínov, autobusová stanice",
        "to": "Olšany",
        "at": [
         "16:35"
        ],
-       "only": [
-        "16:35"
-       ]
-      },
-      {
-       "fr": "Olšany",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "17:07"
-       ],
-       "only": [
-        "17:07"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Olšany",
-       "at": [
-        "17:35"
-       ],
-       "only": [
-        "17:35"
-       ]
-      },
-      {
-       "fr": "Olšany",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "18:07"
-       ],
-       "only": [
-        "18:07"
-       ]
-      }
-     ],
-     "why": "The Vítovice bus: Rousínov 13:05, 14:05, 15:05 and 16:05 to Vítovice and back at :17; Rousínov 16:35 by Vítovice to Olšany, Olšany 17:07 to Rousínov, Rousínov 17:35 to Olšany and Olšany 18:07 back by Vítovice. One bus.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
-    },
-    {
-     "name": "731 Olšany",
-     "every": 480,
-     "legs": [
-      {
-       "fr": "Olšany",
-       "to": "Rousínov, Slavíkovice",
-       "at": [
-        "13:07"
-       ],
-       "only": [
-        "13:07"
-       ]
-      },
-      {
-       "fr": "Rousínov, Slavíkovice",
-       "to": "Olšany",
-       "at": [
-        "13:24"
-       ],
-       "only": [
-        "13:24"
-       ]
-      },
-      {
-       "fr": "Olšany",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "14:17"
-       ],
-       "notvia": [
+       "via": [
         "Rousínov, Vítovice"
        ],
-       "only": [
-        "14:17"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Olšany",
-       "at": [
-        "14:35"
-       ],
-       "notvia": [
-        "Rousínov, Vítovice"
-       ],
-       "only": [
-        "14:35"
-       ]
-      },
-      {
-       "fr": "Olšany",
-       "to": "Rousínov, Slavíkovice",
-       "at": [
-        "15:17"
-       ],
-       "only": [
-        "15:17"
-       ]
-      },
-      {
-       "fr": "Rousínov, Slavíkovice",
-       "to": "Olšany",
-       "at": [
-        "15:34"
-       ],
-       "only": [
-        "15:34"
-       ]
-      },
-      {
-       "fr": "Olšany",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
-        "16:17"
-       ],
-       "notvia": [
-        "Rousínov, Vítovice"
-       ],
-       "only": [
-        "16:17"
-       ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Olšany",
-       "untimed": true,
-       "rt": 10,
+       "lay": 2,
        "stops": [
         "Rousínov, autobusová stanice",
+        "Rousínov, zdravotní středisko",
+        "Rousínov, betonárka",
+        "Rousínov, Královopolské Vážany",
+        "Rousínov, Vítovice",
+        "Habrovany",
+        "Olšany, lom",
         "Olšany"
        ],
-       "note": "empty to Olšany for the next round"
+       "rt": 20
+      },
+      {
+       "fr": "Olšany",
+       "to": "Rousínov, autobusová stanice",
+       "at": [
+        "16:17"
+       ],
+       "lay": 2,
+       "stops": [
+        "Olšany",
+        "Olšany, lom",
+        "Habrovany",
+        "Rousínov, škola",
+        "Rousínov, autobusová stanice"
+       ],
+       "rt": 10
       }
      ],
-     "why": "The Olšany bus: Olšany 13:07 by Habrovany and Rousínov, škola to Slavíkovice, back 13:24; Olšany 14:17 to Rousínov, back 14:35; Olšany 15:17 to Slavíkovice, back 15:34; Olšany 16:17 to Rousínov (then the bus is free).",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 120, 1 bus: Rousínov 12:35, 14:35, 16:35, 18:35 by Vítovice to Olšany, 20 minutes; Olšany 12:17, 14:17, 16:17, 18:17 straight back by Rousínov, škola, 10 minutes. With 731 Slavíkovice in the other hours Olšany has a bus every hour, as in the timetable."
+    },
+    {
+     "name": "731 Vítovice",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Rousínov, autobusová stanice",
+       "to": "Rousínov, Vítovice",
+       "at": [
+        "15:05"
+       ],
+       "notvia": [
+        "Olšany"
+       ],
+       "lay": 2,
+       "stops": [
+        "Rousínov, autobusová stanice",
+        "Rousínov, zdravotní středisko",
+        "Rousínov, betonárka",
+        "Rousínov, Královopolské Vážany",
+        "Rousínov, Vítovice"
+       ],
+       "rt": 10
+      },
+      {
+       "fr": "Rousínov, Vítovice",
+       "to": "Rousínov, autobusová stanice",
+       "at": [
+        "15:17"
+       ],
+       "lay": 2,
+       "stops": [
+        "Rousínov, Vítovice",
+        "Rousínov, Královopolské Vážany",
+        "Rousínov, betonárka",
+        "Rousínov, zdravotní středisko",
+        "Rousínov, autobusová stanice"
+       ],
+       "rt": 10
+      }
+     ],
+     "why": "Every 60, 1 bus: Rousínov :05 to Vítovice, Vítovice :17 back, 10 minutes each way, as the real buses until 16:17."
+    },
+    {
+     "name": "731 Slavíkovice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Olšany",
+       "to": "Rousínov, Slavíkovice",
+       "at": [
+        "13:07"
+       ],
+       "lay": 2,
+       "core_to": "Rousínov, autobusová stanice",
+       "stops": [
+        "Olšany",
+        "Olšany, lom",
+        "Habrovany",
+        "Rousínov, škola",
+        "Rousínov, autobusová stanice",
+        "Rousínov, Slavíkovice"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Rousínov, Slavíkovice",
+       "to": "Olšany",
+       "knot": "Rousínov, autobusová stanice",
+       "knot_at": [
+        "13:40"
+       ],
+       "knot_rt": 6,
+       "notvia": [
+        "Rousínov, Vítovice"
+       ],
+       "lay": 2,
+       "stops": [
+        "Rousínov, Slavíkovice",
+        "Rousínov, rozcestí k železniční stanici 0.1",
+        "Rousínov, autobusová stanice",
+        "Rousínov, škola",
+        "Habrovany",
+        "Olšany, lom",
+        "Olšany"
+       ],
+       "rt": 16
+      }
+     ],
+     "why": "Every 120, 1 bus: Olšany 13:07, 15:07, 17:07, 19:07 by Rousínov, škola and the bus station to Slavíkovice, 15 minutes; Slavíkovice 13:34, 15:34, 17:34, 19:34 back (the bus station :40), 16 minutes. The real buses to Slavíkovice leave Olšany at 13:07 and 15:17, and the bus station back at 13:40 and 15:40."
     }
    ]
   },
@@ -1981,7 +1777,7 @@
     "Rousínov, Kroužek",
     "Rousínov, Čechyně, náves"
    ],
-   "note": "A small town line in Rousínov: the bus station – Rousínovec – Kroužek – Čechyně, náves. Afternoon: 13:40 to Kroužek, on 13:45 to Čechyně, náves, back 13:55 (the bus station 14:00); 15:45 to Kroužek and back 15:50. Kroužek, Rousínovec and Čechyně, náves have no other bus. In the timetable one bus turns at Kroužek and Čechyně in the same minute, back the way it came, and no IDS JMK feed link shows it; with 2-minute turns the five trips take three buses (each its own Simutrans line, with runs without passengers). In the timetable the 731 Vítovice bus is free for these trips (card of 731); joined they need as many buses as apart, so the lines are apart.",
+   "note": "A small town line in Rousínov: the bus station – Rousínovec – Kroužek and the bus station – Čechyně, náves. Afternoon: 12:35 to Čechyně and back 12:40; 13:40 to Kroužek, 13:45 back through the bus station (13:50) to Čechyně, 13:55 back; 15:45 to Kroužek and back 15:50. Kroužek, Rousínovec and Čechyně, náves have no other bus. Simplified: one line, to Kroužek and back and to Čechyně and back.",
    "sim": [
     {
      "name": "732",
@@ -1991,134 +1787,59 @@
        "fr": "Rousínov, autobusová stanice",
        "to": "Rousínov, Kroužek",
        "at": [
-        "13:40"
-       ],
-       "only": [
-        "13:40"
-       ]
-      },
-      {
-       "fr": "Rousínov, Kroužek",
-       "to": "Rousínov, autobusová stanice",
-       "untimed": true,
-       "rt": 5,
-       "stops": [
-        "Rousínov, Kroužek",
-        "Rousínov, autobusová stanice"
-       ],
-       "note": "empty, no stops on the way"
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Rousínov, Kroužek",
-       "at": [
+        "13:40",
         "15:45"
        ],
+       "lay": 2,
        "only": [
+        "13:40",
         "15:45"
        ]
       },
       {
        "fr": "Rousínov, Kroužek",
        "to": "Rousínov, autobusová stanice",
-       "untimed": true,
-       "rt": 5,
-       "stops": [
-        "Rousínov, Kroužek",
-        "Rousínov, autobusová stanice"
-       ],
-       "note": "empty, no stops on the way"
-      }
-     ],
-     "why": "Bus station 13:40 to Kroužek, back to the bus station without passengers, 15:45 to Kroužek, then back without passengers. One bus.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
-    },
-    {
-     "name": "732 B",
-     "every": 480,
-     "legs": [
-      {
-       "fr": "Rousínov, Kroužek",
-       "to": "Rousínov, Čechyně, náves",
        "at": [
-        "13:45"
-       ],
-       "only": [
-        "13:45"
-       ]
-      },
-      {
-       "fr": "Rousínov, Čechyně, náves",
-       "to": "Rousínov, Kroužek",
-       "untimed": true,
-       "rt": 10,
-       "stops": [
-        "Rousínov, Čechyně, náves",
-        "Rousínov, Kroužek"
-       ],
-       "note": "empty, no stops on the way (by the bus station)"
-      },
-      {
-       "fr": "Rousínov, Kroužek",
-       "to": "Rousínov, autobusová stanice",
-       "at": [
+        "13:45",
         "15:50"
        ],
+       "lay": 2,
        "only": [
+        "13:45",
         "15:50"
        ]
       },
       {
        "fr": "Rousínov, autobusová stanice",
-       "to": "Rousínov, Kroužek",
-       "untimed": true,
-       "rt": 5,
-       "stops": [
-        "Rousínov, autobusová stanice",
-        "Rousínov, Kroužek"
+       "to": "Rousínov, Čechyně, náves",
+       "at": [
+        "12:35",
+        "13:50"
        ],
-       "note": "empty, no stops on the way"
-      }
-     ],
-     "why": "Kroužek 13:45 to Čechyně, náves, back to Kroužek without passengers, 15:50 to the bus station, then to Kroužek without passengers. One bus.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
-    },
-    {
-     "name": "732 C",
-     "every": 480,
-     "legs": [
+       "lay": 0,
+       "only": [
+        "12:35",
+        "13:50"
+       ]
+      },
       {
        "fr": "Rousínov, Čechyně, náves",
        "to": "Rousínov, autobusová stanice",
        "at": [
+        "12:40",
         "13:55"
        ],
+       "lay": 2,
        "only": [
+        "12:40",
         "13:55"
        ]
-      },
-      {
-       "fr": "Rousínov, autobusová stanice",
-       "to": "Rousínov, Čechyně, náves",
-       "untimed": true,
-       "rt": 5,
-       "stops": [
-        "Rousínov, autobusová stanice",
-        "Rousínov, Čechyně, náves"
-       ],
-       "note": "empty, no stops on the way"
       }
      ],
-     "why": "Čechyně, náves 13:55 to the bus station (14:00), then back to Čechyně without passengers. One bus.",
+     "why": "Bus station 13:40, 15:45 to Kroužek; Kroužek 13:45, 15:50 back to the bus station; bus station 12:35, 13:50 to Čechyně, náves; Čechyně 12:40, 13:55 back to the bus station. 5 minutes each. The 13:45 from Kroužek runs through the bus station to Čechyně, passengers stay on. 3 buses (two lines, one to each end, need 4); the timetable turns the bus at Kroužek and Čechyně in the same minute.",
      "window": [
       "12:00",
-      "19:30"
+      "20:00"
      ]
     }
    ]
@@ -2129,203 +1850,191 @@
     "Vyškov, Dědice, kasárna",
     "Vyškov, Opatovice, náves",
     "Vyškov, Rychtářov, točna",
+    "Studnice",
     "Nové Sady"
    ],
-   "note": "Vyškov – Dědice – Opatovice and Vyškov – Dědice – Lhota – Rychtářov – Studnice – Nové Sady (five operators share the line). Opatovice: Vyškov 13:10, 14:10, 15:30, 16:30, 17:50; Opatovice 13:40, 14:28, 15:55, 16:55, 18:25. Nové Sady: Vyškov 13:30, 14:55, 16:50, 18:20 (13:30 and 18:20 round Opatovice), Nové Sady 12:33, 14:18, 15:44, 17:33. Five operators share the line; the game pairs the trips into two buses that switch between the roads: one line. Short trips Vyškov – Dědice, kasárna (13:50, 16:10, 17:20, 18:50; back 14:10, 16:30, 17:30, 19:00), Vyškov – Rychtářov (14:30; back 13:16, 15:15) and Vyškov – Studnice (15:50) are off the pattern; their stops are on the line. Dědice, kasárna 16:25 to Vyškov is the 756 from Podivice running on (card of 756).",
+   "note": "Vyškov – Dědice, every 20 to 30 minutes, and on to Opatovice, to Rychtářov or by Rychtářov and Studnice to Nové Sady (five operators share the line). Simplified: three plain lines, together as many buses through Dědice as in the timetable. The short trips to Dědice, kasárna have no slots of their own: their road is on all three lines. Dědice, kasárna 16:25 to Vyškov is the 756 from Podivice running on (card of 756).",
    "sim": [
     {
      "name": "750",
-     "every": 480,
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Vyškov, autobusové nádraží",
+       "to": "Nové Sady",
+       "at": [
+        "16:50"
+       ],
+       "lay": 2,
+       "core_to": "Studnice",
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, železniční stanice",
+        "Vyškov, Dělnický dům",
+        "Vyškov, Rostex",
+        "Vyškov, hotel Dukla",
+        "Vyškov, Dědice, u hřbitova",
+        "Vyškov, Dědice, náměstí Svobody",
+        "Vyškov, Dědice, kasárna",
+        "Vyškov, Dědice, rozcestí Opatovice 2.0",
+        "Vyškov, Hamiltony",
+        "Vyškov, Lhota, u školy",
+        "Vyškov, Lhota",
+        "Vyškov, Pařezovice, rozcestí 0.5",
+        "Vyškov, Rychtářov",
+        "Vyškov, Rychtářov, Rohlina",
+        "Studnice, Doubrava",
+        "Studnice",
+        "Studnice, Odrůvky",
+        "Nové Sady"
+       ],
+       "rt": 42
+      },
+      {
+       "fr": "Nové Sady",
+       "to": "Vyškov, autobusové nádraží",
+       "at": [
+        "17:34"
+       ],
+       "lay": 2,
+       "stops": [
+        "Nové Sady",
+        "Studnice, Odrůvky",
+        "Studnice",
+        "Studnice, Doubrava",
+        "Vyškov, Rychtářov, točna",
+        "Vyškov, Rychtářov",
+        "Vyškov, Pařezovice, rozcestí 0.5",
+        "Vyškov, Lhota",
+        "Vyškov, Lhota, u školy",
+        "Vyškov, Hamiltony",
+        "Vyškov, Dědice, rozcestí Opatovice 2.0",
+        "Vyškov, Dědice, kasárna",
+        "Vyškov, Dědice, náměstí Svobody",
+        "Vyškov, Dědice, u hřbitova",
+        "Vyškov, hotel Dukla",
+        "Vyškov, Rostex",
+        "Vyškov, Dělnický dům",
+        "Vyškov, železniční stanice",
+        "Vyškov, autobusové nádraží"
+       ],
+       "rt": 42
+      }
+     ],
+     "why": "Every 90, 1 bus: Vyškov 12:20, 13:50, 15:20, 16:50, 18:20, 19:50 by Dědice, Rychtářov and Studnice to Nové Sady; Nové Sady 13:04, 14:34, 16:04, 17:34, 19:04 back. 42 minutes each way. The real buses leave Vyškov at 13:30, 14:55, 15:50 (to Studnice), 16:50 and 18:20, Nové Sady at 12:33, 14:18, 15:44 and 17:33."
+    },
+    {
+     "name": "750 Opatovice",
+     "every": 60,
      "legs": [
       {
        "fr": "Vyškov, autobusové nádraží",
        "to": "Vyškov, Opatovice, náves",
        "at": [
-        "13:10"
-       ],
-       "only": [
-        "13:10"
-       ]
-      },
-      {
-       "fr": "Vyškov, Opatovice, náves",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "13:40"
-       ],
-       "only": [
-        "13:40"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Vyškov, Opatovice, náves",
-       "at": [
         "14:10"
        ],
-       "only": [
-        "14:10"
-       ]
+       "lay": 2,
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, železniční stanice",
+        "Vyškov, Dělnický dům",
+        "Vyškov, Rostex",
+        "Vyškov, hotel Dukla",
+        "Vyškov, Dědice, u hřbitova",
+        "Vyškov, Dědice, náměstí Svobody",
+        "Vyškov, Dědice, kasárna",
+        "Vyškov, Dědice, rozcestí Opatovice 2.0",
+        "Vyškov, Opatovice, u mlýna",
+        "Vyškov, Opatovice, náves"
+       ],
+       "rt": 18
       },
       {
        "fr": "Vyškov, Opatovice, náves",
        "to": "Vyškov, autobusové nádraží",
        "at": [
-        "14:28"
+        "15:53"
        ],
-       "lay": 0,
-       "only": [
-        "14:28"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Nové Sady",
-       "at": [
-        "14:55"
+       "lay": 2,
+       "stops": [
+        "Vyškov, Opatovice, náves",
+        "Vyškov, Opatovice, bytovky",
+        "Vyškov, Dědice, rozcestí Opatovice 2.0",
+        "Vyškov, Dědice, kasárna",
+        "Vyškov, Dědice, náměstí Svobody",
+        "Vyškov, Dědice, u hřbitova",
+        "Vyškov, hotel Dukla",
+        "Vyškov, Rostex",
+        "Vyškov, Dělnický dům",
+        "Vyškov, železniční stanice",
+        "Vyškov, autobusové nádraží"
        ],
-       "only": [
-        "14:55"
-       ]
-      },
-      {
-       "fr": "Nové Sady",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "15:44"
-       ],
-       "only": [
-        "15:44"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Nové Sady",
-       "at": [
-        "16:50"
-       ],
-       "only": [
-        "16:50"
-       ]
-      },
-      {
-       "fr": "Nové Sady",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "17:33"
-       ],
-       "lay": 1,
-       "only": [
-        "17:33"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Nové Sady",
-       "at": [
-        "18:20"
-       ],
-       "only": [
-        "18:20"
-       ]
-      },
-      {
-       "fr": "Nové Sady",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "12:33"
-       ],
-       "only": [
-        "12:33"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Nové Sady",
-       "at": [
-        "13:30"
-       ],
-       "only": [
-        "13:30"
-       ]
-      },
-      {
-       "fr": "Nové Sady",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "14:18"
-       ],
-       "lay": 1,
-       "only": [
-        "14:18"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Vyškov, Opatovice, náves",
-       "at": [
-        "15:30"
-       ],
-       "only": [
-        "15:30"
-       ]
-      },
-      {
-       "fr": "Vyškov, Opatovice, náves",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "15:55"
-       ],
-       "only": [
-        "15:55"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Vyškov, Opatovice, náves",
-       "at": [
-        "16:30"
-       ],
-       "only": [
-        "16:30"
-       ]
-      },
-      {
-       "fr": "Vyškov, Opatovice, náves",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "16:55"
-       ],
-       "only": [
-        "16:55"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Vyškov, Opatovice, náves",
-       "at": [
-        "17:50"
-       ],
-       "only": [
-        "17:50"
-       ]
-      },
-      {
-       "fr": "Vyškov, Opatovice, náves",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "18:25"
-       ],
-       "only": [
-        "18:25"
-       ]
+       "rt": 15
       }
      ],
-     "why": "Two buses. First: Vyškov 13:10 to Opatovice, back 13:40; 14:10, back 14:28 (it turns in the same minute); Vyškov 14:55 to Nové Sady, back 15:44; 16:50 to Nové Sady, back 17:33; 18:20 round Opatovice to Nové Sady. Second: Nové Sady 12:33 to Vyškov; 13:30 round Opatovice to Nové Sady, back 14:18; Vyškov 15:30, 16:30, 17:50 to Opatovice, back 15:55, 16:55, 18:25. Each bus starts the other one's day in the next cycle. Opatovice 15 to 18 minutes, Nové Sady 42 (47 round Opatovice).",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 60, 1 bus: Vyškov :10 to Opatovice, 18 minutes; Opatovice :53 back, 15 minutes. The real buses leave Vyškov at :10, :30 and :50, Opatovice mostly at :55."
+    },
+    {
+     "name": "750 Rychtářov",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Vyškov, autobusové nádraží",
+       "to": "Vyškov, Rychtářov, točna",
+       "at": [
+        "14:30"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, železniční stanice",
+        "Vyškov, Dělnický dům",
+        "Vyškov, Rostex",
+        "Vyškov, hotel Dukla",
+        "Vyškov, Dědice, u hřbitova",
+        "Vyškov, Dědice, náměstí Svobody",
+        "Vyškov, Dědice, kasárna",
+        "Vyškov, Dědice, rozcestí Opatovice 2.0",
+        "Vyškov, Opatovice, u mlýna",
+        "Vyškov, Opatovice, náves",
+        "Vyškov, Opatovice, bytovky",
+        "Vyškov, Hamiltony",
+        "Vyškov, Lhota, u školy",
+        "Vyškov, Lhota",
+        "Vyškov, Pařezovice, rozcestí 0.5",
+        "Vyškov, Rychtářov",
+        "Vyškov, Rychtářov, točna"
+       ],
+       "rt": 32
+      },
+      {
+       "fr": "Vyškov, Rychtářov, točna",
+       "to": "Vyškov, autobusové nádraží",
+       "at": [
+        "15:15"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vyškov, Rychtářov, točna",
+        "Vyškov, Rychtářov",
+        "Vyškov, Pařezovice, rozcestí 0.5",
+        "Vyškov, Lhota",
+        "Vyškov, Lhota, u školy",
+        "Vyškov, Hamiltony",
+        "Vyškov, Dědice, rozcestí Opatovice 2.0",
+        "Vyškov, Dědice, kasárna",
+        "Vyškov, Dědice, náměstí Svobody",
+        "Vyškov, Dědice, u hřbitova",
+        "Vyškov, hotel Dukla",
+        "Vyškov, Rostex",
+        "Vyškov, Dělnický dům",
+        "Vyškov, železniční stanice",
+        "Vyškov, autobusové nádraží"
+       ],
+       "rt": 24
+      }
+     ],
+     "why": "Every 120, 1 bus: Vyškov 12:30, 14:30, 16:30, 18:30 round Opatovice to Rychtářov, točna, 32 minutes; Rychtářov 13:15, 15:15, 17:15, 19:15 straight back, 24 minutes. The real buses to Rychtářov leave at 12:50 (straight) and 14:30, back at 13:16 and 15:15."
     }
    ]
   },
@@ -2337,135 +2046,77 @@
     "Podivice",
     "Vyškov, Dědice, kasárna"
    ],
-   "note": "Vyškov – Pustiměř – Radslavice – Podivice, and short trips to Radslavice, Radslavičky. Each of the two buses is one Simutrans line. One bus runs on as 750 (IDS JMK vehicle block): Podivice 15:57 round Radslavice and sídliště V. Nejedlého to Dědice, kasárna (16:25), on as 750 to Vyškov (16:35).",
+   "note": "Vyškov – Pustiměř – Radslavice – Podivice, about hourly, some trips only to Radslavičky. One bus runs on as 750 (IDS JMK vehicle block): Podivice 15:57 round Radslavice and sídliště V. Nejedlého to Dědice, kasárna (16:25), on as 750 to Vyškov (16:35). In the evening one bus runs Podivice – Dědice, kasárna and back. Simplified: Vyškov – Podivice is one plain line every 120.",
    "sim": [
     {
      "name": "756",
-     "every": 480,
+     "every": 120,
      "legs": [
       {
        "fr": "Vyškov, autobusové nádraží",
        "to": "Podivice",
        "at": [
-        "13:07"
+        "14:07"
        ],
-       "only": [
-        "13:07"
-       ]
-      },
-      {
-       "fr": "Podivice",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "13:51"
-       ],
-       "only": [
-        "13:51"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Radslavice, Radslavičky",
-       "at": [
-        "15:02"
-       ],
-       "only": [
-        "15:02"
-       ]
-      },
-      {
-       "fr": "Radslavice, Radslavičky",
-       "to": "Vyškov, autobusové nádraží",
-       "untimed": true,
-       "rt": 20,
+       "lay": 2,
+       "core_to": "Radslavice, Radslavičky",
        "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, železniční stanice",
+        "Vyškov, u podchodu",
+        "Vyškov, Dukelská nákupní středisko",
+        "Vyškov, Sochorova",
+        "Vyškov, Remagg",
+        "Vyškov, letiště",
+        "Pustiměř, u kříže",
+        "Pustiměř, rozcestí 0.1",
+        "Pustiměř, náves",
+        "Radslavice",
         "Radslavice, Radslavičky",
-        "Vyškov, autobusové nádraží"
+        "Pustiměř, kamenolom",
+        "Zelená Hora",
+        "Podivice, Terezička",
+        "Podivice"
        ],
-       "note": "empty, no passengers"
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Podivice",
-       "at": [
-        "16:17"
-       ],
-       "only": [
-        "16:17"
-       ]
-      },
-      {
-       "fr": "Podivice",
-       "to": "Vyškov, Dědice, kasárna",
-       "at": [
-        "18:04"
-       ],
-       "only": [
-        "18:04"
-       ]
-      },
-      {
-       "fr": "Vyškov, Dědice, kasárna",
-       "to": "Podivice",
-       "at": [
-        "18:32"
-       ],
-       "only": [
-        "18:32"
-       ]
+       "rt": 41
       },
       {
        "fr": "Podivice",
        "to": "Vyškov, autobusové nádraží",
-       "untimed": true,
-       "rt": 30,
+       "knot": "Radslavice, Radslavičky",
+       "knot_at": [
+        "13:20"
+       ],
+       "knot_rt": 16,
+       "lay": 2,
+       "core_to": "Pustiměř, náves",
        "stops": [
         "Podivice",
+        "Podivice, Terezička",
+        "Zelená Hora",
+        "Pustiměř, kamenolom",
+        "Radslavice, Radslavičky",
+        "Radslavice",
+        "Pustiměř, náves",
+        "Pustiměř, rozcestí 0.1",
+        "Pustiměř, u kříže",
+        "Vyškov, letiště",
+        "Vyškov, Remagg",
+        "Vyškov, Sochorova",
+        "Vyškov, Dukelská nákupní středisko",
+        "Vyškov, u podchodu",
+        "Vyškov, železniční stanice",
         "Vyškov, autobusové nádraží"
        ],
-       "note": "empty, no passengers"
+       "rt": 40
       }
      ],
-     "why": "One bus: Vyškov 13:07 to Podivice, back 13:51; Vyškov 15:02 to Radslavičky and back empty; Vyškov 16:17 to Podivice; Podivice 18:04 to Dědice, kasárna and back 18:32; then empty to Vyškov.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 120, 1 bus: Vyškov 12:07, 14:07, 16:07, 18:07 by Radslavice to Podivice, 41 minutes; Podivice 13:04, 15:04, 17:04, 19:04 back by Radslavice, 40 minutes. The real buses leave Vyškov at 13:07, 14:07, 15:02 and 16:17, Podivice at 13:04, 13:51 and 19:29 and Radslavičky at 14:35."
     },
     {
      "name": "756 + 750",
      "every": 480,
      "legs": [
-      {
-       "fr": "Podivice",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "13:04"
-       ],
-       "only": [
-        "13:04"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Radslavice, Radslavičky",
-       "at": [
-        "14:07"
-       ],
-       "only": [
-        "14:07"
-       ]
-      },
-      {
-       "fr": "Radslavice, Radslavičky",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "14:35"
-       ],
-       "only": [
-        "14:35"
-       ]
-      },
       {
        "fr": "Vyškov, autobusové nádraží",
        "to": "Podivice",
@@ -2506,23 +2157,45 @@
        ],
        "rt": 10,
        "untimed": true
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Podivice",
-       "untimed": true,
-       "rt": 35,
-       "stops": [
-        "Vyškov, autobusové nádraží",
-        "Podivice"
-       ],
-       "note": "empty, no passengers"
       }
      ],
-     "why": "The other bus: Podivice 13:04 to Vyškov; Vyškov 14:07 to Radslavičky, back 14:35; Vyškov 15:17 to Podivice; Podivice 15:57 to Dědice, kasárna, on at once as 750 to Vyškov (16:35); then empty to Podivice.",
+     "why": "Vyškov 15:17 as 756 straight to Podivice (15:50); Podivice 15:57 by Radslavice to Dědice, kasárna (16:25), on at once as 750 to Vyškov (16:35), passengers stay on. 1 bus.",
      "window": [
       "12:00",
       "19:30"
+     ]
+    },
+    {
+     "name": "756 Dědice",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Podivice",
+       "to": "Vyškov, Dědice, kasárna",
+       "at": [
+        "18:04"
+       ],
+       "lay": 2,
+       "only": [
+        "18:04"
+       ]
+      },
+      {
+       "fr": "Vyškov, Dědice, kasárna",
+       "to": "Podivice",
+       "at": [
+        "18:32"
+       ],
+       "lay": 2,
+       "only": [
+        "18:32"
+       ]
+      }
+     ],
+     "why": "Podivice 18:04 by Radslavice to Dědice, kasárna; Dědice 18:32 back. 26 minutes each way, 1 bus.",
+     "window": [
+      "12:00",
+      "20:00"
      ]
     }
    ]
@@ -2584,51 +2257,53 @@
     "Vyškov, autobusové nádraží",
     "Lysovice, obecní úřad"
    ],
-   "note": "Vyškov – Rostěnice-Zvonovice – Lysovice, one bus (two in the game, one turn at Lysovice being too short): Vyškov 14:05, 15:05, 16:35, 18:35, Lysovice 13:05, 14:35, 15:35, 16:55.",
+   "note": "Vyškov – Rostěnice-Zvonovice – Lysovice, five trips each way: Vyškov 12:05, 14:05, 15:05, 16:35, 18:35, Lysovice 13:05, 14:35, 15:35, 16:55, 19:35. Simplified: one plain line every 60.",
    "sim": [
     {
      "name": "751",
-     "every": 480,
+     "every": 60,
      "legs": [
       {
        "fr": "Vyškov, autobusové nádraží",
        "to": "Lysovice, obecní úřad",
        "at": [
-        "14:05",
-        "15:05",
-        "16:35",
-        "18:35"
+        "15:05"
        ],
-       "only": [
-        "14:05",
-        "15:05",
-        "16:35",
-        "18:35"
-       ]
+       "lay": 2,
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, nemocnice",
+        "Vyškov, Drnovská Bioveta",
+        "Rostěnice-Zvonovice, Rostěnice",
+        "Rostěnice-Zvonovice, Rostěnice, náves",
+        "Rostěnice-Zvonovice, Zvonovice",
+        "Lysovice, kulturní dům",
+        "Lysovice, obecní úřad"
+       ],
+       "rt": 20
       },
       {
        "fr": "Lysovice, obecní úřad",
        "to": "Vyškov, autobusové nádraží",
        "at": [
-        "13:05",
-        "14:35",
-        "15:35",
-        "16:55"
+        "15:35"
        ],
        "lay": 2,
-       "only": [
-        "13:05",
-        "14:35",
-        "15:35",
-        "16:55"
-       ]
+       "stops": [
+        "Lysovice, obecní úřad",
+        "Lysovice, kulturní dům",
+        "Rostěnice-Zvonovice, Zvonovice",
+        "Rostěnice-Zvonovice, Rostěnice, náves",
+        "Rostěnice-Zvonovice, Rostěnice",
+        "Luleč, rozcestí",
+        "Vyškov, Drnovská Bioveta",
+        "Vyškov, nemocnice",
+        "Vyškov, autobusové nádraží"
+       ],
+       "rt": 20
       }
      ],
-     "why": "Vyškov – Lysovice, 20 minutes; the real trips. The 16:55 from Lysovice leaves in the minute the bus arrives; with 2 minutes there it takes two buses.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 60, 1 bus: Vyškov :05 to Lysovice, Lysovice :35 back, 20 minutes each way."
     }
    ]
   },
@@ -2639,55 +2314,64 @@
     "Prusy-Boškůvky, Boškůvky",
     "Vážany"
    ],
-   "note": "Vyškov – Topolany – Moravské Prusy – Boškůvky – Vážany: Vyškov 14:08, 14:41, 15:11, 16:36, 18:26, Vážany 13:02, 14:43, 15:09, 15:43, 17:13. Two buses between 14:40 and 15:30, one otherwise.",
+   "note": "Vyškov – Topolany – Moravské Prusy – Boškůvky – Vážany: Vyškov 12:11, 14:08, 14:41, 15:11, 16:36, 18:26, Vážany 13:02, 14:43, 15:09, 15:43, 17:13. Simplified: one plain line every 60.",
    "sim": [
     {
      "name": "752",
-     "every": 480,
+     "every": 60,
      "legs": [
       {
        "fr": "Vyškov, autobusové nádraží",
        "to": "Vážany",
        "at": [
-        "14:08",
-        "14:41",
-        "15:11",
-        "16:36",
-        "18:26"
+        "15:11"
        ],
-       "only": [
-        "14:08",
-        "14:41",
-        "15:11",
-        "16:36",
-        "18:26"
-       ]
+       "lay": 2,
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, železniční stanice",
+        "Vyškov, u podchodu",
+        "Vyškov, Tržiště",
+        "Vyškov, Marchanice",
+        "Křižanovice u Vyškova, rozcestí 0.2",
+        "Topolany",
+        "Prusy-Boškůvky, Moravské Prusy, ZD",
+        "Prusy-Boškůvky, Moravské Prusy, křižovatka",
+        "Prusy-Boškůvky, Boškůvky",
+        "Prusy-Boškůvky, Moravské Prusy, křižovatka",
+        "Prusy-Boškůvky, Moravské Prusy, pošta",
+        "Vážany, na Hraničkách",
+        "Vážany"
+       ],
+       "rt": 28
       },
       {
        "fr": "Vážany",
        "to": "Vyškov, autobusové nádraží",
        "at": [
-        "13:02",
-        "14:43",
-        "15:09",
-        "15:43",
-        "17:13"
+        "15:41"
        ],
        "lay": 2,
-       "only": [
-        "13:02",
-        "14:43",
-        "15:09",
-        "15:43",
-        "17:13"
-       ]
+       "stops": [
+        "Vážany",
+        "Vážany, na Hraničkách",
+        "Prusy-Boškůvky, Moravské Prusy, pošta",
+        "Prusy-Boškůvky, Moravské Prusy, křižovatka",
+        "Prusy-Boškůvky, Boškůvky",
+        "Prusy-Boškůvky, Moravské Prusy, křižovatka",
+        "Prusy-Boškůvky, Moravské Prusy, ZD",
+        "Topolany",
+        "Křižanovice u Vyškova, rozcestí 0.2",
+        "Vyškov, Marchanice",
+        "Vyškov, Tržiště",
+        "Vyškov, u podchodu",
+        "Vyškov, železniční stanice",
+        "Vyškov, autobusové nádraží"
+       ],
+       "rt": 28
       }
      ],
-     "why": "Vyškov – Vážany through Boškůvky, 28 minutes; back without Boškůvky, 22 minutes; the real trips. At Vážany the 15:09 leaves in the minute the 14:41 arrives; with 2 minutes there it takes three buses.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 60, 1 bus: Vyškov :11 through Boškůvky to Vážany, Vážany :41 back through Boškůvky, 28 minutes each way. In the afternoon only the 13:02 back calls at Boškůvky in the timetable."
     }
    ]
   },
@@ -2701,82 +2385,74 @@
     "Morkovice-Slížany, Morkovice, náměstí",
     "Ivanovice na Hané, autobusová stanice"
    ],
-   "note": "Vyškov – Rybníček – Medlovice – Švábenice – Dětkovice – Pačlavice (– Morkovice): Vyškov 14:41, 16:16, 17:21, 18:21, Pačlavice 12:59, 15:34, 17:04, 19:09. Vyškov 15:21 to Morkovice and Morkovice 16:28 back are off the pattern (the road of 983). Short trips to and from Dětkovice (13:54, 14:09; 14:37) and Ivanovice – Pačlavice (13:46, 13:57, 14:37, 18:04, 18:21) are off the pattern; their stops are on 753, 754 and 983. One bus runs on as 754 (IDS JMK vehicle block): Vyškov 15:04 to Medlovice, rozcestí (15:25), on as 754 to Orlovice (15:34).",
+   "note": "Vyškov – Rybníček – Medlovice – Švábenice – Dětkovice – Pačlavice – Morkovice, about hourly; most trips turn at Pačlavice, two at Dětkovice, and short trips run Ivanovice – Švábenice – Pačlavice. One bus runs on as 754 (IDS JMK vehicle block): Vyškov 15:04 to Medlovice, rozcestí (15:25), on as 754 to Orlovice (15:34). Simplified: Vyškov – Morkovice every 60 and Ivanovice – Pačlavice every 120.",
    "sim": [
+    {
+     "name": "753",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Vyškov, autobusové nádraží",
+       "to": "Morkovice-Slížany, Morkovice, náměstí",
+       "at": [
+        "15:21"
+       ],
+       "lay": 2,
+       "core_to": "Dětkovice",
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, železniční stanice",
+        "Vyškov, Dukelská u čistírny",
+        "Vyškov, Tržiště",
+        "Vyškov, Marchanice",
+        "Křižanovice u Vyškova, rozcestí 0.2",
+        "Hoštice-Heroltice, Heroltice, rozcestí",
+        "Rybníček, statek",
+        "Rybníček",
+        "Medlovice, rozcestí 1.0",
+        "Švábenice",
+        "Dětkovice",
+        "Pačlavice",
+        "Pačlavice, Pornice",
+        "Morkovice-Slížany, Morkovice, náměstí"
+       ],
+       "rt": 36
+      },
+      {
+       "fr": "Morkovice-Slížany, Morkovice, náměstí",
+       "to": "Vyškov, autobusové nádraží",
+       "knot": "Dětkovice",
+       "knot_at": [
+        "16:37"
+       ],
+       "knot_rt": 9,
+       "lay": 2,
+       "stops": [
+        "Morkovice-Slížany, Morkovice, náměstí",
+        "Pačlavice, Pornice",
+        "Pačlavice",
+        "Dětkovice",
+        "Švábenice",
+        "Medlovice, rozcestí 1.0",
+        "Rybníček",
+        "Rybníček, statek",
+        "Hoštice-Heroltice, Heroltice, rozcestí",
+        "Křižanovice u Vyškova, rozcestí 0.2",
+        "Vyškov, Marchanice",
+        "Vyškov, Tržiště",
+        "Vyškov, u podchodu",
+        "Vyškov, železniční stanice",
+        "Vyškov, autobusové nádraží"
+       ],
+       "rt": 36
+      }
+     ],
+     "why": "Every 60, 2 buses: Vyškov :21 to Morkovice, Morkovice :28 back (Pačlavice :34), 36 minutes each way. The real buses leave Vyškov at uneven minutes between 12:11 and 18:21 and mostly turn at Pačlavice, 6 minutes before Morkovice."
+    },
     {
      "name": "753 + 754",
      "every": 480,
      "legs": [
-      {
-       "fr": "Pačlavice",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "12:59"
-       ],
-       "only": [
-        "12:59"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Pačlavice",
-       "at": [
-        "14:41"
-       ],
-       "only": [
-        "14:41"
-       ]
-      },
-      {
-       "fr": "Pačlavice",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "15:34"
-       ],
-       "only": [
-        "15:34"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Pačlavice",
-       "at": [
-        "16:16"
-       ],
-       "only": [
-        "16:16"
-       ]
-      },
-      {
-       "fr": "Pačlavice",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "17:04"
-       ],
-       "only": [
-        "17:04"
-       ]
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Pačlavice",
-       "at": [
-        "18:21"
-       ],
-       "only": [
-        "18:21"
-       ]
-      },
-      {
-       "fr": "Pačlavice",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "19:09"
-       ],
-       "only": [
-        "19:09"
-       ]
-      },
       {
        "fr": "Vyškov, autobusové nádraží",
        "to": "Medlovice, rozcestí 1.0",
@@ -2815,23 +2491,59 @@
         "Vyškov, autobusové nádraží"
        ],
        "note": "empty, no passengers"
-      },
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Pačlavice",
-       "at": [
-        "17:21"
-       ],
-       "only": [
-        "17:21"
-       ]
       }
      ],
-     "why": "Two buses, as they run. First: Pačlavice 12:59 to Vyškov; Vyškov 14:41, 16:16, 18:21 to Pačlavice and Pačlavice 15:34, 17:04, 19:09 back (30 minutes). Second: Vyškov 15:04 as 753 to Medlovice, rozcestí (21 minutes), on at once as 754 to Moravské Málkovice and Orlovice (15:34), everyone off, empty back to Vyškov; Vyškov 17:21 to Pačlavice.",
+     "why": "Vyškov 15:04 as 753 to Medlovice, rozcestí (15:25), on at once as 754 to Moravské Málkovice and Orlovice (15:34), passengers stay on; everyone off, empty back to Vyškov. 1 bus.",
      "window": [
       "12:00",
       "19:30"
      ]
+    },
+    {
+     "name": "753 Ivanovice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Ivanovice na Hané, autobusová stanice",
+       "to": "Pačlavice",
+       "at": [
+        "18:21"
+       ],
+       "lay": 2,
+       "core_to": "Dětkovice",
+       "stops": [
+        "Ivanovice na Hané, autobusová stanice",
+        "Ivanovice na Hané, Žižkova",
+        "Ivanovice na Hané, u Škrku",
+        "Ivanovice na Hané, Fischer",
+        "Švábenice",
+        "Dětkovice",
+        "Pačlavice"
+       ],
+       "rt": 15
+      },
+      {
+       "fr": "Pačlavice",
+       "to": "Ivanovice na Hané, autobusová stanice",
+       "knot": "Dětkovice",
+       "knot_at": [
+        "18:07"
+       ],
+       "knot_rt": 3,
+       "lay": 2,
+       "stops": [
+        "Pačlavice",
+        "Dětkovice",
+        "Švábenice",
+        "Ivanovice na Hané, Fischer",
+        "Ivanovice na Hané, u Škrku",
+        "Ivanovice na Hané, Žižkova",
+        "Ivanovice na Hané, autobusová stanice"
+       ],
+       "rt": 15
+      }
+     ],
+     "why": "Every 120, 1 bus: Ivanovice 12:21, 14:21, 16:21, 18:21 by Švábenice to Pačlavice; Pačlavice 12:04, 14:04, 16:04, 18:04 back. 15 minutes each way. The real buses leave Ivanovice at 13:46 and 18:21, Dětkovice at 13:57 and 14:37 and Pačlavice at 18:04."
     }
    ]
   },
@@ -2842,58 +2554,54 @@
     "Orlovice",
     "Vyškov, autobusové nádraží"
    ],
-   "note": "Ivanovice na Hané – Medlovice – Moravské Málkovice – Orlovice: Ivanovice 14:21, 14:51, 15:31, 16:26, 17:31, 18:31, Orlovice 13:00, 14:50, 15:30, 17:05, 17:30, 19:10. Two buses. Once a day the bus runs Vyškov 13:18 – Orlovice (round Ivanovice, Chvalkovice na Hané) and Orlovice 14:20 – Vyškov. Medlovice, rozcestí 15:25 to Orlovice is the 753 from Vyškov running on (card of 753). Orlovice 15:45 to Moravské Málkovice is off the pattern.",
+   "note": "Ivanovice na Hané – Medlovice – Moravské Málkovice – Orlovice: Ivanovice 12:21, 14:21, 14:51, 15:31, 16:26, 17:31, 18:31, Orlovice 13:00, 14:50, 15:30, 17:05, 17:30, 19:10. Once a day the bus runs Vyškov 13:18 – Orlovice (round Ivanovice, Chvalkovice na Hané) and Orlovice 14:20 – Vyškov. Medlovice, rozcestí 15:25 to Orlovice is the 753 from Vyškov running on (card of 753). Orlovice 15:45 to Moravské Málkovice is off the pattern. Simplified: Ivanovice – Orlovice is one plain line every 60.",
    "sim": [
     {
      "name": "754",
-     "every": 480,
+     "every": 60,
      "legs": [
       {
        "fr": "Ivanovice na Hané, autobusová stanice",
        "to": "Orlovice",
        "at": [
-        "14:21",
-        "14:51",
-        "15:31",
-        "16:26",
-        "17:31",
-        "18:31"
+        "15:31"
        ],
-       "only": [
-        "14:21",
-        "14:51",
-        "15:31",
-        "16:26",
-        "17:31",
-        "18:31"
-       ]
+       "lay": 2,
+       "stops": [
+        "Ivanovice na Hané, autobusová stanice",
+        "Ivanovice na Hané, Žižkova",
+        "Ivanovice na Hané, u Škrku",
+        "Ivanovice na Hané, Fischer",
+        "Medlovice, rozcestí 1.0",
+        "Medlovice",
+        "Moravské Málkovice",
+        "Moravské Málkovice, u koupaliště",
+        "Orlovice"
+       ],
+       "rt": 19
       },
       {
        "fr": "Orlovice",
        "to": "Ivanovice na Hané, autobusová stanice",
        "at": [
-        "13:00",
-        "14:50",
-        "15:30",
-        "17:05",
-        "17:30",
-        "19:10"
+        "17:05"
        ],
-       "only": [
-        "13:00",
-        "14:50",
-        "15:30",
-        "17:05",
-        "17:30",
-        "19:10"
-       ]
+       "lay": 2,
+       "stops": [
+        "Orlovice",
+        "Moravské Málkovice, u koupaliště",
+        "Moravské Málkovice",
+        "Medlovice",
+        "Medlovice, rozcestí 1.0",
+        "Ivanovice na Hané, Fischer",
+        "Ivanovice na Hané, u Škrku",
+        "Ivanovice na Hané, Žižkova",
+        "Ivanovice na Hané, autobusová stanice"
+       ],
+       "rt": 19
       }
      ],
-     "why": "Ivanovice – Orlovice, 19 minutes; the real trips. The 15:30 from Orlovice goes round Ivanovice, Chvalkovice na Hané (31 minutes).",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 60, 1 bus: Ivanovice :31 to Orlovice, Orlovice :05 back, 19 minutes each way. The 15:30 from Orlovice goes round Ivanovice, Chvalkovice na Hané in the timetable."
     },
     {
      "name": "754 Vyškov",
@@ -3008,58 +2716,82 @@
     "Brankovice, železniční stanice",
     "Brankovice, motorest"
    ],
-   "note": "Vyškov – Pavlovice – Bohdalice – Hvězdlice – Chvalkovice – Nemochovice – Brankovice. Afternoon: Vyškov 13:02 to Brankovice, škola, back 14:03; Vyškov 16:02 to Brankovice, železniční stanice, back 16:59. One bus runs on (IDS JMK vehicle block): 156 from Vyškov at 14:35 goes on from Bohdalice as 166 to Brankovice, železniční stanice (15:25), back 15:27 to Bohdalice and 15:58 to Vyškov. Short trips Vyškov – Bohdalice (14:32, 15:02, 16:37), Bohdalice – Brankovice (17:28) and Vyškov 18:32 to Brankovice are off the pattern; their stops are on the lines.",
+   "note": "Vyškov – Pavlovice – Bohdalice – Hvězdlice – Chvalkovice – Nemochovice – Brankovice: Vyškov 13:02, 16:02 and 18:32 to Brankovice, Brankovice 12:31, 14:03 and 16:59 back, and short trips Vyškov – Bohdalice (14:32, 15:02, 16:37) and Bohdalice 17:28 to Brankovice. One bus runs on (IDS JMK vehicle block): 156 from Vyškov at 14:35 goes on from Bohdalice as 166 to Brankovice, železniční stanice (15:25), back 15:27 to Bohdalice and 15:58 to Vyškov. Simplified: 166 is one plain line every 60.",
    "sim": [
     {
      "name": "166",
-     "every": 480,
+     "every": 60,
      "legs": [
-      {
-       "fr": "Vyškov, autobusové nádraží",
-       "to": "Brankovice, škola",
-       "at": [
-        "13:02"
-       ],
-       "only": [
-        "13:02"
-       ]
-      },
-      {
-       "fr": "Brankovice, škola",
-       "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "14:03"
-       ],
-       "only": [
-        "14:03"
-       ]
-      },
       {
        "fr": "Vyškov, autobusové nádraží",
        "to": "Brankovice, železniční stanice",
        "at": [
-        "16:02"
+        "13:02"
        ],
-       "only": [
-        "16:02"
-       ]
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, železniční stanice",
+        "Vyškov, Palánek",
+        "Vyškov, Křečkovice",
+        "Vyškov, Zouvalka",
+        "Hlubočany, Terešov, rozcestí 0.4",
+        "Bohdalice-Pavlovice, Manerov",
+        "Bohdalice-Pavlovice, Pavlovice, rozcestí 2.0",
+        "Bohdalice-Pavlovice, Pavlovice",
+        "Bohdalice-Pavlovice, Pavlovice, rozcestí 2.0",
+        "Bohdalice-Pavlovice, Bohdalice",
+        "Bohdalice-Pavlovice, Hradčany",
+        "Kozlany",
+        "Hvězdlice, Staré Hvězdlice",
+        "Hvězdlice, Nové Hvězdlice",
+        "Chvalkovice",
+        "Chvalkovice, u hřiště",
+        "Nemochovice",
+        "Brankovice, obecní úřad",
+        "Brankovice, škola",
+        "Brankovice, železniční stanice"
+       ],
+       "rt": 55,
+       "lay": 2,
+       "core_to": "Bohdalice-Pavlovice, Bohdalice"
       },
       {
        "fr": "Brankovice, železniční stanice",
        "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "16:59"
+       "knot": "Brankovice, obecní úřad",
+       "knot_at": [
+        "14:04"
        ],
-       "only": [
-        "16:59"
-       ]
+       "knot_rt": 5,
+       "stops": [
+        "Brankovice, železniční stanice",
+        "Brankovice, škola",
+        "Brankovice, obecní úřad",
+        "Nemochovice",
+        "Chvalkovice, u hřiště",
+        "Chvalkovice",
+        "Hvězdlice, Nové Hvězdlice",
+        "Hvězdlice, Staré Hvězdlice",
+        "Kozlany",
+        "Bohdalice-Pavlovice, Hradčany",
+        "Bohdalice-Pavlovice, Bohdalice",
+        "Bohdalice-Pavlovice, Pavlovice, rozcestí 2.0",
+        "Bohdalice-Pavlovice, Pavlovice",
+        "Bohdalice-Pavlovice, Pavlovice, rozcestí 2.0",
+        "Bohdalice-Pavlovice, Manerov",
+        "Hlubočany, Terešov, rozcestí 0.4",
+        "Vyškov, Zouvalka",
+        "Vyškov, Křečkovice",
+        "Vyškov, Palánek",
+        "Vyškov, železniční stanice",
+        "Vyškov, autobusové nádraží"
+       ],
+       "rt": 53,
+       "lay": 2,
+       "core_to": "Bohdalice-Pavlovice, Bohdalice"
       }
      ],
-     "why": "One bus: Vyškov 13:02 – Brankovice, škola, 14:03 back; Vyškov 16:02 – Brankovice, železniční stanice, 16:59 back. About 52 minutes each way.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 60, 2 buses: Vyškov :02 by Pavlovice and Brankovice, škola to Brankovice, železniční stanice, 55 minutes; železniční stanice :59 back (škola :03), 53 minutes. In the timetable the 13:02 and the 14:03 turn at škola, the 16:02 and the 16:59 at železniční stanice, the 12:31 and the 18:32 at motorest."
     },
     {
      "name": "156 + 166",
@@ -3132,52 +2864,106 @@
     "Vyškov, autobusové nádraží",
     "Senetářov, MŠ",
     "Krásensko",
-    "Blansko, autobusová stanice"
+    "Blansko, autobusové stanoviště"
    ],
-   "note": "Vyškov – Drnovice – Ruprechtov – Podomí – Senetářov – Jedovnice – Blansko: Vyškov 12:45, 13:45, 14:45, 15:45, Blansko 13:37, 14:37, 15:13, 16:15, 17:13. More buses come from Blansko than go there: the Blansko 13:37 is off the pattern. Short trips Vyškov – Senetářov (12:05, 17:05, 18:30; back 12:41, 19:21) and Vyškov – Krásensko (14:25, back 14:55) are off the pattern; their stops are on the line.",
+   "note": "Vyškov – Drnovice – Ruprechtov – Podomí – Senetářov – Jedovnice – Blansko: Vyškov 12:45, 13:45, 14:45, 15:45, Blansko 13:37, 14:37, 15:13, 16:15, 17:13, and short trips Vyškov – Senetářov (12:05, 17:05, 18:30; back 12:41, 19:21) and Vyškov – Krásensko (14:25, back 14:55). Simplified: one plain line every 60, and every bus runs to Blansko.",
    "sim": [
     {
      "name": "167",
-     "every": 480,
+     "every": 60,
      "legs": [
       {
        "fr": "Vyškov, autobusové nádraží",
-       "to": "Blansko, autobusová stanice",
+       "to": "Blansko, autobusové stanoviště",
        "at": [
-        "12:45",
-        "13:45",
-        "14:45",
-        "15:45"
+        "14:45"
        ],
-       "only": [
-        "12:45",
-        "13:45",
-        "14:45",
-        "15:45"
-       ]
+       "lay": 2,
+       "core_to": "Krásensko",
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, nemocnice",
+        "Drnovice",
+        "Drnovice, Na žlebě",
+        "Ježkovice, u hřbitova",
+        "Ježkovice, točna",
+        "Ruprechtov, hájovna",
+        "Ruprechtov, u hřbitova",
+        "Ruprechtov",
+        "Podomí",
+        "Krásensko, ZD",
+        "Krásensko",
+        "Krásensko, rozcestí 1.0",
+        "Senetářov, MŠ",
+        "Senetářov, Chemoplast",
+        "Senetářov, Jednota",
+        "Senetářov, MŠ",
+        "Kotvrdovice, horní konec",
+        "Kotvrdovice, žleb",
+        "Kotvrdovice, rozcestí Krasová",
+        "Jedovnice, garáže ČAD",
+        "Jedovnice, náměstí",
+        "Jedovnice, chaloupky",
+        "Rudice, rozcestí 2.0",
+        "Blansko, Lažánky, škola",
+        "Blansko, Lažánky",
+        "Blansko, Lažánky, kamnárna",
+        "Blansko, Lažánky, Márovky",
+        "Blansko, Gellhornova rozcestí",
+        "Blansko, Areál ČKD",
+        "Blansko, Arnoštovo údolí",
+        "Blansko, Gellhornova",
+        "Blansko, autobusové stanoviště"
+       ],
+       "rt": 65
       },
       {
-       "fr": "Blansko, autobusová stanice",
+       "fr": "Blansko, autobusové stanoviště",
        "to": "Vyškov, autobusové nádraží",
-       "at": [
-        "14:37",
-        "15:13",
-        "16:15",
-        "17:13"
+       "knot": "Krásensko",
+       "knot_at": [
+        "15:47"
        ],
-       "only": [
-        "14:37",
-        "15:13",
-        "16:15",
-        "17:13"
-       ]
+       "knot_rt": 34,
+       "lay": 2,
+       "stops": [
+        "Blansko, autobusové stanoviště",
+        "Blansko, Gellhornova",
+        "Blansko, Arnoštovo údolí",
+        "Blansko, Areál ČKD",
+        "Blansko, Gellhornova rozcestí",
+        "Blansko, Lažánky, Márovky",
+        "Blansko, Lažánky, kamnárna",
+        "Blansko, Lažánky",
+        "Blansko, Lažánky, škola",
+        "Rudice, rozcestí 2.0",
+        "Jedovnice, chaloupky",
+        "Jedovnice, náměstí",
+        "Jedovnice, garáže ČAD",
+        "Kotvrdovice, rozcestí Krasová",
+        "Kotvrdovice, obecní úřad",
+        "Senetářov, MŠ",
+        "Senetářov, Jednota",
+        "Senetářov, Chemoplast",
+        "Senetářov, MŠ",
+        "Krásensko, rozcestí 1.0",
+        "Krásensko",
+        "Krásensko, ZD",
+        "Podomí",
+        "Ruprechtov",
+        "Ruprechtov, u hřbitova",
+        "Ruprechtov, hájovna",
+        "Ježkovice, točna",
+        "Ježkovice, u hřbitova",
+        "Drnovice, Na žlebě",
+        "Drnovice",
+        "Vyškov, nemocnice",
+        "Vyškov, autobusové nádraží"
+       ],
+       "rt": 60
       }
      ],
-     "why": "Vyškov – Blansko, 65 minutes; back about 60 minutes; the real trips.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 60, 3 buses: Vyškov :45 to Blansko, 65 minutes; Blansko :13 back, 60 minutes."
     }
    ]
   },
@@ -3187,51 +2973,58 @@
     "Křižanovice, železniční stanice",
     "Rašovice, škola"
    ],
-   "note": "Bučovice – Marefy – Křižanovice – Rašovice, one bus: Bučovice 13:36 (from u školy), 14:29, 16:21, 17:51, Rašovice 12:45, 14:00, 15:50, 17:20. Between those the bus runs short trips Rašovice – Křižanovice, železniční stanice (Rašovice 14:50, 15:20, 16:50, 18:50; back 15:12, 15:37, 17:02, 19:00): off the pattern, their stops are on the line.",
+   "note": "Bučovice – Marefy – Křižanovice – Rašovice: Bučovice 12:19, 13:36 (from u školy), 14:29, 16:21, 17:51, Rašovice 12:45, 14:00, 15:50, 17:20, and short trips Rašovice – Křižanovice, železniční stanice (Rašovice 14:50, 15:20, 16:50, 18:50; back 15:12, 15:37, 17:02, 19:00). Simplified: one plain line every 60, and every bus runs the whole way.",
    "sim": [
     {
      "name": "640",
-     "every": 480,
+     "every": 60,
      "legs": [
       {
        "fr": "Bučovice, autobusová stanice",
        "to": "Rašovice, škola",
-       "at": [
-        "13:41",
-        "14:29",
-        "16:21",
-        "17:51"
+       "knot": "Křižanovice, železniční stanice",
+       "knot_at": [
+        "16:32"
        ],
-       "only": [
-        "13:41",
-        "14:29",
-        "16:21",
-        "17:51"
-       ]
+       "knot_rt": 11,
+       "lay": 2,
+       "stops": [
+        "Bučovice, autobusová stanice",
+        "Bučovice, jatky",
+        "Bučovice, Marefy, železniční stanice",
+        "Bučovice, Marefy, náves",
+        "Křižanovice, železniční stanice",
+        "Křižanovice, požární zbrojnice",
+        "Křižanovice, u Mlejnku",
+        "Rašovice, u křížku",
+        "Rašovice, škola"
+       ],
+       "rt": 19
       },
       {
        "fr": "Rašovice, škola",
        "to": "Bučovice, autobusová stanice",
        "at": [
-        "12:45",
-        "14:00",
-        "15:50",
-        "17:20"
+        "15:50"
        ],
        "lay": 2,
-       "only": [
-        "12:45",
-        "14:00",
-        "15:50",
-        "17:20"
-       ]
+       "core_to": "Křižanovice, železniční stanice",
+       "stops": [
+        "Rašovice, škola",
+        "Rašovice, u křížku",
+        "Křižanovice, u Mlejnku",
+        "Křižanovice, požární zbrojnice",
+        "Křižanovice, železniční stanice",
+        "Křižanovice, u přejezdu",
+        "Bučovice, Marefy, náves",
+        "Bučovice, Marefy, železniční stanice",
+        "Bučovice, jatky",
+        "Bučovice, autobusová stanice"
+       ],
+       "rt": 20
       }
      ],
-     "why": "Bučovice – Rašovice, about 20 minutes; the real trips. The 14:00 from Rašovice leaves in the minute the bus arrives; with 2 minutes there it takes two buses.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 60, 1 bus: Bučovice :21 to Rašovice, 19 minutes; Rašovice :50 back, 20 minutes."
     }
    ]
   },
@@ -3240,50 +3033,46 @@
     "Bučovice, autobusová stanice",
     "Mouřínov"
    ],
-   "note": "Bučovice – Mouřínov, one bus: Bučovice 14:05 (from u školy), 15:20, 16:10, 18:10, Mouřínov 14:38, 15:38, 16:38, 18:38.",
+   "note": "Bučovice – Mouřínov: Bučovice 12:30 and 14:05 (from u školy), 15:20, 16:10, 18:10, Mouřínov 12:48, 14:38, 15:38, 16:38, 18:38. Simplified: one plain line every 60.",
    "sim": [
     {
      "name": "641",
-     "every": 480,
+     "every": 60,
      "legs": [
       {
        "fr": "Bučovice, autobusová stanice",
        "to": "Mouřínov",
        "at": [
-        "14:10",
-        "15:20",
-        "16:10",
-        "18:10"
+        "16:10"
        ],
-       "only": [
-        "14:10",
-        "15:20",
-        "16:10",
-        "18:10"
-       ]
+       "lay": 2,
+       "stops": [
+        "Bučovice, autobusová stanice",
+        "Bučovice, železniční stanice",
+        "Bučovice, garáže ČSAD",
+        "Mouřínov, statek",
+        "Mouřínov"
+       ],
+       "rt": 13
       },
       {
        "fr": "Mouřínov",
        "to": "Bučovice, autobusová stanice",
        "at": [
-        "14:38",
-        "15:38",
-        "16:38",
-        "18:38"
+        "15:38"
        ],
-       "only": [
-        "14:38",
-        "15:38",
-        "16:38",
-        "18:38"
-       ]
+       "lay": 2,
+       "stops": [
+        "Mouřínov",
+        "Mouřínov, statek",
+        "Bučovice, garáže ČSAD",
+        "Bučovice, železniční stanice",
+        "Bučovice, autobusová stanice"
+       ],
+       "rt": 12
       }
      ],
-     "why": "Bučovice – Mouřínov, 13 minutes; the real trips.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 60, 1 bus: Bučovice :10 to Mouřínov, 13 minutes; Mouřínov :38 back, 12 minutes."
     }
    ]
   },
@@ -3344,177 +3133,89 @@
    "core": [
     "Bučovice, autobusová stanice",
     "Bučovice, u školy",
+    "Nevojice, točna",
     "Nesovice, železniční stanice",
     "Hvězdlice, Nové Hvězdlice",
     "Chvalkovice",
     "Brankovice, škola"
    ],
-   "note": "Bučovice – Nesovice – Uhřice – Hvězdlice – Chvalkovice – Nemochovice – Brankovice, school-day trips. Each of the two afternoon buses is one Simutrans line. Every afternoon trip is typed.",
+   "note": "Bučovice – Nesovice – Uhřice – Hvězdlice – Chvalkovice – Nemochovice – Brankovice, school-day trips about hourly, some only part of the way. Simplified: one plain line every 60, and every bus runs to Brankovice.",
    "sim": [
     {
      "name": "643",
-     "every": 480,
+     "every": 60,
      "legs": [
-      {
-       "fr": "Brankovice, škola",
-       "to": "Bučovice, u školy",
-       "at": [
-        "13:05"
-       ],
-       "only": [
-        "13:05"
-       ]
-      },
       {
        "fr": "Bučovice, u školy",
        "to": "Brankovice, škola",
-       "at": [
-        "14:01"
+       "knot": "Bučovice, autobusová stanice",
+       "knot_at": [
+        "14:06"
        ],
-       "only": [
-        "14:01"
-       ]
-      },
-      {
-       "fr": "Brankovice, škola",
-       "to": "Bučovice, autobusová stanice",
-       "at": [
-        "15:00"
-       ],
-       "only": [
-        "15:00"
-       ]
-      },
-      {
-       "fr": "Bučovice, autobusová stanice",
-       "to": "Hvězdlice, Nové Hvězdlice",
-       "at": [
-        "16:06"
-       ],
-       "only": [
-        "16:06"
-       ]
-      },
-      {
-       "fr": "Hvězdlice, Nové Hvězdlice",
-       "to": "Nesovice, železniční stanice",
-       "at": [
-        "16:55"
-       ],
-       "only": [
-        "16:55"
-       ]
-      },
-      {
-       "fr": "Nesovice, železniční stanice",
-       "to": "Bučovice, autobusová stanice",
-       "untimed": true,
-       "rt": 12,
+       "knot_rt": 5,
+       "rt": 56,
        "stops": [
+        "Bučovice, u školy",
+        "Bučovice, dům mládeže",
+        "Bučovice, autobusová stanice",
+        "Bučovice, železniční stanice",
+        "Bučovice, zdravotní středisko",
+        "Bučovice, Vícemilice",
+        "Nevojice, točna",
+        "Nesovice, čerpací stanice",
         "Nesovice, železniční stanice",
-        "Bučovice, autobusová stanice"
-       ],
-       "note": "empty, no passengers"
-      },
-      {
-       "fr": "Bučovice, autobusová stanice",
-       "to": "Brankovice, motorest",
-       "at": [
-        "18:06"
-       ],
-       "only": [
-        "18:06"
-       ]
-      },
-      {
-       "fr": "Brankovice, motorest",
-       "to": "Brankovice, škola",
-       "untimed": true,
-       "rt": 3,
-       "stops": [
+        "Nesovice, požární zbrojnice",
+        "Milonice",
+        "Uhřice, rozcestí 1.0",
+        "Uhřice, na návsi",
+        "Hvězdlice, Nové Hvězdlice, rozcestí 0.1",
+        "Hvězdlice, Nové Hvězdlice",
+        "Chvalkovice",
+        "Chvalkovice, u hřiště",
+        "Nemochovice",
+        "Brankovice, obecní úřad",
         "Brankovice, motorest",
         "Brankovice, škola"
        ],
-       "note": "empty, no passengers"
-      }
-     ],
-     "why": "One bus: Brankovice, škola 13:05 to Bučovice, u školy; 14:01 back to Brankovice; 15:00 to Bučovice; Bučovice 16:06 to Hvězdlice; Hvězdlice 16:55 to Nesovice; empty to Bučovice; 18:06 to Brankovice, motorest.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
-    },
-    {
-     "name": "643 Nesovice",
-     "every": 480,
-     "legs": [
-      {
-       "fr": "Bučovice, u školy",
-       "to": "Nesovice, železniční stanice",
-       "at": [
-        "13:25"
-       ],
-       "only": [
-        "13:25"
-       ]
+       "lay": 2,
+       "core_to": "Nevojice, točna"
       },
       {
-       "fr": "Nesovice, železniční stanice",
+       "fr": "Brankovice, škola",
        "to": "Bučovice, u školy",
-       "at": [
-        "14:42"
+       "knot": "Nesovice, železniční stanice",
+       "knot_at": [
+        "13:35"
        ],
-       "only": [
-        "14:42"
-       ]
-      },
-      {
-       "fr": "Bučovice, u školy",
-       "to": "Chvalkovice",
-       "at": [
-        "15:01"
-       ],
-       "only": [
-        "15:01"
-       ]
-      },
-      {
-       "fr": "Chvalkovice",
-       "to": "Nesovice, železniční stanice",
-       "at": [
-        "15:50"
-       ],
-       "only": [
-        "15:50"
-       ]
-      },
-      {
-       "fr": "Nesovice, železniční stanice",
-       "to": "Bučovice, autobusová stanice",
-       "at": [
-        "18:35"
-       ],
-       "only": [
-        "18:35"
-       ]
-      },
-      {
-       "fr": "Bučovice, autobusová stanice",
-       "to": "Bučovice, u školy",
-       "untimed": true,
-       "rt": 3,
+       "knot_rt": 30,
+       "lay": 2,
+       "core_to": "Nevojice, točna",
        "stops": [
+        "Brankovice, škola",
+        "Brankovice, obecní úřad",
+        "Nemochovice",
+        "Chvalkovice, u hřiště",
+        "Chvalkovice",
+        "Hvězdlice, Nové Hvězdlice",
+        "Hvězdlice, Nové Hvězdlice, rozcestí 0.1",
+        "Uhřice, na návsi",
+        "Uhřice, rozcestí 1.0",
+        "Milonice",
+        "Nesovice, požární zbrojnice",
+        "Nesovice, železniční stanice",
+        "Nesovice, čerpací stanice",
+        "Nevojice, točna",
+        "Bučovice, Vícemilice",
+        "Bučovice, zdravotní středisko",
+        "Bučovice, železniční stanice",
         "Bučovice, autobusová stanice",
+        "Bučovice, dům mládeže",
         "Bučovice, u školy"
        ],
-       "note": "empty, no passengers"
+       "rt": 49
       }
      ],
-     "why": "The other bus: Bučovice, u školy 13:25 to Nesovice; Nesovice 14:42 back; Bučovice, u školy 15:01 by Hvězdlice to Chvalkovice; Chvalkovice 15:50 to Nesovice; Nesovice 18:35 to Bučovice.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 60, 2 buses: Bučovice, u školy :01 (the bus station :06) by Hvězdlice and Brankovice, motorest to Brankovice, škola, 56 minutes; Brankovice, škola :05 back (Nesovice :35), 49 minutes. The real buses leave the bus station at :06 (from u školy the 12:30 goes only to Nevojice, točna and the 13:25 only to Nesovice) and Brankovice at 13:05 and 15:00; the others back start on the way. Only the real 18:06 calls at Brankovice, motorest."
     }
    ]
   },
@@ -3523,10 +3224,11 @@
     "Bohdalice-Pavlovice, Bohdalice",
     "Nesovice, železniční stanice",
     "Nemotice, železniční stanice",
+    "Nemotice",
     "Koryčany, náměstí",
     "Koryčany, závod"
    ],
-   "note": "Bohdalice – Milonice – Nesovice – Nemotice – Mouchnice – Koryčany, school-day trips. Each of the two afternoon buses is one Simutrans line. One bus comes from Brankovice as 651 and runs on at Nesovice (IDS JMK vehicle block): Brankovice, škola 13:05 → Nesovice 13:19 → 650 at 13:22 to Koryčany, závod (13:44). That bus is the line 651 + 650 here.",
+   "note": "Bohdalice – Milonice – Nesovice – Nemotice – Mouchnice – Koryčany, school-day trips, many only between Koryčany and Nesovice. One bus comes from Brankovice as 651 and runs on at Nesovice (IDS JMK vehicle block): Brankovice, škola 13:05 → Nesovice 13:19 → 650 at 13:22 to Koryčany, závod (13:44). That bus is the line 651 + 650 here. Simplified: Bohdalice – Koryčany and Nesovice – Koryčany, each one plain line every 120, one after the other every hour.",
    "sim": [
     {
      "name": "651 + 650",
@@ -3568,57 +3270,17 @@
       },
       {
        "fr": "Bohdalice-Pavlovice, Bohdalice",
-       "to": "Koryčany, náměstí",
-       "at": [
-        "14:56"
-       ],
-       "only": [
-        "14:56"
-       ]
-      },
-      {
-       "fr": "Koryčany, náměstí",
-       "to": "Nesovice, železniční stanice",
-       "at": [
-        "16:00"
-       ],
-       "only": [
-        "16:00"
-       ]
-      },
-      {
-       "fr": "Nesovice, železniční stanice",
-       "to": "Koryčany, náměstí",
-       "at": [
-        "16:22"
-       ],
-       "only": [
-        "16:22"
-       ]
-      },
-      {
-       "fr": "Koryčany, náměstí",
-       "to": "Nesovice, železniční stanice",
-       "at": [
-        "17:20"
-       ],
-       "only": [
-        "17:20"
-       ]
-      },
-      {
-       "fr": "Nesovice, železniční stanice",
        "to": "Brankovice, škola",
        "untimed": true,
-       "rt": 10,
+       "rt": 25,
        "stops": [
-        "Nesovice, železniční stanice",
+        "Bohdalice-Pavlovice, Bohdalice",
         "Brankovice, škola"
        ],
        "note": "empty, no passengers"
       }
      ],
-     "why": "One bus as it runs: Brankovice, škola 13:05 as 651 to Nesovice, on as 650 at 13:22 to Koryčany, závod; 14:17 to Bohdalice; 14:56 to Koryčany; 16:00 to Nesovice; 16:22 to Koryčany; 17:20 to Nesovice; then empty to Brankovice.",
+     "why": "Brankovice, škola 13:05 as 651 to Nesovice, on as 650 at 13:22 to Koryčany, závod (13:44), passengers stay on; Koryčany, závod 14:17 to Bohdalice (14:55), then empty to Brankovice. 1 bus.",
      "window": [
       "12:00",
       "19:30"
@@ -3626,99 +3288,114 @@
     },
     {
      "name": "650",
-     "every": 480,
+     "every": 120,
      "legs": [
       {
-       "fr": "Koryčany, náměstí",
-       "to": "Bohdalice-Pavlovice, Bohdalice",
-       "at": [
-        "13:20"
-       ],
-       "only": [
-        "13:20"
-       ]
-      },
-      {
        "fr": "Bohdalice-Pavlovice, Bohdalice",
-       "to": "Nesovice, železniční stanice",
-       "untimed": true,
-       "rt": 16,
-       "stops": [
-        "Bohdalice-Pavlovice, Bohdalice",
-        "Nesovice, železniční stanice"
-       ],
-       "note": "empty, no passengers"
-      },
-      {
-       "fr": "Nesovice, železniční stanice",
-       "to": "Nemotice",
+       "to": "Koryčany, náměstí",
        "at": [
-        "14:22"
-       ],
-       "lay": 1,
-       "only": [
-        "14:22"
-       ]
-      },
-      {
-       "fr": "Nemotice",
-       "to": "Nesovice, železniční stanice",
-       "at": [
-        "14:32"
+        "16:56"
        ],
        "lay": 2,
-       "only": [
-        "14:32"
-       ]
-      },
-      {
-       "fr": "Nesovice, železniční stanice",
-       "to": "Bohdalice-Pavlovice, Bohdalice",
-       "at": [
-        "16:39"
+       "stops": [
+        "Bohdalice-Pavlovice, Bohdalice",
+        "Bohdalice-Pavlovice, Hradčany",
+        "Kozlany",
+        "Milonice, Roštoutky, statek",
+        "Uhřice, na návsi",
+        "Milonice",
+        "Nesovice, požární zbrojnice",
+        "Nesovice, železniční stanice",
+        "Nesovice, obecní úřad",
+        "Nesovice, Kotáry",
+        "Snovídky",
+        "Nemotice, železniční stanice",
+        "Nemotice",
+        "Mouchnice, Na požárech",
+        "Mouchnice",
+        "Koryčany, náměstí"
        ],
-       "only": [
-        "16:39"
-       ]
-      },
-      {
-       "fr": "Bohdalice-Pavlovice, Bohdalice",
-       "to": "Koryčany, náměstí",
-       "at": [
-        "16:56"
-       ],
-       "lay": 1,
-       "only": [
-        "16:56"
-       ]
+       "rt": 45
       },
       {
        "fr": "Koryčany, náměstí",
-       "to": "Nemotice, železniční stanice",
+       "to": "Bohdalice-Pavlovice, Bohdalice",
        "at": [
-        "18:20"
+        "16:00"
        ],
-       "only": [
-        "18:20"
-       ]
-      },
-      {
-       "fr": "Nemotice, železniční stanice",
-       "to": "Koryčany, náměstí",
-       "at": [
-        "18:31"
+       "lay": 2,
+       "core_to": "Nesovice, železniční stanice",
+       "stops": [
+        "Koryčany, náměstí",
+        "Mouchnice",
+        "Mouchnice, Na požárech",
+        "Nemotice",
+        "Nemotice, železniční stanice",
+        "Snovídky",
+        "Nesovice, Kotáry",
+        "Nesovice, obecní úřad",
+        "Nesovice, železniční stanice",
+        "Nesovice, požární zbrojnice",
+        "Milonice",
+        "Uhřice, na návsi",
+        "Milonice, Roštoutky, statek",
+        "Kozlany",
+        "Bohdalice-Pavlovice, Hradčany",
+        "Bohdalice-Pavlovice, Bohdalice"
        ],
-       "lay": 1,
-       "only": [
-        "18:31"
-       ]
+       "rt": 44
       }
      ],
-     "why": "The other bus: Koryčany 13:20 to Bohdalice; empty to Nesovice; 14:22 to Nemotice and back 14:32 (the timetable turns it there in the same minute; with 2 minutes the line takes two buses); Nesovice 16:39 to Bohdalice; 16:56 to Koryčany; 18:20 to Nemotice, železniční stanice and back 18:31.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 120, 1 bus: Bohdalice 12:56, 14:56, 16:56, 18:56 to Koryčany, 45 minutes; Koryčany 12:00, 14:00, 16:00, 18:00 back, 44 minutes. The real buses leave Bohdalice at 14:56 and 16:56, Koryčany at 13:20 and 14:17 and Nesovice for Bohdalice at 16:39."
+    },
+    {
+     "name": "650 Nesovice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Nesovice, železniční stanice",
+       "to": "Koryčany, náměstí",
+       "at": [
+        "16:22"
+       ],
+       "lay": 2,
+       "core_to": "Nemotice",
+       "stops": [
+        "Nesovice, železniční stanice",
+        "Nesovice, obecní úřad",
+        "Nesovice, Kotáry",
+        "Snovídky",
+        "Nemotice, železniční stanice",
+        "Nemotice",
+        "Mouchnice, Na požárech",
+        "Mouchnice",
+        "Koryčany, náměstí"
+       ],
+       "rt": 19
+      },
+      {
+       "fr": "Koryčany, náměstí",
+       "to": "Nesovice, železniční stanice",
+       "at": [
+        "17:20"
+       ],
+       "lay": 2,
+       "core_to": "Nemotice, železniční stanice",
+       "stops": [
+        "Koryčany, náměstí",
+        "Mouchnice",
+        "Mouchnice, Na požárech",
+        "Nemotice",
+        "Nemotice, železniční stanice",
+        "Snovídky",
+        "Nesovice, Kotáry",
+        "Nesovice, obecní úřad",
+        "Nesovice, železniční stanice"
+       ],
+       "rt": 19
+      }
+     ],
+     "why": "Every 120, 1 bus: Nesovice 12:22, 14:22, 16:22, 18:22 to Koryčany; Koryčany 13:20, 15:20, 17:20, 19:20 back. 19 minutes each way. The real buses leave Nesovice at 14:22 (to Nemotice) and 16:22 and Nemotice at 18:31, Koryčany at 12:00, 16:00, 17:20 and 18:20 (to Nemotice)."
     }
    ]
   },
@@ -3730,10 +3407,55 @@
     "Kožušice, točna",
     "Střílky, náměstí"
    ],
-   "note": "Nesovice – Dobročkovice – Brankovice – Malínky – Kožušice (– Střílky), school-day trips; one afternoon bus. Brankovice, škola 13:05 to Nesovice runs on as 650 (card of 650). Nesovice 13:44 to Brankovice, škola and back 14:03 are off the pattern; their stops are on the line.",
+   "note": "Nesovice – Dobročkovice – Brankovice – Malínky – Kožušice, with trips to Střílky and short trips to Brankovice, school-day trips. Brankovice, škola 13:05 to Nesovice runs on as 650 (card of 650). Simplified: Kožušice is one plain line every 60, and the short trips to Dobročkovice and Brankovice count on it.",
    "sim": [
     {
      "name": "651",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Nesovice, železniční stanice",
+       "to": "Kožušice, točna",
+       "at": [
+        "17:19"
+       ],
+       "lay": 2,
+       "core_to": "Dobročkovice",
+       "stops": [
+        "Nesovice, železniční stanice",
+        "Dobročkovice",
+        "Dobročkovice, rozcestí 2.0",
+        "Brankovice, škola",
+        "Brankovice, křižovatka",
+        "Malínky",
+        "Kožušice",
+        "Kožušice, točna"
+       ],
+       "rt": 24
+      },
+      {
+       "fr": "Kožušice, točna",
+       "to": "Nesovice, železniční stanice",
+       "at": [
+        "15:55"
+       ],
+       "lay": 2,
+       "stops": [
+        "Kožušice, točna",
+        "Kožušice",
+        "Malínky",
+        "Brankovice, křižovatka",
+        "Dobročkovice, rozcestí 2.0",
+        "Dobročkovice",
+        "Nesovice, železniční stanice"
+       ],
+       "rt": 19
+      }
+     ],
+     "why": "Every 60, 1 bus: Nesovice :19 by Brankovice, škola to Kožušice, 24 minutes; Kožušice :55 straight back, 19 minutes. The real buses leave Nesovice at 15:29, 17:19 and 19:19, Kožušice at 15:55, 18:05 and 20:00."
+    },
+    {
+     "name": "651 Střílky",
      "every": 480,
      "legs": [
       {
@@ -3742,6 +3464,18 @@
        "at": [
         "13:49"
        ],
+       "lay": 2,
+       "stops": [
+        "Nesovice, železniční stanice",
+        "Dobročkovice",
+        "Dobročkovice, rozcestí 2.0",
+        "Brankovice, škola",
+        "Brankovice, křižovatka",
+        "Malínky",
+        "Kožušice",
+        "Střílky, náměstí"
+       ],
+       "rt": 28,
        "only": [
         "13:49"
        ]
@@ -3752,28 +3486,20 @@
        "at": [
         "14:57"
        ],
+       "lay": 2,
+       "stops": [
+        "Střílky, náměstí",
+        "Kožušice",
+        "Malínky",
+        "Brankovice, křižovatka",
+        "Brankovice, škola",
+        "Dobročkovice, rozcestí 2.0",
+        "Dobročkovice",
+        "Nesovice, železniční stanice"
+       ],
+       "rt": 27,
        "only": [
         "14:57"
-       ]
-      },
-      {
-       "fr": "Nesovice, železniční stanice",
-       "to": "Kožušice, točna",
-       "at": [
-        "15:29"
-       ],
-       "only": [
-        "15:29"
-       ]
-      },
-      {
-       "fr": "Kožušice, točna",
-       "to": "Nesovice, železniční stanice",
-       "at": [
-        "15:55"
-       ],
-       "only": [
-        "15:55"
        ]
       },
       {
@@ -3782,6 +3508,17 @@
        "at": [
         "16:24"
        ],
+       "lay": 2,
+       "stops": [
+        "Nesovice, železniční stanice",
+        "Dobročkovice",
+        "Dobročkovice, rozcestí 2.0",
+        "Brankovice, křižovatka",
+        "Malínky",
+        "Kožušice",
+        "Střílky, náměstí"
+       ],
+       "rt": 25,
        "only": [
         "16:24"
        ]
@@ -3796,32 +3533,12 @@
         "Nesovice, železniční stanice"
        ],
        "note": "empty, no passengers"
-      },
-      {
-       "fr": "Nesovice, železniční stanice",
-       "to": "Kožušice, točna",
-       "at": [
-        "17:19"
-       ],
-       "only": [
-        "17:19"
-       ]
-      },
-      {
-       "fr": "Kožušice, točna",
-       "to": "Nesovice, železniční stanice",
-       "at": [
-        "18:05"
-       ],
-       "only": [
-        "18:05"
-       ]
       }
      ],
-     "why": "One bus: Nesovice 13:49 to Střílky, back 14:57; 15:29 to Kožušice, back 15:55; 16:24 to Střílky, empty back; 17:19 to Kožušice, back 18:05.",
+     "why": "Nesovice 13:49 by Brankovice, škola to Střílky (28 minutes); Střílky 14:57 back by škola (27); Nesovice 16:24 to Střílky without škola (25), everyone off, empty back. 1 bus.",
      "window": [
       "12:00",
-      "19:30"
+      "20:00"
      ]
     }
    ]
@@ -3834,10 +3551,82 @@
     "Vyškov, Fritzmeier",
     "Vyškov, Pustiměřská"
    ],
-   "note": "Lines 741 and 742 are the two halves of one round: 741 from poliklinika through the bus station, Palánek and Tyršova to Fritzmeier, 742 back through Na vyhlídce and Agrodům. Hourly in the morning with one bus; in the afternoon two buses, each one Simutrans line: poliklinika 13:15, 14:40, 15:10, 15:40, 16:20, 17:15 and the bus station 13:40 (to Pustiměřská), Fritzmeier 15:10, 15:40, 16:10, 17:10, Pustiměřská 14:12, 14:25, Remagg 17:42.",
+   "note": "Lines 741 and 742 are the two halves of one round: 741 from poliklinika through the bus station, Palánek and Tyršova to the factories (Remagg, Fritzmeier, Pustiměřská), 742 back through Na vyhlídce and Agrodům. Hourly in the morning, about every 30 to 60 minutes in the afternoon. Simplified: one plain line every 60, out as 741 and back as 742, and two short lines for the real trips to and from Pustiměřská around 14:00.",
    "sim": [
     {
      "name": "741 + 742",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Vyškov, poliklinika",
+       "to": "Vyškov, Fritzmeier",
+       "at": [
+        "12:10"
+       ],
+       "lay": 2,
+       "core_to": "Vyškov, Remagg",
+       "stops": [
+        "Vyškov, poliklinika",
+        "Vyškov, u přejezdu",
+        "Vyškov, Nouzka",
+        "Vyškov, garáže ČSAD",
+        "Vyškov, autobusové nádraží",
+        "Vyškov, železniční stanice",
+        "Vyškov, Palánek",
+        "Vyškov, Křečkovice",
+        "Vyškov, Moravská",
+        "Vyškov, Brňany",
+        "Vyškov, Tyršova",
+        "Vyškov, Tržiště",
+        "Vyškov, Dukelská nákupní středisko",
+        "Vyškov, Sochorova",
+        "Vyškov, Remagg",
+        "Vyškov, Tovární",
+        "Vyškov, Fritzmeier"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Vyškov, Fritzmeier",
+       "to": "Vyškov, poliklinika",
+       "knot": "Vyškov, Remagg",
+       "knot_at": [
+        "12:43"
+       ],
+       "knot_rt": 3,
+       "lines": [
+        "742"
+       ],
+       "lay": 2,
+       "stops": [
+        "Vyškov, Fritzmeier",
+        "Vyškov, Tovární",
+        "Vyškov, Remagg",
+        "Vyškov, Sochorova",
+        "Vyškov, Na vyhlídce",
+        "Vyškov, Hybešova",
+        "Vyškov, Tyršova",
+        "Vyškov, Křečkovice",
+        "Vyškov, Moravská",
+        "Vyškov, Brňany",
+        "Vyškov, Agrodům",
+        "Vyškov, Dvořákova",
+        "Vyškov, u podchodu",
+        "Vyškov, železniční stanice",
+        "Vyškov, autobusové nádraží",
+        "Vyškov, garáže ČSAD",
+        "Vyškov, Nouzka",
+        "Vyškov, u přejezdu",
+        "Vyškov, Lapač",
+        "Vyškov, poliklinika"
+       ],
+       "rt": 27
+      }
+     ],
+     "why": "Every 60, 1 bus: poliklinika :10 as 741 by the bus station and Tyršova to Fritzmeier, 26 minutes; Fritzmeier :40 as 742 by Na vyhlídce and Agrodům back to poliklinika, 27 minutes. Everyone changes at both ends. Joined 1 bus, 741 and 742 apart 2, each running back empty (3 and 6 with the two lines to Pustiměřská). In the afternoon the real buses leave poliklinika at :10, :15, :20 or :40 and Fritzmeier at :10 or :40."
+    },
+    {
+     "name": "741 + 742 Pustiměřská",
      "every": 480,
      "legs": [
       {
@@ -3846,6 +3635,28 @@
        "at": [
         "13:15"
        ],
+       "lay": 2,
+       "stops": [
+        "Vyškov, poliklinika",
+        "Vyškov, u přejezdu",
+        "Vyškov, Nouzka",
+        "Vyškov, garáže ČSAD",
+        "Vyškov, autobusové nádraží",
+        "Vyškov, železniční stanice",
+        "Vyškov, Palánek",
+        "Vyškov, Křečkovice",
+        "Vyškov, Moravská",
+        "Vyškov, Brňany",
+        "Vyškov, Tyršova",
+        "Vyškov, Tržiště",
+        "Vyškov, Dukelská nákupní středisko",
+        "Vyškov, Sochorova",
+        "Vyškov, Remagg",
+        "Vyškov, Tovární",
+        "Vyškov, Fritzmeier",
+        "Vyškov, Pustiměřská"
+       ],
+       "rt": 28,
        "only": [
         "13:15"
        ]
@@ -3859,88 +3670,35 @@
        "lines": [
         "742"
        ],
+       "lay": 2,
+       "stops": [
+        "Vyškov, Pustiměřská",
+        "Vyškov, Fritzmeier",
+        "Vyškov, Tovární",
+        "Vyškov, Remagg",
+        "Vyškov, Sochorova",
+        "Vyškov, u podchodu",
+        "Vyškov, autobusové nádraží",
+        "Vyškov, garáže ČSAD",
+        "Vyškov, Nouzka",
+        "Vyškov, u přejezdu",
+        "Vyškov, Lapač",
+        "Vyškov, poliklinika"
+       ],
+       "rt": 19,
        "only": [
         "14:12"
        ]
-      },
-      {
-       "fr": "Vyškov, poliklinika",
-       "to": "Vyškov, Fritzmeier",
-       "at": [
-        "14:40"
-       ],
-       "only": [
-        "14:40"
-       ]
-      },
-      {
-       "fr": "Vyškov, Fritzmeier",
-       "to": "Vyškov, poliklinika",
-       "at": [
-        "15:10"
-       ],
-       "lines": [
-        "742"
-       ],
-       "only": [
-        "15:10"
-       ]
-      },
-      {
-       "fr": "Vyškov, poliklinika",
-       "to": "Vyškov, Fritzmeier",
-       "at": [
-        "15:40"
-       ],
-       "only": [
-        "15:40"
-       ]
-      },
-      {
-       "fr": "Vyškov, Fritzmeier",
-       "to": "Vyškov, poliklinika",
-       "at": [
-        "16:10"
-       ],
-       "lines": [
-        "742"
-       ],
-       "only": [
-        "16:10"
-       ]
-      },
-      {
-       "fr": "Vyškov, poliklinika",
-       "to": "Vyškov, Remagg",
-       "at": [
-        "17:15"
-       ],
-       "only": [
-        "17:15"
-       ]
-      },
-      {
-       "fr": "Vyškov, Remagg",
-       "to": "Vyškov, poliklinika",
-       "at": [
-        "17:42"
-       ],
-       "lines": [
-        "742"
-       ],
-       "only": [
-        "17:42"
-       ]
       }
      ],
-     "why": "One bus: poliklinika 13:15 to Pustiměřská, back 14:12 as 742; 14:40 to Fritzmeier, back 15:10; 15:40 to Fritzmeier, back 16:10; 17:15 to Remagg, back 17:42. A switching join (no IDS JMK vehicle block where the number changes, everyone changes): joined 2 buses with 741 + 742 B, apart 4 (741 two, 742 two), counted with 2-minute turns, so joined.",
+     "why": "Poliklinika 13:15 as 741 by the bus station, Palánek and Tyršova to Pustiměřská (28 minutes); Pustiměřská 14:12 as 742 straight back by the bus station to poliklinika (19). Everyone changes at Pustiměřská. 1 bus.",
      "window": [
       "12:00",
-      "19:30"
+      "20:00"
      ]
     },
     {
-     "name": "741 + 742 B",
+     "name": "741 + 742 autobusové nádraží",
      "every": 480,
      "legs": [
       {
@@ -3949,6 +3707,16 @@
        "at": [
         "13:40"
        ],
+       "lay": 2,
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, Dukelská nákupní středisko",
+        "Vyškov, Remagg",
+        "Vyškov, Tovární",
+        "Vyškov, Fritzmeier",
+        "Vyškov, Pustiměřská"
+       ],
+       "rt": 12,
        "only": [
         "13:40"
        ]
@@ -3962,54 +3730,33 @@
        "lines": [
         "742"
        ],
+       "lay": 2,
+       "stops": [
+        "Vyškov, Pustiměřská",
+        "Vyškov, Fritzmeier",
+        "Vyškov, Tovární",
+        "Vyškov, Remagg",
+        "Vyškov, Sochorova",
+        "Vyškov, Na vyhlídce",
+        "Vyškov, Hybešova",
+        "Vyškov, Tyršova",
+        "Vyškov, Křečkovice",
+        "Vyškov, Moravská",
+        "Vyškov, Brňany",
+        "Vyškov, Agrodům",
+        "Vyškov, Dvořákova",
+        "Vyškov, u podchodu",
+        "Vyškov, železniční stanice",
+        "Vyškov, autobusové nádraží",
+        "Vyškov, garáže ČSAD",
+        "Vyškov, Nouzka",
+        "Vyškov, u přejezdu",
+        "Vyškov, Lapač",
+        "Vyškov, poliklinika"
+       ],
+       "rt": 29,
        "only": [
         "14:25"
-       ]
-      },
-      {
-       "fr": "Vyškov, poliklinika",
-       "to": "Vyškov, Fritzmeier",
-       "at": [
-        "15:10"
-       ],
-       "only": [
-        "15:10"
-       ]
-      },
-      {
-       "fr": "Vyškov, Fritzmeier",
-       "to": "Vyškov, poliklinika",
-       "at": [
-        "15:40"
-       ],
-       "lines": [
-        "742"
-       ],
-       "only": [
-        "15:40"
-       ]
-      },
-      {
-       "fr": "Vyškov, poliklinika",
-       "to": "Vyškov, Fritzmeier",
-       "at": [
-        "16:20"
-       ],
-       "only": [
-        "16:20"
-       ]
-      },
-      {
-       "fr": "Vyškov, Fritzmeier",
-       "to": "Vyškov, poliklinika",
-       "at": [
-        "17:10"
-       ],
-       "lines": [
-        "742"
-       ],
-       "only": [
-        "17:10"
        ]
       },
       {
@@ -4024,20 +3771,23 @@
        "note": "empty, no passengers"
       }
      ],
-     "why": "The other bus: the bus station 13:40 to Pustiměřská, back 14:25 as 742; poliklinika 15:10 to Fritzmeier, back 15:40; 16:20 to Fritzmeier, back 17:10; then empty to the bus station. A switching join (no IDS JMK vehicle block where the number changes, everyone changes): joined 2 buses with 741 + 742, apart 4 (741 two, 742 two), counted with 2-minute turns, so joined.",
+     "why": "The bus station 13:40 as 741 straight to Pustiměřská (12 minutes); Pustiměřská 14:25 as 742 by Na vyhlídce and Agrodům to poliklinika (29), everyone changes at Pustiměřská; then empty to the bus station. 1 bus.",
      "window": [
       "12:00",
-      "19:30"
+      "20:00"
      ]
     }
    ]
   },
   "742": {
    "core": [
+    "Vyškov, Pustiměřská",
     "Vyškov, Fritzmeier",
+    "Vyškov, Remagg",
+    "Vyškov, autobusové nádraží",
     "Vyškov, poliklinika"
    ],
-   "note": "Lines 741 and 742 are the two halves of one round: 741 from poliklinika through the bus station, Palánek and Tyršova to Fritzmeier, 742 back through Na vyhlídce and Agrodům. It is on the card of 741.",
+   "note": "Lines 741 and 742 are the two halves of one round: 741 from poliklinika through the bus station, Palánek and Tyršova to the factories (Remagg, Fritzmeier, Pustiměřská), 742 back through Na vyhlídce and Agrodům. It is on the card of 741.",
    "sim": []
   },
   "743": {
@@ -4045,54 +3795,63 @@
     "Vyškov, autobusové nádraží",
     "Vyškov, poliklinika"
    ],
-   "note": "The bus station – Palánek – Tyršova – Joklova – sídliště Osvobození – poliklinika and back, one bus every 50 minutes: the bus station 13:14, 14:04, 14:54, 15:44, 16:24 (then 17:24, 18:24), poliklinika 13:40, 14:30, 15:20, 16:10, 16:50. The 16:24 / 16:50 round is a second bus; the 17:24 and 18:24 are off the pattern.",
+   "note": "The bus station – Palánek – Tyršova – Joklova – sídliště Osvobození – poliklinika and back, every 50 to 60 minutes: the bus station 12:24, 13:14, 14:04, 14:54, 15:44, 16:24, 17:24, 18:24, poliklinika 12:50, 13:40, 14:30, 15:20, 16:10, 16:50. Simplified: one plain line every 60.",
    "sim": [
     {
      "name": "743",
-     "every": 480,
+     "every": 60,
      "legs": [
       {
        "fr": "Vyškov, autobusové nádraží",
        "to": "Vyškov, poliklinika",
        "at": [
-        "13:14",
-        "14:04",
-        "14:54",
-        "15:44",
         "16:24"
        ],
-       "only": [
-        "13:14",
-        "14:04",
-        "14:54",
-        "15:44",
-        "16:24"
-       ]
+       "lay": 2,
+       "stops": [
+        "Vyškov, autobusové nádraží",
+        "Vyškov, železniční stanice",
+        "Vyškov, Palánek",
+        "Vyškov, Křečkovice",
+        "Vyškov, Joklova",
+        "Vyškov, Tyršova",
+        "Vyškov, Palánek",
+        "Vyškov, u podchodu",
+        "Vyškov, Dělnický dům",
+        "Vyškov, Rostex",
+        "Vyškov, sídliště Osvobození Dukla",
+        "Vyškov, sídliště Osvobození škola",
+        "Vyškov, Lapač",
+        "Vyškov, poliklinika"
+       ],
+       "rt": 22
       },
       {
        "fr": "Vyškov, poliklinika",
        "to": "Vyškov, autobusové nádraží",
        "at": [
-        "13:40",
-        "14:30",
-        "15:20",
-        "16:10",
         "16:50"
        ],
-       "only": [
-        "13:40",
-        "14:30",
-        "15:20",
-        "16:10",
-        "16:50"
-       ]
+       "lay": 2,
+       "stops": [
+        "Vyškov, poliklinika",
+        "Vyškov, sídliště Osvobození škola",
+        "Vyškov, sídliště Osvobození Dukla",
+        "Vyškov, Rostex",
+        "Vyškov, Dělnický dům",
+        "Vyškov, u podchodu",
+        "Vyškov, Palánek",
+        "Vyškov, Křečkovice",
+        "Vyškov, Joklova",
+        "Vyškov, Tyršova",
+        "Vyškov, Palánek",
+        "Vyškov, železniční stanice",
+        "Vyškov, autobusové nádraží"
+       ],
+       "rt": 20
       }
      ],
-     "why": "One bus: the bus station to poliklinika in 22 minutes, back in 20; the real trips.",
-     "window": [
-      "12:00",
-      "19:30"
-     ]
+     "why": "Every 60, 1 bus: the bus station :24 to poliklinika, 22 minutes; poliklinika :50 back, 20 minutes."
     }
    ]
   },
@@ -4103,7 +3862,7 @@
     "Vyškov, Fritzmeier",
     "Vyškov, VTÚPV"
    ],
-   "note": "Na vyhlídce – Tyršova – Dědice, kasárna, with trips to Fritzmeier and VTÚPV: one bus. VTÚPV has no other bus.",
+   "note": "Na vyhlídce – Tyršova – Dědice, kasárna, with one trip each way to Fritzmeier around 14:00 and one to VTÚPV. VTÚPV has no other bus. Simplified: two short rounds with the real minutes.",
    "sim": [
     {
      "name": "744",
@@ -4115,6 +3874,7 @@
        "at": [
         "13:00"
        ],
+       "lay": 2,
        "only": [
         "13:00"
        ]
@@ -4125,6 +3885,7 @@
        "at": [
         "13:25"
        ],
+       "lay": 2,
        "only": [
         "13:25"
        ]
@@ -4135,6 +3896,7 @@
        "at": [
         "14:10"
        ],
+       "lay": 2,
        "only": [
         "14:10"
        ]
@@ -4145,16 +3907,29 @@
        "at": [
         "14:35"
        ],
+       "lay": 2,
        "only": [
         "14:35"
        ]
-      },
+      }
+     ],
+     "why": "Na vyhlídce 13:00 to Dědice, kasárna (16 minutes); Dědice 13:25 to Fritzmeier (21); Fritzmeier 14:10 to Dědice (22); Dědice 14:35 to Na vyhlídce (17). 1 bus.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "744 VTÚPV",
+     "every": 480,
+     "legs": [
       {
        "fr": "Vyškov, Na vyhlídce",
        "to": "Vyškov, VTÚPV",
        "at": [
         "15:05"
        ],
+       "lay": 2,
        "only": [
         "15:05"
        ]
@@ -4165,6 +3940,7 @@
        "at": [
         "15:30"
        ],
+       "lay": 2,
        "only": [
         "15:30"
        ]
@@ -4186,15 +3962,16 @@
        "at": [
         "16:10"
        ],
+       "lay": 2,
        "only": [
         "16:10"
        ]
       }
      ],
-     "why": "One bus: Na vyhlídce 13:00 to Dědice, kasárna; 13:25 to Fritzmeier; 14:10 to Dědice; 14:35 to Na vyhlídce; 15:05 to VTÚPV; 15:30 to Na vyhlídce; 15:50 to Dědice; 16:10 to Na vyhlídce.",
+     "why": "Na vyhlídce 15:05 by the bus station and Dědice to VTÚPV (22 minutes); VTÚPV 15:30 to Na vyhlídce (20); Na vyhlídce 15:50 to Dědice, kasárna (16); Dědice 16:10 to Na vyhlídce (17). 1 bus; at 15:50 it turns in the same minute, as in the timetable.",
      "window": [
       "12:00",
-      "19:30"
+      "20:00"
      ]
     }
    ]
@@ -4202,14 +3979,124 @@
  },
  "unmodelled": {},
  "coverage_exceptions": {
-  "Holubice, nadjezd": "On line 106 (Břeclavsko · Hodonínsko sheet), 18 buses 13:00 – 19:00.",
+  "Holubice, nadjezd": "On line 106 (Břeclavsko · Hodonínsko sheet), every hour each way.",
   "Klobouky u Brna, Bohumilice": "On line 541 (Břeclavsko · Hodonínsko sheet)."
  },
  "owner_checks": [
   [
+   "730",
+   "730 every 60 (Vyškov :00, Rousínov :30), 1 bus. Eight of its 13 real trips are exact; Vyškov 12:30, 13:26 and 17:30 and Rousínov 13:00 and 14:00 are 26 to 30 minutes from a slot. Vyškov 13:56 (730 + 107) and 14:00 (730) pass Drnovice in the same minute and run together from there.",
+   "the real departures, every 480: 2 buses."
+  ],
+  [
+   "620",
+   "620 every 60 (Slavkov, poliklinika :17, Křenovice :40), 1 bus. From Křenovice every real trip is exact; from Slavkov the 12:36, 13:36, 16:36 and 18:36 leave 14 minutes earlier. At Křenovice 16:40 and 18:40 a second bus leaves too, on 620 + 630, and at Slavkov 14:24 the 630 + 620 2 minutes after it.",
+   "the real minutes at both ends (Slavkov, poliklinika :31, Křenovice :40): 2 buses."
+  ],
+  [
+   "611",
+   "611 every 60 to Otnice, zdravotní středisko, 2 buses. The 12:26 from Sokolnice has no real bus. Of the real trips, five of seven from Sokolnice end at Milešovice and four of eight back start there. The 14:26 is typed on the Brno buses sheet too (73 + 611), so two buses leave Sokolnice then.",
+   "the real trips without the 14:26, every 480 with 13 rows: the same 2 buses."
+  ],
+  [
+   "731",
+   "731 is three plain lines, 3 buses. Every real trip has a bus within 10 minutes (the 17:35 and the 19:35 from Rousínov go at 17:40 and 19:40 by škola, not by Vítovice). From Rousínov, škola to Olšany there is no bus near the real 12:42 and 14:37, only at 13:42 and 15:42. The 18:07 from Olšany really goes by Vítovice; here every bus from Olšany goes straight.",
+   "Olšany – Slavíkovice every 60 and Rousínov – Vítovice every 30: 2 buses, but no bus from Vítovice to Olšany."
+  ],
+  [
+   "750",
+   "750 is three plain lines, 3 buses: through Dědice 18 buses each way 12:00 – 20:00, as many as in the timetable, up to 31 minutes from the real ones. The short trips to Dědice, kasárna have no slots of their own. Two real buses to Nové Sady go round Opatovice; here everyone changes at Dědice.",
+   "the real departures, every 480, one line to each end: 8 buses."
+  ],
+  [
+   "756",
+   "756 every 120 (Vyškov 14:07, Podivice 13:04), 1 bus, with the bus that runs on as 750 and the evening pair to Dědice exact: 3 buses. The 13:07, 13:51, 14:35 and 15:02 are 45 to 60 minutes from a slot on their own road, the 19:29 25 minutes.",
+   "the real departures, every 480: 5 buses."
+  ],
+  [
+   "753",
+   "753 every 60 (Vyškov :21, Morkovice :28), 2 buses, and Ivanovice – Pačlavice every 120, 1 bus; with the bus that runs on as 754 4 buses. The real trips are up to 35 minutes from a slot. Only the 15:21 out and the 16:28 back really run beyond Pačlavice.",
+   "the real departures, every 480: 7 buses."
+  ],
+  [
+   "643 Between Hvězdlice and Brankovice, škola it runs a minute from 166 every hour; the real buses do not.",
+   "643 every 60 (Bučovice, u školy :01, Brankovice :05), all the way, 2 buses. Five of the 15 real trips are 15 to 29 minutes from a slot: Nesovice 12:20, Bučovice 12:30 and 13:25, Chvalkovice 15:50 and Hvězdlice 16:55.",
+   "the real departures, every 480: 6 buses."
+  ],
+  [
+   "650",
+   "650 is two plain lines every 120, 2 buses; with the bus that comes as 651 3 buses. Eleven of the 14 real trips are within 3 minutes of a slot. The 13:20 from Koryčany ends at Nesovice (Bohdalice by the 14:00), the 16:39 from Nesovice leaves 15 minutes earlier (16:24) and the 18:20 from Koryčany 20 minutes earlier. At Nesovice 13:22 two buses leave for Koryčany, this line and 651 + 650.",
+   "the real departures, every 480: 5 buses."
+  ],
+  [
+   "651",
+   "651 every 60 (Nesovice :19, Kožušice :55), 1 bus, and Střílky as it really runs, 1 bus: 2 buses. The 12:29 to Dobročkovice, 15:29, 18:05 and 20:00 are 5 to 10 minutes from a slot; the short trips Dobročkovice 12:38 and Brankovice, škola 14:03 have no slot of their own (the bus from Kožušice passes Brankovice, křižovatka at :02). At 16:36 the bus to Kožušice and the 16:24 to Střílky pass Brankovice, křižovatka together.",
+   "the short trips on a line of their own, every 480: 4 buses."
+  ],
+  [
+   "741",
+   "741 + 742 every 60 (poliklinika :10, Fritzmeier :40), 1 bus, and the four trips to and from Pustiměřská around 14:00 as they really run, two lines with 1 bus each. Poliklinika 14:40 and 15:40 and Fritzmeier 15:10, 16:10 and 17:10 are 30 minutes from a slot.",
+   "the main line with its real departures too, every 480: 3 buses instead of 1."
+  ],
+  [
+   "107",
+   "107 every 30, 3 buses. From Vyškov the real trips are exact but for the 14:31; from Brno the game leaves 2 minutes before the real :04 and :34. Six afternoon buses from Brno (13:49, 14:19, 14:49, 15:49, 16:44, 17:44) are extra ones that stay at Vyškov.",
+   "the real :04 and :34 from Brno: 4 buses."
+  ],
+  [
+   "166",
+   "166 every 60 (Vyškov :02, Brankovice, železniční stanice :59), 2 buses. Five of its nine own trips from or to Vyškov are exact; the 12:31, 14:32, 16:37 and 18:32 are up to 30 minutes off. Three real trips out end at Bohdalice; here every bus runs to Brankovice, železniční stanice. Brankovice, motorest is on 643.",
+   "every 120 at the same minutes: 1 bus, but four buses each way, two fewer than the timetable from Vyškov to Bohdalice."
+  ],
+  [
+   "167",
+   "167 every 60, all the way to Blansko, 3 buses. The 12:45 to 15:45 from Vyškov are exact, the other real trips up to 24 minutes off; four of eight out and three of eight back really turn at Krásensko or Senetářov.",
+   "the real Blansko trips only, every 480: the same 3 buses, half the departures."
+  ],
+  [
+   "610",
+   "610 to Dambořice every 30, 3 buses, and to Lovčičky every 120, 1 bus: 4 buses. From Sokolnice every trip to Dambořice is exact, from Dambořice the game leaves 7 minutes before the real :26 and :56. Sokolnice 13:56 and Dambořice 14:56 (here 14:49) are typed on the Brno-venkov sheet too (151 + 610), Sokolnice 15:56 on the Brno buses sheet (73 + 610).",
+   "the real :26 and :56 from Dambořice: 5 buses. Without the Lovčičky line 1 bus less; 630 calls at Lovčičky every hour."
+  ],
+  [
+   "640",
+   "640 every 60, the whole way, 1 bus. The real trips are up to 30 minutes from a slot; the short trips Rašovice – Křižanovice are slots of the same line.",
+   "the real trips Bučovice – Rašovice only, every 480: 2 buses, half the departures."
+  ],
+  [
+   "641",
+   "641 every 60, 1 bus. All real trips but the 12:30 from Bučovice, u školy are within 10 minutes of a slot; the 12:30 and the 14:05 start at u školy, 5 minutes before the bus station.",
+   "the real 14:10, 15:20, 16:10 and 18:10, every 480: the same 1 bus, one trip each way fewer."
+  ],
+  [
+   "743",
+   "743 every 60, 1 bus. Six of the 14 real trips are exact, the others up to 30 minutes off: the real bus comes every 50 minutes in the afternoon.",
+   "the real minutes 13:14 to 16:50, every 480: 2 buses, three trips out and one back fewer."
+  ],
+  [
+   "751",
+   "751 every 60, 1 bus. Six of the 10 real trips are exact; Vyškov 16:35 and 18:35 and Lysovice 13:05 and 16:55 are 20 to 30 minutes from a slot.",
+   "four of the real trips each way, every 480: 2 buses."
+  ],
+  [
+   "752",
+   "752 every 60 (Vyškov :11, Vážany :41), both ways through Boškůvky, 1 bus. Five of the 11 real trips are within 3 minutes of a slot, the others up to 30 minutes off.",
+   "five of the real trips each way, every 480: 3 buses."
+  ],
+  [
+   "631",
+   "631 Slavkov every 120, 1 bus: with it 631 between Vyškov and Slavkov runs as often as the timetable: Vyškov 14:44 and Slavkov, poliklinika 13:37 are exact, the 12:37 and the 14:57 are 60 and 40 minutes from a slot; the real 14:44 runs on to Kobeřice, here it ends at Slavkov.",
+   "without it: 1 bus less, and fewer buses than the timetable both ways."
+  ],
+  [
+   "754",
+   "754 every 60, 1 bus, with 754 Vyškov as it really runs. The 15:31, 17:31 and 18:31 from Ivanovice and the 17:05 from Orlovice are exact, the other real trips up to 25 minutes off.",
+   "six of the real trips each way, every 480: 2 buses."
+  ],
+  [
    "630",
    "630 every 60 has slots with no bus: Šaratice 18:31 towards Lovčičky (Hodějice 17:47), Hodějice 18:47 (the 19:31 at Šaratice starts at Slavkov), Otnice 13:50 and 17:50 towards Hodějice (Lovčičky 13:44, 17:44).",
-   "type the real through buses only (5 + 5 at Šaratice and Otnice on a 480 cycle): 4 buses (counted with the old same-minute turns), as many as the every-60 line now needs with 2 minutes at Lovčičky."
+   "type the real through buses only (5 + 5 at Šaratice and Otnice on a 480 cycle): 4 buses, as many as the every-60 line needs with 2 minutes at Lovčičky."
   ],
   [
    "156",

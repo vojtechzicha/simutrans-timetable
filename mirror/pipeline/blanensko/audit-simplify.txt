@@ -1,0 +1,129 @@
+# Simplify check, blanensko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 21)
+2. SWITCH: 17 Simutrans lines change number; each must be a through join
+   152 152 + 224: 152 / 224
+   231 222 + 231: 222 / 231
+   235 224 + 222 + 235: 222 / 224 / 235
+   235 222 + 235 Lysice: 222 / 235
+   235 235 + 313: 235 / 313
+   250 250 + 301: 250 / 301
+   250 250 + 301 hřbitov: 250 / 301
+   250 250 + 301 Kuřim: 250 / 301
+   251 291 + 251 + 257 + 301: 251 / 257 / 291 / 301
+   251 301 + 250 + 251: 250 / 251 / 301
+   251 251 + 291: 251 / 291
+   251 251 + 277: 251 / 277
+   251 251 + 277 Nové Sady: 251 / 277
+   254 254 + 255: 254 / 255
+   257 301 + 257: 257 / 301
+   258 250 + 258: 250 / 258
+   259 259 + 250 + 258: 250 / 258 / 259
+
+3-4. TRIPS and RATE of the public lines that changed (36): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   152      real  16 |  16 →  10 |  11 |  16 →  11 |  16 →  20
+   157      real  31 |  26 →  21 |  23 |  26 →  21 |  26 →  33
+   201      real  38 |  32 →  33 |  34 |  33 →  33 |  32 →  48
+   222      real  25 |  14 →  17 |  21 |  14 →  20 |  13 →  27
+   223      real  24 |  19 →  22 |  24 |  19 →  23 |  24 →  34
+   224      real  12 |  12 →  12 |  12 |  12 →  12 |  12 →  12
+   230      real  13 |  10 →   6 |   7 |  10 →   7 |  10 →  16
+   231      real  22 |  16 →  17 |  20 |  16 →  20 |  16 →  25
+   232      real  19 |  14 →  17 |  17 |  15 →  17 |  14 →  24
+   233      real  15 |   8 →  11 |  12 |   9 →  12 |   8 →  16
+   234      real  33 |  26 →  24 |  27 |  16 →  25 |  26 →  32
+   235      real  21 |  11 →  14 |  18 |  10 →  17 |   9 →  19
+   240      real  15 |  12 →  10 |  11 |  12 →  11 |  12 →  16
+   245      real   7 |   6 →   7 |   7 |   6 →   7 |   6 →   8
+   250      real  24 |  12 →  12 |  12 |  12 →  12 |  12 →  14
+   251      real  30 |  14 →  18 |  23 |  14 →  22 |  14 →  32
+   254      real  18 |  15 →  17 |  17 |  15 →  17 |  15 →  26
+   255      real  14 |  13 →   8 |  11 |  13 →  11 |  13 →  17
+   256      real  22 |  12 →  14 |  16 |  12 →  16 |  12 →  24
+   257      real  31 |  18 →  16 |  25 |  18 →  21 |  18 →  29
+   258      real  13 |   9 →  11 |  11 |   9 →  11 |   9 →  11
+   259      real  12 |  10 →  12 |  12 |  10 →  12 |  10 →  12
+   260      real  11 |   8 →   4 |   5 |   7 →   5 |   8 →  13
+   262      real  19 |  10 →  12 |  13 |  10 →  13 |  10 →  18
+   271      real  16 |   9 →   8 |  10 |   9 →   9 |   9 →  17
+   272      real  17 |  11 →  15 |  16 |  11 →  15 |  11 →  20
+   273      real  13 |  10 →  10 |  12 |  10 →  12 |  10 →  16
+   274      real  16 |  10 →   9 |  15 |  10 →  14 |  10 →  20
+   275      real  13 |  10 →  10 |  12 |  10 →  12 |  10 →  16
+   276      real  12 |   6 →   3 |   4 |   6 →   4 |   6 →  11
+   277      real  11 |   8 →   8 |   9 |   8 →   9 |   8 →  10
+   290      real  15 |  10 →  13 |  13 |  10 →  13 |  10 →  16
+   291      real   4 |   4 →   4 |   4 |   4 →   4 |   4 →   4
+   301      real  46 |  39 →  31 |  43 |  40 →  39 |  38 →  52
+   313      real  14 |  12 →  13 |  14 |  10 →  14 |  12 →  16
+   961      real  15 |   7 →  10 |  11 |   8 →  11 |   7 →  14
+
+LOST trips (had a slot, now none within 10 min or cut short): 61
+   152/21 Blansko, autobusové stanoviště 14:00 → Kuřim, železniční stanice 14:28: nearest slot 30 min off
+   152/28 Kuřim, železniční stanice 16:00 → Blansko, autobusové stanoviště 16:29: nearest slot 27 min off
+   152/30 Kuřim, železniční stanice 17:00 → Blansko, autobusové stanoviště 17:29: nearest slot 27 min off
+   152/32 Kuřim, železniční stanice 18:02 → Blansko, autobusové stanoviště 18:35: nearest slot 29 min off
+   152/33 Blansko, autobusové stanoviště 19:00 → Kuřim, železniční stanice 19:28: nearest slot 30 min off
+   157/40 Křtiny, náměstí 14:15 → Bukovinka 14:28: nearest slot 25 min off
+   157/17 Bukovinka 14:36 → Adamov, železniční stanice 15:06: nearest slot 28 min off
+   157/118 Adamov, železniční stanice 14:55 → Bukovinka 15:28: nearest slot 29 min off
+   157/119 Bukovinka 15:36 → Adamov, železniční stanice 16:06: nearest slot 28 min off
+   157/122 Adamov, železniční stanice 16:55 → Bukovinka 17:28: nearest slot 27 min off
+   157/30 Křtiny, náměstí 18:15 → Vyškov, autobusové nádraží 18:52: nearest slot 29 min off
+   201/43 Brno, Židenice, nádraží 14:54 → Křtiny, náměstí 15:35: nearest slot 15 min off
+   201/51 Brno, Židenice, nádraží 15:54 → Křtiny, náměstí 16:35: nearest slot 15 min off
+   230/32 Olomučany, točna 14:50 → Blansko, autobusové stanoviště 15:01: nearest slot 19 min off
+   230/1 Blansko, autobusové stanoviště 15:15 → Olomučany, točna 15:25: nearest slot 25 min off
+   230/2 Olomučany, točna 15:25 → Blansko, autobusové stanoviště 15:36: nearest slot 16 min off
+   230/49 Blansko, autobusové stanoviště 16:15 → Olomučany, točna 16:25: nearest slot 25 min off
+   230/50 Olomučany, točna 16:40 → Blansko, autobusové stanoviště 16:51: nearest slot 29 min off
+   233/11 Blansko, autobusové stanoviště 15:11 → Němčice, Dendera 15:53: nearest slot 28 min off
+   233/16 Němčice, Dendera 16:05 → Blansko, autobusové stanoviště 16:42: nearest slot 25 min off
+   234/113 Boskovice, 17. listopadu 14:08 → Blansko, autobusové stanoviště 14:48: nearest slot 15 min off
+   234/112 Blansko, autobusové stanoviště 14:10 → Boskovice, autobusové stanoviště 14:45: nearest slot 15 min off
+   234/115 Boskovice, 17. listopadu 14:38 → Blansko, autobusové stanoviště 15:18: nearest slot 15 min off
+   234/146 Blansko, autobusové stanoviště 14:40 → Boskovice, 17. listopadu 15:18: nearest slot 15 min off
+   240/28 Sloup 14:19 → Rájec-Jestřebí, železniční stanice 14:45: nearest slot 19 min off
+   240/25 Rájec-Jestřebí, železniční stanice 14:29 → Kuničky 14:49: nearest slot 16 min off
+   240/32 Sloup 15:19 → Rájec-Jestřebí, železniční stanice 15:46: nearest slot 19 min off
+   240/36 Sloup 17:51 → Rájec-Jestřebí, železniční stanice 18:10: nearest slot 13 min off
+   250/301 Skalice nad Svitavou, železniční stanice 12:51 → Boskovice, Kosmonautů 13:17: nearest slot 79 min off
+   250/11 Skalice nad Svitavou, železniční stanice 13:52 → Boskovice, hřbitov 14:27: nearest slot 140 min off
+   250/103 Černá Hora, náměstí 14:39 → Boskovice, Kosmonautů 15:19: nearest slot 200 min off
+   250/104 Boskovice, autobusové stanoviště 15:55 → Černá Hora, náměstí 16:20: nearest slot 28 min off
+   250/13 Černá Hora, náměstí 19:39 → Boskovice, 17. listopadu 20:04: nearest slot 20 min off
+   254/39 Boskovice, 17. listopadu 16:45 → Letovice, železniční stanice 17:10: nearest slot 30 min off
+   255/104 Letovice, železniční stanice 14:00 → Boskovice, autobusové stanoviště 14:25: nearest slot 27 min off
+   255/5 Boskovice, autobusové stanoviště 14:42 → Letovice, železniční stanice 15:04: nearest slot 27 min off
+   256/158 Olešnice, náměstí 14:46 → Boskovice, 17. listopadu 15:44: nearest slot 27 min off
+   256/38 Olešnice, náměstí 15:26 → Boskovice, 17. listopadu 16:21: nearest slot 13 min off
+   257/14 Kozárov 12:39 → Boskovice, 17. listopadu 13:27: nearest slot 11 min off
+   257/13 Boskovice, 17. listopadu 14:18 → Hodonín u Kunštátu 15:24: its slot stops short of the last stop
+   257/311 Boskovice, 17. listopadu 14:40 → Kozárov 15:35: nearest slot 22 min off
+   257/312 Kozárov 15:59 → Boskovice, autobusové stanoviště 16:43: nearest slot 21 min off
+   257/63 Hodonín u Kunštátu 16:57 → Olešnice, náměstí 17:10: nearest slot 25 min off
+   260/14 Šošůvka, Na bráně 14:51 → Boskovice, autobusové stanoviště 15:25: nearest slot 25 min off
+   260/13 Boskovice, autobusové stanoviště 15:34 → Šošůvka, obecní úřad 16:08: nearest slot 30 min off
+   260/18 Šošůvka, obecní úřad 16:53 → Boskovice, autobusové stanoviště 17:25: nearest slot 35 min off
+   262/7 Boskovice, autobusové stanoviště 14:47 → Kořenec, točna 15:17: nearest slot 28 min off
+   262/16 Kořenec, točna 17:37 → Boskovice, autobusové stanoviště 18:10: nearest slot 25 min off
+   271/20 Velké Opatovice, autobusové stanoviště 13:06 → Letovice, Kochov 13:54: its slot stops short of the last stop
+   271/24 Velké Opatovice, závod 14:18 → Letovice, Kochov 14:58: nearest slot 24 min off
+   271/25 Letovice, Kochov 14:59 → Velké Opatovice, autobusové stanoviště 15:39: nearest slot 27 min off
+   272/14 Velké Opatovice, autobusové stanoviště 13:39 → Letovice, Tyršova parkoviště 14:18: its slot stops short of the last stop
+   275/20 Olešnice, náměstí 15:22 → Letovice, železniční stanice 15:53: nearest slot 14 min off
+   276/15 Letovice, u školy 14:04 → Kunštát, Hluboké u Kunštátu 14:53: nearest slot 35 min off
+   276/12 Kunštát, Hluboké u Kunštátu 15:00 → Letovice, železniční stanice 15:41: nearest slot 42 min off
+   276/9 Letovice, železniční stanice 16:06 → Kunštát, Hluboké u Kunštátu 16:55: nearest slot 30 min off
+   276/44 Kunštát, náměstí 16:23 → Letovice, železniční stanice 16:46: nearest slot 30 min off
+   276/14 Kunštát, Hluboké u Kunštátu 17:00 → Letovice, železniční stanice 17:46: nearest slot 12 min off
+   301/341 Brno, Královo Pole, nádraží 13:41 → Černá Hora, náměstí 14:09: nearest slot 15 min off
+   301/101 Brno, Královo Pole, nádraží 18:01 → Olešnice, náměstí 19:04: its slot stops short of the last stop
+   961/18 Protivanov 14:03 → Boskovice, autobusové stanoviště 14:54: nearest slot 14 min off
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 136 → 127; Simutrans lines 105 → 89, unchanged 24
+   gone: 152 + 224 B (1), 152 + 233 (1), 231 B (1), 231 C (1), 231 D (1), 234 B (1), 234 C (3), 235 B (1), 235 C (1), 240 B (1), 250 + 301 B1 (1), 250 + 301 B2 (1), 301 + 250 B3 (1), 250 + 301 B4 (1), 301 + 250 B5 (1), 301 + 250 B6 (1), 250 + 301 B7 (1), 250 + 301 B8 (1), 251 B (1), 291 + 251 + 257 + 301 + 250 + 251 (1), 254 Třebětín B (1), 255 B (1), 255 C (1), 255 D (1), 257 B (1), 257 C (1), 257 D (1), 257 E (1), 257 F (1), 257 G (1), 262 B (1), 262 C (1), 271 B (1), 272 B (1), 275 B (1), 276 Hluboké (1), 157 B (1), 157 Křtiny (1), 201 :39 (3)
+   new: 222 Horní Lhota (1), 223 Klepačov (1), 152 (1), 152 Svinošice, náves (1), 234 poliklinika (2), 250 + 301 (3), 250 + 301 hřbitov (1), 250 + 301 Kuřim (1), 251 Rájec (2), 251 Uhřice (1), 291 + 251 + 257 + 301 (1), 301 + 250 + 251 (1), 254 Meziříčko (1), 265 (1), 257 Kozárov (2), 257 Lysice (1), 258 Doubravice (1), 262 Kořenec (1), 961 Velenov (1), 271 Tyršova (1), 272 Slatina (1), 274 Bohuňov (1), 157 Račice (1)
+   changed: 222 (1 → 1), 223 (4 → 2), 152 + 224 (1 → 2), 230 (1 → 1), 231 (1 → 3), 231 Lipovec (1 → 1), 232 (2 → 2), 232 Lipovec (1 → 1), 233 (2 → 3), 234 (3 → 2), 235 (1 → 3), 240 (1 → 2), 301 (3 → 2), 301 Olešnice (2 → 2), 301 Bystré (1 → 2), 251 (2 → 2), 254 (1 → 1), 254 Třebětín (1 → 1), 255 (2 → 1), 256 (3 → 3), 256 Rozseč (2 → 1), 257 (1 → 3), 258 (1 → 1), 259 (1 → 1), 260 (2 → 1), 262 (1 → 2), 961 (1 → 1), 961 Prostějov (1 → 1), 271 (1 → 1), 272 (1 → 2), 273 (2 → 2), 274 (2 → 1), 275 (1 → 2), 276 (1 → 1), 277 Horní Štěpánov (1 → 1), 290 (2 → 2), 245 (1 → 1), 313 (2 → 2), 157 (1 → 2), 157 Adamov (1 → 1), 201 (3 → 4), 201 Křtiny (3 → 2)

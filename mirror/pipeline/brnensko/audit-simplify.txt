@@ -1,0 +1,97 @@
+# Simplify check, brnensko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 24)
+2. SWITCH: 11 Simutrans lines change number; each must be a through join
+   161 161 + 402: 161 / 402
+   404 404 + 510: 404 / 510
+   423 423 + 401: 401 / 423
+   423 401 + 423 Litostrov: 401 / 423
+   165 165 + 530: 165 / 530
+   151 151 + 610: 151 / 610
+   151 151 + 612: 151 / 612
+   320 320 + 311: 311 / 320
+   321 321 + 320: 320 / 321
+   340 340 + 333: 333 / 340
+   701 702 + 701: 701 / 702
+
+3-4. TRIPS and RATE of the public lines that changed (26): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   105      real  22 |  11 →  11 |  17 |  14 →  14 |  12 →  20
+   151      real  32 |  25 →  30 |  31 |  26 →  30 |  30 →  36
+   153      real  25 |  11 →  17 |  23 |  11 →  23 |  11 →  22
+   163      real  11 |   8 →   8 |  10 |   8 →  10 |   8 →  16
+   304      real  50 |  44 →  44 |  50 |  44 →  42 |  54 →  64
+   311      real  17 |  16 →  16 |  16 |  13 →  15 |  17 →  17
+   312      real  28 |  26 →  27 |  27 |  19 →  25 |  32 →  34
+   320      real  16 |  15 →  15 |  15 |  14 →  14 |  17 →  17
+   321      real  13 |  12 →  12 |  12 |  12 →  12 |  16 →  16
+   331      real  12 |   8 →   8 |  10 |   8 →   9 |   8 →  16
+   332      real  12 |  12 →   7 |   9 |  12 →   9 |  12 →  13
+   333      real  26 |  21 →  21 |  23 |  21 →  23 |  21 →  26
+   335      real  12 |  11 →   9 |  11 |  11 →  11 |  11 →  16
+   336      real  15 |  10 →   7 |  10 |  10 →   9 |  10 →  19
+   340      real  10 |  10 →   3 |   7 |  10 →   7 |  10 →  11
+   350      real   8 |   7 →   2 |   4 |   7 →   4 |   7 →  11
+   401      real  25 |  22 →  25 |  25 |  21 →  23 |  23 →  27
+   402      real  26 |  24 →  24 |  26 |  24 →  24 |  27 →  40
+   411      real  20 |  19 →  14 |  16 |  18 →  16 |  19 →  22
+   420      real  18 |  11 →  13 |  15 |  11 →  15 |  10 →  19
+   421      real  20 |   8 →  19 |  20 |   8 →  20 |   8 →  32
+   423      real  31 |  23 →  16 |  25 |  22 →  24 |  23 →  29
+   501      real  39 |  19 →  20 |  35 |  31 →  34 |  32 →  48
+   511      real  16 |  12 →  15 |  15 |  12 →  14 |  12 →  14
+   528      real  20 |  16 →  10 |  20 |  15 →  19 |  16 →  32
+   701      real  39 |  30 →  26 |  34 |  30 →  30 |  30 →  50
+
+LOST trips (had a slot, now none within 10 min or cut short): 45
+   105/16 Mikulov, železniční stanice 12:40 → Brno, ÚAN Zvonařka 13:55: nearest slot 30 min off
+   105/13 Brno, ÚAN Zvonařka 13:15 → Mikulov, železniční stanice 14:29: its slot stops short of the last stop
+   105/384 Mikulov, železniční stanice 13:40 → Brno, ÚAN Zvonařka 14:55: nearest slot 15 min off
+   105/181 Brno, ÚAN Zvonařka 14:05 → Mikulov, železniční stanice 15:19: nearest slot 30 min off
+   105/20 Mikulov, železniční stanice 14:45 → Brno, ÚAN Zvonařka 16:00: nearest slot 25 min off
+   105/15 Brno, ÚAN Zvonařka 15:05 → Mikulov, železniční stanice 16:19: its slot stops short of the last stop
+   151/77 Sokolnice, železniční stanice 13:54 → Újezd u Brna, škola 13:58: its slot stops short of the last stop
+   151/60 Židlochovice, železniční stanice 15:31 → Měnín, obchodní středisko 15:49: nearest slot 25 min off
+   163/16 Velká Bíteš, náměstí 12:53 → Tišnov, železniční stanice 13:51: nearest slot 23 min off
+   304/40 Kuřim, Podlesí 12:55 → Brno, NC Královo Pole 13:31: its slot stops short of the last stop
+   304/42 Kuřim, Podlesí 13:25 → Brno, NC Královo Pole 14:01: its slot stops short of the last stop
+   304/119 Brno, NC Královo Pole 18:58 → Kuřim, Podlesí 19:33: its slot stops short of the last stop
+   304/120 Kuřim, Podlesí 19:55 → Brno, NC Královo Pole 20:31: its slot stops short of the last stop
+   331/12 Tišnov, Pejškov 15:40 → Tišnov, železniční stanice 16:01: nearest slot 20 min off
+   332/23 Tišnov, železniční stanice 14:36 → Rašov, hostinec 15:14: nearest slot 30 min off
+   332/27 Tišnov, železniční stanice 15:36 → Bukovice, rozcestí 1.0 16:09: nearest slot 30 min off
+   332/30 Bukovice, rozcestí 1.0 16:14 → Hluboké Dvory 16:25: nearest slot 18 min off
+   333/29 Tišnov, železniční stanice 12:37 → Lomnice, náměstí 12:59: nearest slot 30 min off
+   335/21 Tišnov, železniční stanice 13:06 → Dolní Rožínka, autobusová stanice 13:59: nearest slot 30 min off
+   336/20 Strážek 12:41 → Tišnov, železniční stanice 13:21: nearest slot 20 min off
+   336/26 Strážek 14:41 → Tišnov, železniční stanice 15:21: nearest slot 40 min off
+   336/30 Skryje 16:37 → Tišnov, železniční stanice 17:01: nearest slot 28 min off
+   336/31 Tišnov, železniční stanice 16:38 → Strážek 17:15: nearest slot 30 min off
+   340/8 Běleč, Křeptov 12:02 → Lomnice, náměstí 12:19: nearest slot 40 min off
+   340/11 Lomnice, náměstí 15:30 → Běleč, Křeptov 15:48: nearest slot 52 min off
+   340/12 Běleč, Křeptov 16:12 → Lomnice, náměstí 16:29: nearest slot 30 min off
+   350/13 Řikonín, železniční stanice 14:55 → Borovník 15:19: nearest slot 20 min off
+   350/15 Řikonín, železniční stanice 15:45 → Milešín 16:31: nearest slot 20 min off
+   350/16 Milešín 16:38 → Řikonín, železniční stanice 17:10: nearest slot 12 min off
+   402/33 Brno, Nemocnice Bohunice 13:32 → Veverské Knínice, horní konec 14:08: its slot stops short of the last stop
+   402/57 Brno, Nemocnice Bohunice 17:32 → Veverské Knínice, horní konec 18:08: its slot stops short of the last stop
+   411/4 Svatoslav, obecní úřad 13:13 → Deblín, Pod cihelnou 13:21: nearest slot 30 min off
+   411/76 Svatoslav, obecní úřad 15:13 → Deblín, Pod cihelnou 15:21: nearest slot 30 min off
+   411/77 Deblín, Pod cihelnou 15:21 → Svatoslav, obecní úřad 15:30: nearest slot 20 min off
+   423/231 Rosice, Kamínky 13:05 → Mohelno 14:12: nearest slot 24 min off
+   423/19 Rosice, Kamínky 14:05 → Mohelno 15:12: its slot stops short of the last stop
+   423/194 Tetčice, železniční stanice 16:12 → Rosice, Kamínky 16:18: nearest slot 25 min off
+   423/46 Domašov 18:06 → Javůrek 18:09: nearest slot 28 min off
+   423/1 Javůrek 18:35 → Mohelno 20:12: nearest slot 24 min off
+   511/103 Popovice 13:22 → Rajhrad, hospic 13:29: its slot stops short of the last stop
+   701/51 Brno, Úzká 13:21 → Hostěnice, chaty 14:02: nearest slot 15 min off
+   701/55 Brno, Úzká 13:56 → Pozořice, náměstí 14:48: its slot stops short of the last stop
+   701/78 Mokrá-Horákov, lom 14:58 → Brno, Úzká 15:32: nearest slot 12 min off
+   701/167 Brno, Úzká 15:21 → Mokrá-Horákov, lom 15:54: nearest slot 15 min off
+   701/101 Brno, Úzká 16:21 → Mokrá-Horákov, lom 16:54: nearest slot 15 min off
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 163 → 173; Simutrans lines 103 → 100, unchanged 55
+   gone: 402 Veverské Knínice (1), 423 Mohelno (2), 423 Javůrek (1), 411 Deblín (1), 153 Zastávka (1), 511 Popovice B (1), 151 Měnín (1), 151 Měnín B (1), 304 Prefa (1), 304 Královo Pole (1), 304 TE (1), 332 Bukovice (1), 335 Dolní Rožínka (1), 701 Hostěnice B (1), 701 Mokrá B (1), 701 Mokrá C (1)
+   new: 401 Javůrek (1), 423 (3), 423 Nová Ves (1), 420 Zálesná Zhoř (1), 411 Křoví (1), 153 Říčany (1), 105 Pohořelice (1), 511 Rajhrad (1), 312 Svatoslav (1), 332 Lomnice (1), 340 Maňová (1), 330 Ivančice (2), 330 Třebíč (1)
+   changed: 402 (1 → 2), 402 Říčany (1 → 1), 423 Tetčice (1 → 1), 401 + 423 Litostrov (1 → 1), 501 Nebovidy (1 → 1), 421 (1 → 2), 420 Velká Bíteš (1 → 1), 411 (1 → 1), 411 Velká Bíteš (1 → 1), 163 (3 → 3), 153 (3 → 4), 105 (3 → 3), 511 (1 → 1), 511 Popovice (1 → 1), 528 (1 → 1), 151 (1 → 3), 304 (1 → 4), 311 (2 → 2), 312 (3 → 3), 312 Lažánky (2 → 2), 321 + 320 (3 → 3), 331 (1 → 1), 332 (1 → 1), 333 (2 → 2), 335 (1 → 2), 336 (1 → 1), 336 Skryje (1 → 1), 340 + 333 (1 → 1), 350 (2 → 1), 701 Mokrá (1 → 2), 701 Hostěnice (1 → 2), 701 Pozořice (1 → 2)

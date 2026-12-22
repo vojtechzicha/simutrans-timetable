@@ -1,10 +1,72 @@
-======== vyskovsko 4 legs read at a midpoint
+======== vyskovsko 32 legs read at a midpoint
 [ok] 602: autobusová stanice -> ÚAN Zvonařka (core_to Rousínov, autobusová stanice)
       afternoon trips {'term': 5, 'path': 1}; window slots [('16:02', 'term', 'Brno, ÚAN Zvonařka'), ('17:02', 'term', 'Brno, ÚAN Zvonařka')]
 [BRANCH] 631: pohostinství -> autobusové nádraží (knot Slavkov u Brna, autobusová stanice)
       afternoon trips {'branch': 1, 'term': 4, 'path': 1}; window slots [('13:48', 'term', 'Kobeřice, pohostinství'), ('14:48', 'term', 'Kobeřice, pohostinství')]
       ends off the path: {'branch: Slavkov u Brna, poliklinika': 1}
+[ok] 631 Slavkov: poliklinika -> autobusové nádraží (core_to Rousínov, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:37', 'term', 'Vyškov, autobusové nádraží')]
+[ok] 620: poliklinika -> horní železniční stanice (knot Slavkov u Brna, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('16:17', 'empty', ''), ('17:17', 'empty', '')]
+[ok] 620: horní železniční stanice -> poliklinika (core_to Slavkov u Brna, autobusová stanice)
+      afternoon trips {'path': 4}; window slots [('15:40', 'path', 'Slavkov u Brna, autobusová stanice'), ('16:40', 'empty', '')]
 [ok] 630: točna -> Lovčičky (core_to Otnice, hostinec u Marků)
       afternoon trips {'term': 2, 'path': 2}; window slots [('14:47', 'path', 'Otnice, hostinec u Marků'), ('15:47', 'path', 'Otnice, hostinec u Marků')]
 [ok] 630: Lovčičky -> točna (core_to Slavkov u Brna, autobusová stanice)
       afternoon trips {'term': 3}; window slots [('14:44', 'term', 'Hodějice, točna'), ('15:44', 'term', 'Hodějice, točna')]
+[ok] 611: železniční stanice -> zdravotní středisko (core_to Milešovice, hostinec Laštůvka)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('16:26', 'path', 'Milešovice, hostinec Laštůvka'), ('17:26', 'path', 'Milešovice, hostinec Laštůvka')]
+[ok] 611: zdravotní středisko -> železniční stanice (knot Milešovice, hostinec Laštůvka)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('15:31', 'term', 'Otnice, zdravotní středisko'), ('16:31', 'term', 'Otnice, zdravotní středisko')]
+[ok] 731 Slavíkovice: Olšany -> Slavíkovice (core_to Rousínov, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:07', 'path', 'Rousínov, autobusová stanice')]
+[ok] 731 Slavíkovice: Slavíkovice -> Olšany (knot Rousínov, autobusová stanice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:34', 'term', 'Rousínov, Slavíkovice')]
+[ok] 750: autobusové nádraží -> Nové Sady (core_to Studnice)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('16:50', 'term', 'Nové Sady')]
+[ok] 756: autobusové nádraží -> Podivice (core_to Radslavice, Radslavičky)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('16:07', 'empty', '')]
+[ok] 756: Podivice -> autobusové nádraží (core_to Pustiměř, náves)
+      afternoon trips {'term': 2}; window slots [('17:04', 'empty', '')]
+[ok] 753: autobusové nádraží -> Morkovice, náměstí (core_to Dětkovice)
+      afternoon trips {'path': 5, 'term': 1}; window slots [('14:21', 'empty', ''), ('15:21', 'term', 'Morkovice-Slížany, Morkovice, náměstí')]
+[ok] 753: Morkovice, náměstí -> autobusové nádraží (knot Dětkovice)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('14:28', 'path', 'Dětkovice'), ('15:28', 'path', 'Pačlavice')]
+[ok] 753 Ivanovice: autobusová stanice -> Pačlavice (core_to Dětkovice)
+      afternoon trips {'path': 1}; window slots [('14:21', 'empty', '')]
+[ok] 753 Ivanovice: Pačlavice -> autobusová stanice (knot Dětkovice)
+      afternoon trips {'path': 2}; window slots [('14:04', 'empty', '')]
+[ok] 166: autobusové nádraží -> železniční stanice (core_to Bohdalice-Pavlovice, Bohdalice)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('16:02', 'term', 'Brankovice, železniční stanice'), ('17:02', 'empty', '')]
+[ok] 166: železniční stanice -> autobusové nádraží (core_to Bohdalice-Pavlovice, Bohdalice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:59', 'empty', ''), ('16:59', 'term', 'Vyškov, autobusové nádraží')]
+[ok] 167: autobusové nádraží -> autobusová stanice (core_to Krásensko)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('14:45', 'term', 'Blansko, autobusová stanice'), ('15:45', 'term', 'Blansko, autobusová stanice')]
+[ok] 167: autobusová stanice -> autobusové nádraží (knot Krásensko)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('15:13', 'term', 'Blansko, autobusová stanice'), ('16:13', 'term', 'Blansko, autobusová stanice')]
+[beyond] 640: autobusová stanice -> škola (knot Křižanovice, železniční stanice)
+      afternoon trips {'beyond': 1, 'term': 3, 'path': 3}; window slots [('16:21', 'term', 'Bučovice, autobusová stanice'), ('17:21', 'empty', '')]
+      ends off the path: {'beyond: Bučovice, u školy': 1}
+[ok] 640: škola -> autobusová stanice (core_to Křižanovice, železniční stanice)
+      afternoon trips {'term': 3, 'path': 3}; window slots [('15:50', 'term', 'Bučovice, autobusová stanice'), ('16:50', 'path', 'Křižanovice, železniční stanice')]
+[ok] 643: u školy -> škola (core_to Nevojice, točna)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('16:01', 'path', 'Hvězdlice, Nové Hvězdlice'), ('17:01', 'empty', '')]
+[ok] 643: škola -> u školy (core_to Nevojice, točna)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:05', 'empty', ''), ('17:05', 'empty', '')]
+[ok] 650: náměstí -> Bohdalice (core_to Nesovice, železniční stanice)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('14:00', 'empty', '')]
+[beyond] 650 Nesovice: železniční stanice -> náměstí (core_to Nemotice)
+      afternoon trips {'beyond': 1, 'path': 1, 'term': 3}; window slots [('14:22', 'path', 'Nemotice')]
+      ends off the path: {'beyond: Koryčany, závod': 1}
+[beyond] 650 Nesovice: náměstí -> železniční stanice (core_to Nemotice, železniční stanice)
+      afternoon trips {'beyond': 2, 'term': 2}; window slots [('13:20', 'beyond', 'Bohdalice-Pavlovice, Bohdalice')]
+      ends off the path: {'beyond: Bohdalice-Pavlovice, Bohdalice': 2}
+[BRANCH] 651: železniční stanice -> točna (core_to Dobročkovice)
+      afternoon trips {'branch': 2, 'term': 2}; window slots [('14:19', 'empty', ''), ('15:19', 'empty', '')]
+      ends off the path: {'branch: Střílky, náměstí': 2}
+[beyond] 741 + 742: poliklinika -> Fritzmeier (core_to Vyškov, Remagg)
+      afternoon trips {'beyond': 1, 'term': 4, 'path': 1}; window slots [('16:10', 'empty', ''), ('17:10', 'empty', '')]
+      ends off the path: {'beyond: Vyškov, Pustiměřská': 1}
+[beyond] 741 + 742: Fritzmeier -> poliklinika (knot Vyškov, Remagg)
+      afternoon trips {'beyond': 2, 'term': 4, 'path': 1}; window slots [('15:40', 'term', 'Vyškov, Fritzmeier'), ('16:40', 'empty', '')]
+      ends off the path: {'beyond: Vyškov, Pustiměřská': 2}

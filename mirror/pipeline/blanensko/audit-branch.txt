@@ -1,9 +1,119 @@
-======== blanensko 3 legs read at a midpoint
-[beyond] 260: autobusové stanoviště -> obecní úřad (core_to Sloup)
-      afternoon trips {'beyond': 2, 'term': 3}; window slots [('15:34', 'term', 'Šošůvka, obecní úřad'), ('16:34', 'term', 'Šošůvka, obecní úřad')]
-      ends off the path: {'beyond: Šošůvka, Na bráně': 1, 'beyond: Lipovec, točna': 1}
-[beyond] 260: obecní úřad -> autobusové stanoviště (knot Sloup)
-      afternoon trips {'beyond': 3, 'term': 1}; window slots [('16:53', 'term', 'Šošůvka, obecní úřad')]
-      ends off the path: {'beyond: Šošůvka, Na bráně': 2, 'beyond: Lipovec, točna': 1}
+======== blanensko 57 legs read at a midpoint
+[ok] 222 Horní Lhota: autobusové stanoviště -> autobusové stanoviště (core_to Blansko, Horní Lhota)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:45', 'path', 'Blansko, průmyslová zóna - jih'), ('14:45', 'empty', '')]
+[ok] 223: autobusové stanoviště -> Těchov (core_to Blansko, Obůrka)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('15:36', 'empty', ''), ('16:36', 'path', 'Blansko, Obůrka')]
+[ok] 223: Těchov -> autobusové stanoviště (knot Blansko, Obůrka)
+      afternoon trips {'term': 4, 'path': 2}; window slots [('16:02', 'term', 'Blansko, Těchov'), ('17:02', 'path', 'Blansko, Obůrka')]
+[ok] 231 Lipovec: autobusové stanoviště -> točna (core_to Krasová)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('15:15', 'path', 'Krasová')]
+[ok] 231 Lipovec: točna -> autobusové stanoviště (knot Kotvrdovice, horní konec)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:10', 'empty', '')]
+[ok] 233: autobusové stanoviště -> Benešov (core_to Sloup)
+      afternoon trips {'path': 6, 'term': 1}; window slots [('14:39', 'path', 'Žďárná, škola'), ('15:39', 'term', 'Benešov')]
+[ok] 233: Benešov -> autobusové stanoviště (knot Sloup)
+      afternoon trips {'term': 1, 'path': 5}; window slots [('15:22', 'path', 'Žďárná, škola'), ('16:22', 'empty', '')]
+[ok] 234: autobusové stanoviště -> 17. listopadu (core_to Boskovice, autobusové stanoviště)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('13:55', 'term', 'Boskovice, 17. listopadu'), ('14:55', 'term', 'Boskovice, 17. listopadu')]
+[ok] 234: 17. listopadu -> autobusové stanoviště (knot Boskovice, autobusové stanoviště)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('13:53', 'term', 'Boskovice, 17. listopadu'), ('14:53', 'term', 'Boskovice, 17. listopadu')]
+[BRANCH] 234 poliklinika: autobusové stanoviště -> 17. listopadu (core_to Boskovice, autobusové stanoviště)
+      afternoon trips {'path': 2, 'term': 2, 'branch': 1}; window slots [('14:25', 'term', 'Boskovice, 17. listopadu'), ('15:25', 'term', 'Boskovice, 17. listopadu')]
+      ends off the path: {'branch: Boskovice, nemocnice': 1}
+[ok] 234 poliklinika: 17. listopadu -> autobusové stanoviště (knot Boskovice, autobusové stanoviště)
+      afternoon trips {'term': 4, 'path': 2}; window slots [('14:23', 'term', 'Boskovice, 17. listopadu'), ('15:23', 'term', 'Boskovice, 17. listopadu')]
+[ok] 235: autobusové stanoviště -> škola (core_to Černá Hora, náměstí)
+      afternoon trips {'path': 5}; window slots [('14:25', 'path', 'Lomnice, náměstí'), ('15:25', 'path', 'Lomnice, náměstí')]
+[ok] 235: škola -> autobusové stanoviště (core_to Černá Hora, náměstí)
+      afternoon trips {'term': 2}; window slots [('14:34', 'empty', ''), ('15:34', 'term', 'Blansko, autobusové stanoviště')]
+[ok] 250 + 301: Kosmonautů -> náměstí (knot Boskovice, autobusové stanoviště)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('16:19', 'term', 'Boskovice, Kosmonautů'), ('17:19', 'empty', '')]
+[SLOT-BRANCH] 250 + 301 Kuřim: Kosmonautů -> náměstí (knot Boskovice, autobusové stanoviště)
+      afternoon trips {'branch': 1}; window slots [('16:47', 'branch', 'Boskovice, 17. listopadu')]
+      ends off the path: {'branch: Boskovice, 17. listopadu': 1}
+[ok] 250 + 301 Kuřim: železniční stanice -> Kosmonautů (core_to Boskovice, autobusové stanoviště)
+      afternoon trips {}; window slots []
+[ok] 251 Rájec: železniční stanice -> náměstí (core_to Velké Opatovice, autobusové stanovišt)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:53', 'term', 'Jevíčko, náměstí')]
+[ok] 251 Rájec: náměstí -> železniční stanice (core_to Boskovice, autobusové stanoviště)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:27', 'path', 'Boskovice, autobusové stanoviště')]
+[ok] 254: 17. listopadu -> železniční stanice (knot Boskovice, autobusové stanoviště)
+      afternoon trips {'term': 1}; window slots [('16:13', 'empty', '')]
+[ok] 254: železniční stanice -> 17. listopadu (core_to Boskovice, autobusové stanoviště)
+      afternoon trips {'path': 1}; window slots [('14:43', 'path', 'Boskovice, autobusové stanoviště')]
+[ok] 254: 17. listopadu -> železniční stanice (knot Boskovice, autobusové stanoviště)
+      afternoon trips {'term': 1}; window slots [('15:15', 'empty', '')]
+[ok] 254: železniční stanice -> 17. listopadu (core_to Boskovice, autobusové stanoviště)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:43', 'term', 'Boskovice, 17. listopadu')]
+[ok] 254 Třebětín: Třebětín -> autobusové stanoviště (core_to Letovice, železniční stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:24', 'path', 'Letovice, železniční stanice')]
+[ok] 255: 17. listopadu -> železniční stanice (knot Boskovice, autobusové stanoviště)
+      afternoon trips {'term': 4, 'path': 2}; window slots [('14:04', 'term', 'Boskovice, 17. listopadu'), ('15:04', 'term', 'Boskovice, 17. listopadu')]
+[ok] 255: železniční stanice -> 17. listopadu (core_to Boskovice, autobusové stanoviště)
+      afternoon trips {'path': 6}; window slots [('13:33', 'path', 'Boskovice, autobusové stanoviště'), ('14:33', 'empty', '')]
+[ok] 257: 17. listopadu -> náměstí (core_to Hodonín u Kunštátu)
+      afternoon trips {'path': 2}; window slots [('16:16', 'path', 'Hodonín u Kunštátu')]
+[ok] 257: náměstí -> 17. listopadu (core_to Hodonín u Kunštátu)
+      afternoon trips {'path': 2}; window slots [('15:50', 'path', 'Hodonín u Kunštátu')]
+[ok] 257: 17. listopadu -> náměstí (core_to Hodonín u Kunštátu)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('17:16', 'empty', '')]
+[ok] 257: náměstí -> 17. listopadu (core_to Hodonín u Kunštátu)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:50', 'path', 'Hodonín u Kunštátu')]
+[ok] 257 Kozárov: 17. listopadu -> Kozárov (core_to Lysice, pohostinství)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('15:40', 'term', 'Kozárov'), ('17:10', 'term', 'Kozárov')]
+[ok] 257 Kozárov: Kozárov -> 17. listopadu (core_to Lysice, pohostinství)
+      afternoon trips {'path': 3}; window slots [('16:32', 'path', 'Boskovice, autobusové stanoviště')]
+[ok] 258: železniční stanice -> Hutě (core_to Obora)
+      afternoon trips {'term': 1, 'path': 2}; window slots []
+[ok] 258: Hutě -> železniční stanice (knot Obora)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('15:49', 'path', 'Obora')]
+[ok] 258 Doubravice: železniční stanice -> Sušilova ZŠ II (core_to Skalice nad Svitavou, železniční stan)
+      afternoon trips {'path': 1}; window slots [('16:46', 'path', 'Skalice nad Svitavou, železniční stanice')]
+[ok] 260: autobusové stanoviště -> Na bráně (core_to Sloup)
+      afternoon trips {'term': 1, 'path': 3}; window slots [('16:34', 'path', 'Šošůvka, obecní úřad')]
+[ok] 260: Na bráně -> autobusové stanoviště (knot Sloup)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:56', 'empty', ''), ('17:26', 'empty', '')]
+[ok] 961: autobusové stanoviště -> Protivanov (core_to Žďárná)
+      afternoon trips {'path': 1}; window slots [('14:15', 'path', 'Buková')]
+[ok] 961: autobusové stanoviště -> Protivanov (core_to Žďárná)
+      afternoon trips {'term': 1}; window slots []
+[ok] 961 Velenov: Velenov -> autobusové stanoviště (core_to Boskovice, 17. listopadu)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:29', 'term', 'Boskovice, autobusové stanoviště'), ('14:24', 'path', 'Boskovice, 17. listopadu')]
+[ok] 271: závod -> Kochov (core_to Letovice, Chlum)
+      afternoon trips {'term': 2}; window slots [('16:12', 'empty', '')]
+[ok] 271: Kochov -> závod (core_to Letovice, Chlum)
+      afternoon trips {'path': 2}; window slots [('16:56', 'path', 'Velké Opatovice, autobusové stanoviště')]
+[BRANCH] 271 Tyršova: autobusové stanoviště -> Tyršova parkoviště (core_to Letovice, železniční stanice)
+      afternoon trips {'branch': 1, 'term': 1, 'path': 1}; window slots [('17:06', 'path', 'Letovice, železniční stanice')]
+      ends off the path: {'branch: Letovice, Kochov': 1}
+[ok] 271 Tyršova: Tyršova parkoviště -> autobusové stanoviště (core_to Letovice, Chlum)
+      afternoon trips {'term': 2}; window slots [('16:10', 'term', 'Velké Opatovice, autobusové stanoviště')]
+[ok] 273: náměstí -> náměstí (core_to Brněnec, Moravská Chrastová, pošta)
+      afternoon trips {'term': 5}; window slots [('16:09', 'term', 'Březová nad Svitavou, náměstí'), ('17:09', 'term', 'Březová nad Svitavou, náměstí')]
+[ok] 274: železniční stanice -> náves (core_to Horní Poříčí)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('16:06', 'term', 'Bohuňov, náves'), ('17:06', 'term', 'Bohuňov, náves')]
+[ok] 275: železniční stanice -> náměstí (core_to Sulíkov)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:09', 'path', 'Sulíkov'), ('17:09', 'term', 'Olešnice, náměstí')]
+[ok] 275: náměstí -> železniční stanice (knot Sulíkov)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:08', 'path', 'Sulíkov'), ('17:08', 'term', 'Olešnice, náměstí')]
+[ok] 276: železniční stanice -> Hluboké u Kunštátu (core_to Kunštát, náměstí)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('16:36', 'empty', '')]
+[ok] 276: Hluboké u Kunštátu -> železniční stanice (knot Kunštát, náměstí)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:42', 'empty', ''), ('17:12', 'term', 'Kunštát, Hluboké u Kunštátu')]
+[ok] 290: Cetkovice -> náměstí (core_to Úsobrno, závod)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:14', 'term', 'Jevíčko, náměstí'), ('17:14', 'term', 'Jevíčko, náměstí')]
+[ok] 290: náměstí -> Cetkovice (knot Úsobrno, závod)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:15', 'term', 'Jevíčko, náměstí'), ('17:15', 'term', 'Jevíčko, náměstí')]
 [ok] 313: škola točna -> železniční stanice (knot Lysice, pohostinství)
       afternoon trips {'term': 3, 'path': 1}; window slots [('15:33', 'term', 'Lysice, škola točna'), ('16:33', 'path', 'Lysice, pohostinství')]
+[ok] 313: železniční stanice -> škola točna (core_to Lysice, pohostinství)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('15:30', 'path', 'Lysice, pohostinství'), ('16:30', 'path', 'Lysice, pohostinství')]
+[ok] 157: autobusové nádraží -> Habrůvka (core_to Račice-Pístovice, Račice)
+      afternoon trips {'term': 4}; window slots [('13:43', 'term', 'Habrůvka'), ('14:43', 'term', 'Habrůvka')]
+[ok] 157: Habrůvka -> autobusové nádraží (core_to Křtiny, náměstí)
+      afternoon trips {'path': 3, 'term': 3}; window slots [('13:40', 'path', 'Křtiny, náměstí'), ('14:40', 'term', 'Vyškov, autobusové nádraží')]
+[ok] 157 Adamov: železniční stanice -> Bukovinka (core_to Křtiny, náměstí)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('14:22', 'empty', '')]
+[BRANCH] 157 Adamov: Bukovinka -> železniční stanice (core_to Křtiny, náměstí)
+      afternoon trips {'branch': 1, 'term': 2, 'path': 1}; window slots [('13:34', 'empty', '')]
+      ends off the path: {'branch: Habrůvka': 1}
