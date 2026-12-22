@@ -2,8 +2,8 @@
 settle_check.py and oneway_check.py start at two buses; a hamlet that falls from two buses to one was never listed (Biskupice-Pulkov, Pulkov on 814). Counted 12:00-20:00, all named sheets together: the buses one can
 get on at a place (it is not the end of the trip) and the buses one can get off, real and typed, each trip once. Place = village or village part by the timetable's own columns (registers/PLK/parts.py).
 In IDS JMK those columns hold ordinary stops too: a row like "Boskovice - Komenskeho" is marked STOP when the town itself has other stops with buses, and hidden unless --stops is given. EXC = a stop of the place stands
-under coverage_exceptions. Read by hand: a loop that passes twice counts once."""
-import collections, importlib, json, os, sys
+under coverage_exceptions. Read by hand: a loop that passes twice counts once. Rows whose note begins with "empty" are not counted. A joined line is counted in its pieces (380, then 811), as its real trips are."""
+import collections, importlib, json, os, re, sys
 PIPE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SH = [a for a in sys.argv[1:] if a[0] != '-']; STOPS = '--stops' in sys.argv; sys.argv = sys.argv[:1]
 sys.path.insert(0, os.path.join(PIPE, 'odis-regional-hko', 'scripts')); sys.path.insert(0, os.path.join(PIPE, 'registers', 'PLK')); os.environ['ODIS_BASE'] = os.path.join(PIPE, SH[0]); import lib, parts as pt
 P = pt.parts(PIPE, SH); hm = lambda t: '%d:%02d' % (t // 60 % 24, t % 60); SET = {}; seen = set(); R = collections.defaultdict(list); T = collections.defaultdict(list); EX = {}
@@ -36,13 +36,14 @@ for s, (W, S) in sheets.items():
             for g in y['legs']:
                 st = [q if isinstance(q, str) else q[0] for q in g.get('stops') or []]; q = g.get('real') or []; rt = g.get('rt') or 0
                 if not st: prev = None; continue
+                empty = re.match(r'\s*empty\b', g.get('note') or '', re.I)      # an empty run carries nobody: not a bus at the places it passes (23 Dec 2026)
                 if g.get('untimed') or not q:
                     if prev is None: continue
                     q = [(m + prev[1]) % y['every'] for m in prev[0]]
                 o = []
                 for i, z in enumerate(st):
                     d = sorted(tm[n.index(z, n.index(st[0]))] - tm[n.index(st[0])] for l, n, tm, _, _ in W if l in g['lines'] and st[0] in n and z in n[n.index(st[0]):]); o.append(d[len(d) // 2] if d else round(rt * i / max(1, len(st) - 1)))
-                for m0 in q:
+                for m0 in [] if empty else q:
                     for m in range(m0 % y['every'], 1440, y['every']):
                         for p, a in calls(st, [m + v for v in o]):
                             if 720 <= a % 1440 < 1200: T[p].append((a % 1440, y['name']))
