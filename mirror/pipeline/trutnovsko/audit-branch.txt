@@ -1,4 +1,4 @@
-======== trutnovsko 64 legs read at a midpoint
+======== trutnovsko 66 legs read at a midpoint
 [ok] 453: autobusová stanice -> Pomezní Boudy (core_to Pec pod Sněžkou, autobusová stanice)
       afternoon trips {'path': 1, 'term': 1}; window slots [('16:10', 'term', 'Malá Úpa, Pomezní Boudy')]
 [ok] 453: Pomezní Boudy -> autobusová stanice (core_to Černý Důl, náměstí)
@@ -93,9 +93,13 @@
 [ok] 301: autobusová stanice -> autobusová stanice (knot Úpice, most F. L. Riegra)
       afternoon trips {'path': 2, 'term': 1}; window slots [('15:05', 'term', 'Náchod, autobusová stanice')]
 [ok] 423: železniční stanice -> hasičská zbrojnice (core_to Úpice, most F. L. Riegra)
-      afternoon trips {'term': 4, 'path': 1}; window slots [('16:05', 'term', 'Suchovršice, hasičská zbrojnice'), ('17:05', 'term', 'Suchovršice, hasičská zbrojnice')]
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:05', 'term', 'Suchovršice, hasičská zbrojnice')]
 [ok] 423: hasičská zbrojnice -> železniční stanice (knot Úpice, most F. L. Riegra)
-      afternoon trips {'term': 2, 'path': 3}; window slots [('15:33', 'path', 'Úpice, most F. L. Riegra'), ('16:33', 'term', 'Suchovršice, hasičská zbrojnice')]
+      afternoon trips {'term': 2, 'path': 3}; window slots [('16:33', 'term', 'Suchovršice, hasičská zbrojnice')]
+[ok] 423 Tmavý Důl: hasičská zbrojnice -> Tmavý Důl (core_to Malé Svatoňovice, Odolov)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:33', 'path', 'Malé Svatoňovice, Odolov')]
+[ok] 423 Tmavý Důl: Tmavý Důl -> hasičská zbrojnice (core_to Úpice, most F. L. Riegra)
+      afternoon trips {'term': 2}; window slots [('16:52', 'term', 'Suchovršice, hasičská zbrojnice')]
 [BRANCH] MHD Trutnov 1: Horní Staré Město, hřiště -> Poříčí, Petříkovická (core_to Trutnov, Poříčí, náměstí)
       afternoon trips {'term': 8, 'path': 3, 'branch': 1}; window slots [('15:30', 'path', 'Trutnov, Poříčí, náměstí'), ('15:50', 'term', 'Trutnov, Poříčí, Petříkovická'), ('16:10', 'empty', ''), ('16:30', 'path', 'Trutnov, Poříčí, náměstí'), ('16:50', 'term', 'Trutnov, Poříčí, Petříkovická'), ('17:10', 'empty', '')]
       ends off the path: {'branch: Trutnov, Poříčí, Porfix': 1}

@@ -120,7 +120,7 @@ line(CUR, [VR, ST], 'Three afternoon round trips by one bus, on the real minutes
 CUR = '460'; RP, CO, CK, AK, LF = 'Rudník, pošta', 'Čermná, obecní úřad', 'Čermná, konečná', 'Rudník, AKWEL', 'Rudník, Lázně Fořt'; HZ = 'Hostinné, železniční stanice'
 a_, m_ = piece(50, HO, LF); b_, n_ = piece(25, LF, VR)
 line(CUR, [HO, 'Rudník, Arnultovice, kulturní dům', RP, 'Chotěvice, kostel', CO],
- 'From Hostinné to Rudník hourly, to Čermná every 90 minutes, to the AKWEL works at the shift change, and once a day by Lázně Fořt to Vrchlabí. At Rudník the bus goes back as 460 in a few minutes. Simplified: every bus back from Rudník goes round by the AKWEL works '
+ 'From Hostinné to Rudník hourly, to Čermná every 90 minutes, to the AKWEL works at the shift change, and once a day by Lázně Fořt to Vrchlabí. At Rudník the bus goes back as 460 in a few minutes. The real 13:01 from Rudník runs on to Čermná; here everyone changes at Hostinné. Simplified: every bus back from Rudník goes round by the AKWEL works '
  '(really every second one), and every Čermná bus goes to konečná (really the 14:45).',
  sim('460', 60, 'Hostinné railway station :43, bus station :45, to Rudník, pošta (13 minutes), back :02 round by AKWEL to the railway station (18 minutes). 1 bus.', row(HZ, RP, '16:43', '691460/34', knot=HO), row(RP, HZ, '16:02', '691460/27', core_to=HO)),
  sim('460 Čermná', 90, 'Hostinné 13:16, 14:46, 16:16 … through Chotěvice to Čermná, konečná (20 minutes), back 13:38, 15:08, 16:38 … through Podhájí (12 minutes). 1 bus.',
@@ -169,7 +169,7 @@ CUR = '410'
 b24_ = piece('691410/24', PEC, HK)[0]; assert b24_[-2:] == ['Holohlavy', HK]; b24_ = b24_[:-1] + ['Smiřice, Trotina', HK]   # between them as on 642306/33 and /43 (2 minutes after Holohlavy), its only two buses; 1 minute more
 line(CUR, [HK, 'Jaroměř, Terminál HD', DK, TA, SV, JL, PEC],
  'Hradec Králové – Jaroměř – Dvůr Králové – Trutnov – Svoboda – Janské Lázně – Pec pod Sněžkou every two hours, and in the other hours Trutnov – Dvůr Králové. Together with 407 about every half hour Trutnov – Dvůr Králové. Simplified: here every long bus runs all the way; really the 12:26 and 18:33 from Hradec Králové '
- 'and the 17:32 from Pec end at Trutnov (404 goes on to Pec at 13:50), and the 18:03 from Dvůr Králové goes on to Svoboda. The 13:40 and 16:55 from Hradec Králové to Dvůr Králové are buses going home: seven leave Hradec Králové for Dvůr Králové from 12:00 to 20:00 (with the 12:50 of 451), three come back. Left out as single fast buses: the 6:20 from Trutnov to Hradec Králové (67 minutes, 5 stops) and that 16:55 back to Dvůr Králové (38 minutes, 4 stops). Smiřice, Trotina, on the way to Hradec Králové only, really has just two morning buses of 306 (6:08 and 7:14).',
+ 'and the 17:32 from Pec end at Trutnov (404 goes on to Pec at 13:50), and the 18:03 from Dvůr Králové goes on to Svoboda; the 18:33 also stops at Trutnov, Nový Rokytník, which has 407 and the short 410. The 13:40 and 16:55 from Hradec Králové to Dvůr Králové are buses going home: seven leave Hradec Králové for Dvůr Králové from 12:00 to 20:00 (with the 12:50 of 451), three come back. Left out as single fast buses: the 6:20 from Trutnov to Hradec Králové (67 minutes, 5 stops) and that 16:55 back to Dvůr Králové (38 minutes, 4 stops). Smiřice, Trotina, on the way to Hradec Králové only, really has just two morning buses of 306 (6:08 and 7:14).',
  sim('410', 120, 'Hradec Králové :26 in even hours (132 minutes), Pec :18 in odd hours by the Trutnov průmyslová zóna and Smiřice, Trotina (150 minutes). 3 buses.', row(HK, PEC, '16:26', '691410/31', core_to=TA), row(PEC, HK, '13:18', '691410/24', core_to=TA, stops=b24_, rt=150)),
  sim('410 Dvůr Králové', 120, 'Trutnov :10 in odd hours to the Dvůr Králové railway station (40 minutes), back :03 in even hours (47 minutes). 1 bus.', row(TA, DKZ, '15:10', '691410/44'), row(DKZ, TA, '14:03', '691410/45')))
 
@@ -229,9 +229,9 @@ line(CUR, [HO, 'Mostek, autobusová stanice', BT, DK],
 
 CUR = '522'; HR, LZ = 'Hořice, autobusová stanice', 'Lanžov, Lhotka'
 line(CUR, [DK, 'Miletín, náměstí', HR],
- 'Hourly Dvůr Králové – Miletín – Hořice, :35 from both ends, every second bus round by Lanžov, Lhotka and Miřejov. Simplified: really only the 12:30 from Dvůr Králové and the 14:35 from Hořice go by Lanžov. The short trips Hořice – Miletín are slots of the hourly line.',
- sim('522', 120, 'Dvůr Králové :35 in odd hours (43 minutes), Hořice :35 in even hours (45 minutes), through Lipnice and Bílé Poličany. 1 bus.', row(DK, HR, '15:35', '692522/18', core_to='Miletín, náměstí'), row(HR, DK, '16:35', '692522/19')),
- sim('522 Lanžov', 120, 'Dvůr Králové :35 in even hours (48 minutes), Hořice :35 in odd hours (51 minutes), round by Lanžov. 1 bus.', row(DK, HR, '12:35', '692522/12'), row(HR, DK, '13:35', '692522/15')))
+ 'Hourly Dvůr Králové – Miletín – Hořice, :35 from both ends, every second bus round by Lanžov, Lhotka and Miřejov. Each of the two Simutrans lines goes by Lanžov one way and straight the other way. Simplified: really only the 12:30 from Dvůr Králové and the 14:35 from Hořice go by Lanžov. The short trips Hořice – Miletín are slots of the hourly line.',
+ sim('522', 120, 'Dvůr Králové :35 in odd hours by the straight road through Bílé Poličany (43 minutes), Hořice :35 in even hours round by Lanžov (51 minutes). 1 bus.', row(DK, HR, '15:35', '692522/18', core_to='Miletín, náměstí'), row(HR, DK, '14:35', '692522/15')),
+ sim('522 Lanžov', 120, 'Dvůr Králové :35 in even hours round by Lanžov (48 minutes), Hořice :35 in odd hours by the straight road through Bílé Poličany (45 minutes). 1 bus.', row(DK, HR, '12:35', '692522/12'), row(HR, DK, '15:35', '692522/19')))
 
 CUR = '975'; JIL = 'Jilemnice, autobusové nádraží'; MZ = 'Martinice v Krkonoších, železniční stanice'
 b15_ = piece('671975/15', JIL, DK)[0]; k_ = b15_.index('Martinice v Krkonoších, křižovatka') + 1; assert b15_[k_] == 'Martinice v Krkonoších, kulturní dům'; b15_ = b15_[:k_] + [MZ] + b15_[k_:]   # the railway station as on 671975/3 (5:36), 2 minutes more
@@ -268,11 +268,13 @@ line(CUR, [UP, 'Libňatov, prodejna', 'Maršov u Úpice, dolní', HJ],
  sim('422', 480, 'Úpice 13:52 (23 minutes), Hajnice 14:17 through Radeč (16 minutes); Úpice 14:43 (24 minutes), Hajnice 15:09 through Maršov (24 minutes). 1 bus.',
      row(UP, HJ, '13:52', 7), row(HJ, UP, '14:17', 8), row(UP, HJ, '14:43', 5), row(HJ, UP, '15:09', 6)))
 
-CUR = '423'; MS, SU, TD = 'Malé Svatoňovice, železniční stanice', 'Suchovršice, hasičská zbrojnice', 'Rtyně v Podkrkonoší, Tmavý Důl'; BH = 'Trutnov, Bohuslavice'
-line(CUR, [SU, 'Úpice, Veselka', UP, 'Batňovice, kostel', MS, 'Malé Svatoňovice, Odolov', TD, BH],
- 'Suchovršice – Úpice – Malé Svatoňovice hourly, and a round from Tmavý Důl every two hours: as 423 to Úpice, as 424 by Bohuslavice and Velké Svatoňovice to Malé Svatoňovice, as 423 back to Tmavý Důl. The bus of the 14:19 from Tmavý Důl really runs that round with the passengers on board. '
- 'Simplified: the other real trips to Odolov and Tmavý Důl come straight from Úpice and wait at Malé Svatoňovice for the train.',
- sim('423', 60, 'Malé Svatoňovice :05 to Suchovršice (16 minutes), back :33 (17 minutes), at Úpice :38. 1 bus.', row(MS, SU, '15:05', 18, core_to=UP), row(SU, MS, '15:33', 17, knot=UP)),
+CUR = '423'; MS, SU, TD = 'Malé Svatoňovice, železniční stanice', 'Suchovršice, hasičská zbrojnice', 'Rtyně v Podkrkonoší, Tmavý Důl'; BH, OD = 'Trutnov, Bohuslavice', 'Malé Svatoňovice, Odolov'
+line(CUR, [SU, 'Úpice, Veselka', UP, 'Batňovice, kostel', MS, OD, TD, BH],
+ 'Suchovršice – Úpice – Malé Svatoňovice hourly, every second bus on to Odolov and Tmavý Důl, and a round from Tmavý Důl every two hours: as 423 to Úpice, as 424 by Bohuslavice and Velké Svatoňovice to Malé Svatoňovice, as 423 back to Tmavý Důl. The bus of the 14:19 from Tmavý Důl really runs that round with the passengers on board. '
+ 'Simplified: the real buses to and from Tmavý Důl wait about a quarter of an hour at Malé Svatoňovice for the train; here they run straight through.',
+ sim('423', 120, 'Malé Svatoňovice :05 in even hours to Suchovršice (16 minutes), back :33 in even hours (17 minutes), at Úpice :38. 1 bus.', row(MS, SU, '16:05', 18, core_to=UP), row(SU, MS, '14:33', 17, knot=UP)),
+ sim('423 Tmavý Důl', 120, 'Suchovršice :33 in odd hours, at Úpice :38, by Malé Svatoňovice and Odolov to Tmavý Důl; back :52 in even hours, at Malé Svatoňovice :05, to Suchovršice; 29 minutes each way. 1 bus.',
+     row(SU, TD, '15:33', 21, rt=29, knot=UP, core_to=OD), row(TD, SU, '16:52', 28, rt=29, knot=MS, knot_rt=13, knot_at=['17:05'], core_to=UP)),
  sim('423 + 424', 120, 'One round, Tmavý Důl :19 in even hours: Odolov – Malé Svatoňovice – Úpice as 423 (26 minutes), Úpice – Suchovršice – Bohuslavice – Velké Svatoňovice – Malé Svatoňovice as 424 (32 minutes), Odolov – Tmavý Důl as 423 (12 minutes). The number changes at Úpice, most F. L. Riegra and at Malé Svatoňovice. 1 bus.',
      row(TD, UP, '14:19', 22), on('424', UP, MS, 12), on('423', MS, TD, 29)))
 
@@ -291,11 +293,6 @@ CUR = '169230'
 line(CUR, [SM, VR, JIL, 'Semily, Terminál', 'Turnov, Terminál u železniční stanice', PR],
  'Coach Praha – Turnov – Semily – Jilemnice – Vrchlabí – Špindlerův Mlýn (Michal Pelc), once a day each way on workdays; other times and more coaches from Friday evening to Sunday.',
  sim('169230', 480, 'Praha, Černý Most 9:45 (145 minutes), Špindlerův Mlýn 13:05 (160 minutes); they repeat at 17:45 and 21:05. 1 bus.', row(PR, SM, '9:45', 101), row(SM, PR, '13:05', 102), window=['9:00', '14:00']))
-
-CUR = '330801'; PHN = 'Praha, Hlavní nádraží'
-line(CUR, [PR, VR, PEC, MU],
- 'Coach Praha – Jičín – Vrchlabí – Janské Lázně – Pec pod Sněžkou – Malá Úpa (AUTO-BEY), once a day each way, every day. From Friday to Sunday there is one more coach to Pec and back, and on Saturday one between Praha and Lipno nad Vltavou.',
- sim('330801', 480, 'Praha, Černý Most 7:00 to Malá Úpa (190 minutes), Malá Úpa 15:30 to Praha, Hlavní nádraží (235 minutes), empty to Černý Most. The 7:00 repeats at 15:00. 2 buses.', row(PR, MU, '7:00', 313), row(MU, PHN, '15:30', 314), empty(PHN, PR, 25), window=['6:30', '16:00']))
 
 CUR = '690101'
 line(CUR, [PEC, JL, TA, 'Dvůr Králové nad Labem, pošta', HK, PR],
@@ -368,10 +365,12 @@ line(CUR, [LB, P2, P3, PT],
 
 UNMODELLED = {
  '695213': 'One loop in the afternoon, 17:10 from the bus station round Humlův Kopec and Výsluní. It is a slot of MHD Trutnov 7.',
+ '330801': 'Praha – Jičín – Vrchlabí – Janské Lázně – Pec pod Sněžkou – Malá Úpa: nobody has recorded a coach on it since August 2021, so it seems not to run any more.',
  '696002': 'Two morning trips (6:25 and 7:05), nothing in the afternoon. All its stops are on the ski buses.'}
 EXCEPTIONS = {
  'Kuks, parkoviště': 'One trip to it (451, 13:40 from Dvůr Králové, 17. listopadu) and one from it (7:26). The stop on the main road (Kuks, odbočka) has 410 and 451.',
  'Dvůr Králové nad Labem, Raisova garáže': 'One trip a day, the 6:55 of MHD Dvůr Králové 2 from Žireč. The stops next to it (Jaroměřská, 5. května) have buses.',
+ 'Kopidlno, náměstí': 'Only the coach 330801, which is left out, stopped there on this page. The stop has 154 (Hradecko · Jičínsko).',
  'Libotov, Malý Libotov': 'One trip, the 16:00 of 417. The stop has 107 (Hradecko · Jičínsko) all afternoon.',
  'Lužany, u křížku': 'Only the 14:30 of 406 from Nová Paka stops there. These stops have 507 (Hradecko · Jičínsko) all afternoon.',
  'Lužany, obecní úřad': 'Only the 14:30 of 406 from Nová Paka stops there. These stops have 507 (Hradecko · Jičínsko) all afternoon.',
@@ -387,14 +386,13 @@ CHECKS = [
  ['413', 'The real 15:45 from Hostinné leaves at 16:15 here, and the short buses 12:15 and 18:15 from Hostinné have no real one (451 passes at 14:10). The 12:50 of 451 from Hradec Králové to Vrchlabí has no slot (a bus going home).', 'the short trips on a line of their own every 240 (Vrchlabí 13:45 and 17:45, Hostinné 15:45), exact, 3 buses instead of 2, without the 15:50 from Vrchlabí.'],
  ['415', 'Typed every three hours each way round. The real 16:50 leaves at 17:20 here, the 12:30 at 12:20, the 18:05 at 18:20.', 'the real minutes, every 480, 1 bus, without the 18:05.'],
  ['419', 'Typed every 90 minutes. The real 12:43 and the 13:07 back leave 20 minutes before their slots. No real bus at 19:03 and, back, at 17:56 and 19:26.', 'the four real departures from Dvůr Králové, every 480, each going back when it is ready, also 1 bus.'],
- ['423 + 424', 'The round is typed every two hours; the real one runs once (14:19). The real trips from Úpice to Odolov and Tmavý Důl (13:38, 15:38, 17:38) and back (15:40, 16:43, 18:42) have the round or a change at Malé Svatoňovice. The hourly 423 has no real bus at 12:05, 14:05 from Malé Svatoňovice and 12:33, 19:33 from Suchovršice.',
-  'the round only once every 480, and 423 every 120 to Tmavý Důl and every 120 to Malé Svatoňovice, 4 buses instead of 3.'],
+ ['423 + 424', 'The round is typed every two hours; the real one runs once (14:19). The real 15:40 from Tmavý Důl has only the 14:52 and the 16:19 here. 423 to Suchovršice and Malé Svatoňovice is hourly; no real bus at 12:05 and 14:05 from Malé Svatoňovice and at 12:33 and 19:33 from Suchovršice.', 'every 423 only to Malé Svatoňovice, every 60, 3 buses instead of 4, but then no bus runs straight from Úpice to Odolov and Tmavý Důl.'],
  ['301', 'Trutnov – Náchod is typed every two hours; the real bus runs it once each way (14:40, 15:05). The real 14:15 from Trutnov is 25 minutes from a slot, the 13:42 and 14:17 from Úpice are 16 to 19 minutes from one. The real 12:35 from Trutnov to Maršov (Úpice 13:02) and the 13:21 back have no slot of their own; the nearest buses are 50 minutes away (the 13:52 of 422 from Úpice, the 12:31 from Maršov). The 14:53 Rtyně – Červený Kostelec has no slot (300 runs there every hour).',
   'Trutnov – Náchod only once every 480 (also 2 buses) and one more line Trutnov – Úpice in its hours, 5 buses instead of 3.'],
  ['453', 'Every bus runs on to Malá Úpa. Of the eight trips from 12:00 to 20:00 one out (16:10) and two back (16:21, 18:21) really do; the other five turn at Pec. The 16:15 from Svoboda has no real bus. The real 19:35 from Pec to Janské Lázně has the 19:18 of 410.', 'all buses turn at Pec, also 2 buses, but the three trips lose their end.'],
  ['455', 'Typed every two hours. The real 16:00 leaves at 16:30 here, the 17:35 at 18:30, and the 16:30 back from Dolní Kalná at 15:50.', 'the real minutes and ends, two lines every 480 (to Zadní Ždírnice and to Dolní Kalná), 2 buses instead of 1.'],
  ['462', 'The 17:40 from Dvůr Králové has no real bus: the real 16:45 from Hostinné ends at Mostek.', 'every 120, Hostinné :45 and Dvůr Králové :35, 1 bus instead of 2; the real 14:52 from Dvůr Králové then leaves at 15:35.'],
- ['522', 'Lanžov has a bus every two hours each way; really one each way (12:30 and 14:35). The real 14:35 and 16:35 from Dvůr Králové and the 13:35 and 15:35 from Hořice do not go by Lanžov. The short trips Hořice 14:10, 17:23, 18:23 and Miletín 14:27 are 12 to 25 minutes from a slot.', 'every bus by the straight road every 60, and Lanžov on its real minutes every 480, 3 buses instead of 2.'],
+ ['522', 'Lanžov has a bus every two hours each way; really one each way (12:30 and 14:35). The real 14:35 and 16:35 from Dvůr Králové and the 12:35 and 16:35 from Hořice do not go by Lanžov. The short trips Hořice 14:10, 17:23, 18:23 and Miletín 14:27 are 12 to 25 minutes from a slot.', 'every bus by the straight road every 60, and Lanžov on its real minutes every 480, 3 buses instead of 2.'],
  ['169223', 'The 16:45 from Pec (30 minutes after the 16:15) has no slot: three coaches go to Praha in the afternoon and two come back.', 'with the 16:45 and the 10:55 from Praha, 4 buses instead of 2.'],
  ['MHD Trutnov 1', 'Every 20 minutes both ways: 24 buses each way from 12:00 to 20:00, really 16 to Poříčí and 19 back. All real buses are within 10 minutes of a slot.', 'every 30, 2 buses instead of 3; three real buses from Poříčí then have no slot.'],
  ['MHD Vrchlabí', 'The line to odbočka Strážné runs every 90 minutes. The real 14:10 and 16:00 from Harta and the 14:50 and 16:35 back are 25 to 30 minutes from a slot.', 'the real minutes, every 480 with five times each way, 3 buses instead of 1.'],

@@ -1,6 +1,6 @@
 """Timing points in the middle of a trip (owner rule: a timing point on the way has no −1, its value is the real time minus 60).
 05_schedule types every timed leg as a loop departure here (config all_termini_are_loops: real − 61); a leg marked `tp` in
-authoring/set_lines.py (538 + 536 at Pecka, 536 + 535 at Nová Paka, 110 at Třebechovice and Jeníkovice, 520 at Miletín and Úhlejov: passengers stay on there) gets real − 60.
+authoring/set_lines.py (538 + 536 at Pecka, 536 + 535 at Nová Paka, 110 at Třebechovice and Jeníkovice, 520 at Miletín and Úhlejov, 513 at Kyje and Železnice, 524 at Sadová: passengers stay on there) gets real − 60.
 Run by scripts/run.py right after 05_schedule; legs are matched to config.json by line, Simutrans line and order."""
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(ROOT, 'data', 'derived')

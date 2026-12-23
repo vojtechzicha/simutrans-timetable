@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 121; ok 81, EMPTY 35, MORE 0, FEWER 5; failing legs FIXABLE 35, IRREGULAR 5. (-) = window slot without a real departure within 3 min.
+Timed legs: 125; ok 88, EMPTY 33, MORE 0, FEWER 4; failing legs FIXABLE 32, IRREGULAR 5. (-) = window slot without a real departure within 3 min.
 
-## nachodsko: 121 timed legs, 81 ok, 35 EMPTY, 0 MORE, 5 FEWER (0 auto, 121 hand); failing: 35 FIXABLE, 5 IRREGULAR
+## nachodsko: 125 timed legs, 88 ok, 33 EMPTY, 0 MORE, 4 FEWER (0 auto, 125 hand); failing: 32 FIXABLE, 5 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -11,8 +11,6 @@ Timed legs: 121; ok 81, EMPTY 35, MORE 0, FEWER 5; failing legs FIXABLE 35, IRRE
 | 305 | 305 České Meziříčí | 120 | Hradec Králové, Terminál HD → železniční stanice | EMPTY | hand | 16:40(-) | 16:10 | FIXABLE: every 160 0:10 (2 exact over the day) |
 | 305 | 305 České Meziříčí | 120 | Broumov, železniční stanice → Terminál HD | EMPTY | hand | 17:05(-) | 16:05 | FIXABLE: every 120 0:05 (6 exact over the day) |
 | 351 | 351 Jívka | 480 | Hronov, autobusová stanice → SKJ | EMPTY | hand | 13:08(-) |  | IRREGULAR |
-| 352 | 352 ATAS | 480 | Hronov, autobusová stanice → ATAS | EMPTY | hand | 13:42(-) | 13:21 18:21 | FIXABLE: every 480 2:21 5:21 (2 exact over the day) |
-| 352 | 352 ATAS | 480 | Velké Poříčí, ATAS → autobusová stanice | EMPTY | hand | 18:47(-) | 14:07 | FIXABLE: every 480 6:07 (1 exact over the day) |
 | 303 | 303 | 80 | Náchod, autobusová stanice → autobusová stanice | EMPTY | hand | 15:30(-) 16:50 | 15:50 16:50 | FIXABLE: every 60 :50 (2 exact over the day) |
 | 302 | 302 | 80 | Náchod, autobusová stanice → náměstí | EMPTY | hand | 16:00(-) 17:20 | 16:20 17:20 | FIXABLE: every 60 :20 (5 exact over the day) |
 | 302 | 302 | 80 | Česká Skalice, náměstí → autobusová stanice | EMPTY | hand | 16:40(-) | 15:45 | FIXABLE: every 480 7:45 (1 exact over the day) |
@@ -20,7 +18,7 @@ Timed legs: 121; ok 81, EMPTY 35, MORE 0, FEWER 5; failing legs FIXABLE 35, IRRE
 | 411 | 411 | 80 | Dvůr Králové nad Labem, autobusová stanice → autobusová stanice | EMPTY | hand | 15:18(-) | 14:26 15:26 | FIXABLE: every 60 :26 (3 exact over the day) |
 | 361 | 361 | 120 | Police nad Metují, autobusová stanice → Bělý | EMPTY | hand | 14:20(-) |  | IRREGULAR |
 | 361 | 361 | 120 | Machov, Bělý → autobusová stanice | EMPTY | hand | 14:52(-) | 14:16 14:31 15:16 15:31 | FIXABLE: every 60 :16 :31 (9 exact over the day) |
-| 361 | 361 Velké Petrovice | 480 | Police nad Metují, autobusová stanice → Machovská Lhota | FEWER | hand | 14:50 | 14:20 14:50 15:20 | FIXABLE: every 120 0:20 0:50 1:20 (10 exact over the day) |
+| 361 | 361 Velké Petrovice | 480 | Police nad Metují, autobusová stanice → Machovská Lhota | EMPTY | hand | 14:50 15:50(-) | 14:20 14:50 15:20 | FIXABLE: every 120 0:20 0:50 1:20 (10 exact over the day) |
 | 371 | 371 + 408 | 120 | Broumov, železniční stanice → železniční zastávka | EMPTY | hand | 13:30 15:30(-) | 13:30 15:25 | FIXABLE: every 360 1:30 3:25 (3 exact over the day) |
 | 371 | 371 + 408 | 120 | Trutnov, autobusová stanice → železniční zastávka | EMPTY | hand | 12:38 14:38(-) | 12:35 14:32 | FIXABLE: every 120 0:35 (3 exact over the day) |
 | 372 | 372 | 60 | Broumov, železniční stanice → horní | EMPTY | hand | 14:08 15:08(-) | 14:05 14:35 15:15 | FIXABLE: every 120 0:05 0:35 1:15 (6 exact over the day) |
@@ -44,5 +42,4 @@ Timed legs: 121; ok 81, EMPTY 35, MORE 0, FEWER 5; failing legs FIXABLE 35, IRRE
 | 312 | 312 | 120 | Jaroměř, Terminál HD → hostinec | EMPTY | hand | 15:30(-) | 16:30 | FIXABLE: every 360 4:30 (2 exact over the day) |
 | 316 | 316 | 120 | Jaroměř, pod náměstím → Městec | EMPTY | hand | 16:15(-) |  | IRREGULAR |
 | 381 | MHD Náchod 381 | 80 | Náchod, Pavlišov, točna → točna | EMPTY | hand | 16:35(-) | 16:25 | FIXABLE: every 90 1:25 (2 exact over the day) |
-| 383 | MHD Náchod 383 | 90 | Náchod, autobusová stanice → Skalka | EMPTY | hand | 12:50 14:20(-) 15:50(-) | 12:50 13:50 14:35 | FIXABLE: every 240 0:50 1:50 2:35 (5 exact over the day) |
-| 383 | MHD Náchod 383 | 90 | Náchod, Staré Město, Skalka → autobusová stanice | EMPTY | hand | 12:00 13:30(-) 15:00 | 12:00 13:00 14:00 15:00 | FIXABLE: every 60 :00 (8 exact over the day) |
+| 383 | MHD Náchod 383 | 60 | Náchod, autobusová stanice → Skalka | EMPTY | hand | 12:50 13:50 14:50(-) | 12:50 13:50 14:35 | FIXABLE: every 180 0:50 1:50 2:35 (6 exact over the day) |

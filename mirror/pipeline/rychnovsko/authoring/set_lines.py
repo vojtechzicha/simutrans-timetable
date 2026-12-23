@@ -61,6 +61,12 @@ def ex(fr, to, trips, path=None, L=None, **k):
     """one row on the real minutes of the trips named (their times at fr); stops and running time of path (default the first)"""
     own = k.pop('own', False); at = [hm(at_(x, fr, L)) for x in trips]
     return leg(fr, to, at, path or trips[0], L=L, **({'only': at} if own else {}), **k)
+def join(*parts, wait=0):
+    """(stops, minutes) of a road made of pieces (trip, from, to, line)"""
+    st, rt = [], wait
+    for k, a, b, L in parts:
+        q, m = seg(k, a, b, L); assert not st or st[-1] == q[0], (st[-1], q[0]); st += q[1:] if st else q; rt += m
+    return st, rt
 def run_on(L, fr, to, k, real):
     """a leg on which the bus runs straight on under another number: no time at its first stop"""
     st, rt = seg(k, fr, to, L); return dict(fr=S(fr, L), to=S(to, L), stops=st, rt=rt, lines=[L], untimed=True, board=True, note=f'numbered {L} from here, the real {real}')
@@ -90,8 +96,9 @@ line(CUR, [DB, OP, CM, 'Velká Jesenice, škola', CS],
  'České Meziříčí as 111 to Hradec Králové, and that run-on is not typed.',
  sim('263', 120, 'Every 120, 2 buses: Dobruška :35 in even hours by Opočno, railway station to Česká Skalice, 47 minutes; Česká Skalice :37 in even hours back, 48 minutes.',
      leg(DB, CS, '14:35', '14:35', notvia=['Pohoří, kovárna']), leg(CS, DB, '14:37', '16:37', notvia=['Pohoří, kovárna'])),
- sim('263 Pohoří', 480, 'Every 480, 1 bus: Dobruška 15:10 by Opočno and Pohoří to České Meziříčí, 22 minutes; České Meziříčí 15:34 by Pohoří and Pulice back, 21 minutes, on the road of the real morning bus. The 15:34 has no real bus.',
-     ex(DB, CM, ['15:10'], via=['Pohoří, kovárna']), leg(CM, DB, '15:34', '6:32', via=['Pohoří, kovárna'])))
+ sim('263 Pohoří + 338', 480, 'Every 480 on the real minutes, 1 bus: Dobruška 15:10 by Opočno and Pohoří to České Meziříčí, 22 minutes; České Meziříčí 15:34 by Pohoří and Pulice back, 21 minutes, on the road of the real morning bus; Nové Město, Na Rychtě 12:37 as 338 by Městec, Skršice and Černilov to Hradec Králové, 73 minutes; then empty to Dobruška, 45 minutes. The 15:34 has no real bus; the bus runs empty from Dobruška to Nové Město.',
+     ex(DB, CM, ['15:10'], via=['Pohoří, kovárna']), leg(CM, DB, '15:34', '6:32', via=['Pohoří, kovárna']), ex('Nové Město nad Metují, Na Rychtě', HK, ['12:37'], L='338'), empty(HK, DB, 45)))
+CUR = '338'; line(CUR, ['Nahořany, Městec', 'České Meziříčí, Skršice, točna', HK], 'Two trips a day, both one way. The 12:37 from Nové Město to Hradec Králové is on card 263, line 263 Pohoří + 338; the 4:55 from České Meziříčí to Nové Město is left off.')
 
 CUR = '262'; OO = 'Olešnice v Orlických horách, náměstí'; NH = 'Nový Hrádek, náměstí'
 line(CUR, [DB, NH, OO],
@@ -171,19 +178,22 @@ line(CUR, [RS, VN, 'Potštejn, cukrárna', BP],
  sim('203', 120, 'Every 120, 1 bus: Rychnov, centre :10 in even hours to Borovnice, Přestavlky, 48 minutes; Přestavlky :01 in odd hours back, 49 minutes.',
      leg(RS, BP, '14:10', '14:10', knot=VN), leg(BP, RS, '15:01', '15:01', core_to=VN)))
 
-CUR = '204'; OL = 'Osečnice, Lomy'; SK = 'Skuhrov nad Bělou, nákupní středisko'
+CUR = '204'; OL = 'Osečnice, Lomy'; SK = 'Skuhrov nad Bělou, nákupní středisko'; BR = 'Skuhrov nad Bělou, Brocná'
+K260 = seg('14:32', SN, SK, '204')[1]; R260 = join(('14:32', SN, SK, '204'), ('14:04', SK, BR, '260'), ('14:13', BR, SN, '260'), wait=1)
 line(CUR, [RZ, SN, SK, OL],
  'Osečnice – Skuhrov – Kvasiny – Solnice – Rychnov and on as 225 by Kostelec to Častolovice, every two hours; passengers stay on at Rychnov, centre, where the number changes, as on the real 16:05 from '
- 'Osečnice. The round Solnice 14:32 – Osečnice – 14:57 back is on card 261, line 204 + 261.',
+ 'Osečnice. The round Solnice 14:32 – Osečnice – 14:57 back is a line of its own with the 14:04 of 260 from Skuhrov by Brocná to Solnice.',
  sim('204 + 225', 120, 'Every 120, 2 buses: Osečnice, Lomy :05 in even hours as 204 to Rychnov, centre, 34 minutes, on at :43 as 225 to Častolovice, 30 minutes; Častolovice :48 in odd hours as 225 to '
      'Rychnov, railway station, 28 minutes; Rychnov, railway station :07 in odd hours as 204 to Osečnice, Lomy, 38 minutes. The stop at Rychnov, centre is on the way, so it is typed on the real minute (no − 1).',
      leg(OL, RS, '16:05', '16:05', core_to=SK), leg(RS, CA, '16:43', '16:43', L='225', core_to='Lupenice, horní', notvia=[SK], tp=True),
-     leg(CA, RZ, '15:48', '15:48', L='225', notvia=[SK]), leg(RZ, OL, '17:07', '15:15', knot=SN, core_to='Osečnice')))
+     leg(CA, RZ, '15:48', '15:48', L='225', notvia=[SK]), leg(RZ, OL, '17:07', '15:15', knot=SN, core_to='Osečnice')),
+ sim('204 + 260', 480, 'Every 480 on the real minutes, 1 bus: Solnice ' + hm(844 - K260) + ' as 260 by Skuhrov (14:04) and Brocná back to Solnice, ' + str(R260[1]) + ' minutes; Solnice 14:32 as 204 to Osečnice, Lomy, 25 minutes, and at once back (14:57), 23 minutes. Really the 14:04 starts at Skuhrov.',
+     leg(SN, SN, hm(844 - K260), R260, L='260', free=True, knot=SK, knot_rt=K260), ex(SN, OL, ['14:32']), ex(OL, SN, ['14:57'], lay=0)))
 
 CUR = '205'; ZH, NK = 'Zdobnice, hotel', 'Rokytnice v Orlických horách, Nebeská Rybná, konečná'
 line(CUR, [RS, 'Liberk, Bělá', 'Zdobnice, Souvlastní', ZH],
  'Rychnov – Liberk – Nebeská Rybná – Zdobnice on the real minutes: three rounds out by Jahodov and back by Javornice, Jaroslav, and the 17:15 out by Jaroslav. One bus comes from Rokytnice as 201 and runs on at Nebeská Rybná '
- 'as 205 by Kunčina Ves, Kovárna; passengers stay on.',
+ 'as 205 by Kunčina Ves, Kovárna; passengers stay on. The real 11:55 also turns off to Kunčina Ves, Kovárna and to Liberk, Hláska (12:31); here 206 stops at Hláska.',
  sim('205', 480, 'Every 480 on the real minutes, 1 bus: Rychnov, centre 13:02, 15:10 and 18:50 by Jahodov to Zdobnice, hotel, 62 minutes; Zdobnice 11:55, 14:08 and 16:17 back to the railway station, 37 minutes. The 18:50 brings the bus for the 11:55.',
      leg(RS, ZH, ['13:02', '15:10', '18:50'], '15:10', via=['Jahodov, křižovatka']), ex(ZH, RZ, ['11:55', '14:08', '16:17'], '14:08')),
  sim('201 + 205', 480, 'Every 480 on the real minutes, 1 bus: Rokytnice, railway station 15:15 as 201 by Hamernice to Nebeská Rybná, 11 minutes, straight on as 205 (15:27) to Rychnov, railway station, 28 minutes; Rychnov, railway '
@@ -192,53 +202,65 @@ line(CUR, [RS, 'Liberk, Bělá', 'Zdobnice, Souvlastní', ZH],
 
 CUR = '206'; KA = 'Zdobnice, Kačerov, odbočka Prorubky'
 line(CUR, [RZ, 'Liberk, obecní úřad', KA],
- 'A loop from Rychnov every two hours: out by Javornice and Liberk, obecní úřad to Kačerov, back at once by Kunčina Ves, Rampuše and Liberk, Hláska. The real 19:16 goes out through Jaroslav and ends at Kunčina Ves; here the 19:08 runs instead and stops at the turn-off to Jaroslav (19:22).',
+ 'A loop from Rychnov every two hours: out by Javornice and Liberk, obecní úřad to Kačerov, back at once by Kunčina Ves, Rampuše and Liberk, Hláska. The 19:16 through Jaroslav to Kunčina Ves and the 20:27 back are on card 220.',
  sim('206', 120, 'Every 120, 1 bus: Rychnov, railway station :08 in odd hours – Liberk – Kačerov – Kunčina Ves – Liberk – Rychnov, 61 minutes round. Kačerov is on the way and gets no time.',
      leg(RZ, RZ, '17:08', road(('17:08', RZ, KA), ('17:38', KA, RZ), wait=1), core_to=KA)))
 
 CUR = '207'; LB = 'Libel, obecní úřad'
+LT = 'Rychnov nad Kněžnou, Litohrady'; t_ = trip('12:24', '665283'); i_ = max(i for i, x in enumerate(t_['S']) if x == RN); P283 = (t_['S'][i_:], t_['times'][-1] - t_['times'][i_])   # its last part, hospital – Litohrady
+L207 = road(('14:10', RZ, LB), ('14:53', LB, RS), wait=1)
+O207, B207 = road(('15:02', RZ, CA), ('13:24', CA, KO)), seg('14:12', KO, RZ)
 line(CUR, [RZ, 'Černíkovice, zámek', 'Lično, náves', LB, CA],
- 'One bus from Rychnov by Černíkovice and Lično: in turn a loop to Libel and straight back, and a run on to Častolovice and back the same way. Really the loops leave at 14:10 and 19:05 and the '
- 'runs to Častolovice at 15:02 and 17:07; one trip from Lično and one to Rychnov also serve Kostelec.',
- sim('207', 160, 'Every 160, 1 bus: Rychnov, railway station 14:10 and 16:50 round by Černíkovice, Lično and Libel to Rychnov, centre, 52 minutes; Rychnov, railway station 15:07 and 17:47 to '
-     'Častolovice, 39 minutes; Častolovice 13:25 and 16:05 back, 43 minutes.',
-     leg(RZ, RS, '14:10', road(('14:10', RZ, LB), ('14:53', LB, RS), wait=1), core_to=LB, notvia=[CA]), leg(RZ, CA, '15:07', '15:02'), leg(CA, RZ, '16:05', '14:12')))
+ 'Rychnov – Černíkovice – Lično – Libel on the real minutes: one bus on to Častolovice and Kostelec, one on the loop to Libel and straight back. All buses from Kostelec go by Velká and Malá Lipovka, as the real 14:12. Really the 13:24 starts at Lično, and only it and the 14:12 back run to and from Kostelec; '
+ 'the other buses turn at Častolovice.',
+ sim('207', 480, 'Every 480 on the real minutes, 1 bus: Rychnov, railway station 13:02 (Lično 13:24), 15:07 and 17:10 to Kostelec, ' + str(O207[1]) + ' minutes; Kostelec 14:12, 16:15 (Častolovice 16:25) and 18:00 back, ' + str(B207[1]) + ' minutes. The 18:00 has no real bus; the real 15:02 and 17:07 leave 5 and 3 minutes earlier.',
+     leg(RZ, KO, ['13:02', '15:07', '17:10'], O207, core_to=CA), leg(KO, RZ, ['14:12', '16:15', '18:00'], B207, knot=CA, knot_rt=10, core_to='Lično, náves')),
+ sim('207 Libel + 665283', 480, 'Every 480 on the real minutes, 1 bus: Rychnov, railway station 14:10 and 19:05 round by Černíkovice, Lično and Libel to Rychnov, centre, 52 minutes each; Rychnov, hospital 12:55 as 665283 to Litohrady, 12 minutes; Litohrady 13:08 back to the hospital, 8 minutes. '
+     'Really the 12:55 comes from the loop 12:24 of 665283.',
+     leg(RZ, RS, '14:10', L207, core_to=LB, notvia=[CA]), leg(RZ, RS, '19:05', L207, core_to=LB, notvia=[CA]),
+     leg(RN, LT, '12:55', P283, L='665283', knot='Lipovka, bytovky', knot_rt=9), leg(LT, RN, '13:08', '13:08', L='665283', lay=1)))
 
 CUR = '208'
 line(CUR, [RN, VN, 'Doudleby nad Orlicí, u váhy', KO],
- 'Rychnov – Vamberk – Doudleby – Kostelec, every two hours; line 200 (Pardubicko) runs on the same road in the hours between.',
+ 'Rychnov – Vamberk – Doudleby – Kostelec, every two hours; line 200 (Pardubicko) runs on the same road in the hours between. The 14:02 from Kostelec is on card 220.',
  sim('208', 120, 'Every 120, 1 bus: Rychnov, hospital :02 in odd hours to Kostelec, 26 minutes; Kostelec :30 in even hours back, 25 minutes.',
      leg(RN, KO, '15:02', '15:02'), leg(KO, RN, '16:30', '14:32')))
 
 CUR = '219'; KZ = 'Kvasiny, zámek'
+R261 = join(('16:25', RZ, SN, '261'), ('15:36', SN, OP, '261')); K261 = seg('16:25', RZ, SN, '261')[1]
 line(CUR, [RZ, 'Lukavice, škola', KZ],
- 'Shift bus Rychnov – Lukavice – Kvasiny, zámek. The trips that turn at Lukavice, horní (16:27, back 16:50) are slots of the town line 665282.',
- sim('219', 480, 'Every 480 on the real minutes, 1 bus: Rychnov 13:00 to Kvasiny, zámek, 30 minutes; Kvasiny 14:21 back, 26 minutes.',
-     ex(RZ, KZ, ['13:00']), ex(KZ, RZ, ['14:21'])))
+ 'Shift bus Rychnov – Lukavice – Kvasiny, zámek; the bus then runs the round Solnice 15:36 – Opočno – Rychnov of 261. The trips that turn at Lukavice, horní (16:27, back 16:50) are slots of the town line 665282.',
+ sim('219 + 261', 480, 'Every 480 on the real minutes, 1 bus: Rychnov 13:00 to Kvasiny, zámek, 30 minutes; Kvasiny 14:21 back, 26 minutes; Rychnov, railway station ' + hm(936 - K261) + ' as 261 by Solnice (15:36) to Opočno, ' + str(R261[1]) + ' minutes; Opočno 16:01 by '
+     'Záhornice and Zádolí to Rychnov, railway station, 39 minutes. Really the 15:36 starts at Solnice. Everyone gets off at Rychnov; apart the two rounds need 2 buses.',
+     ex(RZ, KZ, ['13:00']), ex(KZ, RZ, ['14:21']), leg(RZ, OP, hm(936 - K261), R261, L='261', free=True, knot=SN, knot_rt=K261), ex(OP, RZ, ['16:01'], L='261')))
 
-CUR = '220'; SY, PA = 'Synkov-Slemeno, Synkov, kříž', 'Hřibiny-Ledská, Paseky'
-R220 = road(('13:27', RN, SY), ('6:42', SY, KO))
+CUR = '220'; SY, PA, LQ, KV = 'Synkov-Slemeno, Synkov, kříž', 'Hřibiny-Ledská, Paseky', 'Lhoty u Potštejna, náves', 'Zdobnice, Kunčina Ves, bytovky'
+R220 = road(('13:27', RN, SY), ('6:42', SY, KO)); B220 = road(('15:00', KO, RZ), ('4:55', RZ, RN))
+K206 = seg('13:00', RN, RZ, '206')[1]; O206, B206 = join(('13:00', RN, RZ, '206'), ('19:16', RZ, KV, '206')), join(('20:27', KV, RZ, '206'), ('4:55', RZ, RN, '220'))
 line(CUR, [RN, SY, CA, KO],
  'Rychnov – Synkov – Častolovice – Kostelec, two trips to Kostelec (13:27 and 14:25) and back at 15:00, on the real minutes. The 13:27 goes by Častolovice, škola and Hřibiny-Ledská, Paseky, on the road of the morning bus: it also '
- 'stands for the school round Častolovice 13:30 – Paseky – 13:44. Its bus then runs the 17:42 of 222 to Lhoty u Potštejna.',
- sim('220', 480, 'Every 480 on the real minutes, 1 bus: Rychnov, hospital 14:25 by Častolovice, railway station to Kostelec, 34 minutes; Kostelec 15:00 back, 38 minutes. Really the 15:00 ends at the railway station.',
-     ex(RN, KO, ['14:25']), leg(KO, RN, '15:00', road(('15:00', KO, RZ), ('4:55', RZ, RN)), core_to=RZ, lay=1)),
- sim('220 Paseky + 222', 480, 'Every 480 on the real minutes, 1 bus: Rychnov, hospital 13:27 by Synkov and Paseky to Kostelec, ' + str(R220[1]) + ' minutes; Kostelec 17:42 as 222 to Lhoty u Potštejna, 22 minutes; Lhoty 18:06 back to Kostelec, '
-     '19 minutes; Kostelec 19:12 to Rychnov, 38 minutes. The 18:06 and the 19:12 have no real bus. Everyone gets off at Kostelec; apart the two trips need 2 buses.',
-     leg(RN, KO, '13:27', R220), ex(KO, 'Lhoty u Potštejna, náves', ['17:42'], L='222'), leg('Lhoty u Potštejna, náves', KO, '18:06', '4:20', L='222'), leg(KO, RN, '19:12', road(('15:00', KO, RZ), ('4:55', RZ, RN)), core_to=RZ)))
+ 'stands for the school round Častolovice 13:30 – Paseky – 13:44. The two buses also run trips of 222, 208 and 206; everyone gets off where the number changes.',
+ sim('220 + 222', 480, 'Every 480 on the real minutes, 1 bus: Rychnov, hospital 14:25 by Častolovice, railway station to Kostelec, 34 minutes; Kostelec 15:00 back, 38 minutes; then empty to Kostelec, 26 minutes; Kostelec 17:42 as 222 to Lhoty u '
+     'Potštejna, 22 minutes; Lhoty 18:06 back to Kostelec, 19 minutes; then empty to Rychnov, 26 minutes. The 18:06 has no real bus, and really the 15:00 ends at the railway station.',
+     ex(RN, KO, ['14:25']), leg(KO, RN, '15:00', B220, core_to=RZ, lay=1), empty(RN, KO, 26), ex(KO, LQ, ['17:42'], L='222'), leg(LQ, KO, '18:06', '4:20', L='222'), empty(KO, RN, 26)),
+ sim('220 Paseky + 208 + 206', 480, 'Every 480 on the real minutes, 1 bus: Rychnov, hospital 13:26 (really 13:27) by Synkov and Paseky to Kostelec, ' + str(R220[1]) + ' minutes; Kostelec 14:02 as 208 by Vamberk back to the hospital, 25 minutes; hospital ' + hm(1156 - K206) + ' as 206 by the railway station (19:16) and '
+     'Jaroslav to Kunčina Ves, ' + str(O206[1]) + ' minutes; Kunčina Ves 20:27 back, ' + str(B206[1]) + ' minutes. Really the last two start and end at the railway station.',
+     leg(RN, KO, '13:26', R220), ex(KO, RN, ['14:02'], L='208'), leg(RN, KV, hm(1156 - K206), O206, L='206', free=True, knot=RZ, knot_rt=K206), leg(KV, RN, '20:27', B206, L='206', free=True, core_to=RZ)))
 
 CUR = '225'
 line(CUR, [CA, KO, RZ, 'Skuhrov nad Bělou, Klečkov', DZ],
  'Častolovice – Kostelec – Tutleky – Rychnov – Skuhrov – Uhřínov – Deštné, every two hours. In the hours between, the buses Častolovice – Rychnov are on card 204, so Častolovice – Rychnov runs once an hour. '
- 'The shift bus from Častolovice to Škoda Auto is a line of its own.',
+ 'The shift bus from Častolovice to Škoda Auto is a line of its own, and so are the real buses Rychnov – Deštné between the two-hour ones.',
  sim('225', 120, 'Every 120, 2 buses: Častolovice :48 in even hours – Kostelec – Rychnov – Skuhrov – Uhřínov – Deštné, 95 minutes; Deštné :54 in even hours back (not by Uhřínov village), 79 '
      'minutes.', leg(CA, DZ, '14:48', '14:48', knot=RZ, core_to='Skuhrov nad Bělou, Klečkov'), leg(DZ, CA, '14:54', '14:54', core_to=RZ)),
  sim('225 Škoda', 480, 'Every 480 on the real minutes, 1 bus: Častolovice 12:45 to Kvasiny, Škoda Auto, 45 minutes; Škoda Auto 14:25 back, 48 minutes.',
-     ex(CA, KS, ['12:45']), ex(KS, CA, ['14:25'])))
+     ex(CA, KS, ['12:45']), ex(KS, CA, ['14:25'])),
+ sim('225 Deštné', 480, 'Every 480 on the real minutes, 1 bus: Rychnov, railway station 14:18 and 18:50 to Deštné, ' + str(seg('18:48', RZ, DZ)[1]) + ' minutes; Deštné 11:52 and 17:54 back, ' + str(seg('17:54', DZ, RZ)[1]) + ' minutes. The 18:50 brings the bus for the 11:52.',
+     leg(RZ, DZ, ['14:18', '18:50'], '18:48', core_to='Deštné v Orlických horách, Národní dům', notvia=['Liberk, Uhřínov, Statek']), ex(DZ, RZ, ['11:52', '17:54'], '17:54')))
 
 CUR = '260'; DR, DA = 'Dobré, Rovné, klubovna', 'Dobré, autobusová stanice'
 line(CUR, [RZ, SK, DA, DB],
- 'Rychnov – Solnice – Kvasiny – Skuhrov – Dobré – Dobruška every two hours, and one bus between Dobruška, Dobré and Rovné, in turn to Rovné and by the hamlets of Podbřezí to Dobré. The real 14:04 from Skuhrov by Brocná to Solnice (14:22) has no slot; Brocná has its buses to Solnice at 13:11 and 15:11.',
+ 'Rychnov – Solnice – Kvasiny – Skuhrov – Dobré – Dobruška every two hours, and one bus between Dobruška, Dobré and Rovné, in turn to Rovné and by the hamlets of Podbřezí to Dobré. The 14:04 from Skuhrov by Brocná to Solnice is on card 204.',
  sim('260', 120, 'Every 120, 2 buses: Rychnov :15 in even hours to Dobruška, 63 minutes; Dobruška :40 in even hours back, 65 minutes.',
      leg(RZ, DB, '14:15', '14:15'), leg(DB, RZ, '16:40', '12:35')),
  sim('260 Rovné', 480, 'Every 480 on the real minutes, 1 bus: Dobruška 13:30, 15:45 and 17:45 to Rovné, 23 minutes; Rovné 14:03, 16:10 and 18:10 back, 23 minutes; Dobruška 14:50, 16:35 and 19:45 by Podbřezí to Dobré, 20 minutes; '
@@ -247,18 +269,17 @@ line(CUR, [RZ, SK, DA, DB],
      leg(DB, DA, ['14:50', '16:35', '19:45'], '15:12@Dobruška', via=['Podbřezí, Lhota']), leg(DA, DB, ['15:12', '16:57', '20:10'], '15:12@Dobré', via=['Podbřezí, Lhota'], notvia=[RZ])))
 
 CUR = '261'; TV, VO = 'Trnov, náves', 'Voděrady, náves'
+V1, V2 = road(('13:55@Voděrady', VO, KS), ('13:01', KS, RZ)), road(('19:06', OP, VO), ('13:55@Voděrady', VO, KS))
 line(CUR, [RZ, SN, 'Byzhradec', TV, OP],
  'Rychnov – Kvasiny, Škoda Auto – Solnice – Byzhradec – Voděrady – Opočno, every two hours. Every bus goes past Škoda Auto, and out also by Voděrady, as the shift buses do (Škoda Auto 13:29 '
  'and 14:21); the other real trips go straight. The two shift links that meet at Trnov at 13:53 are lines of their own, '
- 'and so is the round Solnice – Opočno – Rychnov at 15:36, back by Zádolí and Záhornice, whose bus first runs '
- 'the 14:32 of 204. The last real bus from Opočno, the 19:06, ends at Voděrady; here the 19:01 goes straight on to Rychnov.',
+ 'and one of them also takes the last round, 18:25 from Rychnov and 19:06 from Opočno. '
+ 'The round Solnice 15:36 – Opočno – 16:01 – Rychnov by Zádolí and Záhornice is on card 219.',
  sim('261', 120, 'Every 120, 1 bus: Rychnov :10 in even hours to Opočno, 49 minutes; Opočno :01 in odd hours back, 40 minutes.',
      leg(RZ, OP, '14:10', '14:10', knot=SN), leg(OP, RZ, '15:01', '13:01')),
- sim('261 Voděrady', 480, 'Every 480 on the real minutes, 1 bus: Kvasiny, Škoda Auto 13:34 by Solnice and Trnov to Voděrady, 19 minutes; Voděrady 13:55 back, 20 minutes.',
-     ex(KS, VO, ['13:34@Kvasiny']), ex(VO, KS, ['13:55@Voděrady'])),
- sim('204 + 261', 480, 'Every 480 on the real minutes, 1 bus: Solnice 14:32 as 204 to Osečnice, Lomy, 25 minutes, and at once back (14:57), 23 minutes; Solnice 15:36 as 261 to Opočno, 22 minutes; Opočno 16:01 by Záhornice and Zádolí to '
-     'Rychnov, railway station, 39 minutes. Everyone gets off at Solnice; apart the two rounds need 2 buses.',
-     ex(SN, OL, ['14:32'], L='204'), ex(OL, SN, ['14:57'], L='204', lay=0), ex(SN, OP, ['15:36']), ex(OP, RZ, ['16:01'])),
+ sim('261 Voděrady', 480, 'Every 480 on the real minutes, 1 bus: Kvasiny, Škoda Auto 13:34 by Solnice and Trnov to Voděrady, 19 minutes; Voděrady 13:55 by Škoda Auto to Rychnov, ' + str(V1[1]) + ' minutes; Rychnov, railway station 18:25 straight to Opočno, 33 minutes; '
+     'Opočno 19:06 by Voděrady (19:22) to Škoda Auto, ' + str(V2[1]) + ' minutes. Really the 13:55 ends at Škoda Auto and the 19:06 at Voděrady.',
+     ex(KS, VO, ['13:34@Kvasiny']), leg(VO, RZ, '13:55', V1, core_to=KS), ex(RZ, OP, ['18:25']), leg(OP, KS, '19:06', V2, core_to=VO)),
  sim('261 Trnov + 266', 480, 'Every 480 on the real minutes, 1 bus: Dobruška 13:34 by Opočno to Trnov, 19 minutes; Trnov 13:55 back by Zádolí and Záhornice, 22 minutes; Dobruška 15:10 as 266 by Dobřany and Nedvězí to Deštné, 55 minutes; '
      'then empty to Dobruška, 37 minutes. The real 266 runs once a day, at 7:10; the 15:10 has no real bus.',
      ex(DB, TV, ['13:34@Dobruška']), ex(TV, DB, ['13:55@Trnov']), leg(DB, DZ, '15:10', '7:10', L='266'), empty(DZ, DB, 37)))
@@ -267,9 +288,9 @@ CUR = '266'; line(CUR, [DB, 'Bohdašín', 'Dobřany', DZ], 'One trip a day, Dobr
 CUR = '265'; VZ, VJ = 'Voděrady, zastávka', 'Voděrady, Ježkovice'
 line(CUR, [RZ, 'Lično, náves', VO, OP, DB],
  'Rychnov – Lično – Voděrady – Přepychy – Opočno – Dobruška, once an hour. There are two roads at Voděrady: straight by the main-road stop, or round Ježkovice, Vyhnanice and Nová Ves. Each bus goes out '
- 'one road and back the other, as the real ones do. The real 12:28 from Dobruška also goes round by Černíkovice, zámek (13:18), where 207 and 210 stop.',
- sim('265', 120, 'Every 120, 1 bus: Rychnov, railway station :43 in odd hours straight to Opočno and Dobruška, 47 minutes; Dobruška :32 in even hours back round Ježkovice, 68 minutes. The bus turns in 2 minutes at Dobruška and in 3 at Rychnov.',
-     leg(RZ, DB, '15:43', '15:43', core_to=VO, notvia=[VJ]), leg(DB, RZ, '14:32', '14:28', knot=OP, core_to='Lično, náves', via=[VJ])),
+ 'one road and back the other, as the real ones do. Of the real buses only the 12:28 from Dobruška goes round by Černíkovice, zámek.',
+ sim('265', 120, 'Every 120, 1 bus: Rychnov, railway station :43 in odd hours straight to Opočno and Dobruška, 47 minutes; Dobruška :32 in even hours back round Ježkovice and by Černíkovice, zámek, 65 minutes. The bus turns in 2 minutes at Dobruška.',
+     leg(RZ, DB, '15:43', '15:43', core_to=VO, notvia=[VJ]), leg(DB, RZ, '14:32', '12:28', knot=OP, core_to='Lično, náves', via=[VJ])),
  sim('265 Ježkovice', 120, 'Every 120, 1 bus: Rychnov, railway station :31 in even hours round Ježkovice to Opočno and Dobruška, 66 minutes; Dobruška :39 in odd hours by Opočno (:46) straight back, 49 minutes. The bus turns in 2 minutes at Dobruška and in 3 at Rychnov.',
      leg(RZ, DB, '12:31', '12:24', core_to=OP, via=[VJ]), leg(DB, RZ, '13:39', road(('12:28', DB, OP), ('15:40', OP, RZ)), knot=OP, via=[VZ], knot_rt=7)))
 
@@ -281,12 +302,15 @@ line(CUR, [RN, VN, 'Potštejn, pila', UB, CT],
  sim('931 Ústí', 480, 'Every 480 on the real minutes, 1 bus: Rychnov, hospital 14:00 to Ústí nad Orlicí, bus station, 51 minutes; Ústí 15:27 back, 48 minutes.',
      ex(RN, UB, ['14:00'], notvia=[CT]), ex(UB, RN, ['15:27'], notvia=[CT])))
 
-CUR = '115'
+CUR = '115'; B115 = road(('14:20', HK, RZ), ('16:55', RZ, RN))
 line(CUR, [RN, VN, KO, CA, TN, 'Třebechovice pod Orebem, Masarykovo náměstí', HK],
- 'Rychnov – Vamberk – Kostelec – Častolovice – Týniště – Třebechovice – Hradec Králové on the real minutes. Really the 11:47 goes by Tutleky instead of Vamberk and by Blešno and '
- 'Nepasice instead of Běleč, the 11:30 from Hradec Králové by Vamberk, and the 14:20 by Blešno and Nepasice and from Kostelec straight to Rychnov.',
- sim('115', 480, 'Every 480 on the real minutes, 2 buses: Rychnov, hospital 11:47, 14:30 and 17:50 to Hradec Králové, 94 minutes; Hradec Králové 11:30, 14:20 and 16:55 back by Tutleky, 81 minutes. The 17:50 has no real bus; it brings the bus for the 11:30.',
-     leg(RN, HK, ['11:47', '14:30', '17:50'], '14:30'), ex(HK, RN, ['11:30', '14:20', '16:55'], '16:55', core_to=RZ)))
+ 'Rychnov – Kostelec – Častolovice – Týniště – Třebechovice – Hradec Králové on the real minutes and roads: the main line by Vamberk and Běleč, 115 Blešno by Tutleky, Nepasice and Blešno. '
+ 'The real 12:49 from Častolovice to Rychnov has no slot of its own; the 11:30 from Hradec Králové passes there half an hour earlier.',
+ sim('115', 480, 'Every 480 on the real minutes, 2 buses: Rychnov, hospital 14:30 to Hradec Králové, 94 minutes; Hradec Králové 16:55 back by Tutleky, 81 minutes; Rychnov, hospital 17:50 to Hradec Králové, 94 minutes; Hradec Králové 11:30 back by '
+     'Vamberk, 85 minutes. The 17:50 has no real bus; it brings the bus for the 11:30.',
+     ex(RN, HK, ['14:30']), ex(HK, RN, ['16:55'], core_to=RZ), leg(RN, HK, '17:50', '14:30'), ex(HK, RN, ['11:30'], via=['Vamberk, náměstí'])),
+ sim('115 Blešno', 480, 'Every 480 on the real minutes, 1 bus: Rychnov, hospital 11:47 by Tutleky and Blešno to Hradec Králové, 90 minutes; Hradec Králové 14:20 by Blešno and straight from Kostelec back, ' + str(B115[1]) + ' minutes.',
+     ex(RN, HK, ['11:47'], via=['Blešno, obecní úřad']), leg(HK, RN, '14:20', B115, core_to=RZ, via=['Blešno, obecní úřad'])))
 
 # ------------------------------------------------------------------------------------------------ Kostelec nad Orlicí
 CUR = '221'
@@ -297,7 +321,7 @@ line(CUR, [KO, CA, 'Olešnice, prodejna', 'Hřibiny-Ledská, Velká Ledská'],
 
 CUR = '222'; CH = 'Choceň, železniční stanice'
 line(CUR, [KO, BP, 'Koldín', CH],
- 'Kostelec – Kostelecká Lhota – Borovnice – Koldín – Choceň, once an hour. Really the 17:42 and the 18:42 from Kostelec end at Lhoty u Potštejna: the 17:42 there is on card 220, line 220 Paseky + 222, and 227 comes at 18:50.',
+ 'Kostelec – Kostelecká Lhota – Borovnice – Koldín – Choceň, once an hour. Really the 17:42 and the 18:42 from Kostelec end at Lhoty u Potštejna: the 17:42 there is on card 220, line 220 + 222, and 227 comes at 18:50.',
  sim('222', 60, 'Every 60, 2 buses: Kostelec :42 to Choceň, 47 minutes; Choceň :33 back, 45 minutes.', leg(KO, CH, '13:42', '13:42', core_to=BP), leg(CH, KO, '13:33', '13:33')))
 
 CUR = '227'; LP = 'Lhoty u Potštejna, náves'
@@ -338,10 +362,11 @@ line(CUR, [TZ, 'Albrechtice nad Orlicí, obchodní centrum', 'Nová Ves, obecní
 
 CUR = '270'
 line(CUR, [DB, OP, 'Bolehošť, škola', KH],
- 'Dobruška – Pohoří – Opočno – Přepychy – Bolehošť – Křivice, two trips each way. Only the 12:18 really runs from Dobruška, and it goes by Očelice instead of Přepychy; the 14:38 and both trips back '
+ 'Dobruška – Pohoří – Opočno – Přepychy – Bolehošť – Křivice, two trips each way. The 12:18 goes by Očelice, the other by Přepychy. Really only the 12:18 runs from Dobruška; the 14:38 and both trips back '
  'start and end at Opočno.',
- sim('270', 480, 'Every 480, 1 bus: Dobruška 12:18 and 14:19 by Pohoří to Opočno (12:37 and 14:38, the real minutes) and Křivice, 40 minutes; Křivice 13:04 and 15:14 back by Opočno, 36 minutes.',
-     leg(DB, KH, ['12:18', '14:19'], road(('12:18', DB, OP), ('14:38', OP, KH)), core_to='Bolehošť, škola', knot=None), ex(KH, DB, ['13:04', '15:14'], '6:54', core_to=OP)))
+ sim('270', 480, 'Every 480 on the real minutes, 1 bus: Dobruška 12:18 by Pohoří, Opočno (12:37) and Očelice to Křivice, 40 minutes; Křivice 13:04 back by Přepychy and Opočno, 36 minutes; Dobruška 14:19 by Pohoří, Opočno (14:38) and Přepychy to Křivice, 40 minutes; Křivice 15:14 back, 36 minutes.',
+     ex(DB, KH, ['12:18']), leg(KH, DB, '13:04', '6:54', core_to=OP),
+     leg(DB, KH, '14:19', road(('12:18', DB, OP), ('14:38', OP, KH)), knot=OP, knot_rt=19, core_to='Bolehošť, škola'), leg(KH, DB, '15:14', '6:54', core_to=OP)))
 
 # ------------------------------------------------------------------------------------------------ mountains
 CUR = '240'; BO, RC, OZ = 'Bartošovice v Orlických horách, obecní úřad', 'Říčky v Orlických horách, obecní úřad', 'Orlické Záhoří, kostel'
@@ -382,9 +407,9 @@ line(CUR, [RZ, 'Rychnov nad Kněžnou, sídliště Nad Habrovou', LH],
 
 CUR = '665283'
 line(CUR, [RN, 'Rychnov nad Kněžnou, Lidické náměstí', RZ],
- 'A loop round Rychnov from the hospital, every two hours. Really the loops run at 12:24, 14:05, 14:50 and 15:35, and the first one goes on to Litohrady and back, where 207 runs.',
- sim('MHD Rychnov 665283', 120, 'Every 120, 1 bus: hospital :05 in even hours – Staré náměstí – Draha – Lidické náměstí – Penny market – railway station – hospital, 30 minutes.',
-     leg(RN, RN, '14:05', '14:05', core_to=RZ)))
+ 'A loop round Rychnov from the hospital, four times on the real minutes. The first one really goes on to Litohrady and back: that part (12:55 and 13:08) is on card 207.',
+ sim('MHD Rychnov 665283', 480, 'Every 480 on the real minutes, 1 bus: hospital 12:24, 14:05, 14:50 and 15:35 – Staré náměstí – Draha – Lidické náměstí – Penny market – railway station – hospital, 30 minutes.',
+     leg(RN, RN, ['12:24', '14:05', '14:50', '15:35'], '14:05', core_to=RZ)))
 
 CUR = '665021'; KD, PO = 'Kostelec nad Orlicí, Kozodry', 'Kostelec nad Orlicí, Povidlov'
 line(CUR, [KO, KD],
@@ -395,49 +420,36 @@ line(CUR, [KO, KD],
 
 CUR = '665271'; PV, RA = 'Týniště nad Orlicí, Petrovičky, autoservis', 'Týniště nad Orlicí, Rašovice, škola'
 line(CUR, [TN, KH, RA],
- 'The town lines 271 and 273 of Týniště, run in turn by one bus on the real minutes: as 273 to Petrovičky, then as 271 by Křivice to Rašovice. Everyone gets off at náměstí in between. Really 271 also runs at 14:05 round Lípa and at 14:42 to '
- 'Posádková správa (Monday to Thursday), and the 15:40 turns at Křivice.',
+ 'The town lines 271 and 273 of Týniště, run in turn by one bus on the real minutes: as 273 to Petrovičky, then as 271 by Křivice to Rašovice. Everyone gets off at náměstí in between. Really the 15:40 turns at Křivice. A second bus runs 271 at 14:05 round '
+ 'Lípa and at 14:42 to Posádková správa.',
  sim('MHD Týniště 271 + 273', 480, 'Every 480 on the real minutes, 1 bus: náměstí 13:00, 14:20 and 15:15 as 273 to Petrovičky, 12 minutes, back 13:13, 14:33 and 15:28, 9 minutes; náměstí 13:35, 14:44 and 15:40 as 271 by Křivice to Rašovice, 17 '
-     'minutes, back 13:53, 15:02 and 15:58, 12 minutes. The 14:44 and the 15:02 stand for the round to Posádková správa. Apart the two lines need 2 buses.',
+     'minutes, back 13:53, 15:02 and 15:58, 12 minutes. The 14:44 and the 15:02 have no real bus. Apart the two lines need 2 buses.',
      ex(TN, PV, ['13:00', '14:20', '15:15'], L='665273', lay=1), ex(PV, TN, ['13:13', '14:33', '15:28'], L='665273', lay=1),
-     leg(TN, RA, ['13:35', '14:44', '15:40'], '13:35', core_to='Týniště nad Orlicí, Křivice, hřiště'), leg(RA, TN, ['13:53', '15:02', '15:58'], '13:53', lay=1)))
+     leg(TN, RA, ['13:35', '14:44', '15:40'], '13:35', core_to='Týniště nad Orlicí, Křivice, hřiště'), leg(RA, TN, ['13:53', '15:02', '15:58'], '13:53', lay=1)),
+ sim('MHD Týniště 271', 480, 'Every 480 on the real minutes, 1 bus: náměstí 14:05 round Lípa, 15 minutes; náměstí 14:42 to Posádková správa, 11 minutes; Posádková správa 15:06 back, 9 minutes. Really the last two run Monday to Thursday.',
+     ex(TN, TN, ['14:05'], via=['Lípa nad Orlicí, u Bartošů']), ex(TN, 'Posádková správa', ['14:42']), ex('Posádková správa', TN, ['15:06'])))
 CUR = '665273'; line(CUR, [TN, PV], 'On the card of MHD Týniště 271: one bus runs both lines in turn.')
 
 c['lines'] = LINES; c['cross_trips'] = CROSS
 c['unmodelled'] = {
  '209': 'Two trips a day, Rokytnice 6:51 to Vamberk and Vamberk 22:55 back. Its stops are on 201, 202 and 981 here and on 982 (Orlickoústecko).',
  '217': 'One trip a day, Rychnov 22:37 by Dlouhá Ves and Peklo to Vamberk, which runs on as 209. All its stops are on MHD Rychnov 665281.',
- '338': 'Two trips a day, both one way: České Meziříčí 4:55 to Nové Město and Nové Město 12:37 by České Meziříčí and Černilov to Hradec Králové. On its road run 263 and 313 here, 305 and 337 (Náchodsko) and 112 '
-        '(Hradecko · Jičínsko).'}
-c['coverage_exceptions'] = {
- S('Králova Lhota, u Javůrků', '338'): 'One trip a day, the 12:37 from Nové Město. The other stop of Králova Lhota is on 313.',
- S('Divec, obecní úřad', '338'): 'On this page one trip a day, the 12:37 from Nové Město. The other stop of Divec, at the turn-off, is on 111, and town line 5 of Hradec Králové runs to Divec.',
- S('Lípa nad Orlicí, MŠ', '665271'): 'One trip a day, the 14:05 round Lípa. The other stops of Lípa are on 210 and 115.',
- S('Lípa nad Orlicí, u Bartošů', '665271'): 'One trip a day, the 14:05 round Lípa. The other stops of Lípa are on 210 and 115.',
- S('Posádková správa', '665271'): 'In the afternoon one round from Monday to Thursday, 14:42 from náměstí and 15:06 back; besides an early one at 5:30.'}
+}
+c['coverage_exceptions'] = {}
 # ---- one entry per line whose typed departures differ from the real ones: what is typed, what has no slot, what has no real bus; the other way
 c['owner_checks'] = [
- ['115', 'The 12:49 from Častolovice by Vamberk to Rychnov has no slot; 225, 208 and 200 run on its road within about half an hour.', 'a line of its own for it, every 480, back empty, 1 bus more.'],
  ['202', 'Typed every 90, five or six times each way as really, but off the real minutes: eight of the ten real trips are 15 to 41 minutes from a slot.',
   'every 60 on the real minutes (Rychnov :42, Žamberk :35), eight times each way, 2 buses instead of 1.'],
- ['207', 'Typed every 160, three or four times on each part in the afternoon; only the 14:10 and the 15:02 are within 10 minutes of a slot. The real ones are at 13:24 (from Lično), 14:10, 15:02, 17:07 and 19:05 out and 14:12 (from '
-  'Kostelec), 14:53 and 19:35 (from Libel) and 16:25 back.', 'the real minutes on two lines every 480 (15:02 and 17:07 to Častolovice, the loops 14:10 and 19:05), 3 buses instead of 1.'],
- ['208', 'Typed every 120. The 14:02 from Kostelec has no slot, and the 19:17 from Rychnov is 15 minutes from one.', 'the real departures, every 480 with three times each way, 2 buses instead of 1.'],
  ['210', 'Typed every 120. The 12:53 from Rychnov to Lično and the 13:06 from Křivice, the end of the loop 12:40, have no slot; the 17:15 to Lično is 15 minutes from the slot to Solnice.', 'the loop and the run to Solnice as two lines every 120, 2 buses instead of 1.'],
  ['211', 'The 17:37 ends in the game at Borohrádek; its passengers to Čermná change to 223 (18:04).', '211 every 120 on to Velká Čermná, all its minutes moved by about 10, also 1 bus.'],
  ['222', 'The 14:07 from Kostelec to Kozodry has no slot; the town bus of Kostelec runs there at 13:28 and 15:00.', 'a line for it, every 480, back empty, 1 bus more.'],
- ['225', 'Between Rychnov and Deštné four trips each way are typed; really five go up and four come down, as buses sleep at Deštné. The 13:48 from Častolovice, which really goes on to Deštné, ends in the game at Rychnov, and the 13:52 and the 17:54 from Deštné are an hour from a slot '
-  '(12:54, 14:54, 16:54, 18:54).',
-  'a line Rychnov 14:16 – Deštné – 17:54 back, every 480, 1 bus more.'],
+ ['225', 'The 13:52 from Deštné is an hour from a slot (12:54, 14:54). The 13:48 from Častolovice, which really goes on to Deštné, is two buses in the game: 13:48 to Rychnov, 14:18 to Deštné.', 'a second bus on 225 Deštné for the 13:52.'],
  ['260', 'The 15:12 from Dobruška by Podbřezí to Rychnov is split: Podbřezí has its bus at 14:50, Rychnov at 14:40.', 'a line for the 15:12 as it runs, every 480, back empty, 1 bus more.'],
- ['261', 'Every bus of the two-hour line runs past Škoda Auto, so the real 16:25 and 18:25 from Rychnov, which go straight, are 15 minutes from a slot.',
-  'the two-hour line on the straight road and the shift trips 13:01 and 14:10 on a line of their own, 1 bus more.'],
+ ['261', 'Every bus of the two-hour line runs past Škoda Auto, so the real 16:25 from Rychnov, which goes straight, is 15 minutes from a slot.', 'the two-hour line on the straight road and the shift trips 13:01 and 14:10 on a line of their own, 1 bus more.'],
  ['263', 'Three short trips have no slot: Dobruška 13:20 and 14:00 to Opočno and 13:35 back; 111, 313 and 264 run on that road.', 'a line for them, every 480, 1 bus more.'],
  ['309', 'Typed every 40, twelve times each way between 12:00 and 20:00, with the shift bus and the buses by Provodov 15; really 13. Nine of the 21 real trips on the main road are 12 to 20 minutes from a slot.',
   'every 30 near the real minutes (Rychnov :03 and :33, Náchod :10 and :40), 16 each way, 6 buses instead of 4 on that line.'],
- ['MHD Týniště 271 + 273', 'The loop round Lípa at 14:05 has no slot, and the 14:42 to Posádková správa (Monday to Thursday) runs in the game to Rašovice.', 'a second bus for both, every 480, 1 bus more.'],
- ['210 Škoda + 275', 'Of the two morning rounds of 275 only the 9:51 is typed; the 7:00 has no slot.', 'a line for both, every 480, 1 bus more.'],
- ['665283', 'Typed every 120; the 14:50 and the 15:35 are 45 and 30 minutes from a slot.', 'the four real times, every 480, also 1 bus.']]
+ ['210 Škoda + 275', 'Of the two morning rounds of 275 only the 9:51 is typed; the 7:00 has no slot.', 'a line for both, every 480, 1 bus more.']]
 if JOIN_313_330: c['owner_checks'].append(['313', 'Typed every 120 together with 330. At Jaroměř the real buses run through at 14:30 to Nové Město and at 15:25 and 19:25 to Dobruška. The 16:20 from Jaroměř really ends at Jasenná; in the game it goes on to České Meziříčí, and the 16:52 back has no real bus. The 13:45 from '
   'Jaroměř, Na Obci by Šestajovice to Jasenná has no slot; 316 has a bus on that road at 14:15 (Náchodsko).',
   '313 and 330 as two lines every 120, 2 buses each, 4 instead of 3.'])

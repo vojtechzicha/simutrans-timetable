@@ -7,7 +7,7 @@
    333 333 + 307: 307 / 333
    333 333 Říkov: 307 / 333
 
-3-4. TRIPS and RATE of the public lines that changed (36): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+3-4. TRIPS and RATE of the public lines that changed (35): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
    000219   real   0 |   0 →   0 |   0 |   0 →   0 |   2 →   0
    000303   real   0 |   0 →   0 |   0 |   0 →   0 |   2 →   0
    000457   real   0 |   0 →   0 |   0 |   0 →   0 |   2 →   0
@@ -28,9 +28,9 @@
    336      real   4 |   4 →   4 |   4 |   3 →   3 |  12 →   4
    337      real  10 |   8 →   2 |   3 |   7 →   3 |   8 →  11
    341      real   3 |   3 →   3 |   3 |   3 →   3 |   4 →   3
-   351      real  18 |  17 →  17 |  17 |  17 →  17 |  18 →  22
-   352      real  15 |  12 →  11 |  12 |  12 →  11 |  14 →  20
-   361      real  17 |  11 →  12 |  12 |  12 →  12 |  12 →  18
+   351      real  18 |  17 →  17 |  18 |  17 →  18 |  18 →  22
+   352      real  15 |  12 →  11 |  12 |  12 →  12 |  14 →  20
+   361      real  17 |  11 →  13 |  13 |  12 →  13 |  12 →  22
    363      real   7 |   6 →   6 |   7 |   7 →   7 |   8 →   8
    364      real   8 |   8 →   4 |   7 |   8 →   5 |  16 →  13
    366      real   9 |   6 →   4 |   6 |   8 →   6 |  12 →  10
@@ -40,12 +40,11 @@
    376      real  26 |  23 →  13 |  20 |  23 →  20 |  28 →  16   THIN
    381      real  12 |   7 →   1 |   5 |   8 →   4 |   8 →   6   THIN
    382      real   7 |   5 →   5 |   6 |   6 →   6 |   8 →   8
-   383      real   7 |   6 →   3 |   3 |   6 →   3 |  16 →  11
    408      real   7 |   3 →   3 |   4 |   4 →   4 |   4 →   4
    411      real  11 |   8 →   1 |   6 |   8 →   6 |   8 →  12
    421      real  22 |  13 →  13 |  14 |  14 →  14 |  16 →  16
 
-LOST trips (had a slot, now none within 10 min or cut short): 83
+LOST trips (had a slot, now none within 10 min or cut short): 79
    300/6 Náchod, autobusová stanice 13:50 → Červený Kostelec, autobusová stanice 14:08: nearest slot 15 min off
    302/20 Náchod, sokolovna 12:17 → Náchod, autobusová stanice 12:22: nearest slot 32 min off
    302/21 Náchod, autobusová stanice 14:20 → Česká Skalice, náměstí 14:57: nearest slot 20 min off
@@ -85,7 +84,6 @@ LOST trips (had a slot, now none within 10 min or cut short): 83
    337/10 Dobruška, autobusová stanice 14:10 → Nové Město nad Metují, Náchodská 14:33: nearest slot 20 min off
    337/13 Nové Město nad Metují, náměstí Republiky 14:11 → Dobruška, autobusová stanice 14:46: nearest slot 31 min off
    337/15 Nové Město nad Metují, náměstí Republiky 16:08 → Dobruška, autobusová stanice 16:38: nearest slot 32 min off
-   352/15 Hronov, železniční stanice 13:17 → Velké Poříčí, ATAS 13:52: its slot stops short of the last stop
    361/23 Police nad Metují, autobusová stanice 14:20 → Police nad Metují, autobusová stanice 14:57: nearest slot 60 min off
    364/11 Meziměstí, železniční stanice 13:30 → Meziměstí, Ruprechtice, točna 13:39: nearest slot 25 min off
    364/14 Meziměstí, Ruprechtice, točna 14:00 → Broumov, železniční stanice 14:22: its slot stops short of the last stop
@@ -121,9 +119,6 @@ LOST trips (had a slot, now none within 10 min or cut short): 83
    381/45 Náchod, Staré Město, Skalka 16:02 → Náchod, Pavlišov, točna 16:24: nearest slot 35 min off
    381/51 Náchod, autobusová stanice 17:35 → Náchod, Pavlišov, točna 17:47: nearest slot 30 min off
    381/59 Náchod, Pavlišov, točna 19:00 → Náchod, autobusová stanice 19:12: nearest slot 15 min off
-   383/22 Náchod, Staré Město, Skalka 13:00 → Náchod, autobusová stanice 13:10: nearest slot 30 min off
-   383/21 Náchod, autobusová stanice 13:50 → Náchod, Staré Město, Skalka 13:58: nearest slot 30 min off
-   383/24 Náchod, Staré Město, Skalka 14:00 → Náchod, autobusová stanice 14:10: nearest slot 30 min off
    411/13 Dvůr Králové nad Labem, ZOO 13:11 → Náchod, autobusová stanice 14:32: nearest slot 38 min off
    411/15 Dvůr Králové nad Labem, autobusová stanice 14:26 → Náchod, autobusová stanice 15:30: nearest slot 28 min off
    411/28 Náchod, autobusová stanice 14:30 → Dvůr Králové nad Labem, ZOO 15:35: nearest slot 30 min off
@@ -146,7 +141,7 @@ LOST trips (had a slot, now none within 10 min or cut short): 83
    České Budějovice, autobusové nádraží
    Český Krumlov, autobusové nádraží
 
-6. BUSES 78 → 72; Simutrans lines 52 → 54, unchanged 13
+6. BUSES 78 → 72; Simutrans lines 52 → 54, unchanged 14
    gone: 300 Čertovina (1), 361 + 363 (2), 361 Machovská Lhota (1), 376 Křinice (1), 376 Heřmánkovice (1), 332 + 308 (1), 332 Dobřany (1), 312 poliklinika (1), 000219 (2), 000303 (2), 000457 (2)
    new: 351 Horní Dřevíč (1), 352 ATAS (1), 306 peak (1), 361 (1), 361 Velké Petrovice (1), 363 (1), 376 (1), 364 Broumov (1), 320 Červený Kostelec (1), 421 Světlá (1), 332 (1), 334 AMMANN (1), 312 Zaloňov (1)
-   changed: 305 (3 → 4), 305 České Meziříčí (2 → 3), 351 Stárkov (1 → 1), 351 Jívka (1 → 1), 352 (1 → 1), 303 (2 → 1), 302 (1 → 1), 411 (3 → 2), 382 (1 → 1), 371 + 408 (3 → 3), 371 Teplice (1 → 1), 372 (1 → 1), 372 Otovice (1 → 1), 374 (1 → 1), 364 + 366 (2 → 1), 421 (2 → 1), 330 (2 → 2), 330 Zvole (1 → 1), 333 Říkov (1 → 1), 334 (1 → 1), 336 (1 → 1), 337 (3 → 1), 312 (1 → 1), 314 HARTMANN (1 → 1), 316 (1 → 1), 341 (1 → 1), MHD Náchod 381 (1 → 1), MHD Náchod 383 (1 → 1)
+   changed: 305 (3 → 4), 305 České Meziříčí (2 → 3), 351 Stárkov (1 → 1), 351 Jívka (1 → 1), 352 (1 → 1), 303 (2 → 1), 302 (1 → 1), 411 (3 → 2), 382 (1 → 1), 371 + 408 (3 → 3), 371 Teplice (1 → 1), 372 (1 → 1), 372 Otovice (1 → 1), 374 (1 → 1), 364 + 366 (2 → 1), 421 (2 → 1), 330 (2 → 2), 330 Zvole (1 → 1), 333 Říkov (1 → 1), 334 (1 → 1), 336 (1 → 1), 337 (3 → 1), 312 (1 → 1), 314 HARTMANN (1 → 1), 316 (1 → 1), 341 (1 → 1), MHD Náchod 381 (1 → 1)

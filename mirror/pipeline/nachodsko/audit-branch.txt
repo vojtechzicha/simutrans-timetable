@@ -1,4 +1,4 @@
-======== nachodsko 42 legs read at a midpoint
+======== nachodsko 44 legs read at a midpoint
 [ok] 305: železniční stanice -> Černý Most (core_to Hradec Králové, Terminál HD)
       afternoon trips {'term': 1, 'path': 1}; window slots [('16:05', 'path', 'Hradec Králové, Terminál HD')]
 [ok] 305: Černý Most -> železniční stanice (core_to Náchod, autobusová stanice)
@@ -8,6 +8,8 @@
 [beyond] 305 České Meziříčí: železniční stanice -> Terminál HD (core_to Náchod, autobusová stanice)
       afternoon trips {'beyond': 1, 'term': 1}; window slots [('17:05', 'empty', '')]
       ends off the path: {'beyond: Praha, Černý Most': 1}
+[ok] 351 Stárkov: železniční stanice -> náměstí (core_to Náchod, autobusová stanice)
+      afternoon trips {'path': 1}; window slots []
 [ok] 340: železniční stanice -> železniční stanice (core_to Hronov, autobusová stanice)
       afternoon trips {'term': 6, 'path': 2}; window slots [('14:45', 'term', 'Hronov, železniční stanice'), ('15:15', 'term', 'Hronov, železniční stanice'), ('15:45', 'path', 'Hronov, autobusová stanice'), ('16:15', 'term', 'Hronov, železniční stanice')]
 [ok] 340: železniční stanice -> železniční stanice (knot Hronov, autobusová stanice)
@@ -41,6 +43,8 @@
       afternoon trips {'term': 3}; window slots [('15:37', 'term', 'Česká Skalice, náměstí')]
 [ok] 421: most F. L. Riegra -> železniční stanice (core_to Česká Skalice, náměstí)
       afternoon trips {'term': 1}; window slots [('16:35', 'term', 'Česká Skalice, železniční stanice')]
+[ok] 421: most F. L. Riegra -> železniční stanice (core_to Česká Skalice, náměstí)
+      afternoon trips {}; window slots []
 [ok] 421 Světlá: most F. L. Riegra -> železniční stanice (core_to Česká Skalice, náměstí)
       afternoon trips {'term': 3}; window slots [('15:35', 'term', 'Česká Skalice, železniční stanice')]
 [ok] 308: autobusová stanice -> železniční stanice (core_to Česká Čermná)

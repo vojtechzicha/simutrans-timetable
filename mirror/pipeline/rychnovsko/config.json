@@ -693,7 +693,7 @@
      "why": "Every 120, 2 buses: Dobruška :35 in even hours by Opočno, railway station to Česká Skalice, 47 minutes; Česká Skalice :37 in even hours back, 48 minutes."
     },
     {
-     "name": "263 Pohoří",
+     "name": "263 Pohoří + 338",
      "every": 480,
      "legs": [
       {
@@ -747,11 +747,79 @@
        "via": [
         "Pohoří, kovárna"
        ]
+      },
+      {
+       "fr": "Nové Město nad Metují, Na Rychtě",
+       "to": "Hradec Králové, Terminál HD",
+       "stops": [
+        "Nové Město nad Metují, Na Rychtě",
+        "Nové Město nad Metují, železniční stanice",
+        "Nové Město nad Metují, Krčín, Na Strážnici",
+        "Nové Město nad Metují, Krčín, Luštinec",
+        "Nahořany",
+        "Nahořany, odbočka Dolsko",
+        "Nahořany, Městec",
+        "Slavětín nad Metují",
+        "Rohenice, hasičská zbrojnice",
+        "Rohenice, bytovky",
+        "České Meziříčí, u Bukačových",
+        "České Meziříčí, Na Rychtě",
+        "České Meziříčí, autobusová stanice",
+        "České Meziříčí, pošta",
+        "České Meziříčí, Záhumenská",
+        "České Meziříčí, Tošov",
+        "České Meziříčí, Skršice, točna",
+        "Králova Lhota, prodejna",
+        "Králova Lhota, u Javůrků",
+        "Libřice, kostel",
+        "Černilov, Beta",
+        "Černilov, kino",
+        "Černilov, škola",
+        "Černilov, u Ciprů",
+        "Divec, obecní úřad",
+        "Divec, odbočka",
+        "Hradec Králové, Slatina",
+        "Hradec Králové, Slatina, zastávka",
+        "Hradec Králové, Sněžka",
+        "Hradec Králové, Stoletá",
+        "Hradec Králové, Pospíšilova",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Terminál HD"
+       ],
+       "rt": 73,
+       "lay": 2,
+       "at": [
+        "12:37"
+       ],
+       "lines": [
+        "338"
+       ]
+      },
+      {
+       "fr": "Hradec Králové, Terminál HD",
+       "to": "Dobruška, autobusová stanice",
+       "stops": [
+        "Hradec Králové, Terminál HD",
+        "Dobruška, autobusová stanice"
+       ],
+       "rt": 45,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "empty": true
       }
      ],
-     "why": "Every 480, 1 bus: Dobruška 15:10 by Opočno and Pohoří to České Meziříčí, 22 minutes; České Meziříčí 15:34 by Pohoří and Pulice back, 21 minutes, on the road of the real morning bus. The 15:34 has no real bus."
+     "why": "Every 480 on the real minutes, 1 bus: Dobruška 15:10 by Opočno and Pohoří to České Meziříčí, 22 minutes; České Meziříčí 15:34 by Pohoří and Pulice back, 21 minutes, on the road of the real morning bus; Nové Město, Na Rychtě 12:37 as 338 by Městec, Skršice and Černilov to Hradec Králové, 73 minutes; then empty to Dobruška, 45 minutes. The 15:34 has no real bus; the bus runs empty from Dobruška to Nové Město."
     }
    ]
+  },
+  "338": {
+   "core": [
+    "Nahořany, Městec",
+    "České Meziříčí, Skršice, točna",
+    "Hradec Králové, Terminál HD"
+   ],
+   "note": "Two trips a day, both one way. The 12:37 from Nové Město to Hradec Králové is on card 263, line 263 Pohoří + 338; the 4:55 from České Meziříčí to Nové Město is left off.",
+   "sim": []
   },
   "262": {
    "core": [
@@ -2301,7 +2369,7 @@
     "Skuhrov nad Bělou, nákupní středisko",
     "Osečnice, Lomy"
    ],
-   "note": "Osečnice – Skuhrov – Kvasiny – Solnice – Rychnov and on as 225 by Kostelec to Častolovice, every two hours; passengers stay on at Rychnov, centre, where the number changes, as on the real 16:05 from Osečnice. The round Solnice 14:32 – Osečnice – 14:57 back is on card 261, line 204 + 261.",
+   "note": "Osečnice – Skuhrov – Kvasiny – Solnice – Rychnov and on as 225 by Kostelec to Častolovice, every two hours; passengers stay on at Rychnov, centre, where the number changes, as on the real 16:05 from Osečnice. The round Solnice 14:32 – Osečnice – 14:57 back is a line of its own with the 14:04 of 260 from Skuhrov by Brocná to Solnice.",
    "sim": [
     {
      "name": "204 + 225",
@@ -2433,6 +2501,86 @@
       }
      ],
      "why": "Every 120, 2 buses: Osečnice, Lomy :05 in even hours as 204 to Rychnov, centre, 34 minutes, on at :43 as 225 to Častolovice, 30 minutes; Častolovice :48 in odd hours as 225 to Rychnov, railway station, 28 minutes; Rychnov, railway station :07 in odd hours as 204 to Osečnice, Lomy, 38 minutes. The stop at Rychnov, centre is on the way, so it is typed on the real minute (no − 1)."
+    },
+    {
+     "name": "204 + 260",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Solnice, náměstí",
+       "to": "Solnice, náměstí",
+       "stops": [
+        "Solnice, náměstí",
+        "Kvasiny, konzum",
+        "Kvasiny, hasičská zbrojnice",
+        "Kvasiny, ÚSP",
+        "Kvasiny, U Soudku",
+        "Skuhrov nad Bělou, továrna",
+        "Skuhrov nad Bělou, nákupní středisko",
+        "Skuhrov nad Bělou, Hraštice",
+        "Skuhrov nad Bělou, Svinná",
+        "Skuhrov nad Bělou, Brocná",
+        "Solnice, náměstí"
+       ],
+       "rt": 31,
+       "lay": 2,
+       "knot": "Skuhrov nad Bělou, nákupní středisko",
+       "knot_rt": 13,
+       "knot_at": [
+        "14:04"
+       ],
+       "lines": [
+        "260"
+       ]
+      },
+      {
+       "fr": "Solnice, náměstí",
+       "to": "Osečnice, Lomy",
+       "stops": [
+        "Solnice, náměstí",
+        "Kvasiny, konzum",
+        "Kvasiny, hasičská zbrojnice",
+        "Kvasiny, ÚSP",
+        "Kvasiny, U Soudku",
+        "Skuhrov nad Bělou, továrna",
+        "Skuhrov nad Bělou, nákupní středisko",
+        "Skuhrov nad Bělou, Rybníčky, dřevovýroba",
+        "Skuhrov nad Bělou, Rybníčky, rybník",
+        "Osečnice, Proloh",
+        "Osečnice",
+        "Osečnice, Lomy"
+       ],
+       "rt": 25,
+       "lay": 2,
+       "at": [
+        "14:32"
+       ]
+      },
+      {
+       "fr": "Osečnice, Lomy",
+       "to": "Solnice, náměstí",
+       "stops": [
+        "Osečnice, Lomy",
+        "Osečnice",
+        "Osečnice, Proloh",
+        "Skuhrov nad Bělou, Rybníčky, rybník",
+        "Skuhrov nad Bělou, Rybníčky, dřevovýroba",
+        "Skuhrov nad Bělou, nákupní středisko",
+        "Skuhrov nad Bělou, továrna",
+        "Kvasiny, U Soudku",
+        "Kvasiny, ÚSP",
+        "Kvasiny, hasičská zbrojnice",
+        "Kvasiny, konzum",
+        "Solnice, náměstí"
+       ],
+       "rt": 23,
+       "lay": 0,
+       "at": [
+        "14:57"
+       ]
+      }
+     ],
+     "why": "Every 480 on the real minutes, 1 bus: Solnice 13:51 as 260 by Skuhrov (14:04) and Brocná back to Solnice, 31 minutes; Solnice 14:32 as 204 to Osečnice, Lomy, 25 minutes, and at once back (14:57), 23 minutes. Really the 14:04 starts at Skuhrov."
     }
    ]
   },
@@ -2443,7 +2591,7 @@
     "Zdobnice, Souvlastní",
     "Zdobnice, hotel"
    ],
-   "note": "Rychnov – Liberk – Nebeská Rybná – Zdobnice on the real minutes: three rounds out by Jahodov and back by Javornice, Jaroslav, and the 17:15 out by Jaroslav. One bus comes from Rokytnice as 201 and runs on at Nebeská Rybná as 205 by Kunčina Ves, Kovárna; passengers stay on.",
+   "note": "Rychnov – Liberk – Nebeská Rybná – Zdobnice on the real minutes: three rounds out by Jahodov and back by Javornice, Jaroslav, and the 17:15 out by Jaroslav. One bus comes from Rokytnice as 201 and runs on at Nebeská Rybná as 205 by Kunčina Ves, Kovárna; passengers stay on. The real 11:55 also turns off to Kunčina Ves, Kovárna and to Liberk, Hláska (12:31); here 206 stops at Hláska.",
    "sim": [
     {
      "name": "205",
@@ -2631,7 +2779,7 @@
     "Liberk, obecní úřad",
     "Zdobnice, Kačerov, odbočka Prorubky"
    ],
-   "note": "A loop from Rychnov every two hours: out by Javornice and Liberk, obecní úřad to Kačerov, back at once by Kunčina Ves, Rampuše and Liberk, Hláska. The real 19:16 goes out through Jaroslav and ends at Kunčina Ves; here the 19:08 runs instead and stops at the turn-off to Jaroslav (19:22).",
+   "note": "A loop from Rychnov every two hours: out by Javornice and Liberk, obecní úřad to Kačerov, back at once by Kunčina Ves, Rampuše and Liberk, Hláska. The 19:16 through Jaroslav to Kunčina Ves and the 20:27 back are on card 220.",
    "sim": [
     {
      "name": "206",
@@ -2688,11 +2836,102 @@
     "Libel, obecní úřad",
     "Častolovice, železniční stanice"
    ],
-   "note": "One bus from Rychnov by Černíkovice and Lično: in turn a loop to Libel and straight back, and a run on to Častolovice and back the same way. Really the loops leave at 14:10 and 19:05 and the runs to Častolovice at 15:02 and 17:07; one trip from Lično and one to Rychnov also serve Kostelec.",
+   "note": "Rychnov – Černíkovice – Lično – Libel on the real minutes: one bus on to Častolovice and Kostelec, one on the loop to Libel and straight back. All buses from Kostelec go by Velká and Malá Lipovka, as the real 14:12. Really the 13:24 starts at Lično, and only it and the 14:12 back run to and from Kostelec; the other buses turn at Častolovice.",
    "sim": [
     {
      "name": "207",
-     "every": 160,
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Rychnov nad Kněžnou, železniční stanice",
+       "to": "Kostelec nad Orlicí, náměstí",
+       "stops": [
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, Lipovka, Malá Lipovka",
+        "Rychnov nad Kněžnou, Lipovka, Velká Lipovka",
+        "Rychnov nad Kněžnou, Lipovka, MATRIX",
+        "Rychnov nad Kněžnou, Litohrady",
+        "Černíkovice, Domašín",
+        "Černíkovice, zámek",
+        "Černíkovice, ZD",
+        "Černíkovice, pomník",
+        "Lično, Podstránský mlýn",
+        "Lično, odbočka Černíkovice",
+        "Lično, náves",
+        "Lično, odbočka Černíkovice",
+        "Lično, pekárna",
+        "Třebešov, odbočka Libel",
+        "Libel, dolní",
+        "Libel, obecní úřad",
+        "Libel, hlavní silnice",
+        "Častolovice, park",
+        "Častolovice, náměstí",
+        "Častolovice, železniční stanice",
+        "Častolovice, náměstí",
+        "Častolovice, železniční zastávka",
+        "Kostelec nad Orlicí, zemědělská škola",
+        "Kostelec nad Orlicí, náměstí"
+       ],
+       "rt": 46,
+       "lay": 2,
+       "at": [
+        "13:02",
+        "15:07",
+        "17:10"
+       ],
+       "core_to": "Častolovice, železniční stanice"
+      },
+      {
+       "fr": "Kostelec nad Orlicí, náměstí",
+       "to": "Rychnov nad Kněžnou, železniční stanice",
+       "stops": [
+        "Kostelec nad Orlicí, náměstí",
+        "Kostelec nad Orlicí, zemědělská škola",
+        "Častolovice, železniční zastávka",
+        "Častolovice, náměstí",
+        "Častolovice, železniční stanice",
+        "Častolovice, náměstí",
+        "Častolovice, park",
+        "Libel, hlavní silnice",
+        "Libel, obecní úřad",
+        "Libel, dolní",
+        "Třebešov, odbočka Libel",
+        "Lično, pekárna",
+        "Lično, odbočka Černíkovice",
+        "Lično, náves",
+        "Lično, odbočka Černíkovice",
+        "Lično, Podstránský mlýn",
+        "Černíkovice, pomník",
+        "Černíkovice, ZD",
+        "Černíkovice, zámek",
+        "Černíkovice, Domašín, kaplička",
+        "Rychnov nad Kněžnou, Litohrady",
+        "Rychnov nad Kněžnou, Lipovka, MATRIX",
+        "Rychnov nad Kněžnou, Lipovka, Velká Lipovka",
+        "Rychnov nad Kněžnou, Lipovka, Malá Lipovka",
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, železniční stanice"
+       ],
+       "rt": 53,
+       "lay": 2,
+       "knot": "Častolovice, železniční stanice",
+       "knot_rt": 10,
+       "knot_at": [
+        "14:22",
+        "16:25",
+        "18:10"
+       ],
+       "core_to": "Lično, náves"
+      }
+     ],
+     "why": "Every 480 on the real minutes, 1 bus: Rychnov, railway station 13:02 (Lično 13:24), 15:07 and 17:10 to Kostelec, 46 minutes; Kostelec 14:12, 16:15 (Častolovice 16:25) and 18:00 back, 53 minutes. The 18:00 has no real bus; the real 15:02 and 17:07 leave 5 and 3 minutes earlier."
+    },
+    {
+     "name": "207 Libel + 665283",
+     "every": 480,
      "legs": [
       {
        "fr": "Rychnov nad Kněžnou, železniční stanice",
@@ -2733,14 +2972,13 @@
       },
       {
        "fr": "Rychnov nad Kněžnou, železniční stanice",
-       "to": "Častolovice, železniční stanice",
+       "to": "Rychnov nad Kněžnou, střed",
        "stops": [
         "Rychnov nad Kněžnou, železniční stanice",
         "Rychnov nad Kněžnou, střed",
         "Rychnov nad Kněžnou, nemocnice",
-        "Rychnov nad Kněžnou, Lipovka, Malá Lipovka",
         "Rychnov nad Kněžnou, Lipovka, Velká Lipovka",
-        "Rychnov nad Kněžnou, Lipovka, MATRIX",
+        "Rychnov nad Kněžnou, Lipovka, bytovky",
         "Rychnov nad Kněžnou, Litohrady",
         "Černíkovice, Domašín",
         "Černíkovice, zámek",
@@ -2752,55 +2990,64 @@
         "Lično, odbočka Černíkovice",
         "Lično, pekárna",
         "Třebešov, odbočka Libel",
+        "Třebešov, prodejna",
+        "Třebešov, odbočka Libel",
         "Libel, dolní",
         "Libel, obecní úřad",
-        "Libel, hlavní silnice",
-        "Častolovice, park",
-        "Častolovice, náměstí",
-        "Častolovice, železniční stanice"
+        "Rychnov nad Kněžnou, Lokot",
+        "Rychnov nad Kněžnou, střed"
        ],
-       "rt": 39,
+       "rt": 52,
        "lay": 2,
        "at": [
-        "15:07"
+        "19:05"
+       ],
+       "core_to": "Libel, obecní úřad",
+       "notvia": [
+        "Častolovice, železniční stanice"
        ]
       },
       {
-       "fr": "Častolovice, železniční stanice",
-       "to": "Rychnov nad Kněžnou, železniční stanice",
+       "fr": "Rychnov nad Kněžnou, nemocnice",
+       "to": "Rychnov nad Kněžnou, Litohrady",
        "stops": [
-        "Častolovice, železniční stanice",
-        "Častolovice, náměstí",
-        "Častolovice, park",
-        "Libel, hlavní silnice",
-        "Libel, obecní úřad",
-        "Libel, dolní",
-        "Třebešov, odbočka Libel",
-        "Lično, pekárna",
-        "Lično, odbočka Černíkovice",
-        "Lično, náves",
-        "Lično, odbočka Černíkovice",
-        "Lično, Podstránský mlýn",
-        "Černíkovice, pomník",
-        "Černíkovice, ZD",
-        "Černíkovice, zámek",
-        "Černíkovice, Domašín, kaplička",
-        "Rychnov nad Kněžnou, Litohrady",
-        "Rychnov nad Kněžnou, Lipovka, MATRIX",
-        "Rychnov nad Kněžnou, Lipovka, Velká Lipovka",
-        "Rychnov nad Kněžnou, Lipovka, Malá Lipovka",
         "Rychnov nad Kněžnou, nemocnice",
-        "Rychnov nad Kněžnou, střed",
-        "Rychnov nad Kněžnou, železniční stanice"
+        "Rychnov nad Kněžnou, Lipovka, Malá Lipovka",
+        "Rychnov nad Kněžnou, Lipovka, Velká Lipovka",
+        "Rychnov nad Kněžnou, Lipovka, bytovky",
+        "Rychnov nad Kněžnou, Litohrady"
        ],
-       "rt": 43,
+       "rt": 12,
        "lay": 2,
+       "knot": "Rychnov nad Kněžnou, Lipovka, bytovky",
+       "knot_rt": 9,
+       "knot_at": [
+        "13:04"
+       ],
+       "lines": [
+        "665283"
+       ]
+      },
+      {
+       "fr": "Rychnov nad Kněžnou, Litohrady",
+       "to": "Rychnov nad Kněžnou, nemocnice",
+       "stops": [
+        "Rychnov nad Kněžnou, Litohrady",
+        "Rychnov nad Kněžnou, Lipovka, Velká Lipovka",
+        "Rychnov nad Kněžnou, Lipovka, MATRIX",
+        "Rychnov nad Kněžnou, nemocnice"
+       ],
+       "rt": 8,
+       "lay": 1,
        "at": [
-        "16:05"
+        "13:08"
+       ],
+       "lines": [
+        "665283"
        ]
       }
      ],
-     "why": "Every 160, 1 bus: Rychnov, railway station 14:10 and 16:50 round by Černíkovice, Lično and Libel to Rychnov, centre, 52 minutes; Rychnov, railway station 15:07 and 17:47 to Častolovice, 39 minutes; Častolovice 13:25 and 16:05 back, 43 minutes."
+     "why": "Every 480 on the real minutes, 1 bus: Rychnov, railway station 14:10 and 19:05 round by Černíkovice, Lično and Libel to Rychnov, centre, 52 minutes each; Rychnov, hospital 12:55 as 665283 to Litohrady, 12 minutes; Litohrady 13:08 back to the hospital, 8 minutes. Really the 12:55 comes from the loop 12:24 of 665283."
     }
    ]
   },
@@ -2811,7 +3058,7 @@
     "Doudleby nad Orlicí, u váhy",
     "Kostelec nad Orlicí, náměstí"
    ],
-   "note": "Rychnov – Vamberk – Doudleby – Kostelec, every two hours; line 200 (Pardubicko) runs on the same road in the hours between.",
+   "note": "Rychnov – Vamberk – Doudleby – Kostelec, every two hours; line 200 (Pardubicko) runs on the same road in the hours between. The 14:02 from Kostelec is on card 220.",
    "sim": [
     {
      "name": "208",
@@ -2872,10 +3119,10 @@
     "Lukavice, škola",
     "Kvasiny, zámek"
    ],
-   "note": "Shift bus Rychnov – Lukavice – Kvasiny, zámek. The trips that turn at Lukavice, horní (16:27, back 16:50) are slots of the town line 665282.",
+   "note": "Shift bus Rychnov – Lukavice – Kvasiny, zámek; the bus then runs the round Solnice 15:36 – Opočno – Rychnov of 261. The trips that turn at Lukavice, horní (16:27, back 16:50) are slots of the town line 665282.",
    "sim": [
     {
-     "name": "219",
+     "name": "219 + 261",
      "every": 480,
      "legs": [
       {
@@ -2925,9 +3172,72 @@
        "at": [
         "14:21"
        ]
+      },
+      {
+       "fr": "Rychnov nad Kněžnou, železniční stanice",
+       "to": "Opočno, náměstí",
+       "stops": [
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, Lipovka, hlavní silnice",
+        "Solnice, u hřbitova",
+        "Solnice, náměstí",
+        "Byzhradec",
+        "Trnov, Houdkovice, odbočka Slavěnka",
+        "Trnov, Houdkovice",
+        "Trnov, náves",
+        "Semechnice, škola",
+        "Semechnice, kaple",
+        "Opočno, koupaliště",
+        "Opočno, hřbitov",
+        "Opočno, náměstí"
+       ],
+       "rt": 33,
+       "lay": 2,
+       "knot": "Solnice, náměstí",
+       "knot_rt": 11,
+       "knot_at": [
+        "15:36"
+       ],
+       "lines": [
+        "261"
+       ]
+      },
+      {
+       "fr": "Opočno, náměstí",
+       "to": "Rychnov nad Kněžnou, železniční stanice",
+       "stops": [
+        "Opočno, náměstí",
+        "Opočno, hřbitov",
+        "Opočno, koupaliště",
+        "Semechnice, kaple",
+        "Semechnice, Kruhovka, drůbežárna",
+        "Trnov, Malá Záhornice",
+        "Trnov, Záhornice",
+        "Trnov, Zádolí",
+        "Trnov, náves",
+        "Trnov, Houdkovice",
+        "Trnov, Houdkovice, odbočka Slavěnka",
+        "Byzhradec",
+        "Solnice, náměstí",
+        "Solnice, u hřbitova",
+        "Rychnov nad Kněžnou, Lipovka, hlavní silnice",
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, železniční stanice"
+       ],
+       "rt": 39,
+       "lay": 2,
+       "at": [
+        "16:01"
+       ],
+       "lines": [
+        "261"
+       ]
       }
      ],
-     "why": "Every 480 on the real minutes, 1 bus: Rychnov 13:00 to Kvasiny, zámek, 30 minutes; Kvasiny 14:21 back, 26 minutes."
+     "why": "Every 480 on the real minutes, 1 bus: Rychnov 13:00 to Kvasiny, zámek, 30 minutes; Kvasiny 14:21 back, 26 minutes; Rychnov, railway station 15:25 as 261 by Solnice (15:36) to Opočno, 33 minutes; Opočno 16:01 by Záhornice and Zádolí to Rychnov, railway station, 39 minutes. Really the 15:36 starts at Solnice. Everyone gets off at Rychnov; apart the two rounds need 2 buses."
     }
    ]
   },
@@ -2938,10 +3248,10 @@
     "Častolovice, železniční stanice",
     "Kostelec nad Orlicí, náměstí"
    ],
-   "note": "Rychnov – Synkov – Častolovice – Kostelec, two trips to Kostelec (13:27 and 14:25) and back at 15:00, on the real minutes. The 13:27 goes by Častolovice, škola and Hřibiny-Ledská, Paseky, on the road of the morning bus: it also stands for the school round Častolovice 13:30 – Paseky – 13:44. Its bus then runs the 17:42 of 222 to Lhoty u Potštejna.",
+   "note": "Rychnov – Synkov – Častolovice – Kostelec, two trips to Kostelec (13:27 and 14:25) and back at 15:00, on the real minutes. The 13:27 goes by Častolovice, škola and Hřibiny-Ledská, Paseky, on the road of the morning bus: it also stands for the school round Častolovice 13:30 – Paseky – 13:44. The two buses also run trips of 222, 208 and 206; everyone gets off where the number changes.",
    "sim": [
     {
-     "name": "220",
+     "name": "220 + 222",
      "every": 480,
      "legs": [
       {
@@ -2997,39 +3307,18 @@
         "15:00"
        ],
        "core_to": "Rychnov nad Kněžnou, železniční stanice"
-      }
-     ],
-     "why": "Every 480 on the real minutes, 1 bus: Rychnov, hospital 14:25 by Častolovice, railway station to Kostelec, 34 minutes; Kostelec 15:00 back, 38 minutes. Really the 15:00 ends at the railway station."
-    },
-    {
-     "name": "220 Paseky + 222",
-     "every": 480,
-     "legs": [
+      },
       {
        "fr": "Rychnov nad Kněžnou, nemocnice",
        "to": "Kostelec nad Orlicí, náměstí",
        "stops": [
         "Rychnov nad Kněžnou, nemocnice",
-        "Rychnov nad Kněžnou, střed",
-        "Rychnov nad Kněžnou, železniční stanice",
-        "Rychnov nad Kněžnou, Zbuzany",
-        "Synkov-Slemeno, Slemeno, mlýn",
-        "Synkov-Slemeno, Slemeno, kaple",
-        "Synkov-Slemeno, Synkov, kovárna",
-        "Synkov-Slemeno, Synkov, kříž",
-        "Častolovice, park",
-        "Častolovice, škola",
-        "Hřibiny-Ledská, Paseky",
-        "Častolovice, škola",
-        "Častolovice, železniční zastávka",
-        "Kostelec nad Orlicí, zemědělská škola",
         "Kostelec nad Orlicí, náměstí"
        ],
-       "rt": 34,
-       "lay": 2,
-       "at": [
-        "13:27"
-       ]
+       "rt": 26,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "empty": true
       },
       {
        "fr": "Kostelec nad Orlicí, náměstí",
@@ -3088,31 +3377,138 @@
        "to": "Rychnov nad Kněžnou, nemocnice",
        "stops": [
         "Kostelec nad Orlicí, náměstí",
-        "Kostelec nad Orlicí, zemědělská škola",
-        "Častolovice, železniční zastávka",
-        "Častolovice, náměstí",
-        "Častolovice, železniční stanice",
-        "Častolovice, náměstí",
-        "Častolovice, park",
-        "Libel, obecní úřad",
-        "Synkov-Slemeno, Synkov, kříž",
-        "Synkov-Slemeno, Synkov, kovárna",
-        "Synkov-Slemeno, Slemeno, kaple",
-        "Synkov-Slemeno, Slemeno, mlýn",
+        "Rychnov nad Kněžnou, nemocnice"
+       ],
+       "rt": 26,
+       "note": "empty, no stops on the way",
+       "untimed": true,
+       "empty": true
+      }
+     ],
+     "why": "Every 480 on the real minutes, 1 bus: Rychnov, hospital 14:25 by Častolovice, railway station to Kostelec, 34 minutes; Kostelec 15:00 back, 38 minutes; then empty to Kostelec, 26 minutes; Kostelec 17:42 as 222 to Lhoty u Potštejna, 22 minutes; Lhoty 18:06 back to Kostelec, 19 minutes; then empty to Rychnov, 26 minutes. The 18:06 has no real bus, and really the 15:00 ends at the railway station."
+    },
+    {
+     "name": "220 Paseky + 208 + 206",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Rychnov nad Kněžnou, nemocnice",
+       "to": "Kostelec nad Orlicí, náměstí",
+       "stops": [
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, železniční stanice",
         "Rychnov nad Kněžnou, Zbuzany",
+        "Synkov-Slemeno, Slemeno, mlýn",
+        "Synkov-Slemeno, Slemeno, kaple",
+        "Synkov-Slemeno, Synkov, kovárna",
+        "Synkov-Slemeno, Synkov, kříž",
+        "Častolovice, park",
+        "Častolovice, škola",
+        "Hřibiny-Ledská, Paseky",
+        "Častolovice, škola",
+        "Častolovice, železniční zastávka",
+        "Kostelec nad Orlicí, zemědělská škola",
+        "Kostelec nad Orlicí, náměstí"
+       ],
+       "rt": 34,
+       "lay": 2,
+       "at": [
+        "13:26"
+       ]
+      },
+      {
+       "fr": "Kostelec nad Orlicí, náměstí",
+       "to": "Rychnov nad Kněžnou, nemocnice",
+       "stops": [
+        "Kostelec nad Orlicí, náměstí",
+        "Kostelec nad Orlicí, Povidlov",
+        "Doudleby nad Orlicí, u hřbitova",
+        "Doudleby nad Orlicí, u váhy",
+        "Vamberk, náměstí",
+        "Vamberk, most",
+        "Lupenice, horní",
+        "Rychnov nad Kněžnou, Pod Budínem",
         "Rychnov nad Kněžnou, železniční stanice",
         "Rychnov nad Kněžnou, střed",
         "Rychnov nad Kněžnou, nemocnice"
        ],
-       "rt": 38,
+       "rt": 25,
        "lay": 2,
        "at": [
-        "19:12"
+        "14:02"
        ],
-       "core_to": "Rychnov nad Kněžnou, železniční stanice"
+       "lines": [
+        "208"
+       ]
+      },
+      {
+       "fr": "Rychnov nad Kněžnou, nemocnice",
+       "to": "Zdobnice, Kunčina Ves, bytovky",
+       "stops": [
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, Dobrovského",
+        "Rychnov nad Kněžnou, váha",
+        "Rychnov nad Kněžnou, Městská Habrová",
+        "Javornice, Jaroslav",
+        "Liberk, K baště",
+        "Liberk, obecní úřad",
+        "Liberk, Prorubky",
+        "Liberk, obecní úřad",
+        "Liberk, Bělá",
+        "Liberk, rozcestí Hláska",
+        "Liberk, Hláska",
+        "Liberk, Rampuše",
+        "Zdobnice, Kunčina Ves, garáž",
+        "Zdobnice, Kunčina Ves, bytovky"
+       ],
+       "rt": 44,
+       "lay": 2,
+       "knot": "Rychnov nad Kněžnou, železniční stanice",
+       "knot_rt": 6,
+       "knot_at": [
+        "19:16"
+       ],
+       "lines": [
+        "206"
+       ]
+      },
+      {
+       "fr": "Zdobnice, Kunčina Ves, bytovky",
+       "to": "Rychnov nad Kněžnou, nemocnice",
+       "stops": [
+        "Zdobnice, Kunčina Ves, bytovky",
+        "Zdobnice, Kunčina Ves, garáž",
+        "Liberk, Rampuše",
+        "Liberk, Hláska",
+        "Liberk, rozcestí Hláska",
+        "Liberk, K baště",
+        "Javornice, Jaroslav, odbočka",
+        "Javornice, socha svatého Jana",
+        "Javornice, škola",
+        "Javornice, Blatiny",
+        "Rychnov nad Kněžnou, odbočka Studánka",
+        "Rychnov nad Kněžnou, odbočka Končiny",
+        "Rychnov nad Kněžnou, sídliště Draha",
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, nemocnice"
+       ],
+       "rt": 33,
+       "lay": 2,
+       "at": [
+        "20:27"
+       ],
+       "core_to": "Rychnov nad Kněžnou, železniční stanice",
+       "lines": [
+        "206"
+       ]
       }
      ],
-     "why": "Every 480 on the real minutes, 1 bus: Rychnov, hospital 13:27 by Synkov and Paseky to Kostelec, 34 minutes; Kostelec 17:42 as 222 to Lhoty u Potštejna, 22 minutes; Lhoty 18:06 back to Kostelec, 19 minutes; Kostelec 19:12 to Rychnov, 38 minutes. The 18:06 and the 19:12 have no real bus. Everyone gets off at Kostelec; apart the two trips need 2 buses."
+     "why": "Every 480 on the real minutes, 1 bus: Rychnov, hospital 13:26 (really 13:27) by Synkov and Paseky to Kostelec, 34 minutes; Kostelec 14:02 as 208 by Vamberk back to the hospital, 25 minutes; hospital 19:10 as 206 by the railway station (19:16) and Jaroslav to Kunčina Ves, 44 minutes; Kunčina Ves 20:27 back, 33 minutes. Really the last two start and end at the railway station."
     }
    ]
   },
@@ -3124,7 +3520,7 @@
     "Skuhrov nad Bělou, Klečkov",
     "Deštné v Orlických horách, Zákoutí hotel Orlice"
    ],
-   "note": "Častolovice – Kostelec – Tutleky – Rychnov – Skuhrov – Uhřínov – Deštné, every two hours. In the hours between, the buses Častolovice – Rychnov are on card 204, so Častolovice – Rychnov runs once an hour. The shift bus from Častolovice to Škoda Auto is a line of its own.",
+   "note": "Častolovice – Kostelec – Tutleky – Rychnov – Skuhrov – Uhřínov – Deštné, every two hours. In the hours between, the buses Častolovice – Rychnov are on card 204, so Častolovice – Rychnov runs once an hour. The shift bus from Častolovice to Škoda Auto is a line of its own, and so are the real buses Rychnov – Deštné between the two-hour ones.",
    "sim": [
     {
      "name": "225",
@@ -3303,6 +3699,87 @@
       }
      ],
      "why": "Every 480 on the real minutes, 1 bus: Častolovice 12:45 to Kvasiny, Škoda Auto, 45 minutes; Škoda Auto 14:25 back, 48 minutes."
+    },
+    {
+     "name": "225 Deštné",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Rychnov nad Kněžnou, železniční stanice",
+       "to": "Deštné v Orlických horách, Zákoutí hotel Orlice",
+       "stops": [
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, Lipovka, hlavní silnice",
+        "Solnice, u hřbitova",
+        "Solnice, náměstí",
+        "Kvasiny, konzum",
+        "Kvasiny, hasičská zbrojnice",
+        "Kvasiny, ÚSP",
+        "Kvasiny, U Soudku",
+        "Skuhrov nad Bělou, továrna",
+        "Skuhrov nad Bělou, nákupní středisko",
+        "Skuhrov nad Bělou, Růženina huť",
+        "Skuhrov nad Bělou, odbočka Malý Uhřínov",
+        "Skuhrov nad Bělou, Klečkov",
+        "Liberk, Uhřínov, hájovna",
+        "Liberk, Uhřínov, Antoniino údolí",
+        "Deštné v Orlických horách, Jedlová, chata Kristýna",
+        "Deštné v Orlických horách, Jedlová, chata Eva",
+        "Deštné v Orlických horách, Jedlová, Kozí chlívek",
+        "Deštné v Orlických horách, Národní dům",
+        "Deštné v Orlických horách, sjezdovka",
+        "Deštné v Orlických horách, Zákoutí hotel Orlice"
+       ],
+       "rt": 49,
+       "lay": 2,
+       "at": [
+        "14:18",
+        "18:50"
+       ],
+       "core_to": "Deštné v Orlických horách, Národní dům",
+       "notvia": [
+        "Liberk, Uhřínov, Statek"
+       ]
+      },
+      {
+       "fr": "Deštné v Orlických horách, Zákoutí hotel Orlice",
+       "to": "Rychnov nad Kněžnou, železniční stanice",
+       "stops": [
+        "Deštné v Orlických horách, Zákoutí hotel Orlice",
+        "Deštné v Orlických horách, sjezdovka",
+        "Deštné v Orlických horách, Národní dům",
+        "Deštné v Orlických horách, Jedlová, Kozí chlívek",
+        "Deštné v Orlických horách, Jedlová, chata Eva",
+        "Deštné v Orlických horách, Jedlová, chata Kristýna",
+        "Liberk, Uhřínov, Antoniino údolí",
+        "Liberk, Uhřínov, hájovna",
+        "Skuhrov nad Bělou, Klečkov",
+        "Skuhrov nad Bělou, odbočka Malý Uhřínov",
+        "Skuhrov nad Bělou, Růženina huť",
+        "Skuhrov nad Bělou, nákupní středisko",
+        "Skuhrov nad Bělou, továrna",
+        "Kvasiny, U Soudku",
+        "Kvasiny, ÚSP",
+        "Kvasiny, hasičská zbrojnice",
+        "Kvasiny, konzum",
+        "Solnice, náměstí",
+        "Solnice, u hřbitova",
+        "Rychnov nad Kněžnou, Lipovka, hlavní silnice",
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, železniční stanice"
+       ],
+       "rt": 46,
+       "lay": 2,
+       "at": [
+        "11:52",
+        "17:54"
+       ]
+      }
+     ],
+     "why": "Every 480 on the real minutes, 1 bus: Rychnov, railway station 14:18 and 18:50 to Deštné, 49 minutes; Deštné 11:52 and 17:54 back, 46 minutes. The 18:50 brings the bus for the 11:52."
     }
    ]
   },
@@ -3313,7 +3790,7 @@
     "Dobré, autobusová stanice",
     "Dobruška, autobusová stanice"
    ],
-   "note": "Rychnov – Solnice – Kvasiny – Skuhrov – Dobré – Dobruška every two hours, and one bus between Dobruška, Dobré and Rovné, in turn to Rovné and by the hamlets of Podbřezí to Dobré. The real 14:04 from Skuhrov by Brocná to Solnice (14:22) has no slot; Brocná has its buses to Solnice at 13:11 and 15:11.",
+   "note": "Rychnov – Solnice – Kvasiny – Skuhrov – Dobré – Dobruška every two hours, and one bus between Dobruška, Dobré and Rovné, in turn to Rovné and by the hamlets of Podbřezí to Dobré. The 14:04 from Skuhrov by Brocná to Solnice is on card 204.",
    "sim": [
     {
      "name": "260",
@@ -3531,7 +4008,7 @@
     "Trnov, náves",
     "Opočno, náměstí"
    ],
-   "note": "Rychnov – Kvasiny, Škoda Auto – Solnice – Byzhradec – Voděrady – Opočno, every two hours. Every bus goes past Škoda Auto, and out also by Voděrady, as the shift buses do (Škoda Auto 13:29 and 14:21); the other real trips go straight. The two shift links that meet at Trnov at 13:53 are lines of their own, and so is the round Solnice – Opočno – Rychnov at 15:36, back by Zádolí and Záhornice, whose bus first runs the 14:32 of 204. The last real bus from Opočno, the 19:06, ends at Voděrady; here the 19:01 goes straight on to Rychnov.",
+   "note": "Rychnov – Kvasiny, Škoda Auto – Solnice – Byzhradec – Voděrady – Opočno, every two hours. Every bus goes past Škoda Auto, and out also by Voděrady, as the shift buses do (Škoda Auto 13:29 and 14:21); the other real trips go straight. The two shift links that meet at Trnov at 13:53 are lines of their own, and one of them also takes the last round, 18:25 from Rychnov and 19:06 from Opočno. The round Solnice 15:36 – Opočno – 16:01 – Rychnov by Zádolí and Záhornice is on card 219.",
    "sim": [
     {
      "name": "261",
@@ -3621,7 +4098,7 @@
       },
       {
        "fr": "Voděrady, náves",
-       "to": "Kvasiny, Škoda Auto",
+       "to": "Rychnov nad Kněžnou, železniční stanice",
        "stops": [
         "Voděrady, náves",
         "Trnov, Houdkovice",
@@ -3629,77 +4106,28 @@
         "Byzhradec",
         "Solnice, náměstí",
         "Solnice, u hřbitova",
-        "Kvasiny, Škoda Auto"
+        "Kvasiny, Škoda Auto",
+        "Rychnov nad Kněžnou, Lipovka, hlavní silnice",
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, železniční stanice"
        ],
-       "rt": 20,
+       "rt": 32,
        "lay": 2,
        "at": [
         "13:55"
-       ]
-      }
-     ],
-     "why": "Every 480 on the real minutes, 1 bus: Kvasiny, Škoda Auto 13:34 by Solnice and Trnov to Voděrady, 19 minutes; Voděrady 13:55 back, 20 minutes."
-    },
-    {
-     "name": "204 + 261",
-     "every": 480,
-     "legs": [
-      {
-       "fr": "Solnice, náměstí",
-       "to": "Osečnice, Lomy",
-       "stops": [
-        "Solnice, náměstí",
-        "Kvasiny, konzum",
-        "Kvasiny, hasičská zbrojnice",
-        "Kvasiny, ÚSP",
-        "Kvasiny, U Soudku",
-        "Skuhrov nad Bělou, továrna",
-        "Skuhrov nad Bělou, nákupní středisko",
-        "Skuhrov nad Bělou, Rybníčky, dřevovýroba",
-        "Skuhrov nad Bělou, Rybníčky, rybník",
-        "Osečnice, Proloh",
-        "Osečnice",
-        "Osečnice, Lomy"
        ],
-       "rt": 25,
-       "lay": 2,
-       "at": [
-        "14:32"
-       ],
-       "lines": [
-        "204"
-       ]
+       "core_to": "Kvasiny, Škoda Auto"
       },
       {
-       "fr": "Osečnice, Lomy",
-       "to": "Solnice, náměstí",
-       "stops": [
-        "Osečnice, Lomy",
-        "Osečnice",
-        "Osečnice, Proloh",
-        "Skuhrov nad Bělou, Rybníčky, rybník",
-        "Skuhrov nad Bělou, Rybníčky, dřevovýroba",
-        "Skuhrov nad Bělou, nákupní středisko",
-        "Skuhrov nad Bělou, továrna",
-        "Kvasiny, U Soudku",
-        "Kvasiny, ÚSP",
-        "Kvasiny, hasičská zbrojnice",
-        "Kvasiny, konzum",
-        "Solnice, náměstí"
-       ],
-       "rt": 23,
-       "lay": 0,
-       "at": [
-        "14:57"
-       ],
-       "lines": [
-        "204"
-       ]
-      },
-      {
-       "fr": "Solnice, náměstí",
+       "fr": "Rychnov nad Kněžnou, železniční stanice",
        "to": "Opočno, náměstí",
        "stops": [
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, Lipovka, hlavní silnice",
+        "Solnice, u hřbitova",
         "Solnice, náměstí",
         "Byzhradec",
         "Trnov, Houdkovice, odbočka Slavěnka",
@@ -3711,43 +4139,40 @@
         "Opočno, hřbitov",
         "Opočno, náměstí"
        ],
-       "rt": 22,
+       "rt": 33,
        "lay": 2,
        "at": [
-        "15:36"
+        "18:25"
        ]
       },
       {
        "fr": "Opočno, náměstí",
-       "to": "Rychnov nad Kněžnou, železniční stanice",
+       "to": "Kvasiny, Škoda Auto",
        "stops": [
         "Opočno, náměstí",
         "Opočno, hřbitov",
         "Opočno, koupaliště",
         "Semechnice, kaple",
-        "Semechnice, Kruhovka, drůbežárna",
-        "Trnov, Malá Záhornice",
-        "Trnov, Záhornice",
-        "Trnov, Zádolí",
+        "Semechnice, škola",
         "Trnov, náves",
+        "Trnov, Houdkovice",
+        "Voděrady, náves",
         "Trnov, Houdkovice",
         "Trnov, Houdkovice, odbočka Slavěnka",
         "Byzhradec",
         "Solnice, náměstí",
         "Solnice, u hřbitova",
-        "Rychnov nad Kněžnou, Lipovka, hlavní silnice",
-        "Rychnov nad Kněžnou, nemocnice",
-        "Rychnov nad Kněžnou, střed",
-        "Rychnov nad Kněžnou, železniční stanice"
+        "Kvasiny, Škoda Auto"
        ],
-       "rt": 39,
+       "rt": 36,
        "lay": 2,
        "at": [
-        "16:01"
-       ]
+        "19:06"
+       ],
+       "core_to": "Voděrady, náves"
       }
      ],
-     "why": "Every 480 on the real minutes, 1 bus: Solnice 14:32 as 204 to Osečnice, Lomy, 25 minutes, and at once back (14:57), 23 minutes; Solnice 15:36 as 261 to Opočno, 22 minutes; Opočno 16:01 by Záhornice and Zádolí to Rychnov, railway station, 39 minutes. Everyone gets off at Solnice; apart the two rounds need 2 buses."
+     "why": "Every 480 on the real minutes, 1 bus: Kvasiny, Škoda Auto 13:34 by Solnice and Trnov to Voděrady, 19 minutes; Voděrady 13:55 by Škoda Auto to Rychnov, 32 minutes; Rychnov, railway station 18:25 straight to Opočno, 33 minutes; Opočno 19:06 by Voděrady (19:22) to Škoda Auto, 36 minutes. Really the 13:55 ends at Škoda Auto and the 19:06 at Voděrady."
     },
     {
      "name": "261 Trnov + 266",
@@ -3867,7 +4292,7 @@
     "Opočno, náměstí",
     "Dobruška, autobusová stanice"
    ],
-   "note": "Rychnov – Lično – Voděrady – Přepychy – Opočno – Dobruška, once an hour. There are two roads at Voděrady: straight by the main-road stop, or round Ježkovice, Vyhnanice and Nová Ves. Each bus goes out one road and back the other, as the real ones do. The real 12:28 from Dobruška also goes round by Černíkovice, zámek (13:18), where 207 and 210 stop.",
+   "note": "Rychnov – Lično – Voděrady – Přepychy – Opočno – Dobruška, once an hour. There are two roads at Voděrady: straight by the main-road stop, or round Ježkovice, Vyhnanice and Nová Ves. Each bus goes out one road and back the other, as the real ones do. Of the real buses only the 12:28 from Dobruška goes round by Černíkovice, zámek.",
    "sim": [
     {
      "name": "265",
@@ -3935,19 +4360,18 @@
         "Voděrady, Uhřínovice, odbočka Ježkovice",
         "Lično, náves",
         "Lično, odbočka Černíkovice",
-        "Lično, pekárna",
-        "Třebešov, odbočka Libel",
+        "Černíkovice, zámek",
         "Třebešov, prodejna",
         "Rychnov nad Kněžnou, Lokot",
         "Rychnov nad Kněžnou, střed",
         "Rychnov nad Kněžnou, železniční stanice"
        ],
-       "rt": 68,
+       "rt": 65,
        "lay": 2,
        "knot": "Opočno, náměstí",
-       "knot_rt": 9,
+       "knot_rt": 7,
        "knot_at": [
-        "14:41"
+        "14:39"
        ],
        "core_to": "Lično, náves",
        "via": [
@@ -3955,7 +4379,7 @@
        ]
       }
      ],
-     "why": "Every 120, 1 bus: Rychnov, railway station :43 in odd hours straight to Opočno and Dobruška, 47 minutes; Dobruška :32 in even hours back round Ježkovice, 68 minutes. The bus turns in 2 minutes at Dobruška and in 3 at Rychnov."
+     "why": "Every 120, 1 bus: Rychnov, railway station :43 in odd hours straight to Opočno and Dobruška, 47 minutes; Dobruška :32 in even hours back round Ježkovice and by Černíkovice, zámek, 65 minutes. The bus turns in 2 minutes at Dobruška."
     },
     {
      "name": "265 Ježkovice",
@@ -4245,7 +4669,7 @@
     "Třebechovice pod Orebem, Masarykovo náměstí",
     "Hradec Králové, Terminál HD"
    ],
-   "note": "Rychnov – Vamberk – Kostelec – Častolovice – Týniště – Třebechovice – Hradec Králové on the real minutes. Really the 11:47 goes by Tutleky instead of Vamberk and by Blešno and Nepasice instead of Běleč, the 11:30 from Hradec Králové by Vamberk, and the 14:20 by Blešno and Nepasice and from Kostelec straight to Rychnov.",
+   "note": "Rychnov – Kostelec – Častolovice – Týniště – Třebechovice – Hradec Králové on the real minutes and roads: the main line by Vamberk and Běleč, 115 Blešno by Tutleky, Nepasice and Blešno. The real 12:49 from Častolovice to Rychnov has no slot of its own; the 11:30 from Hradec Králové passes there half an hour earlier.",
    "sim": [
     {
      "name": "115",
@@ -4294,9 +4718,7 @@
        "rt": 94,
        "lay": 2,
        "at": [
-        "11:47",
-        "14:30",
-        "17:50"
+        "14:30"
        ]
       },
       {
@@ -4344,14 +4766,205 @@
        "rt": 81,
        "lay": 2,
        "at": [
-        "11:30",
-        "14:20",
         "16:55"
        ],
        "core_to": "Rychnov nad Kněžnou, železniční stanice"
+      },
+      {
+       "fr": "Rychnov nad Kněžnou, nemocnice",
+       "to": "Hradec Králové, Terminál HD",
+       "stops": [
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, Pod Budínem",
+        "Lupenice, horní",
+        "Vamberk, most",
+        "Vamberk, náměstí",
+        "Doudleby nad Orlicí, u váhy",
+        "Doudleby nad Orlicí, u hřbitova",
+        "Kostelec nad Orlicí, Povidlov",
+        "Kostelec nad Orlicí, náměstí",
+        "Kostelec nad Orlicí, zemědělská škola",
+        "Častolovice, železniční zastávka",
+        "Častolovice, náměstí",
+        "Častolovice, ORSIL",
+        "Čestice, hostinec",
+        "Lípa nad Orlicí, motorest",
+        "Lípa nad Orlicí, kovárna",
+        "Týniště nad Orlicí, Voklik",
+        "Týniště nad Orlicí, náměstí",
+        "Týniště nad Orlicí, Na Růžku",
+        "Týniště nad Orlicí, Petrovice, hlavní silnice",
+        "Třebechovice pod Orebem, škola",
+        "Třebechovice pod Orebem, Masarykovo náměstí",
+        "Třebechovice pod Orebem, Krňovice",
+        "Běleč nad Orlicí, Borek",
+        "Běleč nad Orlicí, náves",
+        "Hradec Králové, Svinary, Škvárovka",
+        "Hradec Králové, Svinary, Křižovatka Běleč",
+        "Hradec Králové, Svinary",
+        "Hradec Králové, Malšova Lhota, náves",
+        "Hradec Králové, Malšovice, U Čechů",
+        "Hradec Králové, Stará nemocnice",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Terminál HD"
+       ],
+       "rt": 94,
+       "lay": 2,
+       "at": [
+        "17:50"
+       ]
+      },
+      {
+       "fr": "Hradec Králové, Terminál HD",
+       "to": "Rychnov nad Kněžnou, nemocnice",
+       "stops": [
+        "Hradec Králové, Terminál HD",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Stará nemocnice",
+        "Hradec Králové, Malšovice, U Čechů",
+        "Hradec Králové, Malšova Lhota, náves",
+        "Hradec Králové, Svinary",
+        "Hradec Králové, Svinary, Křižovatka Běleč",
+        "Hradec Králové, Svinary, Škvárovka",
+        "Běleč nad Orlicí, náves",
+        "Běleč nad Orlicí, Borek",
+        "Třebechovice pod Orebem, Krňovice",
+        "Třebechovice pod Orebem, Masarykovo náměstí",
+        "Třebechovice pod Orebem, Bor",
+        "Týniště nad Orlicí, Petrovice, hlavní silnice",
+        "Týniště nad Orlicí, Na Růžku",
+        "Týniště nad Orlicí, náměstí",
+        "Týniště nad Orlicí, Voklik",
+        "Lípa nad Orlicí, kovárna",
+        "Lípa nad Orlicí, motorest",
+        "Čestice, hostinec",
+        "Častolovice, ORSIL",
+        "Častolovice, náměstí",
+        "Častolovice, železniční zastávka",
+        "Kostelec nad Orlicí, zemědělská škola",
+        "Kostelec nad Orlicí, náměstí",
+        "Kostelec nad Orlicí, Povidlov",
+        "Doudleby nad Orlicí, u hřbitova",
+        "Doudleby nad Orlicí, u váhy",
+        "Vamberk, náměstí",
+        "Vamberk, most",
+        "Lupenice, horní",
+        "Rychnov nad Kněžnou, Pod Budínem",
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, nemocnice"
+       ],
+       "rt": 85,
+       "lay": 2,
+       "at": [
+        "11:30"
+       ],
+       "via": [
+        "Vamberk, náměstí"
+       ]
       }
      ],
-     "why": "Every 480 on the real minutes, 2 buses: Rychnov, hospital 11:47, 14:30 and 17:50 to Hradec Králové, 94 minutes; Hradec Králové 11:30, 14:20 and 16:55 back by Tutleky, 81 minutes. The 17:50 has no real bus; it brings the bus for the 11:30."
+     "why": "Every 480 on the real minutes, 2 buses: Rychnov, hospital 14:30 to Hradec Králové, 94 minutes; Hradec Králové 16:55 back by Tutleky, 81 minutes; Rychnov, hospital 17:50 to Hradec Králové, 94 minutes; Hradec Králové 11:30 back by Vamberk, 85 minutes. The 17:50 has no real bus; it brings the bus for the 11:30."
+    },
+    {
+     "name": "115 Blešno",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Rychnov nad Kněžnou, nemocnice",
+       "to": "Hradec Králové, Terminál HD",
+       "stops": [
+        "Rychnov nad Kněžnou, nemocnice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, Pod Budínem",
+        "Lupenice, horní",
+        "Lupenice, obecní úřad",
+        "Tutleky, Dubí, odbočka",
+        "Tutleky, hostinec",
+        "Tutleky, u kříže",
+        "Kostelec nad Orlicí, cihelna",
+        "Kostelec nad Orlicí, na obci",
+        "Kostelec nad Orlicí, náměstí",
+        "Kostelec nad Orlicí, zemědělská škola",
+        "Častolovice, železniční zastávka",
+        "Častolovice, náměstí",
+        "Častolovice, ORSIL",
+        "Čestice, hostinec",
+        "Lípa nad Orlicí, motorest",
+        "Lípa nad Orlicí, kovárna",
+        "Týniště nad Orlicí, Voklik",
+        "Týniště nad Orlicí, náměstí",
+        "Týniště nad Orlicí, Na Růžku",
+        "Týniště nad Orlicí, Petrovice, hlavní silnice",
+        "Třebechovice pod Orebem, škola",
+        "Třebechovice pod Orebem, Masarykovo náměstí",
+        "Třebechovice pod Orebem, Heldovo náměstí",
+        "Třebechovice pod Orebem, Nepasice, restaurace",
+        "Třebechovice pod Orebem, Nepasice, škola",
+        "Blešno, obecní úřad",
+        "Hradec Králové, Ostravská",
+        "Hradec Králové, Silnice",
+        "Hradec Králové, Stoletá",
+        "Hradec Králové, Pospíšilova",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Terminál HD"
+       ],
+       "rt": 90,
+       "lay": 2,
+       "at": [
+        "11:47"
+       ],
+       "via": [
+        "Blešno, obecní úřad"
+       ]
+      },
+      {
+       "fr": "Hradec Králové, Terminál HD",
+       "to": "Rychnov nad Kněžnou, nemocnice",
+       "stops": [
+        "Hradec Králové, Terminál HD",
+        "Hradec Králové, Šimkova",
+        "Hradec Králové, Pospíšilova",
+        "Hradec Králové, Stoletá",
+        "Hradec Králové, Silnice",
+        "Hradec Králové, Ostravská",
+        "Blešno, obecní úřad",
+        "Třebechovice pod Orebem, Nepasice, škola",
+        "Třebechovice pod Orebem, Nepasice, restaurace",
+        "Třebechovice pod Orebem, Heldovo náměstí",
+        "Třebechovice pod Orebem, Masarykovo náměstí",
+        "Třebechovice pod Orebem, Bor",
+        "Týniště nad Orlicí, Petrovice, hlavní silnice",
+        "Týniště nad Orlicí, Na Růžku",
+        "Týniště nad Orlicí, náměstí",
+        "Týniště nad Orlicí, Voklik",
+        "Lípa nad Orlicí, kovárna",
+        "Lípa nad Orlicí, motorest",
+        "Čestice, hostinec",
+        "Častolovice, ORSIL",
+        "Častolovice, náměstí",
+        "Častolovice, železniční zastávka",
+        "Kostelec nad Orlicí, zemědělská škola",
+        "Kostelec nad Orlicí, náměstí",
+        "Rychnov nad Kněžnou, železniční stanice",
+        "Rychnov nad Kněžnou, střed",
+        "Rychnov nad Kněžnou, nemocnice"
+       ],
+       "rt": 87,
+       "lay": 2,
+       "at": [
+        "14:20"
+       ],
+       "core_to": "Rychnov nad Kněžnou, železniční stanice",
+       "via": [
+        "Blešno, obecní úřad"
+       ]
+      }
+     ],
+     "why": "Every 480 on the real minutes, 1 bus: Rychnov, hospital 11:47 by Tutleky and Blešno to Hradec Králové, 90 minutes; Hradec Králové 14:20 by Blešno and straight from Kostelec back, 87 minutes."
     }
    ]
   },
@@ -4417,7 +5030,7 @@
     "Koldín",
     "Choceň, železniční stanice"
    ],
-   "note": "Kostelec – Kostelecká Lhota – Borovnice – Koldín – Choceň, once an hour. Really the 17:42 and the 18:42 from Kostelec end at Lhoty u Potštejna: the 17:42 there is on card 220, line 220 Paseky + 222, and 227 comes at 18:50.",
+   "note": "Kostelec – Kostelecká Lhota – Borovnice – Koldín – Choceň, once an hour. Really the 17:42 and the 18:42 from Kostelec end at Lhoty u Potštejna: the 17:42 there is on card 220, line 220 + 222, and 227 comes at 18:50.",
    "sim": [
     {
      "name": "222",
@@ -4929,12 +5542,64 @@
     "Bolehošť, škola",
     "Týniště nad Orlicí, Křivice, hostinec"
    ],
-   "note": "Dobruška – Pohoří – Opočno – Přepychy – Bolehošť – Křivice, two trips each way. Only the 12:18 really runs from Dobruška, and it goes by Očelice instead of Přepychy; the 14:38 and both trips back start and end at Opočno.",
+   "note": "Dobruška – Pohoří – Opočno – Přepychy – Bolehošť – Křivice, two trips each way. The 12:18 goes by Očelice, the other by Přepychy. Really only the 12:18 runs from Dobruška; the 14:38 and both trips back start and end at Opočno.",
    "sim": [
     {
      "name": "270",
      "every": 480,
      "legs": [
+      {
+       "fr": "Dobruška, autobusová stanice",
+       "to": "Týniště nad Orlicí, Křivice, hostinec",
+       "stops": [
+        "Dobruška, autobusová stanice",
+        "Dobruška, gymnázium",
+        "Dobruška, Pulice, hasičská zbrojnice",
+        "Dobruška, Pulice, ZD",
+        "Pohoří, Puličky",
+        "Pohoří, MŠ",
+        "Opočno, Jordánek",
+        "Opočno, Nádražní",
+        "Opočno, náměstí",
+        "Opočno, Hradecká",
+        "Opočno, Čánka, rozcestí",
+        "Očelice",
+        "Bolehošť, pošta",
+        "Bolehošť, škola",
+        "Bolehošť, Bolehošťská Lhota",
+        "Týniště nad Orlicí, Křivice, hostinec"
+       ],
+       "rt": 40,
+       "lay": 2,
+       "at": [
+        "12:18"
+       ]
+      },
+      {
+       "fr": "Týniště nad Orlicí, Křivice, hostinec",
+       "to": "Dobruška, autobusová stanice",
+       "stops": [
+        "Týniště nad Orlicí, Křivice, hostinec",
+        "Bolehošť, Bolehošťská Lhota",
+        "Bolehošť, škola",
+        "Bolehošť, pošta",
+        "Přepychy, hasičská zbrojnice",
+        "Přepychy, v domkách",
+        "Opočno, Dobříkovec",
+        "Opočno, Hradecká",
+        "Opočno, náměstí",
+        "Opočno, Nádražní",
+        "Dobruška, Pulice, hasičská zbrojnice",
+        "Dobruška, gymnázium",
+        "Dobruška, autobusová stanice"
+       ],
+       "rt": 36,
+       "lay": 2,
+       "at": [
+        "13:04"
+       ],
+       "core_to": "Opočno, náměstí"
+      },
       {
        "fr": "Dobruška, autobusová stanice",
        "to": "Týniště nad Orlicí, Křivice, hostinec",
@@ -4959,9 +5624,10 @@
        ],
        "rt": 40,
        "lay": 2,
-       "at": [
-        "12:18",
-        "14:19"
+       "knot": "Opočno, náměstí",
+       "knot_rt": 19,
+       "knot_at": [
+        "14:38"
        ],
        "core_to": "Bolehošť, škola"
       },
@@ -4986,13 +5652,12 @@
        "rt": 36,
        "lay": 2,
        "at": [
-        "13:04",
         "15:14"
        ],
        "core_to": "Opočno, náměstí"
       }
      ],
-     "why": "Every 480, 1 bus: Dobruška 12:18 and 14:19 by Pohoří to Opočno (12:37 and 14:38, the real minutes) and Křivice, 40 minutes; Křivice 13:04 and 15:14 back by Opočno, 36 minutes."
+     "why": "Every 480 on the real minutes, 1 bus: Dobruška 12:18 by Pohoří, Opočno (12:37) and Očelice to Křivice, 40 minutes; Křivice 13:04 back by Přepychy and Opočno, 36 minutes; Dobruška 14:19 by Pohoří, Opočno (14:38) and Přepychy to Křivice, 40 minutes; Křivice 15:14 back, 36 minutes."
     }
    ]
   },
@@ -5613,11 +6278,11 @@
     "Rychnov nad Kněžnou, Lidické náměstí",
     "Rychnov nad Kněžnou, železniční stanice"
    ],
-   "note": "A loop round Rychnov from the hospital, every two hours. Really the loops run at 12:24, 14:05, 14:50 and 15:35, and the first one goes on to Litohrady and back, where 207 runs.",
+   "note": "A loop round Rychnov from the hospital, four times on the real minutes. The first one really goes on to Litohrady and back: that part (12:55 and 13:08) is on card 207.",
    "sim": [
     {
      "name": "MHD Rychnov 665283",
-     "every": 120,
+     "every": 480,
      "legs": [
       {
        "fr": "Rychnov nad Kněžnou, nemocnice",
@@ -5643,12 +6308,15 @@
        "rt": 30,
        "lay": 2,
        "at": [
-        "14:05"
+        "12:24",
+        "14:05",
+        "14:50",
+        "15:35"
        ],
        "core_to": "Rychnov nad Kněžnou, železniční stanice"
       }
      ],
-     "why": "Every 120, 1 bus: hospital :05 in even hours – Staré náměstí – Draha – Lidické náměstí – Penny market – railway station – hospital, 30 minutes."
+     "why": "Every 480 on the real minutes, 1 bus: hospital 12:24, 14:05, 14:50 and 15:35 – Staré náměstí – Draha – Lidické náměstí – Penny market – railway station – hospital, 30 minutes."
     }
    ]
   },
@@ -5735,7 +6403,7 @@
     "Týniště nad Orlicí, Křivice, hostinec",
     "Týniště nad Orlicí, Rašovice, škola"
    ],
-   "note": "The town lines 271 and 273 of Týniště, run in turn by one bus on the real minutes: as 273 to Petrovičky, then as 271 by Křivice to Rašovice. Everyone gets off at náměstí in between. Really 271 also runs at 14:05 round Lípa and at 14:42 to Posádková správa (Monday to Thursday), and the 15:40 turns at Křivice.",
+   "note": "The town lines 271 and 273 of Týniště, run in turn by one bus on the real minutes: as 273 to Petrovičky, then as 271 by Křivice to Rašovice. Everyone gets off at náměstí in between. Really the 15:40 turns at Křivice. A second bus runs 271 at 14:05 round Lípa and at 14:42 to Posádková správa.",
    "sim": [
     {
      "name": "MHD Týniště 271 + 273",
@@ -5831,7 +6499,68 @@
        ]
       }
      ],
-     "why": "Every 480 on the real minutes, 1 bus: náměstí 13:00, 14:20 and 15:15 as 273 to Petrovičky, 12 minutes, back 13:13, 14:33 and 15:28, 9 minutes; náměstí 13:35, 14:44 and 15:40 as 271 by Křivice to Rašovice, 17 minutes, back 13:53, 15:02 and 15:58, 12 minutes. The 14:44 and the 15:02 stand for the round to Posádková správa. Apart the two lines need 2 buses."
+     "why": "Every 480 on the real minutes, 1 bus: náměstí 13:00, 14:20 and 15:15 as 273 to Petrovičky, 12 minutes, back 13:13, 14:33 and 15:28, 9 minutes; náměstí 13:35, 14:44 and 15:40 as 271 by Křivice to Rašovice, 17 minutes, back 13:53, 15:02 and 15:58, 12 minutes. The 14:44 and the 15:02 have no real bus. Apart the two lines need 2 buses."
+    },
+    {
+     "name": "MHD Týniště 271",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Týniště nad Orlicí, náměstí",
+       "to": "Týniště nad Orlicí, náměstí",
+       "stops": [
+        "Týniště nad Orlicí, náměstí",
+        "Lípa nad Orlicí, kovárna",
+        "Lípa nad Orlicí, MŠ",
+        "Lípa nad Orlicí, u Bartošů",
+        "Týniště nad Orlicí, náměstí"
+       ],
+       "rt": 15,
+       "lay": 2,
+       "at": [
+        "14:05"
+       ],
+       "via": [
+        "Lípa nad Orlicí, u Bartošů"
+       ]
+      },
+      {
+       "fr": "Týniště nad Orlicí, náměstí",
+       "to": "Týniště nad Orlicí, Posádková správa",
+       "stops": [
+        "Týniště nad Orlicí, náměstí",
+        "Týniště nad Orlicí, Geriatrické centrum",
+        "Týniště nad Orlicí, železniční stanice",
+        "Týniště nad Orlicí, vodárenská věž",
+        "Týniště nad Orlicí, V Sítinách",
+        "Týniště nad Orlicí, Okružní",
+        "Týniště nad Orlicí, knihovna",
+        "Týniště nad Orlicí, Posádková správa"
+       ],
+       "rt": 11,
+       "lay": 2,
+       "at": [
+        "14:42"
+       ]
+      },
+      {
+       "fr": "Týniště nad Orlicí, Posádková správa",
+       "to": "Týniště nad Orlicí, náměstí",
+       "stops": [
+        "Týniště nad Orlicí, Posádková správa",
+        "Týniště nad Orlicí, knihovna",
+        "Týniště nad Orlicí, Okružní",
+        "Týniště nad Orlicí, V Sítinách",
+        "Týniště nad Orlicí, náměstí"
+       ],
+       "rt": 9,
+       "lay": 2,
+       "at": [
+        "15:06"
+       ]
+      }
+     ],
+     "why": "Every 480 on the real minutes, 1 bus: náměstí 14:05 round Lípa, 15 minutes; náměstí 14:42 to Posádková správa, 11 minutes; Posádková správa 15:06 back, 9 minutes. Really the last two run Monday to Thursday."
     }
    ]
   },
@@ -5846,36 +6575,14 @@
  },
  "unmodelled": {
   "209": "Two trips a day, Rokytnice 6:51 to Vamberk and Vamberk 22:55 back. Its stops are on 201, 202 and 981 here and on 982 (Orlickoústecko).",
-  "217": "One trip a day, Rychnov 22:37 by Dlouhá Ves and Peklo to Vamberk, which runs on as 209. All its stops are on MHD Rychnov 665281.",
-  "338": "Two trips a day, both one way: České Meziříčí 4:55 to Nové Město and Nové Město 12:37 by České Meziříčí and Černilov to Hradec Králové. On its road run 263 and 313 here, 305 and 337 (Náchodsko) and 112 (Hradecko · Jičínsko)."
+  "217": "One trip a day, Rychnov 22:37 by Dlouhá Ves and Peklo to Vamberk, which runs on as 209. All its stops are on MHD Rychnov 665281."
  },
- "coverage_exceptions": {
-  "Králova Lhota, u Javůrků": "One trip a day, the 12:37 from Nové Město. The other stop of Králova Lhota is on 313.",
-  "Divec, obecní úřad": "On this page one trip a day, the 12:37 from Nové Město. The other stop of Divec, at the turn-off, is on 111, and town line 5 of Hradec Králové runs to Divec.",
-  "Lípa nad Orlicí, MŠ": "One trip a day, the 14:05 round Lípa. The other stops of Lípa are on 210 and 115.",
-  "Lípa nad Orlicí, u Bartošů": "One trip a day, the 14:05 round Lípa. The other stops of Lípa are on 210 and 115.",
-  "Týniště nad Orlicí, Posádková správa": "In the afternoon one round from Monday to Thursday, 14:42 from náměstí and 15:06 back; besides an early one at 5:30."
- },
+ "coverage_exceptions": {},
  "owner_checks": [
-  [
-   "115",
-   "The 12:49 from Častolovice by Vamberk to Rychnov has no slot; 225, 208 and 200 run on its road within about half an hour.",
-   "a line of its own for it, every 480, back empty, 1 bus more."
-  ],
   [
    "202",
    "Typed every 90, five or six times each way as really, but off the real minutes: eight of the ten real trips are 15 to 41 minutes from a slot.",
    "every 60 on the real minutes (Rychnov :42, Žamberk :35), eight times each way, 2 buses instead of 1."
-  ],
-  [
-   "207",
-   "Typed every 160, three or four times on each part in the afternoon; only the 14:10 and the 15:02 are within 10 minutes of a slot. The real ones are at 13:24 (from Lično), 14:10, 15:02, 17:07 and 19:05 out and 14:12 (from Kostelec), 14:53 and 19:35 (from Libel) and 16:25 back.",
-   "the real minutes on two lines every 480 (15:02 and 17:07 to Častolovice, the loops 14:10 and 19:05), 3 buses instead of 1."
-  ],
-  [
-   "208",
-   "Typed every 120. The 14:02 from Kostelec has no slot, and the 19:17 from Rychnov is 15 minutes from one.",
-   "the real departures, every 480 with three times each way, 2 buses instead of 1."
   ],
   [
    "210",
@@ -5894,8 +6601,8 @@
   ],
   [
    "225",
-   "Between Rychnov and Deštné four trips each way are typed; really five go up and four come down, as buses sleep at Deštné. The 13:48 from Častolovice, which really goes on to Deštné, ends in the game at Rychnov, and the 13:52 and the 17:54 from Deštné are an hour from a slot (12:54, 14:54, 16:54, 18:54).",
-   "a line Rychnov 14:16 – Deštné – 17:54 back, every 480, 1 bus more."
+   "The 13:52 from Deštné is an hour from a slot (12:54, 14:54). The 13:48 from Častolovice, which really goes on to Deštné, is two buses in the game: 13:48 to Rychnov, 14:18 to Deštné.",
+   "a second bus on 225 Deštné for the 13:52."
   ],
   [
    "260",
@@ -5904,7 +6611,7 @@
   ],
   [
    "261",
-   "Every bus of the two-hour line runs past Škoda Auto, so the real 16:25 and 18:25 from Rychnov, which go straight, are 15 minutes from a slot.",
+   "Every bus of the two-hour line runs past Škoda Auto, so the real 16:25 from Rychnov, which goes straight, is 15 minutes from a slot.",
    "the two-hour line on the straight road and the shift trips 13:01 and 14:10 on a line of their own, 1 bus more."
   ],
   [
@@ -5918,19 +6625,9 @@
    "every 30 near the real minutes (Rychnov :03 and :33, Náchod :10 and :40), 16 each way, 6 buses instead of 4 on that line."
   ],
   [
-   "MHD Týniště 271 + 273",
-   "The loop round Lípa at 14:05 has no slot, and the 14:42 to Posádková správa (Monday to Thursday) runs in the game to Rašovice.",
-   "a second bus for both, every 480, 1 bus more."
-  ],
-  [
    "210 Škoda + 275",
    "Of the two morning rounds of 275 only the 9:51 is typed; the 7:00 has no slot.",
    "a line for both, every 480, 1 bus more."
-  ],
-  [
-   "665283",
-   "Typed every 120; the 14:50 and the 15:35 are 45 and 30 minutes from a slot.",
-   "the four real times, every 480, also 1 bus."
   ],
   [
    "313",

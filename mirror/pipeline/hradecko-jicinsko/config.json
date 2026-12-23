@@ -3262,7 +3262,7 @@
     "Hořice, autobusová stanice",
     "Hradec Králové, Terminál HD"
    ],
-   "note": "Hradec Králové – Hořice – Lázně Bělohrad – Nová Paka every hour, every second bus on to Vrchlabí and Špindlerův Mlýn; two operators in turn. Between Lázně Bělohrad and Nová Paka the long line goes out by Uhlíře and Bělá u Pecky and comes back by Valdov, the short one goes out by Valdov and comes back by Bělá; really both change the road from trip to trip. The four buses do both in turn. A line of its own holds the real short buses from Lázně Bělohrad to Nová Paka. The 17:05 Špindlerův Mlýn – Vrchlabí is left to the 17:11.",
+   "note": "Hradec Králové – Hořice – Lázně Bělohrad – Nová Paka every hour, every second bus on to Vrchlabí and Špindlerův Mlýn; two operators in turn. Between Lázně Bělohrad and Nová Paka the long line goes out by Uhlíře and Bělá u Pecky and comes back by Valdov, the short one goes out by Valdov and comes back by Bělá; really both change the road from trip to trip. The four buses do both in turn. A line of its own holds the real short buses from Lázně Bělohrad to Nová Paka and the 17:30 and, back, the 15:10, which really come from Hradec Králové and go there. The 17:05 Špindlerův Mlýn – Vrchlabí is left to the 17:11.",
    "sim": [
     {
      "name": "530",
@@ -3475,9 +3475,15 @@
        "to": "Nová Paka, autobusová stanice",
        "at": [
         "13:05",
-        "15:50"
+        "14:05",
+        "15:50",
+        "17:30"
        ],
-       "starts": true,
+       "only": [
+        "13:05",
+        "15:50",
+        "17:30"
+       ],
        "stops": [
         "Lázně Bělohrad, náměstí",
         "Lázně Bělohrad, odbočka železniční stanice",
@@ -3496,7 +3502,9 @@
        "to": "Lázně Bělohrad, náměstí",
        "at": [
         "13:30",
-        "17:20"
+        "15:10",
+        "17:05",
+        "19:10"
        ],
        "via": [
         "Nová Paka, Valdov"
@@ -3515,7 +3523,7 @@
        "rt": 21
       }
      ],
-     "why": "Every 480, 1 bus: Lázně Bělohrad 13:05 and 15:50 by Valdov to Nová Paka, 20 minutes; back 13:30 and 17:20 the same way, 21 minutes. The two buses back have no real bus."
+     "why": "Every 480, 1 bus: Lázně Bělohrad 13:05, 14:05, 15:50 and 17:30 by Valdov to Nová Paka, 20 minutes; back 13:30, 15:10, 17:05 and 19:10 the same way, 21 minutes. The 14:05 and, back, the 17:05 and the 19:10 have no real bus; the 13:30 stands for the 13:10."
     }
    ],
    "anchor": "14:00"
@@ -3614,7 +3622,7 @@
     "Libáň, autobusová stanice",
     "Dětenice, náves"
    ],
-   "note": "Jičín – Veliš – Libáň – Dětenice every hour. Simplified: the real 13:45 and 15:45 from Jičín and four of the seven buses back run only to and from Libáň; here all go on to Dětenice. The short round Libáň – Křešice (12:50, back 12:58) is left off: 723 (Mladoboleslavsko) calls at Psinice both ways and at Křešice towards Libáň.",
+   "note": "Jičín – Veliš – Libáň – Dětenice every hour. Simplified: the real 13:45 and 15:45 from Jičín and four of the seven buses back run only to and from Libáň; here all go on to Dětenice. The short round Libáň – Křešice (12:50, back 12:58) is left off: 723 (Mladoboleslavsko) calls at Psinice both ways and at Křešice towards Libáň only.",
    "sim": [
     {
      "name": "503",
@@ -4385,6 +4393,7 @@
         "13:12"
        ],
        "lay": 1,
+       "tp": true,
        "stops": [
         "Kyje, obecní úřad",
         "Bradlecká Lhota",
@@ -4437,6 +4446,7 @@
         "Kyje, obecní úřad"
        ],
        "lay": 2,
+       "tp": true,
        "stops": [
         "Železnice, škola",
         "Železnice, Těšín",
@@ -4450,7 +4460,7 @@
        "rt": 14
       }
      ],
-     "why": "Every 120, 1 bus, two rounds: Jičín :35 in even hours to Kyje, 36 minutes, Kyje :12 in odd hours back by Soběraz and Dřevěnice, 29 minutes (the bus turns in 1 minute, as the real one); Jičín :45 in odd hours by Soběraz, haly and Lháň to Železnice, škola, 27 minutes, back :14 in even hours by Valdice, 14 minutes."
+     "why": "Every 120, 1 bus, two rounds: Jičín :35 in even hours to Kyje, 36 minutes, Kyje :12 in odd hours back by Soběraz and Dřevěnice, 29 minutes (the bus turns in 1 minute, as the real one); Jičín :45 in odd hours by Soběraz, haly and Lháň to Železnice, škola, 27 minutes, back :14 in even hours by Valdice, 14 minutes. Passengers may stay on at Kyje and Železnice, so both are typed on the real minute (no − 1)."
     }
    ]
   },
@@ -5223,6 +5233,7 @@
         "18:05"
        ],
        "lay": 1,
+       "tp": true,
        "stops": [
         "Sadová, železniční stanice",
         "Sovětice, váha",
@@ -5244,7 +5255,7 @@
        "rt": 37
       }
      ],
-     "why": "Every 480, 1 bus: Hořice 12:45, 14:57 and 17:20, 37 minutes; Sadová, railway station 13:30, 15:35 and 18:05, 37 minutes. The 18:05 has no real bus."
+     "why": "Every 480, 1 bus: Hořice 12:45, 14:57 and 17:20, 37 minutes; Sadová, railway station 13:30, 15:35 and 18:05, 37 minutes. The 18:05 has no real bus. Passengers may stay on at Sadová, so it is typed on the real minute (no − 1)."
     }
    ]
   },
@@ -5827,9 +5838,9 @@
   "Jaroměř, Na Obci": "On one afternoon bus each of 311 and 315. 312 and 330 (Náchodsko) call there too, and the other Jaroměř stops are on 112, 311 and 315.",
   "Jaroměř, poliklinika": "On one afternoon bus each of 311 and 315. 312 and 330 (Náchodsko) call there too, and the other Jaroměř stops are on 112, 311 and 315.",
   "Jaroměř, gymnázium": "On one afternoon bus each of 311 and 315. 312 and 330 (Náchodsko) call there too, and the other Jaroměř stops are on 112, 311 and 315.",
-  "Libáň, Psinice, transformátor": "The short 503 at 12:50. 723 (Mladoboleslavsko) calls at Psinice both ways and at Křešice towards Libáň.",
-  "Libáň, Psinice, kostel": "The short 503 at 12:50. 723 (Mladoboleslavsko) calls at Psinice both ways and at Křešice towards Libáň.",
-  "Libáň, Křešice": "The short 503 at 12:50. 723 (Mladoboleslavsko) calls at Psinice both ways and at Křešice towards Libáň.",
+  "Libáň, Psinice, transformátor": "The short 503 at 12:50. 723 (Mladoboleslavsko) calls at Psinice both ways and at Křešice towards Libáň only.",
+  "Libáň, Psinice, kostel": "The short 503 at 12:50. 723 (Mladoboleslavsko) calls at Psinice both ways and at Křešice towards Libáň only.",
+  "Libáň, Křešice": "The short 503 at 12:50. 723 (Mladoboleslavsko) calls at Psinice both ways and at Křešice towards Libáň only.",
   "Jičín, Popovice, cihelna": "On one afternoon and one morning bus of 508. Popovice, škola and odbočka Tuř are on 150.",
   "Kacákova Lhota, Náchodsko": "On one bus a day, the 15:45 of 508 from Jičín; none goes back. Kacákova Lhota is on 508.",
   "Kacákova Lhota, odbočka Náchodsko": "On one bus a day, the 15:45 of 508 from Jičín; none goes back. Kacákova Lhota is on 508.",
@@ -5885,7 +5896,7 @@
   ],
   [
    "102",
-   "Typed every 80 minutes. The real buses leave up to 35 minutes from a slot, among them Hradec Králové 13:45 and 14:45 and Nový Bydžov 12:15, 13:15 and 16:15. The 18:45 from Hradec Králové goes round by Kosice, which has no bus towards Nový Bydžov here; it has 103 and the way back of 102.",
+   "Typed every 80 minutes. The real buses leave up to 35 minutes from a slot, among them Hradec Králové 13:45 and 14:45 and Nový Bydžov 12:15, 13:15 and 16:15. The 18:45 from Hradec Králové goes round by Kosice, which has no bus towards Nový Bydžov here; it has 103 and the way back of 102. The 14:10 from Nový Bydžov goes by Radíkovice and Stěžery, which have 105.",
    "the real minutes, every 480 with six times each way, 3 buses instead of 2."
   ],
   [
@@ -5895,7 +5906,7 @@
   ],
   [
    "104",
-   "Typed every 160 minutes. The real 18:20 from Hradec Králové is 40 minutes from a slot, the 15:27 and the 16:35 from Nechanice 26 and 42. The 18:20 goes by Těchlovice and Kratonohy and the 15:27 by Libčany, Želí; those roads have 105, 103 and 102.",
+   "Typed every 160 minutes. The real 18:20 from Hradec Králové is 40 minutes from a slot, the 15:27 and the 16:35 from Nechanice 26 and 42. The 18:20 goes by Těchlovice and Kratonohy, the 15:27 by Libčany, Želí and Stěžery, Hřibsko and the 16:35 by Hřibsko; those places have 105, 103, 102 and the way out of 104.",
    "the real minutes, every 480 with three times each way, 2 buses instead of 1."
   ],
   [
@@ -5910,7 +5921,7 @@
   ],
   [
    "107",
-   "107 + 315 is typed every 90 minutes. The real 14:00 from Hradec Králové and the 12:30, 15:35 and 18:30 from Jaroměř are on a slot; the 16:05 and 17:30 from Hradec Králové and the 14:39 from Jaroměř are 30 to 36 minutes away. The 12:18 from Velký Vřešťov is an hour from a slot, and the 18:40 from Dvůr Králové goes by Vilantice, here by Lanžov.",
+   "107 + 315 is typed every 90 minutes. The real 14:00 from Hradec Králové and the 12:30, 15:35 and 18:30 from Jaroměř are on a slot; the 16:05 and 17:30 from Hradec Králové and the 14:39 from Jaroměř are 30 to 36 minutes away. The 12:18 from Velký Vřešťov is an hour from a slot, and from Dvůr Králové the 12:40 goes by Lanžov, here by Vilantice, and the 18:40 the other way round.",
    "107 + 315 every 120 at :05 in even hours and a 315 of its own for the rounds from Jaroměř at 12:30 and 14:39, 1 bus more."
   ],
   [
@@ -5950,7 +5961,7 @@
   ],
   [
    "507",
-   "Four real buses are 13 to 25 minutes from a slot: Jičín 13:25 and 14:10, Lázně Bělohrad 12:53 and 14:05. 507 Pecka has a bus of its own for one round in the afternoon.",
+   "Four real buses are 13 to 25 minutes from a slot: Jičín 13:25 and 14:10, Lázně Bělohrad 12:53 and 14:05. The 18:45 from Jičín goes by Sedličky and Radim, which have 513. 507 Pecka has a bus of its own for one round in the afternoon.",
    "leave 507 Pecka out, 1 bus fewer; between Pecka and Lázně Bělohrad one then changes at Bělá u Pecky."
   ],
   [

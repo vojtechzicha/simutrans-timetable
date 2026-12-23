@@ -5,9 +5,9 @@ Timetable: export of 22 Dec 2026, Tuesday 12 Jan 2027. Written by `authoring/wri
 | | Simutrans lines | rows | every 480 | buses |
 |---|---|---|---|---|
 | draft of 12 Dec | 48 | 126 | 34 | 61 |
-| now | 57 | 137 | 29 | 75 |
+| now | 61 | 160 | 35 | 79 |
 
-Rules: registers/HKK/briefs/BRIEF.md and RULINGS.md (22 Dec); changed after review-rychnovsko.md and confirm-rychnovsko.md. Interval chosen as the plainest that reaches the real count both ways; exact every 480 for 3 or fewer trips each way unless the real trips themselves keep an even interval (203, 206, 208, 211: every two hours in reality) or an interval holds them with fewer buses. Bus counts were recounted by following each bus round its slots (same result on every line; lines whose buses run different rounds, as 115, 240 and 309 Provodov, by matching arrivals to departures at both ends). Turns under 2 minutes are real ones: 204 + 261 Osečnice 14:57/14:57, 220 Kostelec 14:59/15:00, 240 Říčky 14:39/14:40, 313 → 330 14:29/14:30 (marked run-on), 981 Doudleby 14:59/15:00, MHD Kostelec náměstí 13:27/13:28 (really 13:26/13:27), 665281 both ends (14:56 to 18:27), 271 + 273 13:12/13:13, 13:52/13:53 and 15:14/15:15.
+Rules: registers/HKK/briefs/BRIEF.md and RULINGS.md (22 Dec); changed after the reviews, last on 23 Dec after the mended far_check.py and settle_check.py (registers/PLK). A real trip that costs no bus is typed, up to four rows a line; a place thin in both directions is mended also for a bus. Interval where 4 or more trips run each way or the real trips keep one, else the real minutes every 480. Bus counts were recounted by following each bus round its slots (same result on every line; lines whose buses run different rounds, as 115, 240 and 309 Provodov, by matching arrivals to departures at both ends). Turns under 2 minutes are real ones or 1 minute: 204 + 260 Osečnice 14:57/14:57, 220 + 222 Kostelec 14:59/15:00, 207 Libel + 665283 Litohrady 13:07/13:08, 240 Říčky 14:39/14:40, 313 → 330 14:29/14:30 (marked run-on), 981 Doudleby 14:59/15:00, MHD Kostelec náměstí 13:27/13:28 (really 13:26/13:27), 665281 both ends (14:56 to 18:27), 271 + 273 13:12/13:13, 13:52/13:53 and 15:14/15:15.
 
 ## Busiest stretch of every line, 12:00–20:00
 
@@ -15,28 +15,28 @@ Real and typed departures each way at the first stop named, all Simutrans lines 
 
 | Line | Stretch | Real | Typed | Buses draft → now |
 |---|---|---|---|---|
-| 115 | Častolovice, náměstí – Častolovice, železniční zastávka | 4 / 2 | 3 / 3 | 1 → 2 |
+| 115 | Častolovice, náměstí – Častolovice, železniční zastávka | 4 / 2 | 3 / 3 | 1 → 3 |
 | 309 | Dobruška, Laichterova – Dobruška, autobusová stanice | 25 / 25 | 30 / 30 | 6 → 7 |
 | 201 | Rokytnice v Orlických horách, Vánoční ozdoby – Rokytnice v Orlických horách, železniční stanice | 7 / 6 | 8 / 9 | 2 → 2 |
 | 202 | Javornice, Betlém – Javornice, hájovna | 6 / 5 | 5 / 5 | 2 → 1 |
 | 203 | Sudslava, obecní úřad – Sudslava, odbočka Lhoty | 6 / 6 | 8 / 8 | 1 → 1 |
-| 204 | Skuhrov nad Bělou, Rybníčky, dřevovýroba – Skuhrov nad Bělou, nákupní středisko | 3 / 4 | 5 / 5 | 1 → 2 |
+| 204 | Skuhrov nad Bělou, Rybníčky, dřevovýroba – Skuhrov nad Bělou, nákupní středisko | 3 / 4 | 5 / 5 | 1 → 3 |
 | 205 | Liberk, Hláska – Liberk, rozcestí Hláska | 5 / 4 | 4 / 4 | 1 → 2 |
-| 206 | Rychnov nad Kněžnou, střed – Rychnov nad Kněžnou, železniční stanice | 4 / 1 | 4 / 4 | 1 → 1 |
-| 207 | Lično, náves – Lično, odbočka Černíkovice | 7 / 6 | 9 / 9 | 1 → 1 |
-| 208 | Rychnov nad Kněžnou, nemocnice – Rychnov nad Kněžnou, střed | 3 / 3 | 4 / 4 | 1 → 1 |
+| 206 | Rychnov nad Kněžnou, střed – Rychnov nad Kněžnou, železniční stanice | 4 / 1 | 5 / 6 | 1 → 1 |
+| 207 | Lično, náves – Lično, odbočka Černíkovice | 7 / 6 | 8 / 8 | 1 → 2 |
+| 208 | Rychnov nad Kněžnou, nemocnice – Rychnov nad Kněžnou, střed | 3 / 3 | 4 / 5 | 1 → 1 |
 | 210 | Týniště nad Orlicí, Geriatrické centrum – Týniště nad Orlicí, železniční stanice | 3 / 6 | 5 / 9 | 1 → 2 |
 | 211 | Týniště nad Orlicí, Geriatrické centrum – Týniště nad Orlicí, železniční stanice | 2 / 3 | 4 / 4 | 1 → 1 |
 | 219 | Rychnov nad Kněžnou, střed – Rychnov nad Kněžnou, železniční stanice | 2 / 2 | 9 / 9 | 1 → 1 |
-| 220 | Častolovice, náměstí – Častolovice, železniční stanice | 3 / 3 | 3 / 3 | 1 → 2 |
+| 220 | Častolovice, náměstí – Častolovice, železniční stanice | 3 / 3 | 2 / 2 | 1 → 2 |
 | 221 | Častolovice, náměstí – Častolovice, železniční stanice | 4 / 4 | 4 / 4 | 1 → 1 |
 | 222 | Kostelec nad Orlicí, Kostelecká Lhota, Slavětín – Kostelec nad Orlicí, Kostelecká Lhota, prodejna | 8 / 6 | 9 / 9 | 2 → 2 |
 | 223 | mornings only | 0 / 0 | see below | 0 → 1 |
-| 225 | Rychnov nad Kněžnou, střed – Rychnov nad Kněžnou, železniční stanice | 10 / 7 | 9 / 5 | 2 → 3 |
+| 225 | Rychnov nad Kněžnou, střed – Rychnov nad Kněžnou, železniční stanice | 10 / 7 | 11 / 7 | 2 → 4 |
 | 227 | Kostelec nad Orlicí, Povidlov – Kostelec nad Orlicí, náměstí | 3 / 4 | 4 / 4 | 1 → 1 |
 | 240 | Rokytnice v Orlických horách, Prostřední Rokytnice – Rokytnice v Orlických horách, odbočka Říčky | 6 / 5 | 11 / 11 | 1 → 3 |
 | 260 | Dobruška, Laichterova – Dobruška, autobusová stanice | 8 / 7 | 10 / 10 | 2 → 3 |
-| 261 | Opočno, hřbitov – Opočno, náměstí | 7 / 7 | 7 / 7 | 3 → 4 |
+| 261 | Opočno, hřbitov – Opočno, náměstí | 7 / 7 | 8 / 8 | 3 → 3 |
 | 263 | Dobruška, Grafitec – Dobruška, autobusová stanice | 5 / 7 | 4 / 5 | 2 → 3 |
 | 265 | Lično, náves – Voděrady, Uhřínovice, odbočka Ježkovice | 6 / 6 | 8 / 8 | 4 → 2 |
 | 270 | Opočno, Hradecká – Opočno, náměstí | 2 / 2 | 2 / 2 | 1 → 1 |
@@ -49,8 +49,9 @@ Real and typed departures each way at the first stop named, all Simutrans lines 
 | 266 | mornings only | 0 / 0 | see below | 0 → on another card |
 | 267 | Nové Město nad Metují, Husovo náměstí – Nové Město nad Metují, náměstí Republiky | 2 / 2 | 2 / 2 | 1 → 1 |
 | 313 | Jasenná, bytovky – Jasenná, točna | 7 / 5 | 6 / 6 | 2 → 4 |
+| 338 | Nové Město nad Metují, Na Rychtě – Nové Město nad Metují, železniční stanice | 1 / 0 | 1 / 0 | 0 → on another card |
 | MHD Kostelec nad Orlicí | Kostelec nad Orlicí, Ferodo – Kostelec nad Orlicí, železniční zastávka | 3 / 2 | 3 / 3 | 1 → 1 |
-| MHD Týniště nad Orlicí 271 | Týniště nad Orlicí, V Sítinách – Týniště nad Orlicí, náměstí | 3 / 3 | 3 / 3 | 1 → 1 |
+| MHD Týniště nad Orlicí 271 | Týniště nad Orlicí, V Sítinách – Týniště nad Orlicí, náměstí | 3 / 3 | 4 / 4 | 1 → 2 |
 | MHD Týniště nad Orlicí 273 | Týniště nad Orlicí, Geriatrické centrum – Týniště nad Orlicí, náměstí | 0 / 3 | 0 / 3 | 0 → on another card |
 | MHD Týniště nad Orlicí 275 | mornings only | 0 / 0 | see below | 0 → on another card |
 | MHD Rychnov nad Kněžnou 665281 | Vamberk, Merklovice, dolní – Vamberk, sídliště | 6 / 6 | 9 / 9 | 1 → 2 |
@@ -58,19 +59,20 @@ Real and typed departures each way at the first stop named, all Simutrans lines 
 | MHD Rychnov nad Kněžnou 665283 | Rychnov nad Kněžnou, Staré náměstí – Rychnov nad Kněžnou, nemocnice | 4 / 5 | 4 / 4 | 1 → 1 |
 | MHD Rychnov nad Kněžnou 665285 | Jahodov, v kopci – Rychnov nad Kněžnou, Roveň, prodejna | 0 / 1 | 0 / 1 | 0 → on another card |
 
-Typed below real by one trip on some stretch: 225 above Rychnov (5 up, 4 down: outstation Deštné). 202 equals the real count. Rychnov, hospital – centre of 225 is listed by thin_both.py: it is on 204, 201, 202 and others. places_check.py: of this page only Vysoké Mýto (940, Orlickoústecko) is on no typed line.
+Rychnov, hospital – centre of 225 is listed by thin_both.py: it is on 204, 201, 202 and others. 202 equals the real count. places_check.py: of this page only Vysoké Mýto (940, Orlickoústecko) is on no typed line.
 
 ## Line by line
 
 ### 115
 
-2 out, 3 back between Kostelec and Hradec Králové, exact, 2 buses. The 11:30 from Hradec Králové passes Týniště at 12:02 and Kostelec at 12:25; the same two buses run it, with a 17:50 out that has no real bus. Every 240 would need one bus but loses the 11:47 and the 14:20. With 991 (13:15 and 15:05) the road Týniště – Třebechovice has 3 / 4 real buses and 4 / 4 typed.
+From Rychnov 11:47 and 14:30, to Rychnov 11:30, 14:20 and 16:55, all on their minutes and roads. Blešno and Nepasice had no bus to or from Rychnov, Častolovice and Týniště: the 11:47 and the 14:20, which go that way, are a line of their own with 1 bus. The main line runs the 14:30, the 16:55 and the 11:30 (by Vamberk) with a 17:50 out that has no real bus, four rows, 2 buses. More buses come to Rychnov than leave (4 with the 12:49 from Častolovice, 2 out); the 12:49 is half an hour after the 11:30 on the same road.
 
 - Real, odd trip numbers: 14:30 nemocnice → Terminál HD.
 - Real, even: 12:49 železniční stanice → nemocnice; 14:20 Terminál HD → železniční stanice; 16:55 Terminál HD → nemocnice.
-- **115**, every 480, 2 buses: nemocnice → Terminál HD 17:50 19:47 14:30 (94 min, typed 49 166 329); Terminál HD → nemocnice 16:55 19:30 14:20 (81 min, typed 149 319 474).
+- **115**, every 480, 2 buses: nemocnice → Terminál HD 14:30 (94 min, typed 329); Terminál HD → nemocnice 16:55 (81 min, typed 474); nemocnice → Terminál HD 17:50 (94 min, typed 49); Terminál HD → nemocnice 19:30 (85 min, typed 149).
+- **115 Blešno**, every 480, 1 bus: nemocnice → Terminál HD 19:47 (90 min, typed 166); Terminál HD → nemocnice 14:20 (87 min, typed 319).
 - Of the real trips leaving 12:00–20:00, 3 are within 10 minutes of a slot, further: 12:49 železniční stanice → nemocnice (28 min).
-- Buses 1 → 2.
+- Buses 1 → 3.
 
 ### 309
 
@@ -118,14 +120,14 @@ Typed below real by one trip on some stretch: 225 above Rychnov (5 up, 4 down: o
 
 ### 204
 
-4 out, 3 back at Osečnice. The marked run-on 204 → 225 at Rychnov, centre (16:39/16:43) fits an interval line with the 225 Častolovice – Rychnov: every 120, 4 rows, 2 buses as apart, no trip left over. Typed. The road back turns at Rychnov, railway station, where 225 ends and 204 starts. The round Solnice 14:32 – Osečnice – 14:57 was 47 to 52 minutes from a slot and Osečnice has no other line: it is typed exactly on the bus of the 15:36 of 261, which stands at Solnice until then (204 + 261, no bus more).
+4 out, 3 back at Osečnice. The marked run-on 204 → 225 at Rychnov, centre (16:39/16:43) fits an interval line with the 225 Častolovice – Rychnov: every 120, 4 rows, 2 buses as apart, no trip left over. Typed. The road back turns at Rychnov, railway station, where 225 ends and 204 starts. The round Solnice 14:32 – Osečnice – 14:57 was 47 to 52 minutes from a slot and Osečnice has no other line: it is typed exactly (204 + 260). The same bus first runs the marked run-on 260/51 → 260/50, Skuhrov 14:04 – Brocná – Solnice 14:22, from Solnice on the road of 204.
 
 - Real, odd trip numbers: 13:02 železniční stanice → Lomy; 14:32 náměstí → Lomy; 15:15 železniční stanice → Lomy; 17:07 železniční stanice → Osečnice.
 - Real, even: 13:48 Lomy → nákupní středisko; 14:57 Lomy → náměstí; 16:05 Lomy → střed.
 - **204 + 225**, every 120, 2 buses: as 204 Lomy → střed 12:05 14:05 16:05 18:05 (34 min, typed 64); as 225 střed → železniční stanice 12:43 14:43 16:43 18:43 (30 min, typed 103); as 225 železniční stanice → železniční stanice 13:48 15:48 17:48 19:48 (28 min, typed 47); as 204 železniční stanice → Lomy 13:07 15:07 17:07 19:07 (38 min, typed 6).
-- **204 + 261**, every 480, 1 bus: as 204 náměstí → Lomy 14:32 (25 min, typed 331); as 204 Lomy → náměstí 14:57 (23 min, typed 356); as 261 náměstí → náměstí 15:36 (22 min, typed 395); as 261 náměstí → železniční stanice 16:01 (39 min, typed 420).
+- **204 + 260**, every 480, 1 bus: as 260 náměstí → náměstí 13:51 (31 min, typed 290); as 204 náměstí → Lomy 14:32 (25 min, typed 331); as 204 Lomy → náměstí 14:57 (23 min, typed 356).
 - Of the real trips leaving 12:00–20:00, 6 are within 10 minutes of a slot, further: 13:48 Lomy → nákupní středisko (17 min).
-- Buses 1 → 2.
+- Buses 1 → 3.
 
 ### 205
 
@@ -140,32 +142,35 @@ Real: out 13:02, 15:10 and 17:15, back 11:55 (Nebeská Rybná 12:20), 14:08, 15:
 
 ### 206
 
-The timetable cuts the loop at Kačerov (marked as one run). One row, every 120, one bus. The 19:16 goes out through Jaroslav (19:29) and ends at Kunčina Ves (19:54); the 19:08 is at the turn-off at 19:22 and at Kunčina Ves at 19:42, so only the stop in Jaroslav itself has no bus from Rychnov then: one sentence on the card. A slot of its own fits on the bus of 201 + 205 (18:08 back from Zdobnice, 19:16 out), but makes that line six rows for one stop.
+The timetable cuts the loop at Kačerov (marked as one run). One row, every 120, one bus. The 19:16 through Jaroslav to Kunčina Ves (19:54) and the 20:27 back are typed on the bus of the 13:27 of 220.
 
 - Real, odd trip numbers: 13:00 nemocnice → odbočka Prorubky; 15:08 střed → odbočka Prorubky; 17:08 železniční stanice → odbočka Prorubky; 19:16 železniční stanice → bytovky.
 - Real, even: 13:38 odbočka Prorubky → střed; 15:45 odbočka Prorubky → železniční stanice; 17:38 odbočka Prorubky → železniční stanice.
 - **206**, every 120, 1 bus: železniční stanice → železniční stanice 13:08 15:08 17:08 19:08 (61 min, typed 7).
-- Of the real trips leaving 12:00–20:00, 5 are within 10 minutes of a slot, further: 13:00 nemocnice → odbočka Prorubky; 15:08 střed → odbočka Prorubky.
+- **220 Paseky + 208 + 206**, every 480, 1 bus: as 220 nemocnice → náměstí 13:26 (34 min, typed 265); as 208 náměstí → nemocnice 14:02 (25 min, typed 301); as 206 nemocnice → bytovky 19:10 (44 min, typed 129); as 206 bytovky → nemocnice 12:27 (33 min, typed 206).
+- Of the real trips leaving 12:00–20:00, 5 are within 10 minutes of a slot, further: 13:00 nemocnice → odbočka Prorubky (110 min); 15:08 střed → odbočka Prorubky (236 min).
 - Buses 1 → 1.
 
 ### 207
 
-5 out by Lično and Libel, 4 back (two straight from Libel). The loops 14:10 and 19:05 are marked as one run to Rychnov and are typed so. Loop, run to Častolovice and run back fit one bus every 160: 3 rows, 3 values. Exact: two lines every 480 and 3 buses. The run back takes the road of the 14:12 (Litohrady, Velká Lipovka).
+All eight trips on their minutes with 2 buses (every 160 with one bus had Libel, Lično and Třebešov without a bus to or from Kostelec, and the 14:12, the 17:07 and the 13:24 40 to 60 minutes off). Bus one: Rychnov 13:02 (Lično 13:24), 15:07, 17:10 out (5 and 3 minutes after the real buses, so that the bus is back) and Kostelec 14:12, Častolovice 16:25 back; all six rows run to and from Kostelec, 7 to 10 minutes further than the real 15:02, 16:25 and 17:07. Bus two: the marked loops 14:10 and 19:05, and in between the round 12:55 / 13:08 of 665283 to Litohrady. The way back is the road of the 14:12 by Velká and Malá Lipovka, 53 minutes.
 
 - Real, odd trip numbers: 13:24 náves → náměstí; 14:10 železniční stanice → obecní úřad; 15:02 železniční stanice → železniční stanice; 17:07 železniční stanice → železniční stanice; 19:05 železniční stanice → obecní úřad.
 - Real, even: 14:12 náměstí → železniční stanice; 14:53 obecní úřad → střed; 16:25 železniční stanice → železniční stanice; 19:35 obecní úřad → železniční stanice.
-- **207**, every 160, 1 bus: železniční stanice → střed 14:10 16:50 19:30 (52 min, typed 149); železniční stanice → železniční stanice 12:27 15:07 17:47 (39 min, typed 46); železniční stanice → železniční stanice 13:25 16:05 18:45 (43 min, typed 104).
-- Of the real trips leaving 12:00–20:00, 2 are within 10 minutes of a slot, further: 13:24 náves → náměstí (34 min); 14:12 náměstí → železniční stanice (51 min); 14:53 obecní úřad → střed (13 min); 16:25 železniční stanice → železniční stanice (20 min); 17:07 železniční stanice → železniční stanice (17 min); 19:05 železniční stanice → obecní úřad (25 min); 19:35 obecní úřad → železniční stanice (42 min).
-- Buses 1 → 1.
+- **207**, every 480, 1 bus: železniční stanice → náměstí 17:10 13:02 15:07 (46 min, typed 9 241 366); náměstí → železniční stanice 16:15 18:00 14:12 (53 min, typed 59 311 434).
+- **207 Libel + 665283**, every 480, 1 bus: as 207 železniční stanice → střed 14:10 (52 min, typed 309); as 207 železniční stanice → střed 19:05 (52 min, typed 124); as 665283 nemocnice → Litohrady 12:55 (12 min, typed 234); as 665283 Litohrady → nemocnice 13:08 (8 min, typed 247).
+- Of the real trips leaving 12:00–20:00, 7 are within 10 minutes of a slot, further: 14:53 obecní úřad → střed (13 min); 19:35 obecní úřad → železniční stanice (75 min).
+- Buses 1 → 2.
 
 ### 208
 
-3 / 3 at :02 and :30 to :32. Exact needs 2 buses (14:02 and 14:32 from Kostelec), every 120 one. 200 runs the other hours from Rychnov at :02, so together the road has a bus every hour.
+3 / 3 at :02 and :30 to :32. Every 120 with one bus. 200 runs the other hours from Rychnov at :02, so together the road has a bus every hour. The 14:02 from Kostelec, 28 minutes from a slot, is on the bus of the 13:27 of 220.
 
 - Real, odd trip numbers: 13:02 nemocnice → náměstí; 15:02 nemocnice → náměstí; 19:17 nemocnice → náměstí.
 - Real, even: 14:02 náměstí → nemocnice; 14:32 náměstí → nemocnice; 16:30 náměstí → nemocnice.
 - **208**, every 120, 1 bus: nemocnice → náměstí 13:02 15:02 17:02 19:02 (26 min, typed 1); náměstí → nemocnice 12:30 14:30 16:30 18:30 (25 min, typed 89).
-- Of the real trips leaving 12:00–20:00, 4 are within 10 minutes of a slot, further: 14:02 náměstí → nemocnice (28 min); 19:17 nemocnice → náměstí (15 min).
+- **220 Paseky + 208 + 206**, every 480, 1 bus: as 220 nemocnice → náměstí 13:26 (34 min, typed 265); as 208 náměstí → nemocnice 14:02 (25 min, typed 301); as 206 nemocnice → bytovky 19:10 (44 min, typed 129); as 206 bytovky → nemocnice 12:27 (33 min, typed 206).
+- Of the real trips leaving 12:00–20:00, 5 are within 10 minutes of a slot, further: 19:17 nemocnice → náměstí (15 min).
 - Buses 1 → 1.
 
 ### 209
@@ -199,24 +204,24 @@ Not modelled. One trip a day, Rychnov 22:37 by Dlouhá Ves and Peklo to Vamberk,
 
 ### 219
 
-Shift bus, exact. The trips 16:27 and 16:50 to and from Lukavice are slots of 665282.
+Shift bus, exact. It stands at Rychnov from 14:47, so it also runs the round Solnice 15:36 – Opočno – 16:01 – Rychnov of 261, from Rychnov on the road of the 16:25. The trips 16:27 and 16:50 to and from Lukavice are slots of 665282.
 
 - Real, odd trip numbers: 13:00 železniční stanice → zámek; 16:27 železniční stanice → horní.
 - Real, even: 14:21 zámek → železniční stanice; 16:50 horní → železniční stanice.
-- **219**, every 480, 1 bus: železniční stanice → zámek 13:00 (30 min, typed 239); zámek → železniční stanice 14:21 (26 min, typed 320).
+- **219 + 261**, every 480, 1 bus: as 219 železniční stanice → zámek 13:00 (30 min, typed 239); as 219 zámek → železniční stanice 14:21 (26 min, typed 320); as 261 železniční stanice → náměstí 15:25 (33 min, typed 384); as 261 náměstí → železniční stanice 16:01 (39 min, typed 420).
 - **MHD Rychnov 665282**, every 60, 1 bus: as 665282/219 železniční stanice → horní 12:28 13:28 14:28 15:28 16:28 17:28 18:28 19:28 (18 min, typed 27); as 665282/219 horní → železniční stanice 12:55 13:55 14:55 15:55 16:55 17:55 18:55 19:55 (21 min, typed 54).
 - Of the real trips leaving 12:00–20:00, 4 are within 10 minutes of a slot.
 - Buses 1 → 1.
 
 ### 220
 
-2 out, 1 back, exact: 13:27, 14:25 and 15:00. The two trips out are 58 minutes apart and a round takes 74, so 2 buses. The 13:27 goes by Častolovice, škola and Paseky on the road of the real 6:42, which also stands for the school round 13:30 – Paseky – 13:44; no empty runs. Its bus stands at Kostelec from 14:01: it also runs the 17:42 of 222 to Lhoty u Potštejna (really 18:04 there; the nearest slot of 227 was 18:50) and comes back at 18:06 and 19:12 without a real bus (19:12 lies between the 18:55 of 225 and the 19:32 of 200).
+2 out, 1 back, exact: 13:27 (typed 13:26, so that the bus has 2 minutes at Kostelec after the round by Paseky), 14:25 and 15:00, 2 buses as the two trips out are 58 minutes apart and a round takes 74. The 13:27 goes by Častolovice, škola and Paseky on the road of the real 6:42, which also stands for the school round 13:30 – Paseky – 13:44 (one call for the two, the bus passes both ways). Both buses stand free for hours, so they run other real trips in four timed rows each: 220 + 222 the 17:42 to Lhoty u Potštejna (really 18:04 there; the nearest slot of 227 was 18:50), with the 18:06 back and an empty run to and from Kostelec; 220 Paseky + 208 + 206 the 14:02 of 208 and the 19:16 and 20:27 of 206.
 
 - Real, odd trip numbers: 13:27 nemocnice → náměstí; 13:38 Paseky → železniční stanice; 14:25 nemocnice → náměstí.
 - Real, even: 13:30 železniční stanice → Paseky; 15:00 náměstí → železniční stanice.
-- **220**, every 480, 1 bus: nemocnice → náměstí 14:25 (34 min, typed 324); náměstí → nemocnice 15:00 (38 min, typed 359).
-- **220 Paseky + 222**, every 480, 1 bus: as 220 nemocnice → náměstí 13:27 (34 min, typed 266); as 222 náměstí → náves 17:42 (22 min, typed 41); as 222 náves → náměstí 18:06 (19 min, typed 65); as 220 náměstí → nemocnice 19:12 (38 min, typed 131).
-- Of the real trips leaving 12:00–20:00, 3 are within 10 minutes of a slot, further: 13:30 železniční stanice → Paseky (15 min); 13:38 Paseky → železniční stanice (13 min).
+- **220 + 222**, every 480, 1 bus: as 220 nemocnice → náměstí 14:25 (34 min, typed 324); as 220 náměstí → nemocnice 15:00 (38 min, typed 359); as 220 nemocnice → náměstí empty, no stops on the way (26 min); as 222 náměstí → náves 17:42 (22 min, typed 41); as 222 náves → náměstí 18:06 (19 min, typed 65); as 220 náměstí → nemocnice empty, no stops on the way (26 min).
+- **220 Paseky + 208 + 206**, every 480, 1 bus: as 220 nemocnice → náměstí 13:26 (34 min, typed 265); as 208 náměstí → nemocnice 14:02 (25 min, typed 301); as 206 nemocnice → bytovky 19:10 (44 min, typed 129); as 206 bytovky → nemocnice 12:27 (33 min, typed 206).
+- Of the real trips leaving 12:00–20:00, 3 are within 10 minutes of a slot, further: 13:30 železniční stanice → Paseky (14 min); 13:38 Paseky → železniční stanice (12 min).
 - Buses 1 → 2.
 
 ### 221
@@ -231,11 +236,11 @@ Shift bus, exact. The trips 16:27 and 16:50 to and from Lukavice are slots of 66
 
 ### 222
 
-7 out (5 to Choceň), 6 back: every 60 on the exact minutes, 2 buses. Out by Borovnice, u kapličky as the 13:42 and 15:42. The 17:42 really ends at Lhoty u Potštejna: typed there on the bus of 220 Paseky (220 Paseky + 222), so two buses leave Kostelec at 17:42, one to Choceň. The 18:42 arrives at Lhoty at 19:04, 14 minutes after 227.
+7 out (5 to Choceň), 6 back: every 60 on the exact minutes, 2 buses. Out by Borovnice, u kapličky as the 13:42 and 15:42. The 17:42 really ends at Lhoty u Potštejna: typed there on the free bus of 220 (220 + 222), so two buses leave Kostelec at 17:42, one to Choceň. The 18:42 arrives at Lhoty at 19:04, 14 minutes after 227.
 
 - Real, odd trip numbers: 12:42 náměstí → železniční stanice; 13:42 náměstí → železniční stanice; 14:07 náměstí → Kozodry; 14:42 náměstí → železniční stanice; 15:42 náměstí → železniční stanice; 16:42 náměstí → železniční stanice; 17:42 náměstí → náves; 18:42 náměstí → náves.
 - Real, even: 12:33 železniční stanice → náměstí; 13:33 železniční stanice → náměstí; 14:33 železniční stanice → náměstí; 15:33 železniční stanice → náměstí; 16:33 železniční stanice → náměstí; 18:33 železniční stanice → náměstí.
-- **220 Paseky + 222**, every 480, 1 bus: as 220 nemocnice → náměstí 13:27 (34 min, typed 266); as 222 náměstí → náves 17:42 (22 min, typed 41); as 222 náves → náměstí 18:06 (19 min, typed 65); as 220 náměstí → nemocnice 19:12 (38 min, typed 131).
+- **220 + 222**, every 480, 1 bus: as 220 nemocnice → náměstí 14:25 (34 min, typed 324); as 220 náměstí → nemocnice 15:00 (38 min, typed 359); as 220 nemocnice → náměstí empty, no stops on the way (26 min); as 222 náměstí → náves 17:42 (22 min, typed 41); as 222 náves → náměstí 18:06 (19 min, typed 65); as 220 náměstí → nemocnice empty, no stops on the way (26 min).
 - **222**, every 60, 2 buses: náměstí → železniční stanice 12:42 13:42 14:42 15:42 16:42 17:42 18:42 19:42 (47 min, typed 41); železniční stanice → náměstí 12:33 13:33 14:33 15:33 16:33 17:33 18:33 19:33 (45 min, typed 32).
 - Of the real trips leaving 12:00–20:00, 13 are within 10 minutes of a slot, further: 14:07 náměstí → Kozodry (25 min).
 - Buses 2 → 2.
@@ -252,15 +257,16 @@ Two morning rounds, no bus after noon; it was left out, now it serves Zdelov, Bo
 
 ### 225
 
-Častolovice – Rychnov 6 up, 7 down, Rychnov – Deštné 5 up, 4 down. To Deštné every 120 on the exact minutes (14:48, 16:48, 18:48; 14:54, 16:54), 2 buses; the hours between are on 204 + 225; the shift bus to Škoda Auto is exact.
+Častolovice – Rychnov 6 up, 7 down, Rychnov – Deštné 5 up, 5 down at Uhřínov (the 11:52 passes at 12:03). Every 120 types 4 / 4: thin both ways, so a line of its own for the real buses between, every 480, 1 bus: Rychnov 14:18 (the 13:48 from Častolovice), Deštné 11:52 and 17:54, and an 18:50 up that brings the bus. The 13:52 does not fit on that bus (it meets the 14:18) and is an hour from a slot: named under To check. To Deštné every 120 on the exact minutes (14:48, 16:48, 18:48; 14:54, 16:54), 2 buses; the hours between Častolovice and Rychnov are on 204 + 225; the shift bus to Škoda Auto is exact.
 
 - Real, odd trip numbers: 12:38 nemocnice → železniční stanice; 13:38 nemocnice → železniční stanice; 13:52 Zákoutí hotel Orlice → železniční stanice; 14:25 Škoda Auto → železniční stanice; 14:54 Zákoutí hotel Orlice → železniční stanice; 16:43 střed → železniční stanice; 16:54 Zákoutí hotel Orlice → železniční stanice; 17:54 Zákoutí hotel Orlice → železniční stanice; 18:35 nemocnice → náměstí.
 - Real, even: 12:45 železniční stanice → Škoda Auto; 13:17 železniční stanice → Zákoutí hotel Orlice; 13:48 železniční stanice → Národní dům; 14:48 železniční stanice → Zákoutí hotel Orlice; 15:48 železniční stanice → železniční stanice; 16:48 železniční stanice → Zákoutí hotel Orlice; 18:48 železniční stanice → Zákoutí hotel Orlice.
 - **204 + 225**, every 120, 2 buses: as 204 Lomy → střed 12:05 14:05 16:05 18:05 (34 min, typed 64); as 225 střed → železniční stanice 12:43 14:43 16:43 18:43 (30 min, typed 103); as 225 železniční stanice → železniční stanice 13:48 15:48 17:48 19:48 (28 min, typed 47); as 204 železniční stanice → Lomy 13:07 15:07 17:07 19:07 (38 min, typed 6).
 - **225**, every 120, 2 buses: železniční stanice → Zákoutí hotel Orlice 12:48 14:48 16:48 18:48 (95 min, typed 107); Zákoutí hotel Orlice → železniční stanice 12:54 14:54 16:54 18:54 (79 min, typed 113).
 - **225 Škoda**, every 480, 1 bus: železniční stanice → Škoda Auto 12:45 (45 min, typed 224); Škoda Auto → železniční stanice 14:25 (48 min, typed 324).
+- **225 Deštné**, every 480, 1 bus: železniční stanice → Zákoutí hotel Orlice 18:50 14:18 (49 min, typed 109 317); Zákoutí hotel Orlice → železniční stanice 17:54 19:52 (46 min, typed 53 171).
 - Of the real trips leaving 12:00–20:00, 16 are within 10 minutes of a slot.
-- Buses 2 → 3.
+- Buses 2 → 4.
 
 ### 227
 
@@ -289,53 +295,54 @@ Bartošovice 4 out, 3 back, Orlické Záhoří 2 / 2, Deštné 1 / 2, Říčky 3
 
 - Real, odd trip numbers: 12:10 autobusová stanice → autobusová stanice; 12:15 železniční stanice → autobusová stanice; 14:03 klubovna → autobusová stanice; 14:04 nákupní středisko → Brocná; 14:15 železniční stanice → autobusová stanice; 15:12 autobusová stanice → autobusová stanice; 16:10 klubovna → autobusová stanice; 16:15 železniční stanice → autobusová stanice; 18:15 železniční stanice → autobusová stanice.
 - Real, even: 12:35 autobusová stanice → železniční stanice; 13:30 autobusová stanice → klubovna; 14:13 Brocná → náměstí; 14:50 autobusová stanice → autobusová stanice; 15:12 autobusová stanice → železniční stanice; 15:45 autobusová stanice → klubovna; 16:40 autobusová stanice → železniční stanice; 17:45 autobusová stanice → autobusová stanice.
+- **204 + 260**, every 480, 1 bus: as 260 náměstí → náměstí 13:51 (31 min, typed 290); as 204 náměstí → Lomy 14:32 (25 min, typed 331); as 204 Lomy → náměstí 14:57 (23 min, typed 356).
 - **260**, every 120, 2 buses: železniční stanice → autobusová stanice 12:15 14:15 16:15 18:15 (63 min, typed 74); autobusová stanice → železniční stanice 12:40 14:40 16:40 18:40 (65 min, typed 99).
 - **260 Rovné**, every 480, 1 bus: autobusová stanice → klubovna 17:45 13:30 15:45 (23 min, typed 44 269 404); klubovna → autobusová stanice 16:10 18:10 14:03 (23 min, typed 69 302 429); autobusová stanice → autobusová stanice 16:35 19:45 14:50 (20 min, typed 164 349 454); autobusová stanice → autobusová stanice 16:57 12:10 15:12 (23 min, typed 189 371 476).
-- Of the real trips leaving 12:00–20:00, 14 are within 10 minutes of a slot, further: 14:04 nákupní středisko → Brocná (35 min); 14:13 Brocná → náměstí (57 min); 15:12 autobusová stanice → železniční stanice (22 min).
+- Of the real trips leaving 12:00–20:00, 16 are within 10 minutes of a slot, further: 15:12 autobusová stanice → železniční stanice (22 min).
 - Buses 2 → 3.
 
 ### 261
 
-Every 120 by Škoda Auto both ways: the shift trips 13:01 (Škoda Auto 13:29) and 14:10 (14:21) are exact, 49 + 40 minutes, one bus. The straight 16:25 and 18:25 move 15 minutes. The links Škoda Auto – Voděrady and Dobruška – Trnov (13:34, 13:55) meet at Trnov and stay exact. The round Solnice 15:36 – Opočno – 16:01 – Rychnov by Zádolí is a line of its own, 1 bus, which first runs the 14:32 of 204 to Osečnice. The Trnov bus stands at Dobruška from 14:17: it also runs the 7:10 of 266 (15:10 in the afternoon), the only bus to Nedvězí, and comes back empty.
+Every 120 by Škoda Auto both ways: the shift trips 13:01 (Škoda Auto 13:29) and 14:10 (14:21) are exact, 49 + 40 minutes, one bus. The straight 16:25 moves 15 minutes. The shift link Škoda Auto 13:34 – Voděrady – 13:55 has a free bus after 14:15: it also runs the last round, Rychnov 18:25 – Opočno – 19:06 – Voděrady, exactly. The round Solnice 15:36 – Opočno – 16:01 – Rychnov by Zádolí is on the bus of 219. The Trnov bus stands at Dobruška from 14:17: it also runs the 7:10 of 266 (15:10 in the afternoon), the only bus to Nedvězí, and comes back empty.
 
 - Real, odd trip numbers: 12:13 železniční stanice → náměstí; 13:34 Škoda Auto → náves; 13:55 náves → autobusová stanice; 14:10 železniční stanice → náměstí; 15:36 náměstí → náměstí; 16:25 železniční stanice → náměstí; 18:25 železniční stanice → náměstí.
 - Real, even: 13:01 náměstí → železniční stanice; 13:34 autobusová stanice → náves; 13:55 náves → Škoda Auto; 15:06 náměstí → železniční stanice; 16:01 náměstí → železniční stanice; 17:01 náměstí → železniční stanice; 19:06 náměstí → náves.
+- **219 + 261**, every 480, 1 bus: as 219 železniční stanice → zámek 13:00 (30 min, typed 239); as 219 zámek → železniční stanice 14:21 (26 min, typed 320); as 261 železniční stanice → náměstí 15:25 (33 min, typed 384); as 261 náměstí → železniční stanice 16:01 (39 min, typed 420).
 - **261**, every 120, 1 bus: železniční stanice → náměstí 12:10 14:10 16:10 18:10 (49 min, typed 69); náměstí → železniční stanice 13:01 15:01 17:01 19:01 (40 min, typed 0).
-- **261 Voděrady**, every 480, 1 bus: Škoda Auto → náves 13:34 (19 min, typed 273); náves → Škoda Auto 13:55 (20 min, typed 294).
-- **204 + 261**, every 480, 1 bus: as 204 náměstí → Lomy 14:32 (25 min, typed 331); as 204 Lomy → náměstí 14:57 (23 min, typed 356); as 261 náměstí → náměstí 15:36 (22 min, typed 395); as 261 náměstí → železniční stanice 16:01 (39 min, typed 420).
+- **261 Voděrady**, every 480, 1 bus: Škoda Auto → náves 13:34 (19 min, typed 273); náves → železniční stanice 13:55 (32 min, typed 294); železniční stanice → náměstí 18:25 (33 min, typed 84); náměstí → Škoda Auto 19:06 (36 min, typed 125).
 - **261 Trnov + 266**, every 480, 1 bus: as 261 autobusová stanice → náves 13:34 (19 min, typed 273); as 261 náves → autobusová stanice 13:55 (22 min, typed 294); as 266 autobusová stanice → Zákoutí hotel Orlice 15:10 (55 min, typed 369); as 261 Zákoutí hotel Orlice → autobusová stanice empty, no stops on the way (37 min).
-- Of the real trips leaving 12:00–20:00, 12 are within 10 minutes of a slot, further: 16:25 železniční stanice → náměstí (15 min); 18:25 železniční stanice → náměstí (15 min).
-- Buses 3 → 4.
+- Of the real trips leaving 12:00–20:00, 13 are within 10 minutes of a slot, further: 16:25 železniční stanice → náměstí (15 min).
+- Buses 3 → 3.
 
 ### 263
 
-4 / 4 on the two-hour pattern, every 120, 2 buses; both ends leave at the same minute, so one bus cannot do it. By Opočno, Podzámčí and the railway station, the road of the real trips to Česká Skalice (the 15:10 by Pohoří goes only to České Meziříčí). Kovárna, prodejna and the railway halt of Pohoří have no other typed bus, so the 15:10 is a line of its own, every 480, 1 bus; back at 15:34 by Pohoří and Pulice on the road of the real 6:32 from Česká Skalice, no real bus at that hour. Sending the two-hour line by Pohoří cost no bus but took Opočno railway station and Podzámčí away from the buses to Česká Skalice: taken back. Shorts to Opočno folded: 111, 313, 264 and 110 share that road.
+4 / 4 on the two-hour pattern, every 120, 2 buses; both ends leave at the same minute, so one bus cannot do it. By Opočno, Podzámčí and the railway station, the road of the real trips to Česká Skalice (the 15:10 by Pohoří goes only to České Meziříčí). Kovárna, prodejna and the railway halt of Pohoří have no other typed bus, so the 15:10 is a line of its own, every 480, 1 bus; back at 15:34 by Pohoří and Pulice on the road of the real 6:32 from Česká Skalice, no real bus at that hour. That bus stands free from 15:55: it also runs the 12:37 of 338 from Nové Město to Hradec Králové (20:37 in the evening) and comes back empty. Sending the two-hour line by Pohoří cost no bus but took Opočno railway station and Podzámčí away from the buses to Česká Skalice: taken back. Shorts to Opočno folded: 111, 313, 264 and 110 share that road.
 
 - Real, odd trip numbers: 12:35 autobusová stanice → náměstí; 13:20 autobusová stanice → železniční stanice; 14:00 autobusová stanice → náměstí; 14:35 autobusová stanice → náměstí; 15:10 autobusová stanice → autobusová stanice; 16:35 autobusová stanice → náměstí; 18:35 autobusová stanice → náměstí.
 - Real, even: 12:37 náměstí → autobusová stanice; 13:35 železniční stanice → autobusová stanice; 14:41 náměstí → autobusová stanice; 16:37 náměstí → autobusová stanice; 18:37 náměstí → autobusová stanice.
 - **263**, every 120, 2 buses: autobusová stanice → náměstí 12:35 14:35 16:35 18:35 (47 min, typed 94); náměstí → autobusová stanice 12:37 14:37 16:37 18:37 (48 min, typed 96).
-- **263 Pohoří**, every 480, 1 bus: autobusová stanice → autobusová stanice 15:10 (22 min, typed 369); autobusová stanice → autobusová stanice 15:34 (21 min, typed 393).
+- **263 Pohoří + 338**, every 480, 1 bus: as 263 autobusová stanice → autobusová stanice 15:10 (22 min, typed 369); as 263 autobusová stanice → autobusová stanice 15:34 (21 min, typed 393); as 338 Na Rychtě → Terminál HD 12:37 (73 min, typed 216); as 263 Terminál HD → autobusová stanice empty, no stops on the way (45 min).
 - Of the real trips leaving 12:00–20:00, 9 are within 10 minutes of a slot, further: 13:20 autobusová stanice → železniční stanice (45 min); 13:35 železniční stanice → autobusová stanice (24 min); 14:00 autobusová stanice → náměstí (35 min).
 - Buses 2 → 3.
 
 ### 265
 
-6 / 6 on two roads at Voděrady. As the real buses run: out straight, back round Ježkovice, and the other way round, each every 120 with one bus. Both run to and from Dobruška. Line 265: :43 out (real 15:43), Dobruška :32 back (real 12:28 and 14:28), 47 + 2 + 68 + 3 = 120 minutes, at Opočno 4 to 6 minutes after the real buses. Line 265 Ježkovice: :31 out on the road of the 12:24, Dobruška :39 back (Opočno :46, real 13:45 and 15:40), 66 + 2 + 49 + 3 = 120 minutes. Dobruška has a bus of 265 every hour, no bus more.
+6 / 6 on two roads at Voděrady. As the real buses run: out straight, back round Ježkovice, and the other way round, each every 120 with one bus. Both run to and from Dobruška. Line 265: :43 out (real 15:43), Dobruška :32 back (real 12:28 and 14:28), on the road of the 12:28 by Černíkovice, zámek, which had no other bus from Dobruška and Opočno, 47 + 2 + 65 + 6 = 120 minutes, at Opočno 4 to 6 minutes after the real buses. Line 265 Ježkovice: :31 out on the road of the 12:24, Dobruška :39 back (Opočno :46, real 13:45 and 15:40), 66 + 2 + 49 + 3 = 120 minutes. Dobruška has a bus of 265 every hour, no bus more.
 
 - Real, odd trip numbers: 12:28 autobusová stanice → železniční stanice; 13:45 náměstí → železniční stanice; 14:28 autobusová stanice → železniční stanice; 15:40 náměstí → železniční stanice; 16:35 náměstí → železniční stanice; 18:35 náměstí → náves.
 - Real, even: 12:24 železniční stanice → autobusová stanice; 13:36 železniční stanice → náměstí; 14:31 železniční stanice → náměstí; 15:43 železniční stanice → autobusová stanice; 16:35 železniční stanice → náměstí; 17:48 železniční stanice → náves.
-- **265**, every 120, 1 bus: železniční stanice → autobusová stanice 13:43 15:43 17:43 19:43 (47 min, typed 42); autobusová stanice → železniční stanice 12:32 14:32 16:32 18:32 (68 min, typed 91).
+- **265**, every 120, 1 bus: železniční stanice → autobusová stanice 13:43 15:43 17:43 19:43 (47 min, typed 42); autobusová stanice → železniční stanice 12:32 14:32 16:32 18:32 (65 min, typed 91).
 - **265 Ježkovice**, every 120, 1 bus: železniční stanice → autobusová stanice 12:31 14:31 16:31 18:31 (66 min, typed 90); autobusová stanice → železniční stanice 13:39 15:39 17:39 19:39 (49 min, typed 38).
 - Of the real trips leaving 12:00–20:00, 12 are within 10 minutes of a slot.
 - Buses 4 → 2.
 
 ### 270
 
-2 / 2. From Dobruška, as the 12:18 runs, so that Pohoří keeps two buses; the 14:19 passes Opočno at the real 14:38. Back on the road of the 6:54 to Dobruška.
+2 / 2, four rows of one trip each, so that the 12:18 has its road by Očelice and the 14:38 its road by Přepychy, 1 bus. From Dobruška, as the 12:18 runs, so that Pohoří keeps two buses; the 14:19 passes Opočno at the real 14:38. Back on the road of the 6:54 to Dobruška.
 
 - Real, odd trip numbers: 12:18 autobusová stanice → hostinec; 14:38 náměstí → hostinec.
 - Real, even: 13:04 hostinec → náměstí; 15:14 hostinec → náměstí.
-- **270**, every 480, 1 bus: autobusová stanice → hostinec 12:18 14:19 (40 min, typed 197 318); hostinec → autobusová stanice 13:04 15:14 (36 min, typed 243 373).
+- **270**, every 480, 1 bus: autobusová stanice → hostinec 12:18 (40 min, typed 197); hostinec → autobusová stanice 13:04 (36 min, typed 243); autobusová stanice → hostinec 14:19 (40 min, typed 318); hostinec → autobusová stanice 15:14 (36 min, typed 373).
 - Of the real trips leaving 12:00–20:00, 4 are within 10 minutes of a slot.
 - Buses 1 → 1.
 
@@ -435,7 +442,13 @@ One trip a day, 7:10; on the bus of 261 Trnov.
 
 ### 338
 
-Not modelled. Two trips a day, both one way: České Meziříčí 4:55 to Nové Město and Nové Město 12:37 by České Meziříčí and Černilov to Hradec Králové. On its road run 263 and 313 here, 305 and 337 (Náchodsko) and 112 (Hradecko · Jičínsko).
+Two trips a day, both one way. The 12:37 was the only bus from Městec, Skršice and Slavětín to Hradec Králové: typed on the free bus of 263 Pohoří, no bus more. The 4:55 from České Meziříčí to Nové Město is left off.
+
+- Real, odd trip numbers: 12:37 Na Rychtě → Terminál HD.
+- Real, even: none.
+- **263 Pohoří + 338**, every 480, 1 bus: as 263 autobusová stanice → autobusová stanice 15:10 (22 min, typed 369); as 263 autobusová stanice → autobusová stanice 15:34 (21 min, typed 393); as 338 Na Rychtě → Terminál HD 12:37 (73 min, typed 216); as 263 Terminál HD → autobusová stanice empty, no stops on the way (45 min).
+- Of the real trips leaving 12:00–20:00, 1 are within 10 minutes of a slot.
+- Buses 0 → on another card.
 
 ### MHD Kostelec nad Orlicí
 
@@ -449,13 +462,14 @@ Timetable from 1 January 2027. 3 out to Kozodry, 2 back, 2 rounds of the town, a
 
 ### MHD Týniště nad Orlicí 271
 
-One real bus runs 271 and 273 in turn. Joined it needs one bus, apart 2, and it fits in 4 rows: joined, everyone gets off at náměstí. Every 480 on the real minutes: 273 at 13:00, 14:20 and 15:15, 271 at 13:35 and 15:40; the 14:42 to Posádková správa (Monday to Thursday) is typed at 14:44 to Rašovice. Every 120 had moved the 14:20 and the 14:33 of Petrovice by 40 minutes. Back from Rašovice straight as the 13:53; from Křivice one rides round by Rašovice and is at náměstí at 16:10 (really 16:03). The loop round Lípa (14:05) is left off.
+One real bus runs 271 and 273 in turn. Joined it needs one bus, apart 2, and it fits in 4 rows: joined, everyone gets off at náměstí. Every 480 on the real minutes: 273 at 13:00, 14:20 and 15:15, 271 at 13:35 and 15:40; the 14:44 to Rašovice has no real bus. Every 120 had moved the 14:20 and the 14:33 of Petrovice by 40 minutes. Back from Rašovice straight as the 13:53; from Křivice one rides round by Rašovice and is at náměstí at 16:10 (really 16:03). Posádková správa was on no line (one round, Monday to Thursday), so a second bus runs 271 on three rows: the loop round Lípa 14:05 and the 14:42 to Posádková správa with the 15:06 back.
 
 - Real, odd trip numbers: 13:53 škola → náměstí; 14:05 náměstí → náměstí; 15:06 Posádková správa → náměstí; 15:52 hostinec → náměstí.
 - Real, even: 13:35 náměstí → škola; 14:42 náměstí → Posádková správa; 15:40 náměstí → hostinec.
 - **MHD Týniště 271 + 273**, every 480, 1 bus: as 665273 náměstí → autoservis 13:00 14:20 15:15 (12 min, typed 239 319 374); as 665273 autoservis → náměstí 13:13 14:33 15:28 (9 min, typed 252 332 387); as 665271 náměstí → škola 13:35 14:44 15:40 (17 min, typed 274 343 399); as 665271 škola → náměstí 13:53 15:02 15:58 (12 min, typed 292 361 417).
-- Of the real trips leaving 12:00–20:00, 5 are within 10 minutes of a slot, further: 14:05 náměstí → náměstí; 15:52 hostinec → náměstí (17 min).
-- Buses 1 → 1.
+- **MHD Týniště 271**, every 480, 1 bus: náměstí → náměstí 14:05 (15 min, typed 304); náměstí → Posádková správa 14:42 (11 min, typed 341); Posádková správa → náměstí 15:06 (9 min, typed 365).
+- Of the real trips leaving 12:00–20:00, 6 are within 10 minutes of a slot, further: 15:52 hostinec → náměstí (17 min).
+- Buses 1 → 2.
 
 ### MHD Týniště nad Orlicí 273
 
@@ -500,12 +514,13 @@ Two morning rounds; the 9:51 is on the bus of 210 Škoda.
 
 ### MHD Rychnov nad Kněžnou 665283
 
-4 loops: every 120, one bus. The part to Litohrady is on 207.
+4 loops, exact: 12:24, 14:05, 14:50 and 15:35, one bus (every 120 also needed one). The first goes on to Litohrady: 12:55 and 13:08 are on the bus of 207 Libel.
 
 - Real, odd trip numbers: 12:24 nemocnice → Litohrady; 14:05 nemocnice → nemocnice; 14:50 nemocnice → nemocnice; 15:35 nemocnice → nemocnice.
 - Real, even: 13:08 Litohrady → Staré náměstí.
-- **MHD Rychnov 665283**, every 120, 1 bus: nemocnice → nemocnice 12:05 14:05 16:05 18:05 (30 min, typed 64).
-- Of the real trips leaving 12:00–20:00, 1 are within 10 minutes of a slot, further: 12:24 nemocnice → Litohrady (19 min); 13:08 Litohrady → Staré náměstí (49 min); 14:50 nemocnice → nemocnice (45 min); 15:35 nemocnice → nemocnice (30 min).
+- **207 Libel + 665283**, every 480, 1 bus: as 207 železniční stanice → střed 14:10 (52 min, typed 309); as 207 železniční stanice → střed 19:05 (52 min, typed 124); as 665283 nemocnice → Litohrady 12:55 (12 min, typed 234); as 665283 Litohrady → nemocnice 13:08 (8 min, typed 247).
+- **MHD Rychnov 665283**, every 480, 1 bus: nemocnice → nemocnice 12:24 14:05 14:50 15:35 (30 min, typed 203 304 349 394).
+- Of the real trips leaving 12:00–20:00, 5 are within 10 minutes of a slot.
 - Buses 1 → 1.
 
 ### MHD Rychnov nad Kněžnou 665285
@@ -520,8 +535,3 @@ One trip a day, 11:45, at Jahodov 12:05. 205 runs to Jahodov but comes back by J
 
 ## Stops left off
 
-- Králova Lhota, u Javůrků (338): One trip a day, the 12:37 from Nové Město. The other stop of Králova Lhota is on 313.
-- Divec, obecní úřad (338): On this page one trip a day, the 12:37 from Nové Město. The other stop of Divec, at the turn-off, is on 111, and town line 5 of Hradec Králové runs to Divec.
-- Lípa nad Orlicí, MŠ (MHD Týniště nad Orlicí 271): One trip a day, the 14:05 round Lípa. The other stops of Lípa are on 210 and 115.
-- Lípa nad Orlicí, u Bartošů (MHD Týniště nad Orlicí 271): One trip a day, the 14:05 round Lípa. The other stops of Lípa are on 210 and 115.
-- Týniště nad Orlicí, Posádková správa (MHD Týniště nad Orlicí 271): In the afternoon one round from Monday to Thursday, 14:42 from náměstí and 15:06 back; besides an early one at 5:30.

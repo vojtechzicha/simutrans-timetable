@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 143; ok 102, EMPTY 41, MORE 0, FEWER 0; failing legs FIXABLE 30, IRREGULAR 11. (-) = window slot without a real departure within 3 min.
+Timed legs: 143; ok 101, EMPTY 42, MORE 0, FEWER 0; failing legs FIXABLE 30, IRREGULAR 12. (-) = window slot without a real departure within 3 min.
 
-## hradecko-jicinsko: 143 timed legs, 102 ok, 41 EMPTY, 0 MORE, 0 FEWER (0 auto, 143 hand); failing: 30 FIXABLE, 11 IRREGULAR
+## hradecko-jicinsko: 143 timed legs, 101 ok, 42 EMPTY, 0 MORE, 0 FEWER (0 auto, 143 hand); failing: 30 FIXABLE, 12 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -26,7 +26,8 @@ Timed legs: 143; ok 102, EMPTY 41, MORE 0, FEWER 0; failing legs FIXABLE 30, IRR
 | 150 | 150 | 90 | Jičín, autobusová stanice → Terminál HD | EMPTY | hand | 14:40 16:10(-) | 14:40 15:40 | FIXABLE: every 60 :40 (7 exact over the day) |
 | 151 | 151 | 120 | Nový Bydžov, Terminál HD → sokolovna | EMPTY | hand | 16:05(-) | 16:00 | FIXABLE: every 120 0:00 (3 exact over the day) |
 | 151 | 151 | 120 | Chlumec nad Cidlinou, sokolovna → Terminál HD | EMPTY | hand | 15:36(-) |  | IRREGULAR |
-| 530 | 530 Valdov | 480 | Nová Paka, autobusová stanice → náměstí | EMPTY | hand | 13:30(-) | 14:13 15:10 | FIXABLE: every 60 :10 (5 exact over the day) |
+| 530 | 530 Valdov | 480 | Lázně Bělohrad, náměstí → autobusová stanice | EMPTY | hand | 14:05(-) |  | IRREGULAR |
+| 530 | 530 Valdov | 480 | Nová Paka, autobusová stanice → náměstí | EMPTY | hand | 13:30(-) 15:10 | 14:13 15:10 | FIXABLE: every 60 :10 (5 exact over the day) |
 | 508 | 508 | 80 | Jičín, autobusová stanice → náměstí | EMPTY | hand | 16:05(-) | 15:45 16:45 | FIXABLE: every 60 :45 (7 exact over the day) |
 | 508 | 508 | 80 | Vysoké Veselí, náměstí → autobusová stanice | EMPTY | hand | 15:24(-) 16:44(-) | 15:35 16:35 | FIXABLE: every 60 :35 (7 exact over the day) |
 | 509 | 509 | 120 | Jičín, autobusová stanice → autobusová stanice | EMPTY | hand | 15:00(-) | 14:40 15:40 | FIXABLE: every 60 :40 (4 exact over the day) |

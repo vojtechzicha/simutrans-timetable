@@ -69,10 +69,30 @@ def full(x):
 def OPER(o):
     """the operator as the timetable names it, without the legal form"""
     return re.sub(r',?\s*(spol\.\s*)?(s\.?\s*r\.\s*o\.|a\.\s*s\.|Sp\. z o\.o\.)\s*$', '', o).strip()
+def coded(z, K):
+    """'Veliš, škola' -> 'Veliš [JC], škola' (K = {place or full stop name: code})"""
+    t, c, r = z.partition(', '); k = K.get(z) or K.get(t)
+    return f'{t} [{k}]{c}{r}' if k else z
+def coded_text(txt, names, K):
+    """the same in a sentence: only full stop names with a comma, and not as the end of a longer name ('Červený Kostelec, odbočka …')"""
+    for z in sorted((z for z in names if ', ' in z and coded(z, K) != z), key=len, reverse=True):
+        def f(m, z=z): w = re.findall(r'(\w+) $', txt_[0][:m.start()]); return m[0] if w and w[0][0].isupper() else coded(z, K)
+        txt_ = [txt]; txt = re.sub(re.escape(z), f, txt)
+    return txt
 class Region:
     def __init__(s, folder):
         D = os.path.join(PIPE, folder, 'data', 'derived'); ld = lambda n: json.load(open(os.path.join(D, n), encoding='utf-8'))
         s.S = ld('schedule.json'); s.cov = s.S.pop('_coverage'); s.C = ld('line_class.json'); s.R = ld('roster.json')
+        K = json.load(open(os.path.join(HERE, 'data', 'stop_codes.json'), encoding='utf-8')).get(folder)          # okres codes behind a place of a name that exists twice
+        if K:
+            cd = lambda z: coded(z, K)
+            NM = {re.sub(r' \d\.\d$', '', z) for x in s.S.values() for y in x.get('sim', []) for g in y['legs'] for z in g.get('stops') or []}; tx = lambda t: coded_text(t, NM, K) if t else t
+            for x in s.S.values():
+                if x.get('note'): x['note'] = tx(x['note'])
+                for y in x.get('sim', []):
+                    if y.get('why'): y['why'] = tx(y['why'])
+                    y['waits'] = {cd(k): v for k, v in y.get('waits', {}).items()}
+                    for g in y['legs']: g.update({k: cd(g[k]) for k in ('fr', 'to') if g.get(k)}, stops=[cd(z) for z in g.get('stops') or []])
         s.CF = json.load(open(os.path.join(PIPE, folder, 'config.json'), encoding='utf-8')); s.lab = s.CF.get('line_labels', {}); s.pk = collections.Counter(); s.units = []
         ST_ = json.load(open(os.path.join(PIPE, 'cr-plan', 'data', 'derived', 'structure.json'), encoding='utf-8'))['sheets'].get(folder, {})
         s.kraj = ST_.get('kraj', 'PAK'); s.clear = s.kraj == 'HKK'      # clearer words of the last reader (22 Dec 2026): a row no real bus starts, a closing sentence under every stop list, buses that start on the way. The other kraje take them when they are redesigned: every card's text is in the hash of its built mark
@@ -125,7 +145,7 @@ class Region:
                 f'<span class="addn"{" style=" + chr(34) + "color:var(--ok)" + chr(34) if v["src"] == "seen" else ""}>{E(v["why"])}</span></li>')
     def card(s, l, title=None):
         x = s.S[l]; c = s.C[l]; need = sum(y['need'] for y in x['sim']); ops = c.get('ops') or sorted({OPER(s.SC[k]['operator']) for k in c['lics'] if k in s.SC})      # 'ops' in line_class.json: licences of one number with different operators
-        b = f'<p class="lnote"><b>{len(x["sim"])} Simutrans line{"s" if len(x["sim"]) > 1 else ""}:</b> ' + '; '.join(f'{E(y["name"])} every {y["every"]}, {y["need"]} bus{"es" if y["need"] > 1 else ""}' for y in x['sim']) + '.</p>'
+        b = f'<p class="lnote"><b>{len(x["sim"])} Simutrans line{"s" if len(x["sim"]) > 1 else ""}:</b> ' + '; '.join(f'{E(y["name"])} every {y["every"]}, {y["need"]} bus{"es" if y["need"] > 1 else ""}' for y in x['sim']) + '.</p>' if x['sim'] else ''  # a card with only a note (Vysočina 121, 132)
         if x.get('note'): b += f'<p class="lnote">{E(x["note"])}</p>'
         for y in x['sim']:
             waits = '; '.join(f'{E(k.split(", ")[0] + (", " + k.split(", ")[1] if ", " in k else ""))} {", ".join(map(str, v))} min' for k, v in y['waits'].items())

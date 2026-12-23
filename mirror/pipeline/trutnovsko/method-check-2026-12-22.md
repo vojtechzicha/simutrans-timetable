@@ -4,10 +4,12 @@ Timetable: export of 22 Dec 2026, Tue 12 Jan 2027 (every licence of a number; 10
 
 ## Summary
 
-- Simutrans lines 58 → 61, timed rows 157 → 132, every-480 lines 36 → 25, buses 90 → 83. The draft held 425 and 405 too (8 buses, 2 lines), and not 408 to Adršpach.
+- Simutrans lines 58 → 61, timed rows 157 → 132, every-480 lines 36 → 24, buses 90 → 82. The draft held 425 and 405 too (8 buses, 2 lines), and not 408 to Adršpach.
 - Run-ons marked "přímý vůz" (`registers/HKK/through.tsv`): 22 with the second trip 12:00-20:00, each in `through-links.tsv`: typed 301 + 421 (5 links), 407 + 451 (2), 423 + 424 (2), the same number going on (402, 417, 460: 5 links); 371 + 408 (6) typed on Náchodsko; two single links dropped. The three joins run every 120, so they add no every-480 line.
 - Second round, 22 Dec, 22:30, after the independent review (`registers/HKK/2026-12-22/reports/review-trutnovsko.md`) and `briefs/RULINGS.md`: every exact row on its own real road (422, 417, 401 Křenov), 414 as the real round, 406 by Stav, 460 to the railway station, 401, 413 and 301 as one line each (3 buses less), 404, MHD Trutnov 7 and MHD Dvůr Králové 2 exact, 403 by Janské Lázně and 407 every hour (1 bus more each). Buses 83 → 82.
 - Third round, 22:40, after the confirm report: 457 on a card of its own (1 bus), 975 back by Bukovina u Čisté and the Martinice railway station, four sentences. Buses 82 → 83. After it: Smiřice, Trotina on 410, and one sentence on 301 under To check.
+- 23 Dec, 0:30, after the mended `settle_check.py` and `far_check.py` (`registers/PLK`): 423 runs on to Tmavý Důl every two hours again (1 bus more), three real trips named on 410 and 460. Buses 83 → 84.
+- 23 Dec, 1:00: the coach 330801 is left out (last recorded on 26 August 2021, 3 records in all; `kb/rules/bus-sheets.md`: no record for a year or more). Its card and 2 buses are gone, no other value changed. Buses 84 → 82.
 - The draft joins without a mark went apart: 453 + 410 (Pec 13:08 → 13:18, 15:08 → 15:18), 403 + 453 (Malá Úpa, 4 to 20 minutes), 452 + 413 (Vrchlabí 15:47 → 15:50, once), MHD Trutnov 1 + 5 (1 minute, three times, three places). Apart they need no more buses than joined with every trip typed: 453 + 410 every 120 would take 4 buses for 5, but the three trips of 453 to and from Malá Úpa then need a line of their own (a tie, so apart).
 - Every licence of every number is read (406, 408 three; 301, 407, 410, 419, 451, 460, 522, 975 two or three). 691422, a second licence of 422 (Úpice – Trutnov), runs only from June 2027.
 - Season: every licence was read for seven Tuesdays from January to November 2027. Only 169223 differs (16:45 from Pec in January to March and July, August; 17:10 otherwise), and the five Špindlerův Mlýn town and ski lines end in March.
@@ -20,14 +22,14 @@ Departures 12:00-20:00 on the stretch, each way (there / back), all Simutrans li
 |---|---|---|---|---|---|
 | 169223 | Kuks, odbočka – Trutnov, bus st. | 3 / 4 | 2 / 2 | 169223 e480 | 2 → 2 |
 | 169230 | Vrchlabí, Herlíkovice – Špindlerův Mlýn, Volský Důl Kukačka | 1 / 1 | 1 / 1 | 169230 e480 | 1 → 1 |
-| 330801 | Kopidlno, náměstí – Jičín, bus st. | 0 / 1 | 1 / 1 | 330801 e480 | 2 → 2 |
+| 330801 | Kopidlno, náměstí – Jičín, bus st. | 0 / 1 | 0 / 0 | – | 2 → 0 |
 | 406 | Hostinné, bus st. – Hostinné, rail. st. | 10 / 11 | 11 / 11 | 406 e90; 406 Nová Paka e480 | 4 → 4 |
 | 522 | Miletín, náměstí – Červená Třemešná, Jahodná | 7 / 8 | 8 / 8 | 522 e120; 522 Lanžov e120 | 4 → 2 |
 | 408 | Radvanice, bus st. – Radvanice, rail. st. | 4 / 5 | 1 / 1 | 408 Jívka e480 | 1 → 1 |
 | 301 | Úpice, most F. L. Riegra – Úpice, Veselka | 6 / 8 | 8 / 8 | 301 e120; 301 + 421 e120 | 5 → 3 |
 | 421 | Havlovice, obecní úřad – Havlovice, lávka | 9 / 10 | 4 / 4 | – | 0 → 0 |
 | 422 | Hajnice, rozcestí Maršov – Hajnice, Kyje | 2 / 2 | 2 / 2 | 422 e480 | 1 → 1 |
-| 423 | Úpice, most F. L. Riegra – Úpice, most II. odboje | 6 / 7 | 8 / 12 | 423 e60; 423 + 424 e120 | 1 → 2 |
+| 423 | Úpice, most F. L. Riegra – Úpice, most II. odboje | 6 / 7 | 8 / 12 | 423 e120; 423 Tmavý Důl e120; 423 + 424 e120 | 1 → 3 |
 | 424 | Úpice, Sychrov – Úpice, most II. odboje | 4 / 3 | 3 / 3 | 424 e480 | 0 → 1 |
 | 451 | Choustníkovo Hradiště – Dvůr Králové, Zboží | 3 / 4 | 4 / 4 | – | 3 → 0 |
 | 975 | Jilemnice, bus st. – Jilemnice, pod rail. st. | 3 / 4 | 4 / 4 | 975 e240; 975 Souvrať e240 | 2 → 2 |
@@ -89,10 +91,9 @@ Once each way, exact.
 
 ### 330801
 
-Once each way, exact; ends at Hlavní nádraží, empty to Černý Most.
+
 
 - Draft: 330801 (every 480, 2 rows, 2 b).
-- **330801**, every 480, 2 buses: Praha, Černý Most → Malá Úpa, Pomezní Boudy 15:00 (typed 359), 190 min; Malá Úpa, Pomezní Boudy → Praha, Hlavní nádraží 15:30 (typed 389), 235 min; Praha, Hlavní nádraží → Praha, Černý Most without a time, empty, 25 min.
 - Real trips that leave 12:00-20:00 (1): 15:30 Pomezní Boudy → Hlavní nádraží.
 
 ### 406
@@ -106,11 +107,11 @@ Every 120 needs 3 buses as well and gives 4 of 5 trips; every 90 gives 5 or 6 wi
 
 ### 522
 
-Every 60 fits the real :35 and holds the short trips to Miletín. Lanžov has stops of its own: the hourly line alternates (every 120 each, 1 bus each), which costs no bus; the straight road then has 4 departures for 5 real ones from Dvůr Králové, the village Bílé Poličany 8. Lanžov on its real minutes beside an hourly line: 3 buses.
+Every 60 fits the real :35 and holds the short trips to Miletín. Lanžov has stops of its own: the hourly line alternates (two lines every 120, 1 bus each), which costs no bus; each line goes by Lanžov one way, so that both real Lanžov trips are typed (12:30 as 12:35 from Dvůr Králové, 14:35 exact from Hořice). The straight road has 4 departures for 5 real ones from Dvůr Králové and 4 for 4 from Hořice. Turns 9 to 17 minutes. Lanžov on its real minutes beside an hourly line: 3 buses.
 
 - Draft: 522 (every 480, 2 rows, 3 b); 522 Lanžov (every 480, 2 rows, 1 b).
-- **522**, every 120, 1 bus: Dvůr Králové, bus st. → Hořice, bus st. 13:35 15:35 17:35 19:35 (typed 34), 43 min; Hořice, bus st. → Dvůr Králové, bus st. 12:35 14:35 16:35 18:35 (typed 94), 45 min.
-- **522 Lanžov**, every 120, 1 bus: Dvůr Králové, bus st. → Hořice, bus st. 12:35 14:35 16:35 18:35 (typed 94), 48 min; Hořice, bus st. → Dvůr Králové, bus st. 13:35 15:35 17:35 19:35 (typed 34), 51 min.
+- **522**, every 120, 1 bus: Dvůr Králové, bus st. → Hořice, bus st. 13:35 15:35 17:35 19:35 (typed 34), 43 min; Hořice, bus st. → Dvůr Králové, bus st. 12:35 14:35 16:35 18:35 (typed 94), 51 min.
+- **522 Lanžov**, every 120, 1 bus: Dvůr Králové, bus st. → Hořice, bus st. 12:35 14:35 16:35 18:35 (typed 94), 48 min; Hořice, bus st. → Dvůr Králové, bus st. 13:35 15:35 17:35 19:35 (typed 34), 45 min.
 - Real trips that leave 12:00-20:00 (15): 12:30 bus st. → bus st.; 12:35 bus st. → bus st.; 13:35 bus st. → bus st.; 13:35 bus st. → bus st.; 14:10 bus st. → náměstí; 14:27 náměstí → bus st.; 14:35 bus st. → bus st.; 14:35 bus st. → bus st.; 15:35 bus st. → bus st.; 15:35 bus st. → bus st.; 16:35 bus st. → bus st.; 16:35 bus st. → bus st.; 17:23 bus st. → náměstí; 17:35 bus st. → bus st.; 18:23 bus st. → náměstí.
 
 ### 408
@@ -146,10 +147,11 @@ Two rounds, exact, four rows: back at 14:17 through Radeč (its only bus there),
 
 ### 423
 
-Every 60 at Malé Svatoňovice :05 and Úpice :38 is what 423 and 424 give together (7 / 7); the hourly bus reaches Suchovršice, 1 bus. The round Tmavý Důl 14:19 → 15:32 with its two marked run-ons is one Simutrans line, every 120: Tmavý Důl 4 / 4 for 3 / 3 real, Odolov 4 / 4 for 4 / 4, Bohuslavice – Velké Svatoňovice 4. Velké Svatoňovice, pomník has 3 direct buses to Úpice for 4 real ones; Velké Svatoňovice, Valy has the hourly 423.
+Malé Svatoňovice :05 and Úpice :38 hourly is what 423 and 424 give together (7 / 7). In odd hours the bus goes on to Odolov and Tmavý Důl, exact at Úpice 13:38, 15:38, 17:38 and at Malé Svatoňovice 15:05, 17:05, 19:05 back; in even hours it turns at Malé Svatoňovice. Two lines every 120, 1 bus each; one hourly line to Malé Svatoňovice took 1 bus, but Úpice and Batňovice had no straight bus to Petrovice, Strážkovice, Odolov and Tmavý Důl (3 real). The real wait of 12 to 15 minutes at Malé Svatoňovice is left out (29 minutes for 41 and 44). The round Tmavý Důl 14:19 → 15:32 with its two marked run-ons is one Simutrans line, every 120. Velké Svatoňovice, pomník has 3 direct buses to Úpice for 4 real ones; Velké Svatoňovice, Valy has the hourly 423.
 
 - Draft: 423 + 424 (every 480, 7 rows, 1 b).
-- **423**, every 60, 1 bus: Malé Svatoňovice, rail. st. → Suchovršice, hasičská zbrojnice 12:05 13:05 14:05 15:05 16:05 17:05 18:05 19:05 (typed 4), 16 min; Suchovršice, hasičská zbrojnice → Malé Svatoňovice, rail. st. 12:33 13:33 14:33 15:33 16:33 17:33 18:33 19:33 (typed 32), 17 min.
+- **423**, every 120, 1 bus: Malé Svatoňovice, rail. st. → Suchovršice, hasičská zbrojnice 12:05 14:05 16:05 18:05 (typed 64), 16 min; Suchovršice, hasičská zbrojnice → Malé Svatoňovice, rail. st. 12:33 14:33 16:33 18:33 (typed 92), 17 min.
+- **423 Tmavý Důl**, every 120, 1 bus: Suchovršice, hasičská zbrojnice → Rtyně v Podkrkonoší, Tmavý Důl 13:33 15:33 17:33 19:33 (typed 32), 29 min; Rtyně v Podkrkonoší, Tmavý Důl → Suchovršice, hasičská zbrojnice 12:52 14:52 16:52 18:52 (typed 111), 29 min.
 - **423 + 424**, every 120, 1 bus: Rtyně v Podkrkonoší, Tmavý Důl → Úpice, most F. L. Riegra 12:19 14:19 16:19 18:19 (typed 78), 26 min; Úpice, most F. L. Riegra → Malé Svatoňovice, rail. st. without a time, as 424, 32 min; Malé Svatoňovice, rail. st. → Rtyně v Podkrkonoší, Tmavý Důl without a time, as 423, 12 min.
 - Real trips that leave 12:00-20:00 (15): 13:05 rail. st. → hasičská zbrojnice; 13:33 hasičská zbrojnice → Tmavý Důl; 14:19 Tmavý Důl → most F. L. Riegra; 14:37 Veselka → rail. st.; 15:05 rail. st. → hasičská zbrojnice; 15:20 rail. st. → Tmavý Důl; 15:26 hasičská zbrojnice → most F. L. Riegra; 15:38 most F. L. Riegra → Odolov; 15:40 Tmavý Důl → hasičská zbrojnice; 16:30 hasičská zbrojnice → rail. st.; 16:43 Odolov → hasičská zbrojnice; 17:37 Veselka → Tmavý Důl; 18:05 rail. st. → Veselka; 18:37 Veselka → rail. st.; 18:42 Tmavý Důl → most F. L. Riegra.
 
@@ -487,4 +489,4 @@ No repeating minute, two buses. To odbočka Strážné every 90 (five trips each
 - `spacing_check.py` with Náchodsko, Hradecko · Jičínsko and Rychnovsko: no pair of this page. By hand (rings and joined lines): Trutnov – Dvůr Králové 410 at :10 and :18, 407 at :35; back 410 at :12 and :15, 407 at :43 and :49; Trutnov – Úpice :35 / :40 in turn, 300 at :05; Úpice – Trutnov 301 :50 and :01, 300 :31; 401 against 400 as in reality (:33 / :30).
 - `double_check.py`: four pairs, one to four doubled minutes each, at an every-60 to every-120 line with a town line or a coach; no real trip is lost by them.
 - One bus followed round every changed line: the smallest turns are 1 minute where the real bus does it (417 at Libotov, 414 at Starobucké Debrné, 404 at Janské Lázně), 2 on 422, 3 on 413 and MHD Dvůr Králové 2, 6 on 401, 7 on 301.
-- `branch_check.py` and `path_check.py`: 8 slots of interval lines whose real trip takes another road, named on the cards. `step4`: 36 of 132 rows with a slot without a real bus in their two hours, the price of the plain intervals.
+- `branch_check.py` and `path_check.py`: 8 slots of interval lines whose real trip takes another road, named on the cards. `step4`: 36 of 134 rows with a slot without a real bus in their two hours, the price of the plain intervals.

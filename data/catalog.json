@@ -6207,7 +6207,7 @@
    "planId": "hradec",
    "summary": "The trolleybuses and buses of Hradec Králové: 24 lines on regular intervals at their real frequency, 74 vehicles, 41 of them seen on their line.",
    "pipeline": "pipeline/kraj",
-   "build": "python3 -X utf8 registers/HKK/roster_types.py (vehicles by type while the register cannot be read; then merge.py + roster.py 2026-12-22 and delete registers/HKK/TYPES_ONLY); SIMU_REPO=<clean clone> python3 registers/HKK/pages.py [page] (from pipeline/; --draft builds into a temporary folder)",
+   "build": "SIMU_REPO=<clean clone> python3 registers/HKK/build_all.py (from pipeline/; all five pages: buses with roster_types.py, merge.py and roster.py 2026-12-22, then the pages side by side; --draft builds into $HKK_DRAFTS). One page: registers/HKK/pages.py <page>",
    "vehicleDay": "live map of Hradec Králové 22 Dec 2026, 20:46–23:00 (registers/HKK/live); type of each fleet number from the pakset",
    "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and two confirmations, then the kraj-wide checks and two last readers. The next step: the afternoon log of 23 Dec (13:00–18:00) for the vehicles of every line and for 10 + 11 (hradec/scripts/07_turns.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
@@ -6233,15 +6233,20 @@
    "planId": "hradecko-jicinsko",
    "summary": "The regional and town buses of Hradecko, Novobydžovsko, Jičínsko, Hořicko and Novopacko, two coaches, and the trains 020, 028, 031, 040, 041 and 046.",
    "pipeline": "pipeline/kraj",
-   "build": "python3 -X utf8 registers/HKK/roster_types.py (vehicles by type while the register cannot be read; then merge.py + roster.py 2026-12-22 and delete registers/HKK/TYPES_ONLY); SIMU_REPO=<clean clone> python3 registers/HKK/pages.py [page] (from pipeline/; --draft builds into a temporary folder)",
-   "vehicleDay": "operators' fleets by type, October 2026 (counts in the pakset's family.yaml); which bus runs which line is still to come",
+   "build": "SIMU_REPO=<clean clone> python3 registers/HKK/build_all.py (from pipeline/; all five pages: buses with roster_types.py, merge.py and roster.py 2026-12-22, then the pages side by side; --draft builds into $HKK_DRAFTS). One page: registers/HKK/pages.py <page>",
+   "vehicleDay": "seznam-autobusu.cz, read 22 and 23 Dec 2026 in the owner's Chrome (registers/HKK/2026-12-22: records per licence since 1 Sep 2026, fleets of the four operators)",
    "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027)",
-   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and two confirmations, then the kraj-wide checks and two last readers. The vehicle register asked for a person in the browser on 22 Dec, 22:43, after 73 licences (registers/HKK/2026-12-22/raw_records.json): real buses per line follow. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and two confirmations, then the kraj-wide checks and two last readers. On 23 Dec the checks were run again with village parts kept apart from their town (registers/PLK/settle_check.py, far_check.py, audit/share_check.py); the gaps they showed are mended or named on the page. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
      "at": "2026-12-22T22:13:00.000Z",
      "version": 1,
      "note": "first publish"
+    },
+    {
+     "at": "2026-12-23T00:01:00.000Z",
+     "version": 2,
+     "note": "real buses from the vehicle register; 511 + 512, 507, 513, 524 and 530 by Valdov nearer to the real minutes"
     }
    ]
   },
@@ -6259,15 +6264,20 @@
    "planId": "nachodsko",
    "summary": "The regional and town buses of Náchodsko, Broumovsko, Jaroměřsko and Novoměstsko, 305 to Praha, and the trains 026 and 027.",
    "pipeline": "pipeline/kraj",
-   "build": "python3 -X utf8 registers/HKK/roster_types.py (vehicles by type while the register cannot be read; then merge.py + roster.py 2026-12-22 and delete registers/HKK/TYPES_ONLY); SIMU_REPO=<clean clone> python3 registers/HKK/pages.py [page] (from pipeline/; --draft builds into a temporary folder)",
-   "vehicleDay": "operators' fleets by type, October 2026 (counts in the pakset's family.yaml); which bus runs which line is still to come",
+   "build": "SIMU_REPO=<clean clone> python3 registers/HKK/build_all.py (from pipeline/; all five pages: buses with roster_types.py, merge.py and roster.py 2026-12-22, then the pages side by side; --draft builds into $HKK_DRAFTS). One page: registers/HKK/pages.py <page>",
+   "vehicleDay": "seznam-autobusu.cz, read 22 and 23 Dec 2026 in the owner's Chrome (registers/HKK/2026-12-22: records per licence since 1 Sep 2026, fleets of the four operators)",
    "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027)",
-   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and two confirmations, then the kraj-wide checks and two last readers. The vehicle register asked for a person in the browser on 22 Dec, 22:43, after 73 licences (registers/HKK/2026-12-22/raw_records.json): real buses per line follow. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and two confirmations, then the kraj-wide checks and two last readers. On 23 Dec the checks were run again with village parts kept apart from their town (registers/PLK/settle_check.py, far_check.py, audit/share_check.py); the gaps they showed are mended or named on the page. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
      "at": "2026-12-22T22:13:00.000Z",
      "version": 1,
      "note": "first publish"
+    },
+    {
+     "at": "2026-12-23T00:01:00.000Z",
+     "version": 2,
+     "note": "real buses from the vehicle register; eight more real trips (351, 352, 361, 421, 383)"
     }
    ]
   },
@@ -6285,15 +6295,20 @@
    "planId": "rychnovsko",
    "summary": "The regional and town buses of Rychnovsko, Dobrušsko, Kostelecko and the Orlické hory, and the trains 021, 023 and 026.",
    "pipeline": "pipeline/kraj",
-   "build": "python3 -X utf8 registers/HKK/roster_types.py (vehicles by type while the register cannot be read; then merge.py + roster.py 2026-12-22 and delete registers/HKK/TYPES_ONLY); SIMU_REPO=<clean clone> python3 registers/HKK/pages.py [page] (from pipeline/; --draft builds into a temporary folder)",
-   "vehicleDay": "operators' fleets by type, October 2026 (counts in the pakset's family.yaml); which bus runs which line is still to come",
+   "build": "SIMU_REPO=<clean clone> python3 registers/HKK/build_all.py (from pipeline/; all five pages: buses with roster_types.py, merge.py and roster.py 2026-12-22, then the pages side by side; --draft builds into $HKK_DRAFTS). One page: registers/HKK/pages.py <page>",
+   "vehicleDay": "seznam-autobusu.cz, read 22 and 23 Dec 2026 in the owner's Chrome (registers/HKK/2026-12-22: records per licence since 1 Sep 2026, fleets of the four operators)",
    "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027)",
-   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and two confirmations, then the kraj-wide checks and two last readers. The vehicle register asked for a person in the browser on 22 Dec, 22:43, after 73 licences (registers/HKK/2026-12-22/raw_records.json): real buses per line follow. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and two confirmations, then the kraj-wide checks and two last readers. On 23 Dec the checks were run again with village parts kept apart from their town (registers/PLK/settle_check.py, far_check.py, audit/share_check.py); the gaps they showed are mended or named on the page. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
      "at": "2026-12-22T22:13:00.000Z",
      "version": 1,
      "note": "first publish"
+    },
+    {
+     "at": "2026-12-23T00:01:00.000Z",
+     "version": 2,
+     "note": "real buses from the vehicle register; new lines 115 Blešno, 207 Libel, 225 Deštné and MHD Týniště 271, and a dozen more real trips"
     }
    ]
   },
@@ -6309,12 +6324,12 @@
    "region": "Královéhradecký kraj",
    "kind": "kraj",
    "planId": "trutnovsko",
-   "summary": "The regional and town buses of Trutnovsko, Vrchlabsko, Dvorsko and the Krkonoše, ski buses, five coaches, and the trains R10, R14, 032, 043, 044 and 047.",
+   "summary": "The regional and town buses of Trutnovsko, Vrchlabsko, Dvorsko and the Krkonoše, ski buses, seven coaches, and the trains R10, R14, 032, 043, 044 and 047.",
    "pipeline": "pipeline/kraj",
-   "build": "python3 -X utf8 registers/HKK/roster_types.py (vehicles by type while the register cannot be read; then merge.py + roster.py 2026-12-22 and delete registers/HKK/TYPES_ONLY); SIMU_REPO=<clean clone> python3 registers/HKK/pages.py [page] (from pipeline/; --draft builds into a temporary folder)",
-   "vehicleDay": "operators' fleets by type, October 2026 (counts in the pakset's family.yaml); which bus runs which line is still to come",
+   "build": "SIMU_REPO=<clean clone> python3 registers/HKK/build_all.py (from pipeline/; all five pages: buses with roster_types.py, merge.py and roster.py 2026-12-22, then the pages side by side; --draft builds into $HKK_DRAFTS). One page: registers/HKK/pages.py <page>",
+   "vehicleDay": "seznam-autobusu.cz, read 22 and 23 Dec 2026 in the owner's Chrome (registers/HKK/2026-12-22: records per licence since 1 Sep 2026, fleets of the four operators)",
    "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027)",
-   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and two confirmations, then the kraj-wide checks and two last readers. The vehicle register asked for a person in the browser on 22 Dec, 22:43, after 73 licences (registers/HKK/2026-12-22/raw_records.json): real buses per line follow. The trains stand since 15 Dec 2026; 020, 031 Jaroměř, 031 Os and V41 moved to Hradecko · Jičínsko on 22 Dec with their marks. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and two confirmations, then the kraj-wide checks and two last readers. On 23 Dec the checks were run again with village parts kept apart from their town (registers/PLK/settle_check.py, far_check.py, audit/share_check.py); the gaps they showed are mended or named on the page. The trains stand since 15 Dec 2026; 020, 031 Jaroměř, 031 Os and V41 moved to Hradecko · Jičínsko on 22 Dec with their marks. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
      "at": "2026-12-15T18:10:00.000Z",
@@ -6325,6 +6340,11 @@
      "at": "2026-12-22T22:13:00.000Z",
      "version": 2,
      "note": "the whole page: buses, coaches and all trains"
+    },
+    {
+     "at": "2026-12-23T00:01:00.000Z",
+     "version": 3,
+     "note": "real buses from the vehicle register; new line 423 Tmavý Důl; coaches 169221 and 790803"
     }
    ]
   },

@@ -607,7 +607,13 @@ def changes(x, lid):
         while k < len(seq) and (first + k) % len(seq) not in pr:
             blk.append((first + k) % len(seq))
             k += 1
-        step.append((int(num(last)), 1, f"after entry {num(last)} ({_short(last['stop'])}) add: " + ' – '.join(_words(seq[z], iv, tr[z]) for z in blk)))
+        at, name, ents = int(num(last)), _short(last['stop']), SAVE_ENT[str(lid)]
+        j = at  # waypoints on the way to a stop that goes keep their place before the new stops (from jr27_plk.py, 23 Dec 2026)
+        while j < len(ents) and ents[j]['stop'].startswith('['):
+            j += 1
+        if at < j < len(ents) and j + 1 in {g[0] for g in gone}:
+            at, name = j, 'waypoint'
+        step.append((at, 1, f"after entry {at} ({name}) add: " + ' – '.join(_words(seq[z], iv, tr[z]) for z in blk)))
     leave, auto = [], []
     for i, q in enumerate(seq):
         if i not in pr:

@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 132; ok 95, EMPTY 36, MORE 0, FEWER 1; failing legs FIXABLE 26, IRREGULAR 11. (-) = window slot without a real departure within 3 min.
+Timed legs: 132; ok 97, EMPTY 34, MORE 0, FEWER 1; failing legs FIXABLE 26, IRREGULAR 9. (-) = window slot without a real departure within 3 min.
 
-## trutnovsko: 132 timed legs, 95 ok, 36 EMPTY, 0 MORE, 1 FEWER (0 auto, 132 hand); failing: 26 FIXABLE, 11 IRREGULAR
+## trutnovsko: 132 timed legs, 97 ok, 34 EMPTY, 0 MORE, 1 FEWER (0 auto, 132 hand); failing: 26 FIXABLE, 9 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -30,8 +30,6 @@ Timed legs: 132; ok 95, EMPTY 36, MORE 0, FEWER 1; failing legs FIXABLE 26, IRRE
 | 301 | 301 | 120 | Červený Kostelec, autobusová stanice → autobusová stanice | EMPTY | hand | 14:35(-) | 14:30 | FIXABLE: every 480 6:30 (2 exact over the day) |
 | 301 | 301 + 421 | 120 | Maršov u Úpice, garáž → most F. L. Riegra | EMPTY | hand | 14:31(-) |  | IRREGULAR |
 | 423 | 423 + 424 | 120 | Rtyně v Podkrkonoší, Tmavý Důl → most F. L. Riegra | EMPTY | hand | 16:19(-) | 15:40 | FIXABLE: every 360 3:40 (2 exact over the day) |
-| 330801 | 330801 | 480 | Praha, Černý Most → Pomezní Boudy | EMPTY | hand | 7:00 15:00(-) | 7:00 | IRREGULAR |
-| 330801 | 330801 | 480 | Malá Úpa, Pomezní Boudy → Hlavní nádraží | EMPTY | hand | 7:30(-) 15:30 | 15:30 | IRREGULAR |
 | 690102 | 690102 | 480 | Trutnov, autobusová stanice → Černý Most | EMPTY | hand | 6:55 9:55 14:55(-) 17:55(-) | 6:55 9:55 | IRREGULAR |
 | 690102 | 690102 | 480 | Praha, Černý Most → autobusová stanice | EMPTY | hand | 7:55(-) 10:05(-) 15:55 18:05 | 15:55 18:05 | IRREGULAR |
 | 695211 | MHD Trutnov 1 | 20 | Trutnov, Horní Staré Město, hřiště → Petříkovická | EMPTY | hand | 15:30 15:50 16:10(-) 16:30 16:50 17:10(-) | 15:30 15:50 16:15 16:30 16:50 17:20 | FIXABLE: every 60 :15 :30 :50 (23 exact over the day) |

@@ -2,7 +2,7 @@
 
 Timetable: export of 22 Dec 2026, Tue 12 Jan 2027. Real trips = leaving their first stop 12:00-20:00. A minute off = the nearest typed slot on the same road (plus: the slot is later). Buses: draft of 12 Dec -> now.
 
-Totals: public lines 38 and 408 as a partner; Simutrans lines 52 -> 54; rows 178 -> 123; every-480 lines 19 -> 18; buses 78 -> 72.
+Totals: public lines 38 and 408 as a partner; Simutrans lines 52 -> 54; rows 178 -> 127; every-480 lines 19 -> 18; buses 78 -> 72.
 
 ## 375  (3 -> 3 buses)
 
@@ -23,23 +23,23 @@ Real end Praha: 24 h 7 to Praha, 7 back; 4 buses, 3 without Praha. České Mezi�
 
 ## 351  (3 -> 4 buses)
 
-Real: Hronov, žel. st. → Stárkov, náměstí 12:16 18:16; Stárkov, náměstí → Hronov, žel. st. 12:20 (+17) 12:50 14:50 16:50; Hronov, žel. st. → Radvanice, žel. st. 13:16 15:16 17:16 19:16; Hronov, aut. st. → Náchod, aut. st. 13:42 (none); Radvanice, žel. st. → Hronov, žel. st. 14:02 16:02 18:02; Náchod, aut. st. → Stárkov, náměstí 14:05; Hronov, žel. st. → Jívka, Horní Vernéřovice, aut. st. 14:46; Jívka, Horní Vernéřovice, aut. st. → Hronov, aut. st. 15:18; Hronov, aut. st. → Stárkov, náměstí 16:20
+Real: Hronov, žel. st. → Stárkov, náměstí 12:16 18:16; Stárkov, náměstí → Hronov, žel. st. 12:20 (+17) 12:50 14:50 16:50; Hronov, žel. st. → Radvanice, žel. st. 13:16 15:16 17:16 19:16; Hronov, aut. st. → Náchod, aut. st. 13:42 (+1); Radvanice, žel. st. → Hronov, žel. st. 14:02 16:02 18:02; Náchod, aut. st. → Stárkov, náměstí 14:05 (-4); Hronov, žel. st. → Jívka, Horní Vernéřovice, aut. st. 14:46; Jívka, Horní Vernéřovice, aut. st. → Hronov, aut. st. 15:18; Hronov, aut. st. → Stárkov, náměstí 16:20
 
 - **351**, every 120, 1 bus: Hronov, žel. st. → Radvanice, žel. st. 13:16 15:16 17:16 19:16 (typed 15), 41 min; Radvanice, žel. st. → Hronov, žel. st. 12:02 14:02 16:02 18:02 (typed 61), 41 min
-- **351 Stárkov**, every 480, 1 bus: Hronov, žel. st. → Stárkov, náměstí 14:20 16:16 (typed 319, 435), 25 min; Stárkov, náměstí → Hronov, žel. st. 12:50 14:50 (typed 229, 349), 23 min
+- **351 Stárkov**, every 480, 1 bus: Stárkov, náměstí → Hronov, žel. st. 12:50 (typed 229), 23 min; Hronov, žel. st. → Stárkov, náměstí 13:39 (typed 278), 66 min; Stárkov, náměstí → Hronov, žel. st. 14:50 (typed 349), 23 min; Hronov, žel. st. → Stárkov, náměstí 16:16 (typed 435), 24 min
 - **351 Horní Dřevíč**, every 480, 1 bus: Hronov, žel. st. → Stárkov, náměstí 12:16 16:29 18:16 (typed 75, 195, 448), 19 min; Stárkov, náměstí → Hronov, žel. st. 12:37 16:50 18:37 (typed 96, 216, 469), 17 min
 - **351 Jívka**, every 480, 1 bus: Hronov, aut. st. → Jívka, SKJ 13:08 (typed 247), 28 min; Jívka, SKJ → Hronov, žel. st. 14:10 (typed 309), 33 min; Hronov, žel. st. → Jívka, Horní Vernéřovice, aut. st. 14:46 (typed 345), 29 min; Jívka, Horní Vernéřovice, aut. st. → Hronov, aut. st. 15:18 (typed 377), 30 min
 
-Radvanice exact. Two roads Hronov - Stárkov (out 6 / 3, back 4 / 4 real): a line for each, real minutes, 1 bus each; one line every 240 on 4 rows for both was a bus cheaper, but moved the 16:20 by Rokytník and the 18:16 by Horní Dřevíč by an hour and more. 351 Jívka, four rows, one bus, all on real minutes: 5:08 (13:08) to the factory (trip 1), 14:10 from it (trip 48), 14:46 and 15:18 by Jívka II. Trip 48 is also the 14:02 slot of 351: that slot belongs to the interval and skips the factory, and without the 14:10 no bus runs from SKJ to Hronov, so both stay. 13:42 Hronov - Náchod (by ATAS) and the Náchod end of the 14:05 are on the road of 375 and 305; ATAS - Náchod has no bus here.
+Radvanice exact. Two roads Hronov - Stárkov (out 6 / 3, back 4 / 4 real): a line for each, real minutes, 1 bus each; one line every 240 on 4 rows for both was a bus cheaper, but moved the 16:20 by Rokytník and the 18:16 by Horní Dřevíč by an hour and more. 351 Jívka, four rows, one bus, all on real minutes: 5:08 (13:08) to the factory (trip 1), 14:10 from it (trip 48), 14:46 and 15:18 by Jívka II. Trip 48 is also the 14:02 slot of 351: that slot belongs to the interval and skips the factory, and without the 14:10 no bus runs from SKJ to Hronov, so both stay. 13:42 Hronov - ATAS - Náchod (trip 12) and 14:05 Náchod - Stárkov (trip 35) are one row of 351 Stárkov (63 minutes with one minute at Náchod, as the timetable has it): four rows, the same one bus.
 
 ## 352  (1 -> 2 buses)
 
-Real: Hronov, Malá Čermná → Hronov, žel. st. 12:11 (+14) 15:47 17:47; Hronov, žel. st. → Žďárky, hasičská zbrojnice 12:42 (-25) 16:17; Žďárky, hasičská zbrojnice → Hronov, aut. st. 12:55 (-25); Hronov, žel. st. → Velké Poříčí, ATAS 13:17 18:17; Velké Poříčí, ATAS → Žďárky, hasičská zbrojnice 14:07 (-200); Žďárky, hasičská zbrojnice → Hronov, žel. st. 14:35 (-5) 16:30; Hronov, žel. st. → Hronov, Malá Čermná 15:17 17:17 19:17; Velké Poříčí, ATAS → Hronov, žel. st. 18:47
+Real: Hronov, Malá Čermná → Hronov, žel. st. 12:11 (+14) 15:47 17:47; Hronov, žel. st. → Žďárky, hasičská zbrojnice 12:42 (-25) 16:17; Žďárky, hasičská zbrojnice → Hronov, aut. st. 12:55 (-25); Hronov, žel. st. → Velké Poříčí, ATAS 13:17 18:17; Velké Poříčí, ATAS → Žďárky, hasičská zbrojnice 14:07; Žďárky, hasičská zbrojnice → Hronov, žel. st. 14:35 (-5) 16:30; Hronov, žel. st. → Hronov, Malá Čermná 15:17 17:17 19:17; Velké Poříčí, ATAS → Hronov, žel. st. 18:47
 
 - **352**, every 120, 1 bus: Hronov, žel. st. → Hronov, Malá Čermná 13:17 15:17 17:17 19:17 (typed 16), 29 min; Hronov, Malá Čermná → Hronov, žel. st. 13:47 15:47 17:47 19:47 (typed 46), 17 min; Hronov, žel. st. → Žďárky, hasičská zbrojnice 12:17 14:17 16:17 18:17 (typed 76), 11 min; Žďárky, hasičská zbrojnice → Hronov, žel. st. 12:30 14:30 16:30 18:30 (typed 89), 25 min
-- **352 ATAS**, every 480, 1 bus: Hronov, aut. st. → Velké Poříčí, ATAS 13:42 (typed 281), 9 min; Velké Poříčí, ATAS → Hronov, žel. st. 14:07 (typed 306), 10 min; Hronov, žel. st. → Velké Poříčí, ATAS 18:17 (typed 76), 29 min; Velké Poříčí, ATAS → Hronov, aut. st. 18:47 (typed 106), 10 min
+- **352 ATAS**, every 480, 1 bus: Hronov, žel. st. → Velké Poříčí, ATAS 13:17 (typed 256), 35 min; Velké Poříčí, ATAS → Hronov, žel. st. 14:07 (typed 306), 10 min; Hronov, žel. st. → Velké Poříčí, ATAS 18:17 (typed 76), 29 min; Velké Poříčí, ATAS → Hronov, žel. st. 18:47 (typed 106), 8 min
 
-The real afternoon of one bus is regular: every 120, 4 rows. ATAS: 13:42 (trip 36 at 21:42; 642351/12 in the afternoon), 14:07, 18:17 (trip 27) and on at 18:47 (trip 33, marked run-on of the same number), one bus. The 13:17 goes to Malá Čermná only. Licence 001352: 4 trips cut at Malá Čermná.
+The real afternoon of one bus is regular: every 120, 4 rows. ATAS: 13:17 by Malá Čermná (trip 15), 14:07 (trip 19 as far as Hronov; its way on to Žďárky is the 14:17 of 352), 18:17 (trip 27) and on at 18:47 (trip 33, marked run-on of the same number), one bus; the 13:17 and 18:17 run beside the bus of 352. 13:42 is on 351 Stárkov. Licence 001352: 4 trips cut at Malá Čermná.
 
 ## 340  (2 -> 2 buses)
 
@@ -109,12 +109,12 @@ Exact, 2 buses that cross at Teplice / Police (every other form moves one end by
 
 ## 361  (3 -> 2 buses)
 
-Real: Police n. Met., aut. st. → Machov, Machovská Lhota 12:15 13:45 14:50 16:20 18:20; Machov, Machovská Lhota → Police n. Met., aut. st. 12:19 (+30) 12:49 14:19 15:19 19:19 (-25); Police n. Met., aut. st. → Police n. Met., aut. st. 13:20 14:20 (+60) 15:20 16:04 (-44) 19:20; Police n. Met., aut. st. → Machov, Bělý 17:20; Machov, Bělý → Police n. Met., aut. st. 18:16 (+36)
+Real: Police n. Met., aut. st. → Machov, Machovská Lhota 12:15 13:45 14:50 16:20 18:20; Machov, Machovská Lhota → Police n. Met., aut. st. 12:19 (+30) 12:49 14:19 15:19 19:19; Police n. Met., aut. st. → Police n. Met., aut. st. 13:20 14:20 (+60) 15:20 16:04 (-44) 19:20; Police n. Met., aut. st. → Machov, Bělý 17:20; Machov, Bělý → Police n. Met., aut. st. 18:16 (+36)
 
 - **361**, every 120, 1 bus: Police n. Met., aut. st. → Police n. Met., aut. st. 13:20 15:20 17:20 19:20 (typed 19), 37 min; Police n. Met., aut. st. → Machov, Bělý 12:20 14:20 16:20 18:20 (typed 79), 28 min; Machov, Bělý → Police n. Met., aut. st. 12:52 14:52 16:52 18:52 (typed 111), 23 min
-- **361 Velké Petrovice**, every 480, 1 bus: Police n. Met., aut. st. → Machov, Machovská Lhota 12:15 13:45 14:50 (typed 194, 284, 349), 25 min; Machov, Machovská Lhota → Police n. Met., aut. st. 12:49 14:19 15:19 (typed 228, 318, 378), 20 min
+- **361 Velké Petrovice**, every 480, 1 bus: Police n. Met., aut. st. → Machov, Machovská Lhota 12:15 13:45 14:50 15:50 18:50 (typed 109, 194, 284, 349, 409), 25 min; Machov, Machovská Lhota → Police n. Met., aut. st. 12:49 14:19 15:19 16:19 19:19 (typed 138, 228, 318, 378, 438), 20 min
 
-Main line 3 rows: Bělý has 7 real buses, 8 typed; back by Bezděkov 7 real, 4 + 3 typed; out 11 real, 8 + 3 typed. 361 Velké Petrovice: trips 13, 21, 25 out and 26, 28, 30 back, all real minutes; only 13 and 21 really go by Velké Petrovice, 25 by Vysoká Srbská, odbočka. Not joined with 363: the timetable marks through buses 361 / 363 only on other days, and apart needs no bus more.
+Main line 3 rows: Bělý has 7 real buses, 8 typed; back by Bezděkov 7 real, 4 + 5 typed; out 11 real, 8 + 5 typed. 361 Velké Petrovice: trips 13, 21, 25 out and 26, 28, 30, 32, 34 back, all real minutes, and 15:50 and 18:50 out only to bring the bus (no bus more); trip 22 (12:19) cannot be had with one bus; only 13 and 21 really go by Velké Petrovice, 25 by Vysoká Srbská, odbočka. Not joined with 363: the timetable marks through buses 361 / 363 only on other days, and apart needs no bus more.
 
 ## 363  (0 -> 1 buses)
 
@@ -210,10 +210,10 @@ Two rounds, exact. The through trips to and from Červený Kostelec (13:30, 13:5
 
 Real: Hořičky, náměstí → Česká Skalice, žel. st. 12:03 (-3); Úpice, most F. L. Riegra → Maršov u Úpice, garáž 12:05 (+30) 13:02 (-27) 16:05 (+30); Maršov u Úpice, garáž → Úpice, most F. L. Riegra 12:31 (-26) 13:21 (-16) 16:31 (-26); Úpice, most F. L. Riegra → Česká Skalice, náměstí 12:35; Česká Skalice, žel. st. → Úpice, most F. L. Riegra 12:37 13:37 14:37 15:38 (-1) 16:37 18:39 (-2); Úpice, most F. L. Riegra → Česká Skalice, žel. st. 13:35 14:35 15:35 16:35 18:37 (-2); Česká Skalice, náměstí → Hořičky, náměstí 15:00 (-18); Hořičky, náměstí → Česká Skalice, náměstí 15:15 (-15); Úpice, most F. L. Riegra → Havlovice, obecní úřad 17:35
 
-- **421**, every 120, 1 bus: Úpice, most F. L. Riegra → Česká Skalice, žel. st. 12:35 14:35 16:35 18:35 (typed 94), 44 min; Česká Skalice, žel. st. → Úpice, most F. L. Riegra 13:37 15:37 17:37 19:37 (typed 36), 48 min
+- **421**, every 240, 1 bus: Úpice, most F. L. Riegra → Česká Skalice, žel. st. 12:35 16:35 (typed 214), 44 min; Česká Skalice, žel. st. → Úpice, most F. L. Riegra 13:37 17:37 (typed 36), 48 min; Úpice, most F. L. Riegra → Česká Skalice, žel. st. 14:35 18:35 (typed 94), 51 min; Česká Skalice, žel. st. → Úpice, most F. L. Riegra 15:37 19:37 (typed 156), 48 min
 - **421 Světlá**, every 120, 1 bus: Úpice, most F. L. Riegra → Česká Skalice, žel. st. 13:35 15:35 17:35 19:35 (typed 34), 44 min; Česká Skalice, žel. st. → Úpice, most F. L. Riegra 12:37 14:37 16:37 18:37 (typed 96), 48 min
 
-Two roads Hořičky - Česká Skalice (3 / 4 and 5 / 3 real): one line each, every 120, exact, 1 bus each; one line on one road would leave Lhota pod Hořičkami or Světlá with buses one way only.
+Two roads Hořičky - Česká Skalice (3 / 4 and 5 / 3 real): one line each, a bus every 120, exact, 1 bus each; 421 has four rows every 240 so that the 18:35 (and with it the 14:35) goes by Maršov (trip 41), no bus more; one line on one road would leave Lhota pod Hořičkami or Světlá with buses one way only.
 
 ## 308  (3 -> 3 buses)
 
@@ -325,12 +325,12 @@ Every 80, 6 rounds for 6 real departures and 6 arrivals at Pavlišov.
 
 ## 383  (1 -> 1 buses)
 
-Real: Náchod, Staré Město, Skalka → Náchod, aut. st. 12:00 13:00 (+30) 14:00 (-30) 15:00; Náchod, aut. st. → Náchod, Staré Město, Skalka 12:50 13:50 (+30) 14:35 (-15)
+Real: Náchod, Staré Město, Skalka → Náchod, aut. st. 12:00 13:00 14:00 15:00; Náchod, aut. st. → Náchod, Staré Město, Skalka 12:50 13:50 14:35 (+15)
 
-- **MHD Náchod 383**, every 90, 1 bus: Náchod, aut. st. → Náchod, Staré Město, Skalka 12:50 14:20 15:50 17:20 18:50 (typed 79), 8 min; Náchod, Staré Město, Skalka → Náchod, aut. st. 12:00 13:30 15:00 16:30 18:00 19:30 (typed 29), 10 min
+- **MHD Náchod 383**, every 60, 1 bus: Náchod, aut. st. → Náchod, Staré Město, Skalka 12:50 13:50 14:50 15:50 16:50 17:50 18:50 19:50 (typed 49), 8 min; Náchod, Staré Město, Skalka → Náchod, aut. st. 12:00 13:00 14:00 15:00 16:00 17:00 18:00 19:00 (typed 59), 10 min
 
-Every 90: 3 / 4 real and 1 / 1 of 381 to Skalka.
+Every 60 on the real :50 / :00, 1 bus: 3 / 4 real and 1 / 1 of 381 to Skalka; after 15:10 the slots have no real bus.
 
 ## Coverage
 
-547 afternoon stops, 535 here, 8 on other pages (Dvůr Králové nad Labem, ZOO, Dvůr Králové nad Labem, obecní domy, Libňatov, horní, Maršov u Úpice, dolní, Maršov u Úpice, garáž, Jaroměř, Josefov, náměstí, Opočno, železniční stanice, Pohoří, prodejna), exceptions: Martínkovice, Chmelnice, Zábrodí, Horní Rybníky, Čertovina, Červený Kostelec, pošta, Velichovky, Hustířany, točna.
+547 afternoon stops, 538 here, 5 on other pages (Dvůr Králové nad Labem, ZOO, Dvůr Králové nad Labem, obecní domy, Jaroměř, Josefov, náměstí, Opočno, železniční stanice, Pohoří, prodejna), exceptions: Martínkovice, Chmelnice, Zábrodí, Horní Rybníky, Čertovina, Červený Kostelec, pošta, Velichovky, Hustířany, točna.

@@ -1,17 +1,18 @@
-typed minutes on the every-480 rows: 63, with no real trip within 3 min: 11
+typed minutes on the every-480 rows: 67, with no real trip within 3 min: 12
   351 351 Stárkov: Hronov, železniční stanice -> Stárkov, náměstí 16:16
   351 351 Horní Dřevíč: Hronov, železniční stanice -> Stárkov, náměstí 16:29
   351 351 Horní Dřevíč: Stárkov, náměstí -> Hronov, železniční stanice 10:37 / 18:37
   351 351 Horní Dřevíč: Stárkov, náměstí -> Hronov, železniční stanice 12:37 / 20:37
   351 351 Jívka: Hronov, autobusová stanice -> Jívka, SKJ 13:08 / 21:08
-  352 352 ATAS: Hronov, autobusová stanice -> Velké Poříčí, ATAS 13:42 / 21:42
-  352 352 ATAS: Velké Poříčí, ATAS -> Hronov, autobusová stanice 10:47 / 18:47
+  361 361 Velké Petrovice: Police nad Metují, autobusová stanice -> Machov, Machovská Lhota 10:50 / 18:50
+  361 361 Velké Petrovice: Police nad Metují, autobusová stanice -> Machov, Machovská Lhota 15:50
+  361 361 Velké Petrovice: Machov, Machovská Lhota -> Police nad Metují, autobusová stanice 16:19
   373 373: Broumov, Benešov, točna -> Broumov, železniční stanice 14:58
   364 364 Broumov: Meziměstí, Ruprechtice, točna -> Broumov, železniční stanice 14:20
   320 320 Červený Kostelec: Červený Kostelec, autobusová stanice -> Česká Skalice, náměstí 17:10
   333 333 Říkov: Nové Město nad Metují, náměstí Republiky -> Česká Skalice, železniční stanice 14:25
 real trips typed by two Simutrans lines on such rows: 0
-rows on an interval: 78
+rows on an interval: 80
   375 375 every 60: železniční stanice -> autobusová stanice: typed 8, real 10, within 3 / 10 / 20 min 5 / 5 / 6
   375 375 every 60: autobusová stanice -> železniční stanice: typed 8, real 8, within 3 / 10 / 20 min 5 / 5 / 7
   305 305 every 120: železniční stanice -> Černý Most: typed 4, real 3, within 3 / 10 / 20 min 3 / 3 / 3
@@ -65,8 +66,10 @@ rows on an interval: 78
   321 321 every 60: náměstí -> autobusová stanice: typed 8, real 4, within 3 / 10 / 20 min 4 / 4 / 4
   320 320 every 120: náměstí -> náměstí: typed 4, real 4, within 3 / 10 / 20 min 3 / 3 / 3
   320 320 every 120: náměstí -> náměstí: typed 4, real 4, within 3 / 10 / 20 min 1 / 1 / 1
-  421 421 every 120: most F. L. Riegra -> železniční stanice: typed 4, real 2, within 3 / 10 / 20 min 2 / 2 / 2
-  421 421 every 120: železniční stanice -> most F. L. Riegra: typed 4, real 4, within 3 / 10 / 20 min 2 / 2 / 2
+  421 421 every 240: most F. L. Riegra -> železniční stanice: typed 2, real 2, within 3 / 10 / 20 min 2 / 2 / 2
+  421 421 every 240: železniční stanice -> most F. L. Riegra: typed 2, real 2, within 3 / 10 / 20 min 1 / 1 / 1
+  421 421 every 240: most F. L. Riegra -> železniční stanice: typed 2, real 1, within 3 / 10 / 20 min 1 / 1 / 1
+  421 421 every 240: železniční stanice -> most F. L. Riegra: typed 2, real 2, within 3 / 10 / 20 min 1 / 1 / 1
   421 421 Světlá every 120: most F. L. Riegra -> železniční stanice: typed 4, real 4, within 3 / 10 / 20 min 2 / 2 / 2
   421 421 Světlá every 120: železniční stanice -> most F. L. Riegra: typed 4, real 2, within 3 / 10 / 20 min 2 / 2 / 2
   308 308 every 60: autobusová stanice -> železniční stanice: typed 8, real 10, within 3 / 10 / 20 min 8 / 8 / 9
@@ -88,5 +91,5 @@ rows on an interval: 78
   316 316 every 120: pod náměstím -> Městec: typed 4, real 2, within 3 / 10 / 20 min 1 / 1 / 2
   316 316 every 120: Městec -> pod náměstím: typed 4, real 4, within 3 / 10 / 20 min 4 / 4 / 4
   381 MHD Náchod 381 every 80: točna -> točna: typed 6, real 6, within 3 / 10 / 20 min 1 / 3 / 5
-  383 MHD Náchod 383 every 90: autobusová stanice -> Skalka: typed 5, real 3, within 3 / 10 / 20 min 1 / 1 / 2
-  383 MHD Náchod 383 every 90: Skalka -> autobusová stanice: typed 6, real 4, within 3 / 10 / 20 min 2 / 2 / 2
+  383 MHD Náchod 383 every 60: autobusová stanice -> Skalka: typed 8, real 3, within 3 / 10 / 20 min 2 / 2 / 3
+  383 MHD Náchod 383 every 60: Skalka -> autobusová stanice: typed 8, real 4, within 3 / 10 / 20 min 4 / 4 / 4

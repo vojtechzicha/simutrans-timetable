@@ -122,10 +122,10 @@ Published 22 Dec 2026 on the rules of that day: designer, independent review and
 | Sheet | Cards | Simutrans lines | Vehicles | Built | State |
 |---|---:|---:|---|---|---|
 | Hradec Králové (city) | 24 | 35 | 22 trolleybuses, 52 buses; 41 of the 74 seen on their line | – | published |
-| Hradecko · Jičínsko | 55 | 59 | 83 buses by type; 10 train cards | 020, 031 Jaroměř, 031 Os, V41 | published |
-| Náchodsko | 41 | 54 | 72 buses by type; 5 train cards | – | published |
-| Rychnovsko | 44 | 57 | 75 buses by type; 6 train cards | – | published |
-| Trutnovsko | 55 | 61 | 83 buses by type; 9 train cards | R10 (three cards), R14, 032 | published |
+| Hradecko · Jičínsko | 55 | 59 | 83 buses, 55 recorded on their line; 10 train cards | 020, 031 Jaroměř, 031 Os, V41 | published |
+| Náchodsko | 41 | 54 | 72 buses, 38 recorded on their line; 5 train cards | – | published |
+| Rychnovsko | 44 | 61 | 79 buses, 50 recorded on their line; 6 train cards | – | published |
+| Trutnovsko | 56 | 63 | 82 buses and 6 weekend coaches, 36 recorded on their line; 9 train cards | R10 (three cards), R14, 032 | published |
 
 - **Vehicles are types, not plates** on the four regional pages: the vehicle register closed with a browser check after 73 of 258 licences (`registers/HKK/2026-12-22/raw_records.json`). `registers/HKK/roster_types.py` hands out each operator's fleet of October 2026 (counts in the pakset's `family.yaml`), no type more often than the operator has it. When the register can be read: `merge.py`, `roster.py`, delete `registers/HKK/TYPES_ONLY`.
 - Still open: six coaches whose card waits for a record (000115, 000123, 000190, 000464; 169221, 790803); the city's afternoon log of 23 Dec (vehicles, and whether 10 + 11 share buses); L3 Liberec – Jaroměř has no page yet (Liberecký kraj).

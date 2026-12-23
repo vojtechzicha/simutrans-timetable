@@ -7,7 +7,7 @@ Timetable: export of 22 Dec 2026, Tue 12 Jan 2027. Real and typed departures are
 - Simutrans lines 73 → 59, rows 184 → 151, every 480 42 → 19, buses 107 → 83 (draft without 585, 723, 735 and 853, which are on other pages: 99).
 - Form: 4 or more real trips each way: the interval nearest to the real number that is not below it; every 60 only on the real minutes and at no extra bus. Three or fewer: the real minutes; every 160 where the real minutes need a second bus (104).
 - Two rounds of one line on one bus where the timetable shows the same bus doing both and it saves a bus: 151, 155, 513, 530, 635007.
-- Recomputation (83 buses): 536 + 535 runs to and from Ústí, 538 + 536 ends at Nová Paka; 536 Pecka also takes the real 13:35 from Ústí, reached by an empty run; Pecka (43), Nová Paka as 535 (5), Třebechovice (90) and Jeníkovice (108) on 110, Miletín (82) and Úhlejov (5) on 520 are timing points on the way, real − 60 (`scripts/05c_timing.py`).
+- Recomputation (83 buses): 536 + 535 runs to and from Ústí, 538 + 536 ends at Nová Paka; 536 Pecka also takes the real 13:35 from Ústí, reached by an empty run; Pecka (43), Nová Paka as 535 (5), Třebechovice (90) and Jeníkovice (108) on 110, Miletín (82) and Úhlejov (5) on 520, Kyje (12) and Železnice (74) on 513, Sadová (270, 395, 65) on 524 are timing points on the way, real − 60 (`scripts/05c_timing.py`).
 - Fast buses (owner, 22 Dec; 83 buses): 101 fast every 60 instead of three rounds every 480; the three fast morning buses of 504 are named on its card.
 - Second confirm round (83 buses): 511 + 512 on the minute of its real run-on, 509 twenty minutes later, 507 Pecka added, 156 Doubravka to Nový Bydžov.
 - Confirm round and far_check.py (82 buses): 156 four rows and the 10:20 by Kouty, 503 one line every 60, 511 + 512 and 520 every 90 instead of 120, 530 calls at Vrchovina.
@@ -54,7 +54,7 @@ Timetable: export of 22 Dec 2026, Tue 12 Jan 2027. Real and typed departures are
 | 523 | 2 / 1 | 2 / 2 | 1 → 1 | 523 every 480, 1 b |
 | 524 | 2 / 3 | 3 / 3 | 1 → 1 | 524 every 480, 1 b |
 | 525 | 0 / 0 | 0 / 0 | 1 → 0 | none (morning only) |
-| 530 | 8 / 7 | 10 / 10 | 5 → 5 | 530 every 120, 4 b; 530 Valdov every 480, 1 b |
+| 530 | 8 / 7 | 12 / 12 | 5 → 5 | 530 every 120, 4 b; 530 Valdov every 480, 1 b |
 | 535 | 3 / 1 | 4 / 0 | 1 → 0 | 536 + 535 every 120, 2 b |
 | 536 | 7 / 10 | 8 / 16 | 4 → 3 | 536 + 535 every 120, 2 b; 536 Pecka every 240, 1 b; 538 + 536 every 120, 1 b |
 | 537 | 3 / 0 | 3 / 0 | 1 → 1 | 537 every 480, 1 b |
@@ -288,7 +288,7 @@ Jičín :45 / Lázně Bělohrad :40 hourly, exact, 2 buses, one on each road; ba
 
 6 / 5 real: the bus runs out and back all afternoon to four places, passengers may stay on at each (through.tsv). Two rounds every 120: Kyje and Železnice by the factory stop Soběraz, haly. 1 bus.
 
-- **513**, every 120, 1 bus(es): Jičín bus st. → Kyje, obecní úřad 12:35 14:35 16:35 18:35 (typed 94), 36 min; Kyje, obecní úřad → Jičín bus st. 13:12 15:12 17:12 19:12 (typed 11), 29 min; Jičín bus st. → Železnice, škola 13:45 15:45 17:45 19:45 (typed 44), 27 min; Železnice, škola → Jičín bus st. 12:14 14:14 16:14 18:14 (typed 73), 14 min.
+- **513**, every 120, 1 bus(es): Jičín bus st. → Kyje, obecní úřad 12:35 14:35 16:35 18:35 (typed 94), 36 min; Kyje, obecní úřad → Jičín bus st. 13:12 15:12 17:12 19:12 (typed 12), 29 min; Jičín bus st. → Železnice, škola 13:45 15:45 17:45 19:45 (typed 44), 27 min; Železnice, škola → Jičín bus st. 12:14 14:14 16:14 18:14 (typed 74), 14 min.
 - Real trips: 11; within 10 minutes of a slot 8: 12:35 Jičín bus st. → Kyje, obecní úřad; 13:12 Kyje, obecní úřad → Jičín bus st.; 13:40 Jičín bus st. → Železnice, škola (5 min); 14:11 Železnice, škola → Jičín bus st.; 14:40 Jičín bus st. → Kyje, obecní úřad (5 min); 15:17 Kyje, obecní úřad → Jičín bus st. (5 min); 15:45 Jičín bus st. → Dřevěnice; 17:45 Jičín bus st. → Dřevěnice. Further away: 16:01 Dřevěnice → Jičín bus st. (16 min); 16:50 Jičín bus st. → Soběraz (15 min); 17:09 Soběraz → Jičín bus st. (13 min).
 
 ### 514
@@ -330,15 +330,15 @@ The real round 12:34 – 14:22 (Miletín, Úhlejov, Zdobín, back by Borek), eve
 
 3 / 2 real, exact; the bus turns at Sadová with passengers on (through.tsv).
 
-- **524**, every 480, 1 bus(es): Hořice bus st. → Sadová rail. st. 17:20 12:45 14:57 (typed 19, 224, 356), 37 min; Sadová rail. st. → Hořice bus st. 18:05 13:30 15:35 (typed 64, 269, 394), 37 min.
+- **524**, every 480, 1 bus(es): Hořice bus st. → Sadová rail. st. 17:20 12:45 14:57 (typed 19, 224, 356), 37 min; Sadová rail. st. → Hořice bus st. 18:05 13:30 15:35 (typed 65, 270, 395), 37 min.
 - Real trips: 5; within 10 minutes of a slot 5: 12:45 Hořice bus st. → Sadová rail. st.; 13:30 Sadová rail. st. → Hořice bus st.; 14:57 Hořice bus st. → Sadová rail. st.; 15:35 Sadová rail. st. → Hořice bus st.; 17:20 Hořice bus st. → Cerekvice nad Bystřicí, Třebovětice.
 
 ### 530
 
-HK :40 (even) to Špindlerův Mlýn and :45 (odd) to Nová Paka, both exact every 120. One bus does both in turn: 132 + 19 + 128 + 26 + 70 + 15 + 67 + 23 = 480, 4 buses; apart 3 + 2. Out: long by Bělá, short by Valdov. Back: long by Valdov (whole trip of the 15:11, with Vrchovina, where the 11:39 and 13:39 call), short by Bělá. 530 Valdov: the real short buses 13:05 and 15:50, with 2 returns, so Lány – Heřmanice has 6 each way for 5 real. 1 bus.
+HK :40 (even) to Špindlerův Mlýn and :45 (odd) to Nová Paka, both exact every 120. One bus does both in turn: 132 + 19 + 128 + 26 + 70 + 15 + 67 + 23 = 480, 4 buses; apart 3 + 2. Out: long by Bělá, short by Valdov. Back: long by Valdov (whole trip of the 15:11, with Vrchovina, where the 11:39 and 13:39 call), short by Bělá. 530 Valdov: the real 13:05, 15:50 and 17:30 and the 15:10 back, with the runs between them, 1 bus; the 17:30 (16:40 from Hradec Králové) and the 15:10 go by Bělá on the main line.
 
 - **530**, every 120, 4 bus(es): Hradec Králové → Špindlerův Mlýn bus st. 12:40 14:40 16:40 18:40 (typed 99), 132 min; Špindlerův Mlýn bus st. → Hradec Králové 13:11 15:11 17:11 19:11 (typed 10), 128 min; Hradec Králové → Nová Paka bus st. 13:45 15:45 17:45 19:45 (typed 44), 70 min; Nová Paka bus st. → Hradec Králové 13:10 15:10 17:10 19:10 (typed 9), 67 min.
-- **530 Valdov**, every 480, 1 bus(es): Lázně Bělohrad → Nová Paka bus st. 13:05 15:50 (typed 244, 409), 20 min; Nová Paka bus st. → Lázně Bělohrad 17:20 13:30 (typed 19, 269), 21 min.
+- **530 Valdov**, every 480, 1 bus(es): Lázně Bělohrad → Nová Paka bus st. 17:30 13:05 14:05 15:50 (typed 29, 244, 304, 409), 20 min; Nová Paka bus st. → Lázně Bělohrad 17:05 19:10 13:30 15:10 (typed 4, 129, 269, 369), 21 min.
 - Real trips: 15; within 10 minutes of a slot 15: 12:40 Hradec Králové → Špindlerův Mlýn bus st.; 13:05 Lázně Bělohrad → Nová Paka bus st.; 13:10 Nová Paka bus st. → Hradec Králové; 13:39 Vrchlabí bus st. → Hradec Králové; 13:45 Hradec Králové → Nová Paka bus st.; 14:40 Hradec Králové → Špindlerův Mlýn bus st.; 15:10 Nová Paka bus st. → Hradec Králové; 15:11 Špindlerův Mlýn bus st. → Hradec Králové; 15:45 Hradec Králové → Nová Paka bus st.; 15:50 Lázně Bělohrad → Nová Paka bus st.; 16:40 Hradec Králové → Špindlerův Mlýn bus st.; 17:05 Špindlerův Mlýn bus st. → Vrchlabí bus st. (6 min); 17:10 Nová Paka bus st. → Hořice bus st.; 17:45 Hradec Králové → Nová Paka bus st.; 18:10 Nová Paka bus st. → Hořice bus st..
 
 ### 535
@@ -421,6 +421,6 @@ Every link of the page whose second trip leaves 12:00–20:00 is in `through-lin
 - `audit-step4.md`: the legs marked EMPTY are the interval lines whose slots lie between the real trips on purpose; each has its entry under To check.
 - `double_check.py`: 102 + 104 at Boharyně, Homyle, kříž (they meet only at that stop and part at once: 102 by Libčany, 104 by Roudnice).
 - `spacing_check.py` with the other three pages: no pair of this page.
-- `far_check.py`: 58 rows of this page; each is a trip named on its card or under To check, a side road whose places other lines serve, a bus going home, a ride for which one stays on the bus (520), or the 19:23 of 110 from Dobruška, which here reaches Hradec Králové 70 minutes later.
+- `far_check.py` (mended, registers/PLK): 76 rows of this page; each is a trip named on its card or under To check, a side road whose places other lines serve, a bus going home, a ride for which one stays on the bus (520), or the 19:23 of 110 from Dobruška, which here reaches Hradec Králové 70 minutes later.
 - `scripts/oneway_check.py`: what is left is one real bus more on 108 out of Hradec Králové (6 against 5, two of the six do not come back) and single trips by a side road; no village has a bus one way only that really has both.
 - Turns under 2 minutes, all real: 151 Nový Bydžov, 155 Vysoké Veselí, 508 Řeheč, 510 Pařezská Lhota, 513 Kyje, 524 Sadová, 156 Doubravka; 537 Staňkov turns at once.

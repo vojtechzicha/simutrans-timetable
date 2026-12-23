@@ -1340,7 +1340,7 @@
     "Chotěvice, kostel",
     "Čermná, obecní úřad"
    ],
-   "note": "From Hostinné to Rudník hourly, to Čermná every 90 minutes, to the AKWEL works at the shift change, and once a day by Lázně Fořt to Vrchlabí. At Rudník the bus goes back as 460 in a few minutes. Simplified: every bus back from Rudník goes round by the AKWEL works (really every second one), and every Čermná bus goes to konečná (really the 14:45).",
+   "note": "From Hostinné to Rudník hourly, to Čermná every 90 minutes, to the AKWEL works at the shift change, and once a day by Lázně Fořt to Vrchlabí. At Rudník the bus goes back as 460 in a few minutes. The real 13:01 from Rudník runs on to Čermná; here everyone changes at Hostinné. Simplified: every bus back from Rudník goes round by the AKWEL works (really every second one), and every Čermná bus goes to konečná (really the 14:45).",
    "sim": [
     {
      "name": "460",
@@ -2415,7 +2415,7 @@
     "Janské Lázně, kolonáda",
     "Pec pod Sněžkou, autobusová stanice"
    ],
-   "note": "Hradec Králové – Jaroměř – Dvůr Králové – Trutnov – Svoboda – Janské Lázně – Pec pod Sněžkou every two hours, and in the other hours Trutnov – Dvůr Králové. Together with 407 about every half hour Trutnov – Dvůr Králové. Simplified: here every long bus runs all the way; really the 12:26 and 18:33 from Hradec Králové and the 17:32 from Pec end at Trutnov (404 goes on to Pec at 13:50), and the 18:03 from Dvůr Králové goes on to Svoboda. The 13:40 and 16:55 from Hradec Králové to Dvůr Králové are buses going home: seven leave Hradec Králové for Dvůr Králové from 12:00 to 20:00 (with the 12:50 of 451), three come back. Left out as single fast buses: the 6:20 from Trutnov to Hradec Králové (67 minutes, 5 stops) and that 16:55 back to Dvůr Králové (38 minutes, 4 stops). Smiřice, Trotina, on the way to Hradec Králové only, really has just two morning buses of 306 (6:08 and 7:14).",
+   "note": "Hradec Králové – Jaroměř – Dvůr Králové – Trutnov – Svoboda – Janské Lázně – Pec pod Sněžkou every two hours, and in the other hours Trutnov – Dvůr Králové. Together with 407 about every half hour Trutnov – Dvůr Králové. Simplified: here every long bus runs all the way; really the 12:26 and 18:33 from Hradec Králové and the 17:32 from Pec end at Trutnov (404 goes on to Pec at 13:50), and the 18:03 from Dvůr Králové goes on to Svoboda; the 18:33 also stops at Trutnov, Nový Rokytník, which has 407 and the short 410. The 13:40 and 16:55 from Hradec Králové to Dvůr Králové are buses going home: seven leave Hradec Králové for Dvůr Králové from 12:00 to 20:00 (with the 12:50 of 451), three come back. Left out as single fast buses: the 6:20 from Trutnov to Hradec Králové (67 minutes, 5 stops) and that 16:55 back to Dvůr Králové (38 minutes, 4 stops). Smiřice, Trotina, on the way to Hradec Králové only, really has just two morning buses of 306 (6:08 and 7:14).",
    "sim": [
     {
      "name": "410",
@@ -3756,7 +3756,7 @@
     "Miletín, náměstí",
     "Hořice, autobusová stanice"
    ],
-   "note": "Hourly Dvůr Králové – Miletín – Hořice, :35 from both ends, every second bus round by Lanžov, Lhotka and Miřejov. Simplified: really only the 12:30 from Dvůr Králové and the 14:35 from Hořice go by Lanžov. The short trips Hořice – Miletín are slots of the hourly line.",
+   "note": "Hourly Dvůr Králové – Miletín – Hořice, :35 from both ends, every second bus round by Lanžov, Lhotka and Miřejov. Each of the two Simutrans lines goes by Lanžov one way and straight the other way. Simplified: really only the 12:30 from Dvůr Králové and the 14:35 from Hořice go by Lanžov. The short trips Hořice – Miletín are slots of the hourly line.",
    "sim": [
     {
      "name": "522",
@@ -3814,8 +3814,10 @@
         "Miletín, náměstí",
         "Rohoznice, váha",
         "Rohoznice, prodejna",
-        "Bílé Poličany, obecní úřad",
-        "Bílé Poličany, u Ervů",
+        "Bílé Poličany, u špejcharu",
+        "Lanžov, Lhotka",
+        "Lanžov, Miřejov",
+        "Lanžov, hasičská zbrojnice",
         "Lanžov, odbočka Červený Dvůr",
         "Doubravice, Velehrádek",
         "Doubravice, Velehrádek, farma",
@@ -3832,14 +3834,14 @@
         "Dvůr Králové nad Labem, 17. listopadu",
         "Dvůr Králové nad Labem, autobusová stanice"
        ],
-       "rt": 45,
+       "rt": 51,
        "lay": 2,
        "at": [
-        "16:35"
+        "14:35"
        ]
       }
      ],
-     "why": "Dvůr Králové :35 in odd hours (43 minutes), Hořice :35 in even hours (45 minutes), through Lipnice and Bílé Poličany. 1 bus."
+     "why": "Dvůr Králové :35 in odd hours by the straight road through Bílé Poličany (43 minutes), Hořice :35 in even hours round by Lanžov (51 minutes). 1 bus."
     },
     {
      "name": "522 Lanžov",
@@ -3898,10 +3900,8 @@
         "Miletín, náměstí",
         "Rohoznice, váha",
         "Rohoznice, prodejna",
-        "Bílé Poličany, u špejcharu",
-        "Lanžov, Lhotka",
-        "Lanžov, Miřejov",
-        "Lanžov, hasičská zbrojnice",
+        "Bílé Poličany, obecní úřad",
+        "Bílé Poličany, u Ervů",
         "Lanžov, odbočka Červený Dvůr",
         "Doubravice, Velehrádek",
         "Doubravice, Velehrádek, farma",
@@ -3918,14 +3918,14 @@
         "Dvůr Králové nad Labem, 17. listopadu",
         "Dvůr Králové nad Labem, autobusová stanice"
        ],
-       "rt": 51,
+       "rt": 45,
        "lay": 2,
        "at": [
-        "13:35"
+        "15:35"
        ]
       }
      ],
-     "why": "Dvůr Králové :35 in even hours (48 minutes), Hořice :35 in odd hours (51 minutes), round by Lanžov. 1 bus."
+     "why": "Dvůr Králové :35 in even hours round by Lanžov (48 minutes), Hořice :35 in odd hours by the straight road through Bílé Poličany (45 minutes). 1 bus."
     }
    ]
   },
@@ -4677,11 +4677,11 @@
     "Rtyně v Podkrkonoší, Tmavý Důl",
     "Trutnov, Bohuslavice"
    ],
-   "note": "Suchovršice – Úpice – Malé Svatoňovice hourly, and a round from Tmavý Důl every two hours: as 423 to Úpice, as 424 by Bohuslavice and Velké Svatoňovice to Malé Svatoňovice, as 423 back to Tmavý Důl. The bus of the 14:19 from Tmavý Důl really runs that round with the passengers on board. Simplified: the other real trips to Odolov and Tmavý Důl come straight from Úpice and wait at Malé Svatoňovice for the train.",
+   "note": "Suchovršice – Úpice – Malé Svatoňovice hourly, every second bus on to Odolov and Tmavý Důl, and a round from Tmavý Důl every two hours: as 423 to Úpice, as 424 by Bohuslavice and Velké Svatoňovice to Malé Svatoňovice, as 423 back to Tmavý Důl. The bus of the 14:19 from Tmavý Důl really runs that round with the passengers on board. Simplified: the real buses to and from Tmavý Důl wait about a quarter of an hour at Malé Svatoňovice for the train; here they run straight through.",
    "sim": [
     {
      "name": "423",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Malé Svatoňovice, železniční stanice",
@@ -4702,7 +4702,7 @@
        "rt": 16,
        "lay": 2,
        "at": [
-        "15:05"
+        "16:05"
        ],
        "core_to": "Úpice, most F. L. Riegra"
       },
@@ -4727,11 +4727,82 @@
        "knot": "Úpice, most F. L. Riegra",
        "knot_rt": 5,
        "knot_at": [
-        "15:38"
+        "14:38"
        ]
       }
      ],
-     "why": "Malé Svatoňovice :05 to Suchovršice (16 minutes), back :33 (17 minutes), at Úpice :38. 1 bus."
+     "why": "Malé Svatoňovice :05 in even hours to Suchovršice (16 minutes), back :33 in even hours (17 minutes), at Úpice :38. 1 bus."
+    },
+    {
+     "name": "423 Tmavý Důl",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Suchovršice, hasičská zbrojnice",
+       "to": "Rtyně v Podkrkonoší, Tmavý Důl",
+       "stops": [
+        "Suchovršice, hasičská zbrojnice",
+        "Suchovršice, továrna",
+        "Úpice, Veselka",
+        "Úpice, most F. L. Riegra",
+        "Úpice, most II. odboje",
+        "Úpice, Sychrov",
+        "Batňovice, Na Mýtě",
+        "Batňovice, kostel",
+        "Velké Svatoňovice, Valy",
+        "Malé Svatoňovice, Polytex",
+        "Malé Svatoňovice, železniční stanice",
+        "Malé Svatoňovice, J. Masaryka",
+        "Malé Svatoňovice, odbočka Kyselá hora",
+        "Malé Svatoňovice, Petrovice",
+        "Malé Svatoňovice, Strážkovice",
+        "Malé Svatoňovice, Odolov",
+        "Jívka, odbočka Tmavý Důl",
+        "Rtyně v Podkrkonoší, Tmavý Důl"
+       ],
+       "rt": 29,
+       "lay": 2,
+       "knot": "Úpice, most F. L. Riegra",
+       "knot_rt": 5,
+       "knot_at": [
+        "15:38"
+       ],
+       "core_to": "Malé Svatoňovice, Odolov"
+      },
+      {
+       "fr": "Rtyně v Podkrkonoší, Tmavý Důl",
+       "to": "Suchovršice, hasičská zbrojnice",
+       "stops": [
+        "Rtyně v Podkrkonoší, Tmavý Důl",
+        "Jívka, odbočka Tmavý Důl",
+        "Malé Svatoňovice, Odolov",
+        "Malé Svatoňovice, Strážkovice",
+        "Malé Svatoňovice, Petrovice",
+        "Malé Svatoňovice, odbočka Kyselá hora",
+        "Malé Svatoňovice, J. Masaryka",
+        "Malé Svatoňovice, železniční stanice",
+        "Malé Svatoňovice, Polytex",
+        "Velké Svatoňovice, Valy",
+        "Batňovice, kostel",
+        "Batňovice, Na Mýtě",
+        "Úpice, Sychrov",
+        "Úpice, most II. odboje",
+        "Úpice, most F. L. Riegra",
+        "Úpice, Veselka",
+        "Suchovršice, továrna",
+        "Suchovršice, hasičská zbrojnice"
+       ],
+       "rt": 29,
+       "lay": 2,
+       "knot": "Malé Svatoňovice, železniční stanice",
+       "knot_rt": 13,
+       "knot_at": [
+        "17:05"
+       ],
+       "core_to": "Úpice, most F. L. Riegra"
+      }
+     ],
+     "why": "Suchovršice :33 in odd hours, at Úpice :38, by Malé Svatoňovice and Odolov to Tmavý Důl; back :52 in even hours, at Malé Svatoňovice :05, to Suchovršice; 29 minutes each way. 1 bus."
     },
     {
      "name": "423 + 424",
@@ -5099,100 +5170,6 @@
      "window": [
       "9:00",
       "14:00"
-     ]
-    }
-   ]
-  },
-  "330801": {
-   "core": [
-    "Praha, Černý Most",
-    "Vrchlabí, autobusová stanice",
-    "Pec pod Sněžkou, autobusová stanice",
-    "Malá Úpa, Pomezní Boudy"
-   ],
-   "note": "Coach Praha – Jičín – Vrchlabí – Janské Lázně – Pec pod Sněžkou – Malá Úpa (AUTO-BEY), once a day each way, every day. From Friday to Sunday there is one more coach to Pec and back, and on Saturday one between Praha and Lipno nad Vltavou.",
-   "sim": [
-    {
-     "name": "330801",
-     "every": 480,
-     "legs": [
-      {
-       "fr": "Praha, Černý Most",
-       "to": "Malá Úpa, Pomezní Boudy",
-       "stops": [
-        "Praha, Černý Most",
-        "Poděbrady, železniční stanice",
-        "Kopidlno, náměstí",
-        "Jičín, autobusová stanice",
-        "Nová Paka, autobusová stanice",
-        "Studenec, pošta",
-        "Dolní Branná, pošta",
-        "Vrchlabí, autobusová stanice",
-        "Černý Důl, náměstí",
-        "Janské Lázně, Hoffmanova bouda",
-        "Janské Lázně, kolonáda",
-        "Svoboda nad Úpou, náměstí",
-        "Horní Maršov, most",
-        "Pec pod Sněžkou, Velká Úpa, Vavřincův Důl",
-        "Pec pod Sněžkou, Velká Úpa, náměstí",
-        "Pec pod Sněžkou, autobusová stanice",
-        "Malá Úpa, Spálený Mlýn",
-        "Malá Úpa, Pomezní Boudy"
-       ],
-       "rt": 190,
-       "lay": 2,
-       "at": [
-        "7:00"
-       ]
-      },
-      {
-       "fr": "Malá Úpa, Pomezní Boudy",
-       "to": "Praha, Hlavní nádraží",
-       "stops": [
-        "Malá Úpa, Pomezní Boudy",
-        "Malá Úpa, Spálený Mlýn",
-        "Pec pod Sněžkou, autobusová stanice",
-        "Pec pod Sněžkou, Velká Úpa, náměstí",
-        "Horní Maršov, most",
-        "Svoboda nad Úpou, náměstí",
-        "Janské Lázně, kolonáda",
-        "Janské Lázně, Hoffmanova bouda",
-        "Černý Důl, náměstí",
-        "Vrchlabí, autobusová stanice",
-        "Dolní Branná, pošta",
-        "Studenec, pošta",
-        "Nová Paka, autobusová stanice",
-        "Jičín, autobusová stanice",
-        "Kopidlno, náměstí",
-        "Praha, Černý Most",
-        "Praha, Hlavní nádraží"
-       ],
-       "rt": 235,
-       "lay": 2,
-       "at": [
-        "15:30"
-       ]
-      },
-      {
-       "fr": "Praha, Hlavní nádraží",
-       "to": "Praha, Černý Most",
-       "stops": [
-        "Praha, Hlavní nádraží",
-        "Praha, Černý Most"
-       ],
-       "rt": 25,
-       "note": "empty, no stops on the way",
-       "untimed": true,
-       "empty": true,
-       "lines": [
-        "330801"
-       ]
-      }
-     ],
-     "why": "Praha, Černý Most 7:00 to Malá Úpa (190 minutes), Malá Úpa 15:30 to Praha, Hlavní nádraží (235 minutes), empty to Černý Most. The 7:00 repeats at 15:00. 2 buses.",
-     "window": [
-      "6:30",
-      "16:00"
      ]
     }
    ]
@@ -6127,11 +6104,13 @@
  },
  "unmodelled": {
   "695213": "One loop in the afternoon, 17:10 from the bus station round Humlův Kopec and Výsluní. It is a slot of MHD Trutnov 7.",
+  "330801": "Praha – Jičín – Vrchlabí – Janské Lázně – Pec pod Sněžkou – Malá Úpa: nobody has recorded a coach on it since August 2021, so it seems not to run any more.",
   "696002": "Two morning trips (6:25 and 7:05), nothing in the afternoon. All its stops are on the ski buses."
  },
  "coverage_exceptions": {
   "Kuks, parkoviště": "One trip to it (451, 13:40 from Dvůr Králové, 17. listopadu) and one from it (7:26). The stop on the main road (Kuks, odbočka) has 410 and 451.",
   "Dvůr Králové nad Labem, Raisova garáže": "One trip a day, the 6:55 of MHD Dvůr Králové 2 from Žireč. The stops next to it (Jaroměřská, 5. května) have buses.",
+  "Kopidlno, náměstí": "Only the coach 330801, which is left out, stopped there on this page. The stop has 154 (Hradecko · Jičínsko).",
   "Libotov, Malý Libotov": "One trip, the 16:00 of 417. The stop has 107 (Hradecko · Jičínsko) all afternoon.",
   "Lužany, u křížku": "Only the 14:30 of 406 from Nová Paka stops there. These stops have 507 (Hradecko · Jičínsko) all afternoon.",
   "Lužany, obecní úřad": "Only the 14:30 of 406 from Nová Paka stops there. These stops have 507 (Hradecko · Jičínsko) all afternoon.",
@@ -6185,8 +6164,8 @@
   ],
   [
    "423 + 424",
-   "The round is typed every two hours; the real one runs once (14:19). The real trips from Úpice to Odolov and Tmavý Důl (13:38, 15:38, 17:38) and back (15:40, 16:43, 18:42) have the round or a change at Malé Svatoňovice. The hourly 423 has no real bus at 12:05, 14:05 from Malé Svatoňovice and 12:33, 19:33 from Suchovršice.",
-   "the round only once every 480, and 423 every 120 to Tmavý Důl and every 120 to Malé Svatoňovice, 4 buses instead of 3."
+   "The round is typed every two hours; the real one runs once (14:19). The real 15:40 from Tmavý Důl has only the 14:52 and the 16:19 here. 423 to Suchovršice and Malé Svatoňovice is hourly; no real bus at 12:05 and 14:05 from Malé Svatoňovice and at 12:33 and 19:33 from Suchovršice.",
+   "every 423 only to Malé Svatoňovice, every 60, 3 buses instead of 4, but then no bus runs straight from Úpice to Odolov and Tmavý Důl."
   ],
   [
    "301",
@@ -6210,7 +6189,7 @@
   ],
   [
    "522",
-   "Lanžov has a bus every two hours each way; really one each way (12:30 and 14:35). The real 14:35 and 16:35 from Dvůr Králové and the 13:35 and 15:35 from Hořice do not go by Lanžov. The short trips Hořice 14:10, 17:23, 18:23 and Miletín 14:27 are 12 to 25 minutes from a slot.",
+   "Lanžov has a bus every two hours each way; really one each way (12:30 and 14:35). The real 14:35 and 16:35 from Dvůr Králové and the 12:35 and 16:35 from Hořice do not go by Lanžov. The short trips Hořice 14:10, 17:23, 18:23 and Miletín 14:27 are 12 to 25 minutes from a slot.",
    "every bus by the straight road every 60, and Lanžov on its real minutes every 480, 3 buses instead of 2."
   ],
   [
