@@ -16,6 +16,9 @@
 The working folder is the source of truth for pipelines and data; this repo is the source of truth for rules and the catalogue.
 **Sync is one-way: working folder → repo.** Never edit `public/sheets/*.html` or `mirror/` by hand; change the pipeline and rebuild.
 
+## Sessions paused on 23 Dec 2026
+How to go on: `pipeline/registers/_coordinate/resume/RESUME.md` in the working folder (overview, recorders, decisions, who waits for whom), `resume.sh` beside it (starts old or new sessions), one handover per session.
+
 ## Refresh an existing sheet ("make it up to date")
 0. `git pull`, then `pnpm built <sheet>`: built lines get fewest moves and the in-game change list; lines not built on a recorded
    sheet are free to redesign; a sheet not recorded counts as all built ([rules/in-game.md](rules/in-game.md)).
