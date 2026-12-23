@@ -47,9 +47,7 @@
   "Praha, Vypich": "Praha, Kukulova"
  },
  "terminus_alias_why": "304: buses towards Prague end at Praha, Vypich and leave for Rakovník from Praha, Kukulova, the next stop of the turn (both trips pass Šafránecká); one terminus, timetabled at Kukulova.",
- "coverage_exceptions": {
-  "Chbany, Poláky, točna": "Turning loop of Chbany, Poláky, 110 m from Chbany, Poláky, which 415 serves on the way back; served 13:00–19:00 only by 415 Kadaň 14:47 → Praha, Zličín."
- },
+ "coverage_exceptions": {},
  "lines": {
   "304": {
    "core": [
@@ -1036,14 +1034,17 @@
   "415": {
    "core": [
     "Praha, Zličín",
+    "Nové Strašecí, poliklinika",
     "Krupá, Šustna",
     "Mutějovice",
-    "Svojetín, ObÚ",
+    "Svojetín",
+    "Měcholupy",
     "Žatec, autobusové nádraží",
+    "Chbany",
     "Kadaň, autobusové nádraží"
    ],
    "anchor": "16:00",
-   "note": "Praha, Zličín – Krupá, Šustna – Mutějovice – Svojetín – Měcholupy – Žatec – Kadaň. Kadaň → Prague every 2 hours at :50 all day; Zličín → Kadaň about two per 2 hours at no fixed minute (13:05, 14:15, 16:10, 17:00, 18:10). Modelled at 16:00: the 13:00–15:00 window is the variant via Nové Strašecí, Rynholec and Lány (Zličín 14:40, 18:40; Kadaň 13:47; listed, its stops are on 417, 304 and 581); Zličín 13:05, 14:15 and 17:00 are off the pattern at the Prague end. Read at Žatec, autobusové nádraží, Žatec – Kadaň is hourly both ways from 13:30 to 18:30: the 415 slots pass at 13:30, 15:35, 17:30 towards Kadaň and 13:30, 15:30, 17:30 towards Prague, and the other hours are the Zličín 13:05, 14:40 and 17:00 trips (Žatec 14:35, 16:30, 18:30) and Kadaň 13:47, 15:47 and 17:50 (Žatec 14:30, 16:25, 18:25; the 15:47 and 17:50 end at Žatec, their buses 8385 and 8409 came from Prague). Second Simutrans line 415 Žatec, every 120 at the odd hours (Kadaň 15:47, Žatec 16:30), 1 bus. The Chbany and Deštnice villages (Ústecký kraj) have no other line, so each direction is shown by the path that serves them.",
+   "note": "Every hour between Svojetín, Žatec and Kadaň, in turn by the motorway and by Nové Strašecí. Simplified: every bus to Kadaň goes by Velká Černoc and Měcholupy, as five of eight really do; the real 13:05 and 17:00 from Zličín take the motorway and leave about 20 minutes later. Towards Praha three more buses run than really.",
    "sim": [
     {
      "name": "415",
@@ -1055,13 +1056,66 @@
        "notvia": [
         "Nové Strašecí, Palackého"
        ],
+       "skip": [
+        "13:05",
+        "17:00"
+       ],
        "at": [
         "16:10"
        ],
-       "stops_via": [
-        "Chbany, Vikletice"
+       "rt": 128,
+       "stops": [
+        "Praha, Zličín",
+        "Krupá, Šustna",
+        "Hředle [BE 1]",
+        "Mutějovice, Na Příči",
+        "Mutějovice",
+        "Nesuchyně",
+        "Milostín",
+        "Milostín, Povlčín",
+        "Svojetín",
+        "Svojetín, ObÚ",
+        "Měcholupy, Velká Černoc",
+        "Deštnice, Nová Hospoda rozcestí",
+        "Deštnice, rozcestí 1.0",
+        "Deštnice, rozcestí Sádek",
+        "Měcholupy, Želeč, rozcestí",
+        "Měcholupy",
+        "Měcholupy, škola",
+        "Holedeč, Holedeček",
+        "Žatec, Volyň.Čechů OSP",
+        "Žatec, Sv.Čecha",
+        "Žatec, autobusové nádraží",
+        "Žatec, Kovářská",
+        "Žatec, Lučanská",
+        "Žatec, VÚCh",
+        "Žatec, Kadaňská",
+        "Libočany",
+        "Nové Sedlo",
+        "Chbany, rozcestí Chudeřín",
+        "Chbany",
+        "Chbany, Soběsuky, rozcestí",
+        "Chbany, Vikletice, přehrada",
+        "Chbany, Vikletice",
+        "Chbany, Vadkovice",
+        "Chbany, Malé Krhovice",
+        "Chbany, Poláky",
+        "Chbany, Hořenice, rozcestí",
+        "Rokle, Hradec, rozvodna",
+        "Rokle",
+        "Rokle, Želina, rozcestí",
+        "Kadaň, u mostu",
+        "Kadaň, autobusové nádraží"
        ],
-       "rt": 118
+       "passes": {
+        "Krupá, Šustna": 31,
+        "Mutějovice": 39,
+        "Svojetín": 53,
+        "Měcholupy": 73,
+        "Žatec, autobusové nádraží": 90,
+        "Chbany": 110,
+        "Kadaň, autobusové nádraží": 128
+       }
       },
       {
        "fr": "Kadaň, autobusové nádraží",
@@ -1072,40 +1126,223 @@
        "at": [
         "16:50"
        ],
-       "stops_via": [
-        "Deštnice"
-       ]
+       "rt": 142,
+       "stops": [
+        "Kadaň, autobusové nádraží",
+        "Kadaň, u mostu",
+        "Rokle, Želina, rozcestí",
+        "Rokle",
+        "Rokle, Hradec, rozvodna",
+        "Chbany, Hořenice, rozcestí",
+        "Chbany, Poláky",
+        "Chbany, Poláky, točna",
+        "Chbany, Malé Krhovice, rozcestí",
+        "Chbany, Vadkovice, rozcestí",
+        "Chbany, Přeskaky, rozcestí",
+        "Chbany",
+        "Chbany, rozcestí Chudeřín",
+        "Nové Sedlo",
+        "Libočany",
+        "Žatec, Kadaňská",
+        "Žatec, VÚCh",
+        "Žatec, Lučanská",
+        "Žatec, sokolovna",
+        "Žatec, autobusové nádraží",
+        "Žatec, Sv.Čecha",
+        "Žatec, Volyň.Čechů OSP",
+        "Holedeč, Holedeček",
+        "Měcholupy, škola",
+        "Měcholupy",
+        "Měcholupy, Želeč, rozcestí",
+        "Měcholupy, Želeč",
+        "Deštnice, rozcestí Sádek",
+        "Deštnice, rozcestí 1.0",
+        "Deštnice",
+        "Deštnice, Nová Hospoda rozcestí",
+        "Měcholupy, Velká Černoc",
+        "Svojetín, ObÚ",
+        "Svojetín",
+        "Milostín, Povlčín",
+        "Milostín",
+        "Nesuchyně",
+        "Mutějovice",
+        "Hředle [BE 1]",
+        "Krupá, Šustna",
+        "Praha, Zličín"
+       ],
+       "passes": {
+        "Praha, Zličín": 142,
+        "Krupá, Šustna": 106,
+        "Mutějovice": 99,
+        "Svojetín": 85,
+        "Měcholupy": 55,
+        "Žatec, autobusové nádraží": 42,
+        "Chbany": 17
+       }
       }
-     ],
-     "why": "Zličín 16:10 and Kadaň 16:50 every 120; out shown by the 14:15 trip's path via the Chbany villages (Vikletice, Vadkovice, Malé Krhovice, 118 min; the 16:10 itself takes the main road, 115 min), back via Měcholupy, Želeč, Deštnice and Svojetín, ObÚ (140 min; the 16:50 skips Deštnice, 134 min), so every stop of 415 is on the line."
+     ]
     },
     {
-     "name": "415 Žatec",
+     "name": "415 Nové Strašecí",
      "every": 120,
      "legs": [
       {
-       "fr": "Kadaň, autobusové nádraží",
-       "to": "Žatec, autobusové nádraží",
+       "fr": "Praha, Zličín",
+       "to": "Kadaň, autobusové nádraží",
+       "only": [
+        "6:45",
+        "11:40",
+        "13:05",
+        "14:40",
+        "17:00",
+        "18:40"
+       ],
        "at": [
-        "15:47"
+        "14:40"
        ],
-       "notvia": [
-        "Praha, Zličín"
+       "rt": 145,
+       "stops": [
+        "Praha, Zličín",
+        "Stochov, Slovanka",
+        "Lány, u hřbitova",
+        "Lány, Vašírov",
+        "Rynholec, závod",
+        "Rynholec",
+        "Nové Strašecí, poliklinika",
+        "Nové Strašecí, Palackého",
+        "Nové Strašecí, Karlovarská",
+        "Řevničov",
+        "Krušovice",
+        "Krupá, Šustna",
+        "Hředle [BE 1]",
+        "Mutějovice, Na Příči",
+        "Mutějovice",
+        "Nesuchyně",
+        "Milostín",
+        "Milostín, Povlčín",
+        "Svojetín",
+        "Svojetín, ObÚ",
+        "Měcholupy, Velká Černoc",
+        "Deštnice, Nová Hospoda rozcestí",
+        "Deštnice, rozcestí 1.0",
+        "Deštnice, rozcestí Sádek",
+        "Měcholupy, Želeč, rozcestí",
+        "Měcholupy",
+        "Měcholupy, škola",
+        "Holedeč, Holedeček",
+        "Žatec, Volyň.Čechů OSP",
+        "Žatec, Sv.Čecha",
+        "Žatec, autobusové nádraží",
+        "Žatec, Kovářská",
+        "Žatec, Lučanská",
+        "Žatec, VÚCh",
+        "Žatec, Kadaňská",
+        "Libočany",
+        "Nové Sedlo",
+        "Chbany, rozcestí Chudeřín",
+        "Chbany",
+        "Chbany, Přeskaky, rozcestí",
+        "Chbany, Vadkovice, rozcestí",
+        "Chbany, Malé Krhovice, rozcestí",
+        "Chbany, Poláky",
+        "Chbany, Hořenice, rozcestí",
+        "Rokle, Hradec, rozvodna",
+        "Rokle",
+        "Rokle, Želina, rozcestí",
+        "Kadaň, u mostu",
+        "Kadaň, autobusové nádraží"
        ],
-       "rt": 38
+       "passes": {
+        "Nové Strašecí, poliklinika": 34,
+        "Krupá, Šustna": 51,
+        "Mutějovice": 58,
+        "Svojetín": 72,
+        "Měcholupy": 92,
+        "Žatec, autobusové nádraží": 110,
+        "Chbany": 130,
+        "Kadaň, autobusové nádraží": 145
+       }
       },
       {
-       "fr": "Žatec, autobusové nádraží",
-       "to": "Kadaň, autobusové nádraží",
-       "at": [
-        "16:30"
+       "fr": "Kadaň, autobusové nádraží",
+       "to": "Praha, Zličín",
+       "core_to": "Žatec, autobusové nádraží",
+       "only": [
+        "13:47",
+        "15:47",
+        "17:50",
+        "20:40"
        ],
-       "via": [
-        "Nové Strašecí, Palackého"
-       ]
+       "at": [
+        "13:47"
+       ],
+       "rt": 160,
+       "stops": [
+        "Kadaň, autobusové nádraží",
+        "Kadaň, u mostu",
+        "Rokle, Želina, rozcestí",
+        "Rokle",
+        "Rokle, Hradec, rozvodna",
+        "Chbany, Hořenice, rozcestí",
+        "Chbany, Poláky",
+        "Chbany, Malé Krhovice",
+        "Chbany, Vadkovice",
+        "Chbany, Vikletice",
+        "Chbany, Vikletice, přehrada",
+        "Chbany, Soběsuky, rozcestí",
+        "Chbany",
+        "Chbany, rozcestí Chudeřín",
+        "Nové Sedlo",
+        "Libočany",
+        "Žatec, Kadaňská",
+        "Žatec, VÚCh",
+        "Žatec, Lučanská",
+        "Žatec, sokolovna",
+        "Žatec, autobusové nádraží",
+        "Žatec, Sv.Čecha",
+        "Žatec, Volyň.Čechů OSP",
+        "Holedeč, Holedeček",
+        "Měcholupy, škola",
+        "Měcholupy",
+        "Měcholupy, Želeč, rozcestí",
+        "Měcholupy, Želeč",
+        "Deštnice, rozcestí Sádek",
+        "Deštnice, rozcestí 1.0",
+        "Deštnice",
+        "Deštnice, Nová Hospoda rozcestí",
+        "Měcholupy, Velká Černoc",
+        "Svojetín, ObÚ",
+        "Svojetín",
+        "Milostín, Povlčín",
+        "Milostín",
+        "Nesuchyně",
+        "Mutějovice",
+        "Hředle [BE 1]",
+        "Krupá, Šustna",
+        "Krušovice",
+        "Řevničov",
+        "Nové Strašecí, Karlovarská",
+        "Nové Strašecí, Palackého",
+        "Nové Strašecí, poliklinika",
+        "Rynholec",
+        "Rynholec, závod",
+        "Lány, Vašírov",
+        "Lány, u hřbitova",
+        "Stochov, Slovanka",
+        "Praha, Zličín"
+       ],
+       "passes": {
+        "Praha, Zličín": 160,
+        "Nové Strašecí, poliklinika": 125,
+        "Krupá, Šustna": 107,
+        "Mutějovice": 100,
+        "Svojetín": 86,
+        "Měcholupy": 56,
+        "Žatec, autobusové nádraží": 43,
+        "Chbany": 18
+       }
       }
-     ],
-     "why": "Kadaň 15:47 → Žatec, autobusové nádraží 16:25 (38 min, via the Chbany villages as the 15:47 runs); Žatec 16:30 → Kadaň 17:05 (35 min, the Zličín 14:40 trip's path via the Chbany rozcestí stops); every 120 at the odd hours, so Žatec – Kadaň is hourly with 415. The slots stand for Kadaň 13:47 (runs on to Prague via Nové Strašecí), 15:47 and 17:50 towards Žatec and for the Zličín 13:05, 14:40 and 17:00 trips at Žatec (14:35, 16:30, 18:30) towards Kadaň; the legs are read so that only those count (out of Kadaň the trips that do not reach Zličín, out of Žatec the trip via Nové Strašecí), the rest stay on 415. 1 bus."
+     ]
     }
    ]
   },
@@ -2341,59 +2578,194 @@
    "core": [
     "Louny, Luna",
     "Louny, autobusové nádraží",
+    "Ročov",
+    "Domoušice, Solopysky",
     "Třeboc",
     "Rakovník, autobusové stanoviště",
     "Rakovník, železniční zastávka západ"
    ],
-   "note": "Louny, Luna – Louny – Cítoliby – Ročov – Třeboc – Hředle – Krupá – Lišany – Rakovník, run by the Ústecký kraj: through trips Rakovník 13:00, 14:20 (from železniční zastávka západ, to Louny, Luna), 17:30 and Louny 12:25 (from Luna), 16:00, plus Louny – Třeboc and Louny – Domoušice, Solopysky trips. 711 runs every 240 on one bus's real round (Rakovník, železniční zastávka západ 14:20 → Louny, Luna; Louny 16:00 → Rakovník), so Třeboc, Louny, sokolovna and Luna, Prokopova and sídliště gen.Kholla are on a line; 711 Domoušice, every 480, is the Louny 14:00 → Solopysky → 14:30 → Louny round, the only service of Solopysky. Off the pattern: Rakovník 13:00, 17:30, Louny 12:30; the Louny – Třeboc trips (Louny 15:00, 17:30, 19:00; Třeboc 16:00, 19:30: two each way before 19:00, so no line) are listed.",
+   "note": "Louny – Ročov about every 80 minutes, in turn to Rakovník and by Solopysky to Třeboc. Simplified: the real buses have no fixed interval; one of them goes to Solopysky, here every Třeboc bus does, 12 minutes longer. The 17:30 from Rakovník really goes round by Mutějovice.",
    "sim": [
     {
      "name": "711",
-     "every": 240,
+     "every": 160,
      "legs": [
+      {
+       "fr": "Louny, Luna",
+       "to": "Rakovník, železniční zastávka západ",
+       "core_to": "Rakovník, autobusové stanoviště",
+       "knot": "Louny, autobusové nádraží",
+       "knot_rt": 5,
+       "at": [
+        "15:55"
+       ],
+       "rt": 69,
+       "stops": [
+        "Louny, Luna",
+        "Louny, sokolovna",
+        "Louny, autobusové nádraží",
+        "Louny, U spravedlnosti",
+        "Cítoliby",
+        "Cítoliby, škola",
+        "Líšťany",
+        "Líšťany, Hrabačov",
+        "Brodec",
+        "Ročov, Břínkov",
+        "Ročov, Úlovice",
+        "Ročov",
+        "Ročov, Třebocká",
+        "Třeboc",
+        "Třeboc, obchod",
+        "Třeboc, Džbán",
+        "Hředle, pod Džbánem",
+        "Hředle [BE 1]",
+        "Krupá [RA]",
+        "Krupá, Šustna",
+        "Lišany, u rybníka",
+        "Lišany, u ovčína",
+        "Lišany, rozvodna",
+        "Rakovník, rozcestí Cikánka",
+        "Rakovník, Lišanská",
+        "Rakovník, V Jamce",
+        "Rakovník, Čs.legií",
+        "Rakovník, Na Sekyře",
+        "Rakovník, autobusové stanoviště",
+        "Rakovník, Prokopova",
+        "Rakovník, sídliště gen.Kholla",
+        "Rakovník, železniční zastávka západ"
+       ],
+       "passes": {
+        "Louny, autobusové nádraží": 5,
+        "Ročov": 29,
+        "Třeboc": 35,
+        "Rakovník, autobusové stanoviště": 64,
+        "Rakovník, železniční zastávka západ": 69
+       }
+      },
       {
        "fr": "Rakovník, železniční zastávka západ",
        "to": "Louny, Luna",
        "core_to": "Louny, autobusové nádraží",
        "knot": "Rakovník, autobusové stanoviště",
-       "knot_at": [
-        "14:35"
+       "knot_rt": 5,
+       "at": [
+        "17:20"
        ],
-       "knot_rt": 15
-      },
-      {
-       "fr": "Louny, Luna",
-       "to": "Rakovník, železniční zastávka západ",
-       "knot": "Louny, autobusové nádraží",
-       "knot_at": [
-        "16:00"
+       "rt": 68,
+       "stops": [
+        "Rakovník, železniční zastávka západ",
+        "Rakovník, sídliště gen.Kholla",
+        "Rakovník, Prokopova",
+        "Rakovník, autobusové stanoviště",
+        "Rakovník, Na Sekyře",
+        "Rakovník, Čs.legií",
+        "Rakovník, V Jamce",
+        "Rakovník, Lišanská",
+        "Rakovník, rozcestí Cikánka",
+        "Lišany, rozvodna",
+        "Lišany, u ovčína",
+        "Lišany, u rybníka",
+        "Krupá, Šustna",
+        "Krupá [RA]",
+        "Hředle [BE 1]",
+        "Hředle, pod Džbánem",
+        "Třeboc, Džbán",
+        "Třeboc, obchod",
+        "Třeboc",
+        "Ročov, Třebocká",
+        "Ročov",
+        "Ročov, Úlovice",
+        "Ročov, Břínkov",
+        "Brodec",
+        "Líšťany, Hrabačov",
+        "Líšťany",
+        "Cítoliby, škola",
+        "Cítoliby",
+        "Louny, U spravedlnosti",
+        "Louny, autobusové nádraží",
+        "Louny, sokolovna",
+        "Louny, Luna"
        ],
-       "core_to": "Rakovník, autobusové stanoviště"
+       "passes": {
+        "Rakovník, autobusové stanoviště": 5,
+        "Třeboc": 35,
+        "Ročov": 41,
+        "Louny, autobusové nádraží": 65,
+        "Louny, Luna": 68
+       }
       }
-     ],
-     "why": "Rakovník, železniční zastávka západ 14:20 (autobusové stanoviště 14:35) → Louny, autobusové nádraží → Louny, Luna via Třeboc and Ročov (78 min); Louny, Luna 15:55 → Louny, autobusové nádraží 16:00 → Rakovník (the real 16:00 starts at the autobusové nádraží and ends at the autobusové stanoviště)."
+     ]
     },
     {
-     "name": "711 Domoušice",
-     "every": 480,
+     "name": "711 Třeboc",
+     "every": 160,
      "legs": [
       {
        "fr": "Louny, autobusové nádraží",
-       "to": "Domoušice, Solopysky",
-       "at": [
-        "14:00"
-       ]
-      },
-      {
-       "fr": "Domoušice, Solopysky",
-       "to": "Louny, autobusové nádraží",
+       "to": "Třeboc",
+       "core_to": "Ročov",
+       "notvia": [
+        "Krupá, Šustna"
+       ],
        "at": [
         "14:30"
        ],
-       "lay": 0
+       "rt": 42,
+       "stops": [
+        "Louny, autobusové nádraží",
+        "Louny, U spravedlnosti",
+        "Cítoliby",
+        "Cítoliby, škola",
+        "Líšťany",
+        "Líšťany, Hrabačov",
+        "Brodec",
+        "Ročov, Břínkov",
+        "Ročov, Úlovice",
+        "Ročov",
+        "Domoušice, Solopysky",
+        "Ročov",
+        "Ročov, Třebocká",
+        "Třeboc"
+       ],
+       "passes": {
+        "Ročov": 24,
+        "Domoušice, Solopysky": 30,
+        "Třeboc": 42
+       }
+      },
+      {
+       "fr": "Třeboc",
+       "to": "Louny, autobusové nádraží",
+       "notvia": [
+        "Krupá, Šustna"
+       ],
+       "at": [
+        "16:20"
+       ],
+       "rt": 42,
+       "stops": [
+        "Třeboc",
+        "Ročov, Třebocká",
+        "Ročov",
+        "Domoušice, Solopysky",
+        "Ročov",
+        "Ročov, Úlovice",
+        "Ročov, Břínkov",
+        "Brodec",
+        "Líšťany, Hrabačov",
+        "Líšťany",
+        "Cítoliby, škola",
+        "Cítoliby",
+        "Louny, U spravedlnosti",
+        "Louny, autobusové nádraží"
+       ],
+       "passes": {
+        "Ročov": 6,
+        "Domoušice, Solopysky": 12,
+        "Louny, autobusové nádraží": 42
+       }
       }
-     ],
-     "why": "Louny, autobusové nádraží 14:00 → Ročov → Domoušice, Solopysky (30 min) and back at 14:30 (30 min), a 0-minute turn as in the timetable; the 6:00 / 6:30 round is exact too."
+     ]
     }
    ]
   }
@@ -2401,14 +2773,8 @@
  "unmodelled": {
   "570": "Three trips after 13:00 at no repeating minute (Rakovník 14:15 → Kralovice, Čistá 18:27 → Rakovník and the 12:40 from Kralovice), on 404's corridor; its Kralovice 15:10 → Čistá goes on as 573 and is the first leg of 570 + 573 (card 573). Every stop it serves 13:00–19:00 is on modelled lines: Kralovice, Kožlany, Břežany, Čistá, Všesulov, Zavidov, Petrovice, Příčina and Senomaty, Hostokryje, rozcestí on 404; Lubná, Lubná, pod vrškem and Lubná, závod on 562 Lubná and 581 Senomaty; Rakovník, zem.závod and sídliště gen.Kholla on 581 Senomaty; Rakovník, Prokopova and železniční zastávka západ on 711."
  },
- "owner_checks": [
-  [
-   "415",
-   "A roadside stop is left as a coverage exception: Chbany, Poláky, točna (110 m from Chbany, Poláky, on 415; served only by Kadaň 14:47 → Praha, Zličín). Kněževes, železniční zastávka is on 560 + 304 (card 304).",
-   "Serve it with its own line, every 480 on the real trip with an untimed return (Kadaň 14:47 → Chbany, Poláky, točna → Praha, Zličín): +1 bus."
-  ]
- ],
- "notes": "PID Rakovnicko: okres Rakovník (licences 310xxx) and the PID lines whose first stop inwards from the outer end lies in it; PID GTFS of 3 Dec 2026, Tuesday 15 Dec 2026 (a school day on the timetable from 13 Dec). Every terminus is treated as a loop (typed = real − 1). The Prague-end lines 304, 305, 404, 415 and 417 are timed at both terminals; their Prague stops are on the Prague bus sheet. Most district lines are school-day lines of single trips, each bent onto one real afternoon round on one bus (every 120 to 480); six run every 480 (571, 572 Slabce, 570 + 573, 576 + 574, 584 Vinařice, 711 Domoušice), each kept for stops no other line serves, inside or outside the kraj (owner, 2 Nov 2026: \"Yes, serve every place\"). The 0-minute turns at Hořovičky (573), Lhota pod Džbánem and Vinařice (584) and Domoušice, Solopysky (711 Domoušice) are modelled as in the timetable; this assumes the fork's automatic \"Leave up to\" lets a bus that arrives on the real minute leave although the loop rule types the departure 1 min early. Through-running seen in the timetable: 304 and 577 at Stochov, Slovanka II; 581 and 561 at Senomaty (modelled as 581 Senomaty). On the 2 Nov live map the 304 Rakovník – Zličín trips (13:20, 14:00, 15:30) go on from Zličín as the 305 of 15:05 to Karlovy Vary (13:20) and as the 404 of 15:40 and 17:40 to Kralovice (14:00, 15:30). Through runs in PID's vehicle blocks are Simutrans lines of their own (18 Dec 2026): 561 + 560, 562 + 561, 570 + 573, 576 + 574, 417 + 628, and the 304 / 305 / 404 rounds at Praha, Zličín. Lines 580 and 625 (Kladensko sheet) also serve Rakovník. The save holds one-convoy lines 100304 … 100760 for these numbers, without timetables. ",
+ "owner_checks": [],
+ "notes": "PID Rakovnicko: okres Rakovník (licences 310xxx) and the PID lines whose first stop inwards from the outer end lies in it; PID GTFS of 3 Dec 2026, Tuesday 15 Dec 2026 (a school day on the timetable from 13 Dec). Every terminus is treated as a loop (typed = real − 1). The Prague-end lines 304, 305, 404, 415 and 417 are timed at both terminals; their Prague stops are on the Prague bus sheet. Most district lines are school-day lines of single trips, each bent onto one real afternoon round on one bus (every 120 to 480); five run every 480 (571, 572 Slabce, 570 + 573, 576 + 574, 584 Vinařice), each kept for stops no other line serves, inside or outside the kraj (owner, 2 Nov 2026: \"Yes, serve every place\"). The 0-minute turns at Hořovičky (573) and at Lhota pod Džbánem and Vinařice (584) are modelled as in the timetable; this assumes the fork's automatic \"Leave up to\" lets a bus that arrives on the real minute leave although the loop rule types the departure 1 min early. Through-running seen in the timetable: 304 and 577 at Stochov, Slovanka II; 581 and 561 at Senomaty (modelled as 581 Senomaty). On the 2 Nov live map the 304 Rakovník – Zličín trips (13:20, 14:00, 15:30) go on from Zličín as the 305 of 15:05 to Karlovy Vary (13:20) and as the 404 of 15:40 and 17:40 to Kralovice (14:00, 15:30). Through runs in PID's vehicle blocks are Simutrans lines of their own (18 Dec 2026): 561 + 560, 562 + 561, 570 + 573, 576 + 574, 417 + 628, and the 304 / 305 / 404 rounds at Praha, Zličín. Lines 580 and 625 (Kladensko sheet) also serve Rakovník. The save holds one-convoy lines 100304 … 100760 for these numbers, without timetables. 415 and 711, 23 Dec 2026 (registers/ULK/2026-12-22/reports/border_415_711.md, form 1; stops, rt and passes set by hand because the rows are put together from several trips): 415 two lines every 120, one for each road; the real 13:05 and 17:00 from Zličín count for the 415 Nové Strašecí slots 25 and 20 min before them, and Kadaň 15:47, 17:50 and 20:40 (really only to Žatec) for its way back. 711 two lines every 160; the real 14:00 to Solopysky and the Třeboc trips count for 711 Třeboc. Run hand_415_711.py after 05b_game.py and before 06_render.py.",
  "other_sheets": {
   "praha_bus": {
    "lines": [],
@@ -2505,7 +2871,7 @@
  "hubs": [],
  "sheet_intro": "Licences 310xxx and the PID lines whose outer end is here. The Prague-end lines 304, 305, 404, 415 and 417 are timed at both ends; their Prague stops are on the Prague bus sheet. Most district lines are school-day single trips, each on one real afternoon round.",
  "sheet_good_to_know": [
-  "Six lines run every 480 for stops no other line serves: 571, 572 Slabce, 570 + 573, 576 + 574, 584 Vinařice and 711 Domoušice.",
+  "Five lines run every 480 for stops no other line serves: 571, 572 Slabce, 570 + 573, 576 + 574 and 584 Vinařice.",
   "The save has one-convoy lines 100304 … 100760 for these numbers, without timetables.",
   "Where the same bus runs on as another line, the two are one Simutrans line, every 480 on the real minutes: 581 + 561 (581 Senomaty, 581 Nové Strašecí), the 304 / 305 / 404 rounds at Praha, Zličín (cards 304 and 305), 304 + 577, 560 + 304, 561 + 560, 562 + 561, 570 + 573, 576 + 574, 417 + 628.",
   "Lines every 480 stand for hours between rounds at the stop where they start: park them in a waiting bay beside it (out to the stop 10 min before they leave)."
