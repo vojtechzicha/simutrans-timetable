@@ -75,11 +75,12 @@ ZL = 'Zlín, autobusové nádraží'; HN = 'Hulín, náměstí'; PA = 'Pravčice
 
 # ------------------------------------------------------------------------------------------------ Bystřice pod Hostýnem, Holešov
 CUR = '150'
-line(CUR, [ZL, 'Fryšták, náměstí', HO, HN, KA],
- 'Zlín – Fryšták – Holešov – Hulín – Kroměříž every 30 minutes. In Holešov every bus goes through the industrial zone (prům.zóna střed), as the real ones do from about 13:30 to 16:00. '
- 'A few real buses run on to Kroměříž, Havlíčkova točna or start there (Zlín 12:25, 13:25, 16:55; Havlíčkova točna 14:47, 18:42); here 250 goes there every hour.',
- sim('150', 30, 'Every 30, 6 buses: Zlín :25 and :55, Kroměříž :25 and :55, 63 minutes each way, on the real minutes. Zlín has no real 17:25, and from Kroměříž one real bus at 15:03 stands for the 14:55 and the 15:25.',
-     I(ZL, KA, 25, sp=23), I(KA, ZL, 25, sp=24)))
+line(CUR, [ZL, 'Fryšták, náměstí', HO, HN, KA, HT],
+ 'Zlín – Fryšták – Holešov – Hulín – Kroměříž every 30 minutes, on to Havlíčkova točna (the hospital). In Holešov every bus goes through the industrial zone (prům.zóna střed), as the real ones do from about 13:30 to 16:00. '
+ 'Simplified: most real buses turn at the bus station of Kroměříž; three run on to Havlíčkova točna (Zlín 12:25, 13:25, 16:55) and two start there (14:47, 18:42). Here every bus goes on to Havlíčkova točna, which takes no more buses.',
+ sim('150', 30, 'Every 30, 6 buses: Zlín :25 and :55 to Havlíčkova točna, 69 minutes; Havlíčkova točna :16 and :46 back, 72 minutes, through Kroměříž, autobusové nádraží at the real :25 and :55. Zlín has no real 17:25, and from Kroměříž one real bus at 15:03 stands for the 14:55 and the 15:25. '
+     'The list of real departures from Havlíčkova točna gives the minute at the bus station less 9 minutes; most of those buses start at the bus station.',
+     I(ZL, HT, 25, core_to=KA, stops=cut(23) + cut(21, KA)[1:], rt=69), I(HT, ZL, knot=KA, knot_at=[25], knot_rt=9, stops=cut(34, None, KA) + cut(24)[1:], rt=72)))
 
 CUR = '250'
 line(CUR, [BY, HO, HN, KA, HT],
@@ -95,11 +96,11 @@ line(CUR, [BY, HO, HN, KA, HT],
      I(BY, HO, 35, sp=41, core_to=HO), I(HO, BY, 5, sp=42)), anchor='16:00')
 
 CUR = '251'
-line(CUR, [HO, 'Prusinovice, autobusová stanice', 'Brusné, dolní zastávka', BY],
- 'Holešov – Prusinovice – Brusné – Slavkov – Bystřice every 40 minutes; the buses from Holešov go round by Pacetluky. '
- 'Simplified: the real buses leave Holešov at :25 and Bystřice at :15, with extra ones from 12:45 to 14:55; two of the nine back go by Pacetluky too. The 13:45 starts at the school, Holešov, 3.ZŠ.',
- sim('251', 40, 'Every 40, 2 buses: Holešov 12:28, 13:08, 13:48 …, 36 minutes; Bystřice 12:32, 13:12, 13:52 …, 34 minutes, without the wait of some real buses at Hlinsko.',
-     I(HO, BY, '14:28', sp=17), I(BY, HO, '13:52', sp=22)), anchor='16:00')
+line(CUR, [HO, 'Prusinovice, autobusová stanice', 'Pacetluky', 'Brusné, dolní zastávka', BY],
+ 'Holešov – Prusinovice – Brusné – Slavkov – Bystřice every 40 minutes, both ways round by Pacetluky, which has no other bus. '
+ 'Simplified: the real buses leave Holešov at :25 and Bystřice at :15, with extra ones from 12:45 to 14:55; from Bystřice only the 12:10 and the 17:15 go by Pacetluky. The 13:45 starts at the school, Holešov, 3.ZŠ.',
+ sim('251', 40, 'Every 40, 2 buses: Holešov 12:28, 13:08, 13:48 …, 36 minutes; Bystřice 12:29, 13:09, 13:49 …, 37 minutes, without the wait of some real buses at Hlinsko.',
+     I(HO, BY, '14:28', sp=17), I(BY, HO, '13:49', sp=16)), anchor='16:00')
 
 CUR = '242'; BZ, HY = 'Bystřice pod Hostýnem, železniční stanice', 'Bystřice pod Hostýnem, Hostýn'
 line(CUR, [BZ, BY, HY], 'To the Hostýn pilgrimage hill every hour. The real bus runs from 8:02 to 16:35 at the same minutes.',
@@ -212,11 +213,14 @@ CUR = '271'; KO1 = 'Kostelany'
 line(CUR, [KA, KO1], 'Kroměříž – Jarohněvice – Kostelany every 90 minutes. Simplified: the real buses leave Kroměříž at 13:45, 15:00, 16:00, 17:05 and 19:10 and Kostelany at 12:40, 14:20, 16:30 and 17:35.',
  sim('271', 90, 'Every 90, 1 bus: Kroměříž 12:00, 13:30, 15:00 …, 30 minutes; Kostelany 12:50, 14:20, 15:50 …, 25 minutes.', I(KA, KO1, '15:00', sp=11), I(KO1, KA, '14:20', sp=14)), anchor='15:00')
 
-CUR = '270'; ZN, KY = 'Zdounky, náměstí', 'Koryčany, náměstí'
+CUR = '270'; ZN, KY = 'Zdounky, náměstí', 'Koryčany, náměstí'; SK = 'Soběsuky, Skržice'
 line(CUR, [KA, ZN, 'Střílky, náměstí', KY],
- 'Kroměříž – Zdounky – Roštín – Střílky – Koryčany every hour. Simplified: the real buses have no fixed minute (eight out and six back in 12:00–20:00; the 13:50 from Koryčany ends at Zdounky). '
- 'Some go round by Soběsuky (Kroměříž 13:00, 17:50, 19:40; Koryčany 12:42, 17:28); here every bus goes straight and 272 serves Soběsuky, with a change at Zdounky.',
- sim('270', 60, 'Every 60, 2 buses: Kroměříž :45 to Koryčany, 54 minutes; Koryčany :42 back, 51 minutes; both ways by Chvalnov, škola.', I(KA, KY, 45, sp=25, stops=ins(cut(25), 'Cetechovice', 'Chvalnov-Lísky, Chvalnov, na Příhoně')), I(KY, KA, 42, core_to=ZN, rt=51, stops=cut(24) + cut(28, ZN)[1:])), anchor='15:00')
+ 'Kroměříž – Zdounky – Roštín – Střílky – Koryčany every hour, every second bus round by Soběsuky, Milovice and Cvrčovice. '
+ 'Simplified: the real buses have no fixed minute (eight out and six back in 12:00–20:00; the 13:50 from Koryčany ends at Zdounky). Round by Soběsuky go the Kroměříž 13:00, 17:50 and 19:40 and the Koryčany 12:42 and 17:28. 270 Soběsuky does not call at Chvalnov, škola, only at na Příhoně.',
+ sim('270', 120, 'Every 120, 1 bus: Kroměříž 12:45, 14:45, 16:45, 18:45 to Koryčany, 54 minutes; Koryčany 13:42, 15:42, 17:42, 19:42 back, 51 minutes; the straight road, both ways by Chvalnov, škola.',
+     I(KA, KY, '14:45', sp=25, stops=ins(cut(25), 'Cetechovice', 'Chvalnov-Lísky, Chvalnov, na Příhoně'), notvia=[SK]), I(KY, KA, '15:42', core_to=ZN, rt=51, stops=cut(24) + cut(28, ZN)[1:], notvia=[SK])),
+ sim('270 Soběsuky', 120, 'Every 120, 1 bus: Kroměříž 13:45, 15:45, 17:45, 19:45 to Koryčany, 57 minutes; Koryčany 12:45, 14:45, 16:45, 18:45 back, 55 minutes; both ways round by Soběsuky, Milovice and Cvrčovice. Towards Koryčany it also calls at Soběsuky, Olšina, where the real buses round by Soběsuky stop only towards Kroměříž.',
+     I(KA, KY, '15:45', sp=19, stops=ins(cut(19), 'Šelešovice', 'Soběsuky, Olšina'), via=[SK]), I(KY, KA, '14:45', sp=22, via=[SK])), anchor='15:00')
 
 CUR = '272'; ZD, ZM, SR, DR = 'Zdounky, Divoky', 'Morkovice-Slížany, Morkovice, náměstí', 'Dřínov, dvůr Srnov točna', 'Dřínov'
 line(CUR, [KA, ZN, 'Zborovice, závod', SR, ZM],
@@ -247,8 +251,9 @@ CUR = '931'; KJ, PV, ZB = 'Kojetín, železniční stanice', 'Prostějov, autobu
 line(CUR, [KA, ZB, KJ, PV],
  'Kroměříž – Bezměrov – Kojetín, one afternoon bus on to Prostějov, and buses back from Zlobice, Bojanovice, which are on the card of 280 (280 + 931). The other buses of 931 are on the Prostějovsko page. '
  'The school trip Kroměříž 14:05 – Bezměrov, náves and 14:25 back has no line; 280 + 931 calls there on the way to Kroměříž, 981 at Bezměrov.',
- sim('931', 480, 'Kroměříž 13:35 and 14:55 to Kojetín, railway station, 25 minutes; Kojetín 14:05 and 15:22 back, 22 minutes; 1 bus. The 15:22 really goes round by Zlobice, Bojanovice.',
-     N(KA, KJ, ['13:35', '14:55'], sp=23, notvia=[PV]), N(KJ, KA, ['14:05', '15:22'], sp=16, notvia=[PV])),
+ sim('931', 480, 'Kroměříž 12:30, 13:35 and 14:55 to Kojetín, railway station, 25 minutes; Kojetín 13:05, 14:05 and 15:22 back, 22 minutes; 1 bus. The real 12:30 comes from Zlín (11:30) and goes on to Prostějov; here change at Kojetín at 12:55 to the 931 of the Prostějovsko page (13:02). '
+     'The 13:05 stands for the real 12:10 from Kojetín, which comes from Prostějov (11:35). The 15:22 really goes round by Zlobice, Bojanovice.',
+     N(KA, KJ, ['12:30', '13:35', '14:55'], sp=23, notvia=[PV]), N(KJ, KA, ['13:05', '14:05', '15:22'], sp=16, notvia=[PV])),
  sim('931 Prostějov', 480, 'Kroměříž 14:40 by Kojetín to Prostějov, 60 minutes; Prostějov 17:50 back, 57 minutes; 1 bus.', N(KA, PV, '14:40', sp=21), N(PV, KA, '17:50', sp=24)))
 
 CUR = '290'; ZA, ZP = 'Záříčí, obecní úřad', 'Záříčí, Plučisko'
@@ -374,10 +379,11 @@ COVEX = {
  'Rataje': 'The stop in the village itself, on one trip each way (273: 14:40 to Kroměříž, 15:08 from it); Rataje, točna, křižovatka and Popovice are on 273.',
  **{x: 'Vlčková village, on one trip of 141 (Zlín 14:30); 440 and 443 (Zlínsko page) serve it, and Vlčková, rozcestí is on 141.' for x in ('Vlčková, zast.', 'Vlčková, most', 'Vlčková, točna')}}
 OWNER = [
+ ['150', '150 every 30, every bus on to Havlíčkova točna, 6 buses. Three real buses run on there 12:00–20:00 and two start there; the others turn at the bus station of Kroměříž.', 'two lines every 60, 3 buses each, one of them only to the bus station.'],
  ['250', '250 every 60 the whole way to Havlíčkova točna and 250 Holešov every 60, 3 buses. Every real bus has one within 10 minutes on its road, but the real 12:35, 13:35, 14:35 and 15:35 from Bystřice run on to Kroměříž, where here the :05 does, and from Kroměříž to Bystřice there are eight buses for nine real ones. '
   'The shift buses at Hulín, TOS (13:37 and 14:17 from Kroměříž, 14:24 to it) are not typed at their minutes: 253 calls there at 15:02 and 16:22, and at 15:45 towards Kroměříž.',
   'Bystřice 13:35 to Kroměříž and Kroměříž 14:05 to Bystřice, both by Hulín, TOS, on a line of their own every 480: 2 buses more and one more every-480 line.'],
- ['251', '251 every 40, 2 buses. The real buses are up to 18 minutes from a slot.', 'the real departures, every 480: 3 or 4 buses.'],
+ ['251', '251 every 40, both ways by Pacetluky, 2 buses. The real buses are up to 19 minutes from a slot. From Bystřice two of the nine go by Pacetluky; the others are 5 minutes quicker between Prusinovice and Holešov.', 'the real departures, every 480: 3 or 4 buses.'],
  ['240', '240 every 80 to Ráztoka and every 120 to Hořansko, 2 buses. The Hlinsko 14:57, 15:57 and 17:27 are 30 to 40 minutes from a slot, the others less.', 'the real departures, every 480: five lines instead of two, up to 7 buses.'],
  ['141', '141 every 120 (2 buses) and 141 Chvalčov every 90 (1 bus). The Zlín 12:40 and the Bystřice 12:00 and 14:00 are exact, the Zlín 14:30 is 10 minutes from a slot, the Bystřice 15:40 20, the Zlín 13:15 and the Bystřice 16:35 35; of the Chvalčov buses the 15:05 and the 17:05 are 30 minutes off, the others exact.', 'the real departures, every 480: 3 buses Zlín – Bystřice, 1 to Držková and 2 to Chvalčov.'],
  ['125', '125 every 60, 2 buses. The real buses are 5 minutes or less from a slot, the short 13:05 Bystřice – Podhradní Lhota 30.', 'the real departures, every 480: 4 buses.'],
@@ -389,12 +395,12 @@ OWNER = [
  ['253', '253 with its real minutes, 1 bus. Kroměříž 16:10 ends at Karlovice, not at Roštění 3 minutes on.', 'a line of its own to Roštění: 1 bus more.'],
  ['263', '263 every 80, 1 bus, with Trávnické zahrádky and Nová Dědina exact. The real Lubná buses are up to 35 minutes from a slot; the 13:50 and the 15:10 out and the 14:25 back are exact.', 'the real Lubná departures, every 480: 2 buses instead of 1.'],
  ['264', '264 every 80, 1 bus. The Kroměříž 16:10 and the Karolín 19:20 are exact, the 14:55, 15:22, 16:35 and 12:37 5 minutes or less off, the 13:10, 13:19 and 14:24 24 to 40.', 'the real departures, every 480: three lines, 3 buses.'],
- ['270', '270 every 60, 2 buses. The real buses are up to 26 minutes from a slot; Soběsuky is only on 272.', 'the real departures, every 480: 3 buses.'],
+ ['270', '270 and 270 Soběsuky every 120 each, an hour apart, 2 buses. The real buses are up to 23 minutes from the next bus of either line and up to 60 from one on their own road.', 'the real departures, every 480: 3 buses. Or 270 every 60 on the straight road, 2 buses: Soběsuky, Milovice and Cvrčovice then have only 272, with a change at Zdounky.'],
  ['271', '271 every 90, 1 bus. The 15:00 out and the 14:20 back are exact, the others 10 to 40 minutes from a slot.', 'Kroměříž 13:45, 15:00, 17:05 and Kostelany 14:20, 16:30, 17:35, every 480: 1 bus too, two buses out and one back fewer than the timetable.'],
  ['272', '272 every 80 and 272 Morkovice every 90, 2 buses. The Kroměříž 14:55, the Divoky 15:39 and the Zdounky 16:00 are exact, the others up to 40 minutes from a slot. By Dřínov the bus takes 38 and 42 minutes between Zdounky and Morkovice, the real one 22 and 26.', '272 Morkovice only to Dřínov, and the real Zdounky 14:25 and Morkovice 13:12 straight on a line of their own, every 480: 1 bus more.'],
  ['273', '273 every 80 to Kunkovice, 2 buses, and 273 Zborovice every 120, 1 bus: together ten buses each way to Rataje (really ten out, seven back). The Kroměříž 14:30, 16:45 and 18:30 and the Kunkovice 17:05 and 19:45 are exact, the others up to 40 minutes from a slot.', 'the real departures, every 480: ten pairs of ends, at least 4 buses.'],
  ['280', '280 every 40 all the way to Pačlavice, Lhota, 3 buses, with 280 Dřínov exact and 280 + 931 every 120. The real buses are up to 20 minutes from a slot. The Bojanovice 14:25 back is 53 minutes from a slot of 280 + 931.', 'the real departures, every 480: at least 8 buses in eight lines.'],
- ['931', '931 with its real minutes. The school trip Kroměříž 14:05 – Bezměrov, náves (14:23) and 14:25 back is not typed: 280 + 931 calls at náves only on the way to Kroměříž.', 'a line of its own, every 480: 1 bus more.'],
+ ['931', '931 with its real minutes but for the Kojetín 13:05, which stands for the 12:10. The real 12:30 from Kroměříž runs on to Prostějov; here everyone changes at Kojetín. The school trip Kroměříž 14:05 – Bezměrov, náves (14:23) and 14:25 back is not typed: 280 + 931 calls at náves only on the way to Kroměříž.', 'a line of its own, every 480: 1 bus more.'],
  ['290', '290 every 40, 2 buses, as many as the real line runs. The real buses are up to 20 minutes from a slot.', 'the real departures, every 480: 4 buses in three lines.'],
  ['940', '940 and 940 Kroměříž – Chropyně every 120, 2 buses, so that Kroměříž – Kyselovice has a bus every hour or so. The 12:15 out and the 15:05 back on 940 and the 13:40 and 14:13 on 940 Kroměříž – Chropyně are exact, the others up to 60 minutes from a slot of their own end and 30 from any bus to Kyselovice. 940 Přerov – Chropyně has its real minutes, 1 bus.', 'the real departures, every 480: at least 5 buses in five lines.'],
  ['933', '933 every 120, 1 bus. The Morkovice 15:45 and the Uhřice 16:45 are exact, the Slížany 13:44 1 minute off, the others up to 52 minutes from a slot.', 'the real departures, every 480: Slížany, Uhřice and Dřínov apart, 3 or 4 buses.'],

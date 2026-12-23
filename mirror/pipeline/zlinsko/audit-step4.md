@@ -47,8 +47,8 @@ Timed legs: 156; ok 89, EMPTY 66, MORE 0, FEWER 1; failing legs FIXABLE 60, IRRE
 | 521 | 521 + 190 | 120 | Uherský Brod, Slovácké strojírny → autobusová stanice | EMPTY | hand | 16:09(-) | 14:39 14:59 15:34 16:14 | FIXABLE: every 160 0:14 1:19 1:39 2:14 (5 exact over the day) |
 | 535 | 535 + 505 | 120 | Zlín, autobusové nádraží → Radnice | EMPTY | hand | 16:00(-) | 15:50 | FIXABLE: every 480 7:50 (1 exact over the day) |
 | 535 | 535 + 505 | 120 | Valašské Klobouky, autobusová stanice → Radnice | EMPTY | hand | 15:55(-) | 15:25 16:25 | FIXABLE: every 60 :25 (3 exact over the day) |
-| 505 | 505 | 90 | Valašské Klobouky, železniční stanice → Radnice | EMPTY | hand | 15:05(-) | 14:40 15:20 16:20 | FIXABLE: every 240 0:20 2:40 3:20 (5 exact over the day) |
-| 505 | 505 | 90 | Slavičín, Radnice → železniční stanice | EMPTY | hand | 15:55(-) | 15:06 | FIXABLE: every 480 7:06 (1 exact over the day) |
+| 505 | 505 | 90 | Valašské Klobouky, železniční stanice → Lukšín | EMPTY | hand | 15:05(-) | 14:40 15:20 16:20 | FIXABLE: every 240 0:20 2:40 3:20 (5 exact over the day) |
+| 505 | 505 | 90 | Slavičín, Lukšín → železniční stanice | EMPTY | hand | 15:53(-) | 15:04 | FIXABLE: every 480 7:04 (1 exact over the day) |
 | 525 | 525 + 193 | 120 | Zlín, autobusové nádraží → Lukšín | EMPTY | hand | 15:35(-) | 14:45 16:10 | FIXABLE: every 480 0:10 6:45 (2 exact over the day) |
 | 532 | 532 | 480 | Podhradí → autobusové nádraží | EMPTY | hand | 12:00(-) 15:02 17:00 | 15:02 17:00 | FIXABLE: every 480 1:00 7:02 (2 exact over the day) |
 | 410 | 410 | 80 | Luhačovice, autobusová stanice → autobusové nádraží | EMPTY | hand | 15:10(-) | 14:45 | FIXABLE: every 480 6:45 (1 exact over the day) |

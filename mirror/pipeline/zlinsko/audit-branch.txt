@@ -1,4 +1,4 @@
-======== zlinsko 52 legs read at a midpoint
+======== zlinsko 53 legs read at a midpoint
 [ok] 160: autobusové nádraží -> autobusové nádraží (core_to Otrokovice, Baťov, autobusové nádraží)
       afternoon trips {'path': 1, 'term': 4}; window slots [('16:25', 'empty', ''), ('17:25', 'term', 'Kroměříž, autobusové nádraží')]
 [ok] 165: autobusové nádraží -> autobusové nádraží (core_to Otrokovice, Štěrkoviště)
@@ -68,11 +68,10 @@
 [beyond] 535 Luhačovice: ZŠ Vlára -> autobusová stanice (knot Slavičín, Radnice)
       afternoon trips {'beyond': 1, 'path': 1}; window slots [('13:25', 'beyond', 'Slavičín, Hrádek, u kříže'), ('14:55', 'path', 'Slavičín, Radnice'), ('19:05', 'path', 'Slavičín, Radnice')]
       ends off the path: {'beyond: Slavičín, Hrádek, u kříže': 1}
-[beyond] 505: železniční stanice -> Radnice (core_to Štítná nad Vláří-Popov, Štítná)
-      afternoon trips {'term': 4, 'path': 2, 'beyond': 1}; window slots [('15:05', 'empty', '')]
-      ends off the path: {'beyond: Slavičín, Lukšín': 1}
-[ok] 505: Radnice -> železniční stanice (core_to Štítná nad Vláří-Popov, Štítná)
-      afternoon trips {'path': 5}; window slots [('15:55', 'empty', '')]
+[ok] 505: železniční stanice -> Lukšín (core_to Štítná nad Vláří-Popov, Štítná)
+      afternoon trips {'path': 6, 'term': 1}; window slots [('15:05', 'empty', '')]
+[ok] 505: Lukšín -> železniční stanice (core_to Štítná nad Vláří-Popov, Štítná)
+      afternoon trips {'path': 4}; window slots [('15:53', 'empty', '')]
 [ok] 532 + 410: autobusové nádraží -> Ludkovice (core_to Luhačovice, autobusová stanice)
       afternoon trips {'path': 3}; window slots [('16:25', 'path', 'Luhačovice, autobusová stanice')]
 [BRANCH] 410: autobusové nádraží -> autobusová stanice (core_to Provodov, Březí)
@@ -101,11 +100,12 @@
       afternoon trips {'term': 1}; window slots [('13:40', 'term', 'Slavičín, Radnice'), ('19:08', 'path', 'Slavičín, Lukšín'), ('19:58', 'empty', '')]
 [ok] 523: točna -> Radnice (core_to Slavičín, Luhačovská)
       afternoon trips {'path': 1}; window slots [('12:15', 'term', 'Slavičín, Radnice'), ('13:50', 'path', 'Slavičín, Lukšín'), ('19:25', 'term', 'Slavičín, Radnice')]
+[ok] 523 Divnice: Divnice -> Lukšín (core_to Slavičín, Radnice)
+      afternoon trips {'path': 2}; window slots [('12:20', 'term', 'Slavičín, Lukšín'), ('14:20', 'path', 'Slavičín, Radnice'), ('15:20', 'path', 'Slavičín, Radnice')]
 [ok] 516: Radnice -> Újezd (core_to Lipová)
       afternoon trips {'term': 2}; window slots [('15:00', 'term', 'Újezd')]
-[BRANCH] 516: Újezd -> Radnice (core_to Lipová)
-      afternoon trips {'branch': 1, 'term': 1}; window slots [('15:50', 'term', 'Slavičín, Radnice')]
-      ends off the path: {'branch: Slavičín, Lukšín': 1}
+[ok] 516: Újezd -> Radnice (core_to Lipová)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('15:50', 'term', 'Slavičín, Radnice')]
 [ok] 193 Kochavec: Lukšín -> železniční stanice (core_to Pitín)
       afternoon trips {'term': 4}; window slots [('15:10', 'term', 'Bojkovice, železniční stanice')]
 [ok] 193 Kochavec: železniční stanice -> Lukšín (core_to Slavičín, Radnice)

@@ -332,9 +332,10 @@
     "Fryšták, náměstí",
     "Holešov, železniční stanice",
     "Hulín, náměstí",
-    "Kroměříž, autobusové nádraží"
+    "Kroměříž, autobusové nádraží",
+    "Kroměříž, Havlíčkova točna"
    ],
-   "note": "Zlín – Fryšták – Holešov – Hulín – Kroměříž every 30 minutes. In Holešov every bus goes through the industrial zone (prům.zóna střed), as the real ones do from about 13:30 to 16:00. A few real buses run on to Kroměříž, Havlíčkova točna or start there (Zlín 12:25, 13:25, 16:55; Havlíčkova točna 14:47, 18:42); here 250 goes there every hour.",
+   "note": "Zlín – Fryšták – Holešov – Hulín – Kroměříž every 30 minutes, on to Havlíčkova točna (the hospital). In Holešov every bus goes through the industrial zone (prům.zóna střed), as the real ones do from about 13:30 to 16:00. Simplified: most real buses turn at the bus station of Kroměříž; three run on to Havlíčkova točna (Zlín 12:25, 13:25, 16:55) and two start there (14:47, 18:42). Here every bus goes on to Havlíčkova točna, which takes no more buses.",
    "sim": [
     {
      "name": "150",
@@ -342,11 +343,12 @@
      "legs": [
       {
        "fr": "Zlín, autobusové nádraží",
-       "to": "Kroměříž, autobusové nádraží",
+       "to": "Kroměříž, Havlíčkova točna",
        "at": [
         25
        ],
        "lay": 2,
+       "core_to": "Kroměříž, autobusové nádraží",
        "stops": [
         "Zlín, autobusové nádraží",
         "Zlín, Vysoká mez",
@@ -372,18 +374,26 @@
         "Hulín, spínačka",
         "Kroměříž, Bílany, rozcestí",
         "Kroměříž, Hulínská Magneton",
-        "Kroměříž, autobusové nádraží"
+        "Kroměříž, autobusové nádraží",
+        "Kroměříž, Milíčovo náměstí",
+        "Kroměříž, Nemocnice",
+        "Kroměříž, Havlíčkova točna"
        ],
-       "rt": 63
+       "rt": 69
       },
       {
-       "fr": "Kroměříž, autobusové nádraží",
+       "fr": "Kroměříž, Havlíčkova točna",
        "to": "Zlín, autobusové nádraží",
-       "at": [
+       "lay": 2,
+       "knot": "Kroměříž, autobusové nádraží",
+       "knot_at": [
         25
        ],
-       "lay": 2,
+       "knot_rt": 9,
        "stops": [
+        "Kroměříž, Havlíčkova točna",
+        "Kroměříž, Nemocnice",
+        "Kroměříž, Milíčovo náměstí",
         "Kroměříž, autobusové nádraží",
         "Kroměříž, Hulínská Magneton",
         "Kroměříž, Bílany, rozcestí",
@@ -411,10 +421,10 @@
         "Zlín, Cigánov",
         "Zlín, autobusové nádraží"
        ],
-       "rt": 63
+       "rt": 72
       }
      ],
-     "why": "Every 30, 6 buses: Zlín :25 and :55, Kroměříž :25 and :55, 63 minutes each way, on the real minutes. Zlín has no real 17:25, and from Kroměříž one real bus at 15:03 stands for the 14:55 and the 15:25."
+     "why": "Every 30, 6 buses: Zlín :25 and :55 to Havlíčkova točna, 69 minutes; Havlíčkova točna :16 and :46 back, 72 minutes, through Kroměříž, autobusové nádraží at the real :25 and :55. Zlín has no real 17:25, and from Kroměříž one real bus at 15:03 stands for the 14:55 and the 15:25. The list of real departures from Havlíčkova točna gives the minute at the bus station less 9 minutes; most of those buses start at the bus station."
     }
    ]
   },
@@ -558,10 +568,11 @@
    "core": [
     "Holešov, železniční stanice",
     "Prusinovice, autobusová stanice",
+    "Pacetluky",
     "Brusné, dolní zastávka",
     "Bystřice pod Hostýnem, autobusová stanice"
    ],
-   "note": "Holešov – Prusinovice – Brusné – Slavkov – Bystřice every 40 minutes; the buses from Holešov go round by Pacetluky. Simplified: the real buses leave Holešov at :25 and Bystřice at :15, with extra ones from 12:45 to 14:55; two of the nine back go by Pacetluky too. The 13:45 starts at the school, Holešov, 3.ZŠ.",
+   "note": "Holešov – Prusinovice – Brusné – Slavkov – Bystřice every 40 minutes, both ways round by Pacetluky, which has no other bus. Simplified: the real buses leave Holešov at :25 and Bystřice at :15, with extra ones from 12:45 to 14:55; from Bystřice only the 12:10 and the 17:15 go by Pacetluky. The 13:45 starts at the school, Holešov, 3.ZŠ.",
    "sim": [
     {
      "name": "251",
@@ -602,7 +613,7 @@
        "fr": "Bystřice pod Hostýnem, autobusová stanice",
        "to": "Holešov, železniční stanice",
        "at": [
-        "13:52"
+        "13:49"
        ],
        "lay": 2,
        "stops": [
@@ -616,15 +627,18 @@
         "Bystřice pod Hostýnem, Hlinsko pod Hostýnem",
         "Prusinovice, autobusová stanice",
         "Prusinovice, křižovatka",
+        "Prusinovice, Pacetlucká ulice",
+        "Pacetluky",
+        "Prusinovice, Pacetlucká ulice",
         "Bořenovice, Roudné",
         "Holešov, Tučapy",
         "Holešov, náměstí",
         "Holešov, železniční stanice"
        ],
-       "rt": 34
+       "rt": 37
       }
      ],
-     "why": "Every 40, 2 buses: Holešov 12:28, 13:08, 13:48 …, 36 minutes; Bystřice 12:32, 13:12, 13:52 …, 34 minutes, without the wait of some real buses at Hlinsko."
+     "why": "Every 40, 2 buses: Holešov 12:28, 13:08, 13:48 …, 36 minutes; Bystřice 12:29, 13:09, 13:49 …, 37 minutes, without the wait of some real buses at Hlinsko."
     }
    ],
    "anchor": "16:00"
@@ -2336,17 +2350,17 @@
     "Střílky, náměstí",
     "Koryčany, náměstí"
    ],
-   "note": "Kroměříž – Zdounky – Roštín – Střílky – Koryčany every hour. Simplified: the real buses have no fixed minute (eight out and six back in 12:00–20:00; the 13:50 from Koryčany ends at Zdounky). Some go round by Soběsuky (Kroměříž 13:00, 17:50, 19:40; Koryčany 12:42, 17:28); here every bus goes straight and 272 serves Soběsuky, with a change at Zdounky.",
+   "note": "Kroměříž – Zdounky – Roštín – Střílky – Koryčany every hour, every second bus round by Soběsuky, Milovice and Cvrčovice. Simplified: the real buses have no fixed minute (eight out and six back in 12:00–20:00; the 13:50 from Koryčany ends at Zdounky). Round by Soběsuky go the Kroměříž 13:00, 17:50 and 19:40 and the Koryčany 12:42 and 17:28. 270 Soběsuky does not call at Chvalnov, škola, only at na Příhoně.",
    "sim": [
     {
      "name": "270",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Kroměříž, autobusové nádraží",
        "to": "Koryčany, náměstí",
        "at": [
-        45
+        "14:45"
        ],
        "lay": 2,
        "stops": [
@@ -2376,13 +2390,16 @@
         "Koryčany, závod",
         "Koryčany, náměstí"
        ],
+       "notvia": [
+        "Soběsuky, Skržice"
+       ],
        "rt": 54
       },
       {
        "fr": "Koryčany, náměstí",
        "to": "Kroměříž, autobusové nádraží",
        "at": [
-        42
+        "15:42"
        ],
        "lay": 2,
        "core_to": "Zdounky, náměstí",
@@ -2411,10 +2428,103 @@
         "Kroměříž, Velehradská u hřbitova",
         "Kroměříž, Milíčovo náměstí",
         "Kroměříž, autobusové nádraží"
+       ],
+       "notvia": [
+        "Soběsuky, Skržice"
        ]
       }
      ],
-     "why": "Every 60, 2 buses: Kroměříž :45 to Koryčany, 54 minutes; Koryčany :42 back, 51 minutes; both ways by Chvalnov, škola."
+     "why": "Every 120, 1 bus: Kroměříž 12:45, 14:45, 16:45, 18:45 to Koryčany, 54 minutes; Koryčany 13:42, 15:42, 17:42, 19:42 back, 51 minutes; the straight road, both ways by Chvalnov, škola."
+    },
+    {
+     "name": "270 Soběsuky",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Kroměříž, autobusové nádraží",
+       "to": "Koryčany, náměstí",
+       "at": [
+        "15:45"
+       ],
+       "lay": 2,
+       "stops": [
+        "Kroměříž, autobusové nádraží",
+        "Kroměříž, Bezručův park",
+        "Kroměříž, Moravská škola",
+        "Kroměříž, Velehradská u hřbitova",
+        "Kroměříž, Vážany, hotel Hvězda",
+        "Jarohněvice",
+        "Šelešovice",
+        "Soběsuky, Olšina",
+        "Soběsuky, Skržice",
+        "Soběsuky",
+        "Soběsuky, Milovice, rozcestí",
+        "Soběsuky, Milovice",
+        "Zdounky, Cvrčovice",
+        "Zdounky, náměstí",
+        "Zdounky, rozcestí Divoky",
+        "Zdounky, Těšánky",
+        "Zdounky, Lebedov",
+        "Roštín",
+        "Cetechovice, horní zast.",
+        "Cetechovice",
+        "Chvalnov-Lísky, Chvalnov, na Příhoně",
+        "Zástřizly, rozcestí 0.3",
+        "Střílky, náměstí",
+        "Koryčany, Lískovec, ZD",
+        "Koryčany, Lískovec",
+        "Koryčany, u vodárny",
+        "Koryčany, závod",
+        "Koryčany, náměstí"
+       ],
+       "via": [
+        "Soběsuky, Skržice"
+       ],
+       "rt": 57
+      },
+      {
+       "fr": "Koryčany, náměstí",
+       "to": "Kroměříž, autobusové nádraží",
+       "at": [
+        "14:45"
+       ],
+       "lay": 2,
+       "via": [
+        "Soběsuky, Skržice"
+       ],
+       "stops": [
+        "Koryčany, náměstí",
+        "Koryčany, závod",
+        "Koryčany, u vodárny",
+        "Koryčany, Lískovec",
+        "Koryčany, Lískovec, ZD",
+        "Střílky, náměstí",
+        "Zástřizly, rozcestí 0.3",
+        "Chvalnov-Lísky, Chvalnov, na Příhoně",
+        "Cetechovice",
+        "Cetechovice, horní zast.",
+        "Roštín",
+        "Zdounky, Lebedov",
+        "Zdounky, Těšánky",
+        "Zdounky, rozcestí Divoky",
+        "Zdounky, náměstí",
+        "Zdounky, Cvrčovice",
+        "Soběsuky, Milovice",
+        "Soběsuky, Milovice, rozcestí",
+        "Soběsuky",
+        "Soběsuky, Skržice",
+        "Soběsuky, Olšina",
+        "Šelešovice",
+        "Jarohněvice",
+        "Kroměříž, Vážany, točna",
+        "Kroměříž, Velehradská u hřbitova",
+        "Kroměříž, Milíčovo náměstí",
+        "Kroměříž, autobusové nádraží"
+       ],
+       "rt": 55
+      }
+     ],
+     "why": "Every 120, 1 bus: Kroměříž 13:45, 15:45, 17:45, 19:45 to Koryčany, 57 minutes; Koryčany 12:45, 14:45, 16:45, 18:45 back, 55 minutes; both ways round by Soběsuky, Milovice and Cvrčovice. Towards Koryčany it also calls at Soběsuky, Olšina, where the real buses round by Soběsuky stop only towards Kroměříž."
     }
    ],
    "anchor": "15:00"
@@ -2816,6 +2926,7 @@
        "fr": "Kroměříž, autobusové nádraží",
        "to": "Kojetín, železniční stanice",
        "at": [
+        "12:30",
         "13:35",
         "14:55"
        ],
@@ -2837,6 +2948,7 @@
        ],
        "rt": 25,
        "only": [
+        "12:30",
         "13:35",
         "14:55"
        ]
@@ -2845,6 +2957,7 @@
        "fr": "Kojetín, železniční stanice",
        "to": "Kroměříž, autobusové nádraží",
        "at": [
+        "13:05",
         "14:05",
         "15:22"
        ],
@@ -2865,12 +2978,13 @@
        ],
        "rt": 22,
        "only": [
+        "13:05",
         "14:05",
         "15:22"
        ]
       }
      ],
-     "why": "Kroměříž 13:35 and 14:55 to Kojetín, railway station, 25 minutes; Kojetín 14:05 and 15:22 back, 22 minutes; 1 bus. The 15:22 really goes round by Zlobice, Bojanovice.",
+     "why": "Kroměříž 12:30, 13:35 and 14:55 to Kojetín, railway station, 25 minutes; Kojetín 13:05, 14:05 and 15:22 back, 22 minutes; 1 bus. The real 12:30 comes from Zlín (11:30) and goes on to Prostějov; here change at Kojetín at 12:55 to the 931 of the Prostějovsko page (13:02). The 13:05 stands for the real 12:10 from Kojetín, which comes from Prostějov (11:35). The 15:22 really goes round by Zlobice, Bojanovice.",
      "window": [
       "12:00",
       "20:00"
@@ -4537,13 +4651,18 @@
  },
  "owner_checks": [
   [
+   "150",
+   "150 every 30, every bus on to Havlíčkova točna, 6 buses. Three real buses run on there 12:00–20:00 and two start there; the others turn at the bus station of Kroměříž.",
+   "two lines every 60, 3 buses each, one of them only to the bus station."
+  ],
+  [
    "250",
    "250 every 60 the whole way to Havlíčkova točna and 250 Holešov every 60, 3 buses. Every real bus has one within 10 minutes on its road, but the real 12:35, 13:35, 14:35 and 15:35 from Bystřice run on to Kroměříž, where here the :05 does, and from Kroměříž to Bystřice there are eight buses for nine real ones. The shift buses at Hulín, TOS (13:37 and 14:17 from Kroměříž, 14:24 to it) are not typed at their minutes: 253 calls there at 15:02 and 16:22, and at 15:45 towards Kroměříž.",
    "Bystřice 13:35 to Kroměříž and Kroměříž 14:05 to Bystřice, both by Hulín, TOS, on a line of their own every 480: 2 buses more and one more every-480 line."
   ],
   [
    "251",
-   "251 every 40, 2 buses. The real buses are up to 18 minutes from a slot.",
+   "251 every 40, both ways by Pacetluky, 2 buses. The real buses are up to 19 minutes from a slot. From Bystřice two of the nine go by Pacetluky; the others are 5 minutes quicker between Prusinovice and Holešov.",
    "the real departures, every 480: 3 or 4 buses."
   ],
   [
@@ -4603,8 +4722,8 @@
   ],
   [
    "270",
-   "270 every 60, 2 buses. The real buses are up to 26 minutes from a slot; Soběsuky is only on 272.",
-   "the real departures, every 480: 3 buses."
+   "270 and 270 Soběsuky every 120 each, an hour apart, 2 buses. The real buses are up to 23 minutes from the next bus of either line and up to 60 from one on their own road.",
+   "the real departures, every 480: 3 buses. Or 270 every 60 on the straight road, 2 buses: Soběsuky, Milovice and Cvrčovice then have only 272, with a change at Zdounky."
   ],
   [
    "271",
@@ -4628,7 +4747,7 @@
   ],
   [
    "931",
-   "931 with its real minutes. The school trip Kroměříž 14:05 – Bezměrov, náves (14:23) and 14:25 back is not typed: 280 + 931 calls at náves only on the way to Kroměříž.",
+   "931 with its real minutes but for the Kojetín 13:05, which stands for the 12:10. The real 12:30 from Kroměříž runs on to Prostějov; here everyone changes at Kojetín. The school trip Kroměříž 14:05 – Bezměrov, náves (14:23) and 14:25 back is not typed: 280 + 931 calls at náves only on the way to Kroměříž.",
    "a line of its own, every 480: 1 bus more."
   ],
   [

@@ -2,15 +2,15 @@
 
 Timetable: CIS JŘ bus export of 11 Dec 2026, service day Tue 15 Dec 2026; every licence of the plan (48) is read, and the trip counts equal `scope.json`. The coach 910144 + two trips of 721380 (added after the review) runs on Fridays only and is read on Fri 18 Dec 2026. The draft of 12 Dec
 (`method-check-2026-12-12.md`, snapshot `_snapshots/zlk-2026-12-22/kromerizsko`) was redone by the rules of 18–22 Dec 2026 (`registers/ZLK/briefs/BRIEF.md`). No bus line of this page has a time in the save of
-22 Dec, so every line was free. The lines are set in `authoring/set_lines.py`.
+22 Dec, so every line was free. The lines are set in `authoring/set_lines.py`. On 23 Dec four lines were mended after the check of every settlement and hub (150, 251, 270, 931: section 3; the rows that stay: section 5).
 
 ## 1. Totals
 
-| | 12 Dec | 22 Dec |
+| | 12 Dec | 23 Dec |
 |---|---|---|
-| Simutrans lines | 52 | 59 |
-| timed rows | 122 | 115 |
-| typed departures (Offset + Also at) | 199 | 144 |
+| Simutrans lines | 52 | 60 |
+| timed rows | 122 | 117 |
+| typed departures (Offset + Also at) | 199 | 148 |
 | every-480 lines | 33 | 20 |
 | most rows on an every-480 line | 13 legs (933 + 272) | 4 (161 Velké Těšany) |
 | buses | 77 | 75 (one of them the Friday coach) |
@@ -25,10 +25,10 @@ At 14:25, the busiest minute of the afternoon, 67 real trips of these lines run 
 - **Turns of 1 minute** (as the timetable turns the bus; no other way without a second bus): 161 Velké Těšany at Nová Dědina 13:19/13:20, 283 Blišice 12:34/12:35, MHD 3 at Vážany 13:34/13:35. All other turns are 2 minutes or more.
 - **Stops:** the list of a row is a real trip's. Rows whose list joins two or more real trips, because the buses of that road split between them: 250 (Pravčice, autobusová stanice both ways, as 3 of 6 real buses to Kroměříž and 1 of 10 back),
   942 to Němčice (Holešov, 3.ZŠ of the 13:35), 942 Přerov back (Karlovice and křižovatka of the 12:00 in the road of the 18:25), 125 to Bystřice (Křižná ul.rozcestí, 3 of 6), 253 (Hulín, TOS of its trips at 5:35, 5:55 and 6:25), 254 (Žopy – station and station – Bořenovice, each a real trip),
-  265 back (both roads by Záhlinice, see there), 270 (na Příhoně and škola at Chvalnov, both ways), 272 Morkovice (the loop by Vlčí Doly and Dřínov, both ways), 933 back (Slížany of the 6:30), 941 Lipová (bus station – school of the 12:46), 946 to Kelč (Provodovice of the 15:00 and 16:00).
-  Every neighbouring pair of stops on every row is run by a real bus, but for Chvalnov, na Příhoně – škola, which only runs the other way (13:50 from Koryčany). The running times are at least the sum of the shortest real stop-to-stop times.
+  265 back (both roads by Záhlinice, see there), 270 (na Příhoně and škola at Chvalnov, both ways), 270 Soběsuky out (Olšina, where these buses really stop only towards Kroměříž), 150 (the way between the bus station and Havlíčkova točna of its five trips there), 272 Morkovice (the loop by Vlčí Doly and Dřínov, both ways), 933 back (Slížany of the 6:30), 941 Lipová (bus station – school of the 12:46), 946 to Kelč (Provodovice of the 15:00 and 16:00).
+  Every neighbouring pair of stops on every row is run by a real bus, but for Chvalnov, na Příhoně – škola and Soběsuky, Olšina – Skržice, which are only run the other way (13:50, 12:42 and 17:28 from Koryčany). The running times are at least the sum of the shortest real stop-to-stop times.
 - **Spacing by hand, at the real passing minutes** (rings and joined lines are not read by `spacing_check.py`): MHD 6 Vážany first left at :55 and met line 4 at Vážany, točna every hour within a minute (mean wait there 26 minutes, really 17) and line 6 between Slovan and the station every second hour. At :10 the wait at Vážany is 17 and
-  on no stretch of the two lines more than 2 minutes longer than really. MHD 7 at :50 left Milíčovo náměstí for the hospital with 250 every hour (mean wait 19, really 16); at :40 / :05 it is 10 minutes before 250 there and the wait is 16. The one place where the two still meet is the last stop Nemocnice – Havlíčkova točna (:55 / :56, wait 25, really 22); over all pairs of stops of line 7 no other minutes tried (thirteen pairs) make the waits less longer than really. 280 + 931: 20 minutes from 280 on the way out; on the way back within 3 minutes of 981 between Hradisko and Kroměříž at 13:38 and 17:38 only, mean wait 26 against 31 really: left. 254: no other line on its road. 144 + 380: Fridays only.
+  on no stretch of the two lines more than 2 minutes longer than really. MHD 7 at :50 left Milíčovo náměstí for the hospital with 250 every hour (mean wait 19, really 16); at :40 / :05 it is 10 minutes before 250 there and the wait is 16. The one place where the two still meet is the last stop Nemocnice – Havlíčkova točna (:55 / :56; since 23 Dec 150 runs there every 30 minutes too, wait 11, really 22); over all pairs of stops of line 7 no other minutes tried (thirteen pairs) make the waits less longer than really. 280 + 931: 20 minutes from 280 on the way out; on the way back within 3 minutes of 981 between Hradisko and Kroměříž at 13:38 and 17:38 only, mean wait 26 against 31 really: left. 254: no other line on its road. 144 + 380: Fridays only.
 - **Run-ons:** of the Tuesday trips one link leaves in the afternoon, 125 → 620 at Valašské Meziříčí (15:29 / 15:33). Dropped and named on the card of 125: `through-links.tsv`. In the morning the same bus chain runs 620 5:30 Rožnov – 125 5:55 – 250 6:50 – 152 7:10 Holešov – Zlín.
   The licences 780931, 780933, 920940, 920941, 920942 and 920950 of the Olomoucký pages have no run-on into this page's licences (their Caskody and Navaznosti read too).
   The coach 910144 runs on as 721380 at Hulín and back (12:39 / 12:40, 15:43 / 15:44): typed, 144 + 380.
@@ -143,12 +143,12 @@ Real trips leaving 12:00–20:00: 19.
 | Simutrans line | Every | From | Minutes | Run | Buses |
 |---|---|---|---|---|---|
 | 251 | 40 | Holešov → Bystřice | 12:28 … | 36 | 2 |
-|  |  | Bystřice → Holešov | 12:32 … | 34 |  |
+|  |  | Bystřice → Holešov | 12:29 … | 37 |  |
 
 Counted 12:00–20:00, there / back, this line only: Holešov – Prusinovice 10 / 9 real, 12 / 12 typed.
 Buses: 2 (251 every 60) → 2 (251 every 40).
 
-Decided by hand: 10 / 9 real, so every 60 (8) is too thin and every 40 is the nearest. Holešov :25 and Bystřice :35 (mod 40) hit the most real minutes and need 3 buses; bent by 3 minutes at each end 2 are enough. The way back takes the real 34-minute run of the 13:55, without the 8 to 10 minutes some buses stand at Hlinsko.
+Decided by hand: 10 / 9 real, so every 60 (8) is too thin and every 40 is the nearest. Holešov :25 and Bystřice :35 (mod 40) hit the most real minutes and need 3 buses; bent by a few minutes at each end 2 are enough. 23 Dec: the way back goes by Pacetluky too, as the real 12:10 and 17:15: the village had no bus towards Holešov. It is the whole real 12:10, 37 minutes instead of 34 (the real nine take 34 to 47, some stand 8 to 10 minutes at Hlinsko); Bystřice leaves 3 minutes earlier, turns 5 and 2 minutes, 2 buses as before.
 
 ### 253 (licence 771253)
 
@@ -236,13 +236,15 @@ Real trips leaving 12:00–20:00: 14.
 
 | Simutrans line | Every | From | Minutes | Run | Buses |
 |---|---|---|---|---|---|
-| 270 | 60 | Kroměříž → Koryčany, náměstí | :45 | 54 | 2 |
-|  |  | Koryčany, náměstí → Kroměříž | :42 | 51 |  |
+| 270 | 120 | Kroměříž → Koryčany, náměstí | 12:45 … | 54 | 1 |
+|  |  | Koryčany, náměstí → Kroměříž | 13:42 … | 51 |  |
+| 270 Soběsuky | 120 | Kroměříž → Koryčany, náměstí | 13:45 … | 57 | 1 |
+|  |  | Koryčany, náměstí → Kroměříž | 12:45 … | 55 |  |
 
 Counted 12:00–20:00, there / back, this line only: Kroměříž – Zdounky, náměstí 8 / 6 real, 8 / 8 typed; Střílky, náměstí – Koryčany, náměstí 8 / 6 real, 8 / 8 typed.
-Buses: 3 (270 every 480) → 2 (270 every 60).
+Buses: 3 (270 every 480) → 2 (270 every 120, 270 Soběsuky every 120).
 
-Decided by hand: 8 / 6 → every 60. With both ends at their most frequent minutes (Kroměříž :50, Koryčany :28) it needs 3 buses, with :45 / :42, both real minutes, 2. All straight by Olšina, both ways by Chvalnov, škola (back as the 13:50; the bus arrives at :33 and leaves at :45). Soběsuky is on 272 every 80.
+Decided by hand: 8 / 6 → every 60. With both ends at their most frequent minutes (Kroměříž :50, Koryčany :28) it needs 3 buses, with :45 / :42, both real minutes, 2. All straight by Olšina, both ways by Chvalnov, škola (back as the 13:50; the bus arrives at :33 and leaves at :45). 23 Dec: two lines every 120 an hour apart instead of one every 60, 1 bus each as before: 270 on the straight road at its old minutes, 270 Soběsuky both ways by Skržice, Milovice and Cvrčovice (3 out, 2 back really; whole real trips 13:00 and 12:42) at Kroměříž :45, Koryčany :45, 57 and 55 minutes, turns 3 and 5. Before, these places had no bus to Střílky and Koryčany. Chvalnov, škola 4 / 4 (really 3 / 1). 272 stays every 80.
 
 ### 271 (licence 771271)
 
@@ -351,15 +353,15 @@ Real trips leaving 12:00–20:00: 10.
 
 | Simutrans line | Every | From | Minutes | Run | Buses |
 |---|---|---|---|---|---|
-| 931 | 480 | Kroměříž → Kojetín | 13:35 14:55 | 25 | 1 |
-|  |  | Kojetín → Kroměříž | 14:05 15:22 | 22 |  |
+| 931 | 480 | Kroměříž → Kojetín | 12:30* 13:35 14:55 | 25 | 1 |
+|  |  | Kojetín → Kroměříž | 13:05* 14:05 15:22 | 22 |  |
 | 931 Prostějov | 480 | Kroměříž → Prostějov | 14:40 | 60 | 1 |
 |  |  | Prostějov → Kroměříž | 17:50 | 57 |  |
 
-Counted 12:00–20:00, there / back, this line only: Kroměříž – Kojetín, náměstí 3 / 4 real, 3 / 3 typed.
+Counted 12:00–20:00, there / back, this line only: Kroměříž – Kojetín, náměstí 3 / 4 real, 4 / 4 typed.
 Buses: 2 (931 every 80, 931 Prostějov every 480) → 2 (931 every 480, 931 Prostějov every 480).
 
-Decided by hand: 2 / 2 and 1 / 1: exact (draft: every 80). The 15:22 from Kojetín really goes by Bojanovice; here straight, 280 + 931 has a bus at Bojanovice 15:32. The school trip to Bezměrov, náves is left off: one stop, one direction, 1 bus.
+Decided by hand: 2 / 2 and 1 / 1: exact (draft: every 80). 23 Dec: a third round trip on the same bus, Kroměříž 12:30 – Kojetín 12:55 / 13:05 – Kroměříž 13:27, 8 minutes before the 13:35. The real 12:30 is the 11:30 from Zlín to Prostějov (780931/10, Prostějovsko, which has no bus for it); the 13:05 stands for the 12:10 from Kojetín (Prostějov 11:35). With both pages Kroměříž – Kojetín is 5 / 5 for 5 / 5 real (was 4 / 4). At Kojetín 931 of Prostějovsko comes at 13:00 and leaves at 13:02. The 15:22 from Kojetín really goes by Bojanovice; here straight, 280 + 931 has a bus at Bojanovice 15:32. The school trip to Bezměrov, náves is left off: one stop, one direction, 1 bus.
 
 ### 933 (licence 771933)
 
@@ -628,13 +630,13 @@ Real trips leaving 12:00–20:00: 28.
 
 | Simutrans line | Every | From | Minutes | Run | Buses |
 |---|---|---|---|---|---|
-| 150 | 30 | Zlín → Kroměříž | :25 :55 | 63 | 6 |
-|  |  | Kroměříž → Zlín | :25 :55 | 63 |  |
+| 150 | 30 | Zlín → Kroměříž, Havlíčkova točna | :25 :55 | 69 | 6 |
+|  |  | Kroměříž, Havlíčkova točna → Zlín | :12 :42 | 76 |  |
 
 Counted 12:00–20:00, there / back, this line only: Holešov – Hulín, náměstí 14 / 15 real, 16 / 16 typed.
 Buses: 6 (150 every 30) → 6 (150 every 30).
 
-Decided by hand: exact as in the draft; the road now goes through Holešov, prům.zóna střed both ways (the real 13:32 – 15:38 and 13:24 – 15:54 do, 4 and 5 buses, with the same running time). The turns are 27 minutes at both ends, as really; 5 buses would need both ends moved by 15 minutes. The ends at Havlíčkova točna (3 out, 2 back) are on 250. Pravčice, autobusová stanice (3 / 2 of its buses) is on 250.
+Decided by hand: exact as in the draft; the road now goes through Holešov, prům.zóna střed both ways (the real 13:32 – 15:38 and 13:24 – 15:54 do, 4 and 5 buses, with the same running time). The turn is 27 minutes at Zlín, as really. 23 Dec: every bus runs on by Milíčovo náměstí and Nemocnice to Havlíčkova točna, as 3 real ones do and 2 back. The bus station keeps :25 / :55 both ways, the turn of 27 minutes there becomes 6 + 13 minutes of road and 8 minutes of turn: 6 buses as before. Every second bus only would be two lines every 60 (3 + 3 buses) and 2 more values. The way back is read at the bus station (19 of 26 real departures on the minute). Pravčice, autobusová stanice (3 / 2 of its buses) is on 250.
 
 ### 144 + 380 (licence 910144)
 
@@ -670,21 +672,32 @@ Decided by hand: every 60 at the real minutes. Loukov, Benzina (one trip each wa
 ## 4. Checks
 
 - **simplify_check** (`audit-simplify.txt`, before = 12 Dec): LIMIT 0, STOPS 0, SWITCH 2 (280 + 931, a switching pair that saves a bus; 144 + 380, a run-on). THIN 283: 10 → 8 typed, because Blišice was every 120 for two real trips. THIN 254: 12 typed for 17, because a trip from end to end counts once; to Žopy and to Bořenovice it is
-  6 / 6 for 6 / 6 and 4 / 4. The LOST list (100) is the interval lines: a real trip more than 10 minutes from a slot.
-- **thin_both**: four rows, none a thin road. 150 Pravčice, autobusová stanice (3 / 2): 250 stops there 8 / 8. 250 Hulín, TOS: 253 stops there 2 / 2. 270 Soběsuky, Milovice: 272 runs there 6 / 6. MHD 6 at Havlíčkova točna and Nemocnice: 7 and 3 run there 10 / 10.
-- **village_check**: 0 of 147 villages thin, with Přerovsko 0 of 244. Přerov – Chropyně, both pages together: 3 / 3 real, 3 / 3 typed.
-- **spacing_check**: no pair of interval lines leaves together 4 times or more, alone and with Zlínsko, Vsetínsko · Valašsko, Uherskohradišťsko, Přerovsko, Prostějovsko and Vyškovsko as they stood at 21:27. Rings and joined lines by hand: section 2. At the real passing minutes 20 of 741 stretches have a longer mean wait than really by 3 minutes or more:
-  141 with 941 between Bystřice and Hošťálková (8 to 9 minutes: 141 at 16:00 and 18:00 stands on its real minutes, 941 is exact), 240 (4), Nemocnice – Havlíčkova točna (3; 250 and MHD 7), and four town and Tlumačov stretches that other lines of the road serve.
+  6 / 6 for 6 / 6 and 4 / 4. The LOST list (101) is the interval lines: a real trip more than 10 minutes from a slot.
+- **thin_both**: three rows, none a thin road. 150 Pravčice, autobusová stanice (3 / 2): 250 stops there 8 / 8. 250 Hulín, TOS: 253 stops there 2 / 2. MHD 6 at Havlíčkova točna and Nemocnice: 150, 250, 7 and 3 run there.
+- **village_check**: 0 of 147 villages thin, with Přerovsko 0 of 242. Přerov – Chropyně, both pages together: 3 / 3 real, 3 / 3 typed.
+- **spacing_check**: no pair of interval lines leaves together 4 times or more, alone and with Zlínsko, Vsetínsko · Valašsko, Uherskohradišťsko, Přerovsko, Prostějovsko and Vyškovsko as they stood on 23 Dec, 0:45. With a window of 6 minutes instead of 2 no pair with a line of this page waits longer than really. Rings and joined lines by hand: section 2. At the real passing minutes 20 of 742 stretches have a longer mean wait than really by 3 minutes or more:
+  141 with 941 between Bystřice and Hošťálková (8 to 9 minutes: 141 at 16:00 and 18:00 stands on its real minutes, 941 is exact), 240 (4), Zástřizly – Chvalnov, na Příhoně (5: 270 goes by the school first; with it 8 buses for 7), and four town and Tlumačov stretches that other lines of the road serve.
 - **Coverage**: 491 of 495 afternoon stops are on a line here. The other four: Vlčková, zast., most and točna (141 14:30; 440 and 443 on Zlínsko serve them); Rataje, the stop in the village (273, one trip each way; three other stops of Rataje are on 273).
 - **branch_check**: 941 Lipová reads two Vsetín trips that pass Lipová (they are on 941); 253 the 16:10 to Roštění (named); 272 the 15:45 to Zborovice (named, on 272 Morkovice and 273 Zborovice); 950 the 17:10 that runs on to the railway station (242 is there every hour).
-- **path_check**: 4 slots whose own trip takes another road: 251 17:15 (by Pacetluky), 161 13:45 (by Tlumačov), 253 16:10 (Roštění), 946 15:00 (by Loukov). Each is named on its card.
-- **passing_check**: 19 lines EACH WAY and 6 ONE WAY: real trips more than its tolerance from a slot of an interval line. No line has fewer departures for it; the numbers are in section 3.
-- **step4**: 62 of 115 legs pass. The other 53 are interval rows with bent minutes or a slot in an hour the line does not run, and every-480 rows whose second real departure is in the morning. An interval was preferred to the exact form there (section 2).
+- **path_check**: 3 slots whose own trip takes another road: 161 13:45 (by Tlumačov), 253 16:10 (Roštění), 946 15:00 (by Loukov). Each is named on its card.
+- **passing_check**: 19 lines EACH WAY and 5 ONE WAY: real trips more than its tolerance from a slot of an interval line. No line has fewer departures for it; the numbers are in section 3.
+- **step4**: 60 of 117 legs pass. The other 57 are interval rows with bent minutes or a slot in an hour the line does not run, and every-480 rows whose second real departure is in the morning. An interval was preferred to the exact form there (section 2).
+- **settle_check** (Zlínsko, Kroměřížsko, Uherskohradišťsko, Vsetínsko · Valašsko, `--min 2`): rows with a line of this page 58 in 16 groups before 23 Dec, now 9 in 4 groups; with the three neighbour pages of the Olomoucký and Jihomoravský kraj and Zlín, every row from 1 bus: 2540 before, 2456 now, none new and none worse. The four groups that stay are in section 5.
+- **share_check** (the five Zlínský pages): Polkovice and Uhřičice 3 → 2 each way (931). They are places of Prostějovsko; with that page they have 14 buses for 11 real ones, each way.
+- **far_check** (45 minutes): the four rows of Pacetluky and the two of 931 Kroměříž 12:30 are gone; the Kojetín 12:10 is 55 minutes from the 13:05.
 - **Own check, every stretch between two neighbouring stops, all lines of the page together** (12:00–20:00): no stretch with a real bus is without one, but for the skipped-stop variants. Up to two departures fewer than really: Holešov, Sfinx – železniční stanice 38 for 40 (one way), Kroměříž, autobusové nádraží – Husovo náměstí 11 for 13,
   Hulín – Holešov 24 for 25, Bystřice – Loukov 8 for 9, Koryčany 8 for 10 (the two are the 11:15 and 11:55 from Kroměříž, which arrive after noon).
 - **Own check of the values**: every Offset and Also at equals (real − 61) mod every; every bus count was followed round the slots a second time with another script; longest stop list of a line 82 entries.
 
 ## 5. Left out
+
+Rows of settle_check that stay (23 Dec):
+
+- Hulín, náměstí → Holešov, 27 → 25 (two rows): 250 runs every 60 for ten real buses, three of them at the shift change of TOS within 20 minutes (13:54, 14:10, 14:14). 150 and 250 leave Hulín three times an hour; every 40 needs one bus more.
+- Zborovice – Jarohněvice and Vážany, 2 → 0 (272 14:07 and 17:20 run through at Zdounky): a change at Zdounky, as from the other real 272 from Zborovice; to Kroměříž itself 273 Zborovice runs four times.
+- Přerov, Stará Ves … – Holešov, Količín, 2 → 0 (942 12:00 and 14:00 by Rymice, náves; the 17:10 and 18:25 by Rymice, Přerovská): one bus every 120 can take one road. By Količín the stop Rymice, Přerovská would have no bus at all; Količín has 942 every 60, with a change at Kostelec.
+
+Trips:
 
 - MHD Kroměříž 1 (775001): four trips 5:20–7:02, no afternoon; every stop is on 7, 4 and 6.
 - 931 Kroměříž 14:05 – Bezměrov, náves, back 14:25 (school): one stop served one way more; 1 bus.

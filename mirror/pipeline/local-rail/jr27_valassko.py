@@ -1,4 +1,4 @@
-"""Train cards of Vsetínsko · Valašsko (22 Dec 2026): S2 (three works states and the regular one), S23, S42. Ex2 and Ex2 until 8 April (Trains: long distance, ld-ex2 and ld-ex2w) are shown on this
+"""Train cards of Vsetínsko · Valašsko (22 Dec 2026): S2 (three works states, two cards from 13 June 2027), S23, S42. Ex2 and Ex2 until 8 April (Trains: long distance, ld-ex2 and ld-ex2w) are shown on this
 page as they are. Shared part and how to build: jr27_zlinsko.py. Notes: jr27_notes/valassko.md."""
 import jr27_zlinsko as z
 
@@ -11,8 +11,17 @@ LEAVE = 'Leave up to: 30 min on every timed entry.'
 CROSS_V, CROSS_B = 'crossing with the train to Vsetín', 'crossing with the train to Bylnice'
 
 # The closure (owner, 22 Dec 2026: "follow the closure"): S2 in the order of the dates. The two lines the regular S2 doesn't need, Os283/1 and Os280/3, run it until
-# 12 June; Os283/2 waits without trains with the entries the regular list starts from. Sources: jr27_notes/valassko.md.
+# 12 June (Os283/1 stays after it); Os283/2 waits without trains with the entries the regular list starts from. Sources: jr27_notes/valassko.md.
 S2K, S2V, S2H, S2R = 'S2 Bylnice until 8 February', 'S2 Vsetín until 12 June', 'S2 Bylnice 9 February – 12 June', 'S2 from 13 June'
+S2B = 'S2 Bylnice – Střelná from 13 June'
+# Os 23230 and 23231 run only from 13 June 2027 (S2 Střelná 14:40 – Horní Lideč 14:44/15:09 – Vsetín 15:27); it goes on as 14365 (15:30), as the real 14367 runs through Vsetín
+_by, _ = z.load()
+_a, _b = _by['23230']['stops'], _by['14365']['stops']
+assert [(q['name'], q['arr'], q['dep']) for q in _a] == [(ST, None, 880), (HL, 884, 909), (VS, 927, None)] and (_b[0]['dep'], _b[-1]['name'], _b[-1]['arr']) == (930, VM, 946), 'S2 in June changed'
+_by['S2 ST-VM'] = dict(_by['23230'], num='23230 and 14365', all5=True, stops=_a[:-1] + [dict(_a[-1], dep=_b[0]['dep'])] + _b[1:])
+_c = _by['23231']['stops']
+assert [(q['name'], q['arr'], q['dep']) for q in (_c[0], _c[-2], _c[-1])] == [(VS, None, 891), (HL, 912, 913), (ST, 917, None)], 'S2 in June changed'
+_by['S2 VS-ST'] = dict(_by['23231'], all5=True)
 LINES = [
     {
         'id': 'z-s2k', 'name': S2K, 'area': A_S2, 'svc': 'none', 'every': 60, 'circuit': True, 'A': BY, 'B': VKL,
@@ -58,34 +67,54 @@ LINES = [
             'Turns: 2 min at Horní Lideč, 5 min at Bylnice (real).',
             'Tracks: Bylnice 2, Valašské Klobouky 1, Horní Lideč 1s, as on your platform sign.',
             f"Vehicles: ARRIVA 832, one car, as before ({z.OBJ['832']}).", 'Leave up to: automatic.'],
-        'game': {'line': '2353 typed', 'when': 'From 9 February 2027. '},
+        'game': {'line': '2353 typed', 'when': 'Type it on 9 February 2027, not before. '},
     },
     {
-        # the real afternoon round of a unit (JR2027 arrivals and departures at Bylnice, 3 – 5 min apart all day): 13:02 – Vsetín 14:04 – Střelná 15:22 – Bylnice 16:01 – …;
-        # 14:01 – Vsetín 15:30 – Valašské Meziříčí 15:55 – Bylnice 17:01 – …
-        'id': 'z-s2', 'name': S2R, 'area': A_S2, 'svc': 'none', 'every': 120, 'circuit': True, 'B': f'{VS} / {VM} / {ST}',
-        'legs': ['23232', '23227', '23233', '23228', '14365', '23229'], 'turns': [10, 10, 4, 10, 5, 4], 'terminal': [BY, VS, VM, ST],
-        'real_nums': [(BY, VS, '23204 23206 23208 23210 23214 23220 23224 23226 23228 23232 23234 23238 23242 23244'), (VS, ST, '23227'), (ST, BY, '23207 23225 23233 23251'),
-                      (VS, VM, '14361 14363 14365 14367'), (VM, BY, '14362 14366 23201 23229'), (VS, BY, '23203 23213 23219 23221 23239 23243 23245 23247')],
-        'tracks': {(VS, 'Leskovec'): '4', (VS, VM): '4', (VS, HL): '4', (BY, 'Brumov střed'): '2', (HL, 'Lidečko ves'): '4', (HL, 'Valašské Příkazy'): '1s', (HL, ST): '3',
+        # from 13 June (JR2027, week of 14 June, 12:00 – 20:00): Vsetín – Valašská Polanka 8, – Horní Lideč 11, back 10, Horní Lideč – Střelná 5 each way, Bylnice hourly.
+        # Two rounds: this one 4 h (Os 23232, 23227, 23230, 14365, 23229), the other one 2 h (Os 23228, 23231, 23233: the real order of 23224, 23223, 23225, 23228, 23231, 23233, 23234). Together 3 trains
+        'id': 'z-s2', 'name': S2R, 'area': A_S2, 'svc': 'none', 'every': 120, 'circuit': True, 'B': f'{VS} / {ST} / {VM}',
+        'legs': ['23232', '23227', 'S2 ST-VM', '23229'], 'turns': [10, 4, 5, 4], 'terminal': [BY, VS, VM, ST],
+        'real_nums': [(BY, VS, '23208 23210 23226 23232 23238 23242'), (VS, ST, '23227'),
+                      (VS, VM, '14361 14363 14365 14367'), (VM, BY, '14362 14366 23201 23229')],
+        'tracks': {(VS, 'Leskovec'): '4', (VS, VM): '4', (VS, HL): '4', (BY, 'Brumov střed'): '2', (HL, 'Lidečko ves'): '4', (HL, VS): '4', (HL, 'Valašské Příkazy'): '1s', (HL, ST): '3',
                    (VM, VS): '2 at 5761,2955', (ST, HL): '1', ('Lidečko ves', 'Lužná u Vsetína'): '2'},
-        'wait_points': {('23232', HL): CROSS_B, ('23227', HL): 'waits for the trains to Vsetín and Bylnice', ('23233', HL): 'reverses, ' + CROSS_V, ('23228', HL): CROSS_B, ('23229', HL): CROSS_V},
+        'wait_points': {('23232', HL): CROSS_B, ('23227', HL): 'waits for the trains to Vsetín and Bylnice', ('23230 and 14365', HL): 'waits here, as the real 14:40 from Střelná',
+                        ('23230 and 14365', VS): 'runs through', ('23229', HL): CROSS_V},
         'notes': [
-            'From 13 June 2027. Until then S2 runs as on the three cards above.',
-            'One line for the whole service, as the real trains go round: Bylnice L:01 – Vsetín – Střelná – Bylnice S:01 – Vsetín – Valašské Meziříčí – Bylnice. The round takes 6 h, so 3 trains.',
-            'From Bylnice every hour at :01 to Vsetín. From Vsetín at S:04 to Střelná, at L:30 to Valašské Meziříčí. Back from Střelná at L:22 and from Valašské Meziříčí at L:53 (Vsetín S:10), so a train comes into Bylnice every hour at :56.',
-            'The train between Valašské Meziříčí and Bylnice is fast: it stops only at Vsetín and Horní Lideč, then at every station.',
-            'Single track beyond Horní Lideč: the trains cross there every hour. The train from Střelná reverses there.',
-            'Turns: 5 min at Bylnice every time (real), 14 and 40 min at Vsetín, 47 min at Střelná, 7 min at Valašské Meziříčí.',
-            'Differences: the real 13:22 and 15:22 are the only afternoon trains from Střelná, the 14:04 the only one to it from Vsetín. The real 17:07 and 19:12 from Vsetín to Bylnice run here from Střelná (17:22 and 19:22).',
-            'From the halts Leskovec – Lidečko ves to Bylnice passengers change at Horní Lideč (in S:25, out S:30). In reality three afternoon trains run through (Vsetín 12:10, 17:07 and 19:12).',
-            'From that day the real timetable also has more trains Vsetín – Střelná than this card: from Vsetín 12:51, 14:51, 15:55 and 18:04 (to Horní Lideč), from Střelná 14:40 and 18:37 to Vsetín and 16:25 to Horní Lideč. The card gets them in June.',
+            'From 13 June 2027, together with S2 Bylnice – Střelná from 13 June. Until then S2 runs as on the three cards above.',
+            'One round: Bylnice L:01 – Vsetín – Střelná – Vsetín – Valašské Meziříčí – Vsetín – Bylnice S:56. It takes 4 h, so 2 trains.',
+            'From Vsetín at S:04 to Střelná, L:30 to Valašské Meziříčí and S:10 to Bylnice; back from Střelná at S:40 and from Valašské Meziříčí at L:53.',
+            'With the other card, Bylnice – Horní Lideč – Vsetín and Horní Lideč – Střelná have a train every hour. From Vsetín to Horní Lideč three trains run in 2 h: S:51 and S:04 with every station, S:10 without a stop.',
+            'The trains from Střelná and from Valašské Meziříčí don’t stop between Vsetín and Horní Lideč.',
+            'Real trains that run only from 13 June, not in the list below: Vsetín 12:51, 14:51 and 15:55 – Střelná, 18:04 – Horní Lideč; Střelná 14:40 and 18:37 – Vsetín, 16:25 – Horní Lideč.',
+            'Differences: Horní Lideč – Střelná has 5 real trains each way between 12:00 and 20:00, here 8. The real 12:10, 17:07 and 19:12 from Vsetín go straight to Bylnice with every station. Here passengers from those stations go by Střelná, 17 min longer, or change at Horní Lideč (in S:25, out S:30).',
+            'Turns: 14 min at Vsetín, 5 min at Střelná, 7 min at Valašské Meziříčí, 5 min at Bylnice. At Horní Lideč the train from Střelná waits 25 min, as the real 14:40 does.',
             'Lidečko has no train any more, only Lidečko ves. Jablůnka, Bystřička and Brňov keep M7 every hour (Přerovsko); of the S2 trains in the afternoon only the 13:30 from Vsetín stops there.',
             'Tracks: Bylnice 2, Vsetín 4, Valašské Meziříčí 2 at 5761,2955, Střelná 1. Horní Lideč 4 towards Vsetín, 1s towards Bylnice, 3 towards Střelná, as on your platform signs.',
-            'At Vsetín S23 is on 1, M7 on 2 and Ex2 on 3, so S2 gets 4. Ex2 to Púchov is on 4 there in your save; it finds S2 and takes 3.',
-            f"Vehicles: ARRIVA, two trains 832, one car ({z.OBJ['832']}), and one 846, two cars, the white-orange one this line has now (VZ-Arriva-846-bilooranzova-846-A + VZ-Arriva-846-bilooranzova-846-B); 2026 formations.", LEAVE],
-        'game': {'line': '2354 June', 'first_legs': 3, 'when': 'Not yet. S2 runs like this again from 13 June 2027, and seven trains between 12:00 and 20:00 are not on this card yet. Wait until the card is updated; keep Os283/2 without trains. ', 'first': ['first give the 832 of Os280/3 [S2] Vsetín – Valašské Meziříčí to this line and delete Os280/3'],
-                 'extra': ['last, give this line the 832 of Os283/1 [S2] Bylnice – Vsetín and delete Os283/1'], 'trains': 'trains 0 → 3: the white-orange 846 from the depot and the two 832'},
+            'At Vsetín S23 is on 1, M7 on 2 and Ex2 to Praha on 3, so S2 gets 4. Ex2 to Púchov is on 4 too, as in your save, when no S2 is there.',
+            f"Vehicles: ARRIVA, one 846, two cars, the white-orange one that waits in the depot (VZ-Arriva-846-bilooranzova-846-A + VZ-Arriva-846-bilooranzova-846-B), and one 832, one car ({z.OBJ['832']}); 2026 formations.", LEAVE],
+        'game': {'line': '2354 June', 'when': 'Type it on 13 June 2027, not before. Type both June lists together, with the game paused. ',
+                 'first': ['first give the 832 of Os280/3 [S2] Vsetín – Valašské Meziříčí to this line and delete Os280/3'],
+                 'trains': 'trains 0 → 2: the white-orange 846 from the depot and that 832'},
+    },
+    {
+        'id': 'z-s2b', 'name': S2B, 'area': A_S2, 'svc': 'none', 'every': 120, 'circuit': True, 'A': BY, 'B': f'{VS} / {ST}',
+        'legs': ['23228', 'S2 VS-ST', '23233'], 'turns': [1, 5, 5], 'terminal': [BY, VS],
+        'real_nums': [(BY, VS, '23204 23206 23214 23220 23224 23228 23234 23244'), (ST, BY, '23207 23225 23233 23251'), (VS, BY, '23203 23213 23219 23221 23239 23243 23245 23247')],
+        'tracks': {(BY, 'Brumov střed'): '2', (HL, 'Lidečko ves'): '4', (VS, 'Leskovec'): '4', (HL, ST): '3', (ST, HL): '1', (HL, 'Valašské Příkazy'): '1s',
+                   ('Lidečko ves', 'Lužná u Vsetína'): '2', ('Lužná u Vsetína', 'Valašská Polanka'): '1', ('Valašská Polanka', 'Leskovec'): '2', ('Leskovec', VS): '2',
+                   ('Leskovec', 'Valašská Polanka'): '1', ('Valašská Polanka', 'Lužná u Vsetína'): '1', ('Lužná u Vsetína', 'Lidečko ves'): '2', ('Lidečko ves', HL): '1'},
+        'stay': {(ST, f'towards {BY}'): 'the train turns round here, arrives :17, 5 min'},
+        'wait_points': {('23228', HL): CROSS_B, ('23233', HL): CROSS_V},
+        'notes': [
+            'From 13 June 2027, together with S2 from 13 June.',
+            'One round, as the real trains go: Bylnice S:01 – Vsetín S:50, out S:51 – Střelná L:17, out L:22 – Bylnice L:56. It takes 2 h, so one train. Every station both ways.',
+            'S2 from 13 June has the other hours: from Bylnice at L:01, from Vsetín at S:04 and S:10.',
+            'Střelná is an ordinary stop: passengers from the stations south of Vsetín stay on to Bylnice.',
+            'Turns: 1 min at Vsetín (real), 5 min at Střelná, 5 min at Bylnice. A late train still leaves Vsetín at once and is on time again by Bylnice.',
+            'Tracks: Bylnice 2, Vsetín 4, Střelná 1. Horní Lideč 4 towards Vsetín, 3 towards Střelná, 1s towards Bylnice.',
+            f"Vehicles: ARRIVA 832, one car, the one this line has ({z.OBJ['832']}).", LEAVE],
+        'game': {'line': '2353 typed 2', 'when': 'Type it on 13 June 2027, not before. Type both June lists together, with the game paused. '},
     },
     {
         'id': 'z-s23', 'name': 'S23', 'area': A_S23, 'svc': '7223', 'every': 120, 'also': [54],
@@ -124,7 +153,8 @@ LINES = [
 
 def prepare(x):
     z.typed(x['z-s2k'], 2353, '2353 typed', 'Os283/1 [S2] Bylnice - Vsetín as typed for S2 Bylnice until 8 February')
-    # the regular S2 starts from Os283/2 as it is in the save, without its train
+    z.typed(x['z-s2h'], '2353 typed', '2353 typed 2', 'Os283/1 [S2] Bylnice - Vsetín as typed for S2 Bylnice 9 February – 12 June')
+    # S2 from 13 June starts from Os283/2 as it is in the save, without its train
     z.SAVE_ENT['2354 June'] = z.SAVE_ENT['2354']
     z.SAVE_LINES['2354 June'] = dict(z.SAVE_LINES['2354'], convoy_count='0')
 
@@ -142,8 +172,8 @@ NOT_MODELLED = [
     '<b>S2 Vsetín – Rožnov pod Radhoštěm:</b> Vsetín 5:32 and 22:30, Rožnov 6:40 and 23:15.',
     '<b>Buses for the trains:</b> 592 Horní Lideč – Valašské Klobouky – Bylnice is on Zlínsko, 100, 101 and 001101 are on this page.',
     '<b>Buses for Ex2:</b> ČD’s own, every 2 h Vsetín – Horní Lideč – Púchov until 8 April 2027. 101 and 001101 serve the same road.',
-    '<b>S2 from 13 June, Bylnice 17:59 – Střelná</b> (and 3:31): in the game the 18:01 goes to Vsetín.',
-    '<b>S2 from 13 June, Horní Lideč 17:11 – Valašské Meziříčí</b> starts at Horní Lideč in reality; here it comes from Bylnice (Vsetín 17:30).',
+    '<b>S2 from 13 June, Bylnice 17:59 – Střelná</b> (and 3:31): in the game the 18:01 goes to Vsetín, and to Střelná you change at Horní Lideč.',
+    '<b>S2 from 13 June, Horní Lideč 17:11 – Valašské Meziříčí</b> starts at Horní Lideč in reality; here it comes from Střelná (Vsetín 17:30).',
     '<b>S2 from 13 June, morning:</b> Vsetín 7:34 – Valašské Klobouky, Valašské Klobouky 9:16 and 11:16 – Střelná, Střelná 10:21 – Valašské Klobouky.',
     '<b>S22 Bylnice 6:41 – Vsetín:</b> one train a day; until 8 February it ends at Valašské Klobouky, until 12 June at Horní Lideč.',
     '<b>S23 Velké Karlovice 5:37 – Valašské Meziříčí:</b> once a day beyond Vsetín.',
@@ -154,7 +184,7 @@ NOT_MODELLED = [
     '<b>Other trains at Valašské Meziříčí:</b> S6 to Frýdlant nad Ostravicí on Frýdecko · Těšínsko, S4 on Kroměřížsko.',
 ]
 SHARED = {
-    A_S2: ['S2 has four cards, in the order of their dates: two to type now, one from 9 February, the regular one from 13 June 2027.',
+    A_S2: ['S2 has five cards, in the order of their dates: two to type now, one from 9 February, two from 13 June 2027.',
            'No train Vsetín – Horní Lideč – Střelná until 8 April 2027; from 9 April Ex2 again on one track, from 13 June S2 too, the full service in August. No train Horní Lideč – Valašské Klobouky until 8 February.',
            'Valašské Meziříčí – Vsetín also has M7 every hour and Ex2 every 2 h.'],
     A_S23: ['S23 has the line from Vsetín to Velké Karlovice to itself.'],

@@ -25,17 +25,17 @@
    625      real   8 |   6 →   4 |   6 |   6 →   6 |   8 →   8
    626      real  26 |  12 →  10 |  14 |  15 →  12 |  24 →  28
    628      real  24 |  18 →  18 |  21 |  20 →  20 |  32 →  32
-   631      real  26 |   6 →   6 |  13 |   7 →  10 |  16 →  28
+   631      real  26 |   6 →   6 |  14 |   7 →  12 |  16 →  28
    632      real  14 |   7 →   7 |  10 |   8 →  10 |  12 →  20
    633      real  16 |  12 →   8 |  11 |  13 →  11 |  24 →  16
    640      real  23 |  14 →  15 |  21 |  19 →  19 |  16 →  21
-   641      real  19 |  11 →  14 |  18 |  15 →  18 |  12 →  22
+   641      real  19 |  11 →  15 |  18 |  15 →  18 |  12 →  22
    643      real   7 |   6 →   7 |   7 |   6 →   7 |   6 →   8
    644      real  12 |   7 →   5 |   8 |  10 →   8 |  12 →  12
    645      real   8 |   7 →   4 |   4 |   7 →   4 |  16 →   8
    646      real  16 |   9 →   7 |  11 |  10 →  11 |  28 →  24
    647      real   8 |   6 →   1 |   2 |   6 →   2 |   6 →   4   THIN
-   648      real  18 |  12 →  10 |  11 |  12 →  10 |  20 →  24
+   648      real  18 |  12 →   5 |   9 |  12 →   5 |  20 →  24
    649      real   8 |   5 →   4 |   5 |   5 →   5 |  10 →   8
    650      real  20 |  16 →  14 |  17 |  14 →  15 |  29 →  28
    651      real  26 |  10 →  10 |  21 |   9 →  15 |  16 →  32
@@ -52,7 +52,7 @@
    946010   real  10 |   4 →   4 |   7 |   8 →   7 |  13 →  12
    979      real  23 |  16 →  18 |  20 |  16 →  20 |  16 →  24
 
-LOST trips (had a slot, now none within 10 min or cut short): 66
+LOST trips (had a slot, now none within 10 min or cut short): 74
    110/72 Vizovice, náměstí 12:05 → Vsetín, dopravní terminál 12:45: nearest slot 36 min off
    110/25 Vsetín, dopravní terminál 15:20 → Vizovice, náměstí 16:01: nearest slot 35 min off
    110/122 Vizovice, náměstí 16:05 → Vsetín, dopravní terminál 16:45: nearest slot 36 min off
@@ -93,8 +93,16 @@ LOST trips (had a slot, now none within 10 min or cut short): 66
    647/11 Halenkov, střed 14:20 → Halenkov, Lušová, revír 14:29: no slot
    647/12 Halenkov, Lušová, revír 14:30 → Halenkov, střed 14:40: nearest slot 50 min off
    647/9 Halenkov, střed 15:20 → Halenkov, Lušová, revír 15:29: no slot
+   648/4 Nový Hrozenkov, točna 15:03 → Nový Hrozenkov, Vranča, konečná 15:14: nearest slot 19 min off
    648/35 Velké Karlovice, rozcestí Soláň 15:20 → Velké Karlovice, Miloňov, hotel 15:29: no slot
+   648/19 Nový Hrozenkov, Vranča, konečná 15:30 → Nový Hrozenkov, točna 15:44: its slot stops short of the last stop
    648/40 Velké Karlovice, Miloňov, hotel 15:30 → Velké Karlovice, rozcestí Soláň 15:39: nearest slot 59 min off
+   648/18 Nový Hrozenkov, točna 16:08 → Nový Hrozenkov, Vranča, konečná 16:19: nearest slot 12 min off
+   648/20 Nový Hrozenkov, točna 17:08 → Nový Hrozenkov, Vranča, konečná 17:19: nearest slot 14 min off
+   648/23 Nový Hrozenkov, Vranča, konečná 17:30 → Nový Hrozenkov, točna 17:44: its slot stops short of the last stop
+   648/22 Nový Hrozenkov, točna 18:08 → Nový Hrozenkov, Vranča, konečná 18:19: nearest slot 12 min off
+   648/16 Nový Hrozenkov, točna 19:08 → Nový Hrozenkov, Vranča, konečná 19:19: nearest slot 14 min off
+   648/27 Nový Hrozenkov, Vranča, konečná 19:30 → Nový Hrozenkov, točna 19:44: its slot stops short of the last stop
    649/19 Velké Karlovice, rozcestí Soláň 12:42 → Velké Karlovice, Podťaté, Světlá 13:18: nearest slot 21 min off
    649/18 Velké Karlovice, Podťaté, Světlá 13:23 → Karolinka, Stanovnice, Spálená 13:56: nearest slot 23 min off
    650/50 Rožnov pod Radhoštěm, u náměstí 14:55 → Rožnov pod Radhoštěm, Dolní Paseky, točna 15:19: nearest slot 12 min off
@@ -124,7 +132,7 @@ LOST trips (had a slot, now none within 10 min or cut short): 66
    Halenkov, Břežitá, konečná
    Všechovice, autobusová stanice
 
-6. BUSES 91 → 104; Simutrans lines 62 → 79, unchanged 15
+6. BUSES 91 → 104; Simutrans lines 62 → 80, unchanged 14
    gone: MHD 1 Krhová (1), MHD 3 (2), MHD 5 (1), MHD 6 (1), MHD 7 (1), MHD 10 (1), 661 (2), 633 Lešná (1), 140 (2), 646 Dinotice (1), 647 (1), 648 Miloňov (1)
-   new: 608 (1), 611 (1), MHD Valašské Meziříčí 1 (2), MHD Valašské Meziříčí 3 Nemocnice (1), MHD Valašské Meziříčí 3 Palackého (1), MHD Valašské Meziříčí 5 (1), MHD Valašské Meziříčí 6 (1), MHD Valašské Meziříčí 7 (1), MHD Valašské Meziříčí 8 (2), MHD Valašské Meziříčí 10 (1), 651 Rožnov (1), 651 Vidče (1), 652 (1), 661 Podťaté (1), 661 + 648 (1), 979 Horní Bečva (1), 626 Hajdůšky (1), 621 Malá Bystřice (1), 623 vozovna (1), 633 Vysoká (1), 101 rychlík (1), 101 + 641 (1), 140 Hošťálková (2), 140 + 641 (1), 640 + 648 (1), 640 + 641 (1), 643 Hovězí (1), 644 Jablůnka (1), 646 + 647 (1)
-   changed: 603 (1 → 1), 650 Dolní Paseky (1 → 1), 650 Koryčanské paseky (1 → 1), 651 (1 → 1), 653 (1 → 2), 654 (1 → 1), 662 Kněhyně (1 → 1), 663 (1 → 1), 979 (2 → 2), 979 Bílá (1 → 1), 626 (2 → 1), 621 (2 → 2), 120 (9 → 8), 620 (5 → 4), 622 (1 → 1), 623 (1 → 1), 625 + 632 (1 → 1), 628 (1 → 1), 631 (2 → 2), 631 Lázy (1 → 1), 632 (2 → 1), 633 (1 → 1), 101 Střelná (2 → 2), 110 Vizovice (2 → 1), 110 Pozděchov (1 → 1), 140 Zlín (2 → 2), 641 (1 → 1), 643 (1 → 1), 644 (1 → 1), 645 (1 → 1), 646 (1 → 1), 649 (1 → 1), 102 (1 → 1), 502 (1 → 1), 001101 (2 → 2)
+   new: 608 (1), 611 (1), MHD Valašské Meziříčí 1 (2), MHD Valašské Meziříčí 3 Nemocnice (1), MHD Valašské Meziříčí 3 Palackého (1), MHD Valašské Meziříčí 5 (1), MHD Valašské Meziříčí 6 (1), MHD Valašské Meziříčí 7 (1), MHD Valašské Meziříčí 8 (2), MHD Valašské Meziříčí 10 (1), 651 Rožnov (1), 651 Vidče (1), 652 (1), 661 Podťaté (1), 661 + 648 (1), 979 Horní Bečva (1), 626 Hajdůšky (1), 621 Malá Bystřice (1), 623 vozovna (1), 631 Podolí (1), 633 Vysoká (1), 101 rychlík (1), 101 + 641 (1), 140 Hošťálková (2), 140 + 641 (1), 640 + 648 (1), 640 + 641 (1), 643 Hovězí (1), 644 Jablůnka (1), 646 + 647 (1)
+   changed: 603 (1 → 1), 650 Dolní Paseky (1 → 1), 650 Koryčanské paseky (1 → 1), 651 (1 → 1), 653 (1 → 2), 654 (1 → 1), 662 Kněhyně (1 → 1), 663 (1 → 1), 979 (2 → 2), 979 Bílá (1 → 1), 626 (2 → 1), 621 (2 → 2), 120 (9 → 8), 620 (5 → 4), 622 (1 → 1), 623 (1 → 1), 625 + 632 (1 → 1), 628 (1 → 1), 631 (2 → 1), 631 Lázy (1 → 1), 632 (2 → 1), 633 (1 → 1), 101 Střelná (2 → 2), 110 Vizovice (2 → 1), 110 Pozděchov (1 → 1), 140 Zlín (2 → 2), 641 (1 → 1), 643 (1 → 1), 644 (1 → 1), 645 (1 → 1), 646 (1 → 1), 648 (1 → 1), 649 (1 → 1), 102 (1 → 1), 502 (1 → 1), 001101 (2 → 2)

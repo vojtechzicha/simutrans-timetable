@@ -53,7 +53,7 @@ EXTRA = {
  '300': 'In the evening (17:35, 18:35 and 19:35) the real buses go to Kunovice, Petříkovec and not to Sady, so Petříkovec has 8 buses each way instead of 11.',
  '360': 'The road by Boršice crossroads has one bus each way instead of two (the round 14:50 / 15:20 is left out).',
  '365': 'Two real buses leave Uherské Hradiště at 12:55, so Kostelany has 12 buses out for 13 real ones.',
- '366': 'Hostějov has one bus towards Uherské Hradiště instead of two (12:35 and 13:05).',
+ '366': 'By Hostějov the 13:05 from Osvětimany is typed at 13:55: at its own minute it would take one more bus.',
  '390': 'Towards Nezdenice Šumice has 4 buses of this line for 5 real ones; the quick trips past Rudice take 24 minutes longer.',
  '345': 'The 13:33 from Uherský Brod really calls at the school of Dolní Němčí.'}
 ALT = {     # the other way where the count would not say it: written by hand, checked against the timetable

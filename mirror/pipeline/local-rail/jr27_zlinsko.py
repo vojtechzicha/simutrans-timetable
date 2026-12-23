@@ -422,7 +422,7 @@ def typed(x, lid, new, name):
     iv, rows = x['L']['every'], []
     for n, i in enumerate(list(range(i0, len(seq))) + list(range(i0))):
         q, e = seq[i], seq[i]['e']
-        rows.append({'line_id': new, 'line_name': name, 'entry': str(n), 'stop': q['stop'], 'x': '0', 'y': '0', 'platform': tr[i] or '', 'stop_type': q['type'],
+        rows.append({'line_id': new, 'line_name': name, 'entry': str(n), 'stop': k.SAME.get(q['stop'], q['stop']), 'x': '0', 'y': '0', 'platform': tr[i] or '', 'stop_type': q['type'],
                      'every_min': str(iv) if e else '', 'offset_min': str(e['off']) if e else '', 'also_at_min': ','.join(map(str, e['also'])) if e else '',
                      'departure_window_min': k.leave_of(iv) if e else '', 'min_loading_pct': '0', 'couple_line_id': ''})
     SAVE_ENT[new] = rows

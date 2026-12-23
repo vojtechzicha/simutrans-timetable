@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 165; ok 97, EMPTY 66, MORE 0, FEWER 2; failing legs FIXABLE 55, IRREGULAR 13. (-) = window slot without a real departure within 3 min.
+Timed legs: 171; ok 97, EMPTY 72, MORE 0, FEWER 2; failing legs FIXABLE 56, IRREGULAR 18. (-) = window slot without a real departure within 3 min.
 
-## valassko: 165 timed legs, 97 ok, 66 EMPTY, 0 MORE, 2 FEWER (0 auto, 165 hand); failing: 55 FIXABLE, 13 IRREGULAR
+## valassko: 171 timed legs, 97 ok, 72 EMPTY, 0 MORE, 2 FEWER (0 auto, 171 hand); failing: 56 FIXABLE, 18 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -46,8 +46,9 @@ Timed legs: 165; ok 97, EMPTY 66, MORE 0, FEWER 2; failing legs FIXABLE 55, IRRE
 | 625 | 625 + 632 | 120 | Lešná, Lhotka n.Bečvou, prům.zóna → autobusová stanice | EMPTY | hand | 16:10(-) |  | IRREGULAR |
 | 628 | 628 | 30 | Jablůnka, rozcestí Ratiboř → pod Vrtaným | EMPTY | hand | 14:52 15:22 15:52 16:22(-) | 14:52 15:22 15:52 | FIXABLE: every 120 0:52 1:22 1:52 (15 exact over the day) |
 | 628 | 628 | 30 | Kateřinice, pod Vrtaným → rozcestí Ratiboř | EMPTY | hand | 14:36 15:06 15:36(-) 16:06(-) | 14:35 15:05 | FIXABLE: every 120 0:35 1:05 (7 exact over the day) |
-| 631 | 631 | 60 | Valašské Meziříčí, autobusová stanice → autobusová stanice | EMPTY | hand | 15:05(-) 16:05 | 14:35 14:40 15:25 16:05 | FIXABLE: every 120 0:05 0:35 0:40 1:25 (8 exact over the day) |
-| 631 | 631 | 60 | Kelč, autobusová stanice → autobusová stanice | EMPTY | hand | 15:00(-) 16:00(-) | 15:15 | FIXABLE: every 80 0:35 (2 exact over the day) |
+| 631 | 631 | 120 | Valašské Meziříčí, autobusová stanice → autobusová stanice | EMPTY | hand | 15:05(-) | 14:40 15:25 | FIXABLE: every 360 2:40 3:25 (3 exact over the day) |
+| 631 | 631 | 120 | Kelč, autobusová stanice → autobusová stanice | EMPTY | hand | 16:00(-) |  | IRREGULAR |
+| 631 | 631 Podolí | 120 | Kelč, autobusová stanice → autobusová stanice | EMPTY | hand | 15:00(-) | 15:15 | FIXABLE: every 480 7:15 (1 exact over the day) |
 | 631 | 631 Lázy | 80 | Kunovice, železniční stanice → obecní úřad | EMPTY | hand | 14:57(-) 16:17(-) |  | IRREGULAR |
 | 632 | 632 | 80 | Valašské Meziříčí, autobusová stanice → autobusová stanice | EMPTY | hand | 14:53(-) | 14:10 15:05 | FIXABLE: every 240 2:10 3:05 (3 exact over the day) |
 | 632 | 632 | 80 | Kelč, autobusová stanice → autobusová stanice | EMPTY | hand | 14:15 15:35(-) | 14:15 | FIXABLE: every 160 0:55 (3 exact over the day) |
@@ -63,13 +64,18 @@ Timed legs: 165; ok 97, EMPTY 66, MORE 0, FEWER 2; failing legs FIXABLE 55, IRRE
 | 110 | 110 Vizovice | 120 | Vizovice, náměstí → dopravní terminál | EMPTY | hand | 17:25(-) | 16:05 | FIXABLE: every 120 0:05 (5 exact over the day) |
 | 640 | 640 + 648 | 120 | Vsetín, dopravní terminál → točna | EMPTY | hand | 16:05(-) |  | IRREGULAR |
 | 640 | 640 + 648 | 120 | Nový Hrozenkov, Vranča, konečná → točna | EMPTY | hand | 15:06(-) | 15:30 16:30 | FIXABLE: every 60 :30 (7 exact over the day) |
-| 641 | 641 | 60 | Vsetín, dopravní terminál → Hořansko | EMPTY | hand | 15:35(-) 16:35 | 16:35 | FIXABLE: every 120 0:35 (5 exact over the day) |
-| 641 | 641 | 60 | Seninka, Hořansko → dopravní terminál | EMPTY | hand | 15:00(-) 16:00(-) | 15:15 | FIXABLE: every 480 7:15 (1 exact over the day) |
+| 641 | 641 | 120 | Vsetín, dopravní terminál → Hořansko | EMPTY | hand | 15:30(-) |  | IRREGULAR |
+| 641 | 641 | 120 | Seninka, Hořansko → dopravní terminál | EMPTY | hand | 16:00(-) |  | IRREGULAR |
+| 641 | 641 | 120 | Seninka, Hořansko → dopravní terminál | EMPTY | hand | 15:00(-) | 15:15 | FIXABLE: every 480 7:15 (1 exact over the day) |
 | 643 | 643 Hovězí | 480 | Hovězí, Hořansko, točna → obec | EMPTY | hand | 15:15 17:42(-) | 12:52 15:15 | FIXABLE: every 480 4:52 7:15 (2 exact over the day) |
 | 644 | 644 Jablůnka | 240 | Zděchov, hotel → záv. | EMPTY | hand | 13:00(-) 17:00 | 12:50 17:00 | FIXABLE: every 480 1:00 4:50 (2 exact over the day) |
-| 646 | 646 | 60 | Huslenky, železniční stanice → ozdravovna | EMPTY | hand | 15:45(-) 16:45 | 15:55 16:45 | FIXABLE: every 120 0:45 1:55 (8 exact over the day) |
-| 646 | 646 | 60 | Huslenky, Kychová, ozdravovna → železniční stanice | EMPTY | hand | 15:13(-) 16:13 | 15:19 16:13 16:57 | FIXABLE: every 120 0:13 0:57 1:19 (7 exact over the day) |
+| 646 | 646 | 60 | Halenkov, střed → ozdravovna | EMPTY | hand | 15:38(-) 16:38(-) |  | IRREGULAR |
+| 646 | 646 | 60 | Huslenky, Kychová, ozdravovna → střed | EMPTY | hand | 15:13(-) 16:13 | 15:19 16:13 16:57 | FIXABLE: every 120 0:13 0:57 1:19 (7 exact over the day) |
 | 647 | 646 + 647 | 120 | Halenkov, Lušová, revír → střed | EMPTY | hand | 15:40(-) | 14:30 15:30 | FIXABLE: every 96 0:06 1:06 (3 exact over the day) |
+| 648 | 648 | 120 | Nový Hrozenkov, točna → konečná | EMPTY | hand | 15:22(-) | 15:03 16:08 | FIXABLE: every 180 0:03 1:08 (4 exact over the day) |
+| 648 | 648 | 120 | Nový Hrozenkov, Vranča, konečná → rozcestí Soláň | EMPTY | hand | 15:35(-) | 14:45 | FIXABLE: every 480 6:45 (1 exact over the day) |
+| 648 | 648 | 120 | Velké Karlovice, rozcestí Soláň → konečná | EMPTY | hand | 16:13(-) |  | IRREGULAR |
+| 648 | 648 | 120 | Nový Hrozenkov, Vranča, konečná → točna | EMPTY | hand | 14:33(-) | 15:30 | FIXABLE: every 120 1:30 (4 exact over the day) |
 | 649 | 649 | 120 | Karolinka, Stanovnice, Spálená → Světlá | EMPTY | hand | 16:02(-) |  | IRREGULAR |
 | 102 | 102 | 120 | Valašské Klobouky, autobusová stanice → Pulčín | EMPTY | hand | 14:40(-) | 14:35 | FIXABLE: every 480 6:35 (1 exact over the day) |
 | 502 | 502 | 60 | Lačnov, Kozinec → autobusová stanice | EMPTY | hand | 15:04(-) 16:04(-) | 15:00 16:00 | FIXABLE: every 60 :00 (3 exact over the day) |

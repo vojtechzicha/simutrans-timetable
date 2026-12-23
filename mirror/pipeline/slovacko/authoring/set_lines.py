@@ -151,9 +151,10 @@ line(CUR, [UH, SMZ, 'Kostelany nad Moravou', 'Polešovice, u kina', ORE],
 
 CUR = '366'; OSV = 'Osvětimany'
 line(CUR, [UH, SMZ, 'Boršice, Obecní úřad', OSV],
- 'Uherské Hradiště – Staré Město – Zlechov – Boršice – Stříbrnice – Medlovice – Osvětimany, round by Újezdec as most real buses go. Simplified: the real buses leave at uneven minutes, here every 40. Hostějov has a line of its own. In reality the 12:35 from Osvětimany calls at Hostějov too.',
+ 'Uherské Hradiště – Staré Město – Zlechov – Boršice – Stříbrnice – Medlovice – Osvětimany, round by Újezdec as most real buses go. Simplified: the real buses leave at uneven minutes, here every 40. Hostějov has a line of its own: the 12:35 and 13:05 from Osvětimany and the 15:35 from Uherské Hradiště, the 13:05 typed at 13:55.',
  sim('366', 40, '2 buses.', R(UH, OSV, '12:00', 37), R(OSV, UH, '12:00', 38)),
- sim('366 Hostějov', 480, '1 bus on the real trips through Hostějov.', R(UH, OSV, '15:35', 31), R(OSV, UH, '13:05', 30)))
+ sim('366 Hostějov', 480, '1 bus on the three real trips through Hostějov. The real 13:05 leaves at 13:55, because the same bus first comes back empty from Uherské Hradiště.',
+     R(OSV, UH, '12:35', 28), E(UH, OSV, 26), R(OSV, UH, '13:55', 30), R(UH, OSV, '15:35', 31)))
 
 # ================================================================================================ to Zlín, Otrokovice and Bílovice
 CUR = '180'; ZL, BIL, BT = 'Zlín, autobusové nádraží', 'Bílovice', 'Bílovice, točna'
@@ -171,7 +172,7 @@ CUR = '185'; OB, OZ = 'Otrokovice, Baťov, autobusové nádraží', 'Otrokovice,
 line(CUR, [UH, 'Mistřice, Javorovec', 'Topolná', 'Napajedla, spořitelna', OB],
  'Uherské Hradiště – Mistřice – Topolná – Napajedla – Otrokovice, both ways round by Mistřice, Javorovec. More buses run between Bílovice and Otrokovice: they change number at Bílovice and are on the cards 382 and 385. '
  'In reality the 17:30 of 165 from Kroměříž runs on from Otrokovice as the 18:05 of this line, without a change. Simplified: the real buses leave at uneven minutes, here every 80.',
- sim('185', 80, '2 buses, out by the Otrokovice station, where the real 14:45 ends.', R(UH, OB, '12:15', [('185', 19, UH, 'Napajedla, spořitelna'), ('185', 9, 'Napajedla, spořitelna', OB)], core='Topolná'), R(OB, UH, '12:20', 18, core='Topolná')))
+ sim('185', 80, '2 buses, out by the Otrokovice station, where the real 14:45 ends.', R(UH, OB, '12:15', [('185', 19, UH, 'Napajedla, spořitelna'), ('185', 9, 'Napajedla, spořitelna', OB)], core='Topolná'), R(OB, UH, '12:20', [('185', 18, OB, 'Mistřice, dolní konec'), ('185', 14, 'Mistřice, dolní konec', UH)], core='Topolná')))
 
 CUR = '385'; VO, CAS = 'Velký Ořechov, autobusová stanice', 'Částkov, střed'
 line(CUR, [BIL, CAS, VO, OB],

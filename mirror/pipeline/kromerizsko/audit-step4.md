@@ -1,16 +1,16 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 115; ok 62, EMPTY 52, MORE 0, FEWER 1; failing legs FIXABLE 41, IRREGULAR 12. (-) = window slot without a real departure within 3 min.
+Timed legs: 117; ok 60, EMPTY 56, MORE 0, FEWER 1; failing legs FIXABLE 43, IRREGULAR 14. (-) = window slot without a real departure within 3 min.
 
-## kromerizsko: 115 timed legs, 62 ok, 52 EMPTY, 0 MORE, 1 FEWER (0 auto, 115 hand); failing: 41 FIXABLE, 12 IRREGULAR
+## kromerizsko: 117 timed legs, 60 ok, 56 EMPTY, 0 MORE, 1 FEWER (0 auto, 117 hand); failing: 43 FIXABLE, 14 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
-| 150 | 150 | 30 | Zlín, autobusové nádraží → autobusové nádraží | EMPTY | hand | 15:55 16:25 16:55 17:25(-) | 15:55 16:25 16:55 | FIXABLE: every 120 0:25 0:55 1:55 (16 exact over the day) |
+| 150 | 150 | 30 | Zlín, autobusové nádraží → Havlíčkova točna | EMPTY | hand | 15:55 16:25 16:55 17:25(-) | 15:55 16:25 16:55 | FIXABLE: every 120 0:25 0:55 1:55 (16 exact over the day) |
 | 250 | 250 | 60 | Kroměříž, Havlíčkova točna → autobusová stanice | EMPTY | hand | 15:58(-) 16:58(-) |  | IRREGULAR |
 | 250 | 250 Holešov | 60 | Holešov, železniční stanice → autobusová stanice | FEWER | hand | 16:05 17:05 | 15:35 16:05 16:35 17:05 | FIXABLE: every 30 :05 (25 exact over the day) |
 | 251 | 251 | 40 | Holešov, železniční stanice → autobusová stanice | EMPTY | hand | 15:48(-) 16:28 17:08(-) | 15:30 16:25 17:25 | FIXABLE: every 120 0:25 1:25 1:30 (12 exact over the day) |
-| 251 | 251 | 40 | Bystřice pod Hostýnem, autobusová stanice → železniční stanice | EMPTY | hand | 15:52(-) 16:32(-) 17:12 | 16:15 17:15 | FIXABLE: every 60 :15 (9 exact over the day) |
+| 251 | 251 | 40 | Bystřice pod Hostýnem, autobusová stanice → železniční stanice | EMPTY | hand | 15:49(-) 16:29(-) 17:09(-) | 16:15 17:15 | FIXABLE: every 60 :15 (9 exact over the day) |
 | 240 | 240 | 80 | Bystřice pod Hostýnem, autobusová stanice → u mostu | EMPTY | hand | 16:40(-) |  | IRREGULAR |
 | 240 | 240 | 80 | Rusava, Ráztoka, u mostu → autobusová stanice | EMPTY | hand | 15:50 17:10(-) | 15:50 16:50 | FIXABLE: every 60 :50 (3 exact over the day) |
 | 240 | 240 Hořansko | 120 | Bystřice pod Hostýnem, Hlinsko pod Hostýnem → Hořansko | EMPTY | hand | 16:27(-) | 15:57 17:27 | FIXABLE: every 160 1:27 2:37 (3 exact over the day) |
@@ -30,8 +30,10 @@ Timed legs: 115; ok 62, EMPTY 52, MORE 0, FEWER 1; failing legs FIXABLE 41, IRRE
 | 263 | 263 Trávnické zahrádky | 480 | Karolín, točna → autobusové nádraží | EMPTY | hand | 14:50(-) |  | IRREGULAR |
 | 264 | 264 | 80 | Kroměříž, autobusové nádraží → točna | EMPTY | hand | 14:50(-) 16:10 | 14:55 16:10 | FIXABLE: every 480 0:10 6:55 (2 exact over the day) |
 | 271 | 271 | 90 | Kostelany → autobusové nádraží | EMPTY | hand | 15:50(-) |  | IRREGULAR |
-| 270 | 270 | 60 | Kroměříž, autobusové nádraží → náměstí | EMPTY | hand | 14:45(-) 15:45 | 15:05 15:45 | FIXABLE: every 90 0:05 0:45 (5 exact over the day) |
-| 270 | 270 | 60 | Koryčany, náměstí → autobusové nádraží | EMPTY | hand | 14:42(-) 15:42(-) | 15:08 | FIXABLE: every 480 7:08 (1 exact over the day) |
+| 270 | 270 | 120 | Kroměříž, autobusové nádraží → náměstí | EMPTY | hand | 14:45(-) | 15:05 15:45 | FIXABLE: every 90 0:05 0:45 (4 exact over the day) |
+| 270 | 270 | 120 | Koryčany, náměstí → autobusové nádraží | EMPTY | hand | 15:42(-) | 15:08 | FIXABLE: every 480 7:08 (1 exact over the day) |
+| 270 | 270 Soběsuky | 120 | Kroměříž, autobusové nádraží → náměstí | EMPTY | hand | 15:45(-) |  | IRREGULAR |
+| 270 | 270 Soběsuky | 120 | Koryčany, náměstí → autobusové nádraží | EMPTY | hand | 14:45(-) |  | IRREGULAR |
 | 272 | 272 | 80 | Kroměříž, autobusové nádraží → Divoky | EMPTY | hand | 14:55 16:15(-) | 14:55 15:45 16:20 | FIXABLE: every 144 0:31 1:21 1:56 (3 exact over the day) |
 | 272 | 272 Morkovice | 90 | Zdounky, náměstí → náměstí | EMPTY | hand | 14:30(-) 16:00 | 16:00 16:07 | FIXABLE: every 480 0:00 0:07 (2 exact over the day) |
 | 272 | 272 Morkovice | 90 | Morkovice-Slížany, Morkovice, náměstí → náměstí | EMPTY | hand | 15:10(-) |  | IRREGULAR |
@@ -40,6 +42,8 @@ Timed legs: 115; ok 62, EMPTY 52, MORE 0, FEWER 1; failing legs FIXABLE 41, IRRE
 | 273 | 273 Zborovice | 120 | Zborovice, závod → autobusové nádraží | EMPTY | hand | 17:20(-) |  | IRREGULAR |
 | 981 | 981 | 80 | Kroměříž, autobusové nádraží → autobusové nádraží | EMPTY | hand | 15:25(-) | 15:45 | FIXABLE: every 80 1:05 (4 exact over the day) |
 | 981 | 981 | 80 | Vyškov, autobusové nádraží → autobusové nádraží | EMPTY | hand | 15:35(-) | 15:25 | FIXABLE: every 90 0:25 (4 exact over the day) |
+| 931 | 931 | 480 | Kroměříž, autobusové nádraží → železniční stanice | EMPTY | hand | 12:30(-) 13:35 14:55 | 13:35 14:55 | FIXABLE: every 480 5:35 6:55 (2 exact over the day) |
+| 931 | 931 | 480 | Kojetín, železniční stanice → autobusové nádraží | EMPTY | hand | 13:05(-) 14:05 15:22 | 14:05 15:22 | FIXABLE: every 480 6:05 7:22 (2 exact over the day) |
 | 290 | 290 | 40 | Kroměříž, autobusové nádraží → Plučisko | EMPTY | hand | 14:45(-) 15:25(-) 16:05(-) | 14:50 15:15 15:50 | FIXABLE: every 90 0:15 0:50 (6 exact over the day) |
 | 290 | 290 | 40 | Záříčí, Plučisko → autobusové nádraží | EMPTY | hand | 14:36(-) 15:16(-) 15:56(-) | 14:32 | FIXABLE: every 480 6:32 (1 exact over the day) |
 | 940 | 940 | 120 | Kroměříž, autobusové nádraží → autobusové nádraží | EMPTY | hand | 16:15(-) | 15:15 | FIXABLE: every 180 0:15 (2 exact over the day) |

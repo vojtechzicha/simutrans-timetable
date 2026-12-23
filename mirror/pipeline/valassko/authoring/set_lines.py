@@ -269,12 +269,15 @@ line(CUR, [VMA, 'Poličná, točna', 'Choryně, rozcestí Lhota', KA],
  'Valašské Meziříčí – Poličná – Choryně – Kladeruby – Kelč, every hour. The 13:50 from Valašské Meziříčí and the 15:42 back run only from and to Choryně, where they meet 632.',
  two('630', 60, VMA, KA, '15:35', '15:50', 31, 22, 2, na='Valašské Meziříčí', nb='Kelč', ka=dict(core_to='Choryně, rozcestí Lhota')), anchor='14:50')
 CUR = '631'; KZ, LL = 'Kunovice, železniční stanice', 'Loučka, Lázy, obecní úřad'
+_q, _r, _kl = trip(59), trip(31), S('Kelč, Lhota, náves')     # Valašské Meziříčí 18:40 - Lázy - Kelč, Lhota 19:26 (46 minutes), then through Kelč as the 13:00 (Lhota 13:37 - 13:44)
 line(CUR, [VMA, 'Police, točna', KZ, LL, KA],
  'Valašské Meziříčí – Poličná – Branky – Police – Kunovice – Kelč, and Kunovice, railway station – Loučka – Podolí – Lázy. Between 12:00 and 20:00 8 buses leave Valašské Meziříčí at no fixed minute, 4 for Kelč, 1 for Všechovice, 2 for Lázy and 1 for Branky; 6 come back. '
- 'Simplified: every hour the whole way to Kelč, half an hour from the 630, and Lázy from the railway station at Kunovice, as most of the real Lázy buses. '
- 'The buses from Lázy to Kelč (14:00) and between Kelč and the railway station at Kunovice (16:40, 17:09, 18:09) are left out: everyone changes at Loučka, rozcestí. '
+ 'Simplified: every hour the whole way to Kelč, half an hour from the 630. Every second bus to Kelč goes round by Podolí and Lázy, as the real 18:40, 9 minutes longer; it stands for the three buses from Valašské Meziříčí to Lázy (14:35, 16:05, 18:40) and the 14:00 from Lázy to Kelč. Lázy also has buses from the railway station at Kunovice, as most of the real ones. '
+ 'The buses between Kelč and the railway station at Kunovice (16:40, 17:09, 18:09) are left out: everyone changes at Loučka, rozcestí. '
  'The 12:05 and 14:40 go by Všechovice, which has buses of 537, 538 and 943 (Přerovsko) and 945 and 946 (Kroměřížsko).',
- two('631', 60, VMA, KA, '16:05', '14:00', 31, 52, 2, na='Valašské Meziříčí', nb='Kelč', ka=dict(core_to='Branky, náves')),
+ two('631', 120, VMA, KA, '13:05', '14:00', 31, 52, 1, na='Valašské Meziříčí', nb='Kelč', ka=dict(core_to='Branky, náves', notvia=['Podolí, obecní úřad']), kb=dict(notvia=['Podolí, obecní úřad'])),
+ sim('631 Podolí', 120, 'Every 120, 1 bus: Valašské Meziříčí ' + tt('16:05', 120) + ' by Podolí and Lázy (' + tt('16:34', 120) + ') to Kelč, 53 minutes; Kelč ' + tt('15:00', 120) + ' straight back, 48 minutes.',
+     dict(leg(VMA, KA, '16:05', lay=2, core_to='Podolí, obecní úřad', via=['Podolí, obecní úřad']), stops=_q['S'][:_q['S'].index(_kl)] + _r['S'][_r['S'].index(_kl):], rt=53), I(KA, VMA, '15:00', 52, notvia=['Podolí, obecní úřad'])),
  two('631 Lázy', 80, KZ, LL, '14:57', '14:00', 58, 47, 1, na='Kunovice, railway station', nb='Lázy'), anchor='15:00')
 CUR = '632'; LH = 'Lešná, Lhotka n.Bečvou, prům.zóna'
 line(CUR, [VMA, 'Lešná, škola', LH, 'Choryně, rozcestí Lhota', KA],
@@ -336,9 +339,10 @@ line(CUR, [DT, 'Huslenky, železniční stanice', 'Halenkov, střed', NT, SO, LS
      X(LS, DT, '12:20', sp=22, note='on as 641', via=['Halenkov, střed']), as_line('641', leg, DT, XV, sp=32, note='on as 641 from Vsetín'), as_line('641', X, XV, DT, '14:13', sp=31, note='on as 640'), leg(DT, LS, sp=23, note='on as 640 from Vsetín')), anchor='15:30')
 CUR = '641'; SH = 'Seninka, Hořansko'
 line(CUR, [DT, 'Ústí, točna', SH, XV],
- 'Vsetín – Ústí – Leskovec – Seninka. Between 12:00 and 20:00 5 buses out (12:40, 13:30, 14:45, 16:35, 18:35) and 6 back (12:00, 13:00, 14:00, 15:15, 17:00, 19:00). Simplified: every hour. The 13:30 and 14:45 go round by Valašská Polanka, škola, which is on 101 and 110. '
+ 'Vsetín – Ústí – Leskovec – Seninka. Between 12:00 and 20:00 5 buses out (12:40, 13:30, 14:45, 16:35, 18:35) and 6 back (12:00, 13:00, 14:00, 15:15, 17:00, 19:00). Simplified: every hour. The 13:30 and 14:45 go round by Valašská Polanka, škola; here every second bus from Vsetín does. '
  'The 641 trips to the factories at Vsetín, Jasenice (Vsetín 13:24, 13:30, 13:31, 17:30, back 14:08 twice, 14:13, 18:08) are buses of 640, 101, 140 and 100 running on: they are on the cards of 640, 101 and 140, the 17:30 (really the 100 from Valašské Klobouky) on 101. Jasenice, I has no other bus.',
- two('641', 60, DT, SH, '16:35', '17:00', 13, 18, 1, na='Vsetín', nb='Seninka'), anchor='15:30')
+ sim('641', 120, 'Every 120, 1 bus, which goes there and back twice in that time: Vsetín ' + tt('13:30', 120) + ' by Valašská Polanka, škola to Seninka, 27 minutes; Seninka ' + tt('14:00', 120) + ' back, 20 minutes; Vsetín ' + tt('16:35', 120) + ' straight to Seninka, 19 minutes; Seninka ' + tt('17:00', 120) + ' back, 20 minutes.',
+     I(DT, SH, '13:30', 37, via=['Valašská Polanka, škola']), I(SH, DT, '14:00', 18), I(DT, SH, '16:35', 13, notvia=['Valašská Polanka, škola']), I(SH, DT, '17:00', 18)), anchor='15:30')
 CUR = '643'; HH, HOB, JRE = 'Hovězí, Hořansko, točna', 'Hovězí, obec', 'Janová, Řečiska'
 line(CUR, [DT, HOB, 'Hovězí, Hovízky, konečná', HH, JRE],
  'One bus a few times a day, the only one of Hořansko, Hovízky and Janová, Řečiska: between Vsetín and Hořansko or Řečiska, and between Hovězí and Hořansko. Everything keeps its real times, as two lines with a bus each.',
@@ -356,10 +360,13 @@ line(CUR, [HU, HS := 'Halenkov, střed', HC],
  'One bus between Huslenky, Uherská and Halenkov, Černé: Uherská 12:32, 13:32, 14:31, 15:37, Černé 12:57, 14:07, 15:13, none after 16:08. Simplified: every 2 hours all day, the same number of buses between 12:00 and 20:00. The 12:15 from Halenkov to Uherská is left out.',
  two('645', 120, HU, HC, '14:32', '14:07', 15, 18, 1, na='Uherská', nb='Černé'), anchor='14:00')
 CUR = '646'; HZ, KY = 'Huslenky, železniční stanice', 'Huslenky, Kychová, ozdravovna'
-line(CUR, [HZ, 'Huslenky, Bařiny, škola', KY],
- 'Huslenky, railway station – Kychová, 6 buses each way between 12:00 and 20:00. Simplified: every hour. The 646 buses Halenkov – Dinotice are on the card of 647: at Halenkov they run on as 647 to Lušová. '
- 'Two real buses go from Dinotice straight on to Kychová (12:29, 13:39) and one from Kychová to Halenkov (12:58); here everyone changes at Halenkov and Huslenky.',
- two('646', 60, HZ, KY, '16:45', '14:13', 14, 37, 1, na='Huslenky, railway station', nb='Kychová'), anchor='15:30')
+_i, _k, _o = trip(36), trip(14), trip(37)                 # Halenkov 12:38 - Huslenky, railway station 12:45 and the 14:55 on to Kychová; back Kychová 16:13 - Huslenky, railway station, on to Halenkov on the road of the 12:38
+_h = _i['S'][_i['S'].index(HS):_i['S'].index(HZ) + 1]
+line(CUR, [HS, HZ, 'Huslenky, Bařiny, škola', KY],
+ 'Halenkov – Huslenky, railway station – Kychová, 6 buses each way between 12:00 and 20:00, three of them from or to Halenkov, the others from and to the railway station at Huslenky. Simplified: every hour, the whole way. The 646 buses Halenkov – Dinotice are on the card of 647: at Halenkov they run on as 647 to Lušová. '
+ 'Two real buses go from Dinotice straight on to Kychová (12:29, 13:39); here everyone changes at Halenkov, where the bus from Dinotice comes in 18 minutes before this one leaves.',
+ sim('646', 60, 'Every 60, 1 bus: Halenkov ' + tt('12:38', 60) + ' by Huslenky, railway station (' + tt('12:45', 60) + ') to Kychová, 18 minutes; Kychová ' + tt('14:13', 60) + ' back by the railway station (' + tt('14:25', 60) + '), 19 minutes.',
+     dict(leg(HS, KY, '12:38', lay=2, core_to='Huslenky, Bařiny, škola'), stops=_h + _k['S'][1:], rt=18), dict(leg(KY, HS, '14:13', lay=2, core_to=HZ), stops=_o['S'] + _h[::-1][1:], rt=19)), anchor='15:30')
 CUR = '647'; LR, BZ, DS = 'Halenkov, Lušová, revír', 'Halenkov, Břežitá, konečná', 'Halenkov, Dinotice, u Svrčinů'
 line(CUR, [HS, BZ, LR, DS],
  'Halenkov – Dinotice (646) and Halenkov – Lušová (647). The 646 from Dinotice at 15:10 runs on at Halenkov as 647 to Lušová, as two more buses do in the morning; here every bus does, passengers stay on. '
@@ -368,9 +375,10 @@ line(CUR, [HS, BZ, LR, DS],
      as_line('646', I, HS, DS, '15:00', 17), as_line('646', I, DS, HS, '15:10', 40, note='on as 647'), leg(HS, LR, sp=7, note='on as 647 from Halenkov'), I(LR, HS, '15:40', 8)), anchor='14:30')
 CUR = '648'
 line(CUR, [NT, VR, SO, MI],
- 'Nový Hrozenkov – Vranča, every hour. The buses that run on as 640 to Vsetín are on the card of 640 (640 + 648), the buses to Velké Karlovice, Miloňov on the card of 661 (661 + 648). '
- 'Left out: Vranča 13:33 and 14:45 to Velké Karlovice (Miloňov or rozcestí Soláň) and the 14:04 back from Miloňov; their road is on 640.',
- two('648', 60, NT, VR, '16:08', '16:30', 18, 21, 1, na='Nový Hrozenkov', nb='Vranča'))
+ 'Nový Hrozenkov – Vranča, about every hour, and two buses from Vranča by Karolinka to Velké Karlovice (13:33 to Miloňov, 14:45 to rozcestí Soláň) and one back (14:04 from Miloňov). '
+ 'Here one bus runs both in turn, every 2 hours, as the real one does at 13:22. The buses that run on as 640 to Vsetín, every 2 hours too, are on the card of 640 (640 + 648): together Vranča has a bus to and from Nový Hrozenkov about every hour. The buses to Miloňov are on the card of 661 (661 + 648).',
+ sim('648', 120, 'Every 120, 1 bus: Nový Hrozenkov ' + tt('13:22', 120) + ' to Vranča, 11 minutes; Vranča ' + tt('13:35', 120) + ' by Karolinka to rozcestí Soláň, 22 minutes; rozcestí Soláň ' + tt('14:13', 120) + ' back to Vranča, 18 minutes; Vranča ' + tt('14:33', 120) + ' to Nový Hrozenkov, 14 minutes.',
+     I(NT, VR, '13:22', 14), I(VR, SO, '13:35', 17), I(SO, VR, '14:13', 28), I(VR, NT, '14:33', 21)), anchor='15:00')
 CUR = '649'; KS = 'Karolinka, Stanovnice, Spálená'
 line(CUR, [PS, 'Velké Karlovice, Tísňavy, točna', SO, 'Velké Karlovice, Pluskovec, točna', KS],
  'The buses of the Velké Karlovice valleys: Podťaté and Tísňavy, Pluskovec, and Karolinka, Stanovnice, a different road each time. Simplified: one plain line Podťaté – Stanovnice every 2 hours, out by Tísňavy and round Pluskovec as the 15:00 from Podťaté, back by Tísňavy as the 14:00 from Stanovnice. '

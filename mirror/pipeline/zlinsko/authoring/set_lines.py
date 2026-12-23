@@ -317,10 +317,10 @@ line(CUR, [ZL, LU, 'Slavičín, Nevšová', SR, SL, VK],
 CUR = '505'; VKZ = 'Valašské Klobouky, železniční stanice'; PV = 'Štítná nad Vláří-Popov, Popov'; STI = 'Štítná nad Vláří-Popov, Štítná'
 line(CUR, [VKZ, VK, 'Brumov-Bylnice, MEZ TRIODYN', STI, SR],
  'Valašské Klobouky – Brumov – Štítná – Jestřabí – Slavičín, some buses round Popov, some only to Štítná, Popov or Brumov. The buses that run on to and from Zlín as 535 are on 535 + 505 (card of 535). '
- 'Simplified: the other buses are one plain line every 90, and every bus runs round Popov the whole way.',
- sim('505', 90, 'Every 90, 1 bus: Valašské Klobouky, železniční stanice 12:05, 13:35, 15:05, 16:35, 18:05, 19:35 (the bus station 5 minutes later) round Popov to Slavičín, 44 minutes; Slavičín 12:55, 14:25, 15:55, 17:25, 18:55 back round Popov to železniční stanice, 38 minutes. '
+ 'Simplified: the other buses are one plain line every 90, and every bus runs round Popov the whole way, from and to Slavičín, Lukšín. The bus has no spare minute: if it runs late, the line needs a second one.',
+ sim('505', 90, 'Every 90, 1 bus: Valašské Klobouky, železniční stanice 12:05, 13:35, 15:05, 16:35, 18:05, 19:35 (the bus station 5 minutes later) round Popov to Slavičín, Lukšín, 46 minutes; Slavičín, Lukšín 12:53, 14:23, 15:53, 17:23, 18:53 (Radnice 2 minutes later) back round Popov to železniční stanice, 40 minutes. '
      'The real buses leave the bus station at 12:10, 14:10, 14:45, 16:25 and 17:05 and Slavičín, Radnice at 12:35, 13:00, 14:17 and 17:37; only the 14:10 comes from železniční stanice.',
-     I(VKZ, SR, None, knot=VK, knot_at=['12:10'], knot_rt=5, core_to=STI, **glue(cut(25, VKZ, VK), cut(31, VK, SR))), I(SR, VKZ, '12:55', core_to=STI, stops=cut(34, SR, VK)[0] + [S('Valašské Klobouky, závod Igla'), S(VKZ)], rt=cut(34, SR, VK)[1] + 3)), anchor='15:00')
+     I(VKZ, SL, None, knot=VK, knot_at=['12:10'], knot_rt=5, core_to=STI, **glue(cut(25, VKZ, VK), cut(31, VK, SL))), I(SL, VKZ, None, knot=SR, knot_at=['12:55'], knot_rt=2, core_to=STI, stops=[S(SL)] + cut(34, SR, VK)[0] + [S('Valašské Klobouky, závod Igla'), S(VKZ)], rt=2 + cut(34, SR, VK)[1] + 3)), anchor='15:00')
 
 CUR = '525'; BJ, KOC, ZE = 'Bojkovice, železniční stanice', 'Rokytnice, Kochavec, točna', 'Bojkovice, Zeveta'
 line(CUR, [ZL, 'Dolní Lhota', SL],
@@ -382,12 +382,13 @@ line(CUR, [LU, VI],
      I(LU, VI, '13:20', sp=9, notvia=[VS]), I(VI, LU, '16:05', sp=14, notvia=[VS])))
 
 # ================================================================================================ Valašské Klobouky, Slavičín
-CUR = '510'
+CUR = '510'; RZD = S('Vysoké Pole, rozcestí Drnovice'); ROUND = ([RZD, S('Drnovice'), S('Drnovice, škola'), RZD], 6)      # the way round Drnovice of the 14:30 and the 14:15
 line(CUR, [ZL, 'Dolní Lhota', 'Vysoké Pole', VK],
  'Zlín – Lípa – Dolní Lhota – Loučka – Újezd – Vysoké Pole – Valašské Klobouky. The buses stay at Valašské Klobouky overnight: eight leave Zlín in the afternoon (12:00, 13:10, 14:10, 14:30, 15:10, 15:40, 16:40, 18:30), four go back (12:50, 14:15, 16:25, 17:05). '
  'Two each way go round by Drnovice (Zlín 14:30 and 18:30, Valašské Klobouky 11:45 and 14:15). '
- 'Simplified: one plain line every 60 both ways.',
- sim('510', 60, 'Every 60, 3 buses: Zlín :10 to Valašské Klobouky, 64 minutes; Valašské Klobouky :25 back, 70 minutes.', I(ZL, VK, '15:10', sp=20), I(VK, ZL, '16:25', sp=21)), anchor='15:00')
+ 'Simplified: one plain line every 60 both ways, and every bus goes round Drnovice.',
+ sim('510', 60, 'Every 60, 3 buses: Zlín :10 to Valašské Klobouky, 70 minutes; Valašské Klobouky :25 back, 76 minutes.',
+     I(ZL, VK, '15:10', **glue(cut(20, ZL, RZD), ROUND, cut(20, RZD, VK))), I(VK, ZL, '16:25', **glue(cut(21, VK, RZD), ROUND, cut(21, RZD, ZL)))), anchor='15:00')
 
 CUR = '501'; VSE, STD = 'Valašská Senice, konečná', 'Študlov, točna'
 line(CUR, [VK, 'Horní Lideč, železniční stanice', STD, VSE],
@@ -445,16 +446,16 @@ line(CUR, [SR, SL, RU, DI],
  'Local buses in Slavičín, to Rudimov and to Divnice. The 14:48 to Rudimov and the 15:00 back are on 506 + 523 (card of 506). ' 'The school bus ZŠ Vlára 12:40 – Nevšová – Slavičín is not typed: 535 stops at both.',
  sim('523', 480, 'Slavičín, Radnice 11:58, 13:40, 19:08 (Lukšín 12:00, 13:42, 19:10) to Rudimov, točna (10 to 12 minutes); Rudimov 12:15, 13:50, 19:25 back to Radnice (10 to 11 minutes). 1 bus; at 13:50 it turns in the same minute, as in the timetable. The real 19:10 starts at Lukšín and the 13:50 back ends there.',
      leg(SR, RU, None, sp=33, knot=SL, knot_at=['12:00', '13:42', '19:10'], knot_rt=2, lay=2, only=['11:58', '13:40', '19:08']), X(RU, SR, ['12:15', '13:50', '19:25'], sp=34, lay=0, core_to='Slavičín, Luhačovská')),
- sim('523 Divnice', 480, 'Slavičín, Radnice 12:07, 14:02, 14:52 (Lukšín 2 minutes earlier) to Divnice, Divnice 12:20, 14:20, 15:20 back. 8 minutes each way, 1 bus.',
-     X(SR, DI, ['12:07', '14:02', '14:52'], sp=16), X(DI, SR, ['12:20', '14:20', '15:20'], sp=19)))
+ sim('523 Divnice', 480, 'Slavičín, Lukšín 12:05, 14:00, 14:50 (Radnice 2 minutes later) to Divnice, Divnice 12:20, 14:20, 15:20 back to Lukšín. 10 minutes each way, 1 bus. The real 14:20 and 15:20 end at Radnice.',
+     X(SL, DI, ['12:05', '14:00', '14:50'], sp=16), X(DI, SL, ['12:20', '14:20', '15:20'], sp=25, core_to=SR)))
 
 CUR = '516'; LN = 'Loučka, náves'
 line(CUR, [SR, 'Lipová', LN, UJ],
  'Slavičín – Lipová – Haluzice – Loučka – Újezd: Slavičín 12:00, 13:55, 14:58, 16:05 (to Lipová) and 19:05, Újezd 12:50 and 14:22, Loučka 15:55, Lipová 16:15. '
  'The 12:50 from Újezd really runs on from Slavičín as 525 to Dolní Lhota (13:15); this onward trip has no slot. The 16:15 from Lipová really runs on as 506 to Valašské Klobouky; here everyone changes. '
  'Simplified: one plain line every 90, and every bus runs the whole way.',
- sim('516', 90, 'Every 90, 1 bus: Slavičín, Radnice 12:00, 13:30, 15:00, 16:30, 18:00, 19:30 to Újezd, 22 minutes; Újezd 12:50, 14:20, 15:50, 17:20, 18:50 back, 24 minutes.',
-     I(SR, UJ, '12:00', sp=9, core_to='Lipová'), I(UJ, SR, None, sp=6, knot=LN, knot_at=['15:55'], knot_rt=5, core_to='Lipová')), anchor='15:00')
+ sim('516', 90, 'Every 90, 1 bus: Slavičín, Radnice 12:00, 13:30, 15:00, 16:30, 18:00, 19:30 to Újezd, 22 minutes; Újezd 12:50, 14:20, 15:50, 17:20, 18:50 back by Slavičín, Lukšín to Radnice, 26 minutes.',
+     I(SR, UJ, '12:00', sp=9, core_to='Lipová'), I(UJ, SR, None, knot=LN, knot_at=['15:55'], knot_rt=5, core_to='Lipová', **glue(cut(6, UJ, 'Slavičín, U kostela'), ([S('Slavičín, U kostela'), S(SL), S(SR)], 4)))), anchor='15:00')
 
 CUR = '193'; HO_ = 'Hostětín, obecní úřad'
 line(CUR, [SL, SR, 'Rokytnice, Obecní dům', 'Šanov', 'Pitín', BJ],

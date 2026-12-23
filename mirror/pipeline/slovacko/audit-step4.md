@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 138; ok 44, EMPTY 92, MORE 1, FEWER 1; failing legs FIXABLE 88, IRREGULAR 6. (-) = window slot without a real departure within 3 min.
+Timed legs: 139; ok 44, EMPTY 93, MORE 1, FEWER 1; failing legs FIXABLE 88, IRREGULAR 7. (-) = window slot without a real departure within 3 min.
 
-## slovacko: 138 timed legs, 44 ok, 92 EMPTY, 1 MORE, 1 FEWER (0 auto, 138 hand); failing: 88 FIXABLE, 6 IRREGULAR
+## slovacko: 139 timed legs, 44 ok, 93 EMPTY, 1 MORE, 1 FEWER (0 auto, 139 hand); failing: 88 FIXABLE, 7 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -30,7 +30,8 @@ Timed legs: 138; ok 44, EMPTY 92, MORE 1, FEWER 1; failing legs FIXABLE 88, IRRE
 | 365 | 365 | 40 | Uherské Hradiště, autobusové nádraží → Ořechov | EMPTY | hand | 13:09(-) 13:49 14:29 15:09(-) 15:49(-) 16:29 17:09(-) 17:49(-) 18:29 | 13:52 14:20 14:30 14:45 15:05 15:30 16:30 17:30 18:30 | FIXABLE: every 480 0:30 1:30 2:30 5:52 6:20 6:30 6:45 7:30 (11 exact over the day) |
 | 365 | 365 | 40 | Ořechov → autobusové nádraží | EMPTY | hand | 13:10(-) 13:50(-) 14:30(-) 15:10(-) 15:50(-) 16:30(-) 17:10 17:50(-) 18:30(-) | 13:40 14:25 15:15 15:40 17:10 18:12 | FIXABLE: every 480 1:10 2:12 5:40 6:25 7:15 7:40 (6 exact over the day) |
 | 366 | 366 | 40 | Uherské Hradiště, autobusové nádraží → Osvětimany | EMPTY | hand | 13:20(-) 14:00(-) 14:40 15:20(-) 16:00(-) 16:40(-) 17:20 18:00(-) 18:40(-) | 13:30 14:25 14:40 14:50 16:25 17:20 18:25 | FIXABLE: every 480 0:25 1:20 2:25 5:30 6:25 6:40 6:50 (8 exact over the day) |
-| 366 | 366 | 40 | Osvětimany → autobusové nádraží | EMPTY | hand | 13:20(-) 14:00(-) 14:40(-) 15:20(-) 16:00(-) 16:40(-) 17:20(-) 18:00(-) 18:40(-) | 14:06 15:07 15:40 17:10 18:07 | FIXABLE: every 480 1:10 2:07 6:06 7:07 7:40 (5 exact over the day) |
+| 366 | 366 | 40 | Osvětimany → autobusové nádraží | EMPTY | hand | 13:20(-) 14:00(-) 14:40(-) 15:20(-) 16:00(-) 16:40(-) 17:20(-) 18:00(-) 18:40(-) | 13:05 14:06 15:07 15:40 17:10 18:07 | FIXABLE: every 480 1:10 2:07 5:05 6:06 7:07 7:40 (6 exact over the day) |
+| 366 | 366 Hostějov | 480 | Osvětimany → autobusové nádraží | EMPTY | hand | 13:55(-) |  | IRREGULAR |
 | 180 | 180 | 30 | Uherské Hradiště, autobusové nádraží → autobusové nádraží | EMPTY | hand | 13:10(-) 13:40(-) 14:10(-) 14:40(-) 15:10(-) 15:40(-) 16:10(-) 16:40(-) 17:10(-) 17:40(-) 18:10 18:40(-) | 13:05 13:30 14:15 14:45 15:50 16:25 18:10 | FIXABLE: every 480 0:25 2:10 5:05 5:30 6:15 6:45 7:50 (8 exact over the day) |
 | 180 | 180 | 30 | Zlín, autobusové nádraží → autobusové nádraží | EMPTY | hand | 13:10(-) 13:40(-) 14:10 14:40(-) 15:10 15:40(-) 16:10 16:40(-) 17:10(-) 17:40(-) 18:10(-) 18:40(-) | 13:30 14:10 14:35 15:10 15:45 16:10 16:50 17:20 18:15 | FIXABLE: every 360 0:15 1:30 2:10 2:35 3:10 3:45 4:10 4:50 (9 exact over the day) |
 | 185 | 185 | 80 | Uherské Hradiště, autobusové nádraží → autobusové nádraží | EMPTY | hand | 13:35 14:55(-) 16:15(-) 17:35(-) 18:55(-) | 13:35 14:45 16:10 | FIXABLE: every 360 1:35 2:45 4:10 (4 exact over the day) |

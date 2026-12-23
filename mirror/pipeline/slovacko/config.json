@@ -2118,7 +2118,7 @@
     "Boršice, Obecní úřad",
     "Osvětimany"
    ],
-   "note": "Uherské Hradiště – Staré Město – Zlechov – Boršice – Stříbrnice – Medlovice – Osvětimany, round by Újezdec as most real buses go. Simplified: the real buses leave at uneven minutes, here every 40. Hostějov has a line of its own. In reality the 12:35 from Osvětimany calls at Hostějov too.",
+   "note": "Uherské Hradiště – Staré Město – Zlechov – Boršice – Stříbrnice – Medlovice – Osvětimany, round by Újezdec as most real buses go. Simplified: the real buses leave at uneven minutes, here every 40. Hostějov has a line of its own: the 12:35 and 13:05 from Osvětimany and the 15:35 from Uherské Hradiště, the 13:05 typed at 13:55.",
    "sim": [
     {
      "name": "366",
@@ -2204,6 +2204,96 @@
      "every": 480,
      "legs": [
       {
+       "fr": "Osvětimany",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "12:35"
+       ],
+       "lines": [
+        "366"
+       ],
+       "stops": [
+        "Osvětimany",
+        "Osvětimany, škola",
+        "Medlovice",
+        "Újezdec",
+        "Hostějov",
+        "Újezdec",
+        "Medlovice",
+        "Stříbrnice",
+        "Boršice, Nová čtvrť",
+        "Boršice, Obecní úřad",
+        "Boršice, rozcestí 2.0",
+        "Zlechov, křižovatka",
+        "Zlechov, Olší",
+        "Staré Město, Zlechovská",
+        "Staré Město, železniční stanice",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 51,
+       "lay": 2,
+       "only": [
+        "12:35"
+       ]
+      },
+      {
+       "fr": "Uherské Hradiště, autobusové nádraží",
+       "to": "Osvětimany",
+       "untimed": true,
+       "stops": [
+        "Uherské Hradiště, autobusové nádraží",
+        "Osvětimany"
+       ],
+       "rt": 26,
+       "note": "empty, no passengers",
+       "lines": [
+        "366"
+       ]
+      },
+      {
+       "fr": "Osvětimany",
+       "to": "Uherské Hradiště, autobusové nádraží",
+       "at": [
+        "13:55"
+       ],
+       "lines": [
+        "366"
+       ],
+       "stops": [
+        "Osvětimany",
+        "Osvětimany, škola",
+        "Medlovice",
+        "Újezdec",
+        "Hostějov",
+        "Újezdec",
+        "Medlovice",
+        "Stříbrnice",
+        "Boršice, Nová čtvrť",
+        "Boršice, Obecní úřad",
+        "Boršice, rozcestí 2.0",
+        "Zlechov, křižovatka",
+        "Zlechov, Olší",
+        "Staré Město, Zlechovská",
+        "Staré Město, rozcestí k železniční stanice 0.4",
+        "Staré Město, Finská čtvrť",
+        "Staré Město, sokolovna",
+        "Staré Město, Lidový dům",
+        "Staré Město, hřbitov",
+        "Uherské Hradiště, Tyršovo náměstí",
+        "Uherské Hradiště, autobusové nádraží"
+       ],
+       "rt": 42,
+       "lay": 2,
+       "only": [
+        "13:55"
+       ]
+      },
+      {
        "fr": "Uherské Hradiště, autobusové nádraží",
        "to": "Osvětimany",
        "at": [
@@ -2240,47 +2330,9 @@
        "only": [
         "15:35"
        ]
-      },
-      {
-       "fr": "Osvětimany",
-       "to": "Uherské Hradiště, autobusové nádraží",
-       "at": [
-        "13:05"
-       ],
-       "lines": [
-        "366"
-       ],
-       "stops": [
-        "Osvětimany",
-        "Osvětimany, škola",
-        "Medlovice",
-        "Újezdec",
-        "Hostějov",
-        "Újezdec",
-        "Medlovice",
-        "Stříbrnice",
-        "Boršice, Nová čtvrť",
-        "Boršice, Obecní úřad",
-        "Boršice, rozcestí 2.0",
-        "Zlechov, křižovatka",
-        "Zlechov, Olší",
-        "Staré Město, Zlechovská",
-        "Staré Město, rozcestí k železniční stanice 0.4",
-        "Staré Město, Finská čtvrť",
-        "Staré Město, sokolovna",
-        "Staré Město, Lidový dům",
-        "Staré Město, hřbitov",
-        "Uherské Hradiště, Tyršovo náměstí",
-        "Uherské Hradiště, autobusové nádraží"
-       ],
-       "rt": 42,
-       "lay": 2,
-       "only": [
-        "13:05"
-       ]
       }
      ],
-     "why": "1 bus on the real trips through Hostějov.",
+     "why": "1 bus on the three real trips through Hostějov. The real 13:05 leaves at 13:55, because the same bus first comes back empty from Uherské Hradiště.",
      "window": [
       "12:00",
       "20:00"
@@ -2609,6 +2661,7 @@
         "Mistřice",
         "Mistřice, dolní konec",
         "Mistřice, rozcestí 1.0",
+        "Kněžpole",
         "Uherské Hradiště, Jarošov, Blaně",
         "Uherské Hradiště, Jarošov, pivovar",
         "Uherské Hradiště, Jarošov, U Řeky",
@@ -2617,7 +2670,7 @@
         "Uherské Hradiště, Studentské náměstí",
         "Uherské Hradiště, autobusové nádraží"
        ],
-       "rt": 65,
+       "rt": 66,
        "lay": 2,
        "core_to": "Topolná"
       }
@@ -6466,8 +6519,8 @@
   ],
   [
    "366",
-   "Typed every 40 instead of the uneven real minutes. Of 18 real trips between 12:00 and 20:00, 6 have a departure at their minute or one off, 14 within 10 minutes; the furthest is 15 minutes off (14:25 from Uherské Hradiště, autobusové nádraží). Hostějov has one bus towards Uherské Hradiště instead of two (12:35 and 13:05).",
-   "the other 12 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 3 buses more (the card has 3 now)."
+   "Typed every 40 instead of the uneven real minutes. Of 18 real trips between 12:00 and 20:00, 6 have a departure at their minute or one off, 13 within 10 minutes; the furthest is 15 minutes off (13:05 from Osvětimany). By Hostějov the 13:05 from Osvětimany is typed at 13:55: at its own minute it would take one more bus.",
+   "the other 12 trips at the real minutes, every 480: about 2 more rows for 1 pair of ends and about 2 buses more (the card has 3 now)."
   ],
   [
    "371",

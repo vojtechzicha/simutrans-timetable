@@ -3705,7 +3705,7 @@
     "Štítná nad Vláří-Popov, Štítná",
     "Slavičín, Radnice"
    ],
-   "note": "Valašské Klobouky – Brumov – Štítná – Jestřabí – Slavičín, some buses round Popov, some only to Štítná, Popov or Brumov. The buses that run on to and from Zlín as 535 are on 535 + 505 (card of 535). Simplified: the other buses are one plain line every 90, and every bus runs round Popov the whole way.",
+   "note": "Valašské Klobouky – Brumov – Štítná – Jestřabí – Slavičín, some buses round Popov, some only to Štítná, Popov or Brumov. The buses that run on to and from Zlín as 535 are on 535 + 505 (card of 535). Simplified: the other buses are one plain line every 90, and every bus runs round Popov the whole way, from and to Slavičín, Lukšín. The bus has no spare minute: if it runs late, the line needs a second one.",
    "sim": [
     {
      "name": "505",
@@ -3713,7 +3713,7 @@
      "legs": [
       {
        "fr": "Valašské Klobouky, železniční stanice",
-       "to": "Slavičín, Radnice",
+       "to": "Slavičín, Lukšín",
        "lay": 2,
        "knot": "Valašské Klobouky, autobusová stanice",
        "knot_at": [
@@ -3746,19 +3746,23 @@
         "Slavičín, Hrádek",
         "Slavičín, Hrádek, u kříže",
         "Slavičín, U Hotelu",
-        "Slavičín, Radnice"
+        "Slavičín, Radnice",
+        "Slavičín, Lukšín"
        ],
-       "rt": 44
+       "rt": 46
       },
       {
-       "fr": "Slavičín, Radnice",
+       "fr": "Slavičín, Lukšín",
        "to": "Valašské Klobouky, železniční stanice",
-       "at": [
+       "lay": 2,
+       "knot": "Slavičín, Radnice",
+       "knot_at": [
         "12:55"
        ],
-       "lay": 2,
+       "knot_rt": 2,
        "core_to": "Štítná nad Vláří-Popov, Štítná",
        "stops": [
+        "Slavičín, Lukšín",
         "Slavičín, Radnice",
         "Slavičín, U Hotelu",
         "Slavičín, Hrádek, u kříže",
@@ -3784,10 +3788,10 @@
         "Valašské Klobouky, závod Igla",
         "Valašské Klobouky, železniční stanice"
        ],
-       "rt": 38
+       "rt": 40
       }
      ],
-     "why": "Every 90, 1 bus: Valašské Klobouky, železniční stanice 12:05, 13:35, 15:05, 16:35, 18:05, 19:35 (the bus station 5 minutes later) round Popov to Slavičín, 44 minutes; Slavičín 12:55, 14:25, 15:55, 17:25, 18:55 back round Popov to železniční stanice, 38 minutes. The real buses leave the bus station at 12:10, 14:10, 14:45, 16:25 and 17:05 and Slavičín, Radnice at 12:35, 13:00, 14:17 and 17:37; only the 14:10 comes from železniční stanice."
+     "why": "Every 90, 1 bus: Valašské Klobouky, železniční stanice 12:05, 13:35, 15:05, 16:35, 18:05, 19:35 (the bus station 5 minutes later) round Popov to Slavičín, Lukšín, 46 minutes; Slavičín, Lukšín 12:53, 14:23, 15:53, 17:23, 18:53 (Radnice 2 minutes later) back round Popov to železniční stanice, 40 minutes. The real buses leave the bus station at 12:10, 14:10, 14:45, 16:25 and 17:05 and Slavičín, Radnice at 12:35, 13:00, 14:17 and 17:37; only the 14:10 comes from železniční stanice."
     }
    ],
    "anchor": "15:00"
@@ -4867,7 +4871,7 @@
     "Vysoké Pole",
     "Valašské Klobouky, autobusová stanice"
    ],
-   "note": "Zlín – Lípa – Dolní Lhota – Loučka – Újezd – Vysoké Pole – Valašské Klobouky. The buses stay at Valašské Klobouky overnight: eight leave Zlín in the afternoon (12:00, 13:10, 14:10, 14:30, 15:10, 15:40, 16:40, 18:30), four go back (12:50, 14:15, 16:25, 17:05). Two each way go round by Drnovice (Zlín 14:30 and 18:30, Valašské Klobouky 11:45 and 14:15). Simplified: one plain line every 60 both ways.",
+   "note": "Zlín – Lípa – Dolní Lhota – Loučka – Újezd – Vysoké Pole – Valašské Klobouky. The buses stay at Valašské Klobouky overnight: eight leave Zlín in the afternoon (12:00, 13:10, 14:10, 14:30, 15:10, 15:40, 16:40, 18:30), four go back (12:50, 14:15, 16:25, 17:05). Two each way go round by Drnovice (Zlín 14:30 and 18:30, Valašské Klobouky 11:45 and 14:15). Simplified: one plain line every 60 both ways, and every bus goes round Drnovice.",
    "sim": [
     {
      "name": "510",
@@ -4904,6 +4908,9 @@
         "Újezd, pekárna",
         "Vysoké Pole",
         "Vysoké Pole, rozcestí Drnovice",
+        "Drnovice",
+        "Drnovice, škola",
+        "Vysoké Pole, rozcestí Drnovice",
         "Vysoké Pole, Podpolí",
         "Vlachova Lhota",
         "Valašské Klobouky, Mirošov",
@@ -4911,7 +4918,7 @@
         "Valašské Klobouky, Sychrov",
         "Valašské Klobouky, autobusová stanice"
        ],
-       "rt": 64
+       "rt": 70
       },
       {
        "fr": "Valašské Klobouky, autobusová stanice",
@@ -4927,6 +4934,9 @@
         "Valašské Klobouky, Mirošov",
         "Vlachova Lhota",
         "Vysoké Pole, Podpolí",
+        "Vysoké Pole, rozcestí Drnovice",
+        "Drnovice",
+        "Drnovice, škola",
         "Vysoké Pole, rozcestí Drnovice",
         "Vysoké Pole",
         "Újezd, pekárna",
@@ -4951,10 +4961,10 @@
         "Zlín, Dlouhá",
         "Zlín, autobusové nádraží"
        ],
-       "rt": 70
+       "rt": 76
       }
      ],
-     "why": "Every 60, 3 buses: Zlín :10 to Valašské Klobouky, 64 minutes; Valašské Klobouky :25 back, 70 minutes."
+     "why": "Every 60, 3 buses: Zlín :10 to Valašské Klobouky, 70 minutes; Valašské Klobouky :25 back, 76 minutes."
     }
    ],
    "anchor": "15:00"
@@ -5673,15 +5683,16 @@
      "every": 480,
      "legs": [
       {
-       "fr": "Slavičín, Radnice",
+       "fr": "Slavičín, Lukšín",
        "to": "Slavičín, Divnice",
        "at": [
-        "12:07",
-        "14:02",
-        "14:52"
+        "12:05",
+        "14:00",
+        "14:50"
        ],
        "lay": 2,
        "stops": [
+        "Slavičín, Lukšín",
         "Slavičín, Radnice",
         "Slavičín, U Hotelu",
         "Slavičín, Hrádek, u kříže",
@@ -5689,31 +5700,33 @@
         "Slavičín, Hrádek, Divnická",
         "Slavičín, Divnice"
        ],
-       "rt": 8,
+       "rt": 10,
        "only": [
-        "12:07",
-        "14:02",
-        "14:52"
+        "12:05",
+        "14:00",
+        "14:50"
        ]
       },
       {
        "fr": "Slavičín, Divnice",
-       "to": "Slavičín, Radnice",
+       "to": "Slavičín, Lukšín",
        "at": [
         "12:20",
         "14:20",
         "15:20"
        ],
        "lay": 2,
+       "core_to": "Slavičín, Radnice",
        "stops": [
         "Slavičín, Divnice",
         "Slavičín, Hrádek, Divnická",
         "Slavičín, Hrádek",
         "Slavičín, Hrádek, u kříže",
         "Slavičín, U Hotelu",
-        "Slavičín, Radnice"
+        "Slavičín, Radnice",
+        "Slavičín, Lukšín"
        ],
-       "rt": 8,
+       "rt": 10,
        "only": [
         "12:20",
         "14:20",
@@ -5721,7 +5734,7 @@
        ]
       }
      ],
-     "why": "Slavičín, Radnice 12:07, 14:02, 14:52 (Lukšín 2 minutes earlier) to Divnice, Divnice 12:20, 14:20, 15:20 back. 8 minutes each way, 1 bus.",
+     "why": "Slavičín, Lukšín 12:05, 14:00, 14:50 (Radnice 2 minutes later) to Divnice, Divnice 12:20, 14:20, 15:20 back to Lukšín. 10 minutes each way, 1 bus. The real 14:20 and 15:20 end at Radnice.",
      "window": [
       "12:00",
       "20:00"
@@ -5783,12 +5796,13 @@
         "Lipová",
         "Lipová, Losky",
         "Slavičín, U kostela",
+        "Slavičín, Lukšín",
         "Slavičín, Radnice"
        ],
-       "rt": 24
+       "rt": 26
       }
      ],
-     "why": "Every 90, 1 bus: Slavičín, Radnice 12:00, 13:30, 15:00, 16:30, 18:00, 19:30 to Újezd, 22 minutes; Újezd 12:50, 14:20, 15:50, 17:20, 18:50 back, 24 minutes."
+     "why": "Every 90, 1 bus: Slavičín, Radnice 12:00, 13:30, 15:00, 16:30, 18:00, 19:30 to Újezd, 22 minutes; Újezd 12:50, 14:20, 15:50, 17:20, 18:50 back by Slavičín, Lukšín to Radnice, 26 minutes."
     }
    ],
    "anchor": "15:00"

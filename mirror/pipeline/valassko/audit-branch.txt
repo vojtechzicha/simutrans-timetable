@@ -1,4 +1,4 @@
-======== valassko 25 legs read at a midpoint
+======== valassko 28 legs read at a midpoint
 [ok] 601 Červenka: Trávníky, točna -> Červenka (knot Vsetín, TES)
       afternoon trips {'term': 2, 'path': 1}; window slots [('15:12', 'term', 'Vsetín, Trávníky, točna'), ('16:12', 'path', 'Vsetín, TES')]
 [ok] 601 Červenka: Červenka -> Trávníky, točna (core_to Vsetín, TES)
@@ -34,9 +34,10 @@
       afternoon trips {'path': 4, 'term': 3}; window slots [('14:52', 'term', 'Kateřinice, pod Vrtaným'), ('15:22', 'path', 'Kateřinice, lom'), ('15:52', 'path', 'Kateřinice, lom'), ('16:22', 'empty', '')]
 [ok] 630: autobusová stanice -> autobusová stanice (core_to Choryně, rozcestí Lhota)
       afternoon trips {'term': 5, 'path': 1}; window slots [('14:35', 'term', 'Kelč, autobusová stanice'), ('15:35', 'term', 'Kelč, autobusová stanice')]
-[SLOT-BRANCH] 631: autobusová stanice -> autobusová stanice (core_to Branky, náves)
-      afternoon trips {'term': 3, 'path': 1, 'branch': 2}; window slots [('15:05', 'empty', ''), ('16:05', 'branch', 'Loučka, Lázy, obecní úřad')]
-      ends off the path: {'branch: Loučka, Lázy, obecní úřad': 2}
+[ok] 631: autobusová stanice -> autobusová stanice (core_to Branky, náves)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:05', 'empty', '')]
+[ok] 631 Podolí: autobusová stanice -> autobusová stanice (core_to Podolí, obecní úřad)
+      afternoon trips {'path': 2}; window slots [('16:05', 'path', 'Loučka, Lázy, obecní úřad')]
 [ok] 101 rychlík: dopravní terminál -> Jednota (core_to Horní Lideč, u železniční stanice)
       afternoon trips {'term': 1, 'path': 2}; window slots [('14:50', 'empty', '')]
 [ok] 101 Střelná: dopravní terminál -> Jednota (core_to Horní Lideč, u železniční stanice)
@@ -48,6 +49,10 @@
       ends off the path: {'branch: Nový Hrozenkov, točna': 1}
 [ok] 640 + 648: dopravní terminál -> točna (core_to Halenkov, střed)
       afternoon trips {}; window slots [('16:05', 'empty', '')]
+[ok] 646: střed -> Kychová, ozdravovna (core_to Huslenky, Bařiny, škola)
+      afternoon trips {}; window slots [('15:38', 'empty', ''), ('16:38', 'empty', '')]
+[ok] 646: Kychová, ozdravovna -> střed (core_to Huslenky, železniční stanice)
+      afternoon trips {'path': 4}; window slots [('15:13', 'empty', ''), ('16:13', 'path', 'Huslenky, železniční stanice')]
 [ok] 102: Pulčín -> autobusová stanice (core_to Horní Lideč, u železniční stanice)
       afternoon trips {'path': 3}; window slots [('15:35', 'path', 'Horní Lideč, u železniční stanice')]
 [ok] 502: Kozinec -> autobusová stanice (core_to Horní Lideč, železniční stanice)

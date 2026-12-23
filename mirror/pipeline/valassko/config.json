@@ -3763,20 +3763,23 @@
     "Loučka, Lázy, obecní úřad",
     "Kelč, autobusová stanice"
    ],
-   "note": "Valašské Meziříčí – Poličná – Branky – Police – Kunovice – Kelč, and Kunovice, railway station – Loučka – Podolí – Lázy. Between 12:00 and 20:00 8 buses leave Valašské Meziříčí at no fixed minute, 4 for Kelč, 1 for Všechovice, 2 for Lázy and 1 for Branky; 6 come back. Simplified: every hour the whole way to Kelč, half an hour from the 630, and Lázy from the railway station at Kunovice, as most of the real Lázy buses. The buses from Lázy to Kelč (14:00) and between Kelč and the railway station at Kunovice (16:40, 17:09, 18:09) are left out: everyone changes at Loučka, rozcestí. The 12:05 and 14:40 go by Všechovice, which has buses of 537, 538 and 943 (Přerovsko) and 945 and 946 (Kroměřížsko).",
+   "note": "Valašské Meziříčí – Poličná – Branky – Police – Kunovice – Kelč, and Kunovice, railway station – Loučka – Podolí – Lázy. Between 12:00 and 20:00 8 buses leave Valašské Meziříčí at no fixed minute, 4 for Kelč, 1 for Všechovice, 2 for Lázy and 1 for Branky; 6 come back. Simplified: every hour the whole way to Kelč, half an hour from the 630. Every second bus to Kelč goes round by Podolí and Lázy, as the real 18:40, 9 minutes longer; it stands for the three buses from Valašské Meziříčí to Lázy (14:35, 16:05, 18:40) and the 14:00 from Lázy to Kelč. Lázy also has buses from the railway station at Kunovice, as most of the real ones. The buses between Kelč and the railway station at Kunovice (16:40, 17:09, 18:09) are left out: everyone changes at Loučka, rozcestí. The 12:05 and 14:40 go by Všechovice, which has buses of 537, 538 and 943 (Přerovsko) and 945 and 946 (Kroměřížsko).",
    "sim": [
     {
      "name": "631",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Valašské Meziříčí, autobusová stanice",
        "to": "Kelč, autobusová stanice",
        "at": [
-        "16:05"
+        "13:05"
        ],
        "lay": 2,
        "core_to": "Branky, náves",
+       "notvia": [
+        "Podolí, obecní úřad"
+       ],
        "stops": [
         "Valašské Meziříčí, autobusová stanice",
         "Valašské Meziříčí, železniční stanice",
@@ -3809,6 +3812,9 @@
         "14:00"
        ],
        "lay": 2,
+       "notvia": [
+        "Podolí, obecní úřad"
+       ],
        "stops": [
         "Kelč, autobusová stanice",
         "Kelč, rozcestí",
@@ -3835,7 +3841,89 @@
        "rt": 48
       }
      ],
-     "why": "Every 60, 2 buses: Valašské Meziříčí :05 to Kelč, 44 minutes; Kelč :00 back, 48 minutes."
+     "why": "Every 120, 1 bus: Valašské Meziříčí 13:05, 15:05, 17:05, 19:05 to Kelč, 44 minutes; Kelč 12:00, 14:00, 16:00, 18:00 back, 48 minutes."
+    },
+    {
+     "name": "631 Podolí",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Valašské Meziříčí, autobusová stanice",
+       "to": "Kelč, autobusová stanice",
+       "at": [
+        "16:05"
+       ],
+       "lay": 2,
+       "core_to": "Podolí, obecní úřad",
+       "via": [
+        "Podolí, obecní úřad"
+       ],
+       "stops": [
+        "Valašské Meziříčí, autobusová stanice",
+        "Valašské Meziříčí, železniční stanice",
+        "Valašské Meziříčí, za drahou",
+        "Poličná, škola",
+        "Poličná, střed",
+        "Poličná, točna",
+        "Branky, statek",
+        "Branky, náves",
+        "Police, rozcestí",
+        "Loučka, rozcestí",
+        "Loučka, čekárna",
+        "Podolí, obecní úřad",
+        "Loučka, Lázy, obecní úřad",
+        "Podolí, obecní úřad",
+        "Loučka, čekárna",
+        "Loučka, rozcestí",
+        "Kunovice, hřiště",
+        "Kunovice, obecní úřad",
+        "Kunovice, Na Páně",
+        "Kelč, Babice, náves",
+        "Kelč, Lhota, náves",
+        "Kelč, pálenice",
+        "Kelč, Na Dolině",
+        "Kelč, rozcestí",
+        "Kelč, autobusová stanice"
+       ],
+       "rt": 53
+      },
+      {
+       "fr": "Kelč, autobusová stanice",
+       "to": "Valašské Meziříčí, autobusová stanice",
+       "at": [
+        "15:00"
+       ],
+       "lay": 2,
+       "notvia": [
+        "Podolí, obecní úřad"
+       ],
+       "stops": [
+        "Kelč, autobusová stanice",
+        "Kelč, rozcestí",
+        "Kelč, Na Dolině",
+        "Kelč, pálenice",
+        "Kelč, Lhota, náves",
+        "Kelč, Babice, náves",
+        "Kunovice, Na Páně",
+        "Kunovice, obecní úřad",
+        "Kunovice, hřiště",
+        "Loučka, rozcestí",
+        "Police, rozcestí",
+        "Police, točna",
+        "Police, rozcestí",
+        "Branky, náves",
+        "Branky, statek",
+        "Poličná, točna",
+        "Poličná, střed",
+        "Poličná, škola",
+        "Valašské Meziříčí, za drahou",
+        "Valašské Meziříčí, železniční stanice",
+        "Valašské Meziříčí, autobusová stanice"
+       ],
+       "rt": 48
+      }
+     ],
+     "why": "Every 120, 1 bus: Valašské Meziříčí 12:05, 14:05, 16:05, 18:05 by Podolí and Lázy (12:34, 14:34, 16:34, 18:34) to Kelč, 53 minutes; Kelč 13:00, 15:00, 17:00, 19:00 straight back, 48 minutes."
     },
     {
      "name": "631 Lázy",
@@ -5400,12 +5488,65 @@
     "Seninka, Hořansko",
     "Vsetín, Jasenice, XV"
    ],
-   "note": "Vsetín – Ústí – Leskovec – Seninka. Between 12:00 and 20:00 5 buses out (12:40, 13:30, 14:45, 16:35, 18:35) and 6 back (12:00, 13:00, 14:00, 15:15, 17:00, 19:00). Simplified: every hour. The 13:30 and 14:45 go round by Valašská Polanka, škola, which is on 101 and 110. The 641 trips to the factories at Vsetín, Jasenice (Vsetín 13:24, 13:30, 13:31, 17:30, back 14:08 twice, 14:13, 18:08) are buses of 640, 101, 140 and 100 running on: they are on the cards of 640, 101 and 140, the 17:30 (really the 100 from Valašské Klobouky) on 101. Jasenice, I has no other bus.",
+   "note": "Vsetín – Ústí – Leskovec – Seninka. Between 12:00 and 20:00 5 buses out (12:40, 13:30, 14:45, 16:35, 18:35) and 6 back (12:00, 13:00, 14:00, 15:15, 17:00, 19:00). Simplified: every hour. The 13:30 and 14:45 go round by Valašská Polanka, škola; here every second bus from Vsetín does. The 641 trips to the factories at Vsetín, Jasenice (Vsetín 13:24, 13:30, 13:31, 17:30, back 14:08 twice, 14:13, 18:08) are buses of 640, 101, 140 and 100 running on: they are on the cards of 640, 101 and 140, the 17:30 (really the 100 from Valašské Klobouky) on 101. Jasenice, I has no other bus.",
    "sim": [
     {
      "name": "641",
-     "every": 60,
+     "every": 120,
      "legs": [
+      {
+       "fr": "Vsetín, dopravní terminál",
+       "to": "Seninka, Hořansko",
+       "at": [
+        "13:30"
+       ],
+       "lay": 2,
+       "via": [
+        "Valašská Polanka, škola"
+       ],
+       "stops": [
+        "Vsetín, dopravní terminál",
+        "Vsetín, Ohrada",
+        "Ústí, požární zbrojnice",
+        "Ústí, točna",
+        "Leskovec, Na čtvrti",
+        "Leskovec, obecní úřad",
+        "Seninka, rozcestí",
+        "Valašská Polanka, Veřečné",
+        "Valašská Polanka, obecní úřad",
+        "Valašská Polanka, škola",
+        "Valašská Polanka, obecní úřad",
+        "Valašská Polanka, Veřečné",
+        "Seninka, rozcestí",
+        "Seninka, u stodoly",
+        "Seninka, restaurace",
+        "Seninka, pošta",
+        "Seninka, Hořansko"
+       ],
+       "rt": 27
+      },
+      {
+       "fr": "Seninka, Hořansko",
+       "to": "Vsetín, dopravní terminál",
+       "at": [
+        "14:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Seninka, Hořansko",
+        "Seninka, pošta",
+        "Seninka, restaurace",
+        "Seninka, u stodoly",
+        "Seninka, rozcestí",
+        "Leskovec, obecní úřad",
+        "Leskovec, Na čtvrti",
+        "Ústí, točna",
+        "Ústí, požární zbrojnice",
+        "Vsetín, Ohrada",
+        "Vsetín, dopravní terminál"
+       ],
+       "rt": 20
+      },
       {
        "fr": "Vsetín, dopravní terminál",
        "to": "Seninka, Hořansko",
@@ -5413,6 +5554,9 @@
         "16:35"
        ],
        "lay": 2,
+       "notvia": [
+        "Valašská Polanka, škola"
+       ],
        "stops": [
         "Vsetín, dopravní terminál",
         "Vsetín, Ohrada",
@@ -5451,7 +5595,7 @@
        "rt": 20
       }
      ],
-     "why": "Every 60, 1 bus: Vsetín :35 to Seninka, 19 minutes; Seninka :00 back, 20 minutes."
+     "why": "Every 120, 1 bus, which goes there and back twice in that time: Vsetín 13:30, 15:30, 17:30, 19:30 by Valašská Polanka, škola to Seninka, 27 minutes; Seninka 12:00, 14:00, 16:00, 18:00 back, 20 minutes; Vsetín 12:35, 14:35, 16:35, 18:35 straight to Seninka, 19 minutes; Seninka 13:00, 15:00, 17:00, 19:00 back, 20 minutes."
     }
    ],
    "anchor": "15:30"
@@ -5867,24 +6011,30 @@
   },
   "646": {
    "core": [
+    "Halenkov, střed",
     "Huslenky, železniční stanice",
     "Huslenky, Bařiny, škola",
     "Huslenky, Kychová, ozdravovna"
    ],
-   "note": "Huslenky, railway station – Kychová, 6 buses each way between 12:00 and 20:00. Simplified: every hour. The 646 buses Halenkov – Dinotice are on the card of 647: at Halenkov they run on as 647 to Lušová. Two real buses go from Dinotice straight on to Kychová (12:29, 13:39) and one from Kychová to Halenkov (12:58); here everyone changes at Halenkov and Huslenky.",
+   "note": "Halenkov – Huslenky, railway station – Kychová, 6 buses each way between 12:00 and 20:00, three of them from or to Halenkov, the others from and to the railway station at Huslenky. Simplified: every hour, the whole way. The 646 buses Halenkov – Dinotice are on the card of 647: at Halenkov they run on as 647 to Lušová. Two real buses go from Dinotice straight on to Kychová (12:29, 13:39); here everyone changes at Halenkov, where the bus from Dinotice comes in 18 minutes before this one leaves.",
    "sim": [
     {
      "name": "646",
      "every": 60,
      "legs": [
       {
-       "fr": "Huslenky, železniční stanice",
+       "fr": "Halenkov, střed",
        "to": "Huslenky, Kychová, ozdravovna",
        "at": [
-        "16:45"
+        "12:38"
        ],
        "lay": 2,
+       "core_to": "Huslenky, Bařiny, škola",
        "stops": [
+        "Halenkov, střed",
+        "Huslenky, Pod černým",
+        "Huslenky, Bařiny, škola",
+        "Huslenky, obecní úřad",
         "Huslenky, železniční stanice",
         "Huslenky, obecní úřad",
         "Huslenky, Bařiny, škola",
@@ -5896,15 +6046,16 @@
         "Huslenky, Kychová, zámeček",
         "Huslenky, Kychová, ozdravovna"
        ],
-       "rt": 11
+       "rt": 18
       },
       {
        "fr": "Huslenky, Kychová, ozdravovna",
-       "to": "Huslenky, železniční stanice",
+       "to": "Halenkov, střed",
        "at": [
         "14:13"
        ],
        "lay": 2,
+       "core_to": "Huslenky, železniční stanice",
        "stops": [
         "Huslenky, Kychová, ozdravovna",
         "Huslenky, Kychová, zámeček",
@@ -5914,12 +6065,16 @@
         "Huslenky, Kychová, rozcestí",
         "Huslenky, Bařiny, škola",
         "Huslenky, obecní úřad",
-        "Huslenky, železniční stanice"
+        "Huslenky, železniční stanice",
+        "Huslenky, obecní úřad",
+        "Huslenky, Bařiny, škola",
+        "Huslenky, Pod černým",
+        "Halenkov, střed"
        ],
-       "rt": 12
+       "rt": 19
       }
      ],
-     "why": "Every 60, 1 bus: Huslenky, railway station :45 to Kychová, 11 minutes; Kychová :13 back, 12 minutes."
+     "why": "Every 60, 1 bus: Halenkov :38 by Huslenky, railway station (:45) to Kychová, 18 minutes; Kychová :13 back by the railway station (:25), 19 minutes."
     }
    ],
    "anchor": "15:30"
@@ -6033,17 +6188,17 @@
     "Velké Karlovice, rozcestí Soláň",
     "Velké Karlovice, Miloňov, hotel"
    ],
-   "note": "Nový Hrozenkov – Vranča, every hour. The buses that run on as 640 to Vsetín are on the card of 640 (640 + 648), the buses to Velké Karlovice, Miloňov on the card of 661 (661 + 648). Left out: Vranča 13:33 and 14:45 to Velké Karlovice (Miloňov or rozcestí Soláň) and the 14:04 back from Miloňov; their road is on 640.",
+   "note": "Nový Hrozenkov – Vranča, about every hour, and two buses from Vranča by Karolinka to Velké Karlovice (13:33 to Miloňov, 14:45 to rozcestí Soláň) and one back (14:04 from Miloňov). Here one bus runs both in turn, every 2 hours, as the real one does at 13:22. The buses that run on as 640 to Vsetín, every 2 hours too, are on the card of 640 (640 + 648): together Vranča has a bus to and from Nový Hrozenkov about every hour. The buses to Miloňov are on the card of 661 (661 + 648).",
    "sim": [
     {
      "name": "648",
-     "every": 60,
+     "every": 120,
      "legs": [
       {
        "fr": "Nový Hrozenkov, točna",
        "to": "Nový Hrozenkov, Vranča, konečná",
        "at": [
-        "16:08"
+        "13:22"
        ],
        "lay": 2,
        "stops": [
@@ -6060,9 +6215,59 @@
       },
       {
        "fr": "Nový Hrozenkov, Vranča, konečná",
+       "to": "Velké Karlovice, rozcestí Soláň",
+       "at": [
+        "13:35"
+       ],
+       "lay": 2,
+       "stops": [
+        "Nový Hrozenkov, Vranča, konečná",
+        "Nový Hrozenkov, Vranča, Hluchá",
+        "Nový Hrozenkov, Vranča, Ráztoka",
+        "Nový Hrozenkov, Vranča, rozcestí Vranečka",
+        "Nový Hrozenkov, Vranča, kolonie",
+        "Nový Hrozenkov, Vranča, rozcestí",
+        "Nový Hrozenkov, střed",
+        "Nový Hrozenkov, DPS",
+        "Nový Hrozenkov, rozcestí",
+        "Karolinka, rozcestí Kobylská",
+        "Karolinka, požární dům",
+        "Karolinka, Horebečví",
+        "Karolinka, Bzové, rozcestí",
+        "Velké Karlovice, rozcestí Soláň"
+       ],
+       "rt": 22
+      },
+      {
+       "fr": "Velké Karlovice, rozcestí Soláň",
+       "to": "Nový Hrozenkov, Vranča, konečná",
+       "at": [
+        "14:13"
+       ],
+       "lay": 2,
+       "stops": [
+        "Velké Karlovice, rozcestí Soláň",
+        "Karolinka, Bzové, rozcestí",
+        "Karolinka, Horebečví",
+        "Karolinka, požární dům",
+        "Karolinka, rozcestí Kobylská",
+        "Nový Hrozenkov, rozcestí",
+        "Nový Hrozenkov, DPS",
+        "Nový Hrozenkov, střed",
+        "Nový Hrozenkov, Vranča, rozcestí",
+        "Nový Hrozenkov, Vranča, kolonie",
+        "Nový Hrozenkov, Vranča, rozcestí Vranečka",
+        "Nový Hrozenkov, Vranča, Ráztoka",
+        "Nový Hrozenkov, Vranča, Hluchá",
+        "Nový Hrozenkov, Vranča, konečná"
+       ],
+       "rt": 18
+      },
+      {
+       "fr": "Nový Hrozenkov, Vranča, konečná",
        "to": "Nový Hrozenkov, točna",
        "at": [
-        "16:30"
+        "14:33"
        ],
        "lay": 2,
        "stops": [
@@ -6078,9 +6283,10 @@
        "rt": 14
       }
      ],
-     "why": "Every 60, 1 bus: Nový Hrozenkov :08 to Vranča, 11 minutes; Vranča :30 back, 14 minutes."
+     "why": "Every 120, 1 bus: Nový Hrozenkov 13:22, 15:22, 17:22, 19:22 to Vranča, 11 minutes; Vranča 13:35, 15:35, 17:35, 19:35 by Karolinka to rozcestí Soláň, 22 minutes; rozcestí Soláň 12:13, 14:13, 16:13, 18:13 back to Vranča, 18 minutes; Vranča 12:33, 14:33, 16:33, 18:33 to Nový Hrozenkov, 14 minutes."
     }
-   ]
+   ],
+   "anchor": "15:00"
   },
   "649": {
    "core": [
@@ -6603,7 +6809,7 @@
   ],
   [
    "631",
-   "Every 60 and every 80, 3 buses. 9 of 18 real trips between 12:00 and 20:00 are within 10 minutes of a slot, 1 on the minute; furthest off: Valašské Meziříčí 14:40 (25 minutes), Kunovice, železniční stanice 17:07 (30 minutes), Kelč 18:25 (25 minutes).",
+   "Every 120 and every 80, 3 buses. 10 of 21 real trips between 12:00 and 20:00 are within 10 minutes of a slot, 2 on the minute; furthest off: Loučka, Lázy, obecní úřad 14:00 (31 minutes), Valašské Meziříčí 14:35 (30 minutes), Valašské Meziříčí 18:40 (35 minutes).",
    "the real departures trip by trip, every 480: at least 6 buses and 12 rows."
   ],
   [
@@ -6633,7 +6839,7 @@
   ],
   [
    "646",
-   "Every 60, 1 bus. 9 of 13 real trips between 12:00 and 20:00 are within 10 minutes of a slot, 6 on the minute; furthest off: Halenkov, střed 12:20 (40 minutes), Halenkov, střed 13:30 (30 minutes), Huslenky, Kychová, ozdravovna 16:57 (16 minutes).",
+   "Every 60, 1 bus. 7 of 14 real trips between 12:00 and 20:00 are within 10 minutes of a slot, 4 on the minute; furthest off: Halenkov, střed 12:20 (40 minutes), Halenkov, střed 13:30 (30 minutes), Huslenky, Kychová, ozdravovna 16:57 (16 minutes).",
    "the real departures trip by trip, every 480: at least 2 buses and 6 rows."
   ],
   [
@@ -6643,7 +6849,7 @@
   ],
   [
    "648",
-   "Every 60, 1 bus. 11 of 15 real trips between 12:00 and 20:00 are within 10 minutes of a slot, 10 on the minute; furthest off: Nový Hrozenkov, točna 13:22 (14 minutes), Velké Karlovice, rozcestí Soláň 15:20 (59 minutes), Velké Karlovice, Miloňov, hotel 15:30 (59 minutes).",
+   "Every 120, 1 bus. 5 of 16 real trips between 12:00 and 20:00 are within 10 minutes of a slot, 2 on the minute; furthest off: Nový Hrozenkov, Vranča, konečná 14:45 (50 minutes), Velké Karlovice, rozcestí Soláň 15:20 (59 minutes), Velké Karlovice, Miloňov, hotel 15:30 (59 minutes).",
    "the real departures trip by trip, every 480: at least 3 buses and 7 rows."
   ],
   [
