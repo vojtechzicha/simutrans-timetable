@@ -6205,10 +6205,10 @@
    "region": "Královéhradecký kraj",
    "kind": "kraj",
    "planId": "hradec",
-   "summary": "The trolleybuses and buses of Hradec Králové: 24 lines on regular intervals at their real frequency, 74 vehicles, 41 of them seen on their line.",
+   "summary": "The trolleybuses and buses of Hradec Králové: 24 lines on regular intervals at their real frequency, 74 vehicles, 68 of them seen on their line.",
    "pipeline": "pipeline/kraj",
    "build": "SIMU_REPO=<clean clone> python3 registers/HKK/build_all.py (from pipeline/; all five pages: buses with roster_types.py, merge.py and roster.py 2026-12-22, then the pages side by side; --draft builds into $HKK_DRAFTS). One page: registers/HKK/pages.py <page>",
-   "vehicleDay": "live map of Hradec Králové 22 Dec 2026, 20:46–23:00 (registers/HKK/live); type of each fleet number from the pakset",
+   "vehicleDay": "live map of Hradec Králové 22 Dec 2026, 20:46 – 23 Dec, 23:29 (registers/HKK/live); type of each fleet number from the pakset",
    "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and two confirmations, then the kraj-wide checks and two last readers. The next step: the afternoon log of 23 Dec (13:00–18:00) for the vehicles of every line and for 10 + 11 (hradec/scripts/07_turns.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -6216,6 +6216,11 @@
      "at": "2026-12-22T22:13:00.000Z",
      "version": 1,
      "note": "first publish"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 2,
+     "note": "vehicles of the live map of 23 Dec: 68 of 74 recorded on their line (41 before)"
     }
    ]
   },
@@ -7249,7 +7254,7 @@
    "summary": "The town buses of Havířov: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 -I registers/MSK/live.py <date> <poll days of this timetable>; python3 -I registers/MSK/roster.py <date>; python3 kraj/havirov_spec.py; python3 kraj/build.py havirov; python3 kraj/hko_check.py (from pipeline/)",
-   "vehicleDay": "ODIS live map 22 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
+   "vehicleDay": "ODIS live map 22 and 23 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/MSK/roster.py). Refresh: a new ODIS or DPO poll on a workday, 13:00–19:30. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7267,6 +7272,11 @@
      "at": "2026-12-22T19:25:00.000Z",
      "version": 3,
      "note": "lines show as not recorded instead of not built"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 4,
+     "note": "live map of 23 Dec read too, no other buses"
     }
    ]
   },
@@ -7286,7 +7296,7 @@
    "summary": "The regional and town buses and trains of Karvinsko, Orlovsko and Havířovsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 -I registers/MSK/live.py <date> <poll days of this timetable>; python3 -I registers/MSK/roster.py <date>; python3 kraj/karvinsko_spec.py; python3 kraj/build.py karvinsko; python3 kraj/hko_check.py (from pipeline/)",
-   "vehicleDay": "ODIS live map 22 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
+   "vehicleDay": "ODIS live map 22 and 23 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/MSK/roster.py). Refresh: a new ODIS or DPO poll on a workday, 13:00–19:30. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7309,6 +7319,11 @@
      "at": "2026-12-22T19:37:00.000Z",
      "version": 4,
      "note": "coach 191: its operator"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 5,
+     "note": "buses of the live map of 23 Dec on 11 lines"
     }
    ]
   },
@@ -7326,7 +7341,7 @@
    "summary": "The town buses of Frýdek-Místek: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 -I registers/MSK/live.py <date> <poll days of this timetable>; python3 -I registers/MSK/roster.py <date>; python3 -X utf8 kraj/tfj_build.py; python3 -X utf8 kraj/tfj_check.py (from pipeline/)",
-   "vehicleDay": "ODIS live map 22 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
+   "vehicleDay": "ODIS live map 22 and 23 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/MSK/roster.py). Refresh: a new ODIS or DPO poll on a workday, 13:00–19:30. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7339,6 +7354,11 @@
      "at": "2026-12-22T18:44:00.000Z",
      "version": 2,
      "note": "stop names, stops with fewer buses"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 3,
+     "note": "live map of 23 Dec read too, no other buses"
     }
    ]
   },
@@ -7356,7 +7376,7 @@
    "summary": "The town buses of Třinec: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 -I registers/MSK/live.py <date> <poll days of this timetable>; python3 -I registers/MSK/roster.py <date>; python3 -X utf8 kraj/tfj_build.py; python3 -X utf8 kraj/tfj_check.py (from pipeline/)",
-   "vehicleDay": "ODIS live map 22 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
+   "vehicleDay": "ODIS live map 22 and 23 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/MSK/roster.py). Refresh: a new ODIS or DPO poll on a workday, 13:00–19:30. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7369,6 +7389,11 @@
      "at": "2026-12-22T18:44:00.000Z",
      "version": 2,
      "note": "712 moved: shorter waits towards Oldřichovice"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 3,
+     "note": "live map of 23 Dec read too, no other buses"
     }
    ]
   },
@@ -7387,7 +7412,7 @@
    "summary": "The regional buses and trains of Frýdecko, Frýdlantsko, Třinecko, Jablunkovsko and Těšínsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 -I registers/MSK/live.py <date> <poll days of this timetable>; python3 -I registers/MSK/roster.py <date>; python3 -X utf8 kraj/tfj_build.py; python3 -X utf8 kraj/tfj_check.py (from pipeline/)",
-   "vehicleDay": "ODIS live map 22 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
+   "vehicleDay": "ODIS live map 22 and 23 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/MSK/roster.py). Refresh: a new ODIS or DPO poll on a workday, 13:00–19:30. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7410,6 +7435,11 @@
      "at": "2026-12-22T19:37:00.000Z",
      "version": 4,
      "note": "732 + 783 half an hour later, so it no longer rides with 784"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 5,
+     "note": "buses of the live map of 23 Dec on 3 lines"
     }
    ]
   },
@@ -7428,7 +7458,7 @@
    "summary": "The town trolleybuses and buses of Opava: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 -I registers/MSK/live.py <date> <poll days of this timetable>; python3 -I registers/MSK/roster.py <date>; python3 -X utf8 opavsko/scripts/run.py --vehicles (from pipeline/)",
-   "vehicleDay": "ODIS live map 22 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
+   "vehicleDay": "ODIS live map 22 and 23 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/MSK/roster.py). Refresh: a new ODIS or DPO poll on a workday, 13:00–19:30. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7441,6 +7471,11 @@
      "at": "2026-12-22T18:44:00.000Z",
      "version": 2,
      "note": "run-ons on 201, 203, 204; 204 only with battery trolleybuses"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 3,
+     "note": "live map of 23 Dec read too, no other buses"
     }
    ]
   },
@@ -7459,7 +7494,7 @@
    "summary": "The regional buses and trains of Opavsko, Vítkovsko and Hlučínsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 -I registers/MSK/live.py <date> <poll days of this timetable>; python3 -I registers/MSK/roster.py <date>; python3 -X utf8 opavsko/scripts/run.py --vehicles (from pipeline/)",
-   "vehicleDay": "ODIS live map 22 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
+   "vehicleDay": "ODIS live map 22 and 23 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/MSK/roster.py). Refresh: a new ODIS or DPO poll on a workday, 13:00–19:30. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7477,6 +7512,11 @@
      "at": "2026-12-22T19:25:00.000Z",
      "version": 3,
      "note": "253 Vrbka every 80, 240 with a real turn at Vítkov, ČD Bus vehicles on the replacement buses, a note on S11"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 4,
+     "note": "237 Dvorce: the bus seen on it on 23 Dec"
     }
    ]
   },
@@ -7495,7 +7535,7 @@
    "summary": "The regional and town buses and trains of Novojičínsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 -I registers/MSK/live.py <date> <poll days of this timetable>; python3 -I registers/MSK/roster.py <date>; python3 -X utf8 novojicinsko/authoring/page_spec.py; python3 kraj/build.py novojicinsko; python3 -X utf8 novojicinsko/scripts/07_page_check.py (from pipeline/)",
-   "vehicleDay": "ODIS live map 22 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
+   "vehicleDay": "ODIS live map 22 and 23 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/MSK/roster.py). Refresh: a new ODIS or DPO poll on a workday, 13:00–19:30. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7518,6 +7558,11 @@
      "at": "2026-12-22T19:37:00.000Z",
      "version": 4,
      "note": "621 + 927 leaves Nový Jičín for Ostrava at its real 14:42"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 5,
+     "note": "live map of 23 Dec read too, no other buses"
     }
    ]
   },
@@ -7536,7 +7581,7 @@
    "summary": "The regional and town buses and trains of Bruntálsko, Krnovsko and Rýmařovsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 -I registers/MSK/live.py <date> <poll days of this timetable>; python3 -I registers/MSK/roster.py <date>; python3 -X utf8 bruntalsko/scripts/make_spec.py; python3 kraj/build.py bruntalsko; python3 -X utf8 bruntalsko/scripts/check_page.py (from pipeline/)",
-   "vehicleDay": "ODIS live map 22 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
+   "vehicleDay": "ODIS live map 22 and 23 Dec 2026 and 20 Oct 2026 (registers/MSK/2026-12-22)",
    "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/MSK/roster.py). Refresh: a new ODIS or DPO poll on a workday, 13:00–19:30. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7554,6 +7599,11 @@
      "at": "2026-12-22T19:25:00.000Z",
      "version": 3,
      "note": "S15: the track at Krnov"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 4,
+     "note": "live map of 23 Dec read too, no other buses"
     }
    ]
   },
@@ -7572,7 +7622,7 @@
    "summary": "The trolleybuses and buses of Zlín and Otrokovice: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 registers/ZLK/pages.py <date> zlin (from pipeline/; without a page name: all five and the kraj-wide check). After a new live poll first: python3 -I registers/ZLK/live.py <date> <poll days of this timetable>; python3 -I registers/ZLK/fleet_build.py <date>. Not new_spec.py and build.py alone: pages.py adds the change lists of Ex2 and R18, the weekend and seasonal lines under Left out and the titles.",
-   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, DSZO duties 13–22 Dec 2026 (registers/ZLK/2026-12-22)",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, DSZO duties 13–22 Dec 2026, IDZK live map 22 and 23 Dec 2026 (registers/ZLK/2026-12-22)",
    "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 15 Dec 2026",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/ZLK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7595,6 +7645,11 @@
      "at": "2026-12-23T00:02:00.000Z",
      "version": 4,
      "note": "Ordinary bus stops named among the station objects"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 5,
+     "note": "vehicles of the live map of 23 Dec"
     }
    ]
   },
@@ -7613,7 +7668,7 @@
    "summary": "The regional buses, coaches and trains of Zlínsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 registers/ZLK/pages.py <date> zlinsko (from pipeline/; without a page name: all five and the kraj-wide check). After a new live poll first: python3 -I registers/ZLK/live.py <date> <poll days of this timetable>; python3 -I registers/ZLK/fleet_build.py <date>. Not new_spec.py and build.py alone: pages.py adds the change lists of Ex2 and R18, the weekend and seasonal lines under Left out and the titles.",
-   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 Dec 2026 (registers/ZLK/2026-12-22)",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 and 23 Dec 2026 (registers/ZLK/2026-12-22)",
    "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/ZLK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7646,6 +7701,11 @@
      "at": "2026-12-23T00:02:00.000Z",
      "version": 6,
      "note": "505 from Lukšín, 510 by Drnovice, 516 and 523 Divnice by Lukšín: missing buses back, no bus more"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 7,
+     "note": "buses of the live map of 23 Dec: 106 of 117 recorded on their line (98 before)"
     }
    ]
   },
@@ -7664,7 +7724,7 @@
    "summary": "The town and regional buses, the coach and the trains of Kroměřížsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 registers/ZLK/pages.py <date> kromerizsko (from pipeline/; without a page name: all five and the kraj-wide check). After a new live poll first: python3 -I registers/ZLK/live.py <date> <poll days of this timetable>; python3 -I registers/ZLK/fleet_build.py <date>. Not new_spec.py and build.py alone: pages.py adds the change lists of Ex2 and R18, the weekend and seasonal lines under Left out and the titles.",
-   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 Dec 2026 (registers/ZLK/2026-12-22)",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 and 23 Dec 2026 (registers/ZLK/2026-12-22)",
    "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/ZLK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7702,6 +7762,11 @@
      "at": "2026-12-23T00:02:00.000Z",
      "version": 7,
      "note": "150 on to Havlíčkova točna, 251 by Pacetluky, 270 in two lines, 931 with the 12:30 to Kojetín: missing buses back, no bus more"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 8,
+     "note": "buses of the live map of 23 Dec: 72 of 75 recorded on their line (57 before)"
     }
    ]
   },
@@ -7720,7 +7785,7 @@
    "summary": "The town and regional buses, coaches and trains of Uherskohradišťsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 registers/ZLK/pages.py <date> slovacko (from pipeline/; without a page name: all five and the kraj-wide check). After a new live poll first: python3 -I registers/ZLK/live.py <date> <poll days of this timetable>; python3 -I registers/ZLK/fleet_build.py <date>. Not new_spec.py and build.py alone: pages.py adds the change lists of Ex2 and R18, the weekend and seasonal lines under Left out and the titles.",
-   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 Dec 2026 (registers/ZLK/2026-12-22)",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 and 23 Dec 2026 (registers/ZLK/2026-12-22)",
    "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/ZLK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7758,6 +7823,11 @@
      "at": "2026-12-23T00:02:00.000Z",
      "version": 7,
      "note": "185 stops at Kněžpole, 366 Hostějov has its third bus"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 8,
+     "note": "buses of the live map of 23 Dec: 83 of 87 recorded on their line (77 before)"
     }
    ]
   },
@@ -7776,7 +7846,7 @@
    "summary": "The town and regional buses and trains of Vsetínsko and Valašsko: plain cards on regular intervals, every line at its real frequency, each with real vehicles and their pak objects.",
    "pipeline": "pipeline/kraj",
    "build": "python3 registers/ZLK/pages.py <date> valassko (from pipeline/; without a page name: all five and the kraj-wide check). After a new live poll first: python3 -I registers/ZLK/live.py <date> <poll days of this timetable>; python3 -I registers/ZLK/fleet_build.py <date>. Not new_spec.py and build.py alone: pages.py adds the change lists of Ex2 and R18, the weekend and seasonal lines under Left out and the titles.",
-   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 Dec 2026 (registers/ZLK/2026-12-22)",
+   "vehicleDay": "seznam-autobusu.cz 1 Sep – 22 Dec 2026, IDZK live map 22 and 23 Dec 2026 (registers/ZLK/2026-12-22)",
    "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 15 Dec 2026 (trains: JR2027)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide check. Buses are handed out over the whole kraj, so none is on two pages (registers/ZLK/roster.py). It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
@@ -7814,6 +7884,11 @@
      "at": "2026-12-23T00:02:00.000Z",
      "version": 7,
      "note": "631 Podolí, 641, 646 and 648: missing buses back; S2 from 13 June in two cards"
+    },
+    {
+     "at": "2026-12-27T11:08:00.000Z",
+     "version": 8,
+     "note": "buses of the live map of 23 Dec: all 104 recorded on their line (93 before)"
     }
    ]
   },

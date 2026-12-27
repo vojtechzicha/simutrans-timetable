@@ -1060,3 +1060,11 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **The coordinator then made a rule for every typed row out of it** (each on an exact real minute, one bus more if needed) and sent five sessions lists of about 1,100 rows. The owner stopped it: "you are making terrible choices. this was only when the full line was moved!! not to break exceptions … think
   about the intent, not the wording … don't break the carefully designed existing lines!!" Nothing of it was published. Before a correction becomes an order for all kraje, name the one case it is about, ask what it must not touch, and never let it reach designs that were reviewed or built.
 - **A OneDrive write or a git stash can fail quietly.** `kb/rules/bus-sheets.md` was pushed with merge markers once: grep for `<<<<<<<` before a commit after a stash.
+
+## 27 Dec — the recordings of 23 December go in
+- **Eight recorders ran to their end on 23 Dec** (ODIS, Ostrava, Zlínský, Hradec Králové, IREDO, Ústecký, Vysočina, Plzeňský). One hole for all, 8:06 – 8:15: the Mac's battery ran empty although it was thought to be charging. It left 89 zero bytes in one Plzeňský file, and `registers/PLK/live.py` stopped on them: a reader of a recording skips
+  zero bytes. Check the power supply when a recorder starts, not only that it runs.
+- **Prove that only the buses change.** First rebuild the pages without the new recording: they must be the published pages byte for byte. Then build with it: no table and no stop list may differ. This found two things before publishing: the paused Line number blocks came along with every Moravskoslezský rebuild, and with them
+  taken off again the train cards kept a hash of the longer text, which would have shown built trains as changed (`registers/MSK/strip_lineno.py`).
+- **A new recording must not move a built line's buses.** `registers/MSK/pin.json` lacked the eight built cards (440, 441, 442, 531, 534, 535, 383, 387), and the roster took a bus off one of them. Chosen buses now also stay where they were published while they are free (`published_designed.json`).
+- **The Ústecký dispatch map and PID number the same buses:** 425, 431, 432, 433, 436 there are 12425, 12431, 12432, 12433, 12436 on PID's map (line 415), and the dispatch map gives their plates.
