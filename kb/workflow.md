@@ -54,9 +54,10 @@ Known refresh triggers:
   give 669 its articulated bus; PID promised details in the week of 14 Dec, read them first. 667's trial ends 30 Jun 2027.
 - **18 Dec 2026** end of the Prague Nákladové nádraží Žižkov – Ohrada closure: done on 18 Dec (tram state `2026-12-22`, the moves of
   13 Oct undone; X9 gone, X25 still runs; 133 unchanged). The Prague bus and trolleybus sheets are on the 13 Dec timetable since 2 Dec.
-- **PID buses:** the live map poll of 14–17 Dec 2026 is over; only Tue 15 Dec is a full day. Checked on 27 Dec: 1,115 of the 1,118 buses of the twelve regional sheets that ran that day have the type the sheets name, so the
-  sheets keep their buses. The other three have no type on their card yet: 1469 (340 Masarykova) is an Iveco Crossway LE LINE 12M, 7965 (317) and 7966 (319) are Mercedes-Benz Citaro C2 GÜ; paint still to be read. The next vehicles state comes from a full workday after **4 Jan 2027** (`01_live_poll.py --city`, start it by hand with `--out` and in a loop: the job of December wrote to a wrong folder and ended at the first lost connection).
-  That day also settles the joint lines of the `pid-regional` README ("Recheck on the January poll").
+- **Open: the PID recording of Tue 15 Dec 2026 is in no sheet yet** (the poll of 14–17 Dec has one full day; `pid-regional/data/raw/live/2026-12-15`, Prague city buses too). Of the 1,290 buses on the twelve regional sheets 821 ran a line of their card that day, 312 another line, 157 none.
+  To do: the Prague bus sheet's vehicles state, and the regional sheets' buses (undo `live.trips_frozen` and `keep_published` first). Before `04_vehicles.py` the pins of `04c_pins.py` must be complete, or it drops the hand-set buses; most of these lines are built, so every moved bus goes on a change list.
+  Three types the cards lack: 1469 (340 Masarykova) Iveco Crossway LE LINE 12M; 7965 (317) and 7966 (319) Mercedes-Benz Citaro C2 GÜ. A full workday after **4 Jan 2027** is wanted anyway (joint lines, "Recheck on the January poll" in the `pid-regional` README): take both days together.
+  Start that poll by hand with `--out` and in a loop: the job of December wrote to a wrong folder and ended at the first lost connection.
 - **Open: where RegioJet's R9 waits in Brno** (from 13 Dec 2026; the sheet uses Brno odstavné nádraží until it is known). When the
   owner finds out, change both R9 cards that end in Brno (`jr27_ld_brno.py`).
 - **1 Jan 2027** the timetable of coach 330 Praha – Ivančice (721330, Brno-venkov) ends: read the new one. **Trains S4 and S9** (Jihomoravský) have no 2027 formation on vagonweb yet (2026's typed). **1 Jul 2027** coach 101 (172101) starts
