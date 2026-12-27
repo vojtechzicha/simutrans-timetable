@@ -1068,3 +1068,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   taken off again the train cards kept a hash of the longer text, which would have shown built trains as changed (`registers/MSK/strip_lineno.py`).
 - **A new recording must not move a built line's buses.** `registers/MSK/pin.json` lacked the eight built cards (440, 441, 442, 531, 534, 535, 383, 387), and the roster took a bus off one of them. Chosen buses now also stay where they were published while they are free (`published_designed.json`).
 - **The Ústecký dispatch map and PID number the same buses:** 425, 431, 432, 433, 436 there are 12425, 12431, 12432, 12433, 12436 on PID's map (line 415), and the dispatch map gives their plates.
+
+## 27 Dec — built lines keep their buses, and recordings run as one job
+- **A recording is no reason to change a built line's bus** (owner). Only two things are: the bus is needed on another line and can't be replaced, or the line runs another kind of bus (minibus, normal, articulated). The rule is in `rules/in-game.md`. The eight built Moravskoslezský cards were checked against it: the sizes fit, nothing to change.
+- **"One full day" was not one.** The PID recording of 15 Dec has three holes of 27 to 48 minutes (lost network), found only when a script looked for them. Test a recording for holes before calling it complete: `recorders.py check <kind> <folder>`.
+- **Test a scheduled job through the scheduler,** not from a shell: folder rights, the Python version and the output folder differ there. December's PID job wrote to a wrong folder and was never restarted after a lost connection.

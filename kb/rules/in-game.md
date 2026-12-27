@@ -27,6 +27,16 @@ A sheet with no line cards (Leo Express, RegioJet, the PID index, the first Pard
 ([notes/odis-save-old-lines.md](../notes/odis-save-old-lines.md)): they are "not built". Only the owner marks lines, never a
 session from a save export.
 
+## A newly recorded bus on a built line
+Owner, 27 Dec 2026: "if line is built, the change is recorded only if a) the bus is needed on another line and cannot be replaced b) there is a change of type
+(Minibus -> normal bus, articulated bus, etc.); otherwise the already built one is preserved".
+
+So when a live map recording, a register or a new roster shows other buses on a built line, the line keeps the buses it was built with. Its bus changes only if
+- the bus is needed on another line and no other bus can do that job, or
+- the line really runs another kind of bus: minibus, normal bus, articulated bus and so on. Another make or model of the same kind, another plate or another paint is no reason (our reading of "type").
+
+A change that passes goes on the change list. One that doesn't is not mentioned on the card or the list. In the pipelines the built lines are pinned before the roster runs (`pin.json`, `04c_pins.py`).
+
 ## How it works
 - `tools/lines.mjs` reads each sheet's line cards when `pnpm sync` runs: every `<article id>` (city, bus, ODIS, PID) or rail `<h3 id>`
   section. Depot cards (`d-…`, `depot-…`), Pardubice battery notes and Ostrava's mirror cards of Opavsko lines are skipped. Each
