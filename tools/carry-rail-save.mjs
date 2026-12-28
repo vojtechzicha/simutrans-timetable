@@ -17,6 +17,7 @@ const file = path.join(ROOT, 'data/built.json');
 const raw = fs.readFileSync(file, 'utf8'), built = JSON.parse(raw);
 const section = (h, id) => { const i = h.indexOf(`<h3 id="${id}"`); if (i < 0) return ''; const r = h.slice(i + 4).search(/<h[23]\b/); return h.slice(i, r < 0 ? undefined : i + 4 + r); };
 const typed = (c) => ((c.match(/<table\b[\s\S]*?<\/table>/g) ?? []).join('\n') + (c.match(/<p class="stations">[\s\S]*?<\/p>/) ?? [''])[0]).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+const razeni = (c) => (c.match(/<!--razeni-->[\s\S]*?<!--\/razeni-->/) ?? [''])[0].replace(/<[^>]+>/g, ' ');      // new řazení changes: the card is no longer built
 let n = 0;
 for (const [key, slug] of [['pid', 'trains-pid'], ['long', 'trains-long-distance']]) {
   const ch = JSON.parse(fs.readFileSync(path.join(work, 'pipeline/local-rail/jr27_changes', `${key}.json`), 'utf8'));
@@ -26,7 +27,7 @@ for (const [key, slug] of [['pid', 'trains-pid'], ['long', 'trains-long-distance
     if (!b.has(id) || m.hash === b.get(id)) continue;
     const pending = ch.cards[id]?.pending ?? true, green = m.hash === a.get(id);
     if (!pending) console.log(`${slug} ${id}: the save has every value, built`);
-    else if (green && typed(section(old, id)) === typed(section(now, id))) console.log(`${slug} ${id}: only words changed, stays built`);
+    else if (green && razeni(section(old, id)) === razeni(section(now, id)) && typed(section(old, id)) === typed(section(now, id))) console.log(`${slug} ${id}: only words changed, stays built`);
     else continue;
     m.hash = b.get(id); n++;
   }

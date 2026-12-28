@@ -30,6 +30,10 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   - Same as in the game: nothing. Different: ask Art for a missing object (draw it yourself only if Art isn't running) and publish it as a **řazení change** on the line's change list. No formation for that year: "no change can be published". The number is no longer in the timetable (look at all dates, not only workdays): publish the train as changed.
   - A line without trains in the save gets a type and nothing more. vagonweb stays in use for joins, splits, which unit goes on as what, and change detection.
   - One session does it for all built trains (Coordinate); the kraj sessions don't.
+  - How: `pipeline/local-rail/razeni.py <day of the save>` compares the export with the plans read from vagonweb (`data/razeni/plans_2027.json`) and writes `data/razeni/changes.json`; `boards.py` puts the list on every train card, on the train pages and on the kraj pages (with their next build). Never type an entry by hand. New save: run it again, and what the owner has done disappears.
+  - A train is the same when it fits any plan of the year: either direction, any of a car's possible types (dotted cars on vagonweb are alternatives for one place), with or without cars of single days, any section of the route. A plan that vagonweb calls temporary counts, and the card says so.
+  - A number that is gone: look for today's train at the same stations and minute and name it; a typing mistake in the save's number is said as such.
+  - A new řazení entry turns a green mark amber (`tools/carry-rail-save.mjs` never carries a mark over one).
 - **Vehicles:** full clock round trip, rounded up to a multiple of the interval; vehicles = round trip ÷ interval.
 - Whole minutes only.
 - **Page:** plain, chat-like tables ("I don't love MD-CR - keep it simple as you did here in chat"). Don't restyle city sheets.

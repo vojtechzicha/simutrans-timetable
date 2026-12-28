@@ -1172,3 +1172,8 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - The pages cut the distance off `rozcestí 0.5`, because the game does not need it. Four times in the Jihočeský kraj and on Domažlicko the distance was all that told two turn-offs of a village apart. After any rule that shortens names, count the names before and after: fewer names = two stops became one.
 - **Read what a script prints as left out.** The reader of the Jihočeský run-on marks reported rows it could not match, and nobody looked: three kinds of marks were missing until two reviewers found them on the pages (28 Dec 2026, `registers/JHC/through.py`).
 - **"No departure missed" is not "the round of the card".** Ex7 to České Budějovice passed every check and would have stood 2 h 41 min at Praha for good. A start test compares each stand with the card, not only the departures (`registers/JHC/try_changes.py --starts`, 28 Dec 2026).
+
+## 28 Dec — formations: read what the source's signs mean before counting differences
+- The first comparison of 423 trains gave 139 differences, 15 of them false: dotted cars on vagonweb are alternatives for one place, some cars run on single days, and a train can have one formation per section. Look at one page by eye for every sign the reader skips, then compare.
+- Three "missing" trains were typing mistakes in the save (Os 2781 for 2871). Before a train is called gone, look for its stations and minute under another number.
+- A block shared by all pages needs its own cache: a cache tested with "is it empty" broke when a second kind of data went in.
