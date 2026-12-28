@@ -23,7 +23,7 @@ This design: 100 every 60, 2 rows, 5 buses; 100 Měřín every 120, 2 rows, 2 bu
 Licences 764181. Draft: 181 every 60, 2 rows, 3; 181 Polná every 480, 2 rows, 1.
 This design: 181 every 60, 2 rows, 3 buses. Interval, 3 buses as in reality. A side line for the 14:11 and 14:31 would only add minutes: Filipovské Chaloupky has 180.
 - Jihlava, autobusové nádraží → Polná, autobusová stanice: real 9 (12:41 13:41 14:11 14:31 14:41 15:41 16:41 17:41 18:41), typed 8 (12:41 13:41 14:41 15:41 16:41 17:41 18:41 19:41); back: real 6 (12:50 13:50 14:50 15:50 16:50 18:50), typed 8 (12:50 13:50 14:50 15:50 16:50 17:50 18:50 19:50)
-- Polná, autobusová stanice → Přibyslav, železniční stanice: real 6 (13:12 14:12 15:12 16:12 17:12 19:12), typed 8 (12:12 13:12 14:12 15:12 16:12 17:12 18:12 19:12); back: real 5 (12:16 14:16 15:16 16:16 18:16), typed 8 (12:16 13:16 14:16 15:16 16:16 17:16 18:16 19:16)
+- Polná, autobusová stanice → Přibyslav [HB], železniční stanice: real 6 (13:12 14:12 15:12 16:12 17:12 19:12), typed 8 (12:12 13:12 14:12 15:12 16:12 17:12 18:12 19:12); back: real 5 (12:16 14:16 15:16 16:16 18:16), typed 8 (12:16 13:16 14:16 15:16 16:16 17:16 18:16 19:16)
 - Off: Jihlava, autobusové nádraží 14:11 → Polná, autobusová stanice (-30)
 
 ## 182 Polná-Jihlava,,Bosch Pávov-Jihlava

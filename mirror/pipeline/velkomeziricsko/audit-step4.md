@@ -18,10 +18,10 @@ Timed legs: 89; ok 53, EMPTY 35, MORE 0, FEWER 1; failing legs FIXABLE 21, IRREG
 | 113 | 113 | 90 | Křoví, II → Baliny | EMPTY | hand | 15:31(-) 17:01(-) | 15:36 16:31 | FIXABLE: every 240 0:31 3:36 (3 exact over the day) |
 | 115 | 115 | 480 | Bystřice nad Pernštejnem, autobusové nádraží → autobusové nádraží | EMPTY | hand | 12:15 14:20(-) 17:01 | 12:15 14:13 17:01 | FIXABLE: every 480 1:01 4:15 6:13 (3 exact over the day) |
 | 115 | 115 Dobrá Voda | 480 | Dobrá Voda → autobusové nádraží | EMPTY | hand | 12:41 14:50(-) | 12:41 | FIXABLE: every 480 4:41 (2 exact over the day) |
-| 111 | 111 + 112 | 240 | Křižanov, železniční stanice → náměstí | EMPTY | hand | 13:57(-) | 13:48 15:06 | FIXABLE: every 480 5:48 7:06 (2 exact over the day) |
-| 112 | 112 Osová Bítýška | 480 | Křižanov, železniční stanice → náměstí | EMPTY | hand | 19:10(-) | 15:06 | FIXABLE: every 480 7:06 (1 exact over the day) |
+| 111 | 111 + 112 | 240 | Křižanov [ZR], železniční stanice → náměstí | EMPTY | hand | 13:57(-) | 13:48 15:06 | FIXABLE: every 480 5:48 7:06 (2 exact over the day) |
+| 112 | 112 Osová Bítýška | 480 | Křižanov [ZR], železniční stanice → náměstí | EMPTY | hand | 19:10(-) | 15:06 | FIXABLE: every 480 7:06 (1 exact over the day) |
 | 116 | 116 | 480 | Bory, Cyrilov → náměstí | EMPTY | hand | 12:59(-) 14:01 18:42(-) | 12:54 13:59 | FIXABLE: every 480 4:54 5:59 (2 exact over the day) |
-| 116 | 116 Ostrov | 480 | Křižanov, železniční stanice → Ostrov nad Oslavou | EMPTY | hand | 16:24 19:29(-) | 15:29 16:24 | FIXABLE: every 480 0:24 7:29 (2 exact over the day) |
+| 116 | 116 Ostrov | 480 | Křižanov [ZR], železniční stanice → Ostrov nad Oslavou | EMPTY | hand | 16:24 19:29(-) | 15:29 16:24 | FIXABLE: every 480 0:24 7:29 (2 exact over the day) |
 | 124 | 124 | 120 | Olešnice, náměstí → autobusové nádraží | EMPTY | hand | 17:13(-) | 17:17 | FIXABLE: every 480 1:17 (2 exact over the day) |
 | 124 | 124 + 122 | 120 | Bystřice nad Pernštejnem, autobusové nádraží → Prosetín | EMPTY | hand | 17:02(-) |  | IRREGULAR |
 | 124 | 124 + 122 | 120 | Prosetín → škola | EMPTY | hand | 17:26(-) |  | IRREGULAR |

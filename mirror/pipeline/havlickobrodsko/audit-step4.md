@@ -14,12 +14,12 @@ Timed legs: 154; ok 105, EMPTY 42, MORE 0, FEWER 7; failing legs FIXABLE 42, IRR
 | 210 | 210 | 80 | Havlíčkův Brod, Dopravní terminál → autobusová stanice | EMPTY | hand | 16:01(-) 17:21(-) | 16:11 17:11 | FIXABLE: every 60 :11 (9 exact over the day) |
 | 210 | 210 | 80 | Polná, autobusová stanice → Dopravní terminál | EMPTY | hand | 16:46(-) | 16:16 | FIXABLE: every 120 0:16 (6 exact over the day) |
 | 211 | 211 | 80 | Havlíčkův Brod, Stavební škola → železniční stanice | EMPTY | hand | 16:12(-) | 16:08 17:08 | FIXABLE: every 60 :08 (9 exact over the day) |
-| 211 | 211 | 80 | Přibyslav, železniční stanice → Stavební škola | EMPTY | hand | 15:38(-) 16:58(-) |  | IRREGULAR |
+| 211 | 211 | 80 | Přibyslav [HB], železniční stanice → Stavební škola | EMPTY | hand | 15:38(-) 16:58(-) |  | IRREGULAR |
 | 212 | 212 | 80 | Havlíčkův Brod, Dopravní terminál → železniční stanice | EMPTY | hand | 15:36(-) 16:56(-) | 15:32 16:32 | FIXABLE: every 60 :32 (6 exact over the day) |
-| 212 | 212 | 80 | Přibyslav, železniční stanice → Dopravní terminál | EMPTY | hand | 16:16(-) | 15:52 | FIXABLE: every 120 1:52 (5 exact over the day) |
+| 212 | 212 | 80 | Přibyslav [HB], železniční stanice → Dopravní terminál | EMPTY | hand | 16:16(-) | 15:52 | FIXABLE: every 120 1:52 (5 exact over the day) |
 | 213 | 213 | 90 | Chotěboř, náměstí TGM → Havlíčkova Borová | EMPTY | hand | 14:03(-) 15:33 | 14:33 15:33 | FIXABLE: every 60 :33 (5 exact over the day) |
 | 214 | 214 + 215 | 120 | Havlíčkova Borová → Dopravní terminál | EMPTY | hand | 17:10(-) |  | IRREGULAR |
-| 223 | 223 | 90 | Přibyslav, železniční stanice → náměstí TGM | EMPTY | hand | 13:52 15:22(-) | 13:52 14:52 | FIXABLE: every 60 :52 (3 exact over the day) |
+| 223 | 223 | 90 | Přibyslav [HB], železniční stanice → náměstí TGM | EMPTY | hand | 13:52 15:22(-) | 13:52 14:52 | FIXABLE: every 60 :52 (3 exact over the day) |
 | 220 | 220 | 80 | Havlíčkův Brod, Dopravní terminál → železniční stanice | EMPTY | hand | 15:32(-) 16:52(-) | 16:10 17:10 | FIXABLE: every 60 :10 (9 exact over the day) |
 | 222 | 222 | 120 | Chotěboř, železniční stanice → Dopravní terminál | EMPTY | hand | 15:40(-) | 17:15 | FIXABLE: every 480 1:15 (1 exact over the day) |
 | 224 | 224 | 120 | Habry, autobusová stanice → železniční stanice | EMPTY | hand | 17:08(-) | 16:52 | FIXABLE: every 120 0:52 (5 exact over the day) |
@@ -35,7 +35,7 @@ Timed legs: 154; ok 105, EMPTY 42, MORE 0, FEWER 7; failing legs FIXABLE 42, IRR
 | 160 | 160 Ždírec | 120 | Žďár nad Sázavou, autobusové nádraží → železniční stanice | FEWER | hand | 13:45 | 13:45 14:15 14:45 | FIXABLE: every 120 0:15 0:45 1:45 (10 exact over the day) |
 | 160 | 160 Ždírec | 120 | Ždírec nad Doubravou, železniční stanice → autobusové nádraží | EMPTY | hand | 15:02(-) | 14:34 | FIXABLE: every 120 0:34 (7 exact over the day) |
 | 160 | 160 Radostín | 480 | Žďár nad Sázavou, autobusové nádraží → železniční stanice | FEWER | hand | 14:17 | 12:45 14:15 14:45 15:45 16:45 17:45 19:45 | FIXABLE: every 480 0:45 1:45 3:45 4:45 6:15 6:45 7:45 (9 exact over the day) |
-| 161 | 161 | 120 | Přibyslav, železniční stanice → železniční stanice | EMPTY | hand | 16:11(-) | 16:05 | FIXABLE: every 480 0:05 (1 exact over the day) |
+| 161 | 161 | 120 | Přibyslav [HB], železniční stanice → železniční stanice | EMPTY | hand | 16:11(-) | 16:05 | FIXABLE: every 480 0:05 (1 exact over the day) |
 | 161 | 161 Radostín | 480 | Radostín [ZR] → železniční stanice | EMPTY | hand | 15:22 17:24(-) | 15:22 | FIXABLE: every 480 7:22 (1 exact over the day) |
 | 162 | 162 | 120 | Ždírec nad Doubravou, železniční stanice → náměstí TGM | EMPTY | hand | 14:45(-) | 13:37 14:57 | FIXABLE: every 80 0:17 (3 exact over the day) |
 | 757 | 757 | 120 | Hlinsko, nádraží → Hluboká | EMPTY | hand | 14:32(-) | 14:05 14:50 | FIXABLE: every 480 6:05 6:50 (2 exact over the day) |

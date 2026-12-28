@@ -18,6 +18,10 @@ for name in sys.argv[1:]:
             slug, cid = c[:2]
             if slug.startswith('@') or slug not in b.IDX: continue
             s = b.src(slug)
+            if len(c) > 2 and c[2].get('page_card'):      # a train card of another per-kraj page: word for word that card
+                n += 1
+                if b.text_of(C['t-' + cid]) != b.text_of(s.article('t-' + cid)): fail(name, cid, 'differs from the card on', slug)
+                continue
             if g['mode'] == 'rail':
                 new = C['t-' + cid]; p = b.rail_parts(s.section(cid)); R = b.rows_of(p['entries']); hd = [b.text_of(x) for x in R[0]]
                 old = [(b.text_of(r[0]), b.text_of(r[2]), b.text_of(r[3]), b.text_of(r[4]) if 'Also at' in hd else '') for r in R[1:]]

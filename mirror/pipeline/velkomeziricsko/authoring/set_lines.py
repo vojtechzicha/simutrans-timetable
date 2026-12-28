@@ -72,7 +72,7 @@ def line(L, core, *sims, anchor=None):
 VA, NS, ZS = 'Velké Meziříčí, autobusové nádraží', 'Velké Meziříčí, Novosady', 'Velké Meziříčí, Zámecké schody'
 BN = 'Bystřice nad Pernštejnem, autobusové nádraží'
 VB, PBS = 'Velká Bíteš, náměstí', 'Velká Bíteš, PBS'
-KN, KS, KZ = 'Křižanov, náměstí', 'Křižanov, škola', 'Křižanov, železniční stanice'
+KN, KS, KZ = 'Křižanov, náměstí', 'Křižanov, škola', 'Křižanov [ZR], železniční stanice'
 NZ, NU = 'Nedvědice, železniční stanice', 'Nedvědice, u zdravotního střediska'
 ME, RV, JO, GA = 'Měřín, náměstí', 'Rovečné', 'Jimramov, obecní úřad', 'Jimramov, GAMA'
 

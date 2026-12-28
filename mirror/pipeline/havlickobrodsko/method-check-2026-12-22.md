@@ -45,7 +45,7 @@ The hospital as part of an existing line was looked at: 248 back by the hospital
 | Line | Simutrans lines | Minutes (12:00-20:00) | Buses | Real / typed there | Real / typed back |
 |---|---|---|---|---|---|
 | 160 | 160 e120, 160 Ždírec e120, 160 Radostín e480 | 160 every 120: Žďár nad Sázavou 12:45 14:45 16:45 18:45 / Chotěboř 12:15 14:15 16:15 18:15; 160 Ždírec every 120: Žďár nad Sázavou 13:45 15:45 17:45 19:45 / Ždírec nad Doubravou 13:02 15:02 17:02 19:02; 160 Radostín every 480: Ždírec nad Doubravou 13:24 / Žďár nad Sázavou 14:17 | 4 | 8 / 9 | 7 / 9 |
-| 161 | 161 e120, 161 Radostín e480 | 161 every 120: Ždírec nad Doubravou 13:24 15:24 17:24 19:24 / Přibyslav 12:11 14:11 16:11 18:11; 161 Radostín every 480: Ždírec nad Doubravou 15:00 16:46 / Radostín [ZR] 15:22 17:24 | 2 | 4 / 6 | 6 / 6 |
+| 161 | 161 e120, 161 Radostín e480 | 161 every 120: Ždírec nad Doubravou 13:24 15:24 17:24 19:24 / Přibyslav [HB] 12:11 14:11 16:11 18:11; 161 Radostín every 480: Ždírec nad Doubravou 15:00 16:46 / Radostín [ZR] 15:22 17:24 | 2 | 4 / 6 | 6 / 6 |
 | 162 | 162 e120 | 162 every 120: Chotěboř 13:35 15:35 17:35 19:35 / Ždírec nad Doubravou 12:45 14:45 16:45 18:45 | 1 | 4 / 4 | 3 / 4 |
 | 163 | 163 e480 | 163 every 480: Ždírec nad Doubravou 13:27 / Slavíkov 13:46 / Ždírec nad Doubravou 14:55 / Trhová Kamenice 15:44 | 1 | 2 / 2 | 2 / 2 |
 | 164 | 164 e480 | 164 every 480: Chotěboř 14:40 17:40 / Horní Bradlo 12:32 15:43 | 1 | 2 / 2 | 2 / 2 |
@@ -63,8 +63,8 @@ The hospital as part of an existing line was looked at: 248 back by the hospital
 | 193 | 193 e120, 193 Lípa e480, 193 + 195 e480 | 193 every 120: Havlíčkův Brod 12:10 14:10 16:10 18:10 / Šlapanov 13:10 15:10 17:10 19:10; 193 Lípa every 480: Lípa [HB] 13:30 15:30 / Štoky 13:58 15:58; 193 + 195 every 480: Jihlava 15:34 / Štoky 16:00 | 3 | 7 / 7 | 6 / 7 |
 | 194 | 194 e120 | 194 every 120: Havlíčkův Brod 13:10 15:10 17:10 19:10 / Jihlava 12:05 14:05 16:05 18:05 | 1 | 4 / 4 | 4 / 4 |
 | 210 | 210 e80 | 210 every 80: Havlíčkův Brod 12:01 13:21 14:41 16:01 17:21 18:41 / Polná 12:46 14:06 15:26 16:46 18:06 19:26 | 1 | 6 / 6 | 6 / 6 |
-| 211 | 211 e80 | 211 every 80: Havlíčkův Brod 12:12 13:32 14:52 16:12 17:32 18:52 / Přibyslav 12:58 14:18 15:38 16:58 18:18 19:38 | 1 | 6 / 6 | 5 / 6 |
-| 212 | 212 e80 | 212 every 80: Havlíčkův Brod 12:56 14:16 15:36 16:56 18:16 19:36 / Přibyslav 12:16 13:36 14:56 16:16 17:36 18:56 | 1 | 4 / 6 | 5 / 6 |
+| 211 | 211 e80 | 211 every 80: Havlíčkův Brod 12:12 13:32 14:52 16:12 17:32 18:52 / Přibyslav [HB] 12:58 14:18 15:38 16:58 18:18 19:38 | 1 | 6 / 6 | 5 / 6 |
+| 212 | 212 e80 | 212 every 80: Havlíčkův Brod 12:56 14:16 15:36 16:56 18:16 19:36 / Přibyslav [HB] 12:16 13:36 14:56 16:16 17:36 18:56 | 1 | 4 / 6 | 5 / 6 |
 | 213 | 213 e90 | 213 every 90: Chotěboř 12:33 14:03 15:33 17:03 18:33 / Havlíčkova Borová 13:22 14:52 16:22 17:52 19:22 | 1 | 4 / 5 | 4 / 5 |
 | 214 | 214 + 215 e120 | 214 + 215 every 120: Havlíčkův Brod 12:12 14:12 16:12 18:12 / Havlíčkova Borová 13:10 15:10 17:10 19:10 | 1 | 4 / 4 | 2 / 4 |
 | 215 | 215 + 214 e120 | 215 + 214 every 120: Havlíčkův Brod 13:12 15:12 17:12 19:12 / Havlíčkova Borová 12:00 14:00 16:00 18:00 | 1 | 4 / 4 | 3 / 4 |
@@ -72,7 +72,7 @@ The hospital as part of an existing line was looked at: 248 back by the hospital
 | 220 | 220 e80 | 220 every 80: Havlíčkův Brod 12:52 14:12 15:32 16:52 18:12 19:32 / Chotěboř 12:12 13:32 14:52 16:12 17:32 18:52 | 1 | 5 / 6 | 6 / 6 |
 | 221 | 221 e120 | 221 every 120: Havlíčkův Brod 12:32 14:32 16:32 18:32 / Horní Krupá 13:05 15:05 17:05 19:05 / Havlíčkův Brod 13:32 15:32 17:32 19:32 / Horní Krupá 12:01 14:01 16:01 18:01 | 1 | 7 / 8 | 6 / 8 |
 | 222 | 222 e120 | 222 every 120: Havlíčkův Brod 12:45 14:45 16:45 18:45 / Chotěboř 13:40 15:40 17:40 19:40 | 1 | 2 / 4 | 3 / 4 |
-| 223 | 223 e90 | 223 every 90: Chotěboř 13:05 14:35 16:05 17:35 19:05 / Přibyslav 12:22 13:52 15:22 16:52 18:22 19:52 | 1 | 4 / 5 | 4 / 6 |
+| 223 | 223 e90 | 223 every 90: Chotěboř 13:05 14:35 16:05 17:35 19:05 / Přibyslav [HB] 12:22 13:52 15:22 16:52 18:22 19:52 | 1 | 4 / 5 | 4 / 6 |
 | 224 | 224 e120 | 224 every 120: Chotěboř 12:15 14:15 16:15 18:15 / Habry 13:08 15:08 17:08 19:08 | 1 | 5 / 4 | 3 / 8 |
 | 225 | 225 e60, 225 Jilem e480 | 225 every 60: Havlíčkův Brod :13 / Habry :11; 225 Jilem every 480: Havlíčkův Brod 13:33 15:33 / Jilem [HB] 14:16 16:16 | 3 | 9 / 10 | 8 / 10 |
 | 226 | 226 e480 | 226 every 480: Vilémov 13:48 16:03 / Uhelná Příbram 14:06 16:26 | 1 | 2 / 2 | 2 / 2 |
@@ -119,9 +119,9 @@ The hospital as part of an existing line was looked at: 248 back by the hospital
 
 ## 161 – Radostín - Ždírec nad Doubravou - Havlíčkova Borová - Přibyslav
 
-- Real there (4): 13:24 Ždírec nad Doubravou, železniční stanice > Přibyslav, železniční stanice 13:59 [7]; 15:00 Vojnův Městec, pošta > Přibyslav, železniční stanice 16:01 [9]; 15:22 Radostín [ZR] > Ždírec nad Doubravou, železniční stanice 15:38 [55]; 17:24 Ždírec nad Doubravou, železniční stanice > Přibyslav, železniční stanice 17:59 [11]
+- Real there (4): 13:24 Ždírec nad Doubravou, železniční stanice > Přibyslav [HB], železniční stanice 13:59 [7]; 15:00 Vojnův Městec, pošta > Přibyslav [HB], železniční stanice 16:01 [9]; 15:22 Radostín [ZR] > Ždírec nad Doubravou, železniční stanice 15:38 [55]; 17:24 Ždírec nad Doubravou, železniční stanice > Přibyslav [HB], železniční stanice 17:59 [11]
 - Typed there (6): 13:24 161, 15:22 161 Radostín, 15:24 161, 17:24 161, 17:24 161 Radostín, 19:24 161
-- Real back (6): 12:50 Přibyslav, železniční stanice > Ždírec nad Doubravou, železniční stanice 13:21 [8]; 14:11 Přibyslav, železniční stanice > Vojnův Městec, pošta 14:58 [10]; 15:00 Ždírec nad Doubravou, železniční stanice > Radostín [ZR] 15:17 [56]; 16:05 Přibyslav, železniční stanice > Ždírec nad Doubravou, železniční stanice 16:36 [12]; 16:46 Ždírec nad Doubravou, železniční stanice > Radostín [ZR] 17:22 [58]; 18:01 Přibyslav, železniční stanice > Havlíčkova Borová 18:13 [14]
+- Real back (6): 12:50 Přibyslav [HB], železniční stanice > Ždírec nad Doubravou, železniční stanice 13:21 [8]; 14:11 Přibyslav [HB], železniční stanice > Vojnův Městec, pošta 14:58 [10]; 15:00 Ždírec nad Doubravou, železniční stanice > Radostín [ZR] 15:17 [56]; 16:05 Přibyslav [HB], železniční stanice > Ždírec nad Doubravou, železniční stanice 16:36 [12]; 16:46 Ždírec nad Doubravou, železniční stanice > Radostín [ZR] 17:22 [58]; 18:01 Přibyslav [HB], železniční stanice > Havlíčkova Borová 18:13 [14]
 - Typed back (6): 12:11 161, 14:11 161, 15:00 161 Radostín, 16:11 161, 16:46 161 Radostín, 18:11 161
 - **161**, every 120, 1 bus(es): Every 120, 1 bus: Ždírec, railway station :24 in odd hours – Oudoleň – Havlíčkova Borová – Přibyslav, railway station, 35 minutes; Přibyslav :11 in even hours – Havlíčkova Borová – Oudoleň – Ždírec, 35 minutes.
 - **161 Radostín**, every 480, 1 bus(es): Every 480, 1 bus: Ždírec, railway station 15:00 and 16:46 – Krucemburk – Vojnův Městec – Radostín, 17 minutes; Radostín 15:22 and 17:24 – Vojnův Městec – Krucemburk – Ždírec, 16 minutes. The 17:24 from Radostín has no real bus, it brings the bus back.
@@ -286,19 +286,19 @@ The hospital as part of an existing line was looked at: 248 back by the hospital
 
 ## 211 – Havlíčkův Brod - Dlouhá Ves - Přibyslav
 
-- Real there (6): 13:08 Havlíčkův Brod, Stavební škola > Přibyslav, železniční stanice 13:38 [11]; 14:08 Havlíčkův Brod, Stavební škola > Přibyslav, železniční stanice 14:38 [13]; 15:08 Havlíčkův Brod, Stavební škola > Přibyslav, železniční stanice 15:38 [15]; 16:08 Havlíčkův Brod, Stavební škola > Přibyslav, železniční stanice 16:38 [17]; 17:08 Havlíčkův Brod, Stavební škola > Přibyslav, železniční stanice 17:38 [19]; 19:08 Havlíčkův Brod, Stavební škola > Přibyslav, Bechyňovo náměstí 19:39 [21]
+- Real there (6): 13:08 Havlíčkův Brod, Stavební škola > Přibyslav [HB], železniční stanice 13:38 [11]; 14:08 Havlíčkův Brod, Stavební škola > Přibyslav [HB], železniční stanice 14:38 [13]; 15:08 Havlíčkův Brod, Stavební škola > Přibyslav [HB], železniční stanice 15:38 [15]; 16:08 Havlíčkův Brod, Stavební škola > Přibyslav [HB], železniční stanice 16:38 [17]; 17:08 Havlíčkův Brod, Stavební škola > Přibyslav [HB], železniční stanice 17:38 [19]; 19:08 Havlíčkův Brod, Stavební škola > Přibyslav, Bechyňovo náměstí 19:39 [21]
 - Typed there (6): 12:12 211, 13:32 211, 14:52 211, 16:12 211, 17:32 211, 18:52 211
-- Real back (5): 13:22 Přibyslav, Bechyňovo náměstí > Havlíčkův Brod, Stavební škola 13:50 [12]; 14:18 Přibyslav, železniční stanice > Havlíčkův Brod, Stavební škola 14:50 [14]; 15:18 Přibyslav, železniční stanice > Havlíčkův Brod, Stavební škola 15:50 [16]; 16:22 Přibyslav, Bechyňovo náměstí > Havlíčkův Brod, Stavební škola 16:50 [18]; 18:18 Přibyslav, železniční stanice > Havlíčkův Brod, Stavební škola 18:50 [20]
+- Real back (5): 13:22 Přibyslav, Bechyňovo náměstí > Havlíčkův Brod, Stavební škola 13:50 [12]; 14:18 Přibyslav [HB], železniční stanice > Havlíčkův Brod, Stavební škola 14:50 [14]; 15:18 Přibyslav [HB], železniční stanice > Havlíčkův Brod, Stavební škola 15:50 [16]; 16:22 Přibyslav, Bechyňovo náměstí > Havlíčkův Brod, Stavební škola 16:50 [18]; 18:18 Přibyslav [HB], železniční stanice > Havlíčkův Brod, Stavební škola 18:50 [20]
 - Typed back (6): 12:58 211, 14:18 211, 15:38 211, 16:58 211, 18:18 211, 19:38 211
 - **211**, every 80, 1 bus(es): Every 80, 1 bus: Havlíčkův Brod, Stavební škola 12:12, 13:32, 14:52, 16:12, 17:32 and 18:52 – Dopravní terminál (4 minutes later) – Dlouhá Ves – Přibyslav, railway station, 30 minutes; Přibyslav 12:58, 14:18, 15:38, 16:58, 18:18 and 19:38 – Dlouhá Ves – Havlíčkův Brod, Stavební škola, 32 minutes.
 - Havlíčkův Brod – Dlouhá Ves – Přibyslav, every 80 minutes from Stavební škola, halfway between the buses of 212, so there is a bus to Přibyslav every 40 minutes. Simplified: the real buses leave Havlíčkův Brod at :08 and Přibyslav at :18 or :22, some of them from and to the square there, and the 19:08 goes round by Stříbrné Hory, where 212 runs.
-- To check: Typed every 80. Real trips more than 15 minutes from a departure here: Havlíčkův Brod 13:08, 14:08, 15:08, 17:08, 19:08; Přibyslav 15:18. Departures here with no real bus within 15 minutes: Havlíčkův Brod 12:12, 13:32, 14:52, 17:32, 18:52; Přibyslav 12:58, 15:38, 16:58, 19:38. Other way: the real minutes, every 480: at least 2 buses instead of 1.
+- To check: Typed every 80. Real trips more than 15 minutes from a departure here: Havlíčkův Brod 13:08, 14:08, 15:08, 17:08, 19:08; Přibyslav 15:18. Departures here with no real bus within 15 minutes: Havlíčkův Brod 12:12, 13:32, 14:52, 17:32, 18:52; Přibyslav 12:58, 15:38, 16:58, 19:38. Other way: the real minutes, every 480: at least 3 buses instead of 1.
 
 ## 212 – Havlíčkův Brod - Pohled - Přibyslav
 
-- Real there (4): 13:32 Havlíčkův Brod, Dopravní terminál > Přibyslav, železniční stanice 14:06 [9]; 14:32 Havlíčkův Brod, Dopravní terminál > Přibyslav, železniční stanice 15:06 [11]; 15:32 Havlíčkův Brod, Dopravní terminál > Přibyslav, železniční stanice 16:06 [13]; 16:32 Havlíčkův Brod, Dopravní terminál > Přibyslav, železniční stanice 17:06 [15]
+- Real there (4): 13:32 Havlíčkův Brod, Dopravní terminál > Přibyslav [HB], železniční stanice 14:06 [9]; 14:32 Havlíčkův Brod, Dopravní terminál > Přibyslav [HB], železniční stanice 15:06 [11]; 15:32 Havlíčkův Brod, Dopravní terminál > Přibyslav [HB], železniční stanice 16:06 [13]; 16:32 Havlíčkův Brod, Dopravní terminál > Přibyslav [HB], železniční stanice 17:06 [15]
 - Typed there (6): 12:56 212, 14:16 212, 15:36 212, 16:56 212, 18:16 212, 19:36 212
-- Real back (5): 12:52 Přibyslav, železniční stanice > Havlíčkův Brod, Dopravní terminál 13:25 [10]; 13:52 Přibyslav, železniční stanice > Havlíčkův Brod, Dopravní terminál 14:25 [12]; 14:52 Přibyslav, železniční stanice > Havlíčkův Brod, Dopravní terminál 15:25 [14]; 15:52 Přibyslav, železniční stanice > Havlíčkův Brod, Dopravní terminál 16:25 [16]; 17:52 Přibyslav, železniční stanice > Havlíčkův Brod, Dopravní terminál 18:25 [18]
+- Real back (5): 12:52 Přibyslav [HB], železniční stanice > Havlíčkův Brod, Dopravní terminál 13:25 [10]; 13:52 Přibyslav [HB], železniční stanice > Havlíčkův Brod, Dopravní terminál 14:25 [12]; 14:52 Přibyslav [HB], železniční stanice > Havlíčkův Brod, Dopravní terminál 15:25 [14]; 15:52 Přibyslav [HB], železniční stanice > Havlíčkův Brod, Dopravní terminál 16:25 [16]; 17:52 Přibyslav [HB], železniční stanice > Havlíčkův Brod, Dopravní terminál 18:25 [18]
 - Typed back (6): 12:16 212, 13:36 212, 14:56 212, 16:16 212, 17:36 212, 18:56 212
 - **212**, every 80, 1 bus(es): Every 80, 1 bus: Havlíčkův Brod, Dopravní terminál 12:56, 14:16, 15:36, 16:56, 18:16 and 19:36 – Pohled – Přibyslav, railway station, 34 minutes; Přibyslav 12:16, 13:36, 14:56, 16:16, 17:36 and 18:56 – Pohled – Havlíčkův Brod, 33 minutes.
 - Havlíčkův Brod – Pohled – Stříbrné Hory – Přibyslav, every 80 minutes. Simplified: the real buses leave Havlíčkův Brod at :32 and Přibyslav at :52, four and five of them between 12:00 and 20:00; here there are six each way.
@@ -374,9 +374,9 @@ The hospital as part of an existing line was looked at: 248 back by the hospital
 
 ## 223 – Chotěboř - Česká Bělá - Přibyslav
 
-- Real there (4): 13:35 Chotěboř, náměstí TGM > Přibyslav, železniční stanice 14:17 [11]; 14:35 Chotěboř, náměstí TGM > Přibyslav, Bechyňovo náměstí 15:14 [13]; 15:35 Chotěboř, náměstí TGM > Přibyslav, železniční stanice 16:17 [15]; 17:35 Chotěboř, náměstí TGM > Přibyslav, železniční stanice 18:17 [17]
+- Real there (4): 13:35 Chotěboř, náměstí TGM > Přibyslav [HB], železniční stanice 14:17 [11]; 14:35 Chotěboř, náměstí TGM > Přibyslav, Bechyňovo náměstí 15:14 [13]; 15:35 Chotěboř, náměstí TGM > Přibyslav [HB], železniční stanice 16:17 [15]; 17:35 Chotěboř, náměstí TGM > Přibyslav [HB], železniční stanice 18:17 [17]
 - Typed there (5): 13:05 223, 14:35 223, 16:05 223, 17:35 223, 19:05 223
-- Real back (4): 13:52 Přibyslav, železniční stanice > Chotěboř, náměstí TGM 14:30 [10]; 14:52 Přibyslav, železniční stanice > Chotěboř, náměstí TGM 15:30 [12]; 16:52 Přibyslav, železniční stanice > Chotěboř, náměstí TGM 17:30 [14]; 18:22 Přibyslav, železniční stanice > Česká Bělá 18:43 [16]
+- Real back (4): 13:52 Přibyslav [HB], železniční stanice > Chotěboř, náměstí TGM 14:30 [10]; 14:52 Přibyslav [HB], železniční stanice > Chotěboř, náměstí TGM 15:30 [12]; 16:52 Přibyslav [HB], železniční stanice > Chotěboř, náměstí TGM 17:30 [14]; 18:22 Přibyslav [HB], železniční stanice > Česká Bělá 18:43 [16]
 - Typed back (6): 12:22 223, 13:52 223, 15:22 223, 16:52 223, 18:22 223, 19:52 223
 - **223**, every 90, 1 bus(es): Every 90, 1 bus: Chotěboř, náměstí TGM 13:05, 14:35, 16:05, 17:35 and 19:05 – Česká Bělá – Přibyslav, railway station, 42 minutes; Přibyslav 12:22, 13:52, 15:22, 16:52, 18:22 and 19:52 – Česká Bělá – Chotěboř, 38 minutes. The bus turns in 5 minutes at both ends.
 - Chotěboř – Česká Bělá – Žižkovo Pole – Přibyslav, every 90 minutes; the 14:35 and the 17:35 from Chotěboř and the 13:52, 16:52 and 18:22 from Přibyslav are real. Simplified: the other real buses are 30 minutes away, and the 18:22 really ends at Česká Bělá.

@@ -10,7 +10,7 @@ Timed legs: 120; ok 42, EMPTY 74, MORE 0, FEWER 4; failing legs FIXABLE 76, IRRE
 | 263 | 259 + 263 | 480 | Mysletín → Kuchařov | EMPTY | hand | 14:02 16:02(-) | 14:02 18:02 | FIXABLE: every 240 2:02 (3 exact over the day) |
 | 195 | 195 | 480 | Štoky, Petrovice → autobusové nádraží | EMPTY | hand | 14:01 15:01 18:01 19:01(-) | 14:01 15:01 16:01 18:01 | FIXABLE: every 480 0:01 2:01 6:01 7:01 (4 exact over the day) |
 | 181 | 181 | 60 | Jihlava, autobusové nádraží → železniční stanice | EMPTY | hand | 12:41 13:41 14:41 15:41 16:41 17:41(-) 18:41 19:41(-) | 12:41 13:41 14:41 15:41 16:41 18:41 | FIXABLE: every 360 0:41 1:41 2:41 3:41 4:41 (7 exact over the day) |
-| 181 | 181 | 60 | Přibyslav, železniční stanice → autobusové nádraží | EMPTY | hand | 12:16 13:16(-) 14:16 15:16 16:16 17:16(-) 18:16 19:16(-) | 12:16 14:16 15:16 16:16 18:16 | FIXABLE: every 180 0:16 2:16 (6 exact over the day) |
+| 181 | 181 | 60 | Přibyslav [HB], železniční stanice → autobusové nádraží | EMPTY | hand | 12:16 13:16(-) 14:16 15:16 16:16 17:16(-) 18:16 19:16(-) | 12:16 14:16 15:16 16:16 18:16 | FIXABLE: every 180 0:16 2:16 (6 exact over the day) |
 | 182 | 182 | 240 | Žďár nad Sázavou, autobusové nádraží → autobusové nádraží | EMPTY | hand | 12:27 16:27(-) | 12:27 16:32 | FIXABLE: every 480 0:32 4:27 (2 exact over the day) |
 | 182 | 182 | 240 | Jihlava, autobusové nádraží → autobusové nádraží | EMPTY | hand | 14:05 18:05(-) | 14:05 | FIXABLE: every 480 6:05 (2 exact over the day) |
 | 182 | 182 Polná | 480 | Polná, autobusová stanice → autobusové nádraží | FEWER | hand | 14:45 | 13:07 14:45 17:10 | FIXABLE: every 240 1:07 1:10 (3 exact over the day) |

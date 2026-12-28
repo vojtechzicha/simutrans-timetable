@@ -110,7 +110,7 @@ CUR = '263'; KU = 'Humpolec, Kuchařov'
 line(CUR, [VJ, MY], two('259 + 263', 480, R(KU, MY, '11:29 14:29', 13, L='259'), R(MY, VJ, '12:05 15:10', 5, tp=True), R(VJ, MY, '13:08 15:33', 4), R(MY, KU, '14:02 16:02', 12, L='259', tp=True)), count=[(MY, VJ)])
 CUR = '195'; ST, SP = 'Štoky, náměstí', 'Štoky, Petrovice'
 line(CUR, [JA, ST, SP], two('195', 480, R(JA, SP, '13:34 14:34 17:02 18:34', 11, core_to=ST), R(SP, JA, '14:01 15:01 18:01 19:01', 18, knot=ST)), count=[(JA, ST), (ST, SP)])
-CUR = '181'; PB = 'Přibyslav, železniční stanice'
+CUR = '181'; PB = 'Přibyslav [HB], železniční stanice'
 line(CUR, [JA, PO, PB], two('181', 60, R(JA, PB, '12:41', 13), R(PB, JA, '12:16', 16)), count=[(JA, PO), (PO, PB)])
 CUR = '182'; ZR, NI = 'Žďár nad Sázavou, autobusové nádraží', 'Nížkov'
 line(CUR, [ZR, NI, PO, BO, JA], two('182', 240, R(ZR, JA, '12:27', '842182/3'), R(JA, ZR, '14:05', '842182/4')),

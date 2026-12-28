@@ -278,6 +278,7 @@ CSS = """<style>
 .badge.m-coach,.card.m-coach .badge{background:#8a5a12}.badge.m-trol,.card.m-trol .badge{background:#2f7d4f}
 .card.m-rail .badge,.card.m-tram .badge{white-space:nowrap}
 .card .badge{color:#fff}
+@media (max-width:560px){.card>header{flex-wrap:wrap}.card>header>.badge{max-width:100%}.card>header>.hd{flex:1 1 50%;min-width:50%}}
 .sched.built{outline:2px solid var(--ok)}
 .gs{display:inline-block;font:600 11px var(--font-display);text-transform:uppercase;letter-spacing:.07em;padding:2px 8px;border-radius:999px;margin-top:5px;border:1px solid transparent}
 .gs.built{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);border-color:var(--ok)}
@@ -361,16 +362,21 @@ def build(name):
                 else:
                     reg_ = _REG.setdefault(slug[1:], regional.Region(slug[1:])); lab_, title_, sub_, n_, body_ = reg_.card(cid[2:], opt.get('label'))
                     h = article(cid, g['mode'], lab_, title_, sub_, n_, 'buses needed', body_, data)
+                    if g.get('trolley_words'):      # Jihlava, 28 Dec 2026: a page of kraj/regional.py with trolleybuses
+                        for a_, b_ in (('Buses on ', 'Trolleybuses on '), ('>buses needed<', '>trolleybuses needed<'), ('>bus needed<', '>trolleybus needed<'), ('no real bus at ', 'no real trolleybus at '), ('A bus that starts', 'A trolleybus that starts')): h = h.replace(a_, b_)
+                        h = re.sub(r'(every \d+(?: min)?(?:,| ·) \d+) bus(es)?\b', lambda m_: f'{m_[1]} trolleybus{m_[2] or ""}', h)
                 h = h.replace('data-hash="HASH"', f'data-hash="{thash(h)}"', 1)
                 cid_out = re.search(r'\bid="([^"]+)"', h).group(1); assert cid_out not in seen, cid_out
                 seen.append(cid_out); total += 1; lab = text_of(inner('a', h, 'badge')); badges += f'<a class="badge sm{MODE[g["mode"]]}" href="#{E(cid_out)}">{E(lab)}</a>'; cards += h; continue
-            s = src(slug); info = s.lines.get(cid) or {'hash': thash(s.article(cid))}; reg[slug] = REG.get(slug)
+            s = src(slug); info = s.lines.get('t-' + cid if opt.get('page_card') else cid) or {'hash': thash(s.article(cid))}; reg[slug] = REG.get(slug)
             data = f'data-src="{E(slug)}#{E(cid)}" data-hash="{E(info["hash"])}"'
             if opt.get('file'):
                 h = open(os.path.join(HERE, opt['file']), encoding='utf-8').read()
                 if g['mode'] == 'rail':      # a card drawn ahead by its spec script: its Line number block is always today's
                     h = re.sub(r'<!--lineno-->[\s\S]*?<!--/lineno-->', '', h).replace('</header>', '</header>' + boards.block(s.section(cid), cid), 1)
                     h = re.sub(r'data-hash="[^"]*"', f'data-hash="{E(info["hash"])}"', h, count=1)      # and the source card's hash of today, or a built card reads as changed
+            elif opt.get('page_card'):      # a train card of another per-kraj page, word for word with that page's mark (S31 of Brno-venkov on Žďársko, 28 Dec 2026); the spec names the page in keep_register
+                h = s.article('t-' + cid); assert h and f'data-src="{slug}#t-{cid}"' in h, (slug, cid)
             elif g['mode'] == 'rail':
                 full = None
                 if opt.get('full'):
