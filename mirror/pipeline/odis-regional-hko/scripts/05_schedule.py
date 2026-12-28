@@ -50,6 +50,7 @@ def match(L, leg):
             # via / notvia: the whole trip (a variant may differ beyond the leg: 451's Elektrárna trips go on past Lutyně)
             if any(v not in st for v in leg.get('via', [])) or any(v in st for v in leg.get('notvia', [])): continue
             if leg.get('starts') and i != 0: continue          # only trips that start at fr
+            if leg.get('order') and not (set(leg['order']) <= set(st) and [st.index(v) for v in leg['order']] == sorted(st.index(v) for v in leg['order'])): continue          # a round both ways: only trips that pass these stops in this order (Písecko 871, 28 Dec 2026)
             out.append(dict(line=l, lic=t['lic'], sp=t['sp'], d=t['times'][i], a=t['times'][k], st=seg, times=t['times'][i:max(j, k) + 1],
                             fr0=nm(t['fr']), to0=nm(t['to']), dep0=t['dep'], full=leg['to'] in st[i + 1:]))
     return sorted(out, key=lambda x: x['d'])

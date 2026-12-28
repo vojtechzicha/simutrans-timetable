@@ -9962,6 +9962,32 @@
      "note": "first publish"
     }
    ]
+  },
+  {
+   "file": "České Budějovice (city).html",
+   "name": "České Budějovice (city)",
+   "slug": "ceske-budejovice-city",
+   "status": "active",
+   "modes": [
+    "trolleybus",
+    "bus"
+   ],
+   "region": "Jihočeský kraj",
+   "kind": "kraj",
+   "planId": "ceske-budejovice",
+   "summary": "The trolleybuses and town buses of České Budějovice: 28 Simutrans lines on plain intervals at their real frequency, 95 vehicles, 93 of them seen on their line.",
+   "pipeline": "pipeline/kraj",
+   "build": "python3 -X utf8 ceske-budejovice/scripts/run.py --audits; SIMU_REPO=<clean clone> python3 -I registers/JHC/roster.py (all nine pages); SIMU_REPO=<clean clone> python3 -X utf8 registers/JHC/pages.py ceske-budejovice (from pipeline/; --draft builds into $JHC_DRAFTS)",
+   "vehicleDay": "register of 15 Dec 2026 and live map of the kraj from 28 Dec 2026",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks and two last readers. Buses are handed out over the whole kraj in one run (registers/JHC/roster.py), so none is on two pages. It keeps its own built marks (register in kraj/sheets/ceske-budejovice.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T13:42:00.000Z",
+     "version": 1,
+     "note": "first version: 20 lines, 95 vehicles"
+    }
+   ]
   }
  ]
 }

@@ -45,11 +45,11 @@ ap = []
 for L, x in S.items():
     for y in x['sim']:
         P = y['every']
-        for g in y['legs']:
+        for i_, g in enumerate(y['legs']):
             if g.get('untimed') or not g.get('real'): continue
-            deps = [t['d'] for t in g.get('trips', [])]
+            deps = [t['d'] for t in g.get('trips', [])] + CF.get('row_real', {}).get(y['name'], {}).get(str(i_), [])          # row_real: a real bus starts there but ends on the way (registers/JHC/row_words.py)
             miss = [t for t in range(720, 1201) if t % P in g['real'] and not any(abs(t - d) <= 3 for d in deps)]
-            if miss and not (SIMP and P < 480): ap.append(f"<b>{E(y['name'])}</b> from {E(g['fr'])}: no real bus within 3 minutes of {', '.join(hm(t) for t in miss)}")
+            if miss and not (SIMP and P < 480): ap.append(f"<b>{E(y['name'])}</b> from {E(g['fr'])}" + (f" to {E(g['to'])}" if sum(1 for q in y['legs'] if q['fr'] == g['fr'] and not q.get('untimed')) > 1 and g['to'] != g['fr'] else '') + f": no real bus within 3 minutes of {', '.join(hm(t) for t in miss)}")
 sections = list(X.get('sections', []))       # hand sections first (extra.json)
 oc = CF.get('owner_checks', [])
 if SIMP:

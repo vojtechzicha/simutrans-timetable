@@ -68,7 +68,7 @@ def full(x):
 
 def OPER(o):
     """the operator as the timetable names it, without the legal form"""
-    return re.sub(r',?\s*(spol\.\s*)?(s\.?\s*r\.\s*o\.|a\.\s*s\.|Sp\. z o\.o\.)\s*$', '', o).strip()
+    return re.sub(r',?\s*(spol\.\s*)?(s\.?\s*r\.\s*o\.|a\.\s*s\.?|Sp\. z o\.o\.)\s*$', '', o).strip()
 def coded(z, K):
     """'Veliš, škola' -> 'Veliš [JC], škola' (K = {place or full stop name: code})"""
     t, c, r = z.partition(', '); k = K.get(z) or K.get(t)
@@ -103,8 +103,8 @@ class Region:
     def L(s, l): return s.lab.get(l, l)
     def end(s, g): return s.off[g['to']] if g['to'] in s.off and not g['lines'][0].startswith('685') else g['to']
     def rows(s, x):
-        P = x['every']; loop = 1 if s.CF['all_termini_are_loops'] else 0; out = ''; multi = len({l for g in x['legs'] for l in g['lines']}) > 1
-        nd = (lambda z: re.sub(r' \d\.\d$', '', z)) if s.kraj in ('PLK', 'KVK') else (lambda z: z)          # Plzeňský, 28 Dec 2026: a row's ends without the distance, as in its stop list
+        P = x['every']; loop = 1 if s.CF['all_termini_are_loops'] else 0; out = ''; multi = len({l for g in x['legs'] for l in g['lines']}) > 1 and x['name'] not in s.CF.get('one_number', [])          # one_number: a row that two numbers serve, the bus itself keeps one
+        nd = (lambda z: re.sub(r' \d\.\d$', '', z)) if s.kraj in ('PLK', 'KVK', 'JHC') else (lambda z: z)          # Plzeňský, 28 Dec 2026: a row's ends without the distance, as in its stop list
         for i, g in enumerate(x['legs']):
             ent = f'{E(nd(g["fr"]))} <span class="arr">→ {E(nd(s.end(g)))}</span>' + (f'<br><small>as {E(s.L(s.numbers(x, i)[0]))}</small>' if multi else '')
             if g['untimed']: out += f'<tr><td>{ent}</td><td class="n sv">0</td><td class="n">–</td><td>–</td><td class="fit">no timetable, leaves on arrival{(": " + E(g["note"])) if g.get("note") else ""}; {g["rt"]} min</td></tr>'; continue
@@ -126,7 +126,7 @@ class Region:
         """(line number a row starts with, {stop: number from there}): config.json number_changes {Simutrans line: {row: [first number, [[stop, number], ...]]}} where the number changes on the way (Vysočina, 28 Dec 2026)"""
         c = s.CF.get('number_changes', {}).get(x['name'], {}).get(str(i)); return (c[0], dict(c[1])) if c else (x['legs'][i]['lines'][0], {})
     def stops(s, x):
-        li = ''; L = x['legs']; multi = len({l for g in L for l in g['lines']}) > 1 or bool(s.CF.get('number_changes', {}).get(x['name'])); n = 0
+        li = ''; L = x['legs']; multi = (len({l for g in L for l in g['lines']}) > 1 or bool(s.CF.get('number_changes', {}).get(x['name']))) and x['name'] not in s.CF.get('one_number', []); n = 0
         for i, g in enumerate(L):
             nx = L[(i + 1) % len(L)]; full_ = g['stops'][:-1] + [s.end(g)]; joins = nx['stops'][0] == full_[-1]
             seq = g['stops'][:-1] if joins else full_
@@ -163,6 +163,7 @@ class Region:
                   + f'<p class="need">Waits at the ends: {waits}.</p>' + s.stops(y)
                   + '<details><summary>Real departures, whole day</summary>' + ''.join(f'<p><b>{E(re.sub(chr(32) + r"[0-9][.][0-9]$", "", g["fr"]) if s.kraj in ("PLK", "KVK") else g["fr"])} →</b> {s.day(g)}</p>' for g in y['legs'] if not g['untimed'] and (g.get('trips') or not s.clear)) + ''.join(f'<p><b>{E(a)} →</b> {E(b)}</p>' for a, b in s.CF.get('real_rows', {}).get(y['name'], [])) + '<p class="win">' + ('Only the real departures on the road of the row. ' if s.kraj in ('PLK', 'KVK', 'LBK') else '') + 'Bold = on the minute, orange = more than 3 min off.' + (' A bus that starts on the way is listed with the time it would leave the first stop.' if s.clear else '') + '</p></details></div>')
             b += f'<p class="brsub">Buses on {E(y["name"])}</p><ul class="vs">{"".join(s.bus(v, y["name"], l) for v in s.R["lines"][y["name"]])}</ul>'
+        if s.kraj == 'JHC': b = re.sub(r'(rozcestí) \d\.\d(?!\d)', r'\1', b)          # Jihočeský, 28 Dec 2026: no distance anywhere on a card; two turn-offs of one village have it in brackets
         return title or s.L(l), E(full(re.sub(r'^MHD [^:]*: ?', '', c['name']))), f'{E(", ".join(ops))} · licence {", ".join(sorted(set(c["lics"]) | {k for y in x["sim"] for g in y["legs"] for q in g["lines"] for k in s.C[q]["lics"]}))} · {c["trips"]} trips on the day, {c["first"]}–{c["last"]}', need, b
     def pak_html(s):
         r = ''.join(f'<tr><td>{E(t)}<br><span class="pak">{E(p)}</span></td><td class="mono">{("≈ " + E(o) + ("<br>stand-in; the type is not known" if t.startswith("type not known") else "<br>nearest; this paint has no object")) if (t, p) in LIKE else E(o) if ok else ("drawn, not installed yet: " if o in DRAWN else "to draw: ") + E(o) + ("<br>until then ≈ " + E(NEAR[o]) if o in NEAR else "")}</td><td class="n">{n}</td></tr>' for (t, p, o, ok), n in sorted(s.pk.items(), key=lambda x: (x[0][3], -x[1])))
