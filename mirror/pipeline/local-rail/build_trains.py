@@ -29,6 +29,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import boards  # noqa: E402  the Line number block of every card
+import works_2027  # noqa: E402  the long closures of 2027
 
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -415,7 +416,7 @@ def page(key, built_parts, changes):
           + ', '.join(f'{n} to {to} on <a href="/sheet/{sl}" target="_top">{e(pg)}</a>' for n, to, pg, sl in S['full']) + '.</p>') if S.get('full') else '',
          '<p class="small muted">L = odd hours, S = even hours. (x) = request stop. '
          '<span class="wait">Highlighted</span> rows are timed stops with a longer stay. Vehicles = round trip ÷ interval.</p>']
-    nav = ['<a href="#changes">In the game</a>', '<a href="#vehicles">Vehicles</a>']
+    nav = ['<a href="#changes">In the game</a>', '<a href="#vehicles">Vehicles</a>', '<a href="#works">Works in 2027</a>']
     for i, (p, (script, title, intro, olds)) in enumerate(zip(built_parts, S['parts'])):
         nav.append(f'<a href="#part-{i + 1}">{e(title)}</a>')
     h.append('<nav>' + ''.join(nav) + '</nav>')
@@ -466,6 +467,9 @@ def page(key, built_parts, changes):
     h.append('<h2 id="vehicles">Vehicles</h2><div class="scroll"><table><thead><tr><th>Line</th><th>Route</th><th class="n">Every</th>'
              '<th class="n">Round trip</th><th class="n">Vehicles</th></tr></thead>'
              f'<tbody>{rows}<tr class="total"><td colspan="4">All lines</td><td class="n">{tot}</td></tr></tbody></table></div>')
+    wk = works_2027.block({x['id']: (x['name'], '#' + x['id']) for p in built_parts for x in p['lines']})
+    if wk:
+        h.append('<h2 id="works">Works in 2027</h2>' + wk)
     # parts
     for i, (p, (script, title, intro, olds)) in enumerate(zip(built_parts, S['parts'])):
         h.append(f'<h2 id="part-{i + 1}">{e(title)}</h2>' + (f'<p>{e(intro)}</p>' if intro else ''))

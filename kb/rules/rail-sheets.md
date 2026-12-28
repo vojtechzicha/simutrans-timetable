@@ -37,6 +37,7 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   - A number that is gone: look for today's train at the same stations and minute and name it; a typing mistake in the save's number is said as such.
   - Where a change list gives the trains to another line, or deletes the line, the change list wins: put the trains on `HOLD` in `razeni.py` (R61 and S1/S9 around Ostrava, 28 Dec 2026).
   - A new řazení entry turns a green mark amber (`tools/carry-rail-save.mjs` never carries a mark over one).
+- **Works of the year** stand in one list outside the cards (`local-rail/works_2027.py`, closures of two weeks or more from Správa železnic's yearly plan), so that no built mark changes. The train pages and the pages of Praha and Středočeský take it by themselves; other kraje keep their own works lists. The plan's text loses its table rows: a row can stand up to two lines away from its number, so read each entry in the text before it goes on a page.
 - **Vehicles:** full clock round trip, rounded up to a multiple of the interval; vehicles = round trip ÷ interval.
 - Whole minutes only.
 - **Page:** plain, chat-like tables ("I don't love MD-CR - keep it simple as you did here in chat"). Don't restyle city sheets.

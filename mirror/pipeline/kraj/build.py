@@ -9,6 +9,7 @@ import hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import regional
 import importlib.util as _iu
+_w = _iu.spec_from_file_location('works_2027', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'local-rail', 'works_2027.py')); works_2027 = _iu.module_from_spec(_w); _w.loader.exec_module(works_2027)
 _s = _iu.spec_from_file_location('boards', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'local-rail', 'boards.py'))
 boards = _iu.module_from_spec(_s); _s.loader.exec_module(boards)   # the Line number block of every train card (22 Dec 2026)
 HERE = os.path.dirname(os.path.abspath(__file__)); PIPE = os.path.dirname(HERE); ROOT = os.path.dirname(PIPE)
@@ -419,6 +420,9 @@ def build(name):
         if '_h' in x: snav += f'<a href="#{E(x.get("new_id") or x["id"])}">{E(x["nav"])}</a>'
     snav = ''.join(f'<a class="grpl" href="#g-{E(g["id"])}">{E(g["label"])} <b>{len(g["cards"])}</b></a>' for g in sp['groups']) + snav
     top = ''.join(x['_h'] for x in sp['sections'] if x.get('_h') and x.get('place') == 'top'); bot = ''.join(x['_h'] for x in sp['sections'] if x.get('_h') and x.get('place') != 'top')
+    if name in works_2027.PAGES:      # the long closures on the train lines of this page (28 Dec 2026)
+        wk = works_2027.block({m_.group(1): (text_of(re.search(r'<a class="badge[^>]*>[\s\S]*?</a>', m_.group(0)).group(0)), '#t-' + m_.group(1)) for m_ in re.finditer(r'<article[^>]*id="t-([^"]+)"[\s\S]*?</header>', body)})
+        if wk: bot = '<h2 id="works">Train works in 2027</h2>' + wk.replace('<p>', '<p class="sub">').replace('<ul>', '<ul class="sub" style="padding-left:20px">') + bot; snav += '<a href="#works">Train works 2027</a>'
     stats = ''.join(f'<div class="stat"><b>{E(a)}</b><span>{E(b)}</span></div>' for a, b in sp.get('stats', [])) + f'<div class="stat"><b id="nbuilt">–</b><span>of {total} cards in the game</span></div>'
     page = f"""{style}
 {CSS}{boards.CSS}

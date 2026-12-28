@@ -156,7 +156,7 @@ NOT_MODELLED = [
     '<b>Ex6 Cheb trains that start or end at Praha hl. n.</b> (IC 551, 553, 564, 565, 566, 567, 550) and the Ex36 München trains outside the pattern (362 Holešovice 5:13, 365 Plzeň 7:00, 364 Holešovice 19:16 → Plzeň); the München trains leave Holešovice at :06 – :19, so the game uses the :16 of EC 352.',
     '<b>R16 at other minutes:</b> R 751 Plzeň 4:22 → Praha and R 748 Praha 23:44 → Plzeň.',
     '<b>R24 at other minutes:</b> R 1221 Rakovník 5:16 and R 1223 Rakovník 7:25.',
-    '<b>Engineering works</b> (pid.cz and ČD works timetables, checked 2 December 2026): none long-term on these lines in JR2027; the Praha-Radotín – Beroun and Praha-Smíchov works of November 2026 are over.',
+    '<b>Engineering works:</b> the Praha-Radotín – Beroun and Praha-Smíchov works of November 2026 are over; the long closures of 2027 (R26, R24) are listed above under Works in 2027.',
 ]
 SHARED = {
     A_PL: [

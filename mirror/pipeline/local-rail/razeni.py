@@ -16,7 +16,8 @@ TYPO = {'Os 2781': 'Os 2871', 'R 11241': 'R 1124', 'R 1140': 'R 1440'}
 GONE = {'LE 412', 'LE 1214', 'LE 1215', 'Sp 1621', 'Sp 1622', 'Sp 1623', 'Sp 1624'}
 HOLD = {**dict.fromkeys(('Sp 1621', 'Sp 1622', 'Sp 1623', 'Sp 1624', 'Os 2946', 'Os 2781', 'Os 2868'), 'the line becomes another service, its card says which train goes where (ODIS, KHK, 28 Dec 2026)'),
         **dict.fromkeys(('Os 3421', 'Os 3422', 'Os 3425', 'Os 3426'), 'the line is to be deleted (ODIS, KHK, 28 Dec 2026)'),
-        **dict.fromkeys(('Sp 1762', 'Sp 1773'), 'Sp340/2 is to be deleted (IDS JMK, Pardubice, card S6 Sp on Vyškovsko, 28 Dec 2026)')}      # the change list of the card already says what becomes of these trains
+        **dict.fromkeys(('Sp 1762', 'Sp 1773'), 'Sp340/2 is to be deleted (IDS JMK, Pardubice, card S6 Sp on Vyškovsko, 28 Dec 2026)'),
+        'Os 4120': 'goes to S6 Nemotice as it is (IDS JMK, Pardubice, 28 Dec 2026)'}      # the change list of the card already says what becomes of these trains
 MISSING = ()      # types a new formation needs that the pakset does not have: ordered from Art, the card says so (Bp100.9, B9mnopuz, Bdmtee265 and 266 are in since 28 Dec 2026)
 CARD = {'l2r': ([1523], 'Rájec'), 'l9': ([1148], 'Břeclav'), 'l6': ([711], 'Uherské Hradiště'), 'l56': ([2355, 713], 'Staré Město'), 's12': ([437], 'Poříčany'), 's35': ([1739], 'Turnov'), 'o-s2': ([1794, 2522], 'Mosty'),
         'ld-ex4-warszawa': ([2157, 2625], 'Warszawa'),
