@@ -171,7 +171,7 @@ NOT_MODELLED = [
     '<b>V51:</b> the morning pair Městec Králové – Nový Bydžov. Luková and Zachrašťany have trains only before 8:00 and after 21:00, so no card stops there.',
     '<b>Kopidlno – Libáň – Dolní Bousov</b> (your empty Os063/1 and Os063/2) and <b>V5 Praha – Jičín – Turnov</b> (your empty Sp061): no workday trains.',
     '<b>On other pages:</b> R10, R14 and 032 on Trutnovsko; V2, V21 and V23 on Rychnovsko; 031 Stéblová and 031 Pohřebačka on Pardubicko; S21 Nymburk – Jičín on Nymbursko; S36 Mladá Boleslav – Mladějov v Čechách on Mladoboleslavsko.',
-    '<b>L3 Liberec – Turnov – Stará Paka (– Dvůr Králové nad Labem – Jaroměř):</b> belongs to the Liberecký kraj, which has no page yet. Until then Bělá u Staré Paky, where only L3 stops, has no train.',
+    '<b>L3 Liberec – Turnov – Stará Paka (– Dvůr Králové nad Labem – Jaroměř):</b> on Semilsko. It is the only train of Bělá u Staré Paky.',
 ]
 SHARED = {
     A_020: ['From Hradec Králové to Chlumec nad Cidlinou at :35 every hour. At Chlumec it meets V41 and V51.'],

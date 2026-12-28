@@ -174,7 +174,7 @@ NOT_MODELLED = [
     '<b>V42:</b> the early pair Trutnov – Stará Paka, Jilemnice 4:32 – Kunčice nad Labem and Vrchlabí 21:47 – Jilemnice.',
     '<b>V34:</b> Teplice nad Metují – Horní Adršpach and back (early and late).',
     '<b>On other pages:</b> V41 Kolín – Trutnov on Hradecko · Jičínsko; V3 Hradec Králové – Broumov (it rides with 032 to Starkoč) and V30 on Náchodsko; 020 and 031 on Hradecko · Jičínsko.',
-    '<b>L3 Liberec – Turnov – Stará Paka – Dvůr Králové nad Labem – Jaroměř:</b> belongs to the Liberecký kraj, which has no page yet. Until then Borovnice, Borovnička, Mostek, Bílá Třemešná, Žireč and Kuks, where by day only L3 stops, have no train; Dvůr Králové nad Labem has R14.',
+    '<b>L3 Liberec – Turnov – Stará Paka – Dvůr Králové nad Labem – Jaroměř:</b> on Semilsko. By day it is the only train of Borovnice, Borovnička, Mostek, Bílá Třemešná, Žireč and Kuks.',
 ]
 SHARED = {
     A_R10: ['Praha – Hradec Králové every hour: from Praha hl. n. at :17, from Hradec Králové at :08. Every second train runs on to Trutnov.'],

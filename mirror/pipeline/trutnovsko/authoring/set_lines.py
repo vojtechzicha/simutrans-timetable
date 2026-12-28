@@ -400,7 +400,7 @@ CHECKS = [
 STATE = [
  ['in', 'Dvůr Králové nad Labem: bus station rebuilt', 'Until about summer or autumn 2027 the buses leave from Dobrovského street and most of them also call at 17. listopadu. Modelled as it runs.'],
  ['in', 'Winter season', 'The Špindlerův Mlýn lines run from 12 December 2026: Skibus 2 and 3 to 14 March 2027, 696001 and Skibus 1 to 29 March 2027. Of the other lines only one coach differs: 169223 leaves Pec at 16:45 in January to March (and July, August), otherwise at 17:10.'],
- ['out', 'Lines of other pages in these towns', '405 is on Mladoboleslavsko, 425 on Nymbursko, 107, 520, 530 and 536 on Hradecko · Jičínsko, 300, 312, 314, 341, 351, 371 + 408, 411 and 421 on Náchodsko. The lines from Semily, Jilemnice and Liberec (941, 949, 960, 963, 964, 965) are not on a page yet.'],
+ ['out', 'Lines of other pages in these towns', '405 is on Mladoboleslavsko, 425 on Nymbursko, 107, 520, 530 and 536 on Hradecko · Jičínsko, 300, 312, 314, 341, 351, 371 + 408, 411 and 421 on Náchodsko. The lines from Semily, Jilemnice and Liberec (941, 949, 960, 963, 964, 965) are on Semilsko.'],
  ['in', 'Timetables valid from 13 December 2026', 'Every other line runs its regular timetable, but for the coach 690102: until 30 June 2027 it leaves out Jičín, Nové Město, Lidické nám. (Ruská street is rebuilt).']]
 
 c['lines'] = LINES; c['unmodelled'] = UNMODELLED; c['coverage_exceptions'] = EXCEPTIONS; c['owner_checks'] = CHECKS; c['network_state'] = STATE

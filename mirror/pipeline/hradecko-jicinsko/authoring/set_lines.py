@@ -449,7 +449,7 @@ c['owner_checks'] = [
 c['network_state'] = [
  ['in', 'Timetables valid from 13 December 2026', 'Every line runs its regular timetable, except the road works named under To check.'],
  ['out', 'Lines of other pages that serve these towns', '405, 412, 713, 714, 718, 723, 724, 725 and 735 are on Mladoboleslavsko, 425, 585, 598 and 853 on Nymbursko, 607, 622 and the other lines from Pardubice on Pardubicko, 533 on Kutnohorsko, 406 and 522 on Trutnovsko, 111, 115 and 264 on Rychnovsko, 305, 312 and 330 on Náchodsko. '
-  '350, 365, 501 and 502 from Semily and Turnov (Jičín, Valdice, Železnice, Libuň, Sobotka) are not on a page yet.']]
+  '350, 365, 501 and 502 from Semily and Turnov (Jičín, Valdice, Železnice, Libuň, Sobotka) are on Semilsko.']]
 sys.path.insert(0, os.path.join(PIPE, 'audit')); from history import clean_config; clean_config(c)
 json.dump(c, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('lines set:', len(LINES), 'Simutrans lines:', sum(len(x['sim']) for x in LINES.values()))

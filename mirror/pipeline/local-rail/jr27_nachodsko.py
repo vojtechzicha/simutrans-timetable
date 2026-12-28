@@ -145,7 +145,7 @@ NOT_MODELLED = [
     '<b>V31:</b> the early and late trains Starkoč – Náchod and Náchod – Starkoč (Náchod 20:08 – Starkoč runs Monday to Thursday only).',
     '<b>V25:</b> the early Os Týniště nad Orlicí – Hronov, Choceň 21:02 – Náchod, the run of the 19:21 from Náchod beyond Týniště nad Orlicí to Choceň, the morning pair Náchod – Hronov, and the morning pair of Dobruška.',
     '<b>On other pages:</b> R10, 032 and V34 Trutnov – Adršpach – Teplice nad Metují on Trutnovsko; 031 on Hradecko · Jičínsko; V22 Týniště nad Orlicí – Choceň on Rychnovsko.',
-    '<b>L3 Liberec – Stará Paka – Jaroměř:</b> belongs to the Liberecký kraj, which has no page yet. Until then Jaroměř zastávka, where by day only L3 stops, has no train.',
+    '<b>L3 Liberec – Stará Paka – Jaroměř:</b> on Semilsko. By day it is the only train of Jaroměř zastávka.',
 ]
 SHARED = {
     A_B: ['Starkoč – Broumov every hour: V3 at L:42 with the train from Hradec Králové, V30 at S:42 after R10. From Broumov at L:02 (V3) and S:01 (V30). The two directions cross at Náchod and at Teplice nad Metují.'],

@@ -308,7 +308,7 @@ def other_pages():
 
 
 ELSEWHERE = {  # trains on no card, named under Left out on the page they belong to: (page, why): trains
-    ('Liberecký kraj', 'L3 Liberec – Stará Paka (– Jaroměř): no page yet'): '1290 1293 5402 5403 5405 5407 5408 5409 5410 5411 5412 5413 5414 5415 5417 5418 5419 5421 5422 5424 5425 5426',
+    ('Semilsko', 'L3 Liberec – Stará Paka (– Jaroměř)'): '1290 1293 5402 5403 5405 5407 5408 5409 5410 5411 5412 5413 5414 5415 5417 5418 5419 5421 5422 5424 5425 5426',
     ('Pardubicko', '031 Pardubice centrum – Hradec Králové: early, late and single trains'): '6220 6221 6222 6223 6224 6225 6226 6227 6229 6230 6231 6232 6233 6234 6235 6236 6237 6238 6239 6240 6241 6243 '
         '6244 6246 6247 6248 6249 6250 6251 6252 6253 6254 6255 6256 6257 6258 6259 6260 6261',
     ('Nymbursko', 'S21 Nymburk – Jičín: early, late and short trains'): '1550 15600 15601 15602 15603 15605 15606 15608 15609 15611 15612 15613 15614 15615 15616 15617 15618 15619 15620 15621 15622 15623 '
