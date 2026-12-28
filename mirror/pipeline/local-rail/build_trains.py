@@ -57,6 +57,9 @@ SHEETS = {
     'long': {
         'out': 'Trains long distance.html', 'title': 'Trains: long distance',
         'covers': 'The long-distance trains in the game: Ex, R, IC, Leo Express and RegioJet lines with a national number.',
+        # lines cut at the end of the game's track whose whole route has a card on a kraj page: (name, to, page, slug)
+        'full': [('R15', 'Cheb', 'Karlovarsko', 'karlovarsko'), ('R16', 'Klatovy', 'Klatovsko', 'klatovsko'), ('R20', 'Děčín', 'Děčínsko · Ústecko', 'decinsko-ustecko'), ('Ex5', 'Bad Schandau', 'Děčínsko · Ústecko', 'decinsko-ustecko'),
+                 ('Ex6', 'Cheb', 'Chebsko', 'chebsko'), ('Ex36', 'Furth im Wald', 'Domažlicko', 'domazlicko')],
         'parts': [],
     },
 }
@@ -408,6 +411,8 @@ def page(key, built_parts, changes):
          'Stations keep the real minute (no loop rule on rail). Leave up to: 30 min on lines every 120 or more, '
          'automatic on the others.</p>',
          boards.CSS + f'<!--lineno--><p>{boards.HOW}</p><!--/lineno-->',
+         ('<p><b>When you build on beyond your track:</b> the whole line has a card on another page: '
+          + ', '.join(f'{n} to {to} on <a href="/sheet/{sl}" target="_top">{e(pg)}</a>' for n, to, pg, sl in S['full']) + '.</p>') if S.get('full') else '',
          '<p class="small muted">L = odd hours, S = even hours. (x) = request stop. '
          '<span class="wait">Highlighted</span> rows are timed stops with a longer stay. Vehicles = round trip ÷ interval.</p>']
     nav = ['<a href="#changes">In the game</a>', '<a href="#vehicles">Vehicles</a>']
