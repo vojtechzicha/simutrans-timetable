@@ -386,19 +386,19 @@ def WHEN():
     return data()['save'].get('_when', 'your save')
 
 
-def formations(cid):
+def formations(cid, sec=''):
     """the řazení changes of this card's trains in the save (razeni.py, data/razeni/changes.json), '' when there are none"""
     if not _RZ:
         f = os.path.join(HERE, 'data', 'razeni', 'changes.json')
         _RZ.update(json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {'lines': {}, 'cards': {}})
-    R = _RZ; ids = [str(i) for i in R['cards'].get(cid) or data()['map'].get(cid, [])]
+    R = _RZ; own, at = R['cards'].get(cid, (None, '')); M = data()['map']; ids = dict.fromkeys(str(i) for i in ((own if not sec or at in _clean(sec) else []) if own else []) + M.get(cid, []) + M.get(cid + '-built', []))
     out = ''.join(f'<p class="lnt">{E(R["lines"][i]["name"])}</p><ul class="lnt">' + ''.join(f'<li>{E(x)}</li>' for x in R['lines'][i]['items']) + '</ul>' for i in ids if i in R['lines'])
     return f'<!--razeni--><div class="lno rz"><b>Řazení changes, against your save of {E(R["_when"])}</b>{out}</div><!--/razeni-->' if out else ''
 
 
 def block(sec, cid, full=None, info=None):
     """what stands under the heading of a train card: its line numbers and the řazení changes"""
-    return line_numbers(sec, cid, full, info) + formations(cid)
+    return line_numbers(sec, cid, full, info) + formations(cid, sec)
 
 
 def line_numbers(sec, cid, full=None, info=None):

@@ -16,7 +16,8 @@ TYPO = {'Os 2781': 'Os 2871', 'R 11241': 'R 1124', 'R 1140': 'R 1440'}
 GONE = {'LE 412', 'LE 1214', 'LE 1215', 'Sp 1621', 'Sp 1622', 'Sp 1623', 'Sp 1624'}
 HOLD = {}
 MISSING = ('Bdmtee265', 'Bdmtee266', 'B9mnopuz', 'Bp100.9')      # not in the pakset on 28 Dec 2026, ordered from Art; take a name out when its object is in
-CARD = {'l2r': [1523], 'l9': [1148], 'l6': [711], 'l56': [2355, 713], 's12': [437], 's35': [1739], 'o-s2': [1794, 2522], 'ld-ex4-warszawa': [2157, 2625]}      # cards whose save lines boards.save_map() does not know
+CARD = {'l2r': ([1523], 'Rájec'), 'l9': ([1148], 'Břeclav'), 'l6': ([711], 'Uherské Hradiště'), 'l56': ([2355, 713], 'Staré Město'), 's12': ([437], 'Poříčany'), 's35': ([1739], 'Turnov'), 'o-s2': ([1794, 2522], 'Mosty'),
+        'ld-ex4-warszawa': ([2157, 2625], 'Warszawa')}      # cards whose save lines boards.save_map() does not know, and a station of the card: L6 and L9 of the Liberecký kraj have the same ids
 PAIR = {'Os091/2 ', 'Os091/2a'}      # S4: the second unit Praha - Kralupy is a line of its own, coupled
 ENG = {'193', '384', '380', '162', '186', '362', '362.2', '388.2', '386', '750.7', '754', '1216', '361.1', 'EU44', 'EU200'}
 SAME = {'Bdtn757': 'Bdtn756', '6193': '193', 'Bk000_D': 'Bk000', '1293': '193'}      # one object in the pakset, or one engine under two names
