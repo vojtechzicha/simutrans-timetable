@@ -50,6 +50,6 @@ NETWORK = [
  ['in', '450 for the trains of the right bank', 'The trains Ústí-Střekov – Děčín (U7) no longer run on workdays; three more pairs of 450 run instead.'],
  ['out', '001435 Hřensko, Mezná – Schmilka, 433 Děčín – Sněžník, 441 Česká Kamenice – Hřensko, 471 Ústí nad Labem – Sněžník, 469 Česká Lípa – Jetřichovice', 'Tourist lines; none of them runs on a workday in January.'],
  ['out', '510901 Rumburk – Varnsdorf – Česká Lípa – Praha', 'A coach that runs only on Fridays (Rumburk 13:00, Praha 17:00) until 11 April 2027.'],
- ['out', '290, 460, 461 and 462 from Česká Lípa and Nový Bor to Žandov, Česká Kamenice and Děčín', 'Lines of the Liberecký kraj.'],
+ ['out', '290, 460, 461 and 462 from Česká Lípa and Nový Bor to Žandov, Česká Kamenice and Děčín', 'On the Českolipsko page.'],
  ['out', '480 and 524 at Chlumec and 488 Teplice – Ústí nad Labem', 'On the Teplicko · Mostecko page.'],
  ['out', '622 Litoměřice – Rýdeč, 623 and 632 at Lovečkovice, 097 at Radejčín', 'On the Litoměřicko page.']]

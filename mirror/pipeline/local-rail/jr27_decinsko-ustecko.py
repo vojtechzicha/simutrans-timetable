@@ -84,7 +84,7 @@ NOT_MODELLED = [
     '<b>U8 early and late:</b> Děčín 1:30 – Česká Kamenice and back 3:51.',
     '<b>Night train 453 Bruxelles – Praha:</b> Děčín hl. n. 9:38, Ústí nad Labem hl. n. 10:08, on Tuesday, Thursday and Saturday.',
     '<b>U28 early and late:</b> Dolní Poustevna 4:38 and 5:48 – Rumburk and back 20:40 and 22:27; Děčín 4:34 – Dolní Žleb and back 4:52; Děčín 22:41 – Bad Schandau and back 23:51.',
-    '<b>L2 Děčín – Česká Lípa – Liberec, R14 Ústí nad Labem – Liberec, L4 Rumburk – Mladá Boleslav, L7 Liberec – Varnsdorf – Seifhennersdorf and R22 Kolín – Rumburk</b> come with the Liberecký kraj.',
+    '<b>L2 Děčín – Česká Lípa – Liberec, R14 Ústí nad Labem – Liberec, L4 Rumburk – Mladá Boleslav and R22 Kolín – Rumburk:</b> on the Českolipsko page. <b>L7 Liberec – Varnsdorf – Seifhennersdorf:</b> on Liberecko · Frýdlantsko.',
 ]
 SHARED = {
     A_081: ['Děčín hl. n. – Benešov nad Ploučnicí also has L2 and R14: out of Děčín at :42 to :45 and in at :10 most hours. U8 is out at :35 and in at :19.',
