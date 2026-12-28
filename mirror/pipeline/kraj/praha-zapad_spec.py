@@ -1,7 +1,7 @@
 """sheets/praha-zapad.json: the Praha-západ page (17 Dec 2026), in the form of the approved Benešovsko pilot.
 
 Run from kraj/:  python3 praha-zapad_spec.py && python3 build.py praha-zapad && python3 check.py praha-zapad && python3 benesovsko_check.py praha-zapad
-Cards (repo data/kraje.json): every card of PID Praha-západ word for word; Trains: PID S54, S65 Hostivice, S65, S49 as they are. The 210 trains
+Cards (repo data/kraje.json): every card of PID Praha-západ word for word; Trains: PID S54, S65 Hostivice, S65, S49 and 210 Čisovice as they are. The other 210 trains
 (S8 / S88) run mostly in this okres, but the plan puts them on Benešovsko and Příbramsko: the train group says so.
 Sections: those of PID Praha-západ a builder needs (with "On the Prague bus sheet", renamed "On the Praha: buses page"; Not modelled and To check with owner quotes and method
 names cut, 362's reason corrected), "Trains not modelled", "Every line of the okres" (every line with a stop in okres Praha-západ, with its page),
@@ -24,8 +24,8 @@ lines = ('<h2 id="lines">Every line of the okres</h2>' + LI(
     '<b>On the Benešovsko page:</b> 332, 337, 339, 488, 752, 753, X390. <b>On the Příbramsko page:</b> 314, 317, 319, 360, 361, 437.',
     '<b>On the Kladensko page:</b> 306, 307, 322, 342, 350, 365, 386, 414, 429, 622, 858. <b>On the Mělnicko page:</b> 316, 857. '
     '<b>On the Praha-východ page:</b> 335, 357, 385, 765. <b>On the Berounsko · Rakovnicko page:</b> 380, 637.',
-    '<b>Trains elsewhere:</b> 210 Čerčany + Čisovice (Benešovsko) and 210 Čerčany + Dobříš (Příbramsko), through Vrané nad Vltavou, Davle, '
-    'Jílové u Prahy, Čisovice and Mníšek pod Brdy; S7, S7 Řevnice, S6 and R24 (Berounsko · Rakovnicko); S5 + S45 and R45 (Kladensko, '
+    '<b>Trains elsewhere:</b> 210 Čerčany (Benešovsko) through Vrané nad Vltavou, Davle and Jílové u Prahy, 210 Dobříš (Příbramsko) through '
+    'Vrané nad Vltavou, Čisovice and Mníšek pod Brdy; S7, S7 Řevnice, S6 and R24 (Berounsko · Rakovnicko); S5 + S45 and R45 (Kladensko, '
     'through Hostivice); S4 and S4 Ústí (Mělnicko).',
     '<b>Left out:</b> 751 Řevnice – Mořina (one trip, 7:08; its stops are on 311 and 672); 308 (its afternoon trips run over stops of other '
     'lines, see Not modelled); night lines 951, 954, 956, 957, 960, 962. 362: its afternoon trips are on card 332 (Benešovsko page), Simutrans line 332 Neveklov.'))
@@ -76,8 +76,8 @@ sp = dict(
     stats=T.stats_of(SRC),
     groups=[dict(id='bus', label='Buses', title='Regional buses', mode='bus', cards=[[SRC, i] for i in bus]),
             dict(id='rail', label='Trains', title='Trains', mode='rail', cards=[['trains-pid', i] for i in rail],
-                 sub='The 210 trains through Vrané nad Vltavou, Davle, Jílové u Prahy, Čisovice and Mníšek pod Brdy are on the Benešovsko page '
-                     '(210 Čerčany + Čisovice) and the Příbramsko page (210 Čerčany + Dobříš); S7, S6 and R24 on Berounsko · Rakovnicko, '
+                 sub='The other 210 trains are on the Benešovsko page (210 Čerčany, through Davle and Jílové u Prahy) and on the Příbramsko page '
+                     '(210 Dobříš, through Čisovice and Mníšek pod Brdy); S7, S6 and R24 on Berounsko · Rakovnicko, '
                      'S5 and R45 on Kladensko, S4 on Mělnicko.')],
     sections=[src_sec('stations', 'Transfer stops'), src_sec('checks', 'To check'), src_sec('prague', 'On the Praha: buses page'),
               src_sec('unmodelled', 'Not modelled'), rail_nm, dict(id='lines', nav='Every line', html=lines),

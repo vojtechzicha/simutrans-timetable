@@ -2,7 +2,7 @@
 
 Run from kraj/:  python3 pribramsko_spec.py && python3 build.py pribramsko && python3 check.py pribramsko && python3 benesovsko_check.py pribramsko
 Cards (repo data/kraje.json): every card of PID Příbramsko word for word (Příbram town lines 305xxx in their own group), Trains: PID S60 and
-Os Březnice – Čimelice as they are, 210 Čerčany + Dobříš by adapters/pribramsko.py with a lead naming the rest of the circuit (on Benešovsko).
+Os Březnice – Čimelice as they are, 210 Dobříš by adapters/pribramsko.py with a lead naming the other 210 lines.
 Sections: those of PID Příbramsko a builder needs (Not modelled and To check with owner quotes and method names cut, 565's reason corrected),
 "Trains not modelled", "Every line of the okres" (every line with a stop in okres Příbram, with its page) and through buses (PID GTFS block_id
 of 15 Dec, 2 Nov live map). Text helpers: benesovsko_text.py."""
@@ -16,8 +16,8 @@ bus = [c[1] for c in cards if c[0] == SRC]
 TOWN = {'l-501', 'l-502', 'l-503', 'l-505', 'l-506', 'l-507', 'l-508'}          # MHD Příbram, licences 305xxx
 rail = [c[1] for c in cards if c[0] == 'trains-pid']
 import benesovsko_text as T
-LEAD = {'l210d': 'Two Simutrans lines share these trains: together they leave Praha hl. n. every hour, at :25 to Čisovice or Dobříš and at :55 '
-                 'to Čerčany. This line runs one hour in four; <b>210 Čerčany + Čisovice</b>, on the Benešovsko page, runs the other three.'}
+LEAD = {'l210d': 'One hour in four at :25 from Praha hl. n.; the other three are <b>210 Čisovice</b> on the Praha-západ page, so together a train leaves every hour. '
+                 'S8 to Čerčany is <b>210 Čerčany</b> on the Benešovsko page.'}
 lab = lambda ids: [b.text_of(b.inner('a', b.src(SRC).article(i), 'badge')) for i in ids]
 rn = [b.text_of(b.inner('h3', b.src('trains-pid').section(i))).split(' · ')[0] for i in rail]
 LI = T.LI

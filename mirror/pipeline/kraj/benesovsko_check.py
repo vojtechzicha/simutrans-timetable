@@ -31,7 +31,7 @@ COVER = {
 TRAINS = {'benesovsko': {'1090': ['s220'], '1009': ['s9m', 's9b'], '1099': ['s222'], '1098': ['s223'], '1080': ['l212', 'l212s'],
                          '1149': ['r49', 'r49o'], '1008': ['l210c']},
           'pribramsko': {'1088': ['l210d'], '1060': ['s60']},
-          'praha-zapad': {'1049': ['s49'], '1065': ['s65', 's65h'], '1054': ['s54'],
+          'praha-zapad': {'1049': ['s49'], '1065': ['s65', 's65h'], '1054': ['s54'], '1088': ['l210z'],
                           'Středočeský kraj: Hostivice – Praha-Zličín': []}}   # Os 25981 4:30: Trains: PID lists it (coverage-6 "Hostivice – Praha-Zličín
                                                                                # not modelled (listed)", notmodelled-6 "S65: the early and late trains that
                                                                                # start or end at Praha-Zličín or Hostivice"); this page carries that item
@@ -39,7 +39,7 @@ TRAIN_NM = {'praha-zapad': ['S65: the early and late trains that start or end at
 # plan trains of other sheets with stops in this okres (structure.json mix): the card names the page's "Every line" must give
 TRAIN_ELSE = {'benesovsko': {'17': ['R17', 'Ex7'], '1080': ['212 Havlíčkův Brod']},
               'pribramsko': {'1098': ['223'], '3160': ['S60 trains Blatná – Strakonice']},
-              'praha-zapad': {'1008': ['210 Čerčany + Čisovice'], '1088': ['210 Čerčany + Dobříš'], '1007': ['S7', 'S7 Řevnice'], '1006': ['S6'],
+              'praha-zapad': {'1008': ['210 Čerčany'], '1088': ['210 Dobříš'], '1007': ['S7', 'S7 Řevnice'], '1006': ['S6'],
                               '24': ['R24'], '1005': ['S5 + S45'], '1145': ['R45'], '1004': ['S4', 'S4 Ústí']}}
 # not this okres: the plan matched a namesake station or stop (or the train has one stop visit here and no card anywhere)
 # (after the review of 17 Dec 2026, 2nd round) train cards that must not be named under "Trains elsewhere": no station in the okres

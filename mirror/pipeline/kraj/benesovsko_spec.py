@@ -4,8 +4,8 @@ Run from kraj/:  python3 benesovsko_spec.py && python3 build.py benesovsko && py
 Idempotent: it rewrites only what the plan or the coverage needs and keeps the rest of the approved pilot spec.
 - slug / page_title / output / status of a real page;
 - R17 and Ex7 (trains-long-distance, full / built parts) leave: the plan (cr-plan plan.json) gives them to Českobudějovicko;
-- 210 Čerčany + Čisovice and 212 are drawn by adapters/benesovsko.py with a lead naming where the rest of the line is
-  (210 Čerčany + Dobříš on Příbramsko, 212 Havlíčkův Brod on Havlíčkobrodsko);
+- 210 Čerčany and 212 are drawn by adapters/benesovsko.py with a lead naming where the rest of the line is
+  (210 Dobříš on Příbramsko, 210 Čisovice on Praha-západ, 212 Havlíčkův Brod on Havlíčkobrodsko);
 - sections: "Every line of the okres" (every line with a stop in okres Benešov, pid-regional stop_okres / stop_lines, and the plan's trains,
   each with the page its card is on), "Buses that run on as another line" (PID GTFS block_id of 15 Dec and the 2 Nov live map) and
   "Trains not modelled" (Trains: PID); Not modelled and To check carried with owner quotes and method names cut (benesovsko_text.carried),
@@ -20,10 +20,7 @@ import benesovsko_text as T
 sp.update(stats=T.stats_of('pid-benesovsko'), slug='benesovsko', status='active', page_title='Benešovsko', output='Benešovsko.html', title='Benešovsko', how=T.HOW,
           lede='The town buses of Benešov and the regional buses and trains of okres Benešov; the lines of the okres that are on other pages '
                'are listed under Every line. Buses as seen on Monday 2 Nov 2026, trains of an ordinary workday in January 2027.')
-TWO = ('Two Simutrans lines share these trains: together they leave Praha hl. n. every hour, at :25 to Čisovice or Dobříš and at :55 '
-       'to Čerčany.')
-LEAD = {'l210c': f'{TWO} This line runs three hours in four; <b>210 Čerčany + Dobříš</b>, on the Příbramsko page, runs the fourth '
-                 '(Praha hl. n. 14:25 to Dobříš, 13:55 to Čerčany).',
+LEAD = {'l210c': 'S8 only. The S88 trains, at :25 from Praha hl. n., are lines of their own: <b>210 Čisovice</b> on the Praha-západ page and <b>210 Dobříš</b> on the Příbramsko page.',
         'l212': 'The rest of 212, <b>212 Havlíčkův Brod</b> (Zruč nad Sázavou – Havlíčkův Brod), is on <a href="/sheet/havlickobrodsko" target="_top">Havlíčkobrodsko</a>.'}
 for g in sp['groups']:
     if g['id'] != 'rail': continue
@@ -47,7 +44,7 @@ lines = ('<h2 id="lines">Every line of the okres</h2>' + LI(
     f'<b>On this page:</b> town lines {", ".join(x.replace("MHD Benešov ", "") for x in labels("pid-benesovsko", town))}; '
     f'regional {", ".join(labels("pid-benesovsko", bus))}; trains {", ".join(rn)}.',
     '<b>On the Příbramsko page:</b> 454 Tábor – Sedlec-Prčice – Sedlčany, 518, 519 Sedlčany – Votice, 556 and 754 Příbram – Sedlčany – Benešov; '
-    'the train 210 Čerčany + Dobříš.',
+    'the train 210 Dobříš. <b>On the Praha-západ page:</b> the train 210 Čisovice.',
     '<b>On the Kutnohorsko page:</b> 402, 770, 771, 773, 845. <b>On the Kolínsko page:</b> 487, 821. <b>On the Pelhřimovsko page:</b> '
     '410 Počátky – Pelhřimov – Praha (card 350410), the coach 804 Kamenice nad Lipou – Pelhřimov – Praha (card 350804). '
     '<b>On the Třebíčsko page:</b> the coach 802 Třebíč – Praha – Špindlerův Mlýn (card 790802). <b>No card yet:</b> 458 Jistebnice – Borotín (Táborsko).',
