@@ -33,6 +33,11 @@ byL = {}
 for gl in G['lines']:
     m = re.match(r'100(\d{3})', gl['name'])
     if m: byL.setdefault(str(int(m.group(1))), []).append(gl)
+# single lines read from a newer save (config game_newer, 28 Dec 2026: Mělnicko, being built)
+_N = SH.get('game_newer', {}).get(OID)
+if _N:
+    _G = json.load(open(os.path.join(PIPE, _N['file']), encoding='utf-8'))['lines']
+    for q in _N['lines']: byL[q] = [gl for gl in _G if str(int(gl['name'][3:6])) == q]
 out = {}
 for L, c in C.items():
     lab = c.get('label', L); num = lab if lab.isdigit() else None

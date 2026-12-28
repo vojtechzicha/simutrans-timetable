@@ -590,7 +590,11 @@
        "to": "Praha, Kobylisy",
        "at": [
         "17:03"
-       ]
+       ],
+       "stops_via": [
+        "Klecany, D8 Park"
+       ],
+       "rt": 32
       }
      ],
      "why": "Kobylisy 12:28, 14:28, 16:28, 18:28 → Odolena Voda → Úžice, 29 min; Úžice 13:03, 15:03, 17:03, 19:03 back, 32 min. 1 bus."
@@ -746,7 +750,7 @@
     "Mimoň, Žitavská",
     "Jablonné v Podj., železniční stanice"
    ],
-   "note": "Jablonné v Podj. – Mimoň – Ralsko – Doksy – Dubá – Mělník – Praha, Letňany (ČSAD Liberec, Liberecký kraj licence). Three buses leave Letňany 12:00–20:00: 12:30, 15:00 and 17:00 to Mimoň; Mimoň 9:25, 11:25 and 14:26 run to Praha. All six are typed on their real minutes; the 9:25, 11:25 and 12:30 really start or end at Mimoň, autobusové stanoviště, one stop short of Žitavská. Jablonné 14:40 → Doksy is a line of its own. Every stop beyond Dubá is in Liberecký kraj and only on 410.",
+   "note": "Jablonné v Podj. – Mimoň – Ralsko – Doksy – Dubá – Mělník – Praha, Letňany (ČSAD Liberec, Liberecký kraj licence). Three buses leave Letňany 12:00–20:00: 12:30, 15:00 and 17:00 to Mimoň; Mimoň 9:25, 11:25 and 14:26 run to Praha. All six are typed on their real minutes. The 12:30 really ends and the 9:25 and 11:25 start at Mimoň, autobusové stanoviště; here all run from and to Žitavská, one stop further, 4 minutes earlier. Jablonné 14:40 → Doksy is a line of its own. Between Dubá and Mimoň only 410 runs; at Mimoň also 427 (Mladoboleslavsko page).",
    "sim": [
     {
      "name": "410",
@@ -765,13 +769,13 @@
        "fr": "Mimoň, Žitavská",
        "to": "Praha, Letňany",
        "at": [
-        "9:25",
-        "11:25",
+        "9:21",
+        "11:21",
         "14:26"
        ]
       }
      ],
-     "why": "Letňany 12:30, 15:00, 17:00 → Mělník → Dubá → Nový Berštejn → Doksy → Hradčany → Boreček → Mimoň, Žitavská, 120 min; Mimoň, Žitavská 9:25, 11:25, 14:26 (again 17:25, 19:25) → Letňany, 129 min. Every 480, 3 buses."
+     "why": "Letňany 12:30, 15:00, 17:00 → Mělník → Dubá → Nový Berštejn → Doksy → Hradčany → Boreček → Mimoň, Žitavská, 120 min; Mimoň, Žitavská 9:21, 11:21, 14:26 (again 17:21, 19:21) → Letňany, 129 min. Every 480, 3 buses."
     },
     {
      "name": "410 Jablonné",
@@ -1402,7 +1406,7 @@
     "Kanina",
     "Mšeno"
    ],
-   "note": "Mělník – Lhotka – Střemy – Nebužely – Řepín or Kanina – Mšeno (and Řepín – Mělnické Vtelno). Out of Mělník 12:00–20:00 seven buses run, at no fixed minute: 12:05, 13:05, 14:45, 16:30 and 18:34 to Mšeno, 15:15 to Mělnické Vtelno, 17:20 to Řepín. Seven run back: Řepín 12:00, Mšeno 12:55, 14:10, 15:30, 17:29, 19:10 and Mělnické Vtelno 16:20. The Mšeno trips run through Řepín or through Kanina. Simplified: 668 runs every hour, out through Řepín and back through Kanina, and the Mělnické Vtelno trip has a line of its own. The school shuttle Mšeno, škola 13:58 → Řepín, 14:12 back to Mšeno goes on at once as 690 14:29 to Kadlín and 14:42 back: Simutrans line 668 + 690.",
+   "note": "Mělník – Lhotka – Střemy – Nebužely – Řepín or Kanina – Mšeno (and Řepín – Mělnické Vtelno). Out of Mělník 12:00–20:00 seven buses run, at no fixed minute: 12:05, 13:05, 14:45, 16:30 and 18:34 to Mšeno, 15:15 to Mělnické Vtelno, 17:20 to Řepín. Seven run back: Řepín 12:00, Mšeno 12:55, 14:10, 15:30, 17:29, 19:10 and Mělnické Vtelno 16:20. All Mšeno trips pass Kanina; the 13:05, 16:30 and 18:34 go through Řepín first. Simplified: 668 runs every hour, out through Řepín and Kanina and back through Kanina, and the Mělnické Vtelno trip is a line of its own every 4 hours, which also stands for the 12:00 from Řepín. Two trips between Mšeno and Řepín are typed as they run: 13:59 on 668 + 690 (the bus goes on at once as 690 14:29 to Kadlín and 14:42 back) and 15:53 on 668 Mšeno – Řepín.",
    "sim": [
     {
      "name": "668",
@@ -1417,6 +1421,10 @@
        ],
        "at": [
         "16:30"
+       ],
+       "via": [
+        "Řepín",
+        "Kanina"
        ]
       },
       {
@@ -1434,7 +1442,7 @@
     },
     {
      "name": "668 Mělnické Vtelno",
-     "every": 480,
+     "every": 240,
      "legs": [
       {
        "fr": "Mělník, autobusové nádraží",
@@ -1443,9 +1451,9 @@
         "15:15"
        ],
        "only": [
-        "4:55",
         "15:15"
-       ]
+       ],
+       "rt": 53
       },
       {
        "fr": "Mělnické Vtelno",
@@ -1459,7 +1467,7 @@
        ]
       }
      ],
-     "why": "The real trip: Mělník 15:15 → Lhotka → Nebužely → Řepín → Řepín, Libeňská → Mělnické Vtelno 16:08; back 16:20 → Mělník 17:04. Every 480, 1 bus."
+     "why": "Mělník 15:15 (also 11:15, 19:15) → Lhotka → Nebužely → Řepín → Řepín, Libeňská → Mělnické Vtelno, 53 min; back 16:20 (also 12:20) → Řepín → Mělník, 44 min. Every 240, 1 bus."
     },
     {
      "name": "668 + 690",
@@ -1537,6 +1545,40 @@
       "13:49",
       "14:52"
      ]
+    },
+    {
+     "name": "668 Mšeno – Řepín",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Mšeno, železniční stanice",
+       "to": "Řepín",
+       "at": [
+        "15:53"
+       ],
+       "only": [
+        "15:53"
+       ]
+      },
+      {
+       "fr": "Řepín",
+       "to": "Mšeno",
+       "at": [
+        "16:18"
+       ],
+       "only": [
+        "16:18"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Mšeno",
+       "to": "Mšeno, železniční stanice",
+       "untimed": true,
+       "board": true
+      }
+     ],
+     "why": "The real trip Mšeno, railway station 15:53 → Mšeno → Kanina → Nebužely → Řepín 16:18, and back at once → Mšeno 16:31. Every 480, 1 bus."
     }
    ]
   },
@@ -1627,7 +1669,7 @@
     "Liběchov",
     "Vidim"
    ],
-   "note": "Mělník – Pšovka – Liběchov – Želízy – Tupadly – Vidim. 12:00–20:00 three buses run to Vidim (Pšovka 13:23, Mělník 14:47 and 19:00) and two back (Vidim 13:55, 15:45), besides 17:48 to Liběchov and 15:52 back, which are the ends of 692 trips. Here every 2 hours on the 14:47 and the 15:45. 692 is a Simutrans line of its own (card 692); as one line the two would need the same two buses and run half as often.",
+   "note": "Mělník – Pšovka – Liběchov – Želízy – Tupadly – Vidim. 12:00–20:00 three buses run to Vidim (Pšovka 13:23, Mělník 14:47 and 19:00) and two back (Vidim 13:55, 15:45), besides 17:48 to Liběchov and 15:52 back, which are the ends of 692 trips. Here every 2 hours on the 14:47 and the 15:45. 692 is a Simutrans line of its own (card 692); the two need one bus each.",
    "sim": [
     {
      "name": "691",
@@ -1639,6 +1681,9 @@
        "to": "Vidim",
        "at": [
         "14:47"
+       ],
+       "via": [
+        "Medonosy"
        ]
       },
       {
@@ -2717,7 +2762,7 @@
     "card": "372",
     "label": "372",
     "lines": [
-     "Praha, Kobylisy: Every 120 → 60 (Offset 4 stays).",
+     "Praha, Kobylisy (in your save Praha - odstavné stání Kobylisy): Every 120 → 60 (Offset 4 stays).",
      "Kralupy nad Vltavou, železniční stanice towards Praha: Every 120 → 60, Offset 114 → 54.",
      "Buses: 8003 and 8123 stay, 8068 in.",
      "New Simutrans line 372 Úžice, every 120, bus 8085: build it from the card."
@@ -2727,11 +2772,12 @@
     "card": "400",
     "label": "400",
     "lines": [
-     "Your save has 400 and 400 Varnsdorf as far as Česká Lípa; these are the changes for that part.",
+     "Your save has 400 as far as Česká Lípa and 400 Varnsdorf as far as Chotovice; these are the changes for that part.",
      "400, Praha, Letňany: Every 120 → 60 (Offset 29 stays).",
      "400, Česká Lípa, autobusové nádraží towards Praha: Offset 110 stays, Also at 80 (14:20, the bus that leaves Nový Bor at 13:55).",
      "Buses of 400: as far as Česká Lípa 5 are enough, so 1090 and 1088 in; on the whole road to Nový Bor 6, with 1085.",
-     "400 Varnsdorf, Česká Lípa towards Praha: Offset 25 → 50. The 25 is the minute of Nový Bor (17:25); at Česká Lípa the bus leaves at 17:50.",
+     "400 Varnsdorf, Česká Lípa towards Praha: Offset 25 → 50. The 25 is the minute of Nový Bor; at Česká Lípa the real buses leave at 13:50 and 15:50.",
+     "The bus named 11965 in your save is 11695.",
      "400 Rumburk and 400 Nový Bor – Varnsdorf are new: build them when the road goes on beyond Česká Lípa."
     ]
    }
