@@ -38,6 +38,8 @@ PAGES = {
              tail='Simplified: the 5:25, 16:40 and 17:50 from Plzeň leave at 5:30, 16:30 and 17:30, the 15:05, 18:05 and 19:25 from Praha at 14:55, 17:55 and 18:55.'),
         dict(lic='000010', label='000010', a='Plzeň', z='Praha', A=['5:00'], Z=['18:00'], op='RegioJet', route='Praha – Plzeň – Luxembourg – Brussel – London',
              tail=NOHLN + ' At Plzeň it only takes passengers on towards London and lets them off on the way back, so nobody rides it between Praha and Plzeň.'),
+        dict(lic='000050', label='000050', a='Plzeň', z='Praha', A=['3:15'], Z=['21:00'], op='NOBLESS LINE', route='Praha – Plzeň – Bregenz – Zürich – Bern',
+             tail='The timetable does not allow rides inside Czechia, so really nobody rides it between Praha and Plzeň.'),
         dict(lic='000095', label='000095', a='Plzeň', z='Praha', A=['5:05'], Z=['23:00'], op='RegioJet', route='Praha – Plzeň – München – Zürich – Lyon', tail=NOHLN),
         dict(lic='000195', label='000195', a='Plzeň', z='Praha', A=['5:00'], Z=['23:00'], op='RegioJet', route='Praha – Plzeň – Stuttgart – Strasbourg – Paris', tail=NOHLN),
         dict(lic='000431', label='000431', a='Plzeň', z='Praha', A=['6:05'], Z=['22:00'], op='FlixBus', route='Praha – Plzeň – Strasbourg'),
@@ -60,7 +62,7 @@ SETRA = dict(type='Setra S 415 H', len='12 m', paint='white', pak='VZ-IREDO-Setr
 FLEET = {      # licence -> the chosen coach of each place, in turn, and why
     '144531': ([FLIX], 'the usual green FlixBus coach'), '000241': ([FLIX], 'the usual green FlixBus coach'), '000431': ([FLIX], 'the usual green FlixBus coach'), '000010': ([SETRA2], 'a RegioJet double-decker'), '000095': ([SETRA2], 'a RegioJet double-decker'),
     '000540': ([SETRA2], 'a RegioJet double-decker'), '000195': ([IRIZAR], 'a usual RegioJet coach'), '143440': ([SETRA, TOURISMO], 'a plain white coach of a make the carrier has'), '440080': ([TOURISMO], 'a plain white coach of a make the carrier has'),
-    '421305': ([EVADYS], 'a plain white coach'), '000217': ([TOURISMO], 'a plain white coach')}
+    '421305': ([EVADYS], 'a plain white coach'), '000217': ([TOURISMO], 'a plain white coach'), '000050': ([TOURISMO], 'a plain white coach')}
 S517 = dict(type='Setra S 517 HD', len='13.9 m', paint='white', pak='VZ-IREDO-Setra_S_517_HD-bila')          # drawn by Art on 28 Dec 2026
 REAL = {'000217': [('9AV 6490', '22 Jun 2026', S517), ('1AF C691', '26 Aug 2025', S517)]}          # licence -> [(plate, last record, coach)]: the coaches recorded on the line; they come before the chosen ones
 K.PICK2.update({l: (v[0], why) for l, (v, why) in FLEET.items()})
@@ -73,7 +75,7 @@ ROUTE = {      # the coaches named under Left out: the Czech ends and the last s
     '000215': 'Plzeň – Praha – Lvov – Kyjev', '000217': 'Plzeň – Praha – Brno – Uherské Hradiště – Snina', '000220': 'Plzeň – Praha – Ostrava – Dnipro', '000327': 'Plzeň – Praha – Liberec – Charkov', '000328': 'Plzeň – Praha – Hradec Králové – Ostrava – Cherson',
     '000331': 'Karlovy Vary – Plzeň – Praha – Olomouc – Lvov – Zoločiv', '000359': 'Karlovy Vary – Cheb – Tachov – Plzeň – Praha – Ostrava – Zolotonoša', '000369': 'Plzeň – Praha – Brno – Černovcy', '000380': 'Plzeň – Praha – Hradec Králové – Kolomyja',
     '000389': 'Plzeň – Praha – Hradec Králové – Brno – Dubove', '000459': 'Plzeň – Praha – Olomouc – Vinnycja', '000473': 'Karlovy Vary – Plzeň – Praha – Olomouc – Kyjev', '000489': 'Plzeň – Praha – Brno – Rachiv', '000507': 'Plzeň – Praha – Brno – Rachiv',
-    '000050': 'Praha – Plzeň – Zürich – Bern', '000226': 'Plzeň – Paris', '000483': 'Praha – Plzeň – München', '000077': 'Cheb – Tachov – Plzeň – Praha – Ostrava – Charkov', '000121': 'Cheb – Karlovy Vary – Plzeň – Praha – Ostrava – Černovcy', '000247': 'Plzeň – Praha – Ostrava – Kamjanec-Podilskyj',
+    '000226': 'Plzeň – Paris', '000483': 'Praha – Plzeň – München', '000077': 'Cheb – Tachov – Plzeň – Praha – Ostrava – Charkov', '000121': 'Cheb – Karlovy Vary – Plzeň – Praha – Ostrava – Černovcy', '000247': 'Plzeň – Praha – Ostrava – Kamjanec-Podilskyj',
     '000063': 'Plzeň – Praha – Brno – Rachiv', '000329': 'Plzeň – Praha – Brno – Chișinău', '000009': 'Plzeň – Praha – Ostrava – Černovcy', '000074': 'Cheb – Tachov – Plzeň – Praha – Ostrava – Kyjev', '000305': 'Plzeň – Praha – Ostrava – Nadvirna', '000513': 'Cheb – Tachov – Plzeň – Praha – Ostrava – Čerkasy',
     '000222': 'Domažlice – Klatovy – Plzeň – Praha – Ostrava – Stryj', '000347': 'Kdyně – Domažlice – Tachov – Plzeň – Praha – Ostrava – Kremenčuk', '000415': 'Klatovy – Plzeň – Praha – Ostrava – Poltava', '000047': 'Charkov – Brno – Praha – Plzeň – Frankfurt am Main'}
 nm = lambda *ls: [f'{l} {ROUTE[l]}' for l in ls]; STILL = 'it is not known yet whether these still run: '
@@ -83,7 +85,7 @@ GONE = ['000077', '000121', '000247', '000380']; NEVER = ['000134', '000220', '0
 LEFT = {      # page -> [(heading, text)]
     'plzen-city': [
         ('Coaches to Ukraine and Romania', STILL + ', '.join(nm(*EAST)) + '.'),
-        ('Coaches to western Europe', STILL + K.andlist(nm('000050', '000226')) + ', which stops in Czechia only at Plzeň. ' + nm('000483')[0] + ' is new from 1 February 2027.'),
+        ('Coaches to western Europe', nm('000226')[0] + ' stops in Czechia only at Plzeň, so there is nothing to type. ' + nm('000483')[0] + ' is new from 1 February 2027.'),
         ('Coach 000022', 'Praha – Plzeň – München – Milano runs only when ordered.'),
         ('Coaches that no longer seem to run', ', '.join(f'{n} {"was last seen in" if i == 0 else "in"} {last(l)}' for i, (l, n) in enumerate(zip(GONE, nm(*GONE)))) + '. Nobody has recorded a coach on ' + K.andlist(nm(*NEVER)) + '.'),
         ('On other pages', 'the coaches ' + K.andlist(nm('000063', '000329')) + ' on Brno: buses; ' + K.andlist(nm('000009', '000074', '000305', '000513')) + ' on Karvinsko · Orlovsko · Havířovsko.')],
@@ -95,7 +97,7 @@ LEFT = {      # page -> [(heading, text)]
     'tachovsko': [('Coach 000047', ROUTE['000047'] + ': ' + UNKNOWN + '.')],
     'plzensko-sever': [],
 }
-WHY = {'plzen-city': {**{l: UNKNOWN for l in EAST + ['000050', '000226']}, '000483': 'it is new from 1 February 2027', **{l: 'not seen since ' + K.LAST[l] for l in GONE}, **{l: 'nobody has recorded a coach on it' for l in NEVER}}, 'klatovsko': {'000415': UNKNOWN}}
+WHY = {'plzen-city': {**{l: UNKNOWN for l in EAST}, '000226': 'it stops in Czechia only at Plzeň', '000483': 'it is new from 1 February 2027', **{l: 'not seen since ' + K.LAST[l] for l in GONE}, **{l: 'nobody has recorded a coach on it' for l in NEVER}}, 'klatovsko': {'000415': UNKNOWN}}
 def li(b_, text): return f'<li><b>{E(b_)}:</b> {E(text)}</li>'
 def diversions(lics):
     """a diversion timetable that holds over all the days read replaces the others in K.VER"""
@@ -140,7 +142,7 @@ def finish(x):
     for v, (plate, last_, b_) in zip(x['vehicles'], REAL.get(x['lic'], [])): v.update(num=plate, src='seen', why=f'recorded on {x["label"]}, last on {last_}', near=b_.get('near', False), **{k: b_[k] for k in ('type', 'len', 'paint', 'pak')})
 if __name__ == '__main__':
     L = [c['lic'] for p in PAGES.values() for c in p]; assert len(L) == len(set(L)); K.load(set(L), K.NEWX); diversions(L); out = {}
-    for l in L: K.newline(l); assert l not in K.LAST or l == '000217', (l, 'has a record now: use it')
+    for l in L: K.newline(l); assert l not in K.LAST or l in ('000217', '000050'), (l, 'has a record now: use it')
     for l in L: order(l)
     move('440080', dt.date(2027, 1, 28), dt.date(2027, 1, 29))
     for name, cs in PAGES.items():

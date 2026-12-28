@@ -79,7 +79,7 @@ Published 28 Dec 2026: a designer, an independent review and a confirmation by a
 
 | Sheet | Cards | Simutrans lines | Vehicles | Built | State |
 |---|---:|---:|---|---|---|
-| Plzeň (city) | 46 | 54 | 42 trams, 66 trolleybuses, 75 buses, 176 of the 183 recorded on their line; 11 coaches | – | published |
+| Plzeň (city) | 47 | 55 | 42 trams, 66 trolleybuses, 75 buses, 176 of the 183 recorded on their line; 12 coaches | – | published |
 | Plzeň-sever · Rokycansko | 72 | 94 | 109 buses, 81 seen on their line; 2 coaches; 8 train cards | P21 Mirošov (no train) | published |
 | Plzeň-jih | 51 | 55 | 61 buses, 50 seen on their line; 8 train cards | – | published |
 | Domažlicko | 43 | 47 | 52 buses, 43 seen on their line; 5 train cards | Ex36 | published |
