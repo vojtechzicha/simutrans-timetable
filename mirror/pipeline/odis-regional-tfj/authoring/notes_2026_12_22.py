@@ -102,7 +102,8 @@ LEFT = {
  'trinec': [],
  'frydecko-tesinsko': [('349', 'Every trip is the end of a 348 bus: card 348.'), ('398', 'No timetable from 13 Dec 2026.'),
                        ('746', 'Two trips a day (7:00, 11:51), none in the afternoon; its stops are on 735 and 745.'),
-                       ('979', 'Rožnov – Bílá, the only bus of Bílá, Mezivodí, Slaná, hájenka and Hlavatá, is on Vsetínsko · Valašsko.')],
+                       ('979', 'Rožnov – Bílá, the only bus of Bílá, Mezivodí, Slaná, hájenka and Hlavatá, is on Vsetínsko · Valašsko.'),
+                       ('Coach 043', 'Praha – Brno – Olomouc – Bílá – Tjačiv: not seen since 13 Feb 2024.')],
 }
 # stops served at 13:00-19:00 that lose one direction on the typed lines: (stop, line, why); found by kraj/tfj_stops.py (data/tfj_cover.json)
 ONEWAY = [
