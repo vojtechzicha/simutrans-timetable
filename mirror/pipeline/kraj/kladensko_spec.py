@@ -75,7 +75,7 @@ chg = rail_changes([c for s, c in rail if not mark([s, c])])
 assert {'t-' + c for s, c in rail if c in b.change_items(s) and not mark([s, c])} <= set(re.findall(r'id="chg-(t-[^"]+)"', chg))
 nochg = [lab[tuple(c)] for c in rail if b.REG.get(c[0], {}).get('lines', {}).get(c[1]) and not mark(c) and f'id="chg-t-{c[1]}"' not in chg]
 inline = [lab[tuple(c)] for c in rail if f'id="chg-t-{c[1]}"' in chg and c[1] not in b.change_items(c[0]) and b.REG.get(c[0], {}).get('lines', {}).get(c[1]) and not mark(c)]
-game_rail = dict(id='chg', nav='In the game', place='top', html='<h2 id="chg">In the game: trains</h2><p class="sub">What to type for the trains, compared with the save of 2 December 2026. '
+game_rail = dict(id='chg', nav='In the game', place='top', html='<h2 id="chg">In the game: trains</h2><p class="sub">What to type for the trains, compared with your save of 28 December 2026. '
                  + ('Built as their cards show, nothing to type: ' + ', '.join(f'{n} (marked on {DMY(d)})' for n, d in entered) + '. ' if entered else '')
                  + (f'{", ".join(inline)}: the change is in this list only (no box on the card). ' if inline else '')
                  + 'The buses of okres Kladno are not built yet (their lines in the save are listed under "In the game: buses"; the Kladno town lines and coach 183 are not in the save).'
