@@ -119,6 +119,9 @@ def load_save():
 SAVE_LINES, SAVE_ENT = load_save() if os.path.isdir(SAVE_DIR) else ({}, {})
 
 
+for _c, _ids in SAVE.items():  # an old line without trains beside the real one put "remove the timetable" for every stop of 010 on the page (28 Dec 2026)
+    _n = [int(SAVE_LINES.get(str(i), {}).get('convoy_count') or 0) for i in _ids]
+    assert not (any(_n) and not all(_n)), f'{_c}: a save line without trains beside one with trains: {list(zip(_ids, _n))}'
 SAME_STATION = {'Svitavy-Lačnov': 'Opatovec'}  # the save's name -> the timetable's, where the spelling is too far apart to see
 
 
