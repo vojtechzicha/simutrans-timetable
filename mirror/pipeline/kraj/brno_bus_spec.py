@@ -95,14 +95,14 @@ rn = [
 ]
 sec.append(dict(id='runon', nav='Buses that run on', html='<h2 id="runon">Buses that run on as another line</h2><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{x}</li>' for x in rn) + '</ul>'))
 # ---- left out
-GONE = collections.defaultdict(list)                                          # the foreign coaches left out (ABROAD in brno_bus_coaches.py)
+GONE = collections.defaultdict(list)                                          # the foreign coaches left out (ABROAD in brno_bus_coaches.py) and those nobody has looked up yet (UNREAD there)
 for x in json.load(open(os.path.join(b.HERE, 'data', 'brno-bus_coaches_decisions.json'), encoding='utf-8')):
-    if x.get('group'): GONE[x['group']].append(x)
+    if x.get('group') or x['decision'] == 'not known': GONE[x.get('group') or 'not known'].append(dict({'last': ''}, **x))
 def abroad(g):
     """'000049 Teplice – Drahovo, 000143 and 000150 Praha – Chișinău': one route named once"""
     r = collections.OrderedDict()
     for x in GONE[g]: r.setdefault((x['route'], x['last']), []).append(x['lic'])
-    return ', '.join(f'{andl(ls)} {E(ro)}' + (f' (last on {la})' if la else '') for (ro, la), ls in r.items())
+    return ', '.join(f'{andl(ls)} {E(ro)}' + (f' (last {"on" if la[0].isdigit() else "in"} {la})' if la else '') for (ro, la), ls in r.items())
 lo = [
     '<b>62</b> Mendlovo náměstí – Červený kopec has left the network: the IDS JMK data of 18 Dec has no line 62 and no stop Červený kopec.',
     '<b>Night lines</b> N89–N99 and the night replacement x94: no afternoon service.',
@@ -119,7 +119,7 @@ lo = [
     '<b>Coaches on other pages:</b> 380 + 811 Brno – Kroměříž – Zlín – Vsetín is on <a href="/sheet/zlinsko" target="_top">Zlínsko</a>. Coaches whose last stop in Czechia is elsewhere are on that region\'s page, or left out there.',
     '<b>Foreign coaches that seem not to run:</b> their last stop in Czechia is Brno, but no coach has been recorded on them for a year or more. '
     + '; '.join((g[0].upper() + g[1:] if i == 0 else g) + ': ' + abroad(g) for i, g in enumerate(('to Ukraine', 'to Moldova', 'others'))) + f'. {andl(x["lic"] + " " + x["route"] for x in GONE["FlixBus"])} run with FlixBus; no coach of theirs could be found.',
-]
+] + ([f'<b>Foreign coaches not looked up yet:</b> {abroad("not known")}. Their timetables are valid; it is not known whether they still run.'] if GONE['not known'] else [])
 sec.append(dict(id='leftout', nav='Left out', html='<h2 id="leftout">Left out</h2><ul class="sub" style="padding-left:20px">' + ''.join(f'<li>{x}</li>' for x in lo) + '</ul>'))
 # ---- pak objects, garages, not counted: the render's own sections, with the coaches added to the two that count buses
 def one(h, a, z):
