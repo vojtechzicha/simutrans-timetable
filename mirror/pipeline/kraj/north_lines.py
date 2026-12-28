@@ -46,10 +46,10 @@ PER = {
          '<b>On the ' + A('mladoboleslavsko', 'Mladoboleslavsko') + ' page:</b> 467 Mladá Boleslav – Mělník – Roudnice nad Labem (260467, 261467), card 467 '
          '(the PID sheets put it there by its licence).'],
   left=['<b>470</b> Mělník – Chlumín – Kralupy nad Vltavou (250470): a sparse line whose afternoon stops are all on modelled lines (Not modelled).'],
-  trains=['<b>Cards here:</b> S3, S4, S4 Ústí, S4 Ústí 2nd unit, S43, S44 and Os Vraňany – Straškov (U22; the other U22 trains are planned on Litoměřicko).',
+  trains=['<b>Cards here:</b> S3, S4, S4 Ústí, S4 Ústí 2nd unit, S43, S44 and Os Vraňany – Straškov (U22).',
           '<b>Elsewhere:</b> S5 + S45, S40 and S40 Louny on ' + A('kladensko', 'Kladensko') + '; R43 on ' + A('mladoboleslavsko', 'Mladoboleslavsko')
-          + '; S23 on Praha-východ; S32 on Litoměřicko. Long-distance: R21 Praha – Neratovice – Mladá Boleslav – Tanvald (planned on Jablonecko, no page yet) '
-          'and R23 Kolín – Nymburk – Všetaty – Mělník – Ústí nad Labem (card R23 on Trains: long distance, planned on Litoměřicko).'],
+          + '; S23 on Praha-východ; S32 on ' + A('litomericko', 'Litoměřicko') + '. Long-distance: R21 Praha – Neratovice – Mladá Boleslav – Tanvald (planned on Jablonecko, no page yet) '
+          'and R23 Kolín – Nymburk – Všetaty – Mělník – Ústí nad Labem (card R23 on ' + A('litomericko', 'Litoměřicko') + ').'],
   partners=[
    '<b>480 → 747</b> at Všetaty, železniční stanice: every 480 bus from Kostelec nad Labem in the afternoon goes on to Mělník as 747 (14:59 → 15:15, 15:59 → 16:15, '
    '16:59 → 17:15, 18:14 → 18:15), and the 747 buses that reach Všetaty at :53 run on empty to Kostelec for the next :45: one Simutrans line, 747 (card 747).',
@@ -126,8 +126,8 @@ PER = {
   left=[],
   trains=['<b>Cards here:</b> S2 Nymburk, S12 and S21.',
           '<b>Elsewhere:</b> S2 Kolín on ' + A('kolinsko', 'Kolínsko') + '; S9 Milovice on ' + A('benesovsko', 'Benešovsko') + '; 062 and 064N on '
-          + A('mladoboleslavsko', 'Mladoboleslavsko') + '; S32 on Litoměřicko. Long-distance and through trains: R23 Kolín – Nymburk – Mělník – Ústí nad Labem '
-          '(card R23 on Trains: long distance, planned on Litoměřicko); R10 Praha – Hradec Králové – Trutnov (cards R10 Trutnov, R10 Hradec and R10 Hradec coaches) '
+          + A('mladoboleslavsko', 'Mladoboleslavsko') + '; S32 on ' + A('litomericko', 'Litoměřicko') + '. Long-distance and through trains: R23 Kolín – Nymburk – Mělník – Ústí nad Labem '
+          '(card R23 on ' + A('litomericko', 'Litoměřicko') + '); R10 Praha – Hradec Králové – Trutnov (cards R10 Trutnov, R10 Hradec and R10 Hradec coaches) '
           'on ' + A('trutnovsko', 'Trutnovsko') + '; V41 Kolín – Chlumec nad Cidlinou – Trutnov (card V41 (040)) on ' + A('hradecko-jicinsko', 'Hradecko · Jičínsko') + '; with no page yet: '
           'R22 Kolín – Nymburk – Mladá Boleslav – Česká Lípa (planned on Českolipsko).'],
   partners=[
