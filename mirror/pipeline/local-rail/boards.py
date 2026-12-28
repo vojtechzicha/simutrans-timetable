@@ -56,6 +56,7 @@ WHOLE = {'le-bratislava': 'LE', 'le-krakow': 'LE', 'le-bohumin': 'LE', 'le-cadca
 # {card id: {(from, to): number}}
 CARD = {'rj-cadca': {('Třinec centrum', 'Ostrava hl. n.'): 'R60'},        # ODIS tickets count on RegioJet only towards Ostrava
         'l064n': {('Mladá Boleslav město', 'Mladá Boleslav hl. n.'): 'S31'},      # both numbers run there; towards Nymburk the train is S31 from město
+        'u2-cheb': {('Perštejn', 'Boč'): None},      # most trains to Karlovy Vary have no number from Perštejn on; only 7060 keeps U2 there
         's32': {('Štětí', 'Ústí nad Labem západ'): 'U32'}}                # the data has S32 on some trains past Štětí; PID and the printed table end it there
 
 _D = {}

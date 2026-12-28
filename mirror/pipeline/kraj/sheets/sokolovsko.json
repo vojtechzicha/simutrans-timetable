@@ -1,0 +1,253 @@
+{
+ "slug": "sokolovsko",
+ "page_title": "Sokolovsko",
+ "output": "Sokolovsko.html",
+ "title": "Sokolovsko",
+ "eyebrow": "Karlovarský kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles of December 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Sokolov, the regional buses and the trains of Sokolovsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> no public map says which bus runs where in this kraj. A green frame is a bus recorded on the line, a dashed one is chosen: its type is the one the operator uses there, and the sentence under it says why. \"any of 88\" means that the operator has 88 buses of that type."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@sokolovsko",
+     "l-485001",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-485002",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-485003",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-485004",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-485005",
+     {
+      "label": "MHD Sokolov 5 + 3 Hlavno"
+     }
+    ],
+    [
+     "@sokolovsko",
+     "l-485007",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-485033",
+     {
+      "label": "MHD Sokolov 33 + 6"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@sokolovsko",
+     "l-201",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-203",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-204",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-205",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-206",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-207",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-208",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-209",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-210",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-211",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-212",
+     {
+      "label": "212 + 215"
+     }
+    ],
+    [
+     "@sokolovsko",
+     "l-213",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-214",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-216",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-217",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-218",
+     {
+      "label": "218 + 215"
+     }
+    ],
+    [
+     "@sokolovsko",
+     "l-219",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-220",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-221",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-302",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-304",
+     {}
+    ],
+    [
+     "@sokolovsko",
+     "l-316",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@sokolovsko_rail",
+     "os-kraslice",
+     {}
+    ],
+    [
+     "@sokolovsko_rail",
+     "os-loket",
+     {}
+    ],
+    [
+     "@sokolovsko_rail",
+     "os-novarole",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 28 Dec.</p>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>145 Kraslice – Klingenthal:</b> eight trains from Sokolov between 12:00 and 20:00 instead of the ten of a school day; the 13:44 and the 14:49 are left out. The other way: a line of its own for these two, with 2 trains more.</li><li><b>144 Nová Role:</b> a train of its own for one round in 8 hours, because Mírová and Božičany have no other train; in reality the train of 144 Loket runs it between two of its rounds. The other way: leave it out, one train fewer.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">145: Oloví – Kraslice is closed 1 – 30 July, with buses. The card shows the regular timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Names start with VZ-StationsKVK-. A building stands in pieces from left to right as seen from the street. The platforms are islands: the second track goes on the far side, west or north.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sokolov:</b> building in a row: Building-Sokolov-Left, -Middle (one to three times), -Right; platforms Rail-Sokolov (roof) and Rail-Sokolov-Open</li></ul><p class=\"sub\"><b>Ordinary railway stations.</b> Every name starts with VZ-Stations-. A house is one tile and turns towards the platform beside it. Where only a platform is named, the station has no house. The pictures are of 2023 to 2026.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Božičany:</b> Platform-Low-Boards</li><li><b>Chodov:</b> Platform-Ribbed-BlueEdge</li><li><b>Hřebeny:</b> House-TwoStorey-Ochre; Platform-Ribbed-Masonry</li><li><b>Kraslice:</b> Platform-Ribbed-Open</li><li><b>Kraslice předměstí:</b> Platform-Low-Boards</li><li><b>Kraslice-Pod vlekem:</b> Platform-Console-WhiteBox and Platform-Console-Open</li><li><b>Kynšperk nad Ohří:</b> House-TwinGables-LemonOchre; Platform-Low-Open</li><li><b>Loket:</b> House-Pavilions-Cream; Platform-Low-Open</li><li><b>Loučky:</b> Platform-Narrow-DoubleBox and Platform-Narrow-Open</li><li><b>Luh nad Svatavou:</b> Platform-Console-Boards</li><li><b>Mírová:</b> Platform-Low-SplitBlocks and Platform-Low-Open</li><li><b>Nové Sedlo u Lokte:</b> Platform-Low-Open</li><li><b>Oloví:</b> House-Block-Salmon; Platform-Ribbed-Masonry</li><li><b>Rotava:</b> House-Block-Ochre; Platform-Ribbed-Open</li><li><b>Svatava:</b> House-MiddleGable-Grey; Platform-Ribbed-Masonry</li><li><b>Svatava zastávka:</b> Platform-Console-WhiteBox and Platform-Console-Open</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsKVK-Stop- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2020 to 2026. Elsewhere take the sign alone (at least two stops in five) or one of the commonest shelters: timber, glass, a plastered hut.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only:</b> IDOK-Sign-Verge (post in the grass), IDOK-Sign-Paving (on a pavement)</li><li><b>Timber cabin:</b> IDOK-Timber or IDOK-DarkTimber: Citice, u mostu; Kynšperk nad Ohří, Zlatá; Šabina</li><li><b>Glass shelter, light grey:</b> IDOK-Glass: Sokolov, Hrušková</li><li><b>Plastered hut:</b> IDOK-Hut: Chodov, Stará Chodovská; Přebuz</li><li><b>Shelter with one curved roof:</b> IDOK-Curved: Dolní Rychnov, Sklotas; Staré Sedlo, lanovka</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">19 entries. Most are lines simplified to a plain interval: few rows, as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 19 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>201:</b> Typed every 120. The real 15:15 from Kraslice, město to Rotava, sídliště has no departure; 203 calls at město at 15:35. The other way: the real minutes, every 480, 2 buses instead of 1.</p><p class=\"sub\"><b>203:</b> Typed every 120. The real 13:45 from Kraslice and the 12:02 from Přebuz are 15 minutes from a departure, the 14:30 from Přebuz is 13. The other way: the real minutes, every 480 with four times each way, also 1 bus.</p><p class=\"sub\"><b>206:</b> Typed every 90. The real 11:45 from Sokolov is 45 minutes from a departure, the 17:55 is 35 and the 12:15 is 15; the 13:05 and the 14:35 from Kraslice are 12. The real 12:15, 17:55 and 19:50 from Sokolov go straight by Rotava, parlament, here by Šindelová. The other way: the real minutes, every 480 with six times each way, 3 buses instead of 2.</p><p class=\"sub\"><b>207:</b> Typed every 60. From Sokolov the real 14:15 and 15:15 are 30 minutes from a departure, the 17:20 is 25 and the 14:00 is 15; from Kynšperk the 13:20 is 25, the 15:23 is 22, the 12:05 is 20 and the 19:00 is 15. The other way: the real minutes, every 480 with eight times each way, 3 buses instead of 2.</p><p class=\"sub\"><b>208:</b> Typed every 90. The real 14:15 from Cheza passes the terminal at 14:25, 30 minutes from a departure of 208 and 15 from one of 210. The other real buses are at most 15 minutes from a departure. The other way: the real minutes, every 480 with five times each way, 2 buses instead of 1. The 16:10 from Kaceřov, Horní Pochlovice to Citice stays out of it.</p><p class=\"sub\"><b>209:</b> Typed every 40. From Sokolov the real 18:32 is 17 minutes from a departure and the 13:20, 15:50, 16:40 and 17:20 are 15; from Habartov the 15:25 and the 16:45 are 20 and the 14:50 is 15. The other way: every 60 to Lítov, also 2 buses, but four buses fewer out of Sokolov than really.</p><p class=\"sub\"><b>210:</b> Typed every 90. The real 12:30 from Sokolov is 40 minutes from a departure and the 13:40 is 30; 208 leaves for Bukovany and Chlum at 12:25 and 13:55. From Habartov the 14:50 is 45 minutes from a departure and the 18:55 is 20; 209 leaves for Sokolov at 15:05 and 19:05. The other way: the real minutes, every 480 with three times each way, 2 buses instead of 1. The 14:50 from Sokolov to Chlum Svaté Maří and the 15:15 back stay out of it.</p><p class=\"sub\"><b>211:</b> Typed every 90. The real 17:10 from Sokolov is 30 minutes from a departure and the 18:30 is 20. On the round by Květná the real 14:35 from Krajková, sklárna to Habartov leaves at 14:10 and the 14:15 from Habartov at 14:27. The other way: the main line at the real minutes, every 480 with four times each way, 1 bus more; the 14:15 and the 14:35 on a line of their own between Habartov and sklárna, 1 bus more.</p><p class=\"sub\"><b>212:</b> As 212 the real 13:35 from Sokolov is 20 minutes from a departure and the 19:20 from Těšovice, 19:25 from the terminal, is 10. As 215 the real 12:00 from Chodov is 30 minutes from a departure and the 16:15 is 15. The other way: the real minutes, every 480 with four times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>214:</b> Typed every 80. The real 18:25 from Sokolov to Královské Poříčí is 35 minutes from a departure and the 14:50 is 20; the 18:35 from Královské Poříčí is 17 and the 13:00 from Chodov is 10. The other way: the real minutes, every 480, 3 buses instead of 2.</p><p class=\"sub\"><b>216:</b> Typed every 60 on each road. To Vřesová the real 16:10 from Chodov is 25 minutes from a departure and the 12:00, 13:00 and 17:30 are 15, and from there the 16:23 is 18; to Vintířov the 13:30, 14:20 and 18:20 are 25 and the 14:15 and 16:35 are 20; from Vintířov, velkolom Jiří the 16:45 is 30, the 13:40 is 25, the 18:35 is 20 and the 14:30 is 15; to Nová Role the 12:45 and the 18:45 are 20, and from there the 13:15 is 30 and the 19:10 is 25. The other way: the real minutes, every 480 with eight times each way, 3 buses instead of 1 to Vřesová alone.</p><p class=\"sub\"><b>218:</b> Typed every 60. From Sokolov the real 14:20, 15:10 and 17:20 are 25 minutes from a departure and the 12:25 and 16:25 are 20; from Horní Slavkov the 17:49 is 16, the 15:50 is 15 and the 18:15 is 10. As 221 the 16:25 from Krásno is 30 minutes from a departure, the 12:58 and the 16:58 from Horní Slavkov are 20 and the 15:30 and the 17:30 from Bečov are 15. The other way: the real minutes, every 480 with eight times each way, 4 buses between Sokolov and Horní Slavkov alone, where 2 run all the way to Bečov here.</p><p class=\"sub\"><b>219:</b> Typed every 60. From Horní Slavkov the real 14:30 and 17:30 are 20 minutes from a departure; from Karlovy Vary the 18:20 is 30, the 17:10 is 20 and the 16:00 is 10. The other way: the real minutes, every 480 with six times each way, 3 buses instead of 2.</p><p class=\"sub\"><b>221:</b> Ležnice typed every 90. From Horní Slavkov the real 15:20 and 16:00 are 20 minutes from a departure and the 14:25 is 15; from Ležnice the 15:33 and the 16:07 are 17 and the 14:35 is 15. The other way: the real minutes, every 480 with four times each way, also 1 bus.</p><p class=\"sub\"><b>304:</b> Typed every 60. From Karlovy Vary the real 13:50 and 18:00 are 25 minutes from a departure and the 15:40 is 15; from Sokolov the 14:40 is 25 and the 12:55 and 13:35 are 20. The four fast buses are left out. The other way: the real minutes, every 480 with seven times each way and the fast buses in it, 3 buses instead of 2.</p><p class=\"sub\"><b>MHD Sokolov 1:</b> Typed every 30, in turn on two roads. From Březová the real 18:50 is 15 minutes from a departure and the 13:52 is 13. Back by Vítězná II the 17:34 from the terminal is 15 minutes from one. Back by Dolní Rychnov, BS eight buses run for nine real ones; the real 14:06 from the terminal is 20 minutes from one, the 15:04 and the 19:04 are 22. In by Dolní Rychnov, pošta the 12:40 and the 14:40 from Březová are 25 minutes from one. The other way: one line every 30 by zbrojnice and pošta both ways, also 2 buses, but then Vítězná II has no bus to Dolní Rychnov and Březová.</p><p class=\"sub\"><b>MHD Sokolov 2:</b> Typed every 60. The real 14:20 from Lomnice is 25 minutes from a departure and the 13:40 from sídliště Michal, 13:53 from the terminal, is 23. The other way: the real minutes, every 480 with seven times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Sokolov 3:</b> Between Závodu míru and the terminal no real bus is more than 10 minutes from a departure. To u kláštera the 15:30 from sídliště Michal is 37 minutes from one and the 15:50 back 28. To Tisová the 14:36 from Závodu míru is 32 minutes from one and the 13:43 from Stará ovčárna is 37. The 15:08 from Tisová to Hrušková is 53. The other way: the real minutes on these two branches, every 480 with four times each way, 5 buses instead of 2.</p><p class=\"sub\"><b>MHD Sokolov 33:</b> Typed every 60. As 33 the real 13:00 and 14:00 are 30 minutes from a departure, the 15:05 is 25 and the 16:12 is 18; as 6 the 14:20 is 25 and the 15:00, 16:30 and 17:00 are 15. The other way: each line on its own at the real minutes, every 480 with seven times, 2 buses instead of 1.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>302</b> from Nejdek, METALIS: no real bus within 3 minutes of 15:02.</li><li><b>302</b> from Kraslice, autobusová stanice: no real bus within 3 minutes of 13:50, 16:50.</li><li><b>207 Kolová + 208 Chotíkov</b> from Kynšperk nad Ohří, autobusová stanice: no real bus within 3 minutes of 13:15.</li><li><b>207 Kolová + 208 Chotíkov</b> from Kynšperk nad Ohří, Kolová: no real bus within 3 minutes of 13:24.</li><li><b>207 Kolová + 208 Chotíkov</b> from Kynšperk nad Ohří, autobusová stanice: no real bus within 3 minutes of 13:40, 16:00.</li><li><b>207 Kolová + 208 Chotíkov</b> from Kynšperk nad Ohří, Chotíkov: no real bus within 3 minutes of 13:52, 16:12.</li><li><b>209 Kynšperk</b> from Libavské Údolí: no real bus within 3 minutes of 16:30.</li><li><b>211 Habartov</b> from Krajková, Květná: no real bus within 3 minutes of 14:05.</li><li><b>211 Habartov</b> from Habartov, autobusová stanice: no real bus within 3 minutes of 14:27.</li><li><b>211 Habartov</b> from Krajková, sklárna: no real bus within 3 minutes of 14:45.</li><li><b>212 Vřesová</b> from Těšovice: no real bus within 3 minutes of 13:45, 16:15.</li><li><b>217</b> from Horní Slavkov, sídliště: no real bus within 3 minutes of 18:10.</li><li><b>217</b> from Vintířov, velkolom Jiří: no real bus within 3 minutes of 15:10, 16:55.</li><li><b>316</b> from Chodov, sídliště: no real bus within 3 minutes of 16:45, 19:35.</li><li><b>218 Nadlesí + 215</b> from Horní Slavkov, sídliště: no real bus within 3 minutes of 15:00.</li><li><b>218 Nadlesí + 215</b> from Loket: no real bus within 3 minutes of 15:30.</li><li><b>218 Nadlesí + 215</b> from Loket, sídliště: no real bus within 3 minutes of 15:42.</li><li><b>221 Háje</b> from Horní Slavkov, sídliště: no real bus within 3 minutes of 20:00.</li><li><b>221 Háje</b> from Krásno, Háje: no real bus within 3 minutes of 14:20.</li><li><b>221 Nová Ves</b> from Horní Slavkov, sídliště: no real bus within 3 minutes of 17:54.</li><li><b>221 Nová Ves</b> from Nová Ves u Bečova, Louka: no real bus within 3 minutes of 18:31.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Stops with a bus only in the morning:</b> Horní Slavkov, věznice and Cheza (219, 5:39 to 6:12) and Dolní Rychnov, VISHAY (town line 3, 5:44).</li><li><b>Sokolov – Kraslice:</b> the 13:44 and the 14:49 from Sokolov (see the card), and the late trains Kraslice 22:12 – Sokolov and Sokolov 22:53 – Kraslice.</li><li><b>Loket:</b> the early and late trains, among them Loket 6:18 – Chodov, Chodov 6:42 – Loket and Loket 21:53 – Chodov.</li><li><b>Krásný Jez – Horní Slavkov-Kounice:</b> only at weekends and on holidays, 1 May – 29 August (from Karlovy Vary 8:00 and from Krásný Jez 9:36, 11:36, 15:36 and 17:36; back 9:00, 11:00, 15:00 and 17:00, and 17:56 to Karlovy Vary). Loket – Horní Slavkov-Kounice has no trains.</li><li><b>Trains on other pages:</b> U2 Cheb – Karlovy Vary – Klášterec nad Ohří and R15 Praha – Karlovy Vary – Cheb, which serve Sokolov, Chodov and Kynšperk nad Ohří, on Karlovarsko; P1Z Plzeň – Cheb – Karlovy Vary on Tachovsko.</li><li><b>Coaches:</b> 141103 (RegioJet) and 141100 (FlixBus) Praha – Karlovy Vary – Cheb are on Karlovarsko.</li><li><b>Lines of other pages:</b> 100 and 110 are on Chebsko; 202, 222 (Chodov – Karlovy Vary), 301, 306, 307 and 408 on Karlovarsko.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "sokolovsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "sokolovsko"
+  }
+ ],
+ "register": "sokolovsko"
+}

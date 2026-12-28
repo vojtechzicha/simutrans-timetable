@@ -9543,6 +9543,110 @@
      "note": "first publish"
     }
    ]
+  },
+  {
+   "file": "Karlovy Vary (city).html",
+   "name": "Karlovy Vary (city)",
+   "slug": "karlovy-vary-city",
+   "status": "active",
+   "modes": [
+    "bus"
+   ],
+   "region": "Karlovarský kraj",
+   "kind": "kraj",
+   "planId": "karlovy-vary",
+   "summary": "The city buses of Karlovy Vary: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/KVK/pages.py karlovy-vary (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "published fleets and the vehicle register, December 2026 (registers/KVK)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/karlovy-vary.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T12:32:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Karlovarsko.html",
+   "name": "Karlovarsko",
+   "slug": "karlovarsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Karlovarský kraj",
+   "kind": "kraj",
+   "planId": "karlovarsko",
+   "summary": "The regional buses, the town buses of Ostrov and Jáchymov, the coaches to Praha and the trains of Karlovarsko: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/KVK/pages.py karlovarsko (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "published fleets and the vehicle register, December 2026 (registers/KVK)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/karlovarsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T12:32:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Chebsko.html",
+   "name": "Chebsko",
+   "slug": "chebsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "trolleybus",
+    "rail"
+   ],
+   "region": "Karlovarský kraj",
+   "kind": "kraj",
+   "planId": "chebsko",
+   "summary": "The town buses and trolleybuses of Cheb, Mariánské Lázně and Aš, the regional buses and the trains of Chebsko: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/KVK/pages.py chebsko (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "published fleets and the vehicle register, December 2026 (registers/KVK)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/chebsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T12:32:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Sokolovsko.html",
+   "name": "Sokolovsko",
+   "slug": "sokolovsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Karlovarský kraj",
+   "kind": "kraj",
+   "planId": "sokolovsko",
+   "summary": "The town buses of Sokolov, the regional buses and the trains of Sokolovsko: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/KVK/pages.py sokolovsko (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "published fleets and the vehicle register, December 2026 (registers/KVK)",
+   "networkDate": "CIS JŘ export of 25 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 28 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/sokolovsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T12:32:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,297 @@
+{
+ "slug": "chebsko",
+ "page_title": "Chebsko",
+ "output": "Chebsko.html",
+ "title": "Chebsko",
+ "eyebrow": "Karlovarský kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles of December 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses of Cheb, Mariánské Lázně and Aš, the trolleybuses of Mariánské Lázně, the regional buses and the trains of Chebsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> no public map says which bus runs where in this kraj. A green frame is a bus recorded on the line, a dashed one is chosen: its type is the one the operator uses there, and the sentence under it says why. \"any of 88\" means that the operator has 88 buses of that type. VV autobusy has its 21 Rošero and 9 SOR together with two other small operators.",
+  "<b>Trolleybuses:</b> MHD Mariánské Lázně 3, 6 and 7 need wires on their whole road."
+ ],
+ "groups": [
+  {
+   "id": "trolley",
+   "label": "Trolleybuses",
+   "title": "Trolleybuses",
+   "mode": "trolley",
+   "trolley_words": true,
+   "cards": [
+    [
+     "@chebsko",
+     "l-417003",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-417006",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-417007",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@chebsko",
+     "l-415001",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-415003",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-416001",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-416002",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-416003",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-416004",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-416005",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-416006",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-416007",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-416008",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-417010",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-417013",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@chebsko",
+     "l-100",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-101",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-102",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-103",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-104",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-105",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-106",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-107",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-108",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-109",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-110",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-111",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-112",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-113",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-114",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-115",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-116",
+     {}
+    ],
+    [
+     "@chebsko",
+     "l-406",
+     {
+      "label": "406 + 407"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@chebsko_rail",
+     "os-selb",
+     {}
+    ],
+    [
+     "@chebsko_rail",
+     "os-asmesto",
+     {}
+    ],
+    [
+     "@chebsko_rail",
+     "os-brambach",
+     {}
+    ],
+    [
+     "@chebsko_rail",
+     "os-luby",
+     {}
+    ],
+    [
+     "@chebsko_rail",
+     "r33",
+     {}
+    ],
+    [
+     "@chebsko_rail",
+     "os-ml-cheb",
+     {}
+    ],
+    [
+     "@chebsko_rail",
+     "ex6-cheb",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 28 Dec.</p><p class=\"sub\"><b>Trains:</b> only Ex6 is in your save, 2 trains as far as Rokycany. Its card says what to type when the track goes on.</p>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>148 Aš město:</b> two real trains each way between Cheb and Aš město from 12:00 to 20:00, four here, with the same 2 trains. The other way: only the short trains Aš – Aš město with one train; Hazlov then has four trains each way, here eight, really six.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">The cards show the regular timetable. Buses run instead of the trains: 146 Skalná – Luby u Chebu 6 September – 15 October, from Tršnice 11 September – 10 October; 147 Františkovy Lázně – Vojtanov 1 – 25 June; 148 Františkovy Lázně – Hazlov 6 – 25 September; Cheb – Schirnding 5 – 14 April and, by day, 30 – 31 March and 18 – 25 November; Planá u Mariánských Lázní – Chodová Planá 26 – 30 April and, by day, Mariánské Lázně – Lipová u Chebu 22 – 26 February and 26 – 30 November. R33: from 20 March to 14 May most trains leave Cheb about half an hour earlier (L:04) and Schirnding about half an hour later (S:44).</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Names start with VZ-StationsKVK-. A building stands in pieces from left to right as seen from the street. The platforms are islands: the second track goes on the far side, west or north.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Cheb:</b> building in a row: Building-Cheb-Wing (one to three times), Building-Cheb-Tower, Building-Cheb-Wing (one to three times); platforms Rail-Cheb (blue roof) and Rail-Cheb-Open</li><li><b>Mariánské Lázně:</b> building in a row: Building-MarianskeLazne-Left, -Wing (once or twice), -Hall, -Wing (once or twice), -Right; platforms Rail-MarianskeLazne (roof) and Rail-MarianskeLazne-Open</li><li><b>Františkovy Lázně:</b> building in a row: Building-FrantiskovyLazne-Left, -Middle, -Right; platform VZ-Stations-Platform-Low-Open</li><li><b>Aš:</b> building in a row: Building-As-House, Building-As-Tower; platform VZ-Stations-Platform-Console-Open</li></ul><p class=\"sub\"><b>Ordinary railway stations.</b> Every name starts with VZ-Stations-. A house is one tile and turns towards the platform beside it. Where only a platform is named, the station has no house. The pictures are of 2023 to 2026.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Aš město:</b> House-Veranda-Yellow; Platform-Low-Open</li><li><b>Cheb-Skalka:</b> Platform-Console-GlassBlue</li><li><b>Cheb-Všeboř:</b> Platform-Narrow-CutCorners and Platform-Narrow-Open</li><li><b>Dolní Luby:</b> Platform-Narrow-WhiteBox and Platform-Narrow-Open</li><li><b>Dolní Žandov:</b> House-MiddleGable-Yellow; Platform-Console-GreenPassage and Platform-Console-Open</li><li><b>Františkovy Lázně-Aquaforum:</b> Platform-Console-GlassBlue</li><li><b>Hazlov:</b> House-Block-Ochre; Platform-Low-Open</li><li><b>Lázně Kynžvart:</b> House-TwoStorey-Ochre; Platform-Console-GreenPassage and Platform-Console-Open</li><li><b>Lipová u Chebu:</b> House-MiddleGable-Small; Platform-Console-GreenPassage and Platform-Console-Open</li><li><b>Luby u Chebu:</b> House-Tall-Orange; Platform-Low-Open</li><li><b>Nový Drahov:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Nový Kostel:</b> House-OneStorey-Cream; Platform-Low-Open</li><li><b>Plesná:</b> Platform-Console-PrecastLight</li><li><b>Pomezí nad Ohří:</b> Platform-Console-CutCorners and Platform-Console-Open</li><li><b>Salajna:</b> Platform-Narrow-CutCorners and Platform-Narrow-Open</li><li><b>Skalná:</b> House-OneStorey-Cream; Platform-Low-Open</li><li><b>Stebnice:</b> Platform-Narrow-CutCorners and Platform-Narrow-Open</li><li><b>Tršnice:</b> House-TwinGables-GreyGreen; Platform-Low-Open</li><li><b>Třebeň:</b> House-Halt-Ochre; Platform-Console-Open</li><li><b>Valy u Mariánských Lázní:</b> Platform-Console-GreenPassage and Platform-Console-Open</li><li><b>Velký Luh:</b> Platform-Console-Teal</li><li><b>Vojtanov:</b> Platform-Low-Open</li><li><b>Vojtanov obec:</b> Platform-Low-Sheet</li><li><b>Vonšov:</b> Platform-Low-Boards</li><li><b>Žírovice-Seníky:</b> Platform-Narrow-BracedTeal and Platform-Narrow-Open</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsKVK-Stop- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2020 to 2026. Elsewhere take the sign alone (at least two stops in five) or one of the commonest shelters: timber, glass, a plastered hut.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only:</b> IDOK-Sign-Verge (post in the grass), IDOK-Sign-Paving (on a pavement)</li><li><b>Timber cabin:</b> IDOK-Timber or IDOK-DarkTimber: Pomezí nad Ohří, Tůně (red-brown); Poustka, Ostroh</li><li><b>Glass shelter, dark green:</b> IDOK-GreenGlass: Luby; Skalná, Starý Rybník</li><li><b>Glass shelter, nearly black:</b> IDOK-DarkGlass: Krásná; Plesná; Velká Hleďsebe</li><li><b>Glass shelter, light grey:</b> IDOK-Glass: Františkovy Lázně, Žírovice, Seníky; Podhradí [CH]</li><li><b>Box that leans to the road, white:</b> IDOK-LeaningBox-White: Okrouhlá [CH]</li><li><b>Box that leans to the road, dark red:</b> IDOK-LeaningBox-Red: Tuřany</li><li><b>Box that leans to the road, pink:</b> IDOK-LeaningBox-Pink: Lipová, Dolní Lipina</li><li><b>Plastered hut:</b> IDOK-Hut: Hranice, Pastviny</li><li><b>Yellow shelter with a waved roof:</b> IDOK-YellowWaves: Cheb, Dolní Dvory; Františkovy Lázně, Horní Lomany</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">19 entries. Most are lines simplified to a plain interval: few rows, as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 19 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>102:</b> The road between Hazlov, railway station and Vojtanov is closed until 31 January 2027. The line is typed by its regular timetable: on 1 February the stops Hazlov and Hazlov, railway station come back into the 12:45 from Cheb and the 13:22 from Vojtanov. The other way: the closure timetable, from Poustka by Antonínova Výšina to Vojtanov and back, with the same bus.</p><p class=\"sub\"><b>103:</b> Typed every 90 on each of the two roads to Aš, 103 by Nebesa and 104 by Pata. By Pata the real 13:22 and 16:20 from Cheb are 22 and 20 minutes from a departure, the 15:00 is 30 and the 12:00 of 104 is also 30; to Doubrava the 18:30 is 15 minutes off, the 17:05 from Aš, sídliště is 30 and the 17:55 from Doubrava is 24. The other way: the real minutes, every 480: about 8 buses for both lines instead of 6.</p><p class=\"sub\"><b>104:</b> Typed every 90 to and from Cheb. The real 13:45 from Cheb to Hranice is 45 minutes from a departure. From Hranice the real 12:15 and 15:10 to Cheb are 43 and 42 minutes from a departure, the 13:35 is 37, the 13:15 to Aš is 17 and the 16:45 is 25. The other way: the real minutes, every 480, together with 103: about 8 buses instead of 6.</p><p class=\"sub\"><b>105:</b> Typed every 90. The real 16:00 from hřbitov is 30 minutes from a departure. The other way: the real 12:00, 13:35 and 16:00 and the 15:05 from sídliště as four times every 480, 1 bus as here.</p><p class=\"sub\"><b>107:</b> Typed every 60 to Lomnička and every 120 to Luby. The real 13:30 and 15:45 from Cheb are 20 and 25 minutes from a departure, the 15:55 from Plesná is 22, the 13:10 from Plesná to Luby is 20. The 14:15 from Plesná to Luby and the 15:10 from Luby to Křižovatka have the nearest bus 47 and 25 minutes away. The 19:50 from Cheb to Luby has a bus to Plesná 20 minutes later and one to Luby 48 minutes later. The other way: a line of its own for the 14:15 and the 15:10, every 480, 1 bus more.</p><p class=\"sub\"><b>110:</b> The real 16:10 from Cheb to Kynšperk leaves at 16:25, so that one bus can run the line. The other way: the 16:10 at its real minute, 2 buses instead of 1.</p><p class=\"sub\"><b>111:</b> Typed every 90. The real 14:40 and 16:10 from Cheb are 25 minutes from a departure, the 18:20 is 15; from Mariánské Lázně the 15:35 is 30 minutes off, the 14:50 and the 19:20 are 15. The other way: the real minutes, every 480 with five times each way: 4 buses instead of 2; 2 if the buses from Cheb leave out Šitboř and those to Cheb Průmyslový park K Hradišti.</p><p class=\"sub\"><b>113:</b> Typed every 120 on each line. The real 16:35 from Lázně Kynžvart is 25 minutes from a departure, the 16:55 from Stará Voda is 40. The other way: a line of its own for each of the two, every 480, 2 buses more.</p><p class=\"sub\"><b>114:</b> To Tři Sekery typed every 90. The real 18:20 from Mariánské Lázně is 25 minutes from a departure, the 18:50 from Krásné is 41. The other way: the four real times each way every 480, 2 buses instead of 1, or 1 bus as here with three departures 1 to 9 minutes later.</p><p class=\"sub\"><b>115:</b> Typed every 80. The real 15:20 and 16:00 from Mariánské Lázně are 20 minutes from a departure, the 16:30 from Mnichov is 18. The other way: the real minutes, every 480: 1 bus for Mnichov and 1 more for the round to Zádub.</p><p class=\"sub\"><b>MHD Cheb 1:</b> Typed every 60. The real 13:35 and 14:30 are 25 and 30 minutes from a departure, the 12:45 and the 19:45 are 15. The other way: the eight real times every 480, 1 bus as here.</p><p class=\"sub\"><b>MHD Cheb 3:</b> Typed every 60. The real 12:05 and 13:08 from Dolní Dvory are 27 and 30 minutes from a departure, the 12:32 from Háje is 23. The other way: every 60 at :08 from Dolní Dvory: right for these, 30 minutes off for the five hourly real buses from 13:40 to 17:40.</p><p class=\"sub\"><b>MHD Cheb 4:</b> Typed every 60. The real 15:50 and 16:50 are 30 minutes from a departure, the 15:35, 17:35 and 18:35 are 15. The other way: the real times every 480, 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Cheb 5:</b> Typed every 90. The real 17:05 from the bus station is 30 minutes from a departure and the 17:25 from Pomezí is 40. The other way: the five real times each way every 480, three of the buses back 2 to 7 minutes later, 1 bus as here.</p><p class=\"sub\"><b>MHD Cheb 6:</b> Typed every 60. The real 12:00, 13:00 and 19:00 are 25 minutes from a departure. The other way: the seven real times every 480, 1 bus as here.</p><p class=\"sub\"><b>MHD Mariánské Lázně 3:</b> Typed every 40 all day; half of the real trolleybuses of 12:23 to 16:05 are 20 minutes from a departure. The other way: every 20 all day, 2 trolleybuses, also in the evening, when the line does not run.</p><p class=\"sub\"><b>MHD Mariánské Lázně 6:</b> Typed every 40. The real 16:00 from City service is 20 minutes from a departure, the 16:42 is 18 and the 17:15 is 15. The other way: every 30, 2 trolleybuses instead of 1 and sixteen rounds for the twelve real ones.</p><p class=\"sub\"><b>MHD Mariánské Lázně 10:</b> Typed every 80. The real 13:06 is 11 minutes from a departure, the 16:40 is 15. The other way: the four real times every 480, 1 bus as here.</p><p class=\"sub\"><b>MHD Mariánské Lázně 13:</b> Typed every 80. The real 12:05, 14:48 and 18:48 from Hamrníky are 22 to 25 minutes from a departure, the 12:33 and the 16:02 from Krakonoš are 24 and 25. The other way: the real minutes, every 480: 2 buses instead of 1.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>101</b> from Cheb, autobusové nádraží: no real bus within 3 minutes of 12:55, 18:52.</li><li><b>101</b> from Hazlov, železniční stanice: no real bus within 3 minutes of 19:35.</li><li><b>101 Klest</b> from Cheb, autobusové nádraží: no real bus within 3 minutes of 14:57.</li><li><b>101 Klest</b> from Hazlov, železniční stanice: no real bus within 3 minutes of 17:10.</li><li><b>104 Trojmezí</b> from Hranice, Trojmezí, restaurace: no real bus within 3 minutes of 17:00, 19:00.</li><li><b>107 Hrzín</b> from Luby: no real bus within 3 minutes of 19:50.</li><li><b>108 Milhostov</b> from Milhostov: no real bus within 3 minutes of 13:21.</li><li><b>109 Dolní Lipina</b> from Cheb, autobusové nádraží: no real bus within 3 minutes of 19:05.</li><li><b>110</b> from Cheb, autobusové nádraží: no real bus within 3 minutes of 16:25.</li><li><b>112</b> from Milíkov, Mokřina: no real bus within 3 minutes of 14:54, 17:37.</li><li><b>114 Trstěnice</b> from Mariánské Lázně, autobusová stanice: no real bus within 3 minutes of 13:10, 14:05, 15:25, 17:10.</li><li><b>114 Trstěnice</b> from Trstěnice, Horní Ves: no real bus within 3 minutes of 15:57, 17:42.</li><li><b>116</b> from Mariánské Lázně, Úšovice, škola: no real bus within 3 minutes of 17:13.</li><li><b>MHD Aš 1</b> from Aš, garáže: no real bus within 3 minutes of 15:23.</li><li><b>MHD Aš 3</b> from Aš, garáže: no real bus within 3 minutes of 16:06.</li><li><b>MHD Cheb 3 Průmyslový park</b> from Cheb, Dolní Dvory: no real bus within 3 minutes of 14:19.</li><li><b>MHD Cheb 7</b> from Cheb, autobusové nádraží: no real bus within 3 minutes of 14:40.</li><li><b>MHD Cheb 7</b> from Cheb, Hrozňatov: no real bus within 3 minutes of 15:10.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Aš, Palackého</b> (103): One bus in the afternoon, the 15:06 of 103 to Františkovy Lázně; the stops Aš, železniční stanice and Aš, Chebská next to it have many.</li><li><b>440:</b> Two morning buses between Sokolov and Karlovy Vary, 6:45 out and 7:46 back; on this day none of them comes to Cheb. Their stops are on the pages Karlovarsko and Sokolovsko.</li><li><b>MHD Aš 2:</b> Aš town line 2, two buses in the afternoon, 12:55 and 16:52 from kino. All the stops they serve are on 105, which runs every 90 minutes: six rounds for the four afternoon rounds of 105 and these two.</li><li><b>MHD Mariánské Lázně 14:</b> Mariánské Lázně town line 14, two school buses at 7:23 and 7:32. All its stops but Škola Jih have other lines.</li><li><b>MHD Mariánské Lázně 16:</b> Mariánské Lázně town line 16, the evening buses 19:10, 20:40 and 21:55 on the way of trolleybus line 6, which runs all day here.</li><li><b>MHD Mariánské Lázně 114:</b> One school bus at 14:05 from Úšovice, school to Hamrníky; line 13 runs from the stop Úšovice, Kollárova to Hamrníky every 80 minutes, at 14:32.</li><li><b>MHD Mariánské Lázně 214:</b> One school bus at 7:20 on the way of trolleybus line 6 to Ruský kostel, where line 10 calls.</li><li><b>Stops with a bus only in the morning:</b> Vojtanov, tržnice (102, 7:04 and 7:14), Aš, Mokřiny, domky (town line 3, 7:33) and Mariánské Lázně, Škola Jih (town line 14, 7:37 and 7:40).</li><li><b>Cheb – Aš:</b> the early and late trains, among them Aš 6:33 and 22:30 – Selb-Plößberg, Schirnding 21:15 – Aš město and Cheb 22:59 – Aš město.</li><li><b>Cheb 5:27 – Plesná</b> and back at 5:58, <b>Cheb 23:14 – Luby u Chebu</b> and <b>Cheb 22:55 – Mariánské Lázně:</b> once a day.</li><li><b>Ex6 to Františkovy Lázně and Karlovy Vary:</b> once a day each. The train Bohumín 7:02 – Praha – Františkovy Lázně (13:36) goes back at 14:24, the one Ostrava 15:10 – Praha – Karlovy Vary (22:22) at 5:43. Here they end at Cheb. Plzeň hl. n. 6:04 – Cheb is an early train.</li><li><b>Aš – Hranice v Čechách:</b> only at weekends and on holidays, all year (from Aš 10:15, 14:15 and 16:15; from Hranice 11:18, 15:18 and 17:18).</li><li><b>Trains on other pages:</b> P1Z Plzeň – Mariánské Lázně – Cheb – Karlovy Vary on Tachovsko; U2 Cheb – Karlovy Vary – Klášterec nad Ohří, R15 Praha – Karlovy Vary – Cheb and the trains Mariánské Lázně – Bečov nad Teplou – Karlovy Vary on Karlovarsko; the built part of Ex6, up to Rokycany, on Trains: long distance.</li><li><b>Coaches:</b> 141103 (RegioJet) and 141100 (FlixBus) Praha – Karlovy Vary – Cheb are on Karlovarsko. 000074 and 000513 Ostrava – Cheb are on Karvinsko · Orlovsko · Havířovsko.</li><li><b>Only in summer:</b> MHD Cheb 9 to Dřenice (416009) and 411230 Cheb – Karlovy Vary – Boží Dar.</li><li><b>Only on Saturdays:</b> MHD Mariánské Lázně 5 Panská pole – Kolonáda (417005).</li><li><b>Lines of other pages:</b> 723 Tachov – Planá – Mariánské Lázně is on Tachovsko, 415 Toužim – Teplá – Mariánské Lázně on Karlovarsko.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "chebsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "chebsko"
+  }
+ ],
+ "register": "chebsko"
+}

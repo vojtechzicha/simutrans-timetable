@@ -1,0 +1,316 @@
+{
+ "slug": "karlovarsko",
+ "page_title": "Karlovarsko",
+ "output": "Karlovarsko.html",
+ "title": "Karlovarsko",
+ "eyebrow": "Karlovarský kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles of December 2026 · trains: 11–15 Jan 2027",
+ "lede": "The regional buses, the town buses of Ostrov and Jáchymov, the coaches to Praha and the trains of Karlovarsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> no public map says which bus runs where in this kraj. A green frame is a bus recorded on the line, a dashed one is chosen: its type is the one the operator uses there, and the sentence under it says why. \"any of 88\" means that the operator has 88 buses of that type. VV autobusy, Cvinger bus and ZEPRA have their 21 Rošero and 9 SOR together."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@karlovarsko",
+     "l-426001",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-426002",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-426003",
+     {
+      "label": "MHD Ostrov 3 + 4"
+     }
+    ],
+    [
+     "@karlovarsko",
+     "l-427001",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@karlovarsko",
+     "l-202",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-222",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-300",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-301",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-303",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-304",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-306",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-307",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-308",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-309",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-310",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-311",
+     {
+      "label": "311 + 312"
+     }
+    ],
+    [
+     "@karlovarsko",
+     "l-312",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-313",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-314",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-315",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-353",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-401",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-402",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-403",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-404",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-405",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-408",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-409",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-410",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-411",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-412",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-413",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-414",
+     {}
+    ],
+    [
+     "@karlovarsko",
+     "l-415",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "%coaches",
+     "c-141103",
+     {
+      "data": "karlovarsko_coaches"
+     }
+    ],
+    [
+     "%coaches",
+     "c-141100",
+     {
+      "data": "karlovarsko_coaches"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@karlovarsko_rail",
+     "u2-cheb",
+     {}
+    ],
+    [
+     "@karlovarsko_rail",
+     "os-johann",
+     {}
+    ],
+    [
+     "@karlovarsko_rail",
+     "os-ml",
+     {}
+    ],
+    [
+     "@karlovarsko_rail",
+     "os-merklin",
+     {}
+    ],
+    [
+     "@karlovarsko_rail",
+     "s57-becov",
+     {}
+    ],
+    [
+     "@karlovarsko_rail",
+     "s57-zlutice",
+     {}
+    ],
+    [
+     "@karlovarsko_rail",
+     "r15-cheb",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> of this page only the coach by Chomutov is in your save of 28 Dec: PHD Flixbus 100 Praha – Karlovy Vary přes Chomutov, 2 coaches, no timetable. Build 141100 Chomutov on it.</p><p class=\"sub\"><b>Train lines without trains in your save:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Os140/1 [U2] Klášterec n/O - Cheb is empty: use it for U2 Cheb.</li><li>Os140/2 [U2] Klášterec n/O - Karlovy Vary is empty: U2 Cheb has these trains too, so it can go.</li><li>Os140/4 [U2] Chomutov - Klášterec n/O is empty: one real train a day each way, at night, so it can go.</li><li>R15/2 Praha hl.n. - Chomutov is empty. Leave it until Ústí nad Labem západ – Most has a second track; then R15/1 becomes the whole line (card R15), and R15/2 can go.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>S57 Bečov nad Teplou and S57 Žlutice:</b> they keep the minutes of your S57 between Rakovník and Blatno u Jesenice; for that the trains to Rakovník wait up to 47 min on the way. The other way: real minutes the whole way, also with 5 trains. S57 Bečov nad Teplou then leaves Bečov at L:29 and Blatno at L:12 and is at Rakovník at L:57; S57 Žlutice leaves Rakovník at S:01, Žlutice at L:42 and Blatno at S:26. Rakovník – Blatno would then have trains 47 and 73 min apart instead of every hour.</li><li><b>U2 Cheb, 142 Johanngeorgenstadt + Nové Hamry, 149 Mariánské Lázně + Bečov:</b> each is one round for a long and a short train, which saves a train each. The long and the short trains have the same types, and the minutes fit; which unit goes on to which train is not published. The other way: two lines each, with 5, 4 and 3 trains instead of 4, 3 and 2.</li><li><b>149 Mariánské Lázně + Bečov:</b> turns of 2 – 3 min at Karlovy Vary dolní nádraží and Bečov nad Teplou. If they are too short in the game, a third train or two lines.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">Buses run instead of the trains; the cards show the regular timetable. 142: Nejdek – Potůčky 30 March – 26 June. 149: Mariánské Lázně – Bečov nad Teplou 21 September – 30 October, in parts. 141: Dalovice – Merklín 6 – 24 September. S57: Štědrá – Toužim – Bečov nad Teplou 11 September – 30 October, Blatno u Jesenice – Protivec 1 – 30 October. U2 and R15 run all year; one track at a time is closed Chomutov – Kadaň-Prunéřov until 28 May and October – December, Kyjice – Chomutov (R15) from 18 March to the end of the year, Stráž nad Ohří – Ostrov nad Ohří – Hájek 17 May – 29 August.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Names start with VZ-StationsKVK-. A building stands in pieces from left to right as seen from the street. The platforms are islands: the second track goes on the far side, west or north.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Karlovy Vary:</b> building in a row: Building-KarlovyVary-Left, -Middle, -Right; platforms Rail-KarlovyVary (roof) and Rail-KarlovyVary-Open; Rail-KarlovyVary-Iron is the old iron roof over the platform and its own dead-end track</li><li><b>Karlovy Vary dolní nádraží:</b> building in a row: Building-KarlovyVaryDolni-Hall, -Wing (once or twice), -End; platform VZ-Stations-Platform-Low-Open</li></ul><p class=\"sub\"><b>Ordinary railway stations.</b> Every name starts with VZ-Stations-. A house is one tile and turns towards the platform beside it. Where only a platform is named, the station has no house. The pictures are of 2023 to 2026.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Bečov nad Teplou:</b> House-Veranda-Yellow; Platform-Ribbed-Open</li><li><b>Boč:</b> Platform-Narrow-SplitBlocks and Platform-Narrow-Open</li><li><b>Borek u Žlutic:</b> Platform-Console-PrecastGrey</li><li><b>Chyše:</b> House-Tall-Lemon; Platform-Low-Open</li><li><b>Cihelny:</b> Platform-Console-Boards</li><li><b>Citice:</b> House-Block-Grey; Platform-Console-Open</li><li><b>Dalovice:</b> House-MiddleGable-Small; Platform-Low-Open</li><li><b>Dasnice:</b> House-TwinGables-OrangeOchre; Platform-Low-Open</li><li><b>Doubí u Karlových Varů:</b> House-OneStorey-Grey; Platform-Narrow-WhiteBox and Platform-Narrow-Open</li><li><b>Hájek:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Hlavno:</b> House-Halt-Ochre; Platform-Narrow-Open</li><li><b>Horní Blatná:</b> House-HeadWing-Orange; Platform-Low-Open</li><li><b>Hoštěc:</b> House-OneStorey-Grey; Platform-Narrow-Open</li><li><b>Hroznětín:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Hroznětín zastávka:</b> Platform-Narrow-YellowBox and Platform-Narrow-Open</li><li><b>Karlovy Vary-Aréna:</b> Platform-Ribbed-GlassBlue</li><li><b>Karlovy Vary-Březová:</b> House-Pavilions-Ochre; Platform-Low-Open</li><li><b>Karlovy Vary-Dvory:</b> House-Block-Ochre; Platform-Console-Teal</li><li><b>Kfely:</b> Platform-Console-SplitBlocks and Platform-Console-Open</li><li><b>Královské Poříčí:</b> Platform-Narrow-DoubleBox and Platform-Narrow-Open</li><li><b>Krásný Jez:</b> House-Pavilions-Ochre; Platform-Low-Open</li><li><b>Krásný Jez zastávka:</b> Platform-Console-Boards</li><li><b>Louka u Mariánských Lázní:</b> Platform-Narrow-BracedBrown and Platform-Narrow-Open</li><li><b>Luhov:</b> Platform-Narrow-WhiteBox and Platform-Narrow-Open</li><li><b>Mariánské Lázně město:</b> Platform-Console-Open</li><li><b>Merklín:</b> House-TwinGables-YellowRed; Platform-Low-Open</li><li><b>Milhostov u Mariánských Lázní:</b> Platform-Console-PrecastLight</li><li><b>Mrázov:</b> House-OneStorey-White; Platform-Narrow-BracedBrown and Platform-Narrow-Open</li><li><b>Nebanice:</b> House-MiddleGable-Small; Platform-Narrow-SplitBlocks and Platform-Narrow-Open</li><li><b>Nejdek:</b> House-Veranda-Salmon; Platform-Low-Open</li><li><b>Nejdek zastávka:</b> Platform-Narrow-DoubleBox and Platform-Narrow-Open</li><li><b>Nejdek-Oldřichov:</b> Platform-Console-Boards</li><li><b>Nejdek-Sejfy:</b> Platform-Narrow-YellowBox and Platform-Narrow-Open</li><li><b>Nejdek-Suchá:</b> Platform-Narrow-BracedBrown and Platform-Narrow-Open</li><li><b>Nejdek-Tisová:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Nová Role:</b> House-Veranda-Yellow; Platform-Low-Open</li><li><b>Nová Role zastávka:</b> House-OneStorey-Yellow; Platform-Console-Open</li><li><b>Nové Hamry:</b> House-HeadWing-Yellow; Platform-Low-Open</li><li><b>Ostrov nad Ohří:</b> House-TwinGables-GreyBeige; Platform-Low-Open</li><li><b>Otročín:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Ovesné Kladruby:</b> House-Pavilions-Ochre; Platform-Narrow-Open</li><li><b>Pernink:</b> House-HeadWing-Yellow; Platform-Low-Open</li><li><b>Poseč:</b> Platform-Narrow-WhiteBox and Platform-Narrow-Open</li><li><b>Potůčky:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Potůčky zastávka:</b> Platform-Low-Boards</li><li><b>Poutnov:</b> House-Pavilions-Ochre; Platform-Narrow-Open</li><li><b>Protivec:</b> Platform-Low-PrecastLight</li><li><b>Sadov:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Sadov-Podlesí:</b> Platform-Narrow-WhiteBox and Platform-Narrow-Open</li><li><b>Smilov:</b> Platform-Narrow-WhiteBox and Platform-Narrow-Open</li><li><b>Stará Role:</b> House-Pavilions-Ochre; Platform-Low-Open</li><li><b>Stráž nad Ohří:</b> House-TwinGables-WhiteBrown; Platform-Console-Open</li><li><b>Štědrá:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Teplá:</b> House-Pavilions-Yellow; Platform-Low-Open</li><li><b>Teplička:</b> Platform-Console-Boards</li><li><b>Toužim:</b> House-Tall-Lemon; Platform-Low-Open</li><li><b>Velký Rybník:</b> Platform-Narrow-YellowBox and Platform-Narrow-Open</li><li><b>Vlkovice:</b> House-Pavilions-White; Platform-Narrow-Open</li><li><b>Vodná:</b> Platform-Narrow-SplitBlocks and Platform-Narrow-Open</li><li><b>Vojkovice nad Ohří:</b> House-MiddleGable-Yellow; Platform-Low-Open</li><li><b>Vysoká Pec:</b> House-OneStorey-White; Platform-Low-Open</li><li><b>Záhořice:</b> Platform-Narrow-BracedBlue and Platform-Narrow-Open</li><li><b>Žlutice:</b> House-Tall-White; Platform-Low-Open</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsKVK-Stop- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2020 to 2026. Elsewhere take the sign alone (at least two stops in five) or one of the commonest shelters: timber, glass, a plastered hut.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only:</b> IDOK-Sign-Verge (post in the grass), IDOK-Sign-Paving (on a pavement)</li><li><b>Timber cabin:</b> IDOK-Timber or IDOK-DarkTimber: Andělská Hora, horní obec (dark); Štědrá; Vysoká Pec, Rudné</li><li><b>Glass shelter, dark green:</b> IDOK-GreenGlass: Velichov, osada</li><li><b>Glass shelter, light grey:</b> IDOK-Glass: Hroznětín, Velký Rybník</li><li><b>Plastered hut:</b> IDOK-Hut: Sadov, Stráň; Stráž nad Ohří</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">18 entries. Most are lines simplified to a plain interval: few rows, as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 18 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>222:</b> Typed with six departures every four hours each way, beside the buses of 202 at their real minutes. The real 14:00, 15:15, 17:00 and 17:30 from Karlovy Vary and the 13:30 from Chodov are 15 minutes from a departure. The other way: the real minutes, every 480 on two lines, 3 buses instead of 2.</p><p class=\"sub\"><b>300:</b> Typed every 80, every two hours by Otovice, and the two buses by the Smolné Pece turn-off at their real minutes. The real 15:30 from Karlovy Vary and the 16:10 from Nejdek are 30 minutes from a departure, the 19:20 from Karlovy Vary and the 12:00 from Nejdek are 20, the 12:55 from Karlovy Vary by Otovice is 25, the 14:45 from Nejdek by Otovice is 27. The other way: the real minutes, every 480 on more lines, at least the same 3 buses.</p><p class=\"sub\"><b>306:</b> Typed every 80 to Chodov on each of two roads. The real buses are up to 25 minutes from a departure, and about half of them turn at Nová Role. The other way: the buses by Jimlíkov only to Nová Role, the same 2 buses; Jimlíkov then has no bus.</p><p class=\"sub\"><b>307:</b> Typed every 80 to Vřesová, kombinát. The real 12:40 and 15:10 from Ostrov are 35 minutes from a departure, the 17:05 from Chodov is 34 and at Hroznětín 36, the 13:40 and the 18:10 from Ostrov are 25. Left out: the short round from the Vykmanov turn-off to Merklín and back (14:08 to 14:48). The other way: the short round on a line of its own, every 480, 1 bus more.</p><p class=\"sub\"><b>308:</b> Ostrov typed every 80 and Boží Dar every 90. To Boží Dar the real 12:30 from Karlovy Vary is 28 minutes from a departure and the 16:00 is 32; the 14:30 and the 16:00 from Boží Dar are 27 and 30. The other way: the real minutes, every 480 on four lines, about 8 buses instead of 4.</p><p class=\"sub\"><b>309:</b> Typed every hour to Jáchymov and to Ostrov, every two hours to Potůčky. The real 13:25, 15:45 and 16:25 from Karlovy Vary to Jáchymov are 20 minutes from a departure, the 17:40 to Ostrov 20. On the road to Potůčky the 14:00 from Ostrov and the 15:05 back are typed at their real minutes; the 17:50 from Horní Blatná is 43 minutes from a departure. The other way: the real minutes, every 480 on more lines, about 8 buses instead of 6.</p><p class=\"sub\"><b>310:</b> Abertamy typed every two hours. The real 15:05 and 16:30 from Abertamy are 42 and 43 minutes from a departure, the 18:05 from Karlovy Vary is 39. The other way: the real minutes, every 480 with four times each way, 2 buses instead of 1.</p><p class=\"sub\"><b>313:</b> Typed every two hours, and the buses through Šemnice at their real minutes. The real 13:30 from Karlovy Vary is 15 minutes from a departure, the 16:40 from Jakubov is 30. The other way: the real minutes, every 480 with five times each way, the same 2 buses; Šemnice then needs a line of its own, 1 bus more.</p><p class=\"sub\"><b>314:</b> Typed every 90 to Lučiny. The real 12:50 and 16:30 from Ostrov and the 14:30 from Kyselka are 25 minutes from a departure. No real bus leaves Ostrov after 16:30. The other way: every two hours, the same 1 bus; the real 13:55 is then 55 minutes from a departure.</p><p class=\"sub\"><b>315:</b> Typed every 90 to Perštejn. The real 18:10 from Ostrov is 40 minutes from a departure, the 17:48 from Krásný Les is 39, the 16:20 from Boč is 21. The other way: the real minutes with the real ends, every 480 on three lines, 3 buses instead of 1.</p><p class=\"sub\"><b>401:</b> Typed every hour, and the 12:45 from Žlutice by Čichalov on a line and a bus of its own. The real 12:30 from Žlutice is 30 minutes from a departure, the 15:15 is 15. Left out: the 13:05 from Bochov to Žlutice, 29 minutes from a departure. No real bus leaves Karlovy Vary at 12:00, 13:00 and 18:00. The other way: a line of its own for the 13:05 from Bochov too, every 480, 1 bus more.</p><p class=\"sub\"><b>413:</b> Typed as the buses run with the road from Čichalov to the main road closed, until 10 December 2027. On the way from Valeč to Žlutice the bus makes a detour, takes 11 minutes longer and does not call at Verušičky, rozcestí; the stop comes back when the road opens. The same timetable is used for 401. The other way: the regular timetable, the same buses.</p><p class=\"sub\"><b>409:</b> Typed every hour. The real 12:40 from Bochov is 30 minutes from a departure. The other way: a line of its own for it, every 480, 1 bus more.</p><p class=\"sub\"><b>410:</b> Typed every two hours. The real 12:05 from Toužim is 15 minutes from a departure, the 13:00 from Karlovy Vary is 10. The other way: the real minutes, every 480 with five times each way, 3 buses instead of 2.</p><p class=\"sub\"><b>411:</b> Typed every four hours to Pila and to Javorná in turn. The buses to Pila leave Karlovy Vary 10 minutes after 410. The real 13:05 from Karlovy Vary is 15 minutes from a departure, the 17:30 and the 13:50 from Pila are 10. The other way: the real minutes, every 480 on two lines, 2 buses instead of 1.</p><p class=\"sub\"><b>415:</b> Typed every hour, every second bus to Mariánské Lázně. The real 12:45, 14:33 and 15:45 from Toužim are 23 to 25 minutes from a departure, the 17:40 from Teplá is 30, the 15:15 from Mariánské Lázně to Teplá is 55. To Mariánské Lázně the 13:50 is 40 minutes from one and the 14:33 is 37. The other way: the real minutes, every 480 on more lines, about 4 buses instead of 2.</p><p class=\"sub\"><b>MHD Ostrov 1:</b> Typed every 80. The real 12:00 from náměstí to Nemocnice and the 13:43 from Průmyslová zóna II are 25 minutes from a departure, the 12:08 from Nemocnice is 17. The other way: the real minutes, every 480 with six times each way, the same 1 bus.</p><p class=\"sub\"><b>MHD Jáchymov 1:</b> Left out: the 14:55 from radnice to Fibichova, the last bus of the day, 45 minutes after a departure. The other way: a third time on all four rows, the same bus; three of the four new times then have no real bus.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, one on another road, or one that runs on under another number may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>202 + 222</b> from Karlovy Vary, terminál: no real bus within 3 minutes of 15:00.</li><li><b>202 + 222</b> from Kraslice, autobusová stanice: no real bus within 3 minutes of 17:00.</li><li><b>202 + 222 Vintířov</b> from Karlovy Vary, terminál: no real bus within 3 minutes of 12:55.</li><li><b>202 + 222 Vintířov</b> from Kraslice, autobusová stanice: no real bus within 3 minutes of 16:35.</li><li><b>202 + 222 Vintířov</b> from Karlovy Vary, terminál: no real bus within 3 minutes of 18:00.</li><li><b>202 + 222 Vřesová</b> from Karlovy Vary, terminál: no real bus within 3 minutes of 14:15.</li><li><b>202 + 222 Vřesová</b> from Vřesová, kombinát: no real bus within 3 minutes of 15:10.</li><li><b>301</b> from Nejdek, sídliště: no real bus within 3 minutes of 14:20.</li><li><b>301</b> from Chodov, autobusové nádraží: no real bus within 3 minutes of 13:10, 15:00.</li><li><b>304</b> from Ostrov, náměstí: no real bus within 3 minutes of 15:35.</li><li><b>304</b> from Nejdek, METALIS: no real bus within 3 minutes of 12:10.</li><li><b>312</b> from Sadov, Stráň: no real bus within 3 minutes of 13:50, 17:20.</li><li><b>313 Šemnice</b> from Vojkovice, Jakubov, škola: no real bus within 3 minutes of 12:52.</li><li><b>313 Šemnice</b> from Šemnice, most: no real bus within 3 minutes of 13:20.</li><li><b>402 + 403</b> from Valeč [KV]: no real bus within 3 minutes of 13:46.</li><li><b>402 Radošov</b> from Bochov, náměstí: no real bus within 3 minutes of 12:15.</li><li><b>402 Radošov</b> from Bochov, náměstí: no real bus within 3 minutes of 15:20.</li><li><b>403</b> from Lubenec, Karlovarská: no real bus within 3 minutes of 16:50.</li><li><b>404</b> from Žlutice, železniční stanice: no real bus within 3 minutes of 16:05.</li><li><b>405</b> from Toužim, autobusová stanice: no real bus within 3 minutes of 13:45, 15:15.</li><li><b>405</b> from Žlutice, hostinec Zlaté hrábě: no real bus within 3 minutes of 14:42, 16:26, 18:30.</li><li><b>405 Prohoř</b> from Štědrá, Brložec: no real bus within 3 minutes of 16:00.</li><li><b>408</b> from Toužim, autobusová stanice: no real bus within 3 minutes of 18:50.</li><li><b>408</b> from Toužim, autobusová stanice: no real bus within 3 minutes of 14:10.</li><li><b>408</b> from Nová Ves u Bečova, Louka: no real bus within 3 minutes of 15:15.</li><li><b>408 Otročín</b> from Toužim, autobusová stanice: no real bus within 3 minutes of 16:25.</li><li><b>408 Otročín</b> from Toužim, autobusová stanice: no real bus within 3 minutes of 18:30.</li><li><b>414</b> from Bochov, náměstí: no real bus within 3 minutes of 13:19.</li><li><b>414</b> from Bochov, náměstí: no real bus within 3 minutes of 14:10.</li><li><b>414 Těšetice</b> from Bochov, náměstí: no real bus within 3 minutes of 14:05, 16:06.</li><li><b>414 Těšetice</b> from Bochov, náměstí: no real bus within 3 minutes of 16:40.</li><li><b>MHD Jáchymov 1</b> from Jáchymov, radnice: no real bus within 3 minutes of 20:00.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Nová Role, Mezirolí, náves</b> (307): One bus stops here in the afternoon, the 14:00 of 307 from Chodov; 300 and 306 stop at two other stops of Mezirolí.</li><li><b>Pšov, Kobylé, střelnice</b> (404): One bus stops here in the afternoon, the 15:15 of 404; every round of 404 stops in the village of Kobylé.</li><li><b>Toužim, OZAP</b> (415): One bus stops here in the afternoon, the 13:10 of 415 from Teplá; the bus station has every line of the town.</li><li><b>Toužim, hřbitov</b> (415): Two buses of 415 stop here in the afternoon, the 12:45 from Toužim and the 14:20 from Mariánské Lázně; the bus station has every line of the town.</li><li><b>Stops with one bus a day that no line of this page serves:</b> Teplička and Bečov nad Teplou, Krásný Jez (410 at 4:19 from Karlovy Vary) have 323 on Plzeň-sever · Rokycansko. Ostrov, restaurace Růže (314, 5:01) has no bus here; Zámek is the next stop.</li><li><b>Lines of other pages:</b> 100 (Aš – Cheb – Karlovy Vary) is on Chebsko; 216, 218, 219, 221, 302, 316 and the other 304, Karlovy Vary – Loket – Sokolov, on Sokolovsko; 305 (Praha – Bochov – Karlovy Vary) on Berounsko · Rakovnicko; 323 (Plzeň – Toužim – Karlovy Vary) and the coaches 421305 and 440080 Karlovy Vary – Plzeň on Plzeň-sever · Rokycansko; 582 (Vejprty – Boží Dar), 767 (Podbořany – Valeč) and the coach 421530 Praha – Chomutov on Lounsko · Chomutovsko; the FlixBus 000109 Ostrava – Praha – Ostrov on Karvinsko · Orlovsko · Havířovsko.</li><li><b>U2:</b> the early and late trains, among them Cheb 6:59 and 10:43 – Karlovy Vary, Karlovy Vary 7:10 – Sokolov and 8:35 – Cheb, and the evening trains to and from Chomutov (Karlovy Vary 20:32 and 22:47, Chomutov 22:09). Chomutov 3:39 – Klášterec nad Ohří and Klášterec 0:01 – Chomutov run once a day.</li><li><b>U2, Karlovy Vary 18:32 – Cheb:</b> P1Z leaves at 18:23 here.</li><li><b>Karlovy Vary – Nejdek:</b> the 14:13 from Nejdek (142 Johanngeorgenstadt + Nové Hamry stops there at S:19 and L:12), and the early and late trains, among them Karlovy Vary 4:46 – Potůčky and Johanngeorgenstadt 20:49 – Nejdek.</li><li><b>Karlovy Vary – Mariánské Lázně:</b> the early trains from Bečov nad Teplou (4:21, 4:25, 5:35) and Karlovy Vary dolní nádraží 5:02, and the late ones to Bečov (22:34, Mariánské Lázně 23:05).</li><li><b>S57:</b> the early trains Lubenec 4:40, Žlutice 5:18 (to Kladno) and Toužim 5:36 – Rakovník and Žlutice 5:03 – Toužim, and the late Rakovník 22:34 – Žlutice.</li><li><b>R15 at other minutes:</b> Praha 5:22, Ústí nad Labem 4:48 – Cheb and Klášterec nad Ohří 4:37 – Praha.</li><li><b>Protivec – Bochov:</b> only at weekends and on holidays, 5 June – 28 September (from Rakovník 8:31, Chyše 12:08 and Protivec 16:10; from Bochov 11:15, 15:16 and 17:06).</li><li><b>Trains on other pages:</b> P1Z Plzeň – Cheb – Karlovy Vary on Tachovsko; the U2 shuttle Klášterec nad Ohří – Kadaň-Prunéřov on Lounsko · Chomutovsko; U51 Ústí nad Labem – Klášterec nad Ohří on Teplicko · Mostecko; the built part of S57 on Berounsko · Rakovnicko, that of R15 on Trains: long distance.</li><li><b>Coaches to Ukraine:</b> it is not known yet whether these still run: 000108 Cheb – Karlovy Vary – Plzeň – Praha – Liberec – Kyjev – Sumy, 000121 Cheb – Karlovy Vary – Kraków – Černovcy, 000255 Karlovy Vary – Kyjev, 000277 Karlovy Vary – Stebnyk, 000331 Karlovy Vary – Plzeň – Praha – Olomouc – Lvov – Zoločiv, 000335 Karlovy Vary – Chomutov – Teplice – Liberec – Záporoží, 000359 Karlovy Vary – Cheb – Tachov – Plzeň – Praha – Ostrava – Zolotonoša, 000398 Karlovy Vary – Praha – Liberec – Charkov, 000451 Cheb – Karlovy Vary – Praha – Ostrava – Cherson, 000473 Karlovy Vary – Plzeň – Praha – Olomouc – Kyjev.</li><li><b>Only at weekends:</b> 421302 Boží Dar – Praha, 421550 Karlovy Vary – Boží Dar – Vejprty and the FlixBus 000495 Karlovy Vary – Praha – Berlin (Friday to Monday).</li><li><b>Only on Saturdays:</b> MHD Ostrov 5 Nemocnice – náměstí – Hroznětín (426005).</li><li><b>Only in summer:</b> 411230 Cheb – Karlovy Vary – Boží Dar, 420444 Karlovy Vary – Cheb and 421307 Karlovy Vary – Kyselka – Vojkovice.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "karlovarsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "karlovarsko"
+  }
+ ],
+ "register": "karlovarsko"
+}

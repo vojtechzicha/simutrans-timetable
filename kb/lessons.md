@@ -1153,3 +1153,17 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
   - *A distance at the end of a stop name belongs to the name* ("Luka, odbočka 1.0"): the save has it, and a page without it makes the owner build the stop twice (`kraj/regional.py`, on for LBK).
   - *Which bus suits a line depends on the length of the run, not only on departures an hour:* the hand-out had put a minibus on Liberec – Špindlerův Mlýn. `registers/LBK/tools/vehicle_check.py` reads every vehicle on the finished pages against run, floor and type.
   - *Take a fact from the whole number.* A record under "446" belonged to a town line, not to the coach 000446.
+
+## 28 Dec — Karlovarský kraj, from nothing to four pages in a day
+- **"Valid from 1 January" is no new network.** Nearly every licence of the kraj starts on 1 January 2027, so the brief said the network was new and the operators had changed. The kraj simply issues its timetables for one year at a time; the operators changed in 2024. Compare two exports trip by trip before you write such a sentence.
+- **A licence can be dead and still be valid.** 411600 (14 trips a day, valid to 2029) ended in June 2024; only the operator's page says so. A line that is on no list of the integrated system needs a second source.
+- **Look into both export files.** The trolleybus lines of Mariánské Lázně stand only in `JDF_mestske.zip`. `licences.py` lists every licence with its file; do it before the scope is cut.
+- **Make the line list from the export, not from the national plan** when the plan is older: 480221, 480222 and 425010 were missing there.
+- **One window decides the road.** For city line 6 the busiest two hours pointed to one road, the whole afternoon to the other (24 of 28 buses). Count both windows before a road is changed, and at every stop that would lose its bus.
+- **A coordinator's order can be wrong; the designer said so.** Two orders of the fix rounds had side effects (line 6, the minutes of 110), and both came back with the count. Ask for side effects in every fix order.
+- **Two readers for a page of 35 lines.** The southern half, with few buses, had more lost trips than the busy north. Thin lines need the closer reading.
+- **Stations and buses early pay off.** Station lists went to the pakset session while the designs were still made; signs, shelters, twelve bus paints and the big stations were installed before the last page was final.
+- **"The city's usual bus" needs a number too.** The roster checked every type against the operator's fleet but the commonest one: 26 Urbanways were on the cards, the city has 16. Give every type a number, or say on the page that none is known.
+- **Trolleybuses need their own group** (`trolley` in `pages.json`): right word, right colour, and one sentence about the wires. The reader found it, no check did.
+- **An okres code on a stop breaks the search by name** in `set_lines.py`. Look for the bare name first (`bare()`), then the codes can come at the very end.
+- **The address of a page is the name its built marks are kept under** (`register` in the spec, from the file name). A city page ends in `-city`.

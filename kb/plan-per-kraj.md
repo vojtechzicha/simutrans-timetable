@@ -90,13 +90,18 @@ Published 28 Dec 2026: a designer, an independent review and a confirmation by a
 - Still open: the school-day recording of 4 January 2027; whether 18 coaches to Ukraine and Romania still run (named under Left out); the replacement timetable of the railway Plzeň – Nýřany from 18 January.
 
 ### Karlovarský: 4 sheets
+Published 28 Dec 2026: a designer, an independent review and a confirmation by a fresh reader per page and for the trains, the kraj-wide checks, two last readers of the finished pages, every typed value read back from the HTML. Service day Tue 12 Jan 2027 from the export of 25 Dec. Files: `registers/KVK/` in the working folder.
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| Karlovy Vary (city) | 19 | 0 | 0 | 0 | – | new |
-| Karlovarsko | 40 | 3 | 8 | 1 | 1 | new |
-| Chebsko | 44 | 2 | 8 | 1 | 1 | new |
-| Sokolovsko | 30 | 0 | 9 | 0 | – | new |
+| Sheet | Cards | Simutrans lines (buses) | Vehicles | Built | State |
+|---|---:|---:|---|---|---|
+| Karlovy Vary (city) | 18 | 23 | 33 buses, 13 on record on their line | – | published |
+| Karlovarsko | 43 | 57 | 64 buses | R15 to Chomutov, coach Praha – Chomutov | published |
+| Chebsko | 40 | 50 | 54 buses, 5 trolleybuses, 4 of no known type | Ex6 to Rokycany | published |
+| Sokolovsko | 32 | 42 | 53 buses, 2 of no known type | – | published |
+
+- **No live map shows vehicles.** Types come from the operators' fleets, the small-bus marks in the timetable, the press and, for the city, the vehicle register. No type is known for Aš, two buses of Mariánské Lázně and line 304.
+- Built parts of R15, Ex6 and the coach to Chomutov stay on their sheets; the cards here are the full lines.
+- Still open: newer register records; the dates of 2027 in `workflow.md`.
 
 ### Ústecký: 7 sheets
 Published 28 Dec 2026: designed 22–28 Dec from the real timetable with a designer, an independent review and a check of every fix per page and for the trains, the kraj-wide checks, three last readers of the finished pages, every typed value read back from the HTML. Service day Tue 12 Jan 2027 from the export of 22 Dec (bus 23 of Litvínov from the one of 25 Dec). Files: `registers/ULK/` in the working folder; handover `registers/_coordinate/resume/IDZK-DUK.md`.

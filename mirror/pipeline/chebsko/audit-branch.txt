@@ -1,0 +1,78 @@
+======== chebsko 36 legs read at a midpoint
+[beyond] 102: městské sady -> městské sady (core_to Poustka, Ostroh)
+      afternoon trips {'beyond': 1, 'path': 1}; window slots [('13:52', 'path', 'Poustka, Ostroh')]
+      ends off the path: {'beyond: Vojtanov, železniční stanice': 1}
+[ok] 102: městské sady -> autobusové nádraží (core_to Poustka, Ostroh)
+      afternoon trips {'path': 1}; window slots [('16:00', 'path', 'Poustka, Ostroh')]
+[ok] 103: autobusové nádraží -> Doubrava (core_to Aš, sídliště)
+      afternoon trips {'term': 2}; window slots [('15:15', 'term', 'Aš, Doubrava')]
+[ok] 104: autobusové nádraží -> pod školou (core_to Aš, sídliště)
+      afternoon trips {'term': 2}; window slots [('14:30', 'term', 'Hranice, pod školou')]
+[ok] 104 Trojmezí: železniční stanice -> Trojmezí, restaurace (core_to Hranice, pod školou)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:10', 'term', 'Hranice, Trojmezí, restaurace'), ('16:20', 'path', 'Hranice, pod školou'), ('18:20', 'path', 'Hranice, pod školou')]
+[ok] 105: hřbitov točna -> hřbitov točna (core_to Krásná)
+      afternoon trips {'path': 2}; window slots [('16:30', 'empty', '')]
+[beyond] 107: autobusové nádraží -> Lomnička (core_to Plesná)
+      afternoon trips {'path': 5, 'beyond': 1, 'term': 1}; window slots [('14:10', 'empty', ''), ('15:10', 'path', 'Plesná')]
+      ends off the path: {'beyond: Luby': 1}
+[ok] 107 Hrzín: Skalná -> Luby (knot Křižovatka)
+      afternoon trips {'path': 2}; window slots [('14:52', 'path', 'Křižovatka'), ('16:18', 'path', 'Křižovatka')]
+[beyond] 108 Třebeň: městské sady -> městské sady (core_to Třebeň)
+      afternoon trips {'path': 1, 'beyond': 1}; window slots [('13:46', 'path', 'Třebeň')]
+      ends off the path: {'beyond: Luby': 1}
+[beyond] 108 Třebeň: městské sady -> autobusové nádraží (core_to Třebeň)
+      afternoon trips {'path': 1, 'beyond': 2}; window slots [('15:20', 'path', 'Třebeň')]
+      ends off the path: {'beyond: Luby': 1, 'beyond: Milhostov': 1}
+[ok] 110 Sokolov: autobusové nádraží -> Terminál (core_to Kynšperk nad Ohří, autobusová stanice)
+      afternoon trips {'path': 1}; window slots [('17:10', 'path', 'Kynšperk nad Ohří, autobusová stanice')]
+[ok] 110 Sokolov: Terminál -> autobusové nádraží (core_to Kynšperk nad Ohří, autobusová stanice)
+      afternoon trips {}; window slots [('18:20', 'path', 'Kynšperk nad Ohří, autobusová stanice')]
+[ok] 111: autobusová stanice -> autobusové nádraží (core_to Dolní Žandov)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:05', 'empty', ''), ('16:35', 'empty', '')]
+[ok] 112: Mokřina -> autobusová stanice (core_to Lázně Kynžvart, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:20', 'term', 'Mariánské Lázně, autobusová stanice'), ('14:54', 'empty', ''), ('17:37', 'empty', '')]
+[ok] 113 Stará Voda: autobusová stanice -> Stará Voda (core_to Lázně Kynžvart, autobusová stanice)
+      afternoon trips {'term': 2}; window slots [('16:20', 'term', 'Stará Voda')]
+[ok] 114 Trstěnice: Horní Ves -> autobusová stanice (core_to Drmoul, náměstí)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('13:42', 'path', 'Mariánské Lázně, Úšovice, škola'), ('14:37', 'term', 'Mariánské Lázně, autobusová stanice'), ('15:57', 'empty', ''), ('17:42', 'empty', '')]
+[ok] 114 Tachovská Huť: Tachovská Huť -> Úšovice, škola (core_to Mariánské Lázně, autobusová stanice)
+      afternoon trips {'path': 1}; window slots [('15:20', 'path', 'Mariánské Lázně, autobusová stanice')]
+[ok] 115: autobusová stanice -> autobusová stanice (core_to Zádub, Závišín)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:40', 'empty', ''), ('17:00', 'empty', '')]
+[ok] 116: Prameny -> Úšovice, škola (core_to Mariánské Lázně, autobusová stanice)
+      afternoon trips {'path': 2}; window slots [('15:40', 'path', 'Mariánské Lázně, autobusová stanice'), ('17:47', 'path', 'Mariánské Lázně, autobusová stanice')]
+[ok] 406 + 407: železniční stanice -> železniční stanice (core_to Teplá, Mrázov)
+      afternoon trips {'term': 1}; window slots [('13:45', 'term', 'Teplá, železniční stanice')]
+[ok] 406 + 407: železniční stanice -> železniční stanice (core_to Teplá, Mrázov)
+      afternoon trips {'term': 1}; window slots [('16:35', 'term', 'Teplá, železniční stanice')]
+[ok] MHD Aš 1: garáže -> železniční stanice (core_to Aš, Mokřiny)
+      afternoon trips {}; window slots [('15:23', 'empty', '')]
+[ok] MHD Aš 3: garáže -> garáže (core_to Aš, Vernéřov)
+      afternoon trips {'term': 1}; window slots [('14:30', 'term', 'Aš, garáže'), ('16:06', 'empty', '')]
+[ok] MHD Cheb 1: autobusové nádraží -> autobusové nádraží (core_to Cheb, nemocnice)
+      afternoon trips {'term': 5}; window slots [('16:00', 'term', 'Cheb, autobusové nádraží'), ('17:00', 'term', 'Cheb, autobusové nádraží')]
+[ok] MHD Cheb 2: Podhrad, točna -> Jindřichov, točna (core_to Cheb, autobusové nádraží)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:36', 'term', 'Cheb, Jindřichov, točna'), ('16:36', 'term', 'Cheb, Jindřichov, točna')]
+[ok] MHD Cheb 3: Dolní Dvory -> Háje, Požárníků (core_to Cheb, křižovatka)
+      afternoon trips {'path': 4, 'term': 3}; window slots [('13:38', 'term', 'Cheb, Háje, Požárníků'), ('14:38', 'term', 'Cheb, Háje, Požárníků')]
+[ok] MHD Cheb 3: Háje, Požárníků -> Dolní Dvory (core_to Cheb, křižovatka)
+      afternoon trips {'term': 3}; window slots [('14:09', 'term', 'Cheb, Dolní Dvory'), ('15:09', 'term', 'Cheb, Dolní Dvory')]
+[ok] MHD Cheb 4: autobusové nádraží -> autobusové nádraží (core_to Cheb, Skalka Přátelství)
+      afternoon trips {'term': 6}; window slots [('16:20', 'term', 'Cheb, autobusové nádraží'), ('17:20', 'empty', '')]
+[ok] MHD Cheb 6: autobusové nádraží -> autobusové nádraží (core_to Cheb, nemocnice)
+      afternoon trips {'term': 5}; window slots [('15:35', 'term', 'Cheb, autobusové nádraží'), ('16:35', 'term', 'Cheb, autobusové nádraží')]
+[ok] MHD Cheb 8: autobusové nádraží -> autobusové nádraží (core_to Cheb, Zlatý vrch, Boženy Němcové)
+      afternoon trips {'term': 10}; window slots [('15:35', 'term', 'Cheb, autobusové nádraží'), ('16:05', 'empty', ''), ('16:35', 'term', 'Cheb, autobusové nádraží'), ('17:05', 'term', 'Cheb, autobusové nádraží')]
+[ok] MHD Mariánské Lázně 3: Antoníčkův pramen -> Antoníčkův pramen (core_to Mariánské Lázně, City service)
+      afternoon trips {'term': 9, 'path': 1}; window slots [('14:24', 'term', 'Mariánské Lázně, Antoníčkův pramen'), ('15:04', 'term', 'Mariánské Lázně, Antoníčkův pramen'), ('15:44', 'term', 'Mariánské Lázně, Antoníčkův pramen')]
+[ok] MHD Mariánské Lázně 6: City service -> City service (core_to Mariánské Lázně, Centrum)
+      afternoon trips {'path': 9}; window slots [('15:40', 'empty', ''), ('16:20', 'empty', ''), ('17:00', 'empty', '')]
+[ok] MHD Mariánské Lázně 7: Antoníčkův pramen -> Antoníčkův pramen (core_to Mariánské Lázně, City service)
+      afternoon trips {'term': 13, 'path': 2}; window slots [('13:28', 'term', 'Mariánské Lázně, Antoníčkův pramen'), ('13:48', 'term', 'Mariánské Lázně, Antoníčkův pramen'), ('14:08', 'term', 'Mariánské Lázně, Antoníčkův pramen'), ('14:28', 'term', 'Mariánské Lázně, Antoníčkův pramen'), ('14:48', 'term', 'Mariánské Lázně, Antoníčkův pramen'), ('15:08', 'term', 'Mariánské Lázně, Antoníčkův pramen')]
+[ok] MHD Mariánské Lázně 10: Hamrníky -> Hamrníky (core_to Mariánské Lázně, Hřbitov)
+      afternoon trips {'term': 4}; window slots [('15:35', 'empty', ''), ('16:55', 'empty', '')]
+[ok] MHD Mariánské Lázně 13: Hamrníky -> Krakonoš (core_to Mariánské Lázně, Centrum)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('16:30', 'empty', '')]
+[beyond] MHD Mariánské Lázně 13: Krakonoš -> Hamrníky (core_to Mariánské Lázně, City service)
+      afternoon trips {'term': 1, 'beyond': 1}; window slots [('15:37', 'empty', ''), ('16:57', 'empty', '')]
+      ends off the path: {'beyond: Drmoul, náměstí': 1}

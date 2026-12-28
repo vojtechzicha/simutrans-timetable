@@ -1,0 +1,44 @@
+======== sokolovsko 19 legs read at a midpoint
+[ok] 210: Terminál -> autobusová stanice (core_to Bukovany)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('14:40', 'empty', '')]
+[beyond] 209: Terminál -> Lítov (core_to Habartov, autobusová stanice)
+      afternoon trips {'path': 6, 'term': 2, 'beyond': 1}; window slots [('13:35', 'empty', ''), ('14:15', 'empty', ''), ('14:55', 'empty', '')]
+      ends off the path: {'beyond: Kynšperk nad Ohří, autobusová stanice': 1}
+[ok] 209 Kynšperk: autobusová stanice -> Libavské Údolí (core_to Kynšperk nad Ohří, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:30', 'term', 'Libavské Údolí'), ('14:50', 'path', 'Kynšperk nad Ohří, autobusová stanice')]
+[ok] 211: Terminál -> Studenec (core_to Krajková, sklárna)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:10', 'term', 'Oloví, Studenec')]
+[ok] 211 Habartov: Terminál -> Květná (core_to Krajková, sklárna)
+      afternoon trips {'term': 1}; window slots [('13:30', 'term', 'Krajková, Květná')]
+[BRANCH] 211 Habartov: sklárna -> Terminál (core_to Habartov, Kluč)
+      afternoon trips {'branch': 1}; window slots [('14:45', 'empty', '')]
+      ends off the path: {'branch: Habartov, autobusová stanice': 1}
+[BRANCH] 214: Terminál -> kombinát (core_to Královské Poříčí, sídliště)
+      afternoon trips {'path': 1, 'branch': 1, 'term': 1}; window slots [('16:30', 'empty', '')]
+      ends off the path: {'branch: Tatrovice': 1}
+[ok] 216: velkolom Jiří -> sídliště (core_to Chodov, autobusové nádraží)
+      afternoon trips {'path': 5, 'term': 2}; window slots [('13:15', 'empty', ''), ('14:15', 'empty', '')]
+[BRANCH] 216: sídliště -> velkolom Jiří (core_to Chodov, autobusové nádraží)
+      afternoon trips {'branch': 1, 'path': 3, 'term': 1}; window slots [('13:45', 'empty', ''), ('14:45', 'empty', '')]
+      ends off the path: {'branch: Vřesová, obecní úřad': 1}
+[ok] 216 Vřesová: autobusové nádraží -> obecní úřad (core_to Vřesová, kombinát)
+      afternoon trips {'term': 7}; window slots [('13:45', 'empty', ''), ('14:45', 'term', 'Vřesová, obecní úřad')]
+[ok] 217: sídliště -> velkolom Jiří (core_to Chodov, autobusové nádraží)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:45', 'term', 'Vintířov, velkolom Jiří'), ('15:30', 'path', 'Chodov, autobusové nádraží'), ('16:35', 'term', 'Vintířov, velkolom Jiří'), ('18:10', 'empty', '')]
+[ok] 221 Nová Ves: Louka -> sídliště (core_to Krásno)
+      afternoon trips {'path': 1}; window slots [('16:30', 'path', 'Krásno'), ('18:31', 'empty', '')]
+[ok] MHD Sokolov 1: autobusová stanice -> autobusová stanice (core_to Sokolov, Terminál)
+      afternoon trips {'term': 4, 'path': 2}; window slots [('14:05', 'empty', ''), ('15:05', 'term', 'Březová [SO], autobusová stanice')]
+[ok] MHD Sokolov 1 Vítězná II: autobusová stanice -> autobusová stanice (core_to Sokolov, Terminál)
+      afternoon trips {'term': 2}; window slots [('13:35', 'empty', ''), ('14:35', 'empty', '')]
+[ok] MHD Sokolov 3 Tisová: Hrušková -> Tisová, ETI (core_to Sokolov, Závodu míru)
+      afternoon trips {'path': 1}; window slots [('17:02', 'empty', '')]
+[ok] MHD Sokolov 3 Tisová: Tisová, ETI -> Hrušková (core_to Sokolov, Závodu míru)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('16:15', 'empty', '')]
+[beyond] MHD Sokolov 4: Závodu míru -> Závodu míru (core_to Sokolov, Terminál)
+      afternoon trips {'beyond': 1, 'term': 3, 'path': 1}; window slots [('13:47', 'beyond', 'Sokolov, Stará ovčárna'), ('14:24', 'term', 'Sokolov, Závodu míru'), ('15:48', 'term', 'Sokolov, Závodu míru'), ('16:33', 'term', 'Sokolov, Závodu míru'), ('17:07', 'path', 'Sokolov, Terminál')]
+      ends off the path: {'beyond: Sokolov, Stará ovčárna': 1}
+[ok] MHD Sokolov 5 + 3 Hlavno: Hlavno -> Závodu míru (core_to Sokolov, Terminál)
+      afternoon trips {}; window slots [('12:35', 'path', 'Sokolov, Terminál')]
+[ok] MHD Sokolov 33 + 6: sídliště Michal škola -> sídliště Michal škola (core_to Sokolov, Terminál)
+      afternoon trips {'term': 4, 'path': 2}; window slots [('15:45', 'empty', ''), ('16:45', 'empty', '')]

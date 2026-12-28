@@ -363,7 +363,7 @@ def build(name):
                     reg_ = _REG.setdefault(slug[1:], regional.Region(slug[1:])); lab_, title_, sub_, n_, body_ = reg_.card(cid[2:], opt.get('label'))
                     h = article(cid, g['mode'], lab_, title_, sub_, n_, 'buses needed', body_, data)
                     if g.get('trolley_words'):      # Jihlava, 28 Dec 2026: a page of kraj/regional.py with trolleybuses
-                        for a_, b_ in (('Buses on ', 'Trolleybuses on '), ('>buses needed<', '>trolleybuses needed<'), ('>bus needed<', '>trolleybus needed<'), ('no real bus at ', 'no real trolleybus at '), ('A bus that starts', 'A trolleybus that starts')): h = h.replace(a_, b_)
+                        for a_, b_ in (('Buses on ', 'Trolleybuses on '), ('>buses needed<', '>trolleybuses needed<'), ('>bus needed<', '>trolleybus needed<'), ('no real bus at ', 'no real trolleybus at '), ('no real bus on ', 'no real trolleybus on '), ('A bus that starts', 'A trolleybus that starts')): h = h.replace(a_, b_)
                         h = re.sub(r'(every \d+(?: min)?(?:,| ·) \d+) bus(es)?\b', lambda m_: f'{m_[1]} trolleybus{m_[2] or ""}', h)
                 h = h.replace('data-hash="HASH"', f'data-hash="{thash(h)}"', 1)
                 cid_out = re.search(r'\bid="([^"]+)"', h).group(1); assert cid_out not in seen, cid_out

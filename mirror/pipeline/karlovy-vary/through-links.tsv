@@ -1,0 +1,34 @@
+line1	trip1	line2	trip2	place	arr1	dep2	decision	Simutrans line or reason
+# The timetable marks no run-ons between the town lines (registers/KVK/through.tsv has none of 425...). Listed here: every place where a trip of one line ends and a trip of another line starts 0 or 1 minute later, from 12:00 to 20:00.
+13	every trip that ends there	11	every trip that starts there	Horní nádraží	14:02, 14:50, 16:50, 18:51, 19:51	14:02, 14:50, 16:50, 18:51, 19:51	typed	13 + 11 (all 10 of the day, 0 minutes)
+11	every trip that ends there	13	the 13 of the same minute	Lanovka Imperial	12:24, 14:32, 15:20, 17:26	12:24, 14:32, 15:20, 17:26	typed	13 + 11 (all 6 of the day, 0 minutes)
+1	14:01 from Lázně III	16	14:30	Jenišov, Globus	14:30	14:30	typed	1 + 16 (also 7:06 in the morning; Pod Vrchem and K Rohu have no other line)
+16	15:01 from Pod Vrchem	1	15:05	Jenišov, Globus	15:05	15:05	typed	1 + 16 (also 7:17 in the morning)
+16	13:48 and 15:00 from Hory	2	13:59 and 15:11	Krajský úřad	13:59, 15:11	13:59, 15:11	dropped	school runs of 16, listed on card 16; the 2s are departures of line 2 (OC Varyáda 14:05 and 15:17)
+16	14:40 from OC Varyáda	2	14:47	Krajský úřad	14:46	14:47	dropped	line 2 goes round by Krajský úřad as 16; the 2 is a departure of line 2 (OC Varyáda 14:53)
+2	13:26 and 14:14 from Divadelní náměstí	16	13:53 and 14:40	OC Varyáda	13:53, 14:40	13:53, 14:40	dropped	the first goes only to Dvory, the second is the bus of the 14:47 above
+10	14:09 and 14:57 from Stará Kysibelská	6	14:38 and 15:26	Doubí	14:37, 15:25	14:38, 15:26	dropped	6 and 10 apart need the same 3 buses with two rows each (To check)
+6	15:45 from Stará Kysibelská	10	16:10	Doubí	16:09	16:10	dropped	as above; at 14:10/14:12, 14:58/15:01 and 16:58/17:05 the same with a longer wait
+4	13:30 from Křižíkova	21	13:38	Tržnice	13:38	13:38	dropped	the cemetery bus is the bus of 4; hourly, 4 has no gap of 32 minutes for it
+21	14:03 from Hřbitov Drahovice	4	14:10	Tržnice	14:10	14:10	dropped	as above
+22	15:15, 16:15 and 17:15 from Hory	9	15:37, 16:37 and 17:37	Tržnice	15:37, 16:37, 17:37	15:37, 16:37, 17:37	dropped	9 and 22 need 2 buses together as well as apart
+22	15:15 and 17:15 from Hory	8	15:38 and 17:38	Tržnice	15:37, 17:37	15:38, 17:38	dropped	8 and 22 need 2 buses together as well as apart
+17	17:33 and 18:27 from Dalovice	22	17:47 and 18:38	Tržnice	17:46, 18:38	17:47, 18:38	dropped	17 and 22 need 2 buses together as well as apart (32 of 40 minutes and 43 of 60)
+11	19:20 from Divadelní náměstí	13	19:36	Tržnice	19:36	19:36	dropped	evening, when 11 ends at Tržnice; one trip
+3	13:39 from Lidická	13	13:47	Tržnice	13:47	13:47	dropped	school runs of both lines, listed
+3	13:50 from Stará Kysibelská	16	14:00	Tržnice	14:00	14:00	dropped	a school run of 3, listed
+3	13:43 from Stará Kysibelská	6	13:54	Tržnice	13:54	13:54	dropped	the short trips of 3 and 6 before the 24-minute rhythm
+6	13:45 from Stará Kysibelská	3	13:54	Tržnice	13:54	13:54	dropped	as above
+19	14:43 from Otovice, pošta	7	15:00	Tržnice	14:59	15:00	dropped	chance: at Tržnice a bus of nearly every line comes in or leaves every few minutes; one meeting in the afternoon
+19	16:25 from Garáže MHD	4	16:35	Tržnice	16:34	16:35	dropped	chance: at Tržnice a bus of nearly every line comes in or leaves every few minutes; one meeting in the afternoon
+7	15:18 from Březová	9	15:37	Tržnice	15:36	15:37	dropped	chance: at Tržnice a bus of nearly every line comes in or leaves every few minutes; one meeting in the afternoon
+8	13:11 from Motýlek	15	13:35	Tržnice	13:34	13:35	dropped	a school run of 15, listed
+8	11:56 from Motýlek	17	12:20	Tržnice	12:19	12:20	dropped	chance: at Tržnice a bus of nearly every line comes in or leaves every few minutes; one meeting in the afternoon
+9	13:38 from Čankov	16	14:00	Tržnice	13:59	14:00	dropped	chance: at Tržnice a bus of nearly every line comes in or leaves every few minutes; one meeting in the afternoon
+1	19:10 from Tašovice	4	19:35	Lázně III	19:35	19:35	dropped	one meeting in the evening
+4	17:07 from Křižíkova	1	17:18	Lázně III	17:18	17:18	dropped	one meeting; both lines keep their buses
+3	12:54 from Stará Role	6	13:21	Stará Kysibelská	13:20	13:21	dropped	one meeting; both lines keep their buses
+6	13:26 from Doubí	3	13:50	Stará Kysibelská	13:50	13:50	dropped	a school run of 3, listed
+15	13:49 from Lidická	3	14:14	Stará Role	14:13	14:14	dropped	a school run of 15, listed
+12	13:31 from Čankovská	17	13:46	terminál	13:46	13:46	dropped	one meeting; both lines keep their buses
+19	19:33 from Otovice, pošta	5	19:54	Garáže MHD	19:54	19:54	dropped	a short evening trip of 5 from Garáže MHD, outside the model hours
