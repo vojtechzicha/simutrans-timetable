@@ -63,6 +63,7 @@ SHEETS = {
 # filled by parts.py-style registration below (kept in one place so the completeness check sees every part)
 # jr27_parts/*.json, read in file-name order (one file per group of parts, so parallel work never edits one file):
 # {"sheet": key, "parts": [[script, title, intro, [old files]], ...], "old": {...}, "gone": {...}}
+UNITS = {}  # save_units: {"<new id>": ["<object every train of the line must have>", "<what to exchange>"]} (28 Dec 2026)
 GONE, OLD, SAVE, KEEP, DELETE = {}, {}, {}, {}, {}  # save_delete: {"<sheet key>": {"<save line id>": why}}  # keep: "<new id>": {"<save stop name start>": "what to type there"} (owner additions kept)  # save: "<new id>": [save line ids] (the lines in the save this card stands for)  # gone: "<old file>#<old id>": [sheet key, what to do in the game]; old: "<new id>": ["<old file>#<old id>", ...]
 PDIR = os.path.join(HERE, 'jr27_parts')
 for fn in sorted(os.listdir(PDIR)):
@@ -73,14 +74,15 @@ for fn in sorted(os.listdir(PDIR)):
         OLD.update(frag.get('old', {}))
         SAVE.update(frag.get('save', {}))
         KEEP.update(frag.get('save_keep', {}))
+        UNITS.update(frag.get('save_units', {}))
         for lid, why in frag.get('save_delete', {}).items():
             DELETE.setdefault(frag['sheet'], {})[lid] = why
 
 DAY = 'Mon–Fri 11–15 January 2027'
 
 
-# --- the save (read-only export of the owner's autosave of 2 Dec 2026, 16:47) -----------------------------------
-SAVE_DIR = os.path.join(HERE, 'data', 'raw', 'save', '2026-12-02')
+# --- the save (read-only export of the owner's save of 28 Dec 2026, 11:21; save_tsv.py makes the two tables) -----------------------------------
+SAVE_DIR = os.path.join(HERE, 'data', 'raw', 'save', '2026-12-28')
 
 
 def norms(n):
@@ -214,6 +216,40 @@ def save_check(card, line_ids, keep=None):
         items.append(f'vehicles in the save {conv} → {card["vehicles"]}')
     names = ', '.join(SAVE_LINES[str(l)]['name'] for l in line_ids if str(l) in SAVE_LINES)
     return names, items + list(dict.fromkeys(kept)), notes
+
+
+def save_route(card, line_ids):
+    """stops the card and the save's line have differently, direction by direction, read from the save itself (28 Dec 2026: the
+    difference from the old sheet stayed on the list after the owner had typed it). None: more than one line, or an end not found."""
+    import difflib
+    if len(line_ids) != 1:
+        return None
+    S = [(norms(r['stop']), norm(r['stop']), r['stop'].split(' [')[0].split(' (')[0].split(' <')[0].split('/')[0].strip())
+         for r in SAVE_ENT.get(str(line_ids[0]), []) if not r['stop'].startswith('[')
+         and not re.search(r'odstav|ONJ|skupina|depo|vlečk|\bdepot\b|^Praha-Malešice', r['stop'], re.I)]
+    legs = [[n for n in leg if not re.search(r'odstavn|ONJ|Praha Jih|^Praha-Malešice', n)] for leg in stop_legs(card['stations'])]
+    legs = [leg for leg in legs if len(leg) > 1]
+    same = lambda n, s_: norm(n) in s_[0] or SAME_STATION.get(s_[2]) == n or (len(s_[1]) > 5 and difflib.SequenceMatcher(None, norm(n), s_[1]).ratio() >= 0.85)
+    out, k = [], len(S)
+    for leg in legs:
+        best = None
+        for i in range(k):
+            if not same(leg[0], S[i]):
+                continue
+            for j in range(1, k + 1):
+                if same(leg[-1], S[(i + j) % k]):
+                    seg = [S[(i + x) % k] for x in range(j + 1)]
+                    add = [n for n in leg if not any(same(n, s_) for s_ in seg)]
+                    rem = list(dict.fromkeys(s_[2] for s_ in seg if not any(same(n, s_) for n in leg)))
+                    if best is None or len(add) + len(rem) < best[0]:
+                        best = (len(add) + len(rem), add, rem)
+        if best is None:
+            return None
+        if best[1]:
+            out.append(f'stops to add (towards {leg[-1]}): ' + ', '.join(best[1]))
+        if best[2]:
+            out.append(f'stops to remove (towards {leg[-1]}): ' + ', '.join(best[2]))
+    return out
 
 
 # --- old cards --------------------------------------------------------------------------------------------------
@@ -398,7 +434,7 @@ def page(key, built_parts, changes):
             nm = SAVE_LINES.get(str(lid), {}).get('name', f'line {lid}')
             rows.append(f'<li><b>{e(nm)}</b> (in the save): delete the line. {e(why)}</li>')
         new = [c for c in changes['lines'] if c['status'] == 'new' and 'save' not in c]
-        h.append('<p class="small muted">Lines in the game: what to type, compared with the save of 2 December 2026. Each card below has the full values.</p>')
+        h.append('<p class="small muted">Lines in the game: what to type, compared with your save of 28 December 2026. Each card below has the full values.</p>')
         h.append('<ul>' + ''.join(rows) + '</ul>')
         if new:
             h.append('<p><b>New lines to build:</b> ' + ', '.join(f'<a href="#{c["id"]}">{e(c["name"])}</a>' for c in new) + '.</p>')
@@ -480,11 +516,19 @@ def changes_for(key, built_parts, new_cards):
                 # the save check compares stops without direction: a route change in one direction (R49 back via
                 # Praha-Malešice instead of Praha hl. n.) only shows in the card diff, so carry it over
                 route = [i for i in items if i.startswith(('stops added (', 'stops removed (', 'stop order changed (', 'route changed'))]
+                direct = save_route(nc, SAVE[x['id']])
+                if direct is not None:  # the save itself says what is missing
+                    rec['save_items'] = [i for i in rec['save_items'] if not i.startswith(('stops on the card that the save line lacks', 'stops in the save line that the card lacks'))]
+                    route = direct
                 rest = [i for i in rec['save_items'] if i not in route]
                 if route:  # the per-direction list replaces the direction-blind one
                     rest = [i for i in rest if not i.startswith(('stops on the card that the save line lacks', 'stops in the save line that the card lacks'))]
                 rec['save_items'] = route + rest
             rec['save_items'] = rec.get('save_items', []) + board_items(p, x['id']) if x['id'] in SAVE else []
+            if x['id'] in SAVE and x['id'] in UNITS:
+                obj, todo_ = UNITS[x['id']]
+                have_ = ' | '.join(SAVE_LINES.get(str(l), {}).get('units', '') for l in SAVE[x['id']]).split(' | ')
+                rec['save_items'] += [todo_] if any(u and obj not in u for u in have_) else []
             lines.append(rec)
     gone = []
     for ref, (sk, todo) in GONE.items():

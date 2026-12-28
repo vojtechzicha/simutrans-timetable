@@ -92,7 +92,7 @@ NOTES = {
               'Vehicles: ČD 841.'],
     'l225': ['Every hour from Havlíčkův Brod at :38 and from Jihlava město at :44.',
              'Single track: the two trains cross at Dobronín, where the train to Havlíčkův Brod waits 2 min. At Šlapanov each train waits 2 min for a fast train the other way (R9 Jihlava).',
-             'Turns: 31 min at Jihlava město, 18 min at Havlíčkův Brod (real minutes). Jihlava město needs two tracks: R9 Jihlava stands there from S:26 to L:32.',
+             'Turns: 31 min at Jihlava město, 18 min at Havlíčkův Brod (real minutes). Jihlava město needs two tracks: R9 Jihlava stands there from S:26 to L:32. With 227 Sp (Jihlavsko) it needs three.',
              'Vehicles: ČD 650.2 RegioPanter.'],
 }
 for L in LINES:

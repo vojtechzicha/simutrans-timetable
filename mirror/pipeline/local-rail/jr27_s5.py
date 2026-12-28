@@ -218,7 +218,7 @@ LINES = [
         'wait_points': {},
         'notes': [
             'Roudnice nad Labem – Straškov – Bříza obec (U21) has no clock-face: one unit shuttles all day. In the game every 72 min (20 trains a day), from the real 14:15.',
-            'Offset = (time − 60) mod 72. Turns: the real 4 min at Bříza obec, 10 min at Roudnice.',
+            'Offset = (time − 60) mod 72. Turns: the real 4 min at Bříza obec, 12 min at Roudnice.',
             'Vehicles: 841 RegioShuttle.',
         ],
     },

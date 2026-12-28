@@ -75,7 +75,7 @@ LINES = [
         'notes': [
             'Lysá nad Labem – Všetaty – Mělník – Štětí – Litoměřice město – Ústí nad Labem západ (U32 in the Ústí region): every 2 h from Lysá at S:18 and from Ústí západ at S:03. Mělník is timed both ways.',
             'Turns: 11 min at Ústí nad Labem západ, 42 min at Lysá (real minutes).',
-            'Vehicles: ČD 162 or 362 with double-deck push-pull coaches.',
+            'Vehicles: RegioJet 650, one unit of two cars (VZ-RegioJet-650_2-dukzelenozluta-650 + VZ-RegioJet-650_2-dukzelenozluta-651).',
         ],
     },
     {
@@ -85,7 +85,7 @@ LINES = [
         'notes': [
             'Ústí nad Labem západ – Litoměřice město – Štětí in the hours between S32: from Ústí západ at L:03 and from Štětí at S:05. With S32, Ústí západ – Štětí has a train every hour.',
             'Turns: 15 min at Štětí, 11 min at Ústí nad Labem západ.',
-            'Vehicles: the S32 push-pull set.',
+            'Vehicles: RegioJet 650, one unit of two cars (VZ-RegioJet-650_2-dukzelenozluta-650 + VZ-RegioJet-650_2-dukzelenozluta-651).',
         ],
     },
     {
