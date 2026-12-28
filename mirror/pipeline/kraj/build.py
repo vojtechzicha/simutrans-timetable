@@ -373,7 +373,7 @@ def build(name):
             if opt.get('file'):
                 h = open(os.path.join(HERE, opt['file']), encoding='utf-8').read()
                 if g['mode'] == 'rail':      # a card drawn ahead by its spec script: its Line number block is always today's
-                    h = re.sub(r'<!--lineno-->[\s\S]*?<!--/lineno-->', '', h).replace('</header>', '</header>' + boards.block(s.section(cid), cid), 1)
+                    h = re.sub(r'<!--(lineno|razeni)-->[\s\S]*?<!--/\1-->', '', h).replace('</header>', '</header>' + boards.block(s.section(cid), cid), 1)
                     h = re.sub(r'data-hash="[^"]*"', f'data-hash="{E(info["hash"])}"', h, count=1)      # and the source card's hash of today, or a built card reads as changed
             elif opt.get('page_card'):      # a train card of another per-kraj page, word for word with that page's mark (S31 of Brno-venkov on Žďársko, 28 Dec 2026); the spec names the page in keep_register
                 h = s.article('t-' + cid); assert h and f'data-src="{slug}#t-{cid}"' in h, (slug, cid)

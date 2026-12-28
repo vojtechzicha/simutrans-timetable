@@ -443,6 +443,9 @@ def page(key, built_parts, changes):
         h.append('<ul>' + ''.join(rows) + '</ul>')
         if new:
             h.append('<p><b>New lines to build:</b> ' + ', '.join(f'<a href="#{c["id"]}">{e(c["name"])}</a>' for c in new) + '.</p>')
+    rz = [(x['id'], x['name']) for p in built_parts for x in p['lines'] if boards.formations(x['id'])]
+    if rz:
+        h.append('<p><b>Řazení changes</b> (trains in your save whose formation or number is different in the 2027 timetable), listed on the cards: ' + ', '.join(f'<a href="#{i}">{e(n)}</a>' for i, n in rz) + '.</p>')
     # vehicles
     rows, tot = '', 0
     for p, (script, title, intro, olds) in zip(built_parts, S['parts']):
@@ -594,7 +597,7 @@ def main():
         carry = {'sheet': S['out'], 'cards': {c['id']: {'name': c['name'], 'from': c['refs'],
                                                      # the save is the state of the game: when a card has save
                                                      # lines, only a difference from them leaves something to type
-                                                     'pending': bool(c.get('save_items')) if 'save' in c else bool(c['items'])}
+                                                     'pending': bool(boards.formations(c['id'])) or (bool(c.get('save_items')) if 'save' in c else bool(c['items']))}
                                               for c in ch['lines'] if c.get('refs')},
                  'gone': {g['ref']: g['todo'] for g in ch['gone']}}
         os.makedirs(os.path.join(HERE, 'jr27_changes'), exist_ok=True)
