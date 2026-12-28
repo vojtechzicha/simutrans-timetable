@@ -26,6 +26,10 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
 - **Timed stops:** termini, every stay ≥ 5 min, every wait/crossing/overtake point, per direction; each timed departure after the
   arrival. The stop before Brno hl. n. gets a timed entry, but Brno's own stay is **never** moved onto it.
   Hostivice is timed both ways on every PID train through it, R24 included, for the transfers, however short the stay (owner, 11 Dec 2026).
+- **Formations (řazení), owner 28 Dec 2026:** they matter "if and only if the line has real vehicles by me". Every train in the save is named after one real train ("Os 6412: …"); that number is looked up on vagonweb for the current timetable year.
+  - Same as in the game: nothing. Different: ask Art for a missing object (draw it yourself only if Art isn't running) and publish it as a **řazení change** on the line's change list. No formation for that year: "no change can be published". The number is no longer in the timetable (look at all dates, not only workdays): publish the train as changed.
+  - A line without trains in the save gets a type and nothing more. vagonweb stays in use for joins, splits, which unit goes on as what, and change detection.
+  - One session does it for all built trains (Coordinate); the kraj sessions don't.
 - **Vehicles:** full clock round trip, rounded up to a multiple of the interval; vehicles = round trip ÷ interval.
 - Whole minutes only.
 - **Page:** plain, chat-like tables ("I don't love MD-CR - keep it simple as you did here in chat"). Don't restyle city sheets.
