@@ -24,7 +24,7 @@ TWO = ('Two Simutrans lines share these trains: together they leave Praha hl. n.
        'to Čerčany.')
 LEAD = {'l210c': f'{TWO} This line runs three hours in four; <b>210 Čerčany + Dobříš</b>, on the Příbramsko page, runs the fourth '
                  '(Praha hl. n. 14:25 to Dobříš, 13:55 to Čerčany).',
-        'l212': 'The rest of 212, <b>212 Havlíčkův Brod</b> (Zruč nad Sázavou – Havlíčkův Brod), is on the sheet Trains: PID until the Havlíčkobrodsko page takes it.'}
+        'l212': 'The rest of 212, <b>212 Havlíčkův Brod</b> (Zruč nad Sázavou – Havlíčkův Brod), is on <a href="/sheet/havlickobrodsko" target="_top">Havlíčkobrodsko</a>.'}
 for g in sp['groups']:
     if g['id'] != 'rail': continue
     g.pop('sub', None)
@@ -48,10 +48,10 @@ lines = ('<h2 id="lines">Every line of the okres</h2>' + LI(
     f'regional {", ".join(labels("pid-benesovsko", bus))}; trains {", ".join(rn)}.',
     '<b>On the Příbramsko page:</b> 454 Tábor – Sedlec-Prčice – Sedlčany, 518, 519 Sedlčany – Votice, 556 and 754 Příbram – Sedlčany – Benešov; '
     'the train 210 Čerčany + Dobříš.',
-    '<b>On the Kutnohorsko page:</b> 402, 770, 771, 773, 845. <b>On the Kolínsko page:</b> 487, 821. <b>On the sheet Pelhřimov: MHD and VDV lines</b> '
-    '(for Pelhřimovsko): 410 Počátky – Pelhřimov – Praha (card 350410). <b>No card yet:</b> 458 Jistebnice – Borotín (Táborsko), the coaches 804 Kamenice nad Lipou – '
-    'Pelhřimov – Praha (Pelhřimovsko) and 802 Třebíč – Praha – Špindlerův Mlýn (Třebíčsko).',
-    '<b>Trains elsewhere:</b> R17 and Ex7 (Trains: long distance, for Českobudějovicko), 212 Havlíčkův Brod (Trains: PID, for Havlíčkobrodsko).',
+    '<b>On the Kutnohorsko page:</b> 402, 770, 771, 773, 845. <b>On the Kolínsko page:</b> 487, 821. <b>On the Pelhřimovsko page:</b> '
+    '410 Počátky – Pelhřimov – Praha (card 350410), the coach 804 Kamenice nad Lipou – Pelhřimov – Praha (card 350804). '
+    '<b>On the Třebíčsko page:</b> the coach 802 Třebíč – Praha – Špindlerův Mlýn (card 790802). <b>No card yet:</b> 458 Jistebnice – Borotín (Táborsko).',
+    '<b>Trains elsewhere:</b> R17 and Ex7 (Trains: long distance, for Českobudějovicko), 212 Havlíčkův Brod (Havlíčkobrodsko).',
     '<b>Left out:</b> 851 Pravonín – Čechtice – Loket (school trips only, all one way; its stops are on 401, 842, 843 and 849); MHD Benešov 5 and 6 '
     '(no timetable since 13 Dec 2026: their trips are MHD Benešov 4 now); 886 and 887 (PID Haló, on demand).'))
 partners = ('<h2 id="partners">Buses that run on as another line</h2>' + LI(

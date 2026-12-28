@@ -334,7 +334,7 @@ def stop_list(L, s):
             if i - 1 in thr: note = f'no time; numbered {num} from here'
             elif g['untimed']:
                 sp_ = leg_spec(L, s, i)
-                note = 'no time' + (f'; numbered {num} from here' if sp_.get('board') and num != prev else '') + ('; everyone gets off' if sp_.get('empty') else '')
+                note = 'no time' + (f'; numbered {num} from here' if sp_.get('board') and num != prev or not i and multi and OID in STOP1_ALWAYS else '') + ('; everyone gets off' if sp_.get('empty') else '')
             else:
                 P_, sets = P, g['set']
                 if fix18(L):

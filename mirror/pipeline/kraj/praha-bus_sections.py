@@ -76,7 +76,17 @@ through = ('<h2 id="through">Through buses</h2><p class="sub">Buses that run on 
            'midday 264 bus goes on as 211, whose trips run on one circuit with 391, so a single trip cannot leave it; <a href="#l318">318</a> → 449 at '
            'Jíloviště (15:17 → 15:18, 19:16 → 19:17) and 449 → 318 (17:03 → 17:06): 318’s Jíloviště line runs every 30, so a single trip cannot leave '
            'its pattern; 449’s trips are on its own line on Praha-západ.</li></ul>' + POOLS)
-cz = [d for d in DEC if d['decision'] == 'card here']; other = [d for d in DEC if d['decision'] == 'other sheet']; out = [d for d in DEC if d['decision'] == 'left out']
+# what became of the coaches of other pages (28 Dec 2026): {licence: {card: page slug#anchor, page: name} | {out: reason} | {open: true}}; a coach without an entry
+# waits for its page
+ST = json.load(open(os.path.join(D, 'praha-bus_coaches_status.json'), encoding='utf-8'))['status']
+cz = [d for d in DEC if d['decision'] == 'card here']; out = [d for d in DEC if d['decision'] == 'left out']
+other = [d for d in DEC if d['decision'] == 'other sheet' and d['lic'] not in ST]; done = [d for d in DEC if d['decision'] == 'other sheet' and d['lic'] in ST]
+assert set(ST) == {d['lic'] for d in done}, 'a status for a coach that is not on another page'
+coach = lambda d: f'{E(d["lic"])} {E(d["name"])}'
+cards_ = [d for d in done if 'card' in ST[d['lic']]]; open_ = [d for d in done if ST[d['lic']].get('open')]
+gone = {}
+for d in done:
+    if 'out' in ST[d['lic']]: gone.setdefault(ST[d['lic']]['out'], []).append(d)
 by = {}
 for d in other: by.setdefault(d['sheet'][0], []).append(d)
 leftout = ('<h2 id="leftout">Coaches</h2><p class="sub">International coaches licensed in Praha. A coach is on the sheet of its end in Czechia away from Praha.</p>'
@@ -84,6 +94,9 @@ leftout = ('<h2 id="leftout">Coaches</h2><p class="sub">International coaches li
            + '<li><b>On this page</b> (all their stops in Czechia are in Praha; nobody may travel between those stops in real life): ' + ', '.join('<a href="#' + d['cid'] + '">' + E(d['lic']) + '</a> ' + E(d['name']) for d in cz) + '.</li>'
            + ''.join(f'<li><b>On {E(NAME.get(s, s))}, not designed yet:</b> ' + '; '.join(f'{E(d["lic"])} {E(d["name"])}: to {E(d["why"].replace("its Czech end away from Praha is ", "").replace(" (other", "; other").rstrip(")"))}' for d in v) + '.</li>'
                      for s, v in sorted(by.items(), key=lambda kv: -len(kv[1])))
+           + (f'<li><b>On other pages:</b> ' + '; '.join(f'<a href="/sheet/{ST[d["lic"]]["card"]}">{E(d["lic"])}</a> {E(d["name"])} ({E(ST[d["lic"]]["page"])})' for d in cards_) + '.</li>' if cards_ else '')
+           + ''.join(f'<li><b>Left out, {E(r)}:</b> ' + '; '.join(coach(d) for d in v) + '.</li>' for r, v in gone.items())
+           + ('<li><b>No card yet:</b> ' + '; '.join(coach(d) for d in open_) + '.</li>' if open_ else '')
            + ''.join(f'<li><b>Left out:</b> {E(d["lic"])} {E(d["name"])}: one stop in Czechia (Praha, ÚAN Florenc; Bohumín is a customs point).</li>' for d in out)
            + '</ul>')
 

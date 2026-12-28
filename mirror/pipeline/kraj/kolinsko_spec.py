@@ -42,9 +42,9 @@ NM = {
 RAIL_SUB = {
     'kolinsko': 'R41 Kutná Hora, S20 and S20 Čáslav also serve Kolín; they are on <a href="/sheet/kutnohorsko" target="_top">Kutnohorsko</a>. '
                 '010 (Kolín – Česká Třebová) is on <a href="/sheet/pardubicko" target="_top">Pardubicko</a>, S12 (Poříčany) on <a href="/sheet/nymbursko" target="_top">Nymbursko</a>; '
-                'R9 (Kolín) is planned on Havlíčkobrodsko, which has no page yet.',
+                'R9 (Kolín) is on <a href="/sheet/havlickobrodsko" target="_top">Havlíčkobrodsko</a>.',
     'kutnohorsko': '014 (Kolín – Uhlířské Janovice / Ledečko) is on <a href="/sheet/kolinsko" target="_top">Kolínsko</a>; 212 (Čerčany – Zruč nad Sázavou) is on <a href="/sheet/benesovsko" target="_top">Benešovsko</a>. '
-                   'R9 (Kutná Hora, Čáslav) and 212 Zruč nad Sázavou – Havlíčkův Brod are planned on Havlíčkobrodsko, which has no page yet.',
+                   'R9 (Kutná Hora, Čáslav) and 212 Zruč nad Sázavou – Havlíčkův Brod are on <a href="/sheet/havlickobrodsko" target="_top">Havlíčkobrodsko</a>.',
     'praha-vychod': 'S1 and S1 Poříčany (Úvaly) and S2 Kolín (Zeleneč, Čelákovice) are on <a href="/sheet/kolinsko" target="_top">Kolínsko</a>; S9 Milovice (Čelákovice, Zeleneč, Říčany, Strančice) and S9 Strančice (Říčany, Strančice) are on <a href="/sheet/benesovsko" target="_top">Benešovsko</a>; S2 Nymburk (Zeleneč, Čelákovice) is on <a href="/sheet/nymbursko" target="_top">Nymbursko</a>; '
                     'S3 and S43 are on <a href="/sheet/melnicko" target="_top">Mělnicko</a> (the S43 item under Trains not modelled is about S23 here).',
 }[sid]
