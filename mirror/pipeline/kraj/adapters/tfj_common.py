@@ -57,6 +57,7 @@ def order(st):
         for j, z in enumerate(g['stops'][:-1] if joins else g['stops']):
             tag = ''
             if j == 0 and len(t) > 1 and not pv.get('untimed') and pv['stops'][-1] == z and ends(pv)[1] != ends(g)[0]: tag = f'everyone gets off, from here {ends(g)[0]}'
+            if not out and not tag and (any(q.get('change') or ends(q)[0] != ends(q)[1] for q in t) or len({ends(q)[0] for q in t if not q.get('untimed')}) > 1): tag = f'numbered {ends(g)[0]} from here'
             if j and z in ch: tag = f'numbered {ch.pop(z)} from here'
             if not joins and j == len(g['stops']) - 1: tag = 'everyone gets off, the bus runs on empty' if nx.get('untimed') or _lib.AL(nx['stops'][0]) != _lib.AL(z) else 'everyone gets off'
             out.append((z, j == 0, tag))

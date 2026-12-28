@@ -168,7 +168,7 @@ def stops_html(legs):
         seq = g['stops'][:-1] if joins else g['stops']
         for j, z in enumerate(seq):
             end = j == len(seq) - 1 and not joins and len(legs) > 1
-            num = f' <small>(numbered {E(g["line"])} from here)</small>' if j == 0 and len({x['line'] for x in legs}) > 1 and legs[i - 1]['line'] != g['line'] else ''
+            num = f' <small>(numbered {E(g["line"])} from here)</small>' if j == 0 and len({x['line'] for x in legs}) > 1 and (i == 0 or legs[i - 1]['line'] != g['line']) else ''      # stop 1 always has its number (owner, 28 Dec 2026)
             li += f'<li>{("<b>" + E(z) + "</b>") if j == 0 and not g.get("untimed") else E(z)}{num}{" <small>(everyone gets off)</small>" if end else ""}</li>'
         if g.get('show') and g.get('times'): notes.append(f'This variant: {g["fr"]} {", ".join(g["times"])}')
         for o in g.get('other', []):

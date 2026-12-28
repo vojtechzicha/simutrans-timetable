@@ -95,7 +95,7 @@ def stops(L, b, s):
         joins = nx['stops'][0] == seq[-1]
         for j, z in enumerate(seq[:-1] if joins else seq):
             n += 1; tag = ''; timed = not g['untimed'] and j == 0
-            if timed and multi and prev is not None and prev != g['lines'][0]: tag = f' <small>(numbered {E(g["lines"][0])} from here)</small>'
+            if j == 0 and multi and (prev is None or timed and prev != g['lines'][0]): tag = f' <small>(numbered {E(g["lines"][0])} from here)</small>'
             if is_on(g) and j == 0 and pv['lines'][0] != g['lines'][0]: tag = f' <small>(numbered {E(g["lines"][0])} from here, passengers stay on)</small>'
             if j == len(seq) - 1 and not joins: tag = f' <small>(everyone gets off{", then empty to " + E(nice(nx["to"])) if nx["untimed"] and not is_on(nx) and nx["to"] != nx["fr"] else ""})</small>'
             if joins and j == 0 and pv['untimed'] and not is_on(pv) and not timed: tag = tag

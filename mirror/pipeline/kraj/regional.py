@@ -80,6 +80,7 @@ def coded_text(txt, names, K):
         txt_ = [txt]; txt = re.sub(re.escape(z), f, txt)
     return txt
 class Region:
+    clear = False; kraj = ""      # a subclass with its own __init__ (Mladá Boleslav) has no switches
     def __init__(s, folder):
         D = os.path.join(PIPE, folder, 'data', 'derived'); ld = lambda n: json.load(open(os.path.join(D, n), encoding='utf-8'))
         s.S = ld('schedule.json'); s.cov = s.S.pop('_coverage'); s.C = ld('line_class.json'); s.R = ld('roster.json')
@@ -125,14 +126,14 @@ class Region:
         """(line number a row starts with, {stop: number from there}): config.json number_changes {Simutrans line: {row: [first number, [[stop, number], ...]]}} where the number changes on the way (Vysočina, 28 Dec 2026)"""
         c = s.CF.get('number_changes', {}).get(x['name'], {}).get(str(i)); return (c[0], dict(c[1])) if c else (x['legs'][i]['lines'][0], {})
     def stops(s, x):
-        li = ''; L = x['legs']; multi = len({l for g in L for l in g['lines']}) > 1; n = 0
+        li = ''; L = x['legs']; multi = len({l for g in L for l in g['lines']}) > 1 or bool(s.CF.get('number_changes', {}).get(x['name'])); n = 0
         for i, g in enumerate(L):
             nx = L[(i + 1) % len(L)]; full_ = g['stops'][:-1] + [s.end(g)]; joins = nx['stops'][0] == full_[-1]
             seq = g['stops'][:-1] if joins else full_
             for j, z in enumerate(seq):
                 n += 1; tag = ''
                 a, ch = s.numbers(x, i); pa, pc = s.numbers(x, i - 1 if i else len(L) - 1); last = list(pc.values())[-1] if pc else pa
-                if j == 0 and multi and last != a: tag = f' <small>(numbered {E(s.L(a))} from here)</small>'
+                if j == 0 and multi and (i == 0 or last != a): tag = f' <small>(numbered {E(s.L(a))} from here)</small>'
                 if j and z in ch: tag = f' <small>(numbered {E(s.L(ch[z]))} from here)</small>'
                 if j == len(seq) - 1 and not joins: tag = ' <small>(everyone gets off)</small>'
                 z = re.sub(r' \d\.\d$', '', z); li += f'<li>{"<b>" + E(z) + "</b>" if j == 0 and not g["untimed"] else E(z)}{tag}</li>'

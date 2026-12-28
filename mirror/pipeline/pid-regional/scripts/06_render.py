@@ -125,7 +125,7 @@ def fix18(line): return OID in FIX_18DEC and (OID, str(line)) not in FIX_18DEC_K
 # 737 + 412). Opt-in per oblast: on the other oblasti it would change their joint lines' cards (built ones included); add them with change lists.
 NORTH_STOP1 = {'melnicko', 'mladoboleslavsko', 'nymbursko'}
 # owner, 28 Dec 2026: where the number changes anywhere in the list, stop 1 always has its number too
-STOP1_ALWAYS = {'melnicko'}
+STOP1_ALWAYS = {'melnicko', 'benesovsko', 'berounsko', 'kladensko', 'kolinsko', 'kutnohorsko', 'mladoboleslavsko', 'nymbursko', 'praha-vychod', 'praha-zapad', 'pribramsko', 'rakovnicko'}
 
 def leg_rows(s, timed=(), stands=None, L_=None):
     stands = stands or {}

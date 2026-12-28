@@ -55,7 +55,7 @@ class Sheet(regional.Region):
             for j, z in enumerate(seq):
                 n += 1; tag = ''
                 if j == 0 and g['empty']: tag = ' <small>(everyone gets off; the bus goes on empty)</small>'
-                elif j == 0 and multi and L[i - 1]['lines'][0] != g['lines'][0]: tag = f' <small>(numbered {E(g["lines"][0])} from here' + (', passengers stay on)' if g['through'] else ')') + '</small>'
+                elif j == 0 and multi and (i == 0 or L[i - 1]['lines'][0] != g['lines'][0]): tag = f' <small>(numbered {E(g["lines"][0])} from here' + (', passengers stay on)' if g['through'] else ')') + '</small>'
                 elif j == len(seq) - 1 and not joins: tag = ' <small>(everyone gets off)</small>'
                 li += f'<li>{"<b>" + E(z) + "</b>" if j == 0 and not g["untimed"] else E(z)}{tag}</li>'
         s.maxstops = max(getattr(s, 'maxstops', 0), n); assert n < 256, (y['name'], n)

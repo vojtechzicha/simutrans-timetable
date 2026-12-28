@@ -310,6 +310,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   **Every Simutrans line has its buses:** a line short of buses cannot run in the game. `06_render.py` fails the build when a line has
   fewer pinned buses than it needs (594 + 595 was published with none on 18 Dec: the card split one real bus's afternoon over two
   lines). Regroup the trips the way the real buses run them (2 Nov, 3 Nov and 15 Dec polls), or give the line a designed bus.
+- **Stop 1 of a stop list shows its line number** wherever the number changes in that list (owner, 28 Dec 2026: "only the stop list when line changes does not give the initial stop the proper line number and it should"): "(numbered 691 from here)" on the first stop too, also when the round comes back to the
+  same number. Bus cards get no Line number block like trains; the list says it. In the shared code: `kraj/build.py`, `kraj/regional.py`, the adapters with a list of their own, `pid-regional/scripts/06_render.py` (`STOP1_ALWAYS`). A new adapter that prints its own list does the same.
 - **Coaches:** every long-distance or international coach with more than one stop in Czechia is on a sheet; a customs point (CLO)
   is not a stop. A coach with one Czech stop stays out.
 - **One bus, one sheet:** the buses of a kraj are handed out sheet by sheet (`kraj/roster.py <sheet> <register> --after <sheets done>`),

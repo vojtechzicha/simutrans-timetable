@@ -34,7 +34,7 @@ def _bake(slug):
 def stops_html(legs):
     """one Simutrans line's round, numbered in typing order; timed stops bold; where the number changes; an empty run; All off before it"""
     if not legs: return ''
-    li = ''; notes = []; prev = None
+    li = ''; notes = []; prev = None; multi = len({x['line'] for x in legs if not x.get('empty')}) > 1; first = True
     for i, g in enumerate(legs):
         if g.get('empty'):
             li += f'<li><i>empty run to {E(g["to"])}</i> <small>(no stops, about {g.get("minutes", "?")} min)</small></li>'; prev = None; continue
@@ -43,8 +43,8 @@ def stops_html(legs):
         seq = g['stops'][:-1] if joins else g['stops']
         for j, z in enumerate(seq):
             end = j == len(seq) - 1 and not joins
-            num = f' <small>(numbered {E(g["line"])} from here)</small>' if j == 0 and prev is not None and prev != g['line'] else ''
-            tm = j == 0 and not g.get('untimed')
+            num = f' <small>(numbered {E(g["line"])} from here)</small>' if j == 0 and (multi and first or prev is not None and prev != g['line']) else ''
+            first = False; tm = j == 0 and not g.get('untimed')
             li += (f'<li>{("<b>" + E(z) + "</b>") if tm else E(z)}{num}' + (' <small>(not timed: the bus leaves on arrival)</small>' if j == 0 and g.get('untimed') else '')
                    + (' <small>(All off)</small>' if end else '') + '</li>')
         prev = g['line']

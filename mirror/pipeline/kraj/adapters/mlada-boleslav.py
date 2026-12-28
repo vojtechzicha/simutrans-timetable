@@ -30,7 +30,7 @@ class MB(regional.Region):
             seq = g['stops'][:-1] if joins else full_
             for j, z in enumerate(seq):
                 n += 1; tag = ''
-                if j == 0 and multi and L[i - 1]['lines'][0] != g['lines'][0]: tag = f' <small>(numbered {E(s.L(g["lines"][0]))} from here)</small>'
+                if j == 0 and multi and (i == 0 or L[i - 1]['lines'][0] != g['lines'][0]): tag = f' <small>(numbered {E(s.L(g["lines"][0]))} from here)</small>'
                 if j == len(seq) - 1 and not joins: tag = ' <small>(everyone gets off)</small>'
                 if j == 0 and g['untimed'] and g.get('note', '').startswith('empty'): tag += ' <small>(All off)</small>'
                 z = regional.re.sub(r' \d\.\d$', '', z); li += f'<li>{"<b>" + E(z) + "</b>" if j == 0 and not g["untimed"] else E(z)}{tag}</li>'

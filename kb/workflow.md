@@ -116,6 +116,7 @@ Known refresh triggers:
   working folder holds unfinished work on other sheets); `--drop` takes sheets off the site. A catalogue entry with status `retired`
   keeps its sheet off the site on every later sync, while its file stays in the working folder as a pipeline input.
 - `node tools/carry-lineno-marks.mjs [--dry] [page …]` — after a sync: built train cards that only gained the Line number block stay green; cards with Board texts to type stay amber.
+- `node tools/carry-firststop-marks.mjs [--dry] <folder of new pages>` — BEFORE a sync: built cards that only gained the line number at stop 1 keep their mark (the save has the number there); then build again, because the change lists read the marks.
 - `pnpm built [sheet] [--changed]` — what the owner has built in the save (`data/built.json`). The owner ticks lines on each
   sheet's page after signing in at `/owner`; each save is a commit on `main`, so `git pull` before reading or committing.
   Vercel needs `OWNER_PASSWORD` and `GITHUB_TOKEN` (fine-grained, this repo, Contents read and write) for that.

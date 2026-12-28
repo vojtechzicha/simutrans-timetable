@@ -82,7 +82,7 @@ def stops(y):
             n += 1; tag = ''
             if j == 0:
                 if g['note'] == 'empty': tag = ' <small>(everyone gets off; empty from here)</small>'
-                elif L[i - 1]['note'] != 'empty' and L[i - 1]['lines'][0] != g['lines'][0] or L[i - 1]['note'] == 'empty' and len({l for x in L for l in x['lines']}) > 1: tag = f' <small>(numbered {E(g["lines"][0])} from here)</small>'
+                elif L[i - 1]['note'] != 'empty' and L[i - 1]['lines'][0] != g['lines'][0] or (i == 0 or L[i - 1]['note'] == 'empty') and len({l for x in L for l in x['lines']}) > 1: tag = f' <small>(numbered {E(g["lines"][0])} from here)</small>'
             if j == len(seq) - 1 and not joins: tag += ' <small>(everyone gets off)</small>'
             li += f'<li>{"<b>" + E(z) + "</b>" if j == 0 and not g["untimed"] else E(z)}{tag}</li>'
     assert n < 256, (y['name'], n)

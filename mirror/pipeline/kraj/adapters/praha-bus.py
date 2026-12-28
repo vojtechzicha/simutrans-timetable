@@ -36,7 +36,7 @@ def stops_html(legs, day=None):
     where the line number changes it says so; the last stop of a one-way run is All off (the game's stop type); an empty run is named;
     a round that does not end where it starts says how the bus gets back to stop 1; the trips of the leg's direction on another road are named"""
     if not legs: return ''
-    li = ''; notes = []; prev = None
+    li = ''; notes = []; prev = None; multi = len({x['line'] for x in legs if not x.get('empty')} | {x['then'] for x in legs if x.get('then')}) > 1; first = True      # stop 1 always has its number (owner, 28 Dec 2026)
     for i, g in enumerate(legs):
         if g.get('empty'):
             li += f'<li><i>empty run to {E(g["to"])}</i> <small>(no stops)</small></li>'; prev = g['line']; continue
@@ -46,7 +46,7 @@ def stops_html(legs, day=None):
         tp = {x['stop']: x for x in g.get('timed', [])}
         for j, z in enumerate(seq):
             end = j == len(seq) - 1 and not joins
-            num = f' <small>(numbered {E(g["line"])} from here)</small>' if j == 0 and prev is not None and prev != g['line'] else ''
+            num = f' <small>(numbered {E(g["line"])} from here)</small>' if j == 0 and (multi and first or prev is not None and prev != g['line']) else ''; first = False
             if g.get('join') and z == g['join'] and j > 0: num += f' <small>(the bus runs on as {E(g["then"])} from here)</small>'
             if z in tp and j > 0:
                 t = tp[z]; num += f' <small>(timed, stand {E(t["stand"])}: Every {t["every"]}, Offset {t["offset"]}, real minute {E(t["real"])})</small>'
