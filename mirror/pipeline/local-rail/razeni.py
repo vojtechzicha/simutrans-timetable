@@ -14,10 +14,12 @@ NOW = {'R 1236': ('R 1226', '15:00 from Praha Masarykovo nádraží'), 'R 1239':
        'Sp 1414': ('Sp 2414', '4:58 from Jeseník'), 'Sp 1421': ('Sp 2441', '5:29 from Velké Losiny'), 'Sp 1431': ('Sp 2451', '14:06 from Olomouc hl. n.'), 'LE 413': ('LE 1257', '12:23 from Praha hl. n.'), 'LE 410': ('LE 1252', '3:57 from Bohumín')}
 TYPO = {'Os 2781': 'Os 2871', 'R 11241': 'R 1124', 'R 1140': 'R 1440'}
 GONE = {'LE 412', 'LE 1214', 'LE 1215', 'Sp 1621', 'Sp 1622', 'Sp 1623', 'Sp 1624'}
-HOLD = {}
-MISSING = ('Bdmtee265', 'Bdmtee266', 'B9mnopuz', 'Bp100.9')      # not in the pakset on 28 Dec 2026, ordered from Art; take a name out when its object is in
+HOLD = {**dict.fromkeys(('Sp 1621', 'Sp 1622', 'Sp 1623', 'Sp 1624', 'Os 2946', 'Os 2781', 'Os 2868'), 'the line becomes another service, its card says which train goes where (ODIS, KHK, 28 Dec 2026)'),
+        **dict.fromkeys(('Os 3421', 'Os 3422', 'Os 3425', 'Os 3426'), 'the line is to be deleted (ODIS, KHK, 28 Dec 2026)')}      # the change list of the card already says what becomes of these trains
+MISSING = ()      # types a new formation needs that the pakset does not have: ordered from Art, the card says so (Bp100.9, B9mnopuz, Bdmtee265 and 266 are in since 28 Dec 2026)
 CARD = {'l2r': ([1523], 'Rájec'), 'l9': ([1148], 'Břeclav'), 'l6': ([711], 'Uherské Hradiště'), 'l56': ([2355, 713], 'Staré Město'), 's12': ([437], 'Poříčany'), 's35': ([1739], 'Turnov'), 'o-s2': ([1794, 2522], 'Mosty'),
-        'ld-ex4-warszawa': ([2157, 2625], 'Warszawa')}      # cards whose save lines boards.save_map() does not know, and a station of the card: L6 and L9 of the Liberecký kraj have the same ids
+        'ld-ex4-warszawa': ([2157, 2625], 'Warszawa'),
+        'jex7': ([52], 'Praha'), 'jr17': ([55], 'Praha'), 'jr26': ([224], 'Praha'), 'js66': ([1144], 'Čimelice')}      # cards whose save lines boards.save_map() does not know, and a station of the card: L6 and L9 of the Liberecký kraj have the same ids
 PAIR = {'Os091/2 ', 'Os091/2a'}      # S4: the second unit Praha - Kralupy is a line of its own, coupled
 ENG = {'193', '384', '380', '162', '186', '362', '362.2', '388.2', '386', '750.7', '754', '1216', '361.1', 'EU44', 'EU200'}
 SAME = {'Bdtn757': 'Bdtn756', '6193': '193', 'Bk000_D': 'Bk000', '1293': '193'}      # one object in the pakset, or one engine under two names
@@ -25,7 +27,7 @@ SETS = {'640_1': ('640.1', 3), '640_2': ('640.2', 3), '640': ('640', 3), '650_2'
 FIRST = {'640_1': '640_1', '641_1': '640_1', '642_1': '640_1', '640_2': '640_2', '641_2': '640_2', '642_2': '640_2', '640': '640', '641': '640', '642': '640', '650_2': '650_2', '651_2': '650_2', '650': '650', '651': '650', '814_0': '814', '914': '814',
          '814_2': '814_2', '014': '814_2', '847': '847', '847b': '847', '844': '844', '844b': '844', '530': '530', '531': '530', '532': '530', '533': '530', '550': '550', '551': '550', '690_2': '690_2', '691_2': '690_2', '690_0': '690_0', '691_0': '690_0'}
 CARS = {'043': 'Btn753', '943': 'Bftn791', '054': 'Bdtn756', '954': 'Bfbrdtn794', '954_2': 'ABfbrdtn795', '010': 'BDtax785', '012': 'BDtax782', '750_7': '750.7', '361_1': '361.1', '386_2': '386', '388_2': '388.2', '841_2': '841.2', '841_3': '841.3',
-        '660_0': '660.0', '661_0': '661.0', '662_0': '662.0', '660_1': '660.1', '661_1': '661.1', '662_1': '662.1', '662_2': '662.2', '064_1': '064.1', 'A9emnouz': 'A9mnouz', 'WRmnouz-a': 'WRmnouz', 'Bp200_9': 'Bp200.9'}
+        '660_0': '660.0', '661_0': '661.0', '662_0': '662.0', '660_1': '660.1', '661_1': '661.1', '662_1': '662.1', '662_2': '662.2', '064_1': '064.1', 'A9emnouz': 'A9mnouz', 'WRmnouz-a': 'WRmnouz', 'Bp200_9': 'Bp200.9', 'Bp100_9': 'Bp100.9'}
 
 
 def game(cars):
@@ -145,6 +147,8 @@ for l in E['lines']:
         k = f'{CAT.get(m[1], m[1])} {m[2]}'; g = game([v['name'] for v in c['vehicles']]); add = lambda text: L.setdefault(str(l['id']), {'name': l['name'], 'items': []})['items'].append(text)
         show = k if m[1] != 'railjet' else f'railjet {m[2]}'
         show += (re.match(r'/\d+', c['name'][m.end():]) or [''])[0] if sum(C[x]['name'].startswith(m[0]) for x in l['convoy_ids']) > 1 else ''      # Os 9105 and Os 9105/2: two trains of one number
+        if k in HOLD:
+            st['held back'] += 1; held.append(k); continue
         if k in GONE:
             st['gone'] += 1; add(f'{show}: this train is no longer in the timetable, and no other runs at its time.'); continue
         new, how = (TYPO[k], 'typo') if k in TYPO else NOW.get(k, (None, None))
@@ -158,8 +162,6 @@ for l in E['lines']:
             st['renumbered, same formation' if new else 'same'] += 1
             if new: add(f'{head}. The cars stay.')
             continue
-        if q in HOLD:
-            st['held back'] += 1; held.append(q); continue
         t = change(g, q); st['renumbered and changed' if new else 'changed'] += 1; add(f'{head}: {t}' + (NOTE(P[q].get('note', ''))))
         no = [x for x in MISSING if x in re.split('New:|→', t)[-1]]; L[str(l['id'])]['items'][-1] += f'. Not in the pakset yet: {", ".join(no)}' if no else ''
         for x in no: lack[x].append(q)

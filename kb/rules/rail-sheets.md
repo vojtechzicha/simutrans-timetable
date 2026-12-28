@@ -33,6 +33,7 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   - How: `pipeline/local-rail/razeni.py <day of the save>` compares the export with the plans read from vagonweb (`data/razeni/plans_2027.json`) and writes `data/razeni/changes.json`; `boards.py` puts the list on every train card, on the train pages and on the kraj pages (with their next build). Never type an entry by hand. New save: run it again, and what the owner has done disappears.
   - A train is the same when it fits any plan of the year: either direction, any of a car's possible types (dotted cars on vagonweb are alternatives for one place), with or without cars of single days, any section of the route. A plan that vagonweb calls temporary counts, and the card says so.
   - A number that is gone: look for today's train at the same stations and minute and name it; a typing mistake in the save's number is said as such.
+  - Where a change list gives the trains to another line, or deletes the line, the change list wins: put the trains on `HOLD` in `razeni.py` (R61 and S1/S9 around Ostrava, 28 Dec 2026).
   - A new řazení entry turns a green mark amber (`tools/carry-rail-save.mjs` never carries a mark over one).
 - **Vehicles:** full clock round trip, rounded up to a multiple of the interval; vehicles = round trip ÷ interval.
 - Whole minutes only.
