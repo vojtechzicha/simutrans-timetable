@@ -1,0 +1,138 @@
+======== plzensko-sever 63 legs read at a midpoint
+[ok] 531: CAN -> Heřmanova Huť (core_to Nýřany, nádraží)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:45', 'term', 'Heřmanova Huť'), ('16:45', 'term', 'Heřmanova Huť'), ('18:45', 'path', 'Nýřany, sídliště')]
+[ok] 521: Bory -> sídliště (core_to Zbůch, náměstí)
+      afternoon trips {'term': 4, 'path': 2}; window slots [('16:20', 'term', 'Nýřany, sídliště'), ('17:20', 'term', 'Nýřany, sídliště')]
+[ok] 371: CAN -> Kůští (core_to Čeminy)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:30', 'term', 'Město Touškov, Kůští'), ('16:30', 'term', 'Město Touškov, Kůští')]
+[ok] 371 + 369: centrum -> centrum (core_to Pňovany)
+      afternoon trips {'term': 1}; window slots [('13:50', 'term', 'Město Touškov, centrum')]
+[ok] 371 + 369: centrum -> centrum (core_to Pňovany)
+      afternoon trips {'term': 1}; window slots [('15:13', 'term', 'Město Touškov, centrum')]
+[ok] 361: Terminál Hlavní nádraží -> sídliště (core_to Krsy)
+      afternoon trips {'term': 2}; window slots [('13:10', 'empty', ''), ('17:10', 'term', 'Úterý, sídliště')]
+[ok] 361: sídliště -> Terminál Hlavní nádraží (core_to Úněšov)
+      afternoon trips {}; window slots [('15:44', 'empty', ''), ('19:44', 'empty', '')]
+[ok] 361 Chrančovice: Terminál Hlavní nádraží -> sídliště (core_to Krsy)
+      afternoon trips {'term': 1}; window slots [('15:10', 'term', 'Úterý, sídliště'), ('19:10', 'term', 'Úterý, sídliště')]
+[ok] 361 Chrančovice: sídliště -> Terminál Hlavní nádraží (core_to Úněšov)
+      afternoon trips {'term': 1}; window slots [('13:44', 'empty', ''), ('17:44', 'term', 'Plzeň, Terminál Hlavní nádraží')]
+[ok] 363: Nemocnice Lochotín -> Hůrky (core_to Zahrádka)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('15:40', 'term', 'Zahrádka, Hůrky'), ('16:40', 'path', 'Zahrádka')]
+[ok] 362: Nemocnice Lochotín -> Horní Bělá (core_to Ledce, kulturní dům)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('16:16', 'term', 'Horní Bělá'), ('17:16', 'empty', '')]
+[ok] 362: Horní Bělá -> Nemocnice Lochotín (core_to Ledce, kulturní dům)
+      afternoon trips {'term': 2}; window slots [('16:09', 'term', 'Plzeň, Nemocnice Lochotín'), ('17:09', 'term', 'Plzeň, Nemocnice Lochotín')]
+[BRANCH] 322 + 367: CAN -> náměstí (core_to Dolní Bělá)
+      afternoon trips {'branch': 1, 'path': 4, 'beyond': 2}; window slots [('15:30', 'path', 'Dolní Bělá'), ('16:30', 'path', 'Dolní Bělá')]
+      ends off the path: {'branch: Horní Bělá': 1, 'beyond: Nečtiny, Plachtín': 1, 'beyond: Nečtiny': 1}
+[SLOT-BRANCH] 322 Horní Bělá: CAN -> Horní Bělá (core_to Dolní Bělá)
+      afternoon trips {'branch': 2}; window slots [('16:00', 'branch', 'Manětín, náměstí')]
+      ends off the path: {'branch: Manětín, náměstí': 2}
+[ok] 365: Hůrky -> Plasy (core_to Mrtník)
+      afternoon trips {}; window slots [('12:17', 'term', 'Plasy')]
+[BRANCH] 365: Hůrky -> Kaznějov (core_to Mrtník)
+      afternoon trips {'term': 1, 'branch': 1}; window slots [('13:37', 'term', 'Kaznějov')]
+      ends off the path: {'branch: Plasy': 1}
+[BRANCH] 321: CAN -> ČSAD (core_to Kralovice)
+      afternoon trips {'branch': 1, 'term': 5}; window slots [('15:35', 'term', 'Kralovice, ČSAD'), ('16:35', 'term', 'Kralovice, ČSAD')]
+      ends off the path: {'branch: Kožlany, u školy': 1}
+[BRANCH] 321: Žatecká -> CAN (core_to Plasy)
+      afternoon trips {'term': 4, 'branch': 1}; window slots [('16:13', 'term', 'Plzeň, CAN'), ('17:13', 'term', 'Plzeň, CAN')]
+      ends off the path: {'branch: Plasy, železniční stanice': 1}
+[BRANCH] 321 Kožlany: CAN -> u školy (core_to Kralovice)
+      afternoon trips {'branch': 1, 'term': 2}; window slots [('17:05', 'term', 'Kožlany, u školy')]
+      ends off the path: {'branch: Kralovice, ČSAD': 1}
+[ok] 321 Kožlany: u školy -> CAN (core_to Kralovice)
+      afternoon trips {'term': 1}; window slots [('15:37', 'empty', '')]
+[ok] 341: Babinská -> Kopidlo (core_to Koryta)
+      afternoon trips {'term': 1}; window slots [('17:07', 'empty', '')]
+[BRANCH] 341: Kopidlo -> Babinská (core_to Kaznějov)
+      afternoon trips {'branch': 1, 'path': 2}; window slots [('16:16', 'empty', '')]
+      ends off the path: {'branch: Kaznějov, Prefa': 1}
+[ok] 342: železniční stanice -> Kralovice (core_to Plasy, Babina)
+      afternoon trips {}; window slots [('16:55', 'empty', '')]
+[ok] 343: Lomnička -> železniční stanice (core_to Plasy)
+      afternoon trips {'path': 1}; window slots [('15:24', 'path', 'Plasy')]
+[ok] 344: železniční stanice -> náměstí (core_to Pláně)
+      afternoon trips {'term': 1}; window slots [('16:57', 'empty', '')]
+[BRANCH] 344: náměstí -> železniční stanice (core_to Pláně)
+      afternoon trips {'branch': 2}; window slots [('16:23', 'empty', '')]
+      ends off the path: {'branch: Plasy, Babinská': 2}
+[ok] 345: železniční stanice -> železniční stanice (core_to Mladotice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:04', 'path', 'Mladotice')]
+[ok] 345 Mladotice: železniční stanice -> Chrášťovice (core_to Mladotice)
+      afternoon trips {'term': 2}; window slots [('16:06', 'term', 'Mladotice, Chrášťovice')]
+[ok] 345 Mladotice: Chrášťovice -> železniční stanice (core_to Plasy)
+      afternoon trips {'term': 2}; window slots [('17:17', 'empty', '')]
+[ok] 345 Lubenec: železniční stanice -> Karlovarská (core_to Tis u Blatna, Kračín)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('17:04', 'path', 'Tis u Blatna, Kračín')]
+[ok] 351: Kralovice -> Liblín (core_to Kozojedy)
+      afternoon trips {'path': 1}; window slots [('12:02', 'path', 'Kozojedy'), ('15:45', 'path', 'Kozojedy')]
+[ok] 351: Kralovice -> Liblín (core_to Kozojedy)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:20', 'path', 'Kozojedy'), ('17:20', 'term', 'Liblín')]
+[ok] 352: Kralovice -> Slatina (okres Plzeň-sever) (core_to Chříč)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('16:20', 'empty', '')]
+[ok] 352: Slatina (okres Plzeň-sever) -> Kralovice (core_to Kožlany, u školy)
+      afternoon trips {'term': 5}; window slots [('16:59', 'empty', '')]
+[ok] 352: Kralovice -> Kralovice (core_to Slatina (okres Plzeň-sever))
+      afternoon trips {'term': 2, 'path': 2}; window slots []
+[ok] 331: Terminál Hlavní nádraží -> Nadryby (core_to Zruč-Senec, rozcestí)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:45', 'term', 'Nadryby'), ('16:45', 'term', 'Nadryby')]
+[ok] 332: Terminál Hlavní nádraží -> Liblín (core_to Hromnice, Nynice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:15', 'term', 'Liblín')]
+[BRANCH] 332 Chotiná: Terminál Hlavní nádraží -> Chotiná, u mostu (core_to Česká Bříza)
+      afternoon trips {'branch': 2, 'path': 1, 'term': 2}; window slots [('16:15', 'term', 'Hromnice, Chotiná, u mostu')]
+      ends off the path: {'branch: Liblín': 1, 'branch: Kaceřov': 1}
+[BRANCH] 336 Tymákov: Terminál Hlavní nádraží -> garáž ČSAD konečná (core_to Tymákov, obecní úřad)
+      afternoon trips {'term': 4, 'branch': 4}; window slots [('15:30', 'empty', ''), ('17:00', 'empty', '')]
+      ends off the path: {'branch: Lhůta': 3, 'branch: Starý Plzenec, nádraží': 1}
+[ok] 231 Bušovice: Terminál Hlavní nádraží -> konečná (core_to Chrást, Lidový dům)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('14:32', 'path', 'Chrást, Lidový dům'), ('15:30', 'term', 'Bušovice, konečná'), ('16:38', 'path', 'Chrást, Lidový dům'), ('17:40', 'term', 'Bušovice, konečná')]
+[ok] 232: autobusové nádraží -> Lidový dům (core_to Volduchy)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('15:38', 'path', 'Volduchy'), ('16:38', 'path', 'Volduchy')]
+[ok] 233: ZŠ -> Třímany (core_to Kladruby (okres Rokycany))
+      afternoon trips {'term': 1}; window slots [('12:13', 'path', 'Kladruby (okres Rokycany), Hřešihlavy'), ('15:13', 'term', 'Kladruby (okres Rokycany), Třímany'), ('17:13', 'empty', '')]
+[ok] 233: Třímany -> ZŠ (core_to Radnice, náměstí)
+      afternoon trips {'path': 1}; window slots [('12:47', 'empty', ''), ('15:47', 'empty', ''), ('17:47', 'empty', '')]
+[ok] 233 + 223: ZŠ -> Vítání (core_to Kladruby (okres Rokycany))
+      afternoon trips {'path': 1}; window slots [('13:10', 'path', 'Kladruby (okres Rokycany)')]
+[ok] 233 + 223: Podmokly (okres Rokycany) -> ZŠ (core_to Radnice, náměstí)
+      afternoon trips {'path': 1}; window slots [('14:10', 'path', 'Radnice, náměstí')]
+[ok] 234: ZŠ -> Liblín (core_to Němčovice)
+      afternoon trips {'term': 1}; window slots [('16:12', 'empty', '')]
+[ok] 234: náměstí -> Liblín (core_to Bujesily)
+      afternoon trips {'term': 3}; window slots [('17:12', 'term', 'Liblín')]
+[ok] 234: Liblín -> ZŠ (core_to Bujesily)
+      afternoon trips {'path': 1}; window slots [('15:43', 'empty', '')]
+[ok] 235: Stupno, železniční stanice -> Darová (core_to Břasy, Vranovice)
+      afternoon trips {'term': 2}; window slots [('13:15', 'term', 'Břasy, Darová'), ('14:52', 'term', 'Břasy, Darová'), ('15:57', 'empty', '')]
+[ok] 235: Darová -> Stupno, železniční stanice (core_to Břasy, u hřiště)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:40', 'term', 'Břasy, Stupno, železniční stanice'), ('15:25', 'path', 'Břasy, u hřiště'), ('16:20', 'path', 'Břasy, u hřiště')]
+[ok] 236: ZŠ -> Skomelno (core_to Přívětice)
+      afternoon trips {'term': 1}; window slots [('12:13', 'term', 'Skomelno'), ('13:13', 'term', 'Skomelno'), ('15:13', 'empty', ''), ('16:10', 'empty', '')]
+[ok] 236: Skomelno -> ZŠ (core_to Radnice, náměstí)
+      afternoon trips {'path': 3}; window slots [('12:26', 'path', 'Radnice, náměstí'), ('13:26', 'path', 'Radnice, náměstí'), ('15:26', 'path', 'Radnice, náměstí'), ('16:23', 'path', 'Radnice, náměstí')]
+[ok] 238: autobusové nádraží -> autobusové nádraží (core_to Litohlavy, náves)
+      afternoon trips {'term': 5}; window slots [('16:40', 'term', 'Rokycany, autobusové nádraží')]
+[ok] 238: základní škola Jižní předměs -> autobusové nádraží (core_to Litohlavy, náves)
+      afternoon trips {'term': 1}; window slots [('15:45', 'empty', '')]
+[beyond] 241: Líšná -> železniční zastávka (core_to Zbiroh, náměstí)
+      afternoon trips {'path': 2, 'beyond': 1, 'term': 1}; window slots [('15:03', 'empty', ''), ('16:03', 'empty', '')]
+      ends off the path: {'beyond: Cekov': 1}
+[ok] 241: železniční zastávka -> Líšná (core_to Zbiroh, náměstí)
+      afternoon trips {'term': 2, 'path': 4}; window slots [('14:42', 'empty', ''), ('15:42', 'empty', '')]
+[ok] 239: Holoubkov -> Nová Huť (core_to Hůrky, obecní úřad)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:51', 'empty', ''), ('15:45', 'path', 'Dobřív')]
+[ok] 244: autobusové nádraží -> Borovno (core_to Mirošov)
+      afternoon trips {'term': 3}; window slots [('16:45', 'empty', '')]
+[ok] 244 Příkosice: autobusové nádraží -> Borovno (core_to Mirošov)
+      afternoon trips {'term': 1}; window slots []
+[ok] 437: autobusové nádraží -> železniční stanice (core_to Spálené Poříčí)
+      afternoon trips {'term': 1}; window slots [('12:45', 'term', 'Blovice, železniční stanice'), ('14:50', 'term', 'Blovice, železniční stanice'), ('18:05', 'empty', '')]
+[ok] 437: železniční stanice -> autobusové nádraží (core_to Spálené Poříčí)
+      afternoon trips {'path': 1}; window slots [('13:55', 'path', 'Spálené Poříčí'), ('15:55', 'empty', ''), ('19:42', 'empty', '')]
+[ok] 437 Lipnice: železniční stanice -> Lipnice, železniční stanice (core_to Spálené Poříčí)
+      afternoon trips {'term': 1}; window slots [('15:45', 'term', 'Spálené Poříčí, Lipnice, železniční stanice')]
+[ok] 437 Lipnice: Lipnice, železniční stanice -> železniční stanice (core_to Spálené Poříčí)
+      afternoon trips {'term': 3}; window slots [('16:18', 'term', 'Blovice, železniční stanice')]

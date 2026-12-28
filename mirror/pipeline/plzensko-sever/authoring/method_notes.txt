@@ -1,0 +1,28 @@
+## Minutes of lines that share a road (both directions chosen together)
+- Plzeň, CAN – Vejprnice: 055 :10 / 066 +20 (every 20 min out; back 18 to 22 min apart at Náves). 531 keeps its real minutes; its 12:50 leaves with a 055 once a day.
+- Plzeň, hl. n. – Úněšov: 323 :05 even, 361 :10 odd; at Úněšov towards Plzeň 323 :17 odd, 361 :13 even.
+- Třemošná, Záluží – Košutka: 322 hourly and the short 322 (Horní Bělá :58 even, Dolní Bělá :01 odd) keep clear of 362 :39.
+- Plzeň, CAN – Kralovice: 321 :35 and :05 odd; back Kralovice :20 and :50 odd.
+- Plzeň – Chrást – Bušovice: 221 :10 even, 231 :10 odd.
+- Plzeň – Zruč-Senec: 331 :45, 332 :15. Back 332 Chotiná passes Zruč-Senec 3 min after 331 every two hours; the only place for it with one bus (its round is 84 of 120 min).
+- Rokycany – Osek: 232 :38 and 223 :40 leave together, as the real two do (rule of 23 Dec 2026: real bunching stays). Radnice – Hlohovice: 223 :16 even, 233 :15 odd; together only at 12:15 / 12:16.
+- Rokycany – Mirošov: 244 between the 12:45 and the 14:50 of 437 (25 to 30 min each).
+- Tymákov: every 45 min from the two lines, both ways.
+- Zbiroh – Kařez: 241 :42 at Kařez against :22 of 240; back :10 at Zbiroh against :55 and :25.
+- Mean wait, real → typed: Vejprnice to Plzeň 14 → 10 min, Úněšov to Plzeň 38 → 29, Rokycany to Osek 29 → 28, Tymákov to Plzeň 29 → 24, Hromnice to Plzeň 59 → 40, Plzeň to Chrást 24 → 22. Kozolupy and Vochov to Plzeň: the last bus of 371 Novem Car leaves Město Touškov at 19:04 as in reality.
+
+## Checks (22–23 Dec, this page and the four neighbour pages)
+- simplify_check: no line over the limit; two run-on lines have five and six rows (371 + 369, 533 + 537).
+- check_design RUN: 531 Kostelec is flagged only because the morning 6:20 takes 49 instead of 45 min; the typed row has the time of the real 14:20.
+- check_design TWICE: the real 14:01 of 253 passes Nová Huť at 14:11, the minute of the hourly line; 253 Chrást takes the straight road, so nobody is served twice there.
+- settle_check --min 2 (corrected copy): 28 rows. 24 are Nečtiny and Manětín, Újezd to and from Plzeň: the tool reads the two halves of 322 + 367 as two buses; eight buses each way run through. Cekov – Zbiroh (2): the same with 240 + 241, five each way. Břasy – Radnice 14 → 12: the 15:10 of 221 (going home) and the 14:10 of 223, on card 223. Čeminy – Kozolupy 4 → 2: the 17:59 and the 18:55 of 371 really go by Vochov, on card 371.
+- far_check: 42 real trips. Going home, named: 221 15:10, 323 15:05, 332 18:15, 333 15:35. Before noon, named: 240 11:50, 342 11:55, 362 11:40, 363 11:40. On order only: 352 15:28 and 18:24. Other road, village served: 223 12:10, 15:35, 233 15:13, 234 13:10, 15:45, 16:02, 240 15:22, 253 13:25 and 14:01, 336 15:15, 361 19:10, 362 12:44 and 19:22, 368 16:00. More than 45 min by the pattern, on the cards: 223 14:40 and 18:45 beyond Radnice, 332 18:06, 345 12:04, 352 rings, 361 16:10. Artefact of joined rows: the five Cekov trips of 241.
+- places_check: Kařízek (547) and Žďár, Drahouš, Tlestky and Jesenice (573) are typed on Berounsko · Rakovnicko, whose lines the tool cannot see. Mirošov, Myť has its stop at the turn-off (700 m) on typed lines; in the village one bus a day stops in the morning (9:30). Cheznovice, rybník and rekreační středisko have two buses of 247 before 7:00; Cheznovice itself has 222.
+- fast_check: four single trips (223 16:17, 240 19:20, 332 14:45, 363 17:45) that leave out a few villages. None in a group.
+- spacing_check: 232 + 223 at Rokycany (the real two leave together too) and 223 + MHD Rokycany 211 at nemocnice, rozcestí (the wait is shorter than really). double_check: 055 + 531 at 12:50 (real shift bus), 237 + 240 at Zbiroh 14:38 (both real minutes).
+- oneway_check: what is left are turn-offs, stop variants (Radnice, Břasy) and the last stretch of 322.
+- Own count per stop and per 23 hubs, joined rows read as one bus: every village short by more than one bus is named above.
+
+## Data
+- Timetable versions as in registers/PLK/2026-12-22/works_2027.md; the changes of 4 January 2027 (its part 1c) are put into trips.json by scripts/02b_january.py.
+- Villages with a namesake carry the okres in brackets (authoring/set_config.py).

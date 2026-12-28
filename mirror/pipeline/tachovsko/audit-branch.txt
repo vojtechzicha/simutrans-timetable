@@ -1,0 +1,67 @@
+======== tachovsko 30 legs read at a midpoint
+[BRANCH] 722: autobusové nádraží -> Terminál Hlavní nádraží (core_to Bor, autobusová stanice)
+      afternoon trips {'term': 4, 'branch': 2}; window slots [('16:10', 'empty', ''), ('17:10', 'empty', '')]
+      ends off the path: {'branch: Stříbro, železniční stanice': 2}
+[ok] 722: Terminál Hlavní nádraží -> autobusové nádraží (core_to Stříbro, autobusová stanice)
+      afternoon trips {'term': 4, 'path': 2}; window slots [('16:24', 'term', 'Tachov, autobusové nádraží'), ('17:24', 'empty', '')]
+[ok] 722 Nová Hospoda: autobusové nádraží -> autobusová stanice (core_to Bor, Nová Hospoda, B4)
+      afternoon trips {}; window slots [('13:20', 'empty', '')]
+[ok] 723: u Rybeny -> autobusová stanice (core_to Planá, autobusová stanice)
+      afternoon trips {'term': 5}; window slots [('16:05', 'term', 'Mariánské Lázně, autobusová stanice'), ('17:05', 'term', 'Mariánské Lázně, autobusová stanice')]
+[ok] 723: autobusová stanice -> u Rybeny (core_to Planá, autobusová stanice)
+      afternoon trips {'term': 5}; window slots [('16:10', 'term', 'Tachov, u Rybeny'), ('17:10', 'term', 'Tachov, u Rybeny')]
+[ok] 731: autobusová stanice -> Na točně (core_to Horní Kozolupy, Strahov)
+      afternoon trips {'term': 2}; window slots [('16:15', 'term', 'Úterý, Na točně')]
+[beyond] 731: Na točně -> autobusová stanice (core_to Bezdružice, autobusová stanice)
+      afternoon trips {'beyond': 1, 'term': 1}; window slots [('17:15', 'empty', '')]
+      ends off the path: {'beyond: Stříbro, železniční stanice': 1}
+[ok] 731 Cebiv: autobusová stanice -> Na točně (core_to Cebiv)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('17:15', 'term', 'Úterý, Na točně')]
+[ok] 731 Cebiv: Na točně -> autobusová stanice (core_to Bezdružice, autobusová stanice)
+      afternoon trips {'term': 1}; window slots [('16:15', 'empty', '')]
+[beyond] 733 Kšice: autobusová stanice -> Pernarec (core_to Kšice)
+      afternoon trips {'path': 2, 'beyond': 1}; window slots [('13:15', 'path', 'Trpísty, Sviňomazy, náves'), ('14:16', 'path', 'Trpísty, Sviňomazy, náves'), ('18:20', 'term', 'Pernarec')]
+      ends off the path: {'beyond: Ostrov u Bezdružic': 1}
+[SLOT-BRANCH] 735: autobusová stanice -> železniční stanice (core_to Černošín)
+      afternoon trips {'term': 3, 'branch': 1, 'path': 1}; window slots [('14:15', 'branch', 'Chodová Planá, U kostela'), ('15:15', 'term', 'Planá, železniční stanice')]
+      ends off the path: {'branch: Chodová Planá, U kostela': 1}
+[ok] 735: železniční stanice -> autobusová stanice (core_to Černošín)
+      afternoon trips {'term': 1}; window slots [('14:29', 'empty', ''), ('15:29', 'empty', '')]
+[ok] 760: autobusová stanice -> u nemocnice (core_to Stod, železniční stanice)
+      afternoon trips {'path': 1}; window slots [('15:10', 'path', 'Stod, železniční stanice'), ('19:00', 'empty', '')]
+[BRANCH] 741: Zhořec -> Lomy (core_to Bezdružice, autobusová stanice)
+      afternoon trips {'path': 1, 'branch': 1}; window slots [('14:21', 'empty', '')]
+      ends off the path: {'branch: Konstantinovy Lázně, Okrouhlé Hradiště': 1}
+[ok] 741: Okrouhlé Hradiště -> Zhořec (core_to Bezdružice, autobusová stanice)
+      afternoon trips {'path': 1}; window slots [('13:26', 'empty', '')]
+[ok] 761: autobusová stanice -> Olbramov (core_to Černošín)
+      afternoon trips {'path': 2}; window slots [('14:28', 'path', 'Černošín'), ('16:24', 'empty', '')]
+[ok] 746: železniční stanice -> autobusová stanice (core_to Konstantinovy Lázně, autobusová stani)
+      afternoon trips {'term': 1}; window slots [('15:30', 'empty', ''), ('17:00', 'empty', '')]
+[ok] 746: autobusová stanice -> železniční stanice (core_to Planá, autobusová stanice)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('16:15', 'empty', '')]
+[ok] 744: autobusová stanice -> autobusová stanice (core_to Stráž (okres Tachov))
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:45', 'term', 'Bor, autobusová stanice'), ('16:20', 'term', 'Bor, autobusová stanice'), ('17:50', 'path', 'Stráž (okres Tachov)')]
+[ok] 749: Dlouhý Újezd -> autobusové nádraží (core_to Tachov, u Rybeny)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:21', 'empty', '')]
+[ok] 750: autobusové nádraží -> Lesná (core_to Studánka, náves)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:10', 'term', 'Lesná'), ('17:10', 'term', 'Lesná')]
+[ok] 754: Urbanity Campus -> Branka (core_to Halže)
+      afternoon trips {'term': 1}; window slots [('16:06', 'empty', '')]
+[ok] 754: Branka -> u Rybeny (core_to Tachov, autobusové nádraží)
+      afternoon trips {'path': 1}; window slots [('16:42', 'empty', '')]
+[ok] 754: Halže -> Urbanity Campus (core_to Tachov, autobusové nádraží)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('15:30', 'empty', '')]
+[ok] 756: železniční stanice -> Broumov (core_to Zadní Chodov)
+      afternoon trips {'term': 2}; window slots [('13:10', 'term', 'Broumov')]
+[ok] 756: Broumov -> železniční stanice (core_to Planá, autobusová stanice)
+      afternoon trips {'path': 2}; window slots [('14:38', 'path', 'Planá, autobusová stanice')]
+[ok] MHD Tachov: sídliště západ -> Oldřichov, točna (core_to Tachov, poliklinika)
+      afternoon trips {'path': 3, 'term': 3}; window slots [('15:00', 'empty', ''), ('16:00', 'term', 'Tachov, Oldřichov, točna')]
+[BRANCH] MHD Tachov: Oldřichov, točna -> sídliště západ (core_to Tachov, poliklinika)
+      afternoon trips {'branch': 1, 'term': 3}; window slots [('14:32', 'empty', ''), ('15:32', 'empty', '')]
+      ends off the path: {'branch: Tachov, Novasport': 1}
+[ok] MHD Tachov Rotarex: Oldřichov, točna -> sídliště západ (core_to Tachov, autobusové nádraží)
+      afternoon trips {'path': 1, 'term': 3}; window slots [('14:07', 'path', 'Tachov, Novasport'), ('15:39', 'term', 'Tachov, sídliště západ')]
+[ok] MHD Stříbro: železniční stanice -> železniční stanice (core_to Stříbro, Průmyslová)
+      afternoon trips {'term': 5}; window slots [('15:40', 'term', 'Stříbro, železniční stanice'), ('16:40', 'term', 'Stříbro, železniční stanice')]

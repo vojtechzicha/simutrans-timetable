@@ -1,0 +1,32 @@
+# Simplify check, plzensko-sever
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 8 Simutrans lines change number; each must be a through join
+   533 533 + 537: 533 / 537
+   369 371 + 369: 369 / 371
+   322 322 + 367: 322 / 367
+   365 365 + 367: 365 / 367
+   232 232 + 231: 223 / 231 / 232
+   233 233 + 223: 223 / 233
+   240 240 + 241: 240 / 241
+   240 240 + 241 Chříč: 240 / 241
+
+3-4. TRIPS and RATE of the public lines that changed (4): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   254      real   4 |   3 →   0 |   0 |   3 →   0 |  16 →   0   THIN
+   344      real   7 |   1 →   1 |   2 |   1 →   1 |  12 →  11
+   371      real  18 |  16 →  18 |  18 |  16 →  18 |  20 →  22
+   475211   real  12 |   2 →   1 |   5 |   6 →   5 |  16 →  16
+
+LOST trips (had a slot, now none within 10 min or cut short): 5
+   254/7 Plzeň, Doubravka 15:40 → Dýšina, Nová Huť 15:55: no slot
+   254/9 Plzeň, Doubravka 16:40 → Dýšina, Nová Huť 16:55: no slot
+   254/11 Plzeň, Doubravka 17:40 → Dýšina, Nová Huť 17:55: no slot
+   475211/22 Rokycany, nemocnice 14:15 → Rokycany, autobusové nádraží 14:20: nearest slot 15 min off
+   475211/26 Rokycany, nemocnice 15:15 → Rokycany, autobusové nádraží 15:20: nearest slot 15 min off
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 111 → 111; Simutrans lines 94 → 94, unchanged 92
+   gone: 
+   new: 
+   changed: 371 Novem Car (1 → 1), MHD Rokycany 211 (1 → 1)

@@ -75,15 +75,19 @@ Published 18 Dec 2026 as per-kraj pages (Mladá Boleslav new, its buses from the
 | Táborsko | 39 | 1 | 3 | 0 | – | new |
 
 ### Plzeňský: 6 sheets
+Published 28 Dec 2026: a designer, an independent review and a confirmation by a fresh reader per page and for the trains, the kraj-wide checks, two last readers of the finished pages, every typed value read back from the HTML. Service day Tue 12 Jan 2027 from the export of 22 Dec with the changes of 4 January; the city from PMDP's own feed. Files: `registers/PLK/` in the working folder.
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| Plzeň (city) | 39 | – | 0 | 37 | 0 | designed |
-| Plzeň-sever · Rokycansko | 67 | 1 | 7 | 0 | – | new |
-| Plzeň-jih | 47 | 0 | 4 | 0 | – | new |
-| Domažlicko | 38 | 0 | 4 | 1 | 1 | new |
-| Klatovsko | 59 | 2 | 3 | 1 | 1 | new |
-| Tachovsko | 36 | 0 | 2 | 0 | – | new |
+| Sheet | Cards | Simutrans lines | Vehicles | Built | State |
+|---|---:|---:|---|---|---|
+| Plzeň (city) | 45 | 53 | 42 trams, 66 trolleybuses, 75 buses, 176 of the 183 recorded on their line; 9 coaches | – | published |
+| Plzeň-sever · Rokycansko | 72 | 94 | 109 buses, 81 seen on their line; 2 coaches; 8 train cards | P21 Mirošov (no train) | published |
+| Plzeň-jih | 51 | 55 | 61 buses, 50 seen on their line; 8 train cards | – | published |
+| Domažlicko | 43 | 47 | 52 buses, 43 seen on their line; 5 train cards | Ex36 | published |
+| Klatovsko | 62 | 73 | 85 buses, 59 seen on their line; 4 coaches; 5 train cards | R16 to Klatovy | published |
+| Tachovsko | 39 | 53 | 59 buses, 45 seen on their line; 3 train cards | – | published |
+
+- **Vehicles are map numbers, not plates**, on the five regional pages: the region's live map gives each bus a number and a type. 53 buses are chosen from the known fleet, 33 are extra, 10 have no known type (Klatovy, Tachov, 055 and 066).
+- Still open: the school-day recording of 4 January 2027; whether the coaches to Ukraine still run (named under Left out); the replacement timetable of the railway Plzeň – Nýřany from 18 January.
 
 ### Karlovarský: 4 sheets
 

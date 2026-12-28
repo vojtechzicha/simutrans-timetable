@@ -1,0 +1,99 @@
+======== plzen-jih 46 legs read at a midpoint
+[ok] 432: Terminál Hlavní nádraží -> náměstí (core_to Chocenice)
+      afternoon trips {'term': 3}; window slots [('13:40', 'empty', ''), ('15:40', 'empty', ''), ('17:40', 'term', 'Plánice, náměstí'), ('19:40', 'empty', '')]
+[ok] 432: náměstí -> Terminál Hlavní nádraží (core_to Chocenice)
+      afternoon trips {'term': 3}; window slots [('13:08', 'term', 'Plzeň, Terminál Hlavní nádraží'), ('15:08', 'term', 'Plzeň, Terminál Hlavní nádraží'), ('17:08', 'term', 'Plzeň, Terminál Hlavní nádraží'), ('19:08', 'empty', '')]
+[ok] 462: nábřeží -> Terminál Hlavní nádraží (knot Plánice, náměstí)
+      afternoon trips {}; window slots [('19:20', 'path', 'Plánice, náměstí')]
+[ok] 439: Terminál Hlavní nádraží -> Nebílovy (knot Plzeň, Slovany)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:15', 'term', 'Plzeň, Terminál Hlavní nádraží'), ('14:52', 'path', 'Plzeň, Slovany')]
+[ok] 439: Nebílovy -> Terminál Hlavní nádraží (core_to Plzeň, Slovany)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:15', 'path', 'Plzeň, Slovany'), ('15:52', 'term', 'Plzeň, Terminál Hlavní nádraží')]
+[ok] 421: Terminál Hlavní nádraží -> železniční stanice (core_to Přeštice, náměstí)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('12:30', 'path', 'Přeštice, náměstí'), ('13:30', 'empty', ''), ('14:30', 'empty', ''), ('15:30', 'term', 'Přeštice, železniční stanice'), ('16:30', 'path', 'Přeštice, náměstí'), ('17:30', 'empty', ''), ('18:30', 'empty', ''), ('19:30', 'empty', '')]
+[ok] 421 Netunice: Terminál Hlavní nádraží -> Předenice (core_to Štěnovický Borek, Nebílovský Borek)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:00', 'empty', ''), ('14:00', 'term', 'Předenice'), ('16:00', 'path', 'Štěnovický Borek, Nebílovský Borek'), ('18:00', 'path', 'Štěnovický Borek, Nebílovský Borek')]
+[beyond] 421 + 433: Terminál Hlavní nádraží -> Netunice (core_to Štěnovický Borek, Nebílovský Borek)
+      afternoon trips {'term': 2, 'beyond': 1}; window slots [('13:00', 'term', 'Netunice'), ('15:00', 'empty', ''), ('17:00', 'beyond', 'Předenice'), ('19:00', 'empty', '')]
+      ends off the path: {'beyond: Předenice': 1}
+[ok] 433: železniční stanice -> Plevňov (core_to Řenče, u školy)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('12:10', 'empty', ''), ('13:40', 'term', 'Řenče, Plevňov'), ('15:10', 'path', 'Řenče, u školy'), ('16:40', 'empty', ''), ('18:10', 'empty', ''), ('19:40', 'empty', '')]
+[ok] 434: železniční stanice -> železniční stanice (core_to Skašov)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:10', 'path', 'Skašov'), ('14:10', 'term', 'Nepomuk, železniční stanice'), ('16:10', 'empty', ''), ('18:10', 'path', 'Žinkovy, Březí')]
+[beyond] 434 Březí: železniční stanice -> Březí (core_to Skašov)
+      afternoon trips {'beyond': 1, 'path': 1}; window slots [('13:10', 'empty', ''), ('15:10', 'beyond', 'Nepomuk, železniční stanice'), ('17:10', 'path', 'Skašov'), ('19:10', 'term', 'Žinkovy, Březí')]
+      ends off the path: {'beyond: Nepomuk, železniční stanice': 1}
+[beyond] 434 Vitouň: železniční stanice -> železniční stanice (core_to Horšice)
+      afternoon trips {'path': 1, 'beyond': 4}; window slots [('13:34', 'path', 'Horšice')]
+      ends off the path: {'beyond: Nepomuk, železniční stanice': 2, 'beyond: Žinkovy, Březí': 1, 'beyond: Skašov': 1}
+[ok] 435: Petrovice -> železniční stanice (core_to Přeštice, náměstí)
+      afternoon trips {'term': 3}; window slots [('12:44', 'empty', ''), ('13:44', 'empty', ''), ('14:44', 'empty', ''), ('15:44', 'term', 'Přeštice, železniční stanice'), ('16:44', 'term', 'Přeštice, železniční stanice'), ('17:44', 'empty', ''), ('18:44', 'empty', ''), ('19:44', 'empty', '')]
+[ok] 441: železniční stanice -> Mladý Smolivec (core_to Nové Mitrovice)
+      afternoon trips {'term': 2}; window slots [('13:16', 'empty', ''), ('15:16', 'term', 'Mladý Smolivec'), ('17:16', 'empty', ''), ('19:16', 'empty', '')]
+[ok] 443: železniční stanice -> Nové Mitrovice (core_to Spálené Poříčí)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('13:33', 'empty', ''), ('15:33', 'term', 'Nové Mitrovice'), ('17:33', 'term', 'Nové Mitrovice'), ('19:33', 'term', 'Nové Mitrovice')]
+[ok] 443: Nové Mitrovice -> železniční stanice (core_to Spálené Poříčí)
+      afternoon trips {'term': 1}; window slots [('12:07', 'term', 'Nezvěstice, železniční stanice'), ('14:07', 'empty', ''), ('16:07', 'term', 'Nezvěstice, železniční stanice'), ('18:07', 'term', 'Nezvěstice, železniční stanice')]
+[ok] 442: požární zbrojnice -> požární zbrojnice (core_to Nezvěstice, železniční stanice)
+      afternoon trips {'path': 1}; window slots [('13:55', 'path', 'Nezvěstice, železniční stanice')]
+[ok] 446 Blatná: město -> železniční stanice (knot Nepomuk, železniční stanice)
+      afternoon trips {'path': 1}; window slots [('16:27', 'path', 'Nepomuk, železniční stanice'), ('18:44', 'empty', '')]
+[ok] 446 Blatná: železniční stanice -> město (core_to Nepomuk, železniční stanice)
+      afternoon trips {'term': 1}; window slots [('12:45', 'path', 'Nepomuk, železniční stanice'), ('17:45', 'term', 'Nepomuk, město')]
+[ok] 448: železniční stanice -> náměstí (core_to Neurazy)
+      afternoon trips {'path': 3}; window slots [('12:55', 'term', 'Plánice, náměstí'), ('14:25', 'empty', ''), ('15:55', 'path', 'Neurazy'), ('17:25', 'empty', ''), ('18:55', 'empty', '')]
+[ok] 448: náměstí -> železniční stanice (core_to Nepomuk, město)
+      afternoon trips {'term': 1}; window slots [('12:10', 'empty', ''), ('13:40', 'empty', ''), ('15:10', 'term', 'Nepomuk, železniční stanice'), ('16:40', 'empty', ''), ('18:10', 'empty', ''), ('19:40', 'empty', '')]
+[ok] 449: náměstí -> náměstí (core_to Kasejovice, Řesanice)
+      afternoon trips {'path': 3}; window slots [('13:30', 'empty', ''), ('15:30', 'empty', ''), ('16:53', 'empty', '')]
+[beyond] 454: železniční stanice -> železniční stanice (core_to Mohelnice)
+      afternoon trips {'beyond': 2, 'path': 1}; window slots [('15:50', 'path', 'Mohelnice')]
+      ends off the path: {'beyond: Kasejovice, Kladrubce': 2}
+[ok] 458: město -> točna u kapličky (knot Nepomuk, železniční stanice)
+      afternoon trips {'path': 1}; window slots [('12:55', 'term', 'Nepomuk, město'), ('15:09', 'path', 'Nepomuk, železniční stanice')]
+[ok] 458: točna u kapličky -> město (core_to Nepomuk, železniční stanice)
+      afternoon trips {'path': 2}; window slots [('13:16', 'path', 'Nepomuk, železniční stanice'), ('15:30', 'path', 'Nepomuk, železniční stanice')]
+[beyond] 460: město -> náměstí (core_to Mladý Smolivec)
+      afternoon trips {'beyond': 1, 'path': 1}; window slots [('13:50', 'beyond', 'Kasejovice, železniční stanice'), ('15:50', 'empty', ''), ('17:50', 'path', 'Mladý Smolivec'), ('19:50', 'empty', '')]
+      ends off the path: {'beyond: Kasejovice, železniční stanice': 1}
+[ok] 460: náměstí -> město (core_to Nepomuk, železniční stanice)
+      afternoon trips {'path': 2}; window slots [('12:50', 'empty', ''), ('14:50', 'empty', ''), ('16:50', 'empty', ''), ('18:50', 'empty', '')]
+[ok] 550: železniční stanice -> železniční stanice (knot Holýšov, u Obuvi)
+      afternoon trips {'path': 2}; window slots [('16:49', 'path', 'Holýšov, u Obuvi'), ('17:44', 'path', 'Holýšov, u Obuvi')]
+[ok] 551: železniční stanice -> Buková (core_to Merklín)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('12:55', 'term', 'Buková'), ('13:55', 'empty', ''), ('14:55', 'term', 'Buková'), ('15:55', 'term', 'Buková'), ('16:55', 'empty', ''), ('17:55', 'path', 'Merklín'), ('18:55', 'empty', ''), ('19:55', 'term', 'Buková')]
+[ok] 551: Buková -> železniční stanice (core_to Stod)
+      afternoon trips {'term': 4}; window slots [('12:35', 'empty', ''), ('13:35', 'term', 'Stod, železniční stanice'), ('14:35', 'empty', ''), ('15:35', 'term', 'Stod, železniční stanice'), ('16:35', 'term', 'Stod, železniční stanice'), ('17:35', 'term', 'Stod, železniční stanice'), ('18:35', 'empty', ''), ('19:35', 'empty', '')]
+[ok] 552: železniční stanice -> Hradišťany (core_to Honezovice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:55', 'term', 'Honezovice, Hradišťany'), ('15:55', 'term', 'Honezovice, Hradišťany'), ('17:55', 'path', 'Honezovice'), ('19:55', 'empty', '')]
+[ok] 552: Hradišťany -> železniční stanice (core_to Stod, Nádražní)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:42', 'empty', ''), ('14:16', 'path', 'Stod, Nádražní'), ('16:42', 'term', 'Stod, železniční stanice'), ('18:16', 'empty', '')]
+[beyond] 553: Heřmanova Huť -> Heřmanova Huť (core_to Lochousice)
+      afternoon trips {'beyond': 1, 'path': 1}; window slots [('16:00', 'path', 'Lochousice')]
+      ends off the path: {'beyond: Stod, železniční stanice': 1}
+[ok] 841: železniční stanice -> Černovice (core_to Všekary)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:02', 'term', 'Černovice'), ('14:02', 'term', 'Černovice'), ('16:02', 'path', 'Bukovec'), ('18:02', 'empty', '')]
+[ok] 841: Černovice -> železniční stanice (core_to Všekary)
+      afternoon trips {'term': 1}; window slots [('12:38', 'term', 'Holýšov, železniční stanice'), ('14:38', 'term', 'Holýšov, železniční stanice'), ('16:38', 'empty', ''), ('18:38', 'empty', '')]
+[ok] 841: železniční stanice -> Černovice (core_to Všekary)
+      afternoon trips {'term': 3}; window slots [('13:05', 'term', 'Černovice'), ('15:05', 'term', 'Černovice'), ('17:05', 'term', 'Černovice'), ('19:05', 'empty', '')]
+[ok] 841: Černovice -> železniční stanice (core_to Všekary)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:31', 'empty', ''), ('15:31', 'term', 'Holýšov, železniční stanice'), ('17:31', 'path', 'Holýšov, u Obuvi'), ('19:31', 'empty', '')]
+[ok] 843: železniční stanice -> železniční stanice (core_to Holýšov, Kasárenská)
+      afternoon trips {'term': 1}; window slots [('13:22', 'empty', ''), ('15:25', 'term', 'Holýšov, železniční stanice')]
+[ok] 561: Bory -> Merklín (core_to Dnešice)
+      afternoon trips {'term': 2}; window slots [('12:15', 'term', 'Merklín'), ('14:15', 'empty', ''), ('16:15', 'term', 'Merklín'), ('18:15', 'empty', '')]
+[ok] 561: Merklín -> Bory (core_to Dnešice)
+      afternoon trips {'term': 2}; window slots [('13:05', 'empty', ''), ('15:05', 'term', 'Plzeň, Bory'), ('17:05', 'term', 'Plzeň, Bory'), ('19:05', 'empty', '')]
+[ok] 561 léčebna: Bory -> Merklín (core_to Dnešice)
+      afternoon trips {'term': 3}; window slots [('13:15', 'term', 'Merklín'), ('15:15', 'term', 'Merklín'), ('17:15', 'term', 'Merklín'), ('19:15', 'empty', '')]
+[ok] 561 léčebna: Merklín -> Bory (core_to Dnešice)
+      afternoon trips {'term': 2}; window slots [('12:07', 'empty', ''), ('14:07', 'empty', ''), ('16:07', 'term', 'Plzeň, Bory'), ('18:07', 'beyond', 'Plzeň, Terminál Hlavní nádraží')]
+[ok] 562: Oplot -> Bory (core_to Dobřany, Šlovice)
+      afternoon trips {'term': 2}; window slots [('12:12', 'empty', ''), ('14:12', 'empty', ''), ('16:12', 'term', 'Plzeň, Bory'), ('18:12', 'term', 'Plzeň, Bory')]
+[ok] 564: železniční stanice -> Dobřanská (core_to Dobřany, u čerpací stanice)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('12:10', 'empty', ''), ('13:10', 'empty', ''), ('14:10', 'term', 'Chlumčany, Dobřanská'), ('15:10', 'term', 'Chlumčany, Dobřanská'), ('16:10', 'path', 'Dobřany, u čerpací stanice'), ('17:10', 'path', 'Dobřany, u čerpací stanice'), ('18:10', 'empty', ''), ('19:10', 'empty', '')]
+[ok] 573: železniční stanice -> vodní nádrž (core_to Bolkov)
+      afternoon trips {'path': 2}; window slots [('12:08', 'empty', ''), ('13:38', 'path', 'Bolkov'), ('15:08', 'empty', ''), ('16:38', 'path', 'Bolkov'), ('18:08', 'empty', ''), ('19:38', 'empty', '')]
+[ok] 573: vodní nádrž -> železniční stanice (core_to Přeštice, náměstí)
+      afternoon trips {'term': 2}; window slots [('12:35', 'empty', ''), ('14:05', 'empty', ''), ('15:35', 'empty', ''), ('17:05', 'empty', ''), ('18:35', 'empty', '')]

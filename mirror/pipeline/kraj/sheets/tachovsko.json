@@ -1,0 +1,284 @@
+{
+ "slug": "tachovsko",
+ "page_title": "Tachovsko",
+ "output": "Tachovsko.html",
+ "title": "Tachovsko",
+ "eyebrow": "Plzeňský kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles recorded up to 23 Dec 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses and trains of Tachovsko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus seen on the line on 22 or 23 December 2026. \"map 128\" is its number on the live map of the region; its plate is not known. A dashed one is chosen: \"any of 145\" means that ARRIVA has 145 buses of that type, \"extra\" is one more bus of its commonest type, which it does not have."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@tachovsko",
+     "l-495712",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-496711",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@tachovsko",
+     "l-722",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-723",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-731",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-732",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-733",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-734",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-735",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-736",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-737",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-738",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-739",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-740",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-741",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-742",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-743",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-744",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-745",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-746",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-747",
+     {
+      "label": "747 + 763"
+     }
+    ],
+    [
+     "@tachovsko",
+     "l-748",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-749",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-750",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-751",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-752",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-753",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-754",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-755",
+     {
+      "label": "749 + 755"
+     }
+    ],
+    [
+     "@tachovsko",
+     "l-756",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-757",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-758",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-759",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-760",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-761",
+     {}
+    ],
+    [
+     "@tachovsko",
+     "l-764",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@tachovsko_rail",
+     "p13",
+     {}
+    ],
+    [
+     "@tachovsko_rail",
+     "p14",
+     {}
+    ],
+    [
+     "@tachovsko_rail",
+     "p1z",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\"><b>Buses:</b> none of the bus lines of this page is in your save of 27 Dec.</p><p class=\"sub\"><b>Train lines without trains in your save:</b></p><ul class=\"sub\" style=\"padding-left:20px\"><li>Os177/1 Plzeň hl. n. – Bezdružice is empty: use it for P13 + P22.</li><li>Sp178 Plzeň hl. n. – Karlovy Vary is empty: use it for P1Z.</li></ul>"
+  },
+  {
+   "id": "trains-check",
+   "nav": "Trains to check",
+   "html": "<h2 id=\"trains-check\">Trains to check</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>P13 + P22:</b> 2 trains with turns of 2 min at both ends. The other way: a third train; then each of them stands 2 h at Bezdružice and the station needs a second track.</li></ul>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Railway works in 2027</h2><p class=\"sub\">P13: Pňovany – Bezdružice is closed 1 April – 7 May, Pňovany – Trpísty again 11 – 18 October. P22: Chrást u Plzně – Radnice is closed 24 May – 22 June. P14: Planá – Tachov is closed 31 May – 4 June. P1Z: Planá – Chodová Planá is closed 26 – 30 April. Buses run instead; the cards show the regular timetable.</p>"
+  },
+  {
+   "id": "stations",
+   "nav": "Stations and stops",
+   "html": "<h2 id=\"stations\">Stations and stops</h2><p class=\"sub\"><b>Railway stations.</b> Drawn after the real stations; every name starts with VZ-StationsPLK-. A platform has a covered object and an open one (name + -Open): the roof over a part, the open one for the rest. Building pieces are one tile each, given from left to right as seen from the street, and turn towards the platform beside them.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Bezdružice:</b> Building-Bezdruzice with Building-Bezdruzice-Wing beside it; platform VZ-Stations-Platform-Ribbed-Open</li><li><b>Stříbro:</b> Building-Stribro; platforms VZ-Stations-Platform-Console-RoofGrey and VZ-Stations-Platform-Console-Open</li><li><b>Tachov:</b> Building-Tachov; platform VZ-Stations-Platform-Low-Open</li></ul><p class=\"sub\"><b>Ordinary railway stations.</b> Every name starts with VZ-Stations-. A house is one tile and turns towards the platform beside it. Where only a platform is named, the station has no house. The pictures are of 2017 to 2026.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Bezděkov u Radnic:</b> Platform-Low-Masonry</li><li><b>Blahousty:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Brod nad Tichou:</b> House-Halt-Cream; Platform-Console-GlassBlue</li><li><b>Břasy:</b> Platform-Low-Sheet</li><li><b>Břetislav:</b> Platform-Low-SteelBlue</li><li><b>Cebiv:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Chodová Planá:</b> House-MiddleGable-Yellow; Platform-Console-Open</li><li><b>Chrást u Plzně obec:</b> Platform-Console-BlueEdge</li><li><b>Chrást u Plzně zastávka:</b> Platform-Low-Masonry</li><li><b>Dýšina-Horomyslice:</b> Platform-Console-BlueEdge</li><li><b>Kokašice:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Konstantinovy Lázně:</b> House-Block-Ochre; Platform-Ribbed-Open</li><li><b>Kozolupy:</b> House-MiddleGable-Yellow; Platform-Console-RoofTeal and Platform-Console-Open</li><li><b>Lom u Tachova:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Lomnička:</b> Platform-Low-PanelWhite</li><li><b>Milíkov:</b> Platform-Console-GlassBlue</li><li><b>Ošelín:</b> House-Halt-Grey; Platform-Console-Open</li><li><b>Pavlovice:</b> Platform-Console-GlassBlue</li><li><b>Planá u Mariánských Lázní:</b> House-MiddleGable-Grey; Platform-Console-RoofBlue and Platform-Console-Open</li><li><b>Plešnice:</b> Platform-Console-GlassBlue</li><li><b>Pňovany:</b> House-Block-Brick; Platform-Console-RoofBlue and Platform-Console-Open</li><li><b>Pňovany zastávka:</b> Platform-Console-GlassBlue</li><li><b>Radnice:</b> House-MiddleGable-Yellow; Platform-Low-Open</li><li><b>Strahov:</b> House-OneStorey-Yellow; Platform-Console-Open</li><li><b>Svojšín:</b> House-Block-Ochre; Platform-Console-RoofGrey and Platform-Console-Open</li><li><b>Trpísty:</b> House-OneStorey-Yellow; Platform-Low-Open</li><li><b>Vochov:</b> Platform-Console-GlassBlue</li><li><b>Vranov u Stříbra:</b> Platform-Console-GlassBlue</li></ul><p class=\"sub\"><b>Bus stations.</b> Every name starts with VZ-StationsPLK- and ends with -L for the far side of the road (north or west) or -P for the near side.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Planá, autobusová stanice:</b> Bus-Plana; an island in the middle of a street is -P of the road above it and -L of the one below</li></ul><p class=\"sub\"><b>Ordinary stops.</b> Every name starts with VZ-StationsPLK- and ends with -L for the far side of the road (north or west), -P for the near side, or -BS: the shelter on the far side and a sign on the other. The places are those seen on pictures of 2021–26. Elsewhere take the sign alone (at least a third of the stops) or Glass, Timber and Plastered, the commonest shelters.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Sign only:</b> Stop-IDPK-Tube-Verge (post in the grass), Stop-IDPK-Tube-Paving (on a pavement); the older post on two legs is Stop-IDPK-Legs-Verge or Stop-IDPK-Legs-Paving</li><li><b>Open plastered hut:</b> Stop-IDPK-Plastered: Studánka</li><li><b>Timber cabin:</b> Stop-IDPK-Timber: Přimda, Velké Dvorce; Stráž, Bonětičky</li><li><b>Shelter with one curved roof:</b> Stop-IDPK-Curved: Dlouhý Újezd</li><li><b>Old steel hut with a doorway wider at the bottom:</b> Stop-IDPK-Folded: Pňovany, rozcestí; Staré Sedliště, Mchov, rozcestí</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">11 entries. Most are lines simplified to a plain interval: few rows, as many buses 12:00–20:00 as the real line has (the exceptions are named), minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 11 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>722:</b> Typed every 60. The real 14:50 from Plzeň to Bor is 26 minutes from a departure, the 15:50 from Tachov to Plzeň 20. The other way: a line of its own for each of the two, every 480, 2 buses more.</p><p class=\"sub\"><b>731:</b> Typed every 120 on each road. The real 12:40 from Stříbro railway station runs by Cebiv and Strahov; here a bus goes by Strahov at 12:15 and by Cebiv at 13:15. The real 16:20 and 18:20 from Úterý and the 19:20 from Stříbro go by Nová Ves, the 18:20 from Úterý also by Strahov; the typed buses of those hours go by Čeliv, and the nearest ones by Nová Ves are up to 55 minutes away. The 14:05 from Bezdružice is typed at 14:25. The other way: the real minutes, every 480, about 5 buses instead of 3.</p><p class=\"sub\"><b>733:</b> The real 13:35 and 14:35 from Sviňomazy, náves to Stříbro are typed 21 and 35 minutes later, because the bus first goes on to Pernarec. The other way: a line of its own Stříbro – Sviňomazy, every 480, 1 bus more.</p><p class=\"sub\"><b>735:</b> Typed every 60. The real 13:08 from Planá railway station is 21 minutes from a departure, the 18:35 from Stříbro railway station to Černošín 25. The other way: a line of its own for the two, every 480, 1 bus more.</p><p class=\"sub\"><b>736:</b> Left out: the 14:40 from Stříbro to Kladruby. The other way: a line of its own for it, every 480, 1 bus more.</p><p class=\"sub\"><b>742:</b> The real 14:15 from Bor is typed at 14:34 and the 16:35 from Planá at 16:53. The other way: the real minutes, 3 buses instead of 1.</p><p class=\"sub\"><b>745:</b> To Rozvadov typed every 90. The real 14:55 from Bor is 25 minutes from a departure, the 15:40 and the 18:40 are 20, the 15:50 from Rozvadov 27 and the 13:00 17. Every bus out goes the long way by Hošťka. The other way: the real minutes, every 480 with four times each way: 3 buses instead of 1 by Hošťka, 2 on the straight road without it.</p><p class=\"sub\"><b>746:</b> Typed every 90. The real 16:35 and 17:35 from Planá are 30 minutes from a departure, the 15:50 from Bezdružice 25 and the 13:00 15. The other way: the real minutes, every 480 with four times each way: 2 buses instead of 1 from the bus station, 3 from the railway station.</p><p class=\"sub\"><b>750:</b> Typed every 60 to Lesná. The real 12:29 and 15:22 from Studánka, náves to Tachov are 19 and 26 minutes from a departure. The other way: a line of its own for the two short rounds to Studánka, every 480, 1 bus more.</p><p class=\"sub\"><b>756:</b> Typed every 120 on each road. The real 18:10 from Planá goes by Chodský Újezd, here by Kyjov; Chodský Újezd has buses from Planá at 17:29 and 19:29. The real 16:00 from Broumov by Kyjov is 38 minutes from a bus on that road, 15 from the one by Chodský Újezd. The other way: the real minutes, every 480, on three lines with 3 buses instead of 1.</p><p class=\"sub\"><b>MHD Tachov:</b> Typed every 60. The real 17:15 from sídliště západ is 15 minutes from a departure, the 14:10, 15:10 and 18:10 are 10. The real 13:20 from hřbitov calls at Novasport at 13:37, the typed bus at 14:35. The other way: Oldřichov and hřbitov on lines of their own, every 80 and every 90, 1 bus more.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>722 Stříbro</b> from Stříbro, železniční stanice: no real bus within 3 minutes of 13:45, 16:52.</li><li><b>722 Stříbro</b> from Tachov, autobusové nádraží: no real bus within 3 minutes of 12:28, 15:50.</li><li><b>722 Nová Hospoda</b> from Tachov, autobusové nádraží: no real bus within 3 minutes of 13:20.</li><li><b>731 Poloučany</b> from Stříbro, železniční stanice: no real bus within 3 minutes of 18:15.</li><li><b>731 Poloučany</b> from Bezdružice, autobusová stanice: no real bus within 3 minutes of 16:55, 19:55.</li><li><b>732</b> from Stříbro, autobusová stanice: no real bus within 3 minutes of 15:26.</li><li><b>732</b> from Stříbro, Milíkov: no real bus within 3 minutes of 15:36.</li><li><b>733</b> from Pernarec: no real bus within 3 minutes of 14:50, 19:20.</li><li><b>733 Kšice</b> from Pernarec: no real bus within 3 minutes of 13:46, 18:51.</li><li><b>733 Budeč</b> from Ostrov u Bezdružic: no real bus within 3 minutes of 17:11.</li><li><b>736</b> from Stříbro, autobusová stanice: no real bus within 3 minutes of 19:15.</li><li><b>738</b> from Velký Malahov: no real bus within 3 minutes of 18:12.</li><li><b>739</b> from Stříbro, autobusová stanice: no real bus within 3 minutes of 18:42.</li><li><b>739</b> from Skapce: no real bus within 3 minutes of 17:59, 19:45.</li><li><b>740</b> from Kladruby, Zadní: no real bus within 3 minutes of 19:52.</li><li><b>740</b> from Prostiboř: no real bus within 3 minutes of 17:45.</li><li><b>760</b> from Stříbro, autobusová stanice: no real bus within 3 minutes of 19:00.</li><li><b>760</b> from Stod, u nemocnice: no real bus within 3 minutes of 17:53, 19:55.</li><li><b>760 Heřmanova Huť</b> from Heřmanova Huť: no real bus within 3 minutes of 19:02.</li><li><b>741</b> from Bezdružice, Zhořec: no real bus within 3 minutes of 14:21.</li><li><b>741</b> from Konstantinovy Lázně, Okrouhlé Hradiště: no real bus within 3 minutes of 13:26.</li><li><b>761</b> from Bor, autobusová stanice: no real bus within 3 minutes of 16:24.</li><li><b>761</b> from Olbramov: no real bus within 3 minutes of 17:05.</li><li><b>742</b> from Planá, autobusová stanice: no real bus within 3 minutes of 16:53, 19:05.</li><li><b>742</b> from Bor, autobusová stanice: no real bus within 3 minutes of 14:34, 19:45.</li><li><b>743</b> from Staré Sedlo, Darmyšl: no real bus within 3 minutes of 13:11.</li><li><b>743 Lužná</b> from Staré Sedlo, Darmyšl: no real bus within 3 minutes of 17:02.</li><li><b>745 Přimda</b> from Bor, autobusová stanice: no real bus within 3 minutes of 17:35.</li><li><b>753</b> from Třemešné, Pavlíkov: no real bus within 3 minutes of 13:55.</li><li><b>753 Třemešné</b> from Třemešné: no real bus within 3 minutes of 16:46.</li><li><b>753 Tisová</b> from Přimda: no real bus within 3 minutes of 17:28.</li><li><b>764</b> from Tachov, autobusové nádraží: no real bus within 3 minutes of 19:00.</li><li><b>764</b> from Halže, Branka: no real bus within 3 minutes of 20:00.</li><li><b>758</b> from Chodová Planá, Boněnov: no real bus within 3 minutes of 17:04.</li><li><b>MHD Tachov Rotarex</b> from Tachov, sídliště západ: no real bus within 3 minutes of 13:05, 14:47.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Chodský Újezd, Nahý Újezdec, rozcestí</b> (723): The turn-off on the main road. Every bus of 723 goes into the village instead and stops at Nahý Újezdec, obec.</li><li><b>Stops with a bus only in the morning or late in the evening:</b> Mariánské Lázně, tržnice and Cityservis (723, 7:33 to 7:44), Skapce, rozcestí (739, 11:18 and 11:43) and Tachov, Hornická ZŠ (town line, 7:39 and 21:17).</li><li><b>Planá – Tachov – Lesná, Stará Knížecí Huť (490762):</b> It runs at weekends from May to October only.</li><li><b>P13:</b> the early Bezdružice 4:01 – Pňovany, Pňovany 5:00 – Bezdružice, Svojšín 4:26 – Plzeň hl. n. and Chrást u Plzně zastávka 6:11 – Bezdružice, Plzeň-Křimice 7:51 – Plzeň hl. n. (school days) and the late Plzeň hl. n. 22:45 – Svojšín.</li><li><b>P22:</b> the early Radnice 4:19 and 6:24 – Plzeň, Plzeň hl. n. 5:24 – Radnice and the late 22:57 – Radnice.</li><li><b>P1Z:</b> Plzeň hl. n. 6:12 – Stříbro and Stříbro 6:57 – Plzeň (school days), Planá u Mariánských Lázní 5:45 – Karlovy Vary and Cheb 20:09 – Planá.</li><li><b>Svojšín – Bor</b> (Skviřín, Holostřevy): only an Sp Plzeň – Bělá nad Radbuzou on Saturdays from May to October.</li><li><b>On other pages:</b> P22 Stupno on Plzeň-sever · Rokycansko; P33 Domažlice – Tachov, which serves Bor, on Domažlicko; P1J Kozolupy – Blovice on Plzeň-jih.</li><li><b>Ex6 Praha – Plzeň – Stříbro – Planá – Cheb</b> and the local trains Mariánské Lázně – Cheb and Cheb – Karlovy Vary: belong to the Karlovarský kraj, which has no page yet. Ex6 stands on Trains: long distance as far as Rokycany.</li><li><b>Coach 000047:</b> Charkov – Brno – Praha – Plzeň – Frankfurt am Main: it is not known yet whether it still runs.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "tachovsko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "tachovsko"
+  }
+ ],
+ "register": "tachovsko"
+}

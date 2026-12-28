@@ -1,0 +1,53 @@
+======== klatovsko 25 legs read at a midpoint
+[ok] 852 Klatovy: náměstí -> Terminál-nádraží (core_to Švihov, náměstí)
+      afternoon trips {'path': 3}; window slots [('16:18', 'path', 'Švihov, železniční stanice')]
+[ok] 940: Terminál-nádraží -> Malinec (core_to Měčín, náves)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:45', 'path', 'Měčín, náves'), ('15:20', 'path', 'Měčín, náves'), ('17:20', 'term', 'Kbel, Malinec')]
+[ok] 962: Komenského -> Alžbětín, státní hranice (core_to Železná Ruda)
+      afternoon trips {'path': 2}; window slots [('16:31', 'empty', '')]
+[ok] 966: točna -> vlakové nádraží (core_to Nýrsko, Zelená Lhota)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:02', 'path', 'Nýrsko, Zelená Lhota')]
+[ok] 921: Terminál-nádraží -> předměstí železniční stanice (core_to Horažďovice, železniční stanice)
+      afternoon trips {'term': 2}; window slots [('15:32', 'empty', '')]
+[ok] 932: u školy -> náměstí (knot Pačejov, Pačejov-nádraží)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('14:29', 'path', 'Pačejov, Pačejov-nádraží'), ('15:15', 'path', 'Pačejov, Pačejov-nádraží'), ('16:26', 'term', 'Pačejov, u školy')]
+[ok] 932: náměstí -> u školy (core_to Pačejov, Pačejov-nádraží)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('14:15', 'path', 'Pačejov, Pačejov-nádraží'), ('15:33', 'term', 'Pačejov, u školy'), ('17:10', 'term', 'Pačejov, u školy')]
+[ok] 934: železniční stanice -> Kotouň, železniční stanice (core_to Oselce)
+      afternoon trips {'term': 2}; window slots [('12:05', 'term', 'Oselce, Kotouň, železniční stanice'), ('14:55', 'term', 'Oselce, Kotouň, železniční stanice'), ('16:50', 'term', 'Oselce, Kotouň, železniční stanice'), ('18:25', 'path', 'Oselce')]
+[beyond] 934 Chanovice: železniční stanice -> železniční stanice (core_to Slatina (okres Klatovy))
+      afternoon trips {'path': 4, 'beyond': 1}; window slots [('14:23', 'path', 'Chanovice, závod'), ('15:23', 'path', 'Chanovice, závod'), ('16:15', 'path', 'Slatina (okres Klatovy)'), ('17:23', 'beyond', 'Chanovice, restaurace')]
+      ends off the path: {'beyond: Chanovice, restaurace': 1}
+[ok] 935: železniční stanice -> náměstí (core_to Plánice, Štipoklasy, u ZD)
+      afternoon trips {'path': 1}; window slots [('17:04', 'path', 'Plánice, Štipoklasy, u ZD')]
+[ok] 935 Pačejov: náměstí -> u školy (core_to Myslív, Milčice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:03', 'term', 'Pačejov, u školy'), ('14:15', 'term', 'Pačejov, u školy'), ('17:10', 'path', 'Myslív, Milčice')]
+[ok] 936: předměstí železniční stanice -> Pačejov-nádraží (core_to Pačejov, u školy)
+      afternoon trips {'term': 1}; window slots [('16:10', 'empty', ''), ('17:10', 'empty', '')]
+[ok] 936: Pačejov-nádraží -> předměstí železniční stanice (core_to Pačejov, u školy)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('15:39', 'empty', ''), ('16:39', 'term', 'Horažďovice, předměstí železniční stanice')]
+[ok] 939: náměstí -> náves (core_to Budětice, Vlkonice)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('16:00', 'term', 'Hradešice, náves'), ('17:00', 'empty', '')]
+[ok] 974: železniční stanice -> Filipova Huť (core_to Modrava)
+      afternoon trips {'term': 1}; window slots [('13:35', 'term', 'Modrava, Filipova Huť'), ('18:45', 'term', 'Modrava, Filipova Huť')]
+[ok] 974: železniční stanice -> Filipova Huť (core_to Modrava)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:07', 'term', 'Modrava, Filipova Huť'), ('16:45', 'path', 'Modrava')]
+[ok] 977: železniční stanice -> Pohorsko (core_to Strašín)
+      afternoon trips {'path': 1}; window slots [('15:05', 'path', 'Nezdice na Šumavě'), ('18:45', 'term', 'Nezdice na Šumavě, Pohorsko')]
+[ok] 977 Kašperské Hory: železniční stanice -> Kašperské Hory (core_to Soběšice)
+      afternoon trips {'path': 2}; window slots [('16:45', 'path', 'Soběšice')]
+[beyond] 822: Terminál-nádraží -> železniční stanice (core_to Chudenice, náměstí)
+      afternoon trips {'beyond': 1, 'path': 1, 'term': 1}; window slots [('16:35', 'term', 'Staňkov, železniční stanice')]
+      ends off the path: {'beyond: Holýšov, železniční stanice': 1}
+[ok] 822: železniční stanice -> Terminál-nádraží (core_to Chudenice, náměstí)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:34', 'empty', '')]
+[ok] 822 Poleň: Terminál-nádraží -> železniční stanice (core_to Chudenice, náměstí)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('15:35', 'path', 'Staňkov, železniční stanice')]
+[ok] 822 Poleň: železniční stanice -> Terminál-nádraží (core_to Chudenice, náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:09', 'empty', '')]
+[ok] 201 Skibus: Gerlova Huť -> Hojsova Stráž, rozcestí k že (core_to Železná Ruda, Špičák)
+      afternoon trips {'path': 1}; window slots [('16:00', 'path', 'Železná Ruda, Špičák')]
+[ok] MHD Klatovy 1: Městské lázně -> Luby, u drůbežárny (core_to Klatovy, Terminál-nádraží)
+      afternoon trips {'term': 1}; window slots [('15:31', 'empty', ''), ('16:31', 'empty', '')]
+[ok] MHD Klatovy 1: Luby, u drůbežárny -> Městské lázně (core_to Klatovy, Terminál-nádraží)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('15:59', 'path', 'Klatovy, Terminál-nádraží'), ('16:59', 'path', 'Klatovy, Terminál-nádraží')]

@@ -955,7 +955,7 @@
   {
    "file": "Plzeň Tram Peak Fleet.html",
    "name": "Plzeň trams",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "tram"
    ],
@@ -1036,7 +1036,7 @@
   {
    "file": "Plzeň Trolleybus Peak Fleet.html",
    "name": "Plzeň trolleybuses",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "trolleybus"
    ],
@@ -1138,7 +1138,7 @@
   {
    "file": "Plzeň Bus Peak Fleet.html",
    "name": "Plzeň buses",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -8184,6 +8184,163 @@
      "at": "2026-12-22T23:54:00.000Z",
      "version": 3,
      "note": "272 calls at Kamenná, ŽD"
+    }
+   ]
+  },
+  {
+   "file": "Plzeň (city).html",
+   "name": "Plzeň (city)",
+   "slug": "plzen-city",
+   "status": "active",
+   "modes": [
+    "tram",
+    "trolleybus",
+    "bus"
+   ],
+   "region": "Plzeňský kraj",
+   "kind": "kraj",
+   "planId": "plzen",
+   "summary": "The trams, trolleybuses and buses of Plzeň: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/PLK/pages.py plzen-city (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "PMDP live map of 23 Dec 2026, fleet register of 29 Sep 2026 (registers/PLK)",
+   "networkDate": "PMDP's timetable feed of 18 Dec 2026, Tue 12 Jan 2027",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/plzen-city.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:19:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Plzeň-sever - Rokycansko.html",
+   "name": "Plzeň-sever · Rokycansko",
+   "slug": "plzen-sever-rokycansko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Plzeňský kraj",
+   "kind": "kraj",
+   "planId": "plzensko-sever",
+   "summary": "The regional buses, the town bus of Rokycany and the trains of Plzeň-sever and Rokycansko: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/PLK/pages.py plzensko-sever (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "IDPK live map of 22 and 23 Dec 2026 (registers/PLK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026 with the changes of 4 January, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/plzensko-sever.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:19:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Plzeň-jih.html",
+   "name": "Plzeň-jih",
+   "slug": "plzen-jih",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Plzeňský kraj",
+   "kind": "kraj",
+   "planId": "plzen-jih",
+   "summary": "The regional buses and trains of Plzeň-jih: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/PLK/pages.py plzen-jih (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "IDPK live map of 22 and 23 Dec 2026 (registers/PLK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026 with the changes of 4 January, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/plzen-jih.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:19:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Domažlicko.html",
+   "name": "Domažlicko",
+   "slug": "domazlicko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Plzeňský kraj",
+   "kind": "kraj",
+   "planId": "domazlicko",
+   "summary": "The town bus, regional buses and trains of Domažlicko: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/PLK/pages.py domazlicko (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "IDPK live map of 22 and 23 Dec 2026 (registers/PLK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026 with the changes of 4 January, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/domazlicko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:19:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Klatovsko.html",
+   "name": "Klatovsko",
+   "slug": "klatovsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Plzeňský kraj",
+   "kind": "kraj",
+   "planId": "klatovsko",
+   "summary": "The town buses, regional buses and trains of Klatovsko: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/PLK/pages.py klatovsko (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "IDPK live map of 22 and 23 Dec 2026 (registers/PLK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026 with the changes of 4 January, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/klatovsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:19:00.000Z",
+     "version": 1,
+     "note": "first publish"
+    }
+   ]
+  },
+  {
+   "file": "Tachovsko.html",
+   "name": "Tachovsko",
+   "slug": "tachovsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Plzeňský kraj",
+   "kind": "kraj",
+   "planId": "tachovsko",
+   "summary": "The town buses, regional buses and trains of Tachovsko: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/PLK/pages.py tachovsko (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "IDPK live map of 22 and 23 Dec 2026 (registers/PLK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026 with the changes of 4 January, Tue 12 Jan 2027 (trains: JR2027, 11–15 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–23 Dec 2026 from the real timetable with a designer, an independent review and a confirmation, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/tachovsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T09:19:00.000Z",
+     "version": 1,
+     "note": "first publish"
     }
    ]
   }

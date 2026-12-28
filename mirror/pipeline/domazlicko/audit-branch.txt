@@ -1,0 +1,66 @@
+======== domazlicko 31 legs read at a midpoint
+[ok] 631 + 648: Vlakové nádraží -> Horní Metelsko, kaplička (core_to Horšovský Týn, Plastik)
+      afternoon trips {'path': 1}; window slots [('13:25', 'path', 'Horšovský Týn, Plastik')]
+[BRANCH] 631 + 648: Horní Metelsko, kaplička -> Vlakové nádraží (core_to Horšovský Týn, Plastik)
+      afternoon trips {'path': 1, 'branch': 3}; window slots [('14:00', 'path', 'Horšovský Týn, Plastik')]
+      ends off the path: {'branch: Horšovský Týn, Pivovarská ulice': 3}
+[ok] 648: Pivovarská ulice -> Tasnovice (core_to Horšovský Týn, Horní Metelsko, kaplič)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:20', 'term', 'Horšovský Týn, Tasnovice'), ('15:15', 'path', 'Horšovský Týn, Hašov'), ('16:18', 'empty', '')]
+[ok] 642: Pivovarská ulice -> Babice (core_to Hostouň)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('15:40', 'empty', ''), ('17:10', 'empty', '')]
+[ok] 645: Pivovarská ulice -> Ostromeč (core_to Semněvice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('12:45', 'term', 'Velký Malahov, Ostromeč'), ('13:52', 'term', 'Velký Malahov, Ostromeč'), ('16:20', 'term', 'Velký Malahov, Ostromeč'), ('17:27', 'empty', '')]
+[ok] 645 Velký Malahov: Pivovarská ulice -> Velký Malahov (core_to Velký Malahov, Ostromeč)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('15:20', 'term', 'Velký Malahov')]
+[ok] 645 Velký Malahov: Velký Malahov -> Pivovarská ulice (core_to Mezholezy u Horšovského Týna)
+      afternoon trips {'term': 1}; window slots [('15:49', 'term', 'Horšovský Týn, Pivovarská ulice')]
+[beyond] 647: Pivovarská ulice -> Lštění (core_to Osvračín)
+      afternoon trips {'beyond': 2, 'path': 1}; window slots [('12:25', 'term', 'Blížejov, Lštění'), ('16:10', 'path', 'Osvračín')]
+      ends off the path: {'beyond: Hradiště u Domažlic': 1, 'beyond: Kanice': 1}
+[ok] 647: Pivovarská ulice -> Hradiště u Domažlic (core_to Kanice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:58', 'term', 'Hradiště u Domažlic'), ('17:15', 'empty', '')]
+[ok] 842: Poděbradova -> železniční stanice (core_to Staňkov, železniční stanice)
+      afternoon trips {'path': 1}; window slots [('12:25', 'empty', ''), ('13:25', 'path', 'Staňkov, Pomník padlých'), ('18:15', 'term', 'Holýšov, železniční stanice')]
+[ok] 842: železniční stanice -> Poděbradova (core_to Staňkov, železniční stanice)
+      afternoon trips {'term': 2}; window slots [('13:44', 'term', 'Domažlice, Poděbradova'), ('15:00', 'term', 'Domažlice, Poděbradova'), ('19:15', 'empty', '')]
+[beyond] 833: Poděbradova -> Poděbradova (core_to Mrákov, ZŠ)
+      afternoon trips {'term': 2, 'path': 4, 'beyond': 2}; window slots [('15:38', 'path', 'Mrákov, ZŠ'), ('16:38', 'path', 'Mrákov, ZŠ')]
+      ends off the path: {'beyond: Všeruby (okres Domažlice)': 2}
+[ok] 831: Vlakové nádraží -> Folmava, celnice (core_to Česká Kubice, Folmava)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:45', 'empty', ''), ('17:15', 'empty', '')]
+[ok] 831: Folmava, celnice -> Vlakové nádraží (core_to Domažlice, Poděbradova)
+      afternoon trips {'term': 2}; window slots [('16:20', 'empty', '')]
+[ok] 861: Poděbradova -> škola (core_to Koloveč)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:35', 'empty', '')]
+[ok] 862: Poděbradova -> škola (core_to Koloveč)
+      afternoon trips {'term': 1}; window slots [('14:35', 'term', 'Koloveč, škola'), ('19:45', 'empty', '')]
+[ok] 863: Poděbradova -> Oprechtice, náves (core_to Zahořany, Stanětice)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('16:12', 'term', 'Zahořany, Oprechtice, náves'), ('17:12', 'path', 'Zahořany, Hříchovice')]
+[ok] 834: autobusová stanice -> Mlýneček (core_to Mrákov, ZŠ)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:13', 'term', 'Mrákov, Mlýneček'), ('15:27', 'empty', '')]
+[ok] 834: autobusová stanice -> Mlýneček (core_to Mrákov, ZŠ)
+      afternoon trips {'term': 1}; window slots [('14:30', 'empty', ''), ('17:10', 'term', 'Mrákov, Mlýneček')]
+[ok] 836: autobusová stanice -> Všeruby (okres Domažlice) (core_to Všeruby (okres Domažlice), Hyršov)
+      afternoon trips {'path': 1}; window slots [('15:55', 'path', 'Všeruby (okres Domažlice), Hyršov')]
+[ok] 872: autobusová stanice -> Černíkov (core_to Úsilov)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:40', 'path', 'Černíkov, Vílov'), ('15:00', 'path', 'Úsilov'), ('17:05', 'term', 'Černíkov')]
+[ok] 634: Vlakové nádraží -> obecní úřad (core_to Újezd)
+      afternoon trips {'term': 4}; window slots [('15:36', 'empty', ''), ('16:36', 'empty', '')]
+[ok] 634: obecní úřad -> Vlakové nádraží (core_to Domažlice, Poděbradova)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('15:40', 'empty', ''), ('16:40', 'empty', '')]
+[ok] 641: Pec -> škola (core_to Trhanov)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('15:40', 'empty', ''), ('16:40', 'empty', '')]
+[ok] 633 Otov: železniční stanice -> Vlakové nádraží (core_to Domažlice, Poděbradova)
+      afternoon trips {'term': 1}; window slots [('15:45', 'term', 'Domažlice, Vlakové nádraží')]
+[ok] 633 Nový Kramolín: železniční stanice -> Vlakové nádraží (core_to Domažlice, Poděbradova)
+      afternoon trips {'term': 3}; window slots [('14:50', 'term', 'Domažlice, Vlakové nádraží')]
+[ok] 633 + 635: Vlakové nádraží -> bytovky (core_to Poběžovice, železniční stanice)
+      afternoon trips {'path': 5}; window slots [('12:03', 'path', 'Poběžovice, železniční stanice')]
+[ok] 633 + 635: bytovky -> železniční stanice (core_to Hostouň)
+      afternoon trips {'path': 1}; window slots [('13:25', 'path', 'Poběžovice, škola')]
+[ok] 633 + 635: bytovky -> železniční stanice (core_to Hostouň)
+      afternoon trips {'path': 1}; window slots [('15:30', 'path', 'Hostouň')]
+[ok] 637: Vranov -> železniční stanice (core_to Poběžovice, škola)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('17:08', 'empty', '')]
+[ok] MHD Domažlice 611: nová nemocnice -> Cihlářská, závodiště (core_to Domažlice, Vlakové nádraží)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('14:10', 'term', 'Domažlice, Cihlářská, závodiště'), ('15:10', 'term', 'Domažlice, Cihlářská, závodiště')]

@@ -1,0 +1,18 @@
+# Simplify check, domazlicko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 3 Simutrans lines change number; each must be a through join
+   631 631 + 648: 631 / 648
+   873 873 + 862: 862 / 873
+   635 633 + 635: 633 / 635
+
+3-4. TRIPS and RATE of the public lines that changed (0): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+
+LOST trips (had a slot, now none within 10 min or cut short): 0
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 52 → 52; Simutrans lines 47 → 47, unchanged 47
+   gone: 
+   new: 
+   changed: 
