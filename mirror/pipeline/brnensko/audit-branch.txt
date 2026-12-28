@@ -1,4 +1,4 @@
-======== brnensko 46 legs read at a midpoint
+======== brnensko 45 legs read at a midpoint
 [ok] 510: Olympia -> kostel (core_to Ořechov, Jeřábkova)
       afternoon trips {'term': 7, 'path': 3}; window slots [('13:17', 'term', 'Radostice, kostel'), ('14:17', 'term', 'Radostice, kostel'), ('15:17', 'term', 'Radostice, kostel'), ('16:17', 'path', 'Ořechov, Jeřábkova')]
 [ok] 510: kostel -> Olympia (knot Ořechov, Jeřábkova)
@@ -44,14 +44,12 @@
 [ok] 509 Modřice: CTP DHL -> váha (core_to Brno, Chrlice, smyčka)
       afternoon trips {'term': 5, 'path': 2}; window slots [('13:40', 'term', 'Rajhradice, váha'), ('14:10', 'term', 'Rajhradice, váha'), ('14:40', 'term', 'Rajhradice, váha'), ('15:10', 'term', 'Rajhradice, váha'), ('15:40', 'term', 'Rajhradice, váha'), ('16:10', 'path', 'Brno, Chrlice, smyčka')]
 [ok] 509 Modřice: váha -> CTP DHL (knot Brno, Chrlice, smyčka)
-      afternoon trips {'path': 3, 'term': 5}; window slots [('13:45', 'path', 'Brno, Chrlice, smyčka'), ('14:15', 'term', 'Rajhradice, váha'), ('14:45', 'term', 'Rajhradice, váha'), ('15:15', 'term', 'Rajhradice, váha'), ('15:45', 'empty', ''), ('16:15', 'term', 'Rajhradice, váha')]
+      afternoon trips {'path': 2, 'term': 5}; window slots [('13:45', 'path', 'Brno, Chrlice, smyčka'), ('14:15', 'term', 'Rajhradice, váha'), ('14:45', 'term', 'Rajhradice, váha'), ('15:15', 'term', 'Rajhradice, váha'), ('15:45', 'empty', ''), ('16:15', 'term', 'Rajhradice, váha')]
 [ok] 511 Popovice: železniční stanice -> Popovice (core_to Syrovice)
       afternoon trips {'path': 1}; window slots [('12:56', 'path', 'Syrovice'), ('14:11', 'path', 'Syrovice')]
 [SLOT-BRANCH] 511 Popovice: Popovice -> železniční stanice (core_to Rajhrad, městský úřad)
       afternoon trips {'branch': 1, 'term': 1}; window slots [('13:22', 'branch', 'Rajhrad, hospic'), ('14:37', 'term', 'Rajhrad, železniční stanice')]
       ends off the path: {'branch: Rajhrad, hospic': 1}
-[ok] 511 Rajhrad: železniční stanice -> železniční stanice (core_to Modřice, smyčka)
-      afternoon trips {'path': 1}; window slots [('15:12', 'path', 'Modřice, smyčka')]
 [ok] 151: Jírova -> železniční stanice (core_to Sokolnice, železniční stanice)
       afternoon trips {'term': 1, 'path': 2}; window slots [('12:15', 'term', 'Židlochovice, železniční stanice'), ('13:15', 'empty', ''), ('14:15', 'term', 'Židlochovice, železniční stanice'), ('15:15', 'path', 'Měnín, obchodní středisko'), ('16:15', 'empty', ''), ('17:15', 'path', 'Měnín, obchodní středisko'), ('18:15', 'path', 'Sokolnice, železniční stanice')]
 [ok] 151: železniční stanice -> Jírova (core_to Měnín, obchodní středisko)

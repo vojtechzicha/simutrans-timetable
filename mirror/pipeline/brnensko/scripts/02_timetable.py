@@ -88,6 +88,22 @@ if DP:
         print('DPMB', lic, 'added', len(tr), 'trips to', L)
     lib.save('trips.json', _T); lib.save('line_class.json', _C)
 
+# licences whose timetable changes on 1 or 2 January 2027 (config.jdf.later, 28 Dec 2026): read for Tue 12 Jan 2027 from the export of 25 Dec, of which data/raw/2027-01-12/jdf_later.zip keeps these files
+LT = lib.CONFIG['jdf'].get('later')
+if LT:
+    _T = lib.load('trips.json'); _C = lib.load('line_class.json'); _VV = lib.load('versions.json'); _Z = lib.jdf_open(lib.rel(LT['zip'])); _d = lib.day(LT['day']); LN = lib.CONFIG['jdf'].get('line_numbers', {})
+    for lic, (inner, a, b) in LT['versions'].items():
+        L = LN.get(lic, lic[-3:]); old = [t for t in _T[L] if t['lic'] == lic]
+        tb = lib.jdf_tables(_Z, inner); tb['Caskody'] = [r for r in tb['Caskody'] if len(r) >= 7 and _re.fullmatch(r'\d{8}', r[5])]; tr = jdf_trips(tb, _d)
+        assert old and tr and a <= LT['day'] <= b, (lic, a, b)
+        for t in tr: t['lic'] = lic
+        _VV['chosen'][lic].update(inner=inner, valid_from=a, valid_to=b, trips=len(tr), read_for=LT['day'], name=tb['Linky'][0][1])
+        _T[L] = sorted([t for t in _T[L] if t['lic'] != lic] + tr, key=lambda t: t['dep'])
+        print('January 2027:', lic, len(old), '->', len(tr), 'trips')
+    for lic in LT['versions']:
+        L = LN.get(lic, lic[-3:]); dp = [t['dep'] for t in _T[L]]; _C[L].update(name=_VV['chosen'][_C[L]['lics'][0]]['name'], trips=len(dp), first=lib.hm(dp[0]), last=lib.hm(dp[-1]), afternoon=sum(1 for x in dp if 780 <= x < 1140))
+    lib.save('trips.json', _T); lib.save('line_class.json', _C); lib.save('versions.json', _VV)
+
 # the sheet's scope: every line of scope.json, its trips on the day as counted there
 import json
 sc = json.load(open(os.path.join(ROOT, 'scope.json'), encoding='utf-8')); C = lib.load('line_class.json'); V = lib.load('versions.json')['chosen']
@@ -99,6 +115,6 @@ for x in sc['lines']:
     if n != x['trips']: bad.append((x['lic'][0], x['trips'], n))
     for lic in x['lic']:
         v = V.get(lic)
-        if v and not (v['valid_from'] <= sc['service_day'] <= v['valid_to']): bad.append((lic, 'not valid on the day', v['valid_from'], v['valid_to']))
+        if v and not (v['valid_from'] <= v.get('read_for', sc['service_day']) <= v['valid_to']): bad.append((lic, 'not valid on the day', v['valid_from'], v['valid_to']))
 print('scope check:', len(sc['lines']), 'lines,', 'all versions valid on', sc['service_day'], 'and trip counts equal' if not bad else bad,
       '; licences with no version on the day:', nov)

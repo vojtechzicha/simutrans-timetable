@@ -1,8 +1,8 @@
 # Step 4 audit, ODIS regional sheets
 
-Timed legs: 222; ok 158, EMPTY 51, MORE 0, FEWER 13; failing legs FIXABLE 63, IRREGULAR 1. (-) = window slot without a real departure within 3 min.
+Timed legs: 222; ok 159, EMPTY 50, MORE 0, FEWER 13; failing legs FIXABLE 62, IRREGULAR 1. (-) = window slot without a real departure within 3 min.
 
-## brnensko: 222 timed legs, 158 ok, 51 EMPTY, 0 MORE, 13 FEWER (0 auto, 222 hand); failing: 63 FIXABLE, 1 IRREGULAR
+## brnensko: 222 timed legs, 159 ok, 50 EMPTY, 0 MORE, 13 FEWER (0 auto, 222 hand); failing: 62 FIXABLE, 1 IRREGULAR
 
 | Line | Simutrans line | Every | Entry | Class | Fit | Window slots | Real in window | Passing candidate |
 |---|---|---|---|---|---|---|---|---|
@@ -36,7 +36,6 @@ Timed legs: 222; ok 158, EMPTY 51, MORE 0, FEWER 13; failing legs FIXABLE 63, IR
 | 105 | 105 | 60 | Mikulov, železniční stanice → ÚAN Zvonařka | EMPTY | hand | 15:10(-) 16:10 17:10 18:10 | 14:45 15:25 16:10 17:10 18:10 | FIXABLE: every 480 0:10 1:10 2:10 6:45 7:25 (6 exact over the day) |
 | 105 | 105 Pohořelice | 480 | Brno, ÚAN Zvonařka → průmyslová zóna jih | EMPTY | hand | 13:05 15:12(-) | 13:05 | FIXABLE: every 480 5:05 (1 exact over the day) |
 | 105 | 105 Pohořelice | 480 | Pohořelice, průmyslová zóna jih → ÚAN Zvonařka | EMPTY | hand | 14:37 16:07(-) | 14:37 | FIXABLE: every 480 6:37 (1 exact over the day) |
-| 511 | 511 | 480 | Modřice, Bobrava, střed → železniční stanice | EMPTY | hand | 13:18 14:18 16:18 18:18(-) | 13:18 14:18 16:18 | FIXABLE: every 480 0:18 5:18 6:18 (4 exact over the day) |
 | 528 | 528 | 30 | Židlochovice, železniční stanice → náměstí | EMPTY | hand | 14:28 14:58(-) 15:28(-) 15:58 16:28 16:58 17:28 | 14:28 15:58 16:28 16:58 17:28 | FIXABLE: every 180 0:58 1:28 1:58 2:28 (5 exact over the day) |
 | 528 | 528 | 30 | Blučina, náměstí → železniční stanice | EMPTY | hand | 14:17 14:47 15:17(-) 15:47(-) 16:17 16:47 17:17 | 14:17 14:47 16:17 16:47 17:17 | FIXABLE: every 120 0:17 0:47 1:17 (5 exact over the day) |
 | 151 | 151 | 60 | Brno, Jírova → železniční stanice | EMPTY | hand | 12:15 13:15(-) 14:15 15:15 16:15(-) 17:15 18:15 | 12:15 14:15 15:15 17:15 18:15 | FIXABLE: every 180 0:15 2:15 (8 exact over the day) |
@@ -69,4 +68,4 @@ Timed legs: 222; ok 158, EMPTY 51, MORE 0, FEWER 13; failing legs FIXABLE 63, IR
 | 701 | 701 Pozořice | 60 | Brno, Úzká → škola | EMPTY | hand | 14:06(-) 15:06(-) 16:06 17:06 18:06(-) | 13:56 16:06 16:36 17:06 17:36 18:38 | FIXABLE: every 480 0:06 0:36 1:06 1:36 2:38 5:56 (7 exact over the day) |
 | 701 | 701 Pozořice | 60 | Pozořice, škola → Úzká | EMPTY | hand | 14:03(-) 15:03(-) 16:03(-) 17:03(-) 18:03(-) | 13:52 14:49 15:37 17:19 | FIXABLE: every 360 1:52 2:49 3:37 5:19 (6 exact over the day) |
 | 701 | 702 + 701 | 480 | Pozořice, škola → Úzká | FEWER | hand | 13:52 | 13:52 14:49 15:37 | FIXABLE: every 480 5:52 6:49 7:37 (3 exact over the day) |
-| 721330 | 330 Ivančice | 480 | Ivančice, náměstí → ÚAN Florenc | EMPTY | hand | 12:55(-) |  | IRREGULAR |
+| 721330 | 330 Oslavany | 480 | Oslavany, autobusová stanice → ÚAN Florenc | EMPTY | hand | 13:00(-) |  | IRREGULAR |

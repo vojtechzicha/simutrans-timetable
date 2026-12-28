@@ -269,19 +269,19 @@ line(CUR, [MSM, 'Rajhrad, železniční stanice', ZID],
 
 CUR = '509'; CHN, CHS, MEN, CTP, RJV = 'Brno, Chrlické náměstí', 'Brno, Chrlice, smyčka', 'Měnín, obchodní středisko', 'Modřice, CTP DHL', 'Rajhradice, váha'
 line(CUR, [CHN, CHS, RJV, MEN, CTP],
- 'Brno, Chrlické náměstí – Chrlice – Rebešovice – Rajhradice – Otmarov – Měnín, every 30 minutes: Chrlické náměstí :21 and :51 (14:21 to 19:21), Měnín :22 and :52 (14:52 to 18:52). Before 14:21 the line is hourly (Chrlické náměstí 12:21, 13:21; Měnín 12:52, 13:52): the 12:51 and 13:51 from Chrlické náměstí (the 13:51 runs only to Rajhradice) and the 12:22, 13:22 and 14:22 from Měnín have no real trip (the 14:32 from Rajhradice is off the pattern), and the 19:22 and 19:51 have no real trip. A second line serves the Modřice industrial zone (CTP DHL, Inventec): CTP :10 and :40 through Chrlice to Rajhradice (13:40 to 15:40; from 16:10 hourly :10 to Chrlice only), back by Modřice, drůbežářské závody from Rajhradice :15 and :45 or from Chrlice, past Chrlice at :21 and :51 (12:51 to 17:21; none at 15:51). Chrlické náměstí – Rajhradice short trips are off the pattern.',
+ 'Brno, Chrlické náměstí – Chrlice – Rebešovice – Rajhradice – Otmarov – Měnín, every 30 minutes: Chrlické náměstí :21 and :51 (14:21 to 19:21), Měnín :22 and :52 (14:52 to 18:52). Before 14:21 the line is hourly (Chrlické náměstí 12:21, 13:21; Měnín 12:52, 13:52): the 12:51 and 13:51 from Chrlické náměstí (the 13:51 runs only to Rajhradice) and the 12:22, 13:22 and 14:22 from Měnín have no real trip (the 14:32 from Rajhradice is off the pattern), and the 19:22 and 19:51 have no real trip. A second line serves the Modřice industrial zone (CTP DHL, Inventec): CTP :10 and :40 through Chrlice to Rajhradice (13:40 to 15:40; from 16:10 hourly :10 to Chrlice only), back by Modřice, drůbežářské závody from Rajhradice :15 and :45 or from Chrlice, past Chrlice at :21 and :51 (12:51 to 17:21; none at 15:51). From 1 January 2027 the 17:21 from Chrlice ends at Modřice, železniční stanice, and the last bus back starts there at 18:27. Chrlické náměstí – Rajhradice short trips are off the pattern.',
  sim('509', 30, 'Chrlické náměstí – Měnín, 19 minutes, at :21 and :51; back 18 minutes at :22 and :52. Typed for 14:30-19:00. Two buses.', leg(CHN, MEN, '15:21'), leg(MEN, CHN, '15:22'), window=['14:30', '19:00']),
- sim('509 Modřice', 30, 'Modřice, CTP DHL – Modřice, železniční stanice – Chrlice – Rebešovice – Rajhradice, váha, 33 minutes, at :10 and :40; back from Rajhradice at :15 and :45 by Modřice, drůbežářské závody, 25 minutes, timed past Chrlice at :21 and :51 (the 12:51, 13:21, 13:51 and 17:21 start at Chrlice; the 12:51 and the 13:21 go by drůbežářské závody, the others straight, a minute shorter). Typed for 13:30-16:30. Approximate (named): the 15:45 from Rajhradice has no real trip; the 16:10 from CTP ends at Chrlice. Before it the 13:10 from CTP has no real trip (the first is 13:40); after it the CTP 16:40 and 17:40 and the Rajhradice 17:45 and later have no real trip, and the CTP 17:10 and 18:10 end at Chrlice. Two buses.',
+ sim('509 Modřice', 30, 'Modřice, CTP DHL – Modřice, železniční stanice – Chrlice – Rebešovice – Rajhradice, váha, 33 minutes, at :10 and :40; back from Rajhradice at :15 and :45 by Modřice, drůbežářské závody, 25 minutes, timed past Chrlice at :21 and :51 (the 12:51, 13:21, 13:51 and 17:21 start at Chrlice; the 12:51 and the 13:21 go by drůbežářské závody, the others straight, a minute shorter). Typed for 13:30-16:30. Approximate (named): the 15:45 from Rajhradice has no real trip; the 16:10 from CTP ends at Chrlice. Before it the 13:10 from CTP has no real trip (the first is 13:40); after it the CTP 16:40 and 17:40 and the Rajhradice 17:45 and later have no real trip, and the CTP 17:10 ends at Chrlice; at 18:10 there is none (a real bus leaves Modřice, železniční stanice at 18:27). Two buses.',
      leg(CTP, RJV, '14:10', core_to=CHS), leg(RJV, CTP, knot=CHS, knot_at=['14:21'], knot_rt=6, stops=path(372)[:path(372).index(S(CHS))] + path(380), rt=25), window=['13:30', '16:30']), anchor='15:00')
 
 CUR = '511'; BOB = 'Modřice, Bobrava, střed'; RAJ, SYR, POP, HOP = 'Rajhrad, železniční stanice', 'Syrovice', 'Popovice', 'Rajhrad, hospic'
 line(CUR, [MZ, BOB, RAJ, SYR, POP],
- 'Modřice, železniční stanice – Bobrava shuttles at 13:05, 14:05, 16:05 and 18:05 (back :18; the 18:05 stays there), and two rounds Rajhrad – Syrovice – Popovice – Rajhrad (12:58, 14:15). The 12:47 from Modřice to Rajhrad and the 15:12 back are the line 511 Rajhrad. The 15:11 Modřice, Agropodnik – smyčka is off the pattern. The 14:37 from Popovice runs on at Rajhrad as 514 to Opatovice (IDS JMK vehicle blocks of 28 Sep 2026, the same trips on 15 Dec); that 514 trip is a slot of 514, so it stays on 514. Simplified: the two rounds are one line of two rows; before 22 Dec they were two lines of 6 rows, each with three empty runs, and the 12:47 and 15:12 had no line.',
- sim('511', 480, 'Modřice, železniční stanice – Bobrava, střed, 13 minutes, at 13:05, 14:05, 16:05 and 18:05; back 9 minutes at 13:18, 14:18, 16:18 and 18:18 (no real bus: it closes the round). 1 bus.', leg(MZ, BOB, ['13:05', '14:05', '16:05', '18:05']), leg(BOB, MZ, ['13:18', '14:18', '16:18', '18:18'], lay=0), window=['13:00', '18:30']),
+ 'Modřice, železniční stanice – Bobrava shuttles at 13:05, 14:05, 16:05 and 18:05 (back :18), and two rounds Rajhrad – Syrovice – Popovice – Rajhrad (12:58, 14:15). The 12:47 from Modřice to Rajhrad and the 15:12 back are the line 511 Rajhrad. The 15:11 Modřice, Agropodnik – smyčka is off the pattern. The 14:37 from Popovice runs on at Rajhrad as 514 to Opatovice (IDS JMK vehicle blocks of 28 Sep 2026, the same trips in January); that 514 trip is a slot of 514, so it stays on 514. Timetable from 1 January 2027. Simplified: the two rounds are one line of two rows; before 22 Dec they were two lines of 6 rows, each with three empty runs, and the 12:47 and 15:12 had no line.',
+ sim('511', 480, 'Modřice, železniční stanice – Bobrava, střed, 13 minutes, at 13:05, 14:05, 16:05 and 18:05; back 9 minutes at 13:18, 14:18, 16:18 and 18:18. 1 bus.', leg(MZ, BOB, ['13:05', '14:05', '16:05', '18:05']), leg(BOB, MZ, ['13:18', '14:18', '16:18', '18:18'], lay=0), window=['13:00', '18:30']),
  sim('511 Popovice', 480, '1 bus: Rajhrad, železniční stanice 12:56 and 14:11 – hospic – Syrovice – Popovice, 24 minutes, 2 minutes before the real bus, which turns at Popovice at once; back 13:22 and 14:37 to Rajhrad, železniční stanice, 6 minutes. At Syrovice the bus runs straight on. Popovice has no other line.',
      leg(RAJ, POP, knot=HOP, knot_at=['12:58', '14:13'], knot_rt=2, core_to=SYR, stops=path(101) + path(102)[1:], rt=24, lay=2), leg(POP, RAJ, ['13:22', '14:37'], core_to='Rajhrad, městský úřad', sp=107, lay=2), window=['12:30', '15:00']),
- sim('511 Rajhrad', 480, '1 bus: Modřice, železniční stanice 12:47 – Rajhrad, železniční stanice, 11 minutes; back 15:12, 10 minutes (the real one ends at Modřice, smyčka, two stops before).',
-     leg(MZ, RAJ, '12:47', sp=109, lay=2), leg(RAJ, MZ, '15:12', core_to='Modřice, smyčka', sp=56, lay=2), window=['12:30', '15:30']))
+ sim('511 Rajhrad', 480, '1 bus: Modřice, železniční stanice 12:47 – Rajhrad, železniční stanice, 11 minutes; back 15:12, 10 minutes.',
+     leg(MZ, RAJ, '12:47', sp=109, lay=2), leg(RAJ, MZ, '15:12', lay=2), window=['12:30', '15:30']))
 
 CUR = '513'; JM = 'Jezeřany-Maršovice, točna'
 line(CUR, [MZ, 'Syrovice', 'Medlov', JM],
@@ -477,11 +477,12 @@ line(CUR, [SLA, 'Jiříkovice', BLA],
 
 # ------------------------------------------------------------------------------------------------ coaches
 CUR = '721330'; FLO, TRB = 'Praha, ÚAN Florenc', 'Třebíč, autobusové nádraží'
-line(CUR, [IVA, TRB, 'Jihlava, autobusové nádraží', FLO],
- 'Coach 330 Ivančice – Moravský Krumlov – Hrotovice – Třebíč – Jihlava – Humpolec – Praha, run by Autoexpres CZ, Monday to Friday: Ivančice 4:55 to Praha and back 15:20, and half of the line, Třebíč 13:30 to Praha and back 18:30. On Saturday and Sunday one coach each way at other times, which have no slot. The timetable is valid only until 1 January 2027: read it again before typing.',
- sim('330 Ivančice', 480, 'Ivančice, náměstí 4:55 (12:55) – Třebíč – Jihlava – Praha, ÚAN Florenc, 245 minutes; back 15:20, 210 minutes. 2 buses: a coach stands at least 2 hours at each end.',
-     leg(IVA, FLO, '4:55', lay=2), leg(FLO, IVA, '15:20', lay=2), window=['12:00', '20:00']),
- sim('330 Třebíč', 480, 'Třebíč, autobusové nádraží 13:30 – Jihlava – Praha, ÚAN Florenc, 160 minutes; back 18:30, 150 minutes. 1 bus.',
+OSV = 'Oslavany, autobusová stanice'
+line(CUR, [OSV, IVA, TRB, 'Jihlava, autobusové nádraží', FLO],
+ 'Coach 330 Oslavany – Ivančice – Moravský Krumlov – Hrotovice – Třebíč – Jihlava – Humpolec – Praha, run by Autoexpres CZ, Monday to Friday: Oslavany 5:00 to Praha and back 15:20, and half of the line, Třebíč 13:30 to Praha and back 18:30. On Saturday and Sunday the coaches run at other times, which have no slot. Timetable from 2 January 2027.',
+ sim('330 Oslavany', 480, 'Oslavany, autobusová stanice 5:00 (13:00) – Třebíč – Jihlava – Praha, ÚAN Florenc, 240 minutes; back 15:20, 220 minutes. 2 buses: a coach stands 2 hours at Oslavany.',
+     leg(OSV, FLO, '5:00', lay=2), leg(FLO, OSV, '15:20', lay=2), window=['12:00', '20:00']),
+ sim('330 Třebíč', 480, 'Třebíč, autobusové nádraží 13:30 – Jihlava – Praha, ÚAN Florenc, 160 minutes; back 18:30, 147 minutes. 1 bus.',
      leg(TRB, FLO, '13:30', starts=True, lay=2), leg(FLO, TRB, '18:30', notvia=[IVA], lay=2), window=['12:00', '20:00']))
 
 CUR = '721345'; DN, HKT = 'Brno, Dolní nádraží', 'Hradec Králové, Terminál HD'
@@ -567,7 +568,7 @@ c['owner_checks'] = [
  ['501', 'Nebovidy every 30: the :52 out and the :04 back as in reality, the second bus of the hour 5 to 15 minutes off.',
   'every 60 to Nebovidy: also 1 bus, 8 of the 11 to 12 trips.'],
  ['510', 'Every bus runs on from Ořechov to Radostice; really five of eight do, and two of four back past Ořechov start at Radostice.', 'to Ořechov only: also 2 buses, and Silůvky, Prštice and Radostice then have 8 buses each way for 9 real ones.'],
- ['511', 'The bus from Rajhrad to Popovice leaves 2 minutes early, so that one bus is enough. The real 13:22 from Popovice ends at Rajhrad, hospic, 2 minutes from the station where the typed one ends. No real bus: Bobrava 18:18. No slot: Modřice, Agropodnik 15:11.',
+ ['511', 'The bus from Rajhrad to Popovice leaves 2 minutes early, so that one bus is enough. The real 13:22 from Popovice ends at Rajhrad, hospic, 2 minutes from the station where the typed one ends. No slot: Modřice, Agropodnik 15:11.',
   'Rajhrad at the real 12:58 and 14:13: 2 buses (here 1).'],
  ['514', 'Rajhrad, hospic has only 511 Popovice, on its way out. The 13:51 and the 14:10 from there, the 13:44 from Opatovice and the 14:02 from Rajhradice to it start or end at the railway station here, 2 to 3 minutes away.',
   'a line every 480 to the hospic, 1 bus.'],
@@ -577,12 +578,12 @@ c['owner_checks'] = [
   'every 480 with 8 real departures each way, as before 22 Dec: also 1 bus.'],
  ['701', 'Every 60 to each end. 26 of 39 real trips have a bus to their own end within 10 minutes; the others are 11 to 30 minutes off. The buses to Pozořice run to škola, 3 minutes past náměstí, where most real ones end. All buses but those back from Mokrá-Horákov, lom go by Mokrá-Horákov, cementárna; of the real ones about half do. At 15:06 the 702 + 701 bus leaves Úzká for Pozořice too.',
   'the real minutes, three lines every 480: 10 buses (here 6).'],
- ['721330', 'Every Monday to Friday coach is typed; the Saturday and Sunday ones have no slot. No real coach: Ivančice 12:55 (the 4:55 repeated).',
-  'only the coaches Praha – Ivančice, without those that turn at Třebíč: 2 coaches (here 3).']]
+ ['721330', 'Every Monday to Friday coach is typed; the Saturday and Sunday ones have no slot. No real coach: Oslavany 13:00 (the 5:00 repeated).',
+  'only the coaches Praha – Oslavany, without those that turn at Třebíč: 2 coaches (here 3).']]
 c['network_state'] = [
  ['in', 'Timetables valid from 13 December 2026', 'Every line runs the timetable of Tuesday 15 December 2026. IDS JMK marks most of its licences of this sheet as diversion timetables (objízdný JŘ) valid all year; they are the timetables in force.'],
  ['in', '504 and 154 diversion timetables until 31 March 2027', '504 (Rajhrad – Syrovice – Ledce – Pohořelice) and 154 (Ivančice – Dolní Kounice – Židlochovice) run on diversion timetables valid from 13 December 2026 to 31 March 2027; they are modelled as they run.'],
- ['in', 'Coach 330 Praha – Ivančice until 1 January 2027', 'Its timetable is valid only until then; read it again before typing.'],
+ ['in', 'Coach 330, 509 and 511 from January 2027', 'These three cards run the timetables of Tuesday 12 January 2027: 330 from and to Oslavany (from 2 January); 509 and 511 with some trips changed at Modřice, all of 511 by BDS-BUS and ČSAD Kyjov Bus (from 1 January).'],
  ['out', 'Line 407 (Troubsko – Omice)', 'It ended on 12 December 2026; its Omice trips are now 403.'],
  ['out', 'Licences 729511 and 729514', 'Their trips moved to the other licences of 511 and 514 on 13 December 2026.']]
 

@@ -71,6 +71,9 @@ c.update(
   # export (their last ends on 12 Dec): their trips are read from that version for Tue 8 Dec and kept only where the IDS JMK feed of
   # 18 Dec 2026 has the same trip number and departure (all 26 and 25 do). 02_timetable adds them to lines 303 and 302.
   dpmb=dict(day='2026-12-08', versions={'738053': ['11728.zip', '303', [1005, 1007, 1009, 1011, 1012, 1013, 1014, 1016, 1017, 1018, 1020, 1021, 1024, 1027, 1028, 1034, 1035, 1039, 1042, 1045, 1048, 1051, 1052, 1054, 1055, 1057]], '738302': ['11537.zip', '302', [1003, 1004, 1007, 1008, 1011, 1014, 1015, 1023, 1027, 1037, 1056, 1060, 1064, 1069, 1072, 1073, 1076, 1077, 1085, 1089, 1096, 1100, 1101, 1107, 1109]]}),
+  # 1 and 2 January 2027: 330 runs from and to Oslavany; BDS-BUS takes over the trips of 511 that ČSAD Brno holding ran (728511, out of scope.json); three trips of 509 start or end at Modřice, železniční stanice
+  later=dict(day='2027-01-12', zip='data/raw/2027-01-12/jdf_later.zip',
+             versions={'721330': ['3927.zip', '2027-01-02', '2027-12-11'], '726511': ['7609.zip', '2027-01-01', '2027-12-11'], '727511': ['6066.zip', '2027-01-01', '2027-12-11'], '728509': ['2149.zip', '2027-01-01', '2027-12-11']}),
   extra_lics={l: area_of(l) for l in lics}),
  line_labels={'721330': 'Coach 330', '721345': 'Coach 721345', '841314': '841314', '726048': '726048 (city line 48)'},
  areas=areas,

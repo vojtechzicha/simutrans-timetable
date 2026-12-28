@@ -275,6 +275,32 @@
     ]
    }
   },
+  "later": {
+   "day": "2027-01-12",
+   "zip": "data/raw/2027-01-12/jdf_later.zip",
+   "versions": {
+    "721330": [
+     "3927.zip",
+     "2027-01-02",
+     "2027-12-11"
+    ],
+    "726511": [
+     "7609.zip",
+     "2027-01-01",
+     "2027-12-11"
+    ],
+    "727511": [
+     "6066.zip",
+     "2027-01-01",
+     "2027-12-11"
+    ],
+    "728509": [
+     "2149.zip",
+     "2027-01-01",
+     "2027-12-11"
+    ]
+   }
+  },
   "extra_lics": {
    "727151": "op25302078",
    "724151": "op49969242",
@@ -304,7 +330,6 @@
    "728431": "op49447009",
    "729431": "op49448170",
    "726431": "op46905952",
-   "728511": "op46347151",
    "726511": "op25302078",
    "729511": "opx",
    "727511": "op49447009",
@@ -425,19 +450,6 @@
    "depot": "",
    "fleet": [],
    "licences": "Licences 727420, 727502, 728405, 728421, 728422, 728501, 729406"
-  },
-  {
-   "id": "op46347151",
-   "name": "IDS JMK regional lines, ČSAD Brno holding",
-   "prefix": "NONE",
-   "kind": "regional",
-   "ic": "46347151",
-   "operator": "ČSAD Brno holding",
-   "operator_short": "ČSAD Brno holding",
-   "branch": "ČSAD Brno holding",
-   "depot": "",
-   "fleet": [],
-   "licences": "Licences 728511"
   },
   {
    "id": "op46905952",
@@ -3366,7 +3378,7 @@
     "Měnín, obchodní středisko",
     "Modřice, CTP DHL"
    ],
-   "note": "Brno, Chrlické náměstí – Chrlice – Rebešovice – Rajhradice – Otmarov – Měnín, every 30 minutes: Chrlické náměstí :21 and :51 (14:21 to 19:21), Měnín :22 and :52 (14:52 to 18:52). Before 14:21 the line is hourly (Chrlické náměstí 12:21, 13:21; Měnín 12:52, 13:52): the 12:51 and 13:51 from Chrlické náměstí (the 13:51 runs only to Rajhradice) and the 12:22, 13:22 and 14:22 from Měnín have no real trip (the 14:32 from Rajhradice is off the pattern), and the 19:22 and 19:51 have no real trip. A second line serves the Modřice industrial zone (CTP DHL, Inventec): CTP :10 and :40 through Chrlice to Rajhradice (13:40 to 15:40; from 16:10 hourly :10 to Chrlice only), back by Modřice, drůbežářské závody from Rajhradice :15 and :45 or from Chrlice, past Chrlice at :21 and :51 (12:51 to 17:21; none at 15:51). Chrlické náměstí – Rajhradice short trips are off the pattern.",
+   "note": "Brno, Chrlické náměstí – Chrlice – Rebešovice – Rajhradice – Otmarov – Měnín, every 30 minutes: Chrlické náměstí :21 and :51 (14:21 to 19:21), Měnín :22 and :52 (14:52 to 18:52). Before 14:21 the line is hourly (Chrlické náměstí 12:21, 13:21; Měnín 12:52, 13:52): the 12:51 and 13:51 from Chrlické náměstí (the 13:51 runs only to Rajhradice) and the 12:22, 13:22 and 14:22 from Měnín have no real trip (the 14:32 from Rajhradice is off the pattern), and the 19:22 and 19:51 have no real trip. A second line serves the Modřice industrial zone (CTP DHL, Inventec): CTP :10 and :40 through Chrlice to Rajhradice (13:40 to 15:40; from 16:10 hourly :10 to Chrlice only), back by Modřice, drůbežářské závody from Rajhradice :15 and :45 or from Chrlice, past Chrlice at :21 and :51 (12:51 to 17:21; none at 15:51). From 1 January 2027 the 17:21 from Chrlice ends at Modřice, železniční stanice, and the last bus back starts there at 18:27. Chrlické náměstí – Rajhradice short trips are off the pattern.",
    "sim": [
     {
      "name": "509",
@@ -3434,7 +3446,7 @@
        "rt": 25
       }
      ],
-     "why": "Modřice, CTP DHL – Modřice, železniční stanice – Chrlice – Rebešovice – Rajhradice, váha, 33 minutes, at :10 and :40; back from Rajhradice at :15 and :45 by Modřice, drůbežářské závody, 25 minutes, timed past Chrlice at :21 and :51 (the 12:51, 13:21, 13:51 and 17:21 start at Chrlice; the 12:51 and the 13:21 go by drůbežářské závody, the others straight, a minute shorter). It fits the real buses 13:30–16:30. Approximate: the 15:45 from Rajhradice has no real trip; the 16:10 from CTP ends at Chrlice. Before it the 13:10 from CTP has no real trip (the first is 13:40); after it the CTP 16:40 and 17:40 and the Rajhradice 17:45 and later have no real trip, and the CTP 17:10 and 18:10 end at Chrlice. Three buses: at CTP DHL the bus waits at least 2 minutes (the typed minutes leave it none; the real buses wait half an hour).",
+     "why": "Modřice, CTP DHL – Modřice, železniční stanice – Chrlice – Rebešovice – Rajhradice, váha, 33 minutes, at :10 and :40; back from Rajhradice at :15 and :45 by Modřice, drůbežářské závody, 25 minutes, timed past Chrlice at :21 and :51 (the 12:51, 13:21, 13:51 and 17:21 start at Chrlice; the 12:51 and the 13:21 go by drůbežářské závody, the others straight, a minute shorter). It fits the real buses 13:30–16:30. Approximate: the 15:45 from Rajhradice has no real trip; the 16:10 from CTP ends at Chrlice. Before it the 13:10 from CTP has no real trip (the first is 13:40); after it the CTP 16:40 and 17:40 and the Rajhradice 17:45 and later have no real trip, and the CTP 17:10 ends at Chrlice; at 18:10 there is none (a real bus leaves Modřice, železniční stanice at 18:27). Three buses: at CTP DHL the bus waits at least 2 minutes (the typed minutes leave it none; the real buses wait half an hour).",
      "window": [
       "13:30",
       "16:30"
@@ -3451,7 +3463,7 @@
     "Syrovice",
     "Popovice"
    ],
-   "note": "Modřice, železniční stanice – Bobrava shuttles at 13:05, 14:05, 16:05 and 18:05 (back :18; the 18:05 stays there), and two rounds Rajhrad – Syrovice – Popovice – Rajhrad (12:58, 14:15). The 12:47 from Modřice to Rajhrad and the 15:12 back are the line 511 Rajhrad. The 15:11 Modřice, Agropodnik – smyčka is off the pattern. The 14:37 from Popovice runs on at Rajhrad as 514 to Opatovice (IDS JMK vehicle blocks of 28 Sep 2026, the same trips on 15 Dec); that 514 trip is a slot of 514, so it stays on 514. Simplified: the two rounds are one line of two rows.",
+   "note": "Modřice, železniční stanice – Bobrava shuttles at 13:05, 14:05, 16:05 and 18:05 (back :18), and two rounds Rajhrad – Syrovice – Popovice – Rajhrad (12:58, 14:15). The 12:47 from Modřice to Rajhrad and the 15:12 back are the line 511 Rajhrad. The 15:11 Modřice, Agropodnik – smyčka is off the pattern. The 14:37 from Popovice runs on at Rajhrad as 514 to Opatovice (IDS JMK vehicle blocks of 28 Sep 2026, the same trips in January); that 514 trip is a slot of 514, so it stays on 514. Timetable from 1 January 2027. Simplified: the two rounds are one line of two rows.",
    "sim": [
     {
      "name": "511",
@@ -3479,7 +3491,7 @@
        "lay": 0
       }
      ],
-     "why": "Modřice, železniční stanice – Bobrava, střed, 13 minutes, at 13:05, 14:05, 16:05 and 18:05; back 9 minutes at 13:18, 14:18, 16:18 and 18:18 (no real bus: it closes the round). 1 bus.",
+     "why": "Modřice, železniční stanice – Bobrava, střed, 13 minutes, at 13:05, 14:05, 16:05 and 18:05; back 9 minutes at 13:18, 14:18, 16:18 and 18:18. 1 bus.",
      "window": [
       "13:00",
       "18:30"
@@ -3566,19 +3578,10 @@
        "at": [
         "15:12"
        ],
-       "core_to": "Modřice, smyčka",
-       "lay": 2,
-       "stops": [
-        "Rajhrad, železniční stanice",
-        "Rajhrad, městský úřad",
-        "Modřice, smyčka",
-        "Modřice, Brněnská",
-        "Modřice, železniční stanice"
-       ],
-       "rt": 10
+       "lay": 2
       }
      ],
-     "why": "1 bus: Modřice, železniční stanice 12:47 – Rajhrad, železniční stanice, 11 minutes; back 15:12, 10 minutes (the real one ends at Modřice, smyčka, two stops before).",
+     "why": "1 bus: Modřice, železniční stanice 12:47 – Rajhrad, železniční stanice, 11 minutes; back 15:12, 10 minutes.",
      "window": [
       "12:30",
       "15:30"
@@ -6550,35 +6553,36 @@
   },
   "721330": {
    "core": [
+    "Oslavany, autobusová stanice",
     "Ivančice, náměstí",
     "Třebíč, autobusové nádraží",
     "Jihlava, autobusové nádraží",
     "Praha, ÚAN Florenc"
    ],
-   "note": "Coach 330 Ivančice – Moravský Krumlov – Hrotovice – Třebíč – Jihlava – Humpolec – Praha, run by Autoexpres CZ, Monday to Friday: Ivančice 4:55 to Praha and back 15:20, and half of the line, Třebíč 13:30 to Praha and back 18:30. On Saturday and Sunday one coach each way at other times, which have no slot. The timetable is valid only until 1 January 2027: read it again before typing.",
+   "note": "Coach 330 Oslavany – Ivančice – Moravský Krumlov – Hrotovice – Třebíč – Jihlava – Humpolec – Praha, run by Autoexpres CZ, Monday to Friday: Oslavany 5:00 to Praha and back 15:20, and half of the line, Třebíč 13:30 to Praha and back 18:30. On Saturday and Sunday the coaches run at other times, which have no slot. Timetable from 2 January 2027.",
    "sim": [
     {
-     "name": "330 Ivančice",
+     "name": "330 Oslavany",
      "every": 480,
      "legs": [
       {
-       "fr": "Ivančice, náměstí",
+       "fr": "Oslavany, autobusová stanice",
        "to": "Praha, ÚAN Florenc",
        "at": [
-        "4:55"
+        "5:00"
        ],
        "lay": 2
       },
       {
        "fr": "Praha, ÚAN Florenc",
-       "to": "Ivančice, náměstí",
+       "to": "Oslavany, autobusová stanice",
        "at": [
         "15:20"
        ],
        "lay": 2
       }
      ],
-     "why": "Ivančice, náměstí 4:55 (12:55) – Třebíč – Jihlava – Praha, ÚAN Florenc, 245 minutes; back 15:20, 210 minutes. 2 buses: a coach stands at least 2 hours at each end.",
+     "why": "Oslavany, autobusová stanice 5:00 (13:00) – Třebíč – Jihlava – Praha, ÚAN Florenc, 240 minutes; back 15:20, 220 minutes. 2 buses: a coach stands 2 hours at Oslavany.",
      "window": [
       "12:00",
       "20:00"
@@ -6609,7 +6613,7 @@
        "lay": 2
       }
      ],
-     "why": "Třebíč, autobusové nádraží 13:30 – Jihlava – Praha, ÚAN Florenc, 160 minutes; back 18:30, 150 minutes. 1 bus.",
+     "why": "Třebíč, autobusové nádraží 13:30 – Jihlava – Praha, ÚAN Florenc, 160 minutes; back 18:30, 147 minutes. 1 bus.",
      "window": [
       "12:00",
       "20:00"
@@ -6827,7 +6831,7 @@
   ],
   [
    "511",
-   "The bus from Rajhrad to Popovice leaves 2 minutes early, so that one bus is enough. The real 13:22 from Popovice ends at Rajhrad, hospic, 2 minutes from the station where the typed one ends. No real bus: Bobrava 18:18. No slot: Modřice, Agropodnik 15:11.",
+   "The bus from Rajhrad to Popovice leaves 2 minutes early, so that one bus is enough. The real 13:22 from Popovice ends at Rajhrad, hospic, 2 minutes from the station where the typed one ends. No slot: Modřice, Agropodnik 15:11.",
    "Rajhrad at the real 12:58 and 14:13: 2 buses (here 1)."
   ],
   [
@@ -6852,8 +6856,8 @@
   ],
   [
    "721330",
-   "Every Monday to Friday coach is typed; the Saturday and Sunday ones have no slot. No real coach: Ivančice 12:55 (the 4:55 repeated).",
-   "only the coaches Praha – Ivančice, without those that turn at Třebíč: 2 coaches (here 3)."
+   "Every Monday to Friday coach is typed; the Saturday and Sunday ones have no slot. No real coach: Oslavany 13:00 (the 5:00 repeated).",
+   "only the coaches Praha – Oslavany, without those that turn at Třebíč: 2 coaches (here 3)."
   ]
  ],
  "network_state": [
@@ -6869,8 +6873,8 @@
   ],
   [
    "in",
-   "Coach 330 Praha – Ivančice until 1 January 2027",
-   "Its timetable is valid only until then; read it again before typing."
+   "Coach 330, 509 and 511 from January 2027",
+   "These three cards run the timetables of Tuesday 12 January 2027: 330 from and to Oslavany (from 2 January); 509 and 511 with some trips changed at Modřice, all of 511 by BDS-BUS and ČSAD Kyjov Bus (from 1 January)."
   ],
   [
    "out",

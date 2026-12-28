@@ -6956,7 +6956,7 @@
    "pipeline": "pipeline/kraj",
    "build": "python3 brnensko/scripts/run.py --audits; python3 -I kraj/roster.py brnensko registers/JMK/2026-12-22 --after registers/JMK/2026-12-22/brno_taken <sheets before>; python3 kraj/new_spec.py brnensko --force; python3 kraj/build.py brnensko; python3 kraj/check.py brnensko (from kraj/)",
    "vehicleDay": "seznam-autobusu.cz records 1 Sep – 22 Dec 2026 (registers/JMK/2026-12-22)",
-   "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027)",
+   "networkDate": "CIS JŘ export of 11 Dec 2026, Tue 15 Dec 2026 (trains: JR2027, 11–15 Jan 2027); 330, 509 and 511: Tue 12 Jan 2027 (export of 25 Dec)",
    "notes": "Per-kraj page (kb/plan-per-kraj.md). Reviewed 22 Dec 2026: cards simplified (kb/rules/bus-sheets.md, \"Simplified cards\"), thin lines brought to their real frequency, vehicles reread, each step with a designer, an independent review and a confirmation, then the kraj-wide check (pipeline/audit/kraj_check.py). The design before it: pipeline/_snapshots/jmk-2026-12-22. It keeps its own built marks (kraj/build.py OWN_REGISTER).",
    "publishes": [
     {
@@ -6998,6 +6998,11 @@
      "at": "2026-12-22T23:46:00.000Z",
      "version": 8,
      "note": "S31 with the shuttle Žďár – Nové Město na Moravě as one line, 3 trains; works of 2027"
+    },
+    {
+     "at": "2026-12-28T09:05:00.000Z",
+     "version": 9,
+     "note": "coach 330 from and to Oslavany; 330, 509 and 511 on their timetables of January 2027"
     }
    ]
   },
