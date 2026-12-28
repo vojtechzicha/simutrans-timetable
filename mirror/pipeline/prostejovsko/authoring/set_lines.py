@@ -164,7 +164,7 @@ N['449'] = "The school bus of Ptení at its Monday, Thursday and Friday times. O
 N['935'] = "Konice – Dzbel – Šubířov – Jevíčko, the real afternoon trips."
 N['301'] = ("Konice – Raková – Bohuslavice – Luká – Hvozd every two hours with one bus; the 12:50 from Hvozd is a real minute. The line also stands for the trips of 448 on this road. Simplified: really three buses go out (13:40, 14:21 and 17:15, the last as 448) and three come back, two of them from Luká; only the 12:50 starts at Hvozd. "
   "The 13:40 probably goes on from Luká as 304 to Litovel. Left off: the 12:35 from Konice to Hvozd, where 440 runs, a second bus from Hvozd at 12:50, straight to Luká (12:55), and the 14:24 from Litovel to Kladky (304 on Olomoucko, 440).")
-N['931'] = ("Prostějov – Kojetín every 90 minutes, and one bus to Zlín and back. The 16:50 from Prostějov is a real minute. Simplified: four real buses each way between Prostějov and Kojetín, one of them to Zlín and two from it. The bus that leaves Zlín at 11:30 passes Kojetín at 12:51 and is left off. "
+N['931'] = ("Prostějov – Kojetín every 90 minutes, and one bus to Zlín and back. The 16:50 from Prostějov is a real minute. Simplified: four real buses each way between Prostějov and Kojetín, one of them to Zlín and two from it. The 11:30 from Zlín (Kroměříž 12:30, Prostějov 13:27) is no through bus here: 150 leaves Zlín at 11:25, the 931 of the Kroměřížsko page leaves Kroměříž at 12:30, and this line leaves Kojetín at 13:02. "
   "The other half of 931 (licence 771931, Kroměříž – Kojetín – Prostějov) is on the Kroměřížsko page.")
 N['932'] = (f"Prostějov – Čelčice – Němčice every two hours on each of two roads, from Prostějov about an hour apart, from Němčice about 30 and 90 minutes: 932 by Bedihošť and Čehovice, 932 Skalka by Výšovice and Skalka and on to Dřínov and Unčice. 932 Pivín is two rounds between Skalka, lázně, Ivaň and Pivín. Simplified: the {R('932')} real afternoon trips run on many roads; "
   "those to Obědkovice and Tovačov (13:40, 16:05, back 14:07) are left off: 931, 404 and 405 run there. The line runs on a detour timetable until 1 December 2027.")
@@ -209,7 +209,7 @@ OTHER = {   # another way where it isn't simply the real minutes every 480
  '441': 'every 120 only to Polomí, 1 bus: four each way for the real five.', '931': 'with the 11:30 from Zlín typed too, 1 bus more.',
  '785032': 'one line every 60 to the shopping centre, also 2 buses: eight each way instead of ten.',
  '780853': 'the way back from Hanušovice at 14:55 instead of 17:00, 1 coach.', '449': 'the Tuesday and Wednesday times (15:00, 15:07, 15:15, 15:34), the same 1 bus.'}
-MORE = {'961': ' At 13:45 two buses are typed for one real one.', '931': ' The 11:30 from Zlín is left off.', '785032': ' At 13:55 two buses are typed for one real one.',}
+MORE = {'961': ' At 13:45 two buses are typed for one real one.', '931': ' The 11:30 from Zlín is no through bus.', '785032': ' At 13:55 two buses are typed for one real one.',}
 HAND = {   # lines on real minutes that still differ from the timetable
  '446': ('The bus leaves Vysoká at 15:55; the real one leaves at 15:18 and waits at Kladky, ZŠ until 16:02. The 13:51 from Kladky to Na srdéčku is left off.', 'the real 15:18 from Vysoká; the bus then passes Kladky 37 minutes before the real 16:02.'),
  '447': ('The 13:46 from Konice stands for the 14:03 from Na srdéčku, and the 16:05 reaches Hvozd 14 minutes after the real bus leaves there. The round to Hvozd (12:30, back 12:55) is left off.', 'a line for that round, 1 bus more.'),

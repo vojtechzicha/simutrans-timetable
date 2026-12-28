@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PIPE = os.pa
 OLK = ['olomoucko', 'prostejovsko', 'prerovsko', 'sumpersko-jesenicko', 'zabrezsko']; NEXT = ['blanensko', 'vyskovsko', 'svitavsko', 'kromerizsko']
 EDGE = 'Leaves before 12:00 and passes here just after; the slot that stands for it passes before 12:00, or there is one more after 20:00.'
 WHY = {
- '931/10': 'Leaves Zlín at 11:30, named on card 931. Two rounds to Zlín take 492 of the 480 minutes, so it needs a second bus. 150 runs from Zlín to Kroměříž every half hour and 931 leaves Kojetín at 13:02; only Kroměříž – Kojetín has no bus near it.',
+ '931/10': 'Leaves Zlín at 11:30, named on card 931. Two rounds to Zlín take 492 of the 480 minutes, so it needs a second bus. 150 runs from Zlín to Kroměříž every half hour and 931 leaves Kojetín at 13:02; the 931 of the Kroměřížsko page leaves Kroměříž at 12:30 and reaches Kojetín at 12:55 (since 23 Dec 2026).',
  '440/7': 'The 11:40 from Prostějov; the slot at 11:43 stands for it. Seven real buses pass, six are typed.', '438/9': 'The 11:50 from Prostějov, the only 438 by Nová Dědina, passes there at 12:29; 440 serves it.', '442/6': EDGE, '434/10': EDGE, '405/5': 'Hrubčice counts eight real buses with this one and the 16:05 of 932 to Tovačov, once a day on a road of its own; seven are typed, the 12:05 of 405 Bedihošť for this one.', '408/7': EDGE, '934/30': EDGE + ' It is also the only trip that runs through from Uhřice to Němčice.', '410/9': EDGE,
  '440/21': 'The last bus out (18:50); the typed 18:00 and 19:30 stand on either side of it, the second passes here after 20:00.',
  '440/13': 'Three real buses leave between 13:45 and 15:00; the slots at 13:13 and 14:43 stand for two of them.',
@@ -31,6 +31,7 @@ WHY = {
  '412/43': 'The 13:40 by Vrahovice; the typed 13:40 takes the road of the 12:30. MHD 5 runs to Vrahovice every half hour.', '412/22': 'The 12:21 from Olšany, the one bus of 412 by Kralice, hřbitov; 403 serves that stop.', '412/29': 'The 14:35, a short trip to Olšany; MHD 5 runs to Vrahovice every half hour.',
  '438/15': 'The 14:40 runs on from Konice to Březsko, once a day; 447 Březsko carries that stretch (15:23) and 438 the rest.',
  '447/12': 'The 12:15 from Ospělov, the only trip of 447 by Budětsko; 439 and 440 serve Budětsko.', '447/25': 'The 14:03 from Na srdéčku; its slot starts at Konice and passes Hvozd first.',
+ '785005/21': 'Leaves Čechůvky at 11:43, before the window. Seventeen buses really, sixteen typed: every 30.',
  '785005/37': 'Seventeen buses really, sixteen typed: every 30. Its next slot is ten minutes away.', '785005/58': 'As above; one of the short trips named on card 5 of the town.', '785005/76': 'The 16:26 from the bus station, one of the short trips named on the card.',
  '444/9': 'Leaves Konice at 11:35; the 16:35 is typed.', '440/15': 'Six real buses leave Prostějov between 12:00 and 20:00 and one at 11:40; six slots pass, the last reaches Konice at 20:04.', '433/10': 'The 19:55 from Baldovec, once a day to Protivanov (named on cards 431 and 433).', '301/6': 'The 14:24 from Litovel, a minute before a 304 on the same road (Olomoucko).'}
 sys.path.insert(0, os.path.join(PIPE, 'registers', 'PLK')); import parts as _pt   # village parts and town parts by the timetable's own columns
