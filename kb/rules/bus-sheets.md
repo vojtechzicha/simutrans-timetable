@@ -363,6 +363,8 @@ Owner, 1 Nov 2026: "Do the full PID. Divide it per "oblast" (like Mladoboleslavs
   - *Where the timetable names them* (national JDF export): three marks, different by region, so look for all three before saying "none here": `Navaznosti.txt` rows with "(přímý vůz)" (Královéhradecký 261,
     Pardubický 69, Liberecký, Vysočina, Jihočeský), the same file with "(bez přestupu)" (Moravskoslezský, Vysočina, Zlínský), `Caskody.txt` type `p` "pokračuje na lince" (Jihočeský, Zlínský, Plzeňský, Karlovarský). Olomoucký has none. A `Navaznosti` row without these words is
     only a connection. The same line number running on into itself is one trip in two pieces: type it to its real far end. Ready reader: `registers/HKK/through.py` (22 Dec 2026).
+    Three forms a reader misses easily (28 Dec 2026, Jihočeský): rows that say "přímý spoj" on a waiting mark, line numbers written short (three digits), and trip numbers from an older timetable, which are matched by place and time.
+    Reader with all of them: `registers/JHC/through.py`.
 - **Places of one name (all kraje, 23 Dec 2026; the form is the owner's own in the save).** Two stops in the game can't have the same name. So a place whose name exists twice gets its okres code behind the town: `Kojetice [ME], rozcestí`, `Krupá [RA]` (two capital letters, as the timetable
   data and 1,704 names in the save have them).
   - *When:* the full stop name already stands for another place on any page or in the save. Not every village that has a namesake somewhere.

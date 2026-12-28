@@ -1170,3 +1170,5 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 
 ## 28 Dec — a shorter name can join two stops
 - The pages cut the distance off `rozcestí 0.5`, because the game does not need it. Four times in the Jihočeský kraj and on Domažlicko the distance was all that told two turn-offs of a village apart. After any rule that shortens names, count the names before and after: fewer names = two stops became one.
+- **Read what a script prints as left out.** The reader of the Jihočeský run-on marks reported rows it could not match, and nobody looked: three kinds of marks were missing until two reviewers found them on the pages (28 Dec 2026, `registers/JHC/through.py`).
+- **"No departure missed" is not "the round of the card".** Ex7 to České Budějovice passed every check and would have stood 2 h 41 min at Praha for good. A start test compares each stand with the card, not only the departures (`registers/JHC/try_changes.py --starts`, 28 Dec 2026).
