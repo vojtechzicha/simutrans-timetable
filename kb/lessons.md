@@ -1082,3 +1082,7 @@ The rules themselves are folded into `kb/rules/`; this log keeps the *why*. Deta
 - **A type found later is no change for a built line** when the game has a bus of the same kind: 1469 on 340 is a Crossway LE CITY in the save and a Crossway LE LINE in reality. Look in the save export before writing a change-list entry.
 - **seznam-autobusu.cz shows a browser check to our sessions**, and on 28 Dec three of them stopped there. Nothing waits for that site now: vehicles come from the live maps and the lists on disk, a bus without a plate is shown as chosen,
   and pages that would help are on one list for the owner, who may save them by hand (`registers/_coordinate/resume/REGISTER_PAGES.md` in the pipeline folder).
+- **400 on Mělnicko: the plainest interval would have made buses run in pairs.** Praha – Nový Bor needed every 60 instead of every 120. Every 60 at both ends put 400 towards Praha 5 minutes behind the Varnsdorf bus of the same number, all day. Two minutes in one direction (:25 in even, :55 in odd hours, both real)
+  cost one bus more and keep the buses apart. When a line gets denser, look at the other lines of the same number and road at every main stop, in both directions, before taking the plain interval.
+- **A count of real against typed buses per stop must keep the directions apart.** The first count over Mělnicko named 24 lines as thin; read by hand, the five largest cases among them were right. Print the real and typed times side by side before calling a line thin.
+
