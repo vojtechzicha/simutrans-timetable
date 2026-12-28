@@ -5,7 +5,7 @@ Reader (18 Dec): CIS JŘ bus export of 11 Dec 2026, the version valid on the day
 abroad is never taken for a Czech one; customs points are not stops; a trip is placed on the day of its first Czech call; code X = working
 days, + = Sundays and holidays. 802 is read from the export of 21 Dec 2026 (a version valid from 17 Dec). Coach rule (owner,
 11 Dec 2026): every coach with more than one stop in Czechia is on a sheet; here the coaches the plan gives this page, plus
-the foreign coaches with Brno as their last Czech stop that the plan does not know (000031, 000063, 000329; 000038 since 28 Dec 2026, its records in registers/STC/2026-12-17/records_cr.txt; those with no coach recorded for a year or ever, 000446 too, are in ABROAD).
+the foreign coaches with Brno as their last Czech stop that the plan does not know (000031, 000063, 000329; 000038 and 000145 since 28 Dec 2026, their records in registers/STC/2026-12-17/records_cr.txt and registers/_coordinate/register-pages/READ.md; those with no coach recorded for a year or ever, 000446 too, are in ABROAD).
 
 Cards (22 Dec, kb/rules/bus-sheets.md "Simplified cards"): two rows, there and back between the first and last Czech stop, set by hand in
 CARDS; the script reads the real departures and days, proves that each slot is a real minute, that both ends have the same rate, that no wait
@@ -22,7 +22,7 @@ ZIPS = {x: zipfile.ZipFile(os.path.join(PIPE, 'cr-plan', 'data', 'raw', 'jdf', x
 HOL = {dt.date(2026, 12, 24), dt.date(2026, 12, 25), dt.date(2026, 12, 26), dt.date(2027, 1, 1)}
 ST = json.load(open(os.path.join(PIPE, 'cr-plan', 'data', 'derived', 'structure.json'), encoding='utf-8'))['sheets']['brno-bus']
 COACH = [l for l in ST['lines'] if l['cls'] == 'long'] + \
-        [dict(no=l[3:], lic=[l], op='', name=n, xborder=True, cz=[(t, '', '') for t in ('Plzeň', 'Praha', 'Brno')]) for l, n in (('000031', 'Praha - Roma'), ('000038', 'Praha - Budapest'), ('000063', 'Plzeň - Rachiv'), ('000329', 'Plzeň - Chişinău'))]     # 000329 gives no state codes
+        [dict(no=l[3:], lic=[l], op='', name=n, xborder=True, cz=[(t, '', '') for t in ('Plzeň', 'Praha', 'Brno')]) for l, n in (('000031', 'Praha - Roma'), ('000038', 'Praha - Budapest'), ('000063', 'Plzeň - Rachiv'), ('000145', 'Praha - Černovcy'), ('000329', 'Plzeň - Chişinău'))]     # 000329 gives no state codes
 WANT = {k for l in COACH for k in l['lic']}
 def rows(b_): return list(csv.reader(io.StringIO(b_.decode('cp1250', 'replace').replace(';\r\n', '\n').replace(';\n', '\n'))))
 def d8(s):
@@ -151,6 +151,10 @@ CARDS = [
          days=' every day from 1 January 2027; the timetable of 2026 has only the Sunday coach from Plzeň (see To check).'),
     dict(cid='c-172100', lic='172100', label='100', far='Praha', every=120, A=['12:10'], Z=['11:35'], op='FlixBus', route='', plain=dict(type='Scania Irizar 15M', paint='FlixBus green', pak='CZR-Flixbus-ScaniaIrizar_15M', why='Chosen, not recorded: the FlixBus coach in the pak'),
          lead='simplified to every 2 hours, as the real times wander.', tail='4 of the 7 each way skip Jihlava; the 8:40 from Brno and the 20:35 from Praha also stop at Praha, Roztyly.'),
+    # 145: out it ends at Florenc, back it starts at Želivského: `turn` = the stop where the typed way out ends too, minutes on from the real last stop; `cut`: the way back is read to that town only (Wednesday and Friday it goes on by Olomouc)
+    dict(cid='c-000145', lic='000145', label='145', far='Praha', every=480, A=['3:30'], Z=['15:15'], op='REGABUS', route='Praha – Brno – Černivci', turn=('Praha, Želivského', 45), cut='Brno',
+         lead='every 8 hours at the real minutes.', slot='Every real coach has a slot.', tail='The real coach ends at ÚAN Florenc and starts its way back at Želivského; here it drives on to Želivského and waits there. Beyond Brno it goes on to Černivci, on Wednesdays and Fridays by Olomouc; only the stops from Praha to Brno are typed.',
+         fitA='1 real coach on a Tuesday: 3:30. 170 min to Praha, ÚAN Florenc, then 45 min on to Želivského.'),
     dict(cid='c-721308-olomouc', lic='721308', label='308 Olomouc', far='Olomouc', every=240, A=['13:30'], Z=['14:00'], op='STUDENT AGENCY (RegioJet)', route='Brno – Ostrava',
          lead='every 4 hours, between the coaches of 308 Ostrava and 308 Frýdek-Místek, which stop in Olomouc too.',
          cover={'A': {'8:30': '308 Ostrava', '11:30': '308 Ostrava', '15:30': '308 Frýdek-Místek'}}, tail='The three from Brno are slots of those two cards.'),
@@ -194,15 +198,14 @@ CARDS = [
 ]
 LEFT = {'172101': 'no stop in Brno before 1 July 2027 (Praha – Třebíč): Třebíčsko', '721391': 'timetable of March 2017, no coach recorded, the last timetables of the operator\'s two other licences are from 2017 and 2018'}
 ELSEWHERE = {'721380': 'Zlínsko, card 380 + 811; its extra Friday pair on Kroměřížsko, card 144 + 380', '820811': 'Zlínsko, card 380 + 811'}
-# foreign coaches with Brno as their last Czech stop and no coach recorded for a year or more (registers/PAK/2026-12-22/raw_2026-12-22.txt; 000008, 000013, 000352, 000449, 000470, 000472: registers/STC/2026-12-17/records_cr.txt): group -> licence -> (route, the last record where the page names it)
-ABROAD = {'to Ukraine': {'000013': ('Praha – Izmail', ''), '000449': ('Praha – Kušnitsja', ''), '000470': ('Praha – Mukačevo', ''), '000472': ('Praha – Tjačiv', 'February 2025'), '000049': ('Teplice – Drahovo', ''), '000093': ('Praha – Kyjev', ''), '000133': ('Liberec – Vinnica', ''), '000187': ('Turnov – Tjačiv', ''), '000255': ('Karlovy Vary – Kyjev', ''), '000282': ('Liberec – Tjačiv', ''),
+# foreign coaches with Brno as their last Czech stop and no coach recorded for a year or more (registers/PAK/2026-12-22/raw_2026-12-22.txt; 000008, 000013, 000352, 000449, 000470, 000472: registers/STC/2026-12-17/records_cr.txt; 000129, 000164, 000175, 000177, 000194: registers/_coordinate/register-pages/READ.md): group -> licence -> (route, the last record where the page names it)
+ABROAD = {'to Ukraine': {'000013': ('Praha – Izmail', ''), '000449': ('Praha – Kušnitsja', ''), '000470': ('Praha – Mukačevo', ''), '000472': ('Praha – Tjačiv', 'February 2025'), '000129': ('Praha – Charkov', ''), '000164': ('Praha – Dubove', ''), '000194': ('Praha – Chust', '19 Aug 2023'), '000049': ('Teplice – Drahovo', ''), '000093': ('Praha – Kyjev', ''), '000133': ('Liberec – Vinnica', ''), '000187': ('Turnov – Tjačiv', ''), '000255': ('Karlovy Vary – Kyjev', ''), '000282': ('Liberec – Tjačiv', ''),
                          '000293': ('Liberec – Odesa', ''), '000295': ('Praha – Drahovo', '26 Nov 2025'), '000302': ('České Budějovice – Drahovo', ''), '000437': ('Praha – Drahovo', ''), '000444': ('Liberec – Rachiv', ''), '000446': ('Jablonec nad Nisou – Praha – Brno – Odesa', ''),
                          '000509': ('Praha – Siněvir', ''), '000512': ('Praha – Svaljava', '')},
-          'to Moldova': {'000143': ('Praha – Chișinău', ''), '000150': ('Praha – Chișinău', ''), '000237': ('Plzeň – Chișinău', ''), '000304': ('Praha – Chișinău', '')},
-          'others': {'000008': ('Praha – Banská Bystrica', ''), '000352': ('Praha – Siófok', ''), '000154': ('Praha – Ohrid', ''), '000206': ('Praha – Heiligenblut', '10 Dec 2025'), '000260': ('Ivano-Frankivsk – Praha – Frankfurt am Main', '17 Mar 2024')},
+          'to Moldova': {'000175': ('Praha – Orhei', '4 Mar 2022'), '000143': ('Praha – Chișinău', ''), '000150': ('Praha – Chișinău', ''), '000237': ('Plzeň – Chișinău', ''), '000304': ('Praha – Chișinău', '')},
+          'others': {'000177': ('Praha – Bratislava', ''), '000008': ('Praha – Banská Bystrica', ''), '000352': ('Praha – Siófok', ''), '000154': ('Praha – Ohrid', ''), '000206': ('Praha – Heiligenblut', '10 Dec 2025'), '000260': ('Ivano-Frankivsk – Praha – Frankfurt am Main', '17 Mar 2024')},
           'FlixBus': {'000192': ('Sarajevo – Praha – Bremen', ''), '000269': ('Praha – Budapest', '')}}
-# not read in the register yet, 28 Dec 2026 (registers/_coordinate/resume/REGISTER_PAGES.md): named under Left out as not known
-UNREAD = {'000129': 'Praha – Charkov', '000145': 'Praha – Černovcy', '000164': 'Praha – Dubove', '000175': 'Praha – Orhei', '000177': 'Praha – Bratislava', '000194': 'Praha – Chust'}
+UNREAD = {}                                                     # licence -> route of coaches nobody has looked up yet: named so under Left out (none since 28 Dec 2026)
 LAY = 5                                                        # the least wait at an end, min
 WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 WEEK = [dt.date(2026, 12, 14) + dt.timedelta(k) for k in range(7)]
@@ -244,7 +247,7 @@ def pakof(s):
         return name, False, 'drawn, not installed yet: ' + name
     return name, False, s if not name else 'to draw: ' + name
 for l_ in ELSEWHERE: REC.pop(l_)                                  # 380 + 811 and its coaches are on Zlínsko
-ALLREC = {'800802', '000031', '000038', '000063', '000329'}                # counted over all records of the line, not since 1 Sep
+ALLREC = {'800802', '000031', '000038', '000063', '000145', '000329'}                # counted over all records of the line, not since 1 Sep
 _pl = [c['plate'] for v in REC.values() for c in v]; assert len(_pl) == len(set(_pl)), 'a coach recorded on two lines'
 assert [c['label'] for c in CARDS if not REC.get(c['lic'])] == ['100'], 'a card of a line with no recorded coach'     # only FlixBus, whose records are on a page of their own; its card names the coach (plain)
 
@@ -252,6 +255,7 @@ assert [c['label'] for c in CARDS if not REC.get(c['lic'])] == ['100'], 'a card 
 def ref_trips(card, line):
     """per direction (A from Brno, Z to Brno): the day read, its trips with the most common pair of ends, and every day's departures"""
     CT = [(d, t, [(nice(s), a, dp) for s, a, dp in mono(cz_of(t, line))]) for d, t in czech_trips(card['lic'], line)]
+    if card.get('cut'): CT = [(d, t, c[:max(i for i, x in enumerate(c) if x[0].startswith(card['cut'])) + 1] if not c[0][0].startswith(card['cut']) else c) for d, t, c in CT]
     out = {}; ref, week = (REFJ, JAN) if card['lic'] in NEWYEAR else (REF, WEEK)
     for k in 'AZ':
         mine = [(d, c) for d, t, c in CT if (c[0][0].startswith('Brno') and c[-1][0].startswith(card['far'])) == (k == 'A') and {c[0][0].split(',')[0], c[-1][0].split(',')[0]} == {'Brno', FAR[card['cid']]}]
@@ -264,6 +268,7 @@ def ref_trips(card, line):
         for d, c in mine:
             if d in week and (c[0][0], c[-1][0]) == ends: wk[c[0][2] % 1440].add(d.weekday())
         out[k] = dict(day=day, fr=ends[0], to=ends[1], stops=list(top), run=run, deps=sorted({c[0][2] % 1440 for c in L}), week={m: sorted(v) for m, v in sorted(wk.items())})
+    if card.get('turn'): st_, m_ = card['turn']; out['A']['stops'].append(st_); out['A']['to'] = st_; out['A']['run'] += m_
     return out
 def road_trips(card, line):
     """as ref_trips, for 802 (one road, whatever the other end): the trips of the weekday `ref`; the way back in minutes of the far end, worked back from `at`"""
