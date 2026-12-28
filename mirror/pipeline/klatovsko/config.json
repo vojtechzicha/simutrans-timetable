@@ -404,6 +404,7 @@
   "Dolany (okres Klatovy),náves": "Dolany, náves",
   "Dolany (okres Klatovy),u has.zbroj.": "Dolany, u hasičské zbrojnice",
   "Dražovice": "Dražovice [KT]",
+  "Frymburk": "Frymburk [KT]",
   "Hradiště (okres Plzeň-jih),Bezděkov": "Hradiště, Bezděkov",
   "Hrádek (okres Klatovy),Kašovice": "Hrádek, Kašovice",
   "Hrádek (okres Klatovy),Odolenov,rozc.2.0": "Hrádek, Odolenov, rozcestí 2.0",
@@ -420,7 +421,8 @@
   "Podmokly (okres Klatovy)": "Podmokly [KT]",
   "Slatina (okres Klatovy)": "Slatina [KT]",
   "Slatina (okres Klatovy),lom": "Slatina, lom",
-  "Slatina (okres Klatovy),rozc.1.0": "Slatina, rozcestí 1.0"
+  "Slatina (okres Klatovy),rozc.1.0": "Slatina, rozcestí 1.0",
+  "Záboří": "Záboří [ST]"
  },
  "jdf": {
   "zip": "../cr-plan/data/raw/jdf/2026-12-22/JDF_bus.zip",
@@ -4126,7 +4128,7 @@
         "Kejnice, Karlovce, rozcestí 0.5",
         "Kejnice",
         "Kejnice, rozcestí 1.5",
-        "Frymburk",
+        "Frymburk [KT]",
         "Nezamyslice [KT]"
        ],
        "rt": 28,
@@ -4143,7 +4145,7 @@
        "to": "Horažďovice, železniční stanice",
        "stops": [
         "Nezamyslice [KT]",
-        "Frymburk",
+        "Frymburk [KT]",
         "Kejnice, rozcestí 1.5",
         "Kejnice",
         "Kejnice, Karlovce, rozcestí 0.5",
@@ -4305,7 +4307,7 @@
     "Horažďovice, železniční stanice",
     "Horažďovice, předměstí železniční stanice",
     "Mečichov",
-    "Záboří"
+    "Záboří [ST]"
    ],
    "note": "Horažďovice – Mečichov – Záboří every 80 minutes. Two operators share the number: ČSAD AUTOBUSY České Budějovice and ARRIVA. Simplified: every bus goes round by Hlupín and Mečichov; really the 12:30 out and four of the six buses back take the straight road, 12 minutes shorter.",
    "sim": [
@@ -4315,7 +4317,7 @@
      "legs": [
       {
        "fr": "Horažďovice, železniční stanice",
-       "to": "Záboří",
+       "to": "Záboří [ST]",
        "stops": [
         "Horažďovice, železniční stanice",
         "Horažďovice, u ÚNZ",
@@ -4329,7 +4331,7 @@
         "Horažďovice, Komušín",
         "Velký Bor, Slivonice",
         "Čečelovice",
-        "Záboří"
+        "Záboří [ST]"
        ],
        "rt": 31,
        "lay": 2,
@@ -4339,10 +4341,10 @@
        ]
       },
       {
-       "fr": "Záboří",
+       "fr": "Záboří [ST]",
        "to": "Horažďovice, železniční stanice",
        "stops": [
-        "Záboří",
+        "Záboří [ST]",
         "Čečelovice",
         "Velký Bor, Slivonice",
         "Horažďovice, Komušín",
@@ -4364,7 +4366,7 @@
        ]
       }
      ],
-     "why": "Every 80, 1 bus: Horažďovice 12:07, 13:27, 14:47, 16:07, 17:27 and 18:47 – Hlupín – Mečichov – Záboří, 31 minutes; back 12:42, 14:02, 15:22, 16:42, 18:02 and 19:22, 32 minutes."
+     "why": "Every 80, 1 bus: Horažďovice 12:07, 13:27, 14:47, 16:07, 17:27 and 18:47 – Hlupín – Mečichov – Záboří [ST], 31 minutes; back 12:42, 14:02, 15:22, 16:42, 18:02 and 19:22, 32 minutes."
     }
    ]
   },

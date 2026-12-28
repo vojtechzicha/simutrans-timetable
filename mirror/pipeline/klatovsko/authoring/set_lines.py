@@ -6,17 +6,18 @@ name among the line's own stops, so a renamed stop stops the run. Edit and rerun
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PIPE = os.path.dirname(ROOT); P = os.path.join(ROOT, 'config.json')
 sys.argv = sys.argv[:1]; os.environ['ODIS_BASE'] = ROOT; sys.path.insert(0, os.path.join(PIPE, 'odis-regional-hko', 'scripts'))
-import lib
+import lib, re
 T = lib.load('trips.json')
 for tr in T.values():
     for t in tr: t['S'] = [lib.AL(lib.nm(x)) for x in t['stops']]
 c = json.load(open(P, encoding='utf-8')); LINES = {}; CUR = None
 hm = lambda m: '%d:%02d' % (m // 60 % 24, m % 60)
+bare = lambda s: re.sub(r' \[[A-Z]{2}\]', '', s)          # a stop is found without its okres code
 def S(key, L=None):
     """the full name of a stop from a part of it, among the stops of the line"""
     pool = sorted({s for t in T[L or CUR] for s in t['S']})
     if key in pool: return key
-    hit = [s for s in pool if key in s]
+    hit = [s for s in pool if bare(s) == bare(key)] or [s for s in pool if key in s]
     assert len(hit) == 1, f'{L or CUR} {key}: {hit}'
     return hit[0]
 def trip(sp, L=None):
