@@ -1,0 +1,75 @@
+{
+ "head": [
+  "Timetable: CIS JŘ bus and city exports of 22 Dec 2026, read for Tuesday 12 January 2027. All 20 licences of `scope.json` are read, every trip runs on all five workdays, and the trip counts equal the plan's.",
+  "Versions: 525303 `6260.zip`, 525314 `5024.zip`, 525317 `7743.zip` (13 Dec 2026 – 11 Dec 2027). Their other versions (`5086`, `5344`, `3221`, to 31 December) have the same trips without the stop Riegrova, 303 up to 4 minutes later on its way; the works ended on 22 December (`works.md`). `3607.zip` of 525303 (from 13 July 2026, no Jezero) is a dead version: the January timetables of 303 and 314 both run to Jezero.",
+  "There was no draft. No line of the save has a time here, so every line was free. The lines are set in `authoring/set_lines.py`; `authoring/measure.py` measures the shared roads."
+ ],
+ "totals": [
+  "At the busiest minute of the afternoon (14:43) 24 real vehicles are on the road at once, 3 minutes of turn counted: 9 trolleybuses (14:13) and 16 buses (14:55), not counting those that wait longer at a terminal. The trolleybuses' own timetable needs 11 with its waits."
+ ],
+ "decisions": [
+  "**Trolleybuses on their real minutes.** Between 13:00 and 18:00 all six are exact clock-face lines that pass Kamenná every 7 or 8 minutes towards the centre and every 5 to 10 back. 350 and 351 have six trips each way, so every 80 would be nearer in number; they stay every 60, because any other interval breaks that spacing.",
+  "**350 + 351 and 352 + 353 are one Simutrans line each.** The shared need count (`slot_need`, turns of 2 minutes) gives 2 trolleybuses for each of the four lines alone, because each waits 24 to 46 minutes at both ends: 8. In pairs they need 3 + 3 = 6. The export names no run-on, so this is switching: everyone gets off at Písečná. The whole day's trips chained first in, first out at the terminals also give 6 vehicles, which change between 352 and 353 or 350 and 351 at Písečná at most turns. Four rows, one value each.",
+  "**340 and 350 / 352 stay apart at poliklinika**, where every trolleybus waits 24 minutes: no exchange of numbers there saves one.",
+  "**Rings:** 341 (Jirkov, Horník), 307 (Vodní) and 314 (poliklinika) start and end at one stop, the arrival-only last stop has the same name, and the network map of the city's transport plan 2026–2030 draws one terminal and calls them okružní. One row each, nobody has to get off.",
+  "**307 every 45.** Nine real rounds: every 60 types eight, every 40 needs a second bus, because the round by Železárny and V Loužích takes 39 minutes.",
+  "**309 Nové Spořice is a circuit of four rows, every 120.** Really six buses out and five back, four and three of them at Masokombinát and two and two at Vodní. Two rows to Vodní every 60 would take the direct bus from Masokombinát and leave Masokombinát one departure short; the circuit gives both ends their number with the same one bus. Its minutes are the real 14:40, 15:16, 15:45 and 16:14.",
+  "**314 every 90 (after the review; every 60 before).** Four real rounds between 14:30 and 17:05. Every 90 types five, none of the real ones more than 35 minutes from a slot, with 1 bus. Every 120 types four but leaves the 15:25 55 minutes off; every 60 types eight. Every 60 stands under To check.",
+  "**Every bus goes the longer way** where only some do and it costs no bus: 303 to Jezero by SD aréna and Aquasvět, 306 to Globus (on the way out by Povodí Ohře, as the real 14:40; back straight, as the 16:00), 307 by Železárny and V Loužích (as the 14:34), 308 by Průmyslová zóna I (as the 13:30 and the 14:10), 309 from Černovice by PZ Nové Spořice (as the 14:11), 313 by Březenec (as the 15:40 and the 15:19), 317 to Přečaply by Průmyslová zóna II.",
+  "**317 by Průmyslová zóna II both ways** joins two roads: the 14:00 and the 14:20 to Přečaply with the 12:50 and the 13:22, which turn at the zone. Dukelská II – zone (2 minutes) is run by 317, Důl Jana Žižky – zone (1 minute) by 312; from the zone to Důl Jana Žižky no real bus runs. The other way would be one more every-480 line and one more bus for two trips.",
+  "**Names:** the numbers 301–353 stand on no other line of the kraj, so the lines carry no town."
+ ],
+ "lines": {
+  "340": "Exact but for the 12:28 and the hourly evening. Every 40 would type 12 of 14.",
+  "341": "All 13 real rounds are exact; 12:33, 18:33 and 19:33 are extra. Its way back to Jirkov (Lipská I – Horník) is 15 minutes behind 340 and between 350 and 352.",
+  "350": "See decision 1 and 2. The 18:25 and the 19:00 are bent (7 and 20 minutes).",
+  "351": "All 12 real trips exact. On the card of 350.",
+  "352": "See decision 2. 13 of 16 real trips exact, the others 6 to 12 minutes.",
+  "353": "12 of 16 exact, the others 4 to 8 minutes. On the card of 352.",
+  "301": "Every 30 is the plainest interval with at least 14. Globus :25/:55 are the real minutes of six buses. Jirkov :05/:35: ten of 14 real buses within 5 minutes, and 8 minutes ahead of 302 towards Kostnická (Březenecká I :56 and :04); at :10/:40 (four exact) 302 would follow 3 minutes behind all afternoon, at :00/:30 (five exact) 301 would ride with 341 from Dvořákova to Březenecká I. The 13:50 and the 14:55 from Kadaňská kaplička run 2 minutes ahead of the bus from Globus and are left to its slot: 16 typed for 16 real.",
+  "302": "Exact.",
+  "303": "Every 40 would type 12 for 13. All in one line, 2 buses; the real ends Aquasvět, SD aréna and Zadní Vinohrady lie on the way.",
+  "304": "Podhorská :32 and poliklinika :10 are the real 14:32, 15:32, 14:10, 15:10 and 18:10.",
+  "306": "Four each way: every 120. The bus stands 50 minutes at Globus, as the real one does from 15:10 to 16:00.",
+  "307": "See decision 5. V Loužích and Železárny have no other bus.",
+  "308": "Ten to Droužkovice and nine back: every 40 (12). The 15:05 to u pekárny and the 16:10 from Pražská are slots. The morning buses to Březno have no slot; 565 stops there.",
+  "309": "See decision 6. Černovice every 60 (8 for 7). From Masokombinát 12 for 9, to it 12 for 8, Vodní 4 for 4 each way. Not kept: the direct bus between Černovice and Vodní (two each way).",
+  "310": "One morning trip, left out.",
+  "312": "Two trips: exact, every 480. The repeats fall on the real 5:30 and near the 21:20, 6:10 and 22:15.",
+  "313": "With Březenec the round takes 27 + 25 minutes and still fits the real minutes of both ends (:47, :19) with 1 bus. Back in Jirkov it runs 10 minutes ahead of 316 (really 17): the wait there is 21 minutes instead of 18; a line on its real minutes stays.",
+  "314": "See decision 7. At Mostecká it is 7 minutes behind 303; on the minutes of the real 15:25 and 16:25 it would leave together with it.",
+  "316": "Exact.",
+  "317": "Every 90 gives five or six for five. The 16:00, 17:30, 15:00 and 18:00 are exact."
+ },
+ "roads": [
+  "`authoring/measure.py`: 2,898 ordered pairs of stops have a direct town bus 12:00–20:00. The mean wait over all of them (weighted by the square root of the real departures) is 28.0 minutes really and 21.4 as typed. 2,384 pairs are shorter; nine are 3 to 4 minutes longer, all of them 306 between Severka and Autoškola, where a fifth real trip is the end of the 11:50.",
+  "22 pairs lose their direct bus: Spořice and the bus station to Železárny and u hřbitova (307 calls there at the start of its round; stay on at Vodní), and Černovice to Vodní and Křivá and back (change at Palackého: 4 to 19 minutes on the way out, 5 to 9 on the way back).",
+  "With the real trips of the regional lines of Lounsko · Chomutovsko on both sides (343 shared pairs) no pair is worse by more than 2 minutes. 317 leaves Údlice at :00 and :30, 2 minutes ahead of the real 732 (:02) and 569 (:32), as the real 317 does at 15:00, 17:00 and 18:00.",
+  "| Stop, direction | minutes past the hour |",
+  "|---|---|",
+  "| Kamenná to the centre | 340 :32 :02, 351 :09, 341 :17 :47, 353 :24, 350 :39, 352 :54; 301 :21 :51, 302 :59 |",
+  "| Kamenná to Jirkov / Písečná | 340 :03 :33, 351 :11, 341 :18 :48, 353 :28, 350 :40, 352 :55; 301 :44 :14, 302 :37 |",
+  "| Březenecká I to Kostnická | 302 :04, 301 :26 :56 |",
+  "| Severka to Palackého | 303 :25 :55; 308 every 40 (12:29, 13:09 …) |",
+  "| Mostecká to Zadní Vinohrady | 303 :34 :04, 314 13:11, 14:41, 16:11 … |",
+  "| u pekárny to Kadaňská | 309 Černovice :48, 309 Nové Spořice :18 |"
+ ],
+ "checks": [
+  "- `run.py --audits`: Step 4 has 8 rows ok, 29 EMPTY and 2 MORE: an interval that is a little denser than the real buses always has slots without one; no row has fewer slots than real buses. `branch_check` and `path_check` each flag one slot, 309 Černovice 19:11: the real 19:13 ends at Vodní (named under To check). `passing_check` lists the trips more than 3 minutes from a slot of the bent lines 301, 303, 304, 307, 308, 309 and 317; all are counted in the table above.",
+  "- `simplify_check` against the design before the review: only 314 changed; 0 lines over the limit, 2 SWITCH (350 + 351 and 352 + 353, decision 2), 0 stops lost; LOST names 314's 15:25 and 16:25, now 35 and 25 minutes from a slot (decision 7).",
+  "- `thin_both`: none. `village_check`: 0 of 7. `far_check`: none. `share_check`: 0 rows. `registers/PLK/settle_check.py --min 2`: 0 rows for this page alone; with Lounsko · Chomutovsko eight rows have a trip of this page, all Údlice – Chomutov, where 317 types five and six buses for four real ones and the buses missing are regional ones (389 among them, which that page does not type). `oneway_check`: four stretches with one bus less than really (17 / 16, 17 / 16, 17 / 16, 5 / 4): 301's extra buses, and trips of 352 and 306 that pass just inside the edge of the window.",
+  "- `spacing_check`: 2 pairs, `spacing6.py`: 11 pairs, all left out by the tool because the wait is no longer than really. With a trolleybus every 5 to 10 minutes a bus cannot keep 6 minutes from all of them.",
+  "- `fast_check`: no fast bus. `double_check`: 301 and 316 pass Moravská 2 minutes apart for Jirkov, on different roads.",
+  "- By hand: all 115 afternoon stops and every stop served 12:00–20:00 are on a line."
+ ],
+ "left": [
+  "- 310: one bus on schoolday mornings. 311: 24 and 31 December only (its licence 525311 is not in the plan).",
+  "- 308's two morning buses to Březno and 309's 8:26 to Globus, 312's morning buses at 6:30 and 7:30.",
+  "- 301's two buses from Kadaňská kaplička."
+ ],
+ "open": [
+  "- Whether the real trolleybuses change between 350 and 351 and between 352 and 353 at Písečná is read from the turn times only; the operator publishes no vehicle positions.",
+  "- Whether a bus can drive from Průmyslová zóna II straight to Důl Jana Žižky (only the other way is in the timetable).",
+  "- The spacing with the draft lines of Lounsko · Chomutovsko: `spacing6.py` over both pages names no pair with a line of this page. Run it again when that page is final."
+ ]
+}

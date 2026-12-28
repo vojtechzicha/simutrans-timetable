@@ -1,0 +1,43 @@
+
+usti: 72 (every 30) + usti: 73 (every 60)
+   Ústí nad Labem, Nové Předlice -> Ústí nad Labem, Mírové náměstí: 8 together; mean wait real 10, typed 15 min; different departures real 27, typed 16
+   Ústí nad Labem, Nové Předlice -> Ústí nad Labem, Mírové náměstí: 8 together; mean wait real 10, typed 15 min; different departures real 27, typed 16
+      shift 73 by -2: wait here -3.3 min, its fit 14.5 -> 14.5, worst other road +0.7
+      shift 72 by +1: wait here -2.6 min, its fit 6.4 -> 6.3, worst other road +0.3
+
+decinsko-ustecko: 454 (every 60) + usti: 77 (every 60)
+   Ústí nad Labem, Nové Předlice -> Ústí nad Labem, Elba: 8 together; mean wait real 14, typed 16 min; different departures real 20, typed 16
+      shift 77 by -23: wait here -6.0 min, its fit 13.6 -> 15.9, worst other road +0.9
+      shift 454 by +1: wait here -1.8 min, its fit 0.3 -> 1.3, worst other road +0.2
+
+decinsko-ustecko: MHD Děčín 202 (every 20) + decinsko-ustecko: MHD Děčín 209 (every 40)
+   Děčín, hlavní nádraží -> Děčín, Zámecký rybník: 5 together; mean wait real 5, typed 5 min; different departures real 57, typed 54
+   Děčín, hlavní nádraží -> Děčín, Kaufland: 6 together; mean wait real 10, typed 10 min; different departures real 29, typed 24
+   Děčín, Kaufland -> Děčín, Labské nábřeží: 10 together; mean wait real 9, typed 10 min; different departures real 35, typed 24
+      no shift spreads it without spoiling the minutes or another road
+
+decinsko-ustecko: 404 (every 120) + decinsko-ustecko: 407 (every 60)
+   Krásná Lípa, Zahrady, rozcestí -> Krásná Lípa, Krásný Buk: 4 together; mean wait real 36, typed 29 min; different departures real 8, typed 8
+   Krásná Lípa, Krásný Buk -> Krásná Lípa, Kyjovská: 4 together; mean wait real 35, typed 29 min; different departures real 9, typed 8
+      shift 404 by +9: wait here -3.8 min, its fit 4.3 -> 4.7, worst other road +0.7
+      shift 407 by +1: wait here -1.8 min, its fit 0.7 -> 1.7, worst other road +0.6
+
+usti: 72 (every 30) + usti: 77 (every 60)
+   Ústí nad Labem, Severní Terasa -> Ústí nad Labem, Nové Předlice: 4 together; mean wait real 16, typed 15 min; different departures real 18, typed 16
+   Ústí nad Labem, Severní Terasa -> Ústí nad Labem, Nové Předlice: 4 together; mean wait real 16, typed 15 min; different departures real 18, typed 16
+   Ústí nad Labem, Nové Předlice -> Ústí nad Labem, Severní Terasa: 8 together; mean wait real 15, typed 11 min; different departures real 26, typed 24
+      shift 77 by +4: wait here -3.6 min, its fit 13.6 -> 13.8, worst other road +1.0
+      shift 72 by -5: wait here -4.0 min, its fit 6.4 -> 7.6, worst other road +0.5
+
+usti: 77 (every 60) + usti: 90 (every 60)
+   Ústí nad Labem, Klíše lázně -> Trmice, Globus: 5 together; mean wait real 16, typed 15 min; different departures real 17, typed 16
+      shift 77 by +22: wait here -5.8 min, its fit 13.6 -> 15.2, worst other road +0.9
+      shift 90 by +2: wait here -1.3 min, its fit 5.0 -> 6.1, worst other road +0.6
+
+usti: 77 (every 60) + usti: 78 (every 60)
+   Ústí nad Labem, Klíše Hvězda -> Trmice, Václavské náměstí: 6 together; mean wait real 17, typed 15 min; different departures real 14, typed 16
+   Trmice, Václavské náměstí -> Ústí nad Labem, Klíše Hvězda: 6 together; mean wait real 20, typed 17 min; different departures real 13, typed 16
+      shift 77 by -23: wait here -5.1 min, its fit 13.6 -> 15.9, worst other road +0.9
+      shift 78 by -2: wait here -1.5 min, its fit 8.0 -> 8.7, worst other road +0.9
+
+80 pairs leave together 4 times or more; 73 of them left out: the wait is no longer than really, and no shift shortens it by 3 minutes (--all shows them)

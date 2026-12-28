@@ -1,0 +1,224 @@
+{
+ "slug": "usti",
+ "page_title": "Ústí nad Labem (city)",
+ "output": "Ústí nad Labem (city).html",
+ "title": "Ústí nad Labem (city)",
+ "eyebrow": "Ústecký kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles recorded on 23 December 2026",
+ "lede": "The trolleybuses and buses of Ústí nad Labem.",
+ "stats": [],
+ "how": [
+  "<b>Typing the lines.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Vehicles:</b> a green frame is a real vehicle recorded on the line. A dashed one is chosen: none was recorded there, so it is one of the operator's, the longest on the busiest lines.",
+  "<b>Timetable day:</b> the lines are read on Tuesday 12 January 2027, a normal school day of the timetable of 2 January 2027.",
+  "<b>The Beneš bridge</b> is closed until the end of May 2027 at the latest. 73, 79, 80, 81, 83 and 92 cross the Elbe on the Mariánský bridge, as in their timetables now.",
+  "<b>Trolleybuses:</b> 70, 72 + 88, 76, 80, 84, 87 and 88 need wires on their whole road; for 72 + 88 that includes Stavbařů – Orlická – Stříbrnická – V Rokli. 71, 72, 73 and 74 + 75 have battery trolleybuses, which can also run where there is no wire."
+ ],
+ "groups": [
+  {
+   "id": "trolley",
+   "label": "Trolleybuses",
+   "title": "Trolleybuses",
+   "mode": "trolley",
+   "cards": [
+    [
+     "%ulk",
+     "l-070",
+     {
+      "sheet": "usti",
+      "label": "70"
+     }
+    ],
+    [
+     "%ulk",
+     "l-071",
+     {
+      "sheet": "usti",
+      "label": "71"
+     }
+    ],
+    [
+     "%ulk",
+     "l-072",
+     {
+      "sheet": "usti",
+      "label": "72"
+     }
+    ],
+    [
+     "%ulk",
+     "l-073",
+     {
+      "sheet": "usti",
+      "label": "73"
+     }
+    ],
+    [
+     "%ulk",
+     "l-074",
+     {
+      "label": "74 + 75",
+      "sheet": "usti"
+     }
+    ],
+    [
+     "%ulk",
+     "l-076",
+     {
+      "sheet": "usti",
+      "label": "76"
+     }
+    ],
+    [
+     "%ulk",
+     "l-080",
+     {
+      "sheet": "usti",
+      "label": "80"
+     }
+    ],
+    [
+     "%ulk",
+     "l-084",
+     {
+      "sheet": "usti",
+      "label": "84"
+     }
+    ],
+    [
+     "%ulk",
+     "l-087",
+     {
+      "sheet": "usti",
+      "label": "87"
+     }
+    ],
+    [
+     "%ulk",
+     "l-088",
+     {
+      "sheet": "usti",
+      "label": "88"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "%ulk",
+     "l-077",
+     {
+      "sheet": "usti",
+      "label": "77"
+     }
+    ],
+    [
+     "%ulk",
+     "l-078",
+     {
+      "sheet": "usti",
+      "label": "78"
+     }
+    ],
+    [
+     "%ulk",
+     "l-079",
+     {
+      "sheet": "usti",
+      "label": "79"
+     }
+    ],
+    [
+     "%ulk",
+     "l-081",
+     {
+      "sheet": "usti",
+      "label": "81"
+     }
+    ],
+    [
+     "%ulk",
+     "l-083",
+     {
+      "sheet": "usti",
+      "label": "83"
+     }
+    ],
+    [
+     "%ulk",
+     "l-085",
+     {
+      "sheet": "usti",
+      "label": "85"
+     }
+    ],
+    [
+     "%ulk",
+     "l-086",
+     {
+      "sheet": "usti",
+      "label": "86"
+     }
+    ],
+    [
+     "%ulk",
+     "l-089",
+     {
+      "sheet": "usti",
+      "label": "89"
+     }
+    ],
+    [
+     "%ulk",
+     "l-090",
+     {
+      "sheet": "usti",
+      "label": "90"
+     }
+    ],
+    [
+     "%ulk",
+     "l-092",
+     {
+      "sheet": "usti",
+      "label": "92"
+     }
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\">Your save of 28 Dec has no town line of Ústí nad Labem; every card here is new. It already has 15 stops of these lines, which no line uses: 14 on the roads to Vaňov and Brná, and Přístav on the road to Krásné Březno. The cards call them by the same names: Cukrovar, Čajkovského, Hřbitov, Karla Maye, Kotva, Pražská, Přístav, Sebuzín, Sebuzín, přívoz, Třebízského, U vodopádu, Vaňov, Vodárna, Zdymadla and Církvice. The stations Ústí nad Labem-Střekov and Sebuzín have a bus stop too: it is the stop Střekov nádraží and Sebuzín, nádraží of the cards.</p>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">12 entries. Every line runs all day as in its own busiest two hours of the afternoon, nearly all of them on the real minutes; 78 is set to a plain interval between 12:00 and 20:00. The list names the lines that are simpler than the real ones or could be split or joined, how far off they are, and what the other way costs. Each card still lists the real departures.</p><details class=\"sub\"><summary>The 12 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>Trolleybus 71:</b> 71 every 15, 6 trolleybuses. It leaves Vozovna DP in the minute it comes, as the real ones do. If it runs late there, it misses its slot. The other way: from Skalka 2 minutes earlier (:10, Offset 9), also 6 trolleybuses, with 2 minutes at Vozovna DP and 14 at Skalka.</p><p class=\"sub\"><b>Trolleybus 72:</b> The rounds 72 + 88 leave Severní Terasa every 90 minutes, five each way round between 12:00 and 20:00, really four and five. The real ones run at uneven times (they are on the card), up to 41 minutes off. The other way: The real nine times, every 480 minutes, 2 trolleybuses instead of 1.</p><p class=\"sub\"><b>Trolleybus 74:</b> 74 and 75 are one line, 7 trolleybuses. The minutes at the shopping centre fit a change from one to the other in every round of the afternoon peak, but whether the real trolleybuses do it is not known. The other way: Two lines with the same values, 4 + 4 trolleybuses.</p><p class=\"sub\"><b>Trolleybus 80:</b> 80 and 88 are two lines, 6 + 5 trolleybuses; each waits 11 minutes at Mírová. The other way: One line with four rows and the same values, which changes from 80 to 88 at Mírová, 10 trolleybuses.</p><p class=\"sub\"><b>Bus 77:</b> Towards Václavské náměstí the bus by Metal and Jezero Milada leaves Severní Terasa at :06 and the straight one at :36. The real 15:05 and 16:05 go straight, the 15:35 and 16:37 by Jezero Milada. The other way: The other way round, 4 buses instead of 3.</p><p class=\"sub\"><b>Bus 78:</b> Every 60 minutes, 1 bus. The 14:15, 14:45, 15:15 and 15:45 are exact, the other real ones up to 29 minutes off. After them only the bus of 86 going home runs, here every hour. The other way: The nine real trips, every 480 minutes, 2 buses.</p><p class=\"sub\"><b>Bus 79:</b> In turn to Kojetice and to Nové krematorium. The real 14:51 goes to Kojetice too, so 79 has two buses there between 15:00 and 17:00 instead of three; 453 goes there every hour too. The other way: One more line for that trip, every 480 minutes, 1 bus more.</p><p class=\"sub\"><b>Bus 81:</b> 9 buses, with two departures 2 minutes early. Přestanov has a bus every hour each way, really three an afternoon. The other way: The exact minutes (Přestanov :26, shopping centre :13), 11 buses.</p><p class=\"sub\"><b>Bus 85:</b> Dolní Zálezly has four buses each way between 12:00 and 20:00, really one. The other way: 85 every 30 minutes and one more line, every 480 minutes, for the one real trip each way, 5 buses instead of 4.</p><p class=\"sub\"><b>Bus 86:</b> Every 60 minutes, 1 bus: eight departures each way between 12:00 and 20:00, really four, the last from Strážky at 16:12. The other way: The real times, every 480 minutes, 1 bus.</p><p class=\"sub\"><b>Bus 89:</b> Every bus from Ryjice goes by Metal and Jezero Milada, 9 minutes longer than straight; really two of the ten buses to Václavské náměstí do. The other way: Straight, the same buses; then no line goes from the centre to Metal.</p><p class=\"sub\"><b>Bus 92:</b> 2 buses on the real minutes; at Pod Vyhlídkou each waits 53 minutes. The other way: From Nové krematorium at :40 instead of :50 (Offset 39), 1 bus.</p></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Ústí nad Labem, Vozovna</b> (072): Named only on two trips of 72 (12:50 and 12:58), in the same minute as U Vozovny, where 72 stops.</li><li><b>Ústí nad Labem, Větruše; Ústí nad Labem, OC Forum</b> (901): The cable car only.</li><li><b>Bus 41:</b> Night bus, 23:16 to 4:11. All its stops are on day lines of this page.</li><li><b>Bus 42:</b> Night bus, 23:10 to 4:18. All its stops are on day lines of this page.</li><li><b>Trolleybus 43:</b> Night trolleybus, 0:05 to 4:20. All its stops are on day lines of this page.</li><li><b>Trolleybus 46:</b> Night trolleybus, 23:31 to 4:12. All its stops are on 76.</li><li><b>Bus 82:</b> One morning bus, Církvice 7:04 to Všebořice, obchodní centrum. Its stops are on 73, 80 and 81.</li><li><b>Bus 91:</b> One bus a day, Dobětice 4:25 to Vozovna DP. All its stops are on day lines of this page.</li><li><b>Cable car 901:</b> The cable car OC Forum – Větruše, every 15 minutes; it is not a road line.</li><li><b>Skibus 595010 Divadlo – Zadní Telnice:</b> Saturdays, Sundays and holidays only, until 7 March 2027.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "usti"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "usti"
+  }
+ ],
+ "register": "usti-nad-labem-city"
+}

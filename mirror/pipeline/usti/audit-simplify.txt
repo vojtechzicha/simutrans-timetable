@@ -1,0 +1,18 @@
+# Simplify check, usti
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 2 Simutrans lines change number; each must be a through join
+   072 72 + 88: 072 / 088
+   074 74 + 75: 074 / 075
+
+3-4. TRIPS and RATE of the public lines that changed (1): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   081      real  52 |  37 →  40 |  52 |  45 →  46 |  64 →  64
+
+LOST trips (had a slot, now none within 10 min or cut short): 0
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 85 → 85; Simutrans lines 25 → 26, unchanged 23
+   gone: 
+   new: 81 Církvice (5)
+   changed: 81 Přestanov (5 → 2), 81 Všebořice (4 → 2)

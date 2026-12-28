@@ -99,16 +99,20 @@ Published 28 Dec 2026: a designer, an independent review and a confirmation by a
 | Sokolovsko | 30 | 0 | 9 | 0 | – | new |
 
 ### Ústecký: 7 sheets
+Published 28 Dec 2026: designed 22–28 Dec from the real timetable with a designer, an independent review and a check of every fix per page and for the trains, the kraj-wide checks, three last readers of the finished pages, every typed value read back from the HTML. Service day Tue 12 Jan 2027 from the export of 22 Dec (bus 23 of Litvínov from the one of 25 Dec). Files: `registers/ULK/` in the working folder; handover `registers/_coordinate/resume/IDZK-DUK.md`.
 
-| Sheet | Lines | of them coaches | Trains | Cards now | Built | State |
-|---|---:|---:|---:|---:|---|---|
-| Ústí nad Labem (city) | 23 | 0 | 0 | 0 | – | new |
-| Most · Litvínov (city) | 21 | – | 0 | 21 | 0 | designed |
-| Chomutov · Jirkov (city) | 19 | 0 | 0 | 0 | – | new |
-| Děčínsko · Ústecko | 45 | 1 | 5 | 2 | 2 | new |
-| Litoměřicko | 46 | 1 | 9 | 4 | 4 | new |
-| Lounsko · Chomutovsko | 60 | 4 | 6 | 3 | 3 | new |
-| Teplicko · Mostecko | 50 | 5 | 4 | 1 | 0 | new |
+| Sheet | Cards | of them trains | Simutrans lines (roads) | Vehicles | recorded on their line | Trains built | State |
+|---|---:|---:|---:|---:|---:|---|---|
+| Ústí nad Labem (city) | 20 | – | 26 | 85 | 52 | – | published |
+| Most · Litvínov (city) | 22 | – | 29 | 59 | 0 | – | published |
+| Chomutov · Jirkov (city) | 17 | – | 18 | 29 | 0 | – | published |
+| Děčínsko · Ústecko | 48 | 6 | 49 | 98 | 94 | R20, Ex5 | published |
+| Litoměřicko | 52 | 8 | 50 | 71 | 53 | R23, S32, U32 Štětí, U21 | published |
+| Lounsko · Chomutovsko | 66 | 7 | 77 | 102 | 78 | U12 to Most, U13, U14 | published |
+| Teplicko · Mostecko | 47 | 7 | 47 | 103 | 57 | – | published |
+
+- **Vehicles:** plates and fleet numbers of the live maps of 22 and 23 Dec, types from the region's own vehicle list and open fleet lists (`registers/ULK/2026-12-22/fleet_open.md`). No source shows the vehicles of Chomutov, Teplice town and Most · Litvínov: chosen.
+- Still open: S32 and U32 Štětí with RegioJet 650 instead of the ČD sets (the owner's answer); the recordings of 4 and 12 January; more trains than U1 and U51 on Ústí nad Labem západ – Most need the second track; coach 141100 Praha – Karlovy Vary by Chomutov (no page yet).
 
 ### Liberecký: 5 sheets
 

@@ -2290,7 +2290,7 @@
   {
    "file": "Most-Litvinov Tram Vypravenost.html",
    "name": "Most–Litvínov trams",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "tram"
    ],
@@ -2360,7 +2360,7 @@
   {
    "file": "Most-Litvinov Bus Vypravenost.html",
    "name": "Most–Litvínov buses",
-   "status": "active",
+   "status": "retired",
    "modes": [
     "bus"
    ],
@@ -8923,6 +8923,189 @@
      "at": "2026-12-28T10:02:00.000Z",
      "version": 3,
      "note": "bus stops with their objects in the game"
+    }
+   ]
+  },
+  {
+   "file": "Ústí nad Labem (city).html",
+   "name": "Ústí nad Labem (city)",
+   "slug": "usti-nad-labem-city",
+   "status": "active",
+   "modes": [
+    "trolleybus",
+    "bus"
+   ],
+   "region": "Ústecký kraj",
+   "kind": "kraj",
+   "planId": "usti",
+   "summary": "The trolleybuses and buses of Ústí nad Labem: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/ULK/pages.py usti (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "departure boards of 23 Dec 2026 (registers/ULK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–28 Dec 2026 from the real timetable with a designer, an independent review and a check of every fix, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/usti.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T10:20:00.000Z",
+     "version": 1,
+     "note": "First version: 20 cards, 26 lines, 53 trolleybuses and 32 buses, 52 of them recorded on their line"
+    }
+   ]
+  },
+  {
+   "file": "Most - Litvínov (city).html",
+   "name": "Most · Litvínov (city)",
+   "slug": "most-litvinov-city",
+   "status": "active",
+   "modes": [
+    "tram",
+    "bus"
+   ],
+   "region": "Ústecký kraj",
+   "kind": "kraj",
+   "planId": "most-litvinov",
+   "summary": "The trams and buses of Most and Litvínov: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/ULK/pages.py most (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "fleet lists of September 2026: no vehicle is recorded (registers/ULK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, bus 23 from the one of 25 Dec, Tue 12 Jan 2027",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–28 Dec 2026 from the real timetable with a designer, an independent review and a check of every fix, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/most.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T10:20:00.000Z",
+     "version": 1,
+     "note": "First version as one page: 22 cards, trams on to Litvínov, nádraží, bus 23 on its timetable of 4 January; replaces the two sheets of September"
+    }
+   ]
+  },
+  {
+   "file": "Chomutov - Jirkov (city).html",
+   "name": "Chomutov · Jirkov (city)",
+   "slug": "chomutov-jirkov-city",
+   "status": "active",
+   "modes": [
+    "trolleybus",
+    "bus"
+   ],
+   "region": "Ústecký kraj",
+   "kind": "kraj",
+   "planId": "chomutov-jirkov",
+   "summary": "The trolleybuses and buses of Chomutov and Jirkov: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/ULK/pages.py chomutov-jirkov (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "chosen from the fleet of December 2026: no vehicle is recorded (registers/ULK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–28 Dec 2026 from the real timetable with a designer, an independent review and a check of every fix, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/chomutov-jirkov.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T10:20:00.000Z",
+     "version": 1,
+     "note": "First version: 17 cards, 11 trolleybuses and 18 buses"
+    }
+   ]
+  },
+  {
+   "file": "Děčínsko - Ústecko.html",
+   "name": "Děčínsko · Ústecko",
+   "slug": "decinsko-ustecko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Ústecký kraj",
+   "kind": "kraj",
+   "planId": "decinsko-ustecko",
+   "summary": "The town buses, regional buses and trains of Děčínsko and Ústecko: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/ULK/pages.py decinsko-ustecko (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "live maps of 22 and 23 Dec 2026 (registers/ULK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, Tue 12 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–28 Dec 2026 from the real timetable with a designer, an independent review and a check of every fix, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/decinsko-ustecko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T10:20:00.000Z",
+     "version": 1,
+     "note": "First version: 48 cards, 98 buses, 94 of them recorded on their line, trains U8 and U28"
+    }
+   ]
+  },
+  {
+   "file": "Litoměřicko.html",
+   "name": "Litoměřicko",
+   "slug": "litomericko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Ústecký kraj",
+   "kind": "kraj",
+   "planId": "litomericko",
+   "summary": "The town buses, regional buses, coaches and trains of Litoměřicko: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/ULK/pages.py litomericko (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "live maps of 22 and 23 Dec 2026 (registers/ULK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, Tue 12 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–28 Dec 2026 from the real timetable with a designer, an independent review and a check of every fix, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/litomericko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T10:20:00.000Z",
+     "version": 1,
+     "note": "First version: 52 cards, 71 buses and coaches, trains U10, U11 and U32 Litoměřice"
+    }
+   ]
+  },
+  {
+   "file": "Lounsko - Chomutovsko.html",
+   "name": "Lounsko · Chomutovsko",
+   "slug": "lounsko-chomutovsko",
+   "status": "active",
+   "modes": [
+    "bus",
+    "rail"
+   ],
+   "region": "Ústecký kraj",
+   "kind": "kraj",
+   "planId": "lounsko-chomutovsko",
+   "summary": "The town buses, regional buses, coaches and trains of Lounsko and Chomutovsko: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/ULK/pages.py lounsko-chomutovsko (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "live maps of 22 and 23 Dec 2026 (registers/ULK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, Tue 12 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–28 Dec 2026 from the real timetable with a designer, an independent review and a check of every fix, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/lounsko-chomutovsko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T10:20:00.000Z",
+     "version": 1,
+     "note": "First version: 66 cards, 102 buses and coaches, trains U52, R25, U12, U16 and the U2 shuttle"
+    }
+   ]
+  },
+  {
+   "file": "Teplicko - Mostecko.html",
+   "name": "Teplicko · Mostecko",
+   "slug": "teplicko-mostecko",
+   "status": "active",
+   "modes": [
+    "trolleybus",
+    "bus",
+    "rail"
+   ],
+   "region": "Ústecký kraj",
+   "kind": "kraj",
+   "planId": "teplicko-mostecko",
+   "summary": "The trolleybuses and buses of Teplice, the town and regional buses, coaches and trains of Teplicko and Mostecko: every line at its real frequency on plain intervals, with real vehicles and their pak objects.",
+   "pipeline": "pipeline/kraj",
+   "build": "SIMU_REPO=<clean clone> python3 -X utf8 registers/ULK/pages.py teplicko-mostecko (from pipeline/; --draft builds into a temporary folder)",
+   "vehicleDay": "live maps of 22 and 23 Dec 2026 (registers/ULK)",
+   "networkDate": "CIS JŘ export of 22 Dec 2026, Tue 12 Jan 2027 (trains: JR2027, Tue 12 Jan 2027)",
+   "notes": "Per-kraj page (kb/plan-per-kraj.md). Designed 22–28 Dec 2026 from the real timetable with a designer, an independent review and a check of every fix, then the kraj-wide checks. It keeps its own built marks (register in kraj/sheets/teplicko-mostecko.json).",
+   "publishes": [
+    {
+     "at": "2026-12-28T10:20:00.000Z",
+     "version": 1,
+     "note": "First version: 47 cards, 103 vehicles, trains U1, U51, U3, U5 and U6"
     }
    ]
   }

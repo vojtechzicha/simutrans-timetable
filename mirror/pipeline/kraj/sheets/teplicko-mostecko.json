@@ -1,0 +1,352 @@
+{
+ "slug": "teplicko-mostecko",
+ "page_title": "Teplicko · Mostecko",
+ "output": "Teplicko - Mostecko.html",
+ "title": "Teplicko · Mostecko",
+ "eyebrow": "Ústecký kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles recorded on 22 and 23 December 2026 · trains: 11–15 Jan 2027",
+ "lede": "The trolleybuses and town buses of Teplice, Bílina and Duchcov, the regional buses, coaches and trains of Teplicko and Mostecko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses and trolleybuses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Vehicles:</b> a green frame is a real vehicle recorded on the line. A dashed one is chosen: none was recorded there, so it is one of the operator's, the longest on the busiest lines.",
+  "<b>Timetable day:</b> the buses are read on Tuesday 12 January 2027, a normal school day of the timetable of 13 December 2026.",
+  "<b>The road Osek – Duchcov – Teplice – Krupka and Dubí:</b> 480, 484, 485 + 486, 488, 490 + 483 and 491 + 492 stand on the minutes of the real afternoon peak; from Osek 485 runs 1 minute and 486 2 minutes later, from Dubí 492 2 minutes. Each pair is one Simutrans line: at the shared end everyone gets off and the bus goes on as the other line. At the main station 485 and 491 leave together, 486 and 492 about a quarter of an hour later, 484 with 488, as in reality (here up to 2 minutes apart).",
+  "<b>Trolleybuses:</b> MHD Teplice 101, 103, 104, 105, 107 and 108 need wires on their whole road. 102 and 106 have battery trolleybuses, which can also run where there is no wire."
+ ],
+ "groups": [
+  {
+   "id": "trolley",
+   "label": "Trolleybuses",
+   "title": "Trolleybuses",
+   "mode": "trolley",
+   "cards": [
+    [
+     "%ulk",
+     "l-101",
+     {
+      "sheet": "teplicko-mostecko"
+     }
+    ],
+    [
+     "%ulk",
+     "l-102",
+     {
+      "sheet": "teplicko-mostecko"
+     }
+    ],
+    [
+     "%ulk",
+     "l-103",
+     {
+      "sheet": "teplicko-mostecko"
+     }
+    ],
+    [
+     "%ulk",
+     "l-104",
+     {
+      "sheet": "teplicko-mostecko"
+     }
+    ],
+    [
+     "%ulk",
+     "l-105",
+     {
+      "label": "MHD Teplice 105 + 107",
+      "sheet": "teplicko-mostecko"
+     }
+    ],
+    [
+     "%ulk",
+     "l-106",
+     {
+      "sheet": "teplicko-mostecko"
+     }
+    ],
+    [
+     "%ulk",
+     "l-108",
+     {
+      "sheet": "teplicko-mostecko"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@teplicko-mostecko",
+     "l-109",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-110",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-586001",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-587281",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-587283",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@teplicko-mostecko",
+     "l-480",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-481",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-482",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-484",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-485",
+     {
+      "label": "485 + 486"
+     }
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-488",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-490",
+     {
+      "label": "490 + 483"
+     }
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-491",
+     {
+      "label": "491 + 492"
+     }
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-493",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-494",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-502",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-503",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-504",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-506",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-508",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-523",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-524",
+     {
+      "label": "524 + 501"
+     }
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-525",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-529",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-543",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-544",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-545",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "@teplicko-mostecko",
+     "l-521",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-157710",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-570930",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-570923",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-580916",
+     {}
+    ],
+    [
+     "@teplicko-mostecko",
+     "l-000481",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "@teplicko-mostecko_rail",
+     "u1",
+     {}
+    ],
+    [
+     "@teplicko-mostecko_rail",
+     "u51",
+     {}
+    ],
+    [
+     "@teplicko-mostecko_rail",
+     "u3",
+     {}
+    ],
+    [
+     "@teplicko-mostecko_rail",
+     "u3u",
+     {}
+    ],
+    [
+     "@teplicko-mostecko_rail",
+     "u3t",
+     {}
+    ],
+    [
+     "@teplicko-mostecko_rail",
+     "u5",
+     {}
+    ],
+    [
+     "@teplicko-mostecko_rail",
+     "u6",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\">Of this area only Most, the villages Obrnice, Havraň, Bečov and Bělušice, and the railway Ústí nad Labem – Most – Chomutov are on your map. Your save of 28 Dec has these older coach lines there, all without a timetable. Build the cards here instead.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>PHD Flixbus 923 Praha – Chomutov</b> (3 coaches): now 570923, 1 coach.</li><li><b>PHD Flixbus 923 Praha – Most</b> (3 coaches): now 570923 Most, 1 coach.</li><li><b>PHD ARR 710 Praha – Litvínov</b> (no coach): now 157710, 4 coaches.</li><li><b>X Flix Chomutov – Praha</b> (no coach): an older form of 923 by Jirkov and Louny; delete it.</li><li><b>PHD Flixbus 100 Praha – Karlovy Vary přes Chomutov</b> (2 coaches): line 141100, on no page yet; leave it as it is.</li></ul><p class=\"sub\">A line that still has a bus can't be deleted: first move its buses to the new lines or sell them, then delete it. The town buses and trams of Most (402001 to 402031) belong to the page of Most and Litvínov, the RegioJet coach PHD RJ 101 to Lounsko · Chomutovsko.</p><p class=\"sub\">These stops look misspelled in your save; the cards use your names, so that you find them: Staňkovice [LN], Traingle-sever (Triangle-sever); Most, Čepihory (Čepirohy).</p><p class=\"sub\"><b>Trains, in this order:</b></p><ol class=\"sub\" style=\"padding-left:20px\"><li><b>U1:</b> the part your track has, Ústí nad Labem hl. n. – Chomutov, on your line Os130/1, 3 trains, RegioJet 640. The list is on its card, under Built part.</li><li><b>U51:</b> the same part, on your line Sp130/1, 2 trains, RegioJet 650. The list is on its card, under Built part. It can follow U1 at once: the single track Ústí nad Labem západ – Most with its loop is enough for both.</li><li>Os131/2 Most - Štětí [U5] has no trains. U5 runs only Ústí nad Labem hl. n. – Most, and that is your line Os131/1: delete Os131/2.</li></ol>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Works later in 2027</h2><p class=\"sub\">The cards show the state of January 2027. This changes later in the year.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>545:</b> from 12 April 2027 it runs Lužice – Most – Volevčice – Bečov – Odolice again. Its card, with both lines on it, changes then.</li><li><b>Railway Osek město – Moldava:</b> closed from 12 to 30 April 2027. The bus 493 runs beside it.</li><li>one track Chomutov – Kadaň-Prunéřov until 28 May 2027 and Kyjice – Chomutov all year. The minutes here already allow for it.</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">31 entries. Most lines keep their real minutes, because the real buses run every half hour, every hour or every two hours. The others are simplified to a plain interval: two rows, at least as many buses between 12:00 and 20:00 as the real line (the few exceptions are named). Each card still lists the real departures. The list says how far off the typed buses are and what the exact form would cost.</p><details class=\"sub\"><summary>The 31 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>480:</b> 480 every 60, 2 buses. Of 16 real trips 12:00–20:00, 15 are within 5 minutes of a typed bus, 16 within 15, the farthest (19:08 from Chlumec) 8. The other way: the real departures, every 480: at least 2 buses, and more values to type.</p><p class=\"sub\"><b>481:</b> 481 Bořislav every 120, 1 bus; 481 Žim every 120, 1 bus. Of 14 real trips 12:00–20:00, 9 are within 5 minutes of a typed bus, 13 within 15, the farthest (17:44 from Bořislav) 17. Malhostice has four buses in the afternoon here and one in reality. The other way: the real departures, every 480: at least 2 buses, and more values to type.</p><p class=\"sub\"><b>484:</b> 484 every 120, 3 buses; 484 Osek every 480, 1 bus. Of 17 real trips 12:00–20:00, 14 are within 5 minutes of a typed bus, 17 within 15, the farthest (19:20 from Krupka, Fojtovice) 14. The other way: the real departures, every 480, on two lines, with the school loops between two rounds: 3 buses instead of 4, and more values to type.</p><p class=\"sub\"><b>485:</b> 485 + 486 every 30, 9 buses. Of 23 real trips of 485 12:00–20:00, 22 are within 5 minutes of a typed bus, 23 within 15, the farthest (13:10 from Řetenice, sídliště) 6. It has 16 buses each way here and 11 or 12 in reality, because the real ones run every half hour only from 13:19 to 17:20. The other way: every 40 minutes on 485 and 486: 7 buses instead of 9 and twelve departures each way on each line, but between 13:00 and 17:00 only six each way instead of the real seven or eight, and the quarter-hour rhythm with 491 and 492 is lost.</p><p class=\"sub\"><b>486:</b> 485 + 486 every 30, 9 buses. Of 24 real trips of 486 12:00–20:00, 23 are within 5 minutes of a typed bus, 24 within 15, the farthest (19:59 from Krupka, Unčín, U Lípy) 13. It has 16 buses each way here and 12 in reality. The other way: as under 485.</p><p class=\"sub\"><b>488:</b> 488 every 60, 3 buses. Of 16 real trips 12:00–20:00, 15 are within 5 minutes of a typed bus, 16 within 15, the farthest (12:12 from Chlumec) 13. The other way: the real departures, every 480: at least 3 buses, and more values to type.</p><p class=\"sub\"><b>491:</b> 491 + 492 every 30, 7 buses. Of 23 real trips of 491 12:00–20:00, 16 are within 5 minutes of a typed bus, 23 within 15, the farthest (12:21 from Dubí, lázně) 15. Six real buses run on to Osek or start there; here 486 goes there. The other way: every 40 minutes on 491 and 492: 5 buses instead of 7 and twelve departures each way on each line, but between 13:00 and 17:00 only six each way instead of the real seven or eight, and the quarter-hour rhythm with 485 and 486 is lost.</p><p class=\"sub\"><b>492:</b> 491 + 492 every 30, 7 buses. Of 22 real trips of 492 12:00–20:00, 14 are within 5 minutes of a typed bus, 22 within 15, the farthest (12:02 from Košťany, Střelná, sídliště) 15. Three real buses in the evening run on to Hrob or start there. The other way: as under 491.</p><p class=\"sub\"><b>493:</b> 493 every 480, 1 bus. Of 7 real trips 12:00–20:00, 6 are within 5 minutes of a typed bus, 7 within 15, the farthest (19:58 from Teplice) 15. It really ends at Mikulov. The other way: every 160 with two values instead of six: 1 bus too, but the 12:13 from Teplice and the 17:58 from Moldava are 20 and 32 minutes off.</p><p class=\"sub\"><b>MHD Teplice 102:</b> MHD Teplice 102 every 30, 4 trolleybuses. Of 31 real trips 12:00–20:00, 27 are within 5 minutes of a typed trolleybus, 31 within 15, the farthest (18:02 from Srbická) 6. The other way: the real departures, every 480, on two lines (a row holds eight): at least 4 trolleybuses, and more values to type.</p><p class=\"sub\"><b>MHD Teplice 103:</b> MHD Teplice 103 every 30, 3 trolleybuses. Of 31 real trips 12:00–20:00, 30 are within 5 minutes of a typed trolleybus, 31 within 15, the farthest (19:48 from Panorama) 14. The other way: the real departures, every 480, on two lines (a row holds eight): at least 3 trolleybuses, and more values to type.</p><p class=\"sub\"><b>MHD Teplice 105:</b> MHD Teplice 105 + 107 every 30, 5 trolleybuses. Of 32 real trips 12:00–20:00, 31 are within 5 minutes of a typed trolleybus, 32 within 15, the farthest (19:57 from Tolstého) 13. The other way: 105 and 107 as two lines: 6 trolleybuses instead of 5.</p><p class=\"sub\"><b>MHD Teplice 106:</b> MHD Teplice 106 every 30, 4 trolleybuses; MHD Teplice 106 Proboštov every 120, 1 trolleybus. On the road Nová Ves – Anger every real trip has a typed trolleybus within 5 minutes, 16 each way for 14 real ones; Kladruby and Přítkov have four each way for two, 15 or 45 minutes away from the real ones. The other way: 106 every 60, a second line to Anger every 120 and 106 Proboštov every 120 on the real minutes: 4 trolleybuses instead of 5, but Anger has 12 each way for 14 real ones.</p><p class=\"sub\"><b>MHD Teplice 108:</b> MHD Teplice 108 every 30, 3 trolleybuses. Of 31 real trips 12:00–20:00, 30 are within 5 minutes of a typed trolleybus, 31 within 15, the farthest (19:55 from Nová Ves) 14. The other way: the real departures, every 480, on two lines (a row holds eight): at least 3 trolleybuses, and more values to type.</p><p class=\"sub\"><b>MHD Teplice 109:</b> MHD Teplice 109 every 90, 1 bus. Of 9 real trips 12:00–20:00, 4 are within 5 minutes of a typed bus, the farthest (17:51 from Panorama) 31. The other way: every 60 on the real minutes: 2 buses instead of 1.</p><p class=\"sub\"><b>MHD Teplice 110:</b> MHD Teplice 110 every 40, 2 buses. Of 23 real trips 12:00–20:00, 21 are within 5 minutes of a typed bus, the farthest (19:28 from Doubravická) 20. The other way: the real departures, every 480, on two lines (a row holds eight): at least 2 buses, and more values to type.</p><p class=\"sub\"><b>501:</b> 524 + 501 every 60, 4 buses. Of 12 real trips of 501 12:00–20:00, 6 are within 5 minutes of a typed bus, 12 within 15, the farthest (16:24 from Litvínov) 14. The other way: on its real minutes (Bílina :23, Litvínov :45): 5 buses instead of 4.</p><p class=\"sub\"><b>503:</b> 503 every 60, 2 buses; 503 Velvěty every 480, 1 bus. Of 13 real trips 12:00–20:00, 7 are within 5 minutes of a typed bus, 10 within 15, the farthest (13:27 from Světec, Úpoř) 25. The bus from Úpoř back to Bílina leaves at 14:35 here, really at 13:27. The other way: Úpoř and Velvěty as two lines with their real minutes, every 480: 1 bus more.</p><p class=\"sub\"><b>504:</b> 504 every 60, 3 buses. Of 16 real trips 12:00–20:00, 14 are within 5 minutes of a typed bus, 16 within 15, the farthest (16:34 from Louny) 7. The other way: the real departures, every 480: at least 5 buses instead of 3, and more values to type.</p><p class=\"sub\"><b>506:</b> 506 every 120, 1 bus; 506 Žichov every 120, 1 bus. Of 17 real trips 12:00–20:00, 14 are within 5 minutes of a typed bus, the farthest (13:20 from Měrunice, rozcestí) 40. That is an extra bus after school. The other way: the real departures, every 480, on two lines (a row holds eight): at least 3 buses instead of 2, and more values to type.</p><p class=\"sub\"><b>508:</b> 508 every 60, 1 bus. Of 8 real trips 12:00–20:00, 6 are within 5 minutes of a typed bus, 8 within 15, the farthest (12:55 from Bílina) 8. The other way: the real departures, every 480: 1 bus with turns of 0 and 1 minute at Lukov, eight values instead of two.</p><p class=\"sub\"><b>502:</b> 502 every 480, 1 bus. Of 5 real trips 12:00–20:00, 4 are within 5 minutes of a typed bus, 5 within 15, the farthest (13:49 from Kostomlaty pod Milešovkou, náměstí) 14. That trip has no slot; 482 leaves at 14:03 on the same road, but not to Velvěty. The other way: the 13:49 on a line of its own, every 480: 1 bus more.</p><p class=\"sub\"><b>MHD Bílina 281:</b> MHD Bílina 281 every 60, 1 bus. Of 9 real trips 12:00–20:00, 6 are within 5 minutes of a typed bus, 9 within 15, the farthest (12:20 from sídliště ZCH Litoměřická) 13. The other way: the real departures, every 480, on two lines (a row holds eight): at least 2 buses instead of 1, and more values to type.</p><p class=\"sub\"><b>MHD Bílina 283:</b> MHD Bílina 283 every 60, 2 buses. Of 4 real trips 12:00–20:00, 3 are within 5 minutes of a typed bus, 4 within 15, the farthest (12:45 from sídliště ZCH Litoměřická) 8. The other way: the real departures, every 480: at least 2 buses, and more values to type.</p><p class=\"sub\"><b>521:</b> 521 every 60, 2 buses. Of 10 real trips 12:00–20:00, 8 are within 5 minutes of a typed bus, the farthest (12:40 from Brandov, Na Čáře) 20. The other way: the real departures, every 480: 2 buses too, ten values instead of two.</p><p class=\"sub\"><b>524:</b> 524 + 501 every 60, 4 buses. Of 16 real trips of 524 12:00–20:00, 15 are within 5 minutes of a typed bus, 16 within 15, the farthest (19:35 from Litvínov) 15. That is the last bus of the day. The other way: 524 and 501 as two lines: 5 buses instead of 4.</p><p class=\"sub\"><b>525:</b> 525 every 60, 1 bus. Of 15 real trips 12:00–20:00, 14 are within 5 minutes of a typed bus, 15 within 15, the farthest (16:50 from Litvínov) 15. The other way: the real departures, every 480: at least 1 bus, and more values to type.</p><p class=\"sub\"><b>529:</b> 529 every 240, 1 bus. Of 6 real trips 12:00–20:00, 4 are within 5 minutes of a typed bus, the farthest (12:37 from Most) 114. That is a short trip that brings the bus to Litvínov. The 16:30 to Most is on 543. The other way: the 7:08 and 8:00 on a line of their own, every 480: 1 bus more.</p><p class=\"sub\"><b>544:</b> 544 every 60, 2 buses. Of 16 real trips 12:00–20:00, 14 are within 5 minutes of a typed bus, the farthest (18:36 from Braňany, závod) 25. The 18:20 to Strupčice and the 18:18 to Braňany start at Most in reality. The other way: the real departures, every 480: at least 3 buses instead of 2, and more values to type.</p><p class=\"sub\"><b>545:</b> 545 every 120, 1 bus; 545 Odolice every 120, 1 bus. Of 17 real trips 12:00–20:00, 9 are within 5 minutes of a typed bus, 17 within 15, the farthest (19:50 from Volevčice) 13. The other way: the real departures, every 480, on two lines (a row holds eight): at least 3 buses instead of 2, and more values to type.</p><p class=\"sub\"><b>580916:</b> 580916 every 60, 3 coaches. Of 15 real trips 12:00–20:00, 14 are within 5 minutes of a typed coach, the farthest (16:55 from Praha, Nádraží Holešovice) 30. That is the fourth coach at the peak. The other way: the 16:55 on a line of its own, every 480: 1 coach more.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>543</b> from Most, Nádraží: no real bus within 3 minutes of 13:07.</li><li><b>570923 Most</b> from Most, 1. náměstí: no real bus within 3 minutes of 19:30.</li><li><b>000481</b> from Teplice, Celní: no real bus within 3 minutes of 13:25.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Brno, ÚAN Zvonařka; Olomouc, autobusové nádraží; Ostrava, ÚAN</b> (000289): Only on the coach 000289.</li><li><b>Dubí, Bystřice, škola</b> (480): Two of the sixteen real buses of 480 in the afternoon (13:04, 17:52); the stops gymnázium and Dlouhá beside it are on 480 and 492.</li><li><b>Řehlovice, Brozánky, rozcestí</b> (481): The same bus of 481 as Řehlovice.</li><li><b>Řehlovice</b> (481): One bus of 481 in the afternoon (14:43); 457 from Ústí nad Labem stops there every hour or two.</li><li><b>Teplice, Sobědruhy, Rudné doly</b> (483): One bus of 483 each way (13:45, 14:07); the others stop at Sobědruhy, as here.</li><li><b>Bělušice, obecní úřad</b> (504): Served only on call, by one bus of 504 (13:48); 660 (Litoměřicko page) stops at the turn of the village, and 545 Odolice in the village of Bělušice towards Odolice.</li><li><b>802:</b> Night bus Teplice – Dubí, three rounds between 23:33 and 4:03. All its stops but Dubí, Bystřice, škola have other lines.</li><li><b>803:</b> Night bus Teplice – Duchcov – Osek, three rounds between 23:33 and 4:09. All its stops are on 486 and MHD Teplice 102, 104 and 105.</li><li><b>804:</b> Night bus Teplice – Krupka, three rounds between 23:32 and 4:27. All its stops are on 485 and the trolleybuses.</li><li><b>MHD Teplice 819:</b> Night trolleybus Dopravní podnik – Nová Ves (until 12 December number 119), 22:27 to 4:24. Only the stop Bystřanská has no other line; Bystřanská u přejezdu is on 102 and 484.</li><li><b>MHD Bílina 282:</b> The loop of MHD Bílina 281 and 283, eight times between 4:31 and 10:45 and once at 13:53; 281 and 283 run it every half hour. Na Výsluní and hřbitov have only its 8:20 and 9:45.</li><li><b>000289:</b> Coach (Trans Natsional) Teplice – Praha – Brno – Olomouc – Ostrava – Ukraine: from Teplice at 12:30, in Teplice at 1:25, every day but by turns on two timetables. It may not carry passengers between two stops in Czechia.</li><li><b>570915 CHEMSTAV Litvínov – Most – Louny – Praha and 580924 FlixBus Teplice – Havířov:</b> They ended on 12 December 2026.</li><li><b>526 Litvínov – Osek, Dlouhá Louka and 112 Teplice – Jeníkov, Oldřichov, Barbora:</b> They run on Saturdays, Sundays and holidays only. 111 of Teplice runs on a few days a year with old trolleybuses.</li><li><b>Coaches to Ukraine 000049, 000335 and 000424:</b> From Teplice, 000335 also from Most. They carry nobody inside Czechia.</li><li><b>Coach 141100 (FlixBus) Praha – Karlovy Vary:</b> It stops at Most on some trips only.</li><li><b>Coaches 721390 and 721392 Brno and Znojmo – Praha – Most:</b> Their last timetables are from 2018 and 2017; they seem not to run any more.</li><li><b>660 Lovosice – Most:</b> On the Litoměřicko page.</li><li><b>565, 721, 733 and the RegioJet coach 152101 at Most, 732 at Litvínov:</b> On the Lounsko · Chomutovsko page.</li><li><b>Town buses and trams of Most and Litvínov:</b> On their own page.</li><li><b>U1 early and late:</b> Ústí nad Labem 0:10 – Teplice, Teplice 3:34 – Ústí, Ústí 4:00 – Děčín, Most 4:07 – Kadaň předměstí, Ústí 4:21 – Most, Most 5:34 – Teplice, Teplice 5:50 – Most, Kadaň předměstí 23:04 – Most, Děčín 23:40 – Ústí.</li><li><b>U51 early and late:</b> Ústí nad Labem 1:13 – Kadaň, Kadaň 3:03 – Ústí, Most 4:34 – Klášterec nad Ohří, Klášterec 20:37 – Chomutov.</li><li><b>U6 Lovosice – Radejčín:</b> no trains until 11 December 2027. Bus 097 is on Litoměřicko.</li><li><b>U10 at Most:</b> on the Litoměřicko page. <b>U12, U13 and R25 at Most:</b> on the Lounsko · Chomutovsko page. <b>R15 Praha – Cheb:</b> its card on Trains: long distance ends at Ústí nad Labem hl. n.; leave your empty line R15/2 to Chomutov as it is until Ústí nad Labem západ – Most has a second track.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "teplicko-mostecko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "teplicko-mostecko"
+  }
+ ],
+ "register": "teplicko-mostecko"
+}

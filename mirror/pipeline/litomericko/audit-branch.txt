@@ -1,0 +1,104 @@
+======== litomericko 50 legs read at a midpoint
+[ok] MHD Litoměřice A: obchodní centrum -> obchodní centrum (core_to Litoměřice, autobusové nádraží)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:20', 'empty', ''), ('16:20', 'empty', '')]
+[ok] MHD Lovosice: závod 2 -> hřbitov (core_to Lovosice, autobusové nádraží)
+      afternoon trips {'term': 1}; window slots [('15:04', 'empty', ''), ('16:04', 'empty', '')]
+[ok] MHD Lovosice: hřbitov -> závod 2 (core_to Lovosice, autobusové nádraží)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('14:35', 'path', 'Lovosice, závod 1'), ('15:35', 'path', 'Lovosice, závod 1')]
+[ok] MHD Roudnice nad Labem: Žižkova -> Glazura (core_to Roudnice nad Labem, autobusové nádraž)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:13', 'term', 'Roudnice nad Labem, Glazura'), ('16:13', 'term', 'Roudnice nad Labem, Glazura')]
+[ok] 621: Velké Žernoseky -> Skalice (core_to Litoměřice, u pošty)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:29', 'term', 'Žitenice, Skalice'), ('16:29', 'term', 'Žitenice, Skalice')]
+[ok] 621: Skalice -> Velké Žernoseky (core_to Litoměřice, u pošty)
+      afternoon trips {'term': 5}; window slots [('15:04', 'term', 'Velké Žernoseky'), ('16:04', 'term', 'Velké Žernoseky')]
+[ok] 628: autobusové nádraží -> točna (core_to Velké Žernoseky)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('15:49', 'empty', '')]
+[ok] 620: autobusové nádraží -> Tlučeň (core_to Hlinná)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:50', 'term', 'Hlinná, Tlučeň'), ('15:15', 'term', 'Hlinná, Tlučeň'), ('17:25', 'path', 'Hlinná')]
+[ok] 623 Myštice: železniční stanice -> Lovečkovice (core_to Litoměřice, autobusové nádraží)
+      afternoon trips {'term': 3}; window slots [('14:59', 'term', 'Lovečkovice')]
+[ok] 623 Myštice: Lovečkovice -> železniční stanice (core_to Litoměřice, autobusové nádraží)
+      afternoon trips {'term': 2}; window slots [('16:03', 'empty', '')]
+[ok] 623 Těchobuzice: železniční stanice -> Lovečkovice (core_to Litoměřice, autobusové nádraží)
+      afternoon trips {'term': 2}; window slots [('15:59', 'term', 'Lovečkovice')]
+[ok] 623 Těchobuzice: Lovečkovice -> železniční stanice (core_to Litoměřice, autobusové nádraží)
+      afternoon trips {'term': 3}; window slots [('15:03', 'empty', '')]
+[ok] 624 + 629: autobusové nádraží -> Liběšice (core_to Býčkovice)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('14:47', 'term', 'Liběšice'), ('15:47', 'term', 'Liběšice')]
+[ok] 627: autobusové nádraží -> Dolní Nezly (core_to Trnovany)
+      afternoon trips {'path': 2}; window slots [('15:28', 'empty', '')]
+[ok] 684: nemocnice -> železniční stanice horní nád (core_to Litoměřice, autobusové nádraží)
+      afternoon trips {'term': 5}; window slots [('15:01', 'term', 'Litoměřice, železniční stanice horní nádraží'), ('16:01', 'term', 'Litoměřice, železniční stanice horní nádraží')]
+[ok] 636: náměstí -> nemocnice (core_to Roudnice nad Labem, autobusové nádraž)
+      afternoon trips {'term': 2}; window slots [('14:51', 'term', 'Roudnice nad Labem, nemocnice')]
+[ok] 636: nemocnice -> náměstí (core_to Liběšice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('16:14', 'path', 'Liběšice')]
+[ok] 635: autobusové nádraží -> železniční stanice (core_to Hoštka, náměstí)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:17', 'term', 'Úštěk, železniční stanice'), ('16:17', 'path', 'Hoštka, náměstí')]
+[ok] 632: Lovečkovice -> Konojedy (core_to Úštěk, náměstí)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('15:04', 'term', 'Úštěk, Konojedy'), ('16:04', 'term', 'Úštěk, Konojedy')]
+[ok] 633: železniční stanice -> Hněvice, železniční stanice (knot Úštěk, náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:04', 'path', 'Úštěk, náměstí')]
+[ok] 633: Hněvice, železniční stanice -> železniční stanice (core_to Úštěk, náměstí)
+      afternoon trips {'term': 2}; window slots [('14:48', 'term', 'Úštěk, železniční stanice')]
+[beyond] 682: Dušníky -> Sukorady (core_to Štětí, centrum)
+      afternoon trips {'term': 2, 'beyond': 1}; window slots [('15:46', 'term', 'Snědovice, Sukorady')]
+      ends off the path: {'beyond: Dubá, autobusové nádraží': 1}
+[ok] 682: Sukorady -> Dušníky (core_to Roudnice nad Labem, autobusové nádraž)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('16:08', 'term', 'Dušníky')]
+[ok] 682 Dubá: Dušníky -> autobusové nádraží (core_to Štětí, centrum)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:46', 'path', 'Snědovice, Sukorady')]
+[ok] 683: autobusové nádraží -> točna (core_to Roudnice nad Labem, autobusové nádraž)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:34', 'term', 'Horní Beřkovice, točna'), ('16:34', 'term', 'Horní Beřkovice, točna')]
+[ok] 683: točna -> autobusové nádraží (knot Roudnice nad Labem, autobusové nádraží)
+      afternoon trips {'term': 5, 'path': 1}; window slots [('15:59', 'term', 'Horní Beřkovice, točna'), ('16:59', 'path', 'Roudnice nad Labem, autobusové nádraží')]
+[ok] 685: sídliště -> železniční zastávka město (knot Roudnice nad Labem, autobusové nádraží)
+      afternoon trips {'term': 1}; window slots [('16:15', 'term', 'Štětí, sídliště')]
+[ok] 685: železniční zastávka město -> sídliště (core_to Roudnice nad Labem, autobusové nádraž)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:33', 'term', 'Štětí, sídliště')]
+[ok] 685: sídliště -> železniční zastávka město (knot Roudnice nad Labem, autobusové nádraží)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('15:15', 'term', 'Štětí, sídliště')]
+[ok] 681: Brozany nad Ohří -> Černěves (core_to Roudnice nad Labem, autobusové nádraž)
+      afternoon trips {'term': 1, 'path': 3}; window slots [('16:00', 'path', 'Vědomice'), ('17:00', 'path', 'Vědomice')]
+[ok] 681: Černěves -> Brozany nad Ohří (knot Roudnice nad Labem, autobusové nádraží)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('15:30', 'path', 'Vědomice'), ('16:30', 'path', 'Vědomice')]
+[ok] 680: autobusové nádraží -> točna (knot Račiněves, otočka)
+      afternoon trips {'path': 1}; window slots [('15:29', 'empty', '')]
+[ok] 680: točna -> autobusové nádraží (core_to Straškov-Vodochody, škola)
+      afternoon trips {'path': 2}; window slots [('14:35', 'path', 'Straškov-Vodochody, škola')]
+[beyond] 687: autobusové nádraží -> autobusové nádraží (core_to Mšené-lázně, u kapličky)
+      afternoon trips {'beyond': 1, 'path': 2, 'term': 3}; window slots [('15:58', 'term', 'Louny, autobusové nádraží'), ('16:58', 'term', 'Louny, autobusové nádraží')]
+      ends off the path: {'beyond: Louny, železniční stanice': 1}
+[ok] 652: autobusové nádraží -> autobusové nádraží (core_to Vrbičany)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('13:31', 'term', 'Libochovice, autobusové nádraží'), ('14:31', 'empty', '')]
+[ok] 689: autobusové nádraží -> u kapličky (core_to Libochovice, autobusové nádraží)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('16:16', 'empty', '')]
+[ok] 689: u kapličky -> autobusové nádraží (core_to Libochovice, autobusové nádraží)
+      afternoon trips {'path': 2}; window slots [('15:15', 'empty', '')]
+[beyond] 637: autobusové nádraží -> autobusové nádraží (core_to Brozany nad Ohří)
+      afternoon trips {'path': 1, 'beyond': 1, 'term': 1}; window slots []
+      ends off the path: {'beyond: Libochovice, železniční zastávka město': 1}
+[ok] 637: autobusové nádraží -> autobusové nádraží (core_to Terezín, autobusové nádraží)
+      afternoon trips {}; window slots [('14:34', 'empty', '')]
+[ok] 637: autobusové nádraží -> autobusové nádraží (core_to Brozany nad Ohří)
+      afternoon trips {'term': 1}; window slots [('15:33', 'term', 'Libochovice, autobusové nádraží')]
+[ok] 637: autobusové nádraží -> autobusové nádraží (core_to Terezín, autobusové nádraží)
+      afternoon trips {'term': 2}; window slots []
+[ok] 651: autobusové nádraží -> Malé Žernoseky (core_to Lovosice, autobusové nádraží)
+      afternoon trips {'term': 5}; window slots [('14:31', 'term', 'Malé Žernoseky'), ('15:31', 'term', 'Malé Žernoseky')]
+[ok] 661: autobusové nádraží -> Libčeves (core_to Lovosice, autobusové nádraží)
+      afternoon trips {'term': 5}; window slots [('15:02', 'term', 'Libčeves'), ('16:02', 'term', 'Libčeves')]
+[ok] 662: autobusové nádraží -> Kocourov (core_to Třebenice, Medvědice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:31', 'path', 'Třebenice, Medvědice'), ('15:06', 'term', 'Třebenice, Kocourov'), ('17:06', 'path', 'Třebenice, Medvědice')]
+[ok] 663 Dobkovičky: autobusové nádraží -> Dobkovičky (core_to Velemín, škola)
+      afternoon trips {'term': 2}; window slots [('14:32', 'term', 'Velemín, Dobkovičky')]
+[ok] 664: autobusové nádraží -> Skalice (core_to Třebívlice, náměstí)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('15:05', 'term', 'Třebívlice, Skalice')]
+[ok] 665: autobusové nádraží -> Horka (core_to Evaň)
+      afternoon trips {'term': 2}; window slots [('16:05', 'term', 'Evaň, Horka')]
+[ok] 665: Horka -> autobusové nádraží (knot Evaň)
+      afternoon trips {'term': 3}; window slots [('15:05', 'term', 'Evaň, Horka')]
+[ok] 385: Nádraží Holešovice -> autobusové nádraží (core_to Roudnice nad Labem, autobusové nádraž)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('17:00', 'term', 'Libochovice, autobusové nádraží')]
+[ok] 385: autobusové nádraží -> Nádraží Holešovice (knot Budyně nad Ohří, Pražská)
+      afternoon trips {}; window slots [('17:05', 'empty', '')]

@@ -1,0 +1,197 @@
+{
+ "slug": "chomutov-jirkov",
+ "page_title": "Chomutov · Jirkov (city)",
+ "output": "Chomutov - Jirkov (city).html",
+ "title": "Chomutov · Jirkov (city)",
+ "eyebrow": "Ústecký kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles from the fleet of December 2026",
+ "lede": "The trolleybuses and buses of Chomutov and Jirkov.",
+ "stats": [],
+ "how": [
+  "<b>Typing the lines.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Vehicles:</b> no source shows which vehicle runs which line, so all are chosen: real ones of the operator, most of the long ones on the busiest lines. 306, 309 and one bus of 301 have the new SOR type the operator named for them."
+ ],
+ "groups": [
+  {
+   "id": "trolley",
+   "label": "Trolleybuses",
+   "title": "Trolleybuses",
+   "mode": "trolley",
+   "cards": [
+    [
+     "%ulk",
+     "l-340",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "340"
+     }
+    ],
+    [
+     "%ulk",
+     "l-341",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "341"
+     }
+    ],
+    [
+     "%ulk",
+     "l-350",
+     {
+      "label": "350 + 351",
+      "sheet": "chomutov-jirkov"
+     }
+    ],
+    [
+     "%ulk",
+     "l-352",
+     {
+      "label": "352 + 353",
+      "sheet": "chomutov-jirkov"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "%ulk",
+     "l-301",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "301"
+     }
+    ],
+    [
+     "%ulk",
+     "l-302",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "302"
+     }
+    ],
+    [
+     "%ulk",
+     "l-303",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "303"
+     }
+    ],
+    [
+     "%ulk",
+     "l-304",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "304"
+     }
+    ],
+    [
+     "%ulk",
+     "l-306",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "306"
+     }
+    ],
+    [
+     "%ulk",
+     "l-307",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "307"
+     }
+    ],
+    [
+     "%ulk",
+     "l-308",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "308"
+     }
+    ],
+    [
+     "%ulk",
+     "l-309",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "309"
+     }
+    ],
+    [
+     "%ulk",
+     "l-312",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "312"
+     }
+    ],
+    [
+     "%ulk",
+     "l-313",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "313"
+     }
+    ],
+    [
+     "%ulk",
+     "l-314",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "314"
+     }
+    ],
+    [
+     "%ulk",
+     "l-316",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "316"
+     }
+    ],
+    [
+     "%ulk",
+     "l-317",
+     {
+      "sheet": "chomutov-jirkov",
+      "label": "317"
+     }
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\">Your save of 28 Dec has 25 older lines of the two towns, all without a timetable (names 400…): the buses 301, 302, 303, 304, 306, 307, 307Z, 308, 308B, 308P, 309, 309P, 309V, 312, 313A, 313B, 314, 316 and 317 and the trolleybuses 340, 341, 350, 351, 352 and 353, with 40 vehicles together. Build the cards here instead. All their stops are already on your map. A line that still has a vehicle can't be deleted: first move the vehicles to the new lines or sell them, then delete the old lines.</p><p class=\"sub\">These stops look misspelled in your save; the cards use your names, so that you find them: Chomutovská, Lipská I (Chomutov); Chomutov, Pod Strážistěm (Pod Strážištěm); Chomutov, Čelákovského (Čelakovského); Chomutov, Důl Jan Žižka (Důl Jana Žižky).</p>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">14 entries. The trolleybuses and 302, 312, 313 and 316 keep the minutes of most real trips; the other lines are simplified to plain intervals: at least as many buses between 12:00 and 20:00 as the real line, minutes that can differ from the real ones. Each card still lists the real departures. The list says how far off they are and what the exact form would cost.</p><details class=\"sub\"><summary>The 14 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>Trolleybus 340:</b> 340 every 30, 3 trolleybuses. The real minutes from 12:43 to 18:13 and the 18:43; the 12:28, 18:32, 19:33 and 19:56 are 11 to 15 minutes from a slot. The other way: the real departures, every 480: two lines with 28 values, at least 4 trolleybuses.</p><p class=\"sub\"><b>Trolleybus 350:</b> 350 + 351 every 60, 3 trolleybuses, also between 12:00 and 13:00 and after 19:00, when the real ones do not run. The real minutes, but for the 18:25 and the 19:00 of 350. The other way: every 480 with 6 values in each of the four rows: the same 3 trolleybuses, 24 values instead of 4.</p><p class=\"sub\"><b>Trolleybus 352:</b> 352 + 353 every 60, 3 trolleybuses. The real minutes from 12:35 to 18:35; the others are 4 to 12 minutes from a slot. The other way: every 480 with 8 values in each of the four rows: the same 3 trolleybuses, 32 values instead of 4.</p><p class=\"sub\"><b>Bus 301:</b> 301 every 30, 3 buses. Of 30 real trips 12:00–20:00, 19 are within 5 minutes of a typed bus, all within 15 (eight of them 15: 17:20, 18:20 and 19:50 from Jirkov, 12:10, 12:40, 13:10, 14:10 and 16:40 from Globus). The two buses from Kadaňská kaplička have no slot of their own. The other way: the real departures, every 480: three lines with 30 values, at least 5 buses.</p><p class=\"sub\"><b>Bus 303:</b> 303 every 30, 2 buses. Of 26 real trips 12:00–20:00, 21 are within 5 minutes of a typed bus, all within 10. Every bus runs to Jezero, really ten of the 26. The other way: the real departures, every 480: a line for each of the three ends, 7 buses.</p><p class=\"sub\"><b>Bus 304:</b> 304 every 60, 1 bus. Of 14 real trips 12:00–20:00, 7 are within 5 minutes of a typed bus, 11 within 15, the farthest (12:55 and 19:55 from Podhorská) 23. The other way: the real departures, every 480, 14 values, 1 bus with one turn of 1 minute, else 2.</p><p class=\"sub\"><b>Bus 306:</b> 306 every 120, 1 bus. The real 14:40 and 16:37 from poliklinika and the 16:00 from Globus have their slot; the 17:15 from Autoškola is 51 minutes from one, the 13:30 36, the 18:15 from poliklinika 25. Four of the eight real buses go round by Povodí Ohře or run to or from Globus. The other way: the real departures, every 480: two lines (to Lipská II and to Globus), at least 2 buses.</p><p class=\"sub\"><b>Bus 307:</b> 307 every 45, 1 bus. Eleven typed rounds for nine real ones; the real buses are up to 21 minutes from a slot (the 19:19), four of the nine within 5. The other way: the real departures, every 480: two lines (9 values), 2 buses. Every 60 would be one round short of the real nine.</p><p class=\"sub\"><b>Bus 308:</b> 308 every 40, 2 buses. Of 21 real trips 12:00–20:00, 10 are within 5 minutes of a typed bus, 18 within 15, the farthest (14:10 from Droužkovice) 18. Every bus goes by Průmyslová zóna I, really four of the 21. The other way: the real departures, every 480: one line straight on and one by the zone, 19 values, at least 4 buses.</p><p class=\"sub\"><b>Bus 309:</b> 309 Černovice every 60 and 309 Nové Spořice every 120 with a round to Vodní and one to Masokombinát, 1 bus each. Of 25 real trips 12:00–20:00, 13 are within 5 minutes of a typed bus with the same ends and 16 within 15. The 16:35 from Nové Spořice and the 17:09 to it are 50 and 55 minutes from one, but 5 from the bus to and from Vodní; the 17:41 and the 18:14 from Masokombinát and the 18:10 from Nové Spořice are 30 to 33. The four between Černovice and Vodní (12:00, 12:33, 12:54, 19:13) have no direct bus; change at Palackého. The other way: the real departures, every 480: a line for each of the four pairs of ends, 25 values, at least 5 buses.</p><p class=\"sub\"><b>Bus 313:</b> 313 every 60, 1 bus, always round by Březenec (really two buses each way). The 13:40 and the 15:40 from Jirkov leave 7 minutes later here. The other way: the 12 buses straight on and the 4 round by Březenec on two every-480 lines, 4 buses.</p><p class=\"sub\"><b>Bus 314:</b> 314 every 90, 1 bus. The 14:30 is exact, the 16:25 and the 17:05 are 25 minutes from a slot, the 15:25 35. Five typed rounds for four real ones. The other way: every 60 (:30), also 1 bus, twice as many rounds as in reality; or the real four, every 480, 1 bus.</p><p class=\"sub\"><b>Bus 317:</b> 317 every 90, 1 bus. The 16:00 and the 17:30 from Chomutov and the 15:00 and the 18:00 from Údlice are exact; the 12:50, the 13:22 and the 14:41 are 10 to 14 minutes from a slot, the 14:00, the 14:20 and the 17:00 30 to 36. The other way: the real departures, every 480: three lines (Průmyslová zóna II, Údlice, Přečaply), 10 values, 3 buses.</p><p class=\"sub\"><b>Trains to Jirkov:</b> From 18 to 22 January and from 24 May to 2 July 2027 no trains are planned between Chomutov město and Jirkov (U14), with buses instead. The bus stop at the station in Jirkov is served by 561, 565, 568 and 570 (Lounsko · Chomutovsko page), not by the town lines. 302 and 313 stop at Jirkov, železniční zastávka, which is another station, without U14. 306, 312, 341, 351 and 353 stop at Chomutov, železniční zastávka. The town lines stay as they are. The other way: the replacement buses for these weeks, once their timetable is out.</p></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Bus 310:</b> One morning bus on workdays except in July and August, Jirkov, autobusové nádraží 7:15 by V Alejích to Globus. 301 runs between the same ends; 578, 580 and 586 stop at V Alejích (Lounsko · Chomutovsko page).</li><li><b>311:</b> Chomutov, železniční stanice – Jirkov, autobusové nádraží, only on 24 and 31 December.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "chomutov-jirkov"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "chomutov-jirkov"
+  }
+ ],
+ "register": "chomutov-jirkov-city"
+}

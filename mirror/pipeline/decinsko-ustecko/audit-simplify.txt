@@ -1,0 +1,16 @@
+# Simplify check, decinsko-ustecko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 1 Simutrans lines change number; each must be a through join
+   451 451 + 452 + 459: 451 / 452 / 459
+
+3-4. TRIPS and RATE of the public lines that changed (0): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+
+LOST trips (had a slot, now none within 10 min or cut short): 0
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 0 → 98; Simutrans lines 0 → 49, unchanged 0
+   gone: 
+   new: MHD Děčín 201 (7), MHD Děčín 202 (7), MHD Děčín 204 (2), MHD Děčín 204 sídliště (1), MHD Děčín 208 (1), MHD Děčín 209 (3), MHD Děčín 210 Jalůvčí (1), MHD Děčín 210 Maxičky (1), MHD Děčín 212 (2), MHD Děčín 214 (2), MHD Děčín 218 (1), MHD Děčín 237 (1), MHD Varnsdorf 191 (1), 401 (2), 402 (4), 403 (1), 403 Rybniště (1), 404 (1), 406 (1), 407 (2), 408 (1), 409 (3), 409 Horní Podluží (1), 410 (3), 410 Rumburk (2), 421 (1), 422 (1), 423 Verneřice (1), 424 (1), 431 (1), 436 (2), 437 (3), 434 (2), 438 (1), 439 (1), 432 (5), 470 (1), 472 (2), 450 (3), 450 Děčín (1), 451 (3), 451 + 452 + 459 (1), 452 (4), 453 (3), 454 (2), 455 (1), 456 (2), 457 (1), 458 (3)
+   changed: 

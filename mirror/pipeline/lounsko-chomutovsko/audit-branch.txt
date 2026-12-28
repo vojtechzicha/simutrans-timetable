@@ -1,0 +1,119 @@
+======== lounsko-chomutovsko 55 legs read at a midpoint
+[ok] MHD Kadaň 1: nemocnice dětské oddělení -> Strážiště (core_to Kadaň, koupaliště)
+      afternoon trips {'term': 1}; window slots [('13:07', 'empty', ''), ('15:47', 'empty', ''), ('18:27', 'empty', '')]
+[BRANCH] MHD Kadaň 1: nemocnice dětské oddělení -> Strážiště (core_to Kadaň, Jungmanova)
+      afternoon trips {'branch': 1, 'term': 2}; window slots [('14:30', 'empty', ''), ('17:10', 'term', 'Kadaň, Strážiště'), ('19:50', 'empty', '')]
+      ends off the path: {'branch: Kadaň, Komenského Studentské náměstí': 1}
+[ok] MHD Kadaň 3: Brodce -> Jungmanova (core_to Kadaň, koupaliště)
+      afternoon trips {'path': 2}; window slots [('14:32', 'path', 'Kadaň, koupaliště'), ('16:10', 'path', 'Kadaň, koupaliště')]
+[ok] MHD Louny 1 Obora: EPL hlavní vrátnice -> Obora (knot Louny, otočka u kotelny)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('12:10', 'empty', ''), ('14:10', 'empty', ''), ('16:10', 'empty', ''), ('18:10', 'empty', '')]
+[ok] MHD Louny 1 Obora: Obora -> EPL hlavní vrátnice (core_to Louny, otočka u kotelny)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('12:42', 'empty', ''), ('14:42', 'path', 'Louny, otočka u kotelny'), ('16:42', 'empty', ''), ('18:42', 'empty', '')]
+[ok] MHD Louny 2: Březno, rozcestí skanzen -> železniční stanice (knot Louny, otočka u kotelny)
+      afternoon trips {'path': 8}; window slots [('15:04', 'empty', ''), ('16:04', 'empty', '')]
+[ok] MHD Louny 2: železniční stanice -> Březno, rozcestí skanzen (core_to Louny, Luna)
+      afternoon trips {'term': 1, 'path': 7}; window slots [('15:35', 'path', 'Louny, otočka u kotelny'), ('16:35', 'path', 'Louny, EPL hlavní vrátnice')]
+[beyond] MHD Louny 3: otočka u kotelny -> železniční stanice (core_to Louny, průmyslová zóna)
+      afternoon trips {'path': 1, 'term': 2, 'beyond': 1}; window slots [('15:20', 'empty', ''), ('16:20', 'empty', '')]
+      ends off the path: {'beyond: Černčice': 1}
+[beyond] MHD Louny 3: železniční stanice -> otočka u kotelny (core_to Louny, průmyslová zóna)
+      afternoon trips {'term': 5, 'beyond': 1}; window slots [('15:50', 'empty', ''), ('16:50', 'term', 'Louny, otočka u kotelny')]
+      ends off the path: {'beyond: Louny, EPL hlavní vrátnice': 1}
+[ok] MHD Žatec 1: železniční stanice -> Bezděkov (core_to Žatec, Dukelská)
+      afternoon trips {'term': 3, 'path': 3}; window slots [('15:35', 'path', 'Žatec, Dukelská'), ('16:35', 'empty', '')]
+[ok] MHD Žatec 1: Bezděkov -> železniční stanice (core_to Žatec, Lučanská)
+      afternoon trips {'term': 4}; window slots [('15:30', 'empty', ''), ('16:30', 'empty', '')]
+[ok] 565: nádraží -> Radonice (core_to Chomutov, autobusové nádraží)
+      afternoon trips {'term': 1}; window slots [('12:20', 'path', 'Chbany'), ('14:20', 'term', 'Radonice'), ('16:20', 'empty', ''), ('18:20', 'empty', '')]
+[ok] 565: Radonice -> nádraží (core_to Chomutov, autobusové nádraží)
+      afternoon trips {'path': 1}; window slots [('13:50', 'path', 'Vysoká Pec'), ('15:50', 'empty', ''), ('17:50', 'empty', ''), ('19:50', 'empty', '')]
+[BRANCH] 565 Chbany: Vysoká Pec -> Chbany (core_to Chomutov, autobusové nádraží)
+      afternoon trips {'branch': 2, 'beyond': 1, 'term': 1, 'path': 1}; window slots [('12:08', 'empty', ''), ('14:08', 'empty', ''), ('16:08', 'empty', ''), ('18:08', 'empty', '')]
+      ends off the path: {'branch: Březno, Nechranice': 1, 'beyond: Radonice': 1, 'branch: Tušimice, důl Merkur': 1}
+[beyond] 565 Chbany: Chbany -> Vysoká Pec (core_to Chomutov, autobusové nádraží)
+      afternoon trips {'beyond': 1, 'path': 1}; window slots [('13:08', 'beyond', 'Komořany, Obránců míru'), ('15:08', 'empty', ''), ('17:08', 'path', 'Chomutov, autobusové nádraží'), ('19:08', 'empty', '')]
+      ends off the path: {'beyond: Komořany, Obránců míru': 1}
+[ok] 565 Tušimice: Vysoká Pec -> důl Merkur (knot Chomutov, autobusové nádraží)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('13:15', 'path', 'Chomutov, autobusové nádraží'), ('15:45', 'term', 'Vysoká Pec')]
+[ok] 568: autobusové nádraží -> železniční stanice (core_to Strupčice)
+      afternoon trips {'term': 4}; window slots [('14:33', 'term', 'Jirkov, železniční stanice'), ('15:33', 'empty', '')]
+[ok] 568: železniční stanice -> autobusové nádraží (core_to Strupčice)
+      afternoon trips {'term': 4}; window slots [('14:43', 'empty', ''), ('15:43', 'empty', '')]
+[ok] 578: autobusové nádraží -> autobusové nádraží (core_to Mašťov, náměstí)
+      afternoon trips {'term': 5}; window slots [('15:35', 'term', 'Podbořany, autobusové nádraží'), ('16:35', 'term', 'Podbořany, autobusové nádraží')]
+[ok] 578: autobusové nádraží -> autobusové nádraží (knot Mašťov, náměstí)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('16:04', 'term', 'Podbořany, autobusové nádraží'), ('17:04', 'term', 'Podbořany, autobusové nádraží')]
+[ok] 591: pošta -> důl Merkur (core_to Kadaň, autobusové nádraží)
+      afternoon trips {'term': 2}; window slots [('12:36', 'term', 'Tušimice, důl Merkur'), ('14:36', 'term', 'Tušimice, důl Merkur'), ('16:36', 'term', 'Tušimice, důl Merkur'), ('18:36', 'path', 'Kadaň, autobusové nádraží')]
+[ok] 591 Okounov: obecní úřad -> důl Merkur (core_to Kadaň, autobusové nádraží)
+      afternoon trips {'term': 3}; window slots [('13:36', 'term', 'Tušimice, důl Merkur'), ('15:36', 'term', 'Tušimice, důl Merkur'), ('17:36', 'empty', ''), ('19:36', 'empty', '')]
+[ok] 593: Petlery -> autobusové nádraží (core_to Klášterec nad Ohří, autobusové nádraž)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:06', 'term', 'Kadaň, autobusové nádraží'), ('15:06', 'term', 'Kadaň, autobusové nádraží'), ('17:06', 'path', 'Klášterec nad Ohří, autobusové nádraží'), ('19:06', 'empty', '')]
+[ok] 598: autobusové nádraží -> autobusové nádraží (core_to Vilémov)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:30', 'term', 'Podbořany, autobusové nádraží'), ('14:30', 'term', 'Podbořany, autobusové nádraží'), ('16:30', 'path', 'Vilémov'), ('18:30', 'path', 'Vilémov')]
+[ok] 598: autobusové nádraží -> autobusové nádraží (core_to Vilémov)
+      afternoon trips {'term': 2}; window slots [('13:30', 'term', 'Kadaň, autobusové nádraží'), ('15:30', 'term', 'Kadaň, autobusové nádraží'), ('17:30', 'empty', ''), ('19:30', 'empty', '')]
+[ok] 599: autobusové nádraží -> autobusové nádraží (core_to Široké Třebčice)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:39', 'term', 'Podbořany, autobusové nádraží'), ('16:39', 'path', 'Široké Třebčice')]
+[ok] 599: autobusové nádraží -> autobusové nádraží (knot Široké Třebčice)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:40', 'term', 'Podbořany, autobusové nádraží'), ('16:40', 'empty', '')]
+[ok] 702: Vlčí -> Libčeves (core_to Louny, sokolovna)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:58', 'term', 'Libčeves'), ('16:58', 'path', 'Louny, sokolovna')]
+[ok] 702: Libčeves -> Vlčí (knot Louny, sokolovna)
+      afternoon trips {'path': 1, 'term': 4}; window slots [('16:12', 'term', 'Libčeves'), ('17:12', 'term', 'Libčeves')]
+[ok] 704: EPL hlavní vrátnice -> Řisuty (knot Louny, ČSAD)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:30', 'path', 'Louny, ČSAD'), ('14:30', 'term', 'Louny, EPL hlavní vrátnice'), ('16:30', 'path', 'Louny, ČSAD'), ('18:30', 'path', 'Louny, ČSAD')]
+[ok] 704: Řisuty -> EPL hlavní vrátnice (core_to Louny, ČSAD)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:31', 'term', 'Louny, EPL hlavní vrátnice'), ('15:31', 'path', 'Louny, ČSAD'), ('17:31', 'path', 'Louny, ČSAD'), ('19:31', 'empty', '')]
+[ok] 705: EPL hlavní vrátnice -> Telce (core_to Slavětín)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('16:05', 'term', 'Peruc, Telce'), ('17:05', 'path', 'Slavětín')]
+[ok] 705: Telce -> EPL hlavní vrátnice (core_to Louny, ČSAD)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('16:06', 'path', 'Louny, ČSAD'), ('17:06', 'empty', '')]
+[ok] 721: autobusové nádraží -> nádraží (core_to Lenešice, náměstí)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('14:50', 'term', 'Most, nádraží'), ('15:50', 'term', 'Most, nádraží')]
+[ok] 721: nádraží -> autobusové nádraží (core_to Postoloprty, náměstí)
+      afternoon trips {'term': 5}; window slots [('15:05', 'term', 'Louny, autobusové nádraží'), ('16:05', 'term', 'Louny, autobusové nádraží')]
+[BRANCH] 721 Počerady: autobusové nádraží -> Počerady, Elna (core_to Lenešice, náměstí)
+      afternoon trips {'term': 4, 'branch': 3, 'path': 1}; window slots [('13:20', 'term', 'Výškov, Počerady, Elna'), ('15:20', 'term', 'Výškov, Počerady, Elna'), ('17:20', 'empty', ''), ('19:20', 'empty', '')]
+      ends off the path: {'branch: Most, nádraží': 3}
+[ok] 721 Počerady: Počerady, Elna -> autobusové nádraží (core_to Lenešice, náměstí)
+      afternoon trips {'term': 3}; window slots [('12:07', 'empty', ''), ('14:07', 'term', 'Louny, autobusové nádraží'), ('16:07', 'term', 'Louny, autobusové nádraží'), ('18:07', 'term', 'Louny, autobusové nádraží')]
+[ok] 732: autobusové nádraží -> náměstí Míru (core_to Chomutov, autobusové nádraží)
+      afternoon trips {'term': 5}; window slots [('14:33', 'term', 'Litvínov, náměstí Míru'), ('15:33', 'term', 'Litvínov, náměstí Míru')]
+[BRANCH] 732: náměstí Míru -> autobusové nádraží (knot Chomutov, autobusové nádraží)
+      afternoon trips {'branch': 1, 'term': 4}; window slots [('14:58', 'term', 'Litvínov, náměstí Míru'), ('15:58', 'term', 'Litvínov, náměstí Míru')]
+      ends off the path: {'branch: Chomutov, železniční stanice': 1}
+[ok] 735: autobusové nádraží -> Počerady, Elna (core_to Bitozeves, škola)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:40', 'term', 'Výškov, Počerady, Elna'), ('15:40', 'path', 'Výškov'), ('17:40', 'empty', ''), ('19:40', 'empty', '')]
+[ok] 735: Počerady, Elna -> autobusové nádraží (knot Bitozeves, škola)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:39', 'path', 'Bitozeves, škola'), ('14:39', 'term', 'Výškov, Počerady, Elna'), ('16:39', 'path', 'Výškov'), ('18:39', 'empty', '')]
+[ok] 735 Nehasice: Nehasice -> Počerady, Elna (knot Postoloprty, železniční stanice)
+      afternoon trips {'term': 1}; window slots [('12:49', 'path', 'Postoloprty, železniční stanice'), ('14:34', 'term', 'Bitozeves, Nehasice')]
+[SLOT-BRANCH] 735 Nehasice: Počerady, Elna -> Nehasice (core_to Bitozeves)
+      afternoon trips {'term': 1, 'branch': 1}; window slots [('14:05', 'term', 'Bitozeves, Nehasice'), ('15:12', 'branch', 'Bitozeves, Triangle-východ')]
+      ends off the path: {'branch: Bitozeves, Triangle-východ': 1}
+[ok] 739: autobusové nádraží -> železniční stanice (core_to Louny, Osvoboditelů)
+      afternoon trips {'term': 5}; window slots [('15:32', 'term', 'Louny, železniční stanice'), ('16:32', 'term', 'Louny, železniční stanice')]
+[ok] 741: autobusové nádraží -> Pnětluky (core_to Tuchořice, Nečemice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:08', 'empty', ''), ('15:08', 'term', 'Pnětluky'), ('17:08', 'path', 'Tuchořice, Nečemice'), ('19:08', 'empty', '')]
+[ok] 741: Pnětluky -> autobusové nádraží (knot Tuchořice, Nečemice)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('12:05', 'empty', ''), ('14:05', 'empty', ''), ('16:05', 'term', 'Pnětluky'), ('18:05', 'empty', '')]
+[ok] 744: železniční stanice -> Blatno (core_to Podbořany, autobusové nádraží)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:28', 'term', 'Blatno'), ('15:28', 'path', 'Podbořany, autobusové nádraží'), ('17:28', 'term', 'Blatno'), ('19:28', 'empty', '')]
+[ok] 745: autobusové nádraží -> Ležky (core_to Lubenec, Pražská)
+      afternoon trips {'term': 2}; window slots [('12:00', 'term', 'Lubenec, Ležky'), ('14:00', 'term', 'Lubenec, Ležky'), ('16:00', 'term', 'Lubenec, Ležky'), ('18:00', 'path', 'Lubenec, Pražská')]
+[ok] 751: autobusové nádraží -> Kadaňský Rohozec (core_to Radonice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('13:02', 'path', 'Radonice'), ('15:02', 'term', 'Radonice, Kadaňský Rohozec'), ('17:02', 'path', 'Radonice'), ('19:02', 'path', 'Radonice')]
+[ok] 751: Kadaňský Rohozec -> autobusové nádraží (knot Radonice)
+      afternoon trips {'path': 2}; window slots [('12:15', 'path', 'Radonice'), ('14:15', 'path', 'Radonice'), ('16:15', 'path', 'Radonice'), ('18:15', 'path', 'Radonice')]
+[ok] 764: autobusové nádraží -> Velká Černoc (core_to Blšany, Malá Černoc)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('13:05', 'term', 'Měcholupy, Velká Černoc'), ('15:05', 'term', 'Měcholupy, Velká Černoc'), ('17:05', 'path', 'Blšany, Malá Černoc'), ('19:05', 'empty', '')]
+[ok] 768: autobusové nádraží -> Vroutek (core_to Nepomyšl, Dvérce)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:05', 'empty', ''), ('14:05', 'term', 'Vroutek'), ('16:05', 'path', 'Nepomyšl, Dvérce'), ('18:05', 'empty', '')]
+[ok] 768: Vroutek -> autobusové nádraží (knot Nepomyšl, Dvérce)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:30', 'empty', ''), ('14:30', 'term', 'Vroutek'), ('16:30', 'path', 'Nepomyšl, Dvérce'), ('18:30', 'empty', '')]
+[ok] 152101 Most: ÚAN Florenc -> autobusové nádraží (core_to Most, 1. náměstí)
+      afternoon trips {'path': 2}; window slots [('12:00', 'term', 'Chomutov, autobusové nádraží'), ('14:00', 'path', 'Most, 1. náměstí'), ('16:00', 'empty', ''), ('18:00', 'term', 'Chomutov, autobusové nádraží')]
+[ok] 152101: ÚAN Florenc -> autobusové nádraží (core_to Chomutov, autobusové nádraží)
+      afternoon trips {'term': 2}; window slots [('13:00', 'empty', ''), ('15:00', 'term', 'Jirkov, autobusové nádraží'), ('17:00', 'term', 'Jirkov, autobusové nádraží'), ('19:00', 'beyond', 'Most, 1. náměstí')]

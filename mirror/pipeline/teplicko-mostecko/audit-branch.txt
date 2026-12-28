@@ -1,0 +1,66 @@
+======== teplicko-mostecko 32 legs read at a midpoint
+[ok] 482: Přítkov -> náměstí (core_to Bystřany, škola)
+      afternoon trips {}; window slots [('14:59', 'empty', ''), ('15:59', 'empty', '')]
+[ok] 482: náměstí -> Přítkov (core_to Proboštov, Přítkovská)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('15:03', 'path', 'Proboštov'), ('16:03', 'path', 'Proboštov')]
+[ok] 484: nemocnice -> Husitská (core_to Krupka, Bohosudov, městský úřad)
+      afternoon trips {'term': 2}; window slots [('12:29', 'term', 'Krupka, Husitská'), ('14:29', 'term', 'Krupka, Husitská'), ('16:29', 'term', 'Krupka, Husitská'), ('18:29', 'empty', '')]
+[ok] 484 Osek: Národní dům -> Národní dům (core_to Háj u Duchcova, Dolní Háj)
+      afternoon trips {'term': 1}; window slots [('12:35', 'term', 'Osek, Národní dům'), ('13:03', 'term', 'Osek, Národní dům')]
+[ok] 485 + 486: sídliště -> Soběchleby, točna (core_to Krupka, Unčín, U Lípy)
+      afternoon trips {'path': 6, 'term': 3}; window slots [('14:48', 'term', 'Krupka, Soběchleby, točna'), ('15:18', 'path', 'Krupka, Unčín, U Lípy'), ('15:48', 'term', 'Krupka, Soběchleby, točna'), ('16:18', 'path', 'Krupka, Unčín, U Lípy')]
+[ok] 485 + 486: Soběchleby, točna -> sídliště (core_to Osek, Národní dům)
+      afternoon trips {'path': 8}; window slots [('14:59', 'path', 'Osek, Národní dům'), ('15:29', 'path', 'Osek, Národní dům'), ('15:59', 'path', 'Osek, Národní dům'), ('16:29', 'path', 'Osek, Národní dům')]
+[ok] 485 + 486: sídliště -> Unčín, U Lípy (knot Osek, Národní dům)
+      afternoon trips {'path': 7}; window slots [('14:35', 'path', 'Osek, Národní dům'), ('15:05', 'path', 'Osek, Národní dům'), ('15:35', 'path', 'Osek, Národní dům'), ('16:05', 'path', 'Osek, Národní dům')]
+[ok] 485 + 486: Unčín, U Lípy -> sídliště (core_to Osek, Národní dům)
+      afternoon trips {'path': 6, 'term': 2}; window slots [('14:46', 'path', 'Osek, Národní dům'), ('15:16', 'path', 'Osek, Národní dům'), ('15:46', 'path', 'Osek, Národní dům'), ('16:16', 'path', 'Osek, Národní dům')]
+[ok] 490 + 483: Krušnohorská -> Benešovo náměstí (core_to Modlany)
+      afternoon trips {'path': 5}; window slots [('14:36', 'path', 'Modlany'), ('15:36', 'path', 'Modlany')]
+[ok] 490 + 483: Benešovo náměstí -> Krušnohorská (core_to Modlany)
+      afternoon trips {'path': 5}; window slots [('15:24', 'path', 'Modlany'), ('16:24', 'path', 'Modlany')]
+[ok] MHD Teplice 106 Proboštov: náves -> Přítkov (knot Teplice, Nová Ves)
+      afternoon trips {'term': 1}; window slots [('12:49', 'empty', ''), ('14:49', 'empty', ''), ('16:49', 'empty', ''), ('18:49', 'empty', '')]
+[ok] MHD Teplice 106 Proboštov: Přítkov -> náves (core_to Teplice, Nová Ves)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:56', 'empty', ''), ('15:56', 'empty', ''), ('17:56', 'empty', ''), ('19:56', 'empty', '')]
+[ok] 503: autobusové nádraží -> Hlavní nádraží (core_to Hostomice, náměstí)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('14:40', 'path', 'Ohníč, Křemýž'), ('15:40', 'term', 'Teplice, Hlavní nádraží')]
+[BRANCH] 503: Hlavní nádraží -> autobusové nádraží (knot Hostomice, náměstí)
+      afternoon trips {'branch': 2, 'term': 3, 'path': 1}; window slots [('14:45', 'empty', ''), ('15:45', 'term', 'Teplice, Hlavní nádraží')]
+      ends off the path: {'branch: Světec, Úpoř': 1, 'branch: Rtyně nad Bílinou, Velvěty, závod': 1}
+[ok] 503 Velvěty: autobusové nádraží -> Velvěty, závod (core_to Hostomice, náměstí)
+      afternoon trips {'path': 1}; window slots [('13:00', 'path', 'Světec, Úpoř')]
+[ok] 503 Velvěty: Velvěty, závod -> autobusové nádraží (core_to Hostomice, náměstí)
+      afternoon trips {'term': 1}; window slots [('14:14', 'term', 'Bílina, autobusové nádraží')]
+[ok] 504: Hlavní nádraží -> autobusové nádraží (core_to Bílina, autobusové nádraží)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:15', 'term', 'Louny, autobusové nádraží'), ('16:15', 'term', 'Louny, autobusové nádraží')]
+[ok] 504: autobusové nádraží -> Hlavní nádraží (core_to Raná)
+      afternoon trips {'path': 2, 'term': 3}; window slots [('15:27', 'term', 'Teplice, Hlavní nádraží'), ('16:27', 'empty', '')]
+[ok] 506: náměstí -> Měrunice (knot Bílina, autobusové nádraží)
+      afternoon trips {'term': 3, 'path': 1}; window slots [('12:07', 'empty', ''), ('14:07', 'path', 'Bílina, autobusové nádraží'), ('16:07', 'term', 'Kostomlaty pod Milešovkou, náměstí'), ('18:07', 'term', 'Kostomlaty pod Milešovkou, náměstí')]
+[ok] 506 Žichov: náměstí -> rozcestí (core_to Hrobčice, Razice)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('13:07', 'term', 'Měrunice, rozcestí'), ('15:07', 'term', 'Měrunice, rozcestí'), ('17:07', 'empty', ''), ('19:07', 'empty', '')]
+[ok] MHD Duchcov: U polikliniky -> Nové sady (core_to Duchcov, železniční stanice)
+      afternoon trips {'term': 1, 'path': 4}; window slots [('14:55', 'path', 'Duchcov, železniční stanice'), ('15:55', 'path', 'Duchcov, železniční stanice')]
+[ok] MHD Duchcov: Nové sady -> U polikliniky (knot Duchcov, železniční stanice)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('15:25', 'path', 'Duchcov, železniční stanice'), ('16:25', 'path', 'Duchcov, železniční stanice')]
+[ok] MHD Bílina 281: sídliště ZCH Litoměřická -> sídliště ZCH Litoměřická (core_to Bílina, poliklinika)
+      afternoon trips {'term': 5}; window slots [('15:07', 'term', 'Bílina, sídliště ZCH Litoměřická'), ('16:07', 'term', 'Bílina, sídliště ZCH Litoměřická')]
+[ok] MHD Bílina 283: VMG I -> VMG I (core_to Bílina, sídliště ZCH Litoměřická)
+      afternoon trips {'path': 2}; window slots [('15:25', 'empty', ''), ('16:25', 'empty', '')]
+[ok] 525: nádraží -> závod (core_to Mariánské Radčice, otočka)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('14:35', 'term', 'Braňany, závod'), ('15:35', 'path', 'Mariánské Radčice, otočka')]
+[ok] 525: závod -> nádraží (knot Mariánské Radčice, otočka)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('15:05', 'term', 'Braňany, závod'), ('16:05', 'empty', '')]
+[ok] 544: závod -> Strupčice (core_to Most, nádraží)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:01', 'term', 'Strupčice'), ('16:01', 'term', 'Strupčice')]
+[ok] 544: Strupčice -> závod (core_to Most, 1. náměstí)
+      afternoon trips {'term': 5}; window slots [('15:11', 'term', 'Braňany, závod'), ('16:11', 'term', 'Braňany, závod')]
+[ok] 545: Bečov -> Počerady, Elna (core_to Volevčice)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('12:32', 'term', 'Výškov, Počerady, Elna'), ('14:32', 'path', 'Volevčice'), ('16:32', 'empty', ''), ('18:32', 'empty', '')]
+[ok] 545: Počerady, Elna -> Bečov (knot Volevčice)
+      afternoon trips {'term': 2}; window slots [('13:34', 'term', 'Výškov, Počerady, Elna'), ('15:34', 'empty', ''), ('17:34', 'empty', ''), ('19:34', 'empty', '')]
+[ok] 545 Odolice: Odolice, osada -> Počerady, Elna (core_to Volevčice)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('13:38', 'term', 'Výškov, Počerady, Elna'), ('15:38', 'path', 'Volevčice'), ('17:38', 'empty', ''), ('19:38', 'empty', '')]
+[ok] 545 Odolice: Počerady, Elna -> Odolice, osada (knot Volevčice)
+      afternoon trips {'term': 1}; window slots [('12:34', 'path', 'Volevčice'), ('14:34', 'term', 'Výškov, Počerady, Elna'), ('16:34', 'empty', ''), ('18:34', 'empty', '')]

@@ -1,0 +1,17 @@
+# Simplify check, lounsko-chomutovsko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 2 Simutrans lines change number; each must be a through join
+   744 744 + 745 Stebno: 744 / 745
+   744 744 + 745: 744 / 745
+
+3-4. TRIPS and RATE of the public lines that changed (0): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+
+LOST trips (had a slot, now none within 10 min or cut short): 0
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 0 → 102; Simutrans lines 0 → 77, unchanged 0
+   gone: 
+   new: MHD Kadaň 1 (1), MHD Kadaň 2 (1), MHD Kadaň 3 (1), MHD Klášterec 356 (1), MHD Klášterec 357 (1), MHD Louny 1 (1), MHD Louny 1 Obora (1), MHD Louny 2 (1), MHD Louny 2 Vršovice (1), MHD Louny 3 (1), MHD Žatec 1 (2), MHD Žatec 1 Velichov (1), MHD Žatec 2 (1), 560 (1), 561 (1), 565 (3), 565 Chbany (1), 565 Nechranice (1), 565 Tušimice (1), 568 (2), 569 (1), 570 (1), 570 Chomutov (1), 578 (3), 580 (1), 580 Verne (1), 582 (1), 586 (1), 587 (1), 588 (1), 590 (3), 591 (1), 591 Okounov (1), 591 Verne (1), 593 (1), 598 (1), 599 (2), 702 (2), 703 (2), 703 Triangle (1), 704 (1), 705 (2), 716 (1), 717 (1), 718 (1), 721 (3), 721 Počerady (1), 726 (1), 731 (1), 732 (3), 732 Komořany (1), 733 (2), 734 (2), 735 (1), 735 Nehasice (1), 738 (1), 739 (2), 741 (1), 743 (1), 743 Libořice (1), 744 (2), 744 + 745 Stebno (1), 744 + 745 (1), 745 (2), 750 (1), 751 (1), 752 (1), 755 (1), 762 (1), 764 (1), 766 (1), 767 (1), 768 (1), 152101 Most (3), 152101 (3), 156100 (1), 421530 (1)
+   changed: 

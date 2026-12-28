@@ -1,0 +1,3222 @@
+{
+ "title": "Ústí nad Labem",
+ "output_html": "Usti nad Labem.html",
+ "snapshot": "2027-01-12",
+ "vehicle_day": "2027-01-12",
+ "vehicle_day_label_en": "Tuesday 12 Jan 2027",
+ "network_state_label": "2 Jan 2027",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "náměstí",
+   "náměstí"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ]
+ ],
+ "stop_name_fixed": {
+  "Ústí nad Labem,Hlavní nádraží": "Ústí nad Labem, hlavní nádraží",
+  "Ústí nad Labem,Západní nádraží": "Ústí nad Labem, západní nádraží",
+  "Ústí nad Labem,Poliklinika": "Ústí nad Labem, poliklinika",
+  "Ústí nad Labem,Bukov sanatorium": "Ústí nad Labem, Bukov, sanatorium",
+  "Ústí nad Labem,Městský stadion": "Ústí nad Labem, Bukov, městský stadion",
+  "Ústí nad Labem,Všebořice obchodní centrum": "Ústí nad Labem, Všebořice, obchodní centrum",
+  "Ústí nad Labem,Havířská": "Ústí nad Labem, Všebořice, Havířská",
+  "Ústí nad Labem,U Českého Újezdu": "Ústí nad Labem, Všebořice, U Českého Újezdu",
+  "Ústí nad Labem,OD Květ": "Ústí nad Labem, Neštěmice, Květ",
+  "Ústí nad Labem,Neštěmice,sídl.": "Ústí nad Labem, Neštěmice, sídliště",
+  "Ústí nad Labem,Mojžíř sídliště": "Ústí nad Labem, Mojžíř, sídliště",
+  "Ústí nad Labem,K Loděnici": "Ústí nad Labem, Střekov, K Loděnici",
+  "Ústí nad Labem,ČOV": "Ústí nad Labem, Střekov, ČOV",
+  "Ústí nad Labem,Strážky obec": "Ústí nad Labem, Strážky, obec",
+  "Ústí nad Labem,Brná,osada": "Ústí nad Labem, Brná, osada",
+  "Ústí nad Labem,Svádov osada": "Svádov, osada",
+  "Ústí nad Labem,Svádov nádraží": "Svádov, železniční stanice",
+  "Ústí nad Labem,Svádov obec": "Svádov, obec",
+  "Ústí nad Labem,U Vodopádu": "Ústí nad Labem, U vodopádu",
+  "Ústí nad Labem,Sebuzín přívoz": "Ústí nad Labem, Sebuzín, přívoz",
+  "Ústí nad Labem,Sebuzín nádraží": "Ústí nad Labem, Sebuzín, nádraží",
+  "Ústí nad Labem,Sebuzín rozcestí": "Ústí nad Labem, Sebuzín, rozcestí",
+  "Ústí nad Labem,Globus": "Trmice, Globus",
+  "Ústí nad Labem,Bělský můstek": "Trmice, Bělský můstek",
+  "Ústí nad Labem,Nová škola": "Trmice, Nová škola",
+  "Ústí nad Labem,Stará škola": "Trmice, stará škola",
+  "Ústí nad Labem,Václavské nám.": "Trmice, Václavské náměstí",
+  "Ústí nad Labem,Za Humny": "Trmice, Za Humny",
+  "Ústí nad Labem,Edisonova": "Trmice, Edisonova",
+  "Ústí nad Labem,Gogolova": "Trmice, Gogolova",
+  "Ústí nad Labem,Nad zámkem": "Trmice, Nad zámkem",
+  "Ústí nad Labem,Zámecká": "Trmice, Zámecká",
+  "Ústí nad Labem,Metal": "Trmice, Metal",
+  "Ústí nad Labem,Jezero Milada": "Trmice, Jezero Milada",
+  "Ústí nad Labem,Koštov": "Koštov",
+  "Ústí nad Labem,Koštov obec": "Koštov, obec",
+  "Ústí nad Labem,Koštov konečná": "Koštov, osada",
+  "Ústí nad Labem,Ryjice": "Ryjice",
+  "Ústí nad Labem,Ryjice sanatorium": "Ryjice, sanatorium",
+  "Ústí nad Labem,Dolní Zálezly": "Dolní Zálezly",
+  "Ústí nad Labem,Chlumec": "Chlumec",
+  "Ústí nad Labem,Chlumec přejezd": "Chlumec, železniční přejezd",
+  "Ústí nad Labem,Stradov": "Chlumec, Stradov",
+  "Ústí nad Labem,Zalužanská": "Chlumec, Zalužanská",
+  "Ústí nad Labem,Přestanov": "Přestanov",
+  "Ústí nad Labem,U Pomníku": "Přestanov, U Pomníku"
+ },
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-22/JDF_bus.zip",
+  "extra_zips": [
+   "../cr-plan/data/raw/jdf/2026-12-22/JDF_mestske.zip"
+  ],
+  "export_label": "CIS JŘ bus and city exports of 22 Dec 2026",
+  "operator_ic": "25013891",
+  "every_workday": true,
+  "why": "Scope: scope.json (28 licences of DPmÚL). The trolleybus licences and the cable car are in the city export, the bus licences in the bus export; 595074 and 595075 have their versions for 2027 only in the city export. Line key = the last three digits of the licence; the card shows the real number (595071 = 71).",
+  "line_numbers": {},
+  "extra_lics": {},
+  "elsewhere": [
+   "595010",
+   "595200"
+  ],
+  "prefer_inner": {}
+ },
+ "line_labels": {
+  "041": "Bus 41",
+  "042": "Bus 42",
+  "074": "Trolleybus 74",
+  "075": "Trolleybus 75",
+  "077": "Bus 77",
+  "078": "Bus 78",
+  "079": "Bus 79",
+  "081": "Bus 81",
+  "082": "Bus 82",
+  "083": "Bus 83",
+  "085": "Bus 85",
+  "086": "Bus 86",
+  "089": "Bus 89",
+  "090": "Bus 90",
+  "091": "Bus 91",
+  "092": "Bus 92",
+  "043": "Trolleybus 43",
+  "046": "Trolleybus 46",
+  "070": "Trolleybus 70",
+  "071": "Trolleybus 71",
+  "072": "Trolleybus 72",
+  "073": "Trolleybus 73",
+  "076": "Trolleybus 76",
+  "080": "Trolleybus 80",
+  "084": "Trolleybus 84",
+  "087": "Trolleybus 87",
+  "088": "Trolleybus 88",
+  "901": "Cable car 901"
+ },
+ "modes": {
+  "041": "bus",
+  "042": "bus",
+  "074": "trolleybus",
+  "075": "trolleybus",
+  "077": "bus",
+  "078": "bus",
+  "079": "bus",
+  "081": "bus",
+  "082": "bus",
+  "083": "bus",
+  "085": "bus",
+  "086": "bus",
+  "089": "bus",
+  "090": "bus",
+  "091": "bus",
+  "092": "bus",
+  "043": "trolleybus",
+  "046": "trolleybus",
+  "070": "trolleybus",
+  "071": "trolleybus",
+  "072": "trolleybus",
+  "073": "trolleybus",
+  "076": "trolleybus",
+  "080": "trolleybus",
+  "084": "trolleybus",
+  "087": "trolleybus",
+  "088": "trolleybus",
+  "901": "cable car"
+ },
+ "areas": [
+  {
+   "id": "usti",
+   "name": "Ústí nad Labem city lines (DPmÚL)",
+   "prefix": "595",
+   "kind": "mhd",
+   "ic": "25013891",
+   "town": "Ústí nad Labem",
+   "operator": "Dopravní podnik města Ústí nad Labem a.s.",
+   "operator_short": "DPmÚL",
+   "branch": "DPmÚL",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 595041–595092"
+  }
+ ],
+ "towns": [],
+ "towns_why": "every stop of the town export is written without its town; the villages outside Ústí get their own name in stop_name_fixed",
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "",
+  "note": "No vehicles yet: they are assigned after the design."
+ },
+ "other_sheets": {},
+ "hubs": [],
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "070": {
+   "core": [
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, Mírové náměstí",
+    "Ústí nad Labem, Krásné Březno",
+    "Ústí nad Labem, Mojžíř"
+   ],
+   "note": "Trolleybus 70 Divadlo – Krásné Březno – Neštěmice – Mojžíř, every 15 minutes from 13:46 to 16:46, every 20 before and after. In the morning and until 14:21 some run on to Klíše lázně or start there; here all turn at Divadlo, and 71 serves that road. The 16:03 and 18:28 from Mojžíř end at Mírové náměstí and go home to Všebořice as 84.",
+   "sim": [
+    {
+     "name": "70",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Divadlo",
+       "to": "Ústí nad Labem, Mojžíř",
+       "lines": [
+        "070"
+       ],
+       "stops": [
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Přístav",
+        "Ústí nad Labem, Vojanova ZOO",
+        "Ústí nad Labem, Jungmannova",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, Karolíny Světlé",
+        "Ústí nad Labem, Svádovský přívoz",
+        "Ústí nad Labem, Opletalova",
+        "Ústí nad Labem, Neštěmice, Květ",
+        "Ústí nad Labem, Neštěmice, sídliště",
+        "Ústí nad Labem, Mojžíř, sídliště",
+        "Ústí nad Labem, Mojžíř"
+       ],
+       "rt": 20,
+       "at": [
+        "15:01"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Mojžíř",
+       "to": "Ústí nad Labem, Divadlo",
+       "lines": [
+        "070"
+       ],
+       "stops": [
+        "Ústí nad Labem, Mojžíř",
+        "Ústí nad Labem, Mojžíř, sídliště",
+        "Ústí nad Labem, Neštěmice, sídliště",
+        "Ústí nad Labem, Neštěmice, Květ",
+        "Ústí nad Labem, Opletalova",
+        "Ústí nad Labem, Svádovský přívoz",
+        "Ústí nad Labem, Karolíny Světlé",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Jungmannova",
+        "Ústí nad Labem, Vojanova ZOO",
+        "Ústí nad Labem, Přístav",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo"
+       ],
+       "rt": 21,
+       "at": [
+        "15:03"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "071": {
+   "core": [
+    "Ústí nad Labem, Vozovna DP",
+    "Ústí nad Labem, Klíše lázně",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, Mírové náměstí",
+    "Ústí nad Labem, Krásné Březno",
+    "Ústí nad Labem, Skalka"
+   ],
+   "note": "Trolleybus 71 Vozovna DP – Klíše lázně – centre – Krásné Březno – Skalka, every 15 minutes from 13:37 to 16:22, every 20 before and after. From Skalka it comes back by Předlice Kolonie. At Vozovna DP it leaves again in the minute it comes, as the real ones do, and it waits 16 minutes at Skalka. The 13:20 and 16:27 from Skalka end at Předlice Kolonie.",
+   "sim": [
+    {
+     "name": "71",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Vozovna DP",
+       "to": "Ústí nad Labem, Skalka",
+       "lines": [
+        "071"
+       ],
+       "stops": [
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, Na Popluží",
+        "Ústí nad Labem, Klíše Hvězda",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Přístav",
+        "Ústí nad Labem, Vojanova ZOO",
+        "Ústí nad Labem, Jungmannova",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, Karolíny Světlé",
+        "Ústí nad Labem, Svádovský přívoz",
+        "Ústí nad Labem, Opletalova",
+        "Ústí nad Labem, Neštěmice, Květ",
+        "Ústí nad Labem, Ryjická",
+        "Ústí nad Labem, Skalka"
+       ],
+       "rt": 34,
+       "at": [
+        "15:07"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Ústí nad Labem, Skalka",
+       "to": "Ústí nad Labem, Vozovna DP",
+       "lines": [
+        "071"
+       ],
+       "stops": [
+        "Ústí nad Labem, Skalka",
+        "Ústí nad Labem, Ryjická",
+        "Ústí nad Labem, Neštěmice, Květ",
+        "Ústí nad Labem, Opletalova",
+        "Ústí nad Labem, Svádovský přívoz",
+        "Ústí nad Labem, Karolíny Světlé",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Jungmannova",
+        "Ústí nad Labem, Vojanova ZOO",
+        "Ústí nad Labem, Přístav",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, Bezručova",
+        "Ústí nad Labem, Klíše Hvězda",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Za Válcovnou",
+        "Ústí nad Labem, Bezejmenná",
+        "Ústí nad Labem, Předlice Kolonie",
+        "Ústí nad Labem, Vozovna DP"
+       ],
+       "rt": 40,
+       "at": [
+        "15:12"
+       ],
+       "lay": 2
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "072": {
+   "core": [
+    "Ústí nad Labem, Severní Terasa",
+    "Ústí nad Labem, Mírová",
+    "Ústí nad Labem, Mírové náměstí",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, Nové Předlice",
+    "Ústí nad Labem, Staré Předlice"
+   ],
+   "note": "Trolleybus 72 Severní Terasa – Stříbrnická – centre – Globus – Staré Předlice, every 30 minutes from 14:05 to 16:35, every 40 before and after. From Staré Předlice it goes by Předlická, as the real ones do from 14:22 to 18:26 except the 15:59; towards Staré Předlice only the 12:50 and 17:10 stop there. Besides these, single trolleybuses go round between Severní Terasa and the centre: out as 72 and back as 88 (13:09, 14:49, 15:49, 16:49), or out as 88 and back as 72 (12:27, 13:42, 14:17, 16:12, 17:27). They change the number in the minute they come; here one trolleybus does both rounds in turn, on a line of its own.",
+   "sim": [
+    {
+     "name": "72",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Severní Terasa",
+       "to": "Ústí nad Labem, Staré Předlice",
+       "lines": [
+        "072"
+       ],
+       "stops": [
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Orlická",
+        "Ústí nad Labem, Stříbrnická",
+        "Ústí nad Labem, V Rokli",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, Stříbrnické nivy",
+        "Ústí nad Labem, Důlce",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, západní nádraží",
+        "Ústí nad Labem, Dílny",
+        "Ústí nad Labem, Pětidomí",
+        "Ústí nad Labem, Na luhách",
+        "Ústí nad Labem, Nové Předlice",
+        "Trmice, Globus",
+        "Ústí nad Labem, Nové Předlice",
+        "Ústí nad Labem, U Vozovny",
+        "Ústí nad Labem, Staré Předlice"
+       ],
+       "rt": 36,
+       "at": [
+        "15:05"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Staré Předlice",
+       "to": "Ústí nad Labem, Severní Terasa",
+       "lines": [
+        "072"
+       ],
+       "stops": [
+        "Ústí nad Labem, Staré Předlice",
+        "Ústí nad Labem, Předlická",
+        "Ústí nad Labem, U Vozovny",
+        "Ústí nad Labem, Nové Předlice",
+        "Trmice, Globus",
+        "Ústí nad Labem, Nové Předlice",
+        "Ústí nad Labem, Na luhách",
+        "Ústí nad Labem, Pětidomí",
+        "Ústí nad Labem, Dílny",
+        "Ústí nad Labem, západní nádraží",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Důlce",
+        "Ústí nad Labem, Stříbrnické nivy",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, V Rokli",
+        "Ústí nad Labem, Stříbrnická",
+        "Ústí nad Labem, Orlická",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Severní Terasa"
+       ],
+       "rt": 42,
+       "at": [
+        "14:51"
+       ]
+      }
+     ],
+     "why": "From Staré Předlice it leaves a minute earlier than really, so it has 2 minutes to turn at Severní Terasa.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    },
+    {
+     "name": "72 + 88",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Severní Terasa",
+       "to": "Ústí nad Labem, Severní Terasa",
+       "lines": [
+        "072",
+        "088"
+       ],
+       "stops": [
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Orlická",
+        "Ústí nad Labem, Stříbrnická",
+        "Ústí nad Labem, V Rokli",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, Stříbrnické nivy",
+        "Ústí nad Labem, Důlce",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Hornická",
+        "Ústí nad Labem, Střední školy",
+        "Ústí nad Labem, Krušnohorská",
+        "Ústí nad Labem, Elba",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Severní Terasa"
+       ],
+       "rt": 40,
+       "core_to": "Ústí nad Labem, Mírové náměstí",
+       "at": [
+        "14:48"
+       ],
+       "notvia": [
+        "Ústí nad Labem, Divadlo"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Severní Terasa",
+       "to": "Ústí nad Labem, Severní Terasa",
+       "lines": [
+        "088",
+        "072"
+       ],
+       "stops": [
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Elba",
+        "Ústí nad Labem, Krušnohorská",
+        "Ústí nad Labem, Střední školy",
+        "Ústí nad Labem, Hornická",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Důlce",
+        "Ústí nad Labem, Stříbrnické nivy",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, V Rokli",
+        "Ústí nad Labem, Stříbrnická",
+        "Ústí nad Labem, Orlická",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Severní Terasa"
+       ],
+       "rt": 38,
+       "core_to": "Ústí nad Labem, Divadlo",
+       "at": [
+        "15:31"
+       ],
+       "notvia": [
+        "Ústí nad Labem, Mírové náměstí"
+       ]
+      }
+     ],
+     "why": "First to Mírové náměstí as 72 and on as 88 by Hornická back to Severní Terasa, then to Divadlo as 88 and on as 72 by Stříbrnická back.",
+     "window": [
+      "14:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "073": {
+   "core": [
+    "Ústí nad Labem, Karla IV.",
+    "Ústí nad Labem, Mírové náměstí",
+    "Ústí nad Labem, Divadlo",
+    "Trmice, stará škola",
+    "Trmice, Václavské náměstí",
+    "Koštov, osada"
+   ],
+   "note": "Trolleybus 73 Karla IV. – centre – Globus – Trmice, every 30 minutes from 13:52 to 16:52, in turn to Koštov and to Václavské náměstí. Single ones also go by Metal or Jezero Milada (13:12 and 16:52 from Karla IV., 14:33 and 18:04 from Václavské náměstí, 18:39 from Koštov); here 77 and 89 serve them. At Karla IV. the real trolleybuses go over to another line after each round; here they stay on 73. The Beneš bridge is closed until the end of May 2027 at the latest; until then the line crosses the Elbe on the Mariánský bridge.",
+   "sim": [
+    {
+     "name": "73",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Karla IV.",
+       "to": "Koštov, osada",
+       "lines": [
+        "073"
+       ],
+       "stops": [
+        "Ústí nad Labem, Karla IV.",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Kamenný Vrch",
+        "Ústí nad Labem, Kamenný Vrch škola",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, západní nádraží",
+        "Ústí nad Labem, Dílny",
+        "Ústí nad Labem, Pětidomí",
+        "Ústí nad Labem, Na luhách",
+        "Ústí nad Labem, Nové Předlice",
+        "Trmice, Globus",
+        "Trmice, Bělský můstek",
+        "Trmice, Za Humny",
+        "Trmice, stará škola",
+        "Trmice, Václavské náměstí",
+        "Koštov",
+        "Koštov, obec",
+        "Koštov, osada"
+       ],
+       "rt": 38,
+       "at": [
+        "15:22"
+       ]
+      },
+      {
+       "fr": "Koštov, osada",
+       "to": "Ústí nad Labem, Karla IV.",
+       "lines": [
+        "073"
+       ],
+       "stops": [
+        "Koštov, osada",
+        "Koštov, obec",
+        "Koštov",
+        "Trmice, Václavské náměstí",
+        "Trmice, stará škola",
+        "Trmice, Za Humny",
+        "Trmice, Nová škola",
+        "Trmice, Bělský můstek",
+        "Trmice, Globus",
+        "Ústí nad Labem, Nové Předlice",
+        "Ústí nad Labem, Na luhách",
+        "Ústí nad Labem, Pětidomí",
+        "Ústí nad Labem, Dílny",
+        "Ústí nad Labem, západní nádraží",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Kamenný Vrch škola",
+        "Ústí nad Labem, Kamenný Vrch",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, Karla IV."
+       ],
+       "rt": 38,
+       "at": [
+        "15:09"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Karla IV.",
+       "to": "Trmice, Václavské náměstí",
+       "lines": [
+        "073"
+       ],
+       "stops": [
+        "Ústí nad Labem, Karla IV.",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Kamenný Vrch",
+        "Ústí nad Labem, Kamenný Vrch škola",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, západní nádraží",
+        "Ústí nad Labem, Dílny",
+        "Ústí nad Labem, Pětidomí",
+        "Ústí nad Labem, Na luhách",
+        "Ústí nad Labem, Nové Předlice",
+        "Trmice, Globus",
+        "Trmice, Bělský můstek",
+        "Trmice, Za Humny",
+        "Trmice, stará škola",
+        "Trmice, Václavské náměstí"
+       ],
+       "rt": 34,
+       "at": [
+        "14:52"
+       ],
+       "notvia": [
+        "Koštov, osada"
+       ]
+      },
+      {
+       "fr": "Trmice, Václavské náměstí",
+       "to": "Ústí nad Labem, Karla IV.",
+       "lines": [
+        "073"
+       ],
+       "stops": [
+        "Trmice, Václavské náměstí",
+        "Trmice, stará škola",
+        "Trmice, Za Humny",
+        "Trmice, Nová škola",
+        "Trmice, Bělský můstek",
+        "Trmice, Globus",
+        "Ústí nad Labem, Nové Předlice",
+        "Ústí nad Labem, Na luhách",
+        "Ústí nad Labem, Pětidomí",
+        "Ústí nad Labem, Dílny",
+        "Ústí nad Labem, západní nádraží",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Kamenný Vrch škola",
+        "Ústí nad Labem, Kamenný Vrch",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, Karla IV."
+       ],
+       "rt": 34,
+       "at": [
+        "15:43"
+       ],
+       "notvia": [
+        "Koštov, osada"
+       ]
+      }
+     ],
+     "why": "First to Koštov and back, then to Václavské náměstí and back.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "074": {
+   "core": [
+    "Ústí nad Labem, Všebořice, obchodní centrum",
+    "Ústí nad Labem, Severní Terasa",
+    "Ústí nad Labem, Mírová",
+    "Ústí nad Labem, Krásné Březno",
+    "Ústí nad Labem, Skalka",
+    "Ústí nad Labem, Pod Vyhlídkou"
+   ],
+   "note": "Trolleybuses 74 and 75 each run every 30 minutes, 15 minutes apart, from Všebořice, obchodní centrum over Severní Terasa and Stříbrníky to Krásné Březno; 74 goes on to Skalka, 75 to Pod Vyhlídkou. Before 14:00 and after 16:30 they run every 40. Here one Simutrans line runs both: at the shopping centre everyone gets off, and the trolleybus that came as 74 leaves as 75, and the other way round. From 14:29 to 16:29 one leaves there a minute after the other comes.",
+   "sim": [
+    {
+     "name": "74 + 75",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Všebořice, obchodní centrum",
+       "to": "Ústí nad Labem, Skalka",
+       "lines": [
+        "074"
+       ],
+       "stops": [
+        "Ústí nad Labem, Všebořice, obchodní centrum",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Ve Stromkách",
+        "Ústí nad Labem, pod Holoměří",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Orlická",
+        "Ústí nad Labem, Stříbrnická",
+        "Ústí nad Labem, Stříbrníky",
+        "Ústí nad Labem, Kmochova",
+        "Ústí nad Labem, Zoologická zahrada",
+        "Ústí nad Labem, Osamělá",
+        "Ústí nad Labem, Dvojdomí",
+        "Ústí nad Labem, Prior",
+        "Ústí nad Labem, Krčínova",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, Karolíny Světlé",
+        "Ústí nad Labem, Svádovský přívoz",
+        "Ústí nad Labem, Opletalova",
+        "Ústí nad Labem, Neštěmice, Květ",
+        "Ústí nad Labem, Ryjická",
+        "Ústí nad Labem, Skalka"
+       ],
+       "rt": 41,
+       "at": [
+        "14:59"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Skalka",
+       "to": "Ústí nad Labem, Všebořice, obchodní centrum",
+       "lines": [
+        "074"
+       ],
+       "stops": [
+        "Ústí nad Labem, Skalka",
+        "Ústí nad Labem, Ryjická",
+        "Ústí nad Labem, Neštěmice, Květ",
+        "Ústí nad Labem, Opletalova",
+        "Ústí nad Labem, Svádovský přívoz",
+        "Ústí nad Labem, Karolíny Světlé",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Krčínova",
+        "Ústí nad Labem, Prior",
+        "Ústí nad Labem, Dvojdomí",
+        "Ústí nad Labem, Osamělá",
+        "Ústí nad Labem, Zoologická zahrada",
+        "Ústí nad Labem, Kmochova",
+        "Ústí nad Labem, Stříbrníky",
+        "Ústí nad Labem, Stříbrnická",
+        "Ústí nad Labem, Orlická",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, pod Holoměří",
+        "Ústí nad Labem, Bukov rondel",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořice, obchodní centrum"
+       ],
+       "rt": 40,
+       "at": [
+        "15:02"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Všebořice, obchodní centrum",
+       "to": "Ústí nad Labem, Pod Vyhlídkou",
+       "lines": [
+        "075"
+       ],
+       "stops": [
+        "Ústí nad Labem, Všebořice, obchodní centrum",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Ve Stromkách",
+        "Ústí nad Labem, pod Holoměří",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Orlická",
+        "Ústí nad Labem, Stříbrnická",
+        "Ústí nad Labem, Stříbrníky",
+        "Ústí nad Labem, Kmochova",
+        "Ústí nad Labem, Zoologická zahrada",
+        "Ústí nad Labem, Osamělá",
+        "Ústí nad Labem, Dvojdomí",
+        "Ústí nad Labem, Výstupní",
+        "Ústí nad Labem, Autoškola",
+        "Ústí nad Labem, Jungmannova",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, Na Sklípku",
+        "Ústí nad Labem, U Studánky",
+        "Ústí nad Labem, Neštěmická",
+        "Ústí nad Labem, Kanon",
+        "Ústí nad Labem, Svatopluka Čecha",
+        "Ústí nad Labem, Pod Vyhlídkou"
+       ],
+       "rt": 40,
+       "at": [
+        "15:14"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Pod Vyhlídkou",
+       "to": "Ústí nad Labem, Všebořice, obchodní centrum",
+       "lines": [
+        "075"
+       ],
+       "stops": [
+        "Ústí nad Labem, Pod Vyhlídkou",
+        "Ústí nad Labem, Svatopluka Čecha",
+        "Ústí nad Labem, Kanon",
+        "Ústí nad Labem, Neštěmická",
+        "Ústí nad Labem, U Studánky",
+        "Ústí nad Labem, Na Sklípku",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Jungmannova",
+        "Ústí nad Labem, Autoškola",
+        "Ústí nad Labem, Výstupní",
+        "Ústí nad Labem, Dvojdomí",
+        "Ústí nad Labem, Osamělá",
+        "Ústí nad Labem, Zoologická zahrada",
+        "Ústí nad Labem, Kmochova",
+        "Ústí nad Labem, Stříbrníky",
+        "Ústí nad Labem, Stříbrnická",
+        "Ústí nad Labem, Orlická",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, pod Holoměří",
+        "Ústí nad Labem, Bukov rondel",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořice, obchodní centrum"
+       ],
+       "rt": 40,
+       "at": [
+        "15:17"
+       ]
+      }
+     ],
+     "why": "Out and back as 74, then out and back as 75. From Skalka and Pod Vyhlídkou it leaves a minute earlier than really, so it has 2 minutes to turn at the shopping centre.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "076": {
+   "core": [
+    "Ústí nad Labem, Všebořice",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, Mírové náměstí",
+    "Ústí nad Labem, Krásné Březno",
+    "Ústí nad Labem, Pod Vyhlídkou"
+   ],
+   "note": "Trolleybus 76 Všebořice – Bukov – centre – Výstupní – Krásné Březno – Pod Vyhlídkou, every 15 minutes from 13:34 to 16:19, every 20 before and after.",
+   "sim": [
+    {
+     "name": "76",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Všebořice",
+       "to": "Ústí nad Labem, Pod Vyhlídkou",
+       "lines": [
+        "076"
+       ],
+       "stops": [
+        "Ústí nad Labem, Všebořice",
+        "Ústí nad Labem, Na Kohoutě",
+        "Ústí nad Labem, Dukelských hrdinů",
+        "Ústí nad Labem, Kapitána Jaroše",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Zimní stadion",
+        "Ústí nad Labem, Bukov, městský stadion",
+        "Ústí nad Labem, Beethovenova",
+        "Ústí nad Labem, Šaldova",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Přístav",
+        "Ústí nad Labem, Vojanova ZOO",
+        "Ústí nad Labem, Autoškola",
+        "Ústí nad Labem, Výstupní",
+        "Ústí nad Labem, Prior",
+        "Ústí nad Labem, Krčínova",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, Na Sklípku",
+        "Ústí nad Labem, U Studánky",
+        "Ústí nad Labem, Neštěmická",
+        "Ústí nad Labem, Kanon",
+        "Ústí nad Labem, Svatopluka Čecha",
+        "Ústí nad Labem, Pod Vyhlídkou"
+       ],
+       "rt": 37,
+       "at": [
+        "15:04"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Pod Vyhlídkou",
+       "to": "Ústí nad Labem, Všebořice",
+       "lines": [
+        "076"
+       ],
+       "stops": [
+        "Ústí nad Labem, Pod Vyhlídkou",
+        "Ústí nad Labem, Svatopluka Čecha",
+        "Ústí nad Labem, Kanon",
+        "Ústí nad Labem, Neštěmická",
+        "Ústí nad Labem, U Studánky",
+        "Ústí nad Labem, Na Sklípku",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Krčínova",
+        "Ústí nad Labem, Prior",
+        "Ústí nad Labem, Výstupní",
+        "Ústí nad Labem, Autoškola",
+        "Ústí nad Labem, Vojanova ZOO",
+        "Ústí nad Labem, Přístav",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Šaldova",
+        "Ústí nad Labem, Beethovenova",
+        "Ústí nad Labem, Bukov, městský stadion",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Bukov rondel",
+        "Ústí nad Labem, Kapitána Jaroše",
+        "Ústí nad Labem, Dukelských hrdinů",
+        "Ústí nad Labem, Na Kohoutě",
+        "Ústí nad Labem, Všebořice"
+       ],
+       "rt": 36,
+       "at": [
+        "15:01"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "080": {
+   "core": [
+    "Ústí nad Labem, Karla IV.",
+    "Ústí nad Labem, Mírové náměstí",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, Masarykova nemocnice",
+    "Ústí nad Labem, Severní Terasa",
+    "Ústí nad Labem, Mírová"
+   ],
+   "note": "Trolleybus 80 Karla IV. – centre – Beethovenova – Masarykova nemocnice – Severní Terasa – Mírová, every 15 minutes from 13:32 to 16:17, every 20 before and after. Every 30 minutes a short one runs between Karla IV. and Divadlo, a line of its own. 80 and 87 leave Mírová in the same minute, as in reality. The 17:53, 19:20, 19:28 and 19:58 from Karla IV. end in the centre. The Beneš bridge is closed until the end of May 2027 at the latest; until then the line crosses the Elbe on the Mariánský bridge.",
+   "sim": [
+    {
+     "name": "80",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Karla IV.",
+       "to": "Ústí nad Labem, Mírová",
+       "lines": [
+        "080"
+       ],
+       "stops": [
+        "Ústí nad Labem, Karla IV.",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Kamenný Vrch",
+        "Ústí nad Labem, Kamenný Vrch škola",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Šaldova",
+        "Ústí nad Labem, Beethovenova",
+        "Ústí nad Labem, V Zahrádkách",
+        "Ústí nad Labem, Vinařská",
+        "Ústí nad Labem, pod Holoměří",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Mírová"
+       ],
+       "rt": 37,
+       "at": [
+        "15:14"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Mírová",
+       "to": "Ústí nad Labem, Karla IV.",
+       "lines": [
+        "080"
+       ],
+       "stops": [
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, pod Holoměří",
+        "Ústí nad Labem, Vinařská",
+        "Ústí nad Labem, V Zahrádkách",
+        "Ústí nad Labem, Beethovenova",
+        "Ústí nad Labem, Šaldova",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Kamenný Vrch škola",
+        "Ústí nad Labem, Kamenný Vrch",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, Karla IV."
+       ],
+       "rt": 37,
+       "at": [
+        "15:02"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "80 Divadlo",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Karla IV.",
+       "to": "Ústí nad Labem, Divadlo",
+       "lines": [
+        "080"
+       ],
+       "stops": [
+        "Ústí nad Labem, Karla IV.",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Kamenný Vrch",
+        "Ústí nad Labem, Kamenný Vrch škola",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo"
+       ],
+       "rt": 19,
+       "at": [
+        "15:06"
+       ],
+       "notvia": [
+        "Ústí nad Labem, Mírová"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Divadlo",
+       "to": "Ústí nad Labem, Karla IV.",
+       "lines": [
+        "080"
+       ],
+       "stops": [
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Kamenný Vrch škola",
+        "Ústí nad Labem, Kamenný Vrch",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, Karla IV."
+       ],
+       "rt": 17,
+       "at": [
+        "15:15"
+       ],
+       "starts": true
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "084": {
+   "core": [
+    "Ústí nad Labem, Všebořice",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, Mírové náměstí",
+    "Ústí nad Labem, Stříbrníky",
+    "Ústí nad Labem, Dobětice točna"
+   ],
+   "note": "Trolleybus 84 Všebořice – Bukov – centre – Stříbrníky – Dobětice, every 15 minutes from 13:41 to 16:26, every 20 before and after. The trips to Všebořice that start at Mírové náměstí (16:22 and in the evening) or V Rokli (from 17:19) are trolleybuses going home.",
+   "sim": [
+    {
+     "name": "84",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Všebořice",
+       "to": "Ústí nad Labem, Dobětice točna",
+       "lines": [
+        "084"
+       ],
+       "stops": [
+        "Ústí nad Labem, Všebořice",
+        "Ústí nad Labem, Na Kohoutě",
+        "Ústí nad Labem, Dukelských hrdinů",
+        "Ústí nad Labem, Kapitána Jaroše",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Zimní stadion",
+        "Ústí nad Labem, Bukov, městský stadion",
+        "Ústí nad Labem, Beethovenova",
+        "Ústí nad Labem, Šaldova",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Důlce",
+        "Ústí nad Labem, Stříbrnické nivy",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, V Rokli",
+        "Ústí nad Labem, Stříbrníky",
+        "Ústí nad Labem, Poláčkova",
+        "Ústí nad Labem, Dobětice",
+        "Ústí nad Labem, Dobětice točna"
+       ],
+       "rt": 30,
+       "at": [
+        "15:11"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Dobětice točna",
+       "to": "Ústí nad Labem, Všebořice",
+       "lines": [
+        "084"
+       ],
+       "stops": [
+        "Ústí nad Labem, Dobětice točna",
+        "Ústí nad Labem, Dobětice",
+        "Ústí nad Labem, Poláčkova",
+        "Ústí nad Labem, Stříbrníky",
+        "Ústí nad Labem, V Rokli",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, Stříbrnické nivy",
+        "Ústí nad Labem, Důlce",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Šaldova",
+        "Ústí nad Labem, Beethovenova",
+        "Ústí nad Labem, Bukov, městský stadion",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Bukov rondel",
+        "Ústí nad Labem, Kapitána Jaroše",
+        "Ústí nad Labem, Dukelských hrdinů",
+        "Ústí nad Labem, Na Kohoutě",
+        "Ústí nad Labem, Všebořice"
+       ],
+       "rt": 31,
+       "at": [
+        "15:13"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "087": {
+   "core": [
+    "Ústí nad Labem, Mírová",
+    "Ústí nad Labem, Severní Terasa",
+    "Ústí nad Labem, Hornická",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, Mírové náměstí",
+    "Ústí nad Labem, Stříbrníky",
+    "Ústí nad Labem, Dobětice točna"
+   ],
+   "note": "Trolleybus 87 Mírová – Severní Terasa – Hornická – centre – Stříbrníky – Dobětice, every 15 minutes from 13:32 to 16:17, every 20 before and after.",
+   "sim": [
+    {
+     "name": "87",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Mírová",
+       "to": "Ústí nad Labem, Dobětice točna",
+       "lines": [
+        "087"
+       ],
+       "stops": [
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Sociální péče",
+        "Ústí nad Labem, Střední školy",
+        "Ústí nad Labem, Hornická",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Důlce",
+        "Ústí nad Labem, Stříbrnické nivy",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, V Rokli",
+        "Ústí nad Labem, Stříbrníky",
+        "Ústí nad Labem, Poláčkova",
+        "Ústí nad Labem, Dobětice",
+        "Ústí nad Labem, Dobětice točna"
+       ],
+       "rt": 32,
+       "at": [
+        "15:02"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Dobětice točna",
+       "to": "Ústí nad Labem, Mírová",
+       "lines": [
+        "087"
+       ],
+       "stops": [
+        "Ústí nad Labem, Dobětice točna",
+        "Ústí nad Labem, Dobětice",
+        "Ústí nad Labem, Poláčkova",
+        "Ústí nad Labem, Stříbrníky",
+        "Ústí nad Labem, V Rokli",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, Stříbrnické nivy",
+        "Ústí nad Labem, Důlce",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Hornická",
+        "Ústí nad Labem, Střední školy",
+        "Ústí nad Labem, Sociální péče",
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Mírová"
+       ],
+       "rt": 34,
+       "at": [
+        "15:06"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "088": {
+   "core": [
+    "Ústí nad Labem, Mírová",
+    "Ústí nad Labem, Hornická",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, Mírové náměstí",
+    "Ústí nad Labem, Výstupní",
+    "Ústí nad Labem, Žežická"
+   ],
+   "note": "Trolleybus 88 Mírová – Elba – Hornická – centre – Výstupní – Žežická, every 15 minutes from 13:41 to 16:26, every 20 before and after. The ones that start or end at Severní Terasa and change to 72 in the centre are on the card of 72. In the evening some 88s run to or from Severní Terasa, and the 19:53 from Mírová goes on to Pod Vyhlídkou.",
+   "sim": [
+    {
+     "name": "88",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Mírová",
+       "to": "Ústí nad Labem, Žežická",
+       "lines": [
+        "088"
+       ],
+       "stops": [
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Elba",
+        "Ústí nad Labem, Krušnohorská",
+        "Ústí nad Labem, Střední školy",
+        "Ústí nad Labem, Hornická",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Přístav",
+        "Ústí nad Labem, Vojanova ZOO",
+        "Ústí nad Labem, Autoškola",
+        "Ústí nad Labem, Výstupní",
+        "Ústí nad Labem, Prior",
+        "Ústí nad Labem, Keplerova",
+        "Ústí nad Labem, Anežky České",
+        "Ústí nad Labem, Žežická"
+       ],
+       "rt": 29,
+       "at": [
+        "15:11"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Žežická",
+       "to": "Ústí nad Labem, Mírová",
+       "lines": [
+        "088"
+       ],
+       "stops": [
+        "Ústí nad Labem, Žežická",
+        "Ústí nad Labem, Anežky České",
+        "Ústí nad Labem, Keplerova",
+        "Ústí nad Labem, Prior",
+        "Ústí nad Labem, Výstupní",
+        "Ústí nad Labem, Autoškola",
+        "Ústí nad Labem, Vojanova ZOO",
+        "Ústí nad Labem, Přístav",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Hornická",
+        "Ústí nad Labem, Střední školy",
+        "Ústí nad Labem, Krušnohorská",
+        "Ústí nad Labem, Elba",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Mírová"
+       ],
+       "rt": 30,
+       "at": [
+        "15:15"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "077": {
+   "core": [
+    "Ústí nad Labem, Severní Terasa",
+    "Ústí nad Labem, Mírová",
+    "Ústí nad Labem, Klíše lázně",
+    "Ústí nad Labem, Vozovna DP",
+    "Trmice, stará škola",
+    "Trmice, Metal",
+    "Trmice, Václavské náměstí"
+   ],
+   "note": "Bus 77 Severní Terasa – Mírová – Klíše – Vozovna DP – Globus – Trmice, every 30 minutes. Every second one goes by Metal and Jezero Milada, the others straight. From Václavské náměstí the real ones do so at 14:17, 15:17, 16:18 and 18:19. Towards it they stop at Metal at 12:50 and 17:10 from Severní Terasa; the 14:05, 15:35 and 16:37 go by Jezero Milada without Metal.",
+   "sim": [
+    {
+     "name": "77",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Severní Terasa",
+       "to": "Trmice, Václavské náměstí",
+       "lines": [
+        "077"
+       ],
+       "stops": [
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Elba",
+        "Ústí nad Labem, Hoření",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, Bezručova",
+        "Ústí nad Labem, Klíše Hvězda",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Textilní",
+        "Ústí nad Labem, Nové Předlice",
+        "Trmice, Globus",
+        "Trmice, Bělský můstek",
+        "Trmice, Za Humny",
+        "Trmice, stará škola",
+        "Trmice, Gogolova",
+        "Trmice, Zámecká",
+        "Trmice, Metal",
+        "Trmice, Edisonova",
+        "Trmice, Jezero Milada",
+        "Trmice, Nad zámkem",
+        "Trmice, Václavské náměstí"
+       ],
+       "rt": 46,
+       "at": [
+        "15:06"
+       ],
+       "via": [
+        "Trmice, Jezero Milada"
+       ]
+      },
+      {
+       "fr": "Trmice, Václavské náměstí",
+       "to": "Ústí nad Labem, Severní Terasa",
+       "lines": [
+        "077"
+       ],
+       "stops": [
+        "Trmice, Václavské náměstí",
+        "Trmice, stará škola",
+        "Trmice, Za Humny",
+        "Trmice, Bělský můstek",
+        "Trmice, Globus",
+        "Ústí nad Labem, Nové Předlice",
+        "Ústí nad Labem, Textilní",
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, Na Popluží",
+        "Ústí nad Labem, Klíše Hvězda",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, Hoření",
+        "Ústí nad Labem, Elba",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Severní Terasa"
+       ],
+       "rt": 37,
+       "at": [
+        "15:57"
+       ],
+       "notvia": [
+        "Trmice, Jezero Milada"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Severní Terasa",
+       "to": "Trmice, Václavské náměstí",
+       "lines": [
+        "077"
+       ],
+       "stops": [
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Elba",
+        "Ústí nad Labem, Hoření",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, Bezručova",
+        "Ústí nad Labem, Klíše Hvězda",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Textilní",
+        "Ústí nad Labem, Nové Předlice",
+        "Trmice, Globus",
+        "Trmice, Bělský můstek",
+        "Trmice, Za Humny",
+        "Trmice, stará škola",
+        "Trmice, Václavské náměstí"
+       ],
+       "rt": 37,
+       "at": [
+        "15:36"
+       ],
+       "notvia": [
+        "Trmice, Jezero Milada"
+       ]
+      },
+      {
+       "fr": "Trmice, Václavské náměstí",
+       "to": "Ústí nad Labem, Severní Terasa",
+       "lines": [
+        "077"
+       ],
+       "stops": [
+        "Trmice, Václavské náměstí",
+        "Trmice, Nad zámkem",
+        "Trmice, Jezero Milada",
+        "Trmice, Edisonova",
+        "Trmice, Metal",
+        "Trmice, Zámecká",
+        "Trmice, Gogolova",
+        "Trmice, stará škola",
+        "Trmice, Za Humny",
+        "Trmice, Bělský můstek",
+        "Trmice, Globus",
+        "Ústí nad Labem, Nové Předlice",
+        "Ústí nad Labem, Textilní",
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, Na Popluží",
+        "Ústí nad Labem, Klíše Hvězda",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Malátova",
+        "Ústí nad Labem, Hoření",
+        "Ústí nad Labem, Elba",
+        "Ústí nad Labem, Stavbařů",
+        "Ústí nad Labem, Mírová",
+        "Ústí nad Labem, Větrná",
+        "Ústí nad Labem, Gagarinova",
+        "Ústí nad Labem, Severní Terasa"
+       ],
+       "rt": 47,
+       "at": [
+        "15:17"
+       ],
+       "via": [
+        "Trmice, Jezero Milada"
+       ]
+      }
+     ],
+     "why": "From Severní Terasa it leaves a minute later than really, so it has 2 minutes to turn there.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "078": {
+   "core": [
+    "Trmice, Václavské náměstí",
+    "Ústí nad Labem, Vozovna DP",
+    "Ústí nad Labem, Klíše lázně",
+    "Ústí nad Labem, Bukov",
+    "Ústí nad Labem, Všebořice, obchodní centrum"
+   ],
+   "note": "Bus 78 Trmice, Václavské náměstí – Vozovna DP – Klíše – Bukov – Všebořice, obchodní centrum, hourly with one bus, on the real minutes of 14:15 to 15:45. The real one runs in the morning and from 12:56 to 15:45, five trips to the shopping centre and four back; some start or end at Vozovna DP. The 16:21 from Bukov rondel is the bus of 86 going home.",
+   "sim": [
+    {
+     "name": "78",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Trmice, Václavské náměstí",
+       "to": "Ústí nad Labem, Všebořice, obchodní centrum",
+       "lines": [
+        "078"
+       ],
+       "stops": [
+        "Trmice, Václavské náměstí",
+        "Trmice, stará škola",
+        "Trmice, Za Humny",
+        "Trmice, Bělský můstek",
+        "Trmice, Globus",
+        "Ústí nad Labem, Nové Předlice",
+        "Ústí nad Labem, Textilní",
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, Na Popluží",
+        "Ústí nad Labem, Klíše Hvězda",
+        "Ústí nad Labem, Na Spálence",
+        "Ústí nad Labem, Štefánikova",
+        "Ústí nad Labem, Bukov, městský stadion",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Bukov rondel",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořice, obchodní centrum"
+       ],
+       "rt": 28,
+       "at": [
+        "14:15"
+       ],
+       "knot": "Ústí nad Labem, Předlice Jateční"
+      },
+      {
+       "fr": "Ústí nad Labem, Všebořice, obchodní centrum",
+       "to": "Trmice, Václavské náměstí",
+       "lines": [
+        "078"
+       ],
+       "stops": [
+        "Ústí nad Labem, Všebořice, obchodní centrum",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Ve Stromkách",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Zimní stadion",
+        "Ústí nad Labem, Štefánikova",
+        "Ústí nad Labem, Na Spálence",
+        "Ústí nad Labem, Klíše Hvězda",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Textilní",
+        "Ústí nad Labem, Nové Předlice",
+        "Trmice, Globus",
+        "Trmice, Bělský můstek",
+        "Trmice, Za Humny",
+        "Trmice, stará škola",
+        "Trmice, Václavské náměstí"
+       ],
+       "rt": 26,
+       "at": [
+        "14:45"
+       ],
+       "core_to": "Ústí nad Labem, Předlice Jateční"
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "079": {
+   "core": [
+    "Ústí nad Labem, Vozovna DP",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, Střekov nádraží",
+    "Ústí nad Labem, Karla IV.",
+    "Ústí nad Labem, Nové krematorium",
+    "Ústí nad Labem, Kojetice"
+   ],
+   "note": "Bus 79 Vozovna DP – Klíše – centre – Střekov, every 30 minutes, in turn to Nová Ves and Kojetice and to Nové krematorium. At Kojetice the bus goes straight on back to the town. The real 14:51 goes to Kojetice as well. The 12:22, 14:36, 16:02 and 17:02 start at Divadlo, the 15:04 and 16:00 from Kojetice end at Revoluční. The Beneš bridge is closed until the end of May 2027 at the latest; until then the line crosses the Elbe on the Mariánský bridge.",
+   "sim": [
+    {
+     "name": "79",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Vozovna DP",
+       "to": "Ústí nad Labem, Vozovna DP",
+       "lines": [
+        "079"
+       ],
+       "stops": [
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, V Besídkách",
+        "Ústí nad Labem, Kaufland",
+        "Ústí nad Labem, Solvayova",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, Třebízského",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Karla IV.",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Střekov II",
+        "Ústí nad Labem, Kojetická",
+        "Ústí nad Labem, Nová Ves",
+        "Ústí nad Labem, Kojetická",
+        "Ústí nad Labem, Kojetice",
+        "Ústí nad Labem, Střekov II",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, Karla IV.",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Solvayova",
+        "Ústí nad Labem, Kaufland",
+        "Ústí nad Labem, V Besídkách",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Vozovna DP"
+       ],
+       "rt": 72,
+       "core_to": "Ústí nad Labem, Kojetice",
+       "at": [
+        "15:21"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Vozovna DP",
+       "to": "Ústí nad Labem, Nové krematorium",
+       "lines": [
+        "079"
+       ],
+       "stops": [
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, V Besídkách",
+        "Ústí nad Labem, Kaufland",
+        "Ústí nad Labem, Solvayova",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, Třebízského",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Karla IV.",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Střekov II",
+        "Ústí nad Labem, Nové krematorium"
+       ],
+       "rt": 31,
+       "at": [
+        "15:51"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Nové krematorium",
+       "to": "Ústí nad Labem, Vozovna DP",
+       "lines": [
+        "079"
+       ],
+       "stops": [
+        "Ústí nad Labem, Nové krematorium",
+        "Ústí nad Labem, Střekov II",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, Karla IV.",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Solvayova",
+        "Ústí nad Labem, Kaufland",
+        "Ústí nad Labem, V Besídkách",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Vozovna DP"
+       ],
+       "rt": 31,
+       "at": [
+        "15:32"
+       ]
+      }
+     ],
+     "why": "First the round by Nová Ves and Kojetice, then to Nové krematorium and back.",
+     "window": [
+      "13:30",
+      "15:30"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "081": {
+   "core": [
+    "Ústí nad Labem, Církvice",
+    "Ústí nad Labem, Brná",
+    "Ústí nad Labem, Střekov nádraží",
+    "Ústí nad Labem, Mírové náměstí",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, Všebořice, obchodní centrum",
+    "Chlumec",
+    "Přestanov"
+   ],
+   "note": "Bus 81 Všebořice – Bukov – centre – Střekov – Brná, every 15 minutes from 13:43 to 16:28; every second one goes on to Církvice. In the west three of four real buses start and end at Chlumec, the fourth at the shopping centre. Here two an hour go to Chlumec, one to Přestanov and one to the shopping centre. The real ones go to Přestanov at 14:21 from Brná and 15:27 and 16:27 from Církvice, and leave it at 15:26, 16:51 and 17:55. The 17:43 and 18:23 from Církvice end at U Českého Újezdu, the 18:58 at Klíše lázně. The Beneš bridge is closed until the end of May 2027 at the latest; until then the line crosses the Elbe on the Mariánský bridge.",
+   "sim": [
+    {
+     "name": "81 Církvice",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Církvice",
+       "to": "Chlumec",
+       "lines": [
+        "081"
+       ],
+       "stops": [
+        "Ústí nad Labem, Církvice",
+        "Ústí nad Labem, Sebuzín, přívoz",
+        "Ústí nad Labem, Sebuzín, nádraží",
+        "Ústí nad Labem, Sebuzín",
+        "Ústí nad Labem, Sebuzín, rozcestí",
+        "Ústí nad Labem, Karla Maye",
+        "Ústí nad Labem, Brná",
+        "Ústí nad Labem, Brná, osada",
+        "Ústí nad Labem, Na Rybárně",
+        "Ústí nad Labem, Lázně",
+        "Ústí nad Labem, Zahradnictví",
+        "Ústí nad Labem, Střekov osada",
+        "Ústí nad Labem, Pod Hradem",
+        "Ústí nad Labem, Ovčácká stezka",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, Bezručova",
+        "Ústí nad Labem, Na Spálence",
+        "Ústí nad Labem, Štefánikova",
+        "Ústí nad Labem, Bukov, městský stadion",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Bukov rondel",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořice, obchodní centrum",
+        "Ústí nad Labem, Podhoří",
+        "Ústí nad Labem, Všebořice, Havířská",
+        "Ústí nad Labem, Všebořice, U Českého Újezdu",
+        "Chlumec, železniční přejezd",
+        "Chlumec"
+       ],
+       "rt": 57,
+       "at": [
+        "14:57"
+       ]
+      },
+      {
+       "fr": "Chlumec",
+       "to": "Ústí nad Labem, Církvice",
+       "lines": [
+        "081"
+       ],
+       "stops": [
+        "Chlumec",
+        "Chlumec, železniční přejezd",
+        "Ústí nad Labem, Všebořice, U Českého Újezdu",
+        "Ústí nad Labem, Všebořice, Havířská",
+        "Ústí nad Labem, Podhoří",
+        "Ústí nad Labem, Všebořice, obchodní centrum",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Ve Stromkách",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Zimní stadion",
+        "Ústí nad Labem, Štefánikova",
+        "Ústí nad Labem, Na Spálence",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, Třebízského",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Ovčácká stezka",
+        "Ústí nad Labem, Pod Hradem",
+        "Ústí nad Labem, Střekov osada",
+        "Ústí nad Labem, Zahradnictví",
+        "Ústí nad Labem, Lázně",
+        "Ústí nad Labem, Střekov Rodinova",
+        "Ústí nad Labem, Na Rybárně",
+        "Ústí nad Labem, Brná, osada",
+        "Ústí nad Labem, Brná",
+        "Ústí nad Labem, Karla Maye",
+        "Ústí nad Labem, Sebuzín, rozcestí",
+        "Ústí nad Labem, Sebuzín",
+        "Ústí nad Labem, Sebuzín, nádraží",
+        "Ústí nad Labem, Sebuzín, přívoz",
+        "Ústí nad Labem, Církvice"
+       ],
+       "rt": 56,
+       "at": [
+        "14:49"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:30",
+      "15:30"
+     ]
+    },
+    {
+     "name": "81 Přestanov",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Brná",
+       "to": "Přestanov",
+       "lines": [
+        "081"
+       ],
+       "stops": [
+        "Ústí nad Labem, Brná",
+        "Ústí nad Labem, Brná, osada",
+        "Ústí nad Labem, Na Rybárně",
+        "Ústí nad Labem, Lázně",
+        "Ústí nad Labem, Zahradnictví",
+        "Ústí nad Labem, Střekov osada",
+        "Ústí nad Labem, Pod Hradem",
+        "Ústí nad Labem, Ovčácká stezka",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, Bezručova",
+        "Ústí nad Labem, Na Spálence",
+        "Ústí nad Labem, Štefánikova",
+        "Ústí nad Labem, Bukov, městský stadion",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Bukov rondel",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořice, obchodní centrum",
+        "Ústí nad Labem, Podhoří",
+        "Ústí nad Labem, Všebořice, Havířská",
+        "Ústí nad Labem, Všebořice, U Českého Újezdu",
+        "Chlumec, železniční přejezd",
+        "Chlumec",
+        "Chlumec, Zalužanská",
+        "Chlumec, Stradov",
+        "Přestanov, U Pomníku",
+        "Přestanov"
+       ],
+       "rt": 57,
+       "at": [
+        "14:21"
+       ]
+      },
+      {
+       "fr": "Přestanov",
+       "to": "Ústí nad Labem, Brná",
+       "lines": [
+        "081"
+       ],
+       "stops": [
+        "Přestanov",
+        "Chlumec, Stradov",
+        "Chlumec, Zalužanská",
+        "Chlumec",
+        "Chlumec, železniční přejezd",
+        "Ústí nad Labem, Všebořice, U Českého Újezdu",
+        "Ústí nad Labem, Všebořice, Havířská",
+        "Ústí nad Labem, Podhoří",
+        "Ústí nad Labem, Všebořice, obchodní centrum",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Ve Stromkách",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Zimní stadion",
+        "Ústí nad Labem, Štefánikova",
+        "Ústí nad Labem, Na Spálence",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, Třebízského",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Ovčácká stezka",
+        "Ústí nad Labem, Pod Hradem",
+        "Ústí nad Labem, Střekov osada",
+        "Ústí nad Labem, Zahradnictví",
+        "Ústí nad Labem, Lázně",
+        "Ústí nad Labem, Střekov Rodinova",
+        "Ústí nad Labem, Na Rybárně",
+        "Ústí nad Labem, Brná, osada",
+        "Ústí nad Labem, Brná"
+       ],
+       "rt": 55,
+       "at": [
+        "15:24"
+       ]
+      }
+     ],
+     "why": "From Přestanov it leaves 2 minutes earlier than really, so it has 2 minutes to turn at Brná.",
+     "window": [
+      "13:30",
+      "15:30"
+     ]
+    },
+    {
+     "name": "81 Všebořice",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Brná",
+       "to": "Ústí nad Labem, Všebořice, obchodní centrum",
+       "lines": [
+        "081"
+       ],
+       "stops": [
+        "Ústí nad Labem, Brná",
+        "Ústí nad Labem, Brná, osada",
+        "Ústí nad Labem, Na Rybárně",
+        "Ústí nad Labem, Lázně",
+        "Ústí nad Labem, Zahradnictví",
+        "Ústí nad Labem, Střekov osada",
+        "Ústí nad Labem, Pod Hradem",
+        "Ústí nad Labem, Ovčácká stezka",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, Bezručova",
+        "Ústí nad Labem, Na Spálence",
+        "Ústí nad Labem, Štefánikova",
+        "Ústí nad Labem, Bukov, městský stadion",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Bukov rondel",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořice, obchodní centrum"
+       ],
+       "rt": 38,
+       "at": [
+        "14:51"
+       ],
+       "notvia": [
+        "Ústí nad Labem, Církvice",
+        "Chlumec"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Všebořice, obchodní centrum",
+       "to": "Ústí nad Labem, Brná",
+       "lines": [
+        "081"
+       ],
+       "stops": [
+        "Ústí nad Labem, Všebořice, obchodní centrum",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Všebořická",
+        "Ústí nad Labem, Ve Stromkách",
+        "Ústí nad Labem, Bukov",
+        "Ústí nad Labem, Zimní stadion",
+        "Ústí nad Labem, Štefánikova",
+        "Ústí nad Labem, Na Spálence",
+        "Ústí nad Labem, Kampus",
+        "Ústí nad Labem, poliklinika",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, Třebízského",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Ovčácká stezka",
+        "Ústí nad Labem, Pod Hradem",
+        "Ústí nad Labem, Střekov osada",
+        "Ústí nad Labem, Zahradnictví",
+        "Ústí nad Labem, Lázně",
+        "Ústí nad Labem, Střekov Rodinova",
+        "Ústí nad Labem, Na Rybárně",
+        "Ústí nad Labem, Brná, osada",
+        "Ústí nad Labem, Brná"
+       ],
+       "rt": 38,
+       "at": [
+        "14:11"
+       ],
+       "notvia": [
+        "Ústí nad Labem, Církvice",
+        "Chlumec"
+       ]
+      }
+     ],
+     "why": "From the shopping centre it leaves 2 minutes earlier than really, so it has 2 minutes to turn at Brná.",
+     "window": [
+      "13:30",
+      "15:30"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "083": {
+   "core": [
+    "Ústí nad Labem, Předlice Kolonie",
+    "Ústí nad Labem, Vozovna DP",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, hlavní nádraží",
+    "Ústí nad Labem, Olšinky",
+    "Ústí nad Labem, Olešnice"
+   ],
+   "note": "Bus 83 Vozovna DP – Průmyslová – centre – Olšinky – Svádov – Olešnice, every 30 minutes from 13:08 to 17:39, in turn from Předlice Kolonie and from Vozovna DP, as in reality. After 17:42 the real ones no longer go to Předlice Kolonie. The Beneš bridge is closed until the end of May 2027 at the latest; until then the line crosses the Elbe on the Mariánský bridge.",
+   "sim": [
+    {
+     "name": "83",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Předlice Kolonie",
+       "to": "Ústí nad Labem, Olešnice",
+       "lines": [
+        "083"
+       ],
+       "stops": [
+        "Ústí nad Labem, Předlice Kolonie",
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, U Vlečky",
+        "Ústí nad Labem, Průmyslová",
+        "Ústí nad Labem, Kaufland",
+        "Ústí nad Labem, Klíšská",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Střekov, ČOV",
+        "Ústí nad Labem, Střekov, K Loděnici",
+        "Ústí nad Labem, Podlesí",
+        "Ústí nad Labem, Olšinky",
+        "Svádov, osada",
+        "Svádov, železniční stanice",
+        "Svádov, obec",
+        "Ústí nad Labem, Olešnice"
+       ],
+       "rt": 32,
+       "at": [
+        "15:08"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Olešnice",
+       "to": "Ústí nad Labem, Předlice Kolonie",
+       "lines": [
+        "083"
+       ],
+       "stops": [
+        "Ústí nad Labem, Olešnice",
+        "Svádov, obec",
+        "Svádov, železniční stanice",
+        "Svádov, osada",
+        "Ústí nad Labem, Olšinky",
+        "Ústí nad Labem, Podlesí",
+        "Ústí nad Labem, Střekov, K Loděnici",
+        "Ústí nad Labem, Střekov, ČOV",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Klíšská",
+        "Ústí nad Labem, Kaufland",
+        "Ústí nad Labem, Průmyslová",
+        "Ústí nad Labem, U Vlečky",
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Předlice Kolonie"
+       ],
+       "rt": 30,
+       "at": [
+        "14:43"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Vozovna DP",
+       "to": "Ústí nad Labem, Olešnice",
+       "lines": [
+        "083"
+       ],
+       "stops": [
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, U Vlečky",
+        "Ústí nad Labem, Průmyslová",
+        "Ústí nad Labem, Kaufland",
+        "Ústí nad Labem, Klíšská",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Střekov, ČOV",
+        "Ústí nad Labem, Střekov, K Loděnici",
+        "Ústí nad Labem, Podlesí",
+        "Ústí nad Labem, Olšinky",
+        "Svádov, osada",
+        "Svádov, železniční stanice",
+        "Svádov, obec",
+        "Ústí nad Labem, Olešnice"
+       ],
+       "rt": 31,
+       "at": [
+        "15:39"
+       ],
+       "notvia": [
+        "Ústí nad Labem, Předlice Kolonie"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Olešnice",
+       "to": "Ústí nad Labem, Vozovna DP",
+       "lines": [
+        "083"
+       ],
+       "stops": [
+        "Ústí nad Labem, Olešnice",
+        "Svádov, obec",
+        "Svádov, železniční stanice",
+        "Svádov, osada",
+        "Ústí nad Labem, Olšinky",
+        "Ústí nad Labem, Podlesí",
+        "Ústí nad Labem, Střekov, K Loděnici",
+        "Ústí nad Labem, Střekov, ČOV",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Klíšská",
+        "Ústí nad Labem, Kaufland",
+        "Ústí nad Labem, Průmyslová",
+        "Ústí nad Labem, U Vlečky",
+        "Ústí nad Labem, Vozovna DP"
+       ],
+       "rt": 29,
+       "at": [
+        "15:13"
+       ],
+       "notvia": [
+        "Ústí nad Labem, Předlice Kolonie"
+       ]
+      }
+     ],
+     "why": "Between Vozovna DP and Předlice Kolonie the bus runs empty for a minute.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "085": {
+   "core": [
+    "Ústí nad Labem, Strážky",
+    "Ústí nad Labem, Neznabohy",
+    "Ústí nad Labem, Masarykova nemocnice",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, hlavní nádraží",
+    "Ústí nad Labem, Vaňov",
+    "Dolní Zálezly"
+   ],
+   "note": "Bus 85 Strážky – Habrovice – Skorotice – Masarykova nemocnice – centre – Vaňov, every 30 minutes. From Strážky all go by Neznabohy, as the real ones do from 13:57 to 15:57. Dolní Zálezly has one real bus an afternoon each way, 14:57 from Strážky and 16:05 back; here one bus goes there every 2 hours. It also stops at Vaňov on the way out, which the real one does not, and comes back by Neznabohy, as the 12:11 and 13:41 from Vaňov do.",
+   "sim": [
+    {
+     "name": "85",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Strážky",
+       "to": "Ústí nad Labem, Vaňov",
+       "lines": [
+        "085"
+       ],
+       "stops": [
+        "Ústí nad Labem, Strážky",
+        "Ústí nad Labem, Strážky, obec",
+        "Ústí nad Labem, Habrovice škola",
+        "Ústí nad Labem, Habrovice",
+        "Ústí nad Labem, Habrovice vily",
+        "Ústí nad Labem, Habrovice koupaliště",
+        "Ústí nad Labem, Habrovická",
+        "Ústí nad Labem, Skorotice",
+        "Ústí nad Labem, Skorotice škola",
+        "Ústí nad Labem, Božtěšice",
+        "Ústí nad Labem, Neznabohy",
+        "Ústí nad Labem, Nové Skorotice",
+        "Ústí nad Labem, Božtěšice obec",
+        "Ústí nad Labem, Božtěšická",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Sociální péče",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, Čajkovského",
+        "Ústí nad Labem, Cukrovar",
+        "Ústí nad Labem, Vodárna",
+        "Ústí nad Labem, Zdymadla",
+        "Ústí nad Labem, U vodopádu",
+        "Ústí nad Labem, Kotva",
+        "Ústí nad Labem, Pražská",
+        "Ústí nad Labem, Hřbitov",
+        "Ústí nad Labem, Vaňov"
+       ],
+       "rt": 45,
+       "at": [
+        "13:27",
+        "13:57",
+        "14:27"
+       ],
+       "notvia": [
+        "Dolní Zálezly"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Vaňov",
+       "to": "Ústí nad Labem, Strážky",
+       "lines": [
+        "085"
+       ],
+       "stops": [
+        "Ústí nad Labem, Vaňov",
+        "Ústí nad Labem, Hřbitov",
+        "Ústí nad Labem, Pražská",
+        "Ústí nad Labem, Kotva",
+        "Ústí nad Labem, U vodopádu",
+        "Ústí nad Labem, Zdymadla",
+        "Ústí nad Labem, Vodárna",
+        "Ústí nad Labem, Cukrovar",
+        "Ústí nad Labem, Čajkovského",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Sociální péče",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, Božtěšická",
+        "Ústí nad Labem, Božtěšice obec",
+        "Ústí nad Labem, Nové Skorotice",
+        "Ústí nad Labem, Božtěšice",
+        "Ústí nad Labem, Skorotice škola",
+        "Ústí nad Labem, Skorotice",
+        "Ústí nad Labem, Habrovická",
+        "Ústí nad Labem, Habrovice koupaliště",
+        "Ústí nad Labem, Habrovice vily",
+        "Ústí nad Labem, Habrovice",
+        "Ústí nad Labem, Habrovice škola",
+        "Ústí nad Labem, Strážky, obec",
+        "Ústí nad Labem, Strážky"
+       ],
+       "rt": 42,
+       "at": [
+        "13:41",
+        "14:41",
+        "15:11"
+       ],
+       "notvia": [
+        "Dolní Zálezly"
+       ]
+      }
+     ],
+     "why": "Three of four departures; the fourth is the bus to Dolní Zálezly.",
+     "window": [
+      "13:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "85 Dolní Zálezly",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Strážky",
+       "to": "Dolní Zálezly",
+       "lines": [
+        "085"
+       ],
+       "stops": [
+        "Ústí nad Labem, Strážky",
+        "Ústí nad Labem, Strážky, obec",
+        "Ústí nad Labem, Habrovice škola",
+        "Ústí nad Labem, Habrovice",
+        "Ústí nad Labem, Habrovice vily",
+        "Ústí nad Labem, Habrovice koupaliště",
+        "Ústí nad Labem, Habrovická",
+        "Ústí nad Labem, Skorotice",
+        "Ústí nad Labem, Skorotice škola",
+        "Ústí nad Labem, Božtěšice",
+        "Ústí nad Labem, Neznabohy",
+        "Ústí nad Labem, Nové Skorotice",
+        "Ústí nad Labem, Božtěšice obec",
+        "Ústí nad Labem, Božtěšická",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Sociální péče",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, Čajkovského",
+        "Ústí nad Labem, Cukrovar",
+        "Ústí nad Labem, Vodárna",
+        "Ústí nad Labem, Zdymadla",
+        "Ústí nad Labem, U vodopádu",
+        "Ústí nad Labem, Kotva",
+        "Ústí nad Labem, Pražská",
+        "Ústí nad Labem, Hřbitov",
+        "Ústí nad Labem, Vaňov",
+        "Dolní Zálezly"
+       ],
+       "rt": 54,
+       "at": [
+        "14:57"
+       ]
+      },
+      {
+       "fr": "Dolní Zálezly",
+       "to": "Ústí nad Labem, Strážky",
+       "lines": [
+        "085"
+       ],
+       "stops": [
+        "Dolní Zálezly",
+        "Ústí nad Labem, Vaňov",
+        "Ústí nad Labem, Hřbitov",
+        "Ústí nad Labem, Pražská",
+        "Ústí nad Labem, Kotva",
+        "Ústí nad Labem, U vodopádu",
+        "Ústí nad Labem, Zdymadla",
+        "Ústí nad Labem, Vodárna",
+        "Ústí nad Labem, Cukrovar",
+        "Ústí nad Labem, Čajkovského",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Hraničář",
+        "Ústí nad Labem, Hilarova",
+        "Ústí nad Labem, Bělehradská",
+        "Ústí nad Labem, Sociální péče",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, Božtěšická",
+        "Ústí nad Labem, Božtěšice obec",
+        "Ústí nad Labem, Neznabohy",
+        "Ústí nad Labem, Nové Skorotice",
+        "Ústí nad Labem, Božtěšice",
+        "Ústí nad Labem, Skorotice škola",
+        "Ústí nad Labem, Skorotice",
+        "Ústí nad Labem, Habrovická",
+        "Ústí nad Labem, Habrovice koupaliště",
+        "Ústí nad Labem, Habrovice vily",
+        "Ústí nad Labem, Habrovice",
+        "Ústí nad Labem, Habrovice škola",
+        "Ústí nad Labem, Strážky, obec",
+        "Ústí nad Labem, Strážky"
+       ],
+       "rt": 51,
+       "core_to": "Ústí nad Labem, Strážky",
+       "at": [
+        "16:05"
+       ],
+       "lay": 0
+      }
+     ],
+     "why": "At Strážky the bus turns in a minute, as the real one does at 14:27.",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "086": {
+   "core": [
+    "Ústí nad Labem, Všebořice",
+    "Ústí nad Labem, Bukov rondel",
+    "Ústí nad Labem, Neznabohy",
+    "Ústí nad Labem, Skorotice",
+    "Ústí nad Labem, Strážky"
+   ],
+   "note": "Bus 86 Všebořice – Bukov – Skorotice – Habrovice – Strážky, hourly with one bus, as the real one from 12:47 to 15:47. To Strážky all go by Neznabohy; really only the 12:47 and 14:47. The last one from Strážky (16:12) goes straight to Bukov rondel and home as 78.",
+   "sim": [
+    {
+     "name": "86",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Všebořice",
+       "to": "Ústí nad Labem, Strážky",
+       "lines": [
+        "086"
+       ],
+       "stops": [
+        "Ústí nad Labem, Všebořice",
+        "Ústí nad Labem, Na Kohoutě",
+        "Ústí nad Labem, Dukelských hrdinů",
+        "Ústí nad Labem, Kapitána Jaroše",
+        "Ústí nad Labem, Bukov rondel",
+        "Ústí nad Labem, pod Holoměří",
+        "Ústí nad Labem, Božtěšická",
+        "Ústí nad Labem, Božtěšice obec",
+        "Ústí nad Labem, Neznabohy",
+        "Ústí nad Labem, Nové Skorotice",
+        "Ústí nad Labem, Božtěšice",
+        "Ústí nad Labem, Skorotice škola",
+        "Ústí nad Labem, Skorotice",
+        "Ústí nad Labem, Habrovická",
+        "Ústí nad Labem, Habrovice koupaliště",
+        "Ústí nad Labem, Habrovice vily",
+        "Ústí nad Labem, Habrovice",
+        "Ústí nad Labem, Habrovice škola",
+        "Ústí nad Labem, Strážky, obec",
+        "Ústí nad Labem, Strážky"
+       ],
+       "rt": 25,
+       "at": [
+        "14:47"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Strážky",
+       "to": "Ústí nad Labem, Všebořice",
+       "lines": [
+        "086"
+       ],
+       "stops": [
+        "Ústí nad Labem, Strážky",
+        "Ústí nad Labem, Strážky, obec",
+        "Ústí nad Labem, Habrovice škola",
+        "Ústí nad Labem, Habrovice",
+        "Ústí nad Labem, Habrovice vily",
+        "Ústí nad Labem, Habrovice koupaliště",
+        "Ústí nad Labem, Habrovická",
+        "Ústí nad Labem, Skorotice",
+        "Ústí nad Labem, Skorotice škola",
+        "Ústí nad Labem, Božtěšice",
+        "Ústí nad Labem, Nové Skorotice",
+        "Ústí nad Labem, Božtěšice obec",
+        "Ústí nad Labem, Božtěšická",
+        "Ústí nad Labem, pod Holoměří",
+        "Ústí nad Labem, Bukov rondel",
+        "Ústí nad Labem, Kapitána Jaroše",
+        "Ústí nad Labem, Dukelských hrdinů",
+        "Ústí nad Labem, Na Kohoutě",
+        "Ústí nad Labem, Všebořice"
+       ],
+       "rt": 22,
+       "at": [
+        "15:13"
+       ],
+       "lay": 1
+      }
+     ],
+     "why": "At Strážky the bus turns in a minute, as the real one does.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "089": {
+   "core": [
+    "Trmice, Václavské náměstí",
+    "Trmice, Metal",
+    "Trmice, stará škola",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, Mírové náměstí",
+    "Ústí nad Labem, Pekařská",
+    "Ústí nad Labem, Sibiřská",
+    "Ryjice"
+   ],
+   "note": "Bus 89 Trmice – Trmická – centre – Pekařská – Neštěmice, every 30 minutes, in turn to Sibiřská and on to Ryjice: two lines. The bus to Ryjice starts by Metal and Jezero Milada, as the real 14:11, 15:11, 17:11 and 18:12, and comes back that way too; the real ones do that at 13:03 from Ryjice and 17:13 from Sibiřská and go straight in between. The 16:11 ends at Sibiřská, the 13:21 and 16:51 go straight to Ryjice.",
+   "sim": [
+    {
+     "name": "89 Ryjice",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Trmice, Václavské náměstí",
+       "to": "Ryjice",
+       "lines": [
+        "089"
+       ],
+       "stops": [
+        "Trmice, Václavské náměstí",
+        "Trmice, Nad zámkem",
+        "Trmice, Jezero Milada",
+        "Trmice, Edisonova",
+        "Trmice, Metal",
+        "Trmice, Zámecká",
+        "Trmice, Gogolova",
+        "Trmice, stará škola",
+        "Trmice, Za Humny",
+        "Trmice, Bělský můstek",
+        "Ústí nad Labem, Trmická",
+        "Ústí nad Labem, Průmyslový park",
+        "Ústí nad Labem, Fibichova",
+        "Ústí nad Labem, Drážní",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, Stavební stroje",
+        "Ústí nad Labem, Pekařská",
+        "Ústí nad Labem, Karolíny Světlé",
+        "Ústí nad Labem, Svádovský přívoz",
+        "Ústí nad Labem, Opletalova",
+        "Ústí nad Labem, Neštěmice, Květ",
+        "Ústí nad Labem, Sibiřská sídliště",
+        "Ústí nad Labem, Sibiřská",
+        "Ryjice, sanatorium",
+        "Ryjice"
+       ],
+       "rt": 41,
+       "at": [
+        "15:11"
+       ]
+      },
+      {
+       "fr": "Ryjice",
+       "to": "Trmice, Václavské náměstí",
+       "lines": [
+        "089"
+       ],
+       "stops": [
+        "Ryjice",
+        "Ryjice, sanatorium",
+        "Ústí nad Labem, Sibiřská",
+        "Ústí nad Labem, Sibiřská sídliště",
+        "Ústí nad Labem, Ryjická",
+        "Ústí nad Labem, Neštěmice, Květ",
+        "Ústí nad Labem, Opletalova",
+        "Ústí nad Labem, Svádovský přívoz",
+        "Ústí nad Labem, Pekařská",
+        "Ústí nad Labem, Stavební stroje",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Drážní",
+        "Ústí nad Labem, Fibichova",
+        "Ústí nad Labem, Průmyslový park",
+        "Ústí nad Labem, Trmická",
+        "Trmice, Bělský můstek",
+        "Trmice, Za Humny",
+        "Trmice, stará škola",
+        "Trmice, Gogolova",
+        "Trmice, Zámecká",
+        "Trmice, Metal",
+        "Trmice, Edisonova",
+        "Trmice, Jezero Milada",
+        "Trmice, Nad zámkem",
+        "Trmice, Václavské náměstí"
+       ],
+       "rt": 39,
+       "at": [
+        "15:13"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "89 Sibiřská",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Trmice, Václavské náměstí",
+       "to": "Ústí nad Labem, Sibiřská",
+       "lines": [
+        "089"
+       ],
+       "stops": [
+        "Trmice, Václavské náměstí",
+        "Trmice, stará škola",
+        "Trmice, Za Humny",
+        "Trmice, Bělský můstek",
+        "Ústí nad Labem, Trmická",
+        "Ústí nad Labem, Průmyslový park",
+        "Ústí nad Labem, Fibichova",
+        "Ústí nad Labem, Drážní",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží",
+        "Ústí nad Labem, Stavební stroje",
+        "Ústí nad Labem, Pekařská",
+        "Ústí nad Labem, Karolíny Světlé",
+        "Ústí nad Labem, Svádovský přívoz",
+        "Ústí nad Labem, Opletalova",
+        "Ústí nad Labem, Neštěmice, Květ",
+        "Ústí nad Labem, Sibiřská sídliště",
+        "Ústí nad Labem, Sibiřská"
+       ],
+       "rt": 28,
+       "at": [
+        "14:51"
+       ],
+       "notvia": [
+        "Ryjice"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Sibiřská",
+       "to": "Trmice, Václavské náměstí",
+       "lines": [
+        "089"
+       ],
+       "stops": [
+        "Ústí nad Labem, Sibiřská",
+        "Ústí nad Labem, Sibiřská sídliště",
+        "Ústí nad Labem, Ryjická",
+        "Ústí nad Labem, Neštěmice, Květ",
+        "Ústí nad Labem, Opletalova",
+        "Ústí nad Labem, Svádovský přívoz",
+        "Ústí nad Labem, Pekařská",
+        "Ústí nad Labem, Stavební stroje",
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Drážní",
+        "Ústí nad Labem, Fibichova",
+        "Ústí nad Labem, Průmyslový park",
+        "Ústí nad Labem, Trmická",
+        "Trmice, Bělský můstek",
+        "Trmice, Za Humny",
+        "Trmice, stará škola",
+        "Trmice, Václavské náměstí"
+       ],
+       "rt": 27,
+       "at": [
+        "15:46"
+       ],
+       "notvia": [
+        "Ryjice"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "090": {
+   "core": [
+    "Ústí nad Labem, Vozovna DP",
+    "Ústí nad Labem, Klíše lázně",
+    "Ústí nad Labem, Kaufland",
+    "Trmice, Globus",
+    "Ústí nad Labem, Pod Svahem",
+    "Ústí nad Labem, Divadlo",
+    "Ústí nad Labem, hlavní nádraží",
+    "Ústí nad Labem, Mírové náměstí"
+   ],
+   "note": "Bus 90 Vozovna DP – Klíše – Kaufland – Globus – Pod Svahem – centre, hourly. At Hlavní nádraží everyone gets off, and the bus starts back from Mírové náměstí. The 13:05 from there turns at Pod Svahem, the 13:40 at Globus. After 17:24 the real one leaves Vozovna DP only at 19:24, and Mírové náměstí at 18:35, 20:05 and 22:22.",
+   "sim": [
+    {
+     "name": "90",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Vozovna DP",
+       "to": "Ústí nad Labem, hlavní nádraží",
+       "lines": [
+        "090"
+       ],
+       "stops": [
+        "Ústí nad Labem, Vozovna DP",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, V Besídkách",
+        "Ústí nad Labem, Kaufland",
+        "Ústí nad Labem, Průmyslová",
+        "Ústí nad Labem, U Vlečky",
+        "Ústí nad Labem, Textilní",
+        "Ústí nad Labem, Nové Předlice",
+        "Trmice, Globus",
+        "Ústí nad Labem, Trmická",
+        "Ústí nad Labem, Průmyslový park",
+        "Ústí nad Labem, Hostovická",
+        "Ústí nad Labem, Pod Svahem",
+        "Ústí nad Labem, Hostovická",
+        "Ústí nad Labem, Fibichova",
+        "Ústí nad Labem, Drážní",
+        "Ústí nad Labem, Divadlo",
+        "Ústí nad Labem, Malá Hradební",
+        "Ústí nad Labem, hlavní nádraží"
+       ],
+       "rt": 28,
+       "at": [
+        "15:24"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Mírové náměstí",
+       "to": "Ústí nad Labem, Vozovna DP",
+       "lines": [
+        "090"
+       ],
+       "stops": [
+        "Ústí nad Labem, Mírové náměstí",
+        "Ústí nad Labem, Revoluční",
+        "Ústí nad Labem, Drážní",
+        "Ústí nad Labem, Fibichova",
+        "Ústí nad Labem, Hostovická",
+        "Ústí nad Labem, Pod Svahem",
+        "Ústí nad Labem, Hostovická",
+        "Ústí nad Labem, Průmyslový park",
+        "Ústí nad Labem, Trmická",
+        "Trmice, Globus",
+        "Ústí nad Labem, Nové Předlice",
+        "Ústí nad Labem, Textilní",
+        "Ústí nad Labem, U Vlečky",
+        "Ústí nad Labem, Průmyslová",
+        "Ústí nad Labem, Kaufland",
+        "Ústí nad Labem, V Besídkách",
+        "Ústí nad Labem, Klíše lázně",
+        "Ústí nad Labem, Na Nivách",
+        "Ústí nad Labem, Předlice Jateční",
+        "Ústí nad Labem, Vozovna DP"
+       ],
+       "rt": 29,
+       "at": [
+        "15:15"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "092": {
+   "core": [
+    "Ústí nad Labem, Pod Vyhlídkou",
+    "Ústí nad Labem, Krásné Březno",
+    "Ústí nad Labem, Výstupní",
+    "Ústí nad Labem, Střekov nádraží",
+    "Ústí nad Labem, Karla IV.",
+    "Ústí nad Labem, Nové krematorium"
+   ],
+   "note": "Bus 92 Pod Vyhlídkou – Krásné Březno – Výstupní – Střekov – Nové krematorium, hourly. It was set up because the Beneš bridge is closed, until the end of May 2027 at the latest, and crosses the Elbe on the Mariánský bridge. The real 12:00, 13:00 and 14:00 from Nové krematorium are 10 minutes off.",
+   "sim": [
+    {
+     "name": "92",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Ústí nad Labem, Pod Vyhlídkou",
+       "to": "Ústí nad Labem, Nové krematorium",
+       "lines": [
+        "092"
+       ],
+       "stops": [
+        "Ústí nad Labem, Pod Vyhlídkou",
+        "Ústí nad Labem, Svatopluka Čecha",
+        "Ústí nad Labem, Kanon",
+        "Ústí nad Labem, Neštěmická",
+        "Ústí nad Labem, U Studánky",
+        "Ústí nad Labem, Na Sklípku",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Krčínova",
+        "Ústí nad Labem, Prior",
+        "Ústí nad Labem, Výstupní",
+        "Ústí nad Labem, Autoškola",
+        "Ústí nad Labem, Vojanova ZOO",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, Třebízského",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Karla IV.",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Kamenný Vrch",
+        "Ústí nad Labem, Nové krematorium"
+       ],
+       "rt": 28,
+       "at": [
+        "15:10"
+       ]
+      },
+      {
+       "fr": "Ústí nad Labem, Nové krematorium",
+       "to": "Ústí nad Labem, Pod Vyhlídkou",
+       "lines": [
+        "092"
+       ],
+       "stops": [
+        "Ústí nad Labem, Nové krematorium",
+        "Ústí nad Labem, Střekov II",
+        "Ústí nad Labem, Kamenný Vrch",
+        "Ústí nad Labem, Poslední cesta",
+        "Ústí nad Labem, Novosedlické náměstí",
+        "Ústí nad Labem, V Zeleni",
+        "Ústí nad Labem, Šafaříkovo náměstí",
+        "Ústí nad Labem, Karla IV.",
+        "Ústí nad Labem, Střekov nádraží",
+        "Ústí nad Labem, Děčínská",
+        "Ústí nad Labem, ZPA",
+        "Ústí nad Labem, Přístav",
+        "Ústí nad Labem, Vojanova ZOO",
+        "Ústí nad Labem, Autoškola",
+        "Ústí nad Labem, Výstupní",
+        "Ústí nad Labem, Prior",
+        "Ústí nad Labem, Krčínova",
+        "Ústí nad Labem, pivovar",
+        "Ústí nad Labem, Krásné Březno",
+        "Ústí nad Labem, Na Sklípku",
+        "Ústí nad Labem, U Studánky",
+        "Ústí nad Labem, Neštěmická",
+        "Ústí nad Labem, Kanon",
+        "Ústí nad Labem, Svatopluka Čecha",
+        "Ústí nad Labem, Pod Vyhlídkou"
+       ],
+       "rt": 27,
+       "at": [
+        "15:50"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "075": {
+   "core": [],
+   "note": "On the card of 74.",
+   "sim": [],
+   "anchor": "14:30"
+  }
+ },
+ "unmodelled": {
+  "041": "Night bus, 23:16 to 4:11. All its stops are on day lines of this page.",
+  "042": "Night bus, 23:10 to 4:18. All its stops are on day lines of this page.",
+  "043": "Night trolleybus, 0:05 to 4:20. All its stops are on day lines of this page.",
+  "046": "Night trolleybus, 23:31 to 4:12. All its stops are on 76.",
+  "082": "One morning bus, Církvice 7:04 to Všebořice, obchodní centrum. Its stops are on 73, 80 and 81.",
+  "091": "One bus a day, Dobětice 4:25 to Vozovna DP. All its stops are on day lines of this page.",
+  "901": "The cable car OC Forum – Větruše, every 15 minutes; it is not a road line."
+ },
+ "coverage_exceptions": {
+  "Ústí nad Labem, Vozovna": "Named only on two trips of 72 (12:50 and 12:58), in the same minute as U Vozovny, where 72 stops.",
+  "Ústí nad Labem, OC Forum": "The cable car only.",
+  "Ústí nad Labem, Větruše": "The cable car only."
+ },
+ "owner_checks": [
+  [
+   "071",
+   "71 every 15, 6 trolleybuses. It leaves Vozovna DP in the minute it comes, as the real ones do. If it runs late there, it misses its slot.",
+   "from Skalka 2 minutes earlier (:10, Offset 9), also 6 trolleybuses, with 2 minutes at Vozovna DP and 14 at Skalka."
+  ],
+  [
+   "072",
+   "The rounds 72 + 88 leave Severní Terasa every 90 minutes, five each way round between 12:00 and 20:00, really four and five. The real ones run at uneven times (they are on the card), up to 41 minutes off.",
+   "The real nine times, every 480 minutes, 2 trolleybuses instead of 1."
+  ],
+  [
+   "074",
+   "74 and 75 are one line, 7 trolleybuses. The minutes at the shopping centre fit a change from one to the other in every round of the afternoon peak, but whether the real trolleybuses do it is not known.",
+   "Two lines with the same values, 4 + 4 trolleybuses."
+  ],
+  [
+   "080",
+   "80 and 88 are two lines, 6 + 5 trolleybuses; each waits 11 minutes at Mírová.",
+   "One line with four rows and the same values, which changes from 80 to 88 at Mírová, 10 trolleybuses."
+  ],
+  [
+   "077",
+   "Towards Václavské náměstí the bus by Metal and Jezero Milada leaves Severní Terasa at :06 and the straight one at :36. The real 15:05 and 16:05 go straight, the 15:35 and 16:37 by Jezero Milada.",
+   "The other way round, 4 buses instead of 3."
+  ],
+  [
+   "078",
+   "Every 60 minutes, 1 bus. The 14:15, 14:45, 15:15 and 15:45 are exact, the other real ones up to 29 minutes off. After them only the bus of 86 going home runs, here every hour.",
+   "The nine real trips, every 480 minutes, 2 buses."
+  ],
+  [
+   "079",
+   "In turn to Kojetice and to Nové krematorium. The real 14:51 goes to Kojetice too, so 79 has two buses there between 15:00 and 17:00 instead of three; 453 goes there every hour too.",
+   "One more line for that trip, every 480 minutes, 1 bus more."
+  ],
+  [
+   "081",
+   "9 buses, with two departures 2 minutes early. Přestanov has a bus every hour each way, really three an afternoon.",
+   "The exact minutes (Přestanov :26, shopping centre :13), 11 buses."
+  ],
+  [
+   "085",
+   "Dolní Zálezly has four buses each way between 12:00 and 20:00, really one.",
+   "85 every 30 minutes and one more line, every 480 minutes, for the one real trip each way, 5 buses instead of 4."
+  ],
+  [
+   "086",
+   "Every 60 minutes, 1 bus: eight departures each way between 12:00 and 20:00, really four, the last from Strážky at 16:12.",
+   "The real times, every 480 minutes, 1 bus."
+  ],
+  [
+   "089",
+   "Every bus from Ryjice goes by Metal and Jezero Milada, 9 minutes longer than straight; really two of the ten buses to Václavské náměstí do.",
+   "Straight, the same buses; then no line goes from the centre to Metal."
+  ],
+  [
+   "092",
+   "2 buses on the real minutes; at Pod Vyhlídkou each waits 53 minutes.",
+   "From Nové krematorium at :40 instead of :50 (Offset 39), 1 bus."
+  ]
+ ],
+ "network_state": [
+  [
+   "in",
+   "Timetables valid from 2 January 2027",
+   "Every line runs its regular timetable."
+  ],
+  [
+   "in",
+   "Ústí nad Labem until the end of May 2027 at the latest",
+   "The Beneš bridge is closed and all lines cross the Elbe on the Mariánský bridge. 73, 79, 80, 81, 83 and 92 are typed as they run now; new timetables may come when the bridge opens."
+  ],
+  [
+   "out",
+   "Skibus 595010 Divadlo – Zadní Telnice",
+   "Saturdays, Sundays and holidays only, until 7 March 2027."
+  ]
+ ],
+ "number_changes": {
+  "72 + 88": {
+   "0": [
+    "072",
+    [
+     [
+      "Ústí nad Labem, Mírové náměstí",
+      "088"
+     ]
+    ]
+   ],
+   "1": [
+    "088",
+    [
+     [
+      "Ústí nad Labem, Divadlo",
+      "072"
+     ]
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,2553 @@
+{
+ "title": "Most · Litvínov (city)",
+ "output_html": "Most Litvinov.html",
+ "snapshot": "2027-01-12",
+ "vehicle_day": "2027-01-12",
+ "vehicle_day_label_en": "Tuesday 12 Jan 2027",
+ "network_state_label": "4 Jan 2027",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "10.ZŠ",
+   "10. základní škola"
+  ],
+  [
+   "14.ZŠ",
+   "14. základní škola"
+  ],
+  [
+   "18.ZŠ",
+   "18. základní škola"
+  ],
+  [
+   "1.ZŠ",
+   "1. základní škola"
+  ],
+  [
+   "ZŠ ",
+   "základní škola "
+  ],
+  [
+   "1.nám.",
+   "1. náměstí"
+  ],
+  [
+   "nám.Míru",
+   "náměstí Míru"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "náměstí 1.máje",
+   "náměstí 1. máje"
+  ],
+  [
+   "8.května",
+   "8. května"
+  ],
+  [
+   "9.května",
+   "9. května"
+  ],
+  [
+   "Čs.mládeže",
+   "Československé mládeže"
+  ],
+  [
+   "Čs.armády",
+   "Československé armády"
+  ],
+  [
+   "J.Skupy",
+   "Josefa Skupy"
+  ],
+  [
+   "Zd.Štěpánka",
+   "Zdeňka Štěpánka"
+  ],
+  [
+   "Sv.Čecha",
+   "Svatopluka Čecha"
+  ],
+  [
+   "K.H.Máchy",
+   "Karla Hynka Máchy"
+  ],
+  [
+   "P.Holého",
+   "Prokopa Holého"
+  ],
+  [
+   "věž.domy",
+   "věžové domy"
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "prům.zóna",
+   "průmyslová zóna"
+  ],
+  [
+   "odb.",
+   "odbočka "
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "MěÚ",
+   "městský úřad"
+  ],
+  [
+   "záv.ČSA",
+   "závod Československé armády"
+  ]
+ ],
+ "stop_name_fixed": {
+  "Most,Okružní Shell": "Most, Okružní SHELL",
+  "Most,Tesco": "Most, TESCO",
+  "Most,Za Krematoriem": "Most, Za krematoriem",
+  "Most,Vtelno,Benedikt": "Most, Benedikt",
+  "Most,Zahradní": "Most, Severografia",
+  "Most,Železničářů": "Most, sídliště ČD",
+  "Litvínov,Záluží,doprava": "Litvínov, Záluží, Důl Julius IV",
+  "Litvínov,Záluží,čerpací stanice": "Litvínov, Záluží, zdravotní středisko",
+  "Litvínov,Záluží,Chempark": "Litvínov, Záluží, CHEMOPETROL",
+  "Velebudice,rozc.0.5": "Most, Velebudice, rozcestí 0.5",
+  "Nemilkov,rozc.1.0": "Malé Březno [MO], Nemilkov, rozcestí 1.0",
+  "Čepirohy,ZK": "Most, Čepihory, ZK",
+  "Čepirohy,Hrabák": "Most, Čepihory, Hrabák",
+  "Čepirohy,areál ALTAMEX": "Most, Čepihory, areál ALTAMEX",
+  "Čepirohy,zahrádkářská kolonie": "Most, Čepihory, zahrádkářská kolonie",
+  "Čepirohy,okály": "Most, Čepirohy, okály",
+  "Komořany": "Most, Komořany",
+  "Komořany,DUK": "Most, Komořany, DUK",
+  "Komořany,KSK": "Most, Komořany, KSK",
+  "Komořany,Nejedlý I": "Most, Komořany, Nejedlý I",
+  "Komořany,Nejedlý II": "Most, Komořany, Nejedlý II",
+  "Komořany,Obránců míru": "Most, Komořany, Obránců míru",
+  "Komořany,hradlo": "Most, Komořany, hradlo",
+  "Komořany,tábor 7": "Most, Komořany, tábor 7",
+  "Třebušice,MUS-DTS Vrbenský": "Most, Třebušice, MUS-DTS Vrbenský",
+  "České Zlatníky": "Obrnice, České Zlatníky",
+  "Lom,Horní Lom rozc.": "Lom, Horní Lom, rozcestí"
+ },
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-22/JDF_bus.zip",
+  "extra_zips": [
+   "../cr-plan/data/raw/jdf/2026-12-22/JDF_mestske.zip",
+   "../cr-plan/data/raw/jdf/2026-12-25/JDF_bus.zip"
+  ],
+  "only_inner": {
+   "../cr-plan/data/raw/jdf/2026-12-25/JDF_bus.zip": {
+    "576023": "6585.zip"
+   }
+  },
+  "export_label": "CIS JŘ bus and city exports of 22 Dec 2026; line 23 from the bus export of 25 Dec 2026",
+  "operator_ic": "62242504",
+  "every_workday": true,
+  "why": "Scope: scope.json (29 licences of DPmML, one version each, 13 Dec 2026 - 11 Dec 2027; 576023 in its version of 4 Jan - 26 Sep 2027). The tram licences are in the city export, the bus licences in the bus export. Line key = the last three digits of the licence (575005 = 5, 576013 = 13, 575840 = 40).",
+  "line_numbers": {},
+  "extra_lics": {},
+  "prefer_inner": {}
+ },
+ "closure": {
+  "tram": {
+   "lines": [
+    "001",
+    "003",
+    "004",
+    "840"
+   ],
+   "cut_at": "Litvínov,nádraží",
+   "beyond": "Citadela",
+   "why": "Trams end at Litvínov, nádraží until summer 2027; the export types every trip through to Citadela with the note that buses run there."
+  },
+  "bus": {
+   "key": "NAD",
+   "lines": [
+    "001",
+    "003",
+    "004"
+   ],
+   "label": "Tram bus Litvínov",
+   "name": "Litvínov,nádraží - Litvínov,Citadela (instead of the trams)",
+   "stop_instead": {
+    "Litvínov,9.května": "Litvínov,nám.Míru"
+   },
+   "why": "The part nádraží - Citadela of the same trips, at the minutes of the trams. The buses stop at náměstí Míru instead of 9. května (operator's notice of 1 March 2026, stored by most-litvinov-bus)."
+  }
+ },
+ "line_labels": {
+  "005": "MHD Most 5",
+  "009": "MHD Most 9",
+  "010": "MHD Most 10",
+  "012": "MHD Most 12",
+  "016": "MHD Most 16",
+  "017": "MHD Most 17",
+  "018": "MHD Most 18",
+  "020": "MHD Most 20",
+  "022": "MHD Most 22",
+  "025": "MHD Most 25",
+  "030": "MHD Most 30",
+  "031": "MHD Most 31",
+  "050": "MHD Most 50",
+  "051": "MHD Most 51",
+  "053": "MHD Most 53",
+  "001": "Tram 1",
+  "002": "Tram 2",
+  "003": "Tram 3",
+  "004": "Tram 4",
+  "840": "Tram 40",
+  "008": "MHD Litvínov 8",
+  "013": "MHD Litvínov 13",
+  "014": "MHD Litvínov 14",
+  "015": "MHD Litvínov 15",
+  "021": "MHD Litvínov 21",
+  "023": "MHD Litvínov 23",
+  "027": "MHD Litvínov 27",
+  "028": "MHD Litvínov 28",
+  "060": "MHD Litvínov 60",
+  "NAD": "Tram bus Litvínov"
+ },
+ "modes": {
+  "005": "bus",
+  "009": "bus",
+  "010": "bus",
+  "012": "bus",
+  "016": "bus",
+  "017": "bus",
+  "018": "bus",
+  "020": "bus",
+  "022": "bus",
+  "025": "bus",
+  "030": "bus",
+  "031": "bus",
+  "050": "bus",
+  "051": "bus",
+  "053": "bus",
+  "001": "tram",
+  "002": "tram",
+  "003": "tram",
+  "004": "tram",
+  "840": "tram",
+  "008": "bus",
+  "013": "bus",
+  "014": "bus",
+  "015": "bus",
+  "021": "bus",
+  "023": "bus",
+  "027": "bus",
+  "028": "bus",
+  "060": "bus",
+  "NAD": "bus"
+ },
+ "areas": [
+  {
+   "id": "most",
+   "name": "Most city lines (DPmML)",
+   "prefix": "575",
+   "kind": "mhd",
+   "ic": "62242504",
+   "operator": "Dopravní podnik měst Mostu a Litvínova",
+   "operator_short": "DPmML",
+   "branch": "Dopravní podnik měst Mostu a Litvínova",
+   "depot": "Most",
+   "fleet": [],
+   "licences": "Licences 575001–575840"
+  },
+  {
+   "id": "litvinov",
+   "name": "Litvínov city lines (DPmML)",
+   "prefix": "576",
+   "kind": "mhd",
+   "ic": "62242504",
+   "operator": "Dopravní podnik měst Mostu a Litvínova",
+   "operator_short": "DPmML",
+   "branch": "Dopravní podnik měst Mostu a Litvínova",
+   "depot": "Litvínov",
+   "fleet": [],
+   "licences": "Licences 576008–576060"
+  }
+ ],
+ "towns": [],
+ "towns_why": "every stop in both exports is written with its town",
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "",
+  "note": "No vehicles yet: they are assigned after the design. The city's live map showed no vehicle."
+ },
+ "other_sheets": {},
+ "hubs": [],
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "001": {
+   "core": [
+    "Most, Dopravní podnik",
+    "Most, 1. náměstí",
+    "Most, Obchodní dům PRIOR",
+    "Litvínov, Záluží, CHEMOPETROL",
+    "Litvínov, nádraží"
+   ],
+   "note": "Tram 1, the shift tram of the Chempark: at the shift change (13:08 to 15:08 from Dopravní podnik, back 13:05 to 15:35) nine trams each way, mostly 15 minutes apart, otherwise only in the morning. Here one coupled pair runs every hour on the minutes of the shift. The first five real trams start at Velebudická and the first two go back there; 2 serves that road. Until the works in Litvínov end in summer 2027 the trams turn at nádraží and buses go on to Citadela (Tram bus Litvínov); then this line runs to Citadela again.",
+   "sim": [
+    {
+     "name": "Tram 1",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Most, Dopravní podnik",
+       "to": "Litvínov, nádraží",
+       "lines": [
+        "001"
+       ],
+       "stops": [
+        "Most, Dopravní podnik",
+        "Most, Československé mládeže",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Sportovní hala",
+        "Most, Zimní stadion",
+        "Most, Souš",
+        "Most, sídliště ČD",
+        "Most, rozcestí Kopisty",
+        "Litvínov, Záluží, Důl Julius IV",
+        "Litvínov, Záluží, zdravotní středisko",
+        "Litvínov, Záluží, CHEMOPETROL",
+        "Litvínov, Záluží, Petrochemie",
+        "Litvínov, Záluží, areál Hlubina",
+        "Litvínov, areál staveb",
+        "Litvínov, nádraží"
+       ],
+       "rt": 27,
+       "at": [
+        "15:08"
+       ]
+      },
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Most, Dopravní podnik",
+       "lines": [
+        "001"
+       ],
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, areál staveb",
+        "Litvínov, Záluží, areál Hlubina",
+        "Litvínov, Záluží, Petrochemie",
+        "Litvínov, Záluží, CHEMOPETROL",
+        "Litvínov, Záluží, zdravotní středisko",
+        "Litvínov, Záluží, Důl Julius IV",
+        "Most, rozcestí Kopisty",
+        "Most, sídliště ČD",
+        "Most, Souš",
+        "Most, Zimní stadion",
+        "Most, Sportovní hala",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Československé mládeže",
+        "Most, Dopravní podnik"
+       ],
+       "rt": 27,
+       "at": [
+        "14:37"
+       ]
+      }
+     ],
+     "why": "From Litvínov the pair leaves 2 minutes later than the real tram, so it has time to turn.",
+     "window": [
+      "13:00",
+      "15:00"
+     ]
+    }
+   ],
+   "anchor": "13:30"
+  },
+  "002": {
+   "core": [
+    "Most, nádraží",
+    "Most, Obchodní dům PRIOR",
+    "Most, 1. náměstí",
+    "Most, Dopravní podnik",
+    "Most, Velebudická"
+   ],
+   "note": "Tram 2 across Most, every 15 minutes from 4:35 to 19:22, then every 30. At Velebudická the tram goes round the loop and leaves a minute after it comes, as in the timetable. Velebudická škola is served only towards Velebudická.",
+   "sim": [
+    {
+     "name": "Tram 2",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Most, Velebudická",
+       "lines": [
+        "002"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, TESCO",
+        "Most, Zimní stadion",
+        "Most, Sportovní hala",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Československé mládeže",
+        "Most, Dopravní podnik",
+        "Most, Severografia",
+        "Most, Velebudická škola",
+        "Most, Velebudická"
+       ],
+       "rt": 16,
+       "at": [
+        "15:05"
+       ]
+      },
+      {
+       "fr": "Most, Velebudická",
+       "to": "Most, nádraží",
+       "lines": [
+        "002"
+       ],
+       "stops": [
+        "Most, Velebudická",
+        "Most, Severografia",
+        "Most, Dopravní podnik",
+        "Most, Československé mládeže",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Sportovní hala",
+        "Most, Zimní stadion",
+        "Most, TESCO",
+        "Most, nádraží"
+       ],
+       "rt": 16,
+       "at": [
+        "15:07"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "003": {
+   "core": [
+    "Most, nádraží",
+    "Most, Souš",
+    "Litvínov, Záluží, CHEMOPETROL",
+    "Litvínov, nádraží"
+   ],
+   "note": "Tram 3 runs only in the morning, every 15 minutes (from Most 5:00 to 6:30, from Litvínov 5:05 to 6:05), and is typed with those minutes; in the game it runs all day. It is the only tram on the road by Chomutovská. Until the works in Litvínov end in summer 2027 the trams turn at nádraží and buses go on to Citadela (Tram bus Litvínov); then this line runs to Citadela again.",
+   "sim": [
+    {
+     "name": "Tram 3",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Litvínov, nádraží",
+       "lines": [
+        "003"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, TESCO",
+        "Most, Chomutovská",
+        "Most, Souš",
+        "Most, sídliště ČD",
+        "Most, rozcestí Kopisty",
+        "Litvínov, Záluží, Důl Julius IV",
+        "Litvínov, Záluží, zdravotní středisko",
+        "Litvínov, Záluží, CHEMOPETROL",
+        "Litvínov, Záluží, Petrochemie",
+        "Litvínov, Záluží, areál Hlubina",
+        "Litvínov, areál staveb",
+        "Litvínov, nádraží"
+       ],
+       "rt": 20,
+       "at": [
+        "5:30"
+       ]
+      },
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Most, nádraží",
+       "lines": [
+        "003"
+       ],
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, areál staveb",
+        "Litvínov, Záluží, areál Hlubina",
+        "Litvínov, Záluží, Petrochemie",
+        "Litvínov, Záluží, CHEMOPETROL",
+        "Litvínov, Záluží, zdravotní středisko",
+        "Litvínov, Záluží, Důl Julius IV",
+        "Most, rozcestí Kopisty",
+        "Most, sídliště ČD",
+        "Most, Souš",
+        "Most, Chomutovská",
+        "Most, TESCO",
+        "Most, nádraží"
+       ],
+       "rt": 20,
+       "at": [
+        "5:37"
+       ]
+      }
+     ],
+     "why": "From Litvínov it leaves 2 minutes later than the real tram, so it has time to turn.",
+     "window": [
+      "5:00",
+      "6:15"
+     ]
+    }
+   ],
+   "anchor": "5:30"
+  },
+  "004": {
+   "core": [
+    "Most, Dopravní podnik",
+    "Most, 1. náměstí",
+    "Most, Obchodní dům PRIOR",
+    "Litvínov, Záluží, CHEMOPETROL",
+    "Litvínov, nádraží"
+   ],
+   "note": "Tram 4, the main line Most – Litvínov, every 15 minutes from 4:17 to 19:32, then every 30. Until the works in Litvínov end in summer 2027 the trams turn at nádraží and buses go on to Citadela (Tram bus Litvínov); then this line runs to Citadela again.",
+   "sim": [
+    {
+     "name": "Tram 4",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Most, Dopravní podnik",
+       "to": "Litvínov, nádraží",
+       "lines": [
+        "004"
+       ],
+       "stops": [
+        "Most, Dopravní podnik",
+        "Most, Československé mládeže",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Sportovní hala",
+        "Most, Zimní stadion",
+        "Most, Souš",
+        "Most, sídliště ČD",
+        "Most, rozcestí Kopisty",
+        "Litvínov, Záluží, Důl Julius IV",
+        "Litvínov, Záluží, zdravotní středisko",
+        "Litvínov, Záluží, CHEMOPETROL",
+        "Litvínov, Záluží, Petrochemie",
+        "Litvínov, Záluží, areál Hlubina",
+        "Litvínov, areál staveb",
+        "Litvínov, nádraží"
+       ],
+       "rt": 27,
+       "at": [
+        "15:02"
+       ]
+      },
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Most, Dopravní podnik",
+       "lines": [
+        "004"
+       ],
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, areál staveb",
+        "Litvínov, Záluží, areál Hlubina",
+        "Litvínov, Záluží, Petrochemie",
+        "Litvínov, Záluží, CHEMOPETROL",
+        "Litvínov, Záluží, zdravotní středisko",
+        "Litvínov, Záluží, Důl Julius IV",
+        "Most, rozcestí Kopisty",
+        "Most, sídliště ČD",
+        "Most, Souš",
+        "Most, Zimní stadion",
+        "Most, Sportovní hala",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Československé mládeže",
+        "Most, Dopravní podnik"
+       ],
+       "rt": 27,
+       "at": [
+        "15:01"
+       ]
+      }
+     ],
+     "why": "From Litvínov it leaves 2 minutes later than the real tram, so it has time to turn and the bus from Citadela is there before it.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "NAD": {
+   "core": [
+    "Litvínov, nádraží",
+    "Litvínov, poliklinika",
+    "Litvínov, Citadela"
+   ],
+   "note": "The bus that runs instead of the trams between Litvínov, nádraží and Citadela until summer 2027; delete it when the trams go to Citadela again. The timetable prints it as a part of the trips of trams 1, 3 and 4, and it has no number of its own. It stops at náměstí Míru, where the trams have 9. května. Every typed tram of 4 and of 1 has its bus: it leaves nádraží 2 minutes after the tram has come and is there 2 minutes before the next one leaves. The buses of tram 3, only in the morning, are not typed.",
+   "sim": [
+    {
+     "name": "Tram bus Litvínov 4",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Litvínov, Citadela",
+       "lines": [
+        "NAD"
+       ],
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, poliklinika",
+        "Litvínov, Emy Destinové",
+        "Litvínov, stadion",
+        "Litvínov, Citadela"
+       ],
+       "rt": 8,
+       "at": [
+        "15:01"
+       ]
+      },
+      {
+       "fr": "Litvínov, Citadela",
+       "to": "Litvínov, nádraží",
+       "lines": [
+        "NAD"
+       ],
+       "stops": [
+        "Litvínov, Citadela",
+        "Litvínov, stadion",
+        "Litvínov, Emy Destinové",
+        "Litvínov, poliklinika",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží"
+       ],
+       "rt": 8,
+       "at": [
+        "15:06"
+       ]
+      }
+     ],
+     "why": "For tram 4.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "Tram bus Litvínov 1",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Litvínov, Citadela",
+       "lines": [
+        "NAD"
+       ],
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, poliklinika",
+        "Litvínov, Emy Destinové",
+        "Litvínov, stadion",
+        "Litvínov, Citadela"
+       ],
+       "rt": 8,
+       "at": [
+        "14:37"
+       ]
+      },
+      {
+       "fr": "Litvínov, Citadela",
+       "to": "Litvínov, nádraží",
+       "lines": [
+        "NAD"
+       ],
+       "stops": [
+        "Litvínov, Citadela",
+        "Litvínov, stadion",
+        "Litvínov, Emy Destinové",
+        "Litvínov, poliklinika",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží"
+       ],
+       "rt": 8,
+       "at": [
+        "14:27"
+       ]
+      }
+     ],
+     "why": "For tram 1.",
+     "window": [
+      "13:00",
+      "15:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "005": {
+   "core": [
+    "Most, nádraží",
+    "Most, Obchodní dům PRIOR",
+    "Most, 1. náměstí",
+    "Most, Okružní SHELL",
+    "Most, Zázvorová"
+   ],
+   "note": "Bus 5 goes in turn to Okružní Shell and to Zázvorová, each every 30 minutes from about 13:20 to 17:50, so the road from nádraží to 18. základní škola has a bus every 15 minutes. Before and after there is one every 30 minutes. The 19:22 goes on to Vtelno, Na Gruntě, where 25 runs until 19:25.",
+   "sim": [
+    {
+     "name": "MHD Most 5 Okružní",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Most, Okružní SHELL",
+       "lines": [
+        "005"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, Rudolická MUS a.s.",
+        "Most, Pod Lajsníkem",
+        "Most, Krym",
+        "Most, Sukova blok 501",
+        "Most, Sukova blok 508",
+        "Most, Okresní soud",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Aquadrom",
+        "Most, Kahan",
+        "Most, Vodárna",
+        "Most, 18. základní škola",
+        "Most, Okružní SHELL"
+       ],
+       "rt": 25,
+       "at": [
+        "15:07"
+       ]
+      },
+      {
+       "fr": "Most, Okružní SHELL",
+       "to": "Most, nádraží",
+       "lines": [
+        "005"
+       ],
+       "stops": [
+        "Most, Okružní SHELL",
+        "Most, 18. základní škola",
+        "Most, Vodárna",
+        "Most, Kahan",
+        "Most, Aquadrom",
+        "Most, Dům peněžnictví",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Okresní soud",
+        "Most, Sukova blok 508",
+        "Most, Sukova blok 501",
+        "Most, Krym",
+        "Most, Pod Lajsníkem",
+        "Most, Rudolická MUS a.s.",
+        "Most, nádraží"
+       ],
+       "rt": 24,
+       "at": [
+        "15:10"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "MHD Most 5 Zázvorová",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Most, Zázvorová",
+       "lines": [
+        "005"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, Rudolická MUS a.s.",
+        "Most, Pod Lajsníkem",
+        "Most, Krym",
+        "Most, Sukova blok 501",
+        "Most, Sukova blok 508",
+        "Most, Okresní soud",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Aquadrom",
+        "Most, Kahan",
+        "Most, Vodárna",
+        "Most, 18. základní škola",
+        "Most, Vtelenská",
+        "Most, Zázvorová"
+       ],
+       "rt": 27,
+       "at": [
+        "15:22"
+       ]
+      },
+      {
+       "fr": "Most, Zázvorová",
+       "to": "Most, nádraží",
+       "lines": [
+        "005"
+       ],
+       "stops": [
+        "Most, Zázvorová",
+        "Most, Vtelenská",
+        "Most, 18. základní škola",
+        "Most, Vodárna",
+        "Most, Kahan",
+        "Most, Aquadrom",
+        "Most, Dům peněžnictví",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Okresní soud",
+        "Most, Sukova blok 508",
+        "Most, Sukova blok 501",
+        "Most, Krym",
+        "Most, Pod Lajsníkem",
+        "Most, Rudolická MUS a.s.",
+        "Most, nádraží"
+       ],
+       "rt": 25,
+       "at": [
+        "15:24"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "009": {
+   "core": [
+    "Most, Dopravní podnik",
+    "Most, Čepirohy, okály"
+   ],
+   "note": "Bus 9, a round from Dopravní podnik by Čepirohy and Pionýrů, 9 minutes. The real one leaves at 12:01, 13:01, 14:01, 14:46, 15:46, 16:16, 17:01, 18:01 and 19:01; here every 45 minutes, on the minute at 14:01, 14:46, 16:16 and 17:01.",
+   "sim": [
+    {
+     "name": "MHD Most 9",
+     "every": 45,
+     "legs": [
+      {
+       "fr": "Most, Dopravní podnik",
+       "to": "Most, Dopravní podnik",
+       "lines": [
+        "009"
+       ],
+       "stops": [
+        "Most, Dopravní podnik",
+        "Most, Velebudice, rozcestí 0.5",
+        "Most, Čepihory, zahrádkářská kolonie",
+        "Most, Čepirohy, okály",
+        "Most, Pionýrů",
+        "Most, Dopravní podnik"
+       ],
+       "rt": 9,
+       "at": [
+        "14:01"
+       ],
+       "core_to": "Most, Čepirohy, okály"
+      }
+     ],
+     "why": "One round: Dopravní podnik – Čepirohy, okály – Dopravní podnik.",
+     "window": [
+      "14:00",
+      "18:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "010": {
+   "core": [
+    "Most, nádraží",
+    "Most, Rudolice, rozcestí",
+    "Most, Rudolice, náměstí",
+    "Obrnice, sídliště"
+   ],
+   "note": "Bus 10 Most – Obrnice, 16 trips each way between 12:00 and 20:00 at uneven minutes. The real buses go straight, by Rudolice, náměstí (about every second one), by České Zlatníky (six to Obrnice, three back) or by both. Here one line goes by České Zlatníky every hour and one by Rudolice, náměstí every 30 minutes, so three buses leave Most every hour, as between 13:26 and 15:41. The 13:30 is a school trip from Velebudice, škola.",
+   "sim": [
+    {
+     "name": "MHD Most 10 Zlatníky",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Obrnice, sídliště",
+       "lines": [
+        "010"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, Rudolická MUS a.s.",
+        "Most, Rudolice, rozcestí",
+        "Most, čistící stanice",
+        "Obrnice, Chanov, otočka",
+        "Obrnice, koupaliště",
+        "Obrnice, České Zlatníky",
+        "Obrnice, škola",
+        "Obrnice, sídliště"
+       ],
+       "rt": 16,
+       "at": [
+        "14:26"
+       ]
+      },
+      {
+       "fr": "Obrnice, sídliště",
+       "to": "Most, nádraží",
+       "lines": [
+        "010"
+       ],
+       "stops": [
+        "Obrnice, sídliště",
+        "Obrnice, škola",
+        "Obrnice, České Zlatníky",
+        "Obrnice, koupaliště",
+        "Obrnice, Chanov, otočka",
+        "Most, čistící stanice",
+        "Most, Rudolice, rozcestí",
+        "Most, Rudolická MUS a.s.",
+        "Most, nádraží"
+       ],
+       "rt": 15,
+       "at": [
+        "13:48"
+       ]
+      }
+     ],
+     "why": "On the minutes of the real 13:26, 14:26, 16:26, 18:26 and 19:26 from Most and 13:48 from Obrnice.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "MHD Most 10 Rudolice",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Obrnice, sídliště",
+       "lines": [
+        "010"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, Rudolická MUS a.s.",
+        "Most, Rudolice, rozcestí",
+        "Most, Rudolice, u mostu",
+        "Most, Rudolice, náměstí",
+        "Most, Rudolice, u mostu",
+        "Most, čistící stanice",
+        "Obrnice, Chanov, otočka",
+        "Obrnice, koupaliště",
+        "Obrnice, škola",
+        "Obrnice, sídliště"
+       ],
+       "rt": 15,
+       "at": [
+        "15:41"
+       ]
+      },
+      {
+       "fr": "Obrnice, sídliště",
+       "to": "Most, nádraží",
+       "lines": [
+        "010"
+       ],
+       "stops": [
+        "Obrnice, sídliště",
+        "Obrnice, škola",
+        "Obrnice, koupaliště",
+        "Obrnice, Chanov, otočka",
+        "Most, čistící stanice",
+        "Most, Rudolice, u mostu",
+        "Most, Rudolice, náměstí",
+        "Most, Rudolice, u mostu",
+        "Most, Rudolice, rozcestí",
+        "Most, Rudolická MUS a.s.",
+        "Most, nádraží"
+       ],
+       "rt": 14,
+       "at": [
+        "15:34"
+       ]
+      }
+     ],
+     "why": "On the minutes of the real 12:11, 13:41, 14:11, 14:41, 15:11, 15:41 and 17:11 from Most and 15:34 and 17:34 from Obrnice.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "012": {
+   "core": [
+    "Most, nádraží",
+    "Most, Obchodní dům PRIOR",
+    "Most, Souš, Matylda",
+    "Most, Komořany, Obránců míru",
+    "Litvínov, Záluží, CHEMOPETROL"
+   ],
+   "note": "Bus 12, the works line Most – Komořany – Dolní Jiřetín – Chempark, here every 30 minutes as at the end of the shift. The real ones leave the Chempark at 13:21, 14:26, 14:51, 15:21, 15:51, 17:21 and 18:31. To the Chempark they leave nádraží at 12:44, 13:19, 13:58, 14:38, 15:08, 16:34 and 17:59. All go round by Obránců míru and by DUK here; most real ones go by Obránců míru, four stop at DUK. Four real trips start at Dopravní podnik, on the road of 17 and 30. Single trips end in Komořany or start there: 16:54 from nádraží, 14:05, 14:10 and 18:05 back, and a 14:10 to Dolní Jiřetín.",
+   "sim": [
+    {
+     "name": "MHD Most 12",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Litvínov, Záluží, CHEMOPETROL",
+       "lines": [
+        "012"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, Sever",
+        "Most, Okresní soud",
+        "Most, Obchodní dům PRIOR",
+        "Most, Josefa Skupy",
+        "Most, Luna",
+        "Most, 1. základní škola",
+        "Most, Pod Resslem",
+        "Most, Autodrom",
+        "Most, Souš, Tvrzova",
+        "Most, Souš, Národního odboje",
+        "Most, Souš, Finské domky",
+        "Most, Souš, Matylda",
+        "Most, Souš, Vrbenský I",
+        "Most, Třebušice, MUS-DTS Vrbenský",
+        "Most, Komořany, DUK",
+        "Most, Komořany",
+        "Most, Komořany, tábor 7",
+        "Most, Komořany, KSK",
+        "Most, Komořany, Obránců míru",
+        "Most, Komořany, KSK",
+        "Most, Komořany, tábor 7",
+        "Most, Komořany",
+        "Most, Komořany, hradlo",
+        "Most, Komořany, Nejedlý I",
+        "Most, Komořany, Nejedlý II",
+        "Horní Jiřetín, Dolní Jiřetín, hornická kolonie",
+        "Horní Jiřetín, Dolní Jiřetín, rozcestí",
+        "Horní Jiřetín, Dolní Jiřetín, odbočka Centrum",
+        "Litvínov, Záluží, CHEMOPETROL"
+       ],
+       "rt": 40,
+       "at": [
+        "14:38"
+       ]
+      },
+      {
+       "fr": "Litvínov, Záluží, CHEMOPETROL",
+       "to": "Most, nádraží",
+       "lines": [
+        "012"
+       ],
+       "stops": [
+        "Litvínov, Záluží, CHEMOPETROL",
+        "Horní Jiřetín, Dolní Jiřetín, odbočka Centrum",
+        "Horní Jiřetín, Dolní Jiřetín, rozcestí",
+        "Horní Jiřetín, Dolní Jiřetín, hornická kolonie",
+        "Most, Komořany, Nejedlý II",
+        "Most, Komořany, Nejedlý I",
+        "Most, Komořany, hradlo",
+        "Most, Komořany",
+        "Most, Komořany, tábor 7",
+        "Most, Komořany, KSK",
+        "Most, Komořany, Obránců míru",
+        "Most, Komořany, KSK",
+        "Most, Komořany, tábor 7",
+        "Most, Komořany",
+        "Most, Komořany, DUK",
+        "Most, Třebušice, MUS-DTS Vrbenský",
+        "Most, Souš, Vrbenský I",
+        "Most, Souš, Matylda",
+        "Most, Souš, Finské domky",
+        "Most, Souš, Národního odboje",
+        "Most, Souš, Tvrzova",
+        "Most, Autodrom",
+        "Most, Pod Resslem",
+        "Most, 1. základní škola",
+        "Most, Luna",
+        "Most, Josefa Skupy",
+        "Most, Obchodní dům PRIOR",
+        "Most, Okresní soud",
+        "Most, Sever",
+        "Most, nádraží"
+       ],
+       "rt": 39,
+       "at": [
+        "15:21"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:55",
+      "15:55"
+     ]
+    }
+   ],
+   "anchor": "14:25"
+  },
+  "016": {
+   "core": [
+    "Most, nádraží",
+    "Most, Obchodní dům PRIOR",
+    "Most, Městský hřbitov",
+    "Most, Jezero Most"
+   ],
+   "note": "Bus 16 from nádraží by the centre to the cemetery and back, every 30 minutes. Every second one starts and ends at Jezero Most, until 16:31; after that only the one from nádraží runs, about every hour.",
+   "sim": [
+    {
+     "name": "MHD Most 16",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Most, nádraží",
+       "lines": [
+        "016"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, Sever",
+        "Most, Okresní soud",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Halasova",
+        "Most, Pod Městským hřbitovem",
+        "Most, Průběžná",
+        "Most, Tenisové kurty",
+        "Most, Za krematoriem",
+        "Most, Nové krematorium",
+        "Most, Staré krematorium",
+        "Most, Městský hřbitov",
+        "Most, Halasova",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Okresní soud",
+        "Most, Sever",
+        "Most, nádraží"
+       ],
+       "rt": 29,
+       "at": [
+        "15:11"
+       ],
+       "core_to": "Most, Městský hřbitov",
+       "starts": true
+      }
+     ],
+     "why": "One round: nádraží – Městský hřbitov – nádraží.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    },
+    {
+     "name": "MHD Most 16 Jezero Most",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Most, Jezero Most",
+       "to": "Most, Jezero Most",
+       "lines": [
+        "016"
+       ],
+       "stops": [
+        "Most, Jezero Most",
+        "Most, Nad Jezerem Most",
+        "Most, Kostelní hřbitov",
+        "Most, Děkanský kostel",
+        "Most, RICO",
+        "Most, Zimní stadion",
+        "Most, TESCO",
+        "Most, nádraží",
+        "Most, Sever",
+        "Most, Okresní soud",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Halasova",
+        "Most, Pod Městským hřbitovem",
+        "Most, Průběžná",
+        "Most, Tenisové kurty",
+        "Most, Za krematoriem",
+        "Most, Nové krematorium",
+        "Most, Staré krematorium",
+        "Most, Městský hřbitov",
+        "Most, Halasova",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Okresní soud",
+        "Most, Sever",
+        "Most, nádraží",
+        "Most, TESCO",
+        "Most, Zimní stadion",
+        "Most, RICO",
+        "Most, Děkanský kostel",
+        "Most, Kostelní hřbitov",
+        "Most, Nad Jezerem Most",
+        "Most, Jezero Most"
+       ],
+       "rt": 49,
+       "at": [
+        "15:31"
+       ],
+       "core_to": "Most, Městský hřbitov"
+      }
+     ],
+     "why": "One round: Jezero Most – nádraží – Městský hřbitov – nádraží – Jezero Most.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "017": {
+   "core": [
+    "Most, Dopravní podnik",
+    "Most, 1. náměstí",
+    "Most, Obchodní dům PRIOR",
+    "Most, Zahražany",
+    "Most, Luna"
+   ],
+   "note": "Bus 17, a round from Dopravní podnik through the centre to Zahražany and back, every 15 minutes from 5:13 to 18:28, then every 30. A school trip starts at Československé armády at 13:40.",
+   "sim": [
+    {
+     "name": "MHD Most 17",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Most, Dopravní podnik",
+       "to": "Most, Dopravní podnik",
+       "lines": [
+        "017"
+       ],
+       "stops": [
+        "Most, Dopravní podnik",
+        "Most, Zdeňka Štěpánka",
+        "Most, Kahan",
+        "Most, 14. základní škola",
+        "Most, Speciální škola",
+        "Most, Dům peněžnictví",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Sportovní hala",
+        "Most, Československé armády",
+        "Most, Gymnázium",
+        "Most, Zahražany",
+        "Most, Široký vrch",
+        "Most, Pod Resslem",
+        "Most, 1. základní škola",
+        "Most, Luna",
+        "Most, Josefa Skupy",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Speciální škola",
+        "Most, 14. základní škola",
+        "Most, Kahan",
+        "Most, Zdeňka Štěpánka",
+        "Most, Dopravní podnik"
+       ],
+       "rt": 42,
+       "at": [
+        "15:13"
+       ],
+       "core_to": "Most, Zahražany"
+      }
+     ],
+     "why": "One round, 42 minutes.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "020": {
+   "core": [
+    "Most, nádraží",
+    "Most, Obchodní dům PRIOR",
+    "Most, Nemocnice",
+    "Most, Muzeum"
+   ],
+   "note": "Bus 20 nádraží – centre – Nemocnice – Zahražany – Muzeum, every 30 minutes from 13:20 to 17:45, every hour around midday and in the evening. With 22 there is a bus every 15 minutes from nádraží to Pod Resslem. The 13:35 starts at Československé armády, and in the evening the buses turn at Gymnázium or there.",
+   "sim": [
+    {
+     "name": "MHD Most 20",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Most, Muzeum",
+       "lines": [
+        "020"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, Rudolická MUS a.s.",
+        "Most, Pod Lajsníkem",
+        "Most, Krym",
+        "Most, Sukova blok 501",
+        "Most, Sukova blok 508",
+        "Most, Okresní soud",
+        "Most, Obchodní dům PRIOR",
+        "Most, Josefa Skupy",
+        "Most, Nemocnice",
+        "Most, Pod Resslem",
+        "Most, Široký vrch",
+        "Most, Zahražany",
+        "Most, Gymnázium",
+        "Most, Muzeum"
+       ],
+       "rt": 21,
+       "at": [
+        "15:15"
+       ]
+      },
+      {
+       "fr": "Most, Muzeum",
+       "to": "Most, nádraží",
+       "lines": [
+        "020"
+       ],
+       "stops": [
+        "Most, Muzeum",
+        "Most, Gymnázium",
+        "Most, Zahražany",
+        "Most, Široký vrch",
+        "Most, Pod Resslem",
+        "Most, Nemocnice",
+        "Most, Josefa Skupy",
+        "Most, Obchodní dům PRIOR",
+        "Most, Okresní soud",
+        "Most, Sukova blok 508",
+        "Most, Sukova blok 501",
+        "Most, Krym",
+        "Most, Pod Lajsníkem",
+        "Most, Rudolická MUS a.s.",
+        "Most, nádraží"
+       ],
+       "rt": 21,
+       "at": [
+        "15:20"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "022": {
+   "core": [
+    "Most, nádraží",
+    "Most, Obchodní dům PRIOR",
+    "Most, Nemocnice",
+    "Most, Souš, Matylda"
+   ],
+   "note": "Bus 22 nádraží – centre – Nemocnice – Souš, Matylda, every 30 minutes from 13:00 to 18:00, every hour around midday and in the evening. From nádraží it leaves halfway between the buses of 20.",
+   "sim": [
+    {
+     "name": "MHD Most 22",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Most, Souš, Matylda",
+       "lines": [
+        "022"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, Rudolická MUS a.s.",
+        "Most, Pod Lajsníkem",
+        "Most, Krym",
+        "Most, Sukova blok 501",
+        "Most, Sukova blok 508",
+        "Most, Okresní soud",
+        "Most, Obchodní dům PRIOR",
+        "Most, Josefa Skupy",
+        "Most, Nemocnice",
+        "Most, Pod Resslem",
+        "Most, Autodrom",
+        "Most, Souš, Tvrzova",
+        "Most, Souš, Národního odboje",
+        "Most, Souš, Finské domky",
+        "Most, Souš, Matylda"
+       ],
+       "rt": 21,
+       "at": [
+        "15:00"
+       ]
+      },
+      {
+       "fr": "Most, Souš, Matylda",
+       "to": "Most, nádraží",
+       "lines": [
+        "022"
+       ],
+       "stops": [
+        "Most, Souš, Matylda",
+        "Most, Souš, Finské domky",
+        "Most, Souš, Národního odboje",
+        "Most, Souš, Tvrzova",
+        "Most, Autodrom",
+        "Most, Pod Resslem",
+        "Most, Nemocnice",
+        "Most, Josefa Skupy",
+        "Most, Obchodní dům PRIOR",
+        "Most, Okresní soud",
+        "Most, Sukova blok 508",
+        "Most, Sukova blok 501",
+        "Most, Krym",
+        "Most, Pod Lajsníkem",
+        "Most, Rudolická MUS a.s.",
+        "Most, nádraží"
+       ],
+       "rt": 22,
+       "at": [
+        "15:04"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "025": {
+   "core": [
+    "Most, Báňská",
+    "Most, 1. náměstí",
+    "Most, Velebudická",
+    "Most, Vtelno, Na Gruntě"
+   ],
+   "note": "Bus 25 Báňská – centre – Velebudice – Vtelno, every 30 minutes from 13:28 to 19:25, every hour around midday.",
+   "sim": [
+    {
+     "name": "MHD Most 25",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Most, Báňská",
+       "to": "Most, Vtelno, Na Gruntě",
+       "lines": [
+        "025"
+       ],
+       "stops": [
+        "Most, Báňská",
+        "Most, Halasova",
+        "Most, 1. náměstí",
+        "Most, Aquadrom",
+        "Most, Kahan",
+        "Most, Velebudická",
+        "Most, Velebudice, škola",
+        "Most, Ovocné sady",
+        "Most, Benedikt",
+        "Most, Vtelno",
+        "Most, Vtelno, U Mariany",
+        "Most, Vtelno, Na Gruntě"
+       ],
+       "rt": 20,
+       "at": [
+        "15:28"
+       ]
+      },
+      {
+       "fr": "Most, Vtelno, Na Gruntě",
+       "to": "Most, Báňská",
+       "lines": [
+        "025"
+       ],
+       "stops": [
+        "Most, Vtelno, Na Gruntě",
+        "Most, Vtelno, U Mariany",
+        "Most, Vtelno",
+        "Most, Benedikt",
+        "Most, Ovocné sady",
+        "Most, Velebudice, škola",
+        "Most, Velebudická",
+        "Most, Kahan",
+        "Most, Aquadrom",
+        "Most, Dům peněžnictví",
+        "Most, 1. náměstí",
+        "Most, Halasova",
+        "Most, Báňská"
+       ],
+       "rt": 20,
+       "at": [
+        "15:25"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "030": {
+   "core": [
+    "Most, nádraží",
+    "Most, Krym",
+    "Most, 1. náměstí",
+    "Most, Obchodní dům PRIOR",
+    "Most, Nemocnice"
+   ],
+   "note": "Bus 30, the busiest one: a round from nádraží by Krym, Kahan and the centre to Nemocnice and back, every 7 or 8 minutes from 5:51 to 18:06, then every 15. It does not go to Jezero Most in winter; 16 does.",
+   "sim": [
+    {
+     "name": "MHD Most 30",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Most, nádraží",
+       "lines": [
+        "030"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, Rudolická MUS a.s.",
+        "Most, Pod Lajsníkem",
+        "Most, Krym",
+        "Most, Sukova blok 558",
+        "Most, 14. základní škola",
+        "Most, Kahan",
+        "Most, Aquadrom",
+        "Most, Dům peněžnictví",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Josefa Skupy",
+        "Most, Luna",
+        "Most, 1. základní škola",
+        "Most, Nemocnice",
+        "Most, Josefa Skupy",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Aquadrom",
+        "Most, Kahan",
+        "Most, 14. základní škola",
+        "Most, Sukova blok 558",
+        "Most, Krym",
+        "Most, Pod Lajsníkem",
+        "Most, Rudolická MUS a.s.",
+        "Most, nádraží"
+       ],
+       "rt": 50,
+       "at": [
+        "15:06",
+        "15:13"
+       ],
+       "core_to": "Most, Nemocnice"
+      }
+     ],
+     "why": "One round, 50 minutes. Two departures in 15 minutes, 7 and 8 apart.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "031": {
+   "core": [
+    "Most, nádraží",
+    "Most, Obchodní dům PRIOR",
+    "Most, Dopravní podnik",
+    "Most, Čepihory, areál ALTAMEX",
+    "Havraň",
+    "Havraň, JOSEPH II"
+   ],
+   "note": "Bus 31 to the industrial zone JOSEPH near Havraň, four trips each way between 12:00 and 20:00 for the shifts: from Most 13:05, 14:05, 16:05 and 17:05, back 14:13, 14:37, 16:39 and 18:18. Here every 2 hours. Single real buses also call at Saběnice (14:05 and 16:05, only on the way out), ALTAMEX (17:05) and Bylany, DOMES (14:37 and 18:18, only on the way back). Here every bus calls at ALTAMEX and Saběnice on the way out and at DOMES and ALTAMEX on the way back, so it takes 8 minutes longer to JOSEPH and 6 back. Two short trips from ALTAMEX, 14:18 and 18:18, are not modelled.",
+   "sim": [
+    {
+     "name": "MHD Most 31",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Havraň, JOSEPH II",
+       "lines": [
+        "031"
+       ],
+       "stops": [
+        "Most, nádraží",
+        "Most, Sever",
+        "Most, Okresní soud",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Československé mládeže",
+        "Most, Dopravní podnik",
+        "Most, Velebudice, rozcestí 0.5",
+        "Most, Čepihory, ZK",
+        "Most, Čepihory, Hrabák",
+        "Most, Čepihory, areál ALTAMEX",
+        "Malé Březno [MO], Nemilkov, rozcestí 1.0",
+        "Havraň",
+        "Havraň, škola",
+        "Havraň, Saběnice",
+        "Havraň, NEMAK",
+        "Havraň, JOSEPH vodojem",
+        "Havraň, JOSEPH I",
+        "Havraň, JOSEPH II"
+       ],
+       "rt": 36,
+       "at": [
+        "17:05"
+       ]
+      },
+      {
+       "fr": "Havraň, JOSEPH II",
+       "to": "Most, nádraží",
+       "lines": [
+        "031"
+       ],
+       "stops": [
+        "Havraň, JOSEPH II",
+        "Havraň, JOSEPH I",
+        "Havraň, JOSEPH vodojem",
+        "Havraň, NEMAK",
+        "Havraň, škola",
+        "Havraň",
+        "Malé Březno [MO], Nemilkov, rozcestí 1.0",
+        "Bylany, DOMES",
+        "Most, Čepihory, areál ALTAMEX",
+        "Most, Čepihory, Hrabák",
+        "Most, Čepihory, ZK",
+        "Most, Velebudice, rozcestí 0.5",
+        "Most, Dopravní podnik",
+        "Most, Československé mládeže",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Okresní soud",
+        "Most, Sever",
+        "Most, nádraží"
+       ],
+       "rt": 34,
+       "at": [
+        "18:18"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  },
+  "013": {
+   "core": [
+    "Litvínov, Janov, otočka",
+    "Litvínov, nádraží",
+    "Litvínov, Citadela",
+    "Lom, Loučná, Libkovická",
+    "Osek, Kolonie",
+    "Lom, Československé armády",
+    "Litvínov, Křížatky"
+   ],
+   "note": "Bus 13 across Litvínov: Janov – Hamr – nádraží – Citadela – Loučná, every 15 minutes both ways. Beyond Loučná the buses go in turn to Osek, to Lom, Československé armády, or no further. So there are three Simutrans lines; together they leave Janov, otočka every 15 minutes. The real ones go to Osek every 30 minutes from 13:13 to 14:43 and once more at 15:43 and 17:13, to Lom, Československé armády once an hour, and from Janov on to Křížatky four times (12:28, 14:28, 15:58, 17:28 from otočka). Before 13:00 every second bus turned at Koldům.",
+   "sim": [
+    {
+     "name": "MHD Litvínov 13 Osek",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Litvínov, Janov, otočka",
+       "to": "Osek, Kolonie",
+       "lines": [
+        "013"
+       ],
+       "stops": [
+        "Litvínov, Janov, otočka",
+        "Litvínov, Janov, sportovní hala",
+        "Litvínov, Janov, Gluckova",
+        "Litvínov, Janov, škola",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Chudeřín, Bílý sloup",
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, Máj",
+        "Litvínov, Ke Střelnici",
+        "Litvínov, sportovní škola",
+        "Litvínov, Citadela",
+        "Litvínov, Koldům",
+        "Lom, Horní Lom",
+        "Lom, Loučná, Karla Hynka Máchy",
+        "Lom, Loučná, Libkovická",
+        "Osek, autokempink",
+        "Osek, Hrdlovská",
+        "Osek, Národní dům",
+        "Osek, náměstí",
+        "Osek, Zbrojnice",
+        "Osek, Kolonie"
+       ],
+       "rt": 45,
+       "at": [
+        "14:43"
+       ]
+      },
+      {
+       "fr": "Osek, Kolonie",
+       "to": "Litvínov, Janov, otočka",
+       "lines": [
+        "013"
+       ],
+       "stops": [
+        "Osek, Kolonie",
+        "Osek, Zbrojnice",
+        "Osek, náměstí",
+        "Osek, autokempink",
+        "Lom, Loučná, Libkovická",
+        "Lom, Loučná, Karla Hynka Máchy",
+        "Lom, Horní Lom",
+        "Litvínov, Koldům",
+        "Litvínov, Citadela",
+        "Litvínov, sportovní škola",
+        "Litvínov, Ke Střelnici",
+        "Litvínov, Máj",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží",
+        "Litvínov, Chudeřín, Bílý sloup",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Janov, škola",
+        "Litvínov, Janov, Gluckova",
+        "Litvínov, Janov, sportovní hala",
+        "Litvínov, Janov, otočka"
+       ],
+       "rt": 42,
+       "at": [
+        "15:00"
+       ],
+       "window": [
+        "13:45",
+        "15:45"
+       ]
+      }
+     ],
+     "why": "The real buses stand 3 minutes at Litvínov, nádraží. In the game they don't, so there is more time at the ends than the 1 minute shown. From Osek it leaves a minute before the real bus (:01, :31).",
+     "window": [
+      "13:00",
+      "15:00"
+     ]
+    },
+    {
+     "name": "MHD Litvínov 13 Lom",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Litvínov, Janov, otočka",
+       "to": "Lom, Československé armády",
+       "lines": [
+        "013"
+       ],
+       "stops": [
+        "Litvínov, Janov, otočka",
+        "Litvínov, Janov, sportovní hala",
+        "Litvínov, Janov, Gluckova",
+        "Litvínov, Janov, škola",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Chudeřín, Bílý sloup",
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, Máj",
+        "Litvínov, Ke Střelnici",
+        "Litvínov, sportovní škola",
+        "Litvínov, Citadela",
+        "Litvínov, Koldům",
+        "Lom, Horní Lom",
+        "Lom, Loučná, Karla Hynka Máchy",
+        "Lom, Loučná, Libkovická",
+        "Lom, Loučná, Karla Hynka Máchy",
+        "Lom, Horní Lom, rozcestí",
+        "Lom, Moritze Bauera",
+        "Lom, škola",
+        "Lom, Červený kříž",
+        "Lom, náměstí Republiky",
+        "Lom, Československé armády"
+       ],
+       "rt": 41,
+       "at": [
+        "14:28"
+       ]
+      },
+      {
+       "fr": "Lom, Československé armády",
+       "to": "Litvínov, Janov, otočka",
+       "lines": [
+        "013"
+       ],
+       "stops": [
+        "Lom, Československé armády",
+        "Lom, městský hřbitov",
+        "Lom, náměstí Republiky",
+        "Lom, Červený kříž",
+        "Lom, škola",
+        "Lom, Moritze Bauera",
+        "Lom, Horní Lom, rozcestí",
+        "Lom, Loučná, Karla Hynka Máchy",
+        "Lom, Loučná, Libkovická",
+        "Lom, Loučná, Karla Hynka Máchy",
+        "Lom, Horní Lom",
+        "Litvínov, Koldům",
+        "Litvínov, Citadela",
+        "Litvínov, sportovní škola",
+        "Litvínov, Ke Střelnici",
+        "Litvínov, Máj",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží",
+        "Litvínov, Chudeřín, Bílý sloup",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Janov, škola",
+        "Litvínov, Janov, Gluckova",
+        "Litvínov, Janov, sportovní hala",
+        "Litvínov, Janov, otočka"
+       ],
+       "rt": 44,
+       "at": [
+        "14:14"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    },
+    {
+     "name": "MHD Litvínov 13 Křížatky",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Lom, Loučná, Libkovická",
+       "to": "Litvínov, Křížatky",
+       "lines": [
+        "013"
+       ],
+       "stops": [
+        "Lom, Loučná, Libkovická",
+        "Lom, Loučná, Karla Hynka Máchy",
+        "Lom, Horní Lom",
+        "Litvínov, Koldům",
+        "Litvínov, Citadela",
+        "Litvínov, sportovní škola",
+        "Litvínov, Ke Střelnici",
+        "Litvínov, Máj",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží",
+        "Litvínov, Chudeřín, Bílý sloup",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Janov, škola",
+        "Litvínov, Janov, Gluckova",
+        "Litvínov, Janov, sportovní hala",
+        "Litvínov, Janov, otočka",
+        "Litvínov, Janov, sportovní hala",
+        "Litvínov, Janov, Gluckova",
+        "Litvínov, Janov, Větrná",
+        "Litvínov, Janov, Osada Poslušnost",
+        "Litvínov, Křížatky"
+       ],
+       "rt": 42,
+       "at": [
+        "13:57"
+       ],
+       "core_to": "Litvínov, Janov, otočka",
+       "notvia": [
+        "Osek, Kolonie",
+        "Lom, Československé armády"
+       ]
+      },
+      {
+       "fr": "Litvínov, Křížatky",
+       "to": "Lom, Loučná, Libkovická",
+       "lines": [
+        "013"
+       ],
+       "stops": [
+        "Litvínov, Křížatky",
+        "Litvínov, Janov, Osada Poslušnost",
+        "Litvínov, Janov, Větrná",
+        "Litvínov, Janov, Gluckova",
+        "Litvínov, Janov, sportovní hala",
+        "Litvínov, Janov, otočka",
+        "Litvínov, Janov, sportovní hala",
+        "Litvínov, Janov, Gluckova",
+        "Litvínov, Janov, škola",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Chudeřín, Bílý sloup",
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, Máj",
+        "Litvínov, Ke Střelnici",
+        "Litvínov, sportovní škola",
+        "Litvínov, Citadela",
+        "Litvínov, Koldům",
+        "Lom, Horní Lom",
+        "Lom, Loučná, Karla Hynka Máchy",
+        "Lom, Loučná, Libkovická"
+       ],
+       "rt": 44,
+       "knot": "Litvínov, Janov, otočka",
+       "knot_at": [
+        "14:58"
+       ],
+       "knot_rt": 11,
+       "notvia": [
+        "Osek, Kolonie",
+        "Lom, Československé armády"
+       ]
+      }
+     ],
+     "why": "Loučná – Janov – Křížatky and back.",
+     "window": [
+      "13:00",
+      "19:00"
+     ]
+    }
+   ],
+   "anchor": "13:30"
+  },
+  "014": {
+   "core": [
+    "Litvínov, nádraží",
+    "Litvínov, Hamr, škola",
+    "Litvínov, Janov, Janovská",
+    "Horní Jiřetín, Černice, otočka",
+    "Horní Jiřetín, Mostecká"
+   ],
+   "note": "Bus 14 Litvínov – Hamr – Horní Jiřetín, every 30 minutes from 13:01 to 17:01, every hour around midday and in the evening. Černice has a bus once an hour each way: one bus goes there on the way back, the other on the way out, so there are two Simutrans lines. At Mostecká the bus leaves a minute after it comes, as in the timetable.",
+   "sim": [
+    {
+     "name": "MHD Litvínov 14",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Horní Jiřetín, Mostecká",
+       "lines": [
+        "014"
+       ],
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Janov, Mlýnská",
+        "Litvínov, Janov, Janovská",
+        "Horní Jiřetín, rozcestí",
+        "Horní Jiřetín, požární zbrojnice",
+        "Horní Jiřetín, Prokopa Holého",
+        "Horní Jiřetín, Černická",
+        "Horní Jiřetín, náměstí 1. máje",
+        "Horní Jiřetín, Mostecká"
+       ],
+       "rt": 24,
+       "at": [
+        "15:01"
+       ]
+      },
+      {
+       "fr": "Horní Jiřetín, Mostecká",
+       "to": "Litvínov, nádraží",
+       "lines": [
+        "014"
+       ],
+       "stops": [
+        "Horní Jiřetín, Mostecká",
+        "Horní Jiřetín, náměstí 1. máje",
+        "Horní Jiřetín, Černická",
+        "Horní Jiřetín, Černice, pomník",
+        "Horní Jiřetín, Černice, otočka",
+        "Horní Jiřetín, Černice, pomník",
+        "Horní Jiřetín, Prokopa Holého",
+        "Horní Jiřetín, požární zbrojnice",
+        "Horní Jiřetín, rozcestí",
+        "Litvínov, Janov, Janovská",
+        "Litvínov, Janov, Mlýnská",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží"
+       ],
+       "rt": 31,
+       "at": [
+        "15:26"
+       ]
+      }
+     ],
+     "why": "Straight to Mostecká, back by Černice.",
+     "window": [
+      "14:30",
+      "16:30"
+     ]
+    },
+    {
+     "name": "MHD Litvínov 14 Černice",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Horní Jiřetín, Mostecká",
+       "lines": [
+        "014"
+       ],
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Janov, Mlýnská",
+        "Litvínov, Janov, Janovská",
+        "Horní Jiřetín, rozcestí",
+        "Horní Jiřetín, požární zbrojnice",
+        "Horní Jiřetín, Prokopa Holého",
+        "Horní Jiřetín, Černice, pomník",
+        "Horní Jiřetín, Černice, otočka",
+        "Horní Jiřetín, Černice, pomník",
+        "Horní Jiřetín, Černická",
+        "Horní Jiřetín, náměstí 1. máje",
+        "Horní Jiřetín, Mostecká"
+       ],
+       "rt": 31,
+       "at": [
+        "15:31"
+       ]
+      },
+      {
+       "fr": "Horní Jiřetín, Mostecká",
+       "to": "Litvínov, nádraží",
+       "lines": [
+        "014"
+       ],
+       "stops": [
+        "Horní Jiřetín, Mostecká",
+        "Horní Jiřetín, náměstí 1. máje",
+        "Horní Jiřetín, Černická",
+        "Horní Jiřetín, Prokopa Holého",
+        "Horní Jiřetín, požární zbrojnice",
+        "Horní Jiřetín, rozcestí",
+        "Litvínov, Janov, Janovská",
+        "Litvínov, Janov, Mlýnská",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží"
+       ],
+       "rt": 24,
+       "at": [
+        "15:03"
+       ]
+      }
+     ],
+     "why": "By Černice to Mostecká, straight back.",
+     "window": [
+      "14:30",
+      "16:30"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "015": {
+   "core": [
+    "Litvínov, nádraží",
+    "Litvínov, Hamr, škola",
+    "Litvínov, Janov, nákupní centrum"
+   ],
+   "note": "Bus 15, a round Litvínov, nádraží – Hamr – Janov, nákupní centrum and back, every 15 minutes, but only from 13:35 to 16:05 and in the morning.",
+   "sim": [
+    {
+     "name": "MHD Litvínov 15",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Litvínov, nádraží",
+       "lines": [
+        "015"
+       ],
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Janov, nákupní centrum",
+        "Litvínov, Janov, sportovní hala",
+        "Litvínov, Janov, Gluckova",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Hamr, Lounická",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Chudeřín, Janáčkova",
+        "Litvínov, Chudeřín, Svatopluka Čecha",
+        "Litvínov, Chudeřín, požární stanice",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží"
+       ],
+       "rt": 28,
+       "at": [
+        "14:35"
+       ],
+       "core_to": "Litvínov, Janov, nákupní centrum"
+      }
+     ],
+     "why": "One round, 28 minutes.",
+     "window": [
+      "13:30",
+      "15:30"
+     ]
+    }
+   ],
+   "anchor": "14:00"
+  },
+  "023": {
+   "core": [
+    "Litvínov, nádraží",
+    "Litvínov, poliklinika",
+    "Meziboří, náměstí 8. května",
+    "Meziboří, městský úřad"
+   ],
+   "note": "Bus 23 to Meziboří and back, every 15 minutes until 19:00. From 4 January to 26 September 2027 it starts and ends at Litvínov, nádraží instead of poliklinika and goes by 9. května; it is typed so. When that ends, cut the line back to poliklinika; then one round takes 18 minutes.",
+   "sim": [
+    {
+     "name": "MHD Litvínov 23",
+     "every": 15,
+     "legs": [
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Litvínov, nádraží",
+       "lines": [
+        "023"
+       ],
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, 9. května",
+        "Litvínov, poliklinika",
+        "Litvínov, Mezibořská",
+        "Meziboří, náměstí 8. května",
+        "Meziboří, lázně",
+        "Meziboří, stadion",
+        "Meziboří, střední škola",
+        "Meziboří, penziony",
+        "Meziboří, městský úřad",
+        "Litvínov, Mezibořská",
+        "Litvínov, poliklinika",
+        "Litvínov, 9. května",
+        "Litvínov, nádraží"
+       ],
+       "rt": 25,
+       "at": [
+        "15:00"
+       ],
+       "core_to": "Meziboří, městský úřad"
+      }
+     ],
+     "why": "One round: nádraží – poliklinika – Meziboří – poliklinika – nádraží, 25 minutes.",
+     "window": [
+      "15:00",
+      "17:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "027": {
+   "core": [
+    "Litvínov, nádraží",
+    "Litvínov, Šumná, konečná"
+   ],
+   "note": "Bus 27 to Šumná, four trips each way between 12:00 and 20:00: 13:35, 14:52, 15:52 and 17:52, back 13:45, 15:02, 16:02 and 18:15. Here every hour with the same one bus.",
+   "sim": [
+    {
+     "name": "MHD Litvínov 27",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Litvínov, Šumná, konečná",
+       "lines": [
+        "027"
+       ],
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Šumná, Stavařov",
+        "Litvínov, Šumná, průmyslový areál",
+        "Litvínov, Šumná, konečná"
+       ],
+       "rt": 9,
+       "at": [
+        "14:52"
+       ]
+      },
+      {
+       "fr": "Litvínov, Šumná, konečná",
+       "to": "Litvínov, nádraží",
+       "lines": [
+        "027"
+       ],
+       "stops": [
+        "Litvínov, Šumná, konečná",
+        "Litvínov, Šumná, průmyslový areál",
+        "Litvínov, Šumná, Stavařov",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží"
+       ],
+       "rt": 9,
+       "at": [
+        "15:02"
+       ]
+      }
+     ],
+     "why": "",
+     "window": [
+      "14:30",
+      "16:30"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "028": {
+   "core": [
+    "Litvínov, Záluží, CHEMOPETROL",
+    "Horní Jiřetín, Mostecká",
+    "Horní Jiřetín, Triola",
+    "Horní Jiřetín, Černice, otočka"
+   ],
+   "note": "Bus 28, the shift bus Chempark – Horní Jiřetín. The afternoon has three trips with one bus, all typed: 14:25 to Triola, 14:43 back at once, and 15:25 by Černice to rozcestí. The other five run between 4:55 and 7:08.",
+   "sim": [
+    {
+     "name": "MHD Litvínov 28",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Litvínov, Záluží, CHEMOPETROL",
+       "to": "Horní Jiřetín, Triola",
+       "lines": [
+        "028"
+       ],
+       "stops": [
+        "Litvínov, Záluží, CHEMOPETROL",
+        "Horní Jiřetín, Dolní Jiřetín, odbočka Centrum",
+        "Horní Jiřetín, Dolní Jiřetín, rozcestí",
+        "Horní Jiřetín, Mostecká",
+        "Horní Jiřetín, náměstí 1. máje",
+        "Horní Jiřetín, Černická",
+        "Horní Jiřetín, Prokopa Holého",
+        "Horní Jiřetín, požární zbrojnice",
+        "Horní Jiřetín, rozcestí 0.2",
+        "Horní Jiřetín, Triola"
+       ],
+       "rt": 18,
+       "at": [
+        "14:25"
+       ],
+       "only": [
+        "14:25"
+       ]
+      },
+      {
+       "fr": "Horní Jiřetín, Triola",
+       "to": "Litvínov, Záluží, CHEMOPETROL",
+       "lines": [
+        "028"
+       ],
+       "stops": [
+        "Horní Jiřetín, Triola",
+        "Horní Jiřetín, rozcestí 0.2",
+        "Horní Jiřetín, požární zbrojnice",
+        "Horní Jiřetín, Prokopa Holého",
+        "Horní Jiřetín, Černická",
+        "Horní Jiřetín, náměstí 1. máje",
+        "Horní Jiřetín, Mostecká",
+        "Horní Jiřetín, Dolní Jiřetín, rozcestí",
+        "Horní Jiřetín, Dolní Jiřetín, odbočka Centrum",
+        "Litvínov, Záluží, CHEMOPETROL"
+       ],
+       "rt": 16,
+       "at": [
+        "14:43"
+       ],
+       "lay": 0
+      },
+      {
+       "fr": "Litvínov, Záluží, CHEMOPETROL",
+       "to": "Horní Jiřetín, rozcestí",
+       "lines": [
+        "028"
+       ],
+       "stops": [
+        "Litvínov, Záluží, CHEMOPETROL",
+        "Horní Jiřetín, Dolní Jiřetín, odbočka Centrum",
+        "Horní Jiřetín, Dolní Jiřetín, rozcestí",
+        "Horní Jiřetín, Mostecká",
+        "Horní Jiřetín, náměstí 1. máje",
+        "Horní Jiřetín, Černická",
+        "Horní Jiřetín, Černice, pomník",
+        "Horní Jiřetín, Černice, otočka",
+        "Horní Jiřetín, Černice, pomník",
+        "Horní Jiřetín, Prokopa Holého",
+        "Horní Jiřetín, požární zbrojnice",
+        "Horní Jiřetín, rozcestí"
+       ],
+       "rt": 23,
+       "at": [
+        "15:25"
+       ],
+       "only": [
+        "15:25"
+       ]
+      },
+      {
+       "fr": "Horní Jiřetín, rozcestí",
+       "to": "Litvínov, Záluží, CHEMOPETROL",
+       "lines": [
+        "028"
+       ],
+       "untimed": true,
+       "rt": 20,
+       "stops": [
+        "Horní Jiřetín, rozcestí",
+        "Litvínov, Záluží, CHEMOPETROL"
+       ],
+       "note": "empty"
+      }
+     ],
+     "why": "At rozcestí everyone gets off and the bus goes back empty.",
+     "window": [
+      "14:00",
+      "16:00"
+     ]
+    }
+   ],
+   "anchor": "14:30"
+  }
+ },
+ "unmodelled": {
+  "840": "The night tram, four trips between 23:18 and 3:51. Every stop is on 2, 3 or 4 and the tram bus.",
+  "008": "Single trips for the industrial zone, 3 minutes long: 14:40, 17:30 and 18:10 in the afternoon. The regional buses 501 and 524 stop there every hour both ways.",
+  "018": "Extra buses after school beside 30, only on school days and only one way: Obchodní dům PRIOR 14:08 to 15:38, every 15 minutes. Every stop is on 30.",
+  "021": "Four works trips to the Chempark at 5:03 and 6:03 from Loučná and Janov.",
+  "050": "One school trip at 7:25.",
+  "051": "One school trip at 7:17.",
+  "053": "Two school trips at 7:15 and 7:24. The stop 10. základní škola has only 51 and 53, no bus in the afternoon.",
+  "060": "The school line of Litvínov: in the afternoon 13:15 and 14:00 from základní škola Podkrušnohorská to Janov, and 13:19 and 14:04 from Hamr, škola to nádraží. Základní škola Ruská has school buses in the morning only. Every other stop is on 13, 14 or 15."
+ },
+ "coverage_exceptions": {
+  "Litvínov, Jiráskova": "Bus 8 only, single trips. The regional buses 501 and 524 stop there every hour.",
+  "Litvínov, průmyslová zóna": "Bus 8 only, single trips. The regional buses 501 and 524 stop there every hour.",
+  "Litvínov, základní škola Podkrušnohorská": "School trips only, 13:15 and 14:00; Citadela is the next stop."
+ },
+ "owner_checks": [
+  [
+   "001",
+   "One coupled pair every hour. At the shift change the real line has four trams an hour, nine each way between 13:00 and 15:40.",
+   "Every 15 minutes with the same first minutes, 4 pairs; its tram bus every 15 minutes too, one bus more."
+  ],
+  [
+   "003",
+   "It runs all day in the game, really only from 5:00 to 6:30. Once an hour it runs together with tram 1 between Souš and Litvínov, and both stand at Litvínov, nádraží from :35 to :37, so two trams need room there.",
+   "Leave it out, 3 trams less; then no tram uses the road by Chomutovská."
+  ],
+  [
+   "004",
+   "From Litvínov, nádraží 2 minutes later than really, with 4 trams.",
+   "On the real minutes (:14, :29, :44, :59) with 5 trams, which then stand 15 minutes at nádraží."
+  ],
+  [
+   "NAD",
+   "Tram 1 has a bus of its own, which stands 42 minutes at Citadela.",
+   "Without it, one bus less; from tram 1 to the bus of tram 4 it is 11 minutes, the other way 8."
+  ],
+  [
+   "009",
+   "Every 45 minutes: four of the nine real trips are on the minute, the other five 15 minutes off.",
+   "Every 60 minutes at :01, also one bus, on the minute at 12:01, 13:01, 14:01, 17:01, 18:01 and 19:01, but one trip fewer than really between 12:00 and 20:00."
+  ],
+  [
+   "010",
+   "Three buses an hour, as at the busiest time; between 12:00 and 20:00 that is 24 trips each way for 16 real ones. Four real ones from Most (:56) are 15 minutes off, the other twelve are on the minute; from Obrnice the 13:19 is 15 minutes off, the others up to 13.",
+   "Both lines every hour, together every 30 minutes (Rudolice :56 from Most, :19 from Obrnice), one bus less; then four buses run for six between 13:15 and 15:15."
+  ],
+  [
+   "012",
+   "Every 30 minutes, as from 14:26 to 15:51 from the Chempark; between 12:00 and 20:00 that is 16 trips each way for seven real ones over the whole road. From the Chempark the real ones are up to 10 minutes off, from nádraží up to 11.",
+   "Every 60 minutes, nádraží :03 and Chempark :21, with 2 buses; then the 14:51 and the 15:51 are missing."
+  ],
+  [
+   "018",
+   "Left out: seven extra buses after school from Obchodní dům PRIOR to 14. základní škola, 14:08 to 15:38, on school days only.",
+   "A line every 15 minutes one way, back empty, 2 buses."
+  ],
+  [
+   "013",
+   "Osek has a bus every 30 minutes, as from 13:13 to 14:43; between 12:00 and 20:00 the real line has six there and seven back.",
+   "Osek every hour (:43) and a fourth line Janov – Loučná every hour (:13), one bus more."
+  ],
+  [
+   "013",
+   "Křížatky has a bus every hour; the real line has four each way between 12:00 and 20:00.",
+   "Two lines every 120 minutes, one to Křížatky and one only to Janov, one bus each."
+  ],
+  [
+   "027",
+   "Every hour, eight trips each way for four real ones, because the one bus has the time. The first pair (13:35, back 13:45) is 17 minutes off, the 18:15 back 13.",
+   "Every 120 minutes at 12:52, 14:52, 16:52 and 18:52, also one bus; then only the 14:52 is on the minute."
+  ],
+  [
+   "031",
+   "Every 2 hours. From Most the 13:05 and 17:05 are on the minute, the 14:05 and 16:05 an hour off; from JOSEPH the 14:13 and 18:18 are within 5 minutes, the 14:37 and 16:39 19 and 21 off.",
+   "Every hour with 2 buses, :05 from Most and :18 from JOSEPH: from Most all four are on the minute, from JOSEPH nothing changes; that is eight trips each way for four real ones. Or every 90 minutes with one bus, 13:05, 14:35, 16:05 and 17:35 from Most and 13:48, 15:18, 16:48 and 18:18 from JOSEPH: from Most the 13:05 and 16:05 are on the minute, the 14:05 and 17:05 30 minutes off; from JOSEPH the 18:18 is on the minute, the 14:13, 14:37 and 16:39 are 25, 41 and 9 minutes off; that is five trips from Most and six from JOSEPH."
+  ]
+ ],
+ "network_state": [
+  [
+   "in",
+   "Trams end at Litvínov, nádraží until summer 2027",
+   "The track to Citadela is being rebuilt. A bus without a number runs there (Tram bus Litvínov). When the trams go to Citadela again, 1, 3 and 4 run to Citadela and the two tram bus lines are deleted."
+  ],
+  [
+   "in",
+   "Bus 23 to Litvínov, nádraží from 4 January to 26 September 2027",
+   "The bus loop at poliklinika is closed."
+  ],
+  [
+   "in",
+   "Timetables valid from 13 December 2026, read on Tuesday 12 January 2027",
+   "Bus 23 has its own from 4 January."
+  ]
+ ]
+}

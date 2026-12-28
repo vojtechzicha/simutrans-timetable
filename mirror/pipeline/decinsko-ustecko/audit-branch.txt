@@ -1,0 +1,85 @@
+======== decinsko-ustecko 39 legs read at a midpoint
+[ok] MHD Děčín 201: Chrochvice -> Pod Nemocnicí (core_to Děčín, Nemocnice)
+      afternoon trips {'path': 22, 'term': 5}; window slots [('14:38', 'path', 'Děčín, Nemocnice'), ('14:48', 'path', 'Děčín, Nemocnice'), ('14:58', 'path', 'Děčín, Nemocnice'), ('15:08', 'path', 'Děčín, Nemocnice'), ('15:18', 'path', 'Děčín, Nemocnice'), ('15:28', 'path', 'Děčín, Nemocnice'), ('15:38', 'term', 'Děčín, Pod Nemocnicí'), ('15:48', 'path', 'Děčín, Nemocnice'), ('15:58', 'path', 'Děčín, Nemocnice'), ('16:08', 'path', 'Děčín, Nemocnice'), ('16:18', 'path', 'Děčín, Nemocnice'), ('16:28', 'path', 'Děčín, Nemocnice')]
+[ok] MHD Děčín 201: Pod Nemocnicí -> Chrochvice (knot Děčín, Nemocnice)
+      afternoon trips {'path': 23, 'term': 5}; window slots [('14:31', 'term', 'Děčín, Pod Nemocnicí'), ('14:41', 'term', 'Děčín, Pod Nemocnicí'), ('14:51', 'path', 'Děčín, Nemocnice'), ('15:01', 'term', 'Děčín, Pod Nemocnicí'), ('15:11', 'path', 'Děčín, Nemocnice'), ('15:21', 'path', 'Děčín, Nemocnice'), ('15:31', 'path', 'Děčín, Nemocnice'), ('15:41', 'path', 'Děčín, Nemocnice'), ('15:51', 'path', 'Děčín, Nemocnice'), ('16:01', 'path', 'Děčín, Nemocnice'), ('16:11', 'path', 'Děčín, Nemocnice'), ('16:21', 'term', 'Děčín, Pod Nemocnicí')]
+[ok] MHD Děčín 210 Jalůvčí: Krásný Studenec -> Jalůvčí (core_to Děčín, hlavní nádraží)
+      afternoon trips {'path': 4, 'term': 2}; window slots [('16:04', 'term', 'Děčín, Jalůvčí'), ('17:04', 'path', 'Děčín, hlavní nádraží')]
+[SLOT-BRANCH] MHD Děčín 212: Bělá -> Folknáře (core_to Děčín, hlavní nádraží)
+      afternoon trips {'term': 7, 'branch': 2, 'path': 1}; window slots [('14:35', 'empty', ''), ('15:05', 'branch', 'Děčín, autobusové nádraží'), ('15:35', 'path', 'Děčín, hlavní nádraží'), ('16:05', 'term', 'Děčín, Folknáře')]
+      ends off the path: {'branch: Děčín, autobusové nádraží': 2}
+[BRANCH] MHD Děčín 214: Škrabky -> Podskalí (core_to Děčín, hlavní nádraží)
+      afternoon trips {'term': 3, 'path': 2, 'branch': 2}; window slots [('14:40', 'path', 'Děčín, hlavní nádraží'), ('15:25', 'empty', ''), ('16:10', 'empty', '')]
+      ends off the path: {'branch: Děčín, autobusové nádraží': 2}
+[ok] MHD Děčín 214: Podskalí -> Škrabky (knot Děčín, Loubí, I)
+      afternoon trips {'path': 1, 'term': 2}; window slots [('14:52', 'empty', ''), ('15:37', 'term', 'Děčín, Podskalí'), ('16:22', 'empty', '')]
+[BRANCH] MHD Děčín 237: Chrochvice -> autobusové nádraží (core_to Děčín, hlavní nádraží)
+      afternoon trips {'term': 5, 'branch': 1, 'path': 1}; window slots [('14:35', 'empty', ''), ('15:35', 'empty', '')]
+      ends off the path: {'branch: Děčín, Nemocnice': 1}
+[ok] 404: Bytex 01 -> obecní úřad (core_to Staré Křečany, obecní úřad)
+      afternoon trips {'path': 2}; window slots [('15:31', 'empty', '')]
+[ok] 404: obecní úřad -> Bytex 01 (core_to Staré Křečany, obecní úřad)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('14:41', 'empty', '')]
+[ok] 407: Brtníky, Na růžku -> TOS (core_to Varnsdorf, autobusové nádraží)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('14:43', 'empty', ''), ('15:43', 'path', 'Varnsdorf, železniční stanice')]
+[ok] 407: TOS -> Brtníky, Na růžku (core_to Krásná Lípa, náměstí)
+      afternoon trips {'term': 5}; window slots [('15:28', 'term', 'Staré Křečany, Brtníky, Na růžku'), ('16:28', 'term', 'Staré Křečany, Brtníky, Na růžku')]
+[ok] 408: střední-škola -> Rožany, Bytex (core_to Velký Šenov, Janovka)
+      afternoon trips {'path': 4, 'term': 1}; window slots [('14:34', 'term', 'Šluknov, Rožany, Bytex'), ('15:34', 'path', 'Šluknov, zámek, terminál')]
+[ok] 408: Rožany, Bytex -> střední-škola (knot Velký Šenov, Janovka)
+      afternoon trips {'path': 3, 'term': 1}; window slots [('14:59', 'term', 'Šluknov, Rožany, Bytex'), ('15:59', 'path', 'Šluknov, zámek, terminál')]
+[ok] 409 Horní Podluží: Bytex 01 -> železniční zastávka (core_to Krásná Lípa, náměstí)
+      afternoon trips {'term': 1, 'path': 2}; window slots [('13:30', 'term', 'Horní Podluží, železniční zastávka'), ('14:35', 'path', 'Krásná Lípa, náměstí'), ('15:35', 'path', 'Krásná Lípa, náměstí')]
+[ok] 409 Horní Podluží: železniční zastávka -> Bytex 01 (knot Krásná Lípa, náměstí)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('14:04', 'term', 'Horní Podluží, železniční zastávka'), ('15:03', 'path', 'Krásná Lípa, náměstí'), ('16:03', 'empty', '')]
+[ok] 410: železniční stanice -> Severní (core_to Šluknov, zámek, terminál)
+      afternoon trips {'term': 2, 'path': 3}; window slots [('15:09', 'term', 'Lobendava, Severní'), ('16:09', 'path', 'Velký Šenov, náměstí')]
+[ok] 410: Severní -> železniční stanice (knot Velký Šenov, náměstí)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('14:30', 'term', 'Lobendava, Severní'), ('15:30', 'path', 'Lobendava')]
+[ok] 422: železniční stanice -> Studený (core_to Česká Kamenice, Pražská)
+      afternoon trips {'path': 3}; window slots [('14:10', 'path', 'Česká Kamenice, Pražská')]
+[ok] 422: Studený -> železniční stanice (core_to Česká Kamenice, Kerhartice)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('15:05', 'term', 'Benešov nad Ploučnicí, železniční stanice')]
+[ok] 431: autobusové nádraží -> Borek (core_to Malšovice, Javory)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('15:28', 'term', 'Malšovice, Borek'), ('16:28', 'path', 'Malšovice, Javory')]
+[ok] 436: autobusové nádraží -> Vysoká Lípa, restaurace (core_to Jetřichovice, hostinec)
+      afternoon trips {'term': 2, 'path': 2}; window slots [('15:10', 'empty', '')]
+[ok] 436: Vysoká Lípa, restaurace -> autobusové nádraží (core_to Děčín, hlavní nádraží)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('15:17', 'empty', '')]
+[ok] 437: hlavní nádraží -> Rychnov (core_to Benešov nad Ploučnicí, náměstí)
+      afternoon trips {'path': 5, 'term': 1}; window slots [('14:35', 'term', 'Verneřice, Rychnov'), ('15:35', 'path', 'Verneřice')]
+[ok] 437: Rychnov -> hlavní nádraží (core_to Benešov nad Ploučnicí, náměstí)
+      afternoon trips {'term': 4}; window slots [('15:22', 'empty', ''), ('16:22', 'term', 'Děčín, hlavní nádraží')]
+[BRANCH] 432: obecní úřad -> Labská Stráň (core_to Děčín, Tyršova)
+      afternoon trips {'term': 4, 'branch': 1}; window slots [('15:05', 'term', 'Labská Stráň'), ('16:05', 'term', 'Labská Stráň')]
+      ends off the path: {'branch: Janov': 1}
+[ok] 450: Chlumec -> autobusové nádraží (core_to Ústí nad Labem, Divadlo)
+      afternoon trips {'path': 3, 'term': 2}; window slots [('14:43', 'path', 'Děčín, hlavní nádraží'), ('15:43', 'path', 'Děčín, hlavní nádraží')]
+[ok] 450: autobusové nádraží -> Chlumec (knot Ústí nad Labem, Divadlo)
+      afternoon trips {'path': 4}; window slots [('14:59', 'path', 'Děčín, hlavní nádraží'), ('15:59', 'path', 'Děčín, hlavní nádraží')]
+[ok] 451: Zadní Telnice -> Suletice (core_to Ústí nad Labem, hlavní nádraží)
+      afternoon trips {'term': 2, 'path': 1}; window slots [('16:09', 'term', 'Homole u Panny, Suletice')]
+[BRANCH] 451: Suletice -> Krásný Les, konečná (core_to Telnice, rozcestí Krásný Les)
+      afternoon trips {'branch': 3, 'term': 1, 'path': 1}; window slots [('15:32', 'term', 'Petrovice, Krásný Les, konečná')]
+      ends off the path: {'branch: Telnice, Zadní Telnice': 3}
+[ok] 451: Krásný Les, konečná -> Suletice (core_to Ústí nad Labem, hlavní nádraží)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('15:02', 'empty', '')]
+[BRANCH] 451: Suletice -> Zadní Telnice (core_to Telnice, železniční stanice)
+      afternoon trips {'term': 3, 'branch': 1, 'path': 1}; window slots [('14:38', 'term', 'Telnice, Zadní Telnice')]
+      ends off the path: {'branch: Petrovice, Krásný Les, konečná': 1}
+[ok] 452: konečná -> Verneřice (core_to Ústí nad Labem, hlavní nádraží)
+      afternoon trips {'term': 5}; window slots [('14:35', 'term', 'Verneřice'), ('15:35', 'term', 'Verneřice')]
+[ok] 453: obecní úřad -> Rýdeč (knot Ústí nad Labem, Divadlo)
+      afternoon trips {'term': 5}; window slots [('15:06', 'term', 'Libouchec, obecní úřad'), ('16:06', 'term', 'Libouchec, obecní úřad')]
+[ok] 453: Rýdeč -> obecní úřad (core_to Ústí nad Labem, Divadlo)
+      afternoon trips {'term': 3, 'path': 2}; window slots [('14:30', 'empty', ''), ('15:30', 'term', 'Libouchec, obecní úřad')]
+[ok] 454: Žežice -> Olympia (core_to Chuderov)
+      afternoon trips {'term': 4}; window slots [('15:08', 'term', 'Teplice, Olympia'), ('16:08', 'term', 'Teplice, Olympia')]
+[ok] 454: Olympia -> Žežice (core_to Ústí nad Labem, Divadlo)
+      afternoon trips {'term': 4, 'path': 1}; window slots [('15:03', 'term', 'Chuderov, Žežice'), ('16:03', 'term', 'Chuderov, Žežice')]
+[ok] 455: Divadlo -> Český Bukov (core_to Povrly, koupaliště)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:15', 'path', 'Povrly, koupaliště'), ('14:05', 'term', 'Povrly, Český Bukov'), ('17:10', 'path', 'Povrly, Slavošov')]
+[ok] 455: Český Bukov -> Divadlo (core_to Ústí nad Labem, Mírové náměstí)
+      afternoon trips {'path': 1, 'term': 1}; window slots [('13:03', 'empty', ''), ('14:54', 'path', 'Ústí nad Labem, Mírové náměstí'), ('17:58', 'empty', '')]
+[ok] 456: Chvalov -> hlavní nádraží (core_to Ústí nad Labem, Divadlo)
+      afternoon trips {'path': 2, 'term': 2}; window slots [('16:26', 'empty', ''), ('17:26', 'empty', '')]

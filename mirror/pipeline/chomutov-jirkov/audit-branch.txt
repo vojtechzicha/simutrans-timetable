@@ -1,0 +1,21 @@
+======== chomutov-jirkov 10 legs read at a midpoint
+[ok] 301: Globus -> autobusové nádraží (knot Chomutov, Kadaňská kaplička)
+      afternoon trips {'term': 9, 'path': 2}; window slots [('12:25', 'empty', ''), ('12:55', 'empty', ''), ('13:25', 'empty', ''), ('13:55', 'empty', ''), ('14:25', 'empty', ''), ('14:55', 'term', 'Chomutov, Globus'), ('15:25', 'term', 'Chomutov, Globus'), ('15:55', 'empty', ''), ('16:25', 'term', 'Chomutov, Globus'), ('16:55', 'empty', ''), ('17:25', 'term', 'Chomutov, Globus'), ('17:55', 'empty', ''), ('18:25', 'term', 'Chomutov, Globus'), ('18:55', 'empty', ''), ('19:25', 'term', 'Chomutov, Globus'), ('19:55', 'empty', '')]
+[ok] 303: Povodí Ohře -> Jezero (core_to Chomutov, Zadní Vinohrady)
+      afternoon trips {'path': 6, 'term': 3}; window slots [('12:20', 'empty', ''), ('12:50', 'empty', ''), ('13:20', 'path', 'Chomutov, Aquasvět'), ('13:50', 'path', 'Chomutov, Aquasvět'), ('14:20', 'empty', ''), ('14:50', 'empty', ''), ('15:20', 'empty', ''), ('15:50', 'empty', ''), ('16:20', 'path', 'Chomutov, Aquasvět'), ('16:50', 'term', 'Chomutov, Jezero'), ('17:20', 'path', 'Chomutov, Aquasvět'), ('17:50', 'empty', ''), ('18:20', 'term', 'Chomutov, Jezero'), ('18:50', 'empty', ''), ('19:20', 'path', 'Chomutov, Aquasvět'), ('19:50', 'empty', '')]
+[ok] 303: Jezero -> Povodí Ohře (knot Chomutov, Zadní Vinohrady)
+      afternoon trips {'path': 5, 'term': 3}; window slots [('12:22', 'empty', ''), ('12:52', 'path', 'Chomutov, SD aréna'), ('13:22', 'empty', ''), ('13:52', 'empty', ''), ('14:22', 'path', 'Chomutov, SD aréna'), ('14:52', 'term', 'Chomutov, Jezero'), ('15:22', 'empty', ''), ('15:52', 'empty', ''), ('16:22', 'empty', ''), ('16:52', 'empty', ''), ('17:22', 'term', 'Chomutov, Jezero'), ('17:52', 'empty', ''), ('18:22', 'empty', ''), ('18:52', 'empty', ''), ('19:22', 'empty', ''), ('19:52', 'path', 'Chomutov, SD aréna')]
+[ok] 306: poliklinika -> Globus (core_to Chomutov, Lipská II)
+      afternoon trips {'term': 1, 'path': 1}; window slots [('12:40', 'empty', ''), ('14:40', 'term', 'Chomutov, Globus'), ('16:40', 'path', 'Chomutov, Lipská II'), ('18:40', 'empty', '')]
+[ok] 306: Globus -> poliklinika (knot Chomutov, Autoškola)
+      afternoon trips {'path': 2, 'term': 1}; window slots [('12:00', 'empty', ''), ('14:00', 'empty', ''), ('16:00', 'term', 'Chomutov, Globus'), ('18:00', 'empty', '')]
+[ok] 308: Okály -> Droužkovice (core_to Chomutov, u pekárny)
+      afternoon trips {'term': 7, 'path': 1}; window slots [('12:25', 'term', 'Droužkovice'), ('13:05', 'term', 'Droužkovice'), ('13:45', 'empty', ''), ('14:25', 'empty', ''), ('15:05', 'path', 'Chomutov, u pekárny'), ('15:45', 'empty', ''), ('16:25', 'empty', ''), ('17:05', 'term', 'Droužkovice'), ('17:45', 'empty', ''), ('18:25', 'empty', ''), ('19:05', 'empty', ''), ('19:45', 'empty', '')]
+[ok] 309 Černovice: Masokombinát -> Černovice (knot Chomutov, u pekárny)
+      afternoon trips {'term': 4}; window slots [('12:44', 'empty', ''), ('13:44', 'term', 'Chomutov, Masokombinát'), ('14:44', 'empty', ''), ('15:44', 'empty', ''), ('16:44', 'empty', ''), ('17:44', 'empty', ''), ('18:44', 'empty', ''), ('19:44', 'empty', '')]
+[SLOT-BRANCH] 309 Černovice: Černovice -> Masokombinát (core_to Chomutov, u pekárny)
+      afternoon trips {'term': 5}; window slots [('12:11', 'empty', ''), ('13:11', 'term', 'Chomutov, Masokombinát'), ('14:11', 'term', 'Chomutov, Masokombinát'), ('15:11', 'term', 'Chomutov, Masokombinát'), ('16:11', 'term', 'Chomutov, Masokombinát'), ('17:11', 'term', 'Chomutov, Masokombinát'), ('18:11', 'empty', ''), ('19:11', 'branch', 'Chomutov, Vodní')]
+[ok] 317: autobusové nádraží -> Přečaply (core_to Chomutov, Dukelská II)
+      afternoon trips {'term': 1, 'path': 3}; window slots [('13:00', 'empty', ''), ('14:30', 'empty', ''), ('16:00', 'path', 'Údlice, náměstí'), ('17:30', 'path', 'Údlice, náměstí'), ('19:00', 'empty', '')]
+[ok] 317: Přečaply -> autobusové nádraží (knot Údlice, náměstí)
+      afternoon trips {'term': 1, 'path': 3}; window slots [('13:26', 'empty', ''), ('14:56', 'path', 'Údlice, náměstí'), ('16:26', 'empty', ''), ('17:56', 'path', 'Údlice, náměstí'), ('19:26', 'empty', '')]

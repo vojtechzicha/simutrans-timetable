@@ -1,0 +1,21 @@
+# Simplify check, teplicko-mostecko
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 6 Simutrans lines change number; each must be a through join
+   485 485 + 486: 485 / 486
+   490 490 + 483: 483 / 490
+   491 491 + 492: 491 / 492
+   105 MHD Teplice 105 + 107: 105 / 107
+   524 524 + 501: 501 / 524
+   543 543: 529 / 543
+
+3-4. TRIPS and RATE of the public lines that changed (0): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+
+LOST trips (had a slot, now none within 10 min or cut short): 0
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 0 → 103; Simutrans lines 0 → 47, unchanged 0
+   gone: 
+   new: 480 (2), 481 Bořislav (1), 481 Žim (1), 482 (2), 484 (3), 484 Osek (1), 485 + 486 (9), 488 (3), 490 + 483 (3), 491 + 492 (7), 493 (1), 494 (1), MHD Teplice 101 (3), MHD Teplice 102 (4), MHD Teplice 103 (3), MHD Teplice 104 (3), MHD Teplice 105 + 107 (5), MHD Teplice 106 (4), MHD Teplice 106 Proboštov (1), MHD Teplice 108 (3), MHD Teplice 109 (1), MHD Teplice 110 (2), 503 (2), 503 Velvěty (1), 504 (3), 506 (1), 506 Žichov (1), 508 (1), 502 (1), MHD Duchcov (1), MHD Bílina 281 (1), MHD Bílina 283 (2), 521 (2), 523 (1), 524 + 501 (4), 525 (1), 529 (1), 543 (1), 544 (2), 545 (1), 545 Odolice (1), 157710 (4), 570930 (1), 570923 (1), 570923 Most (1), 580916 (3), 000481 (2)
+   changed: 

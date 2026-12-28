@@ -1,0 +1,343 @@
+{
+ "slug": "litomericko",
+ "page_title": "Litoměřicko",
+ "output": "Litoměřicko.html",
+ "title": "Litoměřicko",
+ "eyebrow": "Ústecký kraj · buses: timetable of Tuesday 12 Jan 2027, vehicles recorded on 22 and 23 December 2026 · trains: 11–15 Jan 2027",
+ "lede": "The town buses, regional buses, coaches and trains of Litoměřicko.",
+ "stats": [],
+ "how": [
+  "<b>Typing the buses.</b> Scheduling tab of the terminal entry, calendar on: Departure every, Offset, Also at (at most 7); Leave up to stays automatic. Offsets count from 01:00 and every terminal is a loop, so each value is the real departure minus 61 (mod the interval); the real time is shown under it.",
+  "<b>Typing the trains.</b> Offset is the real time minus 60 (mod the interval), odd hours first; stations keep the real minute. S:20 is 20 past an even hour, L:20 past an odd one, :20 past every hour. Leave up to: 30 min on lines every 120 or more, automatic on the others.",
+  "<b>Buses:</b> a green frame is a real bus recorded on the line. A dashed one is chosen: no bus was recorded there, so it is one of the operator's, the longest on the busiest lines."
+ ],
+ "groups": [
+  {
+   "id": "town",
+   "label": "Town",
+   "title": "Town buses",
+   "mode": "town",
+   "cards": [
+    [
+     "@litomericko",
+     "l-686",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-557540",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-557550",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-557560",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-557570",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-558001",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "bus",
+   "label": "Buses",
+   "title": "Regional buses",
+   "mode": "bus",
+   "cards": [
+    [
+     "@litomericko",
+     "l-097",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-423",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-620",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-621",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-622",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-623",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-624",
+     {
+      "label": "624 + 629"
+     }
+    ],
+    [
+     "@litomericko",
+     "l-625",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-626",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-627",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-628",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-630",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-632",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-633",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-634",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-635",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-636",
+     {
+      "label": "636 + 631"
+     }
+    ],
+    [
+     "@litomericko",
+     "l-637",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-639",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-651",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-652",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-660",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-661",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-662",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-663",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-664",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-665",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-666",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-680",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-681",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-682",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-683",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-684",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-685",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-687",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-689",
+     {}
+    ],
+    [
+     "@litomericko",
+     "l-706",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "coach",
+   "label": "Coaches",
+   "title": "Coaches",
+   "mode": "coach",
+   "cards": [
+    [
+     "@litomericko",
+     "l-385",
+     {}
+    ]
+   ]
+  },
+  {
+   "id": "rail",
+   "label": "Trains",
+   "title": "Trains",
+   "mode": "rail",
+   "cards": [
+    [
+     "trains-long-distance",
+     "r23"
+    ],
+    [
+     "trains-pid",
+     "p096"
+    ],
+    [
+     "trains-pid",
+     "s32"
+    ],
+    [
+     "trains-pid",
+     "u32"
+    ],
+    [
+     "@litomericko_rail",
+     "u10",
+     {}
+    ],
+    [
+     "@litomericko_rail",
+     "u10t",
+     {}
+    ],
+    [
+     "@litomericko_rail",
+     "u11",
+     {}
+    ],
+    [
+     "@litomericko_rail",
+     "u32l",
+     {}
+    ]
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ingame",
+   "nav": "In the game",
+   "place": "top",
+   "html": "<h2 id=\"ingame\">In the game</h2><p class=\"sub\">Of the towns of this area only Roudnice nad Labem and Štětí are on your map; Litoměřice, Terezín and Lovosice have some stops. Your save of 28 Dec has these older lines, none of them with a timetable. Build the cards here instead; an old line can be deleted when it has no bus left, so move or sell its buses first.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>400368</b> Roudnice, Žižkova – Glazura (1 bus): now MHD Roudnice nad Labem</li><li><b>400639</b> Hněvice – Štětí – Stračí (1 bus): now MHD Štětí</li><li><b>401001</b> Štětí, Újezd – závod (1 bus): now 634</li><li><b>400635</b> Roudnice – Úštěk (1 bus): now 635, but in the game it ends at Štětí</li><li><b>400680</b> Roudnice – Horní Beřkovice – Vražkov (no bus): now 680</li><li><b>400680H</b> Horní Beřkovice – Mnetěš – Račiněves (no bus): now 680 too</li><li><b>400683</b> Horní Beřkovice – Litoměřice (no bus): now 683</li><li><b>XX</b> Praha – Roudnice (no bus): now 385</li><li><b>X 550908</b> Praha, Holešovice – Litoměřice (no bus): there is no such line in the timetable any more</li></ul><p class=\"sub\">These belong to other pages: 100369S Praha – Štětí, 100413 Litoměřice – Praha, 100646 and 100646V Roudnice – Kralupy (Mělnicko), 100650 Slaný – Litoměřice (Kladensko). 100467 Mladá Boleslav – Roudnice has its times and stays as it is (Mladoboleslavsko).</p><p class=\"sub\">These stops look misspelled in your save; the cards use your names, so that you find them: Budišovice nad Ohří, Hrdly, obec (Bohušovice nad Ohří); Korozluky, Sedelc, pivovar (Sedlec).</p><p class=\"sub\"><b>Trains, in this order:</b></p><ol class=\"sub\" style=\"padding-left:20px\"><li><b>S32, then U32 Štětí:</b> the stop Sebuzín moves from one line to the other. In S32 (Os072/1), after entry 37 (Libochovany), add Sebuzín, track 3. In U32 Štětí (Os072/2), remove entry 17 (Sebuzín, towards Ústí nad Labem západ).</li><li><b>U32 Litoměřice:</b> a new line, 1 train, RegioJet 654. The list is on its card. Hardly anybody gets on at its stations in your game yet, so it may run nearly empty.</li><li><b>U11:</b> a new line for the part your track has, Postoloprty – Louny, 1 train, ČD 841.2. The list is on its card, under Built part.</li><li><b>Small changes:</b> S32 (Mělník towards Lysá nad Labem, offset 4 → 3), U32 Štětí (Štětí, 64 → 65), U21 (Roudnice nad Labem 2 → 3, Bříza obec 35 → 34) and R23 (Kolín sidings, 10 → 14). They are on the cards too.</li></ol>"
+  },
+  {
+   "id": "works",
+   "nav": "Works in 2027",
+   "html": "<h2 id=\"works\">Works later in 2027</h2><p class=\"sub\">Not typed; they are planned.</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Line 087</b> Litoměřice horní nádraží – Úštěk – Blíževedly: closed from 6 August to 3 November 2027.</li><li><b>Line 096</b> Roudnice – Straškov: closed from 13 September to 8 October 2027.</li></ul>"
+  },
+  {
+   "id": "checks",
+   "nav": "To check",
+   "place": "top",
+   "html": "<h2 id=\"checks\">To check</h2><p class=\"sub\">38 entries. Most lines run on a plain interval at the real minutes: two rows, at least as many buses 12:00–20:00 as the real line (the few exceptions are named). Each card still lists the real departures. The list says where a line differs from them and what the exact form would cost.</p><details class=\"sub\"><summary>The 38 entries: what differs from the real buses, and the other way</summary><p class=\"sub\"><b>MHD Litoměřice A:</b> A every 60 and A Timo with its four real trips, 2 buses. The real 12:20, 13:20 and the Timo trips are exact, the other four 10 to 30 minutes from a slot. The other way: the ten real departures, every 480: they need two lines (8 in a row at most), 2 buses too.</p><p class=\"sub\"><b>MHD Litoměřice B:</b> B every 45, 1 bus. The real 12:00, 14:15, 16:30, 17:15 and 19:30 are exact, the others 10 to 20 minutes from a slot. The other way: the 11 real departures, every 480, in two lines: 2 buses.</p><p class=\"sub\"><b>MHD Litoměřice D:</b> D every 45, 1 bus. The real 12:20, 16:05 and 17:35 are exact, the others 5 to 20 minutes from a slot. The other way: the ten real departures, every 480, in two lines: 2 buses.</p><p class=\"sub\"><b>MHD Lovosice:</b> MHD Lovosice every 60, 1 bus. The real buses are 5 minutes or less from a slot, the 13:45 back 10. Every bus runs by Purkyňova and to závod 2, where the real ones go in part, so it has 5 and 9 minutes to turn. The other way: the real departures, every 480: 1 bus too, 11 values, on several roads.</p><p class=\"sub\"><b>MHD Štětí:</b> MHD Štětí at the real minutes, 1 bus. Of the six real :42 from Hněvice one goes by Stračí (13:42), two by Okružní (15:42, 17:42) and three straight; here all go by Stračí. Back every :58 goes by Okružní, really only the 15:58 and the 17:58. The other way: the :14 by Okružní too: 1 bus as well, but no bus from Hněvice to prádelna on this line. Every bus on its real road: three lines, 3 buses.</p><p class=\"sub\"><b>MHD Litoměřice C:</b> C every 60, 1 bus. All six real buses are exact; it also runs at 12:00 and 19:00, where no real bus does. The other way: the six real departures, every 480: 1 bus too, six values instead of one.</p><p class=\"sub\"><b>MHD Roudnice nad Labem:</b> MHD Roudnice nad Labem every 60, 1 bus, at the real minutes. The short 13:04 from ČSAD to Žižkova has no slot, the 13:13 really goes by Čihadla, the 17:13 ends at the railway station and the 17:56 starts there. The other way: a line of its own for the 13:04: 1 bus more.</p><p class=\"sub\"><b>621:</b> 621 every 60, 1 bus, at the real minutes. The real 12:06 starts in the town, the 17:29 and the 19:34 end there, and the 18:11 back goes from the town by Žalhostice. The other way: the real ends, every 480: 16 values instead of two.</p><p class=\"sub\"><b>626:</b> 626 every 60, 2 buses, all nine real buses exact. No real bus runs at 12:10, 18:10 and 19:10 from Litoměřice and at 13:05, 17:05, 18:05 and 19:05 from Radouň. The other way: every 90: 2 buses too, but more than half of the real minutes are lost.</p><p class=\"sub\"><b>632:</b> 632 every 60, 1 bus, at the real minutes; Konojedy has eight buses each way, where five really go. The other way: the real ends, every 480: two lines, 2 buses.</p><p class=\"sub\"><b>635:</b> 635 every 60, 3 buses, at the real minutes, every bus on the whole road. Five of the 15 real ones are shorter: from Hoštka 16:00 and 19:00 (to Hněvice), to Hoštka 16:17 and 18:17, and 19:43 Hněvice – Drahobuz. The other way: the real ends, every 480: 15 departures between four pairs of ends.</p><p class=\"sub\"><b>620:</b> 620 with the real departures from Litoměřice, 1 bus, all on the long road by Mentaurov and Lbín. The real 13:50 goes straight, so its way back leaves at 14:20 instead of 14:11; the last one leaves Tlučeň at 17:55, the real one Hlinná at 17:49. The other way: the 13:50 and the 17:25 as lines of their own: 2 buses more.</p><p class=\"sub\"><b>623:</b> 623 at the real minutes, in turn by Myštice and by Těchobuzice, 2 buses. Seven of the 15 real buses go by the other road than here (13:59, 16:59, 17:59 and 18:59 from Bohušovice; 12:03, 15:03 and 16:03 from Lovečkovice). Each road has as many buses as really, some of them an hour earlier or later. The other way: every bus at its real road, every 480: 3 buses and four rows with up to four departures each.</p><p class=\"sub\"><b>624:</b> 624 every 60 to Liběšice, 629 every 60 to Kamýk, together 2 buses, at the real minutes. The real 19:19 from Býčkovice is 30 minutes from a slot. The other way: the two lines apart: 3 buses.</p><p class=\"sub\"><b>627:</b> 627 every 120, 1 bus. The real 13:28 out and the 15:01 back are 2 minutes or less from a slot, the 12:33 10, the others 20 to 50. No bus runs straight to Dolní Nezly any more. The other way: the real trips, every 480: three lines, 3 buses.</p><p class=\"sub\"><b>628:</b> 628 every 80, 1 bus. The real 13:09, 13:48, 14:24 and 15:03 are 7 minutes or less from a slot, the 15:34 15, the 16:34 and the 15:59 back 35 to 40. The other way: the real departures, every 480: two lines, 2 buses.</p><p class=\"sub\"><b>630:</b> 630 every 240, 1 bus, for Lukov: two buses each way 12:00–20:00 where really three run on call. The other way: no line at all, and Lukov without a bus.</p><p class=\"sub\"><b>633:</b> 633 every 120, 2 buses. The real 14:48 and 16:48 and the 15:06 and 17:04 fit, the 13:10 is 6 minutes, the 12:35 20 and the 19:48 60 minutes from a slot. The other way: the real departures, every 480: three lines, 3 buses.</p><p class=\"sub\"><b>634:</b> 634 every 120, 1 bus. The real 18:44 out and the 19:11 back have a slot an hour later. The other way: the four real departures each way, every 480: 1 bus too.</p><p class=\"sub\"><b>636:</b> 636 every 120, 2 buses, and 636 + 631 every 120, 1 bus. All real buses are 7 minutes or less from a slot. 636 + 631 also runs at 17:25 and 19:25 from Úštěk, where no real bus does. The other way: 636 + 631 every 480 with two departures a row: 1 bus too, eight values instead of four.</p><p class=\"sub\"><b>637:</b> 637 with a bus every two hours, 1 bus. The real 13:33 and 15:33 are exact, the 17:43 is 10 minutes, the 16:58 back 12 and the 14:33 and the 13:38 back about an hour from a slot. The other way: the real departures, every 480: four roads, 3 buses.</p><p class=\"sub\"><b>651:</b> 651 every 60, 1 bus, at the real minutes. The 12:15 from Lovosice and the 19:01 from Litoměřice are 30 minutes from a slot. The other way: the real departures, every 480: 2 buses.</p><p class=\"sub\"><b>652:</b> 652 every 240 with two departures in each row, 1 bus, and the through line 652 + 689 + 687 every 240, 1 bus. The through line really runs once each way in the afternoon (12:31 and 14:18); here also 16:31 from Lovosice, which is the real 16:31 to Libochovice and 17:01 to Mšené, and 18:18 from Roudnice, which has no real bus. The other way: no through line and 652 every 60: 1 bus fewer, but everyone changes at Libochovice and Mšené-lázně, and the extra buses of 687 (Mšené 13:23, Roudnice 14:18) have no slot.</p><p class=\"sub\"><b>660:</b> 660 every 120 on each road, 3 buses, at the real minutes. The 18:26 from Most goes by Skršín and the 19:29 by Bělušice, the real ones the other way round. From Lovosice the 18:05 goes by Skršín, really by Bělušice, and the 19:05 to Most really ends at Libčeves. The other way: the real roads, every 480: 4 buses.</p><p class=\"sub\"><b>661:</b> 661 every 60, 3 buses, at the real minutes. The short 13:05 Lovosice – Průmyslová and the 14:39 Třebívlice – Lovosice have no slot; the next buses leave Lovosice at 13:31 (652) and Třebívlice at 14:54. Towards Lovosice every bus goes by the village of Dřemčice, really only the 14:44. The other way: 664 + 661 with the real 13:57 and 14:39, every 480: 1 bus more; a line of its own for the 13:05: 1 bus more.</p><p class=\"sub\"><b>662:</b> 662 with the real departures from Lovosice, 1 bus, all to Kocourov. The 12:57 back leaves at 13:01, and the 17:36 back has no real bus. The other way: the 12:31 and the 17:06 only to Medvědice: 1 bus more.</p><p class=\"sub\"><b>663:</b> 663 every 60, 1 bus, exact, and 663 Dobkovičky every 120, 1 bus: from Lovosice 3 minutes or less from the real buses, from Dobkovičky 43, 1 and 30 minutes. The 18:32 really runs to Milešov. The other way: Dobkovičky with the real departures, every 480: 1 bus too, six values instead of two, and turns of 0 minutes at 13:06.</p><p class=\"sub\"><b>664:</b> 664 every 120, 1 bus. The 15:05, 17:05 and 19:05 and the buses back are exact, the 12:35 is 30 minutes from a slot. The 13:57 to Třebívlice has none: at Sedlec and Lkáň the next slots are about 50 minutes away. The last one back (19:59) really ends at Třebívlice. The other way: 664 + 661 with the real 13:57 and 14:39, every 480: 1 bus more.</p><p class=\"sub\"><b>665:</b> 665 every 120, 1 bus. Six of the eight real buses are exact, the 12:15 is 10 and the 13:20 back 15 minutes from a slot. The other way: the real departures, every 480: 1 bus too, eight values instead of two.</p><p class=\"sub\"><b>680:</b> 680 every 120 on the whole road, 1 bus. The real 14:35 is exact, the 13:57 from Račiněves is 10 minutes from a slot, the 12:25 38, the 15:19 from Straškov 18, the 13:20 45 and the 12:05 from Vražkov 52. The other way: the real short trips, every 480: seven trips between six pairs of ends, three lines, 2 or 3 buses.</p><p class=\"sub\"><b>681:</b> 681 every 60 to Černěves, 1 bus with 2 minutes at both ends. The 16:00, 17:00 and 18:00 are exact, the earlier ones 10 to 15 minutes from a slot; the buses back are 2 minutes off, but for the 13:18 (12) and the 12:11 from Roudnice (28). The other way: every 60 only to Vědomice, back :33, with 10 minutes to turn: 1 bus too, but no bus at Černěves.</p><p class=\"sub\"><b>682:</b> 682 and 682 Dubá every 120 in turn, 4 buses, at the real minutes. The 18:07 to Dubá runs an hour before or after a slot of 682 Dubá, and Dubá has four buses each way where really two go and one comes. The other way: 682 every 60 to Sukorady (3 buses) and Dubá 17:02, 18:07 out and 12:56 back, every 480: 5 buses in all.</p><p class=\"sub\"><b>683:</b> 683 every 60, 3 buses. The real buses are 3 minutes or less from a slot, two at Horní Beřkovice 5 and 8. Every bus goes by Předonín, 2 minutes longer, the real ones in part. The other way: the real departures, every 480: 4 buses.</p><p class=\"sub\"><b>684:</b> 684 every 60, 2 buses, exact but for the extra 14:42 from Litoměřice by Polepy, which has no slot. The other way: a line of its own for the 14:42 with an empty run back: 1 bus more.</p><p class=\"sub\"><b>685:</b> 685 in turn on the two roads, 3 buses, at the real minutes. The short trips between Budyně and Dušníky (12:35, 13:35, and 15:13 on to Brníkov) have no slot. The other way: a line of its own Budyně – Dušníky, every 480: 1 bus more.</p><p class=\"sub\"><b>687:</b> 687 every 60, 3 buses, at the real minutes. The 15:06 Peruc – Louny has no slot; the next bus leaves Peruc at 15:41. The other way: a line of its own: 1 bus more.</p><p class=\"sub\"><b>689:</b> 689 every 120, 1 bus. The real 14:19 from Lovosice is 3 minutes from a slot, the 16:31 to Mšené-lázně 15, the 15:34 from Libochovice 7, the 12:18 and the 16:28 from Mšené about 50. The other way: the real departures, every 480: 2 buses.</p><p class=\"sub\"><b>385:</b> 385 every 120 both ways, 2 coaches. The real 15:00 and 17:00 are exact, the 18:30 is 30 and the 16:00 60 minutes from a slot. Of the morning coaches the 5:15 is exact, the 7:00 15 minutes and the 6:00 an hour off. The other way: the real departures, every 480: 4 coaches, one of which goes back empty.</p><p class=\"sub\">These typed departures of the every-480 lines (12:00–20:00) have no real bus over the whole road of their row within 3 minutes; a shorter real bus, or one on another road, may leave then:</p><ul class=\"sub\" style=\"padding-left:20px\"><li><b>620</b> from Hlinná, Tlučeň: no real bus within 3 minutes of 14:20, 17:55.</li><li><b>662</b> from Třebenice, Kocourov: no real bus within 3 minutes of 13:01, 17:36.</li><li><b>423</b> from Praha, Prosek: no real bus within 3 minutes of 15:20.</li></ul></details>"
+  },
+  {
+   "id": "unmodelled",
+   "nav": "Left out",
+   "html": "<h2 id=\"unmodelled\">Left out</h2><ul class=\"sub\" style=\"padding-left:20px\"><li><b>Libochovice, škola</b> (637): One school trip of 637 (13:36) and one of 665 (12:44). The bus station and the railway stop are on 637, 652, 665, 685 and 689.</li><li><b>Budyně nad Ohří, Písty</b> (685): The short trips of 685 between Budyně and Dušníky (12:35, 13:35, 15:13); 650 (Kladensko page) stops there every hour.</li><li><b>Roudnice nad Labem, Hornická</b> (686): One short trip of the town line (13:05); 467 to Mělník and Mladá Boleslav (Mladoboleslavsko page) stops there every hour.</li><li><b>Louny, Praga; Louny, železniční stanice</b> (687): Two trips of 687 each way between the bus station and the railway station in Louny (13:05 and 14:05, back 13:42 and 14:42); the town buses of Louny are on the Lounsko · Chomutovsko page.</li><li><b>650:</b> The whole line Litoměřice – Terezín – Budyně nad Ohří – Mšené-lázně – Slaný – Kladno is on the Kladensko page: every 60, 5 buses, from Litoměřice, horní nádraží :46 (bus station :54) and from Kladno :10 (Litoměřice, bus station :05). Only its evening buses run 5 minutes on to Pokratice (there at 19:14 and 20:14, from there at 19:42); A, B, C and D serve Pokratice.</li><li><b>MHD Litoměřice E (bus station – swimming pool):</b> It runs only in July and August.</li><li><b>413 Litoměřice – Praha, Letňany:</b> On the Mělnicko page: from Litoměřice :15.</li><li><b>369 Štětí – Praha, Ládví:</b> On the Mělnicko page: from Štětí, závod :56.</li><li><b>467 Roudnice – Mělník – Mladá Boleslav:</b> On the Mladoboleslavsko page: from Roudnice, u hřbitova :45.</li><li><b>617 Roudnice – Slaný – Kladno:</b> On the Kladensko page: from Roudnice, railway station :21.</li><li><b>506 Lovosice – Bílina:</b> On weekends only; on workdays it ends at Kostomlaty pod Milešovkou (Teplicko · Mostecko page).</li><li><b>U54:</b> Ústí nad Labem 12:42 – Lovosice and back 13:04, and the trains between Děčín, Ústí nad Labem and Roudnice nad Labem before 7:00 and after 21:00. S4 Ústí, R20 and U52 run on this road all day. Your Os090/1 has no trains: nothing to type.</li><li><b>U10 early and late:</b> Lovosice 1:12 and 4:43 – Litoměřice, Litoměřice 21:13 – Ústí nad Labem and back 22:26, Litoměřice 0:39 – Lovosice.</li><li><b>U11 on a part of the line:</b> Litoměřice 8:43, 20:43 and 22:13 – Lovosice, Lovosice 21:00 and 22:33 – Litoměřice, Libochovice město 8:24 – Litoměřice, Litoměřice 23:34 – Libochovice město. The shuttle Postoloprty – Louny (from Postoloprty 7:41, 9:41, 11:41, 21:38 and 23:16, from Louny 10:00 and 12:00) runs in hours in which here a U11 runs through.</li><li><b>U32 to and from Mělník:</b> Ústí nad Labem západ 17:03 and 23:03 – Mělník, Mělník 4:52 – Ústí nad Labem západ. Here U32 Štětí ends at Štětí.</li><li><b>U6 Lovosice – Radejčín:</b> no trains until 11 December 2027; bus 097 runs there. The trains Radejčín – Teplice are on Teplicko · Mostecko.</li></ul>"
+  },
+  {
+   "id": "depots",
+   "nav": "Operators",
+   "region": "litomericko"
+  },
+  {
+   "id": "pak",
+   "nav": "Pak128 objects",
+   "region": "litomericko"
+  }
+ ],
+ "register": "litomericko"
+}

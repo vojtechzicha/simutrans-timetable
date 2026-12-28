@@ -1,0 +1,5281 @@
+{
+ "title": "Teplicko · Mostecko",
+ "output_html": "Teplicko - Mostecko.html",
+ "snapshot": "2027-01-12",
+ "vehicle_day": "2027-01-12",
+ "vehicle_day_label_en": "Tuesday 12 Jan 2027",
+ "network_state_label": "13 Dec 2026",
+ "fitwin": [
+  300,
+  1380
+ ],
+ "cycle_lay": 3,
+ "all_termini_are_loops": true,
+ "stop_name_expansions": [
+  [
+   "Lesní brána nádr.",
+   "Lesní brána, nádraží"
+  ],
+  [
+   "aut.nádr.",
+   "autobusové nádraží"
+  ],
+  [
+   "rozc.žel.st.",
+   "rozcestí železniční stanice"
+  ],
+  [
+   "žel.st.",
+   "železniční stanice"
+  ],
+  [
+   "žel.zast.",
+   "železniční zastávka"
+  ],
+  [
+   "žel.přejezd",
+   "železniční přejezd"
+  ],
+  [
+   "VMG zast.",
+   "VMG zastávka"
+  ],
+  [
+   "rozc.st.hranice",
+   "rozcestí státní hranice"
+  ],
+  [
+   "rozc.",
+   "rozcestí "
+  ],
+  [
+   "odb.",
+   "odbočka "
+  ],
+  [
+   "pož.zbroj.",
+   "požární zbrojnice"
+  ],
+  [
+   "has.zbroj.",
+   "hasičská zbrojnice"
+  ],
+  [
+   "sídl.",
+   "sídliště "
+  ],
+  [
+   "křiž.",
+   "křižovatka"
+  ],
+  [
+   "host.",
+   "hostinec"
+  ],
+  [
+   "B.Němcové",
+   "Boženy Němcové"
+  ],
+  [
+   "Hor.nám.",
+   "Horní náměstí"
+  ],
+  [
+   "Mánesovo nám.",
+   "Mánesovo náměstí"
+  ],
+  [
+   "Benešovo nám.",
+   "Benešovo náměstí"
+  ],
+  [
+   "1.nám.",
+   "1. náměstí"
+  ],
+  [
+   "nám.Legií",
+   "náměstí Legií"
+  ],
+  [
+   "nám.Míru",
+   "náměstí Míru"
+  ],
+  [
+   "nám.",
+   "náměstí"
+  ],
+  [
+   "14.ZŠ",
+   "14. ZŠ"
+  ],
+  [
+   "Masarykova nem.",
+   "Masarykova nemocnice"
+  ],
+  [
+   "nem.",
+   "nemocnice"
+  ],
+  [
+   "záv.",
+   "závod"
+  ],
+  [
+   "čerp.st.",
+   "čerpací stanice"
+  ],
+  [
+   "zahr.kolonie",
+   "zahrádkářská kolonie"
+  ],
+  [
+   "prům.zóna",
+   "průmyslová zóna"
+  ],
+  [
+   "kruh.kotelny",
+   "kruhové kotelny"
+  ],
+  [
+   "věž.domy",
+   "věžové domy"
+  ],
+  [
+   "Zd.Štěpánka",
+   "Zdeňka Štěpánka"
+  ],
+  [
+   "Čs.mládeže",
+   "Československé mládeže"
+  ],
+  [
+   "5.května",
+   "5. května"
+  ],
+  [
+   "sanat.",
+   "sanatorium"
+  ],
+  [
+   "Dol.Moldava",
+   "Dolní Moldava"
+  ],
+  [
+   "Hora Sv.Kateřiny",
+   "Hora Svaté Kateřiny"
+  ],
+  [
+   "MěÚ",
+   "městský úřad"
+  ],
+  [
+   "ObÚ",
+   "obecní úřad"
+  ],
+  [
+   "n.Bílinou",
+   "nad Bílinou"
+  ],
+  [
+   "p.Milešovkou",
+   "pod Milešovkou"
+  ],
+  [
+   "n.L.",
+   "nad Labem"
+  ],
+  [
+   "Benešova tř.hotel",
+   "Benešova třída hotel"
+  ]
+ ],
+ "stop_name_fixed": {},
+ "jdf": {
+  "zip": "../cr-plan/data/raw/jdf/2026-12-22/JDF_bus.zip",
+  "extra_zips": [
+   "../cr-plan/data/raw/jdf/2026-12-22/JDF_mestske.zip"
+  ],
+  "export_label": "CIS JŘ bus and city exports of 22 Dec 2026",
+  "operator_ic": "NONE",
+  "why": "Scope: scope.json (53 licences). Line number = the last three digits of the licence; the town lines of Duchcov and Bílina and the coaches keep the whole licence. The trolleybus lines of Teplice (585101-585108 and 585819) are only in the city export, 585109 and 585110 in the bus export.",
+  "line_numbers": {
+   "586001": "586001",
+   "587281": "587281",
+   "587282": "587282",
+   "587283": "587283",
+   "000289": "000289",
+   "000481": "000481",
+   "157710": "157710",
+   "570923": "570923",
+   "570930": "570930",
+   "580916": "580916"
+  },
+  "gone": [
+   "570915",
+   "580924"
+  ],
+  "prefer_inner": {
+   "001521": "7071.zip",
+   "000481": "5474.zip",
+   "572545": "6621.zip",
+   "580916": "819.zip"
+  },
+  "extra_lics": {
+   "582480": "dt",
+   "582481": "dt",
+   "582482": "dt",
+   "582483": "dt",
+   "582484": "dt",
+   "582485": "dt",
+   "582486": "dt",
+   "582488": "dt",
+   "582490": "dt",
+   "582491": "dt",
+   "582492": "dt",
+   "582493": "dt",
+   "582494": "dt",
+   "582802": "dt",
+   "582803": "dt",
+   "582804": "dt",
+   "572523": "dsuk",
+   "572524": "dsuk",
+   "572525": "dsuk",
+   "582501": "dsuk",
+   "582502": "dsuk",
+   "582503": "dsuk",
+   "582504": "dsuk",
+   "582506": "dsuk",
+   "582508": "dsuk",
+   "572529": "umbrella",
+   "572543": "umbrella",
+   "572544": "umbrella",
+   "572545": "umbrella",
+   "585101": "mhdtp",
+   "585102": "mhdtp",
+   "585103": "mhdtp",
+   "585104": "mhdtp",
+   "585105": "mhdtp",
+   "585106": "mhdtp",
+   "585107": "mhdtp",
+   "585108": "mhdtp",
+   "585109": "mhdtp",
+   "585110": "mhdtp",
+   "585819": "mhdtp",
+   "586001": "mhddc",
+   "587281": "mhdbi",
+   "587282": "mhdbi",
+   "587283": "mhdbi",
+   "001521": "cross",
+   "000289": "coach",
+   "000481": "coach",
+   "157710": "coach",
+   "570923": "coach",
+   "570930": "coach",
+   "580916": "coach"
+  }
+ },
+ "line_labels": {
+  "101": "MHD Teplice 101",
+  "102": "MHD Teplice 102",
+  "103": "MHD Teplice 103",
+  "104": "MHD Teplice 104",
+  "105": "MHD Teplice 105",
+  "106": "MHD Teplice 106",
+  "107": "MHD Teplice 107",
+  "108": "MHD Teplice 108",
+  "109": "MHD Teplice 109",
+  "110": "MHD Teplice 110",
+  "819": "MHD Teplice 819",
+  "586001": "MHD Duchcov",
+  "587281": "MHD Bílina 281",
+  "587282": "MHD Bílina 282",
+  "587283": "MHD Bílina 283"
+ },
+ "modes": {
+  "101": "trolleybus",
+  "102": "trolleybus",
+  "103": "trolleybus",
+  "104": "trolleybus",
+  "105": "trolleybus",
+  "106": "trolleybus",
+  "107": "trolleybus",
+  "108": "trolleybus",
+  "819": "trolleybus"
+ },
+ "areas": [
+  {
+   "id": "dt",
+   "name": "Regional lines, Doprava Teplice",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "",
+   "operator": "Doprava Teplice s.r.o.",
+   "operator_short": "Doprava Teplice",
+   "branch": "Doprava Teplice",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 582480, 582481, 582482, 582483, 582484, 582485, 582486, 582488, 582490, 582491, 582492, 582493, 582494, 582802, 582803, 582804"
+  },
+  {
+   "id": "dsuk",
+   "name": "Regional lines, Dopravní společnost Ústeckého kraje",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "",
+   "operator": "Dopravní společnost Ústeckého kraje, příspěvková organizace",
+   "operator_short": "Dopravní společnost Ústeckého kraje",
+   "branch": "DSÚK",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 572523, 572524, 572525, 582501, 582502, 582503, 582504, 582506, 582508"
+  },
+  {
+   "id": "umbrella",
+   "name": "Regional lines, Umbrella City Lines",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "",
+   "operator": "UMBRELLA CITY LINES s.r.o.",
+   "operator_short": "Umbrella City Lines",
+   "branch": "Umbrella City Lines",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 572529, 572543, 572544, 572545"
+  },
+  {
+   "id": "mhdtp",
+   "name": "MHD Teplice",
+   "prefix": "NONE",
+   "kind": "mhd",
+   "ic": "",
+   "town": "Teplice",
+   "operator": "Městská doprava Teplice, p.o.",
+   "operator_short": "Městská doprava Teplice",
+   "branch": "Městská doprava Teplice",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 585101–585110 and 585819"
+  },
+  {
+   "id": "mhddc",
+   "name": "MHD Duchcov",
+   "prefix": "NONE",
+   "kind": "mhd",
+   "ic": "",
+   "town": "Duchcov",
+   "operator": "Technické služby města Duchcova, s.r.o.",
+   "operator_short": "Technické služby Duchcov",
+   "branch": "Technické služby Duchcov",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licence 586001"
+  },
+  {
+   "id": "mhdbi",
+   "name": "MHD Bílina",
+   "prefix": "NONE",
+   "kind": "mhd",
+   "ic": "",
+   "town": "Bílina",
+   "operator": "ARRIVA CITY a.s.",
+   "operator_short": "ARRIVA CITY",
+   "branch": "ARRIVA CITY",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 587281–587283"
+  },
+  {
+   "id": "cross",
+   "name": "Line to Saxony",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "",
+   "operator": "Dopravní společnost Ústeckého kraje, příspěvková organizace",
+   "operator_short": "line to Saxony",
+   "branch": "DSÚK",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licence 001521"
+  },
+  {
+   "id": "coach",
+   "name": "Coaches",
+   "prefix": "NONE",
+   "kind": "regional",
+   "ic": "",
+   "operator": "ARRIVA CITY a.s.; FlixBus CZ s.r.o.; LLC TRANS NATSIONAL LTD; LinkBus s.r.o.",
+   "operator_short": "coaches",
+   "branch": "",
+   "depot": "",
+   "fleet": [],
+   "licences": "Licences 000289, 000481, 157710, 570923, 570930, 580916"
+  }
+ ],
+ "towns": [
+  "Proboštov",
+  "Kladruby",
+  "Novosedlice",
+  "Dubí",
+  "Chudeřice",
+  "Újezdeček",
+  "Bystřany",
+  "Teplice",
+  "Bílina",
+  "Duchcov",
+  "Zabrušany"
+ ],
+ "towns_why": "",
+ "live": {
+  "dir": "data/raw/live",
+  "fleet": "data/derived/fleet.json",
+  "label": "",
+  "note": "No buses yet: they are assigned after the design."
+ },
+ "other_sheets": {},
+ "hubs": [],
+ "terminus_alias": {},
+ "terminus_alias_why": "",
+ "lines": {
+  "480": {
+   "core": [
+    "Dubí, Krušnohorská",
+    "Teplice, Hlavní nádraží",
+    "Krupka, Bohosudov, železniční stanice",
+    "Krupka, Unčín, U Lípy",
+    "Chlumec"
+   ],
+   "note": "Dubí – Teplice – Trnovany – Olympia – Krupka – Bohosudov – Unčín – Chlumec every hour, on the real minutes. At Krupka every bus goes by the industrial zones I and III, as the real 14:00, 17:00 and 18:00 do. The first and the last real buses start or end at Dubí, lázně, where 491 and 492 go. Two real buses of the afternoon (13:04, 17:52) also call at Dubí, Bystřice, škola.",
+   "sim": [
+    {
+     "name": "480",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Dubí, Krušnohorská",
+       "to": "Chlumec",
+       "at": [
+        0
+       ],
+       "lay": 2,
+       "stops": [
+        "Dubí, Krušnohorská",
+        "Dubí, porcelánka",
+        "Dubí, Bystřice, Tovární II",
+        "Dubí, Bystřice, Tovární I",
+        "Dubí, Bystřice, gymnázium",
+        "Dubí, Pozorka",
+        "Dubí, Pozorka, náměstí",
+        "Dubí, Pozorka, sklárna",
+        "Dubí, Pozorka, Lesní brána",
+        "Teplice, Lesní brána, nádraží",
+        "Teplice, Dubská",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, čerpací stanice",
+        "Teplice, Olympia",
+        "Krupka, průmyslová zóna I",
+        "Krupka, ke Kateřině",
+        "Krupka, průmyslová zóna III",
+        "Krupka, rozcestí",
+        "Krupka, průmyslová zóna II",
+        "Krupka, Bohosudov, železniční stanice",
+        "Krupka, Bohosudov, Dlouhá",
+        "Krupka, Bohosudov, městský úřad",
+        "Krupka, Bohosudov, Komenského",
+        "Krupka, Maršov, škola",
+        "Krupka, Unčín, U parku",
+        "Krupka, Unčín, U Lípy",
+        "Přestanov, U Pomníku",
+        "Chlumec, Stradov",
+        "Chlumec, Zalužanská",
+        "Chlumec"
+       ],
+       "rt": 49
+      },
+      {
+       "fr": "Chlumec",
+       "to": "Dubí, Krušnohorská",
+       "at": [
+        0
+       ],
+       "lay": 2,
+       "stops": [
+        "Chlumec",
+        "Chlumec, Zalužanská",
+        "Chlumec, Stradov",
+        "Přestanov, U Pomníku",
+        "Krupka, Unčín, U Lípy",
+        "Krupka, Unčín, U parku",
+        "Krupka, Maršov, škola",
+        "Krupka, Bohosudov, Komenského",
+        "Krupka, Bohosudov, Dlouhá",
+        "Krupka, Bohosudov, železniční stanice",
+        "Krupka, průmyslová zóna II",
+        "Krupka, ke Kateřině",
+        "Krupka, průmyslová zóna III",
+        "Krupka, ke Kateřině",
+        "Krupka, průmyslová zóna I",
+        "Teplice, Olympia",
+        "Teplice, Trnovany, čerpací stanice",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Dubská",
+        "Teplice, Lesní brána, nádraží",
+        "Dubí, Pozorka, Lesní brána",
+        "Dubí, Pozorka, sklárna",
+        "Dubí, Pozorka, náměstí",
+        "Dubí, Pozorka",
+        "Dubí, Bystřice, gymnázium",
+        "Dubí, Bystřice, Tovární I",
+        "Dubí, Bystřice, Tovární II",
+        "Dubí, porcelánka",
+        "Dubí, Krušnohorská"
+       ],
+       "rt": 56
+      }
+     ],
+     "why": "Every 60, 2 buses: Dubí, Krušnohorská :00 to Chlumec, 49 minutes; Chlumec :00 back, 56 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "481": {
+   "core": [
+    "Proboštov, Přítkov",
+    "Teplice, Hlavní nádraží",
+    "Bystřany, hřbitov",
+    "Rtyně nad Bílinou, Velvěty",
+    "Bořislav",
+    "Žim"
+   ],
+   "note": "Proboštov – Novosedlice – Teplice – Bystřany – Velvěty – Rtyně – Žalany – Bořislav every hour, in turn by Sezemice and Lelov and straight on to Žim, as the real buses do. Between Teplice and Proboštov it runs half an hour after 482. Malhostice has one real bus in the afternoon, the 13:27 from Bořislav; here every bus of the first line goes there on its way back. One real bus (Žim 14:21) also goes round by Řehlovice, which has the buses of Ústí.",
+   "sim": [
+    {
+     "name": "481 Bořislav",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Proboštov, Přítkov",
+       "to": "Bořislav",
+       "at": [
+        "14:29"
+       ],
+       "lay": 2,
+       "stops": [
+        "Proboštov, Přítkov",
+        "Proboštov, Přítkovská",
+        "Proboštov, náměstí",
+        "Proboštov, škola",
+        "Proboštov, teplárna",
+        "Novosedlice, škola",
+        "Novosedlice, pošta",
+        "Novosedlice, Míru",
+        "Teplice, Novosedlická",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Hotel de Saxe",
+        "Teplice, divadlo",
+        "Teplice, Pražská",
+        "Teplice, Prosetice, plynárny",
+        "Bystřany, hřbitov",
+        "Bystřany, Máchovy sady",
+        "Bystřany, Nové Dvory",
+        "Rtyně nad Bílinou, Velvěty, Kozlíky hostinec",
+        "Rtyně nad Bílinou, Velvěty, Kozlíky",
+        "Rtyně nad Bílinou, Velvěty, závod",
+        "Rtyně nad Bílinou, Velvěty",
+        "Rtyně nad Bílinou, Sezemice",
+        "Rtyně nad Bílinou, Velvěty",
+        "Rtyně nad Bílinou",
+        "Žalany, škola",
+        "Žalany",
+        "Žalany, Lelov",
+        "Bořislav, obchod",
+        "Bořislav"
+       ],
+       "rt": 52
+      },
+      {
+       "fr": "Bořislav",
+       "to": "Proboštov, Přítkov",
+       "at": [
+        "15:27"
+       ],
+       "lay": 2,
+       "stops": [
+        "Bořislav",
+        "Žalany",
+        "Žalany, škola",
+        "Rtyně nad Bílinou",
+        "Rtyně nad Bílinou, kostel",
+        "Rtyně nad Bílinou, Malhostice",
+        "Rtyně nad Bílinou, kostel",
+        "Rtyně nad Bílinou",
+        "Rtyně nad Bílinou, Velvěty",
+        "Rtyně nad Bílinou, Sezemice",
+        "Rtyně nad Bílinou, Velvěty",
+        "Rtyně nad Bílinou, Velvěty, závod",
+        "Rtyně nad Bílinou, Velvěty, Kozlíky",
+        "Rtyně nad Bílinou, Velvěty, Kozlíky hostinec",
+        "Bystřany, Nové Dvory",
+        "Bystřany, Máchovy sady",
+        "Bystřany, hřbitov",
+        "Teplice, Prosetice, plynárny",
+        "Teplice, Pražská",
+        "Teplice, divadlo",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Novosedlická",
+        "Novosedlice, Míru",
+        "Novosedlice, pošta",
+        "Novosedlice, škola",
+        "Proboštov, teplárna",
+        "Proboštov, škola",
+        "Proboštov, náměstí",
+        "Proboštov, Přítkovská",
+        "Proboštov",
+        "Proboštov, Přítkov"
+       ],
+       "rt": 56
+      }
+     ],
+     "why": "Every 120, 1 bus: Proboštov, Přítkov 12:29, 14:29, 16:29, 18:29 to Bořislav, 52 minutes; Bořislav 13:27, 15:27, 17:27, 19:27 back, 56 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "481 Žim",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Proboštov, Přítkov",
+       "to": "Žim",
+       "at": [
+        "15:29"
+       ],
+       "lay": 2,
+       "stops": [
+        "Proboštov, Přítkov",
+        "Proboštov, Přítkovská",
+        "Proboštov, náměstí",
+        "Proboštov, škola",
+        "Proboštov, teplárna",
+        "Novosedlice, škola",
+        "Novosedlice, pošta",
+        "Novosedlice, Míru",
+        "Teplice, Novosedlická",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Hotel de Saxe",
+        "Teplice, divadlo",
+        "Teplice, Pražská",
+        "Teplice, Prosetice, plynárny",
+        "Bystřany, hřbitov",
+        "Bystřany, Máchovy sady",
+        "Bystřany, Nové Dvory",
+        "Rtyně nad Bílinou, Velvěty, Kozlíky hostinec",
+        "Rtyně nad Bílinou, Velvěty, Kozlíky",
+        "Rtyně nad Bílinou, Velvěty, závod",
+        "Rtyně nad Bílinou, Velvěty",
+        "Rtyně nad Bílinou",
+        "Žalany, škola",
+        "Žalany",
+        "Bořislav",
+        "Bořislav, obchod",
+        "Bořislav, školka",
+        "Žim, železniční zastávka",
+        "Žim"
+       ],
+       "rt": 52
+      },
+      {
+       "fr": "Žim",
+       "to": "Proboštov, Přítkov",
+       "at": [
+        "16:36"
+       ],
+       "lay": 2,
+       "stops": [
+        "Žim",
+        "Žim, železniční zastávka",
+        "Bořislav, školka",
+        "Bořislav, obchod",
+        "Bořislav",
+        "Žalany",
+        "Žalany, škola",
+        "Rtyně nad Bílinou",
+        "Rtyně nad Bílinou, Velvěty",
+        "Rtyně nad Bílinou, Velvěty, závod",
+        "Rtyně nad Bílinou, Velvěty, Kozlíky",
+        "Rtyně nad Bílinou, Velvěty, Kozlíky hostinec",
+        "Bystřany, Nové Dvory",
+        "Bystřany, Máchovy sady",
+        "Bystřany, hřbitov",
+        "Teplice, Prosetice, plynárny",
+        "Teplice, Pražská",
+        "Teplice, divadlo",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Novosedlická",
+        "Novosedlice, Míru",
+        "Novosedlice, pošta",
+        "Novosedlice, škola",
+        "Proboštov, teplárna",
+        "Proboštov, škola",
+        "Proboštov, náměstí",
+        "Proboštov, Přítkovská",
+        "Proboštov",
+        "Proboštov, Přítkov"
+       ],
+       "rt": 46
+      }
+     ],
+     "why": "Every 120, 1 bus: Proboštov, Přítkov 13:29, 15:29, 17:29, 19:29 to Žim, 52 minutes; Žim 12:36, 14:36, 16:36, 18:36 back, 46 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "482": {
+   "core": [
+    "Proboštov, Přítkov",
+    "Teplice, Hlavní nádraží",
+    "Bystřany, škola",
+    "Bžany",
+    "Kostomlaty pod Milešovkou, náměstí"
+   ],
+   "note": "Proboštov – Novosedlice – Teplice – Bystřany – Úpořiny – Bžany – Kostomlaty pod Milešovkou every hour, on the real minutes. The real buses start and end in part at the stop Proboštov and in part one stop on at Přítkov, here all at Přítkov. A few turn at Velvěty instead of Kostomlaty (18:01 out, 12:17 and 19:23 back), where 481 runs every hour. From Přítkov no real bus stops at Proboštov; here 482 does, because five real ones start there.",
+   "sim": [
+    {
+     "name": "482",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Proboštov, Přítkov",
+       "to": "Kostomlaty pod Milešovkou, náměstí",
+       "at": [
+        59
+       ],
+       "lay": 2,
+       "stops": [
+        "Proboštov, Přítkov",
+        "Proboštov",
+        "Proboštov, Přítkovská",
+        "Proboštov, náměstí",
+        "Proboštov, škola",
+        "Proboštov, teplárna",
+        "Novosedlice, škola",
+        "Novosedlice, pošta",
+        "Novosedlice, Míru",
+        "Teplice, Novosedlická",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Hotel de Saxe",
+        "Teplice, divadlo",
+        "Teplice, Pražská",
+        "Teplice, Prosetice, plynárny",
+        "Bystřany, železniční přejezd",
+        "Bystřany, Domov důchodců",
+        "Bystřany, škola",
+        "Bystřany, Úpořiny, hostinec",
+        "Bystřany, Úpořiny, hasičská zbrojnice",
+        "Bystřany, Úpořiny",
+        "Bystřany, Úpořiny, rozcestí",
+        "Bžany, Lbín",
+        "Bžany, Lysec",
+        "Bžany, Hradiště",
+        "Bžany, Hradiště, rozcestí",
+        "Bžany",
+        "Bžany, Mošnov",
+        "Bžany, Lhenice",
+        "Kostomlaty pod Milešovkou, garáže",
+        "Kostomlaty pod Milešovkou, obecní úřad",
+        "Kostomlaty pod Milešovkou, náměstí"
+       ],
+       "rt": 49,
+       "core_to": "Bystřany, škola"
+      },
+      {
+       "fr": "Kostomlaty pod Milešovkou, náměstí",
+       "to": "Proboštov, Přítkov",
+       "at": [
+        3
+       ],
+       "lay": 2,
+       "stops": [
+        "Kostomlaty pod Milešovkou, náměstí",
+        "Kostomlaty pod Milešovkou, obecní úřad",
+        "Kostomlaty pod Milešovkou, garáže",
+        "Bžany, Lhenice",
+        "Bžany, Mošnov",
+        "Bžany",
+        "Bžany, Hradiště, rozcestí",
+        "Bžany, Hradiště",
+        "Bžany, Lysec",
+        "Bžany, Lbín",
+        "Bystřany, Úpořiny, rozcestí",
+        "Bystřany, Úpořiny",
+        "Bystřany, Úpořiny, hasičská zbrojnice",
+        "Bystřany, Úpořiny, hostinec",
+        "Bystřany, škola",
+        "Bystřany, Domov důchodců",
+        "Bystřany, železniční přejezd",
+        "Teplice, Prosetice, plynárny",
+        "Teplice, Pražská",
+        "Teplice, divadlo",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Novosedlická",
+        "Novosedlice, Míru",
+        "Novosedlice, pošta",
+        "Novosedlice, škola",
+        "Proboštov, teplárna",
+        "Proboštov, škola",
+        "Proboštov, náměstí",
+        "Proboštov, Přítkovská",
+        "Proboštov",
+        "Proboštov, Přítkov"
+       ],
+       "rt": 50,
+       "core_to": "Proboštov, Přítkovská"
+      }
+     ],
+     "why": "Every 60, 2 buses: Proboštov, Přítkov :59 to Kostomlaty, 49 minutes; Kostomlaty :03 back, 50 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "483": {
+   "core": [
+    "Teplice, Benešovo náměstí",
+    "Teplice, Hlavní nádraží",
+    "Krupka, stadion",
+    "Krupka, Vrchoslav, točna"
+   ],
+   "note": "It is on the card of 490.",
+   "sim": []
+  },
+  "484": {
+   "core": [
+    "Duchcov, nemocnice",
+    "Teplice, Benešovo náměstí",
+    "Teplice, Hlavní nádraží",
+    "Krupka, Bohosudov, městský úřad",
+    "Krupka, Husitská",
+    "Krupka, Fojtovice"
+   ],
+   "note": "Duchcov – Zabrušany – Teplice – Krupka every hour, on the real minutes as far as Olympia: every other bus goes up to Horní Krupka and Fojtovice, the others turn at Husitská. From the main station to Olympia it leaves with 488, as in reality. Every bus goes by the industrial zones at Krupka, as the real ones do at the shift changes; the others need 5 minutes less there. Two school buses go round Osek and Háj u Duchcova; here only they stop at Dolní Háj and obecní úřad; the real 11:14 from Fojtovice, there at 12:29, has no slot.",
+   "sim": [
+    {
+     "name": "484",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Duchcov, nemocnice",
+       "to": "Krupka, Fojtovice",
+       "at": [
+        "15:29"
+       ],
+       "lay": 2,
+       "rt": 79,
+       "stops": [
+        "Duchcov, nemocnice",
+        "Duchcov, Osecká",
+        "Duchcov, kino",
+        "Duchcov, Želenská",
+        "Zabrušany, rozcestí",
+        "Zabrušany, Želénky",
+        "Zabrušany, obecní úřad",
+        "Zabrušany, Všechlapy",
+        "Zabrušany, Štěrbina",
+        "Zabrušany, Straky",
+        "Teplice, Novoveská",
+        "Teplice, Bílá cesta",
+        "Teplice, Bystřanská u přejezdu",
+        "Teplice, Valy",
+        "Teplice, divadlo",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, čerpací stanice",
+        "Teplice, Olympia",
+        "Krupka, průmyslová zóna I",
+        "Krupka, ke Kateřině",
+        "Krupka, průmyslová zóna III",
+        "Krupka, rozcestí",
+        "Krupka, průmyslová zóna II",
+        "Krupka, Bohosudov, železniční stanice",
+        "Krupka, Bohosudov, Dlouhá",
+        "Krupka, Bohosudov, městský úřad",
+        "Krupka, U plovárny",
+        "Krupka, škola",
+        "Krupka, muzeum",
+        "Krupka, Husitská",
+        "Krupka, Hornická stezka",
+        "Krupka, zahrádkářská kolonie",
+        "Krupka, štola Starý Martin",
+        "Krupka, Horní Krupka, hostinec",
+        "Krupka, Horní Krupka",
+        "Krupka, Fojtovice, Komáří vížka",
+        "Krupka, Fojtovice"
+       ]
+      },
+      {
+       "fr": "Krupka, Fojtovice",
+       "to": "Duchcov, nemocnice",
+       "at": [
+        "13:06"
+       ],
+       "lay": 2,
+       "stops": [
+        "Krupka, Fojtovice",
+        "Krupka, Fojtovice, Komáří vížka",
+        "Krupka, Horní Krupka",
+        "Krupka, Horní Krupka, hostinec",
+        "Krupka, štola Starý Martin",
+        "Krupka, zahrádkářská kolonie",
+        "Krupka, Hornická stezka",
+        "Krupka, Husitská",
+        "Krupka, muzeum",
+        "Krupka, škola",
+        "Krupka, U plovárny",
+        "Krupka, Bohosudov, městský úřad",
+        "Krupka, Bohosudov, Dlouhá",
+        "Krupka, Bohosudov, železniční stanice",
+        "Krupka, průmyslová zóna II",
+        "Krupka, ke Kateřině",
+        "Krupka, průmyslová zóna III",
+        "Krupka, ke Kateřině",
+        "Krupka, průmyslová zóna I",
+        "Teplice, Olympia",
+        "Teplice, Trnovany, čerpací stanice",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Benešovo náměstí",
+        "Teplice, divadlo",
+        "Teplice, Valy",
+        "Teplice, Bystřanská u přejezdu",
+        "Teplice, Bílá cesta",
+        "Teplice, Novoveská",
+        "Zabrušany, Straky",
+        "Zabrušany, Štěrbina",
+        "Zabrušany, Všechlapy",
+        "Zabrušany, obecní úřad",
+        "Zabrušany, Želénky",
+        "Zabrušany, rozcestí",
+        "Duchcov, Želenská",
+        "Duchcov, kino",
+        "Duchcov, Osecká",
+        "Duchcov, nemocnice"
+       ],
+       "rt": 78
+      },
+      {
+       "fr": "Duchcov, nemocnice",
+       "to": "Krupka, Husitská",
+       "at": [
+        "14:29"
+       ],
+       "lay": 2,
+       "core_to": "Krupka, Bohosudov, městský úřad",
+       "notvia": [
+        "Krupka, Fojtovice"
+       ],
+       "stops": [
+        "Duchcov, nemocnice",
+        "Duchcov, Osecká",
+        "Duchcov, kino",
+        "Duchcov, Želenská",
+        "Zabrušany, rozcestí",
+        "Zabrušany, Želénky",
+        "Zabrušany, obecní úřad",
+        "Zabrušany, Všechlapy",
+        "Zabrušany, Štěrbina",
+        "Zabrušany, Straky",
+        "Teplice, Novoveská",
+        "Teplice, Bílá cesta",
+        "Teplice, Bystřanská u přejezdu",
+        "Teplice, Valy",
+        "Teplice, divadlo",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, čerpací stanice",
+        "Teplice, Olympia",
+        "Krupka, průmyslová zóna I",
+        "Krupka, ke Kateřině",
+        "Krupka, průmyslová zóna III",
+        "Krupka, rozcestí",
+        "Krupka, průmyslová zóna II",
+        "Krupka, Bohosudov, železniční stanice",
+        "Krupka, Bohosudov, Dlouhá",
+        "Krupka, Bohosudov, městský úřad",
+        "Krupka, U plovárny",
+        "Krupka, škola",
+        "Krupka, muzeum",
+        "Krupka, Husitská"
+       ],
+       "rt": 67
+      },
+      {
+       "fr": "Krupka, Husitská",
+       "to": "Duchcov, nemocnice",
+       "at": [
+        "14:17"
+       ],
+       "lay": 2,
+       "notvia": [
+        "Krupka, Fojtovice"
+       ],
+       "stops": [
+        "Krupka, Husitská",
+        "Krupka, muzeum",
+        "Krupka, škola",
+        "Krupka, U plovárny",
+        "Krupka, Bohosudov, městský úřad",
+        "Krupka, Bohosudov, Dlouhá",
+        "Krupka, Bohosudov, železniční stanice",
+        "Krupka, průmyslová zóna II",
+        "Krupka, ke Kateřině",
+        "Krupka, průmyslová zóna III",
+        "Krupka, ke Kateřině",
+        "Krupka, průmyslová zóna I",
+        "Teplice, Olympia",
+        "Teplice, Trnovany, čerpací stanice",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Benešovo náměstí",
+        "Teplice, divadlo",
+        "Teplice, Valy",
+        "Teplice, Bystřanská u přejezdu",
+        "Teplice, Bílá cesta",
+        "Teplice, Novoveská",
+        "Zabrušany, Straky",
+        "Zabrušany, Štěrbina",
+        "Zabrušany, Všechlapy",
+        "Zabrušany, obecní úřad",
+        "Zabrušany, Želénky",
+        "Zabrušany, rozcestí",
+        "Duchcov, Želenská",
+        "Duchcov, kino",
+        "Duchcov, Osecká",
+        "Duchcov, nemocnice"
+       ],
+       "rt": 67
+      }
+     ],
+     "why": "Every 120, 3 buses, each in turn to both ends: Duchcov 13:29, 15:29, 17:29, 19:29 to Fojtovice, 79 minutes; Fojtovice 13:06, 15:06, 17:06, 19:06 back, 78 minutes; Duchcov 12:29, 14:29, 16:29, 18:29 to Husitská, 67 minutes; Husitská 12:17, 14:17, 16:17, 18:17 back, 67 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "484 Osek",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Osek, Národní dům",
+       "to": "Osek, Národní dům",
+       "at": [
+        "12:35",
+        "13:03"
+       ],
+       "lay": 2,
+       "core_to": "Háj u Duchcova, Dolní Háj",
+       "stops": [
+        "Osek, Národní dům",
+        "Osek, náměstí",
+        "Osek, Zbrojnice",
+        "Osek, Kolonie",
+        "Háj u Duchcova, Dolní Háj",
+        "Háj u Duchcova, obecní úřad",
+        "Háj u Duchcova, Horní Háj",
+        "Osek, Tyršova",
+        "Osek, Národní dům"
+       ],
+       "rt": 13
+      }
+     ],
+     "why": "The real school buses, every 480, 1 bus: Osek, Národní dům 12:35 and 13:03, a loop by Dolní Háj and Horní Háj, 13 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "485": {
+   "core": [
+    "Osek, Národní dům",
+    "Košťany, náměstí",
+    "Duchcov, nemocnice",
+    "Teplice, Hlavní nádraží",
+    "Krupka, Bohosudov, náměstí",
+    "Krupka, Bohosudov, železniční stanice",
+    "Krupka, Unčín, U Lípy",
+    "Krupka, Soběchleby, točna"
+   ],
+   "note": "485 Osek – Hrob – Košťany – Teplice – Sobědruhy – Krupka – Unčín – Soběchleby and 486 Osek – Duchcov – Lahošť – Teplice – Trnovany – Srbice – Krupka – Unčín, each every half hour. At Osek, sídliště everyone gets off and the bus goes on as the other line; the real ones do the same one stop earlier, at Národní dům. The buses to Osek are on the real minutes; from Osek 485 runs 1 minute and 486 2 minutes later than the real ones, which gives the bus 2 minutes to turn. At the main station 485 leaves for Osek with 491 to Duchcov, about a quarter of an hour after 486 and 492, as in reality. Simplified: the real 485 runs every half hour from 13:19 to 17:20 and every hour before and after that, and more than half of them turn at Unčín, U Lípy; here all run to Soběchleby. Eight real ones, most of them after 16:00, also go by Střelná, sídliště, where 492 and 524 stop. The extra 13:10 from Řetenice has no slot of its own; a 485 from Osek is there at 13:16. The real 486 runs every half hour from 13:35 to 16:36 and every hour before and after that, when 491 runs to Osek too. Only the real 12:03 and the buses after 17:00 go to Osek, sídliště; here all do. The evening ones to Soběchleby are on 485.",
+   "sim": [
+    {
+     "name": "485 + 486",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Osek, sídliště",
+       "to": "Krupka, Soběchleby, točna",
+       "at": [
+        18
+       ],
+       "lay": 2,
+       "stops": [
+        "Osek, sídliště",
+        "Osek, Národní dům",
+        "Osek, Tyršova",
+        "Háj u Duchcova, Horní Háj",
+        "Háj u Duchcova, statek",
+        "Hrob, Křižanov",
+        "Hrob, Beseda",
+        "Hrob",
+        "Hrob, Mlýny",
+        "Košťany, Střelná",
+        "Košťany, Střelná, Zátiší",
+        "Košťany, náměstí",
+        "Košťany, vjezd",
+        "Košťany, Kamenný pahorek",
+        "Teplice, Hudcov, Panorama",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, nemocnice",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Alejní",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Pluto",
+        "Teplice, Trnovany, Bohosudovská",
+        "Teplice, Sobědruhy, náměstí",
+        "Teplice, Sobědruhy",
+        "Krupka, stadion",
+        "Krupka, Bohosudov, náměstí",
+        "Krupka, Bohosudov, Komenského",
+        "Krupka, Maršov, škola",
+        "Krupka, Unčín, U parku",
+        "Krupka, Unčín, U Lípy",
+        "Krupka, Soběchleby, zahrádkářská kolonie",
+        "Krupka, Soběchleby",
+        "Krupka, Soběchleby, točna"
+       ],
+       "rt": 64,
+       "core_to": "Krupka, Unčín, U Lípy",
+       "knot": "Osek, Národní dům",
+       "knot_rt": 2
+      },
+      {
+       "fr": "Krupka, Soběchleby, točna",
+       "to": "Osek, sídliště",
+       "at": [
+        29
+       ],
+       "lay": 2,
+       "stops": [
+        "Krupka, Soběchleby, točna",
+        "Krupka, Soběchleby",
+        "Krupka, Soběchleby, zahrádkářská kolonie",
+        "Krupka, Unčín, U Lípy",
+        "Krupka, Unčín, U parku",
+        "Krupka, Maršov, škola",
+        "Krupka, Bohosudov, Komenského",
+        "Krupka, Bohosudov, náměstí",
+        "Krupka, stadion",
+        "Teplice, Sobědruhy",
+        "Teplice, Sobědruhy, náměstí",
+        "Teplice, Trnovany, Bohosudovská",
+        "Teplice, Trnovany, Pluto",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Alejní",
+        "Teplice, Zámecká zahrada",
+        "Teplice, nemocnice",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Hudcov, Panorama",
+        "Košťany, Kamenný pahorek",
+        "Košťany, vjezd",
+        "Košťany, náměstí",
+        "Košťany, Střelná, Zátiší",
+        "Košťany, Střelná",
+        "Hrob, Mlýny",
+        "Hrob",
+        "Hrob, Beseda",
+        "Hrob, Křižanov",
+        "Háj u Duchcova, statek",
+        "Háj u Duchcova, Horní Háj",
+        "Osek, Tyršova",
+        "Osek, Národní dům",
+        "Osek, sídliště"
+       ],
+       "rt": 64,
+       "core_to": "Osek, Národní dům",
+       "knot": "Krupka, Unčín, U Lípy",
+       "knot_rt": 5
+      },
+      {
+       "fr": "Osek, sídliště",
+       "to": "Krupka, Unčín, U Lípy",
+       "at": [
+        5
+       ],
+       "lay": 2,
+       "lines": [
+        "486"
+       ],
+       "stops": [
+        "Osek, sídliště",
+        "Osek, Národní dům",
+        "Osek, náměstí",
+        "Osek, Zbrojnice",
+        "Osek, Kolonie",
+        "Háj u Duchcova, Dolní Háj rozcestí",
+        "Háj u Duchcova, Dolní Háj železniční zastávka",
+        "Duchcov, nemocnice",
+        "Duchcov, Osecká",
+        "Duchcov, Teplická",
+        "Duchcov, železniční stanice",
+        "Lahošť",
+        "Teplice, Hudcov, Panorama",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, nemocnice",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Alejní",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, čerpací stanice",
+        "Srbice",
+        "Krupka, rozcestí",
+        "Krupka, průmyslová zóna II",
+        "Krupka, Bohosudov, železniční stanice",
+        "Krupka, Bohosudov, Dlouhá",
+        "Krupka, Bohosudov, městský úřad",
+        "Krupka, Bohosudov, Komenského",
+        "Krupka, Maršov, škola",
+        "Krupka, Unčín, U parku",
+        "Krupka, Unčín, U Lípy"
+       ],
+       "rt": 60,
+       "knot": "Osek, Národní dům",
+       "knot_rt": 2
+      },
+      {
+       "fr": "Krupka, Unčín, U Lípy",
+       "to": "Osek, sídliště",
+       "at": [
+        16
+       ],
+       "lay": 2,
+       "lines": [
+        "486"
+       ],
+       "stops": [
+        "Krupka, Unčín, U Lípy",
+        "Krupka, Unčín, U parku",
+        "Krupka, Maršov, škola",
+        "Krupka, Bohosudov, Komenského",
+        "Krupka, Bohosudov, městský úřad",
+        "Krupka, Bohosudov, Dlouhá",
+        "Krupka, Bohosudov, železniční stanice",
+        "Krupka, průmyslová zóna II",
+        "Krupka, rozcestí",
+        "Srbice",
+        "Teplice, Trnovany, čerpací stanice",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Alejní",
+        "Teplice, Zámecká zahrada",
+        "Teplice, nemocnice",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Hudcov, Panorama",
+        "Lahošť",
+        "Duchcov, železniční stanice",
+        "Duchcov, Teplická",
+        "Duchcov, Osecká",
+        "Duchcov, nemocnice",
+        "Duchcov, koupaliště",
+        "Háj u Duchcova, Dolní Háj železniční zastávka",
+        "Háj u Duchcova, Dolní Háj rozcestí",
+        "Osek, Kolonie",
+        "Osek, Zbrojnice",
+        "Osek, náměstí",
+        "Osek, Národní dům",
+        "Osek, sídliště"
+       ],
+       "rt": 60,
+       "core_to": "Osek, Národní dům"
+      }
+     ],
+     "why": "Every 30, 9 buses instead of 10 on two lines apart. As 485 Osek, sídliště :18 and :48 to Soběchleby, točna, 64 minutes; Soběchleby, točna :29 and :59 back, 64 minutes. As 486 Osek, sídliště :05 and :35 to Unčín, U Lípy, 60 minutes; Unčín, U Lípy :16 and :46 back, 60 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "486": {
+   "core": [
+    "Osek, sídliště",
+    "Duchcov, nemocnice",
+    "Teplice, Hlavní nádraží",
+    "Krupka, Bohosudov, železniční stanice",
+    "Krupka, Unčín, U Lípy"
+   ],
+   "note": "It is on the card of 485.",
+   "sim": []
+  },
+  "488": {
+   "core": [
+    "Duchcov, nemocnice",
+    "Teplice, Hlavní nádraží",
+    "Krupka, rozcestí",
+    "Chlumec",
+    "Ústí nad Labem, Severní Terasa"
+   ],
+   "note": "Duchcov – Jeníkov – Řetenice – Teplice – Olympia – Přestanov – Chlumec – Ústí nad Labem, Severní Terasa every hour, on the real minutes. The real 19:16 and 20:18 from Ústí run on to Osek, sídliště.",
+   "sim": [
+    {
+     "name": "488",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Duchcov, nemocnice",
+       "to": "Ústí nad Labem, Severní Terasa",
+       "at": [
+        28
+       ],
+       "lay": 2,
+       "stops": [
+        "Duchcov, nemocnice",
+        "Duchcov, Osecká",
+        "Duchcov, Teplická",
+        "Duchcov, železniční stanice",
+        "Lahošť",
+        "Jeníkov, náměstí",
+        "Jeníkov, Oldřichov, obecní úřad",
+        "Jeníkov, Oldřichov",
+        "Jeníkov, Oldřichov, rozcestí železniční stanice",
+        "Košťany, Kamenný pahorek",
+        "Újezdeček, Dukla rozcestí",
+        "Újezdeček, náměstí",
+        "Teplice, Řetenice, Sklářská",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, nemocnice",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Alejní",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, čerpací stanice",
+        "Teplice, Olympia",
+        "Krupka, rozcestí",
+        "Krupka, Soběchleby",
+        "Přestanov",
+        "Chlumec",
+        "Chlumec, železniční přejezd",
+        "Ústí nad Labem, Všebořice, U Českého Újezdu",
+        "Ústí nad Labem, Všebořice, obchodní centrum",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, pod Holoměří",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Severní Terasa"
+       ],
+       "rt": 72
+      },
+      {
+       "fr": "Ústí nad Labem, Severní Terasa",
+       "to": "Duchcov, nemocnice",
+       "at": [
+        12
+       ],
+       "lay": 2,
+       "stops": [
+        "Ústí nad Labem, Severní Terasa",
+        "Ústí nad Labem, Masarykova nemocnice",
+        "Ústí nad Labem, Bukov, sanatorium",
+        "Ústí nad Labem, pod Holoměří",
+        "Ústí nad Labem, Bukov rondel",
+        "Ústí nad Labem, Lipová",
+        "Ústí nad Labem, Podhoří",
+        "Ústí nad Labem, Všebořice, U Českého Újezdu",
+        "Chlumec, železniční přejezd",
+        "Chlumec",
+        "Přestanov",
+        "Krupka, Soběchleby",
+        "Krupka, rozcestí",
+        "Teplice, Olympia",
+        "Teplice, Trnovany, čerpací stanice",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Alejní",
+        "Teplice, Zámecká zahrada",
+        "Teplice, nemocnice",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Řetenice, Sklářská",
+        "Újezdeček, náměstí",
+        "Újezdeček, Dukla rozcestí",
+        "Košťany, Kamenný pahorek",
+        "Jeníkov, Oldřichov, rozcestí železniční stanice",
+        "Jeníkov, Oldřichov, Barbora",
+        "Jeníkov, Oldřichov",
+        "Jeníkov, Oldřichov, obecní úřad",
+        "Jeníkov, náměstí",
+        "Lahošť",
+        "Duchcov, železniční stanice",
+        "Duchcov, Teplická",
+        "Duchcov, Osecká",
+        "Duchcov, nemocnice"
+       ],
+       "rt": 71
+      }
+     ],
+     "why": "Every 60, 3 buses: Duchcov, nemocnice :28 to Ústí nad Labem, 72 minutes; Ústí nad Labem :12 back, 71 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "490": {
+   "core": [
+    "Dubí, Krušnohorská",
+    "Teplice, Hlavní nádraží",
+    "Modlany",
+    "Teplice, Benešovo náměstí",
+    "Krupka, stadion",
+    "Krupka, Vrchoslav, točna"
+   ],
+   "note": "490 Dubí – Mstišov – Teplice – Srbice – Modlany – Kvítkov – Teplice, Benešovo náměstí and back the same way, and 483 Teplice – Trnovany – Sobědruhy – Krupka – Vrchoslav, both every hour, on the real minutes. At Benešovo náměstí everyone gets off and the bus goes on as the other line 1 minute later, as the real ones do. In the timetable each round of 490 is two trips that meet at Modlany in the same minute; it is one bus. One real 483 each way goes by Rudné doly instead of the stop Sobědruhy.",
+   "sim": [
+    {
+     "name": "490 + 483",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Dubí, Krušnohorská",
+       "to": "Teplice, Benešovo náměstí",
+       "at": [
+        36
+       ],
+       "lay": 2,
+       "core_to": "Modlany",
+       "stops": [
+        "Dubí, Krušnohorská",
+        "Dubí, Mstišov, Dvojhradí",
+        "Dubí, Mstišov, Školní",
+        "Dubí, Mstišov, náměstí",
+        "Dubí, Pozorka, náměstí",
+        "Dubí, Pozorka, sklárna",
+        "Dubí, Pozorka, Lesní brána",
+        "Teplice, Lesní brána, nádraží",
+        "Teplice, Dubská",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Modlanská",
+        "Teplice, Trnovany, Somet",
+        "Srbice, Staré Srbice",
+        "Modlany",
+        "Modlany, náměstí",
+        "Modlany, Věšťany",
+        "Modlany, Suché",
+        "Modlany, Kvítkov",
+        "Modlany, Kvítkov, Za Kvítkovem",
+        "Modlany, Drahkov",
+        "Teplice, Panorama",
+        "Teplice, Fráni Šrámka",
+        "Teplice, Raisova",
+        "Teplice, Plavecká hala",
+        "Teplice, Jankovcova",
+        "Teplice, Masarykova",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Benešovo náměstí"
+       ],
+       "rt": 55
+      },
+      {
+       "fr": "Teplice, Benešovo náměstí",
+       "to": "Krupka, Vrchoslav, točna",
+       "at": [
+        32
+       ],
+       "lay": 1,
+       "lines": [
+        "483"
+       ],
+       "stops": [
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Pluto",
+        "Teplice, Trnovany, Bohosudovská",
+        "Teplice, Sobědruhy, náměstí",
+        "Teplice, Sobědruhy",
+        "Krupka, stadion",
+        "Krupka, sídliště",
+        "Krupka, U plovárny",
+        "Krupka, škola",
+        "Krupka, Vrchoslav, Horní náměstí",
+        "Krupka, Vrchoslav, točna"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Krupka, Vrchoslav, točna",
+       "to": "Teplice, Benešovo náměstí",
+       "at": [
+        57
+       ],
+       "lay": 2,
+       "lines": [
+        "483"
+       ],
+       "stops": [
+        "Krupka, Vrchoslav, točna",
+        "Krupka, Vrchoslav, Horní náměstí",
+        "Krupka, škola",
+        "Krupka, U plovárny",
+        "Krupka, sídliště",
+        "Krupka, stadion",
+        "Teplice, Sobědruhy",
+        "Teplice, Sobědruhy, náměstí",
+        "Teplice, Trnovany, Bohosudovská",
+        "Teplice, Trnovany, Pluto",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Benešovo náměstí"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Teplice, Benešovo náměstí",
+       "to": "Dubí, Krušnohorská",
+       "at": [
+        24
+       ],
+       "lay": 1,
+       "core_to": "Modlany",
+       "stops": [
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Masarykova",
+        "Teplice, Jankovcova",
+        "Teplice, Plavecká hala",
+        "Teplice, Raisova",
+        "Teplice, Fráni Šrámka",
+        "Teplice, Panorama",
+        "Modlany, Drahkov",
+        "Modlany, Kvítkov, Za Kvítkovem",
+        "Modlany, Kvítkov",
+        "Modlany, Suché",
+        "Modlany, Věšťany",
+        "Modlany, náměstí",
+        "Modlany",
+        "Srbice, Staré Srbice",
+        "Teplice, Trnovany, Somet",
+        "Teplice, Trnovany, Modlanská",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Dubská",
+        "Teplice, Lesní brána, nádraží",
+        "Dubí, Pozorka, Lesní brána",
+        "Dubí, Pozorka, sklárna",
+        "Dubí, Pozorka, náměstí",
+        "Dubí, Mstišov, náměstí",
+        "Dubí, Mstišov, Školní",
+        "Dubí, Mstišov",
+        "Dubí, Mstišov, Dvojhradí",
+        "Dubí, Krušnohorská"
+       ],
+       "rt": 52
+      }
+     ],
+     "why": "Every 60, 3 buses instead of 4 on two lines apart. As 490 Dubí, Krušnohorská :36 to Benešovo náměstí, 55 minutes, at Modlany :07; as 483 Benešovo náměstí :32 to Vrchoslav, 23 minutes; Vrchoslav :57 back, 26 minutes; as 490 Benešovo náměstí :24 to Krušnohorská, 52 minutes, at Modlany :47."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "491": {
+   "core": [
+    "Dubí, lázně",
+    "Novosedlice, pošta",
+    "Teplice, Hlavní nádraží",
+    "Duchcov, nemocnice",
+    "Košťany, náměstí",
+    "Košťany, Střelná, sídliště"
+   ],
+   "note": "491 Dubí – Novosedlice – Teplice – Lahošť – Duchcov and 492 Dubí – Bystřice – Novosedlice – Teplice – Košťany – Střelná, each every half hour. At Dubí, lázně everyone gets off and the bus goes on as the other line, as the real ones do. 492 from Dubí runs 2 minutes later than the real one, which gives the bus 2 minutes to turn; all others are on the real minutes. With 486 there is a bus about every quarter of an hour between Teplice and Duchcov, with 485 between Teplice and Košťany; 491 and 492 together make one between Novosedlice and Teplice. Simplified: the real buses run every half hour from 13:06 to 17:04 (491) and from 13:17 to 16:48 (492) and every hour before and after that. The hourly 491 goes on to Osek, where here 486 runs every half hour; from 18:00 492 goes on to Hrob, which has 485 and 524.",
+   "sim": [
+    {
+     "name": "491 + 492",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Dubí, lázně",
+       "to": "Duchcov, nemocnice",
+       "at": [
+        6
+       ],
+       "lay": 2,
+       "stops": [
+        "Dubí, lázně",
+        "Dubí, kostel",
+        "Dubí, škola",
+        "Dubí, městský úřad",
+        "Dubí, čerpací stanice",
+        "Dubí, Rudolfova huť",
+        "Dubí, Pozorka",
+        "Dubí, Pozorka, supermarket",
+        "Dubí, Pozorka, Novosedlická",
+        "Dubí, Pozorka, závod",
+        "Novosedlice, hřbitov",
+        "Novosedlice, pošta",
+        "Novosedlice, Lípa",
+        "Teplice, Dopravní podnik",
+        "Teplice, Městské sály",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Alejní",
+        "Teplice, Zámecká zahrada",
+        "Teplice, nemocnice",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Hudcov, Panorama",
+        "Lahošť",
+        "Duchcov, železniční stanice",
+        "Duchcov, Teplická",
+        "Duchcov, Osecká",
+        "Duchcov, nemocnice"
+       ],
+       "rt": 44
+      },
+      {
+       "fr": "Duchcov, nemocnice",
+       "to": "Dubí, lázně",
+       "at": [
+        2
+       ],
+       "lay": 2,
+       "stops": [
+        "Duchcov, nemocnice",
+        "Duchcov, Osecká",
+        "Duchcov, Teplická",
+        "Duchcov, železniční stanice",
+        "Lahošť",
+        "Teplice, Hudcov, Panorama",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, nemocnice",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Alejní",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Městské sály",
+        "Teplice, Dopravní podnik",
+        "Novosedlice, Lípa",
+        "Novosedlice, pošta",
+        "Novosedlice, hřbitov",
+        "Dubí, Pozorka, závod",
+        "Dubí, Pozorka, Novosedlická",
+        "Dubí, Pozorka, supermarket",
+        "Dubí, Pozorka",
+        "Dubí, Rudolfova huť",
+        "Dubí, čerpací stanice",
+        "Dubí, Ruská",
+        "Dubí, městský úřad",
+        "Dubí, škola",
+        "Dubí, kostel",
+        "Dubí, lázně"
+       ],
+       "rt": 45
+      },
+      {
+       "fr": "Dubí, lázně",
+       "to": "Košťany, Střelná, sídliště",
+       "at": [
+        19
+       ],
+       "lay": 2,
+       "lines": [
+        "492"
+       ],
+       "stops": [
+        "Dubí, lázně",
+        "Dubí, kostel",
+        "Dubí, škola",
+        "Dubí, městský úřad",
+        "Dubí, Krušnohorská",
+        "Dubí, porcelánka",
+        "Dubí, Bystřice, Tovární II",
+        "Dubí, Bystřice, Tovární I",
+        "Dubí, Bystřice, Dlouhá",
+        "Dubí, Bystřice, Boženy Němcové",
+        "Dubí, Bystřice, papírny",
+        "Novosedlice, SEKO",
+        "Novosedlice, Bystřická",
+        "Novosedlice, pošta",
+        "Novosedlice, Lípa",
+        "Teplice, Dopravní podnik",
+        "Teplice, Městské sály",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Alejní",
+        "Teplice, Zámecká zahrada",
+        "Teplice, nemocnice",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Hudcov, Panorama",
+        "Košťany, Kamenný pahorek",
+        "Košťany, vjezd",
+        "Košťany, náměstí",
+        "Košťany, Střelná, Zátiší",
+        "Košťany, Střelná, u kapličky",
+        "Košťany, Střelná, sídliště"
+       ],
+       "rt": 48
+      },
+      {
+       "fr": "Košťany, Střelná, sídliště",
+       "to": "Dubí, lázně",
+       "at": [
+        17
+       ],
+       "lay": 2,
+       "lines": [
+        "492"
+       ],
+       "stops": [
+        "Košťany, Střelná, sídliště",
+        "Košťany, Střelná, u kapličky",
+        "Košťany, Střelná, Zátiší",
+        "Košťany, náměstí",
+        "Košťany, vjezd",
+        "Košťany, Kamenný pahorek",
+        "Teplice, Hudcov, Panorama",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, nemocnice",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Alejní",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Městské sály",
+        "Teplice, Dopravní podnik",
+        "Novosedlice, Lípa",
+        "Novosedlice, pošta",
+        "Novosedlice, Bystřická",
+        "Novosedlice, SEKO",
+        "Dubí, Bystřice, papírny",
+        "Dubí, Bystřice, Boženy Němcové",
+        "Dubí, Bystřice, Dlouhá",
+        "Dubí, Bystřice, Tovární I",
+        "Dubí, Bystřice, Tovární II",
+        "Dubí, porcelánka",
+        "Dubí, Krušnohorská",
+        "Dubí, městský úřad",
+        "Dubí, škola",
+        "Dubí, kostel",
+        "Dubí, lázně"
+       ],
+       "rt": 47
+      }
+     ],
+     "why": "Every 30, 7 buses instead of 8 on two lines apart. As 491 Dubí, lázně :06 and :36 to Duchcov, nemocnice, 44 minutes; Duchcov, nemocnice :02 and :32 back, 45 minutes. As 492 Dubí, lázně :19 and :49 to Střelná, sídliště, 48 minutes; Střelná, sídliště :17 and :47 back, 47 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "492": {
+   "core": [
+    "Dubí, lázně",
+    "Novosedlice, pošta",
+    "Teplice, Hlavní nádraží",
+    "Košťany, náměstí",
+    "Košťany, Střelná, sídliště"
+   ],
+   "note": "It is on the card of 491.",
+   "sim": []
+  },
+  "493": {
+   "core": [
+    "Teplice, Hlavní nádraží",
+    "Hrob",
+    "Mikulov",
+    "Moldava, Dolní Moldava"
+   ],
+   "note": "Teplice – Hrob – Mikulov – Nové Město – Moldava. The trains to Moldava run at weekends and on some working days, not on this one. The real buses leave Teplice at 12:13, 14:30, 17:13 and 19:58 (this one only to Mikulov; it has no slot) and Moldava at 13:00, 15:50 and 17:58. The real 13:00 from Moldava runs on to the industrial zone III at Krupka (14:06); the next one to Moldava starts there at 14:10.",
+   "sim": [
+    {
+     "name": "493",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Teplice, Hlavní nádraží",
+       "to": "Moldava, Dolní Moldava",
+       "at": [
+        "12:13",
+        "14:30",
+        "17:13"
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Hlavní nádraží",
+        "Teplice, Křižíkova",
+        "Teplice, Libušina",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Hudcov, Panorama",
+        "Košťany, Kamenný pahorek",
+        "Košťany, vjezd",
+        "Košťany, náměstí",
+        "Košťany, Střelná, Zátiší",
+        "Košťany, Střelná",
+        "Hrob, Mlýny",
+        "Hrob",
+        "Hrob, Mlýny",
+        "Hrob, Mlýny, závod",
+        "Hrob, Mlýny, myslivna",
+        "Mikulov, mlýn",
+        "Mikulov",
+        "Mikulov, chata Vitiška",
+        "Moldava, Nové Město, rozcestí",
+        "Moldava, Nové Město",
+        "Moldava, myslivna",
+        "Moldava, rozcestí Fláje",
+        "Moldava, rozcestí státní hranice",
+        "Moldava, u hřiště",
+        "Moldava, Dolní Moldava"
+       ],
+       "rt": 46,
+       "only": [
+        "12:13",
+        "14:30",
+        "17:13"
+       ]
+      },
+      {
+       "fr": "Moldava, Dolní Moldava",
+       "to": "Teplice, Hlavní nádraží",
+       "at": [
+        "13:01",
+        "15:50",
+        "18:01"
+       ],
+       "lay": 2,
+       "only": [
+        "13:00",
+        "15:50",
+        "17:58"
+       ],
+       "stops": [
+        "Moldava, Dolní Moldava",
+        "Moldava, u hřiště",
+        "Moldava, rozcestí státní hranice",
+        "Moldava, rozcestí Fláje",
+        "Moldava, myslivna",
+        "Moldava, Nové Město",
+        "Moldava, Nové Město, rozcestí",
+        "Mikulov, chata Vitiška",
+        "Mikulov",
+        "Mikulov, mlýn",
+        "Hrob, Mlýny, myslivna",
+        "Hrob, Mlýny, závod",
+        "Hrob, Mlýny",
+        "Hrob",
+        "Hrob, Mlýny",
+        "Košťany, Střelná",
+        "Košťany, Střelná, Zátiší",
+        "Košťany, náměstí",
+        "Košťany, vjezd",
+        "Košťany, Kamenný pahorek",
+        "Teplice, Hudcov, Panorama",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Libušina",
+        "Teplice, Křižíkova",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží"
+       ],
+       "rt": 52
+      }
+     ],
+     "why": "The real departures, every 480, 1 bus: Teplice 12:13, 14:30, 17:13 to Dolní Moldava, 46 minutes; Dolní Moldava 13:01, 15:50, 18:01 back, 52 minutes. The real 13:00 and 17:58 leave 1 and 3 minutes later here, so that one bus is enough.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "494": {
+   "core": [
+    "Teplice, Benešovo náměstí",
+    "Teplice, Hlavní nádraží",
+    "Novosedlice, pošta",
+    "Proboštov, Přítkov",
+    "Dubí, Krušnohorská"
+   ],
+   "note": "Teplice – Novosedlice – Proboštov – Přítkov – Drahůnky – Běhánky – Dubí. Simplified: every hour all afternoon; the real buses run at these minutes from 13:28 to 16:58, four each way.",
+   "sim": [
+    {
+     "name": "494",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Teplice, Benešovo náměstí",
+       "to": "Dubí, Krušnohorská",
+       "at": [
+        28
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Městské sály",
+        "Teplice, Dopravní podnik",
+        "Novosedlice, Lípa",
+        "Novosedlice, pošta",
+        "Novosedlice, škola",
+        "Proboštov, teplárna",
+        "Proboštov, škola",
+        "Proboštov, náměstí",
+        "Proboštov, Přítkovská",
+        "Proboštov",
+        "Proboštov, Přítkov",
+        "Dubí, Drahůnky",
+        "Dubí, Běhánky, Dubská",
+        "Dubí, Běhánky, Pod návrším",
+        "Dubí, Bystřice, Dlouhá",
+        "Dubí, Bystřice, Tovární I",
+        "Dubí, Bystřice, Tovární II",
+        "Dubí, porcelánka",
+        "Dubí, Krušnohorská"
+       ],
+       "rt": 29
+      },
+      {
+       "fr": "Dubí, Krušnohorská",
+       "to": "Teplice, Benešovo náměstí",
+       "at": [
+        58
+       ],
+       "lay": 1,
+       "stops": [
+        "Dubí, Krušnohorská",
+        "Dubí, Běhánky, Dubská",
+        "Dubí, Drahůnky",
+        "Proboštov, Přítkov",
+        "Proboštov, Přítkovská",
+        "Proboštov, náměstí",
+        "Proboštov, škola",
+        "Proboštov, teplárna",
+        "Novosedlice, škola",
+        "Novosedlice, pošta",
+        "Novosedlice, Lípa",
+        "Teplice, Dopravní podnik",
+        "Teplice, Městské sály",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Benešovo náměstí"
+       ],
+       "rt": 27
+      }
+     ],
+     "why": "Every 60, 1 bus: Benešovo náměstí :28 to Dubí, Krušnohorská, 29 minutes; Dubí, Krušnohorská :58 back, 27 minutes. It turns at Krušnohorská in 1 minute, as in the timetable."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "101": {
+   "core": [
+    "Teplice, Nová Ves",
+    "Teplice, Benešovo náměstí",
+    "Teplice, Trnovany, Policie ČR",
+    "Teplice, Anger"
+   ],
+   "note": "Trolleybus Nová Ves – Benešovo náměstí – Šanov – Trnovany – Anger every half hour, on the real minutes. The real 19:24, 20:12 and 21:12 run on to Olympia.",
+   "sim": [
+    {
+     "name": "MHD Teplice 101",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Teplice, Nová Ves",
+       "to": "Teplice, Anger",
+       "at": [
+        24
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Nová Ves",
+        "Teplice, Javorová",
+        "Teplice, Topolová",
+        "Teplice, Bílá cesta",
+        "Teplice, Slovenská",
+        "Teplice, Třešňovka",
+        "Teplice, Opavská",
+        "Teplice, Bílinská",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Alejní",
+        "Teplice, Benešovo náměstí",
+        "Teplice, divadlo",
+        "Teplice, Císařské lázně",
+        "Teplice, Pražská",
+        "Teplice, Kamenné lázně",
+        "Teplice, Nové lázně",
+        "Teplice, Šanov I lázně",
+        "Teplice, Plavecká hala",
+        "Teplice, Jankovcova",
+        "Teplice, U Vlastního krbu",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany, Červený kostel",
+        "Teplice, Městské sály",
+        "Teplice, Havířská",
+        "Teplice, Luna",
+        "Teplice, Anger"
+       ],
+       "rt": 34
+      },
+      {
+       "fr": "Teplice, Anger",
+       "to": "Teplice, Nová Ves",
+       "at": [
+        5
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Anger",
+        "Teplice, Luna",
+        "Teplice, Havířská",
+        "Teplice, Městské sály",
+        "Teplice, Trnovany, Červený kostel",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Jankovcova",
+        "Teplice, Plavecká hala",
+        "Teplice, Šanov I lázně",
+        "Teplice, Nové lázně",
+        "Teplice, Kamenné lázně",
+        "Teplice, Pražská",
+        "Teplice, divadlo",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Alejní",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Bílinská",
+        "Teplice, Opavská",
+        "Teplice, Třešňovka",
+        "Teplice, Slovenská",
+        "Teplice, Bílá cesta",
+        "Teplice, Topolová",
+        "Teplice, Javorová",
+        "Teplice, Nová Ves"
+       ],
+       "rt": 35
+      }
+     ],
+     "why": "Every 30, 3 trolleybuses: Nová Ves :24 and :54 to Anger, 34 minutes; Anger :05 and :35 back, 35 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "102": {
+   "core": [
+    "Teplice, Hudcov",
+    "Teplice, Benešovo náměstí",
+    "Teplice, Hlavní nádraží",
+    "Teplice, Šanov II",
+    "Teplice, Olympia",
+    "Teplice, Srbická"
+   ],
+   "note": "Trolleybus Hudcov – Řetenice – Benešovo náměstí – main station – Šanov II – Trnovany – Sobědruhy – Olympia every half hour, on the real minutes. Everyone gets off at Olympia; the trolleybus starts back from Srbická, one stop before it.",
+   "sim": [
+    {
+     "name": "MHD Teplice 102",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Teplice, Hudcov",
+       "to": "Teplice, Olympia",
+       "at": [
+        2
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Hudcov",
+        "Teplice, Hudcov, Výšina",
+        "Teplice, Hudcov, Panorama",
+        "Teplice, Řetenice, V Břízkách",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Řetenice, Perla",
+        "Teplice, nemocnice",
+        "Teplice, Mariánský dvůr",
+        "Teplice, Bílinská",
+        "Teplice, Bystřanská u přejezdu",
+        "Teplice, Valy",
+        "Teplice, Císařské lázně",
+        "Teplice, divadlo",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Masarykova",
+        "Teplice, Jankovcova",
+        "Teplice, Plavecká hala",
+        "Teplice, Doubravská",
+        "Teplice, Šanov II",
+        "Teplice, Šanov II Trnovanská",
+        "Teplice, Trnovany, Somet",
+        "Teplice, Trnovany, Modlanská",
+        "Teplice, Trnovany, Pluto",
+        "Teplice, Trnovany, Bohosudovská",
+        "Teplice, Maršovská",
+        "Teplice, Sobědruhy, náměstí",
+        "Teplice, Srbická",
+        "Teplice, Olympia"
+       ],
+       "rt": 47
+      },
+      {
+       "fr": "Teplice, Olympia",
+       "to": "Teplice, Srbická",
+       "untimed": true,
+       "rt": 3,
+       "stops": [
+        "Teplice, Olympia",
+        "Teplice, Srbická"
+       ],
+       "note": "empty, everyone gets off before it"
+      },
+      {
+       "fr": "Teplice, Srbická",
+       "to": "Teplice, Hudcov",
+       "at": [
+        26
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Srbická",
+        "Teplice, Olympia",
+        "Teplice, Sobědruhy, náměstí",
+        "Teplice, Maršovská",
+        "Teplice, Trnovany, Bohosudovská",
+        "Teplice, Trnovany, Pluto",
+        "Teplice, Trnovany, Modlanská",
+        "Teplice, Trnovany, Somet",
+        "Teplice, Šanov II Trnovanská",
+        "Teplice, Šanov II",
+        "Teplice, Doubravská",
+        "Teplice, Plavecká hala",
+        "Teplice, Jankovcova",
+        "Teplice, Masarykova",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Benešovo náměstí",
+        "Teplice, divadlo",
+        "Teplice, Císařské lázně",
+        "Teplice, Valy",
+        "Teplice, Bystřanská u přejezdu",
+        "Teplice, Bílinská",
+        "Teplice, okresní soud",
+        "Teplice, Mariánský dvůr",
+        "Teplice, nemocnice",
+        "Teplice, Řetenice, Perla",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Řetenice, V Břízkách",
+        "Teplice, Hudcov, Panorama",
+        "Teplice, Hudcov, Výšina",
+        "Teplice, Hudcov"
+       ],
+       "rt": 50
+      }
+     ],
+     "why": "Every 30, 4 trolleybuses: Hudcov :02 and :32 to Olympia, 47 minutes; empty to Srbická; Srbická :26 and :56 back, 50 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "103": {
+   "core": [
+    "Teplice, Prosetice",
+    "Teplice, Benešovo náměstí",
+    "Teplice, Hlavní nádraží",
+    "Teplice, Šanov II"
+   ],
+   "note": "Trolleybus Prosetice – Benešovo náměstí – main station – Trnovany – Šanov II every half hour, on the real minutes. From 19:00 the real ones run on to Panorama, where 104 and 108 go.",
+   "sim": [
+    {
+     "name": "MHD Teplice 103",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Teplice, Prosetice",
+       "to": "Teplice, Šanov II",
+       "at": [
+        29
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Prosetice",
+        "Teplice, Prosetice, sídliště",
+        "Teplice, Prosetice, škola",
+        "Teplice, Pražská",
+        "Teplice, divadlo",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Masarykova",
+        "Teplice, U Vlastního krbu",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Modlanská",
+        "Teplice, Trnovany, Somet",
+        "Teplice, Šanov II Trnovanská",
+        "Teplice, Šanov II"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Teplice, Šanov II",
+       "to": "Teplice, Prosetice",
+       "at": [
+        8
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Šanov II",
+        "Teplice, Šanov II Trnovanská",
+        "Teplice, Trnovany, Somet",
+        "Teplice, Trnovany, Modlanská",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Masarykova",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Benešovo náměstí",
+        "Teplice, divadlo",
+        "Teplice, Císařské lázně",
+        "Teplice, Pražská",
+        "Teplice, Prosetice, škola",
+        "Teplice, Prosetice, sídliště",
+        "Teplice, Prosetice"
+       ],
+       "rt": 27
+      }
+     ],
+     "why": "Every 30, 3 trolleybuses: Prosetice :29 and :59 to Šanov II, 26 minutes; Šanov II :08 and :38 back, 27 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "104": {
+   "core": [
+    "Teplice, Panorama",
+    "Teplice, Benešovo náměstí",
+    "Teplice, nemocnice",
+    "Teplice, Řetenice, Tolstého"
+   ],
+   "note": "Trolleybus Panorama – Šanov – Benešovo náměstí – hospital – Řetenice every half hour, on the real minutes. Until 13:30 the real ones turn at the hospital.",
+   "sim": [
+    {
+     "name": "MHD Teplice 104",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Teplice, Panorama",
+       "to": "Teplice, Řetenice, Tolstého",
+       "at": [
+        2
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Panorama",
+        "Teplice, Šanov II škola",
+        "Teplice, Fráni Šrámka",
+        "Teplice, Areál Labe",
+        "Teplice, Doubravská",
+        "Teplice, Plavecká hala",
+        "Teplice, Jankovcova",
+        "Teplice, Masarykova",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Alejní",
+        "Teplice, Zámecká zahrada",
+        "Teplice, okresní soud",
+        "Teplice, Mariánský dvůr",
+        "Teplice, nemocnice",
+        "Teplice, Řetenice, Perla",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Řetenice, Sklářská",
+        "Teplice, Řetenice, Tolstého"
+       ],
+       "rt": 27
+      },
+      {
+       "fr": "Teplice, Řetenice, Tolstého",
+       "to": "Teplice, Panorama",
+       "at": [
+        21
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Řetenice, Tolstého",
+        "Teplice, Řetenice, Sklářská",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Řetenice, Perla",
+        "Teplice, nemocnice",
+        "Teplice, Mariánský dvůr",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Alejní",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Masarykova",
+        "Teplice, Jankovcova",
+        "Teplice, Plavecká hala",
+        "Teplice, Doubravská",
+        "Teplice, Areál Labe",
+        "Teplice, Fráni Šrámka",
+        "Teplice, Šanov II škola",
+        "Teplice, Panorama"
+       ],
+       "rt": 25
+      }
+     ],
+     "why": "Every 30, 3 trolleybuses: Panorama :02 and :32 to Řetenice, Tolstého, 27 minutes; Řetenice, Tolstého :21 and :51 back, 25 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "105": {
+   "core": [
+    "Teplice, Řetenice, Tolstého",
+    "Teplice, nemocnice",
+    "Teplice, Benešovo náměstí",
+    "Teplice, Anger"
+   ],
+   "note": "Trolleybus Řetenice – hospital – Benešovo náměstí – Trnovany – Anger every half hour, and between two rounds the same trolleybus runs as 107 to Prosetice. Both on the real minutes. At Řetenice, Tolstého everyone gets off: the 107 comes in 3 minutes before the 105 leaves, and the 105 5 minutes before the 107.",
+   "sim": [
+    {
+     "name": "MHD Teplice 105 + 107",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Teplice, Řetenice, Tolstého",
+       "to": "Teplice, Anger",
+       "at": [
+        10
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Řetenice, Tolstého",
+        "Teplice, Řetenice, Sklářská",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Řetenice, Perla",
+        "Teplice, nemocnice",
+        "Teplice, Mariánský dvůr",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Alejní",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Masarykova",
+        "Teplice, U Vlastního krbu",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Pluto",
+        "Teplice, Májová",
+        "Teplice, Luna",
+        "Teplice, Anger"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Teplice, Anger",
+       "to": "Teplice, Řetenice, Tolstého",
+       "at": [
+        25
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Anger",
+        "Teplice, Luna",
+        "Teplice, Trnovany, Pluto",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Masarykova",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Alejní",
+        "Teplice, Zámecká zahrada",
+        "Teplice, okresní soud",
+        "Teplice, Mariánský dvůr",
+        "Teplice, nemocnice",
+        "Teplice, Řetenice, Perla",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Řetenice, Sklářská",
+        "Teplice, Řetenice, Tolstého"
+       ],
+       "rt": 27
+      },
+      {
+       "fr": "Teplice, Řetenice, Tolstého",
+       "to": "Teplice, Prosetice",
+       "at": [
+        27
+       ],
+       "lay": 2,
+       "lines": [
+        "107"
+       ],
+       "stops": [
+        "Teplice, Řetenice, Tolstého",
+        "Teplice, Řetenice, Sklářská",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Řetenice, Perla",
+        "Teplice, nemocnice",
+        "Teplice, Mariánský dvůr",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Alejní",
+        "Teplice, Benešovo náměstí",
+        "Teplice, divadlo",
+        "Teplice, Císařské lázně",
+        "Teplice, Pražská",
+        "Teplice, Prosetice, škola",
+        "Teplice, Prosetice, sídliště",
+        "Teplice, Prosetice"
+       ],
+       "rt": 23
+      },
+      {
+       "fr": "Teplice, Prosetice",
+       "to": "Teplice, Řetenice, Tolstého",
+       "at": [
+        14
+       ],
+       "lay": 2,
+       "lines": [
+        "107"
+       ],
+       "stops": [
+        "Teplice, Prosetice",
+        "Teplice, Prosetice, sídliště",
+        "Teplice, Prosetice, škola",
+        "Teplice, Pražská",
+        "Teplice, divadlo",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Alejní",
+        "Teplice, Zámecká zahrada",
+        "Teplice, okresní soud",
+        "Teplice, Mariánský dvůr",
+        "Teplice, nemocnice",
+        "Teplice, Řetenice, Perla",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Řetenice, Sklářská",
+        "Teplice, Řetenice, Tolstého"
+       ],
+       "rt": 23
+      }
+     ],
+     "why": "Every 30, 5 trolleybuses instead of 6 on two lines apart. As 105 Řetenice, Tolstého :10 and :40 to Anger, 26 minutes; Anger :25 and :55 back, 27 minutes. As 107 Řetenice, Tolstého :27 and :57 to Prosetice, 23 minutes; Prosetice :14 and :44 back, 23 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "106": {
+   "core": [
+    "Teplice, Nová Ves",
+    "Teplice, nemocnice",
+    "Teplice, Benešovo náměstí",
+    "Teplice, Trnovany, Bohosudovská",
+    "Teplice, Anger",
+    "Proboštov, Přítkov",
+    "Kladruby, náves"
+   ],
+   "note": "Trolleybus Nová Ves – Bílinská – hospital – Benešovo náměstí – Trnovany – Anger every half hour, on the real minutes. A second line runs every two hours from Kladruby to Proboštov, Přítkov; the real trolleybuses go there twice in the afternoon each way. No other line stops at Proboštov, hřiště and železniční zastávka.",
+   "sim": [
+    {
+     "name": "MHD Teplice 106",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Teplice, Nová Ves",
+       "to": "Teplice, Anger",
+       "at": [
+        7
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Nová Ves",
+        "Teplice, Javorová",
+        "Teplice, Topolová",
+        "Teplice, Novoveská",
+        "Teplice, Bílá cesta",
+        "Teplice, Slovenská",
+        "Teplice, Třešňovka",
+        "Teplice, Opavská",
+        "Teplice, Bílinská",
+        "Teplice, okresní soud",
+        "Teplice, Mariánský dvůr",
+        "Teplice, nemocnice",
+        "Teplice, Libušina",
+        "Teplice, Jateční",
+        "Teplice, Hřbitovní",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Masarykova",
+        "Teplice, U Vlastního krbu",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany, Červený kostel",
+        "Teplice, Městské sály",
+        "Teplice, Havířská",
+        "Teplice, Luna",
+        "Teplice, Trnovany, Bohosudovská",
+        "Teplice, Maršovská",
+        "Teplice, Anger"
+       ],
+       "rt": 38
+      },
+      {
+       "fr": "Teplice, Anger",
+       "to": "Teplice, Nová Ves",
+       "at": [
+        16
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Anger",
+        "Teplice, Maršovská",
+        "Teplice, Trnovany, Bohosudovská",
+        "Teplice, Májová",
+        "Teplice, Luna",
+        "Teplice, Havířská",
+        "Teplice, Městské sály",
+        "Teplice, Trnovany, Červený kostel",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Masarykova",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Dubská",
+        "Teplice, Hřbitovní",
+        "Teplice, Jateční",
+        "Teplice, Libušina",
+        "Teplice, nemocnice",
+        "Teplice, Mariánský dvůr",
+        "Teplice, Bílinská",
+        "Teplice, Opavská",
+        "Teplice, Třešňovka",
+        "Teplice, Slovenská",
+        "Teplice, Bílá cesta",
+        "Teplice, Novoveská",
+        "Teplice, Topolová",
+        "Teplice, Javorová",
+        "Teplice, Nová Ves"
+       ],
+       "rt": 43
+      }
+     ],
+     "why": "Every 30, 4 trolleybuses: Nová Ves :07 and :37 to Anger, 38 minutes; Anger :16 and :46 back, 43 minutes."
+    },
+    {
+     "name": "MHD Teplice 106 Proboštov",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Kladruby, náves",
+       "to": "Proboštov, Přítkov",
+       "at": [
+        "12:49"
+       ],
+       "lay": 2,
+       "knot": "Teplice, Nová Ves",
+       "stops": [
+        "Kladruby, náves",
+        "Teplice, Nová Ves",
+        "Teplice, Javorová",
+        "Teplice, Topolová",
+        "Teplice, Novoveská",
+        "Teplice, Bílá cesta",
+        "Teplice, Slovenská",
+        "Teplice, Třešňovka",
+        "Teplice, Opavská",
+        "Teplice, Bílinská",
+        "Teplice, okresní soud",
+        "Teplice, Mariánský dvůr",
+        "Teplice, nemocnice",
+        "Teplice, Libušina",
+        "Teplice, Jateční",
+        "Teplice, Hřbitovní",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Masarykova",
+        "Teplice, U Vlastního krbu",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany, Červený kostel",
+        "Teplice, Městské sály",
+        "Teplice, Havířská",
+        "Teplice, Luna",
+        "Teplice, Trnovany, Bohosudovská",
+        "Teplice, Maršovská",
+        "Proboštov, železniční zastávka",
+        "Proboštov, hřiště",
+        "Proboštov, Přítkovská",
+        "Proboštov",
+        "Proboštov, Přítkov"
+       ],
+       "rt": 47
+      },
+      {
+       "fr": "Proboštov, Přítkov",
+       "to": "Kladruby, náves",
+       "at": [
+        "13:56"
+       ],
+       "lay": 2,
+       "core_to": "Teplice, Nová Ves",
+       "stops": [
+        "Proboštov, Přítkov",
+        "Proboštov, Přítkovská",
+        "Proboštov, hřiště",
+        "Proboštov, železniční zastávka",
+        "Teplice, Maršovská",
+        "Teplice, Trnovany, Bohosudovská",
+        "Teplice, Májová",
+        "Teplice, Luna",
+        "Teplice, Havířská",
+        "Teplice, Městské sály",
+        "Teplice, Trnovany, Červený kostel",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Masarykova",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Mánesovo náměstí",
+        "Teplice, Dubská",
+        "Teplice, Hřbitovní",
+        "Teplice, Jateční",
+        "Teplice, Libušina",
+        "Teplice, nemocnice",
+        "Teplice, Mariánský dvůr",
+        "Teplice, Bílinská",
+        "Teplice, Opavská",
+        "Teplice, Třešňovka",
+        "Teplice, Slovenská",
+        "Teplice, Bílá cesta",
+        "Teplice, Novoveská",
+        "Teplice, Topolová",
+        "Teplice, Javorová",
+        "Teplice, Nová Ves",
+        "Kladruby, náves"
+       ],
+       "rt": 51
+      }
+     ],
+     "why": "Every 120, 1 trolleybus: Kladruby 12:49, 14:49, 16:49, 18:49 to Přítkov, 47 minutes; Přítkov 13:56, 15:56, 17:56, 19:56 back, 51 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "107": {
+   "core": [
+    "Teplice, Řetenice, Tolstého",
+    "Teplice, nemocnice",
+    "Teplice, Benešovo náměstí",
+    "Teplice, Prosetice"
+   ],
+   "note": "It is on the card of 105.",
+   "sim": []
+  },
+  "108": {
+   "core": [
+    "Teplice, Nová Ves",
+    "Teplice, Benešovo náměstí",
+    "Teplice, Trnovany",
+    "Teplice, Šanov II",
+    "Teplice, Panorama"
+   ],
+   "note": "Trolleybus Nová Ves – Benešovo náměstí – Trnovany – Šanov II – Panorama every half hour, on the real minutes.",
+   "sim": [
+    {
+     "name": "MHD Teplice 108",
+     "every": 30,
+     "legs": [
+      {
+       "fr": "Teplice, Nová Ves",
+       "to": "Teplice, Panorama",
+       "at": [
+        9
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Nová Ves",
+        "Teplice, Javorová",
+        "Teplice, Topolová",
+        "Teplice, Bílá cesta",
+        "Teplice, Slovenská",
+        "Teplice, Opavská",
+        "Teplice, Bílinská",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Alejní",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Masarykova",
+        "Teplice, U Vlastního krbu",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Modlanská",
+        "Teplice, Trnovany, Somet",
+        "Teplice, Šanov II Trnovanská",
+        "Teplice, Šanov II",
+        "Teplice, Areál Labe",
+        "Teplice, Fráni Šrámka",
+        "Teplice, Šanov II škola",
+        "Teplice, Panorama"
+       ],
+       "rt": 34
+      },
+      {
+       "fr": "Teplice, Panorama",
+       "to": "Teplice, Nová Ves",
+       "at": [
+        19
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Panorama",
+        "Teplice, Šanov II škola",
+        "Teplice, Fráni Šrámka",
+        "Teplice, Areál Labe",
+        "Teplice, Šanov II",
+        "Teplice, Šanov II Trnovanská",
+        "Teplice, Trnovany, Somet",
+        "Teplice, Trnovany, Modlanská",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Masarykova",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Alejní",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Bílinská",
+        "Teplice, Opavská",
+        "Teplice, Slovenská",
+        "Teplice, Bílá cesta",
+        "Teplice, Topolová",
+        "Teplice, Javorová",
+        "Teplice, Nová Ves"
+       ],
+       "rt": 34
+      }
+     ],
+     "why": "Every 30, 3 trolleybuses: Nová Ves :09 and :39 to Panorama, 34 minutes; Panorama :19 and :49 back, 34 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "109": {
+   "core": [
+    "Teplice, Prosetice",
+    "Teplice, Benešovo náměstí",
+    "Teplice, Hlavní nádraží",
+    "Teplice, Trnovany, Somet",
+    "Teplice, Panorama"
+   ],
+   "note": "Bus Prosetice – Šanov – Benešovo náměstí – main station – Trnovany – Gagarinova – Panorama. Simplified: the real bus runs every hour from Prosetice 12:05 to 15:05 and at 17:05, five times, and four times back.",
+   "sim": [
+    {
+     "name": "MHD Teplice 109",
+     "every": 90,
+     "legs": [
+      {
+       "fr": "Teplice, Prosetice",
+       "to": "Teplice, Panorama",
+       "at": [
+        "15:05"
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Prosetice",
+        "Teplice, Prosetice, železniční zastávka",
+        "Teplice, Prosetice, škola",
+        "Teplice, Pražská",
+        "Teplice, Kamenné lázně",
+        "Teplice, Nové lázně",
+        "Teplice, Šanov I lázně",
+        "Teplice, Plavecká hala",
+        "Teplice, Jankovcova",
+        "Teplice, Masarykova",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, U Vlastního krbu",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, čerpací stanice",
+        "Teplice, Gagarinova",
+        "Teplice, Trnovany, Somet",
+        "Teplice, Šanov II Trnovanská",
+        "Teplice, Šanov II",
+        "Teplice, Areál Labe",
+        "Teplice, Fráni Šrámka",
+        "Teplice, Šanov II škola",
+        "Teplice, Panorama"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Teplice, Panorama",
+       "to": "Teplice, Prosetice",
+       "at": [
+        "15:50"
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Panorama",
+        "Teplice, Šanov II škola",
+        "Teplice, Fráni Šrámka",
+        "Teplice, Areál Labe",
+        "Teplice, Šanov II",
+        "Teplice, Šanov II Trnovanská",
+        "Teplice, Trnovany, Somet",
+        "Teplice, Gagarinova",
+        "Teplice, Trnovany, čerpací stanice",
+        "Teplice, Trnovany",
+        "Teplice, Trnovany, Policie ČR",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Masarykova",
+        "Teplice, Jankovcova",
+        "Teplice, Plavecká hala",
+        "Teplice, Šanov I lázně",
+        "Teplice, Nové lázně",
+        "Teplice, Kamenné lázně",
+        "Teplice, Pražská",
+        "Teplice, Prosetice, škola",
+        "Teplice, Prosetice, železniční zastávka",
+        "Teplice, Prosetice"
+       ],
+       "rt": 36
+      }
+     ],
+     "why": "Every 90, 1 bus: Prosetice 12:05, 13:35, 15:05, 16:35, 18:05, 19:35 to Panorama, 37 minutes; Panorama 12:50, 14:20, 15:50, 17:20, 18:50 back, 36 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "110": {
+   "core": [
+    "Teplice, Doubravická",
+    "Teplice, Hlavní nádraží",
+    "Teplice, Benešovo náměstí",
+    "Teplice, Buzulucká"
+   ],
+   "note": "Bus Doubravická – Panorama – Šanov – main station – Benešovo náměstí – sports hall – Buzulucká every 40 minutes, on the real minutes. On football days it leaves out Na Stínadlech and the sports hall.",
+   "sim": [
+    {
+     "name": "MHD Teplice 110",
+     "every": 40,
+     "legs": [
+      {
+       "fr": "Teplice, Doubravická",
+       "to": "Teplice, Buzulucká",
+       "at": [
+        "15:08"
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Doubravická",
+        "Teplice, Panorama",
+        "Teplice, Pod Doubravkou",
+        "Teplice, Sukova",
+        "Teplice, botanická zahrada",
+        "Teplice, Novákova",
+        "Teplice, Šafaříkova",
+        "Teplice, Šanov I lázně",
+        "Teplice, Zeyerovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Hotel de Saxe",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Alejní",
+        "Teplice, Na Stínadlech",
+        "Teplice, sportovní hala",
+        "Teplice, poliklinika",
+        "Teplice, Bratislavská",
+        "Teplice, Buzulucká"
+       ],
+       "rt": 29
+      },
+      {
+       "fr": "Teplice, Buzulucká",
+       "to": "Teplice, Doubravická",
+       "at": [
+        "14:59"
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Buzulucká",
+        "Teplice, Řetenice, Perla",
+        "Teplice, nemocnice",
+        "Teplice, sportovní hala",
+        "Teplice, Na Stínadlech",
+        "Teplice, Alejní",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Zeyerovo náměstí",
+        "Teplice, Šanov I lázně",
+        "Teplice, Erbenova",
+        "Teplice, Sukova",
+        "Teplice, botanická zahrada",
+        "Teplice, Novákova",
+        "Teplice, Pod Doubravkou",
+        "Teplice, Panorama",
+        "Teplice, Doubravická"
+       ],
+       "rt": 26
+      }
+     ],
+     "why": "Every 40, 2 buses: Doubravická 12:28, 13:08, 13:48, 14:28, 15:08, 15:48, 16:28, 17:08, 17:48, 18:28, 19:08, 19:48 to Buzulucká, 29 minutes; Buzulucká 12:19, 12:59, 13:39, 14:19, 14:59, 15:39, 16:19, 16:59, 17:39, 18:19, 18:59, 19:39 back, 26 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "501": {
+   "core": [
+    "Bílina, autobusové nádraží",
+    "Světec, Chotějovice",
+    "Duchcov, nemocnice",
+    "Osek, Kolonie",
+    "Litvínov, nádraží"
+   ],
+   "note": "It is on the card of 524.",
+   "sim": []
+  },
+  "503": {
+   "core": [
+    "Bílina, autobusové nádraží",
+    "Ledvice, kino",
+    "Hostomice, náměstí",
+    "Ohníč",
+    "Teplice, Hlavní nádraží"
+   ],
+   "note": "Bílina – Ledvice – Hostomice – Ohníč – Kladruby – Teplice, half an hour after 504 on the straight road. Simplified: every hour the whole way. The real buses run between Bílina and Teplice at 13:45 and 15:40 and back at 13:45, 15:45, 16:32 and 19:25; the others turn at Ledvice, Křemýž, Úpoř or Velvěty. The school bus to Úpoř (Bílina 13:00, back at 13:27) and the shift bus of the glassworks at Velvěty (Bílina 5:02, back at 14:14 by Bžany) are two buses in reality; here they are one line.",
+   "sim": [
+    {
+     "name": "503",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Bílina, autobusové nádraží",
+       "to": "Teplice, Hlavní nádraží",
+       "at": [
+        40
+       ],
+       "lay": 2,
+       "core_to": "Hostomice, náměstí",
+       "stops": [
+        "Bílina, autobusové nádraží",
+        "Bílina, požární zbrojnice",
+        "Bílina, sídliště",
+        "Chudeřice, náměstí",
+        "Chudeřice, závod",
+        "Světec, Chotějovice",
+        "Ledvice, kino",
+        "Světec, Chotějovice",
+        "Hostomice, sklárna",
+        "Hostomice, náměstí",
+        "Ohníč, mlýn",
+        "Ohníč",
+        "Ohníč, Karola",
+        "Ohníč, Křemýž",
+        "Ohníč, Pňovičky",
+        "Hostomice, Tuchlov rozcestí",
+        "Kladruby, náves",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží"
+       ],
+       "rt": 43
+      },
+      {
+       "fr": "Teplice, Hlavní nádraží",
+       "to": "Bílina, autobusové nádraží",
+       "at": [
+        45
+       ],
+       "lay": 2,
+       "knot": "Hostomice, náměstí",
+       "stops": [
+        "Teplice, Hlavní nádraží",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Bílinská",
+        "Kladruby, náves",
+        "Hostomice, Tuchlov rozcestí",
+        "Ohníč, Pňovičky",
+        "Ohníč, Křemýž",
+        "Ohníč, Karola",
+        "Ohníč",
+        "Ohníč, mlýn",
+        "Hostomice, náměstí",
+        "Hostomice, sklárna",
+        "Světec, Chotějovice",
+        "Ledvice, kino",
+        "Světec, Chotějovice",
+        "Chudeřice, závod",
+        "Chudeřice, náměstí",
+        "Bílina, sídliště",
+        "Bílina, požární zbrojnice",
+        "Bílina, autobusové nádraží"
+       ],
+       "rt": 44
+      }
+     ],
+     "why": "Every 60, 2 buses: Bílina :40 to Teplice, 43 minutes; Teplice :45 back, 44 minutes."
+    },
+    {
+     "name": "503 Velvěty",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Bílina, autobusové nádraží",
+       "to": "Rtyně nad Bílinou, Velvěty, závod",
+       "at": [
+        "13:00"
+       ],
+       "lay": 2,
+       "core_to": "Hostomice, náměstí",
+       "stops": [
+        "Bílina, autobusové nádraží",
+        "Bílina, požární zbrojnice",
+        "Bílina, sídliště",
+        "Chudeřice, náměstí",
+        "Chudeřice, závod",
+        "Světec, Chotějovice",
+        "Ledvice, kino",
+        "Světec, Chotějovice",
+        "Hostomice, sklárna",
+        "Hostomice, náměstí",
+        "Světec, Úpoř",
+        "Hostomice, náměstí",
+        "Ohníč, mlýn",
+        "Ohníč",
+        "Bžany, Hradiště, rozcestí",
+        "Bžany, Hradiště",
+        "Bžany, Lysec",
+        "Bžany, Lbín",
+        "Bystřany, Úpořiny",
+        "Rtyně nad Bílinou, Velvěty, závod"
+       ],
+       "rt": 52
+      },
+      {
+       "fr": "Rtyně nad Bílinou, Velvěty, závod",
+       "to": "Bílina, autobusové nádraží",
+       "at": [
+        "14:14"
+       ],
+       "lay": 2,
+       "core_to": "Hostomice, náměstí",
+       "stops": [
+        "Rtyně nad Bílinou, Velvěty, závod",
+        "Bystřany, Úpořiny",
+        "Bžany, Lbín",
+        "Bžany, Lysec",
+        "Bžany, Hradiště",
+        "Bžany, Hradiště, rozcestí",
+        "Ohníč",
+        "Ohníč, mlýn",
+        "Hostomice, náměstí",
+        "Světec, Úpoř",
+        "Hostomice, náměstí",
+        "Hostomice, sklárna",
+        "Světec, Chotějovice",
+        "Chudeřice, závod",
+        "Chudeřice, náměstí",
+        "Bílina, sídliště",
+        "Bílina, požární zbrojnice",
+        "Bílina, autobusové nádraží"
+       ],
+       "rt": 42
+      }
+     ],
+     "why": "Every 480, 1 bus: Bílina 13:00 (in the morning 5:00) by Úpoř (13:26) and Bžany to the glassworks at Velvěty, 52 minutes; Velvěty 14:14 back by Bžany and Úpoř (14:35), 42 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "504": {
+   "core": [
+    "Teplice, Hlavní nádraží",
+    "Hostomice, náměstí",
+    "Bílina, autobusové nádraží",
+    "Hrobčice",
+    "Raná",
+    "Louny, autobusové nádraží"
+   ],
+   "note": "Teplice – Hostomice – Bílina – Hrobčice – Raná – Louny every hour, on the real minutes. Six real trips run only on one side of Bílina or Kozly (17:15 from Teplice, 18:04 from Kozly, 13:24 and 17:33 from Louny, 14:05 and 18:06 from Bílina). Mnichov and Charvatce are served only on call in reality.",
+   "sim": [
+    {
+     "name": "504",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Teplice, Hlavní nádraží",
+       "to": "Louny, autobusové nádraží",
+       "at": [
+        15
+       ],
+       "lay": 2,
+       "core_to": "Bílina, autobusové nádraží",
+       "stops": [
+        "Teplice, Hlavní nádraží",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Bílinská",
+        "Kladruby",
+        "Hostomice, Tuchlov rozcestí",
+        "Hostomice, nadjezd",
+        "Hostomice, náměstí",
+        "Hostomice, sklárna",
+        "Světec, Chotějovice",
+        "Chudeřice, závod",
+        "Chudeřice, náměstí",
+        "Bílina, sídliště",
+        "Bílina, požární zbrojnice",
+        "Bílina, autobusové nádraží",
+        "Bílina, poliklinika",
+        "Hrobčice",
+        "Hrobčice, Mirošovice",
+        "Měrunice, rozcestí",
+        "Kozly",
+        "Bělušice, Odolice, rozcestí",
+        "Raná",
+        "Dobroměřice, Jednota",
+        "Dobroměřice",
+        "Louny, Žižkova",
+        "Louny, sokolovna",
+        "Louny, autobusové nádraží"
+       ],
+       "rt": 68
+      },
+      {
+       "fr": "Louny, autobusové nádraží",
+       "to": "Teplice, Hlavní nádraží",
+       "at": [
+        27
+       ],
+       "lay": 2,
+       "core_to": "Raná",
+       "stops": [
+        "Louny, autobusové nádraží",
+        "Louny, sokolovna",
+        "Louny, Žižkova",
+        "Dobroměřice",
+        "Dobroměřice, Jednota",
+        "Raná",
+        "Libčeves, Mnichov",
+        "Libčeves, Charvatce",
+        "Bělušice, Odolice, rozcestí",
+        "Kozly",
+        "Měrunice, rozcestí",
+        "Hrobčice, Mirošovice",
+        "Hrobčice",
+        "Bílina, poliklinika",
+        "Bílina, Lidl",
+        "Bílina, autobusové nádraží",
+        "Bílina, požární zbrojnice",
+        "Bílina, sídliště",
+        "Chudeřice, náměstí",
+        "Chudeřice, závod",
+        "Světec, Chotějovice",
+        "Hostomice, sklárna",
+        "Hostomice, náměstí",
+        "Hostomice, nadjezd",
+        "Hostomice, Tuchlov rozcestí",
+        "Kladruby",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží"
+       ],
+       "rt": 73
+      }
+     ],
+     "why": "Every 60, 3 buses: Teplice :15 to Louny, 68 minutes; Louny :27 back, 73 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "506": {
+   "core": [
+    "Měrunice",
+    "Hrobčice",
+    "Bílina, autobusové nádraží",
+    "Hostomice, náměstí",
+    "Kostomlaty pod Milešovkou, náměstí"
+   ],
+   "note": "Kostomlaty pod Milešovkou – Světec – Hostomice – Bílina – Hrobčice – Měrunice every hour. South of Bílina the buses go one round by Razice and Tvrdín both ways and the next one out by Kučlín and back by Žichov and Mirošovice, as the real ones do in part. At Bílina it leaves for Kostomlaty 4 minutes after the train U1 from Most (:18) and comes in from there 7 minutes before the U1 to Most (:39).",
+   "sim": [
+    {
+     "name": "506",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Kostomlaty pod Milešovkou, náměstí",
+       "to": "Měrunice",
+       "at": [
+        "16:07"
+       ],
+       "lay": 2,
+       "knot": "Bílina, autobusové nádraží",
+       "stops": [
+        "Kostomlaty pod Milešovkou, náměstí",
+        "Kostomlaty pod Milešovkou, škola",
+        "Světec, Štrbice",
+        "Světec, Kostomlatská",
+        "Světec, závod",
+        "Světec, Zámecká zahrada",
+        "Hostomice, náměstí",
+        "Hostomice, sklárna",
+        "Světec, Chotějovice",
+        "Chudeřice, závod",
+        "Chudeřice, náměstí",
+        "Bílina, sídliště",
+        "Bílina, požární zbrojnice",
+        "Bílina, autobusové nádraží",
+        "Bílina, poliklinika",
+        "Hrobčice",
+        "Hrobčice, školka",
+        "Hrobčice, Razice",
+        "Hrobčice, Mrzlice",
+        "Hrobčice, Tvrdín",
+        "Měrunice"
+       ],
+       "rt": 46
+      },
+      {
+       "fr": "Měrunice",
+       "to": "Kostomlaty pod Milešovkou, náměstí",
+       "at": [
+        "15:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Měrunice",
+        "Hrobčice, Tvrdín",
+        "Hrobčice, Mrzlice",
+        "Hrobčice, Razice",
+        "Hrobčice, školka",
+        "Hrobčice",
+        "Bílina, poliklinika",
+        "Bílina, Lidl",
+        "Bílina, autobusové nádraží",
+        "Bílina, požární zbrojnice",
+        "Bílina, sídliště",
+        "Chudeřice, náměstí",
+        "Chudeřice, závod",
+        "Světec, Chotějovice",
+        "Hostomice, sklárna",
+        "Hostomice, náměstí",
+        "Světec, Zámecká zahrada",
+        "Světec, závod",
+        "Světec, Kostomlatská",
+        "Světec, Štrbice",
+        "Kostomlaty pod Milešovkou, škola",
+        "Kostomlaty pod Milešovkou, náměstí"
+       ],
+       "rt": 47
+      }
+     ],
+     "why": "Every 120, 1 bus: Kostomlaty 12:07, 14:07, 16:07, 18:07 to Měrunice, 46 minutes; Měrunice 13:00, 15:00, 17:00, 19:00 back, 47 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "506 Žichov",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Kostomlaty pod Milešovkou, náměstí",
+       "to": "Měrunice, rozcestí",
+       "at": [
+        "13:07"
+       ],
+       "lay": 2,
+       "core_to": "Hrobčice, Razice",
+       "knot": "Bílina, autobusové nádraží",
+       "stops": [
+        "Kostomlaty pod Milešovkou, náměstí",
+        "Kostomlaty pod Milešovkou, škola",
+        "Světec, Štrbice",
+        "Světec, Kostomlatská",
+        "Světec, závod",
+        "Světec, Zámecká zahrada",
+        "Hostomice, náměstí",
+        "Hostomice, sklárna",
+        "Světec, Chotějovice",
+        "Chudeřice, závod",
+        "Chudeřice, náměstí",
+        "Bílina, sídliště",
+        "Bílina, požární zbrojnice",
+        "Bílina, autobusové nádraží",
+        "Bílina, PP II škola",
+        "Bílina, poliklinika",
+        "Hrobčice, Kučlín",
+        "Hrobčice, Razice",
+        "Hrobčice, Mrzlice",
+        "Hrobčice, Tvrdín",
+        "Měrunice",
+        "Měrunice, rozcestí"
+       ],
+       "rt": 51
+      },
+      {
+       "fr": "Měrunice, rozcestí",
+       "to": "Kostomlaty pod Milešovkou, náměstí",
+       "at": [
+        "14:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Měrunice, rozcestí",
+        "Měrunice, Žichov",
+        "Hrobčice, Mirošovice",
+        "Hrobčice, Mirošovice, zámek",
+        "Hrobčice, Chouč, rozcestí",
+        "Hrobčice",
+        "Bílina, poliklinika",
+        "Bílina, Lidl",
+        "Bílina, autobusové nádraží",
+        "Bílina, požární zbrojnice",
+        "Bílina, sídliště",
+        "Chudeřice, náměstí",
+        "Chudeřice, závod",
+        "Světec, Chotějovice",
+        "Hostomice, sklárna",
+        "Hostomice, náměstí",
+        "Světec, Zámecká zahrada",
+        "Světec, závod",
+        "Světec, Kostomlatská",
+        "Světec, Štrbice",
+        "Kostomlaty pod Milešovkou, škola",
+        "Kostomlaty pod Milešovkou, náměstí"
+       ],
+       "rt": 47
+      }
+     ],
+     "why": "Every 120, 1 bus: Kostomlaty 13:07, 15:07, 17:07, 19:07 to Měrunice, rozcestí, 51 minutes; Měrunice, rozcestí 12:00, 14:00, 16:00, 18:00 back, 47 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "508": {
+   "core": [
+    "Bílina, autobusové nádraží",
+    "Hrobčice",
+    "Hrobčice, Červený Újezd",
+    "Lukov"
+   ],
+   "note": "Bílina – Hrobčice – Razice – Mukov – Červený Újezd – Lukov, back straight to Razice. Simplified: the real buses leave Bílina at 12:55, 14:00, 15:05 and 17:00 and Lukov at 13:35, 14:40, 15:40 and 17:34; here every hour with the same one bus. The first two real ones also call at PP II škola (on 506 Žichov).",
+   "sim": [
+    {
+     "name": "508",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Bílina, autobusové nádraží",
+       "to": "Lukov",
+       "at": [
+        3
+       ],
+       "lay": 2,
+       "stops": [
+        "Bílina, autobusové nádraží",
+        "Bílina, požární zbrojnice",
+        "Bílina, náměstí",
+        "Bílina, poliklinika",
+        "Hrobčice",
+        "Hrobčice, školka",
+        "Hrobčice, Razice",
+        "Hrobčice, Mukov",
+        "Hrobčice, Červený Újezd, rozcestí",
+        "Hrobčice, Červený Újezd",
+        "Hrobčice, Červený Újezd, Ke Mlýnu",
+        "Hrobčice, Mukov",
+        "Lukov, Štěpánov",
+        "Lukov"
+       ],
+       "rt": 35
+      },
+      {
+       "fr": "Lukov",
+       "to": "Bílina, autobusové nádraží",
+       "at": [
+        40
+       ],
+       "lay": 2,
+       "rt": 21,
+       "stops": [
+        "Lukov",
+        "Lukov, Štěpánov",
+        "Hrobčice, Razice",
+        "Hrobčice, školka",
+        "Hrobčice",
+        "Bílina, poliklinika",
+        "Bílina, Lidl",
+        "Bílina, autobusové nádraží"
+       ]
+      }
+     ],
+     "why": "Every 60, 1 bus: Bílina :03 to Lukov, 35 minutes; Lukov :40 back, 21 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "502": {
+   "core": [
+    "Teplice, Hlavní nádraží",
+    "Teplice, Hudcov",
+    "Kostomlaty pod Milešovkou, náměstí"
+   ],
+   "note": "After school, one bus: Teplice – Hudcov – Zabrušany – Želénky and back, then Teplice – Hudcov – Zabrušany – Hostomice – Světec – Kostomlaty and back. The third trip, Kostomlaty 13:49 to Velvěty, has no slot; 482 runs the same road at 14:03 as far as Úpořiny.",
+   "sim": [
+    {
+     "name": "502",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Teplice, Hlavní nádraží",
+       "to": "Zabrušany, Želénky",
+       "at": [
+        "12:50"
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Hlavní nádraží",
+        "Teplice, Zámecká zahrada",
+        "Teplice, nemocnice",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Hudcov, Panorama",
+        "Teplice, Hudcov, Výšina",
+        "Teplice, Hudcov",
+        "Zabrušany, Všechlapy",
+        "Zabrušany, obecní úřad",
+        "Zabrušany, Želénky"
+       ],
+       "rt": 19,
+       "only": [
+        "12:50"
+       ]
+      },
+      {
+       "fr": "Zabrušany, Želénky",
+       "to": "Teplice, Hlavní nádraží",
+       "at": [
+        "13:11"
+       ],
+       "lay": 2,
+       "stops": [
+        "Zabrušany, Želénky",
+        "Zabrušany, obecní úřad",
+        "Zabrušany, Všechlapy",
+        "Teplice, Hudcov",
+        "Teplice, Hudcov, Výšina",
+        "Teplice, Hudcov, Panorama",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, nemocnice",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží"
+       ],
+       "rt": 20,
+       "only": [
+        "13:11"
+       ]
+      },
+      {
+       "fr": "Teplice, Hlavní nádraží",
+       "to": "Kostomlaty pod Milešovkou, náměstí",
+       "at": [
+        "14:30"
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Hlavní nádraží",
+        "Teplice, Zámecká zahrada",
+        "Teplice, nemocnice",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, Hudcov, Panorama",
+        "Teplice, Hudcov, Výšina",
+        "Teplice, Hudcov",
+        "Zabrušany, Všechlapy",
+        "Zabrušany, obecní úřad",
+        "Zabrušany, Želénky, křižovatka",
+        "Zabrušany, Želénky, Fučík",
+        "Hostomice, sklárna",
+        "Hostomice, náměstí",
+        "Světec, Zámecká zahrada",
+        "Světec, závod",
+        "Světec, Kostomlatská",
+        "Světec, Štrbice",
+        "Kostomlaty pod Milešovkou, škola",
+        "Kostomlaty pod Milešovkou, náměstí"
+       ],
+       "rt": 34,
+       "only": [
+        "14:30"
+       ]
+      },
+      {
+       "fr": "Kostomlaty pod Milešovkou, náměstí",
+       "to": "Teplice, Hlavní nádraží",
+       "at": [
+        "15:06"
+       ],
+       "lay": 2,
+       "stops": [
+        "Kostomlaty pod Milešovkou, náměstí",
+        "Kostomlaty pod Milešovkou, škola",
+        "Světec, Štrbice",
+        "Světec, Kostomlatská",
+        "Světec, závod",
+        "Světec, Zámecká zahrada",
+        "Hostomice, náměstí",
+        "Hostomice, sklárna",
+        "Zabrušany, Želénky, Fučík",
+        "Zabrušany, Želénky, křižovatka",
+        "Zabrušany, obecní úřad",
+        "Zabrušany, Všechlapy",
+        "Teplice, Hudcov",
+        "Teplice, Hudcov, Výšina",
+        "Teplice, Hudcov, Panorama",
+        "Teplice, Řetenice, sídliště",
+        "Teplice, nemocnice",
+        "Teplice, Zámecká zahrada",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží"
+       ],
+       "rt": 35,
+       "only": [
+        "15:06"
+       ]
+      }
+     ],
+     "why": "The real departures, every 480, 1 bus: Teplice 12:50 to Želénky, 19 minutes; Želénky 13:11 back, 20 minutes; Teplice 14:30 to Kostomlaty, 34 minutes; Kostomlaty 15:06 back, 35 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "586001": {
+   "core": [
+    "Duchcov, U polikliniky",
+    "Duchcov, nemocnice",
+    "Duchcov, železniční stanice",
+    "Duchcov, Nové sady"
+   ],
+   "note": "One bus there and back between U polikliniky, the hospital and the railway station, every hour from 12:55 to 18:35, on the real minutes. Simplified: here every bus runs on to Nové sady, the real one only twice in the afternoon; it stands at the station in that time.",
+   "sim": [
+    {
+     "name": "MHD Duchcov",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Duchcov, U polikliniky",
+       "to": "Duchcov, Nové sady",
+       "at": [
+        55
+       ],
+       "lay": 2,
+       "core_to": "Duchcov, železniční stanice",
+       "stops": [
+        "Duchcov, U polikliniky",
+        "Duchcov, náměstí Legií",
+        "Duchcov, Skladištní",
+        "Duchcov, kino",
+        "Duchcov, U sauny",
+        "Duchcov, U kruhové kotelny",
+        "Duchcov, nemocnice",
+        "Duchcov, Nemocniční",
+        "Duchcov, Tesco",
+        "Duchcov, Nerudova",
+        "Duchcov, Družby",
+        "Duchcov, železniční stanice",
+        "Duchcov, Nové sady"
+       ],
+       "rt": 26
+      },
+      {
+       "fr": "Duchcov, Nové sady",
+       "to": "Duchcov, U polikliniky",
+       "at": [
+        25
+       ],
+       "lay": 2,
+       "knot": "Duchcov, železniční stanice",
+       "stops": [
+        "Duchcov, Nové sady",
+        "Duchcov, železniční stanice",
+        "Duchcov, Družby",
+        "Duchcov, Nerudova",
+        "Duchcov, Tesco",
+        "Duchcov, Nemocniční",
+        "Duchcov, nemocnice",
+        "Duchcov, U kruhové kotelny",
+        "Duchcov, U sauny",
+        "Duchcov, kino",
+        "Duchcov, Skladištní",
+        "Duchcov, náměstí Legií",
+        "Duchcov, U polikliniky"
+       ],
+       "rt": 25
+      }
+     ],
+     "why": "Every 60, 1 bus: U polikliniky :55 to Nové sady, 26 minutes; Nové sady :25 back, 25 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "587281": {
+   "core": [
+    "Bílina, sídliště ZCH Litoměřická",
+    "Bílina, autobusové nádraží",
+    "Bílina, poliklinika"
+   ],
+   "note": "One loop from sídliště ZCH by the bus station, the square, Mírová and poliklinika and back by the bus station, always the same way round. With 283 it makes a bus every half hour; the real ones of 281, 282 and 283 together run 14 times between 12:00 and 20:00, every 22 to 56 minutes.",
+   "sim": [
+    {
+     "name": "MHD Bílina 281",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Bílina, sídliště ZCH Litoměřická",
+       "to": "Bílina, sídliště ZCH Litoměřická",
+       "at": [
+        7
+       ],
+       "lay": 2,
+       "core_to": "Bílina, poliklinika",
+       "stops": [
+        "Bílina, sídliště ZCH Litoměřická",
+        "Bílina, sídliště ZCH Jednota",
+        "Bílina, sídliště ZCH sběrna",
+        "Bílina, sídliště ZCH výtopna",
+        "Bílina, ČSA",
+        "Bílina, Jakoubkova",
+        "Bílina, sídliště",
+        "Bílina, SUNN",
+        "Bílina, autobusové nádraží",
+        "Bílina, požární zbrojnice",
+        "Bílina, náměstí",
+        "Bílina, 5. května samoobsluha",
+        "Bílina, 5. května",
+        "Bílina, Mírová",
+        "Bílina, PP II Jižní",
+        "Bílina, PP II okály",
+        "Bílina, Jeníšovská",
+        "Bílina, poliklinika",
+        "Bílina, u Holubů",
+        "Bílina, Lidl",
+        "Bílina, Břežánská",
+        "Bílina, autobusové nádraží",
+        "Bílina, požární zbrojnice",
+        "Bílina, Teplická",
+        "Bílina, sídliště",
+        "Bílina, Jakoubkova",
+        "Bílina, ČSA",
+        "Bílina, sídliště ZCH výtopna",
+        "Bílina, sídliště ZCH sběrna",
+        "Bílina, sídliště ZCH Litoměřická"
+       ],
+       "rt": 55
+      }
+     ],
+     "why": "Every 60, 1 bus: Litoměřická :07, the loop takes 55 minutes."
+    }
+   ],
+   "anchor": "15:30"
+  },
+  "587283": {
+   "core": [
+    "Bílina, VMG I",
+    "Chudeřice, závod",
+    "Bílina, sídliště ZCH Litoměřická",
+    "Bílina, autobusové nádraží"
+   ],
+   "note": "The same loop from sídliště ZCH half an hour after 281, and on both sides of it out by Chudeřice to the glassworks VMG I. The real bus runs from VMG I at 14:25 and 18:21 and from sídliště ZCH at 12:45 and 16:32. Every bus also calls at VMG I by kino and výkup, as the 16:32 and the 13:53 of 282 do.",
+   "sim": [
+    {
+     "name": "MHD Bílina 283",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Bílina, VMG I",
+       "to": "Bílina, VMG I",
+       "at": [
+        25
+       ],
+       "lay": 2,
+       "core_to": "Bílina, sídliště ZCH Litoměřická",
+       "stops": [
+        "Bílina, VMG I",
+        "Chudeřice, závod",
+        "Chudeřice, náměstí",
+        "Bílina, Jakoubkova",
+        "Bílina, ČSA",
+        "Bílina, sídliště ZCH Litoměřická",
+        "Bílina, sídliště ZCH Jednota",
+        "Bílina, sídliště ZCH sběrna",
+        "Bílina, sídliště ZCH výtopna",
+        "Bílina, ČSA",
+        "Bílina, Jakoubkova",
+        "Bílina, sídliště",
+        "Bílina, SUNN",
+        "Bílina, autobusové nádraží",
+        "Bílina, požární zbrojnice",
+        "Bílina, náměstí",
+        "Bílina, 5. května samoobsluha",
+        "Bílina, 5. května",
+        "Bílina, Mírová",
+        "Bílina, PP II Jižní",
+        "Bílina, PP II okály",
+        "Bílina, Jeníšovská",
+        "Bílina, poliklinika",
+        "Bílina, u Holubů",
+        "Bílina, Lidl",
+        "Bílina, Břežánská",
+        "Bílina, kino",
+        "Bílina, výkup",
+        "Bílina, VMG zastávka",
+        "Bílina, VMG I",
+        "Bílina, VMG zastávka",
+        "Bílina, výkup",
+        "Bílina, kino",
+        "Bílina, autobusové nádraží",
+        "Bílina, požární zbrojnice",
+        "Bílina, Teplická",
+        "Bílina, sídliště",
+        "Bílina, Jakoubkova",
+        "Bílina, ČSA",
+        "Bílina, sídliště ZCH výtopna",
+        "Bílina, sídliště ZCH sběrna",
+        "Bílina, sídliště ZCH Litoměřická",
+        "Bílina, ČSA",
+        "Bílina, Jakoubkova",
+        "Chudeřice, náměstí",
+        "Chudeřice, závod",
+        "Bílina, VMG I"
+       ],
+       "rt": 89
+      }
+     ],
+     "why": "Every 60, 2 buses: VMG I :25, Litoměřická :37, VMG I again :21, Litoměřická :43, back at VMG I :54; 89 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "521": {
+   "core": [
+    "Litvínov, nádraží",
+    "Nová Ves v Horách",
+    "Hora Svaté Kateřiny, náměstí",
+    "Brandov, Na Čáře"
+   ],
+   "note": "Litvínov – Nová Ves v Horách – Hora Svaté Kateřiny – Brandov. Most real buses run on from the border stop Na Čáře to Olbernhau in Saxony; only the part in Czechia is here. Simplified: every hour. The real buses leave Litvínov at 12:20, 14:25, 15:20, 16:20 and 18:20 and Brandov at 12:40, 14:20, 15:20, 16:40 and 19:21. At Litvínov it leaves 5 minutes after the U3 from Ústí and Teplice comes in (:15) and is back 9 minutes before the U3 to Teplice leaves (:25).",
+   "sim": [
+    {
+     "name": "521",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Brandov, Na Čáře",
+       "at": [
+        20
+       ],
+       "lay": 2,
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Janov, Janovská",
+        "Horní Jiřetín, rozcestí 0.2",
+        "Horní Jiřetín, Triola",
+        "Nová Ves v Horách, Mikulovice",
+        "Nová Ves v Horách, Mikulovice, u domku",
+        "Nová Ves v Horách",
+        "Nová Ves v Horách, obecní úřad",
+        "Nová Ves v Horách, u hřbitova",
+        "Nová Ves v Horách, u rybníčku",
+        "Nová Ves v Horách, hranice",
+        "Nová Ves v Horách, u rybníčku",
+        "Nová Ves v Horách, u hřbitova",
+        "Nová Ves v Horách, obecní úřad",
+        "Nová Ves v Horách, křižovatka",
+        "Nová Ves v Horách, Mikulovice, rozcestí",
+        "Hora Svaté Kateřiny, předávací stanice",
+        "Hora Svaté Kateřiny, požární zbrojnice",
+        "Hora Svaté Kateřiny, náměstí",
+        "Hora Svaté Kateřiny, požární zbrojnice",
+        "Hora Svaté Kateřiny, předávací stanice",
+        "Hora Svaté Kateřiny, Pachenkov",
+        "Hora Svaté Kateřiny, rozcestí Malý Háj",
+        "Hora Svaté Kateřiny, SÚS",
+        "Hora Svaté Kateřiny, Dolní",
+        "Hora Svaté Kateřiny, u hraničního přechodu",
+        "Hora Svaté Kateřiny, Na Pile",
+        "Brandov",
+        "Brandov, u kostela",
+        "Brandov, obecní úřad",
+        "Brandov, odbočka Kolonie",
+        "Brandov, u hřiště",
+        "Brandov, Na Čáře"
+       ],
+       "rt": 56
+      },
+      {
+       "fr": "Brandov, Na Čáře",
+       "to": "Litvínov, nádraží",
+       "at": [
+        20
+       ],
+       "lay": 2,
+       "stops": [
+        "Brandov, Na Čáře",
+        "Brandov, u hřiště",
+        "Brandov, odbočka Kolonie",
+        "Brandov, obecní úřad",
+        "Brandov, u kostela",
+        "Brandov",
+        "Hora Svaté Kateřiny, Na Pile",
+        "Hora Svaté Kateřiny, u hraničního přechodu",
+        "Hora Svaté Kateřiny, Dolní",
+        "Hora Svaté Kateřiny, SÚS",
+        "Hora Svaté Kateřiny, rozcestí Malý Háj",
+        "Hora Svaté Kateřiny, Pachenkov",
+        "Hora Svaté Kateřiny, předávací stanice",
+        "Hora Svaté Kateřiny, požární zbrojnice",
+        "Hora Svaté Kateřiny, náměstí",
+        "Hora Svaté Kateřiny, požární zbrojnice",
+        "Hora Svaté Kateřiny, předávací stanice",
+        "Nová Ves v Horách, Mikulovice, rozcestí",
+        "Nová Ves v Horách, křižovatka",
+        "Nová Ves v Horách, obecní úřad",
+        "Nová Ves v Horách, u hřbitova",
+        "Nová Ves v Horách, u rybníčku",
+        "Nová Ves v Horách, hranice",
+        "Nová Ves v Horách, u rybníčku",
+        "Nová Ves v Horách, u hřbitova",
+        "Nová Ves v Horách, obecní úřad",
+        "Nová Ves v Horách",
+        "Nová Ves v Horách, Mikulovice, u domku",
+        "Nová Ves v Horách, Mikulovice",
+        "Horní Jiřetín, Triola",
+        "Horní Jiřetín, rozcestí 0.2",
+        "Litvínov, Janov, Janovská",
+        "Litvínov, Hamr, Sklářská",
+        "Litvínov, Hamr, škola",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží"
+       ],
+       "rt": 56
+      }
+     ],
+     "why": "Every 60, 2 buses: Litvínov :20 to Brandov, Na Čáře, 56 minutes; Brandov, Na Čáře :20 back, 56 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "523": {
+   "core": [
+    "Litvínov, nádraží",
+    "Klíny, obecní úřad",
+    "Český Jiřetín"
+   ],
+   "note": "Litvínov – Klíny – Fláje – Český Jiřetín every two hours, on the real minutes.",
+   "sim": [
+    {
+     "name": "523",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Český Jiřetín",
+       "at": [
+        "14:35"
+       ],
+       "lay": 2,
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Písečná",
+        "Litvínov, Horní Ves",
+        "Klíny, Rašov",
+        "Klíny, Sedlo",
+        "Klíny, hostinec",
+        "Klíny, obecní úřad",
+        "Klíny, rozcestí Mníšek",
+        "Klíny, Obora",
+        "Klíny, Šumenské údolí",
+        "Český Jiřetín, Fláje, zámeček rozcestí",
+        "Český Jiřetín, Fláje, přehrada",
+        "Český Jiřetín, u pily",
+        "Český Jiřetín, požární zbrojnice",
+        "Český Jiřetín"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Český Jiřetín",
+       "to": "Litvínov, nádraží",
+       "at": [
+        "13:48"
+       ],
+       "lay": 2,
+       "stops": [
+        "Český Jiřetín",
+        "Český Jiřetín, požární zbrojnice",
+        "Český Jiřetín, u pily",
+        "Český Jiřetín, Fláje, přehrada",
+        "Český Jiřetín, Fláje, zámeček rozcestí",
+        "Klíny, Šumenské údolí",
+        "Klíny, Obora",
+        "Klíny, rozcestí Mníšek",
+        "Klíny, obecní úřad",
+        "Klíny, hostinec",
+        "Klíny, Sedlo",
+        "Klíny, Rašov",
+        "Litvínov, Horní Ves",
+        "Litvínov, Písečná",
+        "Litvínov, Pilařský rybník",
+        "Litvínov, Máj věžové domy",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží"
+       ],
+       "rt": 37
+      }
+     ],
+     "why": "Every 120, 1 bus: Litvínov 12:35, 14:35, 16:35, 18:35 to Český Jiřetín, 37 minutes; Český Jiřetín 13:48, 15:48, 17:48, 19:48 back, 37 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "524": {
+   "core": [
+    "Litvínov, nádraží",
+    "Osek, Národní dům",
+    "Hrob",
+    "Dubí, Krušnohorská",
+    "Krupka, škola",
+    "Krupka, Unčín, U Lípy",
+    "Chlumec",
+    "Duchcov, nemocnice",
+    "Světec, Chotějovice",
+    "Bílina, autobusové nádraží"
+   ],
+   "note": "524 Litvínov – Lom – Osek – Hrob – Dubí – Krupka – Chlumec and 501 Litvínov – Lom – Osek – Duchcov – Ledvice – Bílina, both every hour. At Litvínov everyone gets off and the bus goes on as the other line, as the real ones do in the afternoon. 524 is on the real minutes. 501 is simplified: the real buses leave Bílina 1 to 6 minutes earlier and Litvínov 3 to 9 minutes later, one at 16:24; the minutes here save one bus. Every 501 goes by Ledvice, úpravna uhlí, as three real ones do. Four real shift buses of the early morning are not typed: Krupka, Unčín, U Lípy 4:39 to Litvínov, Záluží, Chempark, and from there at 5:14 to Chlumec (524); Duchcov, kino 4:36 to Chempark, and from there at 5:40 to Bílina (501). The trams of Most and Litvínov stop there (CHEMOPETROL on your map). The real 13:41 from Litvínov also goes by Hostomice, náměstí, where 503, 504 and 506 stop.",
+   "sim": [
+    {
+     "name": "524 + 501",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Chlumec",
+       "at": [
+        20
+       ],
+       "lay": 2,
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, Jiráskova",
+        "Litvínov, průmyslová zóna",
+        "Litvínov, u hřbitova",
+        "Lom, Červený kříž",
+        "Lom, náměstí Republiky",
+        "Osek, náměstí",
+        "Osek, Národní dům",
+        "Osek, Tyršova",
+        "Háj u Duchcova, Horní Háj",
+        "Háj u Duchcova, statek",
+        "Hrob, Křižanov",
+        "Hrob, Beseda",
+        "Hrob",
+        "Hrob, Mlýny",
+        "Košťany, Střelná",
+        "Košťany, Střelná, sídliště",
+        "Dubí, Krušnohorská",
+        "Dubí, Běhánky, Dubská",
+        "Dubí, Drahůnky",
+        "Proboštov, Přítkov, křižovatka",
+        "Krupka, Vrchoslav, Horní náměstí",
+        "Krupka, škola",
+        "Krupka, U plovárny",
+        "Krupka, Bohosudov, městský úřad",
+        "Krupka, Bohosudov, Komenského",
+        "Krupka, Maršov, škola",
+        "Krupka, Unčín, U parku",
+        "Krupka, Unčín, U Lípy",
+        "Přestanov, U Pomníku",
+        "Chlumec, Stradov",
+        "Chlumec, Zalužanská",
+        "Chlumec"
+       ],
+       "rt": 59
+      },
+      {
+       "fr": "Chlumec",
+       "to": "Litvínov, nádraží",
+       "at": [
+        36
+       ],
+       "lay": 2,
+       "stops": [
+        "Chlumec",
+        "Chlumec, Zalužanská",
+        "Chlumec, Stradov",
+        "Přestanov, U Pomníku",
+        "Krupka, Unčín, U Lípy",
+        "Krupka, Unčín, U parku",
+        "Krupka, Maršov, škola",
+        "Krupka, Bohosudov, Komenského",
+        "Krupka, Bohosudov, městský úřad",
+        "Krupka, U plovárny",
+        "Krupka, škola",
+        "Krupka, Vrchoslav, Horní náměstí",
+        "Proboštov, Přítkov, křižovatka",
+        "Dubí, Drahůnky",
+        "Dubí, Běhánky, Dubská",
+        "Dubí, Krušnohorská",
+        "Košťany, Střelná, sídliště",
+        "Košťany, Střelná",
+        "Hrob, Mlýny",
+        "Hrob",
+        "Hrob, Beseda",
+        "Hrob, Křižanov",
+        "Háj u Duchcova, statek",
+        "Háj u Duchcova, Horní Háj",
+        "Osek, Tyršova",
+        "Osek, Národní dům",
+        "Osek, klášter",
+        "Lom, náměstí Republiky",
+        "Lom, Červený kříž",
+        "Litvínov, u hřbitova",
+        "Litvínov, průmyslová zóna",
+        "Litvínov, Jiráskova",
+        "Litvínov, nádraží"
+       ],
+       "rt": 59
+      },
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Bílina, autobusové nádraží",
+       "at": [
+        38
+       ],
+       "lay": 2,
+       "lines": [
+        "501"
+       ],
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, Jiráskova",
+        "Litvínov, průmyslová zóna",
+        "Litvínov, u hřbitova",
+        "Lom, Červený kříž",
+        "Lom, náměstí Republiky",
+        "Osek, náměstí",
+        "Osek, Zbrojnice",
+        "Osek, Kolonie",
+        "Háj u Duchcova, Dolní Háj rozcestí",
+        "Háj u Duchcova, Dolní Háj železniční zastávka",
+        "Duchcov, nemocnice",
+        "Duchcov, Osecká",
+        "Duchcov, kino",
+        "Duchcov, Želenská",
+        "Zabrušany, vodárna",
+        "Zabrušany",
+        "Zabrušany, Želénky, křižovatka",
+        "Zabrušany, Želénky, Fučík",
+        "Hostomice, kolonie",
+        "Světec, Chotějovice",
+        "Ledvice, úpravna uhlí",
+        "Chudeřice, závod",
+        "Chudeřice, náměstí",
+        "Bílina, sídliště",
+        "Bílina, požární zbrojnice",
+        "Bílina, autobusové nádraží"
+       ],
+       "rt": 48
+      },
+      {
+       "fr": "Bílina, autobusové nádraží",
+       "to": "Litvínov, nádraží",
+       "at": [
+        28
+       ],
+       "lay": 2,
+       "lines": [
+        "501"
+       ],
+       "stops": [
+        "Bílina, autobusové nádraží",
+        "Bílina, požární zbrojnice",
+        "Bílina, sídliště",
+        "Chudeřice, náměstí",
+        "Chudeřice, závod",
+        "Ledvice, úpravna uhlí",
+        "Světec, Chotějovice",
+        "Hostomice, kolonie",
+        "Zabrušany, Želénky, Fučík",
+        "Zabrušany, Želénky, křižovatka",
+        "Zabrušany",
+        "Zabrušany, vodárna",
+        "Duchcov, Želenská",
+        "Duchcov, kino",
+        "Duchcov, Osecká",
+        "Duchcov, nemocnice",
+        "Háj u Duchcova, Dolní Háj železniční zastávka",
+        "Háj u Duchcova, Dolní Háj rozcestí",
+        "Osek, Kolonie",
+        "Osek, Zbrojnice",
+        "Osek, klášter",
+        "Lom, náměstí Republiky",
+        "Lom, Červený kříž",
+        "Litvínov, u hřbitova",
+        "Litvínov, průmyslová zóna",
+        "Litvínov, Jiráskova",
+        "Litvínov, nádraží"
+       ],
+       "rt": 50
+      }
+     ],
+     "why": "Every 60, 4 buses instead of 5 on two lines apart. As 524 Litvínov :20 to Chlumec, 59 minutes; Chlumec :36 back, 59 minutes. As 501 Litvínov :38 to Bílina, 48 minutes; Bílina :28 back, 50 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "525": {
+   "core": [
+    "Litvínov, nádraží",
+    "Mariánské Radčice, otočka",
+    "Braňany, závod"
+   ],
+   "note": "Litvínov – Louka – Mariánské Radčice – Braňany every hour, on the real minutes. Simplified: after 15:00 the real buses turn at Mariánské Radčice, here all run to Braňany. The real 16:50 from Litvínov runs a quarter of an hour late against the others.",
+   "sim": [
+    {
+     "name": "525",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Braňany, závod",
+       "at": [
+        35
+       ],
+       "lay": 2,
+       "core_to": "Mariánské Radčice, otočka",
+       "stops": [
+        "Litvínov, nádraží",
+        "Litvínov, Tržní",
+        "Louka u Litvínova, u nádraží",
+        "Louka u Litvínova, u rybníčka",
+        "Louka u Litvínova, Sokolovská",
+        "Louka u Litvínova, kulturní dům",
+        "Louka u Litvínova, Husova",
+        "Mariánské Radčice, důl Kohinoor",
+        "Mariánské Radčice, požární zbrojnice",
+        "Mariánské Radčice, otočka",
+        "Braňany",
+        "Braňany, závod"
+       ],
+       "rt": 20
+      },
+      {
+       "fr": "Braňany, závod",
+       "to": "Litvínov, nádraží",
+       "at": [
+        5
+       ],
+       "lay": 2,
+       "knot": "Mariánské Radčice, otočka",
+       "stops": [
+        "Braňany, závod",
+        "Braňany",
+        "Mariánské Radčice, otočka",
+        "Mariánské Radčice, požární zbrojnice",
+        "Mariánské Radčice, důl Kohinoor",
+        "Louka u Litvínova, Husova",
+        "Louka u Litvínova, kulturní dům",
+        "Louka u Litvínova, Sokolovská",
+        "Louka u Litvínova, u rybníčka",
+        "Louka u Litvínova, u nádraží",
+        "Litvínov, Tržní",
+        "Litvínov, nádraží"
+       ],
+       "rt": 20
+      }
+     ],
+     "why": "Every 60, 1 bus: Litvínov :35 to Braňany, 20 minutes; Braňany :05 back, 20 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "529": {
+   "core": [
+    "Litvínov, náměstí Míru",
+    "Most, 1. náměstí",
+    "Havraň",
+    "Bitozeves, Triangle-východ"
+   ],
+   "note": "The shift bus Litvínov – Most – Havraň – industrial zone Triangle. An interval of four hours holds all shift changes: there at 4:58, 12:58, 16:58 and 20:58, back at 6:12, 14:12, 18:12 and 22:12, as in reality. Two real trips have no slot: 7:08 there and 8:00 back. The 16:30 back is on 543. The short 12:37 Most – Litvínov only brings the bus to its start.",
+   "sim": [
+    {
+     "name": "529",
+     "every": 240,
+     "legs": [
+      {
+       "fr": "Litvínov, náměstí Míru",
+       "to": "Bitozeves, Triangle-východ",
+       "at": [
+        "12:58"
+       ],
+       "lay": 2,
+       "stops": [
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží",
+        "Most, Zimní stadion",
+        "Most, Sportovní hala",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Československé mládeže",
+        "Velebudice, rozcestí 0.5",
+        "Čepirohy, ZK",
+        "Čepirohy, Hrabák",
+        "Havraň",
+        "Havraň, škola",
+        "Velemyšleves",
+        "Velemyšleves, Triangle-sever II",
+        "Velemyšleves, Triangle-sever",
+        "Bitozeves, Triangle-sever III",
+        "Bitozeves, Triangle-východ"
+       ],
+       "rt": 48
+      },
+      {
+       "fr": "Bitozeves, Triangle-východ",
+       "to": "Litvínov, náměstí Míru",
+       "at": [
+        "14:12"
+       ],
+       "lay": 2,
+       "stops": [
+        "Bitozeves, Triangle-východ",
+        "Bitozeves, Triangle-sever III",
+        "Velemyšleves, Triangle-sever",
+        "Velemyšleves, Triangle-sever II",
+        "Velemyšleves",
+        "Havraň, škola",
+        "Havraň",
+        "Čepirohy, Hrabák",
+        "Čepirohy, ZK",
+        "Velebudice, rozcestí 0.5",
+        "Most, Československé mládeže",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Sportovní hala",
+        "Most, Zimní stadion",
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru"
+       ],
+       "rt": 46
+      }
+     ],
+     "why": "Every 240, 1 bus: Litvínov 12:58, 16:58 to Triangle-východ, 48 minutes; Triangle-východ 14:12, 18:12 back, 46 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "543": {
+   "core": [
+    "Most, nádraží",
+    "Most, 14. ZŠ",
+    "Havraň",
+    "Bitozeves, Triangle-východ"
+   ],
+   "note": "The shift bus from the housing estates of Most to the industrial zone Triangle. The real one runs at 5:07 and 17:07 and back at 6:10 and 18:10; the 6:10 is on 529 here (6:12). The 16:30 back is a real bus of 529, by Triangle-sever and 1. náměstí; it then runs the 17:07 of 543, so here it is on this line.",
+   "sim": [
+    {
+     "name": "543",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Most, nádraží",
+       "to": "Bitozeves, Triangle-východ",
+       "at": [
+        "13:07",
+        "17:10"
+       ],
+       "lay": 2,
+       "stops": [
+        "Most, nádraží",
+        "Most, Rudolická MUS a.s.",
+        "Most, Krym",
+        "Most, 14. ZŠ",
+        "Most, Kahan",
+        "Most, Zdeňka Štěpánka",
+        "Velebudice, rozcestí 0.5",
+        "Čepirohy, ZK",
+        "Čepirohy, Hrabák",
+        "Havraň",
+        "Havraň, škola",
+        "Velemyšleves",
+        "Velemyšleves, Triangle-sever II",
+        "Velemyšleves, Triangle-západ",
+        "Staňkovice, Triangle-jih",
+        "Bitozeves, Triangle-východ"
+       ],
+       "rt": 37
+      },
+      {
+       "fr": "Bitozeves, Triangle-východ",
+       "to": "Most, nádraží",
+       "at": [
+        "16:30",
+        "18:10"
+       ],
+       "lay": 2,
+       "lines": [
+        "543",
+        "529"
+       ],
+       "only": [
+        "16:30",
+        "18:10"
+       ],
+       "stops": [
+        "Bitozeves, Triangle-východ",
+        "Staňkovice, Triangle-jih",
+        "Velemyšleves, Triangle-západ",
+        "Velemyšleves, Triangle-sever II",
+        "Velemyšleves",
+        "Havraň, škola",
+        "Havraň",
+        "Čepirohy, Hrabák",
+        "Čepirohy, ZK",
+        "Velebudice, rozcestí 0.5",
+        "Most, Zdeňka Štěpánka",
+        "Most, Kahan",
+        "Most, 14. ZŠ",
+        "Most, Krym",
+        "Most, Rudolická MUS a.s.",
+        "Most, nádraží"
+       ],
+       "rt": 38
+      }
+     ],
+     "why": "Every 480, 1 bus: Most, nádraží 13:07 and 17:10 to Triangle-východ, 37 minutes; Triangle-východ 16:30 and 18:10 back, 38 minutes. The 13:07 comes with the real 5:07 of the morning; the real 17:07 leaves 3 minutes later here.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "17:00"
+  },
+  "544": {
+   "core": [
+    "Braňany, závod",
+    "Obrnice",
+    "Most, nádraží",
+    "Most, 1. náměstí",
+    "Strupčice"
+   ],
+   "note": "Braňany – Želenice – Obrnice – Most – Strupčice every hour, on the real minutes. The first and the last real trips run only on one side of Most.",
+   "sim": [
+    {
+     "name": "544",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Braňany, závod",
+       "to": "Strupčice",
+       "at": [
+        1
+       ],
+       "lay": 2,
+       "core_to": "Most, nádraží",
+       "stops": [
+        "Braňany, závod",
+        "Braňany",
+        "Želenice",
+        "Želenice, štěrkovna",
+        "Liběšice, kaplička",
+        "Obrnice",
+        "Most, nádraží",
+        "Most, Sever",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Československé mládeže",
+        "Velebudice, rozcestí 0.5",
+        "Čepirohy, ZK",
+        "Čepirohy, Hrabák",
+        "Bylany",
+        "Malé Březno, Vysoké Březno",
+        "Malé Březno",
+        "Strupčice, Hošnice",
+        "Strupčice, škola",
+        "Strupčice"
+       ],
+       "rt": 43
+      },
+      {
+       "fr": "Strupčice",
+       "to": "Braňany, závod",
+       "at": [
+        11
+       ],
+       "lay": 2,
+       "core_to": "Most, 1. náměstí",
+       "stops": [
+        "Strupčice",
+        "Strupčice, škola",
+        "Strupčice, Hošnice",
+        "Malé Březno",
+        "Malé Březno, Vysoké Březno",
+        "Bylany",
+        "Čepirohy, Hrabák",
+        "Čepirohy, ZK",
+        "Velebudice, rozcestí 0.5",
+        "Most, Československé mládeže",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Sever",
+        "Most, nádraží",
+        "Obrnice",
+        "Liběšice, kaplička",
+        "Želenice, štěrkovna",
+        "Želenice",
+        "Braňany",
+        "Braňany, závod"
+       ],
+       "rt": 43
+      }
+     ],
+     "why": "Every 60, 2 buses: Braňany :01 to Strupčice, 43 minutes; Strupčice :11 back, 43 minutes."
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "545": {
+   "core": [
+    "Bečov",
+    "Lužice",
+    "Most, nádraží",
+    "Volevčice",
+    "Výškov, Počerady, Elna",
+    "Bělušice, Odolice, osada"
+   ],
+   "note": "Bečov – Lužice – Most – Polerady – Volevčice – Počerady every hour, on the real minutes; every other bus from Počerady runs on to Bělušice and Odolice and comes back from there. The road Bečov – Volevčice is closed until 11 April 2027, so the line runs in two halves; from 12 April it runs Lužice – Most – Volevčice – Bečov – Odolice again. Every bus runs to the power station at Počerady, half of the real ones turn at Volevčice. Koporeč has one real bus this way, the 13:38 from Odolice; here all from Odolice call there. The buses that start and end at Bečov go by Havraň both ways, as the real 17:35 and 19:34 from Bečov and the 17:45 from Počerady do.",
+   "sim": [
+    {
+     "name": "545",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Bečov",
+       "to": "Výškov, Počerady, Elna",
+       "at": [
+        "14:32"
+       ],
+       "lay": 2,
+       "stops": [
+        "Bečov",
+        "Lužice",
+        "Svinčice, rozcestí 1.0",
+        "Patokryje",
+        "Obrnice, štěrkovna",
+        "České Zlatníky",
+        "Obrnice",
+        "Most, Rudolická MUS a.s.",
+        "Most, nádraží",
+        "Most, Sever",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Československé mládeže",
+        "Velebudice, rozcestí 0.5",
+        "Čepirohy, ZK",
+        "Čepirohy, Hrabák",
+        "Havraň",
+        "Nemilkov",
+        "Lišnice, rozcestí",
+        "Polerady",
+        "Volevčice",
+        "Výškov, Počerady, Elna"
+       ],
+       "rt": 53,
+       "core_to": "Volevčice"
+      },
+      {
+       "fr": "Výškov, Počerady, Elna",
+       "to": "Bečov",
+       "at": [
+        "13:34"
+       ],
+       "lay": 2,
+       "stops": [
+        "Výškov, Počerady, Elna",
+        "Volevčice",
+        "Polerady",
+        "Lišnice, rozcestí",
+        "Nemilkov",
+        "Havraň",
+        "Čepirohy, Hrabák",
+        "Čepirohy, ZK",
+        "Velebudice, rozcestí 0.5",
+        "Most, Československé mládeže",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Sever",
+        "Most, nádraží",
+        "Most, Rudolická MUS a.s.",
+        "Obrnice",
+        "České Zlatníky",
+        "Obrnice, štěrkovna",
+        "Patokryje",
+        "Svinčice, otočka",
+        "Lužice",
+        "Bečov"
+       ],
+       "rt": 54,
+       "knot": "Volevčice"
+      }
+     ],
+     "why": "Every 120, 1 bus: Bečov 12:32, 14:32, 16:32, 18:32 to Počerady, 53 minutes; Počerady 13:34, 15:34, 17:34, 19:34 back, 54 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "545 Odolice",
+     "every": 120,
+     "legs": [
+      {
+       "fr": "Bělušice, Odolice, osada",
+       "to": "Výškov, Počerady, Elna",
+       "at": [
+        "15:38"
+       ],
+       "lay": 2,
+       "stops": [
+        "Bělušice, Odolice, osada",
+        "Lužice",
+        "Svinčice, rozcestí 1.0",
+        "Patokryje",
+        "Obrnice, štěrkovna",
+        "Obrnice",
+        "Most, Rudolická MUS a.s.",
+        "Most, nádraží",
+        "Most, Sever",
+        "Most, Obchodní dům PRIOR",
+        "Most, 1. náměstí",
+        "Most, Československé mládeže",
+        "Velebudice, rozcestí 0.5",
+        "Čepirohy, ZK",
+        "Čepirohy, Hrabák",
+        "Nemilkov",
+        "Lišnice, Koporeč",
+        "Lišnice, rozcestí",
+        "Polerady",
+        "Volevčice",
+        "Výškov, Počerady, Elna"
+       ],
+       "rt": 52,
+       "core_to": "Volevčice"
+      },
+      {
+       "fr": "Výškov, Počerady, Elna",
+       "to": "Bělušice, Odolice, osada",
+       "at": [
+        "14:34"
+       ],
+       "lay": 2,
+       "knot": "Volevčice",
+       "stops": [
+        "Výškov, Počerady, Elna",
+        "Volevčice",
+        "Polerady",
+        "Lišnice, rozcestí",
+        "Nemilkov",
+        "Čepirohy, Hrabák",
+        "Čepirohy, ZK",
+        "Velebudice, rozcestí 0.5",
+        "Most, Československé mládeže",
+        "Most, 1. náměstí",
+        "Most, Obchodní dům PRIOR",
+        "Most, Sever",
+        "Most, nádraží",
+        "Most, Rudolická MUS a.s.",
+        "Obrnice, škola",
+        "Obrnice, štěrkovna",
+        "Patokryje",
+        "Svinčice, otočka",
+        "Lužice",
+        "Bečov",
+        "Bělušice, Bedřichův Světec",
+        "Bělušice",
+        "Bělušice, Odolice, osada"
+       ],
+       "rt": 62
+      }
+     ],
+     "why": "Every 120, 1 bus: Odolice 13:38, 15:38, 17:38, 19:38 to Počerady, 52 minutes; Počerady 12:34, 14:34, 16:34, 18:34 back, 62 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ],
+   "anchor": "15:00"
+  },
+  "157710": {
+   "core": [
+    "Praha, Nádraží Holešovice",
+    "Most, 1. náměstí",
+    "Litvínov, nádraží"
+   ],
+   "note": "Coach (Arriva) Praha – Most – Litvínov every hour, on the real minutes. Simplified: the real ones run six times to Litvínov and four times to Praha between 12:00 and 20:00. Towards Praha every coach goes by Louny, as three real ones do; towards Litvínov only the real 12:45 does. A coach of LinkBus (570930) runs on the same road.",
+   "sim": [
+    {
+     "name": "157710",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Praha, Nádraží Holešovice",
+       "to": "Litvínov, nádraží",
+       "at": [
+        45
+       ],
+       "lay": 2,
+       "stops": [
+        "Praha, Nádraží Holešovice",
+        "Praha, Hradčanská",
+        "Praha, Navigátorů",
+        "Most, Velebudická",
+        "Most, 14. ZŠ",
+        "Most, 1. náměstí",
+        "Most, Rudolická MUS a.s.",
+        "Litvínov, nádraží"
+       ],
+       "rt": 105
+      },
+      {
+       "fr": "Litvínov, nádraží",
+       "to": "Praha, Nádraží Holešovice",
+       "at": [
+        40
+       ],
+       "lay": 2,
+       "stops": [
+        "Litvínov, nádraží",
+        "Most, 1. náměstí",
+        "Most, 14. ZŠ",
+        "Most, Velebudická",
+        "Louny, autobusové nádraží",
+        "Praha, Navigátorů",
+        "Praha, Sídliště Červený Vrch",
+        "Praha, Hradčanská",
+        "Praha, Nádraží Holešovice"
+       ],
+       "rt": 110
+      }
+     ],
+     "why": "Every 60, 4 coaches: Praha, Nádraží Holešovice :45 to Litvínov, 105 minutes; Litvínov :40 back, 110 minutes."
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "570930": {
+   "core": [
+    "Litvínov, Citadela",
+    "Most, 1. náměstí",
+    "Louny, Luna",
+    "Praha, Hradčanská"
+   ],
+   "note": "Coach (LinkBus) Litvínov – Most – Louny – Praha on workdays: at 4:35 and 13:35 to Praha, at 7:45 and 16:15 back.",
+   "sim": [
+    {
+     "name": "570930",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Litvínov, Citadela",
+       "to": "Praha, Hradčanská",
+       "at": [
+        "13:35"
+       ],
+       "lay": 2,
+       "stops": [
+        "Litvínov, Citadela",
+        "Litvínov, sportovní škola",
+        "Litvínov, Máj",
+        "Litvínov, náměstí Míru",
+        "Litvínov, nádraží",
+        "Most, Souš",
+        "Most, Muzeum",
+        "Most, 1. náměstí",
+        "Most, Rudolická MUS a.s.",
+        "Louny, Luna",
+        "Louny, Osvoboditelů",
+        "Praha, Navigátorů",
+        "Praha, Sídliště Červený Vrch",
+        "Praha, Hradčanská"
+       ],
+       "rt": 110,
+       "only": [
+        "13:35"
+       ]
+      },
+      {
+       "fr": "Praha, Hradčanská",
+       "to": "Litvínov, Citadela",
+       "at": [
+        "16:15"
+       ],
+       "lay": 2,
+       "stops": [
+        "Praha, Hradčanská",
+        "Praha, Navigátorů",
+        "Louny, Osvoboditelů",
+        "Louny, Luna",
+        "Most, Rudolická MUS a.s.",
+        "Most, 1. náměstí",
+        "Most, Souš",
+        "Litvínov, nádraží",
+        "Litvínov, náměstí Míru",
+        "Litvínov, Máj",
+        "Litvínov, sportovní škola",
+        "Litvínov, Citadela"
+       ],
+       "rt": 105,
+       "only": [
+        "16:15"
+       ]
+      }
+     ],
+     "why": "The real departures, every 480, 1 coach: Litvínov, Citadela 13:35 to Praha, Hradčanská, 110 minutes; Praha, Hradčanská 16:15 back, 105 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    }
+   ]
+  },
+  "570923": {
+   "core": [
+    "Chomutov, autobusové nádraží",
+    "Most, 1. náměstí",
+    "Louny, autobusové nádraží",
+    "Praha, ÚAN Florenc"
+   ],
+   "note": "Coach (FlixBus) Praha – airport – Louny – Most / Chomutov, four times a day each way. It goes in turn by Most and Jirkov to Chomutov and by Chomutov and Jirkov to Most. The real 8:40 and 20:15 from Praha and the Most 4:30 and Chomutov 9:30 to Praha have no slot of their own.",
+   "sim": [
+    {
+     "name": "570923",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Praha, ÚAN Florenc",
+       "to": "Chomutov, autobusové nádraží",
+       "at": [
+        "13:15"
+       ],
+       "lay": 2,
+       "stops": [
+        "Praha, ÚAN Florenc",
+        "Praha, Hradčanská",
+        "Praha, Letiště Václava Havla",
+        "Louny, autobusové nádraží",
+        "Most, Rudolická MUS a.s.",
+        "Most, 1. náměstí",
+        "Jirkov, autobusové nádraží",
+        "Chomutov, autobusové nádraží"
+       ],
+       "rt": 140,
+       "only": [
+        "13:15"
+       ]
+      },
+      {
+       "fr": "Chomutov, autobusové nádraží",
+       "to": "Praha, ÚAN Florenc",
+       "at": [
+        "17:00"
+       ],
+       "lay": 2,
+       "stops": [
+        "Chomutov, autobusové nádraží",
+        "Jirkov, autobusové nádraží",
+        "Most, 1. náměstí",
+        "Most, Rudolická MUS a.s.",
+        "Louny, autobusové nádraží",
+        "Praha, Letiště Václava Havla",
+        "Praha, Hradčanská",
+        "Praha, ÚAN Florenc"
+       ],
+       "rt": 145,
+       "only": [
+        "17:00"
+       ]
+      }
+     ],
+     "why": "The real departures, every 480, 1 coach: Praha, Florenc 13:15 to Chomutov, 140 minutes; Chomutov 17:00 back, 145 minutes.",
+     "window": [
+      "12:00",
+      "20:00"
+     ]
+    },
+    {
+     "name": "570923 Most",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Praha, ÚAN Florenc",
+       "to": "Most, 1. náměstí",
+       "at": [
+        "15:10"
+       ],
+       "lay": 2,
+       "stops": [
+        "Praha, ÚAN Florenc",
+        "Praha, Hradčanská",
+        "Praha, Letiště Václava Havla",
+        "Louny, autobusové nádraží",
+        "Chomutov, autobusové nádraží",
+        "Jirkov, autobusové nádraží",
+        "Most, 1. náměstí"
+       ],
+       "rt": 150,
+       "only": [
+        "15:10"
+       ]
+      },
+      {
+       "fr": "Most, 1. náměstí",
+       "to": "Praha, ÚAN Florenc",
+       "at": [
+        "11:30"
+       ],
+       "lay": 2,
+       "stops": [
+        "Most, 1. náměstí",
+        "Jirkov, autobusové nádraží",
+        "Chomutov, autobusové nádraží",
+        "Louny, autobusové nádraží",
+        "Praha, Letiště Václava Havla",
+        "Praha, Hradčanská",
+        "Praha, ÚAN Florenc"
+       ],
+       "rt": 140,
+       "only": [
+        "11:30"
+       ]
+      }
+     ],
+     "why": "The real departures, every 480, 1 coach: Praha, Florenc 15:10 by Chomutov and Jirkov to Most, 150 minutes; Most, 1. náměstí 11:30 by Jirkov and Chomutov to Praha, 140 minutes. In the game it also leaves Most at 3:30 and 19:30 and Praha at 7:10 and 23:10.",
+     "window": [
+      "11:00",
+      "19:00"
+     ]
+    }
+   ]
+  },
+  "580916": {
+   "core": [
+    "Teplice, Celní",
+    "Teplice, Benešovo náměstí",
+    "Praha, Nádraží Holešovice"
+   ],
+   "note": "Coach (Arriva) Teplice – Praha every hour, on the real minutes. On workdays one more leaves Praha at 16:55; it has no slot, the next ones leave at 16:25 and 17:25.",
+   "sim": [
+    {
+     "name": "580916",
+     "every": 60,
+     "legs": [
+      {
+       "fr": "Teplice, Celní",
+       "to": "Praha, Nádraží Holešovice",
+       "at": [
+        0
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Celní",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Pražská",
+        "Praha, Vychovatelna",
+        "Praha, Nádraží Holešovice"
+       ],
+       "rt": 70
+      },
+      {
+       "fr": "Praha, Nádraží Holešovice",
+       "to": "Teplice, Celní",
+       "at": [
+        25
+       ],
+       "lay": 2,
+       "stops": [
+        "Praha, Nádraží Holešovice",
+        "Praha, Vychovatelna",
+        "Teplice, Pražská",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Hlavní nádraží",
+        "Teplice, Celní"
+       ],
+       "rt": 75
+      }
+     ],
+     "why": "Every 60, 3 coaches: Teplice, Celní :00 to Praha, Nádraží Holešovice, 70 minutes; Praha, Nádraží Holešovice :25 back, 75 minutes."
+    }
+   ],
+   "anchor": "16:00"
+  },
+  "000481": {
+   "core": [
+    "Teplice, Celní",
+    "Praha, ÚAN Florenc",
+    "Brno, Benešova třída hotel GRAND"
+   ],
+   "note": "Coach (FlixBus) Teplice – Praha – Brno – Bratislava, once a day each way. Only its part in Czechia is here.",
+   "sim": [
+    {
+     "name": "000481",
+     "every": 480,
+     "legs": [
+      {
+       "fr": "Teplice, Celní",
+       "to": "Brno, Benešova třída hotel GRAND",
+       "at": [
+        "5:25"
+       ],
+       "lay": 2,
+       "stops": [
+        "Teplice, Celní",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Pražská",
+        "Praha, Nádraží Holešovice",
+        "Praha, ÚAN Florenc",
+        "Brno, Benešova třída hotel GRAND"
+       ],
+       "rt": 265,
+       "only": [
+        "5:25"
+       ]
+      },
+      {
+       "fr": "Brno, Benešova třída hotel GRAND",
+       "to": "Teplice, Celní",
+       "at": [
+        "15:10"
+       ],
+       "lay": 2,
+       "stops": [
+        "Brno, Benešova třída hotel GRAND",
+        "Praha, ÚAN Florenc",
+        "Praha, Nádraží Holešovice",
+        "Teplice, Pražská",
+        "Teplice, Benešovo náměstí",
+        "Teplice, Celní"
+       ],
+       "rt": 255,
+       "only": [
+        "15:10"
+       ]
+      }
+     ],
+     "why": "The real departures, every 480, 2 coaches: Teplice, Celní 5:25 to Brno, 265 minutes; Brno 15:10 back, 255 minutes. In the game it also leaves Teplice at 13:25 and 21:25 and Brno at 7:10 and 23:10.",
+     "window": [
+      "5:00",
+      "16:00"
+     ]
+    }
+   ]
+  }
+ },
+ "unmodelled": {
+  "802": "Night bus Teplice – Dubí, three rounds between 23:33 and 4:03. All its stops but Dubí, Bystřice, škola have other lines.",
+  "803": "Night bus Teplice – Duchcov – Osek, three rounds between 23:33 and 4:09. All its stops are on 486 and MHD Teplice 102, 104 and 105.",
+  "804": "Night bus Teplice – Krupka, three rounds between 23:32 and 4:27. All its stops are on 485 and the trolleybuses.",
+  "819": "Night trolleybus Dopravní podnik – Nová Ves (until 12 December number 119), 22:27 to 4:24. Only the stop Bystřanská has no other line; Bystřanská u přejezdu is on 102 and 484.",
+  "587282": "The loop of MHD Bílina 281 and 283, eight times between 4:31 and 10:45 and once at 13:53; 281 and 283 run it every half hour. Na Výsluní and hřbitov have only its 8:20 and 9:45.",
+  "000289": "Coach (Trans Natsional) Teplice – Praha – Brno – Olomouc – Ostrava – Ukraine: from Teplice at 12:30, in Teplice at 1:25, every day but by turns on two timetables. It may not carry passengers between two stops in Czechia."
+ },
+ "coverage_exceptions": {
+  "Dubí, Bystřice, škola": "Two of the sixteen real buses of 480 in the afternoon (13:04, 17:52); the stops gymnázium and Dlouhá beside it are on 480 and 492.",
+  "Řehlovice": "One bus of 481 in the afternoon (14:43); 457 from Ústí nad Labem stops there every hour or two.",
+  "Řehlovice, Brozánky, rozcestí": "The same bus of 481 as Řehlovice.",
+  "Teplice, Sobědruhy, Rudné doly": "One bus of 483 each way (13:45, 14:07); the others stop at Sobědruhy, as here.",
+  "Bělušice, obecní úřad": "Served only on call, by one bus of 504 (13:48); 660 (Litoměřicko page) stops at the turn of the village, and 545 Odolice in the village of Bělušice towards Odolice.",
+  "Brno, ÚAN Zvonařka": "Only on the coach 000289.",
+  "Olomouc, autobusové nádraží": "Only on the coach 000289.",
+  "Ostrava, ÚAN": "Only on the coach 000289."
+ },
+ "owner_checks": [
+  [
+   "480",
+   "480 every 60, 2 buses. Of 16 real trips 12:00–20:00, 15 are within 5 minutes of a typed bus, 16 within 15, the farthest (19:08 from Chlumec) 8.",
+   "the real departures, every 480: at least 2 buses, and more values to type."
+  ],
+  [
+   "481",
+   "481 Bořislav every 120, 1 bus; 481 Žim every 120, 1 bus. Of 14 real trips 12:00–20:00, 9 are within 5 minutes of a typed bus, 13 within 15, the farthest (17:44 from Bořislav) 17. Malhostice has four buses in the afternoon here and one in reality.",
+   "the real departures, every 480: at least 2 buses, and more values to type."
+  ],
+  [
+   "484",
+   "484 every 120, 3 buses; 484 Osek every 480, 1 bus. Of 17 real trips 12:00–20:00, 14 are within 5 minutes of a typed bus, 17 within 15, the farthest (19:20 from Krupka, Fojtovice) 14.",
+   "the real departures, every 480, on two lines, with the school loops between two rounds: 3 buses instead of 4, and more values to type."
+  ],
+  [
+   "485",
+   "485 + 486 every 30, 9 buses. Of 23 real trips of 485 12:00–20:00, 22 are within 5 minutes of a typed bus, 23 within 15, the farthest (13:10 from Řetenice, sídliště) 6. It has 16 buses each way here and 11 or 12 in reality, because the real ones run every half hour only from 13:19 to 17:20.",
+   "every 40 minutes on 485 and 486: 7 buses instead of 9 and twelve departures each way on each line, but between 13:00 and 17:00 only six each way instead of the real seven or eight, and the quarter-hour rhythm with 491 and 492 is lost."
+  ],
+  [
+   "486",
+   "485 + 486 every 30, 9 buses. Of 24 real trips of 486 12:00–20:00, 23 are within 5 minutes of a typed bus, 24 within 15, the farthest (19:59 from Krupka, Unčín, U Lípy) 13. It has 16 buses each way here and 12 in reality.",
+   "as under 485."
+  ],
+  [
+   "488",
+   "488 every 60, 3 buses. Of 16 real trips 12:00–20:00, 15 are within 5 minutes of a typed bus, 16 within 15, the farthest (12:12 from Chlumec) 13.",
+   "the real departures, every 480: at least 3 buses, and more values to type."
+  ],
+  [
+   "491",
+   "491 + 492 every 30, 7 buses. Of 23 real trips of 491 12:00–20:00, 16 are within 5 minutes of a typed bus, 23 within 15, the farthest (12:21 from Dubí, lázně) 15. Six real buses run on to Osek or start there; here 486 goes there.",
+   "every 40 minutes on 491 and 492: 5 buses instead of 7 and twelve departures each way on each line, but between 13:00 and 17:00 only six each way instead of the real seven or eight, and the quarter-hour rhythm with 485 and 486 is lost."
+  ],
+  [
+   "492",
+   "491 + 492 every 30, 7 buses. Of 22 real trips of 492 12:00–20:00, 14 are within 5 minutes of a typed bus, 22 within 15, the farthest (12:02 from Košťany, Střelná, sídliště) 15. Three real buses in the evening run on to Hrob or start there.",
+   "as under 491."
+  ],
+  [
+   "493",
+   "493 every 480, 1 bus. Of 7 real trips 12:00–20:00, 6 are within 5 minutes of a typed bus, 7 within 15, the farthest (19:58 from Teplice) 15. It really ends at Mikulov.",
+   "every 160 with two values instead of six: 1 bus too, but the 12:13 from Teplice and the 17:58 from Moldava are 20 and 32 minutes off."
+  ],
+  [
+   "102",
+   "MHD Teplice 102 every 30, 4 trolleybuses. Of 31 real trips 12:00–20:00, 27 are within 5 minutes of a typed trolleybus, 31 within 15, the farthest (18:02 from Srbická) 6.",
+   "the real departures, every 480, on two lines (a row holds eight): at least 4 trolleybuses, and more values to type."
+  ],
+  [
+   "103",
+   "MHD Teplice 103 every 30, 3 trolleybuses. Of 31 real trips 12:00–20:00, 30 are within 5 minutes of a typed trolleybus, 31 within 15, the farthest (19:48 from Panorama) 14.",
+   "the real departures, every 480, on two lines (a row holds eight): at least 3 trolleybuses, and more values to type."
+  ],
+  [
+   "105",
+   "MHD Teplice 105 + 107 every 30, 5 trolleybuses. Of 32 real trips 12:00–20:00, 31 are within 5 minutes of a typed trolleybus, 32 within 15, the farthest (19:57 from Tolstého) 13.",
+   "105 and 107 as two lines: 6 trolleybuses instead of 5."
+  ],
+  [
+   "106",
+   "MHD Teplice 106 every 30, 4 trolleybuses; MHD Teplice 106 Proboštov every 120, 1 trolleybus. On the road Nová Ves – Anger every real trip has a typed trolleybus within 5 minutes, 16 each way for 14 real ones; Kladruby and Přítkov have four each way for two, 15 or 45 minutes away from the real ones.",
+   "106 every 60, a second line to Anger every 120 and 106 Proboštov every 120 on the real minutes: 4 trolleybuses instead of 5, but Anger has 12 each way for 14 real ones."
+  ],
+  [
+   "108",
+   "MHD Teplice 108 every 30, 3 trolleybuses. Of 31 real trips 12:00–20:00, 30 are within 5 minutes of a typed trolleybus, 31 within 15, the farthest (19:55 from Nová Ves) 14.",
+   "the real departures, every 480, on two lines (a row holds eight): at least 3 trolleybuses, and more values to type."
+  ],
+  [
+   "109",
+   "MHD Teplice 109 every 90, 1 bus. Of 9 real trips 12:00–20:00, 4 are within 5 minutes of a typed bus, the farthest (17:51 from Panorama) 31.",
+   "every 60 on the real minutes: 2 buses instead of 1."
+  ],
+  [
+   "110",
+   "MHD Teplice 110 every 40, 2 buses. Of 23 real trips 12:00–20:00, 21 are within 5 minutes of a typed bus, the farthest (19:28 from Doubravická) 20.",
+   "the real departures, every 480, on two lines (a row holds eight): at least 2 buses, and more values to type."
+  ],
+  [
+   "501",
+   "524 + 501 every 60, 4 buses. Of 12 real trips of 501 12:00–20:00, 6 are within 5 minutes of a typed bus, 12 within 15, the farthest (16:24 from Litvínov) 14.",
+   "on its real minutes (Bílina :23, Litvínov :45): 5 buses instead of 4."
+  ],
+  [
+   "503",
+   "503 every 60, 2 buses; 503 Velvěty every 480, 1 bus. Of 13 real trips 12:00–20:00, 7 are within 5 minutes of a typed bus, 10 within 15, the farthest (13:27 from Světec, Úpoř) 25. The bus from Úpoř back to Bílina leaves at 14:35 here, really at 13:27.",
+   "Úpoř and Velvěty as two lines with their real minutes, every 480: 1 bus more."
+  ],
+  [
+   "504",
+   "504 every 60, 3 buses. Of 16 real trips 12:00–20:00, 14 are within 5 minutes of a typed bus, 16 within 15, the farthest (16:34 from Louny) 7.",
+   "the real departures, every 480: at least 5 buses instead of 3, and more values to type."
+  ],
+  [
+   "506",
+   "506 every 120, 1 bus; 506 Žichov every 120, 1 bus. Of 17 real trips 12:00–20:00, 14 are within 5 minutes of a typed bus, the farthest (13:20 from Měrunice, rozcestí) 40. That is an extra bus after school.",
+   "the real departures, every 480, on two lines (a row holds eight): at least 3 buses instead of 2, and more values to type."
+  ],
+  [
+   "508",
+   "508 every 60, 1 bus. Of 8 real trips 12:00–20:00, 6 are within 5 minutes of a typed bus, 8 within 15, the farthest (12:55 from Bílina) 8.",
+   "the real departures, every 480: 1 bus with turns of 0 and 1 minute at Lukov, eight values instead of two."
+  ],
+  [
+   "502",
+   "502 every 480, 1 bus. Of 5 real trips 12:00–20:00, 4 are within 5 minutes of a typed bus, 5 within 15, the farthest (13:49 from Kostomlaty pod Milešovkou, náměstí) 14. That trip has no slot; 482 leaves at 14:03 on the same road, but not to Velvěty.",
+   "the 13:49 on a line of its own, every 480: 1 bus more."
+  ],
+  [
+   "587281",
+   "MHD Bílina 281 every 60, 1 bus. Of 9 real trips 12:00–20:00, 6 are within 5 minutes of a typed bus, 9 within 15, the farthest (12:20 from sídliště ZCH Litoměřická) 13.",
+   "the real departures, every 480, on two lines (a row holds eight): at least 2 buses instead of 1, and more values to type."
+  ],
+  [
+   "587283",
+   "MHD Bílina 283 every 60, 2 buses. Of 4 real trips 12:00–20:00, 3 are within 5 minutes of a typed bus, 4 within 15, the farthest (12:45 from sídliště ZCH Litoměřická) 8.",
+   "the real departures, every 480: at least 2 buses, and more values to type."
+  ],
+  [
+   "521",
+   "521 every 60, 2 buses. Of 10 real trips 12:00–20:00, 8 are within 5 minutes of a typed bus, the farthest (12:40 from Brandov, Na Čáře) 20.",
+   "the real departures, every 480: 2 buses too, ten values instead of two."
+  ],
+  [
+   "524",
+   "524 + 501 every 60, 4 buses. Of 16 real trips of 524 12:00–20:00, 15 are within 5 minutes of a typed bus, 16 within 15, the farthest (19:35 from Litvínov) 15. That is the last bus of the day.",
+   "524 and 501 as two lines: 5 buses instead of 4."
+  ],
+  [
+   "525",
+   "525 every 60, 1 bus. Of 15 real trips 12:00–20:00, 14 are within 5 minutes of a typed bus, 15 within 15, the farthest (16:50 from Litvínov) 15.",
+   "the real departures, every 480: at least 1 bus, and more values to type."
+  ],
+  [
+   "529",
+   "529 every 240, 1 bus. Of 6 real trips 12:00–20:00, 4 are within 5 minutes of a typed bus, the farthest (12:37 from Most) 114. That is a short trip that brings the bus to Litvínov. The 16:30 to Most is on 543.",
+   "the 7:08 and 8:00 on a line of their own, every 480: 1 bus more."
+  ],
+  [
+   "544",
+   "544 every 60, 2 buses. Of 16 real trips 12:00–20:00, 14 are within 5 minutes of a typed bus, the farthest (18:36 from Braňany, závod) 25. The 18:20 to Strupčice and the 18:18 to Braňany start at Most in reality.",
+   "the real departures, every 480: at least 3 buses instead of 2, and more values to type."
+  ],
+  [
+   "545",
+   "545 every 120, 1 bus; 545 Odolice every 120, 1 bus. Of 17 real trips 12:00–20:00, 9 are within 5 minutes of a typed bus, 17 within 15, the farthest (19:50 from Volevčice) 13.",
+   "the real departures, every 480, on two lines (a row holds eight): at least 3 buses instead of 2, and more values to type."
+  ],
+  [
+   "580916",
+   "580916 every 60, 3 coaches. Of 15 real trips 12:00–20:00, 14 are within 5 minutes of a typed coach, the farthest (16:55 from Praha, Nádraží Holešovice) 30. That is the fourth coach at the peak.",
+   "the 16:55 on a line of its own, every 480: 1 coach more."
+  ]
+ ],
+ "network_state": [
+  [
+   "in",
+   "Timetables valid from 13 December 2026, read on Tuesday 12 January 2027",
+   "Teplice, Duchcov and Bílina run their regular timetables; no diversion is known there."
+  ],
+  [
+   "in",
+   "545 in two halves until 11 April 2027",
+   "The road Bečov – Volevčice is closed, and Lužice – Svinčice until 31 January. From 12 April the line runs Lužice – Most – Volevčice – Bečov – Odolice again; then its card changes."
+  ],
+  [
+   "out",
+   "570915 CHEMSTAV Litvínov – Most – Louny – Praha and 580924 FlixBus Teplice – Havířov",
+   "They ended on 12 December 2026."
+  ],
+  [
+   "out",
+   "526 Litvínov – Osek, Dlouhá Louka and 112 Teplice – Jeníkov, Oldřichov, Barbora",
+   "They run on Saturdays, Sundays and holidays only. 111 of Teplice runs on a few days a year with old trolleybuses."
+  ],
+  [
+   "out",
+   "Coaches to Ukraine 000049, 000335 and 000424",
+   "From Teplice, 000335 also from Most. They carry nobody inside Czechia."
+  ],
+  [
+   "out",
+   "Coach 141100 (FlixBus) Praha – Karlovy Vary",
+   "It stops at Most on some trips only."
+  ],
+  [
+   "out",
+   "Coaches 721390 and 721392 Brno and Znojmo – Praha – Most",
+   "Their last timetables are from 2018 and 2017; they seem not to run any more."
+  ],
+  [
+   "out",
+   "660 Lovosice – Most",
+   "On the Litoměřicko page."
+  ],
+  [
+   "out",
+   "565, 721, 733 and the RegioJet coach 152101 at Most, 732 at Litvínov",
+   "On the Lounsko · Chomutovsko page."
+  ],
+  [
+   "out",
+   "Town buses and trams of Most and Litvínov",
+   "On their own page."
+  ]
+ ]
+}

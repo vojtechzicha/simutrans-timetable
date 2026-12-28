@@ -1,0 +1,25 @@
+# Simplify check, most
+
+1. LIMIT: 0 every-480 Simutrans lines over the limit (before: 0)
+2. SWITCH: 0 Simutrans lines change number; each must be a through join
+
+3-4. TRIPS and RATE of the public lines that changed (2): real trips 12:00-20:00 | slot within 3 min before → now | within 10 min now | reaching the real end before → now | typed departures before → now
+   010      real  32 |  14 →  17 |  24 |  20 →  24 |  32 →  48
+   023      real  30 |  29 →  30 |  30 |  30 →  30 |  32 →  32
+
+LOST trips (had a slot, now none within 10 min or cut short): 8
+   010/29 Most, nádraží 12:56 → Obrnice, sídliště 13:16: nearest slot 15 min off
+   010/30 Obrnice, sídliště 13:19 → Most, nádraží 13:33: nearest slot 15 min off
+   010/36 Obrnice, sídliště 14:23 → Most, nádraží 14:33: nearest slot 11 min off
+   010/45 Most, nádraží 15:56 → Obrnice, sídliště 16:12: nearest slot 15 min off
+   010/51 Most, nádraží 17:56 → Obrnice, sídliště 18:07: nearest slot 15 min off
+   010/52 Obrnice, sídliště 18:23 → Most, nádraží 18:33: nearest slot 11 min off
+   010/55 Most, nádraží 18:56 → Obrnice, sídliště 19:16: nearest slot 15 min off
+   010/56 Obrnice, sídliště 19:21 → Most, nádraží 19:30: nearest slot 13 min off
+
+5. STOPS no longer served by any line: 0
+
+6. BUSES 58 → 59; Simutrans lines 29 → 29, unchanged 26
+   gone: 
+   new: 
+   changed: MHD Most 10 Rudolice (1 → 2), MHD Most 12 (3 → 3), MHD Litvínov 23 (2 → 2)
