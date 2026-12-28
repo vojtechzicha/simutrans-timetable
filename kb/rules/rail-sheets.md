@@ -33,7 +33,7 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   - A line without trains in the save gets a type and nothing more. vagonweb stays in use for joins, splits, which unit goes on as what, and change detection.
   - One session does it for all built trains (Coordinate); the kraj sessions don't.
   - How: `pipeline/local-rail/razeni.py <day of the save>` compares the export with the plans read from vagonweb (`data/razeni/plans_2027.json`) and writes `data/razeni/changes.json`; `boards.py` puts the list on every train card, on the train pages and on the kraj pages (with their next build). Never type an entry by hand. New save: run it again, and what the owner has done disappears.
-  - A train is the same when it fits any plan of the year: either direction, any of a car's possible types (dotted cars on vagonweb are alternatives for one place), with or without cars of single days, any section of the route. A plan that vagonweb calls temporary counts, and the card says so.
+  - A train is the same when it fits any plan of the year: either direction, any of a car's possible types (dotted cars on vagonweb are alternatives for one place), with or without cars of single days, any section of the route. A plan that vagonweb calls temporary counts, and the card says so. Exception (owner, 28 Dec 2026): RJ 1001 to 1045 keep the cars they have in the game (`HOLD`).
   - A number that is gone: look for today's train at the same stations and minute and name it; a typing mistake in the save's number is said as such.
   - Where a change list gives the trains to another line, or deletes the line, the change list wins: put the trains on `HOLD` in `razeni.py` (R61 and S1/S9 around Ostrava, 28 Dec 2026).
   - A new řazení entry turns a green mark amber (`tools/carry-rail-save.mjs` never carries a mark over one).
@@ -53,6 +53,12 @@ local lines: `mirror/pipeline/local-rail/README.md` (one section per sheet).
   (`local-rail/vagonweb.py`; needs `zeme=%C4%8CD`, a PHPSESSID cookie and a referer).
 - Offer the realistic variant (sidings, empty runs) but expect the owner may prefer the simpler line once both are shown
   (210 at Praha hl. n.). Decide one-off workings yourself ("model what happens in reasonable matters").
+- **A circuit through a main station must not mix branches with long and short trains** (owner, 28 Dec 2026, 210), and a short stand there is no reason for it. A depot run or a 50-minute stand is no way out either:
+  look for the slot. S8 and S88 changed the slots they come back in (S8 in :34, out :55; S88 in :04, out :25), so each stands 21 min and the shared track keeps its real minutes. The real minutes give way only
+  where the train crosses itself.
+  Hourly line on single track: trains = the sum of the sections between crossing stations, each rounded up to 60 min for out + back; more waiting at the end costs nothing, one section over 60 costs a train.
+  Check with `check_track.py` (made-up trains need the new minutes in `raw` too) and look in the export whether the crossing station has a loop with signals both ways.
+- A line that is split in the game gets hand-written steps (`save_steps` in `jr27_parts`): the compared list does not know directions and gave a time to the wrong one.
 - Use Also at (interval 240) for uneven hourly patterns before adding lines.
 - Prefer one uniform pattern on real trains that cross at real crossing stations (S57/U12); check with `local-rail/check_meetings.py`.
 - **No stays at a halt on the main line** (owner, 10 Dec 2026, Mosty u Jablunkova zastávka: "won't it block?"). Before a train

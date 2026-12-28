@@ -68,6 +68,7 @@ SHEETS = {
 # jr27_parts/*.json, read in file-name order (one file per group of parts, so parallel work never edits one file):
 # {"sheet": key, "parts": [[script, title, intro, [old files]], ...], "old": {...}, "gone": {...}}
 SAY = {}  # save_say: {"<new id>": {"<list item>": "<what to say instead>"}}: the owner changed the line on purpose (28 Dec 2026)
+STEPS = {}  # save_steps: {"<new id>": {"save": "<name of the line in the save>", "items": [...]}}: hand-written steps instead of the compared list, as long as the save still has the line under that name (210 split into three lines, 28 Dec 2026)
 UNITS = {}  # save_units: {"<new id>": ["<object every train of the line must have>", "<what to exchange>"]} (28 Dec 2026)
 GONE, OLD, SAVE, KEEP, DELETE = {}, {}, {}, {}, {}  # save_delete: {"<sheet key>": {"<save line id>": why}}  # keep: "<new id>": {"<save stop name start>": "what to type there"} (owner additions kept)  # save: "<new id>": [save line ids] (the lines in the save this card stands for)  # gone: "<old file>#<old id>": [sheet key, what to do in the game]; old: "<new id>": ["<old file>#<old id>", ...]
 PDIR = os.path.join(HERE, 'jr27_parts')
@@ -81,6 +82,7 @@ for fn in sorted(os.listdir(PDIR)):
         KEEP.update(frag.get('save_keep', {}))
         UNITS.update(frag.get('save_units', {}))
         SAY.update(frag.get('save_say', {}))
+        STEPS.update(frag.get('save_steps', {}))
         for lid, why in frag.get('save_delete', {}).items():
             DELETE.setdefault(frag['sheet'], {})[lid] = why
 
@@ -547,6 +549,8 @@ def changes_for(key, built_parts, new_cards):
                 obj, todo_ = UNITS[x['id']]
                 have_ = ' | '.join(SAVE_LINES.get(str(l), {}).get('units', '') for l in SAVE[x['id']]).split(' | ')
                 rec['save_items'] += [todo_] if any(u and obj not in u for u in have_) else []
+            if x['id'] in STEPS and rec.get('save') == STEPS[x['id']]['save']:
+                rec['save_items'], rec['save_notes'], rec['status'] = list(STEPS[x['id']]['items']), [], 'changed'
             lines.append(rec)
     gone = []
     for ref, (sk, todo) in GONE.items():
