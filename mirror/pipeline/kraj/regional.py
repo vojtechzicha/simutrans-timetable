@@ -22,9 +22,9 @@ KP = {}; NEAR = {}; LIKE = set()   # data/pak_<KRAJ>.json (22 Dec 2026): {"type|
 GAME = os.path.expanduser('~/Library/CloudStorage/OneDrive-Personal/Games/Simutrans/pak128.cs'); _GP = {}; DRAWN = set()
 def installed(o):
     """is the object in the pak files the game loads (drawn in the build folder is not yet in the game; pakset session, 22 Dec 2026)"""
-    f = os.path.join(GAME, '-'.join(o.split('-')[:2]) + '-bus.pak')
+    f = os.path.join(GAME, '-'.join(o.split('-')[:2]))
     if not os.path.isdir(GAME): return True
-    if f not in _GP: _GP[f] = open(f, 'rb').read() if os.path.exists(f) else b''
+    if f not in _GP: _GP[f] = b''.join(open(f + k, 'rb').read() for k in ('-bus.pak', '-trolleybus.pak') if os.path.exists(f + k))          # trolleybuses have a pak of their own (Jihlava, 28 Dec 2026)
     return o.encode() + b'-' in _GP[f]
 def pak(v, kraj='PAK', town=None, city=None):
     """the pak128 object of a bus: VZ-<system or town or city company>-<type>-<paint>"""

@@ -79,7 +79,7 @@ Published 28 Dec 2026: a designer, an independent review and a confirmation by a
 
 | Sheet | Cards | Simutrans lines | Vehicles | Built | State |
 |---|---:|---:|---|---|---|
-| Plzeň (city) | 45 | 53 | 42 trams, 66 trolleybuses, 75 buses, 176 of the 183 recorded on their line; 9 coaches | – | published |
+| Plzeň (city) | 46 | 54 | 42 trams, 66 trolleybuses, 75 buses, 176 of the 183 recorded on their line; 11 coaches | – | published |
 | Plzeň-sever · Rokycansko | 72 | 94 | 109 buses, 81 seen on their line; 2 coaches; 8 train cards | P21 Mirošov (no train) | published |
 | Plzeň-jih | 51 | 55 | 61 buses, 50 seen on their line; 8 train cards | – | published |
 | Domažlicko | 43 | 47 | 52 buses, 43 seen on their line; 5 train cards | Ex36 | published |
@@ -87,7 +87,7 @@ Published 28 Dec 2026: a designer, an independent review and a confirmation by a
 | Tachovsko | 39 | 53 | 59 buses, 45 seen on their line; 3 train cards | – | published |
 
 - **Vehicles are map numbers, not plates**, on the five regional pages: the region's live map gives each bus a number and a type. 53 buses are chosen from the known fleet, 33 are extra, 10 have no known type (Klatovy, Tachov, 055 and 066).
-- Still open: the school-day recording of 4 January 2027; whether the coaches to Ukraine still run (named under Left out); the replacement timetable of the railway Plzeň – Nýřany from 18 January.
+- Still open: the school-day recording of 4 January 2027; whether 18 coaches to Ukraine and Romania still run (named under Left out); the replacement timetable of the railway Plzeň – Nýřany from 18 January.
 
 ### Karlovarský: 4 sheets
 
