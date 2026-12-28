@@ -61,7 +61,8 @@ FLEET = {      # licence -> the chosen coach of each place, in turn, and why
     '144531': ([FLIX], 'the usual green FlixBus coach'), '000241': ([FLIX], 'the usual green FlixBus coach'), '000431': ([FLIX], 'the usual green FlixBus coach'), '000010': ([SETRA2], 'a RegioJet double-decker'), '000095': ([SETRA2], 'a RegioJet double-decker'),
     '000540': ([SETRA2], 'a RegioJet double-decker'), '000195': ([IRIZAR], 'a usual RegioJet coach'), '143440': ([SETRA, TOURISMO], 'a plain white coach of a make the carrier has'), '440080': ([TOURISMO], 'a plain white coach of a make the carrier has'),
     '421305': ([EVADYS], 'a plain white coach'), '000217': ([TOURISMO], 'a plain white coach')}
-REAL = {}          # licence -> [(plate, last record, coach)]: the coaches recorded on the line; they come before the chosen ones
+S517 = dict(type='Setra S 517 HD', len='13.9 m', paint='white', pak='VZ-ODIS-Lions_Coach_L-bila', near=True)          # no plain white S 517 HD is drawn; the Lion's Coach L is 13.8 m, white, three axles
+REAL = {'000217': [('9AV 6490', '22 Jun 2026', S517)]}          # licence -> [(plate, last record, coach)]: the coaches recorded on the line; they come before the chosen ones
 K.PICK2.update({l: (v[0], why) for l, (v, why) in FLEET.items()})
 ASK = dict(lic='000241', label='000241', a='Plzeň', z='Brno', A=['6:45'], Z=['14:40'], op='FlixBus', route='Plzeň – Praha – Brno – Trenčín – Košice')          # its last Czech stop is Brno, as of 000063 and 000329 on Brno: buses; on plzen-city since 28 Dec 2026
 if '--without-000241' not in sys.argv: PAGES['plzen-city'].append(ASK)
